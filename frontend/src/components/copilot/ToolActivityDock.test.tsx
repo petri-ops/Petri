@@ -145,16 +145,32 @@ describe('ToolActivityDock (UI-268 后台进程浮窗)', () => {
     expect(screen.queryByTestId('tool-activity-dock')).toBeNull();
   });
 
-  // UI-301/501 实机前置 — 纯 spawn 流（无后台进程）自动弹出时曾渲染空壳：
-  // 0→>0 跳变只清 dismissed，showGraph 仍 false → body 条件一票否决。
-  it('纯 spawn 流：自动弹出即渲染编排图，不出现空壳（标题也不再叫后台进程）', async () => {
+  // BLOCK-521 W1 HK-01——红测：纯子任务只有折叠图标态，禁止 fixed 浮卡压住总览轨迹。
+  it('BLOCK-521 W1：纯 spawn 流保持折叠图标态，不自动弹出浮卡遮挡总览', async () => {
+    render(<ToolActivityDock conversationId="conv-spawn-521" projectId="p-1" />);
+    act(() => {
+      recordModelSubAgent('conv-spawn-521', 'p-1', 'task-child-521', '子任务 521');
+    });
+    await waitFor(() => {
+      expect(screen.getByTestId('tool-activity-dock-trigger')).toBeTruthy();
+    });
+    expect(screen.queryByTestId('tool-activity-dock')).toBeNull();
+    fireEvent.click(screen.getByTestId('tool-activity-dock-trigger'));
+    expect(screen.getByTestId('tool-activity-dock')).toBeTruthy();
+  });
+
+  // UI-301/501 实机前置 — 纯 spawn 流展开后必须渲染编排图、不出现空壳：
+  // BLOCK-521 W1 起不再自动弹出，改由折叠图标手动展开（避免遮挡总览轨迹）。
+  it('纯 spawn 流：折叠图标展开后渲染编排图，不出现空壳', async () => {
     render(<ToolActivityDock conversationId="conv-spawn" projectId="p-1" />);
     act(() => {
       recordModelSubAgent('conv-spawn', 'p-1', 'task-child-1', '子任务 A');
     });
     await waitFor(() => {
-      expect(screen.getByTestId('tool-activity-dock')).toBeTruthy();
+      expect(screen.getByTestId('tool-activity-dock-trigger')).toBeTruthy();
     });
+    fireEvent.click(screen.getByTestId('tool-activity-dock-trigger'));
+    expect(screen.getByTestId('tool-activity-dock')).toBeTruthy();
     expect(screen.getByTestId('orchestration-graph')).toBeTruthy();
     expect(screen.getByText('子智能体编排')).toBeTruthy();
     expect(screen.queryByText('后台进程')).toBeNull();

@@ -15,6 +15,7 @@ import { AccentControl } from '../../AccentControl';
 import { SettingsField } from '../SettingsField';
 import { MotionControl } from './MotionControl';
 import { WatermarkControl } from './WatermarkControl';
+import styles from './Controls.module.css';
 
 export function AppearanceSection(): React.ReactElement {
   const { preference: themePreference, fontScale, setFontScale } = useTheme();
@@ -48,9 +49,8 @@ export function AppearanceSection(): React.ReactElement {
             const pct = Number(e.target.value);
             if (Number.isFinite(pct)) setFontScale(pct / 100);
           }}
-          style={{ width: 90, height: 32, textAlign: 'right',
-            border: '1px solid var(--petri-border)', borderRadius: 6,
-            background: 'var(--petri-bg-surface)', color: 'var(--petri-text)' }}
+          className={styles.textControl}
+          style={{ width: 90, textAlign: 'right' }}
         />
         <span style={{ color: 'var(--petri-text-secondary)', fontSize: 'var(--petri-font-size-sm, 12px)' }}>%</span>
       </SettingsField>

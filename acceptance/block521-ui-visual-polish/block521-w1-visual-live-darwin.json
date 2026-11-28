@@ -1,0 +1,119 @@
+{
+  "name": "block521-w1-visual-live",
+  "platform": "darwin",
+  "startedAt": "2026-11-28T13:52:27.739Z",
+  "finishedAt": "2026-11-28T13:52:34.696Z",
+  "assertions": [
+    {
+      "name": "welcome_page_ready",
+      "pass": true,
+      "detail": "欢迎页 DOM/正文就绪"
+    },
+    {
+      "name": "screenshot_welcome-light",
+      "pass": true,
+      "detail": "welcome-light.png"
+    },
+    {
+      "name": "screenshot_welcome-dark",
+      "pass": true,
+      "detail": "welcome-dark.png"
+    },
+    {
+      "name": "settings_page_ready",
+      "pass": true,
+      "detail": "设置页外观段在场"
+    },
+    {
+      "name": "screenshot_settings-light",
+      "pass": true,
+      "detail": "settings-light.png"
+    },
+    {
+      "name": "screenshot_settings-dark",
+      "pass": true,
+      "detail": "settings-dark.png"
+    },
+    {
+      "name": "watermark_element_present",
+      "pass": true,
+      "detail": "{\"present\":true,\"before\":\"invert(1)\",\"custom\":\"none\",\"builtin\":\"invert(1)\"}"
+    },
+    {
+      "name": "custom_watermark_not_inverted",
+      "pass": true,
+      "detail": "custom filter=none"
+    },
+    {
+      "name": "builtin_watermark_inverted",
+      "pass": true,
+      "detail": "builtin filter=invert(1)"
+    },
+    {
+      "name": "screenshot_settings-watermark-custom-dark",
+      "pass": true,
+      "detail": "settings-watermark-custom-dark.png"
+    },
+    {
+      "name": "overview_page_ready",
+      "pass": true,
+      "detail": "独立 /overview 总览面在场"
+    },
+    {
+      "name": "G1_G2_G3_G4_present",
+      "pass": true,
+      "detail": "{\"G1\":{\"x\":241,\"y\":38,\"top\":38,\"w\":1359,\"h\":59,\"right\":1600,\"bottom\":97},\"G2\":{\"x\":241,\"y\":97,\"top\":97,\"w\":1359,\"h\":559,\"right\":1600,\"bottom\":655},\"G3\":{\"x\":241,\"y\":663,\"top\":663,\"w\":1359,\"h\":375,\"right\":1600,\"bottom\":1038},\"G4\":{\"x\":241,\"y\":97,\"top\":97,\"w\":1359,\"h\":941,\"right\":1600,\"bottom\":1038},\"legendItems\":0,\"graphNodes\":0,\"dock\":null,\"scrollW\":1600,\"clientW\":1600}"
+    },
+    {
+      "name": "G1_above_G2",
+      "pass": true,
+      "detail": "G1.bottom=97 G2.top=97"
+    },
+    {
+      "name": "G2_no_overlap_G3",
+      "pass": true,
+      "detail": "G2.bottom=655 G3.top=663"
+    },
+    {
+      "name": "G2_G3_inside_G4",
+      "pass": true,
+      "detail": "{\"G2\":{\"x\":241,\"y\":97,\"top\":97,\"w\":1359,\"h\":559,\"right\":1600,\"bottom\":655},\"G3\":{\"x\":241,\"y\":663,\"top\":663,\"w\":1359,\"h\":375,\"right\":1600,\"bottom\":1038},\"G4\":{\"x\":241,\"y\":97,\"top\":97,\"w\":1359,\"h\":941,\"right\":1600,\"bottom\":1038}}"
+    },
+    {
+      "name": "no_horizontal_overflow",
+      "pass": true,
+      "detail": "scrollW=1600 clientW=1600"
+    },
+    {
+      "name": "legend_five_states_or_honest_empty",
+      "pass": true,
+      "detail": "legendItems=0 graphNodes=0"
+    },
+    {
+      "name": "dock_not_over_trace",
+      "pass": true,
+      "detail": "{\"dock\":null,\"G3\":{\"x\":241,\"y\":663,\"top\":663,\"w\":1359,\"h\":375,\"right\":1600,\"bottom\":1038}}"
+    },
+    {
+      "name": "screenshot_overview-dark",
+      "pass": true,
+      "detail": "overview-dark.png"
+    },
+    {
+      "name": "screenshot_overview-light",
+      "pass": true,
+      "detail": "overview-light.png"
+    },
+    {
+      "name": "workspace_page_ready",
+      "pass": true,
+      "detail": "工作区页面在场"
+    },
+    {
+      "name": "right_panel_overview_covered_by_overview_leg",
+      "pass": true,
+      "detail": "右栏 tab 无独立选择器；同投影由 /overview 腿取证"
+    }
+  ],
+  "allPass": true
+}

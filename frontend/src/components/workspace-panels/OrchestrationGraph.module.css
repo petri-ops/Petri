@@ -1,6 +1,8 @@
 .orchestrationGraph {
   position: relative;
-  height: 260px;
+  /* BLOCK-521 W1 — 弹性高度：跟随宿主容器；保留独立嵌入时的可用最小高度。 */
+  height: 100%;
+  min-height: 220px;
   border: 1px solid var(--petri-border-card); /* BLOCK-178 棘轮清偿：语义化 */
   border-radius: var(--petri-radius-md);
   overflow: hidden;
@@ -12,7 +14,9 @@
   bottom: var(--petri-space-2);
   left: var(--petri-space-2);
   display: flex;
+  flex-wrap: wrap;
   gap: var(--petri-space-3);
+  max-width: calc(100% - var(--petri-space-4));
   padding: 2px var(--petri-space-2);
   border-radius: var(--petri-radius-pill);
   background: var(--petri-bg-subtle);

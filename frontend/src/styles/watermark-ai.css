@@ -19,7 +19,14 @@
   display: none;
 }
 
-[data-theme='dark'] .petri-watermark-global {
+/* BLOCK-521 W1 — 暗色自适应：仅内置水墨图样反相；用户上传的彩色自定义图保持原色，
+   否则暗色下会被 invert(1) 变成负片失真。透明度收敛对两种模式一视同仁。 */
+html[data-theme='dark'] .petri-watermark-global:not([data-watermark-mode='custom']),
+[data-theme='dark'] .petri-watermark-global:not([data-watermark-mode='custom']) {
   filter: invert(1);
+}
+
+html[data-theme='dark'] .petri-watermark-global,
+[data-theme='dark'] .petri-watermark-global {
   opacity: calc(var(--wm-opacity, 0.10) * 0.8);
 }

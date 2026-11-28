@@ -1,3 +1,5 @@
+512t. [`block521-ui-visual-polish-plan.md`](./block521-ui-visual-polish-plan.md) — 2026-11-28 **active（BLOCK-521 W1 · UI 门禁回归修复与视觉质感优化 / 已启动）**：先纠偏旧截图误判（六图样水印与测试条已迭代），聚焦当前 `HEAD` 实测真问题——W1 修绿 `theme-token-contract`（`OrchestrationGraph` 内联色 12>8 + 五态图例）与 `gate:ui-layout`（705>703）/`gate:css-modules` WARN、解决 `ToolActivityDock` 遮挡总览轨迹与弹性高度断裂、修复暗色自定义水印反色并补拍 9223 最新截图；W2 欢迎页/设置页构图精修与强调色/focus 收敛。零产品代码改动、零新依赖、观感零代签。G0 永久 maintained · G1 进行中（六序按令推进）。
+
 512s. [`code-signing-policy.md`](./releases/code-signing-policy.md) — reference：Code signing policy（SignPath 开源签名申请公开页；签名仅覆盖官方 GitHub Release / 官方 OSS 下载渠道产物，构建流水线基于 GitHub Actions）。G0 永久 maintained · G1 进行中（六序按令推进）。
 
 512r. [`block520-harness-observability-plan.md`](./block520-harness-observability-plan.md) — 2026-11-25 **planned（BLOCK-520 · harness 稳定性/可观测性整改排期 / 主人已授权按建议推进）**：P0 让失败可见（OB-001 console→logger/OB-004 error-log 桥接+dedupe/OB-007 进程错误处理器加固）→P1 链路可追状态可量（OB-002 IPC trace/OB-003 metrics+内部端点/OB-005 health 统一）→P2 控制闭环（OB-008 goal-verifier 接线/OB-009 ready 事件）；第 9 项会话级外部监督器单列 U 类材料 pending_user_ruling。开工前核码已纠偏方案稿路径/计数/既有实现漂移（§1）；逐波发令、HK-01 红绿先行、零新依赖、提交本地 push 待口令。G0 开发期常态 · 不外推 packaged/Provider/GA。

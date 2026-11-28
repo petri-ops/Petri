@@ -51,4 +51,24 @@ describe('OrchestrationGraph 投影（BLOCK-173 CP-9）', () => {
     expect(container.querySelector('[data-testid="orchestration-graph"]')).toBeTruthy();
     expect(getByText(/运行中/)).toBeTruthy();
   });
+
+  // BLOCK-521 W1 HK-01：图有五态（§4.4），图例必须同步五态，不再只列三态。
+  it('BLOCK-521 W1：图例覆盖五态且与 STATUS_COLOR 同源', () => {
+    const { container } = render(
+      <OrchestrationGraph tasks={tasks.filter((t) => t.taskId) as never} rootTaskId="root" />,
+    );
+    const legend = container.querySelector('[data-testid="orchestration-legend"]');
+    expect(legend).toBeTruthy();
+    expect(legend?.children.length).toBe(5);
+    const text = legend?.textContent || '';
+    for (const label of ['运行中', '已验收', '待确认', '排队中', '阻塞·失败']) {
+      expect(text).toContain(label);
+    }
+    const swatches = [...(legend?.querySelectorAll('i') || [])]
+      .map((el) => el.style.background)
+      .join('|');
+    expect(swatches).toContain('var(--petri-info)');
+    expect(swatches).toContain('var(--petri-warning)');
+    expect(swatches).not.toContain('#');
+  });
 });

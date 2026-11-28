@@ -10,9 +10,9 @@
    "docs/post-h9-optimization-blueprint-2026-11-10.md"
   ],
   "requireRegistration": true,
-  "documentCount": 675,
-  "lastUpdated": "2026-11-27",
-  "managedMarkdown": 658
+  "documentCount": 676,
+  "lastUpdated": "2026-11-28",
+  "managedMarkdown": 659
  },
  "documents": [
   {
@@ -14074,7 +14074,33 @@
    ],
    "registeredAt": "2026-11-25",
    "notes": "2026-11-25 并行派工队列6 A4 decisionVerifier 裁决留档（msg_39e08fd3c346）：维持 null 不改、与 BLOCK-520 P2 goal-verifier 仅观测钩子边界对齐；纯文档零产品代码。"
+  },
+  {
+   "id": "BLOCK-521",
+   "path": "docs/block521-ui-visual-polish-plan.md",
+   "kind": "work-package",
+   "status": "active",
+   "canonical": true,
+   "truthDomain": "block521-ui-visual-polish",
+   "entrypoint": "docs/README.md",
+   "archivePolicy": "retain_stable_path",
+   "phase": "P0-LAUNCH",
+   "registeredAt": "2026-11-28",
+   "touchSurface": [
+    "docs/block521-ui-visual-polish-plan.md",
+    "docs/ui-productization-audit.md",
+    "acceptance/block521-ui-visual-polish/"
+   ],
+   "sharedBaselines": [],
+   "tags": [
+    "ui-visual-polish",
+    "gate-recovery",
+    "overview-layout",
+    "watermark",
+    "G0"
+   ],
+   "notes": "2026-11-28 UI 精准复核立项（planned，零产品代码，交棒下一位 Agent 开发）：W1 修绿 theme-token-contract（OrchestrationGraph 内联色 12>8+五态图例）与 gate:ui-layout（705>703）/gate:css-modules WARN、解决 ToolActivityDock 浮卡遮挡总览轨迹与高度链路断裂、修复暗色自定义水印反色、9223 补拍最新实机截图；W2 设置/欢迎页构图精修与强调色/focus 收敛。观感零代签、零新依赖、G0 永久 maintained · G1 进行中。 2026-11-28 用户发令「开始 BLOCK-521 W1」启动（active/P0-LAUNCH）：先 W1 五项，HK-01 红绿先行、零新依赖、不放宽棘轮、观感零代签；与 BLOCK-520/HARNESS-INVISIBLE 文件面隔离，基座 merge-base=origin/main=3beb4aa0f。"
   }
  ],
- "lastUpdated": "2026-11-27"
+ "lastUpdated": "2026-11-28"
 }

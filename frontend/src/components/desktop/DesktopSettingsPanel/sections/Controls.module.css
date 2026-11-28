@@ -1,0 +1,10 @@
+/* BLOCK-521 W1 — 设置页文本/按钮控件统一边框语义：一律走 --petri-border-input，
+   替代此前散落的 var(--petri-border) + 字面量 6px 圆角。 */
+.textControl {
+  height: 32px;
+  border: 1px solid var(--petri-border-input);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+  padding: 0 var(--petri-space-2);
+}

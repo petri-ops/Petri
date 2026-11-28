@@ -23,6 +23,7 @@ import {
   toTransparentWatermark,
   validateWatermarkFile,
 } from './watermarkImage';
+import styles from './Controls.module.css';
 
 const MODES: ReadonlyArray<{ value: WatermarkMode; label: string }> = [
   { value: 'none', label: '无' },
@@ -39,14 +40,6 @@ const BUILTIN_LABELS: Readonly<Record<BuiltinWatermarkId, string>> = {
   lotus: '莲',
 };
 
-const controlStyle: React.CSSProperties = {
-  height: 32,
-  borderRadius: 6,
-  border: '1px solid var(--petri-border)',
-  background: 'var(--petri-bg-surface)',
-  color: 'var(--petri-text)',
-  padding: '0 8px',
-};
 
 export function WatermarkControl(): React.ReactElement {
   const {
@@ -112,7 +105,7 @@ export function WatermarkControl(): React.ReactElement {
           id="watermark-mode-input"
           value={builtinWatermarkId(watermarkMode) ? DEFAULT_WATERMARK_MODE : watermarkMode}
           onChange={(event) => setWatermarkMode(event.target.value as WatermarkMode)}
-          style={controlStyle}
+          className={styles.textControl}
         >
           {MODES.map((mode) => (
             <option key={mode.value} value={mode.value}>{mode.label}</option>
@@ -126,7 +119,7 @@ export function WatermarkControl(): React.ReactElement {
               id="watermark-builtin-input"
               value={builtinWatermarkId(watermarkMode) ?? 'mountain'}
               onChange={(event) => setWatermarkMode(toBuiltinWatermarkMode(event.target.value as BuiltinWatermarkId))}
-              style={controlStyle}
+              className={styles.textControl}
             >
               {BUILTIN_WATERMARK_IDS.map((id) => (
                 <option key={id} value={id}>{Object.entries(BUILTIN_LABELS).find(([k]) => k === id)?.[1]}</option>
@@ -158,7 +151,7 @@ export function WatermarkControl(): React.ReactElement {
               style={{ display: 'none' }}
               aria-label="选择水印图片文件"
             />
-            <button type="button" style={controlStyle} onClick={() => fileRef.current?.click()} disabled={busy}>
+            <button type="button" className={styles.textControl} onClick={() => fileRef.current?.click()} disabled={busy}>
               {busy ? '处理中…' : '选择文件'}
             </button>
             <input
@@ -167,9 +160,10 @@ export function WatermarkControl(): React.ReactElement {
               onChange={(event) => setPathDraft(event.target.value)}
               placeholder="图片 data URI 或应用内路径"
               aria-label="水印图片路径"
-              style={{ ...controlStyle, flex: '1 1 220px', minWidth: 180 }}
+              className={styles.textControl}
+              style={{ flex: '1 1 220px', minWidth: 180 }}
             />
-            <button type="button" style={controlStyle} onClick={onApplyPath} disabled={busy}>应用路径</button>
+            <button type="button" className={styles.textControl} onClick={onApplyPath} disabled={busy}>应用路径</button>
           </div>
           {watermarkCustomPath && (
             <span style={{ color: 'var(--petri-text-secondary)', fontSize: 'var(--petri-font-size-sm, 12px)' }}>

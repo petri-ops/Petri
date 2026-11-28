@@ -18,19 +18,29 @@ export interface OrchestrationTask {
   userContent: string;
 }
 
+// BLOCK-521 W1 — 颜色一律走 --petri-* token（BLOCK-413 L-67 棘轮：零内联字面量）。
 const STATUS_COLOR: Record<string, string> = {
-  running: 'var(--petri-info, #2563eb)',
-  done: 'var(--petri-status-success, #16a34a)',
-  stopped: 'var(--petri-text-muted, #6a6a73)',
-  cancelled: 'var(--petri-text-muted, #6a6a73)',
-  error: 'var(--petri-danger, #ef4444)',
+  running: 'var(--petri-info)',
+  done: 'var(--petri-status-success)',
+  stopped: 'var(--petri-text-muted)',
+  cancelled: 'var(--petri-text-muted)',
+  error: 'var(--petri-danger)',
   // item 88 第三波 — wb 状态机五态（§4.4 状态色）：accepted 成功绿 / running 信息蓝 /
   // blocked 阻塞红 / needs-user 等人琥珀 / queued 排队灰。
-  accepted: 'var(--petri-status-success, #16a34a)',
-  blocked: 'var(--petri-danger, #ef4444)',
-  'needs-user': 'var(--petri-warning, #d97706)',
-  queued: 'var(--petri-text-muted, #6a6a73)',
+  accepted: 'var(--petri-status-success)',
+  blocked: 'var(--petri-danger)',
+  'needs-user': 'var(--petri-warning)',
+  queued: 'var(--petri-text-muted)',
 };
+
+/** 图例单一真相：与 STATUS_COLOR 共用色表，不再另写一份 hex fallback。 */
+const STATUS_LEGEND: ReadonlyArray<{ status: string; label: string }> = [
+  { status: 'running', label: '运行中' },
+  { status: 'accepted', label: '已验收' },
+  { status: 'needs-user', label: '待确认' },
+  { status: 'queued', label: '排队中' },
+  { status: 'blocked', label: '阻塞·失败' },
+];
 
 function shortLabel(content: string): string {
   const firstLine = (content || '').split('\n')[0].trim();
@@ -108,7 +118,7 @@ export function projectOrchestration(tasks: OrchestrationTask[], rootTaskId: str
         source: task.parentTaskId,
         target: task.taskId,
         animated: task.status === 'running',
-        style: { stroke: 'var(--petri-border, #ccc)' },
+        style: { stroke: 'var(--petri-border)' },
       });
     } else if (rootTaskId && !task.parentTaskId) {
       edges.push({ id: `e:${rootTaskId}->${task.taskId}`, source: rootTaskId, target: task.taskId });
@@ -129,6 +139,7 @@ export function OrchestrationGraph({ tasks, rootTaskId }: {
         nodes={nodes}
         edges={edges}
         fitView
+        fitViewOptions={{ padding: 0.16 }}
         proOptions={{ hideAttribution: true }}
         nodesDraggable={false}
         nodesConnectable={false}
@@ -136,10 +147,13 @@ export function OrchestrationGraph({ tasks, rootTaskId }: {
       >
         <Background gap={16} />
       </ReactFlow>
-      <div className={styles.legend}>
-        <span className={styles.legendItem}><i style={{ background: 'var(--petri-info, #2563eb)' }} />运行中</span>
-        <span className={styles.legendItem}><i style={{ background: 'var(--petri-status-success, #16a34a)' }} />完成</span>
-        <span className={styles.legendItem}><i style={{ background: 'var(--petri-danger, #ef4444)' }} />失败</span>
+      <div className={styles.legend} data-testid="orchestration-legend">
+        {STATUS_LEGEND.map((entry) => (
+          <span className={styles.legendItem} key={entry.status}>
+            <i style={{ background: STATUS_COLOR[entry.status] }} />
+            {entry.label}
+          </span>
+        ))}
       </div>
     </div>
   );
