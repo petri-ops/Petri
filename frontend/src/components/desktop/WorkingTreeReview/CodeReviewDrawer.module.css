@@ -268,3 +268,10 @@
 .drawerBtnPrimary:hover:not(:disabled) {
   background: rgba(60, 130, 220, 0.38);
 }
+
+/* W2 a11y — 键盘焦点可见：outline:none 的 focus 面补 :focus-visible 回退 */
+.diffPaneTextarea:focus-visible,
+.editorTextarea:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-border-strong);
+  outline-offset: 2px;
+}

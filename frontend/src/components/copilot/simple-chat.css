@@ -927,7 +927,7 @@
 }
 
 .cp-file-ref-code {
-  border-bottom-color: color-mix(in srgb, var(--petri-accent) 42%, transparent 58%);
+  border-bottom-color: var(--petri-border);
   background: transparent;
   font-family: var(--petri-font-mono, monospace);
   font-size: 0.9em;
@@ -3700,7 +3700,7 @@
 .sc-fork-btn:hover:not(:disabled) {
   background: var(--petri-bg-subtle);
   color: var(--petri-text-primary);
-  border-color: var(--petri-accent);
+  border-color: var(--petri-border-strong);
 }
 
 .sc-fork-btn:active:not(:disabled) {
@@ -3722,7 +3722,7 @@
 [data-theme='dark'] .sc-fork-btn:hover:not(:disabled) {
   background: var(--petri-bg-elevated);
   color: var(--petri-text-primary);
-  border-color: var(--petri-accent);
+  border-color: var(--petri-border-strong);
 }
 
 [data-theme='dark'] .cp-panel {
@@ -4456,7 +4456,7 @@
 }
 
 .sc-changes-row-all {
-  color: var(--petri-accent);
+  color: var(--petri-text);
 }
 
 .sc-changes-add {
@@ -4841,7 +4841,7 @@
 }
 
 .sc-tool-resultdata-copy:hover { color: var(--petri-text);
-  border-color: var(--petri-accent);
+  border-color: var(--petri-border-strong);
 }
 
 .sc-tool-resultdata-copy.is-copied {

@@ -206,24 +206,24 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 5525,
-      "bytes": 134972,
-      "sha256": "de041110dc56186cb128f9559d01d5963e443e3df20eac3e42368950fe67e2b1"
+      "bytes": 134950,
+      "sha256": "f1f15e85d2c606847e87ac9d5b18fe6cc99b8e96dce8790cec26e89fe618de11"
     },
     {
       "path": "frontend/src/components/desktop/desktop.css",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 2207,
-      "bytes": 53942,
-      "sha256": "579c61d0a5b59d022f05ed9e958a43d5b43a5f61a99687392cacdcf0cd36ddd7"
+      "lines": 2215,
+      "bytes": 54247,
+      "sha256": "b3eaadb353deb594c622581c813fd17a17fd25d631674496aea4e1415ddab44b"
     },
     {
       "path": "frontend/src/components/svg-editor/SvgEditorViewer.module.css",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1996,
-      "bytes": 40142,
-      "sha256": "e1ea35f1406237270edeba3320be73d23e67becaa12966b6d58994ee3a40124a"
+      "bytes": 40140,
+      "sha256": "dd07af6a5fc2b32648d27bc349bdb9e5496cc6dc8f7408e6c04a0b3446992fd3"
     },
     {
       "path": "frontend/src/components/svg-editor/SvgEditorViewer.tsx",
@@ -246,8 +246,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1401,
-      "bytes": 47143,
-      "sha256": "f78486306cbe3b441703ab11aa3239f5c00fcabeb01c530e0543e274f7e69fdd"
+      "bytes": 47111,
+      "sha256": "c92b25323c589b1617d8b39adc6e60e0e4350186066789c9143d2ff06bb04e20"
     },
     {
       "path": "core/shared-backend/skill-schema.js",
@@ -261,9 +261,9 @@
       "path": "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.css",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 1295,
-      "bytes": 30561,
-      "sha256": "db2d6fa54b0366e2cf8f4a9ae1ab3c8980d078376895ef8006e47c5b07203da6"
+      "lines": 1301,
+      "bytes": 30684,
+      "sha256": "fc02f22426e3ca79c519bc3664aad3edc4259261df625a1c9a8ddb70bd8c9765"
     },
     {
       "path": "core/petri-server/agent-task-store.js",
@@ -437,9 +437,9 @@
       "path": "frontend/src/pages/extensions/styles.module.css",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 914,
-      "bytes": 19075,
-      "sha256": "151fe8ee3dd002d22b41386d663aa748f3a3bf0b3f20a66d4f8aa2220aaf7f9f"
+      "lines": 917,
+      "bytes": 19348,
+      "sha256": "4a055907f0c6cffe3f4bdaf2e8fbc39a5b0b8b8129c6fb794cbef015c334d87f"
     },
     {
       "path": "core/petri-server/mcp/registry/run-plugin-script.js",
@@ -594,7 +594,7 @@
       "sha256": "6919f71b28f189c23816b1572e26d1f8c100dff3ad8b683e707a542c63a4cb5b"
     }
   ],
-  "total": 86771,
+  "total": 86788,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1284,6 +1284,45 @@
       "to": {
         "lines": 1247,
         "bytes": 62563
+      }
+    },
+    {
+      "path": "frontend/src/components/desktop/desktop.css",
+      "reason": "BLOCK-521 W2 a11y：补 :focus-visible 键盘焦点回退（focus 缺口 11文件/14处→0/0）；scripts/ui-design-a11y.mjs 的 FOCUS_GAP_BASELINE.owner 原文明确『补 :focus-visible 规则 + code-size 联动重打』先例，属 a11y 合规增长非装饰性膨胀",
+      "date": "2026-11-29",
+      "from": {
+        "lines": 2207,
+        "bytes": 53942
+      },
+      "to": {
+        "lines": 2215,
+        "bytes": 54247
+      }
+    },
+    {
+      "path": "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.css",
+      "reason": "BLOCK-521 W2 a11y：补 :focus-visible 键盘焦点回退（focus 缺口 11文件/14处→0/0）；scripts/ui-design-a11y.mjs 的 FOCUS_GAP_BASELINE.owner 原文明确『补 :focus-visible 规则 + code-size 联动重打』先例，属 a11y 合规增长非装饰性膨胀",
+      "date": "2026-11-29",
+      "from": {
+        "lines": 1295,
+        "bytes": 30561
+      },
+      "to": {
+        "lines": 1301,
+        "bytes": 30684
+      }
+    },
+    {
+      "path": "frontend/src/pages/extensions/styles.module.css",
+      "reason": "BLOCK-521 W2 a11y：补 :focus-visible 键盘焦点回退（focus 缺口 11文件/14处→0/0）；scripts/ui-design-a11y.mjs 的 FOCUS_GAP_BASELINE.owner 原文明确『补 :focus-visible 规则 + code-size 联动重打』先例，属 a11y 合规增长非装饰性膨胀",
+      "date": "2026-11-29",
+      "from": {
+        "lines": 914,
+        "bytes": 19075
+      },
+      "to": {
+        "lines": 917,
+        "bytes": 19348
       }
     }
   ]

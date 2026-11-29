@@ -1,4 +1,4 @@
-512t. [`block521-ui-visual-polish-plan.md`](./block521-ui-visual-polish-plan.md) — 2026-11-28 **active（BLOCK-521 W1 · UI 门禁回归修复与视觉质感优化 / 已启动）**：先纠偏旧截图误判（六图样水印与测试条已迭代），聚焦当前 `HEAD` 实测真问题——W1 修绿 `theme-token-contract`（`OrchestrationGraph` 内联色 12>8 + 五态图例）与 `gate:ui-layout`（705>703）/`gate:css-modules` WARN、解决 `ToolActivityDock` 遮挡总览轨迹与弹性高度断裂、修复暗色自定义水印反色并补拍 9223 最新截图；W2 欢迎页/设置页构图精修与强调色/focus 收敛。零产品代码改动、零新依赖、观感零代签。G0 永久 maintained · G1 进行中（六序按令推进）。
+512t. [`block521-ui-visual-polish-plan.md`](./block521-ui-visual-polish-plan.md) — 2026-11-28 **active（BLOCK-521 W2 · UI 门禁回归修复与视觉质感优化 / P1 构图质感与静态预算收敛）**：先纠偏旧截图误判（六图样水印与测试条已迭代），聚焦当前 `HEAD` 实测真问题——W1 修绿 `theme-token-contract`（`OrchestrationGraph` 内联色 12>8 + 五态图例）与 `gate:ui-layout`（705>703）/`gate:css-modules` WARN、解决 `ToolActivityDock` 遮挡总览轨迹与弹性高度断裂、修复暗色自定义水印反色并补拍 9223 最新截图；W2 欢迎页/设置页构图精修与强调色/focus 收敛。零产品代码改动、零新依赖、观感零代签。G0 永久 maintained · G1 进行中（六序按令推进）。
 
 512s. [`code-signing-policy.md`](./releases/code-signing-policy.md) — reference：Code signing policy（SignPath 开源签名申请公开页；签名仅覆盖官方 GitHub Release / 官方 OSS 下载渠道产物，构建流水线基于 GitHub Actions）。G0 永久 maintained · G1 进行中（六序按令推进）。
 

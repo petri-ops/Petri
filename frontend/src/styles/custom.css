@@ -950,7 +950,7 @@ html[data-theme='dark'],
   padding: 14px 18px;
   margin: 18px 0;
   background: linear-gradient(135deg, rgba(15, 118, 110, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
-  border: 1px solid color-mix(in srgb, var(--petri-accent) 22%, transparent);
+  border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-lg);
   text-decoration: none !important;
   color: inherit !important;

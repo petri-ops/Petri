@@ -111,3 +111,9 @@
   color: var(--petri-text-tertiary);
   font-size: var(--petri-font-size-xs, 12px);
 }
+
+/* W2 a11y — 键盘焦点可见：outline:none 的 focus 面补 :focus-visible 回退 */
+.input:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-border-strong);
+  outline-offset: 2px;
+}

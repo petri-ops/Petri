@@ -7,7 +7,7 @@ truthDomain: block521-ui-visual-polish
 entrypoint: docs/README.md
 registeredAt: 2026-11-28
 owner: main-agent
-phase: P0-LAUNCH
+phase: P1-W2
 ---
 
 # BLOCK-521 · UI 门禁回归修复与视觉质感优化（plan）

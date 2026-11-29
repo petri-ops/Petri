@@ -111,3 +111,9 @@
     background-color: rgba(255, 200, 0, 0.3);
   }
 }
+
+/* W2 a11y — 键盘焦点可见：outline:none 的 focus 面补 :focus-visible 回退 */
+.cmEditor :global(.cm-editor):focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-border-strong);
+  outline-offset: 2px;
+}

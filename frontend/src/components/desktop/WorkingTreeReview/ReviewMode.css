@@ -347,14 +347,14 @@
   padding: 0 var(--petri-space-3);
   border-radius: var(--petri-radius-sm);
   background: var(--petri-accent-soft);
-  border-color: color-mix(in srgb, var(--petri-accent) 45%, transparent);
-  color: var(--petri-accent);
+  border-color: var(--petri-border);
+  color: var(--petri-text);
   box-shadow: none;
 }
 
 .rvw-inline-edit-btn:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--petri-accent) 24%, transparent);
-  border-color: color-mix(in srgb, var(--petri-accent) 60%, transparent);
+  background: var(--petri-bg-hover);
+  border-color: var(--petri-border-strong);
 }
 
 .rvw-file-stats {
@@ -668,7 +668,7 @@
   flex-shrink: 0;
   border: none;
   background: transparent;
-  color: var(--petri-accent);
+  color: var(--petri-text-muted);
   font-family: inherit;
   padding: var(--petri-space-1) var(--petri-space-3);
   border-radius: var(--petri-radius-md);
@@ -1292,4 +1292,10 @@
 /* staged 栏提交框：与 AI 审阅提交条同构，顶部细线区分 */
 .rvw-commitbox--staged {
   border-top: 1px solid var(--petri-divider);
+}
+
+/* W2 a11y — 键盘焦点可见：outline:none 的 focus 面补 :focus-visible 回退 */
+.rvw-commitbox-input:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-border-strong);
+  outline-offset: 2px;
 }

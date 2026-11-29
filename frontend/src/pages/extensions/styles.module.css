@@ -159,7 +159,7 @@
 }
 
 .filterChip:hover {
-  border-color: var(--petri-accent);
+  border-color: var(--petri-border-strong);
   color: var(--petri-text);
 }
 
@@ -214,7 +214,7 @@
 }
 
 .categoryChip:hover {
-  border-color: var(--petri-accent);
+  border-color: var(--petri-border-strong);
   color: var(--petri-text);
 }
 
@@ -284,7 +284,7 @@
 }
 
 .skillCard:hover {
-  border-color: var(--petri-accent);
+  border-color: var(--petri-border-strong);
   transform: translateY(-2px);
   box-shadow: var(--petri-shadow-menu);
 }
@@ -423,7 +423,7 @@
 }
 
 .detailButton:hover {
-  border-color: var(--petri-accent);
+  border-color: var(--petri-border-strong);
   color: var(--petri-text);
 }
 
@@ -872,7 +872,7 @@
 
 .retryBtn:hover {
   background: var(--petri-hover);
-  border-color: var(--petri-accent); color: var(--petri-text);
+  border-color: var(--petri-border-strong); color: var(--petri-text);
 }
 
 /* ============================================================
@@ -912,3 +912,6 @@
     max-height: 90vh;
   }
 }
+
+/* W2 a11y — focus-visible 键盘焦点回退 */
+.searchInput:focus-visible,.select:focus-visible,.textInput:focus-visible,.numberInput:focus-visible{outline:var(--petri-ring-width) solid var(--petri-border-strong);outline-offset:2px}

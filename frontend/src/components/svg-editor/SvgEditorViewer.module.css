@@ -1944,7 +1944,7 @@
 }
 
 .proposalTitle {
-  color: var(--petri-accent);
+  color: var(--petri-text);
   font-weight: 600;
   letter-spacing: 0.02em;
 }

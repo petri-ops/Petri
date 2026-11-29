@@ -186,7 +186,7 @@
 
 .workbenchCard:hover {
   transform: translateY(-1px);
-  border-color: var(--petri-accent);
+  border-color: var(--petri-border-strong);
 }
 
 .workbenchCardIcon {
@@ -400,7 +400,7 @@
 
 .setupCheckItem:hover {
   transform: translateY(-1px);
-  border-color: var(--petri-accent);
+  border-color: var(--petri-border-strong);
 }
 
 .setupCheckOk {
@@ -465,7 +465,7 @@
 
 .setupSecondary:hover {
   transform: translateY(-1px);
-  border-color: var(--petri-accent);
+  border-color: var(--petri-border-strong);
 }
 
 .setupPrimary:disabled,
@@ -545,7 +545,7 @@
   margin: 0 0 18px;
   padding: 10px 14px;
   border: 1px solid var(--petri-border-card);
-  border-left: 3px solid var(--petri-accent);
+  border-left: 3px solid var(--petri-border-strong);
   border-radius: var(--petri-radius-lg);
   background: var(--petri-bg-surface);
   color: var(--petri-text-secondary);
@@ -597,4 +597,10 @@
 .onboardingStepHint {
   color: var(--petr-color-text-secondary, inherit);
   font-size: var(--petr-font-size-small);
+}
+
+/* W2 a11y — 键盘焦点可见：outline:none 的 focus 面补 :focus-visible 回退 */
+.emptyHomeManualInput:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-border-strong);
+  outline-offset: 2px;
 }

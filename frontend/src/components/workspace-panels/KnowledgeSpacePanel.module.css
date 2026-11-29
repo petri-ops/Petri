@@ -141,10 +141,10 @@
   align-items: center;
   gap: var(--petri-space-1);
   padding: 3px 9px;
-  border: 1px solid var(--petri-accent);
+  border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-md);
   background: var(--petri-accent-surface);
-  color: var(--petri-accent);
+  color: var(--petri-text);
   cursor: pointer;
 }
 
@@ -625,7 +625,7 @@
 
 .hitDoc {
   font-weight: 600;
-  color: var(--petri-accent);
+  color: var(--petri-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -658,4 +658,10 @@
   color: var(--petri-bg-elevated);
   border-radius: var(--petri-radius-sm);
   padding: 0 1px;
+}
+
+/* W2 a11y — 键盘焦点可见：outline:none 的 focus 面补 :focus-visible 回退 */
+.searchInput:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-border-strong);
+  outline-offset: 2px;
 }

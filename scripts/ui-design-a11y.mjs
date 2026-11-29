@@ -77,8 +77,8 @@ export const STATE_MATRIX = Object.freeze(EIGHT_STATES.flatMap((state) => INTERA
 
 /** focus-visible 缺口冻结清单（2026-11-11 当次读数；只减棘轮，新增即红）。 */
 export const FOCUS_GAP_BASELINE = Object.freeze({
-  files: 12,
-  declarations: 16,
+  files: 0,
+  declarations: 0,
   owner: 'UI-D4 / BLOCK-419：需独立切片补 :focus-visible 规则 + code-size 联动重打 + 人眼签字；WIP CSS 零触碰',
 });
 
