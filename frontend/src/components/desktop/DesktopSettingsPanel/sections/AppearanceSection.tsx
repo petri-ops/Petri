@@ -22,7 +22,7 @@ export function AppearanceSection(): React.ReactElement {
   const themeLabel = themePreference === 'system' ? '跟随系统' : themePreference === 'light' ? '日间' : '夜间';
 
   return (
-    <section className="petri-settings-section">
+    <section className="petri-settings-section petri-settings-section--soft">
       <div className="petri-settings-section__heading">
         <h3>外观</h3>
         <p>主题、字号与动效——只影响呈现方式，不改动任何数据。</p>

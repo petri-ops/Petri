@@ -198,7 +198,7 @@ export function ChannelPreferencePanel(): React.ReactElement {
   }
 
   return (
-    <div className={styles.section} data-testid="channel-panel">
+    <div className={`${styles.section ?? ''} petri-settings-section--soft`} data-testid="channel-panel">
       <div className={styles.body}>
           <label className={styles.field}>
             <span>语音渠道（ASR 转写 / TTS 朗读）</span>

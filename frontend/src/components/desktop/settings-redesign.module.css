@@ -269,18 +269,25 @@
   overflow-y: auto;
   padding: 16px 28px 64px;
   background: var(--petri-bg-canvas);
-  /* 边框只包内容区（参考 reference/ZCode SettingsPage.tsx:1697 —— 左栏 aside 无边框，
-     内容区才是 border + rounded 卡片）。 */
-  /* 内容卡片边框：divider 是 border 55% 透明（白底等效 #f2f2f3，肉眼不可见），
-     改用同属门禁白名单的 border-input（=border-strong），卡片边界才立得住。 */
-  border: 1px solid var(--petri-border-input);
-  border-radius: var(--petri-radius-lg);
-  margin: 8px 14px 14px 0;
+  /* BLOCK-521 W2 owner 裁决 B 方案：去整页外框，改由少字段分区（外观/语音）
+     自带轻量底色卡；大框包空字段的视觉负担退场，IA/分区顺序/控件语义零改。 */
 }
 
 [role='dialog'][aria-label='设置'] :global(.petri-settings-content) > * {
   max-width: 720px;
   margin-inline: auto;
+}
+
+/* BLOCK-521 W2 B 方案：少字段分区轻量底色卡（外观/语音），标题左对齐加权。 */
+[role='dialog'][aria-label='设置'] :global(.petri-settings-content) > :global(.petri-settings-section--soft) {
+  padding: 16px 20px 4px;
+  background: var(--petri-bg-subtle);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+}
+
+[role='dialog'][aria-label='设置'] :global(.petri-settings-content) > :global(.petri-settings-section--soft) > :global(.petri-settings-section__heading) h3 {
+  font-weight: 700;
 }
 
 /* UI-703 宽表头可达性豁免（W8 实机腿发现，2026-11-17）：兜底帽（上方 720px）把
