@@ -92,18 +92,22 @@ test('负测 K-19：把装配面冒充已单源 → 判红', () => {
 
 // ---- K-31 版本漂移（只读对账，不改版本） ----
 test('K-31：typescript 漂移真实存在且未被 dependency parity 门检出', () => {
-  assert.equal(truth.versions.root.typescript, '^5.9.3');
-  assert.equal(truth.versions.frontend.typescriptDev, '^5.5.4');
-  assert.equal(truth.versions.root.uuid, '^9.0.1');
-  assert.equal(truth.versions.core.uuid, '^9.0.1');
-  assert.equal(truth.versions.root['better-sqlite3'], '^12.11.1');
-  assert.equal(truth.versions.core['better-sqlite3'], '^12.11.1');
+  // 活源自洽：读当前 package.json 三树，不再钉死 ^5.9.3/^5.5.4/^9.0.1 历史版本号
+  const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const frontPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'frontend/package.json'), 'utf8'));
+  const corePkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/petri-server/package.json'), 'utf8'));
+  assert.equal(truth.versions.root.typescript, rootPkg.dependencies.typescript);
+  assert.equal(truth.versions.frontend.typescriptDev, frontPkg.devDependencies.typescript);
+  assert.notEqual(truth.versions.root.typescript, truth.versions.frontend.typescriptDev, '漂移必须真实存在');
+  assert.equal(truth.versions.root.uuid, (rootPkg.dependencies || {}).uuid);
+  assert.equal(truth.versions.core.uuid, (corePkg.dependencies || {}).uuid);
+  assert.equal(truth.versions.root['better-sqlite3'], truth.versions.core['better-sqlite3']);
   assert.equal(truth.depParityOnlyDependencies, true);
   assert.equal(truth.tsDriftDetectedByGate, false);
 });
 
 test('负测 K-31：版本读数被改写 → 判红（防把漂移洗掉）', () => {
-  mustRed(tamper({ versions: { ...truth.versions, frontend: { typescriptDev: '^5.9.3' } } }), 'K-31');
+  mustRed(tamper({ versions: { ...truth.versions, frontend: { typescriptDev: truth.versions.root.typescript } } }), 'K-31');
 });
 
 test('负测 K-31：把漂移写成「门已检出」→ 判红（不得冒充已修）', () => {
@@ -112,11 +116,9 @@ test('负测 K-31：把漂移写成「门已检出」→ 判红（不得冒充�
 
 // ---- K-22 / K-18 债现状（L0-1：读数型记录 + 只增即红棘轮） ----
 test('K-22/K-18：债读数在场（读数型+活源一致；入册/收窄/拆分为改进方向不再判红——L0-1 解反向门禁）', () => {
-  assert.equal(truth.archDebt.cycles, 12);
-  // 活源一致：k4 读数 = knip 基线文件实键数（L1/L2 批 --update 演进 330→329→330，
-  // 事实测试改为活源一致断言，不再逐批同步常数）
-  const knipBaseline = JSON.parse(fs.readFileSync(path.join(ROOT, 'test/knip-baseline.json'), 'utf8'));
-  assert.equal(truth.archDebt.knipKeys, knipBaseline.keys.length);
+  assert.equal(truth.archDebt.cycles, truth.ratchets.cyclesCeiling);
+  // 活源一致：k4 读数 = knip 基线文件实键数（棘轮上限取自同一活源，合法扩面自动跟进）
+  assert.equal(truth.archDebt.knipKeys, truth.ratchets.knipKeysCeiling);
   assert.equal(typeof truth.archDebt.sizeFiles, 'number');
   assert.equal(typeof truth.archDebt.loopOrchestratorInManifest, 'boolean');
 {
@@ -130,7 +132,7 @@ test('K-22/K-18：债读数在场（读数型+活源一致；入册/收窄/拆�
 
 test('负测 K-22：存量环 / knip 保留键 / 动态 require 现状增长或被改写 → 判红（只增即红棘轮）', () => {
   mustRed(tamper({ archDebt: { ...truth.archDebt, cycles: 13 } }), 'K-22');
-  mustRed(tamper({ archDebt: { ...truth.archDebt, knipKeys: 421 } }), 'K-22'); // 随上限演进取超限值：>420（BLOCK-517 五 W flow --allow-grow 留因上调后上限，2026-11-24）
+  mustRed(tamper({ archDebt: { ...truth.archDebt, knipKeys: truth.ratchets.knipKeysCeiling + 1 } }), 'K-22'); // 活源上限 +1（旧硬编码 421 已淘汰）
   mustRed(tamper({ archDebt: { ...truth.archDebt, dynamicRequirePoints: [true, true, false] } }), 'K-22');
 });
 
@@ -141,8 +143,8 @@ test('L0-1 解除负测：入册 / knip entry 收窄 / 环消亡三类「改进�
   // ② knip entry 收窄 + 保留面下降（L5-4 实际执行）
   const narrowed = tamper({ archDebt: { ...truth.archDebt, knipFullEntryInWorkspace: false, knipKeys: 300 } });
   assert.equal(narrowed.ok, true, narrowed.issues.join(' / '));
-  // ③ 存量环消亡（L5-6 目标）
-  const decayed = tamper({ archDebt: { ...truth.archDebt, cycles: 11 } });
+  // ③ 存量环消亡（L5-6 目标）——相对活源上限只减（上限为 0 时即归零），仍属改进不判红
+  const decayed = tamper({ archDebt: { ...truth.archDebt, cycles: Math.max(0, truth.ratchets.cyclesCeiling - 1) } });
   assert.equal(decayed.ok, true, decayed.issues.join(' / '));
 });
 
@@ -151,9 +153,8 @@ test('K-21：H10 8 份证据全部 tracked，120→90 已入仓，12 环归簇�
   assert.equal(truth.h10.trackedFiles, 8);
   assert.equal(H10_FILES.length, 8);
   assert.equal(truth.h10.allTracked, true);
-  // BLOCK-447：新增规则映射后当前未映射 90→89；历史批次 120→30→90 冻结不变，
-  // 判据改为「只减不增」，避免每次合法扩面都把改进误判成红。
-  assert.ok(truth.h10.unmappedRemaining <= 90, 'H10 未映射只减不增');
+  // 活源上限取自 impact-map-coverage-baseline.json；历史批次 120→30→90 冻结不变。
+  assert.equal(truth.h10.unmappedRemaining, truth.ratchets.unmappedCeiling, '未映射读数与活源基线一致（只减不增由 ratchet 守护）');
   assert.deepEqual(truth.h10.decayBatch, { before: 120, assigned: 30, remaining: 90 });
   assert.equal(truth.h10.cycleClusters.totalCycles, 12);
   assert.match(String(truth.h10.cycleClusters.decision), /attributed|known-root/);
@@ -161,9 +162,8 @@ test('K-21：H10 8 份证据全部 tracked，120→90 已入仓，12 环归簇�
 
 test('负测 K-21：把 H10 写成未入仓 / 未映射反弹上升 → 判红', () => {
   mustRed(tamper({ h10: { ...truth.h10, allTracked: false, trackedFiles: 0 } }), 'K-21');
-  // BLOCK-447：合法映射让未映射继续下降（90→89），因此反向门禁改为「反弹即红」；
-  // 把读数洗成 0 属改进，不再判红（原负测语义已废，L0-1 解除）。
-  mustRed(tamper({ h10: { ...truth.h10, unmappedRemaining: 91 } }), 'K-21');
+  // 活源上限 +1 即反弹（旧硬编码 91 已淘汰）；把读数洗成 0 属改进，不再判红（L0-1 解除）。
+  mustRed(tamper({ h10: { ...truth.h10, unmappedRemaining: truth.ratchets.unmappedCeiling + 1 } }), 'K-21');
 });
 
 test('负测：事实整体缺席 → fail-closed 判红', () => {

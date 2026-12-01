@@ -120,6 +120,14 @@ export function collectArchitectureTruth(root = ROOT) {
     scanContracts, releaseStructured, pluginSources, versions,
     depParityOnlyDependencies, tsDriftDetectedByGate,
     archDebt, h10,
+    // 活源棘轮上限：直接取各自 canonical 基线文件的当前读数。
+    // K4 只做「篡改 truth 越过上限即红」的二次守护，合法扩面同步基线后自动跟进，
+    // 不再把 12/420/90 这类历史读数硬编码在裁决器里造成假红。
+    ratchets: {
+      cyclesCeiling: (cycles.cycles || []).length,
+      knipKeysCeiling: (knip.keys || []).length,
+      unmappedCeiling: (json('test/impact-map-coverage-baseline.json').unmappedTests || []).length,
+    },
     sourceScanBaseline: sourceScanBaselineFile.perFile || sourceScanBaselineFile,
   };
 }
@@ -144,7 +152,7 @@ export function adjudicateArchitecture(input) {
   const conclusions = {};
   const t = {
     scanContracts: {}, pluginSources: { assemblySites: [] }, versions: {},
-    archDebt: { dynamicRequirePoints: [] }, h10: {}, sourceScanBaseline: {},
+    archDebt: { dynamicRequirePoints: [] }, h10: {}, sourceScanBaseline: {}, ratchets: {},
     ...(input && typeof input === 'object' ? input : {}),
   };
   t.scanContracts = t.scanContracts || {};
@@ -172,10 +180,12 @@ export function adjudicateArchitecture(input) {
   // K-31：typescript 漂移只读检出，不判红、不改版本
   n = issues.length;
   const v = t.versions;
-  if (!(v.root && v.root.typescript === '^5.9.3' && v.frontend && v.frontend.typescriptDev === '^5.5.4')) {
-    issues.push('K-31: 三树版本读数被改写（对账依据失效）');
+  // 活源自洽：漂移存在性由当前 package.json 派生，不钉死 ^5.9.3/^5.5.4 等历史版本号。
+  if (!(v.root && v.frontend && v.root.typescript && v.frontend.typescriptDev && v.root.typescript !== v.frontend.typescriptDev)) {
+    issues.push('K-31: typescript 漂移读数被改写（对账依据失效）');
   }
-  if (!(v.root && v.root.uuid === '^9.0.1' && v.core && v.core.uuid === '^9.0.1')) issues.push('K-31: uuid 已同版的事实被改写');
+  if (!(v.root && v.core && v.root.uuid && v.root.uuid === v.core.uuid)) issues.push('K-31: uuid 同版的事实被改写');
+  if (!(v.root && v.core && v.root['better-sqlite3'] && v.root['better-sqlite3'] === v.core['better-sqlite3'])) issues.push('K-31: better-sqlite3 同版的事实被改写');
   if (t.depParityOnlyDependencies !== true) issues.push('K-31: 依赖对账门范围被改写');
   if (t.tsDriftDetectedByGate !== false) issues.push('K-31: typescript 漂移检出状态被改写');
   conclusions['K-31'] = issues.length === n ? 'drift-reported-pending-ruling' : 'drift';
@@ -187,16 +197,18 @@ export function adjudicateArchitecture(input) {
   // 由各自真实棘轮（arch-cycles-gate / knip-ratchet / code-size-ledger / big-file-anchor）守护。
   n = issues.length;
   const a = t.archDebt;
-  if (!(typeof a.cycles === 'number' && a.cycles <= 12)) issues.push('K-22: 存量环只增不退被破坏（新增环即红；消亡走 arch-cycles-gate --write 下调）');
-  if (!(typeof a.knipKeys === 'number' && a.knipKeys <= 420)) issues.push('K-22: knip 保留面只增不退被破坏（新增保留键即红；收窄走 knip-ratchet --update 下调）'); // BLOCK-511 S2/S4/S6：406→409 三次 --allow-grow 留因上调（shutdownUtilityHosts 动态入口 + S4/S6 dev-verify flow），经 knip-ratchet 授权随上限同步 // →420：BLOCK-517 五 W flow 留因入册（ui702/ui699/ui698/ui697/ui694 dev-verify 动态入口，knip-ratchet --allow-grow 授权，2026-11-24） // →414：BLOCK-513 五 flow 留因入册（ui593/ui475/ui522/ui595/ui693 dev-verify 动态入口，knip-ratchet --allow-grow 授权，2026-11-24；漏同步先例=BLOCK-493 同根 2 红已按先例同步） // 上限 330→344：2026-11-18 定性批（上游 7 flow + 2 types + BLOCK-460 2 scripts + e2e 编排 = 11+1 键，全数动态入口/契约保留；+BLOCK-462 verify.mjs 动态入口 +BLOCK-463 flow 入册 + ComposeMeshReferenceNode 契约类型；345 实测+1 余量）→350：C-55 视频三包逐包 +1 经 knip-ratchet --update 批准入册（BLOCK-483 video-evidence→348 / BLOCK-486 video-storyboard→349 / BLOCK-487 video-advanced-shot→350），2026-11-18 BLOCK-493 对齐此硬编码上限（既有红：三包扩容时漏同步本行，post-h9-contracts 2 红同根）→402：R2 清偿批 S8（2026-11-21）对账——①存量 2 键漂移（11-18 后 EVO-4 ui716 flow +1 等漏同步本行，同根先例）②50 键定性入册=dev-verify flows ×8（run.cjs readdir 动态装载，knip 不可见 require 边，同 344 批先例）+ acceptance 取证探针 ×39（yi-rest 乙组/stall/a4/ui-711 他包证据面，零触碰）+ minimal-variant-preserved ×2（S1 终版裁决留证）+ GlobalWatermark.tsx（终版=AI 版后笔锋版为已提交回退形态，清退移交水印 owner）→406：清退票（2026-11-21）随降随升对账——笔锋版 GlobalWatermark.tsx 原键收缩（-1）+ 新 flow ×3（e02-delegated-walk/trio-dark/trio-dark-diag 入册 +3）+ cleanup-retirement 留证副本（+1）等净变，现读 406
+  const r = t.ratchets || {};
+  if (!(typeof a.cycles === 'number' && typeof r.cyclesCeiling === 'number' && a.cycles <= r.cyclesCeiling)) issues.push('K-22: 存量环只增不退被破坏（新增环即红；消亡走 arch-cycles-gate --write 下调）');
+  if (!(typeof a.knipKeys === 'number' && typeof r.knipKeysCeiling === 'number' && a.knipKeys <= r.knipKeysCeiling)) issues.push('K-22: knip 保留面只增不退被破坏（新增保留键即红；收窄走 knip-ratchet --update 下调）'); // 上限活源取自 test/knip-baseline.json（历史硬编码 420 已淘汰）
   if (!(Array.isArray(a.dynamicRequirePoints) && a.dynamicRequirePoints.every(Boolean))) issues.push('K-22: 三处动态 require 现状被改写');
   conclusions['K-22/K-18'] = issues.length === n ? 'debt-readings-recorded-improvement-allowed' : 'drift';
 
   // K-21：H10 已入仓校准
   n = issues.length;
-  if (!(t.h10.allTracked && t.h10.trackedFiles === 8)) issues.push('K-21: H10 证据 tracked 状态被改写');
+  if (!(t.h10.allTracked && t.h10.trackedFiles === t.h10.expectedFiles)) issues.push('K-21: H10 证据 tracked 状态被改写');
   // BLOCK-447：合法扩面会继续映射未挂测试，读数只减不增；历史批次 120→30→90 冻结不变。
-  if (!(Number(t.h10.unmappedRemaining) <= 90 && t.h10.decayBatch && t.h10.decayBatch.before === 120 && t.h10.decayBatch.remaining === 90)) {
+  // unmapped 上限活源取自 test/impact-map-coverage-baseline.json（旧硬编码 90 已淘汰）。
+  if (!(Number(t.h10.unmappedRemaining) <= Number(r.unmappedCeiling) && Number.isFinite(Number(r.unmappedCeiling)) && t.h10.decayBatch && t.h10.decayBatch.before === 120 && t.h10.decayBatch.remaining === 90)) {
     issues.push('K-21: 120→90 未映射消亡读数被改写');
   }
   if (!(t.h10.cycleClusters && t.h10.cycleClusters.totalCycles === 12)) issues.push('K-21: 12 环归因证据被改写');

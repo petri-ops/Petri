@@ -88,8 +88,12 @@ test('documentation changes select docs governance without scientific tests', ()
 });
 
 test('stored acceptance evidence selects its reader and never blocks on unmapped paths', () => {
+  // 只枚举实际落盘的 evidence.json：acceptance/ 下的新目录可能尚未产出证据，
+  // 把不存在的文件当「应映射的生产路径」会让本测试随每次新目录登记而假红。
   const trees = readdirSync(new URL('../acceptance/', import.meta.url), { withFileTypes: true })
-    .filter((entry) => entry.isDirectory()).map((entry) => `acceptance/${entry.name}/evidence.json`);
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => `acceptance/${entry.name}/evidence.json`)
+    .filter((rel) => existsSync(new URL(`../${rel}`, import.meta.url)));
   assert.ok(trees.length > 0);
   assert.deepEqual(resolveImpact(trees).unknown, []);
 

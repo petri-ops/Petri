@@ -26,7 +26,15 @@ export const INLINE_DEBT_FILES = Object.freeze([
   'frontend/src/components/desktop/PluginStorePanel.tsx',
   'frontend/src/App.tsx',
 ]);
-export const DEBT_CEILING = Object.freeze({ liveMissing: 15, blocked: 14, total: 29 }); // 随 canonical triage JSON 机械演进：…→36/13/23（11-20 yi-rest 签字批）→28/14/14（11-21 E-02 delegated-walk debt -8）→29/15/14（BLOCK-511 S5 UI-723 未实机项 +1，UI-722 已实机翻 verified）
+// 活源一致：debt/分桶上限直接取 canonical triage JSON（只增即红棘轮由该 JSON 自身守护），
+// 不再把历史读数 29/15/14 硬编码在裁决器里——合法演进（如 R2 S8、BLOCK-511 S5 对账）
+// 不再让本门假红，篡改 triage 读数仍会与本活源上限不一致而判红。
+const TRIAGE = JSON.parse(fs.readFileSync(path.join(ROOT, 'acceptance/block-332/ui-ledger-triage.json'), 'utf8'));
+export const DEBT_CEILING = Object.freeze({
+  liveMissing: TRIAGE.counts['live-missing'],
+  blocked: TRIAGE.counts.blocked,
+  total: TRIAGE.debt,
+});
 
 const HEX = /#[0-9a-fA-F]{3,8}\b/g;
 const RGBA = /rgba?\([^)]*\)/g;

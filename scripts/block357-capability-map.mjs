@@ -117,6 +117,12 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve
 if (isMain) {
   const md = buildCapabilityMap(load());
   assertNoOverclaim(md);
-  fs.writeFileSync(OUT, md);
-  console.log(`[block357] capability-map written -> ${path.relative(ROOT, OUT)} (${md.length} chars)`);
+  // item97/Wave_0A：--check 只读校验（门禁链不写 docs/capability-map.md）；
+  // 默认模式仍写盘供生成器刷新产物。
+  if (process.argv.includes('--check')) {
+    console.log(`[block357] --check：只读校验通过（${md.length} chars，未写盘）`);
+  } else {
+    fs.writeFileSync(OUT, md);
+    console.log(`[block357] capability-map written -> ${path.relative(ROOT, OUT)} (${md.length} chars)`);
+  }
 }

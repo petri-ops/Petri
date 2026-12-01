@@ -118,10 +118,14 @@ function runEslintUnsuppressed() {
     const eslintBin = path.join(ROOT, 'node_modules', 'eslint', 'bin', 'eslint.js');
     // 自定义计数 formatter（内建 json 会带全文件 source，实测 11MB+ 直接爆内存/管道）
     const fmt = path.join(ROOT, 'scripts', 'lib', 'eslint-counts-formatter.cjs');
+    // item97/Wave_0A：必须用独立缓存目录。eslint 缓存 key 不含 suppressions-location，
+    // 与 quality:lint 共用 node_modules/.cache/petri-eslint/.eslintcache 会读到「带抑制表」
+    // 的结果，使空抑制表的逐条计数失真（假绿/假红）。隔离后本门缓存只对应空抑制表语义。
+    const ledgerCache = path.join(ROOT, 'node_modules', '.cache', 'petri-eslint-ledger', '.eslintcache');
     let out;
     try {
       out = execFileSync(process.execPath, [eslintBin, '.', '--format', fmt,
-        '--cache', '--cache-location', path.join(ROOT, 'node_modules', '.cache', 'petri-eslint', '.eslintcache'), '--cache-strategy', 'content',
+        '--cache', '--cache-location', ledgerCache, '--cache-strategy', 'content',
         '--suppressions-location', emptySuppressions], {
         cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 900000,
       });

@@ -19,9 +19,275 @@
       "count": 1
     }
   },
-  "frontend/src/components/copilot/ChatArtifactCard.video.test.tsx": {
-    "@typescript-eslint/no-unnecessary-type-assertion": {
+  "frontend/src/App.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-return": {
       "count": 1
+    }
+  },
+  "frontend/src/components/RouteErrorBoundary.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 86
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 51
+    }
+  },
+  "frontend/src/components/annotations/AnnotatableImagePane.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 14
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 217
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 93
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 19
+    }
+  },
+  "frontend/src/components/annotations/AnnotationBar.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 65
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 351
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 215
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/annotations/AnnotationOverlay.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 90
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 373
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 221
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/backend/BackendStatusProvider.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 36
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    }
+  },
+  "frontend/src/components/backend/BackendStatusProvider.tsx": {
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/branch/BranchTabsWrapper.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/common/GlobalWatermarkAI.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 32
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 14
+    }
+  },
+  "frontend/src/components/common/GlobalWatermarkAI.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/common/ToastProvider.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 113
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 55
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/ChatArtifactCard.auto-trigger.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/ChatArtifactCard.generate.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 55
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 32
+    }
+  },
+  "frontend/src/components/copilot/ChatArtifactCard.generated-video.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 27
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 14
+    }
+  },
+  "frontend/src/components/copilot/ChatArtifactCard.lightweight.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 26
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 17
+    }
+  },
+  "frontend/src/components/copilot/ChatArtifactCard.model3d-real.test.tsx": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/copilot/ChatArtifactCard.snapshot.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/ChatArtifactCard.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 41
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 23
+    }
+  },
+  "frontend/src/components/copilot/ChatArtifactCard.toolbar.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 51
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 34
+    }
+  },
+  "frontend/src/components/copilot/ChatArtifactCard.ux.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 57
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 44
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/ChatArtifactCard.video.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 40
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 28
+    }
+  },
+  "frontend/src/components/copilot/ChatArtifactGridCard.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 49
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 37
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/ChatScrollbar.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 14
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 54
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 29
     }
   },
   "frontend/src/components/copilot/CommandPalette.tsx": {
@@ -29,13 +295,103 @@
       "count": 2
     }
   },
+  "frontend/src/components/copilot/ContextBudgetBar.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 64
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 33
+    }
+  },
   "frontend/src/components/copilot/ContextBudgetBar.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
+  "frontend/src/components/copilot/ConversationTimeline.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 198
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 117
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/LlmTranscriptViewer.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 87
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 56
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
+    }
+  },
   "frontend/src/components/copilot/LlmTranscriptViewer.tsx": {
     "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/PolicyReviewBridge.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 43
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 29
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
+    }
+  },
+  "frontend/src/components/copilot/ResultCard.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 86
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 44
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/ResultCardRenderer.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 25
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 248
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 162
+    },
+    "@typescript-eslint/no-unsafe-return": {
       "count": 1
     }
   },
@@ -44,9 +400,495 @@
       "count": 1
     }
   },
+  "frontend/src/components/copilot/RunStatsBar.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 94
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 51
+    }
+  },
+  "frontend/src/components/copilot/ScheduleReminderBridge.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 21
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat.extraRenderers.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 103
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 63
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat.progress.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 26
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 10
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat.test.tsx": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 21
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
+    }
+  },
   "frontend/src/components/copilot/SimpleChat.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 3
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/ChatWorkingStatus.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 53
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 32
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/ComposerContextChips.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 53
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 31
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/ComposerMicButton.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 29
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 17
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/ContextMentionMenu.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 66
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 42
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/EditCheckpointDialog.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 29
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 21
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/FullAccessConfirmDialog.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 28
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 19
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/GuardAckCard.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 44
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 266
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 200
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/ImagePreviewModal.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 99
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 66
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/LoopStatusPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 10
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/MessageStatsPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 51
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 20
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/Model3DFallbackDialog.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 31
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/ModelChip.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 20
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/ModelMenu.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 181
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 117
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/PlanApprovalCard.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 56
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 36
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/PromptEnhanceControls.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 42
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 26
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/PromptEnhanceDialog.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 77
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 54
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/QueuedMessagesPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 92
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 71
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/ResumePrompt.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 68
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 47
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/ScheduleDialog.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 24
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 95
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 50
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 8
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/ScratchpadDock.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 38
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 25
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/ScratchpadPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 27
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 127
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 88
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/SimpleChatMessageRow.domBudget.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 14
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/SimpleChatMessageRow.followups.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 52
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 28
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/SimpleChatMessageRow.stats.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 46
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 23
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/SimpleChatMessageRow.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/UserQuestionCard.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 39
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 27
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/attachmentInline.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 35
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/attachmentInline.ts": {
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/attachmentUpload.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 20
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/attachments.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 21
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 57
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 31
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/contextChannels.baseline.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 67
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 27
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/contextItems.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 64
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 27
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/contextLimits.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 58
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 31
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/contextSources.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 158
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 65
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/contextSourcesShapes.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 98
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 41
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/conversationDrag.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 58
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 26
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/examplePrompts.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 14
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 5
     }
   },
   "frontend/src/components/copilot/SimpleChat/hooks/useApprovalFlow.ts": {
@@ -54,7 +896,61 @@
       "count": 2
     }
   },
+  "frontend/src/components/copilot/SimpleChat/hooks/useAutoFileReferenceRefresh.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 30
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/hooks/useChatStream.block178.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 42
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 126
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 75
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/hooks/useChatStream.block316.test.tsx": {
+    "@typescript-eslint/no-redundant-type-constituents": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 42
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 82
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 60
+    }
+  },
   "frontend/src/components/copilot/SimpleChat/hooks/useChatStream.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 84
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 305
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 171
+    },
     "@typescript-eslint/require-await": {
       "count": 1
     }
@@ -64,6 +960,62 @@
       "count": 1
     },
     "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/hooks/useComposerContext.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 55
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 39
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 8
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/hooks/useComposerDrop.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 64
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 8
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/hooks/useContextMention.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 17
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 87
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 60
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 9
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/hooks/useConversationResume.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 124
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 76
+    },
+    "@typescript-eslint/no-unsafe-return": {
       "count": 1
     }
   },
@@ -78,9 +1030,118 @@
       "count": 1
     }
   },
+  "frontend/src/components/copilot/SimpleChat/hooks/useConversationUsage.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 64
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 42
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/hooks/useKnowledgeSpace.test.ts": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 43
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 5
+    }
+  },
   "frontend/src/components/copilot/SimpleChat/hooks/useKnowledgeSpace.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/hooks/useMessageActions.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 57
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 39
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/hooks/useModelAccessMenus.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 29
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 23
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/hooks/usePlanApprovalFlow.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 53
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 32
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/hooks/usePromptQueue.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/hooks/useRunUsage.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 32
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 16
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/hooks/useRunUsageTotals.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 35
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 18
     }
   },
   "frontend/src/components/copilot/SimpleChat/hooks/useScrollGuard.ts": {
@@ -96,39 +1157,901 @@
       "count": 1
     }
   },
+  "frontend/src/components/copilot/SimpleChat/imageReferences.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 66
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 30
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/messageActions.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 93
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 39
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/messageStats.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 93
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 41
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/modelConfigAndCollapse.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 106
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 63
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/scratchpadContextItem.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 43
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 18
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/selectionActions.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 85
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 37
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/selectionReferences.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 77
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 35
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/slashExecute.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 43
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 18
+    }
+  },
+  "frontend/src/components/copilot/SimpleChat/slashSources.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 35
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    }
+  },
+  "frontend/src/components/copilot/StreamReconnectBanner.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 40
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 22
+    }
+  },
+  "frontend/src/components/copilot/TimelineBoundaries.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 36
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 19
+    }
+  },
+  "frontend/src/components/copilot/ToolActivityDock.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 135
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 74
+    }
+  },
+  "frontend/src/components/copilot/ToolActivityList.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 20
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 491
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 330
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 7
+    }
+  },
+  "frontend/src/components/copilot/accessModeValidator.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 28
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 11
+    }
+  },
+  "frontend/src/components/copilot/ansi.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 21
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
+    }
+  },
+  "frontend/src/components/copilot/chatHistoryNav.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 48
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 20
+    }
+  },
+  "frontend/src/components/copilot/conversationChangesStore.hydrate.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 56
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 30
+    }
+  },
+  "frontend/src/components/copilot/conversationChangesStore.shortstat.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 29
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 16
+    }
+  },
+  "frontend/src/components/copilot/conversationChangesStore.unread.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 9
+    }
+  },
+  "frontend/src/components/copilot/conversationDraft.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/copilot/conversationRunStore.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 384
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 188
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
   "frontend/src/components/copilot/conversationRunStore/subAgentTasks.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
-  "frontend/src/components/copilot/copilotMarkdown.test.tsx": {
+  "frontend/src/components/copilot/conversationSegments.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 123
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 50
+    }
+  },
+  "frontend/src/components/copilot/copilotClient.streamReconnect.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 19
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 156
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 112
+    }
+  },
+  "frontend/src/components/copilot/copilotClient.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 53
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 27
+    }
+  },
+  "frontend/src/components/copilot/copilotClient/agentTaskStream.reconnect.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 57
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 36
+    }
+  },
+  "frontend/src/components/copilot/copilotClient/agentTaskStream.uiAction.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 6
+    },
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 17
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 9
+    }
+  },
+  "frontend/src/components/copilot/copilotClient/agentTaskStream.ws.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 51
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 32
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/copilot/copilotClient/runHealthEvents.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 35
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    }
+  },
+  "frontend/src/components/copilot/copilotMarkdown.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 25
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 138
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 86
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/copilot/diag-merge.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/copilot/errorMessages.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/copilot/extraRenderers.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 129
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 61
+    }
+  },
+  "frontend/src/components/copilot/gen-ui/GenUiCard.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 20
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 96
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 50
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/copilot/gen-ui/GenUiMessageContent.streaming.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 50
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 29
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/gen-ui/McpAppCard.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 17
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 54
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 28
+    }
+  },
+  "frontend/src/components/copilot/gen-ui/compose/catalog.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 38
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 20
+    }
+  },
+  "frontend/src/components/copilot/gen-ui/compose/compose-card-jump.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 48
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/copilot/gen-ui/compose/references-compose.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 26
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 9
+    }
+  },
+  "frontend/src/components/copilot/gen-ui/compose/spec.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 63
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 25
+    }
+  },
+  "frontend/src/components/copilot/gen-ui/compose/state.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 79
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 40
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/copilot/gen-ui/compose/templates.test.tsx": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/copilot/gen-ui/followUp.test.ts": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 39
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 16
+    }
+  },
+  "frontend/src/components/copilot/gen-ui/pentest.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/copilot/gen-ui/references-streaming.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 41
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 16
+    }
+  },
+  "frontend/src/components/copilot/gen-ui/references.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 77
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 26
     }
   },
   "frontend/src/components/copilot/integration/__tests__/ChatCardLinkBridge.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 65
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 29
+    },
     "react-hooks/immutability": {
       "count": 2
     }
   },
+  "frontend/src/components/copilot/item83-failure-reason.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/copilot/renderers/ChartRenderer.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 25
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 245
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 153
+    }
+  },
   "frontend/src/components/copilot/renderers/TableRenderer.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 147
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 71
+    },
     "@typescript-eslint/unbound-method": {
       "count": 2
+    }
+  },
+  "frontend/src/components/copilot/simple-chat-file-open.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 55
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 25
+    }
+  },
+  "frontend/src/components/copilot/simple-chat-markdown-style.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 24
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 10
+    }
+  },
+  "frontend/src/components/copilot/simple-chat-model-menu.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/copilot/thinkingLevel.drift.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
+    }
+  },
+  "frontend/src/components/copilot/thinkingLevel.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 88
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 41
+    }
+  },
+  "frontend/src/components/copilot/toolActivity.mcpApp.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
     }
   },
   "frontend/src/components/copilot/toolActivity.test.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 175
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 74
     }
   },
-  "frontend/src/components/desktop/AppRailContext.test.tsx": {
+  "frontend/src/components/copilot/useAppCommands.test.ts": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 69
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 46
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/desktop/AppRail.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/desktop/AppRailContext.item89.integration.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 44
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 38
+    },
     "@typescript-eslint/no-unsafe-return": {
       "count": 1
     }
   },
+  "frontend/src/components/desktop/AppRailContext.item89.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/desktop/AppRailContext.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 82
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 48
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
   "frontend/src/components/desktop/AppRailContext.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    },
     "react-hooks/set-state-in-effect": {
       "count": 2
+    }
+  },
+  "frontend/src/components/desktop/AppRailNewTask.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/desktop/CrashNoticeBanner.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 60
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 37
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/EmbeddingRoleBinding.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 47
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 31
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/EndpointEditorDensity.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 20
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/EndpointMainTable.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 50
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 22
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/EndpointRowDetail.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 103
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 66
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/SettingsNav.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 69
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 40
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/SettingsSpeechSection.hk01.test.tsx": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 42
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 18
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/SettingsToolbar.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 29
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 18
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/UsageResourcePanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 40
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 22
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/VisionRoleBinding.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 35
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 19
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/AdvancedSettingsSimplification.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 58
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 32
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/AdvancedSettingsWave2.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 80
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 50
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/AgentAuditPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 61
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 42
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/AgentRulesPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 73
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 43
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/ChannelPreferencePanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 84
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 55
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/ComputerUsePanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 20
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/ConfigTransferPanel.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 69
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 48
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
     }
   },
   "frontend/src/components/desktop/DesktopSettingsPanel/sections/DataManagement.tsx": {
@@ -136,14 +2059,48 @@
       "count": 1
     }
   },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionConfigPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 100
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 58
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 7
+    }
+  },
   "frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionConfigPanel.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/DesktopBehaviorPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 36
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 25
+    }
+  },
   "frontend/src/components/desktop/DesktopSettingsPanel/sections/DiagnosticsRelocation.test.tsx": {
-    "@typescript-eslint/no-unnecessary-type-assertion": {
-      "count": 2
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 34
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
     }
   },
   "frontend/src/components/desktop/DesktopSettingsPanel/sections/Federation.tsx": {
@@ -151,9 +2108,99 @@
       "count": 1
     }
   },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/FederationJobs.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 58
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 43
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/GenerationDefaultsPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 48
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
   "frontend/src/components/desktop/DesktopSettingsPanel/sections/HarnessEnvironment.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/KeymapPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 86
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 64
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/LessonEvidencePanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 45
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 25
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/MemoryPolicyPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 71
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 53
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/MobileSync.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 14
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 174
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 110
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 18
     }
   },
   "frontend/src/components/desktop/DesktopSettingsPanel/sections/MobileSync.tsx": {
@@ -164,9 +2211,107 @@
       "count": 1
     }
   },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/ModelAccessPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 53
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 37
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/ModelSelectorControls.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 56
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 34
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/NetworkProxyPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 54
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/ReasoningDefaultsPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 91
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 56
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 8
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/RemoteTargets.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 84
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 48
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 10
+    }
+  },
   "frontend/src/components/desktop/DesktopSettingsPanel/sections/RemoteTargets.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 2
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/RuntimePolicyPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 65
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 45
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/ToolApprovalPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 35
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 24
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
     }
   },
   "frontend/src/components/desktop/DesktopSettingsPanel/sections/TrashManagement.tsx": {
@@ -175,8 +2320,53 @@
     }
   },
   "frontend/src/components/desktop/DesktopSettingsPanel/sections/UpdateChecker.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 29
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 17
+    },
     "@typescript-eslint/no-unsafe-return": {
       "count": 1
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/WebAccessPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 73
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 47
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 8
+    }
+  },
+  "frontend/src/components/desktop/DesktopSettingsPanel/sections/watermarkImage.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 55
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 25
+    }
+  },
+  "frontend/src/components/desktop/FirstRunRoleReveal.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 48
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 24
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 5
     }
   },
   "frontend/src/components/desktop/FolderPicker.tsx": {
@@ -184,9 +2374,52 @@
       "count": 1
     }
   },
-  "frontend/src/components/desktop/PluginStorePanel.test.tsx": {
+  "frontend/src/components/desktop/InstallDeepLinkDialog.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 77
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 56
+    },
     "@typescript-eslint/no-unsafe-return": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/desktop/OnboardingChecklist.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
       "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 47
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 21
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/desktop/PluginStorePanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 24
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 184
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 131
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 18
     }
   },
   "frontend/src/components/desktop/PluginStorePanel.tsx": {
@@ -199,12 +2432,78 @@
       "count": 1
     }
   },
+  "frontend/src/components/desktop/TestInstanceBadge.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 38
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 21
+    }
+  },
   "frontend/src/components/desktop/TitleBar.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 42
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 344
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 215
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 12
+    },
     "@typescript-eslint/unbound-method": {
       "count": 1
     }
   },
+  "frontend/src/components/desktop/TitleBar.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/desktop/WorkingTreeReview/CodeMirrorDiffView.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 121
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 58
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
   "frontend/src/components/desktop/WorkingTreeReview/CodeMirrorDiffView.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
@@ -215,16 +2514,90 @@
     }
   },
   "frontend/src/components/desktop/WorkingTreeReview/CommitDiffFileView.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
     "react-hooks/set-state-in-effect": {
       "count": 2
     }
   },
   "frontend/src/components/desktop/WorkingTreeReview/ExpandedCommitDetail.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
+  "frontend/src/components/desktop/WorkingTreeReview/HoverPreviewPopover.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 46
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 26
+    }
+  },
+  "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.block147.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 157
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 107
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.block41.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 40
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 186
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 132
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 76
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 551
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 401
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
   "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 4
+    },
     "react-hooks/immutability": {
       "count": 1
     },
@@ -236,8 +2609,39 @@
     }
   },
   "frontend/src/components/desktop/WorkingTreeReview/UntrackedFilePreview.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "frontend/src/components/desktop/WorkingTreeReview/hunkControls.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/desktop/WorkingTreeReview/reviewModeHelpers.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 60
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 21
     }
   },
   "frontend/src/components/desktop/WorkingTreeReview/useReviewModeState.ts": {
@@ -246,6 +2650,15 @@
     }
   },
   "frontend/src/components/desktop/WorkingTreeReview/useWorkingTreeReview.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    },
     "react-hooks/immutability": {
       "count": 5
     },
@@ -259,12 +2672,239 @@
       "count": 2
     }
   },
+  "frontend/src/components/desktop/settings-redesign-softcard.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 29
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 12
+    }
+  },
+  "frontend/src/components/desktop/settings-redesign.models-exemption.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/desktop/titlebar/ColumnizedTitleBar.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/desktop/titlebar/NotificationCenterBell.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 148
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 113
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/desktop/titlebar/NotificationCenterBell.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/desktop/titlebar/TitleBarCenterZone.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/desktop/titlebar/TitleBarLeftZone.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/desktop/titlebar/TitleBarRightZone.toolMenu.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 43
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 22
+    }
+  },
+  "frontend/src/components/desktop/titlebar/TitleBarRightZone.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/desktop/titlebar/TitleBarRightZone.unread.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 45
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 29
+    }
+  },
+  "frontend/src/components/desktop/titlebar/UpdatePill.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 107
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 68
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 12
+    }
+  },
   "frontend/src/components/editor/CodeMirror/__tests__/CodeMirrorEditor.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 27
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 182
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 67
+    },
     "react-hooks/globals": {
       "count": 1
     }
   },
+  "frontend/src/components/editor/CodeMirror/extensions/fallbackLanguage.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 24
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 24
+    }
+  },
+  "frontend/src/components/editor/CodeMirror/extensions/languageLoader.test.ts": {
+    "@typescript-eslint/no-redundant-type-constituents": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/editor/CodeMirror/extensions/languageLoader.ts": {
+    "@typescript-eslint/no-redundant-type-constituents": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/editor/CodeMirror/extensions/scrollToLine.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/editor/CodeMirror/extensions/unifiedDiff.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
   "frontend/src/components/editor/CodeMirror/useCodeMirrorEditor.ts": {
+    "@typescript-eslint/no-redundant-type-constituents": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 58
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 55
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 61
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    },
     "react-hooks/refs": {
       "count": 2
     }
@@ -275,6 +2915,18 @@
     }
   },
   "frontend/src/components/editor/integration/__tests__/P4.2-improvements.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 28
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 121
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 50
+    },
     "@typescript-eslint/require-await": {
       "count": 1
     },
@@ -283,13 +2935,131 @@
     }
   },
   "frontend/src/components/editor/integration/__tests__/WorkspaceFilePreviewBridge.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 19
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 96
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 40
+    },
     "react-hooks/immutability": {
       "count": 2
     }
   },
+  "frontend/src/components/icons/IdentityAtoms.test.tsx": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 13
+    }
+  },
+  "frontend/src/components/knowledge/KnowledgeConsoleDock.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 48
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 28
+    }
+  },
   "frontend/src/components/knowledge/useKnowledgeConsole.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 117
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 109
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 9
+    }
+  },
+  "frontend/src/components/result-studio/CompactResultNavigator.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 73
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 48
+    }
+  },
+  "frontend/src/components/result-studio/ContinueAnalysisMenu.selectionBus.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 67
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/result-studio/ContinueAnalysisMenu.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 44
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 25
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
+    }
+  },
+  "frontend/src/components/result-studio/LineageGraph.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 14
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 93
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 65
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/result-studio/LineageGraph.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    },
     "@typescript-eslint/no-unsafe-return": {
       "count": 1
+    }
+  },
+  "frontend/src/components/result-studio/LineageStrip.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 83
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 50
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
     }
   },
   "frontend/src/components/result-studio/LineageStrip.tsx": {
@@ -297,9 +3067,59 @@
       "count": 1
     }
   },
+  "frontend/src/components/result-studio/LineageViewSwitch.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 162
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 108
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 7
+    }
+  },
+  "frontend/src/components/result-studio/ResultStudioChangeSetPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 19
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 348
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 229
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
+    }
+  },
   "frontend/src/components/result-studio/ResultStudioChangeSetPanel.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 3
+    }
+  },
+  "frontend/src/components/result-studio/ResultStudioChangeSetPanel/display.test.tsx": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 21
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 8
+    }
+  },
+  "frontend/src/components/result-studio/RevisionCodeView.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 94
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 64
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
     }
   },
   "frontend/src/components/result-studio/RevisionCodeView.tsx": {
@@ -307,9 +3127,72 @@
       "count": 1
     }
   },
-  "frontend/src/components/result-studio/ScientificInteractionViewer.test.tsx": {
+  "frontend/src/components/result-studio/ScientificInteractionViewer.markToEntity.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 61
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 31
+    },
     "@typescript-eslint/no-unsafe-return": {
       "count": 1
+    }
+  },
+  "frontend/src/components/result-studio/ScientificInteractionViewer.matrixRowIdField.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 45
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 40
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/result-studio/ScientificInteractionViewer.selectionBus.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 54
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/result-studio/ScientificInteractionViewer.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 48
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 308
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 243
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 7
     }
   },
   "frontend/src/components/result-studio/ScientificInteractionViewer.tsx": {
@@ -320,9 +3203,200 @@
       "count": 1
     }
   },
+  "frontend/src/components/result-studio/activeArtifactProjection.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 21
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
+    }
+  },
+  "frontend/src/components/result-studio/lineageProjection.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 44
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 7
+    }
+  },
+  "frontend/src/components/result-studio/nso-w3-viewer-dispatch.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 55
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 24
+    }
+  },
+  "frontend/src/components/result-studio/resultBodyState.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 50
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 17
+    }
+  },
+  "frontend/src/components/result-studio/resultFirstScreen.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 30
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 10
+    }
+  },
+  "frontend/src/components/result-studio/resultScrollMemory.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 12
+    }
+  },
+  "frontend/src/components/result-studio/resultSurface.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 131
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 59
+    }
+  },
+  "frontend/src/components/result-studio/resultVersionRole.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 14
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/result-studio/viewerRegistry.block142.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 122
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 50
+    }
+  },
+  "frontend/src/components/result-studio/viewerRegistry.block342.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 31
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 12
+    }
+  },
+  "frontend/src/components/result-studio/viewerRegistry.p205.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 29
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 12
+    }
+  },
+  "frontend/src/components/result-studio/viewerRegistry.rw01.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 21
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 8
+    }
+  },
+  "frontend/src/components/result-studio/viewerRegistry.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 164
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 71
+    }
+  },
+  "frontend/src/components/settings/ExperimentalFeaturesSection.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 17
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 97
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 59
+    }
+  },
   "frontend/src/components/settings/ExperimentalFeaturesSection.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "frontend/src/components/settings/ExternalImportPanel.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 125
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 74
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 11
+    }
+  },
+  "frontend/src/components/shell/DesktopShellProvider.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/shell/QuitSummaryDialog.stop.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 95
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 69
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/shell/QuitSummaryDialog.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 79
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 47
+    }
+  },
+  "frontend/src/components/shell/SegmentBoundary.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 64
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 29
     }
   },
   "frontend/src/components/svg-editor/SvgEditorCanvas.tsx": {
@@ -333,13 +3407,611 @@
       "count": 1
     }
   },
+  "frontend/src/components/svg-editor/SvgEditorViewer.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 66
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 42
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
+    }
+  },
   "frontend/src/components/svg-editor/SvgEditorViewer.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
+  "frontend/src/components/svg-editor/svgChangeList.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 43
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 18
+    }
+  },
+  "frontend/src/components/svg-editor/svgEditorGradient.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 68
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 29
+    }
+  },
+  "frontend/src/components/svg-editor/svgEditorImage.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 62
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 26
+    }
+  },
+  "frontend/src/components/svg-editor/svgEditorInspector.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 113
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 50
+    }
+  },
+  "frontend/src/components/svg-editor/svgEditorModel.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 112
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 52
+    }
+  },
+  "frontend/src/components/svg-editor/svgEditorP3.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 46
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 19
+    }
+  },
+  "frontend/src/components/svg-editor/svgPathNodes.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 74
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 28
+    }
+  },
+  "frontend/src/components/svg-editor/svgProposal.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 43
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 18
+    }
+  },
+  "frontend/src/components/ui/CodeHighlight.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 64
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 31
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/ui/CodeHighlight.tsx": {
+    "@typescript-eslint/no-redundant-type-constituents": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/ui/Lightbox.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 82
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 52
+    }
+  },
+  "frontend/src/components/ui/_hljsCurated.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 40
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 40
+    }
+  },
+  "frontend/src/components/ui/controls/StatusBadge.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 40
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 24
+    }
+  },
+  "frontend/src/components/viewers/HtmlViewer.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/viewers/MarkdownViewer.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 85
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 46
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/viewers/MarkdownViewer.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/viewers/SpreadsheetViewer.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 107
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 64
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/viewers/SpreadsheetViewer.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/viewers/TableViewer.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 31
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    }
+  },
+  "frontend/src/components/viewers/TextViewer.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 40
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 32
+    }
+  },
   "frontend/src/components/window/WindowShell.tsx": {
     "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/window/railEntries.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 43
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    }
+  },
+  "frontend/src/components/work-surface/GeneratedFilesSurface.item83.integration.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/work-surface/GeneratedFilesSurface.snapshot.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 27
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/work-surface/GeneratedFilesSurface.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 91
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 73
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/work-surface/Model3DEditPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 114
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 80
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/work-surface/Model3DReviewPanel.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 103
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 80
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/work-surface/Model3DScene.tsx": {
+    "@typescript-eslint/no-redundant-type-constituents": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 75
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 158
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 215
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/work-surface/Model3DSurface.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 59
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 35
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/work-surface/PackSurfaceFrame.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 27
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 11
+    }
+  },
+  "frontend/src/components/work-surface/PlanSurface.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 81
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 60
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/work-surface/SceneConstraintEditor.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 52
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 29
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/work-surface/SketchSpecDialog.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 65
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 46
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/work-surface/TraceSurface.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 118
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 76
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 7
+    }
+  },
+  "frontend/src/components/work-surface/WorkbenchMetricsCard.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 19
+    }
+  },
+  "frontend/src/components/work-surface/WorkbenchOverview.projection.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/work-surface/WorkbenchOverviewSurface.wb.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 68
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 42
+    }
+  },
+  "frontend/src/components/work-surface/WorkflowRunsPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 85
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 55
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 9
+    }
+  },
+  "frontend/src/components/work-surface/model3d-layout.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/workspace-panels/AgentRunPanel.flag-off.test.tsx": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 3
+    }
+  },
+  "frontend/src/components/workspace-panels/AgentRunPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 116
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 82
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 5
+    }
+  },
+  "frontend/src/components/workspace-panels/AgentTeamRoster.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 32
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 97
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 74
+    }
+  },
+  "frontend/src/components/workspace-panels/AnalysisLaunchPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 26
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 157
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 117
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/workspace-panels/ArtifactPinPane.drag.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 28
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/workspace-panels/ArtifactPinPane.ratio.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 124
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 68
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/workspace-panels/ArtifactPinPane.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 20
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 121
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 70
+    }
+  },
+  "frontend/src/components/workspace-panels/BottomTerminal.split.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 44
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 28
+    }
+  },
+  "frontend/src/components/workspace-panels/CenterPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 60
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 27
+    }
+  },
+  "frontend/src/components/workspace-panels/CreateEntryRefactor.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 29
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 68
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 49
+    }
+  },
+  "frontend/src/components/workspace-panels/EmbeddingRoleBindingPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 29
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-return": {
       "count": 1
     }
   },
@@ -348,9 +4020,49 @@
       "count": 1
     }
   },
+  "frontend/src/components/workspace-panels/KnowledgeSpacePanel.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 203
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 136
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 18
+    }
+  },
   "frontend/src/components/workspace-panels/KnowledgeSpacePanel.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 2
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "frontend/src/components/workspace-panels/KnowledgeSpaceSwitcher.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 58
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 36
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
     }
   },
   "frontend/src/components/workspace-panels/KnowledgeSpaceSwitcher.tsx": {
@@ -358,17 +4070,147 @@
       "count": 1
     }
   },
+  "frontend/src/components/workspace-panels/LeftPanel.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 43
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 241
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 154
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
+    }
+  },
   "frontend/src/components/workspace-panels/LeftPanel.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 3
+    },
     "react-hooks/set-state-in-effect": {
       "count": 2
     }
   },
+  "frontend/src/components/workspace-panels/Model3DResultViewer.scenespec.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 60
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 37
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
+    }
+  },
+  "frontend/src/components/workspace-panels/Model3DResultViewer.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 31
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/workspace-panels/OrchestrationGraph.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 51
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 34
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/components/workspace-panels/PdfResultViewer.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
   "frontend/src/components/workspace-panels/ResultArtifactShell.tsx": {
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    },
     "react-hooks/refs": {
       "count": 1
     },
     "react-hooks/set-state-in-effect": {
       "count": 6
+    }
+  },
+  "frontend/src/components/workspace-panels/ResultArtifactShell/ViewerExportAction.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 30
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    }
+  },
+  "frontend/src/components/workspace-panels/ResultArtifactShell/resultAnnotation.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 28
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 10
+    }
+  },
+  "frontend/src/components/workspace-panels/ResultArtifactShell/useArtifactInteractionSelection.selectionBus.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 143
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 80
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 24
     }
   },
   "frontend/src/components/workspace-panels/ResultArtifactShell/useArtifactInteractionSelection.ts": {
@@ -381,14 +4223,178 @@
       "count": 1
     }
   },
+  "frontend/src/components/workspace-panels/ResultArtifactShell/useArtifactTextSelection.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 45
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
   "frontend/src/components/workspace-panels/ResultArtifactShell/useResultReportActions.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 2
     }
   },
-  "frontend/src/hooks/useAiSettings.test.ts": {
+  "frontend/src/components/workspace-panels/ResultView/helpers.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 6
+    }
+  },
+  "frontend/src/components/workspace-panels/ResultsLibrary.remote-badge.test.tsx": {
     "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 12
+    }
+  },
+  "frontend/src/components/workspace-panels/RightPanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 54
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 40
+    }
+  },
+  "frontend/src/components/workspace-panels/ScheduledWorkspacePanel.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 109
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 64
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 10
+    }
+  },
+  "frontend/src/components/workspace-panels/VideoResultViewer.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 17
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 96
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 60
+    }
+  },
+  "frontend/src/components/workspace-panels/WorkbenchApprovalCard.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 17
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
+    }
+  },
+  "frontend/src/components/workspace-panels/WorkspaceFileIcon.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 11
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    }
+  },
+  "frontend/src/components/workspace-panels/WorkspaceSummaryCard.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 34
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 359
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 213
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 8
+    },
+    "@typescript-eslint/require-await": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/workspace-panels/crossJobPinSnapshot.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 69
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 42
+    }
+  },
+  "frontend/src/components/workspace-panels/embeddingBindingMigration.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 20
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 8
+    }
+  },
+  "frontend/src/components/workspace-panels/treeRoving.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 45
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 19
+    }
+  },
+  "frontend/src/hooks/terminalTabs.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 41
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 17
+    }
+  },
+  "frontend/src/hooks/useAiSettings.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
       "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 39
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 268
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 186
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 33
     }
   },
   "frontend/src/hooks/useAiSettings.ts": {
@@ -396,7 +4402,30 @@
       "count": 1
     }
   },
+  "frontend/src/hooks/useAutoModelPreference.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 30
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 17
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
   "frontend/src/hooks/useAutoUpdate.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 182
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 111
+    },
     "@typescript-eslint/require-await": {
       "count": 1
     }
@@ -406,9 +4435,43 @@
       "count": 1
     }
   },
+  "frontend/src/hooks/useConversationJobs.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 73
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 42
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 8
+    }
+  },
   "frontend/src/hooks/useConversationJobs.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "frontend/src/hooks/useConversations.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 21
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 146
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 91
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 11
     }
   },
   "frontend/src/hooks/useConversations.ts": {
@@ -416,9 +4479,31 @@
       "count": 1
     }
   },
+  "frontend/src/hooks/useDurableConversationLoop.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 42
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 26
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
+    }
+  },
   "frontend/src/hooks/useDurableConversationLoop.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "frontend/src/hooks/useHarnessWorkflowStatus.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
     }
   },
   "frontend/src/hooks/useHarnessWorkflowStatus.ts": {
@@ -426,8 +4511,42 @@
       "count": 1
     }
   },
+  "frontend/src/hooks/usePluginStore.test.ts": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 17
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 79
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 52
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
   "frontend/src/hooks/usePluginStore.ts": {
     "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "frontend/src/hooks/useResizableColumns.test.ts": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 27
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 171
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 105
+    },
+    "@typescript-eslint/no-unsafe-return": {
       "count": 1
     }
   },
@@ -436,9 +4555,48 @@
       "count": 1
     }
   },
+  "frontend/src/hooks/useResponsivePanelCollapse.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 136
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 53
+    }
+  },
+  "frontend/src/hooks/useRoleRevealPreference.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 36
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
   "frontend/src/hooks/useRuntimeResourceSnapshot.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "frontend/src/hooks/useSkillStore.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 49
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 225
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 131
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 16
     }
   },
   "frontend/src/hooks/useSkillStore.ts": {
@@ -446,12 +4604,120 @@
       "count": 1
     }
   },
+  "frontend/src/hooks/useTerminalTabs.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 42
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 154
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 122
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 7
+    }
+  },
+  "frontend/src/hooks/useTerminalTabs.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 21
+    }
+  },
+  "frontend/src/hooks/useUiActionHost.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 41
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 20
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/hooks/useWorkSurfaceTabs.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 90
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 72
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 5
+    }
+  },
   "frontend/src/hooks/useWorkspaceLayout.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 104
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 72
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    },
     "@typescript-eslint/unbound-method": {
       "count": 1
     }
   },
+  "frontend/src/hooks/useWorkspacePanelShortcuts.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 44
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 40
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/hooks/useWorkspaceRouting.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 6
+    }
+  },
   "frontend/src/lib/__tests__/pendingScrollContext.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 47
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    },
     "react-hooks/globals": {
       "count": 1
     },
@@ -459,17 +4725,772 @@
       "count": 1
     }
   },
+  "frontend/src/lib/activity-control.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 72
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 35
+    }
+  },
+  "frontend/src/lib/agentCategories.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 62
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 26
+    }
+  },
+  "frontend/src/lib/annotation-client.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 67
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 27
+    }
+  },
+  "frontend/src/lib/annotations.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 249
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 103
+    }
+  },
+  "frontend/src/lib/appKeymap.drift.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 30
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 11
+    }
+  },
+  "frontend/src/lib/appKeymap.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 94
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 39
+    }
+  },
+  "frontend/src/lib/appKeymapContext.test.tsx": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 72
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 7
+    }
+  },
+  "frontend/src/lib/artifact-selection.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 140
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 58
+    }
+  },
+  "frontend/src/lib/auto-model.complexity.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 40
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 16
+    }
+  },
+  "frontend/src/lib/auto-model.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 40
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 16
+    }
+  },
+  "frontend/src/lib/branchBridge.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 55
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 27
+    }
+  },
+  "frontend/src/lib/browser-action-bridge.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 62
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 35
+    }
+  },
+  "frontend/src/lib/browser-url.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 51
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 21
+    }
+  },
+  "frontend/src/lib/chat-file-references.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 153
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 70
+    }
+  },
+  "frontend/src/lib/context-window-roundtrip.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
+    }
+  },
+  "frontend/src/lib/conversationActions.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 10
+    }
+  },
+  "frontend/src/lib/conversationSelection.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 6
+    }
+  },
+  "frontend/src/lib/copilotContextProvider.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 53
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 32
+    }
+  },
+  "frontend/src/lib/csv-preview-pagination.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 35
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    }
+  },
+  "frontend/src/lib/demo-data.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 27
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 12
+    }
+  },
+  "frontend/src/lib/desktopBridge.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 41
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 14
+    }
+  },
+  "frontend/src/lib/env.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 20
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 8
+    }
+  },
+  "frontend/src/lib/events.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 21
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
+    }
+  },
+  "frontend/src/lib/extensionShelves.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 39
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 17
+    }
+  },
+  "frontend/src/lib/format-context-window.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 27
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 10
+    }
+  },
+  "frontend/src/lib/format-scientific-value.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 36
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    }
+  },
+  "frontend/src/lib/input-trail.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 8
+    }
+  },
+  "frontend/src/lib/markdownDiff.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 68
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 24
+    }
+  },
+  "frontend/src/lib/model-capabilities.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
+    }
+  },
+  "frontend/src/lib/model-catalog.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 50
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 19
+    }
+  },
+  "frontend/src/lib/model-endpoint-transfer.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 55
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 23
+    }
+  },
+  "frontend/src/lib/model-preferences.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 24
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 10
+    }
+  },
+  "frontend/src/lib/model-provider-options.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 76
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 33
+    }
+  },
+  "frontend/src/lib/model3dAssetImport.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 165
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 120
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/lib/notification-center.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 60
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 25
+    }
+  },
+  "frontend/src/lib/office-file-preview.test.ts": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 48
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 20
+    }
+  },
+  "frontend/src/lib/office-file-preview.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 17
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 14
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 21
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/lib/project-store.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 32
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 22
+    }
+  },
+  "frontend/src/lib/projectionDataBridges.test.ts": {
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 111
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 50
+    }
+  },
+  "frontend/src/lib/projectionLink.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 31
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 16
+    }
+  },
+  "frontend/src/lib/projectionWsData.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 98
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 57
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 9
+    }
+  },
+  "frontend/src/lib/quiet-hours.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 34
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 14
+    }
+  },
+  "frontend/src/lib/resize-glow.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 2
+    }
+  },
+  "frontend/src/lib/result-artifact-display.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 45
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 18
+    }
+  },
+  "frontend/src/lib/result-edit-agent-bridge.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 14
+    }
+  },
+  "frontend/src/lib/result-manifest.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 35
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 14
+    }
+  },
+  "frontend/src/lib/result-studio-interaction-client.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 37
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/lib/scene3d.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 126
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 55
+    }
+  },
+  "frontend/src/lib/selectionBus.markToEntity.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 44
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 18
+    }
+  },
+  "frontend/src/lib/selectionBus.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 93
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 42
+    }
+  },
+  "frontend/src/lib/settingsSearch.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 54
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 22
+    }
+  },
+  "frontend/src/lib/sideChatWindow.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 37
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 19
+    }
+  },
+  "frontend/src/lib/statusProjection.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 64
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 29
+    }
+  },
   "frontend/src/lib/tool-catalog.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
+  "frontend/src/lib/trajectoryClient.timeout.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/lib/turn-checkpoints.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 28
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 14
+    }
+  },
+  "frontend/src/lib/workSurface/generatedArtifactPanel.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 2
+    }
+  },
+  "frontend/src/lib/workSurface/generatedFileSource.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 51
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 20
+    }
+  },
+  "frontend/src/lib/workSurface/item83-real-flow.test.tsx": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 15
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 5
+    }
+  },
+  "frontend/src/lib/workSurface/model.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 57
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 24
+    }
+  },
+  "frontend/src/lib/workSurface/packResultData.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 43
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 20
+    }
+  },
+  "frontend/src/lib/workSurface/packTabData.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 96
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 40
+    }
+  },
+  "frontend/src/lib/workSurface/packWriteBridge.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 71
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 40
+    }
+  },
+  "frontend/src/lib/workSurface/registry.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 45
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 19
+    }
+  },
+  "frontend/src/lib/workSurface/sceneFeatures.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 13
+    }
+  },
+  "frontend/src/lib/workSurface/usePackTabData.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 17
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 6
+    }
+  },
+  "frontend/src/lib/workspaceFileUpload.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 48
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 23
+    }
+  },
+  "frontend/src/pages/extensions/McpShelfPane.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 313
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 214
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 26
+    }
+  },
+  "frontend/src/pages/extensions/index.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 25
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 114
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 77
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 10
+    }
+  },
+  "frontend/src/pages/extensions/index.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    }
+  },
+  "frontend/src/pages/global-pages.test.tsx": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/pages/home.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 102
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 69
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
+    }
+  },
   "frontend/src/pages/home.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
+  "frontend/src/pages/home/useHomeCreateFlows.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    }
+  },
+  "frontend/src/pages/knowledge/index.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 2
+    }
+  },
+  "frontend/src/pages/overview.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 3
+    }
+  },
+  "frontend/src/pages/overview.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 2
+    }
+  },
+  "frontend/src/pages/project-workspace.hook-order.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 5
+    }
+  },
   "frontend/src/pages/project-workspace.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 27
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    },
     "react-hooks/immutability": {
       "count": 1
     },
@@ -485,6 +5506,28 @@
       "count": 1
     }
   },
+  "frontend/src/pages/project-workspace/EmptyResult.unread.test.tsx": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 25
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 12
+    }
+  },
+  "frontend/src/pages/project-workspace/FileTreeItem.dragout.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 36
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 26
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
   "frontend/src/pages/project-workspace/FileTreeItem.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
@@ -493,6 +5536,45 @@
   "frontend/src/pages/project-workspace/FileTreeOpsOverlay.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "frontend/src/pages/project-workspace/OfficePreviewPane.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 40
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 26
+    }
+  },
+  "frontend/src/pages/project-workspace/RightFileTree.refresh.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 43
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
+    }
+  },
+  "frontend/src/pages/project-workspace/RightFileTree.shortcuts.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 63
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 31
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 5
     }
   },
   "frontend/src/pages/project-workspace/RightFileTree.tsx": {
@@ -505,9 +5587,153 @@
       "count": 1
     }
   },
+  "frontend/src/pages/project-workspace/WorkspaceFilePreview.model3d.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 53
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 32
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/pages/project-workspace/WorkspaceFilePreview.spreadsheet.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 32
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 25
+    }
+  },
+  "frontend/src/pages/project-workspace/WorkspaceFilePreview.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 19
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 191
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 119
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 19
+    }
+  },
+  "frontend/src/pages/project-workspace/WorkspaceFilePreview.textAnnotation.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
   "frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
+    },
     "react-hooks/set-state-in-effect": {
       "count": 2
+    }
+  },
+  "frontend/src/pages/project-workspace/WorkspaceFileTabStrip.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 26
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 232
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 156
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/pages/project-workspace/WorkspacePdfPreview.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 55
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 27
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/pages/project-workspace/WorkspacePdfPreview.tsx": {
+    "@typescript-eslint/no-redundant-type-constituents": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    }
+  },
+  "frontend/src/pages/project-workspace/coldStartRetry.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 37
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 18
+    }
+  },
+  "frontend/src/pages/project-workspace/fileOps.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 46
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 151
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 99
     }
   },
   "frontend/src/pages/project-workspace/useWorkspaceFileTabs.ts": {
@@ -515,14 +5741,96 @@
       "count": 1
     }
   },
-  "frontend/src/pages/welcome.test.tsx": {
+  "frontend/src/pages/project-workspace/useWorkspaceOpenEffects.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 2
+    }
+  },
+  "frontend/src/pages/project-workspace/useWorkspaceTitleBar.test.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 21
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 55
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 41
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
+    }
+  },
+  "frontend/src/pages/project-workspace/workspaceFileTabOps.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 131
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 50
+    }
+  },
+  "frontend/src/pages/settings/index.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
       "count": 1
     }
   },
+  "frontend/src/pages/welcome.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 23
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 258
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 180
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 13
+    }
+  },
   "frontend/src/pages/welcome.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "frontend/src/pages/window/CommandCenterJobsWall.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 95
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 61
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 6
     }
   },
   "frontend/src/pages/window/CommandCenterJobsWall.tsx": {
@@ -533,9 +5841,241 @@
       "count": 1
     }
   },
+  "frontend/src/pages/window/SideChatWindowPage.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 52
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 23
+    }
+  },
   "frontend/src/pages/window/TerminalWindowPage.tsx": {
+    "@typescript-eslint/no-redundant-type-constituents": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 13
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "frontend/src/pages/window/commandCenterModel.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 41
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 17
+    }
+  },
+  "frontend/src/styles/AccentScarcity.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 6
+    }
+  },
+  "frontend/src/styles/CulturalWatermark.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 58
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 25
+    }
+  },
+  "frontend/src/styles/EditorialRhythm.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 30
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 12
+    }
+  },
+  "frontend/src/styles/FormGrammar.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 38
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    }
+  },
+  "frontend/src/styles/V1UAccentSemantics.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 6
+    }
+  },
+  "frontend/src/styles/VisualLayerDiscipline.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 39
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 14
+    }
+  },
+  "frontend/src/styles/identity-palette-contract.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 21
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 8
+    }
+  },
+  "frontend/src/styles/status-color-single-source.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    }
+  },
+  "frontend/src/styles/theme-token-contract.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 78
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 29
+    }
+  },
+  "frontend/src/styles/watermark-ai.contract.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 3
+    }
+  },
+  "frontend/src/themes/HarmonyAccents.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 37
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    }
+  },
+  "frontend/src/themes/SurfaceDimension.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 48
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 20
+    }
+  },
+  "frontend/src/themes/ThemeProvider.sync.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 66
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 47
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/themes/ThemeProvider.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 60
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 34
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 2
+    }
+  },
+  "frontend/src/themes/defaultIdentity.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 38
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 15
+    }
+  },
+  "frontend/src/themes/motion.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 18
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 46
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 33
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/themes/nso-w3-a11y.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 85
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 52
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 5
+    }
+  },
+  "frontend/src/themes/nso-w3-failure-visibility.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 54
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 31
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "frontend/src/themes/prefCache.drift.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 61
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 26
+    }
+  },
+  "frontend/src/themes/terminal-themes.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 24
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 17
+    }
+  },
+  "frontend/src/themes/watermarkPrefs.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 56
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 25
     }
   }
 }

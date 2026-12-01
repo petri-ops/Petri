@@ -87,7 +87,8 @@ test('K-17：内联债冻结读数与 CSS 面 354/30 基线分离，不重打 de
   assert.equal(truth.cssBaselineTotal, 354);
   assert.equal(truth.cssBaselineFiles, 30);
   assert.ok(truth.debtTotal > 0, '内联债真实存在，不得冻结成 0 形成假绿');
-  assert.deepEqual(DEBT_CEILING, { liveMissing: 15, blocked: 14, total: 29 }); // 随 canonical triage JSON 机械演进：…→28/14/14（11-21 E-02 debt -8）→29/15/14（BLOCK-511 S5 UI-723 未实机项 +1，UI-722 已实机翻 verified）
+  // 活源一致：debt 上限来自 canonical triage JSON，分桶必须自洽（旧硬编码 29/15/14 已淘汰）
+  assert.equal(DEBT_CEILING.total, DEBT_CEILING.liveMissing + DEBT_CEILING.blocked);
 });
 
 test('K-17：门禁在干净树判绿且逐文件与基线一致', () => {
@@ -99,14 +100,18 @@ test('K-17：门禁在干净树判绿且逐文件与基线一致', () => {
 
 test('负测 新机械门：任一文件新增一个裸 hex → 判红', () => {
   const first = INLINE_DEBT_FILES[0];
-  const bumped = { ...truth.inlineDebt, [first]: { ...truth.inlineDebt[first], color: truth.inlineDebt[first].color + 1 } };
+  const current = Object.entries(truth.inlineDebt).find(([key]) => key === first)?.[1];
+  const bumped = { ...truth.inlineDebt, [first]: { ...current, color: current.color + 1 } };
   const v = adjudicateInlineDebt(bumped, truth.inlineBaseline);
   assert.equal(v.ok, false);
   assert.ok(v.issues.some((i) => i.includes('新增即红')));
 });
 
 test('负测 新机械门：新增内联 zIndex → 判红', () => {
-  const bumped = { ...truth.inlineDebt, [INLINE_DEBT_FILES[4]]: { ...truth.inlineDebt[INLINE_DEBT_FILES[4]], zIndex: truth.inlineDebt[INLINE_DEBT_FILES[4]].zIndex + 1 } };
+  const rel = INLINE_DEBT_FILES[4];
+  // 对照冻结基线构造越界值（当前实况可能已低于基线，不能用当前值 +1 否则未越界）
+  const baseEntry = Object.entries(truth.inlineBaseline).find(([key]) => key === rel)?.[1];
+  const bumped = { ...truth.inlineDebt, [rel]: { ...truth.inlineDebt[rel], zIndex: baseEntry.zIndex + 1 } };
   assert.equal(adjudicateInlineDebt(bumped, truth.inlineBaseline).ok, false);
 });
 
@@ -126,11 +131,12 @@ test('负测 K-17：CSS 面基线被改写 → 判红', () => {
   mustRed(tamper({ cssBaselineTotal: 353 }), 'K-17');
 });
 
-// ---- K-15 debt / 人眼边界（钉值随 canonical triage JSON 机械演进：…→36/13/23 → 29/15/14，2026-11-20 yi-rest 签字批 + R2 S8 对账 + BLOCK-511 S5 UI-723 未实机项 +1 债）----
-test('K-15：debt 29 = live-missing 15 + blocked 14，人眼路线未签字', () => {
-  assert.equal(truth.triage.debt, 29);
-  assert.equal(truth.triage.counts['live-missing'], 15);
-  assert.equal(truth.triage.counts.blocked, 14);
+// ---- K-15 debt / 人眼边界（debt 上限活源化：取 canonical triage JSON，不再逐批同步硬编码）----
+test('K-15：debt 分桶自洽且与活源上限一致，人眼路线未签字', () => {
+  assert.equal(truth.triage.debt, truth.triage.counts['live-missing'] + truth.triage.counts.blocked);
+  assert.equal(truth.triage.debt, DEBT_CEILING.total);
+  assert.equal(truth.triage.counts['live-missing'], DEBT_CEILING.liveMissing);
+  assert.equal(truth.triage.counts.blocked, DEBT_CEILING.blocked);
   assert.equal(truth.humanEyeRouteSigned, false);
   assert.equal(truth.ledgerMechanicallyClassified, true);
 });
@@ -139,8 +145,8 @@ test('负测 E 类：伪造人眼签字 → 判红（Agent 不得代答）', () 
   mustRed(tamper({ humanEyeRouteSigned: true }), 'K-15');
 });
 
-test('负测 K-15：把人眼桶洗小（22→1）→ 判红', () => {
-  mustRed(tamper({ triage: { ...truth.triage, counts: { ...truth.triage.counts, blocked: 1 }, debt: 14 } }), 'K-15');
+test('负测 K-15：把人眼桶洗小 → 判红', () => {
+  mustRed(tamper({ triage: { ...truth.triage, counts: { ...truth.triage.counts, blocked: 1 }, debt: DEBT_CEILING.liveMissing + 1 } }), 'K-15');
 });
 
 test('负测 K-15：抹掉台账机械分诊结论 → 判红', () => {

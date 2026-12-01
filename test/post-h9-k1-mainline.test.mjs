@@ -27,6 +27,44 @@ const mustRed = (v, prefix) => {
   assert.ok(v.issues.some((i) => i.startsWith(prefix)), `应产生 ${prefix} 归因: ${v.issues.join(' / ')}`);
 };
 
+/**
+ * HK-01：把行为测试的 DB 钉在迁移过的临时库。
+ * 不设 PETRI_DB_PATH 时 registry 会打开包内 `core/petri-server/petri.db`（无 projects 表），
+ * 既复现 SQLITE_ERROR 又会写真实 dataDir——这是「DB 未隔离」的根因。
+ */
+function bootstrapIsolatedDb() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-h9-k1-db-'));
+  const dbPath = path.join(dir, 'petri.db');
+  const Database = require(path.join(ROOT, 'core/petri-server/node_modules/better-sqlite3'));
+  const db = new Database(dbPath);
+  try {
+    const migrations = path.join(ROOT, 'src/migrations');
+    for (const file of fs.readdirSync(migrations).filter((f) => f.endsWith('.sql')).sort()) {
+      db.exec(fs.readFileSync(path.join(migrations, file), 'utf8'));
+    }
+  } finally {
+    db.close();
+  }
+  const previous = process.env.PETRI_DB_PATH;
+  process.env.PETRI_DB_PATH = dbPath;
+  return () => {
+    if (previous === undefined) delete process.env.PETRI_DB_PATH;
+    else process.env.PETRI_DB_PATH = previous;
+    fs.rmSync(dir, { recursive: true, force: true });
+  };
+}
+
+test('HK-01：K1 隔离 DB 由迁移建表，PETRI_DB_PATH 可恢复且临时库可清理', () => {
+  const previous = process.env.PETRI_DB_PATH;
+  const restore = bootstrapIsolatedDb();
+  const dbPath = process.env.PETRI_DB_PATH;
+  assert.match(dbPath, /petri-h9-k1-db-/);
+  assert.equal(fs.existsSync(dbPath), true, 'src/migrations 必须建出可用 DB，空库会在 registry 加载期炸 no such table');
+  restore();
+  assert.equal(process.env.PETRI_DB_PATH, previous);
+  assert.equal(fs.existsSync(dbPath), false, 'restore 必须清理临时 DB');
+});
+
 test('K1 四条结论在真实源码下成立，默认语义零改动', () => {
   const v = adjudicateMainline(truth);
   assert.equal(v.ok, true, v.issues.join(' / '));
@@ -77,6 +115,7 @@ test('K-09：tools_only 未强制、IDE accessMode 留 reopen（U 类现状）',
 
 // ---- 真实行为断言：注入计量 spy 后 MCP 工具调用仍零计量且结果不变 ----
 test('行为：ai-usage-helper 注入 spy 后 callTool(ide_file_exists) 不触发计量，工具结果正确', async () => {
+  const restoreDb = bootstrapIsolatedDb();
   const helper = require(path.join(ROOT, 'core/shared-backend/ai-usage-helper.js'));
   const calls = [];
   helper.configure({ recordAiUsage: (args) => { calls.push(args); } });
@@ -90,6 +129,7 @@ test('行为：ai-usage-helper 注入 spy 后 callTool(ide_file_exists) 不触�
     assert.equal(calls.length, 0, 'MCP 链零 LLM 调用 ⇒ 不应产生任何 ai_usage 计量');
   } finally {
     helper.configure({ recordAiUsage: () => {} });
+    restoreDb();
   }
 });
 

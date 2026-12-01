@@ -12,7 +12,7 @@
  *
  * 用法：
  *   node scripts/functional-surface-audit.mjs          # 全量 + 写 JSON/MD
- *   node scripts/functional-surface-audit.mjs --check  # P1>0 → exit 1（可作门禁）
+ *   node scripts/functional-surface-audit.mjs --check  # 只读校验：不写盘；新增 P1/P2 → exit 1
  *   node scripts/functional-surface-audit.mjs --verbose # 追加 IPC 未消费明细
  */
 
@@ -26,6 +26,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const ARGV = new Set(process.argv.slice(2));
 const VERBOSE = ARGV.has('--verbose');
+// item97/Wave_0A：--check 是门禁只读模式——只跑校验、绝不写产物。
+// 旧实现无条件写 surface-matrix.json / functional-surface-matrix.md，
+// 每次 closeout 都会在干净树上制造无意义 diff（且多进程并发跑会互相覆盖）。
+const CHECK = ARGV.has('--check');
 
 const OUT_JSON = path.join(ROOT, 'acceptance', 'functional-audit-2026-11-04', 'surface-matrix.json');
 const OUT_MD = path.join(ROOT, 'docs', 'functional-surface-matrix-2026-11-04.md');
@@ -702,9 +706,11 @@ function toMarkdown(result) {
 }
 
 const result = build();
-fs.mkdirSync(path.dirname(OUT_JSON), { recursive: true });
-fs.writeFileSync(OUT_JSON, JSON.stringify(result, null, 2));
-fs.writeFileSync(OUT_MD, toMarkdown(result));
+if (!CHECK) {
+  fs.mkdirSync(path.dirname(OUT_JSON), { recursive: true });
+  fs.writeFileSync(OUT_JSON, JSON.stringify(result, null, 2));
+  fs.writeFileSync(OUT_MD, toMarkdown(result));
+}
 
 // ── 基线棘轮（BLOCK-346 T7） ─────────────────────────────────
 // 语义：baseline 记录「已知存量」；--check 只对**新增** P1/P2 判红（存量只许递减）。
@@ -780,4 +786,6 @@ if (diff) {
 } else if (ARGV.has('--check')) {
   console.log('[surface-audit] WARN：无基线文件（test/functional-surface-baseline.json）——先跑 --write-baseline 冻结存量');
 }
-console.log(`[surface-audit] out=${path.relative(ROOT, OUT_JSON)} , ${path.relative(ROOT, OUT_MD)}`);
+console.log(CHECK
+  ? '[surface-audit] 只读校验：未写任何产物（--check）'
+  : `[surface-audit] out=${path.relative(ROOT, OUT_JSON)} , ${path.relative(ROOT, OUT_MD)}`);

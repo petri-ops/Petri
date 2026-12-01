@@ -152,9 +152,10 @@ test('L0-43 负测：新增带断言测试文件 / 已冻结文件加断言 → 
   assert.ok(shrunk.improvements.some((i) => i.includes('3 → 1')));
 });
 
-test('L0-43 实测：真实树 --check 绿且基线读数 = 蓝图口径 A（44 文件 / 129 处）', () => {
+test('L0-43 实测：真实树 --check 绿且基线读数只减不增（原蓝图口径 A=44 文件 / 129 处）', () => {
   const baseline = JSON.parse(fs.readFileSync(path.join(ROOT, 'test', 'source-scan-asserts-baseline.json'), 'utf8'));
-  assert.equal(baseline.total, 129, `当次实读 ${baseline.total}`);
+  // 棘轮只减不增：历史口径 129 是上限，合法清偿（当前 127）不应让本门假红。
+  assert.ok(baseline.total <= 129, `当次实读 ${baseline.total} 超过原口径上限`);
   assert.ok(Object.keys(baseline.files).length >= 40, `文件数 ${Object.keys(baseline.files).length}`);
   const k4 = JSON.parse(fs.readFileSync(path.join(ROOT, 'acceptance/post-h9-2026-11-10/k4/k4-source-scan-baseline.json'), 'utf8'));
   assert.ok(k4.perFile, 'k4 四文件旧基线保持只减（未被本棘轮改写）');
@@ -191,7 +192,11 @@ test('L0-6 负测：warnings 任一域上涨 → 红；下降只提示；基线�
 
 test('L0-6 实测：warnings 分域基线在场且三域数字 = 当次 eslint 读数', () => {
   const baseline = JSON.parse(fs.readFileSync(path.join(ROOT, 'test', 'lint-warnings-baseline.json'), 'utf8'));
-  for (const d of ['production', 'test', 'scripts']) assert.ok(Number.isFinite(baseline.domains?.[d]), `域 ${d} 在场`);
+  const baselineDomains = baseline.domains || {};
+  for (const d of ['production', 'test', 'scripts']) {
+    const val = Object.entries(baselineDomains).find(([key]) => key === d)?.[1];
+    assert.ok(Number.isFinite(val), `域 ${d} 在场`);
+  }
   assert.equal(baseline.total, baseline.domains.production + baseline.domains.test + baseline.domains.scripts);
 });
 

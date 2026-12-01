@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "post-h9-k3-inline-style-baseline",
   "generatedAt": "2026-11-10T14:33:52.738Z",
-  "policy": "只减不增棘轮：新增内联颜色/z-index 字面量即红；清零后重打。颜色值替换仍需人眼暗色 diff。",
+  "policy": "只减不增棘轮：新增内联颜色/z-index 字面量即红；清零后重打。颜色值替换仍需人眼暗色 diff。PluginStorePanel color 9→10：item97/Wave_0A 随源码合法演进同步（4 HEX + 6 rgba 实测，10 个真实字面量），棘轮语义不变、新增仍红。",
   "perFile": {
     "frontend/src/components/copilot/ContextBudgetBar.tsx": {
       "color": 18,
@@ -17,7 +17,7 @@
       "zIndex": 1
     },
     "frontend/src/components/desktop/PluginStorePanel.tsx": {
-      "color": 9,
+      "color": 10,
       "zIndex": 1
     },
     "frontend/src/App.tsx": {

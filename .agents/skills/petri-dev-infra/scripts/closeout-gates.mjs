@@ -209,7 +209,7 @@ async function main() {
   }
   console.log('\nCLOSEOUT: PASS — 门禁全绿。');
   console.log('提醒：门禁通过 ≠ 收口完成。canonical 回写（work package/roadmap/handoff/AUDIT-LOG/ui-audit 台账）');
-  console.log('与 docs:reconcile 仍需按治理纪律完成；收口笔录使用「G0 开发期常态 · 不外推 packaged/Provider/GA」一次。');
+  console.log('与 docs:reconcile 仍需按治理纪律完成；收口笔录使用「G0 永久 maintained · G1 进行中（六序按令推进）」一次。');
 }
 
 main().catch((e) => {
