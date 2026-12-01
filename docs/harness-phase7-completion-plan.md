@@ -8,7 +8,7 @@
 
 本文是 Phase 7「通用基础工具与运行控制面」的执行文档。它面向 Codex、Claude Code、Cursor 或其他后续开发工具，目标是让接手者不依赖聊天历史即可继续实施。
 
-产品阶段顺序仍以 [`v1-productization-roadmap.md`](./v1-productization-roadmap.md) 为准；本文只负责 Stage 4 RC 之后的 Harness 工程增量，不重新定义 v1 阶段。
+产品阶段顺序现以 `acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md`（G1 六序）为准；旧 `v1-productization-roadmap.md` 已归档至 `docs/archive/productization-retired/`。本文只负责 Stage 4 RC 之后的 Harness 工程增量，不重新定义 v1 阶段。
 
 Phase 7 已关闭。后续 P-03 真实科学任务翻译、可复现任务契约与证据化交付工作，以 [`harness-scientific-task-contract-plan.md`](./harness-scientific-task-contract-plan.md) 为当前入口；本文保留 Phase 7 的历史实现证据与边界。
 

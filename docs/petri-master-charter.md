@@ -31,7 +31,7 @@ acceptance:
 ```text
 长期方向与原则：scientific-intelligence-os-vision.md（长期方向宪章）
   ↓
-产品阶段：v1-productization-roadmap.md（Stage 1→2→3→4 串行）
+产品阶段：acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md（G0 永久 maintained · G1 六序按令推进；旧 v1-productization-roadmap.md 已归档）
   ↓
 当前工作：next-steps-roadmap.md（指针）+ next-work-blueprint-2026-11-16.md（执行 W1–W11）
   ↓
@@ -62,7 +62,7 @@ acceptance:
 
 | 不变量 | 来源 |
 |---|---|
-| `run_tool → tool_job → artifact truth`；UI 不造第二套状态真相；模型层不绕过确认/审计；Harness 不建第二执行器 | `v1-productization-roadmap.md` §2 |
+| `run_tool → tool_job → artifact truth`；UI 不造第二套状态真相；模型层不绕过确认/审计；Harness 不建第二执行器 | `scientific-intelligence-os-vision.md` §6.3 / `g0-living-foundation-plan.md` |
 | 单工作包串行；同一时间一个 active 包、一个进行中阶段 | `document-governance.md` §2.1 |
 | IPC 必经 desktopBridge / 通道注册表；MCP 工具单一注册处；前端 TS strict、禁 zustand | `AGENTS.md` 架构要点 |
 | G0 开发期常态：`qualificationEligible:false` 是常态，不外推 packaged/Provider/GA | `AGENTS.md` 阶段纪律 |
@@ -76,7 +76,7 @@ acceptance:
 | 面 | 权威真源 | 当前性质 |
 |---|---|---|
 | 长期方向 / 愿景 | `scientific-intelligence-os-vision.md` | active vision |
-| 产品阶段路线 | `v1-productization-roadmap.md` / `next-steps-roadmap.md` | active roadmap |
+| 产品阶段路线 | `next-steps-roadmap.md` / `acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md` | active roadmap |
 | G0 永久基础 | `g0-living-foundation-plan.md` | active living-plan |
 | 行业竞争力八维 / CP 包 | `agent-competitiveness-program.md` | planned vision（CP-1~22 已闭环） |
 | Qoder 对标母纲 Q-MATRIX | `qoder-essence-absorption-plan.md` | planned vision（§6.5 清零） |
@@ -121,7 +121,7 @@ acceptance:
 | 面 | 文档 | 状态 |
 |---|---|---|
 | 长期方向 | `scientific-intelligence-os-vision.md` | active |
-| 产品路线 | `v1-productization-roadmap.md` | active |
+| 产品路线 | `next-steps-roadmap.md` + `acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md` | active（旧 `v1-productization-roadmap.md` 已归档） |
 | 当前工作指针 | `next-steps-roadmap.md` | active |
 | G0 永久基础 | `g0-living-foundation-plan.md` | active |
 | 竞争力八维纲 | `agent-competitiveness-program.md` | planned（CP-1~22 闭环） |

@@ -1,4 +1,8 @@
-# Petri Desktop v1 产品化路线图
+# Petri Desktop v1 产品化路线图（已归档）
+
+> **归档声明（2026-12-01，item 100 / Wave 1A）**：本文件记录的 Stage 1→2→3→4 / `rc.7` v1 产品化阶段顺序已被 `G0 永久 maintained · G1 进行中（六序按令推进）` 取代，不再作为当前阶段权威。
+> 当前阶段真源：`acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md`（六序）与 `docs/next-steps-roadmap.md`（当前工作）；长期方向见 `docs/scientific-intelligence-os-vision.md`。
+> 本文件仅保留历史追溯价值，原 Stage 路线与 rc 基线不再执行。
 
 最后更新：2026-08-16（GATES-4 单行修订：rc.5 历史检查点同步到 rc.7 当前基线）
 

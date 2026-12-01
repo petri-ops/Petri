@@ -24,7 +24,7 @@
 | 事实 | Canonical 位置 | 禁止做法 |
 | --- | --- | --- |
 | 长期方向 | `scientific-intelligence-os-vision.md` | 在短期计划中重写愿景 |
-| 产品阶段顺序 | `v1-productization-roadmap.md` | 多份 roadmap 同时决定下一阶段 |
+| 产品阶段顺序 | `next-steps-roadmap.md` + `acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md` | 多份 roadmap 同时决定下一阶段 |
 | 当前立即任务 | `next-steps-roadmap.md` | 用历史完成记录冒充当前任务 |
 | 可恢复工程状态 | `project-workspace-handoff.md` | 只在聊天中保存 WIP/风险 |
 | G0 永久基础主线 | `g0-living-foundation-plan.md` | 新建第二套 G0 主计划 |

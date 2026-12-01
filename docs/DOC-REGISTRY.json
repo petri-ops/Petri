@@ -11,8 +11,8 @@
   ],
   "requireRegistration": true,
   "documentCount": 676,
-  "lastUpdated": "2026-11-28",
-  "managedMarkdown": 659
+  "lastUpdated": "2026-12-01",
+  "managedMarkdown": 658
  },
  "documents": [
   {
@@ -3643,13 +3643,15 @@
   },
   {
    "id": "ROADMAP-V1",
-   "path": "docs/v1-productization-roadmap.md",
+   "path": "docs/archive/productization-retired/v1-productization-roadmap.md",
    "kind": "roadmap",
-   "status": "active",
-   "canonical": true,
-   "truthDomain": "product-stage-sequence",
-   "entrypoint": "docs/README.md",
-   "archivePolicy": "never_archive"
+   "status": "archived",
+   "canonical": false,
+   "archivePolicy": "archive_after_completion",
+   "supersededBy": [
+    "ROADMAP-NEXT"
+   ],
+   "notes": "2026-12-01 item 100 / Wave 1A 归档：Stage 1→4 / rc.7 v1 产品化阶段顺序已被 G0 永久 maintained · G1 进行中（六序按令推进）取代；当前阶段真源=acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md + docs/next-steps-roadmap.md。仅历史追溯。"
   },
   {
    "id": "RUNTIME-VERSION-BASELINE",
@@ -14102,5 +14104,5 @@
    "notes": "2026-11-28 UI 精准复核立项（planned，零产品代码，交棒下一位 Agent 开发）：W1 修绿 theme-token-contract（OrchestrationGraph 内联色 12>8+五态图例）与 gate:ui-layout（705>703）/gate:css-modules WARN、解决 ToolActivityDock 浮卡遮挡总览轨迹与高度链路断裂、修复暗色自定义水印反色、9223 补拍最新实机截图；W2 设置/欢迎页构图精修与强调色/focus 收敛。观感零代签、零新依赖、G0 永久 maintained · G1 进行中。 2026-11-28 用户发令「开始 BLOCK-521 W1」启动（active/P0-LAUNCH）：先 W1 五项，HK-01 红绿先行、零新依赖、不放宽棘轮、观感零代签；与 BLOCK-520/HARNESS-INVISIBLE 文件面隔离，基座 merge-base=origin/main=3beb4aa0f。 2026-11-28 W2 启动（owner 发令，phase=P1-W2）：W1 已 CI 绿（`533d44d43`/run `46204129578`）并回写台账；W2 三大项=①设置/欢迎页构图多档对比预审（不动 IA、等 owner 选档、零代签）②强调色稀缺化向宪章 ≤130 推进并同步下调 theme-token 棘轮（owner WIP `project-workspace.module.css` 零触碰）③a11y focus-visible/caret-color/tabular-nums 收尾；HK-01 红绿先行、零新依赖、不放宽棘轮。"
   }
  ],
- "lastUpdated": "2026-11-28"
+ "lastUpdated": "2026-12-01"
 }

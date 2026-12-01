@@ -7,9 +7,6 @@
   "description": "格物桌面的创作领域包：图像生成、视频生成、3D 生成与艺术设计工具。装则 generate.* 创作能力可用，卸则除内核通用注册面外干净移除。与 petri-pack-bio（科研）对称。",
   "provides": {
     "plugins": "plugins/",
-    "skills": "skills/",
-    "promptFragments": "promptFragments/",
-    "ui": "ui/",
     "artifactTypes": ["image", "video", "model3d", "design"],
     "generateTools": ["generate.image", "generate.video", "generate.model3d"]
   },

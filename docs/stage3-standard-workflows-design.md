@@ -3,7 +3,7 @@
 最后更新：2026-07-19
 状态：**已实现并通过 Stage 3 出口验收**。本文保留架构决策、实施证据和后续维护边界。
 
-> 阅读前置：`docs/v1-productization-roadmap.md`（阶段总纲）、`docs/harness-engine-spec.md`、`docs/harness-roadmap.md`（Phase 1–6 已完成）、`docs/plugin-artifact-schema.md`、`docs/dependency-decoupling-checkpoint.md`。
+> 阅读前置：`docs/next-steps-roadmap.md` + `acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md`（当前阶段总纲；旧 `v1-productization-roadmap.md` 已归档）、`docs/harness-engine-spec.md`、`docs/harness-roadmap.md`（Phase 1–6 已完成）、`docs/plugin-artifact-schema.md`、`docs/dependency-decoupling-checkpoint.md`。
 
 ---
 

@@ -6,7 +6,7 @@
 
 ## 启动顺序
 
-1. 上方 `@AGENTS.md` 会在 Claude Code 启动时自动导入唯一工程指令；完整遵守其内容。`AGENTS.md` 当前阶段纪律段（"G0 长期开发期"）是最高优先级约束，所有 Agent 必须遵守。
+1. 上方 `@AGENTS.md` 会在 Claude Code 启动时自动导入唯一工程指令；完整遵守其内容。`AGENTS.md` 当前阶段纪律段（"G0 永久 maintained · G1 进行中（六序按令推进）"）是最高优先级约束，所有 Agent 必须遵守。本入口只做路由，不复述阶段、分支或工作包等易漂移事实。
 2. 会话开始先读 [`docs/AUDIT-LOG.md`](./docs/AUDIT-LOG.md)，优先处理活跃的红色阻塞与绿色待合并项。
 3. 核对 Git 状态、最近提交和实际证据，再从以下 canonical 入口恢复当前状态：
  - [`docs/README.md`](./docs/README.md)
