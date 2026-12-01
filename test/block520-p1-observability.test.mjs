@@ -58,9 +58,9 @@ test('OB-005 health 统一 shape：四端点同构 + readiness/liveness 区分',
   for (const key of ['status', 'service', 'timestamp', 'readiness', 'liveness', 'details']) {
     assert.ok(Object.prototype.hasOwnProperty.call(ready, key), `统一 shape 必须含 ${key}`);
   }
-  // 四端点源码均引用统一构造器（保留原字段 additive）
+  // 存活端点源码均引用统一构造器（保留原字段 additive）。
+  // item98：/api/health 去重后唯一注册点在 routes/index.js，server-main 旧副本已删。
   const files = [
-    'core/petri-server/server-main.js',
     'core/petri-server/routes/index.js',
     'core/petri-server/mobile-gateway/index.js',
   ];
@@ -68,6 +68,8 @@ test('OB-005 health 统一 shape：四端点同构 + readiness/liveness 区分',
     const src = fs.readFileSync(path.join(ROOT, rel), 'utf-8');
     assert.match(src, /buildHealthShape|shared-backend\/health/, `${rel} 必须引用统一 health shape`);
   }
+  const mainSrc = fs.readFileSync(path.join(ROOT, 'core/petri-server/server-main.js'), 'utf-8');
+  assert.doesNotMatch(mainSrc, /app\.get\(['"]\/api\/health['"]/, 'health 不得重复注册');
 });
 
 // ---- OB-002 IPC trace ---------------------------------------------------

@@ -157,16 +157,35 @@ test('D0 — ffmpeg 缺席 → capability_unavailable，零产物', async () => 
 });
 
 test('D1 — TTS 失败 → tts_failed 结构化，不写 video.mp4', async () => {
-  const r = await H.composeVideo({ spec: baseSpec(), workspaceRoot: '/ws', outDir: '/ws/.petri/video/r1', deps: fakeDeps({ ttsFn: async () => ({ ok: false, code: 'tts_http_error', message: 'HTTP 401' }) }) });
-  assert.equal(r.ok, false);
-  assert.equal(r.code, 'tts_failed');
-  assert.ok(r.message.includes('401'));
+  // item98 环境债：同 D2，硬编码 /ws 在非 root 环境先撞 out_dir_failed。
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-video-d1-'));
+  try {
+    const r = await H.composeVideo({ spec: baseSpec(), workspaceRoot: root, outDir: path.join(root, '.petri', 'video', 'r1'), deps: fakeDeps({ ttsFn: async () => ({ ok: false, code: 'tts_http_error', message: 'HTTP 401' }) }) });
+    assert.equal(r.ok, false);
+    assert.equal(r.code, 'tts_failed');
+    assert.ok(r.message.includes('401'));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('D2 — ffmpeg 超时/失败 → ffmpeg_failed，不声称成功', async () => {
-  const r = await H.composeVideo({ spec: baseSpec(), workspaceRoot: '/ws', outDir: '/ws/.petri/video/r2', deps: fakeDeps({ execFileFn: () => ({ code: 124, stdout: '', stderr: 'ffmpeg_timeout' }) }) });
-  assert.equal(r.ok, false);
-  assert.equal(r.code, 'ffmpeg_failed');
+  // item98 环境债：原夹具硬编码 /ws，在非 root 环境 mkdir 即失败（out_dir_failed），
+  // 掩盖了本用例真正要测的 ffmpeg 失败分支；改用临时目录保持原断言语义。
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-video-d2-'));
+  try {
+    const r = await H.composeVideo({ spec: baseSpec(), workspaceRoot: root, outDir: path.join(root, '.petri', 'video', 'r2'), deps: fakeDeps({ execFileFn: () => ({ code: 124, stdout: '', stderr: 'ffmpeg_timeout' }) }) });
+    assert.equal(r.ok, false);
+    assert.equal(r.code, 'ffmpeg_failed');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('D3 — 成功路径：产物清单齐 + manifest sha256 + QA 结构化（注入假 exec 不触碰真 ffmpeg）', async () => {

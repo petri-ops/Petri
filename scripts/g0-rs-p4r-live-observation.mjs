@@ -61,8 +61,6 @@ export const LIVE_SOURCE_FILES = Object.freeze({
   compareService: 'core/shared-backend/result-compare-service.js',
   revisionSource: 'core/shared-backend/result-revision-source.js',
   replayService: 'core/shared-backend/result-replay-service.js',
-  background: 'core/shared-backend/result-studio-background.js',
-  backgroundChild: 'core/shared-backend/result-studio-background-child.js',
   repository: 'core/shared-backend/result-studio-repository.js',
   conversations: 'core/petri-server/helpers/conversations.js',
   packageScripts: 'package.json',

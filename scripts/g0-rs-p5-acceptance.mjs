@@ -133,7 +133,6 @@ export const P5_SOURCE_FILES = Object.freeze({
   replayService: 'core/shared-backend/result-replay-service.js',
   replayPackage: 'core/shared-backend/scientific-replay-package.js',
   revisionSource: 'core/shared-backend/result-revision-source.js',
-  backgroundChild: 'core/shared-backend/result-studio-background-child.js',
   resultStudioContext: 'core/shared-backend/result-studio-context.js',
   pluginSdk: 'core/shared-backend/result-studio-plugin-sdk.js',
   repository: 'core/shared-backend/result-studio-repository.js',

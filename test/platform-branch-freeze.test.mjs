@@ -86,7 +86,6 @@ const BASELINE = new Set([
   'core/shared-backend/host-platform.js',
   'core/shared-backend/executors/py-executor.js',
   'core/shared-backend/executors/r-executor.js',
-  'core/shared-backend/result-studio-background.js',
   'core/shared-backend/result-studio-lifecycle.js',
   'core/shared-backend/runtime-paths.js',
   'core/shared-backend/runtime-resource-probe.js',

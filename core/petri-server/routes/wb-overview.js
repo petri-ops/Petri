@@ -11,12 +11,18 @@
  * 五态 accepted/running/blocked/needs-user/queued 原样透传，spec/依赖/计量不丢。
  */
 
-const db = require('../db').getDatabase();
+const dbMod = require('../db');
+const db = dbMod.getDatabase();
+const { canAccessProject } = require('./_helpers/validate');
 
 function registerWbOverviewRoutes(app) {
   app.get('/api/wb/overview', (req, res) => {
     const projectId = typeof req.query.projectId === 'string' ? req.query.projectId.trim() : '';
     if (!projectId) return res.status(400).json({ ok: false, error: 'project_id_required' });
+    // item98：wb 投影含目标/任务书/计量，必须先过项目归属门（同其它 harness 读面）。
+    const project = dbMod.getProject(projectId);
+    if (!project) return res.status(404).json({ ok: false, error: 'project_not_found' });
+    if (!canAccessProject(req, project)) return res.status(403).json({ ok: false, error: 'forbidden' });
 
     const goals = db.prepare(
       'SELECT id, description, budget_cny, status, acceptance_json, created_at FROM wb_goals WHERE project_id = ? ORDER BY created_at DESC'

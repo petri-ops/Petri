@@ -32,33 +32,88 @@ function sha256File(filePath) {
   return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
 }
 
+/** 把工作区受控读面（/api/workspaces/<pid>/file?path=）或工作区相对路径解析成本地文件。 */
+function workspaceFileFromReference(ref, options) {
+  const text = String(ref || '');
+  const roots = options.workspaceRootByProject || {};
+  let projectId = options.projectId ? String(options.projectId) : null;
+  let relative = null;
+  const urlMatch = /^\/api\/workspaces\/([^/?]+)\/file\?path=(.*)$/.exec(text);
+  if (urlMatch) {
+    try {
+      projectId = decodeURIComponent(urlMatch[1]);
+      relative = decodeURIComponent(urlMatch[2]);
+    } catch { return null; }
+  } else if (text && !path.isAbsolute(text) && !/^[a-z]+:/i.test(text)) {
+    relative = text; // 工作区相对路径按当前项目根解析
+  }
+  if (!relative || !projectId || !roots[projectId]) return null;
+  const clean = String(relative).replace(/\\/g, '/').replace(/^\.\//, '');
+  if (!clean || clean.split('/').includes('..')) return null;
+  const root = path.resolve(roots[projectId]);
+  const target = path.resolve(root, clean);
+  if (target !== root && !target.startsWith(`${root}${path.sep}`)) return null;
+  try {
+    return fs.statSync(target).isFile() ? target : null;
+  } catch { return null; }
+}
+
+function encodeLocalImage(filePath) {
+  const { imageDataUrlFromBuffer } = require('./vision-image-io');
+  const encoded = imageDataUrlFromBuffer(fs.readFileSync(filePath), filePath, path.basename(filePath));
+  if (encoded.error) throw new Error(`reference_artifact_unresolved: ${encoded.error}`);
+  return encoded.dataUrl;
+}
+
 /**
- * item84：把 referenceArtifactId 解析成插件要的 data URL（裸 sha256 指向本会话 generate.image
- * 产物）。解析不到一律 fail-closed，绝不静默退化成文生——那正是 owner 会话的误诊根因。
+ * item84：把 referenceArtifactId 解析成插件要的 data URL（裸 sha256 指向 generate.image
+ * 产物）。item98：产物自 item83 第二轮起落项目工作区，除 dataDir 旧目录外还须扫描
+ * 工作区 generated/image（含跨工作区 URL 指向的显式项目）。解析不到一律 fail-closed，
+ * 绝不静默退化成文生——那正是 owner 会话的误诊根因。
  */
 async function resolveReferenceImage(input = {}, options = {}) {
-  if (typeof input.referenceImage === 'string' && input.referenceImage) return input.referenceImage;
+  if (typeof input.referenceImage === 'string' && input.referenceImage) {
+    const imageRef = input.referenceImage;
+    if (/^(data:|https?:|file:)/i.test(imageRef)) return imageRef;
+    if (path.isAbsolute(imageRef)) {
+      try {
+        if (fs.statSync(imageRef).isFile()) return encodeLocalImage(imageRef);
+      } catch { /* 落到下面的 fail-closed */ }
+    }
+    const local = workspaceFileFromReference(imageRef, options);
+    if (!local) {
+      throw new Error(`reference_artifact_unresolved: referenceImage ${imageRef} 无法解析为本地图片（须为 data URL / http(s) URL / 工作区内路径）`);
+    }
+    return encodeLocalImage(local);
+  }
   const ref = input.referenceArtifactId;
   if (typeof ref !== 'string' || !ref) return null;
   if (/^(data:|https?:|file:)/i.test(ref)) return ref;
+  const imageRef = workspaceFileFromReference(ref, options);
+  if (imageRef) return encodeLocalImage(imageRef);
   const dataDir = options.dataDir || resolveDataDir();
-  const imageDir = path.join(dataDir, 'generated', 'generate-image');
+  const dirs = [path.join(dataDir, 'generated', 'generate-image')];
+  const roots = options.workspaceRootByProject || {};
+  for (const root of Object.values(roots)) {
+    dirs.push(path.join(root, 'generated', 'image'));
+    dirs.push(path.join(root, 'generated', 'generate-image'));
+  }
   let matches = [];
-  try {
-    matches = fs.readdirSync(imageDir).map((name) => path.join(imageDir, name)).filter((filePath) => {
-      try {
-        return fs.statSync(filePath).isFile() && sha256File(filePath) === ref;
-      } catch { return false; }
-    });
-  } catch { /* 目录不存在按未解析处理 */ }
+  for (const imageDir of dirs) {
+    try {
+      for (const name of fs.readdirSync(imageDir)) {
+        const filePath = path.join(imageDir, name);
+        try {
+          if (fs.statSync(filePath).isFile() && sha256File(filePath) === ref) matches.push(filePath);
+        } catch { /* 单文件损坏跳过 */ }
+      }
+    } catch { /* 目录不存在按未解析处理 */ }
+  }
   if (!matches.length) {
     throw new Error(`reference_artifact_unresolved: referenceArtifactId ${ref} 无法解析为本地图片；请传 generate.image 返回的 url/path`);
   }
   if (matches.length > 1) throw new Error(`artifact_identity_ambiguous: referenceArtifactId ${ref} 命中多个产物`);
-  const { imageDataUrlFromBuffer } = require('./vision-image-io');
-  const encoded = imageDataUrlFromBuffer(fs.readFileSync(matches[0]), matches[0], path.basename(matches[0]));
-  if (encoded.error) throw new Error(`reference_artifact_unresolved: ${encoded.error}`);
-  return encoded.dataUrl;
+  return encodeLocalImage(matches[0]);
 }
 
 /**
@@ -223,7 +278,11 @@ function createGenerateHandler(toolId, options = {}) {
     };
     const resolvedInput = { ...input };
     if (toolId === 'generate.model3d' && input.referenceArtifactId && !input.referenceImage) {
-      resolvedInput.referenceImage = await resolveReferenceImage(input, { dataDir: options.dataDir });
+      resolvedInput.referenceImage = await resolveReferenceImage(input, {
+        dataDir: options.dataDir,
+        projectId: ctx && ctx.projectId,
+        workspaceRootByProject: options.workspaceRootByProject,
+      });
     }
     let rawResult;
     try {

@@ -56,8 +56,6 @@ export const UI_SOURCE_FILES = Object.freeze({
   capture: 'scripts/g0-rs-p4r-capture.mjs',
   packageScripts: 'package.json',
   impactMap: 'test/impact-map.json',
-  background: 'core/shared-backend/result-studio-background.js',
-  backgroundChild: 'core/shared-backend/result-studio-background-child.js',
   workspace: 'frontend/src/pages/project-workspace.tsx',
   workspaceStyles: 'frontend/src/pages/project-workspace.module.css',
   resultSurface: 'frontend/src/components/result-studio/ResultStudioSurface.tsx',

@@ -50,11 +50,26 @@ const Database = require_(path.join(ROOT, 'core', 'petri-server', 'node_modules'
 
 const { registerWbOverviewRoutes } = require_(path.join(ROOT, 'core', 'petri-server', 'routes', 'wb-overview.js'));
 
-function call(app, url) {
+// item98：项目可见性夹具——公开/无归属项目照常可读，私有项目须归属校验。
+{
+  const db = new Database(dbPath);
+  const now = Date.now();
+  db.prepare('INSERT INTO projects (id, name, created_at, updated_at) VALUES (?,?,?,?)')
+    .run('hk_proj', 'wb 投影夹具', now, now);
+  db.prepare('INSERT INTO projects (id, name, created_at, updated_at) VALUES (?,?,?,?)')
+    .run('hk_empty', 'wb 空投影夹具', now, now);
+  try {
+    db.prepare('INSERT INTO projects (id, name, created_at, updated_at, user_id) VALUES (?,?,?,?,?)')
+      .run('hk_private', 'wb 私有夹具', now, now, 'owner-1');
+  } catch { /* 旧库可能缺 user_id 列——由 db.js 运行期补齐 */ }
+  db.close();
+}
+
+function call(app, url, headers = {}) {
   return new Promise((resolve) => {
     const server = app.listen(0, '127.0.0.1', () => {
       const port = server.address().port;
-      fetch(`http://127.0.0.1:${port}${url}`)
+      fetch(`http://127.0.0.1:${port}${url}`, { headers })
         .then(async (res) => {
           const body = await res.json().catch(() => ({}));
           server.close();
@@ -87,7 +102,7 @@ test('HK-88w-1：真 HTTP 集成——五态任务经 /api/wb/overview 精确投
 test('HK-88w-2：无 wb 数据的项目诚实空投影', async () => {
   const app = express();
   registerWbOverviewRoutes(app);
-  const res = await call(app, '/api/wb/overview?projectId=no_such_proj');
+  const res = await call(app, '/api/wb/overview?projectId=hk_empty');
   assert.equal(res.status, 200);
   assert.equal(res.body.ok, true);
   assert.deepEqual(res.body.goals, []);
@@ -98,6 +113,22 @@ test('HK-88w-3：缺 projectId → 400（fail-closed）', async () => {
   registerWbOverviewRoutes(app);
   const res = await call(app, '/api/wb/overview');
   assert.equal(res.status, 400);
+});
+
+test('HK-98-wb-1：私有项目非归属者 403，归属者 200，不存在项目 404（canAccessProject 门控）', async () => {
+  const app = express();
+  app.use((req, _res, next) => {
+    if (req.headers['x-test-user']) req.user = { id: req.headers['x-test-user'] };
+    next();
+  });
+  registerWbOverviewRoutes(app);
+  const forbidden = await call(app, '/api/wb/overview?projectId=hk_private', { 'x-test-user': 'someone-else' });
+  assert.equal(forbidden.status, 403, '非归属者不得读私有项目 wb 投影');
+  assert.equal(forbidden.body.error, 'forbidden');
+  const allowed = await call(app, '/api/wb/overview?projectId=hk_private', { 'x-test-user': 'owner-1' });
+  assert.equal(allowed.status, 200);
+  const missing = await call(app, '/api/wb/overview?projectId=no_such_proj', { 'x-test-user': 'owner-1' });
+  assert.equal(missing.status, 404);
 });
 
 test('HK-88w-4（钉）：OrchestrationGraph 状态色含五态（§4.4）', () => {

@@ -343,16 +343,8 @@ try {
   logger.warn('[modules] route registry failed to load:', e && e.message);
 }
 
-app.get('/api/health', (req, res) => {
-  // L3-5（L-22）：权限门 degraded 标记上健康面（运维/探针可见，不再只有 console）
-  const { buildHealthShape } = require('../shared-backend/health');
-  const { supervisorHealthShape } = require('./helpers/external-supervisor');
-  res.json({
-    ...buildHealthShape({ service: 'petri-r', readiness: true }),
-    supervisorSnapshot: supervisorHealthShape().details,
-    permissionGateDegraded: process.env.PETRI_PERMISSION_GATE_DEGRADED === '1',
-  });
-});
+// item98：/api/health 唯一注册点已下沉到 routes/index.js（含 db_ok / 实例身份 /
+// permissionGateDegraded）；此处 legacy 重复注册删除，避免两处契约漂移。
 
 // BLOCK-520 P1 OB-003 — 进程内 metrics 快照（零新依赖；仅 BackendPort 回环可达）
 app.get('/api/_internal/metrics', (_req, res) => {

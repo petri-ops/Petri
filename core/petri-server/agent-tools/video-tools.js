@@ -14,12 +14,37 @@ const path = require('path');
 const dbMod = require('../db');
 require('../config');
 
+/** item98：错误码同时投影到 error（tool-execution.commonData 只保留 error，不保留 code）。 */
+function toolFailure(code, message) {
+  return { ok: false, code, error: code, message };
+}
+
+/** item98：视频成片消费真实云 TTS/模型，成功/失败都写 ai_usage（token 由窄口自己记账）。 */
+function recordUsage(deps, ctx, startedAt, fields) {
+  try {
+    const recordAiUsage = deps.recordAiUsage || require('../helpers/ai-usage').recordAiUsage;
+    recordAiUsage({
+      userId: (ctx && ctx.userId) || null,
+      taskId: (ctx && ctx.taskId) || null,
+      conversationId: (ctx && ctx.conversationId) || null,
+      kind: 'tool_compose_video',
+      model: fields.model || null,
+      provider: fields.provider || null,
+      promptTokens: 0,
+      completionTokens: 0,
+      latencyMs: Date.now() - startedAt,
+      costStatus: 'unknown',
+      errorCode: fields.errorCode || null,
+    });
+  } catch { /* 计量失败不影响产物交付 */ }
+}
+
 function resolveWorkspace(ctx) {
   const projectId = ctx && ctx.projectId;
-  if (!projectId) return { error: { ok: false, code: 'project_required', message: '视频工具需要有效项目工作区' } };
+  if (!projectId) return { error: toolFailure('project_required', '视频工具需要有效项目工作区') };
   const project = dbMod.getProject(String(projectId));
   if (!project || !project.workspace_path) {
-    return { error: { ok: false, code: 'workspace_required', message: '视频工具需要本地工作区项目' } };
+    return { error: toolFailure('workspace_required', '视频工具需要本地工作区项目') };
   }
   return { workspaceRoot: path.resolve(project.workspace_path) };
 }
@@ -36,12 +61,18 @@ function safeRunId(raw) {
  * @param {object} deps - 测试注入 {composeFn}
  */
 async function tool_compose_video(args, ctx, deps = {}) {
+  const startedAt = Date.now();
+  const usage = (fields) => recordUsage(deps, ctx, startedAt, fields);
   const spec = args && args.spec;
   if (!spec || typeof spec !== 'object') {
-    return { ok: false, code: 'missing_spec', message: '需要 spec（VideoProjectSpec 对象）' };
+    usage({ errorCode: 'missing_spec' });
+    return toolFailure('missing_spec', '需要 spec（VideoProjectSpec 对象）');
   }
   const resolved = resolveWorkspace(ctx);
-  if (resolved.error) return resolved.error;
+  if (resolved.error) {
+    usage({ errorCode: resolved.error.code });
+    return resolved.error;
+  }
   const runId = safeRunId(args.runId);
   const outDir = path.join(resolved.workspaceRoot, '.petri', 'video', runId);
   const composeFn = deps.composeFn || require('../helpers/video-compose').composeVideo;
@@ -52,7 +83,12 @@ async function tool_compose_video(args, ctx, deps = {}) {
       outDir,
       deps: deps.composeDeps,
     });
-    if (!result.ok) return result;
+    if (!result.ok) {
+      const code = result.code || 'compose_failed';
+      usage({ errorCode: code });
+      return { ...result, code, error: code };
+    }
+    usage({ provider: result.provider || null, model: result.model || null });
     return {
       ok: true,
       runId,
@@ -63,7 +99,8 @@ async function tool_compose_video(args, ctx, deps = {}) {
       _note: '成片产物落 .petri/video/<runId>/（MP4/旁白/字幕/讲稿/来源/spec/QA/manifest，全部 sha256+血缘）。成片观感与科学专业性属 pending_human_eye，终审由用户签字。',
     };
   } catch (error) {
-    return { ok: false, code: 'compose_failed', message: String((error && error.message) || error).slice(0, 300) };
+    usage({ errorCode: 'compose_failed' });
+    return toolFailure('compose_failed', String((error && error.message) || error).slice(0, 300));
   }
 }
 

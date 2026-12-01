@@ -45,50 +45,9 @@ const { spawn } = require("child_process");
 const { app } = require("electron");
 const { createOwnedBackendSupervisor } = require("../owned-backend-supervisor");
 
-// ── Path resolution（L5-1/L-38：resolveCore 统一单源 core-utils，mirror 退役）──
-const IS_DEV = !app.isPackaged;
-
-const { resolveCore } = require("./core-utils");
-
-// ── Node bin resolution (mirror of main.js:178-220) ────────────
-// Used by all 4 spawn() calls below.
-const { getNodeLocator } = require("../platform-compat");
-
-function resolveNodeBinLocal() {
-  if (!IS_DEV) {
-    if (process.platform === "darwin") {
-      const helperName = `${path.basename(process.execPath)} Helper`;
-      const helperBin = path.join(
-        path.dirname(process.execPath),
-        "..",
-        "Frameworks",
-        `${helperName}.app`,
-        "Contents",
-        "MacOS",
-        helperName,
-      );
-      if (fs.existsSync(helperBin)) return helperBin;
-    }
-    return process.execPath;
-  }
-  try {
-    const { execFileSync } = require("child_process");
-    const locator = getNodeLocator(process.platform);
-    const bin = execFileSync(locator, ["node"], {
-      encoding: "utf-8",
-      timeout: 3000,
-    })
-      .toString()
-      .trim()
-      .split(/\r?\n/)[0];
-    if (bin && fs.existsSync(bin)) return bin;
-  } catch {
-    /* fallback */
-  }
-  return "node";
-}
-
-const NODE_BIN = resolveNodeBinLocal();
+// ── Path resolution（L5-1/L-38：resolveCore / NODE_BIN 统一单源 core-utils）──
+// L5-1：NODE_BIN 单源，平台分支不再在 proc manager 内镜像（与 main.js 共用一份）。
+const { resolveCore, NODE_BIN } = require("./core-utils");
 
 // ── Log streams registry (mirror of main.js:94-139) ───────────
 const _logStreams = {};
@@ -104,6 +63,13 @@ function getLogDir() {
 }
 
 function _createLogStream(name) {
+  // 重启会再次走到这里：先关掉上一代 stream，避免同名流反复覆盖导致 FD 泄漏。
+  const previous = _logStreams[name];
+  if (previous && typeof previous.end === "function") {
+    try {
+      previous.end();
+    } catch {}
+  }
   const dir = getLogDir();
   const file = path.join(dir, `${name}.log`);
   const stream = fs.createWriteStream(file, { flags: "a" });

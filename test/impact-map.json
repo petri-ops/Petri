@@ -1185,7 +1185,6 @@
         "test/result-studio-context.test.mjs",
         "test/result-studio-contracts.test.mjs",
         "test/result-studio-repository.test.mjs",
-        "test/result-studio-background.test.mjs",
         "test/item90-result-studio-flag.test.mjs",
         "test/result-changeset-service.test.mjs",
         "test/result-revision-source.test.mjs",
@@ -1914,22 +1913,6 @@
       "classifiesScripts": false
     },
     {
-      "id": "p6-service-recovery-pressure-fixture",
-      "note": "The non-qualifying P6-1a synthetic service fixture and its optional checkpoint select source binding, runtime-lease, exact-cohort, lifecycle, background-process and public redaction regressions; this rule does not represent full P6 product acceptance.",
-      "patterns": [
-        "scripts/g0-rs-p6-recovery-acceptance.mjs",
-        "acceptance/g0-result-studio/rs-p6-service-recovery-pressure-checkpoint.json"
-      ],
-      "tests": [
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
-        "test/result-changeset-service.test.mjs",
-        "test/result-studio-lifecycle.test.mjs",
-        "test/result-studio-background.test.mjs",
-        "test/item90-result-studio-flag.test.mjs"
-      ],
-      "classifiesScripts": false
-    },
-    {
       "id": "p6-runtime-durability-resources",
       "note": "Exact P6 runtime-lease and resource-accounting paths add their direct lifecycle, persistence and aggregation regressions. Result Studio-named files may also match the shared Result Studio bundle; the standalone sampler must never rely on that broad pattern.",
       "patterns": [
@@ -1939,7 +1922,6 @@
       ],
       "tests": [
         "test/result-studio-lifecycle.test.mjs",
-        "test/result-studio-background.test.mjs",
         "test/result-studio-resource-summary.test.mjs",
         "test/tool-resource-sampler.test.mjs",
         "test/tools-executor-job-context.test.mjs"
@@ -2064,14 +2046,12 @@
         "test/g0-rs-p6-electron-pressure-prototype.test.mjs",
         "test/g0-rs-p6-recovery-electron-prototype.test.mjs",
         "test/g0-rs-p6-product-scenarios.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/git-adapter.test.mjs",
         "test/result-changeset-service.test.mjs",
         "test/result-compare-service.test.mjs",
         "test/result-ref-transaction.test.mjs",
         "test/result-selection-tools.test.mjs",
         "test/result-studio-lifecycle.test.mjs",
-        "test/result-studio-background.test.mjs",
         "test/result-studio-migration.test.mjs",
         "test/result-studio-repository.test.mjs",
         "test/result-studio-resource-summary.test.mjs",
@@ -2813,8 +2793,7 @@
         "test/block83-script-host-languages.test.mjs",
         "test/loop-failure-diagnoser.test.cjs",
         "test/loop-fixtures.test.mjs",
-        "test/hle-c5r-regression.test.mjs",
-        "test/block127-lineage.test.mjs"
+        "test/hle-c5r-regression.test.mjs"
       ],
       "classifiesScripts": true
     },
@@ -10378,7 +10357,14 @@
         "frontend/src/components/work-surface/GeneratedFilesSurface.test.tsx",
         "frontend/src/lib/workSurface/generatedFileSource.test.ts",
         "frontend/src/components/workspace-panels/VideoResultViewer.test.tsx",
-        "test/item85-video-open-path.test.mjs"
+        "test/item85-video-open-path.test.mjs",
+        "test/item98-generate-reference-image.test.mjs",
+        "test/item98-ai-tools-usage.test.mjs",
+        "test/item98-backend-proc-manager.test.mjs",
+        "test/item98-dead-code-cleanup.test.mjs",
+        "test/block482-video-compose.test.mjs",
+        "test/block520-p1-observability.test.mjs",
+        "test/item88-wave3-wb-overview.test.mjs"
       ]
     },
     {

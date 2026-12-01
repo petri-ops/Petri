@@ -69,8 +69,6 @@ const SOURCE_PATHS = Object.freeze([
   'core/petri-server/helpers/tools-executor.js',
   'core/petri-server/routes/result-studio.js',
   'core/shared-backend/result-changeset-service.js',
-  'core/shared-backend/result-studio-background-child.js',
-  'core/shared-backend/result-studio-background.js',
   'core/shared-backend/result-studio-lifecycle.js',
   'core/shared-backend/result-studio-repository.js',
   'core/shared-backend/result-studio-runtime-lease.js',

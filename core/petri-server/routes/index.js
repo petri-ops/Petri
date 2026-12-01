@@ -25,6 +25,8 @@ module.exports = async function registerRoutes(app) {
         res.json({
           ...buildHealthShape({ service: 'petri-r', readiness: dbOk, details: { db_ok: dbOk } }),
           supervisorSnapshot: supervisorHealthShape().details,
+          // 原 server-main legacy health 面字段，去重后并入唯一注册点（运维/探针可见）。
+          permissionGateDegraded: process.env.PETRI_PERMISSION_GATE_DEGRADED === '1',
           version,
           db_ok: dbOk,
           instanceId: process.env.PETRI_INSTANCE_ID || null,

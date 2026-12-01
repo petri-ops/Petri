@@ -157,7 +157,6 @@ test('P6 runtime durability and resource paths select their direct regressions',
   const cases = new Map([
     ['core/shared-backend/result-studio-runtime-lease.js', [
       'test/result-studio-lifecycle.test.mjs',
-      'test/result-studio-background.test.mjs',
     ]],
     ['core/shared-backend/result-studio-resource-summary.js', [
       'test/result-studio-resource-summary.test.mjs',
@@ -209,7 +208,6 @@ test('future canonical P6 product producer and evidence fail closed into the com
     'test/g0-rs-p6-real-restart-prototype.test.mjs',
     'test/g0-rs-p6-electron-pressure-prototype.test.mjs',
     'test/g0-rs-p6-recovery-electron-prototype.test.mjs',
-    'test/g0-rs-p6-recovery-acceptance.test.mjs',
     'test/result-studio-resource-summary.test.mjs',
     'test/tool-resource-sampler.test.mjs',
   ];

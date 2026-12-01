@@ -116,10 +116,8 @@ export const P6_PRODUCT_ACCEPTANCE_TEST_FILES = Object.freeze([
   'test/g0-rs-p6-product-scenarios.test.mjs',
   'test/g0-rs-p6-recovery-electron-prototype.test.mjs',
   'test/g0-rs-p6-real-restart-prototype.test.mjs',
-  'test/g0-rs-p6-recovery-acceptance.test.mjs',
   'test/result-changeset-service.test.mjs',
   'test/result-studio-lifecycle.test.mjs',
-  'test/result-studio-background.test.mjs',
   'test/result-studio-resource-summary.test.mjs',
   'test/result-studio-table-query.test.mjs',
   'test/tool-resource-sampler.test.mjs',
@@ -131,16 +129,13 @@ export const P6_PRODUCT_ACCEPTANCE_TEST_FILES = Object.freeze([
   'test/result-selection-tools.test.mjs',
   'test/result-studio-migration.test.mjs',
   'test/result-studio-repository.test.mjs',
-  'test/result-studio-route-baseline.test.mjs',
   'test/test-affected.test.mjs',
 ]);
 
 const EXTRA_SOURCE_FILES = Object.freeze([
   'scripts/g0-rs-p6-product-acceptance.mjs',
   'scripts/g0-rs-p6-real-restart-prototype.mjs',
-  'scripts/g0-rs-p6-recovery-acceptance.mjs',
   'test/g0-rs-p6-real-restart-prototype.test.mjs',
-  'test/g0-rs-p6-recovery-acceptance.test.mjs',
   'package.json',
   'package-lock.json',
   'frontend/package.json',
