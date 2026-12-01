@@ -1,0 +1,8 @@
+# 审计广播台历史归档 · through 2026-11-28
+
+> 来源声明：本档由 scripts/audit-log-compact.mjs 自动剪切生成（BLOCK-170 自稳设计；
+> 活跃台只留「最后更新」链最近 8 条，本档=被淘汰链行原文追加，搬移不改写）。
+> 状态与完成语义以 canonical 文档（roadmap/plan/DOC-REGISTRY）为准，本档仅作广播历史追溯。
+
+最后更新：2026-11-28（🟢 **item 87 三件套草稿→正式版**（owner 审阅确认令）：三份全数确认——①sources.yaml 真理源清单 6 条 status draft→confirmed（头部标记改「owner 已审阅确认」，候选池注改「经 owner 拍板确认；后续增删走 owner 确认流程」）；②taste-samples.md 品味样本 5 组头部改正式版声明+各组「状态: 候选」→confirmed；③DESeq2 playbook 8 步教练版头部改正式版声明。同步钉更新：citation-discipline 测试 draft 钉翻 confirmed 钉（owner 确认后语义）+品味样本确认标记断言——回滚=owner 改判。**87 主线状态不变**：教练循环已落，试点跑真实使用时。门禁：11 静态门全绿（lint 0 errors/lint:ledger P1476/T416/S537 只降版 PASS）+ test:changed 55 测 54 绿/1 红 base 核真存量（P6）+ 三例 acceptance 目录 pattern 补登记（porgy 批/87 对账/codebuddy 诊断）。纯文档+测试钉更新；基座 merge-base=origin/main=a07877073c。未 push。G0 永久 maintained · G1 进行中。）
+最后更新：2026-11-27（🟢 **item 90 阶段一完善 右栏「结果」tab flag off 隐藏**（owner 确认观察期语义）：①tab pills 直接隐藏——useWorkspaceTitleBar 的 titleBarTabs 与工具菜单 toolSurfaceItems 经新导出纯函数 filterResultStudioTabs 过滤（flag off 时 surfaceId='results' 条目从 pills 与「+」菜单同时消失）；②RightPanel 内容兜底——tab === 'results' 内容渲染加 resultStudioEnabled 门控（持久化 tab 的 off 内容不再出现）；③自动打开入口闭合——project-workspace 三处 openRightPanel('results')（openResultInRail/handleOpenRightResults 兜底/openScheduledResults 兜底）flag off no-op（ref 桥接异步 flag，fail-closed 初值 false）。**HK-01**：HK-90b-1 filter 纯函数 off 过滤/on 恢复 + HK-90b-2 工具菜单同规则 + HK-90b-3 flag off RightPanel 无 off 占位 + HK-90b-4 flag on 内容恢复（回滚能力不变）——4/4；RS 数据只读保留观察期不变（阶段二物理删除仍待 owner 二次确认+4 缺口裁决）。门禁：前端 tsc + 4/4 测试绿（最终全套见收口）。基座 merge-base=origin/main=8139ca03d6。零触碰 copilot/**。未 push。G0 永久 maintained · G1 进行中。）
