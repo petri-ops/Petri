@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-26T14:31:18.267Z",
+  "generatedAt": "2026-12-01T08:59:26.561Z",
   "ledger": "docs/ui-productization-audit.md",
-  "sections": 538,
-  "uniqueIds": 529,
+  "sections": 539,
+  "uniqueIds": 530,
   "counts": {
     "blocked": 18,
-    "live-missing": 26,
+    "live-missing": 27,
     "verified": 480,
     "closed": 13,
     "unknown": 1
   },
-  "debt": 44,
+  "debt": 45,
   "liveMissing": [
     {
       "id": "UI-728",
@@ -141,6 +141,11 @@
       "id": "UI-746",
       "deps": [],
       "title": "方向纠正——恢复自绘顶层栏红绿灯 + 最大化隐藏（2026-11-26 **in_progress**；渲染层 HMR 即时生效）"
+    },
+    {
+      "id": "UI-747",
+      "deps": [],
+      "title": "前端交互 Bug 修复与隐藏态轮询止血（item 99 / Wave 0C；2026-12-01 **in_progress**；代码+单测完成，观感待 owner 实机过目）"
     }
   ],
   "blocked": [

@@ -4,7 +4,6 @@ import {
   projectOrchestration,
   type OrchestrationTask,
 } from '@/components/workspace-panels/OrchestrationGraph';
-import { TraceSurface } from './TraceSurface';
 import { Icon } from '@/components/icons/Icon';
 import { fetchWbOverview, type WbOverview } from '@/lib/wbOverviewClient';
 import styles from './WorkbenchOverviewSurface.module.css';
@@ -45,18 +44,21 @@ function readableTaskTitle(task: TaskWithSpec): string {
 export function WorkbenchOverviewSurface({
   tasks,
   rootTaskId,
-  conversationId,
   projectId,
+  active = true,
 }: {
   tasks: OrchestrationTask[];
   rootTaskId: string | null;
-  conversationId: string | null;
+  /** item99 / Wave 0C — 内嵌 TraceSurface 已移除（trace tab 是唯一承载）；保留 prop 兼容调用方。 */
+  conversationId?: string | null;
   /** item88 第三波 — wb 目标树按项目投影（独立入口 /overview 与右栏短入口都传）。 */
   projectId?: string | null;
+  /** item 99 / Wave 0C — 隐藏 tab（active=false）暂停 wb 概览拉取。 */
+  active?: boolean;
 }): React.ReactElement {
   const [wbOverview, setWbOverview] = React.useState<WbOverview | null>(null);
   React.useEffect(() => {
-    if (!projectId) return;
+    if (!active || !projectId) return;
     let alive = true;
     void fetchWbOverview(projectId).then((overview) => {
       if (alive) setWbOverview(overview);
@@ -64,7 +66,7 @@ export function WorkbenchOverviewSurface({
     return () => {
       alive = false;
     };
-  }, [projectId]);
+  }, [active, projectId]);
 
   // wb_goals/wb_tasks → OrchestrationTask 形状（状态机五态原词透传给状态色表）
   const wbTasks: OrchestrationTask[] = React.useMemo(() => {
@@ -102,7 +104,9 @@ export function WorkbenchOverviewSurface({
 
   return (
     <div className={styles.root} data-testid="workbench-overview">
-      {/* 两分区：目标树/协作图（弹性主区）· 执行轨迹（独立区） */}
+      {/* item99 / Wave 0C — 原 trace 分区内嵌的 TraceSurface 已移除：
+          右栏独立 trace tab 是唯一承载（消除同会话双份轮询）。
+          目标树/协作图为主区。 */}
       <section className={`${styles.section} ${styles.graphSection}`} data-testid="wb-section-graph">
         <div className={styles.sectionHead}>
           <Icon name="layers" size={14} />
@@ -116,9 +120,6 @@ export function WorkbenchOverviewSurface({
         <div className={styles.graphWrap}>
           <OrchestrationGraph tasks={mergedTasks} rootTaskId={effectiveRoot} />
         </div>
-      </section>
-      <section className={`${styles.section} ${styles.traceSection}`} data-testid="wb-section-trace">
-        <TraceSurface conversationId={conversationId} />
       </section>
     </div>
   );

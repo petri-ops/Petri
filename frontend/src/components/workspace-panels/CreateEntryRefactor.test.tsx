@@ -89,7 +89,9 @@ describe('item26 创建入口重构', () => {
     expect(ctx.createPanel.onOpen).not.toHaveBeenCalled();
   });
 
-  it('🌐 SSH 入口并入 home 统一面板：点击跳 /?create=ssh，不再渲染行内向导', () => {
+  // item 99 / Wave 0C：`?create=ssh` 消费方在 HomePage（/projects），旧入口跳 /
+  // （WelcomePage 不消费）使 SSH 面板永不展开——修正为 /projects?create=ssh。
+  it('🌐 SSH 入口并入 home 统一面板：点击跳 /projects?create=ssh，不再渲染行内向导', () => {
     const ctx = ctxWith();
     render(
       <MemoryRouter initialEntries={['/project/p1/chat']}>
@@ -98,7 +100,7 @@ describe('item26 创建入口重构', () => {
       </MemoryRouter>,
     );
     fireEvent.click(screen.getByRole('button', { name: '新建 SSH 远程项目' }));
-    expect(screen.getByTestId('location-probe').textContent).toBe('/?create=ssh');
+    expect(screen.getByTestId('location-probe').textContent).toBe('/projects?create=ssh');
     expect(screen.queryByTestId('left-ssh-create-panel')).toBeNull();
   });
 

@@ -29,11 +29,14 @@ function modeFromPath(pathname: string): LeftPanelContext['workspaceMode'] {
  * 页内显式定项目上下文（选已有项目 / 新建项目），输入发送请求后才建该项目会话；
  * 不再静默把会话塞进 allProjects[0]（least-surprise）。pure + facade 零行为外溢。
  */
-export function resolveNewTaskNavigation(_input: {
+export function resolveNewTaskNavigation(input: {
   currentProjectId?: string | null;
   allProjects?: ReadonlyArray<{ id: string }>;
 }): { target: string; silentProjectId: null } {
-  return { target: '/', silentProjectId: null };
+  // item 99 / Wave 0C（UI-338）— welcome 以 ?project=<id> 预选「鼠标所在项目」，
+  // 但旧实现恒返回 '/' 丢弃上下文。带 project 进 welcome 显式定上下文，仍不静默建会话。
+  const pid = input.currentProjectId;
+  return { target: pid ? `/?project=${encodeURIComponent(pid)}` : '/', silentProjectId: null };
 }
 
 export function AppRail(): React.ReactElement {

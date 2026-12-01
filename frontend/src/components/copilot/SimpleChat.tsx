@@ -1088,7 +1088,7 @@ export function SimpleChat({
     refreshConversations,
     onConversationChange,
   });
-  const tokenBudget = useTokenBudgetState();
+  const tokenBudgetState = useTokenBudgetState(), tokenBudget = tokenBudgetState.budget; // item99/0C: 缓存 active run 上下文窗口做待机分母
 
   // UI-523 — composer 运行计量条数据：最近一次调用实测（事件）+ 本会话累计（只读聚合）。
   // 运行结束（status 变化）强制刷一次会话累计；运行中由事件 2s 节流刷新。
@@ -1836,7 +1836,7 @@ export function SimpleChat({
               runUsage={runUsage}
               conversationUsage={conversationUsage}
               contextPct={tokenBudget ? tokenBudget.pct : null}
-              contextSlot={<ContextBudgetButton budget={tokenBudget} activeContextWindow={undefined} />}
+              contextSlot={<ContextBudgetButton budget={tokenBudget} activeContextWindow={tokenBudgetState.activeContextWindow} />}
               narrow={composerNarrow}
               running={Boolean(streaming)}
               conversationId={conversationId}

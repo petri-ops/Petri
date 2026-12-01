@@ -201,10 +201,11 @@ export function RightPanel({
                   <CommandCenterJobsWall
                     projectId={ctx.projectId}
                     emptyText="本项目暂无作业——运行一个分析后，瓦片会出现在这里。"
+                    active={ctx.rightTab === tab}
                   />
                 )}
                 {/* 右栏裁决②（owner msg_44b2179358ea）：工作流并入指挥中心，能力不丢 */}
-                {tab === 'jobs' && <WorkflowRunsPanel />}
+                {tab === 'jobs' && <WorkflowRunsPanel enabled={ctx.rightTab === tab} />}
                 {tab === 'model3d' && (
                   <Model3DSurface
                     key={ctx.projectId || 'no-project'}
@@ -264,6 +265,7 @@ export function RightPanel({
                     rootTaskId={ctx.activeConvId || null}
                     conversationId={ctx.activeConvId}
                     projectId={ctx.projectId ?? null}
+                    active={ctx.rightTab === tab}
                   />
                 )}
                 {tab === 'io' && <LlmTranscriptViewer conversationId={ctx.activeConvId} />}
@@ -272,6 +274,7 @@ export function RightPanel({
                   <TraceSurface
                     conversationId={ctx.activeConvId}
                     onOpenIo={() => ctx.openRightPanel('io')}
+                    active={ctx.rightTab === tab}
                   />
                 )}
                 {/* UI-385 — 子智能体实时详情（原独立专属窗迁入：中断/留言/续派完整保留；
@@ -281,6 +284,7 @@ export function RightPanel({
                     <AgentRunPanel
                       runId={ctx.agentRunId}
                       onSpawnedAgent={(runId) => ctx.onAgentRunSwitch?.(runId)}
+                      active={ctx.rightTab === tab}
                     />
                   ) : (
                     <div className={styles.panelEmpty}>尚未选择子智能体——在会话工具行或活动条中打开详情。</div>

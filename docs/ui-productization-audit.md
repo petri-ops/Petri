@@ -7196,3 +7196,10 @@ owner y9.4 状态截图（/tmp/owner-titlebar-y9.4-residual.png，268×58）。�
 - **新增行为**：自绘红绿灯在页面常驻顶层栏——正常态显示、最大化态隐藏（TitleBarLeftZone `isDesktop && !win.isMaximized` 条件，最大化时用 trafficPlaceholder 透明占位保持布局不跳），对照 owner 25/26 截图 Orca 行为。
 - **验证**：HK-01 test/self-drawn-traffic-visibility.test.mjs 红1/4→绿4/4（frame:false/自绘灯在场/最大化隐藏/状态机保留）+ TitleBar.test 等邻域 53/53（两用例更新为验证新显隐契约）+ 全静态门 10/10。
 - **生效**：自绘层是渲染层——Vite HMR 即时落 owner 窗口、无需重启；观感零代签 pending_human_eye 待 owner 对照两图过目。G0 永久 maintained · G1 进行中。
+
+## UI-747: 前端交互 Bug 修复与隐藏态轮询止血（item 99 / Wave 0C；2026-12-01 **in_progress**；代码+单测完成，观感待 owner 实机过目）
+
+- **来源**：owner 系统性评估立项 Wave 0C（item 99），前任 antigravity worker 用量上限零产出，接管从零执行。
+- **改动**：①RightPanel 为各 Tab 透传 `active={ctx.rightTab === tab}` 门控隐藏态轮询——TraceSurface/AgentRunPanel/CommandCenterJobsWall/WorkbenchOverviewSurface 新增 `active` prop（默认 true），WorkflowRunsPanel 复用既有 `enabled`；移除 WorkbenchOverviewSurface 内嵌的第二份 TraceSurface（trace tab 是唯一承载，零重复轮询）；②SSH 创建入口由 `/?create=ssh`（WelcomePage 不消费）改跳 `/projects?create=ssh`（HomePage useEffect 真正消费、面板可展开）；③「新建任务」`resolveNewTaskNavigation` 带 `?project=<id>`（encodeURIComponent）预选上下文，仍进 welcome 显式定项目、不静默建会话；④SimpleChat `useTokenBudgetState` 返回 `{ budget, activeContextWindow }`（模块级缓存上次 active run 的上下文窗口），透传 `activeContextWindow` 给 ContextBudgetButton，待机显示有意义分母（旧硬编码 undefined 通道从未接通）；⑤清理 useWorkspaceTitleBar 过期依赖 `conversations`/`activeConvId`/`handleSwitchConversation`（effect 体内零消费，却让每次会话切换重跑整段注册）。
+- **验证**：HK-01 红绿先行——10 红→绿（RightPanel.wave0c 2 项 / WorkbenchOverviewSurface.wb 1 项 / LeftPanel SSH / AppRailNewTask 2 项 / SimpleChat.wave0c 2 项 / useWorkspaceTitleBar 1 项 / TraceSurface active 门控 1 项 + CreateEntryRefactor 契约更新），HK 集 43/43 绿；`quality:types` 绿。
+- **边界**：无观感形态变化，主要为隐藏态轮询止血与导航/上下文修复；SSH 面板展开与新建任务预选需 owner 在 dev Electron 实机过目；观感零代签保持 in_progress。G0 永久 maintained · G1 进行中。

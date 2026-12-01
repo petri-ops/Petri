@@ -72,12 +72,15 @@ export function AgentRunPanel({
   runId,
   onSpawnedAgent,
   workbenchEnabled = false,
+  active = true,
 }: {
   runId: string;
   /** 续派成功后回调（宿主切换面板到新 agent；不再弹独立窗）。 */
   onSpawnedAgent?: (agentId: string) => void;
   /** item88 第二波总闸：开发态由宿主按 workbench flag 传入；默认 off 保持 v1.0 渲染。 */
   workbenchEnabled?: boolean;
+  /** item 99 / Wave 0C — 隐藏 tab（active=false）暂停团队快照轮询。 */
+  active?: boolean;
 }): React.ReactElement {
   const [runState, setRunState] = useState<RunState>('running');
   const [taskText, setTaskText] = useState('');
@@ -252,10 +255,10 @@ export function AgentRunPanel({
 
   // 只在"还有成员在跑"时轮询：终态团队不再制造无谓重渲染（长回合后渲染器本就紧张）。
   useEffect(() => {
-    if (!runId || !team || team.counts.running === 0) return undefined;
+    if (!active || !runId || !team || team.counts.running === 0) return undefined;
     const timer = window.setInterval(() => { void refreshTeam(); }, 2500);
     return () => window.clearInterval(timer);
-  }, [runId, team, refreshTeam]);
+  }, [active, runId, team, refreshTeam]);
 
   const handleTeamSelect = useCallback((agentId: string) => {
     onSpawnedAgent?.(agentId);

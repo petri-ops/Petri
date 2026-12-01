@@ -120,8 +120,8 @@ export interface LeftPanelProps {
  */
 export function LeftPanel({ ctx, open = true }: LeftPanelProps): React.ReactElement {
   const navigate = useNavigate();
-  // item26 — 🌐 SSH 创建并入 home 统一面板（能力不丢、组件去重为 home 一处）
-  const openSshCreateInHome = React.useCallback(() => void navigate('/?create=ssh'), [navigate]);
+  // item26 — 🌐 SSH 创建并入 home 统一面板；item99/0C — 消费方 HomePage(/projects) 才展开 SSH 面板
+  const openSshCreateInHome = React.useCallback(() => void navigate('/projects?create=ssh'), [navigate]);
   // BLOCK-53 P1 — 拖拽目录直达创建：drop 到左栏 → validateDirectory 校验 →
   // 打开既有内联创建面板（ctx.createPanel）并回填路径。复用 UI-257 既有确认链，
   // 用户仍需看到完整路径并点「创建项目」，拖拽不绕过任何确认环节。

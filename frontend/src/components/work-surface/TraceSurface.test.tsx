@@ -136,6 +136,30 @@ describe('TraceSurface (BLOCK-248 / Q3)', () => {
     expect(screen.getByText(/上下文压缩：丢弃 2 条消息/)).toBeTruthy();
   });
 
+  // item 99 / Wave 0C HK-01 — active=false（隐藏 tab）暂停运行态轮询。
+  it('HK-0C-TR-1：active=false 时运行中任务不启动 setInterval 轮询', async () => {
+    vi.useFakeTimers();
+    try {
+      const running = base({
+        task: {
+          taskId: 'task_1', status: 'running', agentStatus: 'running',
+          createdAt: '2026-10-23T00:00:00.000Z', finishedAt: null, error: null,
+        },
+        nextAfterSeq: 4,
+      });
+      fetchMock.mockResolvedValue(running);
+      render(<TraceSurface conversationId="conv_1" active={false} />);
+      // 等首屏拉取完成（唯一的初次请求）
+      await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+      // 推进远超 POLL_MS(2000) —— 隐藏态不得有第二次轮询
+      vi.advanceTimersByTime(10_000);
+      await Promise.resolve();
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('请求失败给错误态与重试入口', async () => {
     fetchMock.mockRejectedValueOnce(new Error('conversation_not_found'));
     render(<TraceSurface conversationId="conv_1" />);

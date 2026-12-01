@@ -313,7 +313,9 @@ describe('item26 — 🌐 SSH 创建并入 home 统一面板（能力不丢、�
       </MemoryRouter>,
     );
     fireEvent.click(screen.getByRole('button', { name: '新建 SSH 远程项目' }));
-    expect(screen.getByTestId('loc').textContent).toBe('/?create=ssh');
+    // item 99 / Wave 0C：`?create=ssh` 由 HomePage（路由 /projects，home.tsx useEffect
+    // 消费）承接；旧入口跳 `/`（WelcomePage 不消费）致 SSH 面板永不展开——修正后跳 /projects。
+    expect(screen.getByTestId('loc').textContent).toBe('/projects?create=ssh');
     expect(screen.queryByTestId('left-ssh-create-panel')).toBeNull();
   });
 });

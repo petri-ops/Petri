@@ -73,6 +73,33 @@ describe('useWorkspaceTitleBar (BLOCK-250 loop regression)', () => {
   });
 });
 
+/**
+ * item 99 / Wave 0C HK-01 — 清理过期依赖。
+ * conversations / activeConvId / handleSwitchConversation 仅作为 effect 依赖出现
+ * （effect 体内零消费：顶栏会话选择器早已退役），却让每次会话切换都重跑整段
+ * updateTitleBar 注册。清理后：改变这三者不得触发重复注册。
+ */
+describe('useWorkspaceTitleBar stale deps (item 99 / Wave 0C)', () => {
+  it('HK-0C-TB-1：conversations/activeConvId/handleSwitchConversation 变化不触发重注册', () => {
+    // 固定其余 props 身份（options() 每次新建 vi.fn() 会让无关依赖也变化），只变过期依赖。
+    const base = options();
+    // 用可变引用承载 props：renderHook 回调用它取当前 props，rerender 只改引用值，
+    // 其余回调身份保持不变（避免无关依赖变化触发重注册）。
+    type Opts = Parameters<typeof useWorkspaceTitleBar>[0];
+    const current: { value: Opts } = { value: base };
+    const { rerender } = renderHook(() => useWorkspaceTitleBar(current.value));
+    updateTitleBar.mockClear();
+    current.value = {
+      ...base,
+      conversations: [{ id: 'c1' }],
+      activeConvId: 'conv-1',
+      handleSwitchConversation: vi.fn(),
+    };
+    rerender();
+    expect(updateTitleBar).not.toHaveBeenCalled();
+  });
+});
+
 describe('useWorkspaceTitleBar host entries (BLOCK-253 E1)', () => {
   it('lists terminal/side-chat and dispatches via one menu; center result modes retired (BLOCK-334)', () => {
     const onToggleBottomTerminal = vi.fn();

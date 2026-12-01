@@ -66,9 +66,7 @@ export function useWorkspaceTitleBar(options: UseWorkspaceTitleBarOptions): void
     surfaces,
     browserCanGoBack,
     browserCanGoForward,
-    conversations,
     activeConvId,
-    handleSwitchConversation,
     openRightPanel,
     closeRightPanelTab,
     closeOtherTabs,
@@ -243,9 +241,8 @@ function menuGroupRank(id: string): number {
     projectId,
     reviewCount,
     reviewStat,
-    // UI-309：旧版遗漏——缺失会让顶栏会话选择器持有过期闭包
-    conversations,
-    activeConvId,
-    handleSwitchConversation,
+    // item 99 / Wave 0C — 清理过期依赖：conversations / activeConvId /
+    // handleSwitchConversation 仅作 deps 出现（effect 体内零消费：顶栏会话选择器
+    // 早已退役），却让每次会话切换都重跑整段注册。移除以止血。
   ]);
 }

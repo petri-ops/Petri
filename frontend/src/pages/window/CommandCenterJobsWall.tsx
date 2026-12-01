@@ -46,12 +46,15 @@ export interface CommandCenterJobsWallProps {
   projectId: string | null;
   emptyText: React.ReactNode;
   onStatsChange?: (stats: { active: number; history: number }) => void;
+  /** item 99 / Wave 0C — 隐藏 tab（active=false）暂停瓦片/日志轮询止血。 */
+  active?: boolean;
 }
 
 export function CommandCenterJobsWall({
   projectId,
   emptyText,
   onStatsChange,
+  active = true,
 }: CommandCenterJobsWallProps): React.ReactElement {
   const [jobs, setJobs] = useState<ToolJob[]>([]);
   // BLOCK-150 ① — 排队位次表（jobId → 1 起位次），随 refresh 从全量真相重投影
@@ -187,13 +190,14 @@ export function CommandCenterJobsWall({
   // 只读真相轮询：5s 粒度（瓦片实时进度的诚实形态 = 状态 + 已耗时，
   // tool_jobs 无百分比概念，不虚构进度条）
   useEffect(() => {
+    if (!active) return undefined;
     void refresh();
     const timer = window.setInterval(() => {
       setNow(Date.now());
       void refresh();
     }, POLL_MS);
     return () => window.clearInterval(timer);
-  }, [refresh]);
+  }, [active, refresh]);
 
   // BLOCK-150 ② — 终态失效流消费（BLOCK-126 P1 事件源的前端接线）：SSE
   // invalidate(jobs) 即时 refresh，轮询降为兜底（与 useConversationJobs 同款姿势）。

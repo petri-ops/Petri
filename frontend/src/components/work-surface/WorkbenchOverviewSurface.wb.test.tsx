@@ -122,17 +122,29 @@ describe('WorkbenchOverviewSurface wb 五态投影（item 88 第三波）', () =
     expect(graphText).not.toContain('🎯');
   });
 
-  it('HK-88p-2：两分区结构在场，wb 五态投影不被覆盖且教练条已拆除', async () => {
+  // item 99 / Wave 0C：原「两分区」的 trace 分区内嵌第二份 TraceSurface，
+  // 与右栏独立 trace tab 重复轮询同一会话——本波移除该内嵌分区（行为变更按令）。
+  it('HK-88p-2：目标树分区在场，wb 五态投影不被覆盖且教练条已拆除', async () => {
     state.overview = WB_OVERVIEW;
     render(
       <WorkbenchOverviewSurface tasks={[]} rootTaskId={null} conversationId={null} projectId="p" />,
     );
     expect(screen.getByTestId('wb-section-graph')).toBeTruthy();
-    expect(screen.getByTestId('wb-section-trace')).toBeTruthy();
+    expect(screen.queryByTestId('wb-section-trace')).toBeNull();
     expect(screen.queryByTestId('coaching-strip')).toBeNull();
     await waitFor(() => {
       expect(screen.getByTestId('wb-overview-goal-tree').textContent).toContain('wb 五态投影');
     });
     expect(document.querySelectorAll('.react-flow__node').length).toBeGreaterThanOrEqual(6);
+  });
+
+  // item 99 / Wave 0C HK-01：Overview 不再挂载重复 TraceSurface（trace tab 是唯一承载）
+  it('HK-0C-OV-1：概览不内嵌 TraceSurface，零重复轮询源', () => {
+    state.overview = WB_OVERVIEW;
+    render(
+      <WorkbenchOverviewSurface tasks={[]} rootTaskId={null} conversationId="conv_demo_wb88" projectId="p" />,
+    );
+    expect(screen.queryByTestId('trace-stub')).toBeNull();
+    expect(screen.queryByTestId('wb-section-trace')).toBeNull();
   });
 });

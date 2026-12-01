@@ -83,9 +83,12 @@ interface FeedState {
 export function TraceSurface({
   conversationId,
   onOpenIo,
+  active = true,
 }: {
   conversationId: string | null;
   onOpenIo?: () => void;
+  /** item 99 / Wave 0C — 隐藏 tab（active=false）暂停运行态轮询止血。 */
+  active?: boolean;
 }): React.ReactElement {
   const [state, setState] = useState<FeedState>({ data: null, loading: false, error: null });
   const [group, setGroup] = useState<'all' | TrajectoryGroup>('all');
@@ -123,7 +126,7 @@ export function TraceSurface({
   const running = state.data?.task?.status === 'running';
 
   useEffect(() => {
-    if (!conversationId || !running) return undefined;
+    if (!active || !conversationId || !running) return undefined;
     let cancelled = false;
     const timer = setInterval(() => {
       void fetchTrajectory({ conversationId, afterSeq: nextAfterSeqRef.current, limit: PAGE_LIMIT })
@@ -155,7 +158,7 @@ export function TraceSurface({
       cancelled = true;
       clearInterval(timer);
     };
-  }, [conversationId, running]);
+  }, [active, conversationId, running]);
 
   const events = state.data?.events ?? [];
   const failureCount = useMemo(() => events.filter(isFailure).length, [events]);

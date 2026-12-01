@@ -22,8 +22,8 @@
       "wave": "A",
       "module": "W-03",
       "lines": 1876,
-      "bytes": 92226,
-      "sha256": "5d5a3c5ca6c04ce79bb04d868c2b4a81063ed5bcc8d63bac5fa2eb8e68ff16fe"
+      "bytes": 92360,
+      "sha256": "38f4d3a3718a7f7adbe006dc4d9160747d716ba1539e60241d6c0f0d73fef935"
     },
     {
       "path": "frontend/src/components/copilot/SimpleChat/hooks/useThinkingLevel.ts",
@@ -382,8 +382,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1002,
-      "bytes": 40670,
-      "sha256": "d263fc7c25ff907c3b333c5e0d8cc074756ab4d1bfcf092deb0ee0a8ca147f8d"
+      "bytes": 40697,
+      "sha256": "2efe3ff30a5c6a00464ec30b8842fe75c9b95568e3bbc165c255d004a4d80f8f"
     },
     {
       "path": "frontend/src/components/desktop/TitleBar.module.css",
