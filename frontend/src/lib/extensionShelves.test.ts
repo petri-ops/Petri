@@ -1,6 +1,6 @@
 /**
- * BLOCK-156 D2 — 扩展中心货架分类学单测。
- * 钉住：前缀匹配规则（含边界）/ 未知 category 回落通用 / tab 值域守卫。
+ * BLOCK-156 D2 / item 94 — 扩展中心货架分类学单测。
+ * 钉住：依据 skill.source === 'pack' 归类领域技能与通用技能（零领域词硬编码）/ tab 值域守卫。
  */
 
 import { describe, expect, it } from 'vitest';
@@ -10,22 +10,20 @@ import {
   isExtensionShelfId,
 } from './extensionShelves';
 
-describe('BLOCK-156 extensionShelves 分类学', () => {
-  it('bioinformatics 前缀 category 判为领域技能（含命名空间层级）', () => {
-    expect(classifySkillShelf('bioinformatics/ngs')).toBe('domain-skills');
-    expect(classifySkillShelf('bioinformatics/single-cell')).toBe('domain-skills');
-    expect(classifySkillShelf('bioinformatics')).toBe('domain-skills');
+describe('item 94 extensionShelves 零领域硬编码分类学', () => {
+  it('source === "pack" 的技能一律判为领域技能（不绑领域词）', () => {
+    expect(classifySkillShelf({ source: 'pack' })).toBe('domain-skills');
+    expect(classifySkillShelf({ source: 'pack', category: 'chemistry/spectroscopy' } as { source?: string })).toBe('domain-skills');
+    expect(classifySkillShelf({ source: 'pack', category: 'bioinformatics/rnaseq' } as { source?: string })).toBe('domain-skills');
   });
 
-  it('其余 category 判为通用技能（coding-playbook 为既成实例）', () => {
-    expect(classifySkillShelf('coding/playbook')).toBe('general-skills');
-    expect(classifySkillShelf('productivity')).toBe('general-skills');
-    expect(classifySkillShelf('')).toBe('general-skills');
-  });
-
-  it('前缀匹配是整段或斜杠分段，不做子串误伤', () => {
-    // `bioinformatics-x/...` 不以 `bioinformatics/` 开头也不相等 → 通用
-    expect(classifySkillShelf('bioinformatics-x/tools')).toBe('general-skills');
+  it('built-in / installed / 未知来源判为通用技能（即使 category 含领域词）', () => {
+    expect(classifySkillShelf({ source: 'built-in' })).toBe('general-skills');
+    expect(classifySkillShelf({ source: 'installed' })).toBe('general-skills');
+    expect(classifySkillShelf({ source: 'built-in', category: 'bioinformatics/ngs' } as { source?: string })).toBe('general-skills');
+    expect(classifySkillShelf({})).toBe('general-skills');
+    expect(classifySkillShelf(null)).toBe('general-skills');
+    expect(classifySkillShelf(undefined)).toBe('general-skills');
   });
 
   it('四货架元数据齐备且 id 唯一（tab 栏数据源契约）', () => {

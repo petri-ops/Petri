@@ -7,7 +7,7 @@
  * 安装记录 = `<dataDir>/packs/installed.json`（数组），与插件 installed.json 先例同构。
  * 本模块只管记录与校验；boot 接线（插件源追加 + tool-registry 注册）由 server 启动时消费记录完成。
  *
- * 包契约（pack.json）：packId 必填；plugins/installed.json 必须存在（可装载性硬证据）。
+ * 包契约（pack.json）：packId 必填；plugins/installed.json、skills/、promptFragments/ 至少存在其一。
  * BLOCK-86 P1 — `requires.runtimes` 契约：数据驱动声明依赖的运行时插件
  * （[{ pluginId, version? }]），装卸编排由契约推导（src/pack-lifecycle.js），
  * 本模块只做形状校验与记录，不写死任何领域/运行时字样。
@@ -94,6 +94,14 @@ function normalizePermissions(permissions) {
   return { ok: true, permissions: permissions.slice() };
 }
 
+function isDirectory(dirPath) {
+  try {
+    return fs.statSync(dirPath).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
 /** 校验一个包目录：pack.json 契约 + 可装载性硬证据。返回 { ok, pack?, error? }。 */
 function validatePackDir(packRoot) {
   const packJsonPath = path.join(packRoot, 'pack.json');
@@ -109,8 +117,11 @@ function validatePackDir(packRoot) {
   if (!pack || typeof pack.packId !== 'string' || !pack.packId.trim()) {
     return { ok: false, error: 'pack_id_missing' };
   }
-  if (!fs.existsSync(path.join(packRoot, 'plugins', 'installed.json'))) {
-    return { ok: false, error: 'pack_plugins_index_missing' };
+  const hasPluginsIndex = fs.existsSync(path.join(packRoot, 'plugins', 'installed.json'));
+  const hasSkillsDir = isDirectory(path.join(packRoot, 'skills'));
+  const hasPromptFragmentsDir = isDirectory(path.join(packRoot, 'promptFragments'));
+  if (!hasPluginsIndex && !hasSkillsDir && !hasPromptFragmentsDir) {
+    return { ok: false, error: 'pack_content_missing' };
   }
   const runtimes = normalizeRequiresRuntimes(pack.requires);
   if (!runtimes.ok) return runtimes;
@@ -222,7 +233,15 @@ function computeRuntimeRemovalPlan(dataDir, packId) {
  * 全部只读统计：缺目录/缺索引如实计 0，不抛错。
  */
 function describePackContents(packRoot) {
-  const result = { pluginCount: 0, plugins: [], pluginIds: [], scriptCount: 0, demoDataCount: 0 };
+  const result = {
+    pluginCount: 0,
+    plugins: [],
+    pluginIds: [],
+    scriptCount: 0,
+    demoDataCount: 0,
+    skillCount: 0,
+    promptFragmentCount: 0,
+  };
   try {
     const index = JSON.parse(fs.readFileSync(path.join(packRoot, 'plugins', 'installed.json'), 'utf-8'));
     if (Array.isArray(index)) {
@@ -240,6 +259,30 @@ function describePackContents(packRoot) {
   try {
     result.demoDataCount = fs.readdirSync(path.join(packRoot, 'demo-data'), { withFileTypes: true })
       .filter((e) => e.isDirectory() && !e.name.startsWith('_')).length;
+  } catch { /* 目录缺失 = 0 */ }
+  try {
+    const skillsDir = path.join(packRoot, 'skills');
+    result.skillCount = fs.readdirSync(skillsDir, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && !e.name.startsWith('_') && !e.name.startsWith('.'))
+      .filter((e) => fs.existsSync(path.join(skillsDir, e.name, 'skill.json')) || fs.existsSync(path.join(skillsDir, e.name, 'SKILL.md')))
+      .length;
+  } catch { /* 目录缺失 = 0 */ }
+  try {
+    const pfDir = path.join(packRoot, 'promptFragments');
+    let manifestFiles = null;
+    try {
+      const manifest = JSON.parse(fs.readFileSync(path.join(pfDir, 'manifest.json'), 'utf-8'));
+      if (manifest && Array.isArray(manifest.files)) manifestFiles = manifest.files;
+    } catch { /* 无 manifest.json 则直扫目录 */ }
+    if (manifestFiles) {
+      result.promptFragmentCount = manifestFiles
+        .filter((f) => typeof f === 'string' && f.endsWith('.md') && fs.existsSync(path.join(pfDir, f)))
+        .length;
+    } else {
+      result.promptFragmentCount = fs.readdirSync(pfDir, { withFileTypes: true })
+        .filter((e) => e.isFile() && e.name.endsWith('.md'))
+        .length;
+    }
   } catch { /* 目录缺失 = 0 */ }
   return result;
 }

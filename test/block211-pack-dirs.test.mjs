@@ -66,7 +66,7 @@ test('BLOCK-211 pack dirs: 不存在/非包目录被跳过，不抛错', () => {
   assert.deepEqual(available.map((item) => item.packId), ['p_good']);
 });
 
-test('BLOCK-211 pack dirs: 非法包（缺 plugins/installed.json）仍被拒——位置可配不等于判据放宽', () => {
+test('BLOCK-211 pack dirs: 非法包（缺 plugins/installed.json 且无 skills/promptFragments）仍被拒——位置可配不等于判据放宽', () => {
   const root = tempRoot('block211-packdirs-c-');
   const invalid = makeFixturePack(path.join(root, 'invalid'), { packId: 'p_invalid', withPluginsIndex: false });
 

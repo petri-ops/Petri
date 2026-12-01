@@ -45,7 +45,6 @@ const baseCallChatProvider =
     }
     return result;
   });
-const { renderContentPluginsForPrompt } = require('./agent-tools/content-plugins');
 const { maybeEmitTaskTodo } = require('./agent-tools/todo-tools');
 const { buildSiteSnapshotAsync, renderSiteSnapshotForPrompt } = require('./helpers/site-snapshot');
 // BLOCK-69 — 知识空间（自动召回注入 + knowledge_search/status 工具数据面）
@@ -325,12 +324,6 @@ async function runAgentLoop({
       '\n- 不可代替用户运行分析或执行写操作；需要项目能力时说明必须先进入有效的本地项目。';
     systemPrompt += '\n- 回答务必有正文，不要只调工具不说话。';
   }
-
-  // C3 (M2-10): inject installed content-plugin tutorial catalog
-  try {
-    const pluginBlock = renderContentPluginsForPrompt(1200);
-    if (pluginBlock) systemPrompt += pluginBlock;
-  } catch { /* A1 A 类：内容插件教程目录注入是 prompt 增强项，读取失败按空目录照常跑 */ }
 
   // BLOCK-157 W1 P2（KNW-2）— 技能索引常驻注入（渐进披露：描述常驻有界、正文经 skill_get 触发加载；
   // 空清单零注入；装载失败 fail-soft 不破轮）

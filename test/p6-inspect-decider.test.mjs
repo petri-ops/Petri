@@ -60,8 +60,10 @@ test('产品协议未被本票改写（红线：不改产品 sandbox/CSP/凭据/
   assert.match(scheme, /Content-Security-Policy/, '产品 CSP 仍在');
 });
 
-test('pack.json 的 table 声明未被擅删（需 petri-pack-bio 兄弟仓）', (t) => {
+test('pack.json 的 resultSurfaces 未接管 table（需 petri-pack-bio 兄弟仓）', (t) => {
   const packJson = readPackBioJson();
   if (packJson === null) { t.skip(PACK_BIO_SKIP_REASON); return; }
-  assert.match(packJson, /"table"/, 'pack.json 的 table 声明未被删（产品侧改动未擅做）');
+  const pack = JSON.parse(packJson);
+  const surfaces = pack.provides?.resultSurfaces || [];
+  assert.equal(surfaces.some((s) => (s.artifactTypes || []).includes('table')), false);
 });

@@ -1272,7 +1272,7 @@
       "id": "iteration_decision_reason",
       "passed": true,
       "evidence": {
-        "reasonCode": "SCIENTIFIC_DESIGN_MISSING",
+        "reasonCode": "USER_INPUT_REQUIRED",
         "sequence": 3
       }
     },
@@ -1434,14 +1434,14 @@
       "id": "counts_file_exists",
       "passed": true,
       "evidence": {
-        "path": "resources/built-in-plugins/deseq2/demo-data/counts.csv"
+        "path": "test/fixtures/harness-scientific-task/data/counts.csv"
       }
     },
     {
       "id": "metadata_file_exists",
       "passed": true,
       "evidence": {
-        "path": "resources/built-in-plugins/deseq2/demo-data/metadata.csv"
+        "path": "test/fixtures/harness-scientific-task/data/metadata.csv"
       }
     },
     {

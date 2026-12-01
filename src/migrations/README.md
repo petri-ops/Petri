@@ -130,6 +130,10 @@ git commit -m "feat(migration): add your_table for feature X"
 - Result Studio 物理退役：forward migration 执行 `DROP TABLE IF EXISTS` 清理 10 张 RS 专属表（`result_tags` / `result_versions` / `results` / `result_workflow_graphs` / `result_ref_transactions` / `git_repository_bindings` / `scientific_change_sets` / `artifact_revisions` / `result_selection_contexts` / `workspace_revision_checkpoints`）
 - `result_annotations`（015/018/019/020）为 PDF/图片/文本/速记板共享批注能力，显式保留不删除（历史迁移 001–027 保持不可修改）
 
+### 029_drop_do_tables.sql（item 94 · 2026-12-01）
+- 拆除 `do-*` 旁路：forward migration 先 `DROP TRIGGER IF EXISTS` 清理 `025` 建立的 `append-only` 触发器，再 `DROP TABLE IF EXISTS` 删除 5 张 `do_*` 表（`do_competence_profiles` / `do_coaching_runs` / `do_sample_libraries` / `do_citation_records` / `do_knowledge_cards`）
+- 历史迁移 `025_domain_knowledge.sql` 与 `027_do_coaching.sql` 保持原样不修改
+
 ## 运行时元数据表（不在 migration 中）
 
 以下表由 `core/r-server/db.js` 直接创建，因为它们是**运行时元数据**（非用户数据持久化）：

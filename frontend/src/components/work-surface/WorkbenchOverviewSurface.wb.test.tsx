@@ -122,17 +122,17 @@ describe('WorkbenchOverviewSurface wb 五态投影（item 88 第三波）', () =
     expect(graphText).not.toContain('🎯');
   });
 
-  it('HK-88p-2：三分区结构在场，教练条与 wb 五态投影不被覆盖', async () => {
+  it('HK-88p-2：两分区结构在场，wb 五态投影不被覆盖且教练条已拆除', async () => {
     state.overview = WB_OVERVIEW;
     render(
       <WorkbenchOverviewSurface tasks={[]} rootTaskId={null} conversationId={null} projectId="p" />,
     );
     expect(screen.getByTestId('wb-section-graph')).toBeTruthy();
     expect(screen.getByTestId('wb-section-trace')).toBeTruthy();
+    expect(screen.queryByTestId('coaching-strip')).toBeNull();
     await waitFor(() => {
       expect(screen.getByTestId('wb-overview-goal-tree').textContent).toContain('wb 五态投影');
     });
-    // 教练条 mock 未命中时诚实隐匿；本钉只要求分区不吞既有投影节点
     expect(document.querySelectorAll('.react-flow__node').length).toBeGreaterThanOrEqual(6);
   });
 });

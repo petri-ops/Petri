@@ -29,14 +29,12 @@ test('table 族不被任何 result surface 接管（table 族回退原生 viewer
   // 「plot/report 保留」是中间态，两种状态都合法，只断言 table 未被接管这一不变量。
 });
 
-test('provides.artifactTypes 保留 table（包能力声明不动）', (t) => {
+test('纯内容包声明保留 skills/promptFragments，且无任何 resultSurface 接管 table', (t) => {
   const raw = readPackBioJson();
   if (raw === null) { t.skip(PACK_BIO_SKIP_REASON); return; }
   const pack = JSON.parse(raw);
-  assert.ok(
-    pack.provides.artifactTypes.includes('table'),
-    'provides.artifactTypes 是包能力声明（工具目录投影），不得随 result surface 一起删',
-  );
+  assert.ok(pack.provides.skills, 'provides.skills 保留');
+  assert.equal(pack.provides.resultSurfaces, undefined, 'resultSurfaces 已退役');
 });
 
 test('回退链路在案：resolveResultSurface 未命中→core-transitional 原生 viewer', () => {

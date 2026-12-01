@@ -132,7 +132,7 @@ function getBusyTimeout() {
 //
 // The 6 core desktop path / port / runtime env keys used to be read
 // from process.env directly in every consumer (config.js, db.js,
-// backend-proc-manager.js, content-plugins.js, r-libs-resolver.js,
+// backend-proc-manager.js, r-libs-resolver.js,
 // query-tools.js, py-pool.js, …). When env-coordinator injects a
 // value at desktop startup, consumers must still pick it up — and
 // today they each have their own `process.env.X || default` block,

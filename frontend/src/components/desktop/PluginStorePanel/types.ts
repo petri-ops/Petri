@@ -11,6 +11,8 @@ export interface PackContents {
   pluginIds: string[];
   scriptCount: number;
   demoDataCount: number;
+  skillCount?: number;
+  promptFragmentCount?: number;
 }
 export interface InstalledPack {
   /** BLOCK-157 加映（UI-481）— 整包启停（缺省 true=启用） */
@@ -52,4 +54,30 @@ export function formatSize(bytes?: number | null): string {
   if (bytes >= 1024 * 1024) return (bytes / 1024 / 1024).toFixed(0) + 'MB';
   if (bytes >= 1024) return (bytes / 1024).toFixed(0) + 'KB';
   return bytes + 'B';
+}
+
+export function formatPackContentsSummary(
+  contents: PackContents | undefined,
+  requiresRuntimeCount: number,
+  fallbackText: string,
+): string {
+  if (!contents) return fallbackText;
+  const skills = contents.skillCount ?? 0;
+  const fragments = contents.promptFragmentCount ?? 0;
+  const isPureContent =
+    contents.pluginCount === 0
+    && contents.scriptCount === 0
+    && contents.demoDataCount === 0
+    && requiresRuntimeCount === 0;
+  if (isPureContent) {
+    return `${skills} 个技能 · ${fragments} 条领域引导`;
+  }
+  const parts = [
+    `${contents.pluginCount} 个分析插件`,
+    `${contents.scriptCount} 个脚本模块`,
+    `${contents.demoDataCount} 个演示数据集`,
+  ];
+  if (skills > 0) parts.push(`${skills} 个技能`);
+  if (fragments > 0) parts.push(`${fragments} 条领域引导`);
+  return parts.join(' · ');
 }

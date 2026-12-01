@@ -23,7 +23,18 @@ const discoverResult = {
       version: '1.0.0',
       description: '差异表达分析标准流程',
       category: 'bioinformatics/ngs',
-      source: 'built-in',
+      source: 'pack',
+      tags: [],
+      parameters: { required: [], optional: {} },
+      plugins: { required: [], optional: [] },
+    },
+    {
+      id: 'nmr-analysis',
+      name: 'NMR 谱图解析',
+      version: '1.0.0',
+      description: '化学核磁谱图解析流程',
+      category: 'chemistry/spectroscopy',
+      source: 'pack',
       tags: [],
       parameters: { required: [], optional: {} },
       plugins: { required: [], optional: [] },
@@ -121,13 +132,14 @@ describe('BLOCK-156 扩展中心页', () => {
     );
   });
 
-  it('D2 分类学接线：领域技能货架只见 bioinformatics，通用技能货架只见 coding', async () => {
+  it('item 94 分类学接线：source="pack" 归领域技能货架（零领域词硬编码），built-in 归通用技能货架', async () => {
     renderAt('/extensions?tab=domain-skills');
     await waitFor(() =>
       expect(screen.getByTestId('skill-shelf-domain-skills')).toBeTruthy(),
     );
     const domainText = screen.getByTestId('skill-shelf-domain-skills').textContent ?? '';
     expect(domainText).toContain('DEG 标准流程');
+    expect(domainText).toContain('NMR 谱图解析');
     expect(domainText).not.toContain('编码 playbook');
 
     fireEvent.click(screen.getByRole('tab', { name: '通用技能' }));
@@ -137,6 +149,7 @@ describe('BLOCK-156 扩展中心页', () => {
     const generalText = screen.getByTestId('skill-shelf-general-skills').textContent ?? '';
     expect(generalText).toContain('编码 playbook');
     expect(generalText).not.toContain('DEG 标准流程');
+    expect(generalText).not.toContain('NMR 谱图解析');
   });
 
   it('MCP 货签 P2 配置面在场（空态 + 添加入口）', async () => {

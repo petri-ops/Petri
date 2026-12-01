@@ -381,8 +381,8 @@ function computePluginSources() {
     if (dataDir) {
       const packRegistry = require('../../shared-backend/pack-registry');
       for (const installedPack of packRegistry.readInstalledPacks(dataDir)) {
-        const packPluginsDir = path.join(installedPack.packRoot, 'plugins');
-        if (fs.existsSync(path.join(packPluginsDir, 'installed.json'))) {
+        const packPluginsDir = installedPack.enabled === false ? null : path.join(installedPack.packRoot, 'plugins');
+        if (packPluginsDir && fs.existsSync(path.join(packPluginsDir, 'installed.json'))) {
           packSources.push({ type: 'installed', root: packPluginsDir });
         }
       }

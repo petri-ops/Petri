@@ -1,15 +1,19 @@
 // ============================================================
-// BLOCK-218 — 生信 pack 的 resultSurface 契约（静态契约 + 页面能力断言）。
-// 外部 pack 仓缺失时 skip（fail-closed：不把缺失当通过）；pack 在位时钉住
-// resultSurfaces/modes/entry 与页面只消费 host context、不联网、不写真相。
+// BLOCK-218 / item 94 — 生信 pack resultSurface 退役契约。
+// P6 全链收口已停用 bio-result，item 94 瘦身纯内容包后 ui/result.html 与
+// provides.resultSurfaces 物理移除；本测验证纯内容包无 resultSurfaces 且
+// pack-contributions 不报错、不投影已退役页面。
 // ============================================================
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
+const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const { loadPackContributions } = require(path.join(root, 'core/petri-server/helpers/pack-contributions.js'));
 const candidates = [
   process.env.PETRI_BIO_PACK_ROOT,
   path.resolve(root, '..', 'petri-pack-bio'),
@@ -24,27 +28,19 @@ function findPack() {
 
 const packRoot = findPack();
 
-test('BLOCK-218 pack resultSurface: declared as a result-mode surface with a real entry', { skip: packRoot ? false : 'petri-pack-bio not checked out' }, () => {
+test('item 94 pack resultSurface retired: bio-result 与 ui/result.html 已从纯内容包移除', { skip: packRoot ? false : 'petri-pack-bio not checked out' }, () => {
   const pack = JSON.parse(fs.readFileSync(path.join(packRoot, 'pack.json'), 'utf8'));
   const surfaces = pack.provides && pack.provides.resultSurfaces;
-  assert.ok(Array.isArray(surfaces), 'provides.resultSurfaces must be an array');
-  const bio = surfaces.find((surface) => surface && surface.id === 'bio-result');
-  assert.ok(bio, 'bio-result surface missing');
-  assert.deepEqual(bio.modes, ['result'], 'P2b slice owns result mode only');
-  assert.ok(bio.artifactTypes.includes('plot'));
-  assert.ok(bio.artifactTypes.includes('table'));
-  assert.ok(bio.artifactTypes.includes('report'));
-  assert.equal(fs.existsSync(path.join(packRoot, bio.entry)), true, 'entry must exist inside the pack');
+  assert.equal(surfaces === undefined || surfaces.length === 0, true, '纯内容包不应再声明 resultSurfaces');
+  assert.equal(fs.existsSync(path.join(packRoot, 'ui', 'result.html')), false, 'ui/result.html 应已移除');
 });
 
-test('BLOCK-218 pack result page: consumes host context and never reaches the network', { skip: packRoot ? false : 'petri-pack-bio not checked out' }, () => {
-  const html = fs.readFileSync(path.join(packRoot, 'ui', 'result.html'), 'utf8');
-  assert.match(html, /petri:surface-context/);
-  assert.match(html, /resultData/);
-  assert.match(html, /imageDataUrl/);
-  assert.match(html, /data\.rows/);
-  assert.match(html, /data\.text/);
-  assert.match(html, /petri:ready/);
-  assert.doesNotMatch(html, /https?:\/\//, 'pack result page must not reference external URLs');
-  assert.doesNotMatch(html, /fetch\(/, 'pack result page must not fetch data itself');
+test('pack-contributions 对纯内容包零报错、零 resultSurfaces 投影', { skip: packRoot ? false : 'petri-pack-bio not checked out' }, () => {
+  const result = loadPackContributions({ testRoot: path.dirname(packRoot) });
+  const bio = result.packs.find((p) => p.packId === 'petri-pack-bio');
+  if (bio) {
+    assert.deepEqual(bio.resultSurfaces, []);
+  }
+  const bioSurfaceDiags = result.diagnostics.filter((d) => d.packId === 'petri-pack-bio' && d.contribution === 'resultSurfaces');
+  assert.deepEqual(bioSurfaceDiags, []);
 });

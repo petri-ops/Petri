@@ -2,10 +2,9 @@
  * BLOCK-156 D2 — 扩展中心货架分类学（领域/通用界定单源）。
  *
  * 扩展中心 = /extensions 四货架（领域插件 / 领域技能 / 通用技能 / MCP 服务）。
- * 领域 vs 通用的界定采用 category 命名空间前缀规则，读取层判定、零 manifest 迁移：
- *   - 前缀命中 DOMAIN_CATEGORY_PREFIXES（如 `bioinformatics/ngs`）→ 领域技能
- *   - 其余（如 `coding/playbook`）→ 通用技能
- * 未来平行新增第二个领域时，向前缀表加一行即可（数据驱动，非硬编码 if）。
+ * item 94 重构：领域 vs 通用的界定不再硬编码领域词前缀，改为按来源单源判定：
+ *   - `skill.source === 'pack'`（来自已安装领域包）→ 领域技能
+ *   - 其余（`built-in` / `installed`）→ 通用技能
  */
 
 /** 扩展中心货架 ID（URL ?tab= 的合法值域）。 */
@@ -18,18 +17,9 @@ export type ExtensionShelfId =
 /** 技能归属的两条货架。 */
 export type SkillShelfId = 'domain-skills' | 'general-skills';
 
-/**
- * 领域 category 前缀表（D2 裁决：当前唯一领域 = 生信）。
- * 匹配规则：category === prefix 或 category 以 `${prefix}/` 开头。
- */
-const DOMAIN_CATEGORY_PREFIXES: readonly string[] = ['bioinformatics'];
-
-/** 按 category 判定技能货架（D2 单源；前端唯一判定入口）。 */
-export function classifySkillShelf(category: string): SkillShelfId {
-  const hit = DOMAIN_CATEGORY_PREFIXES.some(
-    (prefix) => category === prefix || category.startsWith(`${prefix}/`)
-  );
-  return hit ? 'domain-skills' : 'general-skills';
+/** 按来源判定技能货架（item 94 零领域硬编码；前端唯一判定入口）。 */
+export function classifySkillShelf(skill: { source?: string } | null | undefined): SkillShelfId {
+  return skill?.source === 'pack' ? 'domain-skills' : 'general-skills';
 }
 
 /** 货架元数据（tab 栏渲染与测试断言的数据源，顺序即展示序）。 */
@@ -43,12 +33,12 @@ export const EXTENSION_SHELVES: readonly ExtensionShelfMeta[] = [
   {
     id: 'domain-plugins',
     label: '领域插件',
-    description: '生信分析工具与领域包（运行时 / 分析插件）',
+    description: '已发现与已安装的领域扩展包（技能 / 引导 / 插件）',
   },
   {
     id: 'domain-skills',
     label: '领域技能',
-    description: '生信分析方法论与流程',
+    description: '由已安装领域包提供的专业方法论与流程',
   },
   {
     id: 'general-skills',

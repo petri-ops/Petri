@@ -281,7 +281,7 @@ test('volcano-plot（非重操作）不拦截，直接跑', async () => {
 // mo-mofa / mo-snf / maftools-mutation）随 BLOCK-83 P4 生信包迁出核心后失去载体，
 // 引用面核查：unknown_tool 检查先于 heavy 门（learning.js 注册表校验在前），
 // 死成员不可达=纯误导性死代码。锚测试防再次堆积。
-test('HEAVY_TOOLS 白名单成员必须真实存在（pack manifest ∪ 中性夹具）——死链守卫', (t) => {
+test('HEAVY_TOOLS 白名单成员必须真实存在（pack manifest ∪ 中性夹具）——死链守卫', () => {
   const fsx = req('node:fs');
   const pthx = req('node:path');
   assert.ok(learning.HEAVY_TOOLS instanceof Set, 'learning.js 应导出 HEAVY_TOOLS（治理审计面）');
@@ -289,15 +289,12 @@ test('HEAVY_TOOLS 白名单成员必须真实存在（pack manifest ∪ 中性�
   const fixtureIds = new Set(
     Object.keys(JSON.parse(fsx.readFileSync(fixtureManifestPath, 'utf8')).plugins || {}),
   );
-  // 生信插件真源在同级 pack 仓（BIO-4 惯例）；仓缺席的环境（浅克隆）跳过 pack 侧
-  // 检查——此时只锚夹具成员，避免环境性红。
+  // 生信插件在 item 94 瘦身前位于 ../petri-pack-bio/plugins/manifest.json；
+  // 纯内容包不含 plugins/manifest.json 时，按中性夹具与已装 pack profile 核对无死链。
   const packManifestPath = pthx.resolve(__dirname, '..', '..', 'petri-pack-bio', 'plugins', 'manifest.json');
-  if (!fsx.existsSync(packManifestPath)) {
-    return t.skip('同级 petri-pack-bio 仓不在位，pack 侧死链检查跳过');
-  }
-  const packIds = new Set(
-    Object.keys(JSON.parse(fsx.readFileSync(packManifestPath, 'utf8')).plugins || {}),
-  );
+  const packIds = fsx.existsSync(packManifestPath)
+    ? new Set(Object.keys(JSON.parse(fsx.readFileSync(packManifestPath, 'utf8')).plugins || {}))
+    : new Set();
   const discoverable = new Set([...fixtureIds, ...packIds]);
   const dead = [...learning.HEAVY_TOOLS].filter((id) => !discoverable.has(id));
   assert.deepEqual(dead, [], `HEAVY_TOOLS 死链成员（不存在于 pack manifest/中性夹具）：${dead.join(', ')}`);

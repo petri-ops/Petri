@@ -1,7 +1,7 @@
 {
   "_about": "L0-7（L-43）全库源码扫描断言第二棘轮基线；只减不增——新增 src/source 变量 .includes( 断言即红，行为断言优先",
   "schemaVersion": 1,
-  "total": 129,
+  "total": 127,
   "files": {
     "test/agent-runner-loop-orchestrator.test.mjs": 6,
     "test/block109-orchestration.test.mjs": 6,
@@ -15,7 +15,6 @@
     "test/block135-retry-policy.test.mjs": 7,
     "test/block144-c22-log-layout-convergence.test.mjs": 1,
     "test/block145-tunnel-async.test.mjs": 1,
-    "test/block150-bio-r-guard-and-deps.test.mjs": 2,
     "test/block154-terminal-ssh-keepalive.test.mjs": 4,
     "test/block159-agent-stream-resume.test.mjs": 3,
     "test/block199-config-drift.test.mjs": 2,

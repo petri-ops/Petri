@@ -29,14 +29,14 @@ test('bio resultSurfaces 已停用（无接管 result 的 surface）', (t) => {
   );
 });
 
-test('pack 其他能力保留（只停 result surface，不停包）', (t) => {
+test('pack 纯内容能力保留（只停 result surface 与重插件，skills/promptFragments 保留）', (t) => {
   if (readPackBioJson() === null) { t.skip(PACK_BIO_SKIP_REASON); return; }
   const pack = load();
   assert.equal(pack.packId, 'petri-pack-bio');
-  assert.ok(pack.provides.plugins, 'plugins 保留');
-  assert.ok(pack.provides.scripts, 'scripts 保留');
-  assert.ok(pack.provides.artifactTypes.includes('plot'), 'provides.artifactTypes 能力声明保留');
-  assert.ok(pack.provides.artifactTypes.includes('report'), 'report 能力声明保留');
+  assert.equal(pack.provides.plugins, undefined, 'item 94 纯内容瘦身后 plugins 移除');
+  assert.equal(pack.provides.scripts, undefined, 'item 94 纯内容瘦身后 scripts 移除');
+  assert.ok(pack.provides.skills, 'skills 保留');
+  assert.ok(pack.provides.promptFragments, 'promptFragments 保留');
 });
 
 test('产品安全边界未动（红线）', () => {

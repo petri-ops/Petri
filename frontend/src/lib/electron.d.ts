@@ -304,13 +304,13 @@ declare global {
           /** BLOCK-157 加映（UI-481）— 整包启停（缺省 true=启用） */
           enabled?: boolean;
           requiresRuntimes?: Array<{ pluginId: string; version?: string }>;
-          contents?: { pluginCount: number; plugins: Array<{ id: string; language: string | null; version: string | null }>; pluginIds: string[]; scriptCount: number; demoDataCount: number };
+          contents?: { pluginCount: number; plugins: Array<{ id: string; language: string | null; version: string | null }>; pluginIds: string[]; scriptCount: number; demoDataCount: number; skillCount?: number; promptFragmentCount?: number };
           examples?: Array<{ icon: string; title: string; description: string; prompt: string }>;
         }>>;
         listAvailable: () => Promise<Array<{
           packId: string; name: string; nameEn?: string | null; version: string; description: string; packRoot: string; installed: boolean;
           requiresRuntimes?: Array<{ pluginId: string; version?: string }>;
-          contents?: { pluginCount: number; plugins: Array<{ id: string; language: string | null; version: string | null }>; pluginIds: string[]; scriptCount: number; demoDataCount: number };
+          contents?: { pluginCount: number; plugins: Array<{ id: string; language: string | null; version: string | null }>; pluginIds: string[]; scriptCount: number; demoDataCount: number; skillCount?: number; promptFragmentCount?: number };
           examples?: Array<{ icon: string; title: string; description: string; prompt: string }>;
         }>>;
         installFromDialog: () => Promise<{ ok: boolean; canceled?: boolean; pack?: { packId: string }; runtimes?: Array<{ pluginId: string; ok: boolean; skipped?: string; error?: string }>; requiresRestart?: boolean; error?: string }>;

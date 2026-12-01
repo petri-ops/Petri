@@ -150,7 +150,7 @@ function SkillShelfPane({ shelfId }: { shelfId: 'domain-skills' | 'general-skill
   }, [discover]);
 
   const shelfSkills = useMemo(
-    () => skills.filter((s) => classifySkillShelf(s.category) === shelfId),
+    () => skills.filter((s) => classifySkillShelf(s) === shelfId),
     [skills, shelfId]
   );
   // BLOCK-176 W7 CP-21 — 依赖三态徽章数据面（后端 which/where 只读探测；

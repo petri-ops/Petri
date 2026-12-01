@@ -5,8 +5,6 @@ const path = require('path');
 const fs = require('fs');
 const dbMod = require('../db');
 const sqlite = dbMod.getDatabase();
-// C3 (M2-10): content-plugin tutorial snippets (read by read_page / search)
-const contentPlugins = require('./content-plugins');
 
 // --------------------------------------------------------------
 // Tool implementations
@@ -122,12 +120,6 @@ async function tool_query(args, ctx) {
 async function tool_read_page(args, ctx) {
   const url = String(args.url || '');
   if (!url) throw new Error('缺少 url');
-
-  // C3: content-plugin scoped URL → /plugin/<pluginId>/<slug>
-  const pluginRef = contentPlugins.parsePluginUrl(url);
-  if (pluginRef) {
-    return contentPlugins.readPluginDoc(pluginRef.pluginId, pluginRef.slug);
-  }
 
   // Map URL to file path on disk
   // /docs/single-cell/module05 → docs/single-cell/module05.md
@@ -256,16 +248,6 @@ async function tool_search(args, ctx) {
     }
   }
 
-  // 1b) C3: lexical search across content-plugin tutorial snippets
-  if (scope === 'all' || scope === 'plugins') {
-    try {
-      const pluginResults = contentPlugins.searchPluginDocs(q, topK);
-      for (const r of pluginResults) results.push(r);
-    } catch {
-      /* content plugins not available — ignore */
-    }
-  }
-
   // 2) Semantic search over user's vector memories
   if ((scope === 'all' || scope === 'memories') && userId && ctx.dashscopeEmbed && ctx.cosineSim) {
     try {
@@ -309,5 +291,4 @@ module.exports = {
   tool_read_page,
   fetchPageHtml,
   tool_search,
-  contentPlugins,
 };

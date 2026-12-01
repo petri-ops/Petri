@@ -4519,9 +4519,7 @@
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/DataManagement.tsx",
         "acceptance/block-150/**"
       ],
-      "tests": [
-        "test/block150-bio-r-guard-and-deps.test.mjs"
-      ],
+      "tests": [],
       "frontendRelated": true,
       "classifiesScripts": false
     },
@@ -10385,23 +10383,15 @@
     },
     {
       "id": "item87-do-knowledge",
-      "note": "item 87 第一阶段——领域知识层骨架与 bio 三件套草稿：do_knowledge_cards/do_citation_records DDL（append-only 触发器+字节一致迁移 025）、sources.yaml 严格子集解析与 schema、采集管线 MVP（摘录式总结 fail-closed）、DOI 反查验真（Crossref+DataCite 兜底，fixture 注入+live 真调用）、引用纪律钉（断言无来源=红+资产 lint）。HK-01 钉①②③在 test/item87-* 四文件。",
+      "note": "item 87 引用验真与资产纪律校验保留面（item 94 后 do-* 运行时与旁路表已拆除，citation-verify 保留为通用能力，do-sources/citation-discipline 收敛到 scripts/pack-asset-lint.mjs）。",
       "patterns": [
-        "core/shared-backend/do-knowledge-schema.js",
-        "core/shared-backend/do-knowledge-store.js",
-        "core/shared-backend/do-sources.js",
         "core/shared-backend/citation-verify.js",
-        "core/shared-backend/citation-discipline.js",
-        "core/shared-backend/do-ingest.js",
         "src/migrations/025_domain_knowledge.sql",
-        "resources/domain-onboarding/**",
         "acceptance/item87-phase1/**"
       ],
       "tests": [
-        "test/item87-do-knowledge.test.mjs",
         "test/item87-citation-verify.test.mjs",
-        "test/item87-citation-discipline.test.mjs",
-        "test/item87-do-ingest.test.mjs"
+        "test/item87-citation-discipline.test.mjs"
       ]
     },
     {
@@ -10503,18 +10493,33 @@
       "classifiesScripts": true
     },
     {
-      "id": "item87-coaching-loop",
-      "note": "item 87 第二波教练循环（方案 §3 四阶段）——do-coaching-schema.js（027_do_coaching.sql 字节一致：do_sample_libraries/do_coaching_runs/do_competence_profiles 三表）+ do-coaching.js 引擎（影子决策讲解落 task_events 可回放/渐进放权滑移纯函数 shadowing→scaffolding→independent 与 88 方向相反引擎同源/复盘分歧五字段结构化 append-only 画像/反馈对照逐维度结构化只呈现事实终审归人/PILOT_DOMAINS 只 bio 白名单）+ routes/do-coaching.js（runs/decisions/reviews/samples/seed/summary 六端点）+ 总览教练条（相位/决策数/分歧数）。HK-01 四钉 7/7（真 HTTP 全链集成 runs→decisions→reviews→samples/seed→summary）。顺笔修：bodyJson 双解析器「stream is not readable」自记。",
+      "id": "item94-pack-refactor",
+      "note": "item 94 领域包重构：纯内容 Plugin 容器（pack-registry/PluginStorePanel/extensionShelves source='pack' 零硬编码/下线 content-plugins）+ 保留 citation-verify + 迁出 scripts/pack-asset-lint.mjs + 拆除 do-* 旁路与 029_drop_do_tables.sql + petri-pack-bio 纯内容瘦身。classifiesScripts=true（scripts/pack-asset-lint.mjs 唯一归属）。",
       "patterns": [
-        "core/shared-backend/do-coaching-schema.js",
-        "core/shared-backend/do-coaching.js",
-        "core/petri-server/routes/do-coaching.js",
+        "scripts/pack-asset-lint.mjs",
         "src/migrations/027_do_coaching.sql",
-        "frontend/src/components/work-surface/WorkbenchOverviewSurface.tsx"
+        "src/migrations/029_drop_do_tables.sql",
+        "core/shared-backend/pack-registry.js",
+        "core/petri-server/agent-tools/query-tools.js",
+        "core/petri-server/agent-runner.js",
+        "core/petri-server/routes/index.js",
+        "frontend/src/components/desktop/PluginStorePanel.tsx",
+        "frontend/src/lib/extensionShelves.ts",
+        "frontend/src/components/work-surface/WorkbenchOverviewSurface.tsx",
+        "test/item94-pack-refactor.test.mjs"
       ],
       "tests": [
-        "test/item87-coaching.test.mjs"
-      ]
+        "test/item94-pack-refactor.test.mjs",
+        "test/item87-citation-discipline.test.mjs",
+        "test/item87-citation-verify.test.mjs",
+        "test/pack-registry.test.mjs",
+        "test/block84-pack-oneclick.test.mjs",
+        "frontend/src/lib/extensionShelves.test.ts",
+        "frontend/src/pages/extensions/index.test.tsx",
+        "frontend/src/components/desktop/PluginStorePanel.test.tsx",
+        "frontend/src/components/work-surface/WorkbenchOverviewSurface.wb.test.tsx"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

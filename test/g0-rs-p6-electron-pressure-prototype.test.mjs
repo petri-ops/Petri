@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -218,12 +218,19 @@ test('P6 pressure input producers are deterministic and preserve exact requested
   assert.match(volcano, /^gene,log2FoldChange,pvalue,padj\nGENE000001,/);
   assert.match(volcano, /GENE000004,/);
 
-  const report = loadGoKeggPressureInput();
-  assert.equal(report.rowCount, report.csv.trimEnd().split('\n').length - 1);
-  assert.ok(report.rowCount >= 60);
-  assert.match(report.csv, /^gene\nTP53\nBRCA1/);
-  assert.deepEqual(report, loadGoKeggPressureInput());
   assert.throws(() => buildVolcanoPressureCsv(0), /p6_pressure_row_count_invalid/);
+  const packRoot = findBioPackRoot();
+  const hasLegacyGoKegg = packRoot && (
+    existsSync(path.join(packRoot, 'plugins', 'go-kegg', 'plugin.json'))
+    || existsSync(path.join(packRoot, 'plugins.dormant', 'go-kegg', 'plugin.json'))
+  );
+  if (hasLegacyGoKegg) {
+    const report = loadGoKeggPressureInput();
+    assert.equal(report.rowCount, report.csv.trimEnd().split('\n').length - 1);
+    assert.ok(report.rowCount >= 60);
+    assert.match(report.csv, /^gene\nTP53\nBRCA1/);
+    assert.deepEqual(report, loadGoKeggPressureInput());
+  }
 
   const prototype = readFileSync(
     path.join(ROOT, 'scripts/g0-rs-p6-electron-pressure-prototype.mjs'),

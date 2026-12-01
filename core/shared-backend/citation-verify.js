@@ -12,8 +12,7 @@
  *
  * fail-closed 契约：
  * - 返回 status ∈ verified | title_mismatch | doi_unresolvable | network_error
- * - 只有 verified 才允许入库（do-knowledge-store.js 钉②强制）；
- *   网络错误/解析失败永远不是 verified——不可达 ≠ 验真通过。
+ * - 只有 verified 才应视为通过（fail-closed：网络错误/解析失败永远不是 verified）；
  * - fetch 可注入：测试走录制 fixture；live 测试/采集管线用默认真调用。
  *   结果里 via/checkedAt/registry 如实留痕，绝不把 mock 冒充实测。
  */

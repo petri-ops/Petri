@@ -201,4 +201,41 @@ describe('PluginStorePanel 领域包改版 (UI-374)', () => {
     expect(card.textContent).toContain('15 个脚本模块');
     expect(card.textContent).toContain('6 个演示数据集');
   });
+
+  it('item 94 纯内容包：无 plugins 且无 requiresRuntimes 时不提示缺失运行时，展示技能/引导计数', async () => {
+    const packChem = {
+      packId: 'petri-pack-chem',
+      name: '格物 · 化学分析包',
+      version: '0.1.0',
+      description: '纯内容化学领域包',
+      packRoot: '/somewhere/petri-pack-chem',
+      installed: true,
+      requiresRuntimes: [],
+      contents: {
+        pluginCount: 0,
+        plugins: [],
+        pluginIds: [],
+        scriptCount: 0,
+        demoDataCount: 0,
+        skillCount: 3,
+        promptFragmentCount: 2,
+      },
+    };
+    packBridge.listInstalled.mockResolvedValue({ ok: true, packs: [packChem] });
+    packBridge.listAvailable.mockResolvedValue({ ok: true, packs: [packChem] });
+
+    renderStore();
+    await waitFor(() => expect(screen.getByTestId('domain-pack-petri-pack-chem')).toBeTruthy());
+    const card = screen.getByTestId('domain-pack-petri-pack-chem');
+    expect(card.textContent).toContain('3 个技能');
+    expect(card.textContent).toContain('2 条领域引导');
+    expect(screen.queryByText(/需要.*运行时/)).toBeNull();
+
+    fireEvent.click(screen.getByLabelText('展开 格物 · 化学分析包 详情'));
+    expect(screen.queryByTestId('pack-runtimes-petri-pack-chem')).toBeNull();
+    const assets = screen.getByTestId('pack-assets-petri-pack-chem');
+    expect(assets.textContent).toContain('纯内容领域包');
+    expect(assets.textContent).toContain('3 个技能');
+    expect(assets.textContent).toContain('2 条领域引导');
+  });
 });

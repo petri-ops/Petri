@@ -135,7 +135,7 @@ module.exports = function registerProjectionDataRoutes(app) {
     try {
       return packRegistry.describePackContents(packRoot);
     } catch {
-      return { pluginCount: 0, plugins: [], pluginIds: [], scriptCount: 0, demoDataCount: 0 };
+      return { pluginCount: 0, plugins: [], pluginIds: [], scriptCount: 0, demoDataCount: 0, skillCount: 0, promptFragmentCount: 0 };
     }
   }
 

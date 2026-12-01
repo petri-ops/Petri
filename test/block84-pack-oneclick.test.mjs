@@ -31,9 +31,9 @@ test('BLOCK-84 pack validation: pack.json contract and loadability hard evidence
   // 坏 JSON
   fs.writeFileSync(path.join(empty, 'pack.json'), '{oops');
   assert.ok(packRegistry.validatePackDir(empty).error.startsWith('pack_json_invalid'));
-  // 缺 plugins/installed.json（可装载性硬证据）
+  // 缺内容目录（既无 plugins/installed.json，也无 skills/ 或 promptFragments/）
   fs.writeFileSync(path.join(empty, 'pack.json'), JSON.stringify({ packId: 'x' }));
-  assert.equal(packRegistry.validatePackDir(empty).error, 'pack_plugins_index_missing');
+  assert.equal(packRegistry.validatePackDir(empty).error, 'pack_content_missing');
   // 真包通过
   const real = packRegistry.validatePackDir(REAL_PACK);
   assert.equal(real.ok, true, JSON.stringify(real));
@@ -66,21 +66,24 @@ test('BLOCK-84 discovery finds the sibling pack automatically', needsRealPack, (
   assert.ok(available.some((p) => p.packId === 'petri-pack-bio'), JSON.stringify(available.map((p) => p.packId)));
 });
 
-test('BLOCK-84 tool-registry supports additive domain registration (dev env + pack boot share one mechanism)', needsRealPack, () => {
+test('BLOCK-84 tool-registry supports additive domain registration (dev env + pack boot share one mechanism)', () => {
   // 空表起点（核心默认态）
   assert.equal(Object.keys(toolRegistry.TOOLS).length, 0);
-  // 叠加注册：同 id 覆盖、别名合并、接口语义不变
-  const result = toolRegistry.registerDomainToolsFile(path.join(REAL_PACK, 'registry', 'tool-registry.json'));
+  // 叠加注册：使用自包含临时 registry fixture（item 94 后 petri-pack-bio 为纯内容包，不再携带 registry/）
+  const fixtureDir = tempDataDir();
+  const registryFile = path.join(fixtureDir, 'tool-registry.json');
+  fs.writeFileSync(registryFile, JSON.stringify({
+    TOOLS: {
+      deseq2: { displayName: 'DESeq2', script: '', lang: 'r', pluginOnly: true },
+      'volcano-plot': { displayName: 'Volcano Plot', script: '', lang: 'r', pluginOnly: true },
+    },
+    TOOL_ALIASES: { deg: 'deseq2' },
+  }));
+  const result = toolRegistry.registerDomainToolsFile(registryFile);
   assert.equal(result.ok, true);
-  // merged 数=登记文件 TOOLS 实际条目数（机械真相，勿写死——BLOCK-145 D2 退役 17 条
-  // legacy 死链后 23→6；写死计数会在下次登记面编辑时再次假红）。
-  const registeredEntries = Object.keys(
-    JSON.parse(fs.readFileSync(path.join(REAL_PACK, 'registry', 'tool-registry.json'), 'utf8')).TOOLS,
-  ).length;
-  assert.equal(result.merged, registeredEntries);
+  assert.equal(result.merged, 2);
   assert.equal(toolRegistry.resolveToolId('deseq2'), 'deseq2');
-  // BIO-4（pack d1deb96）裁决：go-kegg 解冻走插件通道，tool-registry TOOLS/别名
-  // 一并退役——desktop 侧期望 2026-10-10 随 BLOCK-156 D7 closeout 抓真补齐（存量过期断言）
+  assert.equal(toolRegistry.resolveToolId('deg'), 'deseq2');
   assert.equal(toolRegistry.resolveToolId('enrichment'), null);
   assert.equal(toolRegistry.getToolConfig('deseq2').lang, 'r');
   // 缺文件=诚实失败不阻塞

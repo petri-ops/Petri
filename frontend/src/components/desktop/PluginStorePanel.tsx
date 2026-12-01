@@ -25,6 +25,7 @@ import {
 } from '@/hooks/usePluginStore';
 // BLOCK-92 Wave B-5 — 类型/分类常量与领域包簇外迁（./PluginStorePanel/，纯搬运零行为变化）。
 import {
+  formatPackContentsSummary,
   formatSize,
   type AvailablePack,
   type Props,
@@ -178,7 +179,7 @@ export function PluginStorePanel({ onClose, backLabel = '返回', embedded = fal
               <div className="petri-plugin-store__packs-header">
                 <strong>领域包</strong>
                 <span style={{ fontSize: 'var(--petri-font-size-sm)', color: 'var(--petri-text-tertiary)' }}>
-                  整包安装/卸载一组领域能力（分析插件 + 脚本 + 运行时）；装/卸后需重启应用生效
+                  整包安装/卸载领域扩展能力（技能 / 引导规范 / 分析插件）；装/卸后需重启应用生效
                 </span>
               </div>
               {packNotice && (
@@ -217,12 +218,7 @@ export function PluginStorePanel({ onClose, backLabel = '返回', embedded = fal
                 for (const p of availablePacks) knownById.set(p.packId, p);
                 for (const p of installedPacks) {
                   if (!knownById.has(p.packId)) {
-                    knownById.set(p.packId, {
-                      packId: p.packId, name: p.name || p.packId, version: p.version,
-                      description: '', packRoot: p.packRoot, installed: true,
-                      requiresRuntimes: p.requiresRuntimes,
-                      contents: p.contents,
-                    });
+                    knownById.set(p.packId, { packId: p.packId, name: p.name || p.packId, version: p.version, description: '', packRoot: p.packRoot, installed: true, requiresRuntimes: p.requiresRuntimes, contents: p.contents });
                   }
                 }
                 return [...knownById.values()].map((pack) => {
@@ -267,9 +263,7 @@ export function PluginStorePanel({ onClose, backLabel = '返回', embedded = fal
                             })()}
                           </div>
                           <div style={{ color: 'var(--petri-text-tertiary)', fontSize: 'var(--petri-font-size-sm)' }}>
-                            {contents
-                              ? `${contents.pluginCount} 个分析插件 · ${contents.scriptCount} 个脚本模块 · ${contents.demoDataCount} 个演示数据集`
-                              : (pack.description || pack.packId)}
+                            {formatPackContentsSummary(contents, requiredRuntimes.length, pack.description || pack.packId)}
                           </div>
                         </div>
                         {pack.installed ? (
@@ -326,7 +320,11 @@ export function PluginStorePanel({ onClose, backLabel = '返回', embedded = fal
                           </button>
                         )}
                       </div>
-                      {/* UI-374 — 展开区：运行时子项（状态/体积/进度）随契约渲染 */}
+                      {expanded && requiredRuntimes.length === 0 && contents && (
+                        <div style={{ borderTop: '1px dashed var(--petri-border, rgba(128,128,128,0.25))', padding: '8px 12px 10px 36px', fontSize: 'var(--petri-font-size-sm)', color: 'var(--petri-text-tertiary)' }} data-testid={`pack-assets-${pack.packId}`}>
+                          纯内容领域包（无需额外运行时）：{contents.skillCount ?? 0} 个技能 · {contents.promptFragmentCount ?? 0} 条领域引导
+                        </div>
+                      )}
                       {expanded && requiredRuntimes.length > 0 && (
                         <div style={{ borderTop: '1px dashed var(--petri-border, rgba(128,128,128,0.25))', padding: '8px 12px 10px 36px' }} data-testid={`pack-runtimes-${pack.packId}`}>
                           <div style={{ fontSize: 'var(--petri-font-size-sm)', color: 'var(--petri-text-tertiary)', marginBottom: 6 }}>
