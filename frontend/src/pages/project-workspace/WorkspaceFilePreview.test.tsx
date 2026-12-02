@@ -287,3 +287,93 @@ describe('UI-400-6 补：MD 目录点击跳转与正文避让', () => {
     expect(document.querySelector('[class*="workspaceMarkdownPreviewTocGutter"]')).toBeTruthy();
   });
 });
+
+describe('item96 Markdown 相对路径图片与链接安全解析', () => {
+  it('将 ./ 与 ../ 相对图片映射到工作区文件 URL，保留 https/data，并拦截越界路径；点击图片可灯箱放大', async () => {
+    const onOpenFile = vi.fn();
+    const nestedMdFile: ActiveWorkspaceFile = {
+      name: 'deg_report.md',
+      path: 'reports/deg_report.md',
+      url: 'http://localhost:3001/api/workspaces/p_x/file?path=reports%2Fdeg_report.md',
+      workspaceKind: 'local',
+      workspaceDir: 'D:/ws',
+      modifiedAt: 1,
+    } as unknown as ActiveWorkspaceFile;
+
+    const mdContent = [
+      '# DESeq2 Report',
+      '',
+      '![local](./a.png)',
+      '![PCA](../results/figures/pca.png)',
+      '![ext](https://example.com/ext.png)',
+      '![inline](data:image/png;base64,iVBORw0KGgo=)',
+      '![evil](../../../../etc/passwd)',
+      '',
+      '[summary](../results/summary.md)',
+      '[escape](../../../../etc/passwd)',
+    ].join('\n');
+
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(mdContent, { status: 200 }))));
+
+    const { container } = render(
+      <ThemeProvider>
+        <WorkspaceFilePreview
+          file={nestedMdFile}
+          refreshVersion={0}
+          openError=""
+          opening={false}
+          onOpen={() => {}}
+          onDownload={() => {}}
+          onOpenFile={onOpenFile}
+          projectId="p_x"
+        />
+      </ThemeProvider>,
+    );
+
+    await waitFor(() => expect(screen.getByAltText('PCA')).toBeTruthy());
+
+    const localImg = screen.getByAltText('local');
+    const pcaImg = screen.getByAltText('PCA');
+    const extImg = screen.getByAltText('ext');
+    const inlineImg = screen.getByAltText('inline');
+
+    expect(localImg.getAttribute('src')).toBe(
+      'http://localhost:3001/api/workspaces/p_x/file?path=reports%2Fa.png',
+    );
+    expect(pcaImg.getAttribute('src')).toBe(
+      'http://localhost:3001/api/workspaces/p_x/file?path=results%2Ffigures%2Fpca.png',
+    );
+    expect(pcaImg.style.maxWidth).toBe('100%');
+    expect(pcaImg.style.height).toBe('auto');
+    expect(extImg.getAttribute('src')).toBe('https://example.com/ext.png');
+    expect(inlineImg.getAttribute('src')).toBe('data:image/png;base64,iVBORw0KGgo=');
+
+    // 恶意穿越路径不得拼出 /workspaces/... 或保留原越界路径，必须被拦截
+    expect(container.querySelector('img[src*="etc/passwd"]')).toBeNull();
+    expect(container.querySelector('img[src*="etc%2Fpasswd"]')).toBeNull();
+    expect(screen.getByTestId('md-image-blocked')).toBeTruthy();
+
+    // 点击图片触发 Lightbox
+    fireEvent.click(pcaImg);
+    await waitFor(() => {
+      const lightboxImg = document.body.querySelector('.petri-lightbox__img');
+      expect(lightboxImg?.getAttribute('src')).toBe(
+        'http://localhost:3001/api/workspaces/p_x/file?path=results%2Ffigures%2Fpca.png',
+      );
+    });
+
+    // 相对链接 ../ 正确规范化并触发 onOpenFile；越界链接被拦截不触发 onOpenFile
+    fireEvent.click(screen.getByText('summary'));
+    expect(onOpenFile).toHaveBeenCalledTimes(1);
+    expect(onOpenFile).toHaveBeenCalledWith({
+      path: 'results/summary.md',
+      name: 'summary.md',
+      url: 'http://localhost:3001/api/workspaces/p_x/file?path=results%2Fsummary.md',
+    });
+
+    const blockedLink = screen.getByTestId('md-link-blocked');
+    expect(blockedLink.textContent).toBe('escape');
+    fireEvent.click(blockedLink);
+    expect(onOpenFile).toHaveBeenCalledTimes(1);
+  });
+});

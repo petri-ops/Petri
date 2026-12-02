@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
@@ -13,12 +13,21 @@ import styles from './MarkdownViewer.module.css';
 
 const sanitizeSchema = {
   ...defaultSchema,
+  protocols: {
+    ...defaultSchema.protocols,
+    src: [...(defaultSchema.protocols?.src || ['http', 'https']), 'data', 'blob'],
+  },
   attributes: {
     ...defaultSchema.attributes,
     code: [...(defaultSchema.attributes?.code || []), ['className']],
     span: [...(defaultSchema.attributes?.code || []), ['className']],
     div: [...(defaultSchema.attributes?.div || []), ['className']],
   },
+};
+
+const markdownUrlTransform = (url: string, key: string): string => {
+  if (key === 'src' && /^(data:|blob:)/i.test(url)) return url;
+  return defaultUrlTransform(url);
 };
 
 export type MarkdownViewerSource =
@@ -91,6 +100,7 @@ export function MarkdownViewer({
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeHighlight, [rehypeSanitize, sanitizeSchema]]}
+        urlTransform={markdownUrlTransform}
         components={components}
       >
         {current.text}

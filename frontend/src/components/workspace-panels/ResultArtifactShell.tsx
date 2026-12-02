@@ -53,6 +53,7 @@ import { fetchCrossJobPinSnapshot } from './crossJobPinSnapshot';
 import { SegmentBoundary } from '@/components/shell/SegmentBoundary';
 // BLOCK-334 P2 Slice A — 三类 viewer 收敛到 components/viewers（两宿主唯一）
 import { MarkdownViewer } from '@/components/viewers/MarkdownViewer';
+import { createResultMarkdownComponents } from '@/components/viewers/markdownComponents';
 import { TableViewer } from '@/components/viewers/TableViewer';
 import { HtmlViewer } from '@/components/viewers/HtmlViewer';
 import { TextViewer } from '@/components/viewers/TextViewer';
@@ -90,15 +91,8 @@ import { useArtifactInteractionSelection } from './ResultArtifactShell/useArtifa
 import { ViewerExportAction } from './ResultArtifactShell/ViewerExportAction';
 import { ResultTechnicalDetails } from './ResultArtifactShell/ResultTechnicalDetails';
 import { isTextFile, isMarkdownFile, formatPreviewText } from '@/lib/previewFileUtils';
-import {
-  artifactRecordsFromFiles,
-  artifactKindIcon,
-  workflowStageLabel,
-} from './ResultView/helpers';
-import type {
-  ActiveArtifact,
-  JobResult,
-} from './ResultView/types';
+import { artifactRecordsFromFiles, artifactKindIcon, workflowStageLabel } from './ResultView/helpers';
+import type { ActiveArtifact, JobResult } from './ResultView/types';
 
 // 预览可用性状态：字面量联合在条件表达式的对象字面量分支里会被拓宽成 string，
 // 故与载荷一起显式声明类型（同一联合此前在 useState 内联拼写）。
@@ -830,6 +824,11 @@ export function ResultArtifactShell({
           <MarkdownViewer
             source={{ kind: 'url', url: selectedArtifactUrl }}
             name={selectedArtifactLabel || selectedArtifact.name}
+            components={createResultMarkdownComponents({
+              selectedArtifactName, selectedArtifactUrl, viewedOutputPath: viewedRevision?.outputPath,
+              projectId: project.id, artifacts, hasJob: Boolean(job), buildUrl,
+              resolveArtifactUrl: resolveResultArtifactUrl, onOpenImage: setLightboxSrc,
+            })}
           />
         </>
       );

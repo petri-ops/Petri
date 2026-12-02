@@ -12,10 +12,11 @@ import { codeLanguageForFile } from '@/components/ui/CodeHighlight';
 import type { EditorApi } from '@/components/editor/CodeMirror/types';
 import { TextViewer } from '@/components/viewers/TextViewer';
 import { useTheme } from '@/themes/ThemeProvider';
-import { formatPreviewText } from '@/lib/previewFileUtils';
+import { formatPreviewText, extractProjectIdFromWorkspaceFileUrl } from '@/lib/previewFileUtils';
 // BLOCK-334 P2 Slice A — 类型分派唯一源=viewerRegistry；Markdown/表格/HTML 渲染收敛到共享 viewer
 import { resolveResultViewer } from '@/components/result-studio/viewerRegistry';
 import { MarkdownViewer } from '@/components/viewers/MarkdownViewer';
+import { createMarkdownHostComponents } from '@/components/viewers/markdownComponents';
 import { TableViewer } from '@/components/viewers/TableViewer';
 import { HtmlViewer } from '@/components/viewers/HtmlViewer';
 import { SpreadsheetViewer } from '@/components/viewers/SpreadsheetViewer';
@@ -31,7 +32,7 @@ import styles from '../project-workspace.module.css';
 import type { ActiveWorkspaceFile } from './types';
 import { BinaryPreviewCard } from './BinaryPreviewCard';
 import { OfficePreviewPane } from './OfficePreviewPane';
-import { withReportTheme, detectOfficeKind } from './helpers';
+import { withReportTheme, detectOfficeKind, parseMdHeadings } from './helpers';
 // BLOCK-219 Q6 — 工作区文件批注（PDF/图像）；进对话仍走唯一通道 copilotAsk
 import { AnnotatableImagePane } from '@/components/annotations/AnnotatableImagePane';
 import { AnnotatablePdfPane } from '@/components/annotations/AnnotatablePdfPane';
@@ -45,21 +46,6 @@ import { SelectionActionBar } from '@/components/copilot/SimpleChat/SelectionAct
 import { usePreviewSelection } from './usePreviewSelection';
 // BLOCK-342 W1 — 受治理 SVG 编辑器（viewerRegistry 的 svg-editor 适配器宿主）
 import { SvgEditorViewer } from '@/components/svg-editor/SvgEditorViewer';
-
-// UI-400-6 — Markdown 目录解析：1-3 级 ATX 标题，跳过 ```/~~~ 围栏内伪标题。
-function parseMdHeadings(text: string): Array<{ level: 1 | 2 | 3; text: string }> {
-  const items: Array<{ level: 1 | 2 | 3; text: string }> = [];
-  let inFence = false;
-  for (const raw of text.split('\n')) {
-    const line = raw.trimEnd();
-    if (/^\s*(```|~~~)/.test(line)) { inFence = !inFence; continue; }
-    if (inFence) continue;
-    const m = /^(#{1,3})\s+(.+?)\s*#*\s*$/.exec(line);
-    if (!m) continue;
-    items.push({ level: m[1].length as 1 | 2 | 3, text: m[2].replace(/`/g, '').trim() });
-  }
-  return items;
-}
 
 export function WorkspaceFilePreview({
   file,
@@ -614,37 +600,14 @@ export function WorkspaceFilePreview({
             name={file.name}
             bodyRef={mdPreviewRef}
             className={`${styles.workspaceMarkdownPreview}${mdTocOpen && mdTocItems.length > 0 ? ` ${styles.workspaceMarkdownPreviewTocGutter}` : ''}`}
-            components={{
-              a: ({ href, children, ...props }) => {
-                  if (!href || !onOpenFile || !file) return <a {...props} href={href}>{children}</a>;
-                  // Skip external links and anchors
-                  if (href.startsWith('http') || href.startsWith('mailto') || href.startsWith('#')) {
-                    return <a {...props} href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
-                  }
-                  // Resolve relative path against current file's directory
-                  const fileDir = file.path.split('/').slice(0, -1).join('/');
-                  const resolvedPath = fileDir ? `${fileDir}/${href}` : href;
-                  const normalizedPath = resolvedPath.replace(/\/+/g, '/').replace(/\/\.\//g, '/');
-                  const linkedFile: ActiveWorkspaceFile = {
-                    path: normalizedPath,
-                    name: normalizedPath.split('/').pop() || normalizedPath,
-                    url: getApiPrefix() + `/workspaces/${encodeURIComponent(projectId || '')}/file?path=${encodeURIComponent(normalizedPath)}`,
-                  };
-                  return (
-                    <a
-                      {...props}
-                      href="#"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onOpenFile(linkedFile);
-                      }}
-                      style={{ color: 'var(--petri-accent, #4f86ff)', textDecoration: 'underline', cursor: 'pointer' }}
-                    >
-                      {children}
-                    </a>
-                  );
-                },
-              }}
+            components={createMarkdownHostComponents({
+              currentFilePath: file.path,
+              projectId: projectId || extractProjectIdFromWorkspaceFileUrl(file.url),
+              onOpenWorkspaceFile: onOpenFile
+                ? (linked) => onOpenFile(linked)
+                : undefined,
+              onOpenImage: setLightboxSrc,
+            })}
           />
         )}
         {status === 'ready' && fallbackKind === 'markdown' && mdView === 'edit' && (

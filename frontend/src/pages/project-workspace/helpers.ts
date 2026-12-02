@@ -84,3 +84,18 @@ export function formatSize(bytes: number): string {
   if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
   return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
 }
+
+/** UI-400-6 — Parse level 1-3 ATX headings for Markdown TOC, skipping fenced code blocks. */
+export function parseMdHeadings(text: string): Array<{ level: 1 | 2 | 3; text: string }> {
+  const items: Array<{ level: 1 | 2 | 3; text: string }> = [];
+  let inFence = false;
+  for (const raw of text.split('\n')) {
+    const line = raw.trimEnd();
+    if (/^\s*(```|~~~)/.test(line)) { inFence = !inFence; continue; }
+    if (inFence) continue;
+    const m = /^(#{1,3})\s+(.+?)\s*#*\s*$/.exec(line);
+    if (!m) continue;
+    items.push({ level: m[1].length as 1 | 2 | 3, text: m[2].replace(/`/g, '').trim() });
+  }
+  return items;
+}
