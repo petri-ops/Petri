@@ -8,6 +8,10 @@ directories:
   output: dist
   buildResources: resources
 
+# v0.0.5 起产物名带架构后缀（arm64 / x64），避免无后缀包与 arm64 配对时含义不清。
+# mac dmg 与 win nsis 同款命名：Petri-<version>-<arch>.<ext>。
+artifactName: '${productName}-${version}-${arch}.${ext}'
+
 # M2-11 (H4)：签名后 notarize + staple（需 CI 注入 APPLE_ID/APP_PASSWORD/NOTARIZE_TEAM_ID）
 # 顶层 afterSign 仅作为冗余保险；mac: 段下也声明了一次（electron-builder 双读）
 afterSign: build/afterSign.js
