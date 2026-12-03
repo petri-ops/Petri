@@ -13,6 +13,9 @@ import { NetworkSection } from './DesktopSettingsPanel/sections/NetworkSection';
 import { ExternalImportPanel } from '@/components/settings/ExternalImportPanel'; // BLOCK-264（C-35）
 // BLOCK-455 D6 — 能力位/选择器控件移入行详情（主表 8 列）
 import { EndpointRowDetail } from './DesktopSettingsPanel/EndpointRowDetail';
+// item106 — 从内置厂商预设添加渠道（选模板 + 填 key）
+import { PresetPicker } from './DesktopSettingsPanel/sections/PresetPicker';
+import type { PresetProfileSelection } from '@/lib/model-provider-presets';
 import { resolveModelCapabilities } from '@/lib/model-capabilities';
 // BLOCK-247（Q2b）— 联网检索与抓取的授权面（默认关；即时生效）
 import { RuntimePolicyPanel } from './DesktopSettingsPanel/sections/RuntimePolicyPanel';
@@ -94,6 +97,8 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
   const backendStatus = useBackendStatus();
   // BLOCK-455 D6 — 渠道行详情展开态（能力位/选择器控件在详情里）
   const [expandedEndpoints, setExpandedEndpoints] = useState<Record<string, boolean>>({});
+  // item106 — 「从预设添加」入口开合态（原「添加 API 渠道」自定义入口保留）
+  const [presetPickerOpen, setPresetPickerOpen] = useState(false);
   // BLOCK-92 Wave B-4 — API Endpoint 编辑器状态簇外迁
   // （./useEndpointProfilesEditor.ts：渠道/角色绑定/凭据/连通性/导入导出，纯搬运零行为变化）。
   const {
@@ -129,6 +134,7 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
     updateProfileBaseUrl,
     updateProfileProvider,
     addProfile,
+    addPresetProfile,
     removeProfile,
     revealCredential,
     copyCredential,
@@ -454,9 +460,26 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
               </div>
             </div>
             <div className="petri-endpoint-list-actions">
+              <button
+                type="button"
+                className="petri-btn petri-btn--ghost petri-btn--sm"
+                data-testid="preset-add-toggle"
+                onClick={() => setPresetPickerOpen((open) => !open)}
+              >
+                {presetPickerOpen ? '收起预设列表' : '从预设添加'}
+              </button>
               <button type="button" className="petri-btn petri-btn--ghost petri-btn--sm" onClick={addProfile}>
                 添加 API 渠道
               </button>
+              {presetPickerOpen && (
+                <PresetPicker
+                  onConfirm={(selection: PresetProfileSelection) => {
+                    addPresetProfile(selection);
+                    setPresetPickerOpen(false);
+                  }}
+                  onCancel={() => setPresetPickerOpen(false)}
+                />
+              )}
               {userModelProfiles.length > 0 && (
                 <div className="petri-endpoint-transfer-actions">
                   <button type="button" className="petri-btn petri-btn--ghost petri-btn--sm" onClick={() => void exportEndpoints('json')}>

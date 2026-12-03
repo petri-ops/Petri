@@ -113,20 +113,34 @@ export interface UserModelProfileLike {
   baseUrl?: string;
   capabilities?: string[];
   modelCapabilities?: Record<string, string[]>;
+  /** item106 — 预设引用。有此字段时聊天可选性按 BLOCK-518 新口径判定。 */
+  presetId?: string;
+}
+
+/**
+ * item106 — 聊天可选性判定单源（BLOCK-455 语义 + BLOCK-518 声明面退役）。
+ *
+ * legacy 档案：完全未声明能力=可选；显式声明须含 'chat'（旧语义零变化）。
+ * 预设档案（带 presetId）：模板只声明真硬门 tools/embedding，'chat' 已退役为
+ * 非声明位——不得据此把整条渠道踢出选择器；仅 embedding 单占仍排除，
+ * 模型级 embedding 覆写同理排除。
+ */
+export function allowsChatModel(profile: UserModelProfileLike, model: string): boolean {
+  const channelCaps = Array.isArray(profile.capabilities) ? profile.capabilities : [];
+  const declaredByChannel = profile.presetId
+    ? (channelCaps.includes('embedding') && !channelCaps.includes('chat'))
+    : channelCaps.length > 0;
+  const declared = declaredByChannel || modelCapabilityOverride(profile, model) !== undefined;
+  return !declared || resolveModelCapabilities(profile, model).includes('chat');
 }
 
 export function isChatSelectableProfile(profile: UserModelProfileLike): boolean {
-  // BLOCK-455 — 按渠道默认模型的解析能力判定（模型级覆写优先）；
-  // 完全未声明能力的 legacy 档案保持旧语义（默认可选）。
-  const model = profile.model || '';
-  const declared = Array.isArray(profile.capabilities)
-    || modelCapabilityOverride(profile, model) !== undefined;
   return Boolean(
     profile.id?.trim() &&
-      model.trim() &&
+      (profile.model || '').trim() &&
       profile.provider &&
       isUserConfigurableModelProvider(profile.provider) &&
-      (!declared || resolveModelCapabilities(profile, model).includes('chat'))
+      allowsChatModel(profile, profile.model || '')
   );
 }
 

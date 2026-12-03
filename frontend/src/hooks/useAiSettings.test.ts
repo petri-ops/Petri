@@ -85,6 +85,34 @@ describe('useAiSettings', () => {
     expect(result.current.activeId).toBe('chat-a');
   });
 
+  it('item106 — 带 presetId 的 profile 由预设库补缺省，老 profile 零变化', async () => {
+    installBridge({
+      initial: {
+        model_profiles: [
+          {
+            id: 'preset-1', presetId: 'deepseek', provider: 'openai-compatible',
+            model: 'deepseek-chat', credentialRef: 'credential:preset-1-openai-compatible',
+          },
+          {
+            id: 'legacy-1', label: 'Legacy', provider: 'openai-compatible',
+            model: 'legacy-model', baseUrl: 'https://legacy.example.com/v1', capabilities: ['chat'],
+          },
+        ],
+        model_role_bindings: { chat: 'preset-1' },
+      },
+    });
+    const { result } = renderHook(() => useAiSettings());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    const presetChoice = result.current.presets.find((p) => p.id === 'preset-1');
+    expect(presetChoice).toBeDefined();
+    expect(presetChoice?.presetId).toBe('deepseek');
+    expect(presetChoice?.label).toBe('DeepSeek');
+    expect(presetChoice?.contextWindow).toBeGreaterThan(0);
+    const legacyChoice = result.current.presets.find((p) => p.id === 'legacy-1');
+    expect(legacyChoice?.label).toBe('Legacy');
+    expect(legacyChoice?.presetId).toBeUndefined();
+  });
+
   it('normalizes a legacy DeepSeek chat preset when ModelProfiles are absent', async () => {
     installBridge({
       initial: {

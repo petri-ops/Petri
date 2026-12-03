@@ -24,6 +24,7 @@ import { credentialId } from './model-types';
 import { MODEL_ROLES, providerDefaults, type ModelRole } from './model-types';
 import { parseModelBinding, prefillModelCapabilities } from '@/lib/model-capabilities';
 import { getBridge } from '@/lib/desktopBridge';
+import { buildProfileFromPreset, type PresetProfileSelection } from '@/lib/model-provider-presets';
 
 /**
  * BLOCK-92 Wave B-4 — API Endpoint（模型渠道）编辑器状态簇外迁
@@ -66,6 +67,8 @@ export function useEndpointProfilesEditor(): {
   updateProfileBaseUrl: (profile: ChatModelPreset, baseUrl: string | undefined) => void;
   updateProfileProvider: (currentProfile: ChatModelPreset, provider: UserModelProvider) => void;
   addProfile: () => void;
+  /** item106 — 从内置预设生成 profile（用户只给模板引用 + key + 可选覆写）。 */
+  addPresetProfile: (selection: PresetProfileSelection) => string | null;
   removeProfile: (id: string) => void;
   revealCredential: (id: string) => Promise<void>;
   copyCredential: (id: string) => Promise<void>;
@@ -329,6 +332,29 @@ export function useEndpointProfilesEditor(): {
     }]);
   }
 
+  /** item106 — 模板 + key → 完整 profile；key 只进凭据输入（保存时写 credential store），
+   *  profile 自身只载 presetId / credentialRef / 覆写，老 profile 读写语义零变化。 */
+  function addPresetProfile(selection: PresetProfileSelection): string | null {
+    const id = `model-${Date.now()}`;
+    const profile = buildProfileFromPreset(selection.presetId, {
+      id,
+      model: selection.model || undefined,
+      baseUrl: selection.baseUrl || undefined,
+      contextWindow: selection.contextWindow || undefined,
+    });
+    if (!profile) return null;
+    const resolved = profile as ChatModelPreset;
+    setModelProfiles((profiles) => [...profiles, resolved]);
+    if (selection.apiKey.trim()) {
+      const credId = credentialId(resolved);
+      setCredentialInputs((current) => ({ ...current, [credId]: selection.apiKey }));
+      setCredentialStatus((current) => ({ ...current, [credId]: true }));
+      setVisibleCredentialIds((current) => ({ ...current, [credId]: false }));
+    }
+    clearProfileRuntimeState(id);
+    return id;
+  }
+
   function removeProfile(id: string) {
     setModelProfiles((profiles) => profiles.filter((profile) => profile.id !== id));
     // BLOCK-455 — 绑定值可能是 渠道::模型 对，按解析出的渠道 id 清理（裸 id 同规则命中）。
@@ -503,6 +529,7 @@ export function useEndpointProfilesEditor(): {
     updateProfileBaseUrl,
     updateProfileProvider,
     addProfile,
+    addPresetProfile,
     removeProfile,
     revealCredential,
     copyCredential,

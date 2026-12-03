@@ -29,6 +29,7 @@ import { unknownText } from '@/lib/unknownText';
 import { useCallback, useEffect, useState } from 'react';
 import { getBridge } from '@/lib/desktopBridge';
 import {
+  allowsChatModel,
   isChatSelectableProfile,
   modelChoiceId,
   modelSupplierName,
@@ -36,11 +37,11 @@ import {
 } from '@/lib/model-provider-options';
 import { EMPTY_MODEL_CATALOG, type ModelCatalogState } from '@/lib/model-catalog';
 import {
-  modelCapabilityOverride,
   prefillModelCapabilities,
   resolveModelCapabilities,
 } from '@/lib/model-capabilities';
 import { resolveModelContextWindow, resolveModelThinkingDefault } from '@/lib/model-preferences';
+import { resolvePresetProfile } from '@/lib/model-provider-presets';
 
 // ChatModelPreset type — extracted here so SimpleChat and
 // DesktopSettingsPanel no longer each carry their own copy.
@@ -77,6 +78,8 @@ export interface ChatModelPreset {
   defaultThinkingLevel?: 'off' | 'standard' | 'high';
   /** Persisted Endpoint profile backing a transient provider/model choice. */
   endpointProfileId?: string;
+  /** item106 — 内置厂商预设引用。老 profile 无此字段，读/写语义零变化。 */
+  presetId?: string;
 }
 
 // 注意：id 必须与后端 model_profiles / model_role_bindings 的权威 id
@@ -150,6 +153,8 @@ function refreshFromBridge(): Promise<AiSettingsSnapshot> {
       }
       const profilePresets = Array.isArray(raw?.model_profiles)
         ? (raw.model_profiles as ChatModelPreset[])
+            // item106 — 有 presetId 的 profile 由模板补缺省；老 profile 原样返回。
+            .map(resolvePresetProfile)
             .map(normalizeLegacyUserModelProfile)
             .filter(isChatSelectableProfile)
         : [];
@@ -158,6 +163,7 @@ function refreshFromBridge(): Promise<AiSettingsSnapshot> {
         : Array.isArray(raw?.chat_model_presets)
         ? (raw.chat_model_presets as ChatModelPreset[])
             .filter((p) => p?.id && p?.model)
+            .map(resolvePresetProfile)
             .map(normalizeLegacyUserModelProfile)
         : [];
       let presets = presetsRaw.length > 0 ? presetsRaw : DEFAULT_CHAT_MODEL_PRESETS;
@@ -186,11 +192,7 @@ function refreshFromBridge(): Promise<AiSettingsSnapshot> {
               : profile;
             // BLOCK-455 — 显式声明非 chat 的模型（如 embedding 模型）不进聊天选择器；
             // 未声明能力的 legacy 档案保持旧语义（全部展开）。
-            const chatModels = models.filter((model) => {
-              const declared = Array.isArray(profile.capabilities)
-                || modelCapabilityOverride(capabilityProfile, model) !== undefined;
-              return !declared || resolveModelCapabilities(capabilityProfile, model).includes('chat');
-            });
+            const chatModels = models.filter((model) => allowsChatModel(capabilityProfile, model));
             return (chatModels.length > 0 ? chatModels : [profile.model]).map((model) => ({
               ...profile,
               id: modelChoiceId(profile.id, model),

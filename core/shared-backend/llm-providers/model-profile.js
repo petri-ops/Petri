@@ -209,6 +209,9 @@ function normalizeModelProfile(input, index = 0) {
   if (!model) return null;
   const defaultModel = _cleanString(input.defaultModel) || model;
   const id = _cleanString(input.id) || `${provider}-${model}-${index + 1}`;
+  // item106 — 内置厂商预设引用：仅合法字符串透传，老 profile 无此字段零变化。
+  // 凭据始终只走 credentialRef → credential store，apiKey 不进 profile。
+  const presetId = _cleanString(input.presetId);
   const inferredCapabilities = inferCapabilities(provider);
   const capabilities = _uniqueKnown(input.capabilities, MODEL_CAPABILITIES);
   const roles = _uniqueKnown(input.roles, MODEL_ROLES);
@@ -228,6 +231,7 @@ function normalizeModelProfile(input, index = 0) {
     roles,
     parameters,
   };
+  if (presetId) normalized.presetId = presetId;
   const baseUrl = _cleanString(input.baseUrl);
   if (baseUrl) normalized.baseUrl = baseUrl.replace(/\/$/, '');
   const contextWindow = typeof input.contextWindow === 'number' && input.contextWindow > 0
