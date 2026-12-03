@@ -64,6 +64,17 @@ export function EndpointRowDetail({ profile, models, onUpdate }: EndpointRowDeta
   return (
     <div className="petri-endpoint-card__detail">
       <div className="petri-endpoint-detail__controls">
+        <label className="petri-endpoint-detail__name">
+          <span>渠道名称</span>
+          <input
+            className="petri-input"
+            data-testid={`supplier-name-${profile.id}`}
+            value={profile.label}
+            onChange={(event) => onUpdate(profile.id, { label: event.target.value })}
+            placeholder="渠道名称（可改）"
+            aria-label="渠道名称"
+          />
+        </label>
         <ModelSelectorControls profile={profile} onUpdate={onUpdate} />
         <EndpointCapabilityToggle
           profile={profile}

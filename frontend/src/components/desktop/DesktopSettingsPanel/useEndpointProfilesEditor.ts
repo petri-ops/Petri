@@ -69,6 +69,8 @@ export function useEndpointProfilesEditor(): {
   addProfile: () => void;
   /** item106 — 从内置预设生成 profile（用户只给模板引用 + key + 可选覆写）。 */
   addPresetProfile: (selection: PresetProfileSelection) => string | null;
+  /** item107 — 供应商下拉选预设：把模板默认值批量套到现有 profile（保留 id/凭据），用户仍可逐字段覆写。 */
+  applyPresetToProfile: (profileId: string, presetId: string) => void;
   removeProfile: (id: string) => void;
   revealCredential: (id: string) => Promise<void>;
   copyCredential: (id: string) => Promise<void>;
@@ -355,6 +357,29 @@ export function useEndpointProfilesEditor(): {
     return id;
   }
 
+  /** item107 — 供应商下拉选预设：用模板默认值覆写现有 profile 的可继承字段，
+   *  保留 id / credentialRef / 用户已填 key。baseUrl 等字段之后仍可在行内手动改。 */
+  function applyPresetToProfile(profileId: string, presetId: string) {
+    const built = buildProfileFromPreset(presetId, { id: profileId });
+    if (!built) return; // 自定义哨兵：不套预设，保留当前字段
+    setModelProfiles((profiles) => profiles.map((profile) => profile.id === profileId
+      ? {
+          ...profile,
+          presetId: built.presetId,
+          label: built.label,
+          provider: built.provider,
+          protocol: built.protocol,
+          model: built.model,
+          defaultModel: built.defaultModel,
+          baseUrl: built.baseUrl,
+          capabilities: built.capabilities,
+          roles: built.roles,
+          contextWindow: built.contextWindow,
+        }
+      : profile));
+    clearProfileRuntimeState(profileId);
+  }
+
   function removeProfile(id: string) {
     setModelProfiles((profiles) => profiles.filter((profile) => profile.id !== id));
     // BLOCK-455 — 绑定值可能是 渠道::模型 对，按解析出的渠道 id 清理（裸 id 同规则命中）。
@@ -530,6 +555,7 @@ export function useEndpointProfilesEditor(): {
     updateProfileProvider,
     addProfile,
     addPresetProfile,
+    applyPresetToProfile,
     removeProfile,
     revealCredential,
     copyCredential,
