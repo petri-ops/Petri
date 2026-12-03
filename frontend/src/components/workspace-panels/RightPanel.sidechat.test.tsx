@@ -112,15 +112,16 @@ describe('item 102 HK-01 — 侧聊默认内嵌右栏', () => {
     expect(descriptor?.icon).toBe('message-circle');
   });
 
-  it('HK-102-2：右栏 chat tab 内嵌 SimpleChat，复用紧凑只读配置', () => {
+  it('HK-102-2：右栏 chat tab 内嵌 SimpleChat，完整配置（与左栏一致）+ 只读锁', () => {
     render(<RightPanel ctx={makeCtx()} visible workspaceMode="chat" />);
     const chat = screen.getByTestId('embedded-simple-chat');
     expect(chat).toBeTruthy();
     expect(chat.getAttribute('data-project-id')).toBe('project-1');
-    expect(chat.getAttribute('data-compact')).toBe('true');
-    expect(chat.getAttribute('data-slim')).toBe('true');
+    // item 104 — 右栏是宽面板（非 300px 窄悬浮面），输入框用完整提示+底部计量条，
+    // 与左侧主会话一致；仅保留侧聊业务语义的只读锁。
+    expect(chat.getAttribute('data-compact')).toBe('false');
+    expect(chat.getAttribute('data-slim')).toBe('false');
     expect(chat.getAttribute('data-access')).toBe('read');
-    expect(chat.getAttribute('data-input-height')).toBe('88');
   });
 
   it('HK-102-3：chat tab 内「弹出独立窗」按钮触发 onPopOutChat', () => {

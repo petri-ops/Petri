@@ -62,7 +62,7 @@ export function SideChatWindowPage(): React.ReactElement {
         <Icon name="x" size={12} />
       </button>
       <div className={styles.body}>
-        <SideChatPanel projectId={projectId} initialConversationId={initialConvId} />
+        <SideChatPanel projectId={projectId} initialConversationId={initialConvId} narrow />
       </div>
     </div>
   );

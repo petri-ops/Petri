@@ -21,6 +21,9 @@ export interface SideChatPanelProps {
   initialConversationId?: string | null;
   /** 传入即在内容区顶部渲染「弹出独立窗」按钮（右栏内嵌用）。 */
   onPopOut?: () => void;
+  /** 窄面形态（380px 原生独立窗）：保留 compact+slimComposer 极简配置。
+   *  右栏内嵌是宽面板，默认 false → 完整提示+底部计量条（与左栏主会话一致）。 */
+  narrow?: boolean;
 }
 
 function readStored(projectId: string): string | null {
@@ -66,6 +69,7 @@ export function SideChatPanel({
   sourceConversationId = null,
   initialConversationId = null,
   onPopOut,
+  narrow = false,
 }: SideChatPanelProps): React.ReactElement {
   const { convId, onConversationChange } = useSideChatConversation(
     projectId,
@@ -97,9 +101,9 @@ export function SideChatPanel({
           conversationId={convId}
           onConversationChange={onConversationChange}
           inputHeight={88}
-          compact
+          compact={narrow}
           lockedAccessMode="read"
-          slimComposer
+          slimComposer={narrow}
         />
       </div>
     </div>
