@@ -23,7 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag }}
+          # 用 main（含发布流程修复）而非 tag commit——tag 指向版本 bump 点，
+          # 不含 afterPack 跨盘 EXDEV 修复与 artifactName 配置。
+          ref: main
           fetch-depth: 0
 
       - uses: actions/setup-node@v4

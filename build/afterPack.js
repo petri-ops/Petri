@@ -265,7 +265,20 @@ exports.default = async function afterPack(context) {
         // Resources/core 下必须有 Resources/src（BLOCK-353 阻断级发现的另一半）。
         for (const dir of ['node_modules', 'src']) {
           if (fs.existsSync(path.join(tmpExtract, dir))) {
-            fs.renameSync(path.join(tmpExtract, dir), path.join(resourcesDir, dir));
+            const from = path.join(tmpExtract, dir);
+            const to = path.join(resourcesDir, dir);
+            try {
+              fs.renameSync(from, to);
+            } catch (error) {
+              // Windows CI runner: os.tmpdir() 在 C:、工作目录在 D:，跨盘 rename 抛 EXDEV。
+              // rename 是同盘快路径；跨盘回退到复制+删源，行为等价（内容一致、不污染临时区）。
+              if (error && error.code === 'EXDEV') {
+                fs.cpSync(from, to, { recursive: true });
+                fs.rmSync(from, { recursive: true, force: true });
+              } else {
+                throw error;
+              }
+            }
           }
         }
         // BLOCK-353 — electron 空导出 shim：打包后端 config.js →
