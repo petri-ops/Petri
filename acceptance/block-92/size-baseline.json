@@ -69,9 +69,9 @@
       "path": "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
       "wave": "B",
       "module": "W-01",
-      "lines": 632,
-      "bytes": 32560,
-      "sha256": "27eaacd8d6d9aaa4c92f9f6de8afc47ed44ad0c5ffe0174facf3e751172c6c24"
+      "lines": 622,
+      "bytes": 32245,
+      "sha256": "ed5147c4215d4268ddc79f57c57bf204de5eec89f254c51bea1f73330889efb3"
     },
     {
       "path": "frontend/src/components/desktop/PluginStorePanel.tsx",
@@ -594,7 +594,7 @@
       "sha256": "6919f71b28f189c23816b1572e26d1f8c100dff3ad8b683e707a542c63a4cb5b"
     }
   ],
-  "total": 86793,
+  "total": 86783,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
