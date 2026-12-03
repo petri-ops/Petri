@@ -39,13 +39,15 @@ export interface SideChatWindowOpen {
 }
 
 /**
- * 打开/聚焦侧聊独立窗。非 Electron 环境返回 false（入口不可用）。
- * 同内容已开 = 主进程聚焦既有窗（防双开）；query 里带初始 projectId/convId。
+ * 解析侧聊初始会话（内嵌右栏 / 独立窗共用同一真相）：
+ * 已有 per-project 记忆优先（同进程读，无竞态）；无记忆且有主会话 →
+ * fork 继承记录后写回记忆；都无 → null（空态首发送建话）。
  */
-export async function openSideChatWindow({ projectId, sourceConversationId }: SideChatWindowOpen): Promise<boolean> {
-  if (!isDesktop() || !projectId) return false;
-  // 初始会话解析：已有 per-project 记忆优先（同进程读，无竞态）；
-  // 无记忆且有主会话 → fork 继承记录后写回记忆；都无 → 空态首发送建话。
+export async function resolveSideChatConversation({
+  projectId,
+  sourceConversationId,
+}: SideChatWindowOpen): Promise<string | null> {
+  if (!projectId) return null;
   let convId = readStoredSideConversation(projectId);
   if (!convId && sourceConversationId) {
     try {
@@ -55,11 +57,21 @@ export async function openSideChatWindow({ projectId, sourceConversationId }: Si
         writeStoredSideConversation(projectId, convId);
       }
     } catch {
-      // fork 失败：降级空态开窗（首发送建话），不阻塞入口
+      // fork 失败：降级空态（首发送建话），不阻塞入口
     }
   }
+  return convId;
+}
+
+/**
+ * 打开/聚焦侧聊独立窗。非 Electron 环境返回 false（入口不可用）。
+ * 同内容已开 = 主进程聚焦既有窗（防双开）；query 里带初始 projectId/convId。
+ */
+export async function openSideChatWindow(params: SideChatWindowOpen): Promise<boolean> {
+  if (!isDesktop() || !params.projectId) return false;
+  const convId = await resolveSideChatConversation(params);
   void getBridge('windowManager')?.popOut('side-chat', undefined, {
-    projectId,
+    projectId: params.projectId,
     ...(convId ? { convId } : {}),
   });
   return true;

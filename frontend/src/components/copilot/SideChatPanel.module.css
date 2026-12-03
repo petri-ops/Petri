@@ -1,0 +1,48 @@
+/* SideChatPanel.module.css — item 102 侧聊内嵌/独立窗共用实例形态
+   背景与主窗面板同 token（--petri-bg-surface），sc-root 中性化不自带卡片底。 */
+
+.panel {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+}
+
+.toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  padding: 2px var(--petri-space-2) 0;
+}
+
+/* 形态走 ui/controls/button.module.css 的 ghost 变体（宪章 §6 按钮单源），
+   本地类只收尺寸，不新增按钮类定义。 */
+.popOutAction {
+  height: 24px;
+  padding: 0 var(--petri-space-2);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.body :global(.sc-root) {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.body :global(.sc-body) {
+  padding: var(--petri-space-3) var(--petri-space-3) 10px;
+}
+
+.body :global(.sc-messages) {
+  padding: 0 var(--petri-space-1);
+}

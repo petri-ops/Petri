@@ -28,6 +28,8 @@ import { LlmTranscriptViewer } from '@/components/copilot/LlmTranscriptViewer';
 // UI-385 — 子智能体实时详情面板（原独立专属窗迁入右栏）
 import { AgentRunPanel } from '@/components/workspace-panels/AgentRunPanel';
 import { GeneratedFilesSurface } from '@/components/work-surface/GeneratedFilesSurface';
+// item 102 — 侧聊默认内嵌右栏：与独立窗共用 SideChatPanel 实例与会话记忆
+import { SideChatPanel } from '@/components/copilot/SideChatPanel';
 import { PlanSurface } from '@/components/work-surface/PlanSurface';
 // BLOCK-248（Q3）— 事件级执行轨迹（与模型 I/O 互相链接，不互相替代）
 import { TraceSurface } from '@/components/work-surface/TraceSurface';
@@ -99,6 +101,8 @@ export interface RightPanelContext {
   handleOpenRightBrowser: () => void;
   handleOpenRightFiles: () => void;
   handleOpenRightChat: () => void;
+  /** item 102 — chat tab 内容区/标签拖拽弹出原生独立窗（tab 本身保留）。 */
+  onPopOutChat?: () => void;
   setBrowserUrl: (url: string) => void;
   setBrowserCanGoBack: (value: boolean) => void;
   setBrowserCanGoForward: (value: boolean) => void;
@@ -239,8 +243,16 @@ export function RightPanel({
                     obscured={ctx.rightTab !== 'browser'}
                   />
                 )}
-                {/* UI-417 — 「聊天」tab 退役：入口收编为中栏右缘悬挂聊天面（SideChatDock），
-                    复用中央同一会话同一 run；copilotAsk 中央归属不变。不预留空壳。 */}
+                {/* item 102 — 「聊天」tab 恢复为侧聊内嵌面：与独立窗共用
+                    SideChatPanel（紧凑只读配置 + per-project 会话记忆）。
+                    拖拽标题栏 chat 标签或点面板内按钮弹出原生独立窗；tab 保留。 */}
+                {tab === 'chat' && (
+                  <SideChatPanel
+                    projectId={ctx.projectId ?? ''}
+                    sourceConversationId={ctx.activeConvId}
+                    onPopOut={ctx.onPopOutChat}
+                  />
+                )}
                 {tab === 'analyze' && (
                   <AnalysisLaunchPanel
                     tools={catalogTools}

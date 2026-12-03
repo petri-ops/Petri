@@ -10506,6 +10506,37 @@
         "frontend/src/components/work-surface/WorkbenchOverviewSurface.wb.test.tsx"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "item102-side-chat",
+      "note": "item 102 侧聊改造——右栏内嵌 chat tab（SideChatPanel 单源：紧凑只读 SimpleChat + per-project sideChatConvKey 会话记忆）+ 标题栏拖拽 chat 标签释放弹独立窗（tab 保留，onPopOutChat）+ 面板内按钮同调 openSideChatWindow + 独立窗 .page 背景 --petri-bg-surface 与主窗同 token。HK-01 RightPanel.sidechat.test.tsx 5/5。观感零代签 in_progress。",
+      "patterns": [
+        "acceptance/item102/**",
+        "frontend/src/components/copilot/SideChatPanel.tsx",
+        "frontend/src/components/copilot/SideChatPanel.module.css",
+        "frontend/src/components/workspace-panels/RightPanel.sidechat.test.tsx",
+        "frontend/src/components/workspace-panels/RightPanel.tsx",
+        "frontend/src/components/desktop/titlebar/TitleBarRightZone.tsx",
+        "frontend/src/hooks/useWorkspacePanels.ts",
+        "frontend/src/lib/sideChatWindow.ts",
+        "frontend/src/lib/workSurface/registry.ts",
+        "frontend/src/pages/project-workspace.tsx",
+        "frontend/src/pages/project-workspace/rightPanelTabs.ts",
+        "frontend/src/pages/project-workspace/useWorkspaceTitleBar.ts",
+        "frontend/src/pages/window/SideChatWindowPage.tsx",
+        "frontend/src/pages/window/SideChatWindowPage.module.css",
+        "acceptance/block-92/size-baseline.json",
+        "docs/ui-productization-audit.md"
+      ],
+      "tests": [
+        "frontend/src/components/workspace-panels/RightPanel.sidechat.test.tsx",
+        "frontend/src/components/workspace-panels/RightPanel.test.tsx",
+        "frontend/src/pages/project-workspace/useWorkspaceTitleBar.test.tsx"
+      ],
+      "commands": [
+        "docs-check",
+        "ui-audit"
+      ]
     }
   ]
 }

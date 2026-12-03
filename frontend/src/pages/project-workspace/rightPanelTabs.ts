@@ -8,6 +8,7 @@ type CoreRightPanelMode =
   | 'files'
   | 'generated'
   | 'browser'
+  | 'chat'
   | 'analyze'
   | 'review'
   | 'io'

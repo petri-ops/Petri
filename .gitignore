@@ -2,6 +2,7 @@
 node_modules/
 .petri-dev-user-data/
 .petri-test-user-data/
+.petri-test-user-data-*/
 .petri-test-instance.log
 .petri-test-instance.err.log
 

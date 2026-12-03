@@ -52,6 +52,8 @@ export interface TitleBarState {
   toolMenuOpen: boolean;
   toolMenuItems: TitleBarToolItem[];
   onSelectToolItem: ((id: string) => void) | null;
+  /** item 102 — chat tab 标签拖拽释放时弹出原生独立窗（tab 保留）。 */
+  onPopOutChat?: (() => void) | null;
   resultItems: TitleBarResultItem[];
   activeResultId: string | null;
   onSelectResult: ((id: string) => void) | null;
@@ -94,6 +96,7 @@ const DEFAULT_TITLE_BAR: TitleBarState = {
   toolMenuOpen: false,
   toolMenuItems: [],
   onSelectToolItem: null,
+  onPopOutChat: null,
   resultItems: [],
   activeResultId: null,
   onSelectResult: null,
@@ -114,6 +117,7 @@ function titleBarDataEqual(a: TitleBarState, b: TitleBarState): boolean {
     a.onCloseOtherTabs === b.onCloseOtherTabs &&
     a.onCloseTabsToRight === b.onCloseTabsToRight &&
     a.onCloseAllTabs === b.onCloseAllTabs &&
+    a.onPopOutChat === b.onPopOutChat &&
     JSON.stringify(a.tabs) === JSON.stringify(b.tabs) &&
     a.reviewCount === b.reviewCount &&
     JSON.stringify(a.reviewStat ?? null) === JSON.stringify(b.reviewStat ?? null) &&

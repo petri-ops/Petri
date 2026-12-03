@@ -434,10 +434,10 @@ export function ProjectWorkspace(): React.ReactElement {
     setRightOpen(true);
     openRightPanel('files');
   }, [openRightPanel, setRightOpen]);
-  // UI-627 — 侧聊入口统一为原生独立窗（openSideChatWindow），页内悬浮面退役。
+  // item 102 — 侧聊默认内嵌右栏 chat tab（与独立窗共用会话记忆）。
   const handleOpenRightChat = useCallback(() => {
-    void openSideChatWindow({ projectId: projectId ?? '', sourceConversationId: activeConvId });
-  }, [projectId, activeConvId]);
+    openRightPanel('chat');
+  }, [openRightPanel]);
   const titleBarTitle = project?.name || '梳理开发进展';
   // BLOCK-253 回归修复：这两个回调是 useWorkspaceTitleBar 主注册 effect 的依赖，
   // 行内箭头每轮新引用会与 updateTitleBar setState 组成重渲染环（BLOCK-250 同款）。
@@ -445,8 +445,11 @@ export function ProjectWorkspace(): React.ReactElement {
     () => setBottomTerminalOpen((value) => !value),
     [setBottomTerminalOpen],
   );
-  // UI-627 — 标题栏「侧聊」：开/聚焦侧聊原生独立窗（唯一保留入口）。
+  // item 102 — 标题栏「侧聊」默认打开右栏内嵌 tab；弹出独立窗走拖拽/面板内按钮。
   const handleToggleSideChat = useCallback(() => {
+    openRightPanel('chat');
+  }, [openRightPanel]);
+  const handlePopOutSideChat = useCallback(() => {
     void openSideChatWindow({ projectId: projectId ?? '', sourceConversationId: activeConvId });
   }, [projectId, activeConvId]);
   // TitleBar 注册 effect 簇已外迁 ./project-workspace/useWorkspaceTitleBar.ts
@@ -471,6 +474,7 @@ export function ProjectWorkspace(): React.ReactElement {
     closeOtherTabs: closeOtherSurfaceTabs, closeTabsToRight: closeSurfaceTabsToRight, closeAllTabs: closeAllSurfaceTabs,
     setRightOpen, setRightTab, setRightToolMenuOpen,
     bottomTerminalOpen, onToggleBottomTerminal: handleToggleBottomTerminal, onToggleSideChat: handleToggleSideChat,
+    onPopOutChat: handlePopOutSideChat,
   });
   // UI-282 — 拖拽目录直达创建：路径经校验后直接走创建链（UI-304 后无内联面板）
   // UI-327 向导①：连通性检测（runSshOp echo $HOME，经 /api/ssh-projects/connect）
@@ -929,6 +933,7 @@ export function ProjectWorkspace(): React.ReactElement {
     handleOpenRightBrowser,
     handleOpenRightFiles,
     handleOpenRightChat,
+    onPopOutChat: handlePopOutSideChat,
     setBrowserUrl,
     setBrowserCanGoBack,
     setBrowserCanGoForward,

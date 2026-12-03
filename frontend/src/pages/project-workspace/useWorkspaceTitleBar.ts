@@ -53,6 +53,8 @@ interface UseWorkspaceTitleBarOptions {
   onToggleBottomTerminal: () => void;
   /** UI-627 — 侧聊入口：开/聚焦侧聊原生独立窗（唯一保留入口）。 */
   onToggleSideChat: () => void;
+  /** item 102 — chat tab 标签拖拽释放时弹出原生独立窗。 */
+  onPopOutChat?: () => void;
 }
 
 export function useWorkspaceTitleBar(options: UseWorkspaceTitleBarOptions): void {
@@ -78,6 +80,7 @@ export function useWorkspaceTitleBar(options: UseWorkspaceTitleBarOptions): void
     bottomTerminalOpen,
     onToggleBottomTerminal,
     onToggleSideChat,
+    onPopOutChat,
   } = options;
 
   // UI-446 v4 — 审阅 tab 计数徽章：当前会话未审工作区改动文件数（激活审阅 tab 即归零）
@@ -148,6 +151,7 @@ function menuGroupRank(id: string): number {
       toolMenuOpen: false,
       toolMenuItems: [],
       onSelectToolItem: null,
+      onPopOutChat: null,
       resultItems: [],
       activeResultId: null,
       onSelectResult: null,
@@ -201,6 +205,7 @@ function menuGroupRank(id: string): number {
         openRightPanel(itemId as RightPanelMode);
         setRightToolMenuOpen(false);
       },
+      onPopOutChat: onPopOutChat ?? null,
       resultItems: [],
       activeResultId: null,
       onSelectResult: null,
@@ -229,6 +234,7 @@ function menuGroupRank(id: string): number {
     hostToolItems,
     onToggleBottomTerminal,
     onToggleSideChat,
+    onPopOutChat,
     titleBarTitle,
     rightTab,
     rightToolMenuOpen,

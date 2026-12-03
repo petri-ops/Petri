@@ -45,9 +45,9 @@
       "path": "frontend/src/pages/project-workspace.tsx",
       "wave": "B",
       "module": "W-02",
-      "lines": 1105,
-      "bytes": 54963,
-      "sha256": "5928edd210ef5a23530607ae8283c4f2a2436fb2162f56acae0a5851a91f325d"
+      "lines": 1110,
+      "bytes": 55070,
+      "sha256": "f8b6e04ada6bae6f92d40ad4d035bf9cd4cac4b36ea1e49b1ed027a07faf9652"
     },
     {
       "path": "frontend/src/components/workspace-panels/ResultArtifactShell.tsx",
@@ -594,7 +594,7 @@
       "sha256": "6919f71b28f189c23816b1572e26d1f8c100dff3ad8b683e707a542c63a4cb5b"
     }
   ],
-  "total": 86741,
+  "total": 86746,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1323,6 +1323,19 @@
       "to": {
         "lines": 917,
         "bytes": 19348
+      }
+    },
+    {
+      "path": "frontend/src/pages/project-workspace.tsx",
+      "reason": "item102 侧聊改造新增 popOut 回调与 tab 入口（+5 行，附理由）",
+      "date": "2026-12-02",
+      "from": {
+        "lines": 1105,
+        "bytes": 54963
+      },
+      "to": {
+        "lines": 1110,
+        "bytes": 55070
       }
     }
   ]

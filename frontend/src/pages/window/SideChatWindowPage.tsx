@@ -12,43 +12,19 @@
  * 初始状态（projectId/convId）从 URL query 读（主进程白名单 POP_OUT_QUERY_KEYS
  * 拼入）——localStorage 跨窗读写无 happens-before（实机抓真竞态），已退役。
  * fork 在主窗 helper（openSideChatWindow）完成，本页只承载。
+ *
+ * item 102 — 内容实例外迁 SideChatPanel（与右栏内嵌 tab 共用配置 + 会话记忆）。
  */
 import React, { useCallback, useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
-import { SimpleChat } from '@/components/copilot/SimpleChat';
+import { SideChatPanel } from '@/components/copilot/SideChatPanel';
 import { getBridge } from '@/lib/desktopBridge';
-import { sideChatConvKey } from '@/lib/sideChatWindow';
 import styles from './SideChatWindowPage.module.css';
-
-function readInitialConvId(projectId: string): string | null {
-  // 记忆兜底：URL query 无 convId（历史窗口/异常直开）时读 per-project 记忆——
-  // 本页自己写自己读，同进程无竞态；主窗开窗时也读同一记忆经 query 带上。
-  try {
-    return window.localStorage.getItem(sideChatConvKey(projectId));
-  } catch {
-    return null;
-  }
-}
 
 export function SideChatWindowPage(): React.ReactElement {
   const [params] = useState(() => new URLSearchParams(window.location.search));
   const projectId = params.get('projectId') ?? '';
-  const [sideConvId, setSideConvId] = useState<string | null>(() =>
-    projectId ? params.get('convId') ?? readInitialConvId(projectId) : null,
-  );
-
-  const handleConversationChange = useCallback(
-    (id: string | null) => {
-      setSideConvId(id);
-      try {
-        if (id) window.localStorage.setItem(sideChatConvKey(projectId), id);
-        else window.localStorage.removeItem(sideChatConvKey(projectId));
-      } catch {
-        // localStorage 不可用时退化为内存态
-      }
-    },
-    [projectId],
-  );
+  const initialConvId = params.get('convId');
 
   const handleClose = useCallback(() => {
     // window:close 关闭发送方窗口自身（closeBehavior=close 单例：× = 真关闭）
@@ -86,16 +62,7 @@ export function SideChatWindowPage(): React.ReactElement {
         <Icon name="x" size={12} />
       </button>
       <div className={styles.body}>
-        <SimpleChat
-          key={sideConvId ?? 'side-new'}
-          projectId={projectId}
-          conversationId={sideConvId}
-          onConversationChange={handleConversationChange}
-          inputHeight={88}
-          compact
-          lockedAccessMode="read"
-          slimComposer
-        />
+        <SideChatPanel projectId={projectId} initialConversationId={initialConvId} />
       </div>
     </div>
   );

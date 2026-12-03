@@ -9,7 +9,7 @@
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--petri-bg-elevated);
+  background: var(--petri-bg-surface);
   color: var(--petri-text);
   overflow: hidden;
 }

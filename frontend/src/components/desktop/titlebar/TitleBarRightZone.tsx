@@ -57,6 +57,7 @@ export function TitleBarRightZone(): React.ReactElement {
     toolMenuOpen,
     toolMenuItems,
     onSelectToolItem,
+    onPopOutChat,
   } = panels.titleBar;
   // BLOCK-216 Q5 — tab 生命周期菜单（close / others / right / all）
   const [tabMenu, setTabMenu] = React.useState<{ x: number; y: number; id: string; label: string } | null>(null);
@@ -117,6 +118,9 @@ export function TitleBarRightZone(): React.ReactElement {
                 key={tab.id}
                 data-tab-id={tab.id}
                 className={`${styles.tabPill} ${active ? styles.tabPillActive : ''}`}
+                // item 102 — chat 标签拖拽释放弹出原生独立窗；tab 不移除（owner 裁决保留）。
+                draggable={tab.id === 'chat' && !!onPopOutChat}
+                onDragEnd={tab.id === 'chat' ? () => onPopOutChat?.() : undefined}
                 onContextMenu={(event) => {
                   event.preventDefault();
                   setTabMenu({ x: event.clientX, y: event.clientY, id: tab.id, label: tab.label });

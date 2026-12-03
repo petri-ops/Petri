@@ -1,0 +1,56 @@
+{
+  "item": "102",
+  "date": "2026-12-02",
+  "title": "侧聊改造：默认内嵌右栏 + 拖拽/按钮弹出 + 主题统一 — CDP 实机读数",
+  "environment": {
+    "mode": "隔离测试实例（PETRI_TEST_INSTANCE=1，独立 userData .petri-test-user-data-102）",
+    "cdp": "127.0.0.1:9224",
+    "renderer": "本工作区 Vite :3010（PETRI_RENDERER_DEV_URL），后端复用 :3001",
+    "note": "owner 主窗 CDP 9222 跑的是 item96 工作区的 Vite，未触碰；测试实例为加载本工作区代码额外加 --disable-web-security 绕开后端 CORS 白名单（仅 :3000）"
+  },
+  "readouts": [
+    {
+      "check": "标题栏「更多工具 → 侧聊」打开内嵌 tab",
+      "method": "CDP Runtime.evaluate 点击 aria-label=展开更多工具 → role=menuitem 含「侧聊」",
+      "result": "data-tab-id 列表从 [] 变为 [\"chat\"]；chat pill draggable=true；data-testid=side-chat-panel 与 side-chat-popout-btn 均在场",
+      "pass": true
+    },
+    {
+      "check": "右栏内嵌 SimpleChat 实例配置",
+      "result": "panel 在场，内嵌聊天空态「开始新的对话」+ 三条建议卡 + composer 在场；弹出按钮文案「弹出独立窗」",
+      "pass": true
+    },
+    {
+      "check": "拖拽 chat tab 标签弹出原生窗",
+      "method": "CDP DispatchEvent dragstart/dragend on [data-tab-id=chat]",
+      "result": "新增 CDP target /window/side-chat?projectId=demo_proj_workbench&convId=conv_d98b42ba-1cd；主窗 data-tab-id 仍为 [\"chat\"]",
+      "pass": true
+    },
+    {
+      "check": "关窗后 tab 保留 + 面板按钮再次弹出",
+      "method": "独立窗 window.close() → 主窗点击 [data-testid=side-chat-popout-btn]",
+      "result": "关窗后 target 仅剩主窗；点按钮后侧聊窗再次出现（同 convId）；主窗 tab 仍为 [\"chat\"]",
+      "pass": true
+    },
+    {
+      "check": "主题 token 统一（同窗暗色对比）",
+      "result": "独立窗 .page 背景 = color(srgb 0.235765 0.29098 0.362667)；var(--petri-bg-surface) = 同值；var(--petri-bg-elevated) = color(srgb 0.398118 0.443922 0.502275)",
+      "assertion": "page === surface && page !== elevated",
+      "pass": true
+    },
+    {
+      "check": "独立窗复用 per-project 会话记忆",
+      "result": "弹出窗 convId=conv_d98b42ba-1cd（与内嵌面板同源 localStorage key petri:side-chat-conv:demo_proj_workbench）；窗内渲染已有聊天记录（只读模式）",
+      "pass": true
+    }
+  ],
+  "screenshots": [
+    "acceptance/item102/main-embedded-chat-tab.png",
+    "acceptance/item102/side-chat-floating-window.png"
+  ],
+  "honest_caveats": [
+    "截图中的「服务端同步失败（本端已生效）」红条来自隔离测试实例的 userData/后端数据目录组合，非产品缺陷；owner 主实例不产生该条。",
+    "内嵌面板与独立窗取样时分别处于亮/暗主题（各自窗口主题偏好），本次 token 断言在同一独立窗内做，证明 .page 走 surface 而非 elevated；跨窗主题偏好同步不在本单范围。",
+    "观感（布局/间距/暗色出图质量）零代签，仍 pending_human_eye，由 owner 实机过目。"
+  ]
+}
