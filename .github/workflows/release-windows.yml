@@ -1,0 +1,55 @@
+name: desktop-release-windows
+
+# v0.0.5 起双平台发布：macOS DMG 由 release.yml / 本地 gh release 上传，
+# 本 workflow 在原生 Windows runner 构建 NSIS 安装包并补传到同一个 GitHub Release。
+# 说明：macOS 无法交叉编译 better-sqlite3 的 win x64 native 模块（node-gyp 拒绝），
+#       故 Windows 包必须在 windows runner 原生构建。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '已存在的 GitHub Release tag（例如 v0.0.5）'
+        required: true
+        default: 'v0.0.5'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Build and attach Windows x64 NSIS
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm --prefix frontend ci
+
+      - name: Build Windows x64 NSIS
+        run: npm run build:win
+
+      - name: Compute SHA-256
+        shell: pwsh
+        run: |
+          Get-ChildItem dist/*.exe | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$hash  $($_.Name)"
+          } | Set-Content dist/SHA256SUMS-win.txt
+
+      - name: Attach to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          gh release upload ${{ inputs.tag }} dist/*.exe dist/SHA256SUMS-win.txt --clobber
