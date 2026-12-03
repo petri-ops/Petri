@@ -27,11 +27,20 @@
  * Escape hatches:
  *   PETRI_SKIP_CORE_INSTALL=1   skip entirely (e.g. offline CI that pre-installs)
  *   PETRI_FORCE_CORE_INSTALL=1  reinstall even if node_modules exists
+ *
+ * ── RELEASE-PACK-CORE-DEPS（2026-12-03，v0.0.5 Windows 包缺依赖根因修复）────
+ * ①spawn 根修：win32 上 spawnSync('npm.cmd', …) 不带 shell 在 Node ≥18.20
+ *   （CVE-2024-27980 收紧）直接 EINVAL（status=null）。v0.0.5 CI 日志
+ *   「npm ci exited null」即此——core 依赖从未真正安装，包内缺 multer/pdfjs-dist
+ *   → files/knowledge 路由整域 404。现统一「node + npm-cli.js」直调（跨平台
+ *   确定性），npm-cli 不可解析才回退 npm 可执行名（Windows 回退补 shell:true）。
+ * ②fail-closed：CI=true（或 PETRI_CORE_DEPS_STRICT=1）下安装失败退出非零，
+ *   不再打警告继续出包；本地 dev 保持警告语义（afterPack 完整性门兜发布面）。
  */
 import { existsSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CORE_SERVERS = ['core/petri-server']; // BLOCK-30 P1: 独立 Python 后端已摘除
@@ -39,15 +48,28 @@ const CORE_SERVERS = ['core/petri-server']; // BLOCK-30 P1: 独立 Python 后端
 // `binary` is the compiled addon file name (convention: name with - → _).
 const NATIVE_MODULES = [{ name: 'better-sqlite3', binary: 'better_sqlite3.node' }];
 
-if (process.env.PETRI_SKIP_CORE_INSTALL === '1') {
-  console.log('[install-core-deps] skipped (PETRI_SKIP_CORE_INSTALL=1)');
-  process.exit(0);
+/**
+ * RELEASE-PACK-CORE-DEPS / HK-01-R1 — npm 调用形态解析（可注入、无副作用）。
+ *
+ * 统一优先「node + npm-cli.js」直调：不依赖 .cmd spawn 语义（Windows EINVAL
+ * 根因面）、不依赖 PATH；npm-cli 不可解析才回退 npm 可执行名，Windows 回退
+ * 必须 shell:true（.cmd 只能经 shell 起进程）。
+ */
+export function resolveNpmInvocation({
+  platform = process.platform,
+  execPath = process.execPath,
+  existsSync: exists = existsSync,
+} = {}) {
+  const npmCli = join(dirname(execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
+  if (exists(npmCli)) return { cmd: execPath, baseArgs: [npmCli], shell: false };
+  if (platform === 'win32') return { cmd: 'npm.cmd', baseArgs: [], shell: true };
+  return { cmd: 'npm', baseArgs: [], shell: false };
 }
 
-const force = process.env.PETRI_FORCE_CORE_INSTALL === '1';
-const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-const nodeBin = process.execPath; // the Node running this postinstall
-const abi = process.versions.modules;
+function makeNpmRunner(invocation) {
+  return (args, opts = {}) =>
+    spawnSync(invocation.cmd, [...invocation.baseArgs, ...args], { shell: invocation.shell, ...opts });
+}
 
 // Locate the compiled addon binary for a nested native module. Prefers
 // build/Release/<binary>, falling back to a prebuilds/ N-API binary if one
@@ -74,7 +96,7 @@ function nativeModuleBinaryPath(modDir) {
 // resolve a fallback addon. Requiring the file directly makes dlopen fail
 // (ERR_DLOPEN_FAILED / MODULE_NOT_FOUND) when it is missing or ABI-mismatched,
 // which is exactly the condition we must detect and rebuild.
-function nativeModulesLoad(dir) {
+function nativeModulesLoad(dir, nodeBin) {
   for (const { name } of NATIVE_MODULES) {
     const modDir = join(dir, 'node_modules', name);
     if (!existsSync(modDir)) return false;
@@ -92,12 +114,9 @@ function nativeModulesLoad(dir) {
 
 // Rebuild native modules for the current system Node. Tolerant: a build
 // failure only warns (the app can still run; user can rebuild manually).
-function rebuildNative(dir) {
+function rebuildNative(dir, runNpm) {
   const names = NATIVE_MODULES.map((m) => m.name);
-  const res = spawnSync(npmCmd, ['rebuild', ...names], {
-    cwd: dir,
-    stdio: 'inherit',
-  });
+  const res = runNpm(['rebuild', ...names], { cwd: dir, stdio: 'inherit' });
   if (res.status !== 0) {
     console.warn(
       `[install-core-deps] ${dir}: native rebuild exited ${res.status}. ` +
@@ -106,41 +125,70 @@ function rebuildNative(dir) {
   }
 }
 
-for (const rel of CORE_SERVERS) {
-  const dir = join(REPO_ROOT, rel);
-  if (!existsSync(join(dir, 'package.json'))) {
-    console.log(`[install-core-deps] ${rel}: no package.json, skip`);
-    continue;
+function main() {
+  if (process.env.PETRI_SKIP_CORE_INSTALL === '1') {
+    console.log('[install-core-deps] skipped (PETRI_SKIP_CORE_INSTALL=1)');
+    process.exit(0);
   }
 
-  const hasNodeModules = existsSync(join(dir, 'node_modules'));
+  const force = process.env.PETRI_FORCE_CORE_INSTALL === '1';
+  // RELEASE-PACK-CORE-DEPS ②——CI（或显式严格开关）下安装失败=红，不再 fail-open 出坏包。
+  const strict = process.env.CI === 'true' || process.env.PETRI_CORE_DEPS_STRICT === '1';
+  const runNpm = makeNpmRunner(resolveNpmInvocation());
+  const nodeBin = process.execPath; // the Node running this postinstall
+  const abi = process.versions.modules;
 
-  if (!hasNodeModules) {
-    // Fresh clone: install (skip lifecycle scripts; we rebuild native after).
-    const useCi = existsSync(join(dir, 'package-lock.json'));
-    const args = useCi ? ['ci', '--ignore-scripts'] : ['install', '--ignore-scripts'];
-    console.log(`[install-core-deps] ${rel}: npm ${args.join(' ')} …`);
-    const res = spawnSync(npmCmd, args, { cwd: dir, stdio: 'inherit' });
-    if (res.status !== 0) {
-      console.warn(
-        `[install-core-deps] ${rel}: npm ${args[0]} exited ${res.status}. ` +
-          `The desktop app will still install; run \`npm install --prefix ${rel}\` manually if the backend fails to start.`
-      );
-      continue; // nothing to rebuild yet
+  for (const rel of CORE_SERVERS) {
+    const dir = join(REPO_ROOT, rel);
+    if (!existsSync(join(dir, 'package.json'))) {
+      console.log(`[install-core-deps] ${rel}: no package.json, skip`);
+      continue;
     }
-  } else if (force) {
-    console.log(`[install-core-deps] ${rel}: force reinstall (PETRI_FORCE_CORE_INSTALL=1)`);
-    const res = spawnSync(npmCmd, ['install', '--ignore-scripts'], { cwd: dir, stdio: 'inherit' });
-    if (res.status !== 0) {
-      console.warn(`[install-core-deps] ${rel}: npm install exited ${res.status}.`);
-    }
-  }
 
-  // Ensure native modules match the current system Node ABI.
-  if (nativeModulesLoad(dir)) {
-    console.log(`[install-core-deps] ${rel}: native modules OK for Node ABI ${abi}, skip rebuild`);
-  } else {
-    console.log(`[install-core-deps] ${rel}: rebuilding native modules for Node ABI ${abi} …`);
-    rebuildNative(dir);
+    const hasNodeModules = existsSync(join(dir, 'node_modules'));
+
+    if (!hasNodeModules) {
+      // Fresh clone: install (skip lifecycle scripts; we rebuild native after).
+      const useCi = existsSync(join(dir, 'package-lock.json'));
+      const args = useCi ? ['ci', '--ignore-scripts'] : ['install', '--ignore-scripts'];
+      console.log(`[install-core-deps] ${rel}: npm ${args.join(' ')} …`);
+      const res = runNpm(args, { cwd: dir, stdio: 'inherit' });
+      if (res.status !== 0) {
+        const message =
+          `[install-core-deps] ${rel}: npm ${args[0]} exited ${res.status}` +
+          `${res.error ? ` (${res.error.code || res.error.message})` : ''}. ` +
+          `The desktop app will still install; run \`npm install --prefix ${rel}\` manually if the backend fails to start.`;
+        if (strict) {
+          console.error(
+            `${message}\n` +
+              `[install-core-deps] strict（CI/PETRI_CORE_DEPS_STRICT=1）：core 依赖缺失会让打包后端缺 multer 等路由依赖（RELEASE-PACK-CORE-DEPS 实机案底），构建必须红。` +
+              `如确需跳过设 PETRI_SKIP_CORE_INSTALL=1。`
+          );
+          process.exit(1);
+        }
+        console.warn(message);
+        continue; // nothing to rebuild yet
+      }
+    } else if (force) {
+      console.log(`[install-core-deps] ${rel}: force reinstall (PETRI_FORCE_CORE_INSTALL=1)`);
+      const res = runNpm(['install', '--ignore-scripts'], { cwd: dir, stdio: 'inherit' });
+      if (res.status !== 0) {
+        console.warn(`[install-core-deps] ${rel}: npm install exited ${res.status}.`);
+      }
+    }
+
+    // Ensure native modules match the current system Node ABI.
+    if (nativeModulesLoad(dir, nodeBin)) {
+      console.log(`[install-core-deps] ${rel}: native modules OK for Node ABI ${abi}, skip rebuild`);
+    } else {
+      console.log(`[install-core-deps] ${rel}: rebuilding native modules for Node ABI ${abi} …`);
+      rebuildNative(dir, runNpm);
+    }
   }
 }
+
+// 副作用守卫：仅直接执行时跑主流程；被测试 import 时只暴露纯函数
+//（HK-01-R1 消费 resolveNpmInvocation，不得触发安装）。
+const isDirectRun =
+  Boolean(process.argv[1]) && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isDirectRun) main();

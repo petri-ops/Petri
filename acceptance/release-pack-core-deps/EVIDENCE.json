@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "workPackage": "RELEASE-PACK-CORE-DEPS",
+  "date": "2026-12-03",
+  "symptom": {
+    "observed": "v0.0.5 Windows x64 安装包：项目行创建成功（DB 有 Downloads 项目），但工作区文件树/文件读取/上传/知识库整域 404",
+    "evidence": [
+      "用户实例日志 C:/Users/Admin/Documents/Petri-Local/logs/petri-server.log: [routes] Files failed: Cannot find module multer / Knowledge failed ×2",
+      "实机复测 GET /api/workspaces/:id/tree → 404 Cannot GET（用户实例 3001 与隔离探针实例一致）",
+      "API 层 POST /api/data/projects 200 正常——创建本体没坏，坏的是进项目后的文件面"
+    ]
+  },
+  "rootCause": [
+    "D1 spawn：scripts/install-core-deps.mjs 在 win32 spawnSync(npm.cmd) 不带 shell，Node >=18.20（CVE-2024-27980 收紧）直接 EINVAL（status=null）→ CI 日志 npm ci exited null → core/petri-server/node_modules 整包缺席",
+    "D2 fail-open：安装失败只打警告继续构建 → 坏包出厂（CI run 47071183812 log 实证）",
+    "D3 无兜底：afterPack BLOCK-353/C-48 合并块无输入可合且无完整性断言；resources/node_modules（187 包，asar 解出）不含 core 独有包"
+  ],
+  "missingInShippedBuild": [
+    "multer",
+    "busboy",
+    "append-field",
+    "streamsearch",
+    "pdfjs-dist",
+    "@napi-rs/canvas",
+    "@napi-rs/canvas-win32-x64-msvc",
+    "concat-stream",
+    "buffer-from",
+    "typedarray",
+    "array-flatten",
+    "destroy",
+    "methods",
+    "utils-merge"
+  ],
+  "fix": [
+    "scripts/install-core-deps.mjs: resolveNpmInvocation 统一 node+npm-cli.js 直调（HK-01-R1a-d）；CI=true/PETRI_CORE_DEPS_STRICT=1 下安装失败 exit 1 不再 fail-open；main 副作用守卫（import 不触发安装）",
+    "build/afterPack.js: assertPackagedCoreDeps 打包末尾对 core/petri-server/package.json 全部声明依赖做存在性断言（解析点=Resources/node_modules 与 Resources/core/petri-server/node_modules，与子进程 Node 上溯链一致），缺任一构建红",
+    "test/afterpack-abi-probe-timing.test.mjs: 顺笔根修同型 Windows 路径解析红（URL.pathname→fileURLToPath）"
+  ],
+  "redGreen": {
+    "red": "10/10 红（resolveNpmInvocation/assertPackagedCoreDeps 未导出+源码锚）",
+    "green": "10/10 绿（test/release-pack-core-deps.test.mjs）"
+  },
+  "impactedSuite": {
+    "head": "137 tests / 109 pass / 22 fail",
+    "afterFix": "137 tests / 109 pass / 21 fail（+新测 10/10 绿）",
+    "delta": "零新增红；净修 1 文件红（abi-probe 7 绿）；21 红逐名与 HEAD 一致=存量/环境（D:/D:/ 路径族 13 + MCP 测试库 4 + capability-bundles bsdtar 3 + platform 1）"
+  },
+  "staticGates": [
+    "docs:check 677 PASS",
+    "ui:audit:check PASS",
+    "hygiene:check PASS",
+    "quality:secret PASS",
+    "quality:arch PASS",
+    "gate:code-size PASS",
+    "gate:arch-cycles PASS",
+    "quality:lint 0 errors"
+  ],
+  "followUp": [
+    "本地重打 Windows 包+实机验证 tree 路由复通（in progress）",
+    "macOS dmg 同链路复验（afterPack 共用，下次 mac 打包自动生效）",
+    "已装 v0.0.5 无法热修，需发新版"
+  ],
+  "packagedVerification": {
+    "method": "win-unpacked 产物直接起隔离实例（与安装版同构；NSIS 末段卸载器抽取步骤在本机 shell 沙箱被拦 exit 2/ERR_ELECTRON_BUILDER_CANNOT_EXECUTE，CI 无此问题——v0.0.5 即 CI 出包）",
+    "layoutChecked": "dist/win-unpacked/resources/node_modules 含 multer/pdfjs-dist/@napi-rs/canvas(+win32-x64-msvc)；assertPackagedCoreDeps 门在真实构建中通过",
+    "liveProbe": {
+      "backend": "packaged petri-server boot 无 Files/Knowledge failed（v0.0.5 坏包有 4 条）",
+      "createProject": "POST /api/data/projects → 200",
+      "tree": "GET /api/workspaces/:id/tree → 200 {ok:true,entries:[],inputExtensions:[...]}（坏包=404 Cannot GET）",
+      "fsMkdir": "POST /api/workspaces/:id/fs/mkdir → 200 {ok:true}",
+      "knowledge": "GET /api/knowledge/space + /api/knowledge/documents → 200（坏包=404）"
+    },
+    "verdict": "PASS"
+  }
+}

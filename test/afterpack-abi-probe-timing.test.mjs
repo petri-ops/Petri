@@ -16,8 +16,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+// RELEASE-PACK-CORE-DEPS 顺笔根修：win32 上 URL.pathname 是 /D:/... 形态，
+// path.resolve 会拼出 D:\D:\...（本机 Node 24 整套红）；fileURLToPath 才是正解。
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const afterPackModule = createRequire(import.meta.url)(path.join(ROOT, 'build/afterPack.js'));
 const { resolveNativeSource } = afterPackModule;
 

@@ -12,6 +12,35 @@ exports.normalizeBuilderArch = normalizeBuilderArch;
 exports.probeNativeLoad = probeNativeLoad;
 exports.resolveNativeSource = resolveNativeSource;
 exports.listElectronProbeBins = listElectronProbeBins;
+exports.assertPackagedCoreDeps = assertPackagedCoreDeps;
+
+// RELEASE-PACK-CORE-DEPS / HK-01-R2 — 打包后端 core 依赖完整性 fail-closed 门。
+// 背景：v0.0.5 Windows 包在 CI 上 postinstall 静默失败（npm.cmd spawn EINVAL），
+// core/petri-server/node_modules 整包缺席 → 下合并块无输入可合且无人兜底 →
+// 后端 require('multer') 顶层抛错 fail-open 丢弃 Files/Knowledge 路由 →
+// 工作区文件树/上传/知识库整域 404（装好的坏包实机案底）。本门在打包末尾对
+// core/petri-server/package.json 声明的每个依赖做存在性断言——解析点与子进程
+// Node 的模块上溯链一致（petri-server/node_modules → Resources/node_modules），
+// 缺任一即构建红，不把坏包交给用户。
+function assertPackagedCoreDeps({ resourcesDir, projectDir, fsMod = fs } = {}) {
+  const pkgPath = path.join(projectDir, 'core', 'petri-server', 'package.json');
+  const { dependencies = {} } = JSON.parse(fsMod.readFileSync(pkgPath, 'utf8'));
+  const resolutionPoints = [
+    path.join(resourcesDir, 'node_modules'),
+    path.join(resourcesDir, 'core', 'petri-server', 'node_modules'),
+  ];
+  const missing = Object.keys(dependencies).filter(
+    (name) => !resolutionPoints.some((base) => fsMod.existsSync(path.join(base, name))),
+  );
+  if (missing.length > 0) {
+    throw new Error(
+      `[afterPack] 打包后端 core 依赖缺失（fail-closed，不交坏包）：${missing.join(', ')}\n`
+      + `解析点已查：${resolutionPoints.join(' | ')}\n`
+      + '先修 scripts/install-core-deps.mjs 的安装链（CI 日志 grep install-core-deps）；'
+      + '如确需跳过安装设 PETRI_SKIP_CORE_INSTALL=1 走预装通道。',
+    );
+  }
+}
 
 /**
  * BLOCK-353/C-48 — 原生模块 ABI 选源（fail-closed）。
@@ -437,6 +466,10 @@ exports.default = async function afterPack(context) {
       });
     }
   }
+
+  // RELEASE-PACK-CORE-DEPS / HK-01-R2 — 合并后完整性断言（fail-closed）：
+  // postinstall 即使静默失败（v0.0.5 Windows CI 实况），此处也必红拦截坏包出厂。
+  assertPackagedCoreDeps({ resourcesDir, projectDir });
 
   if (process.platform === 'darwin') {
     const appBundle = path.join(context.appOutDir, `${context.packager.appInfo.productFilename}.app`);

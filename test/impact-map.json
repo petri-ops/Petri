@@ -1616,7 +1616,8 @@
         "test/release-contract.test.mjs",
         "test/oss-auto-update.test.mjs",
         "test/macos-oss-updater.test.mjs",
-        "test/capability-bundles.test.mjs"
+        "test/capability-bundles.test.mjs",
+        "test/release-pack-core-deps.test.mjs"
       ],
       "classifiesScripts": true,
       "scriptRole": "release-runtime"
@@ -8153,7 +8154,7 @@
     },
     {
       "id": "block377-post-nso-s2",
-      "note": "BLOCK-377 post-nso 蓝图 S2 执行准入与数据自证：FK 三面一致/链哈希 UPDATE 覆盖+legacy 分流/IPC file: 注册制/执行准入内核/manifest 字节自证+哈希链/execToken 删除裁决/句柄收敛/afterPack fail-closed/mcp degraded 汇入。 2026-11-27 item66：+=test/afterpack-abi-probe-timing.test.mjs（afterPack ABI 探针时机修复，属 afterPack fail-closed 面）。",
+      "note": "BLOCK-377 post-nso 蓝图 S2 执行准入与数据自证：FK 三面一致/链哈希 UPDATE 覆盖+legacy 分流/IPC file: 注册制/执行准入内核/manifest 字节自证+哈希链/execToken 删除裁决/句柄收敛/afterPack fail-closed/mcp degraded 汇入。 2026-11-27 item66：+=test/afterpack-abi-probe-timing.test.mjs（afterPack ABI 探针时机修复，属 afterPack fail-closed 面）。 2026-12-03 RELEASE-PACK-CORE-DEPS：+=test/release-pack-core-deps.test.mjs（npm spawn EINVAL 根修 + 打包后端 core 依赖完整性 fail-closed 门，install-core-deps.mjs 与 afterPack.js 双向登记）。",
       "patterns": [
         "docs/block-377-post-nso-s2-execution-admission-plan.md",
         "acceptance/post-nso-2026-11-06/stage-2/**",
@@ -8177,7 +8178,8 @@
         "test/nso-w2-ipc-trust.test.mjs",
         "test/nso-w2-workspace-roots.test.mjs",
         "test/nso-b4-mcp-subject.test.mjs",
-        "test/afterpack-abi-probe-timing.test.mjs"
+        "test/afterpack-abi-probe-timing.test.mjs",
+        "test/release-pack-core-deps.test.mjs"
       ],
       "commands": [
         "docs-check"
