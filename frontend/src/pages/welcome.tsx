@@ -268,6 +268,13 @@ export default function Welcome(): React.ReactElement {
       }
       const project = await createProject({ name: folderName.trim(), modality: 'general', workspacePath: folderPath });
       await refreshProjects(project.id);
+      // 项目创建广播（softRefresh → AppRail 刷新左栏项目列表；UI-750——welcome 创建流此前
+      // 漏广播，左栏不更新直至重启，用户实机反馈「新建任务和项目之后，左侧没有及时刷新」）
+      try {
+        dispatchPetriEvent(petriEvents.softRefresh, undefined);
+      } catch {
+        // 事件总线失败不阻塞导航
+      }
       setPickerOpen(false);
       setPanelSection('none');
       setFolderPath(null);
@@ -301,6 +308,12 @@ export default function Welcome(): React.ReactElement {
         remotePath: sshRemotePath,
       });
       await refreshProjects(project.id);
+      // 项目创建广播（softRefresh → AppRail 刷新左栏项目列表；UI-750 同上）
+      try {
+        dispatchPetriEvent(petriEvents.softRefresh, undefined);
+      } catch {
+        // 事件总线失败不阻塞导航
+      }
       setPickerOpen(false);
       setPanelSection('none');
     } catch (e) {
