@@ -100,3 +100,69 @@ describe('formatContextWindow', () => {
     expect(formatContextWindow(undefined)).toBe('');
   });
 });
+
+// item105 HK-01 — 按厂商分组 + 去重：根因是原 buildModelGroups 按 endpointProfileId
+// 分组，多厂商模型挂同一中转端点被塞进以端点 label 命名的同一组（豆包混进 DeepSeek）。
+describe('item105 按厂商分组 + 去重', () => {
+  it('豆包模型不再混入 DeepSeek 组；同厂商多端点合并为一组', () => {
+    const groups = buildModelGroups(
+      [
+        preset({ id: 'p1::deepseek-chat', model: 'deepseek-chat', endpointProfileId: 'p1', label: 'DeepSeek' }),
+        preset({ id: 'p1::doubao-seedance-2-5-flash', model: 'doubao-seedance-2-5-flash', endpointProfileId: 'p1', label: 'DeepSeek' }),
+        preset({ id: 'p2::deepseek-reasoner', model: 'deepseek-reasoner', endpointProfileId: 'p2', label: '中转端点' }),
+      ],
+      EMPTY_MODEL_CATALOG,
+    );
+    expect(groups.map((group) => group.supplier)).toEqual(['DeepSeek', '豆包']);
+    expect(groups[0].rows.map((row) => row.preset.model)).toEqual(['deepseek-chat', 'deepseek-reasoner']);
+    expect(groups[1].rows.map((row) => row.preset.model)).toEqual(['doubao-seedance-2-5-flash']);
+  });
+
+  it('同一 model 名只留一条，保留信息最全的 preset', () => {
+    const groups = buildModelGroups(
+      [
+        preset({ id: 'p1::deepseek-chat', model: 'deepseek-chat', endpointProfileId: 'p1', label: 'DeepSeek' }),
+        preset({
+          id: 'p2::deepseek-chat',
+          model: 'deepseek-chat',
+          endpointProfileId: 'p2',
+          label: 'DeepSeek',
+          contextWindow: 65536,
+          defaultThinkingLevel: 'high',
+          capabilities: ['chat', 'reasoning'],
+          lastSelectedModel: 'deepseek-chat',
+        }),
+      ],
+      EMPTY_MODEL_CATALOG,
+    );
+    expect(groups).toHaveLength(1);
+    expect(groups[0].rows).toHaveLength(1);
+    expect(groups[0].rows[0].preset.id).toBe('p2::deepseek-chat');
+    expect(groups[0].rows[0].preset.contextWindow).toBe(65536);
+  });
+
+  it('activeModelId 命中的重复项优先保留，不丢当前选择', () => {
+    const groups = buildModelGroups(
+      [
+        preset({ id: 'p1::deepseek-chat', model: 'deepseek-chat', endpointProfileId: 'p1', label: 'DeepSeek', contextWindow: 65536 }),
+        preset({ id: 'p2::deepseek-chat', model: 'deepseek-chat', endpointProfileId: 'p2', label: 'DeepSeek' }),
+      ],
+      EMPTY_MODEL_CATALOG,
+      'p2::deepseek-chat',
+    );
+    expect(groups[0].rows[0].preset.id).toBe('p2::deepseek-chat');
+  });
+
+  it('group.key 按厂商稳定派生，与端点 id 解耦', () => {
+    const byEndpoint = buildModelGroups(
+      [preset({ id: 'x', model: 'deepseek-chat', endpointProfileId: 'endpoint-a', label: 'DeepSeek' })],
+      EMPTY_MODEL_CATALOG,
+    );
+    const byOtherEndpoint = buildModelGroups(
+      [preset({ id: 'y', model: 'deepseek-chat', endpointProfileId: 'endpoint-b', label: 'DeepSeek' })],
+      EMPTY_MODEL_CATALOG,
+    );
+    expect(byEndpoint[0].key).toBe('deepseek');
+    expect(byOtherEndpoint[0].key).toBe(byEndpoint[0].key);
+  });
+});

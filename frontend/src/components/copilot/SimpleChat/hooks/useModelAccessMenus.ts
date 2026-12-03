@@ -91,7 +91,8 @@ export function useModelAccessMenus({
       : accessMode === 'plan'
         ? '计划模式'
         : '只读模式';
-  const modelGroups = buildModelGroups(modelPresets, catalog);
+  // item105 — 去重时保留当前选择对应的 preset，避免 activeModelId 命中项被合并掉。
+  const modelGroups = buildModelGroups(modelPresets, catalog, activeModelId);
   const activeSupplierGroup = modelGroups.find((group) =>
     group.rows.some((row) => row.preset.id === activeModelId)
   ) || modelGroups.find((group) => groupSelectableRows(group).length > 0) || modelGroups[0];

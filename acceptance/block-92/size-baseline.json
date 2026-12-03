@@ -205,9 +205,9 @@
       "path": "frontend/src/components/copilot/simple-chat.css",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 5525,
-      "bytes": 134950,
-      "sha256": "f1f15e85d2c606847e87ac9d5b18fe6cc99b8e96dce8790cec26e89fe618de11"
+      "lines": 5549,
+      "bytes": 135325,
+      "sha256": "475b4aa841bff787c7a49187f0a360ff48fce6e6a7f465234afc0638c73ff8ff"
     },
     {
       "path": "frontend/src/components/desktop/desktop.css",
@@ -594,7 +594,7 @@
       "sha256": "6919f71b28f189c23816b1572e26d1f8c100dff3ad8b683e707a542c63a4cb5b"
     }
   ],
-  "total": 86746,
+  "total": 86770,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1336,6 +1336,19 @@
       "to": {
         "lines": 1110,
         "bytes": 55070
+      }
+    },
+    {
+      "path": "frontend/src/components/copilot/simple-chat.css",
+      "reason": "item105 ModelMenu 重做：删 UI-619 双卡 portal/UI-707 hover 飞层样式，新增单面板下钻返回行+行尾齿轮+就地配置区样式（全 token）",
+      "date": "2026-12-03",
+      "from": {
+        "lines": 5525,
+        "bytes": 134950
+      },
+      "to": {
+        "lines": 5549,
+        "bytes": 135325
       }
     }
   ]

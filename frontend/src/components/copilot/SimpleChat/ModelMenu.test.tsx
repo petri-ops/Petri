@@ -1,7 +1,7 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { ModelMenu, modelPanelPosition } from './ModelMenu';
+import { ModelMenu } from './ModelMenu';
 import { buildModelGroups, EMPTY_MODEL_CATALOG } from '@/lib/model-catalog';
 import type { ChatModelPreset } from '@/hooks/useAiSettings';
 
@@ -22,7 +22,7 @@ const presets: ChatModelPreset[] = [
 ];
 const groups = buildModelGroups(presets, EMPTY_MODEL_CATALOG);
 
-// UI-617 — 主从两栏：两个供应商用于验证「点其它供应商只换右栏、左列常驻」。
+// item105 — 两个供应商用于验证单面板下钻的切页与返回。
 const twoSupplierPresets: ChatModelPreset[] = [
   ...presets,
   { id: 'b1', label: 'Other', provider: 'openai-compatible', model: 'other-1', endpointProfileId: 'b' },
@@ -190,31 +190,10 @@ describe('ModelMenu', () => {
   });
 });
 
-describe('ModelMenu · 并钮组合菜单（UI-619 左主卡=供应商 / 右独立卡=模型）', () => {
-  it('modelPanelPosition：默认右侧、右侧不足向左、视口钳制', () => {
-    expect(modelPanelPosition(
-      { left: 100, top: 100, right: 420 },
-      { width: 1200, height: 800 },
-    )).toEqual({ left: 428, top: 100, width: 320, placement: 'right' });
-    const leftFallback = modelPanelPosition(
-      { left: 860, top: 100, right: 1180 },
-      { width: 1200, height: 800 },
-    );
-    expect(leftFallback.placement).toBe('left');
-    expect(leftFallback.left).toBe(532);
-    const clamped = modelPanelPosition(
-      { left: 40, top: 780, right: 360 },
-      { width: 600, height: 800 },
-    );
-    expect(clamped.left).toBe(12);
-    expect(clamped.top).toBe(368);
-    expect(modelPanelPosition(
-      { left: 10, top: 10, right: 50 },
-      { width: 200, height: 400 },
-    ).width).toBe(176);
-  });
-
-  it('左主卡常驻全部供应商；右侧模型卡独立 portal 到 body；切供应商只换模型卡；点模型回调', () => {
+// item105 HK-01 — 单面板下钻取代 UI-619 双卡 portal：
+// 供应商页 →（点供应商）→ 该供应商模型页 →（返回行）→ 供应商页，始终只有一个面板。
+describe('ModelMenu · item105 单面板下钻（无双卡 portal）', () => {
+  it('点供应商整页切到模型页，返回行回供应商页，全程无 portal 双卡', () => {
     const onPickSupplier = vi.fn();
     const onPickModel = vi.fn();
     render(
@@ -229,37 +208,31 @@ describe('ModelMenu · 并钮组合菜单（UI-619 左主卡=供应商 / 右独�
         onPickModel={onPickModel}
       />,
     );
-    // 左主卡=供应商列表（两个供应商同时可见，当前使用方打勾）
+    // 供应商页：供应商行可见，模型行与 portal 卡都不在场
     expect(screen.getByTestId('model-menu-suppliers')).toBeTruthy();
-    expect(screen.getByTestId('model-menu-supplier-a')).toBeTruthy();
-    expect(screen.getByTestId('model-menu-supplier-b')).toBeTruthy();
-    expect(screen.getByTestId('model-menu-supplier-a').getAttribute('data-active')).toBe('true');
-    expect(screen.getByTestId('model-menu-supplier-a').querySelector('svg')).toBeTruthy();
-    expect(screen.getByTestId('model-menu-supplier-b').querySelector('svg')).toBeNull();
-    // 主卡内不再出现模型行
-    expect(screen.getByTestId('model-menu').querySelector('.sc-model-option')).toBeNull();
-    // 右侧模型卡=独立卡片（portal 到 body），默认当前供应商模型
-    const modelsPanel = screen.getByTestId('model-menu-models-panel');
-    expect(modelsPanel.parentElement).toBe(document.body);
-    expect(modelsPanel.getAttribute('data-placement')).toBe('right');
+    expect(screen.getByTestId('model-menu-supplier-deepseek')).toBeTruthy();
+    expect(screen.getByTestId('model-menu-supplier-other')).toBeTruthy();
+    expect(screen.queryByTestId('model-menu-models-panel')).toBeNull();
+    expect(screen.queryByText('model-a')).toBeNull();
+    // 点供应商：整页切到模型列表，供应商页撤下
+    fireEvent.click(screen.getByTestId('model-menu-supplier-deepseek'));
+    expect(screen.queryByTestId('model-menu-suppliers')).toBeNull();
+    expect(screen.getByTestId('model-menu-drill-back')).toBeTruthy();
     expect(screen.getByTestId('model-menu-models-head').textContent).toContain('DeepSeek');
     expect(screen.getByText('model-a')).toBeTruthy();
     expect(screen.getByText('model-b')).toBeTruthy();
-    // 切其它供应商：模型卡换内容并保持在场，左主卡全部供应商仍在
-    fireEvent.click(screen.getByTestId('model-menu-supplier-b'));
-    expect(screen.getByTestId('model-menu-models-panel')).toBeTruthy();
-    expect(screen.getByTestId('model-menu-supplier-b').getAttribute('data-active')).toBe('true');
-    expect(screen.getByTestId('model-menu-supplier-a').getAttribute('data-active')).toBe('false');
-    expect(screen.getByTestId('model-menu-models-head').textContent).toContain('Other');
-    expect(screen.getByText('other-1')).toBeTruthy();
+    // 返回行：回到供应商页
+    fireEvent.click(screen.getByTestId('model-menu-drill-back'));
+    expect(screen.getByTestId('model-menu-suppliers')).toBeTruthy();
     expect(screen.queryByText('model-a')).toBeNull();
-    // 点模型 = onPickModel（selectModel 连带切渠道默认）
-    fireEvent.click(screen.getByText('other-1'));
-    expect(onPickModel).toHaveBeenCalledWith(twoGroups[1].rows[0].preset);
+    // 再下钻点模型 = onPickModel（selectModel 连带切渠道默认）
+    fireEvent.click(screen.getByTestId('model-menu-supplier-deepseek'));
+    fireEvent.click(screen.getByText('model-b'));
+    expect(onPickModel).toHaveBeenCalledWith(twoGroups[0].rows[1].preset);
     expect(onPickSupplier).not.toHaveBeenCalled();
   });
 
-  it('all 模式：模型卡缺密钥行禁行 + 拒绝理由与 model 模式同源；左主卡仍列全部供应商', () => {
+  it('模型页缺密钥行禁行 + 理由与 model 模式同源，供应商行不受影响', () => {
     const locked = buildModelGroups(twoSupplierPresets, {
       ...EMPTY_MODEL_CATALOG,
       credentialStatus: { anthropic: false },
@@ -276,10 +249,45 @@ describe('ModelMenu · 并钮组合菜单（UI-619 左主卡=供应商 / 右独�
         onPickModel={() => {}}
       />,
     );
+    expect(screen.getByTestId('model-menu-supplier-deepseek')).toBeTruthy();
+    expect(screen.getByTestId('model-menu-supplier-other')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('model-menu-supplier-deepseek'));
     const row = screen.getByText('model-a').closest('button') as HTMLButtonElement;
     expect(row.disabled).toBe(true);
     expect(screen.getAllByText('未配置密钥').length).toBeGreaterThanOrEqual(2);
-    expect(screen.getByTestId('model-menu-supplier-a')).toBeTruthy();
-    expect(screen.getByTestId('model-menu-supplier-b')).toBeTruthy();
+  });
+
+  it('item105 HK-01 — 点齿轮才就地展开配置（hover 不触发），写回回调 + quickNotice', () => {
+    const onConfig = vi.fn();
+    render(
+      <ModelMenu
+        mode="model"
+        groups={groups}
+        selectedGroup={groups[0]}
+        activeModelId="a1"
+        summary={{ level: 'ok', text: '' }}
+        onClose={() => {}}
+        onPickSupplier={() => {}}
+        onPickModel={() => {}}
+        onModelConfigChange={onConfig}
+        quickNotice={{ text: '已保存', tone: 'ok' }}
+      />,
+    );
+    const menu = screen.getByTestId('model-menu');
+    expect(screen.queryByTestId('model-row-config-a1')).toBeNull();
+    // hover 不再触发配置层
+    fireEvent.mouseEnter(screen.getByTestId('model-row-a1'));
+    expect(screen.queryByTestId('model-row-config-a1')).toBeNull();
+    // 点齿轮就地展开，配置块属于同一个面板（非 body portal）
+    fireEvent.click(screen.getByTestId('model-config-toggle-a1'));
+    const config = screen.getByTestId('model-row-config-a1');
+    expect(menu.contains(config)).toBe(true);
+    // a1 当前 128K（档位 index 2）→ 拖到 200K（index 3）才触发写回
+    fireEvent.change(screen.getByTestId('model-row-context-a1'), { target: { value: '3' } });
+    expect(onConfig).toHaveBeenCalledWith('a1', { contextWindow: 200000 });
+    // 再次点击收起
+    fireEvent.click(screen.getByTestId('model-config-toggle-a1'));
+    expect(screen.queryByTestId('model-row-config-a1')).toBeNull();
+    expect(screen.getByTestId('model-menu-quick-notice').textContent).toContain('已保存');
   });
 });

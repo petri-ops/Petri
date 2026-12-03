@@ -58,30 +58,123 @@ export function isSelectableRow(row: ModelCatalogRow): boolean {
   return row.availability !== 'missing_credential';
 }
 
-/** 隐藏模型被过滤；分组顺序沿用预设顺序。 */
+/**
+ * item105 — 厂商 inferred from the model name, not from the endpoint profile.
+ * 多厂商模型挂同一中转端点时，label/provider 都是端点级属性，无法区分厂商；
+ * 模型名前缀才是稳定的厂商信号（doubao-* 不再混进 DeepSeek 组）。
+ */
+interface ModelVendorDef {
+  id: string;
+  name: string;
+  prefixes: string[];
+}
+
+const MODEL_VENDOR_DEFS: readonly ModelVendorDef[] = [
+  { id: 'doubao', name: '豆包', prefixes: ['doubao', 'seedance', 'seedream'] },
+  { id: 'deepseek', name: 'DeepSeek', prefixes: ['deepseek'] },
+  { id: 'openai', name: 'OpenAI', prefixes: ['gpt', 'o1', 'o3', 'o4'] },
+  { id: 'anthropic', name: 'Anthropic', prefixes: ['claude'] },
+  { id: 'zhipu', name: '智谱', prefixes: ['glm'] },
+  { id: 'qwen', name: '通义千问', prefixes: ['qwen', 'qwq'] },
+  { id: 'moonshot', name: '月之暗面', prefixes: ['kimi', 'moonshot'] },
+  { id: 'google', name: 'Google', prefixes: ['gemini'] },
+  { id: 'baidu', name: '文心一言', prefixes: ['ernie'] },
+  { id: 'meta', name: 'Meta', prefixes: ['llama'] },
+  { id: 'mistral', name: 'Mistral', prefixes: ['mistral'] },
+];
+
+/** 已知厂商返回展示名；未知模型返回 null，交由调用方用端点 label 兜底。 */
+function modelVendorName(model: string): string | null {
+  const name = (model || '').trim().toLowerCase();
+  if (!name) return null;
+  for (const def of MODEL_VENDOR_DEFS) {
+    for (const prefix of def.prefixes) {
+      if (
+        name === prefix ||
+        name.startsWith(`${prefix}-`) ||
+        name.startsWith(`${prefix}_`) ||
+        name.startsWith(`${prefix}/`)
+      ) return def.name;
+    }
+  }
+  return null;
+}
+
+/** 稳定的分组 key：与端点 id 解耦，同一厂商跨端点得到同一个 key。 */
+function modelSupplierKey(supplier: string): string {
+  const known = MODEL_VENDOR_DEFS.find(
+    (def) => def.name === supplier || def.id.toLowerCase() === supplier.toLowerCase(),
+  );
+  if (known) return known.id;
+  const ascii = supplier.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (ascii) return ascii;
+  // 非拉丁展示名（自定义供应商）：按字符稳定散列，避免空 key 把不同供应商合并。
+  let hash = 0;
+  for (let i = 0; i < supplier.length; i += 1) hash = (hash * 31 + supplier.charCodeAt(i)) >>> 0;
+  return `s${hash.toString(36)}`;
+}
+
+function resolveSupplier(preset: ChatModelPreset): { supplier: string; key: string } {
+  const supplier = modelVendorName(preset.model) || preset.label || preset.provider || '自定义';
+  return { supplier, key: modelSupplierKey(supplier) };
+}
+
+/** 去重打分：保留信息最全的 preset；activeModelId 命中优先，不丢当前选择。 */
+function rowCompleteness(row: ModelCatalogRow, activeModelId: string | undefined): number {
+  const preset = row.preset;
+  let score = 0;
+  if (activeModelId && preset.id === activeModelId) score += 100;
+  if (row.availability === 'ready') score += 8;
+  else if (row.availability === 'discovery_failed') score += 2;
+  if (typeof preset.contextWindow === 'number' && preset.contextWindow > 0) score += 4;
+  if (preset.defaultThinkingLevel) score += 2;
+  if (Array.isArray(preset.capabilities) && preset.capabilities.length > 0) score += 2;
+  if (preset.modelPreferences && Object.keys(preset.modelPreferences).length > 0) score += 2;
+  if (preset.endpointProfileId) score += 1;
+  if (preset.defaultModel) score += 1;
+  if (preset.lastSelectedModel) score += 1;
+  return score;
+}
+
+/**
+ * 隐藏模型被过滤；按厂商分组（同厂商多端点合并），组内按 model 去重。
+ * activeModelId 仅用于去重时保留当前选择，不改变选择/持久化语义。
+ */
 export function buildModelGroups(
   presets: ChatModelPreset[],
-  catalog: ModelCatalogState | null | undefined
+  catalog: ModelCatalogState | null | undefined,
+  activeModelId?: string
 ): ModelCatalogGroup[] {
   const groups: ModelCatalogGroup[] = [];
+  const groupByKey = new Map<string, ModelCatalogGroup>();
+  const rowByModel = new Map<string, Map<string, ModelCatalogRow>>();
   for (const preset of presets || []) {
     if (preset.visible === false) continue;
-    const supplier = preset.label || preset.provider;
-    const key = preset.endpointProfileId || preset.provider;
+    const { supplier, key } = resolveSupplier(preset);
     const availability = modelAvailability(preset, catalog);
     const row: ModelCatalogRow = { preset, ...availability };
-    const existing = groups.find((group) => group.key === key);
-    if (existing) {
-      existing.rows.push(row);
-      continue;
+    let group = groupByKey.get(key);
+    if (!group) {
+      group = {
+        key,
+        supplier,
+        defaultModel: preset.defaultModel || preset.model,
+        lastSelectedModel: preset.lastSelectedModel || preset.model,
+        rows: [],
+      };
+      groupByKey.set(key, group);
+      rowByModel.set(key, new Map());
+      groups.push(group);
     }
-    groups.push({
-      key,
-      supplier,
-      defaultModel: preset.defaultModel || preset.model,
-      lastSelectedModel: preset.lastSelectedModel || preset.model,
-      rows: [row],
-    });
+    const seen = rowByModel.get(key)!;
+    const existing = seen.get(preset.model);
+    if (!existing) {
+      seen.set(preset.model, row);
+      group.rows.push(row);
+    } else if (rowCompleteness(row, activeModelId) > rowCompleteness(existing, activeModelId)) {
+      group.rows[group.rows.indexOf(existing)] = row;
+      seen.set(preset.model, row);
+    }
   }
   return groups;
 }

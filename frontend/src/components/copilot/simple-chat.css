@@ -137,8 +137,7 @@
   box-shadow: var(--petri-shadow-float);
 }
 
-/* UI-619（用户「左侧主卡片是供应商 右侧是模型」）——
-   左主卡=供应商列表；右侧独立卡（portal 到 body）=该供应商模型。两张卡始终同时在场。 */
+/* item105 — 单面板下钻：供应商页 / 模型页共用同一个 .sc-model-menu 容器。 */
 .sc-model-menu-suppliers {
   display: flex;
   flex-direction: column;
@@ -150,18 +149,6 @@
   font-weight: 650;
   letter-spacing: 0.02em;
 }
-.sc-model-models-panel {
-  position: fixed;
-  z-index: var(--petri-z-dropdown);
-  max-height: min(420px, calc(100vh - 24px));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: var(--petri-space-2);
-  border: 1px solid var(--petri-border-card);
-  border-radius: var(--petri-radius-lg);
-  background: var(--petri-bg-elevated);
-  box-shadow: var(--petri-shadow-float);
-}
 .sc-model-models-head {
   display: flex;
   align-items: baseline;
@@ -171,8 +158,19 @@
   margin-bottom: 2px;
   border-bottom: 1px solid var(--petri-divider);
 }
-.sc-model-two-pane-empty {
-  padding: 16px 10px;
+.sc-model-drill-back {
+  flex: none;
+  padding: 2px 4px;
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  font: inherit;
+}
+.sc-model-drill-back:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
 }
 .sc-model-supplier {
   display: flex;
@@ -250,23 +248,49 @@
   color: var(--petri-text-tertiary);
 }
 
-/* UI-707 加映一 — 模型行只负责选择；模型级配置移到锚定该行的右侧 portal 小页。 */
+/* item105 — 模型行 = 选择按钮 + 行尾齿轮；配置在行下方就地展开，不再 portal 飞层。 */
 .sc-model-row {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
-
-.sc-model-config-flyout {
-  width: 320px;
-  padding: var(--petri-space-2) var(--petri-space-3);
+.sc-model-row-main {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+}
+.sc-model-row-main .sc-model-option {
+  flex: 1;
+  min-width: 0;
+}
+.sc-model-row-gear {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  border: none;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--petri-text-tertiary);
+  cursor: pointer;
+}
+.sc-model-row-gear:hover,
+.sc-model-row-gear[aria-expanded='true'] {
+  background: var(--petri-hover);
+  color: var(--petri-text);
 }
 
 .sc-model-row-config {
   display: flex;
   flex-direction: column;
   gap: var(--petri-space-2);
-  padding: var(--petri-space-2) 0 0;
+  margin: 2px 10px 6px;
+  padding: var(--petri-space-2);
+  border: 1px solid var(--petri-divider);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
 }
 
 /* BLOCK-224 — 模型目录状态：缺密钥禁用、发现失败标黄、加载/空态可读。 */

@@ -1,7 +1,8 @@
-// UI-707（BLOCK-456，承接 UI-MODELCFG-1 / UI-696）/ UI-COLLAPSE-2 契约：
-// ① 上下文窗口与思考强度跟具体模型走：模型行悬停/聚焦展开行内配置抽屉，
+// item105（承接 UI-707 / BLOCK-456）/ UI-COLLAPSE-2 契约：
+// ① 上下文窗口与思考强度跟具体模型走：点模型行尾齿轮就地展开行内配置，
 //    写回该模型的 modelPreferences（onModelConfigChange 按 presetId 定向回调）
-// ② 左面板快捷块退役（model-menu-quick 不再存在）；禁行不展开抽屉
+// ② 左面板快捷块与 hover 飞层退役（model-menu-quick / model-config-flyout 不再存在）；
+//    禁行不渲染齿轮
 // ③ 能力位未声明时思考滑条灰显并给出原因，写回结果可见
 // ④ 折叠时机：本轮 run 内统一展开、run 结束统一折叠（UI-COLLAPSE-2 不变）
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -63,23 +64,25 @@ function renderMenu(overrides: Partial<React.ComponentProps<typeof ModelMenu>> =
   );
 }
 
-describe('UI-707 加映一 模型行右侧配置小页（跟具体模型走）', () => {
+describe('item105 模型行尾齿轮就地配置（跟具体模型走）', () => {
   function openConfig(id: string) {
-    fireEvent.mouseEnter(screen.getByTestId(`model-row-${id}`));
+    fireEvent.click(screen.getByTestId(`model-config-toggle-${id}`));
   }
 
-  it('悬停就绪模型行才开右侧小页，值来自该模型自身，且一次只开一个', () => {
+  it('点齿轮才就地展开配置，值来自该模型自身，且一次只开一个', () => {
     renderMenu({ onModelConfigChange: noop });
     expect(screen.queryByTestId('model-menu-quick')).toBeNull();
     expect(screen.queryByTestId('model-config-flyout-p1::model-a')).toBeNull();
+    expect(screen.queryByTestId('model-row-config-p1::model-a')).toBeNull();
     openConfig('p1::model-a');
-    const flyoutA = screen.getByTestId('model-config-flyout-p1::model-a');
-    expect(flyoutA.getAttribute('data-placement')).toBeTruthy();
-    expect(flyoutA.querySelector('[data-testid="model-row-context-p1::model-a"]')?.getAttribute('data-value')).toBe('64000');
-    expect(flyoutA.querySelector('[data-testid="model-row-thinking-p1::model-a"]')?.getAttribute('data-level')).toBe('standard');
+    const configA = screen.getByTestId('model-row-config-p1::model-a');
+    // 配置块在同一面板内就地展开，不 portal 到 body
+    expect(screen.getByTestId('model-menu').contains(configA)).toBe(true);
+    expect(configA.querySelector('[data-testid="model-row-context-p1::model-a"]')?.getAttribute('data-value')).toBe('64000');
+    expect(configA.querySelector('[data-testid="model-row-thinking-p1::model-a"]')?.getAttribute('data-level')).toBe('standard');
     openConfig('p1::model-b');
-    expect(screen.getByTestId('model-config-flyout-p1::model-b').querySelector('[data-testid="model-row-context-p1::model-b"]')?.getAttribute('data-value')).toBe('128000');
-    expect(screen.queryByTestId('model-config-flyout-p1::model-a')).toBeNull();
+    expect(screen.getByTestId('model-row-config-p1::model-b').querySelector('[data-testid="model-row-context-p1::model-b"]')?.getAttribute('data-value')).toBe('128000');
+    expect(screen.queryByTestId('model-row-config-p1::model-a')).toBeNull();
   });
 
   it('拖动滑条按 presetId 定向回调（写模型级偏好，不再需要进设置页）', () => {
@@ -96,7 +99,7 @@ describe('UI-707 加映一 模型行右侧配置小页（跟具体模型走）',
     const onConfig = vi.fn();
     renderMenu({ onModelConfigChange: onConfig });
     openConfig('p1::model-a');
-    const highTick = screen.getByTestId('model-config-flyout-p1::model-a').querySelector('button[aria-label="思考强度：高"]') as HTMLButtonElement;
+    const highTick = screen.getByTestId('model-row-config-p1::model-a').querySelector('button[aria-label="思考强度：高"]') as HTMLButtonElement;
     fireEvent.click(highTick);
     expect(onConfig).toHaveBeenCalledWith('p1::model-a', { defaultThinkingLevel: 'high' });
   });
@@ -110,22 +113,21 @@ describe('UI-707 加映一 模型行右侧配置小页（跟具体模型走）',
     expect(screen.getByText(/未声明思考能力/)).toBeTruthy();
   });
 
-  it('禁行（缺密钥）不展开配置小页', () => {
+  it('禁行（缺密钥）不渲染齿轮，也不展开配置', () => {
     const locked = buildModelGroups(presets, {
       ...EMPTY_MODEL_CATALOG,
       credentialStatus: { anthropic: false },
     });
     renderMenu({ groups: locked, selectedGroup: locked[0], onModelConfigChange: noop });
-    openConfig('p1::model-a');
-    openConfig('p1::model-b');
-    expect(screen.queryByTestId('model-config-flyout-p1::model-a')).toBeNull();
-    expect(screen.queryByTestId('model-config-flyout-p1::model-b')).toBeNull();
+    expect(screen.queryByTestId('model-config-toggle-p1::model-a')).toBeNull();
+    expect(screen.queryByTestId('model-config-toggle-p1::model-b')).toBeNull();
+    expect(screen.queryByTestId('model-row-config-p1::model-a')).toBeNull();
   });
 
-  it('未提供写回回调时不渲染小页（零打扰）', () => {
+  it('未提供写回回调时不渲染齿轮（零打扰）', () => {
     renderMenu();
-    openConfig('p1::model-a');
-    expect(screen.queryByTestId('model-config-flyout-p1::model-a')).toBeNull();
+    expect(screen.queryByTestId('model-config-toggle-p1::model-a')).toBeNull();
+    expect(screen.queryByTestId('model-row-config-p1::model-a')).toBeNull();
   });
 
   it('快捷写回结果可见（失败不静默）', () => {
