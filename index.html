@@ -382,7 +382,10 @@
     var btn = document.getElementById('themeBtn');
     var saved = null;
     try { saved = localStorage.getItem('petri-theme'); } catch (e) {}
-    var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var fromUrl = new URLSearchParams(location.search).get('theme');
+    var theme = fromUrl === 'dark' || fromUrl === 'light'
+      ? fromUrl
+      : saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     function apply(t) {
       root.setAttribute('data-theme', t);
       btn.textContent = t === 'dark' ? '☀' : '☾';
