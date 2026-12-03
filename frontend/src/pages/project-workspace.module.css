@@ -7345,9 +7345,15 @@ body:global(.petri-resizing-columns) * {
   top: 42px;
   left: 10px;
   bottom: 14px;
-  width: min(220px, 56%);
+  /* UI-751（用户口径「位置字体状态不变，可以上下滑动展示」）：宽度固定 220px 不随
+     宿主栏缩水（原 min(220px,56%) 在窄右栏把面板压成 ~150px，CJK 条目省略号到不可
+     读）；max-width 兜底超窄宿主不越界；长目录经 overflow:auto 上下滚动，滚动条显
+     式样式化（覆盖式滚动条环境不可见=看似截断，css-theme 视觉验收红线 3）。 */
+  width: 220px;
+  max-width: calc(100% - 24px);
   z-index: var(--petri-z-dropdown);
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   gap: 1px;
@@ -7357,7 +7363,23 @@ body:global(.petri-resizing-columns) * {
   background: var(--petri-bg-subtle);
   box-shadow: var(--petri-shadow-menu);
 }
+.workspaceMdTocPanel::-webkit-scrollbar {
+  width: 8px;
+}
+.workspaceMdTocPanel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.workspaceMdTocPanel::-webkit-scrollbar-thumb {
+  background: var(--petri-border-strong);
+  border-radius: var(--petri-radius-md);
+}
+.workspaceMdTocPanel::-webkit-scrollbar-thumb:hover {
+  background: var(--petri-text-muted);
+}
 .workspaceMdTocItem {
+  /* UI-751——面板是纵向 flex 容器：条目默认 flex-shrink:1 会在高度不足时被全体压缩
+     （80 条挤成一坨不可读、overflow 永不触发），必须禁止收缩让内容真实溢出走滚动。 */
+  flex-shrink: 0;
   border: none;
   background: transparent;
   text-align: left;
