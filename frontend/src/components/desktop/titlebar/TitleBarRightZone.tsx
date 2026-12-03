@@ -62,7 +62,7 @@ export function TitleBarRightZone(): React.ReactElement {
   // BLOCK-216 Q5 — tab 生命周期菜单（close / others / right / all）
   const [tabMenu, setTabMenu] = React.useState<{ x: number; y: number; id: string; label: string } | null>(null);
   const moreButtonRef = React.useRef<HTMLButtonElement | null>(null);
-  const [menuAnchor, setMenuAnchor] = React.useState<{ top: number; right: number } | null>(null);
+  const [menuAnchor, setMenuAnchor] = React.useState<{ top: number; left: number } | null>(null);
   const tabsRailRef = React.useRef<HTMLDivElement | null>(null);
   const [compactTabs, setCompactTabs] = React.useState(false);
   const tabLabels = React.useMemo(() => tabs.map((tab) => tab.label), [tabs]);
@@ -161,7 +161,16 @@ export function TitleBarRightZone(): React.ReactElement {
               className={styles.iconBtn}
               onClick={() => {
                 const rect = moreButtonRef.current?.getBoundingClientRect();
-                if (rect) setMenuAnchor({ top: rect.bottom + 4, right: Math.max(8, window.innerWidth - rect.right) });
+                if (rect) {
+                  // item 103 — 菜单出现在按钮右侧（左缘对齐按钮右缘 + 6px），
+                  // 不再向左覆盖右栏边缘线。右侧空间不足（窄窗口）时回退到窗口右缘。
+                  const MENU_W = 176;
+                  const desiredLeft = rect.right + 6;
+                  const left = desiredLeft + MENU_W + 8 <= window.innerWidth
+                    ? desiredLeft
+                    : Math.max(8, window.innerWidth - MENU_W - 8);
+                  setMenuAnchor({ top: rect.bottom + 4, left });
+                }
                 onMoreAction?.();
               }}
               title="展开更多工具"
@@ -192,7 +201,7 @@ export function TitleBarRightZone(): React.ReactElement {
                   id="titlebar-tool-menu"
                   className={styles.toolMenu}
                   role="menu"
-                  style={{ position: 'fixed', top: menuAnchor?.top ?? 42, right: menuAnchor?.right ?? 12, left: 'auto' }}
+                  style={{ position: 'fixed', top: menuAnchor?.top ?? 42, left: menuAnchor?.left ?? 42, right: 'auto' }}
                 >
                   {toolMenuItems.map((item, itemIndex) => (
                     <React.Fragment key={item.id}>

@@ -55,6 +55,19 @@ describe('TitleBarRightZone 工具菜单（BLOCK-257 宿主菜单复开缺陷回
     expect(screen.getByRole('menuitem', { name: /终端/ })).toBeTruthy();
     expect(screen.getByLabelText('关闭工具菜单')).toBeTruthy();
   });
+
+  // item 103 — 工具菜单出现在按钮右侧（不再向左覆盖右栏边缘线）
+  it('菜单左缘对齐按钮右缘向右展开（left 定位、right:auto，不压右栏分隔线）', () => {
+    render(
+      <MemoryRouter initialEntries={['/project/p_b257_toolmenu']}>
+        <TitleBarRightZone />
+      </MemoryRouter>,
+    );
+    const menu = screen.getByRole('menu');
+    expect(menu.style.left).toBe('42px'); // 默认锚点 fallback：按钮右缘 + 6px
+    expect(menu.style.right).toBe('auto');
+    expect(menu.style.position).toBe('fixed');
+  });
 });
 
 describe('tabStripShouldCompact（UI-615 右栏顶部标签条自适应）', () => {
