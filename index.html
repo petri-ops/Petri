@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="格物 Petri — 跑在你自己机器上的通用智能体。本地主权、全链可审计、证据自证、以目标换产物。">
 <title>格物 Petri · 你的机器，你的 Agent</title>
+<link rel="icon" type="image/svg+xml" href="petri-favicon.svg">
 <style>
   :root {
     color-scheme: light;
@@ -68,10 +69,8 @@
   .nav-inner { max-width: 1120px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; gap: 26px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 18px; letter-spacing: -.01em; text-decoration: none; }
   .brand-mark {
-    width: 30px; height: 30px; border-radius: 9px; flex: 0 0 auto;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    display: grid; place-items: center; color: #fff; font-size: 16px;
-    box-shadow: 0 4px 12px -4px var(--accent);
+    width: 30px; height: 30px; border-radius: 8px; flex: 0 0 auto;
+    display: block; object-fit: contain;
   }
   .nav-links { display: flex; gap: 22px; margin-left: auto; font-size: 14px; color: var(--text-2); }
   .nav-links a { text-decoration: none; }
@@ -217,7 +216,7 @@
 
 <nav>
   <div class="nav-inner">
-    <a href="#top" class="brand"><span class="brand-mark">🧫</span> 格物 Petri</a>
+    <a href="#top" class="brand"><img class="brand-mark" src="petri-favicon.svg" alt="格物 Petri 标志"> 格物 Petri</a>
     <div class="nav-links">
       <a href="#about">为什么格物</a>
       <a href="#ideas">核心理念</a>
