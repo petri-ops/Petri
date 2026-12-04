@@ -10,9 +10,9 @@
    "docs/post-h9-optimization-blueprint-2026-11-10.md"
   ],
   "requireRegistration": true,
-  "documentCount": 677,
-  "lastUpdated": "2026-12-02",
-  "managedMarkdown": 659
+  "documentCount": 678,
+  "lastUpdated": "2026-12-04",
+  "managedMarkdown": 660
  },
  "documents": [
   {
@@ -14118,7 +14118,40 @@
    ],
    "notes": "2026-11-25 历史计划草稿：设置页 IA channels 分区方案。原存于 owner 主工作目录未提交，2026-12-02 随 A 类有效成果 selective 提交归档（非 canonical，仅留档）。",
    "registeredAt": "2026-12-02"
+  },
+  {
+   "id": "BLOCK-522",
+   "path": "docs/block522-truth-reconciliation-plan.md",
+   "kind": "work-package",
+   "status": "active",
+   "canonical": true,
+   "truthDomain": "block522-truth-reconciliation",
+   "entrypoint": "docs/README.md",
+   "archivePolicy": "retain_stable_path",
+   "phase": "P0-LAUNCH",
+   "registeredAt": "2026-12-04",
+   "touchSurface": [
+    "docs/block522-truth-reconciliation-plan.md",
+    "acceptance/block-92/size-baseline.json",
+    "acceptance/block-92/css-plain-baseline.json",
+    "test/post-h9-evidence-and-ledger.test.mjs",
+    "test/user-asset-guard.test.mjs",
+    "test/block404-l0-criteria-gates.test.mjs",
+    "docs/post-k7-readings-single-source.json",
+    "test/impact-map.json",
+    "docs/README.md",
+    "acceptance/block462/"
+   ],
+   "sharedBaselines": [],
+   "tags": [
+    "truth-reconciliation",
+    "gate-recovery",
+    "release-contract",
+    "user-asset-guard",
+    "G1"
+   ],
+   "notes": "2026-12-04 用户发令「重新同步远程仓库…基于最新代码重新评估…规划并推进下一阶段」立项（active/P0-LAUNCH）：基座 origin/main=be475129b（本地已快进 0/0）。W1 code-size 基线留因重打（CI 唯一红因清零）；W2 user-asset-guard 保护基线 3 测试契约修复（363f1b84b 9→7 未同步契约致 4 处断言红，同类第二次→计数不锚死+命中样例从基线派生）+ 单源读数重生成；W3 恢复被本地 three-live spawn 失败覆盖的 block462 证据。W4 发布契约账实对齐 / W5 RS 与 G1 序列4 口径 / W6 存量红清偿（P6 源绑定等）三项待 owner 裁决。零产品功能代码、不翻 supported/qualificationEligible、观感零代签、保护清单用户资产零触碰。G0 永久 maintained · G1 进行中。 2026-12-04 W1–W3+W2b 收口：code-size 留因重打（--check PASS，CI 唯一红因清零）；user-asset-guard 3 测试契约改计数不锚死（4/4、32/32、15/15 绿）+ 单源读数重生成；impact-map 登记 acceptance/release-pack-core-deps/**（test-affected 21/21 绿）；恢复 block462 被本地 env 覆盖的 3 份证据。门禁 code-size/css-modules/tracked-consistency/docs(678)/ui-audit 全绿；test:changed 508 测 497 绿 10 红全为存量（P6×6 / OB-004×2 沙箱 / block511 DB 自举 / W5a 他包 5 测试未挂规则），本包零新增红。W4/W5/W6 待 owner 裁决。未 push。"
   }
  ],
- "lastUpdated": "2026-12-02"
+ "lastUpdated": "2026-12-04"
 }

@@ -197,9 +197,9 @@
       "path": "frontend/src/pages/project-workspace.module.css",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 7735,
-      "bytes": 177592,
-      "sha256": "1f2877eb9638d4f21304e4e03adf3c318fe4baebd6df4b5ab69717b698c2f3a4"
+      "lines": 7757,
+      "bytes": 178691,
+      "sha256": "6f0dc4a6ec721f08d8b9ce0ee943e5148020c10d9b3e7aa891de1b9f876a432e"
     },
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -594,7 +594,7 @@
       "sha256": "6919f71b28f189c23816b1572e26d1f8c100dff3ad8b683e707a542c63a4cb5b"
     }
   ],
-  "total": 86783,
+  "total": 86805,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1362,6 +1362,19 @@
       "to": {
         "lines": 632,
         "bytes": 32560
+      }
+    },
+    {
+      "path": "frontend/src/pages/project-workspace.module.css",
+      "reason": "UI-751 MD 预览目录面板窄栏自适应（66c84855f）：固定宽 220px + max-width 超窄兜底 + overflow-y:auto + 显式滚动条样式；owner 实机反馈修复，正当功能上调",
+      "date": "2026-12-04",
+      "from": {
+        "lines": 7735,
+        "bytes": 177592
+      },
+      "to": {
+        "lines": 7757,
+        "bytes": 178691
       }
     }
   ]

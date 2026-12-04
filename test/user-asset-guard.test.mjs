@@ -27,16 +27,26 @@ test('负测：已入库 / 已暂存任一侧命中即红', () => {
   const clean = evaluateIndex({ trackedPaths: ['package.json'], stagedPaths: ['docs/README.md'], protectedPaths: baseline.paths });
   assert.equal(clean.ok, true);
 
-  const trackedHit = evaluateIndex({ trackedPaths: ['docs/pelican-bicycle.html'], stagedPaths: [], protectedPaths: baseline.paths });
+  // BLOCK-522（2026-12-04）：命中样例从基线活源派生，不再硬编码具体路径——
+  // 363f1b84b 把 docs/pelican-bicycle.html 移出清单后，硬编码样例使本负测失去命中对象而假红（本类第二次）。
+  const fileSample = baseline.paths.find((p) => !p.endsWith('/'));
+  const dirSample = baseline.paths.find((p) => p.endsWith('/'));
+  assert.ok(fileSample, '基线含至少一个精确文件条目（tracked 侧命中样例）');
+  assert.ok(dirSample, '基线含至少一个目录前缀条目（staged 侧命中样例）');
+
+  const trackedHit = evaluateIndex({ trackedPaths: [fileSample], stagedPaths: [], protectedPaths: baseline.paths });
   assert.equal(trackedHit.ok, false);
   assert.equal(trackedHit.hits[0].source, 'tracked');
 
-  const stagedHit = evaluateIndex({ trackedPaths: [], stagedPaths: ['assets/a.png'], protectedPaths: baseline.paths });
+  const stagedHit = evaluateIndex({ trackedPaths: [], stagedPaths: [`${dirSample}a.png`], protectedPaths: baseline.paths });
   assert.equal(stagedHit.ok, false);
   assert.equal(stagedHit.hits[0].source, 'staged');
 
-  const both = evaluateIndex({ trackedPaths: ['tmp-review/x'], stagedPaths: ['tmp-review/x'], protectedPaths: baseline.paths });
+  const both = evaluateIndex({ trackedPaths: [`${dirSample}x`], stagedPaths: [`${dirSample}x`], protectedPaths: baseline.paths });
   assert.equal(both.hits.length, 2);
+
+  // 已归档入库件（363f1b84b / 5ee206cc1）不再受保护——有意收缩须留痕于 baseline.reconcileNote。
+  assert.equal(matchProtected('docs/pelican-bicycle.html', baseline.paths), null);
 });
 
 test('现场：当前仓库索引里没有任何受保护路径', () => {

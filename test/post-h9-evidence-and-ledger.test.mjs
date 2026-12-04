@@ -221,18 +221,22 @@ test('治理回写工具 selftest 12 项全绿', () => {
 // 2026-11-21 R2 清偿批 S2/P1-7 契约演进：scripts/backfill-artifact-chain.mjs 经 58053d77
 // 有意入库（已完成批次归档欠账）→ 保护清单移除该条目（10→9），本测从「冻结计数 10」
 // 演进为「关键成员在册 + 上界约束」，计数不再锚死（追加/移除走 incidents+reconcileNote 留痕）。
+// 2026-12-04 BLOCK-522：363f1b84b（v0.0.5 发布体检）把 item101 经 5ee206cc1 有意归档的两件
+// 移出清单（9→7），冻结下界与「关键成员」硬编码再次打断本测（本类第二次）。改为：
+// 计数只约束上界与非空；关键成员只取仍在制保护面；已归档件断言「不在清单」。
 test('联动门在干净树无 overlap；受保护资产精确豁免（关键成员在册；清单只含未跟踪资产）', () => {
   const protectedList = JSON.parse(fs.readFileSync(path.join(ROOT, 'test/user-asset-guard-baseline.json'), 'utf8')).paths;
-  assert.ok(protectedList.length >= 9 && protectedList.length <= 12, `保护清单 ${protectedList.length} 项（L-83 十项时代 2026-11-21 演进为 9 项，见 baseline incidents）`);
-  for (const member of ['assets/', 'docs/pelican-bicycle.html', 'docs/post-h9-optimization-blueprint-2026-11-10.md', 'tmp-review/']) {
+  assert.ok(protectedList.length >= 1 && protectedList.length <= 12, `保护清单 ${protectedList.length} 项（收缩走 incidents+reconcileNote 留痕，计数不锚死）`);
+  for (const member of ['assets/', 'tmp-review/']) {
     assert.ok(protectedList.includes(member), `关键成员在册: ${member}`);
   }
   assert.ok(!protectedList.includes('scripts/backfill-artifact-chain.mjs'), '已入库脚本不在清单（58053d77）');
-  assert.ok(protectedList.includes('docs/post-h9-optimization-blueprint-2026-11-10.md'), '第四轮蓝图原件已在保护清单');
+  for (const archived of ['docs/pelican-bicycle.html', 'docs/post-h9-optimization-blueprint-2026-11-10.md']) {
+    assert.ok(!protectedList.includes(archived), `已归档入库件不在清单（363f1b84b）: ${archived}`);
+    assert.equal(isProtected(archived, protectedList), false, `已归档件不再受保护: ${archived}`);
+  }
   assert.equal(evaluateOverlap({ untracked: ['assets/logo.png', 'tmp-review/demo.svg'], protectedList }).ok, true);
   assert.equal(isProtected('assets/logo.png', protectedList), true);
-  assert.equal(isProtected('docs/pelican-bicycle.html', protectedList), true);
-  assert.equal(isProtected('docs/post-h9-optimization-blueprint-2026-11-10.md', protectedList), true);
   assert.equal(isProtected('scripts/tmp-evil.mjs', protectedList), false);
 });
 

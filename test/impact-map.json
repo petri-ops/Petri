@@ -10539,6 +10539,20 @@
         "docs-check",
         "ui-audit"
       ]
+    },
+    {
+      "id": "release-pack-core-deps",
+      "note": "BLOCK-522 W2b（2026-12-04）：远端 64de5abae（RELEASE-PACK-CORE-DEPS）落 acceptance/release-pack-core-deps/EVIDENCE.json（大写），而 test/test-affected.test.mjs 枚举 acceptance/<dir>/evidence.json（小写）——macOS 大小写不敏感致其被计入且未映射而红，Linux 大小写敏感则静默漏检（未映射证据的漏洞）。本规则把该证据目录映射到其契约测试，平台两侧行为一致。零产品代码改动。",
+      "patterns": [
+        "acceptance/release-pack-core-deps/**",
+        "test/release-pack-core-deps.test.mjs"
+      ],
+      "tests": [
+        "test/release-pack-core-deps.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }
