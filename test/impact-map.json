@@ -1616,7 +1616,9 @@
         "acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md",
         "acceptance/g1-rs-requalification/G1-RS-PLAN.md",
         "docs/remaining-work-plan-2026-11-23.md",
-        "test/block522-g1-rs-retirement.test.mjs"
+        "test/block522-g1-rs-retirement.test.mjs",
+        "scripts/publish-macos-ecs.sh",
+        "test/block522-ecs-publish-dualarch.test.mjs"
       ],
       "tests": [
         "test/release-contract.test.mjs",
@@ -1625,7 +1627,8 @@
         "test/capability-bundles.test.mjs",
         "test/release-pack-core-deps.test.mjs",
         "test/block522-release-contract-alignment.test.mjs",
-        "test/block522-g1-rs-retirement.test.mjs"
+        "test/block522-g1-rs-retirement.test.mjs",
+        "test/block522-ecs-publish-dualarch.test.mjs"
       ],
       "classifiesScripts": true,
       "scriptRole": "release-runtime"
