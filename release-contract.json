@@ -1,7 +1,7 @@
 {
   "channel": "beta",
-  "version": "v0.1.0-beta",
-  "tagline": "Petri · 格物 —— 通用 AI Agent 桌面应用：通用内核 + 垂直内容。内置全组学学习与实战内容包，MCP 原生调用工具，本地执行、数据不出本机——像一只培养皿，让技能在你机器上生长。",
+  "version": "v0.0.5",
+  "tagline": "格物（Petri）是跑在你机器上的通用 agent——本地主权、全链可审计、证据自证；以目标为输入、工具为手足、真实产物为交付；领域能力（生信等）由已安装领域包按需放大，不是与生俱来的身份。",
   "goldenPath": {
     "name": "demo-deseq2-report",
     "dataset": "内置小型 DESeq2 demo (resources/demo-data/deseq2-sample)",
@@ -21,17 +21,17 @@
         "sha256": null,
         "url": null
       },
-      "reason": "primary target platform; supported will flip to true in Week 4 once sizeBytes/sha256/url are populated from the real signed+notarized build (do not fabricate)"
+      "reason": "v0.0.5 已发布 Petri-0.0.5-arm64.dmg（真实产物见 docs/releases/v0.0.5.md 与 Release SHA256SUMS-mac.txt）。supported 保持 false：应用未签名/未公证，release-contract 的 runtimeArtifact 字段不填未签名/未公证产物，不伪造 size/sha256/url；签名/公证到位并通过 release gating 后才翻。"
     },
     {
       "id": "macos-x64",
       "supported": false,
-      "reason": "no real Runtime artifact yet"
+      "reason": "v0.0.5 已发布 Petri-0.0.5-x64.dmg（真实产物见 docs/releases/v0.0.5.md 与 Release SHA256SUMS-mac.txt）。supported 保持 false：应用未签名/未公证，runtimeArtifact 字段不填未签名产物，不伪造 size/sha256/url；签名/公证到位并通过 release gating 后才翻。"
     },
     {
       "id": "windows-x64",
       "supported": false,
-      "reason": "Real Runtime artifact exists on OSS (R 4.5.2 + Python 3.11.9, HTTP 200) and passes end-to-end Windows golden-path validation (DESeq2 job completed with real DEG results + 8 plots, provenance recorded). supported stays false because the Windows desktop build is not yet code-signed/notarized; flip to true only when the signed Windows installer passes release gating (Week 3/4)."
+      "reason": "v0.0.5 已发布 Petri-0.0.5-x64.exe（CI 重打覆盖上传，含 RELEASE-PACK-CORE-DEPS / UI-750 / UI-751 三笔修复；真实产物见 docs/releases/v0.0.5.md 与 Release SHA256SUMS-win.txt）。supported 保持 false：安装包未代码签名，runtimeArtifact 字段不填未签名产物，不伪造 size/sha256/url；签名到位并通过 release gating 后才翻。"
     }
   ],
   "gaCriteria": [
@@ -41,8 +41,9 @@
     "No P0 data-loss incidents"
   ],
   "knownLimits": [
-    "macOS arm64 build is unsigned; users must use Gatekeeper 'Open Anyway' the first time",
-    "Windows is preview only until Week 3 validation passes",
-    "No multi-user, no cloud sync, no cloud single-cell/spatial modules"
+    "v0.0.5 双平台安装包均未签名/未公证：macOS 首次打开需右键→打开（Gatekeeper 'Open Anyway'），Windows 首次运行会触发 SmartScreen 警告（签名/公证属可选项，证书到位即做，不阻塞当前发布）",
+    "Windows 包在 v0.0.5 已修复打包后端 core 依赖缺失（原包工作区/上传/知识库整域 404），macOS DMG 维持原本地构建产物；需要含 UI-750/751 的 mac 包在 Mac 本地重打上传",
+    "No multi-user, no cloud sync, no cloud single-cell/spatial modules",
+    "goldenPath 的 deseq2 由领域包 petri-pack-bio 提供，内核 manifest 不声明（BLOCK-214 显式豁免，待 golden path 重基）"
   ]
 }

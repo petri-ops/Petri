@@ -1610,14 +1610,17 @@
         "scripts/publish-*.mjs",
         "scripts/publish-*.sh",
         "scripts/release-*.mjs",
-        "scripts/validate-runtime-first-use.cjs"
+        "scripts/validate-runtime-first-use.cjs",
+        "docs/releases/v0.0.5.md",
+        "test/block522-release-contract-alignment.test.mjs"
       ],
       "tests": [
         "test/release-contract.test.mjs",
         "test/oss-auto-update.test.mjs",
         "test/macos-oss-updater.test.mjs",
         "test/capability-bundles.test.mjs",
-        "test/release-pack-core-deps.test.mjs"
+        "test/release-pack-core-deps.test.mjs",
+        "test/block522-release-contract-alignment.test.mjs"
       ],
       "classifiesScripts": true,
       "scriptRole": "release-runtime"

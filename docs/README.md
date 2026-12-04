@@ -516,6 +516,8 @@
 
 ## 发布记录
 
+- [`releases/v0.0.5.md`](./releases/v0.0.5.md) — 2026-12-03 已发布（OSS GitHub Releases · beta 工程候选版，非 GA）：macOS arm64/x64 DMG + Windows x64 NSIS + 双平台 SHA256SUMS；Windows 包同版本刷新含 RELEASE-PACK-CORE-DEPS / UI-750 / UI-751 三笔修复；双平台未签名，首次打开需右键→打开，签名前后 `supported` 保持 false（配套 BLOCK-522 W4 口径对齐）。
+
 - [`releases/v0.0.1-rc.2.md`](./releases/v0.0.1-rc.2.md) — OSS 迁移前历史发布记录。
 
 - `rc.3`、`rc.4` 发布状态与 `rc.5`/`rc.6` 检查点集中记录在 handoff、next steps 与 OSS 更新说明中。
