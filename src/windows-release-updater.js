@@ -153,10 +153,7 @@ function createWindowsReleaseUpdater({
 }
 
 module.exports = {
-  compareVersions,
   createWindowsReleaseUpdater,
   parseLatestWinYaml,
-  resolveArtifactUrl,
   selectExe,
-  DEFAULT_WIN_FEED_URL,
 };
