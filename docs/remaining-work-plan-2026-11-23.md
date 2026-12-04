@@ -85,8 +85,8 @@ E-01 树测试、E-02 IA v2 delegated-walk、UI-720 pack sandbox B1、UI-721 审
 | 项 | 性质 | 等什么 | 体量 | 证据指针 |
 |---|---|---|---|---|
 | G1 序列3 SUS 真人样本投放 | 半外部 | 主人定投放渠道（问卷已备 BLOCK-503） | S | `acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md` 序列3 |
-| G1 序列4 W4 双 Provider 矩阵 | 外部真值·**先挂账** | 第二家 Provider 账号/预算（主人裁决「先挂账」：日常使用的单家真实模型仅供参考，不构成双 Provider 矩阵资格证据） | L | `acceptance/g1-rs-requalification/G1-RS-PLAN.md` W4 + EXECUTION-PLAN 序列4 |
-| G1 序列4 W5 packaged 六格 + literal OS reboot | 外部真值 | 真机与 OS 重启窗口（**签名/公证非硬门、可选项**，主人 11-25 裁决；未签名路径先走通） | L | EXECUTION-PLAN 序列5/6 + G1-RS-PLAN W5 |
+| G1 序列4 W4 双 Provider 矩阵 | **2026-12-04 销号**（owner「行 开整按照计划进行」=BLOCK-522 §5-2；RS 产品面已物理删除，资格对象不存在） | 无——不再等外部；日常单家真实模型不构成资格证据的历史口径不变 | — | `acceptance/g1-rs-requalification/G1-RS-PLAN.md` W4 + BLOCK-522 plan §5-2 |
+| G1 序列4 W5 packaged 六格 + literal OS reboot | **2026-12-04 销号**（同上；RS 资格六格随产品面退役取消） | 无——不再等真机；签名/公证非硬门的历史裁决不变 | — | EXECUTION-PLAN 序列4 改判 + G1-RS-PLAN W5 + BLOCK-522 plan §5-2 |
 | G1 序列5 Win 签名证书 / macOS 公证 | 外部采购·**可选项非硬门** | 证书到位即做、不到位不阻塞 G1（主人 11-25 裁决）；不翻 supported、不伪造签名证据、未签名限制写进发布说明 | M | EXECUTION-PLAN 序列5 |
 | P7 资格契约 UI-462 对齐 | ✅ 已落 main | 无（已完成：`7d24bffea`） | S | `acceptance/g1-rs-requalification/P7-UI462-ALIGNMENT-EVIDENCE.md` |
 | heatmap 归属 | ✅ 已裁决 | 无（归 bio 包 `petri-pack-bio` 激活验收，非内核 G1） | — | `G1-RS-PLAN.md` W2 + msg_ef23501c425e |
