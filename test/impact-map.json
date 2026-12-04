@@ -10561,6 +10561,27 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "block522-w5a-coverage",
+      "note": "BLOCK-522 W6 / W5a 存量红清偿：item97 Wave_0A、item100 核心口径对齐、item106 厂商预设库后端、item101 owner 归档的两份测试（品牌图标 / C-56 用户稿件保真）入库时未挂 impact-map，被 nso-w5-impact-coverage 检出为「新测试未挂规则」。本规则统一挂载五项测试，文件面互不重叠，不改变既有规则语义。",
+      "patterns": [
+        "test/brand-icon-integration.test.mjs",
+        "test/c56-user-manuscript-fidelity.test.mjs",
+        "test/item100-core-alignment.test.mjs",
+        "test/item106-vendor-preset-backend.test.mjs",
+        "test/item97-wave0a-gates.test.mjs"
+      ],
+      "tests": [
+        "test/brand-icon-integration.test.mjs",
+        "test/c56-user-manuscript-fidelity.test.mjs",
+        "test/item100-core-alignment.test.mjs",
+        "test/item106-vendor-preset-backend.test.mjs",
+        "test/item97-wave0a-gates.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }
