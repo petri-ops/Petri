@@ -1,3 +1,15 @@
+# 桌面版自动更新（macOS / Windows · 阿里云 ECS 静态源）
+
+## Windows 自动更新（2026-12-04 起）
+
+- **客户端**：`src/windows-release-updater.js`，与 macOS 同构的 `check/download/install`；打包 Windows 版按 `process.platform === "win32"` 选用，前端复用同一 `updater:*` IPC 契约（零改）。
+- **更新源**：`https://www.biof3.com/updates/windows/latest-win.yml`（ECS docroot `/var/www/petri-updates/windows/`，nginx location 含 exe 长缓存 + 清单 no-cache）。env `PETRI_WIN_UPDATE_FEED_URL` 可覆盖。
+- **安装语义**：下载后 SHA-512 校验，打开 NSIS 安装向导由用户完成替换（未签名，不做静默自替换）。
+- **版本**：feed 当前 v0.0.5（2026-12-04 上线）。旧版（如 0.0.4）会收到系统通知 + 标题栏提示；v0.0.5 不误报。
+- **验证**：真实 `createWindowsReleaseUpdater.check()` 对线上 feed 实测 arm64/x64 语义；HK-01 `test/windows-release-updater.test.mjs` 3/3 绿。
+
+---
+
 # macOS 自动更新（2026-11-16 起：阿里云 ECS 静态源）
 
 最后更新：2026-11-16（**更新源切换 OSS → ECS**：用户裁决启动远程发布 + 不用 OSS；现行源=`https://www.biof3.com/updates/macos/`（ECS 47.110.228.168 静态目录 `/var/www/petri-updates/macos/`，复用 acme.sh 的 biof3.com ZeroSSL 正规证书）；发布脚本=`scripts/publish-macos-ecs.sh`（SSH/scp，无 OSS 凭据）；客户端 `DEFAULT_FEED_URL` 已改指 ECS，`PETRI_UPDATE_FEED_URL` env 仍可覆盖。下方 OSS 章节为历史方案，保留供追溯，更新源 404 已失效。）

@@ -58,8 +58,8 @@ test('auto-update demo 档：PETRI_UPDATE_DEMO=1（仅 dev 未打包分支）注
   // 隔离：demo 档必须位于未打包 dev 分支内、且在真实 createMacOssUpdater 装配之前
   // （demo 先 return；packaged 构建走不到该分支 = 真实链路零触碰）。
   const demoIdx = src.indexOf('PETRI_UPDATE_DEMO');
-  const stubIdx = src.indexOf('auto-update is available in packaged macOS builds only');
-  const realIdx = src.indexOf('const updater = createMacOssUpdater');
+  const stubIdx = src.indexOf('auto-update is available in packaged');
+  const realIdx = src.indexOf('const updater = process.platform === "win32"');
   assert.ok(demoIdx > 0 && stubIdx > 0 && demoIdx < stubIdx, 'demo 档先于 disabled stub（分支内先 return）');
   assert.ok(realIdx > demoIdx, '真实 updater 装配在 demo 档之后（packaged 链路零触碰）');
 });

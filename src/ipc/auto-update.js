@@ -6,7 +6,8 @@ const CHANNELS = require('./channels');
 // Extracted from src/main.js by BLOCK-9.1 PHASE 2.
 // Original location: src/main.js ~line 1363 (setupAutoUpdateIpc).
 //
-// macOS-only — early-returns when not darwin / dev mode / not packaged.
+// macOS（DMG）与 Windows（NSIS）打包版均支持：按 process.platform 选择 updater。
+// dev 模式与其它平台 early-returns disabled stub。
 // Uses mainWindow parameter for webContents.send progress events.
 // The `isDevMode` and `app` references are looked up via the
 // `electron` module to keep this file self-contained.
@@ -14,6 +15,7 @@ const CHANNELS = require('./channels');
 
 const { ipcMain, app, shell, net } = require("electron");
 const { createMacOssUpdater } = require("../macos-oss-updater");
+const { createWindowsReleaseUpdater } = require("../windows-release-updater");
 
 // BLOCK-453：主进程常驻轮询（架构修正）——渲染层 hook 只在设置页挂载，
 // 用户不开设置页就永不检查；轮询/通知必须由主进程持有（天然常驻、与 UI 无关）。
@@ -24,7 +26,8 @@ const STARTUP_DELAY_MS = 5000; // 等窗口就绪
 function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
   const isDevMode = !app.isPackaged;
 
-  if (process.platform !== "darwin" || isDevMode || !app.isPackaged) {
+  const supportedPlatform = process.platform === "darwin" || process.platform === "win32";
+  if (!supportedPlatform || isDevMode || !app.isPackaged) {
     // UI-705 — demo 档（PETRI_UPDATE_DEMO=1，仅此未打包 dev 分支内）：测试实例
     // 演示更新 pill 全流转（出现→下载进度→安装就绪）。packaged 链路零触碰——
     // 演示档在 disabled stub 分支内、真实 createMacOssUpdater 不受影响。
@@ -49,7 +52,7 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
     }
     ipcMain.handle(CHANNELS.updater.check, async () => ({
       ok: false,
-      error: "auto-update is available in packaged macOS builds only",
+      error: "auto-update is available in packaged macOS/Windows builds only",
     }));
     ipcMain.handle(CHANNELS.updater.download, async () => ({
       ok: false,
@@ -63,7 +66,7 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
   }
 
   let _updateInfo = null;
-  const updater = createMacOssUpdater({
+  const shared = {
     currentVersion: app.getVersion(),
     downloadsDir: app.getPath("downloads"),
     fetchImpl: (url, options) => net.fetch(url, options),
@@ -73,7 +76,10 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
         mainWindow.webContents.send(CHANNELS.updater.downloadProgress, progress);
       }
     },
-  });
+  };
+  const updater = process.platform === "win32"
+    ? createWindowsReleaseUpdater(shared)
+    : createMacOssUpdater(shared);
 
   ipcMain.handle(CHANNELS.updater.check, async () => {
     try {

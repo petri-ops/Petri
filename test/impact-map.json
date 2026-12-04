@@ -1618,7 +1618,11 @@
         "docs/remaining-work-plan-2026-11-23.md",
         "test/block522-g1-rs-retirement.test.mjs",
         "scripts/publish-macos-ecs.sh",
-        "test/block522-ecs-publish-dualarch.test.mjs"
+        "test/block522-ecs-publish-dualarch.test.mjs",
+        "test/windows-release-updater.test.mjs",
+        "src/windows-release-updater.js",
+        "src/ipc/auto-update.js",
+        "test/ui705-update-pill.test.mjs"
       ],
       "tests": [
         "test/release-contract.test.mjs",
@@ -1628,7 +1632,9 @@
         "test/release-pack-core-deps.test.mjs",
         "test/block522-release-contract-alignment.test.mjs",
         "test/block522-g1-rs-retirement.test.mjs",
-        "test/block522-ecs-publish-dualarch.test.mjs"
+        "test/block522-ecs-publish-dualarch.test.mjs",
+        "test/windows-release-updater.test.mjs",
+        "test/ui705-update-pill.test.mjs"
       ],
       "classifiesScripts": true,
       "scriptRole": "release-runtime"
