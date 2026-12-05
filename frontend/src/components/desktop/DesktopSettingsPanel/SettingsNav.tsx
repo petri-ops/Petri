@@ -24,7 +24,7 @@ interface Props {
 const NAV_GROUPS: Array<{ label: string; ids: SettingsSection[] }> = [
   { label: '能力', ids: ['models', 'speech'] },
   { label: '应用', ids: ['appearance', 'desktop'] },
-  { label: '系统', ids: ['usage', 'maintenance'] },
+  { label: '系统', ids: ['usage', 'maintenance', 'about'] },
 ];
 
 export function SettingsNav({ visibleSectionIds, activeSection, onSelect }: Props): React.ReactElement {

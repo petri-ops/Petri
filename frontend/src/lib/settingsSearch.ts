@@ -65,7 +65,12 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = Object.free
     label: '数据与维护',
     description: '数据、备份与反馈',
     keywords: ['隐私', '维护', '反馈', '更新', '备份', '导出', '导入', '迁移', '配置', '外部', 'codex', 'zcode', 'toml', 'json', 'config', 'feedback', 'update', '诊断', '日志', '运行时', '服务', '后端', '进程', 'backend', 'runtime', '数据'],
-  },  {
+  },   {
+    id: 'about',
+    label: '关于',
+    description: '版本、更新与升级',
+    keywords: ['关于', '版本', '更新', '升级', 'about', 'version', 'update', 'upgrade', '新版本', '发布'],
+  }, {
     id: 'decisions',
     label: '治理与决策',
     description: 'Agent 规则、审批与审计',

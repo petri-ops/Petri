@@ -1,5 +1,4 @@
 import { SettingsField } from './SettingsField';
-import { UpdateChecker } from './sections/UpdateChecker';
 import { ExportDiagnostic } from './sections/ExportDiagnostic';
 import { ConfigTransferPanel } from './sections/ConfigTransferPanel';
 import { LessonEvidencePanel } from './sections/LessonEvidencePanel';
@@ -57,14 +56,6 @@ export function MaintenanceSection({ telemetryEnabled, onToggleTelemetry, onConf
       </SettingsField>
       {/* BLOCK-201 W2 — 设置全景导出/导入（注册表 6 族；凭据与未注册落点显式排除） */}
       <ConfigTransferPanel onChanged={onConfigChanged} />
-      {/* UI-704 — 更新检查移出主位（用户裁决「设置内部不实用」）：页面内 UpdateCard
-          主动呈现；此处保留折叠的手动检查入口（功能不删，搜索可达）。 */}
-      <details className="petri-settings-advanced-details">
-        <summary>手动检查更新（通常不需要——新版本会自动在页面上出现）</summary>
-        <SettingsField icon="refresh" label="应用更新" trailing hint="检查并下载当前系统的安装包">
-          <UpdateChecker />
-        </SettingsField>
-      </details>
     </section>
   );
 }

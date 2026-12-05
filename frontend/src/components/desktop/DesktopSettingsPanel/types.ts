@@ -33,7 +33,8 @@ export type SettingsSection =
   | 'reasoning'
   | 'diagnostics'
   | 'experimental'
-  | 'maintenance';
+  | 'maintenance'
+  | 'about';
 
 /**
  * 分区层级（BLOCK-424）：`core` = 日常会用、常驻左栏；`advanced` = 低频调参向，
@@ -63,6 +64,8 @@ export const SETTINGS_SECTIONS: Array<{
   { id: 'desktop', label: '通知与桌面', description: '提醒、托盘与免打扰', icon: 'bell', tier: 'core' },
   { id: 'usage', label: '用量与资源', description: '成本、缓存与本机状态', icon: 'bar-chart', tier: 'core' },
   { id: 'maintenance', label: '数据与维护', description: '数据、备份与反馈', icon: 'shield', tier: 'core' },
+  // UI-753（用户裁决「放到关于」）：版本检查与升级入口从维护区折叠条迁出，升为 core 独立分区
+  { id: 'about', label: '关于', description: '版本、更新与升级', icon: 'info', tier: 'core' },
   { id: 'decisions', label: '治理与决策', description: 'Agent 规则、审批与审计', icon: 'zap', tier: 'advanced' },
   { id: 'reasoning', label: '推理档位', description: '思考档位与协议映射', icon: 'brain', tier: 'advanced' },
   { id: 'network', label: '联网与代理', description: '代理、证书与检索', icon: 'globe', tier: 'advanced' },

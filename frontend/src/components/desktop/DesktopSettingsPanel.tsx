@@ -8,6 +8,7 @@ import { Icon } from '@/components/icons/Icon';
 import { SettingsNav } from './DesktopSettingsPanel/SettingsNav';
 // BLOCK-424 — 信息架构拆分：外观 / 通知与桌面 / 联网与代理 各自独立分区
 import { AppearanceSection } from './DesktopSettingsPanel/sections/AppearanceSection';
+import { AboutSection } from './DesktopSettingsPanel/sections/AboutSection';
 import { DesktopSection } from './DesktopSettingsPanel/sections/DesktopSection';
 import { NetworkSection } from './DesktopSettingsPanel/sections/NetworkSection';
 import { ExternalImportPanel } from '@/components/settings/ExternalImportPanel'; // BLOCK-264（C-35）
@@ -551,6 +552,8 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
 
         {activeSection === 'keymap' && <KeymapPanel key={`keymap-${settingsVersion}`} />}
         {activeSection === 'reasoning' && <ReasoningDefaultsPanel key={`reasoning-${settingsVersion}`} />}
+
+        {activeSection === 'about' && <AboutSection />}
 
         {activeSection === 'maintenance' && (
           <>

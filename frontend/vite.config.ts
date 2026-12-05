@@ -6,6 +6,7 @@ import remarkFrontmatter from 'remark-frontmatter';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeSanitize from 'rehype-sanitize';
 import path from 'path';
+import { readFileSync } from 'fs';
 import fs from 'fs';
 
 // Petri 桌面版原生前端 — Vite SPA
@@ -142,7 +143,13 @@ function docsSidebarPlugin() {
   };
 }
 
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
+
 export default defineConfig({
+  define: {
+    // UI-753——关于页当前版本号（构建期注入；零 updater IPC 触碰，BLOCK-522 并行线零触碰）
+    __PETRI_VERSION__: JSON.stringify(pkg.version),
+  },
   plugins: [
     docsSidebarPlugin(),
     // 依赖升级批连带适配（BLOCK-108 实机抓真，2026-09-21）：vite 8.3.0 内置 oxc 的
