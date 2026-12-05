@@ -11,17 +11,17 @@ import { resolve } from 'node:path';
  * 本测试钉「豁免在兜底帽之后、且豁免值 ≥ 容器查询阈值所需宽度」。
  */
 describe('UI-703 宽表头可达性（models 分区豁免 720 兜底帽）', () => {
-  const src = readFileSync(resolve(__dirname, 'settings-redesign.module.css'), 'utf8');
+  const src = readFileSync(resolve(__dirname, 'settings-redesign.css'), 'utf8');
 
   it('兜底帽在场（720px）且 models 豁免在其之后登记', () => {
-    const blanket = src.indexOf('.petri-settings-content) > *');
-    const exemption = src.indexOf('.petri-settings-content) > :global(.petri-settings-section--models)');
+    const blanket = src.indexOf('.petri-settings-content > *');
+    const exemption = src.indexOf('.petri-settings-content > .petri-settings-section--models');
     expect(blanket).toBeGreaterThan(-1);
     expect(exemption).toBeGreaterThan(blanket);
   });
 
   it('豁免值为 1180px（≥ 容器查询 1146px 阈值 + 余量）', () => {
-    const exemption = src.indexOf('.petri-settings-content) > :global(.petri-settings-section--models)');
+    const exemption = src.indexOf('.petri-settings-content > .petri-settings-section--models');
     expect(exemption).toBeGreaterThan(-1);
     const tail = src.slice(exemption, exemption + 240);
     expect(tail).toMatch(/max-width:\s*1180px/);

@@ -25,7 +25,7 @@
 /* ── 顶部：全页唯一的一条线 ── */
 /* 返回 / 设置标题收进左栏上方：与 ZCode `aside` 顶部放返回按钮同构，
    右侧内容卡片因此能从面板顶开始，分区标题与「设置」齐平。 */
-[role='dialog'][aria-label='设置'] :global(.petri-desktop-panel__header) {
+[role='dialog'][aria-label='设置'] .petri-desktop-panel__header {
   position: absolute;
   top: 0;
   left: 0;
@@ -42,12 +42,12 @@
 
 /* 已在设置页内 + 左侧分区名即当前位置 → 「齿轮 + 设置」标题冗余（ZCode aside 顶部只留返回）。
    dialog 自带 aria-label="设置"，页面语义不丢。 */
-[role='dialog'][aria-label='设置'] :global(.petri-desktop-panel__icon),
-[role='dialog'][aria-label='设置'] :global(.petri-desktop-panel__titles) {
+[role='dialog'][aria-label='设置'] .petri-desktop-panel__icon,
+[role='dialog'][aria-label='设置'] .petri-desktop-panel__titles {
   display: none;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-desktop-panel__title) {
+[role='dialog'][aria-label='设置'] .petri-desktop-panel__title {
   font-size: var(--petri-font-size-lg);
   font-weight: 600;
   /* A3：宽字距承载竖排标题重量；落印位用 ::after 极小方点，中性 token 不增 accent 棘轮。 */
@@ -56,7 +56,7 @@
 }
 
 /* A3 落印位：标题下方 3px 中性方点（朱砂点睛留给品牌面，工具面用墨色克制）。 */
-:global(.petri-settings-seal)::after {
+.petri-settings-seal::after {
   content: '';
   display: block;
   width: 3px;
@@ -65,7 +65,7 @@
   background: var(--petri-text-tertiary);
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-desktop-panel__subtitle) {
+[role='dialog'][aria-label='设置'] .petri-desktop-panel__subtitle {
   margin-top: 1px;
   font-size: var(--petri-font-size-sm);
   line-height: 1.45;
@@ -83,7 +83,7 @@
 }
 
 /* 分区计数在窄栏内挤占输入宽度，收起（当前分区说明已由脚注承担） */
-[role='dialog'][aria-label='设置'] [data-testid='settings-toolbar'] > :global([class*='toolbarMeta']) {
+[role='dialog'][aria-label='设置'] [data-testid='settings-toolbar'] > [class*='toolbarMeta'] {
   display: none;
 }
 
@@ -116,7 +116,7 @@
 }
 
 /* ── 主体 ── */
-[role='dialog'][aria-label='设置'] :global(.petri-settings-layout) {
+[role='dialog'][aria-label='设置'] .petri-settings-layout {
   display: flex;
   flex: 1;
   min-height: 0;
@@ -124,7 +124,7 @@
 }
 
 /* ── 左栏：搜索 + 分组导航同处一列（ZCode 规范），整块浅底、不画竖线 ── */
-[role='dialog'][aria-label='设置'] :global(.petri-settings-sidebar) {
+[role='dialog'][aria-label='设置'] .petri-settings-sidebar {
   /* 试用反馈⑪：宽度由内联 flexBasis/width 控制（默认 264），CSS 不再写死 */
   flex: 0 0 auto;
   width: 264px;
@@ -136,7 +136,7 @@
   padding-top: 56px;
 }
 
-[role='dialog'][aria-label='设置'] :global(.settings-resize-handle) {
+[role='dialog'][aria-label='设置'] .settings-resize-handle {
   flex: 0 0 8px;
   width: 8px;
   margin: 0 -4px;
@@ -146,7 +146,7 @@
   z-index: var(--petri-z-base);
   touch-action: none;
 }
-[role='dialog'][aria-label='设置'] :global(.settings-resize-handle::after) {
+[role='dialog'][aria-label='设置'] .settings-resize-handle::after {
   content: '';
   position: absolute;
   top: 0;
@@ -156,7 +156,7 @@
   background: var(--petri-border-card);
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav) {
+[role='dialog'][aria-label='设置'] .petri-settings-nav {
   flex: 1;
   min-height: 0;
   min-width: 0;
@@ -172,18 +172,18 @@
   gap: 1px;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__group) {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__group {
   display: flex;
   flex-direction: column;
   gap: 1px;
 }
 
 /* 分组之间靠留白，不画线 */
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__group) + :global(.petri-settings-nav__group) {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__group + .petri-settings-nav__group {
   margin-top: 12px;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__group-label) {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__group-label {
   margin: 0 0 6px;
   padding: 0 10px;
   font-size: var(--petri-font-size-sm);
@@ -192,7 +192,7 @@
   color: var(--petri-text-tertiary);
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__footnote) {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__footnote {
   margin: auto 0 0;
   padding: 14px 10px 0;
   font-size: var(--petri-font-size-sm);
@@ -201,7 +201,7 @@
 }
 
 /* ── 导航项：只靠淡底与字重，不画边框、不加色条 ── */
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__item) {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__item {
   position: relative;
   display: flex;
   align-items: flex-start;
@@ -217,42 +217,42 @@
   transition: background var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__item):hover {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__item:hover {
   background: var(--petri-hover);
   color: var(--petri-text);
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__item.active) {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__item.active {
   background: var(--petri-accent-bg);
   border-color: transparent;
   color: var(--petri-text);
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__item) svg {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__item svg {
   flex-shrink: 0;
   margin-top: 2px;
   color: var(--petri-text-tertiary);
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__item.active) svg {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__item.active svg {
   color: var(--petri-text-secondary);
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__item) span {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__item span {
   display: flex;
   flex-direction: column;
   gap: 0;
   min-width: 0;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__item) strong {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__item strong {
   font-size: var(--petri-font-size-body);
   font-weight: 500;
   line-height: 1.3;
   color: inherit;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__item) small {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__item small {
   font-size: var(--petri-font-size-sm);
   line-height: 1.3;
   color: var(--petri-text-tertiary);
@@ -262,7 +262,7 @@
 }
 
 /* ── 右栏：中性底 + 中等阅读列；不叠卡片 ── */
-[role='dialog'][aria-label='设置'] :global(.petri-settings-content) {
+[role='dialog'][aria-label='设置'] .petri-settings-content {
   flex: 1;
   min-width: 0;
   min-height: 0;
@@ -273,20 +273,20 @@
      自带轻量底色卡；大框包空字段的视觉负担退场，IA/分区顺序/控件语义零改。 */
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-content) > * {
+[role='dialog'][aria-label='设置'] .petri-settings-content > * {
   max-width: 720px;
   margin-inline: auto;
 }
 
 /* BLOCK-521 W2 B 方案：少字段分区轻量底色卡（外观/语音），标题左对齐加权。 */
-[role='dialog'][aria-label='设置'] :global(.petri-settings-content) > :global(.petri-settings-section--soft) {
+[role='dialog'][aria-label='设置'] .petri-settings-content > .petri-settings-section--soft {
   padding: 16px 20px 4px;
   background: var(--petri-bg-subtle);
   border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-lg);
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-content) > :global(.petri-settings-section--soft) > :global(.petri-settings-section__heading) h3 {
+[role='dialog'][aria-label='设置'] .petri-settings-content > .petri-settings-section--soft > .petri-settings-section__heading h3 {
   font-weight: 700;
 }
 
@@ -295,12 +295,12 @@
    才显示 11 列表头）压死——宽表头分支在一切窗口宽度都不可达。本豁免恢复
    UI-038/UI-703 意图：模型分区（含 11 列 endpoint 编辑器）放行到 1180px，
    其余分区仍吃 720 兜底帽。特异性 (0,3,1) > 兜底帽 (0,2,1)，且同文件更晚出现。 */
-[role='dialog'][aria-label='设置'] :global(.petri-settings-content) > :global(.petri-settings-section--models) {
+[role='dialog'][aria-label='设置'] .petri-settings-content > .petri-settings-section--models {
   max-width: 1180px;
 }
 
 /* ── 分组：无卡片、无边框，用间距 + 标题字号分层 ── */
-[role='dialog'][aria-label='设置'] :global(.petri-settings-section) {
+[role='dialog'][aria-label='设置'] .petri-settings-section {
   display: block;
   padding: 0;
   margin: 0 auto 32px;
@@ -310,13 +310,13 @@
   box-shadow: none;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-section) + :global(.petri-settings-section) {
+[role='dialog'][aria-label='设置'] .petri-settings-section + .petri-settings-section {
   margin-top: 34px;
 }
 
 /* 分区标题不吸顶：sticky 会作为浮层压住下方字段（「外观主题」被盖住的实拍）。
    分区信息已由卡片顶部位置与左栏脚注承担，标题随内容滚动即可。 */
-[role='dialog'][aria-label='设置'] :global(.petri-settings-section__heading) {
+[role='dialog'][aria-label='设置'] .petri-settings-section__heading {
   position: static;
   padding: 0;
   margin: 0 0 4px;
@@ -324,7 +324,7 @@
   border-bottom: none;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-section__heading) h3 {
+[role='dialog'][aria-label='设置'] .petri-settings-section__heading h3 {
   margin: 0;
   font-size: var(--petri-font-size-lg);
   font-weight: 600;
@@ -334,7 +334,7 @@
 }
 
 /* A4 轮1复审：落印位挂到真实可见的分区标题下方（非隐藏 panel title）。 */
-[role='dialog'][aria-label='设置'] :global(.petri-settings-section__heading)::after {
+[role='dialog'][aria-label='设置'] .petri-settings-section__heading::after {
   content: '';
   display: block;
   width: 3px;
@@ -343,7 +343,7 @@
   background: var(--petri-text-tertiary);
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-section__heading) p {
+[role='dialog'][aria-label='设置'] .petri-settings-section__heading p {
   margin: 3px 0 0;
   font-size: var(--petri-font-size-sm);
   line-height: 1.55;
@@ -351,12 +351,12 @@
 }
 
 /* ── 字段：不画分隔线，只留行距（ZCode「先靠层级再靠线」） ── */
-[role='dialog'][aria-label='设置'] :global(.petri-field) {
+[role='dialog'][aria-label='设置'] .petri-field {
   padding: 16px 0 2px;
   border-bottom: none;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-field__label) {
+[role='dialog'][aria-label='设置'] .petri-field__label {
   display: block;
   margin-bottom: 8px;
   font-size: var(--petri-font-size-body);
@@ -364,7 +364,7 @@
   color: var(--petri-text);
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-field__hint) {
+[role='dialog'][aria-label='设置'] .petri-field__hint {
   margin-top: 8px;
   font-size: var(--petri-font-size-sm);
   line-height: 1.6;
@@ -403,18 +403,18 @@
 
 /* ── 窄窗口 ── */
 @media (max-width: 960px) {
-  [role='dialog'][aria-label='设置'] :global(.petri-settings-sidebar) {
+  [role='dialog'][aria-label='设置'] .petri-settings-sidebar {
     flex-basis: 200px;
     width: 200px;
   }
 
-  [role='dialog'][aria-label='设置'] :global(.petri-settings-content) {
+  [role='dialog'][aria-label='设置'] .petri-settings-content {
     padding: 18px 20px 36px;
   }
 }
 
 @media (max-width: 768px) {
-  [role='dialog'][aria-label='设置'] :global(.petri-settings-sidebar) {
+  [role='dialog'][aria-label='设置'] .petri-settings-sidebar {
     flex-basis: 56px;
     width: 56px;
   }
@@ -423,25 +423,25 @@
     padding: 10px 6px 4px;
   }
 
-  [role='dialog'][aria-label='设置'] :global(.petri-settings-nav__item) {
+  [role='dialog'][aria-label='设置'] .petri-settings-nav__item {
     justify-content: center;
     padding: 8px 0;
   }
 
-  [role='dialog'][aria-label='设置'] :global(.petri-settings-nav__item) span {
+  [role='dialog'][aria-label='设置'] .petri-settings-nav__item span {
     display: none;
   }
 
-  [role='dialog'][aria-label='设置'] :global(.petri-settings-nav__group-label),
-  [role='dialog'][aria-label='设置'] :global(.petri-settings-nav__footnote) {
+  [role='dialog'][aria-label='设置'] .petri-settings-nav__group-label,
+  [role='dialog'][aria-label='设置'] .petri-settings-nav__footnote {
     display: none;
   }
 
-  [role='dialog'][aria-label='设置'] :global(.petri-settings-nav__group) + :global(.petri-settings-nav__group) {
+  [role='dialog'][aria-label='设置'] .petri-settings-nav__group + .petri-settings-nav__group {
     margin-top: 8px;
   }
 
-  [role='dialog'][aria-label='设置'] :global(.petri-settings-content) > * {
+  [role='dialog'][aria-label='设置'] .petri-settings-content > * {
     max-width: none;
   }
 }
@@ -553,12 +553,12 @@
 }
 
 /* ── 「高级」折叠组：低频/开发者向分区不占主导航 ── */
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__group--advanced) {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__group--advanced {
   margin-top: 10px;
   padding-top: 4px;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__group-toggle) {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__group-toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -576,12 +576,12 @@
   transition: background var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__group-toggle):hover {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__group-toggle:hover {
   background: var(--petri-hover);
   color: var(--petri-text);
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-settings-nav__group-toggle) small {
+[role='dialog'][aria-label='设置'] .petri-settings-nav__group-toggle small {
   color: var(--petri-text-tertiary);
   font-weight: 500;
 }
@@ -589,7 +589,7 @@
 /* ── 设置项统一行（BLOCK-425）：图标 + 名称/说明 + 控件 ──────────────────
    参照 ZCode settings-form-layout：说明压到一行内，图标帮助扫读定位，
    控件紧跟说明而不是隔着一整行空白。 */
-[role='dialog'][aria-label='设置'] :global(.petri-field--iconed) {
+[role='dialog'][aria-label='设置'] .petri-field--iconed {
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
   gap: 12px;
@@ -597,7 +597,7 @@
   border-bottom: none;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-field__icon) {
+[role='dialog'][aria-label='设置'] .petri-field__icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -607,14 +607,14 @@
   color: var(--petri-text-tertiary);
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-field__main) {
+[role='dialog'][aria-label='设置'] .petri-field__main {
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-field__head) {
+[role='dialog'][aria-label='设置'] .petri-field__head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -622,20 +622,20 @@
   min-width: 0;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-field--iconed) :global(.petri-field__label) {
+[role='dialog'][aria-label='设置'] .petri-field--iconed .petri-field__label {
   margin: 0;
   font-size: var(--petri-font-size-body);
   font-weight: 500;
   color: var(--petri-text);
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-field__meta) {
+[role='dialog'][aria-label='设置'] .petri-field__meta {
   flex-shrink: 0;
   font-size: var(--petri-font-size-sm);
   color: var(--petri-text-tertiary);
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-field__control) {
+[role='dialog'][aria-label='设置'] .petri-field__control {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -643,7 +643,7 @@
   min-width: 0;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-field--iconed) :global(.petri-field__hint) {
+[role='dialog'][aria-label='设置'] .petri-field--iconed .petri-field__hint {
   margin: 0;
   font-size: var(--petri-font-size-sm);
   line-height: 1.5;
@@ -651,12 +651,12 @@
 }
 
 /* 开关类设置：控件贴右侧与标题同行 */
-[role='dialog'][aria-label='设置'] :global(.petri-field__head--trailing) {
+[role='dialog'][aria-label='设置'] .petri-field__head--trailing {
   align-items: flex-start;
   gap: 16px;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-field__text) {
+[role='dialog'][aria-label='设置'] .petri-field__text {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -664,7 +664,7 @@
   flex: 1;
 }
 
-[role='dialog'][aria-label='设置'] :global(.petri-field__head--trailing) :global(.petri-field__control) {
+[role='dialog'][aria-label='设置'] .petri-field__head--trailing .petri-field__control {
   flex-shrink: 0;
   margin-top: -2px;
 }

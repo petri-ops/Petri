@@ -1,0 +1,7 @@
+# 审计广播台历史归档 · through 2026-12-04
+
+> 来源声明：本档由 scripts/audit-log-compact.mjs 自动剪切生成（BLOCK-170 自稳设计；
+> 活跃台只留「最后更新」链最近 8 条，本档=被淘汰链行原文追加，搬移不改写）。
+> 状态与完成语义以 canonical 文档（roadmap/plan/DOC-REGISTRY）为准，本档仅作广播历史追溯。
+
+最后更新：2026-12-04（🟢 **BLOCK-522 启动登记（active / P0-LAUNCH · 账实一致与门禁转绿）**（用户发令「重新同步远程仓库以获取领先于当前提交的最新内容…基于最新代码重新评估项目整体进度与状态，明确指出存在的偏差与风险…规划并推进下一阶段项目的开发与迭代工作」）：基座 `origin/main=be475129b`（本地先快进同步 25 笔至 0/0；同步前 6 个「未跟踪」文件经逐字节比对确认远端已入库，移除重复副本零内容损失）。评估结论=已达成（v0.0.5 双平台已发布 2026-12-03、G1 序列2 已拍板、序列4 W1–W3 已落 main、静态门 secret/arch/arch-cycles/types/hygiene/css-modules/tracked-consistency 全绿、lint 0 errors）；偏差九项入 plan §1（CI tip 红 / CI fail-fast 遮蔽下游门禁 / 保护基线契约断裂 / 同类缺陷第二次 / 发布契约与实际发布不符 / G1 首包目标对象已被拆 / 存量红 6 项环境与存量 / 观感欠账 30 处 / 评估断档 13 天）。**W1** `gate:code-size` 留因重打（`project-workspace.module.css` 7735→7757 行系 UI-751 正当上调，`--allow-grow` 登记理由）→ `--check` PASS，CI 唯一红因清零；**W2** `363f1b84b`（v0.0.5 发布体检）把 `user-asset-guard-baseline.json` 9→7 未同步契约致 3 文件 4 处断言红（`post-h9-evidence-and-ledger` / `user-asset-guard` / `block404`），按「重复缺陷转门禁」改为**计数不锚死 + 命中样例从基线派生**（4/4、32/32、15/15 绿）+ 重生成 `post-k7-readings-single-source.json`（陈旧 `protectedPaths:9`）；**W3** 恢复被本地 three-live spawn 失败覆盖的 3 份 `acceptance/block462/*/diagnostics.json`（本地版本备份 `/tmp/petri-w3-backup/`）。W4 发布契约账实对齐 / W5 RS 存废与 G1 序列4 口径 / W6 存量红清偿（P6 源绑定）三项**待 owner 裁决**，plan §5 每项单一建议。零产品功能代码、不翻 `supported`/`qualificationEligible`、观感零代签、保护清单用户资产零触碰、未 push。G0 永久 maintained · G1 进行中（六序按令推进）。）

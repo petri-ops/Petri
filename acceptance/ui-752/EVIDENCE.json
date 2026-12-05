@@ -1,0 +1,16 @@
+{
+  "workPackage": "UI-752",
+  "date": "2026-12-05",
+  "symptom": "dev 设置页 nav=264px（CDP 量测）vs 装包 176px（PrintWindow 实拍），同一 bundle 声称下渲染不同",
+  "rootCause": "settings-redesign.module.css 纯副作用导入+零局部类（82 条规则全 :global/属性选择器），vite8/rolldown 生产 tree-shake 无导出 CSS module；产物 grep：role= 选择器 0 条、82 条全缺",
+  "fix": [
+    "模块转纯 CSS settings-redesign.css（剥 :global，82 条计数守恒）",
+    "App.tsx 导入指向纯 CSS",
+    "module 退役",
+    "css-modules 棘轮白名单 13/13 留因",
+    "W2 存量 softcard/models 测试读数迁移"
+  ],
+  "redGreen": "carrier 4/4 先红→4/4 绿；softcard+models 10/10 迁移后绿；theme 3 红 stash 同名=存量",
+  "bundleVerify": "aria-label 选择器 0→92；[role=dialog][aria-label=设置] .petri-settings-* 规则在产物在场",
+  "note": "该缺陷影响所有「纯 :global/属性选择器规则」的 CSS module 文件——全仓仅此一份（grep 证）"
+}

@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
  * 去整页外框 + 外观/语音轻量底色卡 + 分区标题左对齐加权。
  * 不动 IA 骨架、分区顺序、控件语义——只钉呈现面 class 与 token。
  */
-const css = readFileSync(resolve(__dirname, 'settings-redesign.module.css'), 'utf8');
+const css = readFileSync(resolve(__dirname, 'settings-redesign.css'), 'utf8');
 const appearance = readFileSync(
   resolve(__dirname, 'DesktopSettingsPanel/sections/AppearanceSection.tsx'),
   'utf8',
@@ -19,7 +19,7 @@ const speech = readFileSync(
 
 describe('BLOCK-521 W2 设置页 B 方案', () => {
   it('整页外框已去：.petri-settings-content 不含 1px 外框 / radius / 整页 margin', () => {
-    const start = css.indexOf('.petri-settings-content) {');
+    const start = css.indexOf('.petri-settings-content {');
     expect(start).toBeGreaterThan(-1);
     const block = css.slice(start, css.indexOf('}', start));
     expect(block).not.toMatch(/border:\s*1px\s+solid/);
@@ -33,7 +33,7 @@ describe('BLOCK-521 W2 设置页 B 方案', () => {
   });
 
   it('--soft 规则用 --petri-bg-subtle 轻量底色 + border-card 语义边', () => {
-    const start = css.indexOf('.petri-settings-section--soft)');
+    const start = css.indexOf('.petri-settings-section--soft');
     expect(start).toBeGreaterThan(-1);
     const block = css.slice(start, css.indexOf('}', start));
     expect(block).toContain('var(--petri-bg-subtle)');
@@ -41,7 +41,7 @@ describe('BLOCK-521 W2 设置页 B 方案', () => {
   });
 
   it('标题左对齐加权：font-weight 700（不新增字号、不新增 accent）', () => {
-    const start = css.indexOf('.petri-settings-section--soft)');
+    const start = css.indexOf('.petri-settings-section--soft');
     expect(start).toBeGreaterThan(-1);
     const tail = css.slice(start);
     const heading = tail.indexOf('h3');
