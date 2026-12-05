@@ -1,28 +1,24 @@
-# 桌面版自动更新（macOS / Windows · 阿里云 ECS 静态源）
+# 桌面版自动更新（macOS / Windows · GitHub Releases）
 
-## Windows 自动更新（2026-12-04 起）
+最后更新：2026-12-05（**更新源切换 ECS → GitHub Releases**：用户裁决 ECS 随时下线、产物真源是 GitHub Release；默认 feed 改为 `https://github.com/petri-ops/Petri/releases/latest/download/`，清单 `latest-mac.yml` / `latest-win.yml` 随 v0.0.5 release 发布。`releases/latest/download/` 始终指向最新 release，清单与产物同域（github.com），相对路径天然满足 `resolveArtifactUrl` 同源门，不放宽任何安全约束。ECS 发布脚本 `scripts/publish-macos-ecs.sh` 与其专属测试已删除；`electron-builder.yml` publish 段从失效 OSS 改指 github provider。下方 OSS/ECS 章节为历史方案，保留供追溯。）
 
-- **客户端**：`src/windows-release-updater.js`，与 macOS 同构的 `check/download/install`；打包 Windows 版按 `process.platform === "win32"` 选用，前端复用同一 `updater:*` IPC 契约（零改）。
-- **更新源**：`https://www.biof3.com/updates/windows/latest-win.yml`（ECS docroot `/var/www/petri-updates/windows/`，nginx location 含 exe 长缓存 + 清单 no-cache）。env `PETRI_WIN_UPDATE_FEED_URL` 可覆盖。
-- **安装语义**：下载后 SHA-512 校验，打开 NSIS 安装向导由用户完成替换（未签名，不做静默自替换）。
-- **版本**：feed 当前 v0.0.5（2026-12-04 上线）。旧版（如 0.0.4）会收到系统通知 + 标题栏提示；v0.0.5 不误报。
-- **验证**：真实 `createWindowsReleaseUpdater.check()` 对线上 feed 实测 arm64/x64 语义；HK-01 `test/windows-release-updater.test.mjs` 3/3 绿。
+## 现行配置（GitHub Releases · 2026-12-05）
 
----
+- **Feed URL**：`https://github.com/petri-ops/Petri/releases/latest/download/`（两个 updater 的 `DEFAULT_FEED_URL` / `DEFAULT_WIN_FEED_URL`；env `PETRI_UPDATE_FEED_URL` / `PETRI_WIN_UPDATE_FEED_URL` 可覆盖测试/回滚）
+- **清单**：`latest-mac.yml`（macOS）、`latest-win.yml`（Windows），随每个 release 发布；上传副本与发布证据留档于 `acceptance/update-feed-github-releases/`
+- **产物**：DMG / x64 exe 在 GitHub Release assets，清单 `url` 为相对文件名，解析为同域 `releases/latest/download/<file>`（302 到 CDN，updater follow redirect）
+- **发布**：用 `gh release upload <tag> release/latest-mac.yml release/latest-win.yml --clobber`（gh CLI 已认证 petri-ops，需 `repo` scope）；清单最后上传，避免半发布态
+- **客户端**：自动检查（主进程常驻轮询 + 窗口聚焦，BLOCK-453）+ 设置页手动检查；下载后 SHA-512 校验 → 打开 DMG/NSIS 向导由用户完成（未签名，无静默覆盖）
+- **安装语义**：macOS 打开 DMG 由用户拖入 Applications；Windows 打开 NSIS 安装向导由用户替换（均未签名，不做静默自替换）
+- **验证**：`curl -sIL <feed>/latest-mac.yml` 与 `latest-win.yml` 均 200；真实 `createMacOssUpdater.check()` / `createWindowsReleaseUpdater.check()` 对线上 feed 实测：0.0.4 → `hasUpdate=true, version=0.0.5`，0.0.5 → `false`（不误报）；HK-01 `test/update-feed-github-releases.test.mjs` 3/3 绿
 
-# macOS 自动更新（2026-11-16 起：阿里云 ECS 静态源）
+## 历史方案（ECS · 2026-11-16～12-05，已退役）
 
-最后更新：2026-11-16（**更新源切换 OSS → ECS**：用户裁决启动远程发布 + 不用 OSS；现行源=`https://www.biof3.com/updates/macos/`（ECS 47.110.228.168 静态目录 `/var/www/petri-updates/macos/`，复用 acme.sh 的 biof3.com ZeroSSL 正规证书）；发布脚本=`scripts/publish-macos-ecs.sh`（SSH/scp，无 OSS 凭据）；客户端 `DEFAULT_FEED_URL` 已改指 ECS，`PETRI_UPDATE_FEED_URL` env 仍可覆盖。下方 OSS 章节为历史方案，保留供追溯，更新源 404 已失效。）
+> 以下 ECS 配置截至 2026-12-05 已由 GitHub Releases 取代，`scripts/publish-macos-ecs.sh` 已删除；保留供追溯，不再使用。
 
-## 现行配置（ECS · 2026-11-16）
-
-- **Feed URL**：`https://www.biof3.com/updates/macos/`（客户端 `DEFAULT_FEED_URL`，env `PETRI_UPDATE_FEED_URL` 可覆盖）
-- **ECS**：`47.110.228.168`，SSH 别名 `aliyun`，docroot `/var/www/petri-updates/macos/`
-- **证书**：`/root/.acme.sh/biof3.com_ecc/fullchain.cer`（ZeroSSL 正规签，SAN=biof3.com/www.biof3.com），nginx server_name `biof3.com www.biof3.com`
-- **nginx**：`/etc/nginx/sites-available/petri-updates` → `/updates/macos/` alias 静态目录；DMG immutable 长缓存、`latest-mac.yml` no-cache
-- **发布**：`bash scripts/publish-macos-ecs.sh [--dry-run]`（scp；原子顺序 DMG → SHA256SUMS → latest-mac.yml.tmp → mv 原子改名）
-- **客户端**：自动检查（挂载时 `useAutoUpdate`）+ 设置页手动检查；下载后 SHA-512 校验 → 打开 DMG 由用户拖入 Applications（无 Developer ID 签名，无法静默覆盖）
-- **验证**：`curl -sI https://www.biof3.com/updates/macos/latest-mac.yml` 与 DMG 均 200；客户端 `createMacOssUpdater.check()` 实测 hasUpdate/URL/sha 正确
+- 旧 Feed：`https://www.biof3.com/updates/macos/` / `.../windows/`
+- 旧 ECS：`47.110.228.168`，docroot `/var/www/petri-updates/{macos,windows}/`
+- 退役原因：ECS 随时下线，非产物真源；产物一直在 GitHub Release
 
 ## 历史方案（OSS · 2026-08～11，链已断）
 
@@ -38,7 +34,7 @@
 - 客户端实现：`src/macos-oss-updater.js`
 - 更新方式：自动检查 → 下载匹配架构的 DMG → SHA-512 校验 → 打开安装包
 
-GitHub 只保存源码与不可变标签，不再保存桌面软件资产。DMG、人工校验文件和应用内更新清单统一由 OSS 分发。
+> 历史注记（OSS 时代）：当时 GitHub 只保存源码与不可变标签，DMG/校验文件/更新清单由 OSS 分发。该方案已废弃——2026-12-05 起 DMG、exe、人工校验文件与应用内更新清单统一由 GitHub Releases 分发，见文首「现行配置」。
 
 ## 发布文件
 

@@ -1,0 +1,11 @@
+version: 0.0.5
+files:
+  - url: Petri-0.0.5-x64.dmg
+    sha512: J2RWg8/Y5IakvF1J2mo47UeZc4+yqXfsEYYKyGb4TaSEvL5obSik83LISyT2y1x9eGrymDqvpXfXZFVZQ+Qwuw==
+    size: 255530105
+  - url: Petri-0.0.5-arm64.dmg
+    sha512: vM4Po+S/tpfwa67NelOlxC7r9/6tAZgLEyNncUHI49CiauYNlgb08Z+yNdeUH0WueY9E1Rad4FS7JppHTejZRw==
+    size: 250359366
+path: Petri-0.0.5-x64.dmg
+sha512: J2RWg8/Y5IakvF1J2mo47UeZc4+yqXfsEYYKyGb4TaSEvL5obSik83LISyT2y1x9eGrymDqvpXfXZFVZQ+Qwuw==
+releaseDate: '2026-12-04T08:01:29.196Z'

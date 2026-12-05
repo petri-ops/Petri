@@ -5,9 +5,11 @@ const { pipeline } = require("stream/promises");
 const { Readable, Transform } = require("stream");
 const { compareVersions } = require("./macos-oss-updater");
 
-// Windows 应用内更新源：与 macOS 同构的静态清单，nginx 静态目录。
+// Windows 应用内更新源（2026-12-05 起）：GitHub Releases latest/download/。
+// 与 macOS 同构：清单 latest-win.yml 随 release 发布，与 exe 同域（github.com），
+// 相对路径产物 URL 满足 resolveArtifactUrl 同源门。历史 ECS 源（www.biof3.com/updates/windows）已退役。
 // env PETRI_WIN_UPDATE_FEED_URL 可覆盖（测试/回滚用）。
-const DEFAULT_WIN_FEED_URL = "https://www.biof3.com/updates/windows/";
+const DEFAULT_WIN_FEED_URL = "https://github.com/petri-ops/Petri/releases/latest/download/";
 
 function parseScalar(value) {
   const trimmed = String(value || "").trim();
@@ -153,6 +155,7 @@ function createWindowsReleaseUpdater({
 }
 
 module.exports = {
+  DEFAULT_WIN_FEED_URL,
   createWindowsReleaseUpdater,
   parseLatestWinYaml,
   selectExe,

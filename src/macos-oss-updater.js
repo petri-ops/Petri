@@ -4,10 +4,13 @@ const path = require("path");
 const { pipeline } = require("stream/promises");
 const { Readable, Transform } = require("stream");
 
-// 更新源（2026-11-16 起）：阿里云 ECS 静态源，复用 biof3.com 的 ZeroSSL 正规证书。
-// 旧 OSS 源 petri-uploads.oss-cn-hangzhou 的 latest-mac.yml 已 404，链断。
+// 更新源（2026-12-05 起）：GitHub Releases latest/download/。
+// 产物真源在 GitHub Release（petri-ops/Petri），清单 latest-mac.yml 随 release 发布；
+// releases/latest/download/ 始终指向最新 release，清单与 DMG 同域（github.com），
+// 相对路径产物 URL 天然满足 resolveArtifactUrl 的同源门，无需放宽安全约束。
+// 历史 ECS 源（www.biof3.com/updates/macos）与更早的 OSS 源均已退役。
 // env PETRI_UPDATE_FEED_URL 仍可覆盖（测试/回滚用）。
-const DEFAULT_FEED_URL = "https://www.biof3.com/updates/macos/";
+const DEFAULT_FEED_URL = "https://github.com/petri-ops/Petri/releases/latest/download/";
 
 function parseScalar(value) {
   const trimmed = String(value || "").trim();
@@ -188,6 +191,7 @@ function createMacOssUpdater({
 }
 
 module.exports = {
+  DEFAULT_FEED_URL,
   compareVersions,
   createMacOssUpdater,
   parseLatestMacYaml,
