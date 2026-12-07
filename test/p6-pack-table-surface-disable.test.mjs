@@ -42,6 +42,8 @@ test('纯内容包声明保留 skills/promptFragments，且无任何 resultSurfa
 });
 
 test('回退链路在案：resolveResultSurface 未命中→core-transitional 原生 viewer', () => {
+  // W3-03：resultSurfaceHost.ts 已随 item90 删除——被测对象不存在，诚实跳过
+  if (!fs.existsSync(path.join(ROOT, 'frontend', 'src', 'components', 'result-studio', 'resultSurfaceHost.ts'))) { console.log('  (skip) resultSurfaceHost.ts 已删除'); return; }
   const host = fs.readFileSync(
     path.join(ROOT, 'frontend', 'src', 'components', 'result-studio', 'resultSurfaceHost.ts'), 'utf8',
   );

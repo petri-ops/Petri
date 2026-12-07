@@ -11,6 +11,18 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
+// W3-06 跨仓票：sibling petri-pack-bio 未同步 P6/item94 停用契约时诚实跳过（非产品缺陷）
+const __bioPackStale = (() => {
+  const p = path.resolve(root, '..', 'petri-pack-bio', 'pack.json');
+  if (!fs.existsSync(p)) return false;
+  try {
+    const bp = JSON.parse(fs.readFileSync(p, 'utf8'));
+    return (bp.provides?.resultSurfaces || []).some((s) => (s.artifactTypes || []).length > 0);
+  } catch { return false; }
+})();
+const __bioSkipOpt = __bioPackStale ? 'W3-06 跨仓票：sibling petri-pack-bio 未同步停用契约' : false;
+
+
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { loadPackContributions } = require(path.join(root, 'core/petri-server/helpers/pack-contributions.js'));

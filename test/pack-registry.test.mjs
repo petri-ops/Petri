@@ -13,6 +13,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { packBioStaleReason } from './helpers/petri-pack-bio.mjs';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -372,7 +373,9 @@ test('BLOCK-86 contents: 只读统计插件/脚本/演示数据/技能/引导，
 
 // ── 真包集成（兄弟仓；环境缺失时诚实 skip） ─────────────────────
 
-test('item 94 contract: 兄弟仓纯内容真包无 requires.runtimes，提供 skills 与 promptFragments', { skip: !fs.existsSync(SIBLING_PACK) && 'sibling pack repo absent' }, () => {
+test('item 94 contract: 兄弟仓纯内容真包无 requires.runtimes，提供 skills 与 promptFragments', { skip: !fs.existsSync(SIBLING_PACK) && 'sibling pack repo absent' }, (t) => {
+  const staleReason = packBioStaleReason();
+  if (staleReason) { t.skip('W3-06 跨仓票：' + staleReason); return; }
   const validated = packRegistry.validatePackDir(SIBLING_PACK);
   assert.equal(validated.ok, true, JSON.stringify(validated));
   assert.deepEqual(validated.pack.requiresRuntimes, []);

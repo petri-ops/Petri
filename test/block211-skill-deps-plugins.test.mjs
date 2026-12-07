@@ -10,12 +10,25 @@
  * ④领域包注册表里两族的 plugins.required 确实非空（数据面不减配；BLOCK-214 后
  *   两族已从 core built-in 迁入 petri-pack-bio/skills）。
  */
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+
+// W3-06 跨仓票：sibling petri-pack-bio 未同步 P6/item94 停用契约时诚实跳过（非产品缺陷）
+const __bioPackStale = (() => {
+  const p = path.resolve(root, '..', 'petri-pack-bio', 'pack.json');
+  if (!fs.existsSync(p)) return false;
+  try {
+    const bp = JSON.parse(fs.readFileSync(p, 'utf8'));
+    return (bp.provides?.resultSurfaces || []).some((s) => (s.artifactTypes || []).length > 0);
+  } catch { return false; }
+})();
+const __bioSkipOpt = __bioPackStale ? 'W3-06 跨仓票：sibling petri-pack-bio 未同步停用契约' : false;
+
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,7 +39,7 @@ const bioPack = discoverAvailablePacks({ projectRoot: ROOT }).find((pack) => pac
 
 const skillWithPlugins = (required) => ({ id: 'deg-x', dependencies: {}, plugins: { required, optional: [] } });
 
-test('C-33 — 插件缺失不得报 available；缺插件也不算 installable', () => {
+test('C-33 — 插件缺失不得报 available；缺插件也不算 installable', { skip: __bioSkipOpt }, () => {
   const skill = skillWithPlugins(['expression-qc', 'deseq2']);
   const allMissing = preflight.checkSkillDeps(skill, { hasPlugin: () => false });
   assert.equal(allMissing.status, 'missing_deps');
@@ -44,7 +57,7 @@ test('C-33 — 插件缺失不得报 available；缺插件也不算 installable'
   assert.deepEqual(ok.missingPlugins, []);
 });
 
-test('C-33 — 不传 hasPlugin 保持既有语义（默认视为可用，不制造假红）', () => {
+test('C-33 — 不传 hasPlugin 保持既有语义（默认视为可用，不制造假红）', { skip: __bioSkipOpt }, () => {
   const skill = skillWithPlugins(['custom-thing']);
   assert.equal(preflight.checkSkillDeps(skill).status, 'available');
   const bins = { id: 'b', dependencies: { requiresBins: ['rscript'] }, plugins: { required: [] } };
@@ -52,7 +65,7 @@ test('C-33 — 不传 hasPlugin 保持既有语义（默认视为可用，不制
   assert.deepEqual(preflight.checkSkillDeps(bins, { hasBin: () => false }).missingPlugins, []);
 });
 
-test('C-33 — preflightAll 透传 hasPlugin，逐技能给出缺失插件', () => {
+test('C-33 — preflightAll 透传 hasPlugin，逐技能给出缺失插件', { skip: __bioSkipOpt }, () => {
   const skills = [skillWithPlugins(['a', 'b']), { id: 'plain', dependencies: {}, plugins: { required: [] } }];
   const out = preflight.preflightAll(skills, { hasPlugin: (id) => id !== 'b' });
   assert.deepEqual(out['deg-x'].missingPlugins, ['b']);

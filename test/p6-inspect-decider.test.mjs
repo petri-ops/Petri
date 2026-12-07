@@ -63,6 +63,9 @@ test('产品协议未被本票改写（红线：不改产品 sandbox/CSP/凭据/
 test('pack.json 的 resultSurfaces 未接管 table（需 petri-pack-bio 兄弟仓）', (t) => {
   const packJson = readPackBioJson();
   if (packJson === null) { t.skip(PACK_BIO_SKIP_REASON); return; }
+  const staleReason = packBioStaleReason();
+  if (staleReason) { t.skip('W3-06 跨仓票：' + staleReason); return; }
+  if (packJson === null) { t.skip(PACK_BIO_SKIP_REASON); return; }
   const pack = JSON.parse(packJson);
   const surfaces = pack.provides?.resultSurfaces || [];
   assert.equal(surfaces.some((s) => (s.artifactTypes || []).includes('table')), false);
