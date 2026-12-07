@@ -2,6 +2,8 @@
 // 三纪律（东方排版语境）：①标题更宽字距 + 更重字重 ②技术/英文标签横排小字注脚
 // ③落印位（标题下方极小标记）+ 内容占比留白纪律。
 // 红线：不新增 accent 引用（ratchet 只减不增）；落印位用中性 token；不改 ratchet 基线。
+// UI-752：设置页视觉语言改由纯 CSS settings-redesign.css 承载（CSS module 零局部类会被
+// 生产构建整文件摇树）；本测试随之读纯 CSS，选择器不再带 :global(...) 包裹。
 // 观感零代签：静态测试只证明结构，不声明视觉通过。
 
 import { describe, it, expect } from 'vitest';
@@ -11,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WELCOME_CSS = path.join(ROOT, 'pages', 'welcome.module.css');
-const SETTINGS_CSS = path.join(ROOT, 'components', 'desktop', 'settings-redesign.module.css');
+const SETTINGS_CSS = path.join(ROOT, 'components', 'desktop', 'settings-redesign.css');
 const read = (p: string) => fs.readFileSync(p, 'utf8');
 const block = (css: string, selector: string) =>
   css.match(new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{([^}]*)\\}`))?.[1] ?? '';
@@ -33,20 +35,23 @@ describe('A3 editorial rhythm (欢迎页 + 设置页)', () => {
 
   it('settings visible section heading tracking widened (>=0.03em), neutral seal present', () => {
     const css = read(SETTINGS_CSS);
-    const title = css.match(/\.petri-settings-section__heading\)\s*h3\s*\{([^}]*)\}/)?.[1] ?? '';
+    // 锚定行首的通用分区标题规则：BLOCK-521 W2 另有更具体的
+    // `.petri-settings-section--soft > .petri-settings-section__heading h3`（字重 700），
+    // 不锚定会先命中它。
+    const title = css.match(/^\[role='dialog'\]\[aria-label='设置'\] \.petri-settings-section__heading h3\s*\{([^}]*)\}/m)?.[1] ?? '';
     expect(title, 'visible section heading rule must exist').not.toBe('');
     expect(title).toMatch(/font-weight:\s*600/);
     const ls = Number(title.match(/letter-spacing:\s*([\d.]+)em/)?.[1] ?? 0);
     expect(ls, 'visible heading tracking must widen (was 0.01em)').toBeGreaterThanOrEqual(0.03);
     // 落印位挂在真实可见的分区标题上（A4 轮1抓真）。
     expect(css, 'neutral seal on visible heading').toMatch(
-      /\.petri-settings-section__heading\)\s*::after\s*\{[\s\S]{0,200}(--petri-text-tertiary|--petri-border)/,
+      /\.petri-settings-section__heading::after\s*\{[\s\S]{0,200}(--petri-text-tertiary|--petri-border)/,
     );
   });
 
   it('seal mark introduces no accent token (ratchet only-tighten)', () => {
     const css = read(SETTINGS_CSS);
-    const seal = css.match(/\.petri-settings-section__heading\)\s*::after\s*\{([^}]*)\}/)?.[1] ?? '';
+    const seal = css.match(/^\[role='dialog'\]\[aria-label='设置'\] \.petri-settings-section__heading::after\s*\{([^}]*)\}/m)?.[1] ?? '';
     expect(seal, 'seal block must exist').not.toBe('');
     expect(seal).not.toMatch(/--petri-accent/);
   });

@@ -155,7 +155,6 @@ function createWindowsReleaseUpdater({
 }
 
 module.exports = {
-  DEFAULT_WIN_FEED_URL,
   createWindowsReleaseUpdater,
   parseLatestWinYaml,
   selectExe,

@@ -64,8 +64,13 @@ test('auto-update demo 档：PETRI_UPDATE_DEMO=1（仅 dev 未打包分支）注
   assert.ok(realIdx > demoIdx, '真实 updater 装配在 demo 档之后（packaged 链路零触碰）');
 });
 
-test('MaintenanceSection 手动检查入口保留（设置内折叠 details 不受形态迭代影响）', () => {
-  const src = read('frontend/src/components/desktop/DesktopSettingsPanel/MaintenanceSection.tsx');
-  assert.match(src, /手动检查更新/, '折叠 details 在场');
-  assert.match(src, /UpdateChecker/, 'UpdateChecker 仍挂载');
+test('设置内手动检查入口保留（UI-753 起位于「关于」分区，不受 pill 形态迭代影响）', () => {
+  // UI-705 原断言：维护区底部折叠 details 内的 UpdateChecker。
+  // UI-753（用户裁决 2026-12-05「放到关于」）：折叠条退役，UpdateChecker 迁入 AboutSection。
+  // 本条守的「设置内保留手动检查入口」不变，只随入口搬家（迁移时未同步本用例，
+  // MAIN-GREEN-FIRST-AID 补同步）。
+  const about = read('frontend/src/components/desktop/DesktopSettingsPanel/sections/AboutSection.tsx');
+  assert.match(about, /<UpdateChecker \/>/, 'UpdateChecker 挂在「关于」分区');
+  const maintenance = read('frontend/src/components/desktop/DesktopSettingsPanel/MaintenanceSection.tsx');
+  assert.doesNotMatch(maintenance, /UpdateChecker/, '维护区不再挂载（UI-753 退役折叠条）');
 });

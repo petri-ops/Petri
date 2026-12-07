@@ -21,6 +21,7 @@ export type SettingsSectionId =
   | 'keymap'
   | 'general'
   | 'maintenance'
+  | 'about'
   | 'decisions'
   | 'reasoning'
   | 'experimental';

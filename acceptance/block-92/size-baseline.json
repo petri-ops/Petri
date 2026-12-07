@@ -69,17 +69,17 @@
       "path": "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
       "wave": "B",
       "module": "W-01",
-      "lines": 622,
-      "bytes": 32245,
-      "sha256": "ed5147c4215d4268ddc79f57c57bf204de5eec89f254c51bea1f73330889efb3"
+      "lines": 625,
+      "bytes": 32379,
+      "sha256": "2bee164d25364887ae9b149818415a2a9b569a16d0370ef51a58aae3a19ae945"
     },
     {
       "path": "frontend/src/components/desktop/PluginStorePanel.tsx",
       "wave": "B",
       "module": "W-01",
       "lines": 533,
-      "bytes": 28439,
-      "sha256": "c150ca238de44091656f5265f7708f09c08353db9d3d4373d9786b4f219c5fe3"
+      "bytes": 28415,
+      "sha256": "ab8c0da6fae9886996b25412944dba5f5c0f5f515965e6bcfefbb42d59dc4a2c"
     },
     {
       "path": "frontend/src/pages/home.tsx",
@@ -594,7 +594,7 @@
       "sha256": "6919f71b28f189c23816b1572e26d1f8c100dff3ad8b683e707a542c63a4cb5b"
     }
   ],
-  "total": 86805,
+  "total": 86808,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1375,6 +1375,19 @@
       "to": {
         "lines": 7757,
         "bytes": 178691
+      }
+    },
+    {
+      "path": "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
+      "reason": "UI-753 新增 core 分区 about（AboutSection 导入+挂载，+3 行）；随提交 6237f8024 入库时未留因，MAIN-GREEN-FIRST-AID 补登记（非本包增量）",
+      "date": "2026-12-07",
+      "from": {
+        "lines": 622,
+        "bytes": 32245
+      },
+      "to": {
+        "lines": 625,
+        "bytes": 32379
       }
     }
   ]

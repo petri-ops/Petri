@@ -11,7 +11,7 @@ const root = resolve(__dirname, '../../../../..');
 const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8');
 
 describe('item 40 HK-01 语音独立成区', () => {
-  it('①左栏 core 6 组含 speech，「能力」组 groups=models+speech', () => {
+  it('①左栏 core 组含 speech（UI-753 起 7 组，末位为 about），「能力」组 groups=models+speech', () => {
     const types = read('frontend/src/components/desktop/DesktopSettingsPanel/types.ts');
     expect(types).toMatch(/\| 'speech'/);
     expect(types).toMatch(/id: 'speech', label: '语音', description: '本地模型 \/ 转写与朗读'/);
@@ -19,7 +19,8 @@ describe('item 40 HK-01 语音独立成区', () => {
     const nav = read('frontend/src/components/desktop/DesktopSettingsPanel/SettingsNav.tsx');
     expect(nav).toMatch(/\{ label: '能力', ids: \['models', 'speech'\] \}/);
     const navTest = read('frontend/src/components/desktop/DesktopSettingsPanel/SettingsNav.test.tsx');
-    expect(navTest).toMatch(/\['models', 'speech', 'appearance', 'desktop', 'usage', 'maintenance'\]/);
+    // UI-753：版本检查与升级入口升为 core 分区 about，core 组 6 → 7。
+    expect(navTest).toMatch(/\['models', 'speech', 'appearance', 'desktop', 'usage', 'maintenance', 'about'\]/);
   });
 
   it('②深链 ?section=speech 合法且旧值不变', () => {

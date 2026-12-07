@@ -2,6 +2,7 @@ import { strict as assert } from 'node:assert';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { resolveImpact, runPlan } from '../scripts/test-affected.mjs';
+import { runGit } from '../scripts/lib/changed-files.mjs';
 
 test('impact map validates and classifies the current script inventory', () => {
   const plan = resolveImpact(['scripts/test-affected.mjs']);
@@ -102,6 +103,15 @@ test('stored acceptance evidence selects its reader and never blocks on unmapped
   assert.deepEqual(resultStudio.tests, ['test/result-studio-qualification.test.mjs']);
 
   assert.deepEqual(resolveImpact(['acceptance/g0-new-tree/evidence.json']).unknown, ['acceptance/g0-new-tree/evidence.json']);
+});
+
+test('every acceptance file on disk is classified — evidence dirs must be registered in the impact map', () => {
+  // 上一用例只认小写 evidence.json：EVIDENCE.json / PNG / MD 形态的证据目录漏登记时它看不见，
+  // 要等有人跑 test:changed 才 exit 2（并升级全量）。这里按「已跟踪 + 未忽略的在制」全量枚举，
+  // 让漏登记在加证据的当时就红，而不是拖到下一个人的收口。
+  const files = runGit(['ls-files', '--cached', '--others', '--exclude-standard', 'acceptance']);
+  assert.ok(files.length > 0);
+  assert.deepEqual(resolveImpact(files).unknown, []);
 });
 
 test('P5 producer and source-bound evidence select the complete scientific-editing contract bundle', () => {

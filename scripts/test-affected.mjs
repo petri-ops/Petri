@@ -54,14 +54,23 @@ const COMMAND_ORDER = ['docs-check', 'ui-audit', 'harness-check', 'frontend-chec
 
 function escapeRegExp(value) { return value.replace(/[|\\{}()[\]^$+?.]/g, '\\$&'); }
 
+// 模式 → 已编译正则的缓存。模式只来自静态影响图（有界）；逐文件 × 逐模式现编译会让
+// 全量枚举（3000+ 文件 × 2400+ 模式）退化成近千万次 RegExp 构造。匹配语义不变。
+const globRegexCache = new Map();
+
 export function globMatches(pattern, value) {
-  let source = '^';
-  for (let i = 0; i < pattern.length; i += 1) {
-    if (pattern[i] === '*' && pattern[i + 1] === '*') { source += '.*'; i += 1; }
-    else if (pattern[i] === '*') source += '[^/]*';
-    else source += escapeRegExp(pattern[i]);
+  let re = globRegexCache.get(pattern);
+  if (!re) {
+    let source = '^';
+    for (let i = 0; i < pattern.length; i += 1) {
+      if (pattern[i] === '*' && pattern[i + 1] === '*') { source += '.*'; i += 1; }
+      else if (pattern[i] === '*') source += '[^/]*';
+      else source += escapeRegExp(pattern[i]);
+    }
+    re = new RegExp(`${source}$`);
+    globRegexCache.set(pattern, re);
   }
-  return new RegExp(`${source}$`).test(value);
+  return re.test(value);
 }
 
 function listScripts() {

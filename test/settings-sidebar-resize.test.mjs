@@ -6,13 +6,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+// fileURLToPath 而非 URL.pathname：Windows 上 pathname 形如 /D:/…，拼出的路径双根（D:\D:\…）必 ENOENT。
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const back = read('frontend/src/pages/global-page.module.css');
 const search = read('frontend/src/components/desktop/DesktopSettingsPanel/sections/SettingsQuickwins.module.css');
 const panel = read('frontend/src/components/desktop/DesktopSettingsPanel.tsx');
-const redesign = read('frontend/src/components/desktop/settings-redesign.module.css');
+// UI-752：设置页视觉语言改由纯 CSS 承载（原 settings-redesign.module.css 已删除）。
+const redesign = read('frontend/src/components/desktop/settings-redesign.css');
 
 function rule(css, selector) {
   const at = css.indexOf(selector);
@@ -39,6 +42,6 @@ test('HK-01-3：设置 sidebar 宽度 state 化 + resize handle 挂载（含 min
 });
 
 test('HK-01-4：sidebar CSS 宽度不再写死（用内联 style/CSS 变量覆盖）', () => {
-  const sidebar = rule(redesign, ":global(.petri-settings-sidebar) {");
+  const sidebar = rule(redesign, ".petri-settings-sidebar {");
   assert.doesNotMatch(sidebar, /flex:\s*0 0 264px/);
 });

@@ -34,8 +34,18 @@ describe('UI-706/UI-707 API Endpoint 主表 7 列 + 行详情', () => {
     expect(panelSrc).toContain('aria-expanded');
   });
 
-  it('角色绑定候选接入已发现模型（availableModels 传入两个绑定组件）', () => {
-    expect(panelSrc.match(/availableModels=\{availableModels\}/g)?.length).toBe(2);
+  // UI-730：角色绑定撤出模型面板——识图角色退役（BLOCK-518 vision 双位门退役后候选恒空），
+  // 向量绑定迁至知识空间页顶部。原用例断言「availableModels 传入两个绑定组件」随挂载点退役。
+  // 已知缺口（待裁决，未在本契约固化）：新挂载点 EmbeddingRoleBindingPanel 未传
+  // availableModels，向量绑定候选只剩各渠道默认模型——连通性测试发现的模型不再可选。
+  it('角色绑定不再挂在模型面板，向量绑定迁至知识空间', () => {
+    expect(panelSrc).not.toContain('VisionRoleBinding');
+    expect(panelSrc).not.toContain('<EmbeddingRoleBinding');
+    const knowledgePanelSrc = readFileSync(
+      resolve(ROOT, 'frontend/src/components/workspace-panels/EmbeddingRoleBindingPanel.tsx'),
+      'utf8',
+    );
+    expect(knowledgePanelSrc).toContain('<EmbeddingRoleBinding');
   });
 
   it('CSS 主定义 = 8 轨道（32px 展开钮 + 5 弹性列 + 连通性 120px + 40px 删除）', () => {

@@ -30,7 +30,12 @@ const rules = (): Rule[] => {
     const t = strip(fs.readFileSync(f, 'utf8'));
     const re = /([^{}]+)\{([^{}]*)\}/g;
     let m;
-    while ((m = re.exec(t))) out.push({ file: path.relative(ROOT, f), sel: m[1].trim().split('\n').pop()!.trim(), body: m[2] });
+    while ((m = re.exec(t))) out.push({
+      // 清单（converted.json）用 posix 路径；Windows 上 path.relative 产出反斜杠，须归一后才对得上。
+      file: path.relative(ROOT, f).split(path.sep).join('/'),
+      sel: m[1].trim().split('\n').pop()!.trim(),
+      body: m[2],
+    });
   }
   return out;
 };

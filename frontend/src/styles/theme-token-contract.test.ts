@@ -375,7 +375,8 @@ describe('theme token contract', () => {
       'components/workspace-panels/OrchestrationGraph.module.css': 1, // BLOCK-178 定性：节点状态徽标 pill（合法徽标域）
       // BLOCK-423/424/425 设置页：+11 = 导航描述 / 分组标签 / 字段提示 / 导入面板元信息 / 高级折叠标签与计数 / 字段右侧读数
       // （次级元信息合法 sm 域，对标 status.module.css 与 UI-593 空态描述先例；正文性文字一律 body）。
-      'components/desktop/settings-redesign.module.css': 11,
+      // UI-752：文件由 CSS module 转纯 CSS 承载（防生产摇树），条目随文件改名平移，计数不变。
+      'components/desktop/settings-redesign.css': 11,
       // UI-704 — 维护分区「手动检查更新」折叠摘要行：+1（次级元信息合法 sm 域，对标 BLOCK-424 高级折叠标签先例）
       'components/desktop/desktop.css': 17,
       // UI-704 — models「能力渠道」折叠开关元信息：+1（次级元信息合法 sm 域）
@@ -442,7 +443,8 @@ describe('theme token contract', () => {
       'components/copilot/simple-chat.css': 19,
       // BLOCK-423 设置页视觉改版：+4 = checkbox / 搜索框 focus 描边 / 导入来源选中卡片描边 / 输入 focus 描边
       // （宪章五类「交互态」合法语义，对标 button.module.css .primary 与 AnnotationOverlay 选中态先例）。
-      'components/desktop/settings-redesign.module.css': 3,
+      // UI-752：文件由 CSS module 转纯 CSS 承载，条目随文件改名平移，计数不变。
+      'components/desktop/settings-redesign.css': 3,
       'components/desktop/desktop.css': 10,
       'pages/extensions/styles.module.css': 7,
       'components/workspace-panels/KnowledgeSpacePanel.module.css': 11,

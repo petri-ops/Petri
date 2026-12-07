@@ -68,7 +68,7 @@ function _createLogStream(name) {
   if (previous && typeof previous.end === "function") {
     try {
       previous.end();
-    } catch {}
+    } catch { /* 尽力收尾：上一代流的 end() 失败不得阻断新流创建（下一行无条件新建并覆盖登记） */ }
   }
   const dir = getLogDir();
   const file = path.join(dir, `${name}.log`);

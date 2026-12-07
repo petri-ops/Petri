@@ -115,7 +115,6 @@
     "test/right-panel-rulings.test.mjs",
     "test/self-drawn-traffic-visibility.test.mjs",
     "test/settings-generation-ui-removal.test.mjs",
-    "test/settings-sidebar-resize.test.mjs",
     "test/tool-contract-prompt.test.mjs",
     "test/tool-error-retry-guidance.test.mjs",
     "test/web-access-hot-toggle.test.mjs"

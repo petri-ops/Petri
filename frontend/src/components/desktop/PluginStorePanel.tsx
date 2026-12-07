@@ -321,7 +321,7 @@ export function PluginStorePanel({ onClose, backLabel = '返回', embedded = fal
                         )}
                       </div>
                       {expanded && requiredRuntimes.length === 0 && contents && (
-                        <div style={{ borderTop: '1px dashed var(--petri-border, rgba(128,128,128,0.25))', padding: '8px 12px 10px 36px', fontSize: 'var(--petri-font-size-sm)', color: 'var(--petri-text-tertiary)' }} data-testid={`pack-assets-${pack.packId}`}>
+                        <div style={{ borderTop: '1px dashed var(--petri-border)', padding: '8px 12px 10px 36px', fontSize: 'var(--petri-font-size-sm)', color: 'var(--petri-text-tertiary)' }} data-testid={`pack-assets-${pack.packId}`}>
                           纯内容领域包（无需额外运行时）：{contents.skillCount ?? 0} 个技能 · {contents.promptFragmentCount ?? 0} 条领域引导
                         </div>
                       )}

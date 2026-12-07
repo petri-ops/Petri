@@ -8976,7 +8976,7 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/a4-editorial-preference.cjs",
         "acceptance/a4-editorial-preference/**",
         "frontend/src/styles/EditorialRhythm.test.ts",
-        "frontend/src/components/desktop/settings-redesign.module.css"
+        "frontend/src/components/desktop/settings-redesign.css"
       ],
       "tests": [
         "frontend/src/styles/EditorialRhythm.test.ts"
@@ -9018,7 +9018,7 @@
       "note": "A3 排版留白：欢迎页标题宽字距0.04em/注脚0.02em、设置页标题0.01→0.03em + 中性落印位3px方点（petri-settings-seal::after），零 accent 增量/零新 token；HK-01 红绿 + 邻域39 tests + 主契约19/19 + tsc0。观感零代签 UI-717。证据 acceptance/a3-editorial-rhythm/**。",
       "patterns": [
         "frontend/src/pages/welcome.module.css",
-        "frontend/src/components/desktop/settings-redesign.module.css",
+        "frontend/src/components/desktop/settings-redesign.css",
         "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
         "frontend/src/styles/EditorialRhythm.test.ts",
         "acceptance/a3-editorial-rhythm/**"
@@ -10588,6 +10588,77 @@
         "test/item100-core-alignment.test.mjs",
         "test/item106-vendor-preset-backend.test.mjs",
         "test/item97-wave0a-gates.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
+      "id": "ui-752-settings-redesign-carrier",
+      "note": "UI-752 设置页样式生产构建整文件丢失根修：settings-redesign.module.css（零局部类 CSS module）转纯 CSS settings-redesign.css 承载，防 vite8/rolldown 生产摇树。入库时未登记——含证据目录的提交让 test:changed exit 2，且改名后旧路径与三条测试未随改。改该样式须跑：承载契约三钉 + 字号/accent 棘轮 + 排版留白 + 侧栏拖宽。证据 acceptance/ui-752/。",
+      "patterns": [
+        "acceptance/ui-752/**",
+        "frontend/src/components/desktop/settings-redesign.css",
+        "frontend/src/components/desktop/settings-redesign*.test.ts"
+      ],
+      "tests": [
+        "frontend/src/components/desktop/settings-redesign.carrier.test.ts",
+        "frontend/src/components/desktop/settings-redesign-softcard.test.ts",
+        "frontend/src/components/desktop/settings-redesign.models-exemption.test.ts",
+        "frontend/src/styles/theme-token-contract.test.ts",
+        "frontend/src/styles/EditorialRhythm.test.ts",
+        "test/settings-sidebar-resize.test.mjs"
+      ],
+      "commands": [
+        "ui-audit"
+      ]
+    },
+    {
+      "id": "ui-753-settings-about-section",
+      "note": "UI-753 设置页「关于」分区：版本检查与升级入口从维护区折叠条迁出，升为 core 分区 about；settingsSearch 的分区 id 联合类型与索引须同步（漏加=nav 过滤掉 / tsc 红），邻域导航用例断言 core 组清单。入库时证据目录未登记。证据 acceptance/ui-753/。MAIN-GREEN-FIRST-AID 补挂两条 Node 契约（第三次同类漏跑，转机械门）：ui705-update-pill 断言 UpdateChecker 的挂载位置（搬入口必跑），block201-settings-baseline 冻结分区清单（增删分区必跑）——此前改 MaintenanceSection / AboutSection 时无规则选中它们。",
+      "patterns": [
+        "acceptance/ui-753/**",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/AboutSection.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/MaintenanceSection.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/AboutSection.contract.test.ts"
+      ],
+      "tests": [
+        "frontend/src/components/desktop/DesktopSettingsPanel/AboutSection.contract.test.ts",
+        "frontend/src/components/desktop/DesktopSettingsPanel/SettingsNav.test.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/SettingsSpeechSection.hk01.test.tsx",
+        "frontend/src/lib/settingsSearch.test.ts",
+        "test/ui705-update-pill.test.mjs",
+        "test/block201-settings-baseline.test.mjs"
+      ],
+      "commands": [
+        "ui-audit"
+      ]
+    },
+    {
+      "id": "block521-ui-visual-polish-evidence",
+      "note": "BLOCK-521 设置页视觉打磨的证据目录（截图与实机读数）登记：入库时未挂规则，含该目录的提交会让 test:changed exit 2。本规则只登记证据目录；包自身的源码面与测试由 BLOCK-521 工作包维护，需要读取测试时在其规则上补。",
+      "patterns": [
+        "acceptance/block521-ui-visual-polish/**"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
+      "id": "item87-rewrite-evidence",
+      "note": "item87 重写对照说明（REWRITE-CONTRAST.md）的证据目录登记：入库时未挂规则。同族 item87-phase1 / item87-wave2-reconciliation 已各有规则，本条补齐第三份。",
+      "patterns": [
+        "acceptance/item87-rewrite/**"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
+      "id": "main-green-first-aid",
+      "note": "MAIN-GREEN-FIRST-AID main 变绿止血包（修 CI 静态门 + 前端红清零 + 影响图补登记）的证据目录登记。证据 acceptance/main-green-first-aid/。",
+      "patterns": [
+        "acceptance/main-green-first-aid/**"
       ],
       "commands": [
         "docs-check"
