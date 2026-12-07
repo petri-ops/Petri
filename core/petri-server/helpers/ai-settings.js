@@ -54,7 +54,10 @@ const DEFAULT_CHAT_MODEL_PRESETS = [
     id: 'deepseek-chat',
     label: 'DeepSeek Chat',
     provider: 'deepseek',
-    model: 'deepseek-flash',
+    // W2-03（审查 8.4）：默认预设 id 与 model 对齐——id 是 deepseek-chat，model 却写
+    // deepseek-flash（该模型名不存在于 DeepSeek 模型库：chat/reasoner/coder），首次
+    // 进入设置的用户会拿到一个必然 404 的默认条目。
+    model: 'deepseek-chat',
   },
 ];
 

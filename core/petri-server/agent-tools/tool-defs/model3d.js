@@ -216,6 +216,7 @@ module.exports = [
           render: { type: 'boolean', description: '执行时是否渲染四视图（默认 true）' },
           formats: { type: 'array', items: { type: 'string', enum: ['glb', 'stl', 'obj', 'fbx', 'usdz'] } },
           views: { type: 'array', items: { type: 'string', enum: [...RENDER_VIEWS] } },
+          annotation: { type: 'boolean', description: '默认 false：true 时产物附标注视图（实现已读，此前未声明=surface 审计 schema_undeclared_args）' },
         },
         required: ['recipeId'],
       },

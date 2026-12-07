@@ -67,6 +67,12 @@ function setCache(ip, geo) {
 
 async function fetchBatch(ips) {
   if (!ips.length) return {};
+  // W2-02（审查 8.4/角度 4）：IP 归属地查询默认关闭——此前打开反馈列表就会向
+  // ip-api.com 发明文 HTTP 请求（打包态固定出网点，与「唯一出网通道」声明不符），
+  // 且 ip-api 免费档仅提供 HTTP（HTTPS 需 pro 授权），改 HTTPS 在免费档不可行。
+  // 诚实修法=显式选择加入：设 PETRI_IP_GEO=1 才出网，管理员知情后启用（明文与
+  // 第三方归为此选择的一部分）；默认零出网，geo 列显示「未知」。
+  if (process.env.PETRI_IP_GEO !== '1') return {};
   const url = `http://ip-api.com/batch?fields=${FIELDS}`;
   const body = ips.map((ip) => ({ query: ip }));
   const res = await fetch(url, {

@@ -1595,7 +1595,8 @@
         "test/project-sandbox-artifacts.test.mjs",
         "test/nso-w1-context-budget.test.mjs",
         "test/nso-w1-fallback-classification.test.mjs",
-        "test/nso-w1-compaction-mode.test.mjs"
+        "test/nso-w1-compaction-mode.test.mjs",
+        "test/w2-ip-geo-gate.test.mjs"
       ],
       "classifiesScripts": false
     },

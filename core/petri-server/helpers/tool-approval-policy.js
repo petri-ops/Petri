@@ -19,6 +19,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const dataPaths = require('../../shared-backend/data-paths.js');
+const providerNames = require('./provider-tool-names.js');
 
 const FILENAME = 'tool-approval-policy.json';
 const VERSION = 1;
@@ -98,12 +99,28 @@ function validateModes(list) {
 
 function modeFor(toolName, store = readStore()) {
   const name = String(toolName || '');
-  const mode = store && store.tools ? store.tools[name] : undefined;
-  return MODE_VALUES.has(mode) ? mode : 'allow';
+  const byKey = new Map(Object.entries((store && store.tools) || {}));
+  // W2-01（审查 8.4）：查名统一到规范名。设置侧曾按 provider 投影名（generate_image）
+  // 落盘、执行侧按规范名（generate.image）查，错配即回落 allow=逐工具审批静默失效；
+  // 历史遗留的 provider 形键经双向映射兜底（写入侧 PUT 已归一为规范名）。
+  for (const candidate of [name, providerNames.toProviderToolName(name), providerNames.fromProviderToolName(name)]) {
+    const mode = byKey.get(candidate);
+    if (MODE_VALUES.has(mode)) return mode;
+  }
+  return 'allow';
+}
+
+/** W2-01：store 键规范化（provider 投影名 → 规范名）后的只读视图，供设置面展示与响应。 */
+function canonicalModes(store = readStore()) {
+  const out = {};
+  for (const [key, mode] of Object.entries((store && store.tools) || {})) {
+    out[providerNames.fromProviderToolName(key)] = mode;
+  }
+  return out;
 }
 
 function listModes(store = readStore()) {
-  return Object.entries(store.tools || {}).map(([name, mode]) => ({ name, mode }));
+  return Object.entries(canonicalModes(store)).map(([name, mode]) => ({ name, mode }));
 }
 
 module.exports = {
@@ -116,6 +133,7 @@ module.exports = {
   readStore,
   writeStore,
   validateModes,
+  canonicalModes,
   modeFor,
   listModes,
 };

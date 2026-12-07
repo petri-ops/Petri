@@ -22,7 +22,10 @@ const WHISPER_MODELS = Object.freeze([
     label: 'Whisper-small（多语 · 488MB）',
     file: 'ggml-small.bin',
     url: `${HF_BASE}/ggml-small.bin`,
-    sha256: '55356645c2b361a969dfd0ef2c5a50d530afd8d5',
+    // W2-04（审查 8.4）：SHA-256 为 HF LFS pointer 的 oid（= 文件内容精确哈希，
+    // 2026-12-07 经 hf-mirror raw pointer 核实；原 40 位值是文件提交 SHA-1，
+    // 长度即不合法 → 下载后必然 sha256_mismatch，fail-closed 把功能整个锁死）。
+    sha256: '1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b',
     language: 'auto',
   }),
   Object.freeze({
@@ -30,7 +33,7 @@ const WHISPER_MODELS = Object.freeze([
     label: 'Whisper-large-v3-turbo（多语 · q5_0 547MB）',
     file: 'ggml-large-v3-turbo-q5_0.bin',
     url: `${HF_BASE}/ggml-large-v3-turbo-q5_0.bin`,
-    sha256: 'e050f7970618a659205450ad97eb95a18d69c9ee',
+    sha256: '394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2',
     language: 'auto',
   }),
 ]);

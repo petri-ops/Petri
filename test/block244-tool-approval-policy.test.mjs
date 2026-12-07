@@ -244,3 +244,33 @@ test('BLOCK-244 意图/侧边任务：审批信封携 intent 与 source=side-tas
   approvalStore.releaseApprovalRequests('b244-intent');
   resetPolicy();
 });
+
+// W2-01（2026-12-07 审查 8.4 实测的静默失效）——审批查名与存名统一到规范名。
+// 红：设置侧按 provider 投影名（generate_image）落盘，执行侧按规范名（generate.image）
+// 查，modeFor 错配即回落 allow=逐工具审批静默失效。HK-01：本段在旧实现
+// （store.tools[name] 单键直查）下必红。
+{
+  const providerNames = require(resolve(root, 'core/petri-server/helpers/provider-tool-names.js'));
+  providerNames.registerCanonicalToolNames(['generate.image', 'workspace_exec']);
+}
+
+test('W2-01 审批名归一：查规范名命中存量 provider 形键（deny 生效，不再回落 allow）', () => {
+  resetPolicy();
+  const result = toolPolicy.writeStore({ version: 1, tools: { generate_image: 'deny' } });
+  assert.equal(result.ok, true);
+  assert.equal(toolPolicy.modeFor('generate.image'), 'deny', '执行侧规范名查询必须命中投影名存量键');
+  assert.equal(toolPolicy.modeFor('generate_image'), 'deny', '投影名直查保持命中');
+  assert.equal(toolPolicy.modeFor('workspace_exec'), 'allow', '未配置工具仍 allow');
+});
+
+test('W2-01 审批名归一：查投影名命中存量规范形键 + canonicalModes 展示视图规范化', () => {
+  resetPolicy();
+  const result = toolPolicy.writeStore({ version: 1, tools: { 'generate.image': 'ask' } });
+  assert.equal(result.ok, true);
+  assert.equal(toolPolicy.modeFor('generate_image'), 'ask', '投影名查询经规范名映射命中');
+  assert.deepEqual(toolPolicy.canonicalModes({ tools: { generate_image: 'deny', 'generate.image': 'ask' } }), {
+    'generate.image': 'ask',
+  }, '同工具双形键并存时规范名后者覆盖展示（与 modeFor 首个候选优先一致）');
+  assert.deepEqual(toolPolicy.listModes({ tools: { generate_image: 'deny' } }).map((x) => x.name), ['generate.image']);
+  resetPolicy();
+});

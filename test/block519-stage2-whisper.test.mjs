@@ -27,8 +27,12 @@ test('whisper HK-01：独立模型管理模块 catalog（small/turbo-q5_0，单 
   const small = m.WHISPER_MODELS.find((x) => x.id === 'whisper-small');
   const turbo = m.WHISPER_MODELS.find((x) => x.id === 'whisper-large-v3-turbo-q5_0');
   assert.ok(small && turbo);
-  assert.equal(small.sha256, '55356645c2b361a969dfd0ef2c5a50d530afd8d5');
-  assert.equal(turbo.sha256, 'e050f7970618a659205450ad97eb95a18d69c9ee');
+  // W2-04：官方 SHA-256 = HF LFS pointer 的 oid（64 位，= 文件内容精确哈希）。
+  // 原断言钉住的是 40 位文件提交 SHA-1（长度即不合法 → 下载必 mismatch），随真值回填更新。
+  assert.equal(small.sha256, '1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b');
+  assert.equal(turbo.sha256, '394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2');
+  assert.match(small.sha256, /^[0-9a-f]{64}$/);
+  assert.match(turbo.sha256, /^[0-9a-f]{64}$/);
   assert.match(small.url, /huggingface\.co\/ggerganov\/whisper\.cpp/);
   // 未落盘不冒充可用
   const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'petri-w-model-'));

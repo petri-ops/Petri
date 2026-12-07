@@ -266,13 +266,18 @@ function registerAiSettingsRoutes(app) {
 
   // BLOCK-244 Q1-REM — 逐工具审批策略（A1/A8）：allow/ask/deny。
   // 读侧附静态工具清单（名称/描述/合同摘要），供设置页搜索与逐工具编辑。
+  // W2-01（审查 8.4）：清单与响应统一用规范名（generate.image 而非 provider 投影名
+  // generate_image）——此前按投影名列出并落盘，执行侧按规范名查，错配即回落 allow
+  // （逐工具审批静默失效，category/sideEffect/riskTier 也因查不到合同而为 null）。
   app.get('/api/ai/tool-approval-policy', (req, res) => {
     try {
       const helper = require('../helpers/tool-approval-policy');
       const registry = require('../agent-tools/registry');
+      const providerNames = require('../helpers/provider-tool-names');
       const store = helper.readStore();
       const tools = registry.getProviderToolDefs().map((definition) => {
-        const name = definition && definition.function ? definition.function.name : '';
+        const projected = definition && definition.function ? definition.function.name : '';
+        const name = providerNames.fromProviderToolName(projected);
         const contract = registry.getToolContract(name);
         return {
           name,
@@ -282,7 +287,7 @@ function registerAiSettingsRoutes(app) {
           riskTier: contract ? contract.riskTier : null,
         };
       }).filter((tool) => tool.name).sort((a, b) => a.name.localeCompare(b.name));
-      res.json({ status: 'ok', modes: store.tools, tools });
+      res.json({ status: 'ok', modes: helper.canonicalModes(store), tools });
     } catch (error) {
       res.status(500).json({ status: 'error', error: error.message });
     }
@@ -291,8 +296,16 @@ function registerAiSettingsRoutes(app) {
   app.put('/api/ai/tool-approval-policy', express.json(), (req, res) => {
     try {
       const helper = require('../helpers/tool-approval-policy');
+      const providerNames = require('../helpers/provider-tool-names');
       const body = req.body || {};
-      const probe = helper.validateModes(Array.isArray(body.modes) ? body.modes : []);
+      // W2-01：写入键归一为规范名（兼容旧前端/遗留投影名），存量 provider 形键由
+      // modeFor 的双向映射兜底读取。
+      const rawModes = Array.isArray(body.modes) ? body.modes : [];
+      const modes = rawModes.map((entry) => ({
+        name: providerNames.fromProviderToolName(String((entry && entry.name) || '')),
+        mode: entry && entry.mode,
+      }));
+      const probe = helper.validateModes(modes);
       if (!probe.ok) {
         res.status(400).json({ status: 'error', error: 'policy_rejected', diagnostics: probe.diagnostics });
         return;

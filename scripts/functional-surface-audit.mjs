@@ -95,8 +95,8 @@ function topLevelKeys(block) {
     else if (ch === '\n') {
       if (depth === 0) {
         const line = block.slice(lineStart, p).trim();
-        const m = /^([A-Za-z_$][\w$]*)\s*:/.exec(line);
-        if (m) keys.push(m[1]);
+        const m = /^([A-Za-z_$][\w$]*|'[^']+'|"[^"]+")\s*:/.exec(line);
+        if (m) keys.push(m[1].replace(/^['"]|['"]$/g, ''));
       }
       lineStart = p + 1;
     }
@@ -201,13 +201,16 @@ function collectContracts() {
   const start = text.search(/const\s+CONTRACTS\s*=\s*\{/);
   const block = start < 0 ? '' : (braceBlock(text, start) ?? '');
   const out = new Map();
-  const re = /(^|\n)\s{2}([A-Za-z_$][\w$]*)\s*:\s*contract\(/g;
+  // W2-01（W1-06a 承接）：键名兼容带引号形态——generate.* 四工具的键是
+  // `'generate.image':`（规范名含点），裸标识符正则看不见它们 = tool_without_contract
+  // / tool_without_handler 的 8 条 P1 全部由此假报。
+  const re = /(^|\n)\s{2}([A-Za-z_$][\w$]*|'[^']+'|"[^"]+")\s*:\s*contract\(/g;
   for (const m of block.matchAll(re)) {
     const openIdx = block.indexOf('(', m.index + m[0].length - 'contract'.length);
     const body = parenBody(block, openIdx);
     if (!body) continue;
     const parts = splitTopLevel(body);
-    out.set(m[2], {
+    out.set(m[2].replace(/^['"]|['"]$/g, ''), {
       category: (parts[0] || '').replace(/['"]/g, ''),
       sideEffect: (parts[1] || '').replace(/['"]/g, ''),
       riskTier: (parts[2] || '').replace(/['"]/g, ''),
@@ -230,10 +233,10 @@ function collectMetadata() {
   const text = src(METADATA) ?? '';
   const block = objectBlock(text, 'TOOL_METADATA') ?? '';
   const out = new Map();
-  const re = /(^|\n)\s*([A-Za-z_$][\w$]*)\s*:\s*\{([^{}]*)\}/g;
+  const re = /(^|\n)\s*([A-Za-z_$][\w$]*|'[^']+'|"[^"]+")\s*:\s*\{([^{}]*)\}/g;
   for (const m of block.matchAll(re)) {
     const body = m[3];
-    out.set(m[2], {
+    out.set(m[2].replace(/^['"]|['"]$/g, ''), {
       readOnly: /readOnly:\s*true/.test(body),
       destructive: /destructive:\s*true/.test(body),
       concurrentSafe: /concurrentSafe:\s*true/.test(body),
