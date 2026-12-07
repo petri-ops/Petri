@@ -83,11 +83,8 @@ const TOOL_METADATA = {
   'generate.video': { readOnly: false, destructive: false, concurrentSafe: false, needsApproval: true, riskLevel: 'medium', timeoutMs: 600000 },
   'generate.model3d': { readOnly: false, destructive: false, concurrentSafe: false, needsApproval: true, riskLevel: 'medium', timeoutMs: 600000 },
   'generate.html': { readOnly: false, destructive: false, concurrentSafe: false, needsApproval: true, riskLevel: 'low', timeoutMs: 2000 },
-  // provider 投影别名：getToolDefs() 返回 provider-safe 名（generate_*），完备性门与新调度按投影名查表。
-  'generate_image': { readOnly: false, destructive: false, concurrentSafe: false, needsApproval: true, riskLevel: 'medium', timeoutMs: 300000 },
-  'generate_video': { readOnly: false, destructive: false, concurrentSafe: false, needsApproval: true, riskLevel: 'medium', timeoutMs: 600000 },
-  'generate_model3d': { readOnly: false, destructive: false, concurrentSafe: false, needsApproval: true, riskLevel: 'medium', timeoutMs: 600000 },
-  'generate_html': { readOnly: false, destructive: false, concurrentSafe: false, needsApproval: true, riskLevel: 'low', timeoutMs: 2000 },
+  // W3-06（2026-12-07）：provider 投影别名（generate_*）已摘除——调度/完备性门/审批策略
+  // 统一按规范名查表（generate.image），投影名由 provider-tool-names.js 双向映射兜底。
   // ---- Result Studio 域：破坏性（串行 + 审批）----
   result_changeset_revert: { readOnly: false, destructive: true, concurrentSafe: false, needsApproval: true, riskLevel: 'high', timeoutMs: null },
   result_changeset_revert_in_context: { readOnly: false, destructive: true, concurrentSafe: false, needsApproval: true, riskLevel: 'high', timeoutMs: null },

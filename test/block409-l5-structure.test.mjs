@@ -59,7 +59,9 @@ test('L5-2 跨表锚：CONTRACTS ⊆ TOOL_METADATA（源码键扫描——regist
   // 与 k4 源码扫描同族口径；CONTRACTS 键 = '"name": "xxx"' 形态）
   const registrySrc = read('core/petri-server/agent-tools/registry.js');
   // 注意 [a-z0-9_]+：model3d 系含数字——[a-z_]+ 会在 '3' 断开（历史提取口径 bug 实测锚定）
-  const contractNames = [...registrySrc.matchAll(/^\s{2}([a-z0-9_]+): contract\(/gm)].map((m) => m[1]);
+  // W3-06（2026-12-07）：键名兼容带引号形态——generate.* 四工具的键是
+  // `'generate.image':`（规范名含点），裸标识符正则看不见它们 = 假 orphan。
+  const contractNames = [...registrySrc.matchAll(/^\s{2}(?:([a-z0-9_]+)|'([^']+)'):\s*contract\(/gm)].map((m) => m[1] || m[2]);
   const uniqueContracts = [...new Set(contractNames)];
   assert.ok(uniqueContracts.length >= 110, `CONTRACTS 规模 ${uniqueContracts.length}（[a-z_]+ 旧口径漏 12 个 model3d）`);
   // 跨表锚（登记制缺口）：12 个 model3d 契约缺 TOOL_METADATA = 真实债（L5-2 登记留痕，

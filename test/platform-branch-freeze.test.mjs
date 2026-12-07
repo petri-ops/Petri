@@ -195,6 +195,9 @@ const BASELINE = new Set([
   // 形态识别（本 helper 的功能本体=平台检测，检测器可注入单测钉住）；test-only，
   // 收敛到 platform-compat 无收益，登记即留痕。
   'test/helpers/bash-resolver.cjs',
+  // W3-01（2026-12-07）：block405 L1-6 权限位断言的 win32 显式 skip（process.platform
+  // 仅用于环境条件跳过的守卫条件，非产品面平台分支）。
+  'test/block405-l1-security.test.mjs',
 ]);
 
 function scan() {
