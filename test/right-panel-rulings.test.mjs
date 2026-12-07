@@ -22,13 +22,15 @@ test('HK-01-1：生成文件保留独立面板；workflow/evidence 从 core 注�
   assert.doesNotMatch(registry, /coreSurface\('evidence'/);
 });
 
-test('HK-01-2：workflow 能力并入 jobs 分支、evidence 并入 results 分支（能力不丢）', () => {
+test('HK-01-2：workflow 能力并入 jobs 分支、results/evidence 独立 tab 已退役（RS 面 retired 后由 item90 裁决接管）', () => {
   const jobs = right.slice(right.indexOf("tab === 'jobs'"), right.indexOf("tab === 'model3d'"));
   assert.match(jobs, /WorkflowRunsPanel/);
-  const results = right.slice(right.indexOf("tab === 'results'"), right.indexOf("tab === 'files'"));
-  assert.match(results, /EvidenceSurface/);
+  // W3-03（2026-12-07）：EvidenceSurface.tsx 与 results 独立 tab 均已随 item90 阶段二
+  // 删除（RS 前端独占面退役，owner 授权）——「evidence/workflow 不再是独立 tab」的
+  // 裁决语义由本断言与 RightPanel.test.tsx「never mounts EvidenceSurface」承接。
   assert.doesNotMatch(right, /tab === 'workflow'/);
   assert.doesNotMatch(right, /tab === 'evidence'/);
+  assert.doesNotMatch(right, /tab === 'results'/);
 });
 
 test('HK-01-3：菜单四组结构不变、组内去掉 workflow/evidence 两项', () => {
