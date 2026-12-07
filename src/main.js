@@ -890,7 +890,61 @@ registerGenUiSchemePrivileges();
 const { registerPackSchemePrivileges } = require("./main/pack-ui/scheme");
 registerPackSchemePrivileges();
 
-app.whenReady().then(main);
+// ── W5-09（repair-roadmap-2026-12-07）主进程进程级错误兜底 ──────────────
+// 缺陷：主进程此前无 uncaughtException/unhandledRejection 处理器，main() 链无 catch
+// ——未捕获 rejection 时不出窗、零落盘面，而单实例锁使再次启动只聚焦那个不存在的窗口。
+// 语义分档：
+//   uncaughtException = 同步落盘（main-errors.log，W5-07 同款 appendFileSync）+ 原生
+//     对话框 + app.quit()（受控失败，不假装活着——Node 语义下状态已不可信）；
+//   unhandledRejection = 同步落盘留痕、不退出（拒绝面可恢复；弹窗打断启动反而伤用户）。
+function mainProcessFatalLog(source, err) {
+  try {
+    const dataDir = process.env.PETRI_LOCAL_DATA_DIR
+      || path.join(app.getPath("userData"), "petri-dev-user-data");
+    fs.mkdirSync(dataDir, { recursive: true });
+    fs.appendFileSync(
+      path.join(dataDir, "main-errors.log"),
+      JSON.stringify({
+        time: new Date().toISOString(),
+        source,
+        message: String((err && err.message) || err),
+        stack: (err && err.stack) || null,
+      }) + "\n",
+    );
+  } catch { /* 落盘失败不再抛（处理器内，防递归） */ }
+}
+
+process.on("uncaughtException", (err) => {
+  mainProcessFatalLog("uncaughtException", err);
+  console.error("[desktop] uncaughtException:", (err && err.stack) || err);
+  try {
+    dialog.showErrorBox(
+      "格物 — 主进程遇到致命错误",
+      `发生未捕获异常，应用将退出以保护数据完整性。\n\n${String((err && err.message) || err).slice(0, 600)}\n\n详情见数据目录 main-errors.log。`,
+    );
+  } catch { /* 对话框失败不阻断退出 */ }
+  app.quit();
+});
+
+process.on("unhandledRejection", (reason) => {
+  mainProcessFatalLog("unhandledRejection", reason);
+  console.error("[desktop] unhandledRejection:", (reason && (reason.stack || reason.message)) || reason);
+});
+
+app.whenReady()
+  .then(main)
+  .catch((e) => {
+    // W5-09：main() 兜底 catch——boot 失败必须可见且退出（此前 rejection 无窗口无落盘）。
+    mainProcessFatalLog("main_boot_failed", e);
+    console.error("[desktop] main() boot failed:", (e && e.stack) || e);
+    try {
+      dialog.showErrorBox(
+        "格物 — 启动失败",
+        `应用启动流程失败，应用将退出。\n\n${String((e && e.message) || e).slice(0, 600)}\n\n详情见数据目录 main-errors.log。`,
+      );
+    } catch { /* 对话框失败不阻断退出 */ }
+    app.quit();
+  });
 
 // 必须在任何 webContents 创建前注册（模块加载期同步执行；main() 在 whenReady 后才创建窗口）。
 applyWebContentsHardening({ app, shell, log: console });

@@ -17,6 +17,30 @@ const { getCurrentG0Baseline } = require('../../shared-backend/g0-baseline');
 // 持锁到超时仍失败则如实抛出（fail-closed，不掩盖真实锁冲突）。
 const BUSY_RETRY_DELAYS_MS = Object.freeze([2000, 5000]);
 
+const logger = require('../logger');
+
+const DUPLICATE_COLUMN_RE = /duplicate column name/i;
+
+/**
+ * W5-14（repair-roadmap-2026-12-07）— DDL 单语句分级执行。
+ * 此前 tool_jobs 等整块 DDL 共用一个空 catch：块中途 BUSY/IOERR 会吞错并**跳过同块
+ * 剩余语句**（审查实测：存量库 ack_token 重复时 tool_jobs 缺 7 列、execution_targets
+ * 表不存在），而注释自己写着「不以吞错方式放行」。
+ * 分级语义：duplicate column = 幂等容错（存量库已加列即跳过）；其余错误记日志后
+ * **重抛**——transient BUSY 由 initSchemaWithBusyRetry 整体重试窗口覆盖，确定性失败
+ * 显式阻断启动（fail-closed），不再静默制造缺表/缺列的半成品 schema。
+ */
+function ddlStep(db, sql, label) {
+  try {
+    db.exec(sql);
+    return true;
+  } catch (e) {
+    if (e && DUPLICATE_COLUMN_RE.test(String((e && e.message) || ''))) return false;
+    logger.error(`[schema] DDL failed${label ? ` (${label})` : ''}: ${(e && e.message) || e} — sql=${String(sql).slice(0, 120)}`);
+    throw e;
+  }
+}
+
 function sleepSync(ms) {
   const shared = new SharedArrayBuffer(4);
   Atomics.wait(new Int32Array(shared), 0, 0, ms);
@@ -449,8 +473,9 @@ try {
 } catch {}
 
 // Migration: tool_jobs — 在线分析工具任务表（deseq2/go-kegg/...）
-try {
-  db.exec(`CREATE TABLE IF NOT EXISTS tool_jobs (
+// W5-14：整块共享空 catch 已退役——本块全部语句走 ddlStep 单语句分级（duplicate column
+// 容错，其余记日志重抛），块中途 BUSY/IOERR 不再静默跳过剩余语句制造半成品 schema。
+ddlStep(db, `CREATE TABLE IF NOT EXISTS tool_jobs (
     id TEXT PRIMARY KEY,
     user_id TEXT NOT NULL,
     tool_id TEXT NOT NULL,
@@ -464,28 +489,28 @@ try {
     completed_at BIGINT,
     error TEXT,
     conversation_id TEXT
-  )`);
-  db.exec('CREATE INDEX IF NOT EXISTS idx_tool_jobs_user ON tool_jobs(user_id)');
-  db.exec('CREATE INDEX IF NOT EXISTS idx_tool_jobs_status ON tool_jobs(status)');
-  db.exec('CREATE INDEX IF NOT EXISTS idx_tool_jobs_created ON tool_jobs(created_at)');
-  // TOOL_JOB_APPROVAL_v1（阶段2 Task3）：重操作 run_tool 强制确认列
-  try { db.exec('ALTER TABLE tool_jobs ADD COLUMN ack_token TEXT'); } catch {}
-  // harness M1（owner msg_8640320d302e）：ack_token 并发保护。
-  // 迁移前备份说明：本索引为幂等部分唯一索引（NULL 不参与），首次创建前请备份 petri.db；
-  // 若历史 DB 存在重复非空 ack_token，CREATE 会失败——需先人工去重，不以吞错方式放行。
-  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS uq_tool_jobs_ack_token ON tool_jobs(ack_token) WHERE ack_token IS NOT NULL');
-  try { db.exec('ALTER TABLE tool_jobs ADD COLUMN ack_status TEXT'); } catch {}
-  try { db.exec('ALTER TABLE tool_jobs ADD COLUMN ack_expires_at BIGINT'); } catch {}
-  // 7.3: project_id column for project-scoped tool jobs
-  try { db.exec('ALTER TABLE tool_jobs ADD COLUMN project_id TEXT'); } catch {}
-  try { db.exec('ALTER TABLE tool_jobs ADD COLUMN process_pid INTEGER'); } catch {}
-  try { db.exec('ALTER TABLE tool_jobs ADD COLUMN heartbeat_at BIGINT'); } catch {}
-  // BLOCK-135（PL-3 二刀）：分析级重试计数（0=未重试；瞬态判定策略见 helpers/tool-retry-policy.js）
-  try { db.exec('ALTER TABLE tool_jobs ADD COLUMN retry_count INTEGER NOT NULL DEFAULT 0'); } catch {}
-  try { db.exec('CREATE INDEX IF NOT EXISTS idx_tool_jobs_project ON tool_jobs(project_id)'); } catch {}
-  // BLOCK-57：远程执行目标（作业级 ExecutionTarget，本地永远是默认——列为 NULL 即本地路径）
-  try {
-    db.exec(`CREATE TABLE IF NOT EXISTS execution_targets (
+  )`, 'tool_jobs.create');
+ddlStep(db, 'CREATE INDEX IF NOT EXISTS idx_tool_jobs_user ON tool_jobs(user_id)', 'tool_jobs.idx_user');
+ddlStep(db, 'CREATE INDEX IF NOT EXISTS idx_tool_jobs_status ON tool_jobs(status)', 'tool_jobs.idx_status');
+ddlStep(db, 'CREATE INDEX IF NOT EXISTS idx_tool_jobs_created ON tool_jobs(created_at)', 'tool_jobs.idx_created');
+// TOOL_JOB_APPROVAL_v1（阶段2 Task3）：重操作 run_tool 强制确认列
+ddlStep(db, 'ALTER TABLE tool_jobs ADD COLUMN ack_token TEXT', 'tool_jobs.col.ack_token');
+// harness M1（owner msg_8640320d302e）：ack_token 并发保护。
+// 迁移前备份说明：本索引为幂等部分唯一索引（NULL 不参与），首次创建前请备份 petri.db；
+// 若历史 DB 存在重复非空 ack_token，CREATE 会失败——需先人工去重，不以吞错方式放行。
+// （W5-14：该失败现在会经 ddlStep 记日志并重抛，与注释语义一致。）
+ddlStep(db, 'CREATE UNIQUE INDEX IF NOT EXISTS uq_tool_jobs_ack_token ON tool_jobs(ack_token) WHERE ack_token IS NOT NULL', 'tool_jobs.uq_ack_token');
+ddlStep(db, 'ALTER TABLE tool_jobs ADD COLUMN ack_status TEXT', 'tool_jobs.col.ack_status');
+ddlStep(db, 'ALTER TABLE tool_jobs ADD COLUMN ack_expires_at BIGINT', 'tool_jobs.col.ack_expires_at');
+// 7.3: project_id column for project-scoped tool jobs
+ddlStep(db, 'ALTER TABLE tool_jobs ADD COLUMN project_id TEXT', 'tool_jobs.col.project_id');
+ddlStep(db, 'ALTER TABLE tool_jobs ADD COLUMN process_pid INTEGER', 'tool_jobs.col.process_pid');
+ddlStep(db, 'ALTER TABLE tool_jobs ADD COLUMN heartbeat_at BIGINT', 'tool_jobs.col.heartbeat_at');
+// BLOCK-135（PL-3 二刀）：分析级重试计数（0=未重试；瞬态判定策略见 helpers/tool-retry-policy.js）
+ddlStep(db, 'ALTER TABLE tool_jobs ADD COLUMN retry_count INTEGER NOT NULL DEFAULT 0', 'tool_jobs.col.retry_count');
+ddlStep(db, 'CREATE INDEX IF NOT EXISTS idx_tool_jobs_project ON tool_jobs(project_id)', 'tool_jobs.idx_project');
+// BLOCK-57：远程执行目标（作业级 ExecutionTarget，本地永远是默认——列为 NULL 即本地路径）
+ddlStep(db, `CREATE TABLE IF NOT EXISTS execution_targets (
       id TEXT PRIMARY KEY,
       alias TEXT NOT NULL,
       label TEXT DEFAULT '',
@@ -493,13 +518,11 @@ try {
       last_probe_json TEXT,
       last_probe_at BIGINT,
       status TEXT DEFAULT 'unprobed'
-    )`);
-  } catch {}
-  try { db.exec('ALTER TABLE tool_jobs ADD COLUMN execution_target_id TEXT'); } catch {}
-  try { db.exec('CREATE INDEX IF NOT EXISTS idx_tool_jobs_execution_target ON tool_jobs(execution_target_id)'); } catch {}
+    )`, 'execution_targets.create');
+ddlStep(db, 'ALTER TABLE tool_jobs ADD COLUMN execution_target_id TEXT', 'tool_jobs.col.execution_target_id');
+ddlStep(db, 'CREATE INDEX IF NOT EXISTS idx_tool_jobs_execution_target ON tool_jobs(execution_target_id)', 'tool_jobs.idx_execution_target');
   // 目标级运行时路径覆盖（{"r":"/abs/Rscript"}）——集群 module 系统 / 非 PATH 安装的运行时
-  try { db.exec('ALTER TABLE execution_targets ADD COLUMN runtime_json TEXT'); } catch {}
-} catch {}
+ddlStep(db, 'ALTER TABLE execution_targets ADD COLUMN runtime_json TEXT', 'execution_targets.col.runtime_json');
 
 // UX1G-1: bind persisted tool jobs to the conversation that authorized them.
 // Legacy jobs are backfilled only when exactly one scientific task in the same

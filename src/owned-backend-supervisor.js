@@ -23,6 +23,12 @@ function createOwnedBackendSupervisor({
   // 同样结果，重试链只会产出 30s 噪音循环（实机 749 次 boot）。命中名单 → 不排程
   // 重启，单行诚实日志。未传名单时行为逐字不变（旧调用方零漂移）。
   noRetryExitCodes,
+  // W5-11（repair-roadmap-2026-12-07）— 崩溃循环熔断：退避封顶后此前无限重启。
+  // 时间窗（默认 120s）内崩溃次数超阈值（默认 5）即熔断：停止排程重启、error 留痕
+  // 并触发 onCrashLoop 通知回调；stableAfterMs 稳定期清空窗口（恢复自动重启）。
+  crashWindowMs = 120_000,
+  maxCrashesInWindow = 5,
+  onCrashLoop = null,
 }) {
   if (!name || typeof spawnProcess !== "function") {
     throw new TypeError("name and spawnProcess are required");
@@ -34,6 +40,9 @@ function createOwnedBackendSupervisor({
   let stableTimer = null;
   let restartAttempt = 0;
   let shuttingDown = false;
+  // W5-11 熔断状态：崩溃时间戳窗口 + 熔断开启标志。
+  let crashTimes = [];
+  let circuitOpen = false;
 
   const clearTimer = (timer) => {
     if (timer !== null) cancel(timer);
@@ -52,6 +61,23 @@ function createOwnedBackendSupervisor({
 
   const scheduleRestart = (detail) => {
     if (shuttingDown || restartTimer !== null) return;
+    const now = Date.now();
+    // W5-11：滚动窗口计数崩溃；超阈值即熔断（不再排程重启）。
+    crashTimes = crashTimes.filter((t) => now - t < crashWindowMs);
+    crashTimes.push(now);
+    if (crashTimes.length > maxCrashesInWindow) {
+      circuitOpen = true;
+      restartAttempt += 1;
+      const message =
+        `[desktop] ${name} crash loop detected: ${crashTimes.length} exits within ` +
+        `${crashWindowMs}ms — circuit breaker OPEN, no further auto-restart. ` +
+        `Last exit: ${detail}. Restart the app (or fix the underlying failure) to clear.`;
+      warn(message);
+      if (typeof onCrashLoop === "function") {
+        try { onCrashLoop({ name, crashes: crashTimes.length, windowMs: crashWindowMs, lastDetail: detail }); } catch { /* 通知失败不阻断熔断 */ }
+      }
+      return;
+    }
     const delayMs = restartDelay();
     restartAttempt += 1;
     warn(`[desktop] ${name} stopped unexpectedly (${detail}); restarting in ${delayMs}ms`);
@@ -110,7 +136,15 @@ function createOwnedBackendSupervisor({
     stableTimer = clearTimer(stableTimer);
     stableTimer = schedule(() => {
       stableTimer = null;
-      if (processHandle === child && !child.killed) restartAttempt = 0;
+      if (processHandle === child && !child.killed) {
+        restartAttempt = 0;
+        // W5-11：稳定期（30s 存活）同时清空崩溃窗口；若曾熔断则自动恢复排程能力。
+        crashTimes = [];
+        if (circuitOpen) {
+          circuitOpen = false;
+          log(`[desktop] ${name} stable for ${stableAfterMs}ms — crash-loop circuit reset, auto-restart re-enabled`);
+        }
+      }
     }, stableAfterMs);
 
     return { ok: true, pid: child.pid };
@@ -138,6 +172,9 @@ function createOwnedBackendSupervisor({
       restartAttempt,
       restartScheduled: restartTimer !== null,
       shuttingDown,
+      // W5-11：熔断面进 supervisor 快照（harness-a5 supervisorHealthShape 可观测）。
+      circuitOpen,
+      crashesInWindow: crashTimes.length,
     }),
   };
 }

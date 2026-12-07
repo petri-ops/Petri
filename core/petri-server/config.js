@@ -21,6 +21,20 @@ const { getCoreEnv } = require('../shared-backend/config-helper');
 
 const _coreEnv = getCoreEnv();
 
+// W5-16（repair-roadmap-2026-12-07）— DB 路径解析：打包态（Electron 运行时树，backend
+// 经 ELECTRON_RUN_AS_NODE 启动时必带 resourcesPath）缺 PETRI_DB_PATH 显式报错，不回退
+// 到安装目录出厂库；dev（系统 Node，无 resourcesPath）保持既有 __dirname 回退契约。
+function _resolveDbPath() {
+  if (_coreEnv.dbPath) return _coreEnv.dbPath;
+  if (process.resourcesPath) {
+    throw new Error(
+      '[config] PETRI_DB_PATH 未设置：打包态拒绝回退到安装目录内的出厂库（只读且卸载时整目录删除）。' +
+      '请经 setupDesktopEnv 注入用户数据目录下的 petri.db 路径。',
+    );
+  }
+  return path.join(__dirname, 'petri.db');
+}
+
 const config = {
   // R Runtime 路径（桌面版内嵌 R 的根目录）
   // A-010: previously read process.env.PETRI_R_HOME directly with empty-string
@@ -51,7 +65,12 @@ const config = {
   // empty-string fallback is later defaulted in db.js if the env var
   // is unset (matches the historical contract — db.js handles the actual
   // filesystem fallback so callers can override with absolute paths).
-  dbPath: _coreEnv.dbPath || path.join(__dirname, 'petri.db'),
+  // W5-16（repair-roadmap-2026-12-07）：打包态回退改报错——`__dirname` 在打包态指向
+  // 安装目录内的出厂库（随包只读、卸载整目录删除），未继承 PETRI_DB_PATH 的调用方
+  // 静默打开它=登记表写进将删目录（审查实测缺陷面）。resourcesPath 在场=Electron
+  // 运行时树（打包 backend 经 ELECTRON_RUN_AS_NODE 启动时必带）；dev backend 是
+  // 系统 Node（无该全局），开发契约保持不变。
+  dbPath: _resolveDbPath(),
 
   // Timeouts
   runTimeoutMs: parseInt(process.env.R_RUN_TIMEOUT_MS || '30000', 10),

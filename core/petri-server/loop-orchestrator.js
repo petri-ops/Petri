@@ -30,6 +30,18 @@ const {
 } = require('../shared-backend/loop-controller');
 const { logError } = require('../shared-backend/error-log');
 const { decideIterationOutcome } = require('./helpers/loop-decision');
+
+// W5-18（repair-roadmap-2026-12-07）— 事件/状态路径静默 catch 有界计数留痕：
+// 此前 4 处裸 catch {} 完全无痕（终态恢复/解析/校验/修复策略选择），失败不可见。
+// 分级=留痕不阻断（这些路径本就是 best-effort 容错面），计数有界（首 3 次 + 每 20 次
+// warn 一行），不刷屏。
+let silentCatchCount = 0;
+function noteSilentCatch(where, e) {
+  silentCatchCount += 1;
+  if (silentCatchCount <= 3 || silentCatchCount % 20 === 0) {
+    console.warn(`[loop-orchestrator] silent-catch #${silentCatchCount} at ${where}: ${(e && e.message) || e}`);
+  }
+}
 // BLOCK-508 — agent 循环层 stall-resume：纯函数决策/去重/checkpoint，不碰 provider 层
 const {
   shouldResumeOnStall: shouldResumeStall508,
@@ -400,7 +412,7 @@ async function runLoop({
             json: JSON.stringify(resumed.record || {}),
             updatedAt: new Date().toISOString(),
           });
-        } catch {}
+        } catch (e) { noteSilentCatch('loop_resume_persist', e); }
       }
       _emit({
         event: 'loop_phase',
@@ -1299,7 +1311,7 @@ async function runLoop({
                   files: _extractArtifactFiles(parsed),
                 };
               }
-            } catch {}
+            } catch (e) { noteSilentCatch('tool_result_parse', e); }
           }
           const resultFailed = resultData.ok === false || Boolean(resultData.error);
           const status = jobTruth
@@ -1352,7 +1364,7 @@ async function runLoop({
             if (vr.overallStatus !== 'unavailable' || (vr.findings && vr.findings.length > 0)) {
               validatorResults.push({ ...vr, toolJobId: job.toolJobId, artifactName: artifact.name });
             }
-          } catch {}
+          } catch (e) { noteSilentCatch('validator_result_parse', e); }
         }
       }
 
@@ -1398,7 +1410,7 @@ async function runLoop({
               fallbackProvider: null,
             };
             repairAttempt = selectRepairStrategy(diagnosis, repairCtx);
-          } catch {}
+          } catch (e) { noteSilentCatch('repair_strategy_select', e); }
         }
       }
 

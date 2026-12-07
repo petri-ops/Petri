@@ -15,12 +15,22 @@ function newRid() {
   return `rid-${process.pid}-${Date.now().toString(36)}-${seq.toString(36)}`;
 }
 
+// W5-13（repair-roadmap-2026-12-07）：rid 时间轴全局 LRU 淘汰——此前 timelines 只进
+// 不出（每条 IPC 一个新 rid），实测 20 万次调用留存 137MB。2000 条 × 64 事件上限
+// ≈ 数 MB，诊断面足够（诊断包按 rid 重建，只有「最近」调用有意义）。
+const MAX_RIDS = 2000;
+
 function traceIpc({ rid, channel, phase, ok, durationMs, ...rest } = {}) {
   if (!rid) return;
   let events = timelines.get(rid);
   if (!events) {
     events = [];
     timelines.set(rid, events);
+    // Map 迭代序=插入序：首个键即最旧 rid，超容量删它（LRU 淘汰）。
+    if (timelines.size > MAX_RIDS) {
+      const oldest = timelines.keys().next().value;
+      if (oldest !== undefined) timelines.delete(oldest);
+    }
   }
   events.push({
     phase: String(phase || 'event'),
@@ -41,4 +51,4 @@ function clearTraces() {
   timelines.clear();
 }
 
-module.exports = { newRid, traceIpc, getTraceTimeline, clearTraces };
+module.exports = { newRid, traceIpc, getTraceTimeline, clearTraces, MAX_RIDS };

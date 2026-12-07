@@ -163,7 +163,10 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
       // +12）。纯写入在独立模块 incident-log.js + shared-backend/incident-fingerprint.js
       //（本文件只薄接线一行调用）；fail-soft 不阻断主链、零外发。按本测试纪律显式重锚留因，
       // 只减不增继续生效，真正拆分回收仍走蓝图 S4.1。
-      { file: 'core/petri-server/loop-orchestrator.js', anchor: 1674 },
+      // W5-18 重锚 1674→1685（+11）：事件/状态路径静默 catch 有界计数留痕——
+      // noteSilentCatch helper（计数器+首3/每20 有界 warn）+ 4 处裸 catch 分级接线
+      //（终态恢复持久化/工具结果解析/校验结果解析/修复策略选择）。
+      { file: 'core/petri-server/loop-orchestrator.js', anchor: 1685 },
       { file: 'core/petri-server/conversation-adapter.js', anchor: 465 },
     ];
     // 行数口径与 `wc -l` 一致（末行换行不额外计 1）。此前 readLines 用 split('\n').length，

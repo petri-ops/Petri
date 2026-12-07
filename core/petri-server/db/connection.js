@@ -68,6 +68,45 @@ module.exports.now = now;
 
 require('./schema').initSchemaWithBusyRetry(db); // BLOCK-328：SQLITE_BUSY 有界重试退避
 
+// ── W5-19（repair-roadmap-2026-12-07）petri.db 自动备份 ─────────────────
+// 此前无任何自动备份，而迁移含 DROP/重建（W5-05 只有迁移前一次性备份）。本装置：
+// boot + 每日一次在线备份（better-sqlite3 db.backup，一致性快照含 WAL），保留最近
+// AUTO_BACKUP_KEEP 份（同日幂等：当日文件在场即跳过）。失败 warn 不阻断启动。
+const fs = require('fs');
+
+function scheduleAutoBackup(dbHandle, { keep = 7, intervalMs = 24 * 60 * 60 * 1000 } = {}) {
+  // W5-19 注：本文件被子进程裸 require（stdout=结构化契约通道，BLOCK-330 装配顺序测试
+  // 直 parse stdout）——备份日志一律走 **stderr**（logger 的 info/warn 也写 stdout，
+  // 不能用），绝不污染 stdout。
+  const backupStderr = (msg) => process.stderr.write(`[db] ${msg}\n`);
+  const backupDir = path.join(process.env.PETRI_LOCAL_DATA_DIR || process.cwd(), 'backups');
+  const runBackup = async (trigger) => {
+    try {
+      fs.mkdirSync(backupDir, { recursive: true });
+      const stamp = new Date().toISOString().slice(0, 10);
+      const dest = path.join(backupDir, `petri.db.auto-${stamp}.bak`);
+      if (!fs.existsSync(dest)) {
+        await dbHandle.backup(dest);
+        backupStderr(`auto-backup (${trigger}) → ${path.basename(dest)}`);
+      }
+      const files = fs.readdirSync(backupDir)
+        .filter((f) => f.startsWith('petri.db.auto-'))
+        .sort();
+      while (files.length > keep) {
+        const oldest = files.shift();
+        try { fs.unlinkSync(path.join(backupDir, oldest)); } catch { /* 清理失败不阻断 */ }
+      }
+    } catch (e) {
+      console.warn(`[db] auto-backup failed (${trigger}):`, (e && e.message) || e);
+    }
+  };
+  void runBackup('boot');
+  const timer = setInterval(() => { void runBackup('daily'); }, intervalMs);
+  if (typeof timer.unref === 'function') timer.unref();
+}
+
+scheduleAutoBackup(db);
+
 function getDatabase() {
   return db;
 }

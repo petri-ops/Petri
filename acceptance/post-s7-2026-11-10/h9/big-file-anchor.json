@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "core/petri-server/loop-orchestrator.js",
-      "lines": 1673,
+      "lines": 1685,
       "sha256": "f443cfc9f4b8394cd9ab6d2c08e1e2cf7892464e7328babe43c3cd523fddb665",
       "missing": false
     },
@@ -29,7 +29,5 @@
       "missing": false
     }
   ],
-  "reanchorNotes": [
-    "W3-02（2026-12-07）重锚留因：loop-orchestrator.js 1658→1673（BLOCK-520 P1/P2 观测接线 goal-verifier 钩子与 ready-signal 快路径，授权交付 438ed96c/fc738bb20，随批漏重锚）；project-workspace.tsx 1105→1110（BLOCK-521 W2 视觉收敛，授权交付）；其余两文件行数未涨、仅指纹随批重打。增长均有授权归属，非失控膨胀。"
-  ]
+  "reanchorNotes": "W3-02（2026-12-07）重锚留因：loop-orchestrator.js 1658→1673（BLOCK-520 P1/P2 观测接线 goal-verifier 钩子与 ready-signal 快路径，授权交付 438ed96c/fc738bb20，随批漏重锚）；project-workspace.tsx 1105→1110（BLOCK-521 W2 视觉收敛，授权交付）；其余两文件行数未涨、仅指纹随批重打。增长均有授权归属，非失控膨胀。 W5-18（2026-12-07）loop-orchestrator 1673→1685：静默 catch 有界计数留痕（noteSilentCatch +11 行，loop-orchestrator-subdomains 同批重锚同因）。"
 }

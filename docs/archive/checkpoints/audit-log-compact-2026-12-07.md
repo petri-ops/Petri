@@ -38,3 +38,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-07T13:50:39.383Z -->
 | 🏁 **BLOCK-517 筐②走查批收口**：五腿全走查逐项独立提交（UI-702 7/7 / UI-699 5/5 / UI-698 5/5 / UI-697 5/5 / UI-694 7/7；欠账腿归人不翻 verified）+ 序列 2 九项批量拍板回写 + 序列 3 SUS 投放方案。test:changed 313/2（2 红=BLOCK-462 环境漂移族如实归属）、post-h9 186/186（knip 420 键）、lint 0 errors。提交链 `d1e988585`→`88b56f8eb`+收口批。 | 2026-11-24 | BLOCK-517 / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-07T14:50:45.823Z -->
+| 🏁 **BLOCK-512 本地可闭环清扫包收口（owner 经 Orca 转达主人「能干的都干完」）**：P1 web_fetch pin-IP 清偿（BLOCK-511 唯一遗留，pinned lookup 收口 DNS rebinding TOCTOU，10/10+33/33）、P2 bash 显式路径化（WSL launcher 假红收口）、P3 台账残留归位；test:changed 313/0，lint:ledger/EAR 存量红如实归属不凑绿。提交链 `56d3e258d`→`397a68601`+收口批。 | 2026-11-24 | BLOCK-512 / COMPLETED |

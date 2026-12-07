@@ -28,7 +28,9 @@ test('U-P6-SANDBOX：pack scheme privileges 含 supportFetchAPI + corsEnabled（
 test('U-P6-SANDBOX：privileges 注册仍先于 app ready（registerPackSchemePrivileges 时序契约）', () => {
   const main = fs.readFileSync(path.join(ROOT, 'src', 'main.js'), 'utf8');
   const privIdx = main.indexOf('registerPackSchemePrivileges()');
-  const readyIdx = main.indexOf('app.whenReady().then(main)');
+  // W5-09（2026-12-07）：main 链加兜底 catch（whenReady → then(main) → catch），
+  // 时序契约锚改为 whenReady 本体（privileges 仍必须先于它）。
+  const readyIdx = main.indexOf('app.whenReady()');
   assert.ok(privIdx > -1 && readyIdx > -1, '两个调用点都在');
   assert.ok(privIdx < readyIdx, 'registerPackSchemePrivileges 必须在 app.whenReady 之前');
 });

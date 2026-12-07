@@ -55,6 +55,9 @@ eval-reports/
 
 # Absorbed core (formerly vendor/petri-core submodule) — runtime/generated files.
 # node_modules/ and *.log are already ignored globally above; these are the
+# W5-19：petri.db 自动备份（boot/每日，运行时产物不入库）
+backups/
+
 # core-specific dev databases, caches, backups, and large demo datasets.
 core/r-server/petri.db*
 # BLOCK-109 P0 卫生清偿（2026-09-21）：运行时数据库整体退库（含 -shm/-wal），

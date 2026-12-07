@@ -237,9 +237,9 @@
       "path": "core/petri-server/loop-orchestrator.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 1673,
-      "bytes": 77722,
-      "sha256": "f443cfc9f4b8394cd9ab6d2c08e1e2cf7892464e7328babe43c3cd523fddb665"
+      "lines": 1685,
+      "bytes": 78546,
+      "sha256": "593847dc1c68c67fdfe89924f4ccb0f186c742b23b342c070f469e52df8a05cd"
     },
     {
       "path": "frontend/src/styles/custom.css",
@@ -378,6 +378,14 @@
       "sha256": "c1a69dfa6592d5b1cfaf78d1bae7fbdc019a821b5db5629423f211f4c387615d"
     },
     {
+      "path": "src/main.js",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 1009,
+      "bytes": 51612,
+      "sha256": "d65c69e4d245f6de4ea758364346bb2a7048e2b267f03d69389b5b2cdc59d9b7"
+    },
+    {
       "path": "frontend/src/components/workspace-panels/LeftPanel.tsx",
       "wave": "L0",
       "module": "auto-discovered",
@@ -400,14 +408,6 @@
       "lines": 972,
       "bytes": 36708,
       "sha256": "c81a0a06b01eaa87ac1dcc9fbee98db946783738c1ab6f36edb1a6cd175cc000"
-    },
-    {
-      "path": "src/main.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 955,
-      "bytes": 49081,
-      "sha256": "0299db6250528dd16dde1610e00d93f3d95e358d4a78a4afc7aa25a86f7a6dbf"
     },
     {
       "path": "frontend/src/components/copilot/toolActivity.ts",
@@ -594,7 +594,7 @@
       "sha256": "6919f71b28f189c23816b1572e26d1f8c100dff3ad8b683e707a542c63a4cb5b"
     }
   ],
-  "total": 86790,
+  "total": 86856,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1414,6 +1414,32 @@
       "to": {
         "lines": 955,
         "bytes": 49081
+      }
+    },
+    {
+      "path": "core/petri-server/loop-orchestrator.js",
+      "reason": "W5-18 静默 catch 有界计数留痕（noteSilentCatch +11 行，big-file-anchor 同批重锚同因）",
+      "date": "2026-12-07",
+      "from": {
+        "lines": 1673,
+        "bytes": 77722
+      },
+      "to": {
+        "lines": 1685,
+        "bytes": 78546
+      }
+    },
+    {
+      "path": "src/main.js",
+      "reason": "W5-09 主进程进程级错误兜底（uncaughtException/Rejection 处理器+main() 兜底 catch+fatal 落盘，+54 行）",
+      "date": "2026-12-07",
+      "from": {
+        "lines": 955,
+        "bytes": 49081
+      },
+      "to": {
+        "lines": 1009,
+        "bytes": 51612
       }
     }
   ]

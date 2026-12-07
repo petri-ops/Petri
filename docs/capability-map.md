@@ -2,7 +2,7 @@
 
 > **自动生成，勿手改**。生成器 `scripts/block357-capability-map.mjs`；
 > 数据源 `acceptance/functional-audit-2026-11-04/surface-matrix.json`（`scripts/functional-surface-audit.mjs` 产出）。
-> 矩阵生成时间：2026-11-24T12:40:12.224Z；覆盖 120 个工具、176 个 IPC 通道、295 个路由端点。
+> 矩阵生成时间：2026-12-07T11:58:14.371Z；覆盖 124 个工具、178 个 IPC 通道、310 个路由端点。
 
 ## 边界（先读这一段）
 
@@ -18,6 +18,7 @@
 | `agent-orchestration` | 任务编排与子智能体 | 10 | 10/10 |
 | `browser` | 浏览器操作 | 13 | 13/13 |
 | `computer` | 电脑使用（桌面控制） | 9 | 9/9 |
+| `generate` | generate | 4 | 4/4 |
 | `godot` | 游戏引擎桥 | 2 | 2/2 |
 | `knowledge` | 知识空间与检索 | 15 | 15/15 |
 | `mcp` | mcp | 1 | 1/1 |
@@ -45,10 +46,11 @@
 
 ## 当前已知限制（来自矩阵）
 
-- 功能面矩阵判定：**P1=0 / P2=0 / P3=3**（P1/P2 为阻断级，归零后才可宣称能力面自洽）。
-- P3 `route_endpoint_no_frontend_consumer` · 4 个端点：业务面前缀下后端已挂载、前端零引用（需分诊：待接线 or 退役）：GET /api/harness/plugin-audit, POST /api/harness/plugin-audit/append, GET /api/harness/
+- 功能面矩阵判定：**P1=0 / P2=0 / P3=4**（P1/P2 为阻断级，归零后才可宣称能力面自洽）。
+- P3 `route_endpoint_no_frontend_consumer` · 5 个端点：业务面前缀下后端已挂载、前端零引用（需分诊：待接线 or 退役）：GET /api/ai/usage-task, GET /api/harness/plugin-audit, POST /api/harness/plugin-audit/a
 - P3 `storage_read_never_written` · petri_token：3 处：getItem@frontend/src/components/copilot/copilotClient/apiBase.ts , getItem@frontend/src/components/copilot/copilotCo
 - P3 `storage_read_never_written` · petri.simplechat.extraRenderers：1 处：getItem@frontend/src/components/copilot/extraRenderers.tsx
+- P3 `storage_written_never_read` · petri-watermark-custom：1 处：removeItem@frontend/src/themes/watermarkPrefs.ts
 
 ## 怎么查更细
 
