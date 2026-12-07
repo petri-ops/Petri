@@ -547,10 +547,5 @@
     "no-unused-vars": {
       "count": 1
     }
-  },
-  "test/p6-inspect-decider.test.mjs": {
-    "no-unused-vars": {
-      "count": 1
-    }
   }
 }
