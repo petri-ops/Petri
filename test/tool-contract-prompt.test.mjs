@@ -2,12 +2,13 @@
  * conv 分析裁决②（owner msg_1d935cbef8a7）：system prompt 工具契约硬约束三条铁律。
  * HK-01：principles 静态段含 a) read→sha b) 长链分步验产物 c) 配置错误不重试。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/system-prompt.js'), 'utf8');
 
 const at = src.indexOf('const principles = [');

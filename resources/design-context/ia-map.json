@@ -1,81 +1,87 @@
 {
   "schemaVersion": 1,
   "generator": "node scripts/c53-ia-map.mjs",
-  "sourceCommit": "3f4e63440fb3a62636aad800e36aaa01ca879071",
-  "generatedAt": "2026-11-21T00:02:59.196Z",
+  "sourceCommit": "63bef0ac4788af3be06aaef3fcb62242e909fe19",
+  "generatedAt": "2026-12-07T06:24:09.130Z",
   "note": "模型可读 IA 映射；由 collector 从 App.tsx 现读路由派生，被 test/c53-ia-map.test.mjs 锚定。",
   "routes": [
     {
       "path": "/",
       "component": "WelcomePage",
       "surface": "main",
-      "sourceLine": 216
+      "sourceLine": 217
     },
     {
       "path": "/projects",
       "component": "HomePage",
       "surface": "main",
-      "sourceLine": 217
+      "sourceLine": 218
     },
     {
       "path": "/extensions",
       "component": "ExtensionsPage",
       "surface": "main",
-      "sourceLine": 220
+      "sourceLine": 221
     },
     {
       "path": "/settings",
       "component": "SettingsPage",
       "surface": "main",
-      "sourceLine": 224
+      "sourceLine": 225
     },
     {
       "path": "/knowledge",
       "component": "KnowledgePage",
       "surface": "main",
-      "sourceLine": 227
+      "sourceLine": 228
+    },
+    {
+      "path": "/overview",
+      "component": "OverviewPage",
+      "surface": "main",
+      "sourceLine": 229
     },
     {
       "path": "/review",
       "component": "ReviewModePage",
       "surface": "main",
-      "sourceLine": 229
+      "sourceLine": 231
     },
     {
       "path": "/project/:projectId/results",
       "component": "LegacyResultsRedirect",
       "surface": "main",
-      "sourceLine": 233
+      "sourceLine": 235
     },
     {
       "path": "/project/:projectId/*",
       "component": "ProjectWorkspace",
       "surface": "main",
-      "sourceLine": 236
+      "sourceLine": 238
     },
     {
       "path": "/window/terminal/:sessionId",
       "component": "TerminalWindowPage",
       "surface": "window",
-      "sourceLine": 287
+      "sourceLine": 289
     },
     {
       "path": "/window/command-center",
       "component": "CommandCenterPage",
       "surface": "window",
-      "sourceLine": 288
+      "sourceLine": 290
     },
     {
       "path": "/window/side-chat",
       "component": "SideChatWindowPage",
       "surface": "window",
-      "sourceLine": 289
+      "sourceLine": 291
     },
     {
       "path": "/window/rail",
       "component": "RailPage",
       "surface": "window",
-      "sourceLine": 290
+      "sourceLine": 292
     }
   ],
   "redirects": [
@@ -83,25 +89,25 @@
       "from": "/skills",
       "to": "/extensions?tab=domain-skills",
       "surface": "main",
-      "sourceLine": 221
+      "sourceLine": 222
     },
     {
       "from": "/plugins",
       "to": "/extensions?tab=domain-plugins",
       "surface": "main",
-      "sourceLine": 222
+      "sourceLine": 223
     },
     {
       "from": "*",
       "to": "/",
       "surface": "main",
-      "sourceLine": 238
+      "sourceLine": 240
     },
     {
       "from": "*",
       "to": "/",
       "surface": "window",
-      "sourceLine": 291
+      "sourceLine": 293
     }
   ],
   "highFrequencyPaths": [

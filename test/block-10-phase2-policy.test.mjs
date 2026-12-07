@@ -16,6 +16,9 @@ import { createRequire } from 'node:module';
 import test from 'node:test';
 
 const require = createRequire(import.meta.url);
+import { bootstrapTestDb } from './helpers/bootstrap-db.mjs';
+// W3-04：后端模块在 require/加载期即打开默认库——先自举迁移临时库（no such table: projects 根修）。
+bootstrapTestDb();
 
 const {
   effectiveOperation,

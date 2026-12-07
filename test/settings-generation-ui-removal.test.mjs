@@ -2,12 +2,13 @@
  * 迭代③终裁 HK-01（owner msg_4639d2fea3a9）：设置页移除整个「默认偏好/意图」区，
  * 自动档为唯一形态（env 后门与 generation 键兼容读取仍在、reasoning 分区保留）。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const panel = fs.readFileSync(path.join(ROOT, 'frontend/src/components/desktop/DesktopSettingsPanel.tsx'), 'utf-8');
 
 test('HK-01-1：设置页不再挂载默认偏好/意图区块（零 UI 入口）', () => {

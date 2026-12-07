@@ -1,4 +1,5 @@
 /** BLOCK-372（NSO Batch-1 / F-20）— revision 链哈希契约。 */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -7,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { computeRevisionChainHash } = require('../core/shared-backend/result-studio-contracts.js');
 
 const rev = (id, ordinal, outputHash, createdAt) => ({

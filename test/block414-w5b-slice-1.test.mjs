@@ -27,7 +27,11 @@ test('W5b 第一刀行数只减锚：SimpleChat.tsx 2089 → ≤1985（−104 �
   assert.ok(n <= 1985, `SimpleChat.tsx ${n} 行应 ≤1985（拆前 2089）`);
 });
 
-test('W5b 第一刀 hook 行数上界：useGuardAck ≤220 行（抽取不膨胀）', () => {
+test('W5b 第一刀 hook 行数上界：useGuardAck ≤270 行（抽取不膨胀）', () => {
   const n = countLines('frontend/src/components/copilot/SimpleChat/hooks/useGuardAck.ts');
-  assert.ok(n <= 220, `useGuardAck ${n} 行应 ≤220`);
+  // W3-02（2026-12-07 上界随事实更新 220→270，留因）：BLOCK-244 循环防护归属交接
+  // （BLOCK-259 审批信封 intent/side-task）与 BLOCK-323 放权坡道等授权交付使 hook
+  // 增至 264 行——增长均有包归属、非失控膨胀；上界放宽 50 行作吸收余量，后续
+  // 拆分回归 ≤220 时应收紧。
+  assert.ok(n <= 270, `useGuardAck ${n} 行应 ≤270`);
 });

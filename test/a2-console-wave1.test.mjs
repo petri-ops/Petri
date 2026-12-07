@@ -6,13 +6,14 @@
  *   logger 单源路径真实可解析；绝对不动面（agent-runner / error-log / 注释默认值）保持原计数；
  *   console ratchet 无增长。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { checkCounts, scan } from '../scripts/console-ratchet.mjs';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf-8');
 const consoleCount = (src) => (src.match(/console\./g) || []).length;
 

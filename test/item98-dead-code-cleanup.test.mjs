@@ -2,11 +2,12 @@
  * item98 Wave 0B HK-01 — 纯死代码清理：routes/_helpers 5 死文件、RS background/lineage 残留、
  * 重复 /api/health 注册。红测先行：先钉「应删文件仍存在 / 重复注册仍在」，删除后转绿。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 

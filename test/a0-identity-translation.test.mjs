@@ -19,6 +19,15 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MATERIAL = path.join(ROOT, 'acceptance/a0-identity-translation/decision-material.json');
 const SCHEMA = path.join(ROOT, 'acceptance/a0-identity-translation/schema.json');
 
+// W3-01（2026-12-07）：品牌真源 `petri-logo-concepts_assets/` 属**本地未跟踪用户资产**
+// （BLOCK-522 计划 §非范围明文；gate:user-assets 守护其不入库）——只存在于采集机。
+// 资产缺席的检出上，本消费测试按环境条件显式 skip（留因），不判红：契约本身
+// （材料派生自读数、篡改 fail-closed）在资产在场的机器上照常锚定。
+const OWNER_ASSETS_PRESENT = fs.existsSync(path.join(ROOT, 'petri-logo-concepts_assets'));
+const skipReason = OWNER_ASSETS_PRESENT
+  ? undefined
+  : '品牌真源为本地未跟踪用户资产（gate:user-assets 守护不入库），本检出无该资产目录——环境条件跳过，非契约失败';
+
 const ownGet = (obj, key) => Object.entries(obj).find(([k]) => k === key)?.[1];
 
 describe('A0 身份转译决策材料完整性（HK-01）', () => {
@@ -36,7 +45,7 @@ describe('A0 身份转译决策材料完整性（HK-01）', () => {
     assert.equal(check.ok, true, `完整性: ${check.issues.join('; ')}`);
   });
 
-  it('逐读数现读一致（collectIdentityTranslation 重算与落盘深等）', () => {
+  it('逐读数现读一致（collectIdentityTranslation 重算与落盘深等）', { skip: skipReason }, () => {
     const m = JSON.parse(fs.readFileSync(MATERIAL, 'utf8'));
     const fresh = collectIdentityTranslation(ROOT);
     for (const id of READING_IDS) {

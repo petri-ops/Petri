@@ -1,16 +1,15 @@
 {
-  "generatedAt": "2026-12-01T08:59:26.561Z",
+  "generatedAt": "2026-12-07T06:21:45.262Z",
   "ledger": "docs/ui-productization-audit.md",
   "sections": 539,
   "uniqueIds": 530,
   "counts": {
     "blocked": 18,
-    "live-missing": 27,
+    "live-missing": 28,
     "verified": 480,
-    "closed": 13,
-    "unknown": 1
+    "closed": 13
   },
-  "debt": 45,
+  "debt": 46,
   "liveMissing": [
     {
       "id": "UI-728",
@@ -76,6 +75,11 @@
       "id": "UI-730",
       "deps": [],
       "title": "模型接口面板清理——识图角色退役 + 向量配置迁知识空间（2026-11-26 **in_progress**；代码完成，实机待 owner 重试）"
+    },
+    {
+      "id": "UI-732",
+      "deps": [],
+      "title": "生成参数意图化——意图预设 + 任务感知自动参数（2026-11-26 **in_progress（行为面交付 + owner 终裁在案 msg_4639d2fea3a9 / ms"
     },
     {
       "id": "UI-734",
@@ -258,8 +262,6 @@
       "title": "三栏分隔线统一（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
     }
   ],
-  "unknown": [
-    "UI-732"
-  ],
+  "unknown": [],
   "duplicateOpenIds": []
 }

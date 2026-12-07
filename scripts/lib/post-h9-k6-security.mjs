@@ -65,7 +65,9 @@ export function collectWindowFiles(root = ROOT) {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) walk(p);
-      else if (e.name.endsWith('.js') && /new BrowserWindow\(/.test(fs.readFileSync(p, 'utf8'))) out.push(path.relative(root, p));
+      // W3-05（K-27）：归一 posix 斜杠——Windows 上 path.relative 产出反斜杠，与名单里
+      // 的正斜杠路径 includes 比对永不命中 → missing/stale 假漂移（同 block351-ear 先例）。
+      else if (e.name.endsWith('.js') && /new BrowserWindow\(/.test(fs.readFileSync(p, 'utf8'))) out.push(path.relative(root, p).split(path.sep).join('/'));
     }
   };
   walk(path.join(root, 'src'));

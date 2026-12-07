@@ -97,17 +97,17 @@
     ]
   },
   "uiDebt": {
-    "sections": 512,
-    "uniqueIds": 503,
-    "debt": 28,
-    "liveMissing": 14,
-    "blocked": 14,
-    "verified": 471,
+    "sections": 539,
+    "uniqueIds": 530,
+    "debt": 46,
+    "liveMissing": 28,
+    "blocked": 18,
+    "verified": 480,
     "closed": 13,
     "ceilingCrossCheck": {
-      "liveMissing": 14,
-      "blocked": 14,
-      "total": 28
+      "liveMissing": 28,
+      "blocked": 18,
+      "total": 46
     },
     "consistent": true
   },

@@ -3,12 +3,13 @@
  * （resolveResource('icons',...) 在 packaged 下指向 process.resourcesPath/icons/）。
  * HK-01：afterPack 复制 icons/ 全套到 Resources + tray 候选文件在源目录存在。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const afterPack = fs.readFileSync(path.join(ROOT, 'build/afterPack.js'), 'utf8');
 const shell = fs.readFileSync(path.join(ROOT, 'src/main/desktop-shell.js'), 'utf8');
 

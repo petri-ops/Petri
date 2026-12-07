@@ -3,6 +3,7 @@
  * owner 裁决 msg_ac7093fe2a26：单一 ChangeSet/Revision Truth、不新增第二套 enrichment 工具、
  * 不放宽 cohort 安全门、legacyAutoAdopt 默认关。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('W1 HK-01：cohort 决策 helper 存在，默认 candidate（不自动 current），legacyAutoAdopt 显式开启才回溯旧行为', () => {
   const f = path.join(ROOT, 'core/shared-backend/result-enrichment-cohort.js');

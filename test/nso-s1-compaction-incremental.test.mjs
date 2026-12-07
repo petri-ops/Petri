@@ -14,6 +14,7 @@
  *  3. covers_rowid 单调推进、原文红线不变、视图投影正确。
  *  4. 后台压缩失败 → 会话当前主任务 task_events 追加 compaction_failed{reason}（seq=last+1）。
  */
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -22,7 +23,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const resolve = (p) => require('node:path').resolve(require('node:path').dirname(new URL(import.meta.url).pathname), '..', p);
+const resolve = (p) => require('node:path').resolve(require('node:path').dirname(fileURLToPath(import.meta.url)), '..', p);
 
 const USER_ID = 'user-s1-compaction';
 const CONV = 'conv-s1-compaction';

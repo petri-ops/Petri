@@ -2,12 +2,13 @@
  * 试用反馈⑥（owner msg_baec84bd5c5a）：摘要浮卡左缘灰色竖线清理——
  * 保拖拽（10px 命中区 + col-resize），常态不可见，hover 极淡反馈供发现性。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const css = fs.readFileSync(
   path.join(ROOT, 'frontend/src/components/workspace-panels/FloatCardResizer.module.css'), 'utf8',
 );

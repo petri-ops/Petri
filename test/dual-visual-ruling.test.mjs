@@ -3,12 +3,13 @@
  * B：左右栏 tint color-mix 派生、中栏纯 --petri-bg-surface、零新 token；
  * A：agent avatar 用 petri 品牌缩略（Icon name）、用户侧 user 不动、Icon 有 petri mark。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const css = read('frontend/src/pages/project-workspace.module.css');
 const row = read('frontend/src/components/copilot/SimpleChat/SimpleChatMessageRow.tsx');

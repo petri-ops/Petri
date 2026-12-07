@@ -9,13 +9,14 @@
  *
  * fail-fast 契约：未注册就 get = 抛错（宁可显式失败，不静默 undefined）。
  */
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireFrom = (rel) => require(path.join(ROOT, rel));
 
 // HK-86-5 要真加载组合根（agent-runner 加载链会 prepare projects 表）——同 mcp-tool-registry

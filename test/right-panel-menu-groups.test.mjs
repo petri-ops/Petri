@@ -2,12 +2,13 @@
  * 右侧栏审计（owner msg_26327e7a3def）无争议项：工具菜单四组呈现，入口不丢。
  * HK-01：15 core + 2 host 全在菜单、分组覆盖全部、组内顺序不变、渲染含组标题。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const registry = read('frontend/src/lib/workSurface/registry.ts');
 const title = read('frontend/src/pages/project-workspace/useWorkspaceTitleBar.ts');

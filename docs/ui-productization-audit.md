@@ -7070,7 +7070,7 @@ EVO-3 收口时 deferred 的前端证据面板转正（用户发令「冲」）�
 - **验证**：HK-01 纯函数 3/3 + 容器 2/2（老配置读取不丢、保存只改两字段）+ auto-model 6/6 + 邻域 KnowledgeSpacePanel 9/9 + global-pages/EmbeddingRoleBinding 全绿；types/lint(0 error)/arch/frontend-deps/ts-syntax/arch-cycles/code-size/docs/ui 全绿。
 - **诚实边界**：只动配置 UI 归属——embedding provider/回退链/DB schema 零变化、BLOCK-518 语义不回退、老用户配置不丢（同一 `model_role_bindings` 键 + 原样透传其它字段）。观感零代签 pending_human_eye，待 owner 实机重试确认。G0 永久 maintained · G1 进行中。
 
-## UI-732: 生成参数意图化——意图预设 + 任务感知自动参数（2026-11-26 **完成·终形态=全自动**；设置 UI 已撤，owner 终裁 msg_4639d2fea3a9）
+## UI-732: 生成参数意图化——意图预设 + 任务感知自动参数（2026-11-26 **in_progress（行为面交付 + owner 终裁在案 msg_4639d2fea3a9 / msg_b8392b7ee460；观感零代签待过目）·终形态=全自动**；设置 UI 已撤）
 
 - **来源**：owner 试用反馈③升级（msg_0604663bd2f3 / 裁决 msg_b9d146535752）：「大部分用户并不清楚这个有什么用处，我觉得这 agent 应该自动化处理」——行，按推荐 A 执行。
 - **变化面**：①新增 `core/petri-server/helpers/generation-intent.js`（策展四档常量 precise0.2/balanced0.4/creative0.8/longform 预算自适应；本地规则关键词判定，agent 不可自写参数/无写入口）；②`ai-settings.js getGenerationDefaults(context)` 增三层优先级链（env>intentPreset>旧 generation 裸值>自动档），无 context 走原路径零突变；③`agent-runner.js` 带 latestUserText/taskKind 上下文注入；④`GenerationDefaultsPanel` 裸滑杆→意图选择（写 generation.intentPreset，oneOf 注册于 config-schema + save 白名单）；⑤GET `/ai/generation-defaults` 回传 intentPreset。

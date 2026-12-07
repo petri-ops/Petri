@@ -2,12 +2,13 @@
  * harness M 系列（owner msg_8640320d302e）：M2 工具重试默认 0→1 + M5 AI_PRICING 扩容。
  * HK-01：行为变化的红绿断言。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 test('HK-01-M2：未设 env 时工具重试默认 1（原为 0=重试关闭）', () => {

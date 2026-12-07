@@ -3,12 +3,13 @@
  * generate.image/video/model3d 通用签名（provider 无关→artifact 描述符），单点接入既有 tool-defs。
  * HK-01：三定义存在、零 provider 硬编码、返回 artifact 描述符语义、无第三 registry。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs/generate.js'), 'utf8');
 
 test('HK-01-1：三个 provider 无关生成工具定义齐备', () => {

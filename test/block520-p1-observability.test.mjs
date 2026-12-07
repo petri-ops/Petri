@@ -3,6 +3,7 @@
  * OB-002 IPC trace 贯穿 / OB-003 进程内 metrics + /api/_internal/metrics /
  * OB-005 health 四端点同 shape（readiness/liveness）。零新依赖。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const METRICS = path.join(ROOT, 'core/shared-backend/metrics.js');
 const HEALTH = path.join(ROOT, 'core/shared-backend/health.js');

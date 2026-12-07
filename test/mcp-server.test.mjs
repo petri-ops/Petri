@@ -6,6 +6,9 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { bootstrapTestDb } from './helpers/bootstrap-db.mjs';
+// W3-04：后端模块在 require/加载期即打开默认库——先自举迁移临时库（no such table: projects 根修）。
+bootstrapTestDb();
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SERVER_PATH = resolve(__dirname, '..', 'src', 'mcp-server.js');

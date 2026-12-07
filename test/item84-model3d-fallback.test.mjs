@@ -3,6 +3,7 @@
  * 只读核真证据：conv_4459b1f7-b7e 中 Ark key 可用（image/video 成功），
  * model3d 失败是 referenceArtifactId 退化成文生 + 模型不可用，非凭据缺失。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
@@ -12,7 +13,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require_ = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 // generate-tools 经 registry 触发 DB 初始化——自举临时库（同既有 agent 测试口径）。

@@ -2,12 +2,13 @@
  * owner msg_5523f9e5c8aa 裁决A：模型接口面板加可视 Ark 条目（与 DeepSeek 同构）。
  * HK-01：provider 在用户可配置集合内（否则被面板过滤）、credentialId 派生 'ark'、key 不回显形态。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const opts = fs.readFileSync(path.join(ROOT, 'frontend/src/lib/model-provider-options.ts'), 'utf8');
 const types = fs.readFileSync(path.join(ROOT, 'frontend/src/components/desktop/DesktopSettingsPanel/model-types.ts'), 'utf8');
 const panel = fs.readFileSync(path.join(ROOT, 'frontend/src/components/desktop/DesktopSettingsPanel.tsx'), 'utf8');

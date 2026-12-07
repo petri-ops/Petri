@@ -2,12 +2,13 @@
  * 试用反馈④后续（owner msg_890b2d097359）：CDP 实证 z=4000 全屏透明瞬态层吞掉 z=1000 右键菜单点击。
  * HK-01：右键菜单层级提升到全局最高浮层档（--petri-z-toast=10000），高于任何瞬态层。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const left = fs.readFileSync(path.join(ROOT, 'frontend/src/components/workspace-panels/LeftPanel.tsx'), 'utf8');
 
 function menuStyle() {

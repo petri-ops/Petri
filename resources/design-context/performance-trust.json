@@ -3,8 +3,8 @@
   "id": "petri-performance-trust-contract",
   "kind": "model-readable-performance-trust",
   "generatedBy": "node scripts/c53-performance-trust.mjs",
-  "sourceCommit": "3f4e63440fb3a62636aad800e36aaa01ca879071",
-  "generatedAt": "2026-11-21T00:02:59.304Z",
+  "sourceCommit": "63bef0ac4788af3be06aaef3fcb62242e909fe19",
+  "generatedAt": "2026-12-07T06:24:09.325Z",
   "derivedFrom": [
     "frontend/src/components/copilot/gen-ui/referencesStreaming.ts + references.ts（BLOCK-466 流式投影）",
     "frontend/src/components/copilot/SimpleChat/SimpleChatMessageRow.tsx + .test.tsx（BLOCK-154 memo）",
@@ -42,9 +42,9 @@
     "trustCells": 12,
     "complete": true,
     "evidence": {
-      "roleAlert": 94,
-      "roleStatus": 58,
-      "ariaBusy": 3,
+      "roleAlert": 95,
+      "roleStatus": 55,
+      "ariaBusy": 4,
       "ariaLive": 13
     },
     "cells": 32

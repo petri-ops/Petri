@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "kind": "c53-performance-trust",
   "capability": "block474-c53-p5-performance-trust",
-  "sourceCommit": "3f4e63440fb3a62636aad800e36aaa01ca879071",
-  "platform": "darwin-arm64",
+  "sourceCommit": "63bef0ac4788af3be06aaef3fcb62242e909fe19",
+  "platform": "win32-x64",
   "command": "node scripts/c53-performance-trust.mjs",
-  "generatedAt": "2026-11-21T00:02:59.304Z",
+  "generatedAt": "2026-12-07T06:24:09.325Z",
   "evidenceClass": "mechanical-gate",
   "verdict": "measured",
   "humanEyeEquivalent": false,
@@ -23,7 +23,7 @@
       },
       "source": "referencesStreaming.ts + references.ts + references-streaming.test.ts",
       "command": "node scripts/c53-performance-trust.mjs",
-      "capturedAt": "2026-11-21T00:02:59.265Z"
+      "capturedAt": "2026-12-07T06:24:09.228Z"
     },
     "memoBoundary": {
       "value": {
@@ -35,7 +35,7 @@
       },
       "source": "SimpleChatMessageRow.tsx + .test.tsx（BLOCK-154）",
       "command": "node scripts/c53-performance-trust.mjs",
-      "capturedAt": "2026-11-21T00:02:59.265Z"
+      "capturedAt": "2026-12-07T06:24:09.228Z"
     },
     "sseResume": {
       "value": {
@@ -50,23 +50,23 @@
       },
       "source": "m4-sse-real-endpoint.test.mjs + lib-sse-frames.mjs（M55）",
       "command": "node scripts/c53-performance-trust.mjs",
-      "capturedAt": "2026-11-21T00:02:59.265Z"
+      "capturedAt": "2026-12-07T06:24:09.228Z"
     },
     "trustStateMachine": {
       "value": {
         "trustCells": 12,
         "complete": true,
         "evidence": {
-          "roleAlert": 94,
-          "roleStatus": 58,
-          "ariaBusy": 3,
+          "roleAlert": 95,
+          "roleStatus": 55,
+          "ariaBusy": 4,
           "ariaLive": 13
         },
         "cells": 32
       },
       "source": "ui-design-a11y.mjs STATE_MATRIX + frontend/src TSX 全源",
       "command": "node scripts/c53-performance-trust.mjs",
-      "capturedAt": "2026-11-21T00:02:59.265Z"
+      "capturedAt": "2026-12-07T06:24:09.228Z"
     },
     "renderSkeleton": {
       "value": {
@@ -80,7 +80,7 @@
       },
       "source": "GenUiMessageContent.tsx + .streaming.test.tsx（BLOCK-466）",
       "command": "node scripts/c53-performance-trust.mjs",
-      "capturedAt": "2026-11-21T00:02:59.265Z"
+      "capturedAt": "2026-12-07T06:24:09.228Z"
     },
     "humanEyeSlots": {
       "value": {
@@ -95,7 +95,7 @@
       },
       "source": "UI 台账 pending_human_eye（观感零代签）",
       "command": "node scripts/c53-performance-trust.mjs",
-      "capturedAt": "2026-11-21T00:02:59.265Z"
+      "capturedAt": "2026-12-07T06:24:09.228Z"
     }
   }
 }

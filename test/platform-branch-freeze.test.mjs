@@ -181,6 +181,11 @@ const BASELINE = new Set([
   // 测试据平台取值是断言语义本身，不是产品面平台分支。
   'test/block330-db-require-order.test.mjs',
   'test/dev-verify.test.mjs',
+  // W3-06（MAIN-GREEN 系 2026-12-07 补登）：更新链契约测以 process.platform 派生断言值
+  // （Windows updater 语义 = win32 分支的存在性证明本身；macOS updater 同型），非产品面
+  // 平台分支——测试据平台取值与 block330 同理，登记即留痕。
+  'test/ui705-update-pill.test.mjs',
+  'test/windows-release-updater.test.mjs',
   'test/block63-sidecar-contract.test.mjs', // BLOCK-375 S0：win32 sidecar 套件平台门（skip 可见带指引）
   'test/block63-sidecar-tools.test.mjs', // BLOCK-375 S0：同上
   // BLOCK-457 — keychain 事故门（BLOCK-414 沿袭）的平台护栏：process.platform 仅用于

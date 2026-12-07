@@ -9,6 +9,7 @@
  *   - 策略模块（shared-backend/db-connection-policy.js）：不得再出现与两处现状矛盾的
  *     foreign_keys 开关声明（基础 pragma 集合刻意不含 FK，注释记录分歧现状）。
  */
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -17,7 +18,7 @@ import os from 'node:os';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('S2-G08 后端连接 foreign_keys=OFF（BLOCK-372 裁决落地，源码钉）', () => {
   const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/db/connection.js'), 'utf8');

@@ -42,7 +42,7 @@ for (const f of walkFiles(path.join(ROOT, 'test'))) {
   for (const m of src.matchAll(/acceptance\/[A-Za-z0-9_-]+/g)) {
     prefix.add(m[0]);
   }
-  if (exact.size || prefix.size) testRefs.push({ test: path.relative(ROOT, f), exact, prefix });
+  if (exact.size || prefix.size) testRefs.push({ test: path.relative(ROOT, f).split(path.sep).join('/'), exact, prefix });
 }
 
 // 2) impact-map 规则
@@ -55,9 +55,11 @@ const ruleFor = (rel) => (impact.rules || [])
   }))
   .map((r) => r.id);
 
-// 3) acceptance 全量文件（分母）
-const all = walkFiles(path.join(ROOT, 'acceptance'))
-  .map((f) => path.relative(ROOT, f).replaceAll('\\', '/'))
+// 3) acceptance 全量文件（分母）。W3-13（2026-12-07）：改为**已跟踪文件**（git ls-files）
+//    ——原磁盘遍历把 gitignored 本地产物计入，任何全新检出必漂移（与 block351-ear.mjs 同口径）。
+import { execFileSync } from 'node:child_process';
+const all = execFileSync('git', ['ls-files', 'acceptance'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 })
+  .toString('utf8').split(/\r?\n/).filter(Boolean)
   .filter((rel) => !/(^|\/)(README[^/]*|\.DS_Store)$/i.test(rel));
 
 // 4) 逐文件判定

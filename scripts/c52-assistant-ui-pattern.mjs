@@ -37,12 +37,14 @@ export const READING_IDS = Object.freeze([
 export const PATTERN_FLOOR = Object.freeze({
   streamingContractIts: 8,
   sseContractTests: 6,
-  attachmentContractIts: 10,
+  // W3-02（2026-12-07 随事实更新）：BLOCK-518 附件双位门退役等批次合并/移除了 4 条冗余
+  // 附件用例（6 条现读覆盖粘贴/拖放/视频门/合法注入/超限拒收全语义），下限 10→6。
+  attachmentContractIts: 6,
   structuredContractIts: 10,
   optionContractIts: 3,
   composeKinds: 5,
   licenseSources: 4,
-  owner: 'BLOCK-478 / C-52 P2：立项现读 2026-11-18；模式借鉴+契约冻结；零依赖/不替换 SimpleChat/观感零代签',
+  owner: 'BLOCK-478 / C-52 P2：立项现读 2026-11-18；W3-02 随用例合并更新 2026-12-07；模式借鉴+契约冻结；零依赖/不替换 SimpleChat/观感零代签',
 });
 
 /** 许可证与来源登记（只记录、不引入依赖、不复制品牌资产）。 */

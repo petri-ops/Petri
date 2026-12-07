@@ -7,6 +7,7 @@
  *    ResultView / ResultArtifactShell / ResultsLibrary / ChatArtifactCard / GeneratedFilesSurface / WorkbenchOverviewSurface / AnnotatablePdfPane 均保留；
  * ⑤ 退役影响面清单（IMPACT-INVENTORY.md）与五节映射结构完好。
  */
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -16,7 +17,7 @@ import express from 'express';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireFrom = (rel) => require(path.join(ROOT, rel));
 
 const isolatedConfig = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'item90-p2-decision-')), 'decision-config.json');

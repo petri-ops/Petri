@@ -2,12 +2,13 @@
  * 品牌图标 B 案集成（owner msg_c125e225fb56）HK-01：
  * 全套文件就位、builder 引用不变、tray 优先单色 template（macOS 菜单栏规范）、旧图备份可回退。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const size = (rel) => fs.statSync(path.join(ROOT, rel)).size;

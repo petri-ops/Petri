@@ -3,12 +3,13 @@
  * 03:00 勾选后 03:06 仍 web_access_disabled：勾选是内存态、需另点保存；
  * 修复=checkbox onChange 直接 PUT enabled 字段（其余字段仍走保存按钮）。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = fs.readFileSync(path.join(ROOT, 'frontend/src/components/desktop/DesktopSettingsPanel/sections/WebAccessPanel.tsx'), 'utf8');
 
 function checkboxBlock() {

@@ -3,12 +3,13 @@
  * 两处共用 .resizeHandleV::after，旧规则 color-mix(border 62%) × opacity .72 实机仅 ~7% 不透明度，
  * 过淡看不清。HK-01：接缝必须用可见的 --petri-border-strong 且不得再叠极低透明度。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const css = fs.readFileSync(path.join(ROOT, 'frontend/src/pages/project-workspace.module.css'), 'utf8');
 
 function blockOf(selector) {

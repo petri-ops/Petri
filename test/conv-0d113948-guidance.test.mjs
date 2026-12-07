@@ -4,12 +4,13 @@
  * HK-01：vision_failed 且错误为 timeout 时，必须给「瞬态可重试 + 缩小图片/拆局部」指引；
  * 错误码 vision_failed 契约不变。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const vision = fs.readFileSync(path.join(ROOT, 'core/petri-server/agent-tools/vision-tools.js'), 'utf8');
 
 test('HK-01-1：vision 超时错误给瞬态可重试 + 缩小图片/拆局部指引', () => {

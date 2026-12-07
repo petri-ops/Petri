@@ -2,12 +2,13 @@
  * 试用反馈⑨（owner msg_91d38f2e2664）：composer 麦克风按钮图标修正（play→mic）
  * + 与速记板（ScratchpadDock）位置对换。HK-01 静态契约。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const mic = read('frontend/src/components/copilot/SimpleChat/ComposerMicButton.tsx');
 const chat = read('frontend/src/components/copilot/SimpleChat.tsx');

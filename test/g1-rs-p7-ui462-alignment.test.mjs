@@ -3,6 +3,7 @@
  * ①REQUIRED_ENVIRONMENTS 保留 existing_* 防历史绑定漂移；ACTIVE_ENVIRONMENTS 去掉退役项；
  * ②新证据不再要求 existing_*；③qualificationEligible 恒 false 不翻；既有门零放宽。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('P7 对齐 HK-01：退役环境有显式标注，历史枚举不删（防绑定漂移）', () => {
   const q = require(path.join(ROOT, 'core/shared-backend/result-studio-qualification.js'));

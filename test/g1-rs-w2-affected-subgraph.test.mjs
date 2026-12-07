@@ -4,6 +4,7 @@
  * 核码结论：affectedScope 规划/消费/展示已在多端在场——本测试把散落契约串成可观测链，
  * 不新增第二套 planning（与 W1 同构：既有设施齐备就不造第二套）。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,7 +12,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf-8');
 
 test('W2 HK-01：affected-subgraph 规划真实存在——workflow DAG BFS + fail-closed 缺 DAG', () => {

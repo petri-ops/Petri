@@ -3,6 +3,7 @@
  * owner 裁决 msg_0077c4847060：@fugood/whisper.node@1.0.13（第2新依赖，精确钉扎）。
  * 红线：回退链零变化（sensevoice 默认路径逐字保留）、未落盘不冒充可用、worker 隔离。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('whisper HK-01：依赖精确钉扎 1.0.13（无 ^/rc）', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8'));

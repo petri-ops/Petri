@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "kind": "c53-design-baseline",
   "capability": "block465-c53-design-baseline-context-pack",
-  "sourceCommit": "14a9583fd6d435c071657bde692d625fe92264e1",
-  "platform": "darwin-arm64",
+  "sourceCommit": "63bef0ac4788af3be06aaef3fcb62242e909fe19",
+  "platform": "win32-x64",
   "command": "node scripts/c53-design-baseline.mjs",
-  "generatedAt": "2026-11-21T06:54:05.555Z",
+  "generatedAt": "2026-12-07T06:23:40.578Z",
   "evidenceClass": "mechanical-gate",
   "verdict": "measured",
   "humanEyeEquivalent": false,
@@ -43,7 +43,7 @@
       },
       "source": "docs/design-charter.md §1",
       "command": "node scripts/c53-design-baseline.mjs",
-      "capturedAt": "2026-11-21T06:54:05.538Z"
+      "capturedAt": "2026-12-07T06:23:40.543Z"
     },
     "colorBudget": {
       "value": {
@@ -53,7 +53,7 @@
       },
       "source": "docs/design-charter.md §2",
       "command": "node scripts/c53-design-baseline.mjs",
-      "capturedAt": "2026-11-21T06:54:05.538Z"
+      "capturedAt": "2026-12-07T06:23:40.543Z"
     },
     "borderSemantics": {
       "value": {
@@ -67,7 +67,7 @@
       },
       "source": "docs/design-charter.md §3",
       "command": "node scripts/c53-design-baseline.mjs",
-      "capturedAt": "2026-11-21T06:54:05.538Z"
+      "capturedAt": "2026-12-07T06:23:40.543Z"
     },
     "motion": {
       "value": {
@@ -85,7 +85,7 @@
       },
       "source": "docs/design-charter.md §4",
       "command": "node scripts/c53-design-baseline.mjs",
-      "capturedAt": "2026-11-21T06:54:05.538Z"
+      "capturedAt": "2026-12-07T06:23:40.543Z"
     },
     "controls": {
       "value": {
@@ -106,7 +106,7 @@
       },
       "source": "docs/design-charter.md §6 + controls/ 现读",
       "command": "node scripts/c53-design-baseline.mjs",
-      "capturedAt": "2026-11-21T06:54:05.538Z"
+      "capturedAt": "2026-12-07T06:23:40.543Z"
     },
     "ratchets": {
       "value": {
@@ -116,7 +116,7 @@
       },
       "source": "docs/design-charter.md §7",
       "command": "node scripts/c53-design-baseline.mjs",
-      "capturedAt": "2026-11-21T06:54:05.538Z"
+      "capturedAt": "2026-12-07T06:23:40.543Z"
     },
     "tokenGate": {
       "value": {
@@ -132,27 +132,27 @@
       },
       "source": "frontend/src/styles/theme-token-contract.test.ts",
       "command": "cd frontend && npx vitest run src/styles/theme-token-contract.test.ts",
-      "capturedAt": "2026-11-21T06:54:05.538Z"
+      "capturedAt": "2026-12-07T06:23:40.543Z"
     },
     "uiDebt": {
       "value": {
-        "sections": 512,
-        "uniqueIds": 503,
-        "debt": 28,
-        "liveMissing": 14,
-        "blocked": 14,
-        "verified": 471,
+        "sections": 539,
+        "uniqueIds": 530,
+        "debt": 46,
+        "liveMissing": 28,
+        "blocked": 18,
+        "verified": 480,
         "closed": 13,
         "ceilingCrossCheck": {
-          "liveMissing": 14,
-          "blocked": 14,
-          "total": 28
+          "liveMissing": 28,
+          "blocked": 18,
+          "total": 46
         },
         "consistent": true
       },
       "source": "acceptance/block-332/ui-ledger-triage.json + post-h9-k3-experience.mjs",
       "command": "npm run ui:audit:triage",
-      "capturedAt": "2026-11-21T06:54:05.538Z"
+      "capturedAt": "2026-12-07T06:23:40.543Z"
     },
     "componentRules": {
       "value": {
@@ -167,19 +167,24 @@
       },
       "source": "docs/design-charter.md §6",
       "command": "node scripts/c53-design-baseline.mjs",
-      "capturedAt": "2026-11-21T06:54:05.538Z"
+      "capturedAt": "2026-12-07T06:23:40.543Z"
     }
   },
   "captureContext": {
     "registry": {
       "value": {
-        "documentCount": 663,
-        "managedMarkdown": 646,
-        "activeWorkPackages": []
+        "documentCount": 681,
+        "managedMarkdown": 663,
+        "activeWorkPackages": [
+          "BLOCK-520",
+          "HARNESS-INVISIBLE-ISSUES-OPTIMIZATION-2026-11-25",
+          "BLOCK-521",
+          "BLOCK-522"
+        ]
       },
       "source": "docs/DOC-REGISTRY.json",
       "command": "npm run state",
-      "capturedAt": "2026-11-21T06:54:05.538Z"
+      "capturedAt": "2026-12-07T06:23:40.543Z"
     },
     "auditUnresolved": {
       "value": {
@@ -189,7 +194,7 @@
       },
       "source": "docs/AUDIT-LOG.md §当前待处理项",
       "command": "npm run state",
-      "capturedAt": "2026-11-21T06:54:05.538Z"
+      "capturedAt": "2026-12-07T06:23:40.543Z"
     }
   }
 }

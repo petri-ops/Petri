@@ -2,12 +2,13 @@
  * harness 第二轮评估（owner msg_9bad43ff203d）机械小项 M3：
  * checkpoint 写失败静默 catch {} → logError 留痕（零语义变更、与第一轮 OB-004 同向）。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/loop-orchestrator.js'), 'utf8');
 
 test('HK-01-1：loop-orchestrator 引入 logError（不新增依赖、复用 shared-backend）', () => {

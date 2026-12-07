@@ -2,12 +2,13 @@
  * 试用反馈⑫续（owner msg_67a61cb96b68）：复制 ✓ 假成功——execCommand 在 Electron 渲染进程不可靠。
  * 根治=主进程 clipboard IPC：通道登记 + preload 暴露 + copyText 优先 IPC。HK-01 静态契约。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const channels = read('src/ipc/channels.js');
 const preload = read('src/preload.js');

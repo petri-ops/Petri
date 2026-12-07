@@ -4,13 +4,14 @@
  * 真调用另有 live 测试在网络可达时执行、不可达时如实 skip——绝不把 mock 冒充真值）。
  * fail-closed：网络错误/解析失败永远不得给 'verified'。
  */
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const {
   normalizeDoi,
   verifyCitation,

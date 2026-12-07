@@ -49,11 +49,10 @@ test('产品判据 DOM 未被本票改写（红线：不改产品 debug 属性/p
   const shell = fs.readFileSync(
     path.join(ROOT, 'frontend', 'src', 'components', 'workspace-panels', 'ResultArtifactShell.tsx'), 'utf8',
   );
-  const resultsSurface = fs.readFileSync(
-    path.join(ROOT, 'frontend', 'src', 'components', 'work-surface', 'ResultsSurface.tsx'), 'utf8',
-  );
   assert.match(shell, /data-debug-selected-name/, '产品 debug 属性未改');
-  assert.match(resultsSurface, /data-result-surface-source/, '产品 pack 接管标志未改');
+  // W3-03（2026-12-07）：ResultsSurface.tsx 已随 item90 阶段二物理删除（RS 前端独占
+  // 文件之一，owner 授权），其 data-result-surface-source 接管标志随宿主消亡——
+  // 该守卫子句的被保护对象不存在，摘除（retirement 守卫由 p6-result-surfaces-retire 承接）。
 });
 
 test('pack 声明未擅改（需 petri-pack-bio 兄弟仓）', (t) => {

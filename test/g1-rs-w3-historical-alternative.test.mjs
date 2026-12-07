@@ -3,6 +3,7 @@
  * owner 裁决 msg_d8df1b1e636f 第③项：本机做 W3 前提成立子项，HK-01 红绿+既有门零放宽，
  * 不新增第二套 compare；Git consent 按 UI-462 失效挂账（见 W3-SCOPE-NOTE）。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf-8');
 
 test('W3 HK-01：historical alternative = 真 restore 为新 Revision cohort（非 harness 拼装）', () => {

@@ -2,12 +2,13 @@
  * 右栏四裁决（owner msg_44b2179358ea）HK-01：
  * ①生成文件保留 ②workflow 并入 jobs ③evidence 并入 results ④面板打开埋点。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const registry = read('frontend/src/lib/workSurface/registry.ts');
 const right = read('frontend/src/components/workspace-panels/RightPanel.tsx');

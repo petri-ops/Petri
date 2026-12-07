@@ -7,6 +7,7 @@
  *  2. 篡改负测：直接改 DB 行的 output_hash → 校验器 fail-closed（exit 1）。
  *  3. legacy 分流：链字段全空的存量行 → 校验器登记 legacy_unhashed 不判红；--strict 判红。
  */
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -16,7 +17,7 @@ import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const Database = require('better-sqlite3');
 const { ensureResultStudioSchema } = require('../core/shared-backend/result-studio-schema.js');
 const { ensureResultWorkflowGraphSchema } = require('../core/shared-backend/result-workflow-graph.js');

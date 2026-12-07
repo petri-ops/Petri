@@ -7,6 +7,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { bootstrapTestDb } from './helpers/bootstrap-db.mjs';
+// W3-04：后端模块在 require/加载期即打开默认库——先自举迁移临时库（no such table: projects 根修）。
+bootstrapTestDb();
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REGISTRY_PATH = resolve(__dirname, '..', 'core', 'petri-server', 'mcp', 'registry.js');

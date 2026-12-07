@@ -5,6 +5,7 @@
  * ③无 wb 数据的项目诚实空投影
  * ④OrchestrationGraph 状态色含五态（§4.4，纯函数级断言）
  */
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ import express from 'express';
 import { createRequire } from 'node:module';
 
 const require_ = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { bootstrapTestDb } = require_(path.join(ROOT, 'test', 'helpers', 'bootstrap-db.mjs'));
 const dbPath = bootstrapTestDb('item88-wave3-wb-');
 

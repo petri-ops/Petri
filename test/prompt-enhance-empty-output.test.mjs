@@ -4,12 +4,13 @@
  * finishReason='length' + completion_tokens=32 全 reasoning → 推理吃光 quick 预算（240）。
  * HK-01：①预算下限足够推理模型产出正文；②空正文但 reasoning 在场时不把推理当答案误用。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const spec = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/task-spec.js'), 'utf8');
 
 function fnBody(name) {

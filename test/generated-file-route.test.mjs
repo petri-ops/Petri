@@ -2,6 +2,7 @@
  * item 83 HK-01：生成产物受控读面 URL 拼装 + 路径 fail-closed。
  * 产物落在 <dataDir>/generated/generate-*，不得通过 ../、绝对路径、盘符、子目录越界。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require_ = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const {
   buildGeneratedArtifactUrl,
   resolveGeneratedArtifactPath,

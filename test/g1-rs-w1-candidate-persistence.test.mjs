@@ -4,6 +4,7 @@
  * 且 adopt 门（preview_ready/adopted + 完整 cohort）不可绕过。
  * owner 裁决 msg_ac7093fe2a26：单一 Truth、不新增工具、不放宽门、legacyAutoAdopt 默认关。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
 
 test('W1 子步2 HK-01：可证明 enrichment 产物经 ensureChainRevisions 真落 pending candidate（不自动 adopt）', () => {

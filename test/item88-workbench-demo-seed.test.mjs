@@ -4,6 +4,7 @@
  * ④总览投影（真 projectOrchestration）对 resume 形状快照出 6 节点 5 连线。
  * 全程跑在临时迁移库（bootstrapTestDb 同款），零触碰 dev 库与真实数据。
  */
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 const require_ = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'scripts', 'item88-workbench-demo-seed.mjs');
 const Database = require_(path.join(ROOT, 'core', 'petri-server', 'node_modules', 'better-sqlite3'));
 

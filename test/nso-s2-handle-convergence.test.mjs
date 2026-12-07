@@ -4,6 +4,7 @@
  * 契约：持有 backend SQLite 连接的子进程收到 SIGTERM → converge（wal_checkpoint(TRUNCATE)
  * + close）→ exit 0，且 -wal 文件被收敛（不再有未合并 WAL）。
  */
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('S2-§8.7 SIGTERM → checkpoint+close → exit 0（真实进程回归）', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 's2-handle-'));

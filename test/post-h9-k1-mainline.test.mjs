@@ -50,7 +50,11 @@ function bootstrapIsolatedDb() {
   return () => {
     if (previous === undefined) delete process.env.PETRI_DB_PATH;
     else process.env.PETRI_DB_PATH = previous;
-    fs.rmSync(dir, { recursive: true, force: true });
+    // W3-05：清理 best-effort——子进程（MCP/计量链）可能仍持 DB 句柄，Windows rmSync
+    // 偶发 EPERM；临时目录留在 os.tmpdir 由系统回收，不应让它判红行为测试本体。
+    try {
+      fs.rmSync(dir, { recursive: true, force: true });
+    } catch { /* Windows 句柄未释放：留待系统清理（os.tmpdir），不阻断 */ }
   };
 }
 

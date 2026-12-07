@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
   "generator": "node scripts/c53-design-baseline.mjs",
-  "sourceCommit": "14a9583fd6d435c071657bde692d625fe92264e1",
-  "generatedAt": "2026-11-21T06:54:30.564Z",
+  "sourceCommit": "63bef0ac4788af3be06aaef3fcb62242e909fe19",
+  "generatedAt": "2026-12-07T06:26:16.141Z",
   "note": "模型可读设计上下文包；由 collector 从 canonical 真源派生，被 test/c53-design-context-pack.test.mjs 锚定。files=自有 design-context.json + 各外部条目（合并保留，不整写）。",
   "files": [
     {
       "path": "design-context.json",
-      "sha256": "5fdd19416d92c717b0f1478b7e1f596b048712ab52ecdb215e3a4b6776b390fa"
+      "sha256": "9376dac8784f2377a78975677a8f00de7e62b41542fc67827beb047a23914fab"
     },
     {
       "path": "ia-map.json",
-      "sha256": "45cd582ba2357e61a1fca7653ce15524cb6d49e5f9a1fba9f7d1d707dec25d3e"
+      "sha256": "d0b1f556e08c4b9b03fe83ad17ea410abedbb5db650b5ff9d77b490366f8439c"
     },
     {
       "path": "visual-consistency.json",
-      "sha256": "0f73d0f8aabcc217c37a72467c87e92c8d2982e52ebf27c784444365d93144f4"
+      "sha256": "a32abb079448a5c98bf85868875ac96118a6bc05fd22d4ea34e305851f3ea1a3"
     },
     {
       "path": "responsive-a11y.json",
-      "sha256": "6fcee6553cd13b371d03da83af826f007f7c0a0402adc9a173204450b2485d22"
+      "sha256": "f2025579cee4122142cc317cbae684d5a85f268ae14429a184bf3a0961ffe092"
     },
     {
       "path": "performance-trust.json",
-      "sha256": "4c064c85e2fc7a6be2e47db6085603e7a25f2a7a2cf6ed916e0421ffd5bdf50f"
+      "sha256": "60bfbfb53b96415f4ebbfc783003f3011c1c821da975a2dfc4e5245ed7cd950b"
     },
     {
       "path": "skill-contract.json",
@@ -31,15 +31,15 @@
     },
     {
       "path": "human-eye-closeout.json",
-      "sha256": "003a8ab7e425c30f08a4ace0424b21aca78b84b0fd0a155f0ef1ab70ea5a6861"
+      "sha256": "93bc5ee176a5154e128127724a348f72be823acaedd3619eb7b28f21307ae51a"
     },
     {
       "path": "assistant-ui-pattern.json",
-      "sha256": "5c3d12a02912f85d71d1365e74c78629f1c3ba98e6bc40369f754a12c599c83c"
+      "sha256": "a48719335ede120dc8ca047bb3ec40c333e6b1c3167742970d9c0cc4c602a5d7"
     },
     {
       "path": "react-bits-motion.json",
-      "sha256": "1501c1f3a7e676c6ceb548291ebcff19fa5249320c3479b5aae1fa7fd504d9df"
+      "sha256": "775912eac0ee71955d51685e0cdaf0528d3fcd2f6211d3d3f6a05323bc3e6564"
     },
     {
       "path": "21st-snippet-library.json",

@@ -4,6 +4,7 @@
  * 红测先行：旧 _createLogStream 直接覆盖 _logStreams[name]，旧 stream 永不 close（FD 泄漏）；
  * 同时本地复制了一份 core-utils.resolveNodeBin（平台分支镜像，双真相源）。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ import { EventEmitter } from 'node:events';
 import { createRequire } from 'node:module';
 
 const require_ = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src/main/backend-proc-manager.js');
 const source = fs.readFileSync(SRC, 'utf8');
 

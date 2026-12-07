@@ -2,12 +2,13 @@
  * harness M1（owner msg_8640320d302e）：ack_token 并发保护——唯一索引 + CAS。
  * HK-01：唯一索引幂等创建 + ack 更新带状态条件（并发重入返回 null）。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const schema = fs.readFileSync(path.join(ROOT, 'core/petri-server/db/schema.js'), 'utf8');
 const db = fs.readFileSync(path.join(ROOT, 'core/petri-server/db.js'), 'utf8');
 

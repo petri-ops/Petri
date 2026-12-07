@@ -5,6 +5,7 @@
  * 绿（实现后）：心跳超时 + 异常退出各写 incident + metrics 计数 + 告警留痕；
  *               reasonCode/fingerprint 脱敏；零控制面动作；既有对账/DB 语义零漂移。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,7 +16,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SUPERVISOR = path.join(ROOT, 'core/petri-server/helpers/external-supervisor.js');
 
 const raw = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');

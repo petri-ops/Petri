@@ -3,13 +3,14 @@
  * ①脚本存在且可执行 ②dry-run 输出目录结构 dist-release/<版本号-时间戳>/ ③版本号提取=package.json
  * ④失败即停语义（注入失败构建命令 → exit 1 + 日志路径在场）⑤真实构建不被测试触发。
  */
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'scripts', 'release-mac.sh');
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 

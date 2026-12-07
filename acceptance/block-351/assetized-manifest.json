@@ -1,10 +1,10 @@
 {
-  "frozenAt": "2026-11-21T09:02:43.634Z",
+  "frozenAt": "2026-12-07T06:41:29.304Z",
   "definition": "docs/block-351-ear-definition.md",
   "totals": {
-    "acceptanceFiles": 3111,
-    "assetized": 1323,
-    "earPct": 42.5
+    "acceptanceFiles": 3334,
+    "assetized": 1456,
+    "earPct": 43.7
   },
   "entries": [
     {
@@ -467,7 +467,8 @@
       ],
       "impactRule": [
         "block109-agent-orchestration-ux",
-        "block109-core-arch-convergence"
+        "block109-core-arch-convergence",
+        "item86-verify-clean-arch-cycles"
       ]
     },
     {
@@ -2319,62 +2320,7 @@
       ]
     },
     {
-      "file": "acceptance/block-348/artifacts/t2-data-cleaning/workspace/out/chart.html",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t2-data-cleaning/workspace/out/monthly.json",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t2-data-cleaning/workspace/out/stats.json",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t2-data-cleaning/workspace/out/summary.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
       "file": "acceptance/block-348/artifacts/t3-research-cited/manifest.json",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t3-research-cited/workspace/out/report.md",
       "assertedBy": [
         "test/block348-task-suite.test.mjs",
         "test/block351-assetization.test.mjs"
@@ -2473,40 +2419,7 @@
       ]
     },
     {
-      "file": "acceptance/block-348/artifacts/t5-docs-structuring/workspace/out/handbook.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t5-docs-structuring/workspace/out/summary.txt",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
       "file": "acceptance/block-348/artifacts/t6-multi-agent/manifest.json",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t6-multi-agent/workspace/out/synthesis.md",
       "assertedBy": [
         "test/block348-task-suite.test.mjs",
         "test/block351-assetization.test.mjs"
@@ -2781,237 +2694,6 @@
       ]
     },
     {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/final-report.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-01.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-02.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-03.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-04.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-05.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-06.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-07.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-08.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-09.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-10.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-11.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-12.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-13.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-14.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-15.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-16.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-17.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-18.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-19.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t7-long-haul/workspace/out/notes/seq-20.md",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
       "file": "acceptance/block-348/artifacts/t8-self-verify/manifest.json",
       "assertedBy": [
         "test/block348-task-suite.test.mjs",
@@ -3024,17 +2706,6 @@
     },
     {
       "file": "acceptance/block-348/artifacts/t8-self-verify/workspace/inventory.csv",
-      "assertedBy": [
-        "test/block348-task-suite.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
-      "impactRule": [
-        "program-348-354-artifacts",
-        "block348-universal-agent-eval"
-      ]
-    },
-    {
-      "file": "acceptance/block-348/artifacts/t8-self-verify/workspace/out/totals.md",
       "assertedBy": [
         "test/block348-task-suite.test.mjs",
         "test/block351-assetization.test.mjs"
@@ -3510,107 +3181,7 @@
       ]
     },
     {
-      "file": "acceptance/block-449/evidence/t1-test-changed.log",
-      "assertedBy": [
-        "test/agent-task-resume-route-disambiguation.test.mjs",
-        "test/m7-longtask-resume-live-flow.test.mjs"
-      ],
-      "impactRule": [
-        "block-449-evidence"
-      ]
-    },
-    {
-      "file": "acceptance/block-449/evidence/t2-flow-run1.log",
-      "assertedBy": [
-        "test/agent-task-resume-route-disambiguation.test.mjs",
-        "test/m7-longtask-resume-live-flow.test.mjs"
-      ],
-      "impactRule": [
-        "block-449-evidence"
-      ]
-    },
-    {
-      "file": "acceptance/block-449/evidence/t2-flow-run2.log",
-      "assertedBy": [
-        "test/agent-task-resume-route-disambiguation.test.mjs",
-        "test/m7-longtask-resume-live-flow.test.mjs"
-      ],
-      "impactRule": [
-        "block-449-evidence"
-      ]
-    },
-    {
-      "file": "acceptance/block-449/evidence/t2-flow-run3.log",
-      "assertedBy": [
-        "test/agent-task-resume-route-disambiguation.test.mjs",
-        "test/m7-longtask-resume-live-flow.test.mjs"
-      ],
-      "impactRule": [
-        "block-449-evidence"
-      ]
-    },
-    {
-      "file": "acceptance/block-449/evidence/t2-flow-run4.log",
-      "assertedBy": [
-        "test/agent-task-resume-route-disambiguation.test.mjs",
-        "test/m7-longtask-resume-live-flow.test.mjs"
-      ],
-      "impactRule": [
-        "block-449-evidence"
-      ]
-    },
-    {
-      "file": "acceptance/block-449/evidence/t2-flow-run5.log",
-      "assertedBy": [
-        "test/agent-task-resume-route-disambiguation.test.mjs",
-        "test/m7-longtask-resume-live-flow.test.mjs"
-      ],
-      "impactRule": [
-        "block-449-evidence"
-      ]
-    },
-    {
-      "file": "acceptance/block-449/evidence/t2-flow-run6.log",
-      "assertedBy": [
-        "test/agent-task-resume-route-disambiguation.test.mjs",
-        "test/m7-longtask-resume-live-flow.test.mjs"
-      ],
-      "impactRule": [
-        "block-449-evidence"
-      ]
-    },
-    {
       "file": "acceptance/block-449/evidence/t2-live-resume.json",
-      "assertedBy": [
-        "test/agent-task-resume-route-disambiguation.test.mjs",
-        "test/m7-longtask-resume-live-flow.test.mjs"
-      ],
-      "impactRule": [
-        "block-449-evidence"
-      ]
-    },
-    {
-      "file": "acceptance/block-449/evidence/t3-closeout-full-run1.log",
-      "assertedBy": [
-        "test/agent-task-resume-route-disambiguation.test.mjs",
-        "test/m7-longtask-resume-live-flow.test.mjs"
-      ],
-      "impactRule": [
-        "block-449-evidence"
-      ]
-    },
-    {
-      "file": "acceptance/block-449/evidence/t3-closeout-full-run2.log",
-      "assertedBy": [
-        "test/agent-task-resume-route-disambiguation.test.mjs",
-        "test/m7-longtask-resume-live-flow.test.mjs"
-      ],
-      "impactRule": [
-        "block-449-evidence"
-      ]
-    },
-    {
-      "file": "acceptance/block-449/evidence/t3-closeout-full-run3.log",
       "assertedBy": [
         "test/agent-task-resume-route-disambiguation.test.mjs",
         "test/m7-longtask-resume-live-flow.test.mjs"
@@ -3871,16 +3442,6 @@
     },
     {
       "file": "acceptance/block-459/rest-nodes-dump.json",
-      "assertedBy": [
-        "test/block460-glb-import.test.mjs",
-        "test/block460-scene-joints.test.mjs"
-      ],
-      "impactRule": [
-        "block459-3d-p0-probe"
-      ]
-    },
-    {
-      "file": "acceptance/block-459/run2.log",
       "assertedBy": [
         "test/block460-glb-import.test.mjs",
         "test/block460-scene-joints.test.mjs"
@@ -4342,7 +3903,8 @@
       ],
       "impactRule": [
         "block92-code-modularization",
-        "block259-q9-rem-slice"
+        "block259-q9-rem-slice",
+        "item102-side-chat"
       ]
     },
     {
@@ -4701,6 +4263,1600 @@
       ]
     },
     {
+      "file": "acceptance/block503-outputs/e03-kit/results-template.csv",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "e03-score-calculator",
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/jia1-c56-rewrite.md",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/jia2-license-report.md",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/jia3-sus-questionnaire.md",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/cdp.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/discover.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/fix-window.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/p1-review-real.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/p1b-create-review.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/p1c-review-capture.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/p2-h06-remaining.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/p3-e01-walk.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-add.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-collapse.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-error.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-h06.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-h06b.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-h06c.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-hover-diff.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-hydrate.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-nav.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-refetch.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-review.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-review2.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-review3.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-review4.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-settings.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-tabs.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/probe-zoom.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/stage-surgical.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/ui714-live.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/ui714-section.md",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/ui715-live.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/yi5-matrix.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/yi6-p5p6.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/yi7a-h01h02.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/yi7b-h03h04.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/yi7c-h05h06.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/_tools/yi8-e01e02.cjs",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/closeout-regen-attempt.txt",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/closure-expectations.md",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/collapse-probe/done-state.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/collapse-probe/findings.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/collapse-probe/running-state.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/findings.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/home-workbench-view.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/manual-path-filled.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-0.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-1.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-10.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-11.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-12.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-13.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-14.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-2.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-3.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-4.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-5.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-6.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-7.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-8.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-9.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/projects-page.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/review-real-full.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/ui200-codemirror-diff-dark.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/ui200-codemirror-diff-light.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/ui304-create-dialog.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/ui326-ssh-mode.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p2-h06-legs/findings.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p2-h06-legs/h06-ReviewMode.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p2-h06-legs/h06-home.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/E-01-result.md",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step1-first-screen.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step2-projects.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step3-review.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step4-mcp-shelf.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step5-shortcuts.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/review.md",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/walk.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/ffprobe.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-01.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-02.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-03.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-04.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-05.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-06.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-07.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-08.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-09.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-10.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-11.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/review.md",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p5-ui711/review.md",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/p7-chart-verdict.md",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/signature-record.md",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/ui714-live/chart-live.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/ui714-live/hover-dark-007.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/ui714-live/live-assertion.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-button-active-pressed.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-button-default.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-button-focus-visible.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-button-hover.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-input-active-focus.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-input-default.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-input-focus-visible.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-input-hover.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-listItem-active-pressed.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-listItem-default.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-listItem-focus-visible.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-listItem-hover.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-navItem-active-tab.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-navItem-default.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-navItem-focus-visible.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/cell-navItem-hover.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/findings.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi5-matrix/matrix-checklist.md",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/findings.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-compose-completed.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-compose-stream-pending.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-empty-state.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-error-state.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-streaming-pending.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p6-skill-chain.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7a-h01h02/findings.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7a-h01h02/h01-extensions-topbar.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7a-h01h02/h01-project-topbar.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7a-h01h02/h02-768.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7a-h01h02/h02-769.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/findings.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h03-dark-hover-iconButton.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h03-dark-hover-input.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h03-dark-hover-listItem.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h03-dark-hover-navItem.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h03-dark-hover-textButton.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h04-selected-amber-dark.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h04-selected-amber-light.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h04-selected-blue-dark.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h04-selected-blue-light.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h04-selected-rose-dark.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h04-selected-rose-light.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h04-selected-teal-dark.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h04-selected-teal-light.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h04-selected-violet-dark.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7b-h03h04/h04-selected-violet-light.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7c-h05h06/findings.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7c-h05h06/h05-tertiary-composerPlaceholder.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7c-h05h06/h05-tertiary-convItemTime.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7c-h05h06/h05-tertiary-emptyStateHint.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7c-h05h06/h05-tertiary-exampleCardSub.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7c-h05h06/h05-tertiary-leftFooter.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7c-h05h06/h06-KnowledgeSpacePanel.module.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7c-h05h06/h06-command-center.module.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7c-h05h06/h06-desktop.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi7c-h05h06/h06-welcome.module.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step1-first-screen.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step2-projects.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step3-review.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step4-mcp-shelf.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step5-shortcuts.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e02-ui331-conv-time.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e02-ui695-model-menu.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/findings.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/review-surface-probe.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi1-ui710/evidence-panel-and-jump.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi1-ui710/model-frame.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi1-ui710/model-front.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi1-ui710/scenespec-panel.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi2-ui709/compose-render-overview.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi2-ui709/findings.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi3-ui707/01-model-row-config.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi3-ui707/02-context-patch.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi3-ui707/03-settings-context-retired.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi3-ui707/findings.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi4-ui706/01-main-table-8-cols.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi4-ui706/02-row-expanded.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi4-ui706/03-row-collapsed.png",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
+      "file": "acceptance/block503-outputs/yi4-ui706/findings.json",
+      "assertedBy": [
+        "test/c53-human-eye-closeout.test.mjs"
+      ],
+      "impactRule": [
+        "block503-human-eye-review"
+      ]
+    },
+    {
       "file": "acceptance/block504-v2b-import-features/hk01-green.txt",
       "assertedBy": [
         "test/block491-ruling-codification.test.mjs",
@@ -4727,6 +5883,78 @@
       ],
       "impactRule": [
         "block141-riders-clearing"
+      ]
+    },
+    {
+      "file": "acceptance/c56-user-manuscript/FINDINGS.md",
+      "assertedBy": [
+        "test/c56-user-manuscript-fidelity.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/c56-user-manuscript/changed-list.txt",
+      "assertedBy": [
+        "test/c56-user-manuscript-fidelity.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/c56-user-manuscript/docs-check.txt",
+      "assertedBy": [
+        "test/c56-user-manuscript-fidelity.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/c56-user-manuscript/lint.txt",
+      "assertedBy": [
+        "test/c56-user-manuscript-fidelity.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/c56-user-manuscript/node-tests.txt",
+      "assertedBy": [
+        "test/c56-user-manuscript-fidelity.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/c56-user-manuscript/rewrite-report.md",
+      "assertedBy": [
+        "test/c56-user-manuscript-fidelity.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/c56-user-manuscript/tsc.txt",
+      "assertedBy": [
+        "test/c56-user-manuscript-fidelity.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/c56-user-manuscript/ui-audit.txt",
+      "assertedBy": [
+        "test/c56-user-manuscript-fidelity.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
       ]
     },
     {
@@ -4838,51 +6066,6 @@
     },
     {
       "file": "acceptance/cultural-watermark/hk01-red.txt",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "cultural-watermark"
-      ]
-    },
-    {
-      "file": "acceptance/cultural-watermark/live-minimal/cultural-watermark-live-darwin.json",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "cultural-watermark"
-      ]
-    },
-    {
-      "file": "acceptance/cultural-watermark/live-minimal/extensions.png",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "cultural-watermark"
-      ]
-    },
-    {
-      "file": "acceptance/cultural-watermark/live-minimal/home.png",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "cultural-watermark"
-      ]
-    },
-    {
-      "file": "acceptance/cultural-watermark/live-minimal/settings.png",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "cultural-watermark"
-      ]
-    },
-    {
-      "file": "acceptance/cultural-watermark/live-minimal/welcome.png",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],
@@ -5314,15 +6497,6 @@
       ]
     },
     {
-      "file": "acceptance/evals/golden-2026-11-21T04-33-23-871Z.json",
-      "assertedBy": [
-        "test/block192-real-provider-credentials.test.mjs"
-      ],
-      "impactRule": [
-        "block181-evals-harness"
-      ]
-    },
-    {
       "file": "acceptance/evals/golden-latest.json",
       "assertedBy": [
         "test/block192-real-provider-credentials.test.mjs"
@@ -5665,15 +6839,6 @@
       ]
     },
     {
-      "file": "acceptance/evals/real-replay-2026-11-21T04-34-18-535Z.json",
-      "assertedBy": [
-        "test/block192-real-provider-credentials.test.mjs"
-      ],
-      "impactRule": [
-        "block181-evals-harness"
-      ]
-    },
-    {
       "file": "acceptance/evals/real-replay-latest.json",
       "assertedBy": [
         "test/block192-real-provider-credentials.test.mjs"
@@ -5971,15 +7136,6 @@
       ]
     },
     {
-      "file": "acceptance/evals/smoke-2026-11-21T04-33-51-823Z.json",
-      "assertedBy": [
-        "test/block192-real-provider-credentials.test.mjs"
-      ],
-      "impactRule": [
-        "block181-evals-harness"
-      ]
-    },
-    {
       "file": "acceptance/evals/smoke-latest.json",
       "assertedBy": [
         "test/block192-real-provider-credentials.test.mjs"
@@ -6220,7 +7376,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6233,7 +7388,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6246,7 +7400,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6259,7 +7412,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6272,7 +7424,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6285,7 +7436,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6298,7 +7448,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6311,7 +7460,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6324,7 +7472,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6337,7 +7484,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6350,7 +7496,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6363,7 +7508,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6376,7 +7520,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6389,7 +7532,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6402,7 +7544,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6415,7 +7556,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6428,7 +7568,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6441,7 +7580,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6454,7 +7592,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6467,7 +7604,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6480,7 +7616,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6493,7 +7628,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6506,7 +7640,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6519,7 +7652,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6532,7 +7664,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6546,7 +7677,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6560,7 +7690,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6574,7 +7703,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6588,7 +7716,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6602,7 +7729,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6616,7 +7742,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6630,7 +7755,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6643,7 +7767,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6656,7 +7779,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6669,7 +7791,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6682,7 +7803,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6695,7 +7815,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6708,7 +7827,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6721,7 +7839,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6734,7 +7851,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6747,7 +7863,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6760,7 +7875,6 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
@@ -6773,12 +7887,154 @@
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
-        "test/g0-rs-p6-recovery-acceptance.test.mjs",
         "test/result-studio-qualification.test.mjs",
         "test/test-affected.test.mjs"
       ],
       "impactRule": [
         "acceptance-result-studio"
+      ]
+    },
+    {
+      "file": "acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md",
+      "assertedBy": [
+        "test/block522-g1-rs-retirement.test.mjs"
+      ],
+      "impactRule": [
+        "release-contract",
+        "block517-walk-batch"
+      ]
+    },
+    {
+      "file": "acceptance/g1-readiness/G1-READINESS-2026-11-24.md",
+      "assertedBy": [
+        "test/g1-rs-w3-historical-alternative.test.mjs"
+      ],
+      "impactRule": [
+        "block517-walk-batch",
+        "g1-rs-w3-historical-alternative"
+      ]
+    },
+    {
+      "file": "acceptance/g1-release-pipeline/UNSIGNED-BUILD-EVIDENCE.md",
+      "assertedBy": [
+        "test/afterpack-abi-probe-timing.test.mjs"
+      ],
+      "impactRule": [
+        "item39-item40-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/g1-release-pipeline/smoke.json",
+      "assertedBy": [
+        "test/afterpack-abi-probe-timing.test.mjs"
+      ],
+      "impactRule": [
+        "item39-item40-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/g1-rs-requalification/G1-RS-PLAN.md",
+      "assertedBy": [
+        "test/block522-g1-rs-retirement.test.mjs",
+        "test/g1-rs-w3-historical-alternative.test.mjs"
+      ],
+      "impactRule": [
+        "release-contract",
+        "g1-rs-w1-candidate-cohort",
+        "g1-rs-w2-affected-subgraph",
+        "g1-rs-w3-historical-alternative",
+        "g1-rs-p7-ui462-alignment"
+      ]
+    },
+    {
+      "file": "acceptance/g1-rs-requalification/P7-UI462-ALIGNMENT-DECISION.md",
+      "assertedBy": [
+        "test/block522-g1-rs-retirement.test.mjs",
+        "test/g1-rs-w3-historical-alternative.test.mjs"
+      ],
+      "impactRule": [
+        "g1-rs-w1-candidate-cohort",
+        "g1-rs-w2-affected-subgraph",
+        "g1-rs-w3-historical-alternative",
+        "g1-rs-p7-ui462-alignment"
+      ]
+    },
+    {
+      "file": "acceptance/g1-rs-requalification/P7-UI462-ALIGNMENT-EVIDENCE.md",
+      "assertedBy": [
+        "test/block522-g1-rs-retirement.test.mjs",
+        "test/g1-rs-w3-historical-alternative.test.mjs"
+      ],
+      "impactRule": [
+        "g1-rs-w1-candidate-cohort",
+        "g1-rs-w2-affected-subgraph",
+        "g1-rs-w3-historical-alternative",
+        "g1-rs-p7-ui462-alignment"
+      ]
+    },
+    {
+      "file": "acceptance/g1-rs-requalification/W1-EVIDENCE.md",
+      "assertedBy": [
+        "test/block522-g1-rs-retirement.test.mjs",
+        "test/g1-rs-w3-historical-alternative.test.mjs"
+      ],
+      "impactRule": [
+        "g1-rs-w1-candidate-cohort",
+        "g1-rs-w2-affected-subgraph",
+        "g1-rs-w3-historical-alternative",
+        "g1-rs-p7-ui462-alignment"
+      ]
+    },
+    {
+      "file": "acceptance/g1-rs-requalification/W2-EVIDENCE.md",
+      "assertedBy": [
+        "test/block522-g1-rs-retirement.test.mjs",
+        "test/g1-rs-w3-historical-alternative.test.mjs"
+      ],
+      "impactRule": [
+        "g1-rs-w1-candidate-cohort",
+        "g1-rs-w2-affected-subgraph",
+        "g1-rs-w3-historical-alternative",
+        "g1-rs-p7-ui462-alignment"
+      ]
+    },
+    {
+      "file": "acceptance/g1-rs-requalification/W2-SCOPE-NOTE.md",
+      "assertedBy": [
+        "test/block522-g1-rs-retirement.test.mjs",
+        "test/g1-rs-w3-historical-alternative.test.mjs"
+      ],
+      "impactRule": [
+        "g1-rs-w1-candidate-cohort",
+        "g1-rs-w2-affected-subgraph",
+        "g1-rs-w3-historical-alternative",
+        "g1-rs-p7-ui462-alignment"
+      ]
+    },
+    {
+      "file": "acceptance/g1-rs-requalification/W3-EVIDENCE.md",
+      "assertedBy": [
+        "test/block522-g1-rs-retirement.test.mjs",
+        "test/g1-rs-w3-historical-alternative.test.mjs"
+      ],
+      "impactRule": [
+        "g1-rs-w1-candidate-cohort",
+        "g1-rs-w2-affected-subgraph",
+        "g1-rs-w3-historical-alternative",
+        "g1-rs-p7-ui462-alignment"
+      ]
+    },
+    {
+      "file": "acceptance/g1-rs-requalification/W3-SCOPE-NOTE.md",
+      "assertedBy": [
+        "test/block522-g1-rs-retirement.test.mjs",
+        "test/g1-rs-w3-historical-alternative.test.mjs"
+      ],
+      "impactRule": [
+        "g1-rs-w1-candidate-cohort",
+        "g1-rs-w2-affected-subgraph",
+        "g1-rs-w3-historical-alternative",
+        "g1-rs-p7-ui462-alignment"
       ]
     },
     {
@@ -7091,6 +8347,84 @@
       "impactRule": [
         "acceptance-harness-loop",
         "block83-general-agent-base"
+      ]
+    },
+    {
+      "file": "acceptance/harness-observability/A-EXTERNAL-SUPERVISOR-BOUNDARY.md",
+      "assertedBy": [
+        "test/block520-a-supervisor-l2.test.mjs",
+        "test/harness-a5-external-supervisor.test.mjs"
+      ],
+      "impactRule": [
+        "acceptance-script-owned",
+        "block520-p0-observability",
+        "block520-p1-observability",
+        "block520-p2-control"
+      ]
+    },
+    {
+      "file": "acceptance/harness-observability/A-L2-EVIDENCE.md",
+      "assertedBy": [
+        "test/block520-a-supervisor-l2.test.mjs",
+        "test/harness-a5-external-supervisor.test.mjs"
+      ],
+      "impactRule": [
+        "acceptance-script-owned",
+        "block520-p0-observability",
+        "block520-p1-observability",
+        "block520-p2-control"
+      ]
+    },
+    {
+      "file": "acceptance/harness-observability/P0-EVIDENCE.md",
+      "assertedBy": [
+        "test/block520-a-supervisor-l2.test.mjs",
+        "test/harness-a5-external-supervisor.test.mjs"
+      ],
+      "impactRule": [
+        "acceptance-script-owned",
+        "block520-p0-observability",
+        "block520-p1-observability",
+        "block520-p2-control"
+      ]
+    },
+    {
+      "file": "acceptance/harness-observability/P1-EVIDENCE.md",
+      "assertedBy": [
+        "test/block520-a-supervisor-l2.test.mjs",
+        "test/harness-a5-external-supervisor.test.mjs"
+      ],
+      "impactRule": [
+        "acceptance-script-owned",
+        "block520-p0-observability",
+        "block520-p1-observability",
+        "block520-p2-control"
+      ]
+    },
+    {
+      "file": "acceptance/harness-observability/P2-EVIDENCE.md",
+      "assertedBy": [
+        "test/block520-a-supervisor-l2.test.mjs",
+        "test/harness-a5-external-supervisor.test.mjs"
+      ],
+      "impactRule": [
+        "acceptance-script-owned",
+        "block520-p0-observability",
+        "block520-p1-observability",
+        "block520-p2-control"
+      ]
+    },
+    {
+      "file": "acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md",
+      "assertedBy": [
+        "test/block520-a-supervisor-l2.test.mjs",
+        "test/harness-a5-external-supervisor.test.mjs"
+      ],
+      "impactRule": [
+        "acceptance-script-owned",
+        "block520-p0-observability",
+        "block520-p1-observability",
+        "block520-p2-control"
       ]
     },
     {
@@ -7739,6 +9073,24 @@
       ],
       "impactRule": [
         "m-blueprint-program"
+      ]
+    },
+    {
+      "file": "acceptance/model-capability-simplification/EVIDENCE.md",
+      "assertedBy": [
+        "test/block518-capability-narrowing.test.mjs"
+      ],
+      "impactRule": [
+        "acceptance-evidence-dirs-2026-11-25"
+      ]
+    },
+    {
+      "file": "acceptance/model-capability-simplification/SIMPLIFICATION-PLAN-2026-11-25.md",
+      "assertedBy": [
+        "test/block518-capability-narrowing.test.mjs"
+      ],
+      "impactRule": [
+        "acceptance-evidence-dirs-2026-11-25"
       ]
     },
     {
@@ -8813,6 +10165,33 @@
       ]
     },
     {
+      "file": "acceptance/next-05-3d-process/ui-workspace/model3d/.history/scene-94b6e29f/index.json",
+      "assertedBy": [
+        "test/block351-assetization.test.mjs"
+      ],
+      "impactRule": [
+        "next05-3d-process"
+      ]
+    },
+    {
+      "file": "acceptance/next-05-3d-process/ui-workspace/model3d/.history/scene-94b6e29f/rev-000001.json",
+      "assertedBy": [
+        "test/block351-assetization.test.mjs"
+      ],
+      "impactRule": [
+        "next05-3d-process"
+      ]
+    },
+    {
+      "file": "acceptance/next-05-3d-process/ui-workspace/model3d/.history/scene-94b6e29f/rev-000002.json",
+      "assertedBy": [
+        "test/block351-assetization.test.mjs"
+      ],
+      "impactRule": [
+        "next05-3d-process"
+      ]
+    },
+    {
       "file": "acceptance/next-05-3d-process/ui-workspace/model3d/scene.scene3d.json",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
@@ -9075,6 +10454,24 @@
     },
     {
       "file": "acceptance/next-06-convergence/golden-path.json",
+      "assertedBy": [
+        "test/block351-assetization.test.mjs"
+      ],
+      "impactRule": [
+        "next06-convergence"
+      ]
+    },
+    {
+      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/.history/enclosure-e7fc8581/index.json",
+      "assertedBy": [
+        "test/block351-assetization.test.mjs"
+      ],
+      "impactRule": [
+        "next06-convergence"
+      ]
+    },
+    {
+      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/.history/enclosure-e7fc8581/rev-000001.json",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9422,6 +10819,213 @@
       ],
       "impactRule": [
         "next-stage-super-blueprint"
+      ]
+    },
+    {
+      "file": "acceptance/p6-inspect-decider/DECISION.md",
+      "assertedBy": [
+        "test/p6-inspect-decider.test.mjs"
+      ],
+      "impactRule": [
+        "p6-electron-pressure-prototype"
+      ]
+    },
+    {
+      "file": "acceptance/p6-inspect-decider/docs-check.txt",
+      "assertedBy": [
+        "test/p6-inspect-decider.test.mjs"
+      ],
+      "impactRule": [
+        "p6-electron-pressure-prototype"
+      ]
+    },
+    {
+      "file": "acceptance/p6-inspect-decider/driver-result-tap-verified.json",
+      "assertedBy": [
+        "test/p6-inspect-decider.test.mjs"
+      ],
+      "impactRule": [
+        "p6-electron-pressure-prototype"
+      ]
+    },
+    {
+      "file": "acceptance/p6-inspect-decider/hk01-green.txt",
+      "assertedBy": [
+        "test/p6-inspect-decider.test.mjs"
+      ],
+      "impactRule": [
+        "p6-electron-pressure-prototype"
+      ]
+    },
+    {
+      "file": "acceptance/p6-inspect-decider/hk01-red.txt",
+      "assertedBy": [
+        "test/p6-inspect-decider.test.mjs"
+      ],
+      "impactRule": [
+        "p6-electron-pressure-prototype"
+      ]
+    },
+    {
+      "file": "acceptance/p6-inspect-decider/lint.txt",
+      "assertedBy": [
+        "test/p6-inspect-decider.test.mjs"
+      ],
+      "impactRule": [
+        "p6-electron-pressure-prototype"
+      ]
+    },
+    {
+      "file": "acceptance/p6-inspect-decider/targeted-tests.txt",
+      "assertedBy": [
+        "test/p6-inspect-decider.test.mjs"
+      ],
+      "impactRule": [
+        "p6-electron-pressure-prototype"
+      ]
+    },
+    {
+      "file": "acceptance/p6-inspect-decider/tsc.txt",
+      "assertedBy": [
+        "test/p6-inspect-decider.test.mjs"
+      ],
+      "impactRule": [
+        "p6-electron-pressure-prototype"
+      ]
+    },
+    {
+      "file": "acceptance/p6-inspect-decider/ui-audit-check.txt",
+      "assertedBy": [
+        "test/p6-inspect-decider.test.mjs"
+      ],
+      "impactRule": [
+        "p6-electron-pressure-prototype"
+      ]
+    },
+    {
+      "file": "acceptance/panoramic-remediation-2026-11-24/BASELINE.md",
+      "assertedBy": [
+        "test/gate-tracked-consistency.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/panoramic-remediation-2026-11-24/REMEDIATION.md",
+      "assertedBy": [
+        "test/gate-tracked-consistency.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/panoramic-remediation-2026-11-24/S1-EVIDENCE.md",
+      "assertedBy": [
+        "test/gate-tracked-consistency.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/panoramic-remediation-2026-11-24/S2-EVIDENCE.md",
+      "assertedBy": [
+        "test/gate-tracked-consistency.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/panoramic-remediation-2026-11-24/S3-EVIDENCE.md",
+      "assertedBy": [
+        "test/gate-tracked-consistency.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/panoramic-remediation-2026-11-24/S4-EVIDENCE.md",
+      "assertedBy": [
+        "test/gate-tracked-consistency.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/panoramic-remediation-2026-11-24/S5-EVIDENCE.md",
+      "assertedBy": [
+        "test/gate-tracked-consistency.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/panoramic-remediation-2026-11-24/S6-EVIDENCE.md",
+      "assertedBy": [
+        "test/gate-tracked-consistency.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/panoramic-remediation-2026-11-24/dead-patterns.txt",
+      "assertedBy": [
+        "test/gate-tracked-consistency.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/panoramic-remediation-2026-11-24/live/block511-s4-firstpaint-live-darwin.json",
+      "assertedBy": [
+        "test/gate-tracked-consistency.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/panoramic-remediation-2026-11-24/live/block511-s6-queued-reload-live-darwin.json",
+      "assertedBy": [
+        "test/gate-tracked-consistency.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/panoramic-remediation-2026-11-24/live/s4-firstpaint.png",
+      "assertedBy": [
+        "test/gate-tracked-consistency.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/panoramic-remediation-2026-11-24/live/s6-queued-reload.png",
+      "assertedBy": [
+        "test/gate-tracked-consistency.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
+      ]
+    },
+    {
+      "file": "acceptance/panoramic-remediation-2026-11-24/tracked-consistency-exemptions.json",
+      "assertedBy": [
+        "test/gate-tracked-consistency.test.mjs"
+      ],
+      "impactRule": [
+        "closed-batch-evidence-dirs"
       ]
     },
     {
@@ -10204,6 +11808,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h10/cascade-scan.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10224,6 +11829,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h10/cdp-event-projection.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10244,6 +11850,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h10/cold-start-x5.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10264,6 +11871,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h10/color-baseline.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10284,6 +11892,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h10/cycle-clusters.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10304,6 +11913,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h10/debt-adjudication.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10324,6 +11934,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h10/deferred-triage.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10344,6 +11955,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h10/unmapped-decay-batch2.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10364,6 +11976,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h8/closeout.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10383,6 +11996,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h8/dom-budget-live.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10402,6 +12016,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h8/startup-five-stage.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10422,6 +12037,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h8/ui-live.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10441,6 +12057,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h9/big-file-anchor.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10461,6 +12078,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h9/cv-ab.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10481,6 +12099,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h9/ipc-unused-triage.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10501,6 +12120,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h9/layout-ab.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10521,6 +12141,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h9/lint-domain-baseline.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10541,6 +12162,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h9/prompt-injection-inventory.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10561,6 +12183,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h9/structural-triage.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10581,6 +12204,7 @@
     {
       "file": "acceptance/post-s7-2026-11-10/h9/unmapped-decay-batch.json",
       "assertedBy": [
+        "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
         "test/post-s7-h10-b05-cascade.test.mjs",
         "test/post-s7-h10-cold-start.test.mjs",
@@ -10608,24 +12232,6 @@
       ]
     },
     {
-      "file": "acceptance/project-status-assessment-r2-2026-11-20/gates/c53-check.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/project-status-assessment-r2-2026-11-20/gates/docs-check.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
       "file": "acceptance/project-status-assessment-r2-2026-11-20/gates/exit-codes.tsv",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
@@ -10635,448 +12241,7 @@
       ]
     },
     {
-      "file": "acceptance/project-status-assessment-r2-2026-11-20/gates/gate-code-size.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/project-status-assessment-r2-2026-11-20/gates/gate-silent-catch.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/project-status-assessment-r2-2026-11-20/gates/gate-ui-a11y.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/project-status-assessment-r2-2026-11-20/gates/gate-user-assets.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/project-status-assessment-r2-2026-11-20/gates/hygiene-check.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/project-status-assessment-r2-2026-11-20/gates/quality-types.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/project-status-assessment-r2-2026-11-20/gates/test-changed-list.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/project-status-assessment-r2-2026-11-20/gates/ui-audit-check-post-writeback.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/project-status-assessment-r2-2026-11-20/gates/ui-audit-check.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/project-status-assessment-r2-2026-11-20/gates/v0-baseline-contracts.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/project-status-assessment-r2-2026-11-20/gates/visual-chain-contracts.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/baseline-all.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/baseline-docs-check.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/baseline-gate-code-size.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/baseline-gate-silent-catch.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/baseline-gate-user-assets.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/baseline-hygiene-check.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/baseline-quality-types.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/baseline-test-changed-list.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/baseline-ui-audit-check.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
       "file": "acceptance/r2-remediation/gates/exit-codes.tsv",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s1-flow-run.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s1-test-instance-boot.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s1-ui-audit-check.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s2-silent-catch.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s2-test-changed-list.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s2-user-assets.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s3-code-size.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s3-design-baseline-regen.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s3-design-context-tests.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s3-visual-consistency-regen.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s4-docs-check.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s5-css-modules.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s5-flow-run.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s5-test-instance-boot.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s5-ui-a11y.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s5-ui-audit.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s5-vitest-green.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s6a-tests.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s8-closeout-full-10.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s8-closeout-full-11.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s8-closeout-full-2.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s8-closeout-full-3.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s8-closeout-full-4.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s8-closeout-full-5.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s8-closeout-full-6.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s8-closeout-full-7.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s8-closeout-full-8.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s8-closeout-full-9.log",
-      "assertedBy": [
-        "test/r2-remediation-evidence.test.mjs"
-      ],
-      "impactRule": [
-        "r2-remediation-batch"
-      ]
-    },
-    {
-      "file": "acceptance/r2-remediation/gates/s8-closeout-full.log",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],

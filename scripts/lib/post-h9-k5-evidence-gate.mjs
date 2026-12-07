@@ -25,7 +25,9 @@ export function listProgramEvidence(root = ROOT) {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) walk(p);
-      else if (e.name.endsWith('.json')) out.push(path.relative(root, p));
+      // W3-05（K-32）：归一 posix 斜杠——Windows 上 path.relative 产出反斜杠，
+      // `f.startsWith(PROGRAM_DIR)` 永假 → 「历史证据不回填」断言假红（同 k6 K-27 先例）。
+      else if (e.name.endsWith('.json')) out.push(path.relative(root, p).split(path.sep).join('/'));
     }
   };
   const base = path.join(root, PROGRAM_DIR);

@@ -3,8 +3,8 @@
   "id": "petri-human-eye-closeout",
   "kind": "model-readable-human-eye-closeout",
   "generatedBy": "node scripts/c53-human-eye-closeout.mjs",
-  "sourceCommit": "14a9583fd6d435c071657bde692d625fe92264e1",
-  "generatedAt": "2026-11-21T06:54:30.564Z",
+  "sourceCommit": "63bef0ac4788af3be06aaef3fcb62242e909fe19",
+  "generatedAt": "2026-12-07T06:25:45.947Z",
   "derivedFrom": [
     "docs/ui-productization-audit.md（UI-706/707/709/710 in_progress + pending_human_eye）",
     "docs/e-class-human-eye-guide-2026-11-16.md + acceptance/block-332/ui-ledger-triage.json（22 条分层）",
@@ -44,8 +44,8 @@
     "inProgress": 9,
     "worthReviewing": 3,
     "total": 22,
-    "triageBlockedCurrent": 14,
-    "triageLiveMissingCurrent": 14,
+    "triageBlockedCurrent": 18,
+    "triageLiveMissingCurrent": 28,
     "driftDisclosed": true,
     "layersConsistent": true
   },
@@ -53,9 +53,9 @@
     "slots": {
       "E-01": {
         "present": true,
-        "blank": true,
-        "date": "",
-        "verdict": ""
+        "blank": false,
+        "date": "2026-11-23",
+        "verdict": "**verified**（n=1 代理走查五步全达、全部 ≤3 击，留因替代真人样本判据；证据 `acceptance/block503-outputs/yi-rest/p3-e01-walk/E-01-result.md` + `review.md:21` 委托审定先例；真人亲走推翻权保留）"
       },
       "E-02": {
         "present": true,
@@ -119,8 +119,9 @@
       }
     },
     "total": 11,
-    "filled": 10,
+    "filled": 11,
     "filledIds": [
+      "E-01",
       "E-02",
       "E-03",
       "H-01",
@@ -132,9 +133,7 @@
       "H-07",
       "H-08"
     ],
-    "blankIds": [
-      "E-01"
-    ],
+    "blankIds": [],
     "allPresent": true,
     "allBlank": false
   },

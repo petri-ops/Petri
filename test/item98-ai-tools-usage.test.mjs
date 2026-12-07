@@ -5,6 +5,7 @@
  * 且错误返回值只有 code 字段，而 tool-execution.commonData 白名单只保留 error，
  * 模型面拿不到失败原因码。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require_ = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { bootstrapTestDb } = require_(path.join(ROOT, 'test', 'helpers', 'bootstrap-db.mjs'));
 const dbPath = bootstrapTestDb('item98-ai-tools-');
 process.env.PETRI_DB_PATH = dbPath;

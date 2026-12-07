@@ -15,6 +15,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -61,6 +62,15 @@ async function main() {
     }
     return out;
   };
+  // W3-13（2026-12-07）：acceptance 分母改为**已跟踪文件**（git ls-files）——原磁盘遍历
+  // 把 gitignored 的本地产物（采集机脏树差 ~240 文件）计入分母/分子，任何全新检出必漂移。
+  // 测试目录仍走磁盘（全部已跟踪）。与 block351-build-manifest.mjs 同一取数口径。
+  const tracked = new Set(
+    execFileSync('git', ['ls-files', 'acceptance'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 })
+      .toString('utf8').split(/\r?\n/).filter(Boolean),
+  );
+  const all = [...tracked]
+    .filter((rel) => !/(^|\/)(README[^/]*|\.DS_Store)$/i.test(rel));
   const testRefs = [];
   for (const f of walkFiles(path.join(ROOT, 'test'))) {
     if (!/\.test\.mjs$/.test(f)) continue;
@@ -77,9 +87,6 @@ async function main() {
       return re.test(rel);
     }))
     .map((r) => r.id);
-  const all = walkFiles(path.join(ROOT, 'acceptance'))
-    .map((f) => path.relative(ROOT, f).replaceAll('\\', '/'))
-    .filter((rel) => !/(^|\/)(README[^/]*|\.DS_Store)$/i.test(rel));
   const entries = [];
   for (const rel of all.sort()) {
     const assertedBy = testRefs.filter((ref) => ref.exact.has(rel) || [...ref.prefix].some((p2) => rel.startsWith(`${p2}/`))).map((ref) => ref.test);

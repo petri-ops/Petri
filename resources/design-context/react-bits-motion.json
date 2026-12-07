@@ -3,8 +3,8 @@
   "id": "petri-react-bits-motion-contract",
   "kind": "model-readable-react-bits-motion",
   "generatedBy": "node scripts/c52-react-bits-motion.mjs",
-  "sourceCommit": "01f89aaea5363443664823bcccfd13cb828937b8",
-  "generatedAt": "2026-11-21T04:18:51.733Z",
+  "sourceCommit": "63bef0ac4788af3be06aaef3fcb62242e909fe19",
+  "generatedAt": "2026-12-07T06:24:10.364Z",
   "derivedFrom": [
     "button.module.css + TitleBar.module.css + ToastProvider.module.css + FloatCardResizer.module.css（hover 悬停反馈）",
     "TitleBar.module.css + simple-chat.css + FloatCardResizer.module.css（:active 按压反馈）",
@@ -16,12 +16,12 @@
     "hoverFeedback": {
       "tokenDrivenHover": true,
       "hoverStateBaseline": true,
-      "hoverAnchors": 21
+      "hoverAnchors": 22
     },
     "pressFeedback": {
       "activeScale": true,
       "tokenDrivenPress": true,
-      "activeAnchors": 5
+      "activeAnchors": 6
     },
     "expandFeedback": {
       "functionalOwners": 3,
@@ -39,7 +39,7 @@
       "charterAligned": true,
       "monotonicGuard": true,
       "literalMsGuard": true,
-      "tokenUses": 281
+      "tokenUses": 278
     },
     "boundaries": {
       "noNewDependency": true,

@@ -6,13 +6,14 @@
  *
  * error-log 状态与 env 在 require 时固化，故用子进程隔离取证（不污染测试进程）。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EL = path.join(ROOT, 'core/shared-backend/error-log.js');
 
 function runChild(body, extraEnv = {}) {

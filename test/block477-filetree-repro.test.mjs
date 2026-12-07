@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -8,7 +9,7 @@ import {
   buildConclusion,
 } from '../scripts/block477-filetree-repro.mjs';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 test('BLOCK-477 G2 源码三处模式逐项在场（fail-closed）', () => {
   const anchors = scanSourceAnchors(ROOT);

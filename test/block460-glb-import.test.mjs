@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -17,7 +18,7 @@ const scene3d = require('../core/petri-server/helpers/scene3d.js');
 // 语义依据：acceptance/block-459/PROBE-REPORT.md §2/§3 与 scene-ir-v0-draft.md N1–N8
 //（SceneSpec 变体：角度=度、长度=mm、z-up——由导出层 rad/m、glTF Y-up 换算）。
 
-const fixture = (name) => path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures', name);
+const fixture = (name) => path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', name);
 
 function writeWorkspace(t, files) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'block460-import-'));

@@ -2,12 +2,13 @@
  * harness M4（owner msg_8640320d302e）：审批 store 进程内 Map → 持久化（重启不丢审批）。
  * HK-01：持久化表/加载/写穿接入两 store，对外 API 不变。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const persist = read('core/petri-server/helpers/approval-persistence.js');
 const guard = read('core/petri-server/helpers/guard-ack-store.js');

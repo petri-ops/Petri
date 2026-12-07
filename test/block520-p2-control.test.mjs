@@ -3,6 +3,7 @@
  * OB-008 goal-verifier 接线进主循环终止判定（decisionVerifier 默认 null 不变）/
  * OB-009 ready 显式事件替 isReady 轮询（轮询 fallback 向后兼容）。零新依赖。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // ---- OB-008 goal-verifier 接线 ------------------------------------------
 

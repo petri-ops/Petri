@@ -3,13 +3,14 @@
  * 首跑实现未落盘 → ERR_MODULE_NOT_FOUND 必红；实现后 → 全绿。
  * 全部视图只读仓库现有台账，零改写基线、零触碰在制 WIP。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { collectM6Views, adjudicateM6Views, M6_GROUPS } from '../scripts/m-blueprint-m6-debt-gate.mjs';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('M6 六组齐备且组内串行顺序固定', () => {
   assert.deepEqual(M6_GROUPS, ['A', 'B', 'C', 'D', 'E', 'F']);

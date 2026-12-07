@@ -6,6 +6,7 @@
  * 前缀，内部工作区 URL 被原样透传给 Ark（远端不可达），裸 sha 只扫 dataDir 旧目录，
  * 工作区里明明有产物却 fail-closed。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
@@ -15,7 +16,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require_ = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // generate-tools 顶层 require 触达 DB 模块——自举临时库（同 item84 口径）。
 {

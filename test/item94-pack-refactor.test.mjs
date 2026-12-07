@@ -14,6 +14,7 @@
  *    - validatePackDir → describePackContents → installPack → SkillRegistry.discover()（source='pack'）
  *      → renderPackPromptFragments() → loadPackContributions() → uninstallPack 全闭环绿。
  */
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -23,7 +24,7 @@ import express from 'express';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireFrom = (rel) => require(path.join(ROOT, rel));
 
 const { bootstrapTestDb } = requireFrom('test/helpers/bootstrap-db.mjs');

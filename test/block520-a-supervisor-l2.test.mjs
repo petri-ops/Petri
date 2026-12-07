@@ -4,6 +4,7 @@
  * prod_user 才进动作候选；重启风暴熔断；resume 失败回落 recovery_required（可逆）。
  * 注入 deps 可控时钟，不碰 owner 实例；L3 进程级 kill/restart 永久挂账不在本包。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,7 +12,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('A-L2 HK-01：豁免清单四短路——owner dev / 9223 / test-user-data / 身份不明零误杀', () => {
   const f = path.join(ROOT, 'core/petri-server/helpers/external-supervisor-controller.js');

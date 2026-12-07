@@ -2,6 +2,7 @@
  * item83 第二轮返工 HK-01：产物落当前项目工作区 + 3D 双路径 + 生成类 ai_usage 记账。
  * 取证：conv_705d7a21-89a / msg_a810a45b-e62，params.mode='ark'/'local' 却同一 hyper3d_task_failed。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require_ = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const AGENT_TOOLS = path.join(ROOT, 'core', 'petri-server', 'agent-tools');
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'i83r2-'));

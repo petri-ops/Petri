@@ -10,11 +10,12 @@
  * **不进** agent capability token 面（拦截器/once 指纹是 agent 会话语义）。
  * 两轴互不越界：capability token 只在 agent 拦截器签发与消耗。
  */
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
 import path from 'node:path';
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('B4 外部 MCP 调用不经 agent 拦截器（MCP registry 独立入口）', () => {
   const registrySrc = fs.readFileSync(path.join(ROOT, 'core', 'petri-server', 'mcp', 'registry.js'), 'utf8');

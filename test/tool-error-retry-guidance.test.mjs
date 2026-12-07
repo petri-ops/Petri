@@ -3,12 +3,13 @@
  * 该会话中 web_access_disabled 连续 5 次——模型反复重试同一"配置类不可重试"错误。
  * HK-01：web_* 禁用错误必须明确告知模型「不要重试」（配置类错误，重试无意义）。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const web = fs.readFileSync(path.join(ROOT, 'core/petri-server/agent-tools/web-tools.js'), 'utf8');
 
 test('HK-01-1：web_access_disabled 错误提示含「不要重试/重复调用」指令', () => {

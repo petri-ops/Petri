@@ -10,6 +10,7 @@
  *  4. native 依赖单一 wrapper（worker 子进程隔离 DYLD_LIBRARY_PATH），
  *     SenseVoice 原生多语，language:auto 只作配置/回执元数据。
  */
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -18,7 +19,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // speech-tools 在模块加载期触达 better-sqlite3（既有形态）→ 测试前先建隔离库并迁移。
 const dbDir = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-b519-db-'));

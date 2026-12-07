@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "kind": "c53-human-eye-closeout",
   "capability": "block476-c53-p7-human-eye-closeout",
-  "sourceCommit": "14a9583fd6d435c071657bde692d625fe92264e1",
-  "platform": "darwin-arm64",
+  "sourceCommit": "63bef0ac4788af3be06aaef3fcb62242e909fe19",
+  "platform": "win32-x64",
   "command": "node scripts/c53-human-eye-closeout.mjs",
-  "generatedAt": "2026-11-21T06:54:30.564Z",
+  "generatedAt": "2026-12-07T06:25:45.947Z",
   "evidenceClass": "mechanical-gate",
   "verdict": "measured",
   "humanEyeEquivalent": false,
@@ -41,7 +41,7 @@
       },
       "source": "docs/ui-productization-audit.md（UI-706/707/709/710 段）",
       "command": "node scripts/c53-human-eye-closeout.mjs",
-      "capturedAt": "2026-11-21T06:54:30.537Z"
+      "capturedAt": "2026-12-07T06:25:45.901Z"
     },
     "eClassTiers": {
       "value": {
@@ -50,23 +50,23 @@
         "inProgress": 9,
         "worthReviewing": 3,
         "total": 22,
-        "triageBlockedCurrent": 14,
-        "triageLiveMissingCurrent": 14,
+        "triageBlockedCurrent": 18,
+        "triageLiveMissingCurrent": 28,
         "driftDisclosed": true,
         "layersConsistent": true
       },
       "source": "docs/e-class-human-eye-guide-2026-11-16.md + acceptance/block-332/ui-ledger-triage.json",
       "command": "node scripts/c53-human-eye-closeout.mjs",
-      "capturedAt": "2026-11-21T06:54:30.537Z"
+      "capturedAt": "2026-12-07T06:25:45.901Z"
     },
     "signatureSlots": {
       "value": {
         "slots": {
           "E-01": {
             "present": true,
-            "blank": true,
-            "date": "",
-            "verdict": ""
+            "blank": false,
+            "date": "2026-11-23",
+            "verdict": "**verified**（n=1 代理走查五步全达、全部 ≤3 击，留因替代真人样本判据；证据 `acceptance/block503-outputs/yi-rest/p3-e01-walk/E-01-result.md` + `review.md:21` 委托审定先例；真人亲走推翻权保留）"
           },
           "E-02": {
             "present": true,
@@ -130,8 +130,9 @@
           }
         },
         "total": 11,
-        "filled": 10,
+        "filled": 11,
         "filledIds": [
+          "E-01",
           "E-02",
           "E-03",
           "H-01",
@@ -143,15 +144,13 @@
           "H-07",
           "H-08"
         ],
-        "blankIds": [
-          "E-01"
-        ],
+        "blankIds": [],
         "allPresent": true,
         "allBlank": false
       },
       "source": "docs/ui-design-human-eye-route.md §3 签字槽",
       "command": "node scripts/c53-human-eye-closeout.mjs",
-      "capturedAt": "2026-11-21T06:54:30.537Z"
+      "capturedAt": "2026-12-07T06:25:45.901Z"
     },
     "batchNewUiFaces": {
       "value": {
@@ -177,7 +176,7 @@
       },
       "source": "acceptance/block47{1..5}-*/ evidence + 快照 humanEyeSlots",
       "command": "node scripts/c53-human-eye-closeout.mjs",
-      "capturedAt": "2026-11-21T06:54:30.537Z"
+      "capturedAt": "2026-12-07T06:25:45.901Z"
     },
     "evidenceIndex": {
       "value": {
@@ -232,7 +231,7 @@
       },
       "source": "acceptance/ + docs/ 真源路径在场",
       "command": "node scripts/c53-human-eye-closeout.mjs",
-      "capturedAt": "2026-11-21T06:54:30.537Z"
+      "capturedAt": "2026-12-07T06:25:45.901Z"
     },
     "humanEyeSlots": {
       "value": {
@@ -247,7 +246,7 @@
       },
       "source": "UI 台账 pending_human_eye（观感零代签）",
       "command": "node scripts/c53-human-eye-closeout.mjs",
-      "capturedAt": "2026-11-21T06:54:30.537Z"
+      "capturedAt": "2026-12-07T06:25:45.901Z"
     }
   }
 }

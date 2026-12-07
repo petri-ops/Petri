@@ -2,6 +2,7 @@
  * BLOCK-519 阶段二（composer 麦克风入口）HK-01 红绿先行。
  * 只验不依赖 whisper 选型的部分：现有 ASR provider 链 + 麦克风转写端点契约。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,7 +10,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('阶段二 HK-01：麦克风转写 helper 存在，复用 asr-provider 链（注入 localFn 可测）', async () => {
   const helper = path.join(ROOT, 'core/petri-server/helpers/composer-mic-transcribe.js');

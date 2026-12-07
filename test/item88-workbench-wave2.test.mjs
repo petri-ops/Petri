@@ -2,6 +2,7 @@
  * item88 第二波 HK-01：三档交互路由 / 双通道回写幂等 / 变更单 schema+链 /
  * 总览只读 / 调度队列 / flag-off 零事件。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require_ = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'item88-w2-'));

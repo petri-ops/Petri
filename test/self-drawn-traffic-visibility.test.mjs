@@ -2,12 +2,13 @@
  * 方向纠正（owner msg_11d6f3f38030）：参照物=页面常驻顶层栏自绘红绿灯（非 mac 系统栏）。
  * HK-01：frame:false 自绘灯在场 + 最大化态隐藏（占位保布局）+ 状态机保留。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const left = read('frontend/src/components/desktop/titlebar/TitleBarLeftZone.tsx');
 const win = read('src/main/_window-create.js');

@@ -4,6 +4,7 @@
  * item 94 迁移：do-sources.js 与 citation-discipline.js 已从运行时迁出收敛为
  * scripts/pack-asset-lint.mjs；三件套资产目录迁入 petri-pack-bio/skills/deseq2-differential-analysis/。
  */
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -18,7 +19,7 @@ import {
   lintPackSkillAssets,
 } from '../scripts/pack-asset-lint.mjs';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BIO_ROOT = process.env.PETRI_BIO_PACK_ROOT
   ? path.resolve(process.env.PETRI_BIO_PACK_ROOT)
   : path.resolve(ROOT, '..', 'petri-pack-bio');

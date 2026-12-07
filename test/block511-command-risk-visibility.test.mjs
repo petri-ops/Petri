@@ -9,6 +9,9 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
+import { bootstrapTestDb } from './helpers/bootstrap-db.mjs';
+// W3-04：后端模块在 require/加载期即打开默认库——先自举迁移临时库（no such table: projects 根修）。
+bootstrapTestDb();
 const root = path.resolve('.');
 const { commandVerdict } = require(path.join(root, 'core/petri-server/agent-tools/workspace-tools/internals.js'));
 const policy = require(path.join(root, 'core/petri-server/agent-tools/agent-tool-policy.js'));

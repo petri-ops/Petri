@@ -2,6 +2,7 @@
  * 试用反馈④（阻断级）HK-01：全屏后无法缩小——native(Ctrl+Cmd+F) 与 simple(自绘红绿灯)
  * 两套全屏状态机混用导致 toggle 失效。决策函数必须同时识别两种全屏并统一退出。
  */
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -36,7 +37,7 @@ test('HK-01-5：有效全屏态识别两种模式（isFullScreen 查询不再漏
 });
 
 test('HK-01-6：主进程四事件监听齐全（native+simple 都上报）+ 进入不再用 simple（防盖菜单栏回归）', () => {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const create = fs.readFileSync(path.join(root, 'src/main/_window-create.js'), 'utf8');
   for (const evt of ['enter-full-screen', 'leave-full-screen', 'enter-simple-full-screen', 'leave-simple-full-screen']) {
     assert.ok(create.includes(`"${evt}"`), `缺少事件监听 ${evt}`);

@@ -105,11 +105,15 @@ export function scanBreakpoints(sourcesOverride = null) {
  * B-11 owner 收口后并档可再降（trail 本行）。
  */
 export const BREAKPOINT_FLOOR = Object.freeze({
-  media: 26,
+  // W3-02（2026-12-07 随事实更新，沿「上限随事实同步上调」同一先例的降向）：UI-719 断点
+  // 档位收敛 17→4 档单源（R2 清偿批 S6b/P0-2 交付）+ UI-752 settings 样式改纯 CSS 承载后
+  // 媒体查询归并——实测 media 26→19 / widthStep 12→10，container 10 与窄屏覆盖不变。
+  // 新增断点合法，删除至低于下限或丢失窄屏覆盖仍必红；观感归 E。
+  media: 19,
   container: 10,
-  widthStepCount: 12,
+  widthStepCount: 10,
   narrowCoverageRequired: true,
-  owner: 'BLOCK-473 / C-53 P4：立项现读 2026-11-18；新增断点合法，删除至低于下限或丢失窄屏覆盖必红；观感归 E',
+  owner: 'BLOCK-473 / C-53 P4：立项现读 2026-11-18；W3-02 随 UI-719/752 收敛更新 2026-12-07；观感归 E',
 });
 
 /**

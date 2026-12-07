@@ -1,38 +1,29 @@
 {
-  "generatedAt": "2026-11-24T05:28:52.777Z",
+  "generatedAt": "2026-12-07T06:50:57.846Z",
   "host": {
-    "platform": "darwin-arm64",
-    "cpus": 8,
-    "memoryGB": 16,
-    "node": "v24.16.0"
+    "platform": "win32-x64",
+    "cpus": 28,
+    "memoryGB": 32,
+    "node": "v24.20.0"
   },
-  "coreSha": "0f4d83fc54ee6f31",
+  "coreSha": "e403de4fd0e1fd1b",
   "scenarios": {
     "packaged_start": {
-      "metric": "打包后端启动（ELECTRON_RUN_AS_NODE 跑 Resources/core，空数据目录+打包迁移 21 SQL）→ health 就绪",
-      "unit": "ms",
-      "samples": [
-        763,
-        447,
-        421
-      ],
-      "medianMs": 447,
-      "tolerancePct": 30,
-      "runs": 3,
-      "noiseSources": "打包迁移 21 SQL 全量执行 / SQLite WAL 首建 / Electron 运行时冷启动 / 轮询粒度 300ms",
-      "env": "unsigned local mount：Petri.app（ELECTRON_RUN_AS_NODE 后端口径；数据面=临时空目录；BLOCK-353 修复链）"
+      "metric": "打包态 app 启动（CDP 页面就绪 + 自 spawn 后端 health）",
+      "skipped": true,
+      "reason": "dist/mac-arm64 无 .app 产物——先跑 npm run build:mac-arm64 再 --only=packaged_start（BLOCK-353 复用同产物）"
     },
     "long_conversation": {
       "metric": "1000 条消息会话：首页 + 全量滚动 20 页（分页 API 串行）",
       "unit": "ms",
       "samples": [
-        32,
-        32,
-        29,
-        30,
-        31
+        286,
+        288,
+        251,
+        267,
+        318
       ],
-      "medianMs": 31,
+      "medianMs": 286,
       "tolerancePct": 60,
       "runs": 5,
       "noiseSources": "SQLite 页缓存冷热 / better-sqlite3 async 桥；种子=真实 DDL 直插（每条 ~240 字内容负载）；低中位场景由 absoluteSlackMs 地板主导",
@@ -42,13 +33,13 @@
       "metric": "520 文件工作区：tree 分页读全 3 页（200/页）",
       "unit": "ms",
       "samples": [
-        14,
-        31,
-        14,
-        14,
-        14
+        54,
+        39,
+        49,
+        47,
+        53
       ],
-      "medianMs": 14,
+      "medianMs": 49,
       "tolerancePct": 60,
       "runs": 5,
       "noiseSources": "目录 FS 缓存冷热 / 分页重复扫描前缀；夹具内容均匀（真实用户分布差异记入容差余量）；低中位场景由 absoluteSlackMs 地板主导",
@@ -58,13 +49,13 @@
       "metric": "isolated backend spawn→health 200（含 migrations 自举；同机连跑=OS 页缓存热的 warm 口径，非整 Electron 冷启动）",
       "unit": "ms",
       "samples": [
-        581,
-        539,
-        549,
-        537,
-        547
+        1644,
+        1566,
+        1587,
+        1560,
+        1566
       ],
-      "medianMs": 547,
+      "medianMs": 1566,
       "tolerancePct": 25,
       "runs": 5,
       "noiseSources": "SQLite WAL 首建 / migrations 全量执行 / 同机负载抖动；3-5 次采样取中位；真冷启动归 coldStartTrueLeg 腿",

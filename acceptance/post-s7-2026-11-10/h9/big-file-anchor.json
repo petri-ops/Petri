@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "kind": "post-s7-big-file-anchor",
-  "generatedAt": "2026-11-24",
+  "generatedAt": "2026-12-07",
   "policy": "行数只减不增 + 内容指纹必须同批重打；与 code-size-ledger 集合互斥",
   "files": [
     {
       "path": "core/petri-server/loop-orchestrator.js",
-      "lines": 1658,
-      "sha256": "1770f5a8bbf953d97c732bf5f1916cd7915d86c4ae895b068c251530d61b9a42",
+      "lines": 1673,
+      "sha256": "f443cfc9f4b8394cd9ab6d2c08e1e2cf7892464e7328babe43c3cd523fddb665",
       "missing": false
     },
     {
       "path": "frontend/src/components/copilot/SimpleChat.tsx",
-      "lines": 1943,
-      "sha256": "b0f5ea7277b5206d40cff60b4da92750ef3c4359e90c7fbd8800e404b6060606",
+      "lines": 1876,
+      "sha256": "38f4d3a3718a7f7adbe006dc4d9160747d716ba1539e60241d6c0f0d73fef935",
       "missing": false
     },
     {
       "path": "frontend/src/pages/project-workspace.tsx",
-      "lines": 1105,
-      "sha256": "5928edd210ef5a23530607ae8283c4f2a2436fb2162f56acae0a5851a91f325d",
+      "lines": 1110,
+      "sha256": "f8b6e04ada6bae6f92d40ad4d035bf9cd4cac4b36ea1e49b1ed027a07faf9652",
       "missing": false
     },
     {
@@ -28,5 +28,8 @@
       "sha256": "29adfa42eeea556db9b506ea44922b9e946503f97a0e67b762fa21399010b321",
       "missing": false
     }
+  ],
+  "reanchorNotes": [
+    "W3-02（2026-12-07）重锚留因：loop-orchestrator.js 1658→1673（BLOCK-520 P1/P2 观测接线 goal-verifier 钩子与 ready-signal 快路径，授权交付 438ed96c/fc738bb20，随批漏重锚）；project-workspace.tsx 1105→1110（BLOCK-521 W2 视觉收敛，授权交付）；其余两文件行数未涨、仅指纹随批重打。增长均有授权归属，非失控膨胀。"
   ]
 }

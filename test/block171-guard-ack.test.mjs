@@ -3,6 +3,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
+import { bootstrapTestDb } from './helpers/bootstrap-db.mjs';
+// W3-04：后端模块在 require/加载期即打开默认库——先自举迁移临时库（no such table: projects 根修）。
+bootstrapTestDb();
 const { createGuardAcks, getGuardAcks, ackGuard, releaseGuardAcks } = require('../core/petri-server/helpers/guard-ack-store.js');
 
 test('ackGuard：task 锚定 Set，ack 后 isGuardAcked 语义（has）成立', () => {

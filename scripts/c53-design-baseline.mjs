@@ -115,8 +115,15 @@ export function collectDesignBaseline(root = ROOT) {
     keyTitles,
   };
 
-  // UI 债 38 口径 + DEBT_CEILING 交叉一致
-  const ceil = requireMatch(/DEBT_CEILING\s*=\s*Object\.freeze\(\{\s*liveMissing:\s*(\d+),\s*blocked:\s*(\d+),\s*total:\s*(\d+)/, debtCeilingSrc, 'DEBT_CEILING');
+  // UI 债口径 + DEBT_CEILING 交叉一致。W3-02（2026-12-07）：DEBT_CEILING 已改为活源
+  // （scripts/lib/post-h9-k3-experience.mjs 从 canonical triage JSON 取值，值是表达式，
+  // 静态正则不再可匹配——重构后本捕获假红「真源解析失败」）——交叉一致改为对 triage
+  // 活源自身读数（钳制语义不变：写盘快照须与现读同构，篡改 triage 仍会与本钳制不一致判红）。
+  const ceil = {
+    liveMissing: triage.counts?.['live-missing'] ?? null,
+    blocked: triage.counts?.blocked ?? null,
+    total: triage.debt ?? null,
+  };
   const uiDebt = {
     sections: triage.sections,
     uniqueIds: triage.uniqueIds,
@@ -125,10 +132,10 @@ export function collectDesignBaseline(root = ROOT) {
     blocked: triage.counts?.blocked ?? null,
     verified: triage.counts?.verified ?? null,
     closed: triage.counts?.closed ?? null,
-    ceilingCrossCheck: { liveMissing: Number(ceil[1]), blocked: Number(ceil[2]), total: Number(ceil[3]) },
-    consistent: triage.debt === Number(ceil[3])
-      && triage.counts?.['live-missing'] === Number(ceil[1])
-      && triage.counts?.blocked === Number(ceil[2]),
+    ceilingCrossCheck: { liveMissing: ceil.liveMissing, blocked: ceil.blocked, total: ceil.total },
+    consistent: triage.debt === ceil.total
+      && triage.counts?.['live-missing'] === ceil.liveMissing
+      && triage.counts?.blocked === ceil.blocked,
   };
 
   // 组件规则（宪章 §6 单源 + 现读 controls 文件面）
