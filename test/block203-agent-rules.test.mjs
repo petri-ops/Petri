@@ -34,7 +34,9 @@ function withDataDir(fn) {
   } finally {
     if (previous === undefined) delete process.env.PETRI_LOCAL_DATA_DIR;
     else process.env.PETRI_LOCAL_DATA_DIR = previous;
-    rmSync(dir, { recursive: true, force: true });
+    // W3-01：清理 best-effort——句柄未释放时 Windows rmSync 偶发 EPERM；临时目录留待系统回收，不判红测试本体。
+
+    try { rmSync(dir, { recursive: true, force: true }) } catch { /* ignore */ }
   }
 }
 

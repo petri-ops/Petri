@@ -44,7 +44,9 @@ test('S2-G08 运行时验证：后端连接实开 FK=OFF（临时库注入）', 
       }
     }
   }
-  fs.rmSync(tmp, { recursive: true, force: true });
+  // W3-01：清理 best-effort——句柄未释放时 Windows rmSync 偶发 EPERM；临时目录留待系统回收，不判红测试本体。
+
+  try { fs.rmSync(tmp, { recursive: true, force: true }) } catch { /* ignore */ }
 });
 
 test('S2-G08 桌面单例 foreign_keys=ON 维持（A-007.8 语义，源码钉）', () => {

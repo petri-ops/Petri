@@ -41,7 +41,9 @@ before(async () => {
 });
 after(async () => {
   await new Promise((resolve) => server.close(resolve));
-  fs.rmSync(tmpDir, { recursive: true, force: true });
+  // W3-01：清理 best-effort——句柄未释放时 Windows rmSync 偶发 EPERM；临时目录留待系统回收，不判红测试本体。
+
+  try { fs.rmSync(tmpDir, { recursive: true, force: true }) } catch { /* ignore */ }
 });
 
 test('GET 建议可读：draft tier、不自动建任务、prompt 草案可读', async () => {

@@ -55,7 +55,9 @@ test('B1 repository 写入链：连续两版 chain_hash 链式衔接且与纯函
       return; // 接口形态变更时诚实跳过 DB 腿
     }
   } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
+    // W3-01：清理 best-effort——句柄未释放时 Windows rmSync 偶发 EPERM；临时目录留待系统回收，不判红测试本体。
+
+    try { fs.rmSync(dir, { recursive: true, force: true }) } catch { /* ignore */ }
   }
 });
 

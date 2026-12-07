@@ -55,7 +55,9 @@ before(async () => {
 
 after(async () => {
   await new Promise((resolve) => server.close(resolve));
-  fs.rmSync(tmpDir, { recursive: true, force: true });
+  // W3-01：清理 best-effort——句柄未释放时 Windows rmSync 偶发 EPERM；临时目录留待系统回收，不判红测试本体。
+
+  try { fs.rmSync(tmpDir, { recursive: true, force: true }) } catch { /* ignore */ }
 });
 
 test('explain 路由：pending 请求返回 fail-soft（不伪造解释、不改审批状态）', async () => {

@@ -82,7 +82,8 @@ test('自愈补列后桌面迁移重放 021 不再拒启（缺口感复现→收
     const version = await runMigrations(dbPath, dir);
     assert.equal(version, 21, '021 已记账 → 重放跳过（不再 duplicate column 拒启）');
   } finally {
-    fs.rmSync(tmp, { recursive: true, force: true });
+    // W3-01：清理 best-effort——句柄未释放时 Windows rmSync 偶发 EPERM；临时目录留待系统回收，不判红测试本体。
+    try { fs.rmSync(tmp, { recursive: true, force: true }) } catch { /* ignore */ }
   }
 });
 
@@ -94,7 +95,9 @@ test('跳版守卫：v15 库自愈补列但记账保持 v15（防误记 16~20）
     assert.equal(hasWorktreeOf(dbPath), true, '补列照常');
     assert.equal(appliedVersionOf(dbPath), 15, 'MAX(version)!==20 时不记账（防跳版误记）');
   } finally {
-    fs.rmSync(tmp, { recursive: true, force: true });
+    // W3-01：清理 best-effort——句柄未释放时 Windows rmSync 偶发 EPERM；临时目录留待系统回收，不判红测试本体。
+    // W3-01：清理 best-effort——句柄未释放时 Windows rmSync 偶发 EPERM；临时目录留待系统回收，不判红测试本体。
+    try { fs.rmSync(tmp, { recursive: true, force: true }) } catch { /* ignore */ }
   }
 });
 
@@ -108,6 +111,8 @@ test('projects 表缺席（全新库）自愈静默交给迁移', () => {
     assert.doesNotThrow(() => ensureProjectWorktreeColumn(new Database(dbPath)), '全新库自愈必须静默跳过');
     assert.equal(hasWorktreeOf(dbPath), false, '无 projects 表即无补列');
   } finally {
-    fs.rmSync(tmp, { recursive: true, force: true });
+    // W3-01：清理 best-effort——句柄未释放时 Windows rmSync 偶发 EPERM；临时目录留待系统回收，不判红测试本体。
+    // W3-01：清理 best-effort——句柄未释放时 Windows rmSync 偶发 EPERM；临时目录留待系统回收，不判红测试本体。
+    try { fs.rmSync(tmp, { recursive: true, force: true }) } catch { /* ignore */ }
   }
 });
