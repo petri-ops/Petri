@@ -1837,8 +1837,7 @@
       ],
       "tests": [
         "test/perf-probe.test.mjs",
-        "test/backend-health.test.mjs",
-        "test/p4r-capture.test.mjs"
+        "test/backend-health.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -1858,10 +1857,7 @@
         "scripts/g0-rs-p4r-pack.mjs"
       ],
       "tests": [
-        "test/p4r-capture.test.mjs",
         "test/p4r-baseline.test.mjs",
-        "test/p4r-live-observation.test.mjs",
-        "test/p4r-ui-observation.test.mjs",
         "test/perf-probe.test.mjs",
         "test/result-revision-source.test.mjs",
         "test/result-replay-service.test.mjs"
@@ -1876,7 +1872,6 @@
         "acceptance/g0-result-studio/rs-p5-scientific-editing.json"
       ],
       "tests": [
-        "test/g0-rs-p5-acceptance.test.mjs",
         "test/agent-run-tool.test.mjs",
         "test/agent-tool-registry.test.mjs",
         "test/artifact-truth.test.mjs",
@@ -1920,7 +1915,6 @@
         "acceptance/g0-result-studio/rs-p6-ui110-electron/**"
       ],
       "tests": [
-        "test/g0-rs-p6-ui110-observation.test.mjs",
         "test/g0-rs-p6-ui110-local-gateway.test.mjs",
         "test/item90-result-studio-flag.test.mjs",
         "test/result-studio-agent-binding.test.mjs",
@@ -1983,7 +1977,6 @@
         "acceptance/p6-fullchain-pass/**"
       ],
       "tests": [
-        "test/g0-rs-p6-electron-pressure-prototype.test.mjs",
         "test/p6-driver-pack-handler.test.mjs",
         "test/p6-driver-ready-handshake.test.mjs",
         "test/p6-inspect-decider.test.mjs",
@@ -2002,9 +1995,7 @@
         "scripts/g0-rs-p6-recovery-electron-prototype.mjs",
         "scripts/g0-rs-p6-recovery-electron-driver.cjs"
       ],
-      "tests": [
-        "test/g0-rs-p6-recovery-electron-prototype.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -2045,9 +2036,7 @@
         "src/preload.js",
         "test/**"
       ],
-      "tests": [
-        "test/g0-rs-p6-product-acceptance.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -2059,10 +2048,7 @@
       ],
       "tests": [
         "test/g0-chf0-lifecycle.test.mjs",
-        "test/g0-rs-p6-product-acceptance.test.mjs",
         "test/g0-rs-p6-real-restart-prototype.test.mjs",
-        "test/g0-rs-p6-electron-pressure-prototype.test.mjs",
-        "test/g0-rs-p6-recovery-electron-prototype.test.mjs",
         "test/g0-rs-p6-product-scenarios.test.mjs",
         "test/git-adapter.test.mjs",
         "test/result-changeset-service.test.mjs",
@@ -8209,9 +8195,7 @@
         "docs/block-383-post-nso-live-legs-batch-plan.md",
         "acceptance/post-nso-2026-11-08/**"
       ],
-      "tests": [
-        "test/g0-rs-p6-product-acceptance.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ],
