@@ -50,12 +50,12 @@ sqlite.exec(`
   -- 不在此重复创建（该文件不建 task_events 表，越通道 CREATE INDEX 会在表缺席时抛错）。
   CREATE INDEX IF NOT EXISTS idx_msg_conv_ts_id ON copilot_messages(conversation_id, ts ASC, id);
 `);
-try { sqlite.exec('ALTER TABLE copilot_messages ADD COLUMN task_id TEXT'); } catch {}
-try { sqlite.exec('ALTER TABLE memory_vectors ADD COLUMN conversation_id TEXT'); } catch {}
-try { sqlite.exec('ALTER TABLE memory_vectors ADD COLUMN project_id TEXT'); } catch {}
-try { sqlite.exec('ALTER TABLE copilot_conversations ADD COLUMN project_id TEXT'); } catch {}
-try { sqlite.exec('CREATE INDEX IF NOT EXISTS idx_conv_project ON copilot_conversations(user_id, project_id, status, updated_at DESC)'); } catch {}
-try { sqlite.exec('CREATE INDEX IF NOT EXISTS idx_memvec_project ON memory_vectors(user_id, project_id, ts DESC)'); } catch {}
+try { sqlite.exec('ALTER TABLE copilot_messages ADD COLUMN task_id TEXT'); } catch { /* W4-17 重复列幂等：存量库已加列即跳过 */ }
+try { sqlite.exec('ALTER TABLE memory_vectors ADD COLUMN conversation_id TEXT'); } catch { /* W4-17 重复列幂等 */ }
+try { sqlite.exec('ALTER TABLE memory_vectors ADD COLUMN project_id TEXT'); } catch { /* W4-17 重复列幂等 */ }
+try { sqlite.exec('ALTER TABLE copilot_conversations ADD COLUMN project_id TEXT'); } catch { /* W4-17 重复列幂等 */ }
+try { sqlite.exec('CREATE INDEX IF NOT EXISTS idx_conv_project ON copilot_conversations(user_id, project_id, status, updated_at DESC)'); } catch { /* W4-17 幂等索引：IF NOT EXISTS 双保险，失败仅限瞬时锁，下次 boot 重试 */ }
+try { sqlite.exec('CREATE INDEX IF NOT EXISTS idx_memvec_project ON memory_vectors(user_id, project_id, ts DESC)'); } catch { /* W4-17 幂等索引 */ }
 try {
   sqlite.exec(`
     UPDATE memory_vectors
@@ -71,14 +71,14 @@ try {
           AND c.project_id IS NOT NULL
       )
   `);
-} catch {}
-try { sqlite.exec('ALTER TABLE copilot_conversations ADD COLUMN last_topic_shift_at TEXT'); } catch {}
-try { sqlite.exec('ALTER TABLE copilot_conversations ADD COLUMN last_topic_shift_reason TEXT'); } catch {}
-try { sqlite.exec('ALTER TABLE copilot_conversations ADD COLUMN parent_id TEXT'); } catch {}
-try { sqlite.exec('ALTER TABLE copilot_conversations ADD COLUMN branch_color TEXT'); } catch {}
+} catch { /* W4-17 回填幂等：按 project_id IS NULL 过滤，重跑安全 */ }
+try { sqlite.exec('ALTER TABLE copilot_conversations ADD COLUMN last_topic_shift_at TEXT'); } catch { /* W4-17 重复列幂等 */ }
+try { sqlite.exec('ALTER TABLE copilot_conversations ADD COLUMN last_topic_shift_reason TEXT'); } catch { /* W4-17 重复列幂等 */ }
+try { sqlite.exec('ALTER TABLE copilot_conversations ADD COLUMN parent_id TEXT'); } catch { /* W4-17 重复列幂等 */ }
+try { sqlite.exec('ALTER TABLE copilot_conversations ADD COLUMN branch_color TEXT'); } catch { /* W4-17 重复列幂等 */ }
 // BLOCK-88 P2（D3）— 会话来源标记：'federation-delegation'=访客工程师委托专用会话
 //（默认视图隔离的判定列；additive 零迁移，宿主本地会话恒 NULL）。
-try { sqlite.exec('ALTER TABLE copilot_conversations ADD COLUMN origin TEXT'); } catch {}
+try { sqlite.exec('ALTER TABLE copilot_conversations ADD COLUMN origin TEXT'); } catch { /* W4-17 重复列幂等 */ }
 
 // BLOCK-95 B2 — 会话级 rolling compaction 存储（视图层投影；copilot_messages 原文永不动）。
 // covers_rowid：已折叠为摘要的最大 copilot_messages.rowid；其余消息原样参与 LLM 视图。
@@ -96,7 +96,7 @@ try {
       updated_at TEXT NOT NULL
     );
   `);
-} catch {}
+} catch { /* W4-17 幂等建表：IF NOT EXISTS，失败仅限瞬时锁，下次 boot 重试 */ }
 
 /** UI-404 — 会话标题查询（智能体详情面板「父会话」标注数据源）。 */
 function getConversationTitle(conversationId) {

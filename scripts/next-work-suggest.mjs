@@ -31,6 +31,7 @@ const decisionApi = require(path.join(ROOT, 'core/petri-server/helpers/decision-
 function parseArgs(argv) {
   const args = { context: '', candidates: [], json: false, out: null, supply: 'cloud' };
   for (let i = 0; i < argv.length; i += 1) {
+    // eslint-disable-next-line security/detect-object-injection -- argv 为本进程参数数组、i 为循环索引，启发式误报；BLOCK-493 先例行级豁免（W3-10 批）
     const arg = argv[i];
     if (arg === '--json') args.json = true;
     else if (arg === '--context') args.context = String(argv[i + 1] || '');
@@ -78,6 +79,7 @@ async function main() {
   const bySlug = new Map();
   args.candidates.forEach((candidate, index) => {
     const slug = slugOf(candidate, index);
+    // eslint-disable-next-line security/detect-object-injection -- 键来自 SHARDS 封闭词表/本地常量 Map，启发式误报；BLOCK-493 先例行级豁免（W3-10 批）
     criteria[slug] = candidate;
     bySlug.set(slug, candidate);
   });

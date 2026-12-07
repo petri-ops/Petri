@@ -99,6 +99,12 @@
 
 验收：Windows 与 macOS 上 `npm run closeout` 全绿；Node 全量 0 红，或只剩带票号的显式跳过。
 
+> **W3-10（2026-12-07 本批收口）**：`test-all-shards.mjs` 分批跑器落地——929 文件按 200/批（实测最长批命令 12,928 字符 < 32K 上限；单命令 58,067 字符超限即 `--all` 挂因），`--all` 每批经 task:run 有界执行、失败批逐文件重跑定位归属（文件级结果进汇总 JSON）；`--shard=` 前台分批顺序跑。**Windows 实跑验证 PASS**：node-core 5 批 929 文件全绿（941+ tests/0 fail）。
+>
+> **W4-17（2026-12-07 本批收口）**：A1 静默吞错扩面一批——`helpers/conversations.js` 13 处 DDL 容错 catch 分级注释化（重复列幂等/回填幂等/幂等建表）+ `helpers/agent-fallback.js` 4 处用户路径留痕（备用 profile 解析失败 warn/降级通知失败 warn/并发限制终态落库失败 error 留痕交对账器）。棘轮 359→342。
+>
+> **W4-14 执行配方（移交下会话整批执行）**：docs:reconcile 只读报告 136 条候选（completed WP plan，refs=1~4）无 --apply 自动化。单件配方=①`git mv docs/<plan>.md docs/archive/checkpoints/`②registry：status→archived + 删 truthDomain（TRUTH_DOMAIN_RETAINED_ON_RETIRED 规则）③frontmatter status 同步④`npm run docs:check` 循环验证（archived-path/truth-domain/entrypoint 链三规则）⑤README/索引入向链接修复（历史台账行搬移不改写）。建议按 refs 升序分 5~6 批执行，每批独立提交+全门禁。
+
 > **W3-REM 进度（2026-12-07 本波收口）**：逐文件跑器实跑 925 文件真值 **30 红**（非交接口径 25），本波全部清偿——复跑 186 pass / 12 带票诚实跳过（跨仓 sibling 4、win32 结构性不可达 3、平台自适应 2、他机读数 1、shell 语义 2）/ 0 fail；`test:changed` 797/797 绿、`closeout` 门禁全绿、`gate:post-h9-contracts` 187 项 PASS（W3-05 随 K-24 锚更新全链清偿）。产品根修 5 件（worktree `gitKnown` 契约、security-boundaries 路径比对平台中性、generate 描述去 provider 名、verify-clean npm.cmd shell 根修、audit-compact 数据行日期形态识别）；其余为测试契约重锚（逐文件读源定性，重锚留因见各文件注记）。W3-10 的 52K 命令行超限实跑复现并证实（`test:all:shards --all` 即此因挂），分批跑器修复仍未落——是 W3 剩余项。
 
 ### W4 台账归位（M，基本是文档）
