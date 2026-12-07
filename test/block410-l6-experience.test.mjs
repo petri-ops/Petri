@@ -32,13 +32,22 @@ test('L6-2 源码锚：pull 读侧失败入 prefsSync + retry pending 抑制回�
 });
 
 // ---- L6-3 / L-64：四条 verified 冒认降级 + 台账门转绿 ----
-test('L6-3 台账：四条降回 in_progress（标题行 L6-3/BLOCK-410 降级注记）', () => {
+// W3-02（2026-12-07 锚随事实更新）：四条降级各自携带 reopen 条件「实机补腿后升回」——
+// UI-693 / UI-593 已于 2026-11-24 经 BLOCK-513 补腿升回 verified（ui693-inkscape-live
+// 8/8、ui593-empty-state-live 8/8，dev Electron 边界内）；UI-482 / UI-650 维持降级态。
+test('L6-3 台账：降级态与升回态与台账现读一致（两条维持降级、两条按 reopen 条件升回）', () => {
   const ledger = read('docs/ui-productization-audit.md');
-  for (const id of ['UI-482', 'UI-593', 'UI-693', 'UI-650']) {
+  for (const id of ['UI-482', 'UI-650']) {
     const row = ledger.split('\n').find((l) => l.startsWith(`## ${id}:`));
     assert.ok(row, `${id} 段在场`);
-    assert.match(row, /in_progress（L6-3\/BLOCK-410 降级/, `${id} 已降回 in_progress`);
+    assert.match(row, /in_progress（L6-3\/BLOCK-410 降级/, `${id} 维持降回 in_progress`);
     assert.doesNotMatch(row, /verified（/, `${id} 标题不再含 verified`);
+  }
+  for (const [id, evidence] of [['UI-693', /ui693-inkscape-live 8\/8/], ['UI-593', /ui593-empty-state-live 8\/8/]]) {
+    const row = ledger.split('\n').find((l) => l.startsWith(`## ${id}:`));
+    assert.ok(row, `${id} 段在场`);
+    assert.match(row, /2026-11-24 verified（BLOCK-513 L/, `${id} 按 reopen 条件升回 verified`);
+    assert.match(row, evidence, `${id} 升回须带补腿 flow 证据指针`);
   }
 });
 
