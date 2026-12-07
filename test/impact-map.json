@@ -10663,6 +10663,53 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "w1-ci-guard",
+      "note": "W1-CI-GUARD（CI 拦截面补齐：前端两测试步骤实跑、closeout 门禁入 CI、决策建议器 Windows 可用、ear/perf 处置、影响图邻域两域先行）的证据目录登记。证据 acceptance/w1-ci-guard/。",
+      "patterns": [
+        "acceptance/w1-ci-guard/**"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
+      "id": "settings-panel-neighborhood",
+      "note": "W1-05 设置面板邻域（目录前缀映射先行）：设置面板任一文件改动即跑其契约与邻域用例。UI-752/753 的三条红（block201 分区清单、ui705 更新入口、speech 导航清单）都是「改了面板源码但既有规则只按文件名选中测试」漏跑的——同一教训第三次出现即转机械门。全域目录前缀映射与覆盖棘轮（unmappedTests 114）清零仍在 W3 推进。",
+      "patterns": [
+        "frontend/src/components/desktop/DesktopSettingsPanel/**",
+        "frontend/src/lib/settingsSearch.ts"
+      ],
+      "tests": [
+        "frontend/src/components/desktop/DesktopSettingsPanel/AboutSection.contract.test.ts",
+        "frontend/src/components/desktop/DesktopSettingsPanel/SettingsNav.test.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/SettingsSpeechSection.hk01.test.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/ModelSelectorControls.test.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/EndpointMainTable.test.ts",
+        "frontend/src/lib/settingsSearch.test.ts",
+        "test/block201-settings-baseline.test.mjs",
+        "test/ui705-update-pill.test.mjs",
+        "test/settings-sidebar-resize.test.mjs"
+      ],
+      "commands": [
+        "ui-audit",
+        "frontend-check"
+      ]
+    },
+    {
+      "id": "updater-neighborhood",
+      "note": "W1-05 更新器邻域（目录前缀映射先行）：任一更新器模块改动即跑更新链契约（默认源行为断言、Windows updater 解析/check/install、更新入口位置）。",
+      "patterns": [
+        "src/windows-release-updater.js",
+        "src/macos-oss-updater.js",
+        "src/ipc/auto-update.js"
+      ],
+      "tests": [
+        "test/update-feed-github-releases.test.mjs",
+        "test/windows-release-updater.test.mjs",
+        "test/ui705-update-pill.test.mjs"
+      ]
     }
   ]
 }

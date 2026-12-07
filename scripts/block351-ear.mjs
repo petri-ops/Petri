@@ -9,6 +9,9 @@
  *   ① manifest 每条 entry 仍满足「test 引用 ∧ impact-map 匹配」（删引用→漂移→红）
  *   ② EAR ≥ manifest.totals.earPct 记录的达标值不下降（棘轮只进不退）
  * 纯函数 validateManifest(manifest, current) 供负测契约直接喂数据。
+ * W1-CI-GUARD（W1-06b）：test 引用名归一为 posix 斜杠——Windows 上 path.relative 产出
+ * 反斜杠，manifest（mac 采集）里是正斜杠，includes 永不命中 → 除 EAR 棘轮外全量假报
+ * 「test 引用丢失」。与下方 rel 的 normalize 同一处理。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -64,7 +67,7 @@ async function main() {
     const src = fs.readFileSync(f, 'utf8');
     const exact = new Set([...src.matchAll(/acceptance\/[A-Za-z0-9_./-]+\.[A-Za-z0-9]+/g)].map((m) => m[0]));
     const prefix = new Set([...src.matchAll(/acceptance\/[A-Za-z0-9_-]+/g)].map((m) => m[0]));
-    if (exact.size || prefix.size) testRefs.push({ test: path.relative(ROOT, f), exact, prefix });
+    if (exact.size || prefix.size) testRefs.push({ test: path.relative(ROOT, f).replaceAll('\\', '/'), exact, prefix });
   }
   const impact = JSON.parse(fs.readFileSync(path.join(ROOT, 'test', 'impact-map.json'), 'utf8'));
   const ruleFor = (rel) => (impact.rules || [])

@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { adjudicateBaselineBinding, computeHotPathSha } from './lib/block350-hot-paths.mjs';
+import { adjudicateBaselineBinding, computeHotPathSha, describeHost } from './lib/block350-hot-paths.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE = path.join(ROOT, 'test', 'perf-baseline.json');
@@ -70,6 +70,25 @@ async function main() {
     process.exit(2);
   }
   const baseline = JSON.parse(fs.readFileSync(BASELINE, 'utf8'));
+  // W1-CI-GUARD（W1-06c）：基线按主机分档（L-30 绑定语义的本机化执行）。基线 host 与
+  // 本机不同 → 跨机器耗时数字不可比，场景比较在本机不执行；但热路径 sha 检查与主机
+  // 无关、照跑——源码自基线采集后漂移仍 exit 2（要求在采集机重采），未漂移则 exit 0
+  // 并如实标注 skipped-not-judged（report-only 门，不冒充 PASS）。
+  const baselineHost = baseline.host || {};
+  const currentHost = describeHost();
+  // 定键比较而非动态索引：detect-object-injection 是只减棘轮，不自增（W1-08）。
+  const hostMatch = baselineHost.platform === currentHost.platform
+    && baselineHost.cpus === currentHost.cpus
+    && baselineHost.node === currentHost.node;
+  if (!hostMatch) {
+    const sha = computeHotPathSha(ROOT);
+    if (baseline.coreSha && baseline.coreSha !== sha) {
+      console.error(`[quality:perf] 热路径源码自基线采集后已变化（与主机无关）——需在采集机（${baselineHost.platform || '?'}）重采：node scripts/block350-perf-collect.mjs`);
+      process.exit(2);
+    }
+    console.log(`[quality:perf] 基线属其他主机（${baselineHost.platform || '?'} vs 本机 ${currentHost.platform}）——场景比较本机不执行（L-30 绑定语义）；热路径 sha 未漂移。skipped-not-judged，重采：node scripts/block350-perf-collect.mjs`);
+    process.exit(0);
+  }
   // L0-2（L-30）：基线绑定校验——host / 热路径组合 sha 失配即 exit 2 要求重采（fail-closed）。
   const binding = adjudicateBaselineBinding(baseline, { coreSha: computeHotPathSha(ROOT) });
   if (!binding.ok) {

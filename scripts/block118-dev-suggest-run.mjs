@@ -30,6 +30,12 @@ const require = createRequire(import.meta.url);
 const { resolveSuggestion } = require('../scripts/block115-test-suggest.mjs');
 const { resolveDocSuggestions } = require('../scripts/block118-doc-suggest.mjs');
 
+// W1-CI-GUARD：NODE_USE_ENV_PROXY 默认值移入脚本内。原 npm-script 用 POSIX 前缀
+// `NODE_USE_ENV_PROXY=1 node …`，Windows 的 npm run 走 cmd.exe 不认该前缀（四个
+// cloud 脚本整体不可用）。Node 24 内置 fetch 的 env-proxy 读该开关，无 HTTPS_PROXY
+// 环境时置 1 零影响（926a1efe8 结论），在首次出站 fetch 前设置即可等效。
+process.env.NODE_USE_ENV_PROXY = process.env.NODE_USE_ENV_PROXY || '1';
+
 const SEPARATOR = String.fromCharCode(10);
 
 function gitLines(args) {

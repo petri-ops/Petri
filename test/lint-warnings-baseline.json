@@ -4,9 +4,9 @@
   "domains": {
     "production": 1463,
     "test": 397,
-    "scripts": 537
+    "scripts": 532
   },
-  "total": 2397,
-  "generatedAt": "2026-12-01T12:06:14.725Z",
+  "total": 2392,
+  "generatedAt": "2026-12-07T04:36:35.105Z",
   "note": "L0-6（L-88）warnings 分域只减棘轮基线；只许 --update 下调，任一域上涨即红"
 }

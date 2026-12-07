@@ -20,6 +20,11 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+// W1-CI-GUARD：NODE_USE_ENV_PROXY 默认值移入脚本内（Windows npm run 不认 POSIX 前缀；
+// 无 HTTPS_PROXY 环境时置 1 零影响，须在首次出站 fetch 前设置）。
+process.env.NODE_USE_ENV_PROXY = process.env.NODE_USE_ENV_PROXY || '1';
+
 const { cloudOverrides } = await import('./lib/jev-cloud-supply.mjs');
 const decisionApi = require(path.join(ROOT, 'core/petri-server/helpers/decision-api.js'));
 

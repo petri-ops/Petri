@@ -33,10 +33,15 @@ jobs:
 
       # BLOCK-511 S2.6 — 静态门禁入 CI（原仅约 19/843 Node 测试 + tsc/build:spa；
       # closeout 门禁此前全不在 CI）。每项失败即红，逐个定位修复，不带红门。
+      # W1-CI-GUARD（2026-12-07）：closeout 与 CI 的门禁清单收敛——hygiene 与 6 项专项门
+      # （user-assets / version-parity / silent-catch / frontend-deps / ts-syntax / lint:ledger）
+      # 自 closeout 链接入；gate:post-h9-contracts 与 test:changed 仍待 W3 清存量红后接入，
+      # 两处清单的去向以 docs/repair-roadmap-2026-12-07.md §W1-03 为准。
       - name: Run static gates
         run: |
           npm run docs:check
           npm run ui:audit:check
+          npm run hygiene:check
           npm run quality:secret
           npm run quality:arch
           npm run quality:lint
@@ -46,6 +51,12 @@ jobs:
           npm run gate:arch-cycles
           npm run quality:knip:check
           npm run gate:tracked-consistency
+          npm run gate:user-assets
+          npm run gate:version-parity
+          npm run gate:silent-catch
+          npm run quality:frontend-deps
+          npm run quality:ts-syntax
+          npm run quality:lint:ledger
 
       - name: Run platform regressions
         run: >-
@@ -55,6 +66,12 @@ jobs:
           test/artifact-truth.test.mjs
           test/harness-file-index.test.mjs
           test/mcp-tool-registry.test.mjs
+
+      # W1-CI-GUARD：影响图契约两测试（含 acceptance 全量枚举 fail-closed 契约与
+      # 覆盖棘轮）——证据目录漏登记在加证据当时即红，不再拖到提交者收口。
+      - name: Run impact-map contract tests
+        run: |-
+          node --test test/test-affected.test.mjs test/nso-w5-impact-coverage.test.mjs
 
       # BLOCK-165：Phase 7 拆双轨——确定性面（harness 清单+phase6+工具单测）在 CI 常跑；
       # 活体 acceptance（harness:phase7:acceptance）需已供给的 DB（含项目/迁移）与
@@ -69,5 +86,9 @@ jobs:
       - name: Check frontend and build SPA
         run: |
           npm --prefix frontend run check
-          npm --prefix frontend test -- useResizableColumns.test.ts result-manifest.test.ts
+          # W1-CI-GUARD：原 `npm --prefix frontend test -- <文件>` 实际跑的是
+          # `vitest run --changed <文件>`，--changed 过滤后两文件不在变更集 →
+          # "No test files found" exit 0，两测试在 CI 从未执行。改走 test:files
+          # 归一化包装（显式 vitest run + 文件 filter）。
+          npm --prefix frontend run test:files -- src/hooks/useResizableColumns.test.ts src/lib/result-manifest.test.ts
           npm run build:spa

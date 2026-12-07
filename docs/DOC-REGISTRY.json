@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 679,
-    "lastUpdated": "2026-12-04",
-    "managedMarkdown": 661
+    "documentCount": 681,
+    "lastUpdated": "2026-12-07",
+    "managedMarkdown": 663
   },
   "documents": [
     {
@@ -14169,7 +14169,41 @@
         "unsigned"
       ],
       "notes": "v0.0.5 发布说明（2026-12-03 首发 + 同版本 Windows 包刷新）：真实产物 arm64/x64 dmg + x64 exe + 双平台 SHA256SUMS；未签名限制与首次打开方式如实写明；配套 BLOCK-522 W4 release-contract.json 口径对齐（version v0.0.5 / tagline 对齐 BLOCK-339 / supported 保持 false）。"
+    },
+    {
+      "id": "REPAIR-ROADMAP-2026-12-07",
+      "path": "docs/repair-roadmap-2026-12-07.md",
+      "kind": "roadmap",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "repair-queue",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "never_archive",
+      "registeredAt": "2026-12-07",
+      "tags": [
+        "repair",
+        "roadmap",
+        "review-followup"
+      ],
+      "notes": "2026-12-06 全项目只读审查的修复与优化总计划（151 项 + 12 项已清偿，W1–W11 + G1 余项批次）；用户 2026-12-07「开整 不用问我都是行」= 8 项裁决全批。批次执行序以 §1 为准；G1 六序与 B/C 类等裁决仍以 remaining-work-plan / G1 EXECUTION-PLAN 为准。"
+    },
+    {
+      "id": "PROJECT-REVIEW-2026-12-06",
+      "path": "docs/petri-project-review-2026-12-06.md",
+      "kind": "audit",
+      "status": "reference",
+      "canonical": false,
+      "truthDomain": "project-review-2026-12-06",
+      "entrypoint": "docs/repair-roadmap-2026-12-07.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-07",
+      "tags": [
+        "audit",
+        "review",
+        "2026-12"
+      ],
+      "notes": "全项目只读审查报告（十角度 + 深挖 8.0–8.11；8.0 为对首轮的更正）。结论逐项由 docs/repair-roadmap-2026-12-07.md 承接；MAIN-GREEN-FIRST-AID（W0 批）已清偿部分见该计划 §2。"
     }
   ],
-  "lastUpdated": "2026-12-04"
+  "lastUpdated": "2026-12-07"
 }

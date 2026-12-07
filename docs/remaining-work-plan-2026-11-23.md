@@ -13,6 +13,8 @@ phase: G1-in-progress (G0 permanent maintained)
 
 # 剩余工作规划（2026-11-23 现读基线）
 
+> **2026-12-07 指针更新**：2026-12-06 全项目只读审查后的修复与优化批次序（W1–W11），以 [`repair-roadmap-2026-12-07.md`](./repair-roadmap-2026-12-07.md)（registry `REPAIR-ROADMAP-2026-12-07`）为准；本文档继续承载 B 类等裁决、C 类外部条件与 G1 六序余项的登记，两文档 truthDomain 不同、不互为副本。
+
 > 发令：用户「没做的可以规划一下」+「push，这个计划也 push」。本文件是**规划入口**（living-plan），非工作包、不占串行槽位；任何项开工仍需用户发令。
 > 基线：Q-MATRIX ✅95·🟡0·🔴0·⛔7=102；串行槽位空；两仓 0/0；AUDIT-LOG 头部最后=C-56 网络素材稿件 completed。
 > 证据源：`docs/AUDIT-LOG.md`、`docs/pending-work-backlog.md`、`docs/ui-productization-audit.md`、`docs/DOC-REGISTRY.json`、`docs/c56-paper-writing-manual-draft-2026-11-19.md`（code-explorer 现读 37 工具调用）。
