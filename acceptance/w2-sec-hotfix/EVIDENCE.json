@@ -1,0 +1,84 @@
+{
+  "workPackage": "W2-SEC-HOTFIX",
+  "form": "轻量批（plan=docs/repair-roadmap-2026-12-07.md §W2 + AUDIT-LOG 同日启动行；修复总计划 §1 批次 2；用户预授权连续推进「开整 不用问我都是行」）",
+  "date": "2026-12-07",
+  "userRuling": "「开整 不用问我都是行」= 8 项裁决全批 + 按批次序预授权连续推进；W2 为 Jev 单一建议（confidence 0.97）",
+  "sourceCommit": "da0ef15e6f868e2460cf2becea3dea1f393bb106",
+  "platform": "win32-x64 / Node v24.20.0（本机取数）；macos-latest（CI，权威判据）",
+  "command": "HK-01 定向契约（block244/ip-geo/block519/surface）+ 影响计划 114 Node 文件隔离 + 39 前端文件 + CI 全序列",
+  "generatedAt": "2026-12-07T05:33:55.538Z",
+  "evidenceClass": "mechanical-gate",
+  "verdict": "四项安全速修全部落地并验证；quality:surface 首次真实 PASS（P1=0 P2=0，tools=124/124）；无本包新增红",
+  "humanEyeEquivalent": false,
+  "stack": "none",
+  "liveVerify": "不适用——本包无 UI/交互面（审批策略后端链 + 出网开关 + 预设常量 + 模型哈希元数据）。",
+  "items": [
+    {
+      "id": "W2-01 审批名归一",
+      "before": "设置侧按 provider 投影名（generate_image）落盘、执行侧按规范名（generate.image）查，modeFor 错配回落 allow=四工具逐工具审批静默失效（审查 8.4 实测红）；category/sideEffect/riskTier 因查不到合同为 null",
+      "after": "modeFor 候选链（Map 检索，零 object-injection 自增）+ canonicalModes 展示视图 + GET 路由规范名列表 + PUT 写入归一；HK-01：block244 新增 2 契约（旧实现必红）10/10 绿；存量 provider 形键不迁移、由兜底读取"
+    },
+    {
+      "id": "W2-01 连带 surface 检查器",
+      "before": "quality:surface 8 条 P1 假报（generate.* 无契约/无 handler）+ P2 schema_undeclared_args::model3d_recipe——审计三处键正则只认裸标识符，看不见 'generate.image': 带引号键",
+      "after": "三处正则兼容带引号键 + model3d_recipe 的 annotation 参数补声明；quality:surface 一次转绿：tools=124/124，P1=0 P2=0（W1-06a 归属就此闭合）"
+    },
+    {
+      "id": "W2-02 ip-geo 默认关",
+      "before": "打开反馈列表即向 http://ip-api.com/batch 发明文请求（无条件出网，与「唯一出网通道」声明不符；ip-api 免费档 HTTP-only，改 HTTPS 不可行）",
+      "after": "PETRI_IP_GEO=1 显式选择加入，默认零出网（geo 列诚实降级「-」）；HK-01：test/w2-ip-geo-gate.test.mjs 2/2 绿（零 fetch 断言 + 显式开启仅公网 IP 断言），挂 backend-fallback 规则"
+    },
+    {
+      "id": "W2-03 默认预设",
+      "before": "默认预设 id=deepseek-chat、model=deepseek-flash（该模型名不存在于 DeepSeek 模型库，首次进设置即得必然失败的条目）",
+      "after": "model=deepseek-chat；ai-settings-credential 3/3 绿，无测试钉旧值"
+    },
+    {
+      "id": "W2-04 whisper 哈希",
+      "before": "两模型 SHA-256 字面量仅 40 位（=文件提交 SHA-1，长度即不合法）→ 下载后必然 sha256_mismatch，fail-closed 把本地语音识别整个锁死",
+      "after": "真值回填：HF LFS pointer oid 64 位（2026-12-07 经 hf-mirror raw pointer 核实：small=1be3a9b2…a987b 487,601,967B；large-v3-turbo-q5_0=39422170…7e2 574,041,195B，字节数与标签一致）；block519 catalog 测试同步真值 + 64 位格式断言（macOS 语义保持绿）"
+    }
+  ],
+  "localVerify": {
+    "impactPlan": "changed=12 文件 → 114 Node 文件隔离（红=12：存量=7、非清单=5）+ 39 前端文件 272 条全绿",
+    "gates": "quality:surface PASS；docs:check / hygiene / 枚举 25/25 全过"
+  },
+  "redAttribution": {
+    "legacySet": "W0 归属的 18 个存量红文件 + block519 两文件（W3-08 在册的未实现先红）",
+    "otherRedFiles": [
+      {
+        "file": "test/approval-request-store.test.mjs",
+        "failingTests": 1,
+        "firstError": "SqliteError: no such table: projects"
+      },
+      {
+        "file": "test/block171-guard-ack.test.mjs",
+        "failingTests": 1,
+        "firstError": "SqliteError: no such table: projects"
+      },
+      {
+        "file": "test/block203-agent-rules.test.mjs",
+        "failingTests": 1,
+        "firstError": "Error: EPERM, Permission denied: \\\\?\\C:\\Users\\Admin\\AppData\\Local\\Temp\\petri-b203-rules-TpOHXE '\\\\?\\C:\\Users\\Admin\\AppData\\Local\\Temp\\petri-b203-rules-TpOHXE'"
+      },
+      {
+        "file": "test/block324-reason-taxonomy.test.mjs",
+        "failingTests": 1,
+        "firstError": "AssertionError [ERR_ASSERTION]: 未注册原因码（先注册再用）: unspecified"
+      },
+      {
+        "file": "test/block341-godot-bridge.test.mjs",
+        "failingTests": 2,
+        "firstError": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+      }
+    ],
+    "headCompare": "5 个非清单红经原地反向补丁 HEAD 对照全部实证 HEAD 即红（HEAD=c487985ea；4 个失败集合逐字节相同，block203-agent-rules 仅 EPERM 错误里的随机临时目录名不同）；恢复 12/12 文件逐字节 + 补丁 sha256 校验通过——本包零新增红",
+    "note": "5 个非清单红全部归属 HEAD 存量（sqlite 默认库缺表 ×2 → W3-04；EPERM 临时目录 → W3-01；原因码契约漂移 → W3-06；godot 桥断言漂移 → W3-06）"
+  },
+  "knownGaps": [
+    "block519-stage2-whisper 全文件在 Windows 仍红：ROOT 用 URL.pathname 双根（W3-01 类假红），且其余 9 条为未实现功能的先红（W3-08）——本包只把 catalog 断言的哈希真值与 helper 对齐（macOS 语义保持绿）",
+    "McpAppCard.test.tsx 全量跑红、隔离 4/4 绿——并发串扰（W3-12 在册），本包零触碰",
+    "存量红清单（post-h9 5 条、ear 两件、perf 热路径漂移、Node ~150 文件）——W3 各项承接"
+  ],
+  "nextBatch": "W3 NODE-DEBT（约 150 个存量红文件按归属清理或重锚 + EAR 追平与 manifest 修正 + post-h9/test:changed 入 CI）——已预授权，按串行队列下一包"
+}
