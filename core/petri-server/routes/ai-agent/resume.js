@@ -9,7 +9,8 @@ const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('../../helpers/agent-task-event-
  *
  * 语义：
  * - 仅接受服务重启清扫显式标记（interrupted_at 非空）的 failed agent_loop 任务；
- *   非中断失败诚实 409（有独立 retry_pending 自动重试链路），running 任务 409。
+ *   非中断失败诚实 409（W5-08 注：retry_pending 自动重试链路为死代码已移除——自动重试
+ *   属产品方向裁决未经发令；失败任务由用户显式重新提交），running 任务 409。
  * - 原 task 保持 failed 不可变（审计链）；续跑 = 同会话新建一条 agent_loop task，
  *   params.resumeOfTaskId 关联原任务；loop-orchestrator 依 conversationId 自动
  *   resume 原 loop run（_loopInit 的 getActiveLoopRunForConversation 机制）。

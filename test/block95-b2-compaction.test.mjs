@@ -51,7 +51,7 @@ before(async () => {
   process.env.PETRI_DB_PATH = dbPath;
   delete process.env.PETRI_SESSION_COMPACTION;
   const { runMigrations } = require(resolve('src/migration-runner.js'));
-  runMigrations(dbPath, resolve('src/migrations'));
+  await runMigrations(dbPath, resolve('src/migrations'));
   dbMod = require(resolve('core/petri-server/db'));
   require(resolve('core/petri-server/helpers/conversations'));
   sqlite = dbMod.getDatabase();

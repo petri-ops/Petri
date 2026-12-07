@@ -67,7 +67,7 @@ before(async () => {
   // projects 等用户数据表由 src/migrations 管理（正常由 Electron 主进程执行），
   // 纯 Node 测试环境先跑同一 runner（g0-rs-p4r-capture.mjs 先例）
   const { runMigrations } = require(resolve('src/migration-runner.js'));
-  runMigrations(dbPath, resolve('src/migrations'));
+  await runMigrations(dbPath, resolve('src/migrations'));
   // helpers/conversations.js require 即建 copilot_* 表（同步侧）
   require(resolve('core/petri-server/helpers/conversations'));
   adb = require(resolve('core/petri-server/db')).getAsyncDatabase();

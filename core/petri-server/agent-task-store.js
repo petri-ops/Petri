@@ -35,7 +35,7 @@ const RETRY_POLICY = {
 // counters and `resetRetryStats(taskId)` can scope the reset.
 const retryStats = new Map();
 
-function _ensureRetryStats(taskId) {
+function _ensureRetryStatsOrphaned(taskId) {
   let entry = retryStats.get(taskId);
   if (!entry) {
     entry = {
@@ -151,27 +151,8 @@ function getNextRetryTime(currentRetryCount, error) {
   return new Date(Date.now() + delay);
 }
 
-/**
- * Record retry attempt in statistics for a specific task.
- * @param {string} taskId - agent task identifier
- * @param {string} errorType
- * @param {boolean} succeeded
- */
-function recordRetryAttempt(taskId, errorType, succeeded) {
-  const stats = _ensureRetryStats(taskId);
-  stats.totalRetries++;
-  if (succeeded) {
-    stats.successfulRetries++;
-  } else {
-    stats.failedRetries++;
-  }
-  if (stats.byErrorType[errorType]) {
-    stats.byErrorType[errorType].attempts++;
-    if (succeeded) {
-      stats.byErrorType[errorType].successes++;
-    }
-  }
-}
+// W5-08（2026-12-07）：recordRetryAttempt 随 scheduleAgentTaskRetry 死入口移除（唯一调用方）；
+// 读取面 getRetryStats 保留（导出消费面不回退）。
 
 /**
  * Get retry statistics for a specific task. If taskId is omitted, returns
@@ -962,7 +943,6 @@ function serializeFilesChanged(filesChanged) {
 // 传空/缺省时保留列中原值（COALESCE）。
 function markAgentTaskDone(taskId, filesChanged) {
   try { require('./helpers/agent-pause').clear(String(taskId)); } catch { /* best-effort */ }
-  try { eventBus.publishInvalidation('jobs', { taskId, state: 'completed' }); } catch { /* 通知失败不阻塞落库 */ }
   stmts.updateStatus.run(
     'done',
     'completed',
@@ -971,6 +951,8 @@ function markAgentTaskDone(taskId, filesChanged) {
     serializeFilesChanged(filesChanged),
     taskId
   );
+  // W5-08：落库成功后再通知——此前通知先于落库，订阅者读后看到 stale 'running'。
+  try { eventBus.publishInvalidation('jobs', { taskId, state: 'completed' }); } catch { /* 通知失败不阻塞落库 */ }
   // BLOCK-186：agent 任务成功终态落本地漏斗台账（TTFS 关键锚点；每次成功记一行，
   // computeTTFS 取 app_started 之后最早一行，重复成功无害）。best-effort 永不阻塞落库。
   recordFunnelEvent('first_job_succeeded');
@@ -978,7 +960,6 @@ function markAgentTaskDone(taskId, filesChanged) {
 
 function markAgentTaskFailed(taskId, error, filesChanged) {
   try { require('./helpers/agent-pause').clear(String(taskId)); } catch { /* best-effort */ }
-  try { eventBus.publishInvalidation('jobs', { taskId, state: 'failed' }); } catch { /* 通知失败不阻塞落库 */ }
   stmts.updateStatus.run(
     'failed',
     'failed',
@@ -987,6 +968,8 @@ function markAgentTaskFailed(taskId, error, filesChanged) {
     serializeFilesChanged(filesChanged),
     taskId
   );
+  // W5-08：落库成功后再通知（读后通知一致性）。
+  try { eventBus.publishInvalidation('jobs', { taskId, state: 'failed' }); } catch { /* 通知失败不阻塞落库 */ }
 }
 
 function requestAgentTaskCancel(taskId) {
@@ -1126,7 +1109,6 @@ function isAgentTaskCancellationRequested(taskId) {
 
 function markAgentTaskCancelled(taskId, filesChanged) {
   try { require('./helpers/agent-pause').clear(String(taskId)); } catch { /* best-effort */ }
-  try { eventBus.publishInvalidation('jobs', { taskId, state: 'cancelled' }); } catch { /* 通知失败不阻塞落库 */ }
   stmts.updateStatus.run(
     'cancelled',
     'cancelled',
@@ -1135,54 +1117,13 @@ function markAgentTaskCancelled(taskId, filesChanged) {
     serializeFilesChanged(filesChanged),
     taskId
   );
+  // W5-08：落库成功后再通知——此前通知先于落库，订阅者读后看到 stale 'running'。
+  try { eventBus.publishInvalidation('jobs', { taskId, state: 'cancelled' }); } catch { /* 通知失败不阻塞落库 */ }
 }
 
-/**
- * Schedule a task for retry based on error type
- * @param {string} taskId
- * @param {string|Error} error
- * @returns {boolean} true if retry was scheduled, false if max retries exceeded
- */
-function scheduleAgentTaskRetry(taskId, error) {
-  const errorType = detectErrorType(error);
-  const policy = getRetryPolicy(error);
-
-  if (!policy) {
-    logger.warn(`Task ${taskId}: Non-retryable error, marking as failed`);
-    markAgentTaskFailed(taskId, error);
-    return false;
-  }
-
-  const task = getAgentTask(taskId);
-  const currentRetryCount = task?.retryCount || 0;
-
-  if (currentRetryCount >= policy.maxRetries) {
-    logger.warn(`Task ${taskId}: Max retries (${policy.maxRetries}) exceeded`);
-    markAgentTaskFailed(taskId, `Max retries exceeded: ${error}`);
-    recordRetryAttempt(taskId, errorType, false);
-    return false;
-  }
-
-  const nextRetryCount = currentRetryCount + 1;
-  const nextRetryAt = getNextRetryTime(currentRetryCount, error);
-  const errorMessage = String(error?.message || error || 'Unknown error');
-
-  stmts.updateRetryInfo.run(
-    nextRetryCount,
-    errorType,
-    nextRetryAt.toISOString(),
-    policy.maxRetries,
-    `Retry ${nextRetryCount}/${policy.maxRetries}: ${errorMessage}`,
-    taskId
-  );
-
-  logger.info(
-    `Task ${taskId}: Scheduled retry ${nextRetryCount}/${policy.maxRetries} at ${nextRetryAt.toISOString()} (error: ${errorType})`
-  );
-  recordRetryAttempt(taskId, errorType, false);
-
-  return true;
-}
+// W5-08（2026-12-07）：scheduleAgentTaskRetry 零调用死入口已移除——自动重试属产品方向
+// 裁决，未经发令不擅自接线（resume.js 409 语义同步如实化）。retry 策略常量 RETRY_POLICY
+// 与既有 helpers 原样保留（workbench-queue.js 活消费）；W8-05 store 拆分时统一定性。
 
 /**
  * Get tasks that are ready for retry
@@ -1311,7 +1252,6 @@ module.exports = {
   canRetry,
   getNextRetryDelay,
   getNextRetryTime,
-  scheduleAgentTaskRetry,
   getRetryableTasks,
   resetTaskForRetry,
   shouldRetryTask,

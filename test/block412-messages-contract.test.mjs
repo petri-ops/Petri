@@ -38,7 +38,8 @@ test.before(async () => {
   const dbPath = path.join(tempDir, 'l31.db');
   process.env.PETRI_DB_PATH = dbPath;
   const { runMigrations } = require(resolve('src/migration-runner.js'));
-  runMigrations(dbPath, resolve('src/migrations'));
+  // W5-05 起含 await 点（迁移前备份）——必须 await 完成态再 require db
+  await runMigrations(dbPath, resolve('src/migrations'));
   const dbMod = require(resolve('core/petri-server/db'));
   require(resolve('core/petri-server/helpers/conversations'));
   sqlite = dbMod.getDatabase();

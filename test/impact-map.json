@@ -2011,7 +2011,7 @@
     },
     {
       "id": "p6-canonical-source-binding",
-      "note": "Every source byte eligible for the canonical P6 binding selects the fast recomputing verifier. The bounded broad prefixes are intentional: a future source-map addition inside the same runtime surfaces must fail closed until evidence is refreshed, while the expensive live matrix remains opt-in.",
+      "note": "Every source byte eligible for the canonical P6 binding selects the fast recomputing verifier. The bounded broad prefixes are intentional: a future source-map addition inside the same runtime surfaces must fail closed until evidence is refreshed, while the expensive live matrix remains opt-in.（W5-05 2026-12-07 补挂 migration-runner 加固契约测试）",
       "patterns": [
         "core/petri-server/**",
         "core/shared-backend/**",
@@ -2036,7 +2036,9 @@
         "src/preload.js",
         "test/**"
       ],
-      "tests": [],
+      "tests": [
+        "test/w5-05-migration-runner-hardening.test.mjs"
+      ],
       "classifiesScripts": false
     },
     {
@@ -10047,7 +10049,8 @@
         "acceptance/harness-observability/**"
       ],
       "tests": [
-        "test/block520-p0-observability.test.mjs"
+        "test/block520-p0-observability.test.mjs",
+        "test/w5-07-fatal-error-sync-persist.test.mjs"
       ]
     },
     {

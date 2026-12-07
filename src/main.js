@@ -681,14 +681,25 @@ async function main() {
       return;
     }
   } else {
-    // BLOCK-154 波次 2 — migration 完成态在此收口（时序不变：schema 先于后端打开 DB）；
-    // 失败不阻断启动——petri-server 的 initSchema() 仍会兜底建表。
+    // BLOCK-154 波次 2 — migration 完成态在此收口（时序不变：schema 先于后端打开 DB）。
+    // W5-05（2026-12-07）：迁移失败**阻断启动并弹原生对话框**——旧「失败不阻断、initSchema
+    // 兜底」让 schema 漂移静默走进运行时 DDL 自愈面（审查实测：迁移失败只打一行日志继续
+    // 启动，packaged 态这行日志无人看见）。迁移前备份由 runner 自动保留（.pre-migration-*.bak）。
     try {
       await migrationPromise;
       // BLOCK-394 B-22：迁移子进程完成态打点（失败/跳过也打，语义=该段已结算）。
       require("./ipc/startup-timeline").markStartup("migrations");
     } catch (e) {
-      console.error("[desktop] migration failed:", e?.message || e);
+      console.error("[desktop] migration failed (startup aborted):", e?.message || e);
+      dialog.showErrorBox(
+        "格物 — 数据库迁移失败",
+        `数据库 schema 迁移未完成，应用已停止启动以保护数据完整性。\n\n` +
+        `${String(e?.message || e).slice(0, 800)}\n\n` +
+        `迁移前备份已自动保留在数据目录（petri.db.pre-migration-*.bak）；` +
+        `请勿手工改动迁移文件，恢复正确版本后重试。`,
+      );
+      app.quit();
+      return;
     }
     // BLOCK-457 P3 — 单一所有权：3001 在场者若与本实例同源（selectBackendPorts
     // 已按 dataDir 判定 attachExisting）→ 复用 attach 桩不 spawn；否则正常 spawn

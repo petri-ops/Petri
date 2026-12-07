@@ -35,3 +35,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-07T13:14:29.360Z -->
 | 🏁 **BLOCK-516 唤醒 B 档 UI 勾选面收尾收口**：UI-724 verified（ui724-wakeup-ui-live 9/9：/schedule 对话框 trusted 折起区→goal 过滤→白名单→REST 复核；组件 9/9）+ 面板徽章/撤回钮 + routes additive；同令②G1 就绪度材料（RS 五差距/证书依赖/门槛六序）。test:changed 309/0、契约 186/186、knip 415 键；存量红族如实归属。提交链 `2c94c33cd`→`42a40a0f5` 后续+收口批。 | 2026-11-24 | BLOCK-516 / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-07T13:50:39.383Z -->
+| 🏁 **BLOCK-517 筐②走查批收口**：五腿全走查逐项独立提交（UI-702 7/7 / UI-699 5/5 / UI-698 5/5 / UI-697 5/5 / UI-694 7/7；欠账腿归人不翻 verified）+ 序列 2 九项批量拍板回写 + 序列 3 SUS 投放方案。test:changed 313/2（2 红=BLOCK-462 环境漂移族如实归属）、post-h9 186/186（knip 420 键）、lint 0 errors。提交链 `d1e988585`→`88b56f8eb`+收口批。 | 2026-11-24 | BLOCK-517 / COMPLETED |

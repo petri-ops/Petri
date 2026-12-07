@@ -258,14 +258,6 @@
       "sha256": "f5bf446554629a50c5f3fdf162483b46b2264bb20fdec12b447d98690cc2b4df"
     },
     {
-      "path": "core/petri-server/agent-task-store.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1320,
-      "bytes": 53376,
-      "sha256": "0455659e1516bb0516a0aaef2fb4b7d162f2eb1f274b80bcf9cbd070220be5bc"
-    },
-    {
       "path": "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.css",
       "wave": "L0",
       "module": "auto-discovered",
@@ -280,6 +272,14 @@
       "lines": 1288,
       "bytes": 64912,
       "sha256": "90b137048ddf9e82b6f944f89abce890bffaacb6cffcf033b9d13858b05653e6"
+    },
+    {
+      "path": "core/petri-server/agent-task-store.js",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 1260,
+      "bytes": 52150,
+      "sha256": "6e17caa3ddf06a6ad735248da4c151fe261f6dc91e128fcc8ee216e7bc3755a5"
     },
     {
       "path": "core/petri-server/agent-tools/learning.js",
@@ -402,20 +402,20 @@
       "sha256": "c81a0a06b01eaa87ac1dcc9fbee98db946783738c1ab6f36edb1a6cd175cc000"
     },
     {
+      "path": "src/main.js",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 955,
+      "bytes": 49081,
+      "sha256": "0299db6250528dd16dde1610e00d93f3d95e358d4a78a4afc7aa25a86f7a6dbf"
+    },
+    {
       "path": "frontend/src/components/copilot/toolActivity.ts",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 954,
       "bytes": 40546,
       "sha256": "d9d8804e125657d0c85b92fc2b8bb17d1ead517254f15eb60e78ef091cf194cf"
-    },
-    {
-      "path": "src/main.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 944,
-      "bytes": 48340,
-      "sha256": "80c110c2544fd48c25a5a766f539fbc591c3b81ce957a33d789a53ffd2cc4e8d"
     },
     {
       "path": "core/shared-backend/scientific-replay-package.js",
@@ -594,7 +594,7 @@
       "sha256": "6919f71b28f189c23816b1572e26d1f8c100dff3ad8b683e707a542c63a4cb5b"
     }
   ],
-  "total": 86839,
+  "total": 86790,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1401,6 +1401,19 @@
       "to": {
         "lines": 1320,
         "bytes": 53376
+      }
+    },
+    {
+      "path": "src/main.js",
+      "reason": "W5-05 迁移失败阻断+原生对话框（+11 行，替换旧静默放行 catch）",
+      "date": "2026-12-07",
+      "from": {
+        "lines": 944,
+        "bytes": 48340
+      },
+      "to": {
+        "lines": 955,
+        "bytes": 49081
       }
     }
   ]

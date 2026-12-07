@@ -37,6 +37,11 @@ const PORT = getBackendPort('r');
   require('./server-main')(handle);
 })().catch((e) => {
   // bootstrap 自身不许有堆栈噪音：任何意外都单行诚实退出。
-  logger.error('[port-guard] bootstrap failed:', e && e.message ? e.message : e);
-  process.exit(PORT_IN_USE_EXIT_CODE);
+  // W5-06（repair-roadmap-2026-12-07）退出码分档：此前任何 bootstrap 失败都复用 77
+  //（no-retry 语义）→ 真 crash（空库缺表等确定性失败、模块加载错）被主管当作
+  //「已有后端在场」永不重试（审查实测：隔离空库 351ms 即崩 exit 77，主管不重启）。
+  // 分档：77 仅限「端口被占」预期内永久失败；其余失败 exit 1，走主管既有重试/退避
+  //（确定性失败的循环熔断归 W5-11）。
+  logger.error('[port-guard] bootstrap failed (retryable crash, exit 1):', e && e.message ? e.message : e);
+  process.exit(1);
 });

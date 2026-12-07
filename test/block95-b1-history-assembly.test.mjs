@@ -38,7 +38,7 @@ before(async () => {
   const dbPath = path.join(tempDir, 'b1.db');
   process.env.PETRI_DB_PATH = dbPath;
   const { runMigrations } = require(resolve('src/migration-runner.js'));
-  runMigrations(dbPath, resolve('src/migrations'));
+  await runMigrations(dbPath, resolve('src/migrations'));
   require(resolve('core/petri-server/helpers/conversations'));
   adb = require(resolve('core/petri-server/db')).getAsyncDatabase();
   assembly = require(resolve('core/petri-server/helpers/history-assembly'));

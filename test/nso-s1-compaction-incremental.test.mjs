@@ -47,7 +47,7 @@ test.before(async () => {
   // 「窗口未知不猜测」早退，会让后台触发腿失去确定性。
   process.env.PETRI_AGENT_RESILIENCE = '0';
   const { runMigrations } = require(resolve('src/migration-runner.js'));
-  runMigrations(dbPath, resolve('src/migrations'));
+  await runMigrations(dbPath, resolve('src/migrations'));
   const dbMod = require(resolve('core/petri-server/db'));
   require(resolve('core/petri-server/helpers/conversations')); // copilot_conversations 建表（b2 同款）
   sqlite = dbMod.getDatabase();

@@ -10,7 +10,13 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { createRequire } = require('module');
+
+/** W5-05：迁移文件 checksum（改写检测落账）。 */
+function sha256Of(text) {
+  return crypto.createHash('sha256').update(text).digest('hex');
+}
 
 /**
  * Development uses the system Node process for Core servers, while
@@ -78,8 +84,16 @@ async function runMigrations(dbPath, migrationsDir) {
   const db = openDatabase(dbPath, { ctor: Database }); // BLOCK-379（S4 / G-17）实例化单源
   try {
     db.exec(SCHEMA_TABLE_SQL);
-    const row = db.prepare('SELECT MAX(version) AS v FROM schema_migrations').get();
-    const applied = row?.v ?? 0;
+    // W5-05（repair-roadmap-2026-12-07）：checksum 列自愈（存量行 NULL=迁移前落账，
+    // 校验只对有 checksum 的行生效——新应用全部落账）。
+    const smCols = db.prepare('PRAGMA table_info(schema_migrations)').all().map((c) => c.name);
+    if (!smCols.includes('checksum')) db.exec('ALTER TABLE schema_migrations ADD COLUMN checksum TEXT');
+
+    // W5-05：以「已应用版本集合」取代 MAX(version) 单值——缺中间行（历史外力删除/
+    // 手工建库半途）也能补跑，而不是被 MAX 掩盖。
+    const appliedRows = db.prepare('SELECT version, checksum FROM schema_migrations').all();
+    const appliedSet = new Set(appliedRows.map((r) => r.version));
+    const applied = appliedRows.length ? Math.max(...appliedRows.map((r) => r.version)) : 0;
 
     // BLOCK-360 — 数值定序 + 重号/非法名 fail-fast（先于任何应用）。此前字典序 + parseInt：
     // 重号时第二个文件 ver<=applied 被永久静默跳过，非法名静默忽略。
@@ -92,15 +106,38 @@ async function runMigrations(dbPath, migrationsDir) {
     }
     const ordered = orderMigrationFiles(entries);
 
-    let lastVersion = applied;
+    // W5-05：已应用文件改写检测——checksum 与盘上文件不符 = schema 漂移风险，fail-closed。
     for (const { file: f, version: ver } of ordered) {
-      if (ver <= applied) continue;
+      if (!appliedSet.has(ver)) continue;
+      const recorded = appliedRows.find((r) => r.version === ver)?.checksum;
+      if (!recorded) continue; // 迁移前存量行无 checksum，不回溯校验
+      const current = sha256Of(fs.readFileSync(path.join(migrationsDir, f), 'utf8'));
+      if (current !== recorded) {
+        throw new Error(
+          `Migration file ${f} (v${ver}) 已应用记录的 checksum 与当前文件不符——迁移文件在应用后被改写，` +
+          `继续启动会掩埋 schema 漂移。请恢复原文件或走显式迁移修正流程。`,
+        );
+      }
+    }
 
+    // W5-05：迁移前备份——只备份将被写入的 boot（pending 非空时），在线 backup API
+    // 含 WAL 内容；备份失败 fail-closed（没有备份不跑有 DROP/重建的迁移）。
+    const pending = ordered.filter(({ version: ver }) => !appliedSet.has(ver));
+    if (pending.length > 0) {
+      const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+      const backupPath = `${dbPath}.pre-migration-${stamp}.bak`;
+      await db.backup(backupPath);
+      console.log(`[migration] pre-migration backup → ${path.basename(backupPath)}`);
+    }
+
+    let lastVersion = applied;
+    for (const { file: f, version: ver } of pending) {
       const sql = fs.readFileSync(path.join(migrationsDir, f), 'utf8');
+      const checksum = sha256Of(sql);
       // 单个 migration 用事务包裹
       const tx = db.transaction(() => {
         db.exec(sql);
-        db.prepare('INSERT INTO schema_migrations(version) VALUES(?)').run(ver);
+        db.prepare('INSERT INTO schema_migrations(version, checksum) VALUES(?, ?)').run(ver, checksum);
       });
       try {
         tx();
@@ -111,7 +148,18 @@ async function runMigrations(dbPath, migrationsDir) {
         throw new Error(`Migration ${f} failed: ${e.message}`);
       }
     }
-    return lastVersion;
+
+    // W5-05：库版本高于代码检测（降级场景）——schema 已到 v N 而随包迁移文件只到 v M<N，
+    // 继续运行会用旧代码写新 schema（漂移）。fail-closed，提示恢复正确版本。
+    const maxFileVersion = ordered.length ? ordered[ordered.length - 1].version : 0;
+    const maxAppliedNow = Math.max(appliedRows.length ? Math.max(...appliedRows.map((r) => r.version)) : 0, lastVersion);
+    if (maxFileVersion > 0 && maxAppliedNow > maxFileVersion) {
+      throw new Error(
+        `数据库 schema 版本 v${maxAppliedNow} 高于随包迁移文件最高 v${maxFileVersion}——` +
+        `应用被降级到旧版本而数据库已被更高版本迁移过，继续运行会写坏 schema。请恢复到不低于 v${maxAppliedNow} 的应用版本。`,
+      );
+    }
+    return maxAppliedNow;
   } finally {
     db.close();
   }
