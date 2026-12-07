@@ -175,7 +175,6 @@
         "src/database/branch-db.js"
       ],
       "tests": [
-        "test/block407-l3-error-semantics.test.mjs",
         "test/block408-l4-performance.test.mjs",
         "test/block409-l5-structure.test.mjs",
         "test/block410-l6-experience.test.mjs",
@@ -610,8 +609,7 @@
         "frontend/src/components/work-surface/TraceSurface.test.tsx",
         "frontend/src/components/workspace-panels/WorkspaceSummaryCard.test.tsx",
         "frontend/src/components/copilot/ToolActivityList.test.tsx",
-        "frontend/src/pages/window/CommandCenterJobsWall.test.tsx",
-        "test/next02a-status-contract.test.mjs"
+        "frontend/src/pages/window/CommandCenterJobsWall.test.tsx"
       ],
       "classifiesScripts": false
     },
@@ -6477,12 +6475,10 @@
         "frontend/src/lib/workSurface/usePackTabData.ts",
         "frontend/src/lib/workSurface/packTabData.test.ts",
         "frontend/src/lib/workSurface/usePackTabData.test.ts",
-        "test/block263-history-endpoint.test.mjs",
         "scripts/block263-*.mjs",
         "acceptance/block-263/**"
       ],
       "tests": [
-        "test/block263-history-endpoint.test.mjs",
         "test/block216-pack-contributions.test.mjs"
       ]
     },
