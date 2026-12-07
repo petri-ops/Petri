@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # scripts/release-mac.sh — item 91：release-mac 本地一键打包（备用能力）。
 #
+# platform: darwin（W3-06 补标注：mac 一键打包脚本，OS 语义=macOS 专属；BLOCK-104 双端同形门口径）
+# scripts/release-mac.sh — item 91：release-mac 本地一键打包（备用能力）。
+#
 # 流程：build:mac 全流程（item66 已修 ABI 探针，无需豁免）→ dmg（arm64+x64）归集到
 # dist-release/<版本号-时间戳>/ → 打印产物绝对路径/大小/版本号。
 #
