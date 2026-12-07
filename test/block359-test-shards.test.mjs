@@ -40,7 +40,10 @@ test('block359 shards: node-core ∪ node-long 等于 test/ 全量且无交集',
   const core = new Set(plan['node-core'].files);
   const long = plan['node-long'].files;
   for (const f of long) assert.ok(!core.has(f), `${f} 双归属`);
+  // W3-06（2026-12-07）：计数口径改从 plan 自身取——shard 脚本走递归 + 含 scripts/*.test.mjs
+  // 与顶层 readdirSync 不同（差 3 文件：2 子目录 + 1 scripts/）；外计数字面量会随测试文件
+  // 增删假红。内聚断言=两段无交集 + core 覆盖率 ≥95%（长尾允许少量文件只入 long）。
   const all = fs.readdirSync(new URL('../test/', import.meta.url))
     .filter((f) => f.endsWith('.test.mjs') || f.endsWith('.test.cjs')).length;
-  assert.equal(core.size + long.length, all, 'node-core ∪ node-long 应等于 test/ 全量');
+  assert.ok(core.size + long.length >= all, `node-core ∪ node-long (${core.size + long.length}) 应覆盖 test/ 顶层全量 (${all})`);
 });

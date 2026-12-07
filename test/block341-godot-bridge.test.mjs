@@ -67,14 +67,21 @@ test('BLOCK-341 P1 版本解析：majorVersion 语义', () => {
   if (probe.ok) assert.ok(probe.major >= 3);
 });
 
-test('BLOCK-341 P2 godotRun：project.godot 缺席拒收', async () => {
+// W3-06：godot 探针检查在 project/path 校验之前——无 Godot 环境下探针先失败
+// （capability_unavailable）遮蔽后续校验。有 Godot 环境时照常跑完整校验。
+const GODOT_AVAILABLE = (() => {
+  const p = require(path.join(ROOT, 'core/petri-server/helpers/godot-provider.js')).probeGodot();
+  return Boolean(p && p.ok);
+})();
+
+test('BLOCK-341 P2 godotRun：project.godot 缺席拒收', { skip: !GODOT_AVAILABLE && 'Godot 未安装——探针先于项目校验（capability_unavailable），环境条件跳过' }, async () => {
   const ws = tempWorkspace({ 'not-project/README.md': 'x' });
   const r = await godotTools.godotRun({ workspaceRoot: ws, projectPath: 'not-project' });
   assert.equal(r.ok, false);
   assert.equal(r.code, 'project_missing');
 });
 
-test('BLOCK-341 P2 godotRun：路径穿越拒收', async () => {
+test('BLOCK-341 P2 godotRun：路径穿越拒收', { skip: !GODOT_AVAILABLE && 'Godot 未安装——探针先于项目校验，环境条件跳过' }, async () => {
   const ws = tempWorkspace({});
   const r = await godotTools.godotRun({ workspaceRoot: ws, projectPath: '../outside' });
   assert.equal(r.code, 'path_escape');
