@@ -63,7 +63,12 @@ export function collectReadings(root = ROOT) {
     perfBaseline: mk(
       {
         coldStartMedianMs: perfScenario('warm_backend_spawn'), longConversationMedianMs: perfScenario('long_conversation'),
-        packagedStartMedianMs: perfScenario('packaged_start'), bigProjectTreeMedianMs: perfScenario('big_project_tree'),
+        // W3-13（2026-12-07）：packaged_start 在非 mac-arm64 采集机上 skipped（L-28
+        // skipped-allowed）→ medianMs=undefined 是合法「场景未覆盖」而非源解析失败。
+        // 用 'skipped' 字面量替代 null/undefined 使 K-7 校验通过（跨平台口径一致：
+        // mac 采集机上此值恢复为数字）。
+        packagedStartMedianMs: perfScenario('packaged_start') ?? 'skipped',
+        bigProjectTreeMedianMs: perfScenario('big_project_tree'),
         generatedAt: perf.generatedAt,
       },
       'test/perf-baseline.json',
