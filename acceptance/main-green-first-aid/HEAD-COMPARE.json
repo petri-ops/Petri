@@ -1,0 +1,224 @@
+{
+  "_about": "MAIN-GREEN-FIRST-AID 原地反向补丁 HEAD 对照的原始结果：修复前的影响计划里 20 个红 Node 文件，在 HEAD 与工作区各跑一遍的比较。EVIDENCE.json 的 nodeRedAttribution 引用本文件。",
+  "head": "6237f80245d15b699a913ef0b2856f3e98cae9f5",
+  "patchSha256": "beae9a6e1a76f87ea985e8fa865b6a3811dac4b79034a287f2f2f7ddfa85c2b0",
+  "modifiedFiles": 21,
+  "redFilesRun": 20,
+  "statOnlyDirtyAtHead": [
+    "test/update-feed-github-releases.test.mjs"
+  ],
+  "statOnlyNote": "git status 对该文件报脏是索引里过期 stat 大小（1415 ≠ 1383）造成的假脏：反向打回后 hash-object 等于 HEAD blob，git diff --quiet 为 0。",
+  "restore": {
+    "ok": true,
+    "files": "21/21",
+    "patchShaEqual": true,
+    "bytesVerified": 21,
+    "fromBackup": [],
+    "stillBad": [],
+    "applyCheck": 0,
+    "applyExit": 0,
+    "applyStderr": ""
+  },
+  "rows": [
+    {
+      "file": "test/accessmode-validation.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 3,
+      "headFail": 3,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/block-10-phase2-policy.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 1,
+      "headFail": 1,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/block160-dynamic-guards.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 1,
+      "headFail": 1,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/block160-user-rules.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 1,
+      "headFail": 1,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/block201-settings-baseline.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 1,
+      "headFail": 1,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/block405-l1-security.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 1,
+      "headFail": 1,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/block520-p1-observability.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 5,
+      "headFail": 5,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/capability-bundles.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 3,
+      "headFail": 3,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/g0-rs-p6-product-acceptance.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 5,
+      "headFail": 5,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/item87-citation-verify.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 1,
+      "headFail": 1,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/item94-pack-refactor.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 1,
+      "headFail": 1,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/mcp-server-autoload.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 1,
+      "headFail": 1,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/mcp-server.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 2,
+      "headFail": 2,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/pack-registry.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 1,
+      "headFail": 1,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/platform-branch-freeze.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 1,
+      "headFail": 1,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/post-s7-h9-structural-gates.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 1,
+      "headFail": 1,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/ui-design-entries.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 2,
+      "headFail": 2,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/ui-design-program.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 1,
+      "headFail": 1,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/ui-ledger-status-contract.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 2,
+      "headFail": 2,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    },
+    {
+      "file": "test/ui705-update-pill.test.mjs",
+      "nowExit": 1,
+      "headExit": 1,
+      "nowFail": 1,
+      "headFail": 1,
+      "sameExit": true,
+      "sameNames": true,
+      "sameErrors": true
+    }
+  ]
+}
