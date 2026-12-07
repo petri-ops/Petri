@@ -1,6 +1,6 @@
 ---
 capability: gen-ui-data-plane-evaluation
-status: active
+status: reference
 goal: Gen UI 数据面形态演进全方位评估——基于 json-render（Vercel Labs Generative UI 框架）调研与仓库只读探查，评估「HTML fragment 沙箱 → catalog 契约 + JSON spec 受控渲染」的差距、差别形态、路径选项与分阶段路线；决策材料，待用户裁决，Agent 不代答
 acceptance:
   - 每个路径选项有现状依托/体量/风险/推荐理由，裁决点状态 pending_user_ruling，默认行为不变

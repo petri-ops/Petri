@@ -39,6 +39,8 @@ import { GATE_REPORT_SCHEMA_VERSION, validateReport } from './lib/gate-report-sc
 import parallelContract from '../core/petri-server/helpers/parallel-contract.js';
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
+// W4-08：active living-plan 最后核验窗（天）——登记滞后机械门阈值。
+const LIVING_PLAN_VERIFY_WINDOW_DAYS = 30;
 const DEFAULT_ROOT = path.resolve(path.dirname(SCRIPT_PATH), '..');
 
 export const DOCUMENT_KINDS = Object.freeze([
@@ -337,6 +339,22 @@ export async function validateDocumentRegistry(registry, options = {}) {
     }
     if (repoPath?.startsWith('docs/archive/') && document.status !== 'archived') {
       issues.push(issue('ARCHIVE_STATUS_INVALID', 'Documents under docs/archive/ must use archived status.', id || null, repoPath));
+    }
+
+    // W4-08（2026-12-07）——「登记滞后」机械门：active living-plan 必须带 lastVerifiedAt
+    //（YYYY-MM-DD，30 天窗）。审查实测「登记滞后」已出现 9 例而无门；本门只报过期不代改，
+    // 核验动作=现读正文与事实一致后更新日期（人工/Agent 回写，门只负责拦住陈烧行）。
+    if (document.status === 'active' && document.kind === 'living-plan') {
+      const verified = typeof document.lastVerifiedAt === 'string' ? document.lastVerifiedAt.trim() : '';
+      const parsed = /^\d{4}-\d{2}-\d{2}$/.test(verified) ? Date.parse(`${verified}T00:00:00Z`) : NaN;
+      if (!Number.isFinite(parsed)) {
+        issues.push(issue('LIVING_PLAN_VERIFY_DATE_MISSING', 'active living-plan requires lastVerifiedAt (YYYY-MM-DD).', id || null, repoPath));
+      } else {
+        const ageDays = Math.floor((Date.now() - parsed) / 86_400_000);
+        if (ageDays > LIVING_PLAN_VERIFY_WINDOW_DAYS) {
+          issues.push(issue('LIVING_PLAN_VERIFY_STALE', `active living-plan lastVerifiedAt=${verified} is ${ageDays} days old (window ${LIVING_PLAN_VERIFY_WINDOW_DAYS}d) — 现读核验后更新日期。`, id || null, repoPath));
+        }
+      }
     }
 
     if (document.canonical === true) {

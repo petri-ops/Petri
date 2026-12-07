@@ -1,6 +1,6 @@
 ---
 capability: ui-design-acceptance-checklist-v1
-status: active
+status: reference
 goal: UI 设计专项 D0–D5 共用的唯一验收尺子（八态矩阵 / 几何四块 / 长内容三态 / 断点表 / 评分卡口径 / 五类证据）。
 acceptance:
   - 每一判据可机械复算或有显式人测路线；静态分不等于实机观感分

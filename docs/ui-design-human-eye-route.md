@@ -1,6 +1,6 @@
 ---
 capability: ui-design-human-eye-route
-status: active
+status: reference
 goal: 界面设计优化程序的 E 类人眼验收路线与集中签字槽（Agent 不代答）。
 acceptance:
   - 22 条 pending_human_eye 逐条有步骤/输入/每步预期/证据留存点

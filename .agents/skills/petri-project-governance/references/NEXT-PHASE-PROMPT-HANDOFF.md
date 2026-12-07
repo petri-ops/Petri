@@ -34,7 +34,7 @@ agent 不得自行新造下一阶段范围、不得自动启动 work-package。�
 - §2 正文必须覆盖七要素：①核心目标与交付物 ②任务清单与执行顺序 ③自动推进触发与依赖
   ④每任务完成标准与验收条件 ⑤异常阻塞自动处理与降级 ⑥输出格式与进度汇报 ⑦边界与约束。
 - 正文内固定含：两条绝对红线（观感不代签 / C 类保护停止）、HK-01 红绿、六件套回写、closeout 定向门、
-  G0 阶段纪律用语一次（「G0 开发期常态 · 不外推 packaged/Provider/GA」）。
+  G0 阶段纪律用语一次（「G0 永久 maintained · G1 进行中（六序按令推进）」）。
 
 ## 4. 三件套登记（同提交，缺一不可）
 
@@ -70,4 +70,4 @@ agent 不得自行新造下一阶段范围、不得自动启动 work-package。�
 - [ ] 三件套登记齐 + docs:check 绿 + hygiene:check 绿
 - [ ] commit + push 成功（失败标 external-blocked 如实报告）
 
-G0 开发期常态 · 不外推 packaged/Provider/GA。
+G0 永久 maintained · G1 进行中（六序按令推进）。

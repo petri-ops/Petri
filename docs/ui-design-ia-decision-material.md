@@ -1,6 +1,6 @@
 ---
 capability: ui-design-ia-decision-material
-status: active
+status: reference
 goal: 汇总界面设计优化程序中需用户裁决的 U 类事项与人眼验收 E 类路线，Agent 不代答。
 acceptance:
   - 每项 U 有现状/候选/风险/推荐，状态 pending_user_ruling，默认语义不变

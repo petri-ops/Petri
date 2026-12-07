@@ -1,6 +1,6 @@
 ---
 capability: 3d-authoring-domain-charter
-status: active
+status: reference
 goal: 确立 3D 造物域的稳定顶层设计——作为长期不变的总体蓝图，锁定核心目标/范围边界/关键原则/约束条件，规定稳定性要求与变更评估；所有 3D 分阶段实施方案以其为准，冲突时以本文件为最终依据
 acceptance:
   - 明确总体蓝图四要素：核心目标、范围边界、关键原则、约束条件

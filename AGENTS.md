@@ -14,17 +14,17 @@ Petri Desktop（格物，原名 Petri）= Electron 桌面应用 + Vite SPA 前�
 1. **G0 是永久 `maintained` 的 Living Foundation**——可信基础层长期维护、回归最高阻断优先，不因进入上层而归档或冻结演进。
 2. **G1 进行中**——主人 2026-11-24 显式裁决「进 G1」（六序推荐项），当前按 `acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md` 逐项发令；G1 之后按「通用 agent 内核 + 领域包」方向重写（主人 2026-11-25 裁决，科研路线归 `petri-pack-bio` 自己的规划）。
 
-**六序现状（2026-11-25 现读）**：①功能面收口 ✅（持续维护）②裁决表批量拍板 ✅（agent 唤醒 B 已落地、C-43 已清偿）③SUS 真人样本投放**待主人定渠道**④RS 重资格 W1–W3 本机范围已落 main（三契约 + P7 UI-462 对齐 + heatmap 归 bio 包），W4 双 Provider / W5 packaged 六格 + literal OS reboot **挂账待外部真值**⑤Win 签名证书 / macOS 公证**等外部采购（可选项：证书到位即做，不阻塞 G1——主人 11-25 item39 裁决「不是硬门」）**⑥打包六格 + 真机重启 + 发布流水**未启动**。
+**六序现状（2026-11-25 现读）**：①功能面收口 ✅（持续维护）②裁决表批量拍板 ✅（agent 唤醒 B 已落地、C-43 已清偿）③SUS 真人样本投放**待主人定渠道**④RS 重资格已随 RS 退役（2026-11-23 P6 收口 + item90 源删除，BLOCK-522 §5-2 销号）终结，原 W4/W5 挂账随之清零⑤Win 签名证书 / macOS 公证**等外部采购（可选项：证书到位即做，不阻塞 G1——主人 11-25 item39 裁决「不是硬门」）**⑥打包六格 + 真机重启 + 发布流水**未启动（现归 `docs/repair-roadmap-2026-12-07.md` §W6 推进）**。
 
-**不许松的事实（照留）**：`qualificationEligible:false` 仍是 G0 常态事实、不因进 G1 自动翻转；诚实红不伪造不补拍（G0 视觉 distinctStates 5PNG/4唯一已裁接受，证据 `acceptance/g0-distinct-states-ruling/`）；观感零代签；`v0.0.1-rc.7` 不是 GA；RS 维持 `implemented_unverified / experimental`；历史证据（RS9/P4R/P6 等）不冒充 G1 资格证据。
+**不许松的事实（照留）**：`qualificationEligible:false` 仍是 G0 常态事实、不因进 G1 自动翻转；诚实红不伪造不补拍（G0 视觉 distinctStates 5PNG/4唯一已裁接受，证据 `acceptance/g0-distinct-states-ruling/`）；观感零代签；`v0.0.1-rc.7` 不是 GA；RS 已退役（退役面不复活）；历史证据（RS9/P4R/P6 等）不冒充 G1 资格证据。
 
 **阶段事实见上方两层口径**（G0 永久 maintained / G1 进行中）；旧表述「长期 G0、不是发布期」已被 2026-11-24 进 G1 裁决取代，保留下述历史事实边界：
 
-- `v0.0.1-rc.7` 是 OSS 线上工程候选版，**不是 GA / 正式发布版**（发布动作属对外动作，逐项等主人发令）
+- 线上版本以 GitHub Releases 发布（当前 v0.0.5；ECS 更新源已退役切 GitHub），**不是 GA / 正式发布版**（发布动作属对外动作，逐项等主人发令）
 
 - `qualificationEligible: false` 是 G0 **常态事实**，不是缺陷、不是待办、不因进 G1 自动翻转
 
-- `Result Studio` 维持 `implemented_unverified / experimental`（G0 常态），RS 重资格本机范围已落、外部项挂账
+- `Result Studio` 已退役（2026-11-23 P6 收口）：产物回退 core 原生 viewer，旧 `implemented_unverified / experimental` 标签随退役作废
 
 - 真实 `Provider` 矩阵、`packaged Electron` 公证/签名、`OSS` 远程接手、`GA` 公证流水按 G1 EXECUTION-PLAN 六序推进，外部真值项**不催不动**
 
@@ -123,8 +123,8 @@ desktop/
 │   ├── plugin-manager.js  # 插件管理器（生命周期见 src/main/_plugin-loader.js）
 │   └── mcp-server.js      # MCP stdio 壳（协议层，工具实体在 core 侧 registry）
 ├── frontend/src/           # 渲染进程（规模现读 `find frontend/src -name "*.ts" -o -name "*.tsx" | wc -l`）
-│   ├── pages/            # 路由页面：home / knowledge / plugins / project-workspace /
-│   │                     #   result-studio / settings / skills / window（+ review.tsx 等顶层页）
+│   ├── pages/            # 路由页面：home / knowledge / extensions / project-workspace /
+│   │                     #   overview / settings（+ review.tsx 等顶层页；旧 result-studio/plugins/skills/window 页已退役）
 │   ├── components/       # React 组件：copilot / desktop / workspace-panels /
 │   │                     #   knowledge / result-studio / window / ui / editor / settings / …
 │   ├── hooks/             # React Hooks
@@ -136,7 +136,7 @@ desktop/
 ```
 
 > 路由实际注册在 `frontend/src/App.tsx`（主窗）与窗口面路由；新增页面以该文件为准，不要按已删除的
-> 单细胞/空间转录组/figcode/admin 旧结构假设目录存在——分析能力现由插件与 Result Studio 承载。
+> 单细胞/空间转录组/figcode/admin 旧结构假设目录存在——分析能力现由插件与 artifact 内核承载（RS 已退役）。
 
 > 架构去耦（2026-07）：core 已从 vendor submodule 内联；OSS/PostgreSQL/docker 双模式已移除，
 > 现为「本地文件存储 + SQLite + 内嵌运行时本地执行」。详见 `docs/dependency-decoupling-checkpoint.md`。
@@ -172,7 +172,7 @@ desktop/
 
 - `CLAUDE.md` 只作为 Claude Code 的兼容路由，必须指向本文件和同一组 canonical 文档，不重复保存当前阶段、分支、验收数量或工作包进度等易漂移事实。
 
-- 所有 Agent 按同一顺序恢复当前状态：先读 `docs/AUDIT-LOG.md`，再核对 Git/运行时/Acceptance 证据，最后读取 `docs/next-steps-roadmap.md`、`docs/project-workspace-handoff.md` 和当前唯一 active 工作包。
+- 所有 Agent 按同一顺序恢复当前状态：先读 `docs/AUDIT-LOG.md`，再核对 Git/运行时/Acceptance 证据，最后读取 `docs/next-steps-roadmap.md`、`docs/project-workspace-handoff.md` 和当前唯一 active 工作包（以 `docs/DOC-REGISTRY.json` active 集现读为准）。
 
 - 当前阶段、下一步或资格状态发生变化时，只更新其 canonical 文档及必要台账；不得为了同步不同 Agent 而在 `CLAUDE.md`、临时 prompt 或聊天记录中复制一份状态。
 
@@ -213,7 +213,7 @@ desktop/
 
 - 开发形态为**单工作包串行**：同一时间只有一个 active 工作包与一个进行中阶段，收口后才启动下一个。不并行开新工作包，不提前实现后续阶段。
 
-- 当前不使用 Git Worktree（`G0-RS-WT0` 已 `deferred`，判据见 [`docs/g0-result-studio-plan.md`](docs/g0-result-studio-plan.md) §14）；Result Studio 在主工作区分支 `codex/g0-result-studio-product` 上开发。
+- 当前不使用 Git Worktree（`G0-RS-WT0` 已 `deferred`，RS 退役后判据归档；主开发分支以 `git branch` 现读为准，不走已删除的 RS 专属分支）。
 
 - [`docs/worktree-governance.md`](docs/worktree-governance.md) 当前是休眠纪律：只有其中记录的重开条件成立才可创建 Worktree，且必须按该文件 §3～§8 执行，不得临时另立简化流程。
 
@@ -225,7 +225,7 @@ desktop/
 
 - 需要手工收窄时，使用 `node --test <files>` 或 `npm run test:files --prefix frontend -- <files>`；当前工作包专项门禁仍必须按计划执行。
 
-- 当前工作包的专项门禁必须跑（例如 `npm run g0:result-studio:p3`），它是该阶段的收口依据。
+- 当前工作包的专项门禁必须跑（例如 `npm run gate:post-h9-contracts`），它是该阶段的收口依据。
 
 - 治理门禁 `npm run docs:check` 与 `npm run ui:audit:check` 必须跑：它们是硬要求且只需数秒。
 

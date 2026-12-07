@@ -19,7 +19,7 @@
 
 ## 固定纪律
 
-- 「G0 开发期常态 · 不外推 packaged/Provider/GA」**每条收口恰一次**；不列举未做的 G1+ 项
+- 「G0 永久 maintained · G1 进行中（六序按令推进）」**每条收口恰一次**；不列举未做的 G1+ 项
 - 断言与证据数字不可编造；`qualificationEligible: false` 是 G0 常态，不写入任何条目
 - 轻量小包可不建独立 plan 文件：写明"plan=本条目（对标 TEST-INFRA-DEBT 轻量模式）"
 - 加映（addendum）：同一包后续增量用"加映 N"标题，DOC-REGISTRY/plan 状态头同步
@@ -30,5 +30,5 @@
 | 2026-09-09 | **BLOCK-71-DEV-INFRA-SOLIDIFY 登记并同会话收口（用户裁决「全做」；plan=本条目，对标 TEST-INFRA-DEBT 轻量模式）**：
 交付 ①…⑦；顺手清 <存量债>；门禁实况：docs:check PASS(N)/docs:reconcile 0/定向单测 x/x；
 <红旗> 三门红为并行在制面或存量漂移，非本包文件面，如实登记。BLOCK-69/70 文件面零触碰。
-G0 开发期常态 · 不外推 packaged/Provider/GA. | BLOCK-71-DEV-INFRA-SOLIDIFY / COMPLETED |
+G0 永久 maintained · G1 进行中（六序按令推进）. | BLOCK-71-DEV-INFRA-SOLIDIFY / COMPLETED |
 ```

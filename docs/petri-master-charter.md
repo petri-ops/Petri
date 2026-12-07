@@ -1,6 +1,6 @@
 ---
 capability: petri-master-charter
-status: active
+status: reference
 goal: 确立 Petri 全局稳定总蓝图——把既有 canonical 权威层级明示为一张稳定的顶层导航图，穷尽索引全部在册工作面（能力域/方向纲/执行蓝图/候选池/裁决与签字），声明全局稳定层与变更评估，使任何 Agent 与用户都能一眼看到"全局有哪些摊子、以谁为准、没有遗漏"
 acceptance:
   - 明确全局核心目标/范围边界/关键原则/约束条件，并锚定到既有 canonical 真源（不重定义、不造第二真相）

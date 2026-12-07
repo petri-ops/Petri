@@ -1,4 +1,5 @@
-最后更新：2026-11-24（**BLOCK-511 全景修复包收口（completed）**：S0–S6 六阶段串行独立提交；§2 十二缺陷 11 已修 + 1 遗留（web_fetch pin-IP 按授权登记）；门禁 W5a/code-size/tracked-consistency/棘轮留因/CI 11 门全清；HK-01 逐项红→绿；实机 S4 10/10 + S6 4/4（零 CSP 违规/SSE/排队刷新保留），9223 离屏跑完即 kill。**接手先读**=acceptance/panoramic-remediation-2026-11-24/REMEDIATION.md + S1–S6-EVIDENCE.md；**观感零代签**（UI-723 因 3D 卡未实机保留 in_progress）。**存量红两门**=lint:ledger / EAR（S0 基点已红、本包零触碰基线，不凑绿）。串行槽位空。G0 开发期常态 · 不外推 packaged/Provider/GA。）
+最后更新：2026-12-07（**W3-REM 收口 + W4 台账归位进行中（active，修复总计划 §1 顺序推进）**：全量 Node 30 红文件→0 红（12 带票跳过），closeout 全绿，commit 08eccba26；registry 活跃 canonical 16 条（4 WP 已翻 completed）。当前唯一 active=修复总计划 `docs/repair-roadmap-2026-12-07.md` 的 W4 批次；G0 永久 maintained · G1 进行中。历史快照见下方 2026-11-24 条。）
+最后更新：2026-11-24（**BLOCK-511 全景修复包收口（completed）**：S0–S6 六阶段串行独立提交；§2 十二缺陷 11 已修 + 1 遗留（web_fetch pin-IP 按授权登记）；门禁 W5a/code-size/tracked-consistency/棘轮留因/CI 11 门全清；HK-01 逐项红→绿；实机 S4 10/10 + S6 4/4（零 CSP 违规/SSE/排队刷新保留），9223 离屏跑完即 kill。**接手先读**=acceptance/panoramic-remediation-2026-11-24/REMEDIATION.md + S1–S6-EVIDENCE.md；**观感零代签**（UI-723 因 3D 卡未实机保留 in_progress）。**存量红两门**=lint:ledger / EAR（S0 基点已红、本包零触碰基线，不凑绿）。串行槽位空。G0 永久 maintained · G1 进行中（本行为历史快照原文改口径，原文见归档链））
 
 ---
 
@@ -15,7 +16,7 @@
 
 > 本节是交接快照，不是第二真相源；终态以 Git / registry / evidence 原档为准。历史快照原文已搬移 `docs/archive/checkpoints/project-workspace-handoff-through-2026-11-18.md`（链 34 条 + 旧快照段）。
 
-- `main` @ 本批 HEAD（见下方提交）；串行 active 工作包=无（BLOCK-477 / C-47 复现归因收口后槽位回空；BLOCK-476 / C-53 P7 亦已收口；P0 465 / P1 465 / P2 471 / P3 472 / P4 473 / P5 474 / P6 475 / P7 476 全 completed，C-53 UI-DESIGN-QUALITY 八阶段全收口）；C-47 已归因（reproduced_and_attributed，根因=2s 轮询覆盖续拉页），修复票候选方向 A/B 待用户显式发令、票保持 open；下游 Polyfork S7 只读收集待发令。G0 开发期常态 · 不外推 packaged/Provider/GA。
+- `main` @ 本批 HEAD（见下方提交）；串行 active 工作包=修复总计划 W4（2026-12-07 W3-REM 收口后接续；BLOCK-476 / C-53 P7 亦已收口；P0 465 / P1 465 / P2 471 / P3 472 / P4 473 / P5 474 / P6 475 / P7 476 全 completed，C-53 UI-DESIGN-QUALITY 八阶段全收口）；C-47 已归因（reproduced_and_attributed，根因=2s 轮询覆盖续拉页），修复票候选方向 A/B 待用户显式发令、票保持 open；下游 Polyfork S7 只读收集待发令。G0 永久 maintained · G1 进行中（本行为历史快照原文改口径，原文见归档链）
 - **S1–S5 五步串行全部收口**（2026-11-18）：BLOCK-465（C-53 P0/P1 设计基线+上下文包）→466（W11 P3 流式首切片）→467（3D P4 对账+Gym 编排）→468（基础设施清偿）→469（img2threejs 借形封装）。每步 HK-01 红绿 + 六件套回写 + 定向 closeout PASS；证据落各自 acceptance/。
 - **自动化机制落地**：方案 A——`petri-project-governance/references/NEXT-PHASE-PROMPT-HANDOFF.md`（阶段收口自动落档下一阶段提示词纪律，自动落档草案/不自动发令）；下一阶段提示词=`docs/next-phase-e2e-prompt-2026-11-18-b2.md`（C-53 P2–P7 + Polyfork 只读收集，§2 自包含正文）。
 - **下游待发令**：C-53-P2（Jev 现读 confidence 0.58~0.95，advice-only，需用户发令）；Polyfork 授权结论；post-h9 D5 原件处置。观感 pending_human_eye 零代签：UI-706/707/709/710 + E 类人眼 22 条 + C-53 P7 人眼收口。
@@ -70,7 +71,7 @@
 
 ### 六、G1+ 出籍（阶段禁区，不算待办）
 
-Provider 矩阵 / 公证签名 / GA / packaged 三轴对齐 / 远程发布 / `qualificationEligible` —— G0 开发期常态 · 不外推。
+Provider 矩阵 / 公证签名 / GA / packaged 三轴对齐 / 远程发布 / `qualificationEligible` —— G0 永久 maintained · G1 进行中。
 
 ### 七、已过时注记（后续进展覆盖，随 audit:compact 自然归档）
 

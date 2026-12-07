@@ -56,6 +56,18 @@ function slugOf(text, index) {
   return base || `c${index + 1}`;
 }
 
+/** 锚定决策台账 DB（W4-18，2026-12-07 · 与 block118 包装同型）：裸 shell 缺 PETRI_DB_PATH
+ * 时 logDecision 会打开默认路径库（无 decision_log 表）→ INSERT 失败被 best-effort 静默跳过
+ * =调用不留痕（纪律「调用与否以 decision_log 为准」被架空）。dev 数据面存在时锚定之，
+ * 与后端同账本；无 dev 数据面保持默认（诚实零记账）。 */
+function anchorDecisionDbPath() {
+  if (process.env.PETRI_DB_PATH) return;
+  const candidate = path.join(ROOT, '.petri-dev-user-data', 'data', 'petri.db');
+  if (fs.existsSync(candidate)) {
+    process.env.PETRI_DB_PATH = candidate;
+  }
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.context.trim() || args.candidates.length === 0) {
@@ -89,6 +101,7 @@ async function main() {
     if (cloud.overrides) { overrides = cloud.overrides; supplyNote = 'cloud'; }
     else supplyNote = `cloud_unavailable:${cloud.error}`;
   }
+  anchorDecisionDbPath();
   const outcome = await decisionApi.askDecision({ state, questions, meta: { point: 'next-work' }, overrides });
   const first = args.candidates[0];
   let choice = first;

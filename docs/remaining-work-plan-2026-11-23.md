@@ -16,14 +16,14 @@ phase: G1-in-progress (G0 permanent maintained)
 > **2026-12-07 指针更新**：2026-12-06 全项目只读审查后的修复与优化批次序（W1–W11），以 [`repair-roadmap-2026-12-07.md`](./repair-roadmap-2026-12-07.md)（registry `REPAIR-ROADMAP-2026-12-07`）为准；本文档继续承载 B 类等裁决、C 类外部条件与 G1 六序余项的登记，两文档 truthDomain 不同、不互为副本。
 
 > 发令：用户「没做的可以规划一下」+「push，这个计划也 push」。本文件是**规划入口**（living-plan），非工作包、不占串行槽位；任何项开工仍需用户发令。
-> 基线：Q-MATRIX ✅95·🟡0·🔴0·⛔7=102；串行槽位空；两仓 0/0；AUDIT-LOG 头部最后=C-56 网络素材稿件 completed。
+> 基线（2026-12-07 现读）：串行槽位=修复总计划 W4 批次 active（W3-REM 已收口 commit 08eccba26）；AUDIT-LOG 头部最后=W3-REM 收口（30 红文件→0 红）；registry 活跃 canonical 16 条。Q-MATRIX 计数现读为准，不在本行冻结。
 > 证据源：`docs/AUDIT-LOG.md`、`docs/pending-work-backlog.md`、`docs/ui-productization-audit.md`、`docs/DOC-REGISTRY.json`、`docs/c56-paper-writing-manual-draft-2026-11-19.md`（code-explorer 现读 37 工具调用）。
 
 ## A. 可 Agent 自推
 
 **空**。代码待办清零（P6 全链 passed、🟡9 九项全收口、C-56 双链路已验）、状态归位已推完、串行槽位空。无新实现项可自推——不自造工作。
 
-## A2. 已排期未开工（BLOCK-520 harness 可观测性，2026-11-25 新增）
+## A2. 已排期未开工（BLOCK-520 harness 可观测性，2026-11-25 新增；2026-12-07 更新=代码面已全部落地，registry 翻 completed，U 类外部监督器 L2 在场、控制动作仍 pending_user_ruling）
 
 | 项 | 排期 | 体量 | 证据 |
 |---|---|---|---|
@@ -66,7 +66,7 @@ phase: G1-in-progress (G0 permanent maintained)
 - **UI-650** 3D 文生入口：需真实 provider 补腿后升 verified（M）；**UI-468** 加映 probe：等真实隧道环境（S）。
 - **C-01** 长列表虚拟化：观察态，重开=真实会话 ≥400 条报卡顿或节点 >10k；**C-12/C-15** 已转 G0-BIO 池，仍需逐项裁决；**C-EXT-2** marketplace：G1+ 或显式裁决（L）。
 
-## D. 已 done 未翻状态（机械归位，不重开工作包，S）
+## D. 已 done 未翻状态（机械归位，不重开工作包，S；2026-12-07 W4-03/04 批量清偿=registry 45 条翻位+4 WP 翻 completed，本段剩余项随 touched 逐项归位）
 
 - C-47：BLOCK-502 已 completed 票已关，backlog 行仍 open（registry:13561-13584 vs backlog:308）。
 - C-53：八期全交付，backlog 行仍 planned（AUDIT-LOG:22 / backlog:3/300）。
