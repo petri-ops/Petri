@@ -11,6 +11,9 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
+const require = createRequire(import.meta.url);
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
 // W3-06 跨仓票：sibling petri-pack-bio 未同步 P6/item94 停用契约时诚实跳过（非产品缺陷）
 const __bioPackStale = (() => {
   const p = path.resolve(root, '..', 'petri-pack-bio', 'pack.json');
@@ -22,9 +25,6 @@ const __bioPackStale = (() => {
 })();
 const __bioSkipOpt = __bioPackStale ? 'W3-06 跨仓票：sibling petri-pack-bio 未同步停用契约' : false;
 
-
-const require = createRequire(import.meta.url);
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { loadPackContributions } = require(path.join(root, 'core/petri-server/helpers/pack-contributions.js'));
 const candidates = [
   process.env.PETRI_BIO_PACK_ROOT,
