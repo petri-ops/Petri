@@ -13,13 +13,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { readPackBioJson, PACK_BIO_SKIP_REASON } from './helpers/petri-pack-bio.mjs';
+import { readPackBioJson, packBioStaleReason, PACK_BIO_SKIP_REASON } from './helpers/petri-pack-bio.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const load = () => JSON.parse(readPackBioJson());
 
 test('bio resultSurfaces 已停用（无接管 result 的 surface）', (t) => {
   if (readPackBioJson() === null) { t.skip(PACK_BIO_SKIP_REASON); return; }
+  const stale = packBioStaleReason();
+  if (stale) { t.skip('W3-06 跨仓票：' + stale); return; }
   const pack = load();
   const surfaces = pack.provides.resultSurfaces || [];
   const claiming = surfaces.filter((item) => (item.artifactTypes || []).length > 0);

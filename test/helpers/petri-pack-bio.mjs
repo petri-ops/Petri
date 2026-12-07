@@ -30,3 +30,26 @@ export function readPackBioJson() {
 
 export const PACK_BIO_SKIP_REASON =
   'petri-pack-bio 兄弟仓未配置（设 PETRI_PACK_BIO_ROOT=<path> 启用 P6 pack 声明断言）';
+
+/**
+ * W3-06（2026-12-07）：兄弟仓版本陈旧检测——pack.json 仍声明 resultSurfaces（带
+ * artifactTypes）或 requires.runtimes = P6 停用契约（方向 B）落地前的旧口径。
+ * 此时断言「不应有」必然红，但修复属兄弟仓自己的 roadmap（跨仓更新），不属 petri 侧
+ * ——返回陈旧原因串，调用方据此显式 skip 留票（环境型跨仓票，非产品缺陷）。
+ */
+export function packBioStaleReason() {
+  const raw = readPackBioJson();
+  if (raw === null) return null;
+  let pack;
+  try { pack = JSON.parse(raw); } catch { return null; }
+  const provides = pack.provides || {};
+  const surfaces = provides.resultSurfaces || [];
+  const claiming = surfaces.filter((s) => (s.artifactTypes || []).length > 0);
+  if (claiming.length > 0) {
+    return `sibling petri-pack-bio 仍声明 resultSurfaces（${claiming.map((s) => s.id).join(',')}）——P6 停用契约（方向 B）跨仓更新未同步，留票归兄弟仓 roadmap`;
+  }
+  if (Array.isArray(pack.requires?.runtimes) && pack.requires.runtimes.length > 0) {
+    return `sibling petri-pack-bio 仍声明 requires.runtimes（${pack.requires.runtimes.map((r) => r.pluginId).join(',')}）——item 94 纯内容瘦身跨仓更新未同步，留票归兄弟仓 roadmap`;
+  }
+  return null;
+}

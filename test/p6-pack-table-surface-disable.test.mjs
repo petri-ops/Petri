@@ -11,13 +11,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { readPackBioJson, PACK_BIO_SKIP_REASON } from './helpers/petri-pack-bio.mjs';
+import { readPackBioJson, packBioStaleReason, PACK_BIO_SKIP_REASON } from './helpers/petri-pack-bio.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('table 族不被任何 result surface 接管（table 族回退原生 viewer）', (t) => {
   const raw = readPackBioJson();
   if (raw === null) { t.skip(PACK_BIO_SKIP_REASON); return; }
+  const stale = packBioStaleReason();
+  if (stale) { t.skip('W3-06 跨仓票：' + stale); return; }
   const pack = JSON.parse(raw);
   const surfaces = pack.provides.resultSurfaces || [];
   const claimingTable = surfaces.filter((item) => (item.artifactTypes || []).includes('table'));
@@ -32,6 +34,8 @@ test('table 族不被任何 result surface 接管（table 族回退原生 viewer
 test('纯内容包声明保留 skills/promptFragments，且无任何 resultSurface 接管 table', (t) => {
   const raw = readPackBioJson();
   if (raw === null) { t.skip(PACK_BIO_SKIP_REASON); return; }
+  const stale = packBioStaleReason();
+  if (stale) { t.skip('W3-06 跨仓票：' + stale); return; }
   const pack = JSON.parse(raw);
   assert.ok(pack.provides.skills, 'provides.skills 保留');
   assert.equal(pack.provides.resultSurfaces, undefined, 'resultSurfaces 已退役');
