@@ -9,8 +9,13 @@
 import test from 'node:test';
 import assert from 'node:assert';
 import { createRequire } from 'node:module';
+import { bootstrapTestDb } from './helpers/bootstrap-db.mjs';
 
 const require = createRequire(import.meta.url);
+
+// W3-04：agent-tool-policy 加载链打开默认库（SQLITE_ERROR no such table: projects）
+// ——先自举迁移临时库再 require 后端模块。
+bootstrapTestDb();
 
 // 测试策略层逻辑
 test('agent-tool-policy accessMode validation', async (t) => {

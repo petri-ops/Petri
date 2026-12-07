@@ -17,6 +17,9 @@ test('MCP server tools/list 不再返回单细胞步骤（已移除）', async (
   const transport = new StdioClientTransport({
     command: 'node',
     args: [SERVER_PATH],
+    // W3-04：SDK 默认 env 只继承安全白名单（不含 PETRI_DB_PATH）→ 子进程打默认库缺表。
+    // bootstrapTestDb 已设 PETRI_DB_PATH；显式传全量 env 让子进程拿隔离迁移库。
+    env: { ...process.env },
   });
   const client = new Client({ name: 'petri-mcp-test', version: '1.0.0' });
   await client.connect(transport);
@@ -36,6 +39,7 @@ test('MCP server tools/call 对未注册工具返回 isError', async () => {
   const transport = new StdioClientTransport({
     command: 'node',
     args: [SERVER_PATH],
+    env: { ...process.env }, // W3-04：让子进程拿 bootstrapTestDb 的 PETRI_DB_PATH
   });
   const client = new Client({ name: 'petri-mcp-test', version: '1.0.0' });
   await client.connect(transport);
