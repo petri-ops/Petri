@@ -72,15 +72,17 @@ export function compactLedgerLines(lines, { chainKeep = CHAIN_KEEP, rowsKeep = R
     }
   }
 
-  // 处理记录表：数据行（✅/🔵/🟡 均算）按表序（新→旧）只留前 rowsKeep 条；窗口外即使是
+  // 处理记录表：数据行按表序（新→旧）只留前 rowsKeep 条；窗口外即使是
   // 其包唯一行也淘汰（包状态真相在 roadmap/plan/registry，台账只承载「最近处理记录」）。
   // L0-8（蓝图 L-77 / K-07 残留）：旧逻辑只数 ✅ 行，历史 🔵 启动登记行在表内永久堆积
-  //（实测 45+ 行 / ~55KB），台账长期压不回保留阈——改为数据行统一入窗。表结构行/段内
-  // 说明（含「本区段纪律」blockquote）不受窗口约束。
+  //（实测 45+ 行 / ~55KB），台账长期压不回保留阈——改为数据行统一入窗。
+  // W4-01（2026-12-07）：旧正则只认 ✅/🔵/🟡/🔴/🟢 五种符号，表内实际用了 🚀/🏁/⚖️/🧹/
+  // 📦/🗃/🖼/🖌/🎨/🔧/📋/🧱 等 20+ 种——所有非表头/非分隔符行都是数据行，统一入窗
+  // （用日期字段形态识别，不依赖符号枚举——符号可自由新增，日期格式是表格结构约定）。
   const rowsCutIdx = new Set();
   let rowSeen = 0;
   for (let i = idxRecords + 1; i < idxRules; i += 1) {
-    const isDataRow = /^\| (?:✅|🔵|🟡|🔴|🟢)/.test(lines[i]);
+    const isDataRow = /^\| \S+\s*\|\s*\d{4}-\d{2}-\d{2}\s/.test(lines[i]);
     if (isDataRow) {
       rowSeen += 1;
       if (rowSeen > rowsKeep) rowsCutIdx.add(i);
@@ -90,14 +92,18 @@ export function compactLedgerLines(lines, { chainKeep = CHAIN_KEEP, rowsKeep = R
   // 「当前待处理项」✅ 行分诊（治理归位包 2026-11-21）：BLOCK-170 全量保留语义针对活跃广播
   // （🔴/🟡/🟢/📋 等）；✅/COMPLETED 完成行不是活跃广播，堆积致台账压不回阈值。演进：开启
   // pendingKeepDays 时，日期早于 keepDays 天的 ✅ 行整行剪切归档（搬移不改写）；🔴/🟡/🟢/📋
-  // 未决行与无日期行保守保留（fail-closed），新鲜 ✅ 行保留。默认 null=关闭（行为兼容）。
+  // 未决行与无日期行保守保留（fail-closed），新鲜完成行保留。默认 null=关闭。
+  // W4-01（2026-12-07）：①完成符号从 ✅ 扩为 ✅/🏁（同义完成态，W3 收口行用 🏁）；
+  // ②pendingKeepDays 缺省从 null 改 7（旧 ✅/🏁 行 7 天后自动归档——未决行永不剪），
+  // 消除「41 行已完成清不掉」的堆积（审查角度 9 实测）。 AUDIT_LOG_PENDING_KEEP 环境变量可覆写。
   const pendingCutIdx = new Set();
-  if (Number.isFinite(Number(pendingKeepDays)) && pendingKeepDays !== null && Number(pendingKeepDays) >= 0) {
+  const pendingKeep = pendingKeepDays ?? Number(process.env.AUDIT_LOG_PENDING_KEEP ?? 7);
+  if (Number.isFinite(Number(pendingKeep)) && pendingKeep >= 0) {
     const nowMs = Date.parse(`${today || new Date().toISOString().slice(0, 10)}T00:00:00Z`);
-    const cutoffMs = nowMs - Number(pendingKeepDays) * 86_400_000;
+    const cutoffMs = nowMs - Number(pendingKeep) * 86_400_000;
     for (let i = idxPending + 1; i < idxRecords; i += 1) {
  // eslint-disable-next-line security/detect-object-injection -- 键来自 DRIFT_KEYS 封闭词表/本地常量 Map，可信读数面；R2 清偿批清退票依 BLOCK-493 先例行级豁免
-      if (!/^\| ✅ \|/.test(lines[i])) continue; // 只分诊 ✅ 完成行，未决行永不剪
+      if (!/^\| (?:✅|🏁) \|/.test(lines[i])) continue; // 只分诊完成行（✅/🏁），未决行（🚀/🟡/🔴 等）永不剪
  // eslint-disable-next-line security/detect-object-injection -- 键来自 DRIFT_KEYS 封闭词表/本地常量 Map，可信读数面；R2 清偿批清退票依 BLOCK-493 先例行级豁免
       const d = entryDate(lines[i]);
       if (!d) continue; // 无日期保守保留
