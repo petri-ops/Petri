@@ -91,13 +91,19 @@ function saveLastRoute(statePath, route) {
  * @returns {string} 要 loadURL 的绝对 URL
  */
 function computeStartupLoadUrl({ baseUrl, isTestInstance, savedRoute }) {
+  // W5-17（2026-12-07）安全模式：PETRI_SAFE_MODE=1 时窗口 URL 附加 safemode=1，
+  // 渲染层据此感知并呈现降级面（后端缺席态）。
+  const safeModeSuffix = process.env.PETRI_SAFE_MODE === "1" ? "safemode=1" : null;
+  const append = (url, param) => `${url}${url && url.includes("?") ? "&" : "?"}${param}`;
   if (isTestInstance) {
     if (!baseUrl) return baseUrl;
-    return `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}test=1`;
+    let url = `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}test=1`;
+    if (safeModeSuffix) url = append(url, safeModeSuffix);
+    return url;
   }
   const restored = buildRestoreUrl(baseUrl, savedRoute);
-  if (restored) return restored;
-  return baseUrl;
+  if (restored) return safeModeSuffix ? append(restored, safeModeSuffix) : restored;
+  return safeModeSuffix && baseUrl ? append(baseUrl, safeModeSuffix) : baseUrl;
 }
 
 module.exports = { extractRestorableRoute, buildRestoreUrl, loadLastRoute, saveLastRoute, computeStartupLoadUrl };

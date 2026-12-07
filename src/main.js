@@ -726,17 +726,24 @@ async function main() {
     }
     // 后端就绪兜底：spawn/attach 后必须真实健康才开窗——旧形态渲染层会在后端缺席时
     // 撞「Failed to fetch」黑洞（BLOCK-414 红证据的同族症状面）。
+    // W5-17 安全模式（2026-12-07 用户发令「这两要搞定」）：后端未就绪不再 dialog+quit
+    //（首启失败面=无窗口无出口，崩溃横幅也随窗口消失），改以**安全模式**继续启动：
+    //   ①PETRI_SAFE_MODE=1（后续 boot 步骤与渲染层可读）
+    //   ②窗口 URL 附加 ?safemode=1（渲染层感知面）
+    //   ③原生对话框如实告知（不静默装没事）
+    //   ④supervisor 排水/熔断面仍在场——后端稍后恢复时探活链不变。
     const backendHealthy = await waitForBackendHealthy(backendPorts.r, 20_000);
     if (backendHealthy) require("./ipc/startup-timeline").markStartup("backendHealth");
     if (!backendHealthy) {
+      process.env.PETRI_SAFE_MODE = "1";
+      console.error("[desktop] backend not ready within 20s — starting in SAFE MODE (window opens; backend-dependent features unavailable)");
       dialog.showErrorBox(
-        "格物后端未就绪",
-        `petri-server :${backendPorts.r} 20 秒内未就绪。\n` +
+        "格物 — 安全模式启动",
+        `petri-server :${backendPorts.r} 20 秒内未就绪，应用将以安全模式启动：\n` +
+          `界面可用，依赖后端的功能暂不可用；可稍后重启应用重试。\n` +
           `可能原因：端口被非格物进程占用，或后端启动即崩。\n` +
           `日志目录：${getLogDir()}`,
       );
-      app.quit();
-      return;
     }
   }
 

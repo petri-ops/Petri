@@ -10039,7 +10039,7 @@
     },
     {
       "id": "block520-p0-observability",
-      "note": "BLOCK-520 P0 让失败可见（2026-11-25）：console→logger 收敛 / error-log 静默吞+dedupe+console.error 桥接 / 进程错误处理器加固。HK-01 红绿先行，证据=acceptance/harness-observability/P0-EVIDENCE.md。",
+      "note": "BLOCK-520 P0 让失败可见（2026-11-25）：console→logger 收敛 / error-log 静默吞+dedupe+console.error 桥接 / 进程错误处理器加固。HK-01 红绿先行，证据=acceptance/harness-observability/P0-EVIDENCE.md。（W5-pb 实机集成 2026-12-07 补挂：排水真进程/打包态触发/health 真载荷）",
       "patterns": [
         "core/shared-backend/error-log.js",
         "core/petri-server/helpers/tools-executor.js",
@@ -10050,7 +10050,8 @@
       ],
       "tests": [
         "test/block520-p0-observability.test.mjs",
-        "test/w5-07-fatal-error-sync-persist.test.mjs"
+        "test/w5-07-fatal-error-sync-persist.test.mjs",
+        "test/w5-pb-integration.test.mjs"
       ]
     },
     {

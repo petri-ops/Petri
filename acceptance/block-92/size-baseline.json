@@ -346,6 +346,14 @@
       "sha256": "cd55822084f2d28366b3e27d1d9b9b632832cc85cc0673045bbd1a409c22a5fc"
     },
     {
+      "path": "src/main.js",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 1038,
+      "bytes": 53718,
+      "sha256": "3d360da6984a70661c6ea5f47dc27951ccf87d0179457275318df23ec398ddaf"
+    },
+    {
       "path": "core/petri-server/agent-runner.js",
       "wave": "L0",
       "module": "auto-discovered",
@@ -360,14 +368,6 @@
       "lines": 1033,
       "bytes": 48507,
       "sha256": "958dbe933f0eb9a4c746bb3d3df82866c003fb50e1cb209e90d21bbdb093814c"
-    },
-    {
-      "path": "src/main.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1031,
-      "bytes": 52898,
-      "sha256": "9a47ff817b0364f86b619a7e77df4124e70ba99eba9233559ce90f879180250d"
     },
     {
       "path": "frontend/src/components/copilot/ToolActivityList.tsx",
@@ -594,7 +594,7 @@
       "sha256": "6919f71b28f189c23816b1572e26d1f8c100dff3ad8b683e707a542c63a4cb5b"
     }
   ],
-  "total": 86880,
+  "total": 86887,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1466,6 +1466,19 @@
       "to": {
         "lines": 1031,
         "bytes": 52898
+      }
+    },
+    {
+      "path": "src/main.js",
+      "reason": "W5-17 安全模式启动（后端未就绪不再 quit，+13 行）",
+      "date": "2026-12-07",
+      "from": {
+        "lines": 1031,
+        "bytes": 52898
+      },
+      "to": {
+        "lines": 1038,
+        "bytes": 53718
       }
     }
   ]

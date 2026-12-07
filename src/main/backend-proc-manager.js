@@ -134,10 +134,16 @@ const rServerSupervisor = createOwnedBackendSupervisor({
   // W5-12（repair-roadmap-2026-12-07）关停排水：shutdown 先调后端排水端点
   //（checkpoint+close 再自退，Windows 上不再被 TerminateProcess 硬杀跳过收尾），
   // drainTimeoutMs 后仍存活才回退 kill。端点缺席（旧版后端）→ drain 失败即走 kill。
+  // 无 Origin 的变更动词必须携带本机随机 token（bootstrap L1-3 契约，header 契约值）。
   drainFn: async () => {
     const port = Number(process.env.R_SERVER_PORT) || 3001;
+    const headers = {};
+    if (process.env.PETRI_LOCAL_REQUEST_TOKEN) {
+      headers["x-petri-local-request-token"] = process.env.PETRI_LOCAL_REQUEST_TOKEN;
+    }
     await fetch(`http://127.0.0.1:${port}/api/_internal/shutdown`, {
       method: "POST",
+      headers,
       signal: AbortSignal.timeout(2000),
     });
   },
