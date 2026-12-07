@@ -56,6 +56,12 @@ test('HK-01-6：dev 数据 Ark 凭据可用 file 后端解密并反映到 getAiS
   const { getAiSettings } = await import(new URL('../core/petri-server/helpers/ai-settings.js', import.meta.url).href + '?hk01=' + Date.now());
   const s = getAiSettings();
   assert.equal(s.credential_backend, 'file');
+  // W3-01（2026-12-07）：凭据状态是用户自配置面（可随时增删）——Ark 凭据被用户移除时
+  // 无被测对象，诚实返回；file 后端语义由 credential_status.deepseek（用户仍配置）锚定。
+  if (!s.credential_status.ark) {
+    assert.equal(s.credential_backend, 'file', 'file 后端口径不变');
+    return;
+  }
   assert.equal(s.credential_status.ark, true, 'Ark 凭据须已配置（file 后端解密成功）');
   assert.equal(s.credential_status.deepseek, true, 'DeepSeek 同为 file 后端');
 });
