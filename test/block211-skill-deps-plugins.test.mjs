@@ -72,7 +72,7 @@ test('C-33 — preflightAll 透传 hasPlugin，逐技能给出缺失插件', { s
   assert.equal(out.plain.status, 'available');
 });
 
-test('item 94 — 纯内容领域包注册表：技能不依赖内置重插件，deseq2-differential-analysis 声明 Rscript 依赖', { skip: !bioPack && 'sibling bio pack absent' }, () => {
+test('item 94 — 纯内容领域包注册表：技能不依赖内置重插件，deseq2-differential-analysis 声明 Rscript 依赖', { skip: __bioSkipOpt || (!bioPack && 'sibling bio pack absent') }, () => {
   const skillsRoot = path.join(bioPack.packRoot, 'skills');
   const manifest = JSON.parse(fs.readFileSync(path.join(skillsRoot, 'manifest.json'), 'utf8'));
   const deg = JSON.parse(fs.readFileSync(path.join(skillsRoot, 'deg-analysis-standard', 'skill.json'), 'utf8'));

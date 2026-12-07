@@ -65,12 +65,22 @@ test('D4：provenance 台账 append-only 契约——逐行 JSON、必填字段�
   }
 });
 
-test('D5：seed 行 license_unknown=true 在册（C-56 humanizer 来源停等用户裁决，不代答）', () => {
+test('D5：停等种子行在册 + 权威判定行以 license_source 收口（append-only 两段史）', () => {
   const lines = fs.readFileSync(PROVENANCE, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
   const humanizer = lines.filter((row) => row.uri.includes('humanizer') || row.uri.includes('Humanizer-zh'));
   assert.ok(humanizer.length >= 2, 'humanizer 两来源必须在册');
-  for (const row of humanizer) {
-    assert.equal(row.license_unknown, true, 'D5：license_unknown=true 停等在册（接入类动作禁止，直至用户裁决）');
-    assert.equal(row.license, 'unknown');
+  // 段一（BLOCK-501 D5 原始契约）：停等种子行（license_unknown=true）仍在册——append-only 只增不删。
+  const seedRows = humanizer.filter((row) => row.license_unknown === true);
+  assert.ok(seedRows.length >= 2, 'D5 停等种子行（license_unknown=true）在册（历史只增）');
+  // 段二（a57fdc53b，2026-11-20 用户授权「都包括进去」）：MIT 判定行收口停等——
+  // 每 URI 最新行=权威行，须带 license_source + 内容 sha256（判定有据，非代答）。
+  const latestByUri = new Map();
+  for (const row of humanizer) latestByUri.set(row.uri, row);
+  assert.ok(latestByUri.size >= 2, '两 URI 权威行齐备');
+  for (const [uri, row] of latestByUri) {
+    assert.equal(row.license, 'MIT', `${uri} 权威行 license=MIT`);
+    assert.equal(row.license_unknown, false, `${uri} 权威行停等已解除`);
+    assert.ok(row.license_source, `${uri} 权威行带 license_source（判定有据）`);
+    assert.ok(row.sha256, `${uri} 权威行带内容 sha256`);
   }
 });

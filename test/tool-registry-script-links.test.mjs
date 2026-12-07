@@ -77,7 +77,7 @@ test('D2 注册表死链守卫：自包含 fixture 校验有效脚本放行、�
   }
 });
 
-test('item 94 退役对账：若兄弟仓 petri-pack-bio 在位，其 registry/ 与 plugins/ 已瘦身清退', (t) => {
+test('item 94 退役对账：若兄弟仓 petri-pack-bio 在位，其 registry/ 与 plugins/ 已瘦身清退', { skip: __bioSkipOpt }, (t) => {
   const available = packRegistry.discoverAvailablePacks({ projectRoot: root });
   const bio = available.find((p) => p.packId === 'petri-pack-bio');
   if (!bio) { t.skip('petri-pack-bio 未检出'); return; }

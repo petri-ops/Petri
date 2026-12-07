@@ -35,9 +35,11 @@ test('stripComments removes line/block comments but keeps path strings', () => {
   assert.doesNotMatch(stripped, /backend|legacy/);
 });
 
-test('extractRoutePaths finds the 16 Route declarations in App.tsx', () => {
-  assert.equal(realRoutePaths.length, 16);
+test('extractRoutePaths finds the 17 Route declarations in App.tsx', () => {
+  // W3-REM（2026-12-07）：16→17（/overview 总览页路由入库，registry 同步登记）
+  assert.equal(realRoutePaths.length, 17);
   assert.ok(realRoutePaths.includes('/review'));
+  assert.ok(realRoutePaths.includes('/overview'));
   assert.ok(realRoutePaths.includes('/window/rail'));
 });
 

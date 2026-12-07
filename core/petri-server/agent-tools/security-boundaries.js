@@ -48,9 +48,14 @@ function adjudicateMcpCommand({ command = '', args = [], allowlisted = ['node', 
 /** M5-3 drag 路径：登记根 + realpath 边界 + basename + 内容长度上限。 */
 function adjudicateDragPath({ localPath = '', registeredRoots = [], realpath = '', name = '', bytes = 0 } = {}) {
   const resolved = String(realpath || localPath);
+  // W3-REM（2026-12-07）：根前缀比对归一为 POSIX 斜杠——path.sep 侧写使 POSIX 形态
+  // 输入（与 fixture/跨平台调用）在 Windows 上恒 miss（W3-01 路径分隔符族）。
+  // 真机调用两侧同 OS，语义不变；混合分隔符输入从严命中而非恒拒。
+  const toPosix = (p) => String(p).replace(/[\\/]+/g, '/');
+  const nResolved = toPosix(resolved);
   const rootHit = registeredRoots.some((root) => {
-    const r = String(root);
-    return resolved === r || resolved.startsWith(`${r}${path.sep}`);
+    const r = toPosix(root).replace(/\/+$/, '');
+    return nResolved === r || nResolved.startsWith(`${r}/`);
   });
   if (!rootHit) return { ok: false, reasonCode: 'DRAG_PATH_OUTSIDE_REGISTERED_ROOT', status: 403 };
   if (String(name) !== path.basename(String(name))) return { ok: false, reasonCode: 'DRAG_NAME_NOT_BASENAME', status: 400 };
@@ -141,7 +146,11 @@ function adjudicateDragSource({ localPath = '', realpath = '', allowedRoots = []
   const raw = String(localPath || '');
   if (!raw) return { ok: false, reasonCode: 'DRAG_SOURCE_EMPTY', status: 400 };
   if (raw.includes('\u0000')) return { ok: false, reasonCode: 'DRAG_SOURCE_NUL_BYTE', status: 400 };
-  if (!path.isAbsolute(raw)) return { ok: false, reasonCode: 'DRAG_SOURCE_NOT_ABSOLUTE', status: 400 };
+  // W3-REM（2026-12-07）：绝对性/设备前缀/根前缀三处比对全部平台中性（W3-01 路径分隔符族
+  // 与 path.isAbsolute 的 win32 形态——POSIX 形态输入在 Windows 上恒 NOT_ABSOLUTE/恒 miss）。
+  // 判据语义不变：POSIX 绝对路径、盘符路径、UNC 均视为绝对；斜杠形态归一后比对。
+  const isAbsoluteAny = (p) => p.startsWith('/') || /^[A-Za-z]:[\\/]/.test(p) || /^\\\\/.test(p);
+  if (!isAbsoluteAny(raw)) return { ok: false, reasonCode: 'DRAG_SOURCE_NOT_ABSOLUTE', status: 400 };
 
   const resolved = String(realpath || raw);
   const base = path.basename(resolved);
@@ -151,8 +160,10 @@ function adjudicateDragSource({ localPath = '', realpath = '', allowedRoots = []
   if (base === '..' || base === '.') {
     return { ok: false, reasonCode: 'DRAG_SOURCE_NAME_INVALID', status: 400 };
   }
+  const nResolved = resolved.replace(/[\\/]+/g, '/');
   for (const prefix of DRAG_SOURCE_DEVICE_PREFIXES) {
-    if (resolved === prefix || resolved.startsWith(`${prefix}${path.sep}`)) {
+    const nPrefix = prefix.replace(/[\\/]+/g, '/').replace(/\/+$/, '');
+    if (nResolved === nPrefix || nResolved.startsWith(`${nPrefix}/`)) {
       return { ok: false, reasonCode: 'DRAG_SOURCE_DEVICE_PATH', status: 403 };
     }
   }
@@ -163,8 +174,8 @@ function adjudicateDragSource({ localPath = '', realpath = '', allowedRoots = []
     .filter(Boolean);
   if (roots.length > 0 && !roots.includes('*')) {
     const hit = roots.some((root) => {
-      const normalized = root.endsWith(path.sep) ? root.slice(0, -1) : root;
-      return resolved === normalized || resolved.startsWith(`${normalized}${path.sep}`);
+      const normalized = root.replace(/[\\/]+/g, '/').replace(/\/+$/, '');
+      return nResolved === normalized || nResolved.startsWith(`${normalized}/`);
     });
     if (!hit) return { ok: false, reasonCode: 'DRAG_SOURCE_OUTSIDE_ALLOWED_ROOTS', status: 403 };
   }

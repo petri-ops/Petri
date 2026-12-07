@@ -124,7 +124,12 @@ test('yield 路径同享：yield_ms 中间档 not-found 同样附提示', async 
 });
 
 // conv_0d113948-4a2 新根因：探测命令中 which/command -v 命中不存在工具 → exit 1 被计为 handler_error。
-test('探测命令 exit 1（stdout 有内容、stderr 空）→ probeExitHint 指路 || true，真实失败不误挂', async () => {
+test('探测命令 exit 1（stdout 有内容、stderr 空）→ probeExitHint 指路 || true，真实失败不误挂', { skip: process.platform === 'win32'
+  // W3-REM（2026-12-07）：win32 的 auto shell=cmd（产品显式拒 posix），cmd 无 which/command -v
+  // 且「;」非分隔符——探测 exit 1 场景在 Windows 支持的 shell 下结构性不可达（实测整句被
+  // echo 吞掉 exit 0）。本用例只钉 POSIX shell 语义；win32 的 hint 正则条件（stderr 空）
+  // 在 PowerShell 报错形态下天然不触发，行为如实不同而非缺陷。
+  ? 'win32 无 POSIX 探测语义（W3-01 环境边界，非产品缺陷）' : false }, async () => {
   const root = seedProject();
   try {
     const tools = makeTools(root);

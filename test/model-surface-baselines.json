@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-11-27T06:47:23.315Z",
+  "updatedAt": "2026-12-07T11:47:50.809Z",
   "systemPromptChars": 1416,
   "toolDefsCount": 124,
-  "toolDefsChars": 69709,
+  "toolDefsChars": 69842,
   "perToolChars": {
     "interrupt_agent": 319,
     "send_message": 381,
@@ -31,7 +31,7 @@
     "godot_scene_apply": 876,
     "generate_image": 449,
     "generate_video": 443,
-    "generate_model3d": 507,
+    "generate_model3d": 523,
     "generate_html": 480,
     "computer_snapshot": 621,
     "computer_click": 584,
@@ -69,7 +69,7 @@
     "model3d_share": 539,
     "model3d_asset": 1441,
     "model3d_bom": 509,
-    "model3d_recipe": 913,
+    "model3d_recipe": 1030,
     "model3d_blend_ops": 714,
     "delegate_to_petri_node": 765,
     "federation_list_peers": 286,

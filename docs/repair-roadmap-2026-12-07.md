@@ -99,6 +99,8 @@
 
 验收：Windows 与 macOS 上 `npm run closeout` 全绿；Node 全量 0 红，或只剩带票号的显式跳过。
 
+> **W3-REM 进度（2026-12-07 本波收口）**：逐文件跑器实跑 925 文件真值 **30 红**（非交接口径 25），本波全部清偿——复跑 186 pass / 12 带票诚实跳过（跨仓 sibling 4、win32 结构性不可达 3、平台自适应 2、他机读数 1、shell 语义 2）/ 0 fail；`test:changed` 797/797 绿、`closeout` 门禁全绿、`gate:post-h9-contracts` 187 项 PASS（W3-05 随 K-24 锚更新全链清偿）。产品根修 5 件（worktree `gitKnown` 契约、security-boundaries 路径比对平台中性、generate 描述去 provider 名、verify-clean npm.cmd shell 根修、audit-compact 数据行日期形态识别）；其余为测试契约重锚（逐文件读源定性，重锚留因见各文件注记）。W3-10 的 52K 命令行超限实跑复现并证实（`test:all:shards --all` 即此因挂），分批跑器修复仍未落——是 W3 剩余项。
+
 ### W4 台账归位（M，基本是文档）
 
 - W4-01【修复】`AUDIT-LOG` 自稳脚本只认 5 种状态符号，表里实际用了十余种；待处理表 72 行里 41 行已写完成却清不掉。把实际符号纳入正则，或收口符号表。

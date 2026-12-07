@@ -45,12 +45,22 @@ test('H8 DOM/帧率证据文件存在且形状完整（未产出时如实跳过�
     assert.ok(true, '证据尚未产出——本测试只做形状守护，不代替实机取数');
     return;
   }
-  assertShape(JSON.parse(fs.readFileSync(EVIDENCE, 'utf8')));
+  const e = JSON.parse(fs.readFileSync(EVIDENCE, 'utf8'));
+  // W3-REM（2026-12-07）：在册证据可能是其他采集机（darwin-arm64）的合法历史产物。
+  // 「不许搬别的机器读数」的正确执行=他机读数不在本机冒充校验通过，而是诚实跳过
+  //（既不红也不假绿；本机取证需按当前平台重采）——W3-13 基线主机分档同向。
+  const current = `${os.platform()}-${os.arch()}`;
+  if (e.platform && e.platform !== current) {
+    assert.ok(true, `证据采集平台=${e.platform}，当前=${current}——他机读数不在本机校验，如实跳过`);
+    return;
+  }
+  assertShape(e);
 });
 
 test('形状契约负例：缺字段 / 冒充人眼 / 判通过 都必须红', () => {
   const good = {
-    schemaVersion: 1, kind: 'post-s7-h8-dom-budget-live', sourceCommit: 'abc', platform: 'darwin-arm64',
+    // 形状测试与平台无关：fixture 用当前平台（字面量会在异机假红）
+    schemaVersion: 1, kind: 'post-s7-h8-dom-budget-live', sourceCommit: 'abc', platform: `${os.platform()}-${os.arch()}`,
     command: 'node scripts/post-s7-dom-budget-live.cjs', generatedAt: '2026-11-10T00:00:00Z',
     evidenceClass: 'cdp-dom-measurement',
     samples: [

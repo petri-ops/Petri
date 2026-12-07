@@ -17,6 +17,7 @@ export const CANONICAL_ENTRIES = [
   { id: 'extensions', path: '/extensions', kind: 'page', standalone: true, surface: 'main', clicks: 1, note: '扩展中心四货架；BLOCK-156 已合并 /skills /plugins' },
   { id: 'settings', path: '/settings', kind: 'page', standalone: true, surface: 'main', clicks: 1, note: '设置独立页；深链 ?section= 见 ALIASES' },
   { id: 'knowledge', path: '/knowledge', kind: 'page', standalone: true, surface: 'main', clicks: 1, note: '知识空间全局页' },
+  { id: 'overview', path: '/overview', kind: 'page', standalone: false, surface: 'main', clicks: 1, note: '总览页；AppRail「总览」一键直达（handleShowOverview，App.tsx Route 注册）' },
   { id: 'review', path: '/review', kind: 'page', standalone: false, surface: 'main', clicks: 2, note: '审阅主区路由页；右栏 workSurface tab 为同 canonical 的第二宿主（见 SURFACE_ALIASES）；页头 bare 形态归 U-06' },
   { id: 'project-workspace', path: '/project/:projectId/*', kind: 'page', standalone: false, surface: 'main', clicks: 1, note: '项目工作区；左栏项目树直达' },
   { id: 'legacy-results', path: '/project/:projectId/results', kind: 'redirect', standalone: false, surface: 'main', clicks: 0, note: 'UI-456 独立结果页退役，优雅回落工作区' },
@@ -36,6 +37,7 @@ export const ALIASES = [
   { path: '/extensions?tab=domain-plugins', canonical: '/extensions', reason: '扩展中心货架深链（命令面板 + 工作区「插件」入口）' },
   { path: '/extensions?tab=mcp', canonical: '/extensions', reason: '扩展中心货架深链（命令面板）' },
   { path: '/settings?section=', canonical: '/settings', reason: '设置分区深链（SETTINGS_SECTIONS 10 节，前缀匹配）' },
+  { path: '/projects?create=ssh', canonical: '/projects', reason: '左栏 SSH 建项深链查询变体（openSshCreateInHome）' },
 ];
 
 /** 同一 canonical 的第二宿主：显式登记，避免「双承载」变成两条真源。 */
@@ -45,7 +47,7 @@ export const SURFACE_ALIASES = [
 
 /** 导航源码里允许出现的路径字面量（去注释后）。新增入口必须先登记这里。 */
 export const ENTRY_LITERALS = [
-  '/', '/projects', '/extensions', '/settings', '/knowledge', '/review',
+  '/', '/projects', '/extensions', '/settings', '/knowledge', '/review', '/overview',
   '/extensions?tab=domain-skills', '/extensions?tab=domain-plugins', '/extensions?tab=mcp',
   '/project/', '/settings?section=',
 ];

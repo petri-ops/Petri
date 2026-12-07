@@ -47,7 +47,11 @@ test('①脚本与可执行关联类扩展名一律拒绝（不被 shell.openPat
   }
 });
 
-test('②无扩展名且带可执行位的文件拒绝', async () => {
+test('②无扩展名且带可执行位的文件拒绝', { skip: process.platform === 'win32'
+  // W3-REM（2026-12-07）：Windows stat 无 POSIX 执行位（实测全文件 0666），chmod 0o755 不生效，
+  // exec 位检测（file-dialog.js st.mode & 0o111）在 win32 结构性不可测；本用例只钉 POSIX 语义。
+  // Windows 的脚本/可执行拒绝面由 ① 扩展名拒绝承担（39 种扩展名用例在 win32 全绿）。
+  ? 'win32 stat 无 POSIX 执行位（W3-01 环境边界，非产品缺陷）' : false }, async () => {
   const file = path.join(tmp, 'noext-executable');
   fs.writeFileSync(file, '#!/bin/sh\necho hi\n');
   fs.chmodSync(file, 0o755);

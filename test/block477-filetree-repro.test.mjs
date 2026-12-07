@@ -15,7 +15,10 @@ test('BLOCK-477 G2 源码三处模式逐项在场（fail-closed）', () => {
   const anchors = scanSourceAnchors(ROOT);
   assert.equal(anchors.loadMoreAppend, true, 'loadMoreRoot 必须以 [...prev, ...page.entries] 续拉');
   assert.equal(anchors.refreshResetsToOffsetZero, true, 'refreshFiles 必须以 fetchDirPage(\'\', 0) 覆盖整树');
-  assert.equal(anchors.pollEvery2s, true, '本地项目必须存在 2000ms 轮询调用 refreshFiles');
+  // W3-REM（2026-12-07）重锚：C-47 方向 A 修复落地——2s 轮询在场但必须走 reconcileActiveFile
+  // 签名对账（修复后契约）；bug 因果链（轮询调 refreshFiles 全量重拉）必须不在场（负断言）。
+  assert.equal(anchors.pollEvery2s, true, '本地项目必须存在 2000ms 轮询（C-47 方向 A：签名对账路径）');
+  assert.equal(anchors.pollCallsRefreshFiles, false, '轮询不得再调 refreshFiles 全量重拉（回弹因果链已断）');
   assert.equal(anchors.allPresent, true);
 });
 

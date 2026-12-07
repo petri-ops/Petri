@@ -9,8 +9,28 @@ import { strict as assert } from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+// W3-04（2026-12-07）DB 自举：mcp/registry 触库（projects 表）前先在临时库应用迁移，
+// 否则独立启动即 SQLITE_ERROR「no such table: projects」——同 block109/block336 先例。
+{
+  const require = createRequire(import.meta.url);
+  const os = require('node:os');
+  const Database = require('better-sqlite3');
+  const tempDbDir = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-b406-l2-'));
+  const db = new Database(path.join(tempDbDir, 'petri.db'));
+  const migrationsDir = path.join(ROOT, 'src', 'migrations');
+  for (const file of fs.readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')).sort()) {
+    db.exec(fs.readFileSync(path.join(migrationsDir, file), 'utf8'));
+  }
+  db.close();
+  process.env.PETRI_DB_PATH = path.join(tempDbDir, 'petri.db');
+  process.on('exit', () => {
+    try { fs.rmSync(tempDbDir, { recursive: true, force: true }); } catch { /* Windows 句柄延迟释放 */ }
+  });
+}
 
 // ---- L2-1 / L-01：skill_execute 假成功 fail-closed ----
 test('L2-1 红转绿：11 个内置 Skill 逐件 callTool——非可执行 Skill 必须明确 isError:true + no_execution_backend（不得「成功但零执行」）', async () => {

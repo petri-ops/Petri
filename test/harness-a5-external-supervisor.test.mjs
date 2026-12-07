@@ -209,8 +209,11 @@ test('⑩ 接线：server-main 装进程钩子 + 对账器传观测回调 + heal
   assert.match(s, /installSupervisorProcessHooks\(\)/, '进程异常钩子须安装');
   assert.match(s, /onHeartbeatTimeout:\s*\(\{\s*sessionKey\s*\}\)?\s*=>/ , '对账器须接观测回调');
   const routes = raw('core/petri-server/routes/index.js');
-  assert.match(s, /supervisorSnapshot/, 'legacy health 兜底面须带 supervisor 细节');
-  assert.match(routes, /supervisorSnapshot/, 'modular health 面（先匹配）须带 supervisor 细节');
+  // W3-REM（2026-12-07）重锚：item98 已把 /api/health 收口到 routes/index.js 唯一注册点
+  //（server-main legacy 重复注册面按设计删除，防两处契约漂移）——supervisor 细节断言
+  // 随唯一注册点走；并反向钉「legacy 面不再回归」。
+  assert.match(routes, /supervisorSnapshot/, '/api/health 唯一注册点须带 supervisor 细节');
+  assert.doesNotMatch(s, /app\.get\(\s*['"]\/api\/health['"]/ , 'server-main 不得再重复注册 /api/health（item98 单一注册点）');
   const u = raw('acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md');
   assert.match(u, /status: pending_user_ruling/, 'U canonical 状态不擅自翻（BLOCK-520 P0/P2 治理）');
 });

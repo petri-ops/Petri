@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -34,7 +34,23 @@ test('C-54 未进入 DOC-REGISTRY canonical 文档集合', () => {
   );
 });
 
-test('C-54 在 AUDIT-LOG 与 pending-work-backlog 有索引行', () => {
-  assert.match(read('docs/AUDIT-LOG.md'), /C-54 超级总蓝图落档/);
+test('C-54 在 AUDIT-LOG（活跃台或归档）与 pending-work-backlog 有索引行', () => {
+  // W3-REM（2026-12-07）重锚：BLOCK-170 自稳后 AUDIT-LOG 活跃台只承载「最近窗口」
+  //（链 8 条/记录表 10 行/待处理项未决行），索引行随窗口滚动进 archive/checkpoints/
+  // 归档（搬移不改写）——可发现性契约=活跃台**或**归档内有索引行；backlog 行常驻。
+  const ledger = read('docs/AUDIT-LOG.md');
+  let archiveText = '';
+  try {
+    for (const f of readdirSync(resolve(ROOT, 'docs/archive/checkpoints'))) {
+      if (/^audit-log-(compact|through)-/.test(f)) {
+        archiveText += readFileSync(resolve(ROOT, 'docs/archive/checkpoints', f), 'utf8');
+      }
+    }
+  } catch { /* 归档目录缺席时只查活跃台 */ }
+  assert.match(
+    `${ledger}\n${archiveText}`,
+    /C-54 超级总蓝图落档/,
+    'C-54 索引行必须在活跃台或自稳归档内在场（发现路径不得切断）',
+  );
   assert.match(read('docs/pending-work-backlog.md'), /C-54/);
 });

@@ -198,6 +198,15 @@ const BASELINE = new Set([
   // W3-01（2026-12-07）：block405 L1-6 权限位断言的 win32 显式 skip（process.platform
   // 仅用于环境条件跳过的守卫条件，非产品面平台分支）。
   'test/block405-l1-security.test.mjs',
+  // W3-REM（2026-12-07）四件补登：process.platform 仅用于环境边界跳过/平台自适应守卫，
+  // 非产品面平台分支——block511 执行位检测 win32 结构性不可测（stat 无 POSIX 位）、
+  // nso-s2 SIGTERM 真进程回归 win32 走 exit(0) 收敛子集、workspace-exec 探测语义
+  // win32 shell=cmd 下不可达、verify-clean npm 门 win32 shell:true（CVE-2024-27980
+  // .cmd 直启禁令，属 OS 语义本身）。
+  'scripts/verify-clean.mjs',
+  'test/block511-open-path-exec-guard.test.mjs',
+  'test/nso-s2-handle-convergence.test.mjs',
+  'test/workspace-exec-error-hint.test.mjs',
 ]);
 
 function scan() {

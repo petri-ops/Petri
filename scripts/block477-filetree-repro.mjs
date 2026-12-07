@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const SOURCE_FILE = 'frontend/src/pages/project-workspace/RightFileTree.tsx';
 
-/** 从源码机械提取三处因果模式；任一缺失即判缺失（fail-closed）。 */
+/** 从源码机械提取因果模式；任一缺失即判缺失（fail-closed）。 */
 export function scanSourceAnchors(root) {
   const file = path.join(root, SOURCE_FILE);
   let src = '';
@@ -30,12 +30,18 @@ export function scanSourceAnchors(root) {
   const refreshResetsToOffsetZero = /const\s+rootPage\s*=\s*await\s+fetchDirPage\('',\s*0\)/.test(compact)
     && /setTree\(rootPage\.entries\)/.test(compact)
     && /setRootMore\(rootPage\.truncated/.test(compact);
-  const pollEvery2s = /setInterval\(\s*\(\)\s*=>\s*\{[^}]*refreshFiles\(\)[^}]*\},\s*2000\s*\)/.test(compact);
+  // W3-REM（2026-12-07）重锚——C-47 方向 A 已在产品落地（轮询改 reconcileActiveFile 签名对账，
+  // 不再全量重建树）：本包从「钉 bug 形态」演进为「钉修复后形态」。
+  //   pollEvery2s = 2000ms 轮询在场且走对账路径（修复后契约）；
+  //   pollCallsRefreshFiles = bug 因果链（轮询调 refreshFiles 全量重拉）在场检测，修复后必须为 false。
+  const pollEvery2s = /setInterval\(\s*\(\)\s*=>\s*\{[^}]*reconcileActiveFile\(\)[^}]*\},\s*2000\s*\)/.test(compact);
+  const pollCallsRefreshFiles = /setInterval\(\s*\(\)\s*=>\s*\{[^}]*refreshFiles\(\)[^}]*\},\s*2000\s*\)/.test(compact);
   return {
     loadMoreAppend,
     refreshResetsToOffsetZero,
     pollEvery2s,
-    allPresent: loadMoreAppend && refreshResetsToOffsetZero && pollEvery2s,
+    pollCallsRefreshFiles,
+    allPresent: loadMoreAppend && refreshResetsToOffsetZero && pollEvery2s && !pollCallsRefreshFiles,
     source: SOURCE_FILE,
   };
 }
@@ -87,11 +93,16 @@ export function simulatePaging({
   };
 }
 
-/** 三态结论。sourceAnchors 全在场且状态机复现回弹 → reproduced_and_attributed。 */
+/** 三态结论。bug 因果链在场（轮询调 refreshFiles）且状态机复现回弹 → reproduced_and_attributed。 */
 export function buildConclusion(root) {
   const anchors = scanSourceAnchors(root);
   const replay = simulatePaging();
-  const reproduced = anchors.allPresent && replay.reboundObserved && replay.inertObserved;
+  // W3-REM（2026-12-07）：复现判据收紧为「bug 因果链在当前源码在场」——C-47 方向 A 修复落地后
+  // （轮询走 reconcileActiveFile 对账），当前源码不再含该链，历史归因证据以
+  // acceptance/block477-filetree-attribution/ 归档为准；本包如实转 observed_not_reproduced，
+  // 不冒充「仍可复现」，也不代写 fixApplied=true（归因包纪律）。
+  const bugChainPresent = anchors.pollCallsRefreshFiles === true;
+  const reproduced = bugChainPresent && replay.reboundObserved && replay.inertObserved;
   const triState = reproduced ? 'reproduced_and_attributed' : 'observed_not_reproduced';
   return {
     package: 'BLOCK-477',
@@ -99,18 +110,24 @@ export function buildConclusion(root) {
     triState,
     statement: reproduced
       ? '源码三处因果模式在场，状态机确定性复现「加载第 2 页后 2s 轮询拉回第一页」→ B3 惰性/回弹根因可归因。'
-      : '源码锚点未全部在场或状态机未复现回弹，保持 observed_not_reproduced，不硬归因。',
+      : bugChainPresent
+        ? '源码锚点未全部在场或状态机未复现回弹，保持 observed_not_reproduced，不硬归因。'
+        : '当前源码已无「2s 轮询调 refreshFiles 全量重拉」因果链（C-47 方向 A 签名对账修复在场）；'
+          + '历史归因证据见 acceptance/block477-filetree-attribution/，本包对当前源码如实判 observed_not_reproduced。',
     sourceAnchors: anchors,
     replay,
     rootCauseAttributed: reproduced,
     fixApplied: false,
     ticketStatus: 'kept-open',
-    ticketStatusNote: 'C-47 归因成立仅立修复票，不销票；修复实施属独立票，需用户显式发令。',
+    ticketStatusNote: 'C-47 归因成立仅立修复票，不销票；修复实施属独立票，需用户显式发令。'
+      + '修复（方向 A）已在产品落地，销票动作仍归票主，本包不代写。',
     evidenceLevel: 'source-anchored deterministic state machine（GUI 实机证据见 acceptance/block477-filetree-attribution/ 若在场）',
     nextStep: reproduced
       ? '立 C-47 修复票（轮询不重置已加载分页 / 或只增量对账），用户发令后实施；GUI 实机腿佐证。'
-      : '保持 kept-open，补 GUI 实机腿再判，不猜测性修复。',
-    honestBoundary: '状态机为源码语义抽象，非 GUI 真值；triState 不表述为「已修复」。',
+      : bugChainPresent
+        ? '保持 kept-open，补 GUI 实机腿再判，不猜测性修复。'
+        : '保持 kept-open（销票归票主）；如需回归盯防，另立「轮询不得调 refreshFiles 全量重拉」契约面。',
+    honestBoundary: '状态机为源码语义抽象，非 GUI 真值；triState 不表述为「已修复」（fixApplied 恒 false，修复事实以产品代码与票务为准）。',
   };
 }
 

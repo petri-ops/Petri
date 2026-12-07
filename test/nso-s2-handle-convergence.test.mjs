@@ -19,6 +19,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 test('S2-§8.7 SIGTERM → checkpoint+close → exit 0（真实进程回归）', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 's2-handle-'));
   const dbPath = path.join(tmp, 'petri.db');
+  // W3-REM（2026-12-07）平台自适应：Windows 无 POSIX 信号语义——kill(self,'SIGTERM')
+  // 走 TerminateProcess 硬杀，SIGTERM 监听器结构性不可达（实测 exit=1、stderr 空）。
+  // win32 改走 process.exit(0) 验收敛契约的跨平台子集（process.once('exit') →
+  // checkpoint+close → WAL 0 → 数据可复读）；POSIX 保持 SIGTERM 全契约。
+  const win32 = process.platform === 'win32';
+  const triggerLine = win32
+    ? `setTimeout(() => process.exit(0), 200);` // 'exit' 钩子面（win32 可达子集）
+    : `setTimeout(() => process.kill(process.pid, 'SIGTERM'), 200);`; // 收敛处理器 exit 0
   const childScript = [
     // .cjs 内 require 已内建——不得重复声明（ERR_REQUIRE_ESM 假象的实因）
     `require('better-sqlite3');`,
@@ -26,8 +34,8 @@ test('S2-§8.7 SIGTERM → checkpoint+close → exit 0（真实进程回归）',
     `conn.db.prepare("CREATE TABLE IF NOT EXISTS probe(id INTEGER PRIMARY KEY, v TEXT)").run();`,
     `conn.db.prepare("INSERT INTO probe(v) VALUES ('wal-pending')").run();`,
     `console.log('READY');`,
-    // 就绪后自发 SIGTERM（收敛处理器 exit 0）；setInterval 为兜底存活
-    `setTimeout(() => process.kill(process.pid, 'SIGTERM'), 200);`,
+    // 就绪后自发退出触发收敛；setInterval 为兜底存活
+    triggerLine,
     `setInterval(() => {}, 1000);`,
   ].join('\n');
   // 子脚本落仓库内 .petri-dev-user-data（gitignored）——/tmp 下 .cjs 加载器解析异常

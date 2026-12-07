@@ -40,14 +40,14 @@ function findPack() {
 
 const packRoot = findPack();
 
-test('item 94 pack resultSurface retired: bio-result 与 ui/result.html 已从纯内容包移除', { skip: packRoot ? false : 'petri-pack-bio not checked out' }, () => {
+test('item 94 pack resultSurface retired: bio-result 与 ui/result.html 已从纯内容包移除', { skip: __bioSkipOpt || (packRoot ? false : 'petri-pack-bio not checked out') }, () => {
   const pack = JSON.parse(fs.readFileSync(path.join(packRoot, 'pack.json'), 'utf8'));
   const surfaces = pack.provides && pack.provides.resultSurfaces;
   assert.equal(surfaces === undefined || surfaces.length === 0, true, '纯内容包不应再声明 resultSurfaces');
   assert.equal(fs.existsSync(path.join(packRoot, 'ui', 'result.html')), false, 'ui/result.html 应已移除');
 });
 
-test('pack-contributions 对纯内容包零报错、零 resultSurfaces 投影', { skip: packRoot ? false : 'petri-pack-bio not checked out' }, () => {
+test('pack-contributions 对纯内容包零报错、零 resultSurfaces 投影', { skip: __bioSkipOpt || (packRoot ? false : 'petri-pack-bio not checked out') }, () => {
   const result = loadPackContributions({ testRoot: path.dirname(packRoot) });
   const bio = result.packs.find((p) => p.packId === 'petri-pack-bio');
   if (bio) {

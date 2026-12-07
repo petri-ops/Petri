@@ -91,8 +91,15 @@ test('BLOCK-336 P2 createProject(worktreeOf)：自动建副本、workspace_path 
 
   const branch = `worktree/${child.id}`;
   assert.ok(git(['branch', '--list', branch], repo).includes(branch), '源仓应有副本分支');
+  // W3-REM（2026-12-07）：git worktree list --porcelain 在 Windows 上输出正斜杠路径，
+  // Node 侧是反斜杠——两侧归一为 POSIX 斜杠后再比对（W3-01 路径分隔符比对族）。
+  const toPosix = (p) => String(p).replace(/\\/g, '/');
   const listed = git(['worktree', 'list', '--porcelain'], repo);
-  assert.ok(listed.includes(child.workspace_path) || listed.includes(require('node:fs').realpathSync(child.workspace_path)), 'git 应认领该副本');
+  const listedPaths = listed.split(/\r?\n/).filter((l) => l.startsWith('worktree ')).map((l) => toPosix(l.slice('worktree '.length)));
+  assert.ok(
+    listedPaths.includes(toPosix(child.workspace_path)) || listedPaths.includes(toPosix(require('node:fs').realpathSync(child.workspace_path))),
+    'git 应认领该副本',
+  );
 
   const entry = contract.loadRegistry(dataDir).entries.find((e) => e.projectId === child.id);
   assert.ok(entry, 'registry 应有副本条目');

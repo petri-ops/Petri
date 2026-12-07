@@ -82,7 +82,10 @@ export function compactLedgerLines(lines, { chainKeep = CHAIN_KEEP, rowsKeep = R
   const rowsCutIdx = new Set();
   let rowSeen = 0;
   for (let i = idxRecords + 1; i < idxRules; i += 1) {
-    const isDataRow = /^\| \S+\s*\|\s*\d{4}-\d{2}-\d{2}\s/.test(lines[i]);
+    // W3-REM（2026-12-07）：状态格可为多词（「✅ 收口」「🚀 W3-REM」），\S+ 单词形态漏检
+    // → 窗口淘汰恒 0。按 W4-01 设计原意（日期字段形态识别，不依赖符号枚举）改为：
+    // 第二格以 YYYY-MM-DD 开头的行即数据行（表头「日期」与分隔行「---」天然不命中）。
+    const isDataRow = /^\|\s*[^|]+\|\s*\d{4}-\d{2}-\d{2}\s/.test(lines[i]);
     if (isDataRow) {
       rowSeen += 1;
       if (rowSeen > rowsKeep) rowsCutIdx.add(i);

@@ -1,33 +1,33 @@
 {
-  "generatedAt": "2026-11-24T12:40:12.224Z",
+  "generatedAt": "2026-12-07T11:58:14.371Z",
   "summary": {
     "baseline": "HEAD",
-    "tools": 120,
-    "toolDomains": 18,
-    "contracts": 120,
-    "metadata": 120,
+    "tools": 124,
+    "toolDomains": 19,
+    "contracts": 124,
+    "metadata": 124,
     "metadataMcpOnly": 1,
-    "ipcChannels": 176,
+    "ipcChannels": 178,
     "ipcMissingPreload": 2,
-    "ipcUnusedInRenderer": 173,
-    "routes": 295,
-    "routeModules": 50,
+    "ipcUnusedInRenderer": 175,
+    "routes": 310,
+    "routeModules": 52,
     "routeModulesUnmounted": 0,
-    "storageKeys": 20,
+    "storageKeys": 21,
     "findingsBySeverity": {
       "P1": 0,
       "P2": 0,
-      "P3": 3
+      "P3": 4
     },
-    "dirtyFiles": 1,
+    "dirtyFiles": 3,
     "defsFallbacks": 0
   },
   "findings": [
     {
       "sev": "P3",
       "kind": "route_endpoint_no_frontend_consumer",
-      "subject": "4 个端点",
-      "detail": "业务面前缀下后端已挂载、前端零引用（需分诊：待接线 or 退役）：GET /api/harness/plugin-audit, POST /api/harness/plugin-audit/append, GET /api/harness/skill-suggestions, POST /api/harness/skill-suggestions/ignore"
+      "subject": "5 个端点",
+      "detail": "业务面前缀下后端已挂载、前端零引用（需分诊：待接线 or 退役）：GET /api/ai/usage-task, GET /api/harness/plugin-audit, POST /api/harness/plugin-audit/append, GET /api/harness/skill-suggestions, POST /api/harness/skill-suggestions/ignore"
     },
     {
       "sev": "P3",
@@ -40,6 +40,12 @@
       "kind": "storage_read_never_written",
       "subject": "petri.simplechat.extraRenderers",
       "detail": "1 处：getItem@frontend/src/components/copilot/extraRenderers.tsx"
+    },
+    {
+      "sev": "P3",
+      "kind": "storage_written_never_read",
+      "subject": "petri-watermark-custom",
+      "detail": "1 处：removeItem@frontend/src/themes/watermarkPrefs.ts"
     }
   ],
   "toolRows": [
@@ -53,14 +59,8 @@
       "riskTier": "R2",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "interrupt_agent",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -74,14 +74,8 @@
       "riskTier": "R1",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "send_message",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -95,14 +89,8 @@
       "riskTier": "R2",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "followup_task",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 6
     },
@@ -116,14 +104,8 @@
       "riskTier": "R2",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "spawn_agent",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 8
     },
@@ -137,14 +119,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "read_agent_journal",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -158,14 +134,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "list_agents",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 0
     },
@@ -179,14 +149,8 @@
       "riskTier": "R1",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "wait_agent",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -200,14 +164,8 @@
       "riskTier": "R1",
       "sideEffect": "state-write",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "create_goal",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 5
     },
@@ -221,14 +179,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "get_goal",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -242,14 +194,8 @@
       "riskTier": "R1",
       "sideEffect": "state-write",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "update_goal",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 5
     },
@@ -263,14 +209,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "query",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 4
     },
@@ -284,14 +224,8 @@
       "riskTier": "R1",
       "sideEffect": "external-request",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "read_page",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -305,14 +239,8 @@
       "riskTier": "R1",
       "sideEffect": "external-request",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "search",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -326,14 +254,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "act",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 9
     },
@@ -347,14 +269,8 @@
       "riskTier": "R1",
       "sideEffect": "external-request",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "read_image",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 4
     },
@@ -368,14 +284,8 @@
       "riskTier": "R1",
       "sideEffect": "external-request",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "read_video",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -389,14 +299,8 @@
       "riskTier": "R1",
       "sideEffect": "external-request",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "transcribe_audio",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -410,14 +314,8 @@
       "riskTier": "R2",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "speak_text",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -431,14 +329,8 @@
       "riskTier": "R2",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "compose_video",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -452,14 +344,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "browser_connect",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -473,14 +359,8 @@
       "riskTier": "R2",
       "sideEffect": "external-request",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "browser_act",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 6
     },
@@ -494,14 +374,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "browser_status",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 0
     },
@@ -515,14 +389,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "browser_disconnect",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 0
     },
@@ -536,14 +404,8 @@
       "riskTier": "R2",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "godot_run",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 4
     },
@@ -557,16 +419,70 @@
       "riskTier": "R2",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "godot_scene_apply",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 4
+    },
+    {
+      "name": "generate.image",
+      "domain": "generate",
+      "hasContract": true,
+      "hasHandler": true,
+      "handlerStatic": "yes",
+      "hasMetadata": true,
+      "riskTier": "R2",
+      "sideEffect": "external-request",
+      "needsApprovalMeta": true,
+      "reachable": null,
+      "reach": null,
+      "undeclaredArgs": [],
+      "schemaProps": 3
+    },
+    {
+      "name": "generate.video",
+      "domain": "generate",
+      "hasContract": true,
+      "hasHandler": true,
+      "handlerStatic": "yes",
+      "hasMetadata": true,
+      "riskTier": "R2",
+      "sideEffect": "external-request",
+      "needsApprovalMeta": true,
+      "reachable": null,
+      "reach": null,
+      "undeclaredArgs": [],
+      "schemaProps": 3
+    },
+    {
+      "name": "generate.model3d",
+      "domain": "generate",
+      "hasContract": true,
+      "hasHandler": true,
+      "handlerStatic": "yes",
+      "hasMetadata": true,
+      "riskTier": "R2",
+      "sideEffect": "external-request",
+      "needsApprovalMeta": true,
+      "reachable": null,
+      "reach": null,
+      "undeclaredArgs": [],
+      "schemaProps": 3
+    },
+    {
+      "name": "generate.html",
+      "domain": "generate",
+      "hasContract": true,
+      "hasHandler": true,
+      "handlerStatic": "yes",
+      "hasMetadata": true,
+      "riskTier": "R1",
+      "sideEffect": "state-write",
+      "needsApprovalMeta": true,
+      "reachable": null,
+      "reach": null,
+      "undeclaredArgs": [],
+      "schemaProps": 3
     },
     {
       "name": "computer_snapshot",
@@ -578,14 +494,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "computer_snapshot",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -599,14 +509,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "computer_click",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 5
     },
@@ -620,14 +524,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "computer_type",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 6
     },
@@ -641,14 +539,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "computer_press",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 7
     },
@@ -662,14 +554,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "computer_scroll",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 6
     },
@@ -683,14 +569,8 @@
       "riskTier": "R1",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "computer_screenshot",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -704,14 +584,8 @@
       "riskTier": "R1",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "computer_wait",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 5
     },
@@ -725,14 +599,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "computer_close",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -746,14 +614,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "computer_authorize",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 0
     },
@@ -767,14 +629,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_search",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -788,14 +644,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_status",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -809,14 +659,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_read",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -830,14 +674,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_space_list",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 0
     },
@@ -851,14 +689,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_space_impact",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -872,14 +704,8 @@
       "riskTier": "R1",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_space_create",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -893,14 +719,8 @@
       "riskTier": "R1",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_space_rename",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -914,14 +734,8 @@
       "riskTier": "R1",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_space_enable",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -935,14 +749,8 @@
       "riskTier": "R1",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_space_bind",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -956,14 +764,8 @@
       "riskTier": "R2",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_space_delete",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -977,14 +779,8 @@
       "riskTier": "R2",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_space_clear",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -998,14 +794,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_doc_list",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -1019,14 +809,8 @@
       "riskTier": "R1",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_doc_move",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -1040,14 +824,8 @@
       "riskTier": "R2",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_doc_delete",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -1061,14 +839,8 @@
       "riskTier": "R1",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "knowledge_doc_reindex",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -1082,14 +854,8 @@
       "riskTier": "R2",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "mcp_authenticate",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -1103,14 +869,8 @@
       "riskTier": "R2",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "notebook_edit",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 9
     },
@@ -1124,14 +884,8 @@
       "riskTier": "R1",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "model3d_inspect",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -1145,14 +899,8 @@
       "riskTier": "R1",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "model3d_validate",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -1166,14 +914,8 @@
       "riskTier": "R1",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "model3d_propose",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -1187,14 +929,8 @@
       "riskTier": "R2",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "model3d_apply",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 5
     },
@@ -1208,14 +944,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "model3d_render",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 4
     },
@@ -1229,14 +959,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "model3d_visual_qa",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -1250,14 +974,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "model3d_export",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 8
     },
@@ -1271,14 +989,8 @@
       "riskTier": "R2",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "model3d_share",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 4
     },
@@ -1292,14 +1004,8 @@
       "riskTier": "R2",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "model3d_asset",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 12
     },
@@ -1313,14 +1019,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "model3d_bom",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -1334,16 +1034,10 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "model3d_recipe",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
-      "schemaProps": 7
+      "schemaProps": 8
     },
     {
       "name": "model3d_blend_ops",
@@ -1355,14 +1049,8 @@
       "riskTier": "R2",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "model3d_blend_ops",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -1376,14 +1064,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "delegate_to_petri_node",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 4
     },
@@ -1397,14 +1079,8 @@
       "riskTier": "R1",
       "sideEffect": "external-request",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "federation_list_peers",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 0
     },
@@ -1418,14 +1094,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "resident_task_create",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 5
     },
@@ -1439,14 +1109,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "resident_task_list",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 0
     },
@@ -1460,14 +1124,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "resident_task_read",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -1481,14 +1139,8 @@
       "riskTier": "R1",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "generate_methods",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 4
     },
@@ -1502,14 +1154,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "result_edit_plan",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 9
     },
@@ -1523,14 +1169,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "result_changeset_create",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -1544,14 +1184,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "result_changeset_status",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -1565,14 +1199,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "result_changeset_compare",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -1586,14 +1214,8 @@
       "riskTier": "R2",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "result_changeset_adopt",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -1607,14 +1229,8 @@
       "riskTier": "R2",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "result_changeset_revert",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -1628,14 +1244,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "artifact_revision_list",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -1649,14 +1259,8 @@
       "riskTier": "R2",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "artifact_revision_restore",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -1670,14 +1274,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "result_selection_run",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 5
     },
@@ -1691,14 +1289,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "result_studio_context",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 0
     },
@@ -1712,14 +1304,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "result_edit_plan_in_context",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 7
     },
@@ -1733,14 +1319,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "result_changeset_create_in_context",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -1754,14 +1334,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "result_enrichment_from_context",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 6
     },
@@ -1775,14 +1349,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "result_changeset_status_in_context",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -1796,14 +1364,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "result_changeset_compare_in_context",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -1817,14 +1379,8 @@
       "riskTier": "R2",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "result_changeset_adopt_in_context",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -1838,14 +1394,8 @@
       "riskTier": "R2",
       "sideEffect": "state-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "result_changeset_revert_in_context",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -1859,14 +1409,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "process_status",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -1880,14 +1424,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "process_stop",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -1901,14 +1439,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "system_info",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 0
     },
@@ -1922,14 +1454,8 @@
       "riskTier": "R1",
       "sideEffect": "state-write",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "plan",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 14
     },
@@ -1943,14 +1469,8 @@
       "riskTier": "R1",
       "sideEffect": "state-write",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "todo_write",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -1964,14 +1484,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "verify_state",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 5
     },
@@ -1985,14 +1499,8 @@
       "riskTier": "R1",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "decision_summary",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -2006,14 +1514,8 @@
       "riskTier": "R1",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "decision_recent",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -2027,14 +1529,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "run_tool",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 14
     },
@@ -2048,14 +1544,8 @@
       "riskTier": "R1",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "result_summary",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -2069,14 +1559,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "codegraph_who_imports",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -2090,14 +1574,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "codegraph_classify_edges",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -2111,14 +1589,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "ask_user_question",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 4
     },
@@ -2132,14 +1604,8 @@
       "riskTier": "R1",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "result_annotations_list",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 7
     },
@@ -2153,14 +1619,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "skill_discover",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -2174,14 +1634,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "skill_get",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -2195,14 +1649,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "skill_preflight",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -2216,14 +1664,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "svg_inspect",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 4
     },
@@ -2237,14 +1679,8 @@
       "riskTier": "R2",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "svg_edit",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 4
     },
@@ -2258,14 +1694,8 @@
       "riskTier": "R1",
       "sideEffect": "external-request",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "web_search",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 2
     },
@@ -2279,14 +1709,8 @@
       "riskTier": "R1",
       "sideEffect": "external-request",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "web_fetch",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 1
     },
@@ -2300,14 +1724,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "run_workflow",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 4
     },
@@ -2321,14 +1739,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "workspace_list",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -2342,14 +1754,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "workspace_find",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 5
     },
@@ -2363,14 +1769,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "workspace_search",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 6
     },
@@ -2384,14 +1784,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "workspace_read",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -2405,14 +1799,8 @@
       "riskTier": "R2",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "workspace_write",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 5
     },
@@ -2426,14 +1814,8 @@
       "riskTier": "R2",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "workspace_replace",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 5
     },
@@ -2447,14 +1829,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "workspace_exec",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 6
     },
@@ -2468,14 +1844,8 @@
       "riskTier": "R2",
       "sideEffect": "execution",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "workspace_exec_background",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -2489,14 +1859,8 @@
       "riskTier": "R2",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "workspace_worktree_create",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 4
     },
@@ -2510,14 +1874,8 @@
       "riskTier": "R0",
       "sideEffect": "none",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "workspace_worktree_list",
-        "read": "allow",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "allow"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 0
     },
@@ -2531,14 +1889,8 @@
       "riskTier": "R2",
       "sideEffect": "workspace-write",
       "needsApprovalMeta": true,
-      "reachable": true,
-      "reach": {
-        "name": "workspace_worktree_remove",
-        "read": "deny",
-        "workspace-write": "allow",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     },
@@ -2552,14 +1904,8 @@
       "riskTier": "R1",
       "sideEffect": "state-write",
       "needsApprovalMeta": false,
-      "reachable": true,
-      "reach": {
-        "name": "workspace_worktree_merge_request",
-        "read": "deny",
-        "workspace-write": "deny",
-        "full": "allow",
-        "planMode": "deny"
-      },
+      "reachable": null,
+      "reach": null,
       "undeclaredArgs": [],
       "schemaProps": 3
     }
@@ -2612,6 +1958,16 @@
     },
     {
       "channel": "ai-settings:test",
+      "inPreload": true,
+      "usedInRenderer": false
+    },
+    {
+      "channel": "app:write-clipboard",
+      "inPreload": true,
+      "usedInRenderer": false
+    },
+    {
+      "channel": "app:copy-image",
       "inPreload": true,
       "usedInRenderer": false
     },
@@ -3494,6 +2850,16 @@
     },
     {
       "channel": "ai-settings:test",
+      "inPreload": true,
+      "usedInRenderer": false
+    },
+    {
+      "channel": "app:write-clipboard",
+      "inPreload": true,
+      "usedInRenderer": false
+    },
+    {
+      "channel": "app:copy-image",
       "inPreload": true,
       "usedInRenderer": false
     },
@@ -4550,6 +3916,12 @@
     },
     {
       "module": "ai-misc",
+      "method": "POST",
+      "route": "/api/ai/panel-usage",
+      "mounted": true
+    },
+    {
+      "module": "ai-misc",
       "method": "GET",
       "route": "/api/ai/health",
       "mounted": true
@@ -4594,6 +3966,12 @@
       "module": "ai-misc",
       "method": "GET",
       "route": "/api/ai/usage-conversation",
+      "mounted": true
+    },
+    {
+      "module": "ai-misc",
+      "method": "GET",
+      "route": "/api/ai/usage-task",
       "mounted": true
     },
     {
@@ -4774,6 +4152,30 @@
       "module": "ai-settings-api",
       "method": "POST",
       "route": "/api/ai/policy-observations/review",
+      "mounted": true
+    },
+    {
+      "module": "annotations",
+      "method": "POST",
+      "route": "/api/annotations",
+      "mounted": true
+    },
+    {
+      "module": "annotations",
+      "method": "GET",
+      "route": "/api/annotations",
+      "mounted": true
+    },
+    {
+      "module": "annotations",
+      "method": "PATCH",
+      "route": "/api/annotations/:annotationId/geometry",
+      "mounted": true
+    },
+    {
+      "module": "annotations",
+      "method": "DELETE",
+      "route": "/api/annotations/:annotationId",
       "mounted": true
     },
     {
@@ -5140,6 +4542,12 @@
       "module": "gen-ui",
       "method": "PUT",
       "route": "/api/gen-ui/widget-state",
+      "mounted": true
+    },
+    {
+      "module": "generated-file",
+      "method": "GET",
+      "route": "/api/generated/file/:kind/:filename",
       "mounted": true
     },
     {
@@ -5689,6 +5097,48 @@
       "mounted": true
     },
     {
+      "module": "runtime-config",
+      "method": "GET",
+      "route": "/api/speech/local-models",
+      "mounted": true
+    },
+    {
+      "module": "runtime-config",
+      "method": "POST",
+      "route": "/api/speech/local-models/:id/download",
+      "mounted": true
+    },
+    {
+      "module": "runtime-config",
+      "method": "DELETE",
+      "route": "/api/speech/local-models/:id",
+      "mounted": true
+    },
+    {
+      "module": "runtime-config",
+      "method": "GET",
+      "route": "/api/speech/whisper-models",
+      "mounted": true
+    },
+    {
+      "module": "runtime-config",
+      "method": "POST",
+      "route": "/api/speech/whisper-models/:id/download",
+      "mounted": true
+    },
+    {
+      "module": "runtime-config",
+      "method": "DELETE",
+      "route": "/api/speech/whisper-models/:id",
+      "mounted": true
+    },
+    {
+      "module": "runtime-config",
+      "method": "POST",
+      "route": "/api/speech/transcribe",
+      "mounted": true
+    },
+    {
       "module": "scratchpad",
       "method": "GET",
       "route": "/api/scratchpad",
@@ -5947,6 +5397,12 @@
       "mounted": true
     },
     {
+      "module": "wb-overview",
+      "method": "GET",
+      "route": "/api/wb/overview",
+      "mounted": true
+    },
+    {
       "module": "harness/context",
       "method": "POST",
       "route": "/api/harness/context-checkpoint",
@@ -6102,12 +5558,21 @@
         "sites": [
           "getItem@frontend/src/components/copilot/extraRenderers.tsx"
         ]
+      },
+      {
+        "key": "petri-watermark-custom",
+        "kind": "written_never_read",
+        "sites": [
+          "removeItem@frontend/src/themes/watermarkPrefs.ts"
+        ]
       }
     ],
     "brandMismatch": []
   },
   "dirty": [
-    "M core/petri-server/helpers/automation-store.js"
+    "M core/petri-server/agent-tools/security-boundaries.js",
+    "M core/petri-server/agent-tools/tool-defs/generate.js",
+    "M core/petri-server/agent-tools/worktree-tools.js"
   ],
   "defNotes": []
 }

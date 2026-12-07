@@ -198,10 +198,15 @@ async function listWorktrees(core) {
   const items = [];
   for (const entry of contract.activeEntries(registry, core.projectId)) {
     const live = await inspectEntry(core, entry);
+    // W3-REM（2026-12-07）：目录被外部删除后，git worktree list 的元数据仍会列出该路径，
+    // 而双侧 realpath 都回退 path.resolve → Windows 上字面相等 → 假「git 认领」。
+    // 契约（governance §7「不假装 git 成功」）：目录不在 ⇒ gitKnown 一律 false
+    //（git 元数据已 stale，removeWorktree 随后 prune），全平台一致。
+    const gitKnown = live.exists === true && gitPaths.has(normalizePath(entry.path));
     items.push({
       id: entry.id, branch: entry.branch, baseRef: entry.baseRef, path: entry.path, packageId: entry.packageId, agentId: entry.agentId,
       createdAt: entry.createdAt, createdBy: entry.createdBy, ports: entry.ports, mergeRequests: entry.mergeRequests?.length || 0,
-      gitKnown: gitPaths.has(normalizePath(entry.path)), ...live,
+      gitKnown, ...live,
     });
   }
   return { ok: true, worktrees: items, total: items.length, registry: contract.registryPath(core.dataDir) };

@@ -124,7 +124,10 @@ test('契约 3：存量碰撞库启动自愈——行数守恒、碰撞清零（
   // 模拟存量库：先以旧形态 DDL 建表（tasks/task_events 的表体在 agent-task-store
   // 模块加载通道创建，src/migrations 不含它们——存量库=旧版本 store 留下的表 + 数据），
   // 再播种碰撞行，最后跑新 store boot（CREATE TABLE IF NOT EXISTS no-op → 步骤 → 重排 → 唯一索引）。
+  // W3-REM（2026-12-07）：种子日期改相对现在（窗内）——固定日期会随真实时间漂出
+  // BLOCK-102 P4 保留清扫 30 天窗（2026-10-30 距今 38 天实测被清扫删光→假红）。
   {
+    const iso = (msAgo) => new Date(Date.now() - msAgo).toISOString();
     const raw = new Database(dbPath);
     raw.exec(`
       CREATE TABLE IF NOT EXISTS tasks (
@@ -152,11 +155,11 @@ test('契约 3：存量碰撞库启动自愈——行数守恒、碰撞清零（
       );
     `);
     raw.prepare(`INSERT INTO tasks (id, type, params, status, created_at) VALUES (?, 'agent_loop', '{}', 'failed', ?)`)
-      .run('legacy-collision-task', '2026-10-30T00:00:00.000Z');
+      .run('legacy-collision-task', iso(60_000));
     const ins = raw.prepare('INSERT INTO task_events (task_id, seq, event_type, payload, created_at) VALUES (?, ?, ?, ?, ?)');
-    ins.run('legacy-collision-task', 7, 'child_finished', '{"event":"child_finished"}', '2026-10-30T06:09:37.238Z');
-    ins.run('legacy-collision-task', 7, 'token_budget', '{"event":"token_budget"}', '2026-10-30T06:09:37.625Z');
-    ins.run('legacy-collision-task', 8, 'done', '{"event":"done"}', '2026-10-30T06:09:38.000Z');
+    ins.run('legacy-collision-task', 7, 'child_finished', '{"event":"child_finished"}', iso(3000));
+    ins.run('legacy-collision-task', 7, 'token_budget', '{"event":"token_budget"}', iso(2000));
+    ins.run('legacy-collision-task', 8, 'done', '{"event":"done"}', iso(1000));
     raw.close();
   }
   try {

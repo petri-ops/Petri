@@ -15,15 +15,21 @@ const TAIL = ['', '## 最近处理记录', '', '## 广播规则', '', '> 规则�
 
 const ledger = (...rows) => [...HEAD, ...rows, ...TAIL];
 
-test('红基线：旧行为=待处理项 ✅ 行全量保留（分诊前永不变短）', () => {
+test('默认语义：pendingKeepDays 缺省=7 天——旧 ✅ 行剪切，新鲜 ✅ 行与未决行保留', () => {
   const rows = [
     '| ✅ | 2026-11-01 | **旧完成行 A** | x |',
+    '| ✅ | 2026-11-20 | **新鲜完成行 B** | x |',
     '| 🔴 | 2026-11-21 | **阻塞行** | x |',
   ];
-  // 分诊关闭（无 pendingKeepDays 语义前）→ 本断言钉住「默认关闭时零剪切」的兼容面
-  const rDefault = compactLedgerLines(ledger(...rows));
-  assert.equal(rDefault.outLines.length, ledger(...rows).length);
-  assert.equal(rDefault.pendingCutLines.length, 0);
+  // W4-01（2026-12-07）起缺省启用 7 天分诊（消除「41 行已完成清不掉」堆积）；
+  // 本断言钉住新默认面：过期完成行剪切、新鲜完成行与未决行零剪切。
+  // today 显式传入（缺省取真实当天，钉日期会造成时依赖假红）。
+  const rDefault = compactLedgerLines(ledger(...rows), { today: '2026-11-21' });
+  assert.deepEqual(rDefault.pendingCutLines, ['| ✅ | 2026-11-01 | **旧完成行 A** | x |']);
+  const out = rDefault.outLines.join('\n');
+  assert.ok(out.includes('**新鲜完成行 B**'));
+  assert.ok(out.includes('**阻塞行**'));
+  assert.ok(!out.includes('**旧完成行 A**'));
 });
 
 test('分诊：过期 ✅ 行整行剪切进归档，🔴/🟡/🟢 未决行与新鲜 ✅ 行保留', () => {

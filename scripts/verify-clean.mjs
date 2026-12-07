@@ -101,12 +101,18 @@ export function checkDirty(root) {
 }
 
 function run(command, args, options = {}) {
+  // W3-REM（2026-12-07）：Windows 上 npm 是 npm.cmd，Node ≥20 的 CVE-2024-27980 加固
+  // 使无 shell 直启 .cmd 恒 EINVAL（status=null → 被误归一成「门 exit 1 且零输出」）。
+  // win32 对 npm 走 shell:true（args 数组）；npm script 名经 resolveGateSteps 的
+  // 保守名校验（GATE_NAME_RE）封 shell 元字符注入面。POSIX 保持无 shell 直启。
+  const useShell = process.platform === 'win32' && command === 'npm';
   const result = spawnSync(command, args, {
     encoding: 'utf8',
     cwd: options.cwd || REPO_ROOT,
     env: { ...process.env, ...(options.env || {}) },
     timeout: options.timeoutMs || 45 * 60_000,
     maxBuffer: 64 * 1024 * 1024,
+    shell: useShell,
   });
   return {
     code: result.status === null ? 1 : result.status,
@@ -117,6 +123,9 @@ function run(command, args, options = {}) {
 }
 
 /** 门清单展开：预设名（ci/static/platform/harness/frontend）→ 步骤数组；其他值视为 npm script 名。 */
+// W3-REM（2026-12-07）：npm script 名保守白名单（win32 shell:true 拼接面只收窄不放宽）。
+const GATE_NAME_RE = /^[\w:@/.-]+$/;
+
 export function resolveGateSteps(gatesArg) {
   const names = (gatesArg ? gatesArg.split(',') : ['ci']).map((name) => name.trim()).filter(Boolean);
   const steps = [];
@@ -147,6 +156,9 @@ export function resolveGateSteps(gatesArg) {
       steps.push({ name: 'frontend check (tsc)', script: 'check', kind: 'npm', prefix: 'frontend' });
       steps.push({ name: 'build:spa', kind: 'npm' });
       return;
+    }
+    if (!GATE_NAME_RE.test(name)) {
+      throw new Error(`非法门名（只允许字母数字与 :@/._-）：${name}`);
     }
     steps.push({ name, kind: 'npm' });
   };

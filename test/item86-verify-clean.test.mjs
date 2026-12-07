@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'scripts', 'verify-clean.mjs');
@@ -107,7 +107,8 @@ test('HK-86-9：默认门清单是 CI 等价集（防漂移钉）', () => {
 
 test('HK-86-10：预设展开——默认(ci)不含字面量预设名，17 步覆盖四预设', async () => {
   // 真跑首验曾暴露：ci 预设展开后 fallback 又把字面量 'ci' 当 npm script 推入（不存在即红）。
-  const mod = await import(SCRIPT);
+  // W3-REM：Windows 上 import(绝对路径) 抛 unsupported URL scheme，须经 pathToFileURL。
+  const mod = await import(pathToFileURL(SCRIPT).href);
   const steps = mod.resolveGateSteps(null);
   const names = steps.map((step) => step.name);
   for (const preset of ['ci', 'static', 'platform', 'harness', 'frontend']) {

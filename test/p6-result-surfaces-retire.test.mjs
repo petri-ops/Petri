@@ -33,6 +33,8 @@ test('bio resultSurfaces 已停用（无接管 result 的 surface）', (t) => {
 
 test('pack 纯内容能力保留（只停 result surface 与重插件，skills/promptFragments 保留）', (t) => {
   if (readPackBioJson() === null) { t.skip(PACK_BIO_SKIP_REASON); return; }
+  const stale = packBioStaleReason();
+  if (stale) { t.skip('W3-06 跨仓票：' + stale); return; }
   const pack = load();
   assert.equal(pack.packId, 'petri-pack-bio');
   assert.equal(pack.provides.plugins, undefined, 'item 94 纯内容瘦身后 plugins 移除');

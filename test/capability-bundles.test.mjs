@@ -64,10 +64,13 @@ async function makeMockInstall(tmpFile, installDir) {
 // ── 1. registry entries exist ─────────────────────────────────────────────────
 
 test('BUNDLE_REGISTRY contains the two real bundle entries', () => {
+  // W3-REM（2026-12-07）重锚：r-enrichment 于 c1b306e77（2026-11-21）OSS 404 本机自愈重建
+  //（R4.5.2/Bioc3.22 闭包 128 包，解压+隔离 R 加载 VERIFY PASS，manifest 三元组一致），
+  // registry 哈希回填 a857831d→12b919b6——registry 为真值源，测试随真值重锚。
   const expected = {
     'r-enrichment': {
-      sha256: 'a857831d0d548cc6f9d856684ccec32c0241af018521c5d0641349ade0be1820',
-      sizeBytes: 422094687,
+      sha256: '12b919b6ca81e4e524007e04a2effaefba9759dd2113e9e83faa49274a0e79bd',
+      sizeBytes: 422014460,
     },
     'r-wgcna': {
       sha256: '439273d8b9cad414d3ed32f14076ac88649ca885e6b5854e0ae91bf5e7980288',
@@ -96,7 +99,7 @@ test('getBundleDescriptor: returns descriptor for a known bundle', () => {
   const d = bundles.getBundleDescriptor('r-enrichment', { platform: 'macos-arm64' });
   assert.ok(d);
   assert.equal(d.bundleId, 'r-enrichment');
-  assert.equal(d.sha256, 'a857831d0d548cc6f9d856684ccec32c0241af018521c5d0641349ade0be1820');
+  assert.equal(d.sha256, '12b919b6ca81e4e524007e04a2effaefba9759dd2113e9e83faa49274a0e79bd');
 });
 
 test('getBundleDescriptor: returns null for an unknown bundle', () => {
@@ -364,7 +367,7 @@ test('#8 显式 platform 覆盖保留：win32 宿主上显式请求 macos-arm64 
     const d = bundles.getBundleDescriptor('r-enrichment', { platform: 'macos-arm64' });
     assert.ok(d, '显式 platform 覆盖必须继续生效');
     assert.equal(d.platform, 'macos-arm64');
-    assert.equal(d.sha256, 'a857831d0d548cc6f9d856684ccec32c0241af018521c5d0641349ade0be1820');
+    assert.equal(d.sha256, '12b919b6ca81e4e524007e04a2effaefba9759dd2113e9e83faa49274a0e79bd');
   } finally {
     bundles.deriveHostPlatform = original;
   }

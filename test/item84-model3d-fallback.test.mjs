@@ -38,7 +38,10 @@ test('HK-01 凭据误诊：错误串与工具描述不再引导独立 Hyper3D ke
   assert.match(plugin, /未开通\/不可用/);
   assert.match(plugin, /无需独立 Hyper3D key/);
   assert.doesNotMatch(plugin, /请配置独立 Hyper3D 凭据/);
-  assert.match(defs, /同一把 Ark key/);
+  // W3-REM（2026-12-07）：block-86 零 provider 硬编码纪律——描述文案 provider 中性化
+  //（「同一把 Ark key」→「同一把生成凭据」），语义不变（图生/文生共用凭据）。
+  assert.match(defs, /同一把生成凭据/);
+  assert.doesNotMatch(defs, /ark/i);
   assert.match(defs, /非凭据缺失|不是凭据缺失/);
   assert.match(generateTools, /reference_artifact_unresolved/);
   assert.match(generateTools, /imageDataUrlFromBuffer/);

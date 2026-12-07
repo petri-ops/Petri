@@ -63,7 +63,9 @@ test('全部 flow 文件顶层 env 固化只减不增（BLOCK-375 冻结基线�
   for (const file of files) {
     const src = fs.readFileSync(file, 'utf8');
     for (const lineNo of findTopLevelEnvConst(src)) {
-      offenders.push(`${path.relative(ROOT, file)}:${lineNo}`);
+      // W3-REM（2026-12-07）：基线以 POSIX 斜杠冻结（跨平台 JSON），Windows 上
+      // path.relative 产出反斜杠会整表 miss→存量被误判「新增」。比对前归一斜杠。
+      offenders.push(`${path.relative(ROOT, file).split(path.sep).join('/')}:${lineNo}`);
     }
   }
   // BLOCK-375（S0）：存量 33 处（block322/333/334/342/next/rw/ui 系列在制期落地，

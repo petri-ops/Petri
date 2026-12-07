@@ -131,7 +131,7 @@ test('K-24：三矩阵非同源现状如实登记（capability 下游派生、sh
   assert.equal(truth.matrices.shelfWired, false);
   assert.equal(truth.matrices.capabilityDerivedFromMatrix, true);
   assert.equal(truth.matrices.shelfIndependent, true);
-  assert.equal(truth.matrices.summary.tools, 120); // BLOCK-454-P6=117 → BLOCK-482 compose_video=118 → 11-21/24 两批新增工具 +2=120（canonical surface-matrix 现读；BLOCK-511 零工具定义改动，测试追矩阵真值）
+  assert.equal(truth.matrices.summary.tools, 124); // BLOCK-454-P6=117 → BLOCK-482 compose_video=118 → 11-21/24 两批新增工具 +2=120 → W3-REM 12-07 surface-matrix 重算把 generate.* 四工具全量入册=124（canonical surface-matrix 现读；测试追矩阵真值）
 });
 
 test('负测 K-24：把 shelf 冒充已接入同源生成器 → 判红', () => {
