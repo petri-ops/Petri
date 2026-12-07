@@ -632,10 +632,11 @@
           "anchors": [
             {
               "tier": "unit",
-              "path": "test/block127-lineage.test.mjs",
-              "cmd": "node --test --test-force-exit --test-timeout=120000 test/block127-lineage.test.mjs"
+              "path": "test/nso-b1-chain-hash.test.mjs",
+              "cmd": "node --test --test-force-exit --test-timeout=120000 test/nso-b1-chain-hash.test.mjs"
             }
-          ]
+          ],
+          "note": "W3-02（2026-12-07）重锚：block127-lineage 已随 item98 Wave0B 死代码清理删除，血缘能力现由 nso-b1-chain-hash / nso-s2-chain-hash-update 承载"
         },
         {
           "id": "7-selection-bus",
