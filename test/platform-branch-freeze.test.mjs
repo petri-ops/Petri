@@ -207,6 +207,10 @@ const BASELINE = new Set([
   'test/block511-open-path-exec-guard.test.mjs',
   'test/nso-s2-handle-convergence.test.mjs',
   'test/workspace-exec-error-hint.test.mjs',
+  // W5-03（2026-12-07）：atomic-file 登记表原子写——chmod 仅在 POSIX 生效（win32 stat
+  // 无 POSIX 位，W7-12 已登记该保护强度限额；writeFileSync mode 传参在 win32 同为
+  // 最佳努力）。收敛到 platform-compat 无收益，登记即留痕。
+  'core/shared-backend/atomic-file.js',
 ]);
 
 function scan() {

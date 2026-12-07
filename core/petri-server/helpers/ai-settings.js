@@ -83,8 +83,8 @@ function getAiSettings() {
     _cache = migrated.settings;
     if (Object.keys(migrated.credentials).length) {
       _ensureDir();
-      fs.writeFileSync(SETTINGS_FILE, JSON.stringify(_cache, null, 2));
-      fs.chmodSync(SETTINGS_FILE, 0o600);
+      // W5-03 原子写单源
+      require("../../shared-backend/atomic-file").atomicWriteJson(SETTINGS_FILE, _cache, { mode: 0o600 });
     }
   } catch {
     // Another desktop process may be between truncate/write while saving.
@@ -102,8 +102,8 @@ function getAiSettings() {
     if (diskVision && runtimeVision && diskVision !== runtimeVision) {
       disk.model_role_bindings = { ...(disk.model_role_bindings || {}), vision: runtimeVision };
       _ensureDir();
-      fs.writeFileSync(SETTINGS_FILE, JSON.stringify(disk, null, 2));
-      fs.chmodSync(SETTINGS_FILE, 0o600);
+      // W5-03 原子写单源
+      require("../../shared-backend/atomic-file").atomicWriteJson(SETTINGS_FILE, disk, { mode: 0o600 });
     }
   } catch {
     // 落盘失败不阻断读取：运行时绑定已生效，下次保存设置会自然带出。
@@ -319,8 +319,8 @@ function saveAiSettings(settings) {
     delete merged.model_profiles;
   }
   _cache = normalizeAiSettings(merged);
-  fs.writeFileSync(SETTINGS_FILE, JSON.stringify(_cache, null, 2));
-  fs.chmodSync(SETTINGS_FILE, 0o600);
+  _ensureDir();
+  require("../../shared-backend/atomic-file").atomicWriteJson(SETTINGS_FILE, _cache, { mode: 0o600 }); // W5-03 原子写单源
   _cacheSignature = _settingsFileSignature();
   return {
     dropped: [...droppedTopLevel].map((key) => ({
@@ -467,8 +467,8 @@ function saveGenerationDefaults(partial) {
   }
   const next = { ...stored, generation };
   _ensureDir();
-  fs.writeFileSync(SETTINGS_FILE, JSON.stringify(next, null, 2));
-  fs.chmodSync(SETTINGS_FILE, 0o600);
+  _ensureDir();
+  require("../../shared-backend/atomic-file").atomicWriteJson(SETTINGS_FILE, next, { mode: 0o600 }); // W5-03 原子写单源
   _cache = next;
   _cacheSignature = _settingsFileSignature();
   return getGenerationDefaults();
@@ -484,8 +484,8 @@ function saveReasoningSection(section) {
   const stored = getAiSettings() || {};
   const next = { ...stored, reasoning: section && typeof section === 'object' ? section : {} };
   _ensureDir();
-  fs.writeFileSync(SETTINGS_FILE, JSON.stringify(next, null, 2));
-  fs.chmodSync(SETTINGS_FILE, 0o600);
+  _ensureDir();
+  require("../../shared-backend/atomic-file").atomicWriteJson(SETTINGS_FILE, next, { mode: 0o600 }); // W5-03 原子写单源
   _cache = next;
   _cacheSignature = _settingsFileSignature();
   return next.reasoning;

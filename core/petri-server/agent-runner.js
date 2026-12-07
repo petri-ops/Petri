@@ -991,9 +991,9 @@ async function runAgentLoop({
         const selfTask = agentTaskStore.getAgentTask(taskId);
         const parentTaskId = selfTask && selfTask.params && selfTask.params.parentTaskId;
         if (parentTaskId) {
-          const ownEvents = agentTaskStore.getAgentTaskEventsSince(taskId, 0, 5000) // BLOCK-102 P4 cap;
-          const seq = (ownEvents.length ? ownEvents[ownEvents.length - 1].seq : 0) + 1;
-          agentTaskStore.appendAgentTaskEvent(parentTaskId, seq, 'child_finished', {
+          // W5-01（2026-12-07）：seq 分配收归 store 单点——此前用子任务流末 seq 写父任务流，
+          // 父流水位被子 seq 抬高 → 订阅者增量与终态查不出、审批挂起（审查实测）。
+          agentTaskStore.appendAgentTaskEventAuto(parentTaskId, 'child_finished', {
             // UI-382 — 前端 task 模式拍平 {seq, eventType, payload} 后按 payload.event
             // 分发（copilotClient `_dispatchSseEvent`），payload 必须自带 event 字段，
             // 否则 onChildFinished 永不触发、子智能体聚合条停在「运行中」。

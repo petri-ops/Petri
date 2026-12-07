@@ -11,6 +11,10 @@ const Database = require('better-sqlite3');
 const config = require('./config');
 const logger = require('./logger');
 const { recordFunnelEvent } = require('./helpers/funnel-log');
+// W5-04（repair-roadmap-2026-12-07）— 进程归属身份：boot 清扫只处理「他实例」遗留行，
+// 本实例行由进程内循环负责终态。PETRI_INSTANCE_ID 缺席（测试/裸加载）时每进程随机，
+// 多进程互不误杀的判据依然成立。
+const INSTANCE_ID = process.env.PETRI_INSTANCE_ID || require('crypto').randomUUID();
 // BLOCK-10 PHASE 1.1 (E-019 full): busy_timeout is centralized in
 // shared-backend/config-helper so db.js + agent-task-store.js +
 // branch-db.js + result-db.js can never drift. Defaults to 10000ms;
@@ -296,8 +300,12 @@ for (const statement of [
   // BLOCK-38 P1: 中断续跑——服务重启清扫把 running agent_loop 任务标 failed 时写显式中断时间戳，
   // resume 端点仅接受 interrupted_at 非空的任务（非中断失败走既有 retry_pending 链路）
   'ALTER TABLE tasks ADD COLUMN interrupted_at TEXT',
+  // W5-04（2026-12-07）：进程归属实例戳——boot 清扫只处理「他实例」遗留行（同机第二进程
+  // 不再误杀第一进程的运行中任务）；NULL=迁移前存量行，保守不扫。
+  'ALTER TABLE tasks ADD COLUMN owner_instance TEXT',
   'CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status)',
   'CREATE INDEX IF NOT EXISTS idx_tasks_created ON tasks(created_at)',
+  'CREATE INDEX IF NOT EXISTS idx_tasks_owner ON tasks(type, status, owner_instance)',
   'CREATE INDEX IF NOT EXISTS idx_tasks_next_retry ON tasks(next_retry_at) WHERE status = \'retry_pending\'',
   'CREATE INDEX IF NOT EXISTS idx_task_events_task_seq ON task_events(task_id, seq)',
   // BLOCK-106 P2 — 保留清扫按 created_at 删除，此前无索引 → 计划为 SCAN（236,087 行
@@ -424,18 +432,23 @@ function scheduleTaskEventsRetention(dbMod = db) {
 // ——这是 resume 端点判定「可续跑」的唯一依据。模块加载时对单例 db 执行一次。
 function sweepInterruptedRunningTasks(dbMod = db, { now = () => new Date().toISOString() } = {}) {
   try {
+    // W5-04（2026-12-07）归属过滤：只清「他实例」的 running 遗留行——本实例的活任务
+    // 由进程内循环负责终态，此前无差别清扫会让同库第二进程杀掉第一进程的运行中任务
+    //（审查实测）。NULL（迁移前存量行）保守不扫，真滞留由 stale-running 对账器收口。
     const interrupted = dbMod
       .prepare(
         `UPDATE tasks
          SET status = 'failed', agent_status = 'failed', error = '服务重启，Agent 任务中断', finished_at = ?, interrupted_at = ?
-         WHERE type = 'agent_loop' AND status = 'running'`
+         WHERE type = 'agent_loop' AND status = 'running'
+           AND owner_instance IS NOT NULL AND owner_instance != ?`
       )
-      .run(now(), now());
+      .run(now(), now(), INSTANCE_ID);
     if (interrupted.changes > 0) {
-      logger.warn(`Marked ${interrupted.changes} interrupted Agent task(s) as failed on startup`);
+      logger.warn(`Marked ${interrupted.changes} interrupted Agent task(s) as failed on startup (other-instance only)`);
     }
     return interrupted.changes;
   } catch (err) {
+    // 迁移未含 owner_instance 列（旧库直挂）时退回保守不扫——不因列缺失误杀全量。
     logger.warn(`[agent-task-store] interrupted task sweep failed: ${err && err.message}`);
     return 0;
   }
@@ -446,8 +459,13 @@ scheduleTaskEventsRetention(db);
 
 const stmts = {
   insert: db.prepare(`
-    INSERT INTO tasks (id, type, params, status, created_at, user_id, agent_status)
-    VALUES (?, 'agent_loop', ?, 'running', ?, ?, 'running')
+    INSERT INTO tasks (id, type, params, status, created_at, user_id, agent_status, owner_instance)
+    VALUES (?, 'agent_loop', ?, 'running', ?, ?, 'running', ?)
+  `),
+  // W5-04 归属对账面：本进程 running 行清单（对账器跳过本实例活任务用）
+  listRunningForInstance: db.prepare(`
+    SELECT id, created_at FROM tasks
+    WHERE type = 'agent_loop' AND status = 'running' AND owner_instance = ?
   `),
   get: db.prepare(
     `SELECT id, params, status, created_at, finished_at, error, user_id, agent_status,
@@ -573,7 +591,9 @@ function insertAgentTask({ taskId, userId, params }) {
     taskId,
     JSON.stringify(params || {}),
     new Date().toISOString(),
-    userId || null
+    userId || null,
+    // W5-04：落创建者实例戳——boot 清扫与他实例对账的归属判据。
+    INSTANCE_ID
   );
   return getAgentTask(taskId);
 }
@@ -661,6 +681,16 @@ function appendAgentTaskEvent(taskId, seq, eventType, payload) {
     logger.warn(`[agent-task-store] task_events seq 碰撞（task=${taskId} 请求 seq=${seq}）→ 原子重分配为 ${writtenSeq}（event=${eventType}）`);
   }
   taskEventBus.emit('event', { taskId, seq: writtenSeq, eventType, payload });
+}
+
+/** W5-01（2026-12-07）——seq 分配收归 store 单点。
+ * 缺陷：跨任务写入（子 agent 终态投递父流）此前在调用方用「源任务」的末 seq 写「目标任务」流
+ * （agent-runner child_finished），父流水位被子 seq 抬高 → 订阅者 afterSeq 水位之后的
+ * 增量与终态查不出、审批请求挂起（审查实测）。本变体在 store 内按**目标任务**
+ * MAX(seq)+1 单点分配，唯一索引兜底重试语义与 appendAgentTaskEvent 一致。 */
+function appendAgentTaskEventAuto(taskId, eventType, payload) {
+  const row = db.prepare('SELECT COALESCE(MAX(seq),0)+1 AS n FROM task_events WHERE task_id = ?').get(String(taskId));
+  return appendAgentTaskEvent(taskId, row ? row.n : 1, eventType, payload);
 }
 
 function mapEventRow(row) {
@@ -1250,6 +1280,7 @@ module.exports = {
   sweepOldTaskEvents,
   TASK_EVENTS_RETENTION_DAYS,
   appendAgentTaskEvent,
+  appendAgentTaskEventAuto,
   taskEventBus, // BLOCK-162 P1 — 进程内事件总线（网关 WS 即时推送源）
   getAgentTaskEventsSince,
   getRecentAgentTaskEvents,

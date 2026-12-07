@@ -80,8 +80,8 @@ function writeStore(patch, options = {}) {
     if (raw === null) { next[key] = DEFAULTS[key]; continue; }
     next[key] = schema.validateValue(entryFor(key), raw).normalized;
   }
-  fs.mkdirSync(path.dirname(configFilePath()), { recursive: true });
-  fs.writeFileSync(configFilePath(), `${JSON.stringify(next, null, 2)}\n`, 'utf8');
+  // W5-03：登记表原子写单源（atomic-file，tmp+rename）
+  require("../../shared-backend/atomic-file").atomicWriteJson(configFilePath(), next, { trailingNewline: true });
   appendAudit([{ what: 'config', patch, actor: options.actor || 'user' }]);
   return { ok: true, diagnostics: [], store: next };
 }

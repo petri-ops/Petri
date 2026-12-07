@@ -130,7 +130,8 @@ function writeEntry(serverId, entry) {
   try {
     const file = oauthFilePath();
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify({ version: VERSION, servers: store.servers }, null, 2), 'utf8');
+    // W5-03：登记表原子写单源（atomic-file，tmp+rename）
+    require('../../shared-backend/atomic-file').atomicWriteJson(file, { version: VERSION, servers: store.servers });
     return { ok: true, entry: readEntry(id) };
   } catch (error) {
     return { ok: false, error: 'write_failed', message: String(error && error.message) };
@@ -169,7 +170,8 @@ function removeServer(serverId) {
   try {
     const file = oauthFilePath();
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify({ version: VERSION, servers: store.servers }, null, 2), 'utf8');
+    // W5-03：登记表原子写单源（atomic-file，tmp+rename）
+    require('../../shared-backend/atomic-file').atomicWriteJson(file, { version: VERSION, servers: store.servers });
     return { ok: true, removed: true };
   } catch (error) {
     return { ok: false, error: 'write_failed', message: String(error && error.message) };

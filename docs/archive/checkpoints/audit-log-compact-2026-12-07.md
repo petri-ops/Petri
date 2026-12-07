@@ -32,3 +32,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-07T12:28:18.498Z -->
 | 🏁 **BLOCK-514 Q7 cron 包收口**：HK-01 红→绿 9/9（cron 五字段子集+固定偏移时区+指数退避封顶 24h+overlap queue/skip）；additive 四列零迁移；邻域 block256+next01 9/9、test:changed 309/0、post-h9 186/186（knip 上限 409→414 同步留痕）。同令③一页式裁决材料表落 acceptance/next-wave-rulings/（七候选只出材料）。提交链 `0c3a23cd5`→`e19e05d2f`+收口批。 | 2026-11-24 | BLOCK-514 / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-07T13:14:29.360Z -->
+| 🏁 **BLOCK-516 唤醒 B 档 UI 勾选面收尾收口**：UI-724 verified（ui724-wakeup-ui-live 9/9：/schedule 对话框 trusted 折起区→goal 过滤→白名单→REST 复核；组件 9/9）+ 面板徽章/撤回钮 + routes additive；同令②G1 就绪度材料（RS 五差距/证书依赖/门槛六序）。test:changed 309/0、契约 186/186、knip 415 键；存量红族如实归属。提交链 `2c94c33cd`→`42a40a0f5` 后续+收口批。 | 2026-11-24 | BLOCK-516 / COMPLETED |

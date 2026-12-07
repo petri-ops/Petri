@@ -8,8 +8,6 @@ const { resolve: resolveConfigLayers, resolveEnvEntry } = require('../../package
 
 const POINT_FAMILY = 'decision-points';
 
-const NEWLINE = String.fromCharCode(10);
-
 /**
  * helpers/decision-config.js — BLOCK-116 P4 决策配置中心（运行时真相，持久化 data 目录）。
  *
@@ -205,7 +203,7 @@ function setPointConfig(point, patch) {
     doc.points[point].gates = { ...(doc.points[point].gates || {}), ...patch.gates };
   }
   fs.mkdirSync(path.dirname(configPath()), { recursive: true });
-  fs.writeFileSync(configPath(), JSON.stringify(doc, null, 2) + NEWLINE, 'utf8');
+  require('../../shared-backend/atomic-file').atomicWriteJson(configPath(), doc, { trailingNewline: true }); // W5-03 原子写单源
   return getPointRuntime(point);
 }
 
@@ -224,7 +222,7 @@ function getProvider() {
   try {
     doc.provider = provider;
     fs.mkdirSync(path.dirname(configPath()), { recursive: true });
-    fs.writeFileSync(configPath(), JSON.stringify(doc, null, 2) + NEWLINE, 'utf8');
+    require('../../shared-backend/atomic-file').atomicWriteJson(configPath(), doc, { trailingNewline: true }); // W5-03 原子写单源
     console.log('[block116] provider migrated to', configPath());
   } catch (e) {
     console.error('[block116] provider migration write failed:', e && e.message);
@@ -251,7 +249,7 @@ function setProvider(patch) {
   if (!next.model) throw new TypeError('model 不能为空');
   doc.provider = next;
   fs.mkdirSync(path.dirname(configPath()), { recursive: true });
-  fs.writeFileSync(configPath(), JSON.stringify(doc, null, 2) + NEWLINE, 'utf8');
+  require('../../shared-backend/atomic-file').atomicWriteJson(configPath(), doc, { trailingNewline: true }); // W5-03 原子写单源
   return { baseUrl: next.baseUrl, model: next.model, hasKey: true };
 }
 
@@ -270,7 +268,7 @@ function getProviderMasked() {
 function clearPointOverrides() {
   const doc = { version: 1, points: {} };
   fs.mkdirSync(path.dirname(configPath()), { recursive: true });
-  fs.writeFileSync(configPath(), JSON.stringify(doc, null, 2) + NEWLINE, 'utf8');
+  require('../../shared-backend/atomic-file').atomicWriteJson(configPath(), doc, { trailingNewline: true }); // W5-03 原子写单源
   return {};
 }
 

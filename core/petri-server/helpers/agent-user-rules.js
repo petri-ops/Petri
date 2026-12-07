@@ -130,7 +130,8 @@ function saveUserRules(rules) {
   try {
     const file = rulesFile(dataDir());
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify({ version: RULES_VERSION, rules: normalized }, null, 2));
+    // W5-03：登记表原子写单源（atomic-file，tmp+rename）
+    require('../../shared-backend/atomic-file').atomicWriteJson(file, { version: RULES_VERSION, rules: normalized });
     _cache = { rules: normalized, loadedAt: Date.now(), key: `${file}:${fs.statSync(file).mtimeMs}` };
     // BLOCK-323 — 授权面变更留痕（policy-change 行，best-effort：留痕失败不影响保存）。
     try {

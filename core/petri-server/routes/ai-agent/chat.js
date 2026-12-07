@@ -14,6 +14,7 @@
  */
 
 const { noStreamSubscriber } = require('../../helpers/no-stream-subscriber');
+const agentTaskLifecycle = require('../../helpers/agent-task-lifecycle');
 const path = require('node:path');
 
 const express = require('express');
@@ -356,7 +357,7 @@ module.exports = {
             } catch (e) {
               try { console.warn('[block112] chitchat fast path failed, falling back to agent loop:', e && e.message); } catch {}
             }
-            return runAgentLoop({
+            const loopPromise = runAgentLoop({
               // B1 — 开关开时为后端 DB 拼装版；关时与旧链路逐字同源
               messages: effectiveMessages,
               context,
@@ -378,10 +379,29 @@ module.exports = {
               visionInline,
               onEvent: noStreamSubscriber,
               shouldAbort: () => agentTaskStore.isAgentTaskCancellationRequested(taskId),
-            }).catch((e) => {
-              try { agentTaskStore.markAgentTaskFailed(taskId, e && e.message ? e.message : String(e)); } catch {}
-              try { aiTaskConcurrencyRelease(userId, taskId); } catch {}
             });
+            // W5-02/W5-04：进程内 owner 登记——stale-running 对账器据此保护活循环
+            //（unregister 在上方 finally）。
+            agentTaskLifecycle.registerAgentTaskOwner(taskId);
+            loopPromise.catch((e) => {
+              // W5-02（2026-12-07）：终态落库失败必须显式留痕并重试——空 catch 会让任务
+              // 永久停在 running（HTTP 已 200、界面一直转圈，审查实测）。重试仍失败则
+              // console.error 留痕并交由 stale-running 对账器 tasks 段按窗口收口。
+              const message = e && e.message ? e.message : String(e);
+              try {
+                agentTaskStore.markAgentTaskFailed(taskId, message);
+              } catch (firstErr) {
+                try {
+                  agentTaskStore.markAgentTaskFailed(taskId, message);
+                } catch (secondErr) {
+                  console.error(`[w5-02] task ${taskId} 终态落库两次失败（保持 running，交由对账器收口）:`, secondErr && secondErr.message, '| 首错:', firstErr && firstErr.message);
+                }
+              }
+              try { aiTaskConcurrencyRelease(userId, taskId); } catch {}
+            }).finally(() => {
+              try { agentTaskLifecycle.unregisterAgentTaskOwner(taskId); } catch {}
+            });
+            return loopPromise;
           })();
         });
 

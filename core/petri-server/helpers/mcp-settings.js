@@ -238,7 +238,8 @@ function saveMcpServers(servers) {
       : {}),
   }));
   const payload = { version: 1, savedAt: new Date().toISOString(), servers: persisted };
-  fs.writeFileSync(settingsFile(), JSON.stringify(payload, null, 2) + '\n', 'utf8');
+  // W5-03：登记表原子写单源（atomic-file，tmp+rename）
+  require('../../shared-backend/atomic-file').atomicWriteJson(settingsFile(), payload, { trailingNewline: true });
   return { servers: normalized };
 }
 

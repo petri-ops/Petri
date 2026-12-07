@@ -2824,7 +2824,8 @@
         "scripts/block84-*",
         "scripts/tmp-block84-probe.cjs",
         "acceptance/block-84/**",
-        "acceptance/block-86/**"
+        "acceptance/block-86/**",
+        "core/shared-backend/atomic-file.js"
       ],
       "tests": [
         "test/pack-registry.test.mjs",
@@ -2835,7 +2836,8 @@
         "test/plugin-manifest-schema.test.mjs",
         "test/g0-chf0-http.test.mjs",
         "test/domain-neutrality.test.mjs",
-        "test/block163-pack-permissions.test.mjs"
+        "test/block163-pack-permissions.test.mjs",
+        "test/w5-03-atomic-registry-writes.test.mjs"
       ],
       "classifiesScripts": true
     },
@@ -5966,7 +5968,7 @@
     },
     {
       "id": "block249-q4a-agent-team",
-      "note": "BLOCK-249 Q4a — 多智能体团队：team roster/停止回执/暂停恢复/工具约束/结构化输出/journal/调查员角色。",
+      "note": "BLOCK-249 Q4a — 多智能体团队：team roster/停止回执/暂停恢复/工具约束/结构化输出/journal/调查员角色。（W5-01 2026-12-07 补挂：agent-runner/agent-task-store seq 单点契约）",
       "patterns": [
         "core/petri-server/helpers/agent-team.js",
         "core/petri-server/helpers/agent-journal.js",
@@ -6008,7 +6010,8 @@
         "frontend/src/components/workspace-panels/AgentTeamRoster.test.tsx",
         "frontend/src/components/workspace-panels/AgentRunPanel.test.tsx",
         "frontend/src/lib/agentCategories.test.ts",
-        "test/block163-orchestration.test.mjs"
+        "test/block163-orchestration.test.mjs",
+        "test/w5-01-task-event-seq-single-point.test.mjs"
       ],
       "frontendRelated": true,
       "classifiesScripts": true
