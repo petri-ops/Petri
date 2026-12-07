@@ -77,6 +77,9 @@ const REASONS = Object.freeze({
   delegated_approval: { category: 'governance', template: '插件委托执行（下游白名单内）。' },
   // —— 放权坡道（BLOCK-323）——
   rule_auto_allow: { category: 'autonomy', template: '规则「{ruleId}」放行档自动执行，未经逐次确认。' },
+  // W3-06（2026-12-07）：BLOCK-520 观测器默认观察码补注册——metrics.js recordSupervisorObservation
+  // 的缺省 reasonCode 字面量此前未入词表（block324 词表门抓出）。
+  unspecified: { category: 'autonomy', template: '观察事件未携带具体原因码（supervisor/metrics 缺省）。' },
   // —— 上游通信（BLOCK-338 流式 stall 看门狗）——
   stream_stalled: {
     category: 'provider',

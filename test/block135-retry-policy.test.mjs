@@ -73,15 +73,18 @@ test('failure classification table: only external SIGKILL (non-cancel) is transi
   assert.equal(classifyToolJobFailure({ signal: 'SIGTERM' }).transient, false);
 });
 
-test('retry gate reads env per call: default off, PETRI_TOOL_RETRY_MAX=2 turns it on', () => {
+test('retry gate reads env per call: default on=1（harness M2 owner 裁决 0→1）, 显式 0 仍可关', () => {
   // env 名是契约本身，直写字面量（直引 process.env 属性，不取计算成员）。
+  // W3-06（2026-12-07 锚随裁决更新）：harness M2（owner msg_8640320d302e）把缺省从 0
+  // 改为 1（瞬态失败自动重试一次）；显式 0 关闭、非法/负数 0 的语义不变。
   const hadOwn = Object.prototype.hasOwnProperty.call(process.env, 'PETRI_TOOL_RETRY_MAX');
   const saved = process.env.PETRI_TOOL_RETRY_MAX;
   try {
     delete process.env.PETRI_TOOL_RETRY_MAX;
-    assert.equal(isRetryEnabled(), false, 'default must be off (no env)');
-    assert.equal(getRetryMax(), 0);
-    assert.equal(isRetryEnabled(), false, 'import-time caching would break this; gate must read env per call');
+    assert.equal(isRetryEnabled(), true, 'default on=1 (owner 裁决 harness M2)');
+    assert.equal(getRetryMax(), 1);
+    process.env.PETRI_TOOL_RETRY_MAX = '';
+    assert.equal(isRetryEnabled(), true, '空串同缺省（读 env per call，不走 import 缓存）');
     process.env.PETRI_TOOL_RETRY_MAX = '2';
     assert.equal(isRetryEnabled(), true);
     assert.equal(getRetryMax(), 2);
