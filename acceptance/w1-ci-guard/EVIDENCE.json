@@ -1,0 +1,107 @@
+{
+  "workPackage": "W1-CI-GUARD",
+  "form": "轻量批（plan=docs/repair-roadmap-2026-12-07.md §W1 + AUDIT-LOG 同日启动行；修复总计划 §1 批次 1）",
+  "date": "2026-12-07",
+  "userRuling": "「开整 不用问我都是行」——8 项裁决全批（本包执行 W1 全部 8 项 + 裁决⑤入库；②④⑥⑧ 归 W9/W4/W10/W6 批执行，⑦ 主人自理，⑧ 等外部条件）",
+  "sourceCommit": "33a907ac4f85c58f6d1a07a9c3eef175b2e5c2aa",
+  "platform": "win32-x64 / Node v24.20.0（本机取数）；macos-latest（CI，权威判据）",
+  "command": "CI 全序列本机模拟（18 静态门 + 枚举 + harness 两门 + 前端 check + build:spa）+ npm run closeout + PR desktop-ci",
+  "generatedAt": "2026-12-07T04:48:54.514Z",
+  "evidenceClass": "mechanical-gate",
+  "verdict": "desktop-ci 在扩充后的门禁清单上一次转绿（PR #3）；main 必需状态检查已启用；CI 拦截缺口（两前端测试空转、覆盖 1%、无必需检查）全部闭合",
+  "humanEyeEquivalent": false,
+  "stack": "none",
+  "liveVerify": "不适用——本包无 UI/交互面（ci.yml 门禁清单 + 开发工具脚本 + 影响图规则 + 文档入库）。",
+  "ci": {
+    "pr": {
+      "conclusion": "success",
+      "createdAt": "2026-12-07T04:40:53Z",
+      "databaseId": 47750971398,
+      "event": "pull_request",
+      "headBranch": "petri-ops/w1-ci-guard",
+      "headSha": "33a907ac4f85c58f6d1a07a9c3eef175b2e5c2aa",
+      "updatedAt": "2026-12-07T04:46:58Z",
+      "url": "https://github.com/petri-ops/Petri/actions/runs/47750971398"
+    },
+    "note": "run 47750971398 为扩充门禁清单（18 静态门 + 影响图契约步骤 + test:files 实跑）在 macOS 的首次执行，一次通过。"
+  },
+  "items": [
+    {
+      "id": "W1-01",
+      "before": "`npm --prefix frontend test -- useResizableColumns.test.ts result-manifest.test.ts` 实际执行 `vitest run --changed <文件>`——两文件被 --changed 过滤出变更集，输出 No test files found exit 0，在 CI 从未执行",
+      "after": "test:files 归一化包装（显式 vitest run + 文件 filter），本机 2 文件 22 条全绿；CI 步骤改用同命令"
+    },
+    {
+      "id": "W1-02+03",
+      "before": "CI 只跑 13 个 Node 文件 + 2 个前端文件；closeout 有而 CI 无 9 项",
+      "after": "静态门 11 → 18 项（+hygiene、user-assets、version-parity、silent-catch、frontend-deps、ts-syntax、lint:ledger）；新步骤 Run impact-map contract tests（test-affected 22/22 + nso-w5 3/3，acceptance 全量枚举 fail-closed 契约入 CI）；post-h9 与 test:changed 待 W3 清存量红后接入（去向登记 ci.yml 注释）"
+    },
+    {
+      "id": "W1-04",
+      "before": "main 无分支保护、无必需状态检查——三次红 CI 直接落地 main",
+      "after": "required_status_checks contexts=[\"stability\"]（desktop-ci 唯一 job，GitHub Actions app）已启用并 GET 复核；enforce_admins=false 保留管理员旁路（边界如实登记；收紧=翻转该字段，属平台设置逐项再裁）",
+      "protection": {
+        "contexts": [
+          "stability"
+        ],
+        "enforce_admins": {
+          "url": "https://api.github.com/repos/petri-ops/Petri/branches/main/protection/enforce_admins",
+          "enabled": false
+        },
+        "allow_force_pushes": {
+          "enabled": false
+        },
+        "allow_deletions": {
+          "enabled": false
+        }
+      }
+    },
+    {
+      "id": "W1-05",
+      "before": "影响图按文件名映射邻域——UI-752/753 三条红（block201 分区清单、ui705 更新入口、speech 导航）都是改了源码但规则选不中对应测试",
+      "after": "新规则 settings-panel-neighborhood（DesktopSettingsPanel/** + settingsSearch.ts → 9 测试）与 updater-neighborhood（3 更新器模块 → 3 测试）；实测改 MaintenanceSection.tsx / auto-update.js 均选中此前漏跑用例；全域目录前缀映射与 unmappedTests 114 清零在 W3"
+    },
+    {
+      "id": "W1-06a",
+      "before": "quality:surface 把 generate.* 报无契约/无 handler",
+      "after": "归属 W2-01（审批策略名错配，下一批修复后复核基线）——本包只登记归属，不修"
+    },
+    {
+      "id": "W1-06b",
+      "before": "quality:ear 报 20+ 条「test 引用丢失」且文件实际存在",
+      "after": "检查器根因修复：block351-ear.mjs 的 test 引用名在 Windows 是 path.relative 反斜杠、manifest（mac 采集）是正斜杠，includes 永不命中 → 全量假红；归一 posix 后假红清零（负测 10/10 绿）。剩余红为真实口径两件：①manifest 100/1323 条目引用从未入库的 gitignored 本地产物（block-348 out/ 30 条等，采集机脏树）②EAR 38%（1274/3351）< 记录 42.5%（11-21 后约 240 个新证据文件未资产化）——合并登记 W3-13"
+    },
+    {
+      "id": "W1-06c",
+      "before": "quality:perf 基线绑定 darwin-arm64 主机，本机必然 4 条漂移 exit 2",
+      "after": "主机分档：基线 host ≠ 本机时场景比较不执行（跨机器数字不可比，L-30 绑定语义），热路径 sha 检查照跑——漂移仍 exit 2 要求采集机重采，未漂移 exit 0 如实标注 skipped-not-judged。本机现状=一条真实漂移（基线 12-01 采集后热路径已演进）；契约测试 block350-perf-gate.test.mjs 的 sha 新鲜度断言在 HEAD 即红（存量，本包改动使其进入影响计划，修复=采集机重采，入 W3-13）"
+    },
+    {
+      "id": "W1-07",
+      "before": "test:suggest / doc:suggest / output:judge / next:suggest 用 POSIX 环境前缀，Windows npm run 走 cmd.exe 不认——四工具整体不可用",
+      "after": "前缀移入三脚本内默认值（process.env 已设不覆盖；Node 24 内置 fetch 读该开关，无代理环境置 1 零影响）；npm run 实测 exit 0"
+    },
+    {
+      "id": "W1-08",
+      "before": "lint warnings scripts 基线 537，实际 532（存量下降未入基线）",
+      "after": "基线 --update 下调至 532（只减语义）；自查出本包 perf 门初版曾引入 2 条 object-injection（动态索引），改定键比较消掉后才重打——本包净零新增"
+    },
+    {
+      "id": "裁决⑤",
+      "before": "审查报告与修复总计划在仓库外",
+      "after": "docs/petri-project-review-2026-12-06.md（reference）+ docs/repair-roadmap-2026-12-07.md（active roadmap，truthDomain=repair-queue）入库；DOC-REGISTRY 681 注册、README 512w/512v、remaining-work-plan 指针注记（两文档 truthDomain 不同不互为副本）；总计划新增 W3-13（EAR 追平与 manifest 修正）与 W4-18（next:suggest 不记账）"
+    }
+  ],
+  "localCloseout": {
+    "full": "exit 1 仅因 gate:post-h9-contracts（5 条 HEAD 存量红，W3-05 归属）；test:changed 在干净树为空计划（0.5s，定向语义只覆盖未提交改动，已提交改动以 CI 为权威）——19 个计划可见存量红文件（18 个 W0 已归属 + perf 契约新鲜度断言）在脏树 test:changed 与 CI 视野内的归属不变",
+    "gatesGreen": "audit:compact / hygiene / docs:check（681 registered）/ ui:audit:check / 16 专项门中 15 门 + test:changed 空计划全过"
+  },
+  "knownGaps": [
+    "gate:post-h9-contracts 5 条存量红（K-27 路径分隔、K-32、K6、L0-1、ai-usage EPERM）——W3-05",
+    "quality:ear 真实红两件（manifest gitignored 条目、EAR 38%<42.5%）与 perf 基线热路径漂移——合并 W3-13（含采集机重采）",
+    "quality:surface generate.* 误报——W2-01（下一批）",
+    "test:changed 整体入 CI 与 post-h9 入 CI——待 W3 清存量红后接入（W1-03 注明）",
+    "必需检查 enforce_admins=false：管理员直推仍可旁路——收紧属平台设置，逐项再裁"
+  ],
+  "nextBatch": "W2 SEC-HOTFIX（generate.* 审批名错配、ip-geo 明文、默认预设矛盾、whisper 哈希）——用户已批，按串行队列下一包"
+}
