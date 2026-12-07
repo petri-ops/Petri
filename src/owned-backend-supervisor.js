@@ -29,6 +29,11 @@ function createOwnedBackendSupervisor({
   crashWindowMs = 120_000,
   maxCrashesInWindow = 5,
   onCrashLoop = null,
+  // W5-12（repair-roadmap-2026-12-07）— 关停排水：shutdown 先调 drainFn（后端排水
+  // 端点做 checkpoint+close 再自退），drainTimeoutMs 后仍存活才回退 kill——
+  // Windows 上 child.kill() 即 TerminateProcess，收尾（WAL checkpoint）会被跳过。
+  drainFn = null,
+  drainTimeoutMs = 4000,
 }) {
   if (!name || typeof spawnProcess !== "function") {
     throw new TypeError("name and spawnProcess are required");
@@ -155,6 +160,25 @@ function createOwnedBackendSupervisor({
     restartTimer = clearTimer(restartTimer);
     stableTimer = clearTimer(stableTimer);
     const child = processHandle;
+    if (typeof drainFn === "function" && child && !child.killed) {
+      // W5-12：排水优先——drainFn（POST 排水端点）触发后端自行收敛退出；
+      // drainTimeoutMs 后仍存活才回退硬杀（端点缺席/超时也兜底）。
+      warn(`[desktop] ${name} draining before stop (${reason})`);
+      Promise.resolve()
+        .then(() => drainFn())
+        .catch(() => {});
+      schedule(() => {
+        const still = processHandle;
+        if (still && !still.killed) {
+          try {
+            still.kill();
+          } catch (error) {
+            warn(`[desktop] ${name} stop failed (${reason}): ${error.message}`);
+          }
+        }
+      }, drainTimeoutMs);
+      return;
+    }
     if (child && !child.killed) {
       try {
         child.kill();

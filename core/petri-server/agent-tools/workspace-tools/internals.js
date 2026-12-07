@@ -325,7 +325,102 @@ const BACKGROUND_LOG_TAIL_DEFAULT = 4096;
 const BACKGROUND_LOG_TAIL_MAX = 65536;
 const PROCESS_STOP_GRACE_MS = 3000;
 
-const backgroundProcesses = new Map();
+// ── W5-12（repair-roadmap-2026-12-07）后台进程 pid 落盘 ─────────────────
+// 缺陷：进程表纯内存态——backend 重启后 map 清空，仍在跑的后台进程变孤儿，
+// process_stop 无法停止（审查实测）。本装置：Map 子类在 set/delete 时把可序列化
+// 子集原子落盘（W5-03 atomic-file 单源），boot 时恢复为孤儿记录（child 句柄缺席，
+// killBackgroundProcess 走 pid 直杀路径）；processStatus 既有 pid 存活核验会把
+// 已死孤儿如实标 'orphaned'，活进程照常可 stop。
+const fsSync = require('fs');
+const BACKGROUND_PID_FILE = path.join(
+  process.env.PETRI_LOCAL_DATA_DIR || process.cwd(),
+  'background-processes.json',
+);
+const BACKGROUND_PERSIST_DEBOUNCE_MS = 2000;
+let persistTimer = null;
+
+function serializeBackgroundRecord(record) {
+  return {
+    id: record.id,
+    pid: record.pid,
+    sessionKey: record.sessionKey ?? null,
+    logPath: record.logPath ?? null,
+    logRelativePath: record.logRelativePath ?? null,
+    startedAt: record.startedAt ?? null,
+    status: record.status ?? null,
+    stoppedByUser: Boolean(record.stoppedByUser),
+    command: record.command ?? null,
+    orphanedFromPreviousRun: Boolean(record.orphanedFromPreviousRun),
+  };
+}
+
+function persistBackgroundRecords() {
+  try {
+    const { atomicWriteJson } = require('../../../shared-backend/atomic-file');
+    const rows = [];
+    for (const record of backgroundProcesses.values()) {
+      if (!record || !Number.isFinite(record.pid)) continue;
+      rows.push(serializeBackgroundRecord(record));
+    }
+    atomicWriteJson(BACKGROUND_PID_FILE, rows, { trailingNewline: true });
+  } catch (e) {
+    // 落盘失败不阻断进程管理（诚实边界：本次改动窗口内崩溃可能留孤儿）
+    console.warn('[workspace] background-process pid file write failed:', e && e.message);
+  }
+}
+
+function schedulePersistBackgroundRecords() {
+  if (persistTimer) return;
+  persistTimer = setTimeout(() => {
+    persistTimer = null;
+    persistBackgroundRecords();
+  }, BACKGROUND_PERSIST_DEBOUNCE_MS);
+  if (typeof persistTimer.unref === 'function') persistTimer.unref();
+}
+
+function loadPersistedBackgroundRecords() {
+  try {
+    if (!fsSync.existsSync(BACKGROUND_PID_FILE)) return;
+    const rows = JSON.parse(fsSync.readFileSync(BACKGROUND_PID_FILE, 'utf8'));
+    if (!Array.isArray(rows)) return;
+    for (const row of rows) {
+      if (!row || !Number.isFinite(row.pid)) continue;
+      backgroundProcesses.set(String(row.id), {
+        ...row,
+        // 无 child 句柄：killBackgroundProcess 走 pid 直杀；processStatus 用
+        // process.kill(pid,0) 核活，已死孤儿如实标 'orphaned'。
+        child: null,
+        orphanedFromPreviousRun: true,
+      });
+    }
+    console.warn(`[workspace] restored ${rows.length} background process record(s) from previous run (pid file)`);
+  } catch (e) {
+    console.warn('[workspace] background-process pid file load failed:', e && e.message);
+  }
+}
+
+class PersistingBackgroundProcessMap extends Map {
+  set(key, value) {
+    const result = super.set(key, value);
+    schedulePersistBackgroundRecords();
+    return result;
+  }
+
+  delete(key) {
+    const result = super.delete(key);
+    schedulePersistBackgroundRecords();
+    return result;
+  }
+
+  clear() {
+    const result = super.clear();
+    schedulePersistBackgroundRecords();
+    return result;
+  }
+}
+
+const backgroundProcesses = new PersistingBackgroundProcessMap();
+loadPersistedBackgroundRecords();
 
 function backgroundSessionKey(ctx = {}) {
   if (ctx.conversationId) return `conv:${ctx.conversationId}`;
@@ -354,7 +449,7 @@ function killBackgroundProcess(record, signal) {
   const isWindows = process.platform === 'win32';
   try {
     if (isWindows) {
-      // Windows：taskkill /T 结束整棵进程树
+      // Windows：taskkill /T 结束整棵进程树（pid 直杀，孤儿记录同样可用）
       spawn('taskkill', ['/pid', String(record.pid), '/T', '/F'], { windowsHide: true }).unref();
       return;
     }
@@ -366,6 +461,11 @@ function killBackgroundProcess(record, signal) {
       } catch {
         // 进程组已消失，退回直接杀
       }
+    }
+    // W5-12：孤儿记录（上一 run 恢复，child 句柄缺席）走 pid 直杀
+    if (!record.child) {
+      process.kill(record.pid, signal);
+      return;
     }
     record.child.kill(signal);
   } catch {

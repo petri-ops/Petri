@@ -41,3 +41,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-07T14:50:45.823Z -->
 | 🏁 **BLOCK-512 本地可闭环清扫包收口（owner 经 Orca 转达主人「能干的都干完」）**：P1 web_fetch pin-IP 清偿（BLOCK-511 唯一遗留，pinned lookup 收口 DNS rebinding TOCTOU，10/10+33/33）、P2 bash 显式路径化（WSL launcher 假红收口）、P3 台账残留归位；test:changed 313/0，lint:ledger/EAR 存量红如实归属不凑绿。提交链 `56d3e258d`→`397a68601`+收口批。 | 2026-11-24 | BLOCK-512 / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-07T15:19:00.701Z -->
+| 🏁 **RELEASE-PACK-CORE-DEPS 收口（v0.0.5 win 包缺依赖根修）**：根因=win32 postinstall npm spawn EINVAL fail-open + afterPack 无兜底（包内缺 multer/pdfjs-dist/@napi-rs/canvas，工作区文件面整域 404）；修=resolveNpmInvocation 直调 + CI fail-closed + assertPackagedCoreDeps 完整性门；HK-01 10 红→10 绿、影响面零新增红、实机 win-unpacked 验收 PASS（tree/mkdir/knowledge 全 200）；发版上传待主人发令。证据=acceptance/release-pack-core-deps/EVIDENCE.json。G0 永久 maintained · G1 进行中。 | 2026-12-03 | RELEASE-PACK-CORE-DEPS / COMPLETED |

@@ -228,12 +228,14 @@ function resetRetryStats(taskId) {
   retryStats.clear();
 }
 
-const db = new Database(config.dbPath);
-db.pragma('journal_mode = WAL');
-// BLOCK-10 PHASE 1.1 (E-019 full): use the shared config-helper busy_timeout
-// (default 10000ms) instead of the legacy hard-coded 5000ms so this handle
-// matches core/petri-server/db.js and src/database/{branch,result}-db.js.
-db.pragma(`busy_timeout = ${getBusyTimeout()}`);
+// W5-15（repair-roadmap-2026-12-07）：第二条连接不再绕过连接策略单源——此前
+// 裸 new Database + 两条手写 pragma（缺 mmap_size/wal_autocheckpoint/synchronous），
+// 与 connection.js 主连接策略漂移。改走 db-connection-policy.openDatabase 单源工厂
+//（busy_timeout 注入保持 config-helper 读数），pragma 与主连接逐条一致。
+const db = (() => {
+  const { openDatabase } = require('../shared-backend/db-connection-policy');
+  return openDatabase(config.dbPath, { ctor: Database, busyTimeoutMs: getBusyTimeout() });
+})();
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS tasks (

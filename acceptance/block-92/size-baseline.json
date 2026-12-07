@@ -277,9 +277,9 @@
       "path": "core/petri-server/agent-task-store.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 1260,
-      "bytes": 52150,
-      "sha256": "6e17caa3ddf06a6ad735248da4c151fe261f6dc91e128fcc8ee216e7bc3755a5"
+      "lines": 1262,
+      "bytes": 52380,
+      "sha256": "4aee38915b20c312edea609cb85672f73d9a5f0d2795b18e7795d2a4c776171d"
     },
     {
       "path": "core/petri-server/agent-tools/learning.js",
@@ -362,6 +362,14 @@
       "sha256": "958dbe933f0eb9a4c746bb3d3df82866c003fb50e1cb209e90d21bbdb093814c"
     },
     {
+      "path": "src/main.js",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 1031,
+      "bytes": 52898,
+      "sha256": "9a47ff817b0364f86b619a7e77df4124e70ba99eba9233559ce90f879180250d"
+    },
+    {
       "path": "frontend/src/components/copilot/ToolActivityList.tsx",
       "wave": "L0",
       "module": "auto-discovered",
@@ -376,14 +384,6 @@
       "lines": 1019,
       "bytes": 43520,
       "sha256": "c1a69dfa6592d5b1cfaf78d1bae7fbdc019a821b5db5629423f211f4c387615d"
-    },
-    {
-      "path": "src/main.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1009,
-      "bytes": 51612,
-      "sha256": "d65c69e4d245f6de4ea758364346bb2a7048e2b267f03d69389b5b2cdc59d9b7"
     },
     {
       "path": "frontend/src/components/workspace-panels/LeftPanel.tsx",
@@ -594,7 +594,7 @@
       "sha256": "6919f71b28f189c23816b1572e26d1f8c100dff3ad8b683e707a542c63a4cb5b"
     }
   ],
-  "total": 86856,
+  "total": 86880,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1440,6 +1440,32 @@
       "to": {
         "lines": 1009,
         "bytes": 51612
+      }
+    },
+    {
+      "path": "core/petri-server/agent-task-store.js",
+      "reason": "W5-15 连接策略单源化（裸 pragma → openDatabase 工厂 +2 行）",
+      "date": "2026-12-07",
+      "from": {
+        "lines": 1260,
+        "bytes": 52150
+      },
+      "to": {
+        "lines": 1262,
+        "bytes": 52380
+      }
+    },
+    {
+      "path": "src/main.js",
+      "reason": "W5-10/17 探活真就绪判据（readiness+db_ok 解析）+ render-process-gone 落盘留痕（+22 行）",
+      "date": "2026-12-07",
+      "from": {
+        "lines": 1009,
+        "bytes": 51612
+      },
+      "to": {
+        "lines": 1031,
+        "bytes": 52898
       }
     }
   ]

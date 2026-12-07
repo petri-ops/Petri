@@ -26,6 +26,10 @@ const CANONICAL_PRAGMAS = Object.freeze([
   'busy_timeout = <busyTimeoutMs>',
   `mmap_size = ${MMAP_SIZE_BYTES}`,
   'wal_autocheckpoint = 1000',
+  // W5-15（repair-roadmap-2026-12-07）：synchronous 显式声明——SQLite 默认 FULL，
+  // WAL 下 NORMAL 是官方推荐档（checkpoint 时同步；掉电只丢 checkpoint 后事务且无损坏）。
+  // 不显式声明=依赖驱动默认值，多连接/多进程策略可漂移。
+  'synchronous = NORMAL',
 ]);
 
 function resolveDbPath(env = process.env) {
@@ -44,6 +48,7 @@ function applyCanonicalPragmas(db, { busyTimeoutMs = DEFAULT_BUSY_TIMEOUT_MS } =
   db.pragma(`busy_timeout = ${timeout}`);
   db.pragma(`mmap_size = ${MMAP_SIZE_BYTES}`);
   db.pragma('wal_autocheckpoint = 1000');
+  db.pragma('synchronous = NORMAL');
   return db;
 }
 

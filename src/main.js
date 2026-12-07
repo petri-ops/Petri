@@ -533,8 +533,18 @@ async function waitForBackendHealthy(port, timeoutMs) {
     while (Date.now() < deadline) {
       if (readySignal.isReady(key)) return true;
       try {
+        // W5-10（repair-roadmap-2026-12-07）：200 ≠ 健康——解析 body，readiness=false
+        //（路由加载失败/写探针失败/磁盘判红）或 db_ok 缺席都不算就绪，窗口内继续轮询。
         const ok = await fetch(`${base}/api/health`, { signal: AbortSignal.timeout(2000) })
-          .then((r) => r.ok)
+          .then(async (r) => {
+            if (!r.ok) return false;
+            try {
+              const payload = await r.json();
+              return Boolean(payload) && payload.db_ok === true && payload.readiness !== false;
+            } catch {
+              return false; // 非 JSON body（代理错误页等）≠ 健康
+            }
+          })
           .catch(() => false);
         if (ok) {
           readySignal.signalReady(key, { port, pid: process.pid });
@@ -929,6 +939,18 @@ process.on("uncaughtException", (err) => {
 process.on("unhandledRejection", (reason) => {
   mainProcessFatalLog("unhandledRejection", reason);
   console.error("[desktop] unhandledRejection:", (reason && (reason.stack || reason.message)) || reason);
+});
+
+// W5-17（repair-roadmap-2026-12-07）：render-process-gone 落盘留痕——此前渲染进程
+// 崩溃（OOM/被杀/异常退出）零留痕零提示。分级：正常消失不扰；异常原因落
+// main-errors.log 并 console.error（恢复仍是既有 reload 面职责，本处理器只补可见性）。
+app.on("child-process-gone", (_event, details) => {
+  if (!details || details.type !== "Renderer") return;
+  if (details.reason === "clean-exit") return;
+  mainProcessFatalLog("render-process-gone", new Error(
+    `reason=${details.reason} exitCode=${details.exitCode} service=${details.serviceName || "n/a"}`,
+  ));
+  console.error("[desktop] renderer process gone:", details.reason, "exitCode=", details.exitCode);
 });
 
 app.whenReady()

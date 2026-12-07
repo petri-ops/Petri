@@ -4,18 +4,54 @@
  * Express first-match-wins gives priority to modular versions.
  *
  * 每个路由模块独立 try/catch，一个失败不影响其他路由注册。
+ * W5-10（repair-roadmap-2026-12-07）：加载失败不再只 warn——记入 routeLoadFailures
+ * （/api/health 暴露 count+清单，readiness=false），主进程探活可据此判定真就绪。
  */
+const routeLoadFailures = [];
 
 module.exports = async function registerRoutes(app) {
   const routes = [
     ['Health', () => {
       const db = require('../db').getDatabase();
       const version = require('../package.json').version;
+      // W5-10：写探针（30s TTL 缓存）——health 只读 SELECT 1 恒绿但写路径断裂
+      //（磁盘满/锁死）时是假绿。探针=专用单行表 REPLACE 写+删，成本可忽略。
+      let writeProbeCache = { at: 0, ok: false };
+      const runWriteProbe = () => {
+        try {
+          db.exec('CREATE TABLE IF NOT EXISTS health_probe (id INTEGER PRIMARY KEY CHECK (id = 1), ts TEXT NOT NULL)');
+          db.prepare('REPLACE INTO health_probe (id, ts) VALUES (1, ?)').run(new Date().toISOString());
+          return true;
+        } catch {
+          return false;
+        }
+      };
+      const writeProbeOk = () => {
+        if (Date.now() - writeProbeCache.at > 30_000) {
+          writeProbeCache = { at: Date.now(), ok: runWriteProbe() };
+        }
+        return writeProbeCache.ok;
+      };
+      // W5-10：磁盘余量（fs.statfs，Node ≥18.15；不可用平台返回 null 不判红）。
+      const diskFreeBytes = () => {
+        try {
+          const dataDir = process.env.PETRI_LOCAL_DATA_DIR || process.cwd();
+          const st = require('fs').statfsSync(dataDir);
+          return st.bavail * st.bsize;
+        } catch {
+          return null;
+        }
+      };
       app.get('/api/health', (_req, res) => {
         let dbOk = false;
         try {
           dbOk = Boolean(db.prepare('SELECT 1').get());
         } catch {}
+        const writeOk = writeProbeOk();
+        const freeBytes = diskFreeBytes();
+        const diskOk = freeBytes === null ? null : freeBytes > 200 * 1024 * 1024; // <200MB 判红
+        const routeFailures = [...routeLoadFailures];
+        const readiness = dbOk && writeOk && routeFailures.length === 0 && diskOk !== false;
         // BLOCK-457 P3 — 实例身份三字段：Electron main 探活据此判定 attach（同
         // dataDir）/spawn（异源或旧版缺字段）。旧版后端无这三字段 → 身份无法核实
         // → 一律不 attach（宁 spawn 不误认领）。
@@ -23,12 +59,16 @@ module.exports = async function registerRoutes(app) {
         // A5 C 先行：supervisor 观测细节只读取值（零控制面），additive 字段。
         const { supervisorHealthShape } = require('../helpers/external-supervisor');
         res.json({
-          ...buildHealthShape({ service: 'petri-r', readiness: dbOk, details: { db_ok: dbOk } }),
+          ...buildHealthShape({ service: 'petri-r', readiness, details: { db_ok: dbOk, write_probe_ok: writeOk } }),
           supervisorSnapshot: supervisorHealthShape().details,
           // 原 server-main legacy health 面字段，去重后并入唯一注册点（运维/探针可见）。
           permissionGateDegraded: process.env.PETRI_PERMISSION_GATE_DEGRADED === '1',
           version,
           db_ok: dbOk,
+          write_probe_ok: writeOk,
+          disk_free_bytes: freeBytes,
+          disk_ok: diskOk,
+          route_load_failures: routeFailures,
           instanceId: process.env.PETRI_INSTANCE_ID || null,
           pid: process.pid,
           dataDir: process.env.PETRI_LOCAL_DATA_DIR || null,
@@ -37,6 +77,15 @@ module.exports = async function registerRoutes(app) {
     }],
     // Web-only 路由已移除（desktop 前端/copilot 不调用）：ai-report、ai-review、
     // analytics、admin-ops、admin-compute、admin-users、observability。
+    // W5-12（repair-roadmap-2026-12-07）排水端点：主进程关停前先调它——后端走
+    // connection.js 退出收敛（checkpoint(TRUNCATE)+close）再 exit，Windows 上不再被
+    // TerminateProcess 硬杀跳过收尾。响应先落、100ms 后自退（排在既有 will-quit 收敛链上）。
+    ['Drain shutdown', () => {
+      app.post('/api/_internal/shutdown', (_req, res) => {
+        res.json({ ok: true, draining: true });
+        setTimeout(() => process.exit(0), 150);
+      });
+    }],
     // G0-RS-P4R baseline capture; self-disables unless PETRI_PERF_PROBE=1.
     ['Perf probe', () => require('./perf-probe')(app)],
     // BLOCK-223 — 退出摘要只读面（运行/排队 tool_jobs、pending 审批、运行中任务、后台进程）
@@ -129,6 +178,12 @@ module.exports = async function registerRoutes(app) {
       await fn();
     } catch (e) {
       console.warn(`[routes] ${name} failed: ${e && e.message}`);
+      // W5-10：失败不再只 warn——进 routeLoadFailures，/api/health 暴露并把
+      // readiness 翻 false（主进程探活据 payload.readiness 判真就绪，见 waitForBackendHealthy）。
+      routeLoadFailures.push({ name, message: String((e && e.message) || e) });
     }
   }
 };
+
+// W5-10：供测试与诊断面读取（同进程单例语义）。
+module.exports._routeLoadFailures = routeLoadFailures;

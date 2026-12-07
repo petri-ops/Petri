@@ -34,20 +34,52 @@ function createCrashGuard({ app, crashReporter, isTestInstance = false }) {
     simulated: false,
   };
 
-  const healthFile = () => path.join(app.getPath('userData'), 'session-health.json');
+  const healthDir = () => path.join(app.getPath('userData'), 'session-health');
+  // W5-15（2026-12-07）：文件标识=per-instance uuid（同一进程可多次 createCrashGuard
+  // 模拟重启，pid 不唯一；真实多实例并发也互不覆盖）。
+  const instanceId = require('node:crypto').randomUUID();
+  const healthFile = () => path.join(healthDir(), `session-${instanceId}.json`);
 
   function readPrevious() {
+    // W5-15：扫描目录内**其他实例**的残留记录：任一 cleanExit!==true 即 uncleanExit；
+    // 残留超 30 天修剪（对应进程几乎不可能还在）。旧单文件形态会被第二实例覆盖
+    //（掩盖第一实例崩溃/伪造已收尾），此形态根治。
+    const dir = healthDir();
+    let rows = [];
     try {
-      return JSON.parse(fs.readFileSync(healthFile(), 'utf8'));
+      rows = fs.readdirSync(dir)
+        .filter((name) => /^session-[0-9a-f-]{36}\.json$/.test(name))
+        .map((name) => {
+          try {
+            return { ...JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')), file: name };
+          } catch {
+            return null;
+          }
+        })
+        .filter(Boolean);
     } catch {
-      return null;
+      rows = [];
     }
+    const others = rows.filter((r) => r.instanceId !== instanceId);
+    // 修剪：30 天前的残留
+    const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+    for (const row of others) {
+      const startedAtMs = Date.parse(row.startedAt || '');
+      if (Number.isFinite(startedAtMs) && startedAtMs < cutoff) {
+        try { fs.unlinkSync(path.join(dir, row.file)); } catch { /* 修剪失败不阻断 */ }
+      }
+    }
+    const unclean = others.filter((r) => r.cleanExit !== true);
+    if (unclean.length === 0) return null;
+    // 汇总最近一条未收尾记录（多实例并发崩溃场景取最新 startedAt）
+    const latest = unclean.sort((a, b) => String(b.startedAt || '').localeCompare(String(a.startedAt || '')))[0];
+    return { cleanExit: false, startedAt: latest.startedAt, pid: latest.pid };
   }
 
   function writeHealth(payload) {
     try {
-      fs.mkdirSync(path.dirname(healthFile()), { recursive: true });
-      fs.writeFileSync(healthFile(), JSON.stringify(payload));
+      fs.mkdirSync(healthDir(), { recursive: true });
+      fs.writeFileSync(healthFile(), JSON.stringify({ instanceId, pid: process.pid, ...payload }));
     } catch {
       // 健康记录失败不阻塞启动。
     }
@@ -83,6 +115,7 @@ function createCrashGuard({ app, crashReporter, isTestInstance = false }) {
         companyName: 'Petri',
       });
     } catch {}
+    pruneDumps();
     status = {
       ...evaluateSessionHealth(readPrevious(), listDumps()),
       crashDumpsDir: app.getPath('crashDumps'),
@@ -90,6 +123,32 @@ function createCrashGuard({ app, crashReporter, isTestInstance = false }) {
     };
     sessionStartedAt = new Date().toISOString();
     writeHealth({ startedAt: sessionStartedAt, cleanExit: false });
+  }
+
+  /**
+   * W5-17（repair-roadmap-2026-12-07）minidump 清理：此前只列不删（.dmp 无限累积）。
+   * 保留最新 MINIDUMP_KEEP 份，更旧的原地删除；失败不阻断启动。
+   */
+  function pruneDumps({ keep = 10 } = {}) {
+    try {
+      const dir = app.getPath('crashDumps');
+      const dumps = fs.readdirSync(dir)
+        .filter((name) => /\.dmp$/i.test(name))
+        .map((name) => {
+          try {
+            return { name, mtime: fs.statSync(path.join(dir, name)).mtimeMs };
+          } catch {
+            return null;
+          }
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.mtime - a.mtime);
+      for (const stale of dumps.slice(keep)) {
+        try { fs.unlinkSync(path.join(dir, stale.name)); } catch { /* 单文件失败不阻断 */ }
+      }
+    } catch {
+      // 目录缺席（无崩溃发生）正常。
+    }
   }
 
   function markCleanExit() {

@@ -131,6 +131,17 @@ function markBackendAttached(port) {
 // ── startRServer (with supervisor) ─────────────────────────────
 const rServerSupervisor = createOwnedBackendSupervisor({
   name: "petri-server",
+  // W5-12（repair-roadmap-2026-12-07）关停排水：shutdown 先调后端排水端点
+  //（checkpoint+close 再自退，Windows 上不再被 TerminateProcess 硬杀跳过收尾），
+  // drainTimeoutMs 后仍存活才回退 kill。端点缺席（旧版后端）→ drain 失败即走 kill。
+  drainFn: async () => {
+    const port = Number(process.env.R_SERVER_PORT) || 3001;
+    await fetch(`http://127.0.0.1:${port}/api/_internal/shutdown`, {
+      method: "POST",
+      signal: AbortSignal.timeout(2000),
+    });
+  },
+  drainTimeoutMs: 4000,
   // BLOCK-457 P2 — 77 = port-guard 的 PORT_IN_USE_EXIT_CODE（core/petri-server/
   // port-guard.js 契约值；不在 src 引 core——R5 主进程禁引后端，以数字+注释对账，
   // test/block457-bind-first.test.mjs C1 双向钉住该值）。
