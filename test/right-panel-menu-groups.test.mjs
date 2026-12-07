@@ -18,7 +18,9 @@ const css = read('frontend/src/components/desktop/titlebar/ColumnizedTitleBar.mo
 test('HK-01-1：四组定义覆盖所有 core 面板 + 2 host 项', () => {
   assert.match(title, /MENU_GROUPS/);
   const ids = [...registry.matchAll(/coreSurface\('(\w+)'/g)].map((m) => m[1]);
-  assert.ok(ids.length >= 15, `core 面板应 ≥15（实际 ${ids.length}）`);
+  // W3-06（2026-12-07 下界随事实更新 15→14）：item90 阶段二移除 result-studio core
+  // 面板（RS 产品面退役，owner 授权）——现注册 14 个 core 面板；下界仍防误删。
+  assert.ok(ids.length >= 14, `core 面板应 ≥14（实际 ${ids.length}）`);
   for (const group of ['主工作区', '分析治理', '审计证据', '环境入口']) {
     assert.match(title, new RegExp(group));
   }
