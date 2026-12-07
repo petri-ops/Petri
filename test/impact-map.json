@@ -10676,6 +10676,16 @@
       ]
     },
     {
+      "id": "w2-sec-hotfix",
+      "note": "W2-SEC-HOTFIX（审查批次 2：逐工具审批静默失效闭合、ip-geo 默认零出网、默认预设对齐、whisper SHA-256 真值回填）的证据目录登记。证据 acceptance/w2-sec-hotfix/。",
+      "patterns": [
+        "acceptance/w2-sec-hotfix/**"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
       "id": "settings-panel-neighborhood",
       "note": "W1-05 设置面板邻域（目录前缀映射先行）：设置面板任一文件改动即跑其契约与邻域用例。UI-752/753 的三条红（block201 分区清单、ui705 更新入口、speech 导航清单）都是「改了面板源码但既有规则只按文件名选中测试」漏跑的——同一教训第三次出现即转机械门。全域目录前缀映射与覆盖棘轮（unmappedTests 114）清零仍在 W3 推进。",
       "patterns": [
