@@ -34,9 +34,11 @@ module.exports = function registerBrowserConnector(app) {
   });
 
   app.post('/api/browser-connector/act', json, async (req, res) => {
-    if (!requireUser(req, res)) return;
+    const userId = requireUser(req, res);
+    if (!userId) return;
     try {
-      res.json(await tools.browser_act(req.body || {}));
+      // W7-14 — 标记 REST 语义并传身份，令 mutating 走 ackToken 验真门。
+      res.json(await tools.browser_act(req.body || {}, { rest: true, userId }));
     } catch (error) {
       res.status(500).json({ ok: false, error: 'browser_act_failed', message: String(error && error.message || error) });
     }

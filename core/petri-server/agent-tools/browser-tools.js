@@ -82,11 +82,50 @@ async function browser_connect(args = {}) {
 // 同一套协议（同 tool_jobs 表 / 同 ackToken 语义），只对 mutating 动作设门。
 const BROWSER_MUTATING_ACTIONS = new Set(['click', 'fill']);
 
+/**
+ * W7-14 — REST 直调面的 ackToken 验真（只验证、不新增签发面）。
+ * agent 链由 ensureControlConfirmation 签发 token；REST 面收到 click/fill 时必须
+ * 带 confirm:true + 该 token，按 userId-only scope 查 tool_jobs 验真（刻意不带
+ * conversationId key——带 undefined 会触发 scope 的 hasOwnProperty 分支把 agent
+ * 会话态 token 全拒）。无 token/错 token 一律拒绝，堵住「任意字符串即放行」。
+ */
+function verifyRestAckToken(token, userId) {
+  if (!token || typeof token !== 'string') return { ok: false, error: 'ack_token_required' };
+  let dbMod;
+  try { dbMod = require('../db'); } catch {
+    return { ok: false, error: 'approval_invalid', message: '审批台账不可用，拒绝 REST 写操作' };
+  }
+  const job = dbMod.getToolJobByAckToken(token, { userId });
+  if (!job || job.tool_id !== 'browser_act') return { ok: false, error: 'approval_invalid' };
+  if (job.ack_status === 'rejected') return { ok: false, error: 'user_rejected' };
+  if (job.ack_status !== 'approved') return { ok: false, error: 'approval_pending' };
+  return { ok: true, jobId: job.id };
+}
+
 async function browser_act(args = {}, ctx = {}) {
   const action = String(args.action || '');
-  // 只在「agent 工具调用」语义下设审批门（有 ctx 身份）；REST 直调面
-  // （/api/browser-connector/act，面板/实机 flow 用）保持原语义：调用方自带 ackToken，
-  // 由 connector 层校验存在性——它不承担签发职责，也不应在无 DB 环境触库。
+  // REST 直调面（/api/browser-connector/act）现在必须经 W7-14 验真门：
+  // 只读动作（navigate/read_text/screenshot）不受影响；click/fill 必须带
+  // agent 链签发的 ackToken + confirm:true，验真后才交给 connector。
+  const isRestCall = Boolean(ctx && ctx.rest === true);
+  if (BROWSER_MUTATING_ACTIONS.has(action) && isRestCall) {
+    if (args.confirm !== true) {
+      return { ok: false, error: 'ack_token_required', hint: 'REST mutating 动作需 confirm:true + agent 链签发的 ackToken' };
+    }
+    const checked = verifyRestAckToken(args.ackToken, ctx.userId);
+    if (!checked.ok) return checked;
+    const result = await connector.act(args, currentTransport());
+    try {
+      require('../db').updateToolJob(checked.jobId, {
+        status: result && result.ok === false ? 'failed' : 'done',
+        resultJson: result,
+        completedAt: new Date().toISOString(),
+        error: result && result.ok === false ? (result.error || 'failed') : null,
+      });
+    } catch { /* 审计回写失败不影响结果返回 */ }
+    return result;
+  }
+  // agent 工具调用语义（有身份 ctx）沿用 ensureControlConfirmation 两段式审批。
   const isAgentCall = Boolean(ctx && (ctx.userId || ctx.conversationId));
   if (BROWSER_MUTATING_ACTIONS.has(action) && isAgentCall) {
     // 惰性 require：模块加载期不得绑定 DB（测试/工具脚本可无 schema）；只读动作完全不触库

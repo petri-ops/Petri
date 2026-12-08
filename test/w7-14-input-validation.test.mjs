@@ -34,12 +34,57 @@ test('W7-14-2 browser-connector：assertPublicUrl 用策略单源 parseTargetUrl
   }
 });
 
-test('W7-14-3 REST browser 面：ackToken 边界如实登记（REST 直调不承担签发）', () => {
+test('W7-14-3 REST browser 面：mutating 验真门已落地（复用 agent 签发，不新增签发面）', () => {
   const helper = read('core/petri-server/helpers/browser-connector.js');
   const tools = read('core/petri-server/agent-tools/browser-tools.js');
-  // mutating 门仍要求 ackToken 存在；验真在 agent 调用链（ensureControlConfirmation），
-  // REST 直调的签发/验真缺口如实登记为产品裁决项，不在本批偷改契约。
+  const route = read('core/petri-server/routes/browser-connector.js');
+  // helper 层 ackToken 存在性门保留（第一道）；agent 链 ensureControlConfirmation 保留；
+  // REST 面新增 verifyRestAckToken 验真（只验证、不签发）。
   assert.match(helper, /mutating && !params\.ackToken/);
   assert.match(tools, /ensureControlConfirmation/);
-  assert.match(tools, /REST 直调面/);
+  assert.match(tools, /verifyRestAckToken/);
+  assert.match(tools, /getToolJobByAckToken\(token, \{ userId \}\)/);
+  assert.match(route, /\{ rest: true, userId \}/);
+});
+
+test('W7-14-4 REST mutating：无 confirm/错 token 拒绝，agent 签发 token 验真放行', async () => {
+  const ROOT2 = ROOT;
+  const dbPath = require.resolve(path.join(ROOT2, 'core/petri-server/db.js'));
+  const toolsPath = require.resolve(path.join(ROOT2, 'core/petri-server/agent-tools/browser-tools.js'));
+  const savedDb = require.cache[dbPath];
+  const savedTools = require.cache[toolsPath];
+  const token = 'agent-issued-ack-token';
+  require.cache[dbPath] = {
+    id: dbPath, filename: dbPath, loaded: true, exports: {
+      getToolJobByAckToken: (t, scope) => {
+        if (t !== token || scope.userId !== 'local-user') return null;
+        return { id: 'tj-1', tool_id: 'browser_act', ack_status: 'approved' };
+      },
+      updateToolJob: () => {},
+    },
+  };
+  delete require.cache[toolsPath];
+  try {
+    const tools = require(toolsPath);
+    // 无 confirm → 拒绝（保持既有 ack_token_required 契约）
+    const noConfirm = await tools.browser_act({ action: 'click', selector: '#go', ackToken: token }, { rest: true, userId: 'local-user' });
+    assert.equal(noConfirm.ok, false);
+    assert.equal(noConfirm.error, 'ack_token_required');
+    // 任意 token → 拒绝
+    const bad = await tools.browser_act({ action: 'click', confirm: true, ackToken: 'arbitrary' }, { rest: true, userId: 'local-user' });
+    assert.equal(bad.ok, false);
+    assert.equal(bad.error, 'approval_invalid');
+    // 换用户 → 拒绝
+    const other = await tools.browser_act({ action: 'fill', confirm: true, ackToken: token }, { rest: true, userId: 'other' });
+    assert.equal(other.ok, false);
+    assert.equal(other.error, 'approval_invalid');
+    // 验真通过 → 走到 connector（无 transport → transport_unavailable，证明已过审批门）
+    const ok = await tools.browser_act({ action: 'click', confirm: true, ackToken: token }, { rest: true, userId: 'local-user' });
+    // 已过审批门 → 落到 connector 会话门（无 session → browser_not_connected；
+    // 若是审批拒绝会是 approval_invalid / ack_token_required）
+    assert.equal(ok.error, 'browser_not_connected', `应已过审批门，实际=${JSON.stringify(ok)}`);
+  } finally {
+    if (savedDb) require.cache[dbPath] = savedDb; else delete require.cache[dbPath];
+    if (savedTools) require.cache[toolsPath] = savedTools; else delete require.cache[toolsPath];
+  }
 });
