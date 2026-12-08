@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 681,
-    "lastUpdated": "2026-12-07",
-    "managedMarkdown": 663
+    "documentCount": 682,
+    "lastUpdated": "2026-12-08",
+    "managedMarkdown": 664
   },
   "documents": [
     {
@@ -14191,6 +14191,23 @@
       "notes": "2026-12-06 全项目只读审查的修复与优化总计划（151 项 + 12 项已清偿，W1–W11 + G1 余项批次）；用户 2026-12-07「开整 不用问我都是行」= 8 项裁决全批。批次执行序以 §1 为准；G1 六序与 B/C 类等裁决仍以 remaining-work-plan / G1 EXECUTION-PLAN 为准。"
     },
     {
+      "id": "HANDOFF-W7-SECURITY-2026-12-08",
+      "path": "docs/HANDOFF-W7-SECURITY-2026-12-08.md",
+      "kind": "handoff",
+      "status": "reference",
+      "canonical": false,
+      "truthDomain": "w7-security-handoff-2026-12-08",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-08",
+      "tags": [
+        "handoff",
+        "w7",
+        "security"
+      ],
+      "notes": "W7 安全加固换 Agent 交接快照（2026-12-08）；含分支/tag/进度/剩余项/关键文件索引。快照性文档，状态以 AUDIT-LOG 与 repair-roadmap §W7 为准。"
+    },
+    {
       "id": "PROJECT-REVIEW-2026-12-06",
       "path": "docs/petri-project-review-2026-12-06.md",
       "kind": "audit",
@@ -14208,5 +14225,5 @@
       "notes": "全项目只读审查报告（十角度 + 深挖 8.0–8.11；8.0 为对首轮的更正）。结论逐项由 docs/repair-roadmap-2026-12-07.md 承接；MAIN-GREEN-FIRST-AID（W0 批）已清偿部分见该计划 §2。"
     }
   ],
-  "lastUpdated": "2026-12-07"
+  "lastUpdated": "2026-12-08"
 }

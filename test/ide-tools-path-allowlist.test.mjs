@@ -6,6 +6,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import os from 'node:os';
@@ -87,4 +88,21 @@ test('allowedRoots includes cwd and tmpdir', () => {
   assert.ok(roots.length >= 2);
   assert.ok(roots.some((r) => r === process.cwd()));
   assert.ok(roots.some((r) => r === os.tmpdir()));
+});
+
+test('W7-04 symlink escape is rejected (realpath outside allowlist root)', () => {
+  // tmpdir 是白名单根；在工作区内建临时目录做「逃逸出去」的目标，
+  // 再用 tmpdir 内的 symlink 指向它 —— realpath 会落到 cwd 之外。
+  const ws = fs.mkdtempSync(path.join(process.cwd(), 'w7-04-allow-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-w7-04-allow-'));
+  fs.writeFileSync(path.join(ws, 'secret.txt'), 'secret');
+  try {
+    fs.symlinkSync(ws, path.join(root, 'link'), 'junction');
+    const result = allowlist.resolveAllowlisted(path.join(root, 'link', 'secret.txt'));
+    assert.equal(result.ok, false, 'symlink pointing outside allowlist root must be rejected');
+    assert.match(result.reason, /symlink escape|allowlist|safe|resolve under/i);
+  } finally {
+    fs.rmSync(ws, { recursive: true, force: true });
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });

@@ -80,8 +80,18 @@ function validateBlendOp({ workspaceRoot, blendPath, op, payload }) {
       }
     }
   }
-  if (op === 'render' && (!payload || !payload.outputPath)) {
-    return { ok: false, code: 'payload_invalid', message: 'render 需要 payload.outputPath（workspace 相对，png）' };
+  if (op === 'render') {
+    if (!payload || !payload.outputPath) {
+      return { ok: false, code: 'payload_invalid', message: 'render 需要 payload.outputPath（workspace 相对，png）' };
+    }
+    // W7-04（2026-12-08 根修）：outputPath 必须留在 workspaceRoot 内（fail-closed，防逃逸）。
+    // 必须在 validate 阶段拒绝——buildExpr 返回错误对象无法被 runBlendOp 当 expr 用，
+    // 且能力探针在后，越界路径不得等到 Blender 在场才被发现。
+    const resolvedOut = path.resolve(workspaceRoot, String(payload.outputPath));
+    const normalizedWsRoot = path.resolve(workspaceRoot);
+    if (!resolvedOut.startsWith(normalizedWsRoot + path.sep) && resolvedOut !== normalizedWsRoot) {
+      return { ok: false, code: 'render_output_path_out_of_bounds', message: `render outputPath 超出工作区：${payload.outputPath}` };
+    }
   }
   return { ok: true, blendPath: rel, op, payload: payload || {}, sourceSha256: sha256(fs.readFileSync(resolved)) };
 }
@@ -112,14 +122,8 @@ function buildExpr(op, payload, workspaceRoot) {
   }
   // render：指定输出 png + 渲染一帧（outputPath 为 workspace 相对 → 转绝对传 Blender；
   // Blender 以 .blend 所在目录为 CWD，相对路径会写错位置）
-  // W7-04（2026-12-07）：输出路径必须留在 workspaceRoot 内（fail-closed，防逃逸——
-  // 此前仅做 payload.outputPath 非空检查，`../../` 可越出工作区写任意路径）。
-  const resolvedOut = path.resolve(workspaceRoot, String(payload.outputPath));
-  const normalizedWsRoot = path.resolve(workspaceRoot);
-  if (!resolvedOut.startsWith(normalizedWsRoot + path.sep) && resolvedOut !== normalizedWsRoot) {
-    return { ok: false, code: 'render_output_path_out_of_bounds', message: `render outputPath 超出工作区：${payload.outputPath}` };
-  }
-  const out = JSON.stringify(resolvedOut);
+  // W7-04：边界校验在 validateBlendOp 完成（fail-closed 先于能力探针）；此处只做转换。
+  const out = JSON.stringify(path.resolve(workspaceRoot, String(payload.outputPath)));
   return [
     'import bpy',
     `bpy.context.scene.render.filepath = ${out}`,

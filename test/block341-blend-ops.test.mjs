@@ -58,3 +58,23 @@ test('BLOCK-341 P5 runBlendOp：Blender 在场 → inspect 真跑；缺席 → �
     assert.equal(r.code, 'capability_unavailable');
   }
 });
+
+test('W7-04 render outputPath 越界：validateBlendOp 必须 fail-closed（先于能力探针）', () => {
+  const ws = tempWorkspace({ 'scene.blend': 'fake-blend-bytes' });
+  const escape = validateBlendOp({
+    workspaceRoot: ws,
+    blendPath: 'scene.blend',
+    op: 'render',
+    payload: { outputPath: '../../outside.png' },
+  });
+  assert.equal(escape.ok, false);
+  assert.equal(escape.code, 'render_output_path_out_of_bounds');
+  assert.match(escape.message, /outputPath/);
+  const inside = validateBlendOp({
+    workspaceRoot: ws,
+    blendPath: 'scene.blend',
+    op: 'render',
+    payload: { outputPath: 'renders/frame.png' },
+  });
+  assert.equal(inside.ok, true);
+});
