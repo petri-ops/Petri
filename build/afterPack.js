@@ -3,8 +3,13 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const os = require('os');
 
+// W6-10（repair-roadmap-2026-12-07）：修正 electron-builder Arch 枚举映射——
+// 原表 { 0:'x64', 1:'ia32' } 与 electron-builder 实际枚举**对调了 x64/ia32**：
+// Arch.ia32=0, Arch.x64=1（electron-builder 源码 Arch enum）。v0.0.5 x64 构建的
+// g0-build-subject.json 录成 architecture:"ia32" 即此因。映射表改正 + 增加
+// 字符串直通（electron-builder ≥24 实际传字符串 arch 名，数字路径为旧版兜底）。
 function normalizeBuilderArch(arch) {
-  return ({ 0: 'x64', 1: 'ia32', 2: 'armv7l', 3: 'arm64', 4: 'universal' })[arch]
+  return ({ 0: 'ia32', 1: 'x64', 2: 'armv7l', 3: 'arm64', 4: 'universal' })[arch]
     || String(arch);
 }
 
@@ -56,6 +61,18 @@ function assertPackagedCoreDeps({ resourcesDir, projectDir, fsMod = fs } = {}) {
       + '先修 scripts/install-core-deps.mjs 的安装链（CI 日志 grep install-core-deps）；'
       + '如确需跳过安装设 PETRI_SKIP_CORE_INSTALL=1 走预装通道。',
     );
+  }
+
+  // W6-09（repair-roadmap-2026-12-07）：入口可解析断言——此前只做「目录存在性」，
+  // 不检查 core/petri-server 的主入口（server.js）是否真实存在于打包产物内。
+  // 首次启动 require 入口失败=整域死。同断言 core/shared-backend 入口。
+  const coreEntrypoint = path.join(resourcesDir, 'core', 'petri-server', 'server.js');
+  if (!fsMod.existsSync(coreEntrypoint)) {
+    throw new Error(`[afterPack] core 入口缺失（fail-closed）：${coreEntrypoint} 不存在——打包产物不完整`);
+  }
+  const sbEntrypoint = path.join(resourcesDir, 'core', 'shared-backend', 'index.js');
+  if (!fsMod.existsSync(sbEntrypoint)) {
+    throw new Error(`[afterPack] shared-backend 入口缺失（fail-closed）：${sbEntrypoint} 不存在`);
   }
 }
 
@@ -371,7 +388,8 @@ exports.default = async function afterPack(context) {
       }
     }
   }
-  for (const server of ['petri-server', 'py-server']) {
+  // W6-11（2026-12-07）：py-server 已摘除（阶段 3 去 Python 后端），循环收窄到 petri-server
+  for (const server of ['petri-server']) {
     const target = path.join(
       resourcesDir,
       'core',
@@ -402,7 +420,8 @@ exports.default = async function afterPack(context) {
   // BLOCK-353 — 解出的 asar node_modules 原生副本可能与打包运行时 ABI 不一致
   //（builder 原生重建存在缓存跳过），用 core 内刚复制的已知 Electron-ABI 副本覆盖
   //（解出树是后端 require 的祖先链，会遮蔽 core 副本——必须就地替换）。
-  for (const server of ['petri-server', 'py-server']) {
+  // W6-11：py-server 循环已收窄到 petri-server。
+  for (const server of ['petri-server']) {
     const knownGood = path.join(
       resourcesDir,
       'core',
@@ -471,6 +490,14 @@ exports.default = async function afterPack(context) {
   // 会在后续签名阶段覆盖它，不影响正式签名链。
   const asarMod = require('@electron/asar');
   const asarPath = path.join(resourcesDir, 'app.asar');
+  // W6-07（2026-12-07）：重打前清 app.asar.unpacked 残留——electron-builder 上轮
+  // 写入的 unpacked 树（含可能过时的 .node/.dll 副本）会在本轮 createPackageWithOptions
+  // 时与新 unpack 面叠加，残留副本掩盖「新版 DLL 漏解包」的真红（v0.0.5 实案：
+  // onnxruntime.dll packed 但 .unpacked 里残留上轮副本掩盖了缺陷）。
+  const unpackedDir = path.join(resourcesDir, 'app.asar.unpacked');
+  if (fs.existsSync(unpackedDir)) {
+    fs.rmSync(unpackedDir, { recursive: true, force: true });
+  }
   const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'afterPack-asar-'));
   try {
     asarMod.extractAll(asarPath, staging);
@@ -487,7 +514,11 @@ exports.default = async function afterPack(context) {
     // staging，crawlfs 随即 ENOENT（本轮多轮 build=1 的真因）。
     // unpack 规则必须保留：builder 默认把 .node 放 app.asar.unpacked，重打包若
     // 丢掉该标记，主进程 require .node 会直接对 asar 内路径 dlopen 而失败。
-    await asarMod.createPackageWithOptions(staging, asarPath, { unpack: '**/*.node' });
+    // W6-07（2026-12-07）：unpack 从 '*.node' 扩到 '**/*.{node,dll,so,dylib,exe}'——
+    // 此前 onnxruntime.dll / winpty.dll / conpty.dll / sherpa-onnx-c-api.dll 等
+    // 原生 DLL 留在 asar 内 packed，dlopen 加载 .node 时 Windows DLL 搜索路径
+    // 找不到配套 DLL → 语音识别/终端 PTY/Sherpa ASR 运行时崩溃（审查实测面）。
+    await asarMod.createPackageWithOptions(staging, asarPath, { unpack: '**/*.{node,dll,so,dylib,exe}' });
   } finally {
     fs.rmSync(staging, { recursive: true, force: true });
   }

@@ -97,6 +97,11 @@ extraResources:
       - "!**/.DS_Store"
       - "!**/*.log"
       - "!**/test*"
+      # W6-08（2026-12-07）：core/petri-server/petri.db 是 gitignored 开发数据库，
+      # extraResources 复制时必须排除——出厂包带开发 DB = 开发数据泄漏+用户首启读到旧 schema
+      - "!**/*.db"
+      - "!**/*.db-wal"
+      - "!**/*.db-shm"
   - from: ./core/shared-backend
     to: core/shared-backend
     filter:

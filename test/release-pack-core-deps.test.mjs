@@ -83,6 +83,9 @@ test('HK-01-R2a：包内依赖完整性门——core 声明的依赖全在嵌套
       const ver = range.replace(/[^0-9.]/g, '') || '1.0.0';
       writeNestedPkg(resourcesDir, name, ver);
     }
+    fs.writeFileSync(path.join(resourcesDir, 'core', 'petri-server', 'server.js'), '// entry stub');
+    fs.mkdirSync(path.join(resourcesDir, 'core', 'shared-backend'), { recursive: true });
+    fs.writeFileSync(path.join(resourcesDir, 'core', 'shared-backend', 'index.js'), '// entry stub');
     assert.doesNotThrow(() => assertPackagedCoreDeps({ resourcesDir, projectDir }));
   } finally {
     fs.rmSync(resourcesDir, { recursive: true, force: true });
@@ -124,6 +127,9 @@ test('HK-01-R2c：resources/core/petri-server/node_modules 是唯一合法解析
     );
     fs.mkdirSync(path.join(resourcesDir, 'core', 'petri-server', 'node_modules', 'better-sqlite3'), { recursive: true });
     writeNestedPkg(resourcesDir, 'better-sqlite3', '12.11.1');
+    fs.writeFileSync(path.join(resourcesDir, 'core', 'petri-server', 'server.js'), '// entry stub');
+    fs.mkdirSync(path.join(resourcesDir, 'core', 'shared-backend'), { recursive: true });
+    fs.writeFileSync(path.join(resourcesDir, 'core', 'shared-backend', 'index.js'), '// entry stub');
     assert.doesNotThrow(() => assertPackagedCoreDeps({ resourcesDir, projectDir }));
   } finally {
     fs.rmSync(resourcesDir, { recursive: true, force: true });

@@ -56,8 +56,11 @@ test('packaged qualification rejects false completion and privacy leakage', () =
   assert.equal(leaked.checks.privacy, false);
 });
 
+// W6-10（2026-12-07）：electron-builder Arch 枚举实值 = ia32:0, x64:1, armv7l:2, arm64:3, universal:4
+// 原映射表对调了 x64/ia32（0 映射 'x64'），x64 构建被录成 "ia32"——v0.0.5 g0-build-subject.json 实案。
 test('electron-builder architecture enum is recorded without ambiguity', () => {
-  assert.equal(normalizeBuilderArch(0), 'x64');
+  assert.equal(normalizeBuilderArch(0), 'ia32', 'Arch.ia32 = 0');
+  assert.equal(normalizeBuilderArch(1), 'x64', 'Arch.x64 = 1');
   assert.equal(normalizeBuilderArch(3), 'arm64');
   assert.equal(normalizeBuilderArch(4), 'universal');
 });
