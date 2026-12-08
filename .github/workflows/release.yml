@@ -66,7 +66,11 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
           NOTARIZE_TEAM_ID: ${{ secrets.NOTARIZE_TEAM_ID }}
-        run: npm run build:mac
+        # W7-OUTBOX：electron-builder.yml publish.provider=github 会让 build 阶段
+        # 自动上传，但本步骤没有 GH_TOKEN → "GitHub Personal Access Token is not
+        # set" 使整个 build 红（DMG 已实际构建成功）。发布统一交给下面的
+        # softprops/action-gh-release 步骤，这里只构建。
+        run: npm run build:mac -- --publish never
 
       - name: Compute SHA-256
         run: shasum -a 256 dist/*.dmg > dist/SHA256SUMS-mac.txt

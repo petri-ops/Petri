@@ -61,7 +61,9 @@ jobs:
           npm --prefix frontend ci
 
       - name: Build Windows x64 NSIS
-        run: npm run build:win
+        # W7-OUTBOX：同 macOS release——build 阶段禁止 electron-builder 自动上传
+        #（无 GH_TOKEN 会红）；发布统一交给下面 gh release upload 步骤。
+        run: npm run build:win -- --publish never
 
       - name: Compute SHA-256
         shell: pwsh
