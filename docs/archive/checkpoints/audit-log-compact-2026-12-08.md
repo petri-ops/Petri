@@ -38,3 +38,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-08T15:07:10.452Z -->
 | 🏁 **W6-12 裁剪 + W6-23 来源钉死 + W6-15 版本 bump**：whisper GPU 142MB 裁剪（electron-builder files 排除）；更新链打包态来源钉死（PETRI_UPDATE_PACKAGED=1 拒 feed 覆盖）；版本 0.0.5→0.0.6 三源同步+测试锚随迁。W6-25 证书大后期。 | 2026-12-08 | W6-FINAL / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-08T15:51:26.434Z -->
+| 🏁 **W7 S 批 5 项收口（W7-04/05/06/07/12）**：W7-04 render outputPath 越界根修（validate 阶段 fail-closed，抓真 handoff 所述「未提交」实为已提交但原修复有 execFileSync 缺陷）+ symlink 逃逸回归；W7-05 决策 apiKey 明文→credential-store 密文（存量/env 迁移擦原文、清覆盖保留 provider）；W7-06 脱敏扩面（驼峰键/PEM/JWT/URL 口令，ackToken 不误伤）；W7-07 ASR 哈希回填实测基线+空/不符解包前拒绝；W7-12 Windows 0600 不生效写入诚实文档。closeout 22 门全绿；M/L 四项未开、tag 未 push。 | 2026-12-08 | W7-S / COMPLETED |
