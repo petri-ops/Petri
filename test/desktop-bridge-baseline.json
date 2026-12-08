@@ -1,0 +1,33 @@
+{
+  "_about": "W8-12 前端绕过 desktopBridge 直读 window.petri* 的存量棘轮；quality:arch 的 import 图门禁看不到 contextBridge 全局，故单列文本门。新增即红，修复后 --write 下调（只减不增）。",
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-08",
+  "total": 50,
+  "files": {
+    "frontend/src/components/backend/BackendStatusProvider.tsx": 1,
+    "frontend/src/components/copilot/extraRenderers.tsx": 2,
+    "frontend/src/components/copilot/gen-ui/compose/ComposeCard.tsx": 1,
+    "frontend/src/components/desktop/AppRailContext.tsx": 2,
+    "frontend/src/components/desktop/DesktopSettingsPanel/sections/DataManagement.tsx": 5,
+    "frontend/src/components/desktop/DesktopSettingsPanel/sections/ExportDiagnostic.tsx": 3,
+    "frontend/src/components/desktop/DesktopSettingsPanel/sections/HarnessEnvironment.tsx": 1,
+    "frontend/src/components/desktop/DesktopSettingsPanel/sections/LessonEvidencePanel.tsx": 2,
+    "frontend/src/components/desktop/DesktopSettingsPanel/sections/UpdateChecker.tsx": 1,
+    "frontend/src/components/desktop/DesktopSettingsPanel.tsx": 1,
+    "frontend/src/components/desktop/FolderPicker.tsx": 1,
+    "frontend/src/components/desktop/TestInstanceBadge.tsx": 2,
+    "frontend/src/components/desktop/titlebar/shared.tsx": 4,
+    "frontend/src/components/work-surface/PackSurfaceFrame.tsx": 1,
+    "frontend/src/components/workspace-panels/KnowledgeDocLibrary.tsx": 2,
+    "frontend/src/components/workspace-panels/LeftPanel.tsx": 2,
+    "frontend/src/hooks/useAutoUpdate.ts": 5,
+    "frontend/src/hooks/useStartupTimeline.ts": 2,
+    "frontend/src/lib/env.ts": 1,
+    "frontend/src/lib/projectionTerminalBridge.ts": 1,
+    "frontend/src/pages/home/useHomeCreateFlows.ts": 3,
+    "frontend/src/pages/home.tsx": 2,
+    "frontend/src/pages/project-workspace/RightFileTree.tsx": 1,
+    "frontend/src/pages/project-workspace/TerminalPanel.tsx": 3,
+    "frontend/src/pages/welcome.tsx": 1
+  }
+}

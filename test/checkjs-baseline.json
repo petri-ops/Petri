@@ -1,0 +1,10 @@
+{
+  "_about": "W8-11 后端关键模块 checkJs 错误数棘轮（db / agent-task-store 起）；冻结存量，新增即红，修复后 --write 下调。",
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-08",
+  "total": 131,
+  "targets": [
+    "core/petri-server/db.js",
+    "core/petri-server/agent-task-store.js"
+  ]
+}
