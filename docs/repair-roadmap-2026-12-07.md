@@ -246,6 +246,8 @@
 
 ### W9 前端体验与性能（M）
 
+> **进度（2026-12-08）**：14 项处理完毕。落地 12 项：W9-01/02/03/04/05/06/07/08/09/10/11/14（5 批，含 UI-754 台账）；W9-12（列表虚拟化）与 W9-13（无 i18n）按计划观察/维持。`npm run closeout` 27 门全绿。细节见 AUDIT-LOG 当日 W9 条目。
+
 - W9-01【优化】流式输出逐 delta 同步重渲染：每个增量都 `replaceRun` 并同步 `emit`，`SimpleChat.tsx`、整个左栏、中栏立刻重渲染，没有任何合帧。增量按帧合并后再 emit，或用 transition 更新。先量实际帧耗时（审查未实测）。
 - W9-02【优化】偏好读取没有共享缓存：7 个模块各自 `GET /api/user/prefs`；进一次 `/projects` 触发 `/api/data/projects` ×4。单一 prefs store。
 - W9-03【优化】`BackendStatusProvider` 的 context value 每次渲染新建，5 个消费文件每 5 秒跟着重渲染。`useMemo`，内容不变不 set。
