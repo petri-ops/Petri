@@ -26,3 +26,13 @@ test('HK-01-3：file backend 写 ai-credentials.json 0600', () => {
   assert.match(store, /mode:\s*0o600/);
   assert.match(store, /ai-credentials\.json/);
 });
+
+test('W7-12：Windows 0600 限额必须如实指向文档（不得称文件权限保护）', () => {
+  const atomic = fs.readFileSync(path.join(ROOT, 'core/shared-backend/atomic-file.js'), 'utf8');
+  const doc = fs.readFileSync(path.join(ROOT, 'docs/block-446-credential-file-encryption-plan.md'), 'utf8');
+  assert.match(atomic, /Windows 上无 0600 语义/);
+  assert.match(atomic, /W7-12/);
+  assert.match(doc, /## 10\. W7-12 诚实边界/);
+  assert.match(doc, /stat\.mode.*666/);
+  assert.match(doc, /BitLocker/);
+});

@@ -75,3 +75,24 @@
 - 已知他方 WIP：172 文件（frontend UI 面 + `core/petri-server/helpers/mcp-settings.js` + `core/petri-server/routes/ai-memory.js` + docs 矩阵文档）——**零触碰**；提交仅 stage 本包列名文件。
 - 后端为纯 helper 改动，无 dev 栈依赖；测试全部 node --test 直跑。
 - Jev：test:suggest 已跑（cloud 不可用 `http_error`，零建议如实登记，静态 impact-map 下限不受影响）。
+
+## 10. W7-12 诚实边界 — Windows 上 `mode: 0o600` 不提供文件级保护（2026-12-08）
+
+**事实**：本仓所有「密钥/凭据 0600」写法（`credential-store.js` 的 `ai-credentials.json`、
+`mcp-env-crypto.js` 的 `keys/mcp-env.key`、`ai-settings.json`、LLM transcript 等）在 Windows
+上不产生 POSIX 语义。`mode: 0o600` 由 Node 映射为可写属性，`stat.mode` 实测为 `666`；
+`core/shared-backend/atomic-file.js` 与 `credential-store.js` 在 `win32` 上显式跳过 `chmodSync`。
+**Windows 上没有任何逐文件 ACL 收紧代码，本仓不宣称凭据文件受 0600 保护。**
+
+**真实保护强度**：等于数据目录本身继承的 ACL。默认目录为
+`$PETRI_LOCAL_DATA_DIR`（未设时 `~/Documents/Petri-Local`），由当前 Windows 用户档与
+目录继承权限决定；同一 Windows 账户下进程可读改写。加密本身（`enc:v1:` AES-256-GCM）
+仍然生效——「零明文落盘」成立，但「仅 owner 可读的文件权限」在 Windows 不成立。
+
+**用户建议（手写，不经代码自动改 ACL）**：把数据目录放在仅本人账户可访问的目录
+（NTFS ACL 只允许本人 + SYSTEM/Administrators），不要放到共享目录 / 同步盘公开文件夹；
+需要更强隔离时使用独立 Windows 账户或 BitLocker。
+
+**代码层表述纪律**：`atomic-file.js`/`credential-store.js` 的 `0600` 注释指 POSIX 平台；
+Windows 上只在「继承 ACL + 落盘加密」意义上成立，不得在发布说明/UI/文档中写成
+「0600 文件权限保护」。`W7-12` 显式收紧 ACL 属后续可选项，本批选「文档如实说明」路径。

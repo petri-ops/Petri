@@ -24,7 +24,8 @@ const path = require('path');
  * @param {string} file 目标绝对路径
  * @param {unknown} value 可 JSON 序列化值
  * @param {{ mode?: number, trailingNewline?: boolean, indent?: number }} [opts]
- *   mode: POSIX 权限位（Windows 上为最佳努力，见 W7-12 限额声明）
+ *   mode: POSIX 权限位（Windows 上无 0600 语义，仅为最佳努力；
+ *         诚实边界见 docs/block-446-credential-file-encryption-plan.md §10 / W7-12）
  */
 function atomicWriteJson(file, value, opts = {}) {
   const { mode = null, trailingNewline = false, indent = 2 } = opts;
