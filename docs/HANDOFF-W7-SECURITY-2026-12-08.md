@@ -1,6 +1,8 @@
 # 交接文档 — W7 安全加固进行中（换 Agent）
 
-> **2026-12-08 最终收口**：W7 全 14 项完成。M/L 四项已交付——W7-03 `c056f4cf1`（R/Python/PTY env 剥离）、W7-08 `03f0bca49`（出网点收敛）、W7-09 `700c73468`（safeStorage 评估诚实收口）、W7-14 `cd83ce11e`（MCP 策略门 + browser URL 单源）；台账 `cd83ce11e` 之后的收口回写见 AUDIT-LOG / roadmap §W7。整批 closeout 22 门全 PASS；v0.0.6 tag 仍未 push（待用户发令）。W7-09 的 safeStorage 接入与 W7-14 的 REST ackToken 签发属后续架构/产品裁决项，未擅自扩做。
+> **2026-12-08 发版收尾**：v0.0.6 tag 已按用户裁决重锚到 `521fec197`（含 W7 全 14 项修复）并 push，远端核验一致。**交接事实纠正**：三个 workflow 均无 tag-push 触发器，「push tag 触发 CI 构建出包」不成立；出包需手动 `gh workflow run desktop-release-windows`/`desktop-release-macos`。下文 §1 表格与 §7 提示中的「未 push」为交接时点快照，现状以 AUDIT-LOG / roadmap §W7 为准。
+
+> **2026-12-08 最终收口**：W7 全 14 项完成。M/L 四项已交付——W7-03 `c056f4cf1`（R/Python/PTY env 剥离）、W7-08 `03f0bca49`（出网点收敛）、W7-09 `700c73468`（safeStorage 评估诚实收口）、W7-14 `cd83ce11e`（MCP 策略门 + browser URL 单源）；台账 `cd83ce11e` 之后的收口回写见 AUDIT-LOG / roadmap §W7。整批 closeout 22 门全 PASS。W7-09 的 safeStorage 接入与 W7-14 的 REST ackToken 签发属后续架构/产品裁决项，未擅自扩做。
 
 > **2026-12-08 接手 Agent 收口更新**：S 批 5 项已全部完成并提交（W7-04 `c0bf1305f` /
 > W7-05 `d5d327bad` / W7-06 `47ac37ee8` / W7-07 `5d499298d` / W7-12 `c0ebb0d75`）。

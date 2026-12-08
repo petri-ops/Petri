@@ -202,7 +202,7 @@
 > M/L 四项 `c056f4cf1`（W7-03）/`03f0bca49`（W7-08）/`700c73468`（W7-09 评估收口）/`cd83ce11e`（W7-14）。
 > W7-09 按评估结论以诚实边界文档收口（safeStorage 在 backend 子进程架构不可达，不伪造接入）。
 > W7-14 REST mutating ackToken 签发边界如实登记为产品裁决项（agent 链已验真）。
-> 整批 closeout 22 门全 PASS；v0.0.6 tag 已创建未 push（push 触发 CI 构建，待用户发令）。
+> 整批 closeout 22 门全 PASS。v0.0.6 tag 已按用户裁决重锚到 `521fec197`（含 W7 修复）并 push 到远端（2026-12-08）。注：三个 workflow 无 tag-push 触发器，push tag 不自动出包；出包需手动 `gh workflow run desktop-release-windows`/`desktop-release-macos`。
 
 - W7-01【修复】本地 REST 没有真正的鉴权：中间件恒放行管理员，`desktop-local` 只是前端常量，本机任意进程可全量调用（含终端与隧道配置面）。变更类路由统一要求每实例随机 token，机制已有。
 - W7-02【修复】移动网关默认 `0.0.0.0` 明文 HTTP，会话无过期，且挂载全量路由含管理面。默认收敛为回环；会话加绝对过期；移动实例不挂 `mobile-admin`。
