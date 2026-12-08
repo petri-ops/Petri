@@ -14,8 +14,8 @@
       "wave": "A",
       "module": "W-03",
       "lines": 133,
-      "bytes": 5786,
-      "sha256": "dfbb61c1f0e33bbd4bffb01fca5e63ac32f06cc148020987926b0fe3c57423f7"
+      "bytes": 5851,
+      "sha256": "537b73fc4c21aeefe6acce239c89d52fc8bef4e974b3a83edca4149189595ef1"
     },
     {
       "path": "frontend/src/components/copilot/SimpleChat.tsx",
@@ -62,8 +62,8 @@
       "wave": "B",
       "module": "W-04",
       "lines": 1429,
-      "bytes": 68142,
-      "sha256": "29adfa42eeea556db9b506ea44922b9e946503f97a0e67b762fa21399010b321"
+      "bytes": 68138,
+      "sha256": "0500165e153ef58fdd1732269dc1678214523ccab16076aacc6988430b0de24c"
     },
     {
       "path": "frontend/src/components/desktop/DesktopSettingsPanel.tsx",

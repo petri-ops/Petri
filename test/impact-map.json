@@ -1758,6 +1758,7 @@
         "scripts/helpers-placement-ratchet.mjs",
         "scripts/w8-16-retention-audit.mjs",
         "scripts/deps-outdated-report.mjs",
+        "scripts/w9-asset-report.mjs",
         "acceptance/w8-16/**"
       ],
       "tests": [

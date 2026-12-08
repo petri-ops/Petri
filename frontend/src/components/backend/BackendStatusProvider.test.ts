@@ -75,9 +75,10 @@ describe('W9-03 sameStatus（避免空轮询重渲染）', () => {
 
   it('任一状态字段变化都视为不同', () => {
     for (const key of ['rRuntime', 'pyRuntime', 'rServerUp', 'serverUp', 'isReady', 'downReason'] as const) {
-      const changed = { ...base };
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (changed as any)[key] = key === 'pyRuntime' ? false : key === 'downReason' ? 'down' : true;
+      const changed: EnhancedBackendStatus = { ...base };
+      if (key === 'pyRuntime') changed.pyRuntime = false;
+      else if (key === 'downReason') changed.downReason = 'down';
+      else changed[key] = true;
       expect(sameStatus(base, changed)).toBe(false);
     }
   });

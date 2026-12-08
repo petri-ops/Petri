@@ -13,7 +13,7 @@ describe('W9-04 fetchWithTimeout', () => {
     const mock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal('fetch', mock);
     await fetchWithTimeout('/x', { timeoutMs: 100 });
-    const init = mock.mock.calls[0][1];
+    const init = mock.mock.calls[0][1] as RequestInit;
     expect(init.signal).toBeInstanceOf(AbortSignal);
     expect('timeoutMs' in init).toBe(false);
   });
@@ -23,6 +23,6 @@ describe('W9-04 fetchWithTimeout', () => {
     vi.stubGlobal('fetch', mock);
     const controller = new AbortController();
     await fetchWithTimeout('/x', { signal: controller.signal, timeoutMs: 100 });
-    expect(mock.mock.calls[0][1].signal).not.toBe(controller.signal);
+    expect((mock.mock.calls[0][1] as RequestInit).signal).not.toBe(controller.signal);
   });
 });

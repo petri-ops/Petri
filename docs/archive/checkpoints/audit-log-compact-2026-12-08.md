@@ -32,3 +32,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-08T13:14:25.962Z -->
 | 🏁 **W6 包 b 打包正确性收口（W6-07~11）**：asar unpack 扩到 *.dll/*.so/*.dylib/*.exe（7 个原生 DLL packed 缺陷根治）+重打前清 unpacked 残留；打包过滤器补 *.db；完整性门加入口解析断言；架构映射 x64/ia32 对调修正（v0.0.5 录成 ia32 实案）；py-server 遗留收窄。test:changed 376/376、closeout 全绿。 | 2026-12-08 | W6-B / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-08T14:08:13.253Z -->
+| 🏁 **W6 包 c 发布链收口（W6-13~24）——W6 整包完成**：发布 workflow 从 tag 构建+CI 绿前置门；更新器 downloadedPath 保持；download 三失败用例 7/7；清单同源断言门；更新检查开关+并发互斥；版本号单源（vite 读根 pkg+parity）；OSS 发布链删；ABI 注释修正。test:changed 215/215、closeout 全绿。 | 2026-12-08 | W6-C / COMPLETED |
