@@ -30,6 +30,14 @@ let _keyCache = null;
 
 function loadKey() {
   if (_keyCache) return _keyCache;
+  // W7-09 — Electron 主进程用 safeStorage 解出 key 后经 PETRI_MCP_ENV_KEY 注入 backend
+  // （与 PETRI_LOCAL_REQUEST_TOKEN 同款 env 注入，无需新建 main↔backend 解密桥）。
+  // 同步读取，保持 12 处调用点零改动；env 缺失/非法则回落原文件路径（无头/测试语义）。
+  const injected = process.env.PETRI_MCP_ENV_KEY;
+  if (typeof injected === 'string' && /^[0-9a-f]{64}$/i.test(injected)) {
+    _keyCache = Buffer.from(injected, 'hex');
+    return _keyCache;
+  }
   const file = keyFile();
   try {
     const hex = fs.readFileSync(file, 'utf8').trim();

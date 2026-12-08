@@ -1,3 +1,4 @@
+/* eslint-disable security/detect-object-injection -- 测试夹具：require.cache[固定路径] 与本地对象键取值，无外部输入（W7-09/W7-14 红绿测试） */
 /**
  * W7-14 — 入参校验审计三处真缺口（HK-01 红绿先行）：
  *  ① MCP App 工具调用不经策略门；② browser-connector assertPublicUrl 死回落；

@@ -99,7 +99,6 @@
     "test/composer-mic-position.test.mjs",
     "test/context-menu-zindex.test.mjs",
     "test/conversation-context-actions.test.mjs",
-    "test/credential-file-backend.test.mjs",
     "test/dual-visual-ruling.test.mjs",
     "test/float-card-resizer-line.test.mjs",
     "test/fullscreen-toggle.test.mjs",

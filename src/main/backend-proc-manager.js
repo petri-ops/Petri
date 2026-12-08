@@ -160,6 +160,11 @@ const rServerSupervisor = createOwnedBackendSupervisor({
     if (!process.env.PETRI_LOCAL_REQUEST_TOKEN) {
       process.env.PETRI_LOCAL_REQUEST_TOKEN = require("crypto").randomBytes(32).toString("hex");
     }
+    // W7-09 — safeStorage 托管 AES key：主进程解出后仅在本子进程 env 注入，
+    // 明文不落盘（blob 由 OS 凭据保护）；不可用时空洞降级、backend 走原文件。
+    const keyBridge = require(resolveCore("shared-backend", "keychain-crypto-bridge.js"));
+    const wrappedKeyHex = keyBridge.loadOrCreateWrappedKeyHex();
+    if (wrappedKeyHex) process.env[keyBridge.ENV_KEY_NAME] = wrappedKeyHex;
     const child = spawn(NODE_BIN, [rServerPath], {
       // BLOCK-16 PHASE 3: 把 Electron userData 路径显式注入给 petri-server subprocess，
       // 让 system-prompt 能读 working-tree-review/rejects/（30 天 TTL 拒绝清单）。

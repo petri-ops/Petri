@@ -17,3 +17,9 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-08T06:45:31.404Z -->
 | 🏁 **W4 台账归位批次收口**：registry 4 WP 翻 completed+45 条翻 reference（活跃 canonical 61→16）；AGENTS.md 九处事实矛盾改字（RS 退役/版本口径/pages 现读/分支句等）；handoff 槽位句现读；remaining-work-plan 基线刷新；登记滞后机械门落地（living-plan lastVerifiedAt 30 天窗）；governance skill 口径 6 处换新；签名政策页改「申请中」；next:suggest 补 decision_log 记账（实测 id=744）；ECS 残留核清（脚本已净、历史记录保留）。docs:check PASS / closeout 全绿。 | 2026-12-07 | W4 / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-08T10:56:30.786Z -->
+| 🏁 **W5 包 b 收官四项收口（W5-10/12/15/17）——W5 整包完成**：health 三面探针+主进程真就绪判据；关停排水端点+supervisor 排水优先+后台进程 pid 落盘（孤儿可 stop）；崩溃标记按实例分文件+第二连接策略单源+synchronous 显式；minidump 清理+render-process-gone 留痕。test:changed 1198/1198、closeout 全绿。 | 2026-12-07 | W5-PB2 / COMPLETED |
+| 🏁 **W5 包 b 首批七项收口（W5-09/11/13/14/16/18/19）**：主进程异常兜底（fatal 落盘+对话框+退出）；崩溃循环熔断（120s/5 次+快照可观测）；IPC trace LRU（137MB 缺陷根治）；运行时 DDL 分级（ddlStep 只吞重复列）；打包态 DB 回退报错；loop-orchestrator 静默 catch 计数留痕；petri.db 自动备份（boot+每日 7 份）。连带修复 stdout 契约污染/三处锚点/capability-map 时间链。test:changed 1504/1504、closeout 全绿。 | 2026-12-07 | W5-PB1 / COMPLETED |
+| 🏁 **W3-10 + W4-17 收口**：分批跑器（200/批、Windows 实跑 5 批 929 文件全绿、失败批文件级归属）；A1 扩面一批（conversations DDL 注释化+agent-fallback 用户路径留痕，棘轮 359→342）；scripts lint 537→527。W3 整批归零。 | 2026-12-07 | W3-10-W4-17 / COMPLETED |
+| 🏁 **W5 第二批收口（W5-05/06/07/08）**：迁移运行器加固（checksum/补跑/降级检测/迁移前备份/主进程阻断+对话框，契约 5/5）；退出码分档（77 仅端口占用）；致命异常同步落盘（真进程回归 1/1）；终态通知后置+scheduleAgentTaskRetry 死入口移除。test:changed 1606/1606、closeout 全绿。 | 2026-12-07 | W5-B / COMPLETED |

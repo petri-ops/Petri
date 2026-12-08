@@ -10,7 +10,9 @@
  * 其余环境原样透传；返回 { env, stripped }，stripped 只含被剥除的「变量名」
  * （不写值），供连接日志使用。
  */
-const SENSITIVE_EXACT = new Set(['PETRI_LOCAL_REQUEST_TOKEN']);
+// W7-09 — PETRI_MCP_ENV_KEY 是 safeStorage 解出的 AES 明文字节，绝不能随
+// R/Python/PTY 子进程继承（与 PETRI_LOCAL_REQUEST_TOKEN 同级精确拒）。
+const SENSITIVE_EXACT = new Set(['PETRI_LOCAL_REQUEST_TOKEN', 'PETRI_MCP_ENV_KEY']);
 const SENSITIVE_PATTERN = /TOKEN|SECRET|PASSWORD|PASSWD|API_KEY|PRIVATE_KEY|CREDENTIAL|ACCESS_KEY|SESSION_KEY/i;
 
 function sanitizeChildEnv(base = process.env) {

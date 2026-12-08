@@ -14,9 +14,19 @@ const CHANNELS = require('./channels');
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-// W7-03 — SSH/PTY 子进程不得继承本地请求令牌等敏感 env（静态共享层路径，
-// dev/packaged 两态 core/ 与 src/ 同级；纯 Node 测试亦可用）
-const { childEnv } = require("../../core/shared-backend/child-env-sanitizer.js");
+// W7-03 — SSH/PTY 子进程不得继承本地请求令牌等敏感 env（BLOCK-353：动态 path，
+// resolveCore 在无 Electron mock 测试中抛错时以仓库根拼接兜底）
+let _childEnv = null;
+function safeChildEnv() {
+  if (!_childEnv) {
+    const { resolveCore } = require("../main/core-utils");
+    let mod;
+    try { mod = require(resolveCore("shared-backend", "child-env-sanitizer.js")); }
+    catch { mod = require(path.join(path.dirname(path.dirname(__dirname)), 'core', 'shared-backend', 'child-env-sanitizer.js')); }
+    _childEnv = mod.childEnv;
+  }
+  return _childEnv();
+}
 
 const CONNECT_TIMEOUT_MS = 45000;
 const KEYGEN_TIMEOUT_MS = 20000;
@@ -164,7 +174,7 @@ function setupSshHostIpc() {
           cols: 80,
           rows: 24,
           cwd: os.homedir(),
-          env: childEnv(), // W7-03
+          env: safeChildEnv(), // W7-03
         });
         const timer = setTimeout(() => {
           if (!settled) {

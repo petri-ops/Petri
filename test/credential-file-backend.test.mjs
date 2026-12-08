@@ -37,12 +37,15 @@ test('W7-12：Windows 0600 限额必须如实指向文档（不得称文件权�
   assert.match(doc, /BitLocker/);
 });
 
-test('W7-09：safeStorage 不得被误称已接入；同根限制如实登记', () => {
+test('W7-09：safeStorage 主进程托管 + env 注入已落地；at-rest 边界如实登记', () => {
   const crypto = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/mcp-env-crypto.js'), 'utf8');
+  const bridge = fs.readFileSync(path.join(ROOT, 'core/shared-backend/keychain-crypto-bridge.js'), 'utf8');
   const doc = fs.readFileSync(path.join(ROOT, 'docs/block-446-credential-file-encryption-plan.md'), 'utf8');
-  assert.match(crypto, /无 Electron API/);
-  assert.doesNotMatch(crypto, /safeStorage\s*\(/);
-  assert.match(doc, /## 11\. W7-09 诚实边界/);
-  assert.match(doc, /ELECTRON_RUN_AS_NODE=1/);
-  assert.match(doc, /mcp-oauth\.json/);
+  assert.match(crypto, /PETRI_MCP_ENV_KEY/);
+  assert.match(bridge, /safeStorage\.isEncryptionAvailable/);
+  assert.match(bridge, /encryptString/);
+  // at-rest 保护的真实边界必须写明，不得夸大为「backend 完全不接触明文」
+  assert.match(doc, /## 11\. W7-09 实现/);
+  assert.match(doc, /恶意|at-rest/);
+  assert.match(doc, /PETRI_MCP_ENV_KEY/);
 });

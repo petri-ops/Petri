@@ -10767,6 +10767,21 @@
         "test/block264-browser-connector.test.mjs",
         "test/block269-browser-bridge.test.mjs"
       ]
+    },
+    {
+      "id": "w7-09-safestorage-key-bridge",
+      "note": "W7-09 safeStorage 主进程托管 AES key：主进程 keychain-crypto-bridge 用 safeStorage 包 key，经 PETRI_MCP_ENV_KEY env 注入 backend；loadKey 同步优先读 env（12 调用点零改动），无头降级原文件；sanitizer 精确拒该 env 防 R/Python/PTY 继承。契约=test/w7-09-safestorage-key-bridge.test.mjs。",
+      "patterns": [
+        "core/shared-backend/keychain-crypto-bridge.js",
+        "core/shared-backend/child-env-sanitizer.js",
+        "core/petri-server/helpers/mcp-env-crypto.js",
+        "src/main/backend-proc-manager.js"
+      ],
+      "tests": [
+        "test/w7-09-safestorage-key-bridge.test.mjs",
+        "test/block160-mcp-env-crypto.test.mjs",
+        "test/credential-file-backend.test.mjs"
+      ]
     }
   ]
 }

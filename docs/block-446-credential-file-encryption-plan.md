@@ -97,23 +97,33 @@
 Windows 上只在「继承 ACL + 落盘加密」意义上成立，不得在发布说明/UI/文档中写成
 「0600 文件权限保护」。`W7-12` 显式收紧 ACL 属后续可选项，本批选「文档如实说明」路径。
 
-## 11. W7-09 诚实边界 — safeStorage 不可达 backend，密钥与密文同根（2026-12-08）
+## 11. W7-09 实现 — safeStorage 主进程托管 AES key（2026-12-08）
 
-**评估结论**：本批不接入 Electron `safeStorage`，原因不是「未做」而是**架构上不可达**：
-`mcp-env-crypto.js` 的 AES 密钥与所有密文（mcp-servers.json / ai-credentials.json /
-mcp-oauth.json）的读写都发生在 `core/petri-server`——Electron 主进程以
-`ELECTRON_RUN_AS_NODE=1` spawn 的独立 Node 子进程（headless server / `node --test` 同理），
-`require('electron').safeStorage` 在该上下文不可用。IPC 是 renderer↔main 通道，backend 走
-loopback REST，没有 main↔backend 凭据桥。强接需要在主进程托管密钥 + 新建经认证的解密桥 +
-双上下文/无头回退 + 存量 enc:v1 密文迁移（BLOCK-160 已裁决的机制偏离须重开），属独立架构包，
-不是 W7 补丁。
+**落地形态**：不再维持早期「架构不可达」的评估结论。backend 本就是 Electron 主进程
+以 `ELECTRON_RUN_AS_NODE=1` spawn 的独立 Node 子进程，且已经通过 env 注入
+`PETRI_LOCAL_REQUEST_TOKEN`（`src/main/backend-proc-manager.js`）——同一条路径足以把
+safeStorage 解出的 AES key 交给 backend，**无需新建 main↔backend 解密桥**。
 
-**当前真实保护**（不得夸大为「系统钥匙串保护」）：落盘零明文（AES-256-GCM `enc:v1:`）成立；
-但 32 字节密钥 `$PETRI_LOCAL_DATA_DIR/keys/mcp-env.key` 与上述密文在同一数据目录树，
-Windows 上 `mode:0o600` 不生效（见 §10），保护强度=数据目录继承 ACL / BitLocker。
-macOS 的 `keychain` 后端（`credential-store.js`）存在但默认 file（owner 裁决），且只覆盖
-AI provider key，不覆盖 mcp-servers / mcp-oauth。
+- `core/shared-backend/keychain-crypto-bridge.js`：主进程调用。读/生成 32 字节原始 key
+  （`keys/mcp-env.key`，0600），`safeStorage.isEncryptionAvailable()` 为真时用
+  `encryptString()` 落 `keys/mcp-env.key.blob`（OS 凭据保护：DPAPI/Keychain/libsecret），
+  返回 hex 供 env 注入；不可用（headless / 无密钥环）时诚实返回 null，backend 走原文件降级。
+- `src/main/backend-proc-manager.js`：spawn backend 前调 bridge，把 hex 写入
+  `process.env.PETRI_MCP_ENV_KEY`（env 随 `...process.env` 进子进程）。
+- `core/petri-server/helpers/mcp-env-crypto.js:loadKey()`：同步优先读 env 注入的 64-hex
+  key，12 处 `encryptSecret`/`decryptSecret` 调用点零改动；env 缺失/非法时保留原文件路径。
+- `core/shared-backend/child-env-sanitizer.js:13`：`PETRI_MCP_ENV_KEY` 加入精确拒，
+  与 `PETRI_LOCAL_REQUEST_TOKEN` 同级——R/Python/PTY 子进程不继承该明文 key。
 
-**后续候选项（未立项、需用户裁决）**：①主进程密钥托管 + 经认证解密桥；②原生 OS keyring
-（Windows Credential Manager / libsecret，G1+）；③仅保留 ACL/BitLocker 指引（现状）。
-未落地前不得在代码/文档/发布说明写 `safeStorage` 已接入。
+**真实边界（不得夸大）**：key 的**落盘**由 OS 凭据（blob）保护，但 backend 运行时仍需要在
+内存中持有明文 key 来加解密（与 `PETRI_LOCAL_REQUEST_TOKEN` 同款信任模型）——保护的是
+at-rest，不是「backend 完全不接触明文」。Windows 无 DPAPI 密钥环时 `isEncryptionAvailable()`
+返回 false → 降级到原明文 key 文件 + 目录 ACL/BitLocker（见 §10）；不伪造 safeStorage 保护。
+macOS `keychain` 后端（`credential-store.js`）仍只覆盖 AI provider key 且默认 file，
+不覆盖 mcp-servers / mcp-oauth 的密钥托管。
+
+**契约**：`test/w7-09-safestorage-key-bridge.test.mjs`（env 优先、零明文落盘、换 key 诚实
+降级空值、无头回落、bridge 源码契约 + sanitizer/main 接线）；与
+`test/block160-mcp-env-crypto.test.mjs` / `test/block446-credential-file-encryption.test.mjs`
+共 29 项全绿。BLOCK-160 早期「机制偏离」的裁决口径据此更新为「safeStorage 主进程托管 +
+env 注入 backend」，不再是「无 Electron API 所以改用纯文件」。
