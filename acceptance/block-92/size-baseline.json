@@ -554,6 +554,14 @@
       "sha256": "e6ce19c9bdfd040f137f434a6b08f20540dbd681a2801e20191e5c40d54b9edc"
     },
     {
+      "path": "core/petri-server/helpers/methods-export.js",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 730,
+      "bytes": 27605,
+      "sha256": "426cffc9beb4733d4da13005b6670b79ca9584a007116c9891f25543704292ef"
+    },
+    {
       "path": "frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx",
       "wave": "L0",
       "module": "auto-discovered",
@@ -578,14 +586,6 @@
       "sha256": "35632e9f4503dcc501645c68c204bc2ac43163086864c5ac23dcf3a23c61f395"
     },
     {
-      "path": "core/petri-server/helpers/methods-export.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 711,
-      "bytes": 26790,
-      "sha256": "8ad156ea392804c04c9755a87b005472b1e503e617fbfcbe8b399972725f3e33"
-    },
-    {
       "path": "core/shared-backend/artifact-profiles.js",
       "wave": "L0",
       "module": "auto-discovered",
@@ -594,7 +594,7 @@
       "sha256": "5c02d801453c7bb063eb77588cf684b20dba1c7fff3b8afa37e16a1953a47532"
     }
   ],
-  "total": 86894,
+  "total": 86913,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1492,6 +1492,19 @@
       "to": {
         "lines": 711,
         "bytes": 26790
+      }
+    },
+    {
+      "path": "core/petri-server/helpers/methods-export.js",
+      "reason": "W7-08 出网策略预检 _assertPublicPlotUrl +18 行，PDF 图片裸 fetch 收敛到 web-fetch-policy 单源",
+      "date": "2026-12-08",
+      "from": {
+        "lines": 711,
+        "bytes": 26790
+      },
+      "to": {
+        "lines": 730,
+        "bytes": 27605
       }
     }
   ]
