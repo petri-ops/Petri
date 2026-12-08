@@ -10716,6 +10716,26 @@
         "test/windows-release-updater.test.mjs",
         "test/ui705-update-pill.test.mjs"
       ]
+    },
+    {
+      "id": "w7-03-child-env-sanitization",
+      "note": "W7-03 子进程环境剥离统一：R/Python 执行器 + PTY（桌面/ssh/IDE/联邦）spawn 时敏感 env（PETRI_LOCAL_REQUEST_TOKEN/TOKEN/SECRET/API_KEY 等）必须经 sanitizeChildEnv 剥离；运行必需变量（R_HOME/PYTHONPATH/TERM/COLORTERM）保留。契约=test/w7-03-child-env-sanitization.test.mjs（源码契约 + 剥离白名单）。",
+      "patterns": [
+        "core/shared-backend/child-env-sanitizer.js",
+        "core/shared-backend/executors/py-executor.js",
+        "core/shared-backend/executors/r-executor.js",
+        "core/shared-backend/executors/py-pool.js",
+        "core/shared-backend/r-libs-resolver.js",
+        "src/ipc/terminal.js",
+        "src/ipc/ssh-host.js",
+        "core/petri-server/mcp/ide-tools/terminal.js",
+        "core/petri-server/federation-terminal.js"
+      ],
+      "tests": [
+        "test/w7-03-child-env-sanitization.test.mjs",
+        "test/block511-child-env-sanitizer.test.mjs",
+        "test/terminal-multisession-ipc.test.mjs"
+      ]
     }
   ]
 }

@@ -16,6 +16,8 @@ const fs = require('fs');
 const path = require('path');
 const logger = require('../logger');
 const configHelper = require('../config-helper');
+// W7-03 — 子进程不得继承本地请求令牌等敏感 env
+const { childEnv } = require('../child-env-sanitizer');
 const {
   getPythonRuntimeExecutable,
   getPythonSitePackagesDir,
@@ -91,7 +93,7 @@ for line in sys.stdin:
       getPythonRuntimeExecutable(pyHome) ||
       getExecutor('python').binPath;
     const siteDir = getPythonSitePackagesDir(pyHome);
-    const env = { ...process.env, PYTHONUNBUFFERED: '1' };
+    const env = { ...childEnv(), PYTHONUNBUFFERED: '1' }; // W7-03
     if (require('fs').existsSync(siteDir)) {
       env.PYTHONPATH = siteDir + (env.PYTHONPATH ? path.delimiter + env.PYTHONPATH : '');
     }

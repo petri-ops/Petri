@@ -19,6 +19,8 @@
 
 const pty = require('node-pty');
 const { resolveAllowlisted } = require('./path-allowlist');
+// W7-03 — IDE PTY 子进程不得继承本地请求令牌等敏感 env
+const { childEnv } = require('../../../shared-backend/child-env-sanitizer');
 
 const SESSION_TTL_MS = 5 * 60 * 1000;
 const MAX_BUFFER_BYTES = 64 * 1024;
@@ -126,7 +128,7 @@ function terminalCreate({ name, cwd, shell } = {}) {
       cols: 80,
       rows: 24,
       cwd: resolved.absolutePath,
-      env: { ...process.env, PETRI_IDE_TERM: '1' },
+      env: { ...childEnv(), PETRI_IDE_TERM: '1' }, // W7-03
     });
   } catch (e) {
     return { ok: false, error: `pty spawn failed: ${e.message}` };

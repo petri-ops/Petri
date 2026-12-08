@@ -2,6 +2,8 @@
 
 const fs = require('fs');
 const path = require('path');
+// W7-03 — R 插件子进程 env 不得继承本地请求令牌等敏感值
+const { childEnv } = require('./child-env-sanitizer');
 
 // Shared R_LIBS_USER resolver for plugin R scripts.
 //
@@ -87,7 +89,7 @@ function resolveRLibsForPlugin(pluginCfg) {
   if (rLibsParts.length === 0) return null;
 
   return {
-    ...process.env,
+    ...childEnv(), // W7-03：剥离敏感 env 后再设 R 运行变量
     R_HOME: process.env.PETRI_R_HOME || process.env.R_HOME,
     // R uses ';' as the library path separator on Windows and ':' on POSIX.
     R_LIBS_USER: rLibsParts.join(path.delimiter),

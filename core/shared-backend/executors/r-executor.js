@@ -11,6 +11,8 @@ const fs = require('fs');
 const { execFileSync, spawn } = require('child_process');
 const logger = require('../logger');
 const { findExecutableOnPath, getRuntimeBinName } = require('../runtime-paths');
+// W7-03 — 子进程不得继承本地请求令牌等敏感 env
+const { childEnv } = require('../child-env-sanitizer');
 
 // 从 config-helper 读取配置（断点1：斩断对 petri-server/config 的反向 require）
 // 调用方启动时通过 require('shared-backend').configure({getConfig}) 注入；
@@ -66,7 +68,7 @@ class RExecutor {
     const rBinName = getRuntimeBinName('r', process.platform);
     const rBin = path.join(cfg.rHome || '', 'bin', rBinName);
     return spawn(rBin, ['--no-save', '--no-restore', '--interactive'], {
-      env: { ...process.env, R_HOME: cfg.rHome },
+      env: { ...childEnv(), R_HOME: cfg.rHome }, // W7-03：剥离敏感 env 后再设 R_HOME
     });
   }
 

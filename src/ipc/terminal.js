@@ -35,11 +35,15 @@ const { getOpenShellPlan, getSessionShellSpec } =
 // terminal:data/exit 同步送达承载该会话的弹出窗（terminal:<sessionId>）。
 // 弹出窗是同一 pty 会话的第二活视图，主窗 tab 保活零丢失。
 const { forwardToContentWindow } = require("./window-manager");
-
 // L5-1（蓝图 L-38/BLOCK-409）：resolveCore 统一单源——mirror 退役。
 // 附带修复：旧 mirror 签名 (..._parts) 丢弃参数，snapshot 的 command 字段
 // 此前只显示 core 根目录；单源后正确拼接 petri-server/server.js 子路径。
 const { resolveCore } = require("../main/core-utils");
+// W7-03 — PTY 子进程不得继承本地请求令牌等敏感 env。
+// 静态相对 require（core/shared-backend 是合法共享层）：resolveCore 依赖 Electron
+// app.getAppPath()，在无 Electron 的 IPC 定向测试里不可用；dev/packaged 两态下
+// core/ 与 src/ 始终同级，直接相对路径同样成立。
+const { childEnv } = require("../../core/shared-backend/child-env-sanitizer.js");
 
 const MAX_TERMINAL_TABS = 4;
 const DEFAULT_SESSION_ID = "default";
@@ -252,14 +256,14 @@ function setupTerminalIpc({ mainWindow, getProcs, getLogDir, readLogTail } = {})
           cols: 100,
           rows: 28,
           cwd: process.env.PETRI_LOCAL_DATA_DIR || process.env.PETRI_PROJECT_ROOT || ".",
-          env: { ...process.env, TERM: "xterm-256color", COLORTERM: "truecolor" },
+          env: { ...childEnv(), TERM: "xterm-256color", COLORTERM: "truecolor" },
         })
           : pty.spawn("ssh", sshArgv, {
           name: "xterm-256color",
           cols: 100,
           rows: 28,
           cwd: process.env.PETRI_LOCAL_DATA_DIR || process.env.PETRI_PROJECT_ROOT || ".",
-          env: { ...process.env, TERM: "xterm-256color", COLORTERM: "truecolor" },
+          env: { ...childEnv(), TERM: "xterm-256color", COLORTERM: "truecolor" },
         });
         const disposeData = proc.onData((data) =>
           sendTerminalEvent(CHANNELS.terminal.data, { sessionId, data }),
@@ -289,7 +293,7 @@ function setupTerminalIpc({ mainWindow, getProcs, getLogDir, readLogTail } = {})
         cols: 100,
         rows: 28,
         cwd,
-        env: { ...process.env, TERM: "xterm-256color", COLORTERM: "truecolor" },
+        env: { ...childEnv(), TERM: "xterm-256color", COLORTERM: "truecolor" },
       });
       const disposeData = proc.onData((data) =>
         sendTerminalEvent(CHANNELS.terminal.data, { sessionId, data }),

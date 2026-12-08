@@ -10,6 +10,8 @@
  */
 
 const os = require('node:os');
+// W7-03 — 联邦 PTY 子进程不得继承本地请求令牌等敏感 env
+const { childEnv } = require('../shared-backend/child-env-sanitizer');
 
 const MAX_SESSIONS = 4;
 const RING_BUFFER_BYTES = 256 * 1024;
@@ -117,12 +119,12 @@ function createTerminalEngine() {
             ? ptyModule.spawn('cmd.exe', ['/c', 'ssh', ...sshArgv], {
               name: 'xterm-256color', cols: 100, rows: 28,
               cwd: os.homedir(),
-              env: { ...process.env, TERM: 'xterm-256color', COLORTERM: 'truecolor' },
+              env: { ...childEnv(), TERM: 'xterm-256color', COLORTERM: 'truecolor' },
             })
             : ptyModule.spawn('ssh', sshArgv, {
               name: 'xterm-256color', cols: 100, rows: 28,
               cwd: os.homedir(),
-              env: { ...process.env, TERM: 'xterm-256color', COLORTERM: 'truecolor' },
+              env: { ...childEnv(), TERM: 'xterm-256color', COLORTERM: 'truecolor' },
             });
         } else {
           const shell = shellFor(process.platform);
@@ -131,7 +133,7 @@ function createTerminalEngine() {
             cols: 80,
             rows: 24,
             cwd: cwd && typeof cwd === 'string' && cwd.trim() ? cwd.trim() : os.homedir(),
-            env: { ...process.env, TERM: 'xterm-256color' },
+            env: { ...childEnv(), TERM: 'xterm-256color' },
           });
         }
       } catch (error) {

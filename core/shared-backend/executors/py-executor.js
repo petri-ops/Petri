@@ -10,6 +10,8 @@ const path = require('path');
 const fs = require('fs');
 const { execFileSync, spawn } = require('child_process');
 const logger = require('../logger');
+// W7-03 — 子进程不得继承本地请求令牌等敏感 env
+const { childEnv } = require('../child-env-sanitizer');
 const {
   getPythonRuntimeExecutable,
   getPythonSitePackagesDir,
@@ -59,7 +61,7 @@ class PythonExecutor {
   buildSpawnCommand(scriptPath, workDir, params) {
     const cfg = getPyConfig();
     const scriptArgs = this.buildRunArgs(scriptPath, workDir, params);
-    const env = { ...process.env };
+    const env = childEnv(); // W7-03：先剥离敏感 env，再加运行必需变量
     // 确保 site-packages 在 PYTHONPATH 里
     const siteDir = getPythonSitePackagesDir(cfg.pyHome || '');
     if (fs.existsSync(siteDir)) {
@@ -73,7 +75,7 @@ class PythonExecutor {
     const cfg = getPyConfig();
     const pyBin = this.binPath;
     const siteDir = getPythonSitePackagesDir(cfg.pyHome || '');
-    const env = { ...process.env };
+    const env = childEnv(); // W7-03
     if (fs.existsSync(siteDir)) {
       env.PYTHONPATH = siteDir + (env.PYTHONPATH ? path.delimiter + env.PYTHONPATH : '');
     }
