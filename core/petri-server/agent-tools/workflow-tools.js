@@ -8,7 +8,7 @@
  * agent() 唯一执行路径仍是 launchSubAgent；本模块不建第二执行器。
  */
 
-const AUTH_TOKEN = 'desktop-local';
+const AUTH_TOKEN = process.env.PETRI_LOCAL_REQUEST_TOKEN || ""; // W7-01 每 boot 随机 token
 
 function baseUrl() {
   return process.env.PETRI_WORKFLOW_BASE_URL

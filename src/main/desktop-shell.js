@@ -144,7 +144,7 @@ function createDesktopShell({
     const timer = setTimeout(() => controller.abort(), SUMMARY_FETCH_TIMEOUT_MS);
     try {
       const response = await fetch(`http://127.0.0.1:${backendPort()}/api/app/activity-summary`, {
-        headers: { Authorization: 'Bearer desktop-local' },
+        headers: { Authorization: `Bearer ${process.env.PETRI_LOCAL_REQUEST_TOKEN || ""}` },
         signal: controller.signal,
       });
       if (!response.ok) throw new Error(`activity_summary_http_${response.status}`);

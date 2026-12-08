@@ -57,7 +57,8 @@ function _checkRate(ip) {
 }
 
 function _clientIp(req) {
-  return (req.headers['x-forwarded-for'] || req.ip || req.socket?.remoteAddress || '').split(',')[0].trim();
+  // W7-13：限流键用 req.ip（Express trust proxy=false 时不可伪造），不用 x-forwarded-for
+  return (req.ip || req.socket?.remoteAddress || '').trim();
 }
 
 function _userIdFromReq(req) {

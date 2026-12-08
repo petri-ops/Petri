@@ -141,15 +141,21 @@ function createSessionStore({ dataDir, now = () => Date.now(), persistDebounceMs
    * BLOCK-88 P1：identity（工程师声明身份，D1-A）additive——只在配对方
    * 声明时落键，存量手机会话投影键集不变。
    */
+  // W7-02（repair-roadmap-2026-12-07）：会话绝对过期——此前无过期，token 泄漏后
+  // 永久有效。默认 7 天（对齐业界移动会话惯例），用户可经 gateway.json sessions_ttl_days 覆盖。
+  const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
   function createSession({ name, identity } = {}) {
     const data = load();
     const sessionToken = randomToken();
+    const nowMs = now();
     const session = {
       id: `mdev_${crypto.randomBytes(8).toString('hex')}`,
       name: String(name || '手机设备').slice(0, 60),
       tokenHash: sha256(sessionToken),
-      createdAt: new Date(now()).toISOString(),
-      lastSeenAt: new Date(now()).toISOString(),
+      createdAt: new Date(nowMs).toISOString(),
+      lastSeenAt: new Date(nowMs).toISOString(),
+      expiresAt: new Date(nowMs + SESSION_TTL_MS).toISOString(),
       revoked: false,
     };
     const cleanIdentity = sanitizeEngineerIdentity(identity);
@@ -159,12 +165,14 @@ function createSessionStore({ dataDir, now = () => Date.now(), persistDebounceMs
     return { sessionId: session.id, sessionToken };
   }
 
-  /** Bearer/查询参数会话 token → 会话；无效或已吊销返回 null。 */
+  /** Bearer/查询参数会话 token → 会话；无效、已吊销或绝对过期返回 null。 */
   function authenticate(token) {
     if (!token || typeof token !== 'string') return null;
     const hash = sha256(token);
     const session = load().sessions.find((entry) => entry.tokenHash === hash);
     if (!session || session.revoked) return null;
+    // W7-02：绝对过期检查（当前时间 > expiresAt → 会话失效）
+    if (session.expiresAt && now() >= Date.parse(session.expiresAt)) return null;
     session.lastSeenAt = new Date(now()).toISOString();
     persistSoon();
     return session;

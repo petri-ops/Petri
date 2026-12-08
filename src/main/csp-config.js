@@ -48,7 +48,12 @@ function buildCspHeader(isDevMode, opts = {}) {
     "frame-src 'self' " + localNet + " " + GEN_UI_SCHEME + ": " + PACK_UI_SCHEME + ":; " +
     "font-src 'self' data: ; " +
     "worker-src 'self' blob: ; " +
-    "object-src 'none';";
+    "object-src 'none'; " +
+    // W7-11（repair-roadmap-2026-12-07）：补 base-uri + form-action——此前缺失
+    // 意味着 <base> 标签注入可劫持相对 URL 解析（base-uri），<form action> 无 CSP
+    // 限制可 POST 到任意外部域（form-action）。
+    "base-uri 'self'; " +
+    "form-action 'self' " + localNet + " " + GEN_UI_SCHEME + ": " + PACK_UI_SCHEME + ":;";
 }
 
 function setupCsp({ isDevMode, backendPort, rendererOrigin, isPackaged }) {

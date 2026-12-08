@@ -29,7 +29,7 @@ function backendBase() {
 async function pullFrame() {
   try {
     const resp = await fetch(`${backendBase()}/api/computer-use/pip-frame`, {
-      headers: { Authorization: 'Bearer desktop-local' },
+      headers: { Authorization: `Bearer ${process.env.PETRI_LOCAL_REQUEST_TOKEN || ""}` },
       signal: AbortSignal.timeout(9000),
     });
     const data = await resp.json();

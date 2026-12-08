@@ -11,7 +11,10 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const DEFAULT_CONFIG = Object.freeze({ enabled: false, port: 3005, bind: '0.0.0.0' });
+// W7-02（repair-roadmap-2026-12-07）：默认 bind 收敛为回环 127.0.0.1——此前默认
+// 0.0.0.0 明文 HTTP 监听全网卡（审查实测面），攻击者同一 LAN 可全量访问含管理面。
+// 需 LAN 访问的用户显式在 gateway.json 写 bind:'0.0.0.0'（知情选择，不是静默默认）。
+const DEFAULT_CONFIG = Object.freeze({ enabled: false, port: 3005, bind: '127.0.0.1' });
 
 function configPath(dataDir) {
   return path.join(dataDir, 'mobile', 'gateway.json');
