@@ -1,0 +1,101 @@
+/* W9-09 — ContextBudgetBar 静态内联样式迁出（值与原逐字一致，零视觉变化） */
+.wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.trigger {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.15s ease;
+  /* UI-215 补充：纯图标圆钮收敛 UA 默认字号到 token */
+  font-size: var(--petri-font-size-sm);
+}
+
+.trigger:hover {
+  background: var(--petri-bg-subtle, rgba(0,0,0,0.04));
+}
+
+.popover {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 6px;
+  background: var(--petri-bg-elevated);
+  border: 1px solid var(--petri-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  white-space: nowrap;
+  z-index: var(--petri-z-dropdown);
+  min-width: 260px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.headerTitle {
+  font-weight: 600;
+  font-size: var(--petri-font-size-sm);
+}
+
+.headerSub {
+  font-size: var(--petri-font-size-xs);
+  color: var(--petri-text-tertiary);
+  font-weight: 400;
+}
+
+.track {
+  height: 4px;
+  background: #e5e7eb;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-secondary);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.mono {
+  font-family: monospace;
+  color: var(--petri-text);
+}
+
+.ringSvg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.ringProgress {
+  transition: stroke-dashoffset 0.35s ease;
+}

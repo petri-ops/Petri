@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 // UI-523 — 数字格式单一源（与 composer 计量条共用；K/M/B 阶梯与既有输出逐字一致）
 import { formatTokens } from './formatCount';
+import styles from './ContextBudgetBar.module.css'; // W9-09 静态内联样式迁出
 
 /** UI-622 — 请求载荷的真实构成分类（全部可由后端逐项对账）。 */
 interface TokenBreakdown {
@@ -58,7 +59,7 @@ const BREAKDOWN_ROWS = [
 function Ring({ pct, color }: { pct: number; color: string }) {
   const dashoffset = CIRCUMFERENCE * (1 - pct / 100);
   return (
-    <svg width={RING_SIZE} height={RING_SIZE} style={{ display: 'block', flexShrink: 0 }}>
+    <svg width={RING_SIZE} height={RING_SIZE} className={styles.ringSvg}>
       {/* Track */}
       <circle
         cx={RING_SIZE / 2} cy={RING_SIZE / 2} r={RING_RADIUS}
@@ -128,85 +129,47 @@ export function ContextBudgetButton({ budget, activeContextWindow }: ContextBudg
   );
 
   return (
-    <div ref={ref} style={{ position: 'relative', flexShrink: 0 }}>
+    <div ref={ref} className={styles.wrap}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         title="上下文用量（点击查看详情）"
-        style={{
-          width: '24px',
-          height: '24px',
-          borderRadius: '999px',
-          border: 'none',
-          background: 'transparent',
-          cursor: 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: 0,
-          transition: 'background 0.15s ease',
-          /* UI-215 补充：纯图标圆钮收敛 UA 默认字号到 token */
-          fontSize: 'var(--petri-font-size-sm)',
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.background = 'var(--petri-bg-subtle, rgba(0,0,0,0.04))';
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.background = 'transparent';
-        }}
+        className={styles.trigger}
       >
         {buttonContent}
       </button>
 
       {open && (
         <div
-          style={{
-            position: 'absolute',
-            bottom: '100%',
-            right: 0,
-            marginBottom: '6px',
-            background: 'var(--petri-bg-elevated)',
-            border: '1px solid var(--petri-border)',
-            borderRadius: '10px',
-            padding: '10px 12px',
-            fontSize: 'var(--petri-font-size-sm)',
-            color: 'var(--petri-text)',
-            boxShadow: '0 4px 16px rgba(0,0,0,0.10)',
-            whiteSpace: 'nowrap',
-            zIndex: 'var(--petri-z-dropdown)',
-            minWidth: '260px',
-          }}
+          className={styles.popover}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-            <span style={{ fontWeight: 600, fontSize: 'var(--petri-font-size-sm)' }}>上下文用量</span>
+          <div className={styles.header}>
+            <span className={styles.headerTitle}>上下文用量</span>
             <span style={{ fontSize: 'var(--petri-font-size-sm)', color, fontWeight: 600 }}>
               {hasData ? `${pct}%` : '待机'}
-              {isIdle && lastBudget && <span style={{ fontSize: 'var(--petri-font-size-xs)', color: 'var(--petri-text-tertiary)', fontWeight: 400 }}> · 上次</span>}
+              {isIdle && lastBudget && <span className={styles.headerSub}> · 上次</span>}
             </span>
           </div>
 
-          <div style={{ height: '4px', background: '#e5e7eb', borderRadius: '2px', overflow: 'hidden', marginBottom: '8px' }}>
-            <div style={{
+          <div className={styles.track}>
+            <div className={styles.fill} style={{
               width: hasData ? `${Math.min(pct, 100)}%` : '0%',
-              height: '100%',
               background: color,
-              borderRadius: '2px',
-              transition: 'width 0.3s ease',
             }} />
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', fontSize: 'var(--petri-font-size-sm)', color: 'var(--petri-text-secondary)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <div className={styles.rows}>
+            <div className={styles.row}>
               <span>已用 / 窗口</span>
-              <span style={{ fontFamily: 'monospace', color: 'var(--petri-text)' }}>
+              <span className={styles.mono}>
                 {hasData ? `${formatTokens(usedTokens)} / ${contextWindow > 0 ? formatTokens(contextWindow) : '—'}` : '—'}
                 {freeTokens !== null ? ` · 剩余 ${formatTokens(freeTokens)}` : ''}
               </span>
             </div>
             {!breakdown && (
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div className={styles.row}>
                 <span>消息 tokens</span>
-                <span style={{ fontFamily: 'monospace', color: 'var(--petri-text)' }}>
+                <span className={styles.mono}>
                   {hasData ? formatTokens(displayBudget.messagesTokensUsed) : '—'}
                 </span>
               </div>
@@ -214,14 +177,14 @@ export function ContextBudgetButton({ budget, activeContextWindow }: ContextBudg
             {!breakdown && knowledgeTokens > 0 && (
               <div style={{ display: 'flex', justifyContent: 'space-between', color: '#8b5cf6' }}>
                 <span>知识空间</span>
-                <span style={{ fontFamily: 'monospace', color: 'var(--petri-text)' }}>{formatTokens(knowledgeTokens)}</span>
+                <span className={styles.mono}>{formatTokens(knowledgeTokens)}</span>
               </div>
             )}
             {hasData ? (
               <>
-                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <div className={styles.row}>
                   <span>保留消息</span>
-                  <span style={{ fontFamily: 'monospace', color: 'var(--petri-text)' }}>
+                  <span className={styles.mono}>
                     {displayBudget.messagesKept} 条
                   </span>
                 </div>
@@ -233,9 +196,9 @@ export function ContextBudgetButton({ budget, activeContextWindow }: ContextBudg
                 )}
               </>
             ) : (
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div className={styles.row}>
                 <span>状态</span>
-                <span style={{ fontFamily: 'monospace', color: 'var(--petri-text)' }}>待机</span>
+                <span className={styles.mono}>待机</span>
               </div>
             )}
           </div>
