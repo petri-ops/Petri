@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { listProjectJobs, listAllJobs } from './project-store';
+import { listProjectJobs, listAllJobs, listProjects, invalidateProjects } from './project-store';
 
 vi.mock('./authClient', () => ({
   getPlatformApiPrefix: () => '/api',
@@ -89,5 +89,47 @@ describe('listAllJobs history mapper (BLOCK-64 P1-a)', () => {
     expect(remote?.execution_target_id).toBe('tgt_dell');
     expect(local?.execution_target_id).toBeNull();
     expect(remote?.status).toBe('done');
+  });
+});
+
+
+describe('W9-02 listProjects 读去重', () => {
+  function projectsResponse() {
+    return {
+      json: () => Promise.resolve({ status: 'ok', projects: [{ id: 'p1', name: 'P1' }] }),
+    } as Response;
+  }
+
+  it('并发调用共用一次 fetch，短 TTL 内复用', async () => {
+    invalidateProjects();
+    const fetchMock = vi.fn().mockResolvedValue(projectsResponse());
+    vi.stubGlobal('fetch', fetchMock);
+    const [a, b] = await Promise.all([listProjects(), listProjects()]);
+    expect(a).toEqual(b);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const c = await listProjects();
+    expect(c).toEqual(a);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('archived 与 active 分键，不串台', async () => {
+    invalidateProjects();
+    const fetchMock = vi.fn().mockResolvedValue(projectsResponse());
+    vi.stubGlobal('fetch', fetchMock);
+    await listProjects();
+    await listProjects(undefined, 'archived');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[1][0]).toContain('status=archived');
+  });
+
+  it('失败不缓存，下一次立即重试', async () => {
+    invalidateProjects();
+    const fetchMock = vi.fn()
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValue(projectsResponse());
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(listProjects()).rejects.toThrow('offline');
+    await expect(listProjects()).resolves.toHaveLength(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

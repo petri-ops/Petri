@@ -40,6 +40,23 @@ type SshEnvelope = { ok?: unknown; error?: unknown; retryable?: unknown; home?: 
 type JobsEnvelope = { ok?: unknown; error?: unknown; jobs?: Array<Record<string, unknown>> | null };
 
 // ============================================================
+// W9-02 — 项目列表读去重：同一 key 的并发请求共用 in-flight，短 TTL 吸收
+// StrictMode 双 effect（/projects 冷启动 ×4）；失败不缓存，退避重试保留。
+// 写操作统一 invalidate，避免本地变更看不到。
+// ============================================================
+const PROJECT_LIST_TTL_MS = 1500;
+const projectListCache = new Map<string, { at: number; data: Project[] }>();
+const projectListInflight = new Map<string, Promise<Project[]>>();
+
+export function invalidateProjects(): void {
+  projectListCache.clear();
+}
+
+function projectListKey(modality?: ProjectModality, status: 'active' | 'archived' = 'active'): string {
+  return `${modality || ''}|${status}`;
+}
+
+// ============================================================
 // Projects CRUD
 // ============================================================
 
@@ -47,12 +64,27 @@ export async function listProjects(
   modality?: ProjectModality,
   status: 'active' | 'archived' = 'active'
 ): Promise<Project[]> {
-  const params = new URLSearchParams();
-  if (modality) params.set('modality', modality);
-  if (status === 'archived') params.set('status', status);
-  const qs = params.size > 0 ? `?${params.toString()}` : '';
-  const data = (await api(`/projects${qs}`)) as { projects?: Array<Record<string, unknown>> | null };
-  return (data.projects || []).map(mapProject);
+  const key = projectListKey(modality, status);
+  const cached = projectListCache.get(key);
+  if (cached && Date.now() - cached.at < PROJECT_LIST_TTL_MS) return [...cached.data];
+  const pending = projectListInflight.get(key);
+  if (pending) return pending;
+  const request = (async () => {
+    const params = new URLSearchParams();
+    if (modality) params.set('modality', modality);
+    if (status === 'archived') params.set('status', status);
+    const qs = params.size > 0 ? `?${params.toString()}` : '';
+    const data = (await api(`/projects${qs}`)) as { projects?: Array<Record<string, unknown>> | null };
+    const list = (data.projects || []).map(mapProject);
+    projectListCache.set(key, { at: Date.now(), data: list });
+    return list;
+  })();
+  projectListInflight.set(key, request);
+  try {
+    return await request;
+  } finally {
+    projectListInflight.delete(key); // 失败不缓存，下一次调用立即重试
+  }
 }
 
 export async function getProject(id: string): Promise<Project | null> {
@@ -77,6 +109,7 @@ export async function createProject(input: {
     method: 'POST',
     body: JSON.stringify(input),
   })) as { project?: Record<string, unknown> };
+  invalidateProjects();
   return mapProject(data.project as Record<string, unknown>);
 }
 
@@ -86,6 +119,7 @@ export async function updateProject(
 ): Promise<Project | null> {
   try {
     const data = (await api(`/projects/${id}`, { method: 'PUT', body: JSON.stringify(patch) })) as { project?: Record<string, unknown> };
+    invalidateProjects();
     return mapProject(data.project as Record<string, unknown>);
   } catch {
     return null;
@@ -94,6 +128,7 @@ export async function updateProject(
 
 export async function deleteProject(id: string): Promise<void> {
   await api(`/projects/${id}`, { method: 'DELETE' });
+  invalidateProjects();
 }
 
 // ============================================================
@@ -167,6 +202,7 @@ export async function setProjectStatus(
       method: 'POST',
       body: JSON.stringify({ status }),
     })) as { project?: Record<string, unknown> };
+    invalidateProjects();
     return mapProject(data.project as Record<string, unknown>);
   } catch {
     return null;

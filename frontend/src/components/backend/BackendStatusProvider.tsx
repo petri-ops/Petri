@@ -3,7 +3,7 @@
 // petri-server 不通时由摘要概览显示降级提示。
 //
 // （BLOCK-30 P2：曾有的 Gateway 健康聚合随 gateway 摘除）
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { BackendStatus } from '@/lib/electron';
 import { getPlatformApiPrefix } from '@/lib/env';
 import { getToken } from '@/lib/authClient';
@@ -23,6 +23,14 @@ const INITIAL_STATUS: EnhancedBackendStatus = {
 };
 
 const Ctx = createContext<EnhancedBackendStatus>(INITIAL_STATUS);
+
+// W9-03 — 状态字段显式比较（loaded 由 Provider 自己覆盖，不参与比较）。
+// rRuntime/pyRuntime 的 null 与 false 语义不同，必须 === 比较而非真值判断。
+const STATUS_FIELDS = ['rRuntime', 'pyRuntime', 'rServerUp', 'serverUp', 'isReady', 'downReason'] as const;
+
+export function sameStatus(a: EnhancedBackendStatus, b: EnhancedBackendStatus): boolean {
+  return STATUS_FIELDS.every((key) => a[key] === b[key]);
+}
 
 async function probeHealth(url: string): Promise<boolean> {
   const controller = new AbortController();
@@ -126,7 +134,8 @@ export function BackendStatusProvider({
       try {
         const s = await readBackendStatus();
         if (alive && s) {
-          setStatus(s);
+          // W9-03 — 内容未变时保持引用，避免 5s 轮询空转触发全部消费者重渲染
+          setStatus((prev) => (sameStatus(prev, s) ? prev : s));
           setLoaded(true);
           nextDelay = s.isReady ? 5000 : 1000;
         }
@@ -143,5 +152,7 @@ export function BackendStatusProvider({
     };
   }, []);
 
-  return <Ctx.Provider value={{ ...status, loaded }}>{children}</Ctx.Provider>;
+  // W9-03 — context value 随 status/loaded 才变，非每渲染新建
+  const value = useMemo<EnhancedBackendStatus>(() => ({ ...status, loaded }), [status, loaded]);
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

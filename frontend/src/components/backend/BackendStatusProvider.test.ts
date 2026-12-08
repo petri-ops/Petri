@@ -9,7 +9,8 @@
  * 载荷不可达 = null（未知）→ 消费端 `=== false` 严格判定不弹横幅。
  */
 import { describe, expect, it } from 'vitest';
-import { mapRuntimeStatusPayload, type RuntimeStatusPayload } from './BackendStatusProvider';
+import { mapRuntimeStatusPayload, sameStatus, type RuntimeStatusPayload } from './BackendStatusProvider';
+import type { EnhancedBackendStatus } from './BackendStatusProvider';
 
 const INSTALLED = { installed: true };
 const MISSING = { installed: false };
@@ -58,5 +59,33 @@ describe('mapRuntimeStatusPayload', () => {
     expect(status.pyRuntime).toBeNull();
     expect(status.isReady).toBe(false);
     expect(status.downReason).toBe('本地分析服务尚未就绪');
+  });
+});
+
+
+describe('W9-03 sameStatus（避免空轮询重渲染）', () => {
+  const base: EnhancedBackendStatus = {
+    rRuntime: false, pyRuntime: null, rServerUp: false, serverUp: false,
+    isReady: false, downReason: '', loaded: false,
+  };
+
+  it('同内容新对象视为相同（loaded 不参与比较）', () => {
+    expect(sameStatus(base, { ...base, loaded: true })).toBe(true);
+  });
+
+  it('任一状态字段变化都视为不同', () => {
+    for (const key of ['rRuntime', 'pyRuntime', 'rServerUp', 'serverUp', 'isReady', 'downReason'] as const) {
+      const changed = { ...base };
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (changed as any)[key] = key === 'pyRuntime' ? false : key === 'downReason' ? 'down' : true;
+      expect(sameStatus(base, changed)).toBe(false);
+    }
+  });
+
+  it('null 与 false 严格区分（rRuntime/pyRuntime 语义）', () => {
+    expect(sameStatus(
+      { ...base, rRuntime: null },
+      { ...base, rRuntime: false },
+    )).toBe(false);
   });
 });
