@@ -10750,6 +10750,23 @@
         "test/block247-web-policy.test.mjs",
         "test/block512-web-fetch-pin-ip.test.mjs"
       ]
+    },
+    {
+      "id": "w7-14-input-validation",
+      "note": "W7-14 入参校验审计三缺口：MCP App 工具调用补 mcp-tool-policy 生效门（禁用工具 403）；browser-connector assertPublicUrl 从 normalizeUrl 死回落改为 web-fetch-policy 单源 parseTargetUrl+DNS 复检（保留 BLOCK-264 错误码契约）；REST mutating ackToken 签发边界如实登记（agent 链验真、REST 直调不承担签发，待产品裁决）。契约=test/w7-14-input-validation.test.mjs。",
+      "patterns": [
+        "core/petri-server/routes/mcp-client.js",
+        "core/petri-server/helpers/mcp-tool-policy.js",
+        "core/petri-server/helpers/browser-connector.js",
+        "core/petri-server/routes/browser-connector.js",
+        "core/petri-server/agent-tools/browser-tools.js"
+      ],
+      "tests": [
+        "test/w7-14-input-validation.test.mjs",
+        "test/block447-mcp-app-wiring.test.mjs",
+        "test/block264-browser-connector.test.mjs",
+        "test/block269-browser-bridge.test.mjs"
+      ]
     }
   ]
 }

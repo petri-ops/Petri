@@ -25,25 +25,28 @@ function newSessionId() {
   return `bc-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-/** URL 安全校验：复用 web-fetch-policy 的私网判定（单一真相，不自造第二份）。 */
+/**
+ * W7-14 — URL 安全校验：真正复用 web-fetch-policy 单源（parseTargetUrl 词法 +
+ * resolveHostAddresses DNS 复检 + isPublicAddress 分类），不再有 normalizeUrl 死回落
+ * 与手写正则第二份（foo.localhost / 数字 IP / DNS→私网 均须在此拒绝）。
+ */
 async function assertPublicUrl(rawUrl) {
   const policy = require('./web-fetch-policy');
-  const target = typeof policy.normalizeUrl === 'function'
-    ? policy.normalizeUrl(rawUrl)
-    : new URL(String(rawUrl));
-  if (!/^https?:$/.test(target.protocol)) {
-    return { ok: false, error: 'scheme_not_allowed' };
+  const parsed = policy.parseTargetUrl(rawUrl);
+  if (!parsed.ok) {
+    // 保留 BLOCK-264 既有错误码契约（scheme_not_allowed / web_url_private_host）。
+    return { ok: false, error: parsed.code === 'web_url_scheme' ? 'scheme_not_allowed' : 'web_url_private_host' };
   }
-  const host = target.hostname;
-  const blocked = [
-    /^127\./, /^0\./, /^10\./, /^192\.168\./, /^172\.(1[6-9]|2\d|3[01])\./, /^169\.254\./,
-    /^::1$/, /^f[cd][0-9a-f]{2}:/i, /^fe80:/i, /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./,
-  ].some((re) => re.test(host));
-  const metadataHosts = ['metadata.google.internal', '169.254.169.254'];
-  if (blocked || metadataHosts.includes(host) || host === 'localhost') {
-    return { ok: false, error: 'web_url_private_host', host };
+  const resolved = await policy.resolveHostAddresses(parsed.host);
+  // DNS 不可达（离线/沙箱）时不放行私网字面量——parseTargetUrl 已拒所有私网 IP 与
+  // .local/.internal/.localhost 形态；域名交给浏览器导航时自行解析（与既有行为一致）。
+  if (!resolved.ok && resolved.code !== 'web_host_unresolved') {
+    return { ok: false, error: 'web_url_private_host', host: parsed.host };
   }
-  return { ok: true, url: target.toString() };
+  if (resolved.ok && (!resolved.addresses.length || !resolved.addresses.every((a) => policy.isPublicAddress(a)))) {
+    return { ok: false, error: 'web_url_private_host', host: parsed.host };
+  }
+  return { ok: true, url: parsed.url.toString() };
 }
 
 function requireSession() {

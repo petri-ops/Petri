@@ -195,6 +195,14 @@ function registerMcpClientRoutes(app) {
     const toolName = String((req.body && req.body.toolName) || '');
     const args = req.body && req.body.args && typeof req.body.args === 'object' ? req.body.args : {};
     if (!toolName) return res.status(400).json({ status: 'error', error: 'tool_name_required' });
+    // W7-14 — MCP App 页面内工具调用此前绕过逐工具策略（策略只在 mcp-projection 生效）：
+    // 被显式禁用的工具仍可经此路由调用。这里补同一策略门；未配置工具默认 enabled，
+    // 零行为变化（BLOCK-204 DEFAULTS 语义）。
+    const { policyFor } = require('../helpers/mcp-tool-policy');
+    const policy = policyFor(toolName);
+    if (policy.enabled === false) {
+      return res.status(403).json({ status: 'error', error: 'tool_policy_disabled', toolName });
+    }
     const result = await manager.callServerTool(id, toolName, args);
     if (!result.ok) {
       const status = result.error === 'server_not_connected' ? 409 : 502;
