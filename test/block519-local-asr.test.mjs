@@ -61,13 +61,14 @@ test('BLOCK-519 模型目录：真实落盘才算可用（未下载不冒充使�
   const opts = {
     modelsDir: dir,
     download: async (_url, dest) => { downloads += 1; fs.writeFileSync(dest, 'fake-payload'); return dest; },
-    hash: async () => 'abc123def456',
+    // W7-07：哈希基线已回填，成功路径夹具须给匹配的实测值
+    hash: async () => LOCAL_ASR_MODELS.find((m) => m.id === MODEL_ID).sha256,
     extract: fakeExtract('model.int8.onnx', 'tokens.txt'),
   };
   const first = await downloadLocalAsrModel(MODEL_ID, opts);
   assert.equal(first.ok, true);
   assert.equal(first.installed, true);
-  assert.equal(first.sha256, 'abc123def456');
+  assert.equal(first.sha256, LOCAL_ASR_MODELS.find((m) => m.id === MODEL_ID).sha256);
   assert.equal(downloads, 1);
   const ready = resolveLocalAsrModel(MODEL_ID, { modelsDir: dir });
   assert.ok(fs.existsSync(ready.modelPath));
@@ -219,7 +220,8 @@ test('BLOCK-519 REST 面：模型列表/下载/删除三口，错误诚实 400',
 
     await downloadLocalAsrModel(MODEL_ID, {
       download: async (_url, dest) => fs.writeFileSync(dest, 'x'),
-      hash: async () => 'sha',
+      // W7-07：夹具哈希须匹配回填基线，否则下载失败导致后续 DELETE 无目标
+      hash: async () => LOCAL_ASR_MODELS.find((m) => m.id === MODEL_ID).sha256,
       extract: fakeExtract('model.int8.onnx', 'tokens.txt'),
     });
     const deleteRes = makeRes();
@@ -260,4 +262,28 @@ test('BLOCK-519 worker 包装：native 配置单源 + DYLD_LIBRARY_PATH 子进�
   assert.equal(result.language, 'auto');
   assert.equal(result.cost.requests, 0);
   assert.ok(envSeen.DYLD_LIBRARY_PATH, 'native lib 搜索路径只在 worker 子进程设置');
+});
+
+// W7-07 — 本地 ASR 模型哈希：空基线不得跳过校验，撕包前 fail-closed。HK-01 红绿先行。
+test('W7-07 catalog 哈希必须回填（64-hex，禁止 null 空基线）', () => {
+  for (const m of LOCAL_ASR_MODELS) {
+    assert.match(String(m.sha256 || ''), /^[a-f0-9]{64}$/i, `${m.id} 必须有 64 位 sha256`);
+  }
+});
+
+test('W7-07 哈希不符：extract 不得被调用，模型不落盘', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-b519-w707-'));
+  let extracted = 0;
+  const opts = {
+    modelsDir: dir,
+    download: async (_url, dest) => { fs.writeFileSync(dest, 'fake-payload'); return dest; },
+    hash: async () => '0'.repeat(64),
+    extract: () => { extracted += 1; },
+  };
+  const result = await downloadLocalAsrModel(MODEL_ID, opts);
+  assert.equal(result.ok, false);
+  assert.equal(result.code, 'sha256_mismatch');
+  assert.equal(extracted, 0, '哈希不符不得解包');
+  assert.equal(listLocalAsrModels({ modelsDir: dir }).find((m) => m.id === MODEL_ID).installed, false);
+  fs.rmSync(dir, { recursive: true, force: true });
 });

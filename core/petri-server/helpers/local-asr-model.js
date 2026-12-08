@@ -6,7 +6,8 @@
  * 不挂 capability-provisioning ledger：只借用其已导出的下载与流式 SHA-256 原语
  *（defaultDownload / streamingSha256），原子移动在本模块实现。所有「已下载/使用中」
  * 状态一律以真实落盘文件为准（manifest 只是审计副产物，缺模型文件即未安装）。
- * 官方 SenseVoice 模型发布页未公布 SHA256 → 下载后记录实测值供审计，不伪造校验基线。
+ * 官方 SenseVoice 模型发布页未公布 SHA256 → W7-07 以 2026-11-25 macOS arm64 真实下载
+ * 实测值（acceptance/voice-local-stage1/EVIDENCE.md）钉为基线，空基线/不符一律 fail-closed。
  */
 const fs = require('fs');
 const os = require('os');
@@ -29,7 +30,9 @@ const LOCAL_ASR_MODELS = Object.freeze([
     modelFile: 'model.int8.onnx',
     tokensFile: 'tokens.txt',
     language: 'auto',
-    sha256: null,
+    // 实测基线（不是官方公布值）：acceptance/voice-local-stage1/EVIDENCE.md 2026-11-25
+    // macOS arm64 真实下载 tarball 的 sha256；换版本必须重采并走裁决，不得置空跳过。
+    sha256: '7d1efa2138a65b0b488df37f8b89e3d91a60676e416f515b952358d83dfd347e',
   }),
 ]);
 
@@ -146,7 +149,10 @@ async function downloadLocalAsrModel(id, options = {}) {
     const sourceUrl = usingDefaultDownload ? await resolveFinalUrl(descriptor.url) : descriptor.url;
     await download(sourceUrl, tmpFile, options.onProgress);
     const sha256 = await hash(tmpFile);
-    if (descriptor.sha256 && String(descriptor.sha256).replace(/^sha256:/i, '').toLowerCase() !== String(sha256).toLowerCase()) {
+    // W7-07 — 无条件比对：catalog 空基线 / 实测不符都在解包前 fail-closed。
+    const expected = String(descriptor.sha256 || '').replace(/^sha256:/i, '').toLowerCase();
+    const actual = String(sha256).replace(/^sha256:/i, '').toLowerCase();
+    if (!/^[a-f0-9]{64}$/.test(expected) || expected !== actual) {
       const error = new Error('sha256_mismatch');
       error.code = 'sha256_mismatch';
       throw error;
