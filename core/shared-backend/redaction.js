@@ -2,21 +2,41 @@
 
 const SENSITIVE_VALUE = '[REDACTED]';
 const SENSITIVE_KEY = /(?:^|[_-])(?:authorization|x-api-key|api[_-]?key|access[_-]?token|refresh[_-]?token|token|password|passwd|secret|secret[_-]?access[_-]?key|private[_-]?key)$/i;
-const CAMEL_CASE_SENSITIVE_KEY = /^(?:remoteComputeToken|contextToken)$/i;
+// W7-06 — 驼峰复合键（openaiApiKey/githubToken/dbPassword/clientSecret/...）。
+// 只认「凭据语义后缀」的复合形态：单独 `Token` 结尾（ackToken=审批 token，功能字段，
+// 不是凭据）刻意不纳入；`ContextToken`/`remoteComputeToken` 保留原特判。
+const CAMEL_CASE_SENSITIVE_KEY = /^[a-z][a-z0-9]*(?:[A-Z][a-z0-9]*)*(?:ApiKey|AccessToken|RefreshToken|Password|Passwd|SecretKey|SecretAccessKey|PrivateKey|Secret)$/i;
+// 裸 `...Token` 只收编已知凭据语义前缀（github/auth/jwt/session/bearer/api），
+// 不碰 ackToken（审批功能字段）/tokenCount 等非凭据字段。
+const CREDENTIAL_BARE_TOKEN_KEY = /^(?:github|gitlab|google|auth|jwt|session|bearer|api|access|refresh|provider|remoteCompute)Token$/i;
+const LEGACY_CAMEL_KEYS = /^(?:contextToken|remoteComputeToken)$/i;
 const CREDENTIAL_NAME = String.raw`(?:remoteComputeToken|contextToken|(?:[A-Za-z][A-Za-z0-9]*[_-])*(?:api[_-]?key|access[_-]?token|refresh[_-]?token|token|password|passwd|secret(?:[_-]?access[_-]?key)?|private[_-]?key))`;
+// W7-06 — 自由文本里的驼峰复合键名（openaiApiKey = "..."）
+const CAMEL_CREDENTIAL_NAME = String.raw`(?:[a-z][a-z0-9]*)(?:[A-Z][a-z0-9]*)*(?:ApiKey|AccessToken|RefreshToken|Password|Passwd|SecretKey|SecretAccessKey|PrivateKey|Secret)`;
 
 function isSensitiveKey(key) {
-  return SENSITIVE_KEY.test(key) || CAMEL_CASE_SENSITIVE_KEY.test(key);
+  return SENSITIVE_KEY.test(key) || LEGACY_CAMEL_KEYS.test(key) || CREDENTIAL_BARE_TOKEN_KEY.test(key) || CAMEL_CASE_SENSITIVE_KEY.test(key);
 }
 
 function redactSensitiveText(input) {
   return String(input || '')
+    // W7-06 — PEM 私钥/证书整块（多行 body 不得残留）
+    .replace(/-----BEGIN (?:[A-Z ]+PRIVATE KEY|CERTIFICATE)-----[\s\S]*?-----END (?:[A-Z ]+PRIVATE KEY|CERTIFICATE)-----/g, SENSITIVE_VALUE)
+    // W7-06 — JWT 三段式（header 恒 eyJ）
+    .replace(/\beyJ[A-Za-z0-9_-]{6,}\.eyJ[A-Za-z0-9_-]{6,}\.[A-Za-z0-9_-]{6,}\b/g, SENSITIVE_VALUE)
+    // W7-06 — URL userinfo 口令（mongodb://user:pass@host）
+    .replace(/([a-z][a-z0-9+.-]*:\/\/)([^/\s:@]+):[^@/\s]+@/gi, `$1$2:${SENSITIVE_VALUE}@`)
     .replace(
       /(\b(?:authorization|x-api-key)\b\s*[:=]\s*)(?:bearer\s+)?[^\s"',}]+/gi,
       `$1${SENSITIVE_VALUE}`,
     )
     .replace(
       new RegExp(`((?:["']?)\\b${CREDENTIAL_NAME}\\b(?:["']?)\\s*[:=]\\s*)(?:"[^"]*"|'[^']*'|[^\\s,;}]+)`, 'gi'),
+      `$1${SENSITIVE_VALUE}`,
+    )
+    // W7-06 — 驼峰复合键文本：openaiApiKey = "..."
+    .replace(
+      new RegExp(`((?:["']?)\\b${CAMEL_CREDENTIAL_NAME}\\b(?:["']?)\\s*[:=]\\s*)(?:"[^"]*"|'[^']*'|[^\\s,;}]+)`, 'g'),
       `$1${SENSITIVE_VALUE}`,
     )
     .replace(

@@ -57,3 +57,40 @@ test("diagnostic redaction does not mistake task identifiers for provider keys",
   const taskPath = "/tmp/task-12345678-1234-1234-1234-123456789012/run_task.R";
   assert.equal(redactSensitiveText(taskPath), taskPath);
 });
+
+// W7-06 — 脱敏扩面：驼峰复合键 / PEM / JWT / URL 口令。HK-01 红绿先行。
+const { redactSensitiveValue } = require("../core/shared-backend/redaction.js");
+
+test("W7-06 驼峰复合键名（对象键）脱敏", () => {
+  const value = {
+    openaiApiKey: "camel-key-value",
+    stripeSecretKey: "camel-secret-value",
+    githubToken: "camel-token-value",
+    authToken: "camel-auth-value",
+    dbPassword: "camel-password-value",
+    clientSecret: "camel-client-value",
+    nested: { jwtToken: "camel-jwt-value" },
+  };
+  const out = redactSensitiveValue(value);
+  for (const secret of ["camel-key-value", "camel-secret-value", "camel-token-value", "camel-auth-value", "camel-password-value", "camel-client-value", "camel-jwt-value"]) {
+    assert.equal(JSON.stringify(out).includes(secret), false, `leaked ${secret}`);
+  }
+  assert.equal(out.openaiApiKey, "[REDACTED]");
+  assert.equal(out.nested.jwtToken, "[REDACTED]");
+});
+
+test("W7-06 PEM / JWT / URL 口令形态脱敏", () => {
+  const pem = "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA\n-----END RSA PRIVATE KEY-----";
+  const jwt = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+  const url = "mongodb://alice:db-password-123@db.internal:27017/app";
+  const redacted = redactSensitiveText([pem, jwt, url].join("\n"));
+  assert.equal(redacted.includes("MIIEowIBAAKCAQEA"), false, "PEM body must be redacted");
+  assert.equal(redacted.includes(jwt), false, "JWT must be redacted");
+  assert.equal(redacted.includes("db-password-123"), false, "URL password must be redacted");
+  assert.ok(redacted.includes("mongodb://alice:[REDACTED]@"), "URL user must survive");
+});
+
+test("W7-06 驼峰复合键名（自由文本）脱敏", () => {
+  const out = redactSensitiveText('openaiApiKey = "text-camel-secret"');
+  assert.equal(out.includes("text-camel-secret"), false);
+});
