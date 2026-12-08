@@ -2,10 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const css = fs.readFileSync(
-  path.resolve(process.cwd(), 'src/components/copilot/simple-chat.css'),
-  'utf8',
-);
+// W9-10 — simple-chat.css 拆为 @import 桶 + 三个区域文件；拼接读取保持原契约口径
+const CSS_DIR = path.resolve(process.cwd(), 'src/components/copilot');
+const css = ['simple-chat.css', 'simple-chat-shell.css', 'simple-chat-messages.css', 'simple-chat-tools.css']
+  .map((f) => fs.readFileSync(path.join(CSS_DIR, f), 'utf8')).join('\n');
 
 function declarationsStartingAt(selector: string): string {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
