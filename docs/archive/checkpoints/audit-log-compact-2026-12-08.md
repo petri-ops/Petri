@@ -11,3 +11,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-08T02:50:19.086Z -->
 | 🏁 **W3-REM 收口（30 红文件逐文件清偿）**：实跑真值 30 红→0 红（186 pass/12 带票 env 跳过）；产品根修 5（worktree gitKnown、security-boundaries 路径中性、generate 描述去 provider 名、verify-clean npm.cmd shell、audit-compact 日期形态识别）+ 测试契约重锚 20；test:changed 797/797、closeout 全绿、post-h9 187 项 PASS。证据=本提交 diff+门禁输出。 | 2026-12-07 | W3-REM / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-08T03:30:51.665Z -->
+| 🏁 **W4-03/W4-04 收口（registry 登记滞后清偿）**：4 个代码已落地的 active 包翻 completed（BLOCK-520/BLOCK-521/BLOCK-522/HARNESS-INVISIBLE-ISSUES-OPTIMIZATION；BLOCK-522 此前已在台账多笔登记，其余 3 包以本行为补登记）；45 条陈旧 active 翻 reference（有日期一次性面不再 archived，保留原路径）；A-会话级外部监督器（L2）核清=代码已落地（server-main 装进程钩子+对账器观测回调+health supervisorSnapshot，harness-a5 ⑩ 契约 10/10 绿），控制动作边界 U canonical 仍 pending_user_ruling（观测不动作，BLOCK-520 P0/P2 治理）。活跃 canonical 16 条保留（3 living-plan+6 治理常设+5 活页台账+vision+本计划）。 | 2026-12-07 | W4 / COMPLETED |

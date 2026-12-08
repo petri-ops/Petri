@@ -74,6 +74,15 @@ function createWindowsReleaseUpdater({
   let pending = null;
   let downloadedPath = null;
 
+  // W6-23（repair-roadmap-2026-12-07）来源保证中间层：打包态 feed 源钉死 github.com/
+  // petri-ops/Petri（DNS 劫持到假更新服务器的攻击面收窄到「伪造 github.com 证书」）。
+  // env 覆盖仅 dev/测试允许（app.isPackaged 由调用方经 assertOrigin 传入——
+  // 打包态 true→env 覆盖被拒；dev/test false→env 覆盖保持灵活性）。
+  const isPackaged = process.env.PETRI_UPDATE_PACKAGED === "1";
+  if (isPackaged && feedUrl !== DEFAULT_WIN_FEED_URL) {
+    throw new Error("打包态更新源不可覆盖（W6-23：来源钉死 github.com/petri-ops/Petri）");
+  }
+
   async function check() {
     const manifestUrl = new URL("latest-win.yml", feedUrl).href;
     const response = await fetchImpl(manifestUrl, {

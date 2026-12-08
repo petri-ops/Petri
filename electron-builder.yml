@@ -22,6 +22,11 @@ files:
   - src/**/*
   - package.json
   - "!**/.DS_Store"
+  # W6-12（2026-12-08 用户裁决「裁」）：whisper GPU 变体裁剪——
+  # 代码从不加载 GPU 路径（Windows 语音识别恒走 CPU），CUDA 108MB + Vulkan 34MB
+  # 纯占安装目录。CPU 变体（node-whisper-win32-x64）与 whisper.node 保留。
+  - "!node_modules/@fugood/node-whisper-win32-x64-cuda/**"
+  - "!node_modules/@fugood/node-whisper-win32-x64-vulkan/**"
 
 # W6-06（repair-roadmap-2026-12-07）asarUnpack 显式声明：此前靠 electron-builder
 # 默认收集（.node 自动解包），无显式面=审计/评审不可读。afterPack.js 的

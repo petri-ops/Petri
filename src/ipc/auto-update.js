@@ -66,6 +66,8 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
   }
 
   let _updateInfo = null;
+  // W6-23（2026-12-07）：打包态来源钉死标记（updater 工厂据此拒绝 feed 覆盖）
+  process.env.PETRI_UPDATE_PACKAGED = "1";
   const shared = {
     currentVersion: app.getVersion(),
     downloadsDir: app.getPath("downloads"),

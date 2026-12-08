@@ -15,8 +15,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const contract = JSON.parse(read('release-contract.json'));
 
-test('契约版本与已发布 tag 一致（v0.0.5）；channel 保持 beta（不冒充 GA）', () => {
-  assert.equal(contract.version, 'v0.0.5');
+// W6-15（2026-12-08）：版本 bump 0.0.5→0.0.6（发版准备）；channel 仍 beta（不冒充 GA）
+test('契约版本与准备发布 tag 一致（0.0.6）；channel 保持 beta（不冒充 GA）', () => {
+  assert.equal(contract.version, '0.0.6');
   assert.equal(contract.channel, 'beta');
 });
 
