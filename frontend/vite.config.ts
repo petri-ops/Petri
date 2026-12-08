@@ -245,6 +245,19 @@ export default defineConfig({
             && /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) {
             return 'vendor-react';
           }
+          // W9-07 — 重依赖独立 chunk（不拆模块图，仅控制输出分组；路由懒加载边界不变）
+          if (id.includes('node_modules')
+            && /[\\/]node_modules[\\/](three|three-stdlib|@react-three)[\\/]/.test(id)) {
+            return 'vendor-three';
+          }
+          if (id.includes('node_modules')
+            && /[\\/]node_modules[\\/]@xyflow[\\/]/.test(id)) {
+            return 'vendor-flow';
+          }
+          if (id.includes('node_modules')
+            && /[\\/]node_modules[\\/]exceljs[\\/]/.test(id)) {
+            return 'vendor-excel';
+          }
         },
       },
     },
