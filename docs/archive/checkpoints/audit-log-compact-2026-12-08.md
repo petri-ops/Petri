@@ -26,3 +26,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-08T11:08:06.612Z -->
 | 🏁 **W5-17 两缺口+实机欠账清偿**：安全模式（后端未就绪不再 quit，SAFE_MODE=1+URL 参数+对话框如实告知）；崩溃横幅依赖核清（IPC 数据源，安全模式闭环可达性）；实机集成 2/2（打包态触发抛错、真后端排水 exit 0+WAL 收敛+health 真载荷）；连带抓真 drainFn 缺 token 头并修复。 | 2026-12-08 | W5-PB3 / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-08T12:14:14.087Z -->
+| 🏁 **W6 包 a 收口（W6-01~06）**：依赖树分叉根治（嵌套树合并+semver 门）；lock integrity 门入 closeout（713 条全量 npmjs+integrity）；registry 统一 npmjs；npm audit fix 15→4；依赖卫生（ts/notarize 迁 devDeps、asar 补 devDeps、puppeteer 守卫、tiktoken 口径修正）；asarUnpack 显式声明。test:changed 671/671、closeout 全绿。 | 2026-12-08 | W6-A / COMPLETED |

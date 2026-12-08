@@ -61,10 +61,12 @@ test('K-12：拆前拆后同套绿 —— 默认 limit=500 与 SQL LIMIT ? 绑�
   assert.equal((store.match(/limit = 500/g) || []).length >= 3, true);
 });
 
-test('K-12：常量被真实调用点 require（不是零消费声明位）', () => {
+test('K-12/W8-14：常量仍被真实调用点 require（不是零消费声明位）', () => {
+  // W8-14 把 5 处「取末 seq」的全量回放改成 appendAgentTaskEventAuto，
+  // 相应 import 已删除——消费者从 9 降到 4，仍保留真实调用点（非声明位）。
   let consumers = 0;
   for (const rel of CALLSITES) if (read(rel).includes('AGENT_TASK_EVENTS_ALL_LIMIT')) consumers += 1;
-  assert.ok(consumers >= 8, `仅 ${consumers} 个文件引用常量`);
+  assert.ok(consumers >= 4, `仅 ${consumers} 个文件引用常量`);
 });
 
 test('负测 K-12：常量值被改成 999 → 契约判定必红', () => {

@@ -1,5 +1,4 @@
 'use strict';
-const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('../helpers/agent-task-event-limits'); // post-H9 K2/K-12: 全量回放上限具名单源
 
 const { decideAgentToolCall } = require('./agent-tool-policy');
 const { getToolEntry, listBuiltinToolNames } = require('./registry');

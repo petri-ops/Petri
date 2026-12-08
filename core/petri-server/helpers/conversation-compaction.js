@@ -1,5 +1,4 @@
 'use strict';
-const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('./agent-task-event-limits'); // post-H9 K2/K-12: 全量回放上限具名单源
 
 /**
  * helpers/conversation-compaction.js — BLOCK-95 B2 会话级 rolling compaction。

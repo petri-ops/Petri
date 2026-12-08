@@ -277,9 +277,9 @@
       "path": "core/petri-server/agent-task-store.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 1262,
-      "bytes": 52380,
-      "sha256": "4aee38915b20c312edea609cb85672f73d9a5f0d2795b18e7795d2a4c776171d"
+      "lines": 1263,
+      "bytes": 52505,
+      "sha256": "25d55382bd71c81923594b1bcdc24fdd063dafbf6718d66ea3aa7795a3f8a917"
     },
     {
       "path": "core/petri-server/agent-tools/learning.js",
@@ -317,9 +317,9 @@
       "path": "core/petri-server/agent-tools/spawn-agent-tools.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 1091,
-      "bytes": 53599,
-      "sha256": "0e077c3aab4c933d754b8bb3c68474362643d31b50da26088f5a5af6f7d22f37"
+      "lines": 1086,
+      "bytes": 53322,
+      "sha256": "c795f916951dbd141a3b5264a430e629aa09fb6687ce9f1bfd25cef068c62cf3"
     },
     {
       "path": "frontend/src/pages/project-workspace/RightFileTree.tsx",
@@ -594,7 +594,7 @@
       "sha256": "5c02d801453c7bb063eb77588cf684b20dba1c7fff3b8afa37e16a1953a47532"
     }
   ],
-  "total": 86913,
+  "total": 86909,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1505,6 +1505,32 @@
       "to": {
         "lines": 730,
         "bytes": 27605
+      }
+    },
+    {
+      "path": "core/petri-server/agent-task-store.js",
+      "reason": "W8-14 appendAgentTaskEventAuto 返回实际 seq（steering 去重需要）+1 行",
+      "date": "2026-12-08",
+      "from": {
+        "lines": 1262,
+        "bytes": 52380
+      },
+      "to": {
+        "lines": 1263,
+        "bytes": 52505
+      }
+    },
+    {
+      "path": "core/petri-server/agent-tools/spawn-agent-tools.js",
+      "reason": "W8-14 移除 nextEventSeq + 改 auto 分配 + 声明 seq 作用域，净变化",
+      "date": "2026-12-08",
+      "from": {
+        "lines": 1091,
+        "bytes": 53599
+      },
+      "to": {
+        "lines": 1086,
+        "bytes": 53322
       }
     }
   ]

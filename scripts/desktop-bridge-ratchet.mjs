@@ -63,11 +63,11 @@ if (args.includes('--write')) {
 
 const issues = [];
 for (const [file, n] of Object.entries(counts)) {
-  const expected = baseline.files[file] || 0;
+  const expected = new Map(Object.entries(baseline.files)).get(file) || 0;
   if (n > expected) issues.push(`${file}: ${expected} → ${n}（新增 ${n - expected}）`);
 }
 for (const [file, n] of Object.entries(baseline.files)) {
-  if (!counts[file] && n > 0) issues.push(`${file}: 基线 ${n} → 0（请 --write 下调）`);
+  if (!new Set(Object.keys(counts)).has(file) && n > 0) issues.push(`${file}: 基线 ${n} → 0（请 --write 下调）`);
 }
 if (issues.length) {
   console.error(`[desktop-bridge-ratchet] FAIL:\n  ${issues.join('\n  ')}`);

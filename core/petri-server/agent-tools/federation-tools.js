@@ -1,5 +1,4 @@
 'use strict';
-const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('../helpers/agent-task-event-limits'); // post-H9 K2/K-12: 全量回放上限具名单源
 
 /**
  * BLOCK-85 P3 — 格物联邦 Agent 委托（D4）。

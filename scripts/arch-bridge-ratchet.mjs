@@ -71,11 +71,11 @@ if (args.includes('--write')) {
 
 const issues = [];
 for (const [file, n] of Object.entries(counts)) {
-  const expected = baseline.files[file] || 0;
+  const expected = new Map(Object.entries(baseline.files)).get(file) || 0;
   if (n > expected) issues.push(`${file}: ${expected} → ${n}`);
 }
 for (const [file, n] of Object.entries(baseline.files)) {
-  if (n > 0 && !counts[file]) issues.push(`${file}: 基线 ${n} → 0（请 --write 下调）`);
+  if (n > 0 && !new Set(Object.keys(counts)).has(file)) issues.push(`${file}: 基线 ${n} → 0（请 --write 下调）`);
 }
 if (issues.length) {
   console.error(`[arch-bridge-ratchet] FAIL:\n  ${issues.join('\n  ')}`);
