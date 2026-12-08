@@ -34,8 +34,31 @@ jobs:
           npm ci
           npm --prefix frontend ci
 
+      # W7-OUTBOX（2026-12-08）：`npm run check` 全量链仍含 RS 退役残留
+      #（g0:result-studio 读已删的 routes/result-studio.js → ENOENT），
+      # 与现行 CI 门禁集不一致。改跑与 ci.yml 同款、当日已实证绿的 18 静态门，
+      # 保留「Verify source and manifests」意图而不动 npm run check 本体
+      #（历史证据链不随意改）。
       - name: Verify source and manifests
-        run: npm run check
+        run: |
+          npm run docs:check
+          npm run ui:audit:check
+          npm run hygiene:check
+          npm run quality:secret
+          npm run quality:arch
+          npm run quality:lint
+          npm run quality:types
+          npm run gate:code-size
+          npm run gate:css-modules
+          npm run gate:arch-cycles
+          npm run quality:knip:check
+          npm run gate:tracked-consistency
+          npm run gate:user-assets
+          npm run gate:version-parity
+          npm run gate:silent-catch
+          npm run quality:frontend-deps
+          npm run quality:ts-syntax
+          npm run quality:lint:ledger
 
       - name: Build macOS arm64 + x64 DMG
         env:
