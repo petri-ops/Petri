@@ -11,7 +11,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { KnowledgeConsoleChat } from './KnowledgeConsoleChat';
 import styles from './KnowledgeConsoleDock.module.css';
-import { readStorage, writeStorage, removeStorage } from '@/lib/safeStorage'; // W9-11
+import { readStorage, writeStorage } from '@/lib/safeStorage'; // W9-11
 
 const CONSOLE_OPEN_KEY = 'petri.knowledgeConsoleOpen';
 

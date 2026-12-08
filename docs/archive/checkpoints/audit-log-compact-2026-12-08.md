@@ -35,3 +35,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-08T14:08:13.253Z -->
 | 🏁 **W6 包 c 发布链收口（W6-13~24）——W6 整包完成**：发布 workflow 从 tag 构建+CI 绿前置门；更新器 downloadedPath 保持；download 三失败用例 7/7；清单同源断言门；更新检查开关+并发互斥；版本号单源（vite 读根 pkg+parity）；OSS 发布链删；ABI 注释修正。test:changed 215/215、closeout 全绿。 | 2026-12-08 | W6-C / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-08T15:07:10.452Z -->
+| 🏁 **W6-12 裁剪 + W6-23 来源钉死 + W6-15 版本 bump**：whisper GPU 142MB 裁剪（electron-builder files 排除）；更新链打包态来源钉死（PETRI_UPDATE_PACKAGED=1 拒 feed 覆盖）；版本 0.0.5→0.0.6 三源同步+测试锚随迁。W6-25 证书大后期。 | 2026-12-08 | W6-FINAL / COMPLETED |

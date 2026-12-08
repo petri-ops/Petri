@@ -42,7 +42,7 @@ import {
 } from '@/lib/sceneEditClient';
 import button from '@/components/ui/controls/button.module.css';
 import styles from './Model3DSurface.module.css';
-import { readStorage, writeStorage, removeStorage } from '@/lib/safeStorage'; // W9-11
+import { readStorage, writeStorage } from '@/lib/safeStorage'; // W9-11
 
 const Model3DScene = React.lazy(() =>
   import('./Model3DScene').then((module) => ({ default: module.Model3DScene }))

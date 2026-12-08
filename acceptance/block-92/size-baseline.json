@@ -5,9 +5,9 @@
       "path": "frontend/src/components/copilot/conversationRunStore.ts",
       "wave": "A",
       "module": "W-03",
-      "lines": 817,
-      "bytes": 32574,
-      "sha256": "f93439342d6b85c8ec3f9e611e9c5be551ad3ff26e41050e8980a113d92ee6ff"
+      "lines": 841,
+      "bytes": 34021,
+      "sha256": "34752ebaf799ba70ea03376b3088d6eca804640f37f2d329bc6eec1c38087dfb"
     },
     {
       "path": "frontend/src/components/copilot/copilotClient.ts",
@@ -429,9 +429,9 @@
       "path": "frontend/src/components/work-surface/Model3DSurface.tsx",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 921,
-      "bytes": 45118,
-      "sha256": "29be358e264635fabe08d3939b033c31c8f8a7a06bcebbe8614db033a4a8d8a0"
+      "lines": 922,
+      "bytes": 45128,
+      "sha256": "869e908a28059f870186a2f5e65178b495b5baa0e79db2200952a18580d84c4d"
     },
     {
       "path": "frontend/src/pages/extensions/styles.module.css",
@@ -594,7 +594,7 @@
       "sha256": "5c02d801453c7bb063eb77588cf684b20dba1c7fff3b8afa37e16a1953a47532"
     }
   ],
-  "total": 86924,
+  "total": 86949,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1557,6 +1557,32 @@
       "to": {
         "lines": 1271,
         "bytes": 52817
+      }
+    },
+    {
+      "path": "frontend/src/components/copilot/conversationRunStore.ts",
+      "reason": "W9-01 rAF delta 合帧器 + 测试钩子（+24 行），末尾 delta flush 保证不丢",
+      "date": "2026-12-08",
+      "from": {
+        "lines": 817,
+        "bytes": 32574
+      },
+      "to": {
+        "lines": 841,
+        "bytes": 34021
+      }
+    },
+    {
+      "path": "frontend/src/components/work-surface/Model3DSurface.tsx",
+      "reason": "W9-11 safeStorage import +1 行",
+      "date": "2026-12-08",
+      "from": {
+        "lines": 921,
+        "bytes": 45118
+      },
+      "to": {
+        "lines": 922,
+        "bytes": 45143
       }
     }
   ]

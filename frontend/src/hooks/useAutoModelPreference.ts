@@ -36,7 +36,7 @@ export function useAutoModelPreference(): AutoModelPreferenceState {
       try {
         const prefs = await fetchServerPrefs({ url: prefsUrl(), headers: authHeaders() }); // W9-02 读去重
         if (!cancelled) {
-          setAutoModelState((prefs as Record<string, unknown>).autoModel === true);
+          setAutoModelState(prefs.autoModel === true);
         }
       } catch {
         // 读失败保持关闭（默认零行为变化）。

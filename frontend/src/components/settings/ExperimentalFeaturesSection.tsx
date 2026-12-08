@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { EXTRA_RENDERERS_STORAGE_KEY, resolveInitialFlag } from '@/components/copilot/extraRenderers';
 import { getApiPrefix } from '@/components/copilot/copilotClient/apiBase';
 import styles from './ExperimentalFeaturesSection.module.css';
-import { readStorage, writeStorage, removeStorage } from '@/lib/safeStorage'; // W9-11
+import { readStorage, writeStorage } from '@/lib/safeStorage'; // W9-11
 
 export const EXPERIMENTAL_FEATURES_LABEL = 'Experimental Features';
 export const EXTRA_RENDERERS_LABEL = 'Agent 工作台：ResultCard 渲染';

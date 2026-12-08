@@ -7240,3 +7240,10 @@ owner y9.4 状态截图（/tmp/owner-titlebar-y9.4-residual.png，268×58）。�
 - **改动**：①W9-05 `/extensions`、`/knowledge`、`/review` 三页标题改语义 `h1` + CSS `margin:0` 复位（无障碍树暴露标题，视觉零变化）；②W9-14 知识空间向量绑定面板接上 `availableModels` 发现链（UI-730 回归修复，候选不再只剩默认模型，发现失败静默回落）；③W9-03 `BackendStatusProvider` 加 `sameStatus` 显式比较 + context value `useMemo`（5s 空轮询不再触发全部消费者重渲染，null/false 语义保留）；④W9-02 `project-store.listProjects` in-flight 去重 + 1.5s TTL + 写操作 invalidate（StrictMode 冷启动 ×4 收敛为 1）；⑤W9-06 前端 18 处裸空 catch 留痕（silent-catch 基线 324→306）；⑥W9-01 emit 帧耗时探针（默认关闭）；⑦W9-04 `fetchWithTimeout` 共享封装接 project-store 与 knowledgeClient 热读（15s 超时）；⑧W9-07~11 产物体积报告门 + hook 密度/style/!important/localStorage 棘轮 + `useResizableColumns` 走存储封装（key 语义不变）。
 - **验证**：前端定向测试全绿（三页语义标题 29/29、向量面板 3/3、BackendStatus 8/8、project-store 6/6、fetchWithTimeout 3/3、theme-token-contract 21/21 等）；`quality:types` / `quality:lint` 0 error；closeout 全绿（含新报告门）。
 - **边界**：多为无视觉变化的性能/无障碍修复；三页标题语义化与向量候选扩展需 owner 在 dev Electron 实机过目；观感零代签保持 in_progress。G0 永久 maintained · G1 进行中。
+
+**第二批（2026-12-08，实质性功能缺口）：**
+
+- **来源**：owner 追问「实质性功能缺口搞完」，前批只做了门禁/低风险切片。
+- **改动**：①W9-01 流式 delta rAF 合帧（一帧一次 emit，finish/迭代切换 flush 末尾不丢，测试夹具可同步提交）；②W9-02 prefs 共享缓存（并发去重 + 2s TTL，ThemeProvider force:true 保留 15s 跨设备同步，4 处挂载点接入）；③W9-04 fetch 全量统一（会话客户端 9 处 + 设置面 fan-out 28 处接 fetchWithTimeout，流式/SSE 不动）；④W9-07 vendor chunk 拆分（three/xyflow/excel 独立输出，缓存隔离）；⑤W9-11 localStorage 统一封装 safeStorage（7 文件 19 处裸调用迁移，key 语义不变）。
+- **边界（未做，需 owner 裁决/观感签字）**：W9-07 的 468KB 首屏 CSS 主要是 Infima 框架、5MB 水印 PNG 因测试要求真实 PNG 且观感零代签未动；W9-08/09/10 的大组件 hook 抽取、357 处内联 style、47 处 !important、两个巨型 CSS 拆分同样需观感配合，本批只保持上批棘轮冻结，不擅自改视觉。
+- **验证**：前端定向测试全绿（frameBatch 3/3、conversationRunStore 50/50、prefs store 3/3、ThemeProvider 7/7、fetchWithTimeout 3/3、conversations 50/50、settings 19/19、safeStorage 2/2、storage 迁移 12/12）；`quality:types` / `quality:lint` 0 error；closeout 全绿。观感仍待 owner dev Electron 实机，保持 in_progress。G0 永久 maintained · G1 进行中。

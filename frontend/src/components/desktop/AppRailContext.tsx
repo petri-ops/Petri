@@ -50,7 +50,7 @@ import {
 import { useResizableColumns } from '@/hooks/useResizableColumns';
 import { petriEvents, subscribePetriEvent , dispatchPetriEvent } from '@/lib/events';
 import type { WorkspaceMode } from '@/hooks/useWorkspaceRouting';
-import { readStorage, writeStorage, removeStorage } from '@/lib/safeStorage'; // W9-11
+import { readStorage, writeStorage } from '@/lib/safeStorage'; // W9-11
 
 /** 工作区在场时才成立的副作用（工作区挂载时注册，卸载即摘除）。 */
 export interface WorkspaceAdapter {

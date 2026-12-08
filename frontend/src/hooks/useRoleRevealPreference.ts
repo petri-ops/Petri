@@ -36,7 +36,7 @@ export function useRoleRevealPreference(): RoleRevealPreferenceState {
       try {
         const prefs = await fetchServerPrefs({ url: prefsUrl(), headers: authHeaders() }); // W9-02 读去重
         if (!cancelled) {
-          setVisible((prefs as Record<string, unknown>).roleRevealSeen !== true);
+          setVisible(prefs.roleRevealSeen !== true);
         }
       } catch {
         // 读取失败=不展示（未知不等于首次）。

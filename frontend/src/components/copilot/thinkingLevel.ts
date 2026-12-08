@@ -9,7 +9,7 @@
  * 存储键沿用 composer 草稿同族形状（`proj:conv|new`），便于同一会话的 UI 态聚族管理；
  * 读写全部 try/catch 兜底——localStorage 不可用时退化为内存态，绝不影响发送。
  */
-import { readStorage, writeStorage, removeStorage } from '@/lib/safeStorage'; // W9-11
+import { readStorage, writeStorage } from '@/lib/safeStorage'; // W9-11
 
 export type ThinkingLevel = 'off' | 'standard' | 'high';
 
