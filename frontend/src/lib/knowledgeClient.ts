@@ -4,6 +4,7 @@
  */
 
 import { getApiPrefix } from '../components/copilot/copilotClient';
+import { fetchWithTimeout } from './fetchWithTimeout'; // W9-04
 
 export type KnowledgeDocStatus = 'uploaded' | 'parsing' | 'chunking' | 'embedding' | 'ready' | 'failed';
 
@@ -77,7 +78,7 @@ export async function fetchKnowledgeSpace(
   if (params?.docOffset != null) query.set('docOffset', String(params.docOffset));
   if (params?.spaceId) query.set('spaceId', params.spaceId);
   const qs = query.toString();
-  const resp = await fetch(`${getApiPrefix()}/knowledge/space${qs ? `?${qs}` : ''}`);
+  const resp = await fetchWithTimeout(`${getApiPrefix()}/knowledge/space${qs ? `?${qs}` : ''}`, { timeoutMs: 15_000 });
   return jsonOrThrow<KnowledgeSpaceState>(resp);
 }
 
@@ -160,7 +161,8 @@ export async function searchKnowledgeInSpace(
   topK?: number,
   docId?: string
 ): Promise<KnowledgeSearchResponse> {
-  const resp = await fetch(`${getApiPrefix()}/knowledge/search`, {
+  const resp = await fetchWithTimeout(`${getApiPrefix()}/knowledge/search`, {
+    timeoutMs: 15_000,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ query, topK, docId: docId || undefined, spaceId }),

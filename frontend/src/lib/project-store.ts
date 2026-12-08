@@ -6,6 +6,7 @@
 
 import type { Project, ProjectG0Baseline, ToolJob, Dataset, ProjectModality } from './project-types';
 import { getPlatformApiPrefix } from './authClient';
+import { fetchWithTimeout } from './fetchWithTimeout'; // W9-04
 
 const API_BASE = () => getPlatformApiPrefix() + '/data';
 
@@ -21,8 +22,10 @@ function authHeaders(): Record<string, string> {
 
 // BLOCK-105 §7 Batch-6 — api() 返回 unknown（出站边界）：调用点按各自 wire 形状收窄。
 async function api(path: string, opts?: RequestInit): Promise<unknown> {
-  const resp = await fetch(API_BASE() + path, {
+  // W9-04 — 统一 REST 出口带 15s 超时（SSH connect/validate 等长任务走各自 raw fetch，不受影响）
+  const resp = await fetchWithTimeout(API_BASE() + path, {
     ...opts,
+    timeoutMs: 15_000,
     headers: {
       ...authHeaders(),
       ...(opts?.headers || {}),

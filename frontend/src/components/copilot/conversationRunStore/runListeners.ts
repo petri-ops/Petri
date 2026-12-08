@@ -7,7 +7,22 @@
 const listeners = new Map<string, Set<() => void>>();
 
 export function emitConversationRun(conversationId: string): void {
+  // W9-01 — 帧耗时探针（默认关闭，零行为变化）：置 window.__PETRI_FRAME_PROBE__=true
+  // 后用 performance.measure('petri:run-emit') 取派发耗时。真实提交帧耗时须由
+  // CDP longtask/rAF 探针量取（见 w9-frame-probe 契约），此处只做 emit 归因。
+  const probe = typeof window !== 'undefined'
+    && (window as Window & { __PETRI_FRAME_PROBE__?: boolean }).__PETRI_FRAME_PROBE__ === true;
+  if (probe) {
+    performance.clearMarks('petri:run-emit:start');
+    performance.mark('petri:run-emit:start');
+  }
   listeners.get(conversationId)?.forEach((listener) => listener());
+  if (probe) {
+    performance.clearMarks('petri:run-emit:end');
+    performance.clearMeasures('petri:run-emit');
+    performance.mark('petri:run-emit:end');
+    performance.measure('petri:run-emit', 'petri:run-emit:start', 'petri:run-emit:end');
+  }
 }
 
 export function subscribeConversationRun(
