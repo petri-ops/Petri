@@ -15,7 +15,9 @@ permissions:
 jobs:
   macos:
     name: Build and publish macOS arm64 + x64
-    runs-on: macos-14
+    # W7-OUTBOX（2026-12-08）：macos-14 在本账号秒级 cancelled（两次零 step），
+    # 与 ci.yml 的 macos-latest（同日实跑绿）对齐，避免 runner 标签不可用卡住出包。
+    runs-on: macos-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
