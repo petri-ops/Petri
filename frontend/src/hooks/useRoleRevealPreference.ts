@@ -14,6 +14,7 @@ export interface RoleRevealPreferenceState {
   error: string | null;
 }
 
+import { fetchServerPrefs } from '@/lib/userPrefsStore'; // W9-02
 function prefsUrl(): string {
   return `${getPlatformApiPrefix()}/user/prefs`;
 }
@@ -33,13 +34,8 @@ export function useRoleRevealPreference(): RoleRevealPreferenceState {
     let cancelled = false;
     void (async () => {
       try {
-        const response = await fetch(prefsUrl(), { headers: authHeaders() });
-        if (!response.ok) return;
-        const body: unknown = await response.json();
-        const prefs = body && typeof body === 'object'
-          ? (body as Record<string, unknown>).prefs
-          : null;
-        if (!cancelled && prefs && typeof prefs === 'object') {
+        const prefs = await fetchServerPrefs({ url: prefsUrl(), headers: authHeaders() }); // W9-02 读去重
+        if (!cancelled) {
           setVisible((prefs as Record<string, unknown>).roleRevealSeen !== true);
         }
       } catch {

@@ -56,6 +56,7 @@ export function useDesktopShellContext(): DesktopShellContextValue | null {
   return useContext(DesktopShellContext);
 }
 
+import { fetchServerPrefs } from '@/lib/userPrefsStore'; // W9-02
 function prefsUrl(): string {
   return `${getPlatformApiPrefix()}/user/prefs`;
 }
@@ -82,14 +83,8 @@ export function DesktopShellProvider({ children }: { children: React.ReactNode }
     let cancelled = false;
     void (async () => {
       try {
-        const response = await fetch(prefsUrl(), { headers: authHeaders() });
-        if (response.ok) {
-          const body: unknown = await response.json();
-          const rawPrefs = body && typeof body === 'object'
-            ? (body as Record<string, unknown>).prefs
-            : null;
-          if (!cancelled) setPrefs(normalizeShellPrefs(rawPrefs));
-        }
+        const rawPrefs = await fetchServerPrefs({ url: prefsUrl(), headers: authHeaders() }); // W9-02 读去重
+        if (!cancelled) setPrefs(normalizeShellPrefs(rawPrefs));
       } catch {
         // 读失败保持默认值；主进程镜像用默认值，不阻塞界面。
       } finally {

@@ -48,6 +48,7 @@ export { type AccentId } from './accents';
 const readFontScale = readCachedFontScale;
 const readPreference = readCachedTheme;
 
+import { fetchServerPrefs } from '@/lib/userPrefsStore'; // W9-02
 function applyFontScale(scale: number): void {
   document.documentElement.style.setProperty('--petri-font-scale', String(scale));
 }
@@ -215,12 +216,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }): Reac
       const retryPending = retryQueueRef.current.attempts > 0 || Object.keys(retryQueueRef.current.patch).length > 0;
       if (retryPending) return;
       try {
-        const response = await fetch(prefsApi(), { headers: prefsHeaders() });
-        const data = (await response.json()) as {
-          ok?: unknown;
-          prefs?: { theme?: string; fontScale?: number; accent?: string; watermarkMode?: string; watermarkOpacity?: number; watermarkCustomPath?: string };
-        };
-        if (data?.ok && data.prefs) {
+        // W9-02 — force:true 保留 15s 跨设备同步权威（短 TTL 仅服务其他挂载点去重）
+        const data = { ok: true as const, prefs: await fetchServerPrefs({ url: prefsApi(), headers: prefsHeaders(), force: true }) };
+        if (data?.prefs) {
           const signature = JSON.stringify(data.prefs);
           if (signature !== last) {
             last = signature;
