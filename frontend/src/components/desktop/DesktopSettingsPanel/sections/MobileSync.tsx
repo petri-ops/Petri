@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout'; // W9-04
 import styles from './MobileSync.module.css';
 
 // 配对码后端 TTL 5 分钟；面板按固定 4 分钟自动续码，保持「打开即可扫」。
@@ -132,7 +133,7 @@ export function MobileSyncPanel(): React.ReactElement {
 
   const refresh = useCallback(async () => {
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}/mobile/status`, { headers: authHeaders() });
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/mobile/status`, { timeoutMs: 15_000, headers: authHeaders() });
       const data = (await response.json()) as MobileStatus;
       if (data.ok) {
         setStatus(data);
@@ -142,7 +143,7 @@ export function MobileSyncPanel(): React.ReactElement {
       setError('无法读取手机远程状态');
     }
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}/mobile/tunnel`, { headers: authHeaders() });
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/mobile/tunnel`, { timeoutMs: 15_000, headers: authHeaders() });
       const data = (await response.json()) as { ok?: unknown; tunnel: TunnelStatus | null; profiles?: TunnelProfile[] };
       if (data.ok) {
         setTunnel(data.tunnel);
@@ -168,7 +169,7 @@ export function MobileSyncPanel(): React.ReactElement {
     const generate = async () => {
       if (cancelled) return;
       try {
-        const response = await fetch(`${getPlatformApiPrefix()}/mobile/pairing/token`, {
+        const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/mobile/pairing/token`, { timeoutMs: 15_000,
           method: 'POST',
           headers: authHeaders(),
           body: JSON.stringify({}),
@@ -191,7 +192,7 @@ export function MobileSyncPanel(): React.ReactElement {
     if (!status) return;
     setBusy(true);
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}/mobile/config`, {
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/mobile/config`, { timeoutMs: 15_000,
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({ enabled: !status.enabled }),
@@ -211,7 +212,7 @@ export function MobileSyncPanel(): React.ReactElement {
   const revokeDevice = useCallback(async (id: string) => {
     setBusy(true);
     try {
-      await fetch(`${getPlatformApiPrefix()}/mobile/devices/${encodeURIComponent(id)}/revoke`, {
+      await fetchWithTimeout(`${getPlatformApiPrefix()}/mobile/devices/${encodeURIComponent(id)}/revoke`, { timeoutMs: 15_000,
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({}),
@@ -231,7 +232,7 @@ export function MobileSyncPanel(): React.ReactElement {
     setBusy(true);
     try {
       for (const device of active) {
-        await fetch(`${getPlatformApiPrefix()}/mobile/devices/${encodeURIComponent(device.id)}/revoke`, {
+        await fetchWithTimeout(`${getPlatformApiPrefix()}/mobile/devices/${encodeURIComponent(device.id)}/revoke`, { timeoutMs: 15_000,
           method: 'POST',
           headers: authHeaders(),
           body: JSON.stringify({}),
@@ -249,7 +250,7 @@ export function MobileSyncPanel(): React.ReactElement {
   const saveTunnel = useCallback(async (patch: { enabled?: boolean; profileSave?: string }) => {
     setBusy(true);
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}/mobile/tunnel/config`, {
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/mobile/tunnel/config`, { timeoutMs: 15_000,
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({

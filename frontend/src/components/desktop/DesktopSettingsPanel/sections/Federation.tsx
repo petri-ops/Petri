@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout'; // W9-04
 import { FederationJobs } from './FederationJobs';
 import styles from './Federation.module.css';
 
@@ -134,7 +135,7 @@ export function FederationPanel(): React.ReactElement {
 
   const refresh = useCallback(async () => {
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}/federation/peers`, { headers: authHeaders() });
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/federation/peers`, { timeoutMs: 15_000, headers: authHeaders() });
       const data = (await response.json()) as FederationEnvelope;
       if (data.ok) setPeers(data.peers as FederationPeer[] | null);
     } catch {
@@ -145,8 +146,8 @@ export function FederationPanel(): React.ReactElement {
   const refreshGrants = useCallback(async () => {
     try {
       const [g, p] = await Promise.all([
-        fetch(`${getPlatformApiPrefix()}/federation/grants`, { headers: authHeaders() }),
-        fetch(`${getPlatformApiPrefix()}/data/projects`, { headers: authHeaders() }),
+        fetchWithTimeout(`${getPlatformApiPrefix()}/federation/grants`, { timeoutMs: 15_000, headers: authHeaders() }),
+        fetchWithTimeout(`${getPlatformApiPrefix()}/data/projects`, { timeoutMs: 15_000, headers: authHeaders() }),
       ]);
       const gd = (await g.json()) as FederationEnvelope;
       if (gd.ok) setGrants(gd.grants as FederationGrant[] | null);
@@ -159,7 +160,7 @@ export function FederationPanel(): React.ReactElement {
 
   const refreshMembers = useCallback(async () => {
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}/federation/members`, { headers: authHeaders() });
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/federation/members`, { timeoutMs: 15_000, headers: authHeaders() });
       const data = (await response.json()) as FederationEnvelope;
       if (data.ok) setMembers(data.members as FederationMember[] | null);
     } catch {
@@ -186,7 +187,7 @@ export function FederationPanel(): React.ReactElement {
     setNotice(null);
     try {
       const trimmedName = myName.trim();
-      const response = await fetch(`${getPlatformApiPrefix()}/federation/peers/pair`, {
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/federation/peers/pair`, { timeoutMs: 15_000,
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({
@@ -215,7 +216,7 @@ export function FederationPanel(): React.ReactElement {
     setBusy(true);
     setError(null);
     try {
-      await fetch(`${getPlatformApiPrefix()}/federation/peers/${encodeURIComponent(peerId)}/probe`, {
+      await fetchWithTimeout(`${getPlatformApiPrefix()}/federation/peers/${encodeURIComponent(peerId)}/probe`, { timeoutMs: 15_000,
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({}),
@@ -232,7 +233,7 @@ export function FederationPanel(): React.ReactElement {
     setBusy(true);
     setError(null);
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}/federation/peers/${encodeURIComponent(peerId)}/projection-url`, {
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/federation/peers/${encodeURIComponent(peerId)}/projection-url`, { timeoutMs: 15_000,
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({}),
@@ -253,7 +254,7 @@ export function FederationPanel(): React.ReactElement {
   const removePeer = useCallback(async (peerId: string) => {
     setBusy(true);
     try {
-      await fetch(`${getPlatformApiPrefix()}/federation/peers/${encodeURIComponent(peerId)}`, {
+      await fetchWithTimeout(`${getPlatformApiPrefix()}/federation/peers/${encodeURIComponent(peerId)}`, { timeoutMs: 15_000,
         method: 'DELETE',
         headers: authHeaders(),
       });
@@ -268,7 +269,7 @@ export function FederationPanel(): React.ReactElement {
   const grantProject = useCallback(async (engineer: string, projectId: string) => {
     setGrantBusy(true);
     try {
-      await fetch(`${getPlatformApiPrefix()}/federation/grants`, {
+      await fetchWithTimeout(`${getPlatformApiPrefix()}/federation/grants`, { timeoutMs: 15_000,
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({ engineer, projectId }),
@@ -282,7 +283,7 @@ export function FederationPanel(): React.ReactElement {
   const revokeGrant = useCallback(async (engineer: string, projectId: string) => {
     setGrantBusy(true);
     try {
-      await fetch(`${getPlatformApiPrefix()}/federation/grants?engineer=${encodeURIComponent(engineer)}&projectId=${encodeURIComponent(projectId)}`, {
+      await fetchWithTimeout(`${getPlatformApiPrefix()}/federation/grants?engineer=${encodeURIComponent(engineer)}&projectId=${encodeURIComponent(projectId)}`, { timeoutMs: 15_000,
         method: 'DELETE',
         headers: authHeaders(),
       });
@@ -300,7 +301,7 @@ export function FederationPanel(): React.ReactElement {
   const generateInvite = useCallback(async () => {
     setInviteBusy(true);
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}/mobile/pairing/token`, {
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/mobile/pairing/token`, { timeoutMs: 15_000,
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({}),
@@ -325,7 +326,7 @@ export function FederationPanel(): React.ReactElement {
     const generate = async () => {
       if (cancelled) return;
       try {
-        const response = await fetch(`${getPlatformApiPrefix()}/mobile/pairing/token`, {
+        const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/mobile/pairing/token`, { timeoutMs: 15_000,
           method: 'POST',
           headers: authHeaders(),
           body: JSON.stringify({}),
@@ -627,7 +628,7 @@ function FederationDelegations(): React.ReactElement {
 
   const load = useCallback(async () => {
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}/federation/delegations`, { headers: authHeaders() });
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/federation/delegations`, { timeoutMs: 15_000, headers: authHeaders() });
       const data = (await response.json().catch(() => ({}))) as { ok?: unknown; delegations?: FederationDelegation[] };
       setRecords(data.ok && Array.isArray(data.delegations) ? data.delegations : []);
     } catch {

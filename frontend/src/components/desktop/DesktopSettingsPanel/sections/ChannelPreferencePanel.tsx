@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout'; // W9-04
 import styles from './SettingsQuickwins.module.css';
 
 /**
@@ -70,8 +71,8 @@ export function ChannelPreferencePanel(): React.ReactElement {
 
   const loadModels = useCallback(async () => {
     const [res, wRes] = await Promise.all([
-      fetch(`${getPlatformApiPrefix()}/speech/local-models`, { headers: authHeader() }),
-      fetch(`${getPlatformApiPrefix()}/speech/whisper-models`, { headers: authHeader() }),
+      fetchWithTimeout(`${getPlatformApiPrefix()}/speech/local-models`, { timeoutMs: 15_000, headers: authHeader() }),
+      fetchWithTimeout(`${getPlatformApiPrefix()}/speech/whisper-models`, { timeoutMs: 15_000, headers: authHeader() }),
     ]);
     const data = await res.json().catch(() => ({})) as { status?: string; models?: LocalAsrModel[] };
     const wData = await wRes.json().catch(() => ({})) as { status?: string; models?: WhisperAsrModel[] };
@@ -82,9 +83,9 @@ export function ChannelPreferencePanel(): React.ReactElement {
   const load = useCallback(async () => {
     try {
       const [speechRes, modelRes, wRes] = await Promise.all([
-        fetch(`${getPlatformApiPrefix()}/speech-access`, { headers: authHeader() }),
-        fetch(`${getPlatformApiPrefix()}/speech/local-models`, { headers: authHeader() }),
-        fetch(`${getPlatformApiPrefix()}/speech/whisper-models`, { headers: authHeader() }),
+        fetchWithTimeout(`${getPlatformApiPrefix()}/speech-access`, { timeoutMs: 15_000, headers: authHeader() }),
+        fetchWithTimeout(`${getPlatformApiPrefix()}/speech/local-models`, { timeoutMs: 15_000, headers: authHeader() }),
+        fetchWithTimeout(`${getPlatformApiPrefix()}/speech/whisper-models`, { timeoutMs: 15_000, headers: authHeader() }),
       ]);
       const speechData = await speechRes.json().catch(() => ({})) as { speechAccess?: { effective?: SpeechEffective } };
       const modelData = await modelRes.json().catch(() => ({})) as { status?: string; models?: LocalAsrModel[] };
@@ -102,7 +103,7 @@ export function ChannelPreferencePanel(): React.ReactElement {
 
   async function put(path: string, body: Record<string, unknown>): Promise<boolean> {
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}${path}`, {
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}${path}`, { timeoutMs: 15_000,
         method: 'PUT',
         headers: { 'content-type': 'application/json', ...authHeader() },
         body: JSON.stringify(body),
@@ -157,7 +158,7 @@ export function ChannelPreferencePanel(): React.ReactElement {
     setBusyModel(id);
     setNotice(null);
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}/speech/whisper-models/${encodeURIComponent(id)}${method === 'POST' ? '/download' : ''}`, {
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/speech/whisper-models/${encodeURIComponent(id)}${method === 'POST' ? '/download' : ''}`, { timeoutMs: 15_000,
         method,
         headers: authHeader(),
       });
@@ -179,7 +180,7 @@ export function ChannelPreferencePanel(): React.ReactElement {
     setBusyModel(id);
     setNotice(null);
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}/speech/local-models/${encodeURIComponent(id)}${method === 'POST' ? '/download' : ''}`, {
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/speech/local-models/${encodeURIComponent(id)}${method === 'POST' ? '/download' : ''}`, { timeoutMs: 15_000,
         method,
         headers: authHeader(),
       });

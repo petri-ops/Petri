@@ -3,6 +3,7 @@
 // ============================================================
 
 import { getApiPrefix } from './copilotClient';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout'; // W9-04
 
 function getAuthHeader(): Record<string, string> {
   if (typeof window === 'undefined') return {};
@@ -78,7 +79,7 @@ async function fetchConversationsOrThrow(
   if (projectId) url += '&project_id=' + encodeURIComponent(projectId);
   // BLOCK-88 P2（D3）：显式查看联邦委托会话（服务端默认视图隔离）
   if (opts && opts.includeFederated) url += '&includeFederated=1';
-  const resp = await fetch(url, {
+  const resp = await fetchWithTimeout(url, { timeoutMs: 15_000, 
     headers: getAuthHeader(),
   });
   if (!resp.ok) throw new Error(`会话列表请求失败（${resp.status}）`);
@@ -114,7 +115,7 @@ export async function createConversation(
   projectId?: string | null
 ): Promise<ConversationSummary | null> {
   try {
-    const resp = await fetch(getApiPrefix() + '/ai/conversations', {
+    const resp = await fetchWithTimeout(getApiPrefix() + '/ai/conversations', { timeoutMs: 15_000, 
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
       body: JSON.stringify({ title: title || '新对话', lastPage: lastPage || null, project_id: projectId || null }),
@@ -132,9 +133,9 @@ export async function getConversationMessages(
   limit = 100
 ): Promise<ConversationMessage[]> {
   try {
-    const resp = await fetch(
+    const resp = await fetchWithTimeout(
       getApiPrefix() + '/ai/conversations/' + encodeURIComponent(id) + '/messages?limit=' + limit,
-      { headers: getAuthHeader() }
+      { timeoutMs: 15_000, headers: getAuthHeader() }
     );
     if (!resp.ok) return [];
     const data = (await resp.json()) as ConversationsEnvelope;
@@ -149,9 +150,9 @@ export async function getConversation(
   id: string
 ): Promise<ConversationSummary | null> {
   try {
-    const resp = await fetch(
+    const resp = await fetchWithTimeout(
       getApiPrefix() + '/ai/conversations/' + encodeURIComponent(id),
-      { headers: getAuthHeader() }
+      { timeoutMs: 15_000, headers: getAuthHeader() }
     );
     if (!resp.ok) return null;
     const data = (await resp.json()) as ConversationsEnvelope;
@@ -190,7 +191,7 @@ export async function getConversationMessagesPage(
     let url =
       getApiPrefix() + '/ai/conversations/' + encodeURIComponent(id) + '/messages?limit=' + limit;
     if (before) url += '&before=' + before;
-    const resp = await fetch(url, { headers: getAuthHeader() });
+    const resp = await fetchWithTimeout(url, { timeoutMs: 15_000,  headers: getAuthHeader() });
     if (!resp.ok) return null;
     const data = (await resp.json()) as ConversationsEnvelope;
     if (data.status !== 'ok') return null;
@@ -208,9 +209,10 @@ export async function getConversationMessagesPage(
 
 export async function renameConversation(id: string, title: string): Promise<boolean> {
   try {
-    const resp = await fetch(
+    const resp = await fetchWithTimeout(
       getApiPrefix() + '/ai/conversations/' + encodeURIComponent(id) + '/update',
       {
+        timeoutMs: 15_000,
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
         body: JSON.stringify({ title }),
@@ -224,9 +226,10 @@ export async function renameConversation(id: string, title: string): Promise<boo
 
 export async function archiveConversation(id: string, archive: boolean): Promise<boolean> {
   try {
-    const resp = await fetch(
+    const resp = await fetchWithTimeout(
       getApiPrefix() + '/ai/conversations/' + encodeURIComponent(id) + '/update',
       {
+        timeoutMs: 15_000,
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
         body: JSON.stringify({ status: archive ? 'archived' : 'active' }),
@@ -240,7 +243,7 @@ export async function archiveConversation(id: string, archive: boolean): Promise
 
 export async function deleteConversation(id: string): Promise<boolean> {
   try {
-    const resp = await fetch(getApiPrefix() + '/ai/conversations/' + encodeURIComponent(id), {
+    const resp = await fetchWithTimeout(getApiPrefix() + '/ai/conversations/' + encodeURIComponent(id), { timeoutMs: 15_000, 
       method: 'DELETE',
       headers: getAuthHeader(),
     });
@@ -266,9 +269,10 @@ export async function forkConversation(
     const body: Record<string, unknown> = {};
     if (title !== undefined) body.title = title;
     if (untilIndex !== undefined) body.untilIndex = untilIndex;
-    const resp = await fetch(
+    const resp = await fetchWithTimeout(
       getApiPrefix() + '/ai/conversations/' + encodeURIComponent(id) + '/fork',
       {
+        timeoutMs: 15_000,
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
         body: JSON.stringify(body),
