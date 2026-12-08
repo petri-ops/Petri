@@ -96,3 +96,24 @@
 **代码层表述纪律**：`atomic-file.js`/`credential-store.js` 的 `0600` 注释指 POSIX 平台；
 Windows 上只在「继承 ACL + 落盘加密」意义上成立，不得在发布说明/UI/文档中写成
 「0600 文件权限保护」。`W7-12` 显式收紧 ACL 属后续可选项，本批选「文档如实说明」路径。
+
+## 11. W7-09 诚实边界 — safeStorage 不可达 backend，密钥与密文同根（2026-12-08）
+
+**评估结论**：本批不接入 Electron `safeStorage`，原因不是「未做」而是**架构上不可达**：
+`mcp-env-crypto.js` 的 AES 密钥与所有密文（mcp-servers.json / ai-credentials.json /
+mcp-oauth.json）的读写都发生在 `core/petri-server`——Electron 主进程以
+`ELECTRON_RUN_AS_NODE=1` spawn 的独立 Node 子进程（headless server / `node --test` 同理），
+`require('electron').safeStorage` 在该上下文不可用。IPC 是 renderer↔main 通道，backend 走
+loopback REST，没有 main↔backend 凭据桥。强接需要在主进程托管密钥 + 新建经认证的解密桥 +
+双上下文/无头回退 + 存量 enc:v1 密文迁移（BLOCK-160 已裁决的机制偏离须重开），属独立架构包，
+不是 W7 补丁。
+
+**当前真实保护**（不得夸大为「系统钥匙串保护」）：落盘零明文（AES-256-GCM `enc:v1:`）成立；
+但 32 字节密钥 `$PETRI_LOCAL_DATA_DIR/keys/mcp-env.key` 与上述密文在同一数据目录树，
+Windows 上 `mode:0o600` 不生效（见 §10），保护强度=数据目录继承 ACL / BitLocker。
+macOS 的 `keychain` 后端（`credential-store.js`）存在但默认 file（owner 裁决），且只覆盖
+AI provider key，不覆盖 mcp-servers / mcp-oauth。
+
+**后续候选项（未立项、需用户裁决）**：①主进程密钥托管 + 经认证解密桥；②原生 OS keyring
+（Windows Credential Manager / libsecret，G1+）；③仅保留 ACL/BitLocker 指引（现状）。
+未落地前不得在代码/文档/发布说明写 `safeStorage` 已接入。

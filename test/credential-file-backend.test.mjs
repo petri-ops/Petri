@@ -36,3 +36,13 @@ test('W7-12：Windows 0600 限额必须如实指向文档（不得称文件权�
   assert.match(doc, /stat\.mode.*666/);
   assert.match(doc, /BitLocker/);
 });
+
+test('W7-09：safeStorage 不得被误称已接入；同根限制如实登记', () => {
+  const crypto = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/mcp-env-crypto.js'), 'utf8');
+  const doc = fs.readFileSync(path.join(ROOT, 'docs/block-446-credential-file-encryption-plan.md'), 'utf8');
+  assert.match(crypto, /无 Electron API/);
+  assert.doesNotMatch(crypto, /safeStorage\s*\(/);
+  assert.match(doc, /## 11\. W7-09 诚实边界/);
+  assert.match(doc, /ELECTRON_RUN_AS_NODE=1/);
+  assert.match(doc, /mcp-oauth\.json/);
+});
