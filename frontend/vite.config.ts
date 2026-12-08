@@ -143,12 +143,23 @@ function docsSidebarPlugin() {
   };
 }
 
+// W6-21（repair-roadmap-2026-12-07）版本号单源：此前 frontend/package.json 的 version
+// 被 vite define 用作 __PETRI_VERSION__，但 updater 读根 package.json——两个真相源。
+// 改读根 package.json（与 updater/更新器对齐），加 parity 断言防漂移。
+const rootPkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string };
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
+if (rootPkg.version !== pkg.version) {
+  throw new Error(
+    `[W6-21] 版本号漂移：根 package.json=${rootPkg.version} vs frontend/package.json=${pkg.version}——` +
+    '请对齐后再构建（版本号唯一真源=根 package.json）。',
+  );
+}
 
 export default defineConfig({
   define: {
     // UI-753——关于页当前版本号（构建期注入；零 updater IPC 触碰，BLOCK-522 并行线零触碰）
-    __PETRI_VERSION__: JSON.stringify(pkg.version),
+    // W6-21：读根 package.json（与 updater/updater IPC 对齐=版本号单源）
+    __PETRI_VERSION__: JSON.stringify(rootPkg.version),
   },
   plugins: [
     docsSidebarPlugin(),

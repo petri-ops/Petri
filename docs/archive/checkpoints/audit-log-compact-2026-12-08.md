@@ -8,3 +8,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-08T02:24:48.369Z -->
 | 🏁 **UI-753 收口（设置页「关于」分区）**：版本检查与升级入口从维护区折叠条迁出，升为 core 独立分区（品牌字标+版本号+UpdateChecker）；版本号 vite define 注入零 updater 触碰；搜索索引第三真源补 about；HK-01 6 红→7 绿、实机验收 PASS；装包已同步重启。证据=acceptance/ui-753/。 | 2026-12-05 | UI-753 / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-08T02:50:19.086Z -->
+| 🏁 **W3-REM 收口（30 红文件逐文件清偿）**：实跑真值 30 红→0 红（186 pass/12 带票 env 跳过）；产品根修 5（worktree gitKnown、security-boundaries 路径中性、generate 描述去 provider 名、verify-clean npm.cmd shell、audit-compact 日期形态识别）+ 测试契约重锚 20；test:changed 797/797、closeout 全绿、post-h9 187 项 PASS。证据=本提交 diff+门禁输出。 | 2026-12-07 | W3-REM / COMPLETED |

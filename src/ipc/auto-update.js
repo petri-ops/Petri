@@ -124,8 +124,13 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
   });
 
   // ── BLOCK-453：主进程常驻后台轮询 + 系统通知（不依赖渲染层是否挂载设置页）──
+  // W6-20（repair-roadmap-2026-12-07）：三修——①用户开关（PETRI_UPDATE_CHECK_DISABLED
+  // =1 或设置面写 1 关闭后台自动检查，手动检查不受影响）；②并发互斥（_checking 原子
+  // 标志，防止 startup+focus+poll 三触发并发叠打出网）；③startup 合并（首启只跑一次，
+  // 不再与 focus 双触发）。
   let lastCheckAt = 0;
   let notifiedVersion = "";
+  let _checking = false;
 
   function sendToRenderer(channel, payload) {
     const win = mainWindow && (typeof mainWindow === "function" ? mainWindow() : mainWindow);
@@ -137,11 +142,20 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
     }
   }
 
+  function autoCheckDisabled() {
+    return process.env.PETRI_UPDATE_CHECK_DISABLED === "1";
+  }
+
   async function backgroundCheck(reason) {
+    // W6-20 并发互斥：上一轮未完成不重入（出网点合并为单请求）
+    if (_checking) return;
+    // W6-20 用户开关：关闭时后台自动检查全部跳过（手动 updater:check IPC 不受影响）
+    if (autoCheckDisabled()) return;
     const now = Date.now();
     // 聚焦触发的 check 做最小间隔防抖，避免频繁切窗打请求
     if (reason === "focus" && now - lastCheckAt < FOCUS_MIN_GAP_MS) return;
     lastCheckAt = now;
+    _checking = true;
     try {
       const result = await updater.check();
       _updateInfo = result.info || null;
@@ -164,9 +178,13 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
     } catch (e) {
       // 后台检查失败静默（网络抖动不该打扰用户）；手动检查仍会展示错误
       console.error("[updater] background check failed:", e && e.message);
+    } finally {
+      _checking = false;
     }
   }
 
+  // W6-20：启动合并——首启只触发一次（setTimeout startup），focus 与 poll 由
+  // _checking 互斥 + FOCUS_MIN_GAP_MS 防抖自然错开。
   setTimeout(() => {
     void backgroundCheck("startup");
   }, STARTUP_DELAY_MS);

@@ -5,7 +5,6 @@ import test from 'node:test';
 
 const root = process.cwd();
 const builder = readFileSync(join(root, 'electron-builder.yml'), 'utf8');
-const publisher = readFileSync(join(root, 'scripts/publish-macos-oss.mjs'), 'utf8');
 const packageJson = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 
 test('publish config declares GitHub Releases as the update feed (OSS/ECS retired)', () => {
@@ -24,15 +23,5 @@ test('macOS build scripts choose architecture without locking it in the DMG targ
   assert.match(packageJson.scripts['build:mac-x64'], /electron-builder --mac --x64$/);
 });
 
-test('OSS publisher uses the Node SDK and uploads immutable artifacts before the no-cache manifest', () => {
-  const immutableIndex = publisher.indexOf("'public,max-age=31536000,immutable'");
-  const manifestIndex = publisher.indexOf("'no-cache,no-store,must-revalidate'");
-  assert.ok(immutableIndex > 0);
-  assert.ok(manifestIndex > immutableIndex);
-  assert.match(publisher, /import OSS from 'ali-oss'/);
-  assert.match(publisher, /putACL\(objectName, 'public-read'\)/);
-  assert.doesNotMatch(publisher, /ossutil/);
-  assert.match(publisher, /expectedTag = `v\$\{version\}`/);
-  assert.match(publisher, /working tree is not clean/);
-  assert.match(publisher, /metadata SHA-512 mismatch/);
-});
+// W6-22（2026-12-07）：OSS publisher 脚本已删（publish-macos-oss.mjs/sh）——
+// 此前第三测校验 OSS SDK 上传序，OSS/ECS 更新源退役后脚本与校验同步退役。

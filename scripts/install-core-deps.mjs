@@ -15,7 +15,7 @@
  * resolveNodeBin(): it uses `which node` in dev mode), so their native
  * modules must be compiled for the *system* Node ABI. At pack time
  * build/afterPack.js overwrites them with the Electron-rebuilt binaries
- * (ABI 123) for the packaged app, so a fresh `npm install` with
+ * (Electron-ABI, e.g. 149 for Electron 44.x) for the packaged app, so a fresh `npm install` with
  * `--ignore-scripts` leaves core/* with NO usable native binary for dev.
  *
  * We therefore rebuild the native modules here for the *current* system Node

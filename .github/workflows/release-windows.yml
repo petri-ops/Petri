@@ -4,13 +4,17 @@ name: desktop-release-windows
 # 本 workflow 在原生 Windows runner 构建 NSIS 安装包并补传到同一个 GitHub Release。
 # 说明：macOS 无法交叉编译 better-sqlite3 的 win x64 native 模块（node-gyp 拒绝），
 #       故 Windows 包必须在 windows runner 原生构建。
+#
+# W6-13（repair-roadmap-2026-12-07）：从 **tag commit** 构建（此前硬编 ref:main →
+# 构建产物≠tag 指向的提交=「三个不同的提交」实案 v0.0.5）；构建前 desktop-ci 必须绿
+#（必需状态检查面尚未在 GitHub repo settings 开启——此处用 API 探测 CI run 最新结论
+# 作为前置门，失败即阻断发布）。W6-24：tag 默认值不再硬编码 v0.0.5（下次发版必改）。
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: '已存在的 GitHub Release tag（例如 v0.0.5）'
+        description: '已存在的 GitHub Release tag（例如 v0.0.6）'
         required: true
-        default: 'v0.0.5'
 
 permissions:
   contents: write
@@ -21,12 +25,30 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
+      # W6-13：checkout 改为 tag ref——构建产物与 Release tag 指向同一提交。
       - uses: actions/checkout@v4
         with:
-          # 用 main（含发布流程修复）而非 tag commit——tag 指向版本 bump 点，
-          # 不含 afterPack 跨盘 EXDEV 修复与 artifactName 配置。
-          ref: main
+          ref: ${{ inputs.tag }}
           fetch-depth: 0
+
+      # W6-13：desktop-ci 绿 = 发布前置门（在 checkout tag 后探测 main 分支最新
+      # CI 结论；main 红 → 阻断发布，不把未经 CI 验证的代码交给用户）。
+      - name: Check desktop-ci status (main branch)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $runs = gh run list --workflow=desktop-ci --branch=main --status=completed --limit=1 --json conclusion,headSha --jq '.[0]'
+          if (-not $runs) {
+            Write-Error "::error::desktop-ci has never run on main — aborting release (CI gate)"
+            exit 1
+          }
+          $conclusion = ($runs | ConvertFrom-Json).conclusion
+          Write-Host "desktop-ci latest conclusion on main: $conclusion"
+          if ($conclusion -ne 'success') {
+            Write-Error "::error::desktop-ci on main is NOT green (conclusion=$conclusion) — aborting release (CI gate)"
+            exit 1
+          }
 
       - uses: actions/setup-node@v4
         with:

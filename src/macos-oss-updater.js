@@ -120,7 +120,8 @@ function createMacOssUpdater({
     const manifest = parseLatestMacYaml(await response.text());
     if (compareVersions(manifest.version, currentVersion) <= 0) {
       pending = null;
-      downloadedPath = null;
+      // W6-17（2026-12-07）：downloadedPath 保留（同 windows-release-updater 修）——
+      // 后台轮询 check() 不再抹掉用户已下载的安装包状态。
       return { hasUpdate: false };
     }
     const file = selectDmg(manifest.files, arch);
@@ -130,7 +131,6 @@ function createMacOssUpdater({
       file,
       downloadUrl: resolveArtifactUrl(feedUrl, file.url),
     };
-    downloadedPath = null;
     return { hasUpdate: true, info: pending };
   }
 

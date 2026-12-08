@@ -83,7 +83,10 @@ function createWindowsReleaseUpdater({
     const manifest = parseLatestWinYaml(await response.text());
     if (compareVersions(manifest.version, currentVersion) <= 0) {
       pending = null;
-      downloadedPath = null;
+      // W6-17（repair-roadmap-2026-12-07）：downloadedPath 不再无条件清空——
+      // 此前用户下载完成后、后台轮询 check() 又触发时会把「已下载」状态抹掉
+      // → 点安装报「请先下载更新」但安装包实际在磁盘上（审查实测面）。
+      // 现保留 downloadedPath（install 用它打开已落盘安装包，与远端版本无关）。
       return { hasUpdate: false };
     }
     const file = selectExe(manifest.files);
@@ -93,7 +96,6 @@ function createWindowsReleaseUpdater({
       file,
       downloadUrl: resolveArtifactUrl(feedUrl, file.url),
     };
-    downloadedPath = null;
     return { hasUpdate: true, info: pending };
   }
 
