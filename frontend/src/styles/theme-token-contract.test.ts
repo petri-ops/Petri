@@ -688,4 +688,39 @@ describe('theme token contract', () => {
     expect(problems).toEqual([]);
   });
 
+
+  // W9-09/10/11 — 前端样式/存储债务总量棘轮（只减不增；扩张须显式改基线并留因）
+  it('holds style/!important/localStorage debt totals to frozen ratchet (W9-09/10/11)', () => {
+    let inlineStyles = 0;
+    let important = 0;
+    let localStorageRaw = 0;
+    for (const file of walk(srcRoot)) {
+      const rel = path.relative(srcRoot, file).replaceAll('\\', '/');
+      const isTest = rel.includes('.test.');
+      const text = fs.readFileSync(file, 'utf8');
+      if (!isTest && rel.endsWith('.tsx')) inlineStyles += (text.match(/style=\{\{/g) || []).length;
+      if (rel.endsWith('.css')) important += (text.match(/!important/g) || []).length;
+      if (!isTest && /\.(ts|tsx)$/.test(rel)) localStorageRaw += (text.match(/localStorage\./g) || []).length;
+    }
+    // 冻结于 2026-12-08 实测：357 / 47 / 87（与审查 357 / 47 口径一致）
+    expect(inlineStyles).toBeLessThanOrEqual(357);
+    expect(important).toBeLessThanOrEqual(47);
+    expect(localStorageRaw).toBeLessThanOrEqual(87);
+  });
+
+
+  // W9-08 — hook 密度冻结（只减不增；抽 hook 后下调基线）
+  it('holds hook density of large components to frozen ratchet (W9-08)', () => {
+    const targets: Record<string, number> = {
+      'components/svg-editor/SvgEditorViewer.tsx': 67,
+      'components/copilot/SimpleChat.tsx': 103,
+      'pages/project-workspace.tsx': 78,
+    };
+    for (const [rel, frozen] of Object.entries(targets)) {
+      const text = fs.readFileSync(path.join(srcRoot, rel), 'utf8');
+      const count = (text.match(/\buse[A-Z]\w*\s*\(/g) || []).length;
+      expect(count, rel).toBeLessThanOrEqual(frozen);
+    }
+  });
+
 });

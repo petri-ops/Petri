@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
+import { readBrandStorage, writeBrandStorage } from '@/lib/brand'; // W9-11 统一 localStorage 封装（key 语义不变）
 
 export interface ResizableColumnsState {
   leftWidth: number;
@@ -55,7 +56,7 @@ function loadDims(initial: Partial<{
   leftWidth: number; rightWidth: number; resultRightWidth: number; inputHeight: number; bottomTerminalHeight: number;
 }> = {}): StoredDims {
   try {
-    const raw = localStorage.getItem(LS_KEY);
+    const raw = readBrandStorage(LS_KEY.slice('petri-'.length));
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<StoredDims>;
       const storedBottomTerminalHeight =
@@ -97,7 +98,7 @@ function loadDims(initial: Partial<{
 }
 
 function saveDims(dims: StoredDims): void {
-  try { localStorage.setItem(LS_KEY, JSON.stringify(dims)); } catch (e) { console.warn('[resizableColumns] stored dims write failed', e); }
+  writeBrandStorage(LS_KEY.slice('petri-'.length), JSON.stringify(dims));
 }
 
 const MIN_LEFT_WIDTH = 96;
