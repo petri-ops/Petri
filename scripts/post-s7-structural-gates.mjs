@@ -18,6 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'acceptance/post-s7-2026-11-10/h9');
@@ -72,8 +73,11 @@ export function evaluateBigFileLedger(files, anchor) {
     if (text == null) { issues.push(`${f}: 不可读`); continue; }
     const lines = countLines(text);
     const anchorRow = byPath.get(f);
+    // W8-13 — 行数相同但内容漂移（改代码不拆行）此前漏检；补 sha256 比对。
+    const sha = crypto.createHash('sha256').update(text).digest('hex');
     const anchored = Boolean(anchorRow && anchorRow.lines === lines && typeof anchorRow.sha256 === 'string');
-    if (!anchored) issues.push(`${f}: 独立行数锚缺失或漂移（需 --write 重打）`);
+    if (!anchored) issues.push(`${f}: 独立行数/内容锚缺失或漂移（需 --write 重打）`);
+    else if (anchorRow.sha256 !== sha) issues.push(`${f}: 内容指纹漂移但行数未变（W8-13：需 --write 重打并留因）`);
     rows.push({ file: f, lines, anchored, anchorLines: anchorRow?.lines ?? null });
   }
   return { ok: issues.length === 0, issues, rows, note: '独立锚只减不增；巨型文件不在本包拆分（W5b 一切片一会话 + 拆前拆后同套绿）。' };

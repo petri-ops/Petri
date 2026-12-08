@@ -32,3 +32,24 @@ test('W8-04 db.js / connection 暴露显式 DDL seam，加载期调用保留', (
   assert.match(db, /initializeRuntimeSchema,/);
   assert.match(db, /ensureLegacySchemaSelfHeal,/);
 });
+
+// W8-05/06/13 — 结构 seam 与巨型文件 sha 门
+test('W8-05 agent-task-store 暴露 readModel 命名空间 seam', () => {
+  const src = read('core/petri-server/agent-task-store.js');
+  assert.match(src, /readModel: \{/);
+  assert.match(src, /getAgentTaskTrajectoryStats,/);
+  assert.match(src, /coalesceTaskDeltas,/);
+});
+
+test('W8-06 tools-executor 五簇子模块在场且被消费', () => {
+  const src = read('core/petri-server/helpers/tools-executor.js');
+  for (const m of ['job-provenance','tool-result-misc','active-job','result-files','preflight']) {
+    assert.match(src, new RegExp(`tools-executor/${m}`), `${m} 未被消费`);
+  }
+});
+
+test('W8-13 big-file 契约比较内容指纹（不只行数）', () => {
+  const src = read('scripts/post-s7-structural-gates.mjs');
+  assert.match(src, /anchorRow\.sha256 !== sha/);
+  assert.match(src, /createHash\('sha256'\)/);
+});

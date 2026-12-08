@@ -1260,4 +1260,12 @@ module.exports = {
   shouldRetryTask,
   getRetryStats,
   resetRetryStats,
+  // W8-05 — 读模型 seam：消费方经此命名空间访问聚合/统计函数，
+  // 存储层函数保持独立导出；后续物理拆文件只需改这里一行。
+  readModel: {
+    getAgentTaskTrajectoryStats,
+    coalesceTaskDeltas,
+    getLatestPrimaryTaskForConversation,
+    getRetryStats,
+  },
 };

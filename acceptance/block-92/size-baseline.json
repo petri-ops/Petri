@@ -133,9 +133,9 @@
       "path": "core/petri-server/db.js",
       "wave": "C",
       "module": "P-01",
-      "lines": 1530,
-      "bytes": 54097,
-      "sha256": "32c27d7cf49569e9aea22f81337062de57c530417b44b056f43db0ae371b863d"
+      "lines": 1537,
+      "bytes": 54341,
+      "sha256": "eb6285b332f89eb7e72243553d175e61f92bb98d61170ec6baf96d8ec87ed3ec"
     },
     {
       "path": "core/shared-backend/result-studio-repository.js",
@@ -277,9 +277,9 @@
       "path": "core/petri-server/agent-task-store.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 1263,
-      "bytes": 52505,
-      "sha256": "25d55382bd71c81923594b1bcdc24fdd063dafbf6718d66ea3aa7795a3f8a917"
+      "lines": 1271,
+      "bytes": 52817,
+      "sha256": "901fec773ccc659fa55a67157cd40d2103bf1ab1c68bfe669a0a948373929e3c"
     },
     {
       "path": "core/petri-server/agent-tools/learning.js",
@@ -594,7 +594,7 @@
       "sha256": "5c02d801453c7bb063eb77588cf684b20dba1c7fff3b8afa37e16a1953a47532"
     }
   ],
-  "total": 86909,
+  "total": 86924,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1531,6 +1531,32 @@
       "to": {
         "lines": 1086,
         "bytes": 53322
+      }
+    },
+    {
+      "path": "core/petri-server/db.js",
+      "reason": "W8-04 显式 DDL seam（initializeRuntimeSchema/ensureLegacySchemaSelfHeal）+7 行，零行为变化",
+      "date": "2026-12-08",
+      "from": {
+        "lines": 1530,
+        "bytes": 54097
+      },
+      "to": {
+        "lines": 1537,
+        "bytes": 54341
+      }
+    },
+    {
+      "path": "core/petri-server/agent-task-store.js",
+      "reason": "W8-05 readModel 命名空间 seam（+8 行，零行为变化）",
+      "date": "2026-12-08",
+      "from": {
+        "lines": 1263,
+        "bytes": 52505
+      },
+      "to": {
+        "lines": 1271,
+        "bytes": 52817
       }
     }
   ]

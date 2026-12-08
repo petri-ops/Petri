@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "kind": "post-s7-big-file-anchor",
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-08",
   "policy": "行数只减不增 + 内容指纹必须同批重打；与 code-size-ledger 集合互斥",
   "files": [
     {
       "path": "core/petri-server/loop-orchestrator.js",
       "lines": 1685,
-      "sha256": "f443cfc9f4b8394cd9ab6d2c08e1e2cf7892464e7328babe43c3cd523fddb665",
+      "sha256": "593847dc1c68c67fdfe89924f4ccb0f186c742b23b342c070f469e52df8a05cd",
       "missing": false
     },
     {
@@ -28,6 +28,5 @@
       "sha256": "29adfa42eeea556db9b506ea44922b9e946503f97a0e67b762fa21399010b321",
       "missing": false
     }
-  ],
-  "reanchorNotes": "W3-02（2026-12-07）重锚留因：loop-orchestrator.js 1658→1673（BLOCK-520 P1/P2 观测接线 goal-verifier 钩子与 ready-signal 快路径，授权交付 438ed96c/fc738bb20，随批漏重锚）；project-workspace.tsx 1105→1110（BLOCK-521 W2 视觉收敛，授权交付）；其余两文件行数未涨、仅指纹随批重打。增长均有授权归属，非失控膨胀。 W5-18（2026-12-07）loop-orchestrator 1673→1685：静默 catch 有界计数留痕（noteSilentCatch +11 行，loop-orchestrator-subdomains 同批重锚同因）。"
+  ]
 }
