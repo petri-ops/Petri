@@ -54,6 +54,7 @@ import {
   subscribeConversationRun,
 } from './conversationRunStore/runListeners';
 import { mergeLoopIteration, mergeLoopPhase } from './conversationRunStore/loopProjection';
+import { createFrameBatch } from './conversationRunStore/frameBatch'; // W9-01 delta 合帧
 import {
   __resetSubAgentTaskStoresForTests,
   recordModelSubAgent,
@@ -118,6 +119,9 @@ const controllers = new Map<string, AbortController>();
 // spawn 的 task 文本从 tool_call args 捕获（tool_result 只有 agentId），
 // 按 callId 关联到 tool_result。BLOCK-93 P2：args.role 一并捕获（显式角色）。
 const pendingSpawnTaskText = new Map<string, { taskText: string; role?: string }>();
+// W9-01 — 每会话的 delta 合帧器（测试可显式 flush）
+const deltaBatches = new Map<string, ReturnType<typeof createFrameBatch>>();
+let frameBatchSync = false;
 
 // BLOCK-56 P1 / UI-287 — 模型降级提示按会话保留（会话级独立存储，
 // 见 conversationRunStore/conversationNotices.ts）。
@@ -217,6 +221,21 @@ export function startConversationRun(options: StartConversationRunOptions): bool
   controllers.get(conversationId)?.abort();
   controllers.set(conversationId, ctrl);
   let assistantAcc = '';
+  // W9-01 — delta 合帧：一帧一次 replaceRun/emit；finish / 迭代重置前 flush 保证末尾不丢。
+  const deltaBatch = createFrameBatch({
+    // 测试夹具可将 flush 设为同步（见 __setFrameBatchSyncForTests）
+    scheduleFrame: (cb) => (frameBatchSync ? (cb(), 0) : (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(cb) : (setTimeout(cb, 16) as unknown as number))),
+    cancelFrame: (id) => { if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(id); else clearTimeout(id); },
+    commit: (text) => {
+      assistantAcc = text;
+      replaceRun(conversationId, (current) => ({
+        ...current,
+        assistantContent: assistantAcc,
+        assistantPending: false,
+        statusMessage: undefined,
+      }));
+    },
+  });
   // UI-272 — 当前迭代号（onIter 更新），思考段按迭代分桶
   let currentIter = 1;
 
@@ -256,6 +275,8 @@ export function startConversationRun(options: StartConversationRunOptions): bool
       fallbackLabel?: string | null;
     }
   ) => {
+    deltaBatch.flush(); // W9-01 — finish 前提交末尾 delta，保证终态快照含完整文本
+    deltaBatches.delete(conversationId);
     if (runs.get(conversationId)?.status !== 'running') return;
     // BLOCK-56 P1 — 任务级降级：后端已自动切备用 profile 新建续跑 task（原 task
     // 保持 failed 不可变）。前端不进入 error 终态，原地切换订阅新 task 继续渲染，
@@ -374,6 +395,7 @@ export function startConversationRun(options: StartConversationRunOptions): bool
       // UI-272 — 先更新迭代号再走原有重置逻辑
       currentIter = Math.max(1, iteration);
       if (iteration <= 1) return;
+      deltaBatch.flush(); // W9-01 — 上一迭代末尾 delta 先落盘
       assistantAcc = '';
       replaceRun(conversationId, (current) => ({
         ...current,
@@ -395,6 +417,7 @@ export function startConversationRun(options: StartConversationRunOptions): bool
       }));
     },
     onAgentProgress: (progress) => {
+      deltaBatch.flush(); // W9-01
       assistantAcc = '';
       replaceRun(conversationId, (current) => {
         const duplicate = current.progressUpdates.some(
@@ -437,13 +460,7 @@ export function startConversationRun(options: StartConversationRunOptions): bool
       });
     },
     onDelta: (delta) => {
-      assistantAcc += delta;
-      replaceRun(conversationId, (current) => ({
-        ...current,
-        assistantContent: assistantAcc,
-        assistantPending: false,
-        statusMessage: undefined,
-      }));
+      deltaBatch.push(delta); // W9-01 — 一帧内多个 delta 合并为一次 emit
     },
     // UI-272 — 思考段增量按迭代累积（单迭代 24K 封顶，防 meta 膨胀）
     onReasoning: (delta) => {
@@ -704,6 +721,8 @@ export function clearConversationPendingApproval(conversationId: string): void {
 }
 
 export function clearConversationRun(conversationId: string): void {
+  deltaBatches.get(conversationId)?.flush();
+  deltaBatches.delete(conversationId);
   controllers.get(conversationId)?.abort();
   controllers.delete(conversationId);
   if (runs.delete(conversationId)) emit(conversationId);
@@ -735,6 +754,11 @@ export function stopConversationRun(conversationId: string): void {
   }
   controllers.get(conversationId)?.abort();
   controllers.delete(conversationId);
+}
+
+// W9-01 — 测试钩子：把合帧切为同步提交（生产路径不调用）
+export function __setFrameBatchSyncForTests(enabled: boolean): void {
+  frameBatchSync = enabled;
 }
 
 export function __resetConversationRunsForTests(): void {

@@ -31,6 +31,7 @@ vi.mock('@/lib/loop-client', async (importOriginal) => {
 
 import {
   __resetConversationRunsForTests,
+  __setFrameBatchSyncForTests,
   __resetConversationTodosForTests,
   __resetConversationCitationsForTests,
   getConversationCitations,
@@ -84,7 +85,8 @@ function start(conversationId: string, userContent: string, contextToken?: strin
 }
 
 describe('conversation run store', () => {
-  beforeEach(() => {
+  beforeEach(() => { __setFrameBatchSyncForTests(true);
+
     __resetConversationRunsForTests();
     streamChatMock.mockReset();
     streamChatMock.mockResolvedValue(undefined);
