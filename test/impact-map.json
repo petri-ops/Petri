@@ -3608,16 +3608,21 @@
         "core/petri-server/helpers/decision-log.js",
         "core/petri-server/helpers/decision-thresholds.js",
         "core/petri-server/helpers/decision-api.js",
+        "core/petri-server/helpers/decision-config.js",
+        "core/petri-server/helpers/credential-store.js",
+        "core/petri-server/helpers/mcp-env-crypto.js",
         "core/petri-server/routes/ai-agent/decisions.js",
         "src/migrations/011_decision_log.sql",
         "scripts/lib/calibration-common.mjs",
         "acceptance/block-116/**",
         "test/block116-*.test.mjs",
+        "test/w7-05-decision-credential.test.mjs",
         ".agents/skills/petri-dev-infra/dev-verify/flows/block116-decision-platform-live.cjs",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionUsagePanel.tsx"
       ],
       "tests": [
-        "test/block114-failure-triage.test.mjs"
+        "test/block114-failure-triage.test.mjs",
+        "test/w7-05-decision-credential.test.mjs"
       ],
       "frontendRelated": false,
       "classifiesScripts": true,

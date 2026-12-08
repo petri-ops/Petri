@@ -5,8 +5,11 @@ const path = require('node:path');
 const thresholds = require('./decision-thresholds');
 // BLOCK-199 P2 — 启用档优先级取配置 schema 单源（阈值/gates 的数值与证据仍归 decision-thresholds）。
 const { resolve: resolveConfigLayers, resolveEnvEntry } = require('../../packages/shared-config/config-schema.js');
+// W7-05 — 决策模型 apiKey 走凭据库（与 ai-settings 同一ai-credentials.json/加密单源）。
+const { createCredentialStore, normalizeProvider } = require('./credential-store');
 
 const POINT_FAMILY = 'decision-points';
+const DECISION_CREDENTIAL_PROVIDER = normalizeProvider('decision');
 
 /**
  * helpers/decision-config.js — BLOCK-116 P4 决策配置中心（运行时真相，持久化 data 目录）。
@@ -40,6 +43,19 @@ function configPath() {
   const base = process.env.PETRI_DECISION_CONFIG_PATH
     || path.join(process.env.PETRI_LOCAL_DATA_DIR || process.env.LOCAL_DATA_DIR || path.join(process.cwd(), 'data'), 'decision-config.json');
   return base;
+}
+
+// W7-05 — 凭据库与配置同目录（生产=dataDir/ai-credentials.json，与 ai-settings 同文件；
+// 测试/自定义 PETRI_DECISION_CONFIG_PATH=其目录，天然隔离）。每次取时构造，
+// 不缓存模块级实例——PETRI_DECISION_CONFIG_PATH/PETRI_LOCAL_DATA_DIR 会在单测里切换。
+function decisionCredentialStore() {
+  return createCredentialStore({ settingsDir: path.dirname(configPath()) });
+}
+
+/** 持久化 provider 元数据（无 key 字段；mode 0600 与凭据库同档）。 */
+function persistDoc(doc) {
+  fs.mkdirSync(path.dirname(configPath()), { recursive: true });
+  require('../../shared-backend/atomic-file').atomicWriteJson(configPath(), doc, { trailingNewline: true, mode: 0o600 }); // W5-03 原子写单源
 }
 
 function envValue(envKey) {
@@ -207,49 +223,69 @@ function setPointConfig(point, patch) {
   return getPointRuntime(point);
 }
 
-/** 决策模型供给（BLOCK-116 P5）：端点/Key/模型名——本地 Laya 等同类型供给改此三项即可。 */
+/**
+ * 决策模型供给（BLOCK-116 P5 / W7-05）：baseUrl/model 在 decision-config.json，
+ * apiKey 在 credential-store（enc:v1: 密文）——落盘零明文。
+ * 存量明文迁移：旧版 doc.provider.apiKey 读到后写入凭据库并从配置擦除（fail-closed：
+ * 凭据库写入失败即拒绝 Provider，不再暴露明文降级路径）。
+ */
 function getProvider() {
   const doc = readDoc();
-  if (doc.provider && doc.provider.apiKey) return doc.provider;
-  // 一次性迁移：env 有 key 而文件未存 → 自动落盘（之后删除 jev.env 不影响）
-  const envKey = process.env.TYPESAFE_API_KEY;
-  if (!envKey) return null;
-  const provider = {
-    baseUrl: process.env.TYPESAFE_BASE_URL || 'https://api.typesafe.ai',
-    apiKey: envKey,
-    model: process.env.TYPESAFE_MODEL || 'jev-1.13.0',
-  };
-  try {
-    doc.provider = provider;
-    fs.mkdirSync(path.dirname(configPath()), { recursive: true });
-    require('../../shared-backend/atomic-file').atomicWriteJson(configPath(), doc, { trailingNewline: true }); // W5-03 原子写单源
-    console.log('[block116] provider migrated to', configPath());
-  } catch (e) {
-    console.error('[block116] provider migration write failed:', e && e.message);
+  const store = decisionCredentialStore();
+  let key = store.get(DECISION_CREDENTIAL_PROVIDER);
+  let meta = doc.provider && typeof doc.provider === 'object' ? doc.provider : null;
+
+  // 存量明文迁移（W7-05）：一次读即收编；写入失败不返回 provider（fail-closed）。
+  if (meta && typeof meta.apiKey === 'string' && meta.apiKey) {
+    if (!key) {
+      if (!store.set(DECISION_CREDENTIAL_PROVIDER, meta.apiKey)) return null;
+      key = store.get(DECISION_CREDENTIAL_PROVIDER);
+    }
+    const { apiKey: _legacy, ...rest } = meta;
+    meta = rest;
+    doc.provider = rest;
+    persistDoc(doc);
   }
-  return provider;
+
+  // env 种子（旧语义：env 有 key 而配置未存 → 持久化一次）：现在只写凭据库。
+  if (!key && process.env.TYPESAFE_API_KEY) {
+    if (!store.set(DECISION_CREDENTIAL_PROVIDER, process.env.TYPESAFE_API_KEY)) return null;
+    key = store.get(DECISION_CREDENTIAL_PROVIDER);
+    doc.provider = meta || {
+      baseUrl: process.env.TYPESAFE_BASE_URL || 'https://api.typesafe.ai',
+      model: process.env.TYPESAFE_MODEL || 'jev-1.13.0',
+    };
+    persistDoc(doc);
+  }
+  if (!key) return null;
+  return {
+    baseUrl: (meta && meta.baseUrl) || process.env.TYPESAFE_BASE_URL || 'https://api.typesafe.ai',
+    model: (meta && meta.model) || process.env.TYPESAFE_MODEL || 'jev-1.13.0',
+    apiKey: key,
+  };
 }
 
 /** 更新模型供给（PUT）。baseUrl 必须 http(s) 开头；apiKey 必填非空。返回打码视图。 */
 function setProvider(patch) {
   if (!patch || typeof patch !== 'object') throw new TypeError('patch 必须是对象');
   const doc = readDoc();
-  const cur = doc.provider || {
+  const store = decisionCredentialStore();
+  const cur = getProvider() || {
     baseUrl: process.env.TYPESAFE_BASE_URL || 'https://api.typesafe.ai',
-    apiKey: process.env.TYPESAFE_API_KEY || '',
     model: 'jev-1.13.0',
   };
   const next = {
     baseUrl: patch.baseUrl !== undefined ? String(patch.baseUrl) : cur.baseUrl,
-    apiKey: patch.apiKey !== undefined ? String(patch.apiKey) : cur.apiKey,
+    apiKey: patch.apiKey !== undefined ? String(patch.apiKey) : store.get(DECISION_CREDENTIAL_PROVIDER),
     model: patch.model !== undefined ? String(patch.model) : cur.model,
   };
   if (!/^https?:\/\//i.test(next.baseUrl || '')) throw new TypeError('baseUrl 必须以 http(s):// 开头');
   if (!next.apiKey) throw new TypeError('apiKey 不能为空');
   if (!next.model) throw new TypeError('model 不能为空');
-  doc.provider = next;
-  fs.mkdirSync(path.dirname(configPath()), { recursive: true });
-  require('../../shared-backend/atomic-file').atomicWriteJson(configPath(), doc, { trailingNewline: true }); // W5-03 原子写单源
+  // 先写凭据库（fail-closed：写失败即不落配置，避免配置与凭据脱节）。
+  if (!store.set(DECISION_CREDENTIAL_PROVIDER, next.apiKey)) throw new TypeError('凭据库写入失败，apiKey 未保存');
+  doc.provider = { baseUrl: next.baseUrl, model: next.model };
+  persistDoc(doc);
   return { baseUrl: next.baseUrl, model: next.model, hasKey: true };
 }
 
@@ -266,9 +302,9 @@ function getProviderMasked() {
  * 当成用户覆盖冻结进盘；这里直接写空覆盖层，读侧自然回落注册表默认。
  */
 function clearPointOverrides() {
-  const doc = { version: 1, points: {} };
-  fs.mkdirSync(path.dirname(configPath()), { recursive: true });
-  require('../../shared-backend/atomic-file').atomicWriteJson(configPath(), doc, { trailingNewline: true }); // W5-03 原子写单源
+  const doc = readDoc();
+  const next = { version: 1, points: {}, ...(doc.provider ? { provider: doc.provider } : {}) }; // W7-05：key 已外置，元数据不可随清覆盖丢失
+  persistDoc(next);
   return {};
 }
 

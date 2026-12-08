@@ -22,6 +22,8 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const decisionApi = require('../core/petri-server/helpers/decision-api.js');
+// W7-05 — apiKey 已外置到凭据库；dev 供给改走与设置页同源的 getProvider()。
+const decisionConfig = require('../core/petri-server/helpers/decision-config.js');
 const { buildSuggestDecisionRequest, docsOrEvidenceOnly } = require('../scripts/block115-test-suggest.mjs');
 const { mapWithConcurrency, round4, sha256File } = await import('./lib/calibration-common.mjs');
 
@@ -48,8 +50,8 @@ function loadCorpus() {
 }
 
 function resolveLayaOverrides() {
-  const doc = JSON.parse(fs.readFileSync(DEV_CONFIG, 'utf8'));
-  const provider = doc && doc.provider;
+  process.env.PETRI_DECISION_CONFIG_PATH = DEV_CONFIG; // 凭据库与 dev config 同目录
+  const provider = decisionConfig.getProvider();
   if (!provider || !provider.apiKey) throw new Error(`dev decision-config 无 provider（${DEV_CONFIG}）`);
   return {
     apiKey: provider.apiKey,
