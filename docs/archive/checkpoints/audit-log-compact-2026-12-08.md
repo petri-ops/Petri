@@ -23,3 +23,6 @@
 | 🏁 **W5 包 b 首批七项收口（W5-09/11/13/14/16/18/19）**：主进程异常兜底（fatal 落盘+对话框+退出）；崩溃循环熔断（120s/5 次+快照可观测）；IPC trace LRU（137MB 缺陷根治）；运行时 DDL 分级（ddlStep 只吞重复列）；打包态 DB 回退报错；loop-orchestrator 静默 catch 计数留痕；petri.db 自动备份（boot+每日 7 份）。连带修复 stdout 契约污染/三处锚点/capability-map 时间链。test:changed 1504/1504、closeout 全绿。 | 2026-12-07 | W5-PB1 / COMPLETED |
 | 🏁 **W3-10 + W4-17 收口**：分批跑器（200/批、Windows 实跑 5 批 929 文件全绿、失败批文件级归属）；A1 扩面一批（conversations DDL 注释化+agent-fallback 用户路径留痕，棘轮 359→342）；scripts lint 537→527。W3 整批归零。 | 2026-12-07 | W3-10-W4-17 / COMPLETED |
 | 🏁 **W5 第二批收口（W5-05/06/07/08）**：迁移运行器加固（checksum/补跑/降级检测/迁移前备份/主进程阻断+对话框，契约 5/5）；退出码分档（77 仅端口占用）；致命异常同步落盘（真进程回归 1/1）；终态通知后置+scheduleAgentTaskRetry 死入口移除。test:changed 1606/1606、closeout 全绿。 | 2026-12-07 | W5-B / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-08T11:08:06.612Z -->
+| 🏁 **W5-17 两缺口+实机欠账清偿**：安全模式（后端未就绪不再 quit，SAFE_MODE=1+URL 参数+对话框如实告知）；崩溃横幅依赖核清（IPC 数据源，安全模式闭环可达性）；实机集成 2/2（打包态触发抛错、真后端排水 exit 0+WAL 收敛+health 真载荷）；连带抓真 drainFn 缺 token 头并修复。 | 2026-12-08 | W5-PB3 / COMPLETED |
