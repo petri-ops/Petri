@@ -71,6 +71,20 @@ function resolveAllowlisted(inputPath) {
           return { ok: false, reason: `path segment "${seg}" is deny-listed` };
         }
       }
+      // W7-04（2026-12-07）：symlink 逃逸检测——safeJoinUnder 只做词法检查，
+      // 嵌套树里的 symlink 可指向白名单外（如 ~/.ssh）。若目标已存在则 realpath
+      // 归一后必须仍在同一 root 下；目标不存在（新建场景）暂放（创建后不可控面
+      // 由文件系统权限兜底）。
+      const fsSync = require('node:fs');
+      try {
+        const realJoined = fsSync.realpathSync(joined);
+        const realRoot = fsSync.realpathSync(root);
+        if (realJoined !== realRoot && !realJoined.startsWith(realRoot + path.sep)) {
+          return { ok: false, reason: 'symlink escape detected: realpath outside allowlist root' };
+        }
+      } catch {
+        // ENOENT = 目标不存在（新建场景），词法检查已通过，放行
+      }
       return { ok: true, absolutePath: joined };
     }
     lastErr = `path must resolve under ${root}`;
