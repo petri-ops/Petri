@@ -1,6 +1,9 @@
 /**
- * Token counting utilities using tiktoken (cl100k_base encoding).
- * DeepSeek-V3 uses OpenAI-compatible API with the same encoding.
+ * Token counting utilities. W6-05（2026-12-07）口径修正：
+ * tiktoken 是**未声明的幽灵依赖**（package.json 无此项，生产不安装）——实际
+ * 计数路径=chars/4 粗估。本模块保留 tiktoken require 尝试（未来声明为
+ * optionalDependency 后自动升级精度），但口径/文档/预算推导一律以粗估为准，
+ * 不得标榜「精确 token 计数」。
  */
 let _enc = null;
 

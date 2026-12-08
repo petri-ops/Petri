@@ -96,7 +96,8 @@ test('K-31：typescript 漂移真实存在且未被 dependency parity 门检出'
   const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const frontPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'frontend/package.json'), 'utf8'));
   const corePkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'core/petri-server/package.json'), 'utf8'));
-  assert.equal(truth.versions.root.typescript, rootPkg.dependencies.typescript);
+  // W6-05（2026-12-07）：typescript 已从 dependencies 迁到 devDependencies——读数位置随迁
+  assert.equal(truth.versions.root.typescript, rootPkg.devDependencies.typescript);
   assert.equal(truth.versions.frontend.typescriptDev, frontPkg.devDependencies.typescript);
   assert.notEqual(truth.versions.root.typescript, truth.versions.frontend.typescriptDev, '漂移必须真实存在');
   assert.equal(truth.versions.root.uuid, (rootPkg.dependencies || {}).uuid);

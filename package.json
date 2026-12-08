@@ -179,7 +179,7 @@
     "gate:arch-cycles": "node scripts/arch-cycles-gate.mjs --check",
     "gate:css-modules": "node scripts/css-modules-ratchet.mjs --check",
     "gate:tracked-consistency": "node scripts/gate-tracked-consistency.mjs",
-    "closeout": "node .agents/skills/petri-dev-infra/scripts/closeout-gates.mjs --gate gate:user-assets --gate gate:version-parity --gate gate:silent-catch --gate gate:code-size --gate gate:arch-cycles --gate gate:css-modules --gate gate:tracked-consistency --gate quality:secret --gate quality:arch --gate quality:frontend-deps --gate quality:ts-syntax --gate quality:lint --gate quality:lint:ledger --gate quality:types --gate quality:knip:check --gate gate:post-h9-contracts --report skills:check --report next:prompt:report --report quality:perf --report quality:ear --report quality:surface",
+    "closeout": "node .agents/skills/petri-dev-infra/scripts/closeout-gates.mjs --gate gate:lock-integrity --gate gate:user-assets --gate gate:version-parity --gate gate:silent-catch --gate gate:code-size --gate gate:arch-cycles --gate gate:css-modules --gate gate:tracked-consistency --gate quality:secret --gate quality:arch --gate quality:frontend-deps --gate quality:ts-syntax --gate quality:lint --gate quality:lint:ledger --gate quality:types --gate quality:knip:check --gate gate:post-h9-contracts --report skills:check --report next:prompt:report --report quality:perf --report quality:ear --report quality:surface",
     "closeout:full": "npm run closeout -- --force-full",
     "verify": "node .agents/skills/petri-dev-infra/dev-verify/run.cjs",
     "verify:clean": "node scripts/verify-clean.mjs",
@@ -273,10 +273,10 @@
     "gate:user-assets": "node scripts/user-asset-guard.mjs --check",
     "gate:version-parity": "node scripts/post-s7-version-parity-gate.mjs",
     "gate:post-h9-contracts": "node scripts/post-h9-contract-suite.mjs",
-    "quality:lint:ledger": "node scripts/lint-ledger-verify.mjs"
+    "quality:lint:ledger": "node scripts/lint-ledger-verify.mjs",
+    "gate:lock-integrity": "node scripts/gate-lock-integrity.mjs"
   },
   "dependencies": {
-    "@electron/notarize": "^2.5.0",
     "@fugood/whisper.node": "1.0.13",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "archiver": "^8.0.0",
@@ -287,7 +287,6 @@
     "occt-wasm": "5.11.0",
     "qrcode-generator": "^1.4.4",
     "sherpa-onnx-node": "2.0.3",
-    "typescript": "^5.9.3",
     "uuid": "^9.0.1"
   },
   "devDependencies": {
@@ -305,7 +304,10 @@
     "knip": "6.38.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "typescript-eslint": "^8.70.0"
+    "typescript-eslint": "^8.70.0",
+    "typescript": "^5.9.3",
+    "@electron/notarize": "^2.5.0",
+    "@electron/asar": "^3.4.1"
   },
   "engines": {
     "node": ">=24"

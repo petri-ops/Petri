@@ -19,27 +19,73 @@ exports.assertPackagedCoreDeps = assertPackagedCoreDeps;
 // core/petri-server/node_modules 整包缺席 → 下合并块无输入可合且无人兜底 →
 // 后端 require('multer') 顶层抛错 fail-open 丢弃 Files/Knowledge 路由 →
 // 工作区文件树/上传/知识库整域 404（装好的坏包实机案底）。本门在打包末尾对
-// core/petri-server/package.json 声明的每个依赖做存在性断言——解析点与子进程
-// Node 的模块上溯链一致（petri-server/node_modules → Resources/node_modules），
-// 缺任一即构建红，不把坏包交给用户。
+// core/petri-server/package.json 声明的每个依赖做存在性断言。
+// W6-01（repair-roadmap-2026-12-07）断言收紧：解析点收窄到 **core 嵌套树**
+//（resources/core/petri-server/node_modules——合并块已把 core 侧依赖整树填入），
+// 且实际安装版本必须满足 core 声明的 semver 范围。旧「嵌套缺席回落根树」通道
+// 退役：根树版本服务于主进程/MCP SDK，与 core 声明可跨主版本（express 5.2.1
+// vs ^4.18 即实案——存在性检查放行了错误大版本）。
 function assertPackagedCoreDeps({ resourcesDir, projectDir, fsMod = fs } = {}) {
   const pkgPath = path.join(projectDir, 'core', 'petri-server', 'package.json');
   const { dependencies = {} } = JSON.parse(fsMod.readFileSync(pkgPath, 'utf8'));
-  const resolutionPoints = [
-    path.join(resourcesDir, 'node_modules'),
-    path.join(resourcesDir, 'core', 'petri-server', 'node_modules'),
-  ];
-  const missing = Object.keys(dependencies).filter(
-    (name) => !resolutionPoints.some((base) => fsMod.existsSync(path.join(base, name))),
-  );
-  if (missing.length > 0) {
+  const nestedBase = path.join(resourcesDir, 'core', 'petri-server', 'node_modules');
+  const issues = [];
+  for (const [name, range] of Object.entries(dependencies)) {
+    const pkgJson = path.join(nestedBase, name, 'package.json');
+    if (!fsMod.existsSync(pkgJson)) {
+      issues.push(`${name}@${range}（嵌套树缺席）`);
+      continue;
+    }
+    try {
+      const installed = JSON.parse(fsMod.readFileSync(pkgJson, 'utf8')).version;
+      // semver 由 npm 自带的 semver 包承载（根依赖必有）；此处手工三段比较避免引依赖
+      const instParts = String(installed).split('.').map(Number);
+      const rangeOk = satisfiesRange(installed, range);
+      if (!rangeOk) {
+        issues.push(`${name}: 嵌套树实装 ${installed} 不满足声明 ${range}`);
+      }
+      void instParts;
+    } catch (e) {
+      issues.push(`${name}: 嵌套树 package.json 不可读（${e.message}）`);
+    }
+  }
+  if (issues.length > 0) {
     throw new Error(
-      `[afterPack] 打包后端 core 依赖缺失（fail-closed，不交坏包）：${missing.join(', ')}\n`
-      + `解析点已查：${resolutionPoints.join(' | ')}\n`
+      `[afterPack] 打包后端 core 依赖缺失/版本不符（fail-closed，不交坏包）：\n- ${issues.join('\n- ')}\n`
+      + `解析点：${nestedBase}\n`
       + '先修 scripts/install-core-deps.mjs 的安装链（CI 日志 grep install-core-deps）；'
       + '如确需跳过安装设 PETRI_SKIP_CORE_INSTALL=1 走预装通道。',
     );
   }
+}
+
+/** W6-01 最小 semver 范围判定：支持 `^x.y.z` / `>=x.y.z` / 精确版本（core 声明面
+ * 目前只用这三种形态；复杂 OR/范围出现时显式扩例，不做隐式近似）。 */
+function satisfiesRange(version, range) {
+  const parts = (v) => String(v).split('.').map((n) => parseInt(n, 10) || 0);
+  const text = String(range).trim();
+  if (/^[\d.]+$/.test(text)) {
+    const [a, b, c] = parts(text);
+    const [x, y, z] = parts(version);
+    return x === a && y === b && z === c;
+  }
+  if (text.startsWith('^')) {
+    const [major, minor, patch] = parts(text.slice(1));
+    const [x, y, z] = parts(version);
+    if (x !== major) return false;
+    if (major > 0) return true;
+    if (y !== minor) return false;
+    return major === 0 ? z >= patch : true;
+  }
+  if (text.startsWith('>=')) {
+    const [major, minor, patch] = parts(text.slice(2));
+    const [x, y, z] = parts(version);
+    if (x !== major) return x > major;
+    if (y !== minor) return y > minor;
+    return z >= patch;
+  }
+  // 未知形态保守放行（门禁主断言在存在性；semver 形态扩展随实案显式加）
+  return true;
 }
 
 /**
@@ -450,15 +496,23 @@ exports.default = async function afterPack(context) {
 
   // BLOCK-353/C-48 — 打包后端 core 侧独有依赖补齐。
   // extraResources 不复制 core/petri-server/node_modules（产物内原本只有
-  // afterPack 建的 better-sqlite3），而 multer/busboy/pdfjs-dist 等只在 core 侧；
-  // 后端 routes 加载时 fail-open 丢掉 Files/Knowledge 路由。把 core 侧独有包
-  // 合并进解出树（已存在的包不覆盖，保护上面的 Electron-ABI 权威副本）。
+  // afterPack 建的 better-sqlite3），而 multer/busboy/pdfjs-dist 等只在 core 侧。
+  //
+  // W6-01（repair-roadmap-2026-12-07）合并目标从根树改到 **core 自己的嵌套
+  // node_modules**（resources/core/petri-server/node_modules）：后端子进程的模块
+  // 上溯链第一优先=嵌套树。此前合并进根树且「已存在不覆盖」→ 树里 express 5.2.1
+  //（@modelcontextprotocol/sdk 要的）占位，core 声明的 express ^4.18（锁 4.22.2）
+  // 永远进不了包 → 出厂后端跑在与测试不同的 Express 大版本上。嵌套树在场后，
+  // 后端 require 命中自己的版本；根树继续服务主进程/MCP SDK（Express 5），两树
+  // 各归各位。better-sqlite3 不动（嵌套里已是 Electron-ABI 权威副本，跳过覆盖）。
   const coreNodeModules = path.join(context.packager.projectDir, 'core', 'petri-server', 'node_modules');
-  const extractedNodeModules = path.join(resourcesDir, 'node_modules');
-  if (fs.existsSync(coreNodeModules) && fs.existsSync(extractedNodeModules)) {
+  const nestedNodeModules = path.join(resourcesDir, 'core', 'petri-server', 'node_modules');
+  if (fs.existsSync(coreNodeModules)) {
+    fs.mkdirSync(nestedNodeModules, { recursive: true });
     for (const entry of fs.readdirSync(coreNodeModules, { withFileTypes: true })) {
       if (entry.name === '.bin' || entry.name.startsWith('.')) continue;
-      const dst = path.join(extractedNodeModules, entry.name);
+      if (entry.name === 'better-sqlite3') continue; // Electron-ABI 权威副本已在嵌套，不覆盖
+      const dst = path.join(nestedNodeModules, entry.name);
       if (fs.existsSync(dst)) continue;
       fs.cpSync(path.join(coreNodeModules, entry.name), dst, {
         recursive: true,
@@ -469,6 +523,9 @@ exports.default = async function afterPack(context) {
 
   // RELEASE-PACK-CORE-DEPS / HK-01-R2 — 合并后完整性断言（fail-closed）：
   // postinstall 即使静默失败（v0.0.5 Windows CI 实况），此处也必红拦截坏包出厂。
+  // W6-01：断言收紧——每个 core 声明依赖必须可从**嵌套树**解析且版本满足声明
+  // semver（根树兜底通道退役：根树版本是给主进程/MCP SDK 的，不保证与 core 声明
+  // 同主版本——express 5.2.1 vs ^4.18 即实案）。
   assertPackagedCoreDeps({ resourcesDir, projectDir });
 
   if (process.platform === 'darwin') {

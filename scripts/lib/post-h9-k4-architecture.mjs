@@ -65,7 +65,9 @@ export function collectArchitectureTruth(root = ROOT) {
   const corePkg = json('core/petri-server/package.json');
   const versions = {
     root: {
-      typescript: (rootPkg.dependencies || {}).typescript || null,
+      // W6-05（2026-12-07）：typescript 已从 dependencies 迁到 devDependencies
+      //（构建工具非运行时）。读数位置随迁，漂移对账继续有效（^5.9.3 vs ^5.5.4）。
+      typescript: (rootPkg.dependencies || {}).typescript || (rootPkg.devDependencies || {}).typescript || null,
       uuid: (rootPkg.dependencies || {}).uuid || null,
       'better-sqlite3': (rootPkg.dependencies || {})['better-sqlite3'] || null,
     },

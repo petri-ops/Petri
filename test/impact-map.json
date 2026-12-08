@@ -3354,7 +3354,7 @@
     },
     {
       "id": "block105-code-quality",
-      "note": "BLOCK-105 代码质量与安全治理：ESLint flat config、密钥门禁、Knip 配置与体检基线。改动影响 quality:* 门禁与豁免基线。CK-11 收官后含 knip 保留面棘轮（quality:knip:check，新增死代码即红）。",
+      "note": "BLOCK-105 代码质量与安全治理：ESLint flat config、密钥门禁、Knip 配置与体检基线。改动影响 quality:* 门禁与豁免基线。CK-11 收官后含 knip 保留面棘轮（quality:knip:check，新增死代码即红）。（W6-02/03 2026-12-08 补挂：lock integrity 供应链门）",
       "patterns": [
         ".dependency-cruiser.cjs",
         "eslint.config.mjs",
@@ -3368,7 +3368,9 @@
         "scripts/quality-baseline.sh",
         "scripts/knip-ratchet.mjs",
         "test/knip-baseline.json",
-        "test/knip-ratchet.test.mjs"
+        "test/knip-ratchet.test.mjs",
+        "scripts/gate-lock-integrity.mjs",
+        ".npmrc"
       ],
       "tests": [
         "test/electron-security-assertions.test.mjs",
@@ -10039,14 +10041,15 @@
     },
     {
       "id": "block520-p0-observability",
-      "note": "BLOCK-520 P0 让失败可见（2026-11-25）：console→logger 收敛 / error-log 静默吞+dedupe+console.error 桥接 / 进程错误处理器加固。HK-01 红绿先行，证据=acceptance/harness-observability/P0-EVIDENCE.md。（W5-pb 实机集成 2026-12-07 补挂：排水真进程/打包态触发/health 真载荷）",
+      "note": "BLOCK-520 P0 让失败可见（2026-11-25）：console→logger 收敛 / error-log 静默吞+dedupe+console.error 桥接 / 进程错误处理器加固。HK-01 红绿先行，证据=acceptance/harness-observability/P0-EVIDENCE.md。（W5-pb 实机集成 2026-12-07 补挂：排水真进程/打包态触发/health 真载荷）（W6-02/03 2026-12-07 补挂：lock integrity 门自触发）",
       "patterns": [
         "core/shared-backend/error-log.js",
         "core/petri-server/helpers/tools-executor.js",
         "core/petri-server/server-main.js",
         "core/petri-server/routes/ai-chat.js",
         "core/petri-server/server.js",
-        "acceptance/harness-observability/**"
+        "acceptance/harness-observability/**",
+        "scripts/gate-lock-integrity.mjs"
       ],
       "tests": [
         "test/block520-p0-observability.test.mjs",

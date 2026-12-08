@@ -578,23 +578,23 @@
       "sha256": "35632e9f4503dcc501645c68c204bc2ac43163086864c5ac23dcf3a23c61f395"
     },
     {
+      "path": "core/petri-server/helpers/methods-export.js",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 711,
+      "bytes": 26790,
+      "sha256": "8ad156ea392804c04c9755a87b005472b1e503e617fbfcbe8b399972725f3e33"
+    },
+    {
       "path": "core/shared-backend/artifact-profiles.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 707,
       "bytes": 27986,
       "sha256": "5c02d801453c7bb063eb77588cf684b20dba1c7fff3b8afa37e16a1953a47532"
-    },
-    {
-      "path": "core/petri-server/helpers/methods-export.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 704,
-      "bytes": 26418,
-      "sha256": "6919f71b28f189c23816b1572e26d1f8c100dff3ad8b683e707a542c63a4cb5b"
     }
   ],
-  "total": 86887,
+  "total": 86894,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1479,6 +1479,19 @@
       "to": {
         "lines": 1038,
         "bytes": 53718
+      }
+    },
+    {
+      "path": "core/petri-server/helpers/methods-export.js",
+      "reason": "W6-05 puppeteer 幽灵依赖守卫（+7 行：require try/catch + 诚实错误消息）",
+      "date": "2026-12-08",
+      "from": {
+        "lines": 704,
+        "bytes": 26418
+      },
+      "to": {
+        "lines": 711,
+        "bytes": 26790
       }
     }
   ]

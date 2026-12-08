@@ -63,7 +63,15 @@ test('HK-01-R1d：真实仓库树上解析出可执行形态（execPath + 真实
   assert.equal(inv.shell, false);
 });
 
-test('HK-01-R2a：包内依赖完整性门——core 声明的依赖全在解析点 → 通过', () => {
+// W6-01（2026-12-07）：解析点从「根树回落」收紧到「嵌套树单源」+ semver 满足。
+// helper：在嵌套 node_modules 写一个有 package.json（含 version）的 mock 包。
+function writeNestedPkg(resourcesDir, name, version) {
+  const dir = path.join(resourcesDir, 'core', 'petri-server', 'node_modules', name);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name, version }));
+}
+
+test('HK-01-R2a：包内依赖完整性门——core 声明的依赖全在嵌套解析点 → 通过', () => {
   const { assertPackagedCoreDeps } = require(path.join(ROOT, 'build', 'afterPack.js'));
   const resourcesDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rpcd-res-'));
   const projectDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rpcd-proj-'));
@@ -71,8 +79,9 @@ test('HK-01-R2a：包内依赖完整性门——core 声明的依赖全在解析
     fs.mkdirSync(path.join(projectDir, 'core', 'petri-server'), { recursive: true });
     const deps = { express: '^4', multer: '^2', 'pdfjs-dist': '4' };
     fs.writeFileSync(path.join(projectDir, 'core', 'petri-server', 'package.json'), JSON.stringify({ dependencies: deps }));
-    for (const name of Object.keys(deps)) {
-      fs.mkdirSync(path.join(resourcesDir, 'node_modules', name), { recursive: true });
+    for (const [name, range] of Object.entries(deps)) {
+      const ver = range.replace(/[^0-9.]/g, '') || '1.0.0';
+      writeNestedPkg(resourcesDir, name, ver);
     }
     assert.doesNotThrow(() => assertPackagedCoreDeps({ resourcesDir, projectDir }));
   } finally {
@@ -91,8 +100,8 @@ test('HK-01-R2b：缺任一声明依赖（multer 缺席=v0.0.5 实况）→ 构�
       path.join(projectDir, 'core', 'petri-server', 'package.json'),
       JSON.stringify({ dependencies: { express: '^4', multer: '^2' } }),
     );
-    // express 在 resources/node_modules，multer 整包缺席（v0.0.5 实况）
-    fs.mkdirSync(path.join(resourcesDir, 'node_modules', 'express'), { recursive: true });
+    // express 在嵌套树（有 package.json + version），multer 整包缺席（v0.0.5 实况）
+    writeNestedPkg(resourcesDir, 'express', '4.22.2');
     assert.throws(
       () => assertPackagedCoreDeps({ resourcesDir, projectDir }),
       (e) => /multer/.test(e.message) && /fail-closed/.test(e.message),
@@ -103,7 +112,7 @@ test('HK-01-R2b：缺任一声明依赖（multer 缺席=v0.0.5 实况）→ 构�
   }
 });
 
-test('HK-01-R2c：resources/core/petri-server/node_modules 是合法解析点（afterPack 注入 better-sqlite3 的位置）', () => {
+test('HK-01-R2c：resources/core/petri-server/node_modules 是唯一合法解析点（W6-01 收紧后根树不再兜底）', () => {
   const { assertPackagedCoreDeps } = require(path.join(ROOT, 'build', 'afterPack.js'));
   const resourcesDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rpcd-res-'));
   const projectDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rpcd-proj-'));
@@ -114,7 +123,30 @@ test('HK-01-R2c：resources/core/petri-server/node_modules 是合法解析点（
       JSON.stringify({ dependencies: { 'better-sqlite3': '^12' } }),
     );
     fs.mkdirSync(path.join(resourcesDir, 'core', 'petri-server', 'node_modules', 'better-sqlite3'), { recursive: true });
+    writeNestedPkg(resourcesDir, 'better-sqlite3', '12.11.1');
     assert.doesNotThrow(() => assertPackagedCoreDeps({ resourcesDir, projectDir }));
+  } finally {
+    fs.rmSync(resourcesDir, { recursive: true, force: true });
+    fs.rmSync(projectDir, { recursive: true, force: true });
+  }
+});
+
+test('HK-01-R2d（W6-01 新增）：嵌套树版本不满足声明 semver → 构建红（express 5 vs ^4 实案防回归）', () => {
+  const { assertPackagedCoreDeps } = require(path.join(ROOT, 'build', 'afterPack.js'));
+  const resourcesDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rpcd-res-'));
+  const projectDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rpcd-proj-'));
+  try {
+    fs.mkdirSync(path.join(projectDir, 'core', 'petri-server'), { recursive: true });
+    fs.writeFileSync(
+      path.join(projectDir, 'core', 'petri-server', 'package.json'),
+      JSON.stringify({ dependencies: { express: '^4.18.0' } }),
+    );
+    // 嵌套树在场但装的是 express 5（根树 MCP SDK 要的大版本——W6-01 前旧代码放行这个错误）
+    writeNestedPkg(resourcesDir, 'express', '5.2.1');
+    assert.throws(
+      () => assertPackagedCoreDeps({ resourcesDir, projectDir }),
+      (e) => /不满足声明/.test(e.message) && /fail-closed/.test(e.message),
+    );
   } finally {
     fs.rmSync(resourcesDir, { recursive: true, force: true });
     fs.rmSync(projectDir, { recursive: true, force: true });

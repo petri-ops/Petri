@@ -242,7 +242,14 @@ async function _renderMethodsParagraph(ctx, { language }) {
 let _puppeteerBrowser = null;
 async function _getReportBrowser() {
   if (_puppeteerBrowser && _puppeteerBrowser.connected) return _puppeteerBrowser;
-  const puppeteer = require('puppeteer');
+  // W6-05（2026-12-07）：puppeteer 未声明为依赖（幽灵依赖，生产不安装）——
+  // 裸 require 会 ERR_MODULE_NOT_FOUND 使报告导出整链崩。改显式守卫+诚实错误。
+  let puppeteer;
+  try {
+    puppeteer = require('puppeteer');
+  } catch {
+    throw new Error('report_export_unavailable: puppeteer 未安装（W6-05 幽灵依赖未声明，报告导出功能不可用）');
+  }
   _puppeteerBrowser = await puppeteer.launch({
     headless: true,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
