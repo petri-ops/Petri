@@ -20,9 +20,8 @@ const SUPPORTED_KEYS = new Set([
   'minimum', 'maximum', 'description', 'title',
 ]);
 
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
+// W8-08 — 收编到 core/packages/std 单源（语义逐字相同）
+const { isPlainObject } = require('../../packages/std/is-plain-object');
 
 /** 形状校验：返回问题清单（空=可用）。 */
 function isSupportedSchema(schema, path = 'schema', depth = 0) {

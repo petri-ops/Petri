@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 682,
+    "documentCount": 683,
     "lastUpdated": "2026-12-08",
-    "managedMarkdown": 664
+    "managedMarkdown": 665
   },
   "documents": [
     {
@@ -14223,6 +14223,23 @@
         "2026-12"
       ],
       "notes": "全项目只读审查报告（十角度 + 深挖 8.0–8.11；8.0 为对首轮的更正）。结论逐项由 docs/repair-roadmap-2026-12-07.md 承接；MAIN-GREEN-FIRST-AID（W0 批）已清偿部分见该计划 §2。"
+    },
+    {
+      "id": "W8-REMAINING-INVENTORY-2026-12-08",
+      "path": "docs/w8-remaining-inventory-2026-12-08.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": false,
+      "truthDomain": "w8-remaining-inventory-2026-12-08",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-08",
+      "tags": [
+        "w8",
+        "inventory",
+        "report-only"
+      ],
+      "notes": "W8 剩余 4 项 report-only 清点（W8-16 保留策略 / W8-18 依赖 / W8-20 RS 模块 / W8-21 轮询）；含用户裁决边界，不是完成声明。"
     }
   ],
   "lastUpdated": "2026-12-08"
