@@ -261,7 +261,14 @@ export function SvgEditorViewer({
   const [saving, setSaving] = React.useState(false);
   const [notice, setNotice] = React.useState<string | null>(null);
   const [error, setError] = React.useState<string | null>(null);
-  const [paletteOpen, setPaletteOpen] = React.useState(false);
+  // W9-08 — 面板可见性状态簇下沉为 hook（4 个 useState 减为 1 个 hook 调用）
+  const panel = usePanelVisibility(defaultExpanded === true);
+  const {
+    paletteOpen, setPaletteOpen,
+    inspectorOpen, setInspectorOpen,
+    layersOpen, setLayersOpen,
+    expanded, setExpanded,
+  } = panel;
   // W2/W3/W4 — 绘制工具 / 选中属性 / 文档色板 / 样式剪贴板 / 行内文字编辑
   const [tool, setTool] = React.useState<DrawTool>('select');
   const [selectedProps, setSelectedProps] = React.useState<Record<string, string>>({});
@@ -269,10 +276,7 @@ export function SvgEditorViewer({
   // W4 逐元素取舍：磁盘真值基线 + 当前差异清单
   // 交互：右栏空间有限 —— 分区折叠（默认只开「图形属性」），整栏可收，工具栏可收
   // 默认全收起：先给画布空间，用户点开才占用（用户裁决：默认收起而非占位）
-  const [inspectorOpen, setInspectorOpen] = React.useState(false);
-  const [layersOpen, setLayersOpen] = React.useState(false);
   // 宿主为全屏 modal 时初始即全宽（否则在窄预览区里三卡+右栏放不下）
-  const [expanded, setExpanded] = React.useState(defaultExpanded === true);
   // 历史预览：只读显示某一版（不改真值、不进 pendingOps）
   const [preview, setPreview] = React.useState<{ revision: string; at: string; markup: string; elements: Array<{ tag: string; path: number[]; id: string | null; attrCount: number; textPreview?: string }> } | null>(null);
   const [revisions, setRevisions] = React.useState<Array<{ file: string; at: string; sha8: string; sizeBytes: number }>>([]);
@@ -1720,3 +1724,4 @@ function SelectedSummary({
     </ul>
   );
 }
+import { usePanelVisibility } from './usePanelVisibility'; // W9-08
