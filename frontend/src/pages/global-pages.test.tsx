@@ -26,6 +26,6 @@ describe('BLOCK-72 全局工作台页', () => {
     render(<MemoryRouter initialEntries={['/knowledge']}><KnowledgePage /></MemoryRouter>);
     expect(screen.getByTestId('knowledge-page')).toBeTruthy();
     await waitFor(() => expect(screen.getByTestId('knowledge-panel')).toBeTruthy());
-    expect(screen.getByText('知识空间')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: '知识空间' })).toBeTruthy();
   });
 });

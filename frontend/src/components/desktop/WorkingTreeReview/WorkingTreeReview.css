@@ -9,6 +9,7 @@
 
 /* ---- 标题 / 徽标文本 ---- */
 .wt-title {
+  margin: 0;
   font-weight: 600;
   font-size: var(--petri-font-size-body);
   letter-spacing: 0.02em;

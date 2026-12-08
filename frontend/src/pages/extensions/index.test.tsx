@@ -120,6 +120,11 @@ function renderAt(path: string) {
 }
 
 describe('BLOCK-156 扩展中心页', () => {
+  it('W9-05 扩展中心标题为语义 h1', () => {
+    render(<MemoryRouter initialEntries={['/']}><Routes><Route path="/" element={<ExtensionsPage />} /></Routes></MemoryRouter>);
+    expect(screen.getByRole('heading', { name: '扩展中心' })).toBeTruthy();
+  });
+
   it('四货签在场（默认领域插件），切换到通用技能货签', async () => {
     renderAt('/extensions');
     expect(screen.getByTestId('extensions-page')).toBeTruthy();

@@ -7,11 +7,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const getMock = vi.fn();
 const saveMock = vi.fn();
+const listModelsMock = vi.fn();
 vi.mock('@/lib/desktopBridge', () => ({
-  getBridge: () => ({ get: getMock, save: saveMock }),
+  getBridge: () => ({ get: getMock, save: saveMock, listModels: listModelsMock }),
 }));
 
-afterEach(() => { cleanup(); getMock.mockReset(); saveMock.mockReset(); });
+afterEach(() => { cleanup(); getMock.mockReset(); saveMock.mockReset(); listModelsMock.mockReset(); });
 
 import { EmbeddingRoleBindingPanel } from './EmbeddingRoleBindingPanel';
 import type { EmbeddingBindingSettings } from './embeddingBindingMigration';
@@ -45,4 +46,18 @@ describe('EmbeddingRoleBindingPanel（知识空间向量配置）', () => {
     expect(saved.embed_provider).toBe('openai-compatible');
     expect(saved.telemetry_enabled).toBe(true);
   });
+  it('W9-14 发现的模型进入候选（UI-730 回归修复）', async () => {
+    getMock.mockResolvedValue({
+      model_role_bindings: { chat: 'p1' },
+      model_profiles: [{ id: 'ds', provider: 'openai-compatible', model: 'chat-model', capabilities: ['chat'] }],
+      telemetry_enabled: true,
+    });
+    listModelsMock.mockResolvedValue({ ok: true, models: ['bge-m3', 'chat-model'], message: '' });
+    render(<EmbeddingRoleBindingPanel />);
+    const select = await screen.findByLabelText<HTMLSelectElement>('向量模型（embedding 角色）');
+    await waitFor(() => {
+      expect(Array.from(select.options).some((o) => o.value === 'ds::bge-m3')).toBe(true);
+    });
+  });
+
 });

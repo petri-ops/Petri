@@ -495,7 +495,7 @@ export function ReviewMode({ variant = 'mode', onClose }: ReviewModeProps) {
       {/* 顶部 summary 条 + 审阅进度细条 */}
       <header className="rvw-summary">
         <div className="rvw-summary-left">
-          <span className="wt-title">审阅</span>
+          <h1 className="wt-title">审阅</h1>
           {/* BLOCK-29 — 改动 / 历史分区切换 */}
           <div className="rvw-view-switch" role="tablist" aria-label="审阅分区">
             <button

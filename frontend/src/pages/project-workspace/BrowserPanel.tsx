@@ -216,7 +216,7 @@ export function BrowserPanel({
         webview.removeEventListener('page-title-updated', onTitle);
         webview.removeEventListener('did-fail-load', onFail);
         webview.removeEventListener('new-window', onNewWindow);
-      } catch {}
+      } catch (e) { console.warn('[BrowserPanel] webview listener detach failed', e); }
       cancelAnimationFrame(initialResizeFrame);
       resizeObserver.disconnect();
       window.removeEventListener('resize', syncWebviewViewport);
@@ -230,14 +230,14 @@ export function BrowserPanel({
     try {
       const wv = webviewRef.current;
       if (wv?.canGoBack?.()) wv.goBack();
-    } catch {}
+    } catch (e) { console.warn('[BrowserPanel] goBack failed', e); }
   }, []);
 
   const goForward = useCallback(() => {
     try {
       const wv = webviewRef.current;
       if (wv?.canGoForward?.()) wv.goForward();
-    } catch {}
+    } catch (e) { console.warn('[BrowserPanel] goForward failed', e); }
   }, []);
 
   const reload = useCallback(() => {
@@ -248,7 +248,7 @@ export function BrowserPanel({
     }
     try {
       webviewRef.current?.reload?.();
-    } catch {}
+    } catch (e) { console.warn('[BrowserPanel] reload failed', e); }
   }, [frameUrl]);
 
   useEffect(() => {

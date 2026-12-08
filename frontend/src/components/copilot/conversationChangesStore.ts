@@ -86,7 +86,7 @@ function emitChange(): void {
   for (const listener of listeners) {
     try {
       listener();
-    } catch {}
+    } catch (e) { console.warn('[conversationChanges] listener failed', e); }
   }
 }
 

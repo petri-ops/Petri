@@ -130,7 +130,7 @@ export function useKnowledgeConsole() {
       let convId: string | null = null;
       try {
         convId = localStorage.getItem(CONVERSATION_KEY) || null;
-      } catch {}
+      } catch (e) { console.warn('[knowledgeConsole] conversation id read failed', e); }
       if (convId) {
         conv = await getConversation(convId);
       }
@@ -140,7 +140,7 @@ export function useKnowledgeConsole() {
         if (convId) {
           try {
             localStorage.setItem(CONVERSATION_KEY, convId);
-          } catch {}
+          } catch (e) { console.warn('[knowledgeConsole] conversation id persist failed', e); }
           // UI-396 机制复用：新建会话广播，左栏会话列表即时刷新
           dispatchPetriEvent(petriEvents.conversationCreated, {
             conversationId: convId,
@@ -193,7 +193,7 @@ export function useKnowledgeConsole() {
             setConversationId(info.conversationId);
             try {
               localStorage.setItem(CONVERSATION_KEY, info.conversationId);
-            } catch {}
+            } catch (e) { console.warn('[knowledgeConsole] server conversation id persist failed', e); }
           }
         },
         onToolCall: (e: ToolCallEvent) => {

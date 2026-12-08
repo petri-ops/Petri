@@ -41,7 +41,7 @@ export default function KnowledgePage(): React.ReactElement {
           <Icon name="brain" size={20} />
         </div>
         <div className={styles.titleWrap}>
-          <span className={styles.title}>知识空间</span>
+          <h1 className={styles.title}>知识空间</h1>
           <span className={styles.subtitle}>全局知识库 · 启用后对话自动检索（非项目/会话关联）</span>
         </div>
       </header>

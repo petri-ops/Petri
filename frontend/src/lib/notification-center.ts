@@ -226,5 +226,5 @@ export function __resetNotificationCenterForTests(): void {
   try {
     window.localStorage.removeItem(STORAGE_KEY);
     window.localStorage.removeItem(PREFS_KEY);
-  } catch {}
+  } catch { /* test-only reset：存储不可用时忽略，避免测试噪声 */ }
 }

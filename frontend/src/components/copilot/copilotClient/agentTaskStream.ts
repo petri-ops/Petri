@@ -290,7 +290,7 @@ async function subscribeAgentTaskOnce(
     try {
       const t = await resp.text();
       if (t) errText += ': ' + t.slice(0, 200);
-    } catch {}
+    } catch (e) { console.warn('[agentTaskStream] error body read failed', e); }
     throw new Error(errText);
   }
   const reader = resp.body.getReader();

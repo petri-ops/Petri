@@ -108,7 +108,7 @@ describe('ReviewMode (BLOCK-28 main-area review mode)', () => {
     renderReview();
 
     expect(screen.getByRole('region', { name: '审阅面板' })).not.toBeNull();
-    expect(screen.getByText('审阅')).not.toBeNull();
+    expect(screen.getByRole('heading', { name: '审阅' })).not.toBeNull();
 
     await waitFor(() => {
       expect(screen.getByTestId('rvw-summary-stats').textContent).toContain('1 个文件');

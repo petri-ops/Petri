@@ -61,7 +61,7 @@ export function WindowShell({
     setActionError('');
     if (closeBehavior === 'close') {
       // 无状态单例：× 即真关闭（适配器不拦截 closeBehavior 'close'）
-      try { window.close(); } catch {}
+      try { window.close(); } catch (e) { console.warn('[WindowShell] window.close failed', e); }
       return;
     }
     if (!contentId) return;

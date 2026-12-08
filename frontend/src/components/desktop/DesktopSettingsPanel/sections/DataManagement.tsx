@@ -25,7 +25,7 @@ export function DataManagement(): React.ReactElement | null {
     try {
       const result = await window.petriDesktop.data.info();
       if (result.ok) setInfo(result);
-    } catch {}
+    } catch (e) { console.warn('[DataManagement] data.info failed', e); }
   }, []);
 
   useEffect(() => {

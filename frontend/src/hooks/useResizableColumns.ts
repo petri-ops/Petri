@@ -78,7 +78,7 @@ function loadDims(initial: Partial<{
         ),
       };
     }
-  } catch {}
+  } catch (e) { console.warn('[resizableColumns] stored dims read failed', e); }
   return {
     leftWidth: normalizeWidth(initial.leftWidth, DEFAULTS.leftWidth, MIN_LEFT_WIDTH),
     rightWidth: normalizeWidth(initial.rightWidth, DEFAULTS.rightWidth, MIN_RIGHT_WIDTH),
@@ -97,7 +97,7 @@ function loadDims(initial: Partial<{
 }
 
 function saveDims(dims: StoredDims): void {
-  try { localStorage.setItem(LS_KEY, JSON.stringify(dims)); } catch {}
+  try { localStorage.setItem(LS_KEY, JSON.stringify(dims)); } catch (e) { console.warn('[resizableColumns] stored dims write failed', e); }
 }
 
 const MIN_LEFT_WIDTH = 96;

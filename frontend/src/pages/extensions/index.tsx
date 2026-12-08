@@ -68,7 +68,7 @@ export default function ExtensionsPage(): React.ReactElement {
           <Icon name="puzzle" size={22} />
         </div>
         <div className={globalStyles.titleWrap}>
-          <span className={globalStyles.title}>扩展中心</span>
+          <h1 className={globalStyles.title}>扩展中心</h1>
           <span className={globalStyles.subtitle}>领域扩展 · 通用技能 · MCP 服务</span>
         </div>
         {/* BLOCK-242 — 深链安装粘贴入口（与 petri-install:// OS 推送共用预览/确认弹层） */}

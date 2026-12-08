@@ -8,7 +8,7 @@
 import React from 'react';
 import { useEffect, useState } from 'react';
 import { getBridge } from '@/lib/desktopBridge';
-import { parseModelBinding } from '@/lib/model-capabilities';
+import { parseModelBinding, prefillModelCapabilities } from '@/lib/model-capabilities';
 import type { ChatModelPreset } from '@/hooks/useAiSettings';
 import { EmbeddingRoleBinding } from '@/components/desktop/DesktopSettingsPanel/EmbeddingRoleBinding';
 import { applyEmbeddingBinding, readEmbeddingBinding, type EmbeddingBindingSettings } from './embeddingBindingMigration';
@@ -17,6 +17,7 @@ import styles from './KnowledgeSpacePanel.module.css';
 export function EmbeddingRoleBindingPanel(): React.ReactElement {
   const [settings, setSettings] = useState<EmbeddingBindingSettings | null>(null);
   const [profiles, setProfiles] = useState<ChatModelPreset[]>([]);
+  const [availableModels, setAvailableModels] = useState<Record<string, string[]>>({});
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(() => (getBridge('aiSettings') ? '' : '当前环境不支持模型设置读取'));
 
@@ -29,6 +30,29 @@ export function EmbeddingRoleBindingPanel(): React.ReactElement {
       setSettings(s);
       const list = Array.isArray(s.model_profiles) ? (s.model_profiles as ChatModelPreset[]) : [];
       setProfiles(list);
+      // W9-14（UI-730 回归修复）：知识空间挂载点此前未传 availableModels，
+      // 候选塌缩为每渠道默认模型。沿用模型接口页的发现链，失败静默退回默认。
+      if (typeof bridge.listModels === 'function') {
+        void Promise.all(list.map(async (profile) => {
+          try {
+            const result = await bridge.listModels(profile as unknown as Record<string, unknown>, '');
+            if (!result.ok || !Array.isArray(result.models) || result.models.length === 0) return { id: profile.id, models: [] };
+            return { id: profile.id, models: result.models, prefilled: prefillModelCapabilities(profile, result.models) };
+          } catch {
+            return { id: profile.id, models: [] };
+          }
+        })).then((entries) => {
+          if (!alive) return;
+          const next: Record<string, string[]> = {};
+          const prefillById = new Map(entries.filter((e) => e.prefilled).map((e) => [e.id, e.prefilled]));
+          for (const e of entries) next[e.id] = e.models;
+          setAvailableModels(next);
+          setProfiles((current) => current.map((p) => {
+            const prefilled = prefillById.get(p.id);
+            return prefilled ? { ...p, modelCapabilities: prefilled } : p;
+          }));
+        });
+      }
     }).catch((e) => {
       if (alive) setError(e instanceof Error ? e.message : '读取模型设置失败');
     });
@@ -59,7 +83,7 @@ export function EmbeddingRoleBindingPanel(): React.ReactElement {
       <div className={styles.noticeRow}>
         <span className={styles.noticeText}>语义检索模型（向量）</span>
       </div>
-      <EmbeddingRoleBinding profiles={profiles} value={current} onChange={(b) => void onChange(b)} />
+      <EmbeddingRoleBinding profiles={profiles} availableModels={availableModels} value={current} onChange={(b) => void onChange(b)} />
       {error && <div className={styles.noticeRowError} role="alert">{error}</div>}
     </section>
   );

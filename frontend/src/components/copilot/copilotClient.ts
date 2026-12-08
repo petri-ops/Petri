@@ -124,7 +124,7 @@ async function submitAgentTask(opts: StreamChatOptions): Promise<string> {
     try {
       const j = (await resp.json()) as { message?: string; error?: string } | null;
       errText = j?.message ? `${j.error || errText}: ${j.message}` : String(j?.error || errText);
-    } catch {}
+    } catch (e) { console.warn('[copilotClient] error body parse failed', e); }
     throw new Error(errText);
   }
   const data = (await resp.json()) as { taskId?: string } | null;

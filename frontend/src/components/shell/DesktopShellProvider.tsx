@@ -119,7 +119,7 @@ export function DesktopShellProvider({ children }: { children: React.ReactNode }
     return bridge.onNotificationClicked((payload) => {
       try {
         window.dispatchEvent(new CustomEvent('petri:notification-clicked', { detail: payload }));
-      } catch {}
+      } catch (e) { console.warn('[shell] notification click dispatch failed', e); }
     });
   }, [bridge, bridgeAvailable]);
 
@@ -141,7 +141,7 @@ export function DesktopShellProvider({ children }: { children: React.ReactNode }
   const respondQuit = useCallback(async (action: QuitDecision) => {    if (action === 'cancel') {
       setQuitRequest(null);
       setQuitError(null);
-      try { await bridge?.respondQuitDecision('cancel'); } catch {}
+      try { await bridge?.respondQuitDecision('cancel'); } catch (e) { console.warn('[shell] quit decision cancel failed', e); }
       return;
     }
     if (action === 'tray') {
@@ -160,7 +160,7 @@ export function DesktopShellProvider({ children }: { children: React.ReactNode }
     }
     setQuitRequest(null);
     setQuitError(null);
-    try { await bridge?.respondQuitDecision('quit'); } catch {}
+    try { await bridge?.respondQuitDecision('quit'); } catch (e) { console.warn('[shell] quit decision quit failed', e); }
   }, [bridge]);
 
   const value = useMemo<DesktopShellContextValue>(() => ({
