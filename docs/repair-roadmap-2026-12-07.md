@@ -200,8 +200,7 @@
 > **进度（2026-12-08）**：✅ **W7 全 14 项完成**——首批 5 项 `1886b8e07`；
 > S 批 5 项 `c0bf1305f`/`d5d327bad`/`47ac37ee8`/`5d499298d`/`c0ebb0d75`；
 > M/L 四项 `c056f4cf1`（W7-03）/`03f0bca49`（W7-08）/`700c73468`（W7-09 评估收口）/`cd83ce11e`（W7-14）。
-> W7-09 按评估结论以诚实边界文档收口（safeStorage 在 backend 子进程架构不可达，不伪造接入）。
-> W7-14 REST mutating ackToken 签发边界如实登记为产品裁决项（agent 链已验真）。
+> W7-09/W7-14 原评估过保守、2026-12-08 用户追问后重开并落地：W7-09 主进程 safeStorage 包 AES key + env 注入 backend（`e28f34299`）；W7-14 REST mutating 复用 agent token 验真（`c9472ae28`）。两项不再是挂账裁决。
 > 整批 closeout 22 门全 PASS。v0.0.6 tag 已按用户裁决重锚到 `521fec197`（含 W7 修复）并 push 到远端（2026-12-08）。注：三个 workflow 无 tag-push 触发器，push tag 不自动出包；出包需手动 `gh workflow run desktop-release-windows`/`desktop-release-macos`。
 
 - W7-01【修复】本地 REST 没有真正的鉴权：中间件恒放行管理员，`desktop-local` 只是前端常量，本机任意进程可全量调用（含终端与隧道配置面）。变更类路由统一要求每实例随机 token，机制已有。
@@ -212,12 +211,12 @@
 - W7-06【修复】脱敏规则漏驼峰复合键名与 PEM、JWT、URL 口令形态。
 - W7-07【修复】本地 ASR 模型的哈希为空时跳过比对，直接解包。回填哈希并 fail-closed。
 - W7-08【修复】出网点与「唯一出网通道」的声明不符：`web-fetch-policy.js`、`docs-index.js`、`methods-export.js` 各有出口。并入 `guardedFetch`。
-- W7-09【优化】凭据密钥与密文同盘同根，未用系统钥匙串，`safeStorage` 全仓零调用。评估接入 `safeStorage`。
+- W7-09【优化】凭据密钥与密文同盘同根，未用系统钥匙串，`safeStorage` 全仓零调用。评估接入 `safeStorage`。**2026-12-08 跟进落地**：主进程 safeStorage 包 AES key（blob）+ backend spawn 时 env 注入（`PETRI_MCP_ENV_KEY`），`loadKey` 同步读 env、无头降级原文件；详见 docs/block-446 §11。（原「架构不可达」评估已被推翻）
 - W7-10【修复】静态令牌旁路 Origin 门：`DRAG_OUT_TOKEN = 'desktop-local'`。改每 boot 随机。
 - W7-11【修复】CSP 缺 `base-uri` / `form-action`；gen-ui 沙箱允许 4 个公共 CDN；rail 窗口没有 `will-navigate`。
 - W7-12【修复】Windows 上 `mode: 0o600` 不生效（实测 666），API Key、凭据库、AES 密钥文件都靠它「保护」，保护强度取决于数据目录的继承权限。显式收紧文件 ACL，或在文档里如实说明。
 - W7-13【修复】限流键取自可伪造的 `x-forwarded-for`。
-- W7-14【验证】入参校验审计：主进程各 IPC handler 的入参（preload 桥 148 个包装只有 1 处带内联校验）；`callMcpAppToolGenUi` 是否经审批链；`browser-connector` 白名单。
+- W7-14【验证】入参校验审计：主进程各 IPC handler 的入参（preload 桥 148 个包装只有 1 处带内联校验）；`callMcpAppToolGenUi` 是否经审批链；`browser-connector` 白名单。**2026-12-08 跟进落地**：MCP App 工具调用补策略门 + browser URL 单源（本批）；REST mutating 审批验真（复用 agent token，userId scope，不加签发面）。原「REST ackToken 产品裁决」结论已被推翻。
 
 ### W8 结构与一致性（L，多个包）
 
