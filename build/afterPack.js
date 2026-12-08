@@ -490,17 +490,21 @@ exports.default = async function afterPack(context) {
   // 会在后续签名阶段覆盖它，不影响正式签名链。
   const asarMod = require('@electron/asar');
   const asarPath = path.join(resourcesDir, 'app.asar');
-  // W6-07（2026-12-07）：重打前清 app.asar.unpacked 残留——electron-builder 上轮
-  // 写入的 unpacked 树（含可能过时的 .node/.dll 副本）会在本轮 createPackageWithOptions
-  // 时与新 unpack 面叠加，残留副本掩盖「新版 DLL 漏解包」的真红（v0.0.5 实案：
-  // onnxruntime.dll packed 但 .unpacked 里残留上轮副本掩盖了缺陷）。
   const unpackedDir = path.join(resourcesDir, 'app.asar.unpacked');
-  if (fs.existsSync(unpackedDir)) {
-    fs.rmSync(unpackedDir, { recursive: true, force: true });
-  }
   const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'afterPack-asar-'));
   try {
+    // W7-OUTBOX 根修（2026-12-08）：extractAll 必须先读 asar 头部记录的
+    // app.asar.unpacked 文件；此前把清理放在 extractAll 之前，CI build:win 上
+    // sherpa-onnx-win-x64 的 unpacked 条目已随清理删除 → ENOENT 打包失败。
     asarMod.extractAll(asarPath, staging);
+    // W6-07（2026-12-07）：重打前清 app.asar.unpacked 残留——electron-builder 上轮
+    // 写入的 unpacked 树（含可能过时的 .node/.dll 副本）会在本轮 createPackageWithOptions
+    // 时与新 unpack 面叠加，残留副本掩盖「新版 DLL 漏解包」的真红（v0.0.5 实案：
+    // onnxruntime.dll packed 但 .unpacked 里残留上轮副本掩盖了缺陷）。
+    // 位置必须在 extractAll 之后：extractAll 需要这些文件，重打包不需要旧目录。
+    if (fs.existsSync(unpackedDir)) {
+      fs.rmSync(unpackedDir, { recursive: true, force: true });
+    }
     const srcCore = path.join(context.packager.projectDir, 'core');
     fs.cpSync(path.join(srcCore, 'shared-backend'), path.join(staging, 'core', 'shared-backend'), { recursive: true });
     fs.cpSync(path.join(srcCore, 'packages'), path.join(staging, 'core', 'packages'), { recursive: true });

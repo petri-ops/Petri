@@ -180,3 +180,13 @@ test('HK-01-R5：install-core-deps CI 失败不再 fail-open（CI 严格退出�
   assert.match(src, /PETRI_CORE_DEPS_STRICT/, '应有显式严格开关（本地复现用）');
   assert.match(src, /process\.exit\(1\)/, '严格模式下失败应非零退出');
 });
+
+// W7-OUTBOX — 打包根修：extractAll 必须先于 app.asar.unpacked 清理，
+// 否则 asar 头部指向已删目录 → extractAll ENOENT（CI build:win 实案）。
+test('W7-OUTBOX afterPack：extractAll 先于 unpacked 清理（asar 头部依赖 unpacked 文件）', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'build', 'afterPack.js'), 'utf8');
+  const extractAt = src.indexOf('asarMod.extractAll(');
+  const cleanupAt = src.indexOf("fs.rmSync(unpackedDir");
+  assert.ok(extractAt > 0 && cleanupAt > 0, 'extractAll 与 unpacked 清理都必须在场');
+  assert.ok(extractAt < cleanupAt, 'extractAll 必须先于 rmSync(unpackedDir)');
+});
