@@ -1,5 +1,12 @@
 # 交接文档 — W7 安全加固进行中（换 Agent）
 
+> **2026-12-08 接手 Agent 收口更新**：S 批 5 项已全部完成并提交（W7-04 `c0bf1305f` /
+> W7-05 `d5d327bad` / W7-06 `47ac37ee8` / W7-07 `5d499298d` / W7-12 `c0ebb0d75`）。
+> 按交接先核真：W7-04 三处修复**已随 handoff 提交**（`42718ba1e`）而非未提交；原实现有真缺陷
+> （render outputPath 越界检查在 buildExpr 里返回错误对象被当 expr 用、且能力探针后才触发），
+> 已在 validateBlendOp 根修 + 红绿测试。closeout 22 门全 PASS；W7-03/08/09/14 四项 M/L 未动；
+> `v0.0.6` tag 仍未 push（待用户发令）。下文 §1–§7 为交接时点快照，状态以 AUDIT-LOG / roadmap §W7 为准。
+
 > 交接日期：2026-12-08 · 分支 `petri-ops/w3rem-sessions` · HEAD=`00a713dd8`（tag `v0.0.6` 未 push）
 > 计划文档：`docs/repair-roadmap-2026-12-07.md`（§W7）
 > 上一个 Agent 的会话横跨 W3→W4→W5→W6→W7 五个批次，共 12 个提交。

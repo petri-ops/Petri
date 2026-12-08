@@ -14,3 +14,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-08T03:30:51.665Z -->
 | 🏁 **W4-03/W4-04 收口（registry 登记滞后清偿）**：4 个代码已落地的 active 包翻 completed（BLOCK-520/BLOCK-521/BLOCK-522/HARNESS-INVISIBLE-ISSUES-OPTIMIZATION；BLOCK-522 此前已在台账多笔登记，其余 3 包以本行为补登记）；45 条陈旧 active 翻 reference（有日期一次性面不再 archived，保留原路径）；A-会话级外部监督器（L2）核清=代码已落地（server-main 装进程钩子+对账器观测回调+health supervisorSnapshot，harness-a5 ⑩ 契约 10/10 绿），控制动作边界 U canonical 仍 pending_user_ruling（观测不动作，BLOCK-520 P0/P2 治理）。活跃 canonical 16 条保留（3 living-plan+6 治理常设+5 活页台账+vision+本计划）。 | 2026-12-07 | W4 / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-08T06:45:31.404Z -->
+| 🏁 **W4 台账归位批次收口**：registry 4 WP 翻 completed+45 条翻 reference（活跃 canonical 61→16）；AGENTS.md 九处事实矛盾改字（RS 退役/版本口径/pages 现读/分支句等）；handoff 槽位句现读；remaining-work-plan 基线刷新；登记滞后机械门落地（living-plan lastVerifiedAt 30 天窗）；governance skill 口径 6 处换新；签名政策页改「申请中」；next:suggest 补 decision_log 记账（实测 id=744）；ECS 残留核清（脚本已净、历史记录保留）。docs:check PASS / closeout 全绿。 | 2026-12-07 | W4 / COMPLETED |
