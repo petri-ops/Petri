@@ -16,6 +16,25 @@
  *   _pythonEquivalent(analysis, dataset)
  */
 
+/**
+ * W7-08 — PDF 图片 URL 的出网预检：复用 web-fetch-policy 单源策略
+ * （协议/私网/元数据/云内网/重定向目标），二进制 body 不走 guardedFetch 的文本通道，
+ * 但目标地址必须过同一套校验。DNS rebinding 由 fetch 侧的 pin-IP 无法直接复用，
+ * 故解析结果仅为策略判定，实际连接仍由 fetch 自行解析——此残余边界如实登记。
+ */
+async function _assertPublicPlotUrl(rawUrl) {
+  const policy = require('./web-fetch-policy');
+  const parsed = policy.parseTargetUrl(rawUrl);
+  if (!parsed.ok) return false;
+  let addrs;
+  try {
+    addrs = await policy.resolveHostAddresses(parsed.host);
+  } catch {
+    return false;
+  }
+  return addrs.length > 0 && addrs.every((a) => policy.isPublicAddress(a));
+}
+
 // Lazy accessors for server.js-scoped objects
 function TEMP_DIR() {
   return (globalThis._petri && globalThis._petri.TEMP_DIR) || '/tmp';
@@ -466,8 +485,8 @@ async function _embedPlotsAsDataUrls(analyses) {
         try {
           if (p.url && p.url.startsWith('data:')) {
             plots.push({ name: p.name, filename: p.filename, dataUrl: p.url });
-          } else if (p.url) {
-            // BLOCK-102 P4 — 导出取图加超时：对端挂起时连接曾最多挂 300s
+          } else if (p.url && await _assertPublicPlotUrl(p.url)) {
+            // W7-08 — 先过出网策略再连接；BLOCK-102 P4 超时保留
             const resp = await fetch(p.url, { signal: AbortSignal.timeout(10_000) });
             if (resp.ok) {
               const buf = Buffer.from(await resp.arrayBuffer());

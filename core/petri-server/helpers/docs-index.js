@@ -11,10 +11,10 @@ const path = require('path');
 let _docsIndexCache = null;
 let _docsIndexFetchedAt = 0;
 const DOCS_INDEX_TTL = 10 * 60 * 1000;
+// W7-08 — 唯一出网口：只保留公网候选；私网/本机/Docker 桥接残留地址由
+// guardedFetch 的策略层拒绝（服务器时代残留，桌面版本地索引走 _readLocalIndex）。
 const DOCS_INDEX_URL_CANDIDATES = [
   'https://petri.com/copilot-index.json',
-  'http://172.17.0.1/copilot-index.json',
-  'http://localhost/copilot-index.json',
 ];
 
 // 桌面版本地索引文件候选路径
@@ -63,35 +63,14 @@ function fetchDocsIndex() {
 
   const urls = DOCS_INDEX_URL_CANDIDATES;
   return (async () => {
+    const { guardedFetch } = require('./web-fetch-policy'); // W7-08 — 唯一出网口
     for (const url of urls) {
       try {
-        const isHttps = url.startsWith('https:');
-        const lib = isHttps ? require('https') : require('http');
-        const data = await new Promise((resolve) => {
-          const req = lib.get(url, { timeout: 5000 }, (res) => {
-            if (res.statusCode !== 200) {
-              resolve(null);
-              return;
-            }
-            let buf = '';
-            res.setEncoding('utf8');
-            res.on('data', (c) => (buf += c));
-            res.on('end', () => {
-              try {
-                resolve(JSON.parse(buf));
-              } catch {
-                resolve(null);
-              }
-            });
-          });
-          req.on('error', () => resolve(null));
-          req.on('timeout', () => {
-            try {
-              req.destroy();
-            } catch {}
-            resolve(null);
-          });
-        });
+        const result = await guardedFetch(url, { timeoutMs: 5000 });
+        let data = null;
+        if (result.ok) {
+          try { data = JSON.parse(result.text); } catch { /* 非 JSON 索引视为失败 */ }
+        }
         if (
           data &&
           (Array.isArray(data.docs) || Array.isArray(data.blog) || Array.isArray(data.figcode))

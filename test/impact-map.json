@@ -10736,6 +10736,20 @@
         "test/block511-child-env-sanitizer.test.mjs",
         "test/terminal-multisession-ipc.test.mjs"
       ]
+    },
+    {
+      "id": "w7-08-egress-convergence",
+      "note": "W7-08 出网点收敛：docs-index（裸 http.get）与 methods-export（裸 fetch 取 PDF 图片）并入 web-fetch-policy 单源。docs-index 删除私网/本机候选 URL 全走 guardedFetch；methods-export 二进制取图在 fetch 前用 parseTargetUrl/resolveHostAddresses/isPublicAddress 做策略预检（DNS rebinding 残余如实登记）。契约=test/w7-08-egress-convergence.test.mjs。",
+      "patterns": [
+        "core/petri-server/helpers/docs-index.js",
+        "core/petri-server/helpers/methods-export.js",
+        "core/petri-server/helpers/web-fetch-policy.js"
+      ],
+      "tests": [
+        "test/w7-08-egress-convergence.test.mjs",
+        "test/block247-web-policy.test.mjs",
+        "test/block512-web-fetch-pin-ip.test.mjs"
+      ]
     }
   ]
 }
