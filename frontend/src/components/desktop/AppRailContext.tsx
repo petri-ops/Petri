@@ -50,6 +50,7 @@ import {
 import { useResizableColumns } from '@/hooks/useResizableColumns';
 import { petriEvents, subscribePetriEvent , dispatchPetriEvent } from '@/lib/events';
 import type { WorkspaceMode } from '@/hooks/useWorkspaceRouting';
+import { readStorage, writeStorage, removeStorage } from '@/lib/safeStorage'; // W9-11
 
 /** 工作区在场时才成立的副作用（工作区挂载时注册，卸载即摘除）。 */
 export interface WorkspaceAdapter {
@@ -165,7 +166,7 @@ export function AppRailProvider({ children }: { children: React.ReactNode }): Re
   // 形状校验 fail-closed（非数组/结构异常一律丢弃走正常加载）。
   const [allProjects, setAllProjects] = useState<Project[]>(() => {
     try {
-      const raw = window.localStorage.getItem('petri-startup-snapshot-v1');
+      const raw = readStorage('petri-startup-snapshot-v1');
       if (!raw) return [];
       const parsed = JSON.parse(raw) as { version?: unknown; projects?: unknown };
       if (parsed?.version !== 1 || !Array.isArray(parsed.projects)) return [];
@@ -178,7 +179,7 @@ export function AppRailProvider({ children }: { children: React.ReactNode }): Re
   useStartupTimeline();
   const persistSnapshot = useCallback((list: Project[]) => {
     try {
-      window.localStorage.setItem(
+      writeStorage(
         'petri-startup-snapshot-v1',
         JSON.stringify({ version: 1, savedAt: Date.now(), projects: list })
       );

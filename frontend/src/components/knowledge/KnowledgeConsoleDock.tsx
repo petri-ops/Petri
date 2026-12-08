@@ -11,12 +11,13 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { KnowledgeConsoleChat } from './KnowledgeConsoleChat';
 import styles from './KnowledgeConsoleDock.module.css';
+import { readStorage, writeStorage, removeStorage } from '@/lib/safeStorage'; // W9-11
 
 const CONSOLE_OPEN_KEY = 'petri.knowledgeConsoleOpen';
 
 function readInitialOpen(): boolean {
   try {
-    return window.localStorage.getItem(CONSOLE_OPEN_KEY) === '1';
+    return readStorage(CONSOLE_OPEN_KEY) === '1';
   } catch {
     return false;
   }
@@ -29,7 +30,7 @@ export function KnowledgeConsoleDock(): React.ReactElement {
   const setOpenPersisted = useCallback((next: boolean) => {
     setOpen(next);
     try {
-      window.localStorage.setItem(CONSOLE_OPEN_KEY, next ? '1' : '0');
+      writeStorage(CONSOLE_OPEN_KEY, next ? '1' : '0');
     } catch {
       /* localStorage 不可用时状态仅会话内有效 */
     }

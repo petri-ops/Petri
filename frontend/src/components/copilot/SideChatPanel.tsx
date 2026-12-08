@@ -12,6 +12,7 @@ import { SimpleChat } from '@/components/copilot/SimpleChat';
 import { resolveSideChatConversation, sideChatConvKey } from '@/lib/sideChatWindow';
 import button from '@/components/ui/controls/button.module.css';
 import styles from './SideChatPanel.module.css';
+import { readStorage, writeStorage, removeStorage } from '@/lib/safeStorage'; // W9-11
 
 export interface SideChatPanelProps {
   projectId: string;
@@ -28,7 +29,7 @@ export interface SideChatPanelProps {
 
 function readStored(projectId: string): string | null {
   try {
-    return window.localStorage.getItem(sideChatConvKey(projectId));
+    return readStorage(sideChatConvKey(projectId));
   } catch {
     return null;
   }
@@ -54,8 +55,8 @@ function useSideChatConversation(
   const onConversationChange = useCallback((id: string | null) => {
     setConvId(id);
     try {
-      if (id) window.localStorage.setItem(sideChatConvKey(projectId), id);
-      else window.localStorage.removeItem(sideChatConvKey(projectId));
+      if (id) writeStorage(sideChatConvKey(projectId), id);
+      else removeStorage(sideChatConvKey(projectId));
     } catch {
       // localStorage 不可用时退化为内存态
     }

@@ -42,6 +42,7 @@ import {
 } from '@/lib/sceneEditClient';
 import button from '@/components/ui/controls/button.module.css';
 import styles from './Model3DSurface.module.css';
+import { readStorage, writeStorage, removeStorage } from '@/lib/safeStorage'; // W9-11
 
 const Model3DScene = React.lazy(() =>
   import('./Model3DScene').then((module) => ({ default: module.Model3DScene }))
@@ -76,7 +77,7 @@ function lastOpenKey(projectId: string): string {
 
 function readLastOpen(projectId: string): { scenePath?: string; meshPath?: string } | null {
   try {
-    const raw = window.localStorage.getItem(lastOpenKey(projectId));
+    const raw = readStorage(lastOpenKey(projectId));
     if (!raw) return null;
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return null;
@@ -90,7 +91,7 @@ function readLastOpen(projectId: string): { scenePath?: string; meshPath?: strin
 }
 
 function saveLastOpen(projectId: string, value: { scenePath?: string; meshPath?: string }): void {
-  try { window.localStorage.setItem(lastOpenKey(projectId), JSON.stringify(value)); } catch { /* storage unavailable */ }
+  try { writeStorage(lastOpenKey(projectId), JSON.stringify(value)); } catch { /* storage unavailable */ }
 }
 
 /** 项目 model3d/ 下最新的 SceneSpec（只读发现；找不到就保持空态，不猜别处）。 */
@@ -168,7 +169,7 @@ export function Model3DSurface({ projectId = null, initialOpen = null, active = 
   const bookmarkKey = `petri.model3d.bookmarks.${projectId || 'no-project'}`;
   const [bookmarks, setBookmarks] = React.useState<Array<{ id: string; position: number[]; target: number[] }>>(() => {
     try {
-      const stored: unknown = JSON.parse(window.localStorage.getItem(bookmarkKey) || '[]');
+      const stored: unknown = JSON.parse(readStorage(bookmarkKey) || '[]');
       if (!Array.isArray(stored)) return [];
       return stored.filter((entry): entry is { id: string; position: number[]; target: number[] } => Boolean(
         entry && typeof entry === 'object'
@@ -192,7 +193,7 @@ export function Model3DSurface({ projectId = null, initialOpen = null, active = 
 
   const persistBookmarks = (next: Array<{ id: string; position: number[]; target: number[] }>) => {
     setBookmarks(next);
-    try { window.localStorage.setItem(bookmarkKey, JSON.stringify(next)); } catch { /* storage unavailable */ }
+    try { writeStorage(bookmarkKey, JSON.stringify(next)); } catch { /* storage unavailable */ }
   };
 
   const onCameraApi = React.useCallback((api: Model3DCameraApi | null) => {

@@ -9,6 +9,7 @@
  * 存储键沿用 composer 草稿同族形状（`proj:conv|new`），便于同一会话的 UI 态聚族管理；
  * 读写全部 try/catch 兜底——localStorage 不可用时退化为内存态，绝不影响发送。
  */
+import { readStorage, writeStorage, removeStorage } from '@/lib/safeStorage'; // W9-11
 
 export type ThinkingLevel = 'off' | 'standard' | 'high';
 
@@ -43,7 +44,7 @@ export function loadThinkingLevel(
   conversationId: string | null | undefined
 ): ThinkingLevel {
   try {
-    return normalizeThinkingLevel(window.localStorage.getItem(storageKey(projectId, conversationId)));
+    return normalizeThinkingLevel(readStorage(storageKey(projectId, conversationId)));
   } catch {
     return DEFAULT_THINKING_LEVEL;
   }
@@ -59,7 +60,7 @@ export function hasExplicitThinkingLevel(
   conversationId: string | null | undefined
 ): boolean {
   try {
-    return isThinkingLevel(window.localStorage.getItem(storageKey(projectId, conversationId)));
+    return isThinkingLevel(readStorage(storageKey(projectId, conversationId)));
   } catch {
     return false;
   }
@@ -81,7 +82,7 @@ export function saveThinkingLevel(
   level: ThinkingLevel
 ): void {
   try {
-    window.localStorage.setItem(storageKey(projectId, conversationId), level);
+    writeStorage(storageKey(projectId, conversationId), level);
   } catch {
     /* 存储不可用：仅内存态生效，发送链不受影响 */
   }

@@ -1,4 +1,5 @@
 const COMPOSER_DRAFT_PREFIX = 'petri:composer-draft:';
+import { readStorage, writeStorage, removeStorage } from '@/lib/safeStorage'; // W9-11
 
 function conversationDraftKey(projectId: string, conversationId: string | null): string {
   return `${projectId}:${conversationId || 'new'}`;
@@ -10,7 +11,7 @@ function storageKey(projectId: string, conversationId: string | null): string {
 
 export function loadConversationDraft(projectId: string, conversationId: string | null): string {
   try {
-    return window.localStorage.getItem(storageKey(projectId, conversationId)) || '';
+    return readStorage(storageKey(projectId, conversationId)) || '';
   } catch {
     return '';
   }
@@ -23,8 +24,8 @@ export function saveConversationDraft(
 ): void {
   try {
     const key = storageKey(projectId, conversationId);
-    if (text) window.localStorage.setItem(key, text);
-    else window.localStorage.removeItem(key);
+    if (text) writeStorage(key, text);
+    else removeStorage(key);
   } catch {
     // Ignore quota and private-mode failures; the live input remains usable.
   }
@@ -32,7 +33,7 @@ export function saveConversationDraft(
 
 export function clearConversationDraft(projectId: string, conversationId: string | null): void {
   try {
-    window.localStorage.removeItem(storageKey(projectId, conversationId));
+    removeStorage(storageKey(projectId, conversationId));
   } catch {
     // Ignore storage availability failures.
   }

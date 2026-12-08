@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { EXTRA_RENDERERS_STORAGE_KEY, resolveInitialFlag } from '@/components/copilot/extraRenderers';
 import { getApiPrefix } from '@/components/copilot/copilotClient/apiBase';
 import styles from './ExperimentalFeaturesSection.module.css';
+import { readStorage, writeStorage, removeStorage } from '@/lib/safeStorage'; // W9-11
 
 export const EXPERIMENTAL_FEATURES_LABEL = 'Experimental Features';
 export const EXTRA_RENDERERS_LABEL = 'Agent 工作台：ResultCard 渲染';
@@ -18,7 +19,7 @@ type Props = {
 function notifyStorage(flag: boolean): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(EXTRA_RENDERERS_STORAGE_KEY, String(flag));
+    writeStorage(EXTRA_RENDERERS_STORAGE_KEY, String(flag));
   } catch {
     // Keep the UI usable when a browser privacy policy blocks localStorage.
   }
@@ -34,7 +35,7 @@ export function ExperimentalFeaturesSection({ bridge }: Props): React.ReactEleme
   const [enabled, setEnabled] = useState<boolean>(() => resolveInitialFlag());
   const [saving, setSaving] = useState(false);
   const [notifyOnDone, setNotifyOnDone] = useState<boolean>(() => {
-    try { return window.localStorage.getItem(NOTIFY_ON_DONE_STORAGE_KEY) !== '0'; } catch { return true; }
+    try { return readStorage(NOTIFY_ON_DONE_STORAGE_KEY) !== '0'; } catch { return true; }
   });
 
   const handleToggle = async (next: boolean) => {
@@ -81,7 +82,7 @@ export function ExperimentalFeaturesSection({ bridge }: Props): React.ReactEleme
             onChange={(event) => {
               const next = event.target.checked;
               setNotifyOnDone(next);
-              try { window.localStorage.setItem(NOTIFY_ON_DONE_STORAGE_KEY, next ? '1' : '0'); } catch { /* 忽略 */ }
+              try { writeStorage(NOTIFY_ON_DONE_STORAGE_KEY, next ? '1' : '0'); } catch { /* 忽略 */ }
             }}
           />
           <span className={styles.description}>{notifyOnDone ? '已开启' : '已关闭'}</span>
