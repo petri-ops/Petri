@@ -1,5 +1,6 @@
 'use strict';
 const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('../../helpers/agent-task-event-limits'); // post-H9 K2/K-12: 全量回放上限具名单源
+const { clampInteger } = require('../../agent-tools/workspace-tools/internals'); // W8-15
 
 const resilienceMod = require('../../helpers/agent-resilience');
 
@@ -52,9 +53,8 @@ function writeMcpTrustAllow(serverId) {
 
 function appendTaskEvent(taskKey, eventType, payload) {
   try {
-    const events = agentTaskStore.getAgentTaskEventsSince(taskKey, 0, AGENT_TASK_EVENTS_ALL_LIMIT);
-    const seq = (events.length ? events[events.length - 1].seq : 0) + 1;
-    agentTaskStore.appendAgentTaskEvent(taskKey, seq, eventType, payload);
+    // W8-14 — 单点分配
+    agentTaskStore.appendAgentTaskEventAuto(taskKey, eventType, payload);
   } catch { /* SSE 可见性失败不阻塞决策 */ }
 }
 
@@ -87,10 +87,9 @@ module.exports = {
     const enq = resilienceMod.enqueueUserInput(task.taskId, text);
     if (!enq.ok) return res.status(400).json({ ok: false, ...enq });
     try {
-      const events = agentTaskStore.getAgentTaskEventsSince(task.taskId, 0, AGENT_TASK_EVENTS_ALL_LIMIT);
-      const seq = (events.length ? events[events.length - 1].seq : 0) + 1;
-      agentTaskStore.appendAgentTaskEvent(
-        task.taskId, seq,
+      // W8-14 — 单点分配
+      agentTaskStore.appendAgentTaskEventAuto(
+        task.taskId,
         'input_queued',
         { event: 'input_queued', text: text.slice(0, 300), depth: enq.depth, at: new Date().toISOString() }
       );
@@ -113,10 +112,9 @@ module.exports = {
     }
     const result = registry.cancel(callId ? { callId } : {});
     try {
-      const events = agentTaskStore.getAgentTaskEventsSince(task.taskId || req.params.taskId, 0, AGENT_TASK_EVENTS_ALL_LIMIT);
-      const seq = (events.length ? events[events.length - 1].seq : 0) + 1;
-      agentTaskStore.appendAgentTaskEvent(
-        task.taskId || req.params.taskId, seq,
+      // W8-14 — 单点分配
+      agentTaskStore.appendAgentTaskEventAuto(
+        task.taskId || req.params.taskId,
         'tool_cancel',
         { event: 'tool_cancel', callId: callId || null, cancelled: result.cancelled, at: new Date().toISOString() }
       );
@@ -370,7 +368,7 @@ module.exports = {
       const userId = req.user && req.user.id;
       if (!userId) return res.status(401).json({ ok: false, error: 'unauthorized', message: '未登录' });
       try {
-        const limit = Number(req.query.limit) || 50;
+        const limit = clampInteger(req.query.limit, 50, 1, 200); // W8-15
         const conversationId = req.query.conversationId || null;
         let tasks = agentTaskStore.listRecentSubAgentTasks(userId, limit).map((t) => ({
           taskId: t.taskId,

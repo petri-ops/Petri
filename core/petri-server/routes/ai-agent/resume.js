@@ -208,9 +208,8 @@ module.exports = {
 
       // 原 task 追加续跑溯源事件（只追加，不改终态）
       try {
-        const priorEvents = agentTaskStore.getAgentTaskEventsSince(taskId, 0, AGENT_TASK_EVENTS_ALL_LIMIT);
-        const nextSeq = priorEvents.length > 0 ? priorEvents[priorEvents.length - 1].seq + 1 : 1;
-        agentTaskStore.appendAgentTaskEvent(taskId, nextSeq, 'task_resumed', {
+        // W8-14 — 单点分配
+        agentTaskStore.appendAgentTaskEventAuto(taskId, 'task_resumed', {
           newTaskId,
           resumedAt: new Date().toISOString(),
         });

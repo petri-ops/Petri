@@ -208,9 +208,8 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
           const RELAY = new Set(['run_started', 'agent_status', 'run_terminal', 'agent_cancelled', 'model_fallback']);
           if (!evt || !RELAY.has(evt.event)) return;
           const store = require('../agent-task-store');
-          const events = store.getAgentTaskEventsSince(task.taskId, 0, AGENT_TASK_EVENTS_ALL_LIMIT);
-          const seq = (events.length ? events[events.length - 1].seq : 0) + 1;
-          store.appendAgentTaskEvent(task.taskId, seq, evt.event, {
+          // W8-14 — 单点分配
+          store.appendAgentTaskEventAuto(task.taskId, evt.event, {
             ...evt,
             fallbackTaskId: newTaskId,
             source: 'fallback_child',

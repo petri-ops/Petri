@@ -224,11 +224,9 @@ function recordAutoAllow(ctx, autoAllowed, { name, args }) {
     const taskId = (ctx && ctx.taskId) || null;
     if (!taskId) return;
     const agentTaskStore = require('../agent-task-store');
-    const events = agentTaskStore.getAgentTaskEventsSince(taskId, 0, AGENT_TASK_EVENTS_ALL_LIMIT);
-    const seq = (events.length ? events[events.length - 1].seq : 0) + 1;
-    agentTaskStore.appendAgentTaskEvent(
+    // W8-14 — MAX(seq)+1 单点分配（不再全量回放事件流）
+    agentTaskStore.appendAgentTaskEventAuto(
       taskId,
-      seq,
       'permission.auto_allowed',
       {
         event: 'permission.auto_allowed',

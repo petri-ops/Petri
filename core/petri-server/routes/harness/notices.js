@@ -13,6 +13,7 @@
  */
 
 const { getProjectNoticeStore } = require('../../helpers/project-notice-store');
+const { clampInteger } = require('../../agent-tools/workspace-tools/internals'); // W8-15
 
 module.exports = {
   register(app) {
@@ -23,7 +24,7 @@ module.exports = {
           return res.status(400).json({ ok: false, error: 'projectId_required' });
         }
         const unreadOnly = String((req.query && req.query.unread) || '') === '1';
-        const limit = parseInt((req.query && req.query.limit) || '50', 10);
+        const limit = clampInteger(req.query && req.query.limit, 50, 1, 200); // W8-15
         const store = getProjectNoticeStore();
         const notices = store.listNotices({ projectId, unreadOnly, limit });
         return res.json({ ok: true, projectId, unread: store.unreadCount(projectId), notices });

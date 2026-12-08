@@ -10782,6 +10782,34 @@
         "test/block160-mcp-env-crypto.test.mjs",
         "test/credential-file-backend.test.mjs"
       ]
+    },
+    {
+      "id": "w8-small-fixes-batch",
+      "note": "W8 小修复批：W8-14 末 seq 全量回放改 appendAgentTaskEventAuto（MAX(seq)+1）；W8-15 列表 limit 边界 clampInteger（files.js 保留不传=全量）；W8-02 FK 策略三 opener 统一 OFF（策略单源）；W8-17 DDL 每 handle 一次 + flushLogs 真 flush。契约=test/w8-14/15/02/17-*.test.mjs。",
+      "patterns": [
+        "core/petri-server/agent-task-store.js",
+        "core/petri-server/agent-tools/agent-tool-interceptor.js",
+        "core/petri-server/agent-tools/federation-tools.js",
+        "core/petri-server/agent-tools/spawn-agent-tools.js",
+        "core/petri-server/helpers/agent-fallback.js",
+        "core/petri-server/helpers/conversation-compaction.js",
+        "core/petri-server/routes/ai-agent/task-actions.js",
+        "core/petri-server/routes/ai-agent/resume.js",
+        "core/petri-server/routes/files.js",
+        "core/petri-server/routes/harness/notices.js",
+        "core/shared-backend/db-connection-policy.js",
+        "core/petri-server/db/connection.js",
+        "src/database/_db-singleton.js",
+        "core/petri-server/helpers/memory-lifecycle.js",
+        "src/main/backend-proc-manager.js",
+        "src/ipc/diagnostic.js"
+      ],
+      "tests": [
+        "test/w8-14-last-seq-no-replay.test.mjs",
+        "test/w8-15-list-limit-cap.test.mjs",
+        "test/w8-02-fk-policy-unified.test.mjs",
+        "test/w8-17-dead-gates.test.mjs"
+      ]
     }
   ]
 }

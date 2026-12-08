@@ -94,10 +94,10 @@ test('负测 K-27：PiP 从名单移除或计数断言退回 3 → 判红', () =
 });
 
 // ---- K-29 U 类：ADMISSION / FK ----
-test('K-29：ADMISSION 默认 observe、FK 后端 OFF / 桌面 ON，决策材料在册', () => {
+test('K-29/W8-02：ADMISSION 默认 observe、FK 三 opener 统一 OFF，决策材料在册', () => {
   assert.equal(truth.admission.defaultObserve, true);
   assert.equal(truth.admission.backendForeignKeysOff, true);
-  assert.equal(truth.admission.desktopForeignKeysOn, true);
+  assert.equal(truth.admission.desktopForeignKeysOn, false, 'W8-02: 桌面 ON 分歧已消除');
   assert.equal(truth.admission.decisionMaterialExists, true);
   assert.equal(truth.admission.cascadeScanTracked, true);
 });

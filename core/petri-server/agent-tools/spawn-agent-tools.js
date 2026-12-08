@@ -1,5 +1,6 @@
 'use strict';
 const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('../helpers/agent-task-event-limits'); // post-H9 K2/K-12: 全量回放上限具名单源
+const { clampInteger } = require('./workspace-tools/internals'); // W8-15
 
 /**
  * BLOCK-49 — 多 Agent 派生工具面（spawn_agent / list_agents / wait_agent）
@@ -525,12 +526,6 @@ function launchSubAgent({ parentTaskId, userId, parentParams, parentContext, use
 
 // ── BLOCK-49 二期：运行中协作三件套 ──────────────────────────
 
-/** 事件流末尾 seq（appendAgentTaskEvent 需要显式 seq）。 */
-function nextEventSeq(taskId) {
-  const events = agentTaskStore.getAgentTaskEventsSince(taskId, 0, 5000) // BLOCK-102 P4 cap;
-  return (events.length ? events[events.length - 1].seq : 0) + 1;
-}
-
 /** 校验 agentId 属于当前任务的子 agent，返回子任务行或 fail 响应。 */
 function findOwnChildOrFail(parentTaskId, agentId) {
   if (!agentId) {
@@ -560,8 +555,8 @@ async function interrupt_agent(args, ctx) {
   const dbMod = require('../db');
   const { cancelledTaskIds } = agentTaskStore.cancelAgentTaskCascade(child.taskId, { dbMod });
   try {
-    agentTaskStore.appendAgentTaskEvent(
-      child.taskId, nextEventSeq(child.taskId), 'interrupt_requested',
+    agentTaskStore.appendAgentTaskEventAuto(
+      child.taskId, 'interrupt_requested',
       { by: 'parent', parentTaskId, at: new Date().toISOString() },
     );
   } catch {}
@@ -594,10 +589,10 @@ async function send_message(args, ctx) {
   if (TERMINAL_TASK_STATUSES.has(child.status)) {
     return fail('agent_terminal', '子 agent 已结束；请用 followup_task 追加任务（消息将随续派注入）。', { agentId: child.taskId, status: child.status });
   }
-  const seq = nextEventSeq(child.taskId);
+  let seq = 0;
   try {
-    agentTaskStore.appendAgentTaskEvent(
-      child.taskId, seq, 'parent_message',
+    seq = agentTaskStore.appendAgentTaskEventAuto(
+      child.taskId, 'parent_message',
       { message, from: 'parent', at: new Date().toISOString() },
     );
   } catch (e) {
@@ -779,10 +774,10 @@ function queueUserMessage({ childTaskId, message }) {
   if (TERMINAL_TASK_STATUSES.has(child.status)) {
     return { ok: false, error: 'agent_terminal', message: '子 agent 已结束；请改用「继续派」追加任务（留言将随续派注入）。', status: child.status };
   }
-  const seq = nextEventSeq(childTaskId);
+  let seq = 0;
   try {
-    agentTaskStore.appendAgentTaskEvent(
-      childTaskId, seq, 'parent_message',
+    seq = agentTaskStore.appendAgentTaskEventAuto(
+      childTaskId, 'parent_message',
       { message: text, from: 'user_window', at: new Date().toISOString() },
     );
   } catch (e) {
@@ -1022,7 +1017,7 @@ async function read_agent_journal(args, ctx) {
   const leaderTaskId = (self.params && self.params.kind === 'subagent' && self.params.parentTaskId)
     ? self.params.parentTaskId
     : selfTaskId;
-  const limit = Number.isFinite(Number(args && args.limit)) ? Number(args.limit) : 50;
+  const limit = clampInteger(args && args.limit, 50, 1, 200); // W8-15
   const result = agentJournal.readJournal(leaderTaskId, { limit });
   return {
     ok: true,

@@ -58,7 +58,7 @@ function setupDiagnosticIpc({ mainWindow, getLogDir, flushLogs, crashGuard } = {
       if (!outPath) return { ok: false, error: "no output path" };
 
       // 先 flush 日志流
-      flushLogs();
+      await flushLogs();
 
       // 收集系统信息
       const sysInfo = {

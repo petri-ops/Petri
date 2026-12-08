@@ -33,9 +33,17 @@ function normalizeFactContent(value) {
 /**
  * 确保生命周期列在库（迁移 013 之前的旧库兜底；已加列时静默）。
  */
+// W8-17 — 每个 sqlite handle 只执行一次（此前每次 lazyDecayFacts/supersedeWithCorrection
+// 都重跑 3×ALTER + CREATE TABLE/INDEX；热路径在 prompt 组装链上）。
+const _ddlDone = new WeakSet();
+
 function ensureLifecycleColumns(sqlite) {
+  if (!sqlite || _ddlDone.has(sqlite)) return;
   for (const col of ['status', 'superseded_by', 'last_confirmed_at']) {
-    try { sqlite.exec(`ALTER TABLE user_facts ADD COLUMN ${col} ${col === 'status' ? "TEXT NOT NULL DEFAULT 'active'" : 'TEXT'}`); } catch { /* 已存在 */ }
+    try { sqlite.exec(`ALTER TABLE user_facts ADD COLUMN ${col} ${col === 'status' ? "TEXT NOT NULL DEFAULT 'active'" : 'TEXT'}`); } catch (e) {
+      // W8-17 — 只吞「列已存在」；BUSY/IOERR 等真错不再静默
+      if (!/duplicate column|already exists/i.test(String(e && e.message))) throw e;
+    }
   }
   try {
     sqlite.exec(`CREATE TABLE IF NOT EXISTS memory_audit (
@@ -48,7 +56,10 @@ function ensureLifecycleColumns(sqlite) {
       created_at TEXT NOT NULL
     )`);
     sqlite.exec('CREATE INDEX IF NOT EXISTS idx_memory_audit_user ON memory_audit(user_id, created_at DESC)');
-  } catch { /* 已存在 */ }
+  } catch (e) {
+    if (!/already exists/i.test(String(e && e.message))) throw e;
+  }
+  _ddlDone.add(sqlite);
 }
 
 /**

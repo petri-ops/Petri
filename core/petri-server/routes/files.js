@@ -20,6 +20,7 @@ const { requireTrustedDesktopOrigin } = require('../helpers/local-request-bounda
 const { adjudicateImportSource } = require('../helpers/drag-source-roots');
 const { contentTypeFor } = require('../helpers/content-type');
 const workspaceGateway = require('../helpers/workspace-gateway');
+const { clampInteger } = require('../agent-tools/workspace-tools/internals'); // W8-15
 const TEMP_DIR = config.tempDir || '/tmp/petri-tmp';
 
 
@@ -227,7 +228,8 @@ module.exports = function registerFileRoutes(app) {
             }
             // BLOCK-96 F2 — ?limit=N 分页（不传 = 全量，响应形状逐字节兼容）；
             // truncated 显式标记而非静默截断。前端游标加载按 offset 续拉。
-            const limit = Number(req.query.limit || 0);
+            // W8-15 — 显式 limit 封顶 500（不传仍为全量，兼容 block67 契约）
+            const limit = req.query.limit === undefined ? 0 : clampInteger(req.query.limit, 500, 1, 500);
             const offset = Number(req.query.offset || 0);
             const mapEntry = (e) => ({
               name: e.name,
@@ -279,7 +281,8 @@ module.exports = function registerFileRoutes(app) {
             return a.name.localeCompare(b.name);
           });
         // BLOCK-96 F2 — 与 ssh 分支同契约的分页切片（不传 limit = 全量）。
-        const limit = Number(req.query.limit || 0);
+        // W8-15 — 同上，显式 limit 封顶 500
+        const limit = req.query.limit === undefined ? 0 : clampInteger(req.query.limit, 500, 1, 500);
         const offset = Number(req.query.offset || 0);
         if (limit > 0) {
           const page = workspaceGateway.paginateEntries(entries, { limit, offset });

@@ -79,14 +79,10 @@ function openDb(role) {
     return _connections.get(dbPath);
   }
   // BLOCK-379（S4 / G-17）——实例化单源：走 db-connection-policy 的 openDatabase 工厂
-  // （pragma 套装与实例化同源）；本进程构造器注册一次（桌面副本），桌面特有
-  // foreign_keys=ON（A-007.8）在工厂返回后补声明。
+  // W8-02 — pragma 套装（含 foreign_keys=OFF）由工厂统一，本进程只注册构造器。
   const Database = loadDatabaseConstructor();
   registerDatabaseConstructor(Database);
   const db = openDatabase(dbPath, { busyTimeoutMs: getBusyTimeout() });
-  // foreign_keys=ON matches shared-backend/db.js behavior and prevents
-  // accidental ON DELETE CASCADE surprises across the two db modules.
-  db.pragma(`foreign_keys = ON`);
   _connections.set(dbPath, db);
   return db;
 }

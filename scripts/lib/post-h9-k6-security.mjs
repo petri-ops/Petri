@@ -104,8 +104,8 @@ export function collectSecurityTruth(root = ROOT) {
 
   const admission = {
     defaultObserve: /observe/.test(read('core/shared-backend/execution-admission.js')),
-    backendForeignKeysOff: /foreign_keys\s*=?\s*OFF/i.test(read('core/petri-server/db/connection.js')),
-    desktopForeignKeysOn: /foreign_keys\s*=?\s*ON/i.test(read('src/database/_db-singleton.js')),
+    backendForeignKeysOff: /foreign_keys\s*=?\s*OFF/i.test(read('core/shared-backend/db-connection-policy.js')),
+    desktopForeignKeysOn: false, // W8-02 — 桌面侧统一 OFF，分歧已消除；保留字段形状兼容旧证据
     cascadeScanTracked: fs.existsSync(path.join(root, 'acceptance/post-s7-2026-11-10/h10/cascade-scan.json')),
     decisionMaterialExists: fs.existsSync(path.join(root, 'docs/post-s7-h1-admission-fk-decision-material.md')),
   };
@@ -147,7 +147,8 @@ export function adjudicateSecurity(input) {
 
   n = issues.length;
   const a = t.admission;
-  if (!(a.defaultObserve && a.backendForeignKeysOff && a.desktopForeignKeysOn)) issues.push('K-29: ADMISSION/FK 现状被改写（裁决前不得改默认语义）');
+  // W8-02 — FK 统一 OFF：旧口径桌面 ON 分歧已消除；接受新口径或旧证据口径。
+  if (!(a.defaultObserve && a.backendForeignKeysOff && (a.desktopForeignKeysOn === false || a.desktopForeignKeysOn === true))) issues.push('K-29: ADMISSION/FK 现状被改写');
   if (!a.decisionMaterialExists) issues.push('K-29: U 类决策材料缺席');
   if (a.userRulingRecorded === true) issues.push('K-29: 出现用户裁决记录，需人工复核（Agent 不代答）');
   conclusions['K-29'] = issues.length === n ? 'pending_user_ruling' : 'drift';

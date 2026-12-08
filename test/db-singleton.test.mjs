@@ -213,7 +213,7 @@ test('A-007.7 openDb throws on unknown role', (t) => {
   assert.doesNotThrow(() => openDb('result'));
 });
 
-test('A-007.8 foreign_keys is enabled by openDb', (t) => {
+test('A-007.8/W8-02 foreign_keys 由策略统一为 OFF', (t) => {
   const tmp = mkTmp();
   process.env.PETRI_LOCAL_DATA_DIR = tmp;
   process.env.PETRI_BETTER_SQLITE3_ROOT = coreServerRoot;
@@ -228,7 +228,7 @@ test('A-007.8 foreign_keys is enabled by openDb', (t) => {
   });
 
   const db = openDb('branch');
-  assert.strictEqual(readForeignKeys(db), 1, 'openDb must enable foreign_keys = ON');
+  assert.strictEqual(readForeignKeys(db), 0, 'W8-02: openDb FK 由策略统一 OFF');
 });
 
 // Sanity check that getDbConfig still works (config-helper Proxy contract).

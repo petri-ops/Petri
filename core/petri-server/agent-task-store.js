@@ -673,7 +673,8 @@ function appendAgentTaskEvent(taskId, seq, eventType, payload) {
  * MAX(seq)+1 单点分配，唯一索引兜底重试语义与 appendAgentTaskEvent 一致。 */
 function appendAgentTaskEventAuto(taskId, eventType, payload) {
   const row = db.prepare('SELECT COALESCE(MAX(seq),0)+1 AS n FROM task_events WHERE task_id = ?').get(String(taskId));
-  return appendAgentTaskEvent(taskId, row ? row.n : 1, eventType, payload);
+  const result = appendAgentTaskEvent(taskId, row ? row.n : 1, eventType, payload);
+  return result === undefined ? (row ? row.n : 1) : result; // W8-14 — 返回实际 seq（steering 去重需要）
 }
 
 function mapEventRow(row) {

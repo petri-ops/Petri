@@ -254,9 +254,8 @@ function maybeCompactInBackground({ userId, conversationId, sqlite, presetId, ma
               ? store.getLatestPrimaryTaskForConversation(userId, conversationId)
               : null;
             if (task && task.taskId) {
-              const events = store.getAgentTaskEventsSince(task.taskId, 0, AGENT_TASK_EVENTS_ALL_LIMIT);
-              const seq = (events.length ? events[events.length - 1].seq : 0) + 1;
-              store.appendAgentTaskEvent(task.taskId, seq, 'compaction_failed', {
+              // W8-14 — 单点分配
+              store.appendAgentTaskEventAuto(task.taskId, 'compaction_failed', {
                 event: 'compaction_failed', reason, conversationId,
               });
               return;

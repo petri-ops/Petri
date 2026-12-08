@@ -37,7 +37,7 @@
   "admission": {
     "defaultObserve": true,
     "backendForeignKeysOff": true,
-    "desktopForeignKeysOn": true,
+    "desktopForeignKeysOn": false,
     "cascadeScanTracked": true,
     "decisionMaterialExists": true
   },

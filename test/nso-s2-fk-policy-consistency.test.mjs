@@ -20,10 +20,10 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-test('S2-G08 后端连接 foreign_keys=OFF（BLOCK-372 裁决落地，源码钉）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/db/connection.js'), 'utf8');
-  assert.match(src, /foreign_keys = OFF/, '后端 connection.js 必须显式 foreign_keys = OFF');
-  assert.doesNotMatch(src, /foreign_keys = ON/, '后端不得再出现 ON pragma（裁决=OFF；ON 需独立清偿大包）');
+test('S2-G08/W8-02 策略单源 foreign_keys=OFF（BLOCK-372 → W8-02 统一，源码钉）', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'core/shared-backend/db-connection-policy.js'), 'utf8');
+  assert.match(src, /foreign_keys = OFF/, '策略模块必须统一 foreign_keys = OFF');
+  assert.doesNotMatch(src, /foreign_keys = ON/, '策略不得出现 ON pragma（ON 需独立清偿大包）');
 });
 
 test('S2-G08 运行时验证：后端连接实开 FK=OFF（临时库注入）', () => {
@@ -49,12 +49,12 @@ test('S2-G08 运行时验证：后端连接实开 FK=OFF（临时库注入）', 
   try { fs.rmSync(tmp, { recursive: true, force: true }) } catch { /* ignore */ }
 });
 
-test('S2-G08 桌面单例 foreign_keys=ON 维持（A-007.8 语义，源码钉）', () => {
+test('S2-G08/W8-02 桌面单例不再本地声明 FK（策略单源，源码钉）', () => {
   const src = fs.readFileSync(path.join(ROOT, 'src/database/_db-singleton.js'), 'utf8');
-  assert.match(src, /foreign_keys = ON/, '桌面单例必须保持 ON（分歧现状=桌面 ON，策略头注在案）');
+  assert.doesNotMatch(src, /foreign_keys\s*=\s*ON/, '桌面单例不得本地声明 ON（W8-02 统一 OFF）');
 });
 
-test('S2-G08 策略模块不做 FK 开关声明（唯一真相=两处现状+头注记录）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core/shared-backend/db-connection-policy.js'), 'utf8');
-  assert.doesNotMatch(src, /pragma\(['"]foreign_keys/, '策略基础 pragma 集合不得含 FK 开关（分歧现状由两处连接文件各自声明）');
+test('S2-G08/W8-02 后端连接不再本地声明 FK（策略单源）', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/db/connection.js'), 'utf8');
+  assert.doesNotMatch(src, /pragma\(['"]foreign_keys/, '后端连接不得本地声明 FK（策略统一声明）');
 });

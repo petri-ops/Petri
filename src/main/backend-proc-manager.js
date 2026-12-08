@@ -87,11 +87,15 @@ function _writeLog(name, text) {
   }
 }
 
-function flushLogs() {
+// W8-17 — 真 flush：WriteStream 的内部缓冲先 drain，再对 fd 做 fsync。
+// 调用方 src/ipc/diagnostic.js 的 diagnostic:export 是 async，可 await。
+async function flushLogs() {
+  const fs = require('fs');
   for (const s of Object.values(_logStreams)) {
     try {
-      s.write("");
-    } catch {}
+      if (s.writableLength > 0) await new Promise((resolve) => s.once('drain', resolve));
+      if (Number.isInteger(s.fd) && s.fd >= 0) fs.fsyncSync(s.fd);
+    } catch { /* flush 失败不阻断诊断导出（best-effort 留痕） */ }
   }
 }
 

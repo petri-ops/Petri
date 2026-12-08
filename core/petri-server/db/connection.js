@@ -15,14 +15,11 @@ const path = require('path');
 // BLOCK-372 Batch-2 → BLOCK-377（S2 / G-08）FK 裁决落地：后端 foreign_keys=OFF。
 // 事实链：Batch-2 先开 ON 跑全量回归=179 fail（测试 setup 大量不满足 FK 约束，
 // 证据 wave-3b/fk-regression-*），按预案裁决回退 OFF——但该回退提交（b4edf467）
-// 实际把 ON pragma 写进了本文件（裁决与代码反向，S0 分片勘察钉死）。本包按裁决
-// 落地：后端 OFF（与策略模块头注唯一真相一致）；桌面侧 ON 维持（_db-singleton +
-// A-007.8 断言）。全量切换（ON）需独立大包逐表清偿违约行 + 测试 setup 补关联。
+// W8-02 — FK 策略统一到 db-connection-policy 单源（OFF）；本文件不再本地声明。
 const { resolveDbPath, openDatabase } = require('../../shared-backend/db-connection-policy');
 const DB_PATH = resolveDbPath(process.env) || path.join(__dirname, '..', 'petri.db');
 // BLOCK-379（S4 / G-17）——实例化单源：openDatabase 工厂（pragma 套装与实例化同源）
 const db = openDatabase(DB_PATH, { busyTimeoutMs: 10000, ctor: Database });
-db.pragma('foreign_keys = OFF');
 
 // BLOCK-520 P1 OB-003 — SQLite 写延迟观测：单点包装 prepare，仅对写语句的 run
 // 计时并交 metrics（纯内存、零依赖）。read 路径零改动，语句对象原样返回。
