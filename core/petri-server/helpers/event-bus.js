@@ -30,9 +30,22 @@ function registerClient(res) {
 }
 
 /** 广播失效信号。domain=数据域（'jobs' | 'conversations' | ...），payload 任意 JSON。 */
+const listeners = new Set(); // W8-21 — 进程内订阅者（SSE 之外的按需刷新消费者）
+
 function publishInvalidation(domain, payload) {
   const event = { type: 'invalidate', domain, at: new Date().toISOString(), ...(payload || {}) };
   for (const client of clients) sseWrite(client, event);
+  // W8-21 — 同步通知本地订阅者；单个订阅者 throw 不影响其他消费者（publish 永不 throw）。
+  for (const listener of [...listeners]) {
+    try { listener(event); } catch { /* 订阅者故障不阻断广播 */ }
+  }
+}
+
+/** W8-21 — 订阅失效信号，返回退订函数（与 registerClient 对称）。 */
+function onInvalidation(listener) {
+  if (typeof listener !== 'function') return () => {};
+  listeners.add(listener);
+  return () => listeners.delete(listener);
 }
 
 /** 心跳：25s 一次 comment 帧（SSE 注释行，前端解析器忽略）。 */
@@ -50,4 +63,4 @@ function clientCount() {
   return clients.size;
 }
 
-module.exports = { registerClient, publishInvalidation, startHeartbeat, clientCount };
+module.exports = { registerClient, publishInvalidation, onInvalidation, startHeartbeat, clientCount };

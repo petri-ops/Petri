@@ -10,6 +10,8 @@ const { resolveProjectRunLayout } = require('../../shared-backend/project-run-la
 // C-22（BLOCK-144）：项目布局契约单源——日志端点 UI-454 兜底不再手拼
 // <workspace>/results/jobs/<id>，复用导出端 C-21 同款候选链纯函数。
 const { resolveToolJobExportDirs } = require('../helpers/tools-executor/result-files');
+// W8-21 — 事件驱动即时推送 + 低频兜底（心跳/TTL 类 interval 不动）
+const { onInvalidation } = require('../helpers/event-bus');
 
 function selectArtifactResultDir({ job, result, jobsDir = '' } = {}) {
   const persistedResultDir = result?.artifactTruth?.resultDir;
@@ -339,13 +341,16 @@ function createToolsMetadataRoutes({db, getUserId, jobsDir = ''}) {
           return res.end();
         }
 
-        const interval = setInterval(async () => {
+        // W8-21 — 一次状态推送（事件与兜底 timer 共用，形状逐字不变）
+        let closed = false;
+        const finish = () => { if (closed) return; closed = true; clearInterval(interval); unsubscribeInvalidation(); res.end(); };
+        const emitStatus = async () => {
+          if (closed) return;
           try {
             const j = await db.prepare('SELECT status, error, result_json FROM tool_jobs WHERE id = ?').get(req.params.id);
             if (!j) {
               res.write('data: ' + JSON.stringify({error: 'not_found'}) + '\n\n');
-              clearInterval(interval);
-              res.end();
+              finish();
               return;
             }
             const reconciled = await reconcileStoredResult({ ...j, id: req.params.id, tool_id: job.tool_id });
@@ -354,18 +359,19 @@ function createToolsMetadataRoutes({db, getUserId, jobsDir = ''}) {
               error: reconciled.error,
               result: reconciled.result,
             }) + '\n\n');
-            if (j.status === 'completed' || j.status === 'failed' || j.status === 'cancelled') {
-              clearInterval(interval);
-              res.end();
-            }
+            if (j.status === 'completed' || j.status === 'failed' || j.status === 'cancelled') finish();
           } catch (e) {
             res.write('data: ' + JSON.stringify({error: e.message}) + '\n\n');
-            clearInterval(interval);
-            res.end();
+            finish();
           }
-        }, 1000);
+        };
+        // jobs 域失效信号即时推送；不匹配的 jobId 忽略。timer 降为 10s 兜底（断线/绕过 publish 的写入）。
+        const unsubscribeInvalidation = onInvalidation((event) => {
+          if (event && event.domain === 'jobs' && event.toolJobId === req.params.id) emitStatus();
+        });
+        const interval = setInterval(emitStatus, 10_000);
 
-        req.on('close', () => clearInterval(interval));
+        req.on('close', () => { closed = true; clearInterval(interval); unsubscribeInvalidation(); });
       } catch (e) {
         res.status(500).json({error: e.message});
       }

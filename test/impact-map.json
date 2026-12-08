@@ -1755,7 +1755,10 @@
         "scripts/checkjs-ratchet.mjs",
         "scripts/desktop-bridge-ratchet.mjs",
         "scripts/arch-bridge-ratchet.mjs",
-        "scripts/helpers-placement-ratchet.mjs"
+        "scripts/helpers-placement-ratchet.mjs",
+        "scripts/w8-16-retention-audit.mjs",
+        "scripts/deps-outdated-report.mjs",
+        "acceptance/w8-16/**"
       ],
       "tests": [
         "test/docs-governance.test.mjs",
@@ -10815,7 +10818,10 @@
         "test/w8-17-dead-gates.test.mjs",
         "test/w8-09-barrel-surface.test.mjs",
         "test/w8-01-04-schema-seams.test.mjs",
-        "test/w8-std-and-placement.test.mjs"
+        "test/w8-std-and-placement.test.mjs",
+        "test/result-studio-private-path.test.mjs",
+        "test/w8-21-event-driven-poll.test.mjs",
+        "test/w8-remaining-report-only.test.mjs"
       ]
     }
   ]

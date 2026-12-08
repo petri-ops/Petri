@@ -29,3 +29,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-08T12:14:14.087Z -->
 | 🏁 **W6 包 a 收口（W6-01~06）**：依赖树分叉根治（嵌套树合并+semver 门）；lock integrity 门入 closeout（713 条全量 npmjs+integrity）；registry 统一 npmjs；npm audit fix 15→4；依赖卫生（ts/notarize 迁 devDeps、asar 补 devDeps、puppeteer 守卫、tiktoken 口径修正）；asarUnpack 显式声明。test:changed 671/671、closeout 全绿。 | 2026-12-08 | W6-A / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-08T13:14:25.962Z -->
+| 🏁 **W6 包 b 打包正确性收口（W6-07~11）**：asar unpack 扩到 *.dll/*.so/*.dylib/*.exe（7 个原生 DLL packed 缺陷根治）+重打前清 unpacked 残留；打包过滤器补 *.db；完整性门加入口解析断言；架构映射 x64/ia32 对调修正（v0.0.5 录成 ia32 实案）；py-server 遗留收窄。test:changed 376/376、closeout 全绿。 | 2026-12-08 | W6-B / COMPLETED |
