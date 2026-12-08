@@ -7,6 +7,37 @@
 const fs = require('fs');
 const path = require('path');
 
+// W8-01 — 运行时 DDL 表门：禁止新增只在代码里 CREATE TABLE、不在 migration 的表。
+// 存量 47 张冻结在 test/runtime-ddl-baseline.json（W8-01 全量收编属独立数据迁移包）；
+// 新增表必须先写 migration 或显式重打基线。只新增即红，收缩允许。
+const runtimeDdlBaseline = new Set(require('../test/runtime-ddl-baseline.json').tables);
+
+function scanRuntimeOnlyTables() {
+  const files = [];
+  const walk = (dir, rel) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (['node_modules', '.git', 'dist'].includes(e.name)) continue;
+      const p = path.join(dir, e.name);
+      const r = rel ? `${rel}/${e.name}` : e.name;
+      if (e.isDirectory()) walk(p, r);
+      else if (/\.(js|cjs|mjs)$/.test(e.name)) files.push({ p, r });
+    }
+  };
+  walk(path.join(__dirname, '..', 'core'), 'core');
+  walk(path.join(__dirname, '..', 'src'), 'src');
+  const names = new Set();
+  for (const { p, r } of files) {
+    if (r.startsWith('src/migrations/')) continue;
+    const text = fs.readFileSync(p, 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
+    const re = /CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([A-Za-z_]\w*)\s*\(/gi;
+    let m;
+    while ((m = re.exec(text))) names.add(m[1]);
+  }
+  return names;
+}
+
 // 加载 migration-runner（复用 better-sqlite3 加载逻辑）
 const { loadDatabaseConstructor } = require('../src/migration-runner.js');
 const Database = loadDatabaseConstructor();
@@ -137,7 +168,19 @@ async function main() {
   console.log('步骤 1：在临时库跑所有 migration...');
   const schema = await buildMigrationSchema();
   console.log(`  ✓ 构建完成，共 ${Object.keys(schema).length} 张表\n`);
-  
+
+  // W8-01 — runtime-only DDL 门（新增即红；存量冻结）
+  const migrationTables = new Set(Object.keys(schema));
+  const added = [...scanRuntimeOnlyTables()]
+    .filter((name) => !migrationTables.has(name))
+    .filter((name) => !runtimeDdlBaseline.has(name))
+    .sort();
+  if (added.length) {
+    console.error('  ❌ 新增 runtime-only DDL 表（须先收编为 migration 或显式登记基线）:\n' + added.join('\n'));
+    process.exit(1);
+  }
+  console.log(`  ✓ runtime-only DDL 门通过（基线 ${runtimeDdlBaseline.size} 张，新增 0）\n`);
+
   console.log('步骤 2：验证代码依赖的表/列是否存在...');
   const { ok, errors } = verifySchema(schema);
   

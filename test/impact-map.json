@@ -10812,7 +10812,8 @@
         "test/w8-15-list-limit-cap.test.mjs",
         "test/w8-02-fk-policy-unified.test.mjs",
         "test/w8-17-dead-gates.test.mjs",
-        "test/w8-09-barrel-surface.test.mjs"
+        "test/w8-09-barrel-surface.test.mjs",
+        "test/w8-01-04-schema-seams.test.mjs"
       ]
     }
   ]

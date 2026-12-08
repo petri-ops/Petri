@@ -63,7 +63,11 @@ module.exports.db = db;
 module.exports.uid = uid;
 module.exports.now = now;
 
-require('./schema').initSchemaWithBusyRetry(db); // BLOCK-328：SQLITE_BUSY 有界重试退避
+// W8-04 — 显式 DDL seam（原调用字面保留，既有契约测试仍命中）
+function initializeRuntimeSchema() {
+  require('./schema').initSchemaWithBusyRetry(db); // BLOCK-328：SQLITE_BUSY 有界重试退避
+}
+initializeRuntimeSchema();
 
 // ── W5-19（repair-roadmap-2026-12-07）petri.db 自动备份 ─────────────────
 // 此前无任何自动备份，而迁移含 DROP/重建（W5-05 只有迁移前一次性备份）。本装置：
@@ -177,6 +181,7 @@ function getAsyncDatabase() {
   return createAsyncDatabaseFacade(db);
 }
 
+module.exports.initializeRuntimeSchema = initializeRuntimeSchema; // W8-04 seam
 module.exports.getDatabase = getDatabase;
 module.exports.closeDatabase = closeDatabase;
 module.exports.createAsyncDatabaseFacade = createAsyncDatabaseFacade;

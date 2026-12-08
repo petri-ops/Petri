@@ -30,6 +30,7 @@ const {
   getAsyncDatabase,
   uid,
   now,
+  initializeRuntimeSchema,
 } = require('./db/connection');
 const {
   getUserByUsername,
@@ -64,7 +65,11 @@ const {
 
 
 // BLOCK-336 P2：旧库（未跑 021 迁移）加载期自愈加列，否则含 worktree_of 的 prepared 语句直接炸模块
-projectWorktree.ensureProjectWorktreeColumn(db);
+// W8-04 — 显式自愈 seam（加载期调用保留）
+function ensureLegacySchemaSelfHeal() {
+  projectWorktree.ensureProjectWorktreeColumn(db);
+}
+ensureLegacySchemaSelfHeal();
 
 const stmts = {
   listProjects: db.prepare('SELECT * FROM projects WHERE status = ? ORDER BY updated_at DESC'),
@@ -1527,4 +1532,6 @@ module.exports = {
   getDatabase,
   closeDatabase,
   getAsyncDatabase,
+  initializeRuntimeSchema, // W8-04 seam
+  ensureLegacySchemaSelfHeal, // W8-04 seam
 };
