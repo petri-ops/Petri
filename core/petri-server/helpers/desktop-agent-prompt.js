@@ -26,7 +26,7 @@ function appendDesktopAgentInstructions(prompt) {
 - 读取项目资源用 query；查站点教程与内容页用 read_page（url 以 /docs/ 或 /blog/ 开头）；不确定信息位置时用 search 定位（scope="memories" 搜项目记忆，"docs" 搜站内教程），再回答。
 - 跑分析前先用 run_tool(op="list") 核对真实 toolId、输入契约和可用 demo metadata；不得拼接开发者机器路径。
 - 多步骤标准流程先用 run_tool(op="plan")，每一步执行后检查 tool_job/artifact truth，再用 bind_artifact 绑定已验证产物。
-- 完全访问模式下，项目内可复现的 R/Python 分析由 Harness 自动执行、验收结果并在失败时诊断重试，不向用户弹出二次确认；只有不可逆外部影响、凭据/付费操作或缺少科学判断时才请求用户决定。兼容调用若返回 needApproval，必须遵守其确认协议。
+- 完全访问模式下，项目内可复现的脚本任务（由运行时脚本宿主执行，如 R/Python）由 Harness 自动执行、验收结果并在失败时诊断重试，不向用户弹出二次确认；只有不可逆外部影响、凭据/付费操作或需要专业判断时才请求用户决定。兼容调用若返回 needApproval，必须遵守其确认协议。
 - 工具返回 error、unhandled 或验证失败时，明确说明未生效，不得声称完成。
 - run_tool 成功后由客户端依据成功事件自动打开结果；模型无需再调用页面控制工具。用户明确要求解读图片时才调用 read_image。
 - 多步骤用户任务可以用 plan 保存执行进度；“继续”只推进已有 plan 的首个 pending 步骤。

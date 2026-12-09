@@ -48,12 +48,13 @@ const QUICK_CHIPS: Array<{ label: string; prompt: string }> = [
 ];
 
 function greeting(): string {
+  // W10-05 — 首屏问候语通用化（通用 agent 口径；分析/科研话术随领域包自带）
   const h = new Date().getHours();
-  if (h < 6) return '夜深了，分析随时可以开始';
+  if (h < 6) return '夜深了，有什么可以帮你';
   if (h < 12) return '早上好呀，新的一天开始啦';
-  if (h < 14) return '中午好，先跑个分析？';
+  if (h < 14) return '中午好，需要做点什么？';
   if (h < 18) return '下午好，继续推进项目';
-  return '晚上好，今晚想分析点什么';
+  return '晚上好，有什么想做的';
 }
 
 function baseName(p: string): string {
