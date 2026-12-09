@@ -10,6 +10,12 @@ acceptance:
   - 与 canonical 现读一致：main e282cf342 / CI 绿 / 串行 active 空 / UI-754 in_progress
 ---
 
+> **执行注记（2026-12-09）**：owner 发令「开始 W10」后，本提示词 §2 执行序已跑完——
+> 可执行项 7/7 收口（W10-03/04/07/08/09/10/11，commit c39d52c14→b58f795ea，closeout 27 门全绿）；
+> 方向裁决项 W10-01/02/05/06 按 §2 纪律停等 owner（各一建议一句理由已随开工报出）；
+> W10-11 归档前已核 inbound 引用与 acceptance 依赖；观感 UI-755 in_progress 零代签。
+> 后续接手以 AUDIT-LOG 头部与 repair-roadmap §W10 现读为准。
+
 # 下一阶段交接提示词（2026-12-08 · W9 → W10）
 
 > **触发**：owner 明确“写个交接文档，换个 agent 干活了”。W8 21 项 + W9 14 项已全部处理完毕并 push（`main` @ `e282cf342`，CI `48101368015` success，工作树干净）。
