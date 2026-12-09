@@ -35,7 +35,7 @@
 - 每域 closeout 24 门 PASS（`CLOSEOUT: PASS`）+ test:changed 全绿；3D 域分段：Node 947 tests / 942 pass / 0 fail / 5 skip，前端 449/449。
 - surface-audit `--check --worktree`：tools=124/124、P1=0 P2=0、零新增；schema 聚合守恒（SVG2/computer9/generate4/model3d12/godot2）。
 - 契约 `test/w10-01-pack-boundary.test.mjs` 扩至 6 域（在位/旧位清空/schema 聚合不变/消费面新路径），全绿。
-- CI：SVG 48304466787 / computer 48307991668 / media 48309438459 = success；3D 48317082354 待确认。
+- CI：SVG 48304466787 / computer 48307991668 / media 48309438459 = success；3D 专属 run 48317082354 在 macOS runner 排队后被 cancelled（非产品失败），紧随其后的最终 run 48317652041（含 3D 代码 `d7eb1be2a` + 收口回写 `c29ddd3eb`）= success，覆盖同样产品状态——四域最终 CI 确认全绿。
 
 ## 边界
 
