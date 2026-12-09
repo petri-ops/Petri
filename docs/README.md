@@ -468,6 +468,8 @@
 
 **下一阶段交接（2026-12-08）**：[`next-phase-w10-handoff-2026-12-08.md`](./next-phase-w10-handoff-2026-12-08.md) —— W8/W9 收口后 W10 产品向盘点 + §2 自包含提示词（advice_only，方向裁决项待 owner 发令）。
 
+**下一阶段交接（2026-12-09）**：[`next-phase-w1001-domain-buckets-handoff-2026-12-09.md`](./next-phase-w1001-domain-buckets-handoff-2026-12-09.md) —— W10-01 剩余四域逐域搬移（SVG/computer/视频语音生成/3D-CAD 进 packs/ 领域桶）自包含提示词；owner 已裁方向内执行延续（非 advice_only）。
+
 **批注线交接（2026-10-28）**：[`block-307-annotation-handoff.md`](./block-307-annotation-handoff.md) —— BLOCK-303~307 五包交付结果 + 三条遗留（拖拽延迟 / 箭头不可拖 / 左栏布局）的根因与修法 + 探针清单 + CDP 踩坑。接手批注相关任务时先读它。
 
 ## 当前有效专项规范

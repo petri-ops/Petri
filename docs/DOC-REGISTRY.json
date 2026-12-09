@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 684,
+    "documentCount": 685,
     "lastUpdated": "2026-12-09",
-    "managedMarkdown": 666
+    "managedMarkdown": 667
   },
   "documents": [
     {
@@ -14258,6 +14258,24 @@
         "report-only"
       ],
       "notes": "W8 剩余 4 项 report-only 清点（W8-16 保留策略 / W8-18 依赖 / W8-20 RS 模块 / W8-21 轮询）；含用户裁决边界，不是完成声明。"
+    },
+    {
+      "id": "NEXT-PHASE-W1001-DOMAIN-BUCKETS-HANDOFF-2026-12-09",
+      "path": "docs/next-phase-w1001-domain-buckets-handoff-2026-12-09.md",
+      "kind": "roadmap",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "next-phase-w1001-domain-buckets-20261209",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-09",
+      "tags": [
+        "handoff",
+        "w10-01",
+        "domain-buckets",
+        "packs"
+      ],
+      "notes": "W10-01 剩余四域逐域搬移交接（owner 2026-12-09 发令「行」）：SVG/computer/视频语音生成/3D-CAD 四域 git mv 进 packs/，RS 域先例同款+棘轮伴生重锚；已批方向内执行延续，advice_only=false。"
     }
   ],
   "lastUpdated": "2026-12-09"
