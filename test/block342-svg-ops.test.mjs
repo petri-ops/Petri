@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const svg = require(path.join(ROOT, 'core/petri-server/helpers/svg-ops.js'));
+const svg = require(path.join(ROOT, 'core/petri-server/packs/svg/svg-ops.js'));
 
 // 科研出图形态（matplotlib/Illustrator 导出家族）：命名空间、单引号、CDATA、注释、实体、自闭合。
 const FIXTURE = `<?xml version="1.0" encoding="UTF-8" standalone="no"?>

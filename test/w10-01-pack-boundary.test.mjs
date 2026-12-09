@@ -102,3 +102,45 @@ test('W10-01 行为锚：搬移后工具面聚合不变（tool-defs/registry 可
   const registrySrc = read('core/petri-server/agent-tools/registry.js');
   assert.ok(registrySrc.includes('packs/result-studio/'), 'registry 经新路径消费领域工具');
 });
+
+// ── 逐域出核契约（每域独立 commit；对照搬移前 DOMAIN_TOOL_DEFS 计数守恒） ──
+const DOMAIN_PACKS = {
+  svg: {
+    files: ['svg-tools.js', 'tool-defs.js', 'svg-ops.js', 'inkscape.js'],
+    old: [
+      'core/petri-server/agent-tools/svg-tools.js',
+      'core/petri-server/agent-tools/tool-defs/svg.js',
+      'core/petri-server/helpers/svg-ops.js',
+      'core/petri-server/helpers/inkscape.js',
+    ],
+    schemaNames: ['svg_inspect', 'svg_edit'],
+    minSchema: 2,
+    consumerFragments: [
+      ['core/petri-server/agent-tools/tool-defs.js', 'require(\'../packs/svg/tool-defs\')'],
+      ['core/petri-server/agent-tools/registry.js', 'require(\'../packs/svg/svg-tools\')'],
+      ['core/petri-server/routes/svg.js', 'require(\'../packs/svg/svg-tools\')'],
+    ],
+  },
+};
+
+test('W10-01 逐域：packs/<domain>/ 在位、旧位置清空、schema 聚合不变、消费面经新路径', () => {
+  const defs = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs.js'));
+  for (const [domain, spec] of Object.entries(DOMAIN_PACKS)) {
+    for (const f of spec.files) {
+      assert.ok(fs.existsSync(path.join(ROOT, 'core/petri-server/packs', domain, f)),
+        `领域桶缺 packs/${domain}/${f}`);
+    }
+    for (const old of spec.old) {
+      assert.ok(!fs.existsSync(path.join(ROOT, old)), `旧位置残留 ${old}`);
+    }
+    const names = (defs.DOMAIN_TOOL_DEFS[domain] || [])
+      .map((d) => d.function && d.function.name).filter(Boolean);
+    for (const n of spec.schemaNames) {
+      assert.ok(names.includes(n), `${domain} 域 ${n} schema 在册`);
+    }
+    assert.ok(names.length >= spec.minSchema, `${domain} 域 schema 数量不变（现 ${names.length}）`);
+    for (const [rel, frag] of spec.consumerFragments) {
+      assert.ok(read(rel).includes(frag), `${rel} 应经新路径消费领域工具（${frag}）`);
+    }
+  }
+});

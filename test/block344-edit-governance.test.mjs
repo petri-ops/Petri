@@ -222,7 +222,7 @@ describe('BLOCK-344 桥对账（Blender/Godot 写回守卫）', () => {
 });
 
 describe('BLOCK-345 Inkscape 1.4 buildArgs 形态（实机抓真钉死）', () => {
-  const { buildArgs } = require('../core/petri-server/helpers/inkscape.js');
+  const { buildArgs } = require('../core/petri-server/packs/svg/inkscape.js');
 
   it('布尔/文字转路径用 1.4 实名 path-* + select-all:no-groups（旧名 union 在 1.4 不存在）', () => {
     const args = buildArgs('union', '/a.svg', '/b.svg');

@@ -37,7 +37,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   });
 }
 
-const svgTools = require(path.join(ROOT, 'core/petri-server/agent-tools/svg-tools.js'));
+const svgTools = require(path.join(ROOT, 'core/petri-server/packs/svg/svg-tools.js'));
 const registry = require(path.join(ROOT, 'core/petri-server/agent-tools/registry.js'));
 const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs.js'));
 const { getToolMetadata } = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-metadata.js'));

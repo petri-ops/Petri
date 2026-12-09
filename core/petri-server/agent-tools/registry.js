@@ -39,7 +39,7 @@ const { tool_transcribe_audio, tool_speak_text } = require('./speech-tools');
 // BLOCK-482 / C-55 P0 — 视频成片消费面（compose_video）
 const { tool_compose_video } = require('./video-tools');
 const { tool_godot_run, tool_godot_scene_apply } = require('./godot-tools');
-const { tool_svg_inspect, tool_svg_edit } = require('./svg-tools');
+const { tool_svg_inspect, tool_svg_edit } = require('../packs/svg/svg-tools');
 const { tool_model3d_blend_ops } = require('./model3d-tools');
 const {
   tool_model3d_inspect,

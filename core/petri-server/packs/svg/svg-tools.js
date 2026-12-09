@@ -14,8 +14,8 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const svgOps = require('../helpers/svg-ops');
-const inkscape = require('../helpers/inkscape');
+const svgOps = require('./svg-ops');
+const inkscape = require('./inkscape');
 
 /** 单文件上限：科研出图 SVG 通常 <2MB；8MB 为解析/编辑的诚实边界。 */
 const MAX_SVG_BYTES = 8 * 1024 * 1024;
@@ -29,7 +29,7 @@ function resolveProject(ctx) {
   const projectId = ctx && ctx.projectId;
   if (!projectId) return { ok: false, code: 'project_required', message: 'SVG 工具需要有效项目工作区' };
   // ctx.db 仅供测试/隔离栈注入（生产恒走真实 db 单例）
-  const dbMod = (ctx && ctx.db) || require('../db');
+  const dbMod = (ctx && ctx.db) || require('../../db');
   const project = dbMod.getProject(String(projectId));
   if (!project || !project.workspace_path) {
     return { ok: false, code: 'workspace_required', message: 'SVG 工具需要本地工作区项目' };

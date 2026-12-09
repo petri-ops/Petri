@@ -514,7 +514,7 @@
       "sha256": "27dc93b49d5e0f44544b06b8bf9d0de22bca039d5b08369c5eadb5ef5d440806"
     },
     {
-      "path": "core/petri-server/helpers/svg-ops.js",
+      "path": "core/petri-server/packs/svg/svg-ops.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 800,

@@ -1,7 +1,7 @@
 import { describe, it, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { probeInkscape, inkscapeStatus, buildArgs, ACTIONS, runInkscapeAction } from '../core/petri-server/helpers/inkscape.js';
-import { tool_svg_inkscape } from '../core/petri-server/agent-tools/svg-tools.js';
+import { probeInkscape, inkscapeStatus, buildArgs, ACTIONS, runInkscapeAction } from '../core/petri-server/packs/svg/inkscape.js';
+import { tool_svg_inkscape } from '../core/petri-server/packs/svg/svg-tools.js';
 
 describe('BLOCK-342 切片5 Inkscape 协处理器（探针与守卫）', () => {
   after(() => {

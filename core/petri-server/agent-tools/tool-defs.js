@@ -30,7 +30,7 @@ const domainModules = {
   'result-studio': require('../packs/result-studio/tool-defs'),
   'session': require('./tool-defs/session'),
   'skill': require('./tool-defs/skill'),
-  'svg': require('./tool-defs/svg'),
+  'svg': require('../packs/svg/tool-defs'),
   'web': require('./tool-defs/web'),
   'workflow': require('./tool-defs/workflow'),
   'workspace': require('./tool-defs/workspace'),
