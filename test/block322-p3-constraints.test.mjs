@@ -166,7 +166,7 @@ test('BLOCK-322 P3-02a — 非法约束逐条 fail-closed', () => {
 });
 
 test('BLOCK-322 P3-02a — 求值只在 resolveSceneSpec，构建侧自动吃到，Blender 不二次求解', () => {
-  const tools = read('../core/petri-server/agent-tools/model3d-tools.js');
+  const tools = read('../core/petri-server/packs/model3d/model3d-tools.js');
   const runner = read('../core/petri-server/helpers/model3d-recipe-runner.js');
   const routes = read('../core/petri-server/routes/model3d.js');
   const python = read('../resources/model3d/blender_scene.py');

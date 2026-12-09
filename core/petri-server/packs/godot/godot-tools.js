@@ -12,8 +12,8 @@
  */
 
 const path = require('path');
-const { probeGodot } = require('../helpers/godot-provider');
-const { godotRun, validateSceneApply, applySceneEdit } = require('../helpers/godot-tools');
+const { probeGodot } = require('../../helpers/godot-provider');
+const { godotRun, validateSceneApply, applySceneEdit } = require('../../helpers/godot-tools');
 
 /**
  * tool_godot_run — 运行 Godot 项目 ≤N 渲染帧并采集截图序列。
@@ -23,7 +23,7 @@ const { godotRun, validateSceneApply, applySceneEdit } = require('../helpers/god
 async function tool_godot_run(args, ctx) {
   const projectId = ctx && ctx.projectId;
   if (!projectId) return { error: 'project_required', message: 'godot_run 需要有效项目工作区' };
-  const dbMod = require('../db');
+  const dbMod = require('../../db');
   const project = dbMod.getProject(String(projectId));
   if (!project || !project.workspace_path) {
     return { error: 'workspace_required', message: 'godot_run 需要本地工作区项目' };
@@ -74,7 +74,7 @@ async function tool_godot_run(args, ctx) {
 function tool_godot_scene_apply(args, ctx) {
   const projectId = ctx && ctx.projectId;
   if (!projectId) return { error: 'project_required', message: 'godot_scene_apply 需要有效项目工作区' };
-  const dbMod = require('../db');
+  const dbMod = require('../../db');
   const project = dbMod.getProject(String(projectId));
   if (!project || !project.workspace_path) {
     return { error: 'workspace_required', message: 'godot_scene_apply 需要本地工作区项目' };

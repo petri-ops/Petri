@@ -116,7 +116,7 @@ describe('BLOCK-344 P1 — 3D 编辑治理对齐（逐项取舍/CAS/约束变更
   });
 
   it('model3d_apply 的 schema 暴露 expectedHash（CAS 治理对齐）', () => {
-    const defs = fs.readFileSync(path.join(process.cwd(), 'core/petri-server/agent-tools/tool-defs/model3d.js'), 'utf8');
+    const defs = fs.readFileSync(path.join(process.cwd(), 'core/petri-server/packs/model3d/tool-defs.js'), 'utf8');
     const block = defs.slice(defs.indexOf("name: 'model3d_apply'"), defs.indexOf("name: 'model3d_apply'") + 1200);
     assert.ok(block.includes('expectedHash'), 'apply schema 缺 expectedHash（CAS 未对齐）');
     assert.ok(block.includes('scene_conflict'), 'expectedHash 描述应说明冲突语义');

@@ -42,8 +42,8 @@ test('BLOCK-322 P2-04 — 越界请求显式拒，不静默夹到边界值', () 
 });
 
 test('BLOCK-322 P2-04 — 上下界只声明一处（schema 不抄数字）', () => {
-  const toolDefs = read('../core/petri-server/agent-tools/tool-defs/model3d.js');
-  const tools = read('../core/petri-server/agent-tools/model3d-tools.js');
+  const toolDefs = read('../core/petri-server/packs/model3d/tool-defs.js');
+  const tools = read('../core/petri-server/packs/model3d/model3d-tools.js');
   assert.match(toolDefs, /minimum: TURNTABLE_MIN_FRAMES, maximum: TURNTABLE_MAX_FRAMES/);
   assert.doesNotMatch(toolDefs, /frames: \{ type: 'integer', minimum: \d/, 'schema 里出现字面边界就是第二处声明');
   assert.match(tools, /normalizeTurntable\(args\.turntable\)/);

@@ -158,6 +158,35 @@ const DOMAIN_PACKS = {
       ['core/petri-server/agent-tools/registry.js', 'require(\'../packs/media/generate-tools\')'],
     ],
   },
+  // 3D/CAD 切片：model3d 与 godot 是 DOMAIN_TOOL_DEFS 两个独立域键，各成一桶。
+  model3d: {
+    files: ['model3d-tools.js', 'tool-defs.js'],
+    old: [
+      'core/petri-server/agent-tools/model3d-tools.js',
+      'core/petri-server/agent-tools/tool-defs/model3d.js',
+    ],
+    schemaNames: ['model3d_inspect', 'model3d_apply', 'model3d_blend_ops'],
+    minSchema: 12,
+    consumerFragments: [
+      ['core/petri-server/agent-tools/tool-defs.js', 'require(\'../packs/model3d/tool-defs\')'],
+      ['core/petri-server/agent-tools/registry.js', 'require(\'../packs/model3d/model3d-tools\')'],
+      ['core/petri-server/routes/model3d.js', 'require(\'../packs/model3d/model3d-tools\')'],
+      ['core/petri-server/packs/media/generate-tools.js', 'require(\'../model3d/model3d-tools\')'],
+    ],
+  },
+  godot: {
+    files: ['godot-tools.js', 'tool-defs.js'],
+    old: [
+      'core/petri-server/agent-tools/godot-tools.js',
+      'core/petri-server/agent-tools/tool-defs/godot.js',
+    ],
+    schemaNames: ['godot_run', 'godot_scene_apply'],
+    minSchema: 2,
+    consumerFragments: [
+      ['core/petri-server/agent-tools/tool-defs.js', 'require(\'../packs/godot/tool-defs\')'],
+      ['core/petri-server/agent-tools/registry.js', 'require(\'../packs/godot/godot-tools\')'],
+    ],
+  },
 };
 
 test('W10-01 逐域：packs/<domain>/ 在位、旧位置清空、schema 聚合不变、消费面经新路径', () => {

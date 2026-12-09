@@ -14,7 +14,7 @@ const { createCadDrawing } = require('../helpers/model3d-cad-drawing');
 const generation = require('../helpers/model3d-generation-provider');
 const { buildWorkspaceArtifactUrl } = require('../helpers/model3d-artifact-projection');
 const { normalizeRenderViews } = require('../helpers/model3d-views');
-const { tool_model3d_export } = require('../agent-tools/model3d-tools');
+const { tool_model3d_export } = require('../packs/model3d/model3d-tools');
 const { authorizeProject } = require('../agent-tools/workspace-tools/internals');
 // BLOCK-511 S3.4 — async 路由抛错兜底
 const { asyncHandler } = require('../helpers/async-handler');

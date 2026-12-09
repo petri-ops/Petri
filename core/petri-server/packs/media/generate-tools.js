@@ -133,7 +133,7 @@ function resolveArtifactTarget(ctx, toolId, options = {}) {
     let root = rootEntry ? rootEntry[1] : undefined;
     if (!root) {
       try {
-        const { projectWorkspace } = require('../../agent-tools/model3d-tools');
+        const { projectWorkspace } = require('../model3d/model3d-tools');
         const ws = projectWorkspace(ctx);
         if (ws && !ws.error && ws.root) root = ws.root;
       } catch { /* 无项目上下文 → 回落 dataDir */ }

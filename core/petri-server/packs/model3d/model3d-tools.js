@@ -10,24 +10,24 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const db = require('../db');
-const scene3d = require('../helpers/scene3d');
-const sceneStore = require('../helpers/model3d-scene-store');
-const { DEFAULT_RENDER_VIEWS, normalizeTurntable } = require('../helpers/model3d-views');
-const { runModel3DRecipe } = require('../helpers/model3d-recipe-runner');
-const blender = require('../helpers/blender-provider');
-const { runModel3DReview } = require('../helpers/model3d-review');
-const bomHelper = require('../helpers/model3d-bom');
-const assets = require('../helpers/model3d-assets');
-const cadExchange = require('../helpers/cad-exchange');
-const { createCadDrawing } = require('../helpers/model3d-cad-drawing');
-const { createModel3DSharePackage } = require('../helpers/model3d-share-package');
-const { buildModel3dArtifactRecords } = require('../helpers/model3d-artifact-projection');
+const db = require('../../db');
+const scene3d = require('../../helpers/scene3d');
+const sceneStore = require('../../helpers/model3d-scene-store');
+const { DEFAULT_RENDER_VIEWS, normalizeTurntable } = require('../../helpers/model3d-views');
+const { runModel3DRecipe } = require('../../helpers/model3d-recipe-runner');
+const blender = require('../../helpers/blender-provider');
+const { runModel3DReview } = require('../../helpers/model3d-review');
+const bomHelper = require('../../helpers/model3d-bom');
+const assets = require('../../helpers/model3d-assets');
+const cadExchange = require('../../helpers/cad-exchange');
+const { createCadDrawing } = require('../../helpers/model3d-cad-drawing');
+const { createModel3DSharePackage } = require('../../helpers/model3d-share-package');
+const { buildModel3dArtifactRecords } = require('../../helpers/model3d-artifact-projection');
 const {
   authorizeProject,
-} = require('./workspace-tools/internals');
-const { createResultStudioRepository } = require('../../shared-backend/result-studio-repository');
-const { registerModel3DExportRevision } = require('../../shared-backend/model3d-revision-bridge');
+} = require('../../agent-tools/workspace-tools/internals');
+const { createResultStudioRepository } = require('../../../shared-backend/result-studio-repository');
+const { registerModel3DExportRevision } = require('../../../shared-backend/model3d-revision-bridge');
 
 async function projectWorkspace(ctx = {}) {
   const projectId = typeof ctx.projectId === 'string' ? ctx.projectId.trim() : '';
@@ -515,12 +515,12 @@ async function tool_model3d_recipe(args = {}, ctx = {}) {
 async function tool_model3d_blend_ops(args, ctx) {
   const projectId = ctx && ctx.projectId;
   if (!projectId) return { error: 'project_required', message: 'model3d_blend_ops 需要有效项目工作区' };
-  const dbMod = require('../db');
+  const dbMod = require('../../db');
   const project = dbMod.getProject(String(projectId));
   if (!project || !project.workspace_path) {
     return { error: 'workspace_required', message: 'model3d_blend_ops 需要本地工作区项目' };
   }
-  const { runBlendOp } = require('../helpers/model3d-blend-ops');
+  const { runBlendOp } = require('../../helpers/model3d-blend-ops');
   const result = runBlendOp({
     workspaceRoot: project.workspace_path,
     blendPath: args ? args.blendPath : undefined,

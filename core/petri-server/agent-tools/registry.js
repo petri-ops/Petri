@@ -38,9 +38,9 @@ const { tool_read_image, tool_read_video } = require('./vision-tools');
 const { tool_transcribe_audio, tool_speak_text } = require('../packs/media/speech-tools');
 // BLOCK-482 / C-55 P0 — 视频成片消费面（compose_video）
 const { tool_compose_video } = require('../packs/media/video-tools');
-const { tool_godot_run, tool_godot_scene_apply } = require('./godot-tools');
+const { tool_godot_run, tool_godot_scene_apply } = require('../packs/godot/godot-tools');
 const { tool_svg_inspect, tool_svg_edit } = require('../packs/svg/svg-tools');
-const { tool_model3d_blend_ops } = require('./model3d-tools');
+const { tool_model3d_blend_ops } = require('../packs/model3d/model3d-tools');
 const {
   tool_model3d_inspect,
   tool_model3d_validate,
@@ -53,7 +53,7 @@ const {
   tool_model3d_bom,
   tool_model3d_asset,
   tool_model3d_share,
-} = require('./model3d-tools');
+} = require('../packs/model3d/model3d-tools');
 const {
   tool_workspace_worktree_create,
   tool_workspace_worktree_list,

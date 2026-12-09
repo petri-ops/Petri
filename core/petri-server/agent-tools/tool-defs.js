@@ -15,7 +15,7 @@
 const domainModules = {
   'agent-orchestration': require('./tool-defs/agent-orchestration'),
   'browser': require('./tool-defs/browser'),
-  'godot': require('./tool-defs/godot'),
+  'godot': require('../packs/godot/tool-defs'),
   // petri-pack-create 内核薄注册面（owner msg_74cac710da35）：provider 无关 generate.*
   'generate': require('../packs/media/tool-defs'),
   'computer': require('../packs/computer/tool-defs'),
@@ -24,7 +24,7 @@ const domainModules = {
   'mcp': require('./tool-defs/mcp'),
   // QODER-E12 — Notebook cell 级编辑（零新依赖，ipynb=JSON）
   'notebook': require('./tool-defs/notebook'),
-  'model3d': require('./tool-defs/model3d'),
+  'model3d': require('../packs/model3d/tool-defs'),
   'remote': require('./tool-defs/remote'),
   'resident': require('./tool-defs/resident'),
   'result-studio': require('../packs/result-studio/tool-defs'),

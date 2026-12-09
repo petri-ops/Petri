@@ -101,8 +101,8 @@ test('BLOCK-322 P2-01 — 视角名唯一声明处，消费面不再各写一份
 
   const consumers = [
     '../core/petri-server/helpers/blender-provider.js',
-    '../core/petri-server/agent-tools/model3d-tools.js',
-    '../core/petri-server/agent-tools/tool-defs/model3d.js',
+    '../core/petri-server/packs/model3d/model3d-tools.js',
+    '../core/petri-server/packs/model3d/tool-defs.js',
     '../core/petri-server/helpers/model3d-recipe-runner.js',
     '../core/petri-server/helpers/model3d-review.js',
     '../core/petri-server/routes/model3d.js',
