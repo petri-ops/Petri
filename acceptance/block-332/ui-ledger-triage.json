@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-09T02:23:03.312Z",
+  "generatedAt": "2026-12-09T08:56:44.994Z",
   "ledger": "docs/ui-productization-audit.md",
   "sections": 541,
   "uniqueIds": 532,
   "counts": {
-    "blocked": 18,
-    "live-missing": 30,
+    "blocked": 19,
+    "live-missing": 29,
     "verified": 480,
     "closed": 13
   },
@@ -155,11 +155,6 @@
       "id": "UI-754",
       "deps": [],
       "title": "W9 前端体验与性能第一批（2026-12-08 **in_progress**；代码+单测完成，观感待 owner 实机过目）"
-    },
-    {
-      "id": "UI-755",
-      "deps": [],
-      "title": "W10-04 欢迎页首跑路径断点修复（2026-12-09 **in_progress**；代码+单测完成，观感待 owner 实机过目）"
     }
   ],
   "blocked": [
@@ -270,6 +265,14 @@
       "deps": [],
       "external": true,
       "title": "三栏分隔线统一（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
+    },
+    {
+      "id": "UI-755",
+      "deps": [
+        "UI-755"
+      ],
+      "external": false,
+      "title": "W10-04 欢迎页首跑路径断点修复（2026-12-09 **in_progress**；代码+单测完成，观感待 owner 实机过目）"
     }
   ],
   "unknown": [],
