@@ -466,6 +466,8 @@
 3. [`project-workspace-handoff.md`](./project-workspace-handoff.md) — 当前可恢复 Git/工程检查点。
    只有任务实际涉及阶段顺序、UI 或模块边界时，才读取 `acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md`（G1 六序）、[`ui-productization-audit.md`](./ui-productization-audit.md) 或 [`development-module-map.md`](./development-module-map.md)。旧 `v1-productization-roadmap.md` 已归档到 `docs/archive/productization-retired/`，仅在追溯 Stage 1→4 历史决策时读取。其他 G0 资格、插件、发布和历史材料从上方核心指引、下方专项规范或 `DOC-REGISTRY.json` 按需定位；已完成工作包和 Acceptance 不属于默认启动上下文。
 
+**下一阶段交接（2026-12-08）**：[`next-phase-w10-handoff-2026-12-08.md`](./next-phase-w10-handoff-2026-12-08.md) —— W8/W9 收口后 W10 产品向盘点 + §2 自包含提示词（advice_only，方向裁决项待 owner 发令）。
+
 **批注线交接（2026-10-28）**：[`block-307-annotation-handoff.md`](./block-307-annotation-handoff.md) —— BLOCK-303~307 五包交付结果 + 三条遗留（拖拽延迟 / 箭头不可拖 / 左栏布局）的根因与修法 + 探针清单 + CDP 踩坑。接手批注相关任务时先读它。
 
 ## 当前有效专项规范

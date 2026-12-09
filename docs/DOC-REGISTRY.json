@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 683,
-    "lastUpdated": "2026-12-08",
-    "managedMarkdown": 665
+    "documentCount": 684,
+    "lastUpdated": "2026-12-09",
+    "managedMarkdown": 666
   },
   "documents": [
     {
@@ -14225,6 +14225,24 @@
       "notes": "全项目只读审查报告（十角度 + 深挖 8.0–8.11；8.0 为对首轮的更正）。结论逐项由 docs/repair-roadmap-2026-12-07.md 承接；MAIN-GREEN-FIRST-AID（W0 批）已清偿部分见该计划 §2。"
     },
     {
+      "id": "NEXT-PHASE-W10-HANDOFF-2026-12-08",
+      "path": "docs/next-phase-w10-handoff-2026-12-08.md",
+      "kind": "roadmap",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "next-phase-w10-handoff-20261208",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-08",
+      "tags": [
+        "e2e-prompt",
+        "handoff",
+        "w10",
+        "G0"
+      ],
+      "notes": "W8/W9 收口后交接（advice_only）：W10 产品向 11 项盘点 + §2 自包含七要素提示词；方向裁决项不预授权，观感零代签。"
+    },
+    {
       "id": "W8-REMAINING-INVENTORY-2026-12-08",
       "path": "docs/w8-remaining-inventory-2026-12-08.md",
       "kind": "reference",
@@ -14242,5 +14260,5 @@
       "notes": "W8 剩余 4 项 report-only 清点（W8-16 保留策略 / W8-18 依赖 / W8-20 RS 模块 / W8-21 轮询）；含用户裁决边界，不是完成声明。"
     }
   ],
-  "lastUpdated": "2026-12-08"
+  "lastUpdated": "2026-12-09"
 }
