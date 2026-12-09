@@ -441,7 +441,7 @@ export default function Home(): React.ReactElement {
                     if (e.key === 'Enter') void confirmManualPath();
                     if (e.key === 'Escape') setManualPathOpen(false);
                   }}
-                  placeholder="/Users/you/path/to/project"
+                  placeholder="输入项目工作目录的完整路径"
                   autoFocus
                   aria-label="项目工作目录完整路径"
                 />

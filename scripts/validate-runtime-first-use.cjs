@@ -43,9 +43,10 @@ async function main() {
   const pluginManager = require("../src/plugin-manager");
   const manifest = await pluginManager.getRemoteManifest();
   const platform = pluginManager.detectPlatform();
-  if (platform !== "macos-arm64") {
-    throw new Error(`runtime first-use artifact is not published for ${platform}`);
-  }
+  // W10-09 — 删除硬编码 macos-arm64 前置检查：平台产物有无由 manifest
+  // artifacts[platform] 决定（plugin-schema.selectArtifact 对缺失抛 typed
+  // ARTIFACT_MISSING，错误信息含 supported 平台清单，禁静默 fallback）。
+  // 当前平台有已发布产物即可安装校验，不再把其它平台一刀切拒之门外。
 
   for (const id of ["petri-r-runtime", "petri-py-runtime"]) {
     const entry = manifest.plugins[id];

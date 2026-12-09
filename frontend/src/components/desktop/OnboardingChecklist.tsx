@@ -24,7 +24,7 @@ interface OnboardingStatus {
 }
 
 const STEP_LABELS: { key: keyof OnboardingSteps; title: string; hint: string }[] = [
-  { key: 'modelConfigured', title: '配置模型', hint: '设置 → 模型服务里填一个可用模型与密钥' },
+  { key: 'modelConfigured', title: '配置模型', hint: '设置 → 模型接口里填一个可用模型与密钥' },
   { key: 'hasProject', title: '创建项目', hint: '在下方选一个工作目录' },
   { key: 'hasConversation', title: '开始对话', hint: '进入项目工作台发第一条消息' },
 ];

@@ -5,7 +5,9 @@
  *
  * 物理目录即域：tool-defs/<domain>.js（workspace/computer/knowledge/result-studio/
  * agent-orchestration/browser/resident/remote/session）。本文件只做汇编与导出，
- * Schema 内容与拆分前零变化（71 工具集合恒等，深度对账见 block109-p2 契约测试）；
+ * Schema 内容与拆分前零变化（拆分时点 71 工具集合恒等，深度对账见 block109-p2 契约
+ * 测试；注释数字是拆分时点值，工具面持续增长——现读 124，实际数量以本 facade
+ * 聚合的 TOOL_DEFS.length / listTools() 为准，勿引用注释）；
  * TOOL_DEFS 顺序按域归并——与原交错序不同属清单顺序归一（plan §1 P2-1 登记）。
  * 消费方统一 require 本 facade，勿直接 require 域文件。
  */

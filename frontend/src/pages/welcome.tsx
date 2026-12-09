@@ -8,6 +8,7 @@ import { branchApi } from '@/lib/branchBridge';
 import { FolderPicker } from '@/components/desktop/FolderPicker';
 import { FirstRunRoleReveal } from '@/components/desktop/FirstRunRoleReveal';
 import { dispatchPetriEvent, petriEvents } from '@/lib/events';
+import { formatCombo } from '@/lib/appKeymap';
 import { getApiPrefix } from '@/components/copilot/copilotClient/apiBase';
 import { SimpleChat } from '@/components/copilot/SimpleChat';
 import {
@@ -432,7 +433,7 @@ export default function Welcome(): React.ReactElement {
         <h1 className={styles.greeting}>{greeting()}</h1>
         {/* BLOCK-213 P3 — 首用引导：一句话说清"这里能做什么"+两个入口（选择项目 / ⌘K 命令面板） */}
         <p className={styles.welcomeSub} data-testid="empty-guide">
-          选择项目后直接提问即可开始分析；也可以按 ⌘K 打开命令面板，搜索项目、技能与设置。
+          选择项目后直接提问即可开始分析；也可以按 {formatCombo('Mod+K')} 打开命令面板，搜索项目、技能与设置。
         </p>
 
         {/* W10-04 — /projects 一级入口：三步引导清单只挂在 /projects（BLOCK-264），
