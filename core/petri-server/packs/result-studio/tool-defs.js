@@ -1,5 +1,5 @@
 /**
- * agent-tools/tool-defs/result-studio.js — result-studio 域工具 Schema（BLOCK-109-CORE-ARCH P2-1 按域拆分；
+ * packs/result-studio/tool-defs.js — result-studio 域工具 Schema（BLOCK-109-CORE-ARCH P2-1 按域拆分；W10-01 迁入领域桶；
  * 物理目录即域）。由 tool-defs.js facade 汇编，勿直接 require（统一走 facade）。
  * 执行元数据（readOnly/destructive/...）见 ../tool-metadata.js。
  */

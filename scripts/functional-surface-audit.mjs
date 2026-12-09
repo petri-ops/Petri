@@ -159,12 +159,19 @@ function makeStub() {
 
 function collectToolDefs() {
   const facade = src(DEFS_FACADE) ?? '';
-  const domains = uniq([...facade.matchAll(/require\(['"]\.\/tool-defs\/([\w-]+)(?:\.js)?['"]\)/g)].map((m) => m[1]));
+  // W10-01 — 域来源两形态：agent-tools/tool-defs/<domain>.js（存量）与
+  // packs/<domain>/tool-defs.js（领域桶，require('../packs/<domain>/tool-defs')）。
+  const legacyDomains = uniq([...facade.matchAll(/require\(['"]\.\/tool-defs\/([\w-]+)(?:\.js)?['"]\)/g)].map((m) => m[1]));
+  const packDomains = uniq([...facade.matchAll(/require\(['"]\.\.\/packs\/([\w-]+)\/tool-defs(?:\.js)?['"]\)/g)].map((m) => m[1]));
   const tools = [];
   const notes = [];
-  for (const domain of domains) {
-    const rel = `core/petri-server/agent-tools/tool-defs/${domain}.js`;
-    const text = src(rel);
+  for (const domain of [...legacyDomains, ...packDomains]) {
+    const candidates = [
+      `core/petri-server/agent-tools/tool-defs/${domain}.js`,
+      `core/petri-server/packs/${domain}/tool-defs.js`,
+    ];
+    const rel = candidates.find((c) => src(c));
+    const text = rel ? src(rel) : null;
     if (!text) continue;
     let arr = null;
     try {
@@ -193,7 +200,7 @@ function collectToolDefs() {
       tools.push({ name: fnDef.name, domain, props, required, hasParameters });
     }
   }
-  return { tools, domains, notes };
+  return { tools, domains: [...legacyDomains, ...packDomains], notes };
 }
 
 function collectContracts() {
@@ -508,14 +515,28 @@ function build() {
   }
 
   // 反向：契约声明了但工具定义没进 TOOL_DEFS
+  // W10-01 — 定义来源扫描面含领域桶（packs/<domain>/tool-defs.js 随领域桶建立成为
+  // 合法定义位置；扫描面与 tool-defs.js 聚合来源保持同构，防止搬移误报 dead_contract）
   const defsDir = path.join(ROOT, 'core/petri-server/agent-tools/tool-defs');
+  const packsDir = path.join(ROOT, 'core/petri-server/packs');
   const defsFiles = fs.existsSync(defsDir) ? fs.readdirSync(defsDir).filter((f) => f.endsWith('.js')).map((f) => path.basename(f, '.js')) : [];
+  const packDefFiles = fs.existsSync(packsDir)
+    ? fs.readdirSync(packsDir, { recursive: true })
+        .filter((f) => f === 'tool-defs.js' || f.endsWith('/tool-defs.js') || f.endsWith('\\tool-defs.js'))
+        .map((f) => `packs/${f.replace(/\\/g, '/')}`)
+    : [];
   for (const name of contracts.keys()) {
     if (toolNames.has(name)) continue;
     let owner = null;
     for (const domain of defsFiles) {
       const t = src(`core/petri-server/agent-tools/tool-defs/${domain}.js`) || '';
       if (t.includes(`"${name}"`) || t.includes(`'${name}'`)) { owner = domain; break; }
+    }
+    if (!owner) {
+      for (const rel of packDefFiles) {
+        const t = src(`core/petri-server/${rel}`) || '';
+        if (t.includes(`"${name}"`) || t.includes(`'${name}'`)) { owner = rel; break; }
+      }
     }
     if (owner) {
       add('P1', 'defs_not_assembled', name, `定义存在于 tool-defs/${owner}.js，但未汇编进 tool-defs.js 的 domainModules → 模型看不到该工具（handler/契约在，能力不可达）`);

@@ -126,8 +126,8 @@
       "wave": "C",
       "module": "P-03",
       "lines": 2106,
-      "bytes": 90569,
-      "sha256": "9d6178735f189f2630cf28452e57c46d7b734d6a1b2c2fe241d41101a1ea73cc"
+      "bytes": 90590,
+      "sha256": "77861c53d2e730e4973647ac427e4737d299ff962818de7f0498df4b6e65c9e8"
     },
     {
       "path": "core/petri-server/db.js",
@@ -158,8 +158,8 @@
       "wave": "C",
       "module": "P-02",
       "lines": 984,
-      "bytes": 37807,
-      "sha256": "91ad0ddb403c4539598d8c154e9467a5262294d8ec34c5b853e4006d965d8bfd"
+      "bytes": 37819,
+      "sha256": "cbc341001d292d3ce215bb6ca412c65ca31b99481ac80ac1403abb97a6ef8dbf"
     },
     {
       "path": "core/shared-backend/result-studio-lifecycle.js",
@@ -237,9 +237,9 @@
       "path": "core/petri-server/loop-orchestrator.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 1685,
-      "bytes": 78546,
-      "sha256": "593847dc1c68c67fdfe89924f4ccb0f186c742b23b342c070f469e52df8a05cd"
+      "lines": 1684,
+      "bytes": 78589,
+      "sha256": "85ef1eb960813c051a883e3dc9d5b39ac555049193941806d19350dfa85a0634"
     },
     {
       "path": "frontend/src/styles/custom.css",
@@ -397,9 +397,9 @@
       "path": "core/petri-server/agent-runner.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 973,
-      "bytes": 51048,
-      "sha256": "7aff47a26b4f7f907bb9ba4be7647b521ebf884739aa1097a6c6e71e24282e2a"
+      "lines": 972,
+      "bytes": 51097,
+      "sha256": "2fb7a09291c10afa2750493aae50dfa944115e278659f8d391db3926534fec2e"
     },
     {
       "path": "core/shared-backend/loop-repair-strategy.js",
@@ -446,8 +446,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 912,
-      "bytes": 41570,
-      "sha256": "35a5406bc490ee90d23952b76b49dc186548450bffc11111dc42e22966907702"
+      "bytes": 41582,
+      "sha256": "a7dda9b4d59293708ce826c49b97aa2d8507f2e211e8f59a6bdd5cc2c55ef15d"
     },
     {
       "path": "core/petri-server/plugin-loader.js",
@@ -546,12 +546,12 @@
       "sha256": "8b4f78e5eedbd0448eba86316cdc5822ecf75d2a8c33f1e7875e981208197fae"
     },
     {
-      "path": "core/petri-server/agent-tools/result-selection-tools.js",
+      "path": "core/petri-server/packs/result-studio/result-selection-tools.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 742,
-      "bytes": 34462,
-      "sha256": "e6ce19c9bdfd040f137f434a6b08f20540dbd681a2801e20191e5c40d54b9edc"
+      "bytes": 34501,
+      "sha256": "3ec8644f1bcd59cbb1c0484d0efc380239c17e32b87b09f37495bc46b02d66de"
     },
     {
       "path": "core/petri-server/helpers/methods-export.js",
@@ -594,7 +594,7 @@
       "sha256": "5c02d801453c7bb063eb77588cf684b20dba1c7fff3b8afa37e16a1953a47532"
     }
   ],
-  "total": 86892,
+  "total": 86890,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

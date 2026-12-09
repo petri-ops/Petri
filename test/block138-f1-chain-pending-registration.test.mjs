@@ -14,10 +14,10 @@
 //   - plan/bind 链形成点 = tool_run_tool op=bind_artifact
 //     （core/petri-server/agent-tools/learning.js:769-813）
 //   - selection 链形成点 = 裸 job artifact 的 context 解析
-//     （core/petri-server/agent-tools/result-context-tools.js:150-179，无 Revision 即
+//     （core/petri-server/packs/result-studio/result-context-tools.js:150-179，无 Revision 即
 //     context_artifact_not_open——AUDIT-LOG 🟡 2026-10-02 blocker B1 / attempt-3 实据）
 //   - selection→enrichment 下游 lineage 形状 = tool_result_selection_run 所发
-//     resultStudioInputLineage（core/petri-server/agent-tools/result-selection-tools.js:590-602，
+//     resultStudioInputLineage（core/petri-server/packs/result-studio/result-selection-tools.js:590-602，
 //     kind:'selection'）
 //
 // 覆盖：
@@ -73,7 +73,7 @@ const db = require(join(REPO_ROOT, 'core', 'petri-server', 'db.js'));
 const learning = require(join(REPO_ROOT, 'core', 'petri-server', 'agent-tools', 'learning.js'));
 const {
   resolveResultStudioContext,
-} = require(join(REPO_ROOT, 'core', 'petri-server', 'agent-tools', 'result-context-tools.js'));
+} = require(join(REPO_ROOT, 'core', 'petri-server', 'packs', 'result-studio', 'result-context-tools.js'));
 const pluginLoader = require(join(REPO_ROOT, 'core', 'petri-server', 'plugin-loader.js'));
 const { createResultStudioRepository } = require(join(REPO_ROOT, 'core', 'shared-backend', 'result-studio-repository'));
 const { buildAuthoritativeWorkflowGraph } = require(join(REPO_ROOT, 'core', 'shared-backend', 'result-workflow-graph'));

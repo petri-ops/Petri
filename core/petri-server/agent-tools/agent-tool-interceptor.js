@@ -3,7 +3,7 @@
 const { decideAgentToolCall } = require('./agent-tool-policy');
 const { getToolEntry, listBuiltinToolNames } = require('./registry');
 const { preflightWorkspaceTool } = require('./workspace-tools');
-const { bindResultStudioContextToken } = require('./result-context-binding');
+const { bindResultStudioContextToken } = require('../packs/result-studio/result-context-binding');
 // BLOCK-243 — 编辑参数批准后的原始指纹→生效参数替换（一次性，执行前再校验）。
 const {
   callFingerprint,

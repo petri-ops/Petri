@@ -54,7 +54,7 @@ const SOURCE_FILES = Object.freeze([
   'core/petri-server/helpers/ai-settings.js',
   'core/petri-server/agent-runner.js',
   'core/petri-server/agent-tools/agent-loop-control.js',
-  'core/petri-server/agent-tools/result-context-binding.js',
+  'core/petri-server/packs/result-studio/result-context-binding.js',
   'core/petri-server/routes/ai-agent.js',
   'frontend/src/pages/project-workspace.tsx',
   'frontend/src/components/result-studio/ResultAgentComposer.tsx',

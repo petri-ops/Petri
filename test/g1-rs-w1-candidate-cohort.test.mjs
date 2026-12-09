@@ -41,11 +41,11 @@ test('W1 HK-01：cohort 决策 fail-closed——执行失败/证据不全不得�
 });
 
 test('W1 HK-01：enrichment 路径接既有 ensureChainRevisions（单一 Truth），不新增第二套工具', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/agent-tools/result-selection-tools.js'), 'utf-8');
+  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/packs/result-studio/result-selection-tools.js'), 'utf-8');
   // 既有 Truth 管线（W1 接线点）
   assert.match(src, /ensureChainRevisions/, 'enrichment 路径必须复用既有 candidate cohort 管线');
   // 不新增第二套 enrichment 工具：派生入口仍只有原工具
-  const defs = fs.readFileSync(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs/result-studio.js'), 'utf-8');
+  const defs = fs.readFileSync(path.join(ROOT, 'core/petri-server/packs/result-studio/tool-defs.js'), 'utf-8');
   const enrichmentDefs = (defs.match(/result_enrichment/g) || []).length;
   assert.ok(enrichmentDefs <= 2, `不得新增第二套 enrichment 工具（当前匹配=${enrichmentDefs}）`);
 });

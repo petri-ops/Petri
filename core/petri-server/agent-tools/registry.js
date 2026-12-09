@@ -15,9 +15,9 @@ const { listPackUiActions } = require('../helpers/pack-contributions');
 const { tool_plan } = require('./plan-ui-tools');
 const { tool_todo_write } = require('./todo-tools');
 const { tool_decision_summary, tool_decision_recent } = require('./decision-tools');
-const { tool_result_summary } = require('./result-summary-tools');
+const { tool_result_summary } = require('../packs/result-studio/result-summary-tools');
 // BLOCK-254 A-2（Q6-REM）— 批注旁路元数据只读读取（scope 定界 / 项目隔离 fail-closed）
-const { tool_result_annotations_list } = require('./result-annotation-tools');
+const { tool_result_annotations_list } = require('../packs/result-studio/result-annotation-tools');
 // BLOCK-264（C-40）— 浏览器连接器垂直切片（会话/白名单/审批门在 helpers/browser-connector）
 const browserTools = require('./browser-tools');
 // BLOCK-256 Q7 — 目标状态机三工具（create/get/update；用量来自 ai_usage 真账本）
@@ -69,9 +69,9 @@ const {
   tool_result_changeset_revert,
   tool_artifact_revision_list,
   tool_artifact_revision_restore,
-} = require('./result-edit-tools');
-const { tool_result_selection_run } = require('./result-selection-tools');
-const { tool_result_studio_context } = require('./result-context-tools');
+} = require('../packs/result-studio/result-edit-tools');
+const { tool_result_selection_run } = require('../packs/result-studio/result-selection-tools');
+const { tool_result_studio_context } = require('../packs/result-studio/result-context-tools');
 const { tool_delegate_to_petri_node, tool_federation_list_peers } = require('./federation-tools');
 const {
   tool_result_edit_plan_in_context,
@@ -81,7 +81,7 @@ const {
   tool_result_changeset_adopt_in_context,
   tool_result_changeset_revert_in_context,
   tool_result_enrichment_from_context,
-} = require('./result-context-edit-tools');
+} = require('../packs/result-studio/result-context-edit-tools');
 const {
   tool_workspace_list,
   tool_workspace_find,

@@ -112,11 +112,10 @@ const {
   // BLOCK-88 P7 源码契约：durable task 路径须保留 completion guard 引入
   // （test/g0-rs-p7-acceptance.test.mjs 断言；expectation 传递现状漂移归 RS 域）。
   createResultEditCompletionGuard,
+  // W10-01 — 领域符号一律经 barrel 单入口消费（内核机器层禁直引 packs/，R6 门禁）
+  projectResultStudioToolContext,
 } = require('./agent-tools');
 
-const {
-  projectResultStudioToolContext,
-} = require('./agent-tools/result-context-binding');
 
 const { inferExecutionPolicy } = require('./helpers/agent-execution-policy');
 const {

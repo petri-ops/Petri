@@ -29,7 +29,7 @@ const {
   createResultEditProgressRecorder,
   finalizeResultEditProgress,
   projectResultStudioToolContext,
-} = require('../core/petri-server/agent-tools/result-context-binding');
+} = require('../core/petri-server/packs/result-studio/result-context-binding');
 const { createAgentToolInterceptor } = require('../core/petri-server/agent-tools/agent-tool-interceptor');
 
 const TOKEN = 'f'.repeat(64);
@@ -253,5 +253,5 @@ test('P4R-3 wires the context/progress helpers into the durable task production 
   ]) {
     assert.match(orchestratorText, pattern);
   }
-  assert.match(source('core/petri-server/agent-tools/result-context-binding.js'), /已完成的阶段结论已保留/);
+  assert.match(source('core/petri-server/packs/result-studio/result-context-binding.js'), /已完成的阶段结论已保留/);
 });

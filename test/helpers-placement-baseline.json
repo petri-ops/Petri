@@ -1,8 +1,8 @@
 {
   "_about": "W8-07 core/petri-server/helpers/ 顶层文件冻结基线；新增文件必须进域子目录（既有 236 顶层文件只减不增）。",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08",
-  "total": 236,
+  "updatedAt": "2026-12-09",
+  "total": 235,
   "files": [
     "act-tool.js",
     "admin-gov.js",
@@ -179,7 +179,6 @@
     "remote-resource-snapshot.js",
     "report-guard.js",
     "report-theme.js",
-    "result-archive.js",
     "run-usage.js",
     "runtime-policy.js",
     "runtime.js",

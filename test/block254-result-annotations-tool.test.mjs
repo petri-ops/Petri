@@ -23,7 +23,7 @@ const {
   MAX_ANNOTATIONS,
   MAX_ANNOTATIONS_HARD_CAP,
   MAX_COMMENT_CHARS,
-} = require('../core/petri-server/agent-tools/result-annotation-tools.js');
+} = require('../core/petri-server/packs/result-studio/result-annotation-tools.js');
 
 function row(overrides = {}) {
   return {

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * agent-tools/result-summary-tools.js — BLOCK-121 P2（B1）结果内容只读读取工具。
+ * packs/result-studio/result-summary-tools.js — BLOCK-121 P2（B1）结果内容只读读取工具（W10-01 自 agent-tools/ 迁入领域桶）。
  *
  * 断点（plan docs/block-121-result-loop-vertical-plan.md §8.2.4）：run_tool 的结果
  * 摘要只在同轮 tool_result 可见（且截 6000 字符），跨轮没有任何工具能按 toolJobId
@@ -132,7 +132,7 @@ async function tool_result_summary(args, deps = {}) {
     return { ok: false, error: 'missing_toolJobId', message: '需要 toolJobId（run_tool 返回的 toolJobId，或当前打开结果的 jobId）。' };
   }
   const getToolJob = deps.getToolJob || ((id) => {
-    try { return require('../db').getToolJob(id); } catch { return undefined; }
+    try { return require('../../db').getToolJob(id); } catch { return undefined; }
   });
   let row;
   try { row = getToolJob(jobId); } catch { row = undefined; }

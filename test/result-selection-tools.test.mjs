@@ -27,7 +27,7 @@ await runMigrations(selectionDbPath, join(REPO_ROOT, 'src', 'migrations'));
 const {
   tool_result_selection_run,
   tool_result_enrichment_from_revision,
-} = require('../core/petri-server/agent-tools/result-selection-tools');
+} = require('../core/petri-server/packs/result-studio/result-selection-tools');
 process.env.PETRI_DB_PATH = undefined;
 // Windows 下 better-sqlite3 连接句柄由模块级单例持有、进程退出前不释放，
 // rmSync 临时目录会抛 EPERM（POSIX 无此约束）。此处清理是尽力而为：

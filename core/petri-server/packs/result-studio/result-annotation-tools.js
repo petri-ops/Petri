@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * agent-tools/result-annotation-tools.js — BLOCK-254 A-2 批注只读读取工具。
+ * packs/result-studio/result-annotation-tools.js — BLOCK-254 A-2 批注只读读取工具（W10-01 自 agent-tools/ 迁入领域桶）。
  *
  * 断点：批注进入 Agent 上下文原本只有一条路——用户在批注条上点「加入任务」，
  * 前端用 `buildAnnotationTaskPrompt` 拼一段文本发过来。模型自己无法按需回读
@@ -82,10 +82,10 @@ function toReadableAnnotation(annotation, index) {
 }
 
 function defaultStore() {
-  const dbModule = require('../db');
+  const dbModule = require('../../db');
   const handle = typeof dbModule.getDatabase === 'function' ? dbModule.getDatabase() : dbModule.db;
   if (!handle) throw new Error('annotation store unavailable');
-  const { createResultAnnotationStore } = require('../../shared-backend/result-annotation-store');
+  const { createResultAnnotationStore } = require('../../../shared-backend/result-annotation-store');
   return createResultAnnotationStore(handle);
 }
 
@@ -134,7 +134,7 @@ async function tool_result_annotations_list(args = {}, deps = {}) {
     if (!filePath) {
       return { ok: false, error: 'missing_filePath', message: '工作区文件批注需要 filePath（项目内相对路径）。' };
     }
-    const { isSafeRelativePath } = require('../../shared-backend/result-annotation-contracts');
+    const { isSafeRelativePath } = require('../../../shared-backend/result-annotation-contracts');
     if (typeof isSafeRelativePath === 'function' && !isSafeRelativePath(filePath)) {
       return { ok: false, error: 'file_path_invalid', message: 'filePath 必须是项目内相对路径（不含盘符、协议或 .. 逃逸）。' };
     }

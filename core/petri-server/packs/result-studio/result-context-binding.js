@@ -1,7 +1,7 @@
 'use strict';
 
 const CONTEXT_TOKEN_PATTERN = /^[a-f0-9]{64}$/;
-const { projectPublicEditPhase } = require('../../shared-backend/result-studio-context');
+const { projectPublicEditPhase } = require('../../../shared-backend/result-studio-context');
 const CONTEXT_BOUND_TOOLS = new Set([
   'result_edit_plan_in_context',
   'result_changeset_create_in_context',

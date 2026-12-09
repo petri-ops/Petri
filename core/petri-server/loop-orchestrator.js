@@ -125,16 +125,15 @@ const {
   createCallId,
   createTraceId,
   createResultEditCompletionGuard,
+  // W10-01 — 领域符号经 barrel 单入口消费（内核机器层禁直引 packs/，R6 门禁）
+  createResultEditProgressRecorder,
+  finalizeResultEditProgress,
 } = require('./agent-tools');
 // localizeToolResult 定义在 helpers/system-prompt（agent-tools 不导出它）。
 // 此处曾错误地从 ./agent-tools 解构，得到 undefined，导致任何工具调用
 // 在 localizeToolResult(envelope.data) 处抛 "not a function"，agent task 整体 failed。
 const { localizeToolResult } = require('./helpers/system-prompt');
 const { isUserInputRequiredError } = require('../shared-backend/task-confirmation-hooks');
-const {
-  createResultEditProgressRecorder,
-  finalizeResultEditProgress,
-} = require('./agent-tools/result-context-binding');
 // BLOCK-51 P2 — 上下文熔断：预算估算 + 超窗修剪
 const { runContextBudgetStep } = require('./agent-tools/context-budget-step');
 const { countTokens } = require('./helpers/token-estimator');

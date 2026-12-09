@@ -16,22 +16,22 @@
  * - 归因只能到 Job（缺 per-artifact 脚本）时诚实阻断，不伪造脚本坐标。
  */
 
-const dbMod = require('../db');
-const pluginLoader = require('../plugin-loader');
-const { createResultStudioRepository } = require('../../shared-backend/result-studio-repository');
-const { ensureChainRevisions } = require('../../shared-backend/result-changeset-service');
+const dbMod = require('../../db');
+const pluginLoader = require('../../plugin-loader');
+const { createResultStudioRepository } = require('../../../shared-backend/result-studio-repository');
+const { ensureChainRevisions } = require('../../../shared-backend/result-changeset-service');
 const {
   assessSelectionCompatibility,
   summarizeSelection,
-} = require('../../shared-backend/result-studio-contracts');
+} = require('../../../shared-backend/result-studio-contracts');
 const {
   buildResultStudioContextEnvelope,
   authorizeContextOperation,
   summarizeContextForAgent,
   PUBLIC_EDIT_PHASES,
-} = require('../../shared-backend/result-studio-context');
-const { buildEditControlSchema } = require('../../shared-backend/result-edit-controls');
-const { buildAuthoritativeWorkflowGraph } = require('../../shared-backend/result-workflow-graph');
+} = require('../../../shared-backend/result-studio-context');
+const { buildEditControlSchema } = require('../../../shared-backend/result-edit-controls');
+const { buildAuthoritativeWorkflowGraph } = require('../../../shared-backend/result-workflow-graph');
 
 const OPERATOR_LABELS = Object.freeze({
   eq: '=', ne: '≠', lt: '<', lte: '≤', gt: '>', gte: '≥', in: '∈', contains: '包含',

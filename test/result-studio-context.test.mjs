@@ -39,11 +39,11 @@ const {
   resolveContextChangeSet,
   createResultStudioContextTool,
   guardContextOperation,
-} = require('../core/petri-server/agent-tools/result-context-tools');
+} = require('../core/petri-server/packs/result-studio/result-context-tools');
 const {
   publicProgress,
   createResultContextEditTools,
-} = require('../core/petri-server/agent-tools/result-context-edit-tools');
+} = require('../core/petri-server/packs/result-studio/result-context-edit-tools');
 
 const SCRIPT_SHA = 'a'.repeat(64);
 

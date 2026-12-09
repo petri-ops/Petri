@@ -3,17 +3,17 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const dbMod = require('../db');
-const pluginLoader = require('../plugin-loader');
-const { isPathContained } = require('../../shared-backend/project-run-layout');
-const { createResultStudioRepository } = require('../../shared-backend/result-studio-repository');
-const { assessSelectionCompatibility } = require('../../shared-backend/result-studio-contracts');
-const { queryResultTable } = require('../../shared-backend/result-studio-table-query');
-const { buildAuthoritativeWorkflowGraph } = require('../../shared-backend/result-workflow-graph');
-const { bindProjectRepository } = require('../../shared-backend/git-repository-binding');
-const { verifyRevisionSourceMaterial } = require('../../shared-backend/result-revision-source');
-const { ensureChainRevisions } = require('../../shared-backend/result-changeset-service');
-const { loadScientificProfiles } = require('../../shared-backend/pack-scientific-profiles');
+const dbMod = require('../../db');
+const pluginLoader = require('../../plugin-loader');
+const { isPathContained } = require('../../../shared-backend/project-run-layout');
+const { createResultStudioRepository } = require('../../../shared-backend/result-studio-repository');
+const { assessSelectionCompatibility } = require('../../../shared-backend/result-studio-contracts');
+const { queryResultTable } = require('../../../shared-backend/result-studio-table-query');
+const { buildAuthoritativeWorkflowGraph } = require('../../../shared-backend/result-workflow-graph');
+const { bindProjectRepository } = require('../../../shared-backend/git-repository-binding');
+const { verifyRevisionSourceMaterial } = require('../../../shared-backend/result-revision-source');
+const { ensureChainRevisions } = require('../../../shared-backend/result-changeset-service');
+const { loadScientificProfiles } = require('../../../shared-backend/pack-scientific-profiles');
 
 const MAX_DOWNSTREAM_ENTITY_IDS = 20_000;
 const SAFE_SELECTION_ID = /^sel_[A-Za-z0-9_-]{1,160}$/;
@@ -412,11 +412,11 @@ async function tool_result_enrichment_from_revision(args, ctx, dependencies = {}
   // G1 首包 W1 — derived-result candidate cohort：默认登记为 pending candidate
   //（需 compare → adopt/revert → replay），legacyAutoAdopt=true 才回溯旧 dev 行为。
   // 实际写仍走既有 ensureChainRevisions / ChangeSet Truth（不新增第二套工具/不放宽门）。
-  const { planEnrichmentCohort } = require('../../shared-backend/result-enrichment-cohort');
+  const { planEnrichmentCohort } = require('../../../shared-backend/result-enrichment-cohort');
   const cohortPlan = planEnrichmentCohort({ executed, legacyAutoAdopt: args?.legacyAutoAdopt === true });
   let chainPreview = null;
   try {
-    const { ensureChainRevisions } = require('../../shared-backend/result-changeset-service');
+    const { ensureChainRevisions } = require('../../../shared-backend/result-changeset-service');
     const chain = ensureChainRevisions({
       projectId,
       toolJobId: String(executed.toolJobId || ''),

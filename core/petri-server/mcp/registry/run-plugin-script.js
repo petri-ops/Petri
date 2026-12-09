@@ -29,7 +29,7 @@ const {
   reconcileArtifactTruth,
 } = require('../../helpers/artifact-truth');
 const { checkAllowedDownstream } = require('../../agent-tools/agent-tool-policy');
-const { createResultArchive } = require('../../helpers/result-archive');
+const { createResultArchive } = require('../../packs/result-studio/result-archive');
 const { validateDomainUploads } = require('../../helpers/upload-domain-validation');
 
 const { createExecutionProvenance, attachProvenanceToResult } = require('../../../shared-backend/execution-provenance');

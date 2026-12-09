@@ -28,7 +28,7 @@ const {
 const {
   bindResultStudioContextToken,
   CONTEXT_BOUND_TOOLS,
-} = require('../core/petri-server/agent-tools/result-context-binding.js');
+} = require('../core/petri-server/packs/result-studio/result-context-binding.js');
 
 const {
   inferExecutionPolicy,

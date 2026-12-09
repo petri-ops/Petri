@@ -27,7 +27,7 @@ const require = createRequire(import.meta.url);
   process.env.PETRI_DB_PATH = pth.join(tempDbDir, 'petri.db');
   process.on('exit', () => { try { fsx.rmSync(tempDbDir, { recursive: true, force: true }); } catch {} });
 }
-const { createResultChangeSetTools } = require('../core/petri-server/agent-tools/result-edit-tools');
+const { createResultChangeSetTools } = require('../core/petri-server/packs/result-studio/result-edit-tools');
 
 test('Result Edit executeJob forwards the trusted tool context conversation', async (context) => {
   const root = mkdtempSync(join(tmpdir(), 'petri-execution-conversation-'));

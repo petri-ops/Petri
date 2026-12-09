@@ -23,7 +23,7 @@ require('../helpers/remote-execution/ssh-transport');
 require('../helpers/remote-execution/node-agent');
 require('../helpers/artifact-truth');
 require('../agent-tools/agent-tool-policy');
-require('../helpers/result-archive');
+require('../packs/result-studio/result-archive');
 const { createExecutionContext } = require('../../shared-backend/execution-context');
 const { resolveProjectRunLayout } = require('../../shared-backend/project-run-layout');
 require('../../shared-backend/execution-provenance');

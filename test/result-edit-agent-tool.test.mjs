@@ -38,7 +38,7 @@ const {
   createResultEditPlanTool,
   createResultChangeSetTools,
   projectDirectEnrichmentSubgraph,
-} = require('../core/petri-server/agent-tools/result-edit-tools');
+} = require('../core/petri-server/packs/result-studio/result-edit-tools');
 const { normalizePluginManifest } = require('../core/petri-server/plugin-loader');
 const { computeExecutionProvenanceHash } = require('../core/shared-backend/execution-provenance');
 

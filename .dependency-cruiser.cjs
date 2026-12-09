@@ -52,6 +52,15 @@ module.exports = {
       from: { path: '^src' },
       to: { path: '^core/petri-server' },
     },
+    {
+      name: 'R6-kernel-no-domain-pack-direct',
+      comment: 'W10-01 领域桶边界：内核机器层（agent-runner / loop-orchestrator / helpers/system-prompt）禁直引 packs/ 领域模块——领域消费面收敛到 agent-tools barrel 与 registry 单入口（runner/loop 经 barrel 拿领域符号，W10-06 解反向依赖）。新豁免走 pathNot 登记制，逐条留因。',
+      severity: 'error',
+      from: {
+        path: '^core/petri-server/(agent-runner\\.js|loop-orchestrator\\.js|helpers/system-prompt\\.js)$',
+      },
+      to: { path: '/packs/' },
+    },
   ],
   options: {
     doNotFollow: { path: 'node_modules' },

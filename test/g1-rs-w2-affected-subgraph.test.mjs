@@ -40,7 +40,7 @@ test('W2 HK-01：affected-subgraph 规划真实存在——workflow DAG BFS + fa
 
 test('W2 HK-01：affected 契约被产品链多端消费（非 harness 拼装）', () => {
   // 规划 → 回执
-  const ctxEdit = read('core/petri-server/agent-tools/result-context-edit-tools.js');
+  const ctxEdit = read('core/petri-server/packs/result-studio/result-context-edit-tools.js');
   assert.match(ctxEdit, /affectedScope:\s*planned\.intent\?\.affectedScope/);
   // 解释/门控
   const controls = read('core/shared-backend/result-edit-controls.js');

@@ -14,7 +14,7 @@ test('P7 producer is packaged-only, source-bound, and never imports historical R
   for (const completionSource of [
     'core/petri-server/agent-runner.js',
     'core/petri-server/agent-tools/agent-loop-control.js',
-    'core/petri-server/agent-tools/result-context-binding.js',
+    'core/petri-server/packs/result-studio/result-context-binding.js',
     'frontend/src/lib/result-edit-agent-bridge.ts',
   ]) assert.match(source, new RegExp(completionSource.replaceAll('/', '\\/').replaceAll('.', '\\.')));
   assert.doesNotMatch(source, /rs9-(?:product|provider|visual)-acceptance\.json/);

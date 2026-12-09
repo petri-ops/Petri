@@ -27,7 +27,7 @@ const domainModules = {
   'model3d': require('./tool-defs/model3d'),
   'remote': require('./tool-defs/remote'),
   'resident': require('./tool-defs/resident'),
-  'result-studio': require('./tool-defs/result-studio'),
+  'result-studio': require('../packs/result-studio/tool-defs'),
   'session': require('./tool-defs/session'),
   'skill': require('./tool-defs/skill'),
   'svg': require('./tool-defs/svg'),

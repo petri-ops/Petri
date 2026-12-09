@@ -105,6 +105,18 @@ module.exports = {
 };
 // BLOCK-109-CORE-ARCH P2 — 工具执行元数据注册表（调度分组地基）
 // BLOCK-113 W1-3 — 域映射转发（index→tool-defs 边已在 arch-cycles 基线；避免 agent-runner 直连 tool-defs 生成新环）
+// W10-01 — RS 领域模块迁 packs/result-studio/ 后，内核消费面经本 barrel 单入口
+// （R6：内核机器层禁直引 packs/ 具体模块）。导出新增留因：runner/loop 解直引所需。
+const {
+  projectResultStudioToolContext,
+  createResultEditProgressRecorder,
+  finalizeResultEditProgress,
+} = require('../packs/result-studio/result-context-binding');
+
+module.exports.projectResultStudioToolContext = projectResultStudioToolContext;
+module.exports.createResultEditProgressRecorder = createResultEditProgressRecorder;
+module.exports.finalizeResultEditProgress = finalizeResultEditProgress;
+
 module.exports.DOMAIN_TOOL_DEFS = require('./tool-defs').DOMAIN_TOOL_DEFS;
 module.exports.TOOL_METADATA = require('./tool-metadata').TOOL_METADATA;
 module.exports.getToolMetadata = require('./tool-metadata').getToolMetadata;
