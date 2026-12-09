@@ -137,13 +137,30 @@ async function evalJs(client, expr, timeoutMs = 30_000) {
 /** capture 原语：整页 PNG 截图写入证据目录。
  *  带默认超时：CdpClient.send 默认无限等，离屏窗合成器不出帧时 capture 会永久挂起
  *  （BLOCK-455 P5 第二现抓真：block455-live 与 ui342 同族挂起）——超时抛错由调用方
- *  诚实降级（screenshot_unavailable），不允许探针假死。 */
+ *  诚实降级（screenshot_unavailable），不允许探针假死。
+ *  W11-04 — ①fromSurface 显式 true：实测（2026-12-09，Windows 隐藏窗）fromSurface=true
+ *  2/2 OK（2.5-3.1s）、false 全败（「Unable to capture screenshot」——隐藏窗无合成帧），
+ *  显式锁定正确模式；②一次自动重试：超时/瞬时失败重试 1 次（审查基线「8 次 7 超时」
+ *  的偶发形态兜底），两次都败才抛（调用方降级）。 */
 async function screenshotPng(client, evidenceDir, filename, { timeoutMs = 30_000 } = {}) {
   fs.mkdirSync(evidenceDir, { recursive: true });
-  const shot = await client.send('Page.captureScreenshot', { format: 'png' }, { timeoutMs });
-  const file = path.join(evidenceDir, filename);
-  fs.writeFileSync(file, Buffer.from(shot.data, 'base64'));
-  return file;
+  let lastErr = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const shot = await client.send(
+        'Page.captureScreenshot',
+        { format: 'png', fromSurface: true },
+        { timeoutMs },
+      );
+      const file = path.join(evidenceDir, filename);
+      fs.writeFileSync(file, Buffer.from(shot.data, 'base64'));
+      return file;
+    } catch (e) {
+      lastErr = e;
+      if (attempt === 1) await new Promise((r) => setTimeout(r, 1000));
+    }
+  }
+  throw lastErr;
 }
 
 /**

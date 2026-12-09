@@ -231,6 +231,8 @@
 > 相关门禁读数（docs:check 571 / ui:audit:check PASS / M0 专项门 0 issues / closeout exit 1 两红 W 归属）
 > 见 `acceptance/m-blueprint-2026-11-11/m0/`。G0 开发期常态 · 不外推 packaged/Provider/GA。
 
+**2026-12-09 W11-01 走查复核**：ui702-toast-history-live flow 复跑 **7/7 allPass**（SSH 连接失败→error toast→历史入口/role=log 面板/消息回看/清空全链，证据=acceptance/block517-walk-batch/ui702-toast-history-live-win32.json）；机械腿复核通过，观感腿维持 pending_human_eye 归人零代签。
+
 ## UI-702: 通知历史回看 + viewer 降级 status 语义（BLOCK-387 / post-S7 H2；2026-11-09 in_progress → **2026-11-24 机械实机腿补齐（BLOCK-517 W1：ui702-toast-history-live 7/7 allPass，dev Electron 边界内）——状态维持 in_progress：观感腿（层级/遮挡/长消息换行/暗色对比）pending_human_eye 归人，零代签**）
 
 - **变化面**：ToastProvider 增加有界通知历史（播报即入历史、同 (variant,message) 去重、上限 50、可展开/清空、面板 role=log）；viewport 内新增「通知历史（N）」入口，不新建第二套通知中心。ResultArtifactShell 的 viewer 降级原因由 role=note 升为 role=status + aria-live=polite（非错误不抢话，但进播报队列）。
@@ -377,6 +379,8 @@
 
 - **实机机械腿（2026-11-24 补，BLOCK-517 W2）**：`ui699-cv-live` 5/5 allPass（acceptance/block517-walk-batch/）——会话列表行 .convItem computed **content-visibility=auto**（5 行在场）确认；结果库行 .resultsLibraryItem 在当前 UI 态不可达 → **如实 skip**（台账原注=结果面板 UI 态依赖，欠账腿维持 pending 状态，不伪造）。字号 token 12 处收敛为静态契约面（theme 契约测试持续守护）。
 
+**2026-12-09 W11-01 走查复核**：ui699-cv-live flow 复跑 **5/5 allPass**（会话行 cv=auto 机械腿在场；结果库行 UI 态不可达如实 skip 维持台账原注，证据=…/ui699-cv-live-win32.json）；机械腿复核通过，状态维持 in_progress。
+
 ## UI-699: 字号 token 收敛 12 处 + 结果库/会话行 content-visibility DOM 预算起步（BLOCK-370 NSO-W3b；2026-11-06 **in_progress（会话行 cv live 在 p_mvtu0b52_9cbr 上过；结果库行 cv 在 p_mvtwf22y_9byo 上也未出现——结果面板 UI 态依赖，实机走查待人工）**）
 
 - **字号 token 收敛**：fontSize:11 → var(--petri-font-size-xs, 11px) 共 12 处 5 文件（ChatArtifactCard×8 / LeftSshCreatePanel×2 / LeftPanel / CrashNoticeBanner / TerminalWindowPage）；TerminalWindowPage XTerm 例豁免留痕（fontSize 为数值 canvas API，CSS token 不适用）。
@@ -385,6 +389,8 @@
 - **待补**：实机长列表滚动实测（CDP 节点数/滚动帧率）与观感确认，通过后转 verified。
 
 - **实机机械腿（2026-11-24 补，BLOCK-517 W3）**：`ui698-a11y-live` 5/5 allPass（acceptance/block517-walk-batch/）——项目树 role=tree+aria-label「项目树」+ role=treeitem aria-expanded（7 节点）✓；导入面板 fieldset/legend「选择配置来源」+ radio×2 + label[for] 关联 ✓；**inert 双模态 live 腿如实 skip**（非 chat 投影层 scheduled 入口当前 UI 不存在——handleShowScheduled 仅声明未消费，产品范围注记；双模态行为由 nso-w3-a11y 契约 4/4 覆盖）。
+
+**2026-12-09 W11-01 走查复核**：ui698-a11y-live flow 复跑 **5/5 allPass**（项目树 role=tree/treeitem/aria-expanded + 导入面板语义腿在场；inert 双模态 live 腿 UI 态不存在如实 skip、契约测试 4/4 覆盖，证据=…/ui698-a11y-live-win32.json）；机械腿复核通过，状态维持 in_progress（待实机观感部分归人）。
 
 ## UI-698: 隐藏层 inert + 项目树语义 + 导入面板表单语义/live region + 字号 token 首例（BLOCK-369 NSO-W3 F-18；2026-11-06 **in_progress（代码+契约测试完成，待实机观感）**）
 
@@ -396,6 +402,8 @@
 - **待补**：实机读屏/键盘走查（Tab 不入不可见层），通过后转 verified。
 
 - **实机机械腿（2026-11-24 补，BLOCK-517 W4）**：`ui697-viewer-fallback-live` 5/5 allPass（acceptance/block517-walk-batch/）——工作区文件预览路径：binary 伪 mp4 → 预览降级卡文本在场（二进制文件/系统默认应用/下载副本）且 **不再被塞进 HTML 预览**（UI-697 修复行为实证）；binary 腿原「结果库行不可靠复现」路径已被 P6 裁决停用 resultSurfaces 取代——工作区文件预览即现存 binary 预览面（如实分级）。**如实 skip**：prefsSync/实验开关失败告警条腿=网络失败注入，契约 nso-w3-failure-visibility 3/3 覆盖，live 注入不破坏运行栈不做；机器可读 viewer-fallback-reason testid 属结果面不可达。
+
+**2026-12-09 W11-01 走查复核**：ui697-viewer-fallback-live flow 复跑 **5/5 allPass**（工作区预览降级语义文本在场；机器可读 fallback-reason 属结果面、P6 裁决后不可达如实 skip，证据=…/ui697-viewer-fallback-live-win32.json）；live 腿复核累计 6/6+5/5，状态维持 in_progress（binary 降级腿需结果面 UI 态，随 RS 退役语义归结果面）。
 
 ## UI-697: viewer 分派三段式 + 降级原因上抛 + prefs/实验开关失败可见（BLOCK-369 NSO-W3 F-09/F-10；2026-11-06 **in_progress（live 腿 6/6 过含 prefs 告警条+截图；binary 降级原因腿需特定 UI 态+binary 产物——结果库行在 9223 上不可靠复现，实机走查待人工）**）
 
@@ -417,6 +425,8 @@
 - **边界**：未跑真实 Provider 长任务与用户主窗 9222；:3001 长活旧后端未重启（隔离后端已加载当前代码并验证）；思考档位出站参数由 `test/block200-reasoning-config.test.mjs` 既有出站腿承索。本包未提交（工作树含并行会话在制 WIP，不批量提交）。
 
 - **实机机械腿（2026-11-24 补，BLOCK-517 W5）**：`ui694-settings-live` 7/7 allPass（acceptance/block517-walk-batch/）——治理与决策分区真连后端：模型允许清单/原因码词表/Agent 操作审计区块在场 ✓；**如实 skip 两腿**：①运行环境包重新检测钮不在当前 RuntimePolicyPanel 形态（面板演进，探测口在 pack/skills:check 面）②pdf 真渲染需 pdf pinned 快照产物（当前无）——均不伪造。**欠账腿**：侧聊档位锁定说明条（需 trusted/accessModeLocked 态）与钉住多格式预览（markdown previewText 由组件测试覆盖）——维持 in_progress 不翻 verified。
+
+**2026-12-09 W11-01 走查复核**：ui694-settings-live flow 复跑 **7/7 allPass**（模型允许清单/原因码词表/重新检测/Agent 审计四段在场+只读走查无副作用；pdf 真渲染腿需 pinned 快照产物如实 skip，证据=…/ui694-settings-live-win32.json）；实机腿复核通过，状态维持 in_progress（观感待实机归人）。
 
 ## UI-694: 功能面接线批——设置面板五段 + 档位锁定提示 + 钉住多格式预览（BLOCK-346 T1/T3/T4；2026-11-04 **in_progress（代码+组件测试完成，待实机腿；按纪律不标 verified）**；2026-11-06 BLOCK-359 W0 维护注记）
 

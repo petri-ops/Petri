@@ -1,0 +1,8 @@
+target url: http://localhost:3000/?test=1
+window metrics: {"iw":1602,"ih":1000,"ow":1300,"oh":811,"dpr":1.0137499570846558,"doc":"1602x1000"}
+screen: {"sw":3072,"sh":1728,"px":0,"pay":0}
+default(fromSurface=true) #1: OK 2594ms base64len=877332
+default(fromSurface=true) #2: OK 3067ms base64len=877336
+fromSurface=false #1: FAIL 2917ms Unable to capture screenshot
+fromSurface=false #2: FAIL 3018ms Unable to capture screenshot
+SUMMARY {"r1":{"ok":true,"ms":2594},"r2":{"ok":true,"ms":3067},"r3":{"ok":false,"ms":2917},"r4":{"ok":false,"ms":3018}}

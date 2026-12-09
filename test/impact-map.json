@@ -10877,6 +10877,19 @@
         "test/w10-01-pack-boundary.test.mjs",
         "test/w10-02-tool-def-pruning.test.mjs"
       ]
+    },
+    {
+      "id": "w11-test-infra-viewport",
+      "note": "W11-04 测试实例两层尺寸契约固化（UI-410 外框 1280x800 + UI-412 逻辑视口 1600x1000/zoomFactor 吸收）+ dev-verify 截图基座加固（fromSurface 显式 true + 一次重试）。契约=test/w11-04-test-instance-viewport.test.mjs。",
+      "patterns": [
+        "src/main/_window-create.js",
+        ".agents/skills/petri-dev-infra/dev-verify/lib.cjs",
+        "test/w11-04-test-instance-viewport.test.mjs",
+        "acceptance/w11/**"
+      ],
+      "tests": [
+        "test/w11-04-test-instance-viewport.test.mjs"
+      ]
     }
   ]
 }

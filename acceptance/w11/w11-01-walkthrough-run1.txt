@@ -1,0 +1,8 @@
+main target: http://localhost:3000/?test=1
+
+== UI-702 通知历史回看 ==
+  toast history: {"ok":false,"why":"toggle 不在欢迎页 DOM（可能按需挂载）"}
+  [shot] ui702-toast-history.png (877332b)
+
+== UI-694 设置面板五段 ==
+  settings five sections: {"ok":false,"found":[{"anchor":"模型允许清单","present":false},{"anchor":"原因码","present":false},{"anchor":"重新检测","present":false},{"anchor":"审计","present":false},{"anchor":"记忆压缩","present":false}],"decisionTabReachable":false}
