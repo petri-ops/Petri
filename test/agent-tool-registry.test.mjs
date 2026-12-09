@@ -237,10 +237,14 @@ test('retired learning handlers remain outside the Agent registry and dispatcher
 test('BLOCK-99 G4 knowledge-console subset filters to the knowledge whitelist and leaves other contexts untouched', () => {
   const all = getToolDefs();
   const { resolveToolDefsForContext, KNOWLEDGE_CONSOLE_TOOL_NAMES } = require('../core/petri-server/agent-tools/knowledge-console-tools.js');
-  // 未命中 toolSubset：维持全量（additive，现状行为）
-  assert.equal(resolveToolDefsForContext({}, all).length, all.length);
-  assert.equal(resolveToolDefsForContext({ toolSubset: 'unknown-value' }, all).length, all.length);
-  assert.equal(resolveToolDefsForContext(null, all).length, all.length);
+  // 未命中 toolSubset：非会话台上下文互不受 toolSubset 影响（同长度）。
+  // W10-02 — 域可用性过滤叠加后，基线=全量减登记域不可用工具（fail-open：
+  // 本机探测可用则等于全量；PETRI_TOOL_DEFS_FULL=1 时恒等于全量）。
+  const av = require('../core/petri-server/packs/domain-availability.js');
+  const baseline = av.filterToolDefsByAvailability(all).defs.length;
+  assert.equal(resolveToolDefsForContext({}, all).length, baseline);
+  assert.equal(resolveToolDefsForContext({ toolSubset: 'unknown-value' }, all).length, baseline);
+  assert.equal(resolveToolDefsForContext(null, all).length, baseline);
   // 命中 knowledge-console：只下发白名单，且白名单 ⊆ 全集
   const subset = resolveToolDefsForContext({ toolSubset: 'knowledge-console' }, all);
   const allNames = new Set(all.map((d) => d.function.name));

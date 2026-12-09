@@ -337,10 +337,24 @@ const KNOWLEDGE_CONSOLE_TOOL_NAMES = new Set([
 /**
  * D3 — 会话台工具子集：context.toolSubset === 'knowledge-console' 时只下发白名单
  * 工具；其他值维持全量（现状行为，additive）。policy 层不因此绕过。
+ * W10-02 — 领域工具下发裁剪：在子集过滤后叠加域可用性过滤（packs/domain-availability
+ * 单源；只裁「明确不可用」的外部运行时域，fail-open）。裁剪明细由调用方审计。
  */
 function resolveToolDefsForContext(context, allDefs) {
-  if (!(context && context.toolSubset === 'knowledge-console')) return allDefs;
-  return allDefs.filter((def) => def && def.function && KNOWLEDGE_CONSOLE_TOOL_NAMES.has(def.function.name));
+  let defs = allDefs;
+  if (context && context.toolSubset === 'knowledge-console') {
+    defs = defs.filter((def) => def && def.function && KNOWLEDGE_CONSOLE_TOOL_NAMES.has(def.function.name));
+  }
+  try {
+    const { filterToolDefsByAvailability } = require('../packs/domain-availability');
+    const { defs: filtered, pruned } = filterToolDefsByAvailability(defs);
+    if (pruned.length > 0) {
+      console.log(`[tool-defs] pruned by domain availability: ${pruned.map((p) => `${p.tool}(${p.domain})`).join(', ')}`);
+    }
+    return filtered;
+  } catch {
+    return defs; // 裁剪器不可用=全量（fail-open）
+  }
 }
 
 // 会话台纪律段：toolSubset 命中时由 agent-runner / chat.js 注入 system prompt。

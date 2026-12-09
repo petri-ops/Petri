@@ -10848,6 +10848,35 @@
         "test/w10-03-prompt-channel-contract.test.mjs",
         "test/w10-08-dead-section.test.mjs"
       ]
+    },
+    {
+      "id": "w10-02-tool-def-pruning",
+      "note": "W10-02 工具契约下发裁剪：domain-availability 注册表（model3d/godot/generate 惰性探测 fail-open）、resolveToolDefsForContext 叠加域过滤、PETRI_TOOL_DEFS_FULL=1 审计开关；accessMode 维度签名预留未启用（policy 拒绝制不变）。契约=test/w10-02-tool-def-pruning.test.mjs。",
+      "patterns": [
+        "core/petri-server/packs/domain-availability.js",
+        "core/petri-server/agent-tools/knowledge-console-tools.js",
+        "test/w10-02-tool-def-pruning.test.mjs"
+      ],
+      "tests": [
+        "test/w10-02-tool-def-pruning.test.mjs",
+        "test/agent-tool-registry.test.mjs"
+      ]
+    },
+    {
+      "id": "w10-01-pack-boundary",
+      "note": "W10-01 领域桶目录边界：packs/result-studio/ 建立（RS 模块族 9 文件 git mv）、内核机器层经 agent-tools barrel 消费领域符号（R6 门禁拦直引）、surface-audit 扫描面纳入领域桶。契约=test/w10-01-pack-boundary.test.mjs。",
+      "patterns": [
+        "core/petri-server/packs/**",
+        "core/petri-server/agent-runner.js",
+        "core/petri-server/loop-orchestrator.js",
+        "core/petri-server/agent-tools/index.js",
+        ".dependency-cruiser.cjs",
+        "test/w10-01-pack-boundary.test.mjs"
+      ],
+      "tests": [
+        "test/w10-01-pack-boundary.test.mjs",
+        "test/w10-02-tool-def-pruning.test.mjs"
+      ]
     }
   ]
 }
