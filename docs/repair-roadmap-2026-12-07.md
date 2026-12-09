@@ -268,14 +268,14 @@
 - W10-01【待裁决】内核与领域代码约各半，仍在同一仓同一内核目录：内核桶约 5.7 万行，领域桶约 5.2 万行。出核节奏是方向层。
 - W10-02【优化·待裁决】124 个工具契约全部暴露给模型，每次请求全量下发 69,709 字符，约占每轮请求的 94%；其中领域专属 32 条。按已装领域包与 accessMode 裁剪。
 - W10-03【修复·2026-12-09 已收口】提示词承诺面=实现面：read_page schema 改真实通道（/docs /blog）、search enum 收缩 ['all','memories','docs']（figcode 退役域词不进承诺面、实现分支保留向后兼容）、desktop 规则块改指真实通道、query-tools 服务器残留（/root/Petri、/opt/*）与死变量已删；docs-index 的 172.17.0.1 已由 W7-08 先行清掉。方案=「删声明与指令」（插件无教程片段数据源，实现通道=伪造功能）。BLOCK-325 退役词/预算两门零基线变更转绿。证据=acceptance/w10-product-slice/w10-03-LEDGER.md · 契约=test/w10-03-prompt-channel-contract.test.mjs（agent-runner 旧指南段归 W10-08）。
-- W10-04【修复】首跑路径断点：未配模型时欢迎页可以发送，后端直接进 agent 循环，失败原样暴露为任务失败；三步引导清单只挂在没有一级入口的 `/projects`。未配模型时前置拦截并直达设置，给 `/projects` 一个入口。
+- W10-04【修复·2026-12-09 已收口】欢迎页挂载读 onboarding-status，未配模型前置拦截发送（守卫链始终在位、覆盖 Enter/copilotAsk，fail-open 防误拦）+ 提示行与「打开设置」直达；/projects 一级入口补上（引导清单不再不可达）。选中项目后守卫不再撤下（契约有意变更，存量断言随新契约更新）。UI-755 in_progress（观感待 owner 实机）。证据=acceptance/w10-product-slice/。
 - W10-05【优化·待裁决】内核提示与规则仍是分析、科研口径（R/Python Harness、`.h5ad` / `.vcf` 扩展名表），首屏文案是「今晚想分析点什么」。分析口径迁到领域包。
 - W10-06【优化】内核反向依赖 Result Studio 模块：运行器、系统提示装配、学习模块、插件加载器。随出核解开。
-- W10-07【修复】文案：Windows 上显示 `⌘K`；路径输入框占位符是 macOS 路径；引导清单写「模型服务」，实际标签是「模型接口」。
-- W10-08【优化】`agent-runner.js` 每轮先拼 2,715 字符的旧「Tool Calling 指南」，再被整段切掉。删死段。
-- W10-09【优化】`validate-runtime-first-use.cjs` 只支持 macos-arm64；`tool-defs.js` 的注释写 71 个工具，实际 124。
-- W10-10【优化】薄壳与重定向：`pages/review.tsx` 8 行；`/skills`、`/plugins` 重定向到 `/extensions`。
-- W10-11【治理】仓库遗留物：`frontend/` 根目录 7 个 live/fixture html，`icons-legacy-backup/` 20 个文件，顶层 `model3d/` 28 个文件。归档或移除。
+- W10-07【修复·2026-12-09 已收口】⌘K→`formatCombo('Mod+K')` 平台分支单源（与派发键同源 appKeymap）；home.tsx 占位符 macOS 路径→平台中性；OnboardingChecklist「模型服务」→「模型接口」（实际标签对齐）。
+- W10-08【优化·2026-12-09 已收口】死段删除实测扩围：strip 切掉的是标记后整段 64 行（指南/Act 反馈/vision 指引/Action Card 协议），规则块已覆盖语义。**抓真回归**：BLOCK-172 CP-6 MEMORY.md 写入指引落地时在 strip 后=活，后续重构被误埋进死区——恢复为 strip 后注入 `appendMemoryWriteGuide`（HK-01 红→绿）。agent-runner 1042→973 行重锚留因。证据=acceptance/w10-product-slice/w10-08-LEDGER.md。
+- W10-09【优化·2026-12-09 已收口】validate-runtime-first-use 删 macos-arm64 硬编码前置检查（平台产物有无由 manifest artifacts[platform] 决定，typed ARTIFACT_MISSING 禁静默 fallback）；tool-defs 注释注明拆分时点值+现读 124+以聚合数为准（防再漂移）。
+- W10-10【优化·2026-12-09 复核后零改动】review.tsx 是 /review 路由页路由-组件分离惯例（实现本体在 ReviewMode.tsx，活页面）；/skills、/plugins 重定向是 BLOCK-156 裁决的「旧深链 fail-closed 重定向保底」——删除=推翻已裁事项，需 owner 显式裁决。证据=acceptance/w10-product-slice/w10-10-LEDGER.md。
+- W10-11【治理·2026-12-09 已收口】6 个 live/fixture html 按 provenance 归档到 acceptance 对应证据目录（frontend 只剩 index.html）；icons-legacy-backup/ 保留（HK-01-2 活测试守卫「备份留档可一键回退」，非遗留物）；model3d/ 拆分——runs/(22)+bom/(4) 运行时产物出库+gitignore（延续 b4c2b26b8 先例），2 个 .scene3d.json 是 block-322 有意入库素材保留。净 −1019 行。证据=acceptance/w10-product-slice/w10-11-LEDGER.md。
 
 ### W11 验证债（S × 若干）
 

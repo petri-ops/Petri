@@ -51,12 +51,11 @@ const projectA: Project = {
   id: 'p_a', name: '阿尔法项目', createdAt: '2026-09-01T00:00:00Z', updatedAt: '2026-09-09T00:00:00Z',
 };
 
-// W10-04 — 路由探针：断言 /projects 入口的导航侧效应
-let lastPath = '';
-function PathProbe(): null {
+// W10-04 — 路由探针：断言 /projects 入口的导航侧效应（DOM data 属性=纯渲染，
+// 不做外层变量赋值以满足 react-compiler 纯函数约束）
+function PathProbe(): React.ReactElement {
   const loc = useLocation();
-  lastPath = loc.pathname;
-  return null;
+  return <div data-testid="path-probe" data-path={loc.pathname} />;
 }
 
 function renderWelcome() {
@@ -69,18 +68,18 @@ function renderWelcome() {
 }
 
 function mockOnboardingStatus(modelConfigured: boolean, ok = true) {
-  return vi.fn(async (url: string) => {
+  return vi.fn((url: string) => {
     if (url.includes('/app/onboarding-status')) {
       return {
         ok,
-        json: async () => ({
+        json: () => Promise.resolve({
           ok,
           steps: { modelConfigured, hasProject: true, hasConversation: false },
           allDone: false,
         }),
       } as unknown as Response;
     }
-    throw new Error('unexpected fetch: ' + url);
+    return Promise.reject(new Error('unexpected fetch: ' + url));
   });
 }
 
@@ -89,7 +88,7 @@ describe('W10-04 首跑路径断点（welcome 模型拦截 + /projects 入口）
     mockListProjects.mockResolvedValue([projectA]);
     mockBranchList.mockResolvedValue([{ id: 'br_main', name: 'main', isActive: true }] as never);
     mockDispatchPetriEvent.mockClear();
-    lastPath = '';
+    
   });
 
   afterEach(() => {
@@ -110,7 +109,7 @@ describe('W10-04 首跑路径断点（welcome 模型拦截 + /projects 入口）
     expect(banner.textContent).toContain('设置');
     const openSettings = screen.getByTestId('open-settings');
     fireEvent.click(openSettings);
-    await waitFor(() => expect(lastPath).toBe('/settings'));
+    await waitFor(() => expect(screen.getByTestId('path-probe').getAttribute('data-path')).toBe('/settings'));
     // 项目选择器不被展开（模型拦截优先于项目守卫）
     expect(screen.queryByPlaceholderText('搜索工作区')).toBeNull();
   });
@@ -126,7 +125,7 @@ describe('W10-04 首跑路径断点（welcome 模型拦截 + /projects 入口）
   });
 
   it('状态探测失败时 fail-open：不拦截发送（维持原项目守卫路径）', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('backend down'); }));
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('backend down'))));
     renderWelcome();
     await waitFor(() => screen.getByTestId('simple-chat'));
     await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
@@ -142,6 +141,6 @@ describe('W10-04 首跑路径断点（welcome 模型拦截 + /projects 入口）
     const entry = screen.getByTestId('projects-entry');
     expect(entry.textContent).toContain('项目管理');
     fireEvent.click(entry);
-    await waitFor(() => expect(lastPath).toBe('/projects'));
+    await waitFor(() => expect(screen.getByTestId('path-probe').getAttribute('data-path')).toBe('/projects'));
   });
 });

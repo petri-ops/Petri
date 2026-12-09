@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-08T15:12:52.000Z",
+  "generatedAt": "2026-12-09T02:23:03.312Z",
   "ledger": "docs/ui-productization-audit.md",
-  "sections": 540,
-  "uniqueIds": 531,
+  "sections": 541,
+  "uniqueIds": 532,
   "counts": {
     "blocked": 18,
-    "live-missing": 29,
+    "live-missing": 30,
     "verified": 480,
     "closed": 13
   },
-  "debt": 47,
+  "debt": 48,
   "liveMissing": [
     {
       "id": "UI-728",
@@ -155,6 +155,11 @@
       "id": "UI-754",
       "deps": [],
       "title": "W9 前端体验与性能第一批（2026-12-08 **in_progress**；代码+单测完成，观感待 owner 实机过目）"
+    },
+    {
+      "id": "UI-755",
+      "deps": [],
+      "title": "W10-04 欢迎页首跑路径断点修复（2026-12-09 **in_progress**；代码+单测完成，观感待 owner 实机过目）"
     }
   ],
   "blocked": [

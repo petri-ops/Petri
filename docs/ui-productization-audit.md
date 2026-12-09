@@ -7257,3 +7257,4 @@ owner y9.4 状态截图（/tmp/owner-titlebar-y9.4-residual.png，268×58）。�
 - **行为契约变更**：选中项目后 sendGuard 不再撤下（原 `selectedProject ? undefined : guard`），改守卫链始终在位——未配模型时即便已选项目发送仍被拦（这正是断点修复意图）；存量两处守卫断言已随新契约更新。
 - **验证**：`welcome.first-run.test.tsx` 4/4（HK-01 红 2/4→绿 4/4：未配拦截+直达设置、已配走原守卫、fetch 失败 fail-open、/projects 导航侧效应）；邻域 welcome×2 / home 24/24；theme-token 契约绿。
 - **边界**：拦截提示行与入口按钮为新增可见面，观感待 owner dev Electron 实机过目；观感零代签保持 in_progress。G0 永久 maintained · G1 进行中。
+- **收口补笔（2026-12-09）**：welcome.first-run.test.tsx lint 修复（react-compiler 外层变量赋值→DOM data 属性探针、require-await×3 消除、unused import 删）——纯测试面，组件与样式零变化；welcome.module.css token 修正（非法 --petri-border-default/--petri-hover-bg→合法 token、3 处 sm→inherit、1px 边框→bg-subtle）随 W10-08 批补正（当时验证路径写错致假绿，如实登记）。
