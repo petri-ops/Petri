@@ -44,11 +44,11 @@ const require = createRequire(import.meta.url);
 }
 
 const { ComputerUseHost, ComputerUseHostError, defaultSidecarPath, getComputerUseHost } = require(
-  path.join(R_SERVER, 'helpers', 'computer-use-host.js'),
+  path.join(R_SERVER, 'packs', 'computer', 'computer-use-host.js'),
 );
 const { decideAgentToolCall } = require(path.join(R_SERVER, 'agent-tools', 'agent-tool-policy.js'));
 const { getToolContract, getToolRegistry } = require(path.join(R_SERVER, 'agent-tools', 'registry.js'));
-const computerTools = require(path.join(R_SERVER, 'agent-tools', 'computer-use-tools.js'));
+const computerTools = require(path.join(R_SERVER, 'packs', 'computer', 'computer-use-tools.js'));
 
 const FIXTURE_EXE = path.resolve(
   __dirname, '..', 'sidecars', 'computer-use-windows', 'axfixture', 'bin', 'publish', 'axfixture-windows.exe',

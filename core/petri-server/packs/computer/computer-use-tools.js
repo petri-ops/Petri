@@ -21,8 +21,8 @@
 
 const crypto = require('crypto');
 const path = require('path');
-const dbMod = require('../db');
-const { getComputerUseHost } = require('../helpers/computer-use-host');
+const dbMod = require('../../db');
+const { getComputerUseHost } = require('./computer-use-host');
 
 const APPROVAL_TIMEOUT_MS = 5 * 60 * 1000;
 const CONTROL_TOOLS = new Set([

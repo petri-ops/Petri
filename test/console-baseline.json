@@ -1,7 +1,7 @@
 {
-  "_about": "A2 console 债务按文件冻结的存量棘轮（只减不增）：新增 console 即红，治理收敛后 --write 下调基线。口径=core/+src/ 自有代码 console.<method> 调用字面量（含子进程源码字符串），排除 node_modules/dist/build/.git/frontend。",
+  "_about": "A2 console 债务按文件冻结的存量棘轮（只减不增）：新增 console 即红，治理收敛后 --write 下调基线。口径=core/+src/ 自有代码 console.<method> 调用字面量（含子进程源码字符串），排除 node_modules/dist/build/.git/frontend。 W10-01 路径迁移：computer-use-host 随 computer 领域桶搬移重锚（计数守恒）。",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "total": 305,
   "files": {
     "core/petri-server/agent-runner.js": 15,
@@ -23,7 +23,6 @@
     "core/petri-server/helpers/ai-usage.js": 4,
     "core/petri-server/helpers/automation-runner.js": 1,
     "core/petri-server/helpers/chat-summary.js": 2,
-    "core/petri-server/helpers/computer-use-host.js": 1,
     "core/petri-server/helpers/conversation-compaction.js": 3,
     "core/petri-server/helpers/credential-store.js": 3,
     "core/petri-server/helpers/data-retention.js": 1,
@@ -61,6 +60,7 @@
     "core/petri-server/mcp/registry.js": 2,
     "core/petri-server/mobile-gateway/index.js": 4,
     "core/petri-server/notify-feishu.js": 2,
+    "core/petri-server/packs/computer/computer-use-host.js": 1,
     "core/petri-server/routes/ai-admin.js": 1,
     "core/petri-server/routes/ai-agent/chat.js": 5,
     "core/petri-server/routes/harness/file-references.js": 1,

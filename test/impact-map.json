@@ -667,7 +667,7 @@
       "id": "block229-computer-use-status",
       "note": "BLOCK-229 E7 — Windows sidecar 构建 + 只读状态/probe 路由 + 设置页 ComputerUsePanel（不新增控制入口）。",
       "patterns": [
-        "core/petri-server/helpers/computer-use-host.js",
+        "core/petri-server/packs/computer/computer-use-host.js",
         "core/petri-server/routes/computer-use.js",
         "core/petri-server/routes/index.js",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/ComputerUsePanel.tsx",
@@ -2536,8 +2536,8 @@
       "id": "block63-windows-computer-use-host",
       "note": "BLOCK-63 P3 编排注册：Windows sidecar 托管（computer-use-host 平台门/双平台定位）+ computer_* 工具 handler 确认门真链。改动即跑 host 契约测试（前置：sidecar 已构建）。",
       "patterns": [
-        "core/petri-server/helpers/computer-use-host.js",
-        "core/petri-server/agent-tools/computer-use-tools.js",
+        "core/petri-server/packs/computer/computer-use-host.js",
+        "core/petri-server/packs/computer/computer-use-tools.js",
         "test/block63-computer-host.test.mjs"
       ],
       "tests": [

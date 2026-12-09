@@ -121,6 +121,23 @@ const DOMAIN_PACKS = {
       ['core/petri-server/routes/svg.js', 'require(\'../packs/svg/svg-tools\')'],
     ],
   },
+  computer: {
+    files: ['computer-use-tools.js', 'tool-defs.js', 'computer-use-host.js'],
+    old: [
+      'core/petri-server/agent-tools/computer-use-tools.js',
+      'core/petri-server/agent-tools/tool-defs/computer.js',
+      'core/petri-server/helpers/computer-use-host.js',
+    ],
+    schemaNames: ['computer_snapshot', 'computer_click', 'computer_authorize'],
+    minSchema: 9,
+    consumerFragments: [
+      ['core/petri-server/agent-tools/tool-defs.js', 'require(\'../packs/computer/tool-defs\')'],
+      ['core/petri-server/agent-tools/registry.js', 'require(\'../packs/computer/computer-use-tools\')'],
+      ['core/petri-server/agent-tools/browser-tools.js', 'require(\'../packs/computer/computer-use-tools\')'],
+      ['core/petri-server/agent-tools/worktree-tools.js', 'require(\'../packs/computer/computer-use-tools\')'],
+      ['core/petri-server/routes/computer-use.js', 'require(\'../packs/computer/computer-use-host\')'],
+    ],
+  },
 };
 
 test('W10-01 逐域：packs/<domain>/ 在位、旧位置清空、schema 聚合不变、消费面经新路径', () => {

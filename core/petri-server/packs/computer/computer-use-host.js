@@ -30,11 +30,11 @@ function defaultSidecarPath() {
   if (process.platform === 'win32') {
     // Windows：.NET 8 单文件自包含发布产物（build.ps1 → bin/publish/）
     return path.resolve(
-      __dirname, '..', '..', '..',
+      __dirname, '..', '..', '..', '..',
       'sidecars', 'computer-use-windows', 'bin', 'publish', 'petri-computer-use-windows.exe',
     );
   }
-  return path.resolve(__dirname, '..', '..', '..', 'sidecars', 'computer-use', 'bin', 'petri-computer-use');
+  return path.resolve(__dirname, '..', '..', '..', '..', 'sidecars', 'computer-use', 'bin', 'petri-computer-use');
 }
 
 class ComputerUseHost {

@@ -134,7 +134,7 @@ const {
   tool_computer_screenshot,
   tool_computer_wait,
   tool_computer_authorize,
-} = require('./computer-use-tools');
+} = require('../packs/computer/computer-use-tools');
 const {
   interrupt_agent,
   send_message,

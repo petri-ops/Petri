@@ -44,12 +44,12 @@ const require = createRequire(import.meta.url);
 }
 
 const { ComputerUseHost, ComputerUseHostError, defaultSidecarPath } = require(
-  path.join(R_SERVER, 'helpers', 'computer-use-host.js'),
+  path.join(R_SERVER, 'packs', 'computer', 'computer-use-host.js'),
 );
 const { decideAgentToolCall } = require(path.join(R_SERVER, 'agent-tools', 'agent-tool-policy.js'));
 const { getToolContract, getToolRegistry } = require(path.join(R_SERVER, 'agent-tools', 'registry.js'));
-const computerTools = require(path.join(R_SERVER, 'agent-tools', 'computer-use-tools.js'));
-const { getComputerUseHost } = require(path.join(R_SERVER, 'helpers', 'computer-use-host.js'));
+const computerTools = require(path.join(R_SERVER, 'packs', 'computer', 'computer-use-tools.js'));
+const { getComputerUseHost } = require(path.join(R_SERVER, 'packs', 'computer', 'computer-use-host.js'));
 
 describe('托管：sidecar 协议与健康', { skip: process.platform !== 'darwin' && 'macOS sidecar 专属（Windows 侧见 block63-computer-host）' }, () => {
   test('二进制定位存在', () => {

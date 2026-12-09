@@ -13,7 +13,7 @@
 const path = require('path');
 const os = require('os');
 const fs = require('fs');
-const { getComputerUseHost } = require('../helpers/computer-use-host');
+const { getComputerUseHost } = require('../packs/computer/computer-use-host');
 
 function requireUser(req, res) {
   const userId = req.user && req.user.id;

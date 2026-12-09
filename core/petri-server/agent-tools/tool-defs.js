@@ -18,7 +18,7 @@ const domainModules = {
   'godot': require('./tool-defs/godot'),
   // petri-pack-create 内核薄注册面（owner msg_74cac710da35）：provider 无关 generate.*
   'generate': require('./tool-defs/generate'),
-  'computer': require('./tool-defs/computer'),
+  'computer': require('../packs/computer/tool-defs'),
   'knowledge': require('./tool-defs/knowledge'),
   // QODER-J4 — MCP agent 侧 authenticate（OAuth 发起，不碰 token）
   'mcp': require('./tool-defs/mcp'),

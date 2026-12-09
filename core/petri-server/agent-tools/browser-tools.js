@@ -129,7 +129,7 @@ async function browser_act(args = {}, ctx = {}) {
   const isAgentCall = Boolean(ctx && (ctx.userId || ctx.conversationId));
   if (BROWSER_MUTATING_ACTIONS.has(action) && isAgentCall) {
     // 惰性 require：模块加载期不得绑定 DB（测试/工具脚本可无 schema）；只读动作完全不触库
-    const { ensureControlConfirmation } = require('./computer-use-tools');
+    const { ensureControlConfirmation } = require('../packs/computer/computer-use-tools');
     const dbMod = require('../db');
     const gate = ensureControlConfirmation(args, ctx, {
       toolId: 'browser_act',

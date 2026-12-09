@@ -317,7 +317,7 @@ async function tool_workspace_worktree_list(_args = {}, ctx = {}) {
 async function tool_workspace_worktree_remove(args = {}, ctx = {}) {
   // BLOCK-346 T1 — 破坏性操作两段式审批（与 computer_* / browser_act 同协议、同 tool_jobs 表）。
   // 惰性 require：本模块保持「无 DB 顶层依赖」设计（数据面经 ctx.database 注入）。
-  const { ensureControlConfirmation } = require('./computer-use-tools');
+  const { ensureControlConfirmation } = require('../packs/computer/computer-use-tools');
   const target = String(args.id || args.branch || '').trim();
   const gate = ensureControlConfirmation(args, ctx, {
     toolId: 'workspace_worktree_remove',

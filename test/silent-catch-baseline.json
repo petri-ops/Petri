@@ -1,5 +1,5 @@
 {
-  "_about": "生产路径静默 catch（裸 catch {}，无语句无注释）按文件冻结的存量棘轮；新增即红，修复后 --write 下调（只减不增）。L3-18/BLOCK-407 扩面留因：SCAN_ROOTS 纳入 frontend/src（扩面负测见 test/block407-l3-error-semantics.test.mjs；k6 门要求扩面必须伴随本留因）。 W10-01 路径迁移：result-selection-tools 随 RS 领域桶搬移重锚（计数守恒）。",
+  "_about": "生产路径静默 catch（裸 catch {}，无语句无注释）按文件冻结的存量棘轮；新增即红，修复后 --write 下调（只减不增）。L3-18/BLOCK-407 扩面留因：SCAN_ROOTS 纳入 frontend/src（扩面负测见 test/block407-l3-error-semantics.test.mjs；k6 门要求扩面必须伴随本留因）。 W10-01 路径迁移：result-selection-tools 随 RS 领域桶搬移重锚（计数守恒）；computer-use-host 随 computer 领域桶搬移重锚（计数守恒）。",
   "schemaVersion": 1,
   "updatedAt": "2026-12-09",
   "total": 306,
@@ -21,7 +21,6 @@
     "core/petri-server/helpers/ai-usage.js": 2,
     "core/petri-server/helpers/artifact-truth.js": 2,
     "core/petri-server/helpers/chitchat-fast-path.js": 3,
-    "core/petri-server/helpers/computer-use-host.js": 3,
     "core/petri-server/helpers/conversation-compaction.js": 3,
     "core/petri-server/helpers/credential-store.js": 1,
     "core/petri-server/helpers/docs-index.js": 1,
@@ -43,6 +42,8 @@
     "core/petri-server/mcp/registry/run-plugin-script.js": 8,
     "core/petri-server/mcp/registry.js": 3,
     "core/petri-server/notify-feishu.js": 2,
+    "core/petri-server/packs/computer/computer-use-host.js": 3,
+    "core/petri-server/packs/result-studio/result-selection-tools.js": 2,
     "core/petri-server/routes/ai-admin.js": 1,
     "core/petri-server/routes/ai-agent/chat.js": 8,
     "core/petri-server/routes/ai-agent/resume.js": 7,
@@ -86,7 +87,6 @@
     "src/plugin/io.js": 3,
     "src/plugin-manager.js": 9,
     "src/preload.js": 1,
-    "src/telemetry.js": 1,
-    "core/petri-server/packs/result-studio/result-selection-tools.js": 2
+    "src/telemetry.js": 1
   }
 }
