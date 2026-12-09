@@ -13,8 +13,8 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const dbMod = require('../db');
-require('../config');
+const dbMod = require('../../db');
+require('../../config');
 
 /** item98：错误码同时投影到 error（tool-execution.commonData 只保留 error，不保留 code）。 */
 function toolFailure(code, message, extra = {}) {
@@ -24,7 +24,7 @@ function toolFailure(code, message, extra = {}) {
 /** item98：语音是本机的付费窄口，成功/失败都要进 ai_usage（零 token，成本由窄口自己记账）。 */
 function recordUsage(deps, ctx, startedAt, fields) {
   try {
-    const recordAiUsage = deps.recordAiUsage || require('../helpers/ai-usage').recordAiUsage;
+    const recordAiUsage = deps.recordAiUsage || require('../../helpers/ai-usage').recordAiUsage;
     recordAiUsage({
       userId: (ctx && ctx.userId) || null,
       taskId: (ctx && ctx.taskId) || null,
@@ -87,13 +87,13 @@ async function tool_transcribe_audio(args, ctx, deps = {}) {
   const speechConfig = deps.speechConfig
     || (() => {
       try {
-        const { getEffectiveConfig } = require('../helpers/speech-config');
+        const { getEffectiveConfig } = require('../../helpers/speech-config');
         return getEffectiveConfig();
       } catch {
         return { enabled: false, provider: 'none', timeoutMs: 60000 };
       }
     })();
-  const invoke = deps.asrFn || require('../helpers/asr-provider').transcribeAudio;
+  const invoke = deps.asrFn || require('../../helpers/asr-provider').transcribeAudio;
   const result = await invoke({ buffer, filename: path.basename(target), config: speechConfig });
   if (!result || !result.ok) {
     const code = (result && result.code) || 'asr_failed';
@@ -136,13 +136,13 @@ async function tool_speak_text(args, ctx, deps = {}) {
   const speechConfig = deps.speechConfig
     || (() => {
       try {
-        const { getEffectiveConfig } = require('../helpers/speech-config');
+        const { getEffectiveConfig } = require('../../helpers/speech-config');
         return getEffectiveConfig();
       } catch {
         return { enabled: false, provider: 'none', ttsVoice: 'stella', ttsFormat: 'wav', filterMarkdown: true, timeoutMs: 60000 };
       }
     })();
-  const invoke = deps.ttsFn || require('../helpers/tts-provider').synthesizeSpeech;
+  const invoke = deps.ttsFn || require('../../helpers/tts-provider').synthesizeSpeech;
   const result = await invoke({
     text,
     voiceId: args && args.voiceId,

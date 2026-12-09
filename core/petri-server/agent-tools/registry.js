@@ -35,9 +35,9 @@ const {
 const { tool_verify_state } = require('./verify-dispatch');
 const { tool_read_image, tool_read_video } = require('./vision-tools');
 // BLOCK-454 P6 — 语音窄口消费面（ASR 转写 / TTS 朗读，用户裁决 2026-11-17 启动）
-const { tool_transcribe_audio, tool_speak_text } = require('./speech-tools');
+const { tool_transcribe_audio, tool_speak_text } = require('../packs/media/speech-tools');
 // BLOCK-482 / C-55 P0 — 视频成片消费面（compose_video）
-const { tool_compose_video } = require('./video-tools');
+const { tool_compose_video } = require('../packs/media/video-tools');
 const { tool_godot_run, tool_godot_scene_apply } = require('./godot-tools');
 const { tool_svg_inspect, tool_svg_edit } = require('../packs/svg/svg-tools');
 const { tool_model3d_blend_ops } = require('./model3d-tools');
@@ -98,7 +98,7 @@ const {
   tool_resident_task_read,
 } = require('./workspace-tools');
 // 创作包内置化：provider 无关的生成派发（内置包 registry 驱动，内核零领域硬编码）。
-const { createGenerateHandler } = require('./generate-tools');
+const { createGenerateHandler } = require('../packs/media/generate-tools');
 // QODER-E12 — Notebook cell 级编辑（handler 复用 workspace withWorkspace 单源）
 const { createNotebookTools } = require('./notebook-tools');
 const tool_notebook_edit = createNotebookTools().notebookEdit;

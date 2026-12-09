@@ -32,7 +32,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   process.on('exit', () => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} });
 }
 
-const { resolveReferenceImage } = require_(path.join(ROOT, 'core/petri-server/agent-tools/generate-tools.js'));
+const { resolveReferenceImage } = require_(path.join(ROOT, 'core/petri-server/packs/media/generate-tools.js'));
 
 function fixture() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'item98-ref-'));

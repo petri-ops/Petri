@@ -233,7 +233,7 @@ process.env.PETRI_BETTER_SQLITE3_ROOT = resolve(__dirname, '..', 'core', 'petri-
 const { runMigrations } = require('../src/migration-runner.js');
 await runMigrations(process.env.PETRI_DB_PATH, resolve(__dirname, '..', 'src', 'migrations'));
 const db = require('../core/petri-server/db.js').getDatabase();
-const { tool_transcribe_audio, tool_speak_text } = require('../core/petri-server/agent-tools/speech-tools.js');
+const { tool_transcribe_audio, tool_speak_text } = require('../core/petri-server/packs/media/speech-tools.js');
 
 const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-p6-workspace-'));
 db.prepare(

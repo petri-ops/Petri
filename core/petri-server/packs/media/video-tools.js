@@ -11,8 +11,8 @@
  * 观感终审（pending_human_eye）由用户签字，本工具不代签。
  */
 const path = require('path');
-const dbMod = require('../db');
-require('../config');
+const dbMod = require('../../db');
+require('../../config');
 
 /** item98：错误码同时投影到 error（tool-execution.commonData 只保留 error，不保留 code）。 */
 function toolFailure(code, message) {
@@ -22,7 +22,7 @@ function toolFailure(code, message) {
 /** item98：视频成片消费真实云 TTS/模型，成功/失败都写 ai_usage（token 由窄口自己记账）。 */
 function recordUsage(deps, ctx, startedAt, fields) {
   try {
-    const recordAiUsage = deps.recordAiUsage || require('../helpers/ai-usage').recordAiUsage;
+    const recordAiUsage = deps.recordAiUsage || require('../../helpers/ai-usage').recordAiUsage;
     recordAiUsage({
       userId: (ctx && ctx.userId) || null,
       taskId: (ctx && ctx.taskId) || null,
@@ -75,7 +75,7 @@ async function tool_compose_video(args, ctx, deps = {}) {
   }
   const runId = safeRunId(args.runId);
   const outDir = path.join(resolved.workspaceRoot, '.petri', 'video', runId);
-  const composeFn = deps.composeFn || require('../helpers/video-compose').composeVideo;
+  const composeFn = deps.composeFn || require('../../helpers/video-compose').composeVideo;
   try {
     const result = await composeFn({
       spec,

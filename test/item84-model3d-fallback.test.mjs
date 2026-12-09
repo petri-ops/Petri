@@ -30,9 +30,9 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
   process.on('exit', () => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} });
 }
 
-const generateTools = read('core/petri-server/agent-tools/generate-tools.js');
+const generateTools = read('core/petri-server/packs/media/generate-tools.js');
 const plugin = read('resources/built-in-packs/petri-pack-create/plugins/generate-model3d/index.js');
-const defs = read('core/petri-server/agent-tools/tool-defs/generate.js');
+const defs = read('core/petri-server/packs/media/tool-defs.js');
 
 test('HK-01 凭据误诊：错误串与工具描述不再引导独立 Hyper3D key', () => {
   assert.match(plugin, /未开通\/不可用/);
@@ -48,7 +48,7 @@ test('HK-01 凭据误诊：错误串与工具描述不再引导独立 Hyper3D ke
 });
 
 test('HK-01 referenceArtifactId 裸 sha 解析为 data URL，解析失败 fail-closed 不退化文生', async () => {
-  const { resolveReferenceImage } = require_(path.join(ROOT, 'core/petri-server/agent-tools/generate-tools.js'));
+  const { resolveReferenceImage } = require_(path.join(ROOT, 'core/petri-server/packs/media/generate-tools.js'));
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'item84-ref-'));
   const imageDir = path.join(dataDir, 'generated', 'generate-image');
   fs.mkdirSync(imageDir, { recursive: true });

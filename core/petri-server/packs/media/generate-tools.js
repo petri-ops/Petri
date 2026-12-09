@@ -10,11 +10,11 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { buildGeneratedArtifactUrl } = require('../routes/generated-file');
-const { buildWorkspaceArtifactUrl } = require('../helpers/model3d-artifact-projection');
-const { resolveDataDir } = require('../../shared-backend/data-paths');
+const { buildGeneratedArtifactUrl } = require('../../routes/generated-file');
+const { buildWorkspaceArtifactUrl } = require('../../helpers/model3d-artifact-projection');
+const { resolveDataDir } = require('../../../shared-backend/data-paths');
 
-const DEFAULT_PACK_DIR = path.resolve(__dirname, '..', '..', '..', 'resources', 'built-in-packs', 'petri-pack-create');
+const DEFAULT_PACK_DIR = path.resolve(__dirname, '..', '..', '..', '..', 'resources', 'built-in-packs', 'petri-pack-create');
 
 function resolveBuiltInPackRoot() {
   return process.env.PETRI_BUILT_IN_PACKS_DIR || DEFAULT_PACK_DIR;
@@ -59,7 +59,7 @@ function workspaceFileFromReference(ref, options) {
 }
 
 function encodeLocalImage(filePath) {
-  const { imageDataUrlFromBuffer } = require('./vision-image-io');
+  const { imageDataUrlFromBuffer } = require('../../agent-tools/vision-image-io');
   const encoded = imageDataUrlFromBuffer(fs.readFileSync(filePath), filePath, path.basename(filePath));
   if (encoded.error) throw new Error(`reference_artifact_unresolved: ${encoded.error}`);
   return encoded.dataUrl;
@@ -133,7 +133,7 @@ function resolveArtifactTarget(ctx, toolId, options = {}) {
     let root = rootEntry ? rootEntry[1] : undefined;
     if (!root) {
       try {
-        const { projectWorkspace } = require('./model3d-tools');
+        const { projectWorkspace } = require('../../agent-tools/model3d-tools');
         const ws = projectWorkspace(ctx);
         if (ws && !ws.error && ws.root) root = ws.root;
       } catch { /* 无项目上下文 → 回落 dataDir */ }
@@ -177,8 +177,8 @@ function verifyGeneratedDescriptor(descriptor, outDir, kind, urlFor = null) {
 
 function resolveCredential(provider, options) {
   if (Object.prototype.hasOwnProperty.call(options, 'apiKey')) return options.apiKey;
-  const { createCredentialStore } = require('../helpers/credential-store');
-  const { resolveDataDir } = require('../../shared-backend/data-paths');
+  const { createCredentialStore } = require('../../helpers/credential-store');
+  const { resolveDataDir } = require('../../../shared-backend/data-paths');
   return createCredentialStore({ settingsDir: resolveDataDir() }).get(provider);
 }
 
@@ -191,7 +191,7 @@ function createGenerateHandler(toolId, options = {}) {
     const kind = String(toolId).split('.')[1] || '';
     const target = resolveArtifactTarget(ctx, toolId, options);
     const startedAt = Date.now();
-    const recordUsage = options.recordAiUsage || require('../helpers/ai-usage').recordAiUsage;
+    const recordUsage = options.recordAiUsage || require('../../helpers/ai-usage').recordAiUsage;
     const record = (extra = {}) => {
       try {
         recordUsage({

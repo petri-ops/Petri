@@ -29,7 +29,7 @@ const Database = require_(path.join(ROOT, 'core', 'petri-server', 'node_modules'
 }
 process.on('exit', () => { try { fs.rmSync(temp, { recursive: true, force: true }); } catch {} });
 
-const { createGenerateHandler, resolveArtifactTarget, verifyGeneratedDescriptor } = require_(path.join(AGENT_TOOLS, 'generate-tools.js'));
+const { createGenerateHandler, resolveArtifactTarget, verifyGeneratedDescriptor } = require_(path.join(ROOT, 'core', 'petri-server', 'packs', 'media', 'generate-tools.js'));
 
 function seedPack(root) {
   const pluginsDir = path.join(root, 'plugins', 'fake-plugin');
@@ -103,7 +103,7 @@ test('HK-01 3D local 路径不触发 Ark，产出本地近似 SceneSpec', async 
 test('HK-01 生成成功必有 ai_usage 行，费用未知如实标注', async () => {
   const packRoot = path.join(temp, 'pack-usage');
   seedPack(packRoot);
-  const { createGenerateHandler: make } = require_(path.join(AGENT_TOOLS, 'generate-tools.js'));
+  const { createGenerateHandler: make } = require_(path.join(ROOT, 'core', 'petri-server', 'packs', 'media', 'generate-tools.js'));
   const handler = make('generate.image', {
     packRoot, apiKey: 'test-key', dataDir: path.join(temp, 'data-usage'),
     fetch: async () => { throw new Error('unused'); },

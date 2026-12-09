@@ -9395,7 +9395,7 @@
       "note": "BLOCK-482 / C-55 VIDEO-P0 科普视频最小成片闭环：VideoProjectSpec 数据模型 + compose_video 通用合成窄口（复用 ffmpeg 6.1.1/DeepSeek TTS，零新依赖）+ 真实 3 镜头短视频（旁白/烧录字幕/讲稿/来源/QA/manifest 全链 sha256+血缘）。改 helper/tool/工具注册面或证据即跑本包 HK-01 契约 + 注册契约测试。证据 acceptance/block482-c55-video-p0/**。",
       "patterns": [
         "core/petri-server/helpers/video-compose.js",
-        "core/petri-server/agent-tools/video-tools.js",
+        "core/petri-server/packs/media/video-tools.js",
         "core/petri-server/agent-tools/tool-defs/browser.js",
         "core/petri-server/agent-tools/registry.js",
         "core/petri-server/agent-tools/tool-metadata.js",
@@ -10011,7 +10011,7 @@
         "core/petri-server/helpers/local-asr-worker.js",
         "core/petri-server/helpers/asr-provider.js",
         "core/petri-server/helpers/speech-config.js",
-        "core/petri-server/agent-tools/speech-tools.js",
+        "core/petri-server/packs/media/speech-tools.js",
         "acceptance/voice-local-stage1/**"
       ],
       "tests": [
@@ -10281,10 +10281,10 @@
       "id": "create-pack-builtin-generate",
       "note": "owner 裁决「包应内置」：创作包运行时随主仓内置，generate.image/video/model3d 默认进 agent 工具目录；内核零 provider 硬编码，通用 handler 从内置包 registry 动态派发并注入凭据。HK-01 红4/4→绿4/4，域/元数据/动词/基线同批同步。 2026-11-27 item85：+= 文件面板视频预览/系统播放器（GeneratedFilesSurface 产物段 + generatedFileSource 归一化 + VideoResultViewer hint 覆写 + file:open-path 视频扩展名白名单）。 item88-wave3 顺笔修：7 个生产文件条目误挂 tests 数组（多轮上游追加错位累积，触碰 WorkbenchOverviewSurface 时以「生产文件被当测试运行」暴露）——移回 patterns。",
       "patterns": [
-        "core/petri-server/agent-tools/generate-tools.js",
+        "core/petri-server/packs/media/generate-tools.js",
         "core/petri-server/agent-tools/agent-loop-control.js",
         "core/petri-server/helpers/provider-tool-names.js",
-        "core/petri-server/agent-tools/tool-defs/generate.js",
+        "core/petri-server/packs/media/tool-defs.js",
         "core/petri-server/agent-tools/tool-metadata.js",
         "core/petri-server/agent-tools/tool-events.js",
         "frontend/src/components/copilot/toolActivity.ts",

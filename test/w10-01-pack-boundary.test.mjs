@@ -138,6 +138,26 @@ const DOMAIN_PACKS = {
       ['core/petri-server/routes/computer-use.js', 'require(\'../packs/computer/computer-use-host\')'],
     ],
   },
+  media: {
+    // 视频/语音/生成：只搬内核静态注册部分；内置包 generate.* provider 实现不搬。
+    // domainKey=generate：DOMAIN_TOOL_DEFS 的键沿用 schema 域名，不随目录名改。
+    domainKey: 'generate',
+    files: ['video-tools.js', 'speech-tools.js', 'generate-tools.js', 'tool-defs.js'],
+    old: [
+      'core/petri-server/agent-tools/video-tools.js',
+      'core/petri-server/agent-tools/speech-tools.js',
+      'core/petri-server/agent-tools/generate-tools.js',
+      'core/petri-server/agent-tools/tool-defs/generate.js',
+    ],
+    schemaNames: ['generate.image', 'generate.video', 'generate.model3d', 'generate.html'],
+    minSchema: 4,
+    consumerFragments: [
+      ['core/petri-server/agent-tools/tool-defs.js', 'require(\'../packs/media/tool-defs\')'],
+      ['core/petri-server/agent-tools/registry.js', 'require(\'../packs/media/speech-tools\')'],
+      ['core/petri-server/agent-tools/registry.js', 'require(\'../packs/media/video-tools\')'],
+      ['core/petri-server/agent-tools/registry.js', 'require(\'../packs/media/generate-tools\')'],
+    ],
+  },
 };
 
 test('W10-01 逐域：packs/<domain>/ 在位、旧位置清空、schema 聚合不变、消费面经新路径', () => {
@@ -150,7 +170,7 @@ test('W10-01 逐域：packs/<domain>/ 在位、旧位置清空、schema 聚合�
     for (const old of spec.old) {
       assert.ok(!fs.existsSync(path.join(ROOT, old)), `旧位置残留 ${old}`);
     }
-    const names = (defs.DOMAIN_TOOL_DEFS[domain] || [])
+    const names = (defs.DOMAIN_TOOL_DEFS[spec.domainKey || domain] || [])
       .map((d) => d.function && d.function.name).filter(Boolean);
     for (const n of spec.schemaNames) {
       assert.ok(names.includes(n), `${domain} 域 ${n} schema 在册`);

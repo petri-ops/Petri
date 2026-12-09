@@ -36,7 +36,7 @@ const {
 } = require(path.join(ROOT, 'core/petri-server/helpers/local-asr-model.js'));
 const { buildLocalRecognizeConfig, transcribeWithLocalAsr } = require(path.join(ROOT, 'core/petri-server/helpers/local-asr.js'));
 const { transcribeAudio } = require(path.join(ROOT, 'core/petri-server/helpers/asr-provider.js'));
-const { tool_transcribe_audio } = require(path.join(ROOT, 'core/petri-server/agent-tools/speech-tools.js'));
+const { tool_transcribe_audio } = require(path.join(ROOT, 'core/petri-server/packs/media/speech-tools.js'));
 
 const MODEL_ID = 'sensevoice-small-int8-2024-07-17';
 const WAV = Buffer.concat([Buffer.from('RIFF____WAVE'), Buffer.alloc(16)]);

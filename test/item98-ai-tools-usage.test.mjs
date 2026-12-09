@@ -23,8 +23,8 @@ const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'item98-ai-ws-'));
 process.on('exit', () => { try { fs.rmSync(workspace, { recursive: true, force: true }); } catch {} });
 
 // 工具模块 require 时由 db.js 补齐 workspace_path 等运行期列。
-const { tool_transcribe_audio, tool_speak_text } = require_(path.join(ROOT, 'core/petri-server/agent-tools/speech-tools.js'));
-const { tool_compose_video } = require_(path.join(ROOT, 'core/petri-server/agent-tools/video-tools.js'));
+const { tool_transcribe_audio, tool_speak_text } = require_(path.join(ROOT, 'core/petri-server/packs/media/speech-tools.js'));
+const { tool_compose_video } = require_(path.join(ROOT, 'core/petri-server/packs/media/video-tools.js'));
 const Database = require_(path.join(ROOT, 'core', 'petri-server', 'node_modules', 'better-sqlite3'));
 const db = new Database(dbPath);
 db.prepare('INSERT INTO projects (id, name, created_at, updated_at, workspace_path) VALUES (?,?,?,?,?)')

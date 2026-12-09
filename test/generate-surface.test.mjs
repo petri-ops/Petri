@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs/generate.js'), 'utf8');
+const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/packs/media/tool-defs.js'), 'utf8');
 
 test('HK-01-1：三个 provider 无关生成工具定义齐备', () => {
   for (const name of ['generate.image', 'generate.video', 'generate.model3d']) {
