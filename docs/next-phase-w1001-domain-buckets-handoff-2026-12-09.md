@@ -1,6 +1,6 @@
 ---
 capability: next-phase-w1001-domain-buckets-handoff-20261209
-status: active
+status: completed
 advice_only: false
 goal: W10-01 剩余四域逐域搬移（owner 已裁「行」的方向延续）——SVG/computer/视频语音生成/3D-CAD 四域 git mv 进 packs/ 领域桶，同模式同套绿，每域独立 commit。
 acceptance:
@@ -64,3 +64,10 @@ acceptance:
 - 不物理拆仓（G1 管道成熟后另议）；不动 RS 域（已收口）；观感零代签；不碰 W8/W9 冻结基线（plain CSS 棘轮/theme-token/silent-catch/console——重锚走留因）
 - 两条绝对红线：①观感无偏好不代签；②C 类保护（新依赖/破坏性/方向裁决/G1+）停止报 owner
 - 未获 owner 发令不启动 W10-01 四域之外的新阶段
+
+## §8 执行完成注记（2026-12-09）
+
+- 本提示词四域已按序全部落地：SVG（424ba768a）→ computer（9330fed0f）→ media（61035cd8f）→ 3D/CAD（d7eb1be2a），共 15 文件 git mv 进 `packs/`；每域独立 commit + push + closeout 24 门全绿 + CI 确认（前三域 success、3D 待确认）。
+- 契约扩至 6 域（含 RS），schema 聚合守恒 124；surface-audit 零新增 P1/P2；棘轮路径迁移计数守恒。抓真三处根修（computer/media `__dirname`/`DEFAULT_PACK_DIR` 补层、3D tool-defs 深度误伤）。
+- 3D/CAD 按 `DOMAIN_TOOL_DEFS` 域键拆 `packs/model3d/` + `packs/godot/` 两桶，保持 surface-audit 正则不变式。
+- 证据=acceptance/w10-product-slice/w10-01-remaining-domains-LEDGER.md。本提示词状态转 `completed`（下一包待 owner 发令）。
