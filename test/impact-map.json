@@ -10837,6 +10837,17 @@
       "tests": [
         "test/w10-03-prompt-channel-contract.test.mjs"
       ]
+    },
+    {
+      "id": "w10-product-slice-evidence",
+      "note": "W10 产品向切片证据目录（W10-03/04/07/08/09/10/11 各项 ledger 与实测记录）。",
+      "patterns": [
+        "acceptance/w10-product-slice/**"
+      ],
+      "tests": [
+        "test/w10-03-prompt-channel-contract.test.mjs",
+        "test/w10-08-dead-section.test.mjs"
+      ]
     }
   ]
 }

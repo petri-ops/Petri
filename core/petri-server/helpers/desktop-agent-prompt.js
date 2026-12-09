@@ -41,4 +41,15 @@ function appendDesktopAgentInstructions(prompt) {
 - 提到产物时优先使用 petri://artifact 或 petri://workspace 内部链接；用户明确要本机可复制或可直接打开的路径时，一并给出真实绝对路径（不得编造）。`;
 }
 
-module.exports = { appendDesktopAgentInstructions };
+/**
+ * W10-08 — BLOCK-172 CP-6 项目记忆写入指引（strip 之后注入）。
+ * 原「项目长期记忆」行拼在 runAgentLoop 的旧「Tool Calling 指南」死段里，
+ * 被 appendDesktopAgentInstructions 的 strip 整段切掉，模型从未看到（回归）。
+ * 落地时（cad88ea73）该行在 strip 之后=活指令；此函数恢复原序语义。
+ */
+function appendMemoryWriteGuide(prompt) {
+  return String(prompt || '') +
+    '\n- 项目长期记忆：需要跨会话记住的项目级事实（偏好/约定/环境特性/常用路径）写入 .petri/MEMORY.md（workspace_write，一条事实一行）。该文件会在后续会话自动注入你的系统提示；会话级临时信息不要写入。';
+}
+
+module.exports = { appendDesktopAgentInstructions, appendMemoryWriteGuide };

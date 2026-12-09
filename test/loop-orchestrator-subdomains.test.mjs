@@ -152,7 +152,11 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
       // （spawn-agent-tools/agent-fallback/resume/automation-store 改经 locator 取用，
       // A/B/C 三族循环依赖真解耦、arch-cycles 基线 13→0）。注释 2 行 + require 1 行 + 空行，
       // 纯 additive 接线；按本测试自述「增长需显式重锚留因」重锚，只减不增继续生效。
-      { file: 'core/petri-server/agent-runner.js', anchor: 1042 },
+      // W10-08 重锚 1042→973（−69，收缩）：删「Tool Calling 指南」死段 64 行——
+      // desktop-agent-prompt 的 strip 把该标记后的整段切掉，模型从未看到（含 Act 反馈/
+      // vision 指引/Action Card 协议段；规则块已覆盖语义）+ demo 路径渲染 import 摘除；
+      // BLOCK-172 CP-6 MEMORY.md 写入指引恢复为 strip 后注入（+2 行接线，见 W10-08 契约）。
+      { file: 'core/petri-server/agent-runner.js', anchor: 973 },
       // BLOCK-508 重锚 1579→1647（+68）：循环层 stall-resume 接线（import/重放过滤入口/
       // 有界续跑 for(;;)/stall 决策与去重），修复「已出字后停摆→break→手动重试」痛点。
       // 纯逻辑在独立模块 loop-stall-resume.js（本文件只薄接线）；按本测试纪律显式重锚留因，

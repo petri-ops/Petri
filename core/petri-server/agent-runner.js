@@ -28,11 +28,10 @@ const {
 const { estimateRequestTokens } = require('./helpers/token-estimator');
 const { getAiSettings, getGenerationDefaults } = require('./helpers/ai-settings');
 const { buildSystemPromptParts, loadWorkingTreeRejectEntries, resolveWorkingTreeRejectRoot } = require('./helpers/system-prompt');
-const { appendDesktopAgentInstructions } = require('./helpers/desktop-agent-prompt');
+const { appendDesktopAgentInstructions, appendMemoryWriteGuide } = require('./helpers/desktop-agent-prompt');
 const { renderPackPromptFragments } = require('./helpers/pack-prompt-fragments');
 // BLOCK-157 W1 P2（KNW-2）— 技能索引常驻注入（渐进披露闭环）
 const { buildSkillsIndexBlock, tool_skill_discover } = require('./agent-tools/skill-tools');
-const { renderPluginDemoPathsForPrompt } = require('./helpers/plugin-demo-prompt');
 const llmClient = require('./helpers/llm-client');
 const agentResilience = require('./helpers/agent-resilience');
 const baseCallChatProvider =
@@ -416,75 +415,14 @@ async function runAgentLoop({
     systemPrompt += KNOWLEDGE_CONSOLE_PROMPT_SECTION;
   }
 
-  systemPrompt += '\n\n=== Tool Calling 指南 ===';
-  systemPrompt += '\n你可以调用工具来获取真实数据：query / read_page / search';
-  systemPrompt += '\n- 用户问"我有什么..."而 system prompt 已经列出 → 不必再 query，直接答';
-  systemPrompt += '\n- 用户问的细节超出 prompt 列表 → 调用 query';
-  systemPrompt += '\n- 用户想了解某个教程内容 → 调用 read_page';
-  systemPrompt += '\n- 用户问"Petri 里有没有..."这种探索性问题 → 调用 search';
-  systemPrompt += renderPluginDemoPathsForPrompt();
-  systemPrompt +=
-    '\n- 用户想跑分析/出图/出表 → 调用 run_tool。先用 run_tool(op="list") 看可用工具+参数契约，再 run_tool(op="run", toolId, params) 执行。file 参数传本地绝对路径。不要凭空判断运行时未装——先调 run_tool，执行报错再据错引导。';
-  systemPrompt +=
-    '\n- 用户提出多步骤标准分析时，先用 run_tool(op="plan", templateId, initialInputs) 获取 Agent 主导计划；不要一次性自动执行全部步骤。每一步 run 完先检查 tool_job/artifact truth，再用 run_tool(op="bind_artifact", workflowPlan, fromToolJobId, fromStepId, toStepId, inputId, artifactId) 把真实 verified artifact 绑定到下游，然后再决定是否继续。';
-  systemPrompt +=
-    '\n- 自动化边界：完全访问模式下，项目内可复现分析直接执行；读取结果并在不改变科学问题的前提下自动诊断、修参和重试，不要请求用户点击开始。只有不可逆外部影响、凭据/付费操作或缺少科学判断时才请求用户决定。';
-  systemPrompt +=
-    '\n- 分析现场卡住时（不确定某工具参数、忘了某流程怎么走、用户报错对应不上某个分析步骤）：主动调 read_page(url="/plugin/<id>/<slug>") 或 search(scope="plugins") 查已装内容插件的教程片段，再继续回答/推进。不要凭空猜参数。';
-  systemPrompt += '\n- 工具调用后再判断下一步：可能继续调用，也可能直接回答用户';
-  systemPrompt +=
-    '\n- 最终回答里：页面跳转或外部链接可用 ```action 块（navigate / external_link）';
-  systemPrompt += '\n- 控制工具调用次数：通常 0-3 次足够回答';
-  systemPrompt +=
-    '\n- 当用户的请求是**多步骤任务**时（如"做完整的端到端分析"），应当先调用 plan(op="create", title, steps[])，再按步骤推进。每完成一步用 plan(op="update_step") 更新状态。';
-  systemPrompt +=
-    '\n- 用户说"继续/下一步"且 system prompt 里已有 active plan 时，找到第一个 pending 步骤推进。';
-  systemPrompt += '\n\n=== Act 工具的反馈识别 ===';
-  systemPrompt +=
-    '\n- 当 act 返回 unhandled=true 时：操作已记录但前端没响应（目标视图未打开或领域包未响应）。这种情况下不要骗用户"已跳转/已切换"——告诉用户具体没生效的原因，让他确认或换个方式。';
-  systemPrompt +=
-    '\n- 切勿在没有真实工具反馈或工具返回 error/unhandled 时声称"已完成"。如果工具调用失败而你仍想给用户"已跳转"的体验，请显式 emit navigate action card。';
-  systemPrompt +=
-    '\n- 重要写操作（rename_* / update_analysis_params 等）执行后，调用 verify_state(...) 复查实际状态。这是防止 AI 自欺欺人的兜底措施。';
-  systemPrompt +=
-    '\n  例：act(rename_project) → verify_state(kind="project", id=<项目 id>, expect={name:<新名称>})';
-  systemPrompt +=
-    '\n- verify_state 返回 ok=false 时直接告诉用户"操作未生效"并附 mismatches 信息，不要硬声称成功。';
-  systemPrompt +=
-    '\n- 推进 plan 时不要硬冲多步——一步还没 done 就发下一步会失败。Plan 步骤大多有先后依赖关系。';
-  systemPrompt +=
-    '\n- 创建 plan(create) 时，把触发该计划的用户原话（一句话总结即可）作为 chatExcerpt 字段传入，方便用户日后回顾。';
-  // BLOCK-155 — 真·单通道 vision：read_image 指引整段条件化。实机两轮实测教训：
-  // 旧指引与追加补丁句并存时模型行为不稳定（一轮直答、一轮仍重复调 read_image
-  // 重复读图）。visionInline 时单条强指引取代旧句，消除竞争指令。
-  if (visionInline) {
-    systemPrompt +=
-      '\n- agent 看图（read_image）：仅用于历史轮次的图片与工具产出的结果图（toolJobId）——当前轮用户的图片已直接附在最后一条用户消息里（image_url 部件），回答当前轮图片内容时直接依据消息内图片作答，不要对当前轮用户图片调用 read_image（重复读图浪费 token）。';
-  } else {
-    systemPrompt +=
-      '\n- agent 看图（read_image）：当用户问图内容（如"图里某项数据集中在哪""这张图说明了什么"），调 read_image(toolJobId) 让 vision 角色模型解读图，返回的 description 可直接据此回答。token 较贵，仅用户明确问图内容时调，不要每次出图都读。';
-  }
-  // BLOCK-339 P2 — 学习路径推荐 / 理解验证 / 主动复习三段退役纪律已删除：
-  // 对应工具早已下线，prompt 里再写「不要用 X」只是把已死功能留在模型上下文里。
-  systemPrompt += '\n\n=== Action Card 协议 vs Tool Calling 区分 ===';
-  systemPrompt +=
-    '\n- ⚠️ 重要：action card（用 ```action JSON```代码块发的）只支持 navigate / external_link。分析执行必须调用 run_tool。';
-  systemPrompt +=
-    '\n- 其他所有写操作都通过 act 工具调用，不要再额外发一个 action card。';
-  systemPrompt +=
-    '\n- 你已经调了 act(...) 工具来执行操作时，绝对不要在最终回答里再写 ```action``` 代码块描述同一个操作。前端会因为不认识 type 而显示"当前页面不支持"错误。';
-  systemPrompt +=
-    '\n- 提到工具产物（toolJobId / harness 摘要里的文件）或项目工作区文件时，渲染为 Markdown 链接：[产物.csv](petri://artifact/<toolJobId>/<产物名>) 或 [data.csv](petri://workspace/<projectId>/<relativePath>)。严禁出现 file:// 或 /Users/... 这类本地绝对路径。详见 system prompt 末尾【文件引用格式】。';
-  systemPrompt += '\n- 科学源数据不可变：不得用 workspace_write/workspace_replace/workspace_exec 原地修改已有源数据文件来迎合插件。格式或标签修复必须写入 derived/ 或由转换插件生成新 Artifact，保留原文件和输入 hash，再把派生 Artifact 绑定给下游 Job。';
-  // BLOCK-172 CP-6 — 项目记忆写入通道告知（读侧=.petri/MEMORY.md 自动注入；
-  // 写侧=既有 workspace_write，全部治理门继承：sha256 乐观锁/访问档位/审计）。
-  systemPrompt += '\n- 项目长期记忆：需要跨会话记住的项目级事实（偏好/约定/环境特性/常用路径）写入 .petri/MEMORY.md（workspace_write，一条事实一行）。该文件会在后续会话自动注入你的系统提示；会话级临时信息不要写入。';
-
   // Announce active conversation
   announceActiveConversation(_emit, _activeConv);
 
   // Append desktop agent instructions
   systemPrompt = appendDesktopAgentInstructions(systemPrompt);
+
+  // W10-08 — BLOCK-172 CP-6 回归修复：MEMORY.md 写入指引恢复到 strip 之后（原拼在已删死段里被切掉，模型从未看到）。
+  systemPrompt = appendMemoryWriteGuide(systemPrompt);
 
   // BLOCK-215 — 领域包 prompt fragments：仅已安装/启用的 pack 注入；核心不硬编码领域指令
   const packPromptFragments = renderPackPromptFragments();
