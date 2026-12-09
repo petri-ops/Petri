@@ -10824,6 +10824,19 @@
         "test/w8-21-event-driven-poll.test.mjs",
         "test/w8-remaining-report-only.test.mjs"
       ]
+    },
+    {
+      "id": "w10-03-prompt-channel-contract",
+      "note": "W10-03 提示词承诺面=实现面：read_page schema 改真实通道（/docs /blog），search enum 收缩 ['all','memories','docs']（figcode 退役域词不进承诺面、实现分支保留向后兼容）；query-tools 删服务器时代路径（/root/Petri、/opt/*）与死变量；desktop-agent-prompt 规则块改指真实通道。agent-runner 旧 Tool Calling 指南段（含 /plugin 指令）归 W10-08 死段删除。契约=test/w10-03-prompt-channel-contract.test.mjs。",
+      "patterns": [
+        "core/petri-server/agent-tools/tool-defs/browser.js",
+        "core/petri-server/agent-tools/query-tools.js",
+        "core/petri-server/helpers/desktop-agent-prompt.js",
+        "test/w10-03-prompt-channel-contract.test.mjs"
+      ],
+      "tests": [
+        "test/w10-03-prompt-channel-contract.test.mjs"
+      ]
     }
   ]
 }

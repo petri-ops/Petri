@@ -1,0 +1,12 @@
+✔ W10-03 search scope enum 与实现支持值严格一致 (0.4763ms)
+✔ W10-03 query-tools 无服务器时代路径残留 (0.2608ms)
+✔ W10-03 桌面规则块（模型真实可见提示）不再指示模型调 /plugin 通道 (0.5495ms)
+✔ W10-03 行为锚：/plugin 路径与 plugins scope 仍如实报错/不支持 (39.8946ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1099.6397

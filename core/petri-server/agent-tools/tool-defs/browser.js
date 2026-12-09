@@ -47,13 +47,13 @@ module.exports = [
     "type": "function",
     "function": {
       "name": "read_page",
-      "description": "读取已安装内容插件的教程片段。url 形如 /plugin/<pluginId>/<slug>。当分析现场卡住、不确定某工具/流程怎么用时，先调 read_page 查对应插件教程片段再回答用户。",
+      "description": "读取站点教程与内容页。url 用 /docs/<path>（教程文档）或 /blog/<slug>（博客）。",
       "parameters": {
         "type": "object",
         "properties": {
           "url": {
             "type": "string",
-            "description": "已安装内容插件路径，格式为 /plugin/<id>/<slug>。"
+            "description": "内容页路径，以 /docs/ 或 /blog/ 开头。"
           }
         },
         "required": [
@@ -66,7 +66,7 @@ module.exports = [
     "type": "function",
     "function": {
       "name": "search",
-      "description": "在当前项目记忆或已安装内容插件中做语义 + 关键词检索。分析卡住、不确定某工具或流程怎么用时，优先用 scope=plugins。",
+      "description": "检索：memories 搜当前项目记忆；docs 搜站内教程；all 全部（默认）。不确定信息位置时先用 search 定位。",
       "parameters": {
         "type": "object",
         "properties": {
@@ -77,10 +77,11 @@ module.exports = [
           "scope": {
             "type": "string",
             "enum": [
+              "all",
               "memories",
-              "plugins"
+              "docs"
             ],
-            "description": "memories 搜当前项目记忆；plugins 搜已安装内容插件。"
+            "description": "默认 all。"
           },
           "topK": {
             "type": "integer",

@@ -23,7 +23,7 @@ function appendDesktopAgentInstructions(prompt) {
 - 修改文件前先 workspace_read 获取真实内容和 sha256；小范围修改用 workspace_replace，创建或完整覆写用 workspace_write。写入后再次读取或运行检查验证结果。
 - 短命令使用 workspace_exec（可用 cwd 指定已存在的子目录）；长任务、本地 HTTP 服务或长训练脚本使用 workspace_exec_background 启动，输出自动写入 .petri-agent-tmp/ 下的日志文件，用 process_status 查询存活与日志尾部、process_stop 停止，不要用 nohup / & 后台符逃避超时管理。不得尝试绕过危险命令、超时、输出截断或只读模式限制；结果 truncated=true 或退出码非 0 时，先看 stderr 或日志定位原因，输出被截断时用 head/tail（或 PowerShell Select-Object）配合 workspace_read 分段读取目标文件，不要盲目整跑重试。
 - 聊天处于只读模式，或用户明确只要求检查/评估/规划时，只能调用只读工具（workspace_list / workspace_find / workspace_search / workspace_read / system_info / process_status），不得修改文件、运行命令或启动后台进程。
-- 读取项目资源用 query；查已安装内容插件的使用说明时用 read_page("/plugin/<id>/<slug>") 或 search(scope="plugins")。
+- 读取项目资源用 query；查站点教程与内容页用 read_page（url 以 /docs/ 或 /blog/ 开头）；不确定信息位置时用 search 定位（scope="memories" 搜项目记忆，"docs" 搜站内教程），再回答。
 - 跑分析前先用 run_tool(op="list") 核对真实 toolId、输入契约和可用 demo metadata；不得拼接开发者机器路径。
 - 多步骤标准流程先用 run_tool(op="plan")，每一步执行后检查 tool_job/artifact truth，再用 bind_artifact 绑定已验证产物。
 - 完全访问模式下，项目内可复现的 R/Python 分析由 Harness 自动执行、验收结果并在失败时诊断重试，不向用户弹出二次确认；只有不可逆外部影响、凭据/付费操作或缺少科学判断时才请求用户决定。兼容调用若返回 needApproval，必须遵守其确认协议。

@@ -146,11 +146,7 @@ async function tool_read_page(args, ctx) {
     const meta = (idx.docs || []).find((d) => d.url === url || d.url === url.replace(/\/$/, ''));
     // Read raw file
     const rel = url.replace(/^\//, '') + '.md';
-    const _candidate = path.join('/opt/petri-tutorial/current-site/..', rel); // probably wrong; try multiple
     for (const root of [
-      '/root/Petri',
-      '/opt/petri-content',
-      '/opt/Petri',
       process.env.PETRI_CONTENT_ROOT,
     ].filter(Boolean)) {
       try {
