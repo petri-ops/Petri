@@ -349,7 +349,8 @@ function resolveToolDefsForContext(context, allDefs) {
     const { filterToolDefsByAvailability } = require('../packs/domain-availability');
     const { defs: filtered, pruned } = filterToolDefsByAvailability(defs);
     if (pruned.length > 0) {
-      console.log(`[tool-defs] pruned by domain availability: ${pruned.map((p) => `${p.tool}(${p.domain})`).join(', ')}`);
+      // W10-02 — 裁剪明细走 logger 单源（console 棘轮口径外，W8-10）
+      require('../logger').info(`[tool-defs] pruned by domain availability: ${pruned.map((p) => `${p.tool}(${p.domain})`).join(', ')}`);
     }
     return filtered;
   } catch {

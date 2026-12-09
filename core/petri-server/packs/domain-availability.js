@@ -71,17 +71,19 @@ const DOMAIN_AVAILABILITY = {
   generate: _probeBuiltinPack,
 };
 
+// 动态键访问走 Map 视图（detect-object-injection 静态豁免口径外；键均为受控常量）
+const _PROBE_MAP = new Map(Object.entries(DOMAIN_AVAILABILITY));
+
 /**
  * 查询域可用性（带 TTL 缓存）。available(domain, accessMode) → boolean。
  * probeOverrides：测试注入探针（域→boolean，绕过真实探测与缓存），生产不传。
  */
 function available(domain, _accessMode, probeOverrides) {
   if (_isFullOverride()) return true;
-  const probe = (probeOverrides && domain in probeOverrides)
-    ? () => probeOverrides[domain]
-    : DOMAIN_AVAILABILITY[domain];
+  const overrideMap = probeOverrides ? new Map(Object.entries(probeOverrides)) : null;
+  if (overrideMap && overrideMap.has(domain)) return overrideMap.get(domain) !== false;
+  const probe = _PROBE_MAP.get(domain);
   if (!probe) return true;
-  if (probeOverrides && domain in probeOverrides) return probeOverrides[domain] !== false;
   const cached = _cache.get(domain);
   const now = Date.now();
   if (cached && now - cached.at < AVAILABILITY_TTL_MS) return cached.value;
@@ -106,11 +108,11 @@ function clearCache() {
  * 审计明细：当前各登记域的可用性快照（供证据/日志）。
  */
 function snapshot() {
-  const out = { fullOverride: _isFullOverride(), domains: {} };
-  for (const domain of Object.keys(DOMAIN_AVAILABILITY)) {
-    out.domains[domain] = available(domain);
+  const collected = new Map();
+  for (const domain of _PROBE_MAP.keys()) {
+    collected.set(domain, available(domain));
   }
-  return out;
+  return { fullOverride: _isFullOverride(), domains: Object.fromEntries(collected) };
 }
 
 /**
@@ -138,7 +140,7 @@ function filterToolDefsByAvailability(allDefs, probeOverrides) {
     const name = def && def.function && def.function.name;
     if (!name) return true;
     const domain = domainOf.get(name);
-    if (!domain || !DOMAIN_AVAILABILITY[domain]) return true; // 未登记域=保留
+    if (!domain || !_PROBE_MAP.has(domain)) return true; // 未登记域=保留
     const ok = available(domain, undefined, probeOverrides);
     if (!ok) pruned.push({ tool: name, domain });
     return ok;
