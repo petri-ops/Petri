@@ -7249,3 +7249,11 @@ owner y9.4 状态截图（/tmp/owner-titlebar-y9.4-residual.png，268×58）。�
 - **验证**：前端定向测试全绿（frameBatch 3/3、conversationRunStore 50/50、prefs store 3/3、ThemeProvider 7/7、fetchWithTimeout 3/3、conversations 50/50、settings 19/19、safeStorage 2/2、storage 迁移 12/12）；`quality:types` / `quality:lint` 0 error；closeout 全绿。观感仍待 owner dev Electron 实机，保持 in_progress。G0 永久 maintained · G1 进行中。
 **第三批（2026-12-08，W9 剩余样式/重构）：** W9-10 巨型 CSS 拆分尝试——`simple-chat.css` 按区域拆为 4 个 plain CSS 文件，但 `gate:css-modules` 的「plain CSS 只出不进」棘轮判定新增 plain CSS 违规，**已回退**（架构纪律优先，保留 5549 行原文）；`project-workspace.module.css` 7757 行拆分需 10+ TSX 消费方合并 style 对象，风险高未动。W9-09 `ContextBudgetBar` 内联样式迁 CSS module 的尝试**已回退**——新 CSS 引入 3 条 token 契约违规（小字号棘轮 +5 / 1px 边框 / 未定义 shadow token），与既有内联基线冻结相比净增债；保持原样，棘轮继续冻结。W9-08 `SvgEditorViewer` 面板可见性 4 useState 下沉为 `usePanelVisibility` hook（2/2 契约 + 5/5 邻域绿）。观感零变化但仍待 owner 实机，保持 in_progress。G0 永久 maintained · G1 进行中。
 
+
+## UI-755: W10-04 欢迎页首跑路径断点修复（2026-12-09 **in_progress**；代码+单测完成，观感待 owner 实机过目）
+
+- **来源**：owner 发令「开始 W10」，修复总计划 §W10-04。
+- **改动**：①欢迎页（welcome.tsx）挂载读 `GET /api/app/onboarding-status`，未配模型时前置拦截发送（`guardSend` 守卫链：模型拦截优先、始终在位，覆盖 Enter/copilotAsk 两路径），给出提示行 + 「打开设置」直达按钮（`navigate('/settings')`）；状态探测 fail-open（fetch 失败不拦，防误拦已配模型用户）；②欢迎页加 `/projects` 一级入口（「打开项目管理」轻量文字按钮，走 theme token）——三步引导清单（BLOCK-264）此前只挂在 /projects 而欢迎页无入口，首跑用户走不到。
+- **行为契约变更**：选中项目后 sendGuard 不再撤下（原 `selectedProject ? undefined : guard`），改守卫链始终在位——未配模型时即便已选项目发送仍被拦（这正是断点修复意图）；存量两处守卫断言已随新契约更新。
+- **验证**：`welcome.first-run.test.tsx` 4/4（HK-01 红 2/4→绿 4/4：未配拦截+直达设置、已配走原守卫、fetch 失败 fail-open、/projects 导航侧效应）；邻域 welcome×2 / home 24/24；theme-token 契约绿。
+- **边界**：拦截提示行与入口按钮为新增可见面，观感待 owner dev Electron 实机过目；观感零代签保持 in_progress。G0 永久 maintained · G1 进行中。

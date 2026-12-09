@@ -163,12 +163,14 @@ describe('Welcome（BLOCK-80 欢迎页 + UI-341 内嵌聊天模块 + UI-373 不�
     expect(screen.queryByText('返回')).toBeNull();
   });
 
-  it('选中项目后：分支徽标出现、守卫撤下（?project= 显式预选路径不受影响）', async () => {
+  it('选中项目后：分支徽标出现、守卫保持链式在位（W10-04 模型拦截优先；?project= 显式预选路径不受影响）', async () => {
     renderWelcome('?project=p_a');
     // 显式查询参数预选：加载完成即选中 p_a（分支徽标 main 出现）。
     // 注意 key 换挂载会替换 DOM 节点，须在 waitFor 内重查而非持有旧引用。
     await waitFor(() => expect(screen.getByTestId('simple-chat').getAttribute('data-project')).toBe('p_a'));
-    expect(screen.getByTestId('simple-chat').getAttribute('data-send-guard')).toBe('false');
+    // W10-04 — 守卫不再随选中撤下：模型拦截始终生效（未配模型时发送仍被拦），
+    // 已配模型且已选项目时守卫放行返回 null。
+    expect(screen.getByTestId('simple-chat').getAttribute('data-send-guard')).toBe('true');
     await waitFor(() => expect(screen.getByText(/main/)).toBeTruthy());
     await openPicker();
     // 触发器显示所选项目名 + 列表行 → 同名出现两次
@@ -214,7 +216,8 @@ describe('Welcome（BLOCK-80 欢迎页 + UI-341 内嵌聊天模块 + UI-373 不�
     await waitFor(() => expect(screen.queryByPlaceholderText('搜索工作区')).toBeNull());
     const chat = screen.getByTestId('simple-chat');
     expect(chat.getAttribute('data-project')).toBe('p_b');
-    expect(chat.getAttribute('data-send-guard')).toBe('false');
+    // W10-04 — 守卫链始终在位（模型拦截优先），选中项目不撤守卫。
+    expect(chat.getAttribute('data-send-guard')).toBe('true');
   });
 
   it('打开文件夹：无桥环境回落应用内 FolderPicker，取消则收起面板', async () => {

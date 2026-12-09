@@ -8,6 +8,7 @@ import { branchApi } from '@/lib/branchBridge';
 import { FolderPicker } from '@/components/desktop/FolderPicker';
 import { FirstRunRoleReveal } from '@/components/desktop/FirstRunRoleReveal';
 import { dispatchPetriEvent, petriEvents } from '@/lib/events';
+import { getApiPrefix } from '@/components/copilot/copilotClient/apiBase';
 import { SimpleChat } from '@/components/copilot/SimpleChat';
 import {
   clearConversationDraft,
@@ -99,6 +100,27 @@ export default function Welcome(): React.ReactElement {
   const [sshRemotePath, setSshRemotePath] = useState('/root');
   const [sshValidating, setSshValidating] = useState(false);
 
+  // W10-04 — 首跑路径断点：未配模型时欢迎页发送会直接进 agent 循环、失败原样
+  // 暴露为任务失败。挂载时读 onboarding-status（后端真实状态派生），未配模型
+  // 前置拦截发送并直达设置。fail-open：状态未知（fetch 失败/后端未就绪）不拦，
+  // 避免误拦已配模型用户；只有明确 modelConfigured=false 才拦。
+  const [modelConfigured, setModelConfigured] = useState<boolean | null>(null);
+  const [modelBlockOpen, setModelBlockOpen] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    void (async () => {
+      try {
+        const resp = await fetch(`${getApiPrefix()}/app/onboarding-status`);
+        const data = (await resp.json()) as { steps?: { modelConfigured?: boolean } };
+        if (alive) setModelConfigured(Boolean(data?.steps?.modelConfigured));
+      } catch {
+        if (alive) setModelConfigured(null);
+      }
+    })();
+    return () => { alive = false; };
+  }, []);
+
   useEffect(() => {
     // UI-373 — 首载退避重试（UI-369 AppRail 同族缺陷）：dev 栈重启竞态下窗口
     // 先于后端就绪，单发 listProjects 抛错曾致「选择项目 + 无输入框」死态且再
@@ -170,6 +192,18 @@ export default function Welcome(): React.ReactElement {
     setPickerOpen(true);
     setHint('先选择一个项目，再开始任务。');
     return 'no-project';
+  }
+
+  // W10-04 — 首跑守卫链：模型未配置拦截优先（未配模型时无论选没选项目，
+  // 发送都会进 agent 循环失败），其次维持原「先选项目」守卫；已配模型且已
+  // 选项目时放行（null）。选中项目后守卫不再缺失——模型拦截始终生效。
+  function guardSend(): string | null {
+    if (modelConfigured === false) {
+      setModelBlockOpen(true);
+      setHint('还没有配置模型：先在设置里配置模型接口与密钥，再开始任务。');
+      return 'no-model';
+    }
+    return selectedProject ? null : guardNoProjectSend();
   }
 
   // UI-338 加映 — SSH「先连接再补全」状态
@@ -401,6 +435,18 @@ export default function Welcome(): React.ReactElement {
           选择项目后直接提问即可开始分析；也可以按 ⌘K 打开命令面板，搜索项目、技能与设置。
         </p>
 
+        {/* W10-04 — /projects 一级入口：三步引导清单只挂在 /projects（BLOCK-264），
+            而欢迎页此前没有任何通往它的入口，首跑用户走不到清单。 */}
+        <button
+          type="button"
+          className={styles.projectsEntry}
+          onClick={() => void navigate('/projects')}
+          data-testid="projects-entry"
+        >
+          打开项目管理
+          <Icon name="chevron-right" size={13} />
+        </button>
+
         <div className={styles.composerCard}>
           <div className={styles.composerTopRow}>
             <div className={styles.pickerWrap}>
@@ -589,7 +635,7 @@ export default function Welcome(): React.ReactElement {
             onConversationChange={() => void navigate(`/project/${selectedId}`)}
                 ownsCopilotAsk
                 composerOnly
-                sendGuard={selectedProject ? undefined : guardNoProjectSend}
+                sendGuard={guardSend}
               />
             </div>
           )}
@@ -603,6 +649,19 @@ export default function Welcome(): React.ReactElement {
         )}
         {hint && !error && (
           <p className={styles.actionHint}>{hint}</p>
+        )}
+        {modelBlockOpen && modelConfigured === false && (
+          <div className={styles.modelBlockBanner} role="alert" data-testid="no-model-block">
+            <span>还没有配置模型——先在设置里配置模型接口与密钥，再开始任务。</span>
+            <button
+              type="button"
+              className={styles.modelBlockAction}
+              onClick={() => void navigate('/settings')}
+              data-testid="open-settings"
+            >
+              打开设置
+            </button>
+          </div>
         )}
         </div>
 

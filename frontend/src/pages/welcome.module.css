@@ -49,6 +49,51 @@
   text-align: center;
 }
 
+/* W10-04 — /projects 一级入口：轻量文字按钮，默认收敛不占空间。 */
+.projectsEntry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  margin: 0 auto var(--petri-space-4);
+  padding: var(--petri-space-2) var(--petri-space-3);
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font-size: var(--petri-font-size-sm);
+  cursor: pointer;
+}
+
+.projectsEntry:hover {
+  background: var(--petri-hover-bg);
+  color: var(--petri-text-primary);
+}
+
+/* W10-04 — 未配模型拦截提示行：与 hint 同级的最小条幅。 */
+.modelBlockBanner {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-secondary);
+}
+
+.modelBlockAction {
+  flex-shrink: 0;
+  padding: var(--petri-space-1) var(--petri-space-3);
+  border: 1px solid var(--petri-border-default);
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-primary);
+  font-size: var(--petri-font-size-sm);
+  cursor: pointer;
+}
+
+.modelBlockAction:hover {
+  background: var(--petri-hover-bg);
+}
+
+
 .composerCard {
   width: 100%;
   display: flex;
