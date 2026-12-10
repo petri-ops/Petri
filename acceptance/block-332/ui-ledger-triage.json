@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-09T08:56:44.994Z",
+  "generatedAt": "2026-12-10T06:47:15.150Z",
   "ledger": "docs/ui-productization-audit.md",
   "sections": 541,
   "uniqueIds": 532,
   "counts": {
-    "blocked": 19,
+    "verified": 481,
     "live-missing": 29,
-    "verified": 480,
+    "blocked": 18,
     "closed": 13
   },
-  "debt": 48,
+  "debt": 47,
   "liveMissing": [
     {
       "id": "UI-728",
@@ -158,12 +158,6 @@
     }
   ],
   "blocked": [
-    {
-      "id": "UI-727",
-      "deps": [],
-      "external": true,
-      "title": "欢迎页/错误边界键盘焦点环 + 死 CSS 清理（2026-11-25 **in_progress**；harness 隐形体验优化队列 2 B4+B5；行为面，观感零代签）"
-    },
     {
       "id": "UI-725",
       "deps": [],

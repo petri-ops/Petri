@@ -44,7 +44,7 @@ const EVIDENCE = path.join(root, 'acceptance', 'block-332', 'ui-ledger-triage.js
 // 19/19 全绿，观感 pending_human_eye 不代签（同 UI-706/D8 口径判 blocked）。
 // 按 BLOCK-370/376/455 先例上限随事实上调 blocked 22→23 / total 35→36；
 // 用户实机过目翻 verified 后降回。
-const DEBT_CEILING = { liveMissing: 30, blocked: 23, total: 48 }; // UI-709/710 + UI-754（W9 前端体验）+ UI-755（W10-04 欢迎页首跑路径，代码+单测完成、观感待 owner 实机）新条目判档 live-missing；沿 UI-706/707 扩容先例（补腿/签字后下调）
+const DEBT_CEILING = { liveMissing: 29, blocked: 18, total: 47 }; // W11-02（2026-12-10）沿第 48-51 行既定预告「W11 补腿批与观感过目后沿先例降回」下调：UI-727 偏好预审闭环翻 verified（owner「按照你的建议推进下去」采纳统一 token 环标准，两轮实机判据+截图留痕）→ blocked 19→18、总债 48→47；UI-728 判据②停裁决维持 live-missing（如实未清偿）。同构快照同批重生成（npm run ui:audit:triage）。
 // W3-02（2026-12-07，沿 BLOCK-370/376「上限随事实同步上调」同一先例）：UI-713/719/721/723/725/727/728/732/733
 // 等 2026-11-19 起新条目按纪律判 live-missing/pending（观感零代签、实机腿归 W11 走查批），分诊实测
 // liveMissing=28（UI-732 段首补合法状态词后归桶）/ blocked=18 / 总债 46（同构快照同批重生成）——上限随事实上调

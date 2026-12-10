@@ -10890,6 +10890,18 @@
       "tests": [
         "test/w11-04-test-instance-viewport.test.mjs"
       ]
+    },
+    {
+      "id": "w11-02-composer-focus-ring",
+      "note": "W11-02/UI-727 偏好预审闭环（owner 2026-12-10「按照你的建议推进下去」采纳推荐候选「统一 token 环、chrome 区提亮变体豁免」）：composer 十交互件键盘焦点环收编 2px accent token 环。accent 棘轮 19→20 重锚留因（focus/键盘可达五类合法语义）。判据=test/w11-02-composer-focus-ring-contract.test.mjs；实机复验证据落 acceptance/w11/（归 w11-test-infra-viewport 规则既有覆盖）。",
+      "patterns": [
+        "frontend/src/components/copilot/simple-chat.css",
+        "test/w11-02-composer-focus-ring-contract.test.mjs"
+      ],
+      "tests": [
+        "test/w11-02-composer-focus-ring-contract.test.mjs",
+        "frontend/src/styles/theme-token-contract.test.ts"
+      ]
     }
   ]
 }

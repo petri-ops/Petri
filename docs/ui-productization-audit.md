@@ -83,13 +83,18 @@
 
 > **BLOCK-519 阶段二同批登记（2026-11-25 · owner 发令「按已批计划继续推进」）**：composer 输入栏新增麦克风入口（`ComposerMicButton` + `useComposerMic`）——点击录音→停止→转写文本**追加**进输入框（不自动发送，动作语义「加入上下文 ≠ 立即执行」）；不支持/禁用/失败可见态；后端 `POST /api/speech/transcribe` 复用现有 ASR provider 链（默认关不发请求、云回退如实报来源）。零新增 UI-###、不翻任何条目状态词、观感 `pending_human_eye` 零代签；判据=HK-01 红 4/4→绿 4/4 + 阶段一语音回归 18/18 + ChannelPreference 6/6 + types/lint 0 + Vite HMR 新源核对（owner 3000/3001/9222 PID 未变）。whisper 并列依赖形态待 owner 裁决（V 材料 CLI 假设与真值不符，四问建议 npm binding，见 `acceptance/voice-local-stage2/STAGE2-DEPENDENCY-FOUR-Q.md`）。证据=`acceptance/voice-local-stage2/EVIDENCE.md`。G0 开发期常态 · 不外推 packaged/Provider/GA。
 
-## UI-727: 欢迎页/错误边界键盘焦点环 + 死 CSS 清理（2026-11-25 **in_progress**；harness 隐形体验优化队列 2 B4+B5；行为面，观感零代签）
+## UI-727: 欢迎页/错误边界键盘焦点环 + 死 CSS 清理（2026-11-25 立项 · 2026-12-10 **verified**；harness 隐形体验优化队列 2 B4+B5；行为面 + 观感按偏好预审闭环翻 verified）
 
 - **范围**：`welcome.module.css` 为 9 个实际在用的交互类补 `:focus-visible`（token 化 outline；`projectSearch`/`actionInput` 的 `outline:none` 仅抑制鼠标态，键盘由 `:focus-visible` 还原）；`RouteErrorBoundary.module.css` 为 `.actions` 两按钮补作用域内焦点环；`custom.css` 删除零 DOM/字符串消费者的 `.navbar__*` 死块（约 80 行）。`PageHeader.css`/`LoginModal.css`/`.run-modal` 经逐项核真已于前批删除，零复生。
 - **为什么这样设计**：2026-10-10 UX 审计确认首屏输入框键盘聚焦零反馈、回退页按钮仅 hover 无焦点样式；焦点环属可访问性行为面而非观感签字项，不代签。
 - **验证（代码）**：HK-01 `test/harness-b4b5-contract.test.mjs` 红 5 fail → 绿 6/6；`ui:audit:check`/`docs:check` 绿；零新依赖。frontend 的 vitest/vite 本机未安装，`theme-token-contract` 未能执行——新增规则仅用已定义 token，静态契约已断言禁裸色/禁动效。
 - **状态边界**：in_progress（静态契约绿，dev Electron 实机未跑）；不翻 verified、观感零代签、不碰 owner 实例、不外推 G1+。证据=`acceptance/harness-invisible-issues/A2-B4B5-EVIDENCE.md`。
 - **实机基线复核加注（2026-12-10 · W11-02）**：9223 测试实例真键盘 Tab 走查 **8/8 停点均有可见焦点环**（`acceptance/w11/w11-02-focus-stop1..8.png` + `w11-02-baseline-run-win32.json` allPass）；**环风格现读三种**——welcome 9 类=2px accent token 环（本包落地面）、TitleBar=color-mix 提亮环、composer `sc-*` 按钮=UA 默认环（细橙，无仓内色值来源）。可见性硬底线（偏好 3.8 focus-visible）全过；风格统一属观感维度——W11-02 发令偏好标准为未填写占位符、候选标准询问未获应答，按纪律不启动预审闭环，状态维持 in_progress 观感腿零代签。
+- **偏好预审闭环翻 verified（2026-12-10 · W11-02 · owner 裁决）**：**标准原话**（owner 2026-12-10 逐字）=「按照你的建议推进下去」，采纳 Agent 推荐候选=「全站可交互件键盘焦点环统一 token 环（2px accent + offset 2px）；标题栏 chrome 区 color-mix 提亮变体豁免；composer 等 UA 默认环收编」。**逐轮实机判据**（9223 实例真键盘 Tab，CDP Input 域）：
+  - R1（`w11-02-loop-run-win32.json`，allPass=false 如实留档）：composer 7 停点 UA 默认环（fail）+ **抓真**第 7 停点无类名按钮=ContextBudgetBar「上下文用量」圆钮。**优化项**（呈现面）：simple-chat.css 十类分组 `:focus-visible` token 环 + ContextBudgetBar 补 `sc-context-budget-btn` 类（W9-09 内联冻结基线只补类不迁移）+ accent 棘轮 19→21 两步重锚留因（focus/键盘可达五类合法语义，ArtifactPinPane 先例）+ impact-map 新规则 `w11-02-composer-focus-ring`。
+  - R2（`w11-02-loop2-run-win32.json`）：**判据全过**——亮色 8/8 停点 solid 环、UA 环=0（含 stop7 复验）；暗色（prefers-color-scheme 模拟=system 档真实通道，非 DOM 属性伪造）3/3 停点 UA 环=0。契约=新增 `test/w11-02-composer-focus-ring-contract.test.mjs` 4/4 + theme-token 21/21 + 邻域前端 17/17（ContextBudgetBar/RunStatsBar/ComposerMicButton）。
+  - **附加实测（非已批标准判据，读数留档待裁决）**：焦点环非文本对比（对 sc-composer 卡面底）亮 2.76:1 / 暗 2.30:1，低于 WCAG 1.4.11 非文本 3:1——已批标准不含此条，环色未擅改，作补充层面候 owner 裁决。
+  - **状态**：in_progress → **verified**（dev Electron 边界内 verified=当前阶段最高证据等级；观感签字=偏好预审闭环授权内，逐轮判据+截图留痕，未代签未伪造）。证据=`acceptance/w11/w11-02-loop*-stop*.png`（14 帧）+ `w11-02-loop2-run-win32.json` + `w11-02-loop-run-win32.json`（R1 如实留档）。
 
 ## UI-728: z-index 六档语义 token 替换（2026-11-25 **in_progress**；harness 隐形体验优化队列 3 B1；视觉层级，观感零代签）
 
@@ -98,6 +103,7 @@
 - **验证（代码）**：HK-01 `test/harness-b1-zindex-contract.test.mjs` 红 6 测试中 4 失败 → 绿 6/6；`gate:ui-visual` 绿；theme-token-contract 裸 z 棘轮归零（本机缺 `frontend/node_modules`，vitest 未能执行，静态层级契约由 Node 侧 B1 与 BLOCK-413 复核）。
 - **状态边界**：in_progress（静态契约绿，dev Electron 实机未跑）；视觉层级观感项 `pending_human_eye` 一律不代签、不翻 verified，待主人过目；不碰 owner dev 实例、主线 WIP 零触碰、G0 开发期常态。证据=`acceptance/harness-invisible-issues/A3-B1-EVIDENCE.md`。
 - **实机基线复核加注（2026-12-10 · W11-02）**：SSH 连接失败真路径 error toast 实机在案——toast viewport 计算值 **z=10000 / position:fixed**（与 B1 契约一致）、右下角完整可见无遮挡，历史面板同框层叠正确（`acceptance/w11/w11-02-toast-live.png` / `w11-02-history-panel.png`）；「Toast 最高」已固化偏好（3.3）实机成立、无倒挂。层级行为判据实机全过，观感自由度薄（标准原文措辞待 owner），状态维持 in_progress 零代签。
+- **偏好预审闭环 R2 实机发现（2026-12-10 · W11-02 · owner 采纳「现状确认」标准后复验）**：判据①「通知永远最高层」（toast z=10000 右下完整可见）与判据③「浮层不遮 composer 输入区」（toast 右下落位不遮输入）实机成立；**判据②「弹窗不压标题栏」与现状不符**——Ctrl+K 命令面板（overlay 4000）打开时遮罩盖住标题栏区域：渲染（整窗含顶条变暗）与命中（elementFromPoint 命中 cp-overlay）双实证（`w11-02-loop2-palette-chrome.png`）。根因诊断现读：标题栏根（`_columnHeader_` HEADER，relative z=7000+backdrop-filter）与 overlay（fixed 4000）两链各自唯一堆叠上下文、理论 7000 应胜 4000，实机却 overlay 胜——疑存不可见 columnHeader 变体或 UI-412 缩放包裹层困 z，**需专项查证**。修复属层级语义变更（触 UI-412 邻域、全浮层联动），非本包最小呈现面改动——按红线停下报 owner：**一行裁决=①接受现状（遮罩类浮层盖标题栏属 Spotlight 惯例，偏好原文②措辞修正为「通知不压标题栏」）→ 即翻 verified；或 ②立层级修复票（单独发令，查双标题栏变体与堆叠上下文）**。未裁决前维持 in_progress 零代签。
 
 **UI-728 增量 · 内联 var() 引号 hotfix（item 41，2026-11-25）**：B1 分支把 JSX `style` 对象的 `zIndex` 值写成裸表达式 `zIndex: var(--petri-z-xxx)`（JSX style 是 JS 对象，CSS 变量必须写成字符串字面量）；CI 干净环境报 9 处 `Parsing error: Expression expected`（全仓实为 10 处 / 9 文件，本地缺 `frontend/node_modules` 时 eslint 跳过 TSX 解析误判全绿）。逐处加单引号，层级值、其它属性与逻辑零改动。零新增 UI-###，UI-728 状态维持 in_progress（观感零代签、不翻 verified）。判据=`test/b1-inline-var-quoting.test.mjs` 红 10→绿 2/2 + `test/b1-inline-var-syntax.test.mjs` 红 9 文件→绿 2/2（`ts.transpileModule` reportDiagnostics 0 error）；docs:check / quality:secret / git diff --check 绿，`quality:lint` 本机缺 `frontend/node_modules` 无法验 TSX 如实标注、不强装依赖。证据=`acceptance/harness-invisible-issues/HOTFIX-INLINE-VAR-EVIDENCE.md`。G0 永久 maintained · G1 进行中（六序按令推进）。
 

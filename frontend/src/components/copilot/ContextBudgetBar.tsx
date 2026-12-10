@@ -131,6 +131,7 @@ export function ContextBudgetButton({ budget, activeContextWindow }: ContextBudg
     <div ref={ref} style={{ position: 'relative', flexShrink: 0 }}>
       <button
         type="button"
+        className="sc-context-budget-btn"
         onClick={() => setOpen((v) => !v)}
         title="上下文用量（点击查看详情）"
         style={{

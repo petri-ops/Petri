@@ -1,0 +1,44 @@
+{
+  "flow": "w11-02-loop2-probe",
+  "platform": "win32",
+  "finishedAt": "2026-12-10T06:34:41.900Z",
+  "assertions": [
+    {
+      "name": "L1_tab_walk_no_ua_ring",
+      "pass": true,
+      "detail": "stops=8 solid环=8 UA环=0"
+    },
+    {
+      "name": "L2_light_ring_contrast_measured",
+      "pass": false,
+      "detail": "[class*=\"sc-access-btn\"]=2.76; [class*=\"chip\"]=err:focus_moved; [class*=\"sc-context-budget-btn\"]=err:no opaque bg（记录值；≥3:1 与否归补充层面裁决）"
+    },
+    {
+      "name": "B0_dark_theme_active",
+      "pass": true,
+      "detail": "path=emulated-media"
+    },
+    {
+      "name": "B1_dark_ring_contrast_measured",
+      "pass": false,
+      "detail": "[class*=\"sc-access-btn\"]=2.3; [class*=\"chip\"]=err:focus_moved; [class*=\"sc-context-budget-btn\"]=err:no opaque bg（记录值）"
+    },
+    {
+      "name": "B2_dark_tab_walk_no_ua_ring",
+      "pass": true,
+      "detail": "stops=3 UA环=0"
+    },
+    {
+      "name": "C1_palette_under_chrome",
+      "pass": false,
+      "detail": "overlay=4000 < chrome-token=7000; 标题栏命中=false(chain=cp-overlay>>)"
+    },
+    {
+      "name": "C2_palette_screenshot",
+      "pass": true,
+      "detail": "D:\\1.WorkDir\\petri\\acceptance\\w11\\w11-02-loop2-palette-chrome.png"
+    }
+  ],
+  "allPass": false,
+  "note": "W11-02 第二轮复验：量测缺陷修复后；对比度读数为记录值（≥3:1 归补充层面裁决）"
+}

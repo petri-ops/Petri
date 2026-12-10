@@ -1,0 +1,44 @@
+{
+  "flow": "w11-02-loop-probe",
+  "platform": "win32",
+  "finishedAt": "2026-12-10T06:20:09.229Z",
+  "assertions": [
+    {
+      "name": "L1_tab_walk_no_ua_ring",
+      "pass": false,
+      "detail": "stops=8 UA-ring=1(BUTTON) token-ring=0"
+    },
+    {
+      "name": "L2_light_ring_contrast",
+      "pass": false,
+      "detail": "undefined=err:lum parse; chip=err:not_found; undefined=err:lum parse"
+    },
+    {
+      "name": "B0_dark_theme_active",
+      "pass": true,
+      "detail": "path=emulated-media theme=dark"
+    },
+    {
+      "name": "B1_dark_ring_contrast",
+      "pass": false,
+      "detail": "undefined=err:lum parse; chip=err:not_found; undefined=err:lum parse"
+    },
+    {
+      "name": "B2_dark_tab_walk_no_ua_ring",
+      "pass": true,
+      "detail": "stops=3 UA-ring=0()"
+    },
+    {
+      "name": "C1_palette_under_chrome",
+      "pass": false,
+      "detail": "overlay=4000 < titleBar=500 (dialog role=dialog)"
+    },
+    {
+      "name": "C2_palette_screenshot",
+      "pass": true,
+      "detail": "D:\\1.WorkDir\\petri\\acceptance\\w11\\w11-02-loop-palette-chrome.png"
+    }
+  ],
+  "allPass": false,
+  "note": "W11-02 偏好预审闭环复验：统一 token 环标准（UI-727）+ 现状确认标准（UI-728）实机判据"
+}

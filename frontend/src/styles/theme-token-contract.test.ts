@@ -440,7 +440,11 @@ describe('theme token contract', () => {
       // UI-593 空态重排：+7 = 工作区标题章底色/入口卡图标章（默认+hover）/卡片 hover accent 描边与底色——宪章五类「交互态入口卡」合法语义（同 ArtifactPinPane/拖拽把手先例）
       // UI-596 最近使用徽章：+2 = pill 底色+文字色（交互态入口卡语义延续）
       'pages/project-workspace.module.css': 63,
-      'components/copilot/simple-chat.css': 19,
+      // W11-02/UI-727 偏好预审闭环（owner 2026-12-10「按照你的建议推进下去」采纳「统一 token 环」标准）：
+      // +2 = composer 交互件分组 :focus-visible token 环（10 类 + 第一轮实机探针抓真补收编
+      // ContextBudgetBar 圆钮，宪章五类「focus/键盘可达」合法语义，同 ArtifactPinPane
+      // 「键盘可达 focus ring」先例；判据=test/w11-02-composer-focus-ring-contract.test.mjs）
+      'components/copilot/simple-chat.css': 21,
       // BLOCK-423 设置页视觉改版：+4 = checkbox / 搜索框 focus 描边 / 导入来源选中卡片描边 / 输入 focus 描边
       // （宪章五类「交互态」合法语义，对标 button.module.css .primary 与 AnnotationOverlay 选中态先例）。
       // UI-752：文件由 CSS module 转纯 CSS 承载，条目随文件改名平移，计数不变。

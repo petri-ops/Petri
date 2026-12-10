@@ -50,3 +50,26 @@ owner 发令「开始 W11-02 观感预审」，但偏好标准字段为未填写
 证据=`w11-02-focus-stop1..8.png` + `w11-02-toast-live.png` + `w11-02-history-panel.png` + `w11-02-baseline-run-win32.json`（allPass=true，含断言明细与计算值读数）。
 
 **重开条件**：owner 给出任一维度的一句偏好标准，即对该维度走预审闭环（实机截图逐条判据 → 优化建议 → 自动改呈现面 → 复验 → 翻 verified，≤3 轮；不改功能语义）。候选标准原文已随询问呈报（焦点环：统一 token 环（荐）/全站唯一环/可见即可/强调环；层级：现状确认（荐）/确认+细则/toast 改顶部横幅）。
+
+## W11-02 偏好预审闭环（2026-12-10 · owner 裁决「按照你的建议推进下去」采纳两推荐候选）
+
+**标准原话留痕**（owner 2026-12-10 逐字）＝「好的 按照你的建议推进下去 偏好标准有需要补充的层面吗」→ 采纳推荐候选：UI-727＝统一 token 环（chrome 区 color-mix 提亮变体豁免）；UI-728＝现状确认（通知最高层/弹窗不压标题栏/浮层不遮 composer）。
+
+### UI-727 两轮实机（R1 抓真 → 优化 → R2 复验 → 翻 verified）
+
+- **R1**（`w11-02-loop-run-win32.json`，allPass=false 如实留档）：真键盘 Tab 8 停点中 composer 7 停点 UA 默认环；**抓真** stop7＝ContextBudgetBar「上下文用量」圆钮（无类名、内联样式族）。
+- **优化（呈现面）**：simple-chat.css 十类分组 `:focus-visible` token 环（HK-01 契约红→绿 4/4）；ContextBudgetBar 补 `sc-context-budget-btn` 类（W9-09 冻结基线只补类不迁移）；accent 棘轮 19→20→21 两步重锚留因；impact-map 新规则 `w11-02-composer-focus-ring`。
+- **R2**（`w11-02-loop2-run-win32.json`）：亮色 8/8 solid 环 UA=0（含 stop7 复验）；暗色（prefers-color-scheme 模拟＝system 档真实通道）3/3 UA=0；theme-token 21/21＋邻域前端 17/17。**UI-727 翻 verified**（台账 heading 同步）。
+- **附加实测（非已批判据，留档候裁决）**：环非文本对比（对 sc-composer 卡面）亮 **2.76:1** / 暗 **2.30:1**（WCAG 1.4.11 非文本 3:1 线下）——环色未擅改，作补充层面。
+
+### UI-728 R2 实机（判据①③成立，判据②与现状不符 → 停下报 owner）
+
+- 判据① toast 最高（z=10000 右下完整可见，基线帧）；判据③ 不遮 composer（右下落位，基线帧）——成立。
+- **判据②「弹窗不压标题栏」不符**：Ctrl+K 命令面板（overlay 4000）打开时遮罩盖标题栏——渲染（整窗含顶条变暗）＋命中（elementFromPoint→cp-overlay）双实证（`w11-02-loop2-palette-chrome.png`）。
+- 根因诊断现读（`diagnose` 探针）：标题栏根 `_columnHeader_`（HEADER，relative z=7000＋backdrop-filter）与 overlay（fixed 4000）两链各自唯一堆叠上下文，理论 7000 胜 4000、实机反输——疑不可见 columnHeader 变体或 UI-412 缩放包裹层困 z，需专项查证。修复属层级语义变更（触 UI-412 邻域），非本包最小呈现面——**按红线停，一行裁决等 owner**（接受现状改措辞即翻 verified / 立层级修复票），维持 in_progress 零代签。
+
+### 探针量测缺陷如实登记（非产品 fail）
+
+R2 中 chip 停点 `focus_moved`（module 哈希类选择器 focus 不驻留）与 budget 圆钮 `no opaque bg`（祖先链走查 14 层无不透明底到顶）两处读数弃用；代表读数取 sc-access-btn（两主题底=sc-composer 同类名可比）。探针脚本均为一次性不入库（OS temp）。
+
+**过程**：9223 实例用毕即 kill（PID 12192，无窗纪律）；零 prefs 写入、零项目数据变更（本轮无种子）。证据面=`acceptance/w11/w11-02-loop*`（16 帧+2 run JSON）。
