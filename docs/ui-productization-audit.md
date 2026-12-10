@@ -243,7 +243,7 @@
 
 **2026-12-09 W11-01 走查复核**：ui702-toast-history-live flow 复跑 **7/7 allPass**（SSH 连接失败→error toast→历史入口/role=log 面板/消息回看/清空全链，证据=acceptance/block517-walk-batch/ui702-toast-history-live-win32.json）；机械腿复核通过，观感腿维持 pending_human_eye 归人零代签。
 
-## UI-702: 通知历史回看 + viewer 降级 status 语义（BLOCK-387 / post-S7 H2；2026-11-09 in_progress → **2026-11-24 机械实机腿补齐（BLOCK-517 W1：ui702-toast-history-live 7/7 allPass，dev Electron 边界内）——状态维持 in_progress：观感腿（层级/遮挡/长消息换行/暗色对比）pending_human_eye 归人，零代签**）
+## UI-702: 通知历史回看 + viewer 降级 status 语义（BLOCK-387 / post-S7 H2；2026-11-09 立项 → 2026-11-24 机械实机腿补齐（BLOCK-517 W1：ui702-toast-history-live 7/7 allPass，dev Electron 边界内）→ **2026-12-10 verified（owner 口令「702 694 698 过」逐字留痕；观感腿=层级/遮挡/长消息换行/暗色对比过目通过 + 复跑 7/7 allPass 同帧证据 `acceptance/w11/ui702-toast-history.png`）**）
 
 - **变化面**：ToastProvider 增加有界通知历史（播报即入历史、同 (variant,message) 去重、上限 50、可展开/清空、面板 role=log）；viewport 内新增「通知历史（N）」入口，不新建第二套通知中心。ResultArtifactShell 的 viewer 降级原因由 role=note 升为 role=status + aria-live=polite（非错误不抢话，但进播报队列）。
 - **为什么这样设计**：4 秒提示对 error/warning 是「一闪而过的不可回看事实」；历史复用已播报内容，零新增投递通道。降级原因是用户当下必须知道的状态变化，role=note 不进读屏播报队列。
@@ -402,7 +402,7 @@
 
 **2026-12-09 W11-01 走查复核**：ui698-a11y-live flow 复跑 **5/5 allPass**（项目树 role=tree/treeitem/aria-expanded + 导入面板语义腿在场；inert 双模态 live 腿 UI 态不存在如实 skip、契约测试 4/4 覆盖，证据=…/ui698-a11y-live-win32.json）；机械腿复核通过，状态维持 in_progress（待实机观感部分归人）。
 
-## UI-698: 隐藏层 inert + 项目树语义 + 导入面板表单语义/live region + 字号 token 首例（BLOCK-369 NSO-W3 F-18；2026-11-06 **in_progress（代码+契约测试完成，待实机观感）**）
+## UI-698: 隐藏层 inert + 项目树语义 + 导入面板表单语义/live region + 字号 token 首例（BLOCK-369 NSO-W3 F-18；2026-11-06 立项 → **2026-12-10 verified（owner 口令「702 694 698 过」逐字留痕；机械腿复跑 5/5 allPass（inert 双模态 UI 态不存在以契约 4/4 覆盖，如实）+ 观感过目通过**）
 
 - **CenterPanel 非 chat 投影层 inert**：此前仅 aria-hidden（输入框/按钮仍可 Tab 进入不可见层）；现投影层带 inert（React 18 类型缺属性→展开旁路）。chat 模式不带。
 - **项目树语义**：容器 role=tree+aria-label；节点 role=treeitem+aria-expanded（LeftPanel ProjectTree）。
@@ -438,7 +438,7 @@
 
 **2026-12-09 W11-01 走查复核**：ui694-settings-live flow 复跑 **7/7 allPass**（模型允许清单/原因码词表/重新检测/Agent 审计四段在场+只读走查无副作用；pdf 真渲染腿需 pinned 快照产物如实 skip，证据=…/ui694-settings-live-win32.json）；实机腿复核通过，状态维持 in_progress（观感待实机归人）。
 
-## UI-694: 功能面接线批——设置面板五段 + 档位锁定提示 + 钉住多格式预览（BLOCK-346 T1/T3/T4；2026-11-04 **in_progress（代码+组件测试完成，待实机腿；按纪律不标 verified）**；2026-11-06 BLOCK-359 W0 维护注记）
+## UI-694: 功能面接线批——设置面板五段 + 档位锁定提示 + 钉住多格式预览（BLOCK-346 T1/T3/T4；2026-11-04 立项 → 2026-11-06 BLOCK-359 W0 维护注记 → **2026-12-10 verified（owner 口令「702 694 698 过」逐字留痕；机械腿复跑 7/7 allPass（pdf 真渲染腿需 pinned 快照产物如实 skip）+ 五段观感过目通过**）
 
 - **设置「决策与调度」新增五段**（后端能力早已存在、此前前端零调用）：①模型允许清单（读写 `allowedModels` + 理由账本逐行 `模型=理由`，开放/白名单两态如实标注）②原因码词表（折叠展示 `/api/ai/reason-codes`，点开才拉）③运行环境包「重新检测」（复用既有 list IPC，不新增通道）④Agent 操作审计与撤销（`agent-audit` 列表 + `agent-undo/:token` + `agent-settings` 暂停开关）⑤记忆压缩策略（`memory-policy` 读写 + 生效来源标注 + `memory-wipe` 二次确认）。
 - **侧聊窗档位锁定显式化**：`accessModeLocked` 上抛，菜单加锁定说明条 + 四项 `disabled`（原为点了静默无反应）。

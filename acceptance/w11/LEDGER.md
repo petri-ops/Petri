@@ -20,6 +20,8 @@ owner 发令「行」（明确口径：先搞完本机部分，Mac/隧道相关�
 | UI-702 | ui702-toast-history-live | **7/7 allPass** | — |
 | UI-694 | ui694-settings-live | **7/7 allPass** | pdf 真渲染腿（需 pinned 快照产物） |
 | UI-698 | ui698-a11y-live | **5/5 allPass** | inert 双模态（UI 态不存在，契约 4/4 覆盖） |
+
+**观感口令落地（2026-12-10）**：owner 逐字「**702 694 698 过**」→ UI-702/694/698 三项翻 verified（机械腿复跑 allPass 同帧证据 + 观感过目，heading 同步）；UI-697/699 未提及维持 in_progress（各有 skip 腿如实标注）；UI-754/755 未提及维持 in_progress。证据债 46→43 + BLOCK-332 快照同批重锚 + 上限棘轮同步下调。
 | UI-699 | ui699-cv-live | **5/5 allPass** | 结果库行 cv（结果面板 UI 态依赖，台账原注） |
 | UI-697 | ui697-viewer-fallback-live | **5/5 allPass** | 机器可读 fallback-reason（属结果面，P6 裁决后不可达） |
 

@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-10T07:44:23.270Z",
+  "generatedAt": "2026-12-10T08:37:59.042Z",
   "ledger": "docs/ui-productization-audit.md",
   "sections": 541,
   "uniqueIds": 532,
   "counts": {
-    "verified": 482,
+    "verified": 485,
     "blocked": 18,
-    "live-missing": 28,
+    "live-missing": 25,
     "closed": 13
   },
-  "debt": 46,
+  "debt": 43,
   "liveMissing": [
     {
       "id": "UI-723",
@@ -22,29 +22,14 @@
       "title": "断点档位收敛 17→4 档单源（2026-11-21 **in_progress**；UI 轨，R2 清偿批 S6b/P0-2 · U-04 预授权执行，行为基线同套绿，观感零代签"
     },
     {
-      "id": "UI-702",
-      "deps": [],
-      "title": "通知历史回看 + viewer 降级 status 语义（BLOCK-387 / post-S7 H2；2026-11-09 in_progress → **2026-11-24 "
-    },
-    {
       "id": "UI-699",
       "deps": [],
       "title": "字号 token 收敛 12 处 + 结果库/会话行 content-visibility DOM 预算起步（BLOCK-370 NSO-W3b；2026-11-06 **in_p"
     },
     {
-      "id": "UI-698",
-      "deps": [],
-      "title": "隐藏层 inert + 项目树语义 + 导入面板表单语义/live region + 字号 token 首例（BLOCK-369 NSO-W3 F-18；2026-11-06 **"
-    },
-    {
       "id": "UI-697",
       "deps": [],
       "title": "viewer 分派三段式 + 降级原因上抛 + prefs/实验开关失败可见（BLOCK-369 NSO-W3 F-09/F-10；2026-11-06 **in_progress"
-    },
-    {
-      "id": "UI-694",
-      "deps": [],
-      "title": "功能面接线批——设置面板五段 + 档位锁定提示 + 钉住多格式预览（BLOCK-346 T1/T3/T4；2026-11-04 **in_progress（代码+组件测试完成，待实"
     },
     {
       "id": "UI-513",
