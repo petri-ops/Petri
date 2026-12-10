@@ -1,0 +1,50 @@
+{
+  "flow": "w11-02-baseline-probe",
+  "platform": "win32",
+  "startedAt": "2026-12-10T00:46:25.161Z",
+  "finishedAt": "2026-12-10T00:46:25.162Z",
+  "assertions": [
+    {
+      "name": "F0_welcome_page_loaded",
+      "pass": true,
+      "detail": "{\"url\":\"/\",\"bodyText\":\"上次运行未正常结束（2026/12/9 19:07:44）。本地记录，未上传。|知道了|27|工作台|新建任务|项目总览|扩展|知识空间|项目|BLOCK321\"}"
+    },
+    {
+      "name": "F1_focus_ring_visible_on_keyboard_focus",
+      "pass": true,
+      "detail": "keyboard Tab 8 stops, ring visible at 8: sc-prompt-enhance-inline@0.986437px/rgb(229, 151, 0); sc-access-btn@0.986437px/rgb(229, 151, 0); sc-model-btn sc-model-name-btn@0.986437px/rgb(229, 151, 0); sc-model-btn sc-thinking-btn@0.986437px/rgb"
+    },
+    {
+      "name": "Z0_ssh_project_seeded",
+      "pass": true,
+      "detail": "id=p_mxgu6fr4_3uen status=200"
+    },
+    {
+      "name": "Z1_connect_clicked",
+      "pass": true,
+      "detail": "clicked"
+    },
+    {
+      "name": "Z2_toast_present_with_z",
+      "pass": true,
+      "detail": "{\"z\":\"10000\",\"pos\":\"fixed\",\"visible\":false}"
+    },
+    {
+      "name": "Z3_toast_screenshot",
+      "pass": true,
+      "detail": "D:\\1.WorkDir\\petri\\acceptance\\w11\\w11-02-toast-live.png"
+    },
+    {
+      "name": "Z4_history_panel_screenshot",
+      "pass": true,
+      "detail": "D:\\1.WorkDir\\petri\\acceptance\\w11\\w11-02-history-panel.png z={\"z\":\"auto\",\"pos\":\"static\"}"
+    },
+    {
+      "name": "Z9_cleanup_project_deleted",
+      "pass": true,
+      "detail": "status=200"
+    }
+  ],
+  "allPass": true,
+  "note": "W11-02 观感预审基线：截图+计算值留档，不代签不翻状态"
+}

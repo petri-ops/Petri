@@ -29,10 +29,24 @@ owner 发令「行」（明确口径：先搞完本机部分，Mac/隧道相关�
 ## 挂账登记（不阻塞、不硬做）
 
 - **W11-01 后半**（UI-693/663/595/593/475/482/522/650/468）：需隧道环境或真实 provider——external-blocked，等条件
-- **W11-02**（UI-727 键盘焦点环/UI-728 z-index token）：pending owner 偏好标准——有标准走预审闭环，无标准维持 in_progress
+- **W11-02**（UI-727 键盘焦点环/UI-728 z-index token）：pending owner 偏好标准——有标准走预审闭环，无标准维持 in_progress（**2026-12-10 基线已采：机械腿实机过，见下文专节**）
 - **W11-03**（macOS 复跑/双架构包/进程存活/磁盘满/packaged 抓包/ACL）：需 macOS 硬件与真环境——external-blocked
 - **W11-05**（B2 间距 token）：观察维持
 
 ## 清理纪律
 
 9223 测试实例走查完成即 kill（PID 36408 已终止，无窗纪律遵守）。
+
+## W11-02 观感预审基线（2026-12-10 · 机械腿实机过，观感腿 pending 标准）
+
+owner 发令「开始 W11-02 观感预审」，但偏好标准字段为未填写占位符（`<在此填入你的一句话标准>`）；按保留情况①给两维度候选标准（焦点环 4 条/层级 3 条，带现状截图与先例）询问一次，未获应答 → 按纪律⑤不启动预审闭环、不翻 verified、UI-727/728 维持 in_progress、零代签。
+
+**本批增量 = 实机基线采证（此前两项均为「静态契约绿、dev Electron 实机未跑」的缺位腿）**：
+
+- **UI-727 焦点环**：9223 实例真键盘 Tab（CDP Input 域）走查 8/8 停点均有可见焦点环；环风格现读三种——welcome 9 类=2px accent token 环（B4 落地面）、TitleBar=color-mix 提亮环、composer `sc-*` 按钮=UA 默认环（细橙 rgb(229,151,0)，非仓内色值）。可见性硬底线（偏好 3.8 focus-visible）全过；风格统一属观感维度待标准。
+- **UI-728 层级**：SSH 连接失败真路径 error toast 实机在案——toast viewport 计算值 z=10000/position:fixed（与 B1 契约一致）、右下角完整可见无遮挡，历史面板同框层叠正确无倒挂；「Toast 最高」已固化偏好（3.3）实机成立。
+- 过程：SSH 种子项目自清理（ui702 同法，DELETE 200）；9223 实例走查完成即 kill（PID 14392，无窗纪律）；dev 主栈保持在跑（owner 可按 HANDS-ON 直接过目）；探针脚本为一次性不入库（OS temp）。
+
+证据=`w11-02-focus-stop1..8.png` + `w11-02-toast-live.png` + `w11-02-history-panel.png` + `w11-02-baseline-run-win32.json`（allPass=true，含断言明细与计算值读数）。
+
+**重开条件**：owner 给出任一维度的一句偏好标准，即对该维度走预审闭环（实机截图逐条判据 → 优化建议 → 自动改呈现面 → 复验 → 翻 verified，≤3 轮；不改功能语义）。候选标准原文已随询问呈报（焦点环：统一 token 环（荐）/全站唯一环/可见即可/强调环；层级：现状确认（荐）/确认+细则/toast 改顶部横幅）。

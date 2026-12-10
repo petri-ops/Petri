@@ -89,6 +89,7 @@
 - **为什么这样设计**：2026-10-10 UX 审计确认首屏输入框键盘聚焦零反馈、回退页按钮仅 hover 无焦点样式；焦点环属可访问性行为面而非观感签字项，不代签。
 - **验证（代码）**：HK-01 `test/harness-b4b5-contract.test.mjs` 红 5 fail → 绿 6/6；`ui:audit:check`/`docs:check` 绿；零新依赖。frontend 的 vitest/vite 本机未安装，`theme-token-contract` 未能执行——新增规则仅用已定义 token，静态契约已断言禁裸色/禁动效。
 - **状态边界**：in_progress（静态契约绿，dev Electron 实机未跑）；不翻 verified、观感零代签、不碰 owner 实例、不外推 G1+。证据=`acceptance/harness-invisible-issues/A2-B4B5-EVIDENCE.md`。
+- **实机基线复核加注（2026-12-10 · W11-02）**：9223 测试实例真键盘 Tab 走查 **8/8 停点均有可见焦点环**（`acceptance/w11/w11-02-focus-stop1..8.png` + `w11-02-baseline-run-win32.json` allPass）；**环风格现读三种**——welcome 9 类=2px accent token 环（本包落地面）、TitleBar=color-mix 提亮环、composer `sc-*` 按钮=UA 默认环（细橙，无仓内色值来源）。可见性硬底线（偏好 3.8 focus-visible）全过；风格统一属观感维度——W11-02 发令偏好标准为未填写占位符、候选标准询问未获应答，按纪律不启动预审闭环，状态维持 in_progress 观感腿零代签。
 
 ## UI-728: z-index 六档语义 token 替换（2026-11-25 **in_progress**；harness 隐形体验优化队列 3 B1；视觉层级，观感零代签）
 
@@ -96,6 +97,7 @@
 - **为什么这样设计**：2026-10-10 UX 审计抓真 Toast(9999) 被标题栏(10001) 与登录弹窗(10000) 压住；不另立并行 token 家族，复用主题系统既有档位（任务要求六档为子集，raised/chrome/lightbox 为按需扩展档），零新依赖，双主题无关，reduced-motion 兜底不改。
 - **验证（代码）**：HK-01 `test/harness-b1-zindex-contract.test.mjs` 红 6 测试中 4 失败 → 绿 6/6；`gate:ui-visual` 绿；theme-token-contract 裸 z 棘轮归零（本机缺 `frontend/node_modules`，vitest 未能执行，静态层级契约由 Node 侧 B1 与 BLOCK-413 复核）。
 - **状态边界**：in_progress（静态契约绿，dev Electron 实机未跑）；视觉层级观感项 `pending_human_eye` 一律不代签、不翻 verified，待主人过目；不碰 owner dev 实例、主线 WIP 零触碰、G0 开发期常态。证据=`acceptance/harness-invisible-issues/A3-B1-EVIDENCE.md`。
+- **实机基线复核加注（2026-12-10 · W11-02）**：SSH 连接失败真路径 error toast 实机在案——toast viewport 计算值 **z=10000 / position:fixed**（与 B1 契约一致）、右下角完整可见无遮挡，历史面板同框层叠正确（`acceptance/w11/w11-02-toast-live.png` / `w11-02-history-panel.png`）；「Toast 最高」已固化偏好（3.3）实机成立、无倒挂。层级行为判据实机全过，观感自由度薄（标准原文措辞待 owner），状态维持 in_progress 零代签。
 
 **UI-728 增量 · 内联 var() 引号 hotfix（item 41，2026-11-25）**：B1 分支把 JSX `style` 对象的 `zIndex` 值写成裸表达式 `zIndex: var(--petri-z-xxx)`（JSX style 是 JS 对象，CSS 变量必须写成字符串字面量）；CI 干净环境报 9 处 `Parsing error: Expression expected`（全仓实为 10 处 / 9 文件，本地缺 `frontend/node_modules` 时 eslint 跳过 TSX 解析误判全绿）。逐处加单引号，层级值、其它属性与逻辑零改动。零新增 UI-###，UI-728 状态维持 in_progress（观感零代签、不翻 verified）。判据=`test/b1-inline-var-quoting.test.mjs` 红 10→绿 2/2 + `test/b1-inline-var-syntax.test.mjs` 红 9 文件→绿 2/2（`ts.transpileModule` reportDiagnostics 0 error）；docs:check / quality:secret / git diff --check 绿，`quality:lint` 本机缺 `frontend/node_modules` 无法验 TSX 如实标注、不强装依赖。证据=`acceptance/harness-invisible-issues/HOTFIX-INLINE-VAR-EVIDENCE.md`。G0 永久 maintained · G1 进行中（六序按令推进）。
 
