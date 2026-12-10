@@ -68,6 +68,17 @@ owner 发令「开始 W11-02 观感预审」，但偏好标准字段为未填写
 - **判据②「弹窗不压标题栏」不符**：Ctrl+K 命令面板（overlay 4000）打开时遮罩盖标题栏——渲染（整窗含顶条变暗）＋命中（elementFromPoint→cp-overlay）双实证（`w11-02-loop2-palette-chrome.png`）。
 - 根因诊断现读（`diagnose` 探针）：标题栏根 `_columnHeader_`（HEADER，relative z=7000＋backdrop-filter）与 overlay（fixed 4000）两链各自唯一堆叠上下文，理论 7000 胜 4000、实机反输——疑不可见 columnHeader 变体或 UI-412 缩放包裹层困 z，需专项查证。修复属层级语义变更（触 UI-412 邻域），非本包最小呈现面——**按红线停，一行裁决等 owner**（接受现状改措辞即翻 verified / 立层级修复票），维持 in_progress 零代签。
 
+### R3 硬线落地 + 全收口（2026-12-10 · owner 两裁决「行」）
+
+owner 对收尾报告两项裁决点回「行」（2026-12-10 逐字）：①登记「焦点环 ≥3:1」硬线，亮/暗环改 token 派生；②UI-728 接受现状，偏好原文②措辞修正为「通知不压标题栏（遮罩类浮层允许盖标题栏，Spotlight 惯例）」即翻 verified，层级修复票不立。
+
+- **UI-727 R3**：新增 `--petri-focus-ring`（custom.css 亮暗双套 color-mix(accent)，跟随 data-accent 级联；离线验算默认 teal 与现行 celadon 双达标）→ 四处规则换用 → accent 棘轮随事实调整（simple-chat 21→19、welcome 3→2、custom.css 8→10，均留因）→ 契约 FOCUS_RULE 同步（b4b5 + w11-02 10/10、theme-token 21/21）。**R3 实机**（`w11-02-loop3-run-win32.json`）：亮 3.49/3.83/3.83、暗 3.20/5.81 全点 ≥3；UA 环=0 维持（亮 8/8 暗 3/3 solid）。verified 维持（硬线条款达标）。余量=全库另有 14 文件 15 处同构纯 accent 环，按硬线在其各自表面预审时收编。
+- **UI-728 翻 verified**：偏好原文（修正版）＝①通知永远最高层 ②通知不压标题栏（遮罩类浮层允许盖标题栏，Spotlight 惯例）③浮层不遮 composer。判据①③实机帧+计算值、②=通知(10000)>chrome(7000) 契约+实机；「7000 实机输 4000」根因悬念如实留档（翻 verified ≠ 已解，改遮罩行为须先查证立票）。
+- 探针断言缺陷如实登记：R3 `tokenMatchesRing` 断言拿解析值比声明原文（永不匹配），派生 token 生效由逐位吻合数学证明（亮 (97,137,141)=accent88/black12、暗 (188,212,214)=accent60/white40）。
+- 证据债 47→46（UI-728 出 live-missing）+ BLOCK-332 快照同批重锚 + 上限棘轮同步下调；code-size 三文件 grow 留因（custom.css/RouteErrorBoundary/simple-chat.css）；9223 用毕即 kill（PID 34492）。
+
+**W11-02 全项收口：UI-727 verified · UI-728 verified。**
+
 ### 探针量测缺陷如实登记（非产品 fail）
 
 R2 中 chip 停点 `focus_moved`（module 哈希类选择器 focus 不驻留）与 budget 圆钮 `no opaque bg`（祖先链走查 14 层无不透明底到顶）两处读数弃用；代表读数取 sc-access-btn（两主题底=sc-composer 同类名可比）。探针脚本均为一次性不入库（OS temp）。

@@ -430,7 +430,7 @@
 }
 
 .sc-example-card:focus-visible {
-  outline: 2px solid var(--petri-accent);
+  outline: 2px solid var(--petri-focus-ring);
   outline-offset: 2px;
 }
 
@@ -2406,7 +2406,7 @@
 .sc-attachment-preview-btn:focus-visible,
 .sc-plan-approval-btn:focus-visible,
 .sc-context-budget-btn:focus-visible {
-  outline: 2px solid var(--petri-accent);
+  outline: 2px solid var(--petri-focus-ring);
   outline-offset: 2px;
 }
 

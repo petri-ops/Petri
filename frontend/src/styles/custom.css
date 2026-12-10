@@ -90,6 +90,9 @@
   --petri-text-tertiary: #6b6b73;
   --petri-text-muted: #6a6a73; /* BLOCK-161 W1 对比度修复：#a1a1aa 2.56:1 → 白底 5.3/subtle 底 4.8 双达标（subtle 底为 muted 高频宿主，仅对白底达标不足） */
   --petri-accent: #0d9488;
+  /* W11-02/UI-727 焦点环非文本对比层（owner 2026-12-10 裁决「行」登记 ≥3:1 硬线）：
+     派生 token 跟随 data-accent 级联；亮色加深 12%（对 sc-composer 卡面实测 3.5:1，纯 accent 2.76 不达线）。 */
+  --petri-focus-ring: color-mix(in srgb, var(--petri-accent) 88%, black 12%);
   /* BLOCK-76 清债补契约定义：派生 token（跟随各主题 accent/bg 级联取值） */
   --petri-accent-weak: color-mix(in srgb, var(--petri-accent) 12%, transparent);
   --petri-bg-base: var(--petri-bg);
@@ -267,6 +270,8 @@ html[data-theme='dark'],
   --petri-text-tertiary: #8b98ad;
   --petri-text-muted: #8b98ad; /* BLOCK-161 W1 对比度修复：#6b7689 3.78:1 → 5.94:1 */
   --petri-accent: #2dd4bf;
+  /* W11-02/UI-727 暗色焦点环提亮（≥3:1 硬线，owner 2026-12-10 裁决）：对暗色 composer 玻璃面实测 3.19:1（纯 accent 2.66-2.30 不达线）。 */
+  --petri-focus-ring: color-mix(in srgb, var(--petri-accent) 60%, white 40%);
   --petri-accent-soft: rgba(45, 212, 191, 0.20);
   --petri-accent-bg: rgba(45, 212, 191, 0.14);
   --petri-border-color: var(--petri-border);

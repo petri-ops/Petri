@@ -443,8 +443,10 @@ describe('theme token contract', () => {
       // W11-02/UI-727 偏好预审闭环（owner 2026-12-10「按照你的建议推进下去」采纳「统一 token 环」标准）：
       // +2 = composer 交互件分组 :focus-visible token 环（10 类 + 第一轮实机探针抓真补收编
       // ContextBudgetBar 圆钮，宪章五类「focus/键盘可达」合法语义，同 ArtifactPinPane
-      // 「键盘可达 focus ring」先例；判据=test/w11-02-composer-focus-ring-contract.test.mjs）
-      'components/copilot/simple-chat.css': 21,
+      // 「键盘可达 focus ring」先例；判据=test/w11-02-composer-focus-ring-contract.test.mjs）。
+      // 同日 R3（owner 裁决「行」登记 ≥3:1 硬线）：两处环色换 --petri-focus-ring 派生 token，
+      // accent 用量 21→19，棘轮随事实下调。
+      'components/copilot/simple-chat.css': 19,
       // BLOCK-423 设置页视觉改版：+4 = checkbox / 搜索框 focus 描边 / 导入来源选中卡片描边 / 输入 focus 描边
       // （宪章五类「交互态」合法语义，对标 button.module.css .primary 与 AnnotationOverlay 选中态先例）。
       // UI-752：文件由 CSS module 转纯 CSS 承载，条目随文件改名平移，计数不变。
@@ -455,7 +457,9 @@ describe('theme token contract', () => {
       'components/desktop/WorkingTreeReview/ReviewMode.css': 7,
       'pages/home.module.css': 10,
       'components/desktop/TitleBar.module.css': 10,
-      'styles/custom.css': 8,
+      // W11-02 R3（2026-12-10 owner 裁决「行」）：--petri-focus-ring 派生 token 亮暗双套定义
+      // （color-mix 引 var(--petri-accent) 跟随 data-accent 级联，≥3:1 硬线），8→10 随事实上调留因。
+      'styles/custom.css': 10,
       'components/result-studio/ResultStudioChangeSetPanel.module.css': 4,
       'components/copilot/ToolActivityDock.module.css': 5,
       'components/result-studio/ScientificInteractionViewer.module.css': 7,
@@ -465,7 +469,9 @@ describe('theme token contract', () => {
       // harness 队列 B4（UI-727）键盘可达性：+1 = 首屏 4 个交互类共用 :focus-visible
       // 焦点环 outline（welcome.module.css:397），宪章五类「交互态焦点环」合法语义，
       // 修的是「Tab 50 次困在左栏、主区不可达」P0。ratchet 2→3 带因上调。
-      'pages/welcome.module.css': 3,
+      // W11-02 R3（2026-12-10 owner 裁决「行」）：环色换 --petri-focus-ring 派生 token
+      // （≥3:1 硬线），accent 用量 -1，棘轮随事实下调 3→2。
+      'pages/welcome.module.css': 2,
       'components/copilot/integration/integration.module.css': 4,
       'components/desktop/WorkingTreeReview/WorkingTreeReview.css': 4,
       'components/result-studio/CompactResultNavigator.module.css': 2,

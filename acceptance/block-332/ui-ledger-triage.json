@@ -1,21 +1,16 @@
 {
-  "generatedAt": "2026-12-10T06:47:15.150Z",
+  "generatedAt": "2026-12-10T07:44:23.270Z",
   "ledger": "docs/ui-productization-audit.md",
   "sections": 541,
   "uniqueIds": 532,
   "counts": {
-    "verified": 481,
-    "live-missing": 29,
+    "verified": 482,
     "blocked": 18,
+    "live-missing": 28,
     "closed": 13
   },
-  "debt": 47,
+  "debt": 46,
   "liveMissing": [
-    {
-      "id": "UI-728",
-      "deps": [],
-      "title": "z-index 六档语义 token 替换（2026-11-25 **in_progress**；harness 隐形体验优化队列 3 B1；视觉层级，观感零代签）"
-    },
     {
       "id": "UI-723",
       "deps": [],

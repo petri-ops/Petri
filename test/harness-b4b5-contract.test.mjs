@@ -15,7 +15,9 @@ const boundaryCss = read('components/RouteErrorBoundary.module.css');
 const customCss = read('styles/custom.css');
 const tokenTest = read('styles/theme-token-contract.test.ts');
 
-const FOCUS_RULE = 'outline: 2px solid var(--petri-accent)';
+// W11-02 R3（owner 2026-12-10 裁决「行」登记焦点环 ≥3:1 硬线）：环色换 --petri-focus-ring
+// 派生 token（custom.css 亮暗双套 color-mix(accent)），对比实测亮 3.5/暗 3.19（原纯 accent 2.76/2.30 不达线）。
+const FOCUS_RULE = 'outline: 2px solid var(--petri-focus-ring)';
 const INTERACTIVE = [
   'chip',
   'pickerTrigger',

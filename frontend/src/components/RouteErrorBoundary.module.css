@@ -55,9 +55,10 @@
 /* BLOCK-167 加映：primaryBtn/secondaryBtn 已单源到 ui/controls/button.module.css
    （primary/ghost 变体；hover 态随共享变体）。 */
 
-/* B4/HK-01 — 回退页两个按钮的键盘焦点环：作用域限 .actions，token 化、零动效。 */
+/* B4/HK-01 — 回退页两个按钮的键盘焦点环：作用域限 .actions，token 化、零动效。
+   W11-02：环色换 --petri-focus-ring（≥3:1 硬线派生 token，owner 2026-12-10 裁决「行」）。 */
 .actions button:focus-visible {
-  outline: 2px solid var(--petri-accent);
+  outline: 2px solid var(--petri-focus-ring);
   outline-offset: 2px;
 }
 

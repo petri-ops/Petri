@@ -21,7 +21,9 @@ const copilotTsx = fs
   .map((f) => fs.readFileSync(path.join(copilotDir, f), 'utf8'))
   .join('\n');
 
-const FOCUS_RULE = 'outline: 2px solid var(--petri-accent)';
+// W11-02 R3（owner 2026-12-10 裁决「行」登记 ≥3:1 硬线）：环色从纯 accent 换
+// --petri-focus-ring 派生 token（亮 accent88/black12、暗 accent60/white40，custom.css 亮暗双套）。
+const FOCUS_RULE = 'outline: 2px solid var(--petri-focus-ring)';
 // composer 域真 <button> 交互件（现读 2026-12-10；sc-example-card 既有环不在本组、单断言）。
 // sc-knowledge-toggle 兼 mic 复用；sc-access-option(span)/sc-loading-older(div) 非键盘可达，不在判据。
 const COMPOSER_BUTTON_CLASSES = [

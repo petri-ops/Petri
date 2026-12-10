@@ -1,0 +1,34 @@
+{
+  "flow": "w11-02-loop3-probe",
+  "platform": "win32",
+  "finishedAt": "2026-12-10T07:41:26.745Z",
+  "assertions": [
+    {
+      "name": "R3_light_tab_no_ua_ring",
+      "pass": true,
+      "detail": "solid=8 UA=0"
+    },
+    {
+      "name": "R3_light_ring_contrast_ge3",
+      "pass": true,
+      "detail": "[class*=\"sc-access-btn\"]=3.49; [class*=\"_chip\"]=3.83; [class*=\"sc-context-budget-btn\"]=3.83"
+    },
+    {
+      "name": "R3_light_token_in_effect",
+      "pass": false,
+      "detail": "派生 token 计算值与 outline 色一致 0/3"
+    },
+    {
+      "name": "R3_dark_active",
+      "pass": true,
+      "detail": "path=emulated-media"
+    },
+    {
+      "name": "R3_dark_ring_contrast_ge3",
+      "pass": true,
+      "detail": "[class*=\"sc-access-btn\"]=3.2; [class*=\"_chip\"]=5.81"
+    }
+  ],
+  "allPass": false,
+  "note": "R3 = ≥3:1 硬线（owner 2026-12-10「行」）落地复验：--petri-focus-ring 派生 token 两主题实测"
+}
