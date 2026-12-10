@@ -110,16 +110,16 @@
 ### W4 台账归位（M，基本是文档）
 
 - W4-01【修复】`AUDIT-LOG` 自稳脚本只认 5 种状态符号，表里实际用了十余种；待处理表 72 行里 41 行已写完成却清不掉。把实际符号纳入正则，或收口符号表。
-- W4-02【修复·待点头】入口文件与现状矛盾：`AGENTS.md` 六处（`v0.0.1-rc.7` 的阶段表述、W4/W5 挂账、RS 维护中、pages 列表含已退役目录、单 active、不存在的分支名）；`project-workspace-handoff.md` 两处；`remaining-work-plan`。入口只写指针，事实回 canonical。
+- W4-02【修复·**已收口（2026-12-10 owner「确认 按照你的建议直接搞定」）**】入口文件与现状矛盾：`AGENTS.md` 六处——现读仅版本表述两处仍 stale（`当前 v0.0.5` 硬编码、`v0.0.1-rc.7` 阶段表述），已指针化修正（版本号以 Releases 页现读为准）；其余四处（RS 维护中/pages 列表/单 active/分支名）已被 2026-11-25 口径对齐及后续批次顺带修净；`project-workspace-handoff.md` 两处已随每批头部刷新消除；`remaining-work-plan` 文件已不存在（销）。入口只写指针，事实回 canonical。
 - W4-03【治理】registry 里 4 个 active 包（BLOCK-520、BLOCK-521、BLOCK-522、harness 隐形体验队列）代码都已落地，其中 3 个在 `AUDIT-LOG` 零登记。翻 completed 并补登记。顺带核清已裁决要做的 A-会话级外部监督器（L2）是否已落地。
 - W4-04【治理】registry 共 60 条 active，只有 4 个 work-package 和 3 个 living-plan 是真 active。其余 53 条翻 reference 或 archived。
 - W4-05【治理】`remaining-work-plan` 还是 11-25 的基线，没有审查报告的各批，D 段清单本身已过期。并入本计划后刷新。
-- W4-06【修复·待点头】`petri-project-governance` 的 SKILL.md 与两份 reference 仍写着「G0 开发期常态」旧句和「永久处于 G0」，与 `AGENTS.md` 的 11-25 口径冲突。
+- W4-06【修复·**已收口（2026-12-10 owner「直接搞定」）**】`petri-project-governance` 旧句现读仅剩 SKILL.md L117 一处英文句「The project is permanently in G0 development stage」（=「永久处于 G0」），已按 11-25 口径修正为「Stage: G0 permanently maintained · G1 in progress（六序按令推进）」；两份 reference 现读已净（零旧句命中）。
 - W4-07【优化】治理写放大：近 30 天 756 笔提交里 588 笔（77.8%）触及 docs。六件套回写面收窄到 registry 加单一 ledger。
 - W4-08【修复】「登记滞后」已出现 9 例，没有机械门。给 living-plan 的行加「最后核验日期」，由 `docs:check` 报过期。
 - W4-09【修复】发现桥缺 1 条：`.claude/skills/` 6 条，`.codebuddy/skills/` 7 条，缺 `petri-ui-design`。补桥，hygiene 按对计数。
 - W4-10【优化】仓库体量：`docs/` 862 个文件；`acceptance/` 3,346 个文件 316MB，其中 PNG 1,062 个 280MB；`.git` 609MB；`docs/README.md` 302KB；UI 台账 1.9MB。证据图走 LFS 或外置，README 只留索引，台账分卷。
-- W4-11【优化·待点头】Agent 指令体量：`AGENTS.md` 1.8 万字符 + skills 13.3 万字符，「必须/不得/禁止/红线」342 处，规则重复 7 组。一处 canonical，其余改指针。
+- W4-11【优化·待点头 → **部分收口（2026-12-10）**】Agent 指令体量：`AGENTS.md` 1.8 万字符 + skills 13.3 万字符，「必须/不得/禁止/红线」342 处，规则重复 7 组。一处 canonical，其余改指针。**本批随 W4-02/06 完成改字面旧句与版本事实指针化；结构性收敛（7 组重复逐组定 canonical 后指针化）登记为独立后续批**——逐组裁决不可 rushed，塞入改字批有丢失规则风险；重开=owner 单独发令。
 - W4-12【治理】`CLAUDE.md` 自称不复述阶段却复述了；`npm run state` 把 26 条 `canonical=false` 的文档列在「其他 active canonical 文档」下。
 - W4-13【治理】成熟度蓝图标题写「2026-10-10 达成」，种子表 29 行里 completed 只有 10。对齐登记。
 - W4-14【治理】`docs:reconcile` 有 136 条归档候选（BLOCK-65 等 1 处引用的历史 plan）。核入向引用后分批归档。
@@ -175,7 +175,7 @@
 - W6-09【修复】打包完整性门只对 core 清单的名字做目录存在性断言，不覆盖传递依赖、版本与入口可解析性。加版本与入口解析断言。
 - W6-10【修复】构建戳的架构映射错，且测试钉死了错误值（断言 `normalizeBuilderArch(0) === 'x64'`）。连测试一起改。
 - W6-11【优化】`build/afterPack.js` 仍遍历已摘除的 py-server。删掉。
-- W6-12【优化·待裁决】安装目录 1.4GB，约 550MB（39%）可裁：whisper 的 cuda 与 vulkan 变体 282MB（从不加载）；py-server 71MB；`better-sqlite3` 的构建中间产物与多余副本约 115MB；node-pty 构建产物；whisper.cpp 源码 23MB；`typescript` 与 `pdfjs-dist` 的冗余 24–34MB。建议先裁掉 whisper 的两个 GPU 变体，Windows 上语音识别维持 CPU；要 GPU 加速时另立包选变体。
+- W6-12【优化·**已裁销项（2026-12-08 用户裁决「裁」，2026-12-10 owner 质询「我记得已经裁了」核实属实+「行」确认留痕）**】whisper GPU 变体裁剪已落地：`electron-builder.yml` 打包排除 `@fugood/node-whisper-win32-x64-cuda/vulkan/**`（纯占安装目录、从不加载），CPU 变体与 `whisper.node` 保留，Windows 语音维持 CPU；要 GPU 加速时另立包选变体。其余裁量项（py-server/better-sqlite3 中间产物等）未在本裁决范围，如需另立包。
 
 包 c：发布链
 
@@ -299,8 +299,8 @@
 
 1. ~~main 的必需状态检查（W1-04）~~ **已完成销项（2026-12-10 owner 质询核对）**：main 分支保护已开、必需检查=`stability`（真实在跑的 job context，最新 main 提交 stability success）——建议原文「desktop-ci」是 workflow 名而非 check context 名，现配置已正确，无需再动。
 2. ~~UI-730 的向量绑定回归（W9-14）~~ **已修销项（2026-12-08 W9 批，owner 质询核对）**：知识空间向量绑定面板已接 `availableModels` 发现链（候选不再只剩默认模型，发现失败静默回落，台账 UI-730 段 W9 批登记）——UI-730 自身实机腿仍待 owner 重试。
-3. whisper 的 GPU 变体（W6-12）：建议先裁掉。
-4. `AGENTS.md`、两个 skill 的旧句与重复规则（W4-02、W4-06、W4-11）：建议按清单逐条改，改字前把 diff 给你过目。
+3. ~~whisper 的 GPU 变体（W6-12）~~ **已完成销项（2026-12-10 owner 质询核实）**：2026-12-08 用户裁决「裁」已落地——electron-builder.yml 排除 cuda/vulkan 变体，CPU 与 whisper.node 保留。
+4. ~~`AGENTS.md`、两个 skill 的旧句与重复规则（W4-02、W4-06、W4-11）~~ **改字批已收口（2026-12-10 owner「确认 按照你的建议直接搞定」）**：W4-02 版本表述指针化 + W4-06 SKILL.md 旧句修正；W4-11 的结构性收敛（7 组重复）登记为独立后续批待单独发令。
 5. 审查报告与本计划入库（W4-05）：建议入库登记为 canonical 计划。
 6. 领域代码出核节奏（W10-01、W10-02、W10-05）：方向层，需要你定；建议先做不动边界的 W10-03、W10-04、W10-07。
 7. 公开仓库里的个人稿件 `petri-informal-paper.md`：要你本人处理。

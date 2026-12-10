@@ -16,11 +16,11 @@ Petri Desktop（格物，原名 Petri）= Electron 桌面应用 + Vite SPA 前�
 
 **六序现状（2026-11-25 现读）**：①功能面收口 ✅（持续维护）②裁决表批量拍板 ✅（agent 唤醒 B 已落地、C-43 已清偿）③SUS 真人样本投放**待主人定渠道**④RS 重资格已随 RS 退役（2026-11-23 P6 收口 + item90 源删除，BLOCK-522 §5-2 销号）终结，原 W4/W5 挂账随之清零⑤Win 签名证书 / macOS 公证**等外部采购（可选项：证书到位即做，不阻塞 G1——主人 11-25 item39 裁决「不是硬门」）**⑥打包六格 + 真机重启 + 发布流水**未启动（现归 `docs/repair-roadmap-2026-12-07.md` §W6 推进）**。
 
-**不许松的事实（照留）**：`qualificationEligible:false` 仍是 G0 常态事实、不因进 G1 自动翻转；诚实红不伪造不补拍（G0 视觉 distinctStates 5PNG/4唯一已裁接受，证据 `acceptance/g0-distinct-states-ruling/`）；观感零代签；`v0.0.1-rc.7` 不是 GA；RS 已退役（退役面不复活）；历史证据（RS9/P4R/P6 等）不冒充 G1 资格证据。
+**不许松的事实（照留）**：`qualificationEligible:false` 仍是 G0 常态事实、不因进 G1 自动翻转；诚实红不伪造不补拍（G0 视觉 distinctStates 5PNG/4唯一已裁接受，证据 `acceptance/g0-distinct-states-ruling/`）；观感零代签；历史版本标签（如首标签 `v0.0.1-rc.7`）不是 GA——现版以 Releases 页现读为准（W4-02）；RS 已退役（退役面不复活）；历史证据（RS9/P4R/P6 等）不冒充 G1 资格证据。
 
 **阶段事实见上方两层口径**（G0 永久 maintained / G1 进行中）；旧表述「长期 G0、不是发布期」已被 2026-11-24 进 G1 裁决取代，保留下述历史事实边界：
 
-- 线上版本以 GitHub Releases 发布（当前 v0.0.5；ECS 更新源已退役切 GitHub），**不是 GA / 正式发布版**（发布动作属对外动作，逐项等主人发令）
+- 线上版本以 GitHub Releases 发布（版本号以 Releases 页现读为准，入口不硬编码——W4-02；ECS 更新源已退役切 GitHub），**不是 GA / 正式发布版**（发布动作属对外动作，逐项等主人发令）
 
 - `qualificationEligible: false` 是 G0 **常态事实**，不是缺陷、不是待办、不因进 G1 自动翻转
 
