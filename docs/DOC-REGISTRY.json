@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 685,
-    "lastUpdated": "2026-12-09",
-    "managedMarkdown": 667
+    "documentCount": 686,
+    "lastUpdated": "2026-12-14",
+    "managedMarkdown": 668
   },
   "documents": [
     {
@@ -14276,7 +14276,20 @@
         "packs"
       ],
       "notes": "W10-01 剩余四域逐域搬移交接（owner 2026-12-09 发令「行」）：SVG/computer/视频语音生成/3D-CAD 四域 git mv 进 packs/，RS 域先例同款+棘轮伴生重锚；已批方向内执行延续，advice_only=false。"
+    },
+    {
+      "id": "PRODUCT-UPGRADE-PLAN-2026-12-14",
+      "path": "docs/product-upgrade-plan-2026-12-14.md",
+      "kind": "living-plan",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "product-upgrade-plan",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-14",
+      "notes": "2026-12-14 用户裁决「行 按照你的建议列出详细的工作计划，接下来会按照这个计划推进下去」：产品升级蓝图三阶段（P0 减重与主线收口→P1 Agent 内核深化→P2 生态与飞轮），含工作包明细与验收指标；逐包发令、不自动开工。"
     }
   ],
-  "lastUpdated": "2026-12-09"
+  "lastUpdated": "2026-12-14"
 }
