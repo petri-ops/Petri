@@ -73,8 +73,8 @@
   },
   "sizes": {
     "docsBytes": 17031168,
-    "acceptanceBytes": 65835008,
-    "gitBytes": 514539520,
+    "acceptanceBytes": 65839104,
+    "gitBytes": 523677696,
     "coreBytes": 101675008,
     "frontendSrcBytes": 17764352,
     "srcBytes": 1110016,
@@ -99,12 +99,12 @@
   "docsTouch": {
     "windowDays": 30,
     "since": "2026-11-15",
-    "totalCommits": 746,
-    "docsTouchCommits": 526,
-    "ratio": 0.7051
+    "totalCommits": 747,
+    "docsTouchCommits": 527,
+    "ratio": 0.7055
   },
   "workspace": {
-    "head": "7e83fe119",
+    "head": "4bd44d84c",
     "branch": "main",
     "untrackedCount": 18
   },

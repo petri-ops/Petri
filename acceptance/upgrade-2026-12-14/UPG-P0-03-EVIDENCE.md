@@ -20,7 +20,7 @@
 | `docs/README.md` | 304,872 B | **37,786 B** | **-87.6%** |
 | `docs/ui-productization-audit.md` | 1,976,037 B | 1,976,040 B | 未拆卷（见 §3） |
 | DOC-REGISTRY / active canonical | 686 / 18 | **688 / 18** | 活跃 canonical ≤100 达标 |
-| `.git` | 517,324,800 B（493.36MiB） | **490.70MiB（metrics 复测；gc 后 490.42MiB）** | 见 §5 |
+| `.git` | 517,324,800 B（493.36MiB） | **499.42MiB（提交后 gc 复测）** | **+6.06MiB / +1.2%**（未 rewrite；见 §5） |
 | untracked WIP 顶层 | 18 | **18**（零触碰） | 0 |
 
 > 说明：`项目体积` 目标口径见 plan §4「仓内证据 ≤50MB」；本包以「可提交仓内证据（tracked + untracked 非忽略）」为门禁口径：**48.22MiB / 50MiB PASS**。工作树 raw 55.77MiB 中 7.55MiB 为 gitignored 本地日志（未删未移），3.55MiB 为既有 untracked WIP（未动）；metrics `du` 另含每文件块开销（~7MB），故 65.84MB，未按 50MB 硬线宣称达成。
@@ -81,7 +81,7 @@ node scripts/asset-archive.mjs --restore <path>  # 单条恢复（--all 全量�
 ## 5. `.git` 维护与不重写历史
 
 - **未做 history rewrite / filter-repo / 删旧对象**；旧 PNG 大对象仍保留在历史中（基线 493.36MiB 的主体），仅当前树变轻。
-- 已跑常规 `git gc`：`.git` 516.20MiB（gc 前，含本包新暂存对象）→ **490.42MiB（gc 后）**，-25.78MiB；基线 493.36MiB → 收口后 metrics 复测 **490.70MiB**（-2.66MiB，-0.5%）；旧 PNG 仍在历史中，不 rewrite 前提下无法消除。
+- 已跑常规 `git gc`：提交前 `.git` 516.20MiB（含本包新暂存对象）→ **490.42MiB**（-25.78MiB）；**提交后**（新增 675 个 WebP/压缩/证据对象，旧 PNG 仍保留在历史）再 `git gc` 复测 **499.42MiB**（`du`；pack 478.07MiB）→ 较基线 493.36MiB **+6.06MiB（+1.2%）**。结论：不 rewrite 历史时 `.git` 无法靠减重变小，旧 PNG 仍在历史 + 新压缩证据入包；本包只做常规 gc + 新增 ≤5MiB 大对象门禁，阻断未来继续膨胀。
 - 大对象入库门禁已落地（§3.2）：全仓 tracked + untracked 非忽略单文件 ≤5MiB；当前最大 `acceptance/block-105/p1-eslint-report.json.gz` 2.82MiB。
 - 没有绕开保护路径：`gate:user-assets` PASS（7 项保护路径未入库/未暂存）。
 
@@ -103,7 +103,7 @@ node scripts/asset-archive.mjs --restore <path>  # 单条恢复（--all 全量�
 
 1. **目标口径**：repo-eligible 48.22MiB ≤50MiB PASS；工作树 raw 55.77MiB（含 7.55MiB gitignored 日志 + 3.55MiB 未跟踪 WIP）与 metrics `du` 65.84MB 未达 50MB 硬线。未删/未移这些非本包可提交文件，避免触碰 WIP 与本地日志；如 owner 要求 metrics `du` ≤50MB，需另行裁决外置本地日志（7.55MiB）与进一步压缩。
 2. **`docs/` 总量未降**：README 月滚是索引搬家（-267KB + 新索引 268KB，净 +6.7KB）；doc-index 归入 registry 后 active canonical 仍 18；UI 台账 1.98MB 拆卷延后（见 §2 理由）。
-3. **`.git` 不能靠减重变小**：不重写历史前提下旧 PNG 仍在；本包只做 gc + 新增大对象门禁；`git gc` 实测 -25.78MiB，metrics 复测 490.70MiB（基线 493.36MiB）。
+3. **`.git` 不能靠减重变小**：不重写历史前提下旧 PNG 仍在；本包只做常规 gc + 新增大对象门禁；提交前 gc -25.78MiB，提交后复测 499.42MiB（基线 493.36MiB，+6.06MiB/+1.2%），如实登记为「未能减重、阻止继续膨胀」。
 4. **历史引用机械迁移**：PNG→WebP/gzip 需更新引用；archive checkpoint 与 completed plan 的 `.png` 文本被机械改为 `.webp`（不改变结论/日期/证据链）；原字节在 Git 历史 + manifest；5 处改前既有未解析引用仍在（未伪造补拍）。
 5. **既有红不在本包修**：`test/block67-routes.test.mjs`（403 vs 200）与 `test/block70-mobile-gateway.test.mjs`（bind 默认值 127.0.0.1 vs 测试期望 0.0.0.0）为改前既有失败；本包通过「保留对应证据目录 `acceptance/ui-379/`、`acceptance/block-70/` 原样」避免触发它们，未修 unrelated 代码/测试；`quality:perf` / `quality:ear` 仍为报告级存量红；`quality:ear` 冻结 manifest 未重建（K-26 限制 40–45%）。
 6. **three-live 环境**：native binary 在本机被系统 kill（spawn -88），block462 相关 4 用例按环境 skip；非产品功能改动。
