@@ -110,7 +110,7 @@
 ### W4 台账归位（M，基本是文档）
 
 - W4-01【修复】`AUDIT-LOG` 自稳脚本只认 5 种状态符号，表里实际用了十余种；待处理表 72 行里 41 行已写完成却清不掉。把实际符号纳入正则，或收口符号表。
-- W4-02【修复·**已收口（2026-12-10 owner「确认 按照你的建议直接搞定」）**】入口文件与现状矛盾：`AGENTS.md` 六处——现读仅版本表述两处仍 stale（`当前 v0.0.5` 硬编码、`v0.0.1-rc.7` 阶段表述），已指针化修正（版本号以 Releases 页现读为准）；其余四处（RS 维护中/pages 列表/单 active/分支名）已被 2026-11-25 口径对齐及后续批次顺带修净；`project-workspace-handoff.md` 两处已随每批头部刷新消除；`remaining-work-plan` 文件已不存在（销）。入口只写指针，事实回 canonical。
+- W4-02【修复·**已收口（2026-12-10 owner「确认 按照你的建议直接搞定」）**】入口文件与现状矛盾：`AGENTS.md` 六处——现读仅版本表述两处仍 stale（`当前 v0.0.5` 硬编码、`v0.0.1-rc.7` 阶段表述），已指针化修正（版本号以 Releases 页现读为准）；其余四处（RS 维护中/pages 列表/单 active/分支名）已被 2026-11-25 口径对齐及后续批次顺带修净；`project-workspace-handoff.md` 两处已随每批头部刷新消除；`remaining-work-plan` 仍为 active living-plan（`docs/remaining-work-plan-2026-11-23.md` 在库且 registry active——2026-12-14 纠偏原句「已不存在」）。入口只写指针，事实回 canonical。
 - W4-03【治理】registry 里 4 个 active 包（BLOCK-520、BLOCK-521、BLOCK-522、harness 隐形体验队列）代码都已落地，其中 3 个在 `AUDIT-LOG` 零登记。翻 completed 并补登记。顺带核清已裁决要做的 A-会话级外部监督器（L2）是否已落地。
 - W4-04【治理】registry 共 60 条 active，只有 4 个 work-package 和 3 个 living-plan 是真 active。其余 53 条翻 reference 或 archived。
 - W4-05【治理】`remaining-work-plan` 还是 11-25 的基线，没有审查报告的各批，D 段清单本身已过期。并入本计划后刷新。

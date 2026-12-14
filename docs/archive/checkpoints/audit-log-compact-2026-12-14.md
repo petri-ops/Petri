@@ -1,0 +1,7 @@
+# AUDIT-LOG 自动精简归档 · 2026-12-14（audit-log-compact.mjs）
+
+> 来源声明：本档由 scripts/audit-log-compact.mjs 自动剪切生成。内容=「当前待处理项」过期
+> ✅ 完成行（分诊阈值 AUDIT_LOG_PENDING_KEEP_DAYS=1 天）原文整行搬移，搬移不改写；
+> 未决行（🔴/🟡/🟢/📋）与无日期行保守保留。canonical 状态以 roadmap/plan/DOC-REGISTRY 为准。
+
+| ✅ | 2026-12-09 | **W10 产品向 11 项全部收口 + W10-01 剩余四域续批落地**：可执行批见上批头部；方向批——W10-01+06 领域桶出核+RS 反向依赖解、W10-02 工具契约裁剪、W10-05 分析口径通用化；续批=剩余四域 15 文件 git mv 进 packs/（每域独立 commit+push+CI，详目见头部最新条 + LEDGER）。串行槽位空，下一包待发令；W11 验证债未开工。 | 证据=acceptance/w10-product-slice/ | W10 / COMPLETED |

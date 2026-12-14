@@ -10902,6 +10902,26 @@
         "test/w11-02-composer-focus-ring-contract.test.mjs",
         "frontend/src/styles/theme-token-contract.test.ts"
       ]
+    },
+    {
+      "id": "upg-p0-01-baseline-metrics",
+      "note": "UPG-P0-01 基线仪表 + 审核小账：scripts/project-health-metrics.mjs 体量仪表（--out 落 acceptance/upgrade-2026-12-14/baseline.json）+ 两项 HK-01 测试；hygiene-check 检查项 6（skill 发现桥必须真 symlink 且指向 canonical）；.claude/skills/petri-ui-design 改真 symlink；docs W4-02 措辞纠偏。",
+      "patterns": [
+        "scripts/project-health-metrics.mjs",
+        "test/upg-p0-01-project-health-metrics.test.mjs",
+        "test/upg-p0-01-skill-bridge-hygiene.test.mjs",
+        ".agents/skills/petri-dev-infra/scripts/hygiene-check.mjs",
+        ".claude/skills/petri-ui-design",
+        "acceptance/upgrade-2026-12-14/**"
+      ],
+      "tests": [
+        "test/upg-p0-01-project-health-metrics.test.mjs",
+        "test/upg-p0-01-skill-bridge-hygiene.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

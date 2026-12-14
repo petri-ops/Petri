@@ -29,7 +29,7 @@
 | --- | --- | --- |
 | 产品代码（src + core + frontend，含 CSS） | 322,798 行（src 17,407 / core 104,137 / frontend 201,254） | 排除 node_modules，2026-12-14 `find/wc` 实测 |
 | 测试文件 | 1,409 个（`*.test.*`） | 2026-12-14 实测；测试目录 9.4MB |
-| 巨型文件 Top 5 | project-workspace.module.css 7,757；simple-chat.css 5,571；tools-executor.js 2,106；SimpleChat.tsx 1,876；loop-orchestrator.js 1,684 | 2026-12-14 实测；另有 desktop.css 2,215、SvgEditorViewer.module.css 1,996、workspace-tools.js 1,629 等 |
+| 巨型文件（>1,500 行 10 个，Top 5） | project-workspace.module.css 7,757；simple-chat.css 5,571；desktop.css 2,215；tools-executor.js 2,106；SvgEditorViewer.module.css 1,996 | 2026-12-14 实测（完整 Top10 见 `acceptance/upgrade-2026-12-14/baseline.json`）；另有 SimpleChat.tsx 1,876、SvgEditorViewer.tsx 1,727、loop-orchestrator.js 1,684、workspace-tools.js 1,629、db.js 1,537 |
 | core helpers 顶层文件 | 234 个（平铺） | 2026-12-14 实测 |
 | docs | registry 685 条；docs/ 655 份 md、16MB | 2026-12-14 实测 / `docs:check` |
 | acceptance | 643 项、360MB（其中历史 PNG 占大头） | 2026-12-14 实测；12-07 审查口径 PNG 1,062 张 280MB |
@@ -60,7 +60,7 @@
 
 ### P0 减重与主线收口（0–4 周）
 
-#### UPG-P0-01 基线仪表 + 审核小账（S；建议首发）
+#### UPG-P0-01 基线仪表 + 审核小账（S；建议首发；✅ 2026-12-14 已收口 · 证据 `acceptance/upgrade-2026-12-14/`）
 - **目标**：建立可复现的「体量 / 治理 / 产品」三组指标基线，清零审核小账，给后续所有包一把尺子。
 - **任务**：
   1. 修 `.claude/skills/petri-ui-design`：改回真 symlink（index 120000），对齐其余 6 条桥；给 `hygiene:check` 补「索引 100644 的 skill 目录桥」检测/或补对应机械门（防止同类第三次）。
@@ -194,6 +194,8 @@
 ## 7. 第一包建议
 
 **建议首发 UPG-P0-01（基线仪表 + 审核小账，S）**：先把尺子立起来、把 3 项审核小账清零、把分支对齐，再进入 P0-02/03/04/05。之后按 P0 → P1 → P2 逐包发令。
+
+> **UPG-P0-01 已于 2026-12-14 同会话收口**（HK-01 红→绿 5/5；closeout PASS；证据 `acceptance/upgrade-2026-12-14/`）。**下一包 UPG-P0-02 指令与治理减重（M）待发令。**
 
 ---
 

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "kind": "post-s7-big-file-anchor",
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-14",
   "policy": "行数只减不增 + 内容指纹必须同批重打；与 code-size-ledger 集合互斥",
   "files": [
     {
       "path": "core/petri-server/loop-orchestrator.js",
-      "lines": 1685,
-      "sha256": "593847dc1c68c67fdfe89924f4ccb0f186c742b23b342c070f469e52df8a05cd",
+      "lines": 1684,
+      "sha256": "85ef1eb960813c051a883e3dc9d5b39ac555049193941806d19350dfa85a0634",
       "missing": false
     },
     {

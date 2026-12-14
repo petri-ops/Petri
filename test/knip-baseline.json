@@ -6,7 +6,7 @@
     "types",
     "files"
   ],
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-14",
   "keys": [
     "exports::.agents/skills/petri-dev-infra/dev-verify/lib.cjs::DEFAULT_PORT",
     "exports::.agents/skills/petri-dev-infra/dev-verify/lib.cjs::TEST_INSTANCE_PORT",
@@ -165,6 +165,7 @@
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/block99-knowledge-multispace.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/cultural-watermark-ai.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/cultural-watermark.cjs",
+    "files::.agents/skills/petri-dev-infra/dev-verify/flows/e02-delegated-walk.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/form-grammar.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/mainwindow-handler-contract.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/next01-workflow-live.cjs",
@@ -284,9 +285,13 @@
     "files::acceptance/block503-outputs/yi-rest/_tools/yi7b-h03h04.cjs",
     "files::acceptance/block503-outputs/yi-rest/_tools/yi7c-h05h06.cjs",
     "files::acceptance/block503-outputs/yi-rest/_tools/yi8-e01e02.cjs",
+    "files::acceptance/cleanup-retirement/pen-stroke/GlobalWatermark.tsx",
     "files::acceptance/cultural-watermark/minimal-variant-preserved/GlobalWatermark.tsx",
     "files::acceptance/cultural-watermark/minimal-variant-preserved/cultural-watermark.cjs",
     "files::acceptance/item87-phase1/live-ingest.mjs",
+    "files::acceptance/stall-live-2026-11-19/run-live-leg.mjs",
+    "files::acceptance/stall-live-2026-11-19/run-mock-leg.mjs",
+    "files::acceptance/stall-verify-2026-11-19/flow-507-508-stall-live.cjs",
     "files::acceptance/ui-276/resume-verify-script.mjs",
     "files::acceptance/ui-711-live/run-ui711-live.cjs",
     "files::acceptance/ui-ledger-closeout/ui156-uiattch-verify.cjs",
@@ -577,6 +582,31 @@
       "key": "files::.agents/skills/petri-dev-infra/dev-verify/flows/block521-w1-visual-live.cjs",
       "reason": "BLOCK-521 W1 dev-verify 实机 flow（run.cjs 按 id 动态发现，knip 静态盲区）；9223 离屏 22/22 断言 + G1–G4 几何 + 暗色水印 computed filter + PNG 取证",
       "date": "2026-11-28"
+    },
+    {
+      "key": "files::.agents/skills/petri-dev-infra/dev-verify/flows/e02-delegated-walk.cjs",
+      "reason": "dev-verify flow 动态发现入口（前序 E-02 包遗留未跟踪 WIP，非本包；knip 静态盲区，同 acceptance/stall-live-* 先例）",
+      "date": "2026-12-14"
+    },
+    {
+      "key": "files::acceptance/cleanup-retirement/pen-stroke/GlobalWatermark.tsx",
+      "reason": "cleanup-retirement 笔锋版回退形态留证组件（前序包遗留未跟踪 WIP，非本包；证据留档非遗留死码）",
+      "date": "2026-12-14"
+    },
+    {
+      "key": "files::acceptance/stall-live-2026-11-19/run-live-leg.mjs",
+      "reason": "stall-live 取证探针脚本（前序包遗留未跟踪 WIP，非本包；一次性动态入口，同 acceptance/stall-live-* 先例）",
+      "date": "2026-12-14"
+    },
+    {
+      "key": "files::acceptance/stall-live-2026-11-19/run-mock-leg.mjs",
+      "reason": "stall-live 取证探针脚本（前序包遗留未跟踪 WIP，非本包；一次性动态入口，同 acceptance/stall-live-* 先例）",
+      "date": "2026-12-14"
+    },
+    {
+      "key": "files::acceptance/stall-verify-2026-11-19/flow-507-508-stall-live.cjs",
+      "reason": "stall-verify 取证探针脚本（前序包遗留未跟踪 WIP，非本包；一次性动态入口，同 acceptance/stall-live-* 先例）",
+      "date": "2026-12-14"
     }
   ]
 }

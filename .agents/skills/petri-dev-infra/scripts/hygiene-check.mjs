@@ -39,6 +39,11 @@
  *      除外）或 0x7f。判据与两例先例见 collectControlBytes 注释（转义被吞成真实字符
  *      → git 判二进制 → 该文件在 diff/grep/评审中失明；`.txt` 不在此列，它承载
  *      verbatim 控制台捕获）。
+ *   6) skill 发现桥形态：`.claude/skills/*` 与 `.codebuddy/skills/*` 条目必须是真 symlink
+ *      且解析到 `.agents/skills/<name>` 同一目录；目录副本 / 普通文件 / 错指向 / 断链均失败。
+ *      背景（2026-12-14 UPG-P0-01 抓真）：`.claude/skills/petri-ui-design` 曾被提交为普通
+ *      文件副本（index 100644），检查项 4 只拦索引 120000 的退化形态而漏检。canonical
+ *      只在 `.agents/skills/`，其余宿主目录只能有同名相对符号链接。
  *
  *
  * 信息级（不影响退出码，只列出）：
@@ -143,6 +148,52 @@ function collectFlattenedSymlinks() {
 }
 
 /**
+ * skill 发现桥形态检查（检查项 6 · UPG-P0-01）：
+ * 宿主目录（.claude/skills、.codebuddy/skills）里的每个条目必须是真 symlink，
+ * 且 realpath 指向 `.agents/skills/<name>`——禁止目录副本（索引 100644 路径）。
+ * 纯 fs，不依赖 git（便于测试夹具复算）。
+ */
+export function collectSkillBridgeIssues(rootDir = ROOT) {
+  const bridgeDirs = ['.claude/skills', '.codebuddy/skills'];
+  const issues = [];
+  for (const bridge of bridgeDirs) {
+    const dir = path.join(rootDir, bridge);
+    if (!fs.existsSync(dir)) continue;
+    let names;
+    try { names = fs.readdirSync(dir); } catch { continue; }
+    for (const name of names) {
+      const rel = `${bridge}/${name}`;
+      const abs = path.join(dir, name);
+      let st;
+      try { st = fs.lstatSync(abs); } catch { continue; }
+      if (!st.isSymbolicLink()) {
+        issues.push({ path: rel, reason: 'not_a_symlink' });
+        continue;
+      }
+      let targetReal;
+      try {
+        targetReal = fs.realpathSync(abs);
+      } catch {
+        issues.push({ path: rel, reason: 'broken_link' });
+        continue;
+      }
+      const canonical = path.join(rootDir, '.agents/skills', name);
+      let canonicalReal;
+      try {
+        canonicalReal = fs.realpathSync(canonical);
+      } catch {
+        issues.push({ path: rel, reason: 'canonical_missing' });
+        continue;
+      }
+      if (path.resolve(targetReal) !== path.resolve(canonicalReal)) {
+        issues.push({ path: rel, reason: 'target_mismatch' });
+      }
+    }
+  }
+  return issues;
+}
+
+/**
  * 文本源文件里的真实控制字节（检查项 5）。
  *
  * 为什么算失败：`src/ipc/file-dialog.js` 的文件名校验正则里曾是**真实** NUL 与 0x1F
@@ -218,12 +269,14 @@ function main() {
   let eolDrift;
   let flattened;
   let controlBytes;
+  let bridgeIssues;
   try {
     deadLinks = collectDeadSymlinks();
     untracked = collectUntracked();
     eolDrift = collectEolDrift();
     flattened = collectFlattenedSymlinks();
     controlBytes = collectControlBytes();
+    bridgeIssues = collectSkillBridgeIssues(ROOT);
   } catch (e) {
     console.error(`[hygiene] 自身运行错误: ${e.message}`);
     process.exit(2);
@@ -279,6 +332,15 @@ function main() {
     console.log('✅ 符号链接检出形态：全部为真 symlink');
   }
 
+  if (bridgeIssues.length) {
+    failed = true;
+    console.log('\n❌ skill 发现桥不是真 symlink（目录副本 / 普通文件 / 错指向 / 断链；宿主会加载第二份副本或找不到）:');
+    for (const i of bridgeIssues) console.log(`   ${i.path}  —  ${i.reason}`);
+    console.log('   修法：删掉副本改真 symlink（如 ln -s ../../.agents/skills/<name> <bridge>/<name>）；canonical 只在 .agents/skills/');
+  } else {
+    console.log('✅ skill 发现桥形态：全部为真 symlink 且指向 canonical');
+  }
+
   if (controlBytes.length) {
     failed = true;
     console.log('\n❌ 文本源码含真实控制字节（会被 git 判二进制 → diff/grep/评审对该文件失明）:');
@@ -301,4 +363,6 @@ function main() {
   process.exit(failed ? 1 : 0);
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}
