@@ -7,7 +7,7 @@
     "evidence.json",
     "red-run.txt",
     "green-run.txt",
-    "probe-render.png",
+    "probe-render.webp",
     "adapter-out/",
     "repro-a/",
     "repro-b/"
@@ -15,9 +15,10 @@
   "keyEvidence": {
     "toolSurface": "CLI=convert/validate/info/render/sim/mcp/link/gym/textures/from-image；MCP=three_live_validate/render/convert/sim/link/gym_reset/gym_step/gym_close/from_image/bake_textures",
     "redGreen": "red-run.txt（模块缺失 13 ✖）→ green-run.txt（6/6 绿）",
-    "reproducibility": "同 GLB 双跑 digest 一致（8a7500d4…）+ 渲染 PNG sha256 双跑一致（67c9b6b3…）",
+    "reproducibility": "同 GLB 双跑 digest 一致（ef6f1885…）+ 渲染 WebP sha256 双跑一致（4a8ab0bd…）",
     "truthChain": "verifierResults{tool,verdict,diagnosticsRef,digest,at} 追加幂等（同 digest 不重复入账）",
     "planSection": "docs/block462-3d-p2-verification-plan.md"
   },
-  "result": "PASS"
+  "result": "PASS",
+  "assetsNote": "2026-12-15 UPG-P0-03：渲染 PNG 转 WebP（1280/q60）并同步 sha256/bytes/digest；原 PNG 在 Git 历史 7e83fe119，转换映射见 acceptance/upgrade-2026-12-14/UPG-P0-03-ASSET-MANIFEST.json"
 }

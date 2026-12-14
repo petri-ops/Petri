@@ -37,7 +37,7 @@
           "lastMsgText": "这是乙6 受控长回复第一段：用于观察流式渲染 pending 态与运行统计条。||第二段：流式过程中消息逐段上屏，不阻塞输入区。||第三段：随后进入结构化产物流式段，观察首屏占位。||第四段：占位期间不得泄漏原始 JSON。||流式命中|9"
         },
         "completedShot": true,
-        "imgEvidence": "见 p5-compose-completed.png（合成持久化消息经真实 hydrate 链渲染的完成态）"
+        "imgEvidence": "见 p5-compose-completed.webp（合成持久化消息经真实 hydrate 链渲染的完成态）"
       }
     },
     {

@@ -10,7 +10,7 @@
         "legendButtons": 1
       },
       "expectation": "svg 在场 + 无 raw JSON + 数据标记/图例在场",
-      "file": "chart-live.png",
+      "file": "chart-live.webp",
       "harness": "ui709-live.html（真实 ComposeCard + 合法五节点 spec，含 chart c1）"
     },
     {

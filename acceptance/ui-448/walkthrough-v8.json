@@ -16,7 +16,7 @@
   },
   "redGreen": "钉住宽度注入/让位扩容/悬浮封顶契约先红→22/22 绿；前端全量 155 文件/1240 用例 0 红；tsc 0；eslint 0 error",
   "screenshots": [
-    "ui448v8-shared-rail.png（摘要悬浮+会话面板同右缘同屏不叠加实证）"
+    "ui448v8-shared-rail.webp（摘要悬浮+会话面板同右缘同屏不叠加实证）"
   ],
   "verdict": "allPass"
 }

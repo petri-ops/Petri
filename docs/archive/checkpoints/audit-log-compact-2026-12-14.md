@@ -8,3 +8,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-14T16:52:12.936Z -->
 | 🏁 **v0.0.6 出包完成**：双 release workflow 全绿（mac `48038009468`/win `48040159124`），Release 含 arm64.dmg/x64.dmg/x64.exe + 2 SHA256SUMS。出包抓真根修四处：afterPack extractAll 顺序 / macos-14→macos-latest / npm run check RS 残留改 CI 同款门 / electron-builder build 加 --publish never。5 轮 CI 全绿；未签名按 W6-25 如实登记。 | 2026-12-08 | V006-RELEASE / DONE |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-14T17:33:25.467Z -->
+| 🏁 **W7-09/W7-14 挂账跟进重开**：用户追问后查证推翻原保守结论——safeStorage 经 env 注入主进程解出的 AES key（bridge + 同步 loadKey + sanitizer 精确拒）；REST mutating 复用 agent token 按 userId 验真（verifyRestAckToken，不加签发面）。test:changed 348 pass、closeout 22 门全绿；出包产物不含本批。 | 2026-12-08 | W7-FOLLOWUP / DONE |

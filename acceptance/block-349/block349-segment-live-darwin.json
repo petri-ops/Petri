@@ -32,7 +32,7 @@
     {
       "name": "D5_screenshots",
       "pass": true,
-      "detail": "crash=block349-segment-crash.png recovered=block349-segment-recovered.png"
+      "detail": "crash=block349-segment-crash.webp recovered=block349-segment-recovered.webp"
     }
   ],
   "allPass": true,

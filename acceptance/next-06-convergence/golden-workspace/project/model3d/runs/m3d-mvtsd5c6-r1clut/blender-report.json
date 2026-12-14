@@ -31,10 +31,10 @@
     ]
   },
   "renders": {
-    "front": "D:\\1.WorkDir\\petri\\acceptance\\next-06-convergence\\golden-workspace\\project\\model3d\\runs\\m3d-mvtsd5c6-r1clut\\front.png",
-    "top": "D:\\1.WorkDir\\petri\\acceptance\\next-06-convergence\\golden-workspace\\project\\model3d\\runs\\m3d-mvtsd5c6-r1clut\\top.png",
-    "side": "D:\\1.WorkDir\\petri\\acceptance\\next-06-convergence\\golden-workspace\\project\\model3d\\runs\\m3d-mvtsd5c6-r1clut\\side.png",
-    "iso": "D:\\1.WorkDir\\petri\\acceptance\\next-06-convergence\\golden-workspace\\project\\model3d\\runs\\m3d-mvtsd5c6-r1clut\\iso.png"
+    "front": "D:\\1.WorkDir\\petri\\acceptance\\next-06-convergence\\golden-workspace\\project\\model3d\\runs\\m3d-mvtsd5c6-r1clut\\front.webp",
+    "top": "D:\\1.WorkDir\\petri\\acceptance\\next-06-convergence\\golden-workspace\\project\\model3d\\runs\\m3d-mvtsd5c6-r1clut\\top.webp",
+    "side": "D:\\1.WorkDir\\petri\\acceptance\\next-06-convergence\\golden-workspace\\project\\model3d\\runs\\m3d-mvtsd5c6-r1clut\\side.webp",
+    "iso": "D:\\1.WorkDir\\petri\\acceptance\\next-06-convergence\\golden-workspace\\project\\model3d\\runs\\m3d-mvtsd5c6-r1clut\\iso.webp"
   },
   "exports": {
     "glb": "D:\\1.WorkDir\\petri\\acceptance\\next-06-convergence\\golden-workspace\\project\\model3d\\runs\\m3d-mvtsd5c6-r1clut\\scene.glb",

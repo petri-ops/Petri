@@ -27,7 +27,7 @@
       "消息前缀逐字对齐 1/2 行（role/content 逐字相等；新增行=续跑记录；恢复指令不入会话消息，取证面=llm-transcripts）",
       "9223 UI 在场（?project 挂载）+ 截图 142505B 落盘"
     ],
-    "screenshot": "acceptance/block-449/evidence/dev-verify/m7-longtask-resume-live.png",
+    "screenshot": "acceptance/block-449/evidence/dev-verify/m7-longtask-resume-live.webp",
     "devVerifyJson": "acceptance/block-449/evidence/dev-verify/m7-longtask-resume-live-darwin.json"
   },
   "runHistory": [

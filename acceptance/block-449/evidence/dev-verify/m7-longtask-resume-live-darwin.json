@@ -152,7 +152,7 @@
     {
       "name": "screenshot_policy_honest",
       "pass": true,
-      "detail": "acceptance/block-449/evidence/dev-verify/m7-longtask-resume-live.png"
+      "detail": "acceptance/block-449/evidence/dev-verify/m7-longtask-resume-live.webp"
     },
     {
       "name": "test_instance_killed_after_run",

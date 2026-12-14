@@ -3,14 +3,23 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import test from 'node:test';
+import test, { after } from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const VERIFY = path.join(ROOT, 'sidecars', 'three-live-runner', 'verify.mjs');
 const CLI = path.join(ROOT, '.petri-dev-user-data', 'three-live', 'node_modules', 'three-live', 'dist', 'three-live-cli.js');
-const toolInstalled = fs.existsSync(CLI);
+// 仅 CLI JS 在场 ≠ three-live 可用：native 二进制被系统拒绝（如 macOS SIGKILL/spawn -88）时按环境缺席 skip，不制造假红。
+const probe = fs.existsSync(CLI)
+  ? require('node:child_process').spawnSync(process.execPath, [CLI, 'info', 'test/fixtures/sand3d-probe-rest.glb'], { cwd: ROOT, encoding: 'utf8', timeout: 30000 })
+  : null;
+const toolInstalled = Boolean(probe && probe.status === 0);
+// UPG-P0-03：契约测试输出落仓内 gitignored 临时区，不再反复写入 acceptance 证据（避免每次跑测重生成 ~16MB PNG）。
+const TMP_REL = '.petri-dev-user-data/test-tmp/block462';
+const TMP_ABS = path.join(ROOT, TMP_REL);
+const resetTmp = () => { fs.rmSync(TMP_ABS, { recursive: true, force: true }); fs.mkdirSync(TMP_ABS, { recursive: true }); };
+after(() => { fs.rmSync(TMP_ABS, { recursive: true, force: true }); });
 
 // BLOCK-462 — L4 verification adapter 契约（HK-01 红绿先行）。
 // three-live@1.4.0 隔离安装于 .petri-dev-user-data/three-live（B-2 裁决：外部工具 +
@@ -33,8 +42,9 @@ test('BLOCK-462 前置：sidecar verify.mjs 在册（HK-01 红转绿的实现物
 });
 
 test('BLOCK-462: 真实探针 GLB 全步验证 → verdict=pass + 渲染证据 sha256（需 three-live 已装，否则 skip）', { skip: toolInstalled ? false : 'three-live 隔离安装缺席（先 bootstrap）' }, () => {
+  resetTmp();
   const glbRelative = 'test/fixtures/sand3d-probe-rest.glb';
-  const outRelative = 'acceptance/block462/adapter-out';
+  const outRelative = `${TMP_REL}/adapter-out`;
   const result = run(['--glb', glbRelative, '--out', outRelative]);
   const payload = parseJsonLine(result.stdout);
   assert.ok(payload, `stdout 必须含 JSON 契约行: ${result.stdout.slice(0, 200)}`);
@@ -51,9 +61,10 @@ test('BLOCK-462: 真实探针 GLB 全步验证 → verdict=pass + 渲染证据 s
 });
 
 test('BLOCK-462: sha256 复现用例——同一 GLB 双跑 digest 一致', { skip: toolInstalled ? false : 'three-live 隔离安装缺席' }, () => {
+  resetTmp();
   const glbRelative = 'test/fixtures/sand3d-probe-rest.glb';
-  const outA = 'acceptance/block462/repro-a';
-  const outB = 'acceptance/block462/repro-b';
+  const outA = `${TMP_REL}/repro-a`;
+  const outB = `${TMP_REL}/repro-b`;
   const a = parseJsonLine(run(['--glb', glbRelative, '--out', outA]).stdout);
   const b = parseJsonLine(run(['--glb', glbRelative, '--out', outB]).stdout);
   assert.equal(a.digest, b.digest, `复现 digest 必须一致: ${a.digest} vs ${b.digest}`);
@@ -64,11 +75,13 @@ test('BLOCK-462: 损坏 GLB → verdict=fail + 诚实退出（不伪造通过）
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'block462-bad-'));
   const badGlb = path.join(root, 'bad.glb');
   fs.writeFileSync(badGlb, Buffer.from('definitely not a glTF container........'));
-  // 越界路径守卫先用仓库内相对路径形态测试：把坏文件放进仓库 tmp（工作区内）
-  const wsBad = path.join(ROOT, 'acceptance', 'block462', 'bad-tmp.glb');
+  resetTmp();
+  // 越界路径守卫先用仓库内相对路径形态测试：把坏文件放进仓内 gitignored 临时区（工作区内）
+  const wsBadRel = `${TMP_REL}/bad-tmp.glb`;
+  const wsBad = path.join(ROOT, wsBadRel);
   fs.writeFileSync(wsBad, Buffer.from('definitely not a glTF container........'));
   try {
-    const result = run(['--glb', 'acceptance/block462/bad-tmp.glb', '--out', 'acceptance/block462/bad-out']);
+    const result = run(['--glb', wsBadRel, '--out', `${TMP_REL}/bad-out`]);
     const payload = parseJsonLine(result.stdout);
     assert.ok(payload, '失败也必须输出 JSON 契约');
     assert.equal(payload.ok, false);
@@ -76,14 +89,15 @@ test('BLOCK-462: 损坏 GLB → verdict=fail + 诚实退出（不伪造通过）
     assert.equal(result.status !== 0, true, '失败退出码非 0（诚实）');
   } finally {
     fs.rmSync(wsBad, { force: true });
-    fs.rmSync(path.join(ROOT, 'acceptance', 'block462', 'bad-out'), { recursive: true, force: true });
+    fs.rmSync(path.join(ROOT, TMP_REL, 'bad-out'), { recursive: true, force: true });
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
 
 test('BLOCK-462: --append-truth 把 verifierResults 追加进 SceneSpec（单一真相，不建第二份）', { skip: toolInstalled ? false : 'three-live 隔离安装缺席' }, () => {
+  resetTmp();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'block462-truth-'));
-  const sceneRel = 'acceptance/block462/truth-tmp.scene3d.json';
+  const sceneRel = `${TMP_REL}/truth-tmp.scene3d.json`;
   const sceneAbs = path.join(ROOT, sceneRel);
   const spec = {
     version: 'scene3d/v1',
@@ -96,7 +110,7 @@ test('BLOCK-462: --append-truth 把 verifierResults 追加进 SceneSpec（单一
   };
   fs.writeFileSync(sceneAbs, `${JSON.stringify(spec, null, 2)}\n`);
   try {
-    const result = run(['--glb', 'test/fixtures/sand3d-probe-rest.glb', '--out', 'acceptance/block462/truth-out', '--append-truth', sceneRel]);
+    const result = run(['--glb', 'test/fixtures/sand3d-probe-rest.glb', '--out', `${TMP_REL}/truth-out`, '--append-truth', sceneRel]);
     const payload = parseJsonLine(result.stdout);
     assert.equal(payload?.ok, true, JSON.stringify(payload).slice(0, 300));
     const written = JSON.parse(fs.readFileSync(sceneAbs, 'utf8'));
@@ -107,18 +121,18 @@ test('BLOCK-462: --append-truth 把 verifierResults 追加进 SceneSpec（单一
     assert.match(results[0].digest, /^[a-f0-9]{64}$/);
     assert.ok(results[0].at, '时间戳在册');
     // 幂等：同 spec 再跑一次不重复追加（digest 相同的记录去重）
-    run(['--glb', 'test/fixtures/sand3d-probe-rest.glb', '--out', 'acceptance/block462/truth-out', '--append-truth', sceneRel]);
+    run(['--glb', 'test/fixtures/sand3d-probe-rest.glb', '--out', `${TMP_REL}/truth-out`, '--append-truth', sceneRel]);
     const written2 = JSON.parse(fs.readFileSync(sceneAbs, 'utf8'));
     assert.equal(written2.metadata.provenance.verifierResults.length, 1, '同 digest 重复验证不重复入账');
   } finally {
     fs.rmSync(sceneAbs, { force: true });
-    fs.rmSync(path.join(ROOT, 'acceptance', 'block462', 'truth-out'), { recursive: true, force: true });
+    fs.rmSync(path.join(ROOT, TMP_REL, 'truth-out'), { recursive: true, force: true });
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
 
 test('BLOCK-462: 越界路径拒绝（adapter 不读工作区外文件）', () => {
-  const result = run(['--glb', '../outside/secret.glb', '--out', 'acceptance/block462/x']);
+  const result = run(['--glb', '../outside/secret.glb', '--out', `${TMP_REL}/x`]);
   const payload = parseJsonLine(result.stdout);
   assert.equal(payload?.ok, false);
   assert.equal(payload?.error, 'path_outside_workspace');

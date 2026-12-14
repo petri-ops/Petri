@@ -1,7 +1,7 @@
 # BLOCK-521 W2 · 设置页/欢迎页构图多档预审（待 owner 选档）
 
 > 性质：**预审材料，零实现、零代签**。按 plan §2 W2-1「先出对比预审，不动 IA 骨架」与用户偏好裁决「新维度无偏好 → 一次给 3–5 条候选请裁决」产出。
-> 证据基线：W1 9223 实机截图 `settings-light.png` / `settings-dark.png` / `welcome-light.png` / `welcome-dark.png`（本目录）；方向先例 `acceptance/visual-refresh-2026-11-25/VISUAL-DIRECTION-2026-11-25.md`（克制专业 + 东方点缀 + 丝滑简单）。
+> 证据基线：W1 9223 实机截图 `settings-light.webp` / `settings-dark.webp` / `welcome-light.webp` / `welcome-dark.webp`（本目录）；方向先例 `acceptance/visual-refresh-2026-11-25/VISUAL-DIRECTION-2026-11-25.md`（克制专业 + 东方点缀 + 丝滑简单）。
 > 不动项：导航 IA、分区顺序、控件语义、文案、交互契约一律零改；只调外框/底色/留白/权重。三档均不使用 accent 装饰（静态预算已收敛至 230，宪章 ≤130 仍在进行）。
 
 ## 现状核真（两处真问题）

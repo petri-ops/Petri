@@ -10941,6 +10941,22 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "upg-p0-03-asset-slimming",
+      "note": "UPG-P0-03 资产减重：scripts/asset-archive.mjs 证据外置冷存核对/恢复 + 资产权重门禁（仓内可提交证据 ≤50MiB / 单文件 ≤3MiB / 单 PNG ≤1.5MiB）；manifest 与证据落 acceptance/upgrade-2026-12-14/UPG-P0-03-*；门禁测试 test/upg-p0-03-asset-slimming.test.mjs。",
+      "patterns": [
+        "scripts/asset-archive.mjs",
+        "test/upg-p0-03-asset-slimming.test.mjs",
+        "acceptance/upgrade-2026-12-14/UPG-P0-03-*"
+      ],
+      "tests": [
+        "test/upg-p0-03-asset-slimming.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

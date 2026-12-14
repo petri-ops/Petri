@@ -10,7 +10,7 @@
   "redGreen": "契约反转先红（Esc 不收起+✕ 收起 / 外点不收起）→ 20/20 绿；前端全量 155 文件/1238 用例 0 红；tsc 0；eslint 0 error",
   "cleanup": "探针残留「新对话」会话已全部回收（remaining=0），localStorage 侧聊指向已清",
   "screenshots": [
-    "ui448v5-persistent-content-fit.png（外点后面板仍开+rail 隐藏+内边距收窄实证）"
+    "ui448v5-persistent-content-fit.webp（外点后面板仍开+rail 隐藏+内边距收窄实证）"
   ],
   "verdict": "allPass"
 }

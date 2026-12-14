@@ -25,7 +25,7 @@
 ## §4 实机（9223 隔离栈）
 
 - `bash scripts/start-test-instance.sh` 离屏起栈（首启 network service 崩一次，重启后稳定），跑完即 kill 9223 监听者；**owner 3000/3001/9222 PID 未变（37503/37533/37670）**。
-- `npm run verify -- settings-speech-section` **7/7 allPass**：S1 `?section=speech` 直达、S2 左栏「语音」active 且 core 6 组、S3 四块在、S4 检索/OCR 两块不在、S5 无外层折叠、S6 models 页可达、S7 models 页不含语音面板。证据=`acceptance/settings-speech-section/settings-speech-section-live-darwin.json` + `speech-section.png`（截图仅取证，观感待主人过目）。
+- `npm run verify -- settings-speech-section` **7/7 allPass**：S1 `?section=speech` 直达、S2 左栏「语音」active 且 core 6 组、S3 四块在、S4 检索/OCR 两块不在、S5 无外层折叠、S6 models 页可达、S7 models 页不含语音面板。证据=`acceptance/settings-speech-section/settings-speech-section-live-darwin.json` + `speech-section.webp`（截图仅取证，观感待主人过目）。
 - HMR 只读核对：Vite :3000 已服务新源（types.ts 命中 speech×2 / SettingsNav×1 / Panel×40），owner 窗口未重启。
 
 ## §5 边界

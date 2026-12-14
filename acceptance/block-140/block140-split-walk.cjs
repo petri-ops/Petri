@@ -15,11 +15,11 @@
  *
  * W1 分屏+钉住保持：result 模式「钉住」（更多操作菜单内）→ aside[data-testid=
  *    artifact-pin-pane]（40% 副栏）出现 → 主区切换产物 → 副栏快照不变 →
- *    解除钉住恢复单栏。截图 split-pinned.png。
+ *    解除钉住恢复单栏。截图 split-pinned.webp。
  * W2 空态隐藏：无图 job 打开 → [aria-label="血缘形态"] 切换器整组不在场
- *    （R-1 生效）。截图 empty-state-hidden.png。
+ *    （R-1 生效）。截图 empty-state-hidden.webp。
  * W3 有链回归：链上 job → 切换器在场 + 条带节点「钉住」悬停可见（真实鼠标
- *    hover，opacity 0→1 实证）→ 点击钉住跨 job 快照入副栏（P1）。截图 lineage-pin.png。
+ *    hover，opacity 0→1 实证）→ 点击钉住跨 job 快照入副栏（P1）。截图 lineage-pin.webp。
  *
  * 证据：acceptance/block-140/split-walk.json（WalkResult 六字段）+ 3 截图。
  * 红线遵守：不 commit；不改 src/core/docs/test；只写本目录；后端零改动；
@@ -187,9 +187,9 @@ const absentAfterSettle = async (expr, { settleMs = 9000, label = '' } = {}) => 
   })()`);
   assert('W1_pinned_keep_on_switch', !!keep && !keep.paneGone && /volcano[.]png/.test(String(keep.ariaLabel))
       && keep.imgStill && keep.mainName === 'classified_table.csv',
-    `主区切到 classified_table.csv（data-debug-selected-name=${keep && keep.mainName}，plain-table 探针=${keep && keep.mainHasTable}——该 CSV 以科学交互表格网格渲染而非裸 <table>，见 split-pinned.png）后副栏不变：aria-label=${JSON.stringify(keep && keep.ariaLabel)} 快照 img 仍在=${keep && keep.imgStill} —— 钉住=视图级快照（pinnedArtifact 归宿主持有，主区 setSelectedName 不触碰，ResultArtifactShell.tsx:187/883-894）`);
-  await Promise.race([lib.screenshotPng(client, EVIDENCE_DIR, 'split-pinned.png').catch((e) => lib.log('shot fail: ' + e.message)), sleep(6000)]);
-  screenshots.push('acceptance/block-140/split-pinned.png');
+    `主区切到 classified_table.csv（data-debug-selected-name=${keep && keep.mainName}，plain-table 探针=${keep && keep.mainHasTable}——该 CSV 以科学交互表格网格渲染而非裸 <table>，见 split-pinned.webp）后副栏不变：aria-label=${JSON.stringify(keep && keep.ariaLabel)} 快照 img 仍在=${keep && keep.imgStill} —— 钉住=视图级快照（pinnedArtifact 归宿主持有，主区 setSelectedName 不触碰，ResultArtifactShell.tsx:187/883-894）`);
+  await Promise.race([lib.screenshotPng(client, EVIDENCE_DIR, 'split-pinned.webp').catch((e) => lib.log('shot fail: ' + e.message)), sleep(6000)]);
+  screenshots.push('acceptance/block-140/split-pinned.webp');
 
   // ══ Step 3 (W1 收尾): 解除钉住 → 恢复单栏 ══
   await EVAL(`(() => {
@@ -233,8 +233,8 @@ const absentAfterSettle = async (expr, { settleMs = 9000, label = '' } = {}) => 
   })()`);
   assert('W2_empty_state_hidden', w2Probe.absent && w2State.url === `/project/${PROJECT_W2}/result?job=${JOB_W2}`,
     `无图 job（/lineage 实证 lineage=null，见 P0_lineage_truth_endpoints）完成态（job-status=done artifacts=${w2State && w2State.artifactCount} placeholder=${JSON.stringify(w2State && w2State.placeholder)}）下 9s settle 窗口轮询 ${w2Probe.polls} 次全程无 [aria-label="血缘形态"]/结果血缘链/结果血缘图（everSeen=${JSON.stringify(w2Probe.everSeen)}）—— R-1 生效：切换器整组不在场（LineageViewSwitch.tsx:57 !observation.ready → null），对照 BLOCK-138 时期空态常驻缺陷`);
-  await Promise.race([lib.screenshotPng(client, EVIDENCE_DIR, 'empty-state-hidden.png').catch((e) => lib.log('shot fail: ' + e.message)), sleep(6000)]);
-  screenshots.push('acceptance/block-140/empty-state-hidden.png');
+  await Promise.race([lib.screenshotPng(client, EVIDENCE_DIR, 'empty-state-hidden.webp').catch((e) => lib.log('shot fail: ' + e.message)), sleep(6000)]);
+  screenshots.push('acceptance/block-140/empty-state-hidden.webp');
 
   // ══ Step 5 (W3): 链上 job → 切换器在场 + 条带「钉住」悬停可见 ══
   await EVAL(`location.href = ${JSON.stringify(LINK_W1W3)}; 'nav'`);
@@ -287,8 +287,8 @@ const absentAfterSettle = async (expr, { settleMs = 9000, label = '' } = {}) => 
   }
   assert('W3_pin_entry_hover_visible', !!pinVis && pinVis.opacity === '1' && pinVis.w > 0 && pinVis.h > 0 && /钉住/.test(pinVis.label || ''),
     `条带节点「钉住」入口悬停可见：aria-label=${JSON.stringify(pinVis && pinVis.label)} 文本=${pinVis && pinVis.text} opacity ${nodeRect && nodeRect.pinOpacityBefore}→${pinVis && pinVis.opacity} wrap:hover=${pinVis && pinVis.wrapHover}（真实 CDP mousemove @${nodeRect && Math.round(nodeRect.x)},${nodeRect && Math.round(nodeRect.y)}，尝试 ${hoverAttempts} 次；nodeWrap:hover → .nodePin opacity 1，LineageStrip.module.css:73-76；LineageStrip.tsx:58-68）rect=${pinVis && pinVis.w}×${pinVis && pinVis.h}`);
-  await Promise.race([lib.screenshotPng(client, EVIDENCE_DIR, 'lineage-pin.png').catch((e) => lib.log('shot fail: ' + e.message)), sleep(6000)]);
-  screenshots.push('acceptance/block-140/lineage-pin.png');
+  await Promise.race([lib.screenshotPng(client, EVIDENCE_DIR, 'lineage-pin.webp').catch((e) => lib.log('shot fail: ' + e.message)), sleep(6000)]);
+  screenshots.push('acceptance/block-140/lineage-pin.webp');
 
   // ══ Step 6 (W3 P1 加证): 点击条带「钉住」→ 跨 job 快照入副栏（上游 deseq2）══
   const crossPin = await EVAL(`(() => {

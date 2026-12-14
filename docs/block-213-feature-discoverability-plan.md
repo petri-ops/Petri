@@ -48,7 +48,7 @@ status: completed
 - **P1**：设置深链改为遍历 `SETTINGS_SECTIONS`（10 节全覆盖）；扩展中心补两个货架 tab；新增外观/动效 6 条命令。
 - **P2**：快捷键标注沿用既有派生路径（`appKeymap` → 面板徽章），未新增热键；同名覆盖 5/10 的原因写进口径（局部动作不该进面板）。
 - **P3**：欢迎页 + 扩展空货架各加 `empty-guide` 标记与一句引导；两页 N/A 有书面理由。
-- **P4 证据**：`test/block213-discoverability.test.mjs` **5/5**（四数字棘轮、id 唯一、设置全覆盖、外观动效存在、N/A 有据）；9223 快照 `acceptance/block-213/palette.png`；DOM 断言命中三处。
+- **P4 证据**：`test/block213-discoverability.test.mjs` **5/5**（四数字棘轮、id 唯一、设置全覆盖、外观动效存在、N/A 有据）；9223 快照 `acceptance/block-213/palette.webp`；DOM 断言命中三处。
 - **未做（如实）**：命令面板**语义搜索**（按意图而非标题）与发现率**埋点**（需遥测，G1+）——见 reopen。
 
 ## 5. 收尾复核（2026-10-18「把能做的都做了」）

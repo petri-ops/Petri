@@ -55,7 +55,7 @@
 - **CI 覆盖极窄**：`.github/workflows/ci.yml` 只跑约 19/843 个 Node 测试与 2/406 个前端测试，加前端 tsc 与 `build:spa`；closeout 门禁都不在 CI。近 8 次运行 7 绿 1 红。
 - **`impact-map.json`**：496KB、455 条规则（296 条以 block 编号），note 合计 82,254 字符；33 条具体路径 pattern 指向不存在的文件；近 30 天 273/945（29%）的提交改过它，是多会话并发的头号冲突点。
 - **脚本面**：`scripts/` 587 个跟踪文件中 257 个带 block 编号、229 个文件名含 live。代理判定未归档孤儿 116 个。
-- **证据卫生**：`acceptance/block-169/ui495-h1-before-commit.png` 与 `…-after-commit.png` sha256 相同，与 2026-07-26「重启前后截图逐字节相同」同型。代理计重复 blob 263 份 / 24.5MB。
+- **证据卫生**：`acceptance/block-169/ui495-h1-before-commit.webp` 与 `…-after-commit.png` sha256 相同，与 2026-07-26「重启前后截图逐字节相同」同型。代理计重复 blob 263 份 / 24.5MB。
 - **零散缺口**：
   - `.gitignore:10` 的 `build/` 盖住了已入库的 `build/` 源码目录，新增 hook 会被静默忽略。
   - `.claude/skills/` 有 6 个桥、`.codebuddy/skills/` 有 7 个，缺 `petri-ui-design`。

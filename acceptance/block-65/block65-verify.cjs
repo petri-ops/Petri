@@ -132,7 +132,7 @@ async function sendChat(main, text) {
 
     // screenshot of agent window
     const shot1 = await win.send('Page.captureScreenshot', { format: 'png' });
-    fs.writeFileSync(path.join(OUT, 'ui314-agent-window.png'), Buffer.from(shot1.data, 'base64'));
+    fs.writeFileSync(path.join(OUT, 'ui314-agent-window.webp'), Buffer.from(shot1.data, 'base64'));
   } finally { win.close(); }
 
   // ── STEP 6: wait for terminal (poll meta via HTTP) ──
@@ -175,7 +175,7 @@ async function sendChat(main, text) {
     })()`);
     O('7-followup-click', follow);
     const shot2 = await win2.send('Page.captureScreenshot', { format: 'png' });
-    fs.writeFileSync(path.join(OUT, 'ui314-agent-window-terminal.png'), Buffer.from(shot2.data, 'base64'));
+    fs.writeFileSync(path.join(OUT, 'ui314-agent-window-terminal.webp'), Buffer.from(shot2.data, 'base64'));
   } finally { win2.close(); }
   let newAgentPopped = false;
   let newAgentUrl = null;
@@ -232,7 +232,7 @@ async function sendChat(main, text) {
       return { present: true, rows: rows.length, hasConvTag: panel.textContent.includes('@') };
     })()`);
     const shot3 = await main2.send('Page.captureScreenshot', { format: 'png' });
-    fs.writeFileSync(path.join(OUT, 'ui314-overview.png'), Buffer.from(shot3.data, 'base64'));
+    fs.writeFileSync(path.join(OUT, 'ui314-overview.webp'), Buffer.from(shot3.data, 'base64'));
     main2.close();
   }
   O('8-overview', overview);

@@ -45,8 +45,8 @@
     }
   ],
   "screenshots": [
-    "acceptance/item102/main-embedded-chat-tab.png",
-    "acceptance/item102/side-chat-floating-window.png"
+    "acceptance/item102/main-embedded-chat-tab.webp",
+    "acceptance/item102/side-chat-floating-window.webp"
   ],
   "honest_caveats": [
     "截图中的「服务端同步失败（本端已生效）」红条来自隔离测试实例的 userData/后端数据目录组合，非产品缺陷；owner 主实例不产生该条。",

@@ -51,8 +51,8 @@
     }
   ],
   "screenshots": [
-    "block43-review-dock-open.png",
-    "block43-after-rejects.png"
+    "block43-review-dock-open.webp",
+    "block43-after-rejects.webp"
   ],
   "scratchCleanup": "login.html 双 hunk 已全部 reject，工作区恢复 HEAD 原状（git diff login.html 为空），无 scratch 残留"
 }

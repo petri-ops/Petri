@@ -24,7 +24,7 @@
     "flow": "ui-d2-geometry-live",
     "instance": "9223 离屏（scripts/start-test-instance.sh 默认，t+3s READY；跑完立即 kill，REMAIN=0）",
     "result": "9/9 assertions allPass=true",
-    "evidence": ["acceptance/ui-design-assessment-2026-11-11/d2/ui-d2-geometry-live-darwin.json", "acceptance/ui-design-assessment-2026-11-11/d2/ui-d2-geometry-element.png"],
+    "evidence": ["acceptance/ui-design-assessment-2026-11-11/d2/ui-d2-geometry-live-darwin.json", "acceptance/ui-design-assessment-2026-11-11/d2/ui-d2-geometry-element.webp"],
     "honestDegradation": [
       "探针在欢迎页 body fallback 上量测（chain=1，未命中真实 .workspaceSessionLayout），G1/G2 只证明非零几何，**不构成四块几何全绿**",
       "G3/G4/L2/L3 在 fallback host 上成立（right=1600 viewport=1600），不等于工作区可视列断言",

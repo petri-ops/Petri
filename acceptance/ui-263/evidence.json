@@ -47,9 +47,9 @@
     "localStorage 残留 petri_agent_task_* 孤儿 key（[DONE] 未到达/流中断时不清理），resubscribe 以 conversationId+projectId 过滤避免误恢复，无功能性影响；属存量卫生项。"
   ],
   "screenshots": [
-    "b-conversation-scope.png（S2：B 会话本会话改动只含 b.txt）",
-    "b-all-scope.png（S3：全部 = git 全量 6 文件）",
-    "legacy-conversation-fallback.png（S4：旧会话回退全量且无切换）"
+    "b-conversation-scope.webp（S2：B 会话本会话改动只含 b.txt）",
+    "b-all-scope.webp（S3：全部 = git 全量 6 文件）",
+    "legacy-conversation-fallback.webp（S4：旧会话回退全量且无切换）"
   ],
   "gates": {
     "backendNodeTest": "agent-files-changed 6/6 + agent-task-cancellation 1/1",

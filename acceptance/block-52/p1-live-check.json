@@ -35,7 +35,7 @@
       "result": "PASS — msg 以 '[引用 README.md:L1-L4]' 开头含 > blockquote 引文与用户文本；chipCountAfterSend: 0；模型正常回复「收到，已成功接收到你的引用测试消息」"
     }
   ],
-  "screenshots": ["p1-send-with-reference.png"],
+  "screenshots": ["p1-send-with-reference.webp"],
   "known_issues_not_in_scope": [
     "AgentStreamDisconnected（任务事件流在完成前中断，copilotClient.ts subscribeAgentTaskOnce）——既有传输层问题，模型回复已完整到达后流断线报错；与本次改动无关（本包未触碰 SSE/传输层），如实登记不就地修复"
   ]

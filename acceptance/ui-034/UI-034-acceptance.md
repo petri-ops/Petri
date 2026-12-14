@@ -14,11 +14,11 @@
 
 | 场景 | 证据 | 结果 |
 | --- | --- | --- |
-| 浅色宽窗、完整状态集合 | `dev-light-wide.png` | 通过 |
-| 深色宽窗 | `dev-dark-wide.png` | 通过 |
-| 深色窄窗、长工具名 | `dev-dark-narrow.png` | 通过 |
-| 右侧栏折叠 | `dev-right-collapsed.png` | 通过 |
-| task SSE 回放恢复 | `dev-replay-restored.png` | 通过 |
+| 浅色宽窗、完整状态集合 | `dev-light-wide.webp` | 通过 |
+| 深色宽窗 | `dev-dark-wide.webp` | 通过 |
+| 深色窄窗、长工具名 | `dev-dark-narrow.webp` | 通过 |
+| 右侧栏折叠 | `dev-right-collapsed.webp` | 通过 |
+| task SSE 回放恢复 | `dev-replay-restored.webp` | 通过 |
 
 截图确认：长工具名不撑破卡片；成功/失败/拒绝颜色与图标可区分；等待确认不冒充已执行；耗时、截断、termination reason 与副作用摘要不被正文吞没；回放后终态不重复、不降级。
 

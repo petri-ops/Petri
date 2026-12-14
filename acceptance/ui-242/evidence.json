@@ -15,7 +15,7 @@
     "cmScroller": "var(--petri-font-mono)（静态断言，幽灵变量已废）"
   },
   "screenshots": [
-    "workspace-light-after.png"
+    "workspace-light-after.webp"
   ],
   "result": "pass"
 }

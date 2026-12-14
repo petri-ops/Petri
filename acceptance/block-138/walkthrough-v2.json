@@ -18,31 +18,31 @@
     {
       "id": "T1-form-switch",
       "pass": true,
-      "detail": "PASS——完成态稳定面三段实证（窗口可见、jobStatus=done）。(1) 切换器在场：div[role=group][aria-label=血缘形态] 在完成态稳定面持续在场（d3ae13a3 修复生效；对照第一轮：仅 loading 瞬态 ~265ms 在场）。(2) 默认条带：组内按钮 scoped 枚举 [{条带,aria-pressed=true},{画布,aria-pressed=false}]（组件默认 view='strip'，LineageViewSwitch.tsx:20,28）；同帧 .react-flow 不存在（条带形态）；nav[aria-label=结果血缘链] 在场渲染 3 节点链（DESeq2 差异分析→DEG 标准化→火山图绘制，当前高亮）。截图 form-switch-default.png=默认态实拍。(3) 点「画布」：CDP Input 真实点击按钮中心 → aria-pressed 翻转为 [{条带,false},{画布,true}]，.react-flow 容器与 section[aria-label=结果血缘图] 出现。命令：node /tmp/b138/walk-atomic.mjs（原子脚本，本 attempt 一次通过）",
+      "detail": "PASS——完成态稳定面三段实证（窗口可见、jobStatus=done）。(1) 切换器在场：div[role=group][aria-label=血缘形态] 在完成态稳定面持续在场（d3ae13a3 修复生效；对照第一轮：仅 loading 瞬态 ~265ms 在场）。(2) 默认条带：组内按钮 scoped 枚举 [{条带,aria-pressed=true},{画布,aria-pressed=false}]（组件默认 view='strip'，LineageViewSwitch.tsx:20,28）；同帧 .react-flow 不存在（条带形态）；nav[aria-label=结果血缘链] 在场渲染 3 节点链（DESeq2 差异分析→DEG 标准化→火山图绘制，当前高亮）。截图 form-switch-default.webp=默认态实拍。(3) 点「画布」：CDP Input 真实点击按钮中心 → aria-pressed 翻转为 [{条带,false},{画布,true}]，.react-flow 容器与 section[aria-label=结果血缘图] 出现。命令：node /tmp/b138/walk-atomic.mjs（原子脚本，本 attempt 一次通过）",
       "evidence": { "defaultButtons": [{ "t": "条带", "p": "true" }, { "t": "画布", "p": "false" }], "flowBefore": false, "afterClickButtons": [{ "t": "条带", "p": "false" }, { "t": "画布", "p": "true" }] }
     },
     {
       "id": "T2-dag-render",
       "pass": true,
-      "detail": "PASS——点击「画布」后 ≤6s 内 .react-flow 稳定渲染：.react-flow__node=3（≥2）× .react-flow__edge=2（≥1）（edges 组内 path=4=2 可见边+2 interaction 宽路径，React Flow 标准结构）；节点文本 DESeq2 差异分析 / DEG 标准化 / 火山图绘制，当前节点 _nodeCurrent_ 样式类在场；节点均 visibility:visible（已测量）。对照第一轮：画布形态机械不可达（挂载盲区）。截图 dag-canvas.png=DAG 实拍（3 节点 2 边+下方火山图）。命令：node /tmp/b138/walk-atomic.mjs 同一 attempt",
+      "detail": "PASS——点击「画布」后 ≤6s 内 .react-flow 稳定渲染：.react-flow__node=3（≥2）× .react-flow__edge=2（≥1）（edges 组内 path=4=2 可见边+2 interaction 宽路径，React Flow 标准结构）；节点文本 DESeq2 差异分析 / DEG 标准化 / 火山图绘制，当前节点 _nodeCurrent_ 样式类在场；节点均 visibility:visible（已测量）。对照第一轮：画布形态机械不可达（挂载盲区）。截图 dag-canvas.webp=DAG 实拍（3 节点 2 边+下方火山图）。命令：node /tmp/b138/walk-atomic.mjs 同一 attempt",
       "evidence": { "nodeCount": 3, "edgeCount": 2, "edgePathCount": 4, "section": true, "nodeIds": ["tj_mus4uxjq_s69m", "tj_mus4vg1b_tf2r", "tj_mus4vpzy_ztwn"] }
     },
     {
       "id": "T3-node-click-open",
       "pass": true,
-      "detail": "PASS——DAG 画布上真实点击非当前祖先节点（DESeq2 差异分析，tj_mus4uxjq_s69m，节点中心 CDP Input mousePressed/mouseReleased）→ projectOpenResult 打开链生效，URL/视图双实据：location.href 自 /project/p_mus4u230_wvib/result?job=tj_mus4vpzy_ztwn 变为 /project/p_mus4u230_wvib/result?job=tj_mus4uxjq_s69m（≤6s 内，updateWorkspaceMode 写 ?job=，project-workspace.tsx:341-366）；结果视图切换为祖先 job 的产物详情（页面标题「火山图 (PNG)」、右侧 inspector 来源=deseq2、版本=原始结果、jobStatus=done）；伴随可观察行为：LineageViewSwitch 随 job 切换重挂载回默认条带（[{条带,true},{画布,false}]、.react-flow 卸载）——组件语义（view 状态不跨 job 存续）非缺陷。打开链代码路径：LineageGraph.tsx:59-61 dispatchPetriEvent(projectOpenResult) → useWorkspaceOpenEffects.ts:127-136 → project-workspace.tsx:740-818 handleOpenResult。截图 node-click-opened.png=打开后实拍（来源=deseq2 可读）。命令：node /tmp/b138/walk-atomic.mjs 同一 attempt",
+      "detail": "PASS——DAG 画布上真实点击非当前祖先节点（DESeq2 差异分析，tj_mus4uxjq_s69m，节点中心 CDP Input mousePressed/mouseReleased）→ projectOpenResult 打开链生效，URL/视图双实据：location.href 自 /project/p_mus4u230_wvib/result?job=tj_mus4vpzy_ztwn 变为 /project/p_mus4u230_wvib/result?job=tj_mus4uxjq_s69m（≤6s 内，updateWorkspaceMode 写 ?job=，project-workspace.tsx:341-366）；结果视图切换为祖先 job 的产物详情（页面标题「火山图 (PNG)」、右侧 inspector 来源=deseq2、版本=原始结果、jobStatus=done）；伴随可观察行为：LineageViewSwitch 随 job 切换重挂载回默认条带（[{条带,true},{画布,false}]、.react-flow 卸载）——组件语义（view 状态不跨 job 存续）非缺陷。打开链代码路径：LineageGraph.tsx:59-61 dispatchPetriEvent(projectOpenResult) → useWorkspaceOpenEffects.ts:127-136 → project-workspace.tsx:740-818 handleOpenResult。截图 node-click-opened.webp=打开后实拍（来源=deseq2 可读）。命令：node /tmp/b138/walk-atomic.mjs 同一 attempt",
       "evidence": { "clickedNode": "tj_mus4uxjq_s69m", "urlBefore": "/project/p_mus4u230_wvib/result?job=tj_mus4vpzy_ztwn", "urlAfter": "/project/p_mus4u230_wvib/result?job=tj_mus4uxjq_s69m", "jobStatus": "done", "viewAfter": { "strip": true, "flow": false, "pressed": ["条带:true", "画布:false"] } }
     }
   ],
   "screenshots": [
-    "acceptance/block-138/form-switch-default.png",
-    "acceptance/block-138/dag-canvas.png",
-    "acceptance/block-138/node-click-opened.png"
+    "acceptance/block-138/form-switch-default.webp",
+    "acceptance/block-138/dag-canvas.webp",
+    "acceptance/block-138/node-click-opened.webp"
   ],
   "screenshotNotes": {
-    "form-switch-default.png": "完成态默认条带态：右上「条带（高亮）/画布」切换器在场（稳定面，非瞬态）、血缘条 3 节点链（火山图绘制高亮）、火山图结果详情——第一轮该文件只能拍到瞬态帧，本轮为稳定面实拍",
-    "dag-canvas.png": "画布形态：DAG 3 节点 2 边（自左向右：DESeq2 差异分析→DEG 标准化→火山图绘制，底部 source→顶部 target 曲线边+箭头）、画布按钮高亮、下方火山图与右侧 inspector——第一轮未捕获（画布不可达），本轮实拍",
-    "node-click-opened.png": "点击 deseq2 祖先节点后：结果视图已切换至祖先 job 产物（标题「火山图 (PNG)」、inspector 来源=deseq2、版本=原始结果）、切换器重挂回默认条带——打开链 URL 变化的伴随视觉证据。第一轮未捕获（无稳定节点可点）"
+    "form-switch-default.webp": "完成态默认条带态：右上「条带（高亮）/画布」切换器在场（稳定面，非瞬态）、血缘条 3 节点链（火山图绘制高亮）、火山图结果详情——第一轮该文件只能拍到瞬态帧，本轮为稳定面实拍",
+    "dag-canvas.webp": "画布形态：DAG 3 节点 2 边（自左向右：DESeq2 差异分析→DEG 标准化→火山图绘制，底部 source→顶部 target 曲线边+箭头）、画布按钮高亮、下方火山图与右侧 inspector——第一轮未捕获（画布不可达），本轮实拍",
+    "node-click-opened.webp": "点击 deseq2 祖先节点后：结果视图已切换至祖先 job 产物（标题「火山图 (PNG)」、inspector 来源=deseq2、版本=原始结果）、切换器重挂回默认条带——打开链 URL 变化的伴随视觉证据。第一轮未捕获（无稳定节点可点）"
   },
   "allPass": true,
   "verdict": "UI-460 三断言在 d3ae13a3 修复后真实 3 节点链上全部 PASS（T1 条带/画布形态切换 · T2 DAG 3 节点 2 边渲染 · T3 节点点击 projectOpenResult 打开祖先 job）——第一轮 reopen 条件（完成态路径补挂载）已满足并实机验证。走查环境注意事项（非产品缺陷、如实登记）：React Flow 节点测量依赖 ResizeObserver/渲染帧，Chromium 对不可见窗口（document.visibilityState=hidden，如最小化/被遮挡/他 Space）暂停 rAF 与 RO 派发，此时画布节点停留 visibility:hidden 且边不渲染——窗口恢复可见后新挂载即正常（本轮可见窗条件全部断言通过实证）；用户在用机器上的并发操作（导航/移窗）会中断走查态，需重置深链后重走",
@@ -53,7 +53,7 @@
     "窗口恢复动作用了 app 自身 IPC：window.petri.windowManager.openResultInMainWindow({type:'petri:project-open-artifact', jobId:'tj_mus4vpzy_ztwn', artifactName:'volcano.png', projectId:'p_mus4u230_wvib'}) 两次（诊断期 1 次 + 走查脚本每次 attempt 前各 1 次，共 5 次调用）——effect=主窗 restore/show/focus + 右栏打开终端 job 的 volcano.png 产物；全部指向终端 job 自身，无跨 job 状态污染",
     "诊断性 store 探针（React Flow 内部 store 读取 + 一次 store.updateNodeInternals 强制测量）在隐藏窗诊断期执行——仅读为主，强制测量 1 次发生在诊断期旧 flow 实例上（该实例随后被正常重挂载替换），不影响最终断言（最终断言全部在可见窗无干预条件下取得）",
     "零后端写路径：全程仅 GET /api/*（health/lineage）与前端只读 fetch；未触碰任何 ChangeSet、未 adopt、未 revert",
-    "证据文件：覆写 acceptance/block-138/form-switch-default.png（第一轮瞬态帧→本轮稳定面实拍）+ 新增 dag-canvas.png、node-click-opened.png + 本 JSON（覆写第一轮全 FAIL 版本，原内容在 git 历史）；未改 docs/**、frontend/**、src/**、core/**、test/**；未 git commit"
+    "证据文件：覆写 acceptance/block-138/form-switch-default.webp（第一轮瞬态帧→本轮稳定面实拍）+ 新增 dag-canvas.webp、node-click-opened.webp + 本 JSON（覆写第一轮全 FAIL 版本，原内容在 git 历史）；未改 docs/**、frontend/**、src/**、core/**、test/**；未 git commit"
   ],
   "driverScripts": "/tmp/b138/cdp.mjs（CDP eval/shot 原语）、/tmp/b138/click.mjs（Input.dispatchMouseEvent 真实点击）、/tmp/b138/store-probe.mjs、store-probe2.mjs、force-internals.mjs（隐藏窗诊断三件）、/tmp/b138/t3-atomic.mjs、t3-atomic2.mjs（T3 原子化两版，被 walk-atomic 覆盖）、/tmp/b138/walk-atomic.mjs（最终走查原子脚本：activate→restoreMain→深链复位→T1 默认断言+截图→点画布→T2 断言+截图→点 deseq2 节点→URL 轮询断言+截图→复位；本 attempt 1 次通过）"
 }

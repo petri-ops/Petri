@@ -47,7 +47,7 @@
       "imgWidth": 2000,
       "scale": 1.247,
       "bandWidthPx": 0,
-      "screenshot": "ui370-edge-float.png",
+      "screenshot": "ui370-edge-float.webp",
       "overrideCss": "[class*=\"workspaceSessionFrame\"]{flex:0 0 700px !important;width:700px !important;}"
     },
     "column": {
@@ -66,7 +66,7 @@
       "imgWidth": 2000,
       "scale": 1.247,
       "bandWidthPx": 0,
-      "screenshot": "ui370-edge-column.png",
+      "screenshot": "ui370-edge-column.webp",
       "overrideCss": "[class*=\"workspaceSessionFrame\"]{flex:0 0 1300px !important;width:1300px !important;}[class*=\"workspaceSessionLayout\"]{transform:translateX(-620px) !important;}"
     }
   },

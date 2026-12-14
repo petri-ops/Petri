@@ -226,8 +226,8 @@ async function busInstrument() {
     && Array.isArray(proj.sampleEntityIds)
     && proj.sampleEntityIds.length <= 12,
     `agentProjection=${JSON.stringify(proj).slice(0, 400)}（summarizeSelectionForAgent 恒等投影：实体类型+样本 ${proj ? proj.sampleEntityIds.length : 'n/a'} 条 ≤12 有界）`);
-  await Promise.race([lib.screenshotPng(client, EVIDENCE_DIR, 'mark-to-entity.png').catch((e) => lib.log('shot fail: ' + e.message)), sleep(5000)]);
-  screenshots.push('acceptance/block-139/mark-to-entity.png');
+  await Promise.race([lib.screenshotPng(client, EVIDENCE_DIR, 'mark-to-entity.webp').catch((e) => lib.log('shot fail: ' + e.message)), sleep(5000)]);
+  screenshots.push('acceptance/block-139/mark-to-entity.webp');
 
   // ── Step 5: S1 composer 结构化注入（D2 通道组装面 = copilotContext.activeArtifact.selection）──
   const s1 = await busInstrument();
@@ -254,8 +254,8 @@ async function busInstrument() {
   assert('S1b_viewer_dom_echo', !!domSel && domSel.checked.length === picked.length
     && JSON.stringify(domSel.checked.slice().sort()) === JSON.stringify(picked.slice().sort()),
     `checkedRows=${JSON.stringify(domSel && domSel.checked)} chip=${JSON.stringify(domSel && domSel.chip).slice(0, 220)}`);
-  await Promise.race([lib.screenshotPng(client, EVIDENCE_DIR, 'selection-context-composer.png').catch((e) => lib.log('shot fail: ' + e.message)), sleep(5000)]);
-  screenshots.push('acceptance/block-139/selection-context-composer.png');
+  await Promise.race([lib.screenshotPng(client, EVIDENCE_DIR, 'selection-context-composer.webp').catch((e) => lib.log('shot fail: ' + e.message)), sleep(5000)]);
+  screenshots.push('acceptance/block-139/selection-context-composer.webp');
 
   // ── Step 6: S2 继续分析携实体列表（组装层实据：copilot-ask 载荷；网络层阻断真实发送）──
   const askBefore = await EVAL(`window.__b139.askEvents.length`);
@@ -270,8 +270,8 @@ async function busInstrument() {
   const menuUsable = menuOpened && typeof menuOpened === 'object' && Array.isArray(menuOpened.items) && menuOpened.items.length > 0;
   assert('P5_continue_menu_present', !!menuUsable, `menu=${JSON.stringify(menuOpened).slice(0, 300)}`);
   if (menuUsable) {
-    await Promise.race([lib.screenshotPng(client, EVIDENCE_DIR, 'continue-analysis-menu.png').catch(() => {}), sleep(4000)]);
-    screenshots.push('acceptance/block-139/continue-analysis-menu.png');
+    await Promise.race([lib.screenshotPng(client, EVIDENCE_DIR, 'continue-analysis-menu.webp').catch(() => {}), sleep(4000)]);
+    screenshots.push('acceptance/block-139/continue-analysis-menu.webp');
     // 点第一个候选（真实组件链 runDownstream → appendSelectionToPrompt → dispatch copilotAsk）
     const clickedItem = await EVAL(`(() => {
       const details = document.querySelector('details summary[aria-label="继续分析"]').parentElement;

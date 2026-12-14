@@ -13,9 +13,9 @@
     "render": {
       "ok": true,
       "exitCode": 0,
-      "path": "acceptance/block462/repro-a/sand3d-probe-rest-render.png",
-      "sha256": "67c9b6b3c3e7a0e0b08873fc72b44db12774a7f3265f5ace6cf14accb7b29fc1",
-      "bytes": 4195716
+      "path": "acceptance/block462/repro-a/sand3d-probe-rest-render.webp",
+      "sha256": "4a8ab0bd940392a4c765e606d3032f08b959d96e911ffe8a6e3f9d6eba060060",
+      "bytes": 9596
     },
     "sim": {
       "ok": true,
@@ -23,6 +23,6 @@
       "nodes": 9
     }
   },
-  "digest": "8a7500d484ce8e6487ade72dea5b473ff3f1490d5a77d51d3646e6fe7e98f07a",
+  "digest": "ef6f188552f981abf28068381e9a64fe91e71bb5aa4477216d6faa6ed032b430",
   "at": "2026-11-21T07:18:49.888Z"
 }

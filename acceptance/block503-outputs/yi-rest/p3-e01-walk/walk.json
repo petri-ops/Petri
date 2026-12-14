@@ -29,7 +29,7 @@
           "审阅"
         ]
       },
-      "file": "e01-step1-first-screen.png",
+      "file": "e01-step1-first-screen.webp",
       "pass": true
     },
     {
@@ -44,7 +44,7 @@
         "path": "/projects",
         "managedFace": true
       },
-      "file": "e01-step2-projects.png",
+      "file": "e01-step2-projects.webp",
       "note": "左栏「新建任务」= 工作台切换（URL 不变，1 击）；/projects 管理面经路由直达——语义如实记录，判定归审定"
     },
     {
@@ -61,7 +61,7 @@
         ],
         "diffStats": "+293\n−71"
       },
-      "file": "e01-step3-review.png",
+      "file": "e01-step3-review.webp",
       "pass": true,
       "surfaceKind": "右栏 tab（非路由页）"
     },
@@ -74,7 +74,7 @@
         "activeTab": "MCP 服务"
       },
       "pass": true,
-      "file": "e01-step4-mcp-shelf.png"
+      "file": "e01-step4-mcp-shelf.webp"
     },
     {
       "step": 5,
@@ -86,7 +86,7 @@
         "sectionTitle": "快捷键」默认\n▾ 高级\n1\n快捷键\n命令键位"
       },
       "pass": true,
-      "file": "e01-step5-shortcuts.png"
+      "file": "e01-step5-shortcuts.webp"
     }
   ],
   "allWithinThreeClicks": true,

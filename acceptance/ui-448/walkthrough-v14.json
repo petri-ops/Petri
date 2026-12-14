@@ -20,8 +20,8 @@
   },
   "redGreen": "受影响面 47 文件/415 用例绿；前端全量 155 文件/1245 用例 0 红；tsc 0；eslint 0 error（陈旧抑制槽位 prune）",
   "screenshots": [
-    "ui448v14-coexist-composers.png（双输入框同屏并存实证）",
-    "ui448v14-card-below-toggle.png"
+    "ui448v14-coexist-composers.webp（双输入框同屏并存实证）",
+    "ui448v14-card-below-toggle.webp"
   ],
   "verdict": "allPass",
   "cardPosition": {

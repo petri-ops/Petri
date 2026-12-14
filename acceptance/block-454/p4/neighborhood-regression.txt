@@ -1,3 +1,0 @@
-ℹ tests 74
-ℹ pass 74
-ℹ fail 0

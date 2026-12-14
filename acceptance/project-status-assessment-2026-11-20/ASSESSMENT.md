@@ -40,7 +40,7 @@
 ## 2. 待办与未决（按严重度）
 
 ### 🔴 P0 — 工作区并发冲突（新的、最紧急）
-- **现象**：另一进程持续把 `watermark.css`、`GlobalWatermark.tsx`、`cultural-watermark.cjs` 覆盖为「极简几何单线·候选1」版本；git 现读这三文件 `M`，我提交的旧 `acceptance/cultural-watermark/live/*.png` 被 `D`，对方另有 `live-minimal/`、`watermark-contract.test.ts`（`??`）。
+- **现象**：另一进程持续把 `watermark.css`、`GlobalWatermark.tsx`、`cultural-watermark.cjs` 覆盖为「极简几何单线·候选1」版本；git 现读这三文件 `M`，我提交的旧 `acceptance/cultural-watermark/live/*.webp` 被 `D`，对方另有 `live-minimal/`、`watermark-contract.test.ts`（`??`）。
 - **影响**：`ui:audit:check` 因此红（有 UI 改动未同步台账）；两方案互相覆盖，最终版本不确定。
 - **动作**：**需你确认**——停掉那个并发会话/agent，或明确最终留 AI 版还是极简版。我不能再单方面推进，否则继续互相破坏。
 

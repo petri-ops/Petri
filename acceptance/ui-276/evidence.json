@@ -19,25 +19,25 @@
       "id": "A1",
       "claim": "kill 后端后免刷新出现重连提示",
       "evidence": "kill 后轮询 t0+2ms 即见 statusMessage「与任务失去连接，正在重连（第 1 次）…」",
-      "source": "r2-reconnect-timeline.log 第一条；r2-t4-reconnecting.png"
+      "source": "r2-reconnect-timeline.log 第一条；r2-t4-reconnecting.webp"
     },
     {
       "id": "A2",
       "claim": "免刷新自动亮「继续执行」按钮",
       "evidence": "t0+807ms 时 resumeBtn=true、重连提示已清除（SSE 以 afterSeq 续传收到 failed+resumable 终态）",
-      "source": "r2-reconnect-timeline.log.txt 第二条；r2-t5-resume-button-lit.png"
+      "source": "r2-reconnect-timeline.log.txt 第二条；r2-t5-resume-button-lit.webp"
     },
     {
       "id": "A3",
       "claim": "确认弹层数据准确（中断时间 + 中断前最后状态）",
       "evidence": "弹层展示「继续执行 · 中断恢复 / 中断时间 / 中断前最后状态 / 进度：已完成 p39s1.txt 的创建…」，与任务实际进度一致",
-      "source": "r1-t7-confirm-dialog.png（round 1 同链路截图）"
+      "source": "r1-t7-confirm-dialog.webp（round 1 同链路截图）"
     },
     {
       "id": "A4",
       "claim": "确认后续跑至完成，未重跑已完成步骤",
       "evidence": "点击「确认继续」→ 新 task ed4f4132 创建（resumeOf 原任务 7d5b6e81）→ p39s3/p39s4 创建；p39s1/p39s2 mtime 前后一致（NO_REEXEC_S1S2: true）",
-      "source": "resume-verify-script.mjs 输出 DONE:true S3S4:true NO_REEXEC_S1S2:true；r2-t8-resumed-done.png"
+      "source": "resume-verify-script.mjs 输出 DONE:true S3S4:true NO_REEXEC_S1S2:true；r2-t8-resumed-done.webp"
     },
     {
       "id": "A5",
@@ -49,7 +49,7 @@
       "id": "A6",
       "claim": "续跑后改动归属连续（同会话改动卡片按轮次分组）",
       "evidence": "完成后会话改动卡片显示 4 个文件，第 1 轮/第 2 轮分组，无需刷新",
-      "source": "r2-t8-resumed-done.png 底部 innerText（第 1 轮 2 个文件 / 第 2 轮 2 个文件）"
+      "source": "r2-t8-resumed-done.webp 底部 innerText（第 1 轮 2 个文件 / 第 2 轮 2 个文件）"
     },
     {
       "id": "A7",

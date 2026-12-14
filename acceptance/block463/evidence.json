@@ -7,7 +7,7 @@
     "evidence.json",
     "green-run.txt",
     "block463-workbench-live-darwin.json",
-    "block463-workbench.png"
+    "block463-workbench.webp"
   ],
   "keyEvidence": {
     "redGreen": "面板/jump/policy 红测（模块缺失）→ 绿（viewer 3/3 + jump 5/5 + 全邻域 200/200）",

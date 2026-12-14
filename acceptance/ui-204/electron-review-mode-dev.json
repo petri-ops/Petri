@@ -84,9 +84,9 @@
     }
   },
   "screenshots": [
-    "acceptance/ui-204/review-mode-layout.png",
-    "acceptance/ui-204/review-mode-commit-toast.png",
-    "acceptance/ui-204/review-mode-collapse-context.png"
+    "acceptance/ui-204/review-mode-layout.webp",
+    "acceptance/ui-204/review-mode-commit-toast.webp",
+    "acceptance/ui-204/review-mode-collapse-context.webp"
   ],
   "passed": true,
   "qualificationEligible": false,

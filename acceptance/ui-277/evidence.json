@@ -14,22 +14,22 @@
     {
       "id": "S1",
       "claim": "实时链路：会话 A agent 任务写 p40-a.txt，卡片显示「本会话改动 · 第 1 轮 · p40-a.txt」；后端权威清单端点返回 [{path:p40-a.txt,status:created,iteration:1,tool:workspace_write,lastChangedAt:2026-09-02T12:57:13.699Z}]",
-      "evidence": "s1-live-conversation-scope.png + curl 冒烟（:63008）"
+      "evidence": "s1-live-conversation-scope.webp + curl 冒烟（:63008）"
     },
     {
       "id": "S2",
       "claim": "核心判据：location.reload() 后打开会话 A，卡片直接显示「本会话改动」（第 1 轮 · p40-a.txt），不再回退全量视图（内存索引经水合恢复）",
-      "evidence": "s2-reload-hydrated-session-a.png"
+      "evidence": "s2-reload-hydrated-session-a.webp"
     },
     {
       "id": "S3",
       "claim": "会话隔离：会话 B agent 写 p40-b.txt → reload → B 默认恢复仅 p40-b.txt（B 的权威清单水合，不含 A 的文件）",
-      "evidence": "s3-reload-hydrated-session-b.png"
+      "evidence": "s3-reload-hydrated-session-b.webp"
     },
     {
       "id": "S4",
       "claim": "切换隔离：切回会话 A，卡片仅 p40-a.txt——BLOCK-31 S2 跨会话隔离判据在 reload 后仍成立",
-      "evidence": "s4-switch-back-session-a-isolated.png"
+      "evidence": "s4-switch-back-session-a-isolated.webp"
     }
   ],
   "fixesDuringAcceptance": [

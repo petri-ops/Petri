@@ -118,7 +118,7 @@
 - W4-07【优化·**自动化已交付，趋势观察中（2026-12-15 UPG-P0-02）**】治理写放大：近 30 天 756 笔提交里 588 笔（77.8%）触及 docs。六件套回写面收窄到 registry 加单一 ledger：`scripts/ledger-write.mjs` + `scripts/docs-touch-monitor.mjs` 已落地；30 天占比实测 70.47%（目标 <30%，未达），已建基线与历史转后续观察。
 - W4-08【修复】「登记滞后」已出现 9 例，没有机械门。给 living-plan 的行加「最后核验日期」，由 `docs:check` 报过期。
 - W4-09【修复】发现桥缺 1 条：`.claude/skills/` 6 条，`.codebuddy/skills/` 7 条，缺 `petri-ui-design`。补桥，hygiene 按对计数。
-- W4-10【优化】仓库体量：`docs/` 862 个文件；`acceptance/` 3,346 个文件 316MB，其中 PNG 1,062 个 280MB；`.git` 609MB；`docs/README.md` 302KB；UI 台账 1.9MB。证据图走 LFS 或外置，README 只留索引，台账分卷。
+- W4-10【优化·**部分由 UPG-P0-03 收口（2026-12-15）**】仓库体量：`docs/` 862 个文件；`acceptance/` 3,346 个文件 316MB，其中 PNG 1,062 个 280MB；`.git` 609MB；`docs/README.md` 302KB；UI 台账 1.9MB。证据图走 LFS 或外置，README 只留索引，台账分卷。**P0-03 落地**：acceptance 已跟踪 340.78→44.68MiB（PNG 1,100→82 张；666 转 WebP；739 项外置冷存 + manifest，`--verify` 全对账；repo-eligible 48.22MiB/50MiB）；README 304,872→37,786B + 月滚索引入库；`.git` 不重写历史、仅 `git gc` 493.36→490.70MiB（旧 PNG 仍在历史；新增 ≤5MiB 大对象门禁）；18 项 WIP 零触碰出清单。**未做/挂账**：UI 台账 1.98MB 拆卷（14 脚本/9 测试按单文件切段消费，需独立契约批）；本地 gitignored 日志 7.55MiB 未动（工作树 raw 55.77MiB；metrics du 65.84MB 未按 50MB 硬线宣称）；证据外置为同级冷存，跨机分发待 owner 决策。
 - W4-11【优化·**已由 UPG-P0-02 收口（2026-12-15）**】Agent 指令体量：`AGENTS.md` 1.8 万字符 + skills 13.3 万字符，「必须/不得/禁止/红线」342 处，规则重复 7 组。一处 canonical，其余改指针。2026-12-10 改字批后，结构性收敛由 UPG-P0-02 完成：7 组重复规则唯一 canonical + 规则保全对照表 + 指针化；指令体量 156,716→59,770 字符（-61.9%）/ 红线词 216→101；`petri-css-theme` §5/§6/页头与委派禁区等由接续审计补回。证据=`acceptance/upgrade-2026-12-14/`。
 - W4-12【治理】`CLAUDE.md` 自称不复述阶段却复述了；`npm run state` 把 26 条 `canonical=false` 的文档列在「其他 active canonical 文档」下。
 - W4-13【治理】成熟度蓝图标题写「2026-10-10 达成」，种子表 29 行里 completed 只有 10。对齐登记。

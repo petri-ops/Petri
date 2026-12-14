@@ -1,0 +1,103 @@
+// UPG-P0-03 资产减重 — HK-01 机器门禁（2026-12-15）
+//
+// 断言面（现读，不写死易漂移数字）：
+//  1) 资产权重门禁：仓内可提交证据（tracked + untracked 非忽略）合计 ≤50MiB、单文件 ≤3MiB、单 PNG ≤1.5MiB；纯函数负测覆盖三类阈值。
+//  2) 外置/转换 manifest：转换项/压缩项文件存在且 sha256+bytes 一致；冷存目录在场时归档项 sha256+bytes 全量一致（CI 无冷存则如实跳过归档核对）。
+//  3) 新门禁接线：package.json 有 gate:asset-weight / assets:verify / assets:restore，closeout 链包含 gate:asset-weight；CLI --gate 可执行且 PASS。
+//  4) docs 减重：README 月滚后 ≤100KB；2026-10/11 索引在库并登记 DOC-REGISTRY；active canonical ≤100。
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import {
+  LIMITS,
+  MANIFEST_REL,
+  ROOT,
+  collectRepoFiles,
+  collectRepoEvidence,
+  evaluateLargeObjects,
+  evaluateWeight,
+  resolveArchiveRoot,
+  verifyManifest,
+} from '../scripts/asset-archive.mjs';
+
+const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+
+test('资产权重门禁：纯函数覆盖合计/单文件/PNG 三阈值', () => {
+  const ok = evaluateWeight([
+    { path: 'acceptance/a/small.png', bytes: 200 * 1024 },
+    { path: 'acceptance/a/report.json.gz', bytes: 2 * 1024 * 1024 },
+  ]);
+  assert.equal(ok.ok, true, ok.violations.join(' / '));
+
+  const tooBigTotal = evaluateWeight(
+    Array.from({ length: 51 }, (_, i) => ({ path: `acceptance/f-${i}.json`, bytes: 1024 * 1024 })),
+  );
+  assert.equal(tooBigTotal.ok, false);
+  assert.ok(tooBigTotal.violations.some((v) => v.includes('合计')));
+
+  const tooBigFile = evaluateWeight([{ path: 'acceptance/a/huge.json', bytes: LIMITS.maxFileBytes + 1 }]);
+  assert.equal(tooBigFile.ok, false);
+  assert.ok(tooBigFile.violations.some((v) => v.includes('单文件超限')));
+
+  const tooBigPng = evaluateWeight([{ path: 'acceptance/a/shot.png', bytes: LIMITS.maxPngBytes + 1 }]);
+  assert.equal(tooBigPng.ok, false);
+  assert.ok(tooBigPng.violations.some((v) => v.includes('PNG 超限')));
+});
+
+test('资产权重：当前仓库可提交证据 ≤50MiB 且无超限文件', () => {
+  const entries = collectRepoEvidence();
+  const report = evaluateWeight(entries);
+  assert.equal(report.ok, true, report.violations.join(' / '));
+  assert.ok(report.total > 0);
+  assert.ok(report.total <= LIMITS.totalBytes, `合计 ${(report.total / 1048576).toFixed(2)}MiB`);
+});
+
+test('大对象入库门禁：全仓 tracked/untracked 非忽略文件 ≤5MiB，纯函数负测', () => {
+  const ok = evaluateLargeObjects([{ path: 'a.bin', bytes: 4 * 1024 * 1024 }]);
+  assert.equal(ok.ok, true);
+  const bad = evaluateLargeObjects([{ path: 'a.bin', bytes: LIMITS.repoMaxFileBytes + 1 }]);
+  assert.equal(bad.ok, false);
+  assert.ok(bad.violations.some((v) => v.includes('大对象超限')));
+  const repo = evaluateLargeObjects(collectRepoFiles());
+  assert.equal(repo.ok, true, repo.violations.slice(0, 5).join(' / '));
+});
+
+test('资产减重 manifest：转换/压缩项 sha256+bytes 一致；冷存在场时归档项全量一致', () => {
+  const manifest = readJson(MANIFEST_REL);
+  assert.equal(manifest.kind, 'upg-p0-03-asset-manifest');
+  assert.ok(manifest.conversion?.entries?.length >= 500, `conversion=${manifest.conversion?.entries?.length}`);
+  assert.ok(manifest.compressed?.entries?.length >= 1, '至少 gzip 压缩报告 1 项');
+  assert.ok(manifest.archive?.entries?.length >= 300, `archive=${manifest.archive?.entries?.length}`);
+  const archiveRoot = resolveArchiveRoot(manifest);
+  const requireArchive = Boolean(archiveRoot && fs.existsSync(archiveRoot));
+  const result = verifyManifest(manifest, { requireArchive });
+  assert.equal(result.ok, true, result.issues.slice(0, 10).join(' / '));
+  assert.equal(result.checks.converted, manifest.conversion.entries.length);
+  if (requireArchive) assert.equal(result.checks.archived, manifest.archive.entries.length);
+});
+
+test('资产减重门禁接线：npm 脚本可用、closeout 含 gate:asset-weight、CLI --gate PASS', () => {
+  const pkg = readJson('package.json');
+  assert.equal(pkg.scripts['gate:asset-weight'], 'node scripts/asset-archive.mjs --gate');
+  assert.ok(pkg.scripts['assets:verify'] && pkg.scripts['assets:restore']);
+  assert.match(pkg.scripts.closeout, /--gate gate:asset-weight\b/);
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/asset-archive.mjs'), '--gate'], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(r.status, 0, `${r.stdout}\n${r.stderr}`);
+  assert.match(r.stdout, /\[asset-weight\] PASS/);
+});
+
+test('docs 减重：README 月滚索引在库、DOC-REGISTRY 登记、active canonical ≤100', () => {
+  const readme = fs.readFileSync(path.join(ROOT, 'docs/README.md'), 'utf8');
+  assert.ok(readme.length <= 100 * 1024, `README ${readme.length} chars > 100KB`);
+  for (const f of ['docs/doc-index-2026-10.md', 'docs/doc-index-2026-11.md']) {
+    assert.ok(fs.existsSync(path.join(ROOT, f)), `缺 ${f}`);
+  }
+  const registry = readJson('docs/DOC-REGISTRY.json');
+  const paths = new Set(registry.documents.map((d) => d.path));
+  assert.ok(paths.has('docs/doc-index-2026-10.md'));
+  assert.ok(paths.has('docs/doc-index-2026-11.md'));
+  const activeCanonical = registry.documents.filter((d) => d.status === 'active' && d.canonical === true);
+  assert.ok(activeCanonical.length <= 100, `active canonical=${activeCanonical.length} > 100`);
+});

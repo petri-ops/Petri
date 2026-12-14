@@ -20,7 +20,7 @@
     {
       "step": "S2",
       "name": "视觉协调",
-      "method": "全页截图 + sips 裁剪：淡灰圆角常驻 thumb 压轨道线，与左缘 MessageRail 刻度风格对称；消息内容与滚动条区域 18px 分离保持不变。见 01-custom-scrollbar.png"
+      "method": "全页截图 + sips 裁剪：淡灰圆角常驻 thumb 压轨道线，与左缘 MessageRail 刻度风格对称；消息内容与滚动条区域 18px 分离保持不变。见 01-custom-scrollbar.webp"
     },
     {
       "step": "S3",
@@ -43,7 +43,7 @@
       "method": "无溢出不渲染 / 溢出渲染 track+thumb+line / scroll 事件更新 thumb 位置 / resize 后溢出消失即隐藏"
     }
   ],
-  "evidence_files": ["acceptance/ui-269/01-custom-scrollbar.png"],
+  "evidence_files": ["acceptance/ui-269/01-custom-scrollbar.webp"],
   "tests": "frontend npx vitest run src/components/copilot/ChatScrollbar.test.tsx → 4/4；回归 ToolActivityDock 10/10 + SimpleChat 2 files 15/15；tsc 0 错误",
   "notes": "G0 开发期常态 · 不外推 packaged / Provider / GA。",
   "status": "verified"

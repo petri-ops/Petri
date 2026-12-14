@@ -21,7 +21,7 @@ phase: P1-W2
 ## §1 开工前核码基线（2026-11-28 现读实测真值）
 
 > 注：先纠偏此前复查中的过时截图误判，以当前 `HEAD`（`5b641feb9`）与 `2026-11-25`–`11-28` 实测为准，**避免重复改造已完成能力**：
-> - **水印系统已落地新版本**：`GlobalWatermarkAI.tsx` + `WatermarkControl.tsx` + `watermarkPrefs.ts` 已实现 6 套内置水墨图样（`mountain`/`bamboo`/`plum`/`koi`/`pine`/`lotus`）+ 自定义图片上传/路径 + 浅底转透明 + 0–30% 透明度滑杆（`acceptance/settings-speech-section/speech-section.png` 2026-11-25 实拍已印证，非旧版圆圈线稿）。
+> - **水印系统已落地新版本**：`GlobalWatermarkAI.tsx` + `WatermarkControl.tsx` + `watermarkPrefs.ts` 已实现 6 套内置水墨图样（`mountain`/`bamboo`/`plum`/`koi`/`pine`/`lotus`）+ 自定义图片上传/路径 + 浅底转透明 + 0–30% 透明度滑杆（`acceptance/settings-speech-section/speech-section.webp` 2026-11-25 实拍已印证，非旧版圆圈线稿）。
 > - **设置页测试条重叠已不存在**：2026-11-25 实拍中顶部测试横幅与返回栏分离，旧 `ui-704`（11-17）重叠属历史已过时图。
 
 当前代码与门禁实测暴露出的**真实待修问题**如下：

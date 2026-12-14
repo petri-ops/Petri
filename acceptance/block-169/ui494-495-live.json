@@ -67,10 +67,10 @@
   "failCount": 4,
   "screenshots": [
     "ui494-495-live.json",
-    "ui494-leftpanel.png",
-    "ui495-h1-after-commit.png",
-    "ui495-h1-before-commit.png",
-    "ui495-h2-after-commit.png"
+    "ui494-leftpanel.webp",
+    "ui495-h1-after-commit.webp",
+    "ui495-h1-before-commit.webp",
+    "ui495-h2-after-commit.webp"
   ],
   "notes": [
     "A4-2 空态提示与 A4-1 钉住失败反馈由组件级测试承载（lineage 246 绿 + ReviewMode 163），live 样本（单节点 job/无产物 job）缺，如实登记",

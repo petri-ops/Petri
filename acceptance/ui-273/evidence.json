@@ -8,19 +8,19 @@
     {
       "id": "S1",
       "name": "基线：旧会话（UI-272 probe，权威清单无 iteration 字段）回退平铺",
-      "evidence": "01-baseline-old-conv-flat.png",
+      "evidence": "01-baseline-old-conv-flat.webp",
       "observed": "本会话改动卡显示「其他改动 1 个文件 u272-probe.txt」，无迭代归属的正确回退"
     },
     {
       "id": "S2",
       "name": "任务 1：两轮写文件（创建 u273-a.txt → replace u273-a.txt + 创建 u273-b.txt）",
-      "evidence": "02-single-group-round3.png",
+      "evidence": "02-single-group-round3.webp",
       "observed": "任务完成（4 轮 · 修改 3 次 · 10s）后卡片分组「第 3 轮 2 个文件：u273-a.txt, u273-b.txt」；a.txt 创建在早轮、最后一写（replace）在第 3 轮，按后写覆盖先写归属第 3 轮，符合语义"
     },
     {
       "id": "S3",
       "name": "任务 2（同会话追加）：两文件分轮写入（第 1 轮 u273-c1.txt，第 2 轮 u273-c2.txt）",
-      "evidence": "03-multi-group.png",
+      "evidence": "03-multi-group.webp",
       "observed": "卡片渲染三组且迭代升序：第 1 轮(u273-c1.txt) / 第 2 轮(u273-c2.txt) / 第 3 轮(u273-a.txt, u273-b.txt)，共 4 个文件"
     },
     {
@@ -37,7 +37,7 @@
     {
       "id": "S5",
       "name": "清理探针文件（u273-a/b/c1/c2.txt）",
-      "evidence": "04-after-cleanup.png",
+      "evidence": "04-after-cleanup.webp",
       "observed": "4 个探针文件已从 workspace 删除；卡片继续显示 u272-probe*.txt（先前验收遗留，非本次产物，保留）与工作区既有改动——git 为准行为正确"
     }
   ],

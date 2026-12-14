@@ -155,7 +155,7 @@ W1 收口门禁清单（收口时逐项对账）：
 - **圆角与配色**：统一 `--petri-radius-sm/md`；hover 用 `--petri-hover`（不再「只描边」），激活/选中用 `--petri-accent-bg` + `--petri-accent-border`；色块悬停 scale(1.12)。
 - **过渡**：按钮/输入/下拉/图层行/色块/命令项统一 `var(--petri-duration-fast) var(--petri-ease-standard)`；全局 reduced-motion 兜底生效（不新增字面量时长——motion 棘轮会咬）。
 - **细节**：sha 用 `tabular-nums` 不跳格；path/属性差异用 `--petri-font-mono`；画布留白 12px；收起列宽 46→54px 让竖排标题整行可读。
-- **门禁**：`theme-token-contract` **17/17**（含小字号棘轮、motion 棘轮、1px 语义边、按钮清单四条均绿）；实机 28/28 无功能回归；截图过目（`acceptance/block-342/*.png`）后补了两处（控件等宽、画布留白）。
+- **门禁**：`theme-token-contract` **17/17**（含小字号棘轮、motion 棘轮、1px 语义边、按钮清单四条均绿）；实机 28/28 无功能回归；截图过目（`acceptance/block-342/*.webp`）后补了两处（控件等宽、画布留白）。
 
 
 ## 13. 抽屉式面板与按需展示（2026-11-03 截图反馈批）

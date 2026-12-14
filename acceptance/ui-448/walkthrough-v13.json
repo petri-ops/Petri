@@ -16,8 +16,8 @@
   "redGreen": "dock 测试改造（把手退役）+ 新按钮契约 4 例 → 27/27 + 33/33 绿；前端全量 156 文件/1249 用例 0 红；tsc 0；eslint 0 error（陈旧抑制槽位 --prune-suppressions 收缩 5 条）",
   "cleanup": "测试产生的「侧边聊天」分叉会话全部回收（3 条）+ localStorage 侧聊键已清",
   "screenshots": [
-    "ui448v13-toolbar-toggle-docked.png（宽窗：顶栏开关开合 + 右轨列区）",
-    "ui448v13-toolbar-toggle-float.png（窄窗：顶栏开关 + 悬浮面）"
+    "ui448v13-toolbar-toggle-docked.webp（宽窗：顶栏开关开合 + 右轨列区）",
+    "ui448v13-toolbar-toggle-float.webp（窄窗：顶栏开关 + 悬浮面）"
   ],
   "verdict": "allPass"
 }

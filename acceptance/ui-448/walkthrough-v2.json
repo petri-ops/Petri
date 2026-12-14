@@ -16,9 +16,9 @@
   },
   "redGreen": "两契约先红（useModelAccessMenus 锁档 harness + SideChatDock 传参 lockedAccessMode=read/compact）→ 28/28 绿；前端全量 155 文件/1237 用例 0 红；tsc 0；eslint 0 error",
   "screenshots": [
-    "ui448v2-open-bottom-half.png（半高+单层面板+只读模式）",
+    "ui448v2-open-bottom-half.webp（半高+单层面板+只读模式）",
     "ui448v2-readonly-composer-crop.png（composer 只读锁定特写）",
-    "ui448v2-coexist-summary.png（与摘要卡同屏共存实测帧）"
+    "ui448v2-coexist-summary.webp（与摘要卡同屏共存实测帧）"
   ],
   "verdict": "allPass"
 }

@@ -20,7 +20,7 @@
     "acceptance/block-449/evidence/t2-flow-run6.log",
     "acceptance/block-449/evidence/t2-live-resume.json",
     "acceptance/block-449/evidence/dev-verify/m7-longtask-resume-live-darwin.json",
-    "acceptance/block-449/evidence/dev-verify/m7-longtask-resume-live.png"
+    "acceptance/block-449/evidence/dev-verify/m7-longtask-resume-live.webp"
   ],
   "planConformance": "改动路径 = s2-plan T2 outputs（flow+契约测试+实机证据）∪ 两个确定性红修根因面（harness bootstrap / resume 路由冲突）及其回归锚——修根因属 §3 确定性红标准修法，未越出失败面；无越界文件",
   "redGreen": {

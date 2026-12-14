@@ -19,7 +19,7 @@
     {
       "id": "md-viewer-rich-render",
       "pass": true,
-      "detail": "V1：[data-testid=markdown-viewer] 在场（aria-label『Markdown 预览：report-notes.md』）；ReactMarkdown+remark-gfm 富渲染实测 DOM——h1『BLOCK-142 走查笔记（report-notes.md）』、GFM 表格 table/thead/th（表头 基因|log2FC|显著）+ tbody 3 行、首行 TP53|2.41|是、strong×1、行内 code×1、GFM 任务列表 checkbox×2。截图 markdown-viewer.png。"
+      "detail": "V1：[data-testid=markdown-viewer] 在场（aria-label『Markdown 预览：report-notes.md』）；ReactMarkdown+remark-gfm 富渲染实测 DOM——h1『BLOCK-142 走查笔记（report-notes.md）』、GFM 表格 table/thead/th（表头 基因|log2FC|显著）+ tbody 3 行、首行 TP53|2.41|是、strong×1、行内 code×1、GFM 任务列表 checkbox×2。截图 markdown-viewer.webp。"
     },
     {
       "id": "md-xss-raw-html-not-executed",
@@ -29,7 +29,7 @@
     {
       "id": "xlsx-grid-matches-fixture",
       "pass": true,
-      "detail": "V2：[data-testid=spreadsheet-viewer] 在场；默认首工作表『概览』网格与 fixture 精确一致——表头 th=样本|分组|值、tbody 5 行、首行 S1|对照|10，且 6×3 未超限时不显示截断标注（hasTruncatedNoteDefault=false，不伪造截断）。多工作表 tab（概览/全量）在场，aria-selected 切换正常。截图 spreadsheet-viewer.png。"
+      "detail": "V2：[data-testid=spreadsheet-viewer] 在场；默认首工作表『概览』网格与 fixture 精确一致——表头 th=样本|分组|值、tbody 5 行、首行 S1|对照|10，且 6×3 未超限时不显示截断标注（hasTruncatedNoteDefault=false，不伪造截断）。多工作表 tab（概览/全量）在场，aria-selected 切换正常。截图 spreadsheet-viewer.webp。"
     },
     {
       "id": "xlsx-truncation-note-honest",
@@ -39,7 +39,7 @@
     {
       "id": "pdf-canvas-rendered",
       "pass": true,
-      "detail": "V3：[data-testid=pdf-preview] 在场（aria-label『PDF 预览：spec-sheet.pdf』），pdfjs 渲染 canvas×1（648×838，class=_workspacePdfPage_d5g23_7400），canvasPainted=true（getImageData 采样非空白），页 meta『共 1 页』；截图 pdf-viewer.png 可见 fixture 标题『BLOCK-142 spec-sheet.pdf fixture』与矩形描边实际 raster 出图。"
+      "detail": "V3：[data-testid=pdf-preview] 在场（aria-label『PDF 预览：spec-sheet.pdf』），pdfjs 渲染 canvas×1（648×838，class=_workspacePdfPage_d5g23_7400），canvasPainted=true（getImageData 采样非空白），页 meta『共 1 页』；截图 pdf-viewer.webp 可见 fixture 标题『BLOCK-142 spec-sheet.pdf fixture』与矩形描边实际 raster 出图。"
     },
     {
       "id": "pdf-render-environment-incident",
@@ -48,9 +48,9 @@
     }
   ],
   "screenshots": [
-    "acceptance/block-142/markdown-viewer.png",
-    "acceptance/block-142/spreadsheet-viewer.png",
-    "acceptance/block-142/pdf-viewer.png"
+    "acceptance/block-142/markdown-viewer.webp",
+    "acceptance/block-142/spreadsheet-viewer.webp",
+    "acceptance/block-142/pdf-viewer.webp"
   ],
   "allPass": true,
   "sideEffects": "① fixture 三件写入 job 输出目录 .petri-dev-user-data/data/projects/block138-f1-verify-163053-mus4u230/results/jobs/tj_mus4vpzy_ztwn/（report-notes.md=含 GFM 表格+双 XSS 探针、sample-matrix.xlsx=exceljs 双工作表『概览』6×3+『全量』215×55、spec-sheet.pdf=手craft 单页 PDF）；生成脚本在 /tmp/block142-fixture-gen.mjs，未入仓库；产物一旦随该 job 清理会一并消失。② 重启了 dev Electron：原 10/3 启动的实例 pdfjs 渲染楔死已 kill；诊断中先后以裸实例（/tmp/electron-repro，独立 userData，已退）与真实代码+全新 profile 实例（已退）做对照；期间清除了 .petri-dev-user-data 的可再生缓存（Cache/Code Cache/GPUCache/DawnGraphiteCache/DawnWebGPUCache/Shared Dictionary）并移除 Local State（备份 /tmp/walk142-localstate.bak），Cookies/Local Storage/data/petri.db 未动。③ 当前 9222 上留有一个直启的真实 app 实例（同 profile、GPU 正常、pdf 渲染正常，token=walk142-heal），dev-launch-token.json 已同步登记；下次 npm run dev:electron 按 wrapper 既有语义接管。④ 新增文件仅 acceptance/block-142/（本 JSON+三截图）；git 工作树其余与任务开始时一致，未改 docs/**、src/**、core/**、无关 test/**，未 commit。",

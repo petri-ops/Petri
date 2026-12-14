@@ -14,5 +14,5 @@
     "afterDragRightPlus420": { "left": 240, "center": 598, "right": 760, "chatCard": 558 },
     "atFloorMaxDrag": { "left": 240, "center": 458, "right": 900, "chatCard": 418, "note": "右栏撞新钳制 900（旧钳制 560）；聊天卡片 418px ≈ 手机宽度" }
   },
-  "screenshots": ["center-phone-width.png", "center-at-floor.png"]
+  "screenshots": ["center-phone-width.webp", "center-at-floor.webp"]
 }

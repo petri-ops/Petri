@@ -14,8 +14,8 @@
   "redGreen": "契约重构（开态隐把手/呼吸灯与 open 解耦）3 红→20/20 绿；前端全量 155 文件/1238 用例 0 红；tsc 0；eslint 0 error",
   "cleanup": "两条探针会话已移入回收站，localStorage 侧聊指向已清",
   "screenshots": [
-    "ui448v4-flush-font-match.png（贴缘 0px 差+字级一致同框实证）",
-    "ui448v4-model-menu.png（模型菜单面板内可用特写）"
+    "ui448v4-flush-font-match.webp（贴缘 0px 差+字级一致同框实证）",
+    "ui448v4-model-menu.webp（模型菜单面板内可用特写）"
   ],
   "verdict": "allPass"
 }

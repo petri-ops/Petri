@@ -82,7 +82,7 @@
 
 > **收口（2026-12-15）**：指令 40 文件 / 156,716 → **59,770 字符**（-61.9%）/ 红线词 216 → **101**（-53.2%）；7 组重复规则唯一 canonical + 规则保全对照表（`acceptance/upgrade-2026-12-14/UPG-P0-02-RULE-PARITY.md`）；`ledger:write` + `docs:touch:monitor` 落地；HK-01 6/6 绿；接续审计补回 CSS §5/§6/页头标准件、委派禁区、用户偏好完整语义、knip 棘轮/auto-sync/dev 栈三面齐等。写放大 30 天占比实测 70.47%（基线 70.38%，窗口 2026-11-15 起），**目标 <30% 未达，已建基线与历史，转后续观察**。详见 `acceptance/upgrade-2026-12-14/UPG-P0-02-EVIDENCE.md`。
 
-#### UPG-P0-03 资产减重（M）
+#### UPG-P0-03 资产减重（M；✅ 2026-12-15 已收口 · 证据 `acceptance/upgrade-2026-12-14/`）
 - **目标**：docs / acceptance / `.git` 减重，不删历史、不重写历史、不破坏可追溯性。
 - **任务**：
   1. docs：registry 685 条 → 活跃 canonical ≤100（历史计划/证据按治理规则归档/索引化，**不动未知 WIP 期间不做大范围搬迁**）；README 编号条目按月滚动（`docs:roll-index`）；UI 台账/README 大文件拆卷或索引化。
@@ -91,6 +91,8 @@
   4. 18 项未跟踪 WIP：出清单交 owner 裁决，不代删。
 - **验收**：体积前后对比（docs / acceptance / .git）；活跃 canonical ≤100；抽样证据 sha256 可对账、链接仍可解析；docs:check PASS；历史证据零删除。
 - **体量**：M；**依赖**：UPG-P0-01（仪表）。
+
+> **收口（2026-12-15）**：①docs：README 304,872→**37,786 B**（月滚索引 `doc-index-2026-10/11` 入库，registry 686→688，active canonical **18** ≤100；`docs:check` PASS）；UI 台账 1.98MB 被 14 脚本/9 测试按单文件切段消费，本包不拆、登记独立契约批 follow-up。②acceptance：已跟踪 **340.78→44.68MiB**（-86.9%；1,100 PNG/304.93MiB→82 PNG/6.09MiB + 666 WebP；非图片 -33.3%）；**仓内可提交证据 48.22MiB / 50MiB PASS**；739 项外置冷存（352 PNG + 387 非图片；`../Petri-asset-archive/2026-12-15/`，path+sha256+bytes 入 manifest）、1 项 gzip（12.46→2.82MB）、666 项 WebP 转换（原/新 sha256+bytes 可对账）；5 处改前既有未解析引用未伪造补拍。③`.git`：不重写历史，常规 `git gc` 493.36→**490.70MiB**（gc 后 490.42MiB），新增全仓 ≤5MiB 大对象门禁 + `gate:asset-weight`（50/3/1.5MiB 阈值）接入 closeout；`--verify` 666/1/739 全 PASS。④18 项未跟踪 WIP 零触碰，出 `UPG-P0-03-UNTRACKED-WIP.md` 交 owner 裁决；0 新依赖。**目标口径如实**：repo-eligible 48.22MiB 达标；工作树 raw 55.77MiB 含 7.55MiB gitignored 日志与 3.55MiB 既有 WIP 未动；metrics `du` 65.84MB 未按 50MB 硬线宣称达成。证据=`acceptance/upgrade-2026-12-14/UPG-P0-03-EVIDENCE.md`。
 
 #### UPG-P0-04 代码减熵（L，可分拆子批）
 - **目标**：核心环路变薄、巨型文件拆开、重复实现收口、工具面收敛。
@@ -197,7 +199,7 @@
 
 **建议首发 UPG-P0-01（基线仪表 + 审核小账，S）**：先把尺子立起来、把 3 项审核小账清零、把分支对齐，再进入 P0-02/03/04/05。之后按 P0 → P1 → P2 逐包发令。
 
-> **UPG-P0-01 已于 2026-12-14 同会话收口**；**UPG-P0-02 已于 2026-12-15 收口**（指令 156,716→59,770 字符；HK-01 6/6；证据 `acceptance/upgrade-2026-12-14/`）。**下一包 UPG-P0-03 资产减重（M）待发令。**
+> **UPG-P0-01 已于 2026-12-14 同会话收口**；**UPG-P0-02 已于 2026-12-15 收口**（指令 156,716→59,770 字符；HK-01 6/6）；**UPG-P0-03 已于 2026-12-15 收口**（acceptance 340.78→44.68MiB / repo-eligible 48.22MiB；证据 `acceptance/upgrade-2026-12-14/UPG-P0-03-EVIDENCE.md`）。**下一包 UPG-P0-04 代码减熵（L）待发令。**
 
 ---
 

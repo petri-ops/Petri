@@ -31,7 +31,7 @@
       "pass": true
     }
   ],
-  "screenshots": ["01-outer-anchor.png", "02-line-removed.png", "03-thumb-75px.png"],
+  "screenshots": ["01-outer-anchor.webp", "02-line-removed.webp", "03-thumb-75px.webp"],
   "increment": {
     "feedback": "右侧的 thumb 有个导轨线 这个不需要吧",
     "change": "移除 ChatScrollbar 常驻 1px 导轨线（.line 元素与样式），track 仅保留 thumb；测试断言反转",

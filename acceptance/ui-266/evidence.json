@@ -11,7 +11,7 @@
       "id": "S1-浮窗自动弹出与实时状态",
       "steps": "用户任务：请使用 workspace_exec_background 工具，在项目工作区后台启动 python3 -m http.server 8765，启动成功后只回复一句话",
       "observed": "agent 调用 workspace_exec_background 成功后，右下角 BackgroundProcessDock 自动弹出：状态标签「运行中 · 2s」随轮询递增（2s→6s→8s），命令行区显示 python3 -m http.server 8765，等宽日志区自动滚动吸附底部（autoScrollPinned=true）。事件链路：tool_result(data.processId) → petri:agent-background-process → Dock 挂载 + 1s 轮询列表/日志端点。",
-      "screenshot": "p4-shot-1-dock-expanded.png",
+      "screenshot": "p4-shot-1-dock-expanded.webp",
       "result": "PASS"
     },
     {
@@ -25,21 +25,21 @@
       "id": "S2-折叠chip与重新展开",
       "steps": "点击浮窗「折叠」按钮 → 观察右下角 chip → 点击 chip",
       "observed": "折叠后浮窗收起为圆角 chip（含状态点 + 「后台进程」文案），点击 chip 重新展开完整浮窗（data-testid=background-process-dock 重新出现）。",
-      "screenshot": "p4-shot-2-chip.png",
+      "screenshot": "p4-shot-2-chip.webp",
       "result": "PASS"
     },
     {
       "id": "S3-process_stop停止收敛",
       "steps": "用户任务：请用 process_stop 工具停止你刚才启动的那个后台进程（python3 -m http.server 8765）",
       "observed": "agent 调用 process_stop 后，浮窗状态在下一轮询周期内从「运行中 · 8s」收敛为「已停止」，无需手动刷新。",
-      "screenshot": "p4-shot-3-stopped.png",
+      "screenshot": "p4-shot-3-stopped.webp",
       "result": "PASS"
     },
     {
       "id": "S4-工具记录持久化（BLOCK-34 P1/P2 闭环）",
       "steps": "任务完成后 reload 页面（并经历一次 dev Electron 实例重启），重新进入同一会话",
       "observed": "会话区 assistant 消息恢复出工具活动摘要条：「已完成 2 项 · 调用 1 次 · 后台运行 1 次 · 3.9 s」，用户消息与 agent 回复（含后台进程 ID bg-mtimzjva-*）完整保留——P1 落库（meta_json.toolActivities）+ P2 restoreToolActivities 恢复链路实机确认。任务后不再「记录消失」。",
-      "screenshot": "p4-shot-4-after-reload.png",
+      "screenshot": "p4-shot-4-after-reload.webp",
       "result": "PASS"
     }
   ],
@@ -50,10 +50,10 @@
     "Windows 行为按计划靠代码审查 + 单测覆盖，实机 Windows 属 G1+ 不外推"
   ],
   "screenshots": [
-    "p4-shot-1-dock-expanded.png（S1：浮窗自动弹出 + 运行中计时 + 命令行 + 日志区）",
-    "p4-shot-2-chip.png（S2：折叠为右下角 chip）",
-    "p4-shot-3-stopped.png（S3：process_stop 后状态收敛「已停止」）",
-    "p4-shot-4-after-reload.png（S4：reload 后工具活动摘要条恢复）"
+    "p4-shot-1-dock-expanded.webp（S1：浮窗自动弹出 + 运行中计时 + 命令行 + 日志区）",
+    "p4-shot-2-chip.webp（S2：折叠为右下角 chip）",
+    "p4-shot-3-stopped.webp（S3：process_stop 后状态收敛「已停止」）",
+    "p4-shot-4-after-reload.webp（S4：reload 后工具活动摘要条恢复）"
   ],
   "gates": {
     "backend": "node --check 通过 / block34-background-processes-route node --test 5/5（401/400/会话隔离/日志尾部/跨会话 404）",

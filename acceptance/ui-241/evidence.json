@@ -11,7 +11,7 @@
     "grep": "全仓 font-size 7~9px 清零 (18 处收口 xs)"
   },
   "screenshots": [
-    "见 acceptance/ui-240/workspace-markdown-preview-light.png (同一画面含文件树)"
+    "见 acceptance/ui-240/workspace-markdown-preview-light.webp (同一画面含文件树)"
   ],
   "result": "pass"
 }

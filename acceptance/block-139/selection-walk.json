@@ -69,9 +69,9 @@
     }
   ],
   "screenshots": [
-    "acceptance/block-139/mark-to-entity.png",
-    "acceptance/block-139/selection-context-composer.png",
-    "acceptance/block-139/continue-analysis-menu.png"
+    "acceptance/block-139/mark-to-entity.webp",
+    "acceptance/block-139/selection-context-composer.webp",
+    "acceptance/block-139/continue-analysis-menu.webp"
   ],
   "allPass": true,
   "sideEffects": [

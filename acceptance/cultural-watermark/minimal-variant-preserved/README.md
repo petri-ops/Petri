@@ -27,5 +27,5 @@ cp acceptance/cultural-watermark/minimal-variant-preserved/watermark-contract.te
 ```
 
 清场后 `frontend/src/styles/watermark.css` / `GlobalWatermark.tsx` / flow 回到 HEAD（钢笔笔锋版，提交
-`c95c2a26`）；被删 4 张已提交 PNG（`acceptance/cultural-watermark/live/*.png`）由 `git checkout HEAD --` 复原。
+`c95c2a26`）；被删 4 张已提交 PNG（`acceptance/cultural-watermark/live/*.webp`）由 `git checkout HEAD --` 复原。
 归属：水印两并发会话（留证登记，未删任何对方产物）。

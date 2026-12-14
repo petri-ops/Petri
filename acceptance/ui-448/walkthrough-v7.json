@@ -11,7 +11,7 @@
   "redGreen": "呼吸灯契约随形态重构先红（圆点退役断言）→20/20 绿；前端全量 155 文件/1238 用例 0 红；tsc 0；eslint 0 error",
   "screenshots": [
     "ui448v7-minimal-icon.png（收起态极简图标特写，例图同款）",
-    "ui448v7-open-below-icon.png（开态卡片挂图标下方全览）"
+    "ui448v7-open-below-icon.webp（开态卡片挂图标下方全览）"
   ],
   "verdict": "allPass"
 }

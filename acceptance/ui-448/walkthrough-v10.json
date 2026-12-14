@@ -16,7 +16,7 @@
   },
   "redGreen": "挂载位置契约（dock 在 session layout 内）先红→22/22 绿；前端全量 155 文件/1240 用例 0 红；tsc 0；eslint 0 error",
   "screenshots": [
-    "ui448v10-same-basis-aligned.png（同基准对齐+不叠加实证）"
+    "ui448v10-same-basis-aligned.webp（同基准对齐+不叠加实证）"
   ],
   "verdict": "allPass"
 }

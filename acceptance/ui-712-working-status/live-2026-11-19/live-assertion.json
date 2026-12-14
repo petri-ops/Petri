@@ -13,7 +13,7 @@
     "visibility": { "display": "flex", "opacity": "1", "visibility": "visible" },
     "afterRun": "statusCount=0（结束即移除）"
   },
-  "screenshot": "acceptance/ui-712-working-status/live-2026-11-19/working-status.png",
+  "screenshot": "acceptance/ui-712-working-status/live-2026-11-19/working-status.webp",
   "userConfirmation": "好多了 看起来不错",
   "note": "观感确认来自用户原话；Agent 未代签。该证据仅覆盖 dev Electron 边界，不外推 packaged/Provider/GA。"
 }

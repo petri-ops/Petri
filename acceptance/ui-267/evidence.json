@@ -16,7 +16,7 @@
       "steps": "发送「请执行命令 ls 查看当前目录内容…」→ 任务完成后会话区仅显示一行摘要条「已完成 3 项 · 运行 3 次 · 21 s」→ 点击摘要条",
       "expected": "浮窗打开并渲染该分组全部工具活动详情（含 actionLabel / command / 状态 / 时长 / 影响 / 输出）",
       "result": "PASS",
-      "evidence": ["01-summary-bar-and-dock.png", "02-summary-click-opens-dock.png"]
+      "evidence": ["01-summary-bar-and-dock.webp", "02-summary-click-opens-dock.webp"]
     },
     {
       "id": "S2",
@@ -24,7 +24,7 @@
       "steps": "手动关闭浮窗（×）→ 发送「执行命令 sleep 15 && echo done…」→ 轮询 DOM（2s 间隔）",
       "expected": "工具进入 running 后浮窗自动弹出，activeTab 定位运行分组，显示「正在处理 1/1 项 · 运行中」",
       "result": "PASS（第 2 次轮询即 dock=true，多分组 tab 21:43/21:45/21:46 可见）",
-      "evidence": ["04-repop-running.png"]
+      "evidence": ["04-repop-running.webp"]
     },
     {
       "id": "S3",
@@ -32,7 +32,7 @@
       "steps": "sleep 12 任务完成后持续 1s 间隔采样 25 次",
       "expected": "浮窗持续显示「已完成」分组详情，不自动关闭",
       "result": "PASS（25/25 采样 dock=true · comp=true）",
-      "evidence": ["06-dock-persists-after-completion.png"]
+      "evidence": ["06-dock-persists-after-completion.webp"]
     },
     {
       "id": "S4",
@@ -40,7 +40,7 @@
       "steps": "点击浮窗「▾ 折叠」→ 检查 chip → 点击 chip 展开 → 点击「× 关闭」",
       "expected": "chip 显示「执行记录」+ 状态点（idle）；点击恢复展开；关闭后浮窗与 chip 均消失",
       "result": "PASS",
-      "evidence": ["03-collapsed-chip.png"]
+      "evidence": ["03-collapsed-chip.webp"]
     },
     {
       "id": "S5",
@@ -48,7 +48,7 @@
       "steps": "发送「在后台启动 python3 -m http.server 8977」→ agentBackgroundProcess 事件 → 浮窗自动弹出并切到「后台进程」tab",
       "expected": "显示命令 / 运行中计时 / PID / 实时日志（自动滚动开关）",
       "result": "PASS（PID 60759 · 运行中 · 1s 轮询实时渲染 GET 访问日志；curl http://127.0.0.1:8977/ → HTTP 200 交叉验证服务器真实存活）",
-      "evidence": ["05-background-process-tab.png"]
+      "evidence": ["05-background-process-tab.webp"]
     },
     {
       "id": "S6",

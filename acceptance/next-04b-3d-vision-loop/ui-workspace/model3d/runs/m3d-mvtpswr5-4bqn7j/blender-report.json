@@ -31,10 +31,10 @@
     ]
   },
   "renders": {
-    "front": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\ui-workspace\\model3d\\runs\\m3d-mvtpswr5-4bqn7j\\front.png",
-    "top": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\ui-workspace\\model3d\\runs\\m3d-mvtpswr5-4bqn7j\\top.png",
-    "side": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\ui-workspace\\model3d\\runs\\m3d-mvtpswr5-4bqn7j\\side.png",
-    "iso": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\ui-workspace\\model3d\\runs\\m3d-mvtpswr5-4bqn7j\\iso.png"
+    "front": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\ui-workspace\\model3d\\runs\\m3d-mvtpswr5-4bqn7j\\front.webp",
+    "top": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\ui-workspace\\model3d\\runs\\m3d-mvtpswr5-4bqn7j\\top.webp",
+    "side": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\ui-workspace\\model3d\\runs\\m3d-mvtpswr5-4bqn7j\\side.webp",
+    "iso": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\ui-workspace\\model3d\\runs\\m3d-mvtpswr5-4bqn7j\\iso.webp"
   },
   "exports": {},
   "unsupported": []

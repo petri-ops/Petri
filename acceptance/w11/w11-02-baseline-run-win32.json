@@ -32,12 +32,12 @@
     {
       "name": "Z3_toast_screenshot",
       "pass": true,
-      "detail": "D:\\1.WorkDir\\petri\\acceptance\\w11\\w11-02-toast-live.png"
+      "detail": "D:\\1.WorkDir\\petri\\acceptance\\w11\\w11-02-toast-live.webp"
     },
     {
       "name": "Z4_history_panel_screenshot",
       "pass": true,
-      "detail": "D:\\1.WorkDir\\petri\\acceptance\\w11\\w11-02-history-panel.png z={\"z\":\"auto\",\"pos\":\"static\"}"
+      "detail": "D:\\1.WorkDir\\petri\\acceptance\\w11\\w11-02-history-panel.webp z={\"z\":\"auto\",\"pos\":\"static\"}"
     },
     {
       "name": "Z9_cleanup_project_deleted",

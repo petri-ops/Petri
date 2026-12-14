@@ -12,8 +12,8 @@
     "tsc": "0"
   },
   "screenshots": [
-    "review-dock-grouped-tree.png",
-    "review-commit-tree.png"
+    "review-dock-grouped-tree.webp",
+    "review-commit-tree.webp"
   ],
   "result": "pass"
 }

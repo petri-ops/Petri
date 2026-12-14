@@ -65,7 +65,7 @@ CodeMirror 6 unified diff extension already delivered by BLOCK-22.
   registered documents, and `ui:audit:check` PASS.
 - UI-200 dev Electron acceptance: PASS. CDP evidence at
   `acceptance/ui-200/electron-codemirror-diff-dev.json` and
-  `acceptance/ui-200/electron-codemirror-diff-dev.png` verifies the selected
+  `acceptance/ui-200/electron-codemirror-diff-dev.webp` verifies the selected
   fixture path, readonly `CodeMirrorEditor`, `cm-merge-b` inline-diff classes,
   inserted fixture text, and absence of the legacy hunk view. The intent-to-add
   fixture was deleted after evidence capture.

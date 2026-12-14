@@ -21,7 +21,7 @@
    .agents/skills/petri-dev-infra/dev-verify/flows/block455-live.cjs
    acceptance/block-455/block455-live-win32.json
    acceptance/block-81/ui342-endpoint-grid-live-win32.json
-   acceptance/block-81/ui342-endpoint-grid-win32.png
+   acceptance/block-81/ui342-endpoint-grid-win32.webp
    docs/archive/checkpoints/audit-log-compact-2026-11-17.md
    docs/block-455-model-level-capabilities-plan.md
    frontend/src/components/desktop/DesktopSettingsPanel/EndpointMainTable.test.ts

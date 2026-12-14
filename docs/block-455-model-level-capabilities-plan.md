@@ -103,7 +103,7 @@
   窄 800 两行式 9/9 标签无横滚且详情存活。离屏截图诚实降级（compositor -32000），误导性部分渲染 PNG 已删。
   证据=`acceptance/block-455/live-run.txt`、`block455-live-win32.json`。
 - **UI-703 回归**：`ui342-endpoint-grid` 7/7 allPass（标准测试实例 + 用户真实档案；截图
-  `acceptance/block-81/ui342-endpoint-grid-win32.png`，Sep-20 历史原件保留不覆盖）。
+  `acceptance/block-81/ui342-endpoint-grid-win32.webp`，Sep-20 历史原件保留不覆盖）。
   证据=`acceptance/block-455/ui342-regression.txt`、`acceptance/block-81/ui342-endpoint-grid-live-win32.json`。
 - **基础设施根修（缺陷类第二现→机械门）**：dev-verify `lib.screenshotPng` 默认 30s 超时
   （CDP 无限等待挂死类第二现抓真）+ ui342 G6 诚实降级断言；`test/dev-verify.test.mjs` 5/5。

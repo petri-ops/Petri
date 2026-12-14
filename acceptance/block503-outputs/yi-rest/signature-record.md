@@ -32,12 +32,12 @@
 
 ## 四、乙8 · E-01 → 保持 pending_human_eye（零代填）
 
-- 判据=真人寻路样本（成功率 ≥80%/首击 ≥70%，IA 材料 §6 原文）；机械点击序列与到达读数已采（`yi8-e01e02/e01-step*.png` + findings.json：MCP 货架 2 击、设置→快捷键 3 击、审阅=右栏 tab、新建任务=工作台视图不路由 /projects 如实读数）。用户亲走五步后按 n=1 留因另批签；签字槽留空。
+- 判据=真人寻路样本（成功率 ≥80%/首击 ≥70%，IA 材料 §6 原文）；机械点击序列与到达读数已采（`yi8-e01e02/e01-step*.webp` + findings.json：MCP 货架 2 击、设置→快捷键 3 击、审阅=右栏 tab、新建任务=工作台视图不路由 /projects 如实读数）。用户亲走五步后按 n=1 留因另批签；签字槽留空。
 
 ## 五、乙8 · E-02 22 条 → 分批转录
 
 - 11 条 verified 维持不动、2 条 cancelled 维持不动（终态已封，e-class 指南 §1.1/1.2 分层）
-- UI-695 verified+留因：模型菜单就地项在场（`yi8-e01e02/e02-ui695-model-menu.png`）+组件 6/6 已绿；「下一请求生效」腿未实测留观察，发现不生效即 reopen
+- UI-695 verified+留因：模型菜单就地项在场（`yi8-e01e02/e02-ui695-model-menu.webp`）+组件 6/6 已绿；「下一请求生效」腿未实测留观察，发现不生效即 reopen
 - UI-331 verified+留因：「刚刚」短式相对时间在场（`e02-ui331-conv-time.png`，n=1 读数）
 - UI-200 保持 in_progress：diff 渲染腿需工作树变更态（`e02-ui200-review-surface.png` 为空变更态，如实标注）
 - 其余 6 条保持 in_progress：无实机面/等环境（UI-656 测试面守卫、UI-391 纯重构、UI-639/UI-532 同前提 pack 环境、UI-326/UI-304 需造场景、UI-388 IPv6 环境）

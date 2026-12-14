@@ -40,7 +40,7 @@
     }
   ],
   "screenshots": [
-    "panel-252.png", "panel-312.png", "panel-392.png", "panel-472.png", "panel-552.png", "panel-632.png"
+    "panel-252.webp", "panel-312.webp", "panel-392.webp", "panel-472.webp", "panel-552.webp", "panel-632.webp"
   ],
   "honestyBoundary": [
     "取证时 glb 因上条 404 未真正加载，画面为 three.js 场景（网格/坐标轴）而非 mesh；裁切对象是 canvas，与内容无关——数值证据独立成立，但『肉眼看到模型下半截被切』需要 404 修复后复看一眼",

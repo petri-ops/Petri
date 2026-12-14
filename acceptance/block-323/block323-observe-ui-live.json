@@ -63,7 +63,7 @@
     {
       "name": "U4b_screenshot_light",
       "pass": true,
-      "detail": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/block-323/ui655-review-panel.png"
+      "detail": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/block-323/ui655-review-panel.webp"
     },
     {
       "name": "U5_upgrade_to_allow",
@@ -103,7 +103,7 @@
     {
       "name": "U9_screenshot_dark",
       "pass": true,
-      "detail": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/block-323/ui655-review-panel-dark.png"
+      "detail": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/block-323/ui655-review-panel-dark.webp"
     }
   ],
   "allPass": true

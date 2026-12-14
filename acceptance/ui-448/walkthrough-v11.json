@@ -14,8 +14,8 @@
   },
   "redGreen": "钉住跳过让位/悬浮保持让位两契约→13/13 绿；前端全量 155 文件/1242 用例 0 红；tsc 0；eslint 0 error",
   "screenshots": [
-    "ui448v11-pinned-no-yield.png（2481 钉住态零让位零重叠）",
-    "ui448v11-float-yield.png（1000 悬浮态让位保留）"
+    "ui448v11-pinned-no-yield.webp（2481 钉住态零让位零重叠）",
+    "ui448v11-float-yield.webp（1000 悬浮态让位保留）"
   ],
   "verdict": "allPass"
 }

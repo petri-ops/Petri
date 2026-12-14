@@ -12,17 +12,17 @@
     {
       "id": "S1",
       "name": "普通对话一轮 → 落盘 + 索引",
-      "detail": "ThinkSpace 项目新建会话，发送普通消息。落盘 conv_59c5e41c-953.jsonl 2 条记录：① agent_iter（请求 2 messages / finish=stop / content 与 UI 回复逐字一致 / usage 11413 tok / 76 帧 / 未截断 / 50.6KB）；② conversation_title（标题生成调用也被「所有模型调用都存」捕获）。查看器索引渲染 2 行倒序（时间/模型/kind/tokens/体积）。证据 b37-s2-index.png。"
+      "detail": "ThinkSpace 项目新建会话，发送普通消息。落盘 conv_59c5e41c-953.jsonl 2 条记录：① agent_iter（请求 2 messages / finish=stop / content 与 UI 回复逐字一致 / usage 11413 tok / 76 帧 / 未截断 / 50.6KB）；② conversation_title（标题生成调用也被「所有模型调用都存」捕获）。查看器索引渲染 2 行倒序（时间/模型/kind/tokens/体积）。证据 b37-s2-index.webp。"
     },
     {
       "id": "S2",
       "name": "详情展开 + 截断/诚实标记 + 消息折叠树",
-      "detail": "点击 agent_iter 行展开：请求 messages 按角色折叠（system/user role chip + 预览），user 消息点击展开全文与发送内容一致；响应区 finish/usage（入/出 tokens）/帧数/正文渲染正确。Esc 关闭面板（panelGone=true）。证据 b37-s3-detail.png、b37-s4-msg-expanded.png。"
+      "detail": "点击 agent_iter 行展开：请求 messages 按角色折叠（system/user role chip + 预览），user 消息点击展开全文与发送内容一致；响应区 finish/usage（入/出 tokens）/帧数/正文渲染正确。Esc 关闭面板（panelGone=true）。证据 b37-s3-detail.webp、b37-s4-msg-expanded.webp。"
     },
     {
       "id": "S3",
       "name": "agent 任务多轮迭代捕获",
-      "detail": "新会话发送写文件任务。conv_723b45d0-85c.jsonl 3 条记录：第 1 轮 agent_iter（finish=tool_calls，toolCalls=[workspace_write]，content=「我来创建这个文件。」）；第 2 轮 agent_iter（messages 2→4 增长，finish=stop，content=「创建成功。」）；conversation_title。查看器 3 行倒序，工具调用块渲染 workspace_write arguments（path/content）与落盘文件逐字一致（ThinkSpace/hello-block37.txt，验收后已清理）。证据 b37-s5-agent-detail.png。"
+      "detail": "新会话发送写文件任务。conv_723b45d0-85c.jsonl 3 条记录：第 1 轮 agent_iter（finish=tool_calls，toolCalls=[workspace_write]，content=「我来创建这个文件。」）；第 2 轮 agent_iter（messages 2→4 增长，finish=stop，content=「创建成功。」）；conversation_title。查看器 3 行倒序，工具调用块渲染 workspace_write arguments（path/content）与落盘文件逐字一致（ThinkSpace/hello-block37.txt，验收后已清理）。证据 b37-s5-agent-detail.webp。"
     },
     {
       "id": "S4",

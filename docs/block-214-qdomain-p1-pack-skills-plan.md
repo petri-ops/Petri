@@ -50,7 +50,7 @@ status: completed
 - **P1 契约/发现**：`petri-pack-bio/skills/` + `skills/manifest.json` + `pack.json provides.skills`；`skill-registry.loadPackSkills()` 从已安装/启用 pack 发现（source=pack，built-in>pack>installed，卸载/停用清理）；核心 manifest/目录去核；`skills:check` 抽 `checkSkillDir` 共用判据（11+3 PASS）；UI `SkillSource`/「领域包」标签 + pack skill 不进单 skill 治理面。
 - **验证**：`test/block214-pack-skills.test.mjs` **5/5**；邻域（block211/block157/block163/block176/skill-import/pack-registry）**32/32 + 20/20**；`skills:check` **11+3 PASS**；`tsc` 0。
 - **产品路径**：同一后端进程——pack 安装时 `/api/skills/registry` **14（3 个 source=pack）**、preflight 三态如实；卸载后 **11（0 pack）**，无需重启。
-- **实机（9223）**：`block214-pack-skills` pack 在位 **4/4**（领域包标签+三卡）/ 卸载后 **2/2**（三卡消失+空态）；截图 `acceptance/block-214/ui-pack-skills-installed.png` / `ui-pack-skills-absent.png`；证据 `block214-pack-skills-installed.json` / `-absent.json` / `acceptance.json`。
+- **实机（9223）**：`block214-pack-skills` pack 在位 **4/4**（领域包标签+三卡）/ 卸载后 **2/2**（三卡消失+空态）；截图 `acceptance/block-214/ui-pack-skills-installed.webp` / `ui-pack-skills-absent.png`；证据 `block214-pack-skills-installed.json` / `-absent.json` / `acceptance.json`。
 - **环境**：验证后 dev packs 恢复 `[]`；pack 仓 `skills/` + `pack.json provides.skills` 待随包提交。
 - **边界**：P2 prompt/UI actions、P2b Result Surface、P4 data model 仍 planned；本轮不宣称“生信完全插件化”。
 

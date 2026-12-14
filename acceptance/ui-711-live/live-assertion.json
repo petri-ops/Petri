@@ -9,7 +9,7 @@
   },
   "target": "http://localhost:3000/project/p_mwngaftt_eec2",
   "upstreamError": "模型流式响应停滞（连续无 token 60001ms），已中止本次调用",
-  "screenshot": "acceptance/ui-711-live/stall-classification.png",
+  "screenshot": "acceptance/ui-711-live/stall-classification.webp",
   "results": [
     {
       "id": "L0_upstream_message",

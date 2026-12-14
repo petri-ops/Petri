@@ -15,7 +15,7 @@
   },
   "redGreen": "契约替换（v8 钉住偏移断言退役→布局常驻类断言）21/21 绿；前端全量 155 文件/1239 用例 0 红；tsc 0；eslint 0 error",
   "screenshots": [
-    "ui448v9-narrow-window-aligned.png（窄窗双面板同右缘不叠加实证）"
+    "ui448v9-narrow-window-aligned.webp（窄窗双面板同右缘不叠加实证）"
   ],
   "verdict": "allPass"
 }

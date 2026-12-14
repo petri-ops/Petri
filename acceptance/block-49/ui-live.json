@@ -31,7 +31,7 @@
     {
       "name": "实机截图证据齐备（≥2 张）",
       "pass": true,
-      "detail": "[\"p49-01-sent.png\",\"p49-02-children-running.png\",\"p49-03-integrated.png\"]"
+      "detail": "[\"p49-01-sent.webp\",\"p49-02-children-running.webp\",\"p49-03-integrated.webp\"]"
     }
   ],
   "baselineChildrenCount": 4,
@@ -64,9 +64,9 @@
     "ts": "2026-09-04T04:36:15.066Z"
   },
   "screenshots": [
-    "p49-01-sent.png",
-    "p49-02-children-running.png",
-    "p49-03-integrated.png"
+    "p49-01-sent.webp",
+    "p49-02-children-running.webp",
+    "p49-03-integrated.webp"
   ],
   "finishedAt": "2026-09-04T04:36:19.063Z",
   "allPass": true

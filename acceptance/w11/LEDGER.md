@@ -26,7 +26,7 @@ owner 发令「行」（明确口径：先搞完本机部分，Mac/隧道相关�
 | UI-697 | ui697-viewer-fallback-live | **5/5 allPass** | 机器可读 fallback-reason（属结果面，P6 裁决后不可达） |
 
 台账五条目已加复核注记；**状态均维持 in_progress**（观感腿归人零代签；skip 腿如实标注不伪造）。
-证据=acceptance/block517-walk-batch/ui70*.json + acceptance/w11/*.png。
+证据=acceptance/block517-walk-batch/ui70*.json + acceptance/w11/*.webp。
 
 ## 挂账登记（不阻塞、不硬做）
 
@@ -49,7 +49,7 @@ owner 发令「开始 W11-02 观感预审」，但偏好标准字段为未填写
 - **UI-728 层级**：SSH 连接失败真路径 error toast 实机在案——toast viewport 计算值 z=10000/position:fixed（与 B1 契约一致）、右下角完整可见无遮挡，历史面板同框层叠正确无倒挂；「Toast 最高」已固化偏好（3.3）实机成立。
 - 过程：SSH 种子项目自清理（ui702 同法，DELETE 200）；9223 实例走查完成即 kill（PID 14392，无窗纪律）；dev 主栈保持在跑（owner 可按 HANDS-ON 直接过目）；探针脚本为一次性不入库（OS temp）。
 
-证据=`w11-02-focus-stop1..8.png` + `w11-02-toast-live.png` + `w11-02-history-panel.png` + `w11-02-baseline-run-win32.json`（allPass=true，含断言明细与计算值读数）。
+证据=`w11-02-focus-stop1..8.webp` + `w11-02-toast-live.webp` + `w11-02-history-panel.webp` + `w11-02-baseline-run-win32.json`（allPass=true，含断言明细与计算值读数）。
 
 **重开条件**：owner 给出任一维度的一句偏好标准，即对该维度走预审闭环（实机截图逐条判据 → 优化建议 → 自动改呈现面 → 复验 → 翻 verified，≤3 轮；不改功能语义）。候选标准原文已随询问呈报（焦点环：统一 token 环（荐）/全站唯一环/可见即可/强调环；层级：现状确认（荐）/确认+细则/toast 改顶部横幅）。
 
@@ -67,7 +67,7 @@ owner 发令「开始 W11-02 观感预审」，但偏好标准字段为未填写
 ### UI-728 R2 实机（判据①③成立，判据②与现状不符 → 停下报 owner）
 
 - 判据① toast 最高（z=10000 右下完整可见，基线帧）；判据③ 不遮 composer（右下落位，基线帧）——成立。
-- **判据②「弹窗不压标题栏」不符**：Ctrl+K 命令面板（overlay 4000）打开时遮罩盖标题栏——渲染（整窗含顶条变暗）＋命中（elementFromPoint→cp-overlay）双实证（`w11-02-loop2-palette-chrome.png`）。
+- **判据②「弹窗不压标题栏」不符**：Ctrl+K 命令面板（overlay 4000）打开时遮罩盖标题栏——渲染（整窗含顶条变暗）＋命中（elementFromPoint→cp-overlay）双实证（`w11-02-loop2-palette-chrome.webp`）。
 - 根因诊断现读（`diagnose` 探针）：标题栏根 `_columnHeader_`（HEADER，relative z=7000＋backdrop-filter）与 overlay（fixed 4000）两链各自唯一堆叠上下文，理论 7000 胜 4000、实机反输——疑不可见 columnHeader 变体或 UI-412 缩放包裹层困 z，需专项查证。修复属层级语义变更（触 UI-412 邻域），非本包最小呈现面——**按红线停，一行裁决等 owner**（接受现状改措辞即翻 verified / 立层级修复票），维持 in_progress 零代签。
 
 ### R3 硬线落地 + 全收口（2026-12-10 · owner 两裁决「行」）

@@ -24,7 +24,7 @@
     {
       "id": "W1_pinned_keep_on_switch",
       "pass": true,
-      "detail": "主区切到 classified_table.csv（data-debug-selected-name=classified_table.csv，plain-table 探针=false——该 CSV 以科学交互表格网格渲染而非裸 <table>，见 split-pinned.png）后副栏不变：aria-label=\"钉住的产物：volcano.png\" 快照 img 仍在=true —— 钉住=视图级快照（pinnedArtifact 归宿主持有，主区 setSelectedName 不触碰，ResultArtifactShell.tsx:187/883-894）"
+      "detail": "主区切到 classified_table.csv（data-debug-selected-name=classified_table.csv，plain-table 探针=false——该 CSV 以科学交互表格网格渲染而非裸 <table>，见 split-pinned.webp）后副栏不变：aria-label=\"钉住的产物：volcano.png\" 快照 img 仍在=true —— 钉住=视图级快照（pinnedArtifact 归宿主持有，主区 setSelectedName 不触碰，ResultArtifactShell.tsx:187/883-894）"
     },
     {
       "id": "W1_unpin_restores_single",
@@ -53,9 +53,9 @@
     }
   ],
   "screenshots": [
-    "acceptance/block-140/split-pinned.png",
-    "acceptance/block-140/empty-state-hidden.png",
-    "acceptance/block-140/lineage-pin.png"
+    "acceptance/block-140/split-pinned.webp",
+    "acceptance/block-140/empty-state-hidden.webp",
+    "acceptance/block-140/lineage-pin.webp"
   ],
   "allPass": true,
   "sideEffects": [

@@ -10,7 +10,7 @@
   "states": [
     {
       "state": "baseline（关）",
-      "screenshot": "ui448-baseline-dark.png",
+      "screenshot": "ui448-baseline-dark.webp",
       "asserts": {
         "composerCount": 1,
         "dockOpen": false,
@@ -19,7 +19,7 @@
     },
     {
       "state": "open（悬浮面展开）",
-      "screenshot": "ui448-open-yield.png",
+      "screenshot": "ui448-open-yield.webp",
       "asserts": {
         "composers": 1,
         "composersBeforeFix": 2,
@@ -35,7 +35,7 @@
     },
     {
       "state": "restored（点「返回中栏输入」）",
-      "screenshot": "ui448-restored.png",
+      "screenshot": "ui448-restored.webp",
       "asserts": {
         "dockOpen": false,
         "composerCount": 1,

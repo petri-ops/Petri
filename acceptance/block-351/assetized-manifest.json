@@ -278,7 +278,7 @@
       ]
     },
     {
-      "file": "acceptance/block-105/p1-eslint-report.json",
+      "file": "acceptance/block-105/p1-eslint-report.json.gz",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -368,7 +368,7 @@
       ]
     },
     {
-      "file": "acceptance/block-107/timeline-history-row1.png",
+      "file": "acceptance/block-107/timeline-history-row1.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -377,7 +377,7 @@
       ]
     },
     {
-      "file": "acceptance/block-107/timeline-hosts-center-dock.png",
+      "file": "acceptance/block-107/timeline-hosts-center-dock.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -386,7 +386,7 @@
       ]
     },
     {
-      "file": "acceptance/block-107/timeline-hosts-welcome.png",
+      "file": "acceptance/block-107/timeline-hosts-welcome.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -395,7 +395,7 @@
       ]
     },
     {
-      "file": "acceptance/block-107/timeline-live-reloaded.png",
+      "file": "acceptance/block-107/timeline-live-reloaded.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -404,7 +404,7 @@
       ]
     },
     {
-      "file": "acceptance/block-107/timeline-live-running.png",
+      "file": "acceptance/block-107/timeline-live-running.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -413,7 +413,7 @@
       ]
     },
     {
-      "file": "acceptance/block-107/timeline-live-settled.png",
+      "file": "acceptance/block-107/timeline-live-settled.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -422,7 +422,7 @@
       ]
     },
     {
-      "file": "acceptance/block-107/timeline-long-top-after-load.png",
+      "file": "acceptance/block-107/timeline-long-top-after-load.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -431,7 +431,7 @@
       ]
     },
     {
-      "file": "acceptance/block-109/agent-panel-running.png",
+      "file": "acceptance/block-109/agent-panel-running.webp",
       "assertedBy": [
         "test/post-s7-h9-cycle-decay.test.mjs"
       ],
@@ -451,7 +451,7 @@
       ]
     },
     {
-      "file": "acceptance/block-109/agent-panel-terminal.png",
+      "file": "acceptance/block-109/agent-panel-terminal.webp",
       "assertedBy": [
         "test/post-s7-h9-cycle-decay.test.mjs"
       ],
@@ -512,7 +512,7 @@
       ]
     },
     {
-      "file": "acceptance/block-109/single-truth-final.png",
+      "file": "acceptance/block-109/single-truth-final.webp",
       "assertedBy": [
         "test/post-s7-h9-cycle-decay.test.mjs"
       ],
@@ -522,7 +522,7 @@
       ]
     },
     {
-      "file": "acceptance/block-109/single-truth-recovered-running.png",
+      "file": "acceptance/block-109/single-truth-recovered-running.webp",
       "assertedBy": [
         "test/post-s7-h9-cycle-decay.test.mjs"
       ],
@@ -542,7 +542,7 @@
       ]
     },
     {
-      "file": "acceptance/block-109/spawn-live.png",
+      "file": "acceptance/block-109/spawn-live.webp",
       "assertedBy": [
         "test/post-s7-h9-cycle-decay.test.mjs"
       ],
@@ -1086,7 +1086,7 @@
       ]
     },
     {
-      "file": "acceptance/block-128/jobs-wall-after-cancel.png",
+      "file": "acceptance/block-128/jobs-wall-after-cancel.webp",
       "assertedBy": [
         "test/block141-cancel-classification.test.mjs"
       ],
@@ -1095,7 +1095,7 @@
       ]
     },
     {
-      "file": "acceptance/block-128/jobs-wall-before-cancel.png",
+      "file": "acceptance/block-128/jobs-wall-before-cancel.webp",
       "assertedBy": [
         "test/block141-cancel-classification.test.mjs"
       ],
@@ -1104,7 +1104,7 @@
       ]
     },
     {
-      "file": "acceptance/block-128/jobs-wall-running.png",
+      "file": "acceptance/block-128/jobs-wall-running.webp",
       "assertedBy": [
         "test/block141-cancel-classification.test.mjs"
       ],
@@ -1113,7 +1113,7 @@
       ]
     },
     {
-      "file": "acceptance/block-138/adopt-flow-history-mode.png",
+      "file": "acceptance/block-138/adopt-flow-history-mode.webp",
       "assertedBy": [
         "test/block138-f1-chain-pending-registration.test.mjs"
       ],
@@ -1122,7 +1122,7 @@
       ]
     },
     {
-      "file": "acceptance/block-138/chain-attempt3-command-center.png",
+      "file": "acceptance/block-138/chain-attempt3-command-center.webp",
       "assertedBy": [
         "test/block138-f1-chain-pending-registration.test.mjs"
       ],
@@ -1131,7 +1131,7 @@
       ]
     },
     {
-      "file": "acceptance/block-138/chain-attempt3-project-window.png",
+      "file": "acceptance/block-138/chain-attempt3-project-window.webp",
       "assertedBy": [
         "test/block138-f1-chain-pending-registration.test.mjs"
       ],
@@ -1194,7 +1194,7 @@
       ]
     },
     {
-      "file": "acceptance/block-138/dag-canvas.png",
+      "file": "acceptance/block-138/dag-canvas.webp",
       "assertedBy": [
         "test/block138-f1-chain-pending-registration.test.mjs"
       ],
@@ -1212,7 +1212,7 @@
       ]
     },
     {
-      "file": "acceptance/block-138/form-switch-default.png",
+      "file": "acceptance/block-138/form-switch-default.webp",
       "assertedBy": [
         "test/block138-f1-chain-pending-registration.test.mjs"
       ],
@@ -1221,7 +1221,7 @@
       ]
     },
     {
-      "file": "acceptance/block-138/lineage-canvas-single-node.png",
+      "file": "acceptance/block-138/lineage-canvas-single-node.webp",
       "assertedBy": [
         "test/block138-f1-chain-pending-registration.test.mjs"
       ],
@@ -1230,7 +1230,7 @@
       ]
     },
     {
-      "file": "acceptance/block-138/node-click-opened.png",
+      "file": "acceptance/block-138/node-click-opened.webp",
       "assertedBy": [
         "test/block138-f1-chain-pending-registration.test.mjs"
       ],
@@ -1239,7 +1239,7 @@
       ]
     },
     {
-      "file": "acceptance/block-138/walk-attempt5-project-window.png",
+      "file": "acceptance/block-138/walk-attempt5-project-window.webp",
       "assertedBy": [
         "test/block138-f1-chain-pending-registration.test.mjs"
       ],
@@ -1248,7 +1248,7 @@
       ]
     },
     {
-      "file": "acceptance/block-138/walk-attempt5-review-queue.png",
+      "file": "acceptance/block-138/walk-attempt5-review-queue.webp",
       "assertedBy": [
         "test/block138-f1-chain-pending-registration.test.mjs"
       ],
@@ -1257,7 +1257,7 @@
       ]
     },
     {
-      "file": "acceptance/block-138/walkthrough-v2-completed-no-lineage-ui.png",
+      "file": "acceptance/block-138/walkthrough-v2-completed-no-lineage-ui.webp",
       "assertedBy": [
         "test/block138-f1-chain-pending-registration.test.mjs"
       ],
@@ -1284,7 +1284,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/adopt-refused.png",
+      "file": "acceptance/block-139/adopt-refused.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1302,7 +1302,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/continue-analysis-menu.png",
+      "file": "acceptance/block-139/continue-analysis-menu.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1311,7 +1311,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/mark-to-entity.png",
+      "file": "acceptance/block-139/mark-to-entity.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1320,7 +1320,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/result-view.png",
+      "file": "acceptance/block-139/result-view.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1329,7 +1329,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/review-adopted-compare.png",
+      "file": "acceptance/block-139/review-adopted-compare.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1338,7 +1338,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/review-adopted.png",
+      "file": "acceptance/block-139/review-adopted.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1347,7 +1347,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/review-queue.png",
+      "file": "acceptance/block-139/review-queue.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1356,7 +1356,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/selection-context-composer.png",
+      "file": "acceptance/block-139/selection-context-composer.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1365,7 +1365,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/selection-r2-t1.png",
+      "file": "acceptance/block-139/selection-r2-t1.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1374,7 +1374,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/selection-r2-t2.png",
+      "file": "acceptance/block-139/selection-r2-t2.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1383,7 +1383,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/selection-r2-t3.png",
+      "file": "acceptance/block-139/selection-r2-t3.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1392,7 +1392,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/selection-t1.png",
+      "file": "acceptance/block-139/selection-t1.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1401,7 +1401,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/selection-t2-stale-race.png",
+      "file": "acceptance/block-139/selection-t2-stale-race.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1410,7 +1410,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/selection-t2.png",
+      "file": "acceptance/block-139/selection-t2.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1419,7 +1419,7 @@
       ]
     },
     {
-      "file": "acceptance/block-139/selection-t3.png",
+      "file": "acceptance/block-139/selection-t3.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1455,7 +1455,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w1-live-tab-trail.png",
+      "file": "acceptance/block-161/w1-live-tab-trail.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1473,7 +1473,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w2-gen-ui-fullwidth-inline.png",
+      "file": "acceptance/block-161/w2-gen-ui-fullwidth-inline.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1482,7 +1482,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w2-gen-ui-fullwidth.png",
+      "file": "acceptance/block-161/w2-gen-ui-fullwidth.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1491,7 +1491,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w2-live-z-tiers.png",
+      "file": "acceptance/block-161/w2-live-z-tiers.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1509,7 +1509,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w2-radius-after-workspace.png",
+      "file": "acceptance/block-161/w2-radius-after-workspace.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1518,7 +1518,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w2-radius-after.png",
+      "file": "acceptance/block-161/w2-radius-after.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1527,7 +1527,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w2-radius-batch2-custom.png",
+      "file": "acceptance/block-161/w2-radius-batch2-custom.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1536,7 +1536,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w2-radius-batch2-desktop.png",
+      "file": "acceptance/block-161/w2-radius-batch2-desktop.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1545,7 +1545,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w2-radius-batch2-workspace-fixed.png",
+      "file": "acceptance/block-161/w2-radius-batch2-workspace-fixed.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1554,7 +1554,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w2-radius-batch2-workspace.png",
+      "file": "acceptance/block-161/w2-radius-batch2-workspace.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1563,7 +1563,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w2-radius-batch3-final.png",
+      "file": "acceptance/block-161/w2-radius-batch3-final.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1572,7 +1572,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w2-radius-batch3-home.png",
+      "file": "acceptance/block-161/w2-radius-batch3-home.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1581,7 +1581,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w2-radius-before.png",
+      "file": "acceptance/block-161/w2-radius-before.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1590,7 +1590,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w3-live-accent-follow.png",
+      "file": "acceptance/block-161/w3-live-accent-follow.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1608,7 +1608,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w3-slide-fullwidth-live.png",
+      "file": "acceptance/block-161/w3-slide-fullwidth-live.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1617,7 +1617,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w3-slide-fullwidth.png",
+      "file": "acceptance/block-161/w3-slide-fullwidth.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1626,7 +1626,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w4-live-card-check.png",
+      "file": "acceptance/block-161/w4-live-card-check.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -1644,7 +1644,7 @@
       ]
     },
     {
-      "file": "acceptance/block-161/w4-live.png",
+      "file": "acceptance/block-161/w4-live.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -2881,7 +2881,7 @@
       ]
     },
     {
-      "file": "acceptance/block-349/block349-bigdir-error.png",
+      "file": "acceptance/block-349/block349-bigdir-error.webp",
       "assertedBy": [
         "test/block349-clearance.test.mjs",
         "test/block358-filetree-repro.test.mjs"
@@ -2903,7 +2903,7 @@
       ]
     },
     {
-      "file": "acceptance/block-349/block349-bigdir-tree.png",
+      "file": "acceptance/block-349/block349-bigdir-tree.webp",
       "assertedBy": [
         "test/block349-clearance.test.mjs",
         "test/block358-filetree-repro.test.mjs"
@@ -2914,7 +2914,7 @@
       ]
     },
     {
-      "file": "acceptance/block-349/block349-result-error.png",
+      "file": "acceptance/block-349/block349-result-error.webp",
       "assertedBy": [
         "test/block349-clearance.test.mjs",
         "test/block358-filetree-repro.test.mjs"
@@ -2936,7 +2936,7 @@
       ]
     },
     {
-      "file": "acceptance/block-349/block349-result-page.png",
+      "file": "acceptance/block-349/block349-result-page.webp",
       "assertedBy": [
         "test/block349-clearance.test.mjs",
         "test/block358-filetree-repro.test.mjs"
@@ -2947,7 +2947,7 @@
       ]
     },
     {
-      "file": "acceptance/block-349/block349-segment-crash.png",
+      "file": "acceptance/block-349/block349-segment-crash.webp",
       "assertedBy": [
         "test/block349-clearance.test.mjs",
         "test/block358-filetree-repro.test.mjs"
@@ -2958,7 +2958,7 @@
       ]
     },
     {
-      "file": "acceptance/block-349/block349-segment-error.png",
+      "file": "acceptance/block-349/block349-segment-error.webp",
       "assertedBy": [
         "test/block349-clearance.test.mjs",
         "test/block358-filetree-repro.test.mjs"
@@ -2980,7 +2980,7 @@
       ]
     },
     {
-      "file": "acceptance/block-349/block349-segment-recovered.png",
+      "file": "acceptance/block-349/block349-segment-recovered.webp",
       "assertedBy": [
         "test/block349-clearance.test.mjs",
         "test/block358-filetree-repro.test.mjs"
@@ -3002,7 +3002,7 @@
       ]
     },
     {
-      "file": "acceptance/block-349/block349-subagent-summary.png",
+      "file": "acceptance/block-349/block349-subagent-summary.webp",
       "assertedBy": [
         "test/block349-clearance.test.mjs",
         "test/block358-filetree-repro.test.mjs"
@@ -3013,7 +3013,7 @@
       ]
     },
     {
-      "file": "acceptance/block-349/block349-subagent-timeline.png",
+      "file": "acceptance/block-349/block349-subagent-timeline.webp",
       "assertedBy": [
         "test/block349-clearance.test.mjs",
         "test/block358-filetree-repro.test.mjs"
@@ -3161,7 +3161,7 @@
       ]
     },
     {
-      "file": "acceptance/block-449/evidence/dev-verify/m7-longtask-resume-live.png",
+      "file": "acceptance/block-449/evidence/dev-verify/m7-longtask-resume-live.webp",
       "assertedBy": [
         "test/agent-task-resume-route-disambiguation.test.mjs",
         "test/m7-longtask-resume-live-flow.test.mjs"
@@ -3517,7 +3517,7 @@
       ]
     },
     {
-      "file": "acceptance/block-59/p59-01-popout.png",
+      "file": "acceptance/block-59/p59-01-popout.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3535,7 +3535,7 @@
       ]
     },
     {
-      "file": "acceptance/block-59/p59-03-mainwindow-button.png",
+      "file": "acceptance/block-59/p59-03-mainwindow-button.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3544,7 +3544,7 @@
       ]
     },
     {
-      "file": "acceptance/block-59/p59-p2-01-terminal-window.png",
+      "file": "acceptance/block-59/p59-p2-01-terminal-window.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3562,7 +3562,7 @@
       ]
     },
     {
-      "file": "acceptance/block-59/p59-p3-01-command-center.png",
+      "file": "acceptance/block-59/p59-p3-01-command-center.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3571,7 +3571,7 @@
       ]
     },
     {
-      "file": "acceptance/block-59/p59-p4-01-agent-window.png",
+      "file": "acceptance/block-59/p59-p4-01-agent-window.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3580,7 +3580,7 @@
       ]
     },
     {
-      "file": "acceptance/block-59/p59-rail-preview.png",
+      "file": "acceptance/block-59/p59-rail-preview.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3589,7 +3589,7 @@
       ]
     },
     {
-      "file": "acceptance/block-59/p59-rail-wheel.png",
+      "file": "acceptance/block-59/p59-rail-wheel.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3598,7 +3598,7 @@
       ]
     },
     {
-      "file": "acceptance/block-59/p59-theme-dark.png",
+      "file": "acceptance/block-59/p59-theme-dark.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3607,7 +3607,7 @@
       ]
     },
     {
-      "file": "acceptance/block-59/p59-theme-light.png",
+      "file": "acceptance/block-59/p59-theme-light.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3652,7 +3652,7 @@
       ]
     },
     {
-      "file": "acceptance/block-67/p1-a1-ssh-panel.png",
+      "file": "acceptance/block-67/p1-a1-ssh-panel.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3661,7 +3661,7 @@
       ]
     },
     {
-      "file": "acceptance/block-67/p1-a3-remote-tree.png",
+      "file": "acceptance/block-67/p1-a3-remote-tree.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3670,7 +3670,7 @@
       ]
     },
     {
-      "file": "acceptance/block-67/p1-a4-remote-preview.png",
+      "file": "acceptance/block-67/p1-a4-remote-preview.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3679,7 +3679,7 @@
       ]
     },
     {
-      "file": "acceptance/block-67/p1-a5-conflict.png",
+      "file": "acceptance/block-67/p1-a5-conflict.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3697,7 +3697,7 @@
       ]
     },
     {
-      "file": "acceptance/block-67/p2-a1-project.png",
+      "file": "acceptance/block-67/p2-a1-project.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3706,7 +3706,7 @@
       ]
     },
     {
-      "file": "acceptance/block-67/p2-a2-conversation.png",
+      "file": "acceptance/block-67/p2-a2-conversation.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3724,7 +3724,7 @@
       ]
     },
     {
-      "file": "acceptance/block-67/p3-a1-ssh-terminal.png",
+      "file": "acceptance/block-67/p3-a1-ssh-terminal.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3733,7 +3733,7 @@
       ]
     },
     {
-      "file": "acceptance/block-67/p3-a2-pwd.png",
+      "file": "acceptance/block-67/p3-a2-pwd.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3742,7 +3742,7 @@
       ]
     },
     {
-      "file": "acceptance/block-67/p3-a3-remote-review.png",
+      "file": "acceptance/block-67/p3-a3-remote-review.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3814,7 +3814,7 @@
       ]
     },
     {
-      "file": "acceptance/block-85/federation-merged-panel.png",
+      "file": "acceptance/block-85/federation-merged-panel.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3832,7 +3832,7 @@
       ]
     },
     {
-      "file": "acceptance/block-85/mac-pairing-code.png",
+      "file": "acceptance/block-85/mac-pairing-code.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3841,7 +3841,7 @@
       ]
     },
     {
-      "file": "acceptance/block-85/p1-federation-panel.png",
+      "file": "acceptance/block-85/p1-federation-panel.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3850,7 +3850,7 @@
       ]
     },
     {
-      "file": "acceptance/block-85/p4-mobile-390.png",
+      "file": "acceptance/block-85/p4-mobile-390.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3859,7 +3859,7 @@
       ]
     },
     {
-      "file": "acceptance/block-85/p4-mobile-workspace.png",
+      "file": "acceptance/block-85/p4-mobile-workspace.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3877,7 +3877,7 @@
       ]
     },
     {
-      "file": "acceptance/block-85/ui358-r3-invite-code.png",
+      "file": "acceptance/block-85/ui358-r3-invite-code.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -3937,7 +3937,7 @@
       ]
     },
     {
-      "file": "acceptance/block462/adapter-out/sand3d-probe-rest-render.png",
+      "file": "acceptance/block462/adapter-out/sand3d-probe-rest-render.webp",
       "assertedBy": [
         "test/block462-verify-adapter.test.mjs"
       ],
@@ -3964,7 +3964,7 @@
       ]
     },
     {
-      "file": "acceptance/block462/probe-render.png",
+      "file": "acceptance/block462/probe-render.webp",
       "assertedBy": [
         "test/block462-verify-adapter.test.mjs"
       ],
@@ -3991,7 +3991,7 @@
       ]
     },
     {
-      "file": "acceptance/block462/repro-a/sand3d-probe-rest-render.png",
+      "file": "acceptance/block462/repro-a/sand3d-probe-rest-render.webp",
       "assertedBy": [
         "test/block462-verify-adapter.test.mjs"
       ],
@@ -4009,7 +4009,7 @@
       ]
     },
     {
-      "file": "acceptance/block462/repro-b/sand3d-probe-rest-render.png",
+      "file": "acceptance/block462/repro-b/sand3d-probe-rest-render.webp",
       "assertedBy": [
         "test/block462-verify-adapter.test.mjs"
       ],
@@ -4633,7 +4633,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/collapse-probe/done-state.png",
+      "file": "acceptance/block503-outputs/yi-rest/collapse-probe/done-state.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4651,7 +4651,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/collapse-probe/running-state.png",
+      "file": "acceptance/block503-outputs/yi-rest/collapse-probe/running-state.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4669,7 +4669,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/home-workbench-view.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/home-workbench-view.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4678,7 +4678,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/manual-path-filled.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/manual-path-filled.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4687,7 +4687,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-0.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-0.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4696,7 +4696,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-1.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-1.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4705,7 +4705,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-10.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-10.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4714,7 +4714,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-11.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-11.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4723,7 +4723,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-12.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-12.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4732,7 +4732,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-13.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-13.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4741,7 +4741,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-14.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-14.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4750,7 +4750,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-2.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-2.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4759,7 +4759,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-3.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-3.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4768,7 +4768,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-4.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-4.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4777,7 +4777,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-5.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-5.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4786,7 +4786,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-6.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-6.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4795,7 +4795,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-7.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-7.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4804,7 +4804,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-8.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-8.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4813,7 +4813,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-9.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/probe-add-btn-9.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4822,7 +4822,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/projects-page.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/projects-page.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4831,7 +4831,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/review-real-full.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/review-real-full.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4840,7 +4840,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/ui200-codemirror-diff-dark.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/ui200-codemirror-diff-dark.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4849,7 +4849,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/ui200-codemirror-diff-light.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/ui200-codemirror-diff-light.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4858,7 +4858,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/ui304-create-dialog.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/ui304-create-dialog.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4867,7 +4867,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/ui326-ssh-mode.png",
+      "file": "acceptance/block503-outputs/yi-rest/p1-review-real/ui326-ssh-mode.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4912,7 +4912,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step1-first-screen.png",
+      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step1-first-screen.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4921,7 +4921,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step2-projects.png",
+      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step2-projects.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4930,7 +4930,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step3-review.png",
+      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step3-review.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4939,7 +4939,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step4-mcp-shelf.png",
+      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step4-mcp-shelf.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4948,7 +4948,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step5-shortcuts.png",
+      "file": "acceptance/block503-outputs/yi-rest/p3-e01-walk/e01-step5-shortcuts.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4984,7 +4984,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-01.png",
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-01.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -4993,7 +4993,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-02.png",
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-02.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5002,7 +5002,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-03.png",
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-03.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5011,7 +5011,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-04.png",
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-04.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5020,7 +5020,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-05.png",
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-05.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5029,7 +5029,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-06.png",
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-06.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5038,7 +5038,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-07.png",
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-07.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5047,7 +5047,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-08.png",
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-08.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5056,7 +5056,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-09.png",
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-09.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5065,7 +5065,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-10.png",
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-10.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5074,7 +5074,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-11.png",
+      "file": "acceptance/block503-outputs/yi-rest/p4-video/frames/f-11.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5119,7 +5119,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/ui714-live/chart-live.png",
+      "file": "acceptance/block503-outputs/yi-rest/ui714-live/chart-live.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5317,7 +5317,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-compose-completed.png",
+      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-compose-completed.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5326,7 +5326,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-compose-stream-pending.png",
+      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-compose-stream-pending.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5335,7 +5335,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-empty-state.png",
+      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-empty-state.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5344,7 +5344,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-error-state.png",
+      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-error-state.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5353,7 +5353,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-streaming-pending.png",
+      "file": "acceptance/block503-outputs/yi-rest/yi6-p5p6/p5-streaming-pending.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5398,7 +5398,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/yi7a-h01h02/h02-768.png",
+      "file": "acceptance/block503-outputs/yi-rest/yi7a-h01h02/h02-768.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5407,7 +5407,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/yi7a-h01h02/h02-769.png",
+      "file": "acceptance/block503-outputs/yi-rest/yi7a-h01h02/h02-769.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5650,7 +5650,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step1-first-screen.png",
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step1-first-screen.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5659,7 +5659,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step2-projects.png",
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step2-projects.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5668,7 +5668,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step3-review.png",
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step3-review.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5677,7 +5677,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step4-mcp-shelf.png",
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step4-mcp-shelf.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5686,7 +5686,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step5-shortcuts.png",
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e01-step5-shortcuts.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5704,7 +5704,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e02-ui695-model-menu.png",
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/e02-ui695-model-menu.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5722,7 +5722,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/review-surface-probe.png",
+      "file": "acceptance/block503-outputs/yi-rest/yi8-e01e02/review-surface-probe.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5731,7 +5731,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi1-ui710/evidence-panel-and-jump.png",
+      "file": "acceptance/block503-outputs/yi1-ui710/evidence-panel-and-jump.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5740,7 +5740,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi1-ui710/model-frame.png",
+      "file": "acceptance/block503-outputs/yi1-ui710/model-frame.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5749,7 +5749,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi1-ui710/model-front.png",
+      "file": "acceptance/block503-outputs/yi1-ui710/model-front.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5758,7 +5758,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi1-ui710/scenespec-panel.png",
+      "file": "acceptance/block503-outputs/yi1-ui710/scenespec-panel.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5767,7 +5767,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi2-ui709/compose-render-overview.png",
+      "file": "acceptance/block503-outputs/yi2-ui709/compose-render-overview.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5785,7 +5785,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi3-ui707/01-model-row-config.png",
+      "file": "acceptance/block503-outputs/yi3-ui707/01-model-row-config.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5794,7 +5794,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi3-ui707/02-context-patch.png",
+      "file": "acceptance/block503-outputs/yi3-ui707/02-context-patch.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5803,7 +5803,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi3-ui707/03-settings-context-retired.png",
+      "file": "acceptance/block503-outputs/yi3-ui707/03-settings-context-retired.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5821,7 +5821,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi4-ui706/01-main-table-8-cols.png",
+      "file": "acceptance/block503-outputs/yi4-ui706/01-main-table-8-cols.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5830,7 +5830,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi4-ui706/02-row-expanded.png",
+      "file": "acceptance/block503-outputs/yi4-ui706/02-row-expanded.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -5839,7 +5839,7 @@
       ]
     },
     {
-      "file": "acceptance/block503-outputs/yi4-ui706/03-row-collapsed.png",
+      "file": "acceptance/block503-outputs/yi4-ui706/03-row-collapsed.webp",
       "assertedBy": [
         "test/c53-human-eye-closeout.test.mjs"
       ],
@@ -6017,7 +6017,7 @@
       ]
     },
     {
-      "file": "acceptance/cultural-watermark/ai-image/live/extensions.png",
+      "file": "acceptance/cultural-watermark/ai-image/live/extensions.webp",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],
@@ -6027,7 +6027,7 @@
       ]
     },
     {
-      "file": "acceptance/cultural-watermark/ai-image/live/settings.png",
+      "file": "acceptance/cultural-watermark/ai-image/live/settings.webp",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],
@@ -6037,7 +6037,7 @@
       ]
     },
     {
-      "file": "acceptance/cultural-watermark/ai-image/live/welcome.png",
+      "file": "acceptance/cultural-watermark/ai-image/live/welcome.webp",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],
@@ -6083,7 +6083,7 @@
       ]
     },
     {
-      "file": "acceptance/cultural-watermark/live/extensions.png",
+      "file": "acceptance/cultural-watermark/live/extensions.webp",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],
@@ -6092,7 +6092,7 @@
       ]
     },
     {
-      "file": "acceptance/cultural-watermark/live/home.png",
+      "file": "acceptance/cultural-watermark/live/home.webp",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],
@@ -6101,7 +6101,7 @@
       ]
     },
     {
-      "file": "acceptance/cultural-watermark/live/settings.png",
+      "file": "acceptance/cultural-watermark/live/settings.webp",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],
@@ -6110,7 +6110,7 @@
       ]
     },
     {
-      "file": "acceptance/cultural-watermark/live/welcome.png",
+      "file": "acceptance/cultural-watermark/live/welcome.webp",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],
@@ -6155,7 +6155,7 @@
       ]
     },
     {
-      "file": "acceptance/cultural-watermark/minimal-variant-preserved/live-minimal/extensions.png",
+      "file": "acceptance/cultural-watermark/minimal-variant-preserved/live-minimal/extensions.webp",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],
@@ -6164,7 +6164,7 @@
       ]
     },
     {
-      "file": "acceptance/cultural-watermark/minimal-variant-preserved/live-minimal/home.png",
+      "file": "acceptance/cultural-watermark/minimal-variant-preserved/live-minimal/home.webp",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],
@@ -6173,7 +6173,7 @@
       ]
     },
     {
-      "file": "acceptance/cultural-watermark/minimal-variant-preserved/live-minimal/settings.png",
+      "file": "acceptance/cultural-watermark/minimal-variant-preserved/live-minimal/settings.webp",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],
@@ -6182,7 +6182,7 @@
       ]
     },
     {
-      "file": "acceptance/cultural-watermark/minimal-variant-preserved/live-minimal/welcome.png",
+      "file": "acceptance/cultural-watermark/minimal-variant-preserved/live-minimal/welcome.webp",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],
@@ -7528,7 +7528,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p4r-ui/dark-1024.png",
+      "file": "acceptance/g0-result-studio/rs-p4r-ui/dark-1024.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -7540,7 +7540,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p4r-ui/dark-1440.png",
+      "file": "acceptance/g0-result-studio/rs-p4r-ui/dark-1440.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -7552,7 +7552,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p4r-ui/dark-820.png",
+      "file": "acceptance/g0-result-studio/rs-p4r-ui/dark-820.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -7564,7 +7564,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p4r-ui/failure-code.png",
+      "file": "acceptance/g0-result-studio/rs-p4r-ui/failure-code.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -7576,7 +7576,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p4r-ui/failure-context.png",
+      "file": "acceptance/g0-result-studio/rs-p4r-ui/failure-context.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -7588,7 +7588,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p4r-ui/failure-interaction-quiet.png",
+      "file": "acceptance/g0-result-studio/rs-p4r-ui/failure-interaction-quiet.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -7600,7 +7600,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p4r-ui/failure-storage.png",
+      "file": "acceptance/g0-result-studio/rs-p4r-ui/failure-storage.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -7612,7 +7612,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p4r-ui/failure-versions.png",
+      "file": "acceptance/g0-result-studio/rs-p4r-ui/failure-versions.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -7624,7 +7624,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p4r-ui/light-1024.png",
+      "file": "acceptance/g0-result-studio/rs-p4r-ui/light-1024.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -7636,7 +7636,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p4r-ui/light-1440.png",
+      "file": "acceptance/g0-result-studio/rs-p4r-ui/light-1440.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -7648,7 +7648,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p4r-ui/light-820.png",
+      "file": "acceptance/g0-result-studio/rs-p4r-ui/light-820.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -7699,7 +7699,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p6-ui110-electron/deg-baseline.png",
+      "file": "acceptance/g0-result-studio/rs-p6-ui110-electron/deg-baseline.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -7712,7 +7712,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p6-ui110-electron/deg-threshold-compare.png",
+      "file": "acceptance/g0-result-studio/rs-p6-ui110-electron/deg-threshold-compare.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -7725,7 +7725,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p6-ui110-electron/heatmap-scientific-compare.png",
+      "file": "acceptance/g0-result-studio/rs-p6-ui110-electron/heatmap-scientific-compare.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -7738,7 +7738,7 @@
       ]
     },
     {
-      "file": "acceptance/g0-result-studio/rs-p6-ui110-electron/volcano-compare.png",
+      "file": "acceptance/g0-result-studio/rs-p6-ui110-electron/volcano-compare.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/g0-rs-p6-product-acceptance.test.mjs",
@@ -8203,7 +8203,7 @@
       ]
     },
     {
-      "file": "acceptance/harness-loop/production/ui/cancelled-history-dark-1280.png",
+      "file": "acceptance/harness-loop/production/ui/cancelled-history-dark-1280.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/loop-fixtures.test.mjs",
@@ -8214,7 +8214,7 @@
       ]
     },
     {
-      "file": "acceptance/harness-loop/production/ui/completed-expanded-system-light-1280.png",
+      "file": "acceptance/harness-loop/production/ui/completed-expanded-system-light-1280.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/loop-fixtures.test.mjs",
@@ -8225,7 +8225,7 @@
       ]
     },
     {
-      "file": "acceptance/harness-loop/production/ui/completed-expanded-system-light-820.png",
+      "file": "acceptance/harness-loop/production/ui/completed-expanded-system-light-820.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/loop-fixtures.test.mjs",
@@ -8236,7 +8236,7 @@
       ]
     },
     {
-      "file": "acceptance/harness-loop/production/ui/recovery-required-dark-1280.png",
+      "file": "acceptance/harness-loop/production/ui/recovery-required-dark-1280.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/loop-fixtures.test.mjs",
@@ -8247,7 +8247,7 @@
       ]
     },
     {
-      "file": "acceptance/harness-loop/production/ui/running-light-1280.png",
+      "file": "acceptance/harness-loop/production/ui/running-light-1280.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/loop-fixtures.test.mjs",
@@ -8258,7 +8258,7 @@
       ]
     },
     {
-      "file": "acceptance/harness-loop/production/ui/summary-expanded-running-dark-1280.png",
+      "file": "acceptance/harness-loop/production/ui/summary-expanded-running-dark-1280.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/loop-fixtures.test.mjs",
@@ -8269,7 +8269,7 @@
       ]
     },
     {
-      "file": "acceptance/harness-loop/production/ui/summary-expanded-running-light-1280.png",
+      "file": "acceptance/harness-loop/production/ui/summary-expanded-running-light-1280.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/loop-fixtures.test.mjs",
@@ -8280,7 +8280,7 @@
       ]
     },
     {
-      "file": "acceptance/harness-loop/production/ui/waiting-for-user-dark-1280.png",
+      "file": "acceptance/harness-loop/production/ui/waiting-for-user-dark-1280.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs",
         "test/loop-fixtures.test.mjs",
@@ -9121,7 +9121,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04a-3d-foundation/blender-live/model3d/runs/m3d-mvtmg3q4-aujrjl/front.png",
+      "file": "acceptance/next-04a-3d-foundation/blender-live/model3d/runs/m3d-mvtmg3q4-aujrjl/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9130,7 +9130,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04a-3d-foundation/blender-live/model3d/runs/m3d-mvtmg3q4-aujrjl/iso.png",
+      "file": "acceptance/next-04a-3d-foundation/blender-live/model3d/runs/m3d-mvtmg3q4-aujrjl/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9193,7 +9193,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04a-3d-foundation/blender-live/model3d/runs/m3d-mvtmg3q4-aujrjl/side.png",
+      "file": "acceptance/next-04a-3d-foundation/blender-live/model3d/runs/m3d-mvtmg3q4-aujrjl/side.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9202,7 +9202,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04a-3d-foundation/blender-live/model3d/runs/m3d-mvtmg3q4-aujrjl/top.png",
+      "file": "acceptance/next-04a-3d-foundation/blender-live/model3d/runs/m3d-mvtmg3q4-aujrjl/top.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9229,7 +9229,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project-degraded/model3d/runs/m3d-mvtpp89k-kgwfko/front.png",
+      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project-degraded/model3d/runs/m3d-mvtpp89k-kgwfko/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9238,7 +9238,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project-degraded/model3d/runs/m3d-mvtpp89k-kgwfko/iso.png",
+      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project-degraded/model3d/runs/m3d-mvtpp89k-kgwfko/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9256,7 +9256,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project-degraded/model3d/runs/m3d-mvtpp89k-kgwfko/side.png",
+      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project-degraded/model3d/runs/m3d-mvtpp89k-kgwfko/side.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9265,7 +9265,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project-degraded/model3d/runs/m3d-mvtpp89k-kgwfko/top.png",
+      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project-degraded/model3d/runs/m3d-mvtpp89k-kgwfko/top.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9283,7 +9283,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project/model3d/runs/m3d-mvtpp99r-bc2mg1/front.png",
+      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project/model3d/runs/m3d-mvtpp99r-bc2mg1/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9292,7 +9292,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project/model3d/runs/m3d-mvtpp99r-bc2mg1/iso.png",
+      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project/model3d/runs/m3d-mvtpp99r-bc2mg1/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9310,7 +9310,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project/model3d/runs/m3d-mvtpp99r-bc2mg1/side.png",
+      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project/model3d/runs/m3d-mvtpp99r-bc2mg1/side.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9319,7 +9319,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project/model3d/runs/m3d-mvtpp99r-bc2mg1/top.png",
+      "file": "acceptance/next-04b-3d-vision-loop/live-workspace/project/model3d/runs/m3d-mvtpp99r-bc2mg1/top.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9355,7 +9355,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswqe-d6a03j/front.png",
+      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswqe-d6a03j/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9364,7 +9364,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswqe-d6a03j/iso.png",
+      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswqe-d6a03j/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9382,7 +9382,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswqe-d6a03j/side.png",
+      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswqe-d6a03j/side.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9391,7 +9391,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswqe-d6a03j/top.png",
+      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswqe-d6a03j/top.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9409,7 +9409,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswr5-4bqn7j/front.png",
+      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswr5-4bqn7j/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9418,7 +9418,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswr5-4bqn7j/iso.png",
+      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswr5-4bqn7j/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9436,7 +9436,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswr5-4bqn7j/side.png",
+      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswr5-4bqn7j/side.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9445,7 +9445,7 @@
       ]
     },
     {
-      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswr5-4bqn7j/top.png",
+      "file": "acceptance/next-04b-3d-vision-loop/ui-workspace/model3d/runs/m3d-mvtpswr5-4bqn7j/top.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9526,7 +9526,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscrr5-502yf7/front.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscrr5-502yf7/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9535,7 +9535,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscrr5-502yf7/iso.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscrr5-502yf7/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9598,7 +9598,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscrr5-502yf7/side.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscrr5-502yf7/side.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9607,7 +9607,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscrr5-502yf7/top.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscrr5-502yf7/top.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9625,7 +9625,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscsth-u6tfs0/front.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscsth-u6tfs0/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9634,7 +9634,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscsth-u6tfs0/iso.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscsth-u6tfs0/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9697,7 +9697,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscsth-u6tfs0/side.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscsth-u6tfs0/side.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9706,7 +9706,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscsth-u6tfs0/top.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscsth-u6tfs0/top.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9724,7 +9724,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtsctwb-6wqfxo/front.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtsctwb-6wqfxo/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9733,7 +9733,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtsctwb-6wqfxo/iso.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtsctwb-6wqfxo/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9796,7 +9796,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtsctwb-6wqfxo/side.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtsctwb-6wqfxo/side.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9805,7 +9805,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtsctwb-6wqfxo/top.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtsctwb-6wqfxo/top.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9823,7 +9823,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscuyr-9nsyx8/front.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscuyr-9nsyx8/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9832,7 +9832,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscuyr-9nsyx8/iso.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscuyr-9nsyx8/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9895,7 +9895,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscuyr-9nsyx8/side.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscuyr-9nsyx8/side.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9904,7 +9904,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscuyr-9nsyx8/top.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscuyr-9nsyx8/top.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9922,7 +9922,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscw1m-95o2xe/front.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscw1m-95o2xe/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9931,7 +9931,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscw1m-95o2xe/iso.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscw1m-95o2xe/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -9994,7 +9994,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscw1m-95o2xe/side.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscw1m-95o2xe/side.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10003,7 +10003,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscw1m-95o2xe/top.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscw1m-95o2xe/top.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10021,7 +10021,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscx0c-dsknqj/front.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscx0c-dsknqj/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10030,7 +10030,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscx0c-dsknqj/iso.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscx0c-dsknqj/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10084,7 +10084,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscydr-cwu641/front.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscydr-cwu641/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10093,7 +10093,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscydr-cwu641/iso.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscydr-cwu641/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10129,7 +10129,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscydr-cwu641/side.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscydr-cwu641/side.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10138,7 +10138,7 @@
       ]
     },
     {
-      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscydr-cwu641/top.png",
+      "file": "acceptance/next-05-3d-process/live-workspace/project/model3d/runs/m3d-mvtscydr-cwu641/top.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10498,7 +10498,7 @@
       ]
     },
     {
-      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd5c6-r1clut/front.png",
+      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd5c6-r1clut/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10507,7 +10507,7 @@
       ]
     },
     {
-      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd5c6-r1clut/iso.png",
+      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd5c6-r1clut/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10570,7 +10570,7 @@
       ]
     },
     {
-      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd5c6-r1clut/side.png",
+      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd5c6-r1clut/side.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10579,7 +10579,7 @@
       ]
     },
     {
-      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd5c6-r1clut/top.png",
+      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd5c6-r1clut/top.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10597,7 +10597,7 @@
       ]
     },
     {
-      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd6gb-nuqm0t/front.png",
+      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd6gb-nuqm0t/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10606,7 +10606,7 @@
       ]
     },
     {
-      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd6gb-nuqm0t/iso.png",
+      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd6gb-nuqm0t/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10669,7 +10669,7 @@
       ]
     },
     {
-      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd6gb-nuqm0t/side.png",
+      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd6gb-nuqm0t/side.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10678,7 +10678,7 @@
       ]
     },
     {
-      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd6gb-nuqm0t/top.png",
+      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd6gb-nuqm0t/top.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10696,7 +10696,7 @@
       ]
     },
     {
-      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd7mx-e6bi5p/front.png",
+      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd7mx-e6bi5p/front.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10705,7 +10705,7 @@
       ]
     },
     {
-      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd7mx-e6bi5p/iso.png",
+      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd7mx-e6bi5p/iso.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10759,7 +10759,7 @@
       ]
     },
     {
-      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd7mx-e6bi5p/side.png",
+      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd7mx-e6bi5p/side.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -10768,7 +10768,7 @@
       ]
     },
     {
-      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd7mx-e6bi5p/top.png",
+      "file": "acceptance/next-06-convergence/golden-workspace/project/model3d/runs/m3d-mvtsd7mx-e6bi5p/top.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -11002,7 +11002,7 @@
       ]
     },
     {
-      "file": "acceptance/panoramic-remediation-2026-11-24/live/s4-firstpaint.png",
+      "file": "acceptance/panoramic-remediation-2026-11-24/live/s4-firstpaint.webp",
       "assertedBy": [
         "test/gate-tracked-consistency.test.mjs"
       ],
@@ -11011,7 +11011,7 @@
       ]
     },
     {
-      "file": "acceptance/panoramic-remediation-2026-11-24/live/s6-queued-reload.png",
+      "file": "acceptance/panoramic-remediation-2026-11-24/live/s6-queued-reload.webp",
       "assertedBy": [
         "test/gate-tracked-consistency.test.mjs"
       ],
@@ -12313,7 +12313,7 @@
       ]
     },
     {
-      "file": "acceptance/r2-remediation/s5/live/welcome-default-identity.png",
+      "file": "acceptance/r2-remediation/s5/live/welcome-default-identity.webp",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],
@@ -12322,7 +12322,7 @@
       ]
     },
     {
-      "file": "acceptance/r2-remediation/s5/live/welcome-migrated-teal.png",
+      "file": "acceptance/r2-remediation/s5/live/welcome-migrated-teal.webp",
       "assertedBy": [
         "test/r2-remediation-evidence.test.mjs"
       ],
@@ -12385,7 +12385,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-315/ui315-encoding-shell.png",
+      "file": "acceptance/ui-315/ui315-encoding-shell.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12394,7 +12394,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-315/ui315-forced-tool.png",
+      "file": "acceptance/ui-315/ui315-forced-tool.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12412,7 +12412,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-315/ui315-history-restore.png",
+      "file": "acceptance/ui-315/ui315-history-restore.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12439,7 +12439,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-315/ui315-optimized.png",
+      "file": "acceptance/ui-315/ui315-optimized.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12448,7 +12448,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-315/ui315-terminal-block.png",
+      "file": "acceptance/ui-315/ui315-terminal-block.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12457,7 +12457,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-315/ui315-terminal-live.png",
+      "file": "acceptance/ui-315/ui315-terminal-live.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12466,7 +12466,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-315/ui315-theme-dark.png",
+      "file": "acceptance/ui-315/ui315-theme-dark.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12475,7 +12475,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-315/ui315-theme-light.png",
+      "file": "acceptance/ui-315/ui315-theme-light.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12484,7 +12484,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-315/ui315-theme-unified.png",
+      "file": "acceptance/ui-315/ui315-theme-unified.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12493,7 +12493,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-315/ui315-v2-dark.png",
+      "file": "acceptance/ui-315/ui315-v2-dark.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12502,7 +12502,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-315/ui315-v2-light.png",
+      "file": "acceptance/ui-315/ui315-v2-light.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12511,7 +12511,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-315/ui316-slim-bar.png",
+      "file": "acceptance/ui-315/ui316-slim-bar.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12538,7 +12538,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-341/model-picker-check.png",
+      "file": "acceptance/ui-341/model-picker-check.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12547,7 +12547,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-341/panel-motion.png",
+      "file": "acceptance/ui-341/panel-motion.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12556,7 +12556,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-341/restart-check.png",
+      "file": "acceptance/ui-341/restart-check.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12565,7 +12565,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-341/result-mode-rails-open.png",
+      "file": "acceptance/ui-341/result-mode-rails-open.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12592,7 +12592,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-341/ui341-welcome-noborder.png",
+      "file": "acceptance/ui-341/ui341-welcome-noborder.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12601,7 +12601,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-341/ui341-welcome-plain.png",
+      "file": "acceptance/ui-341/ui341-welcome-plain.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12610,7 +12610,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-341/ui341-welcome.png",
+      "file": "acceptance/ui-341/ui341-welcome.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12619,7 +12619,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-341/ui341-workspace.png",
+      "file": "acceptance/ui-341/ui341-workspace.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12637,7 +12637,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448-baseline-dark.png",
+      "file": "acceptance/ui-448/ui448-baseline-dark.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12646,7 +12646,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448-open-yield.png",
+      "file": "acceptance/ui-448/ui448-open-yield.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12655,7 +12655,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448-restored.png",
+      "file": "acceptance/ui-448/ui448-restored.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12673,7 +12673,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v10-same-basis-aligned.png",
+      "file": "acceptance/ui-448/ui448v10-same-basis-aligned.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12682,7 +12682,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v11-float-yield.png",
+      "file": "acceptance/ui-448/ui448v11-float-yield.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12691,7 +12691,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v11-pinned-no-yield.png",
+      "file": "acceptance/ui-448/ui448v11-pinned-no-yield.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12700,7 +12700,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v12-docked-inherited.png",
+      "file": "acceptance/ui-448/ui448v12-docked-inherited.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12709,7 +12709,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v12-float-narrow.png",
+      "file": "acceptance/ui-448/ui448v12-float-narrow.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12718,7 +12718,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v13-toolbar-toggle-docked.png",
+      "file": "acceptance/ui-448/ui448v13-toolbar-toggle-docked.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12727,7 +12727,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v13-toolbar-toggle-float.png",
+      "file": "acceptance/ui-448/ui448v13-toolbar-toggle-float.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12736,7 +12736,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v14-card-below-toggle.png",
+      "file": "acceptance/ui-448/ui448v14-card-below-toggle.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12745,7 +12745,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v14-coexist-composers.png",
+      "file": "acceptance/ui-448/ui448v14-coexist-composers.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12754,7 +12754,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v2-coexist-summary.png",
+      "file": "acceptance/ui-448/ui448v2-coexist-summary.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12763,7 +12763,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v2-open-bottom-half.png",
+      "file": "acceptance/ui-448/ui448v2-open-bottom-half.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12781,7 +12781,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v3-independent-empty-slim.png",
+      "file": "acceptance/ui-448/ui448v3-independent-empty-slim.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12790,7 +12790,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v3-probe-e2e.png",
+      "file": "acceptance/ui-448/ui448v3-probe-e2e.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12799,7 +12799,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v4-flush-font-match.png",
+      "file": "acceptance/ui-448/ui448v4-flush-font-match.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12808,7 +12808,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v4-model-menu.png",
+      "file": "acceptance/ui-448/ui448v4-model-menu.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12817,7 +12817,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v5-persistent-content-fit.png",
+      "file": "acceptance/ui-448/ui448v5-persistent-content-fit.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12826,7 +12826,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v6-handle-always-card-below.png",
+      "file": "acceptance/ui-448/ui448v6-handle-always-card-below.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12844,7 +12844,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v7-open-below-icon.png",
+      "file": "acceptance/ui-448/ui448v7-open-below-icon.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12853,7 +12853,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v8-shared-rail.png",
+      "file": "acceptance/ui-448/ui448v8-shared-rail.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -12862,7 +12862,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-448/ui448v9-narrow-window-aligned.png",
+      "file": "acceptance/ui-448/ui448v9-narrow-window-aligned.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13051,7 +13051,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-552/ui552-checkpoint-dialog-dark.png",
+      "file": "acceptance/ui-552/ui552-checkpoint-dialog-dark.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13060,7 +13060,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-552/ui552-checkpoint-dialog-light.png",
+      "file": "acceptance/ui-552/ui552-checkpoint-dialog-light.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13087,7 +13087,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-552/ui552-full-access-dark.png",
+      "file": "acceptance/ui-552/ui552-full-access-dark.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13096,7 +13096,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-552/ui552-full-access-light.png",
+      "file": "acceptance/ui-552/ui552-full-access-light.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13105,7 +13105,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-552/ui552-loop-card-dark.png",
+      "file": "acceptance/ui-552/ui552-loop-card-dark.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13114,7 +13114,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-552/ui552-loop-card-light.png",
+      "file": "acceptance/ui-552/ui552-loop-card-light.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13123,7 +13123,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-552/ui552-policy-card-dark.png",
+      "file": "acceptance/ui-552/ui552-policy-card-dark.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13132,7 +13132,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-552/ui552-policy-card-light.png",
+      "file": "acceptance/ui-552/ui552-policy-card-light.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13141,7 +13141,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-552/ui552-question-card-dark.png",
+      "file": "acceptance/ui-552/ui552-question-card-dark.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13150,7 +13150,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-552/ui552-question-card-light.png",
+      "file": "acceptance/ui-552/ui552-question-card-light.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13195,7 +13195,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-553/ui553-limit-notice-dark.png",
+      "file": "acceptance/ui-553/ui553-limit-notice-dark.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13204,7 +13204,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-553/ui553-limit-notice-light.png",
+      "file": "acceptance/ui-553/ui553-limit-notice-light.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13213,7 +13213,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-553/ui553-mention-menu-dark-revisit.png",
+      "file": "acceptance/ui-553/ui553-mention-menu-dark-revisit.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13222,7 +13222,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-553/ui553-mention-menu-dark.png",
+      "file": "acceptance/ui-553/ui553-mention-menu-dark.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13231,7 +13231,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-553/ui553-mention-menu-light.png",
+      "file": "acceptance/ui-553/ui553-mention-menu-light.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13348,7 +13348,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/d2-refactor/workspace-after-readable.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/d2-refactor/workspace-after-readable.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13357,7 +13357,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/d2-refactor/workspace-after.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/d2-refactor/workspace-after.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13366,7 +13366,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/d2-refactor/workspace-before.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/d2-refactor/workspace-before.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13384,7 +13384,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/d2/ui-d2-geometry-element.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/d2/ui-d2-geometry-element.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13447,7 +13447,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/d4/ui-d4-a11y-live.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/d4/ui-d4-a11y-live.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13501,7 +13501,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-after.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-after.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13510,7 +13510,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-after2.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-after2.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13519,7 +13519,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-after3.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-after3.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13528,7 +13528,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-after4.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-after4.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13537,7 +13537,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-before.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-before.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13546,7 +13546,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-desktop.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-desktop.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13555,7 +13555,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-ia-expanded.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-ia-expanded.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13564,7 +13564,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-ia1.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-ia1.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13573,7 +13573,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-ia2.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-ia2.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13582,7 +13582,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-import.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-import.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13591,7 +13591,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-maintenance.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-maintenance.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13600,7 +13600,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v10.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v10.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13609,7 +13609,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v11.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v11.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13618,7 +13618,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v12.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v12.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13627,7 +13627,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v13.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v13.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13636,7 +13636,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v14.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v14.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13645,7 +13645,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v15.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v15.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13654,7 +13654,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v16.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v16.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13663,7 +13663,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v17.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v17.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13672,7 +13672,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v18.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v18.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13681,7 +13681,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v2.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v2.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13690,7 +13690,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v20.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v20.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13699,7 +13699,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v21.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v21.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13708,7 +13708,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v22.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v22.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13717,7 +13717,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v3.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v3.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13726,7 +13726,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v4.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v4.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13735,7 +13735,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v5.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v5.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13744,7 +13744,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v6.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v6.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13753,7 +13753,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v7.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v7.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13762,7 +13762,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v8.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v8.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13771,7 +13771,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v9.png",
+      "file": "acceptance/ui-design-assessment-2026-11-11/settings-redesign/settings-v9.webp",
       "assertedBy": [
         "test/ui-design-program.test.mjs"
       ],
@@ -13780,7 +13780,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/1/ui499-gen-defaults.png",
+      "file": "acceptance/ui-proxy-review/1/ui499-gen-defaults.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13789,7 +13789,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/1/ui499-settings.png",
+      "file": "acceptance/ui-proxy-review/1/ui499-settings.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13798,7 +13798,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/1/ui504-cost-cap.png",
+      "file": "acceptance/ui-proxy-review/1/ui504-cost-cap.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13807,7 +13807,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/1/ui506-skills-badges.png",
+      "file": "acceptance/ui-proxy-review/1/ui506-skills-badges.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13816,7 +13816,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/1/ui507-skill-detail.png",
+      "file": "acceptance/ui-proxy-review/1/ui507-skill-detail.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13825,7 +13825,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/1/ui507-skill-disabled.png",
+      "file": "acceptance/ui-proxy-review/1/ui507-skill-disabled.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13834,7 +13834,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/2/ui498-509-guard-card.png",
+      "file": "acceptance/ui-proxy-review/2/ui498-509-guard-card.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13843,7 +13843,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/2/ui498-no-card-fallback.png",
+      "file": "acceptance/ui-proxy-review/2/ui498-no-card-fallback.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13852,7 +13852,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/2/ui509-arm-confirm.png",
+      "file": "acceptance/ui-proxy-review/2/ui509-arm-confirm.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13861,7 +13861,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/dbg/post-run.png",
+      "file": "acceptance/ui-proxy-review/dbg/post-run.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13897,7 +13897,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/ui496/ui496-after-cancel.png",
+      "file": "acceptance/ui-proxy-review/ui496/ui496-after-cancel.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13906,7 +13906,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/ui496/ui496-stop-visible.png",
+      "file": "acceptance/ui-proxy-review/ui496/ui496-stop-visible.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13915,7 +13915,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/ui501/dock-state.png",
+      "file": "acceptance/ui-proxy-review/ui501/dock-state.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13933,7 +13933,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/ui501/ui501-final-dbg.png",
+      "file": "acceptance/ui-proxy-review/ui501/ui501-final-dbg.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13942,7 +13942,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/ui501/ui501-graph-dbg.png",
+      "file": "acceptance/ui-proxy-review/ui501/ui501-graph-dbg.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13951,7 +13951,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/ui501/ui501-orchestration-graph.png",
+      "file": "acceptance/ui-proxy-review/ui501/ui501-orchestration-graph.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13969,7 +13969,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/ui502/ui502-after-fix.png",
+      "file": "acceptance/ui-proxy-review/ui502/ui502-after-fix.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13978,7 +13978,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/ui502/ui502-after-repair.png",
+      "file": "acceptance/ui-proxy-review/ui502/ui502-after-repair.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13987,7 +13987,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/ui502/ui502-final.png",
+      "file": "acceptance/ui-proxy-review/ui502/ui502-final.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -13996,7 +13996,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/ui502/ui502-genui-card.png",
+      "file": "acceptance/ui-proxy-review/ui502/ui502-genui-card.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -14014,7 +14014,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/ui503/ui503-selection-menu.png",
+      "file": "acceptance/ui-proxy-review/ui503/ui503-selection-menu.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -14023,7 +14023,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/ui503/ui503-selection-retry.png",
+      "file": "acceptance/ui-proxy-review/ui503/ui503-selection-retry.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],
@@ -14032,7 +14032,7 @@
       ]
     },
     {
-      "file": "acceptance/ui-proxy-review/ui503/ui503-viewer.png",
+      "file": "acceptance/ui-proxy-review/ui503/ui503-viewer.webp",
       "assertedBy": [
         "test/block351-assetization.test.mjs"
       ],

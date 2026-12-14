@@ -23,7 +23,7 @@
 [arch-cycles] PASS（12 存量环在册，无新环）
 ----- exit=0 -----
 ===== GATE quality:secret =====
-  [fixture] acceptance/block-105/p1-eslint-report.json — 模式 github_pat_classic
+  [fixture] acceptance/block-105/p1-eslint-report.json.gz — 模式 github_pat_classic
   [fixture] test/agent-tool-result.test.mjs — 模式 github_pat_classic
   [fixture] test/block405-l1-security.test.mjs — 模式 github_pat_classic
 [secret-scan] PASS

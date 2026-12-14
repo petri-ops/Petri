@@ -15,8 +15,8 @@
       "id": "p1_light_dark",
       "pass": true,
       "files": [
-        "ui200-codemirror-diff-light.png",
-        "ui200-codemirror-diff-dark.png"
+        "ui200-codemirror-diff-light.webp",
+        "ui200-codemirror-diff-dark.webp"
       ],
       "expectation": "P1-3"
     },

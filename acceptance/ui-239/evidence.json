@@ -18,8 +18,8 @@
     "commitFileFulltext.cmGutters": "13px"
   },
   "screenshots": [
-    "review-diff-light.png",
-    "review-fulltext-light.png"
+    "review-diff-light.webp",
+    "review-fulltext-light.webp"
   ],
   "result": "pass"
 }

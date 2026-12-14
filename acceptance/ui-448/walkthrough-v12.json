@@ -14,8 +14,8 @@
   },
   "redGreen": "fork 三契约（首开 fork+持久化/已有不重复/主空不 fork）+ docked 变体契约 → 28/28 绿；前端全量 155 文件/1246 用例 0 红；tsc 0；eslint 0 error",
   "screenshots": [
-    "ui448v12-docked-inherited.png（宽窗：右轨堆叠+继承记录 38 条）",
-    "ui448v12-float-narrow.png（窄窗：悬浮+继承记录）"
+    "ui448v12-docked-inherited.webp（宽窗：右轨堆叠+继承记录 38 条）",
+    "ui448v12-float-narrow.webp（窄窗：悬浮+继承记录）"
   ],
   "honestBoundaries": [
     "fork 出的侧聊会话是真实项目会话（会出现在左栏列表），与「创建分支」同一机制",

@@ -28,7 +28,7 @@
         ],
         "url": "/project/p_mwnkhuj2_okzh"
       },
-      "file": "e01-step1-first-screen.png",
+      "file": "e01-step1-first-screen.webp",
       "note": "reload 等价冷启动（dev 会话已在跑，如实标注）"
     },
     {
@@ -43,7 +43,7 @@
         "h1": ""
       },
       "pass": false,
-      "file": "e01-step2-projects.png",
+      "file": "e01-step2-projects.webp",
       "criterion": "≤3 点击"
     },
     {
@@ -59,7 +59,7 @@
         "bodySample": "工作台|新建任务|扩展|知识空间|项目|UI-710 FIXTURE 20261119|新对话|刚刚|新对话|1分|新对话|2分|新对话|3分|新对话|2小时|stall-508-live|BLOCK463-LIVE|agent-live-"
       },
       "surfaceKind": "右栏 tab（非路由页）如实记录",
-      "file": "e01-step3-review.png",
+      "file": "e01-step3-review.webp",
       "criterion": "≤3 点击且能说明是路由页还是右栏 tab"
     },
     {
@@ -75,7 +75,7 @@
         "activeTab": "MCP 服务"
       },
       "pass": true,
-      "file": "e01-step4-mcp-shelf.png",
+      "file": "e01-step4-mcp-shelf.webp",
       "criterion": "≤3 点击"
     },
     {
@@ -93,7 +93,7 @@
         "bodySample": "50|返回|恢复「快捷键」默认|▾ 高级|1|快捷键|命令键位与冲突||当前：快捷键 · 命令键位与冲突||快捷键||应用级命令的键位、冲突提示与恢复默认；就近"
       },
       "pass": true,
-      "file": "e01-step5-shortcuts.png",
+      "file": "e01-step5-shortcuts.webp",
       "criterion": "≤3 点击可达设置节（快捷键节经搜索直达；编辑态交互留给真人）"
     },
     {
@@ -154,7 +154,7 @@
         "id": "UI-695",
         "item": "模型快捷配置 + run 级折叠",
         "evidence": "模型菜单在开，就地项读数=deepseek-flash|当前使用 · 1M 上下文",
-        "file": "e02-ui695-model-menu.png",
+        "file": "e02-ui695-model-menu.webp",
         "note": "run 级折叠腿需多轮工具 run（留待真实任务，如实标注）"
       },
       {

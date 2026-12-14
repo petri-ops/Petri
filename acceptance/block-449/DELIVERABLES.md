@@ -37,7 +37,7 @@
 | S5 决策日志 | `s5-decision-log.json`（9 条决策 + 2 条降级 + jev×0 双数字） |
 | 收口笔录 | `CLOSEOUT.md` |
 | T1 证据 | `evidence/t1-test-changed.log` `evidence/t1-red-clearing.json` |
-| T2 证据 | `evidence/t2-flow-run{1..6}.log` `evidence/t2-live-resume.json` `evidence/dev-verify/m7-longtask-resume-live-darwin.json` `evidence/dev-verify/m7-longtask-resume-live.png` |
+| T2 证据 | `evidence/t2-flow-run{1..6}.log` `evidence/t2-live-resume.json` `evidence/dev-verify/m7-longtask-resume-live-darwin.json` `evidence/dev-verify/m7-longtask-resume-live.webp` |
 | T3 证据 | `evidence/t3-closeout-full-run{1,2,3}.log` `evidence/t3-closeout-readings.json` |
 | 自核脚本 | `evidence/verify-deliverables.mjs`（`node acceptance/block-449/evidence/verify-deliverables.mjs`） |
 

@@ -14,8 +14,8 @@
     "darkTheme.preview/inline/pre": "13px/12px/13px (同 token, 暗色抽查)"
   },
   "screenshots": [
-    "workspace-markdown-preview-light.png",
-    "workspace-markdown-preview-dark.png"
+    "workspace-markdown-preview-light.webp",
+    "workspace-markdown-preview-dark.webp"
   ],
   "result": "pass"
 }

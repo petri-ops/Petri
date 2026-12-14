@@ -150,7 +150,7 @@ function startMock() {
   }
 
   const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
-  const shotPath = path.join(OUT, 'stall-classification.png');
+  const shotPath = path.join(OUT, 'stall-classification.webp');
   fs.writeFileSync(shotPath, Buffer.from(shot.result?.data || '', 'base64'));
 
   const results = [
@@ -166,7 +166,7 @@ function startMock() {
     observedExtra: { genericUnknownBanner: Boolean(snap?.genericUi), note: 'mock 终态叠加的通用 UNKNOWN 横幅，非 UI-711 范围；本腿只断言 STALL 文案在场且无误导 Python 文案。' },
     target: page.url,
     upstreamError: STALL_MESSAGE,
-    screenshot: 'acceptance/ui-711-live/stall-classification.png',
+    screenshot: 'acceptance/ui-711-live/stall-classification.webp',
     results,
     ok: results.every((r) => r.pass),
   };

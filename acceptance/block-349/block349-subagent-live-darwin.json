@@ -62,7 +62,7 @@
     {
       "name": "T8_screenshots",
       "pass": true,
-      "detail": "timeline=acceptance/block-349/block349-subagent-timeline.png summary=acceptance/block-349/block349-subagent-summary.png"
+      "detail": "timeline=acceptance/block-349/block349-subagent-timeline.webp summary=acceptance/block-349/block349-subagent-summary.webp"
     }
   ],
   "allPass": true,

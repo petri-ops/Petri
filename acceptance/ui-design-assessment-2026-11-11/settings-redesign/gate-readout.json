@@ -63,31 +63,31 @@
   },
   "humanEye": "pending_human_eye — 质感属观感维度，需用户验收签字；静态门禁只能保证体系一致性（token/断点/对比度/结构）",
   "evidenceFiles": [
-    "settings-before.png",
-    "settings-after4.png",
-    "settings-v2.png",
-    "settings-v3.png",
-    "settings-v6.png",
-    "settings-v7.png",
-    "settings-v8.png",
-    "settings-v9.png",
-    "settings-v10.png",
-    "settings-v11.png",
-    "settings-v12.png",
-    "settings-import.png",
-    "settings-v13.png",
-    "settings-v14.png",
-    "settings-v15.png",
-    "settings-v16.png",
-    "settings-v17.png",
-    "settings-v18.png",
-    "settings-ia1.png",
-    "settings-ia2.png",
-    "settings-v20.png",
-    "settings-v21.png",
-    "settings-v22.png",
-    "settings-desktop.png",
-    "settings-maintenance.png",
+    "settings-before.webp",
+    "settings-after4.webp",
+    "settings-v2.webp",
+    "settings-v3.webp",
+    "settings-v6.webp",
+    "settings-v7.webp",
+    "settings-v8.webp",
+    "settings-v9.webp",
+    "settings-v10.webp",
+    "settings-v11.webp",
+    "settings-v12.webp",
+    "settings-import.webp",
+    "settings-v13.webp",
+    "settings-v14.webp",
+    "settings-v15.webp",
+    "settings-v16.webp",
+    "settings-v17.webp",
+    "settings-v18.webp",
+    "settings-ia1.webp",
+    "settings-ia2.webp",
+    "settings-v20.webp",
+    "settings-v21.webp",
+    "settings-v22.webp",
+    "settings-desktop.webp",
+    "settings-maintenance.webp",
     "gate-readout.json"
   ],
   "g0Note": "G0 开发期常态 · 不外推 packaged/Provider/GA",
@@ -108,8 +108,8 @@
       "smCount": 6
     },
     "screenshots": [
-      "settings-v2.png",
-      "settings-v3.png"
+      "settings-v2.webp",
+      "settings-v3.webp"
     ]
   },
   "v3Feedback": {
@@ -134,8 +134,8 @@
     },
     "layoutInvariant": "code-size 675→672 行 / 33719→33616 字节（锚点下降后重打，非放宽）",
     "screenshots": [
-      "settings-v6.png",
-      "settings-v7.png"
+      "settings-v6.webp",
+      "settings-v7.webp"
     ]
   },
   "v4Feedback": {
@@ -153,7 +153,7 @@
       "lines": "顶栏底边 1 条 + 控件边框（搜索框/输入框）"
     },
     "screenshots": [
-      "settings-v8.png"
+      "settings-v8.webp"
     ]
   },
   "v5Feedback": {
@@ -173,9 +173,9 @@
       "navWidth": 264
     },
     "screenshots": [
-      "settings-v9.png",
-      "settings-v10.png",
-      "settings-v11.png"
+      "settings-v9.webp",
+      "settings-v10.webp",
+      "settings-v11.webp"
     ]
   },
   "v6Feedback": {
@@ -199,8 +199,8 @@
       "zIndex": "裸 `z-index: 2` → `var(--petri-z-sticky)`"
     },
     "screenshots": [
-      "settings-v12.png",
-      "settings-import.png"
+      "settings-v12.webp",
+      "settings-import.webp"
     ]
   },
   "v7Feedback": {
@@ -223,8 +223,8 @@
       "margin": "14px 14px 14px 0"
     },
     "screenshots": [
-      "settings-v13.png",
-      "settings-v14.png"
+      "settings-v13.webp",
+      "settings-v14.webp"
     ]
   },
   "v8Feedback": {
@@ -243,7 +243,7 @@
       "aligned": true
     },
     "screenshots": [
-      "settings-v15.png"
+      "settings-v15.webp"
     ]
   },
   "v9Feedback": {
@@ -272,8 +272,8 @@
       "headerHeight": 56
     },
     "screenshots": [
-      "settings-v16.png",
-      "settings-v17.png"
+      "settings-v16.webp",
+      "settings-v17.webp"
     ]
   },
   "v10Feedback": {
@@ -293,7 +293,7 @@
     },
     "tradeoff": "标题不再吸顶（滚动会随内容滚走）——这是为了消除遮挡。若需要固定标题条，应在卡片内做独立的非滚动头（需 DOM 改动），而不是给 section 标题上 sticky。",
     "screenshots": [
-      "settings-v18.png"
+      "settings-v18.webp"
     ]
   },
   "iaAudit": {
@@ -393,9 +393,9 @@
       "分区清单冻结测试按有意变更重打 10→13 并写明理由"
     ],
     "screenshots": [
-      "settings-ia1.png",
-      "settings-ia2.png",
-      "settings-ia-expanded.png"
+      "settings-ia1.webp",
+      "settings-ia2.webp",
+      "settings-ia-expanded.webp"
     ]
   },
   "v11Feedback": {
@@ -414,7 +414,7 @@
     },
     "note": "底色与描边沿用 `global-page.module.css` 的 `.backBtn` 原生 `background: var(--petri-surface)` + `border-card`，与本页控件同族，未新增颜色",
     "screenshots": [
-      "settings-v20.png"
+      "settings-v20.webp"
     ]
   },
   "iconRemap": {
@@ -438,7 +438,7 @@
     },
     "uniqueness": "13 个 icon 名互不相同",
     "screenshots": [
-      "settings-v21.png"
+      "settings-v21.webp"
     ]
   },
   "layoutRefactor": {
@@ -509,9 +509,9 @@
       }
     ],
     "screenshots": [
-      "settings-v22.png",
-      "settings-desktop.png",
-      "settings-maintenance.png"
+      "settings-v22.webp",
+      "settings-desktop.webp",
+      "settings-maintenance.webp"
     ]
   }
 }

@@ -22,7 +22,7 @@
       "assertion": "focus_ring_observable",
       "detail": "focus_ring_not_observable: outlineStyle=\"none\", outlineWidth=\"2.5px\" — 登记为 H-06 人眼/独立切片补腿，不冒充通过"
     },
-    "evidence": ["acceptance/ui-design-assessment-2026-11-11/d4/ui-d4-a11y-live-darwin.json", "acceptance/ui-design-assessment-2026-11-11/d4/ui-d4-a11y-live.png"],
+    "evidence": ["acceptance/ui-design-assessment-2026-11-11/d4/ui-d4-a11y-live-darwin.json", "acceptance/ui-design-assessment-2026-11-11/d4/ui-d4-a11y-live.webp"],
     "honestDegradation": ["截图为全页 PNG 非元素级裁剪", "aria live region 当次仅 1 处（欢迎页面，非工作区全量）", "DOM/ARIA 读数通过 ≠ 人眼验收通过"]
   },
   "stateMatrix": {

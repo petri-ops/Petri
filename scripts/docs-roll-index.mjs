@@ -246,7 +246,7 @@ async function main() {
   const report = await rollDocsIndex({ rootDir, keepMonth, write: !check });
   const tag = check ? '[check]' : '[roll]';
   if (report.aligned) {
-    console.log(`${tag} 已是对齐状态：当月 ${report.keptEntries} 条全保留，无待迁移条目`);
+    console.log(`${tag} 已是对齐状态：当月 ${report.keptEntries} 条全保留，无待迁移条目；索引注册 ${report.indexesRegistered}，当月保留 ${report.keptEntries}，无日期留置 ${report.undatedEntries}${check ? '（预览未写入）' : ''}`);
     return;
   }
   console.log(`${tag} keepMonth=${report.keepMonth} 迁移 ${report.movedEntries} 条 → ${report.movedMonths.map((m) => indexFileFor(m)).join(', ')}`);

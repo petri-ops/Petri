@@ -167,7 +167,7 @@ status: completed
 | 项 | 结论 |
 | --- | --- |
 | **C-33** | **销号**：重开条件已满足并复跑；`skills:check` 保持**报告级**（没有 pack 的机器不应无法收口），本机现为 PASS；本仓只做"承认位置 + 货架如实"，不写插件 stub。A/B/C 的"激活范围"裁决随之失效（插件包是外部资产，不在本仓硬造）。 |
-| **UI-527** | 维持 `verified` 并补 pack-present 证据：9223 复探 **2/2**；截图 `acceptance/block-211/ui527-skills-shelf-pack-present.png` 显示三卡真实三态（标准差异表达=依赖可用；GO 富集/标准单细胞=缺依赖）。 |
+| **UI-527** | 维持 `verified` 并补 pack-present 证据：9223 复探 **2/2**；截图 `acceptance/block-211/ui527-skills-shelf-pack-present.webp` 显示三卡真实三态（标准差异表达=依赖可用；GO 富集/标准单细胞=缺依赖）。 |
 | **UI-526** | 根因从「pack 缺失」更正为「**R 运行时未安装**」：`GET /api/runtime/status` 实测 `r.installed=false`（Python 可用），pack 内插件全为 R ⇒ 无 R 就无产物。保持 `in_progress`；重开=R 运行时安装后跑一次 demo 分析并看结果页徽标。 |
 | **lint 净收缩** | 当前 `eslint-suppressions.json` **318** 条、warnings **1824**（原目标 2153→≤2145 已满足）；本批不再强行降债。 |
 | **休眠插件激活** | 随 C-33 复看关闭：pack 到位后货架按真实依赖显示三态，不再需要"激活裁决"；休眠项仍休眠但不再冒充可用。 |

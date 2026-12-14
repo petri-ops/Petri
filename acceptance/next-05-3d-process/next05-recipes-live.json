@@ -9,24 +9,24 @@
       "path": "model3d/recipes/box-enclosure.scene3d.json",
       "outputs": [
         {
-          "path": "model3d/runs/m3d-mvtscrr5-502yf7/front.png",
-          "sha256": "126e55c898c0901e08ffe982f1f19a04ac6cf7f01e593a8c1be6c08c96774f1e",
-          "bytes": 323816
+          "path": "model3d/runs/m3d-mvtscrr5-502yf7/front.webp",
+          "sha256": "bc3f1692d55637bbf42e093a7ecefaf3f0a76877667eac9ad29acefb9c7d0a7f",
+          "bytes": 2756
         },
         {
-          "path": "model3d/runs/m3d-mvtscrr5-502yf7/top.png",
-          "sha256": "2542e236a09f6f4b274eccda5795402a1f98224567dcbad3d1d54b2c42d4cbcd",
-          "bytes": 368712
+          "path": "model3d/runs/m3d-mvtscrr5-502yf7/top.webp",
+          "sha256": "dcf9b6dd1435575710c2c5d44458ab3fc1775abc283c65dfdc755e4c666e0bb5",
+          "bytes": 2982
         },
         {
-          "path": "model3d/runs/m3d-mvtscrr5-502yf7/side.png",
-          "sha256": "654754232e2ed1ce969b58fd71d455a31654782e38c5104e13231fec774863f0",
-          "bytes": 311252
+          "path": "model3d/runs/m3d-mvtscrr5-502yf7/side.webp",
+          "sha256": "6745eb3f369bcbbeffde7d14b21bd395131a8d6ce319124a684ed922c176dc45",
+          "bytes": 2938
         },
         {
-          "path": "model3d/runs/m3d-mvtscrr5-502yf7/iso.png",
-          "sha256": "855457b175b45bac18032be55d6a98f0daeee03f5923205cdcc293461c6d9d2d",
-          "bytes": 434243
+          "path": "model3d/runs/m3d-mvtscrr5-502yf7/iso.webp",
+          "sha256": "91cbe4c6bb4cc39c82039390ae1ea827388cf3784abfd717ae637bce229b1804",
+          "bytes": 5030
         },
         {
           "path": "model3d/runs/m3d-mvtscrr5-502yf7/scene.glb",
@@ -97,24 +97,24 @@
       "path": "model3d/recipes/bracket.scene3d.json",
       "outputs": [
         {
-          "path": "model3d/runs/m3d-mvtscsth-u6tfs0/front.png",
-          "sha256": "b66d680c195adddd338965e6c6f8e1530d3d0b4f556a379a3fd72e465e2e00c6",
-          "bytes": 371502
+          "path": "model3d/runs/m3d-mvtscsth-u6tfs0/front.webp",
+          "sha256": "c6d3c2791f3d89760b4d01ead4917b88013dae1bb4cd01851679188a49d987d8",
+          "bytes": 3954
         },
         {
-          "path": "model3d/runs/m3d-mvtscsth-u6tfs0/top.png",
-          "sha256": "d7b4296050322314a6d0fd0738cc899eb017b5f0706d8336851367dbe75c704f",
-          "bytes": 359236
+          "path": "model3d/runs/m3d-mvtscsth-u6tfs0/top.webp",
+          "sha256": "061ee14c52ab91cf2613a8bac96a5de620483f55500f45afb708c43e7c239252",
+          "bytes": 3722
         },
         {
-          "path": "model3d/runs/m3d-mvtscsth-u6tfs0/side.png",
-          "sha256": "cb7649b6ab789be387323ec8c8c0c56425b816d3eb27123c7bf8abbd178a77be",
-          "bytes": 301747
+          "path": "model3d/runs/m3d-mvtscsth-u6tfs0/side.webp",
+          "sha256": "f9beef4859892823b878ac44f48e139b7a3bb20d1a319d824d68ac89d8ed9c18",
+          "bytes": 3132
         },
         {
-          "path": "model3d/runs/m3d-mvtscsth-u6tfs0/iso.png",
-          "sha256": "bf381400b93f576e05ddfe0f08d1f4cc962090d2548b3ef4d0b1365a841d020d",
-          "bytes": 469619
+          "path": "model3d/runs/m3d-mvtscsth-u6tfs0/iso.webp",
+          "sha256": "5a0d654040d9cdeb76e114aa4413ba448487e0d86b3611a84ba9fe464e9e7cdd",
+          "bytes": 5804
         },
         {
           "path": "model3d/runs/m3d-mvtscsth-u6tfs0/scene.glb",
@@ -190,24 +190,24 @@
       "path": "model3d/recipes/room-layout.scene3d.json",
       "outputs": [
         {
-          "path": "model3d/runs/m3d-mvtsctwb-6wqfxo/front.png",
-          "sha256": "1424911cb0d08b8afb5f546f6840f17d38fd3162645463812ef5b1edf3b6526d",
-          "bytes": 275409
+          "path": "model3d/runs/m3d-mvtsctwb-6wqfxo/front.webp",
+          "sha256": "1faa023b08a965a5631bc74be0ec380654b6c87d0a58a9774e00c58d466537b5",
+          "bytes": 2314
         },
         {
-          "path": "model3d/runs/m3d-mvtsctwb-6wqfxo/top.png",
-          "sha256": "bc65363bf9db9245ebd54f4fe631be3b397158003bb19896c16c96f1e851334f",
-          "bytes": 275409
+          "path": "model3d/runs/m3d-mvtsctwb-6wqfxo/top.webp",
+          "sha256": "1faa023b08a965a5631bc74be0ec380654b6c87d0a58a9774e00c58d466537b5",
+          "bytes": 2314
         },
         {
-          "path": "model3d/runs/m3d-mvtsctwb-6wqfxo/side.png",
-          "sha256": "7c0a33e725ac6e8d8998df0628c9d22c4e2b1e23d3849a918a25680a2bfe91c9",
-          "bytes": 275409
+          "path": "model3d/runs/m3d-mvtsctwb-6wqfxo/side.webp",
+          "sha256": "1faa023b08a965a5631bc74be0ec380654b6c87d0a58a9774e00c58d466537b5",
+          "bytes": 2314
         },
         {
-          "path": "model3d/runs/m3d-mvtsctwb-6wqfxo/iso.png",
-          "sha256": "7c0a33e725ac6e8d8998df0628c9d22c4e2b1e23d3849a918a25680a2bfe91c9",
-          "bytes": 275409
+          "path": "model3d/runs/m3d-mvtsctwb-6wqfxo/iso.webp",
+          "sha256": "1faa023b08a965a5631bc74be0ec380654b6c87d0a58a9774e00c58d466537b5",
+          "bytes": 2314
         },
         {
           "path": "model3d/runs/m3d-mvtsctwb-6wqfxo/scene.glb",
@@ -283,24 +283,24 @@
       "path": "model3d/recipes/experiment-rig.scene3d.json",
       "outputs": [
         {
-          "path": "model3d/runs/m3d-mvtscuyr-9nsyx8/front.png",
-          "sha256": "0d66bdaa80b595251148a03af5f434f2b24796c3133b3903610db2880aa928cb",
-          "bytes": 275409
+          "path": "model3d/runs/m3d-mvtscuyr-9nsyx8/front.webp",
+          "sha256": "1faa023b08a965a5631bc74be0ec380654b6c87d0a58a9774e00c58d466537b5",
+          "bytes": 2314
         },
         {
-          "path": "model3d/runs/m3d-mvtscuyr-9nsyx8/top.png",
-          "sha256": "c86ef4981fd460866e12eddeb862f6cfdb15299c63841d858b95bca7ee429254",
-          "bytes": 275409
+          "path": "model3d/runs/m3d-mvtscuyr-9nsyx8/top.webp",
+          "sha256": "1faa023b08a965a5631bc74be0ec380654b6c87d0a58a9774e00c58d466537b5",
+          "bytes": 2314
         },
         {
-          "path": "model3d/runs/m3d-mvtscuyr-9nsyx8/side.png",
-          "sha256": "c86ef4981fd460866e12eddeb862f6cfdb15299c63841d858b95bca7ee429254",
-          "bytes": 275409
+          "path": "model3d/runs/m3d-mvtscuyr-9nsyx8/side.webp",
+          "sha256": "1faa023b08a965a5631bc74be0ec380654b6c87d0a58a9774e00c58d466537b5",
+          "bytes": 2314
         },
         {
-          "path": "model3d/runs/m3d-mvtscuyr-9nsyx8/iso.png",
-          "sha256": "c86ef4981fd460866e12eddeb862f6cfdb15299c63841d858b95bca7ee429254",
-          "bytes": 275409
+          "path": "model3d/runs/m3d-mvtscuyr-9nsyx8/iso.webp",
+          "sha256": "1faa023b08a965a5631bc74be0ec380654b6c87d0a58a9774e00c58d466537b5",
+          "bytes": 2314
         },
         {
           "path": "model3d/runs/m3d-mvtscuyr-9nsyx8/scene.glb",
@@ -374,24 +374,24 @@
       "path": "model3d/recipes/from-table.scene3d.json",
       "outputs": [
         {
-          "path": "model3d/runs/m3d-mvtscw1m-95o2xe/front.png",
-          "sha256": "bb8be268b3d45a6cc63c00c56df8abcae33fce380229046f5bc0f55c9b894280",
-          "bytes": 302421
+          "path": "model3d/runs/m3d-mvtscw1m-95o2xe/front.webp",
+          "sha256": "bbc245d7a3437bb843536ddca3da7975a2979f0572d72a4e6d6b87ce84f6473a",
+          "bytes": 2694
         },
         {
-          "path": "model3d/runs/m3d-mvtscw1m-95o2xe/top.png",
-          "sha256": "c0d6990b3191821c182ec8015f02cd76f16ec01c6965436ef6b599726bb40a6d",
-          "bytes": 314791
+          "path": "model3d/runs/m3d-mvtscw1m-95o2xe/top.webp",
+          "sha256": "1e592e93912186fec95b4efe717cff4e54e69b3470f1971e3176d241a91d5e72",
+          "bytes": 2824
         },
         {
-          "path": "model3d/runs/m3d-mvtscw1m-95o2xe/side.png",
-          "sha256": "e6bb2006930371fc79e9d7d80fb55a40cad6cdee4da332b75b0443385dfcdcee",
-          "bytes": 286763
+          "path": "model3d/runs/m3d-mvtscw1m-95o2xe/side.webp",
+          "sha256": "9965cfb77c8f8590f1959bc1e8abbfd5912d229794833fa60ada22be43e6c8ef",
+          "bytes": 2448
         },
         {
-          "path": "model3d/runs/m3d-mvtscw1m-95o2xe/iso.png",
-          "sha256": "20080987b1cac7d8009bde8ac0ecb9135be555fa85974b70997c41ecbb3a33d5",
-          "bytes": 384616
+          "path": "model3d/runs/m3d-mvtscw1m-95o2xe/iso.webp",
+          "sha256": "20ff8af22e8af1fb0e52955200dd89d78646ac6c6d3e1edc2f7b60dc8e499261",
+          "bytes": 4718
         },
         {
           "path": "model3d/runs/m3d-mvtscw1m-95o2xe/scene.glb",
@@ -495,24 +495,24 @@
       "manifest": "model3d/runs/m3d-mvtscydr-cwu641/manifest.json",
       "outputs": [
         {
-          "path": "model3d/runs/m3d-mvtscydr-cwu641/front.png",
-          "sha256": "ed0bbad55345b3e479115ff4fffaa2e949647a283fc3959c15fec2e26da6ba47",
-          "bytes": 371502
+          "path": "model3d/runs/m3d-mvtscydr-cwu641/front.webp",
+          "sha256": "c6d3c2791f3d89760b4d01ead4917b88013dae1bb4cd01851679188a49d987d8",
+          "bytes": 3954
         },
         {
-          "path": "model3d/runs/m3d-mvtscydr-cwu641/top.png",
-          "sha256": "95c362374d83812fadf6fa1d993b639237920baf889276e01d317a487e848b59",
-          "bytes": 359236
+          "path": "model3d/runs/m3d-mvtscydr-cwu641/top.webp",
+          "sha256": "061ee14c52ab91cf2613a8bac96a5de620483f55500f45afb708c43e7c239252",
+          "bytes": 3722
         },
         {
-          "path": "model3d/runs/m3d-mvtscydr-cwu641/side.png",
-          "sha256": "25aff368759b81751c62cd1fbd33941ffb71d4e3b6d82ce96aae7fd1530c4ecd",
-          "bytes": 301747
+          "path": "model3d/runs/m3d-mvtscydr-cwu641/side.webp",
+          "sha256": "f9beef4859892823b878ac44f48e139b7a3bb20d1a319d824d68ac89d8ed9c18",
+          "bytes": 3132
         },
         {
-          "path": "model3d/runs/m3d-mvtscydr-cwu641/iso.png",
-          "sha256": "5756e95d12f059a36a38e0f5e4b91b873aa8e6fd72d7ee5ad9c032163b0d2f57",
-          "bytes": 469619
+          "path": "model3d/runs/m3d-mvtscydr-cwu641/iso.webp",
+          "sha256": "5a0d654040d9cdeb76e114aa4413ba448487e0d86b3611a84ba9fe464e9e7cdd",
+          "bytes": 5804
         },
         {
           "path": "model3d/runs/m3d-mvtscydr-cwu641/scene.glb",

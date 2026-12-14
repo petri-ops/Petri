@@ -31,10 +31,10 @@
     ]
   },
   "renders": {
-    "front": "D:\\1.WorkDir\\petri\\acceptance\\next-05-3d-process\\live-workspace\\project\\model3d\\runs\\m3d-mvtscrr5-502yf7\\front.png",
-    "top": "D:\\1.WorkDir\\petri\\acceptance\\next-05-3d-process\\live-workspace\\project\\model3d\\runs\\m3d-mvtscrr5-502yf7\\top.png",
-    "side": "D:\\1.WorkDir\\petri\\acceptance\\next-05-3d-process\\live-workspace\\project\\model3d\\runs\\m3d-mvtscrr5-502yf7\\side.png",
-    "iso": "D:\\1.WorkDir\\petri\\acceptance\\next-05-3d-process\\live-workspace\\project\\model3d\\runs\\m3d-mvtscrr5-502yf7\\iso.png"
+    "front": "D:\\1.WorkDir\\petri\\acceptance\\next-05-3d-process\\live-workspace\\project\\model3d\\runs\\m3d-mvtscrr5-502yf7\\front.webp",
+    "top": "D:\\1.WorkDir\\petri\\acceptance\\next-05-3d-process\\live-workspace\\project\\model3d\\runs\\m3d-mvtscrr5-502yf7\\top.webp",
+    "side": "D:\\1.WorkDir\\petri\\acceptance\\next-05-3d-process\\live-workspace\\project\\model3d\\runs\\m3d-mvtscrr5-502yf7\\side.webp",
+    "iso": "D:\\1.WorkDir\\petri\\acceptance\\next-05-3d-process\\live-workspace\\project\\model3d\\runs\\m3d-mvtscrr5-502yf7\\iso.webp"
   },
   "exports": {
     "glb": "D:\\1.WorkDir\\petri\\acceptance\\next-05-3d-process\\live-workspace\\project\\model3d\\runs\\m3d-mvtscrr5-502yf7\\scene.glb",

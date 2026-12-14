@@ -144,8 +144,8 @@
     "截图为全页 PNG，非元素级裁剪；右栏在 emulation 过程中被响应式收起，故 After 截图未含右栏"
   ],
   "evidenceFiles": [
-    "workspace-before.png",
-    "workspace-after.png",
+    "workspace-before.webp",
+    "workspace-after.webp",
     "gate-readout.json"
   ],
   "g0Note": "G0 开发期常态 · 不外推 packaged/Provider/GA",

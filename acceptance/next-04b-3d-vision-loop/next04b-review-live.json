@@ -26,10 +26,10 @@
     "sceneHash": "57aed73ec5e56626c3b75619dea101af873bd9674eb7a05894717b6e2e524fbd",
     "renderOutDir": "model3d/runs/m3d-mvtpp89k-kgwfko",
     "renders": {
-      "front": "model3d/runs/m3d-mvtpp89k-kgwfko/front.png",
-      "top": "model3d/runs/m3d-mvtpp89k-kgwfko/top.png",
-      "side": "model3d/runs/m3d-mvtpp89k-kgwfko/side.png",
-      "iso": "model3d/runs/m3d-mvtpp89k-kgwfko/iso.png"
+      "front": "model3d/runs/m3d-mvtpp89k-kgwfko/front.webp",
+      "top": "model3d/runs/m3d-mvtpp89k-kgwfko/top.webp",
+      "side": "model3d/runs/m3d-mvtpp89k-kgwfko/side.webp",
+      "iso": "model3d/runs/m3d-mvtpp89k-kgwfko/iso.webp"
     },
     "mesh": {
       "objects": 2,
@@ -92,10 +92,10 @@
     "sceneHash": "57aed73ec5e56626c3b75619dea101af873bd9674eb7a05894717b6e2e524fbd",
     "renderOutDir": "model3d/runs/m3d-mvtpp99r-bc2mg1",
     "renders": {
-      "front": "model3d/runs/m3d-mvtpp99r-bc2mg1/front.png",
-      "top": "model3d/runs/m3d-mvtpp99r-bc2mg1/top.png",
-      "side": "model3d/runs/m3d-mvtpp99r-bc2mg1/side.png",
-      "iso": "model3d/runs/m3d-mvtpp99r-bc2mg1/iso.png"
+      "front": "model3d/runs/m3d-mvtpp99r-bc2mg1/front.webp",
+      "top": "model3d/runs/m3d-mvtpp99r-bc2mg1/top.webp",
+      "side": "model3d/runs/m3d-mvtpp99r-bc2mg1/side.webp",
+      "iso": "model3d/runs/m3d-mvtpp99r-bc2mg1/iso.webp"
     },
     "mesh": {
       "objects": 2,

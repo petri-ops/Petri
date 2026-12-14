@@ -3,7 +3,7 @@
   "title": "执行记录内联手风琴（摘要条就地向下展开；ToolActivityDock 精简为后台进程浮窗）",
   "date": "2026-09-02",
   "environment": "dev Electron CDP 9222（Vite dev bundle HMR），会话「系统环境验证报告」（真实历史 6 项工具活动）",
-  "screenshots": ["01-inline-expanded.png", "02-collapsed-clean.png", "03-in-message-body.png", "04-time-in-actions-row.png"],
+  "screenshots": ["01-inline-expanded.webp", "02-collapsed-clean.webp", "03-in-message-body.webp", "04-time-in-actions-row.webp"],
   "increment": {
     "feedback": "摘要条应该放在agent图标之下，不然让人有一种和此次agent回复无关的感觉；摘要条中增加任务耗时",
     "change": "摘要条移入 sc-msg-body 首元素（agent 图标之下）；完成态摘要显式携带 耗时 标签",

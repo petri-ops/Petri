@@ -39,8 +39,8 @@
   "evidence_files": [
     "acceptance/ui-268/01-thumb-on-track.png",
     "acceptance/ui-268/02-track-line.png",
-    "acceptance/ui-268/03-viewport-full.png",
-    "acceptance/ui-268/04-gap-18px.png"
+    "acceptance/ui-268/03-viewport-full.webp",
+    "acceptance/ui-268/04-gap-18px.webp"
   ],
   "notes": "Page.captureScreenshot 的 clip 在本环境（Electron dpr≈1.389）坐标单位与 CSS px 不一致，clip 截图不可用；证据改用全页截图 + sips 裁剪放大。fixed 探针标定确认全页截图坐标正确。G0 开发期常态 · 不外推 packaged / Provider / GA。",
   "status": "verified"

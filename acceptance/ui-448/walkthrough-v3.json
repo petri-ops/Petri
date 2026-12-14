@@ -14,8 +14,8 @@
   },
   "redGreen": "SideChatDock 契约重构（独立会话持久化回读/初始 null/slimComposer 传参）5 红→29/29 绿；前端全量 155 文件/1238 用例 0 红；tsc 0；eslint 0 error（新 effect 触发 set-state-in-effect 增量以 key=projectId 重挂载方案根治，未放宽基线）",
   "screenshots": [
-    "ui448v3-independent-empty-slim.png（独立会话空态+slim composer+elevated 底色）",
-    "ui448v3-probe-e2e.png（探针端到端：独立线程回答+中栏不动）"
+    "ui448v3-independent-empty-slim.webp（独立会话空态+slim composer+elevated 底色）",
+    "ui448v3-probe-e2e.webp（探针端到端：独立线程回答+中栏不动）"
   ],
   "honestBoundaries": [
     "侧聊会话为真实项目会话，会出现在左栏项目会话列表（复用会话模型的固有面）",

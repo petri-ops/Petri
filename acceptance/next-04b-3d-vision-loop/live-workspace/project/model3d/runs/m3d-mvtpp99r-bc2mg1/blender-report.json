@@ -31,10 +31,10 @@
     ]
   },
   "renders": {
-    "front": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\live-workspace\\project\\model3d\\runs\\m3d-mvtpp99r-bc2mg1\\front.png",
-    "top": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\live-workspace\\project\\model3d\\runs\\m3d-mvtpp99r-bc2mg1\\top.png",
-    "side": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\live-workspace\\project\\model3d\\runs\\m3d-mvtpp99r-bc2mg1\\side.png",
-    "iso": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\live-workspace\\project\\model3d\\runs\\m3d-mvtpp99r-bc2mg1\\iso.png"
+    "front": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\live-workspace\\project\\model3d\\runs\\m3d-mvtpp99r-bc2mg1\\front.webp",
+    "top": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\live-workspace\\project\\model3d\\runs\\m3d-mvtpp99r-bc2mg1\\top.webp",
+    "side": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\live-workspace\\project\\model3d\\runs\\m3d-mvtpp99r-bc2mg1\\side.webp",
+    "iso": "D:\\1.WorkDir\\petri\\acceptance\\next-04b-3d-vision-loop\\live-workspace\\project\\model3d\\runs\\m3d-mvtpp99r-bc2mg1\\iso.webp"
   },
   "exports": {},
   "unsupported": []

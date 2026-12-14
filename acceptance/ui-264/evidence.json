@@ -40,10 +40,10 @@
     "dev Electron 启动需 PETRI_ELECTRON_USER_DATA_DIR + PETRI_LOCAL_DATA_DIR 指向 .petri-dev-user-data，否则落到 ~/Documents/Petri-Local 旧库（本次实机踩坑，env-coordinator.js setupDesktopEnv 语义）"
   ],
   "screenshots": [
-    "tinkspace-review-thinkspace-repo.png（S2 改动：ThinkSpace 仓库）",
-    "tinkspace-review-history.png（S2 历史：ThinkSpace master 提交）",
-    "desktop-review-app-repo.png（S3：应用仓库改动）",
-    "nogit-empty-state.png（S4 诚实空态）"
+    "tinkspace-review-thinkspace-repo.webp（S2 改动：ThinkSpace 仓库）",
+    "tinkspace-review-history.webp（S2 历史：ThinkSpace master 提交）",
+    "desktop-review-app-repo.webp（S3：应用仓库改动）",
+    "nogit-empty-state.webp（S4 诚实空态）"
   ],
   "gates": {
     "frontend": "tsc 0 / ReviewMode + AgentChangesCard + SimpleChat + CodeMirror 定向 vitest 67/67",
