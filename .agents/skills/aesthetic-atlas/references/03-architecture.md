@@ -1,51 +1,10 @@
-# Architecture — 建筑学给界面的语法
+# Architecture
 
-Architecture is the art of organizing space and light for human use. Its transferable ideas to interfaces are about structure, circulation, and material honesty — never about literal building imagery.
+- **Structure honesty**: 边界=真实包含/归属；不要假阴影；不要用边框把无关项框成一组。表面阶梯（canvas→surface→subtle→elevated）=包含深度；卡片比页面更深=「页面上的洞」。
+- **Frame first**: 先定区域预算（顶栏/导航/主区/侧栏）、容器策略、响应式规则，再放内容；区域按 landmark 命名、固定 px 预算 + min/max；长内容在区域内滚动。
+- **Light as material**: 亮/暗是两套打光设计，不是反相。亮=日光下的纸（暖中性、发丝分隔线、低饱和）；暗=墨+局部辉光（accent 是唯一光源，不做满饱和填色）。
+- **空 / negative space**: 身份面占用 ≤40%；留白先于线或色分隔；每个空区要么有意图要么删掉。
+- **Circulation**: 我在哪/从哪来/怎么回去——焦点回到来源、Escape 取消、浮层 portal 出裁剪区、标题显示位置。
+- **Material truth**: 不做拟物纹理；触感来自即时状态变化。
 
-## 1. Structure honesty (结构诚实)
-
-A building should show how it stands. In UI: a panel's visual boundary should reflect a real containment/ownership relation. Do not use shadows to fake elevation that has no interaction meaning; do not use borders to group unrelated items.
-
-**UI translation**: surface ladder (canvas → surface → subtle → elevated) maps to real containment depth. A card darker than its page is "a hole in the page" — a structural lie.
-
-## 2. Frame first (框架先行)
-
-Architects lay out the structural grid before placing furniture. In UI: define region budgets (top bar, nav, main, side panel), their container policy, and responsive behavior before designing content. Content-first layouts produce prototype-like padded columns.
-
-**UI translation**: name each region with a landmark; fix its px budget and min/max; long content scrolls inside the region, not the whole page.
-
-## 3. Light as material (光作为材料)
-
-Light defines space rather than merely illuminating it. A room's character comes from where light enters and what it grazes.
-
-**UI translation**: light and dark are two different lighting designs, not inversions.
-- Light = paper under daylight: warm neutral, hairline dividers, low saturation.
-- Dark = ink with localized glow: structural deep tone, accent as the only light source, never full-saturation fills.
-- Elevation is expressed by gentle lightness steps + offset soft shadow; not by glow or glass.
-
-## 4. Negative space / 空
-
-In architecture, void is designed. The ratio of built to open space determines calm vs claustrophobia.
-
-**UI translation**: content occupancy budget (e.g. ≤40% in identity surfaces); whitespace as the primary separator before lines or color. Every empty area is intentional or removed.
-
-## 5. Circulation and threshold (动线与门槛)
-
-How people move through a building; thresholds mark transitions. In UI: navigation paths, focus order, and modal/drawer transitions are circulation. A threshold should be legible: where am I, where did I come from, how do I return?
-
-**UI translation**: focus returns to origin; Escape cancels; overlays use portal to escape clipping; breadcrumbs/headers show place.
-
-## 6. Proportion and module (模度)
-
-Le Corbusier's Modulor and classic proportion systems are attempts to make scale coherent. In UI: pick a base unit and derive spacing/typography/container sizes from a small ratio family. Consistency of ratio matters more than the specific numbers.
-
-## 7. Material honesty and tactility
-
-A material should look like what it is. In UI: avoid skeuomorphic fake textures; let "material" come from surface tone, density, and motion feedback. A control feels tactile because its state changes are immediate and physical (press, release), not because it has a leather texture.
-
-## Anti-patterns to refuse
-
-- Glassmorphism / heavy `backdrop-filter` as default (decorative depth, hurts legibility and performance).
-- Parallax and 3D tilt in productivity tools (motion without task meaning).
-- Fake shadows that don't correspond to interaction depth.
-- Filling every region because "space is wasted".
+**Refuse**: 默认玻璃拟态/重 `backdrop-filter`；工具里视差与 3D 倾斜；填满每个区域。

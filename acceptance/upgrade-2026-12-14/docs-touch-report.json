@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "kind": "docs-touch-monitor",
+  "date": "2026-12-15",
+  "windowDays": 30,
+  "since": "2026-11-15",
+  "totalCommits": 745,
+  "docsTouchCommits": 525,
+  "ratio": 0.7047,
+  "target": 0.3,
+  "status": "above_target",
+  "previous": null,
+  "trend": "none"
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "upg-p0-02-ledger-summary",
+  "date": "2026-12-15",
+  "head": "9df060f87",
+  "branch": "main",
+  "instructions": {
+    "files": 40,
+    "lines": 1099,
+    "chars": 59770,
+    "redLineWordCount": 101
+  },
+  "docsTouch": {
+    "windowDays": 30,
+    "since": "2026-11-15",
+    "totalCommits": 745,
+    "docsTouchCommits": 525,
+    "ratio": 0.7047,
+    "target": 0.3
+  },
+  "evidence": [
+    "acceptance/upgrade-2026-12-14/UPG-P0-01-EVIDENCE.md",
+    "acceptance/upgrade-2026-12-14/UPG-P0-02-EVIDENCE.md",
+    "acceptance/upgrade-2026-12-14/UPG-P0-02-RULE-PARITY.md",
+    "acceptance/upgrade-2026-12-14/baseline.json",
+    "acceptance/upgrade-2026-12-14/docs-touch-history.jsonl",
+    "acceptance/upgrade-2026-12-14/docs-touch-report.json"
+  ],
+  "writeback": {
+    "roadmap": {
+      "canonical": "docs/next-steps-roadmap.md",
+      "field": "最新「最后更新」行",
+      "value": "2026-12-15 · 9df060f87 · 指令体量 59770 字符 / 40 文件 / 红线词 101 · docs-touch 70.5%"
+    },
+    "handoff": {
+      "canonical": "docs/project-workspace-handoff.md",
+      "field": "恢复要点 · 当前 head",
+      "value": "main@9df060f87 · 证据 acceptance/upgrade-2026-12-14/ledger-summary.json"
+    },
+    "auditLog": {
+      "canonical": "docs/AUDIT-LOG.md",
+      "field": "「最后更新」链首行 + 处理记录",
+      "value": "2026-12-15 · UPG-P0-02 收口摘要以 acceptance/upgrade-2026-12-14/ledger-summary.json 为准（head 9df060f87）"
+    }
+  }
+}

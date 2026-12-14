@@ -1,32 +1,18 @@
 # Module State Matrix
 
-Every interactive module must account for all eight states. An empty cell is a defect unless it is explicitly marked `cancelled` with a reason.
+八态；空格 = 缺陷（`cancelled` + reason 除外）。`default` DOM text/aria-label/token · `hover` 单 token 无跳动 · `active` aria-pressed/data-state · `disabled` 真 `disabled` + 原因、不可 tab 到 · `loading` 进度 + `aria-busy` · `empty` 文案 + 下一步动作 · `error` `role=status`/`role=alert` + 原因 · `focus-visible` 可见焦点环，禁 `outline:none`。
 
-## Eight states
+| state | 判据 |
+| --- | --- |
+| `default` | DOM text / aria-label / token 正确 |
+| `hover` | 单 token，无跳动 |
+| `active` | aria-pressed / data-state |
+| `disabled` | 真 disabled + 原因，不可 tab |
+| `loading` | 进度表示 + aria-busy |
+| `empty` | 文案 + 下一步动作 |
+| `error` | role=status / role=alert + 原因 |
+| `focus-visible` | 可见焦点环，禁 outline:none |
 
-| State | Meaning | Required evidence |
-| --- | --- | --- |
-| `default` | Normal visible state | DOM text / aria-label / token class |
-| `hover` | Pointer affordance | single hover token, no layout jump |
-| `active` | Pressed or selected | aria-pressed / data-state / active token |
-| `disabled` | Not available | real `disabled`, reason surfaced, not tabbable |
-| `loading` | Async work in flight | visible progress + `aria-busy` |
-| `empty` | No content | explanatory empty text + next action |
-| `error` | Failure | `role=status` or `role=alert`, cause visible |
-| `focus-visible` | Keyboard focus | visible ring, never bare `outline:none` |
-
-## Per-module checklist
-
-- Identify every interactive element: button, icon button, input, list item/card, navigation item/tab.
-- For each element × state, state the concrete behavior.
-- Define focus order and focus return after dialogs, menus, and async updates.
-- Define long-content handling: complete / in-container scroll / narrow viewport.
-- Define geometry assertions: no overlap, same-row alignment, no parent overflow, ancestor right edge within visible column.
-- Define whether the state is mechanical or human-eye evidence.
-
-## Petri-specific rules
-
-- Menu and popover surfaces must not close while the pointer is crossing from anchor to panel; use a short delayed close and cancel-on-enter.
-- Panels anchored to rows use the row's live rectangle; clamp only by the panel's measured height.
-- Disabled reasoning/thinking controls must show the honest reason ("model did not declare reasoning"), not silently disappear.
-- Loading/success/failure for prompt enhancement stays in the composer; failure must not overwrite the draft.
+- 每元素（button / icon button / input / list item·card / nav item·tab）× 状态：行为、焦点顺序与返回、证据（机械 / 人眼）。
+- 长内容三态：完整 / 容器滚动 / 窄列；几何：不重叠、同行、无父溢出、祖先在列内。
+- Petri 专项：popover 跨 anchor→panel 保持打开（延迟关闭、cancel-on-enter）；行内面板用 live rect 并以实测高度 clamp；disabled 显示诚实原因；增强反馈留在 composer，不覆盖草稿。

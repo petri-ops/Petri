@@ -1,149 +1,65 @@
 ---
 name: petri-project-governance
-description: Govern Petri (格物, formerly Petri) plans, Goals, work packages, canonical documentation, handoffs, audits, validation scope, stage closeout, archival, and Git worktrees. Use when an agent creates or changes a plan, chooses tests or acceptance gates, completes a task or phase, updates roadmap or handoff state, reconciles documentation, archives or supersedes files, creates or removes a worktree, decides whether new work on existing code should be a patch or a refactor, or is about to claim that a Petri work package is complete.
+description: Govern Petri (格物) plans, Goals, work packages, canonical documentation, handoffs, audits, validation scope, stage closeout, archival, and Git worktrees. Use when an agent creates or changes a plan, chooses tests or acceptance gates, completes a task or phase, updates roadmap or handoff state, reconciles documentation, archives or supersedes files, creates or removes a worktree, decides whether new work on existing code should be a patch or a refactor, or is about to claim that a Petri work package is complete.
 ---
 
 # Petri Project Governance（格物项目治理）
 
 Keep one recoverable project truth while preserving code, evidence, user work, and active Agent work.
 
-Reference files in this folder (operational detail; this file stays the entry point):
+References（细节在本文件夹，本文件是入口）：`WORK-PACKAGE-LAUNCH-CHECKLIST.md`（立项逐项过，未勾且无用户豁免即未就绪）· `STAGE-CLOSEOUT-CHECKLIST.md`（**G3 canonical**：每次阶段/Goal 收口按序执行）· `NEXT-STEP-BRIEF.md`（**G1 canonical**：任务完成后的下一步提示唯一形态）· `NEXT-PHASE-PROMPT-HANDOFF.md`（收口后落档下一阶段提示词：只落草案、不自动发令）· `AUDIT-LOG-ENTRY-TEMPLATE.md` · `POSTMORTEM-TEMPLATE.md` · `DEPENDENCY-CHANGE-CHECKLIST.md`（默认答案「不加」）· `TASK-FORM-TAXONOMY.md`（先定形态）。
 
-- `references/WORK-PACKAGE-LAUNCH-CHECKLIST.md` — run at launch; any unchecked box means not ready (or an explicit, recorded user waiver).
-- `references/STAGE-CLOSEOUT-CHECKLIST.md` — run at every stage/Goal close, in order.
-- `references/NEXT-STEP-BRIEF.md` — mandatory delivery format after every task: one Jev recommendation with confidence and concrete scope, master-plan wave order, and blueprint/global-plan progress (母纲 Q-MATRIX / 竞争力纲 / Result Studio / UI 台账 / active package).
-- `references/NEXT-PHASE-PROMPT-HANDOFF.md` — after each staged work-package closeout, derive and file the next-phase unattended prompt from current blueprint truth; auto-file the draft, never auto-authorize the next stage (inherited rulings only).
-- `references/AUDIT-LOG-ENTRY-TEMPLATE.md` — required shape of launch/closeout/audit ledger entries.
-- `references/POSTMORTEM-TEMPLATE.md` — run after any incident; every postmortem must land its lesson somewhere.
-- `references/DEPENDENCY-CHANGE-CHECKLIST.md` — run before proposing any new dependency; default answer is "no".
-- `references/TASK-FORM-TAXONOMY.md` — classify a piece of work into the right form (BLOCK / UI / lightweight / special / batch / reconciliation…) before registering it; routing questions, BLOCK-vs-UI track criteria, the open pattern library, form-migration rules, and a porting checklist (§6) for transplanting the taxonomy to another host repo.
+## Load the governing context（会话恢复顺序 · canonical）
 
-## Load the governing context
-
-1. Read `docs/AUDIT-LOG.md` before mainline work and handle red blockers or green merge items first.
-2. Inspect `git status --short --branch`, recent commits, and `git worktree list`; do not overwrite unknown work in progress.
-3. Read `docs/document-governance.md` and `docs/DOC-REGISTRY.json`.
-4. Read `docs/worktree-governance.md` before creating, reusing, merging, pruning, or removing a worktree.
-5. Read only the canonical roadmap, handoff, audit, and work-package documents relevant to the task. Do not use `docs/archive/` to determine current state.
+① 读 `docs/AUDIT-LOG.md`（🔴 先处理、🟢 评估）；② `git status --short --branch` + 近期提交 + `git worktree list`（不覆盖未知 WIP）；③ `docs/document-governance.md` + `docs/DOC-REGISTRY.json`；④ 建/用/合并/删 worktree 前读 `docs/worktree-governance.md`；⑤ 只读相关的 canonical roadmap / handoff / 审计 / 工作包文档；`docs/archive/` 不定当前状态。
 
 ## Route the work
 
-### Start or change a work package
+**Start or change a work package** — 先按 `TASK-FORM-TAXONOMY.md` 定形态并登记；BLOCK 形态跑 `WORK-PACKAGE-LAUNCH-CHECKLIST.md`。范围是既有包增量 → 复用 Plan ID；独立责任与验收边界才建新 ID。新受治理 Markdown 在 `docs/DOC-REGISTRY.json` 登记并给可发现入口；canonical plan 写清范围、排除项、依赖、证据位置、验收门禁、完成语义。只有优先级/可恢复状态真变化才更新 roadmap/handoff；同一 `truthDomain` 拒绝第二个 active canonical。
 
-Classify the work form first per `references/TASK-FORM-TAXONOMY.md` (three routing questions → main track BLOCK/UI or an auxiliary form); register it in the matching ledger with that form's anchor. For BLOCK forms, run `references/WORK-PACKAGE-LAUNCH-CHECKLIST.md` end to end, then:
+**Judge patch vs. refactor before changing existing code** — 动手前显式判断：出现以下信号即重构——①同一处第二次以上叠层修（条件套条件/flag 套 flag）；②需要同一概念的第二变体（并行路径、近似重复 helper、按调用方绕行）；③必须绕过既有抽象或重复代码已拥有的知识。无信号 → 就地 patch 并在 canonical plan 写明。重构只在有行为基线时发布（拆前定向测试绿、拆后同套绿，BLOCK-92 先例）；扩范围先取用户裁决；purity = 更少结构，不是更新结构。
 
-- Reuse an existing Plan ID when the scope is an increment of that package.
-- Create a new stable ID only for a distinct responsibility and acceptance boundary.
-- Register every new governed Markdown file in `docs/DOC-REGISTRY.json` and add a discoverable entrypoint.
-- Record scope, exclusions, dependencies, evidence locations, acceptance gates, and completion semantics in the canonical plan.
-- Update the canonical roadmap or handoff only when current priority or recoverable state actually changes.
-- Reject a second active canonical document for the same `truthDomain`.
+**Continue active work** — 先对照 Git / 运行时 / DB / Artifact / acceptance 证据再信文字状态；更新既有 canonical plan 不新建进度笔记；保留无关 WIP，有其他 active 包时不批量搬文档；验收证据与说明文档分离。
 
-### Judge patch vs. refactor before changing existing code
+**Convert recurring defects into gates（G6 canonical）** — 同一类缺陷**第二次出现**（commit 修复/评审发现/实机抓获）必须转化为机械门禁（定向测试 / harness 检查 / `dev-verify` flow），映射写进门禁自身；三判据数值阈值见 `PRODUCT-PRINCIPLES.md` §2。先例：非主窗 chrome-controls 回归 → 窗口系统 live 检查；临时残留与死符号链接 → `npm run hygiene:check`。一次性事故与当前状态事实**不得固化**——门禁只编码流程与判据，状态只活在 canonical 文档。任何事故按 `POSTMORTEM-TEMPLATE.md` 复盘且教训必须落地（环境纪律/清单项/门禁），「只记录」不算结果。
 
-When a new requirement lands on code that already exists, decide explicitly — **before** writing either kind of change — whether it stays a patch or calls for a refactor from a higher-level view. The judgment is part of the plan, not an afterthought. Signals that another patch would stack rot instead of adding function:
+**Close a Goal or stage** — 按 `STAGE-CLOSEOUT-CHECKLIST.md` 顺序执行，台账按 `AUDIT-LOG-ENTRY-TEMPLATE.md`，然后：①逐条核对验收门禁与当前证据；②更新工作包、canonical roadmap、handoff、审计台账、UI 台账；③registry 状态改 `completed`/`reference`/`superseded`（绝不凭文档年龄或最后一句聊天回复推断完成）；④`npm run docs:reconcile` 逐条审候选；⑤`npm run docs:check`，红即不得宣称完成；⑥报告证据、遗留例外、延迟归档与被保留的 WIP；⑦按 `NEXT-PHASE-PROMPT-HANDOFF.md` 落档下一阶段提示词（在 NEXT-STEP-BRIEF 之后；草案用当前蓝图真值 + `npm run next:suggest -- --supply=cloud`；不自动授权，新裁决点进用户行动清单，`pending_human_eye` 维持 `in_progress`；prompt + registry + README + AUDIT-LOG 同一次提交）。
 
-- The same spot would receive its second or later layered fix: condition on condition, flag on flag, a special case wrapped around an earlier special case.
-- The change needs a second variant of an existing concept (parallel code path, near-duplicate helper, per-caller workaround) instead of generalizing the original.
-- The patch has to bypass or reach around an existing abstraction, or duplicate knowledge the code already owns elsewhere.
+**Archive or supersede documentation** — 只归档显式点名的文档或 Plan ID，先查入站引用与验收依赖；不把 acceptance 证据当普通文档搬移/删除；保留 Git 历史；有未知 WIP 时不批量归档；替代者标 `supersedes` 并更新所有 canonical 入口，旧文档以 `superseded` 保持可发现；`docs:reconcile` 只是建议，从不授权自动删除或移动。README 编号条目按月滚动：`docs/README.md` 只承载当月条目，跨月经 `npm run docs:roll-index` 迁入 `docs/doc-index-YYYY-MM.md`（搬移不改写零删除）。
 
-No signal: patch it, keep it local, and say so in the canonical plan. Any signal: stop and plan a scoped refactor that absorbs the accumulated cases into one structure — when that grows the work package's scope, get a user ruling first, and record the decision in the canonical plan either way. A refactor ships only with a behavioral baseline: focused tests green before, the same tests green after (BLOCK-92's 拆前基线拆后对账 precedent). Purity means fewer structures, not newer ones — never refactor a healthy spot just to showcase architecture.
-
-### Continue active work
-
-- Reconcile the task against Git, runtime, database, Artifact, and acceptance evidence before trusting prose status.
-- Update the existing canonical plan instead of creating a progress-note document.
-- Preserve unrelated WIP and avoid broad document moves while another work package is active.
-- Keep acceptance evidence separate from explanatory documentation.
-- Proposing a new dependency? Run `references/DEPENDENCY-CHANGE-CHECKLIST.md` first; the default answer is "no" and additions need a recorded user ruling.
-
-### Convert recurring defects into gates
-
-- When the same defect class appears a second time — as a commit fix, a review finding, or a live-acceptance catch — convert it into a mechanical gate entry: a targeted test, a harness check, or a `dev-verify` flow. Record the mapping inside the gate itself so the lesson survives agent turnover.
-- Reference precedents: the non-main-window chrome-controls regression (commit `6ab3650b`) belongs in window-system live checks; leftover temp files and dead symlinks belong to `npm run hygiene:check`.
-- Do not solidify one-off incidents or current-state facts into gates. Gates encode process and criteria only; state lives exclusively in canonical documents.
-- Any incident (live-acceptance catch, production regression, environment accident, user-data mishap) gets a postmortem per `references/POSTMORTEM-TEMPLATE.md`; every postmortem must land its lesson (environment discipline, checklist item, or gate) — "recorded only" is not an outcome.
-
-### Close a Goal or stage
-
-Run `references/STAGE-CLOSEOUT-CHECKLIST.md` in order and write ledger entries per `references/AUDIT-LOG-ENTRY-TEMPLATE.md`, then:
-
-1. Verify every declared acceptance gate with current evidence.
-2. Update the work package, canonical roadmap, handoff, audit ledger, and UI audit when each is in scope.
-3. Change the registry status to `completed`, `reference`, or `superseded`; never infer completion from age or a final chat response.
-4. Run `npm run docs:reconcile` and review every candidate.
-5. Run `npm run docs:check`; do not claim completion while it fails.
-6. Report evidence, remaining exceptions, deferred archival, and preserved WIP.
-7. Derive and file the next-phase unattended prompt per `references/NEXT-PHASE-PROMPT-HANDOFF.md` (after the NEXT-STEP-BRIEF). Auto-file the draft from current blueprint truth + `npm run next:suggest -- --supply=cloud`; auto-authorize nothing — inherited rulings only, new ruling points go to the user action list, `pending_human_eye` stays `in_progress`. Register prompt + registry + README + AUDIT-LOG in the same commit.
-
-### Archive or supersede documentation
-
-- Archive only an explicitly named document or Plan ID after checking inbound references and acceptance dependencies.
-- Do not move or delete acceptance evidence as ordinary documentation.
-- Preserve Git history; use a normal move in a focused, recoverable change.
-- Do not bulk-archive while the workspace contains unknown WIP.
-- Mark a replacement with `supersedes`, update all canonical entrypoints, and keep the old document discoverable as `superseded` until safe archival.
-- Treat `npm run docs:reconcile` as advice. It never authorizes automatic deletion or movement.
-- README 编号条目按月滚动（2026-10-13 用户裁决「每次只读取近期有效内容 按需索引更多」）：`docs/README.md` 只承载当月条目；跨月条目经 `npm run docs:roll-index`（`--check` 预览）机械迁入 `docs/doc-index-YYYY-MM.md`（搬移不改写零删除），迁出文档的 DOC-REGISTRY `entrypoint` 由脚本按链接实际在场改指（含嵌在宿主条目描述文本内的嵌链），新索引自动注册。行为以脚本与其测试（test/docs-roll-index.test.mjs）为准，不做手工迁移复刻；`docs/README.md`「## 维护规则」区条款与 skill 本条为同一规则的 README 侧表述。
-
-### Use worktrees
-
-- Obey the current LF12 barrier and `G0-RS-WT0` readiness gate in `docs/worktree-governance.md`.
-- Create a worktree from a verified, committed checkpoint; map one worktree to one branch, Agent owner, and bounded work package.
-- Isolate runtime ports, Electron `userData`, SQLite, results, uploads, temporary files, and logs.
-- Merge through Git commits or a reviewed patch flow; never copy directories to combine work.
-- Stop parallel work when file ownership overlaps or a canonical contract changes underneath another worktree.
-- Remove a worktree only after commit/snapshot, merge or explicit preservation, clean-status, and Artifact/ChangeSet checks.
+**Use worktrees** — 遵守 `docs/worktree-governance.md` 的屏障与就绪门；一 worktree = 一分支 = 一 Agent = 一有界工作包；隔离端口/userData/SQLite/results/临时文件/日志；经 Git 提交或评审 patch 合并，绝不复制目录合并；文件所有权重叠或 canonical 契约被改动时停止并行；只在提交/快照、合并或明确保留、状态干净、Artifact/ChangeSet 校验通过后才移除。
 
 ## Run the deterministic controls
 
-- `npm run state`: aggregate recoverable state (branch/WIP, unresolved audit items, active work packages); presentation layer, not a second truth source.
-- `npm run closeout`: aggregate hygiene → docs:check → ui:audit:check → test:changed with fail-fast; attach work-package gates with `--gate`. A green closeout is necessary but never sufficient — canonical write-backs below still apply.
-- `npm run docs:status`: show registry coverage and current classification.
-- `npm run docs:check`: enforce registry schema, paths, canonical truth uniqueness, entrypoints, and managed Markdown coverage.
-- `npm run docs:reconcile`: list unregistered, orphaned, archival, and retained-reference candidates without moving files.
+`npm run state`（聚合呈现层，非第二真相源）· `npm run closeout`（聚合门链 fail-fast，门数现读；`--gate` 追加专项门；全绿是必要非充分条件）· `docs:status` / `docs:check`（registry schema、路径、canonical 真值唯一、入口、覆盖）/ `docs:reconcile`（只列候选不动文件）· 决策建议器到点即跑（见 `petri-dev-infra/references/DEV-DECISION-TOOLS.md`，**G7 canonical**）。
 
 ## Scope & independence
 
-- All rules, criteria, checklists, and templates this skill needs are inside this folder — execution requires no external knowledge file.
-- The `docs/` files named above (AUDIT-LOG, DOC-REGISTRY, document-governance, worktree-governance, roadmap, handoff) are the host repo's **operating data** this process reads and updates. They are declared touchpoints, not dependencies on external knowledge: in a host without them, create them at the listed paths (bootstrap) rather than copying them here — copying would create a second source of truth.
-- Mechanical tooling (bundled scripts, dev-verify flows, product-Skill scaffold, delegation template) lives in the sibling `$petri-dev-infra` skill when present; every step of this skill remains executable as written without it.
+本 skill 所需规则、判据、清单、模板都在本文件夹；点名的 `docs/` 文件是宿主仓**运行数据**（声明触点，不是外部知识依赖——宿主没有就在该路径 bootstrap，而不是复制进来）。机械工具在兄弟 skill `$petri-dev-infra`，本 skill 的步骤不依赖它也可执行。
 
-## Choose the smallest sufficient validation scope
+## Choose the smallest sufficient validation scope（G4 canonical）
 
-- During implementation, run only tests and static checks that cover the changed module, contract, or observed failure. Do not run `npm test`, `npm run check`, Provider matrices, packaged-app checks, visual matrices, or soak tests after every edit.
-- Before a focused commit, run affected tests plus the directly relevant TypeScript, syntax, UI-audit, or documentation gate. Documentation-only changes normally need documentation/UI gates, not unrelated scientific or runtime suites.
-- At a Goal or P-stage close, run each declared full-project gate at most once after focused checks are green and the source tree is stable. Run heavyweight root gates serially; never run `npm test` and `npm run check` concurrently on the same workspace.
-- Reserve Provider, packaged-app, plugin-platform, restart, long-task, performance, and soak matrices for the stage that owns that evidence or for final qualification/release. **Stage: G0 permanently maintained · G1 in progress (六序按令推进) (see `AGENTS.md` §"当前阶段纪律"; W4-06 旧句「permanently in G0 development stage」已按 2026-11-25 口径修正)** — these matrices are not run as part of routine validation; they belong to G1+. Do not repeat them in an earlier stage without a relevant contract change or reproduced failure.
-- **`qualificationEligible: false` is a permanent G0 fact**, not a regression. Do not flag it as a pending item, do not propose release/Provider/GA work in closeout notes, and do not write "maintain false / keep false / pending Provider" copy in closeout reports, AUDIT-LOG entries, or UI-audit ledger. Use the neutral phrasing "G0 永久 maintained · G1 进行中（六序按令推进）" exactly once per closeout.
-- Reuse a current last-green result only when its exact source/dependency digest still matches and the evidence belongs to the same worktree, platform, and gate contract. Any relevant source, test, environment, or contract change invalidates that reuse.
-- Re-run a full gate only when it failed for a product reason, relevant code changed after the run, its evidence expired, or the governing plan explicitly requires a fresh run. Isolate and re-run a timeout or environment failure narrowly before deciding that the product is broken.
-- Never replace a required acceptance class with a smaller test, and never report an unrun, skipped, deferred, or reused gate as freshly passed. Record its real evidence status.
-
-Documentation gates complement code, scientific, UI, Provider, packaged-app, and acceptance gates; they never replace them. The objective is sufficient evidence with minimum redundant execution, not maximum test volume.
+- 实现期只跑覆盖改动模块/契约/观察到的失败的测试与静态检查；**不**在每次编辑后跑全量 `npm test`、`npm run check`、Provider 矩阵、packaged 检查、视觉矩阵或 soak。
+- 聚焦提交前：受影响测试 + 直接相关的 TypeScript/语法/UI-audit/文档门禁；纯文档改动通常只需文档/UI 门禁。
+- Goal 或 P 阶段收口：定向检查绿且源码树稳定后，每个声明的全项目门**最多跑一次**；重根门禁串行跑，绝不同时跑 `npm test` 与 `npm run check`。
+- Provider / packaged / 插件平台 / 重启 / 长任务 / 性能 / soak 矩阵属 G1+，留给拥有该证据的阶段或最终发布；无相关契约变更或复现失败不要在更早阶段重复。
+- **`qualificationEligible: false` 是永久 G0 事实**，不是回归：不列为待办、不在附注提发布/Provider/GA 工作、不写 "maintain false / keep false / pending Provider"；收口笔录用中性语「G0 永久 maintained · G1 进行中（六序按令推进）」，每次收口只写一次。
+- 复用上一份绿化结果的前提：源/依赖 digest 完全匹配且证据属同一 worktree、平台、门禁契约；任何相关变更都使复用失效。只有门因产品原因失败、相关代码其后变化、证据过期或治理计划要求时才重跑全量门；超时/环境失败先窄范围隔离重跑再判产品。
+- **绝不用更小的测试替代必需验收类**，绝不把未跑/跳过/延后/复用的门报成 freshly passed——如实记录证据状态。
 
 ## Guardrails
 
-- Never modify, stage, discard, commit, or archive unknown user or Agent WIP.
-- Never let documentation upgrade a runtime or scientific result beyond its evidence.
-- Never create a second executor, Job, Artifact, Workflow, Loop, project state, or UI truth to simplify governance.
-- Never use document age alone as an archival signal.
-- Never declare `completed`, `qualified`, `verified`, or `maintained` without the corresponding contract evidence.
-- Block and reconcile if canonical documents disagree about the current phase, next work, or acceptance status.
+绝不修改/暂存/丢弃/提交/归档未知用户或 Agent WIP · 绝不让文档把运行时或科学结果抬升到证据之上 · 绝不创建第二套 executor / Job / Artifact / Workflow / Loop / 项目状态 / UI 真值（单一真源 canonical 见 `AGENTS.md`，**G5**）· 绝不只凭文档年龄归档 · 绝不在没有契约证据时宣称 `completed / qualified / verified / maintained` · canonical 文档对当前阶段/下一步/验收状态冲突时先阻断核对。
 
 ## Hand off clearly
 
-State the Plan IDs and registry entries changed, commands run, acceptance outcome, unresolved candidates, worktree/branch ownership, and any WIP deliberately left untouched.
+说明改了哪些 Plan ID 与 registry 条目、跑了什么命令、验收结果、未决候选、worktree/分支归属与被有意保留的 WIP。
 
-**下一步建议唯一化（用户裁决 2026-10-24）**：收口/交接给"下一个工作包"建议时，**必须先跑一次 Jev 决策，并且只给一个建议**——不得输出"Q7 或 §6.5 继续""A / B 二选一""以下候选供你选"这类多选：
+**下一步建议唯一化**（2026-10-24 裁决）：收口/交接给「下一个工作包」**必须先跑一次 Jev 且只给一个建议**：
 
 ```
 npm run next:suggest -- --context "<本包收口摘要 + 当前队列/未收口缺口>" \
   --candidates "Q7|Q4b|Q5-REM|Q6-REM|Q8-REM|Q9-REM|P4-REM"
 ```
 
-- 取脚本返回的**单个** `suggestion` 作为唯一建议，并附 Jev confidence；Jev 不可用（`reason=jev_unavailable:*`）时按候选**首个**兜底，如实标注"Jev 不可用，按队列序默认"——仍然只给一个。
-- 候选集应来自母纲 §6.5 / backlog 的**真实可开工项**（含当前未收口缺口）；单列大包（如 Q4b）可以进候选，但建议落地前需用户显式发令。
-- 本规则只约束"建议形态"，不改变"新包开工需用户发令"的治理纪律；advice-only，不设门禁、不写决策阈值。
-- **固定输出形态（用户裁决 2026-10-25，2026-11-18 精简 + 可复制口令）**：按 [`references/NEXT-STEP-BRIEF.md`](./references/NEXT-STEP-BRIEF.md) 交付——3 行定位（单条 Jev 建议含 confidence/范围/体量 + 位置紧凑串 Q-MATRIX/波次/active/UI 观感）+ **1 个可整块复制的启动代码块**（发令+先读 AUDIT-LOG/提示词 §2+纪律+红线，`<候选>`/`<date>` 现读不留占位符）+ 必要时 1 行「补充」。母纲 Q-MATRIX 与 §6.5 必现读；短精准，纯问答至少一行「队列未变」。不得只写代号、不得多选、不得列 G1+。
-
+取脚本返回的**单个** `suggestion` + confidence；Jev 不可用（`jev_unavailable:*`）按候选**首个**兜底并如实标注；候选来自母纲 §6.5 / backlog 真实可开工项。advice-only：不改「新包开工需用户发令」，不设门禁、不写阈值。输出形态按 `NEXT-STEP-BRIEF.md`（3 行定位 + 1 个可复制启动代码块 + 必要时 1 行补充）；计数现读、不留占位符、不得只写代号、不得多选、不得列 G1+；纯问答至少一行「队列未变」。

@@ -10922,6 +10922,25 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "upg-p0-02-instruction-slimming",
+      "note": "UPG-P0-02 指令与治理减重：AGENTS.md + .agents/skills 体量压降与 7 组重复规则 canonical 化、规则保全对照表、六件套回写自动化（ledger-write/docs-touch-monitor）+ 机器门禁 test/upg-p0-02-instruction-slimming.test.mjs；证据落 acceptance/upgrade-2026-12-14/。",
+      "patterns": [
+        "AGENTS.md",
+        ".agents/skills/**",
+        "scripts/ledger-write.mjs",
+        "scripts/docs-touch-monitor.mjs",
+        "test/upg-p0-02-instruction-slimming.test.mjs",
+        "acceptance/upgrade-2026-12-14/**"
+      ],
+      "tests": [
+        "test/upg-p0-02-instruction-slimming.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

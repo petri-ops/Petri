@@ -1,44 +1,11 @@
-# Painting — 绘画给界面的语法（含东方六法）
+# Painting (incl. 东方六法)
 
-## 1. Western painting: composition and weight
+**Western**: figure/ground=主体，balance=稳定；暖进冷退；一致笔触=brushwork，每视图一个 accent 记号；impasto→克制且有意义的抬升。
 
-- **Figure/ground** decides subject; **balance** (symmetrical/asymmetrical) decides stability.
-- **Golden ratio / rule of thirds** are heuristics for off-center emphasis; use as tendency, not law.
-- **Color temperature** (warm advances, cool recedes) can build depth without shadows.
-- **Brushwork** carries energy; in UI the analogue is stroke consistency and deliberate marks (one accent mark per view).
-- **Layers / impasto** → in UI, surface elevation must be subtle and meaningful, not decorative thickness.
+**谢赫六法**（古画品录）：①**气韵生动**——靠响应状态与节奏显活，不靠过度动画；②**骨法用笔**——统一 1.5px 线性笔触、平头、几何弧；笔断意连=开口环仍完整；③**应物象形**——控件像它做的事；状态指示器不是按钮；④**随类赋彩**——颜色编码语义类（accent/action、状态、数据），不装饰；每类一条颜色规则；⑤**经营位置**——先框后内容、一个焦点、占用预算；⑥**传移模写**——复用已验证组件，设计系统=制度化传移，不每屏新造按钮词汇。
 
-## 2. Xie He's Six Principles (谢赫六法, 古画品录, Southern Qi)
+**留白 / 计白当黑**: 留白占用 40–60%；组内紧、组间松。
 
-Authoritative original order (verified via 新华网 / 文汇报 / 广元市政府 cultural references):
+**墨分五色**: 先建 4 级文字 + 4 级表面中性族，再上 accent；需要靠颜色才读得清=中性阶梯没设计好。
 
-1. **气韵生动** — spirit/vitality: the work breathes; the highest principle. UI analogue: an interface that feels alive through responsive states and appropriate rhythm, not an over-animated one.
-2. **骨法用笔** — structural stroke: lines have bone, tension, elasticity. UI analogue: icons drawn with consistent 1.5px linear stroke, flat caps, geometric arcs; "笔断意连" — an open ring still reads complete.
-3. **应物象形** — form follows the object's nature. UI analogue: controls look like what they do; a status indicator is not mistaken for a button; semantic shapes match semantic roles.
-4. **随类赋彩** — color follows category. UI analogue: color encodes semantic class (accent/action, status, data), not decoration. Each class has one color rule.
-5. **经营位置** — composition/placement is deliberate arrangement. UI analogue: frame-first layout, one focal point, content occupancy budget.
-6. **传移模写** — transmission/copying as learning. UI analogue: reuse proven components and patterns; a design system is institutionalized 传移; never invent a new button vocabulary per screen.
-
-## 3. 留白 / 计白当黑 (counting white as black)
-
-In Chinese painting, empty space is a compositional element, not leftover. The unwritten is as meaningful as the written.
-
-**UI translation**: whitespace occupancy ≥ a defined budget (e.g. 40–60%); grouped elements tight, groups separated generously; more space above a heading than below. A surface is not "unfinished" because it is sparse — it is unfinished only if rhythm, states, and typography are not tuned.
-
-## 4. 墨分五色 (ink in five tones)
-
-Depth in ink painting comes from tonal gradation of one material, not many pigments.
-
-**UI translation**: build depth within the neutral family (4 text levels, 4 surface levels) before adding accent. If a surface needs color to be legible, the neutral ramp is under-designed.
-
-## 5. 宾主分明 (guest/host distinction)
-
-A painting has a host (subject) and guests (supporting). Equal emphasis is a failure.
-
-**UI translation**: one primary action, one accent point, one focal number per view. Everything else is guest.
-
-## Anti-patterns to refuse
-
-- Literal ink-wash textures, brush strokes, calligraphy fonts pasted on UI.
-- "Zen" empty pages that hide functionality or lack states.
-- Using 留白 as an excuse for missing content.
+**Refuse**: 水墨纹理、毛笔笔画、书法字体；用「禅意」空页藏状态；拿留白当缺内容的借口。

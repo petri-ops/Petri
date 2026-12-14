@@ -1,46 +1,8 @@
 # Pre-delivery Review Checklist
 
-Run before declaring any Petri UI or design artifact complete.
-
-## Design truth
-
-- [ ] Canonical module and UI issue identified.
-- [ ] Design charter and acceptance checklist consulted.
-- [ ] No second source of truth created.
-- [ ] All U-rulings listed explicitly.
-
-## State completeness
-
-- [ ] Eight states covered or explicitly cancelled with reason.
-- [ ] Focus order and focus return defined.
-- [ ] Empty, loading, and error states visible and honest.
-- [ ] Long-content three states handled.
-
-## Token and component discipline
-
-- [ ] All colors use `--petri-*` tokens.
-- [ ] Font sizes use charter scale; small-font ratchet not widened.
-- [ ] Borders use input/card/divider semantics.
-- [ ] Motion uses charter duration/ease tokens and carries feedback.
-- [ ] Existing controls reused; new component single-source declared.
-
-## Geometry and interaction
-
-- [ ] Geometry four checks measured (`no overlap`, `same row`, `within parent`, `ancestor within column`).
-- [ ] Anchor/panel interaction survives pointer transfer.
-- [ ] Narrow viewport and long content checked.
-- [ ] No hardcoded container geometry without a layout reason.
-
-## Evidence and honesty
-
-- [ ] Static, mechanical, and human-eye evidence separated.
-- [ ] Targeted tests and dev-verify flows run where applicable.
-- [ ] Screenshots unavailable are recorded as unavailable, not passed.
-- [ ] Aesthetic judgement: with user preference ruling, preference-review loop completed (per-criterion verdict + optimization + re-verify evidence); otherwise marked `pending_human_eye`.
-- [ ] External references and licenses recorded; nothing copied from brands.
-
-## Product capability mode
-
-- [ ] Output is a design brief, not an unverified claim of implementation.
-- [ ] Any prototype uses existing Gen UI rules and sandbox restrictions.
-- [ ] No new dependency without user ruling and dependency checklist.
+- canonical 模块/UI 问题；读 charter + 本清单；不造第二真值（AGENTS.md）；用户裁决显式。
+- 八态全覆盖或有 cancelled + reason；焦点顺序/返回；empty/loading/error 诚实；长内容三态。
+- 颜色只用 `--petri-*`；charter 字号阶梯（不得放宽小字棘轮）；input/card/divider 边框；动效承载反馈；控件复用，新组件单一来源。
+- 几何：`no overlap`、`same row`、`within parent`、`ancestor within column`；anchor/panel 指针传递；窄列/长内容；无硬编码容器几何。
+- 静态/机械/人眼分层；测试 + dev-verify；缺截图如实记录不得判过；有偏好裁决 → 预审闭环（判据+优化+复验），否则 `pending_human_eye`；许可登记，不复制品牌。
+- 交付的是 brief 而非实现声明；原型走 Gen UI 规则 + sandbox；无用户裁决/checklist 不新增依赖。

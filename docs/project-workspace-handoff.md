@@ -1,3 +1,4 @@
+最后更新：2026-12-15（✅ **UPG-P0-02 指令与治理减重 收口**：AGENTS.md + skills 40 文件 / 156,716→**59,770 字符**（-61.9%）/ 红线词 216→101；7 组重复规则唯一 canonical + 规则保全对照表；`scripts/ledger-write.mjs` + `scripts/docs-touch-monitor.mjs` 落地（docs-touch 70.47%，<30% 目标未达转观察）；HK-01 6/6；接续审计补回 CSS §5/§6/页头标准件、委派禁区、用户偏好完整语义、knip 棘轮/auto-sync/dev 栈三面齐等；证据 `acceptance/upgrade-2026-12-14/`；下一包 **UPG-P0-03 资产减重** 待发令；既有未跟踪 WIP 零触碰。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-14（✅ **UPG-P0-01 收口**：基线仪表 + 审核小账完成（HK-01 5/5；closeout PASS；证据 `acceptance/upgrade-2026-12-14/`），伴生重锚=eslint suppressions 收缩 + big-file-anchor 1685→1684 + knip 5 个前序 WIP 键留因；串行槽位空，下一包 **UPG-P0-02 指令与治理减重** 待发令；18 项 untracked WIP 零触碰。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-14（📋 **产品升级蓝图计划落档**：`docs/product-upgrade-plan-2026-12-14.md`（registry `PRODUCT-UPGRADE-PLAN-2026-12-14`，living-plan active）——三阶段 P0 减重与主线收口→P1 Agent 内核深化→P2 生态与飞轮，含 14 个工作包明细 UPG-P0-01…UPG-P2-04 与验收指标；用户发令「行 按照你的建议列出详细的工作计划，接下来会按照这个计划推进下去」= 计划落档，逐包开工仍需发令。**恢复指针**：main @ f21c38156（落后 origin/main 1 个文档提交，待 P0-01 对齐）；串行槽位空；18 项未跟踪 WIP 零触碰。详目=新计划 §4。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-10（✅ **W6-12 销项 + W4-02/06 改字批收口（owner「行/直接搞定」，三次质询三中）**：W6-12 核实已裁（electron-builder.yml 2026-12-08「裁」排除 cuda/vulkan，CPU+whisper.node 保留）；W4-02 AGENTS.md 版本表述指针化（Releases 页现读为准，其余四处已净、handoff 随批刷新（2026-12-14 纠偏：remaining-work-plan 仍为 active living-plan 在库））；W4-06 governance SKILL.md L117 英文旧句按 11-25 口径修正（references 已净）；W4-11 改字面随批完成、结构性收敛（7 组重复）登记独立后续批待单独发令。**教训留档**：stale 清单（roadmap §4 写于 12-07）与落地节奏脱节——裁决前必须逐项现读完成痕迹。**恢复指针**：`main` @ 本批 HEAD；串行 active 包=W11 本机余项（W11-01 后半+W11-03 external-blocked、W11-05 观察）；等 owner=UI-754/755 与 UI-697/699 实机过目、W4-11 结构收敛批发令、SUS/证书等对外项待 owner（v0.0.7 已出包，后续发布另发令）。详目=AUDIT-LOG 头部。G0 永久 maintained · G1 进行中（六序按令推进）。）
@@ -90,5 +91,4 @@ M-14（lint errors 属在制 WIP——BLOCK-449 T1 已清账，warnings 2445 基
 
 - 12 项 untracked（第一节快照所列）——处置权在用户。
 - `npm run check` / `npm run test:all:workspace` / `test:all:sharded`——按定向优先纪律留发布前 / CI，不是缺口。
-
 

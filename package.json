@@ -157,6 +157,8 @@
     "docs:reconcile": "node scripts/docs-governance.mjs --reconcile",
     "docs:roll-index": "node scripts/docs-roll-index.mjs",
     "metrics:project": "node scripts/project-health-metrics.mjs",
+    "ledger:write": "node scripts/ledger-write.mjs",
+    "docs:touch:monitor": "node scripts/docs-touch-monitor.mjs",
     "ui:audit:check": "node scripts/check-ui-productization-audit.mjs",
     "ui:audit:triage": "node scripts/ui-ledger-triage.mjs --json acceptance/block-332/ui-ledger-triage.json",
     "state": "node .agents/skills/petri-dev-infra/scripts/workspace-state.mjs",
