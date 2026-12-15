@@ -19,12 +19,12 @@
       "id": "PETRI-REDUNDANCY-CLEANUP-2026-12-15",
       "path": "docs/petri-redundancy-cleanup-2026-12-15.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "petri-redundancy-cleanup-2026-12-15",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "IN_PROGRESS",
+      "phase": "DONE-VERIFIED",
       "tags": [
         "redundancy",
         "cleanup",
@@ -32,7 +32,8 @@
         "governance"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 用户确认按冗余盘点「删」档清理：9 零引用 shim、3 未用依赖、undefined/、knip 配置、零引用导出/类型、过期文档；不动并档/留清单、不启动优化。"
+      "notes": "2026-12-15 用户确认按冗余盘点「删」档清理：9 零引用 shim、3 未用依赖、undefined/、knip 配置、零引用导出/类型、过期文档；不动并档/留清单、不启动优化。 2026-12-15 收口：HK 5/5、定向 280 tests、前端全量 453/2967、closeout 29/29 PASS；代码 709c9435f；并发 notes WIP 未提交。",
+      "lastVerifiedAt": "2026-12-15"
     },
     {
       "id": "PETRI-REDUNDANCY-INVENTORY-2026-12-15",

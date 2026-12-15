@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "kind": "petri-redundancy-cleanup-evidence",
+  "workPackage": "PETRI-REDUNDANCY-CLEANUP-2026-12-15",
+  "generatedAt": "2026-12-15T09:55:00.000Z",
+  "codeCommit": "709c9435f",
+  "closeoutCommit": "this-closeout-commit",
+  "scope": "delete-only cleanup per docs/petri-redundancy-inventory-2026-12-15.md",
+  "deleted": {
+    "zeroRefShims": [
+      "core/shared-backend/llm-providers/dashscope-vision.js",
+      "core/shared-backend/llm-providers/dashscope.js",
+      "core/shared-backend/loop-controller.js",
+      "core/shared-backend/loop-stall-resume.js",
+      "core/petri-server/helpers/approval/permissions-contract.js",
+      "core/petri-server/helpers/harness/approval-tiers.js",
+      "core/petri-server/helpers/harness/artifact-verify.js",
+      "core/petri-server/helpers/harness/harness-state.js",
+      "core/petri-server/helpers/tools-executor/tool-result-misc.js"
+    ],
+    "unusedDependencies": [
+      "@electron/rebuild",
+      "@codemirror/lint",
+      "remark-admonitions"
+    ],
+    "strayDirectory": "undefined/ (petri.db.auto-2026-12-15.bak) deleted; root cause block164 env restore fixed",
+    "unusedExportsTrimmed": 11,
+    "unusedTypesTrimmed": 80,
+    "unusedReactImportsRemoved": 130
+  },
+  "kept": {
+    "pluginManagerPublicExports": [
+      "normalizeRemotePluginEntry",
+      "installContentPlugin",
+      "installFigcodePack"
+    ],
+    "knipExportsRemaining": 69,
+    "knipTypesRemaining": 47,
+    "knipBaselineKeys": 351,
+    "knipBaselineBefore": 442,
+    "knipConfigHintsBefore": 11,
+    "knipConfigHintsAfter": 0,
+    "duplicateExportsNotTouched": 3
+  },
+  "docs": {
+    "ledger": "25/22/24 + §9; §2 title 28→22",
+    "apiDraft": "historical banner + ^1.0.0 current + client.js refs fixed",
+    "kernelPlan": "title/status updated to H1–H5 closed",
+    "uiAudit": "zero-behavior cleanup note",
+    "docsCheck": "PASS (working 707 registered; clean commit tree 706/688)"
+  },
+  "tests": {
+    "hk01": "5/5 PASS",
+    "targeted": "280 tests (279 pass / 1 skip / 0 fail, 17 files)",
+    "frontend": "453 files / 2967 tests PASS",
+    "lintLedger": "PASS (181 actual / 116 ledger entries; warnings 2371 unchanged)",
+    "types": "PASS",
+    "knipRatchet": "PASS (351 keys)",
+    "codeSize": "PASS (73 files / 70766 lines)",
+    "boundary": "PASS (kernel 75 / adapters 41 / host 34, 0 violations)",
+    "docsCheck": "PASS (working 707 registered; clean commit tree 706/688)"
+  },
+  "closeout": {
+    "command": "npm run closeout",
+    "attempts": [
+      {
+        "ok": false,
+        "gate": "ui:audit:check",
+        "reason": "frontend cleanup needs docs/ui-productization-audit.md sync; added zero-behavior note"
+      },
+      {
+        "ok": false,
+        "gate": "test:changed",
+        "reason": "readings drift (540→541), block95 stale source assertion, block164 undefined/ dir, knip dynamic-entry test workspaces, HK undefined assertion; fixed"
+      },
+      {
+        "ok": false,
+        "gate": "test:changed",
+        "reason": "flaky frontend tests under parallel full suite (McpAppCard, KnowledgeSpacePanel, AppRailContext item89); stabilized waits/timeouts"
+      },
+      {
+        "ok": true,
+        "exitCode": 0,
+        "note": "final run acceptance/petri-redundancy-cleanup-2026-12-15/CLOSEOUT-FINAL.txt"
+      }
+    ],
+    "codeStageRun": {
+      "ok": true,
+      "exitCode": 0,
+      "gateSummary": "29/29 PASS",
+      "testChanged": {
+        "changedFiles": 321,
+        "nodeTestFiles": 456,
+        "nodeTests": 3550,
+        "nodePass": 3533,
+        "nodeFail": 0,
+        "nodeSkip": 17,
+        "frontendRelatedFiles": 199,
+        "frontendRelatedTests": 1311,
+        "frontendFiles": 271,
+        "frontendTests": 1774,
+        "frontendAllFiles": 453,
+        "frontendAllTests": 2967
+      },
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "reportOnly": "quality:perf/quality:ear pre-existing red; other reports OK",
+      "note": "code+closeout-docs staged full test:changed run; log acceptance/petri-redundancy-cleanup-2026-12-15/CLOSEOUT-CODE-STAGE.log.gz"
+    },
+    "finalRun": {
+      "ok": true,
+      "exitCode": 0,
+      "gateSummary": "29/29 PASS",
+      "testChanged": {
+        "changedFiles": 117,
+        "nodeTestFiles": 67,
+        "nodeTests": 512,
+        "nodePass": 510,
+        "nodeFail": 0,
+        "nodeSkip": 2,
+        "frontendTestFiles": 1,
+        "frontendTests": 7,
+        "frontendPass": 7,
+        "frontendFail": 0
+      },
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "log": "acceptance/petri-redundancy-cleanup-2026-12-15/CLOSEOUT-FINAL.log.gz",
+      "note": "29/29 gate chain exit 0; gate:arch-cycles / quality:arch skipped (domain-disjoint, honestly marked); earlier code-stage run had arch-cycles PASS"
+    }
+  },
+  "concurrentWipUntouched": true,
+  "protocolV1SchemaUntouched": true,
+  "newDependencies": 0
+}
