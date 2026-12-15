@@ -30,18 +30,18 @@
         "q5"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "ORCH-2 swarm ADR（Q5 路线 A）：能力/选项/决策/动态 spawn 指令/角色/预算 12·3/重试/终止/取消/血缘 + PROTO-2 候选清单 + 诚实边界。"
+      "notes": "ORCH-2 swarm ADR（Q5 路线 A，Accepted）：能力/选项/决策/动态 spawn 指令/角色/预算 12·3/重试/终止/取消/血缘 + PROTO-2 候选清单 + 诚实边界（不把未实现写成已支持）。"
     },
     {
       "id": "ORCH-2-SWARM-EXTENSION-2026-12-15",
       "path": "docs/orch-2-swarm-extension-2026-12-15.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "orch-2-swarm-extension",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "IN_PROGRESS",
+      "phase": "DONE-VERIFIED",
       "tags": [
         "orch-2",
         "swarm",
@@ -50,7 +50,8 @@
         "governance"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 用户发令继续 ORCH-2 + 拍板 Q5 路线 A：先 ADR，在 payload.orchestration/Task API 组合内实现 swarm 扩展（动态子 Agent 生成/角色/重试/预算 12·3 硬上限/取消/血缘）；不改 v1 schema/不新增协议事件；实现/验收进行中。"
+      "notes": "2026-12-15 用户发令继续 ORCH-2 + 拍板 Q5 路线 A：先 ADR（docs/orch-2-swarm-adr-2026-12-15.md）；Task API mode=swarm / payload.orchestration 组合内实现 swarm（运行期动态 spawn 指令/角色/权限交集/汇总冲突/失败重试/预算 12·3 硬上限/深度终止/取消级联/审计血缘）；不改 v1 schema/不新增协议事件（缺口归 PROTO-2）；HK-01 4/4、定向全绿、closeout 31/31 PASS（含 eval:host-sdk:gate/release:host-sdk:pin 专项门）；代码 e7eeb55d8；不启动 PKG/SEC/HA/PROTO-2 等后续包；并发 notes WIP 未提交。",
+      "lastVerifiedAt": "2026-12-15"
     },
     {
       "id": "ORCH-1-PROTOCOL-TASK-ORCHESTRATION-2026-12-15",
@@ -242,7 +243,7 @@
         "plan"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。 2026-12-15 EVAL-1 已收口（代码 638902c8f）；REL-1 等后续包未启动。 2026-12-15 REL-1 已收口（代码 2640854e2）；后续包未启动。 2026-12-15 TOOL-1 已收口（代码 64390fbcd）；TOOL-2 已收口（代码 207039367）；ORCH-1 已收口（代码 e193aeebf）；ORCH-2/PKG-1/SEC-1/HA-1/PROTO-2 等后续包未启动。"
+      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。 2026-12-15 EVAL-1 已收口（代码 638902c8f）；REL-1 等后续包未启动。 2026-12-15 REL-1 已收口（代码 2640854e2）；后续包未启动。 2026-12-15 TOOL-1 已收口（代码 64390fbcd）；TOOL-2 已收口（代码 207039367）；ORCH-1 已收口（代码 e193aeebf）；ORCH-2 已收口（代码 e7eeb55d8）；PKG-1/SEC-1/HA-1/PROTO-2 等后续包未启动。"
     },
     {
       "id": "NEXT-PHASE-E2E-PROMPT-2026-11-20",

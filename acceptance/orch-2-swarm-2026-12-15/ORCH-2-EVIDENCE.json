@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "orch-2-swarm-evidence",
+  "workPackage": "ORCH-2-SWARM-EXTENSION-2026-12-15",
+  "generatedAt": "2026-12-15T11:50:00.000Z",
+  "codeCommit": "e7eeb55d8",
+  "closeoutCommit": "this-closeout-commit",
+  "q5Decision": {
+    "route": "A: ADR + implementation inside existing payload.orchestration / Task API composition",
+    "protocolV1SchemaChanged": false,
+    "newProtocolEvents": [],
+    "runtimeDynamicSubagents": "agent output structured spawn directives parsed at runtime; origin=dynamic, parentAgentId/depth",
+    "hardLimits": {
+      "maxSubagents": 12,
+      "maxConcurrency": 3
+    },
+    "limitDirection": "request can tighten only; effective min(requested, hard limit)",
+    "defaults": {
+      "maxRetries": 1,
+      "maxDepth": 2,
+      "dynamicSpawn": true,
+      "conflictPolicy": "first"
+    },
+    "permissions": "parent -> role -> agent intersection",
+    "proto2Candidates": "dynamic spawn/control events, approval callback extension, swarm-specific events, cross-host/distributed recovery"
+  },
+  "scope": {
+    "adr": "docs/orch-2-swarm-adr-2026-12-15.md",
+    "plan": "docs/orch-2-swarm-extension-2026-12-15.md",
+    "swarmSpec": "core/packages/kernel/orchestration/swarm-spec.js",
+    "swarmRunner": "core/packages/kernel/orchestration/swarm.js",
+    "taskApi": "core/packages/kernel/orchestration/task-api.js",
+    "orchestrationIndex": "core/packages/kernel/orchestration/index.js",
+    "protocolNormalization": "scripts/kernel-protocol-orchestration.mjs",
+    "loopbackServer": "scripts/kernel-protocol-loopback-server.mjs",
+    "hk01": "test/orch-2-swarm.test.mjs",
+    "compat": "ORCHESTRATION_MODES kept 5; existing 5 modes and no-orchestration path unchanged; ORCH-1 test invalid-mode sample updated to swarm-bad"
+  },
+  "acceptance": {
+    "hk01": "4/4 PASS (test/orch-2-swarm.test.mjs)",
+    "hkCoverage": [
+      "dispatch/roles/dynamic spawn/lineage/aggregation/conflict",
+      "failure retry (transient recovery + permanent failure)",
+      "budget exhaustion (dynamic maxSubagents=12 hard cap / seed cap)",
+      "cancel (pre-aborted + mid-run cascade)",
+      "audit lineage (parentAgentId/depth/origin/attempts/traceTree/evidence/usage)",
+      "protocol E2E loopback (dynamic spawn via mock output directive, lineage terminal data, budget, hard caps)"
+    ],
+    "targeted": "PASS (orch-1, kernel-protocol-loopback/cutover/host-tools, host-sdk-h1..h5, host-sdk-release-drill, host-sdk-eval, agent-kernel-sdk-s2/s5, obs-1, tool-1/tool-2; eval gate + release pin rerun PASS)",
+    "closeoutCodeStage": {
+      "changedFiles": 119,
+      "nodeTestFiles": 88,
+      "nodeTests": 706,
+      "nodePass": 705,
+      "nodeFail": 0,
+      "nodeSkip": 1,
+      "frontendTestFiles": 1,
+      "frontendPass": 7,
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "gateChain": "31/31 PASS (includes eval:host-sdk:gate and release:host-sdk:pin; arch-cycles/quality:arch PASS; report-only perf/ear pre-existing red)",
+      "logRetention": "no full closeout log gzip retained (asset-weight 50MiB headroom)"
+    },
+    "static": {
+      "boundary": "kernel 77 / adapters 41 / host 35, 0 violations",
+      "lintLedger": "PASS (181 actual / 116 entries; warnings 2371 unchanged)",
+      "knip": "PASS (351 keys)",
+      "codeSize": "PASS (73 files / 70824 lines)",
+      "trackedConsistency": "PASS (5249 refs)",
+      "assetWeight": "PASS (49.94MiB before evidence)"
+    },
+    "docsCheck": "PASS (working 715 registered; clean commit tree 714/696)",
+    "schemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+    "hostSdkFreezeSha256": "ff5829a78837da258f4ceb6ca76fc2726c7fe9814daf78e5a3e0f0c4b918bb75",
+    "closeoutFinal": {
+      "changedFiles": 116,
+      "nodeTestFiles": 63,
+      "frontendTestFiles": 1,
+      "nodeTests": 425,
+      "nodePass": 424,
+      "nodeFail": 0,
+      "nodeSkip": 1,
+      "frontendTests": 7,
+      "frontendPass": 7,
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "gateChain": "31/31 PASS (includes eval:host-sdk:gate and release:host-sdk:pin; arch-cycles/quality:arch PASS; report-only perf/ear pre-existing red)",
+      "assetWeight": "PASS (49.95MiB / 50.00MiB)"
+    }
+  },
+  "limitations": [
+    "PKG-1/SEC-1/HA-1/PROTO-2 and later packages not started",
+    "swarm is a Task API/protocol orchestration extension; dynamic spawn triggered by agent output directives, not protocol-level control events (PROTO-2)",
+    "no new protocol event types; child events reuse existing v1 types with subtaskId/subtaskTraceId; lineage/subtasks/traceTree/evidence in result/terminal data",
+    "protocol v1 has no task-cancel kind; cancellation verified at Task API contract layer",
+    "no publish/Aliyun/cloud changes; concurrent notes WIP untouched"
+  ],
+  "pendingOwnerDecisions": [],
+  "concurrentWipUntouched": true
+}

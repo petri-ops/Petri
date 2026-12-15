@@ -7,7 +7,7 @@
   - 必须覆盖运行期动态生成子 Agent（区别于预声明 subtasks）。
   - 预算/并发：swarm 单列硬上限 `maxSubagents=12`、`maxConcurrency=3`（请求只能收紧不能放宽）。
   - 若 ADR 判定确需新协议事件/控制语义，则明确归入 PROTO-2，不在 protocol v1 硬塞。
-- **状态**：`in_progress`（实现与定向验证完成；待 closeout 收口回写）
+- **状态**：`completed`（代码 `e7eeb55d8` + 本收口提交；`DONE-VERIFIED`）
 - **范围**：
   - **先 ADR**：`docs/orch-2-swarm-adr-2026-12-15.md`（路线 A 决策、能力/边界、动态 spawn 指令、角色/预算/重试/终止/取消/血缘、PROTO-2 缺口清单、诚实声明不得把未实现写成已支持）。
   - `core/packages/kernel/orchestration/swarm.js` + `swarm-spec.js`：swarm 扩展（Task API `mode='swarm'`）：初始 seed agents + 运行期从 Agent 输出解析结构化 spawn 指令动态生成子 Agent（`origin:'dynamic'`、`parentAgentId`、`depth`）；角色（instructions/tools/permissions/maxSteps/maxRetries）；权限逐层交集（父→角色→Agent）；默认 `maxRetries=1`、`maxDepth=2`、`dynamicSpawn=true`；硬上限 `maxSubagents=12`/`maxConcurrency=3`（min 夹紧）；`conflictPolicy` 汇总；失败/`max_steps`/抛错重试（cancelled 不重试）；预算/深度超限拒绝并终止（`orchestration_budget_exceeded`/`swarm_depth_exceeded`）；AbortSignal 取消级联；结果/终态带完整血缘（`lineage`、`traceTree`、`evidence`、`subtasks`、`orchestration`/`swarm` 摘要、usage 汇总）。
@@ -23,7 +23,17 @@
   - 静态门：lint ledger/knip/code-size/tracked-consistency/docs:check/asset-weight PASS；`closeout` 全绿（如实标注 report-only）。
   - 证据 `acceptance/orch-2-swarm-2026-12-15/`；代码与收口 commit 分离；并发 notes WIP 不提交。
 
-## 验收结果（待 closeout 回写）
+## 验收结果（2026-12-15）
+
+- **ADR**：`docs/orch-2-swarm-adr-2026-12-15.md`（Q5 路线 A 决策；能力/边界/动态 spawn 指令/角色/预算 12·3/重试/终止/取消/血缘 + PROTO-2 候选清单 + 诚实边界）。
+- **HK-01**：`test/orch-2-swarm.test.mjs` **4/4 PASS**（ADR/Q5 规范化与硬上限；swarm 核心动态 spawn/角色/权限交集/并发/汇总冲突/审计血缘；重试/预算耗尽/深度终止/取消；协议回环 E2E）。
+- **定向回归**：`orch-1`、`kernel-protocol-loopback/cutover/host-tools`、`host-sdk-h1..h5`、`host-sdk-release-drill`、`host-sdk-eval`、`agent-kernel-sdk-s2/s5`、`obs-1`、`tool-1/2`、`block511` 等全绿；`eval:host-sdk:gate`、`release:host-sdk:pin` 复跑 PASS；protocol v1 schema SHA `ffcb842c…e483` 与 host-sdk freeze SHA 不变。
+- **代码阶段 closeout**：`closeout -- --gate eval:host-sdk:gate --gate release:host-sdk:pin` **31/31 PASS（exit 0）**；`test:changed` changed=119 / nodeTests=88：node **706 tests（705 pass / 0 fail / 1 skip）** + 前端 1 文件 7/7；post-h9 contracts 11 文件/187 项 PASS；`gate:arch-cycles`/`quality:arch` PASS；report-only `quality:perf`/`quality:ear` 既有红。
+- **边界/静态门**：`gate:kernel-boundaries` kernel 77 / adapters 41 / host 35 0 违规；`quality:lint:ledger`（181 实际 / 116 条台账，warnings 2371 未涨）；`quality:knip:check`（351 键）；`gate:code-size`（73 文件 / 70824 行）；`gate:tracked-consistency`（5249 引用）；`gate:asset-weight` PASS；`docs:check` 工作树 715 registered（clean 提交树 714/696）PASS。
+- **证据**：`acceptance/orch-2-swarm-2026-12-15/`（证据 md/json；因 asset-weight 50MiB 余量收敛不保留大体积 closeout 日志 gzip，关键统计如实记录于本表与证据 JSON）。
+
+- **最终 closeout**：收口文档定稿后跑 `closeout -- --gate eval:host-sdk:gate --gate release:host-sdk:pin` **31/31 PASS（exit 0）**；`test:changed` changed=116 / nodeTests=63：node 425 tests（424 pass / 0 fail / 1 skip）+ 前端 1 文件 7/7；post-h9 11 文件 187 项 PASS；asset-weight 49.95MiB/50.00MiB PASS；EVAL gate 与 REL pin 专项门 PASS；report-only perf/ear 既有红。
+
 
 ## 遗留/限制
 
