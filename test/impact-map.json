@@ -11321,6 +11321,22 @@
         "frontend-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "agent-kernel-sdk-s0",
+      "note": "KERNEL-SDK-S0 边界测绘：只读盘点脚本/证据/报告；证据 acceptance/agent-kernel-sdk-s0/。",
+      "patterns": [
+        "scripts/agent-kernel-sdk-s0.mjs",
+        "test/agent-kernel-sdk-s0.test.mjs",
+        "acceptance/agent-kernel-sdk-s0/**"
+      ],
+      "tests": [
+        "test/agent-kernel-sdk-s0.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

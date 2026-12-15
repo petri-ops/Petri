@@ -1,3 +1,4 @@
+最后更新：2026-12-15（🚀 **通用 Agent 内核 SDK 边界化 开工（用户预授权连续推进）**：S0 边界测绘已收口——候选 121 文件/24,208 行、端口 7 个/协议 v1 草案/门禁设计/S1 清单 12 文件；证据 `acceptance/agent-kernel-sdk-s0/`；S1 仓内抽包 `core/packages/kernel` 进行中。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-15（✅ **UPG 三阶段全部收口**：UPG-P0-01～05、UPG-P1-01～05、UPG-P2-01～04 全部完成（最后一包 P2-04 交付体验收口：更新说明/更新日志、已验证旧包回滚、安装包瘦身 payload −18.34%、发布流水注入步骤；Golden 9/9、HK-01 7/7、closeout 28/28；证据 `acceptance/upgrade-2026-12-14/UPG-P2-04-EVIDENCE.md`）。串行槽位空；后续排队 **通用 Agent 内核 SDK 边界化**（`docs/agent-kernel-sdk-plan-2026-12-15.md`，planned/queued，待 owner 发令，未开工）。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-15（后续排队登记：通用 Agent 内核 SDK 边界化 → `docs/agent-kernel-sdk-plan-2026-12-15.md`（planned，UPG 全部收口后发令）。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-14（产品升级蓝图与详细工作计划落档 → `docs/product-upgrade-plan-2026-12-14.md`；三阶段 P0 减重与主线→P1 Agent 内核深化→P2 生态与飞轮；逐包发令、不自动开工。G0 永久 maintained · G1 进行中（六序按令推进）。）

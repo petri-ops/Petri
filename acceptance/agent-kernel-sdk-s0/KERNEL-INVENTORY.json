@@ -1,0 +1,2060 @@
+{
+  "schemaVersion": 1,
+  "workPackage": "KERNEL-SDK-S0",
+  "generatedAt": "2026-12-15T04:56:45.602Z",
+  "readOnly": true,
+  "scope": {
+    "candidateRoots": [
+      "core/shared-backend/llm-providers",
+      "core/petri-server/helpers/model",
+      "core/petri-server/helpers/harness",
+      "core/petri-server/helpers/loop-orchestrator",
+      "core/petri-server/helpers/memory",
+      "core/petri-server/helpers/observability",
+      "core/petri-server/helpers/task",
+      "core/petri-server/helpers/agent",
+      "core/petri-server/helpers/approval",
+      "core/petri-server/helpers/tools",
+      "core/petri-server/helpers/tools-executor"
+    ],
+    "candidateFiles": [
+      "core/shared-backend/loop-contract.js",
+      "core/shared-backend/loop-controller.js",
+      "core/shared-backend/loop-validators.js",
+      "core/shared-backend/loop-validator-registry.js",
+      "core/shared-backend/loop-failure-diagnoser.js",
+      "core/shared-backend/loop-repair-strategy.js",
+      "core/shared-backend/loop-checkpoint.js",
+      "core/shared-backend/loop-stall-resume.js",
+      "core/shared-backend/redaction.js",
+      "core/shared-backend/canonical-json.js",
+      "core/shared-backend/budget-constants.js",
+      "core/petri-server/helpers/agent-resilience.js",
+      "core/petri-server/helpers/agent-loop-helpers.js",
+      "core/petri-server/helpers/conversation-compaction.js",
+      "core/petri-server/helpers/message-trimmer.js",
+      "core/petri-server/helpers/token-estimator.js",
+      "core/petri-server/helpers/tools-executor.js",
+      "core/petri-server/agent-tools/tool-contract-v2.js"
+    ],
+    "s1Batch": [
+      "core/shared-backend/loop-contract.js",
+      "core/shared-backend/loop-controller.js",
+      "core/shared-backend/loop-validators.js",
+      "core/shared-backend/loop-validator-registry.js",
+      "core/shared-backend/loop-failure-diagnoser.js",
+      "core/shared-backend/loop-repair-strategy.js",
+      "core/shared-backend/loop-checkpoint.js",
+      "core/shared-backend/loop-stall-resume.js",
+      "core/shared-backend/redaction.js",
+      "core/petri-server/helpers/harness/approval-tiers.js",
+      "core/petri-server/helpers/harness/artifact-verify.js",
+      "core/petri-server/helpers/harness/harness-state.js"
+    ]
+  },
+  "baselineReconciliation": {
+    "measured": {
+      "files": 1509,
+      "lines": 324824,
+      "roots": [
+        "src",
+        "core",
+        "frontend/src"
+      ],
+      "excludes": "tests, node_modules, dist, build, non-code assets"
+    },
+    "planClaim": {
+      "productLines": 325915,
+      "candidateLines": 19961,
+      "sharedBackendAddon": "约 2.7 万行合计",
+      "source": "docs/agent-kernel-sdk-plan-2026-12-15.md §2 (2026-12-15)"
+    },
+    "notesClaim": {
+      "files": 1702,
+      "lines": 322798,
+      "tests": 1411,
+      "source": "2026-12-15 通用 Agent SDK 讨论纪要 §10"
+    },
+    "reconciliation": "S0 实测口径=src+core+frontend/src 非测试生产代码；与计划/纪要差异源于统计范围（是否含注释/样式/生成文件）与时间点，后续以 S0 实测口径为准。"
+  },
+  "totals": {
+    "files": 121,
+    "lines": 24208,
+    "kernelReadyFiles": 66,
+    "kernelReadyLines": 11765,
+    "needsAdapterFiles": 51,
+    "needsAdapterLines": 11197,
+    "hostOnlyFiles": 4,
+    "hostOnlyLines": 1246
+  },
+  "categories": {
+    "tools-policy": {
+      "files": 31,
+      "lines": 6168,
+      "kernelReady": 13,
+      "needsAdapter": 17,
+      "hostOnly": 1
+    },
+    "loop-harness": {
+      "files": 20,
+      "lines": 7823,
+      "kernelReady": 14,
+      "needsAdapter": 6,
+      "hostOnly": 0
+    },
+    "agent-orchestration": {
+      "files": 19,
+      "lines": 1873,
+      "kernelReady": 12,
+      "needsAdapter": 5,
+      "hostOnly": 2
+    },
+    "context-memory": {
+      "files": 10,
+      "lines": 1512,
+      "kernelReady": 6,
+      "needsAdapter": 4,
+      "hostOnly": 0
+    },
+    "model-interaction": {
+      "files": 28,
+      "lines": 5675,
+      "kernelReady": 14,
+      "needsAdapter": 13,
+      "hostOnly": 1
+    },
+    "observability-task": {
+      "files": 10,
+      "lines": 1024,
+      "kernelReady": 4,
+      "needsAdapter": 6,
+      "hostOnly": 0
+    },
+    "shared-primitives": {
+      "files": 3,
+      "lines": 133,
+      "kernelReady": 3,
+      "needsAdapter": 0,
+      "hostOnly": 0
+    }
+  },
+  "couplingAudit": {
+    "db": {
+      "files": 20,
+      "lines": 3445,
+      "top": [
+        "core/petri-server/helpers/loop-orchestrator/post-turn.js",
+        "core/petri-server/helpers/loop-orchestrator/run-persistence.js",
+        "core/petri-server/helpers/loop-orchestrator/harness-integration.js",
+        "core/petri-server/helpers/conversation-compaction.js",
+        "core/petri-server/helpers/approval/policy-observation-store.js"
+      ]
+    },
+    "express-routes": {
+      "files": 3,
+      "lines": 1463,
+      "top": [
+        "core/petri-server/helpers/tools-executor.js",
+        "core/petri-server/helpers/tools-executor/private-file-handlers.js",
+        "core/petri-server/helpers/model/model-context-windows.js"
+      ]
+    },
+    "electron": {
+      "files": 0,
+      "lines": 0,
+      "top": []
+    },
+    "host-config": {
+      "files": 9,
+      "lines": 1884,
+      "top": [
+        "core/petri-server/helpers/agent-resilience.js",
+        "core/petri-server/helpers/task/task-spec.js",
+        "core/petri-server/helpers/conversation-compaction.js",
+        "core/petri-server/helpers/model/files-provider.js",
+        "core/petri-server/helpers/approval/trust-policy.js"
+      ]
+    },
+    "filesystem": {
+      "files": 18,
+      "lines": 4438,
+      "top": [
+        "core/petri-server/helpers/tools-executor.js",
+        "core/petri-server/helpers/tools-executor/result-files.js",
+        "core/petri-server/helpers/tools-executor/job-run-finalizer.js",
+        "core/petri-server/helpers/tools-executor/private-file-handlers.js",
+        "core/shared-backend/llm-providers/io-transcript.js"
+      ]
+    },
+    "env": {
+      "files": 16,
+      "lines": 4180,
+      "top": [
+        "core/petri-server/helpers/tools-executor.js",
+        "core/shared-backend/llm-providers/model-gateway.js",
+        "core/petri-server/helpers/agent-resilience.js",
+        "core/petri-server/helpers/agent/interpret.js",
+        "core/petri-server/helpers/tools-executor/private-file-handlers.js"
+      ]
+    },
+    "network": {
+      "files": 7,
+      "lines": 2840,
+      "top": [
+        "core/petri-server/helpers/tools-executor.js",
+        "core/shared-backend/llm-providers/deepseek.js",
+        "core/shared-backend/llm-providers/responses.js",
+        "core/shared-backend/llm-providers/anthropic.js",
+        "core/shared-backend/llm-providers/dashscope-vision.js"
+      ]
+    },
+    "private-prompts": {
+      "files": 4,
+      "lines": 1246,
+      "top": [
+        "core/petri-server/helpers/tools-executor.js",
+        "core/petri-server/helpers/model/model-context-windows.js",
+        "core/petri-server/helpers/agent/chitchat-fast-path.js",
+        "core/petri-server/helpers/agent/session-workspace.js"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "core/petri-server/agent-tools/tool-contract-v2.js",
+      "lines": 465,
+      "category": "tools-policy",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 7,
+      "internalRequires": [
+        "../../shared-backend/redaction",
+        "./tool-defs",
+        "./tool-metadata",
+        "./tool-surface-tiers",
+        "../helpers/agent/provider-tool-names",
+        "./registry",
+        "./agent-tool-interceptor"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/agent-loop-helpers.js",
+      "lines": 165,
+      "category": "loop-harness",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 6,
+      "internalRequires": [
+        "../shared-backend/loop-contract",
+        "../../shared-backend/loop-contract",
+        "./helpers/runtime-policy",
+        "./helpers/trust-policy",
+        "./runtime-policy",
+        "./approval/trust-policy"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/agent-resilience.js",
+      "lines": 388,
+      "category": "loop-harness",
+      "coupling": [
+        "host-config",
+        "env"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 4,
+      "internalRequires": [
+        "./feature-flags",
+        "./token-estimator",
+        "./ai-usage"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/agent/act-tool.js",
+      "lines": 97,
+      "category": "agent-orchestration",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../db"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/agent/agent-execution-policy.js",
+      "lines": 35,
+      "category": "agent-orchestration",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/agent/agent-journal.js",
+      "lines": 113,
+      "category": "agent-orchestration",
+      "coupling": [
+        "host-config",
+        "filesystem"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../../shared-backend/data-paths"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/agent/agent-pause.js",
+      "lines": 60,
+      "category": "agent-orchestration",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/agent/agent-reconciliation.js",
+      "lines": 75,
+      "category": "agent-orchestration",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/agent/agent-task-lifecycle.js",
+      "lines": 40,
+      "category": "agent-orchestration",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/agent/agent-team.js",
+      "lines": 180,
+      "category": "agent-orchestration",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 4,
+      "internalRequires": [
+        "./agent-journal",
+        "../conversations",
+        "./json-schema-subset",
+        "./agent-pause"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/agent/chat-summary.js",
+      "lines": 167,
+      "category": "agent-orchestration",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 2,
+      "internalRequires": [
+        "../../db",
+        "../model/model-tasks"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/agent/chitchat-fast-path.js",
+      "lines": 76,
+      "category": "agent-orchestration",
+      "coupling": [
+        "db",
+        "private-prompts"
+      ],
+      "recommendation": "host-only",
+      "requireCount": 3,
+      "internalRequires": [
+        "../model/model-tasks",
+        "../../agent-task-store",
+        "../conversations"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/agent/context-freshness.js",
+      "lines": 74,
+      "category": "agent-orchestration",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/agent/generation-intent.js",
+      "lines": 82,
+      "category": "agent-orchestration",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/agent/interpret.js",
+      "lines": 359,
+      "category": "agent-orchestration",
+      "coupling": [
+        "env"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 5,
+      "internalRequires": [
+        "../decision-api",
+        "../decision/decision-thresholds",
+        "../decision-config",
+        "../../../shared-backend/pack-scientific-profiles",
+        "../model/model-tasks"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/agent/json-schema-subset.js",
+      "lines": 149,
+      "category": "agent-orchestration",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../../packages/std/is-plain-object"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/agent/no-stream-subscriber.js",
+      "lines": 18,
+      "category": "agent-orchestration",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/agent/prompt-enhance-retry.js",
+      "lines": 32,
+      "category": "agent-orchestration",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/agent/provider-tool-names.js",
+      "lines": 28,
+      "category": "agent-orchestration",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/agent/report-guard.js",
+      "lines": 115,
+      "category": "agent-orchestration",
+      "coupling": [
+        "env"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 2,
+      "internalRequires": [
+        "../decision/judge-core",
+        "../decision-config"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/agent/session-workspace.js",
+      "lines": 43,
+      "category": "agent-orchestration",
+      "coupling": [
+        "db",
+        "private-prompts"
+      ],
+      "recommendation": "host-only",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../db"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/agent/user-question-store.js",
+      "lines": 130,
+      "category": "agent-orchestration",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/approval/admin-gov.js",
+      "lines": 74,
+      "category": "tools-policy",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../db"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/approval/approval-explanation.js",
+      "lines": 71,
+      "category": "tools-policy",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "../model/model-tasks"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/approval/approval-input-revalidation.js",
+      "lines": 106,
+      "category": "tools-policy",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 5,
+      "internalRequires": [
+        "../../agent-tools/registry",
+        "../../agent-tools/agent-tool-interceptor",
+        "../../agent-tools/workspace-tools",
+        "../../agent-tools/agent-tool-policy",
+        "../agent-user-rules"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/approval/approval-persistence.js",
+      "lines": 71,
+      "category": "tools-policy",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../db"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/approval/command-risk-rules.js",
+      "lines": 68,
+      "category": "tools-policy",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/approval/command-risk-spans.js",
+      "lines": 128,
+      "category": "tools-policy",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "./command-risk-rules"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/approval/guard-ack-store.js",
+      "lines": 52,
+      "category": "tools-policy",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "./approval-persistence"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/approval/guest-permissions.js",
+      "lines": 162,
+      "category": "tools-policy",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 2,
+      "internalRequires": [
+        "../../db",
+        "./permissions-contract"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/approval/mcp-env-crypto.js",
+      "lines": 94,
+      "category": "tools-policy",
+      "coupling": [
+        "filesystem",
+        "env"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/approval/permissions-contract.js",
+      "lines": 144,
+      "category": "tools-policy",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/approval/permissions.js",
+      "lines": 159,
+      "category": "tools-policy",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 3,
+      "internalRequires": [
+        "../../db",
+        "./permissions-contract",
+        "./guest-permissions"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/approval/policy-observation-store.js",
+      "lines": 259,
+      "category": "tools-policy",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../db"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/approval/tool-approval-policy.js",
+      "lines": 137,
+      "category": "tools-policy",
+      "coupling": [
+        "host-config",
+        "filesystem"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 3,
+      "internalRequires": [
+        "../../../packages/std/is-plain-object",
+        "../../../shared-backend/data-paths.js",
+        "../agent/provider-tool-names.js"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/approval/trust-policy.js",
+      "lines": 198,
+      "category": "tools-policy",
+      "coupling": [
+        "host-config",
+        "filesystem"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 3,
+      "internalRequires": [
+        "../../../packages/std/is-plain-object",
+        "../../../packages/shared-config/config-schema.js",
+        "../../../shared-backend/data-paths.js"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/approval/upload-domain-validation.js",
+      "lines": 153,
+      "category": "tools-policy",
+      "coupling": [
+        "filesystem"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/conversation-compaction.js",
+      "lines": 299,
+      "category": "context-memory",
+      "coupling": [
+        "db",
+        "host-config",
+        "env"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 12,
+      "internalRequires": [
+        "./config/memory-policy",
+        "./feature-flags",
+        "./agent-resilience",
+        "./token-estimator",
+        "./model/model-tasks",
+        "./memory/memory-outbound",
+        "./ai-settings",
+        "../agent-task-store"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/harness/approval-tiers.js",
+      "lines": 78,
+      "category": "loop-harness",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/harness/artifact-verify.js",
+      "lines": 252,
+      "category": "loop-harness",
+      "coupling": [
+        "filesystem"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/harness/harness-state.js",
+      "lines": 440,
+      "category": "loop-harness",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "./artifact-verify"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/harness/run-summary.js",
+      "lines": 206,
+      "category": "loop-harness",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 4,
+      "internalRequires": [
+        "../../agent-task-store",
+        "../../db",
+        "../approval-request-store"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/loop-orchestrator/harness-integration.js",
+      "lines": 304,
+      "category": "loop-harness",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 8,
+      "internalRequires": [
+        "../harness/harness-state",
+        "../harness/approval-tiers",
+        "../../../shared-backend/schema-versions",
+        "../decision/loop-decision",
+        "../../agent-tools/registry",
+        "../../agent-tools/agent-tool-policy",
+        "../../db",
+        "../plans"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/loop-orchestrator/post-turn.js",
+      "lines": 444,
+      "category": "loop-harness",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 11,
+      "internalRequires": [
+        "../../../shared-backend/loop-contract",
+        "../../../shared-backend/loop-controller",
+        "../../../shared-backend/loop-validator-registry",
+        "../../../shared-backend/loop-failure-diagnoser",
+        "../../../shared-backend/loop-repair-strategy",
+        "../../../shared-backend/task-confirmation-hooks",
+        "../../db",
+        "../decision/loop-decision",
+        "./result-cards",
+        "./run-persistence",
+        "./harness-integration"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/loop-orchestrator/provider-turn.js",
+      "lines": 300,
+      "category": "loop-harness",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 3,
+      "internalRequires": [
+        "../../agent-tools",
+        "../../../shared-backend/loop-stall-resume",
+        "../web/network-retry"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/loop-orchestrator/result-cards.js",
+      "lines": 94,
+      "category": "loop-harness",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/loop-orchestrator/run-persistence.js",
+      "lines": 391,
+      "category": "loop-harness",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 7,
+      "internalRequires": [
+        "../../../shared-backend/loop-contract",
+        "../../../shared-backend/loop-controller",
+        "../../../shared-backend/error-log",
+        "../../../shared-backend/loop-checkpoint",
+        "../../../shared-backend/task-confirmation-hooks",
+        "../../db"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/loop-orchestrator/vision-cache.js",
+      "lines": 43,
+      "category": "loop-harness",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../agent-tools/vision-image-io"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/memory/embedding-availability.js",
+      "lines": 28,
+      "category": "context-memory",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../../shared-backend/llm-providers/model-profile"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/memory/embedding-dim-guard.js",
+      "lines": 28,
+      "category": "context-memory",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/memory/local-retrieval.js",
+      "lines": 156,
+      "category": "context-memory",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/memory/memory-guard.js",
+      "lines": 111,
+      "category": "context-memory",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/memory/memory-lifecycle.js",
+      "lines": 156,
+      "category": "context-memory",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "../config/memory-policy"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/memory/memory-outbound.js",
+      "lines": 94,
+      "category": "context-memory",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../db"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/memory/memory-privacy.js",
+      "lines": 102,
+      "category": "context-memory",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../db"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/memory/memory-vectors.js",
+      "lines": 243,
+      "category": "context-memory",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 6,
+      "internalRequires": [
+        "../../db",
+        "./embedding-dim-guard",
+        "../config/memory-policy",
+        "./memory-outbound",
+        "../model-gateway",
+        "./local-retrieval"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/message-trimmer.js",
+      "lines": 295,
+      "category": "context-memory",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "./token-estimator"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/model/files-provider.js",
+      "lines": 214,
+      "category": "model-interaction",
+      "coupling": [
+        "host-config"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 1,
+      "internalRequires": [
+        "../ai-settings"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/model/files-registry.js",
+      "lines": 139,
+      "category": "model-interaction",
+      "coupling": [
+        "filesystem",
+        "env"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../../packages/std/atomic-file"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/model/model-access.js",
+      "lines": 100,
+      "category": "model-interaction",
+      "coupling": [
+        "host-config",
+        "filesystem"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../../shared-backend/data-paths.js"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/model/model-capability-probe.js",
+      "lines": 122,
+      "category": "model-interaction",
+      "coupling": [
+        "host-config"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 3,
+      "internalRequires": [
+        "../model-gateway",
+        "../ai-settings",
+        "../../../shared-backend/llm-providers/thinking-level"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/model/model-context-windows.js",
+      "lines": 161,
+      "category": "model-interaction",
+      "coupling": [
+        "express-routes",
+        "network",
+        "private-prompts"
+      ],
+      "recommendation": "host-only",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/model/model-fallback-policy.js",
+      "lines": 115,
+      "category": "model-interaction",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/model/model-tasks.js",
+      "lines": 157,
+      "category": "model-interaction",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "../model-gateway"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/model/model-timeout.js",
+      "lines": 34,
+      "category": "model-interaction",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/model/model-token-ratios.js",
+      "lines": 75,
+      "category": "model-interaction",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/model/run-usage.js",
+      "lines": 100,
+      "category": "model-interaction",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../../shared-backend/llm-providers/protocol-usage"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/model/task-routing.js",
+      "lines": 93,
+      "category": "model-interaction",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 2,
+      "internalRequires": [
+        "./model-tasks",
+        "../model-gateway"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/observability/error-log.js",
+      "lines": 6,
+      "category": "observability-task",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 3,
+      "internalRequires": [
+        "../helpers/error-log",
+        "./helpers/error-log",
+        "../../../shared-backend/error-log"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/observability/funnel-log.js",
+      "lines": 94,
+      "category": "observability-task",
+      "coupling": [
+        "db"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 2,
+      "internalRequires": [
+        "../../../packages/shared-telemetry/funnel-events.js",
+        "../../db"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/observability/incident-log.js",
+      "lines": 101,
+      "category": "observability-task",
+      "coupling": [
+        "db",
+        "env"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 3,
+      "internalRequires": [
+        "../../../shared-backend/incident-fingerprint.js",
+        "../../db",
+        "../../../shared-backend/error-log.js"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/observability/job-events.js",
+      "lines": 24,
+      "category": "observability-task",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "../event-bus"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/observability/job-live-log.js",
+      "lines": 100,
+      "category": "observability-task",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/task/stale-running-reconciler.js",
+      "lines": 157,
+      "category": "observability-task",
+      "coupling": [
+        "env"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 3,
+      "internalRequires": [
+        "./tool-job-lifecycle-registry",
+        "../observability/job-events",
+        "../agent/agent-task-lifecycle"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/task/task-spec.js",
+      "lines": 313,
+      "category": "observability-task",
+      "coupling": [
+        "host-config"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 3,
+      "internalRequires": [
+        "../agent/prompt-enhance-retry",
+        "../model-gateway",
+        "../ai-settings"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/task/tool-job-lifecycle-registry.js",
+      "lines": 53,
+      "category": "observability-task",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/task/tool-jobs-retention.js",
+      "lines": 100,
+      "category": "observability-task",
+      "coupling": [
+        "filesystem"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/task/tool-retry-policy.js",
+      "lines": 76,
+      "category": "observability-task",
+      "coupling": [
+        "env"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/token-estimator.js",
+      "lines": 154,
+      "category": "model-interaction",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "./model/model-context-windows"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/tools-executor.js",
+      "lines": 966,
+      "category": "tools-policy",
+      "coupling": [
+        "express-routes",
+        "filesystem",
+        "env",
+        "network",
+        "private-prompts"
+      ],
+      "recommendation": "host-only",
+      "requireCount": 27,
+      "internalRequires": [
+        "../../shared-backend/logger",
+        "../../shared-backend/schema-versions",
+        "./observability/job-events",
+        "./observability/job-live-log",
+        "./artifact-truth",
+        "../../shared-backend/project-run-layout",
+        "../../shared-backend/r-libs-resolver",
+        "../../shared-backend/script-host-languages",
+        "../../shared-backend/capability-bundles",
+        "../../shared-backend/runtime-resource-snapshot",
+        "../../shared-backend/tool-resource-sampler",
+        "../tool-registry",
+        "./remote-execution/remote-job-runner",
+        "./tools-executor/job-provenance",
+        "./tools-executor/tool-result-misc",
+        "./tools-executor/active-job",
+        "./tools-executor/result-files",
+        "./tools-executor/preflight",
+        "./tools-executor/private-file-handlers",
+        "./tools-executor/job-run-finalizer",
+        "./tools-executor/ssh-direct-cluster",
+        "./tools-executor/job-support",
+        "./task/tool-job-lifecycle-registry",
+        "../../shared-backend/executors",
+        "./tool-dependencies",
+        "../../shared-backend/federation-peers",
+        "./approval/upload-domain-validation"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/tools-executor/active-job.js",
+      "lines": 298,
+      "category": "tools-policy",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 3,
+      "internalRequires": [
+        "../process-lifecycle",
+        "../observability/job-events",
+        "../task/tool-job-lifecycle-registry"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/tools-executor/job-provenance.js",
+      "lines": 59,
+      "category": "tools-policy",
+      "coupling": [
+        "db",
+        "filesystem"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 5,
+      "internalRequires": [
+        "../../../shared-backend/script-host-languages",
+        "../../../shared-backend/execution-provenance",
+        "../../../shared-backend/artifact-manifest",
+        "../../db",
+        "../../plugin-loader"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/tools-executor/job-run-finalizer.js",
+      "lines": 426,
+      "category": "tools-policy",
+      "coupling": [
+        "filesystem"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 16,
+      "internalRequires": [
+        "../../../shared-backend/logger",
+        "../../../shared-backend/error-log",
+        "../../packs/result-studio/result-archive",
+        "../../../shared-backend/r-deparse-decode",
+        "../artifact-truth",
+        "../../../shared-backend/execution-context",
+        "../../../shared-backend/execution-provenance",
+        "../../../shared-backend/artifact-manifest",
+        "../../../shared-backend/runtime-resource-snapshot",
+        "../../../shared-backend/tool-resource-sampler",
+        "../task/tool-retry-policy",
+        "../task/tool-job-lifecycle-registry",
+        "./active-job",
+        "./result-files",
+        "./tool-result-misc",
+        "../../plugin-loader"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/tools-executor/job-support.js",
+      "lines": 195,
+      "category": "tools-policy",
+      "coupling": [
+        "filesystem"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 8,
+      "internalRequires": [
+        "../../../shared-backend/logger",
+        "../process-lifecycle",
+        "../task/tool-job-lifecycle-registry",
+        "./active-job",
+        "./preflight",
+        "../storage/project-notice-store",
+        "../../plugin-loader",
+        "../../tool-registry"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/tools-executor/preflight.js",
+      "lines": 106,
+      "category": "tools-policy",
+      "coupling": [
+        "filesystem"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 2,
+      "internalRequires": [
+        "../../../shared-backend/script-host-languages",
+        "../process-lifecycle"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/tools-executor/private-file-handlers.js",
+      "lines": 336,
+      "category": "tools-policy",
+      "coupling": [
+        "express-routes",
+        "filesystem",
+        "env"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 10,
+      "internalRequires": [
+        "../../../shared-backend/logger",
+        "../artifact-truth",
+        "../verified-file-snapshot",
+        "../artifact/report-theme",
+        "../artifact/final-report",
+        "../remote-execution/job-output-reader",
+        "../../../shared-backend/project-run-layout",
+        "./result-files",
+        "./tool-result-misc",
+        "../workspace-gateway"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/tools-executor/result-files.js",
+      "lines": 427,
+      "category": "tools-policy",
+      "coupling": [
+        "filesystem"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 4,
+      "internalRequires": [
+        "../artifact-truth",
+        "../verified-file-snapshot",
+        "./tool-result-misc",
+        "../../tool-registry"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/tools-executor/ssh-direct-cluster.js",
+      "lines": 318,
+      "category": "tools-policy",
+      "coupling": [
+        "filesystem"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 10,
+      "internalRequires": [
+        "../../../shared-backend/logger",
+        "../task/tool-job-lifecycle-registry",
+        "../remote-execution/target-registry",
+        "../remote-execution/remote-job-runner",
+        "../remote-execution/ssh-direct-runner",
+        "./active-job",
+        "./preflight",
+        "./tool-result-misc",
+        "../workspace-gateway"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/tools-executor/tool-result-misc.js",
+      "lines": 104,
+      "category": "tools-policy",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/tools/notebook-edit.js",
+      "lines": 135,
+      "category": "tools-policy",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/tools/tool-call-repair.js",
+      "lines": 193,
+      "category": "tools-policy",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../../packages/std/is-plain-object"
+      ]
+    },
+    {
+      "path": "core/petri-server/helpers/tools/tool-cancel-registry.js",
+      "lines": 68,
+      "category": "tools-policy",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/tools/tool-filter.js",
+      "lines": 64,
+      "category": "tools-policy",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/petri-server/helpers/tools/tool-router.js",
+      "lines": 132,
+      "category": "tools-policy",
+      "coupling": [
+        "env"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 3,
+      "internalRequires": [
+        "../decision-api",
+        "../decision/decision-thresholds",
+        "../decision-config"
+      ]
+    },
+    {
+      "path": "core/shared-backend/budget-constants.js",
+      "lines": 17,
+      "category": "shared-primitives",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/shared-backend/canonical-json.js",
+      "lines": 24,
+      "category": "shared-primitives",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/shared-backend/llm-providers/anthropic.js",
+      "lines": 305,
+      "category": "model-interaction",
+      "coupling": [
+        "network"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 4,
+      "internalRequires": [
+        "../ai-usage-helper",
+        "./protocol-conversion",
+        "./stream-aggregate",
+        "./protocol-usage"
+      ]
+    },
+    {
+      "path": "core/shared-backend/llm-providers/dashscope-vision.js",
+      "lines": 175,
+      "category": "model-interaction",
+      "coupling": [
+        "network"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 2,
+      "internalRequires": [
+        "../logger",
+        "../ai-usage-helper"
+      ]
+    },
+    {
+      "path": "core/shared-backend/llm-providers/dashscope.js",
+      "lines": 149,
+      "category": "model-interaction",
+      "coupling": [
+        "env",
+        "network"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 2,
+      "internalRequires": [
+        "../logger",
+        "../ai-usage-helper"
+      ]
+    },
+    {
+      "path": "core/shared-backend/llm-providers/deepseek.js",
+      "lines": 618,
+      "category": "model-interaction",
+      "coupling": [
+        "network"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 3,
+      "internalRequires": [
+        "../ai-usage-helper",
+        "./dsml-guard",
+        "./protocol-usage"
+      ]
+    },
+    {
+      "path": "core/shared-backend/llm-providers/dsml-guard.js",
+      "lines": 98,
+      "category": "model-interaction",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/shared-backend/llm-providers/index.js",
+      "lines": 136,
+      "category": "model-interaction",
+      "coupling": [
+        "env"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 12,
+      "internalRequires": [
+        "../logger",
+        "./deepseek",
+        "./dashscope",
+        "./dashscope-vision",
+        "./anthropic",
+        "./responses",
+        "./model-profile",
+        "./model-gateway",
+        "./protocol-conversion",
+        "./stream-aggregate",
+        "./protocol-usage",
+        "./provider-reliability"
+      ]
+    },
+    {
+      "path": "core/shared-backend/llm-providers/io-transcript.js",
+      "lines": 319,
+      "category": "model-interaction",
+      "coupling": [
+        "filesystem"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 2,
+      "internalRequires": [
+        "../redaction",
+        "../budget-constants"
+      ]
+    },
+    {
+      "path": "core/shared-backend/llm-providers/model-gateway.js",
+      "lines": 555,
+      "category": "model-interaction",
+      "coupling": [
+        "env"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 3,
+      "internalRequires": [
+        "./model-profile",
+        "./thinking-level",
+        "./stream-stall-watchdog"
+      ]
+    },
+    {
+      "path": "core/shared-backend/llm-providers/model-profile.js",
+      "lines": 507,
+      "category": "model-interaction",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/shared-backend/llm-providers/protocol-conversion.js",
+      "lines": 297,
+      "category": "model-interaction",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/shared-backend/llm-providers/protocol-usage.js",
+      "lines": 46,
+      "category": "model-interaction",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/shared-backend/llm-providers/provider-reliability.js",
+      "lines": 50,
+      "category": "model-interaction",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "./model-gateway"
+      ]
+    },
+    {
+      "path": "core/shared-backend/llm-providers/responses.js",
+      "lines": 466,
+      "category": "model-interaction",
+      "coupling": [
+        "network"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 2,
+      "internalRequires": [
+        "../ai-usage-helper",
+        "./protocol-usage"
+      ]
+    },
+    {
+      "path": "core/shared-backend/llm-providers/stream-aggregate.js",
+      "lines": 152,
+      "category": "model-interaction",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "./protocol-usage"
+      ]
+    },
+    {
+      "path": "core/shared-backend/llm-providers/stream-stall-watchdog.js",
+      "lines": 178,
+      "category": "model-interaction",
+      "coupling": [
+        "env"
+      ],
+      "recommendation": "needs-adapter",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/shared-backend/llm-providers/thinking-level.js",
+      "lines": 160,
+      "category": "model-interaction",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "../../packages/shared-config/reasoning-defaults.js"
+      ]
+    },
+    {
+      "path": "core/shared-backend/loop-checkpoint.js",
+      "lines": 861,
+      "category": "loop-harness",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "./loop-contract"
+      ]
+    },
+    {
+      "path": "core/shared-backend/loop-contract.js",
+      "lines": 588,
+      "category": "loop-harness",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 2,
+      "internalRequires": [
+        "../packages/std/is-plain-object",
+        "./redaction"
+      ]
+    },
+    {
+      "path": "core/shared-backend/loop-controller.js",
+      "lines": 799,
+      "category": "loop-harness",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 4,
+      "internalRequires": [
+        "./redaction",
+        "./loop-contract",
+        "./loop-failure-diagnoser",
+        "./loop-repair-strategy"
+      ]
+    },
+    {
+      "path": "core/shared-backend/loop-failure-diagnoser.js",
+      "lines": 403,
+      "category": "loop-harness",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "./loop-contract"
+      ]
+    },
+    {
+      "path": "core/shared-backend/loop-repair-strategy.js",
+      "lines": 972,
+      "category": "loop-harness",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "./loop-contract"
+      ]
+    },
+    {
+      "path": "core/shared-backend/loop-stall-resume.js",
+      "lines": 114,
+      "category": "loop-harness",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    },
+    {
+      "path": "core/shared-backend/loop-validator-registry.js",
+      "lines": 395,
+      "category": "loop-harness",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "./loop-contract"
+      ]
+    },
+    {
+      "path": "core/shared-backend/loop-validators.js",
+      "lines": 586,
+      "category": "loop-harness",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 1,
+      "internalRequires": [
+        "./loop-validator-registry"
+      ]
+    },
+    {
+      "path": "core/shared-backend/redaction.js",
+      "lines": 92,
+      "category": "shared-primitives",
+      "coupling": [],
+      "recommendation": "kernel-ready",
+      "requireCount": 0,
+      "internalRequires": []
+    }
+  ],
+  "s1Batch": [
+    {
+      "path": "core/shared-backend/loop-contract.js",
+      "lines": 588,
+      "recommendation": "kernel-ready",
+      "coupling": [],
+      "target": "core/packages/kernel/loop/loop-contract.js"
+    },
+    {
+      "path": "core/shared-backend/loop-controller.js",
+      "lines": 799,
+      "recommendation": "kernel-ready",
+      "coupling": [],
+      "target": "core/packages/kernel/loop/loop-controller.js"
+    },
+    {
+      "path": "core/shared-backend/loop-validators.js",
+      "lines": 586,
+      "recommendation": "kernel-ready",
+      "coupling": [],
+      "target": "core/packages/kernel/loop/loop-validators.js"
+    },
+    {
+      "path": "core/shared-backend/loop-validator-registry.js",
+      "lines": 395,
+      "recommendation": "kernel-ready",
+      "coupling": [],
+      "target": "core/packages/kernel/loop/loop-validator-registry.js"
+    },
+    {
+      "path": "core/shared-backend/loop-failure-diagnoser.js",
+      "lines": 403,
+      "recommendation": "kernel-ready",
+      "coupling": [],
+      "target": "core/packages/kernel/loop/loop-failure-diagnoser.js"
+    },
+    {
+      "path": "core/shared-backend/loop-repair-strategy.js",
+      "lines": 972,
+      "recommendation": "kernel-ready",
+      "coupling": [],
+      "target": "core/packages/kernel/loop/loop-repair-strategy.js"
+    },
+    {
+      "path": "core/shared-backend/loop-checkpoint.js",
+      "lines": 861,
+      "recommendation": "kernel-ready",
+      "coupling": [],
+      "target": "core/packages/kernel/loop/loop-checkpoint.js"
+    },
+    {
+      "path": "core/shared-backend/loop-stall-resume.js",
+      "lines": 114,
+      "recommendation": "kernel-ready",
+      "coupling": [],
+      "target": "core/packages/kernel/loop/loop-stall-resume.js"
+    },
+    {
+      "path": "core/shared-backend/redaction.js",
+      "lines": 92,
+      "recommendation": "kernel-ready",
+      "coupling": [],
+      "target": "core/packages/kernel/lib/redaction.js"
+    },
+    {
+      "path": "core/petri-server/helpers/harness/approval-tiers.js",
+      "lines": 78,
+      "recommendation": "kernel-ready",
+      "coupling": [],
+      "target": "core/packages/kernel/harness/approval-tiers.js"
+    },
+    {
+      "path": "core/petri-server/helpers/harness/artifact-verify.js",
+      "lines": 252,
+      "recommendation": "needs-adapter",
+      "coupling": [
+        "filesystem"
+      ],
+      "target": "core/packages/kernel/harness/artifact-verify.js"
+    },
+    {
+      "path": "core/petri-server/helpers/harness/harness-state.js",
+      "lines": 440,
+      "recommendation": "kernel-ready",
+      "coupling": [],
+      "target": "core/packages/kernel/harness/harness-state.js"
+    }
+  ],
+  "s1BatchTotals": {
+    "files": 12,
+    "lines": 5580
+  },
+  "portsDraft": [
+    {
+      "port": "ModelProvider",
+      "version": 1,
+      "required": [
+        "id",
+        "getCapabilities",
+        "complete | stream"
+      ],
+      "capabilities": [
+        "models",
+        "streaming",
+        "tools",
+        "vision",
+        "contextWindow",
+        "costProfile"
+      ],
+      "errors": [
+        "capability_missing",
+        "provider_error",
+        "rate_limited"
+      ]
+    },
+    {
+      "port": "ToolRegistry / ToolExecutor",
+      "version": 1,
+      "required": [
+        "listTools",
+        "getTool",
+        "execute"
+      ],
+      "contractFields": [
+        "schema",
+        "capability",
+        "idempotency(pure|keyed|idempotent|non-idempotent)",
+        "errorModel",
+        "audit",
+        "replay"
+      ],
+      "errors": [
+        "tool_not_found",
+        "invalid_arguments",
+        "permission_denied",
+        "execution_failed"
+      ]
+    },
+    {
+      "port": "Policy / Approval",
+      "version": 1,
+      "required": [
+        "evaluate",
+        "requestApproval"
+      ],
+      "tiers": [
+        "read:auto",
+        "write:approval",
+        "destructive:confirm"
+      ],
+      "childPermission": "inherits <= parent"
+    },
+    {
+      "port": "Storage / State",
+      "version": 1,
+      "required": [
+        "get",
+        "set",
+        "delete",
+        "list"
+      ],
+      "stateSchema": "kernel-state schemaVersion=1 + migrations",
+      "exportImport": [
+        "exportKernelState",
+        "importKernelState"
+      ]
+    },
+    {
+      "port": "Event / Trace / Usage",
+      "version": 1,
+      "required": [
+        "emit"
+      ],
+      "eventFields": [
+        "type",
+        "taskId",
+        "traceId",
+        "timestamp",
+        "redactedPayload"
+      ],
+      "traceTree": "root/subtask spans + cost rollup"
+    },
+    {
+      "port": "Memory / Retrieval",
+      "version": 1,
+      "required": [
+        "search",
+        "writeFact",
+        "forget"
+      ],
+      "scope": "namespace-isolated"
+    },
+    {
+      "port": "Orchestrator",
+      "version": 1,
+      "required": [
+        "runTask"
+      ],
+      "defaultEnabled": true,
+      "configurable": "on|off|replace",
+      "modes": [
+        "chain",
+        "route",
+        "parallel",
+        "orchestrator-workers",
+        "evaluator-optimizer"
+      ]
+    }
+  ],
+  "protocolDraft": {
+    "contractSemver": "1.0.0 (S0 草案；S1 以 0.x 预览实现，破坏性改动只进大版本)",
+    "capabilityNegotiation": "缺失能力必须明确降级或抛 capability_missing，不静默",
+    "adapterContractTests": "每个 adapter 以 ports 契约测试模板验证",
+    "stateSchemaVersion": 1,
+    "migrationPolicy": "只向前迁移；未知大版本拒绝导入",
+    "evalGateMetrics": [
+      "golden_success_rate",
+      "cost_per_task",
+      "p95_latency_ms",
+      "false_positive_rate"
+    ]
+  },
+  "gateDesign": {
+    "zeroHostDependencyLint": "扫描 core/packages/kernel/**：仅允许 node:*、包内相对路径、纯共享包（core/packages/std）",
+    "adapterContractTests": "test/agent-kernel-sdk-s0/... 或 S1 单测模板，每个 port 正/负例",
+    "goldenRegressionGate": "既有 Golden Task 集（6/6）+ 内核 runtime golden 作为跨宿主回归门禁",
+    "packagePathRegression": "packaged extraResources core/packages/kernel 与 std 可解析（afterPack 覆盖）"
+  },
+  "risks": [
+    {
+      "id": "R1",
+      "risk": "隐式宿主耦合导致抽包行为漂移",
+      "mitigation": "S0 耦合清单 + 零宿主依赖 lint + 同套 Golden 回归 + 旧路径薄 shim 过渡"
+    },
+    {
+      "id": "R2",
+      "risk": "state schema 漂移/迁移失败",
+      "mitigation": "schemaVersion + 迁移表 + 导出导入往返测试"
+    },
+    {
+      "id": "R3",
+      "risk": "私有提示词/凭据/审批边界泄漏",
+      "mitigation": "参数化进宿主 adapter；内核禁止引用宿主 prompts/credential/store"
+    },
+    {
+      "id": "R4",
+      "risk": "打包路径解析断裂",
+      "mitigation": "core/packages 已随 extraResources + asar 注入；S1 增加路径回归测试"
+    },
+    {
+      "id": "R5",
+      "risk": "真实 Provider 验证依赖外部凭据/网络",
+      "mitigation": "S2 默认 mock golden，真实 Provider 条件到位再测并如实登记"
+    },
+    {
+      "id": "R6",
+      "risk": "S3 对外发布范围膨胀",
+      "mitigation": "独立仓/npm 发布保持待 owner 发令"
+    }
+  ],
+  "extractionOrder": [
+    "S0 冻结边界/术语/ports/schema/lint 设计",
+    "S1 抽包：loop + harness 纯模块 + redaction + ports/state/runtime；旧路径薄 shim；Petri 第一宿主消费；零宿主依赖门禁",
+    "S1 验证：同套 HK-01 + Golden Task 全绿；state 导出导入往返；packaged 路径回归",
+    "S2 第二宿主 CLI + 编排 Task API，跨宿主跑通 Golden/契约测试",
+    "S3 对外 SDK 面（版本化/文档/TS client/协议）——发布/独立仓待 owner 单独裁决"
+  ]
+}

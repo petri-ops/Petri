@@ -1,7 +1,7 @@
 # 通用 Agent 内核 SDK 边界化 — 规划（2026-12-15 · planned / queued）
 
 > **用户裁决（2026-12-15）**：「按照规划，我觉得 UPG 全部完成之后再做比较好，可以先立项，排上队。」
-> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（planned / queued）——登记方向、边界、执行级工作包与验收；不占串行工作包槽位、不自动开工、未获发令不启动。
+> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：用户 2026-12-15 预授权连续推进；S0 已收口，S1 进行中）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
 > **准入闸门**：UPG-P0-01 … UPG-P2-04 已全部收口（2026-12-15）；S0 起仍须 owner 逐包发令。
 > **2026-12-15 细化**：吸收同日「通用 Agent SDK 讨论纪要」——分层、边界三筛、编排层、稳定与精确四件事、可迁移性、模型无关、易漏清单与抽离顺序。
 
@@ -32,7 +32,7 @@
 
 | 包 | 内容 | 体量 | 关键交付 | 验收（最低） |
 | --- | --- | --- | --- | --- |
-| KERNEL-SDK-S0 | 边界测绘（只读）：模块依赖清单 + 宿主耦合审计 + ports 草案 + 协议/状态 schema 草案 + 机械门禁设计 | S | 模块候选清单、边界分类表、ports 草案、协议草案、S1 拆包清单与风险登记 | 证据落盘；清单/口径可复核；未改运行时代码 |
+| KERNEL-SDK-S0 ✅ 2026-12-15 | 边界测绘（只读）：模块依赖清单 + 宿主耦合审计 + ports 草案 + 协议/状态 schema 草案 + 机械门禁设计 | S | 模块候选清单、边界分类表、ports 草案、协议草案、S1 拆包清单与风险登记 | 证据落盘；清单/口径可复核；未改运行时代码 |
 | KERNEL-SDK-S1 | 仓内抽包 `core/packages/kernel` + Petri 第一宿主适配；单一真源；冻结公开边界（schema+契约测试）；零宿主依赖 lint；state 导出导入+迁移器 | M/L | kernel 包、adapter 实现、边界 lint、契约测试、状态迁移器 | 旧行为零变化：同套 HK-01 + Golden Task 全绿；无第二份实现；closeout 全绿 |
 | KERNEL-SDK-S2 | 第二宿主（最小 CLI）+ 编排模块内置可用（默认开/可关/可换，单一 Task API）；跨宿主复用同一套 Golden/契约测试 | M | CLI demo、最小存储/审批适配、编排 Task API、quickstart | CLI 跑通 Golden；契约测试跨宿主通过；只写界面+内容即可（真实 Provider 条件见 §7） |
 | KERNEL-SDK-S3 | 对外 SDK（另行裁决）：版本化、公开 API 冻结、文档/quickstart/示例、多语言薄 client（TS 先行，Python/Java 走协议）；独立仓 / npm 发布单独发令 | L | 版本化包、文档、TS client、协议 schema、发布方案 | owner 另行裁决后才开工；无私有提示词/凭据泄漏 |
@@ -55,6 +55,8 @@
 6. **机械门禁设计**：内核零宿主依赖 lint/架构检查、ports/adapter 契约测试模板、eval 发版门禁（golden 集 + 回归基线：成功率、成本/任务、P95、误报率）。
 7. **S1 切分清单**：先抽哪些模块（建议顺序：模型交互 → 主循环/harness → 工具契约/执行 → 上下文/记忆 → 任务/事件/成本），旧实现删除/转发策略，零行为变化的验证方式与回滚方案。
 8. **风险与裁决点登记**：见 §7；S0 证据落 `acceptance/`（建议 `acceptance/agent-kernel-sdk-s0/`），仅只读脚本/报告，不改运行时代码。
+
+> **S0 收口（2026-12-15）**：`scripts/agent-kernel-sdk-s0.mjs` 只读扫描产出 `acceptance/agent-kernel-sdk-s0/KERNEL-INVENTORY.json` + `S0-REPORT.md`：候选 **121 文件 / 24,208 行**（kernel-ready 66/11,765、needs-adapter 51/11,197、host-only 4/1,246）；生产树实测 1,509 文件 / 324,824 行（与计划 325,915 / 纪要 322,798 口径差异登记待统一）；耦合审计 db 20 文件/3,445 行、express-routes 3/1,463、host-config 9/1,884、filesystem 18/4,438、env 16/4,180、network 7/2,840、private-prompts 4/1,246、electron 0；ports 草案 7 个（ModelProvider/ToolRegistry/Policy/Storage/Event/Memory/Orchestrator）、协议/state schema v1 草案、4 类机械门禁设计、S1 抽取清单 12 文件/5,580 行（loop×8 + redaction + harness 纯模块×3）与风险 R1–R6；HK-01 `test/agent-kernel-sdk-s0.test.mjs` **3/3**；只读零运行时代码改动。
 
 ### 3.2 KERNEL-SDK-S1 仓内抽包（Petri 第一宿主）
 
@@ -111,7 +113,7 @@
 
 ## 8. 完成语义
 
-- **本档**：规划细化完成（吸收讨论纪要；planned / queued，未开工）。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
+- **本档**：规划细化 + S0 边界测绘已收口（2026-12-15）；S1 进行中（用户连续预授权）。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
 - **S0 DoD**：§3.1 八项交付物齐备并可复核；不改运行时代码；证据落盘；S1 清单/契约/门禁/风险获 owner 发令后进入 S1。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。
