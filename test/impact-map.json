@@ -2732,7 +2732,6 @@
         "src/diagnostic-redaction.js",
         "scripts/block75-*.cjs",
         "scripts/block75-*.ps1",
-        "scripts/lib-block75-os.cjs",
         "acceptance/block-75/**",
         "acceptance/block-100/**"
       ],
@@ -2928,7 +2927,6 @@
         "test/domain-neutrality-baseline.json",
         "scripts/d7-baseline.mjs",
         "acceptance/harness-loop/scenarios/**",
-        "scripts/tmp-d13-probe.cjs",
         "core/petri-server/helpers/loop-orchestrator/**"
       ],
       "tests": [
@@ -2966,7 +2964,6 @@
         "test/env-coordinator-trusted-origins.test.mjs",
         "test/env-coordinator-port.test.mjs",
         "scripts/block84-*",
-        "scripts/tmp-block84-probe.cjs",
         "acceptance/block-84/**",
         "acceptance/block-86/**",
         "core/shared-backend/atomic-file.js"
@@ -8867,7 +8864,6 @@
         "frontend/src/assets/cultural-watermark.png",
         "frontend/src/styles/CulturalWatermark.test.ts",
         "frontend/src/main.tsx",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/cultural-watermark-ai.cjs",
         "acceptance/cultural-watermark/ai-image/**"
       ],
       "tests": [
@@ -9863,7 +9859,6 @@
       "patterns": [
         "acceptance/project-status-assessment-r2-2026-11-20/**",
         "acceptance/r2-remediation/**",
-        "docs/next-phase-e2e-prompt-2026-11-20.md",
         "acceptance/project-status-assessment-r3-2026-11-21/**",
         "acceptance/aesthetic-signoff-trio/**",
         "acceptance/project-status-assessment-r4-2026-11-21/**",
@@ -9958,7 +9953,6 @@
         "test/qoder-a2-approval-explanation.test.mjs",
         "test/qoder-a2-explain-ui.test.mjs",
         "test/qoder-a2-explain-route.test.mjs",
-        "docs/qoder-yellow9-reopen-review.md",
         "acceptance/qoder-yellow9-review/**",
         "acceptance/three-batch-launch/**",
         "acceptance/a2-approval-explanation/**",

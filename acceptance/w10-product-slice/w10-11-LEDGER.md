@@ -37,6 +37,7 @@ owner 授权清理后，20 文件整体移出仓库至 `../Petri-legacy-artifact
 - 本地运行时垃圾：删除 `sidecars/computer-use/.build`（131M，可由构建脚本重建，保留 `bin/`）、`frontend/tsconfig.tsbuildinfo` 与 `.petri-dev-user-data` 缓存；`.petri`、`.workbuddy`、`core/petri-server/petri.db` 与 acceptance 内 88 项被忽略本地日志/产物移至 `../Petri-legacy-artifacts/local-runtime/`。
 - 过时测试脚本：删除 95 个旧 dev-verify flow、从根不可达/仅历史引用的 214 个一次性脚本与 `scripts/archive/` 23 个归档脚本；同步收缩 `test/knip-baseline.json`、`test/flow-env-trap-baseline.json` 与 impact-map 失效条目。
 - 过时记录：删除 docs/archive 197 个未登记旧审计文件、294 篇已完成/被取代工作包/审计/计划文档（registry 717→423，coverage 重算）、165 个无活跃引用的旧 acceptance 目录（392 文件，保留 2026-12-15 当期证据）；`docs/post-k7-readings-single-source.json` 同步重生成。
+- 尾批追加（2026-12-15）：再删 30 篇旧文档（registry 423→393）、8 个零引用历史探针脚本与 1 个孤立 flow；旧本地 DB 备份 227M 移至 `../Petri-legacy-artifacts/local-runtime/dev-data-backups/`，运行日志/缓存清理。
 
 ## 验证
 
