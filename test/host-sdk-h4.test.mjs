@@ -211,7 +211,7 @@ test('H4 包面与边界：host-sdk 元数据/导出/兼容矩阵/API RC 快照�
   assert.ok(webSource.includes("require('../../index.js')"), '第二宿主必须经 host-sdk 公共入口装配');
   assert.ok(webSource.includes("require('../../../host-tools/index.js')"), '第二宿主仅额外使用 host-tools 公共入口');
   const webRequires = [...webSource.matchAll(/require\(['"]([^'"]+)['"]\)/g)].map((match) => match[1]);
-  const allowedWebRequires = new Set(['http', 'fs', 'path', 'crypto', '../../index.js', '../../../host-tools/index.js', './ui.js', './sqlite-driver.js']);
+  const allowedWebRequires = new Set(['http', 'fs', 'path', 'crypto', '../../index.js', '../../../host-tools/index.js', './host-observability.js', './ui.js', './sqlite-driver.js']);
   assert.ok(webRequires.every((spec) => spec.startsWith('node:') || allowedWebRequires.has(spec)), `unexpected web-host requires: ${webRequires.join(',')}`);
   assert.ok(read('core/packages/host-sdk/examples/web-host/README.md').trim().length > 80);
 

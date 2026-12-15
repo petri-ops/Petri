@@ -25,6 +25,7 @@ const kernel = require(path.join(ROOT, 'core/packages/kernel/index.js'));
 const { atomicWriteJson } = require(path.join(ROOT, 'core/packages/std/atomic-file.js'));
 const { createOpenAICompatibleProvider } = require(path.join(ROOT, 'core/packages/kernel-cli/adapters/openai-compatible.js'));
 const { listProtocolToolDescriptors } = require(path.join(ROOT, 'core/shared-backend/kernel-protocol-tools.js'));
+const { createObservability, traceIdForTask } = require(path.join(ROOT, 'core/packages/std/observability.js'));
 
 function parseArgs(argv) {
   const args = {};
@@ -59,12 +60,14 @@ if (!token) {
 }
 const modelApiKeyEnv = String(process.env.KERNEL_PROTOCOL_MODEL_API_KEY || '');
 const redactionSecrets = [token, modelApiKeyEnv].filter(Boolean);
+const observability = createObservability({
+  service: 'petri-kernel-protocol',
+  secrets: redactionSecrets,
+  logFile: process.env.KERNEL_PROTOCOL_OBSERVABILITY_LOG_FILE || null,
+  metricsFile: process.env.KERNEL_PROTOCOL_OBSERVABILITY_METRICS_FILE || null,
+});
 function sanitizeSensitive(value) {
-  let text = String(value == null ? '' : value);
-  for (const secret of redactionSecrets) text = text.split(secret).join('[REDACTED]');
-  text = text.replace(/\bBearer\s+[A-Za-z0-9._~+/=-]+/gi, 'Bearer [REDACTED]');
-  text = text.replace(/\bsk-[A-Za-z0-9_-]{8,}\b/g, '[REDACTED]');
-  return text;
+  return observability.sanitizeText(value);
 }
 function positiveIntEnv(raw, fallback, min) {
   if (raw === undefined || raw === '') return fallback;
@@ -255,6 +258,10 @@ function emitEvent(taskId, type, data) {
       }
       if (TERMINAL_EVENT_TYPES.has(event.type)) {
         stopSubscriberHeartbeat(sub);
+        if (!sub.closed) {
+          sub.closed = true;
+          observability.sseClosed({ taskId, traceId: traceIdForTask(taskId), afterSeq: sub.lastSentSeq });
+        }
         try { sub.res.end(); } catch { /* already closed */ }
         subs.delete(sub);
       }
@@ -292,9 +299,28 @@ function callHostTool(taskId, toolName, toolArgs, policyMeta) {
     timeoutMs,
     expiresAt: new Date(Date.now() + timeoutMs).toISOString(),
   };
+  const traceId = traceIdForTask(taskId);
+  observability.toolStarted({ taskId, traceId, toolCallId: callId, toolName });
+  const resultErrorCode = (result) => {
+    if (!result || result.ok === true) return null;
+    if (typeof result.error === 'string') return result.error;
+    if (result.error && typeof result.error === 'object') return result.error.code || result.error.message || 'tool_failed';
+    return 'tool_failed';
+  };
   return new Promise((resolve, reject) => {
+    let reported = false;
+    const finishTool = (ok, errorCode) => {
+      if (reported) return;
+      reported = true;
+      observability.toolFinished({
+        taskId, traceId, toolCallId: callId, toolName,
+        ok: Boolean(ok),
+        errorCode: ok ? null : (errorCode ? String(errorCode) : 'tool_failed'),
+      });
+    };
     const timer = setTimeout(() => {
       pendingToolCalls.delete(callId);
+      finishTool(false, 'host_tool_callback_timeout');
       const error = new Error('host tool callback timeout');
       error.code = 'host_tool_callback_timeout';
       reject(error);
@@ -308,11 +334,13 @@ function callHostTool(taskId, toolName, toolArgs, policyMeta) {
         clearTimeout(timer);
         pendingToolCalls.delete(callId);
         completedToolCalls.set(callId, { taskId, idempotencyKey });
+        finishTool(Boolean(result && result.ok === true), resultErrorCode(result));
         resolve(result);
       },
       reject(error) {
         clearTimeout(timer);
         pendingToolCalls.delete(callId);
+        finishTool(false, error && error.code ? String(error.code) : 'host_tool_callback_error');
         reject(error);
       },
     });
@@ -374,6 +402,8 @@ function createLoopbackToolRegistry(taskId, grantedPermissions) {
 
 async function executeTask({ taskId, task, context, previous }) {
   const grantedPermissions = taskPermissions(task);
+  const traceId = traceIdForTask(taskId);
+  observability.taskStarted({ taskId, traceId, ...(previous ? { resumedFrom: previous.id } : {}) });
   const events = {
     emit(event) {
       emitEvent(taskId, event && event.type ? event.type : 'task_event', event && event.payload ? event.payload : {});
@@ -419,6 +449,15 @@ async function executeTask({ taskId, task, context, previous }) {
       usage: finalResult.usage,
       resumedFrom: previous ? previous.id : null,
     });
+    observability.taskFinished({
+      taskId,
+      traceId,
+      status: finalResult.status,
+      steps: finalResult.steps,
+      usage: finalResult.usage,
+      ...(finalResult.error && finalResult.error.code ? { errorCode: String(finalResult.error.code) } : {}),
+      ...(previous ? { resumedFrom: previous.id } : {}),
+    });
     return finalResult;
   } catch (error) {
     const message = sanitizeSensitive(error && error.message ? error.message : String(error));
@@ -436,6 +475,7 @@ async function executeTask({ taskId, task, context, previous }) {
       ...(previous ? { resumedFrom: previous.id } : {}),
     };
     upsertTaskRecord(taskId, { goal: task.goal, status: 'failed', output: null, error: failed.error, resumedFrom: previous ? previous.id : null });
+    observability.taskFinished({ taskId, traceId, status: 'failed', steps: 0, usage: null, errorCode: code });
     return failed;
   }
 }
@@ -566,6 +606,7 @@ const server = http.createServer(async (req, res) => {
         provider: { type: providerMeta.type, model: providerMeta.model },
         auth: 'bearer',
         heartbeatMs: sseHeartbeatMs,
+        observability: observability.healthSummary(),
       });
     }
     if (url.pathname === '/protocol/v1/rpc' && req.method === 'POST') {
@@ -600,7 +641,9 @@ const server = http.createServer(async (req, res) => {
         'Connection': 'keep-alive',
         'X-Accel-Buffering': 'no',
       });
-      const sub = { res, lastSentSeq: after };
+      const traceId = traceIdForTask(taskId);
+      observability.sseConnected({ taskId, traceId, afterSeq: after });
+      const sub = { res, lastSentSeq: after, closed: false };
       let ended = false;
       for (const event of events) {
         if (event.seq <= after) continue;
@@ -612,6 +655,10 @@ const server = http.createServer(async (req, res) => {
         }
       }
       if (ended || (events.length > 0 && TERMINAL_EVENT_TYPES.has(events[events.length - 1].type) && sub.lastSentSeq >= maxSeq)) {
+        if (!sub.closed) {
+          sub.closed = true;
+          observability.sseClosed({ taskId, traceId, afterSeq: sub.lastSentSeq });
+        }
         res.end();
         return;
       }
@@ -624,6 +671,10 @@ const server = http.createServer(async (req, res) => {
       startSubscriberHeartbeat(sub);
       req.on('close', () => {
         stopSubscriberHeartbeat(sub);
+        if (!sub.closed) {
+          sub.closed = true;
+          observability.sseDisconnected({ taskId, traceId, afterSeq: sub.lastSentSeq });
+        }
         const current = subscribers.get(taskId);
         if (!current) return;
         current.delete(sub);

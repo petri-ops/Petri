@@ -10,11 +10,32 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 706,
+    "documentCount": 707,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 688
+    "managedMarkdown": 689
   },
   "documents": [
+    {
+      "id": "OBS-1-OBSERVABILITY-AUDIT-FOUNDATION-2026-12-15",
+      "path": "docs/obs-1-observability-audit-foundation-2026-12-15.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "obs-1-observability-audit-foundation",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "IN_PROGRESS",
+      "tags": [
+        "obs-1",
+        "observability",
+        "audit-foundation",
+        "host-sdk",
+        "protocol",
+        "governance"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 用户发令开工 P0 首包 OBS-1：共享 observability schema v1 + protocol server/第二宿主/Petri 宿主接入（traceId/taskId/toolCallId/approvalId、日志/指标/成本/告警/脱敏）；不改 protocol v1 schema、不新增依赖、不启动后续包、不操作阿里云。"
+    },
     {
       "id": "PETRI-REDUNDANCY-CLEANUP-2026-12-15",
       "path": "docs/petri-redundancy-cleanup-2026-12-15.md",

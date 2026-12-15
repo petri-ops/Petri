@@ -11960,6 +11960,36 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "obs-1-observability-audit-foundation",
+      "note": "OBS-1：可观测与审计基座（共享 schema v1、trace/日志/指标/成本/告警/脱敏，loopback server + 第二宿主 Web Host + Petri service/host-tools/approval；不改 protocol v1 schema/审计真相）。",
+      "patterns": [
+        "core/packages/std/observability.js",
+        "test/obs-1-observability.test.mjs",
+        "scripts/kernel-protocol-loopback-server.mjs",
+        "core/packages/host-sdk/examples/web-host/server.js",
+        "core/packages/kernel/runtime/task-runner.js",
+        "core/petri-server/kernel-protocol/service.js",
+        "core/petri-server/kernel-protocol/host-tools.js",
+        "core/petri-server/kernel-protocol/approval.js",
+        "docs/obs-1-observability-audit-foundation-2026-12-15.md",
+        "acceptance/obs-1-observability-audit-foundation-2026-12-15/**"
+      ],
+      "tests": [
+        "test/obs-1-observability.test.mjs",
+        "test/kernel-protocol-loopback.test.mjs",
+        "test/kernel-protocol-host-tools.test.mjs",
+        "test/kernel-protocol-cutover.test.mjs",
+        "test/host-sdk-h4.test.mjs",
+        "test/host-sdk-h5.test.mjs",
+        "test/agent-kernel-sdk-s1.test.mjs",
+        "test/agent-kernel-sdk-s2.test.mjs",
+        "test/kernel-boundary-gates.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

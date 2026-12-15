@@ -12,6 +12,7 @@ const { resolveKernelProtocolConfig, publicKernelProtocolConfig } = require('./c
 const { createHostToolRegistry } = require('./host-tools');
 const { createProtocolApprovalService } = require('./approval');
 const { LOCAL_USER } = require('../auth');
+const { createObservability, traceIdForTask } = require('../../packages/std/observability.js');
 
 function serviceError(code, message, details) {
   const error = new Error(message || code);
@@ -24,10 +25,18 @@ function createKernelProtocolService(options = {}) {
   const env = options.env || process.env;
   const readFileSync = options.readFileSync || ((file) => fs.readFileSync(file, 'utf8'));
   const clientFactory = typeof options.clientFactory === 'function' ? options.clientFactory : null;
+  const observability = options.observability && typeof options.observability.taskStarted === 'function'
+    ? options.observability
+    : createObservability({
+      service: 'petri-kernel-protocol-host',
+      secrets: [env.KERNEL_PROTOCOL_TOKEN].filter(Boolean),
+      logFile: env.PETRI_KERNEL_PROTOCOL_OBSERVABILITY_LOG_FILE || null,
+      metricsFile: env.PETRI_KERNEL_PROTOCOL_OBSERVABILITY_METRICS_FILE || null,
+    });
   const approvalService = options.approvalService && typeof options.approvalService.requestAndWait === 'function'
     ? options.approvalService
-    : createProtocolApprovalService({ env });
-  const hostToolRegistry = options.hostToolRegistry || createHostToolRegistry({ approvalService, env });
+    : createProtocolApprovalService({ env, observability });
+  const hostToolRegistry = options.hostToolRegistry || createHostToolRegistry({ approvalService, env, observability });
   const toolRegistry = hostToolRegistry instanceof Map ? hostToolRegistry : new Map(Object.entries(hostToolRegistry));
   let cachedClient = null;
   let cachedSignature = '';
@@ -151,6 +160,10 @@ function createKernelProtocolService(options = {}) {
       const handler = toolRegistry.get(name);
       if (typeof handler === 'function') callbacks.set(name, (args, meta) => handler(args, meta, hostContext));
     }
+    const declaredTaskId = typeof task.id === 'string' && task.id ? task.id : '';
+    const obsTaskId = declaredTaskId || 'pending';
+    const obsTraceId = traceIdForTask(obsTaskId);
+    observability.taskStarted({ taskId: obsTaskId, traceId: obsTraceId });
     try {
       const streamOptions = {
         tools: Object.fromEntries(callbacks),
@@ -162,8 +175,34 @@ function createKernelProtocolService(options = {}) {
       const run = typeof client.runTaskWithEvents === 'function'
         ? await client.runTaskWithEvents(task, streamOptions)
         : await client.runTaskStream(task, streamOptions);
+      const finalTaskId = run && run.taskId ? String(run.taskId) : obsTaskId;
+      const finalTraceId = traceIdForTask(finalTaskId);
+      const terminalEvent = run && Array.isArray(run.events) && run.events.length ? run.events.at(-1) : null;
+      const terminalData = terminalEvent && terminalEvent.data && typeof terminalEvent.data === 'object' ? terminalEvent.data : {};
+      observability.taskFinished({
+        taskId: finalTaskId,
+        traceId: finalTraceId,
+        status: run && run.status ? String(run.status) : 'completed',
+        steps: Number.isFinite(Number(terminalData.steps)) ? Number(terminalData.steps) : undefined,
+        usage: terminalData.usage || null,
+      });
+      if (run && Number.isInteger(run.reconnectAttempts) && run.reconnectAttempts > 0) {
+        observability.sseReconnected({
+          taskId: finalTaskId,
+          traceId: finalTraceId,
+          attempts: run.reconnectAttempts,
+        });
+      }
       return { ...run, hostToolCallbacks: [...callbacks.keys()] };
     } catch (error) {
+      const safeCode = error && error.code ? String(error.code) : 'kernel_protocol_error';
+      observability.taskFinished({
+        taskId: obsTaskId,
+        traceId: obsTraceId,
+        status: 'failed',
+        steps: 0,
+        errorCode: safeCode,
+      });
       throw wrapError(error, config);
     }
   }
@@ -210,6 +249,7 @@ function createKernelProtocolService(options = {}) {
   }
 
   return {
+    observability,
     getConfig,
     describe,
     capabilities,

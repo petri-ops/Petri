@@ -15,6 +15,7 @@ const {
 const hostTools = require('../../../host-tools/index.js');
 const { createNodeSqliteDriver } = require('./sqlite-driver.js');
 const { renderUiHtml } = require('./ui.js');
+const { createWebHostObservability } = require('./host-observability.js');
 
 function nowIso() {
   return new Date().toISOString();
@@ -85,6 +86,8 @@ function createWebHost(options = {}) {
   const hostName = typeof options.hostName === 'string' && options.hostName ? options.hostName : 'host-sdk-web-example';
   const hostVersion = typeof options.hostVersion === 'string' && options.hostVersion ? options.hostVersion : '0.1.0';
   const token = options.token;
+  const instrumentation = createWebHostObservability({ token, options: options.observability });
+  const observability = instrumentation.observability;
   const runs = new Map();
   let hostSdk = null;
   let started = false;
@@ -100,6 +103,7 @@ function createWebHost(options = {}) {
     approvalEvents.push({ type: event.type, taskId: event.taskId, requestId: event.request && event.request.requestId });
     const taskId = String(event.taskId || '');
     const request = event.request && typeof event.request === 'object' ? event.request : {};
+    instrumentation.recordApprovalEvent(event);
     if (taskId && hostSdk) {
       try {
         await hostSdk.runtime.localEvents.append({
@@ -159,6 +163,8 @@ function createWebHost(options = {}) {
     },
     requiredFeatures: ['task_events', 'tool_call_callbacks'],
   });
+
+  const instrumentedDispatcher = instrumentation.createDispatcher(hostSdk);
 
   function textResponse(res, statusCode, contentType, body) {
     if (res.headersSent) return;
@@ -242,17 +248,20 @@ function createWebHost(options = {}) {
   }
 
   async function executeTask(record) {
+    let observedUsage = null;
     try {
       const result = await hostSdk.protocol.runTaskStream(record.task, {
-        dispatcher: hostSdk.toolDispatcher,
+        dispatcher: instrumentedDispatcher,
         context: record.context,
         signal: record.controller.signal,
         onEvent: (event) => {
           record.events += 1;
           if (Number.isInteger(event.seq)) record.lastSeq = Math.max(record.lastSeq, event.seq);
+          if (event && event.data && event.data.usage && typeof event.data.usage === 'object') observedUsage = event.data.usage;
           record.store.apply({ source: 'kernel', ...event });
         },
       });
+      if (result) instrumentation.recordTaskReconnect(record.taskId, result.reconnectAttempts);
       record.status = result && result.status ? String(result.status) : 'completed';
       record.result = result;
       record.updatedAt = nowIso();
@@ -299,6 +308,7 @@ function createWebHost(options = {}) {
         });
       } catch { /* best-effort */ }
     } finally {
+      instrumentation.recordTaskFinished(record, observedUsage);
       record.finished = true;
       broadcast(record);
     }
@@ -321,6 +331,7 @@ function createWebHost(options = {}) {
         compatibilityMatrix: HOST_SDK_COMPATIBILITY_MATRIX,
         protocolVersions: HOST_SDK_PROTOCOL_VERSIONS,
         kernelContracts: HOST_SDK_KERNEL_CONTRACTS,
+        observability: observability.healthSummary(),
       });
       return;
     }
@@ -391,6 +402,7 @@ function createWebHost(options = {}) {
             metadata: { goal, host: hostName },
           });
         } catch { /* best-effort */ }
+        instrumentation.recordTaskStarted(taskId);
         record.done = executeTask(record);
         jsonResponse(res, 200, { ok: true, taskId, status: 'running', task, workspaceId: context.workspaceId });
       } catch (error) {
@@ -599,6 +611,7 @@ function createWebHost(options = {}) {
     server,
     runs,
     approvalEvents,
+    observability,
     async listen() {
       await new Promise((resolve, reject) => {
         server.once('error', reject);
@@ -648,6 +661,10 @@ if (require.main === module) {
       token,
       hostName: args['host-name'] === undefined ? 'host-sdk-web-example' : String(args['host-name']),
       hostVersion: args['host-version'] === undefined ? '0.1.0' : String(args['host-version']),
+      observability: {
+        ...(args['observability-log-file'] ? { logFile: String(args['observability-log-file']) } : {}),
+        ...(args['observability-metrics-file'] ? { metricsFile: String(args['observability-metrics-file']) } : {}),
+      },
     });
     web.listen().then((actualPort) => {
       process.stdout.write(`${JSON.stringify({

@@ -69,6 +69,9 @@ function createProtocolApprovalService(options = {}) {
   const env = options.env || process.env;
   const clock = typeof options.clock === 'function' ? options.clock : (() => Date.now());
   const persistence = options.persistence || null;
+  const observability = options.observability && typeof options.observability.approvalRequested === 'function'
+    ? options.observability
+    : null;
   const envTtl = Number.parseInt(String(env.PETRI_KERNEL_PROTOCOL_APPROVAL_TIMEOUT_MS || ''), 10);
   const defaultTtlMs = Number.isInteger(envTtl) && envTtl >= MIN_TTL_MS ? envTtl : DEFAULT_TTL_MS;
   const requests = new Map();
@@ -108,6 +111,41 @@ function createProtocolApprovalService(options = {}) {
     waiters.delete(requestId);
   }
 
+  function approvalObsFields(request) {
+    const taskId = request && request.taskId ? String(request.taskId) : 'unknown';
+    return {
+      taskId,
+      traceId: typeof observability.traceIdForTask === 'function' ? observability.traceIdForTask(taskId) : `trace_${taskId}`,
+      approvalId: request && request.requestId ? String(request.requestId) : 'unknown',
+      toolCallId: request && request.context && request.context.callId ? String(request.context.callId) : undefined,
+      toolName: request && request.toolName ? String(request.toolName) : 'unknown',
+    };
+  }
+
+  function emitApprovalRequested(request) {
+    if (!observability || typeof observability.approvalRequested !== 'function') return;
+    const fields = approvalObsFields(request);
+    observability.approvalRequested({
+      ...fields,
+      ...(request.capability ? { capability: request.capability } : {}),
+      ...(request.riskTier ? { riskTier: request.riskTier } : {}),
+    });
+  }
+
+  function emitApprovalResolved(request, status, reason) {
+    if (!observability || typeof observability.approvalResolved !== 'function') return;
+    const fields = approvalObsFields(request);
+    const created = Number(request && request.createdAt);
+    const decided = Number(request && request.decidedAt);
+    const durationMs = Number.isFinite(created) && Number.isFinite(decided) ? Math.max(0, decided - created) : undefined;
+    observability.approvalResolved({
+      ...fields,
+      status,
+      ...(reason ? { reason: String(reason) } : {}),
+      ...(durationMs !== undefined ? { durationMs } : {}),
+    });
+  }
+
   function sweepExpired(now = clock()) {
     ensureLoaded();
     let changed = 0;
@@ -119,6 +157,7 @@ function createProtocolApprovalService(options = {}) {
         request.decisionReason = 'approval_timeout';
         persist(request);
         notify(request.requestId);
+        emitApprovalResolved(request, 'expired', request.decisionReason);
         changed += 1;
       }
     }
@@ -148,6 +187,7 @@ function createProtocolApprovalService(options = {}) {
         projectId: input.context.projectId || null,
         capability: input.context.capability || null,
         riskTier: input.context.riskTier || null,
+        ...(typeof input.context.callId === 'string' && input.context.callId ? { callId: input.context.callId } : {}),
       }
       : null;
     const request = {
@@ -175,6 +215,7 @@ function createProtocolApprovalService(options = {}) {
     };
     requests.set(request.requestId, request);
     persist(request);
+    emitApprovalRequested(request);
     return { ok: true, created: true, request };
   }
 
@@ -212,6 +253,7 @@ function createProtocolApprovalService(options = {}) {
     request.decisionReason = reason === null || reason === undefined ? null : String(reason).slice(0, 500);
     persist(request);
     notify(request.requestId);
+    emitApprovalResolved(request, normalized, request.decisionReason);
     return { ok: true, request };
   }
 
@@ -226,6 +268,7 @@ function createProtocolApprovalService(options = {}) {
     request.decisionReason = String(reason || 'approval_cancelled').slice(0, 500);
     persist(request);
     notify(request.requestId);
+    emitApprovalResolved(request, 'cancelled', request.decisionReason);
     return request;
   }
 

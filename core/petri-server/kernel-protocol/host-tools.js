@@ -258,6 +258,9 @@ function createHostToolRegistry(options = {}) {
   const idempotencyTtlMs = Number.isInteger(options.idempotencyTtlMs) && options.idempotencyTtlMs > 0 ? options.idempotencyTtlMs : 10 * 60 * 1000;
   const maxCacheEntries = Number.isInteger(options.maxCacheEntries) && options.maxCacheEntries > 0 ? options.maxCacheEntries : 256;
   const extraTools = options.extraTools && typeof options.extraTools === 'object' ? options.extraTools : {};
+  const observability = options.observability && typeof options.observability.toolStarted === 'function' && typeof options.observability.toolFinished === 'function'
+    ? options.observability
+    : null;
 
   const entryByName = new Map();
   const extraHandlers = new Map();
@@ -351,7 +354,7 @@ function createHostToolRegistry(options = {}) {
         capability,
         riskTier,
         sideEffect,
-        context: { projectId, capability, riskTier },
+        context: { projectId, capability, riskTier, ...(input.context && typeof input.context.callId === 'string' && input.context.callId ? { callId: input.context.callId } : {}) },
       }, waitOptions);
       if (resolution && resolution.approved) {
         const callId = input.context && input.context.callId;
@@ -419,6 +422,15 @@ function createHostToolRegistry(options = {}) {
     ...(approvalAdapter ? { approval: approvalAdapter } : {}),
   });
 
+  function recordCallbackFailure(name, meta, host, code) {
+    if (!observability) return;
+    const taskId = String((meta && meta.taskId) || (host && host.taskId) || 'unknown-task');
+    const traceId = typeof observability.traceIdForTask === 'function' ? observability.traceIdForTask(taskId) : `trace_${taskId}`;
+    const toolCallId = typeof meta.callId === 'string' && meta.callId ? meta.callId : 'unknown';
+    observability.toolStarted({ taskId, traceId, toolCallId, toolName: name });
+    observability.toolFinished({ taskId, traceId, toolCallId, toolName: name, ok: false, errorCode: code });
+  }
+
   const tools = new Map();
   for (const [name, entry] of entryByName) {
     const capability = String((entry && entry.capability) || 'read');
@@ -430,11 +442,13 @@ function createHostToolRegistry(options = {}) {
       if (permissionInfo && Array.isArray(permissionInfo.granted)) {
         const granted = permissionInfo.granted.map(String);
         if (!granted.includes(capability) && !granted.includes('*')) {
+          recordCallbackFailure(name, safeMeta, safeHost, 'tool_permission_denied');
           return { ok: false, error: 'tool_permission_denied', message: `宿主权限不足：需要 ${capability}` };
         }
       }
       const externalSignal = safeMeta.signal && typeof safeMeta.signal.addEventListener === 'function' ? safeMeta.signal : null;
       if (externalSignal && externalSignal.aborted) {
+        recordCallbackFailure(name, safeMeta, safeHost, 'tool_cancelled');
         return { ok: false, error: 'tool_cancelled', message: '工具调用已取消' };
       }
       const key = cacheKeyFor(safeMeta);
@@ -446,6 +460,20 @@ function createHostToolRegistry(options = {}) {
 
       const dispatchTaskId = String(safeMeta.taskId || safeHost.taskId || 'unknown-task');
       const dispatchCallId = typeof safeMeta.callId === 'string' && safeMeta.callId ? safeMeta.callId : `call_${(internalCallSeq += 1)}`;
+      const traceId = typeof observability?.traceIdForTask === 'function'
+        ? observability.traceIdForTask(dispatchTaskId)
+        : `trace_${dispatchTaskId}`;
+      let obsReported = false;
+      const finishToolObs = (ok, errorCode) => {
+        if (!observability || obsReported) return;
+        obsReported = true;
+        observability.toolFinished({
+          taskId: dispatchTaskId, traceId, toolCallId: dispatchCallId, toolName: name,
+          ok: ok === true,
+          errorCode: ok === true ? null : (errorCode ? String(errorCode) : 'tool_failed'),
+        });
+      };
+      if (observability) observability.toolStarted({ taskId: dispatchTaskId, traceId, toolCallId: dispatchCallId, toolName: name });
       const keyValue = stateKey(dispatchTaskId, dispatchCallId);
       callStateMap.set(keyValue, { safeMeta, hostContext: safeHost, entry });
       const timeoutMs = Number.isInteger(safeMeta.timeoutMs) && safeMeta.timeoutMs > 0 ? safeMeta.timeoutMs : undefined;
@@ -476,9 +504,11 @@ function createHostToolRegistry(options = {}) {
           approvalInfo: approvalInfoMap.get(keyValue) || null,
           policyDecision: policyMap.get(keyValue) || null,
         });
+        finishToolObs(result.ok === true, result.ok === true ? null : result.error);
         cacheResult(key, result);
         return result;
       } finally {
+        finishToolObs(false, 'tool_failed');
         callStateMap.delete(keyValue);
         approvalInfoMap.delete(keyValue);
         policyMap.delete(keyValue);

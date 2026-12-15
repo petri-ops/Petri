@@ -270,7 +270,7 @@ async function runAgentTask({
       continue;
     }
 
-    emit('task_completed', { output: result.content, steps: step });
+    emit('task_completed', { output: result.content, steps: step, usage: { ...usage, totalTokens: usage.inputTokens + usage.outputTokens } });
     return finalize('completed', result.content);
   }
 
