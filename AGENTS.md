@@ -21,7 +21,7 @@ Petri Desktop（格物）= Electron 桌面应用 + Vite SPA 前端 + MCP Server�
 
 ## 技术栈与目录
 
-Electron 主进程 `src/main.js`（行为多落在 `src/main/` 与 `src/ipc/`）· 前端 React 18 + Vite + TS `frontend/src/` · MCP 工具真实注册在 `core/petri-server/mcp/registry.js` + `core/petri-server/agent-tools/`（`src/mcp-server.js` 只是 stdio 壳）· 数据 better-sqlite3（桌面 `src/database/` + `src/migrations/`，后端 `core/petri-server/db/`）。目录：`src/{main,ipc,preload.js,migrations,database,plugin-manager.js,mcp-server.js}` · `frontend/src/{pages,components,hooks,lib/desktopBridge.ts,themes}` · `test/`（Node 测试；前端测试同目录）· `core/`（已内联；本地文件存储 + SQLite + 内嵌运行时）。路由以 `frontend/src/App.tsx` 现读为准；分析能力由插件与 artifact 内核承载。规模数字一律现读，不写死。
+Electron 主进程 `src/main.js`（行为多落在 `src/main/` 与 `src/ipc/`）· 前端 React 18 + Vite + TS `frontend/src/` · MCP 工具真实注册在 `core/petri-server/mcp/registry.js` + `core/petri-server/agent-tools/`（`src/mcp-server.js` 只是 stdio 壳）· 数据 better-sqlite3（桌面 `src/database/` + `src/migrations/`，后端 `core/petri-server/db/`）。目录：`src/{main,ipc,preload.js,migrations,database,plugin-manager.js,mcp-server.js}` · `frontend/src/{pages,components,hooks,lib/desktopBridge.ts,themes}` · `test/`（Node 测试；前端测试同目录）· `core/`（`core/packages/` 为指向同级 `../petri-kernel/packages` 的本地符号链接——通用 Agent 内核 + Host SDK 的源码真源在独立本地仓 `petri-kernel`，不建远端/不发布，本地 Git tag + Petri `kernel-repo.pin.json` 固定版本，门禁 `gate:kernel-repo`；`core/shared-packages/` 为留 Petri 的 3 个共享包；本地文件存储 + SQLite + 内嵌运行时）。路由以 `frontend/src/App.tsx` 现读为准；分析能力由插件与 artifact 内核承载。规模数字一律现读，不写死。
 
 ## 关键规范
 

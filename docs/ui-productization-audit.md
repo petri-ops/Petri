@@ -7326,3 +7326,11 @@ owner y9.4 状态截图（/tmp/owner-titlebar-y9.4-residual.png，268×58）。�
 - **边界**：拦截提示行与入口按钮为新增可见面，观感待 owner dev Electron 实机过目；观感零代签保持 in_progress。G0 永久 maintained · G1 进行中。
 - **收口补笔（2026-12-09）**：welcome.first-run.test.tsx lint 修复（react-compiler 外层变量赋值→DOM data 属性探针、require-await×3 消除、unused import 删）——纯测试面，组件与样式零变化；welcome.module.css token 修正（非法 --petri-border-default/--petri-hover-bg→合法 token、3 处 sm→inherit、1px 边框→bg-subtle）随 W10-08 批补正（当时验证路径写错致假绿，如实登记）。
 - **W10-05 补笔（2026-12-09）**：welcome greeting 五条问候语中三条分析口径话术通用化（「夜深了，分析随时可以开始」→「夜深了，有什么可以帮你」、「中午好，先跑个分析？」→「中午好，需要做点什么？」、「晚上好，今晚想分析点什么」→「晚上好，有什么想做的」）——通用 agent 口径（BLOCK-339 人设），零交互/布局变化；观感随 UI-755 整体待 owner 实机。
+
+
+> **UI-762 kernel/Host SDK 迁出——Petri 引用路径修正（2026-12-15；不占独立台账段：纯路径/构建迁移，零视觉/交互变化）**
+> ## UI-762: kernel/Host SDK 迁出——Petri 引用路径修正（2026-12-15 **in_progress**；纯路径/构建迁移，零视觉/交互变化）
+>
+> - **来源**：kernel-repo 完整迁出 S2——`core/packages` 改为指向同级 `petri-kernel/packages` 的本地符号链接（单源挂载，pin 见 `kernel-repo.pin.json`，门禁 `gate:kernel-repo`）；3 个 Petri 共享包（shared-copilot/shared-pack-assets/shared-telemetry）移至 `core/shared-packages/`。
+> - **改动**：`frontend/src/App.tsx`、`frontend/src/components/copilot/copilotMarkdown.tsx`、`frontend/src/lib/chat-file-references.ts` 仅更新 shared-copilot import 路径；零 UI/样式/文案/行为变化。
+> - **验证**：`npx tsc --noEmit -p frontend/tsconfig.json` PASS；相关前端测试通过；无可见面变化，不做观感代签。G0 永久 maintained · G1 进行中（六序按令推进）。

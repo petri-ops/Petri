@@ -510,7 +510,8 @@ exports.default = async function afterPack(context) {
     }
     const srcCore = path.join(context.packager.projectDir, 'core');
     fs.cpSync(path.join(srcCore, 'shared-backend'), path.join(staging, 'core', 'shared-backend'), { recursive: true });
-    fs.cpSync(path.join(srcCore, 'packages'), path.join(staging, 'core', 'packages'), { recursive: true });
+    // core/packages 迁出后为指向 petri-kernel/packages 的符号链接：按真实路径复制，避免把外部链接带进 asar
+    fs.cpSync(fs.realpathSync(path.join(srcCore, 'packages')), path.join(staging, 'core', 'packages'), { recursive: true, dereference: true });
     // crawlfs 对悬空/指向 staging 外的符号链接会 lstat 失败——node_modules/.bin
     // 全是这类 shim（require 不消费），整目录移除。
     fs.rmSync(path.join(staging, 'node_modules', '.bin'), { recursive: true, force: true });

@@ -20,7 +20,7 @@ const {
   findEntryByPath,
   validateValue,
   commitGuard,
-} = require('../../../packages/shared-config/config-schema.js');
+} = require('../../../shared-packages/shared-config/config-schema.js');
 const {
   THINKING_LEVELS,
   DEFAULT_THINKING_LEVEL,
@@ -30,7 +30,7 @@ const {
   isKnownProtocol,
   allowedTokens,
   isAllowedToken,
-} = require('../../../packages/shared-config/reasoning-defaults.js');
+} = require('../../../shared-packages/shared-config/reasoning-defaults.js');
 const thinkingLevel = require('../../../shared-backend/llm-providers/thinking-level.js');
 const aiSettings = require('../ai-settings.js');
 
@@ -59,7 +59,7 @@ function effectiveReasoning() {
 
 /**
  * 读并把覆盖层注入映射点（依赖反转：下层不反向 require 上层，沿用
- * `core/packages/shared-copilot/api-inject.ts` 的先例）。gateway 侧不需要知道设置面存在。
+ * `core/shared-packages/shared-copilot/api-inject.ts` 的先例）。gateway 侧不需要知道设置面存在。
  */
 function getReasoningRuntime() {
   const runtime = effectiveReasoning();

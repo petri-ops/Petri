@@ -19,7 +19,7 @@ const path = require('node:path');
 // 相对路径 ../../../core 在打包态落在 asar 内部 → Cannot find module → 主进程加载即崩。
 const { resolveCore } = require('../core-utils');
 const { resolveDataDir } = require(resolveCore('shared-backend', 'data-paths'));
-const { resolvePackAssetPath, mimeForPackAsset } = require(resolveCore('packages', 'shared-pack-assets'));
+const { resolvePackAssetPath, mimeForPackAsset } = require(resolveCore('shared-packages', 'shared-pack-assets'));
 const { buildPackCsp } = require('./csp');
 
 const SCHEME = 'petri-pack';

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "kind": "kernel-repo-pin",
+  "repo": "../petri-kernel",
+  "commit": "86b6efa1aee9496ad695d04dfb95865f0144510c",
+  "tag": "migration/s3-versioning-2026-12-15",
+  "symlink": "core/packages",
+  "packages": {
+    "@petri/host-policy": "1.0.0",
+    "@petri/host-protocol": "1.0.0",
+    "@petri/host-run-state": "1.0.0",
+    "@petri/host-runtime": "1.0.0",
+    "@petri/host-sdk": "1.0.0",
+    "@petri/host-tools": "1.0.0",
+    "@petri/kernel": "0.2.0",
+    "@petri/kernel-adapters": "0.2.0",
+    "@petri/kernel-cli": "0.2.0",
+    "@petri/kernel-sdk": "1.0.0-preview.2",
+    "@petri/shared-config": "0.2.0",
+    "@petri/std": "0.2.0"
+  },
+  "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+  "protocolFreezeSha256": "3e871391f69ae650a976d50b04b19fcbd631e7114e0524ce3a18d3db15def966",
+  "hostSdkFreezeSha256": "ff5829a78837da258f4ceb6ca76fc2726c7fe9814daf78e5a3e0f0c4b918bb75",
+  "tags": [
+    "migration/s1-sync-2026-12-15",
+    "migration/s3-versioning-2026-12-15"
+  ]
+}

@@ -64,7 +64,7 @@ test('S10 不执行对外发布：包保持 private、无 publishConfig、构建
     assert.doesNotMatch(String(script), /\bnpm\s+publish\b|\bgh\s+release\b/, 'package scripts 不得含对外发布命令');
   }
   const builder = read('electron-builder.yml');
-  assert.match(builder, /from:\s*\.\/core\/packages/);
+  assert.match(builder, /from:\s*\.\.\/petri-kernel\/packages/);
   assert.match(builder, /to:\s*core\/packages/);
   for (const entry of PACKAGES) {
     const pkg = readJson(`${entry.dir}/package.json`);

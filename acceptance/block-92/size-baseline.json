@@ -450,7 +450,7 @@
       "sha256": "bad9c1de2fc27ea936e9617d628cd5674d1a349e2171387880391c5d5e9bb3a6"
     },
     {
-      "path": "core/packages/shared-copilot/copilotMarkdown.tsx",
+      "path": "core/shared-packages/shared-copilot/copilotMarkdown.tsx",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 896,

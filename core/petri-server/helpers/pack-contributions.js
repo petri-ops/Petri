@@ -22,7 +22,7 @@ const { validateSurfaceWritesDecl } = require('../../shared-backend/pack-write-b
 const {
   resolvePackAssetPath,
   mimeForPackAsset,
-} = require('../../packages/shared-pack-assets');
+} = require('../../shared-packages/shared-pack-assets');
 const {
   MAX_EXTENSION_MODALITIES,
   normalizeModalities,
