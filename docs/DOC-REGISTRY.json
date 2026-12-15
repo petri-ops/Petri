@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 691,
+    "documentCount": 692,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 673
+    "managedMarkdown": 674
   },
   "documents": [
     {
@@ -14332,7 +14332,7 @@
       "truthDomain": "agent-kernel-sdk",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "S0-S11 DONE + G-10 local endpoint smoke verified + repo closeout cleanup + local protocol loopback verified (in-repo SDK + gap + adapter/deep-module batches + local packaging/versioning + external-conditions decisions); external publish not executed",
+      "phase": "S0-S11 DONE + G-10 smoke + closeout cleanup + local protocol loopback + Aliyun boundary review (in-repo SDK + gap + adapter/deep-module batches + local packaging/versioning + external-conditions decisions); external publish not executed",
       "registeredAt": "2026-12-15",
       "lastVerifiedAt": "2026-12-15",
       "tags": [
@@ -14342,7 +14342,7 @@
         "ports",
         "queue"
       ],
-      "notes": "2026-12-15 用户裁决「UPG 全部完成之后再做比较好，可以先立项，排上队」：通用 Agent 内核 SDK 边界化立项排队（planned；不占串行槽位、不自动开工）；排 UPG-P0-01…UPG-P2-04 全部收口后逐包发令（S0 边界测绘 → S1 仓内抽包 core/packages/kernel + Petri 第一宿主 → S2 第二宿主 demo → S3 对外 SDK 另行裁决）。2026-12-15 用户预授权连续推进：S0 边界测绘、S1 仓内抽包（@petri/kernel 0.1.0/7 ports/state/runtime/边界门禁）、S2 第二宿主 kernel-cli + 编排 Task API、S3 仓内 SDK 面（协议 v1/兼容矩阵/TS+Python+Java 薄 client/Quickstart）全部收口；2026-12-15 用户「继续」：S4 二批抽取（30 文件/3,022 行）、S5 缺口补强（参考 adapter/planner+--auto-plan/模拟 packaged 布局）收口；G-03/G-04/G-07/G-09/G-10 保持外部或待 owner；独立仓 / npm publish 未执行。2026-12-15 用户裁决「先做下一批宿主 adapter 迁移」：S6 迁移 env 耦合 2 文件至 kernel DI、providers/logger/ai-usage/文件存储 + db/route adapters 至 core/packages/kernel-adapters（17 文件）+ adapter 边界门禁；深层宿主组合模块 G-15 留下一批。2026-12-15 用户发令 S7-DEEP-HOST-MODULES：S7 迁移 harness-integration/post-turn/result-files/job-provenance/tool-result-misc；剩余 G-16 留下一批。2026-12-15 用户确认 S7 并同意继续推进：S8 迁移 approval 策略/权限 4 模块 + incident-log + preflight；剩余 G-17 留下一批。2026-12-15 用户确认继续并开工 KERNEL-SDK-S9-REMAINING-HOST-MODULES：S9 迁移 G-17 剩余深层宿主模块 11 模块/3,587 行（tools-executor 核心/active-job/job-support/job-run-finalizer/private-file-handlers/ssh-direct-cluster、agent-resilience、conversation-compaction、memory-vectors、funnel-log/job-events）至 kernel-adapters 工厂 + 宿主薄 binder；G-17 全部收口。2026-12-15 用户明确「可以打安装包、做好版本控制，但不需要发布」：S10 重打 macOS arm64 DMG 并实测真实 packaged `Resources/core/packages` 加载（kernel 0.2.0/contract 1/runtime completed packaged-ok、SDK 1.0.0-preview.2）；kernel/adapters/cli 0.2.0、kernel-sdk 1.0.0-preview.2 + 包级 CHANGELOG（private、未发布）；x64 下载超时/NSIS 环境限制如实登记。2026-12-15 用户完成 KERNEL-SDK-EXTERNAL-CONDITIONS 裁决并落地 S11：G-03 Java client 经 JDK17 编译+kernel-cli --protocol 实测通过；G-09 protocol v1 仓内冻结基线（in-repo-frozen-preview、不公告、schema sha256 锁定、breaking-only-major，版本保持 preview）；G-10 按裁决 C 本地 OpenAI-compatible 端点待提供（adapter/CLI 缺配置 fail-closed 已验）；G-04 确认不发布/private。2026-12-15 用户确认本地 DeepSeek 端点并落地 G-10：profile deepseek-chat/openai-compatible/https://api.deepseek.com/deepseek-flash，credential-store.get('deepseek') 内存解密（key 零落盘/零输出），单次最小 kernel-cli --provider openai-compatible smoke completed/usage 294+2/792ms/output OK；G-03/G-09/G-10 全部收口。2026-12-15 收尾整理工作包：旧 shim/binder 台账（29+27+24 保留）、core/三层+9 子包 README、canonical JSON/helper/常量/60 零引用导出收缩/本机缓存清理、边界入口统一（S6–S9 重复用例合并 + closeout gate）、归档索引（阶段证据保留原位）。2026-12-15 本地 protocol 回环验证：独立 server（127.0.0.1/Bearer/SSE/tool_call/stateFile/重连）+ petri-server 网络 client（不回落 in-process kernel）；冻结 protocol v1 schema 未改；E2E 鉴权/事件流/回调/重启恢复/重连/410 明确错误全过。G0 永久 maintained · G1 进行中（六序按令推进）。"
+      "notes": "2026-12-15 用户裁决「UPG 全部完成之后再做比较好，可以先立项，排上队」：通用 Agent 内核 SDK 边界化立项排队（planned；不占串行槽位、不自动开工）；排 UPG-P0-01…UPG-P2-04 全部收口后逐包发令（S0 边界测绘 → S1 仓内抽包 core/packages/kernel + Petri 第一宿主 → S2 第二宿主 demo → S3 对外 SDK 另行裁决）。2026-12-15 用户预授权连续推进：S0 边界测绘、S1 仓内抽包（@petri/kernel 0.1.0/7 ports/state/runtime/边界门禁）、S2 第二宿主 kernel-cli + 编排 Task API、S3 仓内 SDK 面（协议 v1/兼容矩阵/TS+Python+Java 薄 client/Quickstart）全部收口；2026-12-15 用户「继续」：S4 二批抽取（30 文件/3,022 行）、S5 缺口补强（参考 adapter/planner+--auto-plan/模拟 packaged 布局）收口；G-03/G-04/G-07/G-09/G-10 保持外部或待 owner；独立仓 / npm publish 未执行。2026-12-15 用户裁决「先做下一批宿主 adapter 迁移」：S6 迁移 env 耦合 2 文件至 kernel DI、providers/logger/ai-usage/文件存储 + db/route adapters 至 core/packages/kernel-adapters（17 文件）+ adapter 边界门禁；深层宿主组合模块 G-15 留下一批。2026-12-15 用户发令 S7-DEEP-HOST-MODULES：S7 迁移 harness-integration/post-turn/result-files/job-provenance/tool-result-misc；剩余 G-16 留下一批。2026-12-15 用户确认 S7 并同意继续推进：S8 迁移 approval 策略/权限 4 模块 + incident-log + preflight；剩余 G-17 留下一批。2026-12-15 用户确认继续并开工 KERNEL-SDK-S9-REMAINING-HOST-MODULES：S9 迁移 G-17 剩余深层宿主模块 11 模块/3,587 行（tools-executor 核心/active-job/job-support/job-run-finalizer/private-file-handlers/ssh-direct-cluster、agent-resilience、conversation-compaction、memory-vectors、funnel-log/job-events）至 kernel-adapters 工厂 + 宿主薄 binder；G-17 全部收口。2026-12-15 用户明确「可以打安装包、做好版本控制，但不需要发布」：S10 重打 macOS arm64 DMG 并实测真实 packaged `Resources/core/packages` 加载（kernel 0.2.0/contract 1/runtime completed packaged-ok、SDK 1.0.0-preview.2）；kernel/adapters/cli 0.2.0、kernel-sdk 1.0.0-preview.2 + 包级 CHANGELOG（private、未发布）；x64 下载超时/NSIS 环境限制如实登记。2026-12-15 用户完成 KERNEL-SDK-EXTERNAL-CONDITIONS 裁决并落地 S11：G-03 Java client 经 JDK17 编译+kernel-cli --protocol 实测通过；G-09 protocol v1 仓内冻结基线（in-repo-frozen-preview、不公告、schema sha256 锁定、breaking-only-major，版本保持 preview）；G-10 按裁决 C 本地 OpenAI-compatible 端点待提供（adapter/CLI 缺配置 fail-closed 已验）；G-04 确认不发布/private。2026-12-15 用户确认本地 DeepSeek 端点并落地 G-10：profile deepseek-chat/openai-compatible/https://api.deepseek.com/deepseek-flash，credential-store.get('deepseek') 内存解密（key 零落盘/零输出），单次最小 kernel-cli --provider openai-compatible smoke completed/usage 294+2/792ms/output OK；G-03/G-09/G-10 全部收口。2026-12-15 收尾整理工作包：旧 shim/binder 台账（29+27+24 保留）、core/三层+9 子包 README、canonical JSON/helper/常量/60 零引用导出收缩/本机缓存清理、边界入口统一（S6–S9 重复用例合并 + closeout gate）、归档索引（阶段证据保留原位）。2026-12-15 本地 protocol 回环验证：独立 server（127.0.0.1/Bearer/SSE/tool_call/stateFile/重连）+ petri-server 网络 client（不回落 in-process kernel）；冻结 protocol v1 schema 未改；E2E 鉴权/事件流/回调/重启恢复/重连/410 明确错误全过。2026-12-15 阿里云部署边界评审（只读/不操作云）：文档 docs/aliyun-deployment-boundary-review-2026-12-15.md（TLS/SSE、鉴权与密钥、状态/HA、资源与 Node24-systemd、验收/回滚、风险未决 D1–D9、分步方案）。G0 永久 maintained · G1 进行中（六序按令推进）。"
     },
     {
       "id": "SHIM-RETIREMENT-LEDGER",
@@ -14362,6 +14362,27 @@
       "registeredAt": "2026-12-15",
       "lastVerifiedAt": "2026-12-15",
       "notes": "收尾整理 2026-12-15：旧 shim/宿主 binder 处置台账（shared-backend 29 / helpers 27 shim + 24 binder；全部保留，不擅删在用兼容层；复核期限 2027-03-31 / 2027-06-30 或 v2.0）。"
+    },
+    {
+      "id": "ALIYUN-DEPLOYMENT-BOUNDARY-REVIEW-2026-12-15",
+      "path": "docs/aliyun-deployment-boundary-review-2026-12-15.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": true,
+      "truthDomain": "aliyun-deployment-boundary-review",
+      "entrypoint": "docs/agent-kernel-sdk-plan-2026-12-15.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "ACTIVE",
+      "tags": [
+        "aliyun",
+        "deployment",
+        "protocol",
+        "security",
+        "review"
+      ],
+      "registeredAt": "2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "notes": "2026-12-15 只读评审落档：阿里云部署边界评审结论、风险/未决 D1–D9、nginx TLS+SSE 配置要点、双层鉴权/密钥/模型服务端化、state/HA 边界、资源与 systemd/Node24 选型、发布运维验收与分步方案；未操作阿里云。"
     }
   ],
   "lastUpdated": "2026-12-15"

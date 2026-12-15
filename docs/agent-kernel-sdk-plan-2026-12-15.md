@@ -1,7 +1,7 @@
 # 通用 Agent 内核 SDK 边界化 — 规划（2026-12-15 · planned / queued）
 
 > **用户裁决（2026-12-15）**：「按照规划，我觉得 UPG 全部完成之后再做比较好，可以先立项，排上队。」
-> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证（2026-12-15）；对外独立仓/npm 发布未执行）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
+> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审（2026-12-15）；对外独立仓/npm 发布未执行）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
 > **准入闸门**：UPG-P0-01 … UPG-P2-04 已全部收口（2026-12-15）；S0 起仍须 owner 逐包发令。
 > **2026-12-15 细化**：吸收同日「通用 Agent SDK 讨论纪要」——分层、边界三筛、编排层、稳定与精确四件事、可迁移性、模型无关、易漏清单与抽离顺序。
 
@@ -99,6 +99,7 @@
 | KERNEL-SDK-G10 ✅ 2026-12-15 | G-10 本地 DeepSeek OpenAI-compatible 端点单次最小 smoke（`kernel-cli --provider openai-compatible`，`deepseek-chat`/`deepseek-flash`；key 内存解密、不落盘/不输出；completed / usage 294+2 / 792ms / output OK） | ✅ 已收口；HK 2/2；证据 `acceptance/agent-kernel-sdk-g10-smoke/` |
 | REPO-CLOSEOUT-CLEANUP ✅ 2026-12-15 | 收尾整理 5 项：旧 shim/binder 台账（29+27+24，保留不擅删）；core 三层 README + 9 子包 README；canonical JSON/helper/常量/导出清理 + 本机 pyc/旧打包缓存；边界门禁统一入口（S6–S9 重复用例合并）；归档索引（阶段证据保留原点） | ✅ 已收口；HK 5/5、Golden 5/5；证据 `acceptance/closeout-cleanup-2026-12-15/` |
 | LOCAL-PROTOCOL-LOOPBACK ✅ 2026-12-15 | 本地 protocol v1 回环：独立 server 进程（127.0.0.1）+ petri-server 网络 client（不回退 in-process kernel）；鉴权/事件流/tool_call 宿主回调/状态落盘重启恢复/断线重连；冻结 schema 未改 | ✅ 已收口；E2E 1/1；证据 `acceptance/protocol-loopback-2026-12-15/` |
+| KERNEL-SDK-ALIYUN-BOUNDARY-REVIEW ✅ 2026-12-15 | 阿里云部署边界评审：网络/TLS+SSE nginx、鉴权/密钥/模型服务端配置、状态与 HA 边界、资源与 systemd/容器选型、发布运维/验收/风险未决项与分步方案 | ✅ 已收口（评审/方案落档，不操作云）；文档 `docs/aliyun-deployment-boundary-review-2026-12-15.md` |
 
 > 外部/裁决保留：G-03 Java Runtime 不可用（源码就绪）、G-04 独立仓/npm publish 待 owner、G-07 完整安装包重打（G0 边界）、G-09 协议正式 v1 冻结待对外发布裁决、G-10 线上 Provider 实测待凭据/网络。
 
@@ -121,6 +122,8 @@
 > **收尾整理（2026-12-15）**：按用户 5 项推进，不改行为/0 新依赖/不发布：①旧 shim/宿主 binder 清单 `docs/shim-retirement-ledger.md`（shared-backend 29 + helpers 27 shim + 24 binder，全部保留，期限 2027-03-31/2027-06-30 或 v2.0）；②`core/README.md` 三层结构 + 9 子包 README；③canonical JSON 单源（吸收 Date/depth guard）、公共 helper（truncate/getRecordAiUsage/usageArgs//models 选项）、常量单源（EMBEDDING_DIM/MODEL、DEFAULT_BASE_URL、SDK_VERSION）、复核 78 零引用导出收缩 60 个内部导出、清本机 pycache/旧 dist 缓存；④统一边界入口 `scripts/kernel-boundary-gates.mjs` + `test/kernel-boundary-gates.test.mjs`，合并 S6–S9 重复边界用例并接入 closeout；⑤归档索引 `docs/archive/checkpoints/closeout-2026-12-15.md`（阶段证据保留原位）。HK 5/5、Golden 5/5、S0–S11+G10 HK 61/61、边界 75/41 文件 0 违规、`closeout` 见收口提交。证据=`acceptance/closeout-cleanup-2026-12-15/`。
 
 > **本地 protocol 回环验证（2026-12-15）**：新增独立进程 `scripts/kernel-protocol-loopback-server.mjs`（127.0.0.1，Bearer 鉴权、SSE 事件流、tool-result 回调、stateFile 持久化）与 petri-server 网络 client `core/petri-server/kernel-protocol/client.js`（不 require kernel）；复用冻结 protocol v1（schema sha256 未变）；E2E `test/kernel-protocol-loopback.test.mjs` **1/1**：鉴权拒绝/通过、t1 事件 seq 无缺口 + tool_call 本地执行回传（`tool:loopback-echo`）、export_state 持久化、重启查询与 `resumeTaskId` 继续、故障 proxy 断线重连（不丢事件/不重复 tool 回调）、`after=999` → 410 `events_unavailable`；token 零落盘/零打印；边界 75/41 文件 0 违规；`closeout` 见提交。证据=`acceptance/protocol-loopback-2026-12-15/`。
+
+> **阿里云部署边界评审（2026-12-15）**：只读评审/方案落档，不操作阿里云资源：文档 [`aliyun-deployment-boundary-review-2026-12-15.md`](./aliyun-deployment-boundary-review-2026-12-15.md)（结论/nginx TLS+SSE 配置要点/双层鉴权与 token 轮换/模型服务器端密钥与 DeepSeek 出网约束/stateFile 备份与单实例 HA 边界/服务器 1.6GiB 资源与 Node24-systemd 选型/验收与回滚/风险未决项 D1–D9/分步部署方案）。
 
 ## 4. 稳定与精确（工程硬要求）
 
@@ -157,7 +160,7 @@
 
 ## 8. 完成语义
 
-- **本档**：规划细化 + S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证（仓内 SDK + 缺口补强 + 宿主 adapter/深层模块迁移 + 安装包重打/版本治理 + 外部条件裁决落地，2026-12-15）；对外独立仓/npm 发布未执行。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
+- **本档**：规划细化 + S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审（仓内 SDK + 缺口补强 + 宿主 adapter/深层模块迁移 + 安装包重打/版本治理 + 外部条件裁决落地，2026-12-15）；对外独立仓/npm 发布未执行。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
 - **S0 DoD**：§3.1 八项交付物齐备并可复核；不改运行时代码；证据落盘；S1 清单/契约/门禁/风险获 owner 发令后进入 S1。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。
