@@ -149,6 +149,17 @@ function discoverAvailablePacks({ projectRoot, extraDirs = [] } = {}) {
   const candidates = [];
   if (projectRoot) {
     candidates.push(path.resolve(projectRoot, '..', 'petri-pack-bio'));
+    // UPG-P2-02 — 仓内标杆/内置领域包可发现（resources/built-in-packs/*，需有效 pack.json）。
+    try {
+      const builtInRoot = path.resolve(projectRoot, 'resources', 'built-in-packs');
+      if (fs.existsSync(builtInRoot)) {
+        const dirs = fs.readdirSync(builtInRoot, { withFileTypes: true })
+          .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(builtInRoot, entry.name, 'pack.json')))
+          .map((entry) => entry.name)
+          .sort();
+        for (const name of dirs) candidates.push(path.join(builtInRoot, name));
+      }
+    } catch { /* 仓内 built-in-packs 不可读：按既有候选继续 */ }
   }
   // BLOCK-213/C-33 — 外部领域包显式指路：`PETRI_PACK_DIRS`（path.delimiter 分隔，可多个）。
   // 起因：docs 里 skills:check 的 5 红=pack 仓未检出（fail-closed by design），但把 pack 放在

@@ -1,0 +1,14 @@
+{
+  "manifestVersion": 1,
+  "source": "pack",
+  "skills": {
+    "cad3d-design-review": {
+      "id": "cad3d-design-review",
+      "version": "1.0.0",
+      "source": "pack",
+      "kind": "skill",
+      "category": "cad/benchmark",
+      "name": "3D 支架校验技能"
+    }
+  }
+}

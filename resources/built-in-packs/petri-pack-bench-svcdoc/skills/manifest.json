@@ -1,0 +1,14 @@
+{
+  "manifestVersion": 1,
+  "source": "pack",
+  "skills": {
+    "svg-doc-authoring": {
+      "id": "svg-doc-authoring",
+      "version": "1.0.0",
+      "source": "pack",
+      "kind": "skill",
+      "category": "svg/benchmark",
+      "name": "SVG 图标与文档技能"
+    }
+  }
+}

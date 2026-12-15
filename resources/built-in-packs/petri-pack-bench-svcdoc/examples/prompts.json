@@ -1,0 +1,14 @@
+[
+  {
+    "icon": "pen",
+    "title": "SVG 图标生成",
+    "description": "按规范产出 64×64 线性图标",
+    "prompt": "用 SVG/文档标杆包按规范生成图标与说明"
+  },
+  {
+    "icon": "file",
+    "title": "文档配套",
+    "description": "生成图标说明文档",
+    "prompt": "按包内技能生成 icon-notes.md"
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "packId": "petri-pack-bench-bio",
+  "name": "格物 · 生信标杆包",
+  "nameEn": "Petri Bioinformatics Benchmark Pack",
+  "version": "1.0.0",
+  "kind": "domain-pack",
+  "description": "生信标杆领域包：按模板技能与领域提示约定完成差异表达结果摘要、JSON 证据与报告，并声明结果展示面。",
+  "permissions": [
+    "filesystem:read",
+    "filesystem:write",
+    "data:demo"
+  ],
+  "provides": {
+    "skills": "skills/",
+    "promptFragments": "promptFragments/",
+    "examplePrompts": "examples/prompts.json",
+    "resultSurfaces": [
+      {
+        "id": "bio-report",
+        "title": "生信结果",
+        "entry": "ui/result.html",
+        "artifactTypes": [
+          "report",
+          "table",
+          "json"
+        ],
+        "priority": 100
+      }
+    ],
+    "benchmark": {
+      "id": "bench-bio-v1",
+      "goldenTask": "golden/task.json"
+    }
+  },
+  "requires": {
+    "core": ">=0.0.1",
+    "coreCapabilities": [
+      "artifact-truth:sha256-v1"
+    ]
+  },
+  "benchmark": {
+    "scenario": "生信结果",
+    "version": "1.0.0",
+    "goldenTask": "golden/task.json"
+  },
+  "tests": {
+    "suite": "tests"
+  }
+}

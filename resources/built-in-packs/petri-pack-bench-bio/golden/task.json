@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "golden-petri-pack-bench-bio",
+  "title": "格物 · 生信标杆包",
+  "prompt": "[BENCH-BIO] 请读取 data/counts_demo.csv，按生信标杆包技能约定生成 deliverables/deg_summary.json（含 gene/log2fc/padj/direction）与 deliverables/deg_report.md（含结论句）。",
+  "fixtures": {
+    "data/counts_demo.csv": "gene,log2fc,padj\nGENE_A,2.1,0.01\nGENE_B,-1.2,0.20\n"
+  },
+  "artifacts": {
+    "deliverables/deg_summary.json": "{\"gene\":\"GENE_A\",\"log2fc\":2.1,\"padj\":0.01,\"direction\":\"up\"}\n",
+    "deliverables/deg_report.md": "# 差异表达摘要\n\n结论：GENE_A 显著上调（log2FC 2.1，padj 0.01）。\n"
+  },
+  "criteria": [
+    {
+      "kind": "file_exists",
+      "path": "deliverables/deg_summary.json"
+    },
+    {
+      "kind": "json_field",
+      "path": "deliverables/deg_summary.json",
+      "field": "gene",
+      "value": "GENE_A"
+    },
+    {
+      "kind": "file_contains",
+      "path": "deliverables/deg_report.md",
+      "value": "结论：GENE_A 显著上调"
+    }
+  ]
+}

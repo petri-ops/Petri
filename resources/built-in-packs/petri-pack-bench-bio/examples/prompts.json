@@ -1,0 +1,14 @@
+[
+  {
+    "icon": "dna",
+    "title": "差异表达摘要",
+    "description": "读取 counts，产出 JSON 与中文报告",
+    "prompt": "用生信标杆包生成差异表达摘要与报告"
+  },
+  {
+    "icon": "table",
+    "title": "显著基因核验",
+    "description": "核对 padj 与方向字段",
+    "prompt": "按包内技能校验 deg_summary.json 字段"
+  }
+]

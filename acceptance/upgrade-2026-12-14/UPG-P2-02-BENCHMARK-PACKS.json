@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "kind": "upg-p2-02-benchmark-packs-evidence",
+  "generatedAt": "2026-12-15T04:15:46.482Z",
+  "classification": "deterministic_local_mock_provider_pack_benchmarks",
+  "packs": [
+    {
+      "packId": "petri-pack-bench-bio",
+      "version": "1.0.0",
+      "certified": true,
+      "certificationTests": {
+        "declared": true,
+        "ran": true,
+        "files": 1,
+        "exitCode": 0,
+        "skipped": false
+      },
+      "installed": true,
+      "discoverable": true,
+      "resultSurfaces": [
+        "bio-report"
+      ],
+      "skills": [
+        "bio-deg-summary"
+      ],
+      "declaredSkillIds": [
+        "bio-deg-summary"
+      ],
+      "docsPresent": true,
+      "goldenTask": {
+        "id": "golden-petri-pack-bench-bio",
+        "prompt": "[BENCH-BIO] 请读取 data/counts_demo.csv，按生信标杆包技能约定生成 deliverables/deg_summary.json（含 gene/log2fc/padj/direction）与 deliverables/deg_report.md（含结论句）。",
+        "status": "done",
+        "completed": true,
+        "criteria": [
+          {
+            "kind": "file_exists",
+            "path": "deliverables/deg_summary.json",
+            "ok": true,
+            "detail": "deliverables/deg_summary.json (60 chars)"
+          },
+          {
+            "kind": "json_field",
+            "path": "deliverables/deg_summary.json",
+            "ok": true,
+            "detail": "gene=\"GENE_A\" expected=\"GENE_A\""
+          },
+          {
+            "kind": "file_contains",
+            "path": "deliverables/deg_report.md",
+            "ok": true,
+            "detail": "deliverables/deg_report.md contains「结论：GENE_A 显著上调」"
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "promptFragmentInjected": true,
+        "sentinel": "[BENCH-BIO]",
+        "artifacts": {
+          "deliverables/deg_summary.json": "b8a2e9a4ddded23f224a2c91441022a5279089ed53136a22992381d96a01b430",
+          "deliverables/deg_report.md": "a318b20ddfea167cad316371ea9151cdc7851a7a1647014f2e337248826c0d69"
+        },
+        "providerRequests": 3,
+        "elapsedSupported": true
+      }
+    },
+    {
+      "packId": "petri-pack-bench-cad3d",
+      "version": "1.0.0",
+      "certified": true,
+      "certificationTests": {
+        "declared": true,
+        "ran": true,
+        "files": 1,
+        "exitCode": 0,
+        "skipped": false
+      },
+      "installed": true,
+      "discoverable": true,
+      "resultSurfaces": [
+        "cad3d-model"
+      ],
+      "skills": [
+        "cad3d-design-review"
+      ],
+      "declaredSkillIds": [
+        "cad3d-design-review"
+      ],
+      "docsPresent": true,
+      "goldenTask": {
+        "id": "golden-petri-pack-bench-cad3d",
+        "prompt": "[BENCH-CAD3D] 请读取 design/bracket-spec.json，按 3D/CAD 标杆包技能约定产出 deliverables/bracket-validated.json（valid/units/wallThickness/boundingBox）与 deliverables/bracket-notes.md。",
+        "status": "done",
+        "completed": true,
+        "criteria": [
+          {
+            "kind": "file_exists",
+            "path": "deliverables/bracket-validated.json",
+            "ok": true,
+            "detail": "deliverables/bracket-validated.json (72 chars)"
+          },
+          {
+            "kind": "json_field",
+            "path": "deliverables/bracket-validated.json",
+            "ok": true,
+            "detail": "valid=true expected=true"
+          },
+          {
+            "kind": "file_contains",
+            "path": "deliverables/bracket-notes.md",
+            "ok": true,
+            "detail": "deliverables/bracket-notes.md contains「壁厚 3mm」"
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "promptFragmentInjected": true,
+        "sentinel": "[BENCH-CAD3D]",
+        "artifacts": {
+          "deliverables/bracket-validated.json": "04de4c3c67874b669c28aa095a3f0019efe74cef606657f23d696b4d6e609665",
+          "deliverables/bracket-notes.md": "70c1a3f60af274ae3a656f1cdf27a3399da8204e567ee7504bcdffdea3e2154f"
+        },
+        "providerRequests": 3,
+        "elapsedSupported": true
+      }
+    },
+    {
+      "packId": "petri-pack-bench-svcdoc",
+      "version": "1.0.0",
+      "certified": true,
+      "certificationTests": {
+        "declared": true,
+        "ran": true,
+        "files": 1,
+        "exitCode": 0,
+        "skipped": false
+      },
+      "installed": true,
+      "discoverable": true,
+      "resultSurfaces": [
+        "svg-doc"
+      ],
+      "skills": [
+        "svg-doc-authoring"
+      ],
+      "declaredSkillIds": [
+        "svg-doc-authoring"
+      ],
+      "docsPresent": true,
+      "goldenTask": {
+        "id": "golden-petri-pack-bench-svcdoc",
+        "prompt": "[BENCH-SVCDOC] 请读取 docs/style-guide.md，按 SVG/文档标杆包技能约定产出 deliverables/icon.svg（viewBox=\"0 0 64 64\"）与 deliverables/icon-notes.md。",
+        "status": "done",
+        "completed": true,
+        "criteria": [
+          {
+            "kind": "file_exists",
+            "path": "deliverables/icon.svg",
+            "ok": true,
+            "detail": "deliverables/icon.svg (150 chars)"
+          },
+          {
+            "kind": "file_contains",
+            "path": "deliverables/icon.svg",
+            "ok": true,
+            "detail": "deliverables/icon.svg contains「viewBox=\"0 0 64 64\"」"
+          },
+          {
+            "kind": "file_contains",
+            "path": "deliverables/icon-notes.md",
+            "ok": true,
+            "detail": "deliverables/icon-notes.md contains「图标说明」"
+          }
+        ],
+        "passed": 3,
+        "total": 3,
+        "passRate": 1,
+        "promptFragmentInjected": true,
+        "sentinel": "[BENCH-SVCDOC]",
+        "artifacts": {
+          "deliverables/icon.svg": "01b00fbad05b93f4a27c26634bf23f2d27ae5222675a7ef294d148033537fb6f",
+          "deliverables/icon-notes.md": "025c3665827b4902072a494d950252bace0cec5879a20194bcb6bf1f9e5565df"
+        },
+        "providerRequests": 3,
+        "elapsedSupported": true
+      }
+    }
+  ],
+  "summary": {
+    "packCount": 3,
+    "goldenTasksPassed": 3,
+    "averagePassRate": 100
+  },
+  "gates": {
+    "allPass": true,
+    "passed": 7,
+    "total": 7,
+    "failed": [],
+    "items": [
+      {
+        "name": "three_benchmark_packs_discovered",
+        "ok": true,
+        "detail": "petri-pack-bench-bio:true petri-pack-bench-cad3d:true petri-pack-bench-svcdoc:true"
+      },
+      {
+        "name": "all_packs_certified",
+        "ok": true,
+        "detail": "petri-pack-bench-bio:true petri-pack-bench-cad3d:true petri-pack-bench-svcdoc:true"
+      },
+      {
+        "name": "all_packs_installed_oneclick",
+        "ok": true,
+        "detail": "petri-pack-bench-bio:true petri-pack-bench-cad3d:true petri-pack-bench-svcdoc:true"
+      },
+      {
+        "name": "all_golden_tasks_pass_100pct",
+        "ok": true,
+        "detail": "petri-pack-bench-bio:3/3 petri-pack-bench-cad3d:3/3 petri-pack-bench-svcdoc:3/3"
+      },
+      {
+        "name": "prompt_fragment_injected_all",
+        "ok": true,
+        "detail": "petri-pack-bench-bio:true petri-pack-bench-cad3d:true petri-pack-bench-svcdoc:true"
+      },
+      {
+        "name": "result_surfaces_declared_all",
+        "ok": true,
+        "detail": "petri-pack-bench-bio:bio-report petri-pack-bench-cad3d:cad3d-model petri-pack-bench-svcdoc:svg-doc"
+      },
+      {
+        "name": "skills_and_docs_present_all",
+        "ok": true,
+        "detail": "petri-pack-bench-bio:skills=1 petri-pack-bench-cad3d:skills=1 petri-pack-bench-svcdoc:skills=1"
+      }
+    ]
+  },
+  "honestGaps": [
+    "mock 脚本化 provider 执行各 pack 黄金任务（验证装包接线/提示注入/判据/产物落盘），不代表真实模型效果。",
+    "3 个标杆包为内容/协议型领域包（技能模板 + 领域提示 + 结果展示面 + 黄金任务/评测），不新增内核领域工具、不绑外部运行时。",
+    "用户一键安装沿用既有 pack 商店/注册表链路（discoverAvailablePacks → installPack）；包内自测与打包发布遵循 UPG-P2-01 Pack SDK。"
+  ]
+}

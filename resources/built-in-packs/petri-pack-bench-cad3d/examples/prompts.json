@@ -1,0 +1,14 @@
+[
+  {
+    "icon": "box",
+    "title": "支架规格校验",
+    "description": "校验壁厚/单位/包络并产出说明",
+    "prompt": "用 3D/CAD 标杆包校验 bracket 规格"
+  },
+  {
+    "icon": "ruler",
+    "title": "尺寸核对",
+    "description": "输出结构化校验 JSON",
+    "prompt": "按包内技能生成 bracket-validated.json"
+  }
+]

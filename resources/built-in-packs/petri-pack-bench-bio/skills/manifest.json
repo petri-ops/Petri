@@ -1,0 +1,14 @@
+{
+  "manifestVersion": 1,
+  "source": "pack",
+  "skills": {
+    "bio-deg-summary": {
+      "id": "bio-deg-summary",
+      "version": "1.0.0",
+      "source": "pack",
+      "kind": "skill",
+      "category": "bio/benchmark",
+      "name": "差异表达摘要技能"
+    }
+  }
+}

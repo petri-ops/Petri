@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "golden-petri-pack-bench-svcdoc",
+  "title": "格物 · SVG/文档标杆包",
+  "prompt": "[BENCH-SVCDOC] 请读取 docs/style-guide.md，按 SVG/文档标杆包技能约定产出 deliverables/icon.svg（viewBox=\"0 0 64 64\"）与 deliverables/icon-notes.md。",
+  "fixtures": {
+    "docs/style-guide.md": "# 图标规范\n\n- viewBox: 0 0 64 64\n- 线条宽度: 4\n- 必须配说明文档\n"
+  },
+  "artifacts": {
+    "deliverables/icon.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/></svg>\n",
+    "deliverables/icon-notes.md": "# 图标说明\n\n线性圆形图标，64×64 viewBox，可访问标题已配套。\n"
+  },
+  "criteria": [
+    {
+      "kind": "file_exists",
+      "path": "deliverables/icon.svg"
+    },
+    {
+      "kind": "file_contains",
+      "path": "deliverables/icon.svg",
+      "value": "viewBox=\"0 0 64 64\""
+    },
+    {
+      "kind": "file_contains",
+      "path": "deliverables/icon-notes.md",
+      "value": "图标说明"
+    }
+  ]
+}

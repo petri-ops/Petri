@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "golden-petri-pack-bench-cad3d",
+  "title": "格物 · 3D/CAD 标杆包",
+  "prompt": "[BENCH-CAD3D] 请读取 design/bracket-spec.json，按 3D/CAD 标杆包技能约定产出 deliverables/bracket-validated.json（valid/units/wallThickness/boundingBox）与 deliverables/bracket-notes.md。",
+  "fixtures": {
+    "design/bracket-spec.json": "{\"name\":\"bracket\",\"units\":\"mm\",\"wallThickness\":3,\"boundingBox\":[120,80,30]}\n"
+  },
+  "artifacts": {
+    "deliverables/bracket-validated.json": "{\"valid\":true,\"units\":\"mm\",\"wallThickness\":3,\"boundingBox\":[120,80,30]}\n",
+    "deliverables/bracket-notes.md": "# 支架校验说明\n\n壁厚 3mm，包络 120×80×30mm，可进入渲染。\n"
+  },
+  "criteria": [
+    {
+      "kind": "file_exists",
+      "path": "deliverables/bracket-validated.json"
+    },
+    {
+      "kind": "json_field",
+      "path": "deliverables/bracket-validated.json",
+      "field": "valid",
+      "value": true
+    },
+    {
+      "kind": "file_contains",
+      "path": "deliverables/bracket-notes.md",
+      "value": "壁厚 3mm"
+    }
+  ]
+}

@@ -11238,6 +11238,27 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "upg-p2-02-benchmark-packs",
+      "note": "UPG-P2-02 标杆领域包：生信/3D-CAD/SVG-文档 3 个内置标杆 pack（技能模板/提示片段/结果展示面/黄金任务+评测/文档）、可发现一键安装、装包即得能力端到端实测；证据 acceptance/upgrade-2026-12-14/UPG-P2-02-*。",
+      "patterns": [
+        "resources/built-in-packs/petri-pack-bench-bio/**",
+        "resources/built-in-packs/petri-pack-bench-cad3d/**",
+        "resources/built-in-packs/petri-pack-bench-svcdoc/**",
+        "scripts/upg-p2-02-*.mjs",
+        "test/upg-p2-02-*.test.mjs",
+        "acceptance/upgrade-2026-12-14/UPG-P2-02-*"
+      ],
+      "tests": [
+        "test/upg-p2-02-benchmark-packs.test.mjs",
+        "test/block215-pack-prompt-fragments.test.mjs",
+        "test/block216-pack-contributions.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

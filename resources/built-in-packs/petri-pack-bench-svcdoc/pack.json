@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "packId": "petri-pack-bench-svcdoc",
+  "name": "格物 · SVG/文档标杆包",
+  "nameEn": "Petri SVG/Docs Benchmark Pack",
+  "version": "1.0.0",
+  "kind": "domain-pack",
+  "description": "SVG/文档标杆领域包：按文档规范产出可缩放图标 SVG 与说明文档，并声明 SVG 结果展示面。",
+  "permissions": [
+    "filesystem:read",
+    "filesystem:write",
+    "data:demo"
+  ],
+  "provides": {
+    "skills": "skills/",
+    "promptFragments": "promptFragments/",
+    "examplePrompts": "examples/prompts.json",
+    "resultSurfaces": [
+      {
+        "id": "svg-doc",
+        "title": "SVG/文档结果",
+        "entry": "ui/result.html",
+        "artifactTypes": [
+          "svg",
+          "doc",
+          "report"
+        ],
+        "priority": 100
+      }
+    ],
+    "benchmark": {
+      "id": "bench-svcdoc-v1",
+      "goldenTask": "golden/task.json"
+    }
+  },
+  "requires": {
+    "core": ">=0.0.1",
+    "coreCapabilities": [
+      "artifact-truth:sha256-v1"
+    ]
+  },
+  "benchmark": {
+    "scenario": "SVG/文档结果",
+    "version": "1.0.0",
+    "goldenTask": "golden/task.json"
+  },
+  "tests": {
+    "suite": "tests"
+  }
+}
