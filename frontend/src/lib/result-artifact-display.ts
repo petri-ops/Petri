@@ -5,7 +5,7 @@ import {
   type ResultArtifactKind,
 } from './result-manifest';
 
-export type ResultArtifactFormat = 'png' | 'svg' | 'pdf' | 'other';
+type ResultArtifactFormat = 'png' | 'svg' | 'pdf' | 'other';
 
 export interface ResultArtifactDisplayGroup {
   key: string;

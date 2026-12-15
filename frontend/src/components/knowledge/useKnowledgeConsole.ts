@@ -21,9 +21,9 @@ import { dispatchPetriEvent, petriEvents } from '@/lib/events';
 const CONVERSATION_KEY = 'petri_knowledge_console_conv';
 const CONVERSATION_TITLE = '知识空间管理台';
 
-export type ConsoleEntryStatus = 'running' | 'success' | 'error';
+type ConsoleEntryStatus = 'running' | 'success' | 'error';
 
-export interface ConsoleMessageEntry {
+interface ConsoleMessageEntry {
   kind: 'message';
   id: string;
   role: 'user' | 'assistant';

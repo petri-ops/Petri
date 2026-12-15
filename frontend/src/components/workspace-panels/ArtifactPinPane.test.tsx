@@ -29,7 +29,6 @@
  * DOM 寻址面：副栏容器 data-testid="artifact-pin-pane"；解除钉住按钮 name「解除钉住」。
  */
 
-import React from 'react';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import type { ResultSurfaceMode } from '@/components/result-studio/resultSurface';

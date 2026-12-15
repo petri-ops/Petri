@@ -1,7 +1,6 @@
 // BLOCK-257 E9 — 终端双 pane 分屏 UI 契约。
 // 分屏=同一组 tab 的两个可见 host（active + secondary），不新建第四种终端形态；
 // 退出分屏只隐藏 secondary，会话仍归 useTerminalTabs（其 secondary 断言另测）。
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { BottomTerminal } from './BottomTerminal';

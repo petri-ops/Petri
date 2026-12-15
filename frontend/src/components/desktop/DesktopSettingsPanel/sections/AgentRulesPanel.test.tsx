@@ -2,7 +2,6 @@
  * BLOCK-323 — AgentRulesPanel 放权坡道复盘区契约（渲染 + 升级/收权/标复盘 + PUT 断言）。
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import React from 'react';
 import { cleanup, render, screen, waitFor, fireEvent } from '@testing-library/react';
 
 interface RecordedCall {

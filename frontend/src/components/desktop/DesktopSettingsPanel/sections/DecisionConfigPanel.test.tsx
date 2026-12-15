@@ -2,7 +2,6 @@
  * BLOCK-116 P4 — 决策配置面板契约（渲染 + 开关/阈值交互 + 偏离提醒与还原 + PUT 断言）。
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import React from 'react';
 import { cleanup, render, screen, waitFor, fireEvent } from '@testing-library/react';
 
 interface PointConfig {

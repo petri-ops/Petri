@@ -6,7 +6,7 @@
 // ============================================================
 import { getApiPrefix } from '@/lib/authClient';
 
-export type FileOpAction = 'move' | 'copy' | 'delete' | 'mkdir' | 'import-from';
+type FileOpAction = 'move' | 'copy' | 'delete' | 'mkdir' | 'import-from';
 
 export interface FsEntry {
   name: string;

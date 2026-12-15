@@ -1,7 +1,6 @@
 // item 88 第三波——会话区高频区快照测试（产物卡）。
 // 快照守护：产物卡三形态（轻量摘要/完整卡图片/完整卡视频+下载出口）的渲染形状。
 // 固定 props（durationMs/artifacts 全显式），无时间/随机性漂移面。
-import React from 'react';
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

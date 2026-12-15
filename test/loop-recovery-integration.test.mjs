@@ -35,7 +35,7 @@ const {
 
 const {
   decideNextAction,
-} = require(__dirname + '/../core/shared-backend/loop-controller');
+} = require(__dirname + '/../core/packages/kernel/loop/loop-controller');
 
 const {
   diagnoseFailure,

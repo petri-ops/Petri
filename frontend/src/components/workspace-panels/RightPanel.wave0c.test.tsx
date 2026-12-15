@@ -5,7 +5,6 @@
  * 打后端。契约：RightPanel 必须把 `active={ctx.rightTab === tab}` 透传给每个
  * 承载轮询的 tab 组件；Overview 内不再渲染第二份 TraceSurface（重复轮询）。
  */
-import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RightPanel, type RightPanelContext } from './RightPanel';

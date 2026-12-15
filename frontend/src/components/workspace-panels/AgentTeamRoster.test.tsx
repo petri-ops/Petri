@@ -1,5 +1,4 @@
 // BLOCK-249（Q4a）— 团队 roster：成员切换/两步停止/回执/暂停恢复/结构化徽标。
-import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 

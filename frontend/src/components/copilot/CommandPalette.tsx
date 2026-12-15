@@ -22,12 +22,6 @@ export interface CommandItem {
   category?: 'command' | 'conversation';
 }
 
-export interface CommandPaletteResult {
-  open: boolean;
-  onOpen: () => void;
-  onClose: () => void;
-}
-
 // ---- Icon name mapping ----
 const ICON_MAP: Record<string, string> = {
   plus: 'plus',
@@ -42,23 +36,6 @@ const ICON_MAP: Record<string, string> = {
 };
 
 // ---- Commands factory ----
-export interface UseCommandPaletteOptions {
-  /** Open the project workspace / home page. */
-  onNavigateHome?: () => void;
-  /** Trigger a new chat conversation. */
-  onNewChat?: () => void;
-  /** Clear current chat. */
-  onClearChat?: () => void;
-  /** Export current chat. */
-  onExportChat?: () => void;
-  /** Open settings. */
-  onOpenSettings?: () => void;
-  /** Open analytics panel. */
-  onOpenAnalytics?: () => void;
-  /** Show help. */
-  onShowHelp?: () => void;
-}
-
 // ---- Shortcuts section ----
 // 此前的 `SHORTCUTS` 是一份**硬编码显示清单**（⌘K/⌘N/⌘/），其中 ⌘N 与 ⌘/ 全仓没有对应
 // 处理器（`onShowHelp` 还是个从未被使用的死 prop）——面板向用户承诺了两个不存在的快捷键。

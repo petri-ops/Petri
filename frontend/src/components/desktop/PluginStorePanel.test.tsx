@@ -5,7 +5,6 @@
  * 提示条件（含「无包不提示」负例）+ 运行时分类收编 + 来源包标注。
  * usePluginStore 与 desktopBridge 全量 mock——本组件全部数据面都走桥。
  */
-import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor, act } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

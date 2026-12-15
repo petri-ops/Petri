@@ -1,7 +1,6 @@
 /**
  * 试用反馈⑨（owner msg_91d38f2e2664）HK-01：麦克风按钮图标语义与状态。
  */
-import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ComposerMicButton } from './ComposerMicButton';

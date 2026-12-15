@@ -3,7 +3,6 @@
  * 同一批观察（最新 id 不变）不重复提醒；复盘后新观察（更大 id）再触发。
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import React from 'react';
 import { cleanup, render, waitFor } from '@testing-library/react';
 
 const pushNotice = vi.fn<(input: { kind: string; title: string; body: string }) => unknown>();

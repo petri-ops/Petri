@@ -2,7 +2,6 @@
  * item83 第三轮：真实渲染路径验证（等价 CDP）——用 owner 实测同形描述符
  * （同 traceId / 不同 iteration / workspace URL）渲染文件面板，断言四类可见且视频可播。
  */
-import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

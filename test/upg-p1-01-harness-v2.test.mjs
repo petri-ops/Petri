@@ -28,9 +28,9 @@ process.env.PETRI_LOCAL_DATA_DIR = path.join(tmpRoot, 'data');
 const { runMigrations } = require(path.join(ROOT, 'src', 'migration-runner.js'));
 await runMigrations(process.env.PETRI_DB_PATH, path.join(ROOT, 'src', 'migrations'));
 
-const approvalTiers = require(path.join(ROOT, 'core/petri-server/helpers/harness/approval-tiers.js'));
-const artifactVerify = require(path.join(ROOT, 'core/petri-server/helpers/harness/artifact-verify.js'));
-const harnessStateMod = require(path.join(ROOT, 'core/petri-server/helpers/harness/harness-state.js'));
+const approvalTiers = require(path.join(ROOT, 'core/packages/kernel/harness/approval-tiers.js'));
+const artifactVerify = require(path.join(ROOT, 'core/packages/kernel/harness/artifact-verify.js'));
+const harnessStateMod = require(path.join(ROOT, 'core/packages/kernel/harness/harness-state.js'));
 const networkRetry = require(path.join(ROOT, 'core/petri-server/helpers/web/network-retry.js'));
 const policy = require(path.join(ROOT, 'core/petri-server/agent-tools/agent-tool-policy.js'));
 const resumeRoute = require(path.join(ROOT, 'core/petri-server/routes/ai-agent/resume.js'));

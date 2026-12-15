@@ -1,5 +1,4 @@
 // BLOCK-256 Q7 — 自动化看板：数据展示、创建、立即运行、goal 状态、提醒确认。
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 

@@ -1,13 +1,13 @@
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 
-export interface HarnessIndexColumn {
+interface HarnessIndexColumn {
   name: string;
   likelyType?: string;
   numericRatio?: number;
   missingCount?: number;
 }
 
-export interface HarnessIndexEntry {
+interface HarnessIndexEntry {
   relativePath: string;
   kind: string;
   role: string;
@@ -39,7 +39,7 @@ export interface HarnessIndexSummary {
   errors?: Array<{ path?: string; error?: string }>;
 }
 
-export interface HarnessScopeInfo {
+interface HarnessScopeInfo {
   scope: string;
   id?: string | null;
   target?: string;
@@ -63,7 +63,7 @@ export interface HarnessIndexRequest {
   maxFiles?: number;
 }
 
-export interface HarnessToolInput {
+interface HarnessToolInput {
   id: string;
   label?: string;
   type?: string;
@@ -153,34 +153,10 @@ export interface HarnessRepairResponse {
   error?: string;
 }
 
-export interface HarnessWorkflowStage {
+interface HarnessWorkflowStage {
   id: 'inspect' | 'infer' | 'select' | 'repair' | 'confirm' | 'run' | 'verify' | 'report';
   status: 'completed' | 'pending' | 'in_progress' | 'needs_review' | 'blocked' | 'failed' | 'cancelled';
   detail?: string | null;
-}
-
-export interface HarnessWorkflowPlan {
-  harnessWorkflowVersion: number;
-  requestText: string;
-  toolId?: string | null;
-  readiness: 'ready' | 'recoverable' | 'blocked';
-  runnable: boolean;
-  confirmationRequired: boolean;
-  repair?: HarnessParamRepair | null;
-  diagnostics?: HarnessRunDiagnostics | null;
-  stages: HarnessWorkflowStage[];
-}
-
-export interface HarnessWorkflowPlanRequest extends HarnessRepairRequest {
-  requestText: string;
-}
-
-export interface HarnessWorkflowPlanResponse {
-  ok: boolean;
-  scope?: HarnessScopeInfo;
-  index?: HarnessIndexSummary;
-  plan?: HarnessWorkflowPlan;
-  error?: string;
 }
 
 export interface HarnessWorkflowJobState {

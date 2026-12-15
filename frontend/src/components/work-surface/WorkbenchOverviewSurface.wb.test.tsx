@@ -1,7 +1,6 @@
 // item 88 第三波 HK-01——WorkbenchOverviewSurface wb 五态投影接线：
 // mock /api/wb/overview 数据源 → 目标树出目标根 + 5 任务节点（五态色/依赖关系经
 // projectOrchestration 边）；无 wb 数据时回退 loop 快照形状（诚实空态）。
-import React from 'react';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

@@ -63,7 +63,8 @@ test('BLOCK-164 ① 空节点诚实态：nodes=[] + 配对引导文案', async (
     assert.deepEqual(result.nodes, []);
     assert.ok(result.message.includes('尚未配对'), '空态必须给配对引导');
   } finally {
-    process.env.PETRI_LOCAL_DATA_DIR = prev;
+    if (prev === undefined) delete process.env.PETRI_LOCAL_DATA_DIR;
+    else process.env.PETRI_LOCAL_DATA_DIR = prev;
     rmSync(dir, { recursive: true, force: true });
   }
 });
@@ -89,7 +90,8 @@ test('BLOCK-164 ② 节点清单：在线态按 lastProbe 陈旧度；对端不�
     const stale = result.nodes.find((n) => n.peerId === 'gpeer_ddddccccbbbbaaaa');
     assert.equal(stale.online, false, '从未探活=离线');
   } finally {
-    process.env.PETRI_LOCAL_DATA_DIR = prev;
+    if (prev === undefined) delete process.env.PETRI_LOCAL_DATA_DIR;
+    else process.env.PETRI_LOCAL_DATA_DIR = prev;
     rmSync(dir, { recursive: true, force: true });
   }
 });
@@ -104,7 +106,8 @@ test('BLOCK-164 ③ 本机授权概览：grants.json 真值进回执 myGrants', 
     const result = await tool_federation_list_peers();
     assert.deepEqual(result.myGrants, [{ engineer: '工程师A', projectId: 'proj-1', grantedAt: '2026-10-10T00:00:00Z' }]);
   } finally {
-    process.env.PETRI_LOCAL_DATA_DIR = prev;
+    if (prev === undefined) delete process.env.PETRI_LOCAL_DATA_DIR;
+    else process.env.PETRI_LOCAL_DATA_DIR = prev;
     rmSync(dir, { recursive: true, force: true });
   }
 });
@@ -123,7 +126,8 @@ test('BLOCK-164 ④ delegate 文案指向 federation_list_peers（缺参/未知 
     assert.equal(unknown.error, 'unknown_peer');
     assert.ok(unknown.message.includes('federation_list_peers'), '未知 peer 文案必须指向列节点工具');
   } finally {
-    process.env.PETRI_LOCAL_DATA_DIR = prev;
+    if (prev === undefined) delete process.env.PETRI_LOCAL_DATA_DIR;
+    else process.env.PETRI_LOCAL_DATA_DIR = prev;
     rmSync(dir, { recursive: true, force: true });
   }
 });

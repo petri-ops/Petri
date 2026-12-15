@@ -1,7 +1,6 @@
 /**
  * 试用反馈② HK-01（容器层）：向量配置迁知识空间——老配置读取不丢、保存只改绑定+派生 provider。
  */
-import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

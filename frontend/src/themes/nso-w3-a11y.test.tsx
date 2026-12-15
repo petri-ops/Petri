@@ -5,7 +5,6 @@
  * ②ExternalImportPanel 表单语义：fieldset/legend、label 关联、对象补丁不再 [object Object]、回执 role=status。
  * （项目树 tree/treeitem 语义由 LeftPanel 契约与既有渲染路径覆盖，实机腿归 W3 视觉验收。）
  */
-import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CenterPanel, type CenterPanelContext, type CenterPanelRefs } from '../components/workspace-panels/CenterPanel';

@@ -36,7 +36,6 @@ test('S4 旧路径薄 shim 同源且无实现标记', () => {
     ['core/shared-backend/llm-providers/protocol-usage.js', kernel.model.protocolUsage, 'normalizeUsage'],
     ['core/shared-backend/llm-providers/stream-aggregate.js', kernel.model.streamAggregate, 'OpenAIStreamAggregator'],
     ['core/shared-backend/llm-providers/dsml-guard.js', kernel.model.dsmlGuard, 'stripLeakedToolMarkup'],
-    ['core/petri-server/helpers/approval/permissions-contract.js', kernel.policy.permissionsContract, 'MODULE_KEYS'],
     ['core/petri-server/helpers/approval/command-risk-rules.js', kernel.policy.commandRiskRules, 'DANGEROUS_FIRST_TOKENS'],
     ['core/petri-server/helpers/approval/upload-domain-validation.js', kernel.policy.uploadDomainValidation, 'validateDomainUploads'],
     ['core/petri-server/helpers/agent/agent-execution-policy.js', kernel.agent.agentExecutionPolicy, 'inferExecutionPolicy'],
@@ -61,7 +60,6 @@ test('S4 旧路径薄 shim 同源且无实现标记', () => {
   for (const [rel, marker] of [
     ['core/shared-backend/llm-providers/model-profile.js', 'resolveModelContextWindow'],
     ['core/shared-backend/canonical-json.js', 'stableStringify'],
-    ['core/petri-server/helpers/approval/permissions-contract.js', 'MODULE_KEYS'],
     ['core/petri-server/helpers/memory/local-retrieval.js', 'searchLocalMemories'],
   ]) {
     assert.ok(!read(rel).includes(marker), `${rel} 不得保留实现（${marker}）`);

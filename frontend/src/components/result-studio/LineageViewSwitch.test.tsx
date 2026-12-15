@@ -13,7 +13,6 @@
  * mock（D3：判空以 /lineage 响应为准，网络契约归 resultStudioClient 自身测试）。
  */
 
-import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

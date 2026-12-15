@@ -33,7 +33,7 @@ import type { DiffRevision } from '../../editor/CodeMirror/types';
 import { usePendingScroll } from '../../../lib/pendingScrollContext';
 import styles from './integration.module.css';
 
-export type ChatCardLinkVariant = 'inline' | 'floating';
+type ChatCardLinkVariant = 'inline' | 'floating';
 
 export interface ChatCardLinkBridgeProps {
   /** 目标文件路径。 */

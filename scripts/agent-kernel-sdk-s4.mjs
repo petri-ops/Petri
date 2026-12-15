@@ -28,7 +28,6 @@ const MOVES = [
   ['core/petri-server/helpers/model/model-timeout.js', 'core/packages/kernel/model/model-timeout.js'],
   ['core/petri-server/helpers/model/model-token-ratios.js', 'core/packages/kernel/model/model-token-ratios.js'],
   ['core/petri-server/helpers/model/run-usage.js', 'core/packages/kernel/model/run-usage.js'],
-  ['core/petri-server/helpers/approval/permissions-contract.js', 'core/packages/kernel/policy/permissions-contract.js'],
   ['core/petri-server/helpers/approval/command-risk-rules.js', 'core/packages/kernel/policy/command-risk-rules.js'],
   ['core/petri-server/helpers/approval/command-risk-spans.js', 'core/packages/kernel/policy/command-risk-spans.js'],
   ['core/petri-server/helpers/approval/upload-domain-validation.js', 'core/packages/kernel/policy/upload-domain-validation.js'],
@@ -56,7 +55,7 @@ gate('extraction_surface_modules', Boolean(kernel.model && kernel.model.modelPro
   && kernel.model.modelFallbackPolicy && kernel.policy && kernel.policy.permissionsContract && kernel.agent
   && kernel.agent.jsonSchemaSubset && kernel.memory && kernel.memory.localRetrieval && kernel.task
   && kernel.task.toolJobLifecycleRegistry && kernel.loop.resultCards && kernel.lib.canonicalJson && kernel.lib.budgetConstants)
-  && MOVES.length === 30,
+  && MOVES.length === 29,
 `movedFiles=${MOVES.length} movedLines=${movedLines} modules=model/policy/agent/memory/task/loop/lib`);
 
 const shimChecks = MOVES.map(([oldRel, newRel]) => {

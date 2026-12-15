@@ -4,7 +4,6 @@
  * 只钉机制：载入成功渲染画布/图层/保存禁用；载入失败三态如实 + 重试；危险面脱敏提示；
  * 保存按钮随 pendingOps 解锁（保存链路本身由后端契约测试与实机 flow 覆盖）。
  */
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 

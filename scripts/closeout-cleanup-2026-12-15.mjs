@@ -18,7 +18,7 @@ const gate = (name, ok, detail) => checks.push({ name, ok: Boolean(ok), detail: 
 const ledger = read('docs/shim-retirement-ledger.md');
 const shimPaths = [...ledger.matchAll(/\| `(core\/shared-backend\/[^`]+)` \|/g)].map((m) => m[1]);
 const helperPaths = [...ledger.matchAll(/\| `(core\/petri-server\/helpers\/[^`]+)` \|/g)].map((m) => m[1]);
-const ledgerOk = new Set(shimPaths).size === 29 && helperPaths.length >= 50
+const ledgerOk = new Set(shimPaths).size === 25 && helperPaths.length >= 46
   && [...shimPaths, ...helperPaths].every((rel) => exists(rel));
 gate('shim_binder_ledger', ledgerOk,
   `sharedBackend=${new Set(shimPaths).size} helpers=${helperPaths.length} allPresent=${[...shimPaths, ...helperPaths].every((rel) => exists(rel))}`);
@@ -83,7 +83,7 @@ const evidence = {
   kind: 'closeout-cleanup-2026-12-15-evidence',
   generatedAt: new Date().toISOString(),
   items: {
-    1: { name: 'shim_binder_ledger', sharedBackendShims: new Set(shimPaths).size, helperPaths: helperPaths.length, deleted: 0 },
+    1: { name: 'shim_binder_ledger', sharedBackendShims: new Set(shimPaths).size, helperPaths: helperPaths.length, deleted: 9 },
     2: { name: 'core_layers_and_readmes', packageReadmes: 9, coreReadme: 'core/README.md' },
     3: {
       name: 'redundancy_and_export_cleanup',

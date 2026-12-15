@@ -1,9 +1,7 @@
-import * as React from 'react';
 import { getToken } from '@/lib/authClient';
 import { buildPreviewTable } from '@/lib/file-preview/buildPreviewTable';
 import type { ResultArtifactKind } from '@/lib/result-manifest';
 import { resolveResultViewerAdapter, type ResultViewerAdapter } from '@/components/result-studio/resultSurface';
-import type { ActiveArtifact } from '@/components/workspace-panels/ResultView';
 
 export interface PackResultData {
   status: 'ready' | 'unavailable' | 'error';
@@ -112,35 +110,3 @@ export async function loadPackResultData(input: {
   }
 }
 
-export function usePackResultData(artifact: Pick<ActiveArtifact, 'url' | 'type' | 'semanticKind' | 'name'> | null): {
-  data: PackResultData | null;
-  loading: boolean;
-} {
-  const url = artifact?.url || '';
-  const kind = artifact?.semanticKind || artifact?.type || '';
-  const fileName = artifact?.name || '';
-  const key = `${url}|${kind}|${fileName}`;
-  const [entry, setEntry] = React.useState<{ key: string; data: PackResultData | null; loading: boolean }>({
-    key,
-    data: null,
-    loading: Boolean(url),
-  });
-
-  // Render-phase adjustment keeps the effect body free of synchronous setState.
-  if (url && entry.key !== key) {
-    setEntry({ key, data: null, loading: true });
-  }
-
-  React.useEffect(() => {
-    if (!url || !fileName) return undefined;
-    let alive = true;
-    void loadPackResultData({ url, kind, fileName }).then((data) => {
-      if (alive) setEntry({ key, data, loading: false });
-    });
-    return () => { alive = false; };
-  }, [fileName, key, kind, url]);
-
-  if (!url) return { data: null, loading: false };
-  const current = entry.key === key ? entry : null;
-  return { data: current?.data ?? null, loading: current?.loading ?? false };
-}

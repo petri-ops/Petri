@@ -2,7 +2,6 @@
 // UI-366 / UI-704 加映五 — /backend 页退役（诊断并入设置「数据与维护」的 DiagnosticsFold），后端冒烟一并移除。
 // IPC 全 mock（不发真实调用）。
 
-import React from 'react';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';

@@ -7,7 +7,7 @@
  * 启用状态单一真相 = DB；无 DashScope key 时诚实空态（BLOCK-69 D7），不假启用。
  */
 
-import React, { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Icon } from '@/components/icons/Icon';
 import { fetchKnowledgeSpace, setKnowledgeSpaceEnabled, type KnowledgeSpaceState } from '@/lib/knowledgeClient';

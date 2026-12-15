@@ -1,5 +1,4 @@
 // BLOCK-255 C4 — 统计面板：真实字段、诚实未记录、关闭回调。
-import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { MessageStatsPanel } from './MessageStatsPanel';

@@ -1,4 +1,3 @@
-import React from 'react';
 import type { AgentTaskTodoItem } from '@/components/copilot/copilotClient';
 import sharedStyles from '@/pages/project-workspace.module.css';
 import styles from './WorkspaceTodoSection.module.css';

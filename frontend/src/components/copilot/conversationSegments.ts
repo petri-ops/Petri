@@ -69,13 +69,13 @@ export interface ToolsSegment {
   reasoningByIteration?: Record<number, string>;
 }
 
-export interface ProgressSegment {
+interface ProgressSegment {
   kind: 'progress';
   iteration: number;
   content: string;
 }
 
-export interface NarrativeSegment {
+interface NarrativeSegment {
   kind: 'narrative';
   text: string;
 }

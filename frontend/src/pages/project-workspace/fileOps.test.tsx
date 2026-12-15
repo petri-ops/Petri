@@ -3,7 +3,6 @@
 // 集成：RightFileTree 右键菜单删除/重命名 + 拖拽落点自动后缀 + Ctrl+拖=复制 +
 //       操作成功派发 projectWorkspaceChanged（复用既有刷新链，不建第二真相）。
 // mock 纪律：URL 断言用 includes/endsWith（getApiPrefix 返回完整前缀）。
-import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Project } from '@/lib/project-types';

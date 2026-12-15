@@ -50,7 +50,7 @@ export interface FileReferenceClickDetail {
  * (so the host can implement a unified event-bus dispatch without ever
  * touching the raw href).
  */
-export type CopilotMarkdownClickHandler = (detail: {
+type CopilotMarkdownClickHandler = (detail: {
   href: string;
   kind: LinkKind;
   internalReference?: FileReferenceClickDetail;

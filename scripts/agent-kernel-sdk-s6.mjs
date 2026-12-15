@@ -55,8 +55,6 @@ const shimPairs = [
   ['core/shared-backend/llm-providers/index.js', 'core/packages/kernel-adapters/providers/index.js'],
   ['core/shared-backend/llm-providers/deepseek.js', 'core/packages/kernel-adapters/providers/deepseek.js'],
   ['core/shared-backend/llm-providers/anthropic.js', 'core/packages/kernel-adapters/providers/anthropic.js'],
-  ['core/shared-backend/llm-providers/dashscope.js', 'core/packages/kernel-adapters/providers/dashscope.js'],
-  ['core/shared-backend/llm-providers/dashscope-vision.js', 'core/packages/kernel-adapters/providers/dashscope-vision.js'],
   ['core/shared-backend/llm-providers/responses.js', 'core/packages/kernel-adapters/providers/responses.js'],
   ['core/shared-backend/llm-providers/model-gateway.js', 'core/packages/kernel-adapters/providers/model-gateway.js'],
   ['core/shared-backend/llm-providers/thinking-level.js', 'core/packages/kernel-adapters/providers/thinking-level.js'],

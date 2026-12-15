@@ -1,12 +1,14 @@
 # Petri Host SDK Public API 草案（5+1 包 · v0.1 draft）
 
+> **历史状态（2026-12-15 更新）**：本草案记录 H1 前的 public API 设计与 0.x→1.0 计划（历史设计语境）。H1–H5 已全部收口：5+1 包已按 `core/packages/host-sdk/host-sdk.v1.freeze.json` 冻结为 `1.0.0`（兼容矩阵 `^1.0.0` current），现行契约以冻结记录、各包 README/CHANGELOG 与 `docs/host-sdk-h5-1.0-pure-petri-2026-12-15.md` 为准。旧 `core/petri-server/kernel-protocol/client.js` 薄 shim 已在 H5 删除，Petri 直接使用 `core/packages/host-protocol/index.js`。
+
 - **文档 ID**：`HOST-SDK-PUBLIC-API-DRAFT-2026-12-15`
-- **状态**：`reference / API draft v0.1`（方向已由用户确认；**只定义公共 API，不实现包、不改产品代码、不 npm publish、不建独立仓**）
+- **状态**：`reference / 历史 API 草案（已被 HOST-SDK-H5 1.0 冻结取代）`（方向已由用户确认；草案期只定义公共 API，不实现包、不改产品代码、不 npm publish、不建独立仓）
 - **日期**：2026-12-15
 - **上游基线**：
   - 规划：`docs/agent-kernel-sdk-plan-2026-12-15.md`、`docs/general-agent-sdk-notes-2026-12-15.md`
   - 协议：`core/packages/kernel/sdk/protocol.v1.schema.json`、`core/packages/kernel/sdk/protocol.v1.freeze.json`（protocol v1 仓内冻结，envelope 不可破坏）
-  - 现有实现参考：`core/petri-server/kernel-protocol/client.js`、`core/packages/kernel-sdk-ts/index.ts`、`core/packages/kernel/sdk/protocol.js`、`core/packages/kernel/sdk/compat.js`
+  - 现有实现参考：`core/packages/host-protocol/index.js`（旧 `core/petri-server/kernel-protocol/client.js` 薄 shim 已于 H5 删除）、`core/packages/kernel-sdk-ts/index.ts`、`core/packages/kernel/sdk/protocol.js`、`core/packages/kernel/sdk/compat.js`
 - **范围**：`@petri/host-protocol`、`@petri/host-tools`、`@petri/host-policy`、`@petri/host-runtime`、`@petri/host-run-state`、`@petri/host-sdk` 的 public exports、TypeScript 签名、生命周期、配置/注入、错误模型、版本兼容与 0.x→1.0 计划。
 - **规范用词**：**必须** = 冻结前不可省略的约束；**应当** = 默认遵守、偏离需在实现 PR 说明；**可以** = 可选能力。
 
@@ -421,7 +423,7 @@ runTaskStream(task, opts)
      返回 { taskId, status, output, error, events, lastSeq, reconnectAttempts }
 ```
 
-- **顺序语义**：与现有 `core/petri-server/kernel-protocol/client.js` 保持一致——`tool_call` 先 dispatch/回传 `tool-result`，再 `push` 事件并调用 `onEvent`；seq 在完成后推进。需要“开始执行”反馈的宿主可通过 `dispatcher.dispatch` / `audit` 自行观测。
+- **顺序语义**：与 `@petri/host-protocol`（`core/packages/host-protocol/index.js`；旧 `core/petri-server/kernel-protocol/client.js` 已于 H5 删除）保持一致——`tool_call` 先 dispatch/回传 `tool-result`，再 `push` 事件并调用 `onEvent`；seq 在完成后推进。需要“开始执行”反馈的宿主可通过 `dispatcher.dispatch` / `audit` 自行观测。
 - **游标错误**：服务端 `after` 超出范围返回 HTTP 410 `events_unavailable`；客户端**必须**原样抛 `events_unavailable`（`details.status=410`），不得静默重置 `after=0`。宿主应改为从 `export_state` 或 host-runtime 快照恢复。
 - **取消**：`signal` 中止仅关闭本地 SSE/中止本地工具回调并 reject `aborted`；protocol v1 无取消 RPC，远端任务可能继续运行（`host-run-state` 应显示为本地已知中止，不伪造服务端终态）。
 - `streamTaskEvents(taskId, options)` 复用同一 SSE/回调/重连逻辑，但不调用 `run_task`；用于事件桥重连或跟跑已存在任务。它同样隐式要求 `task_events`（有 dispatcher/tools 时要求 `tool_call_callbacks`）。`runTaskStream` 等价于 `run_task(async)` + `streamTaskEvents`。SSE 的 `after=0` 重放会重新收到历史 `tool_call`，由本实例的 `postedCalls` 与 `idempotencyStore` 防重复执行；跨进程/重启场景必须注入持久 `idempotencyStore`，否则回调侧仍需按 `taskId/callId` 做幂等保护。
@@ -2067,31 +2069,31 @@ close()
 ### 6.4 错误模型与版本兼容
 
 - 启动错误：`host_sdk_invalid_options`、`host_sdk_start_failed`（`details.phase: 'migrate'|'connect'`，`cause` 为底层错误）、`host_sdk_close_failed`。`start()` 失败后实例保持未启动状态，可修复外部条件后重试（重试前会先关闭半初始化资源）。
-- 兼容矩阵初版（机器可读版应在 H1 落地，与 `compat.js` 同源风格）：
+- 兼容矩阵（H5 冻结后现行值，与 `core/packages/host-sdk/host-sdk.v1.freeze.json` 一致；下文 0.x 对照表为历史设计语境）：
 
 ```ts
 export const HOST_SDK_COMPATIBILITY_MATRIX = [
   {
-    hostSdkRange: '^0.1.0-preview.0',
+    hostSdkRange: '^1.0.0',
     hostApiVersion: 1,
     protocolVersion: 1,
     kernelContractVersion: 1,
     stateSchemaVersion: 1,
-    status: 'preview',
+    status: 'current',
   },
 ] as const;
 ```
 
-| 兼容轴 | 当前基线（2026-12-15） | host-sdk 0.x（预览） | host-sdk 1.0 冻结目标 |
+| 兼容轴 | 当前基线（2026-12-15） | host-sdk 0.x（历史预览） | host-sdk 1.0 冻结（已达成） |
 | --- | --- | --- | --- |
 | protocol | v1（`protocol.v1.freeze.json`，schema sha 固定） | 仅支持 1；envelope 不改 | 仍为 1；破坏只进 protocol major |
 | kernel contract | 1 | 支持 1；不匹配 fail-closed | 支持 1 |
 | kernel state schema | 1 | 只读透传/交宿主校验；`host-runtime` 不私改 | 支持 1 + 明确迁移器接口 |
 | kernel SDK / API | `1.0.0-preview.2` / API v1 | 复用协议类型与 schema | 与 kernel SDK 1.x 对齐 |
 | host API | 本草案 v0.1 | 0.1.x 起 preview；minor 可破坏（CHANGELOG 声明） | 1.0.0 冻结；破坏仅 major；弃用 ≥2 minor / 90 天 |
-| 包版本 | 全部 `0.1.0-preview`（拟） | 五能力包独立 minor；`host-sdk` 精确 pin 同批版本 | 独立 semver + release train 兼容表 |
+| 包版本 | 全部 `1.0.0`（H5 冻结；草案期曾拟 `0.1.0-preview`） | 五能力包独立 minor；`host-sdk` 精确 pin 同批版本 | 独立 semver + release train 兼容表 |
 
-### 6.5 0.x → 1.0 计划（与上轮 H0–H5 阶段对齐）
+### 6.5 0.x → 1.0 计划（历史计划；H1–H5 已全部完成，1.0.0 已冻结）
 
 | 阶段 | 版本 | 允许变化 | 退出/冻结判据 |
 | --- | --- | --- | --- |
@@ -2172,7 +2174,7 @@ await host.close(); // 停止桥 → protocol.close → runtime.close
 
 | 现有路径 | 用途 |
 | --- | --- |
-| `core/petri-server/kernel-protocol/client.js` | `host-protocol` 主要素材（Bearer/TLS/SNI/SSE `after` 重连/seq 校验/tool_call 回调/幂等/脱敏/超时） |
+| `core/packages/host-protocol/index.js`（旧 `core/petri-server/kernel-protocol/client.js` 已于 H5 删除） | `host-protocol` 公共实现/素材（Bearer/TLS/SNI/SSE `after` 重连/seq 校验/tool_call 回调/幂等/脱敏/超时） |
 | `core/packages/kernel/sdk/protocol.js`、`protocol.v1.schema.json`、`protocol.v1.freeze.json` | protocol v1 冻结边界与消息 envelope |
 | `core/packages/kernel/sdk/compat.js`、`core/packages/kernel-sdk-ts/index.ts` | SDK 版本/兼容矩阵/弃用策略与 TS 协议薄客户端（需与 `host-protocol` 收敛重复常量） |
 | `core/packages/kernel/ports/policy.js`、`ports/tool-registry.js`、`ports/events.js`、`ports/storage.js` | `host-policy` / `host-tools` 对接的内核 port 契约 |

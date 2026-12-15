@@ -3,7 +3,6 @@
 // BLOCK-103：面板新增 useNavigate（去设置动作卡）→ 渲染统一包 MemoryRouter；
 // 检索预览移入独立页签（检索用例先点 knowledge-tab-search）；行为基线八项语义保留。
 
-import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
@@ -52,7 +51,7 @@ describe('BLOCK-69 KnowledgeSpacePanel', () => {
     mockFetchSequence([{ match: /knowledge\/space/, body: spaceState({ embeddingAvailable: false }) }]);
     renderPanel();
     await waitFor(() => expect(screen.getByTestId('knowledge-panel')).toBeTruthy());
-    expect(screen.getByTestId('knowledge-embed-unavailable').textContent).toContain('向量模型');
+    await waitFor(() => expect(screen.getByTestId('knowledge-embed-unavailable').textContent).toContain('向量模型'), { timeout: 5000 });
     const toggle = screen.getByTestId<HTMLButtonElement>('knowledge-toggle');
     expect(toggle.disabled).toBe(true);
     // BLOCK-103 D3 — hero 空态 + 缺 key 附「去设置」动作卡

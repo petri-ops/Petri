@@ -4,7 +4,7 @@
 
 // BLOCK-84：领域包一键装/卸（记录制；装/卸后需重启生效）
 // BLOCK-86 P1/P2：契约（requiresRuntimes）+ 内容概要（contents）
-export interface RuntimeRequirement { pluginId: string; version?: string }
+interface RuntimeRequirement { pluginId: string; version?: string }
 export interface PackContents {
   pluginCount: number;
   plugins: Array<{ id: string; language: string | null; version: string | null }>;

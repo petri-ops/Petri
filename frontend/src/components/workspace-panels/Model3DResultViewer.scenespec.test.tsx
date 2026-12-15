@@ -8,7 +8,6 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
-import React from 'react';
 
 const dispatchSpy = vi.hoisted(() => vi.fn());
 

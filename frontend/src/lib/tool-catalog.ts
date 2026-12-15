@@ -22,7 +22,7 @@ export interface CatalogInputField {
   placeholder?: string;
 }
 
-export interface CatalogOutputDef {
+interface CatalogOutputDef {
   id: string;
   type: string; // 后端值域：'table' | 'plot' | 'file' | 'text'
   label?: string;

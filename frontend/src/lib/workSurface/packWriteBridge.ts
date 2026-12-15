@@ -29,7 +29,7 @@ export const PACK_WRITE_KINDS: readonly PackWriteKind[] = [
   'export-run',
 ];
 
-export const PACK_WRITE_BRIDGE_VERSION = 1;
+const PACK_WRITE_BRIDGE_VERSION = 1;
 const MAX_REQUEST_ID_CHARS = 64;
 const REPLAY_PHASES = ['preflight', 'confirm'] as const;
 const EXPORT_FORMATS = ['method', 'report', 'script'] as const;

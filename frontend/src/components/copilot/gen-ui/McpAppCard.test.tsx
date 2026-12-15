@@ -1,5 +1,4 @@
 // BLOCK-447 — MCP App 自动渲染与双向 RPC 组件契约
-import React from 'react';
 import { act, cleanup, render, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { McpAppCard } from './McpAppCard';
@@ -60,6 +59,8 @@ describe('McpAppCard 自动渲染 + 双向 RPC', () => {
       expect(el).not.toBeNull();
       return el as HTMLIFrameElement;
     });
+    // 等 useEffect 挂好 window message 监听，避免高并发下事件早于监听注册
+    await act(async () => { await Promise.resolve(); });
     const postSpy = vi.spyOn(frame.contentWindow as Window, 'postMessage');
     await act(async () => {
       const event = new MessageEvent('message', {
@@ -73,16 +74,18 @@ describe('McpAppCard 自动渲染 + 双向 RPC', () => {
       window.dispatchEvent(event);
       await Promise.resolve();
     });
-    expect(callMcpAppTool).toHaveBeenCalledWith({
-      sessionId: 'gen-test123', toolName: 'ping', args: { value: 1 },
-    });
+    await waitFor(() => {
+      expect(callMcpAppTool).toHaveBeenCalledWith({
+        sessionId: 'gen-test123', toolName: 'ping', args: { value: 1 },
+      });
+    }, { timeout: 5000 });
     await waitFor(() => {
       expect(postSpy).toHaveBeenCalledWith(
         expect.objectContaining({ type: 'petri-gen-ui-rpc-result', id: 7, ok: true }),
         'petri-genui://gen-test123',
       );
     });
-  });
+  }, 30000);
 
   it('伪造 origin 的 RPC 不处理（沙箱隔离不失效）', async () => {
     setBridge();
@@ -92,6 +95,7 @@ describe('McpAppCard 自动渲染 + 双向 RPC', () => {
       expect(el).not.toBeNull();
       return el as HTMLIFrameElement;
     });
+    await act(async () => { await Promise.resolve(); });
     await act(async () => {
       const event = new MessageEvent('message', {
         data: { type: 'petri-gen-ui-rpc', id: 8, method: 'petri/mcp-app/call-tool', params: { toolName: 'ping' } },
@@ -102,5 +106,5 @@ describe('McpAppCard 自动渲染 + 双向 RPC', () => {
       await Promise.resolve();
     });
     expect(callMcpAppTool).not.toHaveBeenCalled();
-  });
+  }, 30000);
 });

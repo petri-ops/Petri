@@ -53,7 +53,7 @@ import type { WorkspaceMode } from '@/hooks/useWorkspaceRouting';
 import { readStorage, writeStorage } from '@/lib/safeStorage'; // W9-11
 
 /** 工作区在场时才成立的副作用（工作区挂载时注册，卸载即摘除）。 */
-export interface WorkspaceAdapter {
+interface WorkspaceAdapter {
   /** 切到某工作区模式（工作区的 URL 段导航）。 */
   updateWorkspaceMode: (mode: WorkspaceMode) => void;
   /** 会话切换/切换前的 job·artifact 上下文清理。 */

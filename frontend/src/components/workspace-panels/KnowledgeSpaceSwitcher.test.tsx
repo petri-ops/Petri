@@ -1,7 +1,6 @@
 // BLOCK-99 P2 — KnowledgeSpaceSwitcher 组件定向测试
 // fetch 全 mock（不发真实网络）；验证列表渲染/切换/新建/两步删除/默认空间保护。
 
-import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { KnowledgeSpaceSwitcher } from './KnowledgeSpaceSwitcher';

@@ -59,7 +59,7 @@ export interface ResolvedResultViewer {
  * BLOCK-142 三新档案按 plan §1.4 定值：markdown/pdf canExport=true（原文可导出），
  * spreadsheet 三位暂 false 占位——canSelect 接选择总线属后续包。
  * BLOCK-151 B 轨（审视吸收二波）：canExport 位经 viewerProfileCanExport 接线消费
- * （Shell 挂载面「打开原文件」出口）；canCompare 经 viewerProfileCanCompare 接线消费
+ * （Shell 挂载面「打开原文件」出口）；canCompare 能力由 adapter 声明
  * （L2-4/蓝图 L-03：ResultsSurface 挂载面按当前产物适配器传值）；canSelect 仍为占位。
  */
 // BLOCK-175 CP-14 — 能力位接线（切片 C）：只读文本族（table/json/text/markdown）
@@ -106,11 +106,6 @@ function viewerProfile(adapter: ResultViewerAdapter): Omit<ResolvedResultViewer,
 
 export function viewerProfileCanExport(adapter: ResultViewerAdapter): boolean {
   return viewerProfile(adapter).canExport;
-}
-
-/** adapter 是否声明「可分屏对照」能力（ResultsSurface 挂载面消费——L2-4 接线）。 */
-export function viewerProfileCanCompare(adapter: ResultViewerAdapter): boolean {
-  return viewerProfile(adapter).canCompare;
 }
 
 /** BLOCK-175 CP-14 — adapter 是否声明「文本选择→选择总线」能力。 */

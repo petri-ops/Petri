@@ -39,17 +39,11 @@ test('S1 内核包表面 + 旧路径薄 shim 同源（无第二份实现）', ()
   assert.equal(oldLoopContract, kernel.loop.contract, '旧路径 shim 必须与内核同源（同一模块对象）');
   const oldRedaction = require(path.join(ROOT, 'core/shared-backend/redaction.js'));
   assert.equal(oldRedaction, kernel.redaction);
-  const oldHarness = require(path.join(ROOT, 'core/petri-server/helpers/harness/approval-tiers.js'));
-  assert.equal(oldHarness, kernel.harness.approvalTiers);
 
   for (const [rel, implementationMarker] of [
     ['core/shared-backend/loop-contract.js', 'LOOP_CONTRACT_VERSION'],
-    ['core/shared-backend/loop-controller.js', 'deriveObservedStateDigest'],
     ['core/shared-backend/loop-checkpoint.js', 'buildIterationCheckpoint'],
     ['core/shared-backend/redaction.js', 'redactSensitiveText'],
-    ['core/petri-server/helpers/harness/approval-tiers.js', 'classifyApprovalTier'],
-    ['core/petri-server/helpers/harness/artifact-verify.js', 'capturePreImage'],
-    ['core/petri-server/helpers/harness/harness-state.js', 'createHarnessRunState'],
   ]) {
     const text = read(rel);
     assert.ok(text.split('\n').length <= 4, `${rel} 应为薄 shim（≤4 行）`);

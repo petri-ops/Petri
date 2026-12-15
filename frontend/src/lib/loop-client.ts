@@ -15,10 +15,7 @@ import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 // ---------------------------------------------------------------------------
 
 /** Terminal + in-flight loop statuses as persisted by the backend ledger. */
-export type LoopStatus = 'planned' | 'running' | 'waiting_for_user' | 'completed' | 'failed' | 'cancelled' | 'blocked';
-
-/** Controller decision outcomes surfaced per iteration. */
-export type LoopDecision = 'continue' | 'retry' | 'block' | 'wait' | 'complete' | 'cancel';
+type LoopStatus = 'planned' | 'running' | 'waiting_for_user' | 'completed' | 'failed' | 'cancelled' | 'blocked';
 
 export interface LoopRunCompact {
   loopRunId: string;
@@ -53,62 +50,7 @@ export interface LoopIterationCompact {
   createdAt: string;
 }
 
-/** Expanded run projection (?expanded=1) — adds durable recovery detail. */
-export interface LoopRunExpanded extends LoopRunCompact {
-  recoveryRequired?: boolean;
-  recoveryReason?: string | null;
-  abortedByUser?: boolean;
-  recentIterations?: LoopIterationCompact[];
-  evidenceCount?: number;
-}
-
-export interface LoopActionCompact {
-  actionId: string;
-  loopRunId: string;
-  sequence: number;
-  actionKey: string;
-  actionType: string;
-  toolId: string | null;
-  attempt: number;
-  hash?: string;
-  createdAt: string;
-}
-
-export interface LoopEvidenceCompact {
-  evidenceId: string;
-  loopRunId: string;
-  iterationId: string | null;
-  kind: string;
-  ref: string;
-  summaryDigest: string | null;
-  hash?: string;
-  createdAt: string;
-}
-
-export interface LoopRecovery {
-  loopRunId: string;
-  projectId: string;
-  conversationId: string;
-  loopStatus: LoopStatus;
-  automationMode: string | null;
-  executionIntent: 'task_draft' | 'task_execute' | null;
-  isTerminal: boolean;
-  needsRecovery: boolean;
-  recoveryRequired: boolean;
-  canResume: boolean;
-  lastIteration: {
-    iterationId: string;
-    sequence: number;
-    decision: string; // LoopDecision 字符串形式
-    decisionReasonCode: string;
-    status: string;
-    publicConclusion: string | null;
-  } | null;
-  statusJson: Record<string, unknown>;
-  recoveryHint: string;
-}
-
-export interface LoopUsageSummary {
+interface LoopUsageSummary {
   calls: number;
   inputTokens: number;
   outputTokens: number;

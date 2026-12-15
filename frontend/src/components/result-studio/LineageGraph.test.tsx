@@ -11,7 +11,6 @@
  * 契约先行——LineageGraph.tsx 由实现步落地，本测试当前必须红。
  */
 
-import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LineageGraph } from './LineageGraph';

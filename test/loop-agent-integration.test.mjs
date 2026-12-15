@@ -48,7 +48,7 @@ const {
 
 const {
   deriveObservedStateDigest,
-} = require(resolve(__dirname, '../core/shared-backend/loop-controller'));
+} = require(resolve(__dirname, '../core/packages/kernel/loop/loop-controller'));
 const {
   runAgentLoop,
   resolveAgentTaskTerminal,

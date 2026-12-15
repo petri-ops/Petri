@@ -3,7 +3,7 @@
 // Used to feed system prompt with page-specific info.
 // ============================================================
 
-export type CopilotPage =
+type CopilotPage =
   // W3-C: 空间组学云平台 4 页面
   | 'spatial-projects'
   | 'spatial-project'

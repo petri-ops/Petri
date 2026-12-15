@@ -175,7 +175,7 @@ export const petriEvents = {
   selectionBus: 'petri:selection-bus',
 } as const;
 
-export interface ConversationForkedDetail {
+interface ConversationForkedDetail {
   /** ID of the newly forked conversation */
   newConversationId: string;
   /** Project ID of the forked conversation */
@@ -183,7 +183,7 @@ export interface ConversationForkedDetail {
 }
 
 /** BLOCK-95 A4 — 话题转移事件载荷。 */
-export interface ConversationTopicShiftDetail {
+interface ConversationTopicShiftDetail {
   conversationId: string;
   reason: string;
   /** 检测命中时间（ISO，本地接收时刻）。 */
@@ -191,7 +191,7 @@ export interface ConversationTopicShiftDetail {
 }
 
 /** 会话创建事件载荷。 */
-export interface ConversationCreatedDetail {
+interface ConversationCreatedDetail {
   conversationId: string;
   title?: string;
   projectId?: string | null;
@@ -307,7 +307,7 @@ export interface UiActionRequestDetail {
   payload?: Record<string, unknown>;
 }
 
-export interface ProjectOpenResultDetail {
+interface ProjectOpenResultDetail {
   toolJobId: string;
   projectId?: string | null;
 }
@@ -338,7 +338,7 @@ export interface Model3DOpenDetail {
 }
 
 /** UI-385: 右栏「智能体」tab 打开载荷（runId = 子 agent 任务 id）。 */
-export interface AgentOpenInRailDetail {
+interface AgentOpenInRailDetail {
   runId: string;
 }
 
@@ -366,7 +366,7 @@ export interface ProjectOpenWorkspaceFileDetail {
 }
 
 /** BLOCK-22 P4.5: diffRevision 载荷，透传给 WorkspaceFilePreviewBridge */
-export interface DiffRevisionPayload {
+interface DiffRevisionPayload {
   filePath: string;
   originalText: string;
   modifiedText: string;
@@ -439,7 +439,7 @@ export interface SelectionQuoteDetail {
 }
 
 /** BLOCK-28.7: 打开审阅并选中指定文件的载荷。 */
-export interface ReviewOpenFileDetail {
+interface ReviewOpenFileDetail {
   filePath: string;
 }
 

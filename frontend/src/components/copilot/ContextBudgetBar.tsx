@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 // UI-523 — 数字格式单一源（与 composer 计量条共用；K/M/B 阶梯与既有输出逐字一致）
 import { formatTokens } from './formatCount';
 

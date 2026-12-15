@@ -1,5 +1,4 @@
 // BLOCK-259 C14 — 行内「润色 / 建议追问」只填输入框，不自动发送。
-import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 

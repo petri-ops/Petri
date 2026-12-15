@@ -1,5 +1,4 @@
 // BLOCK-200 P3 推理档位设置面组件测：出厂值与生效值并列显示、只提交改动项、写侧拒绝逐条点名。
-import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ReasoningDefaultsPanel } from './ReasoningDefaultsPanel';

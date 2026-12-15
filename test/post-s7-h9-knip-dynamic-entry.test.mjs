@@ -17,8 +17,9 @@ export const DYNAMIC_ENTRIES = [
 
 test('三处运行时动态 require 文件已登记为 knip entry（登记即留痕）', () => {
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'knip.json'), 'utf8'));
+  const entries = cfg.workspaces?.['.']?.entry ?? cfg.entry ?? [];
   for (const f of DYNAMIC_ENTRIES) {
-    assert.ok(cfg.entry.includes(f), `${f} 未登记`);
+    assert.ok(entries.includes(f), `${f} 未登记`);
     assert.ok(fs.existsSync(path.join(ROOT, f)), `${f} 不存在`);
   }
   // knip 配置不接受自定义键（实测 unrecognized_keys），留因只能进提交说明/台账
@@ -37,6 +38,7 @@ test('诚实登记：动态入口三文件不在保留基线，且基线数如�
 
 test('负测：登记被移除即红（防回退）', () => {
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'knip.json'), 'utf8'));
-  const mutated = cfg.entry.filter((e) => e !== DYNAMIC_ENTRIES[0]);
+  const entries = cfg.workspaces?.['.']?.entry ?? cfg.entry ?? [];
+  const mutated = entries.filter((e) => e !== DYNAMIC_ENTRIES[0]);
   assert.equal(mutated.includes(DYNAMIC_ENTRIES[0]), false);
 });

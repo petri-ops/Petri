@@ -1,5 +1,4 @@
 // BLOCK-256 Q7 — `/schedule` 对话框：标题/间隔提交，项目隔离失败可见。
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 

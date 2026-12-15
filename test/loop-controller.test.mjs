@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import lc from '../core/shared-backend/loop-contract.js';
-import ctrl from '../core/shared-backend/loop-controller.js';
+import ctrl from '../core/packages/kernel/loop/loop-controller.js';
 
 const {
   deriveObservedStateDigest,

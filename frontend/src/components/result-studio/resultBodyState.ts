@@ -40,7 +40,7 @@ export type ResultBodyState =
  * (project-workspace.tsx:1117) and therefore carries a status that may be
  * arbitrarily stale.
  */
-export type StatusSource = 'workflow' | 'job-list';
+type StatusSource = 'workflow' | 'job-list';
 
 export type ResultBodyEvent =
   /** The interaction manifest could not be fetched or refetched. */

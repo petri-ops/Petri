@@ -1,6 +1,5 @@
 // item 88 第三波——面板联动快照测试（生成文件面：wb 视频产物段 + 工作区行）。
 // 固定 mock 数据源（stores 全 mock），快照守护渲染形状（attempt2 视频段 + 工作区行共存形态）。
-import React from 'react';
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ToolActivityItem } from '@/components/copilot/toolActivity';

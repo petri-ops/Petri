@@ -4,7 +4,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import React from 'react';
 import { parseComposeSpec, type ComposeSpec } from './spec';
 
 interface ComposeTemplateFile {

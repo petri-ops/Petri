@@ -30,7 +30,7 @@ const {
   REASON_CODES,
 } = require(__dirname + '/../core/shared-backend/loop-contract');
 
-require(__dirname + '/../core/shared-backend/loop-controller');
+require(__dirname + '/../core/packages/kernel/loop/loop-controller');
 
 const {
   buildIteration,

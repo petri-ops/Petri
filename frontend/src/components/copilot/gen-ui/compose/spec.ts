@@ -72,7 +72,7 @@ interface ComposeCardNode {
 
 export type ComposeNode = ComposeCardNode | ComposeMetricNode | ComposeTableNode | ComposeChartNode | ComposeMeshReferenceNode;
 
-export interface ComposeMeshReferenceNode {
+interface ComposeMeshReferenceNode {
   kind: 'mesh-reference';
   parent?: string;
   title?: string;

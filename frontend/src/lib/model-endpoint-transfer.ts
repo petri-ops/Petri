@@ -2,7 +2,7 @@ import { unknownText } from './unknownText';
 import type { ChatModelPreset } from '@/hooks/useAiSettings';
 import { endpointBaseUrl } from './model-provider-options';
 
-export interface EndpointTransferProfile {
+interface EndpointTransferProfile {
   id?: string;
   supplier: string;
   baseUrl: string;

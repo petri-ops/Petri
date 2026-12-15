@@ -1,5 +1,7 @@
 # Petri Desktop UI 产品化审计台账
 
+> **冗余清理——UI 零行为变化（2026-12-15；不占 UI 编号）**：`PETRI-REDUNDANCY-CLEANUP-2026-12-15` 仅删除零引用导出/类型、未使用 `React` 导入（130 处）与 9 个零引用 shim；不改渲染、交互或样式，无新界面。类型检查与 lint 台账通过；不新增 `in_progress`/`verified` 观感条目。
+
 > **UPG-P0-05 产品主路径收敛 · 观感挂账处置（2026-12-15）**：22 条挂账清零/转移——**verified 9**（UI-730/732/733/735/736/737/739/754/755，偏好预审闭环：实机截图 + 逐条判据见 `acceptance/upgrade-2026-12-14/UPG-P0-05-GOLDEN-PATH.json#uiProbes` 与 `UPG-P0-05-LEDGER-DISPOSITION.json`）、**superseded 3**（UI-743/744/745 被 UI-746 方向纠正取代）、**明确 deferred 10**（UI-697/699/726/734/738/740/741/742/746/747；无逐项偏好裁决零代签，转 owner 集中过目批；UI-738 根因登记=settings-redesign.css 的 input[type=search] 边框规则覆盖 .searchInput border:0）。逐条判据/证据/未过项见 `acceptance/upgrade-2026-12-14/UPG-P0-05-LEDGER-DISPOSITION.json`。
 
 > **前端契约红清零——MAIN-GREEN-FIRST-AID（2026-12-07；不占 UI 编号：无新增界面、无交互变化）**：前端全量 7 文件 16 红转 0。UI-752 / UI-753 的遗留见各自补记，另有四处——①`PluginStorePanel.tsx` 纯内容包展开行（item94，`39a405d6a`）内联样式带原始色值回退 `var(--petri-border, rgba(…))`，内联色值棘轮 8→9 破线：去掉回退（`--petri-border` 明暗两套均有定义，回退本就不生效，渲染零变化），棘轮基线不下调；②`V1UAccentSemantics.test.ts` 在 Windows 上拿 `path.relative` 的反斜杠路径去比清单里的正斜杠，47 条全不命中（假红，macOS 上为绿）：路径归一；③`ModelSelectorControls.test.tsx` 7 条断言 BLOCK-518 阶段一（`8368a41de`）已退役的思考合并下拉，自退役起即红：随退役面退场，补「默认可见 / 取消勾选写回 false」与「下拉不回潮」两钉；④`EndpointMainTable.test.ts` 断言角色绑定挂在本面板并把已发现模型传入两个绑定组件，UI-730（`8772cf0fc`）已把绑定迁出：改为断言现挂载点（知识空间）。**已知缺口（待 owner 裁决，未在本台账固化为预期）**：新挂载点 `EmbeddingRoleBindingPanel` 未传 `availableModels`，向量绑定候选只剩各渠道默认模型，连通性测试发现的模型不再可选——UI-730 自述「只做归属迁移、其余零变化」，此处与自述不符。**证据边界**：单测与静态门；未做实机腿。

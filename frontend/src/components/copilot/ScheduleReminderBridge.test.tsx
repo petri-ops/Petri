@@ -1,5 +1,4 @@
 // BLOCK-256 Q7 — 提醒 bridge：未确认 reminder → 通知中心 → ack。
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, waitFor } from '@testing-library/react';
 

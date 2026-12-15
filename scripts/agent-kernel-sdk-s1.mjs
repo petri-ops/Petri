@@ -32,14 +32,9 @@ gate('kernel_package_surface', desc.name === '@petri/kernel' && desc.hostDepende
 // 2. 旧路径薄 shim 单源
 const shimSpecs = [
   ['core/shared-backend/loop-contract.js', kernel.loop.contract, 'LOOP_CONTRACT_VERSION'],
-  ['core/shared-backend/loop-controller.js', kernel.loop.controller, 'deriveObservedStateDigest'],
   ['core/shared-backend/loop-checkpoint.js', kernel.loop.checkpoint, 'buildIterationCheckpoint'],
   ['core/shared-backend/loop-repair-strategy.js', kernel.loop.repairStrategy, 'selectRepairStrategy'],
-  ['core/shared-backend/loop-stall-resume.js', kernel.loop.stallResume, 'shouldResumeOnStall'],
   ['core/shared-backend/redaction.js', kernel.redaction, 'redactSensitiveText'],
-  ['core/petri-server/helpers/harness/approval-tiers.js', kernel.harness.approvalTiers, 'classifyApprovalTier'],
-  ['core/petri-server/helpers/harness/artifact-verify.js', kernel.harness.artifactVerify, 'capturePreImage'],
-  ['core/petri-server/helpers/harness/harness-state.js', kernel.harness.harnessState, 'createHarnessRunState'],
 ];
 const shimChecks = shimSpecs.map(([rel, expected, marker]) => {
   const text = read(rel);

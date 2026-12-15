@@ -13,18 +13,18 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 
-test('收尾1：旧 shim/宿主 binder 台账在场，29 shared-backend shim 全列出且全部仍在（不擅删）', () => {
+test('收尾1：旧 shim/宿主 binder 台账在场，剩余 25 shared-backend shim 全列出且全部仍在（不擅删）', () => {
   const ledgerRel = 'docs/shim-retirement-ledger.md';
   assert.ok(exists(ledgerRel));
   const ledger = read(ledgerRel);
-  assert.ok(ledger.includes('shared-backend shim（29）'));
+  assert.ok(ledger.includes('shared-backend shim（25）'));
   assert.ok(ledger.includes('2027-03-31'));
   assert.ok(ledger.includes('2027-06-30'));
   const shimPaths = [...ledger.matchAll(/\| `(core\/shared-backend\/[^`]+)` \|/g)].map((m) => m[1]);
-  assert.equal(new Set(shimPaths).size, 29, '台账必须列出 29 个 shared-backend shim');
+  assert.equal(new Set(shimPaths).size, 25, '台账必须列出剩余 25 个 shared-backend shim');
   for (const rel of shimPaths) assert.ok(exists(rel), `shim 不得被擅删: ${rel}`);
   const helperRows = [...ledger.matchAll(/\| `(core\/petri-server\/helpers\/[^`]+)` \|/g)].map((m) => m[1]);
-  assert.ok(helperRows.length >= 50, '台账需覆盖 helpers shim/binder');
+  assert.equal(helperRows.length, 46, '台账需覆盖剩余 helpers shim(22)+binder(24)');
   for (const rel of helperRows) assert.ok(exists(rel), `旧路径不得被擅删: ${rel}`);
 });
 

@@ -1,5 +1,4 @@
 // BLOCK-200 P3 键位设置面组件测：显示的就是派发读的那个值；录制/解绑走写侧守卫；写失败可见。
-import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { KeymapProvider } from '@/lib/appKeymapContext';

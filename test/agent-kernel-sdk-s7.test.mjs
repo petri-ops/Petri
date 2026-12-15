@@ -92,7 +92,6 @@ test('S7 result-files adapter + tool-result-misc kernel：工厂注入宿主 hel
   assert.equal(typeof old.hydrateExecutionJob, 'function');
   // tool-result-misc 纯模块迁入 kernel/lib
   assert.equal(kernel.lib.toolResultMisc.parseStoredToolResult({ result_json: '{"ok":true}' }).ok, true);
-  assert.equal(require(path.join(ROOT, 'core/petri-server/helpers/tools-executor/tool-result-misc.js')), kernel.lib.toolResultMisc);
   assert.ok(!read('core/packages/kernel/lib/tool-result-misc.js').includes('/petri-server/'));
 });
 

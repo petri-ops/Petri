@@ -1,5 +1,4 @@
 // BLOCK-255 C4 — 行内统计入口：开合、aria 状态、无 usage 诚实文案。
-import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 

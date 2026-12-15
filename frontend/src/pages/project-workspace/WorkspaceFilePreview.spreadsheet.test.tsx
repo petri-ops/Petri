@@ -1,5 +1,4 @@
 // BLOCK-334 P2 Slice D — 文件宿主 xlsx/xlsm 经 viewerRegistry 命中 spreadsheet 后走两宿主唯一的 SpreadsheetViewer。
-import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ActiveWorkspaceFile } from './types';

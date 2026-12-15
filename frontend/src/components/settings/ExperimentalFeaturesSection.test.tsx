@@ -14,7 +14,6 @@
 //  10. localStorage fallback 当 bridge 不可用
 // ============================================================
 
-import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

@@ -13,7 +13,6 @@
  *     它**（`ResultArtifactShell.tsx:1019` 只 `disabled={previewLoading}`）=「canCompare→分屏」门控未接线。
  */
 
-import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ArtifactPinPane, type ArtifactPinSnapshot } from './ArtifactPinPane';

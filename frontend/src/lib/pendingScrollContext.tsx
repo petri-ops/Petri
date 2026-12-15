@@ -23,7 +23,7 @@
  * 不外推：详见 plan §8。
  */
 
-import React, { createContext, useCallback, useContext, useMemo, useState, type FC, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState, type FC, type ReactNode } from 'react';
 
 import type { DiffRevision } from '../components/editor/CodeMirror/types';
 
@@ -37,7 +37,7 @@ import type { DiffRevision } from '../components/editor/CodeMirror/types';
  * - diffRevision：可选；存在时 WorkspaceFilePreviewBridge 会把编辑器切到 inline-diff 模式
  * - timestamp：触发时刻 epoch ms；用于上游判断"是否是新的请求"（避免 stale 触发）
  */
-export interface PendingScrollRequest {
+interface PendingScrollRequest {
   filePath: string;
   line: number;
   column?: number;

@@ -1,4 +1,3 @@
-import React from 'react';
 import type { KnowledgeCitation } from '@/components/copilot/copilotClient';
 import sharedStyles from '@/pages/project-workspace.module.css';
 import styles from './WorkspaceCitationsSection.module.css';

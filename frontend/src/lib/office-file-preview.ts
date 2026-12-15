@@ -43,11 +43,11 @@ export type OfficePreviewKind =
   | 'mtx'
   | 'binary';
 
-export interface OfficePreviewSheetRow {
+interface OfficePreviewSheetRow {
   cells: string[];
 }
 
-export interface OfficePreviewSheet {
+interface OfficePreviewSheet {
   name: string;
   rows: OfficePreviewSheetRow[];
 }

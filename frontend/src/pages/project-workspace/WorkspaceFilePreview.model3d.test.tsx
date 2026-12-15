@@ -3,7 +3,6 @@
  * SceneSpec（.scene3d.json）与工作区网格（.glb/.gltf/.stl/.obj）预览顶部直接给出
  * 「在 3D 模型打开/预览」，派发统一的 model3dOpen 事件。
  */
-import React from 'react';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

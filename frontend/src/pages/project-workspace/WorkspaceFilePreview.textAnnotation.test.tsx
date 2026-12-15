@@ -3,7 +3,6 @@
 // 与 WorkspaceFilePreview.test.tsx 分开成独立文件：那边钉的是头部减负/自动保存/脏检测，
 // 这里只钉「文本面有批注条、且没有拖拽画框的开关」这一条接线事实，互不干扰断言基线。
 
-import React from 'react';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ActiveWorkspaceFile } from './types';

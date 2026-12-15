@@ -1,7 +1,6 @@
 // UI-451 — WorkspaceFileTabStrip 组件测试：切换/关闭/脏圆点/右键批量菜单/拖拽重排。
 // 拖拽用 dataTransfer 桩 + fireEvent；矩形用 getBoundingClientRect 桩控制左右半区。
 
-import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ActiveWorkspaceFile } from './types';

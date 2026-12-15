@@ -406,8 +406,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 954,
-      "bytes": 40546,
-      "sha256": "d9d8804e125657d0c85b92fc2b8bb17d1ead517254f15eb60e78ef091cf194cf"
+      "bytes": 40518,
+      "sha256": "781b67630a9183d9925c1a80d7fb472a57eec138de7d8d5393dbcd7d504c0421"
     },
     {
       "path": "core/shared-backend/scientific-replay-package.js",
@@ -454,8 +454,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 896,
-      "bytes": 28762,
-      "sha256": "c8ae6e0ed078fdfadc5d11bd38a6b66ee73e2a76cf4c4fa8b5485550316268fa"
+      "bytes": 28755,
+      "sha256": "9f58b58670ec4731de495ff2a138146046a5d8ebf681693ef17ac16b21ea34a8"
     },
     {
       "path": "core/shared-backend/result-workflow-graph.js",

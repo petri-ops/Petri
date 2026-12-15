@@ -1,7 +1,6 @@
 // UI-453 — 文件树拖出（OS 导出）DownloadURL 契约测试：
 // 统一 REST 形态（本地/ssh 同构），不再有 file:// 未编码路径（Windows 从未可用的旧分支）。
 
-import React from 'react';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { FileEntry } from './types';

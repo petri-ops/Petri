@@ -6,7 +6,7 @@ import { resolveResultViewer, type ResultViewerAdapter } from './viewerRegistry'
 export type { ResultViewerAdapter };
 
 export type ResultSurfaceMode = 'result' | 'code' | 'compare' | 'history';
-export type ResultTruthTone = 'valid' | 'degraded' | 'blocked' | 'running' | 'unknown';
+type ResultTruthTone = 'valid' | 'degraded' | 'blocked' | 'running' | 'unknown';
 
 export const RESULT_SURFACE_PERFORMANCE_BUDGETS = Object.freeze({
   firstCanvasVisibleMs: 1_000,

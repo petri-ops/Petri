@@ -1,7 +1,6 @@
 // BLOCK-257 — 宿主「更多工具」菜单 portal 回归。
 // 历史缺陷：菜单留在 titlebar 容器内，被列级 header 的 overflow/层叠裁切；
 // 终端打开后再次点「+」菜单不可见。根修=portal 到 document.body + fixed 定位。
-import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';

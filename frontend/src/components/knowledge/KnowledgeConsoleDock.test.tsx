@@ -2,7 +2,6 @@
 // KnowledgeConsoleChat 内部 mock（其能力面归 BLOCK-99 契约）；此处只验
 // 把手开合 / overlay 挂载 / Esc 收起 / localStorage 记忆四个交互语义。
 
-import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';

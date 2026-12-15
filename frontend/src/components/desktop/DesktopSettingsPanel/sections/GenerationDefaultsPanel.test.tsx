@@ -1,7 +1,6 @@
 /**
  * 试用反馈③深化 HK-01（前端覆盖档）：GenerationDefaultsPanel 用意图选择替代裸滑杆。
  */
-import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GenerationDefaultsPanel } from './GenerationDefaultsPanel';

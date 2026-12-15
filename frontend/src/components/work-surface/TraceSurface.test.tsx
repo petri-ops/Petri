@@ -1,5 +1,4 @@
 // BLOCK-248（Q3）— 轨迹 surface：空/载/错态、筛选、失败定位、加载更早。
-import React from 'react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 

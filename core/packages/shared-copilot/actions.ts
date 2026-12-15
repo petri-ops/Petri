@@ -8,7 +8,7 @@ export type CopilotAction =
   | NavigateAction
   | ExternalLinkAction;
 
-export interface StartAnalysisAction {
+interface StartAnalysisAction {
   type: 'start_analysis';
   label: string;
   datasetId: string;
@@ -17,7 +17,7 @@ export interface StartAnalysisAction {
   rationale?: string;
 }
 
-export interface ReclusterAction {
+interface ReclusterAction {
   type: 'recluster';
   label: string;
   analysisId: string;
@@ -26,14 +26,14 @@ export interface ReclusterAction {
   rationale?: string;
 }
 
-export interface NavigateAction {
+interface NavigateAction {
   type: 'navigate';
   label: string;
   target: 'dataset' | 'result' | 'project' | 'projects';
   id?: string;
 }
 
-export interface ExternalLinkAction {
+interface ExternalLinkAction {
   type: 'external_link';
   label: string;
   url: string;
@@ -44,7 +44,7 @@ export interface ExternalLinkAction {
  * Returns the cleaned text (with action blocks replaced by sentinels) plus
  * the list of parsed actions.
  */
-export interface ParsedReply {
+interface ParsedReply {
   /** Markdown text with action blocks replaced by `[[ACTION:i]]` sentinels. */
   text: string;
   actions: CopilotAction[];

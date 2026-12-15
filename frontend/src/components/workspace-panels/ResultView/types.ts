@@ -76,7 +76,7 @@ export interface JobResultFile {
   download?: boolean;
 }
 
-export interface DeliveryManifestSummary {
+interface DeliveryManifestSummary {
   status: 'valid' | 'degraded' | 'blocked';
   manifestHash?: string;
   artifacts?: Array<{ reproducibility?: { status?: 'available' | 'verified' | 'unavailable' } }>;
@@ -102,8 +102,3 @@ export interface JobResult {
   deliveryManifest?: DeliveryManifestSummary;
 }
 
-export interface JobDetailMeta {
-  params?: Record<string, unknown>;
-  ackStatus?: string | null;
-  projectId?: string | null;
-}

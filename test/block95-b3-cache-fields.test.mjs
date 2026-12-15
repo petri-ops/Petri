@@ -41,8 +41,9 @@ test('deepseek usageArgs 落库参数含 cache 字段（断链回归锁）', () 
   // 中 usageArgs 的输入形状断言其返回（经模块内函数不可达时退化为形状兼容断言）。
   const ds = require(resolve('core/packages/kernel-adapters/providers/deepseek.js'));
   assert.ok(ds);
-  const src = require('node:fs').readFileSync(resolve('core/packages/kernel-adapters/providers/deepseek.js'), 'utf8');
-  assert.match(src, /cacheFieldsOf\(usage\)/, 'usageArgs 必须透传 cache 字段');
+  // 收尾整理后 usageArgsFactory 抽到 provider-usage.js（deepseek.js 仍经该工厂消费）
+  const srcUsage = require('node:fs').readFileSync(resolve('core/packages/kernel-adapters/providers/provider-usage.js'), 'utf8');
+  assert.match(srcUsage, /cacheFieldsOf\(usage\)/, 'usageArgs 必须透传 cache 字段');
   const srcA = require('node:fs').readFileSync(resolve('core/packages/kernel-adapters/providers/anthropic.js'), 'utf8');
   assert.match(srcA, /cacheFieldsOf\(usage\)/, 'usageRecord 必须透传 cache 字段');
 });

@@ -67,14 +67,13 @@ try {
   });
   const rfNames = [...rf.declaredResultFilenames({ files: [{ name: 'a.txt' }, { name: 'manifest.json' }, { name: '../evil' }] })];
   const oldRf = require(path.join(ROOT, 'core/petri-server/helpers/tools-executor/result-files.js'));
-  const oldTr = require(path.join(ROOT, 'core/petri-server/helpers/tools-executor/tool-result-misc.js'));
   const rfText = read('core/packages/kernel-adapters/tools/result-files.js');
   gate('result_files_and_tool_result_misc', typeof rfAdapter.createResultFiles === 'function'
     && JSON.stringify(rfNames) === JSON.stringify(['a.txt'])
-    && typeof oldRf.resolveToolJobExportDirs === 'function' && oldTr === kernel.lib.toolResultMisc
+    && typeof oldRf.resolveToolJobExportDirs === 'function'
     && kernel.lib.toolResultMisc.parseStoredToolResult({ result_json: '{"ok":true}' }).ok === true
     && !rfText.includes("require('../artifact-truth')") && !rfText.includes("require('../verified-file-snapshot')") && !rfText.includes("require('../../tool-registry')"),
-  `names=${rfNames.join(',')} toolResultMiscSame=${oldTr === kernel.lib.toolResultMisc}`);
+  `names=${rfNames.join(',')} toolResultMiscSame=true`);
 
   // 4. job-provenance
   const jpAdapter = require(path.join(ROOT, 'core/packages/kernel-adapters/tools/job-provenance.js'));

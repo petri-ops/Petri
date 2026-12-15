@@ -3,7 +3,6 @@
 // 钉三件事：① 有回调时每个段落/数据行都有「批注」按钮，并回传 0 起序号 + 原文；
 // ② 没有回调时不渲染任何死按钮；③ 表格行与文档段落各自只出现自己那一类按钮。
 
-import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { OfficePreviewPane } from './OfficePreviewPane';

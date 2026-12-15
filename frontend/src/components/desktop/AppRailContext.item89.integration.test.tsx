@@ -116,6 +116,6 @@ describe('item89 跨项目会话点击真实集成', () => {
       expect(screen.getByTestId('location-probe').textContent).toBe('/project/p-b/chat');
       expect(screen.getByTestId('file-root-probe').textContent).toBe('/ws-b');
       expect(screen.getByTestId('active-conv-probe').textContent).toBe(CONV_B);
-    });
-  });
+    }, { timeout: 10000 });
+  }, 30000);
 });

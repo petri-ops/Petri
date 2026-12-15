@@ -1,8 +1,8 @@
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 
-export type CapabilityProbeVerdict = 'supported' | 'unsupported' | 'unknown' | 'error';
+type CapabilityProbeVerdict = 'supported' | 'unsupported' | 'unknown' | 'error';
 
-export interface CapabilityProbeEvidence {
+interface CapabilityProbeEvidence {
   reasoningContent?: boolean;
   reasoningTokens?: number;
   requestId?: string | null;

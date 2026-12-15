@@ -1,6 +1,5 @@
 // UI-404 — AgentRunPanel 分区折叠与父会话标注组件测试
 // fetch/meta/SSE 全 mock（不发真实网络）。
-import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AgentRunPanel } from './AgentRunPanel';

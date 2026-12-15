@@ -37,7 +37,7 @@ export type EditorMode = 'normal' | 'inline-diff';
  * originalText / modifiedText 重新算 chunks；这里保留类型方便上层
  * 业务侧（P2 / P3）按 hunk 维度操作（accept / reject / scrollToHunk）。
  */
-export type DiffHunkKind = 'insert' | 'delete' | 'modify';
+type DiffHunkKind = 'insert' | 'delete' | 'modify';
 
 export interface DiffHunk {
   /** 稳定 id（用于 accept / reject 时定位）。 */

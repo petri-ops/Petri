@@ -73,7 +73,7 @@ function shouldTryWs(): boolean {
  * 字段默认 unknown＝后端可能发任意 JSON，运行时防御式解析（typeof/Array.isArray/String）
  * 保持原样；本接口只锁定期望形状供编译期检查，不改变任何运行时行为。
  */
-export interface AgentSseEvent {
+interface AgentSseEvent {
   /** task 模式信封判别字段 */
   event?: unknown;
   seq?: unknown;

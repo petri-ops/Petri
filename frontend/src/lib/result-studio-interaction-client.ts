@@ -7,7 +7,7 @@ import type {
 } from '@/lib/artifact-selection';
 import { fromPersistedSelection, toPersistPayload } from '@/lib/artifact-selection';
 
-export interface ResultTableColumn {
+interface ResultTableColumn {
   field: string;
   type: 'number' | 'string';
   sortable: boolean;
@@ -133,7 +133,7 @@ export async function deleteResultStudioSelection(input: {
  * descriptor 重新解析，前端只提供"用户打开了哪个 Job 的哪个文件"这一线索。
  * contextToken 是不透明字符串，前端不解析、不推导，只在 Composer 里透传。
  */
-export interface ResultStudioContextAgentView {
+interface ResultStudioContextAgentView {
   contextVersion: 1;
   contextToken: string | null;
   artifact: {
@@ -169,7 +169,7 @@ export interface ResultStudioContextAgentView {
   publicPhases: string[];
 }
 
-export interface ResultStudioContextDiagnostic {
+interface ResultStudioContextDiagnostic {
   code: string;
   message: string;
 }

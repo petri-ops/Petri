@@ -7,7 +7,7 @@
 
 import { getApiPrefix } from '@/lib/env';
 
-export interface WbOverviewTask {
+interface WbOverviewTask {
   id: string;
   status: string;
   priority: number;
@@ -25,7 +25,7 @@ export interface WbOverviewTask {
   createdAt: string;
 }
 
-export interface WbOverviewGoal {
+interface WbOverviewGoal {
   id: string;
   description: string;
   budgetCny: number | null;

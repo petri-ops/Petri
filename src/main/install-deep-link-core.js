@@ -581,18 +581,10 @@ async function confirmInstall(raw, options = {}) {
 
 module.exports = {
   SCHEME,
-  MAX_MCP_CONFIG_BYTES,
-  MAX_MANIFEST_BYTES,
-  MAX_ARCHIVE_BYTES,
-  allowPrivate,
-  isPrivateHostname,
-  isLoopbackHostname,
-  validateRemoteUrl,
   validateMcpConfig,
   parseInstallDeepLink,
   validatePackManifest,
   fetchJsonGuarded,
-  downloadGuarded,
   previewFromLink,
   confirmInstall,
 };

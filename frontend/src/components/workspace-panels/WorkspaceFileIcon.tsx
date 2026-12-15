@@ -2,7 +2,7 @@ import React from 'react';
 import { Icon, type IconName } from '@/components/icons/Icon';
 import styles from './WorkspaceFileIcon.module.css';
 
-export type WorkspaceFileKind =
+type WorkspaceFileKind =
   | 'folder'
   | 'r'
   | 'python'

@@ -12,21 +12,21 @@ import { dispatchPetriEvent, petriEvents } from '../../lib/events';
 export type ToolActivityStatus = 'running' | 'awaiting_confirmation' | 'success' | 'error' | 'denied';
 
 /** BLOCK-33 P3 — 流式输出尾部（内存态，不随会话持久化）。 */
-export interface ToolActivityOutput {
+interface ToolActivityOutput {
   tail: string;
   truncated: boolean;
 }
 
 /** UI-273 增补 — 写操作（workspace_write / workspace_replace）的逐行改动，随活动落库。 */
-export type ToolChangeDiffLineType = 'ctx' | 'add' | 'del';
+type ToolChangeDiffLineType = 'ctx' | 'add' | 'del';
 
-export interface ToolChangeDiffHunk {
+interface ToolChangeDiffHunk {
   oldStart: number;
   newStart: number;
   lines: Array<{ type: ToolChangeDiffLineType; text: string }>;
 }
 
-export interface ToolActivityChangeDiff {
+interface ToolActivityChangeDiff {
   added: number;
   removed: number;
   truncated?: boolean;

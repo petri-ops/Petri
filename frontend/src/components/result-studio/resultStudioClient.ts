@@ -1,6 +1,6 @@
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 
-export type ChangeSetStatus =
+type ChangeSetStatus =
   | 'draft'
   | 'running'
   | 'preview_ready'
@@ -103,7 +103,7 @@ interface ResourceMeasurement<T = number> {
   reason: string | null;
 }
 
-export interface ResultStudioTaskResourceSummary {
+interface ResultStudioTaskResourceSummary {
   resultStudioResourceSummaryVersion: number;
   scope: 'change_set_candidate_jobs';
   jobs: {

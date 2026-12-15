@@ -41,7 +41,7 @@ const {
   selectRepairStrategy,
 } = require(__dirname + '/../core/shared-backend/loop-repair-strategy');
 
-require(__dirname + '/../core/shared-backend/loop-controller');
+require(__dirname + '/../core/packages/kernel/loop/loop-controller');
 
 // ---------------------------------------------------------------------------
 // Helpers (mirrors agent-runner.js _extractArtifactFiles)

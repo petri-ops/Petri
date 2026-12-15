@@ -1,5 +1,4 @@
 // UI-446 v4 — 工作台空态「审阅」磁贴计数徽章（红绿先行：与 v3 圆点同位，升格为计数）。
-import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EmptyResult } from './EmptyResult';

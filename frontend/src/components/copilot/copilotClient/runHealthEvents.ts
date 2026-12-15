@@ -13,7 +13,7 @@ export const RUN_HEALTH_EVENT_CODES = Object.freeze([
   'compaction_failed', 'trim_skipped', 'provider_retry', 'stream_stall',
 ] as const);
 
-export type RunHealthEventCode = (typeof RUN_HEALTH_EVENT_CODES)[number];
+type RunHealthEventCode = (typeof RUN_HEALTH_EVENT_CODES)[number];
 
 export interface RunHealthEventPayload {
   detail?: string;

@@ -77,7 +77,7 @@ export function describeAutoDecision(decision: AutoModelDecision | undefined): s
 // BLOCK-518 声明面退役 — 原 UI-614 图片入口门（resolveImageVisionPreset +
 // imageVisionCapable）随贴图双位门一并退役：图片始终放行，上游诚实报错。
 
-export type TaskComplexity = 'light' | 'standard' | 'heavy';
+type TaskComplexity = 'light' | 'standard' | 'heavy';
 
 export interface ComplexityInput {
   /** 上下文总字符（消息文本 + 引用块） */

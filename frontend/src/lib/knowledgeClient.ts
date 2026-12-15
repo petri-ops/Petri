@@ -47,7 +47,7 @@ export interface KnowledgeHit {
   text: string;
 }
 
-export interface KnowledgeSearchResult {
+interface KnowledgeSearchResult {
   status: string;
   hits: KnowledgeHit[];
   readyChunks: number;

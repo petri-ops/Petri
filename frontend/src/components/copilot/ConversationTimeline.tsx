@@ -112,7 +112,7 @@ function ToolsSegmentBlock({ segment, forceOpen, onCancelTools, projectId }: {
   );
 }
 
-export interface ProgressSegmentMeta {
+interface ProgressSegmentMeta {
   /** 本轮首条阶段进度（= 意图而非结论，UI-305 ① 约定由宿主省略）。 */
   isFirst: boolean;
   /** 本轮末条阶段进度（宿主据此在 UI-305 ② 下补运行中标记）。 */

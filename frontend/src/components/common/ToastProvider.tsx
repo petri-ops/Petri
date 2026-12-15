@@ -10,9 +10,9 @@ import React, {
 import { createPortal } from 'react-dom';
 import styles from './ToastProvider.module.css';
 
-export type ToastVariant = 'info' | 'success' | 'warning' | 'error';
+type ToastVariant = 'info' | 'success' | 'warning' | 'error';
 
-export interface ToastOptions {
+interface ToastOptions {
   message: string;
   variant?: ToastVariant;
   duration?: number;

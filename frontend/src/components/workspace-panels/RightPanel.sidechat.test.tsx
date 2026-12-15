@@ -1,7 +1,6 @@
 // item 102 HK-01 — 侧聊改造契约测试（红→绿先行）。
 // 覆盖：右栏 chat tab 内嵌 SimpleChat（复用 SideChatWindowPage 实例配置）、
 // tab 内按钮弹出、拖拽 tab 标签弹出且 tab 保留、主题 token 与主体一致。
-import React from 'react';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

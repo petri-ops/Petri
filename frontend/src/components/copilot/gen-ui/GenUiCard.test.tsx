@@ -1,6 +1,5 @@
 // BLOCK-166 P2 — 放大预览锚点迁移契约：同一 iframe DOM 节点在卡片锚点与覆盖层间
 // 搬移，src 不变（不重载）、节点身份不变（交互状态保留）；还原回到锚点。
-import React from 'react';
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GenUiCard } from './GenUiCard';

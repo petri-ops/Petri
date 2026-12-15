@@ -11,7 +11,6 @@
  * DOM 寻址面：role="link" name「打开原文件」；href=产物原文件 URL。
  */
 
-import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ViewerExportAction } from './ViewerExportAction';

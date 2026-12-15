@@ -11,7 +11,7 @@
 import type { ReactNode } from 'react';
 import styles from './ResultCard.module.css';
 
-export type CardVariant = 'default' | 'success' | 'warning' | 'error' | 'info';
+type CardVariant = 'default' | 'success' | 'warning' | 'error' | 'info';
 
 export interface ResultCardProps {
   /** Main title shown in the header. */

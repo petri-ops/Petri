@@ -39,7 +39,7 @@ import {
 export type { ThemePreference } from './prefCache';
 export type { WatermarkMode } from './watermarkPrefs';
 export { FONT_SCALE_MIN, FONT_SCALE_MAX };
-export type ResolvedTheme = 'light' | 'dark';
+type ResolvedTheme = 'light' | 'dark';
 const THEME_CHANGE_EVENT = 'petri:theme-change';
 const FONT_CHANGE_EVENT = 'petri:font-scale-change';
 import { applyAccent, readAccent, type AccentId } from './accents';

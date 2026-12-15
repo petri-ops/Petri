@@ -5,7 +5,6 @@
  * 通道已退役）→ 极简窗 chrome（窄拖动条 + 右上角 ✕，无标题头）→ ✕ 经桌面桥
  * window.close 关闭自身 → 会话切换写 per-project 记忆（本页自己读写，同进程）。
  */
-import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

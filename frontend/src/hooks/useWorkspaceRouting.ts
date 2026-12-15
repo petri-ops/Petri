@@ -31,8 +31,3 @@ export function modeToSegment(mode: WorkspaceMode): string {
   return mode === 'chat' ? '' : mode;
 }
 
-export interface UseWorkspaceRoutingResult {
-  mode: WorkspaceMode;
-  setMode: (next: WorkspaceMode, replace?: boolean) => void;
-}
-

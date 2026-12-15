@@ -13,7 +13,7 @@ export interface ResultArtifactRecord {
   download?: boolean;
 }
 
-export interface ResultSectionRecord {
+interface ResultSectionRecord {
   id: string;
   label: string;
   artifactNames: string[];

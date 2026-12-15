@@ -9852,7 +9852,7 @@
         "acceptance/block508-loop-stall-resume/**",
         "acceptance/stall-live-2026-11-19/**",
         "acceptance/stall-verify-2026-11-19/**",
-        "core/shared-backend/loop-stall-resume.js"
+        "core/packages/kernel/loop/loop-stall-resume.js"
       ],
       "tests": [
         "test/loop-stall-resume.test.mjs",
@@ -10633,7 +10633,7 @@
       "patterns": [
         "scripts/verify-clean.mjs",
         "core/petri-server/helpers/kernel-registry.js",
-        "core/petri-server/helpers/approval/permissions-contract.js",
+        "core/packages/kernel/policy/permissions-contract.js",
         "core/petri-server/helpers/approval/permissions.js",
         "core/petri-server/helpers/approval/guest-permissions.js",
         "core/petri-server/helpers/automation-store.js",
@@ -11323,8 +11323,8 @@
         "core/shared-backend/llm-providers/deepseek.js",
         "core/shared-backend/llm-providers/anthropic.js",
         "core/shared-backend/llm-providers/responses.js",
-        "core/shared-backend/llm-providers/dashscope.js",
-        "core/shared-backend/llm-providers/dashscope-vision.js",
+        "core/packages/kernel-adapters/providers/dashscope.js",
+        "core/packages/kernel-adapters/providers/dashscope-vision.js",
         "core/petri-server/server-main.js",
         "core/petri-server/agent-runner.js",
         "core/petri-server/helpers/agent-resilience.js",
@@ -11507,10 +11507,7 @@
         "test/agent-kernel-sdk-s1.test.mjs",
         "acceptance/agent-kernel-sdk-s1/**",
         "core/shared-backend/loop-*.js",
-        "core/shared-backend/redaction.js",
-        "core/petri-server/helpers/harness/approval-tiers.js",
-        "core/petri-server/helpers/harness/artifact-verify.js",
-        "core/petri-server/helpers/harness/harness-state.js"
+        "core/shared-backend/redaction.js"
       ],
       "tests": [
         "test/agent-kernel-sdk-s1.test.mjs",
@@ -11667,8 +11664,7 @@
         "core/petri-server/helpers/loop-orchestrator/harness-integration.js",
         "core/petri-server/helpers/loop-orchestrator/post-turn.js",
         "core/petri-server/helpers/tools-executor/result-files.js",
-        "core/petri-server/helpers/tools-executor/job-provenance.js",
-        "core/petri-server/helpers/tools-executor/tool-result-misc.js"
+        "core/petri-server/helpers/tools-executor/job-provenance.js"
       ],
       "tests": [
         "test/agent-kernel-sdk-s7.test.mjs",
@@ -11930,6 +11926,36 @@
         "test/kernel-protocol-cutover.test.mjs",
         "test/kernel-protocol-loopback.test.mjs",
         "test/kernel-protocol-host-tools.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
+      "id": "petri-redundancy-cleanup-2026-12-15",
+      "note": "PETRI-REDUNDANCY-CLEANUP-2026-12-15：仅按盘点删档清理（9 零引用 shim、3 未用依赖、undefined/、knip 配置、11 零引用导出 + 80 零引用类型裁剪、过期文档修正）；不动并档/留清单、不启动优化。",
+      "patterns": [
+        "test/petri-redundancy-cleanup.test.mjs",
+        "docs/petri-redundancy-cleanup-2026-12-15.md",
+        "docs/petri-redundancy-inventory-2026-12-15.md",
+        "docs/host-sdk-public-api-draft-2026-12-15.md",
+        "docs/agent-kernel-sdk-plan-2026-12-15.md",
+        "acceptance/petri-redundancy-cleanup-2026-12-15/**",
+        "knip.json",
+        "test/knip-baseline.json"
+      ],
+      "tests": [
+        "test/petri-redundancy-cleanup.test.mjs",
+        "test/agent-kernel-sdk-s1.test.mjs",
+        "test/agent-kernel-sdk-s4.test.mjs",
+        "test/agent-kernel-sdk-s7.test.mjs",
+        "test/upg-p1-01-harness-v2.test.mjs",
+        "test/loop-controller.test.mjs",
+        "test/loop-controller-integration.test.mjs",
+        "test/loop-stall-resume.test.mjs",
+        "test/closeout-cleanup-2026-12-15.test.mjs",
+        "test/host-sdk-h5.test.mjs",
+        "test/g0-rs-p6-product-scenarios.test.mjs"
       ],
       "commands": [
         "docs-check"

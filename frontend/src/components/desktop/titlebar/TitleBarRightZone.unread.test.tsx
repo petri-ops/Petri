@@ -1,7 +1,6 @@
 // UI-446 v4 — 审阅 tab 计数徽章（红绿先行：由 dot 升格为未审文件数计数）。
 // 语义：当前会话有未看工作区改动 → 徽章显示未审文件数；打开审阅 tab 即 acknowledge 归零。
 // 不复活 2026-09-09 被用户裁决移除的聊天区卡片（c0e92dd0）——徽章只服务右栏入口。
-import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';

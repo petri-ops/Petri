@@ -1,5 +1,4 @@
 // BLOCK-261 K3 — 退出摘要逐项停止：动作可见、忙态、失败原因可见、结果随新摘要复位。
-import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QuitSummaryDialog, type QuitSummaryItem, type QuitSummaryRequest } from './QuitSummaryDialog';

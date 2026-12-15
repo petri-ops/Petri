@@ -16,7 +16,7 @@ import {
   createResumeEventFilter,
   buildGenerationCheckpoint,
   STALL_RESUME_LIMITS,
-} from '../core/shared-backend/loop-stall-resume.js';
+} from '../core/packages/kernel/loop/loop-stall-resume.js';
 
 describe('BLOCK-508 · HK-01 stall-resume 判据（含已出字痛点）', () => {
   const base = {

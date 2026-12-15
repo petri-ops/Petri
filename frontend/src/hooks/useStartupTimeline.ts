@@ -10,7 +10,7 @@
 
 import { useEffect, useRef } from 'react';
 
-export interface StartupReport {
+interface StartupReport {
   preloadMs?: number;
   firstPaintMs?: number;
   dataReadyMs?: number;

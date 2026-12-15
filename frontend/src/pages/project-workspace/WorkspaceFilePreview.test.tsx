@@ -1,7 +1,6 @@
 // BLOCK-74 / UI-323 — WorkspaceFilePreview 头部减负 + 自动保存 + Ctrl/Cmd+S 定向测试。
 // Editor 桥与 desktopBridge 全 mock（不发真实 IPC/网络）。
 
-import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ActiveWorkspaceFile } from './types';

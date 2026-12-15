@@ -13,7 +13,7 @@ import { petriEvents, dispatchPetriEvent } from '@/lib/events';
 // BLOCK-67/UI-321 SSH 远程项目创建流、UI-257 手动路径兜底 + UI-259 应用内选目录、
 // BLOCK-53 P1 拖拽目录直达创建。
 
-export interface PendingWorkspace {
+interface PendingWorkspace {
   path: string;
   name: string;
 }

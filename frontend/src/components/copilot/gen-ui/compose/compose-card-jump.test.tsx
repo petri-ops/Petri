@@ -7,7 +7,6 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, fireEvent } from '@testing-library/react';
-import React from 'react';
 import { parseComposeSpec } from './spec';
 import { selectComposePresentation } from './scenePolicy';
 

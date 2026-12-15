@@ -2,7 +2,6 @@
 // Ctrl/Cmd+W 关当前 tab（复用脏确认链，非脏直接关）；Ctrl+Tab/Ctrl+Shift+Tab 循环切换；
 // 面板非激活不响应；焦点在 xterm 内让位（readline Ctrl+W=删词）。
 
-import React from 'react';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Project } from '@/lib/project-types';
