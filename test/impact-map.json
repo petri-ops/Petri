@@ -11903,7 +11903,8 @@
         "test/kernel-protocol-loopback.test.mjs",
         "test/agent-kernel-sdk-s3.test.mjs",
         "test/agent-kernel-sdk-s11.test.mjs",
-        "test/kernel-boundary-gates.test.mjs"
+        "test/kernel-boundary-gates.test.mjs",
+        "test/ha-1-active-passive.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -12024,7 +12025,8 @@
       ],
       "tests": [
         "test/host-sdk-release-drill.test.mjs",
-        "test/host-sdk-eval.test.mjs"
+        "test/host-sdk-eval.test.mjs",
+        "test/ha-1-active-passive.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -12162,6 +12164,29 @@
         "test/pkg-1-build-only-workflow.test.mjs",
         "test/release-pack-core-deps.test.mjs",
         "test/upg-p2-04-delivery.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
+      "id": "ha-1-active-passive",
+      "classifiesScripts": true,
+      "note": "HA-1：主备 + 独占状态卷（Q8）：单写者租约/fencing/状态抽象/任务事件游标/在途工具回调幂等/审批跨实例一次消费/故障注入/单实例回滚；仅本地与方案，不操作云上。",
+      "patterns": [
+        "scripts/kernel-protocol-ha.mjs",
+        "test/ha-1-active-passive.test.mjs",
+        "docs/ha-1-active-passive-ha-2026-12-15.md",
+        "acceptance/ha-1-active-passive-2026-12-15/**"
+      ],
+      "tests": [
+        "test/ha-1-active-passive.test.mjs",
+        "test/kernel-protocol-loopback.test.mjs",
+        "test/kernel-protocol-cutover.test.mjs",
+        "test/host-sdk-h1.test.mjs",
+        "test/host-sdk-h4.test.mjs",
+        "test/host-sdk-h5.test.mjs",
+        "test/host-sdk-release-drill.test.mjs"
       ],
       "commands": [
         "docs-check"

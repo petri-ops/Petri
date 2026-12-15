@@ -27,6 +27,7 @@ const { createOpenAICompatibleProvider } = require(path.join(ROOT, 'core/package
 const { listProtocolToolDescriptors } = require(path.join(ROOT, 'core/shared-backend/kernel-protocol-tools.js'));
 const { createObservability, traceIdForTask } = require(path.join(ROOT, 'core/packages/std/observability.js'));
 import { TASK_ORCHESTRATION_FEATURE, normalizeProtocolOrchestration } from './kernel-protocol-orchestration.mjs';
+import { createHaVolumeStore, HA_FEATURE } from './kernel-protocol-ha.mjs';
 
 function parseArgs(argv) {
   const args = {};
@@ -53,7 +54,10 @@ function parseArgs(argv) {
 const args = parseArgs(process.argv.slice(2));
 const host = String(args.host || '127.0.0.1');
 const port = Number.parseInt(args.port !== undefined ? String(args.port) : '0', 10);
-const stateFile = path.resolve(String(args['state-file'] || '.petri-kernel-protocol-state.json'));
+const haVolumeDir = args['ha-volume-dir'] ? path.resolve(String(args['ha-volume-dir'])) : '';
+const stateFile = haVolumeDir && args['state-file'] === undefined
+  ? path.join(haVolumeDir, 'state.json')
+  : path.resolve(String(args['state-file'] || '.petri-kernel-protocol-state.json'));
 const token = String(process.env.KERNEL_PROTOCOL_TOKEN || '');
 if (!token) {
   console.error('[protocol-server] KERNEL_PROTOCOL_TOKEN is required (value not printed)');
@@ -81,6 +85,17 @@ const sseHeartbeatMs = positiveIntEnv(process.env.KERNEL_PROTOCOL_SSE_HEARTBEAT_
 const eventRetentionDays = positiveIntEnv(process.env.KERNEL_PROTOCOL_EVENT_RETENTION_DAYS, 30, 0);
 const modelTimeoutMs = positiveIntEnv(process.env.KERNEL_PROTOCOL_MODEL_TIMEOUT_MS, 60000, 1000);
 const TOOL_CALLBACK_TRANSPORT_GRACE_MS = 1000;
+const haRoleArg = String(args['ha-role'] || 'primary');
+const haInstanceId = String(args['ha-instance-id'] || `proto_${process.pid}_${crypto.randomBytes(3).toString('hex')}`);
+const haLeaseTtlMs = positiveIntEnv(args['ha-lease-ttl-ms'] !== undefined ? String(args['ha-lease-ttl-ms']) : process.env.KERNEL_PROTOCOL_HA_LEASE_TTL_MS, 15000, 20);
+const haPromotePollMs = positiveIntEnv(args['ha-promote-poll-ms'] !== undefined ? String(args['ha-promote-poll-ms']) : process.env.KERNEL_PROTOCOL_HA_PROMOTE_POLL_MS, 100, 10);
+if (haVolumeDir && !['primary', 'standby'].includes(haRoleArg)) {
+  console.error('[protocol-server] invalid --ha-role (expected primary or standby)');
+  process.exit(1);
+}
+const haStore = haVolumeDir
+  ? createHaVolumeStore({ volumeDir: haVolumeDir, stateFile, instanceId: haInstanceId, leaseTtlMs: haLeaseTtlMs })
+  : null;
 if (!Number.isInteger(port) || port < 0 || port > 65535) {
   console.error('[protocol-server] invalid --port');
   process.exit(1);
@@ -137,20 +152,58 @@ try {
 const { meta: providerMeta, provider: modelProviderInstance } = providerConfig;
 
 const TERMINAL_EVENT_TYPES = new Set(['task_completed', 'task_failed', 'task_cancelled']);
-let stateData = { sessions: [], tasks: [], checkpoints: [], memories: [], metadata: { protocolVersion: 1, server: 'kernel-protocol-loopback' } };
+function defaultStateData() {
+  return { sessions: [], tasks: [], checkpoints: [], memories: [], metadata: { protocolVersion: 1, server: 'kernel-protocol-loopback' } };
+}
+let stateData = defaultStateData();
 const eventLogs = new Map();
+const pendingToolCalls = new Map();
+const completedToolCalls = new Map();
+let haRole = haStore ? 'standby' : 'single';
+let haLease = null;
+let haFenced = false;
+let haToolCalls = [];
+let haLeaseTimer = null;
+let haPromoteTimer = null;
+let toolCallSeq = 0;
 
 function loadState() {
-  if (!fs.existsSync(stateFile)) return;
-  const raw = JSON.parse(fs.readFileSync(stateFile, 'utf8'));
-  if (!raw || typeof raw !== 'object') throw new Error('invalid_state_file');
-  const dataSource = raw.data && typeof raw.data === 'object' ? raw.data : raw;
-  if (Array.isArray(dataSource.tasks) || Array.isArray(dataSource.sessions) || Object.keys(dataSource).length === 0) {
+  stateData = defaultStateData();
+  eventLogs.clear();
+  completedToolCalls.clear();
+  haToolCalls = [];
+  let dataSource = null;
+  let rawEvents = null;
+  let rawHa = null;
+  if (haStore) {
+    const snapshot = haStore.readState();
+    dataSource = snapshot.data;
+    rawEvents = snapshot.events;
+    rawHa = snapshot.ha;
+  } else if (fs.existsSync(stateFile)) {
+    const raw = JSON.parse(fs.readFileSync(stateFile, 'utf8'));
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('invalid_state_file');
+    const candidate = raw.data && typeof raw.data === 'object' && !Array.isArray(raw.data) ? raw.data : raw;
+    if (Array.isArray(candidate.tasks) || Array.isArray(candidate.sessions) || Object.keys(candidate).length === 0) {
+      dataSource = candidate;
+    }
+    rawEvents = raw.events && typeof raw.events === 'object' ? raw.events : null;
+    rawHa = raw.ha && typeof raw.ha === 'object' ? raw.ha : null;
+  }
+  if (dataSource && (Array.isArray(dataSource.tasks) || Array.isArray(dataSource.sessions) || Object.keys(dataSource).length === 0)) {
     stateData = kernel.state.normalizeStateData(dataSource);
   }
-  if (raw.events && typeof raw.events === 'object') {
-    for (const [taskId, events] of Object.entries(raw.events)) {
+  if (rawEvents && typeof rawEvents === 'object') {
+    for (const [taskId, events] of Object.entries(rawEvents)) {
       if (Array.isArray(events)) eventLogs.set(taskId, events.slice());
+    }
+  }
+  if (rawHa && Array.isArray(rawHa.toolCalls)) {
+    haToolCalls = rawHa.toolCalls.filter((entry) => entry && typeof entry === 'object' && !Array.isArray(entry)).map((entry) => ({ ...entry }));
+    for (const record of haToolCalls) {
+      if (record && record.callId && record.status !== 'pending' && !completedToolCalls.has(record.callId)) {
+        completedToolCalls.set(record.callId, { taskId: record.taskId, idempotencyKey: record.idempotencyKey });
+      }
     }
   }
 }
@@ -159,14 +212,41 @@ function serializeEvents() {
   return Object.fromEntries(eventLogs);
 }
 
-function persist() {
-  atomicWriteJson(stateFile, { schemaVersion: 1, data: stateData, events: serializeEvents() }, { mode: 0o600 });
+function markFenced() {
+  if (!haStore || haRole === 'fenced' || haRole === 'standby') return;
+  haRole = 'fenced';
+  haFenced = true;
+  haLease = null;
+  if (haLeaseTimer) {
+    clearInterval(haLeaseTimer);
+    haLeaseTimer = null;
+  }
+  console.log(JSON.stringify({ event: 'ha_fenced_out', instanceId: haInstanceId }));
 }
 
-loadState();
+function persist() {
+  if (!haStore) {
+    atomicWriteJson(stateFile, { schemaVersion: 1, data: stateData, events: serializeEvents() }, { mode: 0o600 });
+    return;
+  }
+  if (haRole !== 'active' || !haLease || haFenced) {
+    const error = new Error('HA instance is not the active writer');
+    error.code = haRole === 'fenced' || haFenced ? 'fenced_out' : 'not_leader';
+    throw error;
+  }
+  try {
+    haStore.persistState({ lease: haLease, data: stateData, events: serializeEvents(), ha: { toolCalls: haToolCalls } });
+  } catch (error) {
+    if (error && error.code === 'fenced_out') markFenced();
+    throw error;
+  }
+}
+
+if (!haStore) loadState();
 
 function pruneExpiredEvents(now = Date.now()) {
   if (!eventRetentionDays) return 0;
+  if (haStore && haRole !== 'active') return 0;
   const cutoff = now - eventRetentionDays * 24 * 60 * 60 * 1000;
   let removed = 0;
   for (const [taskId, events] of [...eventLogs.entries()]) {
@@ -272,10 +352,6 @@ function emitEvent(taskId, type, data) {
   return event;
 }
 
-const pendingToolCalls = new Map();
-const completedToolCalls = new Map();
-let toolCallSeq = 0;
-
 function taskPermissions(task) {
   return Array.isArray(task && task.permissions) ? [...new Set(task.permissions.map(String))] : [];
 }
@@ -285,6 +361,34 @@ function capabilityAllowed(granted, required) {
   if (required === 'exec' && granted.includes('workspace.exec')) return true;
   if (required === 'workspace.exec' && granted.includes('exec')) return true;
   return false;
+}
+
+function findHaToolCall(callId) {
+  return haToolCalls.find((entry) => entry && entry.callId === callId) || null;
+}
+
+function upsertHaToolCall(record) {
+  if (!record || !record.callId) return;
+  const current = haToolCalls.find((entry) => entry && entry.callId === record.callId);
+  if (!current) {
+    haToolCalls.push({ ...record });
+    return;
+  }
+  const idx = haToolCalls.indexOf(current);
+  haToolCalls.splice(idx, 1, { ...current, ...record });
+}
+
+function patchHaToolCall(callId, patch) {
+  if (!haStore) return;
+  const current = findHaToolCall(callId);
+  if (!current) return;
+  upsertHaToolCall({ ...current, ...patch });
+}
+
+function safePersistHaToolPatch(callId, patch) {
+  if (!haStore) return;
+  patchHaToolCall(callId, patch);
+  try { persist(); } catch { /* lease may be lost; fenced path logs + rejects writes */ }
 }
 
 function callHostTool(taskId, toolName, toolArgs, policyMeta) {
@@ -304,6 +408,18 @@ function callHostTool(taskId, toolName, toolArgs, policyMeta) {
     expiresAt: new Date(Date.now() + timeoutMs).toISOString(),
     ...(policyMeta && policyMeta.subtaskId ? { subtaskId: String(policyMeta.subtaskId) } : {}),
   };
+  if (haStore) {
+    upsertHaToolCall({
+      callId,
+      taskId,
+      idempotencyKey,
+      tool: toolName,
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+      expiresAt: eventData.expiresAt,
+      timeoutMs,
+    });
+  }
   const traceId = traceIdForTask(taskId);
   observability.toolStarted({ taskId, traceId, toolCallId: callId, toolName });
   const resultErrorCode = (result) => {
@@ -325,6 +441,7 @@ function callHostTool(taskId, toolName, toolArgs, policyMeta) {
     };
     const timer = setTimeout(() => {
       pendingToolCalls.delete(callId);
+      safePersistHaToolPatch(callId, { status: 'failed', failureCode: 'host_tool_callback_timeout', resolvedAt: new Date().toISOString() });
       finishTool(false, 'host_tool_callback_timeout');
       const error = new Error('host tool callback timeout');
       error.code = 'host_tool_callback_timeout';
@@ -345,6 +462,11 @@ function callHostTool(taskId, toolName, toolArgs, policyMeta) {
       reject(error) {
         clearTimeout(timer);
         pendingToolCalls.delete(callId);
+        safePersistHaToolPatch(callId, {
+          status: 'failed',
+          failureCode: error && error.code ? String(error.code) : 'host_tool_callback_error',
+          resolvedAt: new Date().toISOString(),
+        });
         finishTool(false, error && error.code ? String(error.code) : 'host_tool_callback_error');
         reject(error);
       },
@@ -660,6 +782,114 @@ async function handleRunTask({ task, context = {}, orchestration }) {
   return runPromise;
 }
 
+function startHaLeaseRenewal() {
+  if (!haStore) return;
+  if (haLeaseTimer) clearInterval(haLeaseTimer);
+  const intervalMs = Math.max(10, Math.floor(haLeaseTtlMs / 3));
+  haLeaseTimer = setInterval(() => {
+    if (haRole !== 'active' || !haLease) return;
+    try {
+      const renewed = haStore.renewLease(haLease);
+      if (renewed.ok) {
+        haLease = renewed.lease;
+        return;
+      }
+      markFenced();
+    } catch {
+      markFenced();
+    }
+  }, intervalMs);
+  if (typeof haLeaseTimer.unref === 'function') haLeaseTimer.unref();
+}
+
+function recoverHaInterruptedTasks() {
+  if (!haStore) return 0;
+  let recovered = 0;
+  for (const record of [...stateData.tasks]) {
+    if (!record || record.status !== 'running') continue;
+    const events = eventLogs.get(record.id) || [];
+    const last = events.length ? events[events.length - 1] : null;
+    if (last && TERMINAL_EVENT_TYPES.has(last.type)) {
+      const status = last.type === 'task_completed' ? 'completed' : last.type === 'task_cancelled' ? 'cancelled' : 'failed';
+      const data = last.data && typeof last.data === 'object' ? last.data : {};
+      upsertTaskRecord(record.id, {
+        status,
+        ...(last.type === 'task_completed' ? { output: data.output === undefined ? null : data.output } : {}),
+        ...(last.type === 'task_failed' ? { error: data.error && typeof data.error === 'object' ? data.error : null } : {}),
+      });
+    } else {
+      const error = { code: 'failover_interrupted', message: 'task interrupted by active-passive failover' };
+      emitEvent(record.id, 'task_failed', { phase: 'ha_failover', error });
+      upsertTaskRecord(record.id, { status: 'failed', output: null, error });
+    }
+    for (const call of haToolCalls) {
+      if (call && call.taskId === record.id && call.status === 'pending') {
+        call.status = 'interrupted';
+        call.resolvedAt = new Date().toISOString();
+      }
+    }
+    recovered += 1;
+  }
+  if (recovered > 0) persist();
+  return recovered;
+}
+
+function promoteHaStandby() {
+  if (!haStore || haRole !== 'standby') return false;
+  const current = haStore.readLease();
+  const nowMs = Date.now();
+  if (current && current.expiresAt > nowMs) return false;
+  let acquired;
+  try { acquired = haStore.tryAcquireLease(); } catch { return false; }
+  if (!acquired.ok) return false;
+  haLease = acquired.lease;
+  haRole = 'active';
+  haFenced = false;
+  loadState();
+  recoverHaInterruptedTasks();
+  startHaLeaseRenewal();
+  console.log(JSON.stringify({ event: 'promoted', instanceId: haInstanceId, epoch: haLease.epoch, fencingToken: haLease.fencingToken }));
+  return true;
+}
+
+function startHaStandbyWatch() {
+  if (!haStore) return;
+  if (haPromoteTimer) clearInterval(haPromoteTimer);
+  haPromoteTimer = setInterval(() => { promoteHaStandby(); }, haPromotePollMs);
+  if (typeof haPromoteTimer.unref === 'function') haPromoteTimer.unref();
+}
+
+function initializeHa() {
+  if (!haStore) {
+    loadState();
+    return;
+  }
+  if (haRoleArg === 'primary') {
+    let acquired;
+    try { acquired = haStore.tryAcquireLease(); } catch (error) {
+      console.error('[protocol-server] HA lease acquisition failed:', error && error.code ? error.code : 'unknown');
+      process.exit(1);
+    }
+    if (!acquired.ok) {
+      console.error('[protocol-server] HA lease held by another active instance');
+      process.exit(1);
+    }
+    haLease = acquired.lease;
+    haRole = 'active';
+    haFenced = false;
+    loadState();
+    recoverHaInterruptedTasks();
+    startHaLeaseRenewal();
+    return;
+  }
+  haRole = 'standby';
+  haFenced = false;
+  loadState();
+  startHaStandbyWatch();
+}
+
+initializeHa();
+
 const stateStore = {
   getData: () => stateData,
   replace: async (data) => {
@@ -672,7 +902,7 @@ const baseServer = kernel.sdk.createKernelServer({
   kernel,
   runTask: handleRunTask,
   stateStore,
-  features: ['protocol_auth', 'task_events', 'tool_call_callbacks', 'state_persistence', 'reconnect', 'healthz', 'sse_heartbeat', 'tool_callback_policy', 'tool_callback_idempotency', TASK_ORCHESTRATION_FEATURE],
+  features: ['protocol_auth', 'task_events', 'tool_call_callbacks', 'state_persistence', 'reconnect', 'healthz', 'sse_heartbeat', 'tool_callback_policy', 'tool_callback_idempotency', TASK_ORCHESTRATION_FEATURE, ...(haStore ? [HA_FEATURE] : [])],
 });
 
 function safeEqual(a, b) {
@@ -702,6 +932,14 @@ function writeJson(res, statusCode, payload) {
 
 function unauthorized(res) {
   writeJson(res, 401, { protocolVersion: 1, requestId: '', ok: false, error: { code: 'unauthorized', message: 'Missing or invalid bearer token' } });
+}
+
+function haNotLeader(res) {
+  const code = haRole === 'fenced' || haFenced ? 'fenced_out' : 'not_leader';
+  const message = code === 'fenced_out'
+    ? 'HA instance fenced out: active lease lost'
+    : 'HA standby instance is not the active writer';
+  return writeJson(res, 503, { protocolVersion: 1, ok: false, error: { code, message } });
 }
 
 function readJsonBody(req, limitBytes = 1024 * 1024) {
@@ -742,22 +980,40 @@ const server = http.createServer(async (req, res) => {
         if (fs.existsSync(stateFile)) fs.accessSync(stateFile, fs.constants.R_OK | fs.constants.W_OK);
         else fs.accessSync(path.dirname(stateFile), fs.constants.W_OK);
       } catch { stateFileOk = false; }
-      const healthy = stateFileOk;
+      const haHealthy = !haStore || haRole === 'active';
+      const healthy = stateFileOk && haHealthy;
+      const status = !stateFileOk ? 'degraded' : !haHealthy ? (haRole === 'fenced' || haFenced ? 'fenced' : 'standby') : 'ok';
       return writeJson(res, healthy ? 200 : 503, {
         protocolVersion: 1,
         ok: healthy,
-        status: healthy ? 'ok' : 'degraded',
+        status,
         service: 'petri-kernel-protocol',
         uptimeSec: Math.floor(process.uptime()),
         stateFileOk,
         provider: { type: providerMeta.type, model: providerMeta.model },
         auth: 'bearer',
         heartbeatMs: sseHeartbeatMs,
+        ...(haStore ? {
+          ha: {
+            enabled: true,
+            role: haRole,
+            instanceId: haInstanceId,
+            leaseTtlMs: haLeaseTtlMs,
+            lease: haLease ? {
+              epoch: haLease.epoch,
+              fencingToken: haLease.fencingToken,
+              acquiredAt: new Date(haLease.acquiredAt).toISOString(),
+              renewedAt: new Date(haLease.renewedAt).toISOString(),
+              expiresAt: new Date(haLease.expiresAt).toISOString(),
+            } : null,
+          },
+        } : {}),
         observability: observability.healthSummary(),
       });
     }
     if (url.pathname === '/protocol/v1/rpc' && req.method === 'POST') {
       if (!isAuthorized(req)) return unauthorized(res);
+      if (haStore && haRole !== 'active') return haNotLeader(res);
       let body;
       try {
         body = await readJsonBody(req);
@@ -769,6 +1025,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === '/protocol/v1/events' && req.method === 'GET') {
       if (!isAuthorized(req)) return unauthorized(res);
+      if (haStore && haRole !== 'active') return haNotLeader(res);
       const taskId = String(url.searchParams.get('taskId') || '');
       if (!taskId) return writeJson(res, 400, { protocolVersion: 1, ok: false, error: { code: 'invalid_task_id', message: 'taskId required' } });
       const events = eventLogs.get(taskId);
@@ -831,6 +1088,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === '/protocol/v1/tool-result' && req.method === 'POST') {
       if (!isAuthorized(req)) return unauthorized(res);
+      if (haStore && haRole !== 'active') return haNotLeader(res);
       let body;
       try {
         body = await readJsonBody(req);
@@ -852,6 +1110,23 @@ const server = http.createServer(async (req, res) => {
           }
           return writeJson(res, 200, { protocolVersion: 1, ok: true, result: { accepted: true, duplicate: true, callId } });
         }
+        const persisted = findHaToolCall(callId);
+        if (persisted) {
+          if (taskId && persisted.taskId !== taskId) {
+            return writeJson(res, 409, { protocolVersion: 1, ok: false, error: { code: 'tool_call_task_mismatch', message: 'tool result taskId mismatch' } });
+          }
+          if (idempotencyKey && persisted.idempotencyKey !== idempotencyKey) {
+            return writeJson(res, 409, { protocolVersion: 1, ok: false, error: { code: 'tool_call_idempotency_mismatch', message: 'tool result idempotencyKey mismatch' } });
+          }
+          const wasPending = persisted.status === 'pending';
+          const wasInterrupted = persisted.status === 'interrupted';
+          if (wasPending) {
+            patchHaToolCall(callId, { status: 'interrupted', failureCode: 'callback_without_active_task', resolvedAt: new Date().toISOString() });
+            persist();
+          }
+          completedToolCalls.set(callId, { taskId: persisted.taskId, idempotencyKey: persisted.idempotencyKey });
+          return writeJson(res, 200, { protocolVersion: 1, ok: true, result: { accepted: true, duplicate: true, callId, ...(wasPending || wasInterrupted ? { interrupted: true } : {}) } });
+        }
         return writeJson(res, 404, { protocolVersion: 1, ok: false, error: { code: 'tool_call_not_found', message: `Unknown or expired tool call: ${callId}` } });
       }
       if (taskId && pending.taskId !== taskId) {
@@ -861,12 +1136,22 @@ const server = http.createServer(async (req, res) => {
         return writeJson(res, 409, { protocolVersion: 1, ok: false, error: { code: 'tool_call_idempotency_mismatch', message: 'tool result idempotencyKey mismatch' } });
       }
       const toolResult = body && body.result && typeof body.result === 'object' ? body.result : { ok: false, error: 'invalid_tool_result' };
+      if (haStore) {
+        patchHaToolCall(callId, {
+          status: toolResult.ok === true ? 'completed' : 'failed',
+          resultOk: toolResult.ok === true,
+          resolvedAt: new Date().toISOString(),
+        });
+        persist();
+      }
       pending.resolve(toolResult);
       return writeJson(res, 200, { protocolVersion: 1, ok: true, result: { accepted: true, callId } });
     }
     return writeJson(res, 404, { protocolVersion: 1, ok: false, error: { code: 'not_found', message: 'Unknown endpoint' } });
   } catch (error) {
-    writeJson(res, 500, { protocolVersion: 1, ok: false, error: { code: error && error.code ? error.code : 'internal_error', message: sanitizeSensitive(error && error.message ? error.message : 'internal error') } });
+    const code = error && error.code ? String(error.code) : 'internal_error';
+    const status = ['not_leader', 'fenced_out', 'state_volume_locked'].includes(code) ? 503 : 500;
+    writeJson(res, status, { protocolVersion: 1, ok: false, error: { code, message: sanitizeSensitive(error && error.message ? error.message : 'internal error') } });
   }
 });
 
@@ -877,6 +1162,11 @@ server.on('connection', (socket) => {
 });
 
 function shutdown() {
+  if (haLeaseTimer) { clearInterval(haLeaseTimer); haLeaseTimer = null; }
+  if (haPromoteTimer) { clearInterval(haPromoteTimer); haPromoteTimer = null; }
+  if (haStore && haRole === 'active' && haLease) {
+    try { haStore.releaseLease(haLease); } catch { /* best effort */ }
+  }
   for (const subs of subscribers.values()) {
     for (const sub of subs) {
       stopSubscriberHeartbeat(sub);
@@ -902,5 +1192,26 @@ server.on('error', (error) => {
 server.listen(port, host, () => {
   const address = server.address();
   const actualPort = address && typeof address === 'object' ? address.port : port;
-  console.log(JSON.stringify({ event: 'listening', host, port: actualPort, protocolVersion: 1, auth: 'bearer', provider: providerMeta.type, model: providerMeta.model, heartbeatMs: sseHeartbeatMs, toolTimeoutMs, stateFile }));
+  console.log(JSON.stringify({
+    event: 'listening',
+    host,
+    port: actualPort,
+    protocolVersion: 1,
+    auth: 'bearer',
+    provider: providerMeta.type,
+    model: providerMeta.model,
+    heartbeatMs: sseHeartbeatMs,
+    toolTimeoutMs,
+    stateFile,
+    ...(haStore ? {
+      ha: {
+        enabled: true,
+        role: haRole,
+        instanceId: haInstanceId,
+        leaseTtlMs: haLeaseTtlMs,
+        epoch: haLease ? haLease.epoch : null,
+        fencingToken: haLease ? haLease.fencingToken : null,
+      },
+    } : {}),
+  }));
 });
