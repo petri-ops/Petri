@@ -65,17 +65,16 @@ function sanitizeSensitive(value) {
   text = text.replace(/\bsk-[A-Za-z0-9_-]{8,}\b/g, '[REDACTED]');
   return text;
 }
-function positiveIntEnv(name, fallback, min) {
-  const raw = process.env[name];
+function positiveIntEnv(raw, fallback, min) {
   if (raw === undefined || raw === '') return fallback;
   const parsed = Number.parseInt(String(raw), 10);
   if (!Number.isFinite(parsed) || parsed < min) return fallback;
   return parsed;
 }
-const toolTimeoutMs = positiveIntEnv('KERNEL_PROTOCOL_TOOL_TIMEOUT_MS', 60000, 10);
-const sseHeartbeatMs = positiveIntEnv('KERNEL_PROTOCOL_SSE_HEARTBEAT_MS', 15000, 10);
-const eventRetentionDays = positiveIntEnv('KERNEL_PROTOCOL_EVENT_RETENTION_DAYS', 30, 0);
-const modelTimeoutMs = positiveIntEnv('KERNEL_PROTOCOL_MODEL_TIMEOUT_MS', 60000, 1000);
+const toolTimeoutMs = positiveIntEnv(process.env.KERNEL_PROTOCOL_TOOL_TIMEOUT_MS, 60000, 10);
+const sseHeartbeatMs = positiveIntEnv(process.env.KERNEL_PROTOCOL_SSE_HEARTBEAT_MS, 15000, 10);
+const eventRetentionDays = positiveIntEnv(process.env.KERNEL_PROTOCOL_EVENT_RETENTION_DAYS, 30, 0);
+const modelTimeoutMs = positiveIntEnv(process.env.KERNEL_PROTOCOL_MODEL_TIMEOUT_MS, 60000, 1000);
 const TOOL_CALLBACK_TRANSPORT_GRACE_MS = 1000;
 if (!Number.isInteger(port) || port < 0 || port > 65535) {
   console.error('[protocol-server] invalid --port');
