@@ -20,3 +20,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T08:10:06.983Z -->
 | 🏁 **W9 剩余三项结论**：W9-08 hook 下沉落地；W9-09/10 拆分尝试因 plain CSS 棘轮 + token 契约违规按纪律回退，保持冻结冻结；closeout 全绿，观感待实机。 | 2026-12-08 | W9-REMAIN / DONE-1-REVERT-2 |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T08:30:22.091Z -->
+| 🟢 **交接落档（advice_only）**：W8/W9 收口后下一阶段提示词 `docs/next-phase-w10-handoff-2026-12-08.md`（七要素齐、方向裁决不预授权、观感零代签）；canonical handoff 头部快照同步至 e282cf342 / CI 绿 / active 空。Jev=W10（0.80）。 | 2026-12-08 | W10-HANDOFF / ADVICE |

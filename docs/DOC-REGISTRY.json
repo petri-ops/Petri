@@ -14536,12 +14536,12 @@
       "id": "HOST-SDK-H2",
       "path": "docs/host-sdk-h2-policy-tools-2026-12-15.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "host-sdk-h2",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "H2-CODE-TESTS",
+      "phase": "DONE-VERIFIED",
       "touchSurface": [
         "core/packages/host-policy/**",
         "core/packages/host-tools/**",
@@ -14562,7 +14562,8 @@
         "harness"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 HOST-SDK-H2：抽 host-policy + host-tools 0.1.0-preview.0（manifest/registry/workspace pack/dispatcher；policy/approval/admission）、Petri 旧路径薄 shim；不启动 H3/H4、不改冻结 schema、不发布。"
+      "notes": "2026-12-15 HOST-SDK-H2：抽 host-policy + host-tools 0.1.0-preview.0（manifest/registry/workspace pack/dispatcher；policy/approval/admission）、Petri 旧路径薄 shim；HK 6/6、定向回归 52/52、边界 75/41/19 0 违规；不启动 H3/H4、不改冻结 schema、不发布。",
+      "lastVerifiedAt": "2026-12-15"
     }
   ],
   "lastUpdated": "2026-12-15"

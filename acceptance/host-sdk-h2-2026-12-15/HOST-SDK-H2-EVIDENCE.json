@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "kind": "host-sdk-h2-evidence",
+  "workPackage": "HOST-SDK-H2",
+  "generatedAt": "2026-12-15T08:30:00.000Z",
+  "codeCommit": "1dfe86c",
+  "closeoutCommit": "this-closeout-commit",
+  "scope": {
+    "packages": [
+      {
+        "name": "@petri/host-policy",
+        "version": "0.1.0-preview.0",
+        "path": "core/packages/host-policy",
+        "format": "CJS + .d.ts",
+        "private": true
+      },
+      {
+        "name": "@petri/host-tools",
+        "version": "0.1.0-preview.0",
+        "path": "core/packages/host-tools",
+        "format": "CJS + .d.ts",
+        "private": true
+      }
+    ],
+    "petriShims": [
+      "core/petri-server/kernel-protocol/host-policy.js",
+      "core/petri-server/kernel-protocol/approval.js",
+      "core/petri-server/kernel-protocol/host-tools.js"
+    ],
+    "boundaryGate": "scripts/host-sdk-boundary-check.mjs",
+    "frozenSchema": {
+      "path": "core/packages/kernel/sdk/protocol.v1.schema.json",
+      "sha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+      "matchesFreezeBaseline": true,
+      "changed": false
+    },
+    "notStarted": [
+      "HOST-SDK-H3",
+      "HOST-SDK-H4",
+      "HOST-SDK-H5"
+    ],
+    "newDependencies": 0,
+    "published": false,
+    "independentRepo": false,
+    "aliyunTouched": false
+  },
+  "acceptance": {
+    "hk01": {
+      "command": "node --test test/host-sdk-h2.test.mjs",
+      "files": 1,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0
+    },
+    "targetedRegression": {
+      "files": 10,
+      "tests": 52,
+      "pass": 52,
+      "fail": 0,
+      "includes": [
+        "test/host-sdk-h2.test.mjs",
+        "test/host-sdk-h1.test.mjs",
+        "test/kernel-protocol-host-tools.test.mjs",
+        "test/kernel-protocol-cutover.test.mjs",
+        "test/kernel-protocol-loopback.test.mjs",
+        "test/agent-kernel-sdk-s3.test.mjs",
+        "test/agent-kernel-sdk-s10.test.mjs",
+        "test/agent-kernel-sdk-s11.test.mjs",
+        "test/kernel-boundary-gates.test.mjs",
+        "test/closeout-cleanup-2026-12-15.test.mjs"
+      ]
+    },
+    "boundaryGates": {
+      "command": "node scripts/kernel-boundary-gates.mjs",
+      "ok": true,
+      "filesScanned": {
+        "kernel": 75,
+        "adapters": 41,
+        "host": 19
+      },
+      "violations": 0,
+      "negativeCases": [
+        "petri-server require",
+        "process.env outside node-adapters",
+        "PETRI_* env token"
+      ]
+    },
+    "staticGates": {
+      "codeSize": "PASS",
+      "knipRatchet": "PASS (440 keys; 2 public .d.ts allow-grow with reason)",
+      "lintLedger": "PASS (warnings production=1447 test=396 scripts=528; no increase)",
+      "checkjs": "PASS"
+    },
+    "docs": {
+      "docsCheck": "PASS",
+      "workingTreeRegistered": 700,
+      "cleanTreeRegistered": 699,
+      "cleanTreeManagedMarkdown": 681
+    },
+    "closeout": {
+      "command": "npm run closeout",
+      "firstRun": {
+        "ok": false,
+        "failedGate": "test:changed",
+        "failedTest": "test/block404-l0-criteria-gates.test.mjs",
+        "reason": "working-tree readings still carried pre-H2 impact-map rules=536 vs live 537; regenerated readings then reran closeout"
+      },
+      "finalRun": {
+        "ok": true,
+        "gates": "29/29 PASS",
+        "testChanged": {
+          "changedFiles": 117,
+          "nodeTestFiles": 52,
+          "nodeTests": 368,
+          "nodePass": 367,
+          "nodeFail": 0,
+          "nodeSkip": 1,
+          "frontendTestFiles": 1,
+          "frontendTests": 7,
+          "frontendPass": 7,
+          "frontendFail": 0,
+          "postH9Contracts": "11 files / 187 tests PASS"
+        },
+        "reportOnly": {
+          "skills:check": "OK",
+          "next:prompt:report": "OK",
+          "quality:perf": "red (pre-existing report-only)",
+          "quality:ear": "red (pre-existing report-only)",
+          "quality:surface": "OK",
+          "deps:outdated": "OK",
+          "assets:report": "OK"
+        }
+      }
+    }
+  },
+  "concurrentWipUntouched": true,
+  "notes": [
+    "仅 H2 范围：host-policy + host-tools 抽包、Petri 旧路径薄适配层、host-sdk 边界门禁扩展与治理回写。",
+    "两包 private:true、0.1.0-preview.0；未 npm publish、未建独立仓、未操作阿里云。",
+    "执行准入 nonce 仅进程内；审批/幂等持久化 store 由宿主注入（host-runtime 未实现）；Petri 124 工具目录仍在 Petri 适配层。",
+    "protocol v1 冻结 schema 未改；并发 notes WIP 未提交。"
+  ]
+}
