@@ -5,3 +5,6 @@
 > canonical 状态以 roadmap/plan/DOC-REGISTRY 为准，本档仅作广播历史追溯。
 
 | 🏁 **v0.0.7 出包完成**：版本 bump 0.0.6→0.0.7（4 源+lock+测试锚，parity PASS），tag 新建 push，两 release workflow 全绿；3 安装包 + 2 SHA256SUMS。含 W7-09/W7-14 跟进项。本机 McpAppCard 并行假红如实登记（W3-12 环境债，单跑+CI 绿）；未签名如实边界不变。 | 2026-12-08 | V007-RELEASE / DONE |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T07:23:35.958Z -->
+| 🏁 **W8 结构与一致性处理完毕**：21 项中 17 项门禁/seam 落地（runtime DDL 冻结 / FK 统一 / 5 道新棘轮 / seq 单点 / limit 钳制 / DDL seam / sha 门接线），4 项 report-only 待裁决（保留策略 / 大版本依赖 / RS 模块测试 / 轮询改事件驱动）。6 批 test:changed 绿、closeout 全绿、Jev next=W9 0.96。 | 2026-12-08 | W8 / DONE-17-REPORT-4 |

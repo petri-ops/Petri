@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "kind": "aliyun-deployment-evidence",
+  "generatedAt": "2026-12-15T07:22:57.137Z",
+  "workPackage": "ALIYUN-DEPLOYMENT-IMPLEMENTATION",
+  "endpoint": {
+    "host": "47.110.228.168",
+    "port": 443,
+    "servername": "kernel-protocol.petri.internal",
+    "tlsVerified": true,
+    "ca": "acceptance/aliyun-deployment-2026-12-15/kernel-protocol-ca.crt"
+  },
+  "checks": {
+    "auth": {
+      "noTokenHttpStatus": 401,
+      "wrongTokenCode": "unauthorized",
+      "healthzViaNginxStatus": 404,
+      "rootViaNginxStatus": 404
+    },
+    "describe": {
+      "protocolVersion": 1,
+      "kernelName": "@petri/kernel",
+      "contractVersion": 1,
+      "featuresPresent": [
+        "protocol_auth",
+        "task_events",
+        "tool_call_callbacks",
+        "state_persistence",
+        "reconnect",
+        "healthz",
+        "sse_heartbeat",
+        "tool_callback_policy",
+        "tool_callback_idempotency"
+      ]
+    },
+    "healthzLocal": {
+      "status": "ok",
+      "protocolVersion": 1,
+      "service": "petri-kernel-protocol",
+      "provider": {
+        "type": "openai-compatible",
+        "model": "deepseek-flash"
+      },
+      "heartbeatMs": 15000,
+      "stateFileOk": true
+    },
+    "toolTask": {
+      "taskId": "acc-20261215072257-5b31-tool",
+      "status": "completed",
+      "outputPreview": "OK",
+      "durationMs": 722,
+      "callbackCount": 1,
+      "callbackArgs": {
+        "text": "cloud-ok"
+      },
+      "eventTypes": [
+        "task_started",
+        "model_requested",
+        "tool_called",
+        "tool_call",
+        "tool_result",
+        "model_requested",
+        "task_completed"
+      ],
+      "seqContiguous": true,
+      "idempotencyKeyPresent": true,
+      "callbackMetaMatchesEvent": true,
+      "permissions": {
+        "granted": [
+          "read",
+          "write"
+        ],
+        "required": "read"
+      },
+      "timeoutMs": 60000
+    },
+    "deepseekSmoke": {
+      "taskId": "acc-20261215072257-5b31-smoke",
+      "status": "completed",
+      "outputPreview": "OK",
+      "model": "deepseek-flash",
+      "durationMs": 360,
+      "usage": {
+        "inputTokens": 37,
+        "outputTokens": 9,
+        "totalTokens": 46,
+        "costCNY": 0
+      },
+      "eventTypes": [
+        "task_started",
+        "model_requested",
+        "task_completed"
+      ]
+    },
+    "reconnect": {
+      "taskId": "acc-20261215072257-5b31-reconnect",
+      "status": "completed",
+      "outputPreview": "OK",
+      "reconnectAttempts": 1,
+      "callbackCount": 1,
+      "sseRequestsViaProxy": 2,
+      "tlsServerConnections": 3,
+      "sseDroppedOnce": true,
+      "seqContiguous": true,
+      "eventTypes": [
+        "task_started",
+        "model_requested",
+        "tool_called",
+        "tool_call",
+        "tool_result",
+        "model_requested",
+        "task_completed"
+      ],
+      "note": "local TLS-terminating drop proxy -> public 443 nginx SNI -> protocol server; tool_call replay does not re-execute callback"
+    },
+    "restartPersistence": {
+      "restartedWith": "systemctl restart petri-kernel-protocol",
+      "toolTaskPersisted": "completed",
+      "smokeTaskPersisted": "completed",
+      "resumeTaskId": "acc-20261215072257-5b31-resume",
+      "resumedFrom": "acc-20261215072257-5b31-tool",
+      "resumeStatus": "completed",
+      "postRestartStateTasks": 27
+    },
+    "systemdAutoRestart": {
+      "pidBeforeKill": "1882887",
+      "pidAfterRestart": "1883175",
+      "active": true,
+      "healthOk": true,
+      "trigger": "SIGKILL (Restart=on-failure)"
+    },
+    "opsAudit": {
+      "env": {
+        "modeOctal": "600",
+        "uid": 0,
+        "gid": 0,
+        "requiredVarsPresent": true,
+        "provider": "openai-compatible",
+        "baseUrl": "https://api.deepseek.com",
+        "model": "deepseek-flash"
+      },
+      "stateFile": {
+        "exists": true,
+        "modeOctal": "600",
+        "uid": 994,
+        "gid": 986,
+        "sizeBytes": 67964,
+        "parseOk": true,
+        "taskCount": 27
+      },
+      "stateDirModeOctal": "750",
+      "backup": {
+        "count": 4,
+        "newestModeOctal": "600",
+        "newestName": "state-20261215T072306Z.json",
+        "newestSizeBytes": 67964,
+        "parseOk": true,
+        "taskCount": 27,
+        "retentionLimit": 7
+      },
+      "leaks": {
+        "state": {
+          "token": false,
+          "modelKey": false
+        },
+        "latestBackup": {
+          "token": false,
+          "modelKey": false
+        },
+        "accessLog": {
+          "token": false,
+          "modelKey": false
+        },
+        "errorLog": {
+          "token": false,
+          "modelKey": false
+        },
+        "journal": {
+          "token": false,
+          "modelKey": false
+        }
+      },
+      "accessLogLines": 127
+    },
+    "rollbackDrill": {
+      "steps": [
+        {
+          "action": "stop+disable service",
+          "active": "inactive",
+          "port47890Listeners": 0
+        },
+        {
+          "action": "remove new nginx site symlink + reload",
+          "protocolEndpointUnavailable": true,
+          "rollbackProbeStatus": null,
+          "nginx443Listeners": 1,
+          "dockerContainers": 6
+        },
+        {
+          "action": "restore nginx symlink + reload + enable/start service",
+          "describeOk": true,
+          "statePreserved": true,
+          "releaseTarget": "/opt/petri/releases/03cface0f"
+        }
+      ],
+      "restored": true,
+      "statePreserved": true
+    }
+  },
+  "server": {
+    "release": "/opt/petri/releases/03cface0f",
+    "releaseCommit": "03cface0f (server files incl. lint fix; base 3c220d759; client Host-header fix 7242d51b0)",
+    "nodeVersion": "v24.24.0",
+    "nodePath": "/opt/petri/node-v24.24.0",
+    "serviceActive": "active",
+    "serviceEnabled": "enabled",
+    "backupTimerEnabled": "enabled",
+    "memoryBytes": 20611072,
+    "listen47890": "LISTEN 0      511        127.0.0.1:47890      0.0.0.0:*    users:((\"MainThread\",pid=1884118,fd=21))",
+    "dockerContainerCount": 6,
+    "nginxTest": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful",
+    "tlsEndpoint": "https://kernel-protocol.petri.internal:443 (allowlist 117.147.47.60 + 127.0.0.1)",
+    "tlsCertificate": "subject=CN = kernel-protocol.petri.internal\nissuer=CN = Petri Kernel Protocol Internal CA\nnotBefore=Dec 15 07:15:56 2026 GMT\nnotAfter=Mar 19 07:15:56 2029 GMT\nX509v3 Subject Alternative Name: \n    DNS:kernel-protocol.petri.internal\nsha256 Fingerprint=3D:DE:82:05:E0:46:D4:B9:57:2C:C1:73:15:8C:0E:DC:FB:05:01:77:3E:17:5D:DB:3E:E6:CF:29:2B:C2:59:20",
+    "backupPath": "/root/backup-petri-aliyun-20261215-151527",
+    "diskFree": "/dev/vda3        40G   29G  8.9G  77% /"
+  }
+}

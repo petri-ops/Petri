@@ -11729,7 +11729,7 @@
     },
     {
       "id": "protocol-loopback-2026-12-15",
-      "note": "本地 protocol v1 回环：独立 server 进程 + petri-server 网络 client（鉴权/SSE 事件/tool_call/stateFile 重启恢复/断线重连）；冻结 schema 未改。",
+      "note": "本地 protocol v1 回环：独立 server 进程 + petri-server 网络 client（鉴权/SSE 事件/tool_call/stateFile 重启恢复/断线重连）；冻结 schema 未改。 2026-12-15 阿里云部署实施验收证据同规则。",
       "patterns": [
         "scripts/kernel-protocol-loopback-server.mjs",
         "core/petri-server/kernel-protocol/**",
@@ -11740,7 +11740,8 @@
         "core/packages/kernel/README.md",
         "core/packages/kernel-sdk-ts/README.md",
         "core/packages/kernel/CHANGELOG.md",
-        "core/packages/kernel-sdk-ts/CHANGELOG.md"
+        "core/packages/kernel-sdk-ts/CHANGELOG.md",
+        "acceptance/aliyun-deployment-2026-12-15/**"
       ],
       "tests": [
         "test/kernel-protocol-loopback.test.mjs",
