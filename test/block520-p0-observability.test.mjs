@@ -57,16 +57,15 @@ process.env.PETRI_ERROR_LOG_FILE = path.join(dir, 'errors.log');
 process.env.PETRI_ERROR_DEDUPE_MS = '60000';
 const el = require(${JSON.stringify(EL)});
 if (el.resetErrorLogState) el.resetErrorLogState();
-el.logError('unit', new Error('first'));
-el.logError('unit', new Error('first'));
-el.logError('unit', new Error('second'));
-setTimeout(() => {
-  const raw = fs.readFileSync(path.join(dir, 'errors.log'), 'utf8');
-  process.stdout.write(JSON.stringify({
-    entries: raw.trim().split('\\n').filter(Boolean).map(JSON.parse),
-    stats: el.getDedupeStats ? el.getDedupeStats() : null,
-  }));
-}, 60);
+// 串行落盘（sync 路径）以确定顺序并消除异步 appendFile 竞态；dedupe 语义不变。
+el.logError('unit', new Error('first'), {}, { sync: true });
+el.logError('unit', new Error('first'), {}, { sync: true });
+el.logError('unit', new Error('second'), {}, { sync: true });
+const raw = fs.readFileSync(path.join(dir, 'errors.log'), 'utf8');
+process.stdout.write(JSON.stringify({
+  entries: raw.trim().split('\\n').filter(Boolean).map(JSON.parse),
+  stats: el.getDedupeStats ? el.getDedupeStats() : null,
+}));
 `;
 
 test('OB-004 error-log 落盘且 dedupe 抑制重复（首次必落盘）', () => {
@@ -86,11 +85,15 @@ process.env.PETRI_ERROR_DEDUPE_MS = '60000';
 const el = require(${JSON.stringify(EL)});
 if (el.resetErrorLogState) el.resetErrorLogState();
 el.logError('unit', new Error('write-fail'));
-setTimeout(() => {
-  process.stdout.write(JSON.stringify({
-    last: el.getLastWriteError ? el.getLastWriteError() : null,
-  }));
-}, 60);
+const deadline = Date.now() + 3000;
+(function poll() {
+  const last = el.getLastWriteError ? el.getLastWriteError() : null;
+  if (last || Date.now() > deadline) {
+    process.stdout.write(JSON.stringify({ last }));
+    return;
+  }
+  setTimeout(poll, 20);
+})();
 `;
 
 test('OB-004 写盘失败不再静默吞：留痕可查 + stderr 可见', () => {
@@ -114,10 +117,19 @@ el.installConsoleErrorBridge();
 el.installProcessErrorHandlers({ exitOnFatal: false });
 console.error('bridged boom');
 process.emit('unhandledRejection', new Error('rej boom'), Promise.resolve());
-setTimeout(() => {
-  const raw = fs.readFileSync(path.join(dir, 'errors.log'), 'utf8');
-  process.stdout.write(raw);
-}, 60);
+const file = path.join(dir, 'errors.log');
+const deadline = Date.now() + 3000;
+(function poll() {
+  let raw = '';
+  try { raw = fs.readFileSync(file, 'utf8'); } catch { raw = ''; }
+  const entries = raw.trim().split('\\n').filter(Boolean);
+  const sources = entries.map((line) => { try { return JSON.parse(line).source; } catch { return ''; } });
+  if ((sources.includes('console.error') && sources.includes('unhandledRejection')) || Date.now() > deadline) {
+    process.stdout.write(raw);
+    return;
+  }
+  setTimeout(poll, 20);
+})();
 `;
 
 test('OB-004/007 console.error 与 unhandledRejection 均必触 error-log（E-019）', () => {
