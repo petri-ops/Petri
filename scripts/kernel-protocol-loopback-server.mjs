@@ -515,11 +515,13 @@ async function executeTask({ taskId, task, context, previous, orchestration }) {
       }
       const orchestrationSummary = result.orchestration || { mode: normalized.mode, driver: 'builtin' };
       const terminalType = result.status === 'completed' ? 'task_completed' : result.status === 'cancelled' ? 'task_cancelled' : 'task_failed';
+      const lineageExtra = result.lineage ? { lineage: result.lineage } : {};
+      const swarmExtra = result.swarm ? { swarm: result.swarm } : {};
       const terminalData = terminalType === 'task_completed'
-        ? { output: result.output, steps: result.steps, usage: result.usage, orchestration: orchestrationSummary, subtasks: result.subtasks, traceTree: result.traceTree, conflicts: result.conflicts, evidence: result.evidence }
+        ? { output: result.output, steps: result.steps, usage: result.usage, orchestration: orchestrationSummary, subtasks: result.subtasks, traceTree: result.traceTree, conflicts: result.conflicts, evidence: result.evidence, ...lineageExtra, ...swarmExtra }
         : terminalType === 'task_cancelled'
-          ? { reason: 'aborted', usage: result.usage, orchestration: orchestrationSummary }
-          : { phase: 'orchestration', error, steps: result.steps, usage: result.usage, orchestration: orchestrationSummary, subtasks: result.subtasks, traceTree: result.traceTree, conflicts: result.conflicts, evidence: result.evidence };
+          ? { reason: 'aborted', usage: result.usage, orchestration: orchestrationSummary, ...lineageExtra, ...swarmExtra }
+          : { phase: 'orchestration', error, steps: result.steps, usage: result.usage, orchestration: orchestrationSummary, subtasks: result.subtasks, traceTree: result.traceTree, conflicts: result.conflicts, evidence: result.evidence, ...lineageExtra, ...swarmExtra };
       emitEvent(taskId, terminalType, terminalData);
       observedTypes.push(terminalType);
       const finalResult = {
@@ -536,6 +538,8 @@ async function executeTask({ taskId, task, context, previous, orchestration }) {
         conflicts: result.conflicts,
         evidence: result.evidence,
         orchestration: orchestrationSummary,
+        ...(result.lineage ? { lineage: result.lineage } : {}),
+        ...(result.swarm ? { swarm: result.swarm } : {}),
         ...(previous ? { resumedFrom: previous.id } : {}),
       };
       upsertTaskRecord(taskId, {

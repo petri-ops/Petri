@@ -13,6 +13,10 @@ export const TASK_ORCHESTRATION_FEATURE = 'task_orchestration';
 export const ORCHESTRATION_HARD_LIMITS = Object.freeze({ maxSubagents: 8, maxConcurrency: 2 });
 export const ORCHESTRATION_DEFAULT_MODE = 'orchestrator-workers';
 export const ORCHESTRATION_DEFAULT_CONFLICT_POLICY = 'first';
+export const SWARM_MODE = 'swarm';
+export const SWARM_HARD_LIMITS = Object.freeze({ maxSubagents: 12, maxConcurrency: 3 });
+export const SWARM_DEFAULT_MAX_RETRIES = 1;
+export const SWARM_DEFAULT_MAX_DEPTH = 2;
 
 function orchestrationError(code, message, details = {}) {
   const error = new Error(message || code);
@@ -34,9 +38,17 @@ export function normalizeProtocolOrchestration(raw, options = {}) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     throw orchestrationError('invalid_orchestration_spec', 'orchestration must be an object');
   }
+  if (raw.swarm !== undefined && (!raw.swarm || typeof raw.swarm !== 'object' || Array.isArray(raw.swarm))) {
+    throw orchestrationError('invalid_orchestration_spec', 'orchestration.swarm must be an object');
+  }
+  const swarmRequested = raw.mode === SWARM_MODE || raw.swarm !== undefined;
+  if (swarmRequested && raw.swarm !== undefined && raw.mode !== undefined && raw.mode !== SWARM_MODE) {
+    throw orchestrationError('invalid_orchestration_spec', 'swarm configuration requires mode="swarm"', { mode: raw.mode });
+  }
+  const baseHardLimits = swarmRequested ? SWARM_HARD_LIMITS : ORCHESTRATION_HARD_LIMITS;
   const hardLimits = options.hardLimits && typeof options.hardLimits === 'object'
-    ? { ...ORCHESTRATION_HARD_LIMITS, ...options.hardLimits }
-    : ORCHESTRATION_HARD_LIMITS;
+    ? { ...baseHardLimits, ...options.hardLimits }
+    : baseHardLimits;
   const parentPermissions = Array.isArray(options.parentPermissions) ? options.parentPermissions.map(String) : [];
   const parentMaxStepsRaw = Number(options.parentMaxSteps);
   const parentMaxSteps = Number.isInteger(parentMaxStepsRaw) && parentMaxStepsRaw > 0 ? parentMaxStepsRaw : 8;
@@ -74,12 +86,35 @@ export function normalizeProtocolOrchestration(raw, options = {}) {
 
   const normalized = {
     ...raw,
-    mode: raw.mode === undefined ? ORCHESTRATION_DEFAULT_MODE : raw.mode,
+    mode: swarmRequested ? SWARM_MODE : (raw.mode === undefined ? ORCHESTRATION_DEFAULT_MODE : raw.mode),
     conflictPolicy: raw.conflictPolicy === undefined ? ORCHESTRATION_DEFAULT_CONFLICT_POLICY : raw.conflictPolicy,
     maxSubagents,
     maxConcurrency,
   };
   if (subtasks !== undefined) normalized.subtasks = subtasks;
+  if (swarmRequested && raw.swarm !== undefined) {
+    const swarmInput = { ...raw.swarm };
+    if (swarmInput.roles !== undefined) {
+      if (!Array.isArray(swarmInput.roles)) throw orchestrationError('invalid_orchestration_spec', 'swarm.roles must be an array');
+      swarmInput.roles = swarmInput.roles.map((role) => {
+        if (!role || typeof role !== 'object' || Array.isArray(role)) return role;
+        const nextRole = { ...role };
+        if (nextRole.permissions !== undefined) {
+          if (!Array.isArray(nextRole.permissions)) {
+            throw orchestrationError('invalid_orchestration_spec', 'swarm role permissions must be an array');
+          }
+          nextRole.permissions = intersectTaskPermissions(parentPermissions, nextRole.permissions);
+        }
+        if (nextRole.maxSteps !== undefined) {
+          const parsedSteps = Number(nextRole.maxSteps);
+          if (Number.isInteger(parsedSteps) && parsedSteps > 0) nextRole.maxSteps = Math.min(parsedSteps, parentMaxSteps);
+          else delete nextRole.maxSteps;
+        }
+        return nextRole;
+      });
+    }
+    normalized.swarm = swarmInput;
+  }
   return normalized;
 }
 

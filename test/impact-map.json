@@ -12116,6 +12116,33 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "orch-2-swarm",
+      "note": "ORCH-2：Q5 路线 A swarm 扩展（Task API mode=swarm / payload.orchestration 组合；运行期动态 spawn / 角色 / 权限交集 / 重试 / 预算 12·3 硬上限 / 深度终止 / 取消 / 血缘 + 协议 E2E；不改 v1 schema/不新增协议事件）。",
+      "patterns": [
+        "core/packages/kernel/orchestration/swarm.js",
+        "core/packages/kernel/orchestration/swarm-spec.js",
+        "core/packages/kernel/orchestration/task-api.js",
+        "core/packages/kernel/orchestration/index.js",
+        "scripts/kernel-protocol-orchestration.mjs",
+        "scripts/kernel-protocol-loopback-server.mjs",
+        "test/orch-2-swarm.test.mjs",
+        "test/orch-1-protocol-orchestration.test.mjs",
+        "docs/orch-2-swarm-adr-2026-12-15.md",
+        "docs/orch-2-swarm-extension-2026-12-15.md",
+        "acceptance/orch-2-swarm-2026-12-15/**"
+      ],
+      "tests": [
+        "test/orch-2-swarm.test.mjs",
+        "test/orch-1-protocol-orchestration.test.mjs",
+        "test/agent-kernel-sdk-s2.test.mjs",
+        "test/agent-kernel-sdk-s5.test.mjs",
+        "test/kernel-protocol-loopback.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

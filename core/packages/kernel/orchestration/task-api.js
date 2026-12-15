@@ -5,6 +5,7 @@ const { portError } = require('../ports/errors');
 const { normalizeOrchestratorConfig, assertOrchestrator } = require('../ports/orchestrator');
 const { assertChildPermission } = require('../ports/policy');
 const { redactSensitiveValue } = require('../lib/redaction');
+const { isSwarmOrchestration, runSwarmOrchestration } = require('./swarm.js');
 
 const ORCHESTRATION_MODES = Object.freeze([
   'chain',
@@ -316,6 +317,16 @@ function createTaskApi({ runAgentTask, orchestratorConfig = true, orchestratorIm
   }
   async function runTask(task, options = {}) {
     if (!task || typeof task !== 'object') throw portError('invalid_task', 'Task must be an object');
+    const orchestration = task.orchestration;
+    const swarmRequested = Boolean(orchestration && typeof orchestration === 'object' && !Array.isArray(orchestration) && isSwarmOrchestration(orchestration));
+    if (swarmRequested) {
+      if (!config.enabled) {
+        const { orchestration: _orchestration, ...singleTask } = task;
+        return runAgentTask({ ...options, task: singleTask });
+      }
+      if (custom) return custom.runTask(task, { ...options, orchestratorConfig: config });
+      return runSwarmOrchestration(runAgentTask, task, options);
+    }
     const hasOrchestration = Boolean(task.orchestration && Array.isArray(task.orchestration.subtasks) && task.orchestration.subtasks.length > 0);
     if (!config.enabled || !hasOrchestration) {
       if (!config.enabled && task.orchestration) {

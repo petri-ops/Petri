@@ -10,11 +10,48 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 712,
+    "documentCount": 714,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 694
+    "managedMarkdown": 696
   },
   "documents": [
+    {
+      "id": "ORCH-2-SWARM-ADR-2026-12-15",
+      "path": "docs/orch-2-swarm-adr-2026-12-15.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": false,
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "tags": [
+        "orch-2",
+        "swarm",
+        "adr",
+        "q5"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "ORCH-2 swarm ADR（Q5 路线 A）：能力/选项/决策/动态 spawn 指令/角色/预算 12·3/重试/终止/取消/血缘 + PROTO-2 候选清单 + 诚实边界。"
+    },
+    {
+      "id": "ORCH-2-SWARM-EXTENSION-2026-12-15",
+      "path": "docs/orch-2-swarm-extension-2026-12-15.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "orch-2-swarm-extension",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "IN_PROGRESS",
+      "tags": [
+        "orch-2",
+        "swarm",
+        "task-api",
+        "orchestration",
+        "governance"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 用户发令继续 ORCH-2 + 拍板 Q5 路线 A：先 ADR，在 payload.orchestration/Task API 组合内实现 swarm 扩展（动态子 Agent 生成/角色/重试/预算 12·3 硬上限/取消/血缘）；不改 v1 schema/不新增协议事件；实现/验收进行中。"
+    },
     {
       "id": "ORCH-1-PROTOCOL-TASK-ORCHESTRATION-2026-12-15",
       "path": "docs/orch-1-protocol-task-orchestration-2026-12-15.md",

@@ -400,7 +400,7 @@ test('ORCH-1 约束/工具/失败传播/超时/心跳/取消：硬上限、权�
 
       const badMode = await client.runTaskStream(
         { id: 'orch-bad-mode', goal: 'root', tools: [], permissions: [] },
-        { orchestration: { mode: 'swarm', subtasks: [{ id: 'a', goal: 'a' }] } },
+        { orchestration: { mode: 'swarm-bad', subtasks: [{ id: 'a', goal: 'a' }] } },
       );
       assert.equal(badMode.status, 'failed');
       assert.equal(badMode.error.code, 'invalid_orchestration_mode');
