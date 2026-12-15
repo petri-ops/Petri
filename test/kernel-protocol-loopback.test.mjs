@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -30,11 +30,11 @@ function freePort() {
   });
 }
 
-function startServer({ port, stateFile, token }) {
+function startServer({ port, stateFile, token, env = {} }) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [SERVER_SCRIPT, '--port', String(port), '--state-file', stateFile], {
       cwd: ROOT,
-      env: { ...process.env, KERNEL_PROTOCOL_TOKEN: token },
+      env: { ...process.env, KERNEL_PROTOCOL_TOKEN: token, ...env },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     let stdout = '';
@@ -139,6 +139,64 @@ function startDropProxy(targetPort) {
   });
 }
 
+function openRawSse(port, pathname, token) {
+  return new Promise((resolve, reject) => {
+    const req = http.request({
+      host: '127.0.0.1',
+      port,
+      path: pathname,
+      method: 'GET',
+      headers: { Accept: 'text/event-stream', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    }, (res) => {
+      let text = '';
+      let ended = false;
+      const waiters = new Set();
+      const notify = () => {
+        for (const waiter of [...waiters]) {
+          if (waiter.predicate(text) || (waiter.wantEnd && ended)) {
+            waiters.delete(waiter);
+            clearTimeout(waiter.timer);
+            waiter.resolve(text);
+          }
+        }
+      };
+      res.on('data', (chunk) => { text += chunk.toString('utf8'); notify(); });
+      res.on('end', () => { ended = true; notify(); });
+      res.on('error', () => { ended = true; notify(); });
+      resolve({
+        status: res.statusCode || 0,
+        text: () => text,
+        ended: () => ended,
+        waitFor(predicate, timeoutMs = 3000, wantEnd = false) {
+          if (predicate(text) || (wantEnd && ended)) return Promise.resolve(text);
+          return new Promise((ok, bad) => {
+            const waiter = {
+              predicate,
+              wantEnd,
+              resolve: ok,
+              timer: setTimeout(() => { waiters.delete(waiter); bad(new Error(`SSE wait timeout; text=${text.slice(0, 400)}`)); }, timeoutMs),
+            };
+            waiters.add(waiter);
+          });
+        },
+        close() { try { res.destroy(); } catch { /* ignore */ } try { req.destroy(); } catch { /* ignore */ } },
+      });
+    });
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+function parseSseEvents(text) {
+  const events = [];
+  for (const frame of text.split(/\n\n/)) {
+    const data = frame.split(/\r?\n/).filter((line) => line.startsWith('data:')).map((line) => line.slice(5).trimStart()).join('\n');
+    if (!data) continue;
+    try { events.push(JSON.parse(data)); } catch { /* ignore partial frame */ }
+  }
+  return events;
+}
+
 function rawHttp(port, method, pathname, { token = '', body = null } = {}) {
   return new Promise((resolve, reject) => {
     const payload = body == null ? null : Buffer.from(JSON.stringify(body), 'utf8');
@@ -163,6 +221,37 @@ function rawHttp(port, method, pathname, { token = '', body = null } = {}) {
   });
 }
 
+test('protocol server D4/D8/D9：provider 配置 fail-fast（仅 DeepSeek openai-compatible，无 fallback）', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-protocol-provider-'));
+  const stateFile = path.join(tmp, 'state.json');
+  const token = crypto.randomBytes(16).toString('hex');
+  const run = (env) => spawnSync(process.execPath, [SERVER_SCRIPT, '--port', '0', '--state-file', stateFile], {
+    cwd: ROOT,
+    env: { ...process.env, KERNEL_PROTOCOL_TOKEN: token, ...env },
+    encoding: 'utf8',
+    timeout: 5000,
+  });
+  try {
+    const missingKey = run({ KERNEL_PROTOCOL_MODEL_PROVIDER: 'openai-compatible', KERNEL_PROTOCOL_MODEL_BASE_URL: 'https://api.deepseek.com', KERNEL_PROTOCOL_MODEL: 'deepseek-flash', KERNEL_PROTOCOL_MODEL_API_KEY: '' });
+    assert.notEqual(missingKey.status, 0);
+    assert.ok(`${missingKey.stdout}${missingKey.stderr}`.includes('KERNEL_PROTOCOL_MODEL_API_KEY'), '缺 key 应 fail-fast 并提示变量名');
+    assert.equal(`${missingKey.stdout}${missingKey.stderr}`.includes(token), false);
+
+    const fallbackSecret = 'sk-test-secret-must-not-leak';
+    const rejectedHost = run({ KERNEL_PROTOCOL_MODEL_PROVIDER: 'openai-compatible', KERNEL_PROTOCOL_MODEL_BASE_URL: 'https://api.openai.com/v1', KERNEL_PROTOCOL_MODEL: 'gpt-test', KERNEL_PROTOCOL_MODEL_API_KEY: fallbackSecret });
+    assert.notEqual(rejectedHost.status, 0);
+    assert.ok(`${rejectedHost.stdout}${rejectedHost.stderr}`.includes('api.deepseek.com'));
+    assert.equal(`${rejectedHost.stdout}${rejectedHost.stderr}`.includes(fallbackSecret), false, '配置错误不得回显 key');
+
+    const rejectedProvider = run({ KERNEL_PROTOCOL_MODEL_PROVIDER: 'anthropic', KERNEL_PROTOCOL_MODEL_API_KEY: fallbackSecret });
+    assert.notEqual(rejectedProvider.status, 0);
+    assert.ok(`${rejectedProvider.stdout}${rejectedProvider.stderr}`.includes('unsupported KERNEL_PROTOCOL_MODEL_PROVIDER'));
+    assert.equal(`${rejectedProvider.stdout}${rejectedProvider.stderr}`.includes(fallbackSecret), false);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
 test('protocol v1 本地回环 E2E：独立 server 进程 + petri-server 网络 client（鉴权/事件/tool_call/重启/重连）', { timeout: 60000 }, async () => {
   const clientSource = fs.readFileSync(CLIENT_PATH, 'utf8');
   assert.equal(clientSource.includes('packages/kernel'), false, 'petri-server protocol client 不得回落 require kernel');
@@ -171,8 +260,10 @@ test('protocol v1 本地回环 E2E：独立 server 进程 + petri-server 网络 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-protocol-loopback-'));
   const stateFile = path.join(tmp, 'state.json');
   const token = crypto.randomBytes(24).toString('hex');
+  const fakeModelKey = 'sk-fake-model-key-do-not-leak';
+  const serverEnv = { KERNEL_PROTOCOL_SSE_HEARTBEAT_MS: '50', KERNEL_PROTOCOL_MODEL_API_KEY: fakeModelKey };
   const port = await freePort();
-  let server = await startServer({ port, stateFile, token });
+  let server = await startServer({ port, stateFile, token, env: serverEnv });
   let proxy = null;
   try {
     const noToken = createKernelProtocolClient({ host: '127.0.0.1', port });
@@ -191,12 +282,24 @@ test('protocol v1 本地回环 E2E：独立 server 进程 + petri-server 网络 
     assert.equal(desc.kernel.name, '@petri/kernel');
     assert.equal(desc.kernel.contractVersion, 1);
     const caps = await client.capabilities();
-    for (const feature of ['protocol_auth', 'task_events', 'tool_call_callbacks', 'state_persistence', 'reconnect']) {
+    for (const feature of ['protocol_auth', 'task_events', 'tool_call_callbacks', 'state_persistence', 'reconnect', 'healthz', 'sse_heartbeat', 'tool_callback_policy', 'tool_callback_idempotency']) {
       assert.ok(caps.features.includes(feature), `capabilities 缺 ${feature}`);
     }
 
+    const health = await rawHttp(port, 'GET', '/healthz');
+    assert.equal(health.status, 200);
+    assert.equal(health.json.ok, true);
+    assert.equal(health.json.protocolVersion, 1);
+    assert.equal(health.json.service, 'petri-kernel-protocol');
+    assert.equal(health.json.stateFileOk, true);
+    assert.equal(health.json.provider.type, 'mock');
+    assert.equal(health.json.heartbeatMs, 50);
+    assert.equal(health.text.includes(token), false);
+    assert.equal(health.text.includes(fakeModelKey), false);
+
     const observedTypes = [];
     let localToolCalls = 0;
+    let echoMeta = null;
     const run = await client.runTaskWithEvents({
       id: 't1',
       goal: 'loopback-echo',
@@ -204,8 +307,9 @@ test('protocol v1 本地回环 E2E：独立 server 进程 + petri-server 网络 
       permissions: ['read', 'write'],
     }, {
       tools: {
-        echo: async (args) => {
+        echo: async (args, meta) => {
           localToolCalls += 1;
+          echoMeta = meta;
           return { ok: true, data: { echoed: args.text } };
         },
       },
@@ -220,6 +324,78 @@ test('protocol v1 本地回环 E2E：独立 server 进程 + petri-server 网络 
     }
     assert.deepEqual(observedTypes, run.events.map((event) => event.type));
     assert.equal(run.events.filter((event) => event.type === 'tool_call').length, 1);
+    const toolCallEvent = run.events.find((event) => event.type === 'tool_call');
+    assert.match(toolCallEvent.data.idempotencyKey, /^[0-9a-f]{64}$/);
+    assert.equal(toolCallEvent.data.permissions.required, 'read');
+    assert.ok(toolCallEvent.data.permissions.granted.includes('write'));
+    assert.equal(toolCallEvent.data.timeoutMs, 60000);
+    assert.equal(typeof toolCallEvent.data.expiresAt, 'string');
+    assert.equal(echoMeta.idempotencyKey, toolCallEvent.data.idempotencyKey);
+    assert.equal(echoMeta.permissions.required, 'read');
+    assert.equal(echoMeta.timeoutMs, 60000);
+
+    let deniedCalls = 0;
+    const deniedRun = await client.runTaskWithEvents({
+      id: 't_permission_denied',
+      goal: 'permission-denied',
+      tools: ['echo'],
+      permissions: ['write'],
+    }, {
+      tools: { echo: async () => { deniedCalls += 1; return { ok: true, data: { echoed: 'should-not-run' } }; } },
+    });
+    assert.equal(deniedCalls, 0, '缺 capability 不得触发宿主 tool callback');
+    assert.equal(deniedRun.status, 'completed');
+    assert.ok(deniedRun.output.includes('tool-denied:permission-denied'));
+    assert.ok(deniedRun.events.some((event) => event.type === 'tool_denied'));
+    assert.equal(deniedRun.events.some((event) => event.type === 'tool_call'), false);
+
+    let timeoutCalls = 0;
+    const timeoutRun = await client.runTaskWithEvents({
+      id: 't_tool_timeout',
+      goal: 'timeout-goal',
+      tools: ['echo'],
+      permissions: ['read', 'write'],
+    }, {
+      tools: {
+        echo: async () => {
+          timeoutCalls += 1;
+          await new Promise((resolve) => setTimeout(resolve, 250));
+          return { ok: true, data: { echoed: 'too-late' } };
+        },
+      },
+      toolTimeoutMs: 80,
+    });
+    assert.equal(timeoutCalls, 1);
+    assert.equal(timeoutRun.status, 'completed');
+    const timeoutResultEvent = timeoutRun.events.find((event) => event.type === 'tool_result');
+    assert.ok(timeoutResultEvent);
+    assert.equal(timeoutResultEvent.data.ok, false);
+    assert.equal(timeoutResultEvent.data.error, 'tool_timeout');
+    assert.ok(timeoutRun.output.includes('tool-denied:timeout-goal'));
+
+    const hbAccepted = await rawHttp(port, 'POST', '/protocol/v1/rpc', {
+      token,
+      body: { protocolVersion: 1, id: 'hb-run', kind: 'run_task', payload: { task: { id: 't_heartbeat', goal: 'heartbeat', tools: ['echo'], permissions: ['read', 'write'] }, context: { async: true } } },
+    });
+    assert.equal(hbAccepted.status, 200);
+    const hbSse = await openRawSse(port, '/protocol/v1/events?taskId=t_heartbeat&after=0', token);
+    assert.equal(hbSse.status, 200);
+    const hbText = await hbSse.waitFor((text) => text.includes(': heartbeat') && text.includes('"type":"tool_call"'), 3000);
+    assert.ok(hbText.includes(': heartbeat'), 'SSE 应发送心跳注释帧');
+    const hbToolCall = parseSseEvents(hbText).find((event) => event.type === 'tool_call');
+    assert.ok(hbToolCall && hbToolCall.data.callId);
+    const hbIdem = hbToolCall.data.idempotencyKey;
+    const hbResult = await rawHttp(port, 'POST', '/protocol/v1/tool-result', { token, body: { protocolVersion: 1, taskId: 't_heartbeat', callId: hbToolCall.data.callId, idempotencyKey: hbIdem, result: { ok: true, data: { echoed: 'hb' } } } });
+    assert.equal(hbResult.status, 200);
+    const hbDuplicate = await rawHttp(port, 'POST', '/protocol/v1/tool-result', { token, body: { protocolVersion: 1, taskId: 't_heartbeat', callId: hbToolCall.data.callId, idempotencyKey: hbIdem, result: { ok: true, data: { echoed: 'hb' } } } });
+    assert.equal(hbDuplicate.status, 200);
+    assert.equal(hbDuplicate.json.result.duplicate, true);
+    const hbMismatch = await rawHttp(port, 'POST', '/protocol/v1/tool-result', { token, body: { protocolVersion: 1, taskId: 't_heartbeat', callId: hbToolCall.data.callId, idempotencyKey: 'wrong-key', result: { ok: true, data: {} } } });
+    assert.equal(hbMismatch.status, 409);
+    assert.equal(hbMismatch.json.error.code, 'tool_call_idempotency_mismatch');
+    const hbFinal = await hbSse.waitFor((text) => text.includes('task_completed'), 3000, true);
+    assert.ok(hbFinal.includes('task_completed'));
+    hbSse.close();
 
     const exported = await client.exportState();
     assert.equal(exported.schemaVersion, 1);
@@ -229,15 +405,18 @@ test('protocol v1 本地回环 E2E：独立 server 进程 + petri-server 网络 
     assert.equal(t1.status, 'completed');
     assert.equal(t1.output, 'tool:loopback-echo');
     assert.equal(JSON.stringify(exported).includes(token), false, 'state 不得包含 token');
+    assert.equal(JSON.stringify(exported).includes(fakeModelKey), false, 'state 不得包含模型 key');
 
     const logsBeforeRestart = server.logs();
     assert.equal(`${logsBeforeRestart.stdout}${logsBeforeRestart.stderr}`.includes(token), false, 'server 日志不得打印 token');
+    assert.equal(`${logsBeforeRestart.stdout}${logsBeforeRestart.stderr}`.includes(fakeModelKey), false, 'server 日志不得打印模型 key');
     const stateBeforeRestart = fs.readFileSync(stateFile, 'utf8');
     assert.equal(stateBeforeRestart.includes(token), false, 'stateFile 不得落盘 token');
+    assert.equal(stateBeforeRestart.includes(fakeModelKey), false, 'stateFile 不得落盘模型 key');
     assert.ok(stateBeforeRestart.includes('t1'));
 
     await stopServer(server);
-    server = await startServer({ port, stateFile, token });
+    server = await startServer({ port, stateFile, token, env: serverEnv });
     const clientAfterRestart = createKernelProtocolClient({ host: '127.0.0.1', port, token });
     const exportedAfterRestart = await clientAfterRestart.exportState();
     const restored = exportedAfterRestart.data.tasks.find((task) => task.id === 't1');
@@ -292,8 +471,10 @@ test('protocol v1 本地回环 E2E：独立 server 进程 + petri-server 网络 
 
     const logsAfter = server.logs();
     assert.equal(`${logsAfter.stdout}${logsAfter.stderr}`.includes(token), false, 'server 日志不得打印 token');
+    assert.equal(`${logsAfter.stdout}${logsAfter.stderr}`.includes(fakeModelKey), false, 'server 日志不得打印模型 key');
     const stateAfter = fs.readFileSync(stateFile, 'utf8');
     assert.equal(stateAfter.includes(token), false, 'stateFile 重启后仍不得包含 token');
+    assert.equal(stateAfter.includes(fakeModelKey), false, 'stateFile 重启后仍不得包含模型 key');
   } finally {
     if (proxy) await proxy.close();
     if (server) await stopServer(server);

@@ -8,7 +8,9 @@
  * Authorization: Bearer 鉴权（token 仅驻内存，不落盘/不打印/不写入错误消息）。
  */
 
+const fs = require('fs');
 const http = require('http');
+const https = require('https');
 
 const PROTOCOL_VERSION = 1;
 const PROTOCOL_KINDS = new Set(['describe', 'capabilities', 'run_task', 'export_state', 'import_state']);
@@ -28,6 +30,10 @@ function createKernelProtocolClient(options = {}) {
   const protocolVersion = options.protocolVersion === undefined ? PROTOCOL_VERSION : options.protocolVersion;
   const requestTimeoutMs = Number.isFinite(Number(options.requestTimeoutMs)) ? Number(options.requestTimeoutMs) : 60000;
   const defaultReconnect = options.reconnect && typeof options.reconnect === 'object' ? options.reconnect : {};
+  const useTls = options.tls === true || options.transport === 'https' || options.protocol === 'https:';
+  const tlsServername = options.servername ? String(options.servername) : '';
+  const tlsCa = options.ca;
+  const tlsRejectUnauthorized = options.rejectUnauthorized === undefined ? true : Boolean(options.rejectUnauthorized);
   if (!Number.isInteger(port) || port <= 0 || port > 65535) {
     throw protocolError('invalid_protocol_endpoint', 'Kernel protocol client requires a valid TCP port');
   }
@@ -42,6 +48,20 @@ function createKernelProtocolClient(options = {}) {
     return token ? { ...extra, Authorization: `Bearer ${token}` } : { ...extra };
   }
 
+  function requestOptions(method, pathname, headers) {
+    const request = { host, port, path: pathname, method, headers };
+    if (useTls) {
+      request.rejectUnauthorized = tlsRejectUnauthorized;
+      if (tlsServername) request.servername = tlsServername;
+      if (tlsCa !== undefined) request.ca = tlsCa;
+    }
+    return request;
+  }
+
+  function requestTransport() {
+    return useTls ? https : http;
+  }
+
   function httpJson(method, pathname, body) {
     return new Promise((resolve, reject) => {
       const payload = body === undefined ? null : Buffer.from(JSON.stringify(body), 'utf8');
@@ -49,7 +69,7 @@ function createKernelProtocolClient(options = {}) {
         Accept: 'application/json',
         ...(payload ? { 'Content-Type': 'application/json', 'Content-Length': payload.length } : {}),
       });
-      const req = http.request({ host, port, path: pathname, method, headers }, (res) => {
+      const req = requestTransport().request(requestOptions(method, pathname, headers), (res) => {
         const chunks = [];
         res.on('data', (chunk) => chunks.push(chunk));
         res.on('end', () => {
@@ -96,7 +116,7 @@ function createKernelProtocolClient(options = {}) {
     return json.result;
   }
 
-  async function postToolResult(taskId, callId, result) {
+  async function postToolResult(taskId, callId, result, idempotencyKey) {
     let lastError = null;
     for (let attempt = 0; attempt < 3; attempt += 1) {
       try {
@@ -104,6 +124,7 @@ function createKernelProtocolClient(options = {}) {
           protocolVersion,
           taskId,
           callId,
+          ...(idempotencyKey ? { idempotencyKey } : {}),
           result,
         });
         if (status === 401) throw protocolError('unauthorized', sanitize((json && json.error && json.error.message) || 'unauthorized'));
@@ -113,7 +134,7 @@ function createKernelProtocolClient(options = {}) {
         throw protocolError(code, sanitize(message), { status });
       } catch (error) {
         lastError = error;
-        if (error && (error.code === 'unauthorized' || error.code === 'tool_call_not_found' || error.code === 'tool_call_task_mismatch')) throw error;
+        if (error && (error.code === 'unauthorized' || error.code === 'tool_call_not_found' || error.code === 'tool_call_task_mismatch' || error.code === 'tool_call_idempotency_mismatch')) throw error;
         if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 30 * (attempt + 1)));
       }
     }
@@ -123,13 +144,7 @@ function createKernelProtocolClient(options = {}) {
   function openSseResponse(taskId, afterSeq) {
     return new Promise((resolve, reject) => {
       const pathname = `/protocol/v1/events?taskId=${encodeURIComponent(taskId)}&after=${encodeURIComponent(String(afterSeq))}`;
-      const req = http.request({
-        host,
-        port,
-        path: pathname,
-        method: 'GET',
-        headers: authHeaders({ Accept: 'text/event-stream' }),
-      }, (res) => {
+      const req = requestTransport().request(requestOptions('GET', pathname, authHeaders({ Accept: 'text/event-stream' })), (res) => {
         req.setTimeout(0);
         resolve({ req, res });
       });
@@ -150,6 +165,10 @@ function createKernelProtocolClient(options = {}) {
   async function runTaskWithEvents(task, options = {}) {
     if (!task || typeof task !== 'object' || Array.isArray(task)) throw protocolError('invalid_task_payload', 'runTaskWithEvents requires a task object');
     const toolCallbacks = new Map(Object.entries(options.tools || {}));
+    const idempotencyStore = options.idempotencyStore && typeof options.idempotencyStore.get === 'function' && typeof options.idempotencyStore.set === 'function'
+      ? options.idempotencyStore
+      : null;
+    const toolCallbackTimeoutCap = Number.isInteger(options.toolTimeoutMs) && options.toolTimeoutMs > 0 ? options.toolTimeoutMs : null;
     const context = { ...(options.context && typeof options.context === 'object' ? options.context : {}), async: true };
     const accepted = await rpc('run_task', { task, context });
     const taskId = String(accepted && accepted.taskId ? accepted.taskId : task.id || '');
@@ -173,27 +192,79 @@ function createKernelProtocolClient(options = {}) {
     let onEvent = typeof options.onEvent === 'function' ? options.onEvent : null;
     const signal = options.signal || null;
 
+    async function loadStoredToolResult(storeKey) {
+      if (toolResults.has(storeKey)) return toolResults.get(storeKey);
+      if (!idempotencyStore) return null;
+      try {
+        const stored = await idempotencyStore.get(`${taskId}:${storeKey}`);
+        if (stored && typeof stored === 'object') {
+          toolResults.set(storeKey, stored);
+          return stored;
+        }
+      } catch { /* store failures must not break task execution */ }
+      return null;
+    }
+
+    async function rememberToolResult(idempotencyKey, callId, result) {
+      toolResults.set(callId, result);
+      toolResults.set(idempotencyKey, result);
+      if (!idempotencyStore) return;
+      try { await idempotencyStore.set(`${taskId}:${idempotencyKey}`, result); } catch { /* best effort */ }
+    }
+
+    async function invokeToolCallback(fn, args, meta, timeoutMs) {
+      const controller = new AbortController();
+      let timer = null;
+      const timeoutPromise = new Promise((_, reject) => {
+        timer = setTimeout(() => {
+          controller.abort();
+          const error = protocolError('tool_timeout', `Tool callback timed out after ${timeoutMs}ms`);
+          reject(error);
+        }, timeoutMs);
+        if (typeof timer.unref === 'function') timer.unref();
+      });
+      try {
+        const invocation = Promise.resolve().then(() => fn(args, { ...meta, timeoutMs, signal: controller.signal }));
+        return await Promise.race([invocation, timeoutPromise]);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
     async function handleToolCall(event) {
       const data = event && event.data && typeof event.data === 'object' ? event.data : {};
       const callId = String(data.callId || '');
       if (!callId || postedCalls.has(callId)) return;
-      let result = toolResults.get(callId);
+      const idempotencyKey = String(data.idempotencyKey || callId);
+      const permissionInfo = data.permissions && typeof data.permissions === 'object' ? data.permissions : null;
+      let result = toolResults.get(callId) || await loadStoredToolResult(idempotencyKey);
       if (!result) {
         const toolName = String(data.tool || '');
         const fn = toolCallbacks.get(toolName);
-        if (typeof fn !== 'function') {
+        const required = permissionInfo && typeof permissionInfo.required === 'string' ? permissionInfo.required : null;
+        const granted = permissionInfo && Array.isArray(permissionInfo.granted) ? permissionInfo.granted.map(String) : null;
+        if (required && Array.isArray(granted) && !granted.includes(required) && !granted.includes('*')) {
+          result = { ok: false, error: 'tool_permission_denied', message: `Host callback lacks permission: ${required}` };
+        } else if (typeof fn !== 'function') {
           result = { ok: false, error: 'tool_not_available', message: `No local tool callback registered for ${toolName}` };
         } else {
+          const eventTimeoutMs = Number.isInteger(data.timeoutMs) && data.timeoutMs > 0 ? data.timeoutMs : 60000;
+          const timeoutMs = toolCallbackTimeoutCap ? Math.min(eventTimeoutMs, toolCallbackTimeoutCap) : eventTimeoutMs;
+          const meta = { taskId, callId, idempotencyKey, permissions: permissionInfo, timeoutMs };
           try {
-            const raw = await fn(data.arguments && typeof data.arguments === 'object' ? data.arguments : {}, { taskId, callId });
+            const raw = await invokeToolCallback(fn, data.arguments && typeof data.arguments === 'object' ? data.arguments : {}, meta, timeoutMs);
             result = raw && typeof raw === 'object' ? raw : { ok: false, error: 'invalid_tool_result' };
           } catch (error) {
-            result = { ok: false, error: 'tool_execution_failed', message: sanitize(error && error.message ? error.message : error) };
+            if (error && error.code === 'tool_timeout') {
+              result = { ok: false, error: 'tool_timeout', message: `Tool callback timed out after ${timeoutMs}ms` };
+            } else {
+              result = { ok: false, error: 'tool_execution_failed', message: sanitize(error && error.message ? error.message : error) };
+            }
           }
         }
-        toolResults.set(callId, result);
+        await rememberToolResult(idempotencyKey, callId, result);
       }
-      await postToolResult(taskId, callId, result);
+      await postToolResult(taskId, callId, result, idempotencyKey);
       postedCalls.add(callId);
     }
 
@@ -324,7 +395,11 @@ function createKernelProtocolClientFromEnv(env = process.env) {
   if (!Number.isInteger(port) || port <= 0) {
     throw protocolError('kernel_protocol_not_configured', 'KERNEL_PROTOCOL_PORT is required (no in-process kernel fallback)');
   }
-  return createKernelProtocolClient({ host, port, token });
+  const tls = env.KERNEL_PROTOCOL_TLS === '1' || env.KERNEL_PROTOCOL_TLS === 'true';
+  const servername = String(env.KERNEL_PROTOCOL_TLS_SERVERNAME || '');
+  const caFile = String(env.KERNEL_PROTOCOL_CA_FILE || '');
+  const ca = caFile ? fs.readFileSync(caFile, 'utf8') : undefined;
+  return createKernelProtocolClient({ host, port, token, tls, servername: servername || undefined, ca });
 }
 
 module.exports = {

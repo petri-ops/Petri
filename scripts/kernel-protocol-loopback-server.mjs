@@ -23,6 +23,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const kernel = require(path.join(ROOT, 'core/packages/kernel/index.js'));
 const { atomicWriteJson } = require(path.join(ROOT, 'core/packages/std/atomic-file.js'));
+const { createOpenAICompatibleProvider } = require(path.join(ROOT, 'core/packages/kernel-cli/adapters/openai-compatible.js'));
 
 function parseArgs(argv) {
   const args = {};
@@ -55,6 +56,27 @@ if (!token) {
   console.error('[protocol-server] KERNEL_PROTOCOL_TOKEN is required (value not printed)');
   process.exit(1);
 }
+const modelApiKeyEnv = String(process.env.KERNEL_PROTOCOL_MODEL_API_KEY || '');
+const redactionSecrets = [token, modelApiKeyEnv].filter(Boolean);
+function sanitizeSensitive(value) {
+  let text = String(value == null ? '' : value);
+  for (const secret of redactionSecrets) text = text.split(secret).join('[REDACTED]');
+  text = text.replace(/\bBearer\s+[A-Za-z0-9._~+/=-]+/gi, 'Bearer [REDACTED]');
+  text = text.replace(/\bsk-[A-Za-z0-9_-]{8,}\b/g, '[REDACTED]');
+  return text;
+}
+function positiveIntEnv(name, fallback, min) {
+  const raw = process.env[name];
+  if (raw === undefined || raw === '') return fallback;
+  const parsed = Number.parseInt(String(raw), 10);
+  if (!Number.isFinite(parsed) || parsed < min) return fallback;
+  return parsed;
+}
+const toolTimeoutMs = positiveIntEnv('KERNEL_PROTOCOL_TOOL_TIMEOUT_MS', 60000, 10);
+const sseHeartbeatMs = positiveIntEnv('KERNEL_PROTOCOL_SSE_HEARTBEAT_MS', 15000, 10);
+const eventRetentionDays = positiveIntEnv('KERNEL_PROTOCOL_EVENT_RETENTION_DAYS', 30, 0);
+const modelTimeoutMs = positiveIntEnv('KERNEL_PROTOCOL_MODEL_TIMEOUT_MS', 60000, 1000);
+const TOOL_CALLBACK_TRANSPORT_GRACE_MS = 1000;
 if (!Number.isInteger(port) || port < 0 || port > 65535) {
   console.error('[protocol-server] invalid --port');
   process.exit(1);
@@ -63,6 +85,52 @@ if (!['127.0.0.1', 'localhost', '::1'].includes(host) && process.env.KERNEL_PROT
   console.error('[protocol-server] non-loopback host blocked (local loopback only)');
   process.exit(1);
 }
+
+function createFetchWithTimeout(timeoutMs) {
+  return (url, init = {}) => {
+    const timeoutSignal = AbortSignal.timeout(timeoutMs);
+    const signal = init.signal ? AbortSignal.any([init.signal, timeoutSignal]) : timeoutSignal;
+    return fetch(url, { ...init, signal });
+  };
+}
+
+function createConfiguredModelProvider() {
+  const type = String(process.env.KERNEL_PROTOCOL_MODEL_PROVIDER || 'mock').trim().toLowerCase();
+  if (type === 'mock') {
+    return { meta: { type: 'mock', model: 'loopback-mock' }, provider: createMockModelProvider() };
+  }
+  if (type !== 'openai-compatible') {
+    throw new Error(`unsupported KERNEL_PROTOCOL_MODEL_PROVIDER=${type} (only mock or openai-compatible; OpenAI/Anthropic fallback disabled)`);
+  }
+  const baseUrlRaw = String(process.env.KERNEL_PROTOCOL_MODEL_BASE_URL || '').trim();
+  const model = String(process.env.KERNEL_PROTOCOL_MODEL || '').trim();
+  const apiKey = modelApiKeyEnv.trim();
+  if (!baseUrlRaw) throw new Error('KERNEL_PROTOCOL_MODEL_BASE_URL is required for openai-compatible provider');
+  if (!model) throw new Error('KERNEL_PROTOCOL_MODEL is required for openai-compatible provider');
+  if (!apiKey) throw new Error('KERNEL_PROTOCOL_MODEL_API_KEY is required for openai-compatible provider');
+  let parsedUrl;
+  try { parsedUrl = new URL(baseUrlRaw); } catch { throw new Error('KERNEL_PROTOCOL_MODEL_BASE_URL must be a valid https URL'); }
+  if (parsedUrl.protocol !== 'https:' || parsedUrl.hostname !== 'api.deepseek.com' || !['', '/'].includes(parsedUrl.pathname) || parsedUrl.search || parsedUrl.hash) {
+    throw new Error('KERNEL_PROTOCOL_MODEL_BASE_URL must be https://api.deepseek.com (DeepSeek-only, no fallback)');
+  }
+  const provider = createOpenAICompatibleProvider({
+    id: 'deepseek-openai-compatible',
+    apiKey,
+    baseUrl: 'https://api.deepseek.com',
+    model,
+    fetchImpl: createFetchWithTimeout(modelTimeoutMs),
+  });
+  return { meta: { type: 'openai-compatible', model }, provider };
+}
+
+let providerConfig;
+try {
+  providerConfig = createConfiguredModelProvider();
+} catch (error) {
+  console.error('[protocol-server] model provider configuration invalid:', sanitizeSensitive(error && error.message ? error.message : error));
+  process.exit(1);
+}
+const { meta: providerMeta, provider: modelProviderInstance } = providerConfig;
 
 const TERMINAL_EVENT_TYPES = new Set(['task_completed', 'task_failed', 'task_cancelled']);
 let stateData = { sessions: [], tasks: [], checkpoints: [], memories: [], metadata: { protocolVersion: 1, server: 'kernel-protocol-loopback' } };
@@ -93,6 +161,30 @@ function persist() {
 
 loadState();
 
+function pruneExpiredEvents(now = Date.now()) {
+  if (!eventRetentionDays) return 0;
+  const cutoff = now - eventRetentionDays * 24 * 60 * 60 * 1000;
+  let removed = 0;
+  for (const [taskId, events] of [...eventLogs.entries()]) {
+    if (!events.length) continue;
+    const last = events[events.length - 1];
+    if (!TERMINAL_EVENT_TYPES.has(last.type)) continue;
+    const lastTs = Date.parse(String(last.ts || ''));
+    if (Number.isFinite(lastTs) && lastTs < cutoff) {
+      eventLogs.delete(taskId);
+      removed += 1;
+    }
+  }
+  if (removed > 0) persist();
+  return removed;
+}
+
+if (eventRetentionDays > 0) {
+  pruneExpiredEvents();
+  const pruneTimer = setInterval(() => { try { pruneExpiredEvents(); } catch { /* best effort */ } }, 60 * 60 * 1000);
+  if (typeof pruneTimer.unref === 'function') pruneTimer.unref();
+}
+
 function upsertTaskRecord(taskId, patch) {
   const now = new Date().toISOString();
   const idx = stateData.tasks.findIndex((item) => item && item.id === taskId);
@@ -112,6 +204,30 @@ const subscribers = new Map();
 
 function writeSseEvent(res, event) {
   res.write(`id: ${event.seq}\nevent: task_event\ndata: ${JSON.stringify(event)}\n\n`);
+}
+
+function writeSseHeartbeat(res) {
+  res.write(`: heartbeat ${Date.now()}\n\n`);
+}
+
+function stopSubscriberHeartbeat(sub) {
+  if (sub && sub.heartbeatTimer) {
+    clearInterval(sub.heartbeatTimer);
+    delete sub.heartbeatTimer;
+  }
+}
+
+function startSubscriberHeartbeat(sub) {
+  if (!sub || !sseHeartbeatMs || sub.heartbeatTimer) return;
+  try { writeSseHeartbeat(sub.res); } catch { return; }
+  sub.heartbeatTimer = setInterval(() => {
+    try {
+      writeSseHeartbeat(sub.res);
+    } catch {
+      stopSubscriberHeartbeat(sub);
+    }
+  }, sseHeartbeatMs);
+  if (typeof sub.heartbeatTimer.unref === 'function') sub.heartbeatTimer.unref();
 }
 
 function emitEvent(taskId, type, data) {
@@ -138,6 +254,7 @@ function emitEvent(taskId, type, data) {
         } catch { /* subscriber closed */ }
       }
       if (TERMINAL_EVENT_TYPES.has(event.type)) {
+        stopSubscriberHeartbeat(sub);
         try { sub.res.end(); } catch { /* already closed */ }
         subs.delete(sub);
       }
@@ -148,27 +265,49 @@ function emitEvent(taskId, type, data) {
 }
 
 const pendingToolCalls = new Map();
-const completedToolCalls = new Set();
+const completedToolCalls = new Map();
 let toolCallSeq = 0;
 
-function callHostTool(taskId, toolName, toolArgs) {
+function taskPermissions(task) {
+  return Array.isArray(task && task.permissions) ? [...new Set(task.permissions.map(String))] : [];
+}
+
+function capabilityAllowed(granted, required) {
+  return granted.includes('*') || granted.includes(required);
+}
+
+function callHostTool(taskId, toolName, toolArgs, policyMeta) {
   toolCallSeq += 1;
-  const callId = `call_${Date.now().toString(36)}_${toolCallSeq}`;
-  emitEvent(taskId, 'tool_call', { callId, tool: toolName, arguments: toolArgs && typeof toolArgs === 'object' ? toolArgs : {} });
+  const callId = `call_${Date.now().toString(36)}_${toolCallSeq}_${crypto.randomBytes(3).toString('hex')}`;
+  const idempotencyKey = crypto.createHash('sha256').update(`v1:${taskId}:${callId}`).digest('hex');
+  const timeoutMs = policyMeta && Number.isInteger(policyMeta.timeoutMs) ? policyMeta.timeoutMs : toolTimeoutMs;
+  const granted = policyMeta && Array.isArray(policyMeta.granted) ? policyMeta.granted.slice() : [];
+  const required = policyMeta && policyMeta.capability ? String(policyMeta.capability) : 'read';
+  const eventData = {
+    callId,
+    tool: toolName,
+    arguments: toolArgs && typeof toolArgs === 'object' ? toolArgs : {},
+    idempotencyKey,
+    permissions: { granted, required },
+    timeoutMs,
+    expiresAt: new Date(Date.now() + timeoutMs).toISOString(),
+  };
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       pendingToolCalls.delete(callId);
       const error = new Error('host tool callback timeout');
       error.code = 'host_tool_callback_timeout';
       reject(error);
-    }, Number.parseInt(String(process.env.KERNEL_PROTOCOL_TOOL_TIMEOUT_MS || '60000'), 10) || 60000);
+    }, timeoutMs + TOOL_CALLBACK_TRANSPORT_GRACE_MS);
     if (typeof timer.unref === 'function') timer.unref();
     pendingToolCalls.set(callId, {
       taskId,
+      callId,
+      idempotencyKey,
       resolve(result) {
         clearTimeout(timer);
         pendingToolCalls.delete(callId);
-        completedToolCalls.add(callId);
+        completedToolCalls.set(callId, { taskId, idempotencyKey });
         resolve(result);
       },
       reject(error) {
@@ -177,6 +316,7 @@ function callHostTool(taskId, toolName, toolArgs) {
         reject(error);
       },
     });
+    emitEvent(taskId, 'tool_call', eventData);
   });
 }
 
@@ -214,7 +354,7 @@ function createMockModelProvider() {
   };
 }
 
-function createLoopbackToolRegistry(taskId) {
+function createLoopbackToolRegistry(taskId, grantedPermissions) {
   const echoDescriptor = {
     name: 'echo',
     description: 'Loopback host echo tool',
@@ -233,12 +373,17 @@ function createLoopbackToolRegistry(taskId) {
     getTool: (name) => tools.get(name) || null,
     execute: async (name, toolArgs) => {
       if (!tools.has(name)) return { ok: false, error: 'tool_not_found' };
-      return callHostTool(taskId, name, toolArgs || {});
+      const required = String((echoDescriptor.contract && echoDescriptor.contract.capability) || 'read');
+      if (!capabilityAllowed(grantedPermissions, required)) {
+        return { ok: false, error: 'tool_permission_denied' };
+      }
+      return callHostTool(taskId, name, toolArgs || {}, { capability: required, granted: grantedPermissions, timeoutMs: toolTimeoutMs });
     },
   };
 }
 
 async function executeTask({ taskId, task, context, previous }) {
+  const grantedPermissions = taskPermissions(task);
   const events = {
     emit(event) {
       emitEvent(taskId, event && event.type ? event.type : 'task_event', event && event.payload ? event.payload : {});
@@ -247,9 +392,16 @@ async function executeTask({ taskId, task, context, previous }) {
   try {
     const result = await kernel.runtime.runAgentTask({
       task,
-      modelProvider: createMockModelProvider(),
-      toolRegistry: createLoopbackToolRegistry(taskId),
-      policy: { evaluate: () => ({ decision: 'allow', reason: 'loopback_allow' }) },
+      modelProvider: modelProviderInstance,
+      toolRegistry: createLoopbackToolRegistry(taskId, grantedPermissions),
+      policy: {
+        evaluate: ({ tool } = {}) => {
+          const required = String((tool && tool.contract && tool.contract.capability) || 'read');
+          return capabilityAllowed(grantedPermissions, required)
+            ? { decision: 'allow', reason: 'permission_granted' }
+            : { decision: 'deny', reason: `missing_permission:${required}` };
+        },
+      },
       events,
       config: {
         host: 'kernel-protocol-loopback',
@@ -279,8 +431,8 @@ async function executeTask({ taskId, task, context, previous }) {
     });
     return finalResult;
   } catch (error) {
-    const message = error && error.message ? error.message : String(error);
-    const code = error && error.code ? error.code : 'task_failed';
+    const message = sanitizeSensitive(error && error.message ? error.message : String(error));
+    const code = error && error.code ? String(error.code) : 'task_failed';
     emitEvent(taskId, 'task_failed', { phase: 'internal', error: { code, message } });
     const failed = {
       taskId,
@@ -343,13 +495,18 @@ const baseServer = kernel.sdk.createKernelServer({
   kernel,
   runTask: handleRunTask,
   stateStore,
-  features: ['protocol_auth', 'task_events', 'tool_call_callbacks', 'state_persistence', 'reconnect'],
+  features: ['protocol_auth', 'task_events', 'tool_call_callbacks', 'state_persistence', 'reconnect', 'healthz', 'sse_heartbeat', 'tool_callback_policy', 'tool_callback_idempotency'],
 });
 
 function safeEqual(a, b) {
   const ba = Buffer.from(String(a));
   const bb = Buffer.from(String(b));
   return ba.length === bb.length && crypto.timingSafeEqual(ba, bb);
+}
+
+function isLoopbackPeer(req) {
+  const address = String(req && req.socket && req.socket.remoteAddress ? req.socket.remoteAddress : '');
+  return address === '127.0.0.1' || address === '::1' || address === '::ffff:127.0.0.1';
 }
 
 function isAuthorized(req) {
@@ -401,6 +558,26 @@ function readJsonBody(req, limitBytes = 1024 * 1024) {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url || '/', `http://${host}`);
+    if (url.pathname === '/healthz' && req.method === 'GET') {
+      if (!isLoopbackPeer(req) && !isAuthorized(req)) return unauthorized(res);
+      let stateFileOk = true;
+      try {
+        if (fs.existsSync(stateFile)) fs.accessSync(stateFile, fs.constants.R_OK | fs.constants.W_OK);
+        else fs.accessSync(path.dirname(stateFile), fs.constants.W_OK);
+      } catch { stateFileOk = false; }
+      const healthy = stateFileOk;
+      return writeJson(res, healthy ? 200 : 503, {
+        protocolVersion: 1,
+        ok: healthy,
+        status: healthy ? 'ok' : 'degraded',
+        service: 'petri-kernel-protocol',
+        uptimeSec: Math.floor(process.uptime()),
+        stateFileOk,
+        provider: { type: providerMeta.type, model: providerMeta.model },
+        auth: 'bearer',
+        heartbeatMs: sseHeartbeatMs,
+      });
+    }
     if (url.pathname === '/protocol/v1/rpc' && req.method === 'POST') {
       if (!isAuthorized(req)) return unauthorized(res);
       let body;
@@ -454,7 +631,9 @@ const server = http.createServer(async (req, res) => {
         subscribers.set(taskId, subs);
       }
       subs.add(sub);
+      startSubscriberHeartbeat(sub);
       req.on('close', () => {
+        stopSubscriberHeartbeat(sub);
         const current = subscribers.get(taskId);
         if (!current) return;
         current.delete(sub);
@@ -472,9 +651,17 @@ const server = http.createServer(async (req, res) => {
       }
       const callId = String(body && body.callId ? body.callId : '');
       const taskId = body && body.taskId ? String(body.taskId) : '';
+      const idempotencyKey = body && body.idempotencyKey ? String(body.idempotencyKey) : '';
       const pending = pendingToolCalls.get(callId);
       if (!pending) {
-        if (completedToolCalls.has(callId)) {
+        const completed = completedToolCalls.get(callId);
+        if (completed) {
+          if (taskId && completed.taskId !== taskId) {
+            return writeJson(res, 409, { protocolVersion: 1, ok: false, error: { code: 'tool_call_task_mismatch', message: 'tool result taskId mismatch' } });
+          }
+          if (idempotencyKey && completed.idempotencyKey !== idempotencyKey) {
+            return writeJson(res, 409, { protocolVersion: 1, ok: false, error: { code: 'tool_call_idempotency_mismatch', message: 'tool result idempotencyKey mismatch' } });
+          }
           return writeJson(res, 200, { protocolVersion: 1, ok: true, result: { accepted: true, duplicate: true, callId } });
         }
         return writeJson(res, 404, { protocolVersion: 1, ok: false, error: { code: 'tool_call_not_found', message: `Unknown or expired tool call: ${callId}` } });
@@ -482,13 +669,16 @@ const server = http.createServer(async (req, res) => {
       if (taskId && pending.taskId !== taskId) {
         return writeJson(res, 409, { protocolVersion: 1, ok: false, error: { code: 'tool_call_task_mismatch', message: 'tool result taskId mismatch' } });
       }
+      if (idempotencyKey && pending.idempotencyKey !== idempotencyKey) {
+        return writeJson(res, 409, { protocolVersion: 1, ok: false, error: { code: 'tool_call_idempotency_mismatch', message: 'tool result idempotencyKey mismatch' } });
+      }
       const toolResult = body && body.result && typeof body.result === 'object' ? body.result : { ok: false, error: 'invalid_tool_result' };
       pending.resolve(toolResult);
       return writeJson(res, 200, { protocolVersion: 1, ok: true, result: { accepted: true, callId } });
     }
     return writeJson(res, 404, { protocolVersion: 1, ok: false, error: { code: 'not_found', message: 'Unknown endpoint' } });
   } catch (error) {
-    writeJson(res, 500, { protocolVersion: 1, ok: false, error: { code: error && error.code ? error.code : 'internal_error', message: error && error.message ? error.message : 'internal error' } });
+    writeJson(res, 500, { protocolVersion: 1, ok: false, error: { code: error && error.code ? error.code : 'internal_error', message: sanitizeSensitive(error && error.message ? error.message : 'internal error') } });
   }
 });
 
@@ -501,6 +691,7 @@ server.on('connection', (socket) => {
 function shutdown() {
   for (const subs of subscribers.values()) {
     for (const sub of subs) {
+      stopSubscriberHeartbeat(sub);
       try { sub.res.end(); } catch { /* closed */ }
     }
   }
@@ -523,5 +714,5 @@ server.on('error', (error) => {
 server.listen(port, host, () => {
   const address = server.address();
   const actualPort = address && typeof address === 'object' ? address.port : port;
-  console.log(JSON.stringify({ event: 'listening', host, port: actualPort, protocolVersion: 1, auth: 'bearer', stateFile }));
+  console.log(JSON.stringify({ event: 'listening', host, port: actualPort, protocolVersion: 1, auth: 'bearer', provider: providerMeta.type, model: providerMeta.model, heartbeatMs: sseHeartbeatMs, toolTimeoutMs, stateFile }));
 });
