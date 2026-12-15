@@ -185,7 +185,7 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
       { file: 'core/petri-server/helpers/loop-orchestrator/vision-cache.js', anchor: 43 },
       // UPG-P1-01 重锚 352→391（+39）：新增 checkpoint 透传字段 + 从 loop-orchestrator 迁入
       // _loopPersistPhase 实现（原 963 行巨型文件净零保持；纯搬运行为不变）。
-      { file: 'core/petri-server/helpers/loop-orchestrator/run-persistence.js', anchor: 391 },
+      { file: 'core/petri-server/helpers/loop-orchestrator/run-persistence.js', anchor: 20 }, // KERNEL-SDK-S6：实现迁入 core/packages/kernel-adapters/loop/run-persistence.js，旧路径薄 host binder
       { file: 'core/petri-server/helpers/loop-orchestrator/provider-turn.js', anchor: 300 },
       // UPG-P1-01：post-turn 401→444（+43）——Plan 缺口收集/失败解释/验收投票反馈
       // 委托 harness-integration，主文件仅新增薄调用与 checkpoint 透传；旧路径零变化。

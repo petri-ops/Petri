@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const kernel = require('../kernel/index.js');
 const { createOpenAICompatibleProvider } = require('./adapters/openai-compatible.js');
+const { createFileStorage, saveStoreData } = require('../kernel-adapters/storage/file-storage.js');
 
 const BOOLEAN_FLAGS = new Set(['auto-approve', 'auto-plan', 'json', 'no-orchestrator', 'protocol', 'trace', 'help']);
 
@@ -73,25 +74,6 @@ function writeOut(payload) {
   process.stdout.write(`${JSON.stringify(payload)}\n`);
 }
 
-function loadData(storePath) {
-  try {
-    const parsed = JSON.parse(fs.readFileSync(storePath, 'utf8'));
-    if (parsed && typeof parsed === 'object' && Array.isArray(parsed.tasks)) return kernel.state.normalizeStateData(parsed);
-  } catch (error) {
-    if (!error || error.code !== 'ENOENT') {
-      // 损坏/不可读的本地 store 按空状态起点继续（CLI 宿主边界，不阻断任务运行）
-    }
-  }
-  return kernel.state.normalizeStateData({});
-}
-
-function saveData(storePath, data) {
-  fs.mkdirSync(path.dirname(storePath), { recursive: true });
-  const tmp = `${storePath}.tmp`;
-  fs.writeFileSync(tmp, `${JSON.stringify(data, null, 2)}\n`);
-  fs.renameSync(tmp, storePath);
-}
-
 function createMockModelProvider() {
   return {
     id: 'kernel-cli-mock',
@@ -154,28 +136,6 @@ function createHostTools() {
       if (!tool) return { ok: false, error: 'tool_not_found' };
       return tool.execute(args || {});
     },
-  };
-}
-
-function createFileStorage(storePath) {
-  const data = loadData(storePath);
-  return {
-    data,
-    get(key) {
-      const found = Object.entries(data).find(([entryKey]) => entryKey === key);
-      return found ? found[1] : null;
-    },
-    set(key, value) {
-      Object.defineProperty(data, key, { value, writable: true, enumerable: true, configurable: true });
-      saveData(storePath, data);
-      return true;
-    },
-    delete(key) {
-      Reflect.deleteProperty(data, key);
-      saveData(storePath, data);
-      return true;
-    },
-    list() { return Object.keys(data); },
   };
 }
 
@@ -286,7 +246,7 @@ async function main() {
   });
   stored.sessions.push({ id: task.conversationId, taskId: task.id, updatedAt: now });
   stored.metadata = { ...stored.metadata, host: 'kernel-cli', lastRunAt: now };
-  saveData(storePath, stored);
+  saveStoreData(storePath, stored);
   if (typeof opts['state-out'] === 'string' && opts['state-out']) {
     const stateOutPath = path.resolve(opts['state-out']);
     fs.mkdirSync(path.dirname(stateOutPath), { recursive: true });

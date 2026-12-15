@@ -15,5 +15,10 @@
 | G-08 | 旧路径薄 shim 保留（兼容层） | 兼容策略 | 非债务：≤4 行 re-export，同一模块对象断言；后续大版本可再评估移除 | 保留 |
 | G-09 | 协议 v1 为预览（SDK 1.0.0-preview.1），正式 v1 冻结未公告 | 版本/裁决 | 随对外发布裁决确认；仓内兼容矩阵/弃用策略已落 | 待 owner 裁决 |
 | G-10 | 真实线上 Provider / 公网场景测试 | 外部条件 | 不伪造；S5 adapter 单测用注入 fetch 已验证映射/错误/usage；线上实测待凭据/网络条件 | 外部阻塞 |
+| G-11 | env 耦合 stream-stall-watchdog / tool-retry-policy | 宿主 adapter | S6 迁入 kernel/model、kernel/task，改为 env 参数注入；旧路径保留注入 process.env 的宿主薄 wrapper；kernel 零 process.env | ✅ S6 已收口 |
+| G-12 | providers / logger / ai-usage-helper / 文件存储 | 宿主 adapter | S6 新建 `core/packages/kernel-adapters`：providers 10 文件 + lib 2 + storage/file-storage 1；旧路径 12 个薄 shim 同源；adapter 边界门禁（17 文件 0 违规+负例红） | ✅ S6 已收口 |
+| G-13 | db 耦合 run-persistence / policy-observation-store | 宿主 adapter | S6 改为 kernel-adapters 工厂（注入 db/logError 等），旧路径薄宿主 binder（惰性注入 db）；行为/锚点回归通过 | ✅ S6 已收口 |
+| G-14 | route/decision 耦合 tool-router | 宿主 adapter | S6 改为 kernel-adapters 工厂（注入 askDecision/thresholdForPoint/getPointRuntime/env），旧路径薄 binder 保持 env/热调阈值行为 | ✅ S6 已收口 |
+| G-15 | 深层宿主组合模块（tools-executor、loop-orchestrator post-turn/harness-integration、agent-resilience、conversation-compaction、memory-vectors、approval host stores 等） | 宿主组合 | 仍留宿主（db/routes/Electron/prompt 深度耦合）；后续批次按 ports/binder 继续迁移，本轮未越界 | 下一批 |
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

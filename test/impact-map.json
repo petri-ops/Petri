@@ -11459,6 +11459,40 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "agent-kernel-sdk-s6",
+      "note": "KERNEL-SDK-S6 宿主 adapter 迁移：kernel-adapters 包（providers/lib/storage/loop/stores/routing）、env DI 内核模块、adapter 边界门禁、S6 Golden/证据。",
+      "patterns": [
+        "core/packages/kernel-adapters/**",
+        "core/packages/kernel/model/stream-stall-watchdog.js",
+        "core/packages/kernel/task/tool-retry-policy.js",
+        "scripts/kernel-adapters-boundary-check.mjs",
+        "scripts/agent-kernel-sdk-s6.mjs",
+        "test/agent-kernel-sdk-s6.test.mjs",
+        "acceptance/agent-kernel-sdk-s6/**",
+        "core/shared-backend/llm-providers/**",
+        "core/shared-backend/logger.js",
+        "core/shared-backend/ai-usage-helper.js",
+        "core/petri-server/helpers/loop-orchestrator/run-persistence.js",
+        "core/petri-server/helpers/approval/policy-observation-store.js",
+        "core/petri-server/helpers/tools/tool-router.js",
+        "core/petri-server/helpers/task/tool-retry-policy.js"
+      ],
+      "tests": [
+        "test/agent-kernel-sdk-s6.test.mjs",
+        "test/block135-retry-policy.test.mjs",
+        "test/block338-stream-stall-watchdog.test.mjs",
+        "test/block507-context-aware-stall.test.mjs",
+        "test/block199-threshold-runtime.test.mjs",
+        "test/block323-progressive-autonomy.test.mjs",
+        "test/provider-protocol.test.mjs",
+        "test/loop-orchestrator-subdomains.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

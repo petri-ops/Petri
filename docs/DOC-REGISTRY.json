@@ -14332,7 +14332,7 @@
       "truthDomain": "agent-kernel-sdk",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "S0-S5 DONE (in-repo SDK + gap batch); external publish awaiting owner",
+      "phase": "S0-S6 DONE (in-repo SDK + gap + adapter batch); external publish awaiting owner",
       "registeredAt": "2026-12-15",
       "lastVerifiedAt": "2026-12-15",
       "tags": [
@@ -14342,7 +14342,7 @@
         "ports",
         "queue"
       ],
-      "notes": "2026-12-15 用户裁决「UPG 全部完成之后再做比较好，可以先立项，排上队」：通用 Agent 内核 SDK 边界化立项排队（planned；不占串行槽位、不自动开工）；排 UPG-P0-01…UPG-P2-04 全部收口后逐包发令（S0 边界测绘 → S1 仓内抽包 core/packages/kernel + Petri 第一宿主 → S2 第二宿主 demo → S3 对外 SDK 另行裁决）。2026-12-15 用户预授权连续推进：S0 边界测绘、S1 仓内抽包（@petri/kernel 0.1.0/7 ports/state/runtime/边界门禁）、S2 第二宿主 kernel-cli + 编排 Task API、S3 仓内 SDK 面（协议 v1/兼容矩阵/TS+Python+Java 薄 client/Quickstart）全部收口；2026-12-15 用户「继续」：S4 二批抽取（30 文件/3,022 行）、S5 缺口补强（参考 adapter/planner+--auto-plan/模拟 packaged 布局）收口；G-03/G-04/G-07/G-09/G-10 保持外部或待 owner；独立仓 / npm publish 未执行。G0 永久 maintained · G1 进行中（六序按令推进）。"
+      "notes": "2026-12-15 用户裁决「UPG 全部完成之后再做比较好，可以先立项，排上队」：通用 Agent 内核 SDK 边界化立项排队（planned；不占串行槽位、不自动开工）；排 UPG-P0-01…UPG-P2-04 全部收口后逐包发令（S0 边界测绘 → S1 仓内抽包 core/packages/kernel + Petri 第一宿主 → S2 第二宿主 demo → S3 对外 SDK 另行裁决）。2026-12-15 用户预授权连续推进：S0 边界测绘、S1 仓内抽包（@petri/kernel 0.1.0/7 ports/state/runtime/边界门禁）、S2 第二宿主 kernel-cli + 编排 Task API、S3 仓内 SDK 面（协议 v1/兼容矩阵/TS+Python+Java 薄 client/Quickstart）全部收口；2026-12-15 用户「继续」：S4 二批抽取（30 文件/3,022 行）、S5 缺口补强（参考 adapter/planner+--auto-plan/模拟 packaged 布局）收口；G-03/G-04/G-07/G-09/G-10 保持外部或待 owner；独立仓 / npm publish 未执行。2026-12-15 用户裁决「先做下一批宿主 adapter 迁移」：S6 迁移 env 耦合 2 文件至 kernel DI、providers/logger/ai-usage/文件存储 + db/route adapters 至 core/packages/kernel-adapters（17 文件）+ adapter 边界门禁；深层宿主组合模块 G-15 留下一批。G0 永久 maintained · G1 进行中（六序按令推进）。"
     }
   ],
   "lastUpdated": "2026-12-15"

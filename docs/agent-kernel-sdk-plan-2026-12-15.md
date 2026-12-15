@@ -1,7 +1,7 @@
 # 通用 Agent 内核 SDK 边界化 — 规划（2026-12-15 · planned / queued）
 
 > **用户裁决（2026-12-15）**：「按照规划，我觉得 UPG 全部完成之后再做比较好，可以先立项，排上队。」
-> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S5 全部收口（仓内 SDK + 缺口补强）；对外独立仓/npm 发布待 owner 单独发令）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
+> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S6 全部收口（仓内 SDK + 缺口补强 + 宿主 adapter 迁移）；对外独立仓/npm 发布待 owner 单独发令）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
 > **准入闸门**：UPG-P0-01 … UPG-P2-04 已全部收口（2026-12-15）；S0 起仍须 owner 逐包发令。
 > **2026-12-15 细化**：吸收同日「通用 Agent SDK 讨论纪要」——分层、边界三筛、编排层、稳定与精确四件事、可迁移性、模型无关、易漏清单与抽离顺序。
 
@@ -90,10 +90,13 @@
 | --- | --- | --- |
 | KERNEL-SDK-S4 | 二批内核抽取（model/policy/agent/memory/task/loop/lib 纯模块 30 文件/3,022 行 + 薄 shim；env 耦合 2 文件留宿主） | ✅ 2026-12-15 已收口；Golden 6/6、HK 5/5；证据 `acceptance/agent-kernel-sdk-s4/` |
 | KERNEL-SDK-S5 ✅ 2026-12-15 | 缺口补强：OpenAI-compatible 参考 adapter（injectable fetch）、模型自动规划 planner + CLI `--auto-plan`、模拟 packaged 布局路径加载 | ✅ 已收口；Golden 6/6、HK 5/5；证据 `acceptance/agent-kernel-sdk-s5/` |
+| KERNEL-SDK-S6 ✅ 2026-12-15 | 宿主 adapter 迁移（用户裁决「先做下一批宿主 adapter 迁移」）：env 耦合 2 文件 kernel DI、providers 全套+logger/ai-usage/文件存储 → `core/packages/kernel-adapters`、db adapter（run-persistence/policy-observation-store）、route/decision adapter（tool-router）、adapter 边界门禁 | ✅ 已收口；Golden 5/5、HK 6/6；证据 `acceptance/agent-kernel-sdk-s6/` |
 
 > 外部/裁决保留：G-03 Java Runtime 不可用（源码就绪）、G-04 独立仓/npm publish 待 owner、G-07 完整安装包重打（G0 边界）、G-09 协议正式 v1 冻结待对外发布裁决、G-10 线上 Provider 实测待凭据/网络。
 
 > **S5 收口（2026-12-15）**：G-02 参考 adapter `kernel-cli/adapters/openai-compatible.js`（请求映射/响应归一/usage/结构化错误不回显 apiKey/缺配置 `provider_config_missing`；注入 fetch 单测 + runtime 集成 tokens 19/7；CLI `--provider openai-compatible` 缺配置报错）；G-06 `orchestration/planner.js`（`planTaskOrchestration` 通用 planner prompt→JSON 提取→validateOrchestrationSpec；错误 invalid_plan/invalid_plan_payload/duplicate_subtask_id）+ CLI `--auto-plan`（mock 实测 parallel 1 subtask → echo:echo hello）；G-05 `scripts/kernel-packaged-layout-check.mjs` 模拟 `Resources/core/packages/{kernel,std}` 复制 79 文件 → petri-server 宿主相对 require 加载并 runtime completed；HK-01 `test/agent-kernel-sdk-s5.test.mjs` **5/5**、Golden **6/6**、边界 71 文件 0 违规、`closeout` 28/28；剩余 G-03/G-04/G-07/G-09/G-10 保持外部/待 owner。证据=`acceptance/agent-kernel-sdk-s5/`。
+
+> **S6 收口（2026-12-15）**：用户裁决「先做下一批宿主 adapter 迁移」：env 耦合 `stream-stall-watchdog`/`tool-retry-policy` → kernel/model、kernel/task（显式 env 参数；旧路径注入 process.env 宿主薄 wrapper，kernel 零 process.env）；新建 `core/packages/kernel-adapters`（17 JS 文件）：providers 10 文件（含 10 provider 注册表）+ lib/{logger,ai-usage-helper} + storage/file-storage（kernel Storage port 契约）+ loop/run-persistence（db DI 工厂）+ stores/policy-observation-store（db DI 工厂）+ routing/tool-router（decision/route DI 工厂）；旧路径 12 个薄 shim + 5 个宿主薄 binder/wrapper；`scripts/kernel-adapters-boundary-check.mjs` adapter 边界门禁（17 文件 0 违规，负例注入 petri-server/express 必红）；kernel 边界 73 文件 0 违规；HK-01 `test/agent-kernel-sdk-s6.test.mjs` **6/6**、Golden **5/5**、受影回归 222/222 + 110/110、`closeout` 28/28；剩余深层宿主组合模块（tools-executor/loop-orchestrator post-turn·harness-integration 等）登记下一批（GAP ledger G-15）；对外独立仓/npm 发布仍未执行。证据=`acceptance/agent-kernel-sdk-s6/`。
 
 ## 4. 稳定与精确（工程硬要求）
 
@@ -130,7 +133,7 @@
 
 ## 8. 完成语义
 
-- **本档**：规划细化 + S0–S5 全部收口（仓内 SDK + 缺口补强，2026-12-15）；对外独立仓/npm 发布待 owner 单独发令。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
+- **本档**：规划细化 + S0–S6 全部收口（仓内 SDK + 缺口补强 + 宿主 adapter 迁移，2026-12-15）；对外独立仓/npm 发布待 owner 单独发令。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
 - **S0 DoD**：§3.1 八项交付物齐备并可复核；不改运行时代码；证据落盘；S1 清单/契约/门禁/风险获 owner 发令后进入 S1。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

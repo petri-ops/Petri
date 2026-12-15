@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "kind": "kernel-sdk-s6-evidence",
+  "generatedAt": "2026-12-15T05:37:56.196Z",
+  "envMigration": {
+    "streamStallWatchdog": "core/packages/kernel/model/stream-stall-watchdog.js",
+    "toolRetryPolicy": "core/packages/kernel/task/tool-retry-policy.js",
+    "hostWrappersInjectProcessEnv": true,
+    "kernelNoProcessEnv": true
+  },
+  "adaptersPackage": {
+    "path": "core/packages/kernel-adapters",
+    "files": 17,
+    "providers": [
+      "deepseek",
+      "openai",
+      "openai-compatible",
+      "ollama",
+      "lmstudio",
+      "vllm",
+      "anthropic",
+      "deepseek-responses",
+      "dashscope",
+      "dashscope-vision"
+    ],
+    "shims": [
+      {
+        "old": "core/shared-backend/llm-providers/index.js",
+        "new": "core/packages/kernel-adapters/providers/index.js"
+      },
+      {
+        "old": "core/shared-backend/llm-providers/deepseek.js",
+        "new": "core/packages/kernel-adapters/providers/deepseek.js"
+      },
+      {
+        "old": "core/shared-backend/llm-providers/anthropic.js",
+        "new": "core/packages/kernel-adapters/providers/anthropic.js"
+      },
+      {
+        "old": "core/shared-backend/llm-providers/dashscope.js",
+        "new": "core/packages/kernel-adapters/providers/dashscope.js"
+      },
+      {
+        "old": "core/shared-backend/llm-providers/dashscope-vision.js",
+        "new": "core/packages/kernel-adapters/providers/dashscope-vision.js"
+      },
+      {
+        "old": "core/shared-backend/llm-providers/responses.js",
+        "new": "core/packages/kernel-adapters/providers/responses.js"
+      },
+      {
+        "old": "core/shared-backend/llm-providers/model-gateway.js",
+        "new": "core/packages/kernel-adapters/providers/model-gateway.js"
+      },
+      {
+        "old": "core/shared-backend/llm-providers/thinking-level.js",
+        "new": "core/packages/kernel-adapters/providers/thinking-level.js"
+      },
+      {
+        "old": "core/shared-backend/llm-providers/io-transcript.js",
+        "new": "core/packages/kernel-adapters/providers/io-transcript.js"
+      },
+      {
+        "old": "core/shared-backend/llm-providers/provider-reliability.js",
+        "new": "core/packages/kernel-adapters/providers/provider-reliability.js"
+      },
+      {
+        "old": "core/shared-backend/logger.js",
+        "new": "core/packages/kernel-adapters/lib/logger.js"
+      },
+      {
+        "old": "core/shared-backend/ai-usage-helper.js",
+        "new": "core/packages/kernel-adapters/lib/ai-usage-helper.js"
+      }
+    ]
+  },
+  "dbAdapters": {
+    "runPersistence": "kernel-adapters/loop/run-persistence.js",
+    "policyObservationStore": "kernel-adapters/stores/policy-observation-store.js"
+  },
+  "routeAdapter": {
+    "toolRouter": "kernel-adapters/routing/tool-router.js",
+    "routed": {
+      "route": true,
+      "family": "workspace"
+    },
+    "disabledReason": "guard_disabled"
+  },
+  "storageAdapter": {
+    "fileStorage": "kernel-adapters/storage/file-storage.js",
+    "contractPass": true
+  },
+  "boundary": {
+    "kernel": {
+      "root": "core/packages/kernel",
+      "filesScanned": 73,
+      "violations": [],
+      "ok": true
+    },
+    "adapters": {
+      "root": "core/packages/kernel-adapters",
+      "filesScanned": 17,
+      "violations": [],
+      "ok": true
+    }
+  },
+  "gates": {
+    "allPass": true,
+    "passed": 5,
+    "total": 5,
+    "failed": [],
+    "items": [
+      {
+        "name": "env_di_modules",
+        "ok": true,
+        "detail": "kernelPure=true/true oldWatch=1000 oldRetry=4"
+      },
+      {
+        "name": "provider_adapters_package",
+        "ok": true,
+        "detail": "providers=10 shims=12 ok=true"
+      },
+      {
+        "name": "storage_adapter_contract",
+        "ok": true,
+        "detail": "file-storage implements kernel Storage port + roundtrip"
+      },
+      {
+        "name": "db_route_adapters",
+        "ok": true,
+        "detail": "persistence=function policy=function router=true/guard_disabled"
+      },
+      {
+        "name": "boundary_gates",
+        "ok": true,
+        "detail": "kernel=73 files/0 violations; adapters=17 files/0 violations"
+      }
+    ]
+  },
+  "remainingHostModules": [
+    "core/petri-server/helpers/tools-executor*.js（宿主工具执行服务：db/routes/fs/network/prompt 深度组合）",
+    "core/petri-server/helpers/loop-orchestrator/{post-turn,harness-integration}.js（db/decision/agent-tools/plans 组合）",
+    "core/petri-server/helpers/agent-resilience.js、conversation-compaction.js、memory/memory-vectors.js 等（host-config/db/model 组合）",
+    "core/petri-server/helpers/approval/{permissions,guest-permissions,trust-policy,tool-approval-policy}.js 等（db/fs/config 组合）"
+  ],
+  "honestGaps": [
+    "本轮迁移 env 耦合 2 文件 + providers 10 文件/provider 支撑 2 文件/存储 1 文件 + db adapter 2 文件 + route/decision adapter 1 文件；深层宿主组合模块（见 remainingHostModules）仍留宿主，后续批次继续。",
+    "真实线上 Provider 调用未测试（G-10 external-blocked）；Java client 无 Java Runtime（G-03）；独立仓/npm 发布待 owner（G-04）；完整安装包重打 G-07。"
+  ]
+}

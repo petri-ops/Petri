@@ -39,11 +39,11 @@ test('deepseek usageArgs 落库参数含 cache 字段（断链回归锁）', () 
   // 这里直接 require deepseek 模块（chat 不调用，仅确认加载与导出面无破坏），
   // 并对 usageArgs 的行为以「解析源码后的同构调用」覆盖：直接构造 provider 文件
   // 中 usageArgs 的输入形状断言其返回（经模块内函数不可达时退化为形状兼容断言）。
-  const ds = require(resolve('core/shared-backend/llm-providers/deepseek.js'));
+  const ds = require(resolve('core/packages/kernel-adapters/providers/deepseek.js'));
   assert.ok(ds);
-  const src = require('node:fs').readFileSync(resolve('core/shared-backend/llm-providers/deepseek.js'), 'utf8');
+  const src = require('node:fs').readFileSync(resolve('core/packages/kernel-adapters/providers/deepseek.js'), 'utf8');
   assert.match(src, /cacheFieldsOf\(usage\)/, 'usageArgs 必须透传 cache 字段');
-  const srcA = require('node:fs').readFileSync(resolve('core/shared-backend/llm-providers/anthropic.js'), 'utf8');
+  const srcA = require('node:fs').readFileSync(resolve('core/packages/kernel-adapters/providers/anthropic.js'), 'utf8');
   assert.match(srcA, /cacheFieldsOf\(usage\)/, 'usageRecord 必须透传 cache 字段');
 });
 

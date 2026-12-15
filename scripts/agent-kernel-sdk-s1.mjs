@@ -148,7 +148,7 @@ const hostAnchors = [
   ['core/petri-server/db.js', 'packages/kernel/loop/loop-contract.js'],
   ['core/petri-server/routes/harness/loop.js', 'packages/kernel/loop/loop-contract.js'],
   ['core/petri-server/helpers/loop-orchestrator/post-turn.js', 'packages/kernel/loop/loop-contract.js'],
-  ['core/petri-server/helpers/loop-orchestrator/run-persistence.js', 'packages/kernel/loop/loop-checkpoint.js'],
+  ['core/packages/kernel-adapters/loop/run-persistence.js', 'kernel/loop/loop-checkpoint.js'],
   ['core/petri-server/helpers/loop-orchestrator/provider-turn.js', 'packages/kernel/loop/loop-stall-resume.js'],
   ['core/petri-server/helpers/loop-orchestrator/harness-integration.js', 'packages/kernel/harness/harness-state.js'],
   ['core/petri-server/agent-tools/agent-tool-policy.js', 'packages/kernel/harness/approval-tiers.js'],
