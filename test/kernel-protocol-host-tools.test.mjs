@@ -46,9 +46,9 @@ const HOST_CTX = { projectId: project.id, userId: 'local-user' };
 const READ_META = { taskId: 't-host', callId: 'call_host_1', idempotencyKey: 'idem-host-1', permissions: { granted: ['read'], required: 'read' }, timeoutMs: 5000 };
 
 test('tools-catalog：云端目录与 petri-server 工具 schema 对齐，capability/风险元数据单源，危险工具不在暴露清单', () => {
-  assert.deepEqual([...catalog.PROTOCOL_TOOL_NAMES].sort(), ['echo', 'workspace_find', 'workspace_list', 'workspace_read', 'workspace_search', 'workspace_write']);
+  assert.deepEqual([...catalog.PROTOCOL_TOOL_NAMES].sort(), ['echo', 'workspace_find', 'workspace_list', 'workspace_read', 'workspace_replace', 'workspace_search', 'workspace_write']);
   const descriptors = catalog.listProtocolToolDescriptors();
-  assert.equal(descriptors.length, 6);
+  assert.equal(descriptors.length, 7);
   const byName = new Map(descriptors.map((descriptor) => [descriptor.name, descriptor]));
   for (const name of ['echo', 'workspace_list', 'workspace_find', 'workspace_search', 'workspace_read']) {
     const descriptor = byName.get(name);
@@ -59,16 +59,19 @@ test('tools-catalog：云端目录与 petri-server 工具 schema 对齐，capabi
     assert.equal(descriptor.metadata.riskTier, 'R0');
     assert.equal(descriptor.metadata.sideEffect, 'none');
   }
-  const write = byName.get('workspace_write');
-  assert.equal(write.contract.capability, 'write');
-  assert.equal(write.contract.idempotency, 'keyed');
-  assert.equal(write.metadata.capability, 'write');
-  assert.equal(write.metadata.readOnly, false);
-  assert.equal(write.metadata.needsApproval, true);
-  assert.equal(write.metadata.riskTier, 'R2');
-  assert.equal(write.metadata.sideEffect, 'workspace-write');
+  for (const writeName of ['workspace_write', 'workspace_replace']) {
+    const write = byName.get(writeName);
+    assert.ok(write, `catalog missing ${writeName}`);
+    assert.equal(write.contract.capability, 'write');
+    assert.equal(write.contract.idempotency, 'keyed');
+    assert.equal(write.metadata.capability, 'write');
+    assert.equal(write.metadata.readOnly, false);
+    assert.equal(write.metadata.needsApproval, true);
+    assert.equal(write.metadata.riskTier, 'R2');
+    assert.equal(write.metadata.sideEffect, 'workspace-write');
+  }
   const defsByName = new Map(toolDefs.TOOL_DEFS.map((item) => [item.function.name, item.function]));
-  for (const name of ['workspace_list', 'workspace_find', 'workspace_search', 'workspace_read', 'workspace_write']) {
+  for (const name of ['workspace_list', 'workspace_find', 'workspace_search', 'workspace_read', 'workspace_write', 'workspace_replace']) {
     const entry = catalog.getProtocolToolCatalogEntry(name);
     const def = defsByName.get(name);
     assert.ok(entry, `catalog missing ${name}`);
@@ -76,7 +79,7 @@ test('tools-catalog：云端目录与 petri-server 工具 schema 对齐，capabi
     assert.equal(entry.description, def.description, `${name} description drift`);
     assert.deepEqual(entry.schema, def.parameters, `${name} schema drift`);
   }
-  for (const dangerous of ['workspace_replace', 'workspace_exec', 'workspace_exec_background', 'process_stop', 'process_status', 'resident_task_create']) {
+  for (const dangerous of ['workspace_exec', 'workspace_exec_background', 'process_stop', 'process_status', 'resident_task_create']) {
     assert.equal(catalog.getProtocolToolCatalogEntry(dangerous), null, `${dangerous} 不应进入云端最小目录`);
     assert.equal(catalog.PROTOCOL_TOOL_NAMES.includes(dangerous), false);
   }
@@ -87,6 +90,7 @@ test('tools-host：真实 workspace_list/find/search/read 经宿主回调执行�
   assert.equal(typeof tools.get('echo'), 'function');
   assert.equal(typeof tools.get('workspace_list'), 'function');
   assert.equal(typeof tools.get('workspace_write'), 'function');
+  assert.equal(typeof tools.get('workspace_replace'), 'function');
   assert.equal(tools.get('workspace_exec'), undefined);
 
   const listed = await tools.get('workspace_list')({}, READ_META, HOST_CTX);
@@ -238,18 +242,21 @@ async function waitForPending(approvalService, taskId) {
 test('tools-policy：只读 allow / 写请求 approval / capability 上限 / deny 开关 / R3 拒绝', () => {
   const readEntry = catalog.getProtocolToolCatalogEntry('workspace_read');
   const writeEntry = catalog.getProtocolToolCatalogEntry('workspace_write');
+  const replaceEntry = catalog.getProtocolToolCatalogEntry('workspace_replace');
   const grantedRead = { permissions: { granted: ['read'], required: 'read' } };
   const grantedWrite = { permissions: { granted: ['write'], required: 'write' } };
 
   assert.equal(decideHostToolPolicy({ entry: readEntry, meta: grantedRead, env: {} }).decision, 'allow');
-  const writeDecision = decideHostToolPolicy({ entry: writeEntry, meta: grantedWrite, env: {}, approvalTtlMs: 1234 });
-  assert.equal(writeDecision.decision, 'approval');
-  assert.equal(writeDecision.approval.scope, 'once');
-  assert.equal(writeDecision.approval.guardKey, 'tool:workspace_write');
-  assert.equal(writeDecision.approval.ttlMs, 1234);
-  assert.equal(writeDecision.risk.capability, 'write');
-  assert.equal(writeDecision.risk.riskTier, 'R2');
-  assert.equal(writeDecision.risk.sideEffect, 'workspace-write');
+  for (const [entry, name] of [[writeEntry, 'workspace_write'], [replaceEntry, 'workspace_replace']]) {
+    const decision = decideHostToolPolicy({ entry, meta: grantedWrite, env: {}, approvalTtlMs: 1234 });
+    assert.equal(decision.decision, 'approval');
+    assert.equal(decision.approval.scope, 'once');
+    assert.equal(decision.approval.guardKey, `tool:${name}`);
+    assert.equal(decision.approval.ttlMs, 1234);
+    assert.equal(decision.risk.capability, 'write');
+    assert.equal(decision.risk.riskTier, 'R2');
+    assert.equal(decision.risk.sideEffect, 'workspace-write');
+  }
 
   const missingCapability = decideHostToolPolicy({ entry: writeEntry, meta: { permissions: { granted: ['read'], required: 'write' } }, env: {} });
   assert.equal(missingCapability.decision, 'deny');

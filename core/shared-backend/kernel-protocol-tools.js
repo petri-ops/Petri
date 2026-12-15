@@ -3,8 +3,8 @@
 /**
  * protocol server 与 petri-server 宿主对齐的 tool_call 目录单源（含 capability/风险信息）。
  *
- * 本轮范围：echo + 只读 workspace_list/find/search/read + 经本地审批的 workspace_write。
- * 危险/执行类（workspace_replace/workspace_exec/workspace_exec_background/process_* 与 resident_*）
+ * 本轮范围：echo + 只读 workspace_list/find/search/read + 经本地审批的 workspace_write / workspace_replace（TOOL-1）。
+ * 执行/后台类（workspace_exec/workspace_exec_background/process_* 与 resident_*）
  * 仍不在目录（云端 tool_not_found 拒绝，宿主无回调）。
  */
 
@@ -28,6 +28,18 @@ const WORKSPACE_WRITE_SCHEMA = Object.freeze({
     dryRun: { type: 'boolean', description: '为 true 时只校验并返回变更摘要，不修改文件' },
   },
   required: ['path', 'content'],
+});
+
+const WORKSPACE_REPLACE_SCHEMA = Object.freeze({
+  type: 'object',
+  properties: {
+    path: { type: 'string', description: '相对项目根目录的文件路径' },
+    oldText: { type: 'string', description: '必须在文件中唯一出现的原文本' },
+    newText: { type: 'string', description: '替换后的文本' },
+    expectedSha256: { type: 'string', description: '必填：修改前文件 sha256' },
+    dryRun: { type: 'boolean', description: '为 true 时只校验并返回变更摘要，不修改文件' },
+  },
+  required: ['path', 'oldText', 'newText'],
 });
 
 function readOnlyMeta(overrides = {}) {
@@ -113,6 +125,18 @@ const PROTOCOL_TOOL_CATALOG = Object.freeze([
     sideEffect: 'workspace-write',
     idempotency: 'keyed',
     schema: WORKSPACE_WRITE_SCHEMA,
+  },
+  {
+    name: 'workspace_replace',
+    description: '在当前项目工作区文本文件中做一次精确替换。oldText 必须唯一匹配，并且必须传 workspace_read 返回的 expectedSha256 防止覆盖并发修改。dryRun=true 时只校验并返回变更摘要，不写盘；真实替换在只读模式或只检查请求中禁止调用。',
+    capability: 'write',
+    readOnly: false,
+    destructive: false,
+    needsApproval: true,
+    riskTier: 'R2',
+    sideEffect: 'workspace-write',
+    idempotency: 'keyed',
+    schema: WORKSPACE_REPLACE_SCHEMA,
   },
 ]);
 

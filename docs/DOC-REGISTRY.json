@@ -10,11 +10,32 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 709,
+    "documentCount": 710,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 691
+    "managedMarkdown": 692
   },
   "documents": [
+    {
+      "id": "TOOL-1-WORKSPACE-REPLACE-OPEN-2026-12-15",
+      "path": "docs/tool-1-workspace-replace-open-2026-12-15.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "tool-1-workspace-replace-open",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "IN_PROGRESS",
+      "tags": [
+        "tool-1",
+        "workspace-replace",
+        "approval",
+        "audit",
+        "host-sdk",
+        "governance"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 用户发令继续 TOOL-1：协议目录开放 workspace_replace（write/R2/approval/keyed、schema 对齐 tool-defs）；Petri 宿主 expectedSha256 前置校验 + 审批/指纹/幂等/超时/取消/安全/审计 + 真实协议 E2E；执行/后台工具仍关闭，不启动 TOOL-2 等后续包。"
+    },
     {
       "id": "REL-1-HOST-SDK-RELEASE-PIN-CANARY-ROLLBACK-2026-12-15",
       "path": "docs/rel-1-host-sdk-version-pin-canary-rollback-2026-12-15.md",

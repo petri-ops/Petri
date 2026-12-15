@@ -12029,6 +12029,28 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "tool-1-workspace-replace",
+      "note": "TOOL-1：workspace_replace 协议目录开放（write/R2/approval/keyed）+ Petri 宿主 expectedSha/审批/幂等/安全/审计 + 协议 E2E；执行/后台工具仍关闭。",
+      "patterns": [
+        "core/shared-backend/kernel-protocol-tools.js",
+        "core/petri-server/kernel-protocol/host-tools.js",
+        "scripts/kernel-protocol-loopback-server.mjs",
+        "test/kernel-protocol-host-tools.test.mjs",
+        "test/tool-1-workspace-replace.test.mjs",
+        "docs/tool-1-workspace-replace-open-2026-12-15.md",
+        "acceptance/tool-1-workspace-replace-2026-12-15/**"
+      ],
+      "tests": [
+        "test/tool-1-workspace-replace.test.mjs",
+        "test/kernel-protocol-host-tools.test.mjs",
+        "test/kernel-protocol-loopback.test.mjs",
+        "test/kernel-protocol-cutover.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

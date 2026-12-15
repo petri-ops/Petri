@@ -451,6 +451,18 @@ function createHostToolRegistry(options = {}) {
         recordCallbackFailure(name, safeMeta, safeHost, 'tool_cancelled');
         return { ok: false, error: 'tool_cancelled', message: '工具调用已取消' };
       }
+      if (name === 'workspace_replace') {
+        if (typeof safeArgs.path !== 'string' || !safeArgs.path.trim()
+          || typeof safeArgs.oldText !== 'string' || !safeArgs.oldText
+          || typeof safeArgs.newText !== 'string') {
+          recordCallbackFailure(name, safeMeta, safeHost, 'invalid_arguments');
+          return { ok: false, error: 'invalid_arguments', message: 'path, oldText, newText are required' };
+        }
+        if (typeof safeArgs.expectedSha256 !== 'string' || !safeArgs.expectedSha256) {
+          recordCallbackFailure(name, safeMeta, safeHost, 'expected_sha256_required');
+          return { ok: false, error: 'expected_sha256_required', message: '文本替换前必须先读取文件并传入 expectedSha256' };
+        }
+      }
       const key = cacheKeyFor(safeMeta);
       if (key) {
         const cached = idempotencyCache.get(key);

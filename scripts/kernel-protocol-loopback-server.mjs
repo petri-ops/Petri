@@ -371,9 +371,16 @@ function createMockModelProvider() {
       }
       const names = Array.isArray(tools) ? tools.map((tool) => tool && tool.name).filter(Boolean) : [];
       if (names.length > 0) {
+        let toolArgs = { text: goal };
+        if (String(goal).trim().startsWith('{')) {
+          try {
+            const parsed = JSON.parse(String(goal));
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) toolArgs = parsed;
+          } catch { toolArgs = { text: goal }; }
+        }
         return {
           content: '',
-          toolCalls: [{ id: `mc_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`, name: names[0], arguments: { text: goal } }],
+          toolCalls: [{ id: `mc_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`, name: names[0], arguments: toolArgs }],
           usage: { inputTokens: 6, outputTokens: 2, costCNY: 0 },
         };
       }
