@@ -10,6 +10,7 @@ const fs = require('fs');
 const { createKernelProtocolClient } = require('./client');
 const { resolveKernelProtocolConfig, publicKernelProtocolConfig } = require('./config');
 const { createHostToolRegistry } = require('./host-tools');
+const { createProtocolApprovalService } = require('./approval');
 const { LOCAL_USER } = require('../auth');
 
 function serviceError(code, message, details) {
@@ -23,7 +24,10 @@ function createKernelProtocolService(options = {}) {
   const env = options.env || process.env;
   const readFileSync = options.readFileSync || ((file) => fs.readFileSync(file, 'utf8'));
   const clientFactory = typeof options.clientFactory === 'function' ? options.clientFactory : null;
-  const hostToolRegistry = options.hostToolRegistry || createHostToolRegistry();
+  const approvalService = options.approvalService && typeof options.approvalService.requestAndWait === 'function'
+    ? options.approvalService
+    : createProtocolApprovalService({ env });
+  const hostToolRegistry = options.hostToolRegistry || createHostToolRegistry({ approvalService, env });
   const toolRegistry = hostToolRegistry instanceof Map ? hostToolRegistry : new Map(Object.entries(hostToolRegistry));
   let cachedClient = null;
   let cachedSignature = '';
@@ -207,6 +211,7 @@ function createKernelProtocolService(options = {}) {
     runTask,
     status,
     reset,
+    approval: approvalService,
   };
 }
 

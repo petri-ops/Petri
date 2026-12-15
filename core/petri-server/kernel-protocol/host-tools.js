@@ -3,14 +3,18 @@
 /**
  * petri-server 宿主 tool_call 回调注册表（对齐 protocol server 目录单源）。
  *
- * 对齐范围：echo + 只读 workspace 工具（workspace_list/find/search/read）。
- * 每个回调遵循 D9：权限复核（capability）、幂等键缓存、超时/取消、
- * 结构化错误；真实 workspace 工具经 petri-server executeToolCall 在固定
- * accessMode=read 下执行（写入/执行类不在目录内，策略拒绝且无回调）。
+ * 目录范围：echo + 只读 workspace_list/find/search/read + 经本地审批的 workspace_write。
+ * 每个回调遵循 D9 + host-sdk 草案：
+ * - 权限上限复核（capability：read/write/exec）；
+ * - host-policy 最终门：只读自动 allow；写/执行默认 approval（PETRI_KERNEL_PROTOCOL_TOOL_POLICY=deny 可关闭）；
+ * - 需要审批时经本地审批通道请求/等待（持久化 + 指纹 + 一次性消费）；
+ * - 幂等缓存、超时/取消、结构化错误；真实工具经 petri-server executeToolCall 执行
+ *   （只读 accessMode=read；workspace_write 经审批后 accessMode=workspace-write）。
  */
 
 const { PROTOCOL_TOOL_NAMES, getProtocolToolCatalogEntry } = require('../../shared-backend/kernel-protocol-tools.js');
 const { LOCAL_USER } = require('../auth');
+const { decideHostToolPolicy } = require('./host-policy');
 
 const CONTROL_TIMEOUT = Object.freeze({ __hostToolControl: 'timeout' });
 const CONTROL_ABORT = Object.freeze({ __hostToolControl: 'abort' });
@@ -40,6 +44,10 @@ function structuredFailure(error, fallback = 'tool_failed') {
 
 function createHostToolRegistry(options = {}) {
   const executeToolCallImpl = typeof options.executeToolCall === 'function' ? options.executeToolCall : null;
+  const approvalService = options.approvalService && typeof options.approvalService.requestAndWait === 'function'
+    ? options.approvalService
+    : null;
+  const env = options.env || process.env;
   const idempotencyCache = options.idempotencyCache instanceof Map ? options.idempotencyCache : new Map();
   const idempotencyTtlMs = Number.isInteger(options.idempotencyTtlMs) && options.idempotencyTtlMs > 0 ? options.idempotencyTtlMs : 10 * 60 * 1000;
   const maxCacheEntries = Number.isInteger(options.maxCacheEntries) && options.maxCacheEntries > 0 ? options.maxCacheEntries : 256;
@@ -52,6 +60,7 @@ function createHostToolRegistry(options = {}) {
 
   function cacheResult(key, result) {
     if (!key || !result || result.error === 'tool_timeout' || result.error === 'tool_cancelled' || result.error === 'tool_permission_denied') return;
+    if (String(result.error || '').startsWith('approval_')) return;
     const existing = idempotencyCache.get(key);
     if (existing) idempotencyCache.delete(key);
     idempotencyCache.set(key, { expiresAt: Date.now() + idempotencyTtlMs, result });
@@ -62,20 +71,26 @@ function createHostToolRegistry(options = {}) {
     }
   }
 
-  async function executeWorkspaceTool(name, args, meta, hostContext, effectiveSignal) {
+  async function executeWorkspaceTool(name, args, meta, hostContext, effectiveSignal, entry) {
     const projectId = String((hostContext && hostContext.projectId) || '').trim();
     if (!projectId) {
       return { ok: false, error: 'project_required', message: '该工具需要 context.projectId 绑定有效项目工作区' };
     }
     const executeToolCall = executeToolCallImpl || require('../agent-tools/tool-execution').executeToolCall;
+    const approvalInfo = meta && meta.approvalInfo && typeof meta.approvalInfo === 'object' ? meta.approvalInfo : null;
+    const accessMode = entry && entry.readOnly === false ? 'workspace-write' : 'read';
     const ctx = {
       projectId,
       userId: (hostContext && hostContext.userId) || LOCAL_USER.id,
-      accessMode: 'read',
+      accessMode,
       taskId: (meta && meta.taskId) || (hostContext && hostContext.taskId) || null,
       conversationId: (hostContext && hostContext.conversationId) || null,
       traceId: (meta && meta.callId) || null,
       toolCancelSignal: effectiveSignal || null,
+      ...(approvalInfo && approvalInfo.fingerprint ? {
+        approvedFingerprints: new Set([approvalInfo.fingerprint]),
+        dynamicGuardAcks: new Set([`tool:${name}`]),
+      } : {}),
     };
     const envelope = await executeToolCall(name, args, ctx, {
       traceId: (meta && meta.idempotencyKey) || undefined,
@@ -101,6 +116,7 @@ function createHostToolRegistry(options = {}) {
 
   function wrapHandler(name, entry, handler) {
     const capability = String((entry && entry.capability) || 'read');
+    const policyEntry = entry && typeof entry === 'object' ? entry : { name, capability: 'read', readOnly: true, riskTier: 'R0', sideEffect: 'none' };
     return async function hostToolCallback(args = {}, meta = {}, hostContext = {}) {
       const safeArgs = args && typeof args === 'object' && !Array.isArray(args) ? args : {};
       const safeMeta = meta && typeof meta === 'object' ? meta : {};
@@ -130,10 +146,86 @@ function createHostToolRegistry(options = {}) {
       let timer = null;
       let abortListener = null;
       try {
-        const execPromise = Promise.resolve()
-          .then(() => handler(safeArgs, { ...safeMeta, signal: effectiveSignal }, hostContext))
-          .then((result) => (result && typeof result === 'object' ? result : { ok: false, error: 'invalid_tool_result' }))
-          .catch((error) => structuredFailure(error));
+        const execPromise = (async () => {
+          const decision = decideHostToolPolicy({
+            entry: policyEntry,
+            meta: safeMeta,
+            env,
+            approvalTtlMs: approvalService && Number.isInteger(approvalService.defaultTtlMs) ? approvalService.defaultTtlMs : undefined,
+          });
+          if (decision.decision === 'deny') {
+            return {
+              ok: false,
+              error: decision.code || 'policy_denied',
+              message: decision.reason || '策略拒绝',
+              data: { policy: { decision: 'deny', code: decision.code || 'policy_denied', reason: decision.reason || null, risk: decision.risk || null } },
+            };
+          }
+          let approvalInfo = null;
+          if (decision.decision === 'approval') {
+            if (!approvalService) {
+              return {
+                ok: false,
+                error: 'approval_unavailable',
+                message: '本地审批通道不可用',
+                data: { policy: { decision: 'approval', reason: decision.reason, risk: decision.risk || null } },
+              };
+            }
+            const approvalMeta = decision.approval && typeof decision.approval === 'object' ? decision.approval : {};
+            const resolution = await approvalService.requestAndWait({
+              taskId: safeMeta.taskId || hostContext.taskId || 'unknown-task',
+              toolName: name,
+              args: safeArgs,
+              guardKey: approvalMeta.guardKey || `tool:${name}`,
+              scope: approvalMeta.scope || 'once',
+              ttlMs: approvalMeta.ttlMs,
+              capability: policyEntry.capability || 'write',
+              riskTier: policyEntry.riskTier || 'R2',
+              sideEffect: policyEntry.sideEffect || 'workspace-write',
+              context: { projectId: hostContext.projectId || null, capability: policyEntry.capability || 'write', riskTier: policyEntry.riskTier || 'R2' },
+            }, { signal: effectiveSignal });
+            if (!resolution || !resolution.approved) {
+              const code = resolution && resolution.errorCode ? resolution.errorCode : 'approval_denied';
+              const approvalMessages = new Map([
+                ['approval_denied', '审批被拒绝'],
+                ['approval_timeout', '审批超时'],
+                ['approval_cancelled', '审批已取消'],
+                ['approval_fingerprint_mismatch', '审批参数指纹不匹配'],
+                ['approval_already_used', '审批已使用'],
+              ]);
+              return {
+                ok: false,
+                error: code,
+                message: approvalMessages.get(code) || '审批未通过',
+                data: {
+                  approval: {
+                    requestId: resolution && resolution.requestId ? resolution.requestId : null,
+                    status: resolution && resolution.status ? resolution.status : 'denied',
+                    reason: resolution && resolution.reason ? resolution.reason : null,
+                  },
+                },
+              };
+            }
+            approvalInfo = {
+              requestId: resolution.requestId,
+              status: 'approved',
+              fingerprint: resolution.effectiveFingerprint,
+              scope: approvalMeta.scope || 'once',
+              capability: policyEntry.capability || 'write',
+              riskTier: policyEntry.riskTier || 'R2',
+            };
+          }
+          const result = await handler(safeArgs, { ...safeMeta, signal: effectiveSignal, approvalInfo }, hostContext);
+          const normalized = result && typeof result === 'object' ? result : { ok: false, error: 'invalid_tool_result' };
+          if (approvalInfo) {
+            if (normalized.data && typeof normalized.data === 'object' && !Array.isArray(normalized.data)) {
+              return { ...normalized, data: { ...normalized.data, approval: approvalInfo } };
+            }
+            return { ...normalized, data: { approval: approvalInfo } };
+          }
+          return normalized;
+        })().catch((error) => structuredFailure(error));
+
         const race = [execPromise];
         if (timeoutMs) {
           race.push(new Promise((resolve) => {
@@ -151,6 +243,7 @@ function createHostToolRegistry(options = {}) {
               resolve(CONTROL_ABORT);
             };
             externalSignal.addEventListener('abort', abortListener, { once: true });
+            if (externalSignal.aborted) abortListener();
           }));
         }
         let result = await Promise.race(race);
@@ -181,12 +274,12 @@ function createHostToolRegistry(options = {}) {
       continue;
     }
     tools.set(name, wrapHandler(name, entry, async (args, meta, hostContext) => (
-      executeWorkspaceTool(name, args, meta, hostContext, meta && meta.signal)
+      executeWorkspaceTool(name, args, meta, hostContext, meta && meta.signal, entry)
     )));
   }
   for (const [name, handler] of Object.entries(extraTools)) {
     if (typeof name === 'string' && name && typeof handler === 'function') {
-      tools.set(name, wrapHandler(name, { capability: 'read' }, handler));
+      tools.set(name, wrapHandler(name, { capability: 'read', readOnly: true, riskTier: 'R0', sideEffect: 'none' }, handler));
     }
   }
   return tools;

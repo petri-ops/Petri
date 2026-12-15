@@ -84,6 +84,64 @@ function registerKernelProtocolRoutes(app, options = {}) {
     }
   });
 
+  function approvalServiceOf() {
+    return service && service.approval && typeof service.approval.list === 'function' ? service.approval : null;
+  }
+
+  app.get('/api/kernel-protocol/approvals', requireLocalUser, async (req, res) => {
+    const approvals = approvalServiceOf();
+    if (!approvals) return res.status(503).json({ ok: false, error: 'approval_service_unavailable', message: '审批服务不可用' });
+    try {
+      const status = String(req.query.status || 'pending');
+      const taskId = req.query.taskId ? String(req.query.taskId) : null;
+      const limit = Number.parseInt(String(req.query.limit || '50'), 10);
+      res.json({ ok: true, approvals: approvals.list({ taskId, status, limit: Number.isFinite(limit) ? limit : 50 }) });
+    } catch (error) {
+      return sendError(res, error, service);
+    }
+    return undefined;
+  });
+
+  app.get('/api/kernel-protocol/approvals/:requestId', requireLocalUser, async (req, res) => {
+    const approvals = approvalServiceOf();
+    if (!approvals) return res.status(503).json({ ok: false, error: 'approval_service_unavailable', message: '审批服务不可用' });
+    try {
+      const request = approvals.get(req.params.requestId);
+      if (!request) return res.status(404).json({ ok: false, error: 'approval_not_found', message: '审批请求不存在' });
+      res.json({ ok: true, approval: approvals.publicView ? approvals.publicView(request) : request });
+    } catch (error) {
+      return sendError(res, error, service);
+    }
+    return undefined;
+  });
+
+  app.post('/api/kernel-protocol/approvals/:requestId/decide', requireLocalUser, async (req, res) => {
+    const approvals = approvalServiceOf();
+    if (!approvals) return res.status(503).json({ ok: false, error: 'approval_service_unavailable', message: '审批服务不可用' });
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    if (body.updatedInput !== undefined && body.updatedInput !== null) {
+      return res.status(400).json({ ok: false, error: 'approval_updated_input_not_allowed', message: '协议模式不支持编辑审批参数' });
+    }
+    try {
+      const decision = String(body.decision || '').trim();
+      const reason = body.reason === undefined || body.reason === null ? null : String(body.reason);
+      const actor = req.user && req.user.id ? String(req.user.id) : 'local-user';
+      const outcome = approvals.decide({ requestId: req.params.requestId, decision, reason, actor });
+      if (!outcome.ok) {
+        const status = outcome.error === 'approval_not_found'
+          ? 404
+          : ['approval_expired', 'approval_already_decided'].includes(outcome.error)
+            ? 409
+            : 400;
+        return res.status(status).json({ ok: false, ...outcome });
+      }
+      res.json({ ok: true, approval: approvals.publicView ? approvals.publicView(outcome.request) : outcome.request });
+    } catch (error) {
+      return sendError(res, error, service);
+    }
+    return undefined;
+  });
+
   app.post('/api/kernel-protocol/tasks', requireLocalUser, async (req, res) => {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const task = body.task;

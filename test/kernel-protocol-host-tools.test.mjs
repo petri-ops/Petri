@@ -35,23 +35,40 @@ const project = dbMod.createProject({ name: 'host-tools-test', description: '', 
 const catalog = require_(path.join(ROOT, 'core/shared-backend/kernel-protocol-tools.js'));
 const { createHostToolRegistry } = require_(path.join(ROOT, 'core/petri-server/kernel-protocol/host-tools.js'));
 const { createKernelProtocolService } = require_(path.join(ROOT, 'core/petri-server/kernel-protocol/service.js'));
+const { createProtocolApprovalService, fingerprintFor } = require_(path.join(ROOT, 'core/petri-server/kernel-protocol/approval.js'));
+const { decideHostToolPolicy } = require_(path.join(ROOT, 'core/petri-server/kernel-protocol/host-policy.js'));
+const { registerKernelProtocolRoutes } = require_(path.join(ROOT, 'core/petri-server/routes/kernel-protocol.js'));
+const express = require_(path.join(ROOT, 'core/petri-server/node_modules/express'));
 const { executeToolCall } = require_(path.join(ROOT, 'core/petri-server/agent-tools/tool-execution.js'));
 const toolDefs = require_(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs.js'));
 
 const HOST_CTX = { projectId: project.id, userId: 'local-user' };
 const READ_META = { taskId: 't-host', callId: 'call_host_1', idempotencyKey: 'idem-host-1', permissions: { granted: ['read'], required: 'read' }, timeoutMs: 5000 };
 
-test('tools-catalog：云端目录与 petri-server 工具 schema 对齐，危险工具不在暴露清单', () => {
-  assert.deepEqual([...catalog.PROTOCOL_TOOL_NAMES].sort(), ['echo', 'workspace_find', 'workspace_list', 'workspace_read', 'workspace_search']);
+test('tools-catalog：云端目录与 petri-server 工具 schema 对齐，capability/风险元数据单源，危险工具不在暴露清单', () => {
+  assert.deepEqual([...catalog.PROTOCOL_TOOL_NAMES].sort(), ['echo', 'workspace_find', 'workspace_list', 'workspace_read', 'workspace_search', 'workspace_write']);
   const descriptors = catalog.listProtocolToolDescriptors();
-  assert.equal(descriptors.length, 5);
-  for (const descriptor of descriptors) {
+  assert.equal(descriptors.length, 6);
+  const byName = new Map(descriptors.map((descriptor) => [descriptor.name, descriptor]));
+  for (const name of ['echo', 'workspace_list', 'workspace_find', 'workspace_search', 'workspace_read']) {
+    const descriptor = byName.get(name);
     assert.equal(descriptor.contract.capability, 'read');
     assert.equal(descriptor.contract.idempotency, 'pure');
-    assert.equal(descriptor.contract.errorModel, 'structured');
+    assert.equal(descriptor.metadata.readOnly, true);
+    assert.equal(descriptor.metadata.needsApproval, false);
+    assert.equal(descriptor.metadata.riskTier, 'R0');
+    assert.equal(descriptor.metadata.sideEffect, 'none');
   }
+  const write = byName.get('workspace_write');
+  assert.equal(write.contract.capability, 'write');
+  assert.equal(write.contract.idempotency, 'keyed');
+  assert.equal(write.metadata.capability, 'write');
+  assert.equal(write.metadata.readOnly, false);
+  assert.equal(write.metadata.needsApproval, true);
+  assert.equal(write.metadata.riskTier, 'R2');
+  assert.equal(write.metadata.sideEffect, 'workspace-write');
   const defsByName = new Map(toolDefs.TOOL_DEFS.map((item) => [item.function.name, item.function]));
-  for (const name of ['workspace_list', 'workspace_find', 'workspace_search', 'workspace_read']) {
+  for (const name of ['workspace_list', 'workspace_find', 'workspace_search', 'workspace_read', 'workspace_write']) {
     const entry = catalog.getProtocolToolCatalogEntry(name);
     const def = defsByName.get(name);
     assert.ok(entry, `catalog missing ${name}`);
@@ -59,8 +76,8 @@ test('tools-catalog：云端目录与 petri-server 工具 schema 对齐，危险
     assert.equal(entry.description, def.description, `${name} description drift`);
     assert.deepEqual(entry.schema, def.parameters, `${name} schema drift`);
   }
-  for (const dangerous of ['workspace_write', 'workspace_replace', 'workspace_exec', 'workspace_exec_background', 'process_stop', 'process_status', 'resident_task_create']) {
-    assert.equal(catalog.getProtocolToolCatalogEntry(dangerous), null, `${dangerous} 不应进入云端最小只读目录`);
+  for (const dangerous of ['workspace_replace', 'workspace_exec', 'workspace_exec_background', 'process_stop', 'process_status', 'resident_task_create']) {
+    assert.equal(catalog.getProtocolToolCatalogEntry(dangerous), null, `${dangerous} 不应进入云端最小目录`);
     assert.equal(catalog.PROTOCOL_TOOL_NAMES.includes(dangerous), false);
   }
 });
@@ -69,7 +86,7 @@ test('tools-host：真实 workspace_list/find/search/read 经宿主回调执行�
   const tools = createHostToolRegistry();
   assert.equal(typeof tools.get('echo'), 'function');
   assert.equal(typeof tools.get('workspace_list'), 'function');
-  assert.equal(tools.get('workspace_write'), undefined);
+  assert.equal(typeof tools.get('workspace_write'), 'function');
   assert.equal(tools.get('workspace_exec'), undefined);
 
   const listed = await tools.get('workspace_list')({}, READ_META, HOST_CTX);
@@ -203,4 +220,251 @@ test('tools-service：service.runTask 把 context.projectId 绑定到宿主回�
   assert.match(run.toolResults.ok.data.content, /TP53/);
   assert.equal(run.toolResults.missing.ok, false);
   assert.equal(run.toolResults.missing.error, 'file_not_found');
+});
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function waitForPending(approvalService, taskId) {
+  for (let i = 0; i < 120; i += 1) {
+    const items = approvalService.list({ status: 'pending', taskId });
+    if (items.length > 0) return items[0];
+    await sleep(15);
+  }
+  throw new Error(`pending approval timeout for ${taskId}`);
+}
+
+test('tools-policy：只读 allow / 写请求 approval / capability 上限 / deny 开关 / R3 拒绝', () => {
+  const readEntry = catalog.getProtocolToolCatalogEntry('workspace_read');
+  const writeEntry = catalog.getProtocolToolCatalogEntry('workspace_write');
+  const grantedRead = { permissions: { granted: ['read'], required: 'read' } };
+  const grantedWrite = { permissions: { granted: ['write'], required: 'write' } };
+
+  assert.equal(decideHostToolPolicy({ entry: readEntry, meta: grantedRead, env: {} }).decision, 'allow');
+  const writeDecision = decideHostToolPolicy({ entry: writeEntry, meta: grantedWrite, env: {}, approvalTtlMs: 1234 });
+  assert.equal(writeDecision.decision, 'approval');
+  assert.equal(writeDecision.approval.scope, 'once');
+  assert.equal(writeDecision.approval.guardKey, 'tool:workspace_write');
+  assert.equal(writeDecision.approval.ttlMs, 1234);
+  assert.equal(writeDecision.risk.capability, 'write');
+  assert.equal(writeDecision.risk.riskTier, 'R2');
+  assert.equal(writeDecision.risk.sideEffect, 'workspace-write');
+
+  const missingCapability = decideHostToolPolicy({ entry: writeEntry, meta: { permissions: { granted: ['read'], required: 'write' } }, env: {} });
+  assert.equal(missingCapability.decision, 'deny');
+  assert.equal(missingCapability.code, 'tool_permission_denied');
+
+  const globalDenied = decideHostToolPolicy({ entry: writeEntry, meta: grantedWrite, env: { PETRI_KERNEL_PROTOCOL_TOOL_POLICY: 'deny' } });
+  assert.equal(globalDenied.decision, 'deny');
+  assert.equal(globalDenied.reason, 'mutating_tools_disabled');
+
+  const r3 = decideHostToolPolicy({ entry: { name: 'danger', capability: 'exec', readOnly: false, riskTier: 'R3', sideEffect: 'execution' }, meta: { permissions: { granted: ['*'] } }, env: {} });
+  assert.equal(r3.decision, 'deny');
+  assert.equal(r3.reason, 'risk_tier_r3_denied');
+});
+
+test('tools-approval-service：指纹/去重/决定/重启恢复/超时/取消/防篡改/一次性消费', async () => {
+  const svc = createProtocolApprovalService({ env: { PETRI_KERNEL_PROTOCOL_APPROVAL_TIMEOUT_MS: '5000' } });
+  const args = { path: 'approval-service.txt', content: 'content-a' };
+  const taskId = 't_apr_service';
+  const created = svc.create({ taskId, toolName: 'workspace_write', args, guardKey: 'tool:workspace_write', capability: 'write', riskTier: 'R2', sideEffect: 'workspace-write', context: { projectId: project.id } });
+  assert.equal(created.ok, true);
+  assert.equal(created.created, true);
+  const req = created.request;
+  assert.match(req.fingerprint, /^[0-9a-f]{32}$/);
+  assert.equal(req.fingerprint, fingerprintFor('workspace_write', args));
+  assert.equal(req.status, 'pending');
+  assert.equal(req.inputEditable, false);
+  assert.equal(Object.prototype.hasOwnProperty.call(req, 'args'), false, '审批记录不保存结构化原始 args 字段（只有脱敏有界 argsPreview）');
+  assert.equal(typeof req.argsPreview, 'string');
+  assert.equal(req.extraRawArgs, undefined);
+  const dup = svc.create({ taskId, toolName: 'workspace_write', args, guardKey: 'tool:workspace_write' });
+  assert.equal(dup.created, false);
+  assert.equal(dup.request.requestId, req.requestId, '同 taskId+fingerprint+guardKey pending 幂等复用');
+
+  const listed = svc.list({ status: 'pending', taskId });
+  assert.ok(listed.some((item) => item.requestId === req.requestId));
+  const approved = svc.decide({ requestId: req.requestId, decision: 'approve', actor: 'local-user', reason: 'unit-approve' });
+  assert.equal(approved.ok, true);
+  assert.equal(approved.request.status, 'approved');
+  assert.equal(svc.decide({ requestId: req.requestId, decision: 'deny' }).error, 'approval_already_decided');
+
+  const svcRestart = createProtocolApprovalService({ env: {} });
+  const reloaded = svcRestart.get(req.requestId);
+  assert.equal(reloaded.status, 'approved');
+  assert.equal(reloaded.decidedBy, 'local-user');
+  assert.equal(reloaded.decisionReason, 'unit-approve');
+  assert.equal(reloaded.consumedAt, null);
+
+  const tampered = svcRestart.consumeApproved(req.requestId, { toolName: 'workspace_write', args: { ...args, content: 'tampered' } });
+  assert.equal(tampered.approved, false);
+  assert.equal(tampered.errorCode, 'approval_fingerprint_mismatch');
+  assert.equal(svcRestart.get(req.requestId).consumedAt, null, '指纹不匹配不得消耗审批');
+  const consumed = svcRestart.consumeApproved(req.requestId, { toolName: 'workspace_write', args });
+  assert.equal(consumed.approved, true);
+  assert.ok(svcRestart.get(req.requestId).consumedAt > 0);
+  const reused = svcRestart.consumeApproved(req.requestId, { toolName: 'workspace_write', args });
+  assert.equal(reused.approved, false);
+  assert.equal(reused.errorCode, 'approval_already_used');
+
+  const pendingTask = 't_apr_restart_pending';
+  const pendingCreated = svcRestart.create({ taskId: pendingTask, toolName: 'workspace_write', args: { path: 'pending.txt', content: 'p' }, guardKey: 'tool:workspace_write' });
+  const svcThird = createProtocolApprovalService({ env: {} });
+  assert.equal(svcThird.get(pendingCreated.request.requestId).status, 'pending', 'pending 审批跨实例/重启恢复');
+  assert.equal(svcThird.decide({ requestId: pendingCreated.request.requestId, decision: 'deny', reason: 'deny-after-restart' }).ok, true);
+  const svcFourth = createProtocolApprovalService({ env: {} });
+  assert.equal(svcFourth.get(pendingCreated.request.requestId).status, 'denied');
+  assert.equal(svcFourth.get(pendingCreated.request.requestId).decisionReason, 'deny-after-restart');
+
+  const timeoutSvc = createProtocolApprovalService({ env: { PETRI_KERNEL_PROTOCOL_APPROVAL_TIMEOUT_MS: '110' } });
+  const timeoutRes = await timeoutSvc.requestAndWait({ taskId: 't_apr_timeout', toolName: 'workspace_write', args: { path: 't.txt', content: 't' }, guardKey: 'tool:workspace_write' });
+  assert.equal(timeoutRes.approved, false);
+  assert.equal(timeoutRes.status, 'expired');
+  assert.equal(timeoutRes.errorCode, 'approval_timeout');
+  assert.equal(timeoutSvc.get(timeoutRes.requestId).status, 'expired');
+
+  const cancelSvc = createProtocolApprovalService({ env: { PETRI_KERNEL_PROTOCOL_APPROVAL_TIMEOUT_MS: '5000' } });
+  const controller = new AbortController();
+  const cancelWait = cancelSvc.requestAndWait({ taskId: 't_apr_cancel', toolName: 'workspace_write', args: { path: 'c.txt', content: 'c' }, guardKey: 'tool:workspace_write' }, { signal: controller.signal });
+  setTimeout(() => controller.abort(), 30);
+  const cancelRes = await cancelWait;
+  assert.equal(cancelRes.approved, false);
+  assert.equal(cancelRes.status, 'cancelled');
+  assert.equal(cancelRes.errorCode, 'approval_cancelled');
+  assert.equal(cancelSvc.get(cancelRes.requestId).status, 'cancelled');
+});
+
+test('tools-write-approval：workspace_write 审批通过/幂等/拒绝/超时/取消/策略关闭', async () => {
+  const approvalSvc = createProtocolApprovalService({ env: { PETRI_KERNEL_PROTOCOL_APPROVAL_TIMEOUT_MS: '5000' } });
+  const registry = createHostToolRegistry({ approvalService: approvalSvc, env: {} });
+  const writeMeta = (taskId, callId, idempotencyKey, extra = {}) => ({ taskId, callId, idempotencyKey, permissions: { granted: ['read', 'write'], required: 'write' }, timeoutMs: 5000, ...extra });
+
+  const approvedPromise = registry.get('workspace_write')({ path: 'approval-approved.txt', content: 'approved-content\n' }, writeMeta('t_host_write_approve', 'call_wa_1', 'idem-wa-1'), HOST_CTX);
+  const pendingApprove = await waitForPending(approvalSvc, 't_host_write_approve');
+  assert.equal(pendingApprove.toolName, 'workspace_write');
+  assert.equal(pendingApprove.capability, 'write');
+  assert.equal(pendingApprove.riskTier, 'R2');
+  assert.match(pendingApprove.fingerprint, /^[0-9a-f]{32}$/);
+  assert.equal(approvalSvc.decide({ requestId: pendingApprove.requestId, decision: 'approve', reason: 'unit approved' }).ok, true);
+  const approvedResult = await approvedPromise;
+  assert.equal(approvedResult.ok, true);
+  assert.equal(approvedResult.data.path, 'approval-approved.txt');
+  assert.equal(approvedResult.data.approval.requestId, pendingApprove.requestId);
+  assert.equal(approvedResult.data.approval.status, 'approved');
+  assert.equal(fs.readFileSync(path.join(workspaceDir, 'approval-approved.txt'), 'utf8'), 'approved-content\n');
+  assert.ok(approvalSvc.get(pendingApprove.requestId).consumedAt > 0);
+
+  const replay = await registry.get('workspace_write')({ path: 'approval-approved.txt', content: 'approved-content\n' }, writeMeta('t_host_write_approve', 'call_wa_1', 'idem-wa-1'), HOST_CTX);
+  assert.deepEqual(replay, approvedResult, '同 idempotencyKey 命中宿主缓存，不重复审批/执行');
+  assert.equal(approvalSvc.list({ status: 'pending', taskId: 't_host_write_approve' }).length, 0);
+
+  const deniedPromise = registry.get('workspace_write')({ path: 'approval-denied.txt', content: 'denied\n' }, writeMeta('t_host_write_deny', 'call_wd_1', 'idem-wd-1'), HOST_CTX);
+  const pendingDeny = await waitForPending(approvalSvc, 't_host_write_deny');
+  assert.equal(approvalSvc.decide({ requestId: pendingDeny.requestId, decision: 'deny', reason: 'unit denied' }).ok, true);
+  const deniedResult = await deniedPromise;
+  assert.equal(deniedResult.ok, false);
+  assert.equal(deniedResult.error, 'approval_denied');
+  assert.equal(fs.existsSync(path.join(workspaceDir, 'approval-denied.txt')), false);
+  assert.equal(approvalSvc.get(pendingDeny.requestId).status, 'denied');
+
+  const timeoutSvc = createProtocolApprovalService({ env: { PETRI_KERNEL_PROTOCOL_APPROVAL_TIMEOUT_MS: '120' } });
+  const timeoutRegistry = createHostToolRegistry({ approvalService: timeoutSvc, env: {} });
+  const timeoutResult = await timeoutRegistry.get('workspace_write')({ path: 'approval-timeout.txt', content: 'late\n' }, writeMeta('t_host_write_timeout', 'call_wt_1', 'idem-wt-1'), HOST_CTX);
+  assert.equal(timeoutResult.ok, false);
+  assert.equal(timeoutResult.error, 'approval_timeout');
+  assert.equal(fs.existsSync(path.join(workspaceDir, 'approval-timeout.txt')), false);
+  assert.equal(timeoutSvc.list({ status: 'all', taskId: 't_host_write_timeout' })[0].status, 'expired');
+
+  const cancelSvc = createProtocolApprovalService({ env: { PETRI_KERNEL_PROTOCOL_APPROVAL_TIMEOUT_MS: '5000' } });
+  const cancelRegistry = createHostToolRegistry({ approvalService: cancelSvc, env: {} });
+  const controller = new AbortController();
+  const cancelPromise = cancelRegistry.get('workspace_write')({ path: 'approval-cancel.txt', content: 'cancel\n' }, writeMeta('t_host_write_cancel', 'call_wc_1', 'idem-wc-1', { signal: controller.signal }), HOST_CTX);
+  const pendingCancel = await waitForPending(cancelSvc, 't_host_write_cancel');
+  controller.abort();
+  const cancelResult = await cancelPromise;
+  assert.equal(cancelResult.ok, false);
+  assert.ok(['tool_cancelled', 'approval_cancelled'].includes(cancelResult.error));
+  await sleep(80);
+  assert.equal(cancelSvc.get(pendingCancel.requestId).status, 'cancelled');
+  assert.equal(fs.existsSync(path.join(workspaceDir, 'approval-cancel.txt')), false);
+
+  const policyDenyRegistry = createHostToolRegistry({ approvalService: approvalSvc, env: { PETRI_KERNEL_PROTOCOL_TOOL_POLICY: 'deny' } });
+  const policyDeny = await policyDenyRegistry.get('workspace_write')({ path: 'approval-policy-denied.txt', content: 'no\n' }, writeMeta('t_host_write_policy', 'call_wp_1', 'idem-wp-1'), HOST_CTX);
+  assert.equal(policyDeny.ok, false);
+  assert.equal(policyDeny.error, 'policy_denied');
+  assert.equal(fs.existsSync(path.join(workspaceDir, 'approval-policy-denied.txt')), false);
+
+  const noApprovalRegistry = createHostToolRegistry({ env: {} });
+  const noApproval = await noApprovalRegistry.get('workspace_write')({ path: 'approval-unavailable.txt', content: 'no\n' }, writeMeta('t_host_write_unavail', 'call_wu_1', 'idem-wu-1'), HOST_CTX);
+  assert.equal(noApproval.ok, false);
+  assert.equal(noApproval.error, 'approval_unavailable');
+  assert.equal(fs.existsSync(path.join(workspaceDir, 'approval-unavailable.txt')), false);
+});
+
+test('tools-approval-routes：本地审批通道 list/get/decide 与错误映射', async () => {
+  const approvalSvc = createProtocolApprovalService({ env: {} });
+  const env = {
+    PETRI_KERNEL_EXECUTION_BACKEND: 'protocol',
+    KERNEL_PROTOCOL_HOST: '127.0.0.1',
+    KERNEL_PROTOCOL_PORT: '1',
+    KERNEL_PROTOCOL_TOKEN: 'fake-token-approval-route-test',
+  };
+  const service = createKernelProtocolService({ env, clientFactory: () => ({}), approvalService: approvalSvc });
+  const app = express();
+  app.use(express.json());
+  app.use((req, _res, next) => { req.user = { id: 'local-user', role: 'admin' }; next(); });
+  registerKernelProtocolRoutes(app, { service });
+  const server = await new Promise((resolve) => {
+    const s = app.listen(0, '127.0.0.1', () => resolve(s));
+  });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const taskId = 't_route_approval';
+    const created = approvalSvc.create({ taskId, toolName: 'workspace_write', args: { path: 'route.txt', content: 'route\n' }, guardKey: 'tool:workspace_write', capability: 'write', riskTier: 'R2', sideEffect: 'workspace-write', context: { projectId: project.id } });
+    const requestId = created.request.requestId;
+
+    const listRes = await fetch(`${base}/api/kernel-protocol/approvals?status=pending&taskId=${taskId}`);
+    assert.equal(listRes.status, 200);
+    const list = await listRes.json();
+    assert.equal(list.ok, true);
+    assert.ok(list.approvals.some((item) => item.requestId === requestId));
+    assert.equal(JSON.stringify(list).includes('route\\n'), false, '列表不返回原始参数正文');
+
+    const getRes = await fetch(`${base}/api/kernel-protocol/approvals/${requestId}`);
+    assert.equal(getRes.status, 200);
+    assert.equal((await getRes.json()).approval.requestId, requestId);
+
+    const editRes = await fetch(`${base}/api/kernel-protocol/approvals/${requestId}/decide`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ decision: 'approve', updatedInput: { path: 'route2.txt', content: 'x' } }),
+    });
+    assert.equal(editRes.status, 400);
+    assert.equal((await editRes.json()).error, 'approval_updated_input_not_allowed');
+
+    const decideRes = await fetch(`${base}/api/kernel-protocol/approvals/${requestId}/decide`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ decision: 'approve', reason: 'route approve' }),
+    });
+    assert.equal(decideRes.status, 200);
+    const decided = await decideRes.json();
+    assert.equal(decided.ok, true);
+    assert.equal(decided.approval.status, 'approved');
+
+    const again = await fetch(`${base}/api/kernel-protocol/approvals/${requestId}/decide`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ decision: 'deny' }),
+    });
+    assert.equal(again.status, 409);
+    assert.equal((await again.json()).error, 'approval_already_decided');
+
+    const missing = await fetch(`${base}/api/kernel-protocol/approvals/apr_missing`);
+    assert.equal(missing.status, 404);
+    assert.equal((await missing.json()).error, 'approval_not_found');
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
 });
