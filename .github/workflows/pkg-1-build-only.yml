@@ -129,8 +129,30 @@ jobs:
       - name: Build Windows x64 NSIS (build-only, --publish never)
         run: npm run build:win -- --publish never
 
-      - name: Inject release notes into latest-win.yml
-        run: node scripts/upg-p2-04-release-notes.mjs --inject --manifest dist/latest-win.yml --doc docs/releases/v0.0.7.md
+      - name: Ensure latest-win.yml and inject release notes
+        shell: pwsh
+        run: |
+          $version = (node -p "require('./package.json').version").Trim()
+          if ((Test-Path dist/latest.yml) -and -not (Test-Path dist/latest-win.yml)) {
+            Copy-Item dist/latest.yml dist/latest-win.yml
+          }
+          if (-not (Test-Path dist/latest-win.yml)) {
+            $exe = Get-Item "dist/Petri-$version-x64.exe"
+            $stream = [System.IO.File]::OpenRead($exe.FullName)
+            try { $sha512 = [Convert]::ToBase64String([System.Security.Cryptography.SHA512]::Create().ComputeHash($stream)) } finally { $stream.Dispose() }
+            $lines = @(
+              "version: $version",
+              "files:",
+              "  - url: $($exe.Name)",
+              "    sha512: $sha512",
+              "    size: $($exe.Length)",
+              "path: $($exe.Name)",
+              "sha512: $sha512",
+              "releaseDate: '$((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ'))'"
+            )
+            [System.IO.File]::WriteAllText((Join-Path (Get-Location) 'dist/latest-win.yml'), (($lines -join "`n") + "`n"))
+          }
+          node scripts/upg-p2-04-release-notes.mjs --inject --manifest dist/latest-win.yml --doc docs/releases/v0.0.7.md
 
       - name: Compute SHA-256 and verify manifest
         shell: pwsh
