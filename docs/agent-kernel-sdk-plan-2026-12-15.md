@@ -1,41 +1,117 @@
-# 通用 Agent 内核 SDK 边界化 — 立项排队（2026-12-15）
+# 通用 Agent 内核 SDK 边界化 — 规划（2026-12-15 · planned / queued）
 
 > **用户裁决（2026-12-15）**：「按照规划，我觉得 UPG 全部完成之后再做比较好，可以先立项，排上队。」
-> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（planned / queued）——只登记方向、范围与排队位置；不占串行工作包槽位、不自动开工、未获发令不启动。
-> **准入闸门**：`docs/product-upgrade-plan-2026-12-14.md` 的 UPG-P0-01 … UPG-P2-04 全部收口后，才按本文件逐包发令。
+> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（planned / queued）——登记方向、边界、执行级工作包与验收；不占串行工作包槽位、不自动开工、未获发令不启动。
+> **准入闸门**：UPG-P0-01 … UPG-P2-04 已全部收口（2026-12-15）；S0 起仍须 owner 逐包发令。
+> **2026-12-15 细化**：吸收同日「通用 Agent SDK 讨论纪要」——分层、边界三筛、编排层、稳定与精确四件事、可迁移性、模型无关、易漏清单与抽离顺序。
 
-## 1. 目标（对标 Qoder Agent SDK 的形态）
+## 1. 目标与分层
 
-把驱动 Petri 自身的「通用 agent 运行时」以 SDK 形式开放：任务规划、工具调用、上下文与会话管理、权限管控、长短期记忆——一套内核实现，可嵌入其他产品（TS / Python / Java 应用）；未来新产品只关注界面与内容，不再重复模型交互层。
+把驱动 Petri 自身的「通用 agent 运行时」抽成可嵌入 SDK：任务规划、工具调用、上下文与会话、权限管控、长短期记忆——一套内核实现，可嵌入其他产品（TS / Python / Java 应用）；新产品只关注界面与内容，不重复模型交互层。
 
-## 2. 现状基线（2026-12-15 评估现读，开工前需复核）
+| 层 | 职责 | 归属 |
+| --- | --- | --- |
+| 宿主 Host | UI、权限、账号、环境 | 宿主产品自己实现（Petri Desktop / 第二宿主 CLI / 未来应用） |
+| 适配层 Adapter | 模型 Provider、工具/沙箱、存储、宿主回调、审批、遥测、MCP/插件 | 每类 adapter 由宿主注入，配契约测试 |
+| 内核 Kernel | ① 运行时 Loop ② 规划→执行→验证 ③ 上下文/记忆 ④ 工具契约/权限 ⑤ 编排调度 ⑥ 观测·成本·治理 | `core/packages/kernel`（SDK 本体） |
+| 编排层 | 子 Agent / 蜂群协作：内核之上的内置模块，随 SDK 交付，**默认开、可关、可换**；对外只暴露一个 Task API | 内核包内模块（不另造第二套 executor/task truth） |
 
-- **体量**：通用内核候选模块 19,961 行（core/petri-server 内：模型交互 3,733 / 主循环+harness+审批+决策 9,992 / 工具契约与执行 2,989 / 记忆·观测·事件·任务存储 3,247）；加 `core/shared-backend` 的 `llm-providers` 4,160、`loop-checkpoint` 861、`loop-repair-strategy` 971 等约 2.7 万行，≈ 全盘产品代码（325,915 行）的 8%。
+**边界三筛**（一项能力进 SDK 核心须同时满足）：①所有宿主都要；②与单 Agent 怎么干活直接相关；③不做会影响正确性或安全。其余放可选扩展或留给宿主。SDK ≠ 产品：账号、计费、多租户、云托管、UI 不做。
+
+**判据**：经典公式 Agent = 模型（脑）+ Planning + Memory + Tools；管「一个 Agent 怎么干活」进内核，管「多个 Agent 怎么协作」进编排层，跟具体产品相关进 Adapter/宿主。
+
+## 2. 现状基线（2026-12-14/15 评估，S0 开工前复核校准）
+
+- **前置依赖已满足**：UPG-P0-01～P2-04 全部收口（含 UPG-P1-03 工具契约 2.0、UPG-P1-04 路由与成本账本、UPG-P1-05 信任产品化）。
+- **体量（待 S0 实测统一口径）**：计划口径 2026-12-15 记通用内核候选 19,961 行（core/petri-server：模型交互 3,733 / 主循环+harness+审批+决策 9,992 / 工具契约与执行 2,989 / 记忆·观测·事件·任务存储 3,247）+ `core/shared-backend` 的 `llm-providers` 4,160、`loop-checkpoint` 861、`loop-repair-strategy` 971 等约 2.7 万行，≈ 全盘产品代码（325,915 行）的 8%；同日讨论纪要记 1,702 文件 / 322,798 行 / 1,411 tests（两处口径不一致，以 S0 实测为准并在证据中登记差异原因）。
 - **Harness 专属**：`helpers/harness` 976 + `harness-integration` 304 + `routes/ai-agent/harness.js` 34 = 1,314 行（约 0.4%）。
 - **稳定性现状（内部级，非对外 SDK 级）**：closeout 28/28、Harness HK-01 16/16、Golden Task 6/6（mock 脚本化 provider）；无 ports/协议抽象（内核直接 require `db.getDatabase()` / Express routes / 全局单例）、无版本化、无多语言 client；项目仍在 G0（v0.0.7）。
-- **能力缺口**：UPG-P1-03 工具契约 2.0、UPG-P1-04 模型路由与成本账本、UPG-P1-05 信任产品化尚未收口（UPG-P1-02 上下文与记忆 2026-12-15 已收口）。
+- **已有可复用能力**：工具契约 2.0（schema/权限/幂等/错误/审计回放）、模型路由与成本账本（taskId 归因/缓存/成本估算）、信任产品化（来源链/证据包/脱敏/权限边界）、上下文与记忆治理（全作用域/本地检索/防污染/出网审计）、Learning loop（opt-in/人工批准/版本化评测）。
 
-## 3. 建议工作包（UPG 全部收口后逐包发令，开工时按 checklist 细化）
+## 3. 工作包（S0–S3 逐包发令，S0 先行；S1 起单独发令）
 
-| 包 | 内容 | 体量 |
-| --- | --- | --- |
-| KERNEL-SDK-S0 | 边界测绘（只读）：内核模块依赖清单 + ports 草案（Model / Tool / Policy / Storage / Event）+ 协议草案 | S |
-| KERNEL-SDK-S1 | 仓内抽包 `core/packages/kernel`；petri-server 改为消费它（Petri 为第一宿主，单一真源）；零行为变化、同套 HK-01 + Golden Task 全绿 | M/L |
-| KERNEL-SDK-S2 | 第二宿主 demo（CLI 或最小产品）：用真实 Provider 跑一遍 Golden，证明「只写界面 + 内容即可」 | M |
-| KERNEL-SDK-S3 | 对外 SDK（另行裁决）：版本化、文档、多语言薄 client（TS 先行，Python/Java 走协议）；是否独立仓 / npm 发布须单独发令 | L |
+| 包 | 内容 | 体量 | 关键交付 | 验收（最低） |
+| --- | --- | --- | --- | --- |
+| KERNEL-SDK-S0 | 边界测绘（只读）：模块依赖清单 + 宿主耦合审计 + ports 草案 + 协议/状态 schema 草案 + 机械门禁设计 | S | 模块候选清单、边界分类表、ports 草案、协议草案、S1 拆包清单与风险登记 | 证据落盘；清单/口径可复核；未改运行时代码 |
+| KERNEL-SDK-S1 | 仓内抽包 `core/packages/kernel` + Petri 第一宿主适配；单一真源；冻结公开边界（schema+契约测试）；零宿主依赖 lint；state 导出导入+迁移器 | M/L | kernel 包、adapter 实现、边界 lint、契约测试、状态迁移器 | 旧行为零变化：同套 HK-01 + Golden Task 全绿；无第二份实现；closeout 全绿 |
+| KERNEL-SDK-S2 | 第二宿主（最小 CLI）+ 编排模块内置可用（默认开/可关/可换，单一 Task API）；跨宿主复用同一套 Golden/契约测试 | M | CLI demo、最小存储/审批适配、编排 Task API、quickstart | CLI 跑通 Golden；契约测试跨宿主通过；只写界面+内容即可（真实 Provider 条件见 §7） |
+| KERNEL-SDK-S3 | 对外 SDK（另行裁决）：版本化、公开 API 冻结、文档/quickstart/示例、多语言薄 client（TS 先行，Python/Java 走协议）；独立仓 / npm 发布单独发令 | L | 版本化包、文档、TS client、协议 schema、发布方案 | owner 另行裁决后才开工；无私有提示词/凭据泄漏 |
 
-> S0–S3 不一次开工：S0 可在 UPG 收口后先批；S1 起须逐包单独发令。
+> S0–S3 不一次开工；S0 可在 UPG 收口后先批；S1 起须逐包单独发令。
 
-## 4. 非范围与红线
+### 3.1 KERNEL-SDK-S0 边界测绘（只读）
 
-- 本文件 = 立项排队，不是开工授权；UPG 全部收口前零实现、零代码改动。
+1. **模块盘点**：内核候选模块逐文件清单（路径/行数/入出依赖/调用方/测试覆盖/所属分类），统一行数口径并与 §2 差异对账。
+2. **宿主耦合审计**：逐项列出 `db.getDatabase()`、Express routes、Electron/`app`、全局单例、文件系统路径、凭据读取、系统提示词/人设硬编码；按边界三筛分类为「内核 / 编排 / 适配器 / 宿主」。
+3. **术语与边界冻结**：落盘分层表、边界三筛判据、术语表（Task/Turn/Tool/Artifact/Checkpoint/Session/Memory 等既有真源术语复用，不造第二套）。
+4. **ports 草案**（含方法签名、错误模型、能力协商 `capability descriptor`、版本字段）：
+   - `ModelProvider`：流式/非流式、工具调用、usage/成本估算、模型能力档位（capability profile）与降级；
+   - `ToolRegistry` / `ToolExecutor`：对接既有工具契约 2.0（schema/权限/幂等/错误/审计回放），保留 MCP/skills/packs 外部契约保守缺省；
+   - `Policy` / `Approval`：三档审批与宿主确认回调、权限收敛（子 Agent ≤ 父级）、审计事件；
+   - `Storage` / `State`：会话/任务/checkpoint/记忆/事件；schema 版本化、导出/导入与迁移器接口；
+   - `Event` / `Trace` / `Usage`：事件流、trace 树、成本归集、脱敏；
+   - 可选 `Memory` / `Retrieval`、`Orchestrator`（Task API）。
+5. **协议与版本化草案**：契约 semver 策略、破坏性改动大版本、兼容矩阵与弃用策略、能力缺失时明确降级或报错。
+6. **机械门禁设计**：内核零宿主依赖 lint/架构检查、ports/adapter 契约测试模板、eval 发版门禁（golden 集 + 回归基线：成功率、成本/任务、P95、误报率）。
+7. **S1 切分清单**：先抽哪些模块（建议顺序：模型交互 → 主循环/harness → 工具契约/执行 → 上下文/记忆 → 任务/事件/成本），旧实现删除/转发策略，零行为变化的验证方式与回滚方案。
+8. **风险与裁决点登记**：见 §7；S0 证据落 `acceptance/`（建议 `acceptance/agent-kernel-sdk-s0/`），仅只读脚本/报告，不改运行时代码。
+
+### 3.2 KERNEL-SDK-S1 仓内抽包（Petri 第一宿主）
+
+- 建 `core/packages/kernel`（package.json / exports / 内部模块结构），公开边界按 S0 冻结的 schema + 契约测试落地。
+- petri-server 改为消费 kernel，通过 adapter 注入：db/SQLite、Express/route、文件系统/资源路径、凭据、宿主审批回调、事件/遥测、系统提示词/人设（**参数化**，不进 SDK）。
+- 单一真源（G5）：迁移后删除旧实现，不留第二份；静态检查内核零宿主依赖（无 `db.getDatabase()` / Express / Electron / 全局单例 / 宿主路径）。
+- state 导出/导入 + 迁移器：会话/任务/checkpoint/记忆 schema 带版本，导出后可导入另一宿主（先做接口与本地适配）。
+- 评估门禁：既有 1,411 tests（现读）与 Golden Task 集作为发版/回归门禁，退化即拦。
+- 验收：零行为变化（抽包前后同套 HK-01 + Golden Task 全绿）、无第二份实现、边界门禁绿、closeout 全绿、证据落 `acceptance/`；打包后 `core/packages` 在 asar/extraResources 可解析（packaged 路径回归）。
+
+### 3.3 KERNEL-SDK-S2 第二宿主 + 编排
+
+- 最小 CLI 宿主：不依赖 Express/Electron/主仓 DB；本地文件或 SQLite 存储 adapter、环境变量/宿主回调凭据、CLI 审批确认、trace/成本输出；复用同一套 Golden 与契约测试。
+- 编排层：内置模块随 SDK 交付，默认开、可关、可换；对外只暴露一个 Task API；派发/分群/调度/汇总，预算与并发上限、权限收敛（≤ 父级）、上下文隔离、取消级联/孤儿回收/断点恢复、汇总裁决（结构化/去重/冲突裁决/证据回溯）、trace 树 + 成本归集；简单任务自动走单 Agent；常用模式（链式/路由/并行/orchestrator-workers/evaluator-optimizer）按需落地。
+- 验收：CLI 跑通 Golden（真实 Provider 条件未满足时如实降级 mock 并记录，不伪造）；同一契约测试在 Petri 与 CLI 双宿主通过；证明新宿主只需界面 + 内容。
+
+### 3.4 KERNEL-SDK-S3 对外 SDK（另行裁决）
+
+- 公开 API/协议冻结 v1、semver 与兼容矩阵、弃用策略；文档、quickstart、示例；TS client 先行，Python/Java 以协议薄 client；是否独立仓 / npm 发布须 owner 单独发令。
+- 安全红线：私有提示词/人设不泄漏，凭据跟人走（宿主提供），审批/权限边界不弱化；对外分发/发布另行裁决。
+
+## 4. 稳定与精确（工程硬要求）
+
+1. **契约版本化**：semver；破坏性改动只进大版本；兼容矩阵 + 弃用策略。
+2. **能力自描述 + 协商**：capability descriptor；缺能力明确降级或报错，不静默。
+3. **外部依赖全走 adapter**：每个 adapter 配契约测试；内核不得直接依赖宿主实现。
+4. **eval 门禁**：golden 集 + 回归基线进发版/回归门禁（成功率、成本/任务、P95、误报率），退化即拦。
+5. **证据链默认开**：来源链/事件/trace/审计在 SDK 路径默认可用且脱敏。
+
+## 5. 可迁移性与模型无关
+
+- 能迁的是决策内核 + 记忆；文件、屏幕、网络属于宿主现场。条件：内核零宿主依赖、状态可导出导入（schema 版本化+迁移器）、能力协商降级、模型层解耦、凭据跟人走、宿主协议统一。
+- 模型无关：provider 抽象不挑供应商，但认能力档位（capability 画像，按能力路由或降级）。
+
+## 6. 非范围与红线
+
+- 本文件是规划不是开工授权；S0 起须逐包发令、按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位。
 - 单一真源（G5）：抽包后 petri-server 不得保留第二份实现；同一套 Golden / 契约测试跨宿主跑。
 - 不新增产品级依赖；不改既有裁决；不翻观感项；G1+（Provider 矩阵 / 公证签名 / GA / 远程发布）不碰。
 - Petri 私有提示词 / 人设、凭据与审批安全边界必须参数化，不得泄漏或弱化进 SDK；对外发布 / 分发须 owner 发令。
+- 不做账号/计费/多租户/云托管/UI；不造第二套 executor/Job/Artifact/Workflow/Loop/项目状态真值。
 
-## 5. 依赖与完成语义
+## 7. 依赖、风险与裁决点
 
-- **依赖**：UPG-P0-01 … UPG-P2-04 全部收口（尤其 UPG-P1-03 工具契约 2.0、UPG-P1-04 成本账本、UPG-P1-05 信任产品化）。
-- **本档完成语义**：立项登记完成（planned / queued）；各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
+- **依赖**：UPG-P0-01 … P2-04 已全部收口；S0 先批后 S1 起逐包发令。
+- **风险登记**：
+  1. 隐式宿主耦合（DB/Express/Electron/全局单例/路径）导致抽包后行为漂移 → S0 逐项审计 + 零宿主依赖 lint + 同套 Golden 回归；
+  2. state schema 漂移/迁移失败 → 版本化 + 迁移器 + 导出导入往返测试；
+  3. 私有提示词/凭据/审批边界泄漏进 SDK → 参数化 + 安全回归（脱敏/越权/审计）；
+  4. 打包路径（asar/extraResources/core/packages）解析断裂 → packaged 路径回归测试；
+  5. 真实 Provider 验证依赖外部网络/凭据（非 G1+ 矩阵）→ 条件未到位时如实降级 mock 并在证据中登记；
+  6. 范围膨胀（S3 对外发布）→ 按包发令、对外发布单独裁决。
+- **S0 需 owner 确认的裁决点**：内核首批抽取边界（是否含编排/记忆/学习闭环）、ports 命名与协议形态、状态 schema 版本号、S2 真实 Provider 凭据/网络条件、是否允许新增构建/测试工具（默认不加依赖）。
+
+## 8. 完成语义
+
+- **本档**：规划细化完成（吸收讨论纪要；planned / queued，未开工）。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
+- **S0 DoD**：§3.1 八项交付物齐备并可复核；不改运行时代码；证据落盘；S1 清单/契约/门禁/风险获 owner 发令后进入 S1。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。
