@@ -35,8 +35,9 @@ test('收尾2：core 三层结构与 packages 9 个子包 README 齐全', () => 
   assert.ok(coreReadme.includes('core/shared-backend/'));
   const packages = ['kernel','kernel-adapters','kernel-cli','kernel-sdk-ts','shared-config','shared-copilot','shared-pack-assets','shared-telemetry','std'];
   assert.equal(packages.length, 9);
+  const shared = new Set(['shared-copilot', 'shared-pack-assets', 'shared-telemetry']);
   for (const name of packages) {
-    const rel = `core/packages/${name}/README.md`;
+    const rel = shared.has(name) ? `core/shared-packages/${name}/README.md` : `core/packages/${name}/README.md`;
     assert.ok(exists(rel), `缺 ${rel}`);
     assert.ok(read(rel).trim().length > 80, `${rel} 内容过少`);
   }

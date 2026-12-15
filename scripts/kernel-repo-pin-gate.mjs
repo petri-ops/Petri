@@ -61,12 +61,14 @@ if (pin) {
     } catch (error) {
       fail('扫描 petri-kernel 包版本失败: ' + (error && error.message ? error.message : String(error)));
     }
-    const expected = pin.packages && typeof pin.packages === 'object' ? pin.packages : {};
-    const actualNames = Object.keys(actualPackages).sort();
-    const expectedNames = Object.keys(expected).sort();
+    const actualMap = new Map(Object.entries(actualPackages));
+    const expectedMap = new Map(Object.entries(pin.packages && typeof pin.packages === 'object' ? pin.packages : {}));
+    const actualNames = [...actualMap.keys()].sort();
+    const expectedNames = [...expectedMap.keys()].sort();
     if (JSON.stringify(actualNames) !== JSON.stringify(expectedNames)) fail(`package 集合不一致: actual=${actualNames.join(',')} expected=${expectedNames.join(',')}`);
-    for (const name of expectedNames) {
-      if (actualPackages[name] !== expected[name]) fail(`${name} version=${actualPackages[name]} != pin=${expected[name]}`);
+    for (const [name, expectedVersion] of expectedMap) {
+      const actualVersion = actualMap.get(name);
+      if (actualVersion !== expectedVersion) fail(`${name} version=${actualVersion} != pin=${expectedVersion}`);
     }
     const checks = [
       ['packages/kernel/sdk/protocol.v1.schema.json', pin.protocolSchemaSha256],

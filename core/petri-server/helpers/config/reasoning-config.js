@@ -20,7 +20,7 @@ const {
   findEntryByPath,
   validateValue,
   commitGuard,
-} = require('../../../shared-packages/shared-config/config-schema.js');
+} = require('../../../packages/shared-config/config-schema.js');
 const {
   THINKING_LEVELS,
   DEFAULT_THINKING_LEVEL,
@@ -30,7 +30,7 @@ const {
   isKnownProtocol,
   allowedTokens,
   isAllowedToken,
-} = require('../../../shared-packages/shared-config/reasoning-defaults.js');
+} = require('../../../packages/shared-config/reasoning-defaults.js');
 const thinkingLevel = require('../../../shared-backend/llm-providers/thinking-level.js');
 const aiSettings = require('../ai-settings.js');
 
