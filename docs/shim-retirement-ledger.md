@@ -106,3 +106,10 @@
 | --- | --- | --- | --- | --- |
 | `core/petri-server/kernel-protocol/client.js` | `core/packages/host-protocol/index.js` | 2/1 | 保留（薄 shim：旧 `createKernelProtocolClient`/`runTaskWithEvents`/env helper；实现在 `@petri/host-protocol`） | 2027-06-30 / v2.0 先到者 |
 
+## 5. HOST-SDK-H2 新增宿主旧路径薄适配（3）
+
+| 旧路径 | 目标实现 | 生产/测试引用 | 处置 | 期限 |
+| --- | --- | ---: | --- | --- |
+| `core/petri-server/kernel-protocol/host-policy.js` | `core/packages/host-policy/index.js` | 2/1 | 保留（薄适配：旧 `decideHostToolPolicy/riskOf/capabilityGranted` 形状；规则引擎在 `@petri/host-policy`） | 2027-06-30 / v2.0 先到者 |
+| `core/petri-server/kernel-protocol/approval.js` | `core/packages/host-policy/lib/approval-core.js` | 2/1 | 保留（薄适配：旧同步 API + SQLite 持久化形状；记录/指纹/消费逻辑在 `@petri/host-policy`） | 2027-06-30 / v2.0 先到者 |
+| `core/petri-server/kernel-protocol/host-tools.js` | `core/packages/host-tools/index.js` | 2/1 | 保留（薄适配：旧回调 Map/扁平结果/executeToolCall 桥接；manifest/policy/approval/dispatcher 在 `@petri/host-tools`） | 2027-06-30 / v2.0 先到者 |

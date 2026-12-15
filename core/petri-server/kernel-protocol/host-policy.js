@@ -3,12 +3,12 @@
 /**
  * 协议模式宿主工具最终策略门（host-policy 适配；D1–D9 按 host-sdk 草案默认）。
  *
- * - 能力上限：grantedPermissions 必含工具 capability（read/write/exec）或 '*'，只收紧不放宽；
- * - 只读工具（riskTier R0 / readOnly）默认 allow；
- * - 写/执行工具（非只读）默认 approval（PETRI_KERNEL_PROTOCOL_TOOL_POLICY=approval|deny；
- *   默认 approval；deny 时直接关闭，不提供自动放行）；
- * - R3 恒 deny；决定函数同步、无 I/O（等待在审批服务）。
+ * 旧路径薄适配：规则引擎/枚举来自 @petri/host-policy，本文件只保留 Petri 协议模式
+ * 的旧输出形状（decision/code/reason/risk/approval）与 PETRI_KERNEL_PROTOCOL_TOOL_POLICY
+ * 开关映射，行为与原实现一致。
  */
+
+const { createPolicyEngine } = require('../../packages/host-policy/index.js');
 
 function riskOf(entry) {
   return {
@@ -35,28 +35,56 @@ function decideHostToolPolicy({ entry, meta = {}, env = process.env, approvalTtl
   if (!capabilityGranted(meta, risk.capability)) {
     return { decision: 'deny', code: 'tool_permission_denied', reason: `missing_permission:${risk.capability}`, risk };
   }
-  if (risk.riskTier === 'R3') {
-    return { decision: 'deny', code: 'policy_denied', reason: 'risk_tier_r3_denied', risk };
+  const configured = String((env && env.PETRI_KERNEL_PROTOCOL_TOOL_POLICY) || 'approval').trim().toLowerCase();
+  const invalidPolicy = configured !== 'approval' && configured !== '' && configured !== 'deny';
+  const engine = createPolicyEngine({
+    rules: [
+      { id: 'petri-risk-r3', priority: 300, match: { riskTier: ['R3'] }, action: 'deny', reason: 'risk_tier_r3_denied' },
+      { id: 'petri-read-only-auto', priority: 200, match: { readOnly: true, capability: ['read'] }, action: 'allow', reason: 'read_only_auto' },
+      {
+        id: 'petri-mutating',
+        priority: 0,
+        match: {},
+        action: configured === 'deny' || invalidPolicy ? 'deny' : 'ask',
+        reason: configured === 'deny'
+          ? 'mutating_tools_disabled'
+          : (invalidPolicy ? `invalid_mutating_tool_policy:${configured}` : `${risk.capability}_requires_local_approval`),
+        requireApprovalScope: 'once',
+        inputEditable: false,
+      },
+    ],
+    defaultDecision: 'approval',
+    defaultApprovalTtlMs: Number.isInteger(approvalTtlMs) && approvalTtlMs > 0 ? approvalTtlMs : 45000,
+  });
+  const decision = engine.decide({
+    tool: {
+      name: String(entry.name || ''),
+      contract: {
+        capability: risk.capability,
+        readOnly: risk.readOnly,
+        destructive: risk.destructive,
+        needsApproval: entry.needsApproval === true,
+        riskTier: risk.riskTier,
+        sideEffect: risk.sideEffect,
+      },
+    },
+    args: {},
+  });
+  if (decision.decision === 'deny') {
+    return { decision: 'deny', code: 'policy_denied', reason: decision.reason, risk };
   }
-  if (risk.readOnly && risk.capability === 'read') {
+  if (decision.decision === 'allow') {
     return { decision: 'allow', code: 'read_only_auto', reason: 'read_only_auto', risk };
-  }
-  const configured = String(env.PETRI_KERNEL_PROTOCOL_TOOL_POLICY || 'approval').trim().toLowerCase();
-  if (configured === 'deny') {
-    return { decision: 'deny', code: 'policy_denied', reason: 'mutating_tools_disabled', risk };
-  }
-  if (configured !== 'approval' && configured !== '') {
-    return { decision: 'deny', code: 'policy_denied', reason: `invalid_mutating_tool_policy:${configured}`, risk };
   }
   return {
     decision: 'approval',
     code: 'approval_required',
-    reason: `${risk.capability}_requires_local_approval`,
+    reason: decision.reason,
     risk,
     approval: {
       required: true,
       scope: 'once',
-      ttlMs: approvalTtlMs,
+      ttlMs: decision.approval && decision.approval.ttlMs ? decision.approval.ttlMs : (Number.isInteger(approvalTtlMs) && approvalTtlMs > 0 ? approvalTtlMs : 45000),
       editable: false,
       guardKey: `tool:${entry.name}`,
     },

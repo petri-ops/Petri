@@ -32,6 +32,36 @@
       "classifiesScripts": true
     },
     {
+      "id": "host-sdk-h2",
+      "note": "HOST-SDK-H2：host-policy + host-tools 两个 0.x 包抽取（manifest/registry/workspace pack/dispatcher/policy/approval/admission）、Petri kernel-protocol 旧路径薄 shim、host-sdk 边界门禁扩展与测试；protocol v1 冻结 schema 未改。",
+      "patterns": [
+        "core/packages/host-policy/**",
+        "core/packages/host-tools/**",
+        "core/petri-server/kernel-protocol/host-policy.js",
+        "core/petri-server/kernel-protocol/approval.js",
+        "core/petri-server/kernel-protocol/host-tools.js",
+        "scripts/host-sdk-boundary-check.mjs",
+        "test/host-sdk-h2.test.mjs",
+        "acceptance/host-sdk-h2-2026-12-15/**",
+        "docs/host-sdk-h2-policy-tools-2026-12-15.md"
+      ],
+      "tests": [
+        "test/host-sdk-h2.test.mjs",
+        "test/kernel-protocol-host-tools.test.mjs",
+        "test/kernel-protocol-cutover.test.mjs",
+        "test/kernel-protocol-loopback.test.mjs",
+        "test/host-sdk-h1.test.mjs",
+        "test/agent-kernel-sdk-s3.test.mjs",
+        "test/agent-kernel-sdk-s10.test.mjs",
+        "test/agent-kernel-sdk-s11.test.mjs",
+        "test/kernel-boundary-gates.test.mjs",
+        "test/closeout-cleanup-2026-12-15.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
       "id": "block487-c55-video-p3",
       "note": "BLOCK-487 / C-55 VIDEO-P3 高级镜头（本地 SceneSpec v1 3D 镜头替换）：video-advanced-shot.js 纯函数（镜头登记三要素/SceneSpec v1 specRef 引用不建第二真值/替换普通镜头不破坏四字段+timeline/换producer·renderer·加领域三判据/证据链/完整性 fail-closed），零新依赖、只读消费 P0 工程与 BLOCK-459 探针真源。HK-01 26/26（缺席红+篡改负测）+ 真实腿 P0 video-project.json sc2 替换 machine_pass（四字段+timeline unchanged=true、三判据 true、证据三要素 true、三出口 exitChecks 全 true）。用户裁决收窄：文生/图生视频/角色/物理/粒子/高成本缓存=deferred_user_ruling 只登记不实现；云/付费/外发字段 fail-closed；观感 pending_human_eye 零代签。BLOCK-459 mapping-verdicts 全 gap 与 PROBE-REPORT 4direct/2convert 形态差异如实登记不伪造。改 helper/测试/证据即跑本包 HK-01 契约 + P2 邻域回归。",
       "patterns": [

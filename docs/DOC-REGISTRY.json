@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 698,
+    "documentCount": 699,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 680
+    "managedMarkdown": 681
   },
   "documents": [
     {
@@ -14531,6 +14531,38 @@
       "registeredAt": "2026-12-15",
       "notes": "2026-12-15 HOST-SDK-H1：抽 host-protocol + host-run-state 0.1.0-preview.0、protocol core 收敛、Petri 旧 client 薄 shim；HK 7/7、回归 46/46、边界 75/41/5 0 违规；不启动 H2/H3、不改冻结 schema、不发布。",
       "lastVerifiedAt": "2026-12-15"
+    },
+    {
+      "id": "HOST-SDK-H2",
+      "path": "docs/host-sdk-h2-policy-tools-2026-12-15.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "host-sdk-h2",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "H2-CODE-TESTS",
+      "touchSurface": [
+        "core/packages/host-policy/**",
+        "core/packages/host-tools/**",
+        "core/petri-server/kernel-protocol/host-policy.js",
+        "core/petri-server/kernel-protocol/approval.js",
+        "core/petri-server/kernel-protocol/host-tools.js",
+        "scripts/host-sdk-boundary-check.mjs",
+        "test/host-sdk-h2.test.mjs",
+        "acceptance/host-sdk-h2-2026-12-15/**",
+        "docs/host-sdk-h2-policy-tools-2026-12-15.md"
+      ],
+      "sharedBaselines": [],
+      "tags": [
+        "agent-kernel",
+        "sdk",
+        "tools",
+        "policy",
+        "harness"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 HOST-SDK-H2：抽 host-policy + host-tools 0.1.0-preview.0（manifest/registry/workspace pack/dispatcher；policy/approval/admission）、Petri 旧路径薄 shim；不启动 H3/H4、不改冻结 schema、不发布。"
     }
   ],
   "lastUpdated": "2026-12-15"

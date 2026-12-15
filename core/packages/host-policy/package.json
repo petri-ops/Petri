@@ -1,0 +1,31 @@
+{
+  "name": "@petri/host-policy",
+  "version": "0.1.0-preview.0",
+  "private": true,
+  "description": "Petri Host SDK 宿主策略/审批/一次性执行准入（规则引擎、信任天花板、异步审批服务、presenter 适配）",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib/common.js",
+    "lib/constants.js",
+    "lib/policy.js",
+    "lib/admission.js",
+    "lib/approval-core.js",
+    "lib/approval.js",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "author": "Petri"
+}

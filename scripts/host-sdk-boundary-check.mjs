@@ -1,31 +1,55 @@
 #!/usr/bin/env node
 /**
- * scripts/host-sdk-boundary-check.mjs — Host SDK 边界门禁（H1）。
- * 扫描 core/packages/host-protocol 与 core/packages/host-run-state：
- * - 仅允许 Node 内置、包内相对 require、共享协议核心 core/packages/kernel-sdk-ts/protocol.js 与 std；
- * - 禁止 @petri/kernel 运行时 / petri-server / shared-backend / express / electron / DB / process.env。
+ * scripts/host-sdk-boundary-check.mjs — Host SDK 边界门禁（H1/H2）。
+ * 扫描 core/packages/host-protocol、host-run-state、host-policy、host-tools：
+ * - 仅允许 Node 内置、包内相对 require、std，以及明确白名单的共享纯原语
+ *   （host-protocol -> kernel-sdk-ts/protocol.js；host-policy/host-tools -> kernel/lib/{canonical-json,redaction}.js）；
+ * - 禁止 @petri/kernel 运行时 / petri-server / shared-backend / express / electron / DB / PETRI_* env；
+ * - process.env 仅允许出现在 host-tools/lib/node-adapters.js（受控白名单 sanitizeEnv 实现）。
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const HOST_PACKAGES = ['core/packages/host-protocol', 'core/packages/host-run-state'];
+const HOST_PACKAGES = [
+  {
+    rel: 'core/packages/host-protocol',
+    allowedFiles: ['core/packages/kernel-sdk-ts/protocol.js'],
+    allowProcessEnv: [],
+  },
+  {
+    rel: 'core/packages/host-run-state',
+    allowedFiles: [],
+    allowProcessEnv: [],
+  },
+  {
+    rel: 'core/packages/host-policy',
+    allowedFiles: ['core/packages/kernel/lib/canonical-json.js', 'core/packages/kernel/lib/redaction.js'],
+    allowProcessEnv: [],
+  },
+  {
+    rel: 'core/packages/host-tools',
+    allowedFiles: ['core/packages/kernel/lib/canonical-json.js', 'core/packages/kernel/lib/redaction.js'],
+    allowProcessEnv: ['core/packages/host-tools/lib/node-adapters.js'],
+  },
+];
 const BUILTIN_ALLOW = new Set([
-  'crypto', 'path', 'fs', 'os', 'util', 'events', 'stream', 'buffer', 'url', 'http', 'https', 'zlib', 'net', 'tls',
-  'assert', 'string_decoder', 'timers',
-  'node:crypto', 'node:path', 'node:fs', 'node:os', 'node:util', 'node:events', 'node:stream', 'node:buffer',
+  'crypto', 'path', 'fs', 'fs/promises', 'os', 'util', 'events', 'stream', 'buffer', 'url', 'http', 'https', 'zlib', 'net', 'tls',
+  'assert', 'string_decoder', 'timers', 'child_process',
+  'node:crypto', 'node:path', 'node:fs', 'node:fs/promises', 'node:os', 'node:util', 'node:events', 'node:stream', 'node:buffer',
   'node:url', 'node:http', 'node:https', 'node:zlib', 'node:net', 'node:tls', 'node:assert', 'node:string_decoder',
-  'node:timers',
+  'node:timers', 'node:child_process',
 ]);
-const SHARED_PROTOCOL_CORE = path.join(ROOT, 'core/packages/kernel-sdk-ts/protocol.js');
-const STD_ROOT = path.join(ROOT, 'core/packages/std');
 const FORBIDDEN_TOKENS = [
-  { name: 'process.env', re: /\bprocess\.env\b/ },
+  { name: 'process.env', re: /\bprocess\.env\b/, allowFileException: true },
+  { name: 'PETRI_* env', re: /\bPETRI_[A-Z0-9_]+\b/ },
   { name: 'getDatabase', re: /\bgetDatabase\s*\(/ },
   { name: 'express', re: /\brequire\s*\(\s*['"]express['"]\s*\)/ },
   { name: 'electron', re: /\brequire\s*\(\s*['"]electron['"]\s*\)/ },
   { name: 'better-sqlite3', re: /\brequire\s*\(\s*['"]better-sqlite3['"]\s*\)/ },
+  { name: 'petri-server', re: /\brequire\s*\(\s*['"][^'"]*petri-server[^'"]*['"]\s*\)/ },
+  { name: 'shared-backend', re: /\brequire\s*\(\s*['"][^'"]*shared-backend[^'"]*['"]\s*\)/ },
 ];
 
 function walkJs(dir, out = []) {
@@ -52,14 +76,16 @@ function isInside(target, base) {
   return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel);
 }
 
-export function scanHostSdkBoundary() {
+export function scanHostSdkBoundary(rootDir = ROOT) {
   const violations = [];
   let filesScanned = 0;
-  for (const relRoot of HOST_PACKAGES) {
-    const scanRoot = path.join(ROOT, relRoot);
+  const stdRoot = path.join(rootDir, 'core/packages/std');
+  for (const pkg of HOST_PACKAGES) {
+    const scanRoot = path.join(rootDir, pkg.rel);
+    const allowedFiles = (pkg.allowedFiles || []).map((rel) => path.join(rootDir, rel));
     for (const file of walkJs(scanRoot)) {
       filesScanned += 1;
-      const rel = path.relative(ROOT, file).split(path.sep).join('/');
+      const rel = path.relative(rootDir, file).split(path.sep).join('/');
       const raw = fs.readFileSync(file, 'utf8');
       const reqRe = /require\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
       let match;
@@ -68,24 +94,31 @@ export function scanHostSdkBoundary() {
         if (spec.startsWith('.')) {
           const resolved = resolveRelative(file, spec);
           const allowed = isInside(resolved, scanRoot)
-            || isInside(resolved, STD_ROOT)
-            || (relRoot === 'core/packages/host-protocol' && resolved === SHARED_PROTOCOL_CORE);
+            || isInside(resolved, stdRoot)
+            || allowedFiles.some((allowedFile) => resolved === allowedFile);
           if (!allowed) violations.push(`${rel}: forbidden relative require ${spec}`);
         } else if (!BUILTIN_ALLOW.has(spec)) {
           violations.push(`${rel}: forbidden require ${spec}`);
         }
       }
       for (const token of FORBIDDEN_TOKENS) {
+        if (token.allowFileException && (pkg.allowProcessEnv || []).includes(rel)) continue;
         if (token.re.test(raw)) violations.push(`${rel}: forbidden token ${token.name}`);
       }
     }
   }
-  return { root: HOST_PACKAGES.join(' + '), filesScanned, violations: [...new Set(violations)], ok: violations.length === 0 };
+  return {
+    root: HOST_PACKAGES.map((pkg) => pkg.rel).join(' + '),
+    filesScanned,
+    violations: [...new Set(violations)],
+    ok: violations.length === 0,
+  };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
-  const summary = scanHostSdkBoundary();
+  const rootArg = process.argv.find((arg) => arg.startsWith('--root='));
+  const summary = scanHostSdkBoundary(rootArg ? path.resolve(rootArg.slice('--root='.length)) : ROOT);
   if (process.argv.includes('--json')) console.log(JSON.stringify(summary, null, 2));
   else if (summary.ok) console.log(`[host-sdk-boundary] PASS（${summary.filesScanned} 文件，0 违规）`);
   else {

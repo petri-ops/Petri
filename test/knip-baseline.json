@@ -300,8 +300,10 @@
     "files::acceptance/ui-276/resume-verify-script.mjs",
     "files::acceptance/ui-711-live/run-ui711-live.cjs",
     "files::acceptance/ui-ledger-closeout/ui156-uiattch-verify.cjs",
+    "files::core/packages/host-policy/index.d.ts",
     "files::core/packages/host-protocol/index.d.ts",
     "files::core/packages/host-run-state/index.d.ts",
+    "files::core/packages/host-tools/index.d.ts",
     "files::core/packages/kernel-sdk-ts/index.ts",
     "files::core/packages/kernel-sdk-ts/protocol.d.ts",
     "files::core/packages/kernel/examples/quickstart.mjs",
@@ -666,6 +668,16 @@
     {
       "key": "files::core/packages/kernel-sdk-ts/protocol.d.ts",
       "reason": "HOST-SDK-H1 shared protocol core declarations (type-only for tsc)",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "files::core/packages/host-policy/index.d.ts",
+      "reason": "0.1.0-preview.0 公共 TypeScript 类型契约（与 host-protocol/host-run-state 同口径）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "files::core/packages/host-tools/index.d.ts",
+      "reason": "0.1.0-preview.0 公共 TypeScript 类型契约（与 host-protocol/host-run-state 同口径）",
       "date": "2026-12-15"
     }
   ]
