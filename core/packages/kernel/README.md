@@ -82,6 +82,12 @@ const res = await client.runTask({ id: 't', goal: 'hi' });
 - 兼容矩阵：`sdk 1.x ↔ kernelContract 1 / stateSchema 1 / protocol 1`；`checkKernelCompatibility()` 返回不兼容原因。
 - 弃用策略：至少 2 个 minor 版本、90 天、需提供替代；`DESCRIPTION_SCHEMA_VERSION=1` 能力自描述。
 
+## 参考适配器 / 模型规划 / 打包布局自检（S5 补强）
+
+- **OpenAI-compatible 参考 adapter**：`core/packages/kernel-cli/adapters/openai-compatible.js`（`createOpenAICompatibleProvider({ apiKey, baseUrl, model, fetchImpl })`；请求映射/响应归一/usage/结构化错误，错误不泄漏 apiKey；测试用注入 fetch，无需联网）。CLI：`--provider openai-compatible`（env `KERNEL_CLI_API_KEY`/`KERNEL_CLI_BASE_URL`/`KERNEL_CLI_MODEL`，缺配置返回 `provider_config_missing`）。
+- **模型自动规划**：`kernel.orchestration.planTaskOrchestration({ modelProvider, task })`（通用 planner prompt，不含私有提示词；输出 JSON 计划经 `validateOrchestrationSpec` 校验；`invalid_plan`/`invalid_plan_payload`/`duplicate_subtask_id` 结构化错误）；CLI `--auto-plan` 可让模型生成 subtasks 并交给 Task API 执行。
+- **打包布局自检**：`node scripts/kernel-packaged-layout-check.mjs --json`（模拟 `Resources/core/packages/{kernel,std}` 复制后由 petri-server 宿主相对 require 加载并跑最小 runtime；不重打安装包）。
+
 ## 发布边界
 
 - 当前仓内包 `@petri/kernel` / `@petri/kernel-sdk` 均 `private: true`；**独立仓 / npm publish 待 owner 单独发令**，本仓不对外分发。

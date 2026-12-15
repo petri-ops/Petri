@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "kind": "kernel-sdk-s5-evidence",
+  "generatedAt": "2026-12-15T05:27:42.205Z",
+  "adapter": {
+    "id": "openai-compatible",
+    "requests": 2,
+    "runtime": {
+      "status": "completed",
+      "output": "adapter-final",
+      "usage": {
+        "inputTokens": 19,
+        "outputTokens": 7,
+        "totalTokens": 26,
+        "costCNY": 0
+      }
+    },
+    "missingConfig": true,
+    "httpErrorRedacted": true
+  },
+  "planner": {
+    "source": "model",
+    "mode": "parallel",
+    "subtasks": 2,
+    "invalidPlan": true,
+    "autoPlanCli": {
+      "host": "kernel-cli",
+      "kernelVersion": "0.1.0",
+      "status": "completed",
+      "output": "echo:echo hello",
+      "steps": 2,
+      "toolCalls": 1,
+      "usage": {
+        "inputTokens": 20,
+        "outputTokens": 10,
+        "totalTokens": 30,
+        "costCNY": 0.002
+      },
+      "traceTypes": [
+        "subtask_started",
+        "task_started",
+        "model_requested",
+        "tool_called",
+        "tool_result",
+        "model_requested",
+        "task_completed",
+        "subtask_completed",
+        "orchestration_completed"
+      ],
+      "artifacts": [],
+      "error": null,
+      "orchestration": {
+        "mode": "parallel",
+        "driver": "builtin",
+        "subtasks": 1,
+        "conflicts": 0
+      },
+      "traceTree": {
+        "taskId": "cli-mxo9fn43",
+        "traceId": "trace_cli-mxo9fn43",
+        "mode": "parallel",
+        "subtasks": [
+          {
+            "subtaskId": "planned-1",
+            "traceId": "trace_cli-mxo9fn43:sub:planned-1",
+            "status": "completed",
+            "events": 6,
+            "error": null
+          }
+        ]
+      },
+      "subtasks": [
+        {
+          "subtaskId": "planned-1",
+          "status": "completed",
+          "output": "echo:echo hello",
+          "usage": {
+            "inputTokens": 20,
+            "outputTokens": 10,
+            "totalTokens": 30,
+            "costCNY": 0.002
+          },
+          "artifacts": [],
+          "error": null,
+          "traceEvents": 6,
+          "traceTypes": [
+            "task_started",
+            "model_requested",
+            "tool_called",
+            "tool_result",
+            "model_requested",
+            "task_completed"
+          ]
+        }
+      ],
+      "conflicts": []
+    }
+  },
+  "providerConfigError": {
+    "exit": 1,
+    "codeSeen": true
+  },
+  "packagedLayout": {
+    "ok": true,
+    "filesCopied": 79,
+    "kernelName": "@petri/kernel",
+    "ports": 7,
+    "runtimeStatus": "completed",
+    "output": "packaged-ok"
+  },
+  "boundary": {
+    "root": "core/packages/kernel",
+    "filesScanned": 71,
+    "violations": [],
+    "ok": true
+  },
+  "gates": {
+    "allPass": true,
+    "passed": 6,
+    "total": 6,
+    "failed": [],
+    "items": [
+      {
+        "name": "openai_adapter_contract",
+        "ok": true,
+        "detail": "requests=2 output=adapter-final tokens=19/7 missingConfig=true redacted=true"
+      },
+      {
+        "name": "planner_and_cli_auto_plan",
+        "ok": true,
+        "detail": "planned=2 invalidPlan=true cli=completed:parallel:1"
+      },
+      {
+        "name": "cli_provider_config_error",
+        "ok": true,
+        "detail": "exit=1 hasCode=true"
+      },
+      {
+        "name": "packaged_layout_simulated",
+        "ok": true,
+        "detail": "files=79 runtime=completed"
+      },
+      {
+        "name": "boundary_gate",
+        "ok": true,
+        "detail": "files=71 violations=0"
+      },
+      {
+        "name": "docs_updated",
+        "ok": true,
+        "detail": "README covers adapter/planner/packaged layout"
+      }
+    ]
+  },
+  "honestGaps": [
+    "OpenAI-compatible adapter 仅以注入 fetch 单测/runtime 集成验证；真实线上 Provider/公网调用（G-10）待凭据/网络条件，不伪造。",
+    "Java client 编译/运行（G-03）本机无 Java Runtime，维持 external-blocked。",
+    "完整安装包未重打（G-07）；本包用模拟 Resources/core/packages 布局验证加载（G-05 收口）。",
+    "独立仓/npm publish（G-04）与协议正式 v1 冻结（G-09）待 owner 单独发令/对外裁决，未执行。"
+  ]
+}

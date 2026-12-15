@@ -11435,6 +11435,30 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "agent-kernel-sdk-s5",
+      "note": "KERNEL-SDK-S5 缺口补强：OpenAI-compatible 参考 adapter、planner + CLI --auto-plan、模拟 packaged 布局检查、S5 Golden/证据。",
+      "patterns": [
+        "core/packages/kernel-cli/adapters/**",
+        "core/packages/kernel/orchestration/planner.js",
+        "core/packages/kernel/orchestration/index.js",
+        "core/packages/kernel-cli/cli.js",
+        "core/packages/kernel/README.md",
+        "scripts/kernel-packaged-layout-check.mjs",
+        "scripts/agent-kernel-sdk-s5.mjs",
+        "test/agent-kernel-sdk-s5.test.mjs",
+        "acceptance/agent-kernel-sdk-s5/**"
+      ],
+      "tests": [
+        "test/agent-kernel-sdk-s5.test.mjs",
+        "test/agent-kernel-sdk-s4.test.mjs",
+        "test/agent-kernel-sdk-s2.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

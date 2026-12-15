@@ -53,3 +53,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T05:21:47.854Z -->
 最后更新：2026-12-15（🚀 **UPG-P2-03 Learning loop 启动登记（active · 串行槽位 · M · 连续推进）**：plan=`docs/product-upgrade-plan-2026-12-14.md` §4 UPG-P2-03；范围=本地轨迹采集（opt-in 默认不出本机）→ replay/eval → 改进候选（prompt/skill/tool）→ 人工批准 → 发布；失败库 incidents/lessons；每版评测报告；验收=真实失败→修复→回归闭环案例 + 评测分数逐版本可对比 + 隐私承诺可验证。红线=默认不外发、不自动发布、0 新依赖、18 WIP 零触碰。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T05:28:04.308Z -->
+最后更新：2026-12-15（✅ **UPG-P2-03 Learning loop 收口（连续推进 · closeout PASS · 证据 `acceptance/upgrade-2026-12-14/UPG-P2-03-EVIDENCE.md`）**：①本地 opt-in 采集：默认 `captureOptIn:false/localOnly/redactSecrets`；未 opt-in 拒写零文件；opt-in 后仅写 `dataDir/learning-loop/samples/*.jsonl`（结构摘要+脱敏，不含原文）；`verifyPrivacyPromise` 源码零网络/默认关/本地落点/脱敏/拒写探针可验证。②失败库→候选→人工批准→发布：复用 incident-log/lesson-distiller/lesson-store；候选恒 pending/requiresHumanApproval/autoPublish=false；未批准发布拒 `human_approval_required`、越界目标拒；批准后写受控本地路径+sha256。③版本化评测 record/list/compare（score + 逐任务 improved/regressed/new）。④API `/api/harness/learning-loop`（status/opt-in/approve/publish）。⑤Golden：closure v1 fail（既有 evaluateCriterion）→真实 incident×2→lesson→候选 pending→未批准拒→批准→发布→v2 pass；评测 v1 0→v2 1（+1.0，improved closure-prompt-fix）；无复发；门禁 **10/10**。⑥HK-01 `test/upg-p2-03-learning-loop.test.mjs` **6/6**；0 新依赖；18 WIP 零触碰。G0 永久 maintained · G1 进行中（六序按令推进）。）

@@ -8,8 +8,9 @@
 const fs = require('fs');
 const path = require('path');
 const kernel = require('../kernel/index.js');
+const { createOpenAICompatibleProvider } = require('./adapters/openai-compatible.js');
 
-const BOOLEAN_FLAGS = new Set(['auto-approve', 'json', 'no-orchestrator', 'protocol', 'trace', 'help']);
+const BOOLEAN_FLAGS = new Set(['auto-approve', 'auto-plan', 'json', 'no-orchestrator', 'protocol', 'trace', 'help']);
 
 function parseArgs(argv) {
   const positional = [];
@@ -56,8 +57,10 @@ function parseArgs(argv) {
     store: values.get('store'),
     'state-out': values.get('state-out'),
     orchestration: values.get('orchestration'),
+    provider: values.get('provider'),
     'max-steps': values.get('max-steps'),
     'auto-approve': values.get('auto-approve') === true,
+    'auto-plan': values.get('auto-plan') === true,
     json: values.get('json') === true,
     'no-orchestrator': values.get('no-orchestrator') === true,
     trace: values.get('trace') === true,
@@ -97,6 +100,13 @@ function createMockModelProvider() {
       const last = messages[messages.length - 1] || {};
       const goalMessage = messages.filter((m) => m.role === 'user').slice(-1)[0];
       const goal = goalMessage ? String(goalMessage.content || '') : '';
+      if (metadata && metadata.purpose === 'orchestration_plan') {
+        return {
+          content: JSON.stringify({ mode: 'parallel', subtasks: [{ id: 'planned-1', goal }] }),
+          toolCalls: [],
+          usage: { inputTokens: 10, outputTokens: 5, costCNY: 0.001 },
+        };
+      }
       if (last.role === 'tool') {
         let parsed = null;
         try { parsed = JSON.parse(String(last.content || '{}')); } catch { parsed = null; }
@@ -172,7 +182,7 @@ function createFileStorage(storePath) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) {
-    writeOut({ host: 'kernel-cli', usage: 'node cli.js --goal "<text>" [--tools echo] [--auto-approve] [--json] [--store <file>] [--state-out <file>] [--orchestration <json>] [--no-orchestrator] [--protocol] [--max-steps N]' });
+    writeOut({ host: 'kernel-cli', usage: 'node cli.js --goal "<text>" [--tools echo] [--auto-approve] [--json] [--store <file>] [--state-out <file>] [--orchestration <json>] [--auto-plan] [--provider mock|openai-compatible] [--no-orchestrator] [--protocol] [--max-steps N]' });
     return 0;
   }
   const tools = typeof opts.tools === 'string' && opts.tools.trim()
@@ -180,7 +190,13 @@ async function main() {
     : ['echo'];
   const storePath = path.resolve(typeof opts.store === 'string' && opts.store ? opts.store : path.join(process.cwd(), '.petri-kernel-cli-state.json'));
   const storage = createFileStorage(storePath);
-  const provider = createMockModelProvider();
+  const provider = opts.provider === 'openai-compatible'
+    ? createOpenAICompatibleProvider({
+      apiKey: process.env.KERNEL_CLI_API_KEY,
+      baseUrl: process.env.KERNEL_CLI_BASE_URL,
+      model: process.env.KERNEL_CLI_MODEL,
+    })
+    : createMockModelProvider();
   const toolRegistry = createHostTools();
   const autoApprove = opts['auto-approve'] === true;
   const policy = {
@@ -234,6 +250,10 @@ async function main() {
   if (opts.orchestration !== undefined) {
     if (typeof opts.orchestration !== 'string') throw new Error('--orchestration requires JSON string');
     task.orchestration = JSON.parse(opts.orchestration);
+  }
+  if (opts['auto-plan'] === true && !task.orchestration) {
+    const planned = await kernel.orchestration.planTaskOrchestration({ modelProvider: provider, task });
+    task.orchestration = planned.plan;
   }
   const result = await taskApi.runTask(task, {
     modelProvider: provider,
@@ -298,6 +318,6 @@ async function main() {
 main().then((code) => {
   process.exitCode = code;
 }).catch((error) => {
-  process.stderr.write(`${error && error.message ? error.message : String(error)}\n`);
+  process.stderr.write(`${error && error.code ? `${error.code}: ` : ''}${error && error.message ? error.message : String(error)}\n`);
   process.exitCode = 1;
 });
