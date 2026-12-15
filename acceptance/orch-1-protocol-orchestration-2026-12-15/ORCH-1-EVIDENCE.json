@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "orch-1-protocol-task-orchestration-evidence",
+  "workPackage": "ORCH-1-PROTOCOL-TASK-ORCHESTRATION-2026-12-15",
+  "generatedAt": "2026-12-15T11:40:00.000Z",
+  "codeCommit": "e193aeebf",
+  "closeoutCommit": "this-closeout-commit",
+  "q4Decision": {
+    "field": "payload.orchestration (optional nested object; Task API shape; no v1 schema change)",
+    "feature": "task_orchestration",
+    "undeclaredFeature": "fail-closed capability_missing (client + server)",
+    "hardLimits": {
+      "maxSubagents": 8,
+      "maxConcurrency": 2
+    },
+    "limitDirection": "request can tighten only; effective min(requested, hard limit)",
+    "defaults": {
+      "mode": "orchestrator-workers",
+      "conflictPolicy": "first"
+    },
+    "subtaskMaxSteps": "inherited and bounded by parent maxSteps",
+    "subtaskPermissions": "intersection with parent permissions",
+    "noOrchestrationBehavior": "existing single-task path unchanged"
+  },
+  "scope": {
+    "kernelProtocol": "core/packages/kernel/sdk/protocol.js",
+    "kernelPolicyPort": "core/packages/kernel/ports/policy.js",
+    "hostProtocolClient": "core/packages/host-protocol/lib/client.js",
+    "hostProtocolTypes": "core/packages/host-protocol/index.d.ts",
+    "orchestrationHelper": "scripts/kernel-protocol-orchestration.mjs",
+    "loopbackServer": "scripts/kernel-protocol-loopback-server.mjs",
+    "releaseDrillStaging": "scripts/host-sdk-release-drill.mjs",
+    "modes": [
+      "chain",
+      "route",
+      "parallel",
+      "orchestrator-workers",
+      "evaluator-optimizer"
+    ],
+    "eventMapping": "existing v1 event types only; child events carry subtaskId/subtaskTraceId; one parent task_started and one terminal; terminal data includes subtasks/traceTree/conflicts/evidence/orchestration/usage for completed",
+    "eventTypesAdded": [],
+    "protocolV1SchemaUnchanged": true,
+    "hostSdkFreezeExportsUnchanged": true,
+    "newDependencies": 0
+  },
+  "acceptance": {
+    "hk01": "4/4 PASS (test/orch-1-protocol-orchestration.test.mjs)",
+    "targeted": "PASS (kernel-protocol-loopback/cutover/host-tools, host-sdk-h1..h5, host-sdk-release-drill, host-sdk-eval, agent-kernel-sdk-s2/s5, obs-1, tool-1/tool-2, block511; eval gate + release pin rerun PASS)",
+    "closeoutCodeStage": {
+      "changedFiles": 118,
+      "nodeTestFiles": 86,
+      "nodeTests": 695,
+      "nodePass": 694,
+      "nodeFail": 0,
+      "nodeSkip": 1,
+      "frontendTestFiles": 1,
+      "frontendPass": 7,
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "gateChain": "31/31 PASS (includes eval:host-sdk:gate and release:host-sdk:pin; arch-cycles/quality:arch PASS; report-only perf/ear pre-existing red)",
+      "logRetention": "full closeout log gzip not retained (asset-weight 50MiB headroom); stats recorded here and summary"
+    },
+    "static": {
+      "boundary": "kernel 75 / adapters 41 / host 35, 0 violations",
+      "lintLedger": "PASS (181 actual / 116 entries; warnings 2371 unchanged)",
+      "knip": "PASS (351 keys)",
+      "codeSize": "PASS (73 files / 70824 lines)",
+      "trackedConsistency": "PASS (5234 refs)",
+      "assetWeight": "PASS (49.93MiB before evidence)"
+    },
+    "docsCheck": "PASS (working 713 registered; clean commit tree 712/694)",
+    "schemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+    "hostSdkFreezeSha256": "ff5829a78837da258f4ceb6ca76fc2726c7fe9814daf78e5a3e0f0c4b918bb75",
+    "closeoutFinal": {
+      "changedFiles": 116,
+      "nodeTestFiles": 62,
+      "frontendTestFiles": 1,
+      "nodeTests": 419,
+      "nodePass": 418,
+      "nodeFail": 0,
+      "nodeSkip": 1,
+      "frontendTests": 7,
+      "frontendPass": 7,
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "gateChain": "31/31 PASS (includes eval:host-sdk:gate and release:host-sdk:pin; arch-cycles/quality:arch PASS; report-only perf/ear pre-existing red)",
+      "assetWeight": "PASS (49.94MiB / 50.00MiB)"
+    }
+  },
+  "limitations": [
+    "ORCH-2 and later packages not started",
+    "Task API-specific subtask_started/subtask_completed/orchestration_completed events are not added as new protocol v1 event types (result/terminal data carry subtasks/traceTree)",
+    "protocol v1 has no task-cancel kind; cancellation verified at Task API contract layer; timeout covered via host tool timeout",
+    "hard limits clamped (min) rather than rejecting explicit over-cap request values",
+    "no publish/Aliyun/cloud changes; concurrent notes WIP untouched"
+  ],
+  "pendingOwnerDecisions": [],
+  "concurrentWipUntouched": true
+}

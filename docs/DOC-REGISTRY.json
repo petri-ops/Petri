@@ -19,12 +19,12 @@
       "id": "ORCH-1-PROTOCOL-TASK-ORCHESTRATION-2026-12-15",
       "path": "docs/orch-1-protocol-task-orchestration-2026-12-15.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "orch-1-protocol-task-orchestration",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "IN_PROGRESS",
+      "phase": "DONE-VERIFIED",
       "tags": [
         "orch-1",
         "protocol",
@@ -34,7 +34,8 @@
         "governance"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 用户发令继续 P1 ORCH-1 + 拍板 Q4：protocol run_task payload.orchestration 嵌套对象接入 Task API 5 模式；feature task_orchestration fail-closed；硬上限 maxSubagents=8/maxConcurrency=2、conflictPolicy=first、mode 默认 orchestrator-workers、maxSteps 继承受父约束、子任务权限交集；实现/验收进行中。"
+      "notes": "2026-12-15 用户发令继续 ORCH-1 + 拍板 Q4：protocol run_task payload.orchestration 接入 createTaskApi().runTask 5 模式；feature task_orchestration fail-closed；硬上限 maxSubagents=8/maxConcurrency=2（min 夹紧）、conflictPolicy=first、mode 缺省 orchestrator-workers、maxSteps 继承受父约束、子任务权限与父交集；事件映射复用既有 v1 类型（subtaskId/subtaskTraceId）+ usage/traceTree/conflicts/evidence 汇总；host-sdk 事件桥消费；HK-01 4/4、定向回归全绿、closeout 31/31 PASS（含 eval:host-sdk:gate/release:host-sdk:pin 专项门）；代码 e193aeebf；不启动 ORCH-2 等后续包；并发 notes WIP 未提交。",
+      "lastVerifiedAt": "2026-12-15"
     },
     {
       "id": "TOOL-2-WORKSPACE-EXEC-BACKGROUND-2026-12-15",
@@ -204,7 +205,7 @@
         "plan"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。 2026-12-15 EVAL-1 已收口（代码 638902c8f）；REL-1 等后续包未启动。 2026-12-15 REL-1 已收口（代码 2640854e2）；后续包未启动。 2026-12-15 TOOL-1 已收口（代码 64390fbcd）；TOOL-2 已收口（代码 207039367）；ORCH-* 等后续包未启动。"
+      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。 2026-12-15 EVAL-1 已收口（代码 638902c8f）；REL-1 等后续包未启动。 2026-12-15 REL-1 已收口（代码 2640854e2）；后续包未启动。 2026-12-15 TOOL-1 已收口（代码 64390fbcd）；TOOL-2 已收口（代码 207039367）；ORCH-1 已收口（代码 e193aeebf）；ORCH-2/PKG-1/SEC-1/HA-1/PROTO-2 等后续包未启动。"
     },
     {
       "id": "NEXT-PHASE-E2E-PROMPT-2026-11-20",

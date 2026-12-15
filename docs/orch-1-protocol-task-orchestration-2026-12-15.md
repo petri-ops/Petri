@@ -7,7 +7,7 @@
   - feature 能力名：`task_orchestration`（由 `/capabilities.features` 声明）；未声明却收到编排字段 fail-closed。
   - 默认值与硬上限：沿用 Task API 默认 `maxSubagents=8`、`maxConcurrency=2` 作服务端硬上限（请求只能收紧不能放宽）；`conflictPolicy` 默认 `first`；`maxSteps` 继承且受父约束；子任务权限与父任务取交集。
   - `mode` 缺省：按 `orchestrator-workers`；未提供编排字段保持现有单任务路径完全不变。
-- **状态**：`in_progress`（实现与定向验证完成；待 closeout 收口回写）
+- **状态**：`completed`（代码 `e193aeebf` + 本收口提交；`DONE-VERIFIED`）
 - **范围**：
   - `core/packages/kernel/sdk/protocol.js`：`run_task` 识别 `payload.orchestration`（feature 未声明 → RPC `capability_missing` fail-closed；非对象 → `invalid_orchestration_spec`），透传 `orchestration` 给服务端 `runTask`；capabilities features 由服务端声明；kernel client `runTask(task, context, { orchestration })` 透传。
   - `core/packages/host-protocol/lib/client.js`：`runTaskStream(task, { orchestration, ... })` 与 `runTask(task, context, { orchestration })` 提交时把编排放 `payload.orchestration`；握手未声明 `task_orchestration` 时在提交前 fail-closed `capability_missing`；无编排字段时请求载荷与行为保持不变；d.ts 增补可选类型。
@@ -24,7 +24,16 @@
   - protocol v1 schema SHA 与 host-sdk freeze SHA 不变；`eval:host-sdk:gate`、`release:host-sdk:pin` 复跑 PASS。
   - 证据 `acceptance/orch-1-protocol-orchestration-2026-12-15/`；代码与收口 commit 分离；并发 notes WIP 不提交。
 
-## 验收结果（待 closeout 回写）
+## 验收结果（2026-12-15）
+
+- **HK-01**：`test/orch-1-protocol-orchestration.test.mjs` **4/4 PASS**（Q4 规范化/能力 fail-closed；回环 5 模式 + 旧路径兼容；硬上限/权限交集/工具回调/超时/失败传播/心跳/Task API 取消；host-sdk 事件桥消费）。
+- **定向回归**：`kernel-protocol-loopback/cutover/host-tools`、`host-sdk-h1..h5`、`host-sdk-release-drill`、`host-sdk-eval`、`agent-kernel-sdk-s2/s5`、`obs-1`、`tool-1/tool-2`、`block511` 等全绿；`eval:host-sdk:gate`、`release:host-sdk:pin` 复跑 PASS；protocol v1 schema SHA `ffcb842c…e483` 与 host-sdk freeze SHA 不变。
+- **代码阶段 closeout**：`closeout -- --gate eval:host-sdk:gate --gate release:host-sdk:pin` **31/31 PASS（exit 0）**；`test:changed` changed=118 / nodeTests=86：node **695 tests（694 pass / 0 fail / 1 skip）** + 前端 1 文件 7/7；post-h9 contracts 11 文件/187 项 PASS；`gate:arch-cycles`/`quality:arch` PASS；report-only `quality:perf`/`quality:ear` 既有红。
+- **边界/静态门**：`gate:kernel-boundaries` kernel 75 / adapters 41 / host 35 0 违规；`quality:lint:ledger`（181 实际 / 116 条台账，warnings 2371 未涨）；`quality:knip:check`（351 键）；`gate:code-size`（73 文件 / 70824 行）；`gate:tracked-consistency`（5234 引用）；`gate:asset-weight` PASS；`docs:check` 工作树 713 registered（clean 提交树 712/694）PASS。
+- **证据**：`acceptance/orch-1-protocol-orchestration-2026-12-15/`（证据 md/json；因 asset-weight 50MiB 余量收敛不保留大体积 closeout 日志 gzip，关键统计如实记录于本表与证据 JSON）。
+
+- **最终 closeout**：收口文档定稿后跑 `closeout -- --gate eval:host-sdk:gate --gate release:host-sdk:pin` **31/31 PASS（exit 0）**；`test:changed` changed=116 / nodeTests=62：node 419 tests（418 pass / 0 fail / 1 skip）+ 前端 1 文件 7/7；post-h9 11 文件 187 项 PASS；asset-weight 49.94MiB/50.00MiB PASS；EVAL gate 与 REL pin 专项门 PASS；report-only perf/ear 既有红。
+
 
 ## 遗留/限制
 
