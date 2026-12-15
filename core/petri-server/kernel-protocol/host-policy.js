@@ -24,7 +24,11 @@ function capabilityGranted(meta, capability) {
   const permissionInfo = meta && meta.permissions && typeof meta.permissions === 'object' ? meta.permissions : null;
   if (!permissionInfo || !Array.isArray(permissionInfo.granted)) return true;
   const granted = permissionInfo.granted.map(String);
-  return granted.includes('*') || granted.includes(capability);
+  if (granted.includes('*') || granted.includes(capability)) return true;
+  // 兼容 workspace.exec 与协议简写 exec 的等价能力名（不合并其他能力，不放宽审批）。
+  if (capability === 'exec' && granted.includes('workspace.exec')) return true;
+  if (capability === 'workspace.exec' && granted.includes('exec')) return true;
+  return false;
 }
 
 function decideHostToolPolicy({ entry, meta = {}, env = process.env, approvalTtlMs = 45000 } = {}) {
@@ -37,15 +41,28 @@ function decideHostToolPolicy({ entry, meta = {}, env = process.env, approvalTtl
   }
   const configured = String((env && env.PETRI_KERNEL_PROTOCOL_TOOL_POLICY) || 'approval').trim().toLowerCase();
   const invalidPolicy = configured !== 'approval' && configured !== '' && configured !== 'deny';
+  const globalDeny = configured === 'deny' || invalidPolicy;
+  // Q3 拍板（TOOL-2）：执行类 R3/destructive 默认显式人工审批，不能由任务权限绕过；
+  // 策略只能更严（全局 deny/非法配置一律拒绝），不存在自动放行 R3 的放宽分支。
   const engine = createPolicyEngine({
     rules: [
-      { id: 'petri-risk-r3', priority: 300, match: { riskTier: ['R3'] }, action: 'deny', reason: 'risk_tier_r3_denied' },
+      {
+        id: 'petri-risk-r3',
+        priority: 300,
+        match: { riskTier: ['R3'] },
+        action: globalDeny ? 'deny' : 'ask',
+        reason: globalDeny
+          ? (configured === 'deny' ? 'mutating_tools_disabled' : `invalid_mutating_tool_policy:${configured}`)
+          : 'risk_tier_r3_requires_approval',
+        requireApprovalScope: 'once',
+        inputEditable: false,
+      },
       { id: 'petri-read-only-auto', priority: 200, match: { readOnly: true, capability: ['read'] }, action: 'allow', reason: 'read_only_auto' },
       {
         id: 'petri-mutating',
         priority: 0,
         match: {},
-        action: configured === 'deny' || invalidPolicy ? 'deny' : 'ask',
+        action: globalDeny ? 'deny' : 'ask',
         reason: configured === 'deny'
           ? 'mutating_tools_disabled'
           : (invalidPolicy ? `invalid_mutating_tool_policy:${configured}` : `${risk.capability}_requires_local_approval`),

@@ -36,7 +36,7 @@ function createKernelProtocolService(options = {}) {
   const approvalService = options.approvalService && typeof options.approvalService.requestAndWait === 'function'
     ? options.approvalService
     : createProtocolApprovalService({ env, observability });
-  const hostToolRegistry = options.hostToolRegistry || createHostToolRegistry({ approvalService, env, observability });
+  const hostToolRegistry = options.hostToolRegistry || createHostToolRegistry({ approvalService, env, observability, ...(options.toolJobs ? { toolJobs: options.toolJobs } : {}) });
   const toolRegistry = hostToolRegistry instanceof Map ? hostToolRegistry : new Map(Object.entries(hostToolRegistry));
   let cachedClient = null;
   let cachedSignature = '';

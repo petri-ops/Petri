@@ -53,7 +53,7 @@ function createNodeProcessAdapter() {
   const platform = process.platform === 'win32' ? 'win32' : 'posix';
   const children = new WeakMap();
 
-  function makeHandle(child) {
+  function makeHandle(child, detached) {
     const exitListeners = new Set();
     let exited = false;
     let exitInfo = { code: null, signal: null };
@@ -80,7 +80,7 @@ function createNodeProcessAdapter() {
       stdout: child.stdout || undefined,
       stderr: child.stderr || undefined,
     };
-    children.set(handle, child);
+    children.set(handle, { child, detached: detached === true });
     return handle;
   }
 
@@ -88,25 +88,31 @@ function createNodeProcessAdapter() {
     platform,
     spawn(input = {}) {
       const env = sanitizeEnv(process.env, input.env || {});
+      const detached = input.detached === true && platform !== 'win32';
       const child = spawn(String(input.executable), Array.isArray(input.args) ? input.args.map(String) : [], {
         cwd: input.cwd || process.cwd(),
         env,
-        detached: input.detached === true && platform !== 'win32',
+        detached,
         windowsHide: input.windowsHide !== false,
         stdio: ['ignore', 'pipe', 'pipe'],
       });
-      return makeHandle(child);
+      return makeHandle(child, detached);
     },
     async kill(handle, signal) {
-      const child = handle && children.get(handle);
-      if (!child) return false;
+      const entry = handle && children.get(handle);
+      if (!entry) return false;
+      const { child, detached } = entry;
+      const normalizedSignal = signal === 'SIGKILL' ? 'SIGKILL' : 'SIGTERM';
       try {
         if (platform === 'win32' && signal === 'SIGKILL' && Number.isInteger(handle.pid) && handle.pid > 0) {
           const killer = spawn('taskkill', ['/pid', String(handle.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
           await new Promise((resolve) => killer.once('exit', resolve));
           return true;
         }
-        return child.kill(signal === 'SIGKILL' ? 'SIGKILL' : 'SIGTERM') === true;
+        if (platform !== 'win32' && detached && Number.isInteger(handle.pid) && handle.pid > 0) {
+          try { process.kill(-handle.pid, normalizedSignal); return true; } catch { /* fall through to child kill */ }
+        }
+        return child.kill(normalizedSignal) === true;
       } catch {
         return false;
       }

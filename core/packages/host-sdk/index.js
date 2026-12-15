@@ -155,8 +155,43 @@ function buildSession(options, requiredFeatures) {
   const approvals = createApprovalService(approvalInput);
 
   let toolList = [];
+  let jobWriteChain = Promise.resolve();
   if (options.tools) {
-    const workspaceInput = { ...(options.tools.workspace || {}), resolveWorkspace: options.tools.resolveWorkspace };
+    const workspaceOptions = options.tools.workspace || {};
+    const userOnEvent = typeof workspaceOptions.onEvent === 'function' ? workspaceOptions.onEvent : null;
+    const recordJobEvent = (event) => {
+      if (!event || event.type !== 'tool_job_updated' || !event.taskId) return;
+      const callId = event.callId || event.jobId;
+      if (!callId || !runtime.toolJobs || typeof runtime.toolJobs.upsert !== 'function') return;
+      const status = ['created', 'running', 'completed', 'failed', 'cancelled', 'timed_out'].includes(event.status) ? event.status : 'failed';
+      const record = {
+        taskId: String(event.taskId),
+        callId: String(callId),
+        tool: String(event.tool || 'workspace_exec_background'),
+        status,
+        pid: Number.isInteger(event.pid) ? event.pid : null,
+        ...(event.startedAt ? { startedAt: event.startedAt } : {}),
+        finishedAt: status === 'running' ? null : (event.finishedAt || new Date().toISOString()),
+        error: status === 'failed'
+          ? { code: String(event.errorCode || 'process_failed'), message: String(event.errorMessage || 'background process failed') }
+          : null,
+        metadata: {
+          jobId: event.jobId,
+          ...(event.command ? { command: String(event.command) } : {}),
+        },
+      };
+      jobWriteChain = jobWriteChain.then(() => runtime.toolJobs.upsert(record)).catch(() => {});
+    };
+    const workspaceInput = {
+      ...workspaceOptions,
+      resolveWorkspace: options.tools.resolveWorkspace,
+      onEvent: (event) => {
+        if (userOnEvent) {
+          try { userOnEvent(event); } catch { /* user observer errors are isolated */ }
+        }
+        recordJobEvent(event);
+      },
+    };
     toolList = [...createWorkspaceToolPack(workspaceInput), ...(Array.isArray(options.tools.extraTools) ? options.tools.extraTools : [])];
   }
   const tools = createToolRegistry(toolList);

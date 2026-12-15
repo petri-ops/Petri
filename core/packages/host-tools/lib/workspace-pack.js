@@ -3,6 +3,7 @@
 const crypto = require('crypto');
 const path = require('path');
 const { defineTool, isPlainObject, structuredToolError } = require('./manifest.js');
+const { redactSensitiveText } = require('../../kernel/lib/redaction.js');
 const { createNodeFsAdapter, createNodeProcessAdapter } = require('./node-adapters.js');
 
 const SENSITIVE_SEGMENTS = new Set([
@@ -110,9 +111,29 @@ function createWorkspaceToolPack(options = {}) {
   const commandPolicy = isPlainObject(options.commandPolicy) ? options.commandPolicy : {};
   const jobs = new Map();
 
+  function safeText(value) {
+    return redactSensitiveText(String(value == null ? '' : value));
+  }
+
   function emitJobEvent(job) {
     if (typeof options.onEvent !== 'function') return;
-    try { options.onEvent({ type: 'tool_job_updated', jobId: job.jobId, status: job.status, pid: job.pid, command: job.command }); } catch { /* observe only */ }
+    try {
+      options.onEvent({
+        type: 'tool_job_updated',
+        jobId: job.jobId,
+        status: job.status,
+        pid: job.pid,
+        command: safeText(job.command),
+        tool: 'workspace_exec_background',
+        ...(job.taskId ? { taskId: job.taskId } : {}),
+        ...(job.callId ? { callId: job.callId } : {}),
+        ...(job.startedAt ? { startedAt: job.startedAt } : {}),
+        ...(job.finishedAt ? { finishedAt: job.finishedAt } : {}),
+        exitCode: job.exitCode,
+        signal: job.signal,
+        ...(job.status === 'failed' ? { errorCode: 'process_failed', errorMessage: 'background process failed' } : {}),
+      });
+    } catch { /* observe only */ }
   }
 
   async function resolveDescriptor(ctx) {
@@ -258,7 +279,7 @@ function createWorkspaceToolPack(options = {}) {
 
   async function runForeground(command, cwdAbs, timeoutMs, signal) {
     const invocation = shellInvocation(command);
-    const handle = proc.spawn({ ...invocation, cwd: cwdAbs, env: {}, detached: false, windowsHide: true });
+    const handle = proc.spawn({ ...invocation, cwd: cwdAbs, env: {}, detached: true, windowsHide: true });
     let stdout = '';
     let stderr = '';
     let truncated = false;
@@ -312,10 +333,10 @@ function createWorkspaceToolPack(options = {}) {
     if (timer) clearTimeout(timer);
     if (signal && abortListener) signal.removeEventListener('abort', abortListener);
     await Promise.race([Promise.all(readers), new Promise((resolve) => setTimeout(resolve, 50))]);
-    return { ...exit, stdout, stderr, truncated, pid: handle.pid };
+    return { ...exit, stdout: safeText(stdout), stderr: safeText(stderr), truncated, pid: handle.pid };
   }
 
-  async function runBackground(command, cwdAbs) {
+  async function runBackground(command, cwdAbs, ctx = {}) {
     const invocation = shellInvocation(command);
     const handle = proc.spawn({ ...invocation, cwd: cwdAbs, env: {}, detached: true, windowsHide: true });
     const jobId = `job_${crypto.randomUUID().replace(/-/g, '').slice(0, 16)}`;
@@ -332,6 +353,8 @@ function createWorkspaceToolPack(options = {}) {
       finishedAt: null,
       cancelRequested: false,
       handle,
+      taskId: ctx && ctx.taskId ? String(ctx.taskId) : null,
+      callId: ctx && ctx.callId ? String(ctx.callId) : null,
     };
     const tailCap = 16 * 1024;
     const appendTail = (current, chunk) => {
@@ -374,12 +397,12 @@ function createWorkspaceToolPack(options = {}) {
     return {
       jobId: job.jobId,
       pid: job.pid,
-      command: job.command,
+      command: safeText(job.command),
       status: job.status,
       exitCode: job.exitCode,
       signal: job.signal,
-      stdoutTail: job.stdoutTail,
-      stderrTail: job.stderrTail,
+      stdoutTail: safeText(job.stdoutTail),
+      stderrTail: safeText(job.stderrTail),
       startedAt: job.startedAt,
       finishedAt: job.finishedAt,
     };
@@ -600,8 +623,8 @@ function createWorkspaceToolPack(options = {}) {
         const target = await resolveTarget(descriptor, args.cwd);
         const info = await fs.stat(target.abs);
         if (!info.isDirectory) throw domainError('not_a_directory', 'cwd is not a directory');
-        const job = await runBackground(validated.text, target.abs);
-        return ok({ ...publicJob(job), riskWarnings: validated.warnings });
+        const job = await runBackground(validated.text, target.abs, ctx);
+        return ok({ ...publicJob(job), riskWarnings: validated.warnings.map(safeText) });
       } catch (error) {
         return failure(error.code || 'tool_failed', error.message || 'Command failed');
       }

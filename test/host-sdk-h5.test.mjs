@@ -136,7 +136,7 @@ test('H5 API 1.0 冻结：5+1 包版本/CHANGELOG/兼容矩阵/冻结记录与 p
 test('H5 Petri 纯宿主：旧 client shim 退役，kernel-protocol 适配仅使用 host 公共入口/自有同步持久化', () => {
   assert.equal(fs.existsSync(path.join(ROOT, 'core/petri-server/kernel-protocol/client.js')), false, '旧 client.js shim 必须已删除');
   const files = fs.readdirSync(path.join(ROOT, 'core/petri-server/kernel-protocol')).filter((name) => name.endsWith('.js')).sort();
-  assert.deepEqual(files, ['approval.js', 'config.js', 'host-policy.js', 'host-tools.js', 'service.js']);
+  assert.deepEqual(files, ['approval.js', 'config.js', 'host-policy.js', 'host-tools-exec.js', 'host-tools.js', 'service.js']);
   const allowedHostRequire = /^\.\.\/\.\.\/packages\/host-(?:protocol|tools|policy|runtime|run-state|sdk)\/index\.js$/;
   for (const file of files) {
     const source = read(`core/petri-server/kernel-protocol/${file}`);

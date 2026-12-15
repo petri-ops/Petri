@@ -97,29 +97,49 @@ function withRiskVisibility(result, verdict) {
   return Object.keys(extra).length ? { ...result, ...extra } : result;
 }
 
+/** 协议执行类工具默认环境变量白名单（TOOL-2）：只透传运行必需变量，其余一律剥离。 */
+const EXEC_ENV_WHITELIST = new Set([
+  'PATH', 'HOME', 'USER', 'LOGNAME', 'USERPROFILE', 'TMPDIR', 'TMP', 'TEMP',
+  'SystemRoot', 'ComSpec', 'PATHEXT', 'LANG', 'LC_ALL', 'SHELL', 'TERM',
+]);
+
 /** 子进程 env：BLOCK-511 S3.1c 统一走共用凭据剥离（含 EXEC_TOKEN_ENV 旧语义）。 */
-function childProcessEnv(base = process.env) {
+function childProcessEnv(base = process.env, options = {}) {
   const { env } = sanitizeChildEnv(base);
   delete env[EXEC_TOKEN_ENV];
+  if (options && options.whitelist === true) {
+    return Object.fromEntries(Object.entries(env).filter(([key]) => EXEC_ENV_WHITELIST.has(key)));
+  }
   return env;
+}
+
+function isProcessAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return Boolean(error && error.code === 'EPERM');
+  }
 }
 
 // BLOCK-33 P3 — spawn 执行命令：stdout/stderr 增量通过 onOutput({ stream, text })
 // 外抛供 SSE 流式转发，同时保留 execFile 的超时/maxBuffer 截断语义。
 // 返回统一形状：{ ok, code, signal, timedOut, stdout, stderr, truncated, errorMessage }
-function spawnCommand(invocation, { cwd, timeout, maxBuffer, onOutput }) {
+function spawnCommand(invocation, { cwd, timeout, maxBuffer, onOutput, env, signal }) {
   return new Promise((resolve) => {
     let child;
     try {
       child = spawn(invocation.executable, invocation.args, {
         cwd,
-        env: childProcessEnv(),
+        env: env || childProcessEnv(),
         shell: false,
         windowsHide: true,
+        detached: process.platform !== 'win32',
       });
     } catch (error) {
       resolve({
-        ok: false, code: 1, signal: null, timedOut: false,
+        ok: false, code: 1, signal: null, timedOut: false, cancelled: false,
         stdout: '', stderr: error.message, truncated: false, errorMessage: error.message,
       });
       return;
@@ -131,21 +151,43 @@ function spawnCommand(invocation, { cwd, timeout, maxBuffer, onOutput }) {
     let stderrBuf = Buffer.alloc(0);
     let truncated = false;
     let timedOut = false;
+    let cancelled = false;
     let settled = false;
     let killTimer = null;
     let forceKillTimer = null;
+    let abortListener = null;
 
     const clearTimers = () => {
       if (killTimer) clearTimeout(killTimer);
       if (forceKillTimer) clearTimeout(forceKillTimer);
+      if (signal && abortListener) signal.removeEventListener('abort', abortListener);
     };
 
-    const killChild = () => {
-      try { child.kill('SIGTERM'); } catch {}
-      forceKillTimer = setTimeout(() => {
-        try { child.kill('SIGKILL'); } catch {}
-      }, 5000);
+    const killTree = (sig) => {
+      try {
+        if (process.platform !== 'win32' && Number.isInteger(child.pid) && child.pid > 0) {
+          process.kill(-child.pid, sig);
+          return;
+        }
+      } catch { /* fall through to direct child kill */ }
+      try { child.kill(sig); } catch { /* already gone */ }
     };
+    const killChild = () => {
+      killTree('SIGTERM');
+      forceKillTimer = setTimeout(() => {
+        killTree('SIGKILL');
+      }, 5000);
+      if (typeof forceKillTimer.unref === 'function') forceKillTimer.unref();
+    };
+    abortListener = () => {
+      if (settled) return;
+      cancelled = true;
+      killChild();
+    };
+    if (signal) {
+      if (signal.aborted) abortListener();
+      else signal.addEventListener('abort', abortListener, { once: true });
+    }
 
     // 返回 false 表示该流已超限，调用方应终止进程（对齐 execFile maxBuffer 行为）
     const collect = (chunk, isStdout) => {
@@ -190,7 +232,7 @@ function spawnCommand(invocation, { cwd, timeout, maxBuffer, onOutput }) {
       settled = true;
       clearTimers();
       resolve({
-        ok: false, code: 1, signal: null, timedOut,
+        ok: false, code: 1, signal: null, timedOut, cancelled,
         stdout: stdoutBuf.toString('utf8'),
         stderr: (stderrBuf.toString('utf8') + (stderrBuf.length ? '\n' : '') + error.message),
         truncated, errorMessage: error.message,
@@ -202,10 +244,11 @@ function spawnCommand(invocation, { cwd, timeout, maxBuffer, onOutput }) {
       settled = true;
       clearTimers();
       resolve({
-        ok: code === 0,
+        ok: code === 0 && !cancelled && !timedOut,
         code,
         signal: signal || null,
         timedOut,
+        cancelled,
         stdout: stdoutBuf.toString('utf8') + stdoutDecoder.end(),
         stderr: stderrBuf.toString('utf8') + stderrDecoder.end(),
         truncated,
@@ -519,6 +562,7 @@ module.exports = {
   clampInteger,
   errorResult,
   spawnCommand,
+  isProcessAlive,
   normalizeRelativePath,
   containsSensitiveSegment,
   isContained,

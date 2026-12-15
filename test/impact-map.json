@@ -12032,7 +12032,7 @@
     },
     {
       "id": "tool-1-workspace-replace",
-      "note": "TOOL-1：workspace_replace 协议目录开放（write/R2/approval/keyed）+ Petri 宿主 expectedSha/审批/幂等/安全/审计 + 协议 E2E；执行/后台工具仍关闭。",
+      "note": "TOOL-1：workspace_replace 协议目录开放（write/R2/approval/keyed）+ Petri 宿主 expectedSha/审批/幂等/安全/审计 + 协议 E2E（TOOL-2 已另行开放执行/后台工具）。",
       "patterns": [
         "core/shared-backend/kernel-protocol-tools.js",
         "core/petri-server/kernel-protocol/host-tools.js",
@@ -12047,6 +12047,41 @@
         "test/kernel-protocol-host-tools.test.mjs",
         "test/kernel-protocol-loopback.test.mjs",
         "test/kernel-protocol-cutover.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
+      "id": "tool-2-workspace-exec",
+      "note": "TOOL-2：workspace_exec / workspace_exec_background / process_status / process_stop 协议目录开放（exec/R3/destructive/approval/execution）+ Petri 宿主前置校验/审批/幂等/取消/超时/进程树/白名单/脱敏 + host-runtime.toolJobs job 记录 + 第二宿主动作接线 + 协议 E2E；Q3 统一 R3 显式审批。",
+      "patterns": [
+        "core/shared-backend/kernel-protocol-tools.js",
+        "core/petri-server/kernel-protocol/host-policy.js",
+        "core/petri-server/kernel-protocol/host-tools-exec.js",
+        "core/petri-server/kernel-protocol/host-tools.js",
+        "core/petri-server/kernel-protocol/approval.js",
+        "core/petri-server/kernel-protocol/service.js",
+        "core/petri-server/agent-tools/workspace-tools.js",
+        "core/petri-server/agent-tools/workspace-tools/internals.js",
+        "core/packages/host-tools/lib/workspace-pack.js",
+        "core/packages/host-tools/lib/node-adapters.js",
+        "core/packages/host-sdk/index.js",
+        "scripts/kernel-protocol-loopback-server.mjs",
+        "test/tool-2-workspace-exec.test.mjs",
+        "test/kernel-protocol-host-tools.test.mjs",
+        "test/tool-1-workspace-replace.test.mjs",
+        "docs/tool-2-workspace-exec-background-2026-12-15.md",
+        "acceptance/tool-2-workspace-exec-2026-12-15/**"
+      ],
+      "tests": [
+        "test/tool-2-workspace-exec.test.mjs",
+        "test/kernel-protocol-host-tools.test.mjs",
+        "test/kernel-protocol-loopback.test.mjs",
+        "test/kernel-protocol-cutover.test.mjs",
+        "test/tool-1-workspace-replace.test.mjs",
+        "test/host-sdk-h2.test.mjs",
+        "test/host-sdk-h4.test.mjs"
       ],
       "commands": [
         "docs-check"

@@ -130,9 +130,9 @@ function readJsonl(file) {
 
 test('TOOL-1 目录与策略：workspace_replace 开放（write/R2/approval/keyed），与 Petri tool-defs 对齐，执行/后台工具仍关闭', () => {
   const names = [...catalog.PROTOCOL_TOOL_NAMES].sort();
-  assert.deepEqual(names, ['echo', 'workspace_find', 'workspace_list', 'workspace_read', 'workspace_replace', 'workspace_search', 'workspace_write']);
+  assert.deepEqual(names, ['echo', 'process_status', 'process_stop', 'workspace_exec', 'workspace_exec_background', 'workspace_find', 'workspace_list', 'workspace_read', 'workspace_replace', 'workspace_search', 'workspace_write']);
   const descriptors = catalog.listProtocolToolDescriptors();
-  assert.equal(descriptors.length, 7);
+  assert.equal(descriptors.length, 11);
   const entry = catalog.getProtocolToolCatalogEntry('workspace_replace');
   assert.ok(entry);
   assert.equal(entry.capability, 'write');
@@ -155,7 +155,7 @@ test('TOOL-1 目录与策略：workspace_replace 开放（write/R2/approval/keye
   assert.deepEqual(entry.schema.required, ['path', 'oldText', 'newText']);
   assert.ok(entry.schema.properties.expectedSha256);
   assert.ok(entry.description.includes('expectedSha256'));
-  for (const closed of ['workspace_exec', 'workspace_exec_background', 'process_status', 'process_stop', 'resident_task_create']) {
+  for (const closed of ['resident_task_create']) {
     assert.equal(catalog.getProtocolToolCatalogEntry(closed), null, `${closed} 仍不在 TOOL-1 目录`);
   }
   const grantedWrite = { permissions: { granted: ['write'], required: 'write' } };

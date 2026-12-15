@@ -9,6 +9,15 @@
  */
 
 const { PROTOCOL_TOOL_NAMES, getProtocolToolCatalogEntry } = require('../../shared-backend/kernel-protocol-tools.js');
+const {
+  EXEC_TOOL_NAMES,
+  sanitizeExecValue,
+  validateExecToolArgs,
+  mapJobStatusFromProcess,
+  upsertToolJob,
+  recordBackgroundJobStart,
+  syncMatchedBackgroundJobs,
+} = require('./host-tools-exec');
 const { LOCAL_USER } = require('../auth');
 const { decideHostToolPolicy } = require('./host-policy');
 const {
@@ -205,14 +214,15 @@ function buildManifest(entry) {
   };
 }
 
-async function executeWorkspaceTool(name, args, meta, hostContext, effectiveSignal, entry, executeToolCallImpl) {
+async function executeWorkspaceTool(name, args, meta, hostContext, effectiveSignal, entry, executeToolCallImpl, toolJobs) {
   const projectId = String((hostContext && hostContext.projectId) || '').trim();
   if (!projectId) {
     return { ok: false, error: 'project_required', message: '该工具需要 context.projectId 绑定有效项目工作区' };
   }
   const executeToolCall = executeToolCallImpl || require('../agent-tools/tool-execution').executeToolCall;
   const approvalInfo = meta && meta.approvalInfo && typeof meta.approvalInfo === 'object' ? meta.approvalInfo : null;
-  const accessMode = entry && entry.readOnly === false ? 'workspace-write' : 'read';
+  const isExecTool = EXEC_TOOL_NAMES.has(name);
+  const accessMode = isExecTool ? 'full' : (entry && entry.readOnly === false ? 'workspace-write' : 'read');
   const ctx = {
     projectId,
     userId: (hostContext && hostContext.userId) || LOCAL_USER.id,
@@ -221,11 +231,13 @@ async function executeWorkspaceTool(name, args, meta, hostContext, effectiveSign
     conversationId: (hostContext && hostContext.conversationId) || null,
     traceId: (meta && meta.callId) || null,
     toolCancelSignal: effectiveSignal || null,
+    ...(isExecTool ? { execEnvWhitelist: true } : {}),
     ...(approvalInfo && approvalInfo.fingerprint ? {
       approvedFingerprints: new Set([approvalInfo.fingerprint]),
       dynamicGuardAcks: new Set([`tool:${name}`]),
     } : {}),
   };
+  const jobStart = isExecTool ? await recordBackgroundJobStart(toolJobs, meta, name, args) : null;
   const envelope = await executeToolCall(name, args, ctx, {
     traceId: (meta && meta.idempotencyKey) || undefined,
     callId: (meta && meta.callId) || undefined,
@@ -234,17 +246,79 @@ async function executeWorkspaceTool(name, args, meta, hostContext, effectiveSign
     ? envelope.data
     : {};
   const ok = Boolean(envelope) && envelope.status === 'success' && data.ok !== false;
-  if (ok) return { ok: true, data };
-  const mapped = mapToolError(data.error || (envelope && envelope.terminationReason) || 'tool_failed', data.message);
+  if (ok) {
+    const safeData = isExecTool ? sanitizeExecValue(data) : data;
+    if (isExecTool && toolJobs) {
+      if (name === 'workspace_exec_background' && jobStart) {
+        const status = mapJobStatusFromProcess({ status: safeData.status || (safeData.yielded ? 'running' : 'completed'), exitCode: safeData.exitCode });
+        await upsertToolJob(toolJobs, {
+          taskId: jobStart.taskId,
+          callId: jobStart.callId,
+          tool: name,
+          status,
+          pid: Number.isInteger(safeData.pid) ? safeData.pid : null,
+          startedAt: jobStart.startedAt,
+          finishedAt: status === 'running' ? null : new Date().toISOString(),
+          metadata: {
+            ...jobStart.metadata,
+            ...(safeData.processId ? { processId: String(safeData.processId) } : {}),
+            ...(safeData.logPath ? { logPath: safeData.logPath } : {}),
+          },
+        });
+      }
+      if (name === 'process_status') {
+        const taskId = meta && meta.taskId ? String(meta.taskId) : '';
+        const views = safeData.process ? [safeData.process] : (Array.isArray(safeData.processes) ? safeData.processes : []);
+        await syncMatchedBackgroundJobs(toolJobs, taskId, views, '', name);
+      }
+      if (name === 'process_stop' && safeData.processId) {
+        const taskId = meta && meta.taskId ? String(meta.taskId) : '';
+        const view = {
+          processId: safeData.processId,
+          pid: safeData.pid,
+          status: safeData.status,
+          exitCode: safeData.exitCode,
+          startedAtIso: null,
+          command: null,
+        };
+        await syncMatchedBackgroundJobs(toolJobs, taskId, [view], '', 'workspace_exec_background');
+      }
+    }
+    return { ok: true, data: safeData };
+  }
+  let mapped;
+  if (isExecTool && (data.timedOut === true || data.error === 'timeout')) {
+    mapped = { error: 'tool_timeout', message: data.message || '命令执行超时' };
+  } else if (isExecTool && (data.cancelled === true || data.error === 'tool_cancelled' || (envelope && envelope.terminationReason === 'tool_cancelled'))) {
+    mapped = { error: 'tool_cancelled', message: data.message || '命令执行已取消' };
+  } else if (isExecTool && Number.isInteger(data.exitCode) && !data.error) {
+    mapped = { error: 'command_failed', message: data.message || `命令退出码 ${data.exitCode}` };
+  } else {
+    mapped = mapToolError(data.error || (envelope && envelope.terminationReason) || 'tool_failed', data.message);
+  }
+  const safeData = isExecTool ? sanitizeExecValue({ ...data, error: mapped.error, ...(mapped.message ? { message: mapped.message } : {}) }) : {
+    ...data,
+    error: mapped.error,
+    ...(mapped.message ? { message: mapped.message } : {}),
+  };
+  if (isExecTool && toolJobs && jobStart) {
+    const jobStatus = mapped.error === 'tool_timeout' ? 'timed_out' : (mapped.error === 'tool_cancelled' ? 'cancelled' : 'failed');
+    await upsertToolJob(toolJobs, {
+      taskId: jobStart.taskId,
+      callId: jobStart.callId,
+      tool: name,
+      status: jobStatus,
+      startedAt: jobStart.startedAt,
+      finishedAt: new Date().toISOString(),
+      error: { code: mapped.error, message: mapped.message || mapped.error },
+      metadata: jobStart.metadata,
+    });
+  }
   return {
     ok: false,
     error: mapped.error,
     ...(mapped.message ? { message: mapped.message } : {}),
-    data: {
-      ...data,
-      error: mapped.error,
-      ...(mapped.message ? { message: mapped.message } : {}),
-    },
+    data: safeData,
   };
 }
 
@@ -261,6 +335,7 @@ function createHostToolRegistry(options = {}) {
   const observability = options.observability && typeof options.observability.toolStarted === 'function' && typeof options.observability.toolFinished === 'function'
     ? options.observability
     : null;
+  const toolJobs = options.toolJobs && typeof options.toolJobs.upsert === 'function' ? options.toolJobs : null;
 
   const entryByName = new Map();
   const extraHandlers = new Map();
@@ -403,7 +478,7 @@ function createHostToolRegistry(options = {}) {
       const legacyMeta = { ...safeMeta, signal: context.signal, ...(approvalInfo ? { approvalInfo } : {}) };
       let legacyResult;
       try {
-        legacyResult = await executeWorkspaceTool(name, args, legacyMeta, hostContext, context.signal, entry, executeToolCallImpl);
+        legacyResult = await executeWorkspaceTool(name, args, legacyMeta, hostContext, context.signal, entry, executeToolCallImpl, toolJobs);
       } catch (error) {
         legacyResult = structuredFailure(error);
       }
@@ -441,7 +516,10 @@ function createHostToolRegistry(options = {}) {
       const permissionInfo = safeMeta.permissions && typeof safeMeta.permissions === 'object' ? safeMeta.permissions : null;
       if (permissionInfo && Array.isArray(permissionInfo.granted)) {
         const granted = permissionInfo.granted.map(String);
-        if (!granted.includes(capability) && !granted.includes('*')) {
+        const capabilityOk = granted.includes(capability) || granted.includes('*')
+          || (capability === 'exec' && granted.includes('workspace.exec'))
+          || (capability === 'workspace.exec' && granted.includes('exec'));
+        if (!capabilityOk) {
           recordCallbackFailure(name, safeMeta, safeHost, 'tool_permission_denied');
           return { ok: false, error: 'tool_permission_denied', message: `宿主权限不足：需要 ${capability}` };
         }
@@ -461,6 +539,13 @@ function createHostToolRegistry(options = {}) {
         if (typeof safeArgs.expectedSha256 !== 'string' || !safeArgs.expectedSha256) {
           recordCallbackFailure(name, safeMeta, safeHost, 'expected_sha256_required');
           return { ok: false, error: 'expected_sha256_required', message: '文本替换前必须先读取文件并传入 expectedSha256' };
+        }
+      }
+      if (EXEC_TOOL_NAMES.has(name)) {
+        const invalid = validateExecToolArgs(name, safeArgs);
+        if (invalid) {
+          recordCallbackFailure(name, safeMeta, safeHost, invalid.error);
+          return { ok: false, error: invalid.error, message: invalid.message };
         }
       }
       const key = cacheKeyFor(safeMeta);

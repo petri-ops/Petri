@@ -10,11 +10,33 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 710,
+    "documentCount": 711,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 692
+    "managedMarkdown": 693
   },
   "documents": [
+    {
+      "id": "TOOL-2-WORKSPACE-EXEC-BACKGROUND-2026-12-15",
+      "path": "docs/tool-2-workspace-exec-background-2026-12-15.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "tool-2-workspace-exec-background",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "IN_PROGRESS",
+      "tags": [
+        "tool-2",
+        "workspace-exec",
+        "background-process",
+        "approval",
+        "audit",
+        "host-sdk",
+        "governance"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 用户发令继续 P1 TOOL-2 + 拍板 Q3：workspace_exec/workspace_exec_background/process_status/process_stop 统一 R3+destructive+显式人工审批、任务权限不可绕过、策略只能更严不能放宽；实现/验收进行中。"
+    },
     {
       "id": "TOOL-1-WORKSPACE-REPLACE-OPEN-2026-12-15",
       "path": "docs/tool-1-workspace-replace-open-2026-12-15.md",

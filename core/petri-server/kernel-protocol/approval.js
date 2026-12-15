@@ -13,7 +13,7 @@
 
 const crypto = require('crypto');
 const { stableStringify } = require('../../shared-backend/canonical-json');
-const { redactSensitiveValue } = require('../../shared-backend/redaction');
+const { redactSensitiveValue, redactSensitiveText } = require('../../shared-backend/redaction');
 
 const PERSISTENCE_KIND = 'protocol_approval';
 const DEFAULT_TTL_MS = 45000;
@@ -31,8 +31,9 @@ function fingerprintFor(toolName, args) {
 function previewArgs(args) {
   try {
     const redacted = redactSensitiveValue(args && typeof args === 'object' ? args : {});
-    const text = JSON.stringify(redacted);
-    if (typeof text !== 'string') return '{}';
+    const raw = JSON.stringify(redacted);
+    if (typeof raw !== 'string') return '{}';
+    const text = redactSensitiveText(raw).replace(/\bBearer\s+[A-Za-z0-9._~+/=-]+/gi, 'Bearer [REDACTED]');
     return text.length <= MAX_PREVIEW_CHARS ? text : `${text.slice(0, MAX_PREVIEW_CHARS)}…`;
   } catch {
     return '{}';

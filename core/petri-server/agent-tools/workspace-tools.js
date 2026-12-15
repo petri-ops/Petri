@@ -80,6 +80,7 @@ const {
   isContained,
   pruneBackgroundRecords,
   readLogTail,
+  isProcessAlive,
   resolveWorkspaceTarget,
   sha256,
   spawnCommand,
@@ -990,6 +991,7 @@ function createWorkspaceTools(options = {}) {
       const invocation = shellInvocation(command, shellPreference);
       if (invocation.error) return errorResult('invalid_arguments', invocation.error);
       const startedAt = Date.now();
+      const envWhitelist = ctx.execEnvWhitelist === true;
       const spawnResult = await spawnCommand(invocation, {
         cwd: cwdRoot,
         timeout: clampInteger(args.timeoutMs, DEFAULT_COMMAND_TIMEOUT_MS, 100, MAX_COMMAND_TIMEOUT_MS),
@@ -997,8 +999,28 @@ function createWorkspaceTools(options = {}) {
         onOutput: handlerOptions && typeof handlerOptions.onOutput === 'function'
           ? handlerOptions.onOutput
           : null,
+        env: childProcessEnv(process.env, { whitelist: envWhitelist }),
+        signal: ctx.toolCancelSignal || null,
       });
       const durationMs = Date.now() - startedAt;
+      if (spawnResult.cancelled) {
+        return {
+          ok: false,
+          error: 'tool_cancelled',
+          message: '命令已取消',
+          command,
+          cwd: cwdLabel,
+          shell: invocation.executable,
+          exitCode: null,
+          signal: spawnResult.signal,
+          timedOut: false,
+          cancelled: true,
+          durationMs,
+          stdout: spawnResult.stdout.slice(0, MAX_COMMAND_OUTPUT_BYTES),
+          stderr: spawnResult.stderr.slice(0, MAX_COMMAND_OUTPUT_BYTES),
+          truncated: spawnResult.truncated,
+        };
+      }
       if (spawnResult.ok) {
         return {
           ok: true,
@@ -1016,6 +1038,7 @@ function createWorkspaceTools(options = {}) {
       }
       let failed = {
         ok: false,
+        ...(spawnResult.timedOut ? { error: 'timeout', message: `命令超时（${clampInteger(args.timeoutMs, DEFAULT_COMMAND_TIMEOUT_MS, 100, MAX_COMMAND_TIMEOUT_MS)}ms）` } : {}),
         command,
         cwd: cwdLabel,
         shell: invocation.executable,
@@ -1086,7 +1109,7 @@ function createWorkspaceTools(options = {}) {
       try {
         child = spawn(invocation.executable, invocation.args, {
           cwd: cwdRoot,
-          env: childProcessEnv(),
+          env: childProcessEnv(process.env, { whitelist: ctx.execEnvWhitelist === true }),
           detached: process.platform !== 'win32',
           stdio: ['ignore', 'pipe', 'pipe'],
           windowsHide: true,
@@ -1118,6 +1141,8 @@ function createWorkspaceTools(options = {}) {
         }
       });
 
+      const cancelSignal = ctx.toolCancelSignal || null;
+      let abortListener = null;
       const outcome = await new Promise((resolve) => {
         let settled = false;
         child.on('close', (code, signal) => {
@@ -1132,6 +1157,19 @@ function createWorkspaceTools(options = {}) {
             resolve({ exited: true, code: 1, signal: null, spawnError: (error && error.message) || '进程异常' });
           }
         });
+        abortListener = () => {
+          if (settled) return;
+          settled = true;
+          try {
+            if (process.platform !== 'win32' && Number.isInteger(child.pid) && child.pid > 0) process.kill(-child.pid, 'SIGTERM');
+            else child.kill('SIGTERM');
+          } catch { try { child.kill('SIGTERM'); } catch { /* already gone */ } }
+          resolve({ exited: true, cancelled: true, code: null, signal: 'SIGTERM' });
+        };
+        if (cancelSignal) {
+          if (cancelSignal.aborted) abortListener();
+          else cancelSignal.addEventListener('abort', abortListener, { once: true });
+        }
         setTimeout(() => {
           if (!settled) {
             settled = true;
@@ -1139,6 +1177,24 @@ function createWorkspaceTools(options = {}) {
           }
         }, yieldMs);
       });
+      if (cancelSignal && abortListener) cancelSignal.removeEventListener('abort', abortListener);
+
+      if (outcome.cancelled) {
+        logFd.close().catch(() => {});
+        return {
+          ok: false,
+          error: 'tool_cancelled',
+          message: '命令已取消',
+          command,
+          cwd: cwdLabel,
+          shell: invocation.executable,
+          exitCode: null,
+          signal: 'SIGTERM',
+          timedOut: false,
+          cancelled: true,
+          durationMs: Date.now() - startedAt,
+        };
+      }
 
       if (outcome.exited) {
         // 完成路径：等数据 flush 后关日志，Buffer 返回（形状对齐同步路径）
@@ -1298,7 +1354,7 @@ function createWorkspaceTools(options = {}) {
       try {
         child = spawn(invocation.executable, invocation.args, {
           cwd: cwdRoot,
-          env: childProcessEnv(),
+          env: childProcessEnv(process.env, { whitelist: ctx.execEnvWhitelist === true }),
           // posix 下 detached 使子进程成为进程组长，process_stop 可整组终止
           detached: process.platform !== 'win32',
           stdio: ['ignore', logFd.fd, logFd.fd],
@@ -1385,14 +1441,11 @@ function createWorkspaceTools(options = {}) {
       };
       if (record.spawnError) view.spawnError = record.spawnError;
       if (record.status === 'running') {
-        // 兜底核验：进程表在但系统进程已消失（如被外部杀掉）
-        let alive = true;
-        try {
-          process.kill(record.pid, 0);
-        } catch (error) {
-          alive = Boolean(error && error.code === 'EPERM');
-        }
-        if (!alive) {
+        // 兜底核验：进程表在但系统进程已消失（如被外部杀掉/上次运行残留）
+        if (!isProcessAlive(record.pid)) {
+          record.status = 'orphaned';
+          record.endedAt = record.endedAt || Date.now();
+          try { backgroundProcesses.set(record.id, record); } catch { /* persist best effort */ }
           view.status = 'orphaned';
           return view;
         }
@@ -1432,6 +1485,11 @@ function createWorkspaceTools(options = {}) {
     const record = backgroundProcesses.get(processId);
     if (!record || record.sessionKey !== sessionKey) {
       return errorResult('not_found', '未找到该后台进程（只能停止本会话启动的进程）');
+    }
+    if (record.status === 'running' && !isProcessAlive(record.pid)) {
+      record.status = 'orphaned';
+      record.endedAt = record.endedAt || Date.now();
+      try { backgroundProcesses.set(record.id, record); } catch { /* persist best effort */ }
     }
     if (record.status !== 'running') {
       return {

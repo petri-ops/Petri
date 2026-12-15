@@ -280,7 +280,10 @@ function taskPermissions(task) {
 }
 
 function capabilityAllowed(granted, required) {
-  return granted.includes('*') || granted.includes(required);
+  if (granted.includes('*') || granted.includes(required)) return true;
+  if (required === 'exec' && granted.includes('workspace.exec')) return true;
+  if (required === 'workspace.exec' && granted.includes('exec')) return true;
+  return false;
 }
 
 function callHostTool(taskId, toolName, toolArgs, policyMeta) {
