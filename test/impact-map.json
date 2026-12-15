@@ -12153,6 +12153,23 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "kernel-repo-extract",
+      "note": "KERNEL-REPO-EXTRACT：petri-kernel 本地独立仓单源挂载、pin/gate、迁移证据与迁移记录",
+      "patterns": [
+        "scripts/kernel-repo-pin-gate.mjs",
+        "kernel-repo.pin.json",
+        "test/kernel-repo-pin-gate.test.mjs",
+        "acceptance/kernel-repo-extract-2026-12-15/**",
+        "docs/agent-kernel-sdk-plan-2026-12-15.md",
+        "MIGRATION.md"
+      ],
+      "tests": [
+        "test/kernel-repo-pin-gate.test.mjs",
+        "test/agent-kernel-sdk-s10.test.mjs"
+      ],
+      "classifiesScripts": true
     }
   ]
 }
