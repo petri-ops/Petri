@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "kind": "pkg-1-packaged-smoke",
+  "ok": true,
+  "version": "0.0.7",
+  "platform": "macos-x64",
+  "timestamp": "2026-12-15T12:33:45.635Z",
+  "artifact": {
+    "name": "Petri-0.0.7-x64.dmg",
+    "bytes": 225967086,
+    "sha256": "2be736202404fb5ea8b28a98ef3799c1e7b54feb02eab835bf0783a322755241",
+    "manifestSha512Matched": true
+  },
+  "manifest": {
+    "name": "latest-mac.yml",
+    "version": "0.0.7",
+    "files": 1,
+    "releaseNotesPresent": true
+  },
+  "releaseDoc": {
+    "name": "v0.0.7.md",
+    "version": "0.0.7",
+    "bullets": 10,
+    "hasUnsignedLimit": true
+  },
+  "checks": {
+    "dmgMountedReadOnly": true,
+    "packagedResourcesLoaded": true,
+    "protocolClientSmoke": true,
+    "versionMatched": true,
+    "manifestMatched": true,
+    "releaseNotesPresent": true
+  },
+  "app": {
+    "bundle": "Petri.app",
+    "infoPlistVersion": "0.0.7",
+    "smokedFromMountedDmg": true
+  },
+  "buildSubject": {
+    "sourceCommit": "ccfc818ec5b5362860732d0143b731a42c7d5fe1",
+    "platform": "darwin",
+    "architecture": "x64",
+    "packageVersion": "0.0.7"
+  },
+  "runtimeSmoke": {
+    "electronRunAsNode": true,
+    "nodeVersion": "v24.21.0",
+    "platform": "darwin",
+    "arch": "x64",
+    "kernelName": "@petri/kernel",
+    "kernelVersion": "0.2.0",
+    "contractVersion": 1,
+    "portsCount": 7,
+    "sdkVersion": "1.0.0-preview.2",
+    "runtimeStatus": "completed",
+    "runtimeOutput": "packaged-ok",
+    "adaptersLoaded": true,
+    "oldBinderActiveJob": true,
+    "oldBinderFunnel": true,
+    "hostProtocolLoaded": true,
+    "hostSdkLoaded": true,
+    "protocolClient": {
+      "handshakeProtocolVersion": 1,
+      "kernelContractVersion": 1,
+      "features": [
+        "loop",
+        "harness",
+        "ports",
+        "state",
+        "runtime",
+        "orchestration",
+        "protocol",
+        "task_events",
+        "tool_call_callbacks",
+        "task_orchestration",
+        "packaged_smoke"
+      ],
+      "runTaskStatus": "completed",
+      "runTaskOutput": "protocol-client-ok"
+    },
+    "packages": {
+      "kernel": {
+        "name": "@petri/kernel",
+        "version": "0.2.0",
+        "privateField": true,
+        "files": 84,
+        "hasChangelog": true
+      },
+      "kernel-adapters": {
+        "name": "@petri/kernel-adapters",
+        "version": "0.2.0",
+        "privateField": true,
+        "files": 44,
+        "hasChangelog": true
+      },
+      "kernel-cli": {
+        "name": "@petri/kernel-cli",
+        "version": "0.2.0",
+        "privateField": true,
+        "files": 5,
+        "hasChangelog": true
+      },
+      "kernel-sdk-ts": {
+        "name": "@petri/kernel-sdk",
+        "version": "1.0.0-preview.2",
+        "privateField": true,
+        "files": 6,
+        "hasChangelog": true
+      },
+      "std": {
+        "name": null,
+        "version": null,
+        "privateField": null,
+        "files": 4,
+        "hasChangelog": false
+      },
+      "shared-config": {
+        "name": null,
+        "version": null,
+        "privateField": null,
+        "files": 3,
+        "hasChangelog": false
+      },
+      "host-protocol": {
+        "name": "@petri/host-protocol",
+        "version": "1.0.0",
+        "privateField": true,
+        "files": 8,
+        "hasChangelog": true
+      },
+      "host-sdk": {
+        "name": "@petri/host-sdk",
+        "version": "1.0.0",
+        "privateField": true,
+        "files": 11,
+        "hasChangelog": true
+      },
+      "host-tools": {
+        "name": "@petri/host-tools",
+        "version": "1.0.0",
+        "privateField": true,
+        "files": 11,
+        "hasChangelog": true
+      },
+      "host-policy": {
+        "name": "@petri/host-policy",
+        "version": "1.0.0",
+        "privateField": true,
+        "files": 11,
+        "hasChangelog": true
+      },
+      "host-runtime": {
+        "name": "@petri/host-runtime",
+        "version": "1.0.0",
+        "privateField": true,
+        "files": 15,
+        "hasChangelog": true
+      },
+      "host-run-state": {
+        "name": "@petri/host-run-state",
+        "version": "1.0.0",
+        "privateField": true,
+        "files": 5,
+        "hasChangelog": true
+      }
+    }
+  },
+  "signature": {
+    "tool": "codesign",
+    "authority": [],
+    "signature": "adhoc",
+    "developerIdSigned": false
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "kind": "pkg-1-build-only-evidence",
+  "workPackage": "PKG-1-PACKAGING-X64-DMG-WINDOWS-NSIS-2026-12-15",
+  "generatedAt": "2026-12-15T12:50:00.000Z",
+  "codeCommits": [
+    "2859ebc7c",
+    "ccfc818ec"
+  ],
+  "closeoutCommit": "this-closeout-commit",
+  "q7Decision": {
+    "route": "A: GitHub Actions native runners build-only (macos-latest x64 DMG / windows-latest NSIS)",
+    "publish": false,
+    "tagCreated": false,
+    "githubReleaseUpload": false,
+    "desktopCiDependency": false,
+    "signingNotarization": "deferred (unsigned; not claiming supported; limits in release notes)",
+    "newDependencies": 0
+  },
+  "workflow": {
+    "file": ".github/workflows/pkg-1-build-only.yml",
+    "trigger": [
+      "workflow_dispatch",
+      "push:pkg-1-build-only"
+    ],
+    "permissions": "contents: read",
+    "jobs": [
+      "macos-x64",
+      "windows-x64"
+    ],
+    "upload": "actions/upload-artifact@v4 only (retention 14 days)",
+    "publishNever": [
+      "build:mac-x64 -- --publish never",
+      "build:win -- --publish never"
+    ]
+  },
+  "ciRun": {
+    "id": 49540280098,
+    "url": "https://github.com/petri-ops/Petri/actions/runs/49540280098",
+    "headSha": "ccfc818ec5b5362860732d0143b731a42c7d5fe1",
+    "conclusion": "success",
+    "jobs": {
+      "macos-x64": {
+        "conclusion": "success",
+        "startedAt": "2026-12-15T12:30:04Z",
+        "completedAt": "2026-12-15T12:35:26Z",
+        "artifact": "pkg-1-macos-x64",
+        "artifactId": 16880037905,
+        "artifactBytes": 225778537
+      },
+      "windows-x64": {
+        "conclusion": "success",
+        "startedAt": "2026-12-15T12:30:04Z",
+        "completedAt": "2026-12-15T12:42:24Z",
+        "artifact": "pkg-1-windows-x64",
+        "artifactId": 16880681875,
+        "artifactBytes": 234242356
+      }
+    },
+    "priorAttempt": "run 49538580174 failed only at Windows release-notes inject because latest-win.yml was absent; fixed by ccfc818ec ensuring latest-win.yml before injection; Mac job passed that run too"
+  },
+  "artifacts": {
+    "macosX64": {
+      "name": "Petri-0.0.7-x64.dmg",
+      "bytes": 225967086,
+      "sha256": "2be736202404fb5ea8b28a98ef3799c1e7b54feb02eab835bf0783a322755241",
+      "manifest": "latest-mac.yml",
+      "manifestSha512": "h5W9go3PEWb9rV0zxzsy6UzMLS8ZwuZXBnI2do98kWKj5CW9dlCkzqcvGZ/CQzivW0QZrB3htYrHOw6Ii78bSg==",
+      "smokeReport": "pkg1-smoke-macos-x64.json",
+      "buildSubject": {
+        "sourceCommit": "ccfc818ec5b5362860732d0143b731a42c7d5fe1",
+        "platform": "darwin",
+        "architecture": "x64",
+        "packageVersion": "0.0.7"
+      },
+      "checks": {
+        "dmgMountedReadOnly": true,
+        "infoPlistVersion": "0.0.7",
+        "packagedResourcesLoaded": true,
+        "protocolClientSmoke": true,
+        "releaseNotesPresent": true,
+        "manifestMatched": true
+      },
+      "runtime": {
+        "electronRunAsNode": true,
+        "nodeVersion": "v24.21.0",
+        "kernelVersion": "0.2.0",
+        "contractVersion": 1,
+        "sdkVersion": "1.0.0-preview.2",
+        "runtimeStatus": "completed",
+        "runtimeOutput": "packaged-ok",
+        "protocolClientRunTaskStatus": "completed",
+        "protocolClientOutput": "protocol-client-ok",
+        "oldBinderActiveJob": true,
+        "oldBinderFunnel": true
+      },
+      "signature": {
+        "tool": "codesign",
+        "authority": [],
+        "signature": "adhoc",
+        "developerIdSigned": false
+      }
+    },
+    "windowsX64": {
+      "name": "Petri-0.0.7-x64.exe",
+      "bytes": 234665651,
+      "sha256": "3916fb0079377aa51b351ad22dd101a9e6339c6a9dbef01afaca262b745c7080",
+      "manifest": "latest-win.yml",
+      "manifestSha512": "/HR5GKnZ336/nZf+m3eSrGeaSw84ZFfWOcF92IlaZSb+8H7SCrHb33wyNLKcaZ9BoJvnQDGBfZ003WMoGUedwA==",
+      "smokeReport": "pkg1-smoke-windows-x64.json",
+      "buildSubject": {
+        "sourceCommit": "ccfc818ec5b5362860732d0143b731a42c7d5fe1",
+        "platform": "win32",
+        "architecture": "x64",
+        "packageVersion": "0.0.7"
+      },
+      "checks": {
+        "install": true,
+        "installedPackagedResourcesLoaded": true,
+        "installedProtocolClientSmoke": true,
+        "reinstallUpgradePath": true,
+        "uninstallExeRemoved": true,
+        "releaseNotesPresent": true,
+        "manifestMatched": true
+      },
+      "runtime": {
+        "electronRunAsNode": true,
+        "nodeVersion": "v24.21.0",
+        "kernelVersion": "0.2.0",
+        "contractVersion": 1,
+        "sdkVersion": "1.0.0-preview.2",
+        "runtimeStatus": "completed",
+        "runtimeOutput": "packaged-ok",
+        "protocolClientRunTaskStatus": "completed",
+        "protocolClientOutput": "protocol-client-ok",
+        "oldBinderActiveJob": true,
+        "oldBinderFunnel": true
+      },
+      "signature": {
+        "tool": "Get-AuthenticodeSignature",
+        "status": null,
+        "signed": false,
+        "electronBuilderLog": "no code signing certificate configured, signing is skipped"
+      }
+    },
+    "evidenceDownload": {
+      "method": "GitHub Actions artifact zip small-file extraction via HTTP range (smoke JSON / manifests / SHA256SUMS)",
+      "fullBinaryLocalDownload": "not completed due GitHub blob throughput ~10-60KB/s; binaries remain in Actions artifacts (artifact IDs above, retention 14 days); no GitHub Release created",
+      "copiedEvidenceFiles": [
+        "pkg1-smoke-macos-x64.json",
+        "pkg1-smoke-windows-x64.json",
+        "SHA256SUMS-mac-x64.txt",
+        "SHA256SUMS-win-x64.txt",
+        "latest-mac.yml",
+        "latest-win.yml"
+      ]
+    }
+  },
+  "acceptance": {
+    "hk01": "3/3 PASS (test/pkg-1-build-only-workflow.test.mjs)",
+    "targeted": "PASS (release-pack-core-deps, upg-p2-04-delivery, agent-kernel-sdk-s10, oss/macos/windows updater tests)",
+    "ci": "build-only run 49540280098 success; both packages built + smoke passed + artifacts uploaded (no release upload/tag)",
+    "limitations": [
+      "unsigned/not notarized; no signing evidence; release notes include unsigned limits",
+      "Windows upgrade path verified by same-version reinstall only; no cross-version upgrade",
+      "macOS DMG mount/unmount + packaged smoke verified; drag-install/uninstall not automated",
+      "full binary local download constrained by network throughput; artifacts retained in Actions (14 days)"
+    ],
+    "closeoutFinal": {
+      "gateChain": "31/31 PASS (exit 0; includes eval:host-sdk:gate, release:host-sdk:pin; report-only quality:perf/ear pre-existing red)",
+      "changedFiles": 122,
+      "nodeTestFiles": 62,
+      "nodeTests": 430,
+      "nodePass": 429,
+      "nodeFail": 0,
+      "nodeSkip": 1,
+      "frontendTestFiles": 1,
+      "frontendTests": 7,
+      "frontendPass": 7,
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "hygiene": "PASS (SHA256SUMS-win-x64 normalized LF)",
+      "static": "boundary kernel 77/adapters 41/host 35 0 violations; lint ledger 181 actual/98 files/116 entries warnings 2371; knip 351; code-size 73/70824; tracked-consistency 5258; checkjs 131/131",
+      "assetWeight": "PASS (49.98MiB / 50.00MiB; 2858 files)",
+      "docsCheck": "PASS (working 716 registered incl. concurrent notes WIP; clean staged 715/697)",
+      "logRetention": "closeout log kept in /tmp only; not stored in acceptance (asset-weight headroom)"
+    }
+  },
+  "protocolV1SchemaUnchanged": true,
+  "hostSdkFreezeExportsUnchanged": true,
+  "newDependencies": 0,
+  "concurrentWipUntouched": true
+}

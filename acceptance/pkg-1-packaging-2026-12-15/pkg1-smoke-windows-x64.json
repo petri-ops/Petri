@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "kind": "pkg-1-win-installer-smoke",
+  "ok": true,
+  "version": "0.0.7",
+  "platform": "windows-x64",
+  "timestamp": "2026-12-15T12:39:23.202Z",
+  "installer": {
+    "name": "Petri-0.0.7-x64.exe",
+    "bytes": 234665651,
+    "sha256": "3916fb0079377aa51b351ad22dd101a9e6339c6a9dbef01afaca262b745c7080"
+  },
+  "steps": {
+    "install": {
+      "status": 0,
+      "error": null,
+      "stdoutTail": "",
+      "stderrTail": "",
+      "ok": true,
+      "installedExePresent": true,
+      "resourcesPresent": true
+    },
+    "installedSmoke": {
+      "status": 0,
+      "ok": true,
+      "stdoutTail": "[pkg1-smoke] PASS windows-x64 v0.0.7 Petri-0.0.7-x64.exe sha256=3916fb0079377aa5… resources=core/packages protocol-client=ok\n{\"ok\":true,\"platform\":\"windows-x64\",\"version\":\"0.0.7\",\"artifactSha256\":\"3916fb0079377aa51b351ad22dd101a9e6339c6a9dbef01afaca262b745c7080\",\"artifactBytes\":234665651}\n",
+      "stderrTail": "",
+      "report": {
+        "schemaVersion": 1,
+        "kind": "pkg-1-packaged-smoke",
+        "ok": true,
+        "version": "0.0.7",
+        "platform": "windows-x64",
+        "timestamp": "2026-12-15T12:40:36.649Z",
+        "artifact": {
+          "name": "Petri-0.0.7-x64.exe",
+          "bytes": 234665651,
+          "sha256": "3916fb0079377aa51b351ad22dd101a9e6339c6a9dbef01afaca262b745c7080",
+          "manifestSha512Matched": true
+        },
+        "manifest": {
+          "name": "latest-win.yml",
+          "version": "0.0.7",
+          "files": 1,
+          "releaseNotesPresent": true
+        },
+        "releaseDoc": {
+          "name": "v0.0.7.md",
+          "version": "0.0.7",
+          "bullets": 10,
+          "hasUnsignedLimit": true
+        },
+        "checks": {
+          "packagedResourcesLoaded": true,
+          "protocolClientSmoke": true,
+          "versionMatched": true,
+          "manifestMatched": true,
+          "releaseNotesPresent": true
+        },
+        "app": {
+          "dir": "petri-pkg1-install-mxooussi"
+        },
+        "buildSubject": {
+          "sourceCommit": "ccfc818ec5b5362860732d0143b731a42c7d5fe1",
+          "platform": "win32",
+          "architecture": "x64",
+          "packageVersion": "0.0.7"
+        },
+        "runtimeSmoke": {
+          "electronRunAsNode": true,
+          "nodeVersion": "v24.21.0",
+          "platform": "win32",
+          "arch": "x64",
+          "kernelName": "@petri/kernel",
+          "kernelVersion": "0.2.0",
+          "contractVersion": 1,
+          "portsCount": 7,
+          "sdkVersion": "1.0.0-preview.2",
+          "runtimeStatus": "completed",
+          "runtimeOutput": "packaged-ok",
+          "adaptersLoaded": true,
+          "oldBinderActiveJob": true,
+          "oldBinderFunnel": true,
+          "hostProtocolLoaded": true,
+          "hostSdkLoaded": true,
+          "protocolClient": {
+            "handshakeProtocolVersion": 1,
+            "kernelContractVersion": 1,
+            "features": [
+              "loop",
+              "harness",
+              "ports",
+              "state",
+              "runtime",
+              "orchestration",
+              "protocol",
+              "task_events",
+              "tool_call_callbacks",
+              "task_orchestration",
+              "packaged_smoke"
+            ],
+            "runTaskStatus": "completed",
+            "runTaskOutput": "protocol-client-ok"
+          },
+          "packages": {
+            "kernel": {
+              "name": "@petri/kernel",
+              "version": "0.2.0",
+              "privateField": true,
+              "files": 84,
+              "hasChangelog": true
+            },
+            "kernel-adapters": {
+              "name": "@petri/kernel-adapters",
+              "version": "0.2.0",
+              "privateField": true,
+              "files": 44,
+              "hasChangelog": true
+            },
+            "kernel-cli": {
+              "name": "@petri/kernel-cli",
+              "version": "0.2.0",
+              "privateField": true,
+              "files": 5,
+              "hasChangelog": true
+            },
+            "kernel-sdk-ts": {
+              "name": "@petri/kernel-sdk",
+              "version": "1.0.0-preview.2",
+              "privateField": true,
+              "files": 6,
+              "hasChangelog": true
+            },
+            "std": {
+              "name": null,
+              "version": null,
+              "privateField": null,
+              "files": 4,
+              "hasChangelog": false
+            },
+            "shared-config": {
+              "name": null,
+              "version": null,
+              "privateField": null,
+              "files": 3,
+              "hasChangelog": false
+            },
+            "host-protocol": {
+              "name": "@petri/host-protocol",
+              "version": "1.0.0",
+              "privateField": true,
+              "files": 8,
+              "hasChangelog": true
+            },
+            "host-sdk": {
+              "name": "@petri/host-sdk",
+              "version": "1.0.0",
+              "privateField": true,
+              "files": 11,
+              "hasChangelog": true
+            },
+            "host-tools": {
+              "name": "@petri/host-tools",
+              "version": "1.0.0",
+              "privateField": true,
+              "files": 11,
+              "hasChangelog": true
+            },
+            "host-policy": {
+              "name": "@petri/host-policy",
+              "version": "1.0.0",
+              "privateField": true,
+              "files": 11,
+              "hasChangelog": true
+            },
+            "host-runtime": {
+              "name": "@petri/host-runtime",
+              "version": "1.0.0",
+              "privateField": true,
+              "files": 15,
+              "hasChangelog": true
+            },
+            "host-run-state": {
+              "name": "@petri/host-run-state",
+              "version": "1.0.0",
+              "privateField": true,
+              "files": 5,
+              "hasChangelog": true
+            }
+          }
+        },
+        "signature": {
+          "tool": "Get-AuthenticodeSignature",
+          "status": null,
+          "signed": false
+        }
+      }
+    },
+    "reinstall": {
+      "status": 0,
+      "error": null,
+      "stdoutTail": "",
+      "stderrTail": "",
+      "ok": true,
+      "exePresentAfterReinstall": true
+    },
+    "uninstall": {
+      "status": 0,
+      "error": null,
+      "exeRemoved": true,
+      "ok": true
+    }
+  },
+  "limitations": [
+    "同版本覆盖重装模拟升级路径；未执行跨版本真实升级",
+    "未签名包 SmartScreen 行为不在此无界面 CI 中验证"
+  ]
+}

@@ -36,12 +36,12 @@
       "id": "PKG-1-PACKAGING-X64-DMG-WINDOWS-NSIS-2026-12-15",
       "path": "docs/pkg-1-packaging-x64-dmg-windows-nsis-2026-12-15.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "pkg-1-packaging-x64-dmg-windows-nsis",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "IN_PROGRESS",
+      "phase": "DONE-VERIFIED",
       "tags": [
         "pkg-1",
         "packaging",
@@ -51,7 +51,8 @@
         "governance"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 用户发令继续 PKG-1 + 拍板 Q7 路线 A：GitHub Actions 原生 runner build-only（macos-latest x64 DMG / windows-latest NSIS），不发布/不建 tag/不依赖 desktop-ci/仅 artifact；签名后置/0 新依赖；实现与 CI 验收进行中。"
+      "notes": "2026-12-15 用户发令继续 PKG-1 + 拍板 Q7 路线 A：GitHub Actions 原生 build-only workflow（macos-latest x64 DMG / windows-latest NSIS，--publish never，仅 upload-artifact；无 Release/tag/desktop-ci）；CI run 49540280098 两 job 全绿；packaged smoke（DMG mount/Resources/core/packages/kernel runtime/host-protocol client）+ Windows NSIS 安装/覆盖重装/卸载 smoke；未签名未公证限制写入 v0.0.7 发布说明；HK-01 3/3；代码 2859ebc7c + ccfc818ec；不启动 SEC/HA/PROTO-2；并发 notes WIP 未提交。",
+      "lastVerifiedAt": "2026-12-15"
     },
     {
       "id": "ORCH-2-SWARM-EXTENSION-2026-12-15",
@@ -264,7 +265,7 @@
         "plan"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。 2026-12-15 EVAL-1 已收口（代码 638902c8f）；REL-1 等后续包未启动。 2026-12-15 REL-1 已收口（代码 2640854e2）；后续包未启动。 2026-12-15 TOOL-1 已收口（代码 64390fbcd）；TOOL-2 已收口（代码 207039367）；ORCH-1 已收口（代码 e193aeebf）；ORCH-2 已收口（代码 e7eeb55d8）；PKG-1/SEC-1/HA-1/PROTO-2 等后续包未启动。"
+      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。 2026-12-15 EVAL-1 已收口（代码 638902c8f）；REL-1 等后续包未启动。 2026-12-15 REL-1 已收口（代码 2640854e2）；后续包未启动。 2026-12-15 TOOL-1 已收口（代码 64390fbcd）；TOOL-2 已收口（代码 207039367）；ORCH-1 已收口（代码 e193aeebf）；ORCH-2 已收口（代码 e7eeb55d8）；PKG-1 已收口（代码 ccfc818ec + CI run 49540280098）；SEC-1/HA-1/PROTO-2 等后续包未启动。"
     },
     {
       "id": "NEXT-PHASE-E2E-PROMPT-2026-11-20",

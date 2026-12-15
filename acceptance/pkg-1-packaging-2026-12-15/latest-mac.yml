@@ -1,0 +1,19 @@
+version: 0.0.7
+files:
+  - url: Petri-0.0.7-x64.dmg
+    sha512: h5W9go3PEWb9rV0zxzsy6UzMLS8ZwuZXBnI2do98kWKj5CW9dlCkzqcvGZ/CQzivW0QZrB3htYrHOw6Ii78bSg==
+    size: 225967086
+path: Petri-0.0.7-x64.dmg
+sha512: h5W9go3PEWb9rV0zxzsy6UzMLS8ZwuZXBnI2do98kWKj5CW9dlCkzqcvGZ/CQzivW0QZrB3htYrHOw6Ii78bSg==
+releaseDate: '2026-12-15T12:33:43.240Z'
+releaseNotes: |
+  - 打包补齐（build-only 验证）：macOS x64 DMG 与 Windows x64 NSIS 由 GitHub Actions build-only 构建并执行打包 smoke（不上传 GitHub Release、不建 tag；未签名未公证，限制见下）；
+  - 安装包与版本治理（本地候选）：macOS arm64 DMG 重打（`--publish never`，未签名未公证）；`@petri/kernel`/`@petri/kernel-adapters`/`@petri/kernel-cli` `0.2.0`、`@petri/kernel-sdk` `1.0.0-preview.2` 及包级 CHANGELOG；对外发布未执行。
+  - 更新体验透明：关于页与标题栏更新面板展示发布清单 `releaseNotes` 中的更新说明；说明由 `docs/releases/v<version>.md` 注入 `latest-*.yml`（`scripts/upg-p2-04-release-notes.mjs`），版本不符拒绝注入。
+  - 更新可回滚：通过 SHA-512 校验的下载进入本地更新历史（`.petri-update-history.json`，最多 10 条）；关于页可「回滚到 v上一版」，打开前再次校验摘要、缺失或篡改拒绝打开；未签名安装包仍由用户按向导完成替换。
+  - 安装包瘦身：打包末尾移除 source map 与 lockfile（`build/pack-prune.js`，保留 LICENSE 等许可文件），electron-builder `extraResources` 同步排除。
+  - 上下文与记忆治理：记忆全作用域查看/纠正/遗忘/清空、本地检索降级、防污染守卫与出网审计。
+  - 工具契约 2.0 与成本账本：统一调用协议兼容 MCP/skills/packs；任务级 token/费用账本与响应缓存。
+  - 信任产品化：产物来源链、证据包导出与离线校验 CLI、出网/凭据/权限/沙箱只读面。
+  - Pack SDK 与标杆领域包：manifest/semver/权限/内核兼容、独立测试认证、发布摘要校验、安装→升级→回滚→卸载；生信/3D-CAD/SVG-文档 3 个标杆包。
+  - Learning loop：本地 opt-in 轨迹采集与隐私承诺校验、incidents→lessons→候选 pending→人工批准→发布、版本化评测报告对比。
