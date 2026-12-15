@@ -1,0 +1,157 @@
+{
+  "name": "block507-508-stall-resume-chain",
+  "generatedAt": "2026-11-19T10:54:22.103Z",
+  "sourceCommit": "e9f8b39f5dde7dfe8fcd791d1b72fc8510ea4c12",
+  "platform": "darwin/arm64 node v24.16.0",
+  "command": "node acceptance/stall-verify-2026-11-19/flow-507-508-stall-live.cjs",
+  "injection": {
+    "mode": "mock-sse-silence-after-first-delta",
+    "idleThresholdMs": 3000,
+    "silentHoldMs": 12000,
+    "firstDelta": "你好",
+    "fullText": "你好，这是自动续跑后的完整回答。"
+  },
+  "assertions": [
+    {
+      "name": "no_onscreen_env",
+      "pass": true,
+      "detail": "PETRI_TEST_ONSCREEN 必须不设（无窗纪律）"
+    },
+    {
+      "name": "mock_provider_up",
+      "pass": true,
+      "detail": "自有 mock SSE provider :51123（零外网）"
+    },
+    {
+      "name": "isolated_backend_health",
+      "pass": true,
+      "detail": "隔离后端 :51124（临时 DB + migrations 自举 + 凭据 file 隔离）"
+    },
+    {
+      "name": "project_created",
+      "pass": true,
+      "detail": "projectId=p_mwnfngqn_vll8"
+    },
+    {
+      "name": "conversation_created",
+      "pass": true,
+      "detail": "conversationId=conv_cc5084eb-ae0"
+    },
+    {
+      "name": "live_task_started",
+      "pass": true,
+      "detail": "taskId=a3aac5cc-2810-4a7a-8421-a0489a101205（HTTP 200）"
+    },
+    {
+      "name": "mock_first_turn_emitted_delta",
+      "pass": true,
+      "detail": "mock 请求 #1 sentFirstDelta=true @2026-11-19T10:54:15.979Z"
+    },
+    {
+      "name": "gateway_stall_detected_idle",
+      "pass": true,
+      "detail": "phase=stall_resume"
+    },
+    {
+      "name": "stall_details_observable_507",
+      "pass": false,
+      "detail": "estimatedTokens=undefined firstTokenScaled=undefined"
+    },
+    {
+      "name": "stall_resume_event_emitted",
+      "pass": true,
+      "detail": "attempt=2 message=模型流式响应停滞，正在从已生成内容后自动续跑（无需重试整轮）"
+    },
+    {
+      "name": "stall_resume_persisted_in_task_events",
+      "pass": true,
+      "detail": "task_events 命中 stall_resume 行数=1"
+    },
+    {
+      "name": "task_not_failed",
+      "pass": true,
+      "detail": "tasks.status|agent_status=completed|done"
+    },
+    {
+      "name": "resume_request_reached_mock",
+      "pass": true,
+      "detail": "mock 收到请求数=2"
+    },
+    {
+      "name": "final_text_exact_once",
+      "pass": true,
+      "detail": "finalText=\"你好，这是自动续跑后的完整回答。\" expected=\"你好，这是自动续跑后的完整回答。\""
+    },
+    {
+      "name": "no_duplicated_prefix",
+      "pass": true,
+      "detail": "重复前缀检查：\"你好你好\" 未出现=true"
+    }
+  ],
+  "payload": {
+    "backendPort": 51124,
+    "mockPort": 51123,
+    "idleThresholdMs": 3000,
+    "taskId": "a3aac5cc-2810-4a7a-8421-a0489a101205",
+    "conversationId": "conv_cc5084eb-ae0",
+    "eventCount": 13,
+    "eventKinds": [
+      "run_started",
+      "conversation",
+      "token_budget",
+      "iter",
+      "token_budget",
+      "token_budget",
+      "context_compacted",
+      "delta",
+      "agent_status",
+      "delta",
+      "done",
+      "run_terminal",
+      "done"
+    ],
+    "stallEvent": {
+      "event": "agent_status",
+      "phase": "stall_resume",
+      "reasonCode": "stream_stalled_no_output",
+      "attempt": 2,
+      "message": "模型流式响应停滞，正在从已生成内容后自动续跑（无需重试整轮）",
+      "_seq": 9,
+      "_eventType": "agent_status"
+    },
+    "resumeEvent": {
+      "event": "agent_status",
+      "phase": "stall_resume",
+      "reasonCode": "stream_stalled_no_output",
+      "attempt": 2,
+      "message": "模型流式响应停滞，正在从已生成内容后自动续跑（无需重试整轮）",
+      "_seq": 9,
+      "_eventType": "agent_status"
+    },
+    "taskEventsStallResumeCount": "1",
+    "taskStatus": "completed|done",
+    "finalText": "你好，这是自动续跑后的完整回答。",
+    "mockRequestCount": 2
+  },
+  "mockRequests": [
+    {
+      "index": 0,
+      "at": "2026-11-19T10:54:15.978Z",
+      "model": "evals-model",
+      "stream": true,
+      "messageCount": 3,
+      "sentFirstDelta": true,
+      "silenceStartedAt": "2026-11-19T10:54:15.979Z"
+    },
+    {
+      "index": 1,
+      "at": "2026-11-19T10:54:21.007Z",
+      "model": "evals-model",
+      "stream": true,
+      "messageCount": 3,
+      "sentFirstDelta": false,
+      "silenceStartedAt": null
+    }
+  ],
+  "pass": false
+}

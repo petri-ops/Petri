@@ -1,0 +1,30 @@
+✅ [2026-11-19T10:52:33.811Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-11-19T10:52:33.812Z] [llm-providers] registered: openai (chat)
+✅ [2026-11-19T10:52:33.812Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-11-19T10:52:33.812Z] [llm-providers] registered: ollama (chat)
+✅ [2026-11-19T10:52:33.812Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-11-19T10:52:33.812Z] [llm-providers] registered: vllm (chat)
+✅ [2026-11-19T10:52:33.812Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-11-19T10:52:33.812Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-11-19T10:52:33.812Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-11-19T10:52:33.812Z] [llm-providers] registered: dashscope-vision (vision)
+✔ gateway resolves a role, injects profile model, and streams through one adapter (1.679583ms)
+✔ gateway applies a discovered model override to the selected primary endpoint (0.182667ms)
+✔ gateway routes embedding with profile model and credential reference (0.164042ms)
+✔ gateway blocks capability mismatch before provider dispatch (0.087458ms)
+✔ gateway reports an unregistered provider without exposing credentials (0.115041ms)
+✔ model task helpers normalize text and fenced JSON-like output (0.798584ms)
+✔ gateway only falls back when explicitly enabled and records the switch (0.339208ms)
+✔ BLOCK-56: disableFallback keeps the request on the primary profile only (0.15ms)
+✔ gateway can switch profiles when a caller rejects a non-streamed protocol result (0.213167ms)
+✔ gateway does not switch on auth errors or after streamed output begins (0.299333ms)
+✔ retryable provider errors are classified without retrying configuration failures (0.062791ms)
+✔ vision and embedding use the same explicit fallback policy and audit callback (0.352917ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.998167

@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "leg": "mock",
+    "block": "BLOCK-507+508",
+    "scenario": "首 delta 后静默 >60s（看门狗 idle 段）→ 循环层自动续跑 + delta 去重",
+    "generatedAt": "2026-11-19T11:10:38.725Z",
+    "platform": "darwin 25.6.0 arm64 node v24.16.0",
+    "sourceCommit": "1214707b3bcd0fe2587a032419b77a09a09568d4",
+    "command": "node acceptance/stall-live-2026-11-19/run-mock-leg.mjs",
+    "mock": {
+      "prefix": "甲乙丙丁戊己庚辛壬癸",
+      "suffix": "子丑寅卯辰巳午未申酉",
+      "stallSilenceMs": 68000
+    },
+    "thresholds": {
+      "idleDefaultMs": 60000,
+      "note": "未覆写 PETRI_STREAM_STALL_*，用产品默认阈值"
+    }
+  },
+  "ok": true,
+  "env": {
+    "tmpDir": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-508-live-oG6xYG",
+    "backendPort": 52518,
+    "mockPort": 52517,
+    "taskId": "2ca03c1f-0775-486c-a30a-e9fecd210fd9",
+    "projectId": "p_mwng8jki_p3zg",
+    "conversationId": "conv_1301d7cd-8ba"
+  },
+  "terminal": {
+    "agentStatus": "done",
+    "elapsedMs": 62607
+  },
+  "mockCalls": [
+    {
+      "idx": 0,
+      "startedAt": 1795086639433,
+      "requestBytes": 67437,
+      "stalled": true,
+      "firstDeltaAt": 1795086639434,
+      "closedAt": 1795086699439,
+      "silenceUntilCloseMs": 60005
+    },
+    {
+      "idx": 1,
+      "startedAt": 1795086701461,
+      "requestBytes": 67437,
+      "stalled": false,
+      "closedAt": 1795086701713
+    }
+  ],
+  "summary": {
+    "deliveredText": "甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉",
+    "deliveredLength": 20,
+    "statusEvents": [
+      {
+        "at": 1795086701516,
+        "phase": "stall_resume",
+        "reasonCode": "stream_stalled_no_output",
+        "message": "模型流式响应停滞，正在从已生成内容后自动续跑（无需重试整轮）",
+        "attempt": 2
+      }
+    ],
+    "errorEvents": [],
+    "dbEventCount": 12,
+    "stallResume": [
+      {
+        "seq": 9,
+        "createdAt": "2026-11-19T11:11:41.454Z",
+        "payload": {
+          "event": "agent_status",
+          "phase": "stall_resume",
+          "reasonCode": "stream_stalled_no_output",
+          "attempt": 2,
+          "message": "模型流式响应停滞，正在从已生成内容后自动续跑（无需重试整轮）"
+        }
+      }
+    ],
+    "providerRetry": [],
+    "stallResumeExhausted": [],
+    "dbEventTypes": [
+      "1:run_started",
+      "2:conversation",
+      "3:token_budget",
+      "4:iter",
+      "5:token_budget",
+      "6:token_budget",
+      "7:context_compacted",
+      "8:delta",
+      "9:agent_status",
+      "10:delta",
+      "11:done",
+      "12:run_terminal"
+    ]
+  },
+  "results": [
+    {
+      "id": "M0_setup",
+      "desc": "隔离后端建项目/会话",
+      "pass": true,
+      "detail": "projectId=p_mwng8jki_p3zg conversationId=conv_1301d7cd-8ba"
+    },
+    {
+      "id": "M0_task",
+      "desc": "任务已启动",
+      "pass": true,
+      "detail": "taskId=2ca03c1f-0775-486c-a30a-e9fecd210fd9 httpStatus=200"
+    },
+    {
+      "id": "M1_no_failed",
+      "desc": "① 任务未判 failed",
+      "pass": true,
+      "detail": "terminal=done errorEvents=0 elapsedMs=62607"
+    },
+    {
+      "id": "M2_stall_signal",
+      "desc": "② task_events 出现 stall_resume/provider_retry",
+      "pass": true,
+      "detail": "stall_resume=1 provider_retry=0 exhausted=0 mockCalls=2"
+    },
+    {
+      "id": "M2b_reason_code",
+      "desc": "② reasonCode ∈ {stream_stalled_no_output, stream_stalled_first_token}",
+      "pass": true,
+      "detail": "reasonCodes=[\"stream_stalled_no_output\"]"
+    },
+    {
+      "id": "M3_no_duplicate",
+      "desc": "③ 已出 content 不重复（续跑重放前缀被吞）",
+      "pass": true,
+      "detail": "deliveredText=\"甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉\" len=20 expected=20"
+    },
+    {
+      "id": "M4_copy_clean",
+      "desc": "④ 文案不含「Python 依赖模块缺失」类误导",
+      "pass": true,
+      "detail": "misleadingHit=false stallResumeMessage=\"模型流式响应停滞，正在从已生成内容后自动续跑（无需重试整轮）\""
+    },
+    {
+      "id": "M5_silence_real",
+      "desc": "注：注入的静默窗口真实 >60s（看门狗 idle 命中前提）",
+      "pass": true,
+      "detail": "silenceUntilCloseMs=60005 mockCalls=2"
+    }
+  ]
+}
