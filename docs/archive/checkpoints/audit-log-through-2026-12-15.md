@@ -71,3 +71,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T06:23:12.290Z -->
 最后更新：2026-12-15（✅ **KERNEL-SDK-S2 第二宿主 + 编排 收口（连续预授权）**：`kernel/orchestration/task-api.js` 单一 Task API（5 模式、默认开/false 关/custom 换、权限收敛、预算/并发、重复 id、上下文隔离、取消级联、冲突 first/last/fail、traceTree/成本/evidence）；`core/packages/kernel-cli`（仅 @petri/kernel + Node 内置；mock provider/echo/文件存储/默认审批拒绝+--auto-approve/state-out）；CLI 与内核直接 runtime 同 Golden parity；HK-01 4/4、Golden 8/8、边界 30 文件 0 违规、closeout 28/28；0 新依赖；证据 `acceptance/agent-kernel-sdk-s2/`；下一包 S3。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T06:35:24.186Z -->
+最后更新：2026-12-15（✅ **KERNEL-SDK-S3 仓内 SDK 面 收口（S0–S3 仓内全部收口）**：`sdk/compat.js`（SDK 1.0.0-preview.1/API v1/Protocol v1/description schema/兼容矩阵/弃用策略）、`protocol.v1.schema.json` + `protocol.js`（request/response 校验/版本协商/脱敏错误/server/client/in-process transport）、CLI `--protocol` JSON-lines、TS client（`core/packages/kernel-sdk-ts`，tsc --strict 通过，private）、Python client（stdlib 实测通过）、Java client（源码就绪；本机无 Java Runtime 如实 skipped）、README Quickstart + examples/quickstart.mjs；HK-01 6/6、Golden 10/10、边界 34 文件 0 违规、closeout 28/28；0 新依赖；**独立仓/npm publish 未执行，保持待 owner 单独发令**；证据 `acceptance/agent-kernel-sdk-s3/`。G0 永久 maintained · G1 进行中（六序按令推进）。）

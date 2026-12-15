@@ -81,6 +81,7 @@ const res = await client.runTask({ id: 't', goal: 'hi' });
 - SDK `1.0.0-preview.2`（API v1 / Protocol v1 / Kernel contract v1 / State schema v1）；破坏性改动只进大版本。
 - 兼容矩阵：`sdk 1.x ↔ kernelContract 1 / stateSchema 1 / protocol 1`；`checkKernelCompatibility()` 返回不兼容原因。
 - 弃用策略：至少 2 个 minor 版本、90 天、需提供替代；`DESCRIPTION_SCHEMA_VERSION=1` 能力自描述。
+- **Protocol v1 仓内冻结（G-09 B，2026-12-15）**：`sdk/protocol.v1.freeze.json` 记录仓内冻结基线（`status: in-repo-frozen-preview`、`announced: false`，schema SHA-256 锁定），SDK 版本保持 preview、不对外公告；破坏性改动只进大版本（`major-only`）。
 
 ## 参考适配器 / 模型规划 / 打包布局自检（S5 补强）
 

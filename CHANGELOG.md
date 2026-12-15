@@ -5,6 +5,7 @@ file. The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## Unreleased (v0.0.7 candidate)
 
+- 外部条件裁决落地：Protocol v1 仓内冻结基线（preview、不对外公告）；Java client 经 JDK 17 实测通过；G-04 确认不发布；G-10 本地 OpenAI-compatible 端点待提供。
 - 本地重打安装包（macOS arm64 DMG）与 kernel 生态包版本治理：`@petri/kernel`/`@petri/kernel-adapters`/`@petri/kernel-cli` `0.2.0`、`@petri/kernel-sdk` `1.0.0-preview.2` + 包级 CHANGELOG；对外发布未执行。
 - 更新说明/更新日志、已验证旧包回滚、安装包 source map/lockfile 瘦身与发布流水注入步骤见 [`docs/releases/v0.0.7.md`](./docs/releases/v0.0.7.md)（工作树候选·未发布；对外发布以 GitHub Releases 页现读为准）。
 - 上一已发布版本（v0.0.5）说明见 [`docs/releases/v0.0.5.md`](./docs/releases/v0.0.5.md)。

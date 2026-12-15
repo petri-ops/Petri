@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "kernel-sdk-s11-evidence",
+  "generatedAt": "2026-12-15T06:34:39.630Z",
+  "decisions": {
+    "G03": {
+      "choice": "install JDK then run javac + kernel-cli --protocol smoke",
+      "status": "verified",
+      "runtime": {
+        "javac": "javac 17.0.19",
+        "java": "openjdk version \"17.0.19\" 2026-04-21"
+      },
+      "result": {
+        "ok": true,
+        "javaVersion": "openjdk version \"17.0.19\" 2026-04-21",
+        "javacVersion": "javac 17.0.19",
+        "describeOk": true,
+        "runTaskOk": true,
+        "output": "{\"protocolVersion\":1,\"requestId\":\"java_req_2\",\"ok\":true,\"result\":{\"status\":\"completed\",\"output\":\"echo:echo java s11\",\"error\":null,\"steps\":2,\"messages\":[{\"role\":\"user\",\"content\":\"echo java s11\"},{\"role\":\"assistant\",\"content\":\"\",\"toolCalls\":[{\"id\":\"call_1_1\",\"name\":\"echo\",\"arguments\":{\"text\":\"echo java s11\"}}]},{\"role\":\"tool\",\"toolCallId\":\"call_1_1\",\"name\":\"echo\",\"content\":\"{\\\"ok\\\":true,\\\"data\\\":{\\\"",
+        "error": null,
+        "stderr": null
+      }
+    },
+    "G04": {
+      "choice": "A",
+      "status": "confirmed-no-publish",
+      "note": "不发布、不建独立仓、保持 private"
+    },
+    "G09": {
+      "choice": "B",
+      "status": "in-repo-frozen-preview",
+      "announced": false,
+      "sdkVersion": "1.0.0-preview.2",
+      "breakingChangesPolicy": "major-only",
+      "freeze": {
+        "schemaVersion": 1,
+        "kind": "kernel-sdk-protocol-v1-freeze",
+        "status": "in-repo-frozen-preview",
+        "announced": false,
+        "protocolVersion": 1,
+        "apiVersion": 1,
+        "kernelContractVersion": 1,
+        "stateSchemaVersion": 1,
+        "descriptionSchemaVersion": 1,
+        "sdkVersionAtFreeze": "1.0.0-preview.2",
+        "breakingChangesPolicy": "major-only",
+        "frozenAt": "2026-12-15",
+        "schema": "protocol.v1.schema.json",
+        "schemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+        "policy": "仓内冻结仅作为内部兼容基线；不对外公告，SDK 版本保持 preview；破坏性改动只进大版本。"
+      }
+    },
+    "G10": {
+      "choice": "C",
+      "status": "pending-user-endpoint",
+      "endpointProvided": false,
+      "networkExecuted": false,
+      "cliConfigFailure": "provider_config_missing"
+    }
+  },
+  "gates": {
+    "allPass": true,
+    "passed": 4,
+    "total": 4,
+    "failed": [],
+    "items": [
+      {
+        "name": "java_runtime_and_client",
+        "ok": true,
+        "detail": "javac 17.0.19 | describe=true run_task=true"
+      },
+      {
+        "name": "protocol_v1_in_repo_freeze",
+        "ok": true,
+        "detail": "status=in-repo-frozen-preview announced=false protocol=1 sdk=1.0.0-preview.2 sha=ffcb842c7b50a29a"
+      },
+      {
+        "name": "provider_local_smoke_readiness",
+        "ok": true,
+        "detail": "adapter=ready configError=provider_config_missing cliStatus=1 endpointProvided=false networkExecuted=false"
+      },
+      {
+        "name": "g04_no_publish_confirmed",
+        "ok": true,
+        "detail": "privatePackages=4/4 publishScripts=0 externalPublishExecuted=false"
+      }
+    ]
+  }
+}

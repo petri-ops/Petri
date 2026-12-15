@@ -5,6 +5,8 @@ const SDK_VERSION = '1.0.0-preview.2';
 const SDK_API_VERSION = 1;
 const PROTOCOL_VERSION = 1;
 const DESCRIPTION_SCHEMA_VERSION = 1;
+const freezeRaw = require('./protocol.v1.freeze.json');
+const PROTOCOL_V1_FREEZE = Object.freeze({ ...freezeRaw });
 
 const COMPATIBILITY_MATRIX = Object.freeze([
   Object.freeze({
@@ -60,6 +62,7 @@ module.exports = {
   SDK_API_VERSION,
   PROTOCOL_VERSION,
   DESCRIPTION_SCHEMA_VERSION,
+  PROTOCOL_V1_FREEZE,
   COMPATIBILITY_MATRIX,
   DEPRECATION_POLICY,
   checkKernelCompatibility,

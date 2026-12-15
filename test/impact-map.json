@@ -11647,6 +11647,30 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "agent-kernel-sdk-s11",
+      "note": "KERNEL-SDK-S11 外部条件裁决落地：G-03 Java 实测、G-09 protocol v1 仓内冻结基线、G-10 本地端点就绪、G-04 不发布确认；证据/Golden。",
+      "patterns": [
+        "core/packages/kernel/sdk/protocol.v1.freeze.json",
+        "core/packages/kernel/sdk/compat.js",
+        "core/packages/kernel/README.md",
+        "core/packages/kernel/CHANGELOG.md",
+        "core/packages/kernel-sdk-ts/CHANGELOG.md",
+        "scripts/agent-kernel-sdk-s11.mjs",
+        "test/agent-kernel-sdk-s11.test.mjs",
+        "acceptance/agent-kernel-sdk-s11/**"
+      ],
+      "tests": [
+        "test/agent-kernel-sdk-s11.test.mjs",
+        "test/agent-kernel-sdk-s3.test.mjs",
+        "test/agent-kernel-sdk-s5.test.mjs",
+        "test/agent-kernel-sdk-s10.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

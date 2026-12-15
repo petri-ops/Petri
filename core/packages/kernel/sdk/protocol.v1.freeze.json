@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "kind": "kernel-sdk-protocol-v1-freeze",
+  "status": "in-repo-frozen-preview",
+  "announced": false,
+  "protocolVersion": 1,
+  "apiVersion": 1,
+  "kernelContractVersion": 1,
+  "stateSchemaVersion": 1,
+  "descriptionSchemaVersion": 1,
+  "sdkVersionAtFreeze": "1.0.0-preview.2",
+  "breakingChangesPolicy": "major-only",
+  "frozenAt": "2026-12-15",
+  "schema": "protocol.v1.schema.json",
+  "schemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+  "policy": "仓内冻结仅作为内部兼容基线；不对外公告，SDK 版本保持 preview；破坏性改动只进大版本。"
+}

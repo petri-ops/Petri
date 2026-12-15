@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - 内核版本改为读取 `package.json` 作为单一真源（`kernel-version.js`）。
+- Protocol v1 仓内冻结基线（`sdk/protocol.v1.freeze.json`，`in-repo-frozen-preview`，不对外公告，SDK 保持 preview；破坏性改动只进大版本）。
 - 7 ports、state schema v1、orchestration Task API 与 SDK 面保持兼容（contract v1）。
 
 ## [0.1.0] - 2026-12-15
