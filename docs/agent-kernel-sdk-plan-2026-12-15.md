@@ -1,7 +1,7 @@
 # 通用 Agent 内核 SDK 边界化 — 规划（2026-12-15 · planned / queued）
 
 > **用户裁决（2026-12-15）**：「按照规划，我觉得 UPG 全部完成之后再做比较好，可以先立项，排上队。」
-> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：用户 2026-12-15 预授权连续推进；S0/S1 已收口，S2 进行中）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
+> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：用户 2026-12-15 预授权连续推进；S0/S1/S2 已收口，S3 进行中）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
 > **准入闸门**：UPG-P0-01 … UPG-P2-04 已全部收口（2026-12-15）；S0 起仍须 owner 逐包发令。
 > **2026-12-15 细化**：吸收同日「通用 Agent SDK 讨论纪要」——分层、边界三筛、编排层、稳定与精确四件事、可迁移性、模型无关、易漏清单与抽离顺序。
 
@@ -34,7 +34,7 @@
 | --- | --- | --- | --- | --- |
 | KERNEL-SDK-S0 ✅ 2026-12-15 | 边界测绘（只读）：模块依赖清单 + 宿主耦合审计 + ports 草案 + 协议/状态 schema 草案 + 机械门禁设计 | S | 模块候选清单、边界分类表、ports 草案、协议草案、S1 拆包清单与风险登记 | 证据落盘；清单/口径可复核；未改运行时代码 |
 | KERNEL-SDK-S1 ✅ 2026-12-15 | 仓内抽包 `core/packages/kernel` + Petri 第一宿主适配；单一真源；冻结公开边界（schema+契约测试）；零宿主依赖 lint；state 导出导入+迁移器 | M/L | kernel 包、adapter 实现、边界 lint、契约测试、状态迁移器 | 旧行为零变化：同套 HK-01 + Golden Task 全绿；无第二份实现；closeout 全绿 |
-| KERNEL-SDK-S2 | 第二宿主（最小 CLI）+ 编排模块内置可用（默认开/可关/可换，单一 Task API）；跨宿主复用同一套 Golden/契约测试 | M | CLI demo、最小存储/审批适配、编排 Task API、quickstart | CLI 跑通 Golden；契约测试跨宿主通过；只写界面+内容即可（真实 Provider 条件见 §7） |
+| KERNEL-SDK-S2 ✅ 2026-12-15 | 第二宿主（最小 CLI）+ 编排模块内置可用（默认开/可关/可换，单一 Task API）；跨宿主复用同一套 Golden/契约测试 | M | CLI demo、最小存储/审批适配、编排 Task API、quickstart | CLI 跑通 Golden；契约测试跨宿主通过；只写界面+内容即可（真实 Provider 条件见 §7） |
 | KERNEL-SDK-S3 | 对外 SDK（另行裁决）：版本化、公开 API 冻结、文档/quickstart/示例、多语言薄 client（TS 先行，Python/Java 走协议）；独立仓 / npm 发布单独发令 | L | 版本化包、文档、TS client、协议 schema、发布方案 | owner 另行裁决后才开工；无私有提示词/凭据泄漏 |
 
 > S0–S3 不一次开工；S0 可在 UPG 收口后先批；S1 起须逐包单独发令。
@@ -74,6 +74,8 @@
 - 最小 CLI 宿主：不依赖 Express/Electron/主仓 DB；本地文件或 SQLite 存储 adapter、环境变量/宿主回调凭据、CLI 审批确认、trace/成本输出；复用同一套 Golden 与契约测试。
 - 编排层：内置模块随 SDK 交付，默认开、可关、可换；对外只暴露一个 Task API；派发/分群/调度/汇总，预算与并发上限、权限收敛（≤ 父级）、上下文隔离、取消级联/孤儿回收/断点恢复、汇总裁决（结构化/去重/冲突裁决/证据回溯）、trace 树 + 成本归集；简单任务自动走单 Agent；常用模式（链式/路由/并行/orchestrator-workers/evaluator-optimizer）按需落地。
 - 验收：CLI 跑通 Golden（真实 Provider 条件未满足时如实降级 mock 并记录，不伪造）；同一契约测试在 Petri 与 CLI 双宿主通过；证明新宿主只需界面 + 内容。
+
+> **S2 收口（2026-12-15）**：`core/packages/kernel/orchestration/task-api.js`（单一 `createTaskApi().runTask`）：`chain/route/parallel/orchestrator-workers/evaluator-optimizer`、默认开/`false` 可关/`custom` 可换、权限收敛 child ≤ parent、预算 `maxSubagents`/并发 `maxConcurrency`、重复 id 拒绝、上下文隔离、取消级联、冲突裁决 first/last/fail、traceTree/成本归集/evidence digest；第二宿主 `core/packages/kernel-cli/`（仅 `@petri/kernel` + Node 内置）：mock provider/echo 工具/文件存储/CLI 审批（默认拒绝，`--auto-approve`）/状态导出 envelope；CLI 与内核直接 runtime 同 Golden 场景逐项 parity；HK-01 `test/agent-kernel-sdk-s2.test.mjs` **4/4**、Golden **8/8**；`closeout` 28/28。证据=`acceptance/agent-kernel-sdk-s2/`。
 
 ### 3.4 KERNEL-SDK-S3 对外 SDK（另行裁决）
 
@@ -115,7 +117,7 @@
 
 ## 8. 完成语义
 
-- **本档**：规划细化 + S0/S1 已收口（2026-12-15）；S2 进行中（用户连续预授权）。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
+- **本档**：规划细化 + S0/S1/S2 已收口（2026-12-15）；S3 进行中（用户连续预授权）。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
 - **S0 DoD**：§3.1 八项交付物齐备并可复核；不改运行时代码；证据落盘；S1 清单/契约/门禁/风险获 owner 发令后进入 S1。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

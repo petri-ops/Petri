@@ -11367,6 +11367,25 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "agent-kernel-sdk-s2",
+      "note": "KERNEL-SDK-S2 第二宿主 + 编排：kernel orchestration、kernel-cli 最小 CLI、S2 Golden/证据。",
+      "patterns": [
+        "core/packages/kernel/orchestration/**",
+        "core/packages/kernel-cli/**",
+        "scripts/agent-kernel-sdk-s2.mjs",
+        "test/agent-kernel-sdk-s2.test.mjs",
+        "acceptance/agent-kernel-sdk-s2/**"
+      ],
+      "tests": [
+        "test/agent-kernel-sdk-s2.test.mjs",
+        "test/agent-kernel-sdk-s1.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

@@ -44,3 +44,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T05:05:19.463Z -->
 最后更新：2026-12-15（✅ **UPG-P2-01 Pack SDK / 领域包生命周期 收口（用户发令「可以的 直接整完UPG-P2」· closeout PASS · 证据 `acceptance/upgrade-2026-12-14/UPG-P2-01-EVIDENCE.md`）**：①Pack SDK `core/shared-backend/pack-sdk.js`：manifest schema/semver（parse/compare/satisfiesRange 含 `^`/预发布）/权限词表/`requires.core` 内核兼容 fail-closed；独立测试认证 `certifyPack`（manifest+可装载+树非空+`tests.suite` 包内 `node --test` 子进程，清洗嵌套测试 env）；发布 `releasePack`（复制树+`RELEASE.json` 文件 sha256/树摘要/认证）+ `verifyPackRelease`（篡改必红）。②生命周期 `pack-registry.js`：`upgradePack`（严格更高 semver/同版本幂等/降级拒绝/`previous` 存档）+ `rollbackPack`（恢复上一版/无上版本拒绝），既有 install/uninstall 零破坏；权限词表单一导出。③Golden（内置创作包临时副本 v0.1.0→v0.2.1 含包自测）：认证/发布/摘要校验 PASS、篡改必红；安装→升级（previous=0.1.0）→回滚→卸载清空；非法版本/未知权限/内核不兼容/降级/无上版本回滚拒绝；内核无领域包 import；门禁 **10/10**。④HK-01 `test/upg-p2-01-pack-sdk.test.mjs` **7/7**；既有 pack 回归 10 文件 **58/58**；0 新依赖；18 WIP 零触碰。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T05:10:32.015Z -->
+最后更新：2026-12-15（🚀 **UPG-P2-02 标杆领域包 启动登记（active · 串行槽位 · L · 连续推进）**：plan=`docs/product-upgrade-plan-2026-12-14.md` §4 UPG-P2-02；范围=生信/3D-CAD/SVG-文档 3 个标杆 pack（黄金任务/评测/模板技能/结果展示/文档/版本）+ 可发现一键安装 + 装包即得能力端到端实测；红线=不新增内核领域工具/不碰 G1+/0 新依赖/18 WIP 零触碰。G0 永久 maintained · G1 进行中（六序按令推进）。）

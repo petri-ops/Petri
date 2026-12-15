@@ -1,0 +1,12 @@
+{
+  "name": "@petri/kernel-cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Petri Kernel SDK 第二宿主 demo：最小 CLI（仅依赖 @petri/kernel + Node 内置）",
+  "bin": {
+    "petri-kernel-cli": "./cli.js"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

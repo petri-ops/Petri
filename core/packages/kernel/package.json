@@ -11,6 +11,7 @@
     "./ports": "./ports/index.js",
     "./state": "./state.js",
     "./runtime": "./runtime/index.js",
+    "./orchestration": "./orchestration/index.js",
     "./lib/redaction": "./lib/redaction.js"
   },
   "engines": {

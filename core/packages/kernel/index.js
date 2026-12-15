@@ -6,6 +6,7 @@ const loop = require('./loop');
 const harness = require('./harness');
 const state = require('./state');
 const runtime = require('./runtime');
+const orchestration = require('./orchestration');
 const redaction = require('./lib/redaction');
 
 function describeKernel() {
@@ -28,5 +29,6 @@ module.exports = {
   harness,
   state,
   runtime,
+  orchestration,
   redaction,
 };
