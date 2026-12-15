@@ -18,7 +18,7 @@
 
 - `gate:code-size`：台账 **74 → 72 文件**；超预算总行数 **86,917 → 70,762（-16,155，-18.6%）**；生效例外 16 不变（SimpleChat/tools 仍 >700，例外未过期 2026-12-31；主文件均落在 plan ≤800–1,000 目标内；新模块全部 ≤700，未新入 L0 台账）。CSS 两旧 L0 条目随 `--write` 移出；`big-file-anchor.json` 重锚（loop 1684→963、SimpleChat 1876→915；另 2 个未拆文件保持）。
 - 行为/兼容：三 JS 文件导出、`_test` 26 键、工厂 6 handler、`runLoop` async、事件/持久化/取消/重试/审批顺序与 B-06 装配点保持；三目标无 `require.cache`/`vi.mock` 直 mock；block462 无关。CSS 走 `@import` 桶（project-workspace partial 为 `*.module.css`，simple-chat 为 plain partial），Vite 构建探针验证作用域/全局/`composes`/`@keyframes` 语义不变；`gate:css-modules` 仅新增「白名单根 family partial」放行（根级新增 plain CSS 仍红，未改 `css-plain-baseline.json` 条目）。
-- 事实说明：全仓代码总行数 322,798 → **324,333（+1,535，+0.48%）** / 文件 1,702→1,746——拆分为模块边界、导出/依赖装配、props/hook 签名与兼容 re-export 所增；超预算巨型文件台账净减 16,155 行（-18.6%）。两项同时如实报告，不把「台账减行」冒充「全仓减行」。
+- 事实说明：全仓代码总行数 322,798 → **324,335（+1,537，+0.48%）** / 文件 1,702→1,746——拆分为模块边界、导出/依赖装配、props/hook 签名与兼容 re-export 所增；超预算巨型文件台账净减 16,155 行（-18.6%）。两项同时如实报告，不把「台账减行」冒充「全仓减行」。
 
 ### 1.2 helpers 域化 + std 收编
 
@@ -50,7 +50,7 @@
 - 定向测试：helpers 迁移受影响批 194 文件/1484 tests（初跑 6 fail 均修）；tools-executor 25 文件 213 pass；loop 宽回归 535/535；SimpleChat 前端 73 文件/426 tests + 静态 97 tests；CSS 6 契约 46/46 + Node 104/104。
 - `npm run test:changed`（closeout 内最终一跑）：changed=749 / nodeTests=721（总 5,370：**5,345 pass / 0 fail / 25 skip**）；前端 **192 文件 / 1,285 tests** 全 PASS；`docs:check`（688）、`ui:audit:check`（670 历史编号）PASS。
 - `npm run closeout`：**PASS — 28/28 阻塞门全绿**（报告级 `quality:perf` / `quality:ear` 存量红不改变退出码；`gate:asset-weight` PASS：repo-eligible **48.32MiB / 50MiB**，转换 666 / 压缩 1 / 归档 739 校验通过；较 P0-03 仅新增本包证据 4 文件）。
-- 快照：`UPG-P0-04-AFTER.json` 现读 code **1,746 文件 / 324,333 行**（基线 1,702 / 322,798）；`docs/` 17.03MB、`acceptance/` 工作树未变策略（asset 门禁 48.32MiB≤50MiB）；`.git` 提交后最终值见收尾报告与 `git count-objects`。
+- 快照：`UPG-P0-04-AFTER.json` 现读 code **1,746 文件 / 324,335 行**（基线 1,702 / 322,798；+1,537/+0.48%）；`docs/` 17.05MB（du）；`acceptance/` 保持 P0-03 减重策略（asset 门禁 48.32MiB≤50MiB）；`.git` 提交后 `git gc`：505.07→**498.49MiB**（含 P0-03 历史旧 PNG；相对 P0-03 收口 499.64MiB 略降 1.15MiB；不 rewrite 前提下旧 PNG 仍在历史）。
 - 未跑：CI 全量、`closeout:full`、P4R/P6 实机/存证重采（外部 bio pack 不完整）、全量 `test:all`（已由 721 定向 + 宽回归覆盖，但非全量声明）。
 
 ## 3. 诚实缺口与边界

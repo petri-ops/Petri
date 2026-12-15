@@ -4,7 +4,7 @@
   "date": "2026-12-15",
   "code": {
     "files": 1746,
-    "lines": 324333,
+    "lines": 324335,
     "byRoot": [
       {
         "root": "src",
@@ -19,7 +19,7 @@
       {
         "root": "frontend/src",
         "files": 1154,
-        "lines": 202086
+        "lines": 202088
       }
     ],
     "giantFilesTop10": [
@@ -72,11 +72,11 @@
     "frontendTests": 451
   },
   "sizes": {
-    "docsBytes": 17035264,
-    "acceptanceBytes": 65769472,
-    "gitBytes": 528044032,
+    "docsBytes": 17051648,
+    "acceptanceBytes": 65789952,
+    "gitBytes": 522702848,
     "coreBytes": 101728256,
-    "frontendSrcBytes": 17866752,
+    "frontendSrcBytes": 17870848,
     "srcBytes": 1110016,
     "testBytes": 9928704
   },
@@ -99,12 +99,12 @@
   "docsTouch": {
     "windowDays": 30,
     "since": "2026-11-15",
-    "totalCommits": 748,
-    "docsTouchCommits": 528,
-    "ratio": 0.7059
+    "totalCommits": 749,
+    "docsTouchCommits": 529,
+    "ratio": 0.7063
   },
   "workspace": {
-    "head": "28497895b",
+    "head": "4b0de8d3e",
     "branch": "main",
     "untrackedCount": 18
   },
