@@ -11493,6 +11493,38 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "agent-kernel-sdk-s7",
+      "note": "KERNEL-SDK-S7 深层宿主组合模块迁移：harness-integration/post-turn/result-files/job-provenance 工厂化 + tool-result-misc 入 kernel/lib；S7 Golden/证据。",
+      "patterns": [
+        "core/packages/kernel-adapters/loop/harness-integration.js",
+        "core/packages/kernel-adapters/loop/post-turn.js",
+        "core/packages/kernel-adapters/tools/**",
+        "core/packages/kernel/lib/tool-result-misc.js",
+        "scripts/agent-kernel-sdk-s7.mjs",
+        "test/agent-kernel-sdk-s7.test.mjs",
+        "acceptance/agent-kernel-sdk-s7/**",
+        "core/petri-server/helpers/loop-orchestrator/harness-integration.js",
+        "core/petri-server/helpers/loop-orchestrator/post-turn.js",
+        "core/petri-server/helpers/tools-executor/result-files.js",
+        "core/petri-server/helpers/tools-executor/job-provenance.js",
+        "core/petri-server/helpers/tools-executor/tool-result-misc.js"
+      ],
+      "tests": [
+        "test/agent-kernel-sdk-s7.test.mjs",
+        "test/upg-p1-01-harness-v2.test.mjs",
+        "test/loop-orchestrator-subdomains.test.mjs",
+        "test/block520-p2-control.test.mjs",
+        "test/block135-export-layout.test.mjs",
+        "test/block144-c22-log-layout-convergence.test.mjs",
+        "test/block233-tool-metadata-single-source.test.mjs",
+        "test/w8-01-04-schema-seams.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

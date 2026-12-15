@@ -19,6 +19,7 @@
 | G-12 | providers / logger / ai-usage-helper / 文件存储 | 宿主 adapter | S6 新建 `core/packages/kernel-adapters`：providers 10 文件 + lib 2 + storage/file-storage 1；旧路径 12 个薄 shim 同源；adapter 边界门禁（17 文件 0 违规+负例红） | ✅ S6 已收口 |
 | G-13 | db 耦合 run-persistence / policy-observation-store | 宿主 adapter | S6 改为 kernel-adapters 工厂（注入 db/logError 等），旧路径薄宿主 binder（惰性注入 db）；行为/锚点回归通过 | ✅ S6 已收口 |
 | G-14 | route/decision 耦合 tool-router | 宿主 adapter | S6 改为 kernel-adapters 工厂（注入 askDecision/thresholdForPoint/getPointRuntime/env），旧路径薄 binder 保持 env/热调阈值行为 | ✅ S6 已收口 |
-| G-15 | 深层宿主组合模块（tools-executor、loop-orchestrator post-turn/harness-integration、agent-resilience、conversation-compaction、memory-vectors、approval host stores 等） | 宿主组合 | 仍留宿主（db/routes/Electron/prompt 深度耦合）；后续批次按 ports/binder 继续迁移，本轮未越界 | 下一批 |
+| G-15 | 深层宿主组合模块（tools-executor、loop-orchestrator post-turn/harness-integration、agent-resilience、conversation-compaction、memory-vectors、approval host stores 等） | 宿主组合 | S7 已迁移 harness-integration/post-turn/result-files/job-provenance/tool-result-misc；其余见 G-16 | 部分收口（S7） |
+| G-16 | 剩余深层宿主模块：tools-executor 核心（966）+ active-job/job-run-finalizer/job-support/preflight/private-file-handlers/ssh-direct-cluster、agent-resilience、conversation-compaction、memory-vectors、approval/{permissions,guest-permissions,trust-policy,tool-approval-policy}、observability/incident-log 等 | 宿主组合 | 仍留宿主（db/routes/fs/network/prompt 深度组合）；下一批继续按工厂+binder 迁移 | 下一批 |
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

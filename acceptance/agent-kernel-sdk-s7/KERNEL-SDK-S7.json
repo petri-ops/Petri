@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "kernel-sdk-s7-evidence",
+  "generatedAt": "2026-12-15T05:43:54.459Z",
+  "migrated": {
+    "harnessIntegration": "core/packages/kernel-adapters/loop/harness-integration.js",
+    "postTurn": "core/packages/kernel-adapters/loop/post-turn.js",
+    "resultFiles": "core/packages/kernel-adapters/tools/result-files.js",
+    "jobProvenance": "core/packages/kernel-adapters/tools/job-provenance.js",
+    "toolResultMisc": "core/packages/kernel/lib/tool-result-misc.js"
+  },
+  "boundary": {
+    "kernel": {
+      "root": "core/packages/kernel",
+      "filesScanned": 74,
+      "violations": [],
+      "ok": true
+    },
+    "adapters": {
+      "root": "core/packages/kernel-adapters",
+      "filesScanned": 21,
+      "violations": [],
+      "ok": true
+    }
+  },
+  "gates": {
+    "allPass": true,
+    "passed": 5,
+    "total": 5,
+    "failed": [],
+    "items": [
+      {
+        "name": "harness_integration_adapter",
+        "ok": true,
+        "detail": "tier=read gaps=1 oldBinder=ok"
+      },
+      {
+        "name": "post_turn_adapter",
+        "ok": true,
+        "detail": "factorySeq=5 oldSeq=6 hostRequires=false"
+      },
+      {
+        "name": "result_files_and_tool_result_misc",
+        "ok": true,
+        "detail": "names=a.txt toolResultMiscSame=true"
+      },
+      {
+        "name": "job_provenance_adapter",
+        "ok": true,
+        "detail": "provenanceFile=true oldBinder=ok"
+      },
+      {
+        "name": "boundary_gates",
+        "ok": true,
+        "detail": "kernel=74 files/0 violations; adapters=21 files/0 violations"
+      }
+    ]
+  },
+  "remainingDeepHostModules": [
+    "core/petri-server/helpers/tools-executor.js（966 行宿主工具执行编排：db/routes/fs/network/prompts 深度组合）",
+    "core/petri-server/helpers/tools-executor/{active-job,job-run-finalizer,job-support,preflight,private-file-handlers,ssh-direct-cluster}.js",
+    "core/petri-server/helpers/agent-resilience.js、conversation-compaction.js、memory/memory-vectors.js",
+    "core/petri-server/helpers/approval/{permissions,guest-permissions,trust-policy,tool-approval-policy}.js、observability/incident-log.js 等"
+  ],
+  "honestGaps": [
+    "S7 迁移 harness-integration/post-turn（loop 组合）+ result-files/job-provenance/tool-result-misc（tools 组合）5 模块；tools-executor 核心与 job-run-finalizer 等、agent-resilience/conversation-compaction/memory-vectors/approval host stores 仍留宿主（下一批）。",
+    "真实线上 Provider（G-10）、Java Runtime（G-03）、独立仓/npm 发布（G-04）、完整安装包重打（G-07）、协议正式冻结（G-09）保持外部/待 owner。"
+  ]
+}

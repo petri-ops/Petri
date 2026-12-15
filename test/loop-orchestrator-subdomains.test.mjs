@@ -189,9 +189,9 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
       { file: 'core/petri-server/helpers/loop-orchestrator/provider-turn.js', anchor: 300 },
       // UPG-P1-01：post-turn 401→444（+43）——Plan 缺口收集/失败解释/验收投票反馈
       // 委托 harness-integration，主文件仅新增薄调用与 checkpoint 透传；旧路径零变化。
-      { file: 'core/petri-server/helpers/loop-orchestrator/post-turn.js', anchor: 444 },
+      { file: 'core/petri-server/helpers/loop-orchestrator/post-turn.js', anchor: 22 },
       // UPG-P1-01 新增薄接线模块纳入棘轮（逻辑在 helpers/harness/*，本文件只做接线）。
-      { file: 'core/petri-server/helpers/loop-orchestrator/harness-integration.js', anchor: 304 },
+      { file: 'core/petri-server/helpers/loop-orchestrator/harness-integration.js', anchor: 21 },
       { file: 'core/petri-server/conversation-adapter.js', anchor: 465 },
     ];
     // 行数口径与 `wc -l` 一致（末行换行不额外计 1）。此前 readLines 用 split('\n').length，
