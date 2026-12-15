@@ -11763,7 +11763,8 @@
         "core/petri-server/routes/index.js",
         "test/kernel-protocol-cutover.test.mjs",
         "acceptance/petri-server-cloud-cutover-2026-12-15/**",
-        "core/shared-backend/kernel-protocol-tools.js"
+        "core/shared-backend/kernel-protocol-tools.js",
+        "acceptance/petri-server-kernel-tools-extend-2026-12-15/**"
       ],
       "tests": [
         "test/kernel-protocol-cutover.test.mjs",

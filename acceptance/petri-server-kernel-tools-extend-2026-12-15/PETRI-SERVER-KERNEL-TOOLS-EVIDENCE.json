@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "kind": "petri-server-kernel-tools-evidence",
+  "generatedAt": "2026-12-15T07:48:46.853Z",
+  "workPackage": "PETRI-SERVER-KERNEL-TOOLS-EXTEND",
+  "catalog": {
+    "alignedTools": [
+      "echo",
+      "workspace_list",
+      "workspace_find",
+      "workspace_search",
+      "workspace_read"
+    ],
+    "readOnly": true,
+    "excludedDangerousTools": [
+      "workspace_write",
+      "workspace_replace",
+      "workspace_exec",
+      "workspace_exec_background",
+      "process_stop",
+      "resident_task_create"
+    ]
+  },
+  "cloud": {
+    "host": "47.110.228.168",
+    "port": 443,
+    "sni": "kernel-protocol.petri.internal",
+    "egressIp": "117.147.47.60",
+    "allowlistUnchanged": true
+  },
+  "checks": {
+    "realWorkspaceRead": {
+      "taskId": "tools-20261215074848-f2ec-read",
+      "projectId": "p_mxoeh2td_ohnp",
+      "tool": "workspace_read",
+      "arguments": {
+        "path": "notes.md"
+      },
+      "status": "completed",
+      "outputPreview": "OK",
+      "durationMs": 800,
+      "eventTypes": [
+        "task_started",
+        "model_requested",
+        "tool_called",
+        "tool_call",
+        "tool_result",
+        "model_requested",
+        "task_completed"
+      ],
+      "seqContiguous": true,
+      "hostToolCallbacks": [
+        "workspace_read"
+      ],
+      "toolResult": {
+        "ok": true,
+        "path": "notes.md",
+        "contentContainsTP53": true,
+        "sha256Present": true
+      },
+      "idempotencyKeyPresent": true
+    },
+    "errorPath": {
+      "taskId": "tools-20261215074848-f2ec-error",
+      "status": "completed",
+      "toolResult": {
+        "ok": false,
+        "error": "file_not_found",
+        "message": "文件或目录不存在"
+      },
+      "eventTypes": [
+        "task_started",
+        "model_requested",
+        "tool_called",
+        "tool_call",
+        "tool_result",
+        "model_requested",
+        "task_completed"
+      ],
+      "hostToolCallbacks": [
+        "workspace_read"
+      ]
+    },
+    "permissionDenied": {
+      "taskId": "tools-20261215074848-f2ec-permission",
+      "status": "completed",
+      "toolDenied": [
+        {
+          "tool": "workspace_read",
+          "error": "permission_denied",
+          "reason": "missing_permission:read"
+        }
+      ],
+      "toolCallCount": 0,
+      "eventTypes": [
+        "task_started",
+        "model_requested",
+        "tool_called",
+        "tool_denied",
+        "model_requested",
+        "task_completed"
+      ]
+    },
+    "dangerousToolExcluded": {
+      "taskId": "tools-20261215074848-f2ec-danger",
+      "requestedTool": "workspace_write",
+      "status": "failed",
+      "errorCode": "tool_not_found",
+      "fileCreated": false
+    },
+    "stateQuery": {
+      "httpStatus": 200,
+      "hasReadTask": true,
+      "stateTaskCount": 39
+    },
+    "leakAudit": {
+      "petriServerLogsTokenLeak": false,
+      "petriServerLogsCertificatePemLeak": false,
+      "responsesTokenLeak": false,
+      "caFileOutsideRepo": true,
+      "tempSecretsCleaned": true
+    },
+    "localRegression": {
+      "command": "node --test test/kernel-protocol-host-tools.test.mjs test/kernel-protocol-cutover.test.mjs test/kernel-protocol-loopback.test.mjs",
+      "exitCode": 0,
+      "pass": true,
+      "covers": [
+        "catalog alignment",
+        "real workspace_list/find/search/read",
+        "structured errors",
+        "permission denied",
+        "idempotency cache",
+        "host timeout",
+        "host cancellation",
+        "client timeout/cancel",
+        "SSE/route"
+      ]
+    }
+  },
+  "server": {
+    "release": "/opt/petri/releases/b783a4ea5",
+    "previousRelease": "/opt/petri/releases/03cface0f",
+    "previousReleaseStillPresent": true,
+    "serviceActive": "active",
+    "serviceEnabled": "enabled",
+    "dockerContainerCount": 6,
+    "backupDir": "/root/backup-petri-tools-20261215-154815",
+    "stateBackup": "/var/lib/petri-kernel-protocol/backups/state-20261215T074815Z.json",
+    "rollback": "ln -sfn /opt/petri/releases/03cface0f /opt/petri/current && systemctl restart petri-kernel-protocol",
+    "nginxChanged": false,
+    "envChanged": false
+  }
+}
