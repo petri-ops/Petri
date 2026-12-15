@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 693,
+    "documentCount": 694,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 675
+    "managedMarkdown": 676
   },
   "documents": [
     {
@@ -14407,6 +14407,27 @@
       "registeredAt": "2026-12-15",
       "lastVerifiedAt": "2026-12-15",
       "notes": "2026-12-15 阿里云部署实施（D1–D9 all_recommended）：Node v24.24.0 /opt/petri/node-v24；release 03cface0f + systemd 单实例 127.0.0.1:47890（petri 用户、state 600、Memory cap 256M、enabled）；nginx 443 独立 SNI kernel-protocol.petri.internal + 内部 CA + 来源白名单；DeepSeek openai-compatible 服务端 env（600 root:root，无 fallback）；/healthz + SSE 心跳 + tool callback 幂等/权限/超时 + client TLS；每日备份 timer（保留 7）；TLS/反代端到端验收 10 项全过（真实 DeepSeek smoke、重启恢复、断线重连、崩溃自启、备份/权限/泄漏审计、回滚演练）；未改冻结 protocol v1 schema、0 新依赖、未发布；限制：内部 CA/无公网 DNS、单实例、静态单 token、在途崩溃恢复未实现、未整机 reboot。"
+    },
+    {
+      "id": "HOST-SDK-PUBLIC-API-DRAFT-2026-12-15",
+      "path": "docs/host-sdk-public-api-draft-2026-12-15.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": true,
+      "truthDomain": "host-sdk-public-api",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "API-DRAFT-v0.1-PENDING-OWNER-DECISIONS",
+      "tags": [
+        "agent-kernel",
+        "sdk",
+        "protocol",
+        "compat",
+        "harness"
+      ],
+      "registeredAt": "2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "notes": "2026-12-15 host-sdk 5+1 包 public API 草案（exports/TS 签名、生命周期、依赖注入、错误与兼容、0.x→1.0）；仅文档，不实现/不发布。"
     }
   ],
   "lastUpdated": "2026-12-15"
