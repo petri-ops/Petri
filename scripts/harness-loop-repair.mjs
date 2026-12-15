@@ -41,9 +41,9 @@ function runTests(pattern) {
 }
 
 const syntaxFiles = [
-  'core/shared-backend/loop-failure-diagnoser.js',
-  'core/shared-backend/loop-repair-strategy.js',
-  'core/shared-backend/loop-controller.js',
+  'core/packages/kernel/loop/loop-failure-diagnoser.js',
+  'core/packages/kernel/loop/loop-repair-strategy.js',
+  'core/packages/kernel/loop/loop-controller.js',
 ];
 
 const testFiles = [

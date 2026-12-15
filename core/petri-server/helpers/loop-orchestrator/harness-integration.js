@@ -15,11 +15,11 @@ const {
   createHarnessRunState,
   makeHarnessDecisionVerifier,
   explainHarnessFailure,
-} = require('../harness/harness-state');
+} = require('../../../packages/kernel/harness/harness-state.js');
 const {
   classifyApprovalTier,
   explainTier: explainHarnessTier,
-} = require('../harness/approval-tiers');
+} = require('../../../packages/kernel/harness/approval-tiers.js');
 const { TOOL_CONTRACT_VERSION } = require('../../../shared-backend/schema-versions');
 const { MAX_VERIFY_RETRIES } = require('../decision/loop-decision');
 

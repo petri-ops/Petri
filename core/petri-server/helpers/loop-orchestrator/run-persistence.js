@@ -21,13 +21,13 @@ const {
   stableHash,
   REASON_CODES,
   normalizeLoopAutomationMode,
-} = require('../../../shared-backend/loop-contract');
+} = require('../../../packages/kernel/loop/loop-contract.js');
 const {
   deriveObservedStateDigest,
   mapDecisionToIterationStatus,
-} = require('../../../shared-backend/loop-controller');
+} = require('../../../packages/kernel/loop/loop-controller.js');
 const { logError } = require('../../../shared-backend/error-log');
-const { buildIterationCheckpoint } = require('../../../shared-backend/loop-checkpoint');
+const { buildIterationCheckpoint } = require('../../../packages/kernel/loop/loop-checkpoint.js');
 const { isUserInputRequiredError } = require('../../../shared-backend/task-confirmation-hooks');
 const {
   persistLoopRun,

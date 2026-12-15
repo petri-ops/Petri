@@ -25,7 +25,7 @@ const {
 const {
   classifyApprovalTier,
   tierFields,
-} = require('../helpers/harness/approval-tiers');
+} = require('../../packages/kernel/harness/approval-tiers.js');
 const SCIENTIFIC_SOURCE_EXTENSIONS = new Set([
   '.csv', '.tsv', '.h5ad', '.h5', '.loom', '.rds', '.rdata', '.mtx',
   '.vcf', '.bam', '.sam', '.fastq', '.fq', '.bed', '.gff', '.gtf',

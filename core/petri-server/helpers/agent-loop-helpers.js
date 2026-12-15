@@ -2,7 +2,7 @@
 
 // A2 WAVE2 位置变更：agent-runner.js 原为 require('../shared-backend/loop-contract')，
 // 本模块下移一层到 helpers/，故相对路径改 ../../shared-backend/loop-contract（同一模块，零逻辑变化）。
-const { buildEvidence } = require('../../shared-backend/loop-contract');
+const { buildEvidence } = require('../../packages/kernel/loop/loop-contract.js');
 
 /**
  * agent-loop-helpers.js — A2 WAVE2 纯函数聚宝盆拆解（纯搬运，行为零变化）

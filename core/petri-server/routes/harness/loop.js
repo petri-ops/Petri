@@ -16,7 +16,7 @@
 
 const express = require('express');
 const db = require('../../db');
-const loopContract = require('../../../shared-backend/loop-contract');
+const loopContract = require('../../../packages/kernel/loop/loop-contract.js');
 const { canAccessProject } = require('../_helpers/harness-shared');
 
 module.exports = {

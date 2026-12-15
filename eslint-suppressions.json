@@ -9,11 +9,6 @@
       "count": 2
     }
   },
-  "core/shared-backend/loop-controller.js": {
-    "@typescript-eslint/no-var-requires": {
-      "count": 1
-    }
-  },
   "frontend/scripts/test-files.mjs": {
     "no-undef": {
       "count": 1

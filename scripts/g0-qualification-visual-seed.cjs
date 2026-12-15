@@ -15,7 +15,7 @@ require(path.join(resources, 'core/petri-server/helpers/conversations.js'));
 const {
   buildLoopRun,
   buildIteration,
-} = require(path.join(resources, 'core/shared-backend/loop-contract.js'));
+} = require(path.join(resources, 'core/packages/kernel/loop/loop-contract.js'));
 
 const db = dbMod.getDatabase();
 const now = new Date().toISOString();

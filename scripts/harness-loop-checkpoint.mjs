@@ -39,9 +39,9 @@ function runTests(pattern) {
 }
 
 const syntaxFiles = [
-  'core/shared-backend/loop-checkpoint.js',
-  'core/shared-backend/loop-contract.js',
-  'core/shared-backend/loop-controller.js',
+  'core/packages/kernel/loop/loop-checkpoint.js',
+  'core/packages/kernel/loop/loop-contract.js',
+  'core/packages/kernel/loop/loop-controller.js',
 ];
 
 const testFiles = [

@@ -108,7 +108,7 @@ describe('LC schema and enums', () => {
   it('LC-48 loop-contract has no DB, fs, or network dependencies', () => {
     const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
     const moduleSource = fs.readFileSync(
-      path.join(repoRoot, 'core/shared-backend/loop-contract.js'),
+      path.join(repoRoot, 'core/packages/kernel/loop/loop-contract.js'),
       'utf8',
     );
     assert.ok(!/require\((['"])better-sqlite3\1\)/.test(moduleSource));

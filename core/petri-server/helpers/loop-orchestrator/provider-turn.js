@@ -29,7 +29,7 @@ const {
   createResumeEventFilter: createResumeFilter508,
   buildGenerationCheckpoint: buildGenCheckpoint508,
   STALL_RESUME_LIMITS: STALL_LIMITS_508,
-} = require('../../../shared-backend/loop-stall-resume');
+} = require('../../../packages/kernel/loop/loop-stall-resume.js');
 const { callProviderWithNetworkRetry } = require('../web/network-retry');
 
 /**

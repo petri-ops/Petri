@@ -11337,6 +11337,36 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "agent-kernel-sdk-s1",
+      "note": "KERNEL-SDK-S1 仓内抽包：core/packages/kernel/**（loop/harness/lib/ports/state/runtime）、零宿主依赖门禁脚本、S1 Golden/证据与薄 shim。",
+      "patterns": [
+        "core/packages/kernel/**",
+        "scripts/kernel-boundary-check.mjs",
+        "scripts/agent-kernel-sdk-s1.mjs",
+        "test/agent-kernel-sdk-s1.test.mjs",
+        "acceptance/agent-kernel-sdk-s1/**",
+        "core/shared-backend/loop-*.js",
+        "core/shared-backend/redaction.js",
+        "core/petri-server/helpers/harness/approval-tiers.js",
+        "core/petri-server/helpers/harness/artifact-verify.js",
+        "core/petri-server/helpers/harness/harness-state.js"
+      ],
+      "tests": [
+        "test/agent-kernel-sdk-s1.test.mjs",
+        "test/loop-contract.test.mjs",
+        "test/loop-controller.test.mjs",
+        "test/loop-checkpoint.test.cjs",
+        "test/loop-repair-strategy.test.cjs",
+        "test/loop-stall-resume.test.mjs",
+        "test/upg-p1-01-harness-v2.test.mjs",
+        "test/diagnostic-redaction.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

@@ -1,7 +1,7 @@
 # 通用 Agent 内核 SDK 边界化 — 规划（2026-12-15 · planned / queued）
 
 > **用户裁决（2026-12-15）**：「按照规划，我觉得 UPG 全部完成之后再做比较好，可以先立项，排上队。」
-> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：用户 2026-12-15 预授权连续推进；S0 已收口，S1 进行中）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
+> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：用户 2026-12-15 预授权连续推进；S0/S1 已收口，S2 进行中）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
 > **准入闸门**：UPG-P0-01 … UPG-P2-04 已全部收口（2026-12-15）；S0 起仍须 owner 逐包发令。
 > **2026-12-15 细化**：吸收同日「通用 Agent SDK 讨论纪要」——分层、边界三筛、编排层、稳定与精确四件事、可迁移性、模型无关、易漏清单与抽离顺序。
 
@@ -33,7 +33,7 @@
 | 包 | 内容 | 体量 | 关键交付 | 验收（最低） |
 | --- | --- | --- | --- | --- |
 | KERNEL-SDK-S0 ✅ 2026-12-15 | 边界测绘（只读）：模块依赖清单 + 宿主耦合审计 + ports 草案 + 协议/状态 schema 草案 + 机械门禁设计 | S | 模块候选清单、边界分类表、ports 草案、协议草案、S1 拆包清单与风险登记 | 证据落盘；清单/口径可复核；未改运行时代码 |
-| KERNEL-SDK-S1 | 仓内抽包 `core/packages/kernel` + Petri 第一宿主适配；单一真源；冻结公开边界（schema+契约测试）；零宿主依赖 lint；state 导出导入+迁移器 | M/L | kernel 包、adapter 实现、边界 lint、契约测试、状态迁移器 | 旧行为零变化：同套 HK-01 + Golden Task 全绿；无第二份实现；closeout 全绿 |
+| KERNEL-SDK-S1 ✅ 2026-12-15 | 仓内抽包 `core/packages/kernel` + Petri 第一宿主适配；单一真源；冻结公开边界（schema+契约测试）；零宿主依赖 lint；state 导出导入+迁移器 | M/L | kernel 包、adapter 实现、边界 lint、契约测试、状态迁移器 | 旧行为零变化：同套 HK-01 + Golden Task 全绿；无第二份实现；closeout 全绿 |
 | KERNEL-SDK-S2 | 第二宿主（最小 CLI）+ 编排模块内置可用（默认开/可关/可换，单一 Task API）；跨宿主复用同一套 Golden/契约测试 | M | CLI demo、最小存储/审批适配、编排 Task API、quickstart | CLI 跑通 Golden；契约测试跨宿主通过；只写界面+内容即可（真实 Provider 条件见 §7） |
 | KERNEL-SDK-S3 | 对外 SDK（另行裁决）：版本化、公开 API 冻结、文档/quickstart/示例、多语言薄 client（TS 先行，Python/Java 走协议）；独立仓 / npm 发布单独发令 | L | 版本化包、文档、TS client、协议 schema、发布方案 | owner 另行裁决后才开工；无私有提示词/凭据泄漏 |
 
@@ -66,6 +66,8 @@
 - state 导出/导入 + 迁移器：会话/任务/checkpoint/记忆 schema 带版本，导出后可导入另一宿主（先做接口与本地适配）。
 - 评估门禁：既有 1,411 tests（现读）与 Golden Task 集作为发版/回归门禁，退化即拦。
 - 验收：零行为变化（抽包前后同套 HK-01 + Golden Task 全绿）、无第二份实现、边界门禁绿、closeout 全绿、证据落 `acceptance/`；打包后 `core/packages` 在 asar/extraResources 可解析（packaged 路径回归）。
+
+> **S1 收口（2026-12-15）**：`core/packages/kernel`（28 文件，`@petri/kernel` 0.1.0 / contract v1）：首批抽取 loop×8 + `lib/redaction` + harness 纯模块×3（12 文件/5,580 行），旧路径 12 个 ≤4 行薄 shim（同源断言）；7 ports（ModelProvider/ToolRegistry/Policy/Storage/EventSink/Memory/Orchestrator）、`state.js`（schemaVersion=1/checksum 防篡改/脱敏/迁移器）、`runtime/task-runner.js`（ports 注入模型→工具→策略/审批→事件/成本→loop 记录/能力协商/取消）；Petri 生产消费者直接 require 内核（db/routes/loop-orchestrator/agent-runner/agent-tool-policy）；`scripts/kernel-boundary-check.mjs` 零宿主依赖门禁（28 文件 0 违规 + 负例必红）；HK-01 `test/agent-kernel-sdk-s1.test.mjs` **6/6**、Golden **8/8**、loop/harness/redaction 回归 **758/758**、Harness Golden Task 复跑 **6/6**；`closeout` 28/28。证据=`acceptance/agent-kernel-sdk-s1/`。
 
 ### 3.3 KERNEL-SDK-S2 第二宿主 + 编排
 
@@ -113,7 +115,7 @@
 
 ## 8. 完成语义
 
-- **本档**：规划细化 + S0 边界测绘已收口（2026-12-15）；S1 进行中（用户连续预授权）。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
+- **本档**：规划细化 + S0/S1 已收口（2026-12-15）；S2 进行中（用户连续预授权）。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
 - **S0 DoD**：§3.1 八项交付物齐备并可复核；不改运行时代码；证据落盘；S1 清单/契约/门禁/风险获 owner 发令后进入 S1。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

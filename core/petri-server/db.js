@@ -784,7 +784,7 @@ function updateLoopRunStatus(loopRunId, { loopStatus, hash, json, updatedAt }) {
   }
   const existingRow = db.prepare('SELECT loop_status FROM loop_runs WHERE loop_run_id=?').get(loopRunId);
   if (!existingRow) throw new Error('loop_run_not_found');
-  const transition = require('../shared-backend/loop-contract').checkLoopStatusTransition(
+  const transition = require('../packages/kernel/loop/loop-contract.js').checkLoopStatusTransition(
     existingRow.loop_status,
     loopStatus,
   );
@@ -804,7 +804,7 @@ function getLoopRun(loopRunId) {
   const {
     normalizeLoopAutomationMode,
     normalizeLoopExecutionIntent,
-  } = require('../shared-backend/loop-contract');
+  } = require('../packages/kernel/loop/loop-contract.js');
   return {
     loopRunId: row.loop_run_id,
     projectId: row.project_id,
@@ -959,7 +959,7 @@ function persistLoopIteration(iteration) {
       });
     }
     if (iteration.decision || iteration.decisionReasonCode) {
-      const decisionHash = require('../shared-backend/loop-contract').stableHash({
+      const decisionHash = require('../packages/kernel/loop/loop-contract.js').stableHash({
         decision: iteration.decision,
         decisionReasonCode: iteration.decisionReasonCode,
         confidence: iteration.confidence,

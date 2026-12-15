@@ -102,7 +102,7 @@ export const P6_UI110_SOURCE_SENTINELS = Object.freeze({
   modelGateway: 'core/petri-server/helpers/model-gateway.js',
   agentRoute: 'core/petri-server/routes/ai-agent.js',
   agentRunner: 'core/petri-server/agent-runner.js',
-  redaction: 'core/shared-backend/redaction.js',
+  redaction: 'core/packages/kernel/lib/redaction.js',
   diagnosticRedactionTest: 'test/diagnostic-redaction.test.mjs',
   capabilityProvisioning: 'core/shared-backend/capability-provisioning.js',
   capabilityBundles: 'core/shared-backend/capability-bundles.js',

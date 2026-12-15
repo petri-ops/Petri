@@ -33,7 +33,7 @@ const startedAt = new Date().toISOString();
 const results = [];
 
 const filesToCheck = [
-  'core/shared-backend/loop-contract.js',
+  'core/packages/kernel/loop/loop-contract.js',
   'core/petri-server/db.js',
   'core/petri-server/routes/harness.js',
 ];

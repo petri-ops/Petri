@@ -16,7 +16,7 @@ const TEST_FILES = [
 ];
 
 const EXTRA_CHECK = [
-  'core/shared-backend/loop-controller.js',
+  'core/packages/kernel/loop/loop-controller.js',
 ];
 
 function run(cmd, label) {

@@ -134,8 +134,8 @@
       "wave": "C",
       "module": "P-01",
       "lines": 1537,
-      "bytes": 54349,
-      "sha256": "2cbe12a9a0c018e0e80e208f32171c330e5ab259fab04812c4d6453a900bc800"
+      "bytes": 54376,
+      "sha256": "52a6070ea26c84be69ece85ee39eb5328ec35304c47d9e3abacf4eb591b24d7f"
     },
     {
       "path": "core/shared-backend/result-studio-repository.js",
@@ -370,20 +370,20 @@
       "sha256": "a26ce0c08b135e4497dc31586c7ce442bdacb25f360d290afcb94b74b4cc0a48"
     },
     {
-      "path": "core/petri-server/agent-runner.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 972,
-      "bytes": 51221,
-      "sha256": "1518826be983c5c29bc64e98a42b855a5c16a2b76c7dc177363327bb4b77863d"
-    },
-    {
-      "path": "core/shared-backend/loop-repair-strategy.js",
+      "path": "core/packages/kernel/loop/loop-repair-strategy.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 972,
       "bytes": 36708,
       "sha256": "c81a0a06b01eaa87ac1dcc9fbee98db946783738c1ab6f36edb1a6cd175cc000"
+    },
+    {
+      "path": "core/petri-server/agent-runner.js",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 972,
+      "bytes": 51230,
+      "sha256": "bc4cad191240620c59425e1d698ed2582049f7d1aabf67cc7127525600bd9644"
     },
     {
       "path": "core/petri-server/loop-orchestrator.js",
@@ -474,7 +474,7 @@
       "sha256": "1f49f4e0bd75b24fc74ea82fc4baac87d316a1ace8cd12875a78f778c02b6659"
     },
     {
-      "path": "core/shared-backend/loop-checkpoint.js",
+      "path": "core/packages/kernel/loop/loop-checkpoint.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 861,
@@ -506,12 +506,12 @@
       "sha256": "56216492f9d75c56cd575d307aef2f285bd3ab1fc05a9c2aa5873c5ba2b1c995"
     },
     {
-      "path": "core/shared-backend/loop-controller.js",
+      "path": "core/packages/kernel/loop/loop-controller.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 799,
-      "bytes": 28726,
-      "sha256": "0b5bb0053bd6cc65405c89f2347638e08babdda4693965e32829a57f7885bc1f"
+      "lines": 798,
+      "bytes": 28664,
+      "sha256": "2c5b1a817bed6193d2fb8c788b9aebee1d3901e737287b2cd5584d52d10e5532"
     },
     {
       "path": "frontend/src/components/annotations/AnnotationOverlay.tsx",
@@ -578,7 +578,7 @@
       "sha256": "5c02d801453c7bb063eb77588cf684b20dba1c7fff3b8afa37e16a1953a47532"
     }
   ],
-  "total": 70761,
+  "total": 70760,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

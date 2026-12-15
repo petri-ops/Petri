@@ -96,7 +96,7 @@ const {
 const {
   deriveObservedStateDigest,
   mapDecisionToIterationStatus,
-} = require('../shared-backend/loop-controller');
+} = require('../packages/kernel/loop/loop-controller.js');
 
 if (
   typeof deriveObservedStateDigest !== 'function' ||

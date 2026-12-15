@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "kind": "kernel-sdk-s1-evidence",
+  "generatedAt": "2026-12-15T05:02:52.634Z",
+  "kernel": {
+    "name": "@petri/kernel",
+    "version": "0.1.0",
+    "contractVersion": 1,
+    "layers": [
+      "kernel",
+      "orchestration"
+    ],
+    "ports": [
+      "ModelProvider",
+      "ToolRegistry",
+      "Policy",
+      "Storage",
+      "EventSink",
+      "Memory",
+      "Orchestrator"
+    ],
+    "hostDependencyFree": true,
+    "files": [
+      "core/packages/kernel/harness/approval-tiers.js",
+      "core/packages/kernel/harness/artifact-verify.js",
+      "core/packages/kernel/harness/harness-state.js",
+      "core/packages/kernel/harness/index.js",
+      "core/packages/kernel/index.js",
+      "core/packages/kernel/kernel-version.js",
+      "core/packages/kernel/lib/redaction.js",
+      "core/packages/kernel/loop/index.js",
+      "core/packages/kernel/loop/loop-checkpoint.js",
+      "core/packages/kernel/loop/loop-contract.js",
+      "core/packages/kernel/loop/loop-controller.js",
+      "core/packages/kernel/loop/loop-failure-diagnoser.js",
+      "core/packages/kernel/loop/loop-repair-strategy.js",
+      "core/packages/kernel/loop/loop-stall-resume.js",
+      "core/packages/kernel/loop/loop-validator-registry.js",
+      "core/packages/kernel/loop/loop-validators.js",
+      "core/packages/kernel/ports/errors.js",
+      "core/packages/kernel/ports/events.js",
+      "core/packages/kernel/ports/index.js",
+      "core/packages/kernel/ports/memory.js",
+      "core/packages/kernel/ports/model-provider.js",
+      "core/packages/kernel/ports/orchestrator.js",
+      "core/packages/kernel/ports/policy.js",
+      "core/packages/kernel/ports/storage.js",
+      "core/packages/kernel/ports/tool-registry.js",
+      "core/packages/kernel/runtime/index.js",
+      "core/packages/kernel/runtime/task-runner.js",
+      "core/packages/kernel/state.js"
+    ]
+  },
+  "boundary": {
+    "root": "core/packages/kernel",
+    "filesScanned": 28,
+    "violations": [],
+    "ok": true
+  },
+  "runtime": {
+    "status": "completed",
+    "steps": 2,
+    "usage": {
+      "inputTokens": 18,
+      "outputTokens": 9,
+      "totalTokens": 27,
+      "costCNY": 0.0015
+    },
+    "artifacts": 1,
+    "iterations": 2,
+    "loopRunHash": "0f92ccb463623615db69bc83dc2c1e65235f8082efb7a4afd2ce2a510d9d30b6",
+    "traceTypes": [
+      "task_started",
+      "model_requested",
+      "tool_called",
+      "tool_result",
+      "model_requested",
+      "task_completed"
+    ],
+    "eventsEmitted": 6,
+    "traceRedacted": true
+  },
+  "shims": [
+    {
+      "rel": "core/shared-backend/loop-contract.js",
+      "same": true,
+      "thin": true,
+      "noImpl": true
+    },
+    {
+      "rel": "core/shared-backend/loop-controller.js",
+      "same": true,
+      "thin": true,
+      "noImpl": true
+    },
+    {
+      "rel": "core/shared-backend/loop-checkpoint.js",
+      "same": true,
+      "thin": true,
+      "noImpl": true
+    },
+    {
+      "rel": "core/shared-backend/loop-repair-strategy.js",
+      "same": true,
+      "thin": true,
+      "noImpl": true
+    },
+    {
+      "rel": "core/shared-backend/loop-stall-resume.js",
+      "same": true,
+      "thin": true,
+      "noImpl": true
+    },
+    {
+      "rel": "core/shared-backend/redaction.js",
+      "same": true,
+      "thin": true,
+      "noImpl": true
+    },
+    {
+      "rel": "core/petri-server/helpers/harness/approval-tiers.js",
+      "same": true,
+      "thin": true,
+      "noImpl": true
+    },
+    {
+      "rel": "core/petri-server/helpers/harness/artifact-verify.js",
+      "same": true,
+      "thin": true,
+      "noImpl": true
+    },
+    {
+      "rel": "core/petri-server/helpers/harness/harness-state.js",
+      "same": true,
+      "thin": true,
+      "noImpl": true
+    }
+  ],
+  "hostAnchors": [
+    [
+      "core/petri-server/db.js",
+      "packages/kernel/loop/loop-contract.js"
+    ],
+    [
+      "core/petri-server/routes/harness/loop.js",
+      "packages/kernel/loop/loop-contract.js"
+    ],
+    [
+      "core/petri-server/helpers/loop-orchestrator/post-turn.js",
+      "packages/kernel/loop/loop-contract.js"
+    ],
+    [
+      "core/petri-server/helpers/loop-orchestrator/run-persistence.js",
+      "packages/kernel/loop/loop-checkpoint.js"
+    ],
+    [
+      "core/petri-server/helpers/loop-orchestrator/provider-turn.js",
+      "packages/kernel/loop/loop-stall-resume.js"
+    ],
+    [
+      "core/petri-server/helpers/loop-orchestrator/harness-integration.js",
+      "packages/kernel/harness/harness-state.js"
+    ],
+    [
+      "core/petri-server/agent-tools/agent-tool-policy.js",
+      "packages/kernel/harness/approval-tiers.js"
+    ]
+  ],
+  "gates": {
+    "allPass": true,
+    "passed": 8,
+    "total": 8,
+    "failed": [],
+    "items": [
+      {
+        "name": "kernel_package_surface",
+        "ok": true,
+        "detail": "name=@petri/kernel version=0.1.0 contract=1 ports=7"
+      },
+      {
+        "name": "shims_single_source",
+        "ok": true,
+        "detail": "9/9 shims thin & same module"
+      },
+      {
+        "name": "boundary_gate",
+        "ok": true,
+        "detail": "files=28 violations=0"
+      },
+      {
+        "name": "ports_contract",
+        "ok": true,
+        "detail": "capsMissing=true escalation=true"
+      },
+      {
+        "name": "state_roundtrip",
+        "ok": true,
+        "detail": "redacted=[REDACTED] tamperRejected=true migrationRejected=true"
+      },
+      {
+        "name": "runtime_golden",
+        "ok": true,
+        "detail": "status=completed steps=2 usage=18/9/¥0.0015 events=6"
+      },
+      {
+        "name": "host_consumer_and_packaged_path",
+        "ok": true,
+        "detail": "hostAnchors=7/7 packagedCorePackages=true"
+      },
+      {
+        "name": "kernel_files_concentrated",
+        "ok": true,
+        "detail": "files=28"
+      }
+    ]
+  },
+  "honestGaps": [
+    "S1 首批抽取 loop×8 + redaction + harness 纯模块×3（12 文件/5,580 行）；providers/tools-executor/loop-orchestrator 等宿主耦合模块按 S0 清单在后续批次/adapter 迁移，不在本包。",
+    "旧路径保留薄 re-export shim（≤4 行、无实现）保证测试与渐进迁移兼容；单一真源由 shim 同源断言与边界门禁守护。",
+    "packaged 路径仅做配置/源码接线断言，未重打完整安装包（G0 边界）。"
+  ]
+}

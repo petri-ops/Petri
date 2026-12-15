@@ -15,14 +15,14 @@
  * 不反向 require loop-orchestrator.js。
  */
 
-const { buildIteration, REASON_CODES } = require('../../../shared-backend/loop-contract');
+const { buildIteration, REASON_CODES } = require('../../../packages/kernel/loop/loop-contract.js');
 const {
   deriveObservedStateDigest,
   mapDecisionToIterationStatus,
-} = require('../../../shared-backend/loop-controller');
-const { validateArtifact } = require('../../../shared-backend/loop-validator-registry');
-const { diagnoseFailure } = require('../../../shared-backend/loop-failure-diagnoser');
-const { selectRepairStrategy } = require('../../../shared-backend/loop-repair-strategy');
+} = require('../../../packages/kernel/loop/loop-controller.js');
+const { validateArtifact } = require('../../../packages/kernel/loop/loop-validator-registry.js');
+const { diagnoseFailure } = require('../../../packages/kernel/loop/loop-failure-diagnoser.js');
+const { selectRepairStrategy } = require('../../../packages/kernel/loop/loop-repair-strategy.js');
 const { isUserInputRequiredError } = require('../../../shared-backend/task-confirmation-hooks');
 const { getToolJob, persistLoopIteration } = require('../../db');
 const { decideIterationOutcome } = require('../decision/loop-decision');

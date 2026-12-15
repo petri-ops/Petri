@@ -626,7 +626,7 @@ describe('CTRL-12 no I/O dependencies', () => {
   it('loop-controller has no better-sqlite3, express, or fetch', () => {
     const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
     const src = fs.readFileSync(
-      path.join(repoRoot, 'core/shared-backend/loop-controller.js'),
+      path.join(repoRoot, 'core/packages/kernel/loop/loop-controller.js'),
       'utf8',
     );
     assert.ok(!/require\(['"]better-sqlite3\1\)/.test(src));
