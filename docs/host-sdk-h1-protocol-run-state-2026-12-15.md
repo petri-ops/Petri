@@ -2,7 +2,7 @@
 
 - **工作包**：`HOST-SDK-H1`（用户发令「开工 host-sdk H1」，按 `docs/host-sdk-public-api-draft-2026-12-15.md` §9 D1–D9 草案默认值推进）
 - **前置**：`HOST-SDK-PUBLIC-API-DRAFT-2026-12-15`（草案 `89b44454a`）；`PETRI-SERVER-KERNEL-TOOLS-POLICY` 已收口（代码 `f0fab04eb`、收口 `708026b32`）
-- **状态**：`active`（代码/测试阶段；收口后翻 `completed`）
+- **状态**：`completed`（代码 `351ae1db3` + 本收口提交；`DONE-VERIFIED`）
 - **范围**：仅 H1——抽取 `@petri/host-protocol` + `@petri/host-run-state` 两个 0.x 包（CJS + `.d.ts`，`private: true`），收敛重复 protocol 实现，Petri 旧路径改薄 shim；**不启动 H2/H3**，不改 protocol v1 冻结 schema，不发布/不建仓/不操作阿里云。
 
 ## 1. 交付边界
@@ -44,5 +44,8 @@
 
 ## 4. 证据与状态
 
-- 证据目录：`acceptance/host-sdk-h1-2026-12-15/`（收口时落 `HOST-SDK-H1-EVIDENCE.md` + `HOST-SDK-H1-EVIDENCE.json`）。
-- 收口后本行翻 `completed` 并写最终 commit/验收摘要；`G0 永久 maintained · G1 进行中（六序按令推进）`。
+- 证据目录：`acceptance/host-sdk-h1-2026-12-15/`（`HOST-SDK-H1-EVIDENCE.md` + `HOST-SDK-H1-EVIDENCE.json`）。
+- 收口结果（代码 `351ae1db3`）：HK-01 `test/host-sdk-h1.test.mjs` **7/7**；受影响定向回归 9 文件 **46/46**（含回环 E2E 2/2、cutover 5/5、host-tools 10/10、S3 6/6、S10/S11 9/9、边界 3/3、清理契约 5/5）；`kernel-boundary-gates` PASS（kernel 75 / adapters 41 / host 5，0 违规）；`gate:code-size` PASS；`quality:knip:check` PASS；lint ledger PASS（0 新增 warning/error）；protocol v1 schema sha256 未变；`closeout` 29/29（见收口提交与证据）。并发 WIP（`docs/general-agent-sdk-notes-2026-12-15.md` 及 registry/README/readings 差异、未跟踪目录）保持未提交。
+- 遗留限制：0.x 预览、`private: true`（未发布/未建仓）；`host-protocol` 自动握手只按 `requiredFeatures` 检查，流式隐含要求 `task_events`/`tool_call_callbacks`；`host-run-state` 目前只做 headless 投影（Petri UI 摘要未迁移，按草案留在 Petri）；H2/H3/H4/H5 未开始；Kernel `sdk/protocol.js` 服务端实现仍保留其内核侧常量（host 侧 wire core 已单源到 `kernel-sdk-ts/protocol.js`，冻结 schema 未动）。
+
+G0 永久 maintained · G1 进行中（六序按令推进）。

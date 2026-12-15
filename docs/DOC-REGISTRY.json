@@ -14503,12 +14503,12 @@
       "id": "HOST-SDK-H1",
       "path": "docs/host-sdk-h1-protocol-run-state-2026-12-15.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "host-sdk-h1",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "H1-CODE-TESTS",
+      "phase": "DONE-VERIFIED",
       "touchSurface": [
         "core/packages/host-protocol/**",
         "core/packages/host-run-state/**",
@@ -14529,7 +14529,8 @@
         "harness"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 HOST-SDK-H1：抽 host-protocol + host-run-state 0.x 包、protocol core 收敛、Petri 旧 client 薄 shim；不启动 H2/H3、不改冻结 schema、不发布。"
+      "notes": "2026-12-15 HOST-SDK-H1：抽 host-protocol + host-run-state 0.1.0-preview.0、protocol core 收敛、Petri 旧 client 薄 shim；HK 7/7、回归 46/46、边界 75/41/5 0 违规；不启动 H2/H3、不改冻结 schema、不发布。",
+      "lastVerifiedAt": "2026-12-15"
     }
   ],
   "lastUpdated": "2026-12-15"

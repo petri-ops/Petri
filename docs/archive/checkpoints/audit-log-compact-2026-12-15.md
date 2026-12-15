@@ -17,3 +17,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T07:58:30.125Z -->
 | 🏁 **W9 实质功能缺口补齐**：delta rAF 合帧 + prefs 共享缓存（保留跨设备同步）+ fetch 37 处统一 + vendor 拆包 + storage 封装；test:changed 331 pass、closeout 全绿。样式/hook/CSS 大重构需观感签字保持棘轮冻结。 | 2026-12-08 | W9-FUNC / DONE |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T08:10:06.983Z -->
+| 🏁 **W9 剩余三项结论**：W9-08 hook 下沉落地；W9-09/10 拆分尝试因 plain CSS 棘轮 + token 契约违规按纪律回退，保持冻结冻结；closeout 全绿，观感待实机。 | 2026-12-08 | W9-REMAIN / DONE-1-REVERT-2 |

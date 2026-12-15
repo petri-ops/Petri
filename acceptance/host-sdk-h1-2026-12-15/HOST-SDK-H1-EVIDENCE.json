@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "host-sdk-h1-evidence",
+  "workPackage": "HOST-SDK-H1",
+  "generatedAt": "2026-12-15T08:20:00.000Z",
+  "codeCommit": "351ae1db3",
+  "closeoutCommit": "this-closeout-commit",
+  "scope": {
+    "packages": [
+      { "name": "@petri/host-protocol", "version": "0.1.0-preview.0", "path": "core/packages/host-protocol", "format": "CJS + .d.ts", "private": true },
+      { "name": "@petri/host-run-state", "version": "0.1.0-preview.0", "path": "core/packages/host-run-state", "format": "CJS + .d.ts", "private": true }
+    ],
+    "protocolCore": "core/packages/kernel-sdk-ts/protocol.js",
+    "petriShim": "core/petri-server/kernel-protocol/client.js",
+    "boundaryGate": "scripts/host-sdk-boundary-check.mjs",
+    "frozenSchema": {
+      "path": "core/packages/kernel/sdk/protocol.v1.schema.json",
+      "sha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+      "matchesFreezeBaseline": true,
+      "changed": false
+    },
+    "notStarted": ["HOST-SDK-H2", "HOST-SDK-H3", "HOST-SDK-H4", "HOST-SDK-H5"],
+    "newDependencies": 0,
+    "published": false,
+    "independentRepo": false,
+    "aliyunTouched": false
+  },
+  "acceptance": {
+    "hk01": {
+      "command": "node --test test/host-sdk-h1.test.mjs",
+      "files": 1,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0
+    },
+    "loopbackE2E": {
+      "command": "node --test test/kernel-protocol-loopback.test.mjs",
+      "tests": 2,
+      "pass": 2,
+      "fail": 0
+    },
+    "targetedRegression": {
+      "files": 9,
+      "tests": 46,
+      "pass": 46,
+      "fail": 0,
+      "includes": [
+        "test/host-sdk-h1.test.mjs",
+        "test/kernel-protocol-loopback.test.mjs",
+        "test/kernel-protocol-cutover.test.mjs",
+        "test/kernel-protocol-host-tools.test.mjs",
+        "test/agent-kernel-sdk-s3.test.mjs",
+        "test/agent-kernel-sdk-s10.test.mjs",
+        "test/agent-kernel-sdk-s11.test.mjs",
+        "test/kernel-boundary-gates.test.mjs",
+        "test/closeout-cleanup-2026-12-15.test.mjs"
+      ]
+    },
+    "boundaryGates": {
+      "command": "node scripts/kernel-boundary-gates.mjs",
+      "ok": true,
+      "filesScanned": { "kernel": 75, "adapters": 41, "host": 5 },
+      "violations": 0
+    },
+    "staticGates": {
+      "codeSize": "PASS",
+      "knipRatchet": "PASS (438 keys; 3 public .d.ts allow-grow with reason)",
+      "lintLedger": "PASS (warnings production=1447 test=396 scripts=528; no increase)",
+      "checkjs": "PASS",
+      "trackedConsistency": "PASS"
+    },
+    "docs": {
+      "docsCheck": "PASS",
+      "reconcile": "read-only; 0 unregistered / 0 broken entrypoints",
+      "workingTreeRegistered": 699,
+      "cleanTreeRegistered": 698
+    },
+    "closeout": {
+      "command": "npm run closeout",
+      "firstRun": {
+        "ok": false,
+        "failedGate": "test:changed",
+        "failedTest": "test/block520-p0-observability.test.mjs",
+        "reason": "unrelated pre-existing async appendFile ordering flake (OB-004); standalone rerun 4/4 PASS; not modified (out of H1 scope)"
+      },
+      "secondRun": {
+        "ok": true,
+        "gates": "29/29 PASS",
+        "testChanged": {
+          "changedFiles": 115,
+          "nodeTestFiles": 51,
+          "nodeTests": 362,
+          "nodePass": 361,
+          "nodeFail": 0,
+          "nodeSkip": 1,
+          "frontendTestFiles": 1,
+          "frontendTests": 187,
+          "frontendPass": 187,
+          "frontendFail": 0,
+          "postH9Contracts": "11 files / 187 tests PASS"
+        },
+        "reportOnly": {
+          "skills:check": "OK",
+          "next:prompt:report": "OK",
+          "quality:perf": "red (pre-existing report-only)",
+          "quality:ear": "red (pre-existing report-only)",
+          "quality:surface": "OK",
+          "deps:outdated": "OK",
+          "assets:report": "OK"
+        }
+      }
+    }
+  },
+  "concurrentWipUntouched": true,
+  "notes": [
+    "仅 H1 范围：host-protocol + host-run-state 抽包、protocol core 收敛、Petri 旧 client 薄 shim、host-sdk 边界门禁与治理回写。",
+    "两包 private:true、0.1.0-preview.0；未 npm publish、未建独立仓、未操作阿里云。",
+    "Petri UI 摘要（tool-events.js / conversationRunStore.ts）按草案留在 Petri；host-run-state 仅 headless 投影。",
+    "kernel/sdk/protocol.js 服务端实现未改；host 侧 wire core 单源到 kernel-sdk-ts/protocol.js。"
+  ]
+}

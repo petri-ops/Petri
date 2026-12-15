@@ -1,7 +1,7 @@
 # 通用 Agent 内核 SDK 边界化 — 规划（2026-12-15 · planned / queued）
 
 > **用户裁决（2026-12-15）**：「按照规划，我觉得 UPG 全部完成之后再做比较好，可以先立项，排上队。」
-> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审 + 阿里云部署实施 + petri-server 云端接入 + 内核工具扩展 + 工具策略/审批（2026-12-15）；对外独立仓/npm 发布未执行）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
+> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审 + 阿里云部署实施 + petri-server 云端接入 + 内核工具扩展 + 工具策略/审批 + host-sdk 草案与 H1（2026-12-15）；对外独立仓/npm 发布未执行）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
 > **准入闸门**：UPG-P0-01 … UPG-P2-04 已全部收口（2026-12-15）；S0 起仍须 owner 逐包发令。
 > **2026-12-15 细化**：吸收同日「通用 Agent SDK 讨论纪要」——分层、边界三筛、编排层、稳定与精确四件事、可迁移性、模型无关、易漏清单与抽离顺序。
 
@@ -104,6 +104,8 @@
 | PETRI-SERVER-CLOUD-CUTOVER ✅ 2026-12-15 | petri-server 云端 protocol 接入：env 驱动 TLS/SNI/CA/token（`PETRI_KERNEL_EXECUTION_BACKEND` + `KERNEL_PROTOCOL_*`）+ 本地 `/api/kernel-protocol/{status,describe,capabilities,state,tasks}`（JSON/SSE）+ 宿主 echo 回调 + `local` 回退开关；经真实 petri-server 连云端跑通 DeepSeek smoke/tool_call/重启恢复/断线重连/401/回退/泄漏审计 | ✅ 已收口；文档 `docs/petri-server-cloud-cutover-2026-12-15.md`；证据 `acceptance/petri-server-cloud-cutover-2026-12-15/` |
 | PETRI-SERVER-KERNEL-TOOLS-EXTEND ✅ 2026-12-15 | 宿主工具扩展并对齐云端目录：共享单源 `echo + workspace_list/find/search/read`（只读）；host-tools 真实执行 petri-server 工具（D9 权限/幂等/超时/取消/结构化错误、`context.projectId` 绑定、固定 `accessMode=read`）；危险工具不进目录；云端 release `b783a4ea5` 发布与回滚备份；真实 DeepSeek+workspace_read 云端往返/错误/权限拒绝/危险排除/状态/泄漏审计/本地回归全过 | ✅ 已收口；文档 `docs/petri-server-kernel-tools-extend-2026-12-15.md`；证据 `acceptance/petri-server-kernel-tools-extend-2026-12-15/` |
 | PETRI-SERVER-KERNEL-TOOLS-POLICY ✅ 2026-12-15 | 工具策略与本地审批通道：目录 capability/risk 元数据单源；host-policy 最终门（只读 allow、写/执行默认 approval、deny 开关）；持久化审批服务（指纹/幂等/一次性消费/超时/取消/防篡改）+ `/api/kernel-protocol/approvals`；开放 `workspace_write`（write/R2/workspace-write）；云端 release `f0fab04eb` 发布与回滚备份；真实 DeepSeek 云端审批通过/拒绝/权限拒绝/取消/超时/重启恢复/泄漏审计全过 | ✅ 已收口；文档 `docs/petri-server-kernel-tools-policy-2026-12-15.md`；证据 `acceptance/petri-server-kernel-tools-policy-2026-12-15/` |
+| HOST-SDK-PUBLIC-API-DRAFT ✅ 2026-12-15 | host-sdk 5+1 包 public API 草案（`host-protocol`/`host-tools`/`host-policy`/`host-runtime`/`host-run-state`/`host-sdk`）：exports、TS 签名、生命周期、配置注入、错误模型、protocol v1 兼容与 0.x→1.0；D1–D9 待拍板默认值 | ✅ 已落档（reference，草案 `89b44454a`）；文档 `docs/host-sdk-public-api-draft-2026-12-15.md` |
+| HOST-SDK-H1 ✅ 2026-12-15 | host-protocol + host-run-state 抽取（0.1.0-preview.0，CJS + `.d.ts`，private）；protocol v1 wire core 收敛到 `kernel-sdk-ts/protocol.js`；Petri `kernel-protocol/client.js` 薄 shim；host-sdk 边界门禁并入 kernel-boundary-gates | ✅ 已收口（代码 `351ae1db3`）；HK 7/7、定向回归 46/46、边界 75/41/5 0 违规、冻结 schema 未改；文档 `docs/host-sdk-h1-protocol-run-state-2026-12-15.md`；证据 `acceptance/host-sdk-h1-2026-12-15/` |
 
 > 外部/裁决保留：G-03 Java Runtime 不可用（源码就绪）、G-04 独立仓/npm publish 待 owner、G-07 完整安装包重打（G0 边界）、G-09 协议正式 v1 冻结待对外发布裁决、G-10 线上 Provider 实测待凭据/网络。
 
@@ -136,6 +138,8 @@
 > **petri-server 内核工具扩展（2026-12-15）**：文档 [`petri-server-kernel-tools-extend-2026-12-15.md`](./petri-server-kernel-tools-extend-2026-12-15.md)（对齐目录/宿主 D9 守卫/云端更新与回滚/验收/限制）；证据 `acceptance/petri-server-kernel-tools-extend-2026-12-15/`；云端 release `b783a4ea5`（上一版 `03cface0f` 保留），真实 DeepSeek+`workspace_read` 往返与错误/权限/危险排除全过；危险写入/执行工具不在最小只读目录。
 >
 > **petri-server 工具策略/审批（2026-12-15）**：文档 [`petri-server-kernel-tools-policy-2026-12-15.md`](./petri-server-kernel-tools-policy-2026-12-15.md)（host-policy 最终门、持久化本地审批通道、指纹/一次性消费、开放 `workspace_write`、云端 release `f0fab04eb`/回滚）；证据 `acceptance/petri-server-kernel-tools-policy-2026-12-15/`；真实 DeepSeek 云端审批通过/拒绝/权限拒绝/取消/超时/重启恢复全过；`workspace_exec` 等仍关闭。
+>
+> **host-sdk H1（2026-12-15）**：文档 [`host-sdk-h1-protocol-run-state-2026-12-15.md`](./host-sdk-h1-protocol-run-state-2026-12-15.md)（`@petri/host-protocol` 0.1.0-preview.0 + `@petri/host-run-state` 0.1.0-preview.0，CJS + `.d.ts`；protocol v1 wire core 收敛 `kernel-sdk-ts/protocol.js`；Petri `kernel-protocol/client.js` 薄 shim；host-sdk 边界门禁并入 `kernel-boundary-gates`）；证据 `acceptance/host-sdk-h1-2026-12-15/`；HK 7/7、回环 E2E 2/2、受影响定向回归 46/46、边界 kernel 75 / adapters 41 / host 5 0 违规；冻结 schema 未改、0 新依赖、未发布；H2–H5 未开工。
 
 ## 4. 稳定与精确（工程硬要求）
 
@@ -172,7 +176,7 @@
 
 ## 8. 完成语义
 
-- **本档**：规划细化 + S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审 + 阿里云部署实施 + petri-server 云端接入 + 内核工具扩展 + 工具策略/本地审批通道（仓内 SDK + 缺口补强 + 宿主 adapter/深层模块迁移 + 安装包重打/版本治理 + 外部条件裁决落地 + 阿里云 protocol server 实机部署/验收 + petri-server 云端接入 + 只读 workspace 工具对齐 + 写工具审批开放，2026-12-15）；对外独立仓/npm 发布未执行。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
+- **本档**：规划细化 + S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审 + 阿里云部署实施 + petri-server 云端接入 + 内核工具扩展 + 工具策略/本地审批通道 + host-sdk 草案与 H1（仓内 SDK + 缺口补强 + 宿主 adapter/深层模块迁移 + 安装包重打/版本治理 + 外部条件裁决落地 + 阿里云 protocol server 实机部署/验收 + petri-server 云端接入 + 只读 workspace 工具对齐 + 写工具审批开放 + host-protocol/host-run-state 0.x 抽取，2026-12-15）；对外独立仓/npm 发布未执行。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
 - **S0 DoD**：§3.1 八项交付物齐备并可复核；不改运行时代码；证据落盘；S1 清单/契约/门禁/风险获 owner 发令后进入 S1。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。
