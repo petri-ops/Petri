@@ -139,20 +139,38 @@ async function compactConversationNow({ userId, conversationId, sqlite, telemetr
       ? '已有摘要：\n' + existing.summary + '\n\n新增较早对话：\n' + joined + '\n\n请输出合并后的新摘要（仍保持 9 章节结构）。'
       : '已有摘要：\n' + existing.summary + '\n\n新增较早对话：\n' + joined + '\n\n请输出合并后的新摘要。')
     : '请总结以下较早的对话：\n' + joined;
-  const result = await callModelTask({
-    role: 'summary',
-    messages: [
-      {
-        role: 'system',
-        content: resilienceSystem
-          || '你是会话上下文压缩助手。把较早的对话折叠成中文要点摘要，供后续对话作为背景。保留：用户的任务目标、已做过的关键决定、重要结论、用过的参数/文件/实体名、未完成事项。要求：不超过 500 字；"- " 列表；时间顺序；与已有摘要合并而非重复；保留专有名词与数字。',
-      },
-      { role: 'user', content: userPrompt },
-    ],
-    temperature: 0.3,
-    maxTokens: resilience ? 1200 : 800,
-    telemetry: { userId, kind: 'session_compaction', conversationId, ...(telemetryExtra || {}) },
-  });
+  const memoryOutbound = require('./memory/memory-outbound');
+  const outboundSqlite = sqlite;
+  const outboundChars = joined.length + (existing ? existing.summary.length : 0);
+  let result;
+  try {
+    result = await callModelTask({
+      role: 'summary',
+      messages: [
+        {
+          role: 'system',
+          content: resilienceSystem
+            || '你是会话上下文压缩助手。把较早的对话折叠成中文要点摘要，供后续对话作为背景。保留：用户的任务目标、已做过的关键决定、重要结论、用过的参数/文件/实体名、未完成事项。要求：不超过 500 字；"- " 列表；时间顺序；与已有摘要合并而非重复；保留专有名词与数字。',
+        },
+        { role: 'user', content: userPrompt },
+      ],
+      temperature: 0.3,
+      maxTokens: resilience ? 1200 : 800,
+      telemetry: { userId, kind: 'session_compaction', conversationId, ...(telemetryExtra || {}) },
+    });
+    memoryOutbound.logMemoryOutbound(outboundSqlite, {
+      userId, purpose: 'session_compaction', provider: 'model-gateway', model: result && result.model,
+      chars: outboundChars, count: plan.coveredRows.length, status: 'ok',
+      detail: { conversationId },
+    });
+  } catch (error) {
+    memoryOutbound.logMemoryOutbound(outboundSqlite, {
+      userId, purpose: 'session_compaction', provider: 'model-gateway',
+      chars: outboundChars, count: plan.coveredRows.length, status: 'error',
+      detail: { conversationId, message: String((error && error.message) || error).slice(0, 300) },
+    });
+    throw error;
+  }
   const summary = result && typeof result.text === 'string' ? result.text.trim() : '';
   if (!summary) return { ok: false, reason: 'empty_summary' };
 

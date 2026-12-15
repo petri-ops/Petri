@@ -1,16 +1,21 @@
 {
-  "generatedAt": "2026-12-15T01:45:05.744Z",
+  "generatedAt": "2026-12-15T03:33:43.751Z",
   "ledger": "docs/ui-productization-audit.md",
-  "sections": 542,
-  "uniqueIds": 533,
+  "sections": 543,
+  "uniqueIds": 534,
   "counts": {
+    "live-missing": 16,
     "blocked": 17,
     "verified": 494,
-    "live-missing": 15,
     "closed": 16
   },
-  "debt": 32,
+  "debt": 33,
   "liveMissing": [
+    {
+      "id": "UI-757",
+      "deps": [],
+      "title": "空/载/错/恢复态组件统一（UPG-P0-05；2026-12-15 **in_progress**；代码+单测+Golden Path 实机路由不破，逐组件状态视觉待过目）"
+    },
     {
       "id": "UI-723",
       "deps": [],
@@ -89,10 +94,10 @@
   ],
   "blocked": [
     {
-      "id": "UI-757",
+      "id": "UI-758",
       "deps": [],
       "external": true,
-      "title": "空/载/错/恢复态组件统一（UPG-P0-05；2026-12-15 **in_progress**；代码+单测+Golden Path 实机路由不破，逐组件状态视觉待过目）"
+      "title": "记忆治理面板全作用域接线（UPG-P1-02；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）"
     },
     {
       "id": "UI-725",

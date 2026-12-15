@@ -1,0 +1,177 @@
+{
+  "schema": "upg-p1-02-context-memory-evidence-v1",
+  "generatedAt": "2026-12-15T03:31:08.054Z",
+  "baselineRef": "34c3bc312",
+  "classification": "deterministic_local_mock_provider_no_real_model_claim",
+  "metrics": {
+    "contextTokensV2": 235475,
+    "contextTokensBaseline": 409284,
+    "contextReductionPct": 42.5,
+    "baselineRequests": 17,
+    "v2Requests": 17
+  },
+  "longSession": {
+    "completed": true,
+    "status": "done",
+    "requestCount": 17,
+    "perRequestTokens": [
+      1852,
+      4628,
+      7403,
+      10179,
+      12955,
+      15732,
+      15879,
+      16026,
+      16172,
+      16320,
+      16466,
+      16613,
+      16759,
+      16904,
+      17050,
+      17196,
+      17341
+    ],
+    "eventTypes": [
+      "run_started",
+      "conversation",
+      "token_budget",
+      "loop_phase",
+      "iter",
+      "tool_call",
+      "tool_output",
+      "tool_result",
+      "loop_iteration",
+      "done",
+      "run_terminal"
+    ],
+    "durationMs": 24471,
+    "baseline": {
+      "completed": true,
+      "status": "done",
+      "requestCount": 17,
+      "perRequestTokens": [
+        1856,
+        4632,
+        7408,
+        10183,
+        12959,
+        15736,
+        18514,
+        21293,
+        24071,
+        26850,
+        29629,
+        32409,
+        35189,
+        37969,
+        40749,
+        43529,
+        46308
+      ],
+      "totalTokens": 409284
+    }
+  },
+  "memoryControls": {
+    "allPass": true,
+    "steps": [
+      {
+        "name": "fact_create",
+        "ok": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "pollution_rejected",
+        "ok": true,
+        "detail": "status=400 error=memory_guard_rejected"
+      },
+      {
+        "name": "scope_isolation",
+        "ok": true,
+        "detail": "default=0 all=1"
+      },
+      {
+        "name": "fact_corrected",
+        "ok": true,
+        "detail": "status=200 correctedFrom=fact_2d2f0980-917"
+      },
+      {
+        "name": "local_search_fallback",
+        "ok": true,
+        "detail": "status=200 mode=local hits=1"
+      },
+      {
+        "name": "outbound_audit",
+        "ok": true,
+        "detail": "events=1 hasEmbedAudit=true"
+      },
+      {
+        "name": "fact_delete",
+        "ok": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "stats_visible",
+        "ok": true,
+        "detail": "facts=1 memories=0"
+      },
+      {
+        "name": "wipe_all",
+        "ok": true,
+        "detail": "removed=1 remaining=0"
+      }
+    ],
+    "outboundEvents": 1,
+    "outboundAudited": true,
+    "silentOutbound": false
+  },
+  "privacy": {
+    "outboundAudited": true,
+    "silentOutbound": false,
+    "outboundEvents": 1
+  },
+  "gates": {
+    "allPass": true,
+    "passed": 6,
+    "total": 6,
+    "failed": [],
+    "items": [
+      {
+        "name": "v2_long_session_completed",
+        "ok": true,
+        "detail": "status=done requests=17"
+      },
+      {
+        "name": "v2_context_reduced_vs_baseline",
+        "ok": true,
+        "detail": "v2=235475 baseline=409284"
+      },
+      {
+        "name": "context_reduction_ge_30pct",
+        "ok": true,
+        "detail": "42.5%"
+      },
+      {
+        "name": "memory_controls_all_pass",
+        "ok": true,
+        "detail": "9/9"
+      },
+      {
+        "name": "privacy_outbound_audited",
+        "ok": true,
+        "detail": "events=1"
+      },
+      {
+        "name": "no_silent_outbound",
+        "ok": true,
+        "detail": "every memory embed attempt recorded"
+      }
+    ]
+  },
+  "honestGaps": [
+    "mock 脚本化 provider 只验证上下文压缩/记忆机制与 token 规模，不代表真实模型质量或成本。",
+    "token 数为 provider 请求 messages 序列化长度 / 4 的估算（同一公式用于 v2/基线对照）。",
+    "基线为 P1-01 收口提交 git archive 临时副本（非 worktree），未修改证据与任务脚本。"
+  ]
+}

@@ -56,17 +56,24 @@ export function MemoryPanel(): React.ReactElement {
 
   useEffect(() => {
     let cancelled = false;
-    void fetchJson<{ facts?: FactRow[] }>(`${getPlatformApiPrefix()}/ai/facts`)
+    void fetchJson<{ facts?: FactRow[] }>(`${getPlatformApiPrefix()}/ai/facts?scope=all`)
       .then((data) => {
         if (!cancelled) setFacts(Array.isArray(data.facts) ? data.facts : []);
       })
       .catch(() => { if (!cancelled) setFacts([]); });
-    void fetchJson<{ summary?: string }>(`${getPlatformApiPrefix()}/ai/summary`)
+    void fetchJson<{ summary?: string; summaries?: Array<{ projectId?: string; summary?: string; updatedAt?: string }> }>(`${getPlatformApiPrefix()}/ai/summary?scope=all`)
       .then((data) => {
-        if (!cancelled) setSummary(typeof data.summary === 'string' ? data.summary : null);
+        if (cancelled) return;
+        if (Array.isArray(data.summaries)) {
+          setSummary(data.summaries.length
+            ? data.summaries.map((item) => `[${item.projectId || '全局'}] ${String(item.summary || '')}`).join('\n\n')
+            : null);
+        } else {
+          setSummary(typeof data.summary === 'string' ? data.summary : null);
+        }
       })
       .catch(() => { if (!cancelled) setSummary(null); });
-    void fetchJson<MemoryStats>(`${getPlatformApiPrefix()}/ai/memory-stats`)
+    void fetchJson<MemoryStats>(`${getPlatformApiPrefix()}/ai/memory-stats?scope=all`)
       .then((data) => {
         if (!cancelled && data?.status === 'ok') setStats(data);
       })
@@ -84,7 +91,7 @@ export function MemoryPanel(): React.ReactElement {
 
   async function deleteFact(id: string | number): Promise<void> {
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}/ai/facts/${encodeURIComponent(String(id))}`, {
+      const response = await fetch(`${getPlatformApiPrefix()}/ai/facts/${encodeURIComponent(String(id))}?scope=all`, {
         method: 'DELETE',
         headers: authHeaders(),
       });
@@ -102,7 +109,7 @@ export function MemoryPanel(): React.ReactElement {
     const corrected = prompt('纠正这条事实（旧条目将标记为「已替代」，修正版立即生效）：', current);
     if (corrected === null || corrected.trim() === '' || corrected.trim() === current.trim()) return;
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}/ai/facts/${encodeURIComponent(String(id))}`, {
+      const response = await fetch(`${getPlatformApiPrefix()}/ai/facts/${encodeURIComponent(String(id))}?scope=all`, {
         method: 'PUT',
         headers: authHeaders('application/json'),
         body: JSON.stringify({ content: corrected.trim() }),
@@ -110,7 +117,7 @@ export function MemoryPanel(): React.ReactElement {
       if (!response.ok) throw new Error('纠正失败');
       setNotice('已纠正：旧条目标记为已替代（替代链可在下方审计中追溯），修正版立即生效');
       setError('');
-      const data = await fetchJson<{ facts?: FactRow[] }>(`${getPlatformApiPrefix()}/ai/facts`);
+      const data = await fetchJson<{ facts?: FactRow[] }>(`${getPlatformApiPrefix()}/ai/facts?scope=all`);
       setFacts(Array.isArray(data.facts) ? data.facts : []);
       const events = await fetchJson<{ events?: MemoryAuditEvent[] }>(`${getPlatformApiPrefix()}/ai/memory-audit?limit=20`);
       setAudit(Array.isArray(events.events) ? events.events : []);
@@ -122,7 +129,7 @@ export function MemoryPanel(): React.ReactElement {
   async function clearSummary(): Promise<void> {
     if (!confirm('确定清除跨会话对话摘要？清除后后续注入不再携带历史摘要（不可恢复）。')) return;
     try {
-      const response = await fetch(`${getPlatformApiPrefix()}/ai/summary`, {
+      const response = await fetch(`${getPlatformApiPrefix()}/ai/summary?scope=all`, {
         method: 'DELETE',
         headers: authHeaders(),
       });

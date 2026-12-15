@@ -20,7 +20,7 @@ const memoryPolicy = require('../config/memory-policy');
 const AUTO_FACT_TTL_MS = memoryPolicy.DEFAULTS.autoFactTtlDays * 24 * 60 * 60 * 1000;
 const DECAY_BATCH_LIMIT = memoryPolicy.DEFAULTS.decayBatchLimit;
 
-const AUDIT_ACTIONS = new Set(['extract_write', 'merge', 'correction', 'supersede', 'decay', 'clear']);
+const AUDIT_ACTIONS = new Set(['extract_write', 'merge', 'correction', 'supersede', 'decay', 'clear', 'guard_reject']);
 const AUDIT_ACTORS = new Set(['system', 'user', 'model']);
 
 function nowIso() { return new Date().toISOString(); }

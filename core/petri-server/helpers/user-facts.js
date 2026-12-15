@@ -17,6 +17,8 @@
 
 const dbMod = require('../db');
 const { v4: uuidv4 } = require('uuid');
+const memoryGuard = require('./memory/memory-guard');
+const memoryOutbound = require('./memory/memory-outbound');
 
 // One-time table create (idempotent)
 let _tableChecked = false;
@@ -95,6 +97,15 @@ async function upsertUserFactAsync({ id, userId, projectId = null, category, con
   const adb = dbMod.getAsyncDatabase();
   const lifecycle = require('./memory/memory-lifecycle');
   const sqlite = dbMod.getDatabase();
+  const guard = memoryGuard.checkFactCandidate({ category, content, source });
+  if (!guard.ok) {
+    lifecycle.appendAudit(sqlite, {
+      userId, actor: source === 'auto' ? 'system' : 'user', action: 'guard_reject',
+      detail: { reason: guard.reason, category, source },
+    });
+    return null;
+  }
+  content = guard.content;
   const now = new Date().toISOString();
   const pinnedVal = pinned ? 1 : 0;
   if (id) {
@@ -282,13 +293,16 @@ function buildFactsBlock(userId, maxChars = 1200, projectId = null) {
 async function extractFactsFromMessages(messages, existingFacts) {
   if (!Array.isArray(messages) || messages.length === 0) return [];
 
+  // 只读用户/AI 对话文本：工具输出等非对话角色不参与抽取，降低注入面。
   const lines = messages
+    .filter((m) => m && (m.role === 'user' || m.role === 'assistant'))
     .slice(-12)
     .map((m) => {
       const role = m.role === 'user' ? '用户' : 'AI';
       return role + ': ' + (m.content || '').slice(0, 800);
     })
     .join('\n\n');
+  if (!lines) return [];
 
   const existingBlock =
     existingFacts && existingFacts.length > 0
@@ -314,17 +328,34 @@ async function extractFactsFromMessages(messages, existingFacts) {
   const userPrompt = '从以下对话提取用户档案事实：\n\n' + lines + existingBlock;
 
   const { callModelTask, parseJsonText } = require('./model/model-tasks');
-  const result = await callModelTask({
-    role: 'summary',
-    messages: [
-      { role: 'system', content: sysPrompt },
-      { role: 'user', content: userPrompt },
-    ],
-    temperature: 0.2,
-    maxTokens: 800,
-    responseFormat: { type: 'json_object' },
-    telemetry: { kind: 'user_fact_extraction' },
-  });
+  const outboundSqlite = dbMod.getDatabase();
+  const outboundChars = sysPrompt.length + userPrompt.length;
+  const outboundCount = messages.length;
+  let result;
+  try {
+    result = await callModelTask({
+      role: 'summary',
+      messages: [
+        { role: 'system', content: sysPrompt },
+        { role: 'user', content: userPrompt },
+      ],
+      temperature: 0.2,
+      maxTokens: 800,
+      responseFormat: { type: 'json_object' },
+      telemetry: { kind: 'user_fact_extraction' },
+    });
+    memoryOutbound.logMemoryOutbound(outboundSqlite, {
+      purpose: 'user_fact_extraction', provider: 'model-gateway', model: result && result.model,
+      chars: outboundChars, count: outboundCount, status: 'ok',
+    });
+  } catch (error) {
+    memoryOutbound.logMemoryOutbound(outboundSqlite, {
+      purpose: 'user_fact_extraction', provider: 'model-gateway',
+      chars: outboundChars, count: outboundCount, status: 'error',
+      detail: { message: String((error && error.message) || error).slice(0, 300) },
+    });
+    throw error;
+  }
   const parsed = parseJsonText(result.text);
   let arr = Array.isArray(parsed)
     ? parsed
@@ -354,8 +385,34 @@ async function backgroundExtractFacts(userId, messages, projectId = null) {
   if (!userId) return;
   try {
     const existing = await listUserFactsAsync(userId, 60, projectId);
-    const newFacts = await extractFactsFromMessages(messages, existing);
+    const rawFacts = await extractFactsFromMessages(messages, existing);
+    if (!rawFacts || rawFacts.length === 0) return;
+    const sqlite = dbMod.getDatabase();
+    const lifecycle = require('./memory/memory-lifecycle');
+    const filtered = memoryGuard.filterFactCandidates(rawFacts, { source: 'auto' });
+    for (const rejected of filtered.rejected) {
+      lifecycle.appendAudit(sqlite, {
+        userId, actor: 'system', action: 'guard_reject',
+        detail: { reason: rejected.reason, category: rejected.category || null, source: 'auto' },
+      });
+    }
+    const newFacts = filtered.accepted;
     if (newFacts.length === 0) return;
+    // 自动事实上限：防止对话内容无限膨胀档案（用户可在记忆面板清理）。
+    try {
+      const scopeSql = projectId ? 'project_id = ?' : "COALESCE(project_id, '') = ''";
+      const countArgs = projectId ? [userId, String(projectId)] : [userId];
+      const activeAuto = sqlite.prepare(
+        `SELECT COUNT(*) AS n FROM user_facts WHERE user_id = ? AND ${scopeSql} AND source = 'auto' AND COALESCE(status, 'active') = 'active'`
+      ).get(...countArgs).n;
+      if (activeAuto >= memoryGuard.MAX_ACTIVE_AUTO_FACTS) {
+        lifecycle.appendAudit(sqlite, {
+          userId, actor: 'system', action: 'guard_reject',
+          detail: { reason: 'active_auto_fact_limit', count: activeAuto, source: 'auto' },
+        });
+        return;
+      }
+    } catch { /* 计数失败不阻塞抽取（守卫仍逐条生效） */ }
     const existingByKey = new Map(existing.map((f) => [f.category + '||' + _normFact(f.content), f]));
     let saved = 0;
     let merged = 0;
@@ -365,20 +422,21 @@ async function backgroundExtractFacts(userId, messages, projectId = null) {
       if (hit) {
         // BLOCK-182 矛盾消解（合并语义）：等值命中不再是静默 skip——刷新确认时间戳，
         // 用户持续提及的事实不被衰减误伤；审计 merge 留痕。
-        const lifecycle = require('./memory/memory-lifecycle');
-        lifecycle.markConfirmed(dbMod.getDatabase(), { userId, factId: hit.id, detail: { category: f.category } });
+        lifecycle.markConfirmed(sqlite, { userId, factId: hit.id, detail: { category: f.category } });
         merged++;
         continue;
       }
-      await upsertUserFactAsync({
+      const savedFact = await upsertUserFactAsync({
         userId,
         projectId,
         category: f.category,
         content: f.content.trim(),
         source: 'auto',
       });
-      existingByKey.set(key, { id: 'new', category: f.category, content: f.content });
-      saved++;
+      if (savedFact) {
+        existingByKey.set(key, { id: 'new', category: f.category, content: f.content });
+        saved++;
+      }
     }
     if (saved > 0 || merged > 0) console.log('[user-facts] saved', saved, 'new /', merged, 'confirmed facts for user', userId);
   } catch (e) {

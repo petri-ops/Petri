@@ -11,6 +11,13 @@
 - **验证**：`StatusStates.test.tsx` 4/4；定向前端 5 文件 37/37；Golden Path 29/29（应用路由/截图不破）；`quality:types` / `quality:lint`（0 error，warnings 分域未涨）/ `quality:knip:check` PASS。
 - **边界**：逐组件状态视觉未做逐屏实机过目（偏好预审闭环待 owner 集中过目）；观感零代签保持 in_progress。证据 `acceptance/upgrade-2026-12-14/UPG-P0-05-EVIDENCE.md`。G0 永久 maintained · G1 进行中（六序按令推进）。
 
+## UI-758: 记忆治理面板全作用域接线（UPG-P1-02；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）
+
+- **来源**：UPG-P1-02 上下文与记忆任务 1「会话/项目/偏好记忆（可见、可改、可删、本地存储）」。
+- **改动**：`frontend/src/components/desktop/DesktopSettingsPanel/sections/MemoryPanel.tsx` 事实/摘要/统计请求改带 `scope=all`，纠正/遗忘/清除摘要同步携带 `scope=all`（项目作用域事实与摘要可在既有面板查看、纠正、遗忘、清理）；摘要区按项目标识合并展示（`[projectId]` 前缀），无新增布局/样式/路由；后端同批提供 `scope=all` 语义（默认隔离不变）。
+- **验证**：后端 HK-01 `test/upg-p1-02-context-memory.test.mjs` 10/10（含全作用域 CRUD、scope 隔离、本地搜索降级、出网审计）；既有 MemoryPolicyPanel 测试与前端类型门待批验；无新增样式 token。
+- **边界**：仅数据作用域与摘要文案拼接扩展，无新增可见控件；面板实际渲染观感未做 owner 实机过目，观感零代签保持 in_progress。G0 永久 maintained · G1 进行中（六序按令推进）。
+
 > **UI-753 设置页「关于」分区——版本检查与升级入口（2026-12-05）**：用户裁决「放到关于」（此前手动更新入口折在「数据与维护」底部折叠条，实机找两轮未果）。新增 core 分区 `about`（label=关于，description=版本、更新与升级，icon=info，nav 组=系统第三项）；新建 `AboutSection.tsx`（品牌字标 + 当前版本号 + UpdateChecker 检查/下载/打开安装包），版本号经 vite define `__PETRI_VERSION__`（package.json 构建期注入，零 updater IPC 触碰——BLOCK-522 并行线在 updater 面迭代零触碰）；`MaintenanceSection` 折叠条退役；`settingsSearch` 搜索索引补第三份分区真源（漏加=nav 过滤掉，实机复现后补）。HK-01 红绿先行（`AboutSection.contract.test.ts` 6/6 先红→7/7 绿：types 注册/Nav 收录/组件三要素/面板接线/维护区退役/vite define/搜索索引）。隔离实例实机验收：nav 列出「关于」、点击渲染 `当前版本 v0.0.5` + 检查更新按钮（截图 .petri-about-shot.png 流程取证）。**状态**：in_progress（装包已同步重启，实机过目待 owner）。
 >
 > - **MAIN-GREEN-FIRST-AID 补记（2026-12-07；不改本条状态）**：本条入库时留下三处红，本批清偿——①`settingsSearch.ts` 的 `SettingsSectionId` 联合类型漏 `about`（搜索索引补了、类型没补）：`quality:types` 红，是 desktop-ci 连续 3 次失败的首因；②邻域用例 `SettingsSpeechSection.hk01.test.tsx` 断言 core 组清单，未随 6→7 同步（1 红）；③证据目录 `acceptance/ui-753/` 未挂影响图，含证据的提交 `test:changed` 直接 exit 2——已登记规则 `ui-753-settings-about-section`（改 AboutSection 或搜索索引即跑契约与导航邻域用例）。

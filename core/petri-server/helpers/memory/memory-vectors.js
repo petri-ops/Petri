@@ -72,12 +72,36 @@ const TURN_MIN_CHARS = 30;
 /** Compatibility name; resolves the configured embedding role through the Gateway. */
 async function dashscopeEmbed(texts, _telemetry) {
   if (!Array.isArray(texts) || texts.length === 0) return [];
-  const { modelGateway } = require('../model-gateway');
-  const result = await modelGateway.embed({
-    texts: texts.map((text) => (text || '').slice(0, memoryPolicy.memorySettings().maxChars)),
-    telemetry: _telemetry || {},
-  });
-  return acceptedEmbeddingVectors(result);
+  const memoryOutbound = require('./memory-outbound');
+  const outboundSqlite = (() => { try { return dbMod.getDatabase(); } catch { return null; } })();
+  const userId = (_telemetry && _telemetry.userId) || null;
+  const sliceTexts = texts.map((text) => (text || '').slice(0, memoryPolicy.memorySettings().maxChars));
+  const chars = sliceTexts.reduce((n, t) => n + String(t || '').length, 0);
+  const purpose = (_telemetry && _telemetry.kind) || 'memory_embedding';
+  try {
+    const { modelGateway } = require('../model-gateway');
+    const result = await modelGateway.embed({
+      texts: sliceTexts,
+      telemetry: _telemetry || {},
+    });
+    const vectors = acceptedEmbeddingVectors(result);
+    if (outboundSqlite) {
+      memoryOutbound.logMemoryOutbound(outboundSqlite, {
+        userId, purpose, provider: 'model-gateway', model: memoryPolicy.memorySettings().embeddingModel,
+        chars, count: sliceTexts.length, status: vectors ? 'ok' : 'unavailable',
+      });
+    }
+    return vectors;
+  } catch (error) {
+    if (outboundSqlite) {
+      memoryOutbound.logMemoryOutbound(outboundSqlite, {
+        userId, purpose, provider: 'model-gateway', model: memoryPolicy.memorySettings().embeddingModel,
+        chars, count: sliceTexts.length, status: 'error',
+        detail: { message: String((error && error.message) || error).slice(0, 300) },
+      });
+    }
+    throw error;
+  }
 }
 
 function _bufFromVec(vec) {
@@ -182,10 +206,21 @@ async function indexLatestTurn(userId, messages, page, pageTitle, projectId = nu
 /** Embed a query and retrieve hits. Returns block string ready for prompt injection. */
 async function retrieveForPrompt(userId, queryText, projectId = null) {
   if (!userId || !queryText) return '';
-  const vecs = await dashscopeEmbed([queryText], {userId});
-  if (!vecs || !vecs[0]) return '';
-  const hits = retrieveMemories(userId, vecs[0], RETRIEVE_TOPK, RETRIEVE_THRESHOLD, projectId);
-  return buildRetrievalBlock(hits);
+  let hits = [];
+  try {
+    const vecs = await dashscopeEmbed([queryText], { userId, kind: 'memory_query_embedding' });
+    if (vecs && vecs[0]) {
+      hits = retrieveMemories(userId, vecs[0], RETRIEVE_TOPK, RETRIEVE_THRESHOLD, projectId);
+    }
+  } catch { /* 嵌入不可用 → 本地检索降级（不阻断对话） */ }
+  if (hits.length > 0) return buildRetrievalBlock(hits);
+  try {
+    const { searchLocalMemories, buildLocalRetrievalBlock } = require('./local-retrieval');
+    const localHits = searchLocalMemories(sqlite, { userId, query: queryText, projectId, limit: RETRIEVE_TOPK });
+    return buildLocalRetrievalBlock(localHits);
+  } catch {
+    return '';
+  }
 }
 
 module.exports = {

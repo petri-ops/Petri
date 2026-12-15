@@ -11098,6 +11098,35 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "upg-p1-02-context-memory",
+      "note": "UPG-P1-02 上下文与记忆：渐进式上下文微压缩（6K token 提前折叠旧工具组，Golden 长会话成本 -42.5% vs 基线）、记忆写入防污染守卫、本地词汇检索降级、记忆相关出网审计、全作用域记忆管理（查看/纠错/遗忘/清空）与既有 MemoryPanel 作用域接通。证据 acceptance/upgrade-2026-12-14/UPG-P1-02-*。",
+      "patterns": [
+        "scripts/upg-p1-02-*.mjs",
+        "test/upg-p1-02-*.test.mjs",
+        "acceptance/upgrade-2026-12-14/UPG-P1-02-*",
+        "core/petri-server/helpers/memory/**",
+        "core/petri-server/helpers/user-facts.js",
+        "core/petri-server/helpers/conversation-compaction.js",
+        "core/petri-server/helpers/agent-resilience.js",
+        "core/petri-server/routes/ai-memory.js",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/MemoryPanel.tsx"
+      ],
+      "tests": [
+        "test/upg-p1-02-context-memory.test.mjs",
+        "test/memory-lifecycle.test.mjs",
+        "test/project-memory-isolation.test.mjs",
+        "test/block205-memory-policy.test.mjs",
+        "test/block98-microcompact.test.mjs",
+        "test/context-breaker.test.mjs",
+        "test/nso-w1-context-budget.test.mjs",
+        "test/block172-cp5-compact.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

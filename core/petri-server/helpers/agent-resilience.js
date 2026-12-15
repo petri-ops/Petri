@@ -78,7 +78,11 @@ function microcompactMessages(messages, opts = {}) {
   const window = Number(opts.contextWindow) || 0;
   const { countMessages } = require('./token-estimator');
   const estimate = countMessages(messages);
-  const threshold = window > 0 ? Math.min(window * 0.9, window - 2000) : Infinity;
+  // UPG-P1-02 — 渐进式上下文预算：旧工具结果组总规模达到 6K token 即可先本地折叠
+  //（保留最近 5 组），不必等整体逼近窗口上限；保留原窗口溢出触发线作为更紧约束。
+  const PROACTIVE_TOOL_RESULT_TOKENS = 6000;
+  const overflowThreshold = window > 0 ? Math.min(window * 0.9, window - 2000) : Infinity;
+  const threshold = window > 0 ? Math.min(overflowThreshold, PROACTIVE_TOOL_RESULT_TOKENS) : Infinity;
   // opts.force=true：reactive 裁剪路径强制折叠（不看触发阈值，keepRecentGroups 可为 0）
   if (!opts.force && estimate < threshold) return { ...empty, triggered: false };
 
