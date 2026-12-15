@@ -40,10 +40,10 @@ module.exports = {
     },
     {
       name: 'R4-frontend-no-backend-source',
-      comment: '前后端边界是 REST/API，前端禁止 import 后端实现（core/petri-server）；core/packages/** 是前后端共享层，合法。',
+      comment: '前后端边界是 REST/API，前端禁止 import 后端实现（core/petri-server）；core/packages/** 与 core/shared-packages/** 是前后端共享层，合法。',
       severity: 'error',
       from: { path: '^frontend/src' },
-      to: { path: '^core', pathNot: ['core/packages/'] },
+      to: { path: '^core', pathNot: ['core/packages/', 'core/shared-packages/'] },
     },
     {
       name: 'R5-main-no-backend-impl',
