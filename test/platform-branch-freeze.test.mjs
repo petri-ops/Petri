@@ -162,13 +162,10 @@ const BASELINE = new Set([
   // 收敛到 platform-compat 无收益，登记留痕。
   'test/block446-credential-file-encryption.test.mjs',
   'test/federation.test.mjs',
-  'test/g0-rs-p6-product-acceptance.test.mjs',
   'test/harness-workspace-tools.test.mjs',
-  'test/p4r-live-observation.test.mjs',
   'test/remote-resource-snapshot.test.mjs',
   'test/result-studio-lifecycle.test.mjs',
   'test/scripts-platform-contract.test.mjs',
-  'test/workspace-data-import.test.mjs',
   // BLOCK-323 — observe 实机腿在隔离栈里读 process.platform 判平台分支（mac 侧端口/截图路径差异），
   // 落地时漏登记本基线（2026-11-02 BLOCK-331 收口时抓出并补登）：dev-only 一次性 flow，不收敛。
   'scripts/block323-observe-ui-live.mjs',

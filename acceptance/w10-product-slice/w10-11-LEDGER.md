@@ -27,6 +27,11 @@ test/brand-icon-integration.test.mjs HK-01-2 活测试守卫：「旧图标备�
 owner 授权清理后，20 文件整体移出仓库至 `../Petri-legacy-artifacts/icons-legacy-backup/`（需回退直接拷回 `icons-legacy-backup/`）。
 `test/brand-icon-integration.test.mjs` HK-01-2 同步改为断言仓库内不再保留 `icons-legacy-backup/`（防回库），其余图标断言不变。
 
+## 追记（2026-12-15）：static/img 与退役流程孤儿夹具出库
+
+- `static/img/` 31 文件（网站/PWA 占位图，零消费：`index.html` 无 favicon/manifest 链接，运行时代码/测试零引用）移出至 `../Petri-legacy-artifacts/static/img/`；`frontend/vite.config.ts` 删除 `publicDir` 覆盖，impact-map `brand-binary-assets` 收缩为 `icons/**`。
+- `test/fixtures/sdc/` 6 文件与 `test/fixtures/neutral-plugins/sample-metrics/demo-data/wide-matrix.csv`（UI-450 退役 SDC1/data-profiler 流程遗留、全仓零引用）移出至 `../Petri-legacy-artifacts/test-fixtures/`；`test/platform-branch-freeze.test.mjs` BASELINE 删除 3 条已删测试残留。
+
 ## 验证
 
 - docs:check / ui:audit:check PASS；inbound 引用面核清（html 无代码引用；icons-backup 有活守卫测试；model3d 运行时写入目标是用户工作区非仓库）

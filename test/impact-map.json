@@ -1125,10 +1125,9 @@
     },
     {
       "id": "brand-binary-assets",
-      "note": "品牌二进制资产（应用图标/favicon/PWA 家族）：无测试面，只随文档门；换标批次由实机过目承载。",
+      "note": "品牌二进制资产（应用图标 icons/）：无测试面，只随文档门；换标批次由实机过目承载。",
       "patterns": [
-        "icons/**",
-        "static/img/**"
+        "icons/**"
       ],
       "commands": [
         "docs-check"
