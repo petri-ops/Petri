@@ -24,6 +24,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const kernel = require(path.join(ROOT, 'core/packages/kernel/index.js'));
 const { atomicWriteJson } = require(path.join(ROOT, 'core/packages/std/atomic-file.js'));
 const { createOpenAICompatibleProvider } = require(path.join(ROOT, 'core/packages/kernel-cli/adapters/openai-compatible.js'));
+const { listProtocolToolDescriptors } = require(path.join(ROOT, 'core/shared-backend/kernel-protocol-tools.js'));
 
 function parseArgs(argv) {
   const args = {};
@@ -353,26 +354,16 @@ function createMockModelProvider() {
   };
 }
 
+const PROTOCOL_TOOL_CATALOG = new Map(listProtocolToolDescriptors().map((descriptor) => [descriptor.name, descriptor]));
+
 function createLoopbackToolRegistry(taskId, grantedPermissions) {
-  const echoDescriptor = {
-    name: 'echo',
-    description: 'Loopback host echo tool',
-    contract: {
-      idempotency: 'pure',
-      capability: 'read',
-      schema: { type: 'object', properties: { text: { type: 'string' } } },
-      errorModel: 'structured',
-      audit: true,
-      replay: 'auto',
-    },
-  };
-  const tools = new Map([['echo', echoDescriptor]]);
   return {
-    listTools: () => [...tools.values()],
-    getTool: (name) => tools.get(name) || null,
+    listTools: () => [...PROTOCOL_TOOL_CATALOG.values()],
+    getTool: (name) => PROTOCOL_TOOL_CATALOG.get(name) || null,
     execute: async (name, toolArgs) => {
-      if (!tools.has(name)) return { ok: false, error: 'tool_not_found' };
-      const required = String((echoDescriptor.contract && echoDescriptor.contract.capability) || 'read');
+      const descriptor = PROTOCOL_TOOL_CATALOG.get(name);
+      if (!descriptor) return { ok: false, error: 'tool_not_found' };
+      const required = String((descriptor.contract && descriptor.contract.capability) || 'read');
       if (!capabilityAllowed(grantedPermissions, required)) {
         return { ok: false, error: 'tool_permission_denied' };
       }

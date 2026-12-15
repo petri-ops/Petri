@@ -10,6 +10,7 @@ const fs = require('fs');
 const { createKernelProtocolClient } = require('./client');
 const { resolveKernelProtocolConfig, publicKernelProtocolConfig } = require('./config');
 const { createHostToolRegistry } = require('./host-tools');
+const { LOCAL_USER } = require('../auth');
 
 function serviceError(code, message, details) {
   const error = new Error(message || code);
@@ -132,10 +133,16 @@ function createKernelProtocolService(options = {}) {
         .map((entry) => (typeof entry === 'string' ? entry : entry && typeof entry.name === 'string' ? entry.name : ''))
         .filter(Boolean)
       : [];
+    const hostContext = {
+      projectId: String((context && context.projectId) || (task && task.projectId) || '').trim() || null,
+      conversationId: (context && context.conversationId) || (task && task.conversationId) || null,
+      userId: LOCAL_USER.id,
+      taskId: typeof task.id === 'string' && task.id ? task.id : null,
+    };
     const callbacks = new Map();
     for (const name of new Set(toolNames)) {
       const handler = toolRegistry.get(name);
-      if (typeof handler === 'function') callbacks.set(name, handler);
+      if (typeof handler === 'function') callbacks.set(name, (args, meta) => handler(args, meta, hostContext));
     }
     try {
       const run = await client.runTaskWithEvents(task, {

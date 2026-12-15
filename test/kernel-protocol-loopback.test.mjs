@@ -373,6 +373,34 @@ test('protocol v1 本地回环 E2E：独立 server 进程 + petri-server 网络 
     assert.equal(timeoutResultEvent.data.error, 'tool_timeout');
     assert.ok(timeoutRun.output.includes('tool-denied:timeout-goal'));
 
+    let cancelStarted = false;
+    let cancelAborted = false;
+    const cancelController = new AbortController();
+    const cancelPromise = client.runTaskWithEvents({
+      id: 't_tool_cancel',
+      goal: 'cancel-goal',
+      tools: ['echo'],
+      permissions: ['read', 'write'],
+    }, {
+      tools: {
+        echo: async (_args, meta) => {
+          cancelStarted = true;
+          return new Promise((resolve) => {
+            meta.signal.addEventListener('abort', () => {
+              cancelAborted = true;
+              resolve({ ok: false, error: 'tool_cancelled' });
+            });
+          });
+        },
+      },
+      signal: cancelController.signal,
+    });
+    setTimeout(() => cancelController.abort(), 120);
+    await assert.rejects(() => cancelPromise, (error) => Boolean(error) && (error.code === 'aborted' || error.code === 'tool_cancelled'));
+    assert.equal(cancelStarted, true);
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    assert.equal(cancelAborted, true, '外部取消信号应传播到宿主 tool callback');
+
     const hbAccepted = await rawHttp(port, 'POST', '/protocol/v1/rpc', {
       token,
       body: { protocolVersion: 1, id: 'hb-run', kind: 'run_task', payload: { task: { id: 't_heartbeat', goal: 'heartbeat', tools: ['echo'], permissions: ['read', 'write'] }, context: { async: true } } },

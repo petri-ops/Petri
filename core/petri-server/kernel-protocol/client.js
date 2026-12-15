@@ -214,9 +214,11 @@ function createKernelProtocolClient(options = {}) {
       try { await idempotencyStore.set(`${taskId}:${idempotencyKey}`, result); } catch { /* best effort */ }
     }
 
-    async function invokeToolCallback(fn, args, meta, timeoutMs) {
+    async function invokeToolCallback(fn, args, meta, timeoutMs, externalSignal) {
+      if (externalSignal && externalSignal.aborted) throw protocolError('tool_cancelled', 'Tool callback cancelled');
       const controller = new AbortController();
       let timer = null;
+      let abortListener = null;
       const timeoutPromise = new Promise((_, reject) => {
         timer = setTimeout(() => {
           controller.abort();
@@ -225,11 +227,22 @@ function createKernelProtocolClient(options = {}) {
         }, timeoutMs);
         if (typeof timer.unref === 'function') timer.unref();
       });
+      const abortPromise = externalSignal
+        ? new Promise((_, reject) => {
+          abortListener = () => {
+            controller.abort();
+            reject(protocolError('tool_cancelled', 'Tool callback cancelled'));
+          };
+          if (externalSignal.aborted) abortListener();
+          else externalSignal.addEventListener('abort', abortListener, { once: true });
+        })
+        : null;
       try {
         const invocation = Promise.resolve().then(() => fn(args, { ...meta, timeoutMs, signal: controller.signal }));
-        return await Promise.race([invocation, timeoutPromise]);
+        return await Promise.race(abortPromise ? [invocation, timeoutPromise, abortPromise] : [invocation, timeoutPromise]);
       } finally {
         if (timer) clearTimeout(timer);
+        if (externalSignal && abortListener) externalSignal.removeEventListener('abort', abortListener);
       }
     }
 
@@ -254,11 +267,13 @@ function createKernelProtocolClient(options = {}) {
           const timeoutMs = toolCallbackTimeoutCap ? Math.min(eventTimeoutMs, toolCallbackTimeoutCap) : eventTimeoutMs;
           const meta = { taskId, callId, idempotencyKey, permissions: permissionInfo, timeoutMs };
           try {
-            const raw = await invokeToolCallback(fn, data.arguments && typeof data.arguments === 'object' ? data.arguments : {}, meta, timeoutMs);
+            const raw = await invokeToolCallback(fn, data.arguments && typeof data.arguments === 'object' ? data.arguments : {}, meta, timeoutMs, signal);
             result = raw && typeof raw === 'object' ? raw : { ok: false, error: 'invalid_tool_result' };
           } catch (error) {
             if (error && error.code === 'tool_timeout') {
               result = { ok: false, error: 'tool_timeout', message: `Tool callback timed out after ${timeoutMs}ms` };
+            } else if (error && (error.code === 'tool_cancelled' || error.code === 'aborted')) {
+              result = { ok: false, error: 'tool_cancelled', message: 'Tool callback cancelled' };
             } else {
               result = { ok: false, error: 'tool_execution_failed', message: sanitize(error && error.message ? error.message : error) };
             }
