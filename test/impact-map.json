@@ -11671,6 +11671,24 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "agent-kernel-sdk-g10-smoke",
+      "note": "KERNEL-SDK-G10 本地 DeepSeek OpenAI-compatible 端点 smoke 元数据证据与密钥零泄漏门禁。",
+      "patterns": [
+        "scripts/agent-kernel-sdk-g10-smoke.mjs",
+        "test/agent-kernel-sdk-g10-smoke.test.mjs",
+        "acceptance/agent-kernel-sdk-g10-smoke/**"
+      ],
+      "tests": [
+        "test/agent-kernel-sdk-g10-smoke.test.mjs",
+        "test/agent-kernel-sdk-s5.test.mjs",
+        "test/agent-kernel-sdk-s11.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

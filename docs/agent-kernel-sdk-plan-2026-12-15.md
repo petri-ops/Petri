@@ -1,7 +1,7 @@
 # 通用 Agent 内核 SDK 边界化 — 规划（2026-12-15 · planned / queued）
 
 > **用户裁决（2026-12-15）**：「按照规划，我觉得 UPG 全部完成之后再做比较好，可以先立项，排上队。」
-> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S11 全部收口（仓内 SDK + 缺口补强 + 宿主 adapter 迁移 + 安装包重打/版本治理 + 外部条件裁决落地）；对外独立仓/npm 发布未执行）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
+> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S11 全部收口 + G-10 本地端点 smoke 实测通过（仓内 SDK + 缺口补强 + 宿主 adapter 迁移 + 安装包重打/版本治理 + 外部条件裁决落地）；对外独立仓/npm 发布未执行）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
 > **准入闸门**：UPG-P0-01 … UPG-P2-04 已全部收口（2026-12-15）；S0 起仍须 owner 逐包发令。
 > **2026-12-15 细化**：吸收同日「通用 Agent SDK 讨论纪要」——分层、边界三筛、编排层、稳定与精确四件事、可迁移性、模型无关、易漏清单与抽离顺序。
 
@@ -96,6 +96,7 @@
 | KERNEL-SDK-S9 ✅ 2026-12-15 | G-17 剩余深层宿主模块迁移（tools-executor 核心 + 5 子模块、agent-resilience、conversation-compaction、memory-vectors、funnel-log/job-events）→ kernel-adapters 工厂 + 宿主薄 binder（11 模块/3,587 行）；边界 kernel 74/adapters 38 全 0 违规 | ✅ 已收口；Golden 5/5、HK 5/5；证据 `acceptance/agent-kernel-sdk-s9/` |
 | KERNEL-SDK-S10 ✅ 2026-12-15 | G-07 安装包重打（macOS arm64 DMG，`--publish never`）+ 真实 packaged `Resources/core/packages/...` 加载实测；kernel/adapters/cli 0.2.0、kernel-sdk 1.0.0-preview.2 + 包级 CHANGELOG（不发布） | ✅ 已收口；Golden 5/5、HK 5/5；证据 `acceptance/agent-kernel-sdk-s10/` |
 | KERNEL-SDK-S11 ✅ 2026-12-15 | EXTERNAL-CONDITIONS 裁决落地：G-03 Java client 实测（JDK 17，describe/run_task 通过）；G-09 protocol v1 仓内冻结（preview/不公告/breaking-only-major）；G-10 本地端点就绪待端点；G-04 确认不发布 | ✅ 已收口；Golden 4/4、HK 4/4；证据 `acceptance/agent-kernel-sdk-s11/` |
+| KERNEL-SDK-G10 ✅ 2026-12-15 | G-10 本地 DeepSeek OpenAI-compatible 端点单次最小 smoke（`kernel-cli --provider openai-compatible`，`deepseek-chat`/`deepseek-flash`；key 内存解密、不落盘/不输出；completed / usage 294+2 / 792ms / output OK） | ✅ 已收口；HK 2/2；证据 `acceptance/agent-kernel-sdk-g10-smoke/` |
 
 > 外部/裁决保留：G-03 Java Runtime 不可用（源码就绪）、G-04 独立仓/npm publish 待 owner、G-07 完整安装包重打（G0 边界）、G-09 协议正式 v1 冻结待对外发布裁决、G-10 线上 Provider 实测待凭据/网络。
 
@@ -112,6 +113,8 @@
 > **S10 收口（2026-12-15）**：用户明确「可以打安装包、做好版本控制，但不需要发布」：以 `--publish never` 重打 macOS arm64 DMG `dist/Petri-0.0.7-arm64.dmg`（220,974,162B / sha256 `277493ea...`，buildSubject sourceCommit `5104fa3ff`）；用打包 Electron（`ELECTRON_RUN_AS_NODE=1`）实测真实 `Resources/core/packages/{kernel,kernel-adapters,kernel-cli,kernel-sdk-ts,std,shared-config}` 加载：kernel 0.2.0/contract 1/7 ports/runtime completed packaged-ok、SDK 1.0.0-preview.2、旧宿主薄 binder 可用；kernel 生态包落地 semver+CHANGELOG（kernel/adapters/cli 0.2.0、kernel-sdk 1.0.0-preview.2、`private:true`；kernel 版本读 package.json 单源）；HK 5/5、Golden 5/5、S0–S10 HK 55/55、边界 74/38 文件 0 违规、`closeout` 28/28；x64 DMG 交叉构建下载超时、NSIS 未在 macOS 构建（如实登记）；未执行对外发布。证据=`acceptance/agent-kernel-sdk-s10/`。
 
 > **S11 收口（2026-12-15）**：用户完成 KERNEL-SDK-EXTERNAL-CONDITIONS 裁决并落地：G-03 用 Homebrew `openjdk@17`（17.0.19，链接 PATH）`javac` 编译 Java client + `kernel-cli --protocol` 实测 describe/run_task 通过；G-09 按裁决 B 新增 `sdk/protocol.v1.freeze.json`（`in-repo-frozen-preview`、`announced:false`、schema sha256 锁定、`major-only`）与 `sdk.PROTOCOL_V1_FREEZE`，版本保持 preview 不公告；G-10 按裁决 C 确认参考 adapter/CLI 缺配置 fail-closed（`provider_config_missing`），本地端点待用户提供、未执行网络 smoke；G-04 按裁决 A 确认不发布（private）。HK **4/4**、Golden **4/4**、S0–S11 HK **59/59**、边界 74/38 文件 0 违规、`closeout` 28/28；未执行对外动作。证据=`acceptance/agent-kernel-sdk-s11/`。
+
+> **G-10 本地端点 smoke（2026-12-15）**：用户确认端点（本地 Petri DeepSeek 配置：`deepseek-chat`/`openai-compatible`/`https://api.deepseek.com`/`deepseek-flash`，凭据 `credential-store.get('deepseek')` 内存解密）：单次最小 `kernel-cli --provider openai-compatible --goal "Reply with the single word OK." --json --no-orchestrator --max-steps 2` → `exitCode=0/status=completed/steps=1/toolCalls=0/usage=294+2=296/792ms/output=OK`；key 未写文件/日志/shell/输出，临时 store 已清理；元数据证据=`acceptance/agent-kernel-sdk-g10-smoke/`；HK 2/2。
 
 ## 4. 稳定与精确（工程硬要求）
 
@@ -148,7 +151,7 @@
 
 ## 8. 完成语义
 
-- **本档**：规划细化 + S0–S11 全部收口（仓内 SDK + 缺口补强 + 宿主 adapter/深层模块迁移 + 安装包重打/版本治理 + 外部条件裁决落地，2026-12-15）；对外独立仓/npm 发布未执行。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
+- **本档**：规划细化 + S0–S11 全部收口 + G-10 本地端点 smoke 实测通过（仓内 SDK + 缺口补强 + 宿主 adapter/深层模块迁移 + 安装包重打/版本治理 + 外部条件裁决落地，2026-12-15）；对外独立仓/npm 发布未执行。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
 - **S0 DoD**：§3.1 八项交付物齐备并可复核；不改运行时代码；证据落盘；S1 清单/契约/门禁/风险获 owner 发令后进入 S1。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

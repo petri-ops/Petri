@@ -14,7 +14,7 @@
 | G-07 | 完整安装包未重打（DMG/NSIS） | 打包/外部条件 | S10 已重打 macOS arm64 完整 DMG（`dist/Petri-0.0.7-arm64.dmg`，220,974,162B，sha256 `277493ea...`，`--publish never`）并实测真实 `Resources/core/packages/...` 加载（Electron RUN_AS_NODE → completed/packaged-ok）；x64 交叉构建下载超时、NSIS 未在 macOS 构建 | ✅ S10 已收口（macOS arm64 DMG） |
 | G-08 | 旧路径薄 shim 保留（兼容层） | 兼容策略 | 非债务：≤4 行 re-export，同一模块对象断言；后续大版本可再评估移除 | 保留 |
 | G-09 | 协议 v1 为预览（当前 SDK 1.0.0-preview.2），正式 v1 冻结未公告 | 版本/裁决 | S11 按裁决 B：新增 `sdk/protocol.v1.freeze.json`（`in-repo-frozen-preview`、`announced:false`、`breakingChangesPolicy:major-only`、schema sha256 锁定）、`sdk.PROTOCOL_V1_FREEZE` 导出、README/CHANGELOG 登记；版本保持 preview，不对外公告 | ✅ S11 已收口（仓内冻结 preview） |
-| G-10 | 真实线上 Provider / 公网场景测试 | 外部条件 | S11 按裁决 C：改用本地/内网 OpenAI-compatible 端点 smoke；参考 adapter 与 CLI 缺配置 `provider_config_missing` fail-closed 已验；端点/凭据待用户提供，未执行网络调用 | 待用户提供端点（已授权 C） |
+| G-10 | 真实线上 Provider / 公网场景测试 | 外部条件 | 裁决 C 已用本地 Petri DeepSeek 配置（profile `deepseek-chat`/`openai-compatible`/`https://api.deepseek.com`/`deepseek-flash`；`credential-store.get('deepseek')` 内存解密）跑通单次最小 `kernel-cli --provider openai-compatible` smoke：`completed`、steps 1、usage 294/2（total 296）、792ms、output `OK`；key 未落盘/未输出 | ✅ G-10 已收口 |
 | G-11 | env 耦合 stream-stall-watchdog / tool-retry-policy | 宿主 adapter | S6 迁入 kernel/model、kernel/task，改为 env 参数注入；旧路径保留注入 process.env 的宿主薄 wrapper；kernel 零 process.env | ✅ S6 已收口 |
 | G-12 | providers / logger / ai-usage-helper / 文件存储 | 宿主 adapter | S6 新建 `core/packages/kernel-adapters`：providers 10 文件 + lib 2 + storage/file-storage 1；旧路径 12 个薄 shim 同源；adapter 边界门禁（17 文件 0 违规+负例红） | ✅ S6 已收口 |
 | G-13 | db 耦合 run-persistence / policy-observation-store | 宿主 adapter | S6 改为 kernel-adapters 工厂（注入 db/logError 等），旧路径薄宿主 binder（惰性注入 db）；行为/锚点回归通过 | ✅ S6 已收口 |

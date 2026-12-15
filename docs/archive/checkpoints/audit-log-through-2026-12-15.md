@@ -74,3 +74,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T06:35:24.186Z -->
 最后更新：2026-12-15（✅ **KERNEL-SDK-S3 仓内 SDK 面 收口（S0–S3 仓内全部收口）**：`sdk/compat.js`（SDK 1.0.0-preview.1/API v1/Protocol v1/description schema/兼容矩阵/弃用策略）、`protocol.v1.schema.json` + `protocol.js`（request/response 校验/版本协商/脱敏错误/server/client/in-process transport）、CLI `--protocol` JSON-lines、TS client（`core/packages/kernel-sdk-ts`，tsc --strict 通过，private）、Python client（stdlib 实测通过）、Java client（源码就绪；本机无 Java Runtime 如实 skipped）、README Quickstart + examples/quickstart.mjs；HK-01 6/6、Golden 10/10、边界 34 文件 0 违规、closeout 28/28；0 新依赖；**独立仓/npm publish 未执行，保持待 owner 单独发令**；证据 `acceptance/agent-kernel-sdk-s3/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T06:39:11.221Z -->
+最后更新：2026-12-15（✅ **KERNEL-SDK-S4 二批内核抽取 收口（用户「继续」）**：`core/packages/kernel/{model,policy,agent,memory,task,lib}` + `loop/result-cards` 共 30 文件/3,022 行迁入内核（旧路径 30 个 ≤4 行薄 shim 同源断言）；`stream-stall-watchdog`/`tool-retry-policy` 因 `process.env` 耦合留宿主；边界门禁 70 文件 0 违规；S4 HK-01 5/5、Golden 6/6、相关回归 329/329；缺口台账 `acceptance/agent-kernel-sdk-s4/GAP-DISPOSITION.md`（G-02/G-05/G-06 排入 S5；G-03/G-04/G-07/G-09/G-10 保持外部/待 owner）；0 新依赖；下一包 S5。G0 永久 maintained · G1 进行中（六序按令推进）。）

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "kind": "kernel-sdk-g10-local-smoke-evidence",
+  "generatedAt": "2026-12-15T06:38:19.560Z",
+  "workPackage": "KERNEL-SDK-G10-LOCAL-ENDPOINT-SMOKE",
+  "decision": "C",
+  "profile": {
+    "id": "deepseek-chat",
+    "provider": "openai-compatible",
+    "baseUrl": "https://api.deepseek.com",
+    "model": "deepseek-flash"
+  },
+  "credential": {
+    "source": "credential-store.get('deepseek')",
+    "storageBackend": "file",
+    "provided": true,
+    "redacted": true,
+    "persisted": false
+  },
+  "command": {
+    "kernelCli": "core/packages/kernel-cli/cli.js",
+    "args": [
+      "--provider",
+      "openai-compatible",
+      "--goal",
+      "Reply with the single word OK.",
+      "--json",
+      "--no-orchestrator",
+      "--max-steps",
+      "2",
+      "--store",
+      "<tmp>"
+    ],
+    "apiKeyTransport": "child_process env KERNEL_CLI_API_KEY (memory only)"
+  },
+  "result": {
+    "exitCode": 0,
+    "signal": null,
+    "errorCode": null,
+    "timedOut": false,
+    "durationMs": 792,
+    "ok": true,
+    "status": "completed",
+    "steps": 1,
+    "toolCalls": 0,
+    "traceTypes": [
+      "task_started",
+      "model_requested",
+      "task_completed"
+    ],
+    "usage": {
+      "inputTokens": 294,
+      "outputTokens": 2,
+      "totalTokens": 296,
+      "costCNY": 0
+    },
+    "outputLength": 2,
+    "outputPreview": "OK",
+    "stderrPreview": "",
+    "stdoutPreview": ""
+  },
+  "external": {
+    "networkCall": true,
+    "endpoint": "https://api.deepseek.com",
+    "succeeded": true
+  }
+}
