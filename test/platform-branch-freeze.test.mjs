@@ -212,6 +212,11 @@ const BASELINE = new Set([
   // win32 同为最佳努力）。D1 收编后 canonical 在 core/packages/std/atomic-file.js；
   // 旧路径 core/shared-backend/atomic-file.js 为薄 re-export（不再含 process.platform）。
   'core/packages/std/atomic-file.js',
+  // HOST-SDK H2 登记：host-tools 的 Node fs/process 适配器（纯包边界）用 process.platform
+  // 做 POSIX/Windows 进程终止与 platform 字段；不得依赖宿主 src/platform-compat.js，登记留痕。
+  'core/packages/host-tools/lib/node-adapters.js',
+  // HOST-SDK H4 登记：第二宿主示例 server.js 仅把 process.platform 写入 host 元数据字段，无分支逻辑。
+  'core/packages/host-sdk/examples/web-host/server.js',
 ]);
 
 function scan() {

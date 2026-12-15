@@ -4,12 +4,11 @@
   "rules": [
     {
       "id": "host-sdk-h1",
-      "note": "HOST-SDK-H1：host-protocol + host-run-state 两个 0.x 包抽取、protocol v1 wire core 收敛（kernel-sdk-ts/protocol.js）、Petri kernel-protocol 薄 shim、host-sdk 边界门禁与测试；protocol v1 冻结 schema 未改。",
+      "note": "HOST-SDK-H1：host-protocol + host-run-state 两个 0.x 包抽取、protocol v1 wire core 收敛（kernel-sdk-ts/protocol.js）、Petri kernel-protocol 薄 shim、host-sdk 边界门禁与测试；protocol v1 冻结 schema 未改（H5：旧 client.js shim 已退役删除，规则改由 host-sdk-h5 覆盖 kernel-protocol 迁移验证）。",
       "patterns": [
         "core/packages/host-protocol/**",
         "core/packages/host-run-state/**",
         "core/packages/kernel-sdk-ts/**",
-        "core/petri-server/kernel-protocol/client.js",
         "scripts/host-sdk-boundary-check.mjs",
         "test/host-sdk-h1.test.mjs",
         "acceptance/host-sdk-h1-2026-12-15/**",
