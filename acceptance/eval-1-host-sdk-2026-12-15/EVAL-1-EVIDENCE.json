@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "kind": "eval-1-host-sdk-eval-gate-evidence",
+  "workPackage": "EVAL-1-HOST-SDK-EVAL-GATE-2026-12-15",
+  "generatedAt": "2026-12-15T10:57:00.000Z",
+  "codeCommit": "638902c8f",
+  "closeoutCommit": "this-closeout-commit",
+  "scope": {
+    "script": "scripts/host-sdk-eval.mjs",
+    "baseline": "test/host-sdk-eval-baseline.json",
+    "hk01": "test/host-sdk-eval.test.mjs",
+    "scenarios": [
+      "protocol_handshake",
+      "task_flow",
+      "tool_callback",
+      "approval_flow",
+      "cancel_flow",
+      "reconnect_flow",
+      "resume_flow"
+    ],
+    "realModelDefault": "disabled (opt-in HOST_SDK_EVAL_REAL_OPT_IN=1 + credentials + cost/token caps; not executed)",
+    "metricsReuse": "OBS-1 std/observability schema v1 normalizeUsage/latencyStats/snapshot",
+    "newDependencies": 0,
+    "protocolV1SchemaUnchanged": true,
+    "opsUnchanged": true
+  },
+  "acceptance": {
+    "hk01": "3/3 PASS",
+    "evalGate": {
+      "scenarios": 7,
+      "successRatePct": 100,
+      "totalTokens": 69,
+      "costCNY": 0,
+      "p95Ms": 60,
+      "gateOk": true,
+      "redSamplesRejected": [
+        "latency_budget_exceeded",
+        "scenario_failed",
+        "token_budget_exceeded",
+        "cost_budget_exceeded",
+        "success_rate_below_min",
+        "scenario_missing",
+        "protocol_schema_mismatch",
+        "node_version_mismatch"
+      ]
+    },
+    "realModelOptInGuard": "PASS (exit 2 without HOST_SDK_EVAL_REAL_OPT_IN=1)",
+    "closeoutCodeStage": {
+      "changedFiles": 116,
+      "nodeTestFiles": 69,
+      "nodeTests": 461,
+      "nodePass": 460,
+      "nodeFail": 0,
+      "nodeSkip": 1,
+      "frontendTestFiles": 1,
+      "frontendTests": 7,
+      "frontendPass": 7,
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "gateChain": "29/29 PASS (arch-cycles/quality:arch SKIPPED domain-disjoint; report-only perf/ear pre-existing red)"
+    },
+    "static": {
+      "boundary": "kernel 75 / adapters 41 / host 35, 0 violations",
+      "lintLedger": "PASS (181 actual / 116 entries; warnings 2371 unchanged)",
+      "knip": "PASS (351 keys)",
+      "codeSize": "PASS (73 files / 70766 lines)",
+      "trackedConsistency": "PASS (5174 refs)"
+    },
+    "docsCheck": "PASS (working 709 registered; clean commit tree 708/690)",
+    "finalCloseout": {
+      "ok": true,
+      "exitCode": 0,
+      "gateChain": "30/30 PASS including optional eval:host-sdk:gate",
+      "testChanged": {
+        "changedFiles": 119,
+        "nodeTestFiles": 61,
+        "nodeTests": 415,
+        "nodePass": 414,
+        "nodeFail": 0,
+        "nodeSkip": 1,
+        "frontendTestFiles": 1,
+        "frontendTests": 7,
+        "frontendPass": 7
+      },
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "archCycles": "SKIPPED domain-disjoint (honestly marked)",
+      "qualityArch": "SKIPPED domain-disjoint (honestly marked)",
+      "evalGate": "PASS (7 scenarios, success=100%, tokens=69, costCNY=0, p95≈63ms)",
+      "log": "acceptance/eval-1-host-sdk-2026-12-15/CLOSEOUT-FINAL.log.gz"
+    }
+  },
+  "baselineBinding": {
+    "sourceCommit": "c7026bec4223e97d3d60a3afa6f113dc62635ce0",
+    "node": "v24.16.0",
+    "protocolVersion": 1,
+    "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+    "commitDriftPolicy": "warning only"
+  },
+  "pendingOwnerDecisions": [
+    "Q2 real model eval inclusion/cost cap (not run; opt-in guarded)"
+  ],
+  "limitations": [
+    "local deterministic mock suite latency baseline machine-local; 200% tolerance + 750ms floor",
+    "no real-model cost baseline (Q2 pending)",
+    "no cloud/HA/public network coverage",
+    "REL-1 and later packages not started",
+    "no publish/Aliyun operations",
+    "concurrent notes WIP untouched"
+  ],
+  "concurrentWipUntouched": true
+}

@@ -19,12 +19,12 @@
       "id": "EVAL-1-HOST-SDK-EVAL-GATE-2026-12-15",
       "path": "docs/eval-1-host-sdk-gate-2026-12-15.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "eval-1-host-sdk-eval-gate",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "IN_PROGRESS",
+      "phase": "DONE-VERIFIED",
       "tags": [
         "eval-1",
         "eval-gate",
@@ -34,7 +34,8 @@
         "governance"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 用户发令继续 EVAL-1：本地确定性 7 场景评估集 + 基线/阈值门（复用 OBS-1 指标/成本口径）+ 可选真实模型 opt-in（默认关闭）；不改 protocol v1 schema、0 新依赖、不启动 REL-1 等后续包。"
+      "notes": "2026-12-15 用户发令继续 EVAL-1：本地确定性 7 场景评估集 + 基线/阈值门（复用 OBS-1 指标/成本口径）+ 可选真实模型 opt-in（默认关闭、未运行）；HK-01 3/3、closeout 29/29 PASS；代码 638902c8f；不改 protocol v1 schema/0 新依赖/不启动 REL-1 等后续包；并发 notes WIP 未提交。",
+      "lastVerifiedAt": "2026-12-15"
     },
     {
       "id": "OBS-1-OBSERVABILITY-AUDIT-FOUNDATION-2026-12-15",
@@ -115,7 +116,7 @@
         "plan"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。"
+      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。 2026-12-15 EVAL-1 已收口（代码 638902c8f）；REL-1 等后续包未启动。"
     },
     {
       "id": "NEXT-PHASE-E2E-PROMPT-2026-11-20",

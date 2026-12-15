@@ -2,7 +2,7 @@
 
 - **工作包**：`EVAL-1-HOST-SDK-EVAL-GATE-2026-12-15`
 - **输入**：用户发令「把 `docs/host-sdk-post-1.0-optimization-plan-2026-12-15.md` 的 P0–P3 依次推完；OBS-1 已收口，现在继续 EVAL-1」；定义与验收见规划 §P0 EVAL-1（依赖 OBS-1 指标/成本口径）。
-- **状态**：`in_progress`（实现与定向验证完成；待 closeout 收口回写）
+- **状态**：`completed`（代码 `638902c8f` + 本收口提交；`DONE-VERIFIED`）
 - **范围**：可重复的发布前评估集（7 个本地确定性场景：协议握手 / 任务流 / 工具回调 / 审批 / 取消 / 重连 / 恢复）+ 可选真实模型小样本（默认关闭、须显式 opt-in）；记录成功率/延迟/输入输出 token/成本（复用 OBS-1 `normalizeUsage`/`latencyStats`/schema v1 snapshot）；基线 JSON + 阈值门（成功/延迟/token/成本/绑定校验）；接入发布前检查脚本与 closeout 可选项（`npm run closeout -- --gate eval:host-sdk:gate`，不替代既有必跑门）。
 - **非目标**：不启动 REL-1 及后续包；不改 protocol v1 冻结 schema；不新增依赖（Q11 默认不加）；不改 OBS-1 已冻结行为/审计真相；不发布/不建独立仓/不操作阿里云；不默认调用真实模型；并发 notes WIP 不提交。
 
@@ -39,6 +39,8 @@
 - 定向回归：`obs-1-observability`、`kernel-protocol-loopback/host-tools/cutover`、`host-sdk-h1..h5` 等全绿。
 - 边界/静态门：`gate:kernel-boundaries` 0 违规；`quality:lint:ledger`（无新增 warnings）、`quality:knip:check`、`gate:code-size`、`gate:tracked-consistency`、`gate:checkjs`、`docs:check` PASS；`closeout` 全绿。
 - 治理回写：plan/roadmap/handoff/audit、registry/readings、impact-map、证据；代码与收口 commit 分离；并发 notes WIP 不提交。
+
+**验收结果（2026-12-15）**：HK-01 `test/host-sdk-eval.test.mjs` **3/3**；本地 suite/gate `node scripts/host-sdk-eval.mjs --gate` PASS（7 scenarios / success=100% / tokens=69 / costCNY=0 / p95≈60ms；summary 与 OBS-1 snapshot 一致；红样本全拒）；真实模型 `--include-real` 无 opt-in exit 2（未运行）。定向回归：closeout `test:changed` nodeTests=69（461 tests：460 pass / 0 fail / 1 skip）+ 前端 7/7，含 obs-1、kernel-protocol-loopback/host-tools/cutover、host-sdk-h1..h5；post-h9 11 文件 187 项 PASS。边界 75/41/35 0 违规；lint ledger 181/116 warnings 2371 未涨；knip 351；code-size 73/70766；tracked-consistency 5174；`docs:check` 工作树 709 registered（clean 提交树 708/690）PASS；`closeout` 29/29 PASS（`gate:arch-cycles`/`quality:arch` 域不相交 SKIPPED 如实标注；report-only perf/ear 既有红）。收口文档定稿后最终 `npm run closeout -- --gate eval:host-sdk:gate` **30/30 PASS（exit 0）**：changed=119 / nodeTests=61（415 tests：414 pass / 0 fail / 1 skip）+ 前端 7/7；`eval:host-sdk:gate` PASS（7 场景/100%/69 tokens/0 cost/p95≈63ms）；`gate:arch-cycles`/`quality:arch` 域不相交 SKIPPED 如实标注。证据 `acceptance/eval-1-host-sdk-2026-12-15/`（EVAL-REPORT/EVAL-GATE-RESULT/EVIDENCE/CLOSEOUT-*.log.gz）。
 
 ## 4. 待 owner 拍板的点（不阻塞本轮本地 EVAL-1）
 

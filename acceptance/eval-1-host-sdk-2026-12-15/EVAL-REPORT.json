@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "kind": "host-sdk-eval-report",
+  "generatedAt": "2026-12-15T10:52:52.238Z",
+  "mode": "local",
+  "binding": {
+    "sourceCommit": "638902c8f184e648064be4966dee9a6632df52e6",
+    "node": "v24.16.0",
+    "protocolVersion": 1,
+    "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483"
+  },
+  "scenarios": [
+    {
+      "id": "protocol_handshake",
+      "ok": true,
+      "durationMs": 2,
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "totalTokens": 0,
+        "costCNY": 0
+      },
+      "details": {
+        "features": 16,
+        "ports": 7
+      }
+    },
+    {
+      "id": "task_flow",
+      "ok": true,
+      "durationMs": 23,
+      "usage": {
+        "inputTokens": 4,
+        "outputTokens": 2,
+        "totalTokens": 6,
+        "costCNY": 0
+      },
+      "details": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "tool_callback",
+      "ok": true,
+      "durationMs": 45,
+      "usage": {
+        "inputTokens": 14,
+        "outputTokens": 5,
+        "totalTokens": 19,
+        "costCNY": 0
+      },
+      "details": {
+        "toolDurationMs": 5
+      }
+    },
+    {
+      "id": "approval_flow",
+      "ok": true,
+      "durationMs": 59,
+      "usage": {
+        "inputTokens": 14,
+        "outputTokens": 5,
+        "totalTokens": 19,
+        "costCNY": 0
+      },
+      "details": {
+        "status": "approved",
+        "pendingCount": 1
+      }
+    },
+    {
+      "id": "cancel_flow",
+      "ok": true,
+      "durationMs": 32,
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "totalTokens": 0,
+        "costCNY": 0
+      },
+      "details": {
+        "status": "cancelled"
+      }
+    },
+    {
+      "id": "reconnect_flow",
+      "ok": true,
+      "durationMs": 44,
+      "usage": {
+        "inputTokens": 14,
+        "outputTokens": 5,
+        "totalTokens": 19,
+        "costCNY": 0
+      },
+      "details": {
+        "reconnectAttempts": 1
+      }
+    },
+    {
+      "id": "resume_flow",
+      "ok": true,
+      "durationMs": 18,
+      "usage": {
+        "inputTokens": 4,
+        "outputTokens": 2,
+        "totalTokens": 6,
+        "costCNY": 0
+      },
+      "details": {
+        "resumedFrom": "eval-task-flow"
+      }
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "successRatePct": 100,
+    "usage": {
+      "inputTokens": 50,
+      "outputTokens": 19,
+      "totalTokens": 69,
+      "costCNY": 0,
+      "callsWithUsage": 5
+    },
+    "latencyMs": {
+      "count": 7,
+      "avgMs": 31.857,
+      "p95Ms": 59,
+      "maxMs": 59
+    },
+    "observabilitySchemaVersion": 1,
+    "healthy": true,
+    "alerts": []
+  },
+  "observability": {
+    "schemaVersion": 1,
+    "service": "host-sdk-eval",
+    "generatedAt": "2026-12-15T10:52:52.238Z",
+    "uptimeMs": 389,
+    "thresholds": {
+      "minSamples": 5,
+      "taskFailureRatePct": 10,
+      "toolFailureRatePct": 25,
+      "sseReconnectRatePct": 25,
+      "taskP95Ms": 30000,
+      "maxInflightTasks": 50
+    },
+    "counts": {
+      "tasks": {
+        "started": 7,
+        "finished": 7,
+        "inflight": 0,
+        "completed": 7,
+        "failed": 0,
+        "cancelled": 0,
+        "other": 0
+      },
+      "tools": {
+        "started": 0,
+        "finished": 0,
+        "inflight": 0,
+        "ok": 0,
+        "failed": 0,
+        "byErrorCode": {}
+      },
+      "approvals": {
+        "requested": 0,
+        "resolved": 0,
+        "approved": 0,
+        "denied": 0,
+        "expired": 0,
+        "cancelled": 0,
+        "other": 0
+      },
+      "sse": {
+        "connections": 0,
+        "active": 0,
+        "disconnects": 0,
+        "reconnects": 1
+      }
+    },
+    "latencyMs": {
+      "task": {
+        "count": 7,
+        "avgMs": 31.857,
+        "p95Ms": 59,
+        "maxMs": 59
+      },
+      "tool": {
+        "count": 0,
+        "avgMs": 0,
+        "p95Ms": 0,
+        "maxMs": 0
+      },
+      "approval": {
+        "count": 0,
+        "avgMs": 0,
+        "p95Ms": 0,
+        "maxMs": 0
+      }
+    },
+    "usage": {
+      "inputTokens": 50,
+      "outputTokens": 19,
+      "totalTokens": 69,
+      "costCNY": 0,
+      "callsWithUsage": 5
+    },
+    "tasks": {
+      "recent": [
+        {
+          "taskId": "eval:protocol_handshake",
+          "traceId": "trace_eval:protocol_handshake",
+          "status": "completed",
+          "startedAt": "2026-12-15T10:52:52.004Z",
+          "finishedAt": "2026-12-15T10:52:52.006Z",
+          "durationMs": 2,
+          "steps": null,
+          "usage": null,
+          "sse": {
+            "connections": 0,
+            "reconnects": 0,
+            "disconnects": 0
+          },
+          "toolCalls": [],
+          "approvals": []
+        },
+        {
+          "taskId": "eval:task_flow",
+          "traceId": "trace_eval:task_flow",
+          "status": "completed",
+          "startedAt": "2026-12-15T10:52:52.006Z",
+          "finishedAt": "2026-12-15T10:52:52.029Z",
+          "durationMs": 23,
+          "steps": null,
+          "usage": {
+            "inputTokens": 4,
+            "outputTokens": 2,
+            "totalTokens": 6,
+            "costCNY": 0
+          },
+          "sse": {
+            "connections": 0,
+            "reconnects": 0,
+            "disconnects": 0
+          },
+          "toolCalls": [],
+          "approvals": []
+        },
+        {
+          "taskId": "eval:tool_callback",
+          "traceId": "trace_eval:tool_callback",
+          "status": "completed",
+          "startedAt": "2026-12-15T10:52:52.029Z",
+          "finishedAt": "2026-12-15T10:52:52.074Z",
+          "durationMs": 45,
+          "steps": null,
+          "usage": {
+            "inputTokens": 14,
+            "outputTokens": 5,
+            "totalTokens": 19,
+            "costCNY": 0
+          },
+          "sse": {
+            "connections": 0,
+            "reconnects": 0,
+            "disconnects": 0
+          },
+          "toolCalls": [],
+          "approvals": []
+        },
+        {
+          "taskId": "eval:approval_flow",
+          "traceId": "trace_eval:approval_flow",
+          "status": "completed",
+          "startedAt": "2026-12-15T10:52:52.074Z",
+          "finishedAt": "2026-12-15T10:52:52.133Z",
+          "durationMs": 59,
+          "steps": null,
+          "usage": {
+            "inputTokens": 14,
+            "outputTokens": 5,
+            "totalTokens": 19,
+            "costCNY": 0
+          },
+          "sse": {
+            "connections": 0,
+            "reconnects": 0,
+            "disconnects": 0
+          },
+          "toolCalls": [],
+          "approvals": []
+        },
+        {
+          "taskId": "eval:cancel_flow",
+          "traceId": "trace_eval:cancel_flow",
+          "status": "completed",
+          "startedAt": "2026-12-15T10:52:52.133Z",
+          "finishedAt": "2026-12-15T10:52:52.165Z",
+          "durationMs": 32,
+          "steps": null,
+          "usage": null,
+          "sse": {
+            "connections": 0,
+            "reconnects": 0,
+            "disconnects": 0
+          },
+          "toolCalls": [],
+          "approvals": []
+        },
+        {
+          "taskId": "eval:reconnect_flow",
+          "traceId": "trace_eval:reconnect_flow",
+          "status": "completed",
+          "startedAt": "2026-12-15T10:52:52.165Z",
+          "finishedAt": "2026-12-15T10:52:52.209Z",
+          "durationMs": 44,
+          "steps": null,
+          "usage": {
+            "inputTokens": 14,
+            "outputTokens": 5,
+            "totalTokens": 19,
+            "costCNY": 0
+          },
+          "sse": {
+            "connections": 0,
+            "reconnects": 1,
+            "disconnects": 0
+          },
+          "toolCalls": [],
+          "approvals": []
+        },
+        {
+          "taskId": "eval:resume_flow",
+          "traceId": "trace_eval:resume_flow",
+          "status": "completed",
+          "startedAt": "2026-12-15T10:52:52.209Z",
+          "finishedAt": "2026-12-15T10:52:52.227Z",
+          "durationMs": 18,
+          "steps": null,
+          "usage": {
+            "inputTokens": 4,
+            "outputTokens": 2,
+            "totalTokens": 6,
+            "costCNY": 0
+          },
+          "sse": {
+            "connections": 0,
+            "reconnects": 0,
+            "disconnects": 0
+          },
+          "toolCalls": [],
+          "approvals": []
+        }
+      ]
+    },
+    "writeErrors": 0,
+    "healthy": true,
+    "alerts": []
+  },
+  "ok": true
+}
