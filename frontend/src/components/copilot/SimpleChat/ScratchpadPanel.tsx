@@ -11,6 +11,7 @@
 // ============================================================
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
+import { ErrorNotice, LoadingBlock } from '@/components/ui/controls/Status';
 // BLOCK-254 P6 — 速记图片批注：复用既有批注宿主（旁路表 + 唯一落库通道）
 import { AnnotatableImagePane } from '@/components/annotations/AnnotatableImagePane';
 import { dispatchPetriEvent, petriEvents } from '@/lib/events';
@@ -173,17 +174,10 @@ export function ScratchpadPanel({ onClose, onQuote, projectId = null, api }: Scr
         </div>
       )}
       <div className="sc-slash-list">
-        {loading && entries.length === 0 && <div className="sc-slash-empty">正在读取速记…</div>}
+        {loading && entries.length === 0 && <LoadingBlock label="正在读取速记…" />}
         {!loading && error && (
-          <div className="sc-slash-empty" data-testid="sc-scratch-error">
-            {error}
-            <button
-              type="button"
-              className="sc-scratch-retry"
-              onClick={() => void load(query.trim())}
-            >
-              重试
-            </button>
+          <div data-testid="sc-scratch-error">
+            <ErrorNotice message={error} onRetry={() => void load(query.trim())} />
           </div>
         )}
         {!loading && !error && entries.length === 0 && (

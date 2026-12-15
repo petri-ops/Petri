@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-15T00:24:17.014Z",
+  "generatedAt": "2026-12-15T01:45:05.744Z",
   "ledger": "docs/ui-productization-audit.md",
-  "sections": 541,
-  "uniqueIds": 532,
+  "sections": 542,
+  "uniqueIds": 533,
   "counts": {
-    "verified": 485,
-    "blocked": 18,
-    "live-missing": 25,
-    "closed": 13
+    "blocked": 17,
+    "verified": 494,
+    "live-missing": 15,
+    "closed": 16
   },
-  "debt": 43,
+  "debt": 32,
   "liveMissing": [
     {
       "id": "UI-723",
@@ -52,44 +52,14 @@
       "title": "MCP 服务货架治理状态（**RW-02 d 档改判 2026-10-30：契约/类型完成、UI 控件未交付——改判为待交付登记，非已交付未验证**（2026-10-20 **in"
     },
     {
-      "id": "UI-730",
-      "deps": [],
-      "title": "模型接口面板清理——识图角色退役 + 向量配置迁知识空间（2026-11-26 **in_progress**；代码完成，实机待 owner 重试）"
-    },
-    {
-      "id": "UI-732",
-      "deps": [],
-      "title": "生成参数意图化——意图预设 + 任务感知自动参数（2026-11-26 **in_progress（行为面交付 + owner 终裁在案 msg_4639d2fea3a9 / ms"
-    },
-    {
       "id": "UI-734",
       "deps": [],
       "title": "摘要浮卡左缘灰线清理（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
     },
     {
-      "id": "UI-735",
-      "deps": [],
-      "title": "三栏背景分区 B + 会话身份标识 A（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 实机确认）"
-    },
-    {
-      "id": "UI-736",
-      "deps": [],
-      "title": "composer 麦克风图标修正 + 与速记板位置对换（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
-    },
-    {
-      "id": "UI-737",
-      "deps": [],
-      "title": "优化提示词内联化 + model_output_empty 核真（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
-    },
-    {
       "id": "UI-738",
       "deps": [],
       "title": "设置页边框柔化 + 左右分区可拖拽调宽（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
-    },
-    {
-      "id": "UI-739",
-      "deps": [],
-      "title": "会话右键菜单三件——复制ID修复 + 导出会话新增/迁移（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
     },
     {
       "id": "UI-740",
@@ -107,21 +77,6 @@
       "title": "右栏四裁决落地（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
     },
     {
-      "id": "UI-743",
-      "deps": [],
-      "title": "恢复原生顶栏（2026-11-26 **in_progress**；代码+HMR 不适用需重启，观感待 owner 实机过目）"
-    },
-    {
-      "id": "UI-744",
-      "deps": [],
-      "title": "hiddenInset 融合式深色标题栏（2026-11-26 **in_progress**；代码完成需重启，观感待 owner 对照 Orca 过目）"
-    },
-    {
-      "id": "UI-745",
-      "deps": [],
-      "title": "红绿灯行为对齐 Orca——全屏/最大化隐藏、正常态恢复（2026-11-26 **in_progress**；代码完成需重启，观感待 owner 过目）"
-    },
-    {
       "id": "UI-746",
       "deps": [],
       "title": "方向纠正——恢复自绘顶层栏红绿灯 + 最大化隐藏（2026-11-26 **in_progress**；渲染层 HMR 即时生效）"
@@ -130,14 +85,15 @@
       "id": "UI-747",
       "deps": [],
       "title": "前端交互 Bug 修复与隐藏态轮询止血（item 99 / Wave 0C；2026-12-01 **in_progress**；代码+单测完成，观感待 owner 实机过目）"
-    },
-    {
-      "id": "UI-754",
-      "deps": [],
-      "title": "W9 前端体验与性能第一批（2026-12-08 **in_progress**；代码+单测完成，观感待 owner 实机过目）"
     }
   ],
   "blocked": [
+    {
+      "id": "UI-757",
+      "deps": [],
+      "external": true,
+      "title": "空/载/错/恢复态组件统一（UPG-P0-05；2026-12-15 **in_progress**；代码+单测+Golden Path 实机路由不破，逐组件状态视觉待过目）"
+    },
     {
       "id": "UI-725",
       "deps": [],
@@ -233,20 +189,6 @@
       "deps": [],
       "external": true,
       "title": "重操作确认提交失败留痕（2026-11-26 **in_progress**；代码完成，实机未验）"
-    },
-    {
-      "id": "UI-733",
-      "deps": [],
-      "external": true,
-      "title": "三栏分隔线统一（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
-    },
-    {
-      "id": "UI-755",
-      "deps": [
-        "UI-755"
-      ],
-      "external": false,
-      "title": "W10-04 欢迎页首跑路径断点修复（2026-12-09 **in_progress**；代码+单测完成，观感待 owner 实机过目）"
     }
   ],
   "unknown": [],

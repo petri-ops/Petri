@@ -14,6 +14,7 @@ import { unknownText } from '@/lib/unknownText';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { Icon } from '@/components/icons/Icon';
+import { EmptyState, ErrorNotice, LoadingBlock } from '@/components/ui/controls/Status';
 import {
   fetchLlmTranscriptRecord,
   listLlmTranscripts,
@@ -224,11 +225,11 @@ export function LlmTranscriptViewer({
       </header>
 
       <div className="llm-tr-body">
-        {!conversationId && <div className="llm-tr-state">当前无会话</div>}
-        {conversationId && error && <div className="llm-tr-error-banner">加载失败：{error}</div>}
-        {conversationId && entries === null && !error && <div className="llm-tr-state">加载中…</div>}
+        {!conversationId && <EmptyState title="当前无会话" />}
+        {conversationId && error && <ErrorNotice message={`加载失败：${error}`} />}
+        {conversationId && entries === null && !error && <LoadingBlock label="加载中…" />}
         {conversationId && entries !== null && sortedEntries.length === 0 && (
-          <div className="llm-tr-state">本会话暂无模型调用记录</div>
+          <EmptyState title="本会话暂无模型调用记录" />
         )}
         {conversationId && sortedEntries.map((entry) => {
             const expanded = expandedId === entry.id;
@@ -252,7 +253,7 @@ export function LlmTranscriptViewer({
                 </button>
                 {expanded && (
                   detailLoading && !detailCache[entry.id]
-                    ? <div className="llm-tr-state">加载详情…</div>
+                    ? <LoadingBlock label="加载详情…" />
                     : detailCache[entry.id]
                       ? <RecordDetail record={detailCache[entry.id]} />
                       : null

@@ -11042,6 +11042,31 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "upg-p0-05-product-convergence",
+      "note": "UPG-P0-05 产品主路径收敛：Golden Path 实测 flow（脚本网关+9223 离屏）+ 主界面收敛对账 + 挂账处置 + Status 四件套（空/载/错/恢复）与主路径接入；证据 acceptance/upgrade-2026-12-14/UPG-P0-05-*。",
+      "patterns": [
+        "scripts/upg-p0-05-*.mjs",
+        "test/upg-p0-05-product-convergence.test.mjs",
+        "acceptance/upgrade-2026-12-14/UPG-P0-05-*",
+        "acceptance/upgrade-2026-12-14/upg-p0-05-*",
+        "frontend/src/components/ui/controls/Status.tsx",
+        "frontend/src/components/ui/controls/StatusStates.test.tsx",
+        "frontend/src/pages/home.tsx",
+        "frontend/src/components/copilot/SimpleChat/GuardAckCard.tsx",
+        "frontend/src/components/copilot/LlmTranscriptViewer.tsx",
+        "frontend/src/components/copilot/SimpleChat/ScratchpadPanel.tsx",
+        "frontend/src/components/workspace-panels/ResultsLibrary.tsx",
+        "frontend/src/components/workspace-panels/ResultArtifactShell.tsx"
+      ],
+      "tests": [
+        "test/upg-p0-05-product-convergence.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

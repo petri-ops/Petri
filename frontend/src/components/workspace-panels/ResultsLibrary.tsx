@@ -1,5 +1,6 @@
 import React from 'react';
 import { Icon } from '@/components/icons/Icon';
+import { EmptyState } from '@/components/ui/controls/Status';
 import type { ToolJob } from '@/lib/project-types';
 import { formatRelativeTime } from '@/lib/format';
 import { projectExecutionAxis } from '@/lib/statusProjection';
@@ -51,9 +52,10 @@ export function ResultsLibrary({ jobs, onOpenJob }: ResultsLibraryProps): React.
         <Icon name="bar-chart" size={18} />
       </header>
       {sorted.length === 0 ? (
-        <div className={styles.resultsLibraryEmpty}>
-          这个项目还没有分析结果。从会话中运行分析，结果会出现在这里。
-        </div>
+        <EmptyState
+          title="暂无分析结果"
+          description="这个项目还没有分析结果。从会话中运行分析，结果会出现在这里。"
+        />
       ) : (
         <ul className={styles.resultsLibraryList}>
           {sorted.map((job) => {

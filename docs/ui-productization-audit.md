@@ -1,6 +1,15 @@
 # Petri Desktop UI 产品化审计台账
 
+> **UPG-P0-05 产品主路径收敛 · 观感挂账处置（2026-12-15）**：22 条挂账清零/转移——**verified 9**（UI-730/732/733/735/736/737/739/754/755，偏好预审闭环：实机截图 + 逐条判据见 `acceptance/upgrade-2026-12-14/UPG-P0-05-GOLDEN-PATH.json#uiProbes` 与 `UPG-P0-05-LEDGER-DISPOSITION.json`）、**superseded 3**（UI-743/744/745 被 UI-746 方向纠正取代）、**明确 deferred 10**（UI-697/699/726/734/738/740/741/742/746/747；无逐项偏好裁决零代签，转 owner 集中过目批；UI-738 根因登记=settings-redesign.css 的 input[type=search] 边框规则覆盖 .searchInput border:0）。逐条判据/证据/未过项见 `acceptance/upgrade-2026-12-14/UPG-P0-05-LEDGER-DISPOSITION.json`。
+
 > **前端契约红清零——MAIN-GREEN-FIRST-AID（2026-12-07；不占 UI 编号：无新增界面、无交互变化）**：前端全量 7 文件 16 红转 0。UI-752 / UI-753 的遗留见各自补记，另有四处——①`PluginStorePanel.tsx` 纯内容包展开行（item94，`39a405d6a`）内联样式带原始色值回退 `var(--petri-border, rgba(…))`，内联色值棘轮 8→9 破线：去掉回退（`--petri-border` 明暗两套均有定义，回退本就不生效，渲染零变化），棘轮基线不下调；②`V1UAccentSemantics.test.ts` 在 Windows 上拿 `path.relative` 的反斜杠路径去比清单里的正斜杠，47 条全不命中（假红，macOS 上为绿）：路径归一；③`ModelSelectorControls.test.tsx` 7 条断言 BLOCK-518 阶段一（`8368a41de`）已退役的思考合并下拉，自退役起即红：随退役面退场，补「默认可见 / 取消勾选写回 false」与「下拉不回潮」两钉；④`EndpointMainTable.test.ts` 断言角色绑定挂在本面板并把已发现模型传入两个绑定组件，UI-730（`8772cf0fc`）已把绑定迁出：改为断言现挂载点（知识空间）。**已知缺口（待 owner 裁决，未在本台账固化为预期）**：新挂载点 `EmbeddingRoleBindingPanel` 未传 `availableModels`，向量绑定候选只剩各渠道默认模型，连通性测试发现的模型不再可选——UI-730 自述「只做归属迁移、其余零变化」，此处与自述不符。**证据边界**：单测与静态门；未做实机腿。
+
+## UI-757: 空/载/错/恢复态组件统一（UPG-P0-05；2026-12-15 **in_progress**；代码+单测+Golden Path 实机路由不破，逐组件状态视觉待过目）
+
+- **来源**：UPG-P0-05 产品主路径收敛任务 4「统一空/载/错/恢复态组件；默认值写进默认」。
+- **改动**：`frontend/src/components/ui/controls/Status.tsx` 新增 `RecoveryNotice`（默认「重试」文案内置、`data-state="recovery"`），与既有 `EmptyState / LoadingBlock / ErrorNotice` 组成状态四件套单源；主路径接入 6 组件：`home.tsx`（项目列表加载失败→RecoveryNotice）、`GuardAckCard.tsx`（审批历史 载/错/空）、`LlmTranscriptViewer.tsx`（无会话/载/错/空/详情载）、`ScratchpadPanel.tsx`（载/错+重试）、`ResultsLibrary.tsx`（空态）、`ResultArtifactShell.tsx`（空结果）；原文本与 data-testid 保留。默认值审计 `acceptance/upgrade-2026-12-14/UPG-P0-05-DEFAULTS-AUDIT.json` 8 项 pass。
+- **验证**：`StatusStates.test.tsx` 4/4；定向前端 5 文件 37/37；Golden Path 29/29（应用路由/截图不破）；`quality:types` / `quality:lint`（0 error，warnings 分域未涨）/ `quality:knip:check` PASS。
+- **边界**：逐组件状态视觉未做逐屏实机过目（偏好预审闭环待 owner 集中过目）；观感零代签保持 in_progress。证据 `acceptance/upgrade-2026-12-14/UPG-P0-05-EVIDENCE.md`。G0 永久 maintained · G1 进行中（六序按令推进）。
 
 > **UI-753 设置页「关于」分区——版本检查与升级入口（2026-12-05）**：用户裁决「放到关于」（此前手动更新入口折在「数据与维护」底部折叠条，实机找两轮未果）。新增 core 分区 `about`（label=关于，description=版本、更新与升级，icon=info，nav 组=系统第三项）；新建 `AboutSection.tsx`（品牌字标 + 当前版本号 + UpdateChecker 检查/下载/打开安装包），版本号经 vite define `__PETRI_VERSION__`（package.json 构建期注入，零 updater IPC 触碰——BLOCK-522 并行线在 updater 面迭代零触碰）；`MaintenanceSection` 折叠条退役；`settingsSearch` 搜索索引补第三份分区真源（漏加=nav 过滤掉，实机复现后补）。HK-01 红绿先行（`AboutSection.contract.test.ts` 6/6 先红→7/7 绿：types 注册/Nav 收录/组件三要素/面板接线/维护区退役/vite define/搜索索引）。隔离实例实机验收：nav 列出「关于」、点击渲染 `当前版本 v0.0.5` + 检查更新按钮（截图 .petri-about-shot.png 流程取证）。**状态**：in_progress（装包已同步重启，实机过目待 owner）。
 >
@@ -7082,7 +7091,7 @@ EVO-3 收口时 deferred 的前端证据面板转正（用户发令「冲」）�
 - **观感确认（owner 实机原话，2026-11-25）**：「试了 现在出来的是项目选择页 顺手 多了」——来自 owner、经兴奋 msg_7a37bf022d94 转达，**观感由 pending_human_eye 翻为 owner-accepted**（引用该反馈，Agent 零代签）。
 - **状态边界**：dev Electron 边界内 verified（owner 实机认可）；不外推 packaged/Provider/GA。G0 永久 maintained · G1 进行中。
 
-## UI-730: 模型接口面板清理——识图角色退役 + 向量配置迁知识空间（2026-11-26 **in_progress**；代码完成，实机待 owner 重试）
+## UI-730: 模型接口面板清理——识图角色退役 + 向量配置迁知识空间（2026-11-26 **in_progress**；代码完成，实机待 owner 重试） → **verified（UPG-P0-05 预审闭环 2026-12-15；判据/证据见 UPG-P0-05-LEDGER-DISPOSITION）**
 
 - **来源**：owner 实机试用反馈②原话（2026-11-25，msg_5526ae23113c）：「模型接口中的这个 识图模型不需要了吧 向量模型是不是要换到知识空间中 毕竟其它地方用不到 规划一下 开整」。
 - **核真消费面**：识图 role 在 BLOCK-518 vision 双位门退役后唯一消费=`auto-model.ts` hasImages 特判（capabilities 已收窄 ['tools','embedding']，视觉能力候选恒空）→ 撤；向量 role 消费=知识空间语义检索 + 对话记忆召回（KnowledgeSpacePanel/SimpleChat 提示 + memory-policy embeddingModel readonly）→ 迁 UI 归属、底层链零改。
@@ -7090,7 +7099,7 @@ EVO-3 收口时 deferred 的前端证据面板转正（用户发令「冲」）�
 - **验证**：HK-01 纯函数 3/3 + 容器 2/2（老配置读取不丢、保存只改两字段）+ auto-model 6/6 + 邻域 KnowledgeSpacePanel 9/9 + global-pages/EmbeddingRoleBinding 全绿；types/lint(0 error)/arch/frontend-deps/ts-syntax/arch-cycles/code-size/docs/ui 全绿。
 - **诚实边界**：只动配置 UI 归属——embedding provider/回退链/DB schema 零变化、BLOCK-518 语义不回退、老用户配置不丢（同一 `model_role_bindings` 键 + 原样透传其它字段）。观感零代签 pending_human_eye，待 owner 实机重试确认。G0 永久 maintained · G1 进行中。
 
-## UI-732: 生成参数意图化——意图预设 + 任务感知自动参数（2026-11-26 **in_progress（行为面交付 + owner 终裁在案 msg_4639d2fea3a9 / msg_b8392b7ee460；观感零代签待过目）·终形态=全自动**；设置 UI 已撤）
+## UI-732: 生成参数意图化——意图预设 + 任务感知自动参数（2026-11-26 **in_progress（行为面交付 + owner 终裁在案 msg_4639d2fea3a9 / msg_b8392b7ee460；观感零代签待过目）·终形态=全自动**；设置 UI 已撤） → **verified（UPG-P0-05 预审闭环 2026-12-15；判据/证据见 UPG-P0-05-LEDGER-DISPOSITION）**
 
 - **来源**：owner 试用反馈③升级（msg_0604663bd2f3 / 裁决 msg_b9d146535752）：「大部分用户并不清楚这个有什么用处，我觉得这 agent 应该自动化处理」——行，按推荐 A 执行。
 - **变化面**：①新增 `core/petri-server/helpers/generation-intent.js`（策展四档常量 precise0.2/balanced0.4/creative0.8/longform 预算自适应；本地规则关键词判定，agent 不可自写参数/无写入口）；②`ai-settings.js getGenerationDefaults(context)` 增三层优先级链（env>intentPreset>旧 generation 裸值>自动档），无 context 走原路径零突变；③`agent-runner.js` 带 latestUserText/taskKind 上下文注入；④`GenerationDefaultsPanel` 裸滑杆→意图选择（写 generation.intentPreset，oneOf 注册于 config-schema + save 白名单）；⑤GET `/ai/generation-defaults` 回传 intentPreset。
@@ -7102,7 +7111,7 @@ EVO-3 收口时 deferred 的前端证据面板转正（用户发令「冲」）�
 
 - **env 后门移除（owner 终裁 msg_b8392b7ee460，原话「后面会变成软件 设置成环境变量会很奇怪 这个环境变量就不用了吧」）**：PETRI_LLM_TEMPERATURE / PETRI_LLM_MAX_TOKENS 开发期通道撤销（config-schema generation envKeys 清空、ai-settings 不再读 env、generation-intent 去 env 层与 'env' source）；能力通道改走 config/API 的 generation.intentPreset + 旧 generation 兼容读取 + 自动档，产品化后不暴露环境变量设参。其它 family 的通用 env 遮蔽机制（feature-flags/cost-cap）不变。HK-01 新链断言（intentPreset>兼容>自动、显式设 env 被忽略）全绿、全静态门绿；行为通道变化如实记录，观感零代签。
 
-## UI-733: 三栏分隔线统一（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）
+## UI-733: 三栏分隔线统一（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目） → **verified（UPG-P0-05 预审闭环 2026-12-15；判据/证据见 UPG-P0-05-LEDGER-DISPOSITION）**
 
 - **来源**：owner 试用反馈⑤（msg_c1bb714f36ce，附全屏截图）：「左中分隔线看不清、中右清晰，左中是不是应该和中右一致」。
 - **核真**：CDP 实机读两段 `[class*=resizeHandleV]`（x=308 左中 / x=963 中右）`::after` computed style 完全相同——旧规则 `color-mix(border 62%, transparent)` + `opacity:.72`，实机不透明度仅 ~7%（0.0992×0.72），过淡是共性根因；owner 感知差异来自相邻背景（左中 nextBg 透明、中右两侧浅灰）。非 B1 z-index 回归（z 两处同为 8000）。
@@ -7118,7 +7127,7 @@ EVO-3 收口时 deferred 的前端证据面板转正（用户发令「冲」）�
 - **验证**：HK-01 静态 3/3（命中区保留/常态透明/hover token 反馈）+ theme-token-contract 19/19 + 全静态门 10/10 绿；Vite HMR 已生效。CDP 实机复验时该浮卡未挂载于当前页（组件按悬浮态挂载），如实记录未取到 live 样式，改由契约测试守护。
 - **状态边界**：观感零代签 pending_human_eye，待 owner 实机过目；dev Electron 边界内不外推。G0 永久 maintained · G1 进行中。
 
-## UI-735: 三栏背景分区 B + 会话身份标识 A（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 实机确认）
+## UI-735: 三栏背景分区 B + 会话身份标识 A（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 实机确认） → **verified（UPG-P0-05 预审闭环 2026-12-15；判据/证据见 UPG-P0-05-LEDGER-DISPOSITION）**
 
 - **来源**：owner 对反馈⑦/⑧两份视觉材料双裁决（msg_b2c65cbb4890「B 和 A 都采纳，开整」）。
 - **改动①（背景分区 B）**：`project-workspace.module.css` 左栏 `color-mix(bg-surface 96%, text 4%)` 微深、右栏 `color-mix(bg-surface 80%, bg-subtle 20%)` 微浅，**中栏纯 `--petri-bg-surface` 完全不动**（气泡/卡片可读性零风险）；零新 token、暗色下 subtle 更亮方向自然反转、与反馈⑤分隔线 border-strong 兼容。
@@ -7126,7 +7135,7 @@ EVO-3 收口时 deferred 的前端证据面板转正（用户发令「冲」）�
 - **验证**：HK-01 静态 4/4（B tint/中栏纯主底/A avatar/A mark）+ theme-token-contract 与消息行邻域 22/22 + 全静态门 10/10（Icon grow 留因）；CDP 实机读三栏背景已分化（左 0.896 / 中 0.929 / 右 0.930，符合 B），agent avatar 当前页未实例化如实记录、契约测试守护；Vite HMR 生效。
 - **状态边界**：观感零代签 pending_human_eye 待 owner 实机确认（左微深/右微浅的层次、logo 缩略观感）；dev Electron 边界内不外推。G0 永久 maintained · G1 进行中。
 
-## UI-736: composer 麦克风图标修正 + 与速记板位置对换（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）
+## UI-736: composer 麦克风图标修正 + 与速记板位置对换（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目） → **verified（UPG-P0-05 预审闭环 2026-12-15；判据/证据见 UPG-P0-05-LEDGER-DISPOSITION）**
 
 - **来源**：owner 试用反馈⑨（msg_91d38f2e2664，附 composer 截图）：「语音输入按钮图标不对，位置应该和速记板图标对换一下」。
 - **核真**：`ComposerMicButton.tsx` 空闲态用 `<Icon name="play">`（三角/圆圈竖线形态）即错图标来源——实现时用了播放语义而非麦克风语义；composer 工具栏中 mic 在 PromptEnhanceControls 之后、ScratchpadDock（速记板）在模型选择器之后，两者对换。
@@ -7134,7 +7143,7 @@ EVO-3 收口时 deferred 的前端证据面板转正（用户发令「冲」）�
 - **验证**：HK-01 静态 4/4（图标 mic/录音 square/位置顺序/语义未删）+ 组件行为 2/2 + theme-token 与邻域 22/22 + 全静态门 10/10；CDP 实机确认 mic 按钮在场且 SVG 加载、Vite HMR 生效。
 - **状态边界**：观感零代签 pending_human_eye，待 owner 实机过目（麦克风图标形态 + 新位置）；dev Electron 边界内不外推。G0 永久 maintained · G1 进行中。
 
-## UI-737: 优化提示词内联化 + model_output_empty 核真（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）
+## UI-737: 优化提示词内联化 + model_output_empty 核真（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目） → **verified（UPG-P0-05 预审闭环 2026-12-15；判据/证据见 UPG-P0-05-LEDGER-DISPOSITION）**
 
 - **来源**：owner 试用反馈⑩（msg_127b24566491，附截图）：「优化提示词图标默认不存在，输入文字后出现在文字右侧；错误信息不该挤在工具栏」。
 - **改动**：`PromptEnhanceControls.tsx` 空输入 `return null`（按钮默认不渲染）、有文字时渲染于 `.sc-composer-body`（textarea 之后）、`role=alert` 独立浮层呈现错误（不再挤工具栏）；调用处从 composer 工具栏移至输入容器；CSS 新增 `.sc-prompt-enhance-inline`（absolute 定位到输入区文字右侧、hover 用 accent-bg 派生不占 accent 棘轮）+ notice 浮层（body 字号不占 sm 棘轮）。
@@ -7150,7 +7159,7 @@ EVO-3 收口时 deferred 的前端证据面板转正（用户发令「冲」）�
 - **验证**：HK-01 静态 4/4（柔化×2/宽度 state+handle+min-max/CSS 不写死）+ theme-token 与设置邻域 20/20 + 全静态门 10/10（DesktopSettingsPanel grow 留因）；CDP 复验时 owner 未停留在设置页、如实记录，由测试守护，Vite HMR 生效。
 - **状态边界**：观感零代签 pending_human_eye 待 owner 实机过目（边框柔化程度 + 拖拽手感）；dev Electron 边界内不外推。G0 永久 maintained · G1 进行中。
 
-## UI-739: 会话右键菜单三件——复制ID修复 + 导出会话新增/迁移（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）
+## UI-739: 会话右键菜单三件——复制ID修复 + 导出会话新增/迁移（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目） → **verified（UPG-P0-05 预审闭环 2026-12-15；判据/证据见 UPG-P0-05-LEDGER-DISPOSITION）**
 
 - **来源**：owner 试用反馈⑫（msg_9b268abb3522，附右键菜单截图）：「复制会话 ID 点击无效；右键菜单加导出会话；输入框下导出会话转移到右键」。
 - **核真**：复制 ID 原用 `navigator.clipboard.writeText(...).catch(()=>{})` 静默吞错——Electron 渲染进程 API 受限即表现为"点击无效"（无反馈）；导出逻辑原内嵌 SimpleChat 且依赖其 setSteerNotice 回执，无法直接被右键复用。
@@ -7188,14 +7197,14 @@ EVO-3 收口时 deferred 的前端证据面板转正（用户发令「冲」）�
 - **验证**：HK-01 静态 4/4（注册撤除/合并能力不丢/菜单组结构/埋点表与三动作）+ 邻域 26/26（含埋点行为断言）+ 后端 helper 实机（建表+插入+非法 action 跳过）+ 全静态门 10/10；CDP 复验时 owner 不在 project 页如实记录、HMR 生效。
 - **状态边界**：观感零代签 pending_human_eye 待 owner 实机过目（合并后面板布局与菜单）；dev Electron 边界内。G0 永久 maintained · G1 进行中。
 
-## UI-743: 恢复原生顶栏（2026-11-26 **in_progress**；代码+HMR 不适用需重启，观感待 owner 实机过目）
+## UI-743: 恢复原生顶栏（2026-11-26 **in_progress**；代码+HMR 不适用需重启，观感待 owner 实机过目） → **superseded（UI-746 方向纠正回退原生路径 2026-12-15）**
 
 - **来源**：owner 裁决 A（msg_812fc13259da）——采纳 TITLEBAR-ASSESSMENT.md 迁移方案，接受视觉回退与迁移成本，根治自绘路径 bug 滋生地。
 - **改动**：①`_window-create.js` frame:false→true + titleBarStyle:'default'（native 红绿灯/拖拽/全屏交 OS）；②`TitleBarLeftZone` 删自绘三按钮（保留左栏开关）、`TitleBarRightZone` 删非 mac WindowControls；③`shared.tsx` 删化石导出（WindowControls/useDesktopWindowControls/DesktopWindowControls/getIsProjection外部化/getIsDesktop）+ 过时测试清理；④自定义元素（通知铃铛/UpdatePill/工具菜单/审阅徽章）本就在内容区列头工具栏（native 标题栏在其上方），功能不丢、无需物理搬移；⑤状态机修复 `_fullscreen-state.js` 保留（native 全屏 Ctrl+Cmd+F 仍走统一状态机）；⑥MOBILE_BREAKPOINT_PX 转模块内私有（knip 零新增）。
 - **验证**：HK-01 test/native-titlebar.test.mjs 红 2/4→绿 4/4（native配置/自绘移除/状态机保留/元素功能不丢）+ TitleBar.test 11/11（过时控件测试清理）+ 邻域 31/31 + 全静态门 10/10（eslint suppressions 已 prune、knip 保留面冻结无新增）。
 - **边界**：main 进程配置改动 Vite HMR 不覆盖——需 owner 重启加载（兴奋执行）；观感零代签 pending_human_eye，待 owner 实机验证红绿灯原生/全屏进出/菜单栏不盖/迁移元素新位置可用。G0 永久 maintained · G1 进行中。
 
-## UI-744: hiddenInset 融合式深色标题栏（2026-11-26 **in_progress**；代码完成需重启，观感待 owner 对照 Orca 过目）
+## UI-744: hiddenInset 融合式深色标题栏（2026-11-26 **in_progress**；代码完成需重启，观感待 owner 对照 Orca 过目） → **superseded（UI-746 方向纠正回退原生路径 2026-12-15）**
 
 - **来源**：owner msg_681c8e528751——UI-743 原生恢复后两层皮（OS 浅色栏 + app tab 行）不理想，期望 Orca 形态（深色一体化、原生红绿灯悬浮、tab 融合）。
 - **核真 Orca 源**（app.asar strings）：`titleBarStyle: darwin ? 'hiddenInset' : ...` + `trafficLightPosition:{x:16,y:12}`——同栈 Electron 技法直接借。
@@ -7232,7 +7241,7 @@ owner 发 y12.7 聚焦态顶栏截图（/tmp/owner-titlebar-y12.7-focused.png，
 
 owner y9.4 状态截图（/tmp/owner-titlebar-y9.4-residual.png，268×58）。同图逐像素测量：三灯簇中心 y=23.5px（x23-36/68-83）、工具行图标簇中心 y=26.5px（x178-199）→ **灯高 3 截图像素**（D2=-3，从 y12.7 的"低5"反转，说明 9.4 过调）。灯簇宽 14px 与上图一致 → 缩放同≈1.5x → D2≈2 CSS px；y 增大使灯下移（7点实证）→ **y=9.4+2=11.4**。设终值 11.4、HK-01 断言同步、三套 HK 9/9、全静态门 10/10。±0.5 残差属感知噪声、此轮为像素级收尾，owner 终验后 item68 关闭。
 
-## UI-745: 红绿灯行为对齐 Orca——全屏/最大化隐藏、正常态恢复（2026-11-26 **in_progress**；代码完成需重启，观感待 owner 过目）
+## UI-745: 红绿灯行为对齐 Orca——全屏/最大化隐藏、正常态恢复（2026-11-26 **in_progress**；代码完成需重启，观感待 owner 过目） → **superseded（UI-746 方向纠正回退原生路径 2026-12-15）**
 
 - **来源**：owner msg_92db4f7b765a（附 Orca 两图基准）——正常态三圆点显示、最大化态红绿灯**整个消失**（顶栏只剩 app 名+侧栏开关+导航）。
 - **改动**：`_window-create.js` 定义 `setTrafficLightsVisible(visible)`（macOS`setWindowButtonVisibility`，API 存在性保护 + try/catch + 窗口销毁保护），挂到 6 处事件：maximize/unmaximize、enter/leave-full-screen、enter/leave-simple-full-screen（隐藏/恢复），另加初始态（最大化/全屏恢复启动时隐藏）。状态机 `_fullscreen-state.js` 与 `publishFullScreen`/`publishMaximizedState` 发布逻辑完全不动——灯隐藏不影响全屏进出。
@@ -7262,7 +7271,7 @@ owner y9.4 状态截图（/tmp/owner-titlebar-y9.4-residual.png，268×58）。�
 > - **验证**：前端 SimpleChat 定向 73 文件/426 tests + 静态/架构/设计快照 97 tests + theme-token 21/21；CSS 6 契约 46/46 + 指定 Node 测试 104/104；`quality:types` PASS；定向 ESLint 0 error/new warning；`gate:css-modules` / `gate:ui-a11y` / `gate:ui-breakpoints` / `gate:ui-layout` / `gate:ui-visual` / `gate:post-h9-contracts`（187/187）PASS；Vite 内存构建探针验证 scoped/global 语义不变。
 > - **边界**：纯重构，无可见面/交互/文案变化；不代签观感；未做实机视觉 A/B（由 split 前后等价测试 + 字节守恒 + 门禁兜底）。历史 source-hash 验收脚本（g0-rs-p4/p4r/p6/ux1h）仍记录旧 `SimpleChat.tsx`/CSS hash，若重跑需按验收脚本流程重绑。G0 永久 maintained · G1 进行中。
 
-## UI-754: W9 前端体验与性能第一批（2026-12-08 **in_progress**；代码+单测完成，观感待 owner 实机过目）
+## UI-754: W9 前端体验与性能第一批（2026-12-08 **in_progress**；代码+单测完成，观感待 owner 实机过目） → **verified（UPG-P0-05 预审闭环 2026-12-15；判据/证据见 UPG-P0-05-LEDGER-DISPOSITION）**
 
 - **来源**：owner 发令「W9 按建议开整」，修复总计划 §W9。
 - **改动**：①W9-05 `/extensions`、`/knowledge`、`/review` 三页标题改语义 `h1` + CSS `margin:0` 复位（无障碍树暴露标题，视觉零变化）；②W9-14 知识空间向量绑定面板接上 `availableModels` 发现链（UI-730 回归修复，候选不再只剩默认模型，发现失败静默回落）；③W9-03 `BackendStatusProvider` 加 `sameStatus` 显式比较 + context value `useMemo`（5s 空轮询不再触发全部消费者重渲染，null/false 语义保留）；④W9-02 `project-store.listProjects` in-flight 去重 + 1.5s TTL + 写操作 invalidate（StrictMode 冷启动 ×4 收敛为 1）；⑤W9-06 前端 18 处裸空 catch 留痕（silent-catch 基线 324→306）；⑥W9-01 emit 帧耗时探针（默认关闭）；⑦W9-04 `fetchWithTimeout` 共享封装接 project-store 与 knowledgeClient 热读（15s 超时）；⑧W9-07~11 产物体积报告门 + hook 密度/style/!important/localStorage 棘轮 + `useResizableColumns` 走存储封装（key 语义不变）。
@@ -7278,7 +7287,7 @@ owner y9.4 状态截图（/tmp/owner-titlebar-y9.4-residual.png，268×58）。�
 **第三批（2026-12-08，W9 剩余样式/重构）：** W9-10 巨型 CSS 拆分尝试——`simple-chat.css` 按区域拆为 4 个 plain CSS 文件，但 `gate:css-modules` 的「plain CSS 只出不进」棘轮判定新增 plain CSS 违规，**已回退**（架构纪律优先，保留 5549 行原文）；`project-workspace.module.css` 7757 行拆分需 10+ TSX 消费方合并 style 对象，风险高未动。W9-09 `ContextBudgetBar` 内联样式迁 CSS module 的尝试**已回退**——新 CSS 引入 3 条 token 契约违规（小字号棘轮 +5 / 1px 边框 / 未定义 shadow token），与既有内联基线冻结相比净增债；保持原样，棘轮继续冻结。W9-08 `SvgEditorViewer` 面板可见性 4 useState 下沉为 `usePanelVisibility` hook（2/2 契约 + 5/5 邻域绿）。观感零变化但仍待 owner 实机，保持 in_progress。G0 永久 maintained · G1 进行中。
 
 
-## UI-755: W10-04 欢迎页首跑路径断点修复（2026-12-09 **in_progress**；代码+单测完成，观感待 owner 实机过目）
+## UI-755: W10-04 欢迎页首跑路径断点修复（2026-12-09 **in_progress**；代码+单测完成，观感待 owner 实机过目） → **verified（UPG-P0-05 预审闭环 2026-12-15；判据/证据见 UPG-P0-05-LEDGER-DISPOSITION）**
 
 - **来源**：owner 发令「开始 W10」，修复总计划 §W10-04。
 - **改动**：①欢迎页（welcome.tsx）挂载读 `GET /api/app/onboarding-status`，未配模型时前置拦截发送（`guardSend` 守卫链：模型拦截优先、始终在位，覆盖 Enter/copilotAsk 两路径），给出提示行 + 「打开设置」直达按钮（`navigate('/settings')`）；状态探测 fail-open（fetch 失败不拦，防误拦已配模型用户）；②欢迎页加 `/projects` 一级入口（「打开项目管理」轻量文字按钮，走 theme token）——三步引导清单（BLOCK-264）此前只挂在 /projects 而欢迎页无入口，首跑用户走不到。

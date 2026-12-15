@@ -1,0 +1,43 @@
+{
+  "kind": "upg-p0-05-ledger-disposition",
+  "date": "2026-12-15",
+  "scope": ["UI-754", "UI-755", "UI-697", "UI-699", "UI-730", "UI-726", "UI-732", "UI-733", "UI-734", "UI-735", "UI-736", "UI-737", "UI-738", "UI-739", "UI-740", "UI-741", "UI-742", "UI-743", "UI-744", "UI-745", "UI-746", "UI-747"],
+  "preferenceStandard": {
+    "source": "docs/user-preferences-codification.md（2026-11-20 用户定稿）+ 各条 owner 原始反馈原话",
+    "quotes": ["简单文字少，布局和谐", "文字精简、默认收敛、不占空间、列宽克制", "动作语义明确、可溯源", "信息获取类入口给右键/只读可见面", "把重复设置写进默认"]
+  },
+  "evidence": {
+    "goldenPath": "acceptance/upgrade-2026-12-14/UPG-P0-05-GOLDEN-PATH.json",
+    "screenshotsDir": "acceptance/upgrade-2026-12-14/upg-p0-05-golden-path/",
+    "liveProbes": "UPG-P0-05-GOLDEN-PATH.json#uiProbes"
+  },
+  "verified": [
+    { "id": "UI-733", "criteria": ["两处分隔线 ::after computed 背景色一致", "opacity=1 可见", "截图两条分隔线观感一致"], "standard": "owner 原话「左中分隔线看不清、中右清晰，左中是不是应该和中右一致」+ 审美通则", "result": "pass", "evidence": "uiProbes.ui733_ui735_ui736_ui746_workspace.handles（两处 bg 相同/opacity 1）+ 04-final-result.webp" },
+    { "id": "UI-735", "criteria": ["左栏/中栏/右栏背景分区（左微深、中纯主底、右微浅）", "agent 头像为 petri 自有 SVG mark", "截图三栏层级和谐"], "standard": "owner 原话「B 和 A 都采纳，开整」+ 审美通则", "result": "pass", "evidence": "uiProbes...columns + avatar + 04-final-result.webp" },
+    { "id": "UI-736", "criteria": ["mic 按钮 aria-label=麦克风输入 且有 SVG 图标", "DOM 顺序位于速记板之后（对换）"], "standard": "owner 原话「语音输入按钮图标不对，位置应该和速记板图标对换一下」", "result": "pass", "evidence": "uiProbes...mic（aria/hasSvg/order=mic_after_pad）+ 04-final-result.webp" },
+    { "id": "UI-737", "criteria": ["空输入时优化按钮不渲染（默认收敛）", "输入文字后内联出现在输入区右侧", "清空输入后再次隐藏"], "standard": "owner 原话「优化提示词图标默认不存在，输入文字后出现在文字右侧；错误信息不该挤在工具栏」+ 默认收敛", "result": "pass（错误 alert 浮层腿=组件契约测试 3/3，非实机注入）", "evidence": "uiProbes.ui737_prompt_enhance + 10-prompt-enhance-inline.webp" },
+    { "id": "UI-739", "criteria": ["右键菜单含 复制会话 ID / 复制会话信息（JSON）/ 导出会话", "点击复制后出现「✓ 已复制会话 ID」反馈", "菜单 z-index=10000", "输入框下旧导出入口已撤（main 内导出会话匹配 0）"], "standard": "owner 原话「复制会话 ID 点击无效；右键菜单加导出会话；输入框下导出会话转移到右键」", "result": "pass", "evidence": "uiProbes.ui739_context_menu + 11-context-menu.webp" },
+    { "id": "UI-755", "criteria": ["未配模型发送被前置拦截并给原因", "「打开设置」直达 /settings", "欢迎页「打开项目管理」入口在场", "首启身份揭示可点「开始使用」关闭"], "standard": "W10-04 修复目标 + 「动作语义明确、默认收敛」", "result": "pass", "evidence": "S1_* 断言 + 01/01b/02 截图" },
+    { "id": "UI-754", "criteria": ["/extensions /knowledge /review 标题为语义 h1", "/knowledge 向量绑定面板在场且候选 3 项（availableModels 发现链）", "三页截图文字少、布局和谐"], "standard": "W9-05 无障碍语义 + 审美通则", "result": "pass", "evidence": "uiProbes.ui754_* + 06/07/08 截图" },
+    { "id": "UI-730", "criteria": ["/knowledge 顶部向量绑定面板在场（data-testid=knowledge-embedding-binding）", "候选下拉 3 项（发现链可用，覆盖 UI-754②）", "识图 role 退役/配置迁出由既有单测覆盖"], "standard": "owner 原话「识图模型不需要了吧 向量模型是不是要换到知识空间中」", "result": "pass（识图退役=组单测面，非实机）", "evidence": "uiProbes.ui754_knowledge + 06-knowledge.webp" },
+    { "id": "UI-732", "criteria": ["设置页无默认偏好/意图/生成参数 UI（hasIntentSettingsUi=false）", "Golden Path 在默认设置下自动跑通（未手工设参）"], "standard": "owner 终裁「自动化处理，设置中不要出现」+ 默认收敛", "result": "pass（自动档行为经 Golden Path 实测；模型输出质量不保证）", "evidence": "uiProbes.ui738_settings.hasIntentSettingsUi + GOLDEN-PATH.json 全链" }
+  ],
+  "superseded": [
+    { "id": "UI-743", "reason": "被 UI-746 方向纠正取代：原生标题栏路径已回退，自绘顶层栏为现行形态" },
+    { "id": "UI-744", "reason": "被 UI-746 方向纠正取代：hiddenInset 原生路径已回退" },
+    { "id": "UI-745", "reason": "被 UI-746 方向纠正取代：原生 setWindowButtonVisibility 路径已回退" }
+  ],
+  "deferred": [
+    { "id": "UI-697", "reason": "机械腿 5/5 已过（W11-01 复核）；剩余观感项无逐项偏好裁决 → 明确 deferred，转 owner 集中过目批" },
+    { "id": "UI-699", "reason": "会话行 cv live 腿已过；结果库行 UI 态不可达 + 长列表观感待 owner → 明确 deferred" },
+    { "id": "UI-726", "reason": "纯诊断面（无呈现面）；A1 HK-01 5/5，失败注入实机腿未做 → 明确 deferred" },
+    { "id": "UI-734", "reason": "组件按悬浮态挂载，9223 离屏态未挂载无法取 live 样式；静态 3/3 + 主题契约通过 → 明确 deferred" },
+    { "id": "UI-738", "reason": "backBtn border 0 / 拖拽 264→324 实机 PASS；但 searchInput computed borderTopWidth=0.625px（settings-redesign.css 的 input[type=search] 规则仍生效，与 .searchInput border:0 声明冲突）→ 呈现与自述不符，明确 deferred（根因登记）" },
+    { "id": "UI-740", "reason": "代码+单测完成；工具菜单分组观感未实机逐项过目 → 明确 deferred" },
+    { "id": "UI-741", "reason": "联网开关热生效/契约铁律 HK 6/6；实机勾选与长链行为复测待 owner → 明确 deferred" },
+    { "id": "UI-742", "reason": "右栏四裁决代码完成；合并后面板布局观感待 owner → 明确 deferred" },
+    { "id": "UI-746", "reason": "正常态自绘红绿灯三按钮实机在场可见；最大化隐藏由契约测试 4/4 覆盖（离屏窗未切最大化）→ 明确 deferred，待 owner 对照两图终验" },
+    { "id": "UI-747", "reason": "HK-01 43/43 + types 绿；SSH 面板展开/新建任务预选观感待 owner 实机 → 明确 deferred" }
+  ],
+  "summary": { "total": 22, "verified": 9, "superseded": 3, "deferred": 10, "remainingInProgressBacklog": 10 }
+}

@@ -106,7 +106,7 @@
 
 > **收口（2026-12-15）**：①**巨型文件**：5 个主文件全部 ≤1,000 行——project-workspace.module.css 7,758→**21**（@import 桶 + 15 个 partial，最大 685）、simple-chat.css 5,572→**16**（+11 partial，最大 668）、tools-executor.js 2,106→**966**（+4 模块）、SimpleChat.tsx 1,876→**915**（+7 模块）、loop-orchestrator.js 1,684→**963**（+5 模块）；`gate:code-size` 台账 74→72、超预算总行 86,917→**70,762（-18.6%）**，新模块全部 ≤700、未新入 L0；全仓总行 322,798→324,333（+0.48%，模块边界/装配/兼容导出所致，如实并报）；CSS 字节守恒 178,691/136,413 B、Vite 探针语义不变，`gate:css-modules` 增「白名单根 family partial」放行（根级新增 plain CSS 仍红）。②**helpers**：顶层 **232→60**（172 文件入 24 新域目录 + 1 并入 remote-execution；26 子目录）；`isPlainObject` 24 份本地定义收编 std 单源、`atomic-file` 7 本地写 + 6 消费者收编 std（shared-backend 留薄 re-export）；`sanitize*`/`resolveDataDir` 因域语义/回落差异不并（留因）。③**工具契约**：124 未增未删、模型 schema/prompt 未变；新增 sidecar 分层 **golden-core 53 / domain-pack 69 / compat-legacy 2** + pack 归属（core 77 / RS 18 / model3d 12 / computer 9 / media 4 / svg 2 / godot 2）；删除候选 2 条（`generate_methods`、`verify_state`）ownerDecision=pending，**不代删**；按需加载扩展登记 owner 裁决。④**依赖**：只读评估 60 行（26 同 major / 26 大版本 / 18 包 / 8 wanted=current），0 升级、0 lockfile 变更。⑤**验证**：`closeout` **28/28 阻塞门全绿**（test:changed node 5,370：5,345 pass/0 fail/25 skip；前端 192 文件/1,285 tests；code-size/helpers-placement/css-modules/knip/lint ledger/types/post-h9 187/187/asset-weight 全 PASS）；c53 快照随真源重算 68/68（同消 HEAD 存量漂移）；UI-756 纯重构零视觉变化不占台账段、证据债 43 不变；18 项 WIP 零触碰；触发面既有陈旧/环境项（block67 token、block70 bind、R1d npm-cli、P4R bio-pack skip 等）随批修正并留痕。证据=`acceptance/upgrade-2026-12-14/UPG-P0-04-EVIDENCE.md`（+TOOL-TRIAGE / DEPS-EVALUATION / AFTER）。
 
-#### UPG-P0-05 产品主路径收敛（M）
+#### UPG-P0-05 产品主路径收敛（M；✅ 2026-12-15 已收口 · 证据 `acceptance/upgrade-2026-12-14/`）
 - **目标**：用户在 5 分钟内走通 Golden Path；入口与挂账收敛。
 - **任务**：
   1. 定义并实测 Golden Path：安装/首启 → 模型配置 → 项目/任务 → 目标 → 执行 → 审批 → 产物 → 审计/复现；产出可重复的本地实测 flow（9223 离屏/无窗纪律）与 `time-to-first-verified-result` 计时。
@@ -115,6 +115,8 @@
   4. 统一空/载/错/恢复态组件；默认值写进默认（用户偏好 canonical）。
 - **验收**：Golden Path flow allPass + 截图/JSON 证据；TTFR < 5 分钟；挂账清单清零/转移；UI 台账同步；docs:check / ui:audit:check PASS。
 - **体量**：M；**依赖**：UPG-P0-01（Golden Path 基线定义）。
+
+> **收口（2026-12-15）**：①**Golden Path**：`scripts/upg-p0-05-golden-path.mjs` + 脚本网关 + UI 探针，隔离临时数据/隔离后端/Vite/9223 离屏 Electron；8 阶段 allPass **29/29**，TTFR **4.74s < 5 分钟**，13 张离屏截图 + JSON 证据；真实走通 审批（动态防护 memory→放行一次）/ 工具 / 产物 sha256 / task_events+trajectory 审计复现。②**主界面收敛**：`UPG-P0-05-MAINPATH-CONVERGENCE.json` 覆盖全部 canonical 入口；Golden Path 五主面（对话/任务工作台/产物查看器/评审/设置）；主面外 4 入口 ownerDecision=pending（保留现状建议，未改导航/未翻既有裁决）。③**挂账处置**：22 条=verified 9（UI-730/732/733/735/736/737/739/754/755，偏好预审闭环实机判据+截图）/ superseded 3（UI-743/744/745 被 UI-746 取代）/ 明确 deferred 10（UI-697/699/726/734/738/740/741/742/746/747，零代签转 owner 集中过目）；UI 台账证据债 43→**31**。④**状态组件**：`Status.tsx` 新增 `RecoveryNotice`（空/载/错/恢复四件套单源）+ 6 个主路径组件接入；默认值审计 8 项全 pass（accessMode full / thinking standard / generation auto / 无 env 后门等；除模型配置外零手设）。⑤**验证**：HK-01 `test/upg-p0-05-product-convergence.test.mjs` 6/6；文档/台账门禁见证据文件；0 新依赖；18 项未跟踪 WIP 零触碰。证据=`acceptance/upgrade-2026-12-14/UPG-P0-05-EVIDENCE.md`。
 
 ### P1 Agent 内核深化（5–10 周）
 
@@ -201,7 +203,7 @@
 
 **建议首发 UPG-P0-01（基线仪表 + 审核小账，S）**：先把尺子立起来、把 3 项审核小账清零、把分支对齐，再进入 P0-02/03/04/05。之后按 P0 → P1 → P2 逐包发令。
 
-> **UPG-P0-01 已于 2026-12-14 同会话收口**；**UPG-P0-02 已于 2026-12-15 收口**（指令 156,716→59,770 字符；HK-01 6/6）；**UPG-P0-03 已于 2026-12-15 收口**（acceptance 340.78→44.68MiB / repo-eligible 48.22MiB）；**UPG-P0-04 已于 2026-12-15 收口**（Top 5 巨型文件 7,758/5,572/2,106/1,876/1,684→21/16/966/915/963；helpers 232→60；工具契约 124 分层 53/69/2 不代删；closeout 28/28；证据 `acceptance/upgrade-2026-12-14/UPG-P0-04-EVIDENCE.md`）。**下一包 UPG-P0-05 产品主路径收敛（M）待发令。**
+> **UPG-P0-01 已于 2026-12-14 同会话收口**；**UPG-P0-02 已于 2026-12-15 收口**（指令 156,716→59,770 字符；HK-01 6/6）；**UPG-P0-03 已于 2026-12-15 收口**（acceptance 340.78→44.68MiB / repo-eligible 48.22MiB）；**UPG-P0-04 已于 2026-12-15 收口**（Top 5 巨型文件 7,758/5,572/2,106/1,876/1,684→21/16/966/915/963；helpers 232→60；工具契约 124 分层 53/69/2 不代删；closeout 28/28；证据 `acceptance/upgrade-2026-12-14/UPG-P0-04-EVIDENCE.md`）。**UPG-P0-05 已于 2026-12-15 收口**（Golden Path 8 阶段 allPass 29/29、TTFR 4.74s；挂账 22 条 verified 9/superseded 3/deferred 10；证据 `acceptance/upgrade-2026-12-14/UPG-P0-05-EVIDENCE.md`）。**下一包 UPG-P1-01 Harness v2（L）待发令。**
 
 ---
 

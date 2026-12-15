@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
+import { EmptyState, ErrorNotice, LoadingBlock } from '@/components/ui/controls/Status';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 
 /**
@@ -439,18 +440,13 @@ export function GuardAckHistoryPanel(): React.ReactElement {
   const { records, loading, error, reload } = useGuardAckHistory(true);
 
   if (loading && records.length === 0) {
-    return <p className="sc-guard-history__empty">审批记录加载中…</p>;
+    return <LoadingBlock label="审批记录加载中…" />;
   }
   if (error) {
-    return (
-      <p className="sc-guard-history__empty">
-        审批记录加载失败：{error}
-        <button type="button" className="sc-guard-history__retry" onClick={reload}>重试</button>
-      </p>
-    );
+    return <ErrorNotice message={`审批记录加载失败：${error}`} onRetry={reload} />;
   }
   if (records.length === 0) {
-    return <p className="sc-guard-history__empty">暂无审批记录——Agent 命中动态防护且你确认放行后，裁定会留痕在此。</p>;
+    return <EmptyState title="暂无审批记录" description="Agent 命中动态防护且你确认放行后，裁定会留痕在此。" />;
   }
   return (
     <div className="sc-guard-history" data-testid="guard-history">

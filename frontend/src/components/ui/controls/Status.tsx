@@ -81,3 +81,30 @@ export function LoadingBlock({ label = '加载中…' }: { label?: string }): Re
     </div>
   );
 }
+
+/** 恢复态：失败/中断后的可恢复入口（默认重试文案内置，调用方不重复写形态）。 */
+export function RecoveryNotice({
+  title,
+  description,
+  actionLabel = '重试',
+  onAction,
+}: {
+  title: ReactNode;
+  description?: ReactNode;
+  actionLabel?: string;
+  onAction?: () => void;
+}): React.ReactElement {
+  return (
+    <div className={styles.wrapper} role="alert" data-state="recovery">
+      <div className={styles.title}>{title}</div>
+      {description ? <p className={styles.description}>{description}</p> : null}
+      {onAction ? (
+        <div className={styles.actions}>
+          <button type="button" className={styles.retryBtn} onClick={onAction}>
+            {actionLabel}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}

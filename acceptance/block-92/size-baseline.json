@@ -53,9 +53,9 @@
       "path": "frontend/src/components/workspace-panels/ResultArtifactShell.tsx",
       "wave": "B",
       "module": "W-04",
-      "lines": 1343,
-      "bytes": 61009,
-      "sha256": "db7b8a1db467c17c99908f1ff74c712b3c44aeac518361f2dd44b923286888b5"
+      "lines": 1341,
+      "bytes": 61033,
+      "sha256": "e680a629be889821a00e9ab3af764c54ae77de4ecb04e1bb2c6d91ed1b297418"
     },
     {
       "path": "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.tsx",
@@ -86,8 +86,8 @@
       "wave": "B",
       "module": "W-02",
       "lines": 758,
-      "bytes": 33726,
-      "sha256": "fbdc51af6c570110da2b45674235877b7f61497e67584115c21f5ac755d713d2"
+      "bytes": 33683,
+      "sha256": "aa1ae39cb09c8b4820f880e88782d45aa9b2e345d543d50c910c25e3dacc658d"
     },
     {
       "path": "frontend/src/components/desktop/WorkingTreeReview/useWorkingTreeReview.ts",
@@ -578,7 +578,7 @@
       "sha256": "5c02d801453c7bb063eb77588cf684b20dba1c7fff3b8afa37e16a1953a47532"
     }
   ],
-  "total": 70762,
+  "total": 70760,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

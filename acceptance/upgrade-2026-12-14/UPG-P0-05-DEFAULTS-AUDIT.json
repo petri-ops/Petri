@@ -1,0 +1,86 @@
+{
+  "kind": "upg-p0-05-defaults-audit",
+  "date": "2026-12-15",
+  "rule": "用户偏好 canonical「把重复设置写进默认」（软件写定）：默认值放单源默认处，不要求用户每次手设；旧配置保留显式选择。",
+  "goldenPathManualSteps": [
+    {
+      "step": "安装/首启",
+      "manual": "点「开始使用」关闭身份揭示（首启一次）",
+      "defaultDriven": false
+    },
+    {
+      "step": "模型配置",
+      "manual": "配置模型渠道/密钥（Golden Path 唯一必做配置）",
+      "defaultDriven": false
+    },
+    {
+      "step": "项目/任务",
+      "manual": "选择/创建项目后输入目标发送",
+      "defaultDriven": true
+    },
+    {
+      "step": "目标/执行/审批/产物/审计",
+      "manual": "仅在动态防护审批卡点一次「放行一次」",
+      "defaultDriven": true
+    }
+  ],
+  "defaults": [
+    {
+      "id": "access-mode",
+      "default": "full",
+      "source": "frontend/src/components/copilot/SimpleChat/hooks/useModelAccessMenus.ts:72",
+      "evidence": "Golden Path 发送未切换档位（截图 04-final-result.png 显示「完全访问」）",
+      "status": "pass"
+    },
+    {
+      "id": "thinking-level",
+      "default": "standard",
+      "source": "frontend/src/components/copilot/thinkingLevel.ts:24",
+      "evidence": "Golden Path 未手工设置思考档位",
+      "status": "pass"
+    },
+    {
+      "id": "generation-intent",
+      "default": "auto → balanced(0.4) 兜底，无设置 UI",
+      "source": "core/petri-server/helpers/agent/generation-intent.js",
+      "evidence": "uiProbes.ui738_settings.hasIntentSettingsUi=false + Golden Path 默认设置跑通",
+      "status": "pass"
+    },
+    {
+      "id": "generation-env-backdoor",
+      "default": "已移除（无 PETRI_LLM_TEMPERATURE/MAX_TOKENS 通道）",
+      "source": "UI-732 env 终裁记录",
+      "evidence": "既有契约测试",
+      "status": "pass"
+    },
+    {
+      "id": "chat-model-preset",
+      "default": "active_chat_model_id 指向首个预设；用户显式配置后以配置为准",
+      "source": "core/petri-server/helpers/ai-settings.js",
+      "evidence": "onboarding-status 未配=false → 配置后=true（Golden Path S1/S2）",
+      "status": "pass"
+    },
+    {
+      "id": "landing-route",
+      "default": "/（ welcome 对话面，composer 常驻）",
+      "source": "frontend/src/App.tsx",
+      "evidence": "Golden Path S1 welcome+composer 可见",
+      "status": "pass"
+    },
+    {
+      "id": "project-autoselect",
+      "default": "不自动选中（用户裁决 UI-373：冷启动不预设工作区；仅 ?project= 预选）",
+      "source": "frontend/src/pages/welcome.tsx",
+      "evidence": "既有裁决保留，未改默认",
+      "status": "pass"
+    },
+    {
+      "id": "state-component-defaults",
+      "default": "LoadingBlock 默认「加载中…」；ErrorNotice 默认「重试」；RecoveryNotice 默认「重试」",
+      "source": "frontend/src/components/ui/controls/Status.tsx",
+      "evidence": "frontend StatusStates.test.tsx 4/4（默认文案内置）",
+      "status": "pass"
+    }
+  ],
+  "conclusion": "Golden Path 除模型配置（与首启一次点击）外零手设；状态组件默认文案内置；未改任何既有用户默认裁决；本包未新增手工设置。"
+}

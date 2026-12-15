@@ -6,7 +6,7 @@ import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react'
 import { Icon } from '@/components/icons/Icon';
 import type { Project, ToolJob } from '@/lib/project-types';
 import { getApiPrefix, getToken } from '@/lib/authClient';
-import { ErrorNotice } from '@/components/ui/controls/Status';
+import { EmptyState, ErrorNotice } from '@/components/ui/controls/Status';
 import { findCatalogTool, useToolCatalog } from '@/lib/tool-catalog';
 import { buildPreviewTable } from '@/lib/file-preview/buildPreviewTable';
 import { Lightbox } from '@/components/ui/Lightbox';
@@ -1335,9 +1335,7 @@ export function ResultArtifactShell({
 function EmptyAnalysisResult(): React.ReactElement {
   return (
     <div className="rv-empty">
-      <Icon name="bar-chart" size={40} />
-      <p>暂无分析结果</p>
-      <span>在对话中发起分析后，结果会显示在这里</span>
+      <EmptyState icon={<Icon name="bar-chart" size={40} />} title="暂无分析结果" description="在对话中发起分析后，结果会显示在这里" />
     </div>
   );
 }

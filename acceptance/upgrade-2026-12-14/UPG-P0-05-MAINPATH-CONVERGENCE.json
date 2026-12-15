@@ -1,0 +1,195 @@
+{
+  "kind": "upg-p0-05-mainpath-convergence",
+  "date": "2026-12-15",
+  "source": {
+    "registry": "scripts/ui-design-entry-registry.mjs",
+    "routes": "frontend/src/App.tsx",
+    "rail": "frontend/src/components/desktop/AppRail.tsx + LeftPanel.tsx QuickActions"
+  },
+  "goldenSurfaces": [
+    {
+      "id": "chat",
+      "label": "对话",
+      "entries": [
+        "welcome",
+        "project-workspace"
+      ],
+      "aliases": [
+        "review-dock"
+      ],
+      "note": "欢迎页首问 + 项目工作区 chat 主面"
+    },
+    {
+      "id": "workbench",
+      "label": "任务工作台",
+      "entries": [
+        "project-workspace"
+      ],
+      "aliases": [],
+      "note": "工作区/右栏任务面板（jobs/工作区）"
+    },
+    {
+      "id": "artifact-viewer",
+      "label": "产物查看器",
+      "entries": [
+        "project-workspace",
+        "legacy-results"
+      ],
+      "aliases": [],
+      "note": "工作区 result 子态 + 文件/结果查看器；旧独立结果页已回落工作区"
+    },
+    {
+      "id": "review",
+      "label": "评审",
+      "entries": [
+        "review"
+      ],
+      "aliases": [
+        "review-dock"
+      ],
+      "note": "审阅主区 + 右栏 review dock 同 canonical"
+    },
+    {
+      "id": "settings",
+      "label": "设置",
+      "entries": [
+        "settings"
+      ],
+      "aliases": [
+        "/settings?section="
+      ],
+      "note": "设备级设置独立页"
+    }
+  ],
+  "canonicalEntriesMappedToGoldenPath": [
+    {
+      "id": "welcome",
+      "path": "/",
+      "label": "对话"
+    },
+    {
+      "id": "settings",
+      "path": "/settings",
+      "label": "设置"
+    },
+    {
+      "id": "review",
+      "path": "/review",
+      "label": "评审"
+    },
+    {
+      "id": "project-workspace",
+      "path": "/project/:projectId/*",
+      "label": "对话"
+    },
+    {
+      "id": "legacy-results",
+      "path": "/project/:projectId/results",
+      "label": "产物查看器"
+    }
+  ],
+  "outsideGoldenPath": [
+    {
+      "id": "projects",
+      "path": "/projects",
+      "clicks": 2,
+      "ownerDecision": "pending",
+      "candidate": "keep",
+      "recommendation": "保留现状（已无左栏入口，命令面板可达）；不入 Golden Path 五面",
+      "existingRuling": "U-01 cancelled（不新增左栏入口）"
+    },
+    {
+      "id": "extensions",
+      "path": "/extensions",
+      "clicks": 1,
+      "ownerDecision": "pending",
+      "candidate": "merge-or-hide",
+      "recommendation": "保留现状；如要收敛，后续把设备级能力收进设置/命令面板（需 owner 裁决，不翻 BLOCK-156 扩展中心单入口裁决）",
+      "existingRuling": "BLOCK-156 扩展中心四货架单入口"
+    },
+    {
+      "id": "knowledge",
+      "path": "/knowledge",
+      "clicks": 1,
+      "ownerDecision": "pending",
+      "candidate": "keep",
+      "recommendation": "保留现状（全局支撑面）；如要收敛需 owner 裁决",
+      "existingRuling": "无"
+    },
+    {
+      "id": "overview",
+      "path": "/overview",
+      "clicks": 1,
+      "ownerDecision": "pending",
+      "candidate": "keep",
+      "recommendation": "保留现状（item 88 已裁决升一级导航；不翻既有裁决）",
+      "existingRuling": "item 88 项目总览升一级导航"
+    }
+  ],
+  "infrastructureEntries": [
+    {
+      "id": "fallback-main",
+      "path": "*",
+      "kind": "fallback",
+      "note": "主窗兜底 → /"
+    }
+  ],
+  "aliases": [
+    {
+      "path": "/skills",
+      "canonical": "/extensions",
+      "reason": "BLOCK-156 重定向到领域技能货架；深链收藏保底"
+    },
+    {
+      "path": "/plugins",
+      "canonical": "/extensions",
+      "reason": "BLOCK-156 重定向到领域插件货架；深链收藏保底"
+    },
+    {
+      "path": "/extensions?tab=domain-skills",
+      "canonical": "/extensions",
+      "reason": "扩展中心货架深链（技能 slash 命令）"
+    },
+    {
+      "path": "/extensions?tab=domain-plugins",
+      "canonical": "/extensions",
+      "reason": "扩展中心货架深链（命令面板 + 工作区「插件」入口）"
+    },
+    {
+      "path": "/extensions?tab=mcp",
+      "canonical": "/extensions",
+      "reason": "扩展中心货架深链（命令面板）"
+    },
+    {
+      "path": "/settings?section=",
+      "canonical": "/settings",
+      "reason": "设置分区深链（SETTINGS_SECTIONS 10 节，前缀匹配）"
+    },
+    {
+      "path": "/projects?create=ssh",
+      "canonical": "/projects",
+      "reason": "左栏 SSH 建项深链查询变体（openSshCreateInHome）"
+    }
+  ],
+  "surfaceAliases": [
+    {
+      "id": "review-dock",
+      "canonical": "/review",
+      "host": "右栏 workSurface tab `review`",
+      "note": "lib/workSurface/registry.ts:60 + RightPanel.tsx:311-315 共用 ReviewMode 组件；是否物理收敛为单一宿主属 U-06，未裁决前不删任一承载"
+    }
+  ],
+  "navChangeThisPackage": "none（不改既有裁决、不删功能语义；其余入口合并/隐藏/延后须 owner 裁决）",
+  "coveredAllMainEntries": true,
+  "autoRailPrimaryEntries": [
+    "新建任务 → welcome",
+    "项目总览 → /overview（pending）",
+    "扩展 → /extensions（pending）",
+    "知识空间 → /knowledge（pending）",
+    "设置 → /settings（Golden Path 五面）"
+  ],
+  "userAction": {
+    "question": "主面之外四个入口是否收敛（合并/隐藏/延后）？",
+    "recommendation": "保留现状 — 它们不挡 Golden Path，且多数已有既有裁决；收敛属于破坏既有导航裁决，需 owner 明示。"
+  }
+}

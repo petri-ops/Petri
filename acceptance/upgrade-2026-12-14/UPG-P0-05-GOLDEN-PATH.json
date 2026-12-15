@@ -1,0 +1,480 @@
+{
+  "kind": "upg-p0-05-golden-path",
+  "classification": "deterministic_local_adapter_no_real_provider_claim",
+  "date": "2026-12-15",
+  "startedAt": "2026-12-15T01:39:31.877Z",
+  "finishedAt": "2026-12-15T01:39:49.208Z",
+  "totalMs": 17330,
+  "allPass": true,
+  "sourceCommit": "b458c800dd8467574fc95a0c2a33d0c575342f91",
+  "ttfr": {
+    "budgetMs": 300000,
+    "welcomeReadyAt": "2026-12-15T01:39:34.413Z",
+    "firstVerifiedResultAt": "2026-12-15T01:39:39.148Z",
+    "ms": 4735,
+    "seconds": 4.74,
+    "pass": true
+  },
+  "stages": [
+    {
+      "name": "1_首启",
+      "pass": true,
+      "at": "2026-12-15T01:39:34.413Z",
+      "msSinceStart": 2535,
+      "msSinceWelcome": 0,
+      "detail": "welcome + composer 可见"
+    },
+    {
+      "name": "1_首启_guard",
+      "pass": true,
+      "at": "2026-12-15T01:39:36.226Z",
+      "msSinceStart": 4348,
+      "msSinceWelcome": 1813,
+      "detail": "未配模型前置拦截 + 直达设置 + 项目管理入口"
+    },
+    {
+      "name": "2_模型配置",
+      "pass": true,
+      "at": "2026-12-15T01:39:36.235Z",
+      "msSinceStart": 4357,
+      "msSinceWelcome": 1822,
+      "detail": "model=openai-compatible/golden-stub-model → onboarding-status modelConfigured=true"
+    },
+    {
+      "name": "3_项目",
+      "pass": true,
+      "at": "2026-12-15T01:39:36.764Z",
+      "msSinceStart": 4886,
+      "msSinceWelcome": 2351,
+      "detail": "projectId=p_mxo1abal_si66"
+    },
+    {
+      "name": "4_目标",
+      "pass": true,
+      "at": "2026-12-15T01:39:37.176Z",
+      "msSinceStart": 5298,
+      "msSinceWelcome": 2763,
+      "detail": "goalId=goal_4261ac47-f8f6-492b-9451-a46413ce3750"
+    },
+    {
+      "name": "5_执行",
+      "pass": true,
+      "at": "2026-12-15T01:39:38.231Z",
+      "msSinceStart": 6353,
+      "msSinceWelcome": 3818,
+      "detail": "tool_call=workspace_write(.petri/MEMORY.md) → approval pending"
+    },
+    {
+      "name": "6_审批_待确认",
+      "pass": true,
+      "at": "2026-12-15T01:39:38.231Z",
+      "msSinceStart": 6353,
+      "msSinceWelcome": 3818,
+      "detail": "memory:.petri/memory.md"
+    },
+    {
+      "name": "6_审批",
+      "pass": true,
+      "at": "2026-12-15T01:39:39.145Z",
+      "msSinceStart": 7267,
+      "msSinceWelcome": 4732,
+      "detail": "approve once → guardKey=memory:.petri/memory.md"
+    },
+    {
+      "name": "7_产物",
+      "pass": true,
+      "at": "2026-12-15T01:39:39.487Z",
+      "msSinceStart": 7609,
+      "msSinceWelcome": 5074,
+      "detail": "golden-deliverable.md sha256=83203fcba5ea98f6…"
+    },
+    {
+      "name": "8_审计复现",
+      "pass": true,
+      "at": "2026-12-15T01:39:39.493Z",
+      "msSinceStart": 7615,
+      "msSinceWelcome": 5080,
+      "detail": "taskEvents=26 trajectory=26"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "gateway_started",
+      "pass": true,
+      "detail": "http://127.0.0.1:49672/v1"
+    },
+    {
+      "name": "fresh_install_no_model_configured",
+      "pass": true,
+      "detail": "{\"modelConfigured\":false,\"hasProject\":false,\"hasConversation\":false}"
+    },
+    {
+      "name": "vite_ready",
+      "pass": true,
+      "detail": "http://localhost:3000"
+    },
+    {
+      "name": "S1_welcome_composer_visible",
+      "pass": true,
+      "detail": "{\"composerVisible\":true,\"projectsEntry\":true,\"projectsEntryText\":\"打开项目管理\"}"
+    },
+    {
+      "name": "S1_projects_entry_present",
+      "pass": true,
+      "detail": "打开项目管理"
+    },
+    {
+      "name": "S1_onboarding_model_false",
+      "pass": true,
+      "detail": "{\"modelConfigured\":false,\"hasProject\":false,\"hasConversation\":false}"
+    },
+    {
+      "name": "S1_first_run_reveal_dismissed",
+      "pass": true,
+      "detail": "role-reveal-start clicked"
+    },
+    {
+      "name": "S1_no_model_guard_blocks_send",
+      "pass": true,
+      "detail": "{\"present\":true,\"text\":\"还没有配置模型——先在设置里配置模型接口与密钥，再开始任务。打开设置\",\"hasOpenSettings\":true}"
+    },
+    {
+      "name": "S1_guard_has_open_settings_action",
+      "pass": true,
+      "detail": "data-testid=open-settings"
+    },
+    {
+      "name": "S1_open_settings_navigates",
+      "pass": true,
+      "detail": "location.pathname=/settings"
+    },
+    {
+      "name": "S2_settings_saved",
+      "pass": true,
+      "detail": "{\"status\":\"ok\"}"
+    },
+    {
+      "name": "S2_model_configured_true",
+      "pass": true,
+      "detail": "{\"modelConfigured\":true,\"hasProject\":false,\"hasConversation\":false}"
+    },
+    {
+      "name": "S3_project_created",
+      "pass": true,
+      "detail": "{\"status\":\"ok\",\"project\":{\"id\":\"p_mxo1abal_si66\",\"name\":\"UPG-P0-05 黄金路径\",\"created_at\":\"2026-12-15T01:39:36.237Z\",\"updated_at\":\"2026-12-15T01:39:36.237Z\",\"description\":\"\",\"worktree_of\":null,\"is_public\""
+    },
+    {
+      "name": "S3_project_selected_in_ui",
+      "pass": true,
+      "detail": "welcome project trigger shows project name"
+    },
+    {
+      "name": "S4_workspace_navigated",
+      "pass": true,
+      "detail": "url=/project/p_mxo1abal_si66"
+    },
+    {
+      "name": "S4_conversation_created",
+      "pass": true,
+      "detail": "conversationId=conv_7fc5eb35-f88"
+    },
+    {
+      "name": "S4_goal_created_by_agent",
+      "pass": true,
+      "detail": "goalId=goal_4261ac47-f8f6-492b-9451-a46413ce3750 title=UPG-P0-05 黄金路径交付"
+    },
+    {
+      "name": "S5_guard_ack_card_from_memory_write",
+      "pass": true,
+      "detail": "{\"visible\":true,\"key\":\"memory:.petri/memory.md\",\"message\":\"动态防护拦截：写入目标为项目记忆文件 .petri/MEMORY.md（长期记忆面，须用户审批）（guardKey=memory:.petri/memory.md）。该调用命中动态审批维度；如属误判请调整调用方式，放行需经用户确认通道。\",\"explanation\":\"动态防护：写入目标为项目记忆文件 .petri/MEMORY.md（长期记忆面，须用户审批）。批准仅放行本次调用；如属误判请调整调用方式。\"}"
+    },
+    {
+      "name": "S5_memory_file_blocked_before_approval",
+      "pass": true,
+      "detail": "exists=false"
+    },
+    {
+      "name": "S6_approve_once_clicked",
+      "pass": true,
+      "detail": "clicked"
+    },
+    {
+      "name": "S6_permission_resolved_audited",
+      "pass": true,
+      "detail": "{\"taskId\":\"a1a87bc8-bd8f-4c7d-8ae5-7e4fbaeaee92\",\"eventType\":\"permission.resolved\",\"guardKey\":\"memory:.petri/memory.md\",\"always\":false,\"scope\":\"once\",\"requestId\":\"apr_952c93fb6afb9496d9\",\"decision\":\"approve\",\"updatedInput\":false,\"toolName\":"
+    },
+    {
+      "name": "S6_approved_memory_written",
+      "pass": true,
+      "detail": "bytes=101"
+    },
+    {
+      "name": "S7_deliverable_written",
+      "pass": true,
+      "detail": "{\"path\":\"/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-upg-p005-RuYe65/projects/upg-p0-05-mxo1abal/golden-deliverable.md\",\"bytes\":164,\"sha256\":\"83203fcba5ea98f65a43465e06944744988435c2d66edb2d7c57aa5709772d6f\",\"contentMatches\":true}"
+    },
+    {
+      "name": "S7_final_message_visible",
+      "pass": true,
+      "detail": "assistant 终句渲染于对话区"
+    },
+    {
+      "name": "S8_trajectory_replay_stable",
+      "pass": true,
+      "detail": "events=26 digest=5461e0fa4176d819…"
+    },
+    {
+      "name": "S8_conversation_persisted",
+      "pass": true,
+      "detail": "messages=2"
+    },
+    {
+      "name": "S8_task_events_audit_chain",
+      "pass": true,
+      "detail": "events=26 guardAck=true done=true deliverableToolOk=true"
+    },
+    {
+      "name": "S8_deliverable_sha_bound",
+      "pass": true,
+      "detail": "83203fcba5ea98f65a43465e06944744988435c2d66edb2d7c57aa5709772d6f"
+    },
+    {
+      "name": "TTFR_under_5min",
+      "pass": true,
+      "detail": "ttfrMs=4735 (4.74s) budget=300000ms"
+    }
+  ],
+  "assertionsPass": 29,
+  "assertionsTotal": 29,
+  "gatewayTrace": [
+    {
+      "requestIndex": 1,
+      "phase": "inspect",
+      "digest": "system,user,system"
+    },
+    {
+      "requestIndex": 1,
+      "phase": "goal"
+    },
+    {
+      "requestIndex": 2,
+      "phase": "inspect",
+      "digest": "system,user,system,assistant:calls(create_goal),tool:create_goal:success"
+    },
+    {
+      "requestIndex": 2,
+      "phase": "memory_write"
+    },
+    {
+      "requestIndex": 3,
+      "phase": "inspect",
+      "digest": "system,user,system,assistant:calls(create_goal),tool:create_goal:success,assistant:calls(workspace_write),tool:workspace_write:denied"
+    },
+    {
+      "requestIndex": 3,
+      "phase": "wait_approval",
+      "memoryDenied": true
+    },
+    {
+      "requestIndex": 3,
+      "phase": "memory_retry"
+    },
+    {
+      "requestIndex": 4,
+      "phase": "inspect",
+      "digest": "system,user,system,assistant:calls(create_goal),tool:create_goal:success,assistant:calls(workspace_write),tool:workspace_write:denied,assistant:calls(workspace_write),tool:workspace_write:success:.petri/MEMORY.md"
+    },
+    {
+      "requestIndex": 4,
+      "phase": "deliverable_write"
+    },
+    {
+      "requestIndex": 5,
+      "phase": "inspect",
+      "digest": "system,user,system,assistant:calls(create_goal),tool:create_goal:success,assistant:calls(workspace_write),tool:workspace_write:denied,assistant:calls(workspace_write),tool:workspace_write:success:.petri/MEMORY.md,assistant:calls(workspace_write),tool:workspace_write:success:golden-deliverable.md"
+    },
+    {
+      "requestIndex": 5,
+      "phase": "final"
+    }
+  ],
+  "gatewayRequests": 5,
+  "artifacts": {
+    "workspacePath": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-upg-p005-RuYe65/projects/upg-p0-05-mxo1abal",
+    "deliverable": {
+      "path": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-upg-p005-RuYe65/projects/upg-p0-05-mxo1abal/golden-deliverable.md",
+      "bytes": 164,
+      "sha256": "83203fcba5ea98f65a43465e06944744988435c2d66edb2d7c57aa5709772d6f",
+      "contentMatches": true
+    },
+    "memory": {
+      "path": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-upg-p005-RuYe65/projects/upg-p0-05-mxo1abal/.petri/MEMORY.md",
+      "bytes": 101
+    }
+  },
+  "uiProbes": {
+    "ui733_ui735_ui736_ui746_workspace": {
+      "columns": {
+        "left": "color(srgb 0.926337 0.921663 0.890855)",
+        "center": "color(srgb 0.961176 0.950588 0.918824)",
+        "right": "color(srgb 0.962039 0.951686 0.920627)"
+      },
+      "handles": [
+        {
+          "bg": "color(srgb 0.0901961 0.227451 0.219608 / 0.36)",
+          "opacity": "1",
+          "width": "0.996094px"
+        },
+        {
+          "bg": "color(srgb 0.0901961 0.227451 0.219608 / 0.36)",
+          "opacity": "1",
+          "width": "0.996094px"
+        }
+      ],
+      "avatar": {
+        "hasSvg": true,
+        "html": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"2.5\" y=\"2.5\" width=\"19\" h"
+      },
+      "mic": {
+        "aria": "麦克风输入",
+        "title": "麦克风输入（录音转写插入输入框，不自动发送）",
+        "hasSvg": true,
+        "order": "mic_after_pad"
+      },
+      "trafficButtons": [
+        {
+          "label": "关闭窗口",
+          "present": true,
+          "visible": true
+        },
+        {
+          "label": "最小化窗口",
+          "present": true,
+          "visible": true
+        },
+        {
+          "label": "全屏",
+          "present": true,
+          "visible": true
+        }
+      ]
+    },
+    "ui737_prompt_enhance": {
+      "before": {
+        "value": "",
+        "button": false
+      },
+      "after": {
+        "button": true,
+        "btnRect": {
+          "x": 1133,
+          "y": 879,
+          "w": 26
+        },
+        "taRect": {
+          "x": 341,
+          "y": 856,
+          "w": 830
+        }
+      },
+      "clearedButtonPresent": false
+    },
+    "ui739_context_menu": {
+      "opened": "dispatched",
+      "present": true,
+      "text": "conv_7fc5eb35-f88复制会话 ID复制会话信息（JSON）导出会话",
+      "zIndex": "10000",
+      "inViewport": true,
+      "copyClicked": "clicked",
+      "menuAfterCopy": "conv_7fc5eb35-f88✓ 已复制会话 ID复制会话信息（JSON）导出会话",
+      "toolbarExportMatches": 0
+    },
+    "ui738_settings": {
+      "hasIntentSettingsUi": false,
+      "searchInput": {
+        "borderTopWidth": "0.625px",
+        "backgroundColor": "color(srgb 0.961176 0.950588 0.918824)"
+      },
+      "backBtn": {
+        "borderTopWidth": "0px",
+        "backgroundColor": "color(srgb 0.96549 0.956078 0.927843)"
+      },
+      "handle": {
+        "present": true,
+        "cursor": "ew-resize",
+        "width": 8,
+        "height": 962,
+        "x": 264,
+        "y": 519
+      },
+      "sidebarWidthBefore": 264,
+      "sidebarWidthAfterDrag": 324
+    },
+    "ui754_knowledge": {
+      "h1": "知识空间",
+      "embeddingPanel": true,
+      "embeddingSelectOptions": 3
+    },
+    "ui754_extensions": {
+      "h1": "扩展中心"
+    },
+    "ui754_review": {
+      "h1": "审阅"
+    }
+  },
+  "screenshots": [
+    {
+      "name": "01-welcome-first-run.webp",
+      "ok": true
+    },
+    {
+      "name": "01b-welcome-ready.webp",
+      "ok": true
+    },
+    {
+      "name": "02-no-model-guard.webp",
+      "ok": true
+    },
+    {
+      "name": "03-approval-card.webp",
+      "ok": true
+    },
+    {
+      "name": "04-final-result.webp",
+      "ok": true
+    },
+    {
+      "name": "10-prompt-enhance-inline.webp",
+      "ok": true
+    },
+    {
+      "name": "11-context-menu.webp",
+      "ok": true
+    },
+    {
+      "name": "05-settings.webp",
+      "ok": true
+    },
+    {
+      "name": "12-settings-resized.webp",
+      "ok": true
+    },
+    {
+      "name": "06-knowledge.webp",
+      "ok": true
+    },
+    {
+      "name": "07-extensions.webp",
+      "ok": true
+    },
+    {
+      "name": "08-review.webp",
+      "ok": true
+    },
+    {
+      "name": "09-overview.webp",
+      "ok": true
+    }
+  ],
+  "scopeNote": "隔离临时数据根 + 本地确定性脚本适配器；验证产品链路（审批/工具/审计），不代表真实 Provider 资格。"
+}

@@ -15,6 +15,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon } from '@/components/icons/Icon';
+import { RecoveryNotice } from '@/components/ui/controls/Status';
 import { useBackendStatus } from '@/components/backend/BackendStatusProvider';
 import { PluginStorePanel } from '@/components/desktop/PluginStorePanel';
 import { FolderPicker } from '@/components/desktop/FolderPicker';
@@ -732,14 +733,13 @@ export default function Home(): React.ReactElement {
   if (status === 'error') {
     return (
       <div className={styles.homeState}>
-        <Icon name="flag" size={18} />
-        <span>项目列表加载失败</span>
-        <button className="petri-btn petri-btn--ghost petri-btn--sm" type="button" onClick={() => {
-          setStatus('loading');
-          setLoadAttempt((value) => value + 1);
-        }}>
-          重试
-        </button>
+        <RecoveryNotice
+          title="项目列表加载失败"
+          onAction={() => {
+            setStatus('loading');
+            setLoadAttempt((value) => value + 1);
+          }}
+        />
       </div>
     );
   }
