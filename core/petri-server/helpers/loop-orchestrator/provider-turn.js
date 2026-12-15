@@ -76,7 +76,7 @@ async function runProviderTurn({
   modelName,
   thinkingLevel,
   disableProviderFallback,
-  userId,
+  userId, taskId = null,
   conversationId,
   resultEditCompletionGuard,
   reasoningByIteration,
@@ -139,7 +139,7 @@ async function runProviderTurn({
         apiKey,
         attemptBody,
         {
-        userId,
+        userId, taskId: taskId || null,
         conversationId,
         kind: attempt > 1 ? 'agent_finalization_retry' : 'agent_iter',
       },

@@ -28,19 +28,29 @@ function baseUrlOf(options) {
 /** usage 计量（与 deepseek.js 同构 usageArgs；helper 未装配时静默跳过）。 */
 function usageArgs(telemetry, body, startedAt, usage, errorCode) {
   if (!aiUsageHelper || typeof aiUsageHelper.recordAiUsage !== 'function') return;
+  const t = telemetry || {};
   const u = usage || {};
+  const model = (body && body.model) || 'deepseek-flash';
+  const promptTokens = u.prompt_tokens || 0;
+  const completionTokens = u.completion_tokens || 0;
+  const cache = cacheFieldsOf(usage);
+  const costCny = typeof aiUsageHelper.estimateCostCNY === 'function'
+    ? aiUsageHelper.estimateCostCNY(model, promptTokens, completionTokens, cache.cacheReadTokens)
+    : null;
   try {
     aiUsageHelper.recordAiUsage({
-      userId: telemetry.userId,
-      kind: telemetry.kind || 'agent_iter',
-      model: (body && body.model) || 'deepseek-flash',
-      provider: (telemetry && telemetry.provider) || null,
-      promptTokens: u.prompt_tokens || 0,
-      completionTokens: u.completion_tokens || 0,
-      ...(cacheFieldsOf(usage)),
+      userId: t.userId,
+      taskId: t.taskId || null,
+      kind: t.kind || 'agent_iter',
+      model,
+      provider: t.provider || null,
+      promptTokens,
+      completionTokens,
+      ...cache,
       latencyMs: Date.now() - startedAt,
       errorCode: errorCode || null,
-      conversationId: telemetry.conversationId,
+      conversationId: t.conversationId,
+      ...(costCny != null ? { costCny, costStatus: 'estimated' } : {}),
     });
   } catch {
     // 计量失败不影响调用主链路

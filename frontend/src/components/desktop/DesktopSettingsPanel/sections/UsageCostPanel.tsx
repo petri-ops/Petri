@@ -18,6 +18,20 @@ interface ModelUsageRow {
   estimated_cost_cny: number;
 }
 
+interface TaskUsageRow {
+  taskId: string;
+  calls: number;
+  inputTokens: number;
+  outputTokens: number;
+  totalTokens?: number;
+  estimatedCostCny: number;
+  unknownCostCalls?: number;
+  costStatus?: string;
+  status?: string | null;
+  agentStatus?: string | null;
+  lastAt?: string | null;
+}
+
 interface UsageMineResponse {
   status: string;
   days?: number;
@@ -31,6 +45,7 @@ interface UsageMineResponse {
   unknown_cost_calls?: number;
   avg_latency?: number;
   models?: ModelUsageRow[];
+  tasks?: TaskUsageRow[];
   error?: string;
 }
 
@@ -162,6 +177,20 @@ export function UsageCostPanel(): React.ReactElement {
                     <small>{row.model} · {row.calls} 次</small>
                     <strong>¥{Number(row.estimated_cost_cny || 0).toFixed(2)}</strong>
                     <small>{fmtTokens(row.prompt_tokens)} in / {fmtTokens(row.completion_tokens)} out</small>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {Array.isArray(data.tasks) && data.tasks.length > 0 && (
+            <div data-testid="usage-task-ledger">
+              <small>任务级成本账本（最近 {data.tasks.length} 个任务）</small>
+              <div className="petri-metric-grid">
+                {data.tasks.map((row) => (
+                  <div key={row.taskId} title={row.taskId}>
+                    <small>{row.taskId.slice(0, 8)} · {row.calls} 次{row.status ? ` · ${row.status}` : ''}</small>
+                    <strong>¥{Number(row.estimatedCostCny || 0).toFixed(4)}</strong>
+                    <small>{fmtTokens(row.totalTokens ?? (Number(row.inputTokens || 0) + Number(row.outputTokens || 0)))} tok{row.costStatus === 'partial' ? ' · 部分估算' : ''}</small>
                   </div>
                 ))}
               </div>

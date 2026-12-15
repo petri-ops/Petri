@@ -80,6 +80,7 @@ class DashScopeEmbedProvider {
                 logger.warn(`[dashscope] HTTP ${res.statusCode}: ${buf.slice(0, 200)}`);
                 recordAiUsage({
                   userId: _t.userId,
+                  taskId: _t.taskId || null,
                   kind: _t.kind || 'embedding',
                   model,
                   promptTokens: _approxTokens,
@@ -98,13 +99,18 @@ class DashScopeEmbedProvider {
               }
               arr.sort((a, b) => (a.text_index || 0) - (b.text_index || 0));
               const out = arr.map((e) => Float32Array.from(e.embedding));
+              const embedCost = typeof aiUsageHelper.estimateCostCNY === 'function'
+                ? aiUsageHelper.estimateCostCNY(model, _approxTokens, 0)
+                : null;
               recordAiUsage({
                 userId: _t.userId,
+                taskId: _t.taskId || null,
                 kind: _t.kind || 'embedding',
                 model,
                 promptTokens: _approxTokens,
                 latencyMs: Date.now() - _start,
                 conversationId: _t.conversationId,
+                ...(embedCost != null ? { costCny: embedCost, costStatus: 'estimated' } : {}),
               });
               resolve(out);
             } catch (e) {

@@ -569,14 +569,14 @@ const stmts = {
   ),
 };
 
-function insertAgentTask({ taskId, userId, params }) {
+function insertAgentTask({ taskId, userId, params, ownerInstance = '' }) {
   stmts.insert.run(
     taskId,
     JSON.stringify(params || {}),
     new Date().toISOString(),
     userId || null,
-    // W5-04：落创建者实例戳——boot 清扫与他实例对账的归属判据。
-    INSTANCE_ID
+    // W5-04：落创建者实例戳——boot 清扫与他实例对账的归属判据（测试可注入历史实例）。
+    ownerInstance || INSTANCE_ID
   );
   return getAgentTask(taskId);
 }

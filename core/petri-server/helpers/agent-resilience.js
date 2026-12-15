@@ -303,11 +303,12 @@ function reactiveTrim(messages, opts = {}) {
 }
 
 /** M5 遥测：reactive 重试事件落 ai_usage（additive 列）。 */
-function recordRetryUsage({ userId, conversationId, model, attempt, contextExceeded, error }) {
+function recordRetryUsage({ userId, taskId = null, conversationId, model, attempt, contextExceeded, error }) {
   try {
     const { recordAiUsage } = require('./ai-usage');
     recordAiUsage({
       userId: userId || null,
+      taskId: taskId || null,
       kind: 'llm_retry',
       model: model || null,
       conversationId: conversationId || null,

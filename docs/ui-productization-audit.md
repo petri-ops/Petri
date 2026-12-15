@@ -11,6 +11,13 @@
 - **验证**：`StatusStates.test.tsx` 4/4；定向前端 5 文件 37/37；Golden Path 29/29（应用路由/截图不破）；`quality:types` / `quality:lint`（0 error，warnings 分域未涨）/ `quality:knip:check` PASS。
 - **边界**：逐组件状态视觉未做逐屏实机过目（偏好预审闭环待 owner 集中过目）；观感零代签保持 in_progress。证据 `acceptance/upgrade-2026-12-14/UPG-P0-05-EVIDENCE.md`。G0 永久 maintained · G1 进行中（六序按令推进）。
 
+## UI-759: 用量与成本面板任务级成本账本（UPG-P1-04；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）
+
+- **来源**：UPG-P1-04 模型路由与成本账本任务 1「任务级 token/费用账本 UI」。
+- **改动**：`UsageCostPanel.tsx` 读取 `/api/ai/usage-mine?days=30` 新增 `tasks` 字段，在既有「用量与成本」分区渲染「任务级成本账本（最近 N 个任务）」：短 taskId、调用次数、任务状态、估算成本（¥）、tokens、partial 标注；无任务不占位；沿用既有 `petri-metric-grid` 与内联既有样式，无新布局/路由/样式 token。
+- **验证**：新增 `UsageCostPanel.test.tsx` 2/2；后端 `usage-task`/`usage-mine.tasks` 端到端 Golden 7/7 + HK-01 7/7。
+- **边界**：仅数据消费与账本行展示；面板实际观感未做 owner 实机过目，观感零代签保持 in_progress。G0 永久 maintained · G1 进行中（六序按令推进）。
+
 ## UI-758: 记忆治理面板全作用域接线（UPG-P1-02；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）
 
 - **来源**：UPG-P1-02 上下文与记忆任务 1「会话/项目/偏好记忆（可见、可改、可删、本地存储）」。

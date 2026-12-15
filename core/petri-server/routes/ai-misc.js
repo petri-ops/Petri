@@ -86,7 +86,9 @@ module.exports = function mountMisc(app) {
         SUM(COALESCE(cost_cny,0)) AS estimated_cost_cny
         FROM ai_usage WHERE user_id=? AND ts >= ? GROUP BY COALESCE(model,'(unknown)')
         ORDER BY estimated_cost_cny DESC, calls DESC LIMIT 20`).all(userId, cutoff);
-      res.json({status:'ok', days, ...total, providers, models});
+      // UPG-P1-04 — 任务级成本账本（最近 10 个有 task_id 归因的任务，只读聚合）。
+      const tasks = require('../helpers/ai-usage').listRecentTaskUsage({ userId, limit: 10 });
+      res.json({status:'ok', days, ...total, providers, models, tasks});
     } catch (e) { res.status(500).json({status:'error', error: e.message}); }
   });
 

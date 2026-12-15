@@ -81,9 +81,11 @@ try {
 // 不能用 require('shared-backend')——package name 是 petri-shared-backend，解析不到。
 // 分仓后此处改成 require('@petri/shared-backend')。
 try {
+  const aiUsageImpl = require('./helpers/ai-usage');
   require('../shared-backend').configure({
     getConfig: () => require('./config'),
-    recordAiUsage: require('./helpers/ai-usage').recordAiUsage,
+    recordAiUsage: aiUsageImpl.recordAiUsage,
+    estimateCostCNY: aiUsageImpl.estimateCostCNY,
   });
 } catch (e) {
   logger.error('[server] shared-backend configure FAILED — ai-usage/config injection broken (BLOCK-102 P1):', e.message);

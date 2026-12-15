@@ -512,7 +512,7 @@ async function runLoop({
         modelName,
         thinkingLevel,
         disableProviderFallback: config.disableProviderFallback,
-        userId,
+        userId, taskId: (toolCtx && toolCtx.taskId) || null,
         conversationId: _activeConv && _activeConv.id,
         resultEditCompletionGuard,
         reasoningByIteration,

@@ -691,7 +691,7 @@ async function runAgentLoop({
         resilienceState.contextExceededCount += 1;
         agentResilience.recordReactiveUse(resilienceState);
         agentResilience.recordRetryUsage({
-          userId, conversationId: convId, modelName, attempt: 1, contextExceeded: true, error: err,
+          userId, taskId, conversationId: convId, modelName, attempt: 1, contextExceeded: true, error: err,
         });
         // A1 A 类：重试观测日志失败不改变原地裁剪重试的既有决策路径。
         try { console.log('[block98-reactive] context-exceeded → 原地裁剪重试, run 使用次数=', resilienceState.reactiveUses); } catch { /* 日志自身失败可忽略 */ }

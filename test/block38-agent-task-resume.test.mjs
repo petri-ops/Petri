@@ -118,6 +118,8 @@ test('sweepInterruptedRunningTasks：running agent_loop → failed + 显式 inte
     taskId: 'task-sweep-1',
     userId: USER_ID,
     params: { conversationId: CONV, messages: [{ role: 'user', content: 'running job' }] },
+    // W5-04：清扫只清「他实例」遗留行；夹具模拟上一实例遗留的 running 任务。
+    ownerInstance: 'previous-instance-b38',
   });
   // 复用 store 单例 db（dbMod 传 undefined 走缺省），避免第二连接触发 SQLITE_IOERR_SHORT_READ
   const fixedNow = '2026-09-02T12:00:00.000Z';
@@ -276,7 +278,7 @@ test('正常续跑：新 task 带 resumeOfTaskId + 合成恢复指令 + 原 task
 test('缺少可复用上下文的中断任务 409（诚实拒绝）', async () => {
   // 直接构造一条 interrupted 但 params 无 messages 的任务：insertAgentTask 默认 running，
   // 用同一条启动清扫链路标记为 failed + interrupted_at（复用单例 db，不开第二连接）
-  store.insertAgentTask({ taskId: 'task-bare', userId: USER_ID, params: {} });
+  store.insertAgentTask({ taskId: 'task-bare', userId: USER_ID, params: {}, ownerInstance: 'previous-instance-b38' });
   store.sweepInterruptedRunningTasks(undefined, { now: () => '2026-09-02T12:30:00.000Z' });
 
   const res = await apiPost('/api/ai/agent/task/task-bare/resume', { userId: USER_ID });

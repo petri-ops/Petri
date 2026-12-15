@@ -20,7 +20,12 @@ const init = require('./init');
 function configure(provider) {
   if (!provider) return;
   if (provider.getConfig) configHelper.configure({ getConfig: provider.getConfig });
-  if (provider.recordAiUsage) aiUsageHelper.configure({ recordAiUsage: provider.recordAiUsage });
+  if (provider.recordAiUsage || provider.estimateCostCNY) {
+    aiUsageHelper.configure({
+      ...(provider.recordAiUsage ? { recordAiUsage: provider.recordAiUsage } : {}),
+      ...(provider.estimateCostCNY ? { estimateCostCNY: provider.estimateCostCNY } : {}),
+    });
+  }
   // A-003: inject projectHarnessWorkflowJob into agent-workflow (breaks shared-backend → petri-server reverse require)
   if (provider.projectHarnessWorkflowJob) {
     const { agentWorkflow } = module.exports;

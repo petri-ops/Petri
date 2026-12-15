@@ -85,6 +85,7 @@ class DashScopeVisionProvider {
                 logger.warn(`[dashscope-vision] API error: ${parsed.code} ${parsed.message}`);
                 recordAiUsage({
                   userId: _t.userId,
+                  taskId: _t.taskId || null,
                   kind: _t.kind || 'vision',
                   model,
                   latencyMs: latency,
@@ -107,14 +108,21 @@ class DashScopeVisionProvider {
                 .map((p) => (typeof p === 'string' ? p : p.text || ''))
                 .join('\n');
               const u = (parsed && parsed.usage) || {};
+              const visionPromptTokens = u.input_tokens || 0;
+              const visionCompletionTokens = u.output_tokens || 0;
+              const visionCost = typeof aiUsageHelper.estimateCostCNY === 'function'
+                ? aiUsageHelper.estimateCostCNY(model, visionPromptTokens, visionCompletionTokens)
+                : null;
               recordAiUsage({
                 userId: _t.userId,
+                taskId: _t.taskId || null,
                 kind: _t.kind || 'vision',
                 model,
-                promptTokens: u.input_tokens || 0,
-                completionTokens: u.output_tokens || 0,
+                promptTokens: visionPromptTokens,
+                completionTokens: visionCompletionTokens,
                 latencyMs: latency,
                 conversationId: _t.conversationId,
+                ...(visionCost != null ? { costCny: visionCost, costStatus: 'estimated' } : {}),
               });
               resolve({
                 ok: true,
@@ -128,6 +136,7 @@ class DashScopeVisionProvider {
               logger.warn(`[dashscope-vision] parse error: ${e.message} buf=${buf.slice(0, 200)}`);
               recordAiUsage({
                 userId: _t.userId,
+                taskId: _t.taskId || null,
                 kind: _t.kind || 'vision',
                 model,
                 latencyMs: latency,
@@ -142,6 +151,7 @@ class DashScopeVisionProvider {
       r.on('error', (e) => {
         recordAiUsage({
           userId: _t.userId,
+          taskId: _t.taskId || null,
           kind: _t.kind || 'vision',
           model,
           latencyMs: Date.now() - _start,

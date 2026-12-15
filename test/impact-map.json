@@ -11151,6 +11151,45 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "upg-p1-04-model-routing-cost",
+      "note": "UPG-P1-04 模型路由与成本账本：taskId 归因全链 + provider 写时成本估算 + 任务级账本 API/UsageCostPanel + taskKind 角色路由/回退 + 响应缓存降本。证据 acceptance/upgrade-2026-12-14/UPG-P1-04-*。",
+      "patterns": [
+        "core/petri-server/helpers/model/model-tasks.js",
+        "core/petri-server/helpers/model/task-routing.js",
+        "core/petri-server/helpers/ai-usage.js",
+        "core/shared-backend/ai-usage-helper.js",
+        "core/shared-backend/index.js",
+        "core/shared-backend/llm-providers/deepseek.js",
+        "core/shared-backend/llm-providers/anthropic.js",
+        "core/shared-backend/llm-providers/responses.js",
+        "core/shared-backend/llm-providers/dashscope.js",
+        "core/shared-backend/llm-providers/dashscope-vision.js",
+        "core/petri-server/server-main.js",
+        "core/petri-server/agent-runner.js",
+        "core/petri-server/helpers/agent-resilience.js",
+        "core/petri-server/helpers/loop-orchestrator/provider-turn.js",
+        "core/petri-server/routes/ai-misc.js",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/UsageCostPanel.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/UsageCostPanel.test.tsx",
+        "scripts/upg-p1-04-*.mjs",
+        "scripts/lib/upg-p1-04-*.mjs",
+        "test/upg-p1-04-*.test.mjs",
+        "acceptance/upgrade-2026-12-14/UPG-P1-04-*"
+      ],
+      "tests": [
+        "test/upg-p1-04-model-routing-cost.test.mjs",
+        "test/ai-usage-project.test.mjs",
+        "test/ai-usage-provider.test.mjs",
+        "test/model-gateway.test.mjs",
+        "test/block455-gateway-model-binding.test.mjs",
+        "test/block56-model-fallback.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

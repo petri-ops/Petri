@@ -248,31 +248,123 @@ const AI_PRICING = {
   'text-embedding-v3':       {input: 0.7, output: 0.0},
 };
 
-function estimateCostCNY(model, promptTokens, completionTokens) {
-  const p = AI_PRICING[model] || {input: 0.5, output: 8.0};
-  const cost = (promptTokens / 1e6) * p.input + (completionTokens / 1e6) * (p.output || 0);
+function estimateCostCNY(model, promptTokens, completionTokens, cacheReadTokens = 0) {
+  const p = Object.getOwnPropertyDescriptor(AI_PRICING, model)?.value || { input: 0.5, output: 8.0 };
+  const prompt = Math.max(0, Number(promptTokens) || 0);
+  const cached = Math.min(prompt, Math.max(0, Number(cacheReadTokens) || 0));
+  const uncached = prompt - cached;
+  const cachePrice = typeof p.cacheHit === 'number' ? p.cacheHit : p.input;
+  const cost = (uncached / 1e6) * p.input
+    + (cached / 1e6) * cachePrice
+    + (Math.max(0, Number(completionTokens) || 0) / 1e6) * (p.output || 0);
   return Math.round(cost * 1e6) / 1e6;
 }
 
 /** item88 工作台：子任务粒度用量聚合（ai_usage 加 task_id 列，纯加视图）。 */
 function summarizeTaskUsage({ taskId = null, userId = null } = {}) {
-  const empty = { calls: 0, inputTokens: 0, outputTokens: 0, totalTokens: 0, estimatedCostCny: 0, latencyMs: 0 };
+  const empty = {
+    calls: 0, inputTokens: 0, outputTokens: 0, totalTokens: 0, cacheReadTokens: 0,
+    cacheCreationTokens: 0, cacheHitRate: 0, estimatedCostCny: 0, unknownCostCalls: 0,
+    failedCalls: 0, latencyMs: 0, costStatus: 'estimated', models: [],
+  };
   if (!taskId) return empty;
   const clauses = ['task_id = ?'];
   const params = [taskId];
   if (userId) { clauses.push('user_id = ?'); params.push(userId); }
-  const row = sqlite.prepare(`SELECT COUNT(*) AS calls,
-    COALESCE(SUM(prompt_tokens),0) AS inputTokens,
-    COALESCE(SUM(completion_tokens),0) AS outputTokens,
-    COALESCE(SUM(cost_cny),0) AS estimatedCostCny,
-    COALESCE(SUM(latency_ms),0) AS latencyMs
-    FROM ai_usage WHERE ${clauses.join(' AND ')}`).get(...params);
-  return { ...row, totalTokens: row.inputTokens + row.outputTokens };
+  const where = clauses.join(' AND ');
+  try {
+    const row = sqlite.prepare(`SELECT COUNT(*) AS calls,
+      COALESCE(SUM(prompt_tokens),0) AS inputTokens,
+      COALESCE(SUM(completion_tokens),0) AS outputTokens,
+      COALESCE(SUM(cache_read_tokens),0) AS cacheReadTokens,
+      COALESCE(SUM(cache_creation_tokens),0) AS cacheCreationTokens,
+      COALESCE(SUM(cost_cny),0) AS estimatedCostCny,
+      SUM(CASE WHEN COALESCE(cost_status,'unknown') = 'unknown' THEN 1 ELSE 0 END) AS unknownCostCalls,
+      SUM(CASE WHEN error_code IS NOT NULL THEN 1 ELSE 0 END) AS failedCalls,
+      COALESCE(SUM(latency_ms),0) AS latencyMs
+      FROM ai_usage WHERE ${where}`).get(...params);
+    const inputTokens = Number(row.inputTokens) || 0;
+    const cacheReadTokens = Number(row.cacheReadTokens) || 0;
+    const models = sqlite.prepare(`SELECT COALESCE(model,'(unknown)') AS model, COALESCE(provider,'(未归因)') AS provider,
+        COUNT(*) AS calls, COALESCE(SUM(prompt_tokens),0) AS inputTokens,
+        COALESCE(SUM(completion_tokens),0) AS outputTokens, COALESCE(SUM(cost_cny),0) AS estimatedCostCny
+      FROM ai_usage WHERE ${where} GROUP BY model, provider ORDER BY calls DESC LIMIT 10`).all(...params);
+    return {
+      ...row,
+      inputTokens,
+      outputTokens: Number(row.outputTokens) || 0,
+      cacheReadTokens,
+      cacheCreationTokens: Number(row.cacheCreationTokens) || 0,
+      cacheHitRate: inputTokens > 0 ? cacheReadTokens / inputTokens : 0,
+      totalTokens: inputTokens + (Number(row.outputTokens) || 0),
+      unknownCostCalls: Number(row.unknownCostCalls) || 0,
+      failedCalls: Number(row.failedCalls) || 0,
+      costStatus: Number(row.unknownCostCalls) > 0 ? 'partial' : 'estimated',
+      models,
+    };
+  } catch (e) {
+    try { require('../../shared-backend/error-log').logError('ai_usage_summarize_task_failed', e, { taskId: taskId || null }); } catch { /* 日志失败不反噬 */ }
+    return empty;
+  }
+}
+
+/**
+ * 任务级成本账本（最近 N 个有 ai_usage 归因的 task；只读聚合，单表真源）。
+ * 若 tasks 表不可用则退化为仅 ai_usage 聚合（不伪造任务状态）。
+ */
+function listRecentTaskUsage({ userId = null, limit = 10 } = {}) {
+  const safeLimit = Math.max(1, Math.min(Number(limit) || 10, 50));
+  const clauses = ['u.task_id IS NOT NULL', "u.task_id <> ''"];
+  const params = [];
+  if (userId) { clauses.push('u.user_id = ?'); params.push(userId); }
+  params.push(safeLimit);
+  try {
+    const rows = sqlite.prepare(`SELECT u.task_id AS taskId,
+        COUNT(*) AS calls,
+        COALESCE(SUM(u.prompt_tokens),0) AS inputTokens,
+        COALESCE(SUM(u.completion_tokens),0) AS outputTokens,
+        COALESCE(SUM(u.cache_read_tokens),0) AS cacheReadTokens,
+        COALESCE(SUM(u.cost_cny),0) AS estimatedCostCny,
+        SUM(CASE WHEN COALESCE(u.cost_status,'unknown') = 'unknown' THEN 1 ELSE 0 END) AS unknownCostCalls,
+        SUM(CASE WHEN u.error_code IS NOT NULL THEN 1 ELSE 0 END) AS failedCalls,
+        MAX(u.ts) AS lastAt, MIN(u.ts) AS firstAt
+      FROM ai_usage u
+      WHERE ${clauses.join(' AND ')}
+      GROUP BY u.task_id
+      ORDER BY lastAt DESC
+      LIMIT ?`).all(...params);
+    const statusByTask = new Map();
+    try {
+      const ids = rows.map((r) => r.taskId);
+      if (ids.length > 0) {
+        const placeholders = ids.map(() => '?').join(',');
+        const taskRows = sqlite.prepare(`SELECT id, status, agent_status FROM tasks WHERE id IN (${placeholders})`).all(...ids);
+        for (const t of taskRows) statusByTask.set(t.id, { status: t.status || null, agentStatus: t.agent_status || null });
+      }
+    } catch { /* tasks 表缺失：状态保持 null */ }
+    return rows.map((r) => ({
+      ...r,
+      inputTokens: Number(r.inputTokens) || 0,
+      outputTokens: Number(r.outputTokens) || 0,
+      totalTokens: (Number(r.inputTokens) || 0) + (Number(r.outputTokens) || 0),
+      cacheReadTokens: Number(r.cacheReadTokens) || 0,
+      estimatedCostCny: Number(r.estimatedCostCny) || 0,
+      unknownCostCalls: Number(r.unknownCostCalls) || 0,
+      failedCalls: Number(r.failedCalls) || 0,
+      costStatus: Number(r.unknownCostCalls) > 0 ? 'partial' : 'estimated',
+      status: statusByTask.get(r.taskId)?.status || null,
+      agentStatus: statusByTask.get(r.taskId)?.agentStatus || null,
+    }));
+  } catch (e) {
+    try { require('../../shared-backend/error-log').logError('ai_usage_list_recent_tasks_failed', e, { userId: userId || null }); } catch { /* 日志失败不反噬 */ }
+    return [];
+  }
 }
 
 module.exports = {
   recordAiUsage,
   summarizeTaskUsage,
+  listRecentTaskUsage,
   summarizeAiUsage,
   summarizeProjectUsage,
   summarizeProviderUsage,

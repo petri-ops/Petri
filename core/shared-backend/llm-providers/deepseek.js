@@ -48,20 +48,30 @@ function requestModule(endpoint) {
 const { extractCacheFields: cacheFieldsOf } = require('./protocol-usage');
 
 function usageArgs(telemetry, body, startedAt, usage, errorCode) {
+  const t = telemetry || {};
   const u = usage || {};
+  const model = (body && body.model) || 'deepseek-chat';
+  const promptTokens = u.prompt_tokens || 0;
+  const completionTokens = u.completion_tokens || 0;
+  const cache = cacheFieldsOf(usage);
+  const costCny = typeof aiUsageHelper.estimateCostCNY === 'function'
+    ? aiUsageHelper.estimateCostCNY(model, promptTokens, completionTokens, cache.cacheReadTokens)
+    : null;
   return {
-    userId: telemetry.userId,
-    kind: telemetry.kind || 'agent_iter',
-    model: (body && body.model) || 'deepseek-chat',
+    userId: t.userId,
+    taskId: t.taskId || null,
+    kind: t.kind || 'agent_iter',
+    model,
     // BLOCK-79 P1 — 供应商归因（网关注入 telemetry.provider）
-    provider: (telemetry && telemetry.provider) || null,
-    promptTokens: u.prompt_tokens || 0,
-    completionTokens: u.completion_tokens || 0,
+    provider: t.provider || null,
+    promptTokens,
+    completionTokens,
     // BLOCK-95 B3 — prompt cache 字段落库（原恒 0 断链，见 protocol-usage.extractCacheFields）
-    ...(cacheFieldsOf(usage)),
+    ...cache,
     latencyMs: Date.now() - startedAt,
     errorCode: errorCode || null,
-    conversationId: telemetry.conversationId,
+    conversationId: t.conversationId,
+    ...(costCny != null ? { costCny, costStatus: 'estimated' } : {}),
   };
 }
 
@@ -572,13 +582,19 @@ class DeepSeekProvider {
               const rows = [...parsed.data].sort((a, b) => (a.index || 0) - (b.index || 0));
               const vectors = rows.map((row) => Float32Array.from(row.embedding || []));
               const usage = parsed.usage || {};
+              const embedPromptTokens = usage.prompt_tokens || usage.total_tokens || 0;
+              const embedCost = typeof aiUsageHelper.estimateCostCNY === 'function'
+                ? aiUsageHelper.estimateCostCNY(body.model, embedPromptTokens, 0)
+                : null;
               recordAiUsage({
                 userId: telemetry && telemetry.userId,
+                taskId: (telemetry && telemetry.taskId) || null,
                 kind: (telemetry && telemetry.kind) || 'embedding',
                 model: body.model,
-                promptTokens: usage.prompt_tokens || usage.total_tokens || 0,
+                promptTokens: embedPromptTokens,
                 latencyMs: Date.now() - startedAt,
                 conversationId: telemetry && telemetry.conversationId,
+                ...(embedCost != null ? { costCny: embedCost, costStatus: 'estimated' } : {}),
               });
               resolve(vectors);
             } catch {

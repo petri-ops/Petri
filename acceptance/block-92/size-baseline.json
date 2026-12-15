@@ -254,8 +254,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1271,
-      "bytes": 52849,
-      "sha256": "e5b815939a1c771c51cd1706f6124422e1482893142e73a2ce0326c66ff0b459"
+      "bytes": 52919,
+      "sha256": "632a43d1bbe987125c1af8a2fff7c36bfc32e89205c45258405c3f691b406fce"
     },
     {
       "path": "core/petri-server/agent-tools/learning.js",
@@ -374,8 +374,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 972,
-      "bytes": 51213,
-      "sha256": "05d7ddc5a23577a529b189c8c81f7cdb8dd4f9f9b526d4bda3bda943c5368407"
+      "bytes": 51221,
+      "sha256": "1518826be983c5c29bc64e98a42b855a5c16a2b76c7dc177363327bb4b77863d"
     },
     {
       "path": "core/shared-backend/loop-repair-strategy.js",
@@ -390,8 +390,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 962,
-      "bytes": 48124,
-      "sha256": "d023abce8e10e8a0fccd0fc675dfdac93fab31d2cfe77aa1a4af3cd9a4023cab"
+      "bytes": 48169,
+      "sha256": "75cec32c947ecd07d32d6cff56f218aea4ee30a506bb3a4cf345fc26ba2b3264"
     },
     {
       "path": "frontend/src/components/copilot/toolActivity.ts",

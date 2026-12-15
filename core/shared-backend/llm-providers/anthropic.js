@@ -70,19 +70,28 @@ async function readBoundedResponseText(response) {
 const { extractCacheFields: cacheFieldsOf } = require('./protocol-usage');
 
 function usageRecord(telemetry, model, startedAt, usage, errorCode) {
+  const t = telemetry || {};
+  const promptTokens = (usage && (usage.prompt_tokens || usage.input_tokens)) || 0;
+  const completionTokens = (usage && (usage.completion_tokens || usage.output_tokens)) || 0;
+  const cache = usage ? cacheFieldsOf(usage) : { cacheReadTokens: 0, cacheCreationTokens: 0 };
+  const costCny = typeof aiUsageHelper.estimateCostCNY === 'function'
+    ? aiUsageHelper.estimateCostCNY(model, promptTokens, completionTokens, cache.cacheReadTokens)
+    : null;
   return {
-    userId: telemetry && telemetry.userId,
-    kind: (telemetry && telemetry.kind) || 'agent_iter',
+    userId: t.userId,
+    taskId: t.taskId || null,
+    kind: t.kind || 'agent_iter',
     model,
     // BLOCK-79 P1 — 供应商归因（网关注入）
-    provider: (telemetry && telemetry.provider) || null,
-    promptTokens: (usage && (usage.prompt_tokens || usage.input_tokens)) || 0,
-    completionTokens: (usage && (usage.completion_tokens || usage.output_tokens)) || 0,
+    provider: t.provider || null,
+    promptTokens,
+    completionTokens,
     // BLOCK-95 B3 — prompt cache 字段落库（原恒 0 断链）
-    ...(usage ? cacheFieldsOf(usage) : { cacheReadTokens: 0, cacheCreationTokens: 0 }),
+    ...cache,
     latencyMs: Date.now() - startedAt,
     errorCode: errorCode || null,
-    conversationId: telemetry && telemetry.conversationId,
+    conversationId: t.conversationId,
+    ...(costCny != null ? { costCny, costStatus: 'estimated' } : {}),
   };
 }
 
