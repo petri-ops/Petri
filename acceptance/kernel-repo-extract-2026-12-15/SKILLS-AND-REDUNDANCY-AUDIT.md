@@ -1,0 +1,19 @@
+# 迁移后 Petri 冗余与 skills 审计（2026-12-15）
+
+## 1. 打包 / CI 缺口
+- 已处理（本地）：`package.json#prebuild` 接入 `node scripts/kernel-repo-pin-gate.mjs`；本地 `build:mac/win` 缺同级 `petri-kernel` 或 pin 漂移时 fail-fast；`gate:kernel-repo` 已在 closeout 门链。
+- 未解决（需 owner 决策，受约束）：GitHub Actions（`ci.yml` / `pkg-1-build-only.yml` / `release.yml` / `release-windows.yml`）在干净 checkout 中没有同级 `../petri-kernel`。在不建远端、不 npm publish、asset-weight 余量约 0.01MiB 的当前约束下无法让远端 CI 取得内核源码；可选方案：① 给 petri-kernel 建私有远端/submodule；② 允许在 Petri 内提交内核快照/压缩包（需先腾出 asset-weight 预算）；③ 明确接受 GitHub CI 在本地单仓模式下不可用、只做本地打包。本轮未改 workflow。
+
+## 2. Petri 冗余现状（只读核对，未做高风险合并）
+- 已做：`709c9435f` 删档（9 shim/3 依赖/knip 配置/零引用导出）；本轮迁出同步清理 `core/packages` 旧副本（220 文件）并将 3 个共享包移入 `core/shared-packages/`；knip 基线已收敛到 340；`gate:silent-catch` 基线收敛到 74 文件/279 处；`gate:console` 基线收敛到 92 文件/292 处。
+- 未做（建议另开工作包）：
+  - MERGE-1 审批双轨（`kernel-protocol/approval.js` + `approval-persistence.js` vs host-policy/host-runtime）；高风险，需独立迁移与数据兼容测试。
+  - MERGE-2 迁移器双轨（`src/migration-runner.js` vs host-runtime migrations）；命名空间/数据安全相关，暂留。
+  - MERGE-3 前端重复导出 3 处；低风险，可单独批。
+  - knip 其余未用文件/导出、277 个 scripts 索引化、worktree（7 个 Orca + 1 prunable）与未跟踪 WIP 归属清理。
+  - 文档：`docs/README.md`、`docs/DOC-REGISTRY.json`、`docs/post-k7-readings-single-source.json` 有并发 WIP 未提交，本轮未触碰；历史 H5 文档「未建独立仓」保留历史原文，当前入口已由 `AGENTS.md`/`core/README.md`/`docs/agent-kernel-sdk-plan` 补记。
+
+## 3. Skills 审计（只读，未改 `.agents/skills`）
+- 现状：7 项 skills，归属分类见 `docs/project-skills-ownership-2026-12-15.md`；全局 grep 未发现直接写死 `core/packages` 路径。
+- 缺口：`petri-dev-infra` 未说明「内核/Host 源码在本地 `../petri-kernel`，改内核包需提交/tag 后更新 `kernel-repo.pin.json`，不建远端/不发布」；`petri-project-governance` 仍是 Petri 单仓 docs/registry 流程，未说明 `petri-kernel` 本地轻量版本控制；`petri-code-review` 未把「边界门禁/freeze/pin 双仓同步」列入检查点；`petri-ui-design`/`petri-css-theme` 与本次迁出无关但未做现状复核。
+- 约束：指令体量门禁（AGENTS.md + `.agents/skills/**/*.md`）当前 59991 字符 ≤ 60000，几乎满额；任何 skills 增补（需约 150–300 字符）必须先在同一文档做净零等量压缩，建议单独立一个纯文档 skill 更新包，本轮未改以免破 60k 门禁。
