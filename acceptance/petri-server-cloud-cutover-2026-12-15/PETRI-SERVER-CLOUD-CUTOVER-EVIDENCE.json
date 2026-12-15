@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "kind": "petri-server-cloud-cutover-evidence",
+  "generatedAt": "2026-12-15T07:38:30.941Z",
+  "workPackage": "PETRI-SERVER-CLOUD-CUTOVER",
+  "cloud": {
+    "host": "47.110.228.168",
+    "port": 443,
+    "sni": "kernel-protocol.petri.internal",
+    "egressIp": "117.147.47.60",
+    "allowlistUnchanged": true,
+    "serverChangeRequired": false,
+    "note": "当前出口 IP 命中既有 nginx 白名单；无需修改云端配置（仅重启协议服务验证状态恢复）"
+  },
+  "checks": {
+    "statusAndDescribe": {
+      "healthStatus": "ok",
+      "readiness": true,
+      "backend": "protocol",
+      "endpoint": {
+        "host": "47.110.228.168",
+        "port": 443,
+        "tls": true,
+        "servername": "kernel-protocol.petri.internal",
+        "caConfigured": true
+      },
+      "authConfigured": true,
+      "caConfigured": true,
+      "upstreamProbeOk": true,
+      "kernel": "@petri/kernel",
+      "contractVersion": 1,
+      "protocolVersion": 1,
+      "features": [
+        "protocol_auth",
+        "task_events",
+        "tool_call_callbacks",
+        "state_persistence",
+        "reconnect",
+        "healthz",
+        "sse_heartbeat",
+        "tool_callback_policy",
+        "tool_callback_idempotency"
+      ]
+    },
+    "runTaskSseToolCallback": {
+      "taskId": "cutover-20261215073830-7985-tool",
+      "httpStatus": 200,
+      "durationMs": 1284,
+      "sseFrames": 7,
+      "kernelEventTypes": [
+        "task_started",
+        "model_requested",
+        "tool_called",
+        "tool_call",
+        "tool_result",
+        "model_requested",
+        "task_completed"
+      ],
+      "seqContiguous": true,
+      "doneStatus": "completed",
+      "outputPreview": "OK",
+      "hostToolCallbacks": [
+        "echo"
+      ],
+      "idempotencyKeyPresent": true,
+      "toolResultEchoed": "cutover-ok",
+      "doneSentinel": true
+    },
+    "deepseekSmoke": {
+      "taskId": "cutover-20261215073830-7985-smoke",
+      "status": "completed",
+      "outputPreview": "OK",
+      "model": "deepseek-flash",
+      "durationMs": 423,
+      "usage": {
+        "inputTokens": 37,
+        "outputTokens": 12,
+        "totalTokens": 49,
+        "costCNY": 0
+      },
+      "eventTypes": [
+        "task_started",
+        "model_requested",
+        "task_completed"
+      ]
+    },
+    "restartStateRecovery": {
+      "restartedWith": "ssh aliyun systemctl restart petri-kernel-protocol",
+      "toolTaskPersisted": "completed",
+      "smokeTaskPersisted": "completed",
+      "resumeTaskId": "cutover-20261215073830-7985-resume",
+      "resumedFrom": "cutover-20261215073830-7985-tool",
+      "resumeStatus": "completed",
+      "postResumeStateTasks": 34
+    },
+    "unauthorized": {
+      "statusProbeHttpStatus": 200,
+      "statusProbeUpstreamCode": "unauthorized",
+      "describeHttpStatus": 401,
+      "describeError": "unauthorized"
+    },
+    "tlsReconnect": {
+      "taskId": "cutover-20261215073830-7985-reconnect",
+      "via": "petri-server -> local TLS drop proxy -> cloud nginx 443 SNI -> protocol server",
+      "status": "completed",
+      "reconnectAttempts": 1,
+      "sseRequestsViaProxy": 2,
+      "tlsServerConnections": 3,
+      "droppedOnce": true,
+      "callbackExecutedCount": 1,
+      "toolResultEchoed": "reconnect-ok",
+      "seqContiguous": true,
+      "eventTypes": [
+        "task_started",
+        "model_requested",
+        "tool_called",
+        "tool_call",
+        "tool_result",
+        "model_requested",
+        "task_completed"
+      ],
+      "hostToolCallbacks": [
+        "echo"
+      ]
+    },
+    "localFallback": {
+      "backend": "local",
+      "upstreamEnabled": false,
+      "describeHttpStatus": 503,
+      "describeError": "kernel_protocol_backend_local",
+      "existingHealthReadiness": true
+    },
+    "leakAudit": {
+      "petriServerLogsTokenLeak": false,
+      "petriServerLogsCertificatePemLeak": false,
+      "petriServerLogsAuthorizationHeader": false,
+      "petriServerResponsesTokenLeak": false,
+      "evidenceTokenLeak": false,
+      "caFileOutsideRepo": true,
+      "tempSecretsCleaned": true
+    },
+    "config": {
+      "env": {
+        "PETRI_KERNEL_EXECUTION_BACKEND": "protocol|auto|local",
+        "KERNEL_PROTOCOL_HOST": "47.110.228.168",
+        "KERNEL_PROTOCOL_PORT": "443",
+        "KERNEL_PROTOCOL_TLS": "1",
+        "KERNEL_PROTOCOL_TLS_SERVERNAME": "kernel-protocol.petri.internal",
+        "KERNEL_PROTOCOL_CA_FILE": "<path outside repo>",
+        "KERNEL_PROTOCOL_TOKEN": "<secret env, redacted>",
+        "KERNEL_PROTOCOL_REQUEST_TIMEOUT_MS": "60000",
+        "KERNEL_PROTOCOL_RECONNECT_MAX_ATTEMPTS": "4",
+        "KERNEL_PROTOCOL_RECONNECT_DELAY_MS": "80"
+      },
+      "fallback": "PETRI_KERNEL_EXECUTION_BACKEND=local"
+    }
+  },
+  "server": {
+    "serviceActive": "active",
+    "serviceEnabled": "enabled",
+    "release": "/opt/petri/releases/03cface0f",
+    "node": "v24.24.0",
+    "dockerCount": "6",
+    "health": {
+      "protocolVersion": 1,
+      "ok": true,
+      "status": "ok",
+      "service": "petri-kernel-protocol",
+      "uptimeSec": 4,
+      "stateFileOk": true,
+      "provider": {
+        "type": "openai-compatible",
+        "model": "deepseek-flash"
+      },
+      "auth": "bearer",
+      "heartbeatMs": 15000
+    }
+  }
+}

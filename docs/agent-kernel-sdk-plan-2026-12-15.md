@@ -1,7 +1,7 @@
 # 通用 Agent 内核 SDK 边界化 — 规划（2026-12-15 · planned / queued）
 
 > **用户裁决（2026-12-15）**：「按照规划，我觉得 UPG 全部完成之后再做比较好，可以先立项，排上队。」
-> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审 + 阿里云部署实施（2026-12-15）；对外独立仓/npm 发布未执行）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
+> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审 + 阿里云部署实施 + petri-server 云端接入（2026-12-15）；对外独立仓/npm 发布未执行）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
 > **准入闸门**：UPG-P0-01 … UPG-P2-04 已全部收口（2026-12-15）；S0 起仍须 owner 逐包发令。
 > **2026-12-15 细化**：吸收同日「通用 Agent SDK 讨论纪要」——分层、边界三筛、编排层、稳定与精确四件事、可迁移性、模型无关、易漏清单与抽离顺序。
 
@@ -101,6 +101,7 @@
 | LOCAL-PROTOCOL-LOOPBACK ✅ 2026-12-15 | 本地 protocol v1 回环：独立 server 进程（127.0.0.1）+ petri-server 网络 client（不回退 in-process kernel）；鉴权/事件流/tool_call 宿主回调/状态落盘重启恢复/断线重连；冻结 schema 未改 | ✅ 已收口；E2E 1/1；证据 `acceptance/protocol-loopback-2026-12-15/` |
 | KERNEL-SDK-ALIYUN-BOUNDARY-REVIEW ✅ 2026-12-15 | 阿里云部署边界评审：网络/TLS+SSE nginx、鉴权/密钥/模型服务端配置、状态与 HA 边界、资源与 systemd/容器选型、发布运维/验收/风险未决项与分步方案 | ✅ 已收口（评审/方案落档，不操作云）；文档 `docs/aliyun-deployment-boundary-review-2026-12-15.md` |
 | ALIYUN-DEPLOYMENT-IMPLEMENTATION ✅ 2026-12-15 | 阿里云部署实施（D1–D9 all_recommended）：Node v24.24.0 + release `03cface0f` + systemd 单实例 `127.0.0.1:47890` + nginx 443 独立 SNI（内部 CA/来源白名单）+ DeepSeek openai-compatible 服务端 env + `/healthz`/SSE 心跳/tool callback 幂等权限超时 + 每日备份 timer；TLS 端到端验收/真实 smoke/重启恢复/重连/回滚演练全过 | ✅ 已部署并验收；文档 `docs/aliyun-deployment-implementation-2026-12-15.md`；证据 `acceptance/aliyun-deployment-2026-12-15/` |
+| PETRI-SERVER-CLOUD-CUTOVER ✅ 2026-12-15 | petri-server 云端 protocol 接入：env 驱动 TLS/SNI/CA/token（`PETRI_KERNEL_EXECUTION_BACKEND` + `KERNEL_PROTOCOL_*`）+ 本地 `/api/kernel-protocol/{status,describe,capabilities,state,tasks}`（JSON/SSE）+ 宿主 echo 回调 + `local` 回退开关；经真实 petri-server 连云端跑通 DeepSeek smoke/tool_call/重启恢复/断线重连/401/回退/泄漏审计 | ✅ 已收口；文档 `docs/petri-server-cloud-cutover-2026-12-15.md`；证据 `acceptance/petri-server-cloud-cutover-2026-12-15/` |
 
 > 外部/裁决保留：G-03 Java Runtime 不可用（源码就绪）、G-04 独立仓/npm publish 待 owner、G-07 完整安装包重打（G0 边界）、G-09 协议正式 v1 冻结待对外发布裁决、G-10 线上 Provider 实测待凭据/网络。
 
@@ -127,6 +128,8 @@
 > **阿里云部署边界评审（2026-12-15）**：只读评审/方案落档，不操作阿里云资源：文档 [`aliyun-deployment-boundary-review-2026-12-15.md`](./aliyun-deployment-boundary-review-2026-12-15.md)（结论/nginx TLS+SSE 配置要点/双层鉴权与 token 轮换/模型服务器端密钥与 DeepSeek 出网约束/stateFile 备份与单实例 HA 边界/服务器 1.6GiB 资源与 Node24-systemd 选型/验收与回滚/风险未决项 D1–D9/分步部署方案）。
 >
 > **阿里云部署实施（2026-12-15）**：D1–D9 all_recommended 落地：文档 [`aliyun-deployment-implementation-2026-12-15.md`](./aliyun-deployment-implementation-2026-12-15.md)（服务器改动清单/启动回滚轮换/验收结果/限制）；证据 `acceptance/aliyun-deployment-2026-12-15/`（`ALIYUN-DEPLOYMENT-EVIDENCE.json`、`ALIYUN-DEPLOYMENT-EVIDENCE.md`、公开 CA `kernel-protocol-ca.crt`）；代码提交 `3c220d759` + `7242d51b0` + `03cface0f`。
+>
+> **petri-server 云端接入（2026-12-15）**：文档 [`petri-server-cloud-cutover-2026-12-15.md`](./petri-server-cloud-cutover-2026-12-15.md)（env 配置/本地路由/回退开关/验收/限制）；证据 `acceptance/petri-server-cloud-cutover-2026-12-15/`；真实 petri-server 经 TLS 云端端点跑通 SSE+tool_call/DeepSeek smoke/重启恢复/重连/401/回退；当前出口命中白名单无需改云端。
 
 ## 4. 稳定与精确（工程硬要求）
 
@@ -163,7 +166,7 @@
 
 ## 8. 完成语义
 
-- **本档**：规划细化 + S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审 + 阿里云部署实施（仓内 SDK + 缺口补强 + 宿主 adapter/深层模块迁移 + 安装包重打/版本治理 + 外部条件裁决落地 + 阿里云 protocol server 实机部署/验收，2026-12-15）；对外独立仓/npm 发布未执行。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
+- **本档**：规划细化 + S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审 + 阿里云部署实施 + petri-server 云端接入（仓内 SDK + 缺口补强 + 宿主 adapter/深层模块迁移 + 安装包重打/版本治理 + 外部条件裁决落地 + 阿里云 protocol server 实机部署/验收 + petri-server 云端接入，2026-12-15）；对外独立仓/npm 发布未执行。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
 - **S0 DoD**：§3.1 八项交付物齐备并可复核；不改运行时代码；证据落盘；S1 清单/契约/门禁/风险获 owner 发令后进入 S1。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

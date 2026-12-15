@@ -8,3 +8,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T07:23:35.958Z -->
 | 🏁 **W8 结构与一致性处理完毕**：21 项中 17 项门禁/seam 落地（runtime DDL 冻结 / FK 统一 / 5 道新棘轮 / seq 单点 / limit 钳制 / DDL seam / sha 门接线），4 项 report-only 待裁决（保留策略 / 大版本依赖 / RS 模块测试 / 轮询改事件驱动）。6 批 test:changed 绿、closeout 全绿、Jev next=W9 0.96。 | 2026-12-08 | W8 / DONE-17-REPORT-4 |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T07:39:31.737Z -->
+| 🏁 **W8 四项再推进**：W8-16 只读保留审计（26 张零删除表证据）；W8-18 依赖过时报告挂 closeout（54 过时/17 大版本需裁决）；W8-20 重查发现只 1 个真缺测试并补齐；W8-21 SSE 1s 轮询改事件驱动 + 10s 兜底（心跳不动）。closeout 全绿；删除/大版本/RS 删除仍待裁决。 | 2026-12-08 | W8-REMAIN-SLICES / DONE |

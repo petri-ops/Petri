@@ -11753,6 +11753,24 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "petri-server-cloud-cutover-2026-12-15",
+      "note": "petri-server 云端 protocol 接入：env 配置/TLS-SNI-CA 复用/本地 kernel-protocol 路由/宿主 echo 回调/回退开关 + 验收证据。",
+      "patterns": [
+        "core/petri-server/kernel-protocol/**",
+        "core/petri-server/routes/kernel-protocol.js",
+        "core/petri-server/routes/index.js",
+        "test/kernel-protocol-cutover.test.mjs",
+        "acceptance/petri-server-cloud-cutover-2026-12-15/**"
+      ],
+      "tests": [
+        "test/kernel-protocol-cutover.test.mjs",
+        "test/kernel-protocol-loopback.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }
