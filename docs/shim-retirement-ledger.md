@@ -113,3 +113,7 @@
 | `core/petri-server/kernel-protocol/host-policy.js` | `core/packages/host-policy/index.js` | 2/1 | 保留（薄适配：旧 `decideHostToolPolicy/riskOf/capabilityGranted` 形状；规则引擎在 `@petri/host-policy`） | 2027-06-30 / v2.0 先到者 |
 | `core/petri-server/kernel-protocol/approval.js` | `core/packages/host-policy/lib/approval-core.js` | 2/1 | 保留（薄适配：旧同步 API + SQLite 持久化形状；记录/指纹/消费逻辑在 `@petri/host-policy`） | 2027-06-30 / v2.0 先到者 |
 | `core/petri-server/kernel-protocol/host-tools.js` | `core/packages/host-tools/index.js` | 2/1 | 保留（薄适配：旧回调 Map/扁平结果/executeToolCall 桥接；manifest/policy/approval/dispatcher 在 `@petri/host-tools`） | 2027-06-30 / v2.0 先到者 |
+
+## 6. HOST-SDK-H3 host-runtime（无新增旧路径 shim）
+
+- `@petri/host-runtime` 为新增宿主无关包（`host_*` 独立命名空间、driver 注入）；Petri 既有 `src/migration-runner.js`、`core/petri-server/helpers/approval/approval-persistence.js` 等迁移/持久化路径保持原行为不变（草案非目标：不改 Petri 产品表/29 SQL migrations/协议 stateFile），不新增 shim 行。

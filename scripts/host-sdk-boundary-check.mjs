@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * scripts/host-sdk-boundary-check.mjs — Host SDK 边界门禁（H1/H2）。
- * 扫描 core/packages/host-protocol、host-run-state、host-policy、host-tools：
+ * scripts/host-sdk-boundary-check.mjs — Host SDK 边界门禁（H1/H2/H3）。
+ * 扫描 core/packages/host-protocol、host-run-state、host-policy、host-tools、host-runtime：
  * - 仅允许 Node 内置、包内相对 require、std，以及明确白名单的共享纯原语
- *   （host-protocol -> kernel-sdk-ts/protocol.js；host-policy/host-tools -> kernel/lib/{canonical-json,redaction}.js）；
+ *   （host-protocol -> kernel-sdk-ts/protocol.js；host-policy/host-tools/host-runtime -> kernel/lib/{canonical-json,redaction}.js）；
  * - 禁止 @petri/kernel 运行时 / petri-server / shared-backend / express / electron / DB / PETRI_* env；
  * - process.env 仅允许出现在 host-tools/lib/node-adapters.js（受控白名单 sanitizeEnv 实现）。
  */
@@ -32,6 +32,11 @@ const HOST_PACKAGES = [
     rel: 'core/packages/host-tools',
     allowedFiles: ['core/packages/kernel/lib/canonical-json.js', 'core/packages/kernel/lib/redaction.js'],
     allowProcessEnv: ['core/packages/host-tools/lib/node-adapters.js'],
+  },
+  {
+    rel: 'core/packages/host-runtime',
+    allowedFiles: ['core/packages/kernel/lib/canonical-json.js', 'core/packages/kernel/lib/redaction.js'],
+    allowProcessEnv: [],
   },
 ];
 const BUILTIN_ALLOW = new Set([

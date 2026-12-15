@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 699,
+    "documentCount": 700,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 681
+    "managedMarkdown": 682
   },
   "documents": [
     {
@@ -14564,6 +14564,35 @@
       "registeredAt": "2026-12-15",
       "notes": "2026-12-15 HOST-SDK-H2：抽 host-policy + host-tools 0.1.0-preview.0（manifest/registry/workspace pack/dispatcher；policy/approval/admission）、Petri 旧路径薄 shim；HK 6/6、定向回归 52/52、边界 75/41/19 0 违规；不启动 H3/H4、不改冻结 schema、不发布。",
       "lastVerifiedAt": "2026-12-15"
+    },
+    {
+      "id": "HOST-SDK-H3",
+      "path": "docs/host-sdk-h3-runtime-2026-12-15.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "host-sdk-h3",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "H3-CODE-TESTS",
+      "touchSurface": [
+        "core/packages/host-runtime/**",
+        "scripts/host-sdk-boundary-check.mjs",
+        "test/host-sdk-h3.test.mjs",
+        "acceptance/host-sdk-h3-2026-12-15/**",
+        "docs/host-sdk-h3-runtime-2026-12-15.md"
+      ],
+      "sharedBaselines": [],
+      "tags": [
+        "agent-kernel",
+        "sdk",
+        "runtime",
+        "sqlite",
+        "audit",
+        "harness"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 HOST-SDK-H3：抽 host-runtime 0.1.0-preview.0（SQLite driver 注入、迁移/备份恢复、runs/toolJobs/localEvents/approvals/idempotency/artifacts/audit）；不启动 H4/H5、不改冻结 schema、不发布。"
     }
   ],
   "lastUpdated": "2026-12-15"

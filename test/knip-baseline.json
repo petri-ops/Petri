@@ -303,6 +303,7 @@
     "files::core/packages/host-policy/index.d.ts",
     "files::core/packages/host-protocol/index.d.ts",
     "files::core/packages/host-run-state/index.d.ts",
+    "files::core/packages/host-runtime/index.d.ts",
     "files::core/packages/host-tools/index.d.ts",
     "files::core/packages/kernel-sdk-ts/index.ts",
     "files::core/packages/kernel-sdk-ts/protocol.d.ts",
@@ -678,6 +679,11 @@
     {
       "key": "files::core/packages/host-tools/index.d.ts",
       "reason": "0.1.0-preview.0 公共 TypeScript 类型契约（与 host-protocol/host-run-state 同口径）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "files::core/packages/host-runtime/index.d.ts",
+      "reason": "0.1.0-preview.0 公共 TypeScript 类型契约（与 host-protocol/host-policy/host-tools 同口径）",
       "date": "2026-12-15"
     }
   ]

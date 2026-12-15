@@ -1,0 +1,35 @@
+{
+  "name": "@petri/host-runtime",
+  "version": "0.1.0-preview.0",
+  "private": true,
+  "description": "Petri Host SDK 宿主无关本地持久化与生命周期（SQLite schema/migration/backup、runs/toolJobs/localEvents/approvals/idempotency/artifacts/audit；driver 注入）",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib/common.js",
+    "lib/constants.js",
+    "lib/migrations.js",
+    "lib/stores/approval-store.js",
+    "lib/stores/artifact-store.js",
+    "lib/stores/audit-store.js",
+    "lib/stores/idempotency-store.js",
+    "lib/stores/local-event-store.js",
+    "lib/stores/run-store.js",
+    "lib/stores/tool-job-store.js",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "author": "Petri"
+}

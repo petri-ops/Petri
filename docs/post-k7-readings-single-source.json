@@ -1,11 +1,11 @@
 {
   "_about": "第五轮 L0-8 数字口径单源（蓝图 L-45/L-76/L-81/L-84）：文档引用读数一律以本 JSON 为准；由 scripts/post-k7-readings-generate.mjs 当场实测生成，禁止手抄/手改。",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T08:31:25.617Z",
-  "sourceCommit": "1dfe86c09e1718976ba491a89c858f233af48174",
+  "generatedAt": "2026-12-15T08:39:29.975Z",
+  "sourceCommit": "bbdd2e8242fe5713ecf3677c833b3a37602cc956",
   "generator": "node scripts/post-k7-readings-generate.mjs",
   "impactMap": {
-    "rules": 537,
+    "rules": 538,
     "unmappedTests": 106,
     "coverageBaselineUpdatedAt": "2026-11-27",
     "source": [
@@ -14,13 +14,13 @@
     ]
   },
   "docRegistry": {
-    "documentCount": 699,
-    "managedMarkdown": 681,
+    "documentCount": 700,
+    "managedMarkdown": 682,
     "registryLastUpdated": "2026-12-15",
     "source": "docs/DOC-REGISTRY.json"
   },
   "tests": {
-    "nodePhysicalTestFiles": 993,
+    "nodePhysicalTestFiles": 994,
     "frontendTestFiles": 453,
     "unmappedTests": 106,
     "denominatorNote": "628 是三段分片清单读数（test:all:sharded 的清单长度口径），700 是物理 test/*.test.mjs 文件数——两个分母不得混用（L-84）。",
