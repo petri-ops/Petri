@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "kind": "kernel-sdk-s10-evidence",
+  "generatedAt": "2026-12-15T06:22:30.594Z",
+  "rootPackageVersion": "0.0.7",
+  "packages": {
+    "kernel": {
+      "name": "@petri/kernel",
+      "version": "0.2.0",
+      "private": true,
+      "license": "MIT",
+      "author": "Petri",
+      "publishConfig": null
+    },
+    "kernelAdapters": {
+      "name": "@petri/kernel-adapters",
+      "version": "0.2.0",
+      "private": true,
+      "license": "MIT",
+      "author": "Petri",
+      "publishConfig": null
+    },
+    "kernelCli": {
+      "name": "@petri/kernel-cli",
+      "version": "0.2.0",
+      "private": true,
+      "license": "MIT",
+      "author": "Petri",
+      "publishConfig": null
+    },
+    "kernelSdk": {
+      "name": "@petri/kernel-sdk",
+      "version": "1.0.0-preview.2",
+      "private": true,
+      "license": "MIT",
+      "author": "Petri",
+      "publishConfig": null
+    }
+  },
+  "changelogs": {
+    "kernel": {
+      "path": "core/packages/kernel/CHANGELOG.md",
+      "ok": true
+    },
+    "kernelAdapters": {
+      "path": "core/packages/kernel-adapters/CHANGELOG.md",
+      "ok": true
+    },
+    "kernelCli": {
+      "path": "core/packages/kernel-cli/CHANGELOG.md",
+      "ok": true
+    },
+    "kernelSdk": {
+      "path": "core/packages/kernel-sdk-ts/CHANGELOG.md",
+      "ok": true
+    }
+  },
+  "packaging": {
+    "command": "npm run prebuild && npm run build:all && electron-builder --mac --arm64 --publish never",
+    "app": {
+      "path": "dist/mac-arm64/Petri.app",
+      "infoPlistVersion": "0.0.7",
+      "buildSubject": {
+        "sourceCommit": "5104fa3fff072c62f8311854b264349e86f05232",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "packageVersion": "0.0.7"
+      }
+    },
+    "dmg": {
+      "path": "dist/Petri-0.0.7-arm64.dmg",
+      "bytes": 220974162,
+      "sha256": "277493ea2ce52899816cbb93932047c9e02df25ddeaac2051e0ca8e0b7611021"
+    },
+    "simulatedLayout": {
+      "ok": true,
+      "filesCopied": 83,
+      "kernelName": "@petri/kernel",
+      "ports": 7,
+      "runtimeStatus": "completed",
+      "output": "packaged-ok"
+    },
+    "realLayout": {
+      "ok": true,
+      "appPath": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/dist/mac-arm64/Petri.app",
+      "resources": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/dist/mac-arm64/Petri.app/Contents/Resources",
+      "buildSubject": {
+        "sourceCommit": "5104fa3fff072c62f8311854b264349e86f05232",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "packageVersion": "0.0.7"
+      },
+      "packages": {
+        "kernel": {
+          "files": 81,
+          "name": "@petri/kernel",
+          "version": "0.2.0",
+          "private": true,
+          "hasChangelog": true
+        },
+        "kernel-adapters": {
+          "files": 40,
+          "name": "@petri/kernel-adapters",
+          "version": "0.2.0",
+          "private": true,
+          "hasChangelog": true
+        },
+        "kernel-cli": {
+          "files": 4,
+          "name": "@petri/kernel-cli",
+          "version": "0.2.0",
+          "private": true,
+          "hasChangelog": true
+        },
+        "kernel-sdk-ts": {
+          "files": 3,
+          "name": "@petri/kernel-sdk",
+          "version": "1.0.0-preview.2",
+          "private": true,
+          "hasChangelog": true
+        },
+        "std": {
+          "files": 2,
+          "name": null,
+          "version": null,
+          "private": null,
+          "hasChangelog": false
+        },
+        "shared-config": {
+          "files": 2,
+          "name": null,
+          "version": null,
+          "private": null,
+          "hasChangelog": false
+        }
+      },
+      "load": {
+        "electronRunAsNode": true,
+        "nodeVersion": "v24.21.0",
+        "kernelName": "@petri/kernel",
+        "kernelVersion": "0.2.0",
+        "contractVersion": 1,
+        "ports": 7,
+        "sdkVersion": "1.0.0-preview.2",
+        "runtimeStatus": "completed",
+        "output": "packaged-ok",
+        "adaptersKeys": [
+          "lib",
+          "loopPersistence",
+          "policyStore",
+          "providers",
+          "storage",
+          "toolRouter"
+        ],
+        "oldBinderActiveJob": true,
+        "oldBinderFunnel": true
+      }
+    }
+  },
+  "externalPublish": {
+    "executed": false,
+    "reason": "用户明确：可以打安装包、做好版本控制，但不需要发布；所有包保持 private: true。"
+  },
+  "limitations": [
+    "本机 macOS arm64 完整 DMG 已重打并验证 packaged Resources 加载；x64 DMG 交叉构建因 Electron x64 下载超时未产出。",
+    "Windows NSIS 未在 macOS 本机构建（跨平台出包留 CI/Windows 环境）。"
+  ],
+  "gates": {
+    "allPass": true,
+    "passed": 5,
+    "total": 5,
+    "failed": [],
+    "items": [
+      {
+        "name": "semver_single_source",
+        "ok": true,
+        "detail": "kernel=0.2.0 adapters=0.2.0 cli=0.2.0 sdk=1.0.0-preview.2"
+      },
+      {
+        "name": "changelogs_present",
+        "ok": true,
+        "detail": "packageChangelogs=4/4 root=true"
+      },
+      {
+        "name": "no_external_publish",
+        "ok": true,
+        "detail": "privatePackages=4/4 publishScripts=0 executed=false"
+      },
+      {
+        "name": "simulated_packaged_layout",
+        "ok": true,
+        "detail": "files=83 kernel=@petri/kernel runtime=completed output=packaged-ok"
+      },
+      {
+        "name": "real_packaged_artifact",
+        "ok": true,
+        "detail": "dmg=220974162B sha256=277493ea2ce52899 appVersion=0.0.7 kernel=0.2.0 runtime=completed"
+      }
+    ]
+  },
+  "remainingExternal": [
+    "G-03 Java client：本机无 Java Runtime（javac/java 不可用），源码就绪，未编译/运行（external-blocked）。",
+    "G-09 协议正式 v1 冻结：当前仓内预览 @petri/kernel-sdk 1.0.0-preview.2；正式冻结与对外兼容承诺待发布裁决。",
+    "G-10 真实线上 Provider / 公网实测：参考 adapter 仅注入 fetch 验证；线上待凭据/网络条件。",
+    "G-04 独立仓 / npm 发布：未执行（用户明确不需要发布，包保持 private）。"
+  ]
+}

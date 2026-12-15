@@ -11641,7 +11641,7 @@
         "test/agent-kernel-sdk-s8.test.mjs",
         "test/agent-kernel-sdk-s9.test.mjs",
         "test/agent-kernel-sdk-s10.test.mjs",
-        "test/post-s7-version-parity-gate.test.mjs"
+        "test/post-s7-h8-version-parity.test.mjs"
       ],
       "commands": [
         "docs-check"

@@ -68,3 +68,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T06:02:47.422Z -->
 最后更新：2026-12-15（✅ **KERNEL-SDK-S1 仓内抽包 收口（连续预授权 · Petri 第一宿主）**：`core/packages/kernel` 28 文件（`@petri/kernel` 0.1.0 / contract v1）：loop×8 + redaction + harness 纯模块×3 抽取（12 文件/5,580 行），旧路径 12 个 ≤4 行薄 shim；7 ports（ModelProvider/ToolRegistry/Policy/Storage/EventSink/Memory/Orchestrator）；`state.js`（schemaVersion=1/checksum/脱敏/迁移器）；`runtime/task-runner.js`（ports 注入/tool-policy-approval-events-loop）；`scripts/kernel-boundary-check.mjs` 零宿主依赖门禁（28 文件 0 违规，负例必红）；Petri 消费者直连内核；HK-01 6/6、Golden 8/8、回归 758/758、Harness Golden 6/6、closeout 28/28；0 新依赖；证据 `acceptance/agent-kernel-sdk-s1/`；下一包 S2。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T06:23:12.290Z -->
+最后更新：2026-12-15（✅ **KERNEL-SDK-S2 第二宿主 + 编排 收口（连续预授权）**：`kernel/orchestration/task-api.js` 单一 Task API（5 模式、默认开/false 关/custom 换、权限收敛、预算/并发、重复 id、上下文隔离、取消级联、冲突 first/last/fail、traceTree/成本/evidence）；`core/packages/kernel-cli`（仅 @petri/kernel + Node 内置；mock provider/echo/文件存储/默认审批拒绝+--auto-approve/state-out）；CLI 与内核直接 runtime 同 Golden parity；HK-01 4/4、Golden 8/8、边界 30 文件 0 违规、closeout 28/28；0 新依赖；证据 `acceptance/agent-kernel-sdk-s2/`；下一包 S3。G0 永久 maintained · G1 进行中（六序按令推进）。）

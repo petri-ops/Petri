@@ -134,6 +134,10 @@ const evidence = {
     executed: false,
     reason: '用户明确：可以打安装包、做好版本控制，但不需要发布；所有包保持 private: true。',
   },
+  limitations: [
+    '本机 macOS arm64 完整 DMG 已重打并验证 packaged Resources 加载；x64 DMG 交叉构建因 Electron x64 下载超时未产出。',
+    'Windows NSIS 未在 macOS 本机构建（跨平台出包留 CI/Windows 环境）。',
+  ],
   gates: {
     allPass: checks.every((c) => c.ok),
     passed: checks.filter((c) => c.ok).length,
