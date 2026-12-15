@@ -1,6 +1,6 @@
 ---
 name: petri-code-review
-description: Use when reviewing code diffs/commits; auditing contract drift, second truth, silent failures, patch stacking; grading severity or writing review report. 评审代码/diff、质量把关时使用。
+description: Use when reviewing code diffs/commits: contract drift, second truth, silent failures, patch stacking, severity/report. 评审代码/diff、质量把关时使用。
 ---
 归属（2026-12-15 H5 新结构）：共享
 
@@ -18,6 +18,8 @@ description: Use when reviewing code diffs/commits; auditing contract drift, sec
 5. **边界安全**——路径白名单、参数数组 spawn（无 shell 拼接）、IPC sender 守卫、重操作两段式确认门。
 6. **死代码残留**——重构删干净没有、空壳预留、临时文件；**补丁堆积**触发「补丁 vs 重构」判断：给吸收进单一结构的 scoped 重构方案或登记重构候选，不批准无判断再垫一层。
 7. **最小化（YAGNI 五问）**——不做行不行？既有实现/导出可复用吗？标准库或既有依赖可达吗？新依赖必要吗（走 `DEPENDENCY-CHANGE-CHECKLIST`，默认不增）？行数可更少吗？有问答「是」即按严重度给发现。
+
+内核/Host 改动加查：边界门禁、freeze SHA、`kernel-repo.pin.json` 双仓一致。
 
 ## 顺序与批准标准
 

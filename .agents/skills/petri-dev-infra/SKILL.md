@@ -11,12 +11,13 @@ description: Use Petri development infrastructure when starting or resuming a se
 
 ## 资产地图
 
-`PORTING.md`（跨仓库复用）· `scripts/`（workspace-state / hygiene-check / closeout-gates / normalize-eol）· `dev-verify/`（lib.cjs 四原语 + flows/；**无可见窗口纪律 canonical**）· `templates/delegation-contract.md`（**委派契约 canonical**）· `references/DEV-DECISION-TOOLS.md`（**G7 canonical**）· `references/DEBUGGING-ATTRIBUTION-DISCIPLINE.md` · `references/JEV-CLOUD-PROVISIONING.md` · `references/FILE-TREE-POLICY.md` · `references/PRODUCT-PRINCIPLES.md`（随包速查，冲突以宿主 `AGENTS.md` 为准）。`package.json` 接线 `state / hygiene:check / closeout / verify`；产品 Skill 工具（`skills:check / scaffold`）是产品轨道，不在本包。
+`PORTING.md`（跨仓库复用）· `scripts/`（workspace-state / hygiene-check / closeout-gates / normalize-eol）· `dev-verify/`（lib.cjs 四原语 + flows/；**无可见窗口纪律 canonical**）· `templates/delegation-contract.md`（**委派契约 canonical**）· `references/DEV-DECISION-TOOLS.md`（**G7 canonical**）· `references/DEBUGGING-ATTRIBUTION-DISCIPLINE.md` · `references/JEV-CLOUD-PROVISIONING.md` · `references/FILE-TREE-POLICY.md` · `references/PRODUCT-PRINCIPLES.md`（冲突以 `AGENTS.md` 为准）。`package.json` 接线 `state / hygiene:check / closeout / verify`；产品 Skill 工具 `skills:check/scaffold` 属产品轨道，不在本包。
 
 ## 开始或恢复会话
 
 - 先跑 `npm run state`（分支/WIP、AUDIT-LOG 未决 🔴 先处理 🟢 评估、active 工作包）；与 canonical 冲突以 canonical 为准——本命令是聚合呈现，不是第二真相源。
-- **预授权连续工作**（2026-09-20 裁决）：用户预授权时跳过「汇报后等裁决」，启动三步后直接开工；遇到新依赖/破坏性操作/范围变更/质量红线才停下。无预授权默认汇报后等裁决；两种模式 closeout 与回写纪律相同。
+- 内核/Host SDK 在本地独立仓 `../petri-kernel`（无远端/不发布）；改内核包先在该仓提交+tag，再更新 `kernel-repo.pin.json` 并跑 `gate:kernel-repo`（本地 `build:*` 已强制）。
+- **预授权连续工作**：用户预授权时跳过「汇报后等裁决」，启动三步后直接开工；遇新依赖/破坏性操作/范围变更/质量红线才停。无预授权先等裁决；两模式 closeout 与回写纪律相同。
 
 ## 宣称收口之前
 
@@ -35,7 +36,7 @@ description: Use Petri development infrastructure when starting or resuming a se
 
 ### 平台与脚本纪律（Windows/中文实机）
 
-多行脚本落盘执行（`.cjs`/`.ps1`），禁内联长逻辑 · `.ps1` ASCII-only、跨进程中文 base64 · spawn 参数上限（Win ~32KB / Linux 128KB）→ 大载荷 stdin 分块 · CodeMirror 注入用 `cm.focus()` + `execCommand('insertText')` · 写完脚本先 `node --check` · 原生弹窗不信任前台（EnumWindows + hwnd 直投）· **换行漂移最隐蔽**（`git diff` 看不见）——SHA 逐字节门禁恒红先 `git ls-files --eol`，再 `normalize-eol.mjs --write`（`hygiene:check` 检项 3）· 基线对照可逆性只对已提交内容成立（回退前看全量 `git status`，恢复后内容断言核验）· Windows 测试债四类固定因根（tar 盘符 `--force-local` + 回查生产代码；`new URL().pathname` → `fileURLToPath()`；better-sqlite3 EPERM teardown 容忍；契约漂移伪装环境债）· git-bash 禁写 `>nul 2>nul`（会造仓库根 `nul` 文件），用 `>/dev/null 2>&1`，**勿把 nul 加进 .gitignore**。
+多行脚本落盘执行（`.cjs`/`.ps1`），禁内联长逻辑 · `.ps1` ASCII-only、跨进程中文 base64 · spawn 参数上限（Win ~32KB / Linux 128KB）→ 大载荷 stdin 分块 · CodeMirror 注入用 `cm.focus()` + `execCommand('insertText')` · 写完脚本先 `node --check` · 原生弹窗不信任前台（EnumWindows + hwnd 直投）· **换行漂移最隐蔽**（`git diff` 看不见）——SHA 逐字节门禁恒红先 `git ls-files --eol`，再 `normalize-eol.mjs --write`（`hygiene:check` 检项 3）· 基线对照可逆性只对已提交内容成立（回退前看全量 `git status`，恢复后内容断言核验）· Windows 测试债四类：tar 盘符 `--force-local`+回查生产代码；`new URL().pathname`→`fileURLToPath()`；better-sqlite3 EPERM teardown 容忍；契约漂移伪装环境债· git-bash 禁写 `>nul 2>nul`，用 `>/dev/null 2>&1`，**勿把 nul 加进 .gitignore**。
 
 ## 端口与后端实例纪律（双端唯一标准源）
 

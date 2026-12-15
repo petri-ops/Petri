@@ -9,17 +9,17 @@ description: Govern Petri (格物) plans, Goals, work packages, canonical docume
 
 Keep one recoverable project truth while preserving code, evidence, user work, and active Agent work.
 
-References（细节在本文件夹，本文件是入口）：`WORK-PACKAGE-LAUNCH-CHECKLIST.md`（立项逐项过，未勾且无用户豁免即未就绪）· `STAGE-CLOSEOUT-CHECKLIST.md`（**G3 canonical**：每次阶段/Goal 收口按序执行）· `NEXT-STEP-BRIEF.md`（**G1 canonical**：任务完成后的下一步提示唯一形态）· `NEXT-PHASE-PROMPT-HANDOFF.md`（收口后落档下一阶段提示词：只落草案、不自动发令）· `AUDIT-LOG-ENTRY-TEMPLATE.md` · `POSTMORTEM-TEMPLATE.md` · `DEPENDENCY-CHANGE-CHECKLIST.md`（默认答案「不加」）· `TASK-FORM-TAXONOMY.md`（先定形态）。
+References（细节本文件夹）：`WORK-PACKAGE-LAUNCH-CHECKLIST.md`（立项逐项过，未勾且无豁免即未就绪）· `STAGE-CLOSEOUT-CHECKLIST.md`（**G3 canonical**：收口按序）· `NEXT-STEP-BRIEF.md`（**G1 canonical**：下一步提示）· `NEXT-PHASE-PROMPT-HANDOFF.md`（收口后落草案，不自动发令）· `AUDIT-LOG-ENTRY-TEMPLATE.md` · `POSTMORTEM-TEMPLATE.md` · `DEPENDENCY-CHANGE-CHECKLIST.md`（默认「不加」）· `TASK-FORM-TAXONOMY.md`（先定形态）。
 
-## Load the governing context（会话恢复顺序 · canonical）
+## Load context（恢复顺序 · canonical）
 
-① 读 `docs/AUDIT-LOG.md`（🔴 先处理、🟢 评估）；② `git status --short --branch` + 近期提交 + `git worktree list`（不覆盖未知 WIP）；③ `docs/document-governance.md` + `docs/DOC-REGISTRY.json`；④ 建/用/合并/删 worktree 前读 `docs/worktree-governance.md`；⑤ 只读相关的 canonical roadmap / handoff / 审计 / 工作包文档；`docs/archive/` 不定当前状态。
+① 读 `docs/AUDIT-LOG.md`（🔴 先处理、🟢 评估）；② `git status --short --branch` + 近期提交 + `git worktree list`（不覆盖未知 WIP）；③ `docs/document-governance.md` + `docs/DOC-REGISTRY.json`；④ 建/用/合并/删 worktree 前读 `docs/worktree-governance.md`；⑤ 按需读 roadmap/handoff/审计/工作包；`docs/archive/` 不定当前状态。
 
 ## Route the work
 
 **Start or change a work package** — 先按 `TASK-FORM-TAXONOMY.md` 定形态并登记；BLOCK 形态跑 `WORK-PACKAGE-LAUNCH-CHECKLIST.md`。范围是既有包增量 → 复用 Plan ID；独立责任与验收边界才建新 ID。新受治理 Markdown 在 `docs/DOC-REGISTRY.json` 登记并给可发现入口；canonical plan 写清范围、排除项、依赖、证据位置、验收门禁、完成语义。只有优先级/可恢复状态真变化才更新 roadmap/handoff；同一 `truthDomain` 拒绝第二个 active canonical。
 
-**Judge patch vs. refactor before changing existing code** — 动手前显式判断：出现以下信号即重构——①同一处第二次以上叠层修（条件套条件/flag 套 flag）；②需要同一概念的第二变体（并行路径、近似重复 helper、按调用方绕行）；③必须绕过既有抽象或重复代码已拥有的知识。无信号 → 就地 patch 并在 canonical plan 写明。重构只在有行为基线时发布（拆前定向测试绿、拆后同套绿，BLOCK-92 先例）；扩范围先取用户裁决；purity = 更少结构，不是更新结构。
+**Judge patch vs. refactor** — 动手前判断：以下即重构——①同一处第二次以上叠层修（条件套条件/flag 套 flag）；②需要同一概念的第二变体（并行路径、近似重复 helper、按调用方绕行）；③必须绕过既有抽象或重复代码已拥有的知识。无信号 → 就地 patch 并在 plan 写明。重构需行为基线（拆前绿→拆后绿，BLOCK-92）；扩范围先取裁决；purity=更少结构。
 
 **Continue active work** — 先对照 Git / 运行时 / DB / Artifact / acceptance 证据再信文字状态；更新既有 canonical plan 不新建进度笔记；保留无关 WIP，有其他 active 包时不批量搬文档；验收证据与说明文档分离。
 
@@ -31,13 +31,15 @@ References（细节在本文件夹，本文件是入口）：`WORK-PACKAGE-LAUNC
 
 **Use worktrees** — 遵守 `docs/worktree-governance.md` 的屏障与就绪门；一 worktree = 一分支 = 一 Agent = 一有界工作包；隔离端口/userData/SQLite/results/临时文件/日志；经 Git 提交或评审 patch 合并，绝不复制目录合并；文件所有权重叠或 canonical 契约被改动时停止并行；只在提交/快照、合并或明确保留、状态干净、Artifact/ChangeSet 校验通过后才移除。
 
+> `petri-kernel` 本地独立仓不适用本 registry/单包治理：版本靠本地 tag + `kernel-repo.pin.json`，无远端/不发布。
+
 ## Run the deterministic controls
 
 `npm run state`（聚合呈现层，非第二真相源）· `npm run closeout`（聚合门链 fail-fast，门数现读；`--gate` 追加专项门；全绿是必要非充分条件）· `docs:status` / `docs:check`（registry schema、路径、canonical 真值唯一、入口、覆盖）/ `docs:reconcile`（只列候选不动文件）· 决策建议器到点即跑（见 `petri-dev-infra/references/DEV-DECISION-TOOLS.md`，**G7 canonical**）。
 
 ## Scope & independence
 
-本 skill 所需规则、判据、清单、模板都在本文件夹；点名的 `docs/` 文件是宿主仓**运行数据**（声明触点，不是外部知识依赖——宿主没有就在该路径 bootstrap，而不是复制进来）。机械工具在兄弟 skill `$petri-dev-infra`，本 skill 的步骤不依赖它也可执行。
+规则/判据/清单/模板都在本文件夹；点名的 `docs/` 是宿主仓**运行数据**（宿主无则在该路径 bootstrap，勿复制）。机械工具在兄弟 skill `$petri-dev-infra`，本 skill 不依赖它也可执行。
 
 ## Choose the smallest sufficient validation scope（G4 canonical）
 

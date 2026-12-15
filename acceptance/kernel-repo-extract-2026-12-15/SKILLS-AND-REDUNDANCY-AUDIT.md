@@ -13,7 +13,7 @@
   - knip 其余未用文件/导出、277 个 scripts 索引化、worktree（7 个 Orca + 1 prunable）与未跟踪 WIP 归属清理。
   - 文档：`docs/README.md`、`docs/DOC-REGISTRY.json`、`docs/post-k7-readings-single-source.json` 有并发 WIP 未提交，本轮未触碰；历史 H5 文档「未建独立仓」保留历史原文，当前入口已由 `AGENTS.md`/`core/README.md`/`docs/agent-kernel-sdk-plan` 补记。
 
-## 3. Skills 审计（只读，未改 `.agents/skills`）
+## 3. Skills 审计（2026-12-15 已落地净零更新）
 - 现状：7 项 skills，归属分类见 `docs/project-skills-ownership-2026-12-15.md`；全局 grep 未发现直接写死 `core/packages` 路径。
 - 缺口：`petri-dev-infra` 未说明「内核/Host 源码在本地 `../petri-kernel`，改内核包需提交/tag 后更新 `kernel-repo.pin.json`，不建远端/不发布」；`petri-project-governance` 仍是 Petri 单仓 docs/registry 流程，未说明 `petri-kernel` 本地轻量版本控制；`petri-code-review` 未把「边界门禁/freeze/pin 双仓同步」列入检查点；`petri-ui-design`/`petri-css-theme` 与本次迁出无关但未做现状复核。
-- 约束：指令体量门禁（AGENTS.md + `.agents/skills/**/*.md`）当前 59991 字符 ≤ 60000，几乎满额；任何 skills 增补（需约 150–300 字符）必须先在同一文档做净零等量压缩，建议单独立一个纯文档 skill 更新包，本轮未改以免破 60k 门禁。
+- 约束：指令体量门禁（AGENTS.md + `.agents/skills/**/*.md`）当前 59991 字符 ≤ 60000，几乎满额；任何 skills 增补（需约 150–300 字符）必须先在同一文档做净零等量压缩，已按净零压缩在 skills 中落地双仓说明：`petri-dev-infra`（本地独立仓/提交 tag/更新 pin/gate:kernel-repo/本地 build:* 强制）、`petri-project-governance`（petri-kernel 不适用 Petri registry/单包治理，版本靠本地 tag+pin）、`petri-code-review`（内核/Host 改动加查边界门禁/freeze/pin 双仓一致）；同步压缩旧描述，指令体量 59989 ≤ 60000。
