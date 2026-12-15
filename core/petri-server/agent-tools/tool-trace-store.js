@@ -48,6 +48,7 @@ function createToolTraceStore(options = {}) {
       argsSummary: args.text,
       resultSummary: result.text,
       truncated: Boolean(record.truncated || args.truncated || result.truncated),
+      contract: record.contract || null,
     }));
     prune();
   }

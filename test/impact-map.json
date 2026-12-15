@@ -11127,6 +11127,30 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "upg-p1-03-tool-contract-v2",
+      "note": "UPG-P1-03 工具契约 2.0：契约侧车（schema/权限 capability/幂等标记/errorModel/审计与回放）、统一调用协议（兼容 MCP/skills/packs、结构化错误、投影别名归一）、trace 附 contract 摘要与旧工具兼容迁移说明。证据 acceptance/upgrade-2026-12-14/UPG-P1-03-*。",
+      "patterns": [
+        "core/petri-server/agent-tools/tool-contract-v2.js",
+        "core/petri-server/agent-tools/tool-trace-store.js",
+        "core/petri-server/agent-tools/tool-execution.js",
+        "scripts/upg-p1-03-*.mjs",
+        "test/upg-p1-03-*.test.mjs",
+        "acceptance/upgrade-2026-12-14/UPG-P1-03-*"
+      ],
+      "tests": [
+        "test/upg-p1-03-tool-contract.test.mjs",
+        "test/agent-tool-result.test.mjs",
+        "test/agent-tool-registry.test.mjs",
+        "test/block109-p2-tool-metadata.test.mjs",
+        "test/tool-contract-prompt.test.mjs",
+        "test/block346-ide-tool-contracts.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

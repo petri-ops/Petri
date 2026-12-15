@@ -5,6 +5,7 @@ const { redactSensitiveValue } = require('../../shared-backend/redaction');
 const { interceptAgentToolCall } = require('./agent-tool-interceptor');
 const { getToolContract } = require('./registry');
 const { toolTraceStore } = require('./tool-trace-store');
+const { summarizeToolContract } = require('./tool-contract-v2');
 // EVO-1 — Observe 工具失败自观测（fail-soft；appendTrace 旁路，零外发）
 const { recordIncident } = require('../helpers/observability/incident-log');
 
@@ -88,6 +89,7 @@ function appendTrace(envelope, args, result, ctx) {
     projectId: normalizeProjectId(ctx && ctx.projectId),
     args,
     result,
+    contract: summarizeToolContract(envelope.tool),
   });
   // EVO-1 Observe — 工具失败旁路（envelope.status=error|denied 即失败；ctx 可选上下文，
   // message 取 terminationReason 交 incident-log 脱敏；fail-soft 不阻断工具结果回灌）。

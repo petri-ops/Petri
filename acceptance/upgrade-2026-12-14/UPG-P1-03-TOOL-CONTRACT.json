@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "kind": "upg-p1-03-tool-contract-evidence",
+  "generatedAt": "2026-12-15T03:40:28.067Z",
+  "baselineCommit": "f54c7363f",
+  "classification": "static_contract_and_pure_protocol_check_no_live_provider",
+  "counts": {
+    "builtinTools": 124,
+    "goldenCore": 53,
+    "goldenCoreSchema": 53,
+    "goldenCorePermission": 53,
+    "goldenCoreIdempotency": 53,
+    "domainPack": 69,
+    "compatLegacy": 2,
+    "contractsComplete": 124,
+    "byIdempotency": {
+      "non-idempotent": 65,
+      "pure": 54,
+      "idempotent": 2,
+      "keyed": 3
+    },
+    "byCapability": {
+      "agent.orchestration": 9,
+      "agent.state": 5,
+      "retrieval.read": 3,
+      "browser.write": 3,
+      "media.read": 2,
+      "browser.read": 4,
+      "browser.control": 1,
+      "godot.write": 2,
+      "media.generate": 4,
+      "computer.read": 3,
+      "computer.write": 6,
+      "knowledge.read": 6,
+      "knowledge.write": 9,
+      "mcp.call": 1,
+      "notebook.write": 1,
+      "model3d.read": 3,
+      "model3d.write": 9,
+      "remote.write": 1,
+      "remote.read": 1,
+      "workspace.exec": 4,
+      "workspace.read": 8,
+      "result-studio.write": 1,
+      "result.write": 11,
+      "result.read": 8,
+      "system.info": 1,
+      "session.read": 5,
+      "tool.job": 1,
+      "skill.invoke": 3,
+      "svg.read": 1,
+      "svg.write": 1,
+      "network.egress": 2,
+      "workspace.write": 5
+    },
+    "incomplete": []
+  },
+  "protocol": {
+    "valid": true,
+    "missingRequired": {
+      "code": "invalid_arguments",
+      "message": "工具参数不符合 schema",
+      "tool": "workspace_read",
+      "retryable": false,
+      "details": [
+        {
+          "path": "$.path",
+          "code": "required"
+        }
+      ]
+    },
+    "badType": {
+      "code": "invalid_arguments",
+      "message": "工具参数不符合 schema",
+      "tool": "workspace_read",
+      "retryable": false,
+      "details": [
+        {
+          "path": "$.path",
+          "code": "invalid_type",
+          "expected": "string"
+        }
+      ]
+    },
+    "badJson": {
+      "code": "invalid_arguments",
+      "message": "工具参数不是合法 JSON",
+      "tool": "workspace_read",
+      "retryable": false,
+      "details": [
+        {
+          "path": "$",
+          "code": "invalid_json"
+        }
+      ]
+    },
+    "unknown": {
+      "code": "unknown_tool",
+      "message": "未知工具：definitely_missing_tool",
+      "tool": "definitely_missing_tool",
+      "retryable": false,
+      "details": null
+    },
+    "alias": {
+      "projected": "generate_image",
+      "canonical": "generate.image",
+      "normalized": true
+    },
+    "external": {
+      "mcp": {
+        "capability": "mcp.call",
+        "idempotency": "pure",
+        "needsApproval": true,
+        "invocationOk": true
+      },
+      "skill": {
+        "capability": "skill.invoke",
+        "idempotency": "non-idempotent",
+        "invocationOk": true
+      },
+      "pack": {
+        "capability": "pack.invoke",
+        "idempotency": "non-idempotent"
+      }
+    }
+  },
+  "auditReplay": {
+    "auditRecord": {
+      "schemaVersion": "tool-contract-v2",
+      "traceId": "trace_p103",
+      "callId": "call_p103",
+      "tool": "workspace_write",
+      "source": "agent",
+      "capability": "workspace.write",
+      "idempotency": "keyed",
+      "replayKey": "5ac52bf2e10ff9f29afd60f328324c72e471105af0ad4f4b0c1aac044a09b494",
+      "permission": {
+        "readOnly": false,
+        "destructive": false,
+        "needsApproval": true,
+        "riskTier": "R2",
+        "sideEffect": "workspace-write"
+      },
+      "argsSummary": "{\"path\":\"out.txt\",\"content\":\"hello\",\"apiKey\":\"[REDACTED]\"}",
+      "status": "success",
+      "terminationReason": "success",
+      "durationMs": 12.5
+    },
+    "replayPlan": {
+      "replayableCount": 2,
+      "blockedCount": 1,
+      "confirmationCount": 1,
+      "requiresConfirmation": true,
+      "steps": [
+        {
+          "tool": "workspace_read",
+          "action": "replay",
+          "mode": "pure",
+          "idempotency": "pure",
+          "replayKey": null
+        },
+        {
+          "tool": "workspace_write",
+          "action": "replay",
+          "mode": "keyed",
+          "idempotency": "keyed",
+          "replayKey": "5ac52bf2e10ff9f29afd60f328324c72e471105af0ad4f4b0c1aac044a09b494"
+        },
+        {
+          "tool": "spawn_agent",
+          "action": "require_confirmation",
+          "reason": "non_idempotent_tool",
+          "replayKey": null
+        },
+        {
+          "tool": "missing_tool",
+          "action": "blocked",
+          "reason": "unknown_tool",
+          "replayKey": null
+        }
+      ]
+    }
+  },
+  "legacyCompatibility": {
+    "removedTools": 0,
+    "renamedTools": 0,
+    "providerAliases": "generate.* 与 generate_* 经 provider-tool-names 自动双向归一（normalizeToolInvocation 接受投影名）",
+    "compatLegacyTools": [
+      "generate_methods",
+      "verify_state"
+    ],
+    "note": "compat-legacy 两件保留（删除仍须 owner 裁决）；外部 MCP/skill/pack 工具无静态 TOOL_DEFS 时使用 describeExternalToolContract 保守缺省（串行/需审批/non-idempotent，readOnly 显式声明才 pure）。旧调用路径（interceptAgentToolCall / executeToolCall）语义零改动，新契约/幂等/审计为侧车与 trace 附加字段。"
+  },
+  "gates": {
+    "allPass": true,
+    "passed": 9,
+    "total": 9,
+    "failed": [],
+    "items": [
+      {
+        "name": "golden_core_schema_100pct",
+        "ok": true,
+        "detail": "53/53"
+      },
+      {
+        "name": "golden_core_permission_100pct",
+        "ok": true,
+        "detail": "53/53"
+      },
+      {
+        "name": "golden_core_idempotency_100pct",
+        "ok": true,
+        "detail": "53/53"
+      },
+      {
+        "name": "all_builtin_contract_complete",
+        "ok": true,
+        "detail": "124/124, incomplete=0"
+      },
+      {
+        "name": "contract_consistency",
+        "ok": true,
+        "detail": "readOnly⇒pure / destructive⇒!pure / readOnly⇒sideEffect 合法"
+      },
+      {
+        "name": "layering_preserved",
+        "ok": true,
+        "detail": "53/69/2"
+      },
+      {
+        "name": "invocation_protocol_and_alias",
+        "ok": true,
+        "detail": "valid=true missing=invalid_arguments badJson=invalid_arguments unknown=unknown_tool alias=generate_image→generate.image"
+      },
+      {
+        "name": "external_mcp_skill_pack_contracts",
+        "ok": true,
+        "detail": "mcp=mcp.call/pure skill=skill.invoke/non-idempotent pack=non-idempotent"
+      },
+      {
+        "name": "audit_redaction_and_replay_plan",
+        "ok": true,
+        "detail": "replayable=2 confirm=1 blocked=1 keyedKeyStable=true"
+      }
+    ]
+  },
+  "honestGaps": [
+    "静态契约与纯协议校验，不代表真实 MCP/skill 外部执行；skill_execute 不在 TOOL_DEFS，外部契约以提供 schema 校验路径验证。",
+    "幂等标记为保守声明（readOnly⇒pure，workspace_write/replace/exec=keyed，其余写类 non-idempotent）；actual replay 仍走既有 loop/harness 恢复链。",
+    "未改模型可见 schema/prompt（TOOL_DEFS 124 不变），未新增 UI 入口。"
+  ]
+}

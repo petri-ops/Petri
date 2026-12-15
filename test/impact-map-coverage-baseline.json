@@ -33,7 +33,6 @@
     "test/block246-scratchpad.test.mjs",
     "test/block322-p3-03-v2a-mate-rotation.test.mjs",
     "test/block322-p3-03-v2b-features.test.mjs",
-    "test/block346-ide-tool-contracts.test.mjs",
     "test/block358-filetree-repro.test.mjs",
     "test/block40-conversation-changes.test.mjs",
     "test/block48-computer-tools.test.mjs",
@@ -112,7 +111,6 @@
     "test/right-panel-rulings.test.mjs",
     "test/self-drawn-traffic-visibility.test.mjs",
     "test/settings-generation-ui-removal.test.mjs",
-    "test/tool-contract-prompt.test.mjs",
     "test/tool-error-retry-guidance.test.mjs",
     "test/web-access-hot-toggle.test.mjs"
   ]
