@@ -83,6 +83,19 @@ const res = await client.runTask({ id: 't', goal: 'hi' });
 - 弃用策略：至少 2 个 minor 版本、90 天、需提供替代；`DESCRIPTION_SCHEMA_VERSION=1` 能力自描述。
 - **Protocol v1 仓内冻结（G-09 B，2026-12-15）**：`sdk/protocol.v1.freeze.json` 记录仓内冻结基线（`status: in-repo-frozen-preview`、`announced: false`，schema SHA-256 锁定），SDK 版本保持 preview、不对外公告；破坏性改动只进大版本（`major-only`）。
 
+## 本地 protocol 回环（不改变冻结 schema）
+
+在独立进程启动 protocol v1 server（loopback），petri-server 侧经网络 client 连接，不回落到进程内 require kernel：
+
+```bash
+KERNEL_PROTOCOL_TOKEN=<local-token> node scripts/kernel-protocol-loopback-server.mjs --port 47890 --state-file /tmp/petri-protocol-state.json
+```
+
+- 传输：`POST /protocol/v1/rpc`（`describe/capabilities/run_task/export_state/import_state` 原样 v1 envelope）、`GET /protocol/v1/events?taskId=&after=`（SSE 事件流，可断线重连重放）、`POST /protocol/v1/tool-result`（宿主 tool_call 回调结果）。
+- 鉴权：所有端点 `Authorization: Bearer <KERNEL_PROTOCOL_TOKEN>`；token 仅 env 内存读入，不落盘/不打印。
+- 负载扩展（schema 不变，payload/result 开放对象）：`run_task` 的 `context.async=true` 返回 `{taskId,status:'accepted'}` 并由事件流推送终态；`context.resumeTaskId` 基于持久化状态继续任务；`capabilities.features` 追加 transport 能力声明；server 端注入式 `stateStore` 持久化状态。
+- 客户端实现：`core/petri-server/kernel-protocol/client.js`（网络 client，不 require kernel）；类型对齐 `core/packages/kernel-sdk-ts/index.ts`。证据与限制见 `acceptance/protocol-loopback-2026-12-15/`。
+
 ## 参考适配器 / 模型规划 / 打包布局自检（S5 补强）
 
 - **OpenAI-compatible 参考 adapter**：`core/packages/kernel-cli/adapters/openai-compatible.js`（`createOpenAICompatibleProvider({ apiKey, baseUrl, model, fetchImpl })`；请求映射/响应归一/usage/结构化错误，错误不泄漏 apiKey；测试用注入 fetch，无需联网）。CLI：`--provider openai-compatible`（env `KERNEL_CLI_API_KEY`/`KERNEL_CLI_BASE_URL`/`KERNEL_CLI_MODEL`，缺配置返回 `provider_config_missing`）。

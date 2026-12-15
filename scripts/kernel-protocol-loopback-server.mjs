@@ -1,0 +1,527 @@
+#!/usr/bin/env node
+/**
+ * scripts/kernel-protocol-loopback-server.mjs — 本地 protocol v1 回环 server。
+ *
+ * 独立进程监听 127.0.0.1 指定端口（默认 loopback；非 loopback 需显式
+ * KERNEL_PROTOCOL_ALLOW_NON_LOOPBACK=1，本轮本地验证不使用）：
+ *  - POST /protocol/v1/rpc         协议 v1 request/response（describe/capabilities/run_task/export_state/import_state）
+ *  - GET  /protocol/v1/events      SSE 任务事件流（after/Last-Event-ID 断线重放）
+ *  - POST /protocol/v1/tool-result 宿主 tool_call 回调结果回传
+ *
+ * 鉴权：Authorization: Bearer <KERNEL_PROTOCOL_TOKEN>；token 仅从 env 读入内存，不落盘/不打印。
+ * 状态：stateFile 持久化 kernel state data + 事件日志（重启后可查询/继续/重放）。
+ * 协议边界：不修改冻结 schema（payload/result 开放对象 + 传输层事件帧）。
+ */
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const kernel = require(path.join(ROOT, 'core/packages/kernel/index.js'));
+const { atomicWriteJson } = require(path.join(ROOT, 'core/packages/std/atomic-file.js'));
+
+function parseArgs(argv) {
+  const args = {};
+  const setArg = (key, value) => {
+    Object.defineProperty(args, key, { value, writable: true, enumerable: true, configurable: true });
+  };
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv.at(i);
+    if (!arg.startsWith('--')) continue;
+    const eq = arg.indexOf('=');
+    const next = argv.at(i + 1);
+    if (eq > 0) {
+      setArg(arg.slice(2, eq), arg.slice(eq + 1));
+    } else if (next && !next.startsWith('--')) {
+      setArg(arg.slice(2), next);
+      i += 1;
+    } else {
+      setArg(arg.slice(2), true);
+    }
+  }
+  return args;
+}
+
+const args = parseArgs(process.argv.slice(2));
+const host = String(args.host || '127.0.0.1');
+const port = Number.parseInt(args.port !== undefined ? String(args.port) : '0', 10);
+const stateFile = path.resolve(String(args['state-file'] || '.petri-kernel-protocol-state.json'));
+const token = String(process.env.KERNEL_PROTOCOL_TOKEN || '');
+if (!token) {
+  console.error('[protocol-server] KERNEL_PROTOCOL_TOKEN is required (value not printed)');
+  process.exit(1);
+}
+if (!Number.isInteger(port) || port < 0 || port > 65535) {
+  console.error('[protocol-server] invalid --port');
+  process.exit(1);
+}
+if (!['127.0.0.1', 'localhost', '::1'].includes(host) && process.env.KERNEL_PROTOCOL_ALLOW_NON_LOOPBACK !== '1') {
+  console.error('[protocol-server] non-loopback host blocked (local loopback only)');
+  process.exit(1);
+}
+
+const TERMINAL_EVENT_TYPES = new Set(['task_completed', 'task_failed', 'task_cancelled']);
+let stateData = { sessions: [], tasks: [], checkpoints: [], memories: [], metadata: { protocolVersion: 1, server: 'kernel-protocol-loopback' } };
+const eventLogs = new Map();
+
+function loadState() {
+  if (!fs.existsSync(stateFile)) return;
+  const raw = JSON.parse(fs.readFileSync(stateFile, 'utf8'));
+  if (!raw || typeof raw !== 'object') throw new Error('invalid_state_file');
+  const dataSource = raw.data && typeof raw.data === 'object' ? raw.data : raw;
+  if (Array.isArray(dataSource.tasks) || Array.isArray(dataSource.sessions) || Object.keys(dataSource).length === 0) {
+    stateData = kernel.state.normalizeStateData(dataSource);
+  }
+  if (raw.events && typeof raw.events === 'object') {
+    for (const [taskId, events] of Object.entries(raw.events)) {
+      if (Array.isArray(events)) eventLogs.set(taskId, events.slice());
+    }
+  }
+}
+
+function serializeEvents() {
+  return Object.fromEntries(eventLogs);
+}
+
+function persist() {
+  atomicWriteJson(stateFile, { schemaVersion: 1, data: stateData, events: serializeEvents() }, { mode: 0o600 });
+}
+
+loadState();
+
+function upsertTaskRecord(taskId, patch) {
+  const now = new Date().toISOString();
+  const idx = stateData.tasks.findIndex((item) => item && item.id === taskId);
+  let record;
+  if (idx < 0) {
+    record = { id: taskId, ...patch, createdAt: now, updatedAt: now };
+    stateData.tasks.push(record);
+  } else {
+    record = { ...stateData.tasks.at(idx), ...patch, updatedAt: now };
+    stateData.tasks.splice(idx, 1, record);
+  }
+  persist();
+  return record;
+}
+
+const subscribers = new Map();
+
+function writeSseEvent(res, event) {
+  res.write(`id: ${event.seq}\nevent: task_event\ndata: ${JSON.stringify(event)}\n\n`);
+}
+
+function emitEvent(taskId, type, data) {
+  const list = eventLogs.get(taskId) || [];
+  const lastSeq = list.length ? list[list.length - 1].seq : 0;
+  const event = {
+    protocolVersion: 1,
+    taskId,
+    seq: lastSeq + 1,
+    type: String(type || 'task_event'),
+    data: data && typeof data === 'object' ? data : {},
+    ts: new Date().toISOString(),
+  };
+  list.push(event);
+  eventLogs.set(taskId, list);
+  persist();
+  const subs = subscribers.get(taskId);
+  if (subs) {
+    for (const sub of [...subs]) {
+      if (event.seq > sub.lastSentSeq) {
+        try {
+          writeSseEvent(sub.res, event);
+          sub.lastSentSeq = event.seq;
+        } catch { /* subscriber closed */ }
+      }
+      if (TERMINAL_EVENT_TYPES.has(event.type)) {
+        try { sub.res.end(); } catch { /* already closed */ }
+        subs.delete(sub);
+      }
+    }
+    if (subs.size === 0) subscribers.delete(taskId);
+  }
+  return event;
+}
+
+const pendingToolCalls = new Map();
+const completedToolCalls = new Set();
+let toolCallSeq = 0;
+
+function callHostTool(taskId, toolName, toolArgs) {
+  toolCallSeq += 1;
+  const callId = `call_${Date.now().toString(36)}_${toolCallSeq}`;
+  emitEvent(taskId, 'tool_call', { callId, tool: toolName, arguments: toolArgs && typeof toolArgs === 'object' ? toolArgs : {} });
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      pendingToolCalls.delete(callId);
+      const error = new Error('host tool callback timeout');
+      error.code = 'host_tool_callback_timeout';
+      reject(error);
+    }, Number.parseInt(String(process.env.KERNEL_PROTOCOL_TOOL_TIMEOUT_MS || '60000'), 10) || 60000);
+    if (typeof timer.unref === 'function') timer.unref();
+    pendingToolCalls.set(callId, {
+      taskId,
+      resolve(result) {
+        clearTimeout(timer);
+        pendingToolCalls.delete(callId);
+        completedToolCalls.add(callId);
+        resolve(result);
+      },
+      reject(error) {
+        clearTimeout(timer);
+        pendingToolCalls.delete(callId);
+        reject(error);
+      },
+    });
+  });
+}
+
+function createMockModelProvider() {
+  return {
+    id: 'kernel-protocol-loopback-mock',
+    getCapabilities: () => ({ models: ['loopback-mock'], streaming: false, tools: true, vision: false, contextWindow: 8192, costProfile: { unit: 'loopback' } }),
+    complete: async ({ messages, tools } = {}) => {
+      await new Promise((resolve) => setTimeout(resolve, 15));
+      const list = Array.isArray(messages) ? messages : [];
+      const last = list[list.length - 1] || {};
+      const userMessage = [...list].reverse().find((item) => item && item.role === 'user');
+      const goal = String(userMessage && userMessage.content ? userMessage.content : '');
+      if (last.role === 'tool') {
+        let parsed = null;
+        try { parsed = JSON.parse(String(last.content || '{}')); } catch { parsed = null; }
+        if (parsed && parsed.ok === true && parsed.data && typeof parsed.data.echoed === 'string') {
+          return { content: `tool:${parsed.data.echoed}`, toolCalls: [], usage: { inputTokens: 8, outputTokens: 3, costCNY: 0 } };
+        }
+        if (parsed && parsed.ok === false) {
+          return { content: `tool-denied:${goal}`, toolCalls: [], usage: { inputTokens: 6, outputTokens: 2, costCNY: 0 } };
+        }
+        return { content: `tool-done:${goal}`, toolCalls: [], usage: { inputTokens: 6, outputTokens: 2, costCNY: 0 } };
+      }
+      const names = Array.isArray(tools) ? tools.map((tool) => tool && tool.name).filter(Boolean) : [];
+      if (names.length > 0) {
+        return {
+          content: '',
+          toolCalls: [{ id: `mc_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`, name: names[0], arguments: { text: goal } }],
+          usage: { inputTokens: 6, outputTokens: 2, costCNY: 0 },
+        };
+      }
+      return { content: `done:${goal}`, toolCalls: [], usage: { inputTokens: 4, outputTokens: 2, costCNY: 0 } };
+    },
+  };
+}
+
+function createLoopbackToolRegistry(taskId) {
+  const echoDescriptor = {
+    name: 'echo',
+    description: 'Loopback host echo tool',
+    contract: {
+      idempotency: 'pure',
+      capability: 'read',
+      schema: { type: 'object', properties: { text: { type: 'string' } } },
+      errorModel: 'structured',
+      audit: true,
+      replay: 'auto',
+    },
+  };
+  const tools = new Map([['echo', echoDescriptor]]);
+  return {
+    listTools: () => [...tools.values()],
+    getTool: (name) => tools.get(name) || null,
+    execute: async (name, toolArgs) => {
+      if (!tools.has(name)) return { ok: false, error: 'tool_not_found' };
+      return callHostTool(taskId, name, toolArgs || {});
+    },
+  };
+}
+
+async function executeTask({ taskId, task, context, previous }) {
+  const events = {
+    emit(event) {
+      emitEvent(taskId, event && event.type ? event.type : 'task_event', event && event.payload ? event.payload : {});
+    },
+  };
+  try {
+    const result = await kernel.runtime.runAgentTask({
+      task,
+      modelProvider: createMockModelProvider(),
+      toolRegistry: createLoopbackToolRegistry(taskId),
+      policy: { evaluate: () => ({ decision: 'allow', reason: 'loopback_allow' }) },
+      events,
+      config: {
+        host: 'kernel-protocol-loopback',
+        traceId: `trace_${taskId}`,
+        maxSteps: Number.isInteger(context && context.maxSteps) ? context.maxSteps : 4,
+      },
+    });
+    const finalResult = {
+      taskId,
+      status: result.status,
+      output: result.output,
+      error: result.error,
+      steps: result.steps,
+      usage: result.usage,
+      traceTypes: (result.trace || []).map((item) => item.type),
+      artifacts: result.artifacts || [],
+      ...(previous ? { resumedFrom: previous.id } : {}),
+    };
+    upsertTaskRecord(taskId, {
+      goal: task.goal,
+      status: finalResult.status,
+      output: finalResult.output,
+      error: finalResult.error,
+      steps: finalResult.steps,
+      usage: finalResult.usage,
+      resumedFrom: previous ? previous.id : null,
+    });
+    return finalResult;
+  } catch (error) {
+    const message = error && error.message ? error.message : String(error);
+    const code = error && error.code ? error.code : 'task_failed';
+    emitEvent(taskId, 'task_failed', { phase: 'internal', error: { code, message } });
+    const failed = {
+      taskId,
+      status: 'failed',
+      output: null,
+      error: { code, message },
+      steps: 0,
+      usage: null,
+      traceTypes: [],
+      artifacts: [],
+      ...(previous ? { resumedFrom: previous.id } : {}),
+    };
+    upsertTaskRecord(taskId, { goal: task.goal, status: 'failed', output: null, error: failed.error, resumedFrom: previous ? previous.id : null });
+    return failed;
+  }
+}
+
+async function handleRunTask({ task, context = {} }) {
+  const taskId = String(task.id || `task_${Date.now().toString(36)}_${crypto.randomBytes(3).toString('hex')}`);
+  if (eventLogs.has(taskId) || stateData.tasks.some((item) => item && item.id === taskId)) {
+    const error = new Error(`Task id already exists: ${taskId}`);
+    error.code = 'task_already_exists';
+    throw error;
+  }
+  let previous = null;
+  if (context.resumeTaskId) {
+    previous = stateData.tasks.find((item) => item && item.id === String(context.resumeTaskId)) || null;
+    if (!previous) {
+      const error = new Error(`Resume task not found: ${String(context.resumeTaskId)}`);
+      error.code = 'resume_task_not_found';
+      throw error;
+    }
+  }
+  const effectiveTask = previous
+    ? { ...task, id: taskId, goal: `${task.goal}\n[resume:${previous.id}:${previous.output == null ? '' : previous.output}]` }
+    : { ...task, id: taskId };
+  eventLogs.set(taskId, []);
+  const sessionId = String(task.conversationId || taskId);
+  if (!stateData.sessions.some((item) => item && item.id === sessionId)) {
+    stateData.sessions.push({ id: sessionId, taskId, updatedAt: new Date().toISOString() });
+  }
+  upsertTaskRecord(taskId, { goal: effectiveTask.goal, status: 'running', output: null, error: null, resumedFrom: previous ? previous.id : null });
+  const runPromise = executeTask({ taskId, task: effectiveTask, context, previous });
+  if (context.async === true) {
+    void runPromise.catch(() => {});
+    return { protocolVersion: 1, taskId, status: 'accepted' };
+  }
+  return runPromise;
+}
+
+const stateStore = {
+  getData: () => stateData,
+  replace: async (data) => {
+    stateData = kernel.state.normalizeStateData(data);
+    persist();
+  },
+};
+
+const baseServer = kernel.sdk.createKernelServer({
+  kernel,
+  runTask: handleRunTask,
+  stateStore,
+  features: ['protocol_auth', 'task_events', 'tool_call_callbacks', 'state_persistence', 'reconnect'],
+});
+
+function safeEqual(a, b) {
+  const ba = Buffer.from(String(a));
+  const bb = Buffer.from(String(b));
+  return ba.length === bb.length && crypto.timingSafeEqual(ba, bb);
+}
+
+function isAuthorized(req) {
+  const header = String(req.headers.authorization || '');
+  if (!header.startsWith('Bearer ')) return false;
+  const supplied = header.slice(7);
+  return Boolean(supplied) && safeEqual(supplied, token);
+}
+
+function writeJson(res, statusCode, payload) {
+  if (res.headersSent) { try { res.end(); } catch { /* closed */ } return; }
+  const body = JSON.stringify(payload);
+  res.writeHead(statusCode, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': Buffer.byteLength(body) });
+  res.end(body);
+}
+
+function unauthorized(res) {
+  writeJson(res, 401, { protocolVersion: 1, requestId: '', ok: false, error: { code: 'unauthorized', message: 'Missing or invalid bearer token' } });
+}
+
+function readJsonBody(req, limitBytes = 1024 * 1024) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks = [];
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > limitBytes) {
+        const error = new Error('request body too large');
+        error.code = 'body_too_large';
+        reject(error);
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      try {
+        resolve(chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {});
+      } catch {
+        const error = new Error('invalid JSON request body');
+        error.code = 'invalid_json';
+        reject(error);
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+const server = http.createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url || '/', `http://${host}`);
+    if (url.pathname === '/protocol/v1/rpc' && req.method === 'POST') {
+      if (!isAuthorized(req)) return unauthorized(res);
+      let body;
+      try {
+        body = await readJsonBody(req);
+      } catch (error) {
+        return writeJson(res, 400, { protocolVersion: 1, requestId: '', ok: false, error: { code: error.code || 'invalid_json', message: error.message } });
+      }
+      const response = await baseServer.handle(body);
+      return writeJson(res, 200, response);
+    }
+    if (url.pathname === '/protocol/v1/events' && req.method === 'GET') {
+      if (!isAuthorized(req)) return unauthorized(res);
+      const taskId = String(url.searchParams.get('taskId') || '');
+      if (!taskId) return writeJson(res, 400, { protocolVersion: 1, ok: false, error: { code: 'invalid_task_id', message: 'taskId required' } });
+      const events = eventLogs.get(taskId);
+      if (!events) return writeJson(res, 404, { protocolVersion: 1, taskId, ok: false, error: { code: 'task_not_found', message: `Unknown task: ${taskId}` } });
+      const cursorRaw = url.searchParams.get('after') ?? req.headers['last-event-id'] ?? '0';
+      const after = Number.parseInt(String(cursorRaw), 10);
+      if (!Number.isInteger(after) || after < 0) {
+        return writeJson(res, 400, { protocolVersion: 1, taskId, ok: false, error: { code: 'invalid_event_cursor', message: 'after must be a non-negative integer' } });
+      }
+      const maxSeq = events.length ? events[events.length - 1].seq : 0;
+      if (after > maxSeq) {
+        return writeJson(res, 410, { protocolVersion: 1, taskId, ok: false, error: { code: 'events_unavailable', message: `Event replay unavailable after seq ${after} (max ${maxSeq})` } });
+      }
+      res.writeHead(200, {
+        'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-cache',
+        'Connection': 'keep-alive',
+        'X-Accel-Buffering': 'no',
+      });
+      const sub = { res, lastSentSeq: after };
+      let ended = false;
+      for (const event of events) {
+        if (event.seq <= after) continue;
+        writeSseEvent(res, event);
+        sub.lastSentSeq = event.seq;
+        if (TERMINAL_EVENT_TYPES.has(event.type)) {
+          ended = true;
+          break;
+        }
+      }
+      if (ended || (events.length > 0 && TERMINAL_EVENT_TYPES.has(events[events.length - 1].type) && sub.lastSentSeq >= maxSeq)) {
+        res.end();
+        return;
+      }
+      let subs = subscribers.get(taskId);
+      if (!subs) {
+        subs = new Set();
+        subscribers.set(taskId, subs);
+      }
+      subs.add(sub);
+      req.on('close', () => {
+        const current = subscribers.get(taskId);
+        if (!current) return;
+        current.delete(sub);
+        if (current.size === 0) subscribers.delete(taskId);
+      });
+      return;
+    }
+    if (url.pathname === '/protocol/v1/tool-result' && req.method === 'POST') {
+      if (!isAuthorized(req)) return unauthorized(res);
+      let body;
+      try {
+        body = await readJsonBody(req);
+      } catch (error) {
+        return writeJson(res, 400, { protocolVersion: 1, ok: false, error: { code: error.code || 'invalid_json', message: error.message } });
+      }
+      const callId = String(body && body.callId ? body.callId : '');
+      const taskId = body && body.taskId ? String(body.taskId) : '';
+      const pending = pendingToolCalls.get(callId);
+      if (!pending) {
+        if (completedToolCalls.has(callId)) {
+          return writeJson(res, 200, { protocolVersion: 1, ok: true, result: { accepted: true, duplicate: true, callId } });
+        }
+        return writeJson(res, 404, { protocolVersion: 1, ok: false, error: { code: 'tool_call_not_found', message: `Unknown or expired tool call: ${callId}` } });
+      }
+      if (taskId && pending.taskId !== taskId) {
+        return writeJson(res, 409, { protocolVersion: 1, ok: false, error: { code: 'tool_call_task_mismatch', message: 'tool result taskId mismatch' } });
+      }
+      const toolResult = body && body.result && typeof body.result === 'object' ? body.result : { ok: false, error: 'invalid_tool_result' };
+      pending.resolve(toolResult);
+      return writeJson(res, 200, { protocolVersion: 1, ok: true, result: { accepted: true, callId } });
+    }
+    return writeJson(res, 404, { protocolVersion: 1, ok: false, error: { code: 'not_found', message: 'Unknown endpoint' } });
+  } catch (error) {
+    writeJson(res, 500, { protocolVersion: 1, ok: false, error: { code: error && error.code ? error.code : 'internal_error', message: error && error.message ? error.message : 'internal error' } });
+  }
+});
+
+const sockets = new Set();
+server.on('connection', (socket) => {
+  sockets.add(socket);
+  socket.on('close', () => sockets.delete(socket));
+});
+
+function shutdown() {
+  for (const subs of subscribers.values()) {
+    for (const sub of subs) {
+      try { sub.res.end(); } catch { /* closed */ }
+    }
+  }
+  subscribers.clear();
+  for (const socket of sockets) {
+    try { socket.destroy(); } catch { /* closed */ }
+  }
+  server.close(() => process.exit(0));
+  const timer = setTimeout(() => process.exit(0), 500);
+  if (typeof timer.unref === 'function') timer.unref();
+}
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
+
+server.on('error', (error) => {
+  console.error('[protocol-server] server error:', error.message);
+  process.exit(1);
+});
+
+server.listen(port, host, () => {
+  const address = server.address();
+  const actualPort = address && typeof address === 'object' ? address.port : port;
+  console.log(JSON.stringify({ event: 'listening', host, port: actualPort, protocolVersion: 1, auth: 'bearer', stateFile }));
+});

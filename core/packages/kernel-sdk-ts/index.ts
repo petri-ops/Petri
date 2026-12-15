@@ -26,6 +26,35 @@ export interface KernelTransport {
   request(message: KernelProtocolRequest): Promise<KernelProtocolResponse | string> | KernelProtocolResponse | string;
 }
 
+/** Protocol v1 传输层事件帧（SSE task_event；不改变冻结 schema）。 */
+export interface KernelProtocolEvent {
+  protocolVersion: number;
+  taskId: string;
+  seq: number;
+  type: string;
+  data: Record<string, unknown>;
+  ts?: string;
+}
+
+/** 宿主 side tool_call 回调请求（event.type === 'tool_call' 的 data 形状）。 */
+export interface KernelToolCallRequest {
+  callId: string;
+  tool: string;
+  arguments: Record<string, unknown>;
+}
+
+export type KernelToolCallback = (
+  args: Record<string, unknown>,
+  meta: { taskId: string; callId: string },
+) => unknown | Promise<unknown>;
+
+export interface KernelRunTaskStreamOptions {
+  tools?: Record<string, KernelToolCallback>;
+  onEvent?: (event: KernelProtocolEvent) => void | Promise<void>;
+  reconnect?: { maxAttempts?: number; delayMs?: number };
+  context?: Record<string, unknown>;
+}
+
 export interface KernelClientOptions {
   transport: KernelTransport;
   protocolVersion?: number;

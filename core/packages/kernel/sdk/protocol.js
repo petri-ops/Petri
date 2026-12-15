@@ -82,7 +82,7 @@ function createResponse(request, outcome = {}) {
   return { ...envelope, error: redactError(outcome.error || { code: 'protocol_error', message: 'request failed' }) };
 }
 
-function createKernelServer({ kernel, runTask = null, stateMigrations = [] } = {}) {
+function createKernelServer({ kernel, runTask = null, stateMigrations = [], stateStore = null, features = [] } = {}) {
   if (!kernel || typeof kernel.describeKernel !== 'function' || !kernel.state || typeof kernel.state.exportKernelState !== 'function') {
     throw protocolError('invalid_protocol_server', 'Kernel server requires kernel package');
   }
@@ -113,11 +113,12 @@ function createKernelServer({ kernel, runTask = null, stateMigrations = [] } = {
         });
       }
       if (request.kind === 'capabilities') {
+        const extraFeatures = Array.isArray(features) ? features.map((item) => String(item)).filter(Boolean) : [];
         return createResponse(request, {
           ok: true,
           result: {
             protocolVersion: PROTOCOL_VERSION,
-            features: ['loop', 'harness', 'ports', 'state', 'runtime', 'orchestration', 'protocol'],
+            features: [...new Set(['loop', 'harness', 'ports', 'state', 'runtime', 'orchestration', 'protocol', ...extraFeatures])],
             ports: Array.isArray(kernel.ports && kernel.ports.PORT_NAMES) ? kernel.ports.PORT_NAMES.slice() : [],
           },
         });
@@ -137,7 +138,10 @@ function createKernelServer({ kernel, runTask = null, stateMigrations = [] } = {
         return createResponse(request, { ok: true, result });
       }
       if (request.kind === 'export_state') {
-        const data = request.payload && request.payload.data && typeof request.payload.data === 'object' ? request.payload.data : {};
+        const storeData = stateStore && typeof stateStore.getData === 'function' ? stateStore.getData() : null;
+        const data = storeData && typeof storeData === 'object'
+          ? storeData
+          : (request.payload && request.payload.data && typeof request.payload.data === 'object' ? request.payload.data : {});
         const envelope = kernel.state.exportKernelState(data, { kernelVersion: kernel.KERNEL_VERSION });
         return createResponse(request, { ok: true, result: envelope });
       }
@@ -147,6 +151,9 @@ function createKernelServer({ kernel, runTask = null, stateMigrations = [] } = {
           return createResponse(request, { ok: false, error: { code: 'invalid_state_payload', message: 'import_state requires payload.envelope' } });
         }
         const imported = kernel.state.importKernelState(envelope, { migrations: stateMigrations });
+        if (stateStore && typeof stateStore.replace === 'function') {
+          await stateStore.replace(imported.data);
+        }
         return createResponse(request, { ok: true, result: imported });
       }
       return createResponse(request, { ok: false, error: { code: 'unsupported_kind', message: `Unsupported kind: ${request.kind}` } });

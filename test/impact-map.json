@@ -11726,6 +11726,32 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "protocol-loopback-2026-12-15",
+      "note": "本地 protocol v1 回环：独立 server 进程 + petri-server 网络 client（鉴权/SSE 事件/tool_call/stateFile 重启恢复/断线重连）；冻结 schema 未改。",
+      "patterns": [
+        "scripts/kernel-protocol-loopback-server.mjs",
+        "core/petri-server/kernel-protocol/**",
+        "test/kernel-protocol-loopback.test.mjs",
+        "acceptance/protocol-loopback-2026-12-15/**",
+        "core/packages/kernel/sdk/protocol.js",
+        "core/packages/kernel-sdk-ts/index.ts",
+        "core/packages/kernel/README.md",
+        "core/packages/kernel-sdk-ts/README.md",
+        "core/packages/kernel/CHANGELOG.md",
+        "core/packages/kernel-sdk-ts/CHANGELOG.md"
+      ],
+      "tests": [
+        "test/kernel-protocol-loopback.test.mjs",
+        "test/agent-kernel-sdk-s3.test.mjs",
+        "test/agent-kernel-sdk-s11.test.mjs",
+        "test/kernel-boundary-gates.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

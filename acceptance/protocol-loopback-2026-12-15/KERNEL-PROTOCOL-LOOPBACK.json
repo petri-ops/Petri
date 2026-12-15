@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "protocol-loopback-evidence",
+  "generatedAt": "2026-12-15T00:00:00.000Z",
+  "workPackage": "LOCAL-PROTOCOL-LOOPBACK-2026-12-15",
+  "protocol": {
+    "protocolVersion": 1,
+    "sdkVersion": "1.0.0-preview.2",
+    "frozenSchemaChanged": false,
+    "schemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+    "freezeSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+    "schemaMatchesFreeze": true
+  },
+  "components": {
+    "server": "scripts/kernel-protocol-loopback-server.mjs",
+    "client": "core/petri-server/kernel-protocol/client.js",
+    "sdkTypes": "core/packages/kernel-sdk-ts/index.ts",
+    "protocolImpl": "core/packages/kernel/sdk/protocol.js",
+    "test": "test/kernel-protocol-loopback.test.mjs"
+  },
+  "commands": [
+    {
+      "command": "node --test test/kernel-protocol-loopback.test.mjs",
+      "exitCode": 0,
+      "result": "1/1 pass"
+    },
+    {
+      "command": "npm run gate:kernel-boundaries",
+      "exitCode": 0,
+      "result": "kernel 75 files / adapters 41 files / 0 violations"
+    },
+    {
+      "command": "npm run closeout",
+      "exitCode": 0,
+      "result": "PASS 29/29 gates"
+    }
+  ],
+  "assertions": [
+    "未携带 token 的协议请求被 401 unauthorized 拒绝",
+    "错误 token 被 401 unauthorized 拒绝；正确 token 可 describe/capabilities",
+    "独立进程 server 监听 127.0.0.1 指定端口；petri-server protocol client 不 require kernel（无进程内回落）",
+    "task 提交/运行成功（t1 loopback-echo），SSE 事件流 seq 连续无缺口：task_started → model_requested → tool_called → tool_call → tool_result → task_completed",
+    "tool_call 宿主回调由客户端本地执行 echo 并 POST /protocol/v1/tool-result 回传 kernel，最终输出 tool:loopback-echo",
+    "状态落盘：export_state 返回 schemaVersion=1/checksum/data.tasks 含 t1 completed",
+    "重启 server（同一 stateFile/端口）后 export_state 仍可查询 t1；context.resumeTaskId=t1 的新任务 t2 输出包含 [resume:t1:tool:loopback-echo]",
+    "故障 proxy 中断首个 SSE 连接后客户端自动重连（reconnectAttempts>=1），t3 completed、seq 无缺口、本地 tool callback 不重复执行",
+    "事件游标超出范围（after=999）返回 410 events_unavailable 明确错误",
+    "token 未出现在 server stdout/stderr、stateFile、export_state 响应；client 错误文本脱敏"
+  ],
+  "limits": [
+    "本轮只验证本地 loopback（127.0.0.1 HTTP + SSE），未启用 TLS/反向代理/鉴权网关；阿里云部署需前置 TLS 与密钥托管",
+    "server 使用确定性 loopback mock model provider（无外部模型调用/凭据）；真实线上 provider 属 G-10 既有外部条件",
+    "event log/pending tool callback 为单进程内存+stateFile 序列化；无多副本 HA、分布式锁或跨进程广播",
+    "auth token 通过 env KERNEL_PROTOCOL_TOKEN 注入，内存常量时间比较；未做 token 轮换/短时令牌/审计落盘",
+    "协议 payload/result 为开放对象，传输层事件帧扩展不改变冻结 protocol.v1.schema.json；若未来需改 schema 仍需先裁决",
+    "server 默认限制 loopback host（非 loopback 需显式 KERNEL_PROTOCOL_ALLOW_NON_LOOPBACK=1，本轮未启用）"
+  ],
+  "cloudDeploymentNotes": [
+    "模型配置应放服务器端 env/config（KERNEL_CLI_API_KEY/BASE_URL/MODEL 或等效密钥管理），不下发到客户端/petri-server 进程",
+    "服务端需绑定私网/容器地址并通过 TLS 反向代理暴露 /protocol/v1/*；在网关做 bearer token/会话轮换与来源限制",
+    "状态目录挂持久卷（stateFile），SSE 重连经负载均衡需支持长连接与 after 游标/事件日志持久化",
+    "工具执行回调由宿主客户端负责，需在客户端侧做权限/超时/幂等保护，并保持 tool_result 幂等重试"
+  ]
+}
