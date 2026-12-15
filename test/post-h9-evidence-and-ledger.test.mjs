@@ -227,8 +227,12 @@ test('治理回写工具 selftest 12 项全绿', () => {
 test('联动门在干净树无 overlap；受保护资产精确豁免（关键成员在册；清单只含未跟踪资产）', () => {
   const protectedList = JSON.parse(fs.readFileSync(path.join(ROOT, 'test/user-asset-guard-baseline.json'), 'utf8')).paths;
   assert.ok(protectedList.length >= 1 && protectedList.length <= 12, `保护清单 ${protectedList.length} 项（收缩走 incidents+reconcileNote 留痕，计数不锚死）`);
-  for (const member of ['assets/', 'tmp-review/']) {
+  for (const member of ['assets/', 'petri-logo-concepts_assets/']) {
     assert.ok(protectedList.includes(member), `关键成员在册: ${member}`);
+  }
+  // 2026-12-15 演进：owner 确认删除临时样本目录 tmp-block342-live/ 与 tmp-review/（7→5 项）；两者不再在保护清单。
+  for (const removed of ['tmp-review/', 'tmp-block342-live/']) {
+    assert.ok(!protectedList.includes(removed), `已删临时目录不在保护清单: ${removed}`);
   }
   assert.ok(!protectedList.includes('scripts/backfill-artifact-chain.mjs'), '已入库脚本不在清单（58053d77）');
   for (const archived of ['docs/pelican-bicycle.html', 'docs/post-h9-optimization-blueprint-2026-11-10.md']) {
