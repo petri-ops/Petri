@@ -10,11 +10,32 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 707,
+    "documentCount": 708,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 689
+    "managedMarkdown": 690
   },
   "documents": [
+    {
+      "id": "EVAL-1-HOST-SDK-EVAL-GATE-2026-12-15",
+      "path": "docs/eval-1-host-sdk-gate-2026-12-15.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "eval-1-host-sdk-eval-gate",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "IN_PROGRESS",
+      "tags": [
+        "eval-1",
+        "eval-gate",
+        "baseline",
+        "host-sdk",
+        "obs-1",
+        "governance"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 用户发令继续 EVAL-1：本地确定性 7 场景评估集 + 基线/阈值门（复用 OBS-1 指标/成本口径）+ 可选真实模型 opt-in（默认关闭）；不改 protocol v1 schema、0 新依赖、不启动 REL-1 等后续包。"
+    },
     {
       "id": "OBS-1-OBSERVABILITY-AUDIT-FOUNDATION-2026-12-15",
       "path": "docs/obs-1-observability-audit-foundation-2026-12-15.md",

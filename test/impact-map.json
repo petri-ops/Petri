@@ -11990,6 +11990,25 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "eval-1-host-sdk",
+      "note": "EVAL-1：Host SDK 发布前评估门禁与性能/成本基线（可重复本地评估集 + 基线 + 阈值门 + 可选 opt-in 真实模型小样本；复用 OBS-1 指标/成本口径，不改 protocol v1 schema）。",
+      "patterns": [
+        "scripts/host-sdk-eval.mjs",
+        "test/host-sdk-eval.test.mjs",
+        "test/host-sdk-eval-baseline.json",
+        "docs/eval-1-host-sdk-gate-2026-12-15.md",
+        "acceptance/eval-1-host-sdk-2026-12-15/**"
+      ],
+      "tests": [
+        "test/host-sdk-eval.test.mjs",
+        "test/obs-1-observability.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

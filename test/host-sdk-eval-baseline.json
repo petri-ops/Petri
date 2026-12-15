@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "host-sdk-eval-baseline",
+  "generatedAt": "2026-12-15T10:50:16.833Z",
+  "mode": "local",
+  "binding": {
+    "sourceCommit": "c7026bec4223e97d3d60a3afa6f113dc62635ce0",
+    "node": "v24.16.0",
+    "protocolVersion": 1,
+    "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483"
+  },
+  "scenarios": {
+    "protocol_handshake": {
+      "medianMs": 1,
+      "samplesMs": [
+        2,
+        0,
+        1
+      ],
+      "tolerancePct": 200,
+      "absoluteSlackMs": 750,
+      "ok": true
+    },
+    "task_flow": {
+      "medianMs": 22,
+      "samplesMs": [
+        22,
+        22,
+        22
+      ],
+      "tolerancePct": 200,
+      "absoluteSlackMs": 750,
+      "ok": true
+    },
+    "tool_callback": {
+      "medianMs": 44,
+      "samplesMs": [
+        45,
+        44,
+        43
+      ],
+      "tolerancePct": 200,
+      "absoluteSlackMs": 750,
+      "ok": true
+    },
+    "approval_flow": {
+      "medianMs": 58,
+      "samplesMs": [
+        62,
+        58,
+        56
+      ],
+      "tolerancePct": 200,
+      "absoluteSlackMs": 750,
+      "ok": true
+    },
+    "cancel_flow": {
+      "medianMs": 31,
+      "samplesMs": [
+        33,
+        31,
+        30
+      ],
+      "tolerancePct": 200,
+      "absoluteSlackMs": 750,
+      "ok": true
+    },
+    "reconnect_flow": {
+      "medianMs": 44,
+      "samplesMs": [
+        44,
+        45,
+        44
+      ],
+      "tolerancePct": 200,
+      "absoluteSlackMs": 750,
+      "ok": true
+    },
+    "resume_flow": {
+      "medianMs": 18,
+      "samplesMs": [
+        18,
+        18,
+        18
+      ],
+      "tolerancePct": 200,
+      "absoluteSlackMs": 750,
+      "ok": true
+    }
+  },
+  "budgets": {
+    "minSuccessRatePct": 100,
+    "maxTotalTokens": 69,
+    "maxCostCNY": 0
+  }
+}

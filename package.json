@@ -286,7 +286,10 @@
     "test:kernel-boundaries": "node --test test/kernel-boundary-gates.test.mjs",
     "gate:post-h9-contracts": "node scripts/post-h9-contract-suite.mjs",
     "quality:lint:ledger": "node scripts/lint-ledger-verify.mjs",
-    "gate:lock-integrity": "node scripts/gate-lock-integrity.mjs"
+    "gate:lock-integrity": "node scripts/gate-lock-integrity.mjs",
+    "eval:host-sdk": "node scripts/host-sdk-eval.mjs",
+    "eval:host-sdk:gate": "node scripts/host-sdk-eval.mjs --gate",
+    "eval:host-sdk:baseline": "node scripts/host-sdk-eval.mjs --write-baseline"
   },
   "dependencies": {
     "@fugood/whisper.node": "1.0.13",
