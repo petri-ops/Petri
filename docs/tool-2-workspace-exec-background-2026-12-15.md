@@ -6,7 +6,7 @@
   - 默认风险档/审批：按文档建议——`R3` + `destructive` 标记，默认显式人工审批，不可由任务权限绕过，策略只能更严不能放宽。
   - 范围：`workspace_exec`、`workspace_exec_background`、`process_status`、`process_stop` 统一采用同一默认（同一风险档与审批）。
   - Windows 本轮不宣称完整支持（macOS/Linux 完整验证，Windows 按 D4 子集实测后再声明）。
-- **状态**：`in_progress`（实现与定向验证完成；待 closeout 收口回写）
+- **状态**：`completed`（代码 `207039367` + 本收口提交；`DONE-VERIFIED`）
 - **范围**：
   - 协议工具目录开放 `workspace_exec` / `workspace_exec_background` / `process_status` / `process_stop`（capability `exec` / readOnly false / destructive true / needsApproval true / riskTier `R3` / sideEffect `execution`；schema 与描述对齐 Petri `tool-defs`）；`resident_task_create` 等仍不在目录。
   - Petri 协议宿主策略：R3 从「恒拒绝」调整为「显式审批」；任务权限仅作能力上限（`*`/`exec` 不能绕过审批）；全局 `deny`/非法配置 fail-closed；`workspace.exec` 与协议简写 `exec` 视为等价能力名（不放宽审批）。
@@ -33,7 +33,15 @@
   - 边界/静态门：`gate:kernel-boundaries` 0 违规；`quality:lint:ledger` warnings 不涨；`quality:knip:check`（351 键）、`gate:code-size`、`gate:tracked-consistency`、`docs:check`、`gate:asset-weight` PASS；`closeout` 全绿（如实标注 skipped/report-only）。
   - 证据 `acceptance/tool-2-workspace-exec-2026-12-15/`；代码与收口 commit 分离；并发 notes WIP 不提交。
 
-## 验收结果（待 closeout 回写）
+## 验收结果（2026-12-15）
+
+- **HK-01**：`test/tool-2-workspace-exec.test.mjs` **6/6 PASS**（目录/策略 + 前台 exec 安全/脱敏/超时进程树/取消 + 审批矩阵 + 后台生命周期/`host-runtime.toolJobs`/orphaned + 第二宿主 job 接线 + 真实协议 E2E）。
+- **定向回归**：`kernel-protocol-host-tools` / `kernel-protocol-loopback` / `kernel-protocol-cutover` / `tool-1` / `obs-1` / `host-sdk-h1..h5` / `host-sdk-release-drill` / `agent-workspace-exec-*` / `accessmode-validation` / `block244` / `block511-child-env-sanitizer` / `block404` 等全绿；`eval:host-sdk:gate` 与 `release:host-sdk:pin` 复跑 PASS。
+- **代码阶段 closeout**：`closeout -- --gate eval:host-sdk:gate --gate release:host-sdk:pin` **31/31 PASS（exit 0）**；`test:changed` changed=127 / nodeTests=119：node **815 tests（813 pass / 0 fail / 2 skip）** + 前端 14 文件 74/74；post-h9 contracts 11 文件/187 项 PASS；`gate:arch-cycles`/`quality:arch` PASS；report-only `quality:perf`/`quality:ear` 既有红。
+- **边界/静态门**：`gate:kernel-boundaries` kernel 75 / adapters 41 / host 35 0 违规；`quality:lint:ledger`（181 实际 / 116 条台账，warnings 2371 未涨）；`quality:knip:check`（351 键）；`gate:code-size`（73 文件 / 70824 行，`workspace-tools.js` +58 行 allow-grow 已留因）；`gate:tracked-consistency`（5215 引用）；`gate:asset-weight` PASS；`docs:check` 工作树 712 registered（clean 提交树 711/693）PASS。
+- **最终 closeout**：收口文档定稿后跑 `closeout -- --gate eval:host-sdk:gate --gate release:host-sdk:pin` **31/31 PASS（exit 0）**；`test:changed` changed=116 / nodeTests=61：node 418 tests（417 pass / 0 fail / 1 skip）+ 前端 1 文件 7/7；post-h9 11 文件 187 项 PASS；asset-weight 49.87MiB/50.00MiB PASS；`gate:arch-cycles`/`quality:arch` PASS；EVAL gate 与 REL pin 专项门 PASS；report-only perf/ear 既有红；日志 `CLOSEOUT-FINAL.log.gz`。
+- **证据**：`acceptance/tool-2-workspace-exec-2026-12-15/`（`TOOL-2-EVIDENCE.md` / `TOOL-2-EVIDENCE.json` / `CLOSEOUT-FINAL.log.gz`；因 asset-weight 50MiB 余量收敛，仅保留最终 closeout 日志 gzip，代码阶段结果在本表与证据 JSON 如实记录）。
+
 
 ## 遗留/限制
 

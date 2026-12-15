@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "kind": "tool-2-workspace-exec-background-evidence",
+  "workPackage": "TOOL-2-WORKSPACE-EXEC-BACKGROUND-2026-12-15",
+  "generatedAt": "2026-12-15T11:25:00.000Z",
+  "codeCommit": "207039367",
+  "closeoutCommit": "this-closeout-commit",
+  "q3Decision": {
+    "riskTier": "R3",
+    "destructive": true,
+    "approval": "explicit-human-approval",
+    "taskPermissionBypass": false,
+    "policyDirection": "tighten-only",
+    "scope": [
+      "workspace_exec",
+      "workspace_exec_background",
+      "process_status",
+      "process_stop"
+    ],
+    "windows": "not claimed fully supported (D4 subset pending)"
+  },
+  "scope": {
+    "catalog": "core/shared-backend/kernel-protocol-tools.js",
+    "hostPolicy": "core/petri-server/kernel-protocol/host-policy.js",
+    "hostAdapter": "core/petri-server/kernel-protocol/host-tools.js",
+    "hostAdapterExecHelpers": "core/petri-server/kernel-protocol/host-tools-exec.js",
+    "approval": "core/petri-server/kernel-protocol/approval.js",
+    "service": "core/petri-server/kernel-protocol/service.js",
+    "workspaceTools": "core/petri-server/agent-tools/workspace-tools.js",
+    "workspaceToolsInternals": "core/petri-server/agent-tools/workspace-tools/internals.js",
+    "hostToolsPack": "core/packages/host-tools/lib/workspace-pack.js",
+    "hostToolsNodeAdapters": "core/packages/host-tools/lib/node-adapters.js",
+    "hostSdk": "core/packages/host-sdk/index.js",
+    "loopbackServer": "scripts/kernel-protocol-loopback-server.mjs",
+    "metadata": {
+      "capability": "exec",
+      "readOnly": false,
+      "destructive": true,
+      "needsApproval": true,
+      "riskTier": "R3",
+      "sideEffect": "execution"
+    },
+    "safety": [
+      "cwd confined to workspace root (absolute/.. /sensitive segments rejected before approval)",
+      "command text path-escape and sensitive-segment precheck before approval",
+      "env whitelist (PATH/HOME/USER/... only; PETRI_* and custom vars stripped)",
+      "output cap 1MiB",
+      "foreground timeout/cancel terminates process tree (POSIX detached process group)",
+      "redaction for approval argsPreview, command/stdout/stderr/logTail/error/job metadata",
+      "orphaned background process detection and alreadyStopped convergence"
+    ],
+    "jobRecords": {
+      "petriHost": "optional toolJobs store (host-runtime.toolJobs shape) records background start/status/stop",
+      "secondHost": "host-sdk writes workspace-pack tool_job_updated events into runtime.toolJobs"
+    },
+    "stillClosed": [
+      "resident_task_create"
+    ],
+    "protocolV1SchemaUnchanged": true,
+    "hostSdkFreezeExportsUnchanged": true,
+    "newDependencies": 0
+  },
+  "acceptance": {
+    "hk01": "6/6 PASS (test/tool-2-workspace-exec.test.mjs)",
+    "targeted": "PASS (kernel-protocol-host-tools/loopback/cutover, tool-1, obs-1, host-sdk-h1..h5, host-sdk-release-drill, agent-workspace-exec-*, accessmode-validation, block244, block511-child-env-sanitizer, block404; eval gate + release pin rerun PASS)",
+    "mvpChecks": [
+      "catalog 11 tools with aligned tool-defs schema/description",
+      "R3/destructive/needsApproval approval for all four exec tools",
+      "task permissions (* / exec grant) cannot bypass approval; capability missing denied",
+      "deny/approve/approval timeout/approval cancel/policy deny/approval unavailable",
+      "foreground cwd confinement, env whitelist, output cap, exit code, signal",
+      "timeout/cancel process-tree termination (no orphan child)",
+      "command/result redaction (approval preview + stdout + logs/job metadata)",
+      "idempotent replay",
+      "background start/status/stop, log tail, session isolation, orphaned convergence",
+      "host-runtime.toolJobs records (Petri injected store + host-sdk second host events)",
+      "protocol E2E real loopback + Petri service approval/event/persistence/OBS/no token leak"
+    ],
+    "closeoutCodeStage": {
+      "changedFiles": 127,
+      "nodeTestFiles": 119,
+      "frontendTestFiles": 14,
+      "nodeTests": 815,
+      "nodePass": 813,
+      "nodeFail": 0,
+      "nodeSkip": 2,
+      "frontendTests": 74,
+      "frontendPass": 74,
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "gateChain": "31/31 PASS (includes eval:host-sdk:gate and release:host-sdk:pin; arch-cycles/quality:arch PASS; report-only perf/ear pre-existing red)",
+      "logRetention": "full closeout log gzip retained as CLOSEOUT-FINAL.log.gz only due 50MiB asset-weight headroom; code-stage result recorded here"
+    },
+    "static": {
+      "boundary": "kernel 75 / adapters 41 / host 35, 0 violations",
+      "lintLedger": "PASS (181 actual / 116 entries; warnings 2371 unchanged)",
+      "knip": "PASS (351 keys)",
+      "codeSize": "PASS (73 files / 70824 lines; workspace-tools.js +58 allow-grow reasoned)",
+      "trackedConsistency": "PASS (5215 refs)",
+      "assetWeight": "PASS (49.86MiB / 50MiB before final evidence log)"
+    },
+    "docsCheck": "PASS (working 712 registered; clean commit tree 711/693)",
+    "integrationGateReruns": "eval:host-sdk:gate PASS; release:host-sdk:pin PASS",
+    "closeoutFinal": {
+      "changedFiles": 116,
+      "nodeTestFiles": 61,
+      "frontendTestFiles": 1,
+      "syntaxFiles": 4,
+      "nodeTests": 418,
+      "nodePass": 417,
+      "nodeFail": 0,
+      "nodeSkip": 1,
+      "frontendTests": 7,
+      "frontendPass": 7,
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "gateChain": "31/31 PASS (includes eval:host-sdk:gate and release:host-sdk:pin; arch-cycles/quality:arch PASS; report-only perf/ear pre-existing red)",
+      "assetWeight": "PASS (49.87MiB / 50.00MiB before final log; final log added after and checked standalone)",
+      "logFile": "CLOSEOUT-FINAL.log.gz"
+    }
+  },
+  "limitations": [
+    "ORCH-1/ORCH-2 and later packages not started",
+    "generic @petri/host-tools workspace pack keeps 1.0 compatible manifests (exec R2, process_status readOnly) and only adds job event wiring/redaction/process-tree kill; protocol/Petri host enforces Q3 R3 explicit approval",
+    "Windows not claimed fully supported (D4 subset pending); POSIX process-tree termination verified on macOS",
+    "protocol callback timeout cap unchanged (default 60s); longer foreground timeouts require host config"
+  ],
+  "pendingOwnerDecisions": [],
+  "concurrentWipUntouched": true
+}

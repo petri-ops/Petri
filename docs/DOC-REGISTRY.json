@@ -19,12 +19,12 @@
       "id": "TOOL-2-WORKSPACE-EXEC-BACKGROUND-2026-12-15",
       "path": "docs/tool-2-workspace-exec-background-2026-12-15.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "tool-2-workspace-exec-background",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "IN_PROGRESS",
+      "phase": "DONE-VERIFIED",
       "tags": [
         "tool-2",
         "workspace-exec",
@@ -35,7 +35,8 @@
         "governance"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 用户发令继续 P1 TOOL-2 + 拍板 Q3：workspace_exec/workspace_exec_background/process_status/process_stop 统一 R3+destructive+显式人工审批、任务权限不可绕过、策略只能更严不能放宽；实现/验收进行中。"
+      "notes": "2026-12-15 用户发令继续 TOOL-2 + 拍板 Q3：workspace_exec/workspace_exec_background/process_status/process_stop 协议目录开放（exec/R3/destructive/approval/execution，schema 对齐 tool-defs）；R3 显式审批不可由任务权限绕过；前置安全校验 + workspace-tools 白名单/脱敏/输出上限/超时取消进程树/孤儿回收 + protocol_approval/审计 + host-runtime.toolJobs（Petri 宿主注入 + 第二宿主 job 事件）；HK-01 6/6、定向回归全绿、closeout 31/31 PASS（含 eval:host-sdk:gate/release:host-sdk:pin 专项门）；代码 207039367；不启动 ORCH 等后续包；并发 notes WIP 未提交。",
+      "lastVerifiedAt": "2026-12-15"
     },
     {
       "id": "TOOL-1-WORKSPACE-REPLACE-OPEN-2026-12-15",
@@ -182,7 +183,7 @@
         "plan"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。 2026-12-15 EVAL-1 已收口（代码 638902c8f）；REL-1 等后续包未启动。 2026-12-15 REL-1 已收口（代码 2640854e2）；后续包未启动。 2026-12-15 TOOL-1 已收口（代码 64390fbcd）；TOOL-2 等后续包未启动。"
+      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。 2026-12-15 EVAL-1 已收口（代码 638902c8f）；REL-1 等后续包未启动。 2026-12-15 REL-1 已收口（代码 2640854e2）；后续包未启动。 2026-12-15 TOOL-1 已收口（代码 64390fbcd）；TOOL-2 已收口（代码 207039367）；ORCH-* 等后续包未启动。"
     },
     {
       "id": "NEXT-PHASE-E2E-PROMPT-2026-11-20",
