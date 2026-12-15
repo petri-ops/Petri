@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 688,
-    "lastUpdated": "2026-12-14",
-    "managedMarkdown": 670
+    "documentCount": 689,
+    "lastUpdated": "2026-12-15",
+    "managedMarkdown": 671
   },
   "documents": [
     {
@@ -14305,7 +14305,27 @@
       "status": "active",
       "canonical": false,
       "archivePolicy": "retain_stable_path"
+    },
+    {
+      "id": "AGENT-KERNEL-SDK-PLAN-2026-12-15",
+      "path": "docs/agent-kernel-sdk-plan-2026-12-15.md",
+      "kind": "living-plan",
+      "status": "planned",
+      "canonical": true,
+      "truthDomain": "agent-kernel-sdk",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "QUEUED (post-UPG)",
+      "registeredAt": "2026-12-15",
+      "tags": [
+        "agent-kernel",
+        "sdk",
+        "harness",
+        "ports",
+        "queue"
+      ],
+      "notes": "2026-12-15 用户裁决「UPG 全部完成之后再做比较好，可以先立项，排上队」：通用 Agent 内核 SDK 边界化立项排队（planned；不占串行槽位、不自动开工）；排 UPG-P0-01…UPG-P2-04 全部收口后逐包发令（S0 边界测绘 → S1 仓内抽包 core/packages/kernel + Petri 第一宿主 → S2 第二宿主 demo → S3 对外 SDK 另行裁决）。G0 永久 maintained · G1 进行中（六序按令推进）。"
     }
   ],
-  "lastUpdated": "2026-12-14"
+  "lastUpdated": "2026-12-15"
 }

@@ -23,11 +23,12 @@ phase: G1-in-progress (G0 permanent maintained)
 
 **空**。代码待办清零（P6 全链 passed、🟡9 九项全收口、C-56 双链路已验）、状态归位已推完、串行槽位空。无新实现项可自推——不自造工作。
 
-## A2. 已排期未开工（BLOCK-520 harness 可观测性，2026-11-25 新增；2026-12-07 更新=代码面已全部落地，registry 翻 completed，U 类外部监督器 L2 在场、控制动作仍 pending_user_ruling）
+## A2. 已排期未开工（BLOCK-520 harness 可观测性 2026-11-25 新增；2026-12-07 更新=代码面已全部落地，registry 翻 completed，U 类外部监督器 L2 在场、控制动作仍 pending_user_ruling；2026-12-15 新增 通用 Agent 内核 SDK 边界化 排队）
 
 | 项 | 排期 | 体量 | 证据 |
 |---|---|---|---|
 | BLOCK-520 OB-001/004/007 → OB-002/003/005 → OB-008/009 | P0 让失败可见 → P1 链路可追/状态可量 → P2 控制闭环；逐波发令、单工作包串行，第 9 项外部监督器单列 U 类待裁 | P0 S~M / P1 M / P2 M+待裁 | `docs/block520-harness-observability-plan.md`（含 §1 核码纠偏）；`acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md`（pending_user_ruling） |
+| 通用 Agent 内核 SDK 边界化（AGENT-KERNEL-SDK） | **UPG 全部收口后**（用户 2026-12-15 裁决「UPG 全部完成之后再做比较好，可以先立项，排上队」；UPG-P0-01…UPG-P2-04 未全部收口前不开工） | L（S0 边界测绘 S → S1 仓内抽包 `core/packages/kernel` + Petri 第一宿主 M/L → S2 第二宿主 demo M → S3 对外 SDK 另行裁决） | `docs/agent-kernel-sdk-plan-2026-12-15.md`（registry `AGENT-KERNEL-SDK-PLAN-2026-12-15`，planned） |
 
 ## B. 等用户单一裁决（8 项）
 
