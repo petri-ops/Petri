@@ -68,6 +68,7 @@ function copyReleaseRuntime(destDir, marker) {
   fs.mkdirSync(path.join(destDir, 'scripts'), { recursive: true });
   fs.mkdirSync(path.join(destDir, 'core'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'scripts', 'kernel-protocol-loopback-server.mjs'), path.join(destDir, 'scripts', 'kernel-protocol-loopback-server.mjs'));
+  fs.copyFileSync(path.join(ROOT, 'scripts', 'kernel-protocol-orchestration.mjs'), path.join(destDir, 'scripts', 'kernel-protocol-orchestration.mjs'));
   copyDirFiltered(path.join(ROOT, 'core', 'packages'), path.join(destDir, 'core', 'packages'));
   copyDirFiltered(path.join(ROOT, 'core', 'shared-backend'), path.join(destDir, 'core', 'shared-backend'));
   writeJson(path.join(destDir, 'RELEASE-MARKER.json'), marker);

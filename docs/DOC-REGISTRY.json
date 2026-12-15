@@ -10,11 +10,32 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 711,
+    "documentCount": 712,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 693
+    "managedMarkdown": 694
   },
   "documents": [
+    {
+      "id": "ORCH-1-PROTOCOL-TASK-ORCHESTRATION-2026-12-15",
+      "path": "docs/orch-1-protocol-task-orchestration-2026-12-15.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "orch-1-protocol-task-orchestration",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "IN_PROGRESS",
+      "tags": [
+        "orch-1",
+        "protocol",
+        "task-api",
+        "orchestration",
+        "host-sdk",
+        "governance"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 用户发令继续 P1 ORCH-1 + 拍板 Q4：protocol run_task payload.orchestration 嵌套对象接入 Task API 5 模式；feature task_orchestration fail-closed；硬上限 maxSubagents=8/maxConcurrency=2、conflictPolicy=first、mode 默认 orchestrator-workers、maxSteps 继承受父约束、子任务权限交集；实现/验收进行中。"
+    },
     {
       "id": "TOOL-2-WORKSPACE-EXEC-BACKGROUND-2026-12-15",
       "path": "docs/tool-2-workspace-exec-background-2026-12-15.md",

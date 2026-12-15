@@ -170,6 +170,7 @@ export type ProtocolToolCallback = (
 ) => unknown | Promise<unknown>;
 
 export interface RunTaskStreamOptions {
+  orchestration?: Record<string, unknown>;
   dispatcher?: ProtocolToolDispatcher;
   tools?: Record<string, ProtocolToolCallback>;
   onEvent?: (event: ProtocolEventEnvelope) => void | Promise<void>;
@@ -233,7 +234,7 @@ export interface HostProtocolClient {
   describe(): Promise<DescribeResult>;
   capabilities(): Promise<CapabilitiesResult>;
   request<T = unknown>(kind: string, payload?: Record<string, unknown>): Promise<T>;
-  runTask(task: Record<string, unknown>, context?: Record<string, unknown>): Promise<unknown>;
+  runTask(task: Record<string, unknown>, context?: Record<string, unknown>, options?: { orchestration?: Record<string, unknown> }): Promise<unknown>;
   runTaskStream(task: Record<string, unknown>, options?: RunTaskStreamOptions): Promise<RunTaskStreamResult>;
   streamTaskEvents(taskId: string, options?: StreamTaskEventsOptions): Promise<RunTaskStreamResult>;
   exportState(): Promise<{

@@ -292,9 +292,14 @@ function createHostProtocolClient(options = {}) {
     if (!task || typeof task !== 'object' || Array.isArray(task)) {
       throw core.createProtocolError('invalid_task_payload', 'runTaskStream requires a task object');
     }
+    const hasOrchestration = Object.prototype.hasOwnProperty.call(options, 'orchestration') && options.orchestration !== undefined;
+    if (hasOrchestration && (!options.orchestration || typeof options.orchestration !== 'object' || Array.isArray(options.orchestration))) {
+      throw core.createProtocolError('invalid_orchestration_spec', 'orchestration must be an object');
+    }
     await ensureStreamReady(options);
+    if (hasOrchestration) requireFeatures(['task_orchestration']);
     const context = { ...(options.context && typeof options.context === 'object' ? options.context : {}), async: true };
-    const accepted = await rpc('run_task', { task, context });
+    const accepted = await rpc('run_task', { task, context, ...(hasOrchestration ? { orchestration: options.orchestration } : {}) });
     const taskId = String(accepted && accepted.taskId ? accepted.taskId : task.id || '');
     if (!taskId) throw core.createProtocolError('invalid_task_response', 'run_task accepted response missing taskId');
     if (accepted && accepted.taskId && accepted.taskId !== task.id && task.id) {
@@ -318,6 +323,23 @@ function createHostProtocolClient(options = {}) {
     return executeTaskStream(streamContext, { taskId, afterSeq, options });
   }
 
+  async function runTask(task, context = {}, options = {}) {
+    assertOpen();
+    const hasOrchestration = Object.prototype.hasOwnProperty.call(options || {}, 'orchestration') && options.orchestration !== undefined;
+    if (hasOrchestration) {
+      if (!options.orchestration || typeof options.orchestration !== 'object' || Array.isArray(options.orchestration)) {
+        throw core.createProtocolError('invalid_orchestration_spec', 'orchestration must be an object');
+      }
+      await connect();
+      requireFeatures(['task_orchestration']);
+    }
+    return rpc('run_task', {
+      task,
+      context: context && typeof context === 'object' ? context : {},
+      ...(hasOrchestration ? { orchestration: options.orchestration } : {}),
+    });
+  }
+
   async function close() {
     if (closed) return;
     closed = true;
@@ -332,7 +354,7 @@ function createHostProtocolClient(options = {}) {
     describe,
     capabilities,
     request: (kind, payload) => rpc(kind, payload),
-    runTask: (task, context = {}) => rpc('run_task', { task, context }),
+    runTask,
     runTaskStream,
     streamTaskEvents,
     exportState: () => rpc('export_state', {}),

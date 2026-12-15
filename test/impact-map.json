@@ -11896,7 +11896,8 @@
         "core/packages/kernel-sdk-ts/README.md",
         "core/packages/kernel/CHANGELOG.md",
         "core/packages/kernel-sdk-ts/CHANGELOG.md",
-        "acceptance/aliyun-deployment-2026-12-15/**"
+        "acceptance/aliyun-deployment-2026-12-15/**",
+        "scripts/kernel-protocol-orchestration.mjs"
       ],
       "tests": [
         "test/kernel-protocol-loopback.test.mjs",
@@ -12082,6 +12083,35 @@
         "test/tool-1-workspace-replace.test.mjs",
         "test/host-sdk-h2.test.mjs",
         "test/host-sdk-h4.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
+      "id": "orch-1-protocol-orchestration",
+      "note": "ORCH-1：protocol run_task payload.orchestration → Task API 编排接线（feature task_orchestration / 5 模式 / Q4 硬上限 8·2 / 权限交集 / maxSteps 继承约束 / 事件映射复用 v1 类型 / host-sdk 事件桥消费 / fail-closed）。",
+      "patterns": [
+        "scripts/kernel-protocol-loopback-server.mjs",
+        "scripts/kernel-protocol-orchestration.mjs",
+        "scripts/host-sdk-release-drill.mjs",
+        "core/packages/kernel/sdk/protocol.js",
+        "core/packages/kernel/ports/policy.js",
+        "core/packages/host-protocol/lib/client.js",
+        "core/packages/host-protocol/index.d.ts",
+        "test/orch-1-protocol-orchestration.test.mjs",
+        "docs/orch-1-protocol-task-orchestration-2026-12-15.md",
+        "acceptance/orch-1-protocol-orchestration-2026-12-15/**"
+      ],
+      "tests": [
+        "test/orch-1-protocol-orchestration.test.mjs",
+        "test/kernel-protocol-loopback.test.mjs",
+        "test/kernel-protocol-cutover.test.mjs",
+        "test/host-sdk-h1.test.mjs",
+        "test/host-sdk-h4.test.mjs",
+        "test/host-sdk-h5.test.mjs",
+        "test/host-sdk-release-drill.test.mjs",
+        "test/agent-kernel-sdk-s2.test.mjs"
       ],
       "commands": [
         "docs-check"

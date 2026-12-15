@@ -86,6 +86,9 @@ function createKernelServer({ kernel, runTask = null, stateMigrations = [], stat
   if (!kernel || typeof kernel.describeKernel !== 'function' || !kernel.state || typeof kernel.state.exportKernelState !== 'function') {
     throw protocolError('invalid_protocol_server', 'Kernel server requires kernel package');
   }
+  const extraFeatures = Array.isArray(features) ? features.map((item) => String(item)).filter(Boolean) : [];
+  const resolvedFeatures = [...new Set(['loop', 'harness', 'ports', 'state', 'runtime', 'orchestration', 'protocol', ...extraFeatures])];
+
   async function handle(raw) {
     let request;
     try {
@@ -113,12 +116,11 @@ function createKernelServer({ kernel, runTask = null, stateMigrations = [], stat
         });
       }
       if (request.kind === 'capabilities') {
-        const extraFeatures = Array.isArray(features) ? features.map((item) => String(item)).filter(Boolean) : [];
         return createResponse(request, {
           ok: true,
           result: {
             protocolVersion: PROTOCOL_VERSION,
-            features: [...new Set(['loop', 'harness', 'ports', 'state', 'runtime', 'orchestration', 'protocol', ...extraFeatures])],
+            features: resolvedFeatures.slice(),
             ports: Array.isArray(kernel.ports && kernel.ports.PORT_NAMES) ? kernel.ports.PORT_NAMES.slice() : [],
           },
         });
@@ -131,9 +133,20 @@ function createKernelServer({ kernel, runTask = null, stateMigrations = [], stat
         if (!task || typeof task !== 'object' || Array.isArray(task)) {
           return createResponse(request, { ok: false, error: { code: 'invalid_task_payload', message: 'run_task requires payload.task object' } });
         }
+        const hasOrchestration = Object.prototype.hasOwnProperty.call(request.payload, 'orchestration');
+        const orchestration = hasOrchestration ? request.payload.orchestration : undefined;
+        if (hasOrchestration) {
+          if (!resolvedFeatures.includes('task_orchestration')) {
+            return createResponse(request, { ok: false, error: { code: 'capability_missing', message: 'Kernel protocol server does not declare task_orchestration' } });
+          }
+          if (!orchestration || typeof orchestration !== 'object' || Array.isArray(orchestration)) {
+            return createResponse(request, { ok: false, error: { code: 'invalid_orchestration_spec', message: 'payload.orchestration must be an object' } });
+          }
+        }
         const result = await runTask({
           task,
           context: request.payload.context && typeof request.payload.context === 'object' ? request.payload.context : {},
+          ...(hasOrchestration ? { orchestration } : {}),
         });
         return createResponse(request, { ok: true, result });
       }
@@ -213,7 +226,7 @@ function createKernelClient({ transport, protocolVersion = PROTOCOL_VERSION } = 
     describe: () => send('describe', {}),
     capabilities: () => send('capabilities', {}),
     request: (kind, payload) => send(kind, payload),
-    runTask: (task, context) => send('run_task', { task, context: context || {} }),
+    runTask: (task, context, options = {}) => send('run_task', { task, context: context || {}, ...(options && options.orchestration !== undefined ? { orchestration: options.orchestration } : {}) }),
     exportState: (data) => send('export_state', { data: data || {} }),
     importState: (envelope) => send('import_state', { envelope }),
   };

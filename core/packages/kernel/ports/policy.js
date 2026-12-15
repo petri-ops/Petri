@@ -50,6 +50,7 @@ function assertChildPermission(childPermissions, parentPermissions) {
   }
   const parent = new Set(parentPermissions.map(String));
   const child = Array.isArray(childPermissions) ? childPermissions.map(String) : [];
+  if (parent.has('*')) return true;
   const escalated = child.filter((permission) => !parent.has(permission));
   if (escalated.length) {
     throw portError('permission_escalation', `Child permissions exceed parent: ${escalated.join(', ')}`, { escalated });

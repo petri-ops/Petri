@@ -26,6 +26,7 @@ const { atomicWriteJson } = require(path.join(ROOT, 'core/packages/std/atomic-fi
 const { createOpenAICompatibleProvider } = require(path.join(ROOT, 'core/packages/kernel-cli/adapters/openai-compatible.js'));
 const { listProtocolToolDescriptors } = require(path.join(ROOT, 'core/shared-backend/kernel-protocol-tools.js'));
 const { createObservability, traceIdForTask } = require(path.join(ROOT, 'core/packages/std/observability.js'));
+import { TASK_ORCHESTRATION_FEATURE, normalizeProtocolOrchestration } from './kernel-protocol-orchestration.mjs';
 
 function parseArgs(argv) {
   const args = {};
@@ -301,6 +302,7 @@ function callHostTool(taskId, toolName, toolArgs, policyMeta) {
     permissions: { granted, required },
     timeoutMs,
     expiresAt: new Date(Date.now() + timeoutMs).toISOString(),
+    ...(policyMeta && policyMeta.subtaskId ? { subtaskId: String(policyMeta.subtaskId) } : {}),
   };
   const traceId = traceIdForTask(taskId);
   observability.toolStarted({ taskId, traceId, toolCallId: callId, toolName });
@@ -394,7 +396,7 @@ function createMockModelProvider() {
 
 const PROTOCOL_TOOL_CATALOG = new Map(listProtocolToolDescriptors().map((descriptor) => [descriptor.name, descriptor]));
 
-function createLoopbackToolRegistry(taskId, grantedPermissions) {
+function createLoopbackToolRegistry(taskId, grantedPermissions, extraMeta = {}) {
   return {
     listTools: () => [...PROTOCOL_TOOL_CATALOG.values()],
     getTool: (name) => PROTOCOL_TOOL_CATALOG.get(name) || null,
@@ -405,14 +407,35 @@ function createLoopbackToolRegistry(taskId, grantedPermissions) {
       if (!capabilityAllowed(grantedPermissions, required)) {
         return { ok: false, error: 'tool_permission_denied' };
       }
-      return callHostTool(taskId, name, toolArgs || {}, { capability: required, granted: grantedPermissions, timeoutMs: toolTimeoutMs });
+      return callHostTool(taskId, name, toolArgs || {}, {
+        capability: required,
+        granted: grantedPermissions,
+        timeoutMs: toolTimeoutMs,
+        ...(extraMeta && extraMeta.subtaskId ? { subtaskId: String(extraMeta.subtaskId) } : {}),
+      });
     },
   };
 }
 
-async function executeTask({ taskId, task, context, previous }) {
+function createLoopbackPolicy(grantedPermissions) {
+  return {
+    evaluate: ({ tool } = {}) => {
+      const required = String((tool && tool.contract && tool.contract.capability) || 'read');
+      return capabilityAllowed(grantedPermissions, required)
+        ? { decision: 'allow', reason: 'permission_granted' }
+        : { decision: 'deny', reason: `missing_permission:${required}` };
+    },
+  };
+}
+
+const LOOPBACK_EVENT_TYPES = new Set(['task_started', 'model_requested', 'tool_called', 'tool_call', 'tool_result', 'tool_denied', 'task_completed', 'task_failed', 'task_cancelled']);
+const ORCHESTRATION_TERMINAL_EVENTS = new Set(['task_completed', 'task_failed', 'task_cancelled']);
+
+async function executeTask({ taskId, task, context, previous, orchestration }) {
   const grantedPermissions = taskPermissions(task);
   const traceId = traceIdForTask(taskId);
+  const observedTypes = [];
+  const parentMaxSteps = Number.isInteger(context && context.maxSteps) && context.maxSteps > 0 ? context.maxSteps : 4;
   observability.taskStarted({ taskId, traceId, ...(previous ? { resumedFrom: previous.id } : {}) });
   const events = {
     emit(event) {
@@ -420,18 +443,127 @@ async function executeTask({ taskId, task, context, previous }) {
     },
   };
   try {
+    if (orchestration !== undefined) {
+      const normalized = normalizeProtocolOrchestration(orchestration, {
+        parentPermissions: grantedPermissions,
+        parentMaxSteps,
+      });
+      const orchestratedTask = { ...task, permissions: grantedPermissions, orchestration: normalized };
+      const parentTools = Array.isArray(task.tools)
+        ? task.tools.map((entry) => (typeof entry === 'string' ? entry : entry && typeof entry.name === 'string' ? entry.name : '')).filter(Boolean)
+        : [];
+      emitEvent(taskId, 'task_started', {
+        goal: String(task.goal || ''),
+        tools: parentTools,
+        orchestration: {
+          mode: normalized.mode,
+          subtaskCount: Array.isArray(normalized.subtasks) ? normalized.subtasks.length : 0,
+          maxSubagents: normalized.maxSubagents,
+          maxConcurrency: normalized.maxConcurrency,
+        },
+      });
+      observedTypes.push('task_started');
+      const api = kernel.orchestration.createTaskApi({
+        runAgentTask: async ({ task: childTask, config = {} } = {}) => {
+          const childGranted = taskPermissions(childTask);
+          const childId = String(childTask && childTask.id ? childTask.id : '');
+          const prefix = `${taskId}:`;
+          const subtaskId = childId.startsWith(prefix) ? childId.slice(prefix.length) : childId;
+          const childEvents = {
+            emit(event) {
+              const type = event && event.type ? String(event.type) : '';
+              if (!LOOPBACK_EVENT_TYPES.has(type) || !subtaskId) return;
+              if (ORCHESTRATION_TERMINAL_EVENTS.has(type)) return;
+              if (type === 'task_started') return;
+              const payload = event && event.payload && typeof event.payload === 'object' ? event.payload : {};
+              const data = {
+                ...payload,
+                subtaskId,
+                ...(event && event.traceId ? { subtaskTraceId: String(event.traceId) } : {}),
+              };
+              emitEvent(taskId, type, data);
+              observedTypes.push(type);
+            },
+          };
+          return kernel.runtime.runAgentTask({
+            task: childTask,
+            modelProvider: modelProviderInstance,
+            toolRegistry: createLoopbackToolRegistry(taskId, childGranted, { subtaskId }),
+            policy: createLoopbackPolicy(childGranted),
+            approval: null,
+            events: childEvents,
+            config: {
+              host: 'kernel-protocol-loopback',
+              traceId: String(config.traceId || `trace_${taskId}:sub:${subtaskId}`),
+              maxSteps: Number.isInteger(config.maxSteps) && config.maxSteps > 0 ? config.maxSteps : parentMaxSteps,
+              ...(config.signal ? { signal: config.signal } : {}),
+            },
+          });
+        },
+      });
+      const result = await api.runTask(orchestratedTask, {
+        config: { host: 'kernel-protocol-loopback', traceId: `trace_${taskId}`, maxSteps: parentMaxSteps },
+        events: { emit() {} },
+      });
+      const failedSubtask = Array.isArray(result.subtasks)
+        ? result.subtasks.find((item) => item && (item.status === 'failed' || item.status === 'max_steps'))
+        : null;
+      let error = result.error || null;
+      if (!error && result.status === 'failed') {
+        error = (failedSubtask && failedSubtask.error)
+          || { code: failedSubtask && failedSubtask.status === 'max_steps' ? 'max_steps_exceeded' : 'orchestration_failed', message: 'one or more orchestration subtasks failed' };
+      }
+      const orchestrationSummary = result.orchestration || { mode: normalized.mode, driver: 'builtin' };
+      const terminalType = result.status === 'completed' ? 'task_completed' : result.status === 'cancelled' ? 'task_cancelled' : 'task_failed';
+      const terminalData = terminalType === 'task_completed'
+        ? { output: result.output, steps: result.steps, usage: result.usage, orchestration: orchestrationSummary, subtasks: result.subtasks, traceTree: result.traceTree, conflicts: result.conflicts, evidence: result.evidence }
+        : terminalType === 'task_cancelled'
+          ? { reason: 'aborted', usage: result.usage, orchestration: orchestrationSummary }
+          : { phase: 'orchestration', error, steps: result.steps, usage: result.usage, orchestration: orchestrationSummary, subtasks: result.subtasks, traceTree: result.traceTree, conflicts: result.conflicts, evidence: result.evidence };
+      emitEvent(taskId, terminalType, terminalData);
+      observedTypes.push(terminalType);
+      const finalResult = {
+        taskId,
+        status: result.status,
+        output: result.output,
+        error,
+        steps: result.steps,
+        usage: result.usage,
+        traceTypes: observedTypes.slice(),
+        artifacts: result.artifacts || [],
+        subtasks: result.subtasks,
+        traceTree: result.traceTree,
+        conflicts: result.conflicts,
+        evidence: result.evidence,
+        orchestration: orchestrationSummary,
+        ...(previous ? { resumedFrom: previous.id } : {}),
+      };
+      upsertTaskRecord(taskId, {
+        goal: task.goal,
+        status: finalResult.status,
+        output: finalResult.output,
+        error: finalResult.error,
+        steps: finalResult.steps,
+        usage: finalResult.usage,
+        orchestration: orchestrationSummary,
+        resumedFrom: previous ? previous.id : null,
+      });
+      observability.taskFinished({
+        taskId,
+        traceId,
+        status: finalResult.status,
+        steps: finalResult.steps,
+        usage: finalResult.usage,
+        ...(finalResult.error && finalResult.error.code ? { errorCode: String(finalResult.error.code) } : {}),
+        ...(previous ? { resumedFrom: previous.id } : {}),
+      });
+      return finalResult;
+    }
     const result = await kernel.runtime.runAgentTask({
       task,
       modelProvider: modelProviderInstance,
       toolRegistry: createLoopbackToolRegistry(taskId, grantedPermissions),
-      policy: {
-        evaluate: ({ tool } = {}) => {
-          const required = String((tool && tool.contract && tool.contract.capability) || 'read');
-          return capabilityAllowed(grantedPermissions, required)
-            ? { decision: 'allow', reason: 'permission_granted' }
-            : { decision: 'deny', reason: `missing_permission:${required}` };
-        },
-      },
+      policy: createLoopbackPolicy(grantedPermissions),
       events,
       config: {
         host: 'kernel-protocol-loopback',
@@ -472,7 +604,8 @@ async function executeTask({ taskId, task, context, previous }) {
   } catch (error) {
     const message = sanitizeSensitive(error && error.message ? error.message : String(error));
     const code = error && error.code ? String(error.code) : 'task_failed';
-    emitEvent(taskId, 'task_failed', { phase: 'internal', error: { code, message } });
+    emitEvent(taskId, 'task_failed', { phase: orchestration !== undefined ? 'orchestration' : 'internal', error: { code, message } });
+    observedTypes.push('task_failed');
     const failed = {
       taskId,
       status: 'failed',
@@ -480,7 +613,7 @@ async function executeTask({ taskId, task, context, previous }) {
       error: { code, message },
       steps: 0,
       usage: null,
-      traceTypes: [],
+      traceTypes: observedTypes.slice(),
       artifacts: [],
       ...(previous ? { resumedFrom: previous.id } : {}),
     };
@@ -490,7 +623,7 @@ async function executeTask({ taskId, task, context, previous }) {
   }
 }
 
-async function handleRunTask({ task, context = {} }) {
+async function handleRunTask({ task, context = {}, orchestration }) {
   const taskId = String(task.id || `task_${Date.now().toString(36)}_${crypto.randomBytes(3).toString('hex')}`);
   if (eventLogs.has(taskId) || stateData.tasks.some((item) => item && item.id === taskId)) {
     const error = new Error(`Task id already exists: ${taskId}`);
@@ -515,7 +648,7 @@ async function handleRunTask({ task, context = {} }) {
     stateData.sessions.push({ id: sessionId, taskId, updatedAt: new Date().toISOString() });
   }
   upsertTaskRecord(taskId, { goal: effectiveTask.goal, status: 'running', output: null, error: null, resumedFrom: previous ? previous.id : null });
-  const runPromise = executeTask({ taskId, task: effectiveTask, context, previous });
+  const runPromise = executeTask({ taskId, task: effectiveTask, context, previous, ...(orchestration !== undefined ? { orchestration } : {}) });
   if (context.async === true) {
     void runPromise.catch(() => {});
     return { protocolVersion: 1, taskId, status: 'accepted' };
@@ -535,7 +668,7 @@ const baseServer = kernel.sdk.createKernelServer({
   kernel,
   runTask: handleRunTask,
   stateStore,
-  features: ['protocol_auth', 'task_events', 'tool_call_callbacks', 'state_persistence', 'reconnect', 'healthz', 'sse_heartbeat', 'tool_callback_policy', 'tool_callback_idempotency'],
+  features: ['protocol_auth', 'task_events', 'tool_call_callbacks', 'state_persistence', 'reconnect', 'healthz', 'sse_heartbeat', 'tool_callback_policy', 'tool_callback_idempotency', TASK_ORCHESTRATION_FEATURE],
 });
 
 function safeEqual(a, b) {
