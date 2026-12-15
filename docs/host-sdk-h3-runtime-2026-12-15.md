@@ -2,7 +2,7 @@
 
 - **工作包**：`HOST-SDK-H3`（用户发令「H2 已验收，继续按草案推进 H3」，按 `docs/host-sdk-public-api-draft-2026-12-15.md` §4 草案默认值推进）
 - **前置**：`HOST-SDK-PUBLIC-API-DRAFT-2026-12-15`（草案 `89b44454a`）；`HOST-SDK-H2` 已收口（代码 `1dfe86c`、收口 `bbdd2e8`）
-- **状态**：`active`（H3 代码/契约/测试/治理实现中）
+- **状态**：`completed`（代码 `3d7d8a0` + 本收口提交；`DONE-VERIFIED`）
 - **范围**：仅 H3——抽取 `@petri/host-runtime` 0.x 包（CJS + `.d.ts`，`private: true`，driver 注入），实现迁移器/备份恢复与 host_* 存储（runs/toolJobs/localEvents/approvals/idempotency/artifacts/audit）；剥离 better-sqlite3/Electron/petri-server/`PETRI_*` 依赖；**不启动 H4/H5**，不改 protocol v1 冻结 schema，不发布/不建仓/不操作阿里云。
 
 ## 1. 交付边界
@@ -40,6 +40,7 @@
 ## 4. 证据与状态
 
 - 证据目录：`acceptance/host-sdk-h3-2026-12-15/`（`HOST-SDK-H3-EVIDENCE.md` + `HOST-SDK-H3-EVIDENCE.json`）。
-- 结果与遗留限制见收口提交与证据文档。
+- 收口结果（代码 `3d7d8a0`）：HK-01 `test/host-sdk-h3.test.mjs` **7/7**；受影响定向回归 11 文件 **59/59**（含 H1 7/7、H2 6/6、回环 E2E 2/2、host-tools 9/9、cutover 5/5、S3/S10/S11、boundary 3/3、closeout-cleanup 5/5）；`kernel-boundary-gates` PASS（kernel 75 / adapters 41 / host 30，0 违规）；`gate:code-size`/`quality:knip:check`/`quality:lint:ledger`/`gate:checkjs` PASS；protocol v1 schema sha256 未变；`closeout` 29/29（见收口提交与证据）。并发 WIP 保持未提交。
+- 遗留限制：0.x 预览、`private: true`（未发布/未建仓）；0.1 不内置具体 SQLite 包（driver 由宿主注入）；迁移器默认仅内置 `host_runtime_core` v1（宿主自定义 migrations 需显式提供完整列表）；审批/幂等/事件 store 已实现但 Petri 现有旧持久化路径未切换（保持行为不变，H4/H5 再接线）；不自动调度备份/清理 timer；H4/H5 未开始；未操作阿里云。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

@@ -14569,12 +14569,12 @@
       "id": "HOST-SDK-H3",
       "path": "docs/host-sdk-h3-runtime-2026-12-15.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "host-sdk-h3",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "H3-CODE-TESTS",
+      "phase": "DONE-VERIFIED",
       "touchSurface": [
         "core/packages/host-runtime/**",
         "scripts/host-sdk-boundary-check.mjs",
@@ -14592,7 +14592,8 @@
         "harness"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 HOST-SDK-H3：抽 host-runtime 0.1.0-preview.0（SQLite driver 注入、迁移/备份恢复、runs/toolJobs/localEvents/approvals/idempotency/artifacts/audit）；不启动 H4/H5、不改冻结 schema、不发布。"
+      "notes": "2026-12-15 HOST-SDK-H3：抽 host-runtime 0.1.0-preview.0（driver 注入 SQLite 迁移器/备份恢复、runs/toolJobs/localEvents/approvals/idempotency/artifacts/audit）；HK 7/7、定向回归 59/59、边界 75/41/30 0 违规；不启动 H4/H5、不改冻结 schema、不发布。",
+      "lastVerifiedAt": "2026-12-15"
     }
   ],
   "lastUpdated": "2026-12-15"

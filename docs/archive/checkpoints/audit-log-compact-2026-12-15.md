@@ -23,3 +23,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T08:30:22.091Z -->
 | 🟢 **交接落档（advice_only）**：W8/W9 收口后下一阶段提示词 `docs/next-phase-w10-handoff-2026-12-08.md`（七要素齐、方向裁决不预授权、观感零代签）；canonical handoff 头部快照同步至 e282cf342 / CI 绿 / active 空。Jev=W10（0.80）。 | 2026-12-08 | W10-HANDOFF / ADVICE |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T08:40:22.239Z -->
+| 🏁 **UPG-P0-01 基线仪表+审核小账 同会话收口**：仪表 baseline（1702 files/322,798 lines · docs 686/active 18 · UI 589/27 · 指令 156,716 chars/216 红线词 · docs-touch 537/763=70.38% · sizes 16/360/493MB · untracked 18）；hygiene 检查项 6 + 发现桥修真 symlink（HK-01 5/5 红→绿）；W4-02 remaining-work-plan 措辞与 handoff v0.0.6 旧句纠偏；main 对齐 origin/main（rebase）；伴生重锚=eslint-suppressions 收缩 123 文件/636 行 + big-file-anchor 1685→1684 + knip 5 个前序未跟踪 WIP 键留因；closeout PASS（arch 两门域跳过；quality:perf/ear 报告级存量红）。证据=acceptance/upgrade-2026-12-14/。 | 2026-12-14 | UPG-P0-01 / COMPLETED |

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "kind": "host-sdk-h3-evidence",
+  "workPackage": "HOST-SDK-H3",
+  "generatedAt": "2026-12-15T08:45:00.000Z",
+  "codeCommit": "3d7d8a0",
+  "closeoutCommit": "this-closeout-commit",
+  "scope": {
+    "packages": [
+      {
+        "name": "@petri/host-runtime",
+        "version": "0.1.0-preview.0",
+        "path": "core/packages/host-runtime",
+        "format": "CJS + .d.ts",
+        "private": true
+      }
+    ],
+    "petriOldPathsChanged": [],
+    "boundaryGate": "scripts/host-sdk-boundary-check.mjs",
+    "frozenSchema": {
+      "path": "core/packages/kernel/sdk/protocol.v1.schema.json",
+      "sha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+      "matchesFreezeBaseline": true,
+      "changed": false
+    },
+    "notStarted": [
+      "HOST-SDK-H4",
+      "HOST-SDK-H5"
+    ],
+    "newDependencies": 0,
+    "published": false,
+    "independentRepo": false,
+    "aliyunTouched": false
+  },
+  "acceptance": {
+    "hk01": {
+      "command": "node --test test/host-sdk-h3.test.mjs",
+      "files": 1,
+      "tests": 7,
+      "pass": 7,
+      "fail": 0
+    },
+    "targetedRegression": {
+      "files": 11,
+      "tests": 59,
+      "pass": 59,
+      "fail": 0,
+      "includes": [
+        "test/host-sdk-h3.test.mjs",
+        "test/host-sdk-h2.test.mjs",
+        "test/host-sdk-h1.test.mjs",
+        "test/kernel-protocol-host-tools.test.mjs",
+        "test/kernel-protocol-cutover.test.mjs",
+        "test/kernel-protocol-loopback.test.mjs",
+        "test/agent-kernel-sdk-s3.test.mjs",
+        "test/agent-kernel-sdk-s10.test.mjs",
+        "test/agent-kernel-sdk-s11.test.mjs",
+        "test/kernel-boundary-gates.test.mjs",
+        "test/closeout-cleanup-2026-12-15.test.mjs"
+      ]
+    },
+    "boundaryGates": {
+      "command": "node scripts/kernel-boundary-gates.mjs",
+      "ok": true,
+      "filesScanned": {
+        "kernel": 75,
+        "adapters": 41,
+        "host": 30
+      },
+      "violations": 0,
+      "negativeCases": [
+        "better-sqlite3 require",
+        "process.env in host-runtime",
+        "PETRI_* env token",
+        "petri-server relative require"
+      ]
+    },
+    "staticGates": {
+      "codeSize": "PASS",
+      "knipRatchet": "PASS (441 keys; host-runtime/index.d.ts allow-grow with reason)",
+      "lintLedger": "PASS (warnings production=1447 test=396 scripts=528; no increase)",
+      "checkjs": "PASS"
+    },
+    "docs": {
+      "docsCheck": "PASS",
+      "workingTreeRegistered": 701,
+      "cleanTreeRegistered": 700,
+      "cleanTreeManagedMarkdown": 682
+    },
+    "closeout": {
+      "command": "npm run closeout",
+      "firstRun": {
+        "ok": true,
+        "gates": "29/29 PASS"
+      },
+      "finalRun": {
+        "ok": true,
+        "gates": "29/29 PASS",
+        "testChanged": {
+          "changedFiles": 117,
+          "nodeTestFiles": 53,
+          "nodeTests": 375,
+          "nodePass": 374,
+          "nodeFail": 0,
+          "nodeSkip": 1,
+          "frontendTestFiles": 1,
+          "frontendTests": 7,
+          "frontendPass": 7,
+          "frontendFail": 0,
+          "postH9Contracts": "11 files / 187 tests PASS"
+        },
+        "reportOnly": {
+          "skills:check": "OK",
+          "next:prompt:report": "OK",
+          "quality:perf": "red (pre-existing report-only)",
+          "quality:ear": "red (pre-existing report-only)",
+          "quality:surface": "OK",
+          "deps:outdated": "OK",
+          "assets:report": "OK"
+        }
+      }
+    }
+  },
+  "concurrentWipUntouched": true,
+  "notes": [
+    "仅 H3 范围：host-runtime 抽包、边界门禁扩展与治理回写。",
+    "包 private:true、0.1.0-preview.0；未 npm publish、未建独立仓、未操作阿里云。",
+    "不内置具体 SQLite driver（宿主注入）；默认迁移仅 host_runtime_core v1；Petri 既有 migration-runner/approval-persistence 行为不变未切换。",
+    "protocol v1 冻结 schema 未改；并发 notes WIP 未提交。"
+  ]
+}
