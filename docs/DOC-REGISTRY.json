@@ -10,11 +10,50 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 703,
+    "documentCount": 705,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 685
+    "managedMarkdown": 687
   },
   "documents": [
+    {
+      "id": "PETRI-REDUNDANCY-INVENTORY-2026-12-15",
+      "path": "docs/petri-redundancy-inventory-2026-12-15.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": true,
+      "truthDomain": "petri-redundancy-inventory",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "tags": [
+        "redundancy",
+        "inventory",
+        "cleanup",
+        "governance"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 只读冗余盘点：删/并/留清单（重复实现、待退役适配、旧迁移/持久化、未用依赖/导出、过期文档/元数据、skills、并发 WIP/未跟踪临时文件、worktree 卫生）；仅文档，不删除/不修改产品代码，清理待用户确认。"
+    },
+    {
+      "id": "HOST-SDK-POST-1.0-OPTIMIZATION-PLAN-2026-12-15",
+      "path": "docs/host-sdk-post-1.0-optimization-plan-2026-12-15.md",
+      "kind": "living-plan",
+      "status": "planned",
+      "canonical": true,
+      "truthDomain": "host-sdk-post-1.0-plan",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "DRAFT-PENDING-OWNER-PRIORITY",
+      "tags": [
+        "agent-kernel",
+        "sdk",
+        "orchestration",
+        "eval",
+        "release",
+        "plan"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。"
+    },
     {
       "id": "NEXT-PHASE-E2E-PROMPT-2026-11-20",
       "path": "docs/next-phase-e2e-prompt-2026-11-20.md",
