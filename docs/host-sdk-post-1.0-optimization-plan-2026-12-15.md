@@ -2,6 +2,7 @@
 
 - **文档 ID**：`HOST-SDK-POST-1.0-OPTIMIZATION-PLAN-2026-12-15`
 - **状态**：draft / planned（**docs-only**；不启动实施、不改产品代码、不操作阿里云、不 npm publish/建独立仓、不改 protocol v1 冻结 schema）。
+- **执行进度（2026-12-15）**：P0 OBS-1 已按用户发令完成并收口（代码 `9973fa964`，见 `docs/obs-1-observability-audit-foundation-2026-12-15.md`）；EVAL-1 / REL-1 / TOOL-* / ORCH-* / PKG-1 / SEC-1 / HA-1 / PROTO-2 未启动。
 - **基线**：`bdd7d5680`（HOST-SDK-H5 收口）。5+1 host 包 `1.0.0` 已仓内冻结（`host-sdk.v1.freeze.json`，全部 `private: true`）；protocol v1 schema SHA-256 `ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483` 冻结；Petri 已走纯宿主公共入口；阿里云 protocol server 已按单实例、内部 CA、静态 token 部署；打包已验证 macOS arm64 DMG，x64 DMG/Windows NSIS 未验证。
 - **依据文档**：`docs/host-sdk-public-api-draft-2026-12-15.md`（§9 D1–D9、协议/兼容/兼容矩阵）、`docs/aliyun-deployment-boundary-review-2026-12-15.md`、`docs/aliyun-deployment-implementation-2026-12-15.md`、`docs/petri-server-kernel-tools-policy-2026-12-15.md`、`docs/general-agent-sdk-notes-2026-12-15.md`（并发 WIP 讨论稿，仅参考不修改）、`core/packages/kernel/orchestration/task-api.js`、`core/shared-backend/kernel-protocol-tools.js`、`scripts/kernel-protocol-loopback-server.mjs`。
 

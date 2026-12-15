@@ -2,7 +2,7 @@
 
 - **工作包**：`OBS-1-OBSERVABILITY-AUDIT-FOUNDATION-2026-12-15`
 - **输入**：用户发令「开工 P0 首包 OBS-1（可观测与审计基座）」；定义与验收见 `docs/host-sdk-post-1.0-optimization-plan-2026-12-15.md` §P0 OBS-1（按文档默认执行，Q1–Q11 相关未决点取默认；无阻塞拍板项）。
-- **状态**：`in_progress`（实现与定向验证完成；待 closeout 收口回写）
+- **状态**：`completed`（代码 `9973fa964` + 本收口提交；`DONE-VERIFIED`）
 - **范围**：统一 `traceId/taskId/toolCallId/approvalId` 的结构化日志与可机读指标（schema v1）——共享纯模块 `core/packages/std/observability.js`；接入 protocol server（loopback server）、第二宿主 Web Host、Petri 宿主（kernel-protocol service / host-tools / approval 适配）；记录任务耗时/状态/步数/usage（token/费用估算）、工具耗时/失败码、审批结果、SSE 连接/断线/重连；告警阈值与健康摘要；脱敏（token/key 不落盘/不输出）。
 - **非目标**：不启动 EVAL-1 / REL-1 等后续工作包；不改 protocol v1 冻结 schema；不新增依赖（默认答案=不加）；不做发布/独立仓/阿里云变更；不改 `host-runtime.audit` / `localEvents` / `approval_persistence` 的审计真相语义；不改前端 UI；并发 notes WIP 不提交。
 
@@ -36,6 +36,8 @@
 - 定向回归：`kernel-protocol-loopback` / `kernel-protocol-host-tools` / `kernel-protocol-cutover`、`host-sdk-h1..h5`、`agent-kernel-sdk-s1/s2`、`kernel-boundary-gates` 等全绿。
 - 边界/静态门：`gate:kernel-boundaries` 0 违规；`quality:types`、`quality:lint:ledger`、`quality:knip:check`（基线无新增）、`gate:code-size`、`gate:tracked-consistency`、`docs:check` PASS；`closeout` 全绿（如实标注 skipped/report-only）。
 - 治理回写：plan/roadmap/handoff/audit、DOC-REGISTRY/README/readings、impact-map、证据；代码与收口 commit 分离；并发 notes WIP 不提交。
+
+**验收结果（2026-12-15）**：HK-01 `test/obs-1-observability.test.mjs` **4/4**；定向回归 66/66（13 文件：obs-1、kernel-protocol-loopback/host-tools/cutover、host-sdk-h1..h5、agent-kernel-sdk-s1/s2、kernel-boundary-gates、closeout-cleanup）；边界 kernel 75 / adapters 41 / host 35 0 违规；`quality:types`/`quality:lint:ledger`（181 实际 / 116 条台账、warnings 2371 未涨）/`quality:knip:check`（351）/`gate:code-size`（73 文件/70766 行）/`gate:tracked-consistency`（5165 引用）PASS；`docs:check` 工作树 708 registered（clean 提交树 707/689）PASS；代码+文档 staging 完整 `npm run closeout` **PASS（exit 0，29/29）**：`test:changed` changed=120/nodeTests=81（675 tests：674 pass / 0 fail / 1 skip）+ 前端 1 文件 7/7，post-h9 contracts 11 文件 187 项 PASS，`gate:arch-cycles`/`quality:arch` PASS，`quality:perf`/`quality:ear` 既有 report-only 红。证据 `acceptance/obs-1-observability-audit-foundation-2026-12-15/`。
 
 ## 4. 遗留/限制（预期边界）
 

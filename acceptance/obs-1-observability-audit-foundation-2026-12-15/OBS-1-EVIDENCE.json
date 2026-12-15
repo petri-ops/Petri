@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "kind": "obs-1-observability-audit-foundation-evidence",
+  "workPackage": "OBS-1-OBSERVABILITY-AUDIT-FOUNDATION-2026-12-15",
+  "generatedAt": "2026-12-15T10:45:00.000Z",
+  "codeCommit": "9973fa964",
+  "closeoutCommit": "this-closeout-commit",
+  "scope": {
+    "sharedModule": "core/packages/std/observability.js",
+    "schemaVersion": 1,
+    "events": [
+      "task_started",
+      "task_finished",
+      "tool_started",
+      "tool_finished",
+      "approval_requested",
+      "approval_resolved",
+      "sse_connected",
+      "sse_disconnected",
+      "sse_reconnected"
+    ],
+    "thresholds": {
+      "minSamples": 5,
+      "taskFailureRatePct": 10,
+      "toolFailureRatePct": 25,
+      "sseReconnectRatePct": 25,
+      "taskP95Ms": 30000,
+      "maxInflightTasks": 50
+    },
+    "integrations": [
+      "scripts/kernel-protocol-loopback-server.mjs",
+      "core/packages/host-sdk/examples/web-host/server.js",
+      "core/packages/host-sdk/examples/web-host/host-observability.js",
+      "core/petri-server/kernel-protocol/service.js",
+      "core/petri-server/kernel-protocol/host-tools.js",
+      "core/petri-server/kernel-protocol/approval.js",
+      "core/packages/kernel/runtime/task-runner.js"
+    ],
+    "protocolV1SchemaUnchanged": true,
+    "hostSdkFreezeExportsUnchanged": true,
+    "newDependencies": 0
+  },
+  "tests": {
+    "hk01": "4/4 PASS (test/obs-1-observability.test.mjs)",
+    "targeted": "66/66 PASS (13 files)",
+    "closeoutCodeStage": {
+      "changedFiles": 120,
+      "nodeTestFiles": 81,
+      "nodeTests": 675,
+      "nodePass": 674,
+      "nodeFail": 0,
+      "nodeSkip": 1,
+      "frontendTestFiles": 1,
+      "frontendTests": 7,
+      "frontendPass": 7,
+      "postH9Contracts": "11 files / 187 tests PASS"
+    },
+    "static": {
+      "boundary": "kernel 75 / adapters 41 / host 35, 0 violations",
+      "lintLedger": "PASS (181 actual / 116 entries; warnings 2371 unchanged)",
+      "knip": "PASS (351 keys)",
+      "codeSize": "PASS (73 files / 70766 lines)",
+      "trackedConsistency": "PASS (5165 refs)"
+    },
+    "docsCheck": "PASS (working 708 registered; clean commit tree 707/689)"
+  },
+  "closeout": {
+    "command": "npm run closeout",
+    "finalGateChain": "29/29 PASS (exit 0; code-stage log acceptance/obs-1-observability-audit-foundation-2026-12-15/CLOSEOUT-CODE-STAGE.log.gz)",
+    "archCycles": "PASS",
+    "qualityArch": "PASS",
+    "reportOnly": "quality:perf/quality:ear pre-existing red; others OK",
+    "finalRun": {
+      "ok": true,
+      "exitCode": 0,
+      "gateChain": "29/29 PASS",
+      "testChanged": {
+        "changedFiles": 117,
+        "nodeTestFiles": 62,
+        "nodeTests": 422,
+        "nodePass": 421,
+        "nodeFail": 0,
+        "nodeSkip": 1,
+        "frontendTestFiles": 1,
+        "frontendTests": 7,
+        "frontendPass": 7,
+        "frontendFail": 0
+      },
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "archCycles": "PASS",
+      "qualityArch": "PASS",
+      "log": "acceptance/obs-1-observability-audit-foundation-2026-12-15/CLOSEOUT-FINAL.log.gz"
+    }
+  },
+  "limitations": [
+    "no log/metrics rotation (later REL-1/deploy)",
+    "no external APM/alerting channel (files + health summary only)",
+    "thresholds initial baseline (EVAL-1 later)",
+    "only OBS-1 started; EVAL-1/REL-1/TOOL-*/ORCH-* not started",
+    "no publish/independent repo/Aliyun changes",
+    "concurrent notes WIP untouched"
+  ],
+  "concurrentWipUntouched": true
+}
