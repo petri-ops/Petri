@@ -49,7 +49,9 @@ function createKernelProtocolClient(options = {}) {
   }
 
   function requestOptions(method, pathname, headers) {
-    const request = { host, port, path: pathname, method, headers };
+    const finalHeaders = { ...headers };
+    if (useTls && tlsServername && !finalHeaders.Host && !finalHeaders.host) finalHeaders.Host = tlsServername;
+    const request = { host, port, path: pathname, method, headers: finalHeaders };
     if (useTls) {
       request.rejectUnauthorized = tlsRejectUnauthorized;
       if (tlsServername) request.servername = tlsServername;
