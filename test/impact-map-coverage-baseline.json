@@ -16,8 +16,6 @@
     "test/agent-workspace-exec-yield.test.mjs",
     "test/block115-test-suggest.test.mjs",
     "test/block126-job-live-log.test.mjs",
-    "test/block128-execution-unification.test.mjs",
-    "test/block130-queue.test.mjs",
     "test/block132-no-token-in-url.test.mjs",
     "test/block133-r-deparse.test.mjs",
     "test/block146-agent-domain-validation.test.mjs",

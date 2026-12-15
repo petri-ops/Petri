@@ -125,9 +125,9 @@
       "path": "core/petri-server/helpers/tools-executor.js",
       "wave": "C",
       "module": "P-03",
-      "lines": 966,
-      "bytes": 41466,
-      "sha256": "d2207373274276a585b274a35bcd598a6cc85e61fafb87d62b60559a03f9db22"
+      "lines": 37,
+      "bytes": 2661,
+      "sha256": "d3a51b526849b9938dbb720ff491365b34e80ddc8c86f99a1ccd18c1b65a564e"
     },
     {
       "path": "core/petri-server/db.js",
@@ -386,6 +386,14 @@
       "sha256": "bc4cad191240620c59425e1d698ed2582049f7d1aabf67cc7127525600bd9644"
     },
     {
+      "path": "core/packages/kernel-adapters/tools/tools-executor.js",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 964,
+      "bytes": 40079,
+      "sha256": "4a4518a2aa43d7d3a29be89621cec327bf19577b15f968300c6a7585672a3d30"
+    },
+    {
       "path": "core/petri-server/loop-orchestrator.js",
       "wave": "L0",
       "module": "auto-discovered",
@@ -578,7 +586,7 @@
       "sha256": "5c02d801453c7bb063eb77588cf684b20dba1c7fff3b8afa37e16a1953a47532"
     }
   ],
-  "total": 70760,
+  "total": 70795,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

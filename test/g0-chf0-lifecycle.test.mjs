@@ -613,7 +613,7 @@ test('P6 spawned owners arm the hard kill budget before heartbeat monitoring', (
   assert.equal(order.at(-1), 'heartbeat-refresh');
 
   const source = readFileSync(
-    new URL('../core/petri-server/helpers/tools-executor.js', import.meta.url),
+    new URL('../core/packages/kernel-adapters/tools/tools-executor.js', import.meta.url),
     'utf8',
   );
   const spawnedOwner = source.indexOf('owner.process = child;');

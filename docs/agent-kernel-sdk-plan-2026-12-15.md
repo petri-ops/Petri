@@ -1,7 +1,7 @@
 # 通用 Agent 内核 SDK 边界化 — 规划（2026-12-15 · planned / queued）
 
 > **用户裁决（2026-12-15）**：「按照规划，我觉得 UPG 全部完成之后再做比较好，可以先立项，排上队。」
-> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S8 全部收口（仓内 SDK + 缺口补强 + 宿主 adapter 迁移）；对外独立仓/npm 发布待 owner 单独发令）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
+> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S9 全部收口（仓内 SDK + 缺口补强 + 宿主 adapter 迁移）；对外独立仓/npm 发布待 owner 单独发令）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
 > **准入闸门**：UPG-P0-01 … UPG-P2-04 已全部收口（2026-12-15）；S0 起仍须 owner 逐包发令。
 > **2026-12-15 细化**：吸收同日「通用 Agent SDK 讨论纪要」——分层、边界三筛、编排层、稳定与精确四件事、可迁移性、模型无关、易漏清单与抽离顺序。
 
@@ -93,6 +93,7 @@
 | KERNEL-SDK-S6 ✅ 2026-12-15 | 宿主 adapter 迁移（用户裁决「先做下一批宿主 adapter 迁移」）：env 耦合 2 文件 kernel DI、providers 全套+logger/ai-usage/文件存储 → `core/packages/kernel-adapters`、db adapter（run-persistence/policy-observation-store）、route/decision adapter（tool-router）、adapter 边界门禁 | ✅ 已收口；Golden 5/5、HK 6/6；证据 `acceptance/agent-kernel-sdk-s6/` |
 | KERNEL-SDK-S7 ✅ 2026-12-15 | 深层宿主组合模块迁移：harness-integration/post-turn（loop 组合）+ result-files/job-provenance（tools 组合）+ tool-result-misc（kernel/lib 纯模块）工厂化 + 宿主薄 binder/shim；边界 kernel 74/adapters 21 全 0 违规 | ✅ 已收口；Golden 5/5、HK 5/5；证据 `acceptance/agent-kernel-sdk-s7/` |
 | KERNEL-SDK-S8 ✅ 2026-12-15 | 剩余深层宿主模块迁移（approval 策略/权限 4 模块 + incident-log + preflight）→ kernel-adapters 工厂 + 宿主薄 binder；边界 kernel 74/adapters 27 全 0 违规 | ✅ 已收口；Golden 5/5、HK 5/5；证据 `acceptance/agent-kernel-sdk-s8/` |
+| KERNEL-SDK-S9 ✅ 2026-12-15 | G-17 剩余深层宿主模块迁移（tools-executor 核心 + 5 子模块、agent-resilience、conversation-compaction、memory-vectors、funnel-log/job-events）→ kernel-adapters 工厂 + 宿主薄 binder（11 模块/3,587 行）；边界 kernel 74/adapters 38 全 0 违规 | ✅ 已收口；Golden 5/5、HK 5/5；证据 `acceptance/agent-kernel-sdk-s9/` |
 
 > 外部/裁决保留：G-03 Java Runtime 不可用（源码就绪）、G-04 独立仓/npm publish 待 owner、G-07 完整安装包重打（G0 边界）、G-09 协议正式 v1 冻结待对外发布裁决、G-10 线上 Provider 实测待凭据/网络。
 
@@ -103,6 +104,8 @@
 > **S7 收口（2026-12-15）**：用户发令 S7-DEEP-HOST-MODULES：迁移 `harness-integration`（304→kernel-adapters/loop 工厂+21 行宿主 binder）、`post-turn`（444→adapter 工厂+22 行 lazy-db binder）、`result-files`（427→adapter/tools 工厂+binder）、`job-provenance`（59→adapter/tools 工厂+binder）、`tool-result-misc`（104→kernel/lib 纯模块+旧 shim）；adapter 边界 21 文件 0 违规、kernel 74 文件 0 违规；HK-01 `test/agent-kernel-sdk-s7.test.mjs` **5/5**、Golden **5/5**、S0–S7 HK 40/40、受影回归 75/75、`closeout` 28/28；剩余 G-16（tools-executor 核心/job-run-finalizer/agent-resilience/conversation-compaction/memory-vectors/approval host stores 等）登记下一批；对外发布仍未执行。证据=`acceptance/agent-kernel-sdk-s7/`。
 
 > **S8 收口（2026-12-15）**：用户确认 S7 并同意继续推进：迁移 `approval/{trust-policy,tool-approval-policy,permissions,guest-permissions}`（dataPaths/dbMod/kernel contract 注入）+ `observability/incident-log`（db/normalize/logError/env 注入）+ `tools-executor/preflight`（script-host-languages/lifecycle 注入）共 6 模块/863 行 → `core/packages/kernel-adapters` 工厂 + 宿主薄 binder；adapter 边界 27 文件 0 违规、kernel 74 文件 0 违规；HK-01 `test/agent-kernel-sdk-s8.test.mjs` **5/5**、Golden **5/5**、S0–S8 HK **45/45**、受影回归 89/89、`closeout` 28/28；剩余 G-17（tools-executor 核心/job-run-finalizer/active-job/job-support/private-file-handlers/ssh-direct-cluster、agent-resilience、conversation-compaction、memory-vectors 等）登记下一批；对外发布仍未执行。证据=`acceptance/agent-kernel-sdk-s8/`。
+
+> **S9 收口（2026-12-15）**：用户确认继续并开工 KERNEL-SDK-S9-REMAINING-HOST-MODULES：G-17 点名 11 模块/3,587 行（tools-executor 核心与 active-job/job-support/job-run-finalizer/private-file-handlers/ssh-direct-cluster、agent-resilience、conversation-compaction、memory-vectors、funnel-log/job-events）迁入 `core/packages/kernel-adapters` 工厂 + 宿主薄 binder；`_test` 26 键与旧导出面保持；adapter 边界 38 文件 0 违规、kernel 边界 74 文件 0 违规；HK-01 `test/agent-kernel-sdk-s9.test.mjs` **5/5**、Golden **5/5**、S0–S9 HK **50/50**、受影回归 355 pass/4 skip/0 fail、`closeout` 28/28；G-17 全部收口；外部 G-03/G-04/G-07/G-09/G-10 保持待 owner；对外发布未执行。证据=`acceptance/agent-kernel-sdk-s9/`。
 
 ## 4. 稳定与精确（工程硬要求）
 
@@ -139,7 +142,7 @@
 
 ## 8. 完成语义
 
-- **本档**：规划细化 + S0–S8 全部收口（仓内 SDK + 缺口补强 + 宿主 adapter/深层模块迁移，2026-12-15）；对外独立仓/npm 发布待 owner 单独发令。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
+- **本档**：规划细化 + S0–S9 全部收口（仓内 SDK + 缺口补强 + 宿主 adapter/深层模块迁移，2026-12-15）；对外独立仓/npm 发布待 owner 单独发令。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
 - **S0 DoD**：§3.1 八项交付物齐备并可复核；不改运行时代码；证据落盘；S1 清单/契约/门禁/风险获 owner 发令后进入 S1。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

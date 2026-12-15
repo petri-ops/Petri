@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "m6a-surface-schema",
-  "capturedAt": "2026-12-07T11:58:31.768Z",
+  "capturedAt": "2026-12-15T06:05:00.169Z",
   "policy": "三面身份 schema 单一形状；漂移按「只减不增」棘轮冻结；本文件只读生成，不改矩阵数据",
   "shape": {
     "entry": [
@@ -16,11 +16,11 @@
     ]
   },
   "counts": {
-    "entries": 612,
-    "ipc": 178,
+    "entries": 613,
+    "ipc": 179,
     "tool": 124,
     "route": 310,
-    "truthChannels": 178,
+    "truthChannels": 179,
     "truthTools": 124
   },
   "drift": {
@@ -1002,6 +1002,13 @@
     {
       "kind": "ipc",
       "id": "updater:install",
+      "scope": "updater",
+      "exposed": true,
+      "consumed": false
+    },
+    {
+      "kind": "ipc",
+      "id": "updater:rollback",
       "scope": "updater",
       "exposed": true,
       "consumed": false

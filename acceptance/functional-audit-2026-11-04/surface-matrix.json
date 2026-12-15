@@ -7,9 +7,9 @@
     "contracts": 124,
     "metadata": 124,
     "metadataMcpOnly": 1,
-    "ipcChannels": 178,
+    "ipcChannels": 179,
     "ipcMissingPreload": 2,
-    "ipcUnusedInRenderer": 175,
+    "ipcUnusedInRenderer": 176,
     "routes": 310,
     "routeModules": 52,
     "routeModulesUnmounted": 0,
@@ -2602,6 +2602,11 @@
       "usedInRenderer": false
     },
     {
+      "channel": "updater:rollback",
+      "inPreload": true,
+      "usedInRenderer": false
+    },
+    {
       "channel": "updater:update-available",
       "inPreload": true,
       "usedInRenderer": false
@@ -3475,6 +3480,11 @@
     },
     {
       "channel": "updater:install",
+      "inPreload": true,
+      "usedInRenderer": false
+    },
+    {
+      "channel": "updater:rollback",
       "inPreload": true,
       "usedInRenderer": false
     },

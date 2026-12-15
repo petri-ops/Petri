@@ -11557,6 +11557,57 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "agent-kernel-sdk-s9",
+      "note": "KERNEL-SDK-S9 G-17 迁移：tools-executor 核心/子模块、agent-resilience、conversation-compaction、memory-vectors、funnel-log/job-events 工厂化 + 宿主薄 binder；S9 Golden/证据。",
+      "patterns": [
+        "core/packages/kernel-adapters/observability/job-events.js",
+        "core/packages/kernel-adapters/observability/funnel-log.js",
+        "core/packages/kernel-adapters/tools/active-job.js",
+        "core/packages/kernel-adapters/tools/job-support.js",
+        "core/packages/kernel-adapters/tools/job-run-finalizer.js",
+        "core/packages/kernel-adapters/tools/private-file-handlers.js",
+        "core/packages/kernel-adapters/tools/ssh-direct-cluster.js",
+        "core/packages/kernel-adapters/tools/tools-executor.js",
+        "core/packages/kernel-adapters/memory/memory-vectors.js",
+        "core/packages/kernel-adapters/agent/agent-resilience.js",
+        "core/packages/kernel-adapters/agent/conversation-compaction.js",
+        "scripts/agent-kernel-sdk-s9.mjs",
+        "test/agent-kernel-sdk-s9.test.mjs",
+        "acceptance/agent-kernel-sdk-s9/**",
+        "core/petri-server/helpers/tools-executor.js",
+        "core/petri-server/helpers/tools-executor/active-job.js",
+        "core/petri-server/helpers/tools-executor/job-support.js",
+        "core/petri-server/helpers/tools-executor/job-run-finalizer.js",
+        "core/petri-server/helpers/tools-executor/private-file-handlers.js",
+        "core/petri-server/helpers/tools-executor/ssh-direct-cluster.js",
+        "core/petri-server/helpers/agent-resilience.js",
+        "core/petri-server/helpers/conversation-compaction.js",
+        "core/petri-server/helpers/memory/memory-vectors.js",
+        "core/petri-server/helpers/observability/funnel-log.js",
+        "core/petri-server/helpers/observability/job-events.js"
+      ],
+      "tests": [
+        "test/agent-kernel-sdk-s9.test.mjs",
+        "test/block126-job-terminal-events.test.mjs",
+        "test/block128-execution-unification.test.mjs",
+        "test/block130-queue.test.mjs",
+        "test/block135-retry-policy.test.mjs",
+        "test/block141-cancel-classification.test.mjs",
+        "test/block144-tool-jobs-behavior.test.mjs",
+        "test/block57-remote-execution.test.mjs",
+        "test/block186-funnel-ledger.test.mjs",
+        "test/block95-b2-compaction.test.mjs",
+        "test/block98-compaction-upgrade.test.mjs",
+        "test/block98-microcompact.test.mjs",
+        "test/upg-p1-02-context-memory.test.mjs",
+        "test/project-memory-isolation.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

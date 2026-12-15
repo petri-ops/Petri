@@ -218,17 +218,17 @@ test('markUnownedStaleJobs excludes remote-target jobs when asked', async () => 
 
 test('tools-executor keeps local path untouched and remote branch additive', () => {
   const src = fs.readFileSync(
-    path.join(repoRoot, 'core/petri-server/helpers/tools-executor.js'), 'utf8'
+    path.join(repoRoot, 'core/packages/kernel-adapters/tools/tools-executor.js'), 'utf8'
   );
-  // UPG-P0-04：zombie 恢复迁入 job-support.js；收尾工厂实现迁入 job-run-finalizer.js。
+  // UPG-P0-04/KERNEL-SDK-S9：zombie 恢复迁入 job-support adapter；收尾工厂实现迁入 job-run-finalizer adapter。
   const supportSrc = fs.readFileSync(
-    path.join(repoRoot, 'core/petri-server/helpers/tools-executor/job-support.js'), 'utf8'
+    path.join(repoRoot, 'core/packages/kernel-adapters/tools/job-support.js'), 'utf8'
   );
   const finalizerSrc = fs.readFileSync(
-    path.join(repoRoot, 'core/petri-server/helpers/tools-executor/job-run-finalizer.js'), 'utf8'
+    path.join(repoRoot, 'core/packages/kernel-adapters/tools/job-run-finalizer.js'), 'utf8'
   );
   // 本地运行时块仅在无远程目标时进入
-  assert.match(src, /if \(!remoteDispatch\) \{\s*\n\s*const \{ getExecutor \}/);
+  assert.match(src, /if \(!remoteDispatch\) \{\s*\n\s*const executor = getExecutor\(/);
   // 远程分派只由 execution_target_id 触发
   assert.match(src, /if \(job\.execution_target_id\) \{\s*\n\s*remoteDispatch = await resolveRemoteTargetForJob/);
   // 本地执行器仍存在（远程路径不替换本地执行器；BLOCK-126 P2 起 execFile→spawn 化，锚随实现演进）
@@ -238,13 +238,13 @@ test('tools-executor keeps local path untouched and remote branch additive', () 
   // 保留键剥离：params.json 零污染
   assert.match(src, /'executionTargetId' in params/);
   // 收尾工厂单一真相：实现唯一在 job-run-finalizer.js，主文件仅装配
-  assert.equal(finalizerSrc.split('function createJobRunFinalizer').length - 1, 1);
+  assert.equal(finalizerSrc.split('function createJobRunFinalizer(').length - 1, 1);
   assert.ok(src.includes('createJobRunFinalizer('), 'tools-executor.js 必须装配唯一收尾工厂');
 });
 
 test('handleToolRun unknown execution target fails closed before job creation', () => {
   const src = fs.readFileSync(
-    path.join(repoRoot, 'core/petri-server/helpers/tools-executor.js'), 'utf8'
+    path.join(repoRoot, 'core/packages/kernel-adapters/tools/tools-executor.js'), 'utf8'
   );
   const gate = src.indexOf("error: 'unknown_execution_target'");
   const insert = src.indexOf('INSERT INTO tool_jobs');

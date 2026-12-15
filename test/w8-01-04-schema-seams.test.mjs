@@ -42,10 +42,13 @@ test('W8-05 agent-task-store 暴露 readModel 命名空间 seam', () => {
 });
 
 test('W8-06 tools-executor 五簇子模块在场且被消费', () => {
-  const src = read('core/petri-server/helpers/tools-executor.js');
-  for (const m of ['job-provenance','tool-result-misc','active-job','result-files','preflight']) {
-    assert.match(src, new RegExp(`tools-executor/${m}`), `${m} 未被消费`);
+  // KERNEL-SDK-S9：实现迁入 kernel-adapters；宿主 binder 装配四簇，tool-result-misc 直连 kernel/lib 单源。
+  const binder = read('core/petri-server/helpers/tools-executor.js');
+  const adapter = read('core/packages/kernel-adapters/tools/tools-executor.js');
+  for (const m of ['job-provenance','active-job','result-files','preflight']) {
+    assert.match(binder, new RegExp(`tools-executor/${m}`), `${m} 未被消费`);
   }
+  assert.match(adapter, /kernel\/lib\/tool-result-misc\.js/, 'tool-result-misc 未被消费');
 });
 
 test('W8-13 big-file 契约比较内容指纹（不只行数）', () => {

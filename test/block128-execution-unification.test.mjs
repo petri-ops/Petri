@@ -22,7 +22,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('the active tool-job registry is a process-level singleton shared by both execution paths', () => {
   const { activeToolJobs } = require('../core/petri-server/helpers/task/tool-job-lifecycle-registry.js');
-  const executorSrc = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/tools-executor.js'), 'utf8');
+  const executorSrc = fs.readFileSync(path.join(ROOT, 'core/packages/kernel-adapters/tools/tools-executor.js'), 'utf8');
   const mcpSrc = fs.readFileSync(path.join(ROOT, 'core/petri-server/mcp/registry/run-plugin-script.js'), 'utf8');
   assert.ok(activeToolJobs instanceof Map, 'registry exports the shared Map');
   assert.ok(executorSrc.includes('tool-job-lifecycle-registry'), 'executor must consume the shared registry');

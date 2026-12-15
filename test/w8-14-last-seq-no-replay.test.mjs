@@ -16,7 +16,7 @@ const SITES = [
   'core/petri-server/agent-tools/agent-tool-interceptor.js',
   'core/petri-server/agent-tools/federation-tools.js',
   'core/petri-server/helpers/agent-fallback.js',
-  'core/petri-server/helpers/conversation-compaction.js',
+  'core/packages/kernel-adapters/agent/conversation-compaction.js',
   'core/petri-server/routes/ai-agent/task-actions.js',
   'core/petri-server/routes/ai-agent/resume.js',
   'core/petri-server/agent-tools/spawn-agent-tools.js',

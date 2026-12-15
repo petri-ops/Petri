@@ -65,3 +65,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T05:51:02.951Z -->
 最后更新：2026-12-15（✅ **KERNEL-SDK-S0 边界测绘 收口（用户预授权连续推进 · 只读）**：`scripts/agent-kernel-sdk-s0.mjs` → `acceptance/agent-kernel-sdk-s0/KERNEL-INVENTORY.json` + `S0-REPORT.md`：候选 121 文件/24,208 行（kernel-ready 66/11,765、needs-adapter 51/11,197、host-only 4/1,246）；耦合审计 db 20/3,445、host-config 9/1,884、filesystem 18/4,438、env 16/4,180、network 7/2,840、private-prompts 4/1,246、electron 0；ports 草案 7、state schema v1 草案、门禁设计、S1 抽取清单 12 文件/5,580 行（loop×8+redaction+harness 纯模块×3）；生产树实测 1,509/324,824 口径差异登记；HK-01 `test/agent-kernel-sdk-s0.test.mjs` 3/3；零运行时改动；下一包 S1。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T06:02:47.422Z -->
+最后更新：2026-12-15（✅ **KERNEL-SDK-S1 仓内抽包 收口（连续预授权 · Petri 第一宿主）**：`core/packages/kernel` 28 文件（`@petri/kernel` 0.1.0 / contract v1）：loop×8 + redaction + harness 纯模块×3 抽取（12 文件/5,580 行），旧路径 12 个 ≤4 行薄 shim；7 ports（ModelProvider/ToolRegistry/Policy/Storage/EventSink/Memory/Orchestrator）；`state.js`（schemaVersion=1/checksum/脱敏/迁移器）；`runtime/task-runner.js`（ports 注入/tool-policy-approval-events-loop）；`scripts/kernel-boundary-check.mjs` 零宿主依赖门禁（28 文件 0 违规，负例必红）；Petri 消费者直连内核；HK-01 6/6、Golden 8/8、回归 758/758、Harness Golden 6/6、closeout 28/28；0 新依赖；证据 `acceptance/agent-kernel-sdk-s1/`；下一包 S2。G0 永久 maintained · G1 进行中（六序按令推进）。）

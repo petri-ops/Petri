@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "kernel-sdk-s9-evidence",
+  "generatedAt": "2026-12-15T06:01:19.318Z",
+  "migrated": {
+    "toolsExecutor": "core/packages/kernel-adapters/tools/tools-executor.js",
+    "activeJob": "core/packages/kernel-adapters/tools/active-job.js",
+    "jobSupport": "core/packages/kernel-adapters/tools/job-support.js",
+    "jobRunFinalizer": "core/packages/kernel-adapters/tools/job-run-finalizer.js",
+    "privateFileHandlers": "core/packages/kernel-adapters/tools/private-file-handlers.js",
+    "sshDirectCluster": "core/packages/kernel-adapters/tools/ssh-direct-cluster.js",
+    "agentResilience": "core/packages/kernel-adapters/agent/agent-resilience.js",
+    "conversationCompaction": "core/packages/kernel-adapters/agent/conversation-compaction.js",
+    "memoryVectors": "core/packages/kernel-adapters/memory/memory-vectors.js",
+    "funnelLog": "core/packages/kernel-adapters/observability/funnel-log.js",
+    "jobEvents": "core/packages/kernel-adapters/observability/job-events.js"
+  },
+  "boundary": {
+    "kernel": {
+      "root": "core/packages/kernel",
+      "filesScanned": 74,
+      "violations": [],
+      "ok": true
+    },
+    "adapters": {
+      "root": "core/packages/kernel-adapters",
+      "filesScanned": 38,
+      "violations": [],
+      "ok": true
+    }
+  },
+  "gates": {
+    "allPass": true,
+    "passed": 5,
+    "total": 5,
+    "failed": [],
+    "items": [
+      {
+        "name": "observability_active_job_adapters",
+        "ok": true,
+        "detail": "published=1 ttfs=1000 terminal=j1:completed,j1:failed"
+      },
+      {
+        "name": "memory_resilience_compaction_adapters",
+        "ok": true,
+        "detail": "hits=1 coverage=4 mode=resilience"
+      },
+      {
+        "name": "tools_executor_child_adapters",
+        "ok": true,
+        "detail": "report=report.html override=/opt/custom/R"
+      },
+      {
+        "name": "tools_executor_core_adapter",
+        "ok": true,
+        "detail": "oldTestKeys=26 minimalTestKeys=26"
+      },
+      {
+        "name": "boundary_gates",
+        "ok": true,
+        "detail": "kernel=74 files/0 violations; adapters=38 files/0 violations; migrated=11"
+      }
+    ]
+  },
+  "remainingHostModules": [],
+  "honestGaps": [
+    "G-17 点名的 11 个深层宿主模块已全部迁入 kernel-adapters 工厂 + 宿主薄 binder；process-lifecycle/宿主路由/配置装配等属于宿主薄依赖，非 G-17 点名深层模块。",
+    "G-03 Java Runtime、G-04 独立仓/npm 发布、G-07 完整安装包重打、G-09 协议正式冻结、G-10 线上 Provider 保持外部/待 owner。"
+  ]
+}

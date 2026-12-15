@@ -42,7 +42,7 @@ export function collectM6Views(root = ROOT) {
 
   const bigFileCandidates = [
     'frontend/src/components/copilot/SimpleChat.tsx',
-    'core/petri-server/helpers/tools-executor.js',
+    'core/packages/kernel-adapters/tools/tools-executor.js',
     'frontend/src/pages/project-workspace.tsx',
     'core/petri-server/helpers/scene3d.js',
   ];

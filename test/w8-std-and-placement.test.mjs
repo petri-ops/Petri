@@ -19,8 +19,11 @@ test('W8-08 std isPlainObject 语义与既有实现逐字一致', () => {
   assert.equal(isPlainObject([]), false);
   assert.equal(isPlainObject(null), false);
   assert.equal(isPlainObject('x'), false);
-  const caller = read('core/petri-server/helpers/agent/json-schema-subset.js');
-  assert.match(caller, /require\('\.\.\/\.\.\/\.\.\/packages\/std\/is-plain-object'\)/);
+  // KERNEL-SDK-S4/S9：实现迁入 kernel/agent（旧路径薄 shim）；std 单源引用在实现处校验。
+  const shim = read('core/petri-server/helpers/agent/json-schema-subset.js');
+  assert.match(shim, /packages\/kernel\/agent\/json-schema-subset\.js/);
+  const caller = read('core/packages/kernel/agent/json-schema-subset.js');
+  assert.match(caller, /require\('\.\.\/\.\.\/std\/is-plain-object'\)/);
   assert.doesNotMatch(caller, /^function isPlainObject\(/m);
 });
 

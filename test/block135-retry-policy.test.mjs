@@ -107,10 +107,10 @@ test('retry gate reads env per call: default on=1（harness M2 owner 裁决 0→
 test('tools-executor failure path consults the retry policy before markJobFailed', () => {
   // UPG-P0-04：失败收尾/重试重排随 createJobRunFinalizer 迁入 job-run-finalizer.js。
   const src = fs.readFileSync(
-    path.join(ROOT, 'core/petri-server/helpers/tools-executor/job-run-finalizer.js'),
+    path.join(ROOT, 'core/packages/kernel-adapters/tools/job-run-finalizer.js'),
     'utf8',
   );
-  assert.ok(src.includes("require('../task/tool-retry-policy')"), 'executor must wire the policy module');
+  assert.ok(fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/tools-executor/job-run-finalizer.js'), 'utf8').includes("require('../task/tool-retry-policy')"), 'host binder must wire the policy module');
   assert.ok(src.includes('classifyToolJobFailure('), 'failure path must consult classifyToolJobFailure');
   assert.ok(src.includes('isRetryEnabled()'), 'retry gate must check isRetryEnabled()');
   assert.ok(src.includes('getRetryMax()'), 'retry budget must read getRetryMax()');
@@ -128,7 +128,7 @@ test('retry bookkeeping honors the async db facade (regression: un-awaited reads
   // 返回 Promise。漏 await 时 Promise?.retry_count 恒 undefined → retryCount 恒 0 →
   // 预算判定 retryCount < retryMax 永不耗尽（无界 requeue churn）。
   const src = fs.readFileSync(
-    path.join(ROOT, 'core/petri-server/helpers/tools-executor/job-run-finalizer.js'),
+    path.join(ROOT, 'core/packages/kernel-adapters/tools/job-run-finalizer.js'),
     'utf8',
   );
   assert.ok(

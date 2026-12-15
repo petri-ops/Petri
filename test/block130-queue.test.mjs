@@ -21,7 +21,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('handleToolRun enqueues instead of rejecting when busy, with a depth ceiling', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/tools-executor.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'core/packages/kernel-adapters/tools/tools-executor.js'), 'utf8');
   assert.ok(src.includes('shouldQueue = true'), 'busy path must set the enqueue flag instead of returning 429');
   assert.ok(src.includes('PETRI_TOOL_QUEUE_DEPTH_LIMIT'), 'depth ceiling must be configurable');
   assert.ok(src.includes("error: 'max_concurrent'"), '429 remains only for the depth ceiling');
@@ -33,7 +33,7 @@ test('handleToolRun enqueues instead of rejecting when busy, with a depth ceilin
 });
 
 test('terminal CAS primitives notify the scheduler pump (slot release triggers dequeue)', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/tools-executor/active-job.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'core/packages/kernel-adapters/tools/active-job.js'), 'utf8');
   const notifications = (src.match(/notifyScheduler\(\)/g) || []).length;
   assert.ok(notifications >= 3, 'all three terminal primitives must notify, got ' + notifications);
 });
