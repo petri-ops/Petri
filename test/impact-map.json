@@ -11386,6 +11386,29 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "agent-kernel-sdk-s3",
+      "note": "KERNEL-SDK-S3 仓内对外 SDK 面：协议 v1 schema/compat/server-client、TS/Python/Java 薄 client、README/示例、S3 Golden/证据。",
+      "patterns": [
+        "core/packages/kernel/sdk/**",
+        "core/packages/kernel-sdk-ts/**",
+        "core/packages/kernel/README.md",
+        "core/packages/kernel/examples/**",
+        "core/packages/kernel-cli/cli.js",
+        "scripts/agent-kernel-sdk-s3.mjs",
+        "test/agent-kernel-sdk-s3.test.mjs",
+        "acceptance/agent-kernel-sdk-s3/**"
+      ],
+      "tests": [
+        "test/agent-kernel-sdk-s3.test.mjs",
+        "test/agent-kernel-sdk-s2.test.mjs",
+        "test/agent-kernel-sdk-s1.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

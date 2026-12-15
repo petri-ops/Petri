@@ -300,6 +300,8 @@
     "files::acceptance/ui-276/resume-verify-script.mjs",
     "files::acceptance/ui-711-live/run-ui711-live.cjs",
     "files::acceptance/ui-ledger-closeout/ui156-uiattch-verify.cjs",
+    "files::core/packages/kernel-sdk-ts/index.ts",
+    "files::core/packages/kernel/examples/quickstart.mjs",
     "files::resources/built-in-packs/petri-pack-create/plugins/generate-image/index.js",
     "files::resources/built-in-packs/petri-pack-create/plugins/generate-model3d/index.js",
     "files::resources/built-in-packs/petri-pack-create/plugins/generate-video/index.js",
@@ -636,6 +638,16 @@
     {
       "key": "exports::src/update-history.js::rollbackCandidate",
       "reason": "UPG-P2-04 回滚候选选择供 HK-01 测试验证越界忽略与版本筛选",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "files::core/packages/kernel-sdk-ts/index.ts",
+      "reason": "KERNEL-SDK-S3 TS 薄 client 源码包（knip project 仅 core/**/*.js，TS client 由 tsc --noEmit 校验；非死代码）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "files::core/packages/kernel/examples/quickstart.mjs",
+      "reason": "KERNEL-SDK-S3 quickstart 可运行示例（动态入口，由 S3 测试/Golden 执行；非死代码）",
       "date": "2026-12-15"
     }
   ]

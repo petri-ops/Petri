@@ -1,7 +1,7 @@
 # 通用 Agent 内核 SDK 边界化 — 规划（2026-12-15 · planned / queued）
 
 > **用户裁决（2026-12-15）**：「按照规划，我觉得 UPG 全部完成之后再做比较好，可以先立项，排上队。」
-> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：用户 2026-12-15 预授权连续推进；S0/S1/S2 已收口，S3 进行中）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
+> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0/S1/S2/S3 仓内已收口；对外独立仓/npm 发布待 owner 单独发令）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
 > **准入闸门**：UPG-P0-01 … UPG-P2-04 已全部收口（2026-12-15）；S0 起仍须 owner 逐包发令。
 > **2026-12-15 细化**：吸收同日「通用 Agent SDK 讨论纪要」——分层、边界三筛、编排层、稳定与精确四件事、可迁移性、模型无关、易漏清单与抽离顺序。
 
@@ -35,7 +35,7 @@
 | KERNEL-SDK-S0 ✅ 2026-12-15 | 边界测绘（只读）：模块依赖清单 + 宿主耦合审计 + ports 草案 + 协议/状态 schema 草案 + 机械门禁设计 | S | 模块候选清单、边界分类表、ports 草案、协议草案、S1 拆包清单与风险登记 | 证据落盘；清单/口径可复核；未改运行时代码 |
 | KERNEL-SDK-S1 ✅ 2026-12-15 | 仓内抽包 `core/packages/kernel` + Petri 第一宿主适配；单一真源；冻结公开边界（schema+契约测试）；零宿主依赖 lint；state 导出导入+迁移器 | M/L | kernel 包、adapter 实现、边界 lint、契约测试、状态迁移器 | 旧行为零变化：同套 HK-01 + Golden Task 全绿；无第二份实现；closeout 全绿 |
 | KERNEL-SDK-S2 ✅ 2026-12-15 | 第二宿主（最小 CLI）+ 编排模块内置可用（默认开/可关/可换，单一 Task API）；跨宿主复用同一套 Golden/契约测试 | M | CLI demo、最小存储/审批适配、编排 Task API、quickstart | CLI 跑通 Golden；契约测试跨宿主通过；只写界面+内容即可（真实 Provider 条件见 §7） |
-| KERNEL-SDK-S3 | 对外 SDK（另行裁决）：版本化、公开 API 冻结、文档/quickstart/示例、多语言薄 client（TS 先行，Python/Java 走协议）；独立仓 / npm 发布单独发令 | L | 版本化包、文档、TS client、协议 schema、发布方案 | owner 另行裁决后才开工；无私有提示词/凭据泄漏 |
+| KERNEL-SDK-S3 ✅ 仓内 2026-12-15 | 对外 SDK 面：版本化、协议 v1 schema、兼容矩阵/弃用策略、文档/quickstart/示例、多语言薄 client（TS 先行，Python/Java 走协议）；独立仓 / npm 发布单独发令 | L | 版本化包、文档、TS/Python/Java client、协议 schema、发布方案 | 仓内 SDK 面已收口；无私有提示词/凭据泄漏；发布/独立仓等待 owner |
 
 > S0–S3 不一次开工；S0 可在 UPG 收口后先批；S1 起须逐包单独发令。
 
@@ -82,6 +82,8 @@
 - 公开 API/协议冻结 v1、semver 与兼容矩阵、弃用策略；文档、quickstart、示例；TS client 先行，Python/Java 以协议薄 client；是否独立仓 / npm 发布须 owner 单独发令。
 - 安全红线：私有提示词/人设不泄漏，凭据跟人走（宿主提供），审批/权限边界不弱化；对外分发/发布另行裁决。
 
+> **S3 收口（2026-12-15 · 仓内 SDK 面）**：`sdk/compat.js`（SDK `1.0.0-preview.1` / API v1 / Protocol v1 / Description schema v1；`COMPATIBILITY_MATRIX` + `DEPRECATION_POLICY` + `checkKernelCompatibility`）；`sdk/protocol.v1.schema.json` + `sdk/protocol.js`（createRequest/parseMessage/createResponse/createKernelServer/createInProcessTransport/createKernelClient；版本协商/结构化错误脱敏/capability_missing）；薄 client：TS `core/packages/kernel-sdk-ts/index.ts`（tsc --strict 通过，private）、Python `sdk/clients/python/petri_kernel_client.py`（实测通过）、Java `sdk/clients/java/PetriKernelClient.java`（源码就绪；本机无 Java Runtime 如实 skipped）；CLI `--protocol` JSON-lines；`core/packages/kernel/README.md` Quickstart + `examples/quickstart.mjs`；HK-01 `test/agent-kernel-sdk-s3.test.mjs` **6/6**、Golden **10/10**、边界 34 文件 0 违规；`closeout` 28/28。**独立仓 / npm publish / 对外分发按红线未执行，保持待 owner 单独发令**。证据=`acceptance/agent-kernel-sdk-s3/`。
+
 ## 4. 稳定与精确（工程硬要求）
 
 1. **契约版本化**：semver；破坏性改动只进大版本；兼容矩阵 + 弃用策略。
@@ -117,7 +119,7 @@
 
 ## 8. 完成语义
 
-- **本档**：规划细化 + S0/S1/S2 已收口（2026-12-15）；S3 进行中（用户连续预授权）。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
+- **本档**：规划细化 + S0/S1/S2/S3 仓内全部收口（2026-12-15）；对外独立仓/npm 发布待 owner 单独发令。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
 - **S0 DoD**：§3.1 八项交付物齐备并可复核；不改运行时代码；证据落盘；S1 清单/契约/门禁/风险获 owner 发令后进入 S1。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

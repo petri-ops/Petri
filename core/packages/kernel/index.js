@@ -7,6 +7,7 @@ const harness = require('./harness');
 const state = require('./state');
 const runtime = require('./runtime');
 const orchestration = require('./orchestration');
+const sdk = require('./sdk');
 const redaction = require('./lib/redaction');
 
 function describeKernel() {
@@ -30,5 +31,6 @@ module.exports = {
   state,
   runtime,
   orchestration,
+  sdk,
   redaction,
 };

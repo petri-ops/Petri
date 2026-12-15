@@ -12,6 +12,7 @@
     "./state": "./state.js",
     "./runtime": "./runtime/index.js",
     "./orchestration": "./orchestration/index.js",
+    "./sdk": "./sdk/index.js",
     "./lib/redaction": "./lib/redaction.js"
   },
   "engines": {

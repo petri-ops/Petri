@@ -1,0 +1,9 @@
+{
+  "name": "@petri/kernel-sdk",
+  "version": "1.0.0-preview.1",
+  "private": true,
+  "description": "Petri Kernel SDK protocol v1 薄 TS client（对外发布/独立仓待 owner 单独发令）",
+  "main": "index.ts",
+  "types": "index.ts",
+  "files": ["index.ts"]
+}

@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const kernel = require('../kernel/index.js');
 
-const BOOLEAN_FLAGS = new Set(['auto-approve', 'json', 'no-orchestrator', 'trace', 'help']);
+const BOOLEAN_FLAGS = new Set(['auto-approve', 'json', 'no-orchestrator', 'protocol', 'trace', 'help']);
 
 function parseArgs(argv) {
   const positional = [];
@@ -61,6 +61,7 @@ function parseArgs(argv) {
     json: values.get('json') === true,
     'no-orchestrator': values.get('no-orchestrator') === true,
     trace: values.get('trace') === true,
+    protocol: values.get('protocol') === true,
     help: values.get('help') === true,
   };
 }
@@ -171,7 +172,7 @@ function createFileStorage(storePath) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) {
-    writeOut({ host: 'kernel-cli', usage: 'node cli.js --goal "<text>" [--tools echo] [--auto-approve] [--json] [--store <file>] [--state-out <file>] [--orchestration <json>] [--no-orchestrator] [--max-steps N]' });
+    writeOut({ host: 'kernel-cli', usage: 'node cli.js --goal "<text>" [--tools echo] [--auto-approve] [--json] [--store <file>] [--state-out <file>] [--orchestration <json>] [--no-orchestrator] [--protocol] [--max-steps N]' });
     return 0;
   }
   const tools = typeof opts.tools === 'string' && opts.tools.trim()
@@ -179,7 +180,6 @@ async function main() {
     : ['echo'];
   const storePath = path.resolve(typeof opts.store === 'string' && opts.store ? opts.store : path.join(process.cwd(), '.petri-kernel-cli-state.json'));
   const storage = createFileStorage(storePath);
-  const events = [];
   const provider = createMockModelProvider();
   const toolRegistry = createHostTools();
   const autoApprove = opts['auto-approve'] === true;
@@ -192,6 +192,35 @@ async function main() {
       reason: autoApprove ? 'auto_approve_flag' : 'cli_not_approved',
     }),
   };
+  const taskApi = kernel.orchestration.createTaskApi({
+    runAgentTask: kernel.runtime.runAgentTask,
+    orchestratorConfig: opts['no-orchestrator'] === true ? false : true,
+  });
+  if (opts.protocol === true) {
+    const server = kernel.sdk.createKernelServer({
+      kernel,
+      runTask: async ({ task: protocolTask }) => taskApi.runTask(protocolTask, {
+        modelProvider: provider,
+        toolRegistry,
+        policy,
+        approval,
+        events: { emit() {} },
+        config: {
+          host: 'kernel-cli',
+          traceId: `trace_${protocolTask.id || 'protocol'}`,
+          maxSteps: Number.parseInt(opts['max-steps'], 10) > 0 ? Number.parseInt(opts['max-steps'], 10) : 8,
+        },
+      }),
+    });
+    const input = fs.readFileSync(0, 'utf8');
+    const lines = input.split('\n').map((line) => line.trim()).filter(Boolean);
+    for (const line of lines) {
+      const response = await server.handle(line);
+      process.stdout.write(`${JSON.stringify(response)}\n`);
+    }
+    return 0;
+  }
+  const events = [];
   const task = {
     id: typeof opts.id === 'string' && opts.id ? opts.id : `cli-${Date.now().toString(36)}`,
     goal: typeof opts.goal === 'string' ? opts.goal : '',
@@ -206,10 +235,6 @@ async function main() {
     if (typeof opts.orchestration !== 'string') throw new Error('--orchestration requires JSON string');
     task.orchestration = JSON.parse(opts.orchestration);
   }
-  const taskApi = kernel.orchestration.createTaskApi({
-    runAgentTask: kernel.runtime.runAgentTask,
-    orchestratorConfig: opts['no-orchestrator'] === true ? false : true,
-  });
   const result = await taskApi.runTask(task, {
     modelProvider: provider,
     toolRegistry,

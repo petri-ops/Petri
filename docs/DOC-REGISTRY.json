@@ -14327,13 +14327,14 @@
       "id": "AGENT-KERNEL-SDK-PLAN-2026-12-15",
       "path": "docs/agent-kernel-sdk-plan-2026-12-15.md",
       "kind": "living-plan",
-      "status": "planned",
+      "status": "active",
       "canonical": true,
       "truthDomain": "agent-kernel-sdk",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "QUEUED (post-UPG)",
+      "phase": "S0-S3 DONE (in-repo SDK); external publish awaiting owner",
       "registeredAt": "2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
       "tags": [
         "agent-kernel",
         "sdk",
@@ -14341,7 +14342,7 @@
         "ports",
         "queue"
       ],
-      "notes": "2026-12-15 用户裁决「UPG 全部完成之后再做比较好，可以先立项，排上队」：通用 Agent 内核 SDK 边界化立项排队（planned；不占串行槽位、不自动开工）；排 UPG-P0-01…UPG-P2-04 全部收口后逐包发令（S0 边界测绘 → S1 仓内抽包 core/packages/kernel + Petri 第一宿主 → S2 第二宿主 demo → S3 对外 SDK 另行裁决）。G0 永久 maintained · G1 进行中（六序按令推进）。"
+      "notes": "2026-12-15 用户裁决「UPG 全部完成之后再做比较好，可以先立项，排上队」：通用 Agent 内核 SDK 边界化立项排队（planned；不占串行槽位、不自动开工）；排 UPG-P0-01…UPG-P2-04 全部收口后逐包发令（S0 边界测绘 → S1 仓内抽包 core/packages/kernel + Petri 第一宿主 → S2 第二宿主 demo → S3 对外 SDK 另行裁决）。2026-12-15 用户预授权连续推进：S0 边界测绘、S1 仓内抽包（@petri/kernel 0.1.0/7 ports/state/runtime/边界门禁）、S2 第二宿主 kernel-cli + 编排 Task API、S3 仓内 SDK 面（协议 v1/兼容矩阵/TS+Python+Java 薄 client/Quickstart）全部收口；独立仓 / npm publish 待 owner 单独发令（未发布）。G0 永久 maintained · G1 进行中（六序按令推进）。"
     }
   ],
   "lastUpdated": "2026-12-15"

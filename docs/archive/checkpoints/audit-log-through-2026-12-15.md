@@ -47,3 +47,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T05:10:32.015Z -->
 最后更新：2026-12-15（🚀 **UPG-P2-02 标杆领域包 启动登记（active · 串行槽位 · L · 连续推进）**：plan=`docs/product-upgrade-plan-2026-12-14.md` §4 UPG-P2-02；范围=生信/3D-CAD/SVG-文档 3 个标杆 pack（黄金任务/评测/模板技能/结果展示/文档/版本）+ 可发现一键安装 + 装包即得能力端到端实测；红线=不新增内核领域工具/不碰 G1+/0 新依赖/18 WIP 零触碰。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T05:14:14.889Z -->
+最后更新：2026-12-15（✅ **UPG-P2-02 标杆领域包 收口（连续推进 · closeout PASS · 证据 `acceptance/upgrade-2026-12-14/UPG-P2-02-EVIDENCE.md`）**：①3 个标杆 pack `resources/built-in-packs/petri-pack-bench-{bio,cad3d,svcdoc}`（schemaVersion 2/semver 1.0.0/权限/requires.core/tests）：模板技能 SKILL.md、领域提示片段 `[BENCH-*]`、结果展示面 ui/result.html + provides.resultSurfaces、示例提示、README、黄金任务 golden/task.json + 包自测。②一键安装：`discoverAvailablePacks` 纳入仓内 built-in-packs，沿用既有 pack 注册表/商店链路。③装包即得能力：安装后贡献投影/提示注入/技能发现实测，停用即消失。④Golden（每包独立隔离后端+mock provider 真写产物）：3 包黄金判据各 3/3（合计 **9/9=100%**）、首请求 system prompt 含对应 `[BENCH-*]`、certify 自测 exit=0、install 成功；门禁 **7/7**。⑤HK-01 `test/upg-p2-02-benchmark-packs.test.mjs` **5/5**；既有 pack 回归 27/27；0 新依赖；18 WIP 零触碰。G0 永久 maintained · G1 进行中（六序按令推进）。）
