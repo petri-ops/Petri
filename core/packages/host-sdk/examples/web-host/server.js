@@ -650,22 +650,22 @@ if (require.main === module) {
       hostVersion: args['host-version'] === undefined ? '0.1.0' : String(args['host-version']),
     });
     web.listen().then((actualPort) => {
-      console.log(JSON.stringify({
+      process.stdout.write(`${JSON.stringify({
         event: 'listening',
         host: args.host === undefined ? '127.0.0.1' : String(args.host),
         port: actualPort,
         hostName: args['host-name'] === undefined ? 'host-sdk-web-example' : String(args['host-name']),
         protocolVersion: 1,
-      }));
+      })}\n`);
     }).catch((error) => {
-      console.error('[web-host] listen failed:', String(error && error.message ? error.message : error).split(token).join('[REDACTED]'));
+      process.stderr.write(`[web-host] listen failed: ${String(error && error.message ? error.message : error).split(token).join('[REDACTED]')}\n`);
       process.exitCode = 1;
     });
     const shutdown = () => { web.close().finally(() => process.exit(0)); };
     process.on('SIGTERM', shutdown);
     process.on('SIGINT', shutdown);
   } catch (error) {
-    console.error('[web-host] startup failed:', String(error && error.message ? error.message : error).split(token || '\0').join('[REDACTED]'));
+    process.stderr.write(`[web-host] startup failed: ${String(error && error.message ? error.message : error).split(token || '\0').join('[REDACTED]')}\n`);
     process.exitCode = 1;
   }
 }
