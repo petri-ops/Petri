@@ -4,6 +4,7 @@
 > **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审 + 阿里云部署实施 + petri-server 云端接入 + 内核工具扩展 + 工具策略/审批 + host-sdk 草案与 H1/H2/H3/H4/H5（2026-12-15；host public API 1.0 仓内冻结）；对外独立仓/npm 发布未执行）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
 > **准入闸门**：UPG-P0-01 … UPG-P2-04 已全部收口（2026-12-15）；S0 起逐包发令已执行至 host-sdk H5（host public API 1.0 仓内冻结）；后续动作仍须 owner 逐包发令，对外发布/独立仓未获发令。
 > **2026-12-15 细化**：吸收同日「通用 Agent SDK 讨论纪要」——分层、边界三筛、编排层、稳定与精确四件事、可迁移性、模型无关、易漏清单与抽离顺序。
+> **2026-12-15 KERNEL-REPO-EXTRACT 补记**：通用 Agent 内核 + Host SDK 已迁出为同级本地独立仓 `../petri-kernel`（无远端/不 npm publish，本地 Git tag 版本控制；Petri `core/packages` 为指向该仓 `packages/` 的本地符号链接，pin 见 `kernel-repo.pin.json`、门禁 `gate:kernel-repo`；S1 已同步 Petri@61180048e 的 OBS/TOOL/ORCH/HA 改动，S2/S3/S4 见 `acceptance/kernel-repo-extract-2026-12-15/`）。此前「未建独立仓/未发布」为历史状态。
 
 ## 1. 目标与分层
 

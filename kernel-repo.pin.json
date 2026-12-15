@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "kind": "kernel-repo-pin",
   "repo": "../petri-kernel",
-  "commit": "86b6efa1aee9496ad695d04dfb95865f0144510c",
-  "tag": "migration/s3-versioning-2026-12-15",
+  "commit": "a303f879683d922a43479fdb1c67b03e76381827",
+  "tag": "migration/s4-docs-2026-12-15",
   "symlink": "core/packages",
   "packages": {
     "@petri/host-policy": "1.0.0",
@@ -24,6 +24,7 @@
   "hostSdkFreezeSha256": "ff5829a78837da258f4ceb6ca76fc2726c7fe9814daf78e5a3e0f0c4b918bb75",
   "tags": [
     "migration/s1-sync-2026-12-15",
-    "migration/s3-versioning-2026-12-15"
+    "migration/s3-versioning-2026-12-15",
+    "migration/s4-docs-2026-12-15"
   ]
 }

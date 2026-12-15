@@ -1,0 +1,62 @@
+{
+  "workPackage": "KERNEL-REPO-EXTRACT-2026-12-15",
+  "status": "completed",
+  "date": "2026-12-15",
+  "scope": "通用 Agent 内核 + Host SDK 完整迁出到本地独立仓 petri-kernel（无远端/不发布/本地版本控制）",
+  "repos": {
+    "petri": {
+      "headBeforeS2": "61180048e",
+      "s2Commit": "4ccbd191b"
+    },
+    "petriKernel": {
+      "path": "../petri-kernel",
+      "baseline": "a12b6fb",
+      "s1": "b2bfb75",
+      "s3": "86b6efa",
+      "s4Docs": "a303f879683d922a43479fdb1c67b03e76381827"
+    }
+  },
+  "tags": {
+    "petriKernel": [
+      "baseline/2026-12-15-petri-0b959098a",
+      "migration/s1-sync-2026-12-15",
+      "migration/s3-versioning-2026-12-15",
+      "migration/s4-docs-2026-12-15"
+    ]
+  },
+  "changes": {
+    "s1PetriKernel": "27 files changed (+4759/-75): OBS-1/TOOL-1/TOOL-2/ORCH-1/ORCH-2/HA-1 server 同步；新增 observability/swarm/HA/orchestration helpers/ADR/迁入测试",
+    "s2Petri": "core/packages 改为指向 ../petri-kernel/packages 的本地符号链接（删除 220 个旧副本文件）；3 个共享包迁至 core/shared-packages；新增 kernel-repo.pin.json + gate:kernel-repo；打包路径/afterPack/tests/impact-map/knip/code-size 基线同步；UI-762 登记",
+    "s3PetriKernel": "VERSIONING.md、versions.json、scripts/verify-versions.mjs；std/shared-config CHANGELOG；全部 private/无远端",
+    "s4": "MIGRATION.md 状态更新、Petri pin 对齐、证据与审计回写"
+  },
+  "verification": {
+    "petriKernel": {
+      "npmTest": "69/69 PASS",
+      "kernelBoundaries": "PASS (kernel 78 / adapters 41 / host 35, 0 violations)",
+      "verifyVersions": "PASS (12 packages; protocol v1 schema/protocol freeze/host-sdk 1.0 freeze consistent)"
+    },
+    "petri": {
+      "gateKernelRepo": "PASS",
+      "gateTrackedConsistency": "PASS (5181 references)",
+      "gateCodeSize": "PASS (ledger 68 files)",
+      "uiAuditCheck": "PASS",
+      "knipRatchet": "PASS (340 keys)",
+      "docsCheck": "PASS (717 registered documents)",
+      "types": "tsc --noEmit -p frontend/tsconfig.json PASS",
+      "buildSpa": "PASS (vite build)",
+      "targetedTests": "42/42 (kernel/host/tool/orch/ha/obs) + 48/48 (s4/s5/s8/s10/h1/h2/h3/host-tools) + 9/9 (block186/block95) PASS"
+    },
+    "freeze": {
+      "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+      "protocolFreezeSha256": "3e871391f69ae650a976d50b04b19fcbd631e7114e0524ce3a18d3db15def966",
+      "hostSdkFreezeSha256": "ff5829a78837da258f4ceb6ca76fc2726c7fe9814daf78e5a3e0f0c4b918bb75"
+    }
+  },
+  "knownLimitations": [
+    "不建远端/不 npm publish；全部包 private: true",
+    "本地单仓模型：Petri 依赖同级 ../petri-kernel checkout；GitHub build-only / git archive 在缺少该目录时无法取得包文件（未改变 CI；如需恢复远端 CI 需单独裁决 submodule/私有 registry 或回退 vendoring）",
+    "symbolic link core/packages 依赖本地文件系统；Windows 需开启 symlink 或后续改用复制/打包方案",
+    "Petri docs/DOC-REGISTRY.json、docs/README.md、docs/post-k7-readings-single-source.json 当前有并发 notes WIP 未提交，本包未触碰；相关旧口径在 S4 仅更新 agent-kernel-sdk-plan + AUDIT-LOG"
+  ]
+}
