@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 697,
+    "documentCount": 698,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 679
+    "managedMarkdown": 680
   },
   "documents": [
     {
@@ -14498,6 +14498,38 @@
       "registeredAt": "2026-12-15",
       "lastVerifiedAt": "2026-12-15",
       "notes": "2026-12-15 petri-server 内核工具策略与本地审批通道：共享目录 capability/风险元数据（workspace_write: write/R2/workspace-write/needsApproval/keyed；只读工具不变；replace/exec/process/resident 仍关闭）；host-policy 最终门（只读 allow、写默认 approval、PETRI_KERNEL_PROTOCOL_TOOL_POLICY=deny 关闭、R3 deny）；持久化审批服务（approval_persistence kind=protocol_approval、sha256(name+args) 前 32 hex 指纹、pending 幂等、approved 一次性消费 consumedAt、过期/取消/防篡改、重启恢复历史）+ /api/kernel-protocol/approvals（list/get/decide，拒绝 updatedInput）；JSON/SSE tasks 路由 Abort 传播；云端 release f0fab04eb 发布（备份 /root/backup-petri-policy-20261215-155624/、回滚 b783a4ea5 保留、nginx/env 未改）；真实 DeepSeek 云端审批通过/拒绝/权限拒绝/取消/超时/重启恢复/泄漏审计 + 本地回归 16/16 全过；0 新依赖、冻结 protocol v1 schema 未改、未发布；限制：在途任务跨重启不续跑、仅 workspace_write、不支持审批参数编辑、审批 TTL 默认 45s 需小于云端 tool timeout 60s、宿主幂等缓存进程内、内部 CA/静态单 token/单实例不变。"
+    },
+    {
+      "id": "HOST-SDK-H1",
+      "path": "docs/host-sdk-h1-protocol-run-state-2026-12-15.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "host-sdk-h1",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "H1-CODE-TESTS",
+      "touchSurface": [
+        "core/packages/host-protocol/**",
+        "core/packages/host-run-state/**",
+        "core/packages/kernel-sdk-ts/**",
+        "core/petri-server/kernel-protocol/client.js",
+        "scripts/host-sdk-boundary-check.mjs",
+        "scripts/kernel-boundary-gates.mjs",
+        "test/host-sdk-h1.test.mjs",
+        "acceptance/host-sdk-h1-2026-12-15/**",
+        "docs/host-sdk-h1-protocol-run-state-2026-12-15.md"
+      ],
+      "sharedBaselines": [],
+      "tags": [
+        "agent-kernel",
+        "sdk",
+        "protocol",
+        "compat",
+        "harness"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 HOST-SDK-H1：抽 host-protocol + host-run-state 0.x 包、protocol core 收敛、Petri 旧 client 薄 shim；不启动 H2/H3、不改冻结 schema、不发布。"
     }
   ],
   "lastUpdated": "2026-12-15"

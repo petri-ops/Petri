@@ -23,8 +23,10 @@ test('统一边界入口：kernel 74+ 文件与 adapter 38+ 文件均 0 违规',
   assert.equal(result.ok, true);
   assert.equal(result.kernel.summary.violations.length, 0);
   assert.equal(result.adapters.summary.violations.length, 0);
+  assert.equal(result.host.summary.violations.length, 0);
   assert.ok(result.kernel.summary.filesScanned >= 74);
   assert.ok(result.adapters.summary.filesScanned >= 38);
+  assert.ok(result.host.summary.filesScanned >= 5);
 });
 
 test('adapter 边界负例：注入宿主 db/express require 必须 FAIL', () => {
@@ -48,4 +50,5 @@ test('统一入口导出可编程调用，且与子进程结果一致', () => {
   assert.equal(result.ok, true);
   assert.ok(result.filesScanned.kernel >= 74);
   assert.ok(result.filesScanned.adapters >= 38);
+  assert.ok(result.filesScanned.host >= 5);
 });

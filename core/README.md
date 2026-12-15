@@ -8,12 +8,14 @@
 | 后端域层 petri-server | `core/petri-server/` | HTTP 路由、MCP registry、Agent runner、工具执行器、存储、插件与任务编排；旧路径保留薄 shim/binder 兼容层 | 通过 `packages/` 与 `shared-backend/` 消费共享能力，不反向依赖 Electron/前端；边界由门禁守护 |
 | 共享后端层 shared-backend | `core/shared-backend/` | 后端与脚本共用的领域服务与纯逻辑（交付清单、结果回放、科学任务契约、基线校验等）；含 29 个历史 shim | 不依赖 `petri-server`；旧路径 shim 仅作兼容转发，新代码直连 `packages/` |
 
-## 九个子包
+## 十一个子包
 
 - `kernel`：通用 Agent 内核（Loop/Harness/Ports/State/Runtime/Orchestration/SDK），零宿主依赖；见 [`kernel/README.md`](./packages/kernel/README.md)。
 - `kernel-adapters`：宿主 adapter 层（providers/storage/loop persistence/tools/approval/observability/agent/memory），工厂注入宿主依赖；见 [`kernel-adapters/README.md`](./packages/kernel-adapters/README.md)。
 - `kernel-cli`：第二宿主最小 CLI（mock/openai-compatible provider、自动规划、protocol JSON-lines）；见 [`kernel-cli/README.md`](./packages/kernel-cli/README.md)。
-- `kernel-sdk-ts`：Protocol v1 薄 TS client（零依赖 transport 注入）；见 [`kernel-sdk-ts/README.md`](./packages/kernel-sdk-ts/README.md)。
+- `kernel-sdk-ts`：Protocol v1 薄 TS client 与共享 protocol core（零依赖 transport 注入）；见 [`kernel-sdk-ts/README.md`](./packages/kernel-sdk-ts/README.md)。
+- `host-protocol`：Host SDK protocol v1 网络 client（RPC/SSE/tool_call/握手，不依赖 kernel 运行时）；见 [`host-protocol/README.md`](./packages/host-protocol/README.md)。
+- `host-run-state`：Host SDK headless run 状态机/reducer/事件桥（无 UI 框架）；见 [`host-run-state/README.md`](./packages/host-run-state/README.md)。
 - `shared-config`：配置键注册表与形状校验以及推理档位默认数据单源；见 [`shared-config/README.md`](./packages/shared-config/README.md)。
 - `shared-copilot`：Copilot 纯逻辑/组件（actions、actionBus、chat file references、markdown 等）；见 [`shared-copilot/README.md`](./packages/shared-copilot/README.md)。
 - `shared-pack-assets`：pack 资产路径安全判定与 MIME 映射单源；见 [`shared-pack-assets/README.md`](./packages/shared-pack-assets/README.md)。
@@ -23,6 +25,6 @@
 ## 兼容层与门禁
 
 - 旧 shim / 宿主旧路径处置清单与复核期限见 [`../docs/shim-retirement-ledger.md`](../docs/shim-retirement-ledger.md)。不擅删在用兼容层；新代码直连 `packages/`。
-- 边界门禁：`node scripts/kernel-boundary-gates.mjs`（kernel 零宿主 + adapter 注入边界统一入口）；测试入口 `test/kernel-boundary-gates.test.mjs`。
+- 边界门禁：`node scripts/kernel-boundary-gates.mjs`（kernel 零宿主 + adapter 注入边界 + host SDK 边界统一入口）；测试入口 `test/kernel-boundary-gates.test.mjs`。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

@@ -300,7 +300,10 @@
     "files::acceptance/ui-276/resume-verify-script.mjs",
     "files::acceptance/ui-711-live/run-ui711-live.cjs",
     "files::acceptance/ui-ledger-closeout/ui156-uiattch-verify.cjs",
+    "files::core/packages/host-protocol/index.d.ts",
+    "files::core/packages/host-run-state/index.d.ts",
     "files::core/packages/kernel-sdk-ts/index.ts",
+    "files::core/packages/kernel-sdk-ts/protocol.d.ts",
     "files::core/packages/kernel/examples/quickstart.mjs",
     "files::resources/built-in-packs/petri-pack-create/plugins/generate-image/index.js",
     "files::resources/built-in-packs/petri-pack-create/plugins/generate-model3d/index.js",
@@ -648,6 +651,21 @@
     {
       "key": "files::core/packages/kernel/examples/quickstart.mjs",
       "reason": "KERNEL-SDK-S3 quickstart 可运行示例（动态入口，由 S3 测试/Golden 执行；非死代码）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "files::core/packages/host-protocol/index.d.ts",
+      "reason": "HOST-SDK-H1 public API type declarations (D1 CJS + .d.ts; non-runtime contract)",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "files::core/packages/host-run-state/index.d.ts",
+      "reason": "HOST-SDK-H1 public API type declarations (D1 CJS + .d.ts; non-runtime contract)",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "files::core/packages/kernel-sdk-ts/protocol.d.ts",
+      "reason": "HOST-SDK-H1 shared protocol core declarations (type-only for tsc)",
       "date": "2026-12-15"
     }
   ]

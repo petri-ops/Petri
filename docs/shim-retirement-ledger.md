@@ -100,3 +100,9 @@
 | `core/petri-server/helpers/tools-executor/ssh-direct-cluster.js` | `core/packages/kernel-adapters/tools/ssh-direct-cluster.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
 | `core/petri-server/helpers/tools/tool-router.js` | `core/packages/kernel-adapters/routing/tool-router.js` | 2/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
 
+## 4. HOST-SDK-H1 新增宿主旧路径薄 shim（1）
+
+| 旧路径 | 目标实现 | 生产/测试引用 | 处置 | 期限 |
+| --- | --- | --- | --- | --- |
+| `core/petri-server/kernel-protocol/client.js` | `core/packages/host-protocol/index.js` | 2/1 | 保留（薄 shim：旧 `createKernelProtocolClient`/`runTaskWithEvents`/env helper；实现在 `@petri/host-protocol`） | 2027-06-30 / v2.0 先到者 |
+

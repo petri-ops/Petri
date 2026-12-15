@@ -6,8 +6,15 @@
   "main": "index.ts",
   "types": "index.ts",
   "files": [
-    "index.ts"
+    "index.ts",
+    "protocol.js",
+    "protocol.d.ts"
   ],
   "license": "MIT",
-  "author": "Petri"
+  "author": "Petri",
+  "exports": {
+    ".": "./index.ts",
+    "./protocol": "./protocol.js",
+    "./protocol.d.ts": "./protocol.d.ts"
+  }
 }

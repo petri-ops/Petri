@@ -4,6 +4,12 @@ All notable changes to `@petri/kernel-sdk` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- HOST-SDK-H1：新增零依赖运行时协议核心 `protocol.js` + `protocol.d.ts`（protocol v1 常量/请求响应信封校验/事件信封校验/错误形状），`index.ts` 薄 client 与 `@petri/host-protocol` 共用；protocol v1 冻结 schema 未改、版本保持 `1.0.0-preview.2`。
+
 ## [1.0.0-preview.2] - 2026-12-15
 
 ### Changed

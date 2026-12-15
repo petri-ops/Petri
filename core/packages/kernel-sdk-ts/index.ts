@@ -1,7 +1,10 @@
 /**
  * @petri/kernel-sdk — protocol v1 薄 TS client（零依赖，transport 可由宿主注入）。
  * 对外发布 / 独立仓 / npm publish 待 owner 单独发令（当前 private）。
+ * 线协议常量/信封校验与运行时核心复用 ./protocol.js（host-protocol 同源，避免双份实现）。
  */
+import protocol = require('./protocol.js');
+
 export interface KernelProtocolRequest {
   protocolVersion: number;
   id: string;
@@ -90,12 +93,8 @@ interface ProtocolClientError extends Error {
   code?: string;
 }
 
-const PROTOCOL_KINDS = ['describe', 'capabilities', 'run_task', 'export_state', 'import_state'];
-
 function clientError(code: string, message: string): ProtocolClientError {
-  const error = new Error(message) as ProtocolClientError;
-  error.code = code;
-  return error;
+  return protocol.createProtocolError(code, message) as ProtocolClientError;
 }
 
 export function createKernelClient(options: KernelClientOptions): KernelClient {
@@ -107,36 +106,14 @@ export function createKernelClient(options: KernelClientOptions): KernelClient {
   let sequence = 0;
 
   async function send<T = unknown>(kind: string, payload: Record<string, unknown> = {}): Promise<T> {
-    if (!PROTOCOL_KINDS.includes(kind)) {
+    if (!protocol.isProtocolKind(kind)) {
       throw clientError('invalid_protocol_kind', `Unsupported protocol kind: ${kind}`);
     }
     sequence += 1;
     const id = `ts_req_${sequence}`;
-    const raw = await transport.request({ protocolVersion, id, kind, payload });
-    let response: KernelProtocolResponse<T>;
-    if (typeof raw === 'string') {
-      try {
-        response = JSON.parse(raw) as KernelProtocolResponse<T>;
-      } catch {
-        throw clientError('invalid_protocol_json', 'Protocol response is not valid JSON');
-      }
-    } else {
-      response = raw as KernelProtocolResponse<T>;
-    }
-    if (!response || typeof response !== 'object') {
-      throw clientError('invalid_protocol_response', 'Protocol response must be an object');
-    }
-    if (response.protocolVersion !== protocolVersion) {
-      throw clientError('protocol_version_mismatch', `Response protocolVersion ${String(response.protocolVersion)} != ${protocolVersion}`);
-    }
-    if (response.requestId !== id) {
-      throw clientError('protocol_request_mismatch', `Response requestId ${String(response.requestId)} != ${id}`);
-    }
-    if (response.ok !== true) {
-      const errorInfo = response.error ?? { code: 'protocol_error', message: 'request failed' };
-      throw clientError(errorInfo.code || 'protocol_error', errorInfo.message || 'request failed');
-    }
-    return response.result as T;
+    const request = protocol.createRequestEnvelope({ kind, payload, id, protocolVersion });
+    const raw = await transport.request(request);
+    return protocol.validateResponseEnvelope<T>(raw, { requestId: id, protocolVersion }) as T;
   }
 
   return {
