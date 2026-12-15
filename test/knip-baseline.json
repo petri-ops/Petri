@@ -24,19 +24,55 @@
     "exports::.agents/skills/petri-dev-infra/dev-verify/lib.cjs::selectPageTarget",
     "exports::.agents/skills/petri-dev-infra/dev-verify/lib.cjs::withInputShield",
     "exports::frontend/src/components/workspace-panels/ResultView.tsx::ResultView",
+    "exports::frontend/src/lib/scene3d.ts::SCENE3D_CONSTRAINT_NOTE",
+    "exports::frontend/src/lib/scene3d.ts::SCENE3D_NODE_TYPES",
+    "exports::frontend/src/lib/scene3d.ts::SCENE3D_VERSION",
     "exports::frontend/src/lib/workSurface/packWriteBridge.ts::validateSurfaceWritesDecl",
     "exports::frontend/src/lib/workSurface/usePackTabData.ts::usePackTabData",
+    "exports::src/database/branch-db.js::closeDatabase",
+    "exports::src/database/branch-db.js::getDatabase",
+    "exports::src/database/branch-db.js::getDatabasePath",
+    "exports::src/ipc/ssh-host.js::ensureKeyPair",
+    "exports::src/ipc/ssh-host.js::generateAlias",
+    "exports::src/ipc/ssh-host.js::nextPromptAction",
+    "exports::src/ipc/ssh-host.js::sshConfigPath",
+    "exports::src/ipc/ssh-host.js::upsertSshConfig",
+    "exports::src/ipc/ssh-host.js::validateRegisterInput",
     "exports::src/ipc/utility-host.js::shutdownUtilityHosts",
+    "exports::src/ipc/working-tree-review.js::initRepositoryAt",
+    "exports::src/macos-oss-updater.js::resolveArtifactUrl",
+    "exports::src/macos-oss-updater.js::selectDmg",
+    "exports::src/main/_main-window-state.js::buildRestoreUrl",
+    "exports::src/main/_window-manager.js::MAX_POPPED_WINDOWS",
+    "exports::src/main/_window-manager.js::buildRouteForId",
+    "exports::src/main/_window-manager.js::clampBoundsToWorkArea",
+    "exports::src/main/_window-manager.js::isValidGeometry",
+    "exports::src/main/_window-manager.js::validateContent",
+    "exports::src/main/_zoom.js::ZOOM_MAX",
+    "exports::src/main/_zoom.js::ZOOM_MIN",
     "exports::src/main/core-utils.js::IS_DEV",
     "exports::src/main/core-utils.js::resolveCoreRoot",
     "exports::src/main/core-utils.js::resolveNodeBin",
     "exports::src/main/crash-guard.js::evaluateSessionHealth",
     "exports::src/main/env-coordinator.js::getBackendPorts",
     "exports::src/main/env-coordinator.js::isLoopbackHttpOrigin",
+    "exports::src/main/gen-ui/csp.js::STATIC_DOMAINS",
+    "exports::src/main/gen-ui/guest-bridge.js::GUEST_BRIDGE_FN",
+    "exports::src/main/gen-ui/paths.js::isValidConversationId",
+    "exports::src/main/gen-ui/theme.js::THEME_VAR_MAP",
+    "exports::src/main/gen-ui/vendor.js::loadVendorManifest",
+    "exports::src/main/gen-ui/vendor.js::verifyVendorHash",
     "exports::src/main/install-deep-link-core.js::fetchJsonGuarded",
     "exports::src/main/install-deep-link-core.js::parseInstallDeepLink",
     "exports::src/main/install-deep-link-core.js::previewFromLink",
     "exports::src/main/install-deep-link-core.js::validatePackManifest",
+    "exports::src/main/pack-ui/scheme.js::installedPackRoot",
+    "exports::src/main/security-hardening.js::TRUSTED_RENDERER_PERMISSIONS",
+    "exports::src/main/security-hardening.js::WEBVIEW_PARTITION_ALLOWLIST",
+    "exports::src/main/security-hardening.js::decidePermission",
+    "exports::src/main/security-hardening.js::isHttpOrHttps",
+    "exports::src/main/security-hardening.js::safeOrigin",
+    "exports::src/main/security-hardening.js::verifyWebviewAttach",
     "exports::src/platform-compat.js::getRuntimeBinName",
     "exports::src/plugin-manager.js::ALLOWED_RUNTIME_HOSTS",
     "exports::src/plugin-manager.js::BUILT_IN_PLUGINS_DIR",
@@ -76,7 +112,6 @@
     "exports::src/update-history.js::readHistory",
     "exports::src/update-history.js::rollbackCandidate",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/_template.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/a4-harmony-preview.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/app-health.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/b264-evidence-live.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/b266-composer-shrink.cjs",
@@ -84,62 +119,18 @@
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/b269-browser-bridge-live.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/block101-startup-timeline.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/block121-result-loop.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/block214-pack-skills.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/block216-q5-work-surface.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/block217-p2ui-actions.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/block322-p1-external-asset-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/block322-p2-03-material-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/block322-p2-camera-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/block322-p2-lighting-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/block322-p3-02b-preview-eval-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/block322-p3-03-mate-ui-live.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/block322-p3-constraints-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/block322-p3-geometry-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/block322-p5-generation-ui-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/block322-p6-geometry-compare-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/block322-ruling01-cad-ui-live.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/block323-observe-ui-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/block334-p2-text-selection-live.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/block94-knowledge.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/block99-knowledge-multispace.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/cultural-watermark.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/next01-workflow-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/next02a-status-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/next02b-ui-matrix-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/next04a-model3d-preview-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/next04b-model3d-review-ui-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/next05-model3d-edit-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/next06-resilience-live.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/pack-lifecycle.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/q2rem-stats-drag-live.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/q5rem-plan-tools-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/q5rem-tail-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/q6rem-annotations-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/q7-automation-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/q8rem-mcp-tail-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/q9rem-adjudication-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/q9rem-slice-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/q9rem-tail-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/rw01-model3d-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/rw02-pack-write-bridge-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/rw02-ui-evidence-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/rw06-proxy-main-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/s5-default-identity.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui544-546-pack-annotation-live.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui551-approval-live.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui552-approval-tail-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui553-context-mention-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui554-q2-rem-live.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui555-preview-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui557-web-access-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui558-trace-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui559-team-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui559-team-ui.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui593-empty-state-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui638-viewer-clip.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui693-inkscape-live.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/v5-harmony-accents.cjs",
-    "files::.agents/skills/petri-dev-infra/dev-verify/flows/workspace-file-ops.cjs",
+    "files::.agents/skills/petri-dev-infra/dev-verify/local-token.cjs",
     "files::.agents/skills/petri-dev-infra/scripts/normalize-eol.mjs",
     "files::acceptance/a4-editorial-preference/run-a4.cjs",
     "files::acceptance/block-139/block139-selection-walk.cjs",
@@ -147,9 +138,6 @@
     "files::acceptance/block-65/block65-verify.cjs",
     "files::acceptance/block460/e2e-run.mjs",
     "files::acceptance/block482-c55-video-p0/probe-live.mjs",
-    "files::acceptance/block483-c55-video-p1/probe-evidence.mjs",
-    "files::acceptance/block486-c55-video-p2/probe-storyboard.mjs",
-    "files::acceptance/block487-c55-video-p3/probe-advanced-shot.mjs",
     "files::acceptance/block503-outputs/yi-rest/_tools/cdp.cjs",
     "files::acceptance/block503-outputs/yi-rest/_tools/discover.cjs",
     "files::acceptance/block503-outputs/yi-rest/_tools/fix-window.cjs",
@@ -186,10 +174,8 @@
     "files::acceptance/block503-outputs/yi-rest/_tools/yi8-e01e02.cjs",
     "files::acceptance/cultural-watermark/minimal-variant-preserved/GlobalWatermark.tsx",
     "files::acceptance/cultural-watermark/minimal-variant-preserved/cultural-watermark.cjs",
-    "files::acceptance/item87-phase1/live-ingest.mjs",
     "files::acceptance/ui-276/resume-verify-script.mjs",
     "files::acceptance/ui-711-live/run-ui711-live.cjs",
-    "files::acceptance/ui-ledger-closeout/ui156-uiattch-verify.cjs",
     "files::resources/built-in-packs/petri-pack-create/plugins/generate-image/index.js",
     "files::resources/built-in-packs/petri-pack-create/plugins/generate-model3d/index.js",
     "files::resources/built-in-packs/petri-pack-create/plugins/generate-video/index.js",
@@ -200,6 +186,7 @@
     "files::resources/gen-ui/vendor/lucide-1.17.0.js",
     "files::resources/model3d/workflows/recipe-build.js",
     "files::resources/workflows/self-optimize.mjs",
+    "files::sidecars/img2threejs-shim/spec-gate.mjs",
     "files::sidecars/sand3d-runner/sand3d-runner.mjs",
     "files::sidecars/three-live-runner/gym.mjs",
     "files::sidecars/three-live-runner/verify.mjs",
@@ -208,6 +195,15 @@
     "types::core/shared-packages/shared-copilot/chat-file-references.ts::ResolvedArtifact",
     "types::core/shared-packages/shared-copilot/chat-file-references.ts::ResolvedWorkspaceFile",
     "types::frontend/src/components/common/ToastProvider.tsx::ToastItem",
+    "types::frontend/src/components/copilot/SimpleChat.tsx::AgentProgressUpdate",
+    "types::frontend/src/components/copilot/SimpleChat.tsx::AttachmentFile",
+    "types::frontend/src/components/copilot/SimpleChat.tsx::ErrorBannerProps",
+    "types::frontend/src/components/copilot/SimpleChat.tsx::ExamplePrompt",
+    "types::frontend/src/components/copilot/SimpleChat.tsx::ExamplePromptsProps",
+    "types::frontend/src/components/copilot/SimpleChat.tsx::PendingApproval",
+    "types::frontend/src/components/copilot/SimpleChat.tsx::SimpleChatHandle",
+    "types::frontend/src/components/copilot/SimpleChat.tsx::SimpleMessage",
+    "types::frontend/src/components/copilot/SimpleChat.tsx::SlashCommand",
     "types::frontend/src/components/copilot/conversationRunStore.ts::ChildFinishedNotice",
     "types::frontend/src/components/copilot/conversationRunStore.ts::ConversationRunStatus",
     "types::frontend/src/components/copilot/conversationRunStore.ts::StartSubAgentTaskOptions",
@@ -249,6 +245,14 @@
     "types::frontend/src/lib/chat-file-references.ts::ResolvedArtifact",
     "types::frontend/src/lib/chat-file-references.ts::ResolvedReference",
     "types::frontend/src/lib/chat-file-references.ts::ResolvedWorkspaceFile",
+    "types::frontend/src/lib/scene3d.ts::Scene3DCamera",
+    "types::frontend/src/lib/scene3d.ts::Scene3DConstraint",
+    "types::frontend/src/lib/scene3d.ts::Scene3DEngine",
+    "types::frontend/src/lib/scene3d.ts::Scene3DEnvironment",
+    "types::frontend/src/lib/scene3d.ts::Scene3DLightKind",
+    "types::frontend/src/lib/scene3d.ts::Scene3DModifier",
+    "types::frontend/src/lib/scene3d.ts::Scene3DNodeType",
+    "types::frontend/src/lib/scene3d.ts::Scene3DRenderSettings",
     "types::frontend/src/themes/ThemeProvider.tsx::AccentId",
     "types::frontend/src/types/branch.types.ts::Message"
   ],
@@ -491,6 +495,281 @@
     {
       "key": "files::core/packages/host-sdk/index.d.ts",
       "reason": "0.1.0-preview.0 公共 TypeScript 类型契约（host-sdk 组合包 API RC）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "files::sidecars/img2threejs-shim/spec-gate.mjs",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "files::.agents/skills/petri-dev-infra/dev-verify/local-token.cjs",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/security-hardening.js::WEBVIEW_PARTITION_ALLOWLIST",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/security-hardening.js::TRUSTED_RENDERER_PERMISSIONS",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/security-hardening.js::decidePermission",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/security-hardening.js::isHttpOrHttps",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/security-hardening.js::safeOrigin",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/security-hardening.js::verifyWebviewAttach",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/ipc/working-tree-review.js::initRepositoryAt",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/ipc/ssh-host.js::validateRegisterInput",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/ipc/ssh-host.js::generateAlias",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/ipc/ssh-host.js::upsertSshConfig",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/ipc/ssh-host.js::sshConfigPath",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/ipc/ssh-host.js::ensureKeyPair",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/ipc/ssh-host.js::nextPromptAction",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/pack-ui/scheme.js::installedPackRoot",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/macos-oss-updater.js::resolveArtifactUrl",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/macos-oss-updater.js::selectDmg",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::frontend/src/lib/scene3d.ts::SCENE3D_VERSION",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::frontend/src/lib/scene3d.ts::SCENE3D_NODE_TYPES",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::frontend/src/lib/scene3d.ts::SCENE3D_CONSTRAINT_NOTE",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/lib/scene3d.ts::Scene3DNodeType",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/lib/scene3d.ts::Scene3DConstraint",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/lib/scene3d.ts::Scene3DModifier",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/lib/scene3d.ts::Scene3DCamera",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/lib/scene3d.ts::Scene3DRenderSettings",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/lib/scene3d.ts::Scene3DLightKind",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/lib/scene3d.ts::Scene3DEngine",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/lib/scene3d.ts::Scene3DEnvironment",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/_zoom.js::ZOOM_MIN",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/_zoom.js::ZOOM_MAX",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/_main-window-state.js::buildRestoreUrl",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/database/branch-db.js::getDatabase",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/database/branch-db.js::getDatabasePath",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/database/branch-db.js::closeDatabase",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/gen-ui/csp.js::STATIC_DOMAINS",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/gen-ui/vendor.js::loadVendorManifest",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/gen-ui/vendor.js::verifyVendorHash",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/gen-ui/paths.js::isValidConversationId",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/_window-manager.js::validateContent",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/_window-manager.js::buildRouteForId",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/_window-manager.js::isValidGeometry",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/_window-manager.js::clampBoundsToWorkArea",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/_window-manager.js::MAX_POPPED_WINDOWS",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/gen-ui/theme.js::THEME_VAR_MAP",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/main/gen-ui/guest-bridge.js::GUEST_BRIDGE_FN",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/components/copilot/SimpleChat.tsx::SlashCommand",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/components/copilot/SimpleChat.tsx::SimpleMessage",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/components/copilot/SimpleChat.tsx::AgentProgressUpdate",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/components/copilot/SimpleChat.tsx::ExamplePrompt",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/components/copilot/SimpleChat.tsx::ExamplePromptsProps",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/components/copilot/SimpleChat.tsx::SimpleChatHandle",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/components/copilot/SimpleChat.tsx::ErrorBannerProps",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/components/copilot/SimpleChat.tsx::PendingApproval",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "types::frontend/src/components/copilot/SimpleChat.tsx::AttachmentFile",
+      "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
       "date": "2026-12-15"
     }
   ]

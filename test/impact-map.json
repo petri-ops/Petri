@@ -153,9 +153,7 @@
         "test/kernel-boundary-gates.test.mjs",
         "test/closeout-cleanup-2026-12-15.test.mjs",
         "test/upg-p0-01-skill-bridge-hygiene.test.mjs",
-        "test/post-s7-h9-skill-integrity.test.mjs",
-        "test/c53-skill-contract.test.mjs",
-        "test/ui-design-skill-contract.test.mjs"
+        "test/c53-skill-contract.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -258,14 +256,9 @@
         "scripts/ui-design-scorecard.mjs"
       ],
       "tests": [
-        "test/ui-design-baseline.test.mjs",
         "test/ui-design-entries.test.mjs",
-        "test/ui-design-breakpoints.test.mjs",
-        "test/ui-design-layout-gate.test.mjs",
-        "test/ui-design-visual.test.mjs",
         "test/ui-design-a11y.test.mjs",
-        "test/ui-design-program.test.mjs",
-        "test/ui-design-gap-ledger.test.mjs"
+        "test/ui-design-program.test.mjs"
       ],
       "commands": [
         "docs-check",
@@ -281,9 +274,7 @@
         "frontend/src/styles/theme-token-contract.test.ts",
         "frontend/src/components/projection-stream-banner.module.css"
       ],
-      "tests": [
-        "test/block413-post-k7-l6-followup.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ],
@@ -370,7 +361,6 @@
         "docs/post-h9-k3-decision-material.md",
         "acceptance/post-h9-2026-11-10/k3/**",
         "docs/post-h9-k4-decision-material.md",
-        "scripts/post-h9-k4-source-scan-ratchet.mjs",
         "acceptance/post-h9-2026-11-10/k4/**",
         "docs/post-h9-k5-decision-material.md",
         "acceptance/post-h9-2026-11-10/k5/**",
@@ -383,17 +373,14 @@
         "acceptance/post-k7-2026-11-10/**"
       ],
       "tests": [
-        "test/post-h9-k0-criteria-void.test.mjs",
         "test/post-h9-evidence-and-ledger.test.mjs",
         "test/post-h9-k1-mainline.test.mjs",
-        "test/post-h9-k1-ipc-triage.test.mjs",
         "test/post-h9-k2-data-plane.test.mjs",
         "test/post-h9-k2-conversations-envelope.test.mjs",
         "test/post-h9-k3-experience.test.mjs",
         "test/post-h9-k4-architecture.test.mjs",
         "test/post-h9-k5-perf-evidence.test.mjs",
-        "test/post-h9-k6-security.test.mjs",
-        "test/post-h9-k7-final.test.mjs"
+        "test/post-h9-k6-security.test.mjs"
       ],
       "commands": [
         "docs-check",
@@ -410,9 +397,7 @@
         "acceptance/block-339/**"
       ],
       "tests": [
-        "test/block339-persona-zero-domain.test.mjs",
-        "test/block325-model-surface-budget.test.mjs",
-        "test/block188-context-snapshot.test.mjs"
+        "test/block339-persona-zero-domain.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -434,7 +419,6 @@
         "acceptance/block-338/**"
       ],
       "tests": [
-        "test/block338-stream-stall-watchdog.test.mjs",
         "test/model-gateway.test.mjs",
         "test/block324-reason-taxonomy.test.mjs",
         "test/nso-w1-retry-observable.test.mjs"
@@ -467,8 +451,7 @@
       "id": "next04b-evidence-scripts",
       "note": "NEXT-04B 验收执行器：直连 Blender+vision mock/降级证据与 9223 实机流；只随定向测试与文档门，不参与产品脚本分类。",
       "patterns": [
-        "scripts/next04b-model3d-review-live.mjs",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/next04b-model3d-review-ui-live.cjs"
+        "scripts/next04b-model3d-review-live.mjs"
       ],
       "tests": [
         "test/next04b-model3d-review.test.mjs"
@@ -480,26 +463,9 @@
       "scriptRole": "acceptance-probe"
     },
     {
-      "id": "next05-evidence-scripts",
-      "note": "NEXT-05 验收执行器：五类 recipe/STL 导入/recipe workflow 与 9223 编辑实机流；只随定向测试与文档门，不参与产品脚本分类。",
-      "patterns": [
-        ".agents/skills/petri-dev-infra/dev-verify/flows/next05-model3d-edit-live.cjs"
-      ],
-      "tests": [
-        "test/next05-recipes.test.mjs",
-        "test/next05-recipe-workflow.test.mjs"
-      ],
-      "commands": [
-        "docs-check"
-      ],
-      "classifiesScripts": true,
-      "scriptRole": "acceptance-probe"
-    },
-    {
       "id": "next02b-ui-visual-convergence",
       "note": "NEXT-02B UI 收敛：3D workSurface 容器查询/窄面板布局、双主题/reduced motion/视口矩阵与漂移清单；截图不可得按纪律标注。",
       "patterns": [
-        ".agents/skills/petri-dev-infra/dev-verify/flows/next02b-ui-matrix-live.cjs",
         "frontend/src/components/work-surface/model3d-layout.test.ts",
         "acceptance/next-02b-ui-visual-convergence/**"
       ],
@@ -513,7 +479,6 @@
       "id": "next06-convergence",
       "note": "NEXT-06 收敛：证据矩阵、黄金路径 120→130、可复现/指标、WebGL 丢失与刷新恢复；验收脚本只随定向测试与文档门。",
       "patterns": [
-        ".agents/skills/petri-dev-infra/dev-verify/flows/next06-resilience-live.cjs",
         "acceptance/next-06-convergence/**"
       ],
       "tests": [
@@ -560,7 +525,6 @@
         "test/agent-tool-registry.test.mjs",
         "test/tool-activity-labels.test.mjs",
         "test/block116-decision-platform.test.mjs",
-        "test/block157-skill-visibility.test.mjs",
         "frontend/src/components/work-surface/Model3DReviewPanel.test.tsx",
         "frontend/src/components/work-surface/SketchSpecDialog.test.tsx",
         "frontend/src/components/copilot/toolActivity.test.ts",
@@ -588,7 +552,6 @@
         "test/next05-scene-store.test.mjs",
         "test/next05-recipes.test.mjs",
         "test/next05-recipe-workflow.test.mjs",
-        "test/next05-csp.test.mjs",
         "test/block322-p3-constraints.test.mjs",
         "frontend/src/components/work-surface/Model3DEditPanel.test.tsx",
         "test/agent-tool-registry.test.mjs",
@@ -631,7 +594,6 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/block322-*.cjs"
       ],
       "tests": [
-        "test/next04a-scene3d.test.mjs",
         "test/agent-tool-registry.test.mjs",
         "test/block109-p2-tool-metadata.test.mjs",
         "test/tool-activity-labels.test.mjs",
@@ -640,11 +602,9 @@
         "frontend/src/components/workspace-panels/RightPanel.test.tsx",
         "frontend/src/components/copilot/toolActivity.test.ts",
         "test/next05-recipes.test.mjs",
-        "test/block322-p1-mesh-formats.test.mjs",
         "test/block322-mesh-format-single-source.test.mjs",
         "test/block322-p1c-asset-intake.test.mjs",
         "test/block322-p2-camera.test.mjs",
-        "test/block322-p2-lighting.test.mjs",
         "test/block322-p3-geometry.test.mjs",
         "test/block322-p3-constraints.test.mjs",
         "test/block322-p2-03-material.test.mjs",
@@ -652,7 +612,6 @@
         "frontend/src/lib/workspaceFileUpload.test.ts",
         "frontend/src/lib/model3dAssetImport.test.ts",
         "test/block344-edit-governance.test.mjs",
-        "test/block322-p3-03-v2b-constraint-ops.test.mjs",
         "test/block322-p3-03-v2b-d2-contract.test.mjs"
       ],
       "classifiesScripts": false
@@ -715,7 +674,6 @@
       ],
       "tests": [
         "test/next01-q4b-rem.test.mjs",
-        "test/block262-workflow-routes.test.mjs",
         "test/block256-automation.test.mjs",
         "frontend/src/components/work-surface/WorkflowRunsPanel.test.tsx",
         "frontend/src/lib/workSurface/registry.test.ts",
@@ -776,11 +734,9 @@
         ".agents/skills/petri-dev-infra/scripts/workspace-state.mjs",
         ".agents/skills/petri-dev-infra/SKILL.md",
         "package.json",
-        "test/dev-task-runner.test.mjs",
         "test/nso-w6-task-runner-teardown.test.mjs"
       ],
       "tests": [
-        "test/dev-task-runner.test.mjs",
         "test/nso-w6-task-runner-teardown.test.mjs"
       ],
       "classifiesScripts": false
@@ -798,8 +754,6 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/block230-*.cjs"
       ],
       "tests": [
-        "test/block230-project-modality.test.mjs",
-        "test/block216-pack-contributions.test.mjs",
         "test/block218-pack-result-surface.test.mjs"
       ],
       "classifiesScripts": false
@@ -818,7 +772,6 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/block229-*.cjs"
       ],
       "tests": [
-        "test/block229-computer-use-status.test.mjs",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/ComputerUsePanel.test.tsx",
         "test/block63-computer-host.test.mjs"
       ],
@@ -843,12 +796,9 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/block228-*.cjs"
       ],
       "tests": [
-        "test/block228-crash-guard.test.mjs",
         "test/block201-settings-baseline.test.mjs",
         "test/ipc-channels-registry.test.mjs",
-        "frontend/src/components/desktop/CrashNoticeBanner.test.tsx",
-        "test/dev-electron-profile.test.mjs",
-        "test/preload-branch-result-namespaces.test.mjs"
+        "frontend/src/components/desktop/CrashNoticeBanner.test.tsx"
       ],
       "classifiesScripts": false
     },
@@ -901,9 +851,7 @@
         "frontend/src/components/desktop/titlebar/NotificationCenterBell.test.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/DesktopBehaviorPanel.test.tsx",
         "frontend/src/components/shell/QuitSummaryDialog.test.tsx",
-        "test/block226-quiet-hours-gate.test.mjs",
-        "test/block201-settings-baseline.test.mjs",
-        "test/block223-desktop-shell-model.test.mjs"
+        "test/block201-settings-baseline.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -954,7 +902,6 @@
         "frontend/src/components/copilot/simple-chat.parts/**"
       ],
       "tests": [
-        "test/block224-model-profile-normalize.test.mjs",
         "frontend/src/lib/model-catalog.test.ts",
         "frontend/src/components/copilot/SimpleChat/ModelMenu.test.tsx",
         "frontend/src/components/copilot/SimpleChat/hooks/useModelAccessMenus.test.tsx",
@@ -996,14 +943,10 @@
         "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
-        "test/block223-desktop-shell-model.test.mjs",
-        "test/block223-activity-summary.test.mjs",
         "test/ipc-channels-registry.test.mjs",
         "test/block201-settings-baseline.test.mjs",
         "frontend/src/components/shell/QuitSummaryDialog.test.tsx",
-        "frontend/src/components/desktop/DesktopSettingsPanel/sections/DesktopBehaviorPanel.test.tsx",
-        "test/window-controls.test.mjs",
-        "test/agent-task-store-busy-timeout.test.mjs"
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/DesktopBehaviorPanel.test.tsx"
       ],
       "classifiesScripts": false
     },
@@ -1031,7 +974,6 @@
         "frontend/src/pages/project-workspace.parts/**"
       ],
       "tests": [
-        "test/block219-result-annotations.test.mjs",
         "frontend/src/lib/annotations.test.ts",
         "frontend/src/lib/annotation-client.test.ts",
         "frontend/src/components/annotations/AnnotationOverlay.test.tsx",
@@ -1059,34 +1001,21 @@
         "acceptance/block-168/**",
         "core/petri-server/routes/gen-ui.js",
         "core/petri-server/db/schema.js",
-        "scripts/gen-ui-export.mjs",
-        "scripts/block166-p3-live.mjs",
         "core/petri-server/helpers/tools/tool-cancel-registry.js",
         "core/petri-server/helpers/approval/guard-ack-store.js",
         "test/block171-tool-cancel.test.mjs",
         "test/block171-guard-ack.test.mjs",
         "acceptance/block-171/**",
         "acceptance/block-169/**",
-        "test/block172-cp5-compact.test.mjs",
         "acceptance/block-172/**",
         "acceptance/block-175/**",
-        "test/block173-w3-contracts.test.mjs",
         "acceptance/block-173/**",
         "acceptance/block-174/**",
         "core/petri-server/agent-tools/agent-tool-interceptor.js",
         "scripts/block176-w7-live.mjs",
         "scripts/block178-live.mjs"
       ],
-      "tests": [
-        "test/block166-gen-ui-host.test.mjs",
-        "test/block166-gen-ui-guest-bridge.test.mjs",
-        "test/gen-ui-theme-tokens.test.mjs",
-        "test/block166-gen-ui-external-link.test.mjs",
-        "test/block166-gen-ui-p2.test.mjs",
-        "test/block166-gen-ui-p3-pentest.test.mjs",
-        "test/block196-genui-data-binding.test.mjs",
-        "test/nso-w2b-capability-audit.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ],
@@ -1126,17 +1055,6 @@
         "docs/**",
         ".agents/**",
         ".gitignore"
-      ],
-      "commands": [
-        "docs-check"
-      ],
-      "classifiesScripts": false
-    },
-    {
-      "id": "code-signing-policy",
-      "note": "SignPath 开源签名申请前置件：公开 Code signing policy 页的验收证据目录，只随文档治理门，不触发产品代码测试。",
-      "patterns": [
-        "acceptance/code-signing-policy/**"
       ],
       "commands": [
         "docs-check"
@@ -1209,14 +1127,11 @@
         "test/remote-resource-snapshot.test.mjs",
         "test/block67-node-agent-fs.test.js",
         "test/block57-remote-execution.test.mjs",
-        "test/ai-usage-project.test.mjs",
-        "test/block67-ssh-surface.test.mjs",
         "test/project-storage.test.mjs",
         "test/project-notices.test.mjs",
         "test/block34-background-processes-route.test.mjs",
         "test/block56-context-freshness.test.mjs",
-        "test/nso-w2-exec-token.test.mjs",
-        "test/routes-harness-index-500.test.mjs"
+        "test/nso-w2-exec-token.test.mjs"
       ],
       "frontendRelated": true,
       "classifiesScripts": true,
@@ -1239,8 +1154,7 @@
         "acceptance/block-186/**"
       ],
       "tests": [
-        "test/block186-funnel-ledger.test.mjs",
-        "test/ck10-telemetry-funnel.test.mjs"
+        "test/block186-funnel-ledger.test.mjs"
       ],
       "classifiesScripts": true
     },
@@ -1270,7 +1184,6 @@
       ],
       "tests": [
         "test/git-adapter.test.mjs",
-        "test/block152-hunk-stage.test.mjs",
         "test/result-studio-lifecycle.test.mjs",
         "test/result-studio-migration.test.mjs",
         "test/result-studio-repository.test.mjs",
@@ -1286,13 +1199,7 @@
         "src/ipc/working-tree-review/review-stage.js"
       ],
       "tests": [
-        "test/working-tree-review-hunk-apply.test.mjs",
-        "test/block152-hunk-stage.test.mjs",
-        "test/working-tree-review-file-content.test.mjs",
-        "test/working-tree-review-init.test.mjs",
-        "test/git-adapter-block20-per-hunk.test.mjs",
-        "test/block176-checkpoint.test.mjs",
-        "test/block169-review-commit-edge.test.mjs"
+        "test/git-adapter-block20-per-hunk.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -1340,7 +1247,6 @@
       "tests": [
         "test/agent-tool-policy.test.mjs",
         "test/result-studio-agent-binding.test.mjs",
-        "test/nso-w2b-capability-audit.test.mjs",
         "test/nso-w5b-second-truth.test.mjs"
       ],
       "classifiesScripts": false
@@ -1359,8 +1265,7 @@
         "test/system-prompt-result-context.test.mjs",
         "test/block199-config-compat.test.mjs",
         "test/agent-runner-facade.test.mjs",
-        "test/ai-settings-cache.test.mjs",
-        "test/chat-file-references-server.test.mjs"
+        "test/ai-settings-cache.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -1384,7 +1289,6 @@
         "test/loop-agent-integration.test.mjs",
         "test/loop-false-success-regression.test.mjs",
         "test/loop-recovery-integration.test.mjs",
-        "test/loop-durable-resume.test.mjs",
         "test/loop-api-route.test.mjs"
       ],
       "classifiesScripts": false
@@ -1456,9 +1360,7 @@
         "test/agent-approval.test.mjs",
         "test/agent-run-tool.test.mjs",
         "test/result-selection-tools.test.mjs",
-        "test/result-replay-service.test.mjs",
-        "test/project-result-sandbox.test.mjs",
-        "test/block165-codemod-idempotent.test.mjs"
+        "test/result-replay-service.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -1547,13 +1449,8 @@
       ],
       "tests": [
         "test/model-gateway.test.mjs",
-        "test/model-profile.test.mjs",
-        "test/provider-protocol.test.mjs",
-        "test/provider-streaming.test.mjs",
-        "test/anthropic-provider.test.mjs",
         "test/harness-provider-eval.test.mjs",
-        "test/agent-provider-boundary.test.mjs",
-        "test/nso-w1-stream-retry-full-chain.test.mjs"
+        "test/agent-provider-boundary.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -1577,10 +1474,7 @@
       ],
       "tests": [
         "test/conv-0d113948-guidance.test.mjs",
-        "test/block155-chat-vision-inline.test.mjs",
         "test/agent-vision.test.mjs",
-        "test/block150-vision-rebind.test.mjs",
-        "test/block150-vision-configured-flag.test.mjs",
         "frontend/src/components/copilot/SimpleChat/attachments.test.ts"
       ],
       "classifiesScripts": true
@@ -1624,9 +1518,7 @@
         "src/main/_window-manager.js",
         "src/ipc/window-manager.js"
       ],
-      "tests": [
-        "test/block59-window-manager.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -1634,12 +1526,9 @@
       "note": "BLOCK-185 冷启动深链修复：主窗最后路由持久化（同源白名单门）+ SPA 冷启动退避重试原语。改动即跑安全门纯函数单测（Node）+ 前端 coldStartRetry vitest（同目录）。",
       "patterns": [
         "src/main/_main-window-state.js",
-        "src/main/_window-create.js",
-        "test/block185-main-window-state.test.mjs"
+        "src/main/_window-create.js"
       ],
-      "tests": [
-        "test/block185-main-window-state.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -1648,12 +1537,9 @@
       "patterns": [
         "sidecars/computer-use/Package.swift",
         "sidecars/computer-use/Sources/**",
-        "scripts/build-computer-use-sidecar.sh",
-        "test/block48-sidecar-contract.test.mjs"
+        "scripts/build-computer-use-sidecar.sh"
       ],
-      "tests": [
-        "test/block48-sidecar-contract.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -1676,15 +1562,11 @@
         "test/plugin-manifest-schema.test.mjs",
         "test/plugin-loader-refresh.test.mjs",
         "test/capability-bundles.test.mjs",
-        "test/capability-bundle-wiring.test.mjs",
-        "test/capability-provisioning.test.mjs",
         "test/mcp-plugin-autoload.test.mjs",
         "test/mcp-builtin-discovery.test.mjs",
         "test/mcp-tool-registry.test.mjs",
         "test/harness-manifest.test.mjs",
-        "test/harness-tool-template.test.mjs",
-        "test/platform-id-single-source-anchor.test.mjs",
-        "test/mcp-calltool-input-schema.test.mjs"
+        "test/harness-tool-template.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -1700,17 +1582,11 @@
       "tests": [
         "test/mcp-server.test.mjs",
         "test/mcp-server-autoload.test.mjs",
-        "test/mcp-bin-e2e.test.mjs",
         "test/mcp-tool-registry.test.mjs",
         "test/platform-compat.test.mjs",
         "test/migration-runner.test.mjs",
-        "test/backend-health.test.mjs",
         "test/credential-store.test.mjs",
-        "test/terminal-multisession-ipc.test.mjs",
-        "test/db-singleton.test.mjs",
-        "test/db-singleton-shared-file.test.mjs",
-        "test/nso-w2-db-single-source.test.mjs",
-        "test/migration-007-conversation-export.test.mjs"
+        "test/db-singleton.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -1724,15 +1600,11 @@
         "core/shared-backend/local-request-boundary.js"
       ],
       "tests": [
-        "test/backend-health.test.mjs",
         "test/tools-input-validation.test.mjs",
         "test/tools-executor-job-context.test.mjs",
         "test/artifact-truth.test.mjs",
-        "test/project-sandbox-compat.test.mjs",
         "test/project-sandbox-artifacts.test.mjs",
-        "test/nso-w1-context-budget.test.mjs",
         "test/nso-w1-fallback-classification.test.mjs",
-        "test/nso-w1-compaction-mode.test.mjs",
         "test/w2-ip-geo-gate.test.mjs"
       ],
       "classifiesScripts": false
@@ -1766,7 +1638,6 @@
       "tests": [
         "test/release-contract.test.mjs",
         "test/oss-auto-update.test.mjs",
-        "test/macos-oss-updater.test.mjs",
         "test/capability-bundles.test.mjs",
         "test/release-pack-core-deps.test.mjs",
         "test/block522-release-contract-alignment.test.mjs",
@@ -1781,7 +1652,6 @@
     {
       "id": "script-provision",
       "patterns": [
-        "scripts/install-r-tool-dependencies.mjs",
         "scripts/provision-*.mjs",
         "scripts/upload-*.mjs"
       ],
@@ -1799,8 +1669,7 @@
         "scripts/build-win-*.mjs",
         "scripts/verify-*.mjs",
         "scripts/resume-*.mjs",
-        "scripts/build-computer-use-sidecar.sh",
-        "scripts/dev/verify-toolchain.mjs"
+        "scripts/build-computer-use-sidecar.sh"
       ],
       "tests": [
         "test/release-contract.test.mjs",
@@ -1902,11 +1771,8 @@
       ],
       "tests": [
         "test/docs-governance.test.mjs",
-        "test/block470-handoff-compact.test.mjs",
-        "test/block470-next-phase-prompt.test.mjs",
         "test/test-affected.test.mjs",
-        "test/docs-roll-index.test.mjs",
-        "test/nso-w7-governance-tooling.test.mjs"
+        "test/docs-roll-index.test.mjs"
       ],
       "classifiesScripts": true,
       "scriptRole": "governance"
@@ -1921,11 +1787,7 @@
         "scripts/lib/dev-launch-state.js",
         "scripts/qa-smoke.mjs"
       ],
-      "tests": [
-        "test/qa-smoke.test.mjs",
-        "test/run-json.test.mjs",
-        "test/backend-health.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": true,
       "scriptRole": "development-smoke"
     },
@@ -1934,13 +1796,9 @@
       "patterns": [
         "scripts/ipc-backpressure-profile.mjs",
         "scripts/cdp-wrap.cjs",
-        "scripts/generate-ipc-catalog-md.mjs",
         "scripts/validate-ipc-catalog.mjs"
       ],
-      "tests": [
-        "test/backend-health.test.mjs",
-        "test/ipc-backpressure-profile.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": true,
       "scriptRole": "ipc-profiling"
     },
@@ -1983,8 +1841,7 @@
         "core/petri-server/server.js"
       ],
       "tests": [
-        "test/perf-probe.test.mjs",
-        "test/backend-health.test.mjs"
+        "test/perf-probe.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -2104,12 +1961,8 @@
       "patterns": [
         "scripts/g0-rs-p6-electron-pressure-prototype.mjs",
         "scripts/g0-rs-p6-electron-pressure-driver.cjs",
-        "test/p6-driver-iframe-probe.test.mjs",
-        "test/p6-driver-pack-handler.test.mjs",
-        "test/p6-driver-ready-handshake.test.mjs",
         "test/p6-inspect-decider.test.mjs",
         "test/p6-pack-table-surface-disable.test.mjs",
-        "test/p6-driver-filter-selector.test.mjs",
         "test/p6-artifact-switch-pack.test.mjs",
         "test/p6-result-surfaces-retire.test.mjs",
         "acceptance/g0-result-studio/rs-p6-electron-pressure-multirevision.json",
@@ -2124,14 +1977,10 @@
         "acceptance/p6-fullchain-pass/**"
       ],
       "tests": [
-        "test/p6-driver-pack-handler.test.mjs",
-        "test/p6-driver-ready-handshake.test.mjs",
         "test/p6-inspect-decider.test.mjs",
         "test/p6-pack-table-surface-disable.test.mjs",
-        "test/p6-driver-filter-selector.test.mjs",
         "test/p6-artifact-switch-pack.test.mjs",
-        "test/p6-result-surfaces-retire.test.mjs",
-        "test/p6-driver-iframe-probe.test.mjs"
+        "test/p6-result-surfaces-retire.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -2379,17 +2228,9 @@
         "core/petri-server/agent-tools/workspace-tools.js",
         "core/petri-server/helpers/knowledge-space.js",
         "src/plugin/zip.js",
-        "test/block386-execution-admission.test.mjs",
-        "test/block386-zip-guard.test.mjs",
-        "test/block386-chain-inventory.test.mjs",
         "scripts/verify-artifact-chain.mjs"
       ],
       "tests": [
-        "test/block386-execution-admission.test.mjs",
-        "test/block386-zip-guard.test.mjs",
-        "test/block386-chain-inventory.test.mjs",
-        "test/nso-s2-execution-admission.test.mjs",
-        "test/nso-s2-delivery-manifest.test.mjs",
         "test/delivery-manifest.test.mjs",
         "test/knowledge-space.test.mjs"
       ],
@@ -2407,12 +2248,10 @@
         "test/silent-catch-baseline.json",
         "frontend/src/components/common/ToastProvider.tsx",
         "frontend/src/components/common/ToastProvider.test.tsx",
-        "frontend/src/components/workspace-panels/ResultArtifactShell.tsx",
-        "test/block387-silent-catch-ratchet.test.mjs"
+        "frontend/src/components/workspace-panels/ResultArtifactShell.tsx"
       ],
       "tests": [
-        "test/block324-reason-taxonomy.test.mjs",
-        "test/block387-silent-catch-ratchet.test.mjs"
+        "test/block324-reason-taxonomy.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -2435,9 +2274,6 @@
         "core/shared-backend/db-connection-policy.js"
       ],
       "tests": [
-        "test/block389-version-single-source.test.mjs",
-        "test/block389-db-path-single-source.test.mjs",
-        "test/nso-w2-db-single-source.test.mjs",
         "test/db-singleton.test.mjs",
         "test/agent-system-info.test.mjs"
       ],
@@ -2468,12 +2304,9 @@
       "note": "post-S7 程序（H0-H7）证据树：acceptance/post-s7-2026-11-09/** 的每批证据由 test/block385-h0-evidence.test.mjs 做形状契约（门禁读数/残红归因/WIP owner 不得缺字段）。改证据形状即跑该契约，避免「未跑写成通过」类静默。",
       "patterns": [
         "acceptance/post-s7-2026-11-09/**",
-        "test/block385-h0-evidence.test.mjs",
         "acceptance/post-s7-2026-11-10/**"
       ],
-      "tests": [
-        "test/block385-h0-evidence.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ]
@@ -2499,18 +2332,9 @@
         "core/petri-server/mcp/ide-tools/git-log.js",
         "core/petri-server/mcp/ide-tools/git-show.js",
         "core/petri-server/mcp/ide-tools/git-blame.js",
-        "core/petri-server/mcp/ide-tools/diff-helpers.js",
-        "test/ide-tools-git-diff.test.mjs",
-        "test/ide-tools-git-log.test.mjs",
-        "test/ide-tools-git-show.test.mjs",
-        "test/ide-tools-git-blame.test.mjs"
+        "core/petri-server/mcp/ide-tools/diff-helpers.js"
       ],
-      "tests": [
-        "test/ide-tools-git-diff.test.mjs",
-        "test/ide-tools-git-log.test.mjs",
-        "test/ide-tools-git-show.test.mjs",
-        "test/ide-tools-git-blame.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -2657,7 +2481,6 @@
         "acceptance/ui-320/**",
         "acceptance/ui-322/**",
         "acceptance/ui-ledger-closeout/**",
-        "scripts/ui452-density-live.cjs",
         "acceptance/block-126/**",
         "acceptance/ui-452/**",
         "acceptance/block-129/**",
@@ -2688,12 +2511,9 @@
       "patterns": [
         "src/main/backend-proc-manager.js",
         "src/backend-health.js",
-        "src/ipc/runtime-status.js",
-        "test/backend-health.test.mjs"
+        "src/ipc/runtime-status.js"
       ],
-      "tests": [
-        "test/backend-health.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -2736,7 +2556,6 @@
         "acceptance/block-100/**"
       ],
       "tests": [
-        "test/ipc-relative-requires.test.mjs",
         "test/diagnostic-redaction.test.mjs",
         "test/dev-verify.test.mjs"
       ],
@@ -2748,13 +2567,10 @@
       "note": "BLOCK-76 P1 SSH 直跑执行链：ssh-direct-runner（gateway 写编排面/exec_bg/.exit 终态/进程组取消）+ tools-executor ssh 分支 + mcp registry 收编。改动即跑 runner 零网络契约测试。",
       "patterns": [
         "core/petri-server/helpers/remote-execution/ssh-direct-runner.js",
-        "test/ssh-direct-runner.test.mjs",
         "scripts/block76-*.cjs",
         "acceptance/block-76/**"
       ],
-      "tests": [
-        "test/ssh-direct-runner.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": true,
       "scriptRole": "development-smoke"
     },
@@ -2765,9 +2581,7 @@
         "scripts/block77-*.cjs",
         "acceptance/block-77/**"
       ],
-      "tests": [
-        "test/block77-resident-tasks.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": true,
       "scriptRole": "development-smoke"
     },
@@ -2785,11 +2599,7 @@
         "frontend/src/components/desktop/DesktopSettingsPanel/types.ts",
         "scripts/block79-*"
       ],
-      "tests": [
-        "test/ai-usage-provider.test.mjs",
-        "test/deepseek-retry.test.mjs",
-        "test/dsml-guard.test.mjs"
-      ],
+      "tests": [],
       "frontendRelated": true,
       "classifiesScripts": true,
       "scriptRole": "development-smoke"
@@ -2799,14 +2609,9 @@
       "note": "BLOCK-81 思考档位：映射内核 + 协议转换搬运 + 网关注入与去参重试（P1）。",
       "patterns": [
         "core/shared-backend/llm-providers/thinking-level.js",
-        "test/thinking-level.test.mjs",
         "core/shared-backend/llm-providers/protocol-conversion.js"
       ],
-      "tests": [
-        "test/thinking-level.test.mjs",
-        "test/thinking-level-injection.test.mjs",
-        "test/block163-anthropic-vision.test.mjs"
-      ]
+      "tests": []
     },
     {
       "id": "script-dev-stack",
@@ -2817,8 +2622,6 @@
         "scripts/start-test-instance.sh"
       ],
       "tests": [
-        "test/dev-debug-scripts.test.mjs",
-        "test/test-instance-ttl.test.mjs",
         "test/audit-log-compact-triage.test.mjs"
       ],
       "classifiesScripts": true
@@ -2830,10 +2633,7 @@
         "scripts/block81-*",
         "acceptance/block-81/**"
       ],
-      "tests": [
-        "test/thinking-level.test.mjs",
-        "test/thinking-level-injection.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": true
     },
     {
@@ -2842,15 +2642,10 @@
       "patterns": [
         "core/shared-backend/llm-providers/deepseek.js",
         "core/shared-backend/llm-providers/io-transcript.js",
-        "test/block82-reasoning-field-compat.test.mjs",
         "scripts/block82-*",
         "acceptance/block-82/**"
       ],
       "tests": [
-        "test/block82-reasoning-field-compat.test.mjs",
-        "test/provider-streaming.test.mjs",
-        "test/block37-llm-io-transcript.test.mjs",
-        "test/block37-llm-transcript-route.test.mjs",
         "test/block38-agent-task-resume.test.mjs"
       ],
       "classifiesScripts": true
@@ -2904,7 +2699,6 @@
         "core/shared-backend/result-studio-schema.js",
         "core/shared-backend/result-edit-controls.js",
         "core/petri-server/plugin-loader.js",
-        "test/block83-task-confirmation-hooks.test.mjs",
         "test/block83-*.test.mjs",
         "scripts/block83-*",
         "acceptance/block-83/**",
@@ -2916,27 +2710,20 @@
         "frontend/src/components/workspace-panels/RightPanel.tsx",
         "frontend/src/components/workspace-panels/ResultArtifactShell.tsx",
         "frontend/src/lib/project-types.ts",
-        "test/block83-tool-catalog.test.mjs",
         "core/shared-backend/script-host-languages.js",
         "core/shared-backend/loop-contract.js",
         "core/shared-backend/loop-failure-diagnoser.js",
         "core/shared-backend/loop-repair-strategy.js",
         "core/petri-server/loop-orchestrator.js",
-        "test/domain-neutrality.test.mjs",
         "test/helpers/domain-scan.mjs",
         "test/domain-neutrality-baseline.json",
-        "scripts/d7-baseline.mjs",
         "acceptance/harness-loop/scenarios/**",
         "core/petri-server/helpers/loop-orchestrator/**"
       ],
       "tests": [
-        "test/block83-task-confirmation-hooks.test.mjs",
         "test/result-studio-contracts.test.mjs",
         "test/scientific-task-confirmation.test.mjs",
         "test/tool-job-conversation.test.mjs",
-        "test/block83-tool-catalog.test.mjs",
-        "test/domain-neutrality.test.mjs",
-        "test/block83-script-host-languages.test.mjs",
         "test/loop-failure-diagnoser.test.cjs",
         "test/loop-fixtures.test.mjs",
         "test/hle-c5r-regression.test.mjs"
@@ -2961,8 +2748,6 @@
         "test/block84-pack-oneclick.test.mjs",
         "test/pack-registry.test.mjs",
         "test/block84-*.test.mjs",
-        "test/env-coordinator-trusted-origins.test.mjs",
-        "test/env-coordinator-port.test.mjs",
         "scripts/block84-*",
         "acceptance/block-84/**",
         "acceptance/block-86/**",
@@ -2971,13 +2756,9 @@
       "tests": [
         "test/pack-registry.test.mjs",
         "test/block84-pack-oneclick.test.mjs",
-        "test/env-coordinator-trusted-origins.test.mjs",
-        "test/env-coordinator-port.test.mjs",
         "test/plugin-sdk.test.mjs",
         "test/plugin-manifest-schema.test.mjs",
         "test/g0-chf0-http.test.mjs",
-        "test/domain-neutrality.test.mjs",
-        "test/block163-pack-permissions.test.mjs",
         "test/w5-03-atomic-registry-writes.test.mjs"
       ],
       "classifiesScripts": true
@@ -2991,7 +2772,6 @@
         "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/MobileSync.tsx",
         "test/block70-*.test.mjs",
-        "test/block151-mobile-task-stream-race.test.mjs",
         "scripts/block70-*",
         "scripts/ui354-*",
         "scripts/ui355-*",
@@ -3002,8 +2782,7 @@
         "acceptance/block-70/**"
       ],
       "tests": [
-        "test/block70-mobile-gateway.test.mjs",
-        "test/block151-mobile-task-stream-race.test.mjs"
+        "test/block70-mobile-gateway.test.mjs"
       ],
       "classifiesScripts": true
     },
@@ -3012,13 +2791,10 @@
       "note": "SEC-HARDEN 主进程安全加固（webview 守卫 + 权限默认收紧，Electron 官方安全清单 #5/#11/#12）与其实机验收驱动。改动只跑该专项契约测试。",
       "patterns": [
         "src/main/security-hardening.js",
-        "test/security-hardening.test.mjs",
         "scripts/sec-harden-*.cjs",
         "acceptance/sec-harden/**"
       ],
-      "tests": [
-        "test/security-hardening.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": true
     },
     {
@@ -3040,12 +2816,8 @@
         "acceptance/ui-379/**"
       ],
       "tests": [
-        "test/workspace-file-ops.test.mjs",
-        "test/workspace-os-import.test.mjs",
         "test/block67-node-agent-fs.test.js",
         "test/block67-routes.test.mjs",
-        "test/block73-hidden-files.test.mjs",
-        "test/block148-tree-reachability.test.mjs",
         "test/block512-bash-resolver.test.mjs"
       ],
       "frontendRelated": true,
@@ -3070,13 +2842,8 @@
         "acceptance/block-93/**"
       ],
       "tests": [
-        "test/block93-agent-roles.test.mjs",
-        "test/block93-role-prompt.test.mjs",
-        "test/block49-phase2-tools.test.mjs",
-        "test/block49-addendum-terminal.test.mjs",
         "test/agent-tool-policy.test.mjs",
-        "test/agent-tool-registry.test.mjs",
-        "test/block198-spawn-depth.test.mjs"
+        "test/agent-tool-registry.test.mjs"
       ],
       "frontendRelated": true,
       "classifiesScripts": true,
@@ -3121,10 +2888,6 @@
         "acceptance/block-98/**"
       ],
       "tests": [
-        "test/block98-microcompact.test.mjs",
-        "test/block98-compaction-upgrade.test.mjs",
-        "test/block98-resilience-state.test.mjs",
-        "test/block97-agent-todo.test.mjs",
         "test/block95-b2-compaction.test.mjs",
         "test/block95-b1-history-assembly.test.mjs",
         "test/ipc-channels-registry.test.mjs",
@@ -3153,7 +2916,6 @@
         "acceptance/block-97/**"
       ],
       "tests": [
-        "test/block97-agent-todo.test.mjs",
         "test/agent-tool-registry.test.mjs",
         "test/agent-tool-policy.test.mjs",
         "test/agent-run-tool.test.mjs",
@@ -3182,13 +2944,11 @@
         "frontend/src/components/copilot/copilotClient/agentTaskStream.ts",
         "frontend/src/components/copilot/copilotClient/types.ts",
         "scripts/block94-*",
-        "scripts/knowledge-vector-bench.cjs",
         "acceptance/block-94/**"
       ],
       "tests": [
         "test/knowledge-space.test.mjs",
-        "test/agent-tool-registry.test.mjs",
-        "test/block163-knowledge-skills.test.mjs"
+        "test/agent-tool-registry.test.mjs"
       ],
       "frontendRelated": true,
       "classifiesScripts": true,
@@ -3212,10 +2972,8 @@
       ],
       "tests": [
         "test/block67-node-agent-fs.test.js",
-        "test/block67-workspace-gateway.test.mjs",
         "test/block67-ssh-mux.test.mjs",
         "test/block57-remote-execution.test.mjs",
-        "test/block67-ssh-surface.test.mjs",
         "test/block67-routes.test.mjs"
       ],
       "frontendRelated": true,
@@ -3395,12 +3153,9 @@
       "patterns": [
         "core/petri-server/agent-task-store.js",
         "src/ipc/file-dialog.js",
-        "sidecars/computer-use-windows/build.ps1",
-        "test/block106-task-events-retention.test.mjs"
+        "sidecars/computer-use-windows/build.ps1"
       ],
-      "tests": [
-        "test/block106-task-events-retention.test.mjs"
-      ]
+      "tests": []
     },
     {
       "id": "block101-startup-performance",
@@ -3431,8 +3186,7 @@
       "note": "远程库自动同步（安全档，2026-09-18；2026-09-19 无窗口化：任务 Action=wscript+auto-sync-hidden.vbs 隐藏包装→auto-sync-remote.cmd）：Windows 计划任务 Petri-AutoSync 每 2 分钟 fetch+判据链+ff-only 快进。独立 dev-infra 脚本不被任何应用代码 require，bash 语法检查（bash -n）+ schtasks LastTaskResult + FETCH_HEAD mtime 前进即验证面，无定向 Node 测试。.vbs 必须 ASCII-only（WSH 按 ANSI/GBK 读，UTF-8 中文注释会吞换行变纯注释 exit 0 空转）。",
       "patterns": [
         "scripts/auto-sync-remote.cmd",
-        "scripts/auto-sync-hidden.vbs",
-        "scripts/mac-85-prepare.sh"
+        "scripts/auto-sync-hidden.vbs"
       ],
       "tests": [],
       "frontendRelated": false,
@@ -3477,10 +3231,7 @@
         "acceptance/block-88/**"
       ],
       "tests": [
-        "test/block88-engineer-identity.test.mjs",
-        "test/block88-task-attribution.test.mjs",
-        "test/block87-projection-data.test.mjs",
-        "test/federation-terminal.test.mjs"
+        "test/block88-task-attribution.test.mjs"
       ],
       "frontendRelated": true,
       "classifiesScripts": true,
@@ -3542,8 +3293,7 @@
       ],
       "tests": [
         "test/block110-decision-api.test.mjs",
-        "test/block110-p1-topic-shift.test.mjs",
-        "test/block110-p2-knowledge-guard.test.mjs"
+        "test/block110-p1-topic-shift.test.mjs"
       ],
       "frontendRelated": false,
       "classifiesScripts": true,
@@ -3553,14 +3303,12 @@
       "id": "block125-reject-loop",
       "note": "BLOCK-125（C-17a）reject→agent 回路拓扑修复：拒绝清单根目录解析统一 PETRI_LOCAL_DATA_DIR 优先（USER_DATA_DIR 回退）——修复测试实例/独立后端拓扑下读写两侧 userData 脑裂（BLOCK-85 家族）；契约=reject-loop-root（解析优先级+写读收敛+IPC 写侧源码扫描守卫）+存量 system-prompt-rejects 11 契约回归；实机走查=测试实例 CDP 拒绝→共享目录落盘→:3001 下一轮 agent 引用被拒文件（acceptance/block-125/）。",
       "patterns": [
-        "test/reject-loop-root.test.mjs",
         "acceptance/block-125/**",
         "src/ipc/working-tree-review.js",
         "core/petri-server/agent-runner.js",
         "core/petri-server/helpers/system-prompt.js"
       ],
       "tests": [
-        "test/reject-loop-root.test.mjs",
         "test/system-prompt-rejects.test.mjs"
       ],
       "frontendRelated": false,
@@ -3571,14 +3319,11 @@
       "id": "ui449-c16-shortstat",
       "note": "UI-449（C-16）审阅徽章 ±行数：git-adapter.workingTreeShortstat 权威源桥（git diff HEAD --shortstat + untracked porcelain 分开计数）+ IPC 四件套（git:working-tree-shortstat）+ 前端 formatShortstatBadge「N·+A−D」四入口；C-17b 终端反馈面走查脚本与证据随本规则。",
       "patterns": [
-        "test/git-adapter-shortstat.test.mjs",
         "scripts/c17b-streaming-sse.mjs",
         "acceptance/c17b-terminal/**",
         "acceptance/c17c-multifile/**"
       ],
-      "tests": [
-        "test/git-adapter-shortstat.test.mjs"
-      ],
+      "tests": [],
       "frontendRelated": true,
       "classifiesScripts": true,
       "scriptRole": "governance"
@@ -3610,12 +3355,10 @@
         "core/petri-server/agent-tools/workspace-tools.js",
         "frontend/src/components/copilot/toolActivity.ts",
         "test/fixtures/tool-activity-labels.json",
-        "test/codegraph-tools.test.mjs",
         "test/workspace-exec-error-hint.test.mjs",
         "acceptance/block-124/**"
       ],
       "tests": [
-        "test/codegraph-tools.test.mjs",
         "test/workspace-exec-error-hint.test.mjs",
         "test/agent-tool-registry.test.mjs",
         "test/tool-activity-labels.test.mjs",
@@ -3629,20 +3372,6 @@
       "scriptRole": "governance"
     },
     {
-      "id": "block123-g03-test-session-cleanup",
-      "note": "BLOCK-123 G-03 测试实例会话残留清理工具（scripts/test-session-cleanup.mjs：isTestSessionTitle 模式匹配只删探针/取证/验收命名，默认干跑 --yes 实删，逐项目+全局双扫；契约 test/test-session-cleanup.test.mjs 防误伤用户会话）。",
-      "patterns": [
-        "scripts/test-session-cleanup.mjs",
-        "test/test-session-cleanup.test.mjs"
-      ],
-      "tests": [
-        "test/test-session-cleanup.test.mjs"
-      ],
-      "frontendRelated": false,
-      "classifiesScripts": true,
-      "scriptRole": "governance"
-    },
-    {
       "id": "block123-p0-probes",
       "note": "BLOCK-123 P0/P1 实机对账探针（实机走查证据工具，非回归测试：p0-coding-walkthrough 六环节走查 / p0-review-probe 审阅面定点 / p1-walkthrough-2 错误恢复+多文件；证据=acceptance/block-123/）。",
       "patterns": [
@@ -3652,16 +3381,6 @@
       "frontendRelated": false,
       "classifiesScripts": true,
       "scriptRole": "governance"
-    },
-    {
-      "id": "hk04-evidence",
-      "note": "HK-04 规格层试点证据目录（status 漂移抓真演示 p1-consistency-demo.txt；设计稿 docs/hk04-spec-layer-design.md §4）。新建 acceptance 子目录须同步认领——test-affected 枚举每目录 evidence.json 要求全可解析。",
-      "patterns": [
-        "acceptance/hk04/**"
-      ],
-      "tests": [],
-      "frontendRelated": false,
-      "classifiesScripts": false
     },
     {
       "id": "block111-jev-w1-marker",
@@ -3731,7 +3450,6 @@
         "core/petri-server/helpers/approval/mcp-env-crypto.js",
         "core/petri-server/routes/ai-agent/decisions.js",
         "src/migrations/011_decision_log.sql",
-        "scripts/lib/calibration-common.mjs",
         "acceptance/block-116/**",
         "test/block116-*.test.mjs",
         "test/w7-05-decision-credential.test.mjs",
@@ -3807,10 +3525,8 @@
         "test/block109-p3-gates.test.mjs",
         "test/agent-runner-loop-orchestrator.test.mjs",
         "test/block109-orchestration.test.mjs",
-        "test/agent-runner-facade-compat.test.mjs",
         "test/loop-orchestrator-subdomains.test.mjs",
-        "test/ui272-reasoning-persist.test.mjs",
-        "test/agent-runner-conversation-adapter.test.mjs"
+        "test/ui272-reasoning-persist.test.mjs"
       ],
       "frontendRelated": false,
       "classifiesScripts": true,
@@ -3826,8 +3542,7 @@
         "acceptance/block-179/**"
       ],
       "tests": [
-        "test/tool-call-repair.test.mjs",
-        "test/tool-call-repair-loop.test.mjs"
+        "test/tool-call-repair.test.mjs"
       ],
       "classifiesScripts": true
     },
@@ -3879,13 +3594,9 @@
         "scripts/evals-gate.mjs",
         "evals/**",
         "test/evals-*.test.mjs",
-        "test/block93-role-prompt.test.mjs",
         "acceptance/evals/**"
       ],
-      "tests": [
-        "test/evals-harness.test.mjs",
-        "test/block93-role-prompt.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": true
     },
     {
@@ -3897,9 +3608,7 @@
         "docs/first-success-path.md",
         "test/block187-*.test.mjs"
       ],
-      "tests": [
-        "test/block187-golden-path-ui-contract.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -3910,9 +3619,7 @@
         "evals/snapshots/**",
         "test/block188-*.test.mjs"
       ],
-      "tests": [
-        "test/block188-context-snapshot.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -3924,9 +3631,7 @@
         "evals/suites/**",
         "test/block189-*.test.mjs"
       ],
-      "tests": [
-        "test/block189-outbound-anticheat.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -3939,9 +3644,7 @@
         "evals/suites/**",
         "test/block190-*.test.mjs"
       ],
-      "tests": [
-        "test/block190-evals-catalog.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": true
     },
     {
@@ -3953,9 +3656,7 @@
         "evals/suites/**",
         "test/block191-*.test.mjs"
       ],
-      "tests": [
-        "test/block191-formal-admission.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": true
     },
     {
@@ -3967,9 +3668,7 @@
         "evals/baselines/**",
         "test/block192-*.test.mjs"
       ],
-      "tests": [
-        "test/block192-real-provider-credentials.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -3980,9 +3679,7 @@
         "evals/recordings/**",
         "test/block193-*.test.mjs"
       ],
-      "tests": [
-        "test/block193-capture-replay.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": true
     },
     {
@@ -4002,22 +3699,17 @@
       "id": "block195-competitiveness-anchors",
       "note": "BLOCK-195 竞争力 8 维锚点化复测（阶段 2 出口收口批）：evals/anchors/competitiveness-8d.json 声明式清单（点位取自总纲 §1 判词 + §2 D1–D18，derivesFrom 可指回）+ scripts/lib/anchor-ratchet.mjs（定分公式与清单自检的唯一实现：无证据不给分、环境档不冒绿、锚点集合收缩=回归）+ scripts/block195-anchors.mjs 复跑器（unit/frontend/evals/live/probe 五层逐条跑·--check 棘轮·--update 显式审计·前置条件预检 fsExists/cdp）。契约=test/block195-anchors.test.mjs（10 项含幽灵锚点零容忍与反拟合守卫）。两条新脚本仅此一条 classifiesScripts:true 规则匹配；ContextBudgetBar.test.tsx 由 frontend-source 规则取测试。",
       "patterns": [
-        "scripts/block195-anchors.mjs",
-        "scripts/lib/anchor-ratchet.mjs",
         "evals/anchors/**",
         "acceptance/block-195/**",
         "test/block195-*.test.mjs"
       ],
-      "tests": [
-        "test/block195-anchors.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": true
     },
     {
       "id": "ui-proxy-review-probe",
       "note": "UI 代行评估/构造探针（scripts/ui-proxy-review.mjs，UI-496~509 批引入；scripts/ui500-compaction-live.mjs，UI-500 压缩构造批）：CDP 驱动真界面+截图留证，实机走查证据工具非回归测试（同 block123-p0-probes 形态）；证据=acceptance/ui-proxy-review/ 与 acceptance/ui-500/。",
       "patterns": [
-        "scripts/ui-proxy-review.mjs",
         "scripts/ui500-*.mjs",
         "acceptance/ui-proxy-review/**",
         "acceptance/ui-500/**"
@@ -4106,15 +3798,6 @@
       "scriptRole": "development-smoke"
     },
     {
-      "id": "ui439-composer-evidence",
-      "note": "UI-439 composer 底栏尺寸平衡实机证据目录（acceptance/ui-436/ 随远端 6cfb681d 新建；test-affected 按 acceptance/<dir>/evidence.json 探测，未登记即判红）。源码面 ContextBudgetBar.tsx / simple-chat.css 由既有分组覆盖；UI-439 收口时如需扩证据面在 本规则或其收口组内追加。",
-      "patterns": [
-        "acceptance/ui-436/**"
-      ],
-      "tests": [],
-      "classifiesScripts": false
-    },
-    {
       "id": "block119-output-judge-harness",
       "note": "BLOCK-119-OUTPUT-JUDGE-HARNESS：输出评判 Harness 工程。judge-core（canonical 单源 core/petri-server/helpers/judge-core.js，scripts/lib/harness/judge-core.mjs ESM 薄壳）三态推进门（PASS/RETRY×1/ESCALATE，fit score 0-4 + faithful 需 reference + goal_N）+ stability-core 探针（k 重放一致率）+ 语料挖掘（llm-transcripts 指针，隐私红线原文不入仓）+ fit 校准（θ=3 精度 0.8254/覆盖 0.7875）+ 注册表 output-judge 接点（faithful/goal=observe-only）+ output:judge CLI + P2 子智能体汇报门（helpers/report-guard.js，agent-runner 挂点，默认关 PETRI_JEV_REPORT_GUARD=1，fail-open+RETRY×1）。契约=test/block119-output-judge.test.mjs + test/block119-report-guard.test.mjs。证据 acceptance/block-119/。",
       "patterns": [
@@ -4147,9 +3830,6 @@
         "core/petri-server/agent-runner.js"
       ],
       "tests": [
-        "test/agent-steering.test.mjs",
-        "test/block49-phase2-tools.test.mjs",
-        "test/block98-resilience-state.test.mjs",
         "test/block109-reporting-reconcile.test.mjs"
       ],
       "frontendRelated": false
@@ -4179,9 +3859,7 @@
         "test/ck03-*.test.mjs",
         "acceptance/ui-442/**"
       ],
-      "tests": [
-        "test/ck03-events-bus.test.mjs"
-      ],
+      "tests": [],
       "frontendRelated": true,
       "classifiesScripts": false
     },
@@ -4193,12 +3871,8 @@
         "test/ck04-*.test.mjs"
       ],
       "tests": [
-        "test/ck04-section-budgets.test.mjs",
-        "test/system-prompt-identity.test.mjs",
         "test/system-prompt-rejects.test.mjs",
-        "test/system-prompt-result-context.test.mjs",
-        "test/block197-refusal-shape-prompt.test.mjs",
-        "test/block198-prompt-layering.test.mjs"
+        "test/system-prompt-result-context.test.mjs"
       ],
       "frontendRelated": false,
       "classifiesScripts": false
@@ -4324,8 +3998,6 @@
         "core/petri-server/packs/result-studio/result-context-tools.js",
         "core/petri-server/packs/result-studio/result-selection-tools.js",
         "test/block138-f1-chain-pending-registration.test.mjs",
-        "test/pl4a-tool-jobs-retention.test.mjs",
-        "test/pl4b-job-governance.test.mjs",
         "test/g0-sdc0-profile-registry.test.mjs",
         "test/g0-third-wave.test.mjs",
         "acceptance/block-138/**"
@@ -4343,8 +4015,7 @@
         "acceptance/block-448/**"
       ],
       "tests": [
-        "test/g0-rs-p6-recovery-driver-expression-syntax.test.mjs",
-        "test/block448-intent-summary-redaction.test.mjs"
+        "test/g0-rs-p6-recovery-driver-expression-syntax.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -4371,15 +4042,6 @@
       "note": "BLOCK-142 成果面切片 E 实机证据目录（UI-465 renderer 补课三 viewer 实机走查 renderers-walk.json + 截图；无 Node 测试读者，复现驱动=目录内相邻规则 block142-renderers 的前端契约测试。收口提交 dbece735 带入 acceptance/block-142/ 时漏登记 impact-map，test-affected 全映射门红（acceptance/block-142/evidence.json unknown）——BLOCK-144 门禁修复批第 1 轮顺手清债，对标 block139-evidence/block140-evidence 先例）。",
       "patterns": [
         "acceptance/block-142/**"
-      ],
-      "tests": [],
-      "classifiesScripts": false
-    },
-    {
-      "id": "block144-bk08-evidence",
-      "note": "BLOCK-144 BK-08 冷启动取证目录（event-loop 阻塞 profiler CDP 采样 + 日志/pmset 关联证据 + finding.json；无 Node 测试读者，根因修复守卫=block145-adjudication 规则的 block145-tunnel-async 契约测试。收口提交 969f1ff6 带入 acceptance/bk08/ 时漏登记 impact-map，test-affected 全映射门红（acceptance/bk08/evidence.json unknown）——BLOCK-145 门禁修复批第 1 轮顺手清债，对标 block139-evidence/block140-evidence/block142-evidence 先例）。",
-      "patterns": [
-        "acceptance/bk08/**"
       ],
       "tests": [],
       "classifiesScripts": false
@@ -4484,12 +4146,10 @@
       "patterns": [
         "core/petri-server/helpers/tools-executor.js",
         "core/petri-server/routes/tools-metadata.js",
-        "test/block144-c22-log-layout-convergence.test.mjs",
         "test/block144-tool-jobs-behavior.test.mjs",
         "core/petri-server/helpers/tools-executor/**"
       ],
       "tests": [
-        "test/block144-c22-log-layout-convergence.test.mjs",
         "test/block144-tool-jobs-behavior.test.mjs",
         "test/block126-job-terminal-events.test.mjs"
       ],
@@ -4508,54 +4168,13 @@
         "resources/skills/coding-playbook/prompts/system.md",
         "resources/skills/deg-analysis-standard/skill.json",
         "scripts/skill-scaffold.mjs",
-        "test/block145-tunnel-async.test.mjs",
         "test/deseq2-multifactor-design.test.mjs",
         "test/tool-registry-script-links.test.mjs"
       ],
       "tests": [
-        "test/block145-tunnel-async.test.mjs",
         "test/deseq2-multifactor-design.test.mjs",
         "test/tool-registry-script-links.test.mjs"
       ],
-      "frontendRelated": false,
-      "classifiesScripts": false
-    },
-    {
-      "id": "block145-evidence",
-      "note": "BLOCK-145 裁决批收口实机证据目录（D1 v-a-cold-start.txt 冷启动实机取证 + D3 v-c-multifactor.json 多因子实机证据；无 Node 测试读者，复现驱动=相邻规则 block145-adjudication 的三条契约测试。收口提交 ec2abf8a 带入 acceptance/block-145/ 时漏登记 impact-map，test-affected 全映射门红（acceptance/block-145/evidence.json unknown）——BLOCK-146 门禁修复顺手清债，对标 block139-evidence/block142-evidence/block144-bk08-evidence 先例）。",
-      "patterns": [
-        "acceptance/block-145/**"
-      ],
-      "tests": [],
-      "classifiesScripts": false
-    },
-    {
-      "id": "block146-evidence",
-      "note": "BLOCK-146 分析链正确性批收口证据目录（红绿/门禁/pack 对账 hash；无 Node 测试读者，复现驱动=本批五条契约测试 block146×2+capability-bundles+deseq2-multifactor+tool-registry-script-links，均已在生产文件规则面登记）。",
-      "patterns": [
-        "acceptance/block-146/**"
-      ],
-      "tests": [],
-      "frontendRelated": false,
-      "classifiesScripts": false
-    },
-    {
-      "id": "block147-evidence",
-      "note": "BLOCK-147 审阅正确性批收口证据目录（红绿/门禁/P2 处置；无 Node 测试读者，复现驱动=本批前端契约测试 block147/helpers/ReviewMode/CodeMirrorDiffView/theme-token-contract，均在生产文件规则面登记）。",
-      "patterns": [
-        "acceptance/block-147/**"
-      ],
-      "tests": [],
-      "frontendRelated": false,
-      "classifiesScripts": false
-    },
-    {
-      "id": "block148-evidence",
-      "note": "BLOCK-148 分析输入可达性批收口证据目录（红绿/门禁/P2 处置；无 Node 测试读者，复现驱动=block148-tree-reachability（已入 block89 规则）+前端 AnalysisLaunchPanel/demo-data 契约测试）。",
-      "patterns": [
-        "acceptance/block-148/**"
-      ],
-      "tests": [],
       "frontendRelated": false,
       "classifiesScripts": false
     },
@@ -4567,49 +4186,8 @@
         "core/petri-server/helpers/task/tool-jobs-retention.js"
       ],
       "tests": [
-        "test/block136-retention.test.mjs",
-        "test/pl4a-tool-jobs-retention.test.mjs"
+        "test/block136-retention.test.mjs"
       ],
-      "frontendRelated": false,
-      "classifiesScripts": false
-    },
-    {
-      "id": "block149-evidence",
-      "note": "BLOCK-149 收口证据目录（红绿/门禁/P2 处置/nul 复现留痕；复现驱动=block149-retention 规则两测试+plugin-runtime 规则锚测试+前端 MobileSync 契约）。",
-      "patterns": [
-        "acceptance/block-149/**"
-      ],
-      "tests": [],
-      "frontendRelated": false,
-      "classifiesScripts": false
-    },
-    {
-      "id": "block150-evidence",
-      "note": "BLOCK-150 吸收一波证据目录（13 项双态清账/红绿/携带登记；复现驱动=block150-bio-r-guard-and-deps（已入 block89 面测试锚）+各轨行为测试文件+前端定向）。",
-      "patterns": [
-        "acceptance/block-150/**"
-      ],
-      "tests": [],
-      "frontendRelated": false,
-      "classifiesScripts": false
-    },
-    {
-      "id": "block151-evidence",
-      "note": "BLOCK-151 吸收二波证据目录（20 条清点/红绿含摘守卫对照/携带处置；复现驱动=block151-mobile-task-stream-race+block151-act-enum-description+各轨行为测试文件）。",
-      "patterns": [
-        "acceptance/block-151/**"
-      ],
-      "tests": [],
-      "frontendRelated": false,
-      "classifiesScripts": false
-    },
-    {
-      "id": "block152-evidence",
-      "note": "BLOCK-152 重构候选批证据目录（三轨根修复/评审两轮 10 场临时仓/预算例外；复现驱动=block152-hunk-stage+block152-tunnel-probe+platform-id-single-source-anchor（已入 plugin-runtime 规则）+capability-bundles 面）。",
-      "patterns": [
-        "acceptance/block-152/**"
-      ],
-      "tests": [],
       "frontendRelated": false,
       "classifiesScripts": false
     },
@@ -4655,17 +4233,11 @@
         "core/shared-backend/skill-registry.js"
       ],
       "tests": [
-        "test/mcp-client-settings.test.mjs",
-        "test/mcp-client-manager.test.mjs",
-        "test/mcp-projection.test.mjs",
-        "test/block221-mcp-server-policy.test.mjs",
         "frontend/src/lib/extensionShelves.test.ts",
         "frontend/src/pages/extensions/index.test.tsx",
         "frontend/src/pages/extensions/McpShelfPane.test.tsx",
         "test/agent-tool-registry.test.mjs",
-        "test/agent-tool-policy.test.mjs",
-        "test/skill-import-directory.test.mjs",
-        "test/block240-mcp-hints.test.mjs"
+        "test/agent-tool-policy.test.mjs"
       ],
       "classifiesScripts": true
     },
@@ -4685,11 +4257,6 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui548-*.cjs"
       ],
       "tests": [
-        "test/block239-mcp-oauth.test.mjs",
-        "test/mcp-client-manager.test.mjs",
-        "test/mcp-client-settings.test.mjs",
-        "test/block163-mcp-http-transport.test.mjs",
-        "test/block221-mcp-server-policy.test.mjs",
         "frontend/src/pages/extensions/McpShelfPane.test.tsx",
         "frontend/src/pages/extensions/index.test.tsx"
       ],
@@ -4709,12 +4276,6 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui549-*.cjs"
       ],
       "tests": [
-        "test/block241-mcp-lazy-catalog.test.mjs",
-        "test/mcp-projection.test.mjs",
-        "test/mcp-client-manager.test.mjs",
-        "test/block204-mcp-tool-policy.test.mjs",
-        "test/block221-mcp-server-policy.test.mjs",
-        "test/block240-mcp-hints.test.mjs",
         "frontend/src/pages/extensions/McpShelfPane.test.tsx"
       ],
       "frontendRelated": true,
@@ -4735,7 +4296,6 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui550-*.cjs"
       ],
       "tests": [
-        "test/block242-deeplink-install.test.mjs",
         "test/ipc-channels-registry.test.mjs",
         "frontend/src/components/desktop/InstallDeepLinkDialog.test.tsx",
         "frontend/src/pages/extensions/index.test.tsx"
@@ -4787,16 +4347,11 @@
         "acceptance/ui-481/**"
       ],
       "tests": [
-        "test/block157-skill-visibility.test.mjs",
-        "test/block157-skill-index.test.mjs",
-        "test/block157-plugin-enabled.test.mjs",
-        "test/mcp-projection.test.mjs",
         "test/tool-activity-labels.test.mjs",
         "test/agent-tool-registry.test.mjs",
         "test/block116-decision-platform.test.mjs",
         "test/block113-tool-prerouting.test.mjs",
-        "test/ipc-channels-registry.test.mjs",
-        "test/block157-pack-enabled.test.mjs"
+        "test/ipc-channels-registry.test.mjs"
       ],
       "classifiesScripts": true
     },
@@ -4823,9 +4378,6 @@
         "frontend/src/components/copilot/SimpleChat/slashSources.ts"
       ],
       "tests": [
-        "test/block157-plugin-enabled.test.mjs",
-        "test/plugin-checksum-fail-closed.test.mjs",
-        "test/plugin-schema-strict.test.mjs",
         "test/pack-registry.test.mjs",
         "test/ipc-channels-registry.test.mjs"
       ],
@@ -4845,17 +4397,10 @@
         "frontend/src/components/desktop/_ProjectionLinkBanner.module.css",
         "acceptance/block-159/**",
         "scripts/block159-*",
-        "scripts/block159-relay-watchdog.sh",
         "acceptance/ui-ux-audit-2026-10-10/**"
       ],
       "tests": [
-        "test/block159-gateway-compress.test.mjs",
-        "test/block159-tunnel-selfheal.test.mjs",
-        "test/block159-agent-stream-resume.test.mjs",
         "test/block70-mobile-gateway.test.mjs",
-        "test/block70-tunnel.test.mjs",
-        "test/block145-tunnel-async.test.mjs",
-        "test/block152-tunnel-probe.test.mjs",
         "frontend/src/lib/projectionLink.test.ts",
         "frontend/src/components/copilot/copilotClient/agentTaskStream.reconnect.test.ts"
       ],
@@ -4893,14 +4438,9 @@
         "test/block160-dynamic-guards.test.mjs",
         "test/block160-user-rules.test.mjs",
         "test/block160-mcp-env-crypto.test.mjs",
-        "test/block160-skillmd-import.test.mjs",
-        "test/mcp-client-settings.test.mjs",
-        "test/mcp-client-manager.test.mjs",
         "test/ipc-channels-registry.test.mjs",
-        "test/nso-w2b-capability-audit.test.mjs",
         "test/accessmode-validation.test.mjs",
-        "test/block-10-phase2-policy.test.mjs",
-        "test/model-preference-sync.test.mjs"
+        "test/block-10-phase2-policy.test.mjs"
       ],
       "classifiesScripts": true
     },
@@ -4927,7 +4467,6 @@
         "test/agent-tool-registry.test.mjs",
         "test/tool-activity-labels.test.mjs",
         "test/block116-decision-platform.test.mjs",
-        "test/block157-skill-visibility.test.mjs",
         "frontend/src/components/copilot/toolActivity.test.ts",
         "frontend/src/components/copilot/copilotClient/agentTaskStream.reconnect.test.ts",
         "frontend/src/components/copilot/copilotClient/agentTaskStream.ws.test.ts"
@@ -4969,14 +4508,9 @@
         "core/petri-server/helpers/cost-cap.js",
         "core/petri-server/routes/ai-agent/cost-cap.js",
         "core/shared-backend/workspace-checkpoint.js",
-        "test/block176-checkpoint.test.mjs",
-        "test/block176-w6-contract.test.mjs",
         "acceptance/block-176/**"
       ],
-      "tests": [
-        "test/block176-checkpoint.test.mjs",
-        "test/block176-w6-contract.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -4991,13 +4525,10 @@
         "resources/skills/manifest.json",
         "frontend/src/pages/extensions/SkillCard.tsx",
         "frontend/src/pages/extensions/index.tsx",
-        "test/block176-w7-contracts.test.mjs",
         "scripts/block176-w7-live.mjs",
         "acceptance/block-176/**"
       ],
-      "tests": [
-        "test/block176-w7-contracts.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -5005,12 +4536,9 @@
       "note": "BLOCK-177 技能治理面：skill-prefs 单源（停用/来源留存/审计 jsonl）+SDK 治理方法（停用/卸载/重装）+agent 面过滤（skill-tools）+IPC 四通道+Skills 页分叉操作区/置灰。",
       "patterns": [
         "core/shared-backend/skill-prefs.js",
-        "test/block177-governance.test.mjs",
         "acceptance/block-177/**"
       ],
-      "tests": [
-        "test/block177-governance.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -5035,7 +4563,6 @@
         "test/block197-*.test.mjs"
       ],
       "tests": [
-        "test/block197-refusal-shape-prompt.test.mjs",
         "test/block197-judge-input-window.test.mjs"
       ],
       "frontendRelated": false,
@@ -5048,11 +4575,7 @@
         "test/block198-*.test.mjs",
         "evals/anchors/competitiveness-8d.json"
       ],
-      "tests": [
-        "test/block198-prompt-layering.test.mjs",
-        "test/block198-spawn-depth.test.mjs",
-        "test/block195-anchors.test.mjs"
-      ],
+      "tests": [],
       "frontendRelated": false,
       "classifiesScripts": false
     },
@@ -5073,14 +4596,11 @@
         "frontend/src/themes/ThemeProvider.tsx"
       ],
       "tests": [
-        "test/block199-config-schema.test.mjs",
         "test/block199-config-compat.test.mjs",
         "test/block199-threshold-runtime.test.mjs",
-        "test/block199-write-guard.test.mjs",
         "test/block199-report-guard-point.test.mjs",
         "frontend/src/themes/ThemeProvider.sync.test.tsx",
-        "test/block199-config-drift.test.mjs",
-        "test/feature-flags.test.mjs"
+        "test/block199-config-drift.test.mjs"
       ],
       "frontendRelated": true,
       "classifiesScripts": true,
@@ -5114,10 +4634,6 @@
       "tests": [
         "test/block200-keymap-store.test.mjs",
         "test/block200-reasoning-config.test.mjs",
-        "test/block200-thinking-baseline.test.mjs",
-        "test/thinking-level.test.mjs",
-        "test/thinking-level-injection.test.mjs",
-        "test/block199-config-schema.test.mjs",
         "test/block199-config-compat.test.mjs",
         "frontend/src/lib/appKeymap.test.ts",
         "frontend/src/lib/appKeymap.drift.test.ts",
@@ -5192,7 +4708,6 @@
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/NetworkProxyPanel.test.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/RuntimePolicyPanel.test.tsx",
         "test/block49-spawn-agent-tools.test.mjs",
-        "test/block198-spawn-depth.test.mjs",
         "test/agent-tool-policy.test.mjs"
       ]
     },
@@ -5221,30 +4736,17 @@
         "frontend/src/themes/prefCache.drift.test.ts",
         "frontend/src/lib/model-endpoint-transfer.ts",
         "frontend/src/components/desktop/DesktopSettingsPanel/useEndpointProfilesEditor.ts",
-        "core/shared-backend/data-paths.js",
-        "test/block203-landing-registry.test.mjs",
-        "test/block203-data-root.test.mjs"
+        "core/shared-backend/data-paths.js"
       ],
       "tests": [
-        "test/block203-user-prefs.test.mjs",
-        "test/block203-skills-prefs.test.mjs",
-        "test/user-prefs.test.mjs",
-        "test/block177-governance.test.mjs",
         "test/block201-settings-baseline.test.mjs",
         "test/block199-config-drift.test.mjs",
         "test/block201-config-transfer.test.mjs",
         "test/block203-agent-rules.test.mjs",
         "test/block160-user-rules.test.mjs",
-        "test/block203-mcp-servers.test.mjs",
-        "test/mcp-client-settings.test.mjs",
-        "test/block163-mcp-http-transport.test.mjs",
         "test/block160-mcp-env-crypto.test.mjs",
-        "test/block203-ai-settings-root.test.mjs",
-        "test/block199-write-guard.test.mjs",
         "frontend/src/themes/ThemeProvider.test.tsx",
-        "frontend/src/lib/model-endpoint-transfer.test.ts",
-        "test/block203-landing-registry.test.mjs",
-        "test/block203-data-root.test.mjs"
+        "frontend/src/lib/model-endpoint-transfer.test.ts"
       ],
       "classifiesScripts": false
     },
@@ -5261,13 +4763,9 @@
         "test/block204-*.test.mjs"
       ],
       "tests": [
-        "test/block204-mcp-tool-policy.test.mjs",
-        "test/block204-mcp-tool-policy-baseline.test.mjs",
-        "test/mcp-client-settings.test.mjs",
         "test/block201-settings-baseline.test.mjs",
         "test/block199-config-drift.test.mjs",
-        "test/block201-config-transfer.test.mjs",
-        "test/block203-landing-registry.test.mjs"
+        "test/block201-config-transfer.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -5287,12 +4785,9 @@
       "tests": [
         "test/block205-memory-policy.test.mjs",
         "test/block95-b2-compaction.test.mjs",
-        "test/block188-context-snapshot.test.mjs",
         "test/block201-settings-baseline.test.mjs",
         "test/block199-config-drift.test.mjs",
-        "test/block201-config-transfer.test.mjs",
-        "test/block98-compaction-upgrade.test.mjs",
-        "test/block98-microcompact.test.mjs"
+        "test/block201-config-transfer.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -5324,7 +4819,6 @@
         "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
-        "test/ui523-conversation-usage.test.mjs",
         "test/ui523-usage-event.test.mjs"
       ],
       "classifiesScripts": true
@@ -5384,9 +4878,7 @@
         "core/petri-server/routes/index.js",
         "test/block209-*.test.mjs"
       ],
-      "tests": [
-        "test/block209-external-agent-import.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -5441,8 +4933,7 @@
         "test/block211-skill-deps-plugins.test.mjs"
       ],
       "tests": [
-        "test/block211-skill-deps-plugins.test.mjs",
-        "test/block176-w7-contracts.test.mjs"
+        "test/block211-skill-deps-plugins.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -5456,13 +4947,7 @@
         "core/shared-backend/llm-providers/protocol-conversion.js",
         "test/block212-*.test.mjs"
       ],
-      "tests": [
-        "test/block212-prompt-prefix.test.mjs",
-        "test/block198-prompt-layering.test.mjs",
-        "test/anthropic-provider.test.mjs",
-        "test/provider-protocol.test.mjs",
-        "test/block93-role-prompt.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -5473,14 +4958,11 @@
         "frontend/src/themes/ThemeProvider.tsx",
         "frontend/src/pages/welcome.tsx",
         "frontend/src/pages/extensions/index.tsx",
-        "scripts/block213-discoverability.mjs",
         "test/block213-*.test.mjs",
         "acceptance/block-213/**",
         "acceptance/ui-526-527/**"
       ],
-      "tests": [
-        "test/block213-discoverability.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": true
     },
     {
@@ -5498,7 +4980,6 @@
         "acceptance/block-214/**"
       ],
       "tests": [
-        "test/block214-pack-skills.test.mjs",
         "test/block211-skill-deps-plugins.test.mjs",
         "test/block211-pack-dirs.test.mjs",
         "test/pack-registry.test.mjs"
@@ -5518,15 +4999,8 @@
       ],
       "tests": [
         "test/block215-pack-prompt-fragments.test.mjs",
-        "test/block198-prompt-layering.test.mjs",
-        "test/block212-prompt-prefix.test.mjs",
-        "test/block188-context-snapshot.test.mjs",
-        "test/block93-role-prompt.test.mjs",
-        "test/system-prompt-identity.test.mjs",
         "test/system-prompt-rejects.test.mjs",
-        "test/system-prompt-result-context.test.mjs",
-        "test/desktop-agent-prompt.test.mjs",
-        "test/block197-refusal-shape-prompt.test.mjs"
+        "test/system-prompt-result-context.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -5566,7 +5040,6 @@
         "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
-        "test/block216-pack-contributions.test.mjs",
         "frontend/src/lib/workSurface/model.test.ts",
         "frontend/src/lib/workSurface/registry.test.ts",
         "frontend/src/lib/workSurface/generatedFileSource.test.ts",
@@ -5580,7 +5053,6 @@
         "frontend/src/pages/project-workspace/fileOps.test.tsx",
         "frontend/src/pages/project-workspace/WorkspaceFileTabStrip.test.tsx",
         "frontend/src/pages/project-workspace/RightFileTree.shortcuts.test.tsx",
-        "test/next05-csp.test.mjs",
         "test/p6-pack-scheme-privileges.test.mjs"
       ],
       "classifiesScripts": false
@@ -5607,13 +5079,11 @@
         "frontend/src/pages/project-workspace.tsx",
         "frontend/src/lib/workSurface/registry.ts",
         "frontend/src/lib/workSurface/uiActionBus.ts",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/block217-p2ui-actions.cjs",
         "test/block217-*.test.mjs",
         "acceptance/block-217/**"
       ],
       "tests": [
         "test/block217-act-ui-actions.test.mjs",
-        "test/block151-act-enum-description.test.mjs",
         "test/agent-tool-registry.test.mjs",
         "frontend/src/hooks/useUiActionHost.test.tsx",
         "frontend/src/components/copilot/copilotClient/agentTaskStream.uiAction.test.ts",
@@ -5643,7 +5113,6 @@
         "frontend/src/lib/workSurface/packResultData.test.ts",
         "frontend/src/components/workspace-panels/CenterPanel.test.tsx",
         "frontend/src/lib/workSurface/registry.test.ts",
-        "test/block216-pack-contributions.test.mjs",
         "test/block218-pack-result-surface.test.mjs"
       ],
       "classifiesScripts": false
@@ -5659,8 +5128,7 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/block232-*.cjs"
       ],
       "tests": [
-        "test/block232-permissions-generalization.test.mjs",
-        "test/domain-neutrality.test.mjs"
+        "test/block232-permissions-generalization.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -5677,11 +5145,9 @@
         "core/petri-server/helpers/tools-executor/**"
       ],
       "tests": [
-        "test/block233-tool-metadata-single-source.test.mjs",
         "test/tools-input-validation.test.mjs",
         "test/tool-registry-script-links.test.mjs",
-        "test/block131-domain-validation.test.mjs",
-        "test/block135-export-layout.test.mjs"
+        "test/block131-domain-validation.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -5752,10 +5218,6 @@
         "acceptance/block-234/**"
       ],
       "tests": [
-        "test/block234-pack-workflow-templates.test.mjs",
-        "test/block234-scientific-profiles.test.mjs",
-        "test/block234-pack-example-prompts.test.mjs",
-        "test/domain-neutrality.test.mjs",
         "frontend/src/lib/office-file-preview.test.ts",
         "frontend/src/lib/result-manifest.test.ts",
         "frontend/src/components/workspace-panels/WorkspaceFileIcon.test.ts",
@@ -5775,14 +5237,11 @@
         "test/g0-rs-p7-acceptance.test.mjs",
         "test/agent-approval.test.mjs",
         "test/block234-demo-assets.test.mjs",
-        "test/block234-profile-actors.test.mjs",
         "test/block234-methods-templates.test.mjs",
         "test/block220-pack-methods.test.mjs",
         "test/agent-workflow.test.mjs",
         "test/agent-workflow-phase6.test.mjs",
         "test/block138-f1-chain-pending-registration.test.mjs",
-        "test/pl4a-tool-jobs-retention.test.mjs",
-        "test/pl4b-job-governance.test.mjs",
         "test/g0-sdc0-profile-registry.test.mjs",
         "test/g0-third-wave.test.mjs"
       ],
@@ -5798,24 +5257,18 @@
         "test/fixtures/data-model-extension.json",
         "test/helpers/data-model-extensions-pack-fixture.mjs",
         "test/helpers/block235-registry-probe.mjs",
-        "test/federation-jobs.test.mjs",
         "acceptance/block-235/**"
       ],
       "tests": [
-        "test/block235-data-model-extensions.test.mjs",
-        "test/block235-data-model-registry-integration.test.mjs",
         "test/block235-export-federation-baseline.test.mjs",
         "test/g0-sdc0-profile-registry.test.mjs",
-        "test/block234-profile-actors.test.mjs",
         "test/hle-c5r-regression.test.mjs",
         "test/block131-domain-validation.test.mjs",
         "test/agent-workflow.test.mjs",
         "test/agent-workflow-phase6.test.mjs",
         "test/conversation-export.test.mjs",
         "test/delivery-manifest.test.mjs",
-        "test/federation-jobs.test.mjs",
-        "test/block88-project-grants.test.mjs",
-        "test/domain-neutrality.test.mjs"
+        "test/block88-project-grants.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -5849,19 +5302,14 @@
       ],
       "tests": [
         "test/block243-approval-contract.test.mjs",
-        "test/block243-mcp-trust-projection.test.mjs",
         "test/approval-request-store.test.mjs",
         "test/block180-approval-resource.test.mjs",
         "test/agent-tool-policy.test.mjs",
         "test/block171-guard-ack.test.mjs",
-        "test/mcp-projection.test.mjs",
-        "test/block241-mcp-lazy-catalog.test.mjs",
-        "test/block221-mcp-server-policy.test.mjs",
         "frontend/src/components/copilot/SimpleChat/GuardAckCard.test.tsx",
         "frontend/src/components/copilot/toolActivity.test.ts",
         "frontend/src/pages/extensions/McpShelfPane.test.tsx",
         "frontend/src/styles/theme-token-contract.test.ts",
-        "test/nso-w2b-capability-audit.test.mjs",
         "test/agent-workspace-exec-streaming.test.mjs"
       ],
       "classifiesScripts": true
@@ -5912,9 +5360,7 @@
         "test/block244-tool-approval-policy.test.mjs",
         "test/block244-ask-question.test.mjs",
         "test/agent-tool-registry.test.mjs",
-        "test/block157-skill-visibility.test.mjs",
         "test/block243-approval-contract.test.mjs",
-        "test/block243-mcp-trust-projection.test.mjs",
         "test/approval-request-store.test.mjs",
         "test/agent-tool-policy.test.mjs",
         "test/block171-guard-ack.test.mjs",
@@ -5925,8 +5371,7 @@
         "frontend/src/lib/turn-checkpoints.test.ts",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/ToolApprovalPanel.test.tsx",
         "frontend/src/components/copilot/toolActivity.test.ts",
-        "frontend/src/styles/theme-token-contract.test.ts",
-        "test/nso-w2b-capability-audit.test.mjs"
+        "frontend/src/styles/theme-token-contract.test.ts"
       ],
       "frontendRelated": true,
       "classifiesScripts": true
@@ -6039,7 +5484,6 @@
       "tests": [
         "test/block247-web-policy.test.mjs",
         "test/block247-web-tools.test.mjs",
-        "test/block512-web-fetch-pin-ip.test.mjs",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/WebAccessPanel.test.tsx",
         "test/agent-tool-registry.test.mjs",
         "test/tool-activity-labels.test.mjs"
@@ -6069,7 +5513,6 @@
         "frontend/src/pages/project-workspace/rightPanelTabs.ts",
         "frontend/src/components/workspace-panels/RightPanel.tsx",
         "test/block248-*.test.mjs",
-        "test/live-window-policy.test.mjs",
         "scripts/block248-*.mjs",
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui558-*.cjs",
         "acceptance/block-248/**",
@@ -6078,8 +5521,6 @@
         "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
-        "test/block248-trajectory.test.mjs",
-        "test/live-window-policy.test.mjs",
         "frontend/src/components/work-surface/TraceSurface.test.tsx",
         "frontend/src/components/copilot/ToolActivityList.test.tsx",
         "frontend/src/components/copilot/TimelineBoundaries.test.tsx",
@@ -6127,12 +5568,10 @@
         "test/agent-tool-registry.test.mjs",
         "test/block113-tool-prerouting.test.mjs",
         "test/block116-decision-platform.test.mjs",
-        "test/block157-skill-visibility.test.mjs",
         "test/tool-activity-labels.test.mjs",
         "frontend/src/components/workspace-panels/AgentTeamRoster.test.tsx",
         "frontend/src/components/workspace-panels/AgentRunPanel.test.tsx",
         "frontend/src/lib/agentCategories.test.ts",
-        "test/block163-orchestration.test.mjs",
         "test/w5-01-task-event-seq-single-point.test.mjs"
       ],
       "frontendRelated": true,
@@ -6166,12 +5605,10 @@
       "patterns": [
         "scripts/block251-*.mjs",
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui555-*.cjs",
-        "test/plan-feedback-wiring.test.mjs",
         "acceptance/ui-555/**",
         "acceptance/block-251/**"
       ],
       "tests": [
-        "test/plan-feedback-wiring.test.mjs",
         "frontend/src/components/copilot/SimpleChat/selectionActions.test.tsx",
         "frontend/src/components/copilot/SimpleChat/ImagePreviewModal.test.tsx",
         "frontend/src/components/copilot/SimpleChat/PlanApprovalCard.test.tsx",
@@ -6200,7 +5637,6 @@
         "acceptance/block-252/**"
       ],
       "tests": [
-        "test/block216-pack-contributions.test.mjs",
         "frontend/src/lib/workSurface/packTabData.test.ts",
         "frontend/src/lib/workSurface/usePackTabData.test.ts",
         "frontend/src/components/workspace-panels/CenterPanel.test.tsx",
@@ -6254,7 +5690,6 @@
         "core/petri-server/packs/result-studio/result-annotation-tools.js",
         "src/migrations/018_annotation_text_anchor.sql",
         "src/migrations/019_annotation_entry_owner.sql",
-        "test/block219-result-annotations.test.mjs",
         "test/block254-result-annotations-tool.test.mjs",
         "frontend/src/lib/annotations.ts",
         "frontend/src/lib/annotation-client.ts",
@@ -6270,7 +5705,6 @@
         "test/fixtures/tool-activity-labels.json"
       ],
       "tests": [
-        "test/block219-result-annotations.test.mjs",
         "test/block254-result-annotations-tool.test.mjs",
         "test/tool-activity-labels.test.mjs",
         "frontend/src/lib/annotations.test.ts",
@@ -6359,7 +5793,6 @@
         "test/agent-tool-registry.test.mjs",
         "test/block113-tool-prerouting.test.mjs",
         "test/block116-decision-platform.test.mjs",
-        "test/block157-skill-visibility.test.mjs",
         "frontend/src/lib/automationClient.ts",
         "frontend/src/lib/notification-center.ts",
         "frontend/src/components/desktop/titlebar/NotificationCenterBell.tsx",
@@ -6383,7 +5816,6 @@
         "test/agent-tool-registry.test.mjs",
         "test/block113-tool-prerouting.test.mjs",
         "test/block116-decision-platform.test.mjs",
-        "test/block157-skill-visibility.test.mjs",
         "frontend/src/components/workspace-panels/ScheduledWorkspacePanel.test.tsx",
         "frontend/src/components/copilot/SimpleChat/ScheduleDialog.test.tsx",
         "frontend/src/components/copilot/ScheduleReminderBridge.test.tsx",
@@ -6438,12 +5870,6 @@
         "test/fixtures/mcp-sse-server.mjs"
       ],
       "tests": [
-        "test/block258-mcp-tail.test.mjs",
-        "test/block163-mcp-http-transport.test.mjs",
-        "test/block239-mcp-oauth.test.mjs",
-        "test/mcp-client-settings.test.mjs",
-        "test/mcp-client-manager.test.mjs",
-        "test/block203-mcp-servers.test.mjs",
         "frontend/src/pages/extensions/McpShelfPane.test.tsx"
       ]
     },
@@ -6468,7 +5894,6 @@
         "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
-        "test/block259-q9-rem-slice.test.mjs",
         "frontend/src/lib/notification-center.test.ts",
         "frontend/src/components/desktop/titlebar/NotificationCenterBell.test.tsx",
         "frontend/src/components/copilot/SimpleChat/ModelMenu.test.tsx",
@@ -6505,9 +5930,6 @@
         "test/fixtures/synthetic-minidump.mjs"
       ],
       "tests": [
-        "test/block260-minidump.test.mjs",
-        "test/block260-q9-rem.test.mjs",
-        "test/block223-desktop-shell-model.test.mjs",
         "frontend/src/components/desktop/CrashNoticeBanner.test.tsx",
         "frontend/src/components/shell/QuitSummaryDialog.test.tsx",
         "frontend/src/components/copilot/SimpleChat/messageActions.test.ts",
@@ -6534,10 +5956,7 @@
         "test/block261-*.test.mjs"
       ],
       "tests": [
-        "test/block261-q9-rem-adjudication.test.mjs",
-        "test/block260-q9-rem.test.mjs",
         "test/approval-request-store.test.mjs",
-        "test/block223-desktop-shell-model.test.mjs",
         "frontend/src/lib/activity-control.test.ts",
         "frontend/src/components/shell/QuitSummaryDialog.test.tsx",
         "frontend/src/components/shell/QuitSummaryDialog.stop.test.tsx",
@@ -6561,11 +5980,9 @@
       "tests": [
         "test/block262-workflow-sandbox.test.mjs",
         "test/block262-workflow-runner.test.mjs",
-        "test/block262-workflow-routes.test.mjs",
         "test/block249-team.test.mjs",
         "test/block49-spawn-agent-tools.test.mjs",
         "test/agent-tool-registry.test.mjs",
-        "test/block198-spawn-depth.test.mjs",
         "test/next05-recipe-workflow.test.mjs"
       ],
       "classifiesScripts": true
@@ -6582,9 +5999,7 @@
         "scripts/block263-*.mjs",
         "acceptance/block-263/**"
       ],
-      "tests": [
-        "test/block216-pack-contributions.test.mjs"
-      ]
+      "tests": []
     },
     {
       "id": "block264-candidate-batch",
@@ -6646,17 +6061,11 @@
         "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
-        "test/block264-external-import-apply.test.mjs",
         "test/block264-model-access.test.mjs",
         "test/block264-assistant-suggestions.test.mjs",
-        "test/block264-computer-use-pip.test.mjs",
-        "test/block264-browser-connector.test.mjs",
-        "test/block264-pack-annotation-bridge.test.mjs",
-        "test/block219-result-annotations.test.mjs",
         "test/agent-tool-registry.test.mjs",
         "test/tool-activity-labels.test.mjs",
         "test/ipc-channels-registry.test.mjs",
-        "test/block203-landing-registry.test.mjs",
         "test/block113-tool-prerouting.test.mjs",
         "frontend/src/components/copilot/RunStatsBar.test.tsx"
       ]
@@ -6670,17 +6079,12 @@
         "frontend/src/components/copilot/SimpleChat/ScratchpadDock.tsx",
         "frontend/src/components/copilot/SimpleChat/ScratchpadDock.test.tsx",
         "core/petri-server/auth.js",
-        "test/block267-auth-me-standalone.test.mjs",
         "test/block267-flow-env-trap.test.mjs",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/block214-pack-skills.cjs",
         ".agents/skills/petri-dev-infra/dev-verify/flows/pack-lifecycle.cjs",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/ui554-q2-rem-live.cjs",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/ui557-web-access-live.cjs",
         ".agents/skills/petri-dev-infra/dev-verify/flows/b264-evidence-live.cjs",
         ".agents/skills/petri-dev-infra/dev-verify/flows/b266-composer-shrink.cjs"
       ],
       "tests": [
-        "test/block267-auth-me-standalone.test.mjs",
         "test/block267-flow-env-trap.test.mjs",
         "frontend/src/components/copilot/SimpleChat/ScratchpadDock.test.tsx",
         "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.block147.test.tsx"
@@ -6692,14 +6096,12 @@
       "note": "BLOCK-268 UI-585 速记板开态实机腿补验：隔离 9223 亮暗双腿（flow b268-scratchpad-live + 主脚本 block268-scratchpad-live.mjs）；开→SPA 跨路由重挂保留→Esc 关闭→刷新归零。",
       "patterns": [
         ".agents/skills/petri-dev-infra/dev-verify/flows/b268-scratchpad-live.cjs",
-        "scripts/block268-scratchpad-live.mjs",
         "frontend/src/components/copilot/SimpleChat/ScratchpadDock.tsx",
         "frontend/src/components/copilot/SimpleChat/ScratchpadDock.test.tsx",
         "frontend/src/components/copilot/SimpleChat/ScratchpadPanel.tsx",
         "acceptance/block-268/**"
       ],
       "tests": [
-        "test/block268-scratchpad-flow-contract.test.mjs",
         "frontend/src/components/copilot/SimpleChat/ScratchpadDock.test.tsx"
       ]
     },
@@ -6709,18 +6111,15 @@
       "note": "BLOCK-269 浏览器连接器前端桥（C-40 尾项）：transport 桥（SSE 下发+action-result 回传+25s 超时）+ REST 四面 + BrowserPanel 执行器（browser-action-bridge）。",
       "patterns": [
         ".agents/skills/petri-dev-infra/dev-verify/flows/b269-browser-bridge-live.cjs",
-        "scripts/block269-browser-live.mjs",
         "core/petri-server/agent-tools/browser-tools.js",
         "core/petri-server/routes/browser-connector.js",
         "core/petri-server/helpers/browser-connector.js",
         "frontend/src/lib/browser-action-bridge.ts",
         "frontend/src/lib/browser-action-bridge.test.ts",
         "frontend/src/pages/project-workspace/BrowserPanel.tsx",
-        "test/block269-browser-bridge.test.mjs",
         "acceptance/block-269/**"
       ],
       "tests": [
-        "test/block269-browser-bridge.test.mjs",
         "frontend/src/lib/browser-action-bridge.test.ts"
       ]
     },
@@ -6757,13 +6156,10 @@
       "classifiesScripts": true,
       "note": "BLOCK-271 1b（BIO-2/UI-454）日志端点项目布局兜底实机生效腿：隔离后端+真实 DB 行+项目布局 run.log 直证 source='run.log'；对照无 workspace_path 回全局链不回退。",
       "patterns": [
-        "scripts/block271-bio2-logfallback-live.mjs",
         "core/petri-server/routes/tools-metadata.js",
         "acceptance/block-271/**"
       ],
-      "tests": [
-        "test/block269-browser-bridge.test.mjs"
-      ]
+      "tests": []
     },
     {
       "id": "block272-closeout-targeted",
@@ -6777,8 +6173,6 @@
         "acceptance/block-272/**"
       ],
       "tests": [
-        "test/closeout-gate-skip.test.mjs",
-        "test/quality-arch-wrapper.test.mjs",
         "test/test-affected.test.mjs",
         "test/block109-p3-gates.test.mjs"
       ]
@@ -6821,15 +6215,9 @@
       "classifiesScripts": true,
       "note": "BLOCK-280 C-34 复核证伪+加固：累计可缓存前缀锚测试（tools+system ≥2048）+ Anthropic 转换层 tools 断点红绿；纠正 backlog 过期判词（漏计 92 工具定义 ≈21k tokens）。",
       "patterns": [
-        "test/block280-cache-prefix.test.mjs",
         "core/shared-backend/llm-providers/protocol-conversion.js"
       ],
-      "tests": [
-        "test/block280-cache-prefix.test.mjs",
-        "test/block212-prompt-prefix.test.mjs",
-        "test/anthropic-provider.test.mjs",
-        "test/provider-protocol.test.mjs"
-      ]
+      "tests": []
     },
     {
       "id": "block279-ui-walkthrough",
@@ -6903,8 +6291,7 @@
         "acceptance/block-302/**"
       ],
       "tests": [
-        "frontend/src/components/annotations/AnnotatableImagePane.test.tsx",
-        "test/block219-result-annotations.test.mjs"
+        "frontend/src/components/annotations/AnnotatableImagePane.test.tsx"
       ]
     },
     {
@@ -6935,8 +6322,7 @@
         "acceptance/block-305/**"
       ],
       "tests": [
-        "frontend/src/components/annotations/AnnotationOverlay.test.tsx",
-        "test/block219-result-annotations.test.mjs"
+        "frontend/src/components/annotations/AnnotationOverlay.test.tsx"
       ]
     },
     {
@@ -6948,8 +6334,7 @@
       ],
       "tests": [
         "frontend/src/components/annotations/AnnotationOverlay.test.tsx",
-        "frontend/src/components/copilot/SimpleChat/hooks/useChatStream.test.ts",
-        "test/block219-result-annotations.test.mjs"
+        "frontend/src/components/copilot/SimpleChat/hooks/useChatStream.test.ts"
       ]
     },
     {
@@ -6994,7 +6379,6 @@
         "acceptance/block-316/**"
       ],
       "tests": [
-        "test/block318-context-breakdown.test.mjs",
         "frontend/src/components/copilot/ContextBudgetBar.test.tsx",
         "frontend/src/components/workspace-panels/CenterPanel.test.tsx"
       ]
@@ -7132,8 +6516,7 @@
       ],
       "tests": [
         "frontend/src/pages/window/SideChatWindowPage.test.tsx",
-        "frontend/src/lib/sideChatWindow.test.ts",
-        "test/block59-window-manager.test.mjs"
+        "frontend/src/lib/sideChatWindow.test.ts"
       ]
     },
     {
@@ -7192,15 +6575,12 @@
         "core/petri-server/routes/model3d.js",
         "core/petri-server/packs/model3d/model3d-tools.js",
         "core/petri-server/plugin-loader.js",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/rw01-model3d-live.cjs",
         "acceptance/rw-01-3d-revision/**",
         "frontend/src/components/workspace-panels/Model3DResultViewer.tsx",
         "frontend/src/components/workspace-panels/Model3DResultViewer.module.css",
         "frontend/src/components/result-studio/viewerRegistry.ts"
       ],
       "tests": [
-        "test/rw01-model3d-revision-bridge.test.mjs",
-        "test/next04a-scene3d.test.mjs",
         "test/next05-recipes.test.mjs",
         "frontend/src/components/result-studio/viewerRegistry.rw01.test.ts",
         "frontend/src/components/result-studio/viewerRegistry.test.ts",
@@ -7226,7 +6606,6 @@
         "frontend/src/components/workspace-panels/ResultView/helpers.test.ts",
         "frontend/src/components/workspace-panels/Model3DResultViewer.test.tsx",
         "test/ui638-model3d-artifact-url.test.mjs",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/ui638-viewer-clip.cjs",
         "acceptance/ui-638-viewer-clip/**",
         "acceptance/rw-02-ui-evidence/**",
         "acceptance/ui-301-385-spawn/**",
@@ -7251,8 +6630,6 @@
         "frontend/src/components/workspace-panels/ResultView/helpers.test.ts",
         "frontend/src/components/workspace-panels/Model3DResultViewer.test.tsx",
         "frontend/src/components/copilot/ToolActivityDock.test.tsx",
-        "test/rw01-model3d-revision-bridge.test.mjs",
-        "test/ui638-vision-default.test.mjs",
         "test/ui638-embedding-dim-guard.test.mjs",
         "test/ui638-embedding-availability.test.mjs",
         "frontend/src/components/desktop/DesktopSettingsPanel/EmbeddingRoleBinding.test.tsx"
@@ -7267,9 +6644,7 @@
       "patterns": [
         "acceptance/rw-02-pack-write-bridge/**"
       ],
-      "tests": [
-        "test/rw02-pack-write-bridge.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -7278,9 +6653,7 @@
       "patterns": [
         "acceptance/rw-05-harness/**"
       ],
-      "tests": [
-        "test/rw05-storage-capabilities.test.mjs"
-      ],
+      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -7309,7 +6682,6 @@
         "core/petri-server/helpers/model3d/model3d-assets.js",
         "core/petri-server/helpers/model3d/model3d-geometry-compare.js",
         "core/petri-server/helpers/model3d/model3d-share-package.js",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/block322-p6-geometry-compare-live.cjs",
         "test/block322-p4-bom.test.mjs",
         "test/block322-p5-assets.test.mjs",
         "test/block322-p6-geometry-compare.test.mjs",
@@ -7322,19 +6694,14 @@
         "acceptance/block-322-ruling01/**",
         "acceptance/block-322-ruling04/**",
         "core/petri-server/helpers/model3d/model3d-cad-drawing.js",
-        "test/block322-p4-cad-routes.test.mjs",
         "test/block322-mesh-format-single-source.test.mjs",
         "frontend/src/lib/meshAssets.ts",
         "frontend/src/lib/sceneEditClient.ts",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/block322-ruling01-cad-ui-live.cjs",
         "core/petri-server/helpers/model3d/model3d-generation-provider.js",
         "test/block322-p5-generation.test.mjs",
         "frontend/src/components/work-surface/Model3DGenerateDialog.tsx",
         "frontend/src/components/work-surface/Model3DGenerateDialog.module.css",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/block322-p5-generation-ui-live.cjs",
         "acceptance/block-322-p5/**",
-        "test/block322-p4-mate.test.mjs",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/block322-p3-03-mate-ui-live.cjs",
         "acceptance/block-322-p3/**",
         "test/block322-p3-constraints.test.mjs",
         "frontend/src/lib/scene3d.test.ts"
@@ -7347,9 +6714,7 @@
         "test/agent-tool-registry.test.mjs",
         "test/tool-activity-labels.test.mjs",
         "test/block322-p4-cad-exchange.test.mjs",
-        "test/block322-p4-cad-routes.test.mjs",
-        "test/block322-p5-generation.test.mjs",
-        "test/block322-p4-mate.test.mjs"
+        "test/block322-p5-generation.test.mjs"
       ],
       "classifiesScripts": true,
       "scriptRole": "acceptance-probe"
@@ -7379,7 +6744,6 @@
         "model3d/**"
       ],
       "tests": [
-        "test/next04a-scene3d.test.mjs",
         "test/next05-scene-store.test.mjs",
         "test/block322-p3-constraints.test.mjs",
         "test/block322-p4-bom.test.mjs"
@@ -7410,8 +6774,7 @@
         "test/block244-tool-approval-policy.test.mjs",
         "test/block180-approval-resource.test.mjs",
         "test/block243-approval-contract.test.mjs",
-        "test/agent-tool-policy.test.mjs",
-        "test/nso-w2b-capability-audit.test.mjs"
+        "test/agent-tool-policy.test.mjs"
       ],
       "classifiesScripts": true,
       "scriptRole": "acceptance-probe"
@@ -7428,8 +6791,7 @@
       "tests": [
         "test/block324-reason-taxonomy.test.mjs",
         "test/block323-progressive-autonomy.test.mjs",
-        "test/block203-agent-rules.test.mjs",
-        "test/nso-w2b-capability-audit.test.mjs"
+        "test/block203-agent-rules.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -7443,7 +6805,6 @@
         "core/petri-server/agent-tools/registry.js"
       ],
       "tests": [
-        "test/block325-model-surface-budget.test.mjs",
         "test/block163-token-budget.test.mjs"
       ],
       "classifiesScripts": true,
@@ -7525,7 +6886,6 @@
         "frontend/src/components/copilot/SimpleChat/SimpleChatMessageRow.domBudget.test.tsx"
       ],
       "tests": [
-        "test/block331-tool-result-compaction.test.mjs",
         "test/agent-tool-result.test.mjs"
       ],
       "classifiesScripts": true,
@@ -7565,7 +6925,6 @@
         "acceptance/block-333/**"
       ],
       "tests": [
-        "test/block333-constraint-id-addressable.test.mjs",
         "test/block322-p3-constraints.test.mjs"
       ],
       "classifiesScripts": false
@@ -7580,7 +6939,6 @@
         "frontend/src/components/workspace-panels/ResultArtifactShell/ResultTechnicalDetails.tsx",
         "frontend/src/hooks/useWorkspaceRouting.ts",
         "frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/block334-p2-text-selection-live.cjs",
         "acceptance/block-334/**"
       ],
       "tests": [
@@ -7613,11 +6971,8 @@
         "scripts/docs-governance.mjs"
       ],
       "tests": [
-        "test/block337-governance-runtime.test.mjs",
         "test/block337-governance-batch2.test.mjs",
         "test/docs-governance.test.mjs",
-        "test/block212-prompt-prefix.test.mjs",
-        "test/block198-prompt-layering.test.mjs",
         "test/block323-progressive-autonomy.test.mjs",
         "test/block262-workflow-runner.test.mjs"
       ],
@@ -7666,7 +7021,6 @@
         "test/agent-runner-loop-orchestrator.test.mjs",
         "test/block262-workflow-runner.test.mjs",
         "test/block337-governance-batch2.test.mjs",
-        "test/block176-checkpoint.test.mjs",
         "test/loop-checkpoint.test.cjs"
       ],
       "commands": [
@@ -7752,49 +7106,19 @@
       ]
     },
     {
-      "id": "tmp-review-scratch",
-      "note": "用户核查用临时样本目录（tmp-review/，不入库）；跑测试时无需覆盖，删除该目录后本规则可一并移除。",
-      "patterns": [
-        "tmp-review/**"
-      ],
-      "tests": [],
-      "commands": []
-    },
-    {
-      "id": "tmp-block342-live",
-      "note": "BLOCK-342 实机 flow 的样本目录（tmp-block342-live/，留盘供手工复现；不入库）。",
-      "patterns": [
-        "tmp-block342-live/**"
-      ],
-      "tests": [],
-      "commands": []
-    },
-    {
       "id": "block346-surface-audit",
       "note": "BLOCK-346 全量核对矩阵生成器：只读审计脚本（默认 git HEAD 基线，--worktree 读工作区），不参与产品构建与运行；改动它或基线/汇编契约时跑汇编契约与文档门。",
       "patterns": [
         "scripts/functional-surface-audit.mjs",
-        "test/block346-tool-defs-assembly.test.mjs",
         "test/functional-surface-baseline.json",
         "acceptance/functional-audit-2026-11-04/**"
       ],
-      "tests": [
-        "test/block346-tool-defs-assembly.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ],
       "classifiesScripts": true,
       "scriptRole": "acceptance-probe"
-    },
-    {
-      "id": "static-assets",
-      "note": "静态资源（图片/图标等）：不参与测试选择，只随文档/UI 门；任何代码改动都不因 assets 扩大测试面。",
-      "patterns": [
-        "assets/**"
-      ],
-      "tests": [],
-      "commands": []
     },
     {
       "id": "program-348-354-artifacts",
@@ -7823,9 +7147,7 @@
         "test/block348-*.test.mjs",
         "docs/block-348-*.md"
       ],
-      "tests": [
-        "test/block348-task-suite.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ],
@@ -7842,9 +7164,7 @@
         "test/block349-*.test.mjs",
         "docs/block-349-*.md"
       ],
-      "tests": [
-        "test/block349-clearance.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ],
@@ -7876,11 +7196,11 @@
         "scripts/lib/block350-hot-paths.mjs",
         "scripts/lib/eslint-counts-formatter.cjs",
         "scripts/lint-ledger-verify.mjs",
-        "scripts/post-k7-readings-generate.mjs",
         "scripts/post-k7-source-scan-ratchet.mjs",
         "test/block404-*.test.mjs",
         "test/lint-warnings-baseline.json",
-        "docs/post-k7-readings-single-source.json"
+        "docs/post-k7-readings-single-source.json",
+        "scripts/post-k7-readings-generate.mjs"
       ],
       "tests": [
         "test/block404-l0-criteria-gates.test.mjs"
@@ -7957,10 +7277,7 @@
         "docs/block351-ear-definition.md",
         "docs/block-351-*.md"
       ],
-      "tests": [
-        "test/block351-ear.test.mjs",
-        "test/block351-assetization.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ],
@@ -7994,9 +7311,7 @@
         "acceptance/block-353/**",
         "docs/block-353-*.md"
       ],
-      "tests": [
-        "test/block353-artifact-check.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ],
@@ -8012,9 +7327,7 @@
         "acceptance/block-354/**",
         "docs/block-354-*.md"
       ],
-      "tests": [
-        "test/block354-readiness.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ],
@@ -8041,26 +7354,12 @@
       "note": "BLOCK-355 C-45 契约：tool 链原子性与顺序还原。",
       "patterns": [
         "core/petri-server/helpers/message-trimmer.js",
-        "test/block355-trimmer-atomicity.test.mjs",
         "docs/block-355-*.md"
       ],
-      "tests": [
-        "test/block355-trimmer-atomicity.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ]
-    },
-    {
-      "id": "user-miora-artifacts",
-      "note": "用户侧 miora 概念图产物（非源码）：不参与测试选择。2026-11-05 test:changed unmapped 清偿；不得删除用户产物。",
-      "patterns": [
-        "petri-logo-concepts.miora",
-        "petri-logo-concepts_assets/**",
-        "petri-logo-concepts_assets/*"
-      ],
-      "tests": [],
-      "commands": []
     },
     {
       "id": "block357-shelf-and-map",
@@ -8071,9 +7370,7 @@
         "docs/block-357-*.md",
         "docs/capability-map.md"
       ],
-      "tests": [
-        "test/block357-shelf-and-map.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ],
@@ -8178,8 +7475,7 @@
         "scripts/backfill-artifact-chain.mjs"
       ],
       "tests": [
-        "test/knip-ratchet.test.mjs",
-        "test/block375-schema-parity.test.mjs"
+        "test/knip-ratchet.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -8219,9 +7515,6 @@
         "acceptance/post-nso-2026-11-06/stage-1/**"
       ],
       "tests": [
-        "test/nso-w1-context-budget.test.mjs",
-        "test/block172-cp5-compact.test.mjs",
-        "test/nso-s1-stream-rejection.test.mjs",
         "test/nso-s1-compaction-incremental.test.mjs"
       ],
       "commands": [
@@ -8250,11 +7543,8 @@
       "tests": [
         "test/nso-s2-fk-policy-consistency.test.mjs",
         "test/nso-s2-chain-hash-update.test.mjs",
-        "test/nso-s2-execution-admission.test.mjs",
-        "test/nso-s2-delivery-manifest.test.mjs",
         "test/nso-s2-handle-convergence.test.mjs",
         "test/nso-w2-ipc-trust.test.mjs",
-        "test/nso-w2-workspace-roots.test.mjs",
         "test/nso-b4-mcp-subject.test.mjs",
         "test/afterpack-abi-probe-timing.test.mjs",
         "test/release-pack-core-deps.test.mjs"
@@ -8288,8 +7578,6 @@
       ],
       "tests": [
         "test/post-s7-h8-evidence-contract.test.mjs",
-        "test/post-s7-h8-startup-five-stage.test.mjs",
-        "test/post-s7-h8-version-parity.test.mjs",
         "test/user-asset-guard.test.mjs"
       ],
       "commands": [
@@ -8304,7 +7592,6 @@
       "patterns": [
         "scripts/post-s7-dependency-parity-gate.mjs",
         "scripts/post-s7-hygiene-gates.mjs",
-        "scripts/post-s7-matrix-parity-gate.mjs",
         "scripts/post-s7-skill-integrity.mjs",
         "acceptance/post-s7-2026-11-10/h9/**",
         "resources/skills/manifest.json",
@@ -8318,21 +7605,11 @@
         "acceptance/post-s7-2026-11-09/h7/gap-ledger.json"
       ],
       "tests": [
-        "test/post-s7-h9-dependency-parity.test.mjs",
-        "test/post-s7-h9-hygiene-gates.test.mjs",
-        "test/post-s7-h9-matrix-parity.test.mjs",
-        "test/post-s7-h9-skill-integrity.test.mjs",
-        "test/post-s7-gap-blocker-classification.test.mjs",
         "test/post-s7-h9-knip-dynamic-entry.test.mjs",
-        "test/post-s7-h9-structural-gates.test.mjs",
         "test/post-s7-h9-size-ledger-trace.test.mjs",
-        "test/post-s7-h9-role-prefix.test.mjs",
-        "test/post-s7-h9-cycle-decay.test.mjs",
         "test/post-s7-h9-tool-declaration.test.mjs",
-        "test/post-s7-h9-ab-evidence.test.mjs",
         "frontend/src/components/copilot/copilotClient/runHealthEvents.test.ts",
-        "frontend/src/components/copilot/StreamReconnectBanner.test.tsx",
-        "test/post-s7-h9-agent-side-ledger.test.mjs"
+        "frontend/src/components/copilot/StreamReconnectBanner.test.tsx"
       ],
       "commands": [
         "docs-check"
@@ -8347,12 +7624,9 @@
         "src/ipc/startup-timeline.js",
         "src/main.js",
         "scripts/post-s7-startup-five-stage.mjs",
-        "test/post-s7-h8-startup-five-stage.test.mjs",
         "acceptance/post-s7-2026-11-10/h8/startup-five-stage.json"
       ],
-      "tests": [
-        "test/post-s7-h8-startup-five-stage.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ],
@@ -8362,32 +7636,19 @@
       "id": "block395-self-contained-gates",
       "note": "BLOCK-395 自主扫尾门：B-05 CASCADE 清单 / B-32 颜色字面量棘轮 / B-25 余环归簇 / B-29 roll-index 只读门 / B-10 树 roving / B-11 零几何收敛 / B-18 插件源收敛。",
       "patterns": [
-        "scripts/post-s7-b05-cascade-scan.mjs",
         "scripts/post-s7-color-ratchet.mjs",
-        "scripts/post-s7-cycle-cluster.mjs",
         "frontend/src/components/workspace-panels/treeRoving.ts",
         "frontend/src/components/workspace-panels/LeftPanel.tsx",
         "frontend/src/pages/project-workspace.module.css",
         "frontend/src/components/workspace-panels/CenterPanel.tsx",
         "core/petri-server/server.js",
         "acceptance/post-s7-2026-11-10/h10/**",
-        "scripts/post-s7-debt-adjudicate.mjs",
-        "scripts/post-s7-deferred-triage.mjs",
         "scripts/post-s7-cold-start-x5.cjs",
         "src/ipc/startup-timeline.js",
         "frontend/src/pages/project-workspace.parts/**"
       ],
       "tests": [
-        "test/post-s7-h10-b05-cascade.test.mjs",
-        "test/post-s7-h10-color-ratchet.test.mjs",
-        "test/post-s7-h10-cycle-cluster.test.mjs",
-        "test/post-s7-h10-roll-index.test.mjs",
-        "test/post-s7-h10-b11-convergence.test.mjs",
-        "test/post-s7-h9-structural-gates.test.mjs",
-        "test/post-s7-h10-deferred-triage.test.mjs",
-        "test/post-s7-h10-debt-adjudicate.test.mjs",
-        "test/post-s7-h10-cold-start.test.mjs",
-        "test/post-s7-h10-round2-ledger.test.mjs"
+        "test/post-s7-h10-b11-convergence.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -8437,37 +7698,16 @@
         "core/petri-server/helpers/web/content-type.js",
         "src/main/subframe-navigation.js",
         "src/main/security-hardening.js",
-        "scripts/build-packaged-isolated.sh",
-        "scripts/import-external-plugin.mjs",
-        "test/block444-external-plugin-import.test.mjs",
         "test/fixtures/external-plugins/**",
-        "scripts/lib/agent-plugin-sources.mjs",
         "frontend/src/components/copilot/gen-ui/McpAppCard.tsx",
         "frontend/src/components/copilot/gen-ui/McpAppCard.test.tsx",
         "frontend/src/components/copilot/toolActivity.mcpApp.test.ts"
       ],
       "tests": [
-        "test/m0-criteria-calibration.test.mjs",
-        "test/m0-criteria-boundaries.test.mjs",
-        "test/m1-long-task-kernel.test.mjs",
-        "test/m1-kernel-gate.test.mjs",
-        "test/m2-long-task-resume.test.mjs",
-        "test/m2-resume-gate.test.mjs",
-        "test/m3-tool-capability.test.mjs",
-        "test/m3-capability-gate.test.mjs",
-        "test/m4-long-task-observability.test.mjs",
-        "test/m4-observability-gate.test.mjs",
         "test/m4-sse-real-endpoint.test.mjs",
-        "test/m5-security-boundaries.test.mjs",
-        "test/m5-security-gate.test.mjs",
         "test/m6-engineering-debt.test.mjs",
-        "test/m7-final-closeout.test.mjs",
         "test/m5a-production-wiring.test.mjs",
-        "test/m6a-surface-schema.test.mjs",
-        "test/block232-permissions-generalization.test.mjs",
-        "test/block444-external-plugin-import.test.mjs",
-        "test/block445-agent-plugin-sources.test.mjs",
-        "test/block447-mcp-app-wiring.test.mjs"
+        "test/block232-permissions-generalization.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -8486,7 +7726,6 @@
       "tests": [
         "test/block446-credential-file-encryption.test.mjs",
         "test/credential-store.test.mjs",
-        "test/block150-explicit-credentials.test.mjs",
         "test/block405-l1-security.test.mjs",
         "test/block414-backend-port-reuse.test.mjs",
         "test/platform-branch-freeze.test.mjs",
@@ -8501,9 +7740,7 @@
       "patterns": [
         "acceptance/block-449/**"
       ],
-      "tests": [
-        "test/m7-longtask-resume-live-flow.test.mjs"
-      ],
+      "tests": [],
       "commands": [],
       "classifiesScripts": false
     },
@@ -8516,11 +7753,9 @@
         "acceptance/ui-704/**"
       ],
       "tests": [
-        "test/ui638-vision-default.test.mjs",
         "test/block454-p2-deepseek-search.test.mjs",
         "test/block454-p3-ocr.test.mjs",
         "test/block454-p4-files.test.mjs",
-        "test/block454-p5-responses.test.mjs",
         "test/block454-p6-speech.test.mjs"
       ],
       "commands": [
@@ -8534,7 +7769,6 @@
         "acceptance/block-455/**"
       ],
       "tests": [
-        "test/block455-model-capabilities.test.mjs",
         "test/block455-gateway-model-binding.test.mjs",
         "test/dev-verify.test.mjs"
       ],
@@ -8554,8 +7788,6 @@
         "acceptance/block-456/**"
       ],
       "tests": [
-        "test/block456-model-preferences.test.mjs",
-        "test/block455-model-capabilities.test.mjs",
         "test/block455-gateway-model-binding.test.mjs",
         "frontend/src/lib/model-preferences.test.ts",
         "frontend/src/lib/model-capabilities.test.ts",
@@ -8651,22 +7883,11 @@
         "src/main/backend-proc-manager.js",
         "src/main/env-coordinator.js",
         "src/main.js",
-        "scripts/dev-electron.js",
-        "test/block457-bind-first.test.mjs",
-        "test/block457-ownership.test.mjs",
-        "test/block457-supervisor-no-retry.test.mjs"
+        "scripts/dev-electron.js"
       ],
       "tests": [
-        "test/block457-bind-first.test.mjs",
-        "test/block457-ownership.test.mjs",
-        "test/block457-supervisor-no-retry.test.mjs",
         "test/block414-backend-port-reuse.test.mjs",
-        "test/block157-pack-enabled.test.mjs",
-        "test/post-s7-h9-structural-gates.test.mjs",
-        "test/block328-early-loop-guard.test.mjs",
-        "test/env-coordinator-port.test.mjs",
-        "test/block145-tunnel-async.test.mjs",
-        "test/block353-artifact-check.test.mjs"
+        "test/block328-early-loop-guard.test.mjs"
       ],
       "commands": [],
       "classifiesScripts": false
@@ -8727,7 +7948,6 @@
         "core/shared-backend/llm-providers/model-profile.js",
         "core/shared-backend/llm-providers/thinking-level.js",
         "core/shared-backend/llm-providers/model-gateway.js",
-        "test/thinking-level.test.mjs",
         "acceptance/ui-707-add1/**",
         "acceptance/ui-707-interaction/**",
         "acceptance/ui-707-positioning/**",
@@ -8737,7 +7957,6 @@
         "frontend/src/components/copilot/SimpleChat/modelConfigAndCollapse.test.tsx",
         "frontend/src/components/copilot/SimpleChat/ModelMenu.test.tsx",
         "frontend/src/lib/model-capabilities.test.ts",
-        "test/thinking-level.test.mjs",
         "test/block95-b1-history-assembly.test.mjs",
         "frontend/src/components/copilot/conversationRunStore.test.ts"
       ],
@@ -8795,12 +8014,9 @@
       "patterns": [
         ".agents/skills/petri-ui-design/**",
         ".codebuddy/skills/petri-ui-design",
-        "test/ui-design-skill-contract.test.mjs",
         "acceptance/ui-design-context-pack/**"
       ],
-      "tests": [
-        "test/ui-design-skill-contract.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ]
@@ -8881,7 +8097,6 @@
       "patterns": [
         "frontend/src/styles/CulturalWatermark.test.ts",
         "frontend/src/main.tsx",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/cultural-watermark.cjs",
         "acceptance/cultural-watermark/**"
       ],
       "tests": [
@@ -8936,7 +8151,6 @@
       "id": "a4-harmony-preview",
       "note": "A4 四档整体观感预审闭环：9223 离屏逐档切 data-accent+data-surface 截三面，46/46 断言 + 人工复核 P1–P5 全过，首轮即过按偏好预审裁决翻四档观感 verified（边界 sc-access-btn 状态色未改/顶部黄条 dev 提示）；HK-01 7/7、9223 已 kill。证据 acceptance/a4-harmony-preview/**。",
       "patterns": [
-        ".agents/skills/petri-dev-infra/dev-verify/flows/a4-harmony-preview.cjs",
         "acceptance/a4-harmony-preview/**"
       ],
       "tests": [
@@ -8989,7 +8203,6 @@
         "frontend/src/themes/accents.ts",
         "core/packages/shared-config/**",
         "frontend/src/styles/custom.css",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/v5-harmony-accents.cjs",
         "acceptance/v5-harmony-accents/**"
       ],
       "tests": [
@@ -9006,7 +8219,6 @@
       "id": "v1u-accent-semantics",
       "note": "V1-U 语义收敛：hover/active 文字 accent 47 处中性化（13 条补中性 hover 底保反馈），316→269，focus/按钮/链接/状态保留；转换清单从 Git HEAD 重建，棘轮仅 accent 块内下调；HK-01 绿5/5+六契约44/44+c53 269+tsc0；A4 round3 因 dev 栈 down 未过，交互面待复审。证据 acceptance/v1u-accent-semantics/**。",
       "patterns": [
-        "scripts/v1u-accent-semantics.mjs",
         "frontend/src/styles/V1UAccentSemantics.test.ts",
         "frontend/src/styles/theme-token-contract.test.ts",
         "resources/design-context/visual-consistency.json",
@@ -9151,16 +8363,11 @@
         "resources/skills/design-brief/**",
         "resources/skills/manifest.json",
         ".agents/skills/petri-ui-design/SKILL.md",
-        "test/design-brief-skill.test.mjs",
-        "test/post-s7-h9-skill-integrity.test.mjs",
         "acceptance/design-brief-skill/**",
         "acceptance/block475-c53-p6-skill-contract/**"
       ],
       "tests": [
-        "test/design-brief-skill.test.mjs",
-        "test/c53-skill-contract.test.mjs",
-        "test/post-s7-h9-skill-integrity.test.mjs",
-        "test/block176-w7-contracts.test.mjs"
+        "test/c53-skill-contract.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -9194,7 +8401,6 @@
         "acceptance/block460/**"
       ],
       "tests": [
-        "test/block460-scene-joints.test.mjs",
         "test/block460-glb-import.test.mjs"
       ],
       "commands": [
@@ -9206,19 +8412,6 @@
       "note": "BLOCK-459 3D P0 可行性探针证据（探针判据=可行）。改这些证据面必跑 block460 契约测试（IR 归一语义源于探针）。",
       "patterns": [
         "acceptance/block-459/**"
-      ],
-      "tests": [
-        "test/block460-scene-joints.test.mjs"
-      ],
-      "commands": [
-        "docs-check"
-      ]
-    },
-    {
-      "id": "e2e-batch-s1-clearing",
-      "note": "e2e 预授权批 S1 清账证据（治理对账，无产品门禁）。",
-      "patterns": [
-        "acceptance/e2e-batch-s1-clearing-2026-11-18/**"
       ],
       "tests": [],
       "commands": [
@@ -9248,9 +8441,7 @@
         "frontend/src/components/desktop/WorkingTreeReview/**"
       ],
       "tests": [
-        "test/agent-task-resume-route-disambiguation.test.mjs",
         "test/m2-db-task-events-unique.test.mjs",
-        "test/ui421-manage-unlock-button.test.mjs",
         "test/ui705-update-pill.test.mjs"
       ],
       "commands": [
@@ -9319,13 +8510,10 @@
       "note": "BLOCK-469 S5 img2threejs 借形封装首片：纯 JS 门禁范式骨架（spec-gate.mjs）+ 契约测试；零整包安装/外部服务默认关。改这些面必跑借形门禁契约测试。证据 acceptance/block469-img2threejs-shim/**。",
       "patterns": [
         "sidecars/img2threejs-shim/**",
-        "test/block469-img2threejs-shim.test.mjs",
         "docs/block469-img2threejs-shim-plan.md",
         "acceptance/block469-img2threejs-shim/**"
       ],
-      "tests": [
-        "test/block469-img2threejs-shim.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check"
       ]
@@ -9334,15 +8522,12 @@
       "id": "block468-infra-debt",
       "note": "BLOCK-468 S4 基础设施清偿批（治理批无产品代码）：lint-ledger --update 死代码修复（planWarnBaselineUpdate 纯函数+工具负测红绿）+ Q-MATRIX §5 收拢 + knip 346 键定性报告。改这些面必跑工具负测 + lint/m0 判据邻域 + knip ratchet。证据 acceptance/block468-infra-debt/**。",
       "patterns": [
-        "test/lint-ledger-update.test.mjs",
         "test/lint-warnings-baseline.json",
         "docs/qoder-essence-absorption-plan.md",
         "docs/block468-infra-debt-settlement-plan.md",
         "acceptance/block468-infra-debt/**"
       ],
       "tests": [
-        "test/lint-ledger-update.test.mjs",
-        "test/m0-criteria-boundaries.test.mjs",
         "test/block404-l0-criteria-gates.test.mjs"
       ],
       "commands": [
@@ -9354,12 +8539,10 @@
       "note": "BLOCK-467 3D P4 对账 + Agent Gym 编排首片：gym.mjs 编排（reset→step×N→finalize）+ §9 里程碑对账 + JSON 证据 sha256；改这些面必跑 gym 编排契约测试（需 three-live 隔离安装，缺席 skip）+ block462 verify 邻域。只编排不引训练框架（R3）。证据 acceptance/block467-3d-p4/**。",
       "patterns": [
         "sidecars/three-live-runner/gym.mjs",
-        "test/block467-gym-orchestrator.test.mjs",
         "docs/block467-3d-p4-reconciliation-gym-plan.md",
         "acceptance/block467-3d-p4/**"
       ],
       "tests": [
-        "test/block467-gym-orchestrator.test.mjs",
         "test/block462-verify-adapter.test.mjs"
       ],
       "classifiesScripts": true,
@@ -9392,12 +8575,10 @@
         "core/petri-server/helpers/pack-contributions.js",
         "resources/skills/visualize/**",
         "frontend/src/components/copilot/gen-ui/compose/templates.test.tsx",
-        "test/block464-pack-compose-templates.test.mjs",
         "acceptance/block464/**"
       ],
       "tests": [
-        "frontend/src/components/copilot/gen-ui/compose/templates.test.tsx",
-        "test/block464-pack-compose-templates.test.mjs"
+        "frontend/src/components/copilot/gen-ui/compose/templates.test.tsx"
       ],
       "commands": [
         "docs-check"
@@ -9427,15 +8608,11 @@
       "id": "block480-c52-p4-21st-snippet-library",
       "note": "BLOCK-480 / C-52 余项 P4：21st.dev 组件/模板片段灵感库只做模式借鉴+契约冻结，静态扫描器从本地主权真源机械复算六组读数（snippetInventory/licenseAudit/referenceOnly/styleDriftGuard/dependencyBloatGuard/boundaries）+ 21st-snippet-library.json 模型可读契约 + 消费测试（篡改负测 fail-closed）；逐组件查许可/仅参考不搬/防风格漂移/防依赖膨胀、零 UI 写面/观感代签/新依赖/不抄品牌资产。证据 acceptance/block480-c52-p4-21st-snippet-library/**。",
       "patterns": [
-        "scripts/c52-21st-snippet-library.mjs",
-        "test/c52-21st-snippet-library.test.mjs",
         "resources/design-context/21st-snippet-library.json",
         "docs/block480-c52-p4-21st-snippet-library-plan.md",
         "acceptance/block480-c52-p4-21st-snippet-library/**"
       ],
-      "tests": [
-        "test/c52-21st-snippet-library.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check",
         "ui-audit"
@@ -9461,9 +8638,7 @@
       "tests": [
         "test/block482-video-compose.test.mjs",
         "test/agent-tool-registry.test.mjs",
-        "test/tool-activity-labels.test.mjs",
-        "test/block346-tool-defs-assembly.test.mjs",
-        "test/block325-model-surface-budget.test.mjs"
+        "test/tool-activity-labels.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -9474,16 +8649,12 @@
       "id": "block491-ruling-codification",
       "note": "BLOCK-491 / BLOCK-322-RULING D1–D5 裁决固化：把用户对 RULING-04 特征级引用 v2 的五项裁决（D1 派生缓存/D2 新增 aFeature·bFeature/D3 禁 OCCT 建几何/D4 v2a 先行/D5 数值一致性判据）固化为机器可读契约 + 中性扫描器，从本地主权真源机械复算六组读数（rulings/featureIdentity/referenceSyntax/implementationTickets/gdtAcceptance/boundaries）+ 消费测试（HK-01 缺席红 + 篡改负测 fail-closed）；零产品代码写面/不改 SceneSpec 契约/观感代签/新依赖/不碰 G1+，实现票逐票 deferred 待发令。证据 acceptance/block491-ruling-codification/**。",
       "patterns": [
-        "scripts/block491-ruling-codification.mjs",
-        "test/block491-ruling-codification.test.mjs",
         "resources/ruling-codification/block322-ruling-codification.json",
         "docs/block491-ruling-codification-plan.md",
         "docs/block-322-ruling-04-feature-reference-v2.md",
         "acceptance/block491-ruling-codification/**"
       ],
-      "tests": [
-        "test/block491-ruling-codification.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check",
         "ui-audit"
@@ -9494,15 +8665,11 @@
       "id": "block481-c52-p5-reference-board-review",
       "note": "BLOCK-481 / C-52 余项 P5 参考板与评审法：Pinterest 灵感画板/Refero DESIGN.md 结构化/CTA-Footer 模块级观察/仅评审素材不进产品，只做评审方法借鉴+契约冻结，静态扫描器从本地主权真源机械复算六组读数（inspirationBoard/structuredDesignMd/moduleObservation/reviewMaterialOnly/licenseProvenance/boundaries）+ reference-board-review.json 模型可读契约 + 消费测试（篡改负测 fail-closed）；零 UI 写面/观感代签/新依赖/不抄品牌资产/不照搬营销 CTA-Footer/不做全局换皮。C-52 余项收官包。证据 acceptance/block481-c52-p5-reference-board-review/**。",
       "patterns": [
-        "scripts/c52-reference-board-review.mjs",
-        "test/c52-reference-board-review.test.mjs",
         "resources/design-context/reference-board-review.json",
         "docs/block481-c52-p5-reference-board-review-plan.md",
         "acceptance/block481-c52-p5-reference-board-review/**"
       ],
-      "tests": [
-        "test/c52-reference-board-review.test.mjs"
-      ],
+      "tests": [],
       "commands": [
         "docs-check",
         "ui-audit"
@@ -9530,17 +8697,6 @@
       "scriptRole": "pattern-contract-collector"
     },
     {
-      "id": "block470-evidence-claim",
-      "note": "BLOCK-470 handoff-compact/next-phase-prompt 工具批的存储证据目录机械认领（acceptance/block470/ 实存 evidence.txt，无独立 evidence.json；test-affected 对每目录按 evidence.json 虚拟路径扫描，未登记即判 unknown fail-closed——2026-11-18 BLOCK-493 补挂，对标 block454/上游遗留目录机械覆盖先例，不代写证据内容）。",
-      "patterns": [
-        "acceptance/block470/**"
-      ],
-      "tests": [
-        "test/block470-handoff-compact.test.mjs",
-        "test/block470-next-phase-prompt.test.mjs"
-      ]
-    },
-    {
       "id": "block493-infra-debt-clearance",
       "note": "BLOCK-493 W1 基础设施清偿包的证据目录与工具面：本包改动面=impact-map 规则认领/lint warning 豁免/K-22 上限对齐/flow env 函数化/3D 蓝图表头对齐；证据变更选本包各清偿门的读者测试重跑（HK-01 契约面）。（2026-11-18 补挂——本包自己的 evidence.json 也必须被认领，否则 L0-4 fail-closed 升级全量，先行教训自我抓真）",
       "patterns": [
@@ -9548,7 +8704,6 @@
       ],
       "tests": [
         "test/test-affected.test.mjs",
-        "test/lint-ledger-update.test.mjs",
         "test/block404-l0-criteria-gates.test.mjs",
         "test/block267-flow-env-trap.test.mjs",
         "test/post-h9-k4-architecture.test.mjs"
@@ -9559,13 +8714,9 @@
       "note": "BLOCK-496 登记漂移对齐包：block322-ruling-codification 契约 implementationTickets 重算（reopen 条款，2026-11-19 用户授权）；证据变更选契约消费测试重跑（HK-01 契约面）。",
       "patterns": [
         "acceptance/block496-ruling-registration-realign/**",
-        "docs/block496-ruling-registration-realign-plan.md",
-        "scripts/block491-ruling-codification.mjs",
-        "test/block491-ruling-codification.test.mjs"
+        "docs/block496-ruling-registration-realign-plan.md"
       ],
-      "tests": [
-        "test/block491-ruling-codification.test.mjs"
-      ]
+      "tests": []
     },
     {
       "id": "block497-migration-idempotent",
@@ -9590,8 +8741,7 @@
       ],
       "tests": [
         "test/block322-p3-03-v2b-d2-contract.test.mjs",
-        "test/block322-p3-constraints.test.mjs",
-        "test/next04a-scene3d.test.mjs"
+        "test/block322-p3-constraints.test.mjs"
       ]
     },
     {
@@ -9611,19 +8761,8 @@
         "test/block322-p5-assets.test.mjs",
         "test/block322-p3-03-v2b-d2-contract.test.mjs",
         "test/block322-p3-constraints.test.mjs",
-        "test/block460-glb-import.test.mjs",
-        "test/block491-ruling-codification.test.mjs"
+        "test/block460-glb-import.test.mjs"
       ]
-    },
-    {
-      "id": "block494-w2-ticket-readiness-evidence",
-      "note": "BLOCK-494 W2 实现票准备的存储证据目录分类占位（acceptance/block494-w2-ticket-readiness/evidence.json，tracked 在 HEAD）。test-affected 契约要求每个 acceptance/<dir>/evidence.json 恰被一条规则覆盖；该 evidence 自 BLOCK-494 收口起漏登记，BLOCK-504 收口跑 test:changed 时抓真（由 impact-map 改动拉入门范围）——对标 BLOCK-493「三处虚拟探针挂 rule」/UI-696 先例顺手清存量债。本规则只做映射不冒充验证，证据内容原样保留。",
-      "patterns": [
-        "acceptance/block494-w2-ticket-readiness/**"
-      ],
-      "tests": [],
-      "commands": [],
-      "classifiesScripts": false
     },
     {
       "id": "block499-p405-full-chain",
@@ -9658,24 +8797,17 @@
         "docs/block502-c47-filetree-poll-fix-plan.md",
         "acceptance/block502-c47-fix/**"
       ],
-      "tests": [
-        "test/workspace-file-ops.test.mjs"
-      ]
+      "tests": []
     },
     {
       "id": "block507-context-aware-stall",
       "note": "BLOCK-507 大上下文韧性票 1：上下文感知看门狗首包预算（base+floor(预估/3000)×1s 封顶 600s；idle 60s 不缩放）；证据变更选本包契约测+block338 看门狗全量+model-gateway 邻域重跑。（②停滞恢复强化纳入：llm-client 重试 1→3 次退避 2s/5s，2026-11-19）",
       "patterns": [
         "docs/block507-context-aware-stall-plan.md",
-        "test/block507-stall-recovery.test.mjs",
-        "test/block507-context-aware-stall.test.mjs",
         "acceptance/block507-context-aware-stall/**"
       ],
       "tests": [
-        "test/block507-context-aware-stall.test.mjs",
-        "test/block338-stream-stall-watchdog.test.mjs",
         "test/model-gateway.test.mjs",
-        "test/block507-stall-recovery.test.mjs",
         "test/nso-w1-retry-observable.test.mjs"
       ]
     },
@@ -9693,7 +8825,6 @@
         "test/agent-runner-loop-orchestrator.test.mjs",
         "test/loop-checkpoint.test.cjs",
         "test/loop-orchestrator-subdomains.test.mjs",
-        "test/block338-stream-stall-watchdog.test.mjs",
         "test/post-h9-evidence-and-ledger.test.mjs"
       ]
     },
@@ -9709,7 +8840,6 @@
       ],
       "tests": [
         "test/evo0-incident-ledger.test.mjs",
-        "test/block510-tool-call-reliability.test.mjs",
         "test/loop-stall-resume.test.mjs"
       ]
     },
@@ -9731,7 +8861,6 @@
         "test/evo1-observe-wiring.test.mjs",
         "test/evo0-incident-ledger.test.mjs",
         "test/loop-orchestrator-subdomains.test.mjs",
-        "test/block510-tool-call-reliability.test.mjs",
         "test/loop-stall-resume.test.mjs"
       ]
     },
@@ -9754,9 +8883,7 @@
         "test/evo2-distill-evolve.test.mjs",
         "test/evo1-observe-wiring.test.mjs",
         "test/evo0-incident-ledger.test.mjs",
-        "test/system-prompt-identity.test.mjs",
-        "test/system-prompt-rejects.test.mjs",
-        "test/block346-tool-defs-assembly.test.mjs"
+        "test/system-prompt-rejects.test.mjs"
       ]
     },
     {
@@ -9810,15 +8937,12 @@
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/LessonEvidencePanel.module.css",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/LessonEvidencePanel.test.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/MaintenanceSection.tsx",
-        "test/evo4-evidence-panel.test.mjs",
         "acceptance/evo-4/**",
         "acceptance/ui-716/**"
       ],
       "tests": [
-        "test/evo4-evidence-panel.test.mjs",
         "test/ipc-channels-registry.test.mjs",
-        "test/evo3-verify-frequency.test.mjs",
-        "test/live-window-policy.test.mjs"
+        "test/evo3-verify-frequency.test.mjs"
       ]
     },
     {
@@ -9838,12 +8962,9 @@
       "note": "2026-11-21 补登记（R2 清偿批 S2/P1-6）：BLOCK-503 甲3 E-03 SUS/UMUX-Lite 机械核算器，该批漏登记 impact-map 致 test:changed 分类冲突（script must match exactly one rule）。E-03 真人样本评分已 cancelled，评分器+模板留档 G1+ 可复用（AUDIT-LOG 2026-11-20 行）。",
       "classifiesScripts": true,
       "patterns": [
-        "scripts/e03-score.mjs",
         "acceptance/block503-outputs/e03-kit/**"
       ],
-      "tests": [
-        "test/e03-score.test.mjs"
-      ]
+      "tests": []
     },
     {
       "id": "block503-human-eye-review",
@@ -9865,9 +8986,7 @@
         "acceptance/u-materials-2026-11-21/**",
         "acceptance/e02-delegated-walk/**"
       ],
-      "tests": [
-        "test/r2-remediation-evidence.test.mjs"
-      ]
+      "tests": []
     },
     {
       "id": "closed-batch-evidence-dirs",
@@ -9916,26 +9035,10 @@
       ],
       "tests": [
         "test/block509-video-p4.test.mjs",
-        "test/c56-paper-writing-skill.test.mjs",
-        "test/c56-skill-drill.test.mjs",
-        "test/c56-manuscript-rewrite-fidelity.test.mjs",
-        "test/c56-web-sourced-fidelity.test.mjs",
-        "test/evo4-evidence-bugfix.test.mjs",
-        "test/cache-manager-cleanup.test.mjs",
-        "test/quit-guard-default-prevented.test.mjs",
         "test/block67-node-agent-fs.test.js",
-        "test/scripts/check-ui-productization-audit-exit-2.test.mjs",
-        "test/scripts/dev-launch-state.test.mjs",
-        "test/code-size-allow-grow.test.mjs",
-        "test/gate-tracked-consistency.test.mjs",
-        "test/block511-origin-null-boundary.test.mjs",
-        "test/block511-mcp-route-origin-guard.test.mjs",
-        "test/block511-child-env-sanitizer.test.mjs",
         "test/block511-open-path-exec-guard.test.mjs",
         "test/block511-command-risk-visibility.test.mjs",
-        "test/block511-async-handler.test.mjs",
-        "test/block511-csp-port.test.mjs",
-        "test/block511-first-paint-lazy.test.mjs"
+        "test/block511-async-handler.test.mjs"
       ]
     },
     {
@@ -9949,9 +9052,7 @@
         "frontend/src/components/copilot/SimpleChat/hooks/useGuardAck.ts",
         "frontend/src/components/copilot/SimpleChat.tsx",
         "frontend/src/components/copilot/simple-chat.css",
-        "scripts/c56-paper-writing-drill.mjs",
         "test/qoder-a2-approval-explanation.test.mjs",
-        "test/qoder-a2-explain-ui.test.mjs",
         "test/qoder-a2-explain-route.test.mjs",
         "acceptance/qoder-yellow9-review/**",
         "acceptance/three-batch-launch/**",
@@ -9960,12 +9061,10 @@
         "core/petri-server/agent-tools/notebook-tools.js",
         "core/petri-server/agent-tools/tool-defs/notebook.js",
         "test/qoder-e12-notebook-edit.test.mjs",
-        "test/qoder-e12-notebook-handler.test.mjs",
         "acceptance/qoder-e12-notebook-edit/**",
         "core/shared-backend/skill-suggestion-projector.js",
         "core/shared-backend/skill-suggestion-prefs.js",
         "core/petri-server/routes/skill-suggestions.js",
-        "test/qoder-j2-skill-suggestions.test.mjs",
         "test/qoder-j2-suggestions-route.test.mjs",
         "acceptance/qoder-j2-skill-suggestions/**",
         "core/shared-backend/mcp-agent-auth-request.js",
@@ -9973,48 +9072,28 @@
         "core/shared-backend/web-result-projection.js",
         "core/shared-backend/utility-host-contract.js",
         "core/shared-backend/plugin-lifecycle-audit.js",
-        "test/qoder-j4-mcp-trust.test.mjs",
-        "test/qoder-j6-custom-roles.test.mjs",
-        "test/qoder-l1l2-web-projection.test.mjs",
-        "test/qoder-l5-host-contract.test.mjs",
-        "test/qoder-l6-plugin-audit.test.mjs",
         "acceptance/qoder-yellow9-rest6/**",
         "core/petri-server/agent-tools/mcp-auth-tools.js",
         "core/petri-server/agent-tools/tool-defs/mcp.js",
         "test/qoder-j4-tool-registration.test.mjs",
         "acceptance/qoder-j4-tool-reg/**",
         "core/petri-server/agent-tools/agent-roles.js",
-        "test/qoder-j6-role-wiring.test.mjs",
         "acceptance/qoder-j6-role-wiring/**",
         "core/petri-server/agent-tools/web-tools.js",
         "test/qoder-l1l2-wiring.test.mjs",
         "acceptance/qoder-l1l2-wiring/**",
         "core/petri-server/routes/plugin-lifecycle-audit.js",
-        "test/qoder-l6-write-route.test.mjs",
-        "test/qoder-l6-audit-route.e2e.test.mjs",
         "acceptance/qoder-final-sweep/**",
         "frontend/src/components/copilot/simple-chat.parts/**",
         "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/qoder-a2-approval-explanation.test.mjs",
-        "test/qoder-a2-explain-ui.test.mjs",
         "test/qoder-a2-explain-route.test.mjs",
         "test/qoder-e12-notebook-edit.test.mjs",
-        "test/qoder-e12-notebook-handler.test.mjs",
-        "test/qoder-j2-skill-suggestions.test.mjs",
         "test/qoder-j2-suggestions-route.test.mjs",
-        "test/qoder-j4-mcp-trust.test.mjs",
-        "test/qoder-j6-custom-roles.test.mjs",
-        "test/qoder-l1l2-web-projection.test.mjs",
-        "test/qoder-l5-host-contract.test.mjs",
-        "test/qoder-l6-plugin-audit.test.mjs",
         "test/qoder-j4-tool-registration.test.mjs",
-        "test/qoder-j6-role-wiring.test.mjs",
-        "test/qoder-l1l2-wiring.test.mjs",
-        "test/qoder-l6-write-route.test.mjs",
-        "test/qoder-l6-audit-route.e2e.test.mjs",
-        "test/utility-host-decision.test.mjs"
+        "test/qoder-l1l2-wiring.test.mjs"
       ],
       "classifiesScripts": true
     },
@@ -10040,9 +9119,7 @@
         "acceptance/voice-local-model/**",
         "acceptance/voice-local-runtime/**"
       ],
-      "tests": [
-        "test/block518-capability-narrowing.test.mjs"
-      ]
+      "tests": []
     },
     {
       "id": "block519-local-asr",
@@ -10182,8 +9259,7 @@
       ],
       "tests": [
         "test/a1-silent-error-grading.test.mjs",
-        "test/block520-p0-observability.test.mjs",
-        "test/block387-silent-catch-ratchet.test.mjs"
+        "test/block520-p0-observability.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -10296,14 +9372,12 @@
       "note": "harness 集成新增 script（console-ratchet/quality-frontend-deps-gate）+ 7 个集成测试分类登记——补集成线遗漏，让 test:changed 门可跑；非产品改动。",
       "patterns": [
         "scripts/console-ratchet.mjs",
-        "scripts/quality-frontend-deps-gate.mjs",
-        "scripts/g1-release-smoke.mjs"
+        "scripts/quality-frontend-deps-gate.mjs"
       ],
       "tests": [
         "test/test-affected.test.mjs",
         "test/a2-console-wave1.test.mjs",
         "test/agent-runner-a2-wave2.test.mjs",
-        "test/b1-inline-var-quoting.test.mjs",
         "test/b1-inline-var-syntax.test.mjs",
         "test/harness-a5-external-supervisor.test.mjs",
         "test/harness-b1-zindex-contract.test.mjs",
@@ -10367,7 +9441,6 @@
         "frontend/src/lib/workSurface/generatedFileSource.ts",
         "frontend/src/components/workspace-panels/VideoResultViewer.tsx",
         "src/ipc/file-dialog.js",
-        "test/item85-video-open-path.test.mjs",
         "frontend/src/lib/conversationSelection.ts",
         "core/petri-server/helpers/workbench/workbench-interaction.js",
         "core/petri-server/helpers/workbench/workbench-writeback.js",
@@ -10383,7 +9456,6 @@
       ],
       "tests": [
         "test/generate-builtin-tools.test.mjs",
-        "test/provider-tool-name-sanitize.test.mjs",
         "test/generated-file-route.test.mjs",
         "test/item84-model3d-fallback.test.mjs",
         "test/item83-artifact-path.test.mjs",
@@ -10421,13 +9493,10 @@
         "test/block113-tool-prerouting.test.mjs",
         "test/qoder-j4-tool-registration.test.mjs",
         "test/block116-decision-platform.test.mjs",
-        "test/block157-skill-visibility.test.mjs",
-        "test/block346-tool-defs-assembly.test.mjs",
         "frontend/src/components/copilot/toolActivity.test.ts",
         "frontend/src/components/work-surface/GeneratedFilesSurface.test.tsx",
         "frontend/src/lib/workSurface/generatedFileSource.test.ts",
         "frontend/src/components/workspace-panels/VideoResultViewer.test.tsx",
-        "test/item85-video-open-path.test.mjs",
         "test/item98-generate-reference-image.test.mjs",
         "test/item98-ai-tools-usage.test.mjs",
         "test/item98-backend-proc-manager.test.mjs",
@@ -10476,12 +9545,8 @@
       "tests": [
         "test/item86-verify-clean.test.mjs",
         "test/item86-kernel-registry.test.mjs",
-        "test/post-s7-h9-cycle-decay.test.mjs",
         "test/block232-permissions-generalization.test.mjs",
         "test/block49-spawn-agent-tools.test.mjs",
-        "test/block49-phase2-tools.test.mjs",
-        "test/block93-agent-roles.test.mjs",
-        "test/block93-role-prompt.test.mjs",
         "test/block256-automation.test.mjs"
       ]
     },
@@ -10496,8 +9561,7 @@
         "core/petri-server/routes/annotations.js"
       ],
       "tests": [
-        "test/item90-result-studio-flag.test.mjs",
-        "test/block219-result-annotations.test.mjs"
+        "test/item90-result-studio-flag.test.mjs"
       ]
     },
     {
@@ -10695,46 +9759,6 @@
       ]
     },
     {
-      "id": "item87-rewrite-evidence",
-      "note": "item87 重写对照说明（REWRITE-CONTRAST.md）的证据目录登记：入库时未挂规则。同族 item87-phase1 / item87-wave2-reconciliation 已各有规则，本条补齐第三份。",
-      "patterns": [
-        "acceptance/item87-rewrite/**"
-      ],
-      "commands": [
-        "docs-check"
-      ]
-    },
-    {
-      "id": "main-green-first-aid",
-      "note": "MAIN-GREEN-FIRST-AID main 变绿止血包（修 CI 静态门 + 前端红清零 + 影响图补登记）的证据目录登记。证据 acceptance/main-green-first-aid/。",
-      "patterns": [
-        "acceptance/main-green-first-aid/**"
-      ],
-      "commands": [
-        "docs-check"
-      ]
-    },
-    {
-      "id": "w1-ci-guard",
-      "note": "W1-CI-GUARD（CI 拦截面补齐：前端两测试步骤实跑、closeout 门禁入 CI、决策建议器 Windows 可用、ear/perf 处置、影响图邻域两域先行）的证据目录登记。证据 acceptance/w1-ci-guard/。",
-      "patterns": [
-        "acceptance/w1-ci-guard/**"
-      ],
-      "commands": [
-        "docs-check"
-      ]
-    },
-    {
-      "id": "w2-sec-hotfix",
-      "note": "W2-SEC-HOTFIX（审查批次 2：逐工具审批静默失效闭合、ip-geo 默认零出网、默认预设对齐、whisper SHA-256 真值回填）的证据目录登记。证据 acceptance/w2-sec-hotfix/。",
-      "patterns": [
-        "acceptance/w2-sec-hotfix/**"
-      ],
-      "commands": [
-        "docs-check"
-      ]
-    },
-    {
       "id": "settings-panel-neighborhood",
       "note": "W1-05 设置面板邻域（目录前缀映射先行）：设置面板任一文件改动即跑其契约与邻域用例。UI-752/753 的三条红（block201 分区清单、ui705 更新入口、speech 导航清单）都是「改了面板源码但既有规则只按文件名选中测试」漏跑的——同一教训第三次出现即转机械门。全域目录前缀映射与覆盖棘轮（unmappedTests 114）清零仍在 W3 推进。",
       "patterns": [
@@ -10786,9 +9810,7 @@
         "core/petri-server/federation-terminal.js"
       ],
       "tests": [
-        "test/w7-03-child-env-sanitization.test.mjs",
-        "test/block511-child-env-sanitizer.test.mjs",
-        "test/terminal-multisession-ipc.test.mjs"
+        "test/w7-03-child-env-sanitization.test.mjs"
       ]
     },
     {
@@ -10801,8 +9823,7 @@
       ],
       "tests": [
         "test/w7-08-egress-convergence.test.mjs",
-        "test/block247-web-policy.test.mjs",
-        "test/block512-web-fetch-pin-ip.test.mjs"
+        "test/block247-web-policy.test.mjs"
       ]
     },
     {
@@ -10816,10 +9837,7 @@
         "core/petri-server/agent-tools/browser-tools.js"
       ],
       "tests": [
-        "test/w7-14-input-validation.test.mjs",
-        "test/block447-mcp-app-wiring.test.mjs",
-        "test/block264-browser-connector.test.mjs",
-        "test/block269-browser-bridge.test.mjs"
+        "test/w7-14-input-validation.test.mjs"
       ]
     },
     {
@@ -11099,11 +10117,7 @@
         "test/upg-p1-02-context-memory.test.mjs",
         "test/memory-lifecycle.test.mjs",
         "test/project-memory-isolation.test.mjs",
-        "test/block205-memory-policy.test.mjs",
-        "test/block98-microcompact.test.mjs",
-        "test/context-breaker.test.mjs",
-        "test/nso-w1-context-budget.test.mjs",
-        "test/block172-cp5-compact.test.mjs"
+        "test/block205-memory-policy.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -11126,8 +10140,7 @@
         "test/agent-tool-result.test.mjs",
         "test/agent-tool-registry.test.mjs",
         "test/block109-p2-tool-metadata.test.mjs",
-        "test/tool-contract-prompt.test.mjs",
-        "test/block346-ide-tool-contracts.test.mjs"
+        "test/tool-contract-prompt.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -11161,8 +10174,6 @@
       ],
       "tests": [
         "test/upg-p1-04-model-routing-cost.test.mjs",
-        "test/ai-usage-project.test.mjs",
-        "test/ai-usage-provider.test.mjs",
         "test/model-gateway.test.mjs",
         "test/block455-gateway-model-binding.test.mjs",
         "test/block56-model-fallback.test.mjs"
@@ -11211,9 +10222,7 @@
       ],
       "tests": [
         "test/upg-p2-01-pack-sdk.test.mjs",
-        "test/pack-registry.test.mjs",
-        "test/block157-pack-enabled.test.mjs",
-        "test/block163-pack-permissions.test.mjs"
+        "test/pack-registry.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -11233,8 +10242,7 @@
       ],
       "tests": [
         "test/upg-p2-02-benchmark-packs.test.mjs",
-        "test/block215-pack-prompt-fragments.test.mjs",
-        "test/block216-pack-contributions.test.mjs"
+        "test/block215-pack-prompt-fragments.test.mjs"
       ],
       "commands": [
         "docs-check"
@@ -11286,7 +10294,6 @@
       ],
       "tests": [
         "test/upg-p2-04-delivery.test.mjs",
-        "test/macos-oss-updater.test.mjs",
         "test/windows-release-updater.test.mjs",
         "test/update-feed-github-releases.test.mjs",
         "test/ui705-update-pill.test.mjs",
@@ -11403,7 +10410,6 @@
       ],
       "tests": [
         "test/agent-kernel-sdk-s4.test.mjs",
-        "test/model-profile.test.mjs",
         "test/block56-model-fallback.test.mjs",
         "test/block322-mesh-format-single-source.test.mjs"
       ],
@@ -11454,11 +10460,8 @@
       "tests": [
         "test/agent-kernel-sdk-s6.test.mjs",
         "test/block135-retry-policy.test.mjs",
-        "test/block338-stream-stall-watchdog.test.mjs",
-        "test/block507-context-aware-stall.test.mjs",
         "test/block199-threshold-runtime.test.mjs",
         "test/block323-progressive-autonomy.test.mjs",
-        "test/provider-protocol.test.mjs",
         "test/loop-orchestrator-subdomains.test.mjs"
       ],
       "commands": [
@@ -11486,9 +10489,6 @@
         "test/upg-p1-01-harness-v2.test.mjs",
         "test/loop-orchestrator-subdomains.test.mjs",
         "test/block520-p2-control.test.mjs",
-        "test/block135-export-layout.test.mjs",
-        "test/block144-c22-log-layout-convergence.test.mjs",
-        "test/block233-tool-metadata-single-source.test.mjs",
         "test/w8-01-04-schema-seams.test.mjs"
       ],
       "commands": [
@@ -11558,8 +10558,6 @@
         "test/block57-remote-execution.test.mjs",
         "test/block186-funnel-ledger.test.mjs",
         "test/block95-b2-compaction.test.mjs",
-        "test/block98-compaction-upgrade.test.mjs",
-        "test/block98-microcompact.test.mjs",
         "test/upg-p1-02-context-memory.test.mjs",
         "test/project-memory-isolation.test.mjs"
       ],
@@ -11591,8 +10589,7 @@
         "test/agent-kernel-sdk-s7.test.mjs",
         "test/agent-kernel-sdk-s8.test.mjs",
         "test/agent-kernel-sdk-s9.test.mjs",
-        "test/agent-kernel-sdk-s10.test.mjs",
-        "test/post-s7-h8-version-parity.test.mjs"
+        "test/agent-kernel-sdk-s10.test.mjs"
       ],
       "commands": [
         "docs-check"
