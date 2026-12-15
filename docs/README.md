@@ -97,8 +97,6 @@
 ## 长期核心指引
 
 8. [`block-6-ui-158-ui-159-verification-plan.md`](./block-6-ui-158-ui-159-verification-plan.md)
-9. [`block-7-ui-161-verification-plan.md`](./block-7-ui-161-verification-plan.md)
-10. [`block-8-ui-132-verification-plan.md`](./block-8-ui-132-verification-plan.md)
 76. [`g0-living-foundation-plan.md`](./g0-living-foundation-plan.md) — 当前永久 G0 可信基础层主线；LF12 原始核心资格保持 maintained，Result Studio 产品支持声明暂停，P7 deferred。
 77. [`g0-lf12-baseline-qualification-plan.md`](./g0-lf12-baseline-qualification-plan.md) — 已完成的 G0 Baseline v1 资格认证、证据边界与永久维护契约。
 78. [`g0-scientific-data-contract-plan.md`](./g0-scientific-data-contract-plan.md) — SDC-0 / SDC-1-A / SDC-1 / SDC-2 已完成；SDC-3～SDC-7 deferred。
@@ -108,7 +106,6 @@
 
     - [`block-9-1-main-js-split-closeout.md`](./block-9-1-main-js-split-closeout.md) — 2026-08-17 BLOCK-9.1 main.js 拆分 5 PHASE 全部落地（2450 → 1066 行 = -1384 行 / -56.5%）；12 个 src/ipc/ + 2 个 src/main/ 共享层；4 治理门 GREEN；不外推
 85. [`agent-workbench-enhancement-plan.md`](./agent-workbench-enhancement-plan.md) — Agent Workbench 增强计划（参考文档，已登记）。
-86. [`agent-workbench-p1-a5-verification-2026-08-15.md`](./agent-workbench-p1-a5-verification-2026-08-15.md)
 
     - [`block-10-audit-closeout.md`](./block-10-audit-closeout.md) — 2026-08-18 BLOCK-10-AUDIT-CLOSEOUT 收口报告 v1.0 / 11 节；8 主 commits + 3 PHASE 4 closeout commits；13 项已修复（C-001/C-002/S-001\~S-007/PR-001/OB-004/OB-005 partial/PL-001）+ 12 项不外推；4 治理门 GREEN / 31 tests / 0 新依赖；DOC-REGISTRY `active → completed` + 8 linkedCommits
 

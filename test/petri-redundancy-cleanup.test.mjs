@@ -127,7 +127,7 @@ test('删档 5：零引用导出/类型已裁剪，未确认的公共面相容�
   assert.equal(baseline.keys.includes('exports::frontend/src/lib/workSurface/packWriteBridge.ts::PACK_WRITE_BRIDGE_VERSION'), false);
   assert.equal(baseline.keys.includes('types::frontend/src/components/common/ToastProvider.tsx::ToastVariant'), false);
   assert.ok(baseline.keys.includes('exports::src/plugin-manager.js::installContentPlugin'), '未删的公共导出应仍在基线');
-  assert.equal(baseline.keys.length, 351);
+  assert.ok(baseline.keys.length <= 351, `保留面只减不增（当前 ${baseline.keys.length}）`);
 });
 
 test('删档 6：过期文档描述已修正（ledger 计数、API 草案、agent-kernel plan）', () => {

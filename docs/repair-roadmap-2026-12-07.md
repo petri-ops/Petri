@@ -278,6 +278,7 @@
 - W10-11【治理·2026-12-09 已收口】6 个 live/fixture html 按 provenance 归档到 acceptance 对应证据目录（frontend 只剩 index.html）；icons-legacy-backup/ 保留（HK-01-2 活测试守卫「备份留档可一键回退」，非遗留物）；model3d/ 拆分——runs/(22)+bom/(4) 运行时产物出库+gitignore（延续 b4c2b26b8 先例），2 个 .scene3d.json 是 block-322 有意入库素材保留。净 −1019 行。证据=acceptance/w10-product-slice/w10-11-LEDGER.md。
 - W10-11 追记【治理·2026-12-15 清理】icons-legacy-backup/ 20 文件移出仓库冷存至 `../Petri-legacy-artifacts/icons-legacy-backup/`（仍可拷回一键回退）；HK-01-2 改为断言仓库内不再保留。证据=acceptance/w10-product-slice/w10-11-LEDGER.md 追记。
 - W10-11 追记（二批·2026-12-15）：static/img 零引用站点图 31 文件出库并删除 Vite publicDir 覆盖；test/fixtures 退役流程孤儿夹具 7 文件出库；platform-branch-freeze 基线收缩 3 条已删测试残留。证据=acceptance/w10-product-slice/w10-11-LEDGER.md 追记。
+- W10-11 追记（三批·2026-12-15 深度清理）：本地 ignored 垃圾（.build/缓存/本地日志）清出；95 个旧 flow + 214 个过时脚本（另 23 个 archive）+ 197 个未登记旧审计文件 + 294 篇已收口/被取代文档 + 165 个旧 acceptance 目录移出，registry/基线/readings 同步收缩；定向 133/133 + 门禁全绿。证据=acceptance/w10-product-slice/w10-11-LEDGER.md 追记。
 
 ### W11 验证债（S × 若干）
 

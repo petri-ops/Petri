@@ -32,6 +32,12 @@ owner 授权清理后，20 文件整体移出仓库至 `../Petri-legacy-artifact
 - `static/img/` 31 文件（网站/PWA 占位图，零消费：`index.html` 无 favicon/manifest 链接，运行时代码/测试零引用）移出至 `../Petri-legacy-artifacts/static/img/`；`frontend/vite.config.ts` 删除 `publicDir` 覆盖，impact-map `brand-binary-assets` 收缩为 `icons/**`。
 - `test/fixtures/sdc/` 6 文件与 `test/fixtures/neutral-plugins/sample-metrics/demo-data/wide-matrix.csv`（UI-450 退役 SDC1/data-profiler 流程遗留、全仓零引用）移出至 `../Petri-legacy-artifacts/test-fixtures/`；`test/platform-branch-freeze.test.mjs` BASELINE 删除 3 条已删测试残留。
 
+## 追记（2026-12-15）：全仓目录系统清理（含隐藏文件）
+
+- 本地运行时垃圾：删除 `sidecars/computer-use/.build`（131M，可由构建脚本重建，保留 `bin/`）、`frontend/tsconfig.tsbuildinfo` 与 `.petri-dev-user-data` 缓存；`.petri`、`.workbuddy`、`core/petri-server/petri.db` 与 acceptance 内 88 项被忽略本地日志/产物移至 `../Petri-legacy-artifacts/local-runtime/`。
+- 过时测试脚本：删除 95 个旧 dev-verify flow、从根不可达/仅历史引用的 214 个一次性脚本与 `scripts/archive/` 23 个归档脚本；同步收缩 `test/knip-baseline.json`、`test/flow-env-trap-baseline.json` 与 impact-map 失效条目。
+- 过时记录：删除 docs/archive 197 个未登记旧审计文件、294 篇已完成/被取代工作包/审计/计划文档（registry 717→423，coverage 重算）、165 个无活跃引用的旧 acceptance 目录（392 文件，保留 2026-12-15 当期证据）；`docs/post-k7-readings-single-source.json` 同步重生成。
+
 ## 验证
 
 - docs:check / ui:audit:check PASS；inbound 引用面核清（html 无代码引用；icons-backup 有活守卫测试；model3d 运行时写入目标是用户工作区非仓库）

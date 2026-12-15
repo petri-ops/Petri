@@ -141,8 +141,8 @@ test('L0-1 解除负测：入册 / knip entry 收窄 / 环消亡三类「改进�
   // ① 巨型文件入册（L0-7 实际执行：size 台账扩面）
   const registered = tamper({ archDebt: { ...truth.archDebt, loopOrchestratorInManifest: true, sizeFiles: truth.archDebt.sizeFiles + 43 } });
   assert.equal(registered.ok, true, registered.issues.join(' / '));
-  // ② knip entry 收窄 + 保留面下降（L5-4 实际执行）
-  const narrowed = tamper({ archDebt: { ...truth.archDebt, knipFullEntryInWorkspace: false, knipKeys: 300 } });
+  // ② knip entry 收窄 + 保留面下降（L5-4 实际执行）；改进值相对活源上限-1（不硬编码历史读数）
+  const narrowed = tamper({ archDebt: { ...truth.archDebt, knipFullEntryInWorkspace: false, knipKeys: Math.max(0, truth.ratchets.knipKeysCeiling - 1) } });
   assert.equal(narrowed.ok, true, narrowed.issues.join(' / '));
   // ③ 存量环消亡（L5-6 目标）——相对活源上限只减（上限为 0 时即归零），仍属改进不判红
   const decayed = tamper({ archDebt: { ...truth.archDebt, cycles: Math.max(0, truth.ratchets.cyclesCeiling - 1) } });
