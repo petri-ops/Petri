@@ -20,6 +20,7 @@
 | G-13 | db 耦合 run-persistence / policy-observation-store | 宿主 adapter | S6 改为 kernel-adapters 工厂（注入 db/logError 等），旧路径薄宿主 binder（惰性注入 db）；行为/锚点回归通过 | ✅ S6 已收口 |
 | G-14 | route/decision 耦合 tool-router | 宿主 adapter | S6 改为 kernel-adapters 工厂（注入 askDecision/thresholdForPoint/getPointRuntime/env），旧路径薄 binder 保持 env/热调阈值行为 | ✅ S6 已收口 |
 | G-15 | 深层宿主组合模块（tools-executor、loop-orchestrator post-turn/harness-integration、agent-resilience、conversation-compaction、memory-vectors、approval host stores 等） | 宿主组合 | S7 已迁移 harness-integration/post-turn/result-files/job-provenance/tool-result-misc；其余见 G-16 | 部分收口（S7） |
-| G-16 | 剩余深层宿主模块：tools-executor 核心（966）+ active-job/job-run-finalizer/job-support/preflight/private-file-handlers/ssh-direct-cluster、agent-resilience、conversation-compaction、memory-vectors、approval/{permissions,guest-permissions,trust-policy,tool-approval-policy}、observability/incident-log 等 | 宿主组合 | 仍留宿主（db/routes/fs/network/prompt 深度组合）；下一批继续按工厂+binder 迁移 | 下一批 |
+| G-16 | 剩余深层宿主模块：tools-executor 核心（966）+ active-job/job-run-finalizer/job-support/preflight/private-file-handlers/ssh-direct-cluster、agent-resilience、conversation-compaction、memory-vectors、approval/{permissions,guest-permissions,trust-policy,tool-approval-policy}、observability/incident-log 等 | 宿主组合 | S8 已迁移 approval 策略/权限 4 模块 + incident-log + preflight；其余见 G-17 | 部分收口（S8） |
+| G-17 | 剩余深层宿主模块：tools-executor 核心（966）+ active-job/job-support/job-run-finalizer/private-file-handlers/ssh-direct-cluster、agent-resilience、conversation-compaction、memory-vectors、observability/{funnel-log,job-events} 等 | 宿主组合 | 仍留宿主（db/routes/fs/network/prompt 深度组合）；下一批继续 | 下一批 |
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

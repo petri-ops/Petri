@@ -11525,6 +11525,38 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "agent-kernel-sdk-s8",
+      "note": "KERNEL-SDK-S8 剩余深层宿主模块迁移：approval 策略/权限、incident-log、preflight 工厂化 + 宿主薄 binder；S8 Golden/证据。",
+      "patterns": [
+        "core/packages/kernel-adapters/approval/**",
+        "core/packages/kernel-adapters/observability/incident-log.js",
+        "core/packages/kernel-adapters/tools/preflight.js",
+        "scripts/agent-kernel-sdk-s8.mjs",
+        "test/agent-kernel-sdk-s8.test.mjs",
+        "acceptance/agent-kernel-sdk-s8/**",
+        "core/petri-server/helpers/approval/trust-policy.js",
+        "core/petri-server/helpers/approval/tool-approval-policy.js",
+        "core/petri-server/helpers/approval/permissions.js",
+        "core/petri-server/helpers/approval/guest-permissions.js",
+        "core/petri-server/helpers/observability/incident-log.js",
+        "core/petri-server/helpers/tools-executor/preflight.js"
+      ],
+      "tests": [
+        "test/agent-kernel-sdk-s8.test.mjs",
+        "test/block207-trust-policy.test.mjs",
+        "test/block244-tool-approval-policy.test.mjs",
+        "test/block232-permissions-generalization.test.mjs",
+        "test/upg-p2-03-learning-loop.test.mjs",
+        "test/evo1-observe-wiring.test.mjs",
+        "test/post-h9-k1-mainline.test.mjs",
+        "test/block337-governance-batch2.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

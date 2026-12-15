@@ -21,10 +21,10 @@
     "组学"
   ],
   "hits": {
+    "core/packages/kernel-adapters/approval/guest-permissions.js::single-cell": 1,
     "core/packages/kernel/policy/permissions-contract.js::single-cell": 3,
     "core/petri-server/agent-tools/agent-tool-policy.js::h5ad": 1,
     "core/petri-server/db/schema.js::single-cell": 2,
-    "core/petri-server/helpers/approval/guest-permissions.js::single-cell": 1,
     "core/shared-backend/capability-bundles.js::wgcna": 3,
     "core/shared-backend/project-modality.js::single-cell": 1
   },
@@ -42,7 +42,7 @@
       "reason": "存量 projects.modality 回填兼容值；schema 迁移裁决不迁移，改动需独立迁移。"
     },
     {
-      "key": "core/petri-server/helpers/approval/guest-permissions.js::single-cell",
+      "key": "core/packages/kernel-adapters/approval/guest-permissions.js::single-cell",
       "category": "legacy-permission-alias",
       "owner": "BLOCK-232",
       "reason": "guest 权限 legacy 别名，存量权限 JSON 零迁移兼容读取。"

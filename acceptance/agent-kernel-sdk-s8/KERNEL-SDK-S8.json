@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "kernel-sdk-s8-evidence",
+  "generatedAt": "2026-12-15T05:49:53.441Z",
+  "migrated": {
+    "trustPolicy": "core/packages/kernel-adapters/approval/trust-policy.js",
+    "toolApprovalPolicy": "core/packages/kernel-adapters/approval/tool-approval-policy.js",
+    "permissions": "core/packages/kernel-adapters/approval/permissions.js",
+    "guestPermissions": "core/packages/kernel-adapters/approval/guest-permissions.js",
+    "incidentLog": "core/packages/kernel-adapters/observability/incident-log.js",
+    "preflight": "core/packages/kernel-adapters/tools/preflight.js"
+  },
+  "boundary": {
+    "kernel": {
+      "root": "core/packages/kernel",
+      "filesScanned": 74,
+      "violations": [],
+      "ok": true
+    },
+    "adapters": {
+      "root": "core/packages/kernel-adapters",
+      "filesScanned": 27,
+      "violations": [],
+      "ok": true
+    }
+  },
+  "gates": {
+    "allPass": true,
+    "passed": 5,
+    "total": 5,
+    "failed": [],
+    "items": [
+      {
+        "name": "approval_policy_adapters",
+        "ok": true,
+        "detail": "trustWrite=true p1=untrusted tapWrite=true mode=ask"
+      },
+      {
+        "name": "permissions_guest_adapters",
+        "ok": true,
+        "detail": "guestDeny=true userAllow=true docs=true"
+      },
+      {
+        "name": "incident_log_adapter",
+        "ok": true,
+        "detail": "captured=1 failures=1 logged=1"
+      },
+      {
+        "name": "preflight_adapter",
+        "ok": true,
+        "detail": "zombie=111 binReady=true"
+      },
+      {
+        "name": "boundary_gates",
+        "ok": true,
+        "detail": "kernel=74 files/0 violations; adapters=27 files/0 violations"
+      }
+    ]
+  },
+  "remainingHostModules": [
+    "core/petri-server/helpers/tools-executor.js（966 行）与 tools-executor/{active-job,job-support,job-run-finalizer,private-file-handlers,ssh-direct-cluster}.js",
+    "core/petri-server/helpers/agent-resilience.js、conversation-compaction.js、memory/memory-vectors.js",
+    "core/petri-server/helpers/tools-executor/{tool-result-misc? 已迁}/其余深层 host store；observability/{funnel-log,job-events} 等"
+  ],
+  "honestGaps": [
+    "S8 迁移 approval 策略/权限、incident-log、preflight 共 6 模块；tools-executor 核心与 job-run-finalizer 等、agent-resilience/conversation-compaction/memory-vectors 等仍留宿主（下一批 G-17）。",
+    "G-03 Java Runtime、G-04 独立仓/npm 发布、G-07 完整安装包重打、G-09 协议正式冻结、G-10 线上 Provider 保持外部/待 owner。"
+  ]
+}

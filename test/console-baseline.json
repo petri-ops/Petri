@@ -6,6 +6,8 @@
   "files": {
     "core/packages/kernel/memory/embedding-dim-guard.js": 1,
     "core/packages/kernel/task/tool-job-lifecycle-registry.js": 1,
+    "core/packages/kernel-adapters/approval/guest-permissions.js": 2,
+    "core/packages/kernel-adapters/approval/trust-policy.js": 1,
     "core/petri-server/agent-runner.js": 15,
     "core/petri-server/agent-tools/act-tools.js": 1,
     "core/petri-server/agent-tools/context-budget-step.js": 2,
@@ -24,9 +26,7 @@
     "core/petri-server/helpers/agent-resilience.js": 1,
     "core/petri-server/helpers/ai-usage.js": 4,
     "core/petri-server/helpers/approval/admin-gov.js": 2,
-    "core/petri-server/helpers/approval/guest-permissions.js": 2,
     "core/petri-server/helpers/approval/mcp-env-crypto.js": 1,
-    "core/petri-server/helpers/approval/trust-policy.js": 1,
     "core/petri-server/helpers/automation/automation-runner.js": 1,
     "core/petri-server/helpers/config/data-retention.js": 1,
     "core/petri-server/helpers/conversation-compaction.js": 3,
