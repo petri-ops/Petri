@@ -2,7 +2,7 @@
 name: petri-css-theme
 description: Use when creating/modifying pages, components or styles; dark mode and theme tokens; reviewing CSS diffs. 新建页面/组件、写样式、暗色模式与 token、评审 CSS diff 时使用。
 ---
-> 归属（2026-12-15 H5 新结构）：**Petri 宿主专用** — Petri 海军蓝 token 阶梯与前端 CSS 门禁。
+归属（2026-12-15 H5 新结构）：Petri 宿主专用
 
 
 # Petri CSS 主题一致性（海军蓝家族）

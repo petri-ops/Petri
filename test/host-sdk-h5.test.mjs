@@ -210,7 +210,7 @@ test('H5 skills 归属盘点与过期文档清理：三分类标注 + 7 project 
     assert.ok(inventory.includes(`\`${skill}\``), `inventory 缺 skill ${skill}`);
     const source = read(`.agents/skills/${skill}/SKILL.md`);
     assert.ok(source.includes('归属（2026-12-15 H5 新结构）'), `${skill} 缺归属标注`);
-    assert.ok(source.includes('**Petri 宿主专用**') || source.includes('**共享**') || source.includes('**迁去内核仓**'), `${skill} 归属标签不合法`);
+    assert.ok(source.includes('Petri 宿主专用') || source.includes('共享') || source.includes('迁去内核仓'), `${skill} 归属标签不合法`);
     for (const bridge of ['.claude/skills', '.codebuddy/skills']) {
       const linkPath = path.join(ROOT, bridge, skill);
       assert.equal(fs.lstatSync(linkPath).isSymbolicLink(), true, `${bridge}/${skill} 必须是符号链接`);

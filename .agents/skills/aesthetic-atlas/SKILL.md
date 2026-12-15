@@ -2,7 +2,7 @@
 name: aesthetic-atlas
 description: Cross-disciplinary aesthetics atlas turning visual choices into checkable UI rules (color, form, composition, rhythm, identity). Not for non-visual work.
 ---
-> 归属（2026-12-15 H5 新结构）：**共享** — 跨产品视觉原则；Petri Desktop 的设计章程/token 约束作为宿主覆盖，技能本体可复用于内核仓/其他宿主。
+归属（2026-12-15 H5 新结构）：共享
 
 
 # Aesthetic Atlas — 全艺术门类审美图谱
