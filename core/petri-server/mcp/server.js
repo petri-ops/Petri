@@ -31,6 +31,8 @@
 
 'use strict';
 
+const { truncate } = require('../../packages/kernel/lib/truncate');
+
 const path = require('path');
 const fs = require('fs');
 
@@ -278,7 +280,7 @@ function convertToMcpContent(result) {
           summary = JSON.parse(block.text);
         } catch {
           // 非 JSON 文本，直接透传
-          blocks.push({ type: 'text', text: truncate(block.text, MAX_TEXT_LEN) });
+          blocks.push({ type: 'text', text: truncate(block.text, MAX_TEXT_LEN, '\n... (已截断)') });
           continue;
         }
 
@@ -355,11 +357,11 @@ function buildTextSummary(summary) {
   if (summary.stdout) {
     lines.push('### 日志尾部');
     lines.push('```');
-    lines.push(truncate(summary.stdout, 2000));
+    lines.push(truncate(summary.stdout, 2000, '\n... (已截断)'));
     lines.push('```');
   }
 
-  return truncate(lines.join('\n'), MAX_TEXT_LEN);
+  return truncate(lines.join('\n'), MAX_TEXT_LEN, '\n... (已截断)');
 }
 
 /**
@@ -451,7 +453,7 @@ function extractCsvPreviews(summary) {
     const preview = lines.join('\n');
     blocks.push({
       type: 'text',
-      text: `### ${csv.label} (前 50 行)\n\`\`\`csv\n${truncate(preview, 3000)}\n\`\`\``,
+      text: `### ${csv.label} (前 50 行)\n\`\`\`csv\n${truncate(preview, 3000, '\n... (已截断)')}\n\`\`\``,
     });
   }
 
@@ -459,14 +461,6 @@ function extractCsvPreviews(summary) {
 }
 
 // ─── 工具函数 ────────────────────────────────────────────────
-
-/**
- * 截断文本到指定长度，末尾加省略号。
- */
-function truncate(text, maxLen) {
-  if (!text || text.length <= maxLen) return text;
-  return text.slice(0, maxLen) + '\n... (已截断)';
-}
 
 // ─── 启动 ────────────────────────────────────────────────────
 

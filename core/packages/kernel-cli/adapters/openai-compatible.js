@@ -150,6 +150,4 @@ function createOpenAICompatibleProvider({
 
 module.exports = {
   createOpenAICompatibleProvider,
-  normalizeKernelMessages,
-  normalizeOpenAITools,
 };

@@ -1,5 +1,7 @@
 'use strict';
 
+const { truncate } = require('../lib/truncate');
+
 /**
  * Loop Checkpoint, ContextEnvelope, BudgetPolicy, and SessionStageView — HLE-5.
  *
@@ -802,11 +804,6 @@ function sanitizeRepairAttempt(attempt) {
   });
 }
 
-function truncate(str, maxLen) {
-  if (!str || str.length <= maxLen) return str;
-  return str.slice(0, maxLen) + '…';
-}
-
 // ---------------------------------------------------------------------------
 // Utilities
 // ---------------------------------------------------------------------------
@@ -845,17 +842,10 @@ module.exports = {
   buildIterationCheckpoint,
   deriveCheckpointId,
   buildLoopContextEnvelope,
-  buildEmptyEnvelope,
   computeUnresolvedGaps,
   computeNextCandidateActions,
-  collectFailureHistory,
-  deriveEnvelopeId,
-  buildRecoveryHint,
   projectBudget,
-  buildBudgetAdvice,
   buildSessionStageView,
   buildExpandedSessionStageView,
-  buildDefaultStageView,
   mergeCostSnapshot,
-  DEFAULT_BUDGET_LIMITS,
 };

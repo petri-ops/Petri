@@ -20,7 +20,6 @@ try { redactSensitiveValue = require('../../kernel/lib/redaction.js').redactSens
 const path = require('path');
 
 const MAX_RECORD_BYTES_DEFAULT = 8 * 1024 * 1024; // 8MB
-const MAX_FRAMES_DEFAULT = 2000;
 const { MAX_ASSET_BYTES } = require('../../kernel/lib/budget-constants.js');
 const MAX_FILE_BYTES_DEFAULT = MAX_ASSET_BYTES; // L3-6（L-23）：单源收编
 const UNATTRIBUTED = 'unattributed';
@@ -309,11 +308,8 @@ function readLastRecord(conversationId, options = {}) {
 
 module.exports = {
   createIoTranscriptSink,
-  normalizeResponse,
-  applyTruncation,
   readLastRecord,
   safeIdPart,
-  UNATTRIBUTED,
-  MAX_RECORD_BYTES_DEFAULT,
-  MAX_FRAMES_DEFAULT,
+  normalizeResponse,
+  applyTruncation,
 };

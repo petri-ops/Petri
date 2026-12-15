@@ -77,3 +77,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T06:39:11.221Z -->
 最后更新：2026-12-15（✅ **KERNEL-SDK-S4 二批内核抽取 收口（用户「继续」）**：`core/packages/kernel/{model,policy,agent,memory,task,lib}` + `loop/result-cards` 共 30 文件/3,022 行迁入内核（旧路径 30 个 ≤4 行薄 shim 同源断言）；`stream-stall-watchdog`/`tool-retry-policy` 因 `process.env` 耦合留宿主；边界门禁 70 文件 0 违规；S4 HK-01 5/5、Golden 6/6、相关回归 329/329；缺口台账 `acceptance/agent-kernel-sdk-s4/GAP-DISPOSITION.md`（G-02/G-05/G-06 排入 S5；G-03/G-04/G-07/G-09/G-10 保持外部/待 owner）；0 新依赖；下一包 S5。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T06:52:36.486Z -->
+最后更新：2026-12-15（✅ **KERNEL-SDK-S5 缺口补强 收口（S0–S5 全部收口）**：G-02 `kernel-cli/adapters/openai-compatible.js` 参考 adapter（请求/响应/usage/结构化错误不回显 key；注入 fetch 单测+runtime 集成 19/7 tokens；CLI --provider 缺配置 provider_config_missing）；G-06 `kernel/orchestration/planner.js`（planTaskOrchestration JSON 提取+validateOrchestrationSpec，invalid_plan/invalid_plan_payload/duplicate_subtask_id）+ CLI --auto-plan（parallel 1 subtask → echo:echo hello）；G-05 `scripts/kernel-packaged-layout-check.mjs` 模拟 Resources/core/packages 复制 79 文件加载 runtime completed；HK-01 5/5、Golden 6/6、边界 71 文件 0 违规、closeout 28/28；0 新依赖；剩余 G-03 Java Runtime/G-04 独立仓npm发布待owner/G-07 完整安装包重打/G-09 协议正式冻结/G-10 线上Provider 外部或待令；证据 `acceptance/agent-kernel-sdk-s5/`。G0 永久 maintained · G1 进行中（六序按令推进）。）

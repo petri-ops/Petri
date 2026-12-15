@@ -10,15 +10,14 @@ const {
 const FILES_BETA_HEADER = 'files-api-2025-04-14';
 const { AnthropicStreamAggregator, extractSseFrames } = require('../../kernel/model/stream-aggregate.js');
 
-const DEFAULT_BASE_URL = 'https://api.anthropic.com/v1';
+const { ANTHROPIC_DEFAULT_BASE_URL: DEFAULT_BASE_URL } = require('./provider-constants');
+const { resolveProviderEndpoint, resolveModelsOptions } = require('./provider-request');
 const DEFAULT_VERSION = '2023-06-01';
 const MODEL_LIST_TIMEOUT_MS = 10000;
 const MAX_MODEL_LIST_BYTES = 2 * 1024 * 1024;
 
 function endpointUrl(baseUrl, pathname) {
-  const url = new URL(baseUrl || DEFAULT_BASE_URL);
-  url.pathname = `${url.pathname.replace(/\/$/, '')}${pathname}`;
-  return url.toString();
+  return resolveProviderEndpoint(baseUrl, pathname, DEFAULT_BASE_URL).toString();
 }
 
 function requestHeaders(apiKey, options = {}) {
@@ -116,13 +115,14 @@ class AnthropicProvider {
 
   async listModels(apiKey, options = {}) {
     if (!apiKey) return { ok: false, models: [], message: 'Anthropic API key 未配置' };
+    const modelOptions = resolveModelsOptions(options, DEFAULT_BASE_URL);
     const controller = new AbortController();
-    const onAbort = () => controller.abort(options.signal && options.signal.reason);
-    if (options.signal && options.signal.aborted) onAbort();
-    else if (options.signal) options.signal.addEventListener('abort', onAbort, { once: true });
+    const onAbort = () => controller.abort(modelOptions.signal && modelOptions.signal.reason);
+    if (modelOptions.signal && modelOptions.signal.aborted) onAbort();
+    else if (modelOptions.signal) modelOptions.signal.addEventListener('abort', onAbort, { once: true });
     const timeout = setTimeout(() => controller.abort(), MODEL_LIST_TIMEOUT_MS);
     try {
-      const response = await fetch(endpointUrl(options.baseUrl, '/models'), {
+      const response = await fetch(endpointUrl(modelOptions.baseUrl, '/models'), {
         headers: requestHeaders(apiKey, options),
         signal: controller.signal,
       });
@@ -153,12 +153,12 @@ class AnthropicProvider {
         ok: false,
         models: [],
         message: error && error.name === 'AbortError'
-          ? (options.signal && options.signal.aborted ? 'Anthropic 模型列表请求已取消' : 'Anthropic 模型列表请求超时')
+          ? (modelOptions.signal && modelOptions.signal.aborted ? 'Anthropic 模型列表请求已取消' : 'Anthropic 模型列表请求超时')
           : error && error.message ? error.message : 'Anthropic 模型列表请求失败',
       };
     } finally {
       clearTimeout(timeout);
-      if (options.signal) options.signal.removeEventListener('abort', onAbort);
+      if (modelOptions.signal) modelOptions.signal.removeEventListener('abort', onAbort);
     }
   }
 
@@ -290,10 +290,11 @@ class AnthropicProvider {
 
   async healthCheck(apiKey, options = {}) {
     if (!apiKey) return false;
+    const modelOptions = resolveModelsOptions(options, DEFAULT_BASE_URL);
     try {
-      const response = await fetch(endpointUrl(options.baseUrl, '/models'), {
+      const response = await fetch(endpointUrl(modelOptions.baseUrl, '/models'), {
         headers: requestHeaders(apiKey, options),
-        signal: options.signal,
+        signal: modelOptions.signal,
       });
       return response.ok;
     } catch {

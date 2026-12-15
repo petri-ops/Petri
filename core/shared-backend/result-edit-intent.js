@@ -1,5 +1,7 @@
 'use strict';
 
+const { stableValue } = require('./canonical-json');
+
 const crypto = require('node:crypto');
 const { isAuthoritativeWorkflowPlan } = require('./result-workflow-graph');
 const { verifyExecutionProvenance } = require('./execution-provenance');
@@ -29,12 +31,6 @@ const WORKFLOW_FIELDS = new Set([
 
 function trimmed(value) {
   return typeof value === 'string' ? value.trim() : '';
-}
-
-function stableValue(value) {
-  if (Array.isArray(value)) return value.map(stableValue);
-  if (!value || typeof value !== 'object') return value;
-  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stableValue(value[key])]));
 }
 
 function digest(value) {

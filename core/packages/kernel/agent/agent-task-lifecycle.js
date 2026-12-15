@@ -27,14 +27,8 @@ function hasActiveAgentTaskOwner(taskId) {
   return taskId ? activeAgentTasks.has(String(taskId)) : false;
 }
 
-function activeAgentTaskCount() {
-  return activeAgentTasks.size;
-}
-
 module.exports = {
-  activeAgentTasks,
   registerAgentTaskOwner,
   unregisterAgentTaskOwner,
   hasActiveAgentTaskOwner,
-  activeAgentTaskCount,
 };

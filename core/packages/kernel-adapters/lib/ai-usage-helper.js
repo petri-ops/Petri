@@ -51,4 +51,8 @@ function estimateCostCNY(model, promptTokens, completionTokens, cacheReadTokens)
   }
 }
 
-module.exports = { configure, recordAiUsage, estimateCostCNY };
+function getRecordAiUsage() {
+  return recordAiUsage;
+}
+
+module.exports = { configure, recordAiUsage, getRecordAiUsage, estimateCostCNY };

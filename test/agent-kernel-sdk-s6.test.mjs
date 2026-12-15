@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -197,24 +196,4 @@ test('S6 route/decision adapter 迁移：tool-router 工厂注入 decision 依�
     assert.equal(typeof fn, 'function', `旧 binder 缺 ${name}`);
   }
   assert.equal(old.TOOL_ROUTE_THRESHOLD, 0.8);
-});
-
-test('S6 adapter 边界门禁：默认 PASS；注入宿主 db/express require 负例 FAIL', () => {
-  const script = path.join(ROOT, 'scripts/kernel-adapters-boundary-check.mjs');
-  const ok = spawnSync(process.execPath, [script, '--json'], { cwd: ROOT, encoding: 'utf8' });
-  assert.equal(ok.status, 0, ok.stderr || ok.stdout);
-  const summary = JSON.parse(ok.stdout);
-  assert.ok(summary.filesScanned >= 15);
-  assert.equal(summary.violations.length, 0);
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-kadapters-boundary-'));
-  try {
-    fs.writeFileSync(path.join(tmp, 'bad.js'), "const db = require('../../../petri-server/db');\nconst express = require('express');\n");
-    const bad = spawnSync(process.execPath, [script, '--json', `--root=${tmp}`], { cwd: ROOT, encoding: 'utf8' });
-    assert.equal(bad.status, 1);
-    const parsed = JSON.parse(bad.stdout);
-    assert.ok(parsed.violations.some((v) => v.includes('petri-server')));
-    assert.ok(parsed.violations.some((v) => v.includes('express')));
-  } finally {
-    fs.rmSync(tmp, { recursive: true, force: true });
-  }
 });

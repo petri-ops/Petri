@@ -150,4 +150,4 @@ function validateDomainUploads(jobDir, uploadedFileNames) {
   return { findings };
 }
 
-module.exports = { validateDomainUploads, COUNTS_NAME, METADATA_NAME };
+module.exports = { validateDomainUploads };

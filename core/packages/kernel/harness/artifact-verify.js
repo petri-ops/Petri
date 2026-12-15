@@ -239,10 +239,7 @@ function summarizeChecks(checks = [], limit = 2) {
 }
 
 module.exports = {
-  MUTATION_TOOLS,
   sha256Text,
-  resolveArtifactPath,
-  isMutationTool,
   capturePreImage,
   restorePreImage,
   verifyMutation,

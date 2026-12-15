@@ -133,7 +133,7 @@ try:
 finally:
     client.close()
 `;
-    const pyRun = spawnSync('python3', ['-c', script], { cwd: ROOT, encoding: 'utf8', timeout: 30000 });
+    const pyRun = spawnSync('python3', ['-c', script], { cwd: ROOT, encoding: 'utf8', timeout: 30000, env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
     assert.equal(pyRun.status, 0, pyRun.stderr || pyRun.stdout);
     const parsed = JSON.parse(pyRun.stdout.trim().split('\n').slice(-1)[0]);
     assert.equal(parsed.kernel, '@petri/kernel');

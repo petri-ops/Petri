@@ -214,10 +214,8 @@ function createKernelClient({ transport, protocolVersion = PROTOCOL_VERSION } = 
 
 module.exports = {
   PROTOCOL_KINDS,
-  protocolError,
   createRequest,
   parseMessage,
-  redactError,
   createResponse,
   createKernelServer,
   createInProcessTransport,

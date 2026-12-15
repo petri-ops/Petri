@@ -1,15 +1,11 @@
 'use strict';
 
+const { stableStringify: canonical } = require('./canonical-json');
+
 const crypto = require('crypto');
 const contract = require('./g0/reproducibility-lab.json');
 
 const REPRODUCIBILITY_LAB_VERSION = 1;
-
-function canonical(value) {
-  if (value === null || typeof value !== 'object') return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
-  return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`).join(',')}}`;
-}
 
 function digest(value) {
   return crypto.createHash('sha256').update(canonical(value)).digest('hex');

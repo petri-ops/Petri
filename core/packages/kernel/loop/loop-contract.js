@@ -1,5 +1,7 @@
 'use strict';
 
+const { stableStringify: canonicalStringify } = require('../lib/canonical-json');
+
 const { isPlainObject } = require('../../std/is-plain-object');
 
 /**
@@ -197,25 +199,6 @@ const SEMANTIC_FIELD_KEYS = Object.freeze({
     'notes',
   ]),
 });
-
-function canonicalize(value) {
-  if (value === null || typeof value !== 'object') {
-    return JSON.stringify(value);
-  }
-  if (Array.isArray(value)) {
-    return `[${value.map(canonicalize).join(',')}]`;
-  }
-  if (value instanceof Date) {
-    return JSON.stringify(value.toISOString());
-  }
-  const keys = Object.keys(value).sort();
-  const parts = keys.map((k) => `${JSON.stringify(k)}:${canonicalize(value[k])}`);
-  return `{${parts.join(',')}}`;
-}
-
-function canonicalStringify(value) {
-  return canonicalize(value);
-}
 
 function sha256Hex(input) {
   return crypto.createHash('sha256').update(input, 'utf8').digest('hex');
@@ -531,10 +514,6 @@ function pickSemanticFields(obj, keys) {
   return out;
 }
 
-function deriveIterationHash(semanticFields) {
-  return stableHash(semanticFields);
-}
-
 function projectLoopRunPartial(loopRun) {
   return {
     loopRunId: loopRun.loopRunId,
@@ -560,7 +539,6 @@ module.exports = {
   TERMINAL_LOOP_STATUSES,
   LOOP_STATUS_TRANSITIONS,
   ITERATION_STATUS_TRANSITIONS,
-  SEMANTIC_FIELD_KEYS,
   canonicalStringify,
   sha256Hex,
   stableHash,
@@ -581,8 +559,6 @@ module.exports = {
   buildAction,
   buildEvidence,
   buildDecision,
-  pickSemanticFields,
-  deriveIterationHash,
   projectLoopRunPartial,
   redactSensitiveValue,
 };

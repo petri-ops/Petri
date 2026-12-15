@@ -4,7 +4,6 @@ const { portError } = require('../ports/errors');
 const modelPort = require('../ports/model-provider');
 const { validateOrchestrationSpec } = require('./task-api');
 
-const PLANNER_VERSION = 1;
 const PLANNER_SYSTEM_PROMPT = 'You are an orchestration planner. Return only JSON: {"mode":"parallel|chain|route|orchestrator-workers|evaluator-optimizer","subtasks":[{"id":"...","goal":"..."}]}. No other text.';
 
 function extractPlanJson(content) {
@@ -56,8 +55,5 @@ async function planTaskOrchestration({ modelProvider, task, config = {} } = {}) 
 }
 
 module.exports = {
-  PLANNER_VERSION,
-  PLANNER_SYSTEM_PROMPT,
-  extractPlanJson,
   planTaskOrchestration,
 };

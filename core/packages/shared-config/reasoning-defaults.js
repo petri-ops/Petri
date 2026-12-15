@@ -99,7 +99,6 @@ module.exports = {
   DEFAULT_THINKING_LEVEL,
   ANTHROPIC_HIGH_BUDGET_TOKENS,
   DEFAULT_MAPPING,
-  KNOWN_PARAMS,
   isKnownProtocol,
   allowedTokens,
   isAllowedToken,

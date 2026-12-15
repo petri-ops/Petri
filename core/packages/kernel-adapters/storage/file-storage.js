@@ -49,4 +49,4 @@ function createFileStorage(storePath) {
   };
 }
 
-module.exports = { createFileStorage, loadStoreData, saveStoreData };
+module.exports = { createFileStorage, saveStoreData };

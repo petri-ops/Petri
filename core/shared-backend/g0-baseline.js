@@ -1,5 +1,7 @@
 'use strict';
 
+const { stableStringify: canonicalStringify } = require('./canonical-json');
+
 const crypto = require('crypto');
 
 const constitution = require('./g0/constitution.json');
@@ -53,12 +55,6 @@ function deepFreeze(value) {
   evolutionPipeline,
   qualificationManifest,
 ].forEach(deepFreeze);
-
-function canonicalStringify(value) {
-  if (value === null || typeof value !== 'object') return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(canonicalStringify).join(',')}]`;
-  return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonicalStringify(value[key])}`).join(',')}}`;
-}
 
 function sha256(value) {
   return crypto.createHash('sha256').update(

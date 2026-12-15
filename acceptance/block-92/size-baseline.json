@@ -245,9 +245,9 @@
       "path": "core/petri-server/helpers/scene3d.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 1286,
-      "bytes": 64888,
-      "sha256": "ab6fa6c9a5841c5121180c0528832c926a3b182f5d0405e6c295af44e9f4361d"
+      "lines": 1281,
+      "bytes": 64610,
+      "sha256": "4fee165999112344f5881092a1e3b114bc3de129b3ae0d57571f2a52ea433311"
     },
     {
       "path": "core/petri-server/agent-task-store.js",
@@ -370,20 +370,20 @@
       "sha256": "a26ce0c08b135e4497dc31586c7ce442bdacb25f360d290afcb94b74b4cc0a48"
     },
     {
-      "path": "core/packages/kernel/loop/loop-repair-strategy.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 972,
-      "bytes": 36708,
-      "sha256": "c81a0a06b01eaa87ac1dcc9fbee98db946783738c1ab6f36edb1a6cd175cc000"
-    },
-    {
       "path": "core/petri-server/agent-runner.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 972,
       "bytes": 51230,
       "sha256": "bc4cad191240620c59425e1d698ed2582049f7d1aabf67cc7127525600bd9644"
+    },
+    {
+      "path": "core/packages/kernel/loop/loop-repair-strategy.js",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 968,
+      "bytes": 36620,
+      "sha256": "2f93894ff1615e6c83bf5343cc0e3f411e2df4d498bee215eb0e619b05ff3078"
     },
     {
       "path": "core/packages/kernel-adapters/tools/tools-executor.js",
@@ -414,8 +414,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 939,
-      "bytes": 43187,
-      "sha256": "95e3e020a7765ac2f8e5a80f8f86bd2cdde8e16fd7a554dcc0fca0676445e325"
+      "bytes": 43335,
+      "sha256": "c51a30bfc8aeeacf218f7e3cbe1cbaf8877fc55e524976bdd500d5af707c3a8a"
     },
     {
       "path": "frontend/src/components/work-surface/Model3DSurface.tsx",
@@ -478,16 +478,16 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 880,
-      "bytes": 32303,
-      "sha256": "1f49f4e0bd75b24fc74ea82fc4baac87d316a1ace8cd12875a78f778c02b6659"
+      "bytes": 32338,
+      "sha256": "06265f773e95dbfdf49c027b7f317bfa4cea9365b6d074963653b7fd219b7d6b"
     },
     {
       "path": "core/packages/kernel/loop/loop-checkpoint.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 861,
-      "bytes": 29140,
-      "sha256": "412ceacccd97b712ff1c08f5cb738646d04648fc360335d578bafccef98b314b"
+      "lines": 851,
+      "bytes": 28908,
+      "sha256": "1eac7480cd40edaf775e27f41b5bfc2b937c8928a93e1858caf76b951d13570f"
     },
     {
       "path": "core/petri-server/agent-tools/tool-events.js",
@@ -517,9 +517,9 @@
       "path": "core/packages/kernel/loop/loop-controller.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 798,
-      "bytes": 28664,
-      "sha256": "2c5b1a817bed6193d2fb8c788b9aebee1d3901e737287b2cd5584d52d10e5532"
+      "lines": 794,
+      "bytes": 28520,
+      "sha256": "1efa94088767b0c3b59e41542e389db751c2fc610d123fc430dd58ea2f378385"
     },
     {
       "path": "frontend/src/components/annotations/AnnotationOverlay.tsx",
@@ -581,12 +581,12 @@
       "path": "core/shared-backend/artifact-profiles.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 707,
-      "bytes": 27986,
-      "sha256": "5c02d801453c7bb063eb77588cf684b20dba1c7fff3b8afa37e16a1953a47532"
+      "lines": 701,
+      "bytes": 27724,
+      "sha256": "9ac3df46113dfa508a80a5250534a6130f41926d0cb4e467b574897b726ba77f"
     }
   ],
-  "total": 70795,
+  "total": 70766,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

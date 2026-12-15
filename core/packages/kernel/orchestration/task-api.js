@@ -332,8 +332,6 @@ function createTaskApi({ runAgentTask, orchestratorConfig = true, orchestratorIm
 
 module.exports = {
   ORCHESTRATION_MODES,
-  DEFAULT_LIMITS,
   validateOrchestrationSpec,
-  runBuiltinOrchestration,
   createTaskApi,
 };

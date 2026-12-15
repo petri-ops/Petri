@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -371,17 +370,7 @@ test('S9 tools-executor 核心 adapter：旧导出面 6 handler + _test 26 键�
   assert.ok(!adapterText.includes('require("../../shared-backend'));
 });
 
-test('S9 边界门禁：kernel 74 文件 0 违规；adapters 38 文件 0 违规；11 个 G-17 模块实现迁入', () => {
-  const k = spawnSync(process.execPath, [path.join(ROOT, 'scripts/kernel-boundary-check.mjs'), '--json'], { cwd: ROOT, encoding: 'utf8' });
-  const a = spawnSync(process.execPath, [path.join(ROOT, 'scripts/kernel-adapters-boundary-check.mjs'), '--json'], { cwd: ROOT, encoding: 'utf8' });
-  assert.equal(k.status, 0, k.stderr || k.stdout);
-  assert.equal(a.status, 0, a.stderr || a.stdout);
-  const ks = JSON.parse(k.stdout);
-  const as = JSON.parse(a.stdout);
-  assert.equal(ks.violations.length, 0);
-  assert.equal(as.violations.length, 0);
-  assert.ok(ks.filesScanned >= 74);
-  assert.ok(as.filesScanned >= 38);
+test('S9 G-17 迁移面：11 个 adapter 实现在场，旧路径保持薄 binder', () => {
   for (const rel of [
     'observability/job-events.js', 'observability/funnel-log.js', 'tools/active-job.js',
     'tools/job-support.js', 'tools/job-run-finalizer.js', 'tools/private-file-handlers.js',

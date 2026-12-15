@@ -58,8 +58,7 @@ try {
   `);
 } catch {}
 
-const { EMBEDDING_DIM, acceptedEmbeddingVectors } = require('../../kernel/memory/embedding-dim-guard.js');
-const EMBEDDING_MODEL = 'text-embedding-v3';
+const { EMBEDDING_DIM, EMBEDDING_MODEL, acceptedEmbeddingVectors } = require('../../kernel/memory/embedding-dim-guard.js');
 // BLOCK-205（W6）— 检索/上限参数改由 `helpers/memory-policy` 供（默认值逐字等于原常量）。
 const RETRIEVE_TOPK = memoryPolicy.DEFAULTS.memoryTopK;
 const RETRIEVE_THRESHOLD = memoryPolicy.DEFAULTS.memoryThreshold;

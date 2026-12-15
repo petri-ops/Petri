@@ -89,7 +89,6 @@ function mimeForPackAsset(filePath) {
 
 module.exports = {
   MIME_BY_EXT,
-  normalizePackEntry,
   resolvePackAssetPath,
   mimeForPackAsset,
 };

@@ -1,5 +1,7 @@
 'use strict';
 
+const { stableValue } = require('./canonical-json');
+
 const crypto = require('crypto');
 const fs = require('fs');
 
@@ -20,12 +22,6 @@ class ResultStudioTableQueryError extends Error {
     this.code = code;
     this.detail = detail;
   }
-}
-
-function stableValue(value) {
-  if (Array.isArray(value)) return value.map(stableValue);
-  if (!value || typeof value !== 'object') return value;
-  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stableValue(value[key])]));
 }
 
 function sha256(value) {

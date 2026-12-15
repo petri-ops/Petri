@@ -4,5 +4,6 @@
 
 - `checkpoints/`：已完成的审计、验收记录、旧 Agent 指令、状态拆分和运行时验证。
 - `releases/`：已失败、已替代或不再使用的发布计划。
+- `checkpoints/closeout-2026-12-15.md`：收尾整理归档索引（阶段证据保留原位）。
 
 当前工作必须从 [`../README.md`](../README.md) 和 [`../v1-productization-roadmap.md`](../v1-productization-roadmap.md) 开始。归档文件只用于追溯旧决策、提交背景和问题来源。

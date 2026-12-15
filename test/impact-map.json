@@ -11689,6 +11689,43 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "closeout-cleanup-2026-12-15",
+      "note": "收尾整理 2026-12-15：shim 台账、core 三层 README、canonical/helper/常量/导出清理、边界入口统一、归档索引与本地缓存清理。",
+      "patterns": [
+        "core/README.md",
+        "core/packages/*/README.md",
+        "core/packages/kernel/lib/canonical-json.js",
+        "core/packages/kernel/lib/truncate.js",
+        "core/packages/kernel/memory/embedding-dim-guard.js",
+        "core/packages/kernel-adapters/lib/ai-usage-helper.js",
+        "core/packages/kernel-adapters/providers/provider-*.js",
+        "docs/shim-retirement-ledger.md",
+        "docs/archive/checkpoints/closeout-2026-12-15.md",
+        "scripts/closeout-cleanup-2026-12-15.mjs",
+        "scripts/kernel-boundary-gates.mjs",
+        "test/closeout-cleanup-2026-12-15.test.mjs",
+        "test/kernel-boundary-gates.test.mjs",
+        "acceptance/closeout-cleanup-2026-12-15/**",
+        "test/agent-kernel-sdk-s6.test.mjs",
+        "test/agent-kernel-sdk-s7.test.mjs",
+        "test/agent-kernel-sdk-s8.test.mjs",
+        "test/agent-kernel-sdk-s9.test.mjs"
+      ],
+      "tests": [
+        "test/closeout-cleanup-2026-12-15.test.mjs",
+        "test/kernel-boundary-gates.test.mjs",
+        "test/agent-kernel-sdk-s3.test.mjs",
+        "test/agent-kernel-sdk-s6.test.mjs",
+        "test/agent-kernel-sdk-s7.test.mjs",
+        "test/agent-kernel-sdk-s8.test.mjs",
+        "test/agent-kernel-sdk-s9.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

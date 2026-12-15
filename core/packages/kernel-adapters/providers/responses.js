@@ -16,45 +16,12 @@
  * safety_check / title 仅参数级透传——**不替换 Petri 本地审批/治理链**（plan P5 非范围）。
  */
 
-const aiUsageHelper = require('../lib/ai-usage-helper.js');
-const { extractCacheFields: cacheFieldsOf } = require('../../kernel/model/protocol-usage.js');
-
-const DEFAULT_BASE_URL = 'https://api.deepseek.com';
+const { DEEPSEEK_DEFAULT_BASE_URL: DEFAULT_BASE_URL, RESPONSES_DEFAULT_MODEL } = require('./provider-constants');
+const { recordUsageArgsFactory } = require('./provider-usage');
+const usageArgs = recordUsageArgsFactory(RESPONSES_DEFAULT_MODEL);
 
 function baseUrlOf(options) {
   return String((options && options.baseUrl) || DEFAULT_BASE_URL).replace(/\/$/, '');
-}
-
-/** usage 计量（与 deepseek.js 同构 usageArgs；helper 未装配时静默跳过）。 */
-function usageArgs(telemetry, body, startedAt, usage, errorCode) {
-  if (!aiUsageHelper || typeof aiUsageHelper.recordAiUsage !== 'function') return;
-  const t = telemetry || {};
-  const u = usage || {};
-  const model = (body && body.model) || 'deepseek-flash';
-  const promptTokens = u.prompt_tokens || 0;
-  const completionTokens = u.completion_tokens || 0;
-  const cache = cacheFieldsOf(usage);
-  const costCny = typeof aiUsageHelper.estimateCostCNY === 'function'
-    ? aiUsageHelper.estimateCostCNY(model, promptTokens, completionTokens, cache.cacheReadTokens)
-    : null;
-  try {
-    aiUsageHelper.recordAiUsage({
-      userId: t.userId,
-      taskId: t.taskId || null,
-      kind: t.kind || 'agent_iter',
-      model,
-      provider: t.provider || null,
-      promptTokens,
-      completionTokens,
-      ...cache,
-      latencyMs: Date.now() - startedAt,
-      errorCode: errorCode || null,
-      conversationId: t.conversationId,
-      ...(costCny != null ? { costCny, costStatus: 'estimated' } : {}),
-    });
-  } catch {
-    // 计量失败不影响调用主链路
-  }
 }
 
 // ---------- 请求转换（OpenAI-compat → Responses） ----------
@@ -448,7 +415,7 @@ class ResponsesProvider {
         method: 'POST',
         signal: AbortSignal.timeout(10000),
         headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({ model: 'deepseek-flash', input: 'ping', max_output_tokens: 16 }),
+        body: JSON.stringify({ model: RESPONSES_DEFAULT_MODEL, input: 'ping', max_output_tokens: 16 }),
       });
       return response.ok || response.status === 400;
     } catch {
@@ -461,6 +428,4 @@ module.exports = {
   ResponsesProvider,
   openAIToResponsesRequest,
   responsesToOpenAIResponse,
-  ResponsesStreamAggregator,
-  parseSseFrames,
 };

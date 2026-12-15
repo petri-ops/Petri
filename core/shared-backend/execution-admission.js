@@ -1,5 +1,7 @@
 'use strict';
 
+const { stableStringify } = require('./canonical-json');
+
 /**
  * core/shared-backend/execution-admission.js — BLOCK-377（S2 / G-06）执行准入内核。
  *
@@ -26,13 +28,6 @@ const consumedNonces = new Map();
 
 function sha256(text) {
   return crypto.createHash('sha256').update(String(text)).digest('hex');
-}
-
-function stableStringify(value) {
-  if (value === null || typeof value !== 'object') return JSON.stringify(value) ?? 'null';
-  if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
-  const keys = Object.keys(value).sort();
-  return `{${keys.map((k) => `${JSON.stringify(k)}:${stableStringify(value[k])}`).join(',')}}`;
 }
 
 /**

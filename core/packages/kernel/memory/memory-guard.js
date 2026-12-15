@@ -101,11 +101,7 @@ function filterFactCandidates(facts, opts = {}) {
 }
 
 module.exports = {
-  MAX_AUTO_CHARS,
-  MAX_MANUAL_CHARS,
-  MAX_AUTO_FACTS_PER_EXTRACT,
   MAX_ACTIVE_AUTO_FACTS,
-  normalizeContent,
   checkFactCandidate,
   filterFactCandidates,
 };

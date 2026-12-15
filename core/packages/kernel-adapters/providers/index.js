@@ -19,6 +19,7 @@
 
 const logger = require('../lib/logger.js');
 const { DeepSeekProvider } = require('./deepseek');
+const { OPENAI_COMPATIBLE_DEFAULT_BASE_URL } = require('./provider-constants');
 const { DashScopeEmbedProvider } = require('./dashscope');
 const { DashScopeVisionProvider } = require('./dashscope-vision');
 const { AnthropicProvider } = require('./anthropic');
@@ -74,14 +75,14 @@ function registerBuiltInProviders() {
     registerProvider(new DeepSeekProvider({
       name: 'openai',
       label: 'OpenAI',
-      defaultBaseUrl: 'https://api.openai.com/v1',
+      defaultBaseUrl: OPENAI_COMPATIBLE_DEFAULT_BASE_URL,
     }));
   }
   if (!_providers.has('openai-compatible')) {
     registerProvider(new DeepSeekProvider({
       name: 'openai-compatible',
       label: 'OpenAI-compatible',
-      defaultBaseUrl: 'https://api.openai.com/v1',
+      defaultBaseUrl: OPENAI_COMPATIBLE_DEFAULT_BASE_URL,
       requiresApiKey: false,
     }));
   }
@@ -126,7 +127,6 @@ module.exports = {
   getChatProvider,
   getEmbedProvider,
   listProviders,
-  registerBuiltInProviders,
   ...require('../../kernel/model/model-profile.js'),
   ...require('./model-gateway'),
   protocolConversion: require('../../kernel/model/protocol-conversion.js'),

@@ -1,5 +1,7 @@
 'use strict';
 
+const { truncate } = require('../lib/truncate');
+
 /**
  * Loop Failure Diagnoser v1 — classifies tool_job failures into stable fault types.
  *
@@ -366,14 +368,6 @@ function classifyConfidence(faultType, error) {
 }
 
 /**
- * Truncate a string to maxLen.
- */
-function truncate(str, maxLen) {
-  if (!str || str.length <= maxLen) return str;
-  return str.slice(0, maxLen) + '…';
-}
-
-/**
  * List all known fault types.
  */
 function listFaultTypes() {
@@ -393,10 +387,7 @@ function getFaultType(faultType) {
 }
 
 module.exports = {
-  FAULT_TYPES,
   diagnoseFailure,
-  mapReasonCodeToFaultType,
-  diagnoseFromValidationResults,
   listFaultTypes,
   getFaultType,
   classifyConfidence,

@@ -21,6 +21,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const schema = require('../../../packages/shared-config/config-schema.js');
 const dataPaths = require('../../../shared-backend/data-paths.js');
+const { EMBEDDING_MODEL } = require('../../../packages/kernel/memory/embedding-dim-guard.js');
 
 const FAMILY = 'memory-policy';
 const FILENAME = 'memory-policy.json';
@@ -36,7 +37,7 @@ const DEFAULTS = Object.freeze({
   memoryMaxChars: 1_500,
   autoFactTtlDays: 90,
   decayBatchLimit: 200,
-  embeddingModel: 'text-embedding-v3',
+  embeddingModel: EMBEDDING_MODEL,
 });
 
 const KEYS = Object.freeze(Object.keys(DEFAULTS));

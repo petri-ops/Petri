@@ -169,8 +169,6 @@ module.exports = {
   RENEWAL_EVENT_TYPES,
   DEFAULT_FIRST_TOKEN_MS,
   DEFAULT_IDLE_TOKEN_MS,
-  MIN_THRESHOLD_MS,
-  isRenewalEvent,
   resolveStallThresholds,
   estimateRequestTokens,
   resolveRequestStallThresholds,

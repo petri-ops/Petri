@@ -1,5 +1,7 @@
 'use strict';
 
+const { stableStringify } = require('../lib/canonical-json');
+
 /**
  * helpers/harness/harness-state.js — Harness v2 运行态（验证/回滚/幂等/检查点/决策投票）。
  *
@@ -30,14 +32,6 @@ const REPLAY_TEXT_LIMIT = 900;
 const MAX_CHECKPOINT_ARTIFACTS = 50;
 const MAX_CHECKPOINT_ACTIONS = 80;
 const MAX_CHECKPOINT_FAILURES = 10;
-
-function stableStringify(value, depth = 0) {
-  if (depth > 8) return JSON.stringify(String(value));
-  if (value === null || typeof value !== 'object') return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map((item) => stableStringify(item, depth + 1)).join(',')}]`;
-  const entries = Object.entries(value).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-  return `{${entries.map(([key, item]) => `${JSON.stringify(key)}:${stableStringify(item, depth + 1)}`).join(',')}}`;
-}
 
 function actionKeyFor(name, args) {
   let serialized;
@@ -431,10 +425,7 @@ function createHarnessRunState({
 
 module.exports = {
   CHECKPOINT_VERSION,
-  IDEMPOTENT_REPLAY_TOOLS,
-  actionKeyFor,
   explainHarnessFailure,
   makeHarnessDecisionVerifier,
   createHarnessRunState,
-  buildReplayResult,
 };

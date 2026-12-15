@@ -39,8 +39,6 @@ const {
   isTerminalLoopStatus,
 } = require('./loop-contract');
 
-const TOOL_STATES = Object.freeze(['pending', 'queued', 'running', 'completed', 'failed', 'blocked']);
-
 // ---------------------------------------------------------------------------
 // Observed state — derived deterministically from conversation + job facts.
 // ---------------------------------------------------------------------------
@@ -777,12 +775,10 @@ function toStructuredDecision(iteration) {
 }
 
 module.exports = {
-  TOOL_STATES,
   deriveObservedStateDigest,
   deriveJobsDigest,
   deriveProgressDigest,
   computeGoalGapIds,
-  computeResolvedGapIds,
   detectNoProgress,
   detectRepeatedAction,
   detectOscillation,

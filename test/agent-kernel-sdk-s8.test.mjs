@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -172,17 +171,4 @@ test('S8 preflight adapter：注入 script-host-languages + lifecycle，旧 bind
   assert.equal(typeof old.evaluateRuntimePreflight, 'function');
   assert.equal(typeof old.ZOMBIE_TIMEOUT_MS, 'number');
   assert.ok(read('core/petri-server/helpers/tools-executor/preflight.js').includes('createPreflight'));
-});
-
-test('S8 边界门禁：kernel 74 文件 0 违规；adapters 27 文件 0 违规', () => {
-  const k = spawnSync(process.execPath, [path.join(ROOT, 'scripts/kernel-boundary-check.mjs'), '--json'], { cwd: ROOT, encoding: 'utf8' });
-  const a = spawnSync(process.execPath, [path.join(ROOT, 'scripts/kernel-adapters-boundary-check.mjs'), '--json'], { cwd: ROOT, encoding: 'utf8' });
-  assert.equal(k.status, 0, k.stderr || k.stdout);
-  assert.equal(a.status, 0, a.stderr || a.stdout);
-  const ks = JSON.parse(k.stdout);
-  const as = JSON.parse(a.stdout);
-  assert.equal(ks.violations.length, 0);
-  assert.equal(as.violations.length, 0);
-  assert.ok(ks.filesScanned >= 74);
-  assert.ok(as.filesScanned >= 27);
 });

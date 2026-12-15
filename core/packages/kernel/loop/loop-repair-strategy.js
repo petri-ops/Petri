@@ -959,14 +959,10 @@ function getStrategy(strategyId) {
 
 module.exports = {
   REPAIR_STRATEGIES,
-  REPAIR_BOUNDARY_ALLOW,
-  REPAIR_BOUNDARY_BLOCK,
   repairBoundaryCheck,
   selectRepairStrategy,
   buildRepairAttempt,
   computeAffectedSubgraph,
   listStrategies,
   getStrategy,
-  fixParamsFromSchema,
-  clampParams,
 };

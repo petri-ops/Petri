@@ -1,5 +1,7 @@
 'use strict';
 
+const { stableStringify } = require('../../packages/kernel/lib/canonical-json.js');
+
 const { isPlainObject } = require('../../packages/std/is-plain-object');
 
 /**
@@ -79,13 +81,6 @@ const LIMITS = Object.freeze({
   maxModifiers: 8,
   maxFeatures: 64,
 });
-
-function stableStringify(value) {
-  if (value === undefined) return 'null';
-  if (value === null || typeof value !== 'object') return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
-  return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
-}
 
 function sha256(text) {
   return crypto.createHash('sha256').update(Buffer.from(String(text), 'utf8')).digest('hex');

@@ -145,5 +145,4 @@ module.exports = {
   isSupportedSchema,
   validateSubset,
   parseJsonFromText,
-  scalarPreview,
 };

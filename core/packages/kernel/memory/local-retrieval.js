@@ -150,7 +150,6 @@ function buildLocalRetrievalBlock(hits) {
 
 module.exports = {
   tokenize,
-  scoreText,
   searchLocalMemories,
   buildLocalRetrievalBlock,
 };

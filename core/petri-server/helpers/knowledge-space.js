@@ -25,9 +25,9 @@ const path = require('path');
 const dbMod = require('../db');
 const sqlite = dbMod.getDatabase();
 
+const { EMBEDDING_DIM, EMBEDDING_MODEL } = require('../../packages/kernel/memory/embedding-dim-guard.js');
+
 const SPACE_ID = 'ks_default';
-const EMBEDDING_DIM = 1024;
-const EMBEDDING_MODEL = 'text-embedding-v3';
 // D4 轻按需：向量通道沿用 memory-vectors 0.55 阈值先例；注入上限 ≤3 块
 const VECTOR_THRESHOLD = 0.55;
 const VECTOR_TOPK = 6;

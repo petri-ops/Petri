@@ -18,9 +18,7 @@ const logger = require('../lib/logger.js');
 
 // 断点1：ai-usage 经注入式 helper 获取，斩断对 petri-server/helpers/ai-usage 的反向 require
 const aiUsageHelper = require('../lib/ai-usage-helper.js');
-function getRecordAiUsage() {
-  return aiUsageHelper.recordAiUsage;
-}
+const { getRecordAiUsage } = aiUsageHelper;
 
 const DEFAULT_MODEL = 'qwen-vl-max';
 

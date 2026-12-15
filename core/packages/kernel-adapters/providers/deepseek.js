@@ -5,21 +5,14 @@
 const http = require('http');
 const https = require('https');
 const aiUsageHelper = require('../lib/ai-usage-helper.js');
+const { getRecordAiUsage } = aiUsageHelper;
 const { stripLeakedToolMarkup, createDsmlStreamGuard } = require('../../kernel/model/dsml-guard.js');
+const { DEEPSEEK_DEFAULT_BASE_URL: DEFAULT_BASE_URL, DEEPSEEK_DEFAULT_MODEL } = require('./provider-constants');
+const { resolveProviderEndpoint: resolveEndpoint, resolveModelsOptions } = require('./provider-request');
+const { usageArgsFactory } = require('./provider-usage');
 
-const DEFAULT_BASE_URL = 'https://api.deepseek.com';
 const CHAT_PATH = '/chat/completions';
-
-function getRecordAiUsage() {
-  return aiUsageHelper.recordAiUsage;
-}
-
-function resolveEndpoint(baseUrl, pathname, defaultBaseUrl = DEFAULT_BASE_URL) {
-  const url = new URL(baseUrl || defaultBaseUrl);
-  const prefix = url.pathname.replace(/\/$/, '');
-  url.pathname = `${prefix}${pathname}`;
-  return url;
-}
+const usageArgs = usageArgsFactory(DEEPSEEK_DEFAULT_MODEL);
 
 function buildRequestOptions(endpoint, apiKey, data, accept) {
   const headers = {
@@ -42,37 +35,6 @@ function buildRequestOptions(endpoint, apiKey, data, accept) {
 
 function requestModule(endpoint) {
   return endpoint.protocol === 'http:' ? http : https;
-}
-
-// BLOCK-95 B3 — cache 字段提取（兼容原始/归一 usage 形状）
-const { extractCacheFields: cacheFieldsOf } = require('../../kernel/model/protocol-usage.js');
-
-function usageArgs(telemetry, body, startedAt, usage, errorCode) {
-  const t = telemetry || {};
-  const u = usage || {};
-  const model = (body && body.model) || 'deepseek-chat';
-  const promptTokens = u.prompt_tokens || 0;
-  const completionTokens = u.completion_tokens || 0;
-  const cache = cacheFieldsOf(usage);
-  const costCny = typeof aiUsageHelper.estimateCostCNY === 'function'
-    ? aiUsageHelper.estimateCostCNY(model, promptTokens, completionTokens, cache.cacheReadTokens)
-    : null;
-  return {
-    userId: t.userId,
-    taskId: t.taskId || null,
-    kind: t.kind || 'agent_iter',
-    model,
-    // BLOCK-79 P1 — 供应商归因（网关注入 telemetry.provider）
-    provider: t.provider || null,
-    promptTokens,
-    completionTokens,
-    // BLOCK-95 B3 — prompt cache 字段落库（原恒 0 断链，见 protocol-usage.extractCacheFields）
-    ...cache,
-    latencyMs: Date.now() - startedAt,
-    errorCode: errorCode || null,
-    conversationId: t.conversationId,
-    ...(costCny != null ? { costCny, costStatus: 'estimated' } : {}),
-  };
 }
 
 function appendToolCall(target, delta) {
@@ -125,7 +87,8 @@ class DeepSeekProvider {
     }
 
     return new Promise((resolve) => {
-      const endpoint = resolveEndpoint(options && options.baseUrl, '/models', this.defaultBaseUrl);
+      const modelOptions = resolveModelsOptions(options, this.defaultBaseUrl);
+      const endpoint = resolveEndpoint(modelOptions.baseUrl, '/models', this.defaultBaseUrl);
       const headers = { Accept: 'application/json' };
       if (apiKey) headers.Authorization = 'Bearer ' + apiKey;
       let settled = false;
@@ -528,7 +491,8 @@ class DeepSeekProvider {
   async healthCheck(apiKey, options) {
     if (this.requiresApiKey && !apiKey) return false;
     return new Promise((resolve) => {
-      const endpoint = resolveEndpoint(options && options.baseUrl, '/models', this.defaultBaseUrl);
+      const modelOptions = resolveModelsOptions(options, this.defaultBaseUrl);
+      const endpoint = resolveEndpoint(modelOptions.baseUrl, '/models', this.defaultBaseUrl);
       const headers = {};
       if (apiKey) headers.Authorization = 'Bearer ' + apiKey;
       const req = requestModule(endpoint).request(

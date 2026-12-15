@@ -9,16 +9,13 @@
 
 const https = require('https');
 const logger = require('../lib/logger.js');
+const { EMBEDDING_DIM, EMBEDDING_MODEL } = require('../../kernel/memory/embedding-dim-guard.js');
 
-const EMBEDDING_DIM = 1024;
-const EMBEDDING_MODEL = 'text-embedding-v3';
 const MAX_CONTENT_LEN = 1500;
 
 // 断点1：ai-usage 经注入式 helper 获取，斩断对 petri-server/helpers/ai-usage 的反向 require
 const aiUsageHelper = require('../lib/ai-usage-helper.js');
-function getRecordAiUsage() {
-  return aiUsageHelper.recordAiUsage;
-}
+const { getRecordAiUsage } = aiUsageHelper;
 
 class DashScopeEmbedProvider {
   get name() {

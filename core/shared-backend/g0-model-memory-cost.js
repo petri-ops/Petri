@@ -1,13 +1,11 @@
 'use strict';
 
+const { stableStringify: canonical } = require('./canonical-json');
+
 const crypto = require('crypto');
 const contract = require('./g0/model-memory-cost.json');
 
 const MODEL_MEMORY_COST_VERSION = 1;
-const canonical = (value) => value === null || typeof value !== 'object'
-  ? JSON.stringify(value)
-  : Array.isArray(value) ? `[${value.map(canonical).join(',')}]`
-    : `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`).join(',')}}`;
 const digest = (value) => crypto.createHash('sha256').update(canonical(value)).digest('hex');
 
 function validateCompression({ beforeFacts = [], afterFacts = [], trigger, sourceCheckpointHash } = {}) {

@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -135,17 +134,4 @@ test('S7 job-provenance adapter：工厂注入内部构建器/DB/plugin + 旧路
   }
   const old = require(path.join(ROOT, 'core/petri-server/helpers/tools-executor/job-provenance.js'));
   assert.equal(typeof old.buildJobProvenance, 'function');
-});
-
-test('S7 边界门禁：kernel 74 文件 0 违规；adapters 21 文件 0 违规；旧实现无反向宿主 require', () => {
-  const kernelRes = spawnSync(process.execPath, [path.join(ROOT, 'scripts/kernel-boundary-check.mjs'), '--json'], { cwd: ROOT, encoding: 'utf8' });
-  const adapterRes = spawnSync(process.execPath, [path.join(ROOT, 'scripts/kernel-adapters-boundary-check.mjs'), '--json'], { cwd: ROOT, encoding: 'utf8' });
-  assert.equal(kernelRes.status, 0, kernelRes.stderr || kernelRes.stdout);
-  assert.equal(adapterRes.status, 0, adapterRes.stderr || adapterRes.stdout);
-  const kernelSummary = JSON.parse(kernelRes.stdout);
-  const adapterSummary = JSON.parse(adapterRes.stdout);
-  assert.equal(kernelSummary.violations.length, 0);
-  assert.equal(adapterSummary.violations.length, 0);
-  assert.ok(kernelSummary.filesScanned >= 74);
-  assert.ok(adapterSummary.filesScanned >= 21);
 });

@@ -9,6 +9,7 @@
  */
 
 const EMBEDDING_DIM = 1024;
+const EMBEDDING_MODEL = 'text-embedding-v3';
 
 function acceptedEmbeddingVectors(vectors) {
   if (!Array.isArray(vectors) || vectors.length === 0) return null;
@@ -25,4 +26,4 @@ function acceptedEmbeddingVectors(vectors) {
   return vectors;
 }
 
-module.exports = { EMBEDDING_DIM, acceptedEmbeddingVectors };
+module.exports = { EMBEDDING_DIM, EMBEDDING_MODEL, acceptedEmbeddingVectors };

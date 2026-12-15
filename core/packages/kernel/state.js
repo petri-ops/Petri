@@ -3,6 +3,7 @@
 const crypto = require('crypto');
 const { redactSensitiveValue } = require('./lib/redaction');
 const { KERNEL_VERSION } = require('./kernel-version');
+const { stableStringify } = require('./lib/canonical-json');
 
 const KERNEL_STATE_SCHEMA_VERSION = 1;
 const KERNEL_STATE_COLLECTIONS = Object.freeze(['sessions', 'tasks', 'checkpoints', 'memories']);
@@ -12,13 +13,6 @@ function stateError(code, message, details = {}) {
   error.code = code;
   error.details = details;
   return error;
-}
-
-function stableStringify(value) {
-  if (value === null || typeof value !== 'object') return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map((item) => stableStringify(item)).join(',')}]`;
-  const entries = Object.entries(value).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-  return `{${entries.map(([key, item]) => `${JSON.stringify(key)}:${stableStringify(item)}`).join(',')}}`;
 }
 
 function checksumOf(data) {

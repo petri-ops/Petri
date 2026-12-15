@@ -454,10 +454,10 @@ const allowedPrivacyModes = new Set(${JSON.stringify([...PACKAGE_PRIVACY_MODES])
 const allowedStatuses = new Set(${JSON.stringify([...PACKAGE_STATUSES])});
 const sha256 = (value) => crypto.createHash('sha256').update(value).digest('hex');
 const isSha256 = (value) => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value); const isPlainObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value); // UPG-P0-04 D2：生成脚本自包含
-const stableStringify = (value) => {
+const stableStringify = (value, depth = 0) => {
+  if (depth > 8) return JSON.stringify(String(value)); if (value instanceof Date) return JSON.stringify(value.toISOString());
   if (value === null || typeof value !== 'object') return JSON.stringify(value);
-  if (Array.isArray(value)) return '[' + value.map((item) => stableStringify(item)).join(',') + ']';
-  return '{' + Object.keys(value).sort().map((key) => JSON.stringify(key) + ':' + stableStringify(value[key])).join(',') + '}';
+  return Array.isArray(value) ? '[' + value.map((item) => stableStringify(item, depth + 1)).join(',') + ']' : '{' + Object.keys(value).sort().map((key) => JSON.stringify(key) + ':' + stableStringify(value[key], depth + 1)).join(',') + '}';
 };
 const isSafeRelativePath = (value) => {
   if (typeof value !== 'string' || !value || value.includes('\\0') || value.includes('\\\\')) return false;

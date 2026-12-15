@@ -1,5 +1,7 @@
 'use strict';
 
+const { stableStringify: canonicalStringify } = require('./canonical-json');
+
 const crypto = require('crypto');
 
 const RESULT_REF_TRANSACTION_VERSION = 1;
@@ -37,14 +39,6 @@ const RESULT_REF_TRANSACTION_MIGRATION_HEADER = `-- G0-RS-P6 - durable Git ref a
 -- This file is generated from core/shared-backend/result-ref-transaction-schema.js.
 -- It records the exact compare-and-swap ref cohort and final SQLite checkpoint
 -- so an owned-process crash can deterministically resume the transition.`;
-
-function canonicalStringify(value) {
-  if (value === null || typeof value !== 'object') return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(canonicalStringify).join(',')}]`;
-  return `{${Object.keys(value).sort().map((key) => (
-    `${JSON.stringify(key)}:${canonicalStringify(value[key])}`
-  )).join(',')}}`;
-}
 
 function computeResultRefTransactionHash(intent = {}) {
   const immutableIntent = {

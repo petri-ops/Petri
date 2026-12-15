@@ -65,10 +65,6 @@ function applyThinkingOverrides(next) {
   return _overrides;
 }
 
-function getThinkingOverrides() {
-  return _overrides;
-}
-
 /** 测试/复位用：清掉覆盖层回到出厂默认。 */
 function resetThinkingOverrides() {
   _overrides = { defaultLevel: DEFAULT_THINKING_LEVEL, budgetTokens: ANTHROPIC_HIGH_BUDGET_TOKENS, mapping: DEFAULT_MAPPING };
@@ -154,7 +150,6 @@ module.exports = {
   normalizeThinkingLevel,
   thinkingParamsFor,
   applyThinkingOverrides,
-  getThinkingOverrides,
-  resetThinkingOverrides,
   isUnknownParameterError,
+  resetThinkingOverrides,
 };
