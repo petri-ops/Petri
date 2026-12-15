@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "kind": "host-sdk-api-1.0-freeze-snapshot",
+  "generatedAt": "2026-12-15T09:05:00.000Z",
+  "codeCommit": "3274f703a",
+  "status": "frozen-in-repo-preview",
+  "freezeRecord": {
+    "path": "core/packages/host-sdk/host-sdk.v1.freeze.json",
+    "sha256": "ff5829a78837da258f4ceb6ca76fc2726c7fe9814daf78e5a3e0f0c4b918bb75",
+    "hostSdkVersion": "1.0.0",
+    "apiVersion": 1,
+    "protocolVersion": 1,
+    "kernelContractVersion": 1,
+    "stateSchemaVersion": 1,
+    "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+    "compatibilityMatrix": [
+      {
+        "hostSdkRange": "^1.0.0",
+        "hostApiVersion": 1,
+        "protocolVersion": 1,
+        "kernelContractVersion": 1,
+        "stateSchemaVersion": 1,
+        "status": "current"
+      }
+    ],
+    "deprecationPolicy": {
+      "minMinorReleases": 2,
+      "minDays": 90,
+      "requireReplacement": true,
+      "breakingRequiresMajor": true
+    }
+  },
+  "packages": [
+    {
+      "name": "@petri/host-protocol",
+      "version": "1.0.0",
+      "private": true,
+      "path": "core/packages/host-protocol",
+      "exports": [
+        "HOST_PROTOCOL_API_VERSION",
+        "HOST_PROTOCOL_ERROR_CODES",
+        "HOST_PROTOCOL_KINDS",
+        "HOST_PROTOCOL_VERSION",
+        "TERMINAL_EVENT_TYPES",
+        "createHostProtocolClient",
+        "createNodeHttpTransport"
+      ]
+    },
+    {
+      "name": "@petri/host-tools",
+      "version": "1.0.0",
+      "private": true,
+      "path": "core/packages/host-tools",
+      "exports": [
+        "HOST_TOOLS_API_VERSION",
+        "HOST_TOOL_MANIFEST_VERSION",
+        "IDEMPOTENCY_KEY_STRATEGIES",
+        "TOOL_CONTRACT_VERSION",
+        "TOOL_ERROR_CODES",
+        "TOOL_IDEMPOTENCY_MODES",
+        "TOOL_RISK_TIERS",
+        "TOOL_SIDE_EFFECTS",
+        "TOOL_SOURCE_KINDS",
+        "createProtocolToolDispatcher",
+        "createToolRegistry",
+        "createWorkspaceToolPack",
+        "defineTool",
+        "describeExternalToolContract",
+        "normalizeToolResult",
+        "structuredToolError",
+        "toKernelToolRegistry",
+        "validateToolManifest"
+      ]
+    },
+    {
+      "name": "@petri/host-policy",
+      "version": "1.0.0",
+      "private": true,
+      "path": "core/packages/host-policy",
+      "exports": [
+        "ACCESS_MODES",
+        "APPROVAL_SCOPES",
+        "APPROVAL_STATUSES",
+        "HOST_POLICY_API_VERSION",
+        "POLICY_DECISIONS",
+        "POLICY_RULE_ACTIONS",
+        "TRUST_LEVELS",
+        "applyTrustCeiling",
+        "createApprovalService",
+        "createExecutionAdmissionService",
+        "createPolicyEngine"
+      ]
+    },
+    {
+      "name": "@petri/host-runtime",
+      "version": "1.0.0",
+      "private": true,
+      "path": "core/packages/host-runtime",
+      "exports": [
+        "HOST_RUNTIME_API_VERSION",
+        "HOST_RUNTIME_SCHEMA_VERSION",
+        "createHostRuntime"
+      ]
+    },
+    {
+      "name": "@petri/host-run-state",
+      "version": "1.0.0",
+      "private": true,
+      "path": "core/packages/host-run-state",
+      "exports": [
+        "HOST_RUN_STATE_API_VERSION",
+        "RUN_PHASES",
+        "RUN_STATUSES",
+        "TERMINAL_RUN_STATUSES",
+        "createEventBridge",
+        "createRunStateStore"
+      ]
+    },
+    {
+      "name": "@petri/host-sdk",
+      "version": "1.0.0",
+      "private": true,
+      "path": "core/packages/host-sdk",
+      "exports": [
+        "HOST_SDK_API_VERSION",
+        "HOST_SDK_COMPATIBILITY_MATRIX",
+        "HOST_SDK_KERNEL_CONTRACTS",
+        "HOST_SDK_PROTOCOL_VERSIONS",
+        "createHostSdk"
+      ]
+    }
+  ],
+  "petriPureHost": {
+    "service": "core/petri-server/kernel-protocol/service.js",
+    "protocolClient": "@petri/host-protocol public createHostProtocolClient/runTaskStream",
+    "retiredShims": [
+      "core/petri-server/kernel-protocol/client.js"
+    ],
+    "retainedAdapters": [
+      {
+        "path": "core/petri-server/kernel-protocol/host-policy.js",
+        "note": "Petri policy adapter using @petri/host-policy public index"
+      },
+      {
+        "path": "core/petri-server/kernel-protocol/host-tools.js",
+        "note": "Petri project tool bridge using @petri/host-tools/@petri/host-policy public index"
+      },
+      {
+        "path": "core/petri-server/kernel-protocol/approval.js",
+        "note": "Petri legacy sync approval + approval_persistence adapter; no host-policy/lib internal require"
+      }
+    ],
+    "sharedHostContractTests": "test/helpers/host-sdk-contract.mjs used by H4 second host smoke and H5 Petri pure-host loopback smoke"
+  },
+  "skillsInventory": "docs/project-skills-ownership-2026-12-15.md",
+  "published": false,
+  "independentRepo": false,
+  "aliCloudTouched": false,
+  "protocolV1SchemaChanged": false
+}

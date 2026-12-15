@@ -2,7 +2,7 @@
 
 - **工作包**：`HOST-SDK-H5`（用户发令「H4 已验收，继续按草案推进最后一步 H5」，按 `docs/host-sdk-public-api-draft-2026-12-15.md` §6.5/§8 D9 与 plan/roadmap 执行）
 - **前置**：`HOST-SDK-PUBLIC-API-DRAFT-2026-12-15`（草案 `89b44454a`）；`HOST-SDK-H4` 已收口（代码 `19a54cda7`、收口 `8d6d7cd`）
-- **状态**：`active`（H5 API 冻结/Petri 迁移/skills 盘点/治理实现中）
+- **状态**：`completed`（代码 `3274f703a` + 本收口提交；`DONE-VERIFIED`）
 - **范围**：仅 H5——5+1 host 包 public API 1.0 冻结（版本/兼容矩阵/冻结记录/CHANGELOG）；Petri 纯净版迁移（host/kernel-protocol 使用迁到 host 公共 API、退役旧 client shim、清理重复/被取代路径，保持 Petri 行为/回归不变）；project skills 与相关文档归属盘点与过期误导清理；**不做 npm publish、不建独立仓、不操作阿里云、不改 protocol v1 冻结 schema**。
 
 ## 1. 交付边界
@@ -43,6 +43,7 @@
 ## 4. 证据与状态
 
 - 证据目录：`acceptance/host-sdk-h5-2026-12-15/`（`HOST-SDK-H5-EVIDENCE.md` + `HOST-SDK-H5-EVIDENCE.json` + `API-1.0-FREEZE-SNAPSHOT.json`）。
-- 结果与遗留限制见收口提交与证据文档。
+- 收口结果（代码 `3274f703a`）：5+1 host 包 1.0.0 冻结（README/CHANGELOG/兼容矩阵 `^1.0.0 current`/`host-sdk.v1.freeze.json`，protocol v1 schema sha 锁定未改）；Petri `kernel-protocol/service.js` 直连 `@petri/host-protocol` 公共入口并删除旧 `client.js` shim，approval 去 `host-policy/lib` 内部依赖且行为不变；skills/技能文档归属盘点与过期状态清理；HK-01 `test/host-sdk-h5.test.mjs` **4/4**；定向回归 17 文件 **92/92**（H1–H5、host-tools、cutover、回环 E2E、S3/S10/S11、boundary、closeout-cleanup、技能契约/桥）；第二宿主 smoke 共用 host 契约断言通过；`kernel-boundary-gates` PASS（kernel 75 / adapters 41 / host 34，0 违规）；`gate:code-size`/`quality:knip:check`(442)/`quality:lint:ledger`(2371)/`gate:checkjs` PASS；`closeout` 29/29（见收口提交与证据）；并发 WIP 未提交。
+- 遗留限制：全部 host 包仍 `private: true`、未 npm publish/未建独立仓（D8 维持）；1.0 为仓内 API 冻结，未对外公告；Petri 旧同步审批适配（`approval.js`）保留自有 SQLite 持久化形态，待 UI/API 后续迁移再退役；`host-policy.js`/`host-tools.js` 为 Petri 宿主适配保留；内置领域技能与 Skill 运行时实现留 Petri 宿主（仅文档归属标注）；并发 notes WIP 保留；未操作阿里云。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

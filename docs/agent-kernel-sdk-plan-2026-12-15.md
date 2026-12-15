@@ -1,7 +1,7 @@
 # 通用 Agent 内核 SDK 边界化 — 规划（2026-12-15 · planned / queued）
 
 > **用户裁决（2026-12-15）**：「按照规划，我觉得 UPG 全部完成之后再做比较好，可以先立项，排上队。」
-> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审 + 阿里云部署实施 + petri-server 云端接入 + 内核工具扩展 + 工具策略/审批 + host-sdk 草案与 H1/H2/H3/H4（2026-12-15）；对外独立仓/npm 发布未执行）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
+> **文档定位**：`AGENT-KERNEL-SDK-PLAN-2026-12-15` · canonical living-plan（**active**：S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审 + 阿里云部署实施 + petri-server 云端接入 + 内核工具扩展 + 工具策略/审批 + host-sdk 草案与 H1/H2/H3/H4/H5（2026-12-15；host public API 1.0 仓内冻结）；对外独立仓/npm 发布未执行）——登记方向、边界、执行级工作包与验收；逐包推进、收口后开下一包。
 > **准入闸门**：UPG-P0-01 … UPG-P2-04 已全部收口（2026-12-15）；S0 起仍须 owner 逐包发令。
 > **2026-12-15 细化**：吸收同日「通用 Agent SDK 讨论纪要」——分层、边界三筛、编排层、稳定与精确四件事、可迁移性、模型无关、易漏清单与抽离顺序。
 
@@ -109,6 +109,7 @@
 | HOST-SDK-H2 ✅ 2026-12-15 | host-policy + host-tools 抽取（0.1.0-preview.0，CJS + `.d.ts`，private）：规则引擎/审批/执行准入、manifest v1/registry/10 工具通用 workspace 工具包/dispatcher；剥离 projects DB/G0/Express/`PETRI_*`；Petri `host-policy/approval/host-tools` 薄适配；host-sdk 边界门禁扩展 | ✅ 已收口（代码 `1dfe86c`）；HK 6/6、定向回归 52/52、边界 75/41/19 0 违规、冻结 schema 未改；文档 `docs/host-sdk-h2-policy-tools-2026-12-15.md`；证据 `acceptance/host-sdk-h2-2026-12-15/` |
 | HOST-SDK-H3 ✅ 2026-12-15 | host-runtime 抽取（0.1.0-preview.0，CJS + `.d.ts`，private，driver 注入）：SQLite 迁移器/备份恢复 + runs/toolJobs/localEvents/approvals/idempotency/artifacts/audit 存储；剥离 better-sqlite3/Electron/petri-server/`PETRI_*`；host-sdk 边界门禁扩展 | ✅ 已收口（代码 `3d7d8a0`）；HK 7/7、定向回归 59/59、边界 75/41/30 0 违规、冻结 schema 未改；文档 `docs/host-sdk-h3-runtime-2026-12-15.md`；证据 `acceptance/host-sdk-h3-2026-12-15/` |
 | HOST-SDK-H4 ✅ 2026-12-15 | host-sdk 组合包（0.1.0-preview.0，CJS + `.d.ts`，private）：装配 5 能力包/requiredFeatures/start-close 生命周期/兼容矩阵/API RC 契约；第二宿主最小 Web/HTTP + Fetch/SSE 独立 UI + node:sqlite driver（仅 host-* 公共入口）真实 protocol v1 loopback smoke | ✅ 已收口（代码 `19a54cda7`）；HK 4/4、定向回归 63/63、边界 75/41/34 0 违规、冻结 schema 未改；文档 `docs/host-sdk-h4-sdk-second-host-2026-12-15.md`；证据 `acceptance/host-sdk-h4-2026-12-15/` |
+| HOST-SDK-H5 ✅ 2026-12-15 | API 1.0 冻结（5+1 包 1.0.0/兼容矩阵 `^1.0.0` current/`host-sdk.v1.freeze.json`/CHANGELOG）；Petri 纯宿主迁移（service 直连 host-protocol 公共入口、退役 client shim、approval 去内部依赖）；project skills 与技能文档归属盘点（Petri 宿主专用/迁去内核仓/共享）+ 过期状态清理 | ✅ 已收口（代码 `3274f703a`）；HK 4/4、定向回归 92/92、边界 75/41/34 0 违规、protocol v1 schema 未改；文档 `docs/host-sdk-h5-1.0-pure-petri-2026-12-15.md`、`docs/project-skills-ownership-2026-12-15.md`；证据 `acceptance/host-sdk-h5-2026-12-15/` |
 
 > 外部/裁决保留：G-03 Java Runtime 不可用（源码就绪）、G-04 独立仓/npm publish 待 owner、G-07 完整安装包重打（G0 边界）、G-09 协议正式 v1 冻结待对外发布裁决、G-10 线上 Provider 实测待凭据/网络。
 
@@ -150,6 +151,8 @@
 
 > **host-sdk H4（2026-12-15）**：文档 [`host-sdk-h4-sdk-second-host-2026-12-15.md`](./host-sdk-h4-sdk-second-host-2026-12-15.md)（`@petri/host-sdk` 0.1.0-preview.0 组合包 + `examples/web-host` 最小 Web/HTTP 第二宿主 + 独立 Fetch/SSE UI + node:sqlite driver；API RC 快照落档）；证据 `acceptance/host-sdk-h4-2026-12-15/`；HK 4/4、受影响定向回归 63/63（含回环 E2E 2/2）、边界 kernel 75 / adapters 41 / host 34 0 违规；冻结 schema 未改、0 新依赖、未发布；H5（1.0 冻结 + Petri 纯净版）未开工。
 
+> **host-sdk H5（2026-12-15 · 最后一步）**：文档 [`host-sdk-h5-1.0-pure-petri-2026-12-15.md`](./host-sdk-h5-1.0-pure-petri-2026-12-15.md)（5+1 host 包 1.0.0 仓内冻结：兼容矩阵 `^1.0.0` current + `host-sdk.v1.freeze.json` + CHANGELOG；Petri 纯宿主：service 直连 `@petri/host-protocol` 公共入口，退役删除旧 client shim，approval 去 host-policy/lib 内部依赖，行为不变；两宿主共用 host 契约断言）与 [`project-skills-ownership-2026-12-15.md`](./project-skills-ownership-2026-12-15.md)（skills/文档归属盘点 + 过期状态清理）；证据 `acceptance/host-sdk-h5-2026-12-15/`；HK 4/4、定向回归 17 文件 92/92（含回环 E2E 2/2、第二宿主 smoke、技能契约）、边界 kernel 75 / adapters 41 / host 34 0 违规；protocol v1 冻结 schema 未改、0 新依赖、未发布/未建仓/未操作阿里云；包保持 private，对外发布/独立仓待 owner 另裁。
+
 ## 4. 稳定与精确（工程硬要求）
 
 1. **契约版本化**：semver；破坏性改动只进大版本；兼容矩阵 + 弃用策略。
@@ -185,7 +188,7 @@
 
 ## 8. 完成语义
 
-- **本档**：规划细化 + S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审 + 阿里云部署实施 + petri-server 云端接入 + 内核工具扩展 + 工具策略/本地审批通道 + host-sdk 草案与 H1/H2/H3/H4（host-protocol/host-run-state/host-policy/host-tools/host-runtime/host-sdk 0.x 抽取 + 第二宿主 Web smoke，仓内 SDK + 缺口补强 + 宿主 adapter/深层模块迁移 + 安装包重打/版本治理 + 外部条件裁决落地 + 阿里云 protocol server 实机部署/验收 + petri-server 云端接入 + 只读 workspace 工具对齐 + 写工具审批开放 + host-protocol/host-run-state 0.x 抽取，2026-12-15）；对外独立仓/npm 发布未执行。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
+- **本档**：规划细化 + S0–S11 全部收口 + G-10 本地端点 smoke 实测通过 + 收尾整理 + 本地 protocol 回环验证 + 阿里云部署边界评审 + 阿里云部署实施 + petri-server 云端接入 + 内核工具扩展 + 工具策略/本地审批通道 + host-sdk 草案与 H1/H2/H3/H4/H5（host-protocol/host-run-state/host-policy/host-tools/host-runtime/host-sdk 1.0.0 仓内冻结 + Petri 纯宿主迁移 + 第二宿主 Web smoke + skills 归属盘点，仓内 SDK + 缺口补强 + 宿主 adapter/深层模块迁移 + 安装包重打/版本治理 + 外部条件裁决落地 + 阿里云 protocol server 实机部署/验收 + petri-server 云端接入 + 只读 workspace 工具对齐 + 写工具审批开放 + host-protocol/host-run-state 0.x 抽取，2026-12-15）；对外独立仓/npm 发布未执行。各子包开工须按 `WORK-PACKAGE-LAUNCH-CHECKLIST` 占串行槽位、HK-01 红绿先行、定向测试 + closeout + 证据落 `acceptance/` + 六件套回写。
 - **S0 DoD**：§3.1 八项交付物齐备并可复核；不改运行时代码；证据落盘；S1 清单/契约/门禁/风险获 owner 发令后进入 S1。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

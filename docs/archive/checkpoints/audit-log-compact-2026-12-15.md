@@ -29,3 +29,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T08:49:30.601Z -->
 | 🏁 **UPG-P0-02 指令与治理减重 收口**：AGENTS.md + skills 40 文件 156,716→59,770 字符（-61.9%，红线词 216→101）；7 组重复规则 canonical + 规则保全对照表；`ledger:write` + `docs:touch:monitor` 落地（docs-touch 70.47%，<30% 目标未达转观察）；HK-01 6/6；接续审计补回 CSS §5/§6/页头、委派禁区、用户偏好完整语义、knip 棘轮/auto-sync/dev 栈三面齐等；证据=acceptance/upgrade-2026-12-14/。 | 2026-12-15 | UPG-P0-02 / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T08:58:24.461Z -->
+| 🏁 **UPG-P0-03 资产减重 收口（用户发令「UPG-P0-03 资产减重 搞完」）**：acceptance 已跟踪 3,425 文件/340.78MiB→2,690 文件/44.68MiB（-86.9%；PNG 1,100/304.93→82/6.09MiB + 666 WebP；非图片 -33.3%）；repo-eligible 48.22MiB / 50MiB PASS（工作树 raw 55.77MiB 含 7.55MiB gitignored 日志与 3.55MiB 既有 WIP 未动；metrics du 65.84MB 未按 50MB 硬线宣称）；739 项外置冷存 `../Petri-asset-archive/2026-12-15/` + manifest（`--verify` 666/1/739 PASS；`assets:restore` 可还原）；p1 lint 报告 gzip 12.46→2.82MB；3D/block462 metadata 同步、block462 测试去副作用；README 304,872→37,786B + 月滚索引（registry 688 / active canonical 18）；`.git` 不重写历史，`git gc` 提交后复测 499.42MiB（较基线 +1.2%，未 rewrite；旧 PNG 留史 + 新对象入包） + 全仓 ≤5MiB 大对象门禁 + `gate:asset-weight` 入 closeout；18 项 WIP 零触碰出清单；UI 台账拆卷登记 follow-up；0 新依赖。证据=`acceptance/upgrade-2026-12-14/UPG-P0-03-EVIDENCE.md`。 | 2026-12-15 | UPG-P0-03 / COMPLETED |

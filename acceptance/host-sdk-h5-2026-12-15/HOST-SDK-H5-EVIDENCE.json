@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "kind": "host-sdk-h5-evidence",
+  "workPackage": "HOST-SDK-H5",
+  "generatedAt": "2026-12-15T09:06:00.000Z",
+  "codeCommit": "3274f703a",
+  "closeoutCommit": "this-closeout-commit",
+  "scope": {
+    "apiFreeze": {
+      "version": "1.0.0",
+      "packages": [
+        "@petri/host-protocol",
+        "@petri/host-tools",
+        "@petri/host-policy",
+        "@petri/host-runtime",
+        "@petri/host-run-state",
+        "@petri/host-sdk"
+      ],
+      "freezeRecord": "core/packages/host-sdk/host-sdk.v1.freeze.json",
+      "compatibilityMatrix": [
+        {
+          "hostSdkRange": "^1.0.0",
+          "hostApiVersion": 1,
+          "protocolVersion": 1,
+          "kernelContractVersion": 1,
+          "stateSchemaVersion": 1,
+          "status": "current"
+        }
+      ],
+      "status": "frozen-in-repo-preview",
+      "published": false,
+      "independentRepo": false,
+      "aliyunTouched": false,
+      "onePointZeroPublicAnnouncement": false
+    },
+    "petriPureMigration": {
+      "service": "core/petri-server/kernel-protocol/service.js",
+      "protocolClient": "@petri/host-protocol public createHostProtocolClient/runTaskStream",
+      "retiredShims": [
+        "core/petri-server/kernel-protocol/client.js"
+      ],
+      "retainedAdapters": [
+        "core/petri-server/kernel-protocol/host-policy.js",
+        "core/petri-server/kernel-protocol/host-tools.js",
+        "core/petri-server/kernel-protocol/approval.js"
+      ],
+      "sharedContractHelper": "test/helpers/host-sdk-contract.mjs"
+    },
+    "skillsInventory": {
+      "path": "docs/project-skills-ownership-2026-12-15.md",
+      "labels": [
+        "Petri 宿主专用",
+        "迁去内核仓",
+        "共享"
+      ],
+      "projectSkills": 7,
+      "builtinProductSkills": 14,
+      "staleDocsCleaned": [
+        "docs/architecture/skills-architecture.md",
+        "docs/skills-registry.md",
+        "docs/skills-schema.md",
+        "docs/skills-workflow-integration.md"
+      ]
+    },
+    "frozenSchema": {
+      "path": "core/packages/kernel/sdk/protocol.v1.schema.json",
+      "sha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+      "matchesFreezeBaseline": true,
+      "matchesHostApiFreeze": true,
+      "changed": false
+    },
+    "newDependencies": 0
+  },
+  "acceptance": {
+    "hk01": {
+      "command": "node --test test/host-sdk-h5.test.mjs",
+      "files": 1,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0
+    },
+    "targetedRegression": {
+      "files": 17,
+      "tests": 92,
+      "pass": 92,
+      "fail": 0,
+      "includes": [
+        "test/host-sdk-h5.test.mjs",
+        "test/host-sdk-h4.test.mjs",
+        "test/host-sdk-h3.test.mjs",
+        "test/host-sdk-h2.test.mjs",
+        "test/host-sdk-h1.test.mjs",
+        "test/kernel-protocol-host-tools.test.mjs",
+        "test/kernel-protocol-cutover.test.mjs",
+        "test/kernel-protocol-loopback.test.mjs",
+        "test/agent-kernel-sdk-s3.test.mjs",
+        "test/agent-kernel-sdk-s10.test.mjs",
+        "test/agent-kernel-sdk-s11.test.mjs",
+        "test/kernel-boundary-gates.test.mjs",
+        "test/closeout-cleanup-2026-12-15.test.mjs",
+        "test/upg-p0-01-skill-bridge-hygiene.test.mjs",
+        "test/post-s7-h9-skill-integrity.test.mjs",
+        "test/c53-skill-contract.test.mjs",
+        "test/ui-design-skill-contract.test.mjs"
+      ]
+    },
+    "boundaryGates": {
+      "command": "node scripts/kernel-boundary-gates.mjs",
+      "ok": true,
+      "filesScanned": {
+        "kernel": 75,
+        "adapters": 41,
+        "host": 34
+      },
+      "violations": 0
+    },
+    "staticGates": {
+      "codeSize": "PASS",
+      "knipRatchet": "PASS (442 keys)",
+      "lintLedger": "PASS (warnings production=1447 test=396 scripts=528; no increase)",
+      "checkjs": "PASS"
+    },
+    "docs": {
+      "docsCheck": "PASS",
+      "workingTreeRegistered": 704,
+      "cleanTreeRegistered": 703,
+      "cleanTreeManagedMarkdown": 685
+    },
+    "closeout": {
+      "command": "npm run closeout",
+      "attempts": [
+        {
+          "ok": false,
+          "gate": "test:changed",
+          "test": "test/upg-p0-02-instruction-slimming.test.mjs",
+          "reason": "instruction size 60357 > 60000 after ownership banners; trimmed banners in 7a42cd5ce (59976 chars)"
+        },
+        {
+          "ok": false,
+          "gate": "gate:tracked-consistency",
+          "reason": "host-sdk-h1 impact rule still referenced deleted client.js path; cleaned in 3274f703a"
+        },
+        {
+          "ok": false,
+          "gate": "test:changed",
+          "test": "test/platform-branch-freeze.test.mjs",
+          "reason": "host-tools node-adapters.js and host-sdk web-host server.js process.platform usages not in BASELINE; registered with reasons in 3274f703a"
+        },
+        {
+          "ok": true,
+          "exitCode": 0,
+          "note": "final run"
+        }
+      ],
+      "finalRun": {
+        "ok": true,
+        "exitCode": 0,
+        "gates": "29/29 gate chain (arch-cycles SKIPPED domain-disjoint; exit 0)",
+        "testChanged": {
+          "changedFiles": 118,
+          "nodeTestFiles": 59,
+          "nodeTests": 408,
+          "nodePass": 407,
+          "nodeFail": 0,
+          "nodeSkip": 1,
+          "frontendTestFiles": 1,
+          "frontendTests": 7,
+          "frontendPass": 7,
+          "frontendFail": 0,
+          "postH9Contracts": "11 files / 187 tests PASS"
+        },
+        "archCycles": "SKIPPED (domain-disjoint; honestly marked, not counted as PASS)",
+        "reportOnly": {
+          "skills:check": "OK",
+          "next:prompt:report": "OK",
+          "quality:perf": "red (pre-existing report-only)",
+          "quality:ear": "red (pre-existing report-only)",
+          "quality:surface": "OK",
+          "deps:outdated": "OK",
+          "assets:report": "OK"
+        }
+      }
+    }
+  },
+  "concurrentWipUntouched": true,
+  "notes": [
+    "仅 H5 范围：5+1 host 包 API 1.0 仓内冻结、Petri 纯宿主迁移、project skills/文档归属盘点与治理回写。",
+    "全部包 private:true、未 npm publish、未建独立仓、未对外公告、未操作阿里云。",
+    "protocol v1 冻结 schema 未改；Petri 旧同步审批适配/宿主适配保留并在 ledger 登记；内置产品技能内容留 Petri 宿主。",
+    "并发 notes WIP 未提交。"
+  ],
+  "codeBaseCommit": "fd5585f6b",
+  "codeFixCommits": [
+    "7a42cd5ce",
+    "3274f703a"
+  ]
+}
