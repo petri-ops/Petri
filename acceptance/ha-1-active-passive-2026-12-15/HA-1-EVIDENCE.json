@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "kind": "ha-1-active-passive-evidence",
+  "workPackage": "HA-1-ACTIVE-PASSIVE-HA-2026-12-15",
+  "generatedAt": "2026-12-15T13:30:00.000Z",
+  "codeCommit": "1374af4dd",
+  "closeoutCommit": "this-closeout-commit",
+  "q8Decision": {
+    "route": "active-passive + exclusive state volume",
+    "noPostgresRedis": true,
+    "cloudResources": "quote_first; no cloud changes this round",
+    "proto2": "wait_feedback",
+    "sec1": "hold"
+  },
+  "scope": {
+    "haModule": "scripts/kernel-protocol-ha.mjs",
+    "server": "scripts/kernel-protocol-loopback-server.mjs",
+    "releaseDrill": "scripts/host-sdk-release-drill.mjs",
+    "tests": "test/ha-1-active-passive.test.mjs",
+    "plan": "docs/ha-1-active-passive-ha-2026-12-15.md",
+    "protocolV1SchemaUnchanged": true,
+    "hostSdkFreezeExportsUnchanged": true,
+    "newDependencies": 0,
+    "cloudOperations": 0
+  },
+  "acceptance": {
+    "hk01": "4/4 PASS (test/ha-1-active-passive.test.mjs)",
+    "targeted": "34/34 PASS (HA + kernel-protocol-loopback/cutover/host-tools + orch-1/orch-2 + host-sdk-release-drill + host-sdk-eval)",
+    "closeoutCodeStage": {
+      "gateChain": "31/31 PASS (exit 0; includes eval:host-sdk:gate, release:host-sdk:pin; report-only perf/ear pre-existing red)",
+      "changedFiles": 109,
+      "nodeTestFiles": 61,
+      "nodeTests": 415,
+      "nodePass": 414,
+      "nodeFail": 0,
+      "nodeSkip": 1,
+      "frontendTestFiles": 1,
+      "frontendTests": 7,
+      "frontendPass": 7,
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "boundary": "kernel 77 / adapters 41 / host 35, 0 violations",
+      "lintLedger": "181 actual / 98 files / 116 entries; warnings 2371 unchanged",
+      "knip": 351,
+      "codeSize": "73 files / 70824 lines",
+      "trackedConsistency": 5270,
+      "checkjs": "131/131",
+      "assetWeight": "PASS (49.98MiB / 50.00MiB)"
+    },
+    "static": {
+      "protocolV1SchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+      "hostSdkFreezeSha256": "ff5829a78837da258f4ceb6ca76fc2726c7fe9814daf78e5a3e0f0c4b918bb75"
+    },
+    "closeoutFinal": {
+      "gateChain": "31/31 PASS (exit 0; includes eval:host-sdk:gate, release:host-sdk:pin; report-only perf/ear pre-existing red)",
+      "changedFiles": 116,
+      "nodeTestFiles": 61,
+      "nodeTests": 415,
+      "nodePass": 414,
+      "nodeFail": 0,
+      "nodeSkip": 1,
+      "frontendTestFiles": 1,
+      "frontendTests": 7,
+      "frontendPass": 7,
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "boundary": "kernel 77 / adapters 41 / host 35, 0 violations",
+      "lintLedger": "181 actual / 98 files / 116 entries; warnings 2371 unchanged",
+      "knip": 351,
+      "codeSize": "73 files / 70824 lines",
+      "trackedConsistency": 5270,
+      "checkjs": "131/131",
+      "assetWeight": "PASS (49.99MiB / 50.00MiB; 2860 files)"
+    }
+  },
+  "cloudQuote": {
+    "executed": false,
+    "quoteFirst": true,
+    "resources": [
+      "standby ECS (2vCPU/2GiB class, Ubuntu 24.04, Node24)",
+      "exclusive ESSD state disk 20-40GiB PL1 + snapshots/backup",
+      "entry switch: verify existing public IP/EIP or new EIP/ALB/SLB (no domain/DNS; SEC-1 hold)",
+      "standby nginx + internal CA/SNI/whitelist mirror (standby only)",
+      "release/env sync incl kernel-protocol-ha.mjs",
+      "monitoring/backup/runbook operator authorization"
+    ],
+    "estimateCnyPerMonthRange": "75-300",
+    "estimateCnyPerYearRange": "900-3600",
+    "note": "estimate only; owner Aliyun console quote required; 0 spend this round"
+  },
+  "limitations": [
+    "no cloud deployment/failover drill performed",
+    "local shared-directory simulates exclusive state volume; cross-host requires disk detach/attach orchestration",
+    "in-flight tasks terminalized failover_interrupted (no hot migration)",
+    "approval ledger primitive provided; host SQLite approval_persistence unchanged",
+    "no load/soak test; cost estimate only",
+    "SEC-1 hold; PROTO-2 wait_feedback"
+  ],
+  "pendingOwnerAuthorizations": [
+    "standby ECS",
+    "exclusive ESSD state disk + snapshot policy",
+    "EIP/entry switch (verify existing IP type)",
+    "standby nginx/internal CA/whitelist sync",
+    "release/env sync + monitoring",
+    "cloud detach/attach/EIP operator window"
+  ],
+  "concurrentWipUntouched": true
+}

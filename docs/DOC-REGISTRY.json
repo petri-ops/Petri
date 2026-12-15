@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 715,
+    "documentCount": 716,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 697
+    "managedMarkdown": 698
   },
   "documents": [
     {
@@ -14931,6 +14931,28 @@
       ],
       "registeredAt": "2026-12-15",
       "notes": "2026-12-15 H5 附带盘点：Petri project skills（.agents/skills 7 项）、技能相关文档与内置产品技能按新结构标注归属（Petri 宿主专用 / 迁去内核仓 / 共享）；过期技能文档状态清理。"
+    },
+    {
+      "id": "HA-1-ACTIVE-PASSIVE-HA-2026-12-15",
+      "path": "docs/ha-1-active-passive-ha-2026-12-15.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "ha-1-active-passive-ha",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "DONE-VERIFIED",
+      "tags": [
+        "ha-1",
+        "active-passive",
+        "state-volume",
+        "lease",
+        "fencing",
+        "governance"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 用户发令开工 P3 HA-1 + Q8 拍板（主备 + 独占状态卷，不引入 Postgres/Redis；云上资源 quote_first，本轮不动云上）：状态卷租约/fencing、状态抽象、事件游标重放、工具回调幂等/审批跨实例一次性台账、主备故障注入与单实例回滚；HK-01 4/4、定向 34/34、closeout 31/31 PASS；代码 1374af4dd；仅本地/方案（未操作阿里云）；SEC-1 hold；PROTO-2 wait_feedback；代码/收口证据 acceptance/ha-1-active-passive-2026-12-15/；并发 notes WIP 未提交。",
+      "lastVerifiedAt": "2026-12-15"
     }
   ],
   "lastUpdated": "2026-12-15"
