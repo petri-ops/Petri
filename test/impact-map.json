@@ -11608,6 +11608,45 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "agent-kernel-sdk-s10",
+      "note": "KERNEL-SDK-S10 安装包重打（G-07）+ packaged 布局实测 + kernel 生态包 semver/CHANGELOG 版本治理（不发布）。",
+      "patterns": [
+        "core/packages/kernel/package.json",
+        "core/packages/kernel/kernel-version.js",
+        "core/packages/kernel/CHANGELOG.md",
+        "core/packages/kernel/README.md",
+        "core/packages/kernel/sdk/compat.js",
+        "core/packages/kernel-adapters/package.json",
+        "core/packages/kernel-adapters/CHANGELOG.md",
+        "core/packages/kernel-cli/package.json",
+        "core/packages/kernel-cli/CHANGELOG.md",
+        "core/packages/kernel-sdk-ts/package.json",
+        "core/packages/kernel-sdk-ts/CHANGELOG.md",
+        "scripts/agent-kernel-sdk-s10.mjs",
+        "scripts/kernel-packaged-real-check.mjs",
+        "test/agent-kernel-sdk-s10.test.mjs",
+        "acceptance/agent-kernel-sdk-s10/**"
+      ],
+      "tests": [
+        "test/agent-kernel-sdk-s0.test.mjs",
+        "test/agent-kernel-sdk-s1.test.mjs",
+        "test/agent-kernel-sdk-s2.test.mjs",
+        "test/agent-kernel-sdk-s3.test.mjs",
+        "test/agent-kernel-sdk-s4.test.mjs",
+        "test/agent-kernel-sdk-s5.test.mjs",
+        "test/agent-kernel-sdk-s6.test.mjs",
+        "test/agent-kernel-sdk-s7.test.mjs",
+        "test/agent-kernel-sdk-s8.test.mjs",
+        "test/agent-kernel-sdk-s9.test.mjs",
+        "test/agent-kernel-sdk-s10.test.mjs",
+        "test/post-s7-version-parity-gate.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

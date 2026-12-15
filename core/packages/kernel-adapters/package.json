@@ -1,6 +1,6 @@
 {
   "name": "@petri/kernel-adapters",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Petri 宿主 adapter 层：模型 provider 实现、文件存储、loop 持久化、策略观察存储、工具路由适配（依赖 @petri/kernel 与注入的宿主依赖，不直连 petri-server db/routes）",
   "main": "index.js",
@@ -16,5 +16,7 @@
   },
   "engines": {
     "node": ">=24"
-  }
+  },
+  "license": "MIT",
+  "author": "Petri"
 }

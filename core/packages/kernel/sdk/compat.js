@@ -1,7 +1,7 @@
 'use strict';
 
 const SDK_NAME = '@petri/kernel-sdk';
-const SDK_VERSION = '1.0.0-preview.1';
+const SDK_VERSION = '1.0.0-preview.2';
 const SDK_API_VERSION = 1;
 const PROTOCOL_VERSION = 1;
 const DESCRIPTION_SCHEMA_VERSION = 1;

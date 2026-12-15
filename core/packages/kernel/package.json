@@ -1,6 +1,6 @@
 {
   "name": "@petri/kernel",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Petri 通用 Agent 内核（Loop/Harness/Ports/State/Runtime）— 零宿主依赖，可嵌入 SDK",
   "main": "index.js",
@@ -23,5 +23,7 @@
   },
   "engines": {
     "node": ">=24"
-  }
+  },
+  "license": "MIT",
+  "author": "Petri"
 }

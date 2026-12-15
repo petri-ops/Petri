@@ -78,7 +78,7 @@ const res = await client.runTask({ id: 't', goal: 'hi' });
 
 ## 版本化 / 兼容矩阵 / 弃用策略
 
-- SDK `1.0.0-preview.1`（API v1 / Protocol v1 / Kernel contract v1 / State schema v1）；破坏性改动只进大版本。
+- SDK `1.0.0-preview.2`（API v1 / Protocol v1 / Kernel contract v1 / State schema v1）；破坏性改动只进大版本。
 - 兼容矩阵：`sdk 1.x ↔ kernelContract 1 / stateSchema 1 / protocol 1`；`checkKernelCompatibility()` 返回不兼容原因。
 - 弃用策略：至少 2 个 minor 版本、90 天、需提供替代；`DESCRIPTION_SCHEMA_VERSION=1` 能力自描述。
 
