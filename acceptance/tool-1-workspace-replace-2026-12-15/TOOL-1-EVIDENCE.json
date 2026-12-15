@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "kind": "tool-1-workspace-replace-evidence",
+  "workPackage": "TOOL-1-WORKSPACE-REPLACE-OPEN-2026-12-15",
+  "generatedAt": "2026-12-15T11:20:00.000Z",
+  "codeCommit": "64390fbcd",
+  "closeoutCommit": "this-closeout-commit",
+  "scope": {
+    "catalog": "core/shared-backend/kernel-protocol-tools.js",
+    "hostToolPrecheck": "core/petri-server/kernel-protocol/host-tools.js",
+    "mockProviderArgs": "scripts/kernel-protocol-loopback-server.mjs",
+    "workspaceReplaceMetadata": {
+      "capability": "write",
+      "readOnly": false,
+      "needsApproval": true,
+      "riskTier": "R2",
+      "sideEffect": "workspace-write",
+      "idempotency": "keyed"
+    },
+    "stillClosed": [
+      "workspace_exec",
+      "workspace_exec_background",
+      "process_status",
+      "process_stop",
+      "resident_task_create"
+    ],
+    "protocolV1SchemaUnchanged": true,
+    "hostSdkFreezeExportsUnchanged": true,
+    "newDependencies": 0
+  },
+  "acceptance": {
+    "hk01": "4/4 PASS (test/tool-1-workspace-replace.test.mjs)",
+    "targeted": "30/30 PASS (7 files)",
+    "mvpChecks": [
+      "approval approve/deny/timeout/cancel",
+      "expectedSha required early reject",
+      "idempotent replay",
+      "content_conflict concurrent modification",
+      "oldText unique",
+      "path_escape",
+      "sensitive_path",
+      "dry_run",
+      "approval_persistence protocol_approval",
+      "OBS-1 logs/metrics correlation",
+      "protocol E2E real loopback + Petri service",
+      "no token leak"
+    ],
+    "closeoutCodeStage": {
+      "changedFiles": 115,
+      "nodeTestFiles": 77,
+      "nodeTests": 520,
+      "nodePass": 519,
+      "nodeFail": 0,
+      "nodeSkip": 1,
+      "frontendTestFiles": 1,
+      "frontendTests": 7,
+      "frontendPass": 7,
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "gateChain": "29/29 PASS (arch-cycles/quality:arch PASS; report-only perf/ear pre-existing red)"
+    },
+    "static": {
+      "boundary": "kernel 75 / adapters 41 / host 35, 0 violations",
+      "lintLedger": "PASS (181 actual / 116 entries; warnings 2371 unchanged)",
+      "knip": "PASS (351 keys)",
+      "codeSize": "PASS (73 files / 70766 lines)",
+      "trackedConsistency": "PASS (5193 refs)"
+    },
+    "docsCheck": "PASS (working 711 registered; clean commit tree 710/692)",
+    "integrationGateReruns": "eval:host-sdk:gate PASS; release:host-sdk:pin PASS",
+    "closeoutFinal": {
+      "changedFiles": 117,
+      "nodeTestFiles": 60,
+      "nodeTests": 412,
+      "nodePass": 411,
+      "nodeFail": 0,
+      "nodeSkip": 1,
+      "frontendTestFiles": 1,
+      "frontendTests": 7,
+      "frontendPass": 7,
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "gateChain": "31/31 PASS (includes eval:host-sdk:gate and release:host-sdk:pin; arch-cycles/quality:arch PASS; report-only perf/ear pre-existing red)",
+      "assetWeight": "PASS (49.80MiB / 50.00MiB, 2842 files)",
+      "logFile": "CLOSEOUT-FINAL.log.gz"
+    }
+  },
+  "limitations": [
+    "TOOL-2 and later packages not started",
+    "generic @petri/host-tools workspace_replace keeps 1.0 optional expectedSha256 semantics; protocol/Petri path enforces required + early reject",
+    "no publish/Aliyun/cloud changes",
+    "concurrent notes WIP untouched"
+  ],
+  "pendingOwnerDecisions": [],
+  "concurrentWipUntouched": true
+}

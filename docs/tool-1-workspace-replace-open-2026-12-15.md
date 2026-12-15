@@ -2,7 +2,7 @@
 
 - **工作包**：`TOOL-1-WORKSPACE-REPLACE-OPEN-2026-12-15`
 - **输入**：用户发令「把 `docs/host-sdk-post-1.0-optimization-plan-2026-12-15.md` 的 P0–P3 依次推完；OBS-1、EVAL-1、REL-1 已收口，现在继续 TOOL-1」；定义与验收见规划 §P1 TOOL-1（依赖 OBS-1、EVAL-1；审批/目录测试基座现有）。
-- **状态**：`in_progress`（实现与定向验证完成；待 closeout 收口回写）
+- **状态**：`completed`（代码 `64390fbcd` + 本收口提交；`DONE-VERIFIED`）
 - **范围**：把 `workspace_replace` 加入协议工具目录（`core/shared-backend/kernel-protocol-tools.js`，capability `write` / riskTier `R2` / `needsApproval` / sideEffect `workspace-write` / idempotency `keyed` / schema 对齐 Petri `tool-defs/workspace.js`）；Petri 宿主回调经 `@petri/host-tools` dispatcher 既有实现与 `protocol_approval` 审批通道；要求先 `workspace_read` 取 `expectedSha256` 后替换（缺失 expectedSha256 前置早拒、不进入审批），唯一 oldText、并发修改冲突、路径逃逸/敏感路径拒绝、幂等重放、拒绝/超时/取消、审计留痕；loopback mock provider 支持 JSON goal 工具参数以驱动真实协议 E2E。
 - **非目标**：不启动 TOOL-2（`workspace_exec` / 后台进程）及 ORCH 等后续包；不改 protocol v1 冻结 schema；不改 host-sdk 1.0 公共 exports/通用 workspace pack 既有行为（`workspace_replace` 1.0 兼容：提供 expectedSha 时校验，不强制）；0 新依赖；不发布/不建独立仓/不操作阿里云；并发 notes WIP 不提交。
 
@@ -30,6 +30,8 @@
 - HK-01 `node --test test/tool-1-workspace-replace.test.mjs` 4/4：目录/策略元数据；读后替换 + 审批 + 幂等重放 + `data.approval` + `approval_persistence` + OBS-1 日志/指标；缺失 expectedSha 早拒（无审批）/ 拒绝 / 超时 / 取消 / 并发修改 `content_conflict` / oldText 非唯一 / `path_escape` / `sensitive_path` / dryRun；真实 loopback + Petri service 协议 E2E（审批通过、文件替换、事件流、持久化、观测、无 token 泄漏）。
 - 既有回归：`kernel-protocol-host-tools`、`kernel-protocol-loopback`、`kernel-protocol-cutover`、`obs-1`、`eval-1`、`rel-1` 等定向全绿；边界门禁 0 违规；静态门/closeout 全绿。
 - 证据 `acceptance/tool-1-workspace-replace-2026-12-15/`；plan/roadmap/handoff/audit、registry/readings、impact-map 回写；代码与收口 commit 分离；并发 notes WIP 不提交。
+
+**验收结果（2026-12-15）**：HK-01 `test/tool-1-workspace-replace.test.mjs` **4/4**；定向回归 7 文件 30/30 PASS（含 kernel-protocol-host-tools/loopback/cutover、obs-1、eval-1、rel-1 派生）；`eval:host-sdk:gate` 与 `release:host-sdk:pin` 复跑 PASS。closeout `test:changed` changed=117 / nodeTests=60（412 tests：411 pass / 0 fail / 1 skip）+ 前端 7/7；post-h9 187 PASS；`gate:arch-cycles`/`quality:arch` PASS；边界 75/41/35 0 违规；lint ledger 181/116 warnings 2371 未涨；knip 351；code-size 73/70766；tracked-consistency 5193；asset-weight 49.80MiB/50.00MiB；`docs:check` 工作树 711 registered（clean 提交树 710/692）PASS；`closeout -- --gate eval:host-sdk:gate --gate release:host-sdk:pin` **31/31 PASS**（含 EVAL gate 与 REL pin 专项门；report-only perf/ear 既有红）；代码阶段日志 `CLOSEOUT-CODE-STAGE.log.gz`（29/29）、最终日志 `CLOSEOUT-FINAL.log.gz`（31/31）。证据 `acceptance/tool-1-workspace-replace-2026-12-15/`。
 
 ## 4. 遗留/限制
 
