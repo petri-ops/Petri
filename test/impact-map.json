@@ -11259,6 +11259,25 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "upg-p2-03-learning-loop",
+      "note": "UPG-P2-03 Learning loop：本地 opt-in 轨迹采集与隐私承诺校验、incidents→lessons→改进候选→人工批准→受控发布、版本化评测报告逐版本对比、/api/harness/learning-loop 路由；证据 acceptance/upgrade-2026-12-14/UPG-P2-03-*。",
+      "patterns": [
+        "core/petri-server/helpers/learning/learning-loop.js",
+        "core/petri-server/routes/learning-loop.js",
+        "scripts/upg-p2-03-*.mjs",
+        "test/upg-p2-03-*.test.mjs",
+        "acceptance/upgrade-2026-12-14/UPG-P2-03-*"
+      ],
+      "tests": [
+        "test/upg-p2-03-learning-loop.test.mjs",
+        "test/a3-d1-lesson-injection-guard.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "kind": "upg-p2-03-learning-loop-evidence",
+  "generatedAt": "2026-12-15T04:18:43.247Z",
+  "classification": "deterministic_local_mock_closure_no_network",
+  "privacy": {
+    "initialState": {
+      "captureOptIn": false,
+      "updatedAt": null,
+      "localOnly": true,
+      "redactSecrets": true
+    },
+    "sampleBlockedBeforeOptIn": true,
+    "optInAfter": {
+      "ok": true,
+      "captureOptIn": true,
+      "updatedAt": "2026-12-15T04:18:43.242Z"
+    },
+    "sampleRedacted": true,
+    "promise": {
+      "ok": true,
+      "checks": [
+        {
+          "name": "no_network_in_learning_loop",
+          "ok": true,
+          "detail": "no network imports/calls"
+        },
+        {
+          "name": "default_opt_in_off",
+          "ok": true,
+          "detail": "default=false"
+        },
+        {
+          "name": "local_only",
+          "ok": true,
+          "detail": "samples/candidates/evals under dataDir/learning-loop"
+        },
+        {
+          "name": "secret_redaction",
+          "ok": true,
+          "detail": "sample note redacted"
+        },
+        {
+          "name": "capture_requires_opt_in",
+          "ok": true,
+          "detail": "un-opted capture refused"
+        }
+      ]
+    }
+  },
+  "closure": {
+    "case": "learning-closure/prompt-fix",
+    "v1": {
+      "passed": false,
+      "detail": "文件 output.txt 不含目标内容"
+    },
+    "incidentCount": 2,
+    "lesson": {
+      "id": "lesson_3e7511a91f2979b542f202eec5f4d1ef1e6d90e957eb64ffa436b68e4",
+      "faultFamily": "invalid_arguments",
+      "scope": "auto",
+      "confidence": 0.51,
+      "status": "needs_human"
+    },
+    "candidate": {
+      "id": "cand_b51f684473a7",
+      "kind": "prompt",
+      "statusBefore": "pending_approval",
+      "requiresHumanApproval": true
+    },
+    "preApprovePublishRejected": true,
+    "approvedBy": "owner-p203",
+    "publishedSha256": "0274b5a5047f648fec74d518263db08f19d25a3510585f92af40ab92ecdecc4a",
+    "v2": {
+      "passed": true,
+      "detail": "文件 output.txt 含目标内容"
+    },
+    "incidentsAfterFix": 2
+  },
+  "evalReports": {
+    "v1": {
+      "schemaVersion": 1,
+      "version": "v1",
+      "suite": "learning-closure",
+      "provider": "mock",
+      "recordedAt": "2026-12-15T04:18:43.244Z",
+      "tasks": [
+        {
+          "id": "closure-prompt-fix",
+          "passed": false,
+          "criteria": [
+            {
+              "kind": "file_contains",
+              "passed": false
+            }
+          ],
+          "detail": "文件 output.txt 不含目标内容"
+        }
+      ],
+      "passed": 0,
+      "total": 1,
+      "score": 0
+    },
+    "v2": {
+      "schemaVersion": 1,
+      "version": "v2",
+      "suite": "learning-closure",
+      "provider": "mock",
+      "recordedAt": "2026-12-15T04:18:43.246Z",
+      "tasks": [
+        {
+          "id": "closure-prompt-fix",
+          "passed": true,
+          "criteria": [
+            {
+              "kind": "file_contains",
+              "passed": true
+            }
+          ],
+          "detail": "文件 output.txt 含目标内容"
+        }
+      ],
+      "passed": 1,
+      "total": 1,
+      "score": 1
+    },
+    "comparison": {
+      "ok": true,
+      "from": "v1",
+      "to": "v2",
+      "scoreBefore": 0,
+      "scoreAfter": 1,
+      "scoreDelta": 1,
+      "passedBefore": 0,
+      "passedAfter": 1,
+      "totalBefore": 1,
+      "totalAfter": 1,
+      "improved": [
+        "closure-prompt-fix"
+      ],
+      "regressed": [],
+      "deltas": [
+        {
+          "id": "closure-prompt-fix",
+          "before": false,
+          "after": true,
+          "status": "improved"
+        }
+      ]
+    }
+  },
+  "gates": {
+    "allPass": true,
+    "passed": 10,
+    "total": 10,
+    "failed": [],
+    "items": [
+      {
+        "name": "privacy_default_opt_in_required",
+        "ok": true,
+        "detail": "captureOptIn=false blocked=opt_in_required samples=0"
+      },
+      {
+        "name": "privacy_opt_in_local_redacted",
+        "ok": true,
+        "detail": "samples=1 redacted=true secretLeaked=false"
+      },
+      {
+        "name": "privacy_promise_verified",
+        "ok": true,
+        "detail": "no_network_in_learning_loop,default_opt_in_off,local_only,secret_redaction,capture_requires_opt_in"
+      },
+      {
+        "name": "failure_incident_recorded",
+        "ok": true,
+        "detail": "v1=fail incidents=2"
+      },
+      {
+        "name": "lessons_distilled",
+        "ok": true,
+        "detail": "incidents=2 lessons=1 stored=1"
+      },
+      {
+        "name": "candidate_requires_human_approval",
+        "ok": true,
+        "detail": "candidate=cand_b51f684473a7 status=pending_approval kind=prompt"
+      },
+      {
+        "name": "approve_then_publish_ok",
+        "ok": true,
+        "detail": "preApprove=human_approval_required approved=true published=true"
+      },
+      {
+        "name": "closure_v1_fail_v2_pass",
+        "ok": true,
+        "detail": "v1=fail(文件 output.txt 不含目标内容) → v2=pass(文件 output.txt 含目标内容)"
+      },
+      {
+        "name": "eval_versions_comparable",
+        "ok": true,
+        "detail": "v1=0 v2=1 delta=1 improved=closure-prompt-fix"
+      },
+      {
+        "name": "no_recurrence_after_fix",
+        "ok": true,
+        "detail": "incidents 2 → 2"
+      }
+    ]
+  },
+  "honestGaps": [
+    "本地确定性 closure 任务（现有 eval 判据 + 脚本化产出）演示失败→修复→回归闭环，不代表真实模型质量。",
+    "Learning loop 为本地 opt-in 数据与人工批准流；不接远程遥测/自动发布，物理发布仍受本地受控路径与既有治理门约束。",
+    "评测报告为本机版本化 JSON（v1/v2 可比）；跨设备分发不在本包范围。"
+  ]
+}

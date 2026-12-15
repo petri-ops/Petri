@@ -169,6 +169,8 @@ module.exports = async function registerRoutes(app) {
     ['Lesson evidence', () => require('./lesson-evidence')(app)],
     // QODER-J2：技能自进化建议（本地 lessons 审计→建议草案；忽略走独立账本；不自动建任务）
     ['Skill suggestions', () => require('./skill-suggestions')(app)],
+    // UPG-P2-03：Learning loop（本地 opt-in 采集 / 人工批准候选 / 版本化评测报告）
+    ['Learning loop', () => require('./learning-loop')(app)],
     // QODER-L6：插件生命周期/权限审计统一（只读投影 + 追加 JSONL；不碰凭据）
     ['Plugin lifecycle audit', () => require('./plugin-lifecycle-audit')(app)],
   ];
