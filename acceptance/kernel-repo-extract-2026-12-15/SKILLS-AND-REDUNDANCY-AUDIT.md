@@ -17,3 +17,10 @@
 - 现状：7 项 skills，归属分类见 `docs/project-skills-ownership-2026-12-15.md`；全局 grep 未发现直接写死 `core/packages` 路径。
 - 缺口：`petri-dev-infra` 未说明「内核/Host 源码在本地 `../petri-kernel`，改内核包需提交/tag 后更新 `kernel-repo.pin.json`，不建远端/不发布」；`petri-project-governance` 仍是 Petri 单仓 docs/registry 流程，未说明 `petri-kernel` 本地轻量版本控制；`petri-code-review` 未把「边界门禁/freeze/pin 双仓同步」列入检查点；`petri-ui-design`/`petri-css-theme` 与本次迁出无关但未做现状复核。
 - 约束：指令体量门禁（AGENTS.md + `.agents/skills/**/*.md`）当前 59991 字符 ≤ 60000，几乎满额；任何 skills 增补（需约 150–300 字符）必须先在同一文档做净零等量压缩，已按净零压缩在 skills 中落地双仓说明：`petri-dev-infra`（本地独立仓/提交 tag/更新 pin/gate:kernel-repo/本地 build:* 强制）、`petri-project-governance`（petri-kernel 不适用 Petri registry/单包治理，版本靠本地 tag+pin）、`petri-code-review`（内核/Host 改动加查边界门禁/freeze/pin 双仓一致）；同步压缩旧描述，指令体量 59989 ≤ 60000。
+
+
+## 4. 2026-12-15 二次清理执行记录
+- 历史证据 25 文件（cleanup-retirement/evals-3/stall-live/stall-verify/L3 文档）从当前树移除并迁入 `../Petri-asset-archive/2026-12-15/`（UPG-P0-03 manifest archive 739→764，`assets:verify` PASS）；impact-map 3 条 pattern 移除、knip 基线 340→336。
+- 用户资产（assets/、model3d/enclosure-wall3p0、petri-logo-concepts*、acceptance/nso-2026-11-06 2 个 summary）移至仓库外 `../Petri-user-assets/`；误入索引的 NSO 2 文件已 `git rm --cached` 回滚并从当前树删除（历史提交保留，不改写历史）。
+- 删除空目录 `concept/`、清理 `dist/`（1.3G）+`frontend/dist/`（15M）；删除全部已合并本地旧分支（41 个，保留 unmerged 分支与 gh-pages/snapshot/item24/petri-ops/w0b-backend）。
+- 仍保留：`e02-delegated-walk.cjs`（dev-verify flow，impact-map/knip 引用）；`docs/general-agent-sdk-notes`（已登记 reference）；`.petri-dev-user-data/` 6G 未动（需 owner 另行确认）。

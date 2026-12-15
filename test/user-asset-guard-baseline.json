@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "user-asset-index-guard-baseline",
-  "note": "用户资产索引保护基线（gate:user-assets 消费）：5 项 untracked 用户资产保护清单零触碰、零 stage、零提交。在制用户资产 / 临时目录保护清单：这些路径不得进入 git 索引（含暂存）。路径按「精确文件或目录前缀」匹配。上一轮保护边界为「10 项 untracked 用户资产零触碰」，此处按 2026-11-10 实测的 9 项可见条目登记；新增条目由所有者收口后自行移出。",
+  "note": "用户资产索引保护基线（gate:user-assets 消费）：5 项 untracked 用户资产保护清单零触碰、零 stage、零提交。在制用户资产 / 临时目录保护清单：这些路径不得进入 git 索引（含暂存）。路径按「精确文件或目录前缀」匹配。上一轮保护边界为「10 项 untracked 用户资产零触碰」，此处按 2026-11-10 实测的 9 项可见条目登记；新增条目由所有者收口后自行移出。 2026-12-15：具体资产文件已移至仓库外 ../Petri-user-assets/ 保留，路径保留为禁回库守卫。",
   "paths": [
     "assets/",
     "model3d/enclosure-120x80x30-wall3p0.scene3d.json",
