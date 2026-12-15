@@ -23,8 +23,8 @@
   "hits": {
     "core/petri-server/agent-tools/agent-tool-policy.js::h5ad": 1,
     "core/petri-server/db/schema.js::single-cell": 2,
-    "core/petri-server/helpers/guest-permissions.js::single-cell": 1,
-    "core/petri-server/helpers/permissions-contract.js::single-cell": 3,
+    "core/petri-server/helpers/approval/guest-permissions.js::single-cell": 1,
+    "core/petri-server/helpers/approval/permissions-contract.js::single-cell": 3,
     "core/shared-backend/capability-bundles.js::wgcna": 3,
     "core/shared-backend/project-modality.js::single-cell": 1
   },
@@ -42,7 +42,7 @@
       "reason": "存量 projects.modality 回填兼容值；schema 迁移裁决不迁移，改动需独立迁移。"
     },
     {
-      "key": "core/petri-server/helpers/guest-permissions.js::single-cell",
+      "key": "core/petri-server/helpers/approval/guest-permissions.js::single-cell",
       "category": "legacy-permission-alias",
       "owner": "BLOCK-232",
       "reason": "guest 权限 legacy 别名，存量权限 JSON 零迁移兼容读取。"
@@ -60,7 +60,7 @@
       "reason": "存量项目 modality 基础兼容值；未知值回落 general，存量不迁移。"
     },
     {
-      "key": "core/petri-server/helpers/permissions-contract.js::single-cell",
+      "key": "core/petri-server/helpers/approval/permissions-contract.js::single-cell",
       "category": "schema-backfill",
       "owner": "item86 / permissions-contract",
       "reason": "纯面抽取自 permissions.js 的 legacy 权限键别名（single-cell/spatial → data 兼容映射），零领域能力下沉；与 db/schema.js::single-cell 同族同因。"

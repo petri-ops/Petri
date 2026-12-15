@@ -28,7 +28,8 @@ test('HK-01-3：file backend 写 ai-credentials.json 0600', () => {
 });
 
 test('W7-12：Windows 0600 限额必须如实指向文档（不得称文件权限保护）', () => {
-  const atomic = fs.readFileSync(path.join(ROOT, 'core/shared-backend/atomic-file.js'), 'utf8');
+  // UPG-P0-04 D1：canonical 实现迁至 core/packages/std/atomic-file.js（旧路径保留薄 re-export）
+  const atomic = fs.readFileSync(path.join(ROOT, 'core/packages/std/atomic-file.js'), 'utf8');
   const doc = fs.readFileSync(path.join(ROOT, 'docs/block-446-credential-file-encryption-plan.md'), 'utf8');
   assert.match(atomic, /Windows 上无 0600 语义/);
   assert.match(atomic, /W7-12/);
@@ -38,7 +39,7 @@ test('W7-12：Windows 0600 限额必须如实指向文档（不得称文件权�
 });
 
 test('W7-09：safeStorage 主进程托管 + env 注入已落地；at-rest 边界如实登记', () => {
-  const crypto = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/mcp-env-crypto.js'), 'utf8');
+  const crypto = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/approval/mcp-env-crypto.js'), 'utf8');
   const bridge = fs.readFileSync(path.join(ROOT, 'core/shared-backend/keychain-crypto-bridge.js'), 'utf8');
   const doc = fs.readFileSync(path.join(ROOT, 'docs/block-446-credential-file-encryption-plan.md'), 'utf8');
   assert.match(crypto, /PETRI_MCP_ENV_KEY/);

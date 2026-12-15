@@ -83,7 +83,7 @@ test('W2 全局门已挂载到 bootstrap（非仅 files 路由）', () => {
 });
 
 test('W3 DDL 迁移：预期内已存在 → 记为 suppressed，非预期失败 → 结构化 error，且不抛', () => {
-  const { applyDdlStatements } = require(path.join(ROOT, 'core/petri-server/helpers/ddl-migrate.js'));
+  const { applyDdlStatements } = require(path.join(ROOT, 'core/petri-server/helpers/storage/ddl-migrate.js'));
   assert.equal(typeof applyDdlStatements, 'function');
 
   const calls = [];
@@ -211,7 +211,7 @@ test('W6 侦测路已消费判据（不再只依赖登记表命中）', () => {
 });
 
 test('W3 实测补充：表尚未创建（no such table）属预期，不记 error（避免启动假告警）', () => {
-  const { applyDdlStatements } = require(path.join(ROOT, 'core/petri-server/helpers/ddl-migrate.js'));
+  const { applyDdlStatements } = require(path.join(ROOT, 'core/petri-server/helpers/storage/ddl-migrate.js'));
   const exec = (sql) => {
     if (sql.includes('MISSING')) {
       const err = new Error('no such table: user_facts');
@@ -253,7 +253,7 @@ test('W7 导入源范围判据：允许根命中/越界/设备路径/NUL/相对/
 
 test('W7 fs/import-from 已消费源范围判据（含允许根 realpath 归一与 /tmp 纳入）', () => {
   const route = fs.readFileSync(path.join(ROOT, 'core/petri-server/routes/files.js'), 'utf8');
-  const roots = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/drag-source-roots.js'), 'utf8');
+  const roots = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/ui/drag-source-roots.js'), 'utf8');
   // 路由侧：调用组合判据，且在 cp 之前
   assert.match(route, /adjudicateImportSource/);
   assert.match(route, /fs\.promises\.realpath\(sourceAbsolutePath\)/);

@@ -228,7 +228,7 @@
 - W8-04【优化】`core/petri-server/db.js` 是全仓扇入最高的文件：105 个模块依赖它，1,530 行、91 个函数，加载期就执行自愈 DDL。先把 DDL 与项目 CRUD 分开。
 - W8-05【优化】`agent-task-store.js` 把存储、保留清扫、读模型聚合、进程内事件总线放在一个文件。读模型与存储分离。
 - W8-06【优化】`tools-executor.js` 2,106 行含至少 6 个可分离簇；`loop-orchestrator.js` 1,673 行，主循环里内联约 12 个横切机制。按簇拆模块，横切机制抽成中间件。
-- W8-07【优化】`core/petri-server/helpers/` 单层平铺 235 个文件。按域分子目录。
+- W8-07【优化·**已由 UPG-P0-04 收口（2026-12-15）**】`core/petri-server/helpers/` 单层平铺（现读 232 个 .js）。按域分子目录：顶层 **232→60**（172 文件 `git mv` 入 24 新域目录 + 1 并入 remote-execution；26 子目录），引用 589 处 + impact-map 162 pattern 同步；`gate:helpers-placement` 基线下调 60/60 PASS；`isPlainObject` 24 份本地定义收编 `core/packages/std` 单源、7 份本地 JSON 原子写 + 6 消费者收编 std `atomic-file`（`shared-backend/atomic-file.js` 留薄 re-export）；`sanitize*`/`resolveDataDir` 因域语义/回落差异不并。证据=`acceptance/upgrade-2026-12-14/UPG-P0-04-EVIDENCE.md`。
 - W8-08【优化】同类工具多份实现：`isPlainObject` 20 份、`sanitize*` 40 处、配置读取器 29 处、安全 JSON 解析 13 份、原子写 18 份、`resolveDataDir` 6 处、`redact*` 11 处。收进 `core/packages/std`。
 - W8-09【优化】barrel 失真：`core/shared-backend/index.js` 42 个导出里 22 个无人引用。删 barrel 或让消费者统一走它。
 - W8-10【优化】日志双轨：288 处 `console.*`，只有 26 个文件用 logger 抽象，没有统一的 logger 工厂。日志单源化。
@@ -257,7 +257,7 @@
 - W9-07【优化】前端产物：入口 chunk 665KB（gzip 204KB），首屏 CSS 单文件 468KB，装饰性水印 PNG 约 5MB。拆入口与 CSS，水印压缩或改 SVG。
 - W9-08【优化】状态密度集中在少数大组件：`SvgEditorViewer.tsx` 87 个 hook，`SimpleChat.tsx` 69，`project-workspace.tsx` 65。抽 hook、下沉。
 - W9-09【优化】内联 `style={{` 357 处 / 79 文件，tsx 硬编码色值 47 处 / 11 文件。先压热点。
-- W9-10【优化】两个巨型样式文件：`project-workspace.module.css` 7,757 行，`simple-chat.css` 5,549 行，`!important` 47 处。随组件拆分下沉。
+- W9-10【优化·**巨型 CSS 部分由 UPG-P0-04 收口（2026-12-15）**】两个巨型样式文件：`project-workspace.module.css` 7,757 行，`simple-chat.css` 5,549 行，`!important` 47 处。**P0-04 落地**：两文件改 `@import` 桶（21/16 行）+ partials（15 个 `*.module.css` 最大 685；11 个 plain `.css` 最大 668），原字节逐字节守恒、composes/作用域/层叠语义经 Vite 探针验证；`gate:css-modules` 增白名单根 family partial 放行；theme-token/CSS 契约/UI 设计门聚合读取全绿；c53 快照重算 68/68。**未做**：`!important` 47 处未动（留后续样式债批）；证据=`acceptance/upgrade-2026-12-14/UPG-P0-04-EVIDENCE.md`。
 - W9-11【优化】`localStorage` 85 处 / 41 文件，无统一封装。收口为单一 storage 封装。
 - W9-12【观察】25 个列表型组件零虚拟化。按已登记的重开条件（会话 ≥400 或节点 >10k）触发。
 - W9-13【维持】无 i18n。此前裁决为不做，维持。

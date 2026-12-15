@@ -42,7 +42,7 @@ const require = createRequire(import.meta.url);
 }
 
 const DECISION_PATH = require.resolve(path.join(root, 'core', 'petri-server', 'helpers', 'decision-api.js'));
-const MODEL_TASKS_PATH = require.resolve(path.join(root, 'core', 'petri-server', 'helpers', 'model-tasks.js'));
+const MODEL_TASKS_PATH = require.resolve(path.join(root, 'core', 'petri-server', 'helpers', 'model', 'model-tasks.js'));
 
 // mock 注入（在 require conversations 之前装 require.cache）
 const mocks = {

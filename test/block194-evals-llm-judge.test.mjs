@@ -167,7 +167,7 @@ test('设计不漂移守卫：评测层不得自己出题算分（judge 单源�
   for (const forbidden of ['完全契合', '答非所问', 'fitPass', 'askDecision', 'systemone']) {
     assert.equal(new RegExp(forbidden).test(src), false, `评测层不得出现出题/阈值/供给细节：${forbidden}`);
   }
-  const core = require('../core/petri-server/helpers/judge-core.js');
+  const core = require('../core/petri-server/helpers/decision/judge-core.js');
   const shell = require('../scripts/lib/harness/judge-core.mjs');
   assert.equal(shell.judgeOutput, core.judgeOutput, '薄壳与 canonical 单源同引用（防形状漂移）');
 });

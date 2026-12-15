@@ -26,7 +26,7 @@ process.env.PETRI_DB_PATH = path.join(tempDir, 'x.db');
 }
 
 const express = require('express');
-const modelAccess = require('../core/petri-server/helpers/model-access.js');
+const modelAccess = require('../core/petri-server/helpers/model/model-access.js');
 const { registerAiSettingsRoutes } = require('../core/petri-server/routes/ai-settings-api.js');
 
 test.after(() => {

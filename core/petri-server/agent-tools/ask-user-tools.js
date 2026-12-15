@@ -9,7 +9,7 @@
  * 无 taskId（直接调用/测试）时 fail-closed，不伪造回答。
  */
 
-const { createUserQuestion } = require('../helpers/user-question-store');
+const { createUserQuestion } = require('../helpers/agent/user-question-store');
 
 const MAX_QUESTION = 500;
 const MAX_OPTIONS = 8;

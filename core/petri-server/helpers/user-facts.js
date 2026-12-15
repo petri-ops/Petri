@@ -49,7 +49,7 @@ async function _ensureTable() {
 
 // 惰性 require 防初始化环（memory-lifecycle 不反向依赖本模块，但保持装配顺序自由）。
 function lifecycleEnsure() {
-  return require('./memory-lifecycle').ensureLifecycleColumns;
+  return require('./memory/memory-lifecycle').ensureLifecycleColumns;
 }
 
 const FACT_CATEGORIES = [
@@ -93,7 +93,7 @@ async function upsertUserFactAsync({ id, userId, projectId = null, category, con
   if (!userId || !content || !category) return null;
   await _ensureTable();
   const adb = dbMod.getAsyncDatabase();
-  const lifecycle = require('./memory-lifecycle');
+  const lifecycle = require('./memory/memory-lifecycle');
   const sqlite = dbMod.getDatabase();
   const now = new Date().toISOString();
   const pinnedVal = pinned ? 1 : 0;
@@ -150,7 +150,7 @@ async function clearUserFactsAsync(userId, projectId = null) {
   }
   // BLOCK-182 — 全链审计：清空动作留痕（删的是哪些类别随行记 note，行级历史在 llm-transcripts）。
   try {
-    require('./memory-lifecycle').appendAudit(dbMod.getDatabase(), {
+    require('./memory/memory-lifecycle').appendAudit(dbMod.getDatabase(), {
       userId, actor: 'user', action: 'clear', detail: { projectId: projectId || null },
     });
   } catch { /* 审计失败不阻塞 */ }
@@ -166,7 +166,7 @@ function _normFact(s) {
 async function buildFactsBlockAsync(userId, maxChars = 1200, projectId = null) {
   // BLOCK-182 — 惰性衰减顺带触发（与 sync 版同款，读路径顺手扫）。
   try {
-    require('./memory-lifecycle').lazyDecayFacts(dbMod.getDatabase(), userId);
+    require('./memory/memory-lifecycle').lazyDecayFacts(dbMod.getDatabase(), userId);
   } catch { /* 衰减失败不阻塞注入 */ }
   const facts = await listUserFactsAsync(userId, 80, projectId);
   if (!facts || facts.length === 0) return '';
@@ -222,7 +222,7 @@ function buildFactsBlock(userId, maxChars = 1200, projectId = null) {
   const sqlite = dbMod.getDatabase();
   // BLOCK-182 — 惰性衰减顺带触发（读路径顺手扫，同 BLOCK-180 TTL 模式）。
   try {
-    require('./memory-lifecycle').lazyDecayFacts(sqlite, userId);
+    require('./memory/memory-lifecycle').lazyDecayFacts(sqlite, userId);
   } catch { /* 衰减失败不阻塞注入 */ }
   let rows;
   try {
@@ -313,7 +313,7 @@ async function extractFactsFromMessages(messages, existingFacts) {
 
   const userPrompt = '从以下对话提取用户档案事实：\n\n' + lines + existingBlock;
 
-  const { callModelTask, parseJsonText } = require('./model-tasks');
+  const { callModelTask, parseJsonText } = require('./model/model-tasks');
   const result = await callModelTask({
     role: 'summary',
     messages: [
@@ -365,7 +365,7 @@ async function backgroundExtractFacts(userId, messages, projectId = null) {
       if (hit) {
         // BLOCK-182 矛盾消解（合并语义）：等值命中不再是静默 skip——刷新确认时间戳，
         // 用户持续提及的事实不被衰减误伤；审计 merge 留痕。
-        const lifecycle = require('./memory-lifecycle');
+        const lifecycle = require('./memory/memory-lifecycle');
         lifecycle.markConfirmed(dbMod.getDatabase(), { userId, factId: hit.id, detail: { category: f.category } });
         merged++;
         continue;

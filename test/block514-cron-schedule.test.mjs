@@ -34,11 +34,11 @@ const { runMigrations } = require('../src/migration-runner');
 await runMigrations(dbPath, path.join(REPO_ROOT, 'src', 'migrations'));
 
 const store = require('../core/petri-server/helpers/automation-store.js');
-const runner = require('../core/petri-server/helpers/automation-runner.js');
+const runner = require('../core/petri-server/helpers/automation/automation-runner.js');
 
 // ── 纯函数面（零依赖，先于 store）────────────────────────────
 
-const cron = require('../core/petri-server/helpers/cron-schedule.js');
+const cron = require('../core/petri-server/helpers/automation/cron-schedule.js');
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;

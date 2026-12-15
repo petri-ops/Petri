@@ -18,8 +18,8 @@ const resilienceMod = require('../../helpers/agent-resilience');
 const agentTaskStore = require('../../agent-task-store');
 const conversationHelper = require('../../helpers/conversations');
 const { queueUserMessage, launchUserFollowup } = require('../../agent-tools/spawn-agent-tools');
-const { getToolCancellation } = require('../../helpers/tool-cancel-registry');
-const { ackGuard } = require('../../helpers/guard-ack-store');
+const { getToolCancellation } = require('../../helpers/tools/tool-cancel-registry');
+const { ackGuard } = require('../../helpers/approval/guard-ack-store');
 // BLOCK-180 P0 — 审批请求一等资源决策（requestId 级 approve/deny + 指纹放行）
 // BLOCK-243 — scope once/task/always、updatedInput 重校验、permission.resolved 审计
 const {
@@ -28,12 +28,12 @@ const {
   getApprovalRequest,
   buildPermissionResolvedEvent,
 } = require('../../helpers/approval-request-store');
-const { revalidateUpdatedInput } = require('../../helpers/approval-input-revalidation');
+const { revalidateUpdatedInput } = require('../../helpers/approval/approval-input-revalidation');
 // QODER-A2 P2 — 按需模型解释（零新依赖，fail-soft 不阻断审批）。
-const { resolveModelExplanation } = require('../../helpers/approval-explanation');
+const { resolveModelExplanation } = require('../../helpers/approval/approval-explanation');
 const mcpServerPolicy = require('../../helpers/mcp-server-policy');
 // BLOCK-244 Q1-REM — 结构化提问回答（暂停资源的用户裁定落点）
-const { answerUserQuestion } = require('../../helpers/user-question-store');
+const { answerUserQuestion } = require('../../helpers/agent/user-question-store');
 const db = require('../../db').getAsyncDatabase();
 
 /** BLOCK-243 — 「始终信任」把该 MCP 服务 trust 置为 allow（配置写入单源=mcp-server-policy）。 */

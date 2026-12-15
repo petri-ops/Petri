@@ -8,9 +8,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { readCssLogical } from '../scripts/lib/css-logical-read.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const css = fs.readFileSync(path.join(ROOT, 'frontend/src/pages/project-workspace.module.css'), 'utf8');
+const css = readCssLogical(path.join(ROOT, 'frontend/src/pages/project-workspace.module.css'));
 
 function blockOf(selector) {
   const i = css.indexOf(selector);

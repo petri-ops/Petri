@@ -1,10 +1,9 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readCssLogical } from '../../styles/cssLogicalRead';
 
-const css = fs.readFileSync(
+const css = readCssLogical(
   path.resolve(process.cwd(), 'src/components/copilot/simple-chat.css'),
-  'utf8',
 );
 
 function declarationsStartingAt(selector: string): string {

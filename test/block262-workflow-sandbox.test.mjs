@@ -4,9 +4,9 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 
-const scriptMod = require('../core/petri-server/helpers/workflow-script.js');
+const scriptMod = require('../core/petri-server/helpers/automation/workflow-script.js');
 const { validateWorkflowMeta, hashWorkflowSource, hashWorkflowArgs, WORKFLOW_META_DEFAULTS } = scriptMod;
-const sandboxMod = require('../core/petri-server/helpers/workflow-sandbox.js');
+const sandboxMod = require('../core/petri-server/helpers/automation/workflow-sandbox.js');
 const { scanWorkflowSource, loadWorkflowModule } = sandboxMod;
 
 // ── meta 校验 ──────────────────────────────────────────────

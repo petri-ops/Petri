@@ -2,7 +2,7 @@
  * Petri shared backend — Error Log
  *
  * Append-only JSONL error log shared by all backend roles. Replaces the
- * previous petri-server/helpers/error-log.js. No external dependencies.
+ * previous petri-server/helpers/observability/error-log.js. No external dependencies.
  *
  * BLOCK-520 P0（OB-004/007）：
  *  - 写盘失败不再静默吞（getLastWriteError 可查 + stderr 留痕）

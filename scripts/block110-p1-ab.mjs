@@ -23,7 +23,7 @@ process.env.PETRI_DB_PATH = process.env.PETRI_DB_PATH
   || path.join(root, '.petri-dev-user-data', 'data', 'petri.db');
 
 const decisionApi = require(path.join(root, 'core', 'petri-server', 'helpers', 'decision-api.js'));
-const modelTasks = require(path.join(root, 'core', 'petri-server', 'helpers', 'model-tasks.js'));
+const modelTasks = require(path.join(root, 'core', 'petri-server', 'helpers', 'model', 'model-tasks.js'));
 
 const SAMPLES_N = Number(process.env.BLOCK110_AB_N || 100);
 const CONCURRENCY = Number(process.env.BLOCK110_AB_CONCURRENCY || 4);

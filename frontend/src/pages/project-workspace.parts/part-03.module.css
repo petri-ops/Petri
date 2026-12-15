@@ -1,0 +1,380 @@
+/* Center column — Agent main interaction area */
+.centerCol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--petri-bg-surface);
+  box-sizing: border-box;
+  position: relative;
+}
+
+.workspaceProjectionLayer {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspaceProjectionLayerActive {
+  display: flex;
+}
+
+.resultSurfaceEmpty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  color: var(--petri-text-tertiary);
+}
+
+/* UI-148 / T86 — 结果库（result 模式默认空态的库式浏览面板） */
+.resultsLibrary {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: var(--petri-space-5);
+  gap: var(--petri-space-4);
+  overflow: hidden;
+}
+.resultsLibraryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--petri-text-primary, #1a1a1a);
+}
+.resultsLibraryHeader strong {
+  font-size: var(--petri-font-size-body);
+}
+.resultsLibraryCount {
+  margin-left: var(--petri-space-3);
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-tertiary, #8a8a8a);
+}
+.resultsLibraryEmpty {
+  color: var(--petri-text-tertiary, #8a8a8a);
+  padding: var(--petri-space-4) 0;
+}
+.resultsLibraryList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-3);
+}
+.resultsLibraryItem {
+  /* BLOCK-369（NSO-W3b）DOM 预算起步：长列表行视口外跳过渲染（零依赖 content-visibility）。
+     行高由 contain-intrinsic-size 预估，滚动进入视口时真实渲染；hover/选中态不受影响。 */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-4);
+  width: 100%;
+  text-align: left;
+  padding: 10px var(--petri-space-4);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-surface, #ffffff);
+  color: var(--petri-text-primary, #1a1a1a);
+  cursor: pointer;
+  transition: border-color var(--petri-duration-fast) ease, background var(--petri-duration-fast) ease;
+}
+.resultsLibraryItem:hover {
+  border-color: var(--petri-accent, var(--petri-border-strong, #cfcfcf));
+  background: var(--petri-surface-hover, #f5f7fa);
+}
+.resultsLibraryItemMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.resultsLibraryItemTitle {
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.resultsLibraryItemMeta {
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-tertiary, #8a8a8a);
+}
+.resultsLibraryBadge {
+  flex: none;
+  font-size: var(--petri-font-size-sm);
+  padding: 2px var(--petri-space-3);
+  border-radius: var(--petri-radius-pill);
+  border: 1px solid transparent;
+}
+.resultsLibraryBadge[data-status='done'] {
+  color: var(--petri-status-success-fg);
+  background: rgba(46, 125, 50, 0.12);
+}
+.resultsLibraryBadge[data-status='running'] {
+  color: var(--petri-info, #1565c0);
+  background: rgba(21, 101, 192, 0.12);
+}
+.resultsLibraryBadge[data-status='pending'] {
+  color: var(--petri-text-secondary, #5a5a5a);
+  background: var(--petri-surface-strong, #f0f0f0);
+}
+.resultsLibraryBadge[data-status='failed'] {
+  color: var(--petri-danger, #c62828);
+  background: rgba(198, 40, 40, 0.12);
+}
+
+/* UI-147 / T84 — 分析入口面板（右栏「分析」tab 的内容） */
+.analysisLaunch {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: var(--petri-space-5);
+  gap: var(--petri-space-4);
+  overflow: hidden;
+}
+.analysisLaunchHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.analysisLaunchHeader strong {
+  font-size: var(--petri-font-size-body);
+  color: var(--petri-text-primary, #1a1a1a);
+}
+.analysisLaunchHint {
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-tertiary, #8a8a8a);
+}
+.analysisLaunchList {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-5);
+}
+.analysisLaunchGroupTitle {
+  font-weight: 600;
+  color: var(--petri-text-secondary, #5a5a5a);
+  margin: 0 0 var(--petri-space-3);
+}
+.analysisLaunchCards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-3);
+}
+.analysisLaunchCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-4);
+  padding: 10px var(--petri-space-4);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-surface, #ffffff);
+}
+.analysisLaunchCardMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-1);
+  min-width: 0;
+}
+.analysisLaunchCardTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+  color: var(--petri-text-primary, #1a1a1a);
+}
+.analysisLaunchDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.analysisLaunchCardDesc {
+  color: var(--petri-text-tertiary, #8a8a8a);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.analysisLaunchCardMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-secondary, #5a5a5a);
+}
+.analysisLaunchLang {
+  padding: 1px var(--petri-space-2);
+  border-radius: var(--petri-radius-sm);
+  border: 1px solid var(--petri-border-card);
+  text-transform: uppercase;
+}
+.analysisLaunchRun {
+  flex: none;
+  padding: var(--petri-space-2) 14px;
+  border-radius: var(--petri-radius-md);
+  border: 1px solid transparent;
+  background: var(--petri-accent, #3b82f6);
+  color: var(--petri-on-solid, #ffffff);
+  cursor: pointer;
+}
+.analysisLaunchRun:disabled {
+  background: var(--petri-surface-strong, #f0f0f0);
+  color: var(--petri-text-tertiary, #8a8a8a);
+  cursor: not-allowed;
+}
+
+/* Left rail — always visible on the left edge of center column */
+.leftRail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  z-index: var(--petri-z-base);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Right rail — always visible on the right edge of center column */
+.rightRail {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  z-index: var(--petri-z-base);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bottom rail — always visible at the bottom of center column */
+.bottomRail {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: var(--petri-z-base);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.leftRailHandle,
+.rightRailHandle,
+.bottomRailHandle {
+  position: absolute;
+  width: 24px;
+  height: 48px;
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-border);
+  border: 1px solid var(--petri-border-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--petri-text-secondary);
+  transition: opacity var(--petri-duration-fast), background var(--petri-duration-fast), box-shadow var(--petri-duration-fast);
+}
+
+.leftRailHandle {
+  left: 4px;
+}
+
+.rightRailHandle {
+  right: 4px;
+}
+
+.bottomRailHandle {
+  width: 48px;
+  height: 24px;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Breathing animation — subtle pulse to draw attention */
+@keyframes breathe {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--petri-text) 15%, transparent);
+    opacity: 0.7;
+  }
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+    opacity: 1;
+  }
+}
+
+.leftRailHandle.breathing,
+.rightRailHandle.breathing,
+.bottomRailHandle.breathing {
+  animation: breathe 2.4s ease-in-out infinite;
+  color: var(--petri-text);
+  border-color: var(--petri-accent-border);
+  background: var(--petri-accent-bg);
+}
+
+.leftRailHandle:hover,
+.rightRailHandle:hover,
+.bottomRailHandle:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+  box-shadow: var(--petri-shadow-menu);
+}
+
+.workspaceSessionFrame {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: var(--ws-frame-padding);
+  position: relative;
+}
+
+.workspaceSessionFrameChat {
+  justify-content: flex-end;
+  padding: var(--ws-chat-frame-padding);
+}
+
+.workspaceSessionLayout {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: var(--ws-layout-gap);
+  overflow: hidden;
+  /* UI-351 — 悬浮摘要的定位基准 */
+  position: relative;
+}
+
+/* BLOCK-395 B-11 — 零几何收敛：CenterPanel 内层此前与外层同挂
+   .workspaceSessionLayout，读码时无法区分「frame」与「layout」职责，
+   且误以为改任一层都要同步两层。这里给内层独立语义名，composes 同一份
+   规则保证 computed style 逐字不变（不用改 gap/flex/padding），
+   几何 A/B 的「改语义会窄 74px」问题因此不再存在。
+   注意：composes 必须写在被引用类定义之后——postcss-modules 按文档
+   顺序解析，前向引用会报 referenced class name not found（dev 页面整页报错）。 */
+.workspaceSessionInner {
+  composes: workspaceSessionLayout;
+}
+

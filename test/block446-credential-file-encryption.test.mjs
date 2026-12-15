@@ -19,7 +19,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { createCredentialStore } = require('../core/petri-server/helpers/credential-store.js');
-const { _resetKeyCacheForTests } = require('../core/petri-server/helpers/mcp-env-crypto.js');
+const { _resetKeyCacheForTests } = require('../core/petri-server/helpers/approval/mcp-env-crypto.js');
 
 // BLOCK-439 教训：测试不得触碰真实凭据面——密钥/凭据全部隔离在临时数据根。
 function isolatedRoot() {

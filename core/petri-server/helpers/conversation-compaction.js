@@ -19,7 +19,7 @@ const COMPACTION_ENV = 'PETRI_SESSION_COMPACTION';
 // 触发阈值：历史 token 估算超过该值且消息数超过 minMessages 时折叠旧 turns。
 // BLOCK-205（W6）— 这四个数改由 `helpers/memory-policy` 供（注册表 `memory-policy` 族）；
 // 常量保留为**基线冻结值**的声明处引用，不再参与运行时判定（避免两处真值）。
-const memoryPolicy = require('./memory-policy');
+const memoryPolicy = require('./config/memory-policy');
 const COMPACTION_TRIGGER_TOKENS = memoryPolicy.DEFAULTS.compactionTriggerTokens;
 const MIN_MESSAGES = memoryPolicy.DEFAULTS.compactionMinMessages;
 // 保留原样的最近消息数（rolling 窗口）
@@ -127,7 +127,7 @@ async function compactConversationNow({ userId, conversationId, sqlite, telemetr
   }
 
   const existing = getCompactionSync(sqlite, conversationId);
-  const { callModelTask } = require('./model-tasks');
+  const { callModelTask } = require('./model/model-tasks');
   // BLOCK-98 M2 — resilience 模式切换 9 章节系统提示词 + maxTokens 1200。
   const resilienceSystem = resilience
     ? require('./agent-resilience').SUMMARY_NINE_SECTION_PROMPT

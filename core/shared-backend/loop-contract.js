@@ -1,5 +1,7 @@
 'use strict';
 
+const { isPlainObject } = require('../packages/std/is-plain-object');
+
 /**
  * Loop Contract v1 — versioned, immutable, hashable.
  *
@@ -221,10 +223,6 @@ function sha256Hex(input) {
 
 function stableHash(semanticFields) {
   return sha256Hex(canonicalStringify(semanticFields));
-}
-
-function isPlainObject(value) {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
 function requireKeys(obj, keys, label) {

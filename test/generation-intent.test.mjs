@@ -10,7 +10,7 @@ import {
   PRESETS,
   detectIntentPreset,
   resolveGenerationParams,
-} from '../core/petri-server/helpers/generation-intent.js';
+} from '../core/petri-server/helpers/agent/generation-intent.js';
 
 test('HK-01-1：策展四档有界常量（精准0.2/平衡0.4/创作0.8/长文预算自适应）', () => {
   assert.equal(PRESETS.precise.temperature, 0.2);

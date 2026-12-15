@@ -5,14 +5,14 @@
  * Uses the Promise facade over desktop SQLite for consistent async handlers.
  */
 const express = require('express');
-const memoryPolicy = require('../helpers/memory-policy');
+const memoryPolicy = require('../helpers/config/memory-policy');
 const dbMod = require('../db');
 const adb = dbMod.getAsyncDatabase();
 const sqlite = dbMod.getDatabase();
 
 // BLOCK-434 W3（M5 接线）：迁移期 DDL 经单一入口执行——按 ddlOutcome 分类，
 // 「列已存在」记 suppressed，「磁盘/权限/语法故障」结构化可见（不静默吞、也不阻断启动）。
-const { applyDdlStatements } = require('../helpers/ddl-migrate');
+const { applyDdlStatements } = require('../helpers/storage/ddl-migrate');
 
 const migration = applyDdlStatements({
   exec: (sql) => sqlite.exec(sql),
@@ -69,7 +69,7 @@ function ensureMemorySchema() {
         await require('../helpers/user-facts').ensureUserFactsTable();
       } catch { /* owner 模块建表失败不阻塞读路径，由下游查询返回既有错误信封 */ }
       try {
-        require('../helpers/memory-vectors'); // 模块加载即幂等建 memory_vectors 表
+        require('../helpers/memory/memory-vectors'); // 模块加载即幂等建 memory_vectors 表
       } catch { /* 同上 */ }
     })();
   }
@@ -97,7 +97,7 @@ module.exports = function mountMemory(app) {
     try {
       await ensureMemorySchema();
       // BLOCK-182 — 惰性衰减顺带触发（读路径顺手扫，同 BLOCK-180 TTL 模式）。
-      try { require('../helpers/memory-lifecycle').lazyDecayFacts(sqlite, userId); } catch { /* 衰减失败不阻塞 */ }
+      try { require('../helpers/memory/memory-lifecycle').lazyDecayFacts(sqlite, userId); } catch { /* 衰减失败不阻塞 */ }
       const projectId = _projectIdFromReq(req);
       const scope = _scope(projectId);
       const rows = await adb.prepare(`SELECT id, category, content, pinned, source, project_id, status, superseded_by, created_at, updated_at FROM user_facts WHERE user_id=? AND ${scope.clause} ORDER BY pinned DESC, updated_at DESC`).all(userId, ...scope.values);
@@ -132,7 +132,7 @@ module.exports = function mountMemory(app) {
     if (!userId) return res.status(401).json({status:'error', error:'未授权'});
     try {
       await ensureMemorySchema();
-      const lifecycle = require('../helpers/memory-lifecycle');
+      const lifecycle = require('../helpers/memory/memory-lifecycle');
       const projectId = _projectIdFromReq(req);
       const scope = _scope(projectId);
       const row = await adb.prepare(`SELECT * FROM user_facts WHERE id=? AND user_id=? AND ${scope.clause}`).get(req.params.id, userId, ...scope.values);
@@ -192,7 +192,7 @@ module.exports = function mountMemory(app) {
     const userId = req.user && req.user.id;
     if (!userId) return res.status(401).json({status:'error', error:'未授权'});
     try {
-      const lifecycle = require('../helpers/memory-lifecycle');
+      const lifecycle = require('../helpers/memory/memory-lifecycle');
       lifecycle.ensureLifecycleColumns(sqlite);
       const limit = Math.max(1, Math.min(Number(req.query.limit) || 100, 500));
       res.json({status:'ok', events: lifecycle.listAudit(sqlite, userId, limit)});

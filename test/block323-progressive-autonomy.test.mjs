@@ -43,7 +43,7 @@ process.env.PETRI_LOCAL_DATA_DIR = dataDir;
 
 const userRules = require(resolve(root, 'core/petri-server/helpers/agent-user-rules.js'));
 const policy = require(resolve(root, 'core/petri-server/agent-tools/agent-tool-policy.js'));
-const riskRules = require(resolve(root, 'core/petri-server/helpers/command-risk-rules.js'));
+const riskRules = require(resolve(root, 'core/petri-server/helpers/approval/command-risk-rules.js'));
 const interceptorMod = require(resolve(root, 'core/petri-server/agent-tools/agent-tool-interceptor.js'));
 
 const EXEC_CONTRACT = { category: 'workspace', sideEffect: 'execution', riskTier: 'R2' };
@@ -153,7 +153,7 @@ test('BLOCK-323 policy：工具层 observe 仅 mutating 记录；规则在先不
 });
 
 test('BLOCK-323 观察存储：UPSERT 合并/首见样本保留/复盘/审计/留痕', async () => {
-  const store = require(resolve(root, 'core/petri-server/helpers/policy-observation-store.js'));
+  const store = require(resolve(root, 'core/petri-server/helpers/approval/policy-observation-store.js'));
   const first = await store.recordObservation({
     kind: 'rule-observe', ruleId: 'r-obs', toolName: 'workspace_exec',
     fingerprint: 'fp-a', guardKey: 'rule:r-obs', samplePreview: '{"command":"npm install"}',
@@ -198,7 +198,7 @@ test('BLOCK-323 观察存储：UPSERT 合并/首见样本保留/复盘/审计/�
 });
 
 test('BLOCK-323 拦截器胶水：最终 allow 上的 observation 落账、deny 不落账', async () => {
-  const store = require(resolve(root, 'core/petri-server/helpers/policy-observation-store.js'));
+  const store = require(resolve(root, 'core/petri-server/helpers/approval/policy-observation-store.js'));
   const handlerCalls = [];
   const interceptor = interceptorMod.createAgentToolInterceptor({
     getToolEntry: (name) => ({
@@ -238,7 +238,7 @@ test('BLOCK-323 拦截器胶水：最终 allow 上的 observation 落账、deny 
 });
 
 test('BLOCK-323 saveUserRules：动作变化记 policy-change 行（best-effort）', async () => {
-  const store = require(resolve(root, 'core/petri-server/helpers/policy-observation-store.js'));
+  const store = require(resolve(root, 'core/petri-server/helpers/approval/policy-observation-store.js'));
   const saved = userRules.saveUserRules([
     rule('r-obs', 'command-token', 'npm', 'observe'),
     rule('r-keep', 'path-glob', 'secrets/**', 'deny'),

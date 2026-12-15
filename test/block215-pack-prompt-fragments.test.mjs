@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const packRegistry = require(path.join(ROOT, 'core/shared-backend/pack-registry.js'));
-const promptFragments = require(path.join(ROOT, 'core/petri-server/helpers/pack-prompt-fragments.js'));
+const promptFragments = require(path.join(ROOT, 'core/petri-server/helpers/pack/pack-prompt-fragments.js'));
 
 function tempRoot() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'block215-prompt-fragments-'));

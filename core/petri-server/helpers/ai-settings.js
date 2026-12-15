@@ -84,7 +84,7 @@ function getAiSettings() {
     if (Object.keys(migrated.credentials).length) {
       _ensureDir();
       // W5-03 原子写单源
-      require("../../shared-backend/atomic-file").atomicWriteJson(SETTINGS_FILE, _cache, { mode: 0o600 });
+      require("../../packages/std/atomic-file").atomicWriteJson(SETTINGS_FILE, _cache, { mode: 0o600 });
     }
   } catch {
     // Another desktop process may be between truncate/write while saving.
@@ -103,7 +103,7 @@ function getAiSettings() {
       disk.model_role_bindings = { ...(disk.model_role_bindings || {}), vision: runtimeVision };
       _ensureDir();
       // W5-03 原子写单源
-      require("../../shared-backend/atomic-file").atomicWriteJson(SETTINGS_FILE, disk, { mode: 0o600 });
+      require("../../packages/std/atomic-file").atomicWriteJson(SETTINGS_FILE, disk, { mode: 0o600 });
     }
   } catch {
     // 落盘失败不阻断读取：运行时绑定已生效，下次保存设置会自然带出。
@@ -320,7 +320,7 @@ function saveAiSettings(settings) {
   }
   _cache = normalizeAiSettings(merged);
   _ensureDir();
-  require("../../shared-backend/atomic-file").atomicWriteJson(SETTINGS_FILE, _cache, { mode: 0o600 }); // W5-03 原子写单源
+  require("../../packages/std/atomic-file").atomicWriteJson(SETTINGS_FILE, _cache, { mode: 0o600 }); // W5-03 原子写单源
   _cacheSignature = _settingsFileSignature();
   return {
     dropped: [...droppedTopLevel].map((key) => ({
@@ -426,7 +426,7 @@ function getGenerationDefaults(context) {
   // 试用反馈③深化（owner msg_b9d146535752）：仅在调用方带意图上下文时启用三层优先级链；
   // 无 context 的所有既有调用保持原路径零行为变化（env > generation 裸值 > 内置缺省）。
   if (context && typeof context === 'object') {
-    const { detectIntentPreset, resolveGenerationParams } = require('./generation-intent');
+    const { detectIntentPreset, resolveGenerationParams } = require('./agent/generation-intent');
     const detected = detectIntentPreset({ userText: context.userText, taskKind: context.taskKind });
     const resolved = resolveGenerationParams({
       // env 后门已移除（msg_b8392b7ee460）：resolveGenerationParams 不再接收 env
@@ -468,7 +468,7 @@ function saveGenerationDefaults(partial) {
   const next = { ...stored, generation };
   _ensureDir();
   _ensureDir();
-  require("../../shared-backend/atomic-file").atomicWriteJson(SETTINGS_FILE, next, { mode: 0o600 }); // W5-03 原子写单源
+  require("../../packages/std/atomic-file").atomicWriteJson(SETTINGS_FILE, next, { mode: 0o600 }); // W5-03 原子写单源
   _cache = next;
   _cacheSignature = _settingsFileSignature();
   return getGenerationDefaults();
@@ -485,7 +485,7 @@ function saveReasoningSection(section) {
   const next = { ...stored, reasoning: section && typeof section === 'object' ? section : {} };
   _ensureDir();
   _ensureDir();
-  require("../../shared-backend/atomic-file").atomicWriteJson(SETTINGS_FILE, next, { mode: 0o600 }); // W5-03 原子写单源
+  require("../../packages/std/atomic-file").atomicWriteJson(SETTINGS_FILE, next, { mode: 0o600 }); // W5-03 原子写单源
   _cache = next;
   _cacheSignature = _settingsFileSignature();
   return next.reasoning;

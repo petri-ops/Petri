@@ -22,7 +22,7 @@ const {
   createFreshnessTracker,
   applyFreshnessMark,
   fingerprintOf,
-} = require('../core/petri-server/helpers/context-freshness.js');
+} = require('../core/petri-server/helpers/agent/context-freshness.js');
 const { createWorkspaceTools } = require('../core/petri-server/agent-tools/workspace-tools.js');
 
 // ---------- 纯函数：fingerprintOf ----------

@@ -4,9 +4,9 @@
  * Migrated from server.js. AI_CHAT_FINAL_VERSION v3.
  *
  * Layers wired in:
- *   - Layer 2:  chat summarization (helpers/chat-summary)
+ *   - Layer 2:  chat summarization (helpers/agent/chat-summary)
  *   - Layer 3a: structured user facts (helpers/user-facts)
- *   - Layer 3b: vector retrieval + indexing (helpers/memory-vectors)
+ *   - Layer 3b: vector retrieval + indexing (helpers/memory/memory-vectors)
  *   - SITE_SNAPSHOT_v1 prompt enrichment
  */
 
@@ -14,25 +14,25 @@ const express = require('express');
 const logger = require('../../shared-backend/logger');
 const dbMod = require('../db');
 
-const { logChatAudit } = require('../helpers/memory-privacy');
+const { logChatAudit } = require('../helpers/memory/memory-privacy');
 const { appendMessageToConversation } = require('../helpers/conversations');
-const { callModelTask } = require('../helpers/model-tasks');
+const { callModelTask } = require('../helpers/model/model-tasks');
 const { buildSystemPrompt } = require('../helpers/system-prompt');
-const { buildSiteSnapshotAsync, renderSiteSnapshotForPrompt } = require('../helpers/site-snapshot');
+const { buildSiteSnapshotAsync, renderSiteSnapshotForPrompt } = require('../helpers/web/site-snapshot');
 const { buildFactsBlockAsync, backgroundExtractFacts } = require('../helpers/user-facts');
-const { armAbortTimeout } = require('../helpers/model-timeout');
+const { armAbortTimeout } = require('../helpers/model/model-timeout');
 const {
   getChatSummaryAsync,
   summarizeMessages,
   SUMMARY_TRIGGER_AT,
   SUMMARY_KEEP_RECENT,
-} = require('../helpers/chat-summary');
+} = require('../helpers/agent/chat-summary');
 const {
   retrieveForPrompt,
   dashscopeEmbed,
   saveMemoryVector,
   MAX_CONTENT_LEN,
-} = require('../helpers/memory-vectors');
+} = require('../helpers/memory/memory-vectors');
 const {
   estimateRequestTokens,
   computeContextBreakdown,
@@ -183,7 +183,7 @@ module.exports = function registerAiChatRoute(app) {
     // BLOCK-337 P2 — 会话侧治理装载：workspacePath 只从 projects 表派生（客户端传值
     // 不采信），派生失败=零治理注入，不阻断对话。
     try {
-      require('../helpers/session-workspace').applySessionWorkspacePath(context);
+      require('../helpers/agent/session-workspace').applySessionWorkspacePath(context);
     } catch { /* 治理上下文装载失败不影响 chat */ }
 
     const { modelGateway } = require('../helpers/model-gateway');

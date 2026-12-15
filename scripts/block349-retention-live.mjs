@@ -4,7 +4,7 @@
  *
  * 双腿设计：
  *   腿1（真实老化数据）：拷贝主 dev 栈真实 DB（.petri-dev-user-data/data/petri.db）到临时目录，
- *     统计 tool_jobs 年龄分布 → 对副本跑生产 sweeper（helpers/tool-jobs-retention.js
+ *     统计 tool_jobs 年龄分布 → 对副本跑生产 sweeper（helpers/task/tool-jobs-retention.js
  *     retentionSweep，与 jobs/retention-sweeper 既有节拍同一函数）→ 前后计数对账。
  *   腿2（边界夹具）：隔离 DB 构造四类行—— aged completed / aged is_public=1（动态公开保护）/
  *     recent completed / aged 但命中 protectedJobIds（静态演示保护）→ 断言「只删 aged 非保护终态」。
@@ -23,7 +23,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'acceptance', 'block-349', 'retention-live.json');
 const Database = require('better-sqlite3');
-const { retentionSweep } = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'tool-jobs-retention.js'));
+const { retentionSweep } = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'task', 'tool-jobs-retention.js'));
 
 const DEV_DB = path.join(ROOT, '.petri-dev-user-data', 'data', 'petri.db');
 const DAY = 24 * 60 * 60 * 1000;

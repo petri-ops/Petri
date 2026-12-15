@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "kind": "upg-p0-01-project-health-metrics",
+  "date": "2026-12-15",
+  "code": {
+    "files": 1746,
+    "lines": 324333,
+    "byRoot": [
+      {
+        "root": "src",
+        "files": 105,
+        "lines": 17407
+      },
+      {
+        "root": "core/petri-server",
+        "files": 487,
+        "lines": 104840
+      },
+      {
+        "root": "frontend/src",
+        "files": 1154,
+        "lines": 202086
+      }
+    ],
+    "giantFilesTop10": [
+      {
+        "path": "frontend/src/components/desktop/desktop.css",
+        "lines": 2215
+      },
+      {
+        "path": "frontend/src/components/svg-editor/SvgEditorViewer.module.css",
+        "lines": 1996
+      },
+      {
+        "path": "frontend/src/components/svg-editor/SvgEditorViewer.tsx",
+        "lines": 1727
+      },
+      {
+        "path": "core/petri-server/agent-tools/workspace-tools.js",
+        "lines": 1629
+      },
+      {
+        "path": "core/petri-server/db.js",
+        "lines": 1537
+      },
+      {
+        "path": "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.tsx",
+        "lines": 1429
+      },
+      {
+        "path": "frontend/src/styles/custom.css",
+        "lines": 1406
+      },
+      {
+        "path": "frontend/src/components/workspace-panels/ResultArtifactShell.tsx",
+        "lines": 1343
+      },
+      {
+        "path": "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.css",
+        "lines": 1301
+      },
+      {
+        "path": "core/petri-server/helpers/scene3d.js",
+        "lines": 1286
+      }
+    ],
+    "giantFilesOver1500": 5
+  },
+  "tests": {
+    "count": 1414,
+    "nodeTests": 963,
+    "frontendTests": 451
+  },
+  "sizes": {
+    "docsBytes": 17035264,
+    "acceptanceBytes": 65769472,
+    "gitBytes": 528044032,
+    "coreBytes": 101728256,
+    "frontendSrcBytes": 17866752,
+    "srcBytes": 1110016,
+    "testBytes": 9928704
+  },
+  "instructions": {
+    "files": 40,
+    "lines": 1099,
+    "chars": 59770,
+    "redLineWordCount": 101
+  },
+  "docs": {
+    "registryDocuments": 688,
+    "activeCanonical": 18,
+    "docsTopLevelMdFiles": 658
+  },
+  "uiAudit": {
+    "entries": 589,
+    "inProgressBoldHeadings": 27,
+    "method": "heading-bold-token-heuristic"
+  },
+  "docsTouch": {
+    "windowDays": 30,
+    "since": "2026-11-15",
+    "totalCommits": 748,
+    "docsTouchCommits": 528,
+    "ratio": 0.7059
+  },
+  "workspace": {
+    "head": "28497895b",
+    "branch": "main",
+    "untrackedCount": 18
+  },
+  "goldenPath": {
+    "status": "unmeasured",
+    "measuredBy": "UPG-P0-05",
+    "note": "TTFR 计时在 UPG-P0-05 定义并实测"
+  }
+}

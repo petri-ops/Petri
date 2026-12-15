@@ -8,10 +8,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { readCssLogical } from '../scripts/lib/css-logical-read.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const css = read('frontend/src/pages/project-workspace.module.css');
+const css = readCssLogical(path.join(ROOT, 'frontend/src/pages/project-workspace.module.css'));
 const row = read('frontend/src/components/copilot/SimpleChat/SimpleChatMessageRow.tsx');
 const icon = read('frontend/src/components/icons/Icon.tsx');
 

@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "kind": "c53-responsive-a11y",
   "capability": "block473-c53-p4-responsive-a11y",
-  "sourceCommit": "63bef0ac4788af3be06aaef3fcb62242e909fe19",
-  "platform": "win32-x64",
+  "sourceCommit": "28497895b21ca2b38bca5bc6db616efa546b2548",
+  "platform": "darwin-arm64",
   "command": "node scripts/c53-responsive-a11y.mjs",
-  "generatedAt": "2026-12-07T06:26:15.982Z",
+  "generatedAt": "2026-12-15T00:23:24.672Z",
   "evidenceClass": "mechanical-gate",
   "verdict": "measured",
   "humanEyeEquivalent": false,
@@ -20,23 +20,23 @@
         "overRatchet": false,
         "focusGaps": {},
         "inertOccurrences": 3,
-        "focusVisibleRules": 100,
+        "focusVisibleRules": 111,
         "keyboardIsolationPresent": true
       },
       "source": "frontend/src CSS 全源 + ui-design-a11y.mjs FOCUS_GAP_BASELINE + nso-w3-a11y inert 语义",
       "command": "node scripts/c53-responsive-a11y.mjs",
-      "capturedAt": "2026-12-07T06:26:15.737Z"
+      "capturedAt": "2026-12-15T00:23:24.494Z"
     },
     "ariaStateMachine": {
       "value": {
         "ariaBusy": 4,
-        "roleAlert": 95,
+        "roleAlert": 96,
         "roleStatus": 55,
         "ariaLive": 13
       },
       "source": "frontend/src TSX 全源（aria-busy/role=alert/role=status/aria-live）",
       "command": "node scripts/c53-responsive-a11y.mjs",
-      "capturedAt": "2026-12-07T06:26:15.737Z"
+      "capturedAt": "2026-12-15T00:23:24.494Z"
     },
     "contrast": {
       "value": {
@@ -49,7 +49,7 @@
       },
       "source": "scripts/ui-design-a11y.mjs computeContrastPairs + custom.css token 对账表",
       "command": "node scripts/c53-responsive-a11y.mjs",
-      "capturedAt": "2026-12-07T06:26:15.737Z"
+      "capturedAt": "2026-12-15T00:23:24.494Z"
     },
     "breakpoints": {
       "value": {
@@ -92,7 +92,7 @@
       },
       "source": "frontend/src CSS 全源（@media/@container 宽度断点）",
       "command": "node scripts/c53-responsive-a11y.mjs",
-      "capturedAt": "2026-12-07T06:26:15.737Z"
+      "capturedAt": "2026-12-15T00:23:24.494Z"
     },
     "touchTargets": {
       "value": {
@@ -106,7 +106,7 @@
       },
       "source": "frontend/src/components/ui/controls/button.module.css",
       "command": "node scripts/c53-responsive-a11y.mjs",
-      "capturedAt": "2026-12-07T06:26:15.737Z"
+      "capturedAt": "2026-12-15T00:23:24.494Z"
     },
     "eightStateMatrix": {
       "value": {
@@ -116,7 +116,7 @@
       },
       "source": "scripts/ui-design-a11y.mjs STATE_MATRIX",
       "command": "node scripts/c53-responsive-a11y.mjs",
-      "capturedAt": "2026-12-07T06:26:15.737Z"
+      "capturedAt": "2026-12-15T00:23:24.494Z"
     }
   }
 }

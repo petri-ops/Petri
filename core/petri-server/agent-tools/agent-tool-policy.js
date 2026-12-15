@@ -8,14 +8,14 @@
 const MUTATING_SIDE_EFFECTS = new Set(['state-write', 'workspace-write', 'execution']);
 const READ_ONLY_RUN_TOOL_OPS = new Set(['list', 'plan', 'status', 'next', 'bind_artifact']);
 const READ_ONLY_PLAN_OPS = new Set(['list', 'get']);
-// BLOCK-180 P2 — 命令/路径风险规则单源（原内联定义原样迁 helpers/command-risk-rules.js，
+// BLOCK-180 P2 — 命令/路径风险规则单源（原内联定义原样迁 helpers/approval/command-risk-rules.js，
 // 动态防护判定与 span 分析共用，拦截与高亮不漂移）。
 const {
   DANGEROUS_FIRST_TOKENS,
   firstTokens,
   normalizePathLike,
   matchesSensitivePath,
-} = require('../helpers/command-risk-rules');
+} = require('../helpers/approval/command-risk-rules');
 // BLOCK-180 P0/P1 — 审批请求资源：指纹计算与指纹放行读侧（policy 保持纯函数，
 // 资源注册/决策在拦截器与路由层）。
 const {

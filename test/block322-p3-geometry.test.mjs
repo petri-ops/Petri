@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const scene3d = require('../core/petri-server/helpers/scene3d.js');
-const sceneStore = require('../core/petri-server/helpers/model3d-scene-store.js');
+const sceneStore = require('../core/petri-server/helpers/model3d/model3d-scene-store.js');
 
 const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
 

@@ -23,13 +23,17 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const TARGETS = [
   'frontend/src/components/copilot/copilotClient/agentTaskApi.ts',
   'core/petri-server/helpers/tools-executor.js',
+  'core/petri-server/helpers/tools-executor/private-file-handlers.js',
+  'core/petri-server/helpers/tools-executor/job-run-finalizer.js',
+  'core/petri-server/helpers/tools-executor/ssh-direct-cluster.js',
+  'core/petri-server/helpers/tools-executor/job-support.js',
   'core/petri-server/agent-runner.js',
   'core/petri-server/conversation-adapter.js',
 ];
 
 const EMPTY_PROMISE_CATCH = /\.catch\(\s*\(\s*\)\s*=>\s*\{\s*\}\s*\)/g;
 
-test('A1 HK-01：首批四文件零裸 catch / 零空 .catch(() => {})', () => {
+test('A1 HK-01：首批四文件与 UPG-P0-04 拆分模块零裸 catch / 零空 .catch(() => {})', () => {
   for (const rel of TARGETS) {
     const src = read(rel);
     assert.equal(countBareCatches(src), 0, `${rel} 仍有裸 catch {}`);
@@ -40,17 +44,19 @@ test('A1 HK-01：首批四文件零裸 catch / 零空 .catch(() => {})', () => {
 test('A1 HK-01：fail-soft 保留且注释清晰（吞错理由可追）', () => {
   // 每处 catch 体内必须有注释或语句——裸 catch 清零即机械证明「每处都写了理由」。
   // 抽样核对代表性 fail-soft 段：清理/通知降级/后台任务/事件回调兜底。
-  assert.match(read('core/petri-server/helpers/tools-executor.js'), /A1 A 类[\s\S]{0,120}rmSync\(tmp/);
+  // UPG-P0-04：final-report SSH 分支清理随 handleGenerateFinalReport 迁入 private-file-handlers.js。
+  assert.match(read('core/petri-server/helpers/tools-executor/private-file-handlers.js'), /A1 A 类[\s\S]{0,120}rmSync\(tmp/);
   assert.match(read('core/petri-server/agent-runner.js'), /coalesceTaskDeltas[\s\S]{0,120}A1 A 类/);
   assert.match(read('core/petri-server/conversation-adapter.js'), /saveMemoryVector[\s\S]{0,400}A1 A 类/);
   assert.match(read('frontend/src/components/copilot/copilotClient/agentTaskApi.ts'), /A1 A 类/);
 });
 
 test('A1 HK-01：用户可见失败路径走既有 error-log + reasonCode', () => {
-  const te = read('core/petri-server/helpers/tools-executor.js');
-  assert.match(te, /require\(['"][^'"]*error-log['"]\)/);
-  assert.match(te, /logError\([^;]*reasonCode:\s*'A1_TOOL_RESULT_MANIFEST_PARSE_FAILED'/s);
-  assert.match(te, /logError\([^;]*reasonCode:\s*'A1_TOOL_RUN_LOG_WRITE_FAILED'/s);
+  // UPG-P0-04：run.log / manifest 两处用户可见失败留痕随 finalizeJobRun 迁入 job-run-finalizer.js。
+  const finalizer = read('core/petri-server/helpers/tools-executor/job-run-finalizer.js');
+  assert.match(finalizer, /require\(['"][^'"]*error-log['"]\)/);
+  assert.match(finalizer, /logError\([^;]*reasonCode:\s*'A1_TOOL_RESULT_MANIFEST_PARSE_FAILED'/s);
+  assert.match(finalizer, /logError\([^;]*reasonCode:\s*'A1_TOOL_RUN_LOG_WRITE_FAILED'/s);
 
   const ar = read('core/petri-server/agent-runner.js');
   assert.match(ar, /require\(['"][^'"]*error-log['"]\)/);

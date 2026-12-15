@@ -55,7 +55,7 @@ const {
   createToolOutputStream,
   createToolActivityRecorder,
 } = require('./tool-events');
-const { inferExecutionPolicy } = require('../helpers/agent-execution-policy');
+const { inferExecutionPolicy } = require('../helpers/agent/agent-execution-policy');
 
 async function dispatchTool(name, argsObj, ctx = {}) {
   return interceptAgentToolCall(name, argsObj, ctx);

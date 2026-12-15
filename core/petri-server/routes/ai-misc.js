@@ -8,7 +8,7 @@
 const express = require('express');
 const dbMod = require('../db');
 const adb = dbMod.getAsyncDatabase();
-const { recordPanelUsage } = require('../helpers/panel-usage');
+const { recordPanelUsage } = require('../helpers/ui/panel-usage');
 
 module.exports = function mountMisc(app) {
 

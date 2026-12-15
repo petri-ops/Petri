@@ -1,5 +1,7 @@
 'use strict';
 
+const { isPlainObject } = require('../packages/std/is-plain-object');
+
 /**
  * shared-backend/result-annotation-contracts.js
  *
@@ -53,10 +55,6 @@ const MAX_ANNOTATIONS_PER_SCOPE = 200;
 const MAX_ANNOTATION_PAGE = 100000;
 const MIN_ANNOTATION_SIDE = 0.001;
 const MAX_ANNOTATION_IDENTIFIER_CHARS = 300;
-
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
 
 function readString(value) {
   return typeof value === 'string' ? value.trim() : '';

@@ -46,7 +46,7 @@
   },
   "frontend/src/components/copilot/SimpleChat.tsx": {
     "react-hooks/set-state-in-effect": {
-      "count": 3
+      "count": 2
     }
   },
   "frontend/src/components/copilot/SimpleChat/hooks/useApprovalFlow.ts": {

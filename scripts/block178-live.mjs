@@ -72,7 +72,11 @@ if (stackUp) {
 
 // B[接线源码面]
 {
-  const sc = fs.readFileSync(path.join(ROOT, 'frontend/src/components/copilot/SimpleChat.tsx'), 'utf8');
+  const sc = [
+    'frontend/src/components/copilot/SimpleChat.tsx',
+    'frontend/src/components/copilot/SimpleChat/SimpleChatComposer.tsx',
+    'frontend/src/components/copilot/SimpleChat/hooks/useComposerSend.ts',
+  ].map((rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8')).join('\n');
   const checks = {
     'send-stop 并存': sc.includes('data-testid="chat-stop"') && sc.includes('data-testid="chat-send"')
       && /streaming && \(/.test(sc),

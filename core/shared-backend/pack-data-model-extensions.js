@@ -1,5 +1,7 @@
 'use strict';
 
+const { isPlainObject } = require('../packages/std/is-plain-object');
+
 /**
  * BLOCK-235 — installed domain packs' data model extensions.
  *
@@ -25,10 +27,6 @@ const { resolveDataDir } = require('./data-paths');
 const MAX_FILE_BYTES = 256 * 1024;
 const MAX_PROFILES = 50;
 const MAX_ID_CHARS = 128;
-
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
 
 function readBoundedJson(filePath, packRoot, packId, warnings, label) {
   const resolved = path.resolve(filePath);

@@ -10,8 +10,8 @@
 'use strict';
 
 const express = require('express');
-const retention = require('../helpers/data-retention');
-const migration = require('../helpers/data-dir-migration');
+const retention = require('../helpers/config/data-retention');
+const migration = require('../helpers/storage/data-dir-migration');
 
 function registerDataRetentionRoutes(app) {
   app.get('/api/data/retention', (_req, res) => {

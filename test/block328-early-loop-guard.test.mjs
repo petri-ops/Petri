@@ -31,7 +31,7 @@ function freePort() {
 }
 
 test('BLOCK-328 防线①：early-loop-guard 阈值/告警/测试注入语义', () => {
-  const guard = require(resolve(root, 'core/petri-server/helpers/early-loop-guard.js'));
+  const guard = require(resolve(root, 'core/petri-server/helpers/runtime/early-loop-guard.js'));
   // 干净模块：几乎瞬时 → 不告警
   const quiet = guard.reportLoadBlock({ thresholdMs: 60_000, warn: () => { throw new Error('should not warn'); } });
   assert.equal(quiet.blocked, false);
@@ -48,7 +48,7 @@ test('BLOCK-328 防线①：early-loop-guard 阈值/告警/测试注入语义', 
 test('BLOCK-328 防线①：server.js 源码契约（守卫先于 db require，报告随后）', () => {
   const source = fs.readFileSync(resolve(root, 'core/petri-server/server-main.js'), 'utf8');
   const codeLines = source.split('\n').map((l, i) => ({ l, i })).filter(({ l }) => !l.trim().startsWith('//'));
-  const guardFirst = codeLines.find(({ l }) => l.includes("require('./helpers/early-loop-guard')"))?.i ?? -1;
+  const guardFirst = codeLines.find(({ l }) => l.includes("require('./helpers/runtime/early-loop-guard')"))?.i ?? -1;
   const dbRequire = codeLines.find(({ l }) => l.includes("require('./db')"))?.i ?? -1;
   const report = codeLines.find(({ l }) => l.includes('reportLoadBlock()'))?.i ?? -1;
   assert.ok(guardFirst >= 0 && dbRequire >= 0, '守卫与 db require 均在');

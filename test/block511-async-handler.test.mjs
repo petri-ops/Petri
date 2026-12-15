@@ -7,7 +7,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { asyncHandler, installErrorMiddleware } = require(path.resolve('.', 'core/petri-server/helpers/async-handler.js'));
+const { asyncHandler, installErrorMiddleware } = require(path.resolve('.', 'core/petri-server/helpers/runtime/async-handler.js'));
 
 test('asyncHandler 把 async rejection 转交 next(err)', async () => {
   const boom = new Error('db exploded');

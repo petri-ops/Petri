@@ -23,6 +23,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 
 const lib = require('../.agents/skills/petri-dev-infra/dev-verify/lib.cjs');
 const ROOT = lib.findRepoRoot(__dirname);
@@ -102,8 +103,10 @@ async function clipShot(client, file, selector, pad = 56) {
 }
 
 /** 源码接线断言：:hover/:active 选择器在实现源码中存在（声明层由注入激活取证，接线由本断言覆盖）。 */
-function assertSourceWiring(assert) {
-  const tree = fs.readFileSync(path.join(ROOT, 'frontend/src/pages/project-workspace.module.css'), 'utf8');
+async function assertSourceWiring(assert) {
+  // UPG-P0-04 — project-workspace.module.css 拆为 @import 桶 + family partials，走逻辑读取。
+  const { readCssLogical } = await import(pathToFileURL(path.join(ROOT, 'scripts/lib/css-logical-read.mjs')).href);
+  const tree = readCssLogical(path.join(ROOT, 'frontend/src/pages/project-workspace.module.css'));
   const card = fs.readFileSync(path.join(ROOT, 'frontend/src/components/workspace-panels/FloatCardResizer.module.css'), 'utf8');
   assert('S1_tree_hover_selectors', /workspaceFileTreeResize:hover::before/.test(tree)
     && /workspaceFileTreeResize:active::before/.test(tree), 'project-workspace.module.css');
@@ -124,7 +127,7 @@ async function main() {
     return ok === true || ok === 'true';
   };
 
-  assertSourceWiring(assert);
+  await assertSourceWiring(assert);
 
   // ── 前置：测试实例目标 ──
   const targets = await lib.pollTargets({ port: lib.TEST_INSTANCE_PORT, timeoutMs: 30000 });

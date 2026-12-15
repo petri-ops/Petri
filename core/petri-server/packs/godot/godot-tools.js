@@ -12,8 +12,8 @@
  */
 
 const path = require('path');
-const { probeGodot } = require('../../helpers/godot-provider');
-const { godotRun, validateSceneApply, applySceneEdit } = require('../../helpers/godot-tools');
+const { probeGodot } = require('../../helpers/godot/godot-provider');
+const { godotRun, validateSceneApply, applySceneEdit } = require('../../helpers/godot/godot-tools');
 
 /**
  * tool_godot_run — 运行 Godot 项目 ≤N 渲染帧并采集截图序列。

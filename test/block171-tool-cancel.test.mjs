@@ -31,7 +31,7 @@ const {
   createToolCancellation,
   getToolCancellation,
   releaseToolCancellation,
-} = require('../core/petri-server/helpers/tool-cancel-registry.js');
+} = require('../core/petri-server/helpers/tools/tool-cancel-registry.js');
 const { getToolContract } = require('../core/petri-server/agent-tools/registry.js');
 const { createWorkspaceTools } = require('../core/petri-server/agent-tools/workspace-tools.js');
 

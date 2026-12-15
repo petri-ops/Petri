@@ -6,7 +6,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const assets = require('../core/petri-server/helpers/model3d-assets.js');
+const assets = require('../core/petri-server/helpers/model3d/model3d-assets.js');
 
 function workspace() { return fs.mkdtempSync(path.join(os.tmpdir(), 'assets-')); }
 

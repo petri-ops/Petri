@@ -19,10 +19,10 @@ const { clampInteger } = require('./workspace-tools/internals'); // W8-15
  * - 终态摘要受 token 预算截断（P2 回传协议），优先返回结构化关键字段。
  */
 
-const { noStreamSubscriber } = require('../helpers/no-stream-subscriber');
+const { noStreamSubscriber } = require('../helpers/agent/no-stream-subscriber');
 const agentTaskStore = require('../agent-task-store');
 const agentRoles = require('./agent-roles');
-const subagentProfiles = require('../helpers/subagent-profile');
+const subagentProfiles = require('../helpers/config/subagent-profile');
 const {
   getAiSettings,
   getChatModelPreset,
@@ -32,10 +32,10 @@ const {
 const { aiTaskConcurrencyAcquire, aiTaskConcurrencyRelease } = require('../helpers/runtime');
 const { getOrCreateActiveConversation, getAssistantMessageByTaskId } = require('../helpers/conversations');
 // BLOCK-249（Q4a）— 结构化输出 / 团队 journal / 工具约束
-const jsonSchemaSubset = require('../helpers/json-schema-subset');
-const agentTeam = require('../helpers/agent-team');
-const agentJournal = require('../helpers/agent-journal');
-const toolFilter = require('../helpers/tool-filter');
+const jsonSchemaSubset = require('../helpers/agent/json-schema-subset');
+const agentTeam = require('../helpers/agent/agent-team');
+const agentJournal = require('../helpers/agent/agent-journal');
+const toolFilter = require('../helpers/tools/tool-filter');
 const MAX_STRUCTURED_RETRIES = 2;
 const MAX_TASK_CHARS = 8000;
 const MAX_INSTRUCTIONS_CHARS = 4000;
@@ -489,7 +489,7 @@ function launchSubAgent({ parentTaskId, userId, parentParams, parentContext, use
       context,
       userId,
       // BLOCK-335 P1 — 验证器投票（spec.kind 未注册/缺失 = null = 零变化）
-      decisionVerifier: verifySpec ? require('../helpers/verify-host').createDecisionVerifier(verifySpec, { userId }) : null,
+      decisionVerifier: verifySpec ? require('../helpers/devtools/verify-host').createDecisionVerifier(verifySpec, { userId }) : null,
       // BLOCK-520 P2（OB-008）— 目标证据验证器：有 goals/todoRefs 时构造（观测终止判定，
       // 不改写 decision、不改 decisionVerifier 默认 null；无目标则 null=零变化）
       goalVerifier: goalList.length

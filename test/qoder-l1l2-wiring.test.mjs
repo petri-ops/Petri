@@ -35,7 +35,7 @@ test('接线 additive：保留原 snippet/source/text，不替换字段', () => 
 test('红线：出网硬边界与配置族未改', () => {
   const policy = read('core/petri-server/helpers/web-fetch-policy.js');
   const schema = read('core/packages/shared-config/config-schema.js');
-  const provider = read('core/petri-server/helpers/web-search-provider.js');
+  const provider = read('core/petri-server/helpers/web/web-search-provider.js');
   assert.match(policy, /guardedFetch/, '唯一出网口仍在');
   assert.match(schema, /web-search/, '配置族仍在');
   assert.match(provider, /SEARCH_PROVIDERS/, 'provider 归一仍在');

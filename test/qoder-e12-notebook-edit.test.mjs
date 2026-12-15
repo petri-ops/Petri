@@ -17,7 +17,7 @@ import { test } from 'node:test';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MODULE = path.join(ROOT, 'core', 'petri-server', 'helpers', 'notebook-edit.js');
+const MODULE = path.join(ROOT, 'core', 'petri-server', 'helpers', 'tools', 'notebook-edit.js');
 const load = () => require(MODULE);
 
 const ipynb = (cells) => JSON.stringify({
@@ -28,7 +28,7 @@ const ipynb = (cells) => JSON.stringify({
 const codeCell = (source, id) => ({ cell_type: 'code', id, metadata: {}, execution_count: null, outputs: [], source });
 
 test('E12 P1 模块存在且零新依赖（仅 Node 内置）', () => {
-  assert.ok(fs.existsSync(MODULE), '须有 helpers/notebook-edit.js');
+  assert.ok(fs.existsSync(MODULE), '须有 helpers/tools/notebook-edit.js');
   const s = fs.readFileSync(MODULE, 'utf8');
   assert.doesNotMatch(s, /require\(['"](?!\.\.?\/|node:)/, '不得引入非本地/非 node 新依赖');
 });

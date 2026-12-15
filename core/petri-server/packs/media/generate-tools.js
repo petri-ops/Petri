@@ -11,7 +11,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { buildGeneratedArtifactUrl } = require('../../routes/generated-file');
-const { buildWorkspaceArtifactUrl } = require('../../helpers/model3d-artifact-projection');
+const { buildWorkspaceArtifactUrl } = require('../../helpers/model3d/model3d-artifact-projection');
 const { resolveDataDir } = require('../../../shared-backend/data-paths');
 
 const DEFAULT_PACK_DIR = path.resolve(__dirname, '..', '..', '..', '..', 'resources', 'built-in-packs', 'petri-pack-create');

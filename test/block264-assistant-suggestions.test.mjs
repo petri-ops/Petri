@@ -15,7 +15,7 @@ process.env.PETRI_LOCAL_DATA_DIR = tempDir;
 // 指向本进程临时目录，使测试自带隔离的「空凭据」环境，判定不再依赖开发者机器状态。
 process.env.PETRI_CREDENTIAL_BACKEND = 'file';
 
-const suggestions = require('../core/petri-server/helpers/assistant-suggestions.js');
+const suggestions = require('../core/petri-server/helpers/ui/assistant-suggestions.js');
 
 test('BLOCK-264 parseSuggestions — 纯 JSON 数组直取', () => {
   assert.deepEqual(suggestions.parseSuggestions('["问题一","问题二","问题三"]'), ['问题一', '问题二', '问题三']);

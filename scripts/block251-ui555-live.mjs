@@ -27,7 +27,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const Database = require('better-sqlite3');
-const planLifecycle = require('../core/petri-server/helpers/plan-lifecycle.js');
+const planLifecycle = require('../core/petri-server/helpers/automation/plan-lifecycle.js');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BACKEND_PORT = 3001;

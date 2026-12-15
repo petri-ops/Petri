@@ -9,7 +9,7 @@
 
 const express = require('express');
 const store = require('../helpers/automation-store');
-const { runScheduleById } = require('../helpers/automation-runner');
+const { runScheduleById } = require('../helpers/automation/automation-runner');
 
 function userIdOf(req) {
   return (req.user && req.user.id) || null;

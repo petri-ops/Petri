@@ -12,7 +12,7 @@
  * 各自状态机，本读面只回答「有什么是你还没读过的」。
  */
 
-const { getProjectNoticeStore } = require('../../helpers/project-notice-store');
+const { getProjectNoticeStore } = require('../../helpers/storage/project-notice-store');
 const { clampInteger } = require('../../agent-tools/workspace-tools/internals'); // W8-15
 
 module.exports = {

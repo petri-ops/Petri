@@ -1,0 +1,685 @@
+/* BLOCK-273 归属：pill 抓握提示形态（34px 短线加宽为抓握暗示，非全高实心条带），符合统一规范保留 */
+.embeddedTerminalResize {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: var(--petri-z-base);
+  height: 7px;
+  cursor: ns-resize;
+}
+
+.embeddedTerminalResize::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 34px;
+  height: 2px;
+  border-radius: var(--petri-radius-pill);
+  background: color-mix(in srgb, var(--petri-border-strong) 68%, transparent);
+  transform: translateX(-50%);
+  transition: width var(--petri-duration-fast) ease, background var(--petri-duration-fast) ease;
+}
+
+.embeddedTerminalResize:hover::after {
+  width: 44px;
+  background: var(--petri-accent);
+}
+
+/* Compact terminal card header, shared by light and dark application themes. */
+.embeddedTerminalHeader {
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-3);
+  height: 28px;
+  min-height: 28px;
+  padding: 1px 7px 0 11px;
+  border-bottom: 1px solid var(--petri-divider);
+  background: color-mix(in srgb, var(--petri-bg-terminal) 94%, var(--petri-bg-subtle) 6%);
+  color: var(--petri-text-terminal-muted);
+}
+
+.embeddedTerminalHeader > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--petri-text-terminal-muted);
+}
+
+.embeddedTerminalHeader small {
+  color: var(--petri-text-terminal-muted);
+  letter-spacing: 0.2px;
+}
+
+.embeddedTerminalStatusDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-text-muted);
+  flex-shrink: 0;
+}
+
+.embeddedTerminalStatusDot[data-running='true'] {
+  background: var(--petri-status-online);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--petri-status-online) 18%, transparent);
+}
+
+.embeddedTerminalHeader button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 var(--petri-space-2);
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-muted);
+  cursor: pointer;
+}
+
+.embeddedTerminalHeader button:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text-terminal-strong);
+}
+
+/* BLOCK-54 P2 — terminal tab strip (multi-tab, cap 4, codex-style pills). */
+.embeddedTerminalTabs {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  min-height: 24px;
+  padding: 2px 7px 2px var(--petri-space-3);
+  border-bottom: 1px solid var(--petri-divider);
+  background: color-mix(in srgb, var(--petri-bg-terminal) 92%, var(--petri-bg-subtle) 8%);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.embeddedTerminalTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.embeddedTerminalTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 170px;
+  padding: 0 3px 0 2px;
+  border: 1px solid transparent;
+  border-radius: var(--petri-radius-md);
+  color: var(--petri-text-terminal-muted);
+}
+
+.embeddedTerminalTab[data-exited='true'] {
+  opacity: 0.55;
+}
+
+.embeddedTerminalTabActive {
+  border-color: color-mix(in srgb, var(--petri-border-strong) 66%, transparent);
+  background: color-mix(in srgb, var(--petri-hover) 70%, transparent);
+  color: var(--petri-text-terminal-strong);
+}
+
+.embeddedTerminalTabLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 1px var(--petri-space-1);
+  border: none;
+  background: transparent;
+  color: inherit;
+  line-height: 18px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.embeddedTerminalTabLabel small {
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--petri-text-terminal-muted);
+  letter-spacing: 0.2px;
+}
+
+.embeddedTerminalTabDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-text-muted);
+  flex-shrink: 0;
+}
+
+.embeddedTerminalTabDot[data-running='true'] {
+  background: var(--petri-status-online);
+}
+
+.embeddedTerminalTabClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.embeddedTerminalTabClose:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text-terminal-strong);
+}
+
+.embeddedTerminalTabAdd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 19px;
+  padding: 0;
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.embeddedTerminalTabAdd:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text-terminal-strong);
+}
+
+/* UI-363 — tab 行右侧动作区（清空/关闭面板/上限提示），替代原独立 header 行 */
+.embeddedTerminalTabActions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.embeddedTerminalNotice {
+  padding: 1px 7px;
+  border-radius: var(--petri-radius-pill);
+  background: color-mix(in srgb, var(--petri-warning, #d97706) 14%, transparent);
+  color: var(--petri-warning, #d97706);
+  white-space: nowrap;
+}
+
+.embeddedTerminalBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
+}
+
+/* Q5-REM E9 — 双 pane 分屏：两个可见 tab 各占一列，xterm/pty 独立。 */
+.embeddedTerminalBodySplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1px;
+  background: var(--petri-border-card);
+}
+
+.embeddedTerminalBodySplit .embeddedTerminalHost {
+  min-width: 0;
+}
+
+.embeddedTerminalTabSplit {
+  box-shadow: inset 0 -2px 0 var(--petri-border-strong);
+}
+
+.embeddedTerminalHostHidden {
+  display: none;
+}
+
+.embeddedTerminalEmpty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--petri-text-terminal-muted);
+}
+
+/* xterm host — Codex-like dark terminal area */
+.embeddedTerminalHost {
+  flex: 1;
+  min-height: 0;
+  background: var(--petri-bg-terminal);
+  color: var(--petri-text-terminal-strong);
+  border-radius: 0 0 8px 8px;
+}
+
+.embeddedTerminalHost :global(.xterm) {
+  padding: var(--petri-space-2) 9px 5px;
+  height: 100%;
+  background: transparent;
+}
+
+/* UI-215 补充：xterm 可访问性隐藏 textarea 收敛 UA 默认字号（canvas 渲染不受影响） */
+.embeddedTerminalHost :global(.xterm textarea) {
+}
+
+.embeddedTerminalHost :global(.xterm-viewport),
+.embeddedTerminalHost :global(.xterm-screen) {
+  background: transparent !important;
+}
+
+.embeddedTerminalHost :global(.xterm-viewport)::-webkit-scrollbar {
+  width: 8px;
+}
+
+.embeddedTerminalHost :global(.xterm-viewport)::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.embeddedTerminalHost :global(.xterm-viewport)::-webkit-scrollbar-thumb {
+  border: 2px solid var(--petri-bg-terminal);
+  border-radius: var(--petri-radius-pill);
+  background: color-mix(in srgb, var(--petri-text-terminal-muted) 52%, transparent);
+}
+
+.embeddedTerminalOutput {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: var(--petri-space-2) 10px var(--petri-space-3);
+  overflow: auto;
+  background: var(--petri-bg-terminal);
+  color: var(--petri-text-terminal-strong);
+  font: var(--petri-font-size-sm)/1.4 var(--petri-font-mono, monospace);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.embeddedTerminalInputRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 3px var(--petri-space-4) 5px;
+  border-top: 1px solid var(--petri-divider);
+  background: var(--petri-bg-terminal);
+  color: var(--petri-text-terminal-prompt);
+  font: var(--petri-font-size-sm) var(--petri-font-mono, monospace);
+}
+
+.embeddedTerminalInputRow input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--petri-text-terminal-strong);
+  font: inherit;
+}
+
+.embeddedTerminalInputRow input::placeholder {
+  color: var(--petri-text-muted);
+}
+
+.browserPanel {
+  position: relative;
+  z-index: var(--petri-z-base);
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+}
+
+.browserPanelObscured .browserHost,
+.browserPanelObscured .browserFrame {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.terminalPanelHead,
+.browserPanelHead {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  margin: 0;
+  padding: var(--petri-space-3) 10px;
+  border: none;
+  border-bottom: 1px solid var(--petri-divider);
+  border-radius: 0;
+  background: var(--petri-bg-surface);
+  flex-shrink: 0;
+}
+
+.terminalPanelTitleWrap {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.terminalPanelTitle {
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+  color: var(--petri-text);
+}
+
+.terminalPanelMeta {
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.terminalPanelActions {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  margin-left: auto;
+}
+
+.terminalPanelActionBtn {
+  border: 1px solid transparent;
+  border-radius: var(--petri-radius-md);
+  padding: 0 var(--petri-space-3);
+  height: 24px;
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+}
+
+.terminalPanelActionBtn:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+  border-color: var(--petri-accent-border);
+}
+
+.terminalPanelHint {
+  padding: var(--petri-space-3) 10px 0;
+  color: var(--petri-status-warning-fg);
+  font-size: var(--petri-font-size-sm);
+}
+
+.terminalPanelList {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--petri-space-3) 10px 10px;
+  display: grid;
+  gap: var(--petri-space-3);
+}
+
+.terminalProcessCard {
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  overflow: hidden;
+  background: var(--petri-bg-surface);
+}
+
+.terminalProcessSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-3);
+  padding: var(--petri-space-3) var(--petri-space-4);
+  cursor: pointer;
+  list-style: none;
+}
+
+.terminalProcessSummary::-webkit-details-marker {
+  display: none;
+}
+
+.terminalProcessName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  min-width: 0;
+  font-weight: 600;
+  color: var(--petri-text);
+}
+
+.terminalProcessMeta {
+  flex-shrink: 0;
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-tertiary);
+}
+
+.terminalProcessDot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-text-muted);
+}
+
+.terminalProcessDot[data-status='running'] {
+  background: var(--petri-status-online);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--petri-status-online) 16%, transparent);
+}
+
+.terminalProcessDot[data-status='stopped'] {
+  background: var(--petri-status-warning);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--petri-status-warning) 14%, transparent);
+}
+
+.terminalProcessCommand {
+  padding: 0 var(--petri-space-4) var(--petri-space-3);
+  color: var(--petri-text-tertiary);
+  overflow-wrap: anywhere;
+}
+
+.terminalProcessOutput {
+  margin: 0;
+  padding: 10px var(--petri-space-4) var(--petri-space-4);
+  border-top: 1px solid var(--petri-divider);
+  background: var(--petri-bg-terminal);
+  color: var(--petri-text-terminal);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 220px;
+}
+
+.browserPanelControls {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  flex-shrink: 0;
+}
+
+.browserControlBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+}
+
+.browserControlBtn:hover {
+  color: var(--petri-text);
+  border-color: var(--petri-accent-border);
+}
+
+.browserUrlBar {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+}
+
+.browserUrlBar input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  padding: 0 10px;
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+  font: inherit;
+}
+
+.browserUrlBar input:focus {
+  outline: none;
+  border-color: var(--petri-accent-border);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--petri-accent) 12%, transparent);
+}
+
+.browserGoBtn {
+  border: 1px solid color-mix(in srgb, var(--petri-accent) 30%, transparent);
+  border-radius: var(--petri-radius-lg);
+  padding: 0 10px;
+  height: 28px;
+  background: var(--petri-accent);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.browserGoBtn:hover {
+  filter: brightness(1.02);
+}
+
+.browserMetaRow {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-3);
+  padding: var(--petri-space-1) 10px 0;
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-tertiary);
+}
+
+.browserHost {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-top: none;
+  border-radius: 0;
+  background: var(--petri-bg-surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.browserFrame {
+  display: block;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  background: var(--petri-bg-surface);
+}
+
+.browserHost :global(webview) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.browserError {
+  position: absolute;
+  inset: 52px 12px 12px;
+  z-index: var(--petri-z-base);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--petri-space-3);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text-secondary);
+  text-align: center;
+}
+
+.browserError strong {
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+}
+
+.browserError button {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+  cursor: pointer;
+}
+
+/* Resize handles — BLOCK-273 统一渐变规范 + UI-591 指针跟随渐晕（Qoder 完整形态）：
+   线保持中性细线不转色；悬停唯一 accent 信号 = 以指针 Y 为中心上下渐隐的椭圆 glow
+   （用户裁决：有光晕后同色竖带冗余——旧 hover accent 线/:has 分隔线转色退场）。
+   光晕中心变量 --petri-resize-glow-y 由 lib/resize-glow.ts 的 onPointerMove 刷新，
+   未跟踪时回落 50%（居中光晕）；同一范式见 workspaceFileTreeResize / FloatCardResizer。 */
+.resizeHandleV {
+  width: 9px;
+  margin-left: -4px;
+  margin-right: -4px;
+  flex-shrink: 0;
+  cursor: ew-resize;
+  background: transparent;
+  position: relative;
+  /* BLOCK-62 — 接缝高亮须全高连续：命中带走 lightbox 档压过列头 chrome，
+     否则不透明列头会截掉 ::after 第二像素造成「header 带细、栏体带粗」。 */
+  z-index: var(--petri-z-lightbox);
+  transition: background var(--petri-duration-fast) ease;
+}
+
+/* UI-668 — 模态层盖住各列时接缝让位（visibility:hidden），否则竖线穿模
+   并截走模态内 9px 的点击/拖动（实机抓真）。 */
+body:has([data-petri-layer='modal']) .resizeHandleV {
+  visibility: hidden;
+}
+
+.resizeHandleV::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 1px;
+  /* 试用反馈⑤（owner msg_c1bb714f36ce）：旧 62%×.72 实机仅 ~7% 看不清；统一用 --petri-border-strong、不叠透明度 */
+  background: var(--petri-border-strong);
+}
+
+/* 指针跟随渐晕：横跨接缝的椭圆光斑，亮部集中在指针附近、向上下渐隐 */
+.resizeHandleV::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -6px;
+  right: -6px;
+  background: radial-gradient(
+    4px 170px at 50% var(--petri-resize-glow-y, 50%),
+    color-mix(in srgb, var(--petri-accent) 30%, transparent),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity var(--petri-duration-fast) ease;
+  pointer-events: none;
+}
+
+.resizeHandleV:hover,
+.resizeHandleV:active {
+  background: transparent;
+}
+
+.resizeHandleV:hover::before,
+.resizeHandleV:active::before {
+  opacity: 1;
+}
+
+body:global(.petri-resizing-columns) .rightCol iframe,
+body:global(.petri-resizing-columns) .rightPanelTabContent iframe {
+  pointer-events: none;
+}
+

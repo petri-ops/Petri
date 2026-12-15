@@ -9,8 +9,8 @@ import { OcctKernel } from 'occt-wasm';
 
 const require = createRequire(import.meta.url);
 const cad = require('../core/petri-server/helpers/cad-exchange.js');
-const assets = require('../core/petri-server/helpers/model3d-assets.js');
-const { createCadDrawing } = require('../core/petri-server/helpers/model3d-cad-drawing.js');
+const assets = require('../core/petri-server/helpers/model3d/model3d-assets.js');
+const { createCadDrawing } = require('../core/petri-server/helpers/model3d/model3d-cad-drawing.js');
 const FIXTURE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'model3d');
 
 function workspace() {

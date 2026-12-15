@@ -26,7 +26,7 @@ export function collectMainlineTruth(root = ROOT) {
   const mcpShell = read('src/mcp-server.js');
   const registrySrc = read('core/petri-server/mcp/registry.js');
   const aiUsageSrc = read('core/petri-server/helpers/ai-usage.js');
-  const permissionsSrc = read('core/petri-server/helpers/permissions.js');
+  const permissionsSrc = read('core/petri-server/helpers/approval/permissions.js');
   const ideContractsSrc = read('core/petri-server/mcp/ide-tools/contracts.js');
   const viewerSrc = read('frontend/src/components/result-studio/viewerRegistry.ts');
 

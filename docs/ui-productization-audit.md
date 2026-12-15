@@ -7254,6 +7254,14 @@ owner y9.4 状态截图（/tmp/owner-titlebar-y9.4-residual.png，268×58）。�
 - **验证**：HK-01 红绿先行——10 红→绿（RightPanel.wave0c 2 项 / WorkbenchOverviewSurface.wb 1 项 / LeftPanel SSH / AppRailNewTask 2 项 / SimpleChat.wave0c 2 项 / useWorkspaceTitleBar 1 项 / TraceSurface active 门控 1 项 + CreateEntryRefactor 契约更新），HK 集 43/43 绿；`quality:types` 绿。
 - **边界**：无观感形态变化，主要为隐藏态轮询止血与导航/上下文修复；SSH 面板展开与新建任务预选需 owner 在 dev Electron 实机过目；观感零代签保持 in_progress。G0 永久 maintained · G1 进行中。
 
+> **UI-756 前端代码减熵——SimpleChat/巨型 CSS 拆分（2026-12-15；不占独立台账段：纯重构零视觉/交互变化）**
+> ## UI-756: UPG-P0-04 前端代码减熵——SimpleChat/巨型 CSS 拆分（2026-12-15 **in_progress**；纯重构零视觉/交互变化）
+>
+> - **来源**：UPG-P0-04 代码减熵（用户发令「UPG-P0-04 代码减熵 整完」）：拆 `frontend/src/components/copilot/SimpleChat.tsx` 1876→**915 行**（新增 `SimpleChat/SimpleChatComposer.tsx` 594、`SimpleChatTimeline.tsx` 208、hooks `useSlashComposer/useComposerSend/useComposerAttachments/useMessageChrome/useComposerDraft` 等，均 ≤700）；拆 `project-workspace.module.css` 7758→**21 行 @import 桶 + 15 个 `*.module.css` partial**（全部 ≤700）；拆 `simple-chat.css` 5572→**16 行 @import 桶 + 11 个 plain `.css` partial**（全部 ≤700）。
+> - **零视觉变化声明**：纯代码组织搬迁——CSS partials 按原顺序/原字节拼接（178,691 / 136,413 bytes 逐字节核对无丢失），`composes` 对（workspaceSessionLayout→Inner、plotCardBtn→Primary）保持同 partial 同序；SimpleChat 公开导出/行为/hook 语义/关键 effects 与 B-14 重连横幅保留；`gate:css-modules` 仅新增「白名单根的 family partial」放行（根级新增 plain CSS 仍红）；UI 设计门（ui-a11y/ui-breakpoints/ui-layout/ui-visual）与 theme-token 4 组棘轮在聚合读取下全绿。
+> - **验证**：前端 SimpleChat 定向 73 文件/426 tests + 静态/架构/设计快照 97 tests + theme-token 21/21；CSS 6 契约 46/46 + 指定 Node 测试 104/104；`quality:types` PASS；定向 ESLint 0 error/new warning；`gate:css-modules` / `gate:ui-a11y` / `gate:ui-breakpoints` / `gate:ui-layout` / `gate:ui-visual` / `gate:post-h9-contracts`（187/187）PASS；Vite 内存构建探针验证 scoped/global 语义不变。
+> - **边界**：纯重构，无可见面/交互/文案变化；不代签观感；未做实机视觉 A/B（由 split 前后等价测试 + 字节守恒 + 门禁兜底）。历史 source-hash 验收脚本（g0-rs-p4/p4r/p6/ux1h）仍记录旧 `SimpleChat.tsx`/CSS hash，若重跑需按验收脚本流程重绑。G0 永久 maintained · G1 进行中。
+
 ## UI-754: W9 前端体验与性能第一批（2026-12-08 **in_progress**；代码+单测完成，观感待 owner 实机过目）
 
 - **来源**：owner 发令「W9 按建议开整」，修复总计划 §W9。

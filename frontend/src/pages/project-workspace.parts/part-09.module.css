@@ -1,0 +1,636 @@
+/* Item list (datasets) */
+.itemList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-1);
+}
+
+.itemRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--petri-space-3);
+  padding: var(--petri-space-3);
+  border-radius: var(--petri-radius-md);
+  cursor: default;
+  transition: background var(--petri-duration-fast);
+}
+
+.itemRow:hover {
+  background: var(--petri-hover);
+}
+
+.itemMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.itemName {
+  font-size: var(--petri-font-size-body);
+  font-weight: 500;
+  color: var(--petri-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.itemSub {
+  color: var(--petri-text-tertiary);
+}
+
+/* Info block */
+.infoBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-2);
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--petri-space-3);
+  margin: 0;
+  font-size: var(--petri-font-size-body);
+}
+
+.infoLabel {
+  color: var(--petri-text-secondary);
+  flex-shrink: 0;
+}
+
+.infoValue {
+  color: var(--petri-text);
+  text-align: right;
+  word-break: break-word;
+}
+
+/* Timeline (history) */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.timelineItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: var(--petri-space-3);
+  border-radius: var(--petri-radius-md);
+  cursor: pointer;
+  transition: background var(--petri-duration-fast);
+}
+
+.timelineItem:hover {
+  background: var(--petri-hover);
+}
+
+.timelineItemActive {
+  background: var(--petri-accent-bg);
+}
+
+.timelineDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+  background: var(--petri-text-tertiary);
+}
+
+.timelineDot[data-status="running"],
+.timelineDot[data-status="pending"] {
+  background: var(--petri-status-loading);
+}
+
+.timelineDot[data-status="done"] {
+  background: var(--petri-status-online);
+}
+
+.timelineDot[data-status="failed"] {
+  background: var(--petri-status-error);
+}
+
+.timelineContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.timelineTitle {
+  font-size: var(--petri-font-size-body);
+  font-weight: 500;
+  color: var(--petri-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timelineTime {
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-tertiary);
+}
+
+.timelineStatus {
+  font-size: var(--petri-font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.timelineStatus[data-status="running"],
+.timelineStatus[data-status="pending"] {
+  color: var(--petri-status-loading);
+}
+
+.timelineStatus[data-status="done"] {
+  color: var(--petri-status-online);
+}
+
+.timelineStatus[data-status="failed"] {
+  color: var(--petri-status-error);
+}
+
+/* Result view */
+.resultView {
+  /*
+    Establishes the inline-size container that UI-049's fix depends on.
+    That fix collapses .resultScientificDeliveryGrid below 520px via
+    @container, replacing a whole-window @media query that mis-judged a
+    ~340px column. It was verified on .resultSidebarRoot — and then
+    5f3cd5e (G0-RS-P1) moved the result surface to the centre and removed
+    the sidebar mount, leaving the query with no container ancestor on the
+    branch users actually see. The two are sibling returns in
+    ResultArtifactShell, not nested, so nothing inherited it.
+  */
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: auto;
+}
+
+.scheduledResultCol .resultView {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  max-width: none;
+}
+
+.resultReportExportLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--petri-space-2);
+  margin-top: 0;
+  color: var(--text-tertiary);
+}
+
+.resultReportExportLinks a {
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+
+.resultReportTechnicalName {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  margin: 0;
+  padding: 2px 0 var(--petri-space-2);
+}
+
+.resultReportActionStatus,
+.resultReportActionError {
+  flex-basis: 100%;
+  line-height: 1.45;
+}
+
+.resultReportActionStatus { color: var(--petri-text-tertiary); }
+.resultReportActionError { color: var(--petri-danger); }
+
+.resultReportSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.resultReportCanvas {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.resultReportIframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border: none;
+  background: var(--petri-bg-surface);
+}
+
+.resultReportSection .resultMetrics {
+  margin-bottom: 0;
+}
+
+.resultReportSection .resultFocusBody {
+  min-height: 260px;
+  max-height: 58vh;
+}
+
+.resultReportSection .resultFocusBody .resultPreviewFrame {
+  height: 640px;
+}
+
+.resultReportSection .resultFocusBody .textPreview {
+  margin: 0;
+}
+
+.resultReportSection .plotCardGrid,
+.resultReportSection .fileCardGrid,
+.resultReportSection .jobDetails {
+  margin: 0;
+}
+
+.resultReportSection .jobDetails {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.resultReportSection .jobDetailSection {
+  min-width: 0;
+}
+
+.resultRawToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-4);
+  margin: var(--petri-space-1) 0 10px;
+  padding: var(--petri-space-4) 14px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-surface);
+}
+
+.resultRawToggleCopy {
+  min-width: 0;
+  display: grid;
+  gap: var(--petri-space-1);
+}
+
+.resultRawToggleText {
+  font-size: var(--petri-font-size-body);
+  line-height: 1.4;
+  color: var(--petri-text-secondary);
+}
+
+.resultHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--petri-space-4);
+  margin-bottom: 14px;
+  padding: 18px 18px 14px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-surface);
+}
+
+.resultHeaderTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.resultHeaderMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--petri-space-2) 10px;
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-tertiary);
+}
+
+.resultHeaderMeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+}
+
+.resultHeaderActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.resultTitle {
+  font-size: var(--petri-font-size-xl);
+  font-weight: 600;
+  margin: 0;
+  color: var(--petri-text);
+}
+
+.resultMetrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.resultMetricCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-4) 14px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-surface);
+}
+
+.resultMetricCard span {
+  color: var(--petri-text-tertiary);
+}
+
+.resultMetricCard strong {
+  font-size: var(--petri-font-size-xl);
+  line-height: 1;
+  color: var(--petri-text);
+}
+
+.resultFocusPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-4);
+  margin-bottom: var(--petri-space-5);
+  padding: 14px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-surface);
+}
+
+.resultFocusHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--petri-space-4);
+}
+
+.resultFocusHeaderMain {
+  min-width: 0;
+  display: grid;
+  gap: var(--petri-space-1);
+}
+
+.resultFocusLabel {
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--petri-text-tertiary);
+}
+
+.resultFocusName {
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+  color: var(--petri-text);
+}
+
+.resultFocusActions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.resultFocusActionLink,
+.resultFocusActionHint {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--petri-radius-lg);
+  font-size: var(--petri-font-size-sm);
+  text-decoration: none;
+}
+
+.resultFocusActionLink {
+  border: 1px solid var(--petri-border-card);
+  background: var(--petri-surface);
+  color: var(--petri-text-secondary);
+}
+
+.resultFocusActionHint {
+  background: var(--petri-accent-bg);
+  color: var(--petri-text);
+}
+
+.resultFocusBody {
+  min-height: 280px;
+  max-height: 62vh;
+  overflow: auto;
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg);
+  border: 1px solid var(--petri-border-card);
+}
+
+.resultPreviewFrame {
+  display: block;
+  width: 100%;
+  height: 520px;
+  border: 0;
+  background: var(--petri-bg-surface);
+}
+
+.resultPreviewImage {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: block;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.resultPreviewPlaceholder {
+  display: grid;
+  justify-items: start;
+  gap: var(--petri-space-2);
+  margin: 0;
+  padding: 18px var(--petri-space-5);
+  color: var(--petri-text-secondary);
+  font-size: var(--petri-font-size-body);
+}
+
+.resultPreviewPlaceholder strong {
+  color: var(--petri-text);
+}
+
+.resultPreviewPlaceholder span {
+  color: var(--petri-text-tertiary);
+  overflow-wrap: anywhere;
+}
+
+.resultPreviewPlaceholder a {
+  color: var(--petri-accent);
+  text-decoration: none;
+}
+
+.resultPreviewUnavailable {
+  display: grid;
+  min-height: 100%;
+  align-content: center;
+  justify-items: center;
+  gap: 9px;
+  padding: var(--petri-space-6);
+  border: 0;
+  border-radius: 0;
+  background: var(--petri-bg-surface);
+  color: var(--petri-text-secondary);
+  text-align: center;
+}
+
+.resultPreviewUnavailable > svg {
+  color: var(--petri-danger);
+}
+
+.resultPreviewUnavailable strong {
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+}
+
+.resultPreviewUnavailable span {
+  max-width: 440px;
+  line-height: 1.55;
+}
+
+.resultPreviewUnavailable > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+.resultPreviewUnavailable button {
+  min-height: 29px;
+  padding: 0 10px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg);
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  font: inherit;
+}
+
+.resultPreviewUnavailable button:hover {
+  border-color: var(--petri-border-strong);
+  color: var(--petri-text);
+}
+
+.resultReportPreview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  border: 0;
+  background: var(--petri-bg-surface);
+}
+
+.resultStatus {
+  font-size: var(--petri-font-size-sm);
+  padding: 2px 10px;
+  border-radius: var(--petri-radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.resultStatus[data-status="running"],
+.resultStatus[data-status="pending"] {
+  background: var(--petri-status-warning-bg);
+  color: var(--petri-status-warning-fg);
+}
+
+.resultStatus[data-status="done"] {
+  background: var(--petri-status-success-bg);
+  color: var(--petri-status-success-fg);
+}
+
+.resultStatus[data-status="failed"] {
+  background: var(--petri-status-error-bg);
+  color: var(--petri-status-error-fg);
+}
+
+.resultBody {
+  background: var(--petri-surface);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  padding: var(--petri-space-6);
+}
+
+.resultPlaceholder {
+  color: var(--petri-text-secondary);
+  font-size: var(--petri-font-size-body);
+}
+
+.resultError {
+  margin-top: var(--petri-space-5);
+  padding: var(--petri-space-4);
+  background: var(--petri-status-error-bg);
+  border: 1px solid var(--petri-status-error-border);
+  border-radius: var(--petri-radius-lg);
+  color: var(--petri-status-error-fg);
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+/* Running state */
+.resultRunning {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--petri-space-5);
+  padding: 40px 0;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--petri-border);
+  border-top-color: var(--petri-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+

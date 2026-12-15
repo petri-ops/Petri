@@ -20,7 +20,7 @@ const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
 const { runMigrations } = require('../src/migration-runner');
 await runMigrations(process.env.PETRI_DB_PATH, path.join(TEST_DIR, '../src/migrations'));
 
-const lifecycle = require('../core/petri-server/helpers/memory-lifecycle');
+const lifecycle = require('../core/petri-server/helpers/memory/memory-lifecycle');
 const userFacts = require('../core/petri-server/helpers/user-facts');
 const dbMod = require('../core/petri-server/db');
 const policy = require('../core/petri-server/agent-tools/agent-tool-policy');

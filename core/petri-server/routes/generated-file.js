@@ -7,7 +7,7 @@
  * tool job dir，既有两条读面取不到。这里给出单一 URL 真值与 fail-closed 文件读面：
  * kind 白名单 + 扁平文件名 + 根内校验 + 真实文件，越界一律 400/404。
  */
-const { contentTypeFor } = require('../helpers/content-type');
+const { contentTypeFor } = require('../helpers/web/content-type');
 // 路径/URL 校验单一真值在 shared-backend（src→core/shared-backend 是合法架构边）。
 const {
   buildGeneratedArtifactUrl,

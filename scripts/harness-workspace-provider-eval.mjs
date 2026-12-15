@@ -47,7 +47,7 @@ const aiUsageHelper = require(path.join(REPO_ROOT, 'core/shared-backend/ai-usage
 const { WORKSPACE_TOOL_DEFS } = require(path.join(REPO_ROOT, 'core/petri-server/agent-tools/tool-defs.js'));
 const { createWorkspaceTools } = require(path.join(REPO_ROOT, 'core/petri-server/agent-tools/workspace-tools.js'));
 const { dispatchTool } = require(path.join(REPO_ROOT, 'core/petri-server/agent-tools/index.js'));
-const { inferExecutionPolicy } = require(path.join(REPO_ROOT, 'core/petri-server/helpers/agent-execution-policy.js'));
+const { inferExecutionPolicy } = require(path.join(REPO_ROOT, 'core/petri-server/helpers/agent/agent-execution-policy.js'));
 const { appendDesktopAgentInstructions } = require(path.join(REPO_ROOT, 'core/petri-server/helpers/desktop-agent-prompt.js'));
 
 // Live acceptance must not write usage records to the user's database.

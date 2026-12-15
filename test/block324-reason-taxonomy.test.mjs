@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-const registry = require(resolve(root, 'core/petri-server/helpers/reason-codes.js'));
+const registry = require(resolve(root, 'core/petri-server/helpers/decision/reason-codes.js'));
 
 test('BLOCK-324 注册表：封闭集/类别封闭/词表出口形状', () => {
   assert.ok(Object.isFrozen(registry.REASONS), 'REASONS 冻结（封闭集）');

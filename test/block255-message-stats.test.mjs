@@ -14,7 +14,7 @@ const {
   buildRunUsageEvent,
   createRunUsageTotals,
   accumulateRunUsage,
-} = require('../core/petri-server/helpers/run-usage.js');
+} = require('../core/petri-server/helpers/model/run-usage.js');
 
 const META = {
   conversationId: 'conv_1',

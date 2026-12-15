@@ -19,7 +19,7 @@ await runMigrations(process.env.PETRI_DB_PATH, path.join(ROOT, 'src', 'migration
 const registry = require('../core/petri-server/agent-tools/registry');
 const workflowRoute = require('../core/petri-server/routes/ai-agent/workflow');
 const store = require('../core/petri-server/helpers/automation-store');
-const runner = require('../core/petri-server/helpers/automation-runner');
+const runner = require('../core/petri-server/helpers/automation/automation-runner');
 const sqlite = require('../core/petri-server/db').getDatabase();
 
 const SCRIPT = `export const meta = { name: 'next01-probe', version: 1, budget: { maxAgents: 2, maxSteps: 4 }, concurrency: 1 };

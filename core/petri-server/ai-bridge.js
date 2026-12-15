@@ -10,37 +10,37 @@
  */
 
 // MEMORY_VECTORS_v1 — only the 3 used in globalThis bridge
-const { dashscopeEmbed, saveMemoryVector, cosineSim } = require('./helpers/memory-vectors');
+const { dashscopeEmbed, saveMemoryVector, cosineSim } = require('./helpers/memory/memory-vectors');
 
 // SITE_SNAPSHOT_v1
-const { buildSiteSnapshot } = require('./helpers/site-snapshot');
+const { buildSiteSnapshot } = require('./helpers/web/site-snapshot');
 
 // DOCS_INDEX_v1
 const { fetchDocsIndex, getCachedDocsIndex } = require('./helpers/docs-index');
 
 // ACT_TOOL_v1
-const { undoAgentAct } = require('./helpers/act-tool');
+const { undoAgentAct } = require('./helpers/agent/act-tool');
 
 // PLAN_TOOL_v1 — persistent plan tables + helpers
-// 基础表 DDL 单一事实源在 helpers/plan-lifecycle.js（测试库自举共用）
+// 基础表 DDL 单一事实源在 helpers/automation/plan-lifecycle.js（测试库自举共用）
 (function setupPlanTables() {
   const dbMod = require('./db');
   const sqlite = dbMod.getDatabase();
-  require('./helpers/plan-lifecycle').ensurePlanBaseSchema(sqlite);
+  require('./helpers/automation/plan-lifecycle').ensurePlanBaseSchema(sqlite);
 })();
 
-// PLAN_CHAT_LINK_v1（chat_context_excerpt 列已并入 helpers/plan-lifecycle.js
+// PLAN_CHAT_LINK_v1（chat_context_excerpt 列已并入 helpers/automation/plan-lifecycle.js
 // 的 ensurePlanBaseSchema，测试库自举共用同一事实源）
 
 // BLOCK-55 P1/P2/P3 — Spec 门 + 步骤分派 + 修订历史（全部 additive）
-// DDL 单一事实源在 helpers/plan-lifecycle.js（测试库自举共用）
+// DDL 单一事实源在 helpers/automation/plan-lifecycle.js（测试库自举共用）
 (function migratePlansBlock55() {
   const dbMod = require('./db');
   const sqlite = dbMod.getDatabase();
-  require('./helpers/plan-lifecycle').ensureBlock55PlanSchema(sqlite);
+  require('./helpers/automation/plan-lifecycle').ensureBlock55PlanSchema(sqlite);
 })();
 
-const { isAgentGloballyPaused, setAgentGlobalPause } = require('./helpers/admin-gov');
+const { isAgentGloballyPaused, setAgentGlobalPause } = require('./helpers/approval/admin-gov');
 
 const {
   recordAiUsage,

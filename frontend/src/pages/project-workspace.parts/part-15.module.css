@@ -1,0 +1,452 @@
+/* ============================================================
+   UI-400 批次增量（2026-09-17）
+   ============================================================ */
+/* UI-400-3 — 根目录落点高亮：树内拖拽悬停于背景/非目录行时整面板描边 */
+.workspaceFileTreeRootDropActive {
+  outline: 2px dashed var(--petri-accent);
+  outline-offset: -2px;
+}
+
+/* UI-400-6 — Markdown 预览目录（TOC）：左上角悬浮开关 + 左侧悬浮面板 */
+.workspaceMdTocToggle {
+  position: absolute;
+  /* 用户裁决：贴左上角与所控目录面板同列（left 与面板 left:10 对齐成一条竖线）；
+     正文顶部 46px 安全带保证钮带下无内容，不再复现早前左上角压 h1 首字的问题 */
+  top: 10px;
+  left: 10px;
+  z-index: var(--petri-z-base);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--petri-radius-lg);
+  border: 1px solid var(--petri-border-card);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+}
+.workspaceMdTocToggle:hover {
+  border-color: var(--petri-border-strong);
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+.workspaceMdTocToggle[aria-pressed='true'] {
+  color: var(--petri-accent);
+  border-color: var(--petri-accent);
+}
+.workspaceMdTocPanel {
+  position: absolute;
+  top: 42px;
+  left: 10px;
+  bottom: 14px;
+  /* UI-751（用户口径「位置字体状态不变，可以上下滑动展示」）：宽度固定 220px 不随
+     宿主栏缩水（原 min(220px,56%) 在窄右栏把面板压成 ~150px，CJK 条目省略号到不可
+     读）；max-width 兜底超窄宿主不越界；长目录经 overflow:auto 上下滚动，滚动条显
+     式样式化（覆盖式滚动条环境不可见=看似截断，css-theme 视觉验收红线 3）。 */
+  width: 220px;
+  max-width: calc(100% - 24px);
+  z-index: var(--petri-z-dropdown);
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--petri-space-3) var(--petri-space-2);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-subtle);
+  box-shadow: var(--petri-shadow-menu);
+}
+.workspaceMdTocPanel::-webkit-scrollbar {
+  width: 8px;
+}
+.workspaceMdTocPanel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.workspaceMdTocPanel::-webkit-scrollbar-thumb {
+  background: var(--petri-border-strong);
+  border-radius: var(--petri-radius-md);
+}
+.workspaceMdTocPanel::-webkit-scrollbar-thumb:hover {
+  background: var(--petri-text-muted);
+}
+.workspaceMdTocItem {
+  /* UI-751——面板是纵向 flex 容器：条目默认 flex-shrink:1 会在高度不足时被全体压缩
+     （80 条挤成一坨不可读、overflow 永不触发），必须禁止收缩让内容真实溢出走滚动。 */
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-size: var(--petri-font-size-sm, 12px);
+  color: var(--petri-text-secondary);
+  padding: 3px var(--petri-space-3);
+  border-radius: var(--petri-radius-md);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspaceMdTocItem:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+.workspaceMdTocItem[data-level='1'] {
+  font-weight: 600;
+  color: var(--petri-text);
+}
+.workspaceMdTocItem[data-level='2'] {
+  padding-left: var(--petri-space-5);
+}
+.workspaceMdTocItem[data-level='3'] {
+  padding-left: 26px;
+  color: var(--petri-text-tertiary);
+}
+
+/* UI-400-1 — pdfjs 渲染容器与页卡片 */
+.workspacePdfScroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--petri-space-4);
+}
+.workspacePdfMeta {
+  font-size: var(--petri-font-size-sm, 12px);
+  color: var(--petri-text-tertiary);
+  margin-bottom: var(--petri-space-3);
+}
+.workspacePdfPages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--petri-space-4);
+}
+.workspacePdfPage {
+  display: block;
+  max-width: 100%;
+  background: #ffffff;
+  border-radius: var(--petri-radius-sm);
+  box-shadow: var(--petri-shadow-menu);
+}
+
+/* BLOCK-219 Q6 — 每页定位盒子：批注覆盖层的 inset:0 参照系（尺寸=canvas）。 */
+.workspacePdfPageBox {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  line-height: 0;
+}
+
+/* BLOCK-219 Q6 — 不支持批注的产物格式：只说明原因，不放置死入口。 */
+.resultAnnotationUnavailable {
+  margin: var(--petri-space-2) 0 0;
+  color: var(--petri-text-tertiary);
+  font-size: var(--petri-font-size-sm);
+}
+
+/* BLOCK-88 P2（D3）— 联邦委托会话标记（左栏「联邦委托」查看面） */
+.fedConvBadge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--petri-radius-sm);
+  font-size: var(--petri-font-size-xs);
+  color: var(--petri-accent, #0d9488);
+  border: 1px solid var(--petri-border-card);
+  background: var(--petri-bg-subtle, #f4f4f5);
+}
+
+/* UI-445 — 左栏会话标题搜索框（surface 内嵌输入，token 阶梯暗色安全） */
+.convSearchBox {
+  padding: var(--petri-space-2) var(--petri-space-4) var(--petri-space-3);
+  border-bottom: 1px solid var(--petri-divider);
+}
+
+.convSearchBox input {
+  background: var(--petri-input-bg, var(--petri-bg-surface));
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-sm);
+  padding: 5px var(--petri-space-3);
+}
+
+.convSearchBox input::placeholder {
+  color: var(--petri-text-muted);
+}
+
+/* UI-446 v4 — 审阅磁贴未审文件数徽章（当前会话有未看工作区改动时显示） */
+.emptyResultLaunchCount {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 var(--petri-space-1);
+  border-radius: var(--petri-radius-lg);
+  background: color-mix(in srgb, var(--petri-accent) 16%, transparent);
+  color: var(--petri-accent);
+  font-size: var(--petri-font-size-xs);
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* UI-627（BLOCK-321）— 侧聊入口 FAB（v16-v28 沉底气泡）退役：
+   入口收编为标题栏「侧聊」按钮，侧聊本体为原生独立窗（/window/side-chat）。 */
+/* ============================================================
+   UI-451 — 文件面板多 tab 常驻：tab 条 + keep-alive 预览栈。
+   颜色全部走 --petri-* token（亮暗自动跟随）；隐藏实例沿用右栏 tab 内容同款
+   visibility 机制（保布局保滚动，出 tabindex/无障碍树）。
+   ============================================================ */
+.workspaceFileTabbedPreview {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.workspaceFileTabStrip {
+  display: flex;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 2px;
+  min-height: 30px;
+  padding: var(--petri-space-1) var(--petri-space-2) 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-bottom: 1px solid var(--petri-divider);
+  background: var(--petri-bg-subtle);
+  scrollbar-width: thin;
+}
+
+.workspaceFileTabStripDropTail {
+  box-shadow: inset -2px 0 0 0 var(--petri-text);
+}
+
+.workspaceFileTab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--petri-space-2);
+  max-width: 180px;
+  min-height: 26px;
+  padding: 3px var(--petri-space-2) 3px var(--petri-space-3);
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--petri-radius-lg) var(--petri-radius-lg) 0 0;
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.workspaceFileTab:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.workspaceFileTab:focus-visible {
+  outline: 1px solid var(--petri-accent);
+  outline-offset: -1px;
+}
+
+.workspaceFileTabActive {
+  background: var(--petri-bg-surface);
+  border-color: var(--petri-border); color: var(--petri-text);
+}
+
+.workspaceFileTabDropLeft {
+  box-shadow: inset 2px 0 0 0 var(--petri-text);
+}
+
+.workspaceFileTabDropRight {
+  box-shadow: inset -2px 0 0 0 var(--petri-text);
+}
+
+.workspaceFileTabName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* UI-451 加映 v2 (P2-3) — 同名 tab 的父目录限定（弱化次要信息） */
+.workspaceFileTabDir {
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--petri-text-tertiary);
+}
+
+.workspaceFileTabDot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--petri-accent);
+}
+
+.workspaceFileTabClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-tertiary);
+  cursor: pointer;
+}
+
+.workspaceFileTabClose:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.workspaceFilePreviewStack {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.workspaceFilePreviewKeepAlive {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  visibility: hidden;
+}
+
+.workspaceFilePreviewKeepAlive > * {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* UI-668 — 同 rightPanelTabContentActive：不写 z-index，免得把预览内的整窗浮层困在全局 z≈1 */
+.workspaceFilePreviewKeepAliveActive {
+  visibility: visible;
+}
+
+/* BLOCK-253 E4 — 文件管理器定位的可见状态（成功/测试实例干跑） */
+.workspaceTreeNotice {
+  padding: 0 var(--petri-space-3) var(--petri-space-1);
+  color: var(--petri-text-tertiary);
+  font-size: var(--petri-font-size-xs, 12px);
+}
+
+/* BLOCK-254 P7 — Office 段落/表格行批注入口（无版面几何，锚在序号上）。
+   全 token、无字号档、无 1px 结构边框。 */
+.workspaceOfficeParagraphs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-2);
+}
+
+.workspaceOfficeParagraph {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--petri-space-2);
+}
+
+.workspaceOfficeParagraphText {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.workspaceOfficeAnnotate {
+  flex-shrink: 0;
+  padding: 2px var(--petri-space-2);
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-hover);
+  color: var(--petri-text-muted);
+  cursor: pointer;
+}
+
+.workspaceOfficeAnnotate:hover {
+  background: var(--petri-accent-bg);
+  color: var(--petri-text);
+}
+
+.workspaceOfficeAnnotateCell {
+  width: 1%;
+  white-space: nowrap;
+  padding: 0 var(--petri-space-1);
+}
+
+/* BLOCK-342 方案 A — .svg 缩略卡 + 整窗编辑器 modal */
+.svgThumbCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+  padding: 8px;
+}
+
+.svgThumb {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-canvas);
+  object-fit: contain;
+}
+
+.svgThumbOpen {
+  padding: 6px 10px;
+  border: 1px solid var(--petri-accent-border);
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-accent-bg);
+  color: var(--petri-text);
+  cursor: pointer;
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.svgThumbOpen:hover {
+  filter: brightness(1.08);
+}
+
+/* UI-668 — 整窗编辑器走全局模态档；从标题栏下沿开始：列内标题栏刻意压在模态之上
+   （ColumnizedTitleBar 9999），inset:0 会让编辑器自己的头部（关闭按钮）钻到标题栏下面。 */
+.svgEditorModal {
+  position: fixed;
+  top: var(--petri-titlebar-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--petri-z-modal);
+  display: flex;
+  flex-direction: column;
+  background: var(--petri-bg-canvas);
+}
+
+.svgEditorModalBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--petri-divider);
+  color: var(--petri-text-secondary);
+  font-size: var(--petri-font-size-body);
+}
+
+.svgEditorModalClose {
+  padding: 3px 10px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text);
+  cursor: pointer;
+}

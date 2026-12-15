@@ -70,7 +70,7 @@ test('HK-01 referenceArtifactId 裸 sha 解析为 data URL，解析失败 fail-c
 });
 
 test('HK-01 三选一降级问题带三个明确选项', () => {
-  const { buildModel3DFallbackQuestion } = require_(path.join(ROOT, 'core/petri-server/helpers/model3d-fallback.js'));
+  const { buildModel3DFallbackQuestion } = require_(path.join(ROOT, 'core/petri-server/helpers/model3d/model3d-fallback.js'));
   const question = buildModel3DFallbackQuestion();
   assert.deepEqual(question.options.map((o) => o.id), [
     'model3d-fallback-continue',
@@ -81,7 +81,7 @@ test('HK-01 三选一降级问题带三个明确选项', () => {
 });
 
 test('HK-01 本地近似产物如实标注（provider/synthetic/title/missingInfo）', () => {
-  const { buildRecipe } = require_(path.join(ROOT, 'core/petri-server/helpers/model3d-recipes.js'));
+  const { buildRecipe } = require_(path.join(ROOT, 'core/petri-server/helpers/model3d/model3d-recipes.js'));
   const built = buildRecipe('box-enclosure', {}, { annotation: true });
   assert.equal(built.ok, true);
   assert.equal(built.scene.metadata.provider, 'local');

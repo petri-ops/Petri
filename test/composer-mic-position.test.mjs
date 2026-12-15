@@ -11,7 +11,7 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const mic = read('frontend/src/components/copilot/SimpleChat/ComposerMicButton.tsx');
-const chat = read('frontend/src/components/copilot/SimpleChat.tsx');
+const chat = read('frontend/src/components/copilot/SimpleChat/SimpleChatComposer.tsx');
 
 test('HK-01-1：空闲态麦克风图标为 mic（不再是 play 三角）', () => {
   assert.match(mic, /mic\.recording \? 'square' : 'mic'/);

@@ -14,9 +14,9 @@
  *
  * 用法：node scripts/ui-design-layout-gate.mjs [--check]
  */
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { collectLogicalCssSources } from './lib/css-logical-read.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const WIP_CSS = 'frontend/src/pages/project-workspace.module.css';
@@ -52,17 +52,6 @@ export const WIP_OWNER_NOTE = '零触碰：不代改、不 stage、不提交；u
 export const CONTAINER_HOTSPOT_BASELINE = 703;
 const CONTAINER_PROPS = /^\s*(display|grid-template-\w+|flex(?:-\w+)?|position|width|height|min-width|min-height|max-width|max-height|inset|gap|padding(?:-\w+)?)\s*:/;
 
-function walk(dir, out = []) {
-  if (!fs.existsSync(dir)) return out;
-  for (const name of fs.readdirSync(dir)) {
-    const full = path.join(dir, name);
-    const st = fs.statSync(full);
-    if (st.isDirectory()) walk(full, out);
-    else if (/\.css$/.test(name)) out.push(full);
-  }
-  return out;
-}
-
 /** 解析 CSS 里的 `.className { ... }` 定义，返回 [{file, className, line, containerProps}]。 */
 export function extractClassDefinitions(source, file = 'fixture.css') {
   // 剥离 CSS 块注释（注释里常有 `.className` 文字），只认**单一类选择器**的定义：
@@ -81,9 +70,9 @@ export function extractClassDefinitions(source, file = 'fixture.css') {
 
 export function readAllDefinitions() {
   const defs = [];
-  for (const f of walk(path.join(ROOT, 'frontend/src'))) {
-    const rel = path.relative(ROOT, f).split(path.sep).join('/');
-    defs.push(...extractClassDefinitions(fs.readFileSync(f, 'utf8'), rel));
+  // UPG-P0-04 — 按逻辑文件聚合（@import 桶 + family partials）；WIP/layout 单源判断仍用 origin 路径。
+  for (const [rel, source] of collectLogicalCssSources({ root: ROOT })) {
+    defs.push(...extractClassDefinitions(source, rel));
   }
   return defs;
 }

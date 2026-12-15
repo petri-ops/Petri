@@ -6,9 +6,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { readCssLogical } from '../scripts/lib/css-logical-read.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const css = () => fs.readFileSync(path.join(ROOT, 'frontend/src/pages/project-workspace.module.css'), 'utf8');
+const css = () => readCssLogical(path.join(ROOT, 'frontend/src/pages/project-workspace.module.css'));
 const tsx = () => fs.readFileSync(path.join(ROOT, 'frontend/src/components/workspace-panels/CenterPanel.tsx'), 'utf8');
 
 test('内层用 workspaceSessionInner，外层仍是 workspaceSessionLayout', () => {

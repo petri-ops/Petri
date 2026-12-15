@@ -10,7 +10,7 @@ const eventBus = require('./helpers/event-bus');
 const Database = require('better-sqlite3');
 const config = require('./config');
 const logger = require('./logger');
-const { recordFunnelEvent } = require('./helpers/funnel-log');
+const { recordFunnelEvent } = require('./helpers/observability/funnel-log');
 // W5-04（repair-roadmap-2026-12-07）— 进程归属身份：boot 清扫只处理「他实例」遗留行，
 // 本实例行由进程内循环负责终态。PETRI_INSTANCE_ID 缺席（测试/裸加载）时每进程随机，
 // 多进程互不误杀的判据依然成立。
@@ -945,7 +945,7 @@ function serializeFilesChanged(filesChanged) {
 // BLOCK-31 P1: filesChanged 为可选权威清单（agent-files-changed.js 聚合产物），
 // 传空/缺省时保留列中原值（COALESCE）。
 function markAgentTaskDone(taskId, filesChanged) {
-  try { require('./helpers/agent-pause').clear(String(taskId)); } catch { /* best-effort */ }
+  try { require('./helpers/agent/agent-pause').clear(String(taskId)); } catch { /* best-effort */ }
   stmts.updateStatus.run(
     'done',
     'completed',
@@ -962,7 +962,7 @@ function markAgentTaskDone(taskId, filesChanged) {
 }
 
 function markAgentTaskFailed(taskId, error, filesChanged) {
-  try { require('./helpers/agent-pause').clear(String(taskId)); } catch { /* best-effort */ }
+  try { require('./helpers/agent/agent-pause').clear(String(taskId)); } catch { /* best-effort */ }
   stmts.updateStatus.run(
     'failed',
     'failed',
@@ -1111,7 +1111,7 @@ function isAgentTaskCancellationRequested(taskId) {
 }
 
 function markAgentTaskCancelled(taskId, filesChanged) {
-  try { require('./helpers/agent-pause').clear(String(taskId)); } catch { /* best-effort */ }
+  try { require('./helpers/agent/agent-pause').clear(String(taskId)); } catch { /* best-effort */ }
   stmts.updateStatus.run(
     'cancelled',
     'cancelled',

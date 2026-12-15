@@ -22,8 +22,8 @@ process.env.PETRI_DB_PATH = path.join(tmpDir, 'petri.db');
   boot.close();
 }
 
-const { parseVisionReport, runModel3DReview } = require('../core/petri-server/helpers/model3d-review.js');
-const { validateSketchImage, buildSketchPrompt, sketchToTaskSpec } = require('../core/petri-server/helpers/model3d-sketch.js');
+const { parseVisionReport, runModel3DReview } = require('../core/petri-server/helpers/model3d/model3d-review.js');
+const { validateSketchImage, buildSketchPrompt, sketchToTaskSpec } = require('../core/petri-server/helpers/model3d/model3d-sketch.js');
 const registerModel3DRoutes = require('../core/petri-server/routes/model3d.js');
 const db = require('../core/petri-server/db.js');
 

@@ -1,5 +1,7 @@
 'use strict';
 
+const { isPlainObject } = require('../packages/std/is-plain-object');
+
 /**
  * BLOCK-234 S5 — installed domain packs' scientific profiles.
  *
@@ -44,10 +46,6 @@ const MAX_TEXT_CHARS = 200;
 const MAX_REASON_CHARS = 160;
 const COMPARISON_MODES = new Set(['threshold', 'status', 'ranked']);
 const PLANNER_WHEN_KEYS = new Set(['rolesAll', 'questionTypes', 'methodCategories', 'originalRequest', 'any']);
-
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
 
 function clip(text, limit = MAX_TEXT_CHARS) {
   const str = String(text);

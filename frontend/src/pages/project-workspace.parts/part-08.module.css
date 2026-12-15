@@ -1,0 +1,567 @@
+/* Settings sidebar overlay */
+.settingsOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: var(--petri-z-overlay);
+  animation: fadeIn 0.2s ease;
+}
+
+.settingsSider {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  background: var(--petri-bg-surface);
+  border-left: 1px solid var(--petri-divider);
+  box-shadow: var(--petri-shadow-menu);
+  z-index: var(--petri-z-modal);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideInRight 0.25s ease;
+}
+
+.settingsSiderHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--petri-space-4) var(--petri-space-5);
+  border-bottom: 1px solid var(--petri-divider);
+  flex-shrink: 0;
+}
+
+.settingsSiderTitle {
+  font-size: var(--petri-font-size-lg);
+  font-weight: 600;
+  color: var(--petri-text);
+}
+
+.iconBtnActive {
+  background: var(--petri-accent-bg);
+  color: var(--petri-text);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* Panel internals */
+.panelInner {
+  padding: var(--petri-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panelSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-3);
+}
+
+.panelHeading {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--petri-text-secondary);
+  margin: 0;
+}
+
+.panelEmpty {
+  font-size: var(--petri-font-size-body);
+  color: var(--petri-text-tertiary);
+  padding: var(--petri-space-3) 0;
+}
+
+.resultSidebarCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--petri-space-4);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-surface);
+}
+
+.resultSidebarTitleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--petri-space-3);
+}
+
+.resultSidebarTitleRow strong {
+  flex: 1;
+  font-size: var(--petri-font-size-body);
+  line-height: 1.35;
+  color: var(--petri-text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultSidebarMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--petri-space-2) 10px;
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-tertiary);
+}
+
+.resultSidebarActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--petri-space-3);
+}
+
+.resultSidebarBtn,
+.resultSidebarBtnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-surface);
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+}
+
+.resultSidebarBtn:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.resultSidebarBtnPrimary {
+  border-color: var(--petri-accent-border);
+  background: var(--petri-accent);
+  color: #ffffff;
+}
+
+.resultSidebarBtnPrimary:hover {
+  background: var(--petri-accent-hover);
+  color: #ffffff;
+}
+
+.resultSidebarPreview {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.harnessIndexCard {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0 0 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-surface);
+}
+
+.harnessIndexCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-3);
+  font-weight: 600;
+  color: var(--petri-text);
+}
+
+.harnessIndexCardHeader em,
+.harnessIndexEntry em,
+.harnessIndexMuted {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--petri-text-tertiary);
+}
+
+.harnessIndexStats {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: var(--petri-font-size-sm);
+  line-height: 1.35;
+  color: var(--petri-text-secondary);
+}
+
+.harnessIndexEntries {
+  display: grid;
+  gap: var(--petri-space-1);
+}
+
+.harnessIndexEntry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-3);
+  color: var(--petri-text-secondary);
+}
+
+.harnessIndexEntry span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.harnessIndexEntry em {
+  flex-shrink: 0;
+}
+
+.harnessIndexMuted {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.resultSidebarRoot {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  /* container-type moved to .resultView — see below. */
+}
+
+.resultWorkflowBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  min-height: 30px;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--petri-divider);
+  color: var(--petri-text-secondary);
+}
+
+.resultWorkflowBarMain {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  min-width: 0;
+}
+
+.resultWorkflowBarMain > span:not(.resultWorkflowDot) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultWorkflowBarMain small {
+  flex-shrink: 0;
+  color: var(--petri-text-tertiary);
+}
+
+.resultWorkflowDot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--petri-status-loading);
+}
+
+.resultWorkflowDot[data-terminal='true'] {
+  background: var(--petri-accent);
+}
+
+.resultWorkflowBar > button {
+  flex-shrink: 0;
+  border: 0;
+  padding: 2px 5px;
+  background: transparent;
+  color: var(--petri-accent);
+  cursor: pointer;
+}
+
+.resultWorkflowBar > button:hover {
+  text-decoration: underline;
+}
+
+.resultWorkflowBar > button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  text-decoration: none;
+}
+
+.resultWorkflowConfirmation,
+.resultWorkflowError {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--petri-divider);
+  background: color-mix(in srgb, var(--petri-danger) 5%, transparent);
+  color: var(--petri-text-secondary);
+}
+
+.resultWorkflowConfirmation > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultWorkflowConfirmation > div {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.resultWorkflowConfirmation button {
+  min-height: 23px;
+  padding: 2px var(--petri-space-3);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+}
+
+.resultWorkflowConfirmation button:last-child {
+  border-color: color-mix(in srgb, var(--petri-accent) 42%, var(--petri-border));
+  color: var(--petri-accent);
+}
+
+.resultWorkflowError {
+  justify-content: flex-start;
+  background: var(--petri-status-error-bg);
+  color: var(--petri-status-error-fg);
+}
+
+.resultWorkflowError > span {
+  min-width: 0;
+  flex: 1;
+}
+
+.resultWorkflowError > button {
+  flex: 0 0 auto;
+  padding: 3px var(--petri-space-3);
+  border: 1px solid currentColor;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.resultView button:focus-visible,
+.resultView a:focus-visible,
+.resultView summary:focus-visible,
+.resultView input:focus-visible,
+.resultView select:focus-visible,
+.resultView textarea:focus-visible {
+  outline: 2px solid var(--petri-accent);
+  outline-offset: 2px;
+}
+
+.resultSidebarReportCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  padding: var(--petri-space-4);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-surface);
+  box-shadow: var(--petri-shadow-menu);
+  contain: layout paint;
+}
+
+.resultSidebarPreviewBody {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--petri-bg-surface);
+  position: relative;
+}
+
+/* Keep the expensive embedded report out of the frame-by-frame layout pass.
+ * The surrounding result workspace still follows the pointer in real time.
+ * :global — body 类由 useResizableColumns 挂字面量，不能被 CSS Modules 本地化
+ * （此前 body 类被 hash 成 _petri-resizing-columns_xxx，整组规则从未生效）。 */
+body:global(.petri-resizing-columns) .rightCol {
+  transition: none;
+  will-change: width;
+}
+
+body:global(.petri-resizing-columns),
+body:global(.petri-resizing-columns) * {
+  cursor: ew-resize !important;
+}
+
+.resultSidebarIframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border: 0;
+  background: var(--petri-bg-surface);
+}
+
+/* BLOCK-52 P2（图片/结果图引用）：结果图预览列——顶部引用操作行 + 图片画布 */
+.resultPreviewImageColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-3);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: var(--petri-space-3);
+}
+
+.resultPreviewImageCanvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.resultPreviewImageButton {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: var(--petri-space-4);
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.resultSidebarImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.resultSidebarText {
+  margin: 0;
+  padding: 10px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--petri-text-secondary);
+}
+
+.resultSidebarFileList {
+  display: grid;
+  gap: var(--petri-space-2);
+}
+
+.resultSidebarFileItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  padding: var(--petri-space-3) 10px;
+  background: var(--petri-surface);
+  cursor: pointer;
+  text-align: left;
+}
+
+.resultSidebarFileItem:hover {
+  background: var(--petri-hover);
+}
+
+.resultSidebarFileItemActive {
+  border-color: var(--petri-accent-border);
+  background: var(--petri-accent-bg);
+}
+
+.resultSidebarFileName {
+  font-weight: 500;
+  color: var(--petri-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultSidebarFileMeta {
+  font-size: var(--petri-font-size-xs);
+  color: var(--petri-text-tertiary);
+}
+
+.resultSidebarStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--petri-space-3);
+}
+
+.resultSidebarStat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-1);
+  padding: var(--petri-space-3) 10px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-surface);
+}
+
+.resultSidebarStat span {
+  font-size: var(--petri-font-size-xs);
+  color: var(--petri-text-tertiary);
+}
+
+.resultSidebarStat strong {
+  font-size: var(--petri-font-size-body);
+  color: var(--petri-text);
+}
+
+.resultSidebarDetails {
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  padding: var(--petri-space-3) 10px;
+  background: var(--petri-surface);
+}
+
+.resultSidebarDetails summary {
+  cursor: pointer;
+  color: var(--petri-text-secondary);
+}
+
+.resultSidebarDetails pre {
+  margin: var(--petri-space-3) 0 0;
+  max-height: 160px;
+  overflow: auto;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+

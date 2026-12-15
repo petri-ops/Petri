@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const { scanPlainTextToolCalls } = require(resolve(root, 'core/petri-server/helpers/tool-call-repair.js'));
+const { scanPlainTextToolCalls } = require(resolve(root, 'core/petri-server/helpers/tools/tool-call-repair.js'));
 
 const TOOLS = new Set(['system_info', 'workspace_read', 'run_tool']);
 

@@ -18,7 +18,7 @@ import { createRequire } from 'node:module';
 import Database from 'better-sqlite3';
 
 const require = createRequire(import.meta.url);
-const { retentionSweep } = require('../core/petri-server/helpers/tool-jobs-retention.js');
+const { retentionSweep } = require('../core/petri-server/helpers/task/tool-jobs-retention.js');
 const {
   runRetentionSweep,
   // PL-D2（BLOCK-149）——实现面新增导出：env 缺省解析器 + 缺省常量（红阶段尚不存在）

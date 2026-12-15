@@ -40,8 +40,8 @@ async function main() {
   fs.mkdirSync(WORKSPACE, { recursive: true });
   migrate();
   const db = require(path.join(ROOT, 'core', 'petri-server', 'db.js'));
-  const { runModel3DRecipe } = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'model3d-recipe-runner.js'));
-  const sceneStore = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'model3d-scene-store.js'));
+  const { runModel3DRecipe } = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'model3d', 'model3d-recipe-runner.js'));
+  const sceneStore = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'model3d', 'model3d-scene-store.js'));
   const scene3d = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'scene3d.js'));
   const blender = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'blender-provider.js'));
 

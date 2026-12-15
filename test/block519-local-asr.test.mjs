@@ -33,9 +33,9 @@ const {
   downloadLocalAsrModel,
   deleteLocalAsrModel,
   resolveLocalAsrModel,
-} = require(path.join(ROOT, 'core/petri-server/helpers/local-asr-model.js'));
-const { buildLocalRecognizeConfig, transcribeWithLocalAsr } = require(path.join(ROOT, 'core/petri-server/helpers/local-asr.js'));
-const { transcribeAudio } = require(path.join(ROOT, 'core/petri-server/helpers/asr-provider.js'));
+} = require(path.join(ROOT, 'core/petri-server/helpers/media/local-asr-model.js'));
+const { buildLocalRecognizeConfig, transcribeWithLocalAsr } = require(path.join(ROOT, 'core/petri-server/helpers/media/local-asr.js'));
+const { transcribeAudio } = require(path.join(ROOT, 'core/petri-server/helpers/media/asr-provider.js'));
 const { tool_transcribe_audio } = require(path.join(ROOT, 'core/petri-server/packs/media/speech-tools.js'));
 
 const MODEL_ID = 'sensevoice-small-int8-2024-07-17';
@@ -93,7 +93,7 @@ test('BLOCK-519 speech-config additive：provider_chain/local_model 收窄，旧
   const previous = process.env.PETRI_LOCAL_DATA_DIR;
   process.env.PETRI_LOCAL_DATA_DIR = dir;
   try {
-    const { saveSpeechConfig, getSnapshot } = require(path.join(ROOT, 'core/petri-server/helpers/speech-config.js'));
+    const { saveSpeechConfig, getSnapshot } = require(path.join(ROOT, 'core/petri-server/helpers/media/speech-config.js'));
     const snap = saveSpeechConfig({
       provider: 'chain',
       provider_chain: ['local', 'deepseek', 'bogus', 'local'],

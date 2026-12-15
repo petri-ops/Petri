@@ -1,0 +1,499 @@
+/* ============================================================
+   Drag & Drop + Attachments
+   ============================================================ */
+
+.sc-composer-dragging {
+  border-color: var(--petri-accent) !important;
+  border-style: dashed !important;
+  border-width: 2px !important;
+  background: color-mix(in srgb, var(--petri-accent-bg) 30%, transparent) !important;
+}
+
+/* UI-621 — 粘贴/拖入的图片与引用条只作为 composer 卡内内容：不再自带分段底色
+   与顶边线（方形底会画进 24px 圆角外的区域，看起来图片/背景越出输入框边界）。 */
+.sc-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--petri-space-3);
+  padding: var(--petri-space-3) var(--petri-space-4) var(--petri-space-1);
+}
+
+.sc-attachment {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-1) var(--petri-space-3) var(--petri-space-1) var(--petri-space-1);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-surface);
+  max-width: 200px;
+}
+
+.sc-attachment-preview-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--petri-bg-subtle);
+}
+
+.sc-attachment-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sc-attachment-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  opacity: 0;
+  transition: opacity var(--petri-duration-fast) ease;
+}
+
+.sc-attachment-preview-btn:hover .sc-attachment-overlay {
+  opacity: 1;
+}
+
+.sc-attachment-file {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-tertiary);
+}
+
+.sc-attachment-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--petri-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-attachment-remove {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-muted);
+  cursor: pointer;
+  transition: background var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease;
+}
+
+.sc-attachment-remove:hover {
+  background: var(--petri-status-error-bg, rgba(239, 68, 68, 0.12));
+  color: var(--petri-status-error-fg, #ef4444);
+}
+
+/* ============================================================
+   BLOCK-52 P1 — 选中即引用条（selection quote chips）
+   与附件区（sc-attachments）同一视觉语言：同容器/边框/字号
+   ============================================================ */
+
+.sc-selection-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-3) var(--petri-space-4) var(--petri-space-1);
+}
+
+.sc-selection-ref {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  max-width: 340px;
+  padding: var(--petri-space-1) var(--petri-space-2) var(--petri-space-1) var(--petri-space-3);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text-secondary);
+}
+
+.sc-selection-ref-loc {
+  flex-shrink: 0;
+  font-family: var(--petri-font-mono, monospace);
+  color: var(--petri-text-secondary);
+}
+
+.sc-selection-ref-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--petri-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-selection-ref-remove {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-muted);
+  cursor: pointer;
+  transition: background var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease;
+}
+
+.sc-selection-ref-remove:hover {
+  background: var(--petri-status-error-bg, rgba(239, 68, 68, 0.12));
+  color: var(--petri-status-error-fg, #ef4444);
+}
+
+/* ============================================================
+   BLOCK-52 P2 — 图片引用卡（image quote cards）
+   与选中引用条同一视觉语言：同容器/边框/字号；缩略图 + 名称 + 来源行
+   ============================================================ */
+
+.sc-image-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-3) var(--petri-space-4) var(--petri-space-1);
+}
+
+.sc-image-ref {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  max-width: 340px;
+  padding: var(--petri-space-1) var(--petri-space-2) var(--petri-space-1) var(--petri-space-1);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-surface);
+}
+
+.sc-image-ref-thumb {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--petri-radius-md);
+  object-fit: cover;
+  border: 1px solid var(--petri-border-card);
+  background: var(--petri-bg-subtle);
+}
+
+.sc-image-ref-name {
+  flex-shrink: 0;
+  max-width: 120px;
+  color: var(--petri-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-image-ref-source {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--petri-font-mono, monospace);
+  color: var(--petri-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-image-ref-remove {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-muted);
+  cursor: pointer;
+  transition: background var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease;
+}
+
+.sc-image-ref-remove:hover {
+  background: var(--petri-status-error-bg, rgba(239, 68, 68, 0.12));
+  color: var(--petri-status-error-fg, #ef4444);
+}
+
+/* ============================================================
+   Image Preview Modal
+   ============================================================ */
+
+.sc-preview-overlay {
+  position: fixed;
+  inset: 0;
+  /* UI-616 — 与 Lightbox 同档：高于标题栏 chrome 的顶层预览遮罩。 */
+  z-index: var(--petri-z-lightbox);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  animation: sc-preview-fade-in 0.18s ease;
+}
+
+@keyframes sc-preview-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.sc-preview-container {
+  display: flex;
+  flex-direction: column;
+  width: min(90vw, 1200px);
+  max-height: 90vh;
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-elevated);
+  border: 1px solid var(--petri-border-card);
+  box-shadow: var(--petri-shadow-float);
+  overflow: hidden;
+  animation: sc-preview-slide-up 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sc-preview-slide-up {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.sc-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-4);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--petri-divider);
+  background: var(--petri-bg-surface);
+  flex-shrink: 0;
+}
+
+.sc-preview-filename {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--petri-font-size-body);
+  font-weight: 500;
+  color: var(--petri-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-preview-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  flex-shrink: 0;
+}
+
+.sc-preview-control-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 var(--petri-space-2);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-secondary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease, border-color var(--petri-duration-fast) ease;
+}
+
+.sc-preview-control-btn:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+  border-color: var(--petri-accent-border);
+}
+
+.sc-preview-zoom-label {
+  min-width: 44px;
+  text-align: center;
+  font-weight: 500;
+  color: var(--petri-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-preview-sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 var(--petri-space-1);
+  background: var(--petri-border);
+}
+
+.sc-preview-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  transition: background var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease;
+}
+
+.sc-preview-close-btn:hover {
+  background: var(--petri-status-error-bg, rgba(239, 68, 68, 0.12));
+  color: var(--petri-status-error-fg, #ef4444);
+}
+
+.sc-preview-image-area {
+  /* BLOCK-246 C11：翻页钮是绝对定位，锚点必须落在图片区而不是整张卡片 */
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--petri-space-5);
+  background: color-mix(in srgb, var(--petri-bg-canvas) 50%, rgba(0, 0, 0, 0.2));
+}
+
+.sc-preview-image {
+  max-width: 100%;
+  max-height: calc(90vh - 100px);
+  object-fit: contain;
+  transition: transform var(--petri-duration-base) ease;
+  cursor: grab;
+}
+
+.sc-preview-image:active {
+  cursor: grabbing;
+}
+
+/* BLOCK-246 C11 — 多图计数与左右翻页（浮在图片区两侧，不占布局宽度） */
+.sc-preview-counter {
+  color: var(--petri-text-muted);
+}
+
+.sc-preview-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--petri-z-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-elevated);
+  color: var(--petri-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sc-preview-nav-btn:hover {
+  background: var(--petri-hover);
+}
+
+.sc-preview-nav-prev {
+  left: var(--petri-space-3);
+}
+
+.sc-preview-nav-next {
+  right: var(--petri-space-3);
+}
+
+.sc-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--petri-space-3) 14px;
+  border-top: 1px solid var(--petri-divider);
+  background: var(--petri-bg-surface);
+  flex-shrink: 0;
+}
+
+.sc-preview-info {
+  color: var(--petri-text-tertiary);
+}
+
+.sc-preview-hint {
+  font-size: inherit; /* BLOCK-178 存量棘轮清偿：正文/标题性小字归位 14px */
+  color: var(--petri-text-muted);
+}
+
+/* Dark mode adjustments */
+[data-theme='dark'] .sc-preview-overlay {
+  background: rgba(0, 0, 0, 0.92);
+}
+
+[data-theme='dark'] .sc-preview-image-area {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] .sc-preview-control-btn {
+  background: var(--petri-bg-elevated);
+  border-color: var(--petri-border);
+}
+
+[data-theme='dark'] .sc-preview-control-btn:hover {
+  background: var(--petri-bg-subtle);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sc-preview-container {
+    width: 95vw;
+    max-height: 95vh;
+    border-radius: var(--petri-radius-lg);
+  }
+
+  .sc-preview-header {
+    padding: var(--petri-space-3) var(--petri-space-4);
+  }
+
+  .sc-preview-filename {
+    max-width: 120px;
+  }
+
+  .sc-preview-controls {
+    gap: 2px;
+  }
+
+  .sc-preview-zoom-label {
+    display: none;
+  }
+
+  .sc-preview-footer {
+    padding: var(--petri-space-2) var(--petri-space-4);
+  }
+}
+

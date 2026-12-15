@@ -89,7 +89,7 @@ async function getContextWindow(modelName, providerName, baseUrl, apiKey, preset
   // 1. Preset configuration (authoritative)
   if (presetContextWindow && presetContextWindow > 0) return presetContextWindow;
 
-  const { getContextWindow: resolve } = require('./model-context-windows');
+  const { getContextWindow: resolve } = require('./model/model-context-windows');
   return resolve(modelName, providerName, baseUrl, apiKey);
 }
 

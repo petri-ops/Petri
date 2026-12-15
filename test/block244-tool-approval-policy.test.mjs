@@ -39,7 +39,7 @@ process.env.PETRI_LOCAL_DATA_DIR = dataDir;
 }
 
 const approvalStore = require(resolve(root, 'core/petri-server/helpers/approval-request-store.js'));
-const toolPolicy = require(resolve(root, 'core/petri-server/helpers/tool-approval-policy.js'));
+const toolPolicy = require(resolve(root, 'core/petri-server/helpers/approval/tool-approval-policy.js'));
 const policy = require(resolve(root, 'core/petri-server/agent-tools/agent-tool-policy.js'));
 
 const EXEC_CONTRACT = { category: 'workspace', sideEffect: 'execution', riskTier: 'R2' };
@@ -250,7 +250,7 @@ test('BLOCK-244 意图/侧边任务：审批信封携 intent 与 source=side-tas
 // 查，modeFor 错配即回落 allow=逐工具审批静默失效。HK-01：本段在旧实现
 // （store.tools[name] 单键直查）下必红。
 {
-  const providerNames = require(resolve(root, 'core/petri-server/helpers/provider-tool-names.js'));
+  const providerNames = require(resolve(root, 'core/petri-server/helpers/agent/provider-tool-names.js'));
   providerNames.registerCanonicalToolNames(['generate.image', 'workspace_exec']);
 }
 

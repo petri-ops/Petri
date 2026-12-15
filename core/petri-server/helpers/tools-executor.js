@@ -1,37 +1,19 @@
 'use strict';
 const logger = require('../../shared-backend/logger');
-// A1 静默吞错分级治理：用户可见失败走既有 error-log（BLOCK-520 OB-004 单源），零新依赖。
-const { logError } = require('../../shared-backend/error-log');
 
 const { ARTIFACT_SCHEMA_VERSION } = require('../../shared-backend/schema-versions');
 const fs = require('fs');
 const path = require('path');
-const { createResultArchive } = require('../packs/result-studio/result-archive');
 const { v4: uuidv4 } = require('uuid');
 const { spawn } = require('child_process');
 const { StringDecoder } = require('node:string_decoder');
-const { publishJobTerminalState } = require('./job-events');
-const { decodeRDeparseManifest } = require('../../shared-backend/r-deparse-decode');
+const { publishJobTerminalState } = require('./observability/job-events');
 const {
   appendJobLiveLog,
   clearJobLiveLog,
   endJobLiveLog,
-} = require('./job-live-log');
-const {
-  artifactContentTypeHint,
-  captureStagedInputSnapshots,
-  reconcileArtifactTruth,
-} = require('./artifact-truth');
-const {
-  createVerifiedSnapshotReadStream,
-  pipeVerifiedSnapshotToResponse,
-  readVerifiedFileSnapshot,
-} = require('./verified-file-snapshot');
-const { injectReportTheme, isHtmlFile, normalizeReportTheme } = require('./report-theme');
-const { materializeFinalReport } = require('./final-report');
-const {
-  createExecutionContext: createCanonicalExecutionContext,
-} = require('../../shared-backend/execution-context');
+} = require('./observability/job-live-log');
+const { captureStagedInputSnapshots } = require('./artifact-truth');
 const {
   resolveProjectRunLayout,
 } = require('../../shared-backend/project-run-layout');
@@ -41,38 +23,22 @@ const {
   scriptExtensionFor,
 } = require('../../shared-backend/script-host-languages');
 const { ensureBundlesForPlugin, formatRequiredBundleFailure } = require('../../shared-backend/capability-bundles');
-const { attachProvenanceToResult } = require('../../shared-backend/execution-provenance');
-const { writeArtifactManifest } = require('../../shared-backend/artifact-manifest');
 const { createRuntimeResourceSnapshot } = require('../../shared-backend/runtime-resource-snapshot');
 const {
   createToolResourceSampler,
-  directoryBytes,
   diskSnapshot,
 } = require('../../shared-backend/tool-resource-sampler');
-const {
-  markUnownedStaleJobs,
-  recoverStaleActiveJobs,
-} = require('../helpers/process-lifecycle');
 const { getToolDisplayName } = require('../tool-registry');
-// BLOCK-135（PL-3 二刀）：分析级重试策略——纯函数分类 + env 门（默认关闭），见 tool-retry-policy.js
-const {
-  classifyToolJobFailure,
-  getRetryMax,
-  isRetryEnabled,
-} = require('./tool-retry-policy');
-const { createTargetRegistry } = require('./remote-execution/target-registry');
-const { createRemoteJobRunner, AGENT_SCRIPT_HASH } = require('./remote-execution/remote-job-runner');
-const { createSshDirectRunner, captureREnv } = require('./remote-execution/ssh-direct-runner');
-const { createJobOutputReader } = require('./remote-execution/job-output-reader');
-// BLOCK-92 Wave C-2：顶层 helpers 外迁 tools-executor/ 子模块（纯搬运）；
-// createToolsExecutor 工厂闭包保留本文件（拆它需穿参重构闭包，超出纯搬运红线）。
+const { AGENT_SCRIPT_HASH } = require('./remote-execution/remote-job-runner');
+// BLOCK-92 Wave C-2 / UPG-P0-04：helpers 外迁 tools-executor/ 子模块；私有文件面、收尾工厂、
+// SSH 直跑与作业支撑拆为 deps 工厂模块，本文件保留入口状态、队列泵、executeJob、
+// federation 与 handleToolRun，对外导出契约（工厂返回 6 handler + _test 26 键）不变。
 const { buildJobProvenance } = require('./tools-executor/job-provenance');
 const {
   buildCancelledToolResult,
   buildFailedToolResult,
   isManagedResultDir,
   mergeFinalOutputMeasurement,
-  parseStoredToolResult,
 } = require('./tools-executor/tool-result-misc');
 const {
   armActiveToolJobLifecycle,
@@ -102,10 +68,12 @@ const {
 const {
   evaluateRuntimePreflight,
   HEARTBEAT_INTERVAL_MS,
-  R_ERROR_TRANSLATIONS,
   TOOL_LIFECYCLE,
-  ZOMBIE_TIMEOUT_MS,
 } = require('./tools-executor/preflight');
+const { createPrivateFileHandlers } = require('./tools-executor/private-file-handlers');
+const { createJobRunFinalizer } = require('./tools-executor/job-run-finalizer');
+const { createSshDirectCluster } = require('./tools-executor/ssh-direct-cluster');
+const { createJobSupport } = require('./tools-executor/job-support');
 
 function createToolsExecutor({
   db,
@@ -122,7 +90,7 @@ function createToolsExecutor({
   // BLOCK-128：activeToolJobs 改用进程级共享登记表——agent/MCP 同步路径
   //（run-plugin-script）与 HTTP 异步路径共用同一 owner 装置（心跳/硬超时/
   // 僵尸扫描/取消链对两条路径同等生效）。生产单进程单 executor，语义等价。
-  const { activeToolJobs, setSchedulerPump, notifyScheduler } = require('./tool-job-lifecycle-registry');
+  const { activeToolJobs, setSchedulerPump } = require('./task/tool-job-lifecycle-registry');
   // BLOCK-76 P5 — 直跑作业取消登记：jobId → { runner, pid }（killLocalToolJob 对账用）
   const activeDirectJobs = new Map();
   const defaultLocalRoot =
@@ -132,34 +100,6 @@ function createToolsExecutor({
     path.dirname(jobsDir);
   const defaultCanonicalRoot =
     process.env.PETRI_HARNESS_CANONICAL_ROOT || process.env.PETRI_CANONICAL_ROOT || '/work/petri';
-
-  function canonicalizePath(localPath) {
-    return createCanonicalExecutionContext({
-      workDir: localPath,
-      localRoot: defaultLocalRoot,
-      canonicalRoot: defaultCanonicalRoot,
-    }).canonicalizePath(localPath);
-  }
-
-  function createExecutionContext({
-    jobDir,
-    outputDir,
-    resultDir,
-    runtime,
-    runtimeCommand,
-    runtimeReady,
-  }) {
-    return createCanonicalExecutionContext({
-      workDir: jobDir,
-      outputDir,
-      resultDir,
-      runtime,
-      runtimeCommand,
-      runtimeReady,
-      localRoot: defaultLocalRoot,
-      canonicalRoot: defaultCanonicalRoot,
-    }).context;
-  }
 
   function forwardedToolRunUserId(req) {
     if (!req.isInternal) return getUserId(req);
@@ -220,368 +160,27 @@ function createToolsExecutor({
     }
   }
 
-  async function handlePrivateFileRead(req, res) {
-    const job = req.toolJob;
-    if (!job || String(job.id) !== String(req.params.jobId)) {
-      return res.status(404).json({ error: 'job_not_found' });
-    }
 
-    // BLOCK-76 P2 — SSH 直跑作业产物读面走 Gateway（服务器 output 为真值，R3/R4）。
-    // 非 ssh 作业 reader 返回 null，本地链逐字节不变（历史只读兼容）。
-    const sshProjectRow = await dbMod.getAsyncDatabase()
-      .prepare('SELECT id, workspace_kind, ssh_host, remote_path FROM projects WHERE id = ?')
-      .get(job.project_id);
-    const sshReader = createJobOutputReader({ job, project: sshProjectRow });
-    const __diagMeta = (() => {
-      try {
-        const m = typeof job.result_json === 'string' ? JSON.parse(job.result_json) : job.result_json;
-        return m ? 'ws=' + m.workspaceKind + ' op=' + (m.outputPath || '') + ' pid=' + job.project_id : 'no-meta';
-      } catch { return 'parse-err'; }
-    })();
-    if (sshReader) {
-      const filename = String(req.params.filename || '');
-      try {
-        const stat = await sshReader.statFile(filename);
-        if (!stat) { if (process.env.PETRI_B76_DEBUG) logger.error('[b76-reader] file stat null for', filename); return res.status(404).json({ error: 'file_not_found' }); }
-        const buf = await sshReader.readFile(filename);
-        const theme = normalizeReportTheme(req?.query?.theme);
-        if (theme && isHtmlFile(filename)) {
-          return res.type('html').set('Cache-Control', 'private, no-store').send(injectReportTheme(buf.toString('utf8'), theme));
-        }
-        return res
-          .type(artifactContentTypeHint(filename))
-          .set('Cache-Control', 'private, no-store')
-          .set('Content-Length', String(buf.length))
-          .send(buf);
-      } catch (e) {
-        if (e.code === 'artifact_too_large') {
-          return res.status(409).json({ error: 'artifact_too_large', size: e.size });
-        }
-        return res.status(404).json({ error: 'file_not_found' });
-      }
-    }
-
-    let layout = null;
-    if (job.project_id) {
-      try {
-        layout = resolveProjectRunLayout({
-          projectId: job.project_id,
-          toolJobId: job.id,
-          db: dbMod,
-          skipPermissionCheck: true,
-          ensureDirs: false,
-        });
-      } catch (error) {
-        logger.warn('[tools] Project layout resolution failed for file read:', error.message);
-        return res.status(404).json({ error: 'file_not_found' });
-      }
-    }
-
-    const resolved = resolveAuthorizedToolResultFile({
-      job,
-      filename: req.params.filename,
-      layout,
-      jobsDir,
-    });
-    if (!resolved.ok) {
-      const status = resolved.error === 'bad_path'
-        ? 400
-        : resolved.error.startsWith('artifact_')
-          ? 409
-          : 404;
-      return res.status(status).json({ error: resolved.error });
-    }
-    const opened = await openVerifiedAuthorizedToolResultFile(resolved);
-    if (!opened.ok) {
-      return res.status(opened.error === 'artifact_truth_drift' ? 409 : 404).json({ error: opened.error });
-    }
-
-    const theme = normalizeReportTheme(req?.query?.theme);
-    if (theme && isHtmlFile(resolved.filePath)) {
-      try {
-        const html = await readVerifiedFileSnapshot(opened, { encoding: 'utf8' });
-        return res.type('html').set('Cache-Control', 'private, no-store').send(injectReportTheme(html, theme));
-      } catch {
-        return res.status(404).json({ error: 'file_not_found' });
-      }
-    }
-
-    // Each fixed block is hashed before the exact Buffer read from the
-    // unlinked descriptor is pushed. A retained writer can therefore abort a
-    // response, but cannot make the route send bytes outside Snapshot Truth.
-    const stream = createVerifiedSnapshotReadStream(opened);
-    stream.once('error', (error) => {
-      if (!res.headersSent) {
-        res.status(404).json({ error: 'file_not_found' });
-      } else {
-        res.destroy(error);
-      }
-    });
-    res
-      .type(artifactContentTypeHint(resolved.filePath))
-      .set('Cache-Control', 'private, no-store')
-      .set('Content-Length', String(opened.stat.size));
-    return pipeVerifiedSnapshotToResponse(stream, req, res);
-  }
-
-  function regenerateReportForImage(jobId, toolId, filename, outputDirOverride) {
-    if (!filename.endsWith('.png') || !toolId) return;
-    try {
-      // Phase 4: 优先用调用方解析出的 outputDir（项目沙盒），回退全局目录
-      const outputDir = outputDirOverride || path.join(jobsDir, jobId, 'output');
-      const templatePath = path.join(scriptsDir, toolId + '-report-template.html');
-      if (!fs.existsSync(templatePath)) return;
-      let html = fs.readFileSync(templatePath, 'utf-8');
-      const pngs = fs.readdirSync(outputDir).filter((f) => f.endsWith('.png'));
-      for (const png of pngs) {
-        const pngPath = path.join(outputDir, png);
-        const b64 = fs.readFileSync(pngPath).toString('base64');
-        const dataUri = 'data:image/png;base64,' + b64;
-        html = html.split('https://petri.com/api/r/tools/demo/' + toolId + '/' + png).join(dataUri);
-        html = html
-          .split('https://petri.com/api/platform/tools/demo/' + toolId + '/' + png)
-          .join(dataUri);
-        if (png === 'heatmap.png') {
-          html = html
-            .split('https://petri.com/api/r/tools/demo/' + toolId + '/heatmap_top50.png')
-            .join(dataUri);
-          html = html
-            .split('https://petri.com/api/platform/tools/demo/' + toolId + '/heatmap_top50.png')
-            .join(dataUri);
-        }
-      }
-      fs.writeFileSync(path.join(outputDir, 'report.html'), html);
-    } catch (e) {
-      logger.warn('[tools] Report regen failed:', e.message);
-    }
-  }
-
-  async function handlePrivateFileWrite(req, res, toolId) {
-    try {
-      const job =
-        req.toolJob ||
-        (await db.prepare('SELECT * FROM tool_jobs WHERE id=?').get(req.params.jobId));
-
-      let filePath = null;
-      let outputDir = null;
-
-      // Phase 4: 写入项目沙盒的 output/（safeJoinUnder 强制 containment）
-      if (job && job.project_id) {
-        try {
-          const layout = resolveProjectRunLayout({
-            projectId: job.project_id,
-            toolJobId: job.id,
-            db: dbMod,
-            skipPermissionCheck: true,
-            ensureDirs: false,
-          });
-          outputDir = layout.outputDir;
-          filePath = safeJoinUnder(outputDir, req.params.filename);
-        } catch (error) {
-          logger.warn('[tools] Project layout resolution failed for file write:', error.message);
-        }
-      }
-
-      // 回退：全局目录（历史兼容）。仅当项目目录不存在时才回退。
-      if (!filePath || !fs.existsSync(path.dirname(filePath))) {
-        const globalPath = safeJoinUnder(jobsDir, req.params.jobId, 'output', req.params.filename);
-        if (globalPath && fs.existsSync(path.dirname(globalPath))) {
-          filePath = globalPath;
-          outputDir = path.join(jobsDir, req.params.jobId, 'output');
-        }
-      }
-
-      if (!filePath) return res.status(400).json({ error: 'bad_path' });
-      if (!fs.existsSync(path.dirname(filePath)))
-        return res.status(404).json({ error: 'job_dir_not_found' });
-      fs.writeFileSync(filePath, req.body || Buffer.alloc(0));
-      regenerateReportForImage(req.params.jobId, toolId, req.params.filename, outputDir);
-      return res.json({ ok: true, replaced: req.params.filename });
-    } catch (error) {
-      return res.status(500).json({ error: 'file_write_failed', message: error.message });
-    }
-  }
-
-  async function handleGenerateFinalReport(req, res) {
-    try {
-      const job = req.toolJob || (await db.prepare('SELECT * FROM tool_jobs WHERE id=?').get(req.params.jobId));
-      if (!job) {
-        return res.status(404).json({error: 'job_not_found'});
-      }
-
-      let outputDir = null;
-      let projectExportsDir = null;
-
-      // Phase 2: 尝试从项目目录读取
-      if (job.project_id) {
-        try {
-          const layout = resolveProjectRunLayout({
-            projectId: job.project_id,
-            toolJobId: job.id,
-            db: dbMod,
-            skipPermissionCheck: true,
-            ensureDirs: false,
-          });
-          outputDir = layout.outputDir;
-          projectExportsDir = layout.exportsDir;
-        } catch (error) {
-          logger.warn('[tools] Project layout resolution failed for report:', error.message);
-        }
-      }
-
-      // 回退：尝试全局目录
-      if (!outputDir || !fs.existsSync(outputDir)) {
-        outputDir = safeJoinUnder(jobsDir, req.params.jobId, 'output');
-      }
-
-      // 回退：尝试历史 result_json 路径
-      const result = job && job.result_json
-        ? (typeof job.result_json === 'string' ? JSON.parse(job.result_json) : job.result_json)
-        : null;
-      const resultDir = result && (result.resultDir || result.outputDir);
-      if ((!outputDir || !fs.existsSync(outputDir)) && isManagedResultDir(resultDir, jobsDir)) {
-        outputDir = path.resolve(resultDir);
-      }
-
-      // BLOCK-76 P2 — SSH 直跑作业：远端产物镜像到临时目录复用本地组装器，
-      // 生成的报告写回服务器 output/（真值在服务器），url 走 tools/file ssh 读面。
-      {
-        const meta = result && typeof result === 'object' ? result : null;
-        if (meta && meta.workspaceKind === 'ssh') {
-          const sshProjectRow = await dbMod.getAsyncDatabase()
-            .prepare('SELECT id, workspace_kind, ssh_host, remote_path FROM projects WHERE id = ?')
-            .get(job.project_id);
-          const { createJobOutputReader } = require('./remote-execution/job-output-reader');
-          const reader = createJobOutputReader({ job, project: sshProjectRow });
-          if (reader) {
-            const os = require('os');
-            require('./workspace-gateway');
-            const outputs = await reader.list();
-            const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'b76-report-'));
-            try {
-              for (const f of outputs) {
-                if (f.size > 16 * 1024 * 1024) continue; // 超预算产物不进报告，诚实省略
-                const buf = await reader.readFile(f.name);
-                fs.writeFileSync(path.join(tmp, f.name), buf);
-              }
-              const theme = normalizeReportTheme(req.body?.theme);
-              const report = materializeFinalReport({
-                outputDir: tmp,
-                transformHtml: theme ? (html) => injectReportTheme(html, theme) : undefined,
-              });
-              await reader.writeFile(report.fileName, fs.readFileSync(path.join(tmp, report.fileName)));
-              return res.json({
-                ok: true,
-                ...report,
-                theme,
-                url: `/api/tools/file/${encodeURIComponent(req.params.jobId)}/${report.fileName}`,
-              });
-            } finally {
-              // A1 A 类：临时文件清理失败不影响已生成的报告响应（留待系统回收）。
-              try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* 清理失败不阻断报告返回 */ }
-            }
-          }
-        }
-      }
-      if (!outputDir || !fs.existsSync(outputDir)) {
-        return res.status(404).json({error: 'job_output_not_found'});
-      }
-
-      const theme = normalizeReportTheme(req.body?.theme);
-      const report = materializeFinalReport({
-        outputDir,
-        transformHtml: theme ? (html) => injectReportTheme(html, theme) : undefined,
-      });
-
-      // Phase 4: 最终报告在 job 的 output/ 生成（上面已完成）；用户主动导出时，
-      // 把一份自包含副本落到项目沙盒的 results/exports/，使其在项目文件树可发现。
-      // 副本命名带 jobId，避免不同 job 覆盖；导出不改变 artifact truth。
-      let exportRelPath = null;
-      if (projectExportsDir) {
-        try {
-          fs.mkdirSync(projectExportsDir, { recursive: true });
-          const exportName = `${req.params.jobId}-${report.fileName}`;
-          const exportTarget = safeJoinUnder(projectExportsDir, exportName);
-          if (exportTarget) {
-            fs.copyFileSync(path.join(outputDir, report.fileName), exportTarget);
-            exportRelPath = path.join('results', 'exports', exportName);
-          }
-        } catch (error) {
-          logger.warn('[tools] Final report export copy failed:', error.message);
-        }
-      }
-
-      return res.json({
-        ok: true,
-        ...report,
-        theme,
-        url: `/api/tools/file/${encodeURIComponent(req.params.jobId)}/${report.fileName}`,
-        ...(exportRelPath ? { exportPath: exportRelPath } : {}),
-      });
-    } catch (error) {
-      const code = error && error.code === 'report_source_not_found' ? 'report_source_not_found' : 'report_generation_failed';
-      return res.status(code === 'report_source_not_found' ? 404 : 500).json({error: code, message: error.message});
-    }
-  }
-
-  async function recoverZombieJobs({ startup = false } = {}) {
-    try {
-      const cutoff = Date.now() - ZOMBIE_TIMEOUT_MS;
-      // BLOCK-57：远程作业无本地子进程，本地 stale-kill 语义不适用（D5.3 连不上≠作业死）。
-      const locallyOwned = new Map([...activeToolJobs].filter(([, active]) => !active.remote));
-      await recoverStaleActiveJobs({ activeJobs: locallyOwned, cutoff, db });
-      const result = await markUnownedStaleJobs({
-        db,
-        cutoff,
-        ownedJobIds: activeToolJobs.keys(),
-        excludeRemoteTargets: true,
-      });
-      if (result.changes > 0) {
-        logger.info(`[tools] Recovered ${result.changes} unowned zombie job(s)`);
-        try {
-          notify.custom({
-            title: `⚠️ ${startup ? '启动恢复' : '周期扫描'}：${result.changes} 个无主 zombie 任务标 failed`,
-            template: 'orange',
-            dedupeKey: `zombie_${startup ? 'startup' : 'periodic'}:${result.changes}`,
-            lines: [
-              '发现超过活性窗口且没有本次进程句柄的 running/pending 任务。',
-              '因无法证明 PID 归属，未发送信号；已如实标记 failed。',
-            ],
-          });
-        } catch { /* A1 A 类：通知面故障不影响作业链；zombie 已标 failed 在作业面可见 */ }
-      }
-      // BLOCK-57：远程作业对账恢复（D5.2）——running + 有目标 + 本进程无 owner
-      // （重启遗留）→ re-attach；节点状态真相决定终态。
-      try {
-        const remoteRunning = await db
-          .prepare("SELECT id FROM tool_jobs WHERE status='running' AND execution_target_id IS NOT NULL")
-          .all();
-        for (const row of remoteRunning) {
-          if (!activeToolJobs.has(row.id)) {
-            await adoptSshDirectJob(row.id);
-          }
-        }
-      } catch (e) {
-        logger.warn('[tools] remote re-adopt scan failed:', e.message);
-      }
-    } catch (e) {
-      logger.warn(`[tools] recoverZombieJobs failed: ${e.message} — skipping startup scan`);
-    }
-  }
-
-  function startZombieRecovery() {
-    recoverZombieJobs({ startup: true });
-    const timer = setInterval(
-      () => {
-        void recoverZombieJobs({ startup: false });
-      },
-      5 * 60 * 1000
-    );
-    // 后台清扫不拥有进程生命周期（与 event-bus.js:45 / federation-terminal.js:66 /
-    // resident-revisit.js:233 同惯例）：server 进程存活由监听套接字决定，清扫定时器
-    // unref 后不再独自吊住事件循环——否则构造本工厂的测试进程永不退出。
-    if (typeof timer.unref === 'function') timer.unref();
-  }
+  // UPG-P0-04：拆分后的 deps 工厂装配（拆前均为本闭包内函数/常量，装配顺序与语义不变）。
+  const jobSupport = createJobSupport({ db, notify });
+  const { markJobFailed, getToolConfig, startZombieRecovery } = jobSupport;
+  const sshDirectCluster = createSshDirectCluster({
+    db,
+    dbMod,
+    markJobFailed,
+    activeDirectJobs,
+  });
+  const {
+    targetRegistry,
+    resolveRemoteTargetForJob,
+    runSshDirectToolJob,
+    adoptSshDirectJob,
+  } = sshDirectCluster;
+  const {
+    handlePrivateFileRead,
+    handlePrivateFileWrite,
+    handleGenerateFinalReport,
+  } = createPrivateFileHandlers({ db, dbMod, jobsDir, scriptsDir, safeJoinUnder });
 
   // BLOCK-130（PL-3 队列化）：终态调度泵——槽位释放后按创建序拉起排队的
   // pending 作业。一次泵只拉一个（executeJob 的 CAS 起跑是异步的，连续
@@ -643,742 +242,6 @@ function createToolsExecutor({
       logger.warn('[tools] queue pump failed:', error.message);
     });
   });
-
-  async function markJobFailed(jobId, errorMsg, stage) {
-    const raw = String(errorMsg || '');
-    let errStr;
-    if (raw.length <= 3000) {
-      errStr = raw;
-    } else {
-      errStr =
-        raw.slice(0, 1200) +
-        '\n\n... [truncated ' +
-        (raw.length - 2400) +
-        ' chars] ...\n\n' +
-        raw.slice(-1200);
-    }
-    const failed = await transitionToolJobToFailed({ db, jobId, error: errStr });
-    if (!failed || failed.changes < 1) {
-      logger.info('[tools] Job ' + jobId + ' reached another terminal state; skip failure overwrite');
-      return;
-    }
-    const translated = translateRError(errStr);
-    if (translated) {
-      const combined = '💡 ' + translated + '\n\n--- 原始错误信息 ---\n' + errStr;
-      await db
-        .prepare('UPDATE tool_jobs SET error=? WHERE id=? AND status=?')
-        .run(combined, jobId, 'failed');
-    }
-    try {
-      const job = await db
-        .prepare('SELECT user_id, tool_id, name, project_id, created_at, is_test_run FROM tool_jobs WHERE id=?')
-        .get(jobId);
-      if (!job) return;
-      if (job.is_test_run) return;
-      // BLOCK-78 P2-⑤：失败终态持久通知（best-effort，绝不阻断作业链路）
-      if (job.project_id) {
-        try {
-          const { getProjectNoticeStore } = require('./project-notice-store');
-          getProjectNoticeStore().insertNotice({
-            projectId: job.project_id,
-            kind: 'job_failed',
-            title: `${job.name || job.tool_id} 失败`,
-            detail: errStr.slice(0, 300),
-          });
-        } catch { /* 通知面故障不影响作业链 */ }
-      }
-      let username = null;
-      try {
-        const u = await db.prepare('SELECT username FROM users WHERE id=?').get(job.user_id);
-        username = u && u.username;
-      } catch { /* A1 A 类：用户名仅用于通知文案，查询失败按匿名通知照常发送 */ }
-      notify.toolJobFailed({
-        jobId,
-        toolId: job.tool_id,
-        username,
-        error: errStr,
-        durationMs: job.created_at ? Date.now() - job.created_at : null,
-        stage,
-      });
-    } catch (e) {
-      logger.warn('[tools] notify on failure error:', e.message);
-    }
-  }
-
-  function getToolConfig(toolId) {
-    // Installed plugins take precedence and carry absolute local script paths.
-    try {
-      const { getScriptForTool, getPlugin } = require('../plugin-loader');
-      const plugin = getPlugin(toolId);
-      if (plugin) {
-        const scriptPath = getScriptForTool(toolId);
-        if (scriptPath && fs.existsSync(scriptPath)) {
-          return {
-            script: scriptPath,
-            lang: plugin.language,
-            _isPlugin: true,
-            pluginDir: plugin.pluginDir,
-            // Carry bundle declarations so the run path can (a) auto-provision
-            // required capability bundles and (b) mount them via R_LIBS_USER.
-            requiresBundle: plugin.requiresBundle,
-            requiresBundleVersion: plugin.requiresBundleVersion,
-          };
-        }
-      }
-    } catch (e) {
-      logger.warn('[tools] plugin-loader lookup failed for', toolId, ':', e.message);
-    }
-
-    // Built-in registry is the local R-tool fallback. Python tools run locally via the executor registry.
-    try {
-      const { getToolConfig: getRegistryConfig } = require('../tool-registry');
-      const cfg = getRegistryConfig(toolId);
-      if (cfg && cfg.lang === 'r' && cfg.pluginOnly !== true) {
-        return {
-          script: cfg.script,
-          lang: cfg.lang,
-        };
-      }
-    } catch (e) {
-      logger.warn('[tools] tool-registry lookup failed for', toolId, ':', e.message);
-    }
-
-    return null;
-  }
-
-  // BLOCK-57 —— 远程执行编排（daemonless：节点真相在 state/exit 文件，见设计评审 D1/D4/D5）
-  const targetRegistry = createTargetRegistry({ db, ensureAgent: ({ alias }) => remoteRunner.ensureAgent({ alias }) });
-  const remoteRunner = createRemoteJobRunner();
-
-  const REMOTE_RUNNER_SAMPLES = {
-    peak: {},
-    sampling: { status: 'unavailable', sampleCount: null, reason: 'remote_execution' },
-    peakStatus: 'unavailable',
-  };
-  const REMOTE_LOG_CAP_BYTES = 10 * 1024 * 1024;
-
-  /**
-   * 提交前解析执行目标：目标存在 → 节点探测 → 语言运行时解析（诚实失败）。
-   * argmode 镜像本地 spawn 约定：R 一律 job_dir；Python 插件 job_dir / 内置 params。
-   */
-  async function resolveRemoteTargetForJob({ cfg, targetId }) {
-    const target = await targetRegistry.getById({ id: targetId });
-    if (!target) {
-      return { error: true, stage: 'setup', message: '执行目标不存在或已被移除（' + String(targetId).slice(0, 40) + '）' };
-    }
-    const probe = await targetRegistry.probe({ id: target.id });
-    if (!probe.ok) {
-      return { error: true, stage: 'setup', message: '执行目标探测失败（' + probe.error + '）：' + (probe.detail || '') };
-    }
-    const runtime = remoteRunner.resolveRuntime(probe.info, cfg.lang);
-    // 目标级运行时覆盖（module 系统 / 非 PATH 安装）优先于探测结果
-    let override = null;
-    try { override = target.runtime_json ? JSON.parse(target.runtime_json) : null; } catch { override = null; }
-    const overrideBin = override && typeof override[cfg.lang] === 'string' ? override[cfg.lang] : null;
-    if (overrideBin) {
-      runtime.ready = true;
-      runtime.runtimeBin = overrideBin;
-      runtime.reason = null;
-      runtime.overridden = true;
-    }
-    if (!runtime.ready) {
-      return { error: true, stage: 'runtime', message: runtime.reason + '（目标 ' + target.alias + '）' };
-    }
-    const argmode = cfg.lang === 'r' || cfg._isPlugin ? 'jobdir' : 'params';
-    return { target, probeInfo: probe.info, runtime, argmode, mode: 'submit' };
-  }
-
-  async function runSshDirectToolJob({
-    owner,
-    jobId,
-    jobDir,
-    cfg,
-    sshContext,
-    remoteDispatch,
-    markFailed,
-  }) {
-    let runner;
-    try {
-      runner = createSshDirectRunner({ project: sshContext.project });
-    } catch (e) {
-      await markFailed(jobId, 'SSH 直跑初始化失败：' + e.message, 'setup');
-      activeDirectJobs.delete(jobId);
-      releaseActiveToolJob(activeToolJobs, jobId, owner);
-      return;
-    }
-    const alias = sshContext.project.ssh_host;
-    const outputRel = `results/jobs/${jobId}/output`;
-
-    owner.phase = 'remote-submitting';
-    const staged = await runner.stage({ jobId, localJobDir: jobDir }).catch((e) => ({
-      ok: false,
-      stage: 'stage',
-      error: { kind: 'ssh_direct_transport', retryable: true, detail: e.message },
-    }));
-    if (!staged.ok) {
-      await markFailed(jobId, 'SSH 直跑编排面上传失败（' + staged.stage + '/' + staged.error.kind + '）：' + (staged.error.detail || ''), 'setup');
-      activeDirectJobs.delete(jobId);
-      releaseActiveToolJob(activeToolJobs, jobId, owner);
-      return;
-    }
-    const started = await runner.start({ jobId, lang: cfg.lang, runtimeBin: remoteDispatch.runtime.runtimeBin }).catch((e) => ({
-      ok: false,
-      stage: 'start',
-      error: { kind: 'ssh_direct_transport', retryable: true, detail: e.message },
-    }));
-    if (!started.ok) {
-      await markFailed(jobId, 'SSH 直跑启动失败（' + started.stage + '/' + started.error.kind + '）：' + (started.error.detail || ''), 'execute');
-      activeDirectJobs.delete(jobId);
-      releaseActiveToolJob(activeToolJobs, jobId, owner);
-      return;
-    }
-    const pid = started.pid;
-    activeDirectJobs.set(jobId, { runner, pid });
-
-    owner.phase = 'remote-running';
-    let stdoutText = '';
-    const mirrorLogPath = path.join(jobDir, 'output', 'remote-runner.log');
-    const appendLog = (text) => {
-      stdoutText = (stdoutText + text).slice(-REMOTE_LOG_CAP_BYTES);
-      // A1 A 类：本地日志镜像是运行期缓存，服务器 run.log 为真值；写盘失败不阻断轮询。
-      try { fs.appendFileSync(mirrorLogPath, text); } catch { /* 镜像缓存失败可容忍 */ }
-    };
-
-    let logOffset = 0;
-    let unknownCount = 0;
-    let cancelSent = false;
-    for (;;) {
-      await new Promise((resolve) => setTimeout(resolve, HEARTBEAT_INTERVAL_MS));
-      // 日志增量：服务器 run.log 为真值，本地 output/remote-runner.log 仅为运行期镜像缓存（R4）。
-      try {
-        const log = await runner.pullLog({ jobId, offset: logOffset });
-        if (log.chunk && log.chunk.length > 0) {
-          logOffset += log.chunk.length;
-          appendLog(log.chunk.toString('utf8'));
-        }
-      } catch { /* 日志传输失败不影响状态轮询 */ }
-      if (owner.cancelRequested && !cancelSent) {
-        cancelSent = true;
-        // A1 A 类：取消按 best-effort 投递，终态由 .exit/.pid 对账收敛，不因 cancel 失败卡死轮询。
-        await runner.cancel({ pid }).catch(() => { /* A1 A 类：best-effort 取消，终态由 .exit 对账 */ });
-      }
-      let status;
-      try {
-        status = await runner.poll({ jobId, pid });
-      } catch {
-        status = { ok: true, kind: 'unknown' };
-      }
-      if (!status.ok || status.kind === 'unknown') {
-        unknownCount += 1;
-        if (unknownCount >= 3 && !owner.cancelRequested) {
-          await markFailed(jobId, 'SSH 直跑：节点侧连续无应答（进程与退出标记均不可见），诚实失败', 'execute');
-          activeDirectJobs.delete(jobId);
-      releaseActiveToolJob(activeToolJobs, jobId, owner);
-          return;
-        }
-        if (owner.cancelRequested && unknownCount >= 2) break; // 取消后进程组已死且无 .exit——按取消收敛
-        continue;
-      }
-      if (status.kind === 'active') {
-        unknownCount = 0;
-        try {
-          await db.prepare("UPDATE tool_jobs SET heartbeat_at=? WHERE id=? AND status='running'").run(Date.now(), jobId);
-        } catch { /* A1 A 类：心跳更新失败不影响本轮状态轮询，活性窗口会自行收敛 */ }
-        owner.lastHeartbeatAt = Date.now();
-        continue;
-      }
-      break; // terminal —— .exit 标记真值
-    }
-
-    // ── 终态收敛（独立于本地 finalizeJobRun：产物面在服务器，本地文件副作用仅日志镜像）──
-    if (owner.cancelRequested) {
-      const cancelledResult = buildCancelledToolResult({
-        existingResult: null,
-        jobId,
-        resourceUsage: REMOTE_RUNNER_SAMPLES,
-        executionProvenance: null,
-        provenanceRef: null,
-      });
-      try {
-        await settleConfirmedToolCancellation({ db, jobId, result: cancelledResult });
-      } catch (error) {
-        logger.warn('[tools] ssh-direct cancelled terminal persistence failed:', error.message);
-      }
-      activeDirectJobs.delete(jobId);
-      releaseActiveToolJob(activeToolJobs, jobId, owner);
-      return;
-    }
-    const exit = await runner.poll({ jobId, pid }).catch(() => ({ ok: true, kind: 'unknown' }));
-    const code = exit.kind === 'terminal' ? exit.code : null;
-    if (!Number.isFinite(code) || code !== 0) {
-      const failedResult = buildFailedToolResult({
-        existingResult: null,
-        jobId,
-        reason: Number.isFinite(code) ? 'nonzero_exit' : 'node_unknown_terminal',
-        exitCode: Number.isFinite(code) ? code : null,
-        resourceUsage: REMOTE_RUNNER_SAMPLES,
-        executionProvenance: null,
-        provenanceRef: null,
-      });
-      try {
-        await db
-          .prepare('UPDATE tool_jobs SET result_json=? WHERE id=? AND status IN (?,?,?)')
-          .run(JSON.stringify(failedResult), jobId, 'pending', 'running', 'failed');
-      } catch (error) {
-        logger.warn('[tools] ssh-direct failed terminal persistence failed:', error.message);
-      }
-      await markFailed(jobId, `SSH 直跑脚本退出码 ${Number.isFinite(code) ? code : '未知'}（详见服务器 results/jobs/${jobId}/output/run.log）`, 'execute');
-      activeDirectJobs.delete(jobId);
-      releaseActiveToolJob(activeToolJobs, jobId, owner);
-      return;
-    }
-    const outputs = await runner.listOutputs({ jobId });
-    // BLOCK-76 P3 — provenance 环境留痕平移：服务器 R 包清单（D4，沿用 BLOCK-57 P3 语义）
-    let environment = null;
-    if (cfg.lang === 'r') {
-      try {
-        const { resolveWorkspaceBackend } = require('./workspace-gateway');
-        const rres = resolveWorkspaceBackend(sshContext.project);
-        if (rres.backend) environment = await captureREnv(rres.backend, rres.root);
-      } catch (e) {
-        logger.warn('[tools] ssh-direct R env capture failed:', e.message);
-      }
-    }
-    const result = {
-      workspaceKind: 'ssh',
-      ssh: { alias, path: sshContext.project.remote_path },
-      outputPath: outputRel,
-      transport: 'gateway-ssh-direct',
-      runtime: { name: cfg.lang || null, version: remoteDispatch.runtime.version, command: remoteDispatch.runtime.runtimeBin },
-      environment,
-      files: outputs.ok
-        ? outputs.outputs.map((f) => ({
-          name: f.name,
-          type: f.name.endsWith('.png') ? 'plot' : f.name.endsWith('.csv') ? 'table' : 'file',
-          url: '/api/tools/file/' + jobId + '/' + f.name,
-          size: f.size,
-        }))
-        : [],
-    };
-    try {
-      await transitionToolJobToCompleted({ db, jobId, result });
-    } catch (error) {
-      logger.warn('[tools] ssh-direct completed terminal persistence failed:', error.message);
-    }
-    activeDirectJobs.delete(jobId);
-      releaseActiveToolJob(activeToolJobs, jobId, owner);
-  }
-  /**
-   * 重启恢复（D5.2 启动扫描）：re-attach 节点侧仍在运行的远程作业，走同一
-   * 收尾工厂。节点探测失败不标败（连不上≠作业死），留待下次扫描。
-   */
-  /**
-   * BLOCK-76 P5 — 直跑作业重启恢复：running 的 ssh 直跑作业，读服务器
-   * output/.pid 恢复轮询（setsid 进程跨后端重启存活），.exit 终态对账。
-   * 服务器作业目录缺失（已被清理）→ 诚实按节点现状落终态（不猜测运行中）。
-   */
-  async function adoptSshDirectJob(jobId) {
-    let job;
-    try {
-      job = await db.prepare('SELECT * FROM tool_jobs WHERE id=?').get(jobId);
-    } catch {
-      return;
-    }
-    if (!job || job.status !== 'running' || !job.project_id) return;
-    if (activeToolJobs.has(jobId)) return;
-    let sshProjectRow = null;
-    try {
-      sshProjectRow = await dbMod.getAsyncDatabase()
-        .prepare('SELECT id, workspace_kind, ssh_host, remote_path FROM projects WHERE id = ?')
-        .get(job.project_id);
-    } catch {
-      sshProjectRow = null;
-    }
-    if (!sshProjectRow || sshProjectRow.workspace_kind !== 'ssh') return;
-    const owner = claimActiveToolJob(activeToolJobs, { jobId, toolId: job.tool_id });
-    if (!owner) return;
-    owner.remote = true;
-    try {
-      const outputBase = `results/jobs/${jobId}/output`;
-      let exitCode = null;
-      try {
-        const exitBuf = await (require('./workspace-gateway').resolveWorkspaceBackend(sshProjectRow).backend).read(`${outputBase}/.exit`);
-        const c = parseInt(String(exitBuf).trim(), 10);
-        if (Number.isFinite(c)) exitCode = c;
-      } catch { exitCode = null; }
-      const summary = {
-        workspaceKind: 'ssh',
-        ssh: { alias: sshProjectRow.ssh_host, path: sshProjectRow.remote_path },
-        outputPath: outputBase,
-        transport: 'gateway-ssh-direct',
-        files: [],
-        stdout: '',
-        executionTarget: { kind: 'ssh-native', transport: 'gateway-ssh-direct', note: 'adopted after backend restart' },
-      };
-      if (exitCode === null) {
-        // 节点侧进程记录与退出标记均缺失——诚实按节点现状落失败（不猜测运行中）。
-        await markJobFailed(jobId, 'SSH 直跑作业重启恢复失败：服务器侧进程记录（.pid/.exit）缺失，可能已被清理', 'execute');
-        releaseActiveToolJob(activeToolJobs, jobId, owner);
-        return;
-      }
-      summary.exitCode = exitCode;
-      await transitionToolJobToCompleted({ db, jobId, result: summary });
-      releaseActiveToolJob(activeToolJobs, jobId, owner);
-    } catch (e) {
-      logger.warn('[tools] adoptSshDirectJob failed:', e.message);
-      releaseActiveToolJob(activeToolJobs, jobId, owner);
-    }
-  }
-
-  function createJobRunFinalizer(deps) {
-    const {
-      owner,
-      jobId,
-      toolId,
-      cfg,
-      jobDir,
-      outputDir,
-      stagedInputFiles,
-      stagedInputSnapshots,
-      buildProvenance,
-      resourceStart,
-      runtimeCommand,
-      runtimeReady,
-      hardTimeoutMs,
-    } = deps;
-    return async function finalizeJobRun({ err, stdout, stderr, sampledResources }) {
-      try {
-        const active = owner;
-        clearActiveToolJobLifecycleTimers(active);
-        const resourceEnd = createRuntimeResourceSnapshot({
-          disk: diskSnapshot(outputDir),
-          runtime: { r: cfg.lang === 'r' && runtimeReady?.ready, python: cfg.lang === 'python' && runtimeReady?.ready },
-          activeJobs: Math.max(
-            0,
-            activeToolJobs.size - (activeToolJobs.get(jobId) === owner ? 1 : 0),
-          ),
-          observedAt: new Date().toISOString(),
-        });
-        const resourceUsage = { start: resourceStart, end: resourceEnd, ...sampledResources };
-        try {
-          const log = `=== STDOUT ===\n${stdout || ''}\n\n=== STDERR ===\n${stderr || ''}\n\n=== EXIT ===\n${err ? 'ERROR: ' + err.message : 'OK'}\nTimestamp: ${new Date().toISOString()}\n`;
-          fs.writeFileSync(path.join(outputDir, 'run.log'), log);
-        } catch (error) {
-          // A1 B 类：run.log 是用户可追溯的运行产物，写失败必须留痕；
-          // 保持 fail-soft 不阻断作业终态收敛（错误走既有 error-log + reasonCode）。
-          logError('a1.tools.run_log_write_failed', error, {
-            reasonCode: 'A1_TOOL_RUN_LOG_WRITE_FAILED',
-            jobId,
-            toolId,
-          });
-        }
-
-        let currentJob = null;
-        try {
-          currentJob = await db
-            .prepare('SELECT status, is_test_run, result_json FROM tool_jobs WHERE id=?')
-            .get(jobId);
-        } catch { /* A1 A 类：作业行读取失败按 null 处理，取消/失败收敛照常按 owner 状态推进 */ }
-        const finalizeCancellation = async (recorded = null) => {
-          try {
-            const finalOutput = await directoryBytes(outputDir);
-            mergeFinalOutputMeasurement(resourceUsage, finalOutput);
-          } catch {
-            // Periodic samples remain truthful when the final directory scan is unavailable.
-          }
-          let cancellationProvenance = recorded;
-          if (!cancellationProvenance) {
-            // A1 A 类：取消 provenance 是加分项，构造失败按无 provenance 收敛，不阻断取消落定。
-            try { cancellationProvenance = buildProvenance(); } catch { /* provenance 降级可容忍 */ }
-          }
-          const cancelledResult = buildCancelledToolResult({
-            existingResult: parseStoredToolResult(currentJob),
-            jobId,
-            resourceUsage,
-            executionProvenance: cancellationProvenance?.provenance || null,
-            provenanceRef: cancellationProvenance ? {
-              provenanceHash: cancellationProvenance.provenance.provenanceHash,
-              path: cancellationProvenance.provenancePath,
-              toolJobId: jobId,
-            } : null,
-          });
-          try {
-            await settleConfirmedToolCancellation({ db, jobId, result: cancelledResult });
-          } catch (error) {
-            logger.warn('[tools] cancelled Job terminal persistence failed:', error.message);
-          }
-          logger.info('[tools] Job ' + jobId + ' cancellation confirmed by process exit');
-        };
-        if (active && active.cancelRequested) {
-          await finalizeCancellation();
-          return;
-        }
-        if (currentJob && currentJob.status === 'cancelled') {
-          await finalizeCancellation();
-          return;
-        }
-
-        const executionFailure = err || active.setupFailure;
-        if (executionFailure) {
-          // BLOCK-135（PL-3 二刀）：重试计数读取（列由 db/schema.js additive 迁移保证；
-          // db 是 async facade（db/connection.js createAsyncDatabaseFacade），get 返回
-          // Promise——漏 await 时 Promise?.retry_count 恒 undefined，retryCount 恒 0，
-          // 重试预算永不耗尽。await 后查询失败才真正落 catch 按 0 处理=不重试，
-          // 不阻断既有失败收敛。
-          let retryCount = 0;
-          try {
-            retryCount =
-              (await db.prepare('SELECT retry_count FROM tool_jobs WHERE id=?').get(jobId))?.retry_count ?? 0;
-          } catch { /* A1 A 类：重试计数读失败按 0（不重试）保守收敛，不阻断既有失败路径 */ }
-          // BLOCK-135：分析级重试——默认关闭（PETRI_TOOL_RETRY_MAX>0 才启用），加法式接入。
-          // 取消与 executor setup 失败不接（确定性路径语义不变）；仅「外部 SIGKILL 且非取消
-          // 请求」判瞬态（系统 OOM/资源挤占）。分类判定见 helpers/tool-retry-policy.js。
-          if (!active?.setupFailure && !active?.cancelRequested && isRetryEnabled()) {
-            const retryClassification = classifyToolJobFailure({
-              exitCode: err?.code ?? null,
-              signal: err?.signal ?? null,
-              timedOut: Boolean(active?.timedOut),
-              setupFailure: Boolean(active?.setupFailure),
-              cancelRequested: Boolean(active?.cancelRequested),
-              recoveryRequested: Boolean(active?.recoveryRequested),
-            });
-            const retryMax = getRetryMax();
-            let retried = null;
-            if (retryClassification.transient && retryCount < retryMax) {
-              try {
-                // is_test_run = 0：泵的候选 SELECT 同滤测试作业——测试作业重排会
-                // 被泵永久忽略、搁浅在 pending 直到僵尸扫描误标 failed（并发槽
-                // 同被占用）。测试作业不重排，随既有失败语义收敛。
-                retried = await db
-                  .prepare(
-                    "UPDATE tool_jobs SET status='pending', retry_count=retry_count+1, error=NULL, heartbeat_at=NULL WHERE id=? AND status='running' AND is_test_run = 0",
-                  )
-                  .run(jobId);
-              } catch (error) {
-                logger.warn('[tools] Job ' + jobId + ' retry requeue failed:', error.message);
-              }
-            }
-            if (retried && retried.changes >= 1) {
-              logger.info('[tools] Job ' + jobId + ' 进入重试 (' + (retryCount + 1) + '/' + retryMax + ')：瞬态原因 ' + retryClassification.reason);
-              // owner 必须先于泵释放：notifyScheduler 同步直达 claimActiveToolJob，
-              // 迟释放会让重跑被「already has an active execution owner」吞掉
-              //（finally 的幂等 release 不受影响）。
-              releaseActiveToolJob(activeToolJobs, jobId, owner);
-              notifyScheduler();
-              return;
-            }
-          }
-          let failed = null;
-          try {
-            failed = buildProvenance();
-          } catch (error) {
-            logger.warn('[tools] failed Job provenance persistence failed:', error.message);
-          }
-          const failedResult = buildFailedToolResult({
-            existingResult: parseStoredToolResult(currentJob),
-            jobId,
-            reason: active.setupFailure
-              ? 'executor_setup_failure'
-              : active?.timedOut
-                ? 'hard_timeout'
-                : err.killed
-                  ? 'terminated'
-                  : 'nonzero_exit',
-            exitCode: err?.code ?? null,
-            resourceUsage,
-            executionProvenance: failed?.provenance || null,
-            provenanceRef: failed ? {
-              provenanceHash: failed.provenance.provenanceHash,
-              path: failed.provenancePath,
-              toolJobId: jobId,
-            } : null,
-          });
-          try {
-            await db
-              .prepare('UPDATE tool_jobs SET result_json=? WHERE id=? AND status IN (?,?,?)')
-              .run(JSON.stringify(failedResult), jobId, 'pending', 'running', 'failed');
-          } catch (error) {
-            logger.warn('[tools] failed Job resource summary persistence failed:', error.message);
-          }
-          if (active.cancelRequested) {
-            await finalizeCancellation(failed);
-            return;
-          }
-          const baseFailureMessage = active?.timedOut
-            ? `任务超过最大运行预算 ${hardTimeoutMs}ms；子进程退出已确认`
-            : active.setupFailure?.message || stderr || err?.message || '';
-          // BLOCK-135：重试额度耗尽才走到终态收敛；经历过重试的失败消息如实注明次数。
-          const failureMessage = retryCount > 0
-            ? baseFailureMessage + `（已重试 ${retryCount} 次后仍失败）`
-            : baseFailureMessage;
-          await markJobFailed(jobId, failureMessage, 'execute');
-          return;
-        }
-
-        let expectedArtifacts = [];
-        try {
-          const pluginLoader = require('../plugin-loader');
-          const definition = pluginLoader.getToolDefinition(toolId);
-          expectedArtifacts = Array.isArray(definition && definition.outputs)
-            ? definition.outputs.map((item) =>
-                item && item.id === 'zip' && !item.filename && !item.name
-                  ? { ...item, filename: 'all_results.zip' }
-                  : item
-              )
-            : [];
-        } catch { /* A1 A 类：插件定义读取失败按无预期产物降级，实际产物仍按目录真相收敛 */ }
-        const produced = resolveProducedResultDirectory({ jobDir, outputDir, expectedArtifacts });
-        const resultDir = produced.resultDir;
-        const manifestPath = produced.manifestPath;
-        const archiveArtifact = expectedArtifacts.find(
-          (item) => item && item.id === 'zip' && item.required !== false
-        );
-        if (archiveArtifact) {
-          try {
-            await createResultArchive(
-              resultDir,
-              archiveArtifact.filename || archiveArtifact.name || 'all_results.zip'
-            );
-          } catch (archiveError) {
-            if (active.cancelRequested) {
-              await finalizeCancellation();
-              return;
-            }
-            await markJobFailed(jobId, `Result archive failed: ${archiveError.message}`, 'postprocess');
-            return;
-          }
-        }
-
-        let result = {};
-        if (fs.existsSync(manifestPath)) {
-          try {
-            const manifest = decodeRDeparseManifest(JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))); // BLOCK-133：R deparse <U+XXXX> 解码
-            result = { ...manifest, manifest };
-          } catch (error) {
-            // A1 B 类：manifest 解析失败会让作业结果静默变空，用户无从判断——
-            // 保持既有降级行为（result={}）不破坏 truth 链，但必须留痕可追。
-            logError('a1.tools.manifest_parse_failed', error, {
-              reasonCode: 'A1_TOOL_RESULT_MANIFEST_PARSE_FAILED',
-              jobId,
-              toolId,
-              manifestPath,
-            });
-          }
-        } else {
-          const files = fs.existsSync(resultDir) ? fs.readdirSync(resultDir) : [];
-          result.files = files.map((f) => ({
-            name: f,
-            type: f.endsWith('.png') ? 'plot' : f.endsWith('.csv') ? 'table' : 'file',
-            url: '/api/tools/file/' + jobId + '/' + f,
-          }));
-        }
-        const executionContext = createExecutionContext({
-          jobDir,
-          outputDir,
-          resultDir,
-          runtime: cfg.lang || null,
-          runtimeCommand,
-          runtimeReady,
-        });
-        result.toolJobId = jobId;
-        result.jobDir = jobDir;
-        result.outputDir = outputDir;
-        result.resultDir = resultDir;
-        result.canonicalJobDir = canonicalizePath(jobDir);
-        result.canonicalOutputDir = canonicalizePath(outputDir);
-        result.canonicalResultDir = canonicalizePath(resultDir);
-        result.execution = executionContext;
-        try {
-          const finalOutput = await directoryBytes(resultDir);
-          mergeFinalOutputMeasurement(resourceUsage, finalOutput);
-        } catch {
-          // Process/system samples remain valid when final output accounting is unavailable.
-        }
-        result.resourceUsage = resourceUsage;
-        result.artifactSchemaVersion = result.artifactSchemaVersion || ARTIFACT_SCHEMA_VERSION;
-        if (Array.isArray(result.outputs)) {
-          result.outputs = result.outputs.map((item) => {
-            const name = item && (item.filename || item.name || item.path);
-            if (!name) return item;
-            const itemPath = item.path || path.join(resultDir, path.basename(String(name)));
-            return {
-              ...item,
-              path: itemPath,
-              canonicalPath: item.canonicalPath || canonicalizePath(itemPath),
-            };
-          });
-        }
-        if (Array.isArray(result.files)) {
-          result.files = result.files.map((item) => {
-            const name = item && (item.filename || item.name || item.path);
-            if (!name) return item;
-            const itemPath = item.path || path.join(resultDir, path.basename(String(name)));
-            return {
-              ...item,
-              path: itemPath,
-              canonicalPath: item.canonicalPath || canonicalizePath(itemPath),
-            };
-          });
-        }
-        const truth = reconcileArtifactTruth({
-          result,
-          resultDir,
-          expectedArtifacts,
-          canonicalizePath,
-          excludedArtifactPaths: stagedInputFiles,
-          stagedInputSnapshots,
-        });
-        const recorded = buildProvenance(truth.artifacts);
-        result = attachProvenanceToResult(truth.result, recorded.provenance, recorded.provenancePath);
-        writeArtifactManifest({
-          outputDir: resultDir,
-          result,
-          provenance: recorded.provenance,
-          plugin: recorded.pluginManifest,
-        });
-        if (active.cancelRequested) {
-          await finalizeCancellation(recorded);
-          return;
-        }
-        if (truth.blocking) {
-          const truthError =
-            truth.issues
-              .filter((issue) => issue.severity === 'error')
-              .map((issue) => issue.message)
-              .join('; ') || 'Required result artifacts are missing.';
-          await markJobFailed(jobId, truthError, 'artifact_validation');
-          await db
-            .prepare('UPDATE tool_jobs SET result_json=? WHERE id=? AND status=?')
-            .run(JSON.stringify(result), jobId, 'failed');
-          return;
-        }
-        const completed = await transitionToolJobToCompleted({ db, jobId, result });
-        if (!completed || completed.changes < 1) {
-          if (active.cancelRequested) await finalizeCancellation(recorded);
-          return;
-        }
-        logger.info('[tools] Job ' + jobId + ' completed');
-
-        try {
-          if (currentJob && currentJob.is_test_run) {
-            fs.rmSync(jobDir, { recursive: true, force: true });
-            logger.info('[tools] Cleaned up test job dir: ' + jobId);
-          }
-        } catch (e) {
-          logger.warn('[tools] cleanup error:', e.message);
-        }
-        } catch (callbackError) {
-          logger.warn('[tools] Job ' + jobId + ' finalization failed:', callbackError.message);
-          try {
-            await markJobFailed(jobId, `Job finalization failed: ${callbackError.message}`, 'finalize');
-          } catch (persistenceError) {
-            logger.warn('[tools] Job finalization failure persistence failed:', persistenceError.message);
-          }
-        } finally {
-          releaseActiveToolJob(activeToolJobs, jobId, owner);
-        }
-      };
-    }
 
   async function executeJob(jobId, toolId, jobDir, stagedInputFiles = [], sshContext = null) {
     const owner = claimActiveToolJob(activeToolJobs, { jobId, toolId });
@@ -1654,6 +517,7 @@ function createToolsExecutor({
     // BLOCK-57：终态收尾统一入口（工厂实现见 createJobRunFinalizer）——本地 execFile
     // 回调与远程执行路径共用，保证 provenance/校验/落库链路与 Artifact Truth 同构。
     const finalizeJobRun = createJobRunFinalizer({
+      db,
       owner,
       jobId,
       toolId,
@@ -1667,6 +531,10 @@ function createToolsExecutor({
       runtimeCommand,
       runtimeReady,
       hardTimeoutMs,
+      markJobFailed,
+      defaultLocalRoot,
+      defaultCanonicalRoot,
+      artifactSchemaVersion: ARTIFACT_SCHEMA_VERSION,
     });
 
     // BLOCK-57：远程执行路径——提交 + 日志流 + 节点真相轮询 + 产物拉回对账，
@@ -1775,14 +643,6 @@ function createToolsExecutor({
     }
   }
 
-  function translateRError(rawError) {
-    if (!rawError) return null;
-    for (const { pattern, msg } of R_ERROR_TRANSLATIONS) {
-      const m = rawError.match(pattern);
-      if (m) return typeof msg === 'function' ? msg(m) : msg;
-    }
-    return null;
-  }
 
   // BLOCK-85 P2.5 — 格物联邦作业分派（executionTargetId=`fed:<peerId>`）。
   // 对端以它自己的本地身份跑（它的 LOCAL_USER、它的执行器、它的 Artifact 真值）；
@@ -1968,7 +828,7 @@ function createToolsExecutor({
     // BLOCK-131（BIO-5 P1）：域级校验执行化——counts 矩阵/样本元数据的
     // 值级规则（非负整数/唯一标识/样本对齐）在提交前 fail-closed，消息
     // 可操作（点名重复值/违规值/未对齐样本）。
-    const { validateDomainUploads } = require('./upload-domain-validation');
+    const { validateDomainUploads } = require('./approval/upload-domain-validation');
     const domain = validateDomainUploads(jobDir, Object.keys(files || {}));
     if (domain.findings.length > 0) {
       try {
@@ -2060,7 +920,7 @@ function createToolsExecutor({
     res.json({ ok: true, jobId, status: 'pending', isTestRun: isTest, requestId: req.requestId });
   }
 
-  startZombieRecovery();
+  startZombieRecovery({ adoptSshDirectJob });
 
   return {
     handleToolRun,

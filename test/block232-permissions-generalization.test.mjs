@@ -29,8 +29,8 @@ require.cache[dbPath] = {
   },
 };
 
-const permissions = require(path.join(ROOT, 'core/petri-server/helpers/permissions.js'));
-const guestPath = require.resolve(path.join(ROOT, 'core/petri-server/helpers/guest-permissions.js'));
+const permissions = require(path.join(ROOT, 'core/petri-server/helpers/approval/permissions.js'));
+const guestPath = require.resolve(path.join(ROOT, 'core/petri-server/helpers/approval/guest-permissions.js'));
 
 function row(perms, role = 'user') {
   return { id: 'u1', role, permissions: perms == null ? null : JSON.stringify(perms) };

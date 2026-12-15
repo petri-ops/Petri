@@ -21,7 +21,8 @@
 const fs = require('fs');
 const path = require('path');
 const childProcess = require('child_process');
-const { encryptSecret, decryptSecret } = require('./mcp-env-crypto');
+const { atomicWriteJson } = require('../../packages/std/atomic-file');
+const { encryptSecret, decryptSecret } = require('./approval/mcp-env-crypto');
 
 const KEYCHAIN_SERVICE = 'com.petri.desktop.ai';
 const ENC_PREFIX = 'enc:v1:';
@@ -67,12 +68,8 @@ function createCredentialStore(options = {}) {
   }
 
   function writeFileStore(values) {
-    fs.mkdirSync(settingsDir, { recursive: true });
-    const tempPath = `${filePath}.${process.pid}.tmp`;
-    fs.writeFileSync(tempPath, JSON.stringify(values, null, 2), { mode: 0o600 });
-    fs.chmodSync(tempPath, 0o600);
-    fs.renameSync(tempPath, filePath);
-    fs.chmodSync(filePath, 0o600);
+    // W5-03 / UPG-P0-04 D1：登记表原子写单源（std atomic-file；pid 临时名 + mode 0600 + rename）
+    atomicWriteJson(filePath, values, { mode: 0o600 });
   }
 
   // 整组重加密：任一明文值随写入迁移为密文（落盘零明文对一切写路径成立）。

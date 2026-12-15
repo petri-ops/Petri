@@ -32,7 +32,7 @@ const {
   classifyDegradableError,
   resolveTaskFallbackProfile,
   buildFallbackResumeMessages,
-} = require(resolve('core/petri-server/helpers/model-fallback-policy'));
+} = require(resolve('core/petri-server/helpers/model/model-fallback-policy'));
 const { maybeLaunchTaskLevelFallback } = require(resolve('core/petri-server/helpers/agent-fallback'));
 const agentTaskStore = require(resolve('core/petri-server/agent-task-store'));
 

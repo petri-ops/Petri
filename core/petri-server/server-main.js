@@ -28,7 +28,7 @@ const { installConsoleErrorBridge, installProcessErrorHandlers } = require('../s
 installConsoleErrorBridge();
 // A5 C 先行：外部监督器只观测不动作。先装留痕钩子，确保异常退出在 error-log
 // 的 exit(1) 之前已写 incident + metrics + 告警；不改 error-log 退出语义。
-const { installSupervisorProcessHooks } = require('./helpers/external-supervisor');
+const { installSupervisorProcessHooks } = require('./helpers/runtime/external-supervisor');
 installSupervisorProcessHooks();
 installProcessErrorHandlers();
 const logger = require('../shared-backend/logger');
@@ -41,21 +41,21 @@ const path = require('path');
 // Scientific analysis runs through the tools routes and tool_job persistence.
 // BLOCK-328 加载期守卫（327 取证收口防线①）：必须在 require('./db') 之前 require——
 // 记录加载基准，db 加载完成后 reportLoadBlock() 把加载期同步 busy 等待（监控盲区）变成可见。
-require('./helpers/early-loop-guard');
+require('./helpers/runtime/early-loop-guard');
 const cacheManager = require('./cache-manager');
 // BLOCK-10 retention + lifecycle 闭包期望 better-sqlite3 实例（.prepare / .close），
 // 而 db.js 默认导出是 wrapper 对象（{...exports, db, getDatabase}）。两者解构出来
 // 不一致会让 retention-purge 全部失败 + lifecycle.db.close silently no-op。
 // 统一通过 destructure 取底层 better-sqlite3 实例。
 const { db } = require('./db');
-require('./helpers/early-loop-guard').reportLoadBlock(); // BLOCK-328：db require 链（含 initSchema 同步 busy 等待）耗时告警
+require('./helpers/runtime/early-loop-guard').reportLoadBlock(); // BLOCK-328：db require 链（含 initSchema 同步 busy 等待）耗时告警
 const config = require('./config');
-const { recordFunnelEvent } = require('./helpers/funnel-log');
+const { recordFunnelEvent } = require('./helpers/observability/funnel-log');
 
 // BLOCK-202 W3 — 网络代理与自签 CA：把持久化配置写入进程 env（Node 只在启动时读取
 // NODE_USE_ENV_PROXY / HTTP(S)_PROXY / NODE_EXTRA_CA_CERTS），故必须在任何出站前执行一次。
 try {
-  require('./helpers/network-config').applyNetworkEnv();
+  require('./helpers/web/network-config').applyNetworkEnv();
 } catch (e) {
   logger.warn('[block202] network env apply skipped:', e && e.message);
 }
@@ -323,9 +323,9 @@ try {
   scheduleRetentionSweep({ db });
   // PL-6a — stale-running 兜底对账器：进程内无 owner 且心跳超时的 running 行
   // 标 failed（兜死终态持久化失败的滞留路径）；owner 在场一律不动（防误杀长跑）。
-  const { scheduleStaleRunningReconciler } = require('./helpers/stale-running-reconciler');
+  const { scheduleStaleRunningReconciler } = require('./helpers/task/stale-running-reconciler');
   // A5：心跳超时由既有对账器在真收口时只读通知；不新增巡检、不改对账语义。
-  const { observeHeartbeatTimeout } = require('./helpers/external-supervisor');
+  const { observeHeartbeatTimeout } = require('./helpers/runtime/external-supervisor');
   scheduleStaleRunningReconciler({
     db,
     onHeartbeatTimeout: ({ sessionKey }) => observeHeartbeatTimeout({ sessionKey }),
@@ -354,7 +354,7 @@ app.get('/api/_internal/metrics', (_req, res) => {
 
 // BLOCK-511 S3.4 — Express 4 全局错误中间件（async handler 经 asyncHandler 转交 next(err)
 // 后统一返回 JSON 5xx，消除 await 异常导致的请求悬挂）。必须挂在所有业务路由之后。
-require('./helpers/async-handler').installErrorMiddleware(app);
+require('./helpers/runtime/async-handler').installErrorMiddleware(app);
 
 // Start cache cleanup scheduler (runs daily at 03:00)
 try {
@@ -380,7 +380,7 @@ setupAiBridge({ tempDir: TEMP_DIR });
 (function startEventLoopMonitor() {
   const TICK_MS = 1000;
   const BLOCK_THRESHOLD_MS = 2000; // report blocks longer than this
-  const perfProbe = require('./helpers/perf-probe');
+  const perfProbe = require('./helpers/devtools/perf-probe');
   perfProbe.enableProbe();
   let last = Date.now();
   const t = setInterval(() => {
@@ -420,7 +420,7 @@ const httpServer = app.listen(portHandle, () => {
   recordFunnelEvent('app_started');
   // BLOCK-256 Q7 — 定时任务 runner（10s；复用 POST /api/ai/agent，不建第二执行器）
   try {
-    const { startScheduleRunner } = require('./helpers/automation-runner');
+    const { startScheduleRunner } = require('./helpers/automation/automation-runner');
     startScheduleRunner({ baseUrl: `http://127.0.0.1:${PORT}` });
   } catch (e) {
     logger.warn('[automation-runner] not started:', e && e.message ? e.message : e);

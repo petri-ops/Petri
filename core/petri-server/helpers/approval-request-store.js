@@ -26,13 +26,13 @@
 const crypto = require('crypto');
 const { stableStringify } = require('../../shared-backend/canonical-json');
 const { redactSensitiveValue } = require('../../shared-backend/redaction');
-const { analyzeCommandRiskSpans } = require('./command-risk-spans');
+const { analyzeCommandRiskSpans } = require('./approval/command-risk-spans');
 
 const DEFAULT_TTL_MS = 10 * 60 * 1000;
 const MAX_PREVIEW_CHARS = 4000;
 const VALID_SCOPES = new Set(['once', 'task', 'always']);
 
-const { loadAll, saveState, deleteState } = require('./approval-persistence');
+const { loadAll, saveState, deleteState } = require('./approval/approval-persistence');
 
 // M4：启动时从 DB 恢复审批态（Map/Set 反序列化）；对外 API 不变。
 function restoreStore(taskId, raw) {

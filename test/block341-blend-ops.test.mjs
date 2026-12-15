@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { validateBlendOp, runBlendOp, findBlenderBinary } = require(
-  path.join(ROOT, 'core/petri-server/helpers/model3d-blend-ops.js'));
+  path.join(ROOT, 'core/petri-server/helpers/model3d/model3d-blend-ops.js'));
 
 function tempWorkspace(files = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'block341-blend-'));

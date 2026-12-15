@@ -15,7 +15,7 @@ import { resolve, dirname } from 'node:path';
 
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const ipGeo = require(resolve(root, 'core/petri-server/helpers/ip-geo.js'));
+const ipGeo = require(resolve(root, 'core/petri-server/helpers/web/ip-geo.js'));
 
 function withFetchStub(fn) {
   const calls = [];

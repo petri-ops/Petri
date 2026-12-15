@@ -1,5 +1,7 @@
 'use strict';
 
+const { isPlainObject } = require('../../packages/std/is-plain-object');
+
 /**
  * helpers/mcp-tool-policy.js — MCP 逐工具策略落点（BLOCK-204 / runlist W5）。
  *
@@ -34,7 +36,6 @@ const DEFAULTS = Object.freeze({ enabled: true, timeoutMs: 60_000, contractMode:
 /** 与基线冻结值一致（agent-tools/mcp-projection.js 原 MAX_PROJECTED_TOOLS）。 */
 const DEFAULT_PROJECTION_LIMIT = 40;
 
-const isPlainObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 
 function diagnostic(code, keyPath, message) {
   return { code, family: FAMILY, path: keyPath, message };

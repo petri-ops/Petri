@@ -1,5 +1,7 @@
 'use strict';
 
+const { isPlainObject } = require('../packages/std/is-plain-object');
+
 /**
  * BLOCK-234 — installed domain packs' agent workflow templates.
  *
@@ -28,10 +30,6 @@ const MAX_STEPS = 20;
 const MAX_CANDIDATES = 10;
 const MAX_BINDINGS = 20;
 const MAX_TEXT_CHARS = 400;
-
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
 
 function clip(text, limit = MAX_TEXT_CHARS) {
   const str = String(text);

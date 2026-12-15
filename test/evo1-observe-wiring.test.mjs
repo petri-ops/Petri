@@ -17,7 +17,7 @@ const req = createRequire(import.meta.url);
 const {
   INCIDENT_SOURCES, recordIncident, incidentWriteStats,
   _setIncidentDb, _resetIncidentStats
-} = req(path.resolve(ROOT, 'core/petri-server/helpers/incident-log.js'));
+} = req(path.resolve(ROOT, 'core/petri-server/helpers/observability/incident-log.js'));
 
 function makeFakeDb({ throwOnRun = false } = {}) {
   const rows = [];
@@ -127,7 +127,7 @@ describe('EVO-1 · 5 类 catch 点旁路接线（源级断言）', () => {
     const s = read('core/petri-server/helpers/system-prompt.js');
     assert.match(s, /source:\s*'reject',[\s\S]{0,400}working_tree_review/);
     assert.match(s, /_EVO_SEEN_REJECTS\.has\(rejectKey\)/);
-    assert.match(s, /require\('\.\/incident-log'\)\.recordIncident/);
+    assert.match(s, /require\('\.\/observability\/incident-log'\)\.recordIncident/);
   });
 
   it('13 红线不被触碰：src/ipc 未新增 incident require（R5）', () => {

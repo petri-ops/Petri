@@ -39,7 +39,7 @@ test('terminal CAS primitives notify the scheduler pump (slot release triggers d
 });
 
 test('registry scheduler slot: set → notify invokes; unset/throwing pumps never break the terminal path', () => {
-  const { setSchedulerPump, notifyScheduler } = require('../core/petri-server/helpers/tool-job-lifecycle-registry.js');
+  const { setSchedulerPump, notifyScheduler } = require('../core/petri-server/helpers/task/tool-job-lifecycle-registry.js');
   let called = 0;
   setSchedulerPump(() => { called += 1; });
   notifyScheduler();
@@ -128,7 +128,7 @@ test('queue pump drives pending rows through the async db facade (BLOCK-135 复�
   insert.run('pump-j1', 'u1', 0, Date.now());
   insert.run('pump-j2', 'u1', 0, Date.now() + 1);
   insert.run('pump-j3', 'u1', 1, Date.now() + 2);
-  const { notifyScheduler, setSchedulerPump } = require('../core/petri-server/helpers/tool-job-lifecycle-registry.js');
+  const { notifyScheduler, setSchedulerPump } = require('../core/petri-server/helpers/task/tool-job-lifecycle-registry.js');
   try {
     notifyScheduler(); // 工厂已注册真泵到共享 registry
     const deadline = Date.now() + 3000;

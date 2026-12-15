@@ -147,7 +147,7 @@ test('decision-config：已存 threshold 赢注册表默认，defaultOn 只属�
 });
 
 test('decision-config：gates 部分覆盖只接受注册表既有键与有限数值', () => {
-  const thresholdsMod = require(path.join(ROOT, 'core/petri-server/helpers/decision-thresholds.js'));
+  const thresholdsMod = require(path.join(ROOT, 'core/petri-server/helpers/decision/decision-thresholds.js'));
   const registryGates = thresholdsMod['topic-shift'] && thresholdsMod['topic-shift'].gates;
   fs.writeFileSync(decisionFile, JSON.stringify({
     version: 1,

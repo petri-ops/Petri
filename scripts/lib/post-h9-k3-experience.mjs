@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readCssLogical } from './css-logical-read.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -69,7 +70,8 @@ export function collectExperienceTruth(root = ROOT) {
   };
 
   // ② 布局单源
-  const css = read('frontend/src/pages/project-workspace.module.css');
+  // UPG-P0-04 — project-workspace.module.css 拆为 @import 桶 + family partials，走逻辑读取。
+  const css = readCssLogical(path.join(root, 'frontend/src/pages/project-workspace.module.css'));
   const center = read('frontend/src/components/workspace-panels/CenterPanel.tsx');
   const resizer = read('frontend/src/components/workspace-panels/FloatCardResizer.tsx');
   const layout = {

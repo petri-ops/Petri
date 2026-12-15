@@ -60,8 +60,14 @@ export function resolveNpmInvocation({
   execPath = process.execPath,
   existsSync: exists = existsSync,
 } = {}) {
-  const npmCli = join(dirname(execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
-  if (exists(npmCli)) return { cmd: execPath, baseArgs: [npmCli], shell: false };
+  // Node 官方包布局：<prefix>/bin/node + <prefix>/node_modules/npm；Homebrew 等布局：
+  // <prefix>/bin/node + <prefix>/lib/node_modules/npm。两者都走 node 直调，不依赖 PATH。
+  const npmCliCandidates = [
+    join(dirname(execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js'),
+    join(dirname(execPath), '..', 'lib', 'node_modules', 'npm', 'bin', 'npm-cli.js'),
+  ];
+  const npmCli = npmCliCandidates.find((candidate) => exists(candidate));
+  if (npmCli) return { cmd: execPath, baseArgs: [npmCli], shell: false };
   if (platform === 'win32') return { cmd: 'npm.cmd', baseArgs: [], shell: true };
   return { cmd: 'npm', baseArgs: [], shell: false };
 }

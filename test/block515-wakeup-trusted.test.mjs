@@ -36,7 +36,7 @@ const { runMigrations } = require('../src/migration-runner');
 await runMigrations(dbPath, path.join(REPO_ROOT, 'src', 'migrations'));
 
 const store = require('../core/petri-server/helpers/automation-store.js');
-const runner = require('../core/petri-server/helpers/automation-runner.js');
+const runner = require('../core/petri-server/helpers/automation/automation-runner.js');
 
 // 注册表声明面（同步内置名单；校验用已知存在的工具名）
 const { listBuiltinToolNames } = require('../core/petri-server/agent-tools/registry.js');

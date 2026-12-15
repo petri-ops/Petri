@@ -4,7 +4,7 @@
  * agent-tools/worktree-tools.js — BLOCK-336 P1 worktree 工具面四件。
  *
  * 纪律翻译（docs/worktree-governance.md → 代码）：
- *   create：§4 契约机械校验（helpers/worktree-contract.checkContract）后才 `git worktree add`；
+ *   create：§4 契约机械校验（helpers/git/worktree-contract.checkContract）后才 `git worktree add`；
  *   list：登记表 + 实时 git 真相（脏树 / 相对 baseRef 的 ahead-behind / 目录是否仍在）对账；
  *   remove：§7 四步前置（登记在 / 目录在 / 干净树 / 无未合并提交或显式确认）全过才 `git worktree remove`，
  *           **不带 --force**，脏树 fail-closed 把文件清单报明；
@@ -19,9 +19,9 @@ const { execFile } = require('node:child_process');
 const db = require('../db');
 const { authorizeProject } = require('./workspace-tools/internals');
 const { resolveDataDir } = require('../../shared-backend/data-paths');
-const contract = require('../helpers/worktree-contract');
+const contract = require('../helpers/git/worktree-contract');
 // BLOCK-336 P3 — 生命周期事件（task_events 可观测流，best-effort；治理证据仍是 audit jsonl）
-const { recordWorktreeEvent } = require('../helpers/worktree-events');
+const { recordWorktreeEvent } = require('../helpers/git/worktree-events');
 
 const GIT_TIMEOUT_MS = 20_000;
 const MAX_LOG_LINES = 50;

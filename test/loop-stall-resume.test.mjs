@@ -113,10 +113,13 @@ describe('BLOCK-508 · HK-01 请求前 checkpoint（续跑现场）', () => {
 
 describe('BLOCK-508 · orchestrator 接线合同（结构断言）', () => {
   const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/loop-orchestrator.js'), 'utf8');
+  // UPG-P0-04 拆分：stall-resume 接线段抽到 helpers/loop-orchestrator/provider-turn.js；
+  // ④ 的既有终态判定仍留在 loop-orchestrator.js 主循环体——两处各扫其半，契约整体不变。
+  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/loop-orchestrator/provider-turn.js'), 'utf8');
+  const loopSrc = fs.readFileSync(path.join(ROOT, 'core/petri-server/loop-orchestrator.js'), 'utf8');
 
   it('① 引入 508 纯函数模块并用于决策', () => {
-    assert.match(src, /require\(['"]\.\.\/shared-backend\/loop-stall-resume['"]\)/);
+    assert.match(src, /require\(['"](?:\.\.\/)+shared-backend\/loop-stall-resume['"]\)/);
     assert.match(src, /shouldResumeStall508\(\{/);
   });
 
@@ -135,6 +138,6 @@ describe('BLOCK-508 · orchestrator 接线合同（结构断言）', () => {
   });
 
   it('④ 既有终态判定保留（非 stall 仍按原逻辑 break）', () => {
-    assert.match(src, /if \(!finalizing && \(!upJson \|\| upJson\.error \|\| !upJson\.choices\)\)/);
+    assert.match(loopSrc, /if \(!finalizing && \(!upJson \|\| upJson\.error \|\| !upJson\.choices\)\)/);
   });
 });

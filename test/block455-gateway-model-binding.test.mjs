@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { ModelGateway } = require('../core/shared-backend/llm-providers/model-gateway.js');
-const { embeddingRoleAvailable } = require('../core/petri-server/helpers/embedding-availability.js');
+const { embeddingRoleAvailable } = require('../core/petri-server/helpers/memory/embedding-availability.js');
 const { computeVisionConfigured } = require('../core/petri-server/routes/ai-settings-api.js');
 
 function createGateway(settings) {

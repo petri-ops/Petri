@@ -37,14 +37,17 @@ describe('agent-runner-loop-orchestrator.test.mjs (BLOCK-14 PHASE 3.1 state mach
       'loop-orchestrator.js must not require harness-workflow-state (A-001 PHASE 3.1 contract)',
     );
 
-    // runLoop destructure contract: 9 documented config fields
+    // runLoop destructure contract: documented config fields（conversationId 非 config 顶层字段，
+    // 由 _activeConv 派生——UPG-P0-04 拆分移除主文件内旧 `toolCtx.conversationId,` 偶然命中后，
+    // 改为显式语义断言：config 字段仍逐个解构 + conversationId 仍从 _activeConv 派生）。
     const configFields = [
-      'userId', 'conversationId', '_activeConv', 'apiKey',
-      'providerName', 'modelName', 'profileId', 'baseUrl',
+      'userId', '_activeConv', 'apiKey',
+      'providerName', 'modelName', 'profileId', 'baseUrl', 'kind',
     ];
     for (const field of configFields) {
       assert.ok(src.includes(`    ${field},`) || src.includes(`  ${field},`) || src.includes(`${field},`), `config.${field} must be destructured by runLoop`);
     }
+    assert.match(src, /conversationId:\s*_activeConv && _activeConv\.id/, 'conversationId must derive from _activeConv');
   });
 
   it('runLoop input contract requires the 9 callbacks + config + conversationState', async () => {

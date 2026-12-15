@@ -20,7 +20,7 @@ const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'block220-methods-'));
 process.env.PETRI_LOCAL_DATA_DIR = TMP;
 
 const require = createRequire(import.meta.url);
-const packMethods = require('../core/petri-server/helpers/pack-methods.js');
+const packMethods = require('../core/petri-server/helpers/pack/pack-methods.js');
 
 function writePack(packId, { enabled = true, citations, toolLabels, packJson, extraFiles = {} } = {}) {
   const packRoot = path.join(TMP, 'packs', packId);

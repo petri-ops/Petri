@@ -3,7 +3,7 @@
 /**
  * agent-tools/codegraph-tools.js — BLOCK-124（C-13）符号图只读查询工具。
  *
- * 把 HK-03 内核（helpers/code-graph.js 单源）暴露为 agent 内建工具：
+ * 把 HK-03 内核（helpers/devtools/code-graph.js 单源）暴露为 agent 内建工具：
  *  - codegraph_who_imports：查「哪些文件导入了指定符号」+ 使用三态（USED_PROD/USED_TEST/UNUSED）
  *  - codegraph_classify_edges：单文件依赖盘点（出边 + 每个导出的入边分类）
  *
@@ -18,7 +18,7 @@
  */
 
 const path = require('path');
-const { buildGraph, whoImports, classifyEdges } = require('../helpers/code-graph');
+const { buildGraph, whoImports, classifyEdges } = require('../helpers/devtools/code-graph');
 const { createWorkspaceTools } = require('./workspace-tools');
 
 const DEFAULT_MAX_FILES = 5000; // 工具层收紧（内核安全网 20000；全仓 1604 文件实测 1.8s）

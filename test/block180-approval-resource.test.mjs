@@ -36,7 +36,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { createAgentToolInterceptor } = require(resolve(root, 'core/petri-server/agent-tools/agent-tool-interceptor.js'));
 const policy = require(resolve(root, 'core/petri-server/agent-tools/agent-tool-policy.js'));
 const store = require(resolve(root, 'core/petri-server/helpers/approval-request-store.js'));
-const { createGuardAcks, releaseGuardAcks } = require(resolve(root, 'core/petri-server/helpers/guard-ack-store.js'));
+const { createGuardAcks, releaseGuardAcks } = require(resolve(root, 'core/petri-server/helpers/approval/guard-ack-store.js'));
 
 const EXEC_CONTRACT = { category: 'workspace', sideEffect: 'execution', riskTier: 'R2' };
 // 测试注入 stub entry+fake preflight（真实 handler/preflight 依赖项目上下文，本测试只钉审批 wiring）

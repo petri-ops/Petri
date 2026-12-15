@@ -23,7 +23,7 @@ const require = createRequire(import.meta.url);
   }
   boot.close();
 }
-const { createProjectNoticeStore } = require('../core/petri-server/helpers/project-notices.js');
+const { createProjectNoticeStore } = require('../core/petri-server/helpers/storage/project-notices.js');
 const db = require('../core/petri-server/db');
 
 test('project-notices：插入/未读计数/项目隔离/全部已读', () => {

@@ -30,8 +30,8 @@ const require = createRequire(import.meta.url);
 
 // ---------- A) ASR 窄口契约 ----------
 
-const { transcribeAudio, ASR_ENDPOINT, ASR_MAX_UPLOAD_BYTES } = require('../core/petri-server/helpers/asr-provider.js');
-const { synthesizeSpeech, TTS_ENDPOINT, TTS_VOICES, TTS_FORMATS, TTS_MAX_TEXT_CHARS } = require('../core/petri-server/helpers/tts-provider.js');
+const { transcribeAudio, ASR_ENDPOINT, ASR_MAX_UPLOAD_BYTES } = require('../core/petri-server/helpers/media/asr-provider.js');
+const { synthesizeSpeech, TTS_ENDPOINT, TTS_VOICES, TTS_FORMATS, TTS_MAX_TEXT_CHARS } = require('../core/petri-server/helpers/media/tts-provider.js');
 
 const ENABLED = { enabled: true, provider: 'deepseek', timeoutMs: 30000 };
 
@@ -210,7 +210,7 @@ const { CONFIG_FAMILIES } = require('../core/packages/shared-config/config-schem
 test('P6-C1 — config 族 speech 注册：默认关 + 五键 + 守卫拒绝非法 voice/format/provider', async () => {
   assert.ok(CONFIG_FAMILIES.speech, 'speech 族必须在注册表');
   assert.equal(CONFIG_FAMILIES.speech.store, 'file:speech-config.json');
-  const { saveSpeechConfig, getEffectiveConfig } = require('../core/petri-server/helpers/speech-config.js');
+  const { saveSpeechConfig, getEffectiveConfig } = require('../core/petri-server/helpers/media/speech-config.js');
   const defaults = getEffectiveConfig();
   assert.equal(defaults.enabled, false, '默认关（P5-a）');
   assert.equal(defaults.provider, 'none');

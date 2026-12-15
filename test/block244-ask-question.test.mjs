@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const store = require(resolve(root, 'core/petri-server/helpers/user-question-store.js'));
+const store = require(resolve(root, 'core/petri-server/helpers/agent/user-question-store.js'));
 const { tool_ask_user_question } = require(resolve(root, 'core/petri-server/agent-tools/ask-user-tools.js'));
 
 test('BLOCK-244 提问 store：创建/回答唤醒/只能回答一次', async () => {

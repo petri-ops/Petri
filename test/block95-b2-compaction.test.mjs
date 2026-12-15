@@ -122,7 +122,7 @@ test('applyCompactionView：covers 内替换为摘要卡、其余原样；无记
 });
 
 test('compactConversationNow：真实落库 + upsert 推进 + 原文红线不变', async () => {
-  const modelTasks = require(resolve('core/petri-server/helpers/model-tasks'));
+  const modelTasks = require(resolve('core/petri-server/helpers/model/model-tasks'));
   const originalCall = modelTasks.callModelTask;
   let callCount = 0;
   modelTasks.callModelTask = async () => {

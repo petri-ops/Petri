@@ -52,16 +52,19 @@ const require = createRequire(import.meta.url);
 describe('UI-272 static contract: reasoning reaches runLoop return and message persistence', () => {
   it('loop-orchestrator aggregates reasoning_delta in the streaming callback and returns reasoningByIteration', () => {
     const src = fssync.readFileSync(resolve('core/petri-server/loop-orchestrator.js'), 'utf8');
+    // UPG-P0-04 拆分：流式回调（reasoning_delta 聚合 + SSE 下发）在 provider-turn.js，
+    // runLoop 返回块仍在主文件——两处各扫其半，契约整体不变。
+    const turnSrc = fssync.readFileSync(resolve('core/petri-server/helpers/loop-orchestrator/provider-turn.js'), 'utf8');
     assert.ok(
-      src.includes("event.type === 'reasoning_delta'"),
+      turnSrc.includes("event.type === 'reasoning_delta'"),
       'streaming callback must handle reasoning_delta events',
     );
     assert.ok(
-      src.includes('reasoningByIteration[key]'),
+      turnSrc.includes('reasoningByIteration[key]'),
       'streaming callback must accumulate reasoning per iteration',
     );
     assert.ok(
-      src.includes('delta: { reasoning_content: event.content }'),
+      turnSrc.includes('delta: { reasoning_content: event.content }'),
       'reasoning deltas must be forwarded to the frontend SSE frames',
     );
     const returnIdx = src.lastIndexOf('return {');

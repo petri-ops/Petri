@@ -15,7 +15,7 @@
 // CACHE METRICS (exported for monitoring)
 // ============================================================================
 // EVO-2 — 自进化经验 prompt 段渲染器（纯函数，动态段注入）
-const { renderSelfEvolutionForPrompt } = require('./lesson-render');
+const { renderSelfEvolutionForPrompt } = require('./learning/lesson-render');
 
 const cacheMetrics = {
   staticBuilds: 0,
@@ -324,7 +324,7 @@ function loadWorkingTreeRejectEntries(userDataDir, options = {}) {
     if (!_EVO_SEEN_REJECTS.has(rejectKey)) {
       if (_EVO_SEEN_REJECTS.size >= _EVO_SEEN_REJECTS_MAX) _EVO_SEEN_REJECTS.clear();
       _EVO_SEEN_REJECTS.add(rejectKey);
-      require('./incident-log').recordIncident({
+      require('./observability/incident-log').recordIncident({
         source: 'reject',
         errorCode: 'working_tree_reject',
         tool: obj.file || null,

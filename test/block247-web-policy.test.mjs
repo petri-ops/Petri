@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 
 const policy = require('../core/petri-server/helpers/web-fetch-policy.js');
-const { searchWeb, normalizeSearxngResults } = require('../core/petri-server/helpers/web-search-provider.js');
+const { searchWeb, normalizeSearxngResults } = require('../core/petri-server/helpers/web/web-search-provider.js');
 
 // ── 1. 地址分类：私网/保留/元数据必须被拒，公网放行 ──────────────────────
 test('classifyAddress：私网与保留地址分类正确', () => {

@@ -4,7 +4,7 @@
  * agent-tools/decision-tools.js — BLOCK-116 W2（全局待办 BK-04）agent 可见决策工具。
  *
  * 决策台账（decision_log）的只读查询面：模型可在会话内自查决策系统运行情况
- * （按接点聚合统计 / 最近判定逐条回放）。数据源单源=helpers/decision-log.js
+ * （按接点聚合统计 / 最近判定逐条回放）。数据源单源=helpers/decision/decision-log.js
  * （summarizeDecisions/recentDecisions，与设置面板 REST /api/ai/decisions/* 同源
  * 直调，不走 HTTP 自环）。
  *
@@ -16,7 +16,7 @@
  *    本人数据，越权面不存在。
  */
 
-const decisionLog = require('../helpers/decision-log');
+const decisionLog = require('../helpers/decision/decision-log');
 
 /**
  * decision_summary — 按接点聚合统计（调用量/均延迟/降级率/最近判定时间）。

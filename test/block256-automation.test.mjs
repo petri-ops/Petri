@@ -24,7 +24,7 @@ const sqlite = dbMod.getDatabase();
 require('../core/petri-server/helpers/conversations');
 require('../core/petri-server/helpers/ai-usage');
 const store = require('../core/petri-server/helpers/automation-store');
-const runner = require('../core/petri-server/helpers/automation-runner');
+const runner = require('../core/petri-server/helpers/automation/automation-runner');
 
 function pastIso(minutes = 5) {
   return new Date(Date.now() - minutes * 60_000).toISOString();

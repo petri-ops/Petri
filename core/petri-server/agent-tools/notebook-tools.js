@@ -2,14 +2,14 @@
  * QODER-E12 P2 — notebook_edit agent 工具 handler（2026-11-23）。
  *
  * 零新依赖：复用 workspace-tools/internals 的 resolveWorkspaceTarget/sha256 +
- * withWorkspace（工作区双模/审批 ctx），helpers/notebook-edit.js 纯函数做 cell CRUD。
+ * withWorkspace（工作区双模/审批 ctx），helpers/tools/notebook-edit.js 纯函数做 cell CRUD。
  * 红线：execute op 只生成借道 workspace_exec 的计划，不在此执行——审批门不绕过。
  */
 'use strict';
 
 const fsp = require('node:fs/promises');
 const { resolveWorkspaceTarget, sha256 } = require('./workspace-tools/internals');
-const { parseNotebook, serializeNotebook, applyCellOp, buildCellExecution } = require('../helpers/notebook-edit');
+const { parseNotebook, serializeNotebook, applyCellOp, buildCellExecution } = require('../helpers/tools/notebook-edit');
 
 function errorResult(code, message) {
   return { ok: false, error: code, message };

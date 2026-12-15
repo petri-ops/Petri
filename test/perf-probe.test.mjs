@@ -4,7 +4,7 @@ import test, { afterEach } from 'node:test';
 
 const require = createRequire(import.meta.url);
 const express = require('../core/petri-server/node_modules/express');
-const perfProbe = require('../core/petri-server/helpers/perf-probe');
+const perfProbe = require('../core/petri-server/helpers/devtools/perf-probe');
 const { requestTimingMiddleware } = require('../core/petri-server/bootstrap');
 const registerPerfProbeRoutes = require('../core/petri-server/routes/perf-probe');
 

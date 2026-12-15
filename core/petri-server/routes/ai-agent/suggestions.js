@@ -13,13 +13,13 @@
 const {
   generateFollowUpSuggestions,
   MAX_INPUT_CHARS,
-} = require('../../helpers/assistant-suggestions');
+} = require('../../helpers/ui/assistant-suggestions');
 const {
   MAX_PROMPT_CHARS,
   buildCapabilitySnapshot,
   generateTaskSpecDraft,
   optimizePromptQuick,
-} = require('../../helpers/task-spec');
+} = require('../../helpers/task/task-spec');
 
 function capabilityInputs() {
   let visionAvailable = false;
@@ -73,7 +73,7 @@ module.exports = {
       const content = typeof (req.body || {}).content === 'string' ? req.body.content : '';
       if (!content.trim()) return res.status(400).json({ ok: false, error: 'content_required' });
       // 润色与追问共用模型链路（系统提示不同），保持同界截断
-      const { generatePolishedDraft } = require('../../helpers/assistant-suggestions');
+      const { generatePolishedDraft } = require('../../helpers/ui/assistant-suggestions');
       const result = await generatePolishedDraft({ assistantContent: content, userId });
       if (!result.ok) {
         const status = result.error === 'no_credential' ? 503 : 502;

@@ -170,7 +170,16 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
       // W5-18 重锚 1674→1685（+11）：事件/状态路径静默 catch 有界计数留痕——
       // noteSilentCatch helper（计数器+首3/每20 有界 warn）+ 4 处裸 catch 分级接线
       //（终态恢复持久化/工具结果解析/校验结果解析/修复策略选择）。
-      { file: 'core/petri-server/loop-orchestrator.js', anchor: 1685 },
+      // UPG-P0-04 重锚 1685→963（−722）：巨型文件拆分回收——runLoop 五段职责抽到
+      // helpers/loop-orchestrator/ 5 个模块（结果卡/vision 读缓存/运行持久化/单轮
+      // provider 调用/轮后收口），主文件仅保留循环骨架与 B-06 tool 装配点；新模块
+      // 逐个入锚（只减不增棘轮随拆分延伸），全部 ≤700 行、主文件 ≤1000 行。
+      { file: 'core/petri-server/loop-orchestrator.js', anchor: 963 },
+      { file: 'core/petri-server/helpers/loop-orchestrator/result-cards.js', anchor: 94 },
+      { file: 'core/petri-server/helpers/loop-orchestrator/vision-cache.js', anchor: 43 },
+      { file: 'core/petri-server/helpers/loop-orchestrator/run-persistence.js', anchor: 352 },
+      { file: 'core/petri-server/helpers/loop-orchestrator/provider-turn.js', anchor: 300 },
+      { file: 'core/petri-server/helpers/loop-orchestrator/post-turn.js', anchor: 401 },
       { file: 'core/petri-server/conversation-adapter.js', anchor: 465 },
     ];
     // 行数口径与 `wc -l` 一致（末行换行不额外计 1）。此前 readLines 用 split('\n').length，

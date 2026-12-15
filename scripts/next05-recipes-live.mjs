@@ -70,9 +70,9 @@ async function main() {
   fs.mkdirSync(WORKSPACE, { recursive: true });
   migrateDatabase();
   const db = require(path.join(ROOT, 'core', 'petri-server', 'db.js'));
-  const { runModel3DRecipe } = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'model3d-recipe-runner.js'));
+  const { runModel3DRecipe } = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'model3d', 'model3d-recipe-runner.js'));
   const blender = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'blender-provider.js'));
-  const runner = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'workflow-runner.js'));
+  const runner = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'automation', 'workflow-runner.js'));
   const project = db.createProject({ name: `NEXT-05-${Date.now()}`, workspacePath: path.join(WORKSPACE, 'project') });
   const root = project.workspace_path;
 

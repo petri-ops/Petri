@@ -208,7 +208,7 @@ function runRetentionSweep({ db, warn = console.warn, jobsDir: jobsDirParam } = 
   scanned.push('tool_jobs_retention');
   try {
     const rawDays = module.exports.resolveToolJobsRetentionDays(process.env.PETRI_TOOL_JOBS_RETENTION_DAYS);
-    const { retentionSweep } = require('../helpers/tool-jobs-retention');
+    const { retentionSweep } = require('../helpers/task/tool-jobs-retention');
     const { PUBLIC_DEMO_JOB_IDS } = require('../helpers/tools-assets');
     const pathMod = require('node:path');
     const osMod = require('node:os');

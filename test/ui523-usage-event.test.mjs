@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
-const { buildRunUsageEvent } = require('../core/petri-server/helpers/run-usage.js');
+const { buildRunUsageEvent } = require('../core/petri-server/helpers/model/run-usage.js');
 
 const META = {
   conversationId: 'conv_1',
@@ -79,8 +79,11 @@ test('元信息缺失/异常归一：iteration 0、attempt ≥1、负耗时归 0
 
 test('loop 接线钉：耗时在调用外层实测，事件在调用返回后发（观测不改控制流）', () => {
   const source = readFileSync(resolve(__dirname, '..', 'core', 'petri-server', 'loop-orchestrator.js'), 'utf8');
-  assert.match(source, /const callStartedAt = Date\.now\(\);/);
-  assert.match(source, /_emitCallUsage\(upJson, \{ iteration: iter \+ 1, attempt, durationMs: Date\.now\(\) - callStartedAt \}\);/);
+  // UPG-P0-04 拆分：单轮 provider 调用（callStartedAt 实测 + _emitCallUsage 调用点）在
+  // helpers/loop-orchestrator/provider-turn.js；_emitCallUsage 定义（buildRunUsageEvent 构造）仍在主文件。
+  const turnSource = readFileSync(resolve(__dirname, '..', 'core', 'petri-server', 'helpers', 'loop-orchestrator', 'provider-turn.js'), 'utf8');
+  assert.match(turnSource, /const callStartedAt = Date\.now\(\);/);
+  assert.match(turnSource, /_emitCallUsage\(upJson, \{ iteration: iter \+ 1, attempt, durationMs: Date\.now\(\) - callStartedAt \}\);/);
   assert.match(source, /buildRunUsageEvent\(upJson && upJson\.usage/);
   // 事件字段全部来自 provider 返回的 usage，不得另起一套 token 计数
   assert.doesNotMatch(source, /event: 'usage'[\s\S]{0,200}estimateTokens/);

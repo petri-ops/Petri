@@ -32,7 +32,7 @@ const {
 
 const {
   inferExecutionPolicy,
-} = require('../core/petri-server/helpers/agent-execution-policy.js');
+} = require('../core/petri-server/helpers/agent/agent-execution-policy.js');
 
 const readOnlyContract = { sideEffect: 'none', riskTier: 'R0', category: 'retrieval' };
 

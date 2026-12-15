@@ -201,8 +201,8 @@ async function main() {
   migrateDatabase();
 
   const db = require(path.join(ROOT, 'core', 'petri-server', 'db.js'));
-  const { runModel3DReview } = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'model3d-review.js'));
-  const { sketchToTaskSpec } = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'model3d-sketch.js'));
+  const { runModel3DReview } = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'model3d', 'model3d-review.js'));
+  const { sketchToTaskSpec } = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'model3d', 'model3d-sketch.js'));
   const blender = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'blender-provider.js'));
 
   const capability = await blender.probeBlender();

@@ -183,7 +183,7 @@ test('BLOCK-336 P3 best-effort：事件写失败时 git 动作仍成功且审计
 
   const created = await tools.createWorktree(core, { branch: 'feat/p3-best' });
   assert.equal(created.ok, true, '事件写失败不得阻断 create');
-  const contract = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'worktree-contract.js'));
+  const contract = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'git', 'worktree-contract.js'));
   assert.ok(require('node:fs').existsSync(contract.auditPath(dataDir)), '审计 jsonl 仍应写入（治理证据不依赖 task_events）');
   assert.equal(eventsOf(created.worktree.id).length, 0, '坏连接下不应有事件行');
 });

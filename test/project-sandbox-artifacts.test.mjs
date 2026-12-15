@@ -28,7 +28,7 @@ const R_HELPERS = path.join(__dirname, '..', 'core', 'petri-server', 'helpers');
 const { resolveProjectRunLayout, isPathContained, safeJoinUnder } = require(
   path.join(SHARED_BACKEND, 'project-run-layout.js')
 );
-const { materializeFinalReport } = require(path.join(R_HELPERS, 'final-report.js'));
+const { materializeFinalReport } = require(path.join(R_HELPERS, 'artifact', 'final-report.js'));
 
 let tmpRoot;
 let workspaceRoot;

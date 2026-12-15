@@ -24,6 +24,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { deepStrictEqual } from 'node:assert/strict';
+import { readCssLogical } from './lib/css-logical-read.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -79,7 +80,9 @@ export function scanHoverFeedback(root = ROOT, sourcesOverride = null) {
 export function scanPressFeedback(root = ROOT, sourcesOverride = null) {
   const read = (rel) => ownGet(sourcesOverride ?? {}, rel) ?? readText(rel, root);
   const titleBar = read('frontend/src/components/desktop/TitleBar.module.css');
-  const chat = read('frontend/src/components/copilot/simple-chat.css');
+  // UPG-P0-04 — simple-chat.css 拆为 @import 桶 + family partials，走逻辑读取保持 :active 锚点数口径。
+  const chat = ownGet(sourcesOverride ?? {}, 'frontend/src/components/copilot/simple-chat.css')
+    ?? readCssLogical(path.join(root, 'frontend/src/components/copilot/simple-chat.css'));
   const resizer = read('frontend/src/components/workspace-panels/FloatCardResizer.module.css');
   const activeAnchors = count(titleBar, /:active/g) + count(chat, /:active/g) + count(resizer, /:active/g);
   return {

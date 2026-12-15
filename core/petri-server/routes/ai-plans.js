@@ -7,7 +7,7 @@
 const express = require('express');
 const dbMod = require('../db');
 const adb = dbMod.getAsyncDatabase();
-const { approvePlanDraft, applyPlanRevision } = require('../helpers/plan-lifecycle');
+const { approvePlanDraft, applyPlanRevision } = require('../helpers/automation/plan-lifecycle');
 
 module.exports = function mountPlans(app) {
   app.get('/api/ai/plans', async (req, res) => {

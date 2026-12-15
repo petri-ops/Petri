@@ -44,7 +44,7 @@ const {
 } = require('../../packages/shared-config/reasoning-defaults.js');
 
 /**
- * 运行时覆盖层（由 `core/petri-server/helpers/reasoning-config.js` 在读到设置后注入）。
+ * 运行时覆盖层（由 `core/petri-server/helpers/config/reasoning-config.js` 在读到设置后注入）。
  * 依赖反转沿用 `core/packages/shared-copilot/api-inject.ts` 的先例：**下层不反向 require 上层**，
  * 由上层把值送进来。未注入时逐字等于迁移前的硬编码（`test/block200-thinking-baseline.test.mjs` 冻结）。
  */

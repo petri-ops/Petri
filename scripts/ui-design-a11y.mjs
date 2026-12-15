@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { collectLogicalCssSources } from './lib/css-logical-read.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'frontend/src');
@@ -81,17 +82,6 @@ export const FOCUS_GAP_BASELINE = Object.freeze({
   declarations: 0,
   owner: 'UI-D4 / BLOCK-419：需独立切片补 :focus-visible 规则 + code-size 联动重打 + 人眼签字；WIP CSS 零触碰',
 });
-
-function walk(dir, out = []) {
-  if (!fs.existsSync(dir)) return out;
-  for (const n of fs.readdirSync(dir)) {
-    const f = path.join(dir, n);
-    const st = fs.statSync(f);
-    if (st.isDirectory()) walk(f, out);
-    else if (/\.css$/.test(n)) out.push(f);
-  }
-  return out;
-}
 
 export function stripCssComments(source) {
   return source.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '));
@@ -179,7 +169,8 @@ export function verifyA11y({
 }
 
 export function checkFiles() {
-  const filesSources = walk(SRC).map((f) => [path.relative(ROOT, f).split(path.sep).join('/'), fs.readFileSync(f, 'utf8')]);
+  // UPG-P0-04 — 按逻辑文件聚合（@import 桶 + family partials）；WIP 判断仍用 origin 路径。
+  const filesSources = [...collectLogicalCssSources({ root: ROOT }).entries()];
   const focusGaps = scanFocusGaps(filesSources);
   const customSource = fs.readFileSync(path.join(ROOT, CUSTOM_CSS), 'utf8');
   const tsx = (() => {

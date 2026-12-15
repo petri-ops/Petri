@@ -9,7 +9,7 @@
 'use strict';
 
 const express = require('express');
-const trustPolicy = require('../helpers/trust-policy');
+const trustPolicy = require('../helpers/approval/trust-policy');
 
 function registerTrustPolicyRoutes(app) {
   app.get('/api/trust/policy', (_req, res) => {

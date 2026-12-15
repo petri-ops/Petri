@@ -15,11 +15,11 @@ import { test } from 'node:test';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const HELPER = path.join(ROOT, 'core', 'petri-server', 'helpers', 'approval-explanation.js');
+const HELPER = path.join(ROOT, 'core', 'petri-server', 'helpers', 'approval', 'approval-explanation.js');
 const load = () => require(HELPER);
 
 test('A2 P1 模块存在且零新依赖（仅复用 callModelTask）', () => {
-  assert.ok(fs.existsSync(HELPER), '须有 core/petri-server/helpers/approval-explanation.js');
+  assert.ok(fs.existsSync(HELPER), '须有 core/petri-server/helpers/approval/approval-explanation.js');
   const s = fs.readFileSync(HELPER, 'utf8');
   assert.match(s, /callModelTask/, '须走现有 model task 通道');
   assert.match(s, /role:\s*['"]explanation['"]/, '须用 explanation role');

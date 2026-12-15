@@ -192,7 +192,7 @@ function chunkText(text) {
 // ---- 向量编码（沿用 memory-vectors 通道；可注入 embed 供测试）----
 
 async function embedTexts(texts, telemetry) {
-  const { dashscopeEmbed } = require('./memory-vectors');
+  const { dashscopeEmbed } = require('./memory/memory-vectors');
   return dashscopeEmbed(texts, telemetry);
 }
 

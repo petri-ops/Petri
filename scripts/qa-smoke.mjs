@@ -20,9 +20,10 @@
  * 日志：写到 tmp/qa-smoke/<timestamp>.log
  */
 
-import { mkdirSync, appendFileSync, existsSync, readFileSync, readdirSync, statSync, unlinkSync } from 'node:fs';
+import { mkdirSync, appendFileSync, existsSync, readdirSync, statSync, unlinkSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readCssLogical } from './lib/css-logical-read.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '..');
@@ -64,7 +65,8 @@ function log(level, msg) {
 
 // ── 文件读取工具 ─────────────────────────────────────────
 function read(p) {
-  return readFileSync(join(REPO_ROOT, p), 'utf8');
+  // UPG-P0-04 — CSS 走逻辑读取（@import 桶 + family partials）；非 CSS 按原文。
+  return readCssLogical(join(REPO_ROOT, p));
 }
 function exists(p) {
   return existsSync(join(REPO_ROOT, p));
@@ -232,10 +234,10 @@ register('telemetry', 'telemetry.js 暴露发行漏斗钩子（开关 + 接收�
 
 // report-theme — 报告主题色同步
 register('report-theme', '报告生成时按当前主题取色', () => {
-  if (!exists('core/petri-server/helpers/report-theme.js')) {
+  if (!exists('core/petri-server/helpers/artifact/report-theme.js')) {
     throw new Error('report-theme.js 不存在 — Gate 5 §200 "最终 HTML 报告按当前主题生成" 路径未闭环');
   }
-  const rt = read('core/petri-server/helpers/report-theme.js');
+  const rt = read('core/petri-server/helpers/artifact/report-theme.js');
   if (!/theme|color|palette|dark|light/i.test(rt)) {
     throw new Error('report-theme.js 缺少 theme/color/palette 关键字');
   }

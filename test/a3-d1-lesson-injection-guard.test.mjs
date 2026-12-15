@@ -18,8 +18,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const req = createRequire(import.meta.url);
 
-const GUARD_PATH = path.resolve(ROOT, 'core/petri-server/helpers/lesson-injection-guard.js');
-const STORE_PATH = path.resolve(ROOT, 'core/petri-server/helpers/lesson-store.js');
+const GUARD_PATH = path.resolve(ROOT, 'core/petri-server/helpers/learning/lesson-injection-guard.js');
+const STORE_PATH = path.resolve(ROOT, 'core/petri-server/helpers/learning/lesson-store.js');
 const RUNNER_PATH = path.resolve(ROOT, 'core/petri-server/agent-runner.js');
 const REDLINE_PATH = path.resolve(ROOT, 'core/shared-backend/harness-redline.js');
 

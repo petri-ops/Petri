@@ -6,7 +6,7 @@
       "id": "block487-c55-video-p3",
       "note": "BLOCK-487 / C-55 VIDEO-P3 高级镜头（本地 SceneSpec v1 3D 镜头替换）：video-advanced-shot.js 纯函数（镜头登记三要素/SceneSpec v1 specRef 引用不建第二真值/替换普通镜头不破坏四字段+timeline/换producer·renderer·加领域三判据/证据链/完整性 fail-closed），零新依赖、只读消费 P0 工程与 BLOCK-459 探针真源。HK-01 26/26（缺席红+篡改负测）+ 真实腿 P0 video-project.json sc2 替换 machine_pass（四字段+timeline unchanged=true、三判据 true、证据三要素 true、三出口 exitChecks 全 true）。用户裁决收窄：文生/图生视频/角色/物理/粒子/高成本缓存=deferred_user_ruling 只登记不实现；云/付费/外发字段 fail-closed；观感 pending_human_eye 零代签。BLOCK-459 mapping-verdicts 全 gap 与 PROBE-REPORT 4direct/2convert 形态差异如实登记不伪造。改 helper/测试/证据即跑本包 HK-01 契约 + P2 邻域回归。",
       "patterns": [
-        "core/petri-server/helpers/video-advanced-shot.js",
+        "core/petri-server/helpers/media/video-advanced-shot.js",
         "test/block487-video-advanced-shot.test.mjs",
         "docs/block487-c55-video-p3-advanced-shot-plan.md",
         "acceptance/block487-c55-video-p3/**"
@@ -25,7 +25,7 @@
       "id": "block486-c55-video-p2",
       "note": "BLOCK-486 / C-55 VIDEO-P2 素材供给与分镜审阅：video-storyboard.js 纯函数（素材登记/统一来源五类 kind/镜头替换不破坏时长字幕证据/分镜可看可改/音频替换契约/完整性 fail-closed），零新依赖、只读消费 P0 工程。HK-01 22/22（缺席红+11 类篡改负测）+ 真实腿 P0 video-project.json sc2 替换+3 镜头审阅 machine_pass + P0 sources 数据形态差异如实登记（acceptance/block486-c55-video-p2/**）。图像生成新服务/真实外部搜索=pending_user_ruling 留白。改 helper/测试/证据即跑本包 HK-01 契约 + P1 邻域回归。",
       "patterns": [
-        "core/petri-server/helpers/video-storyboard.js",
+        "core/petri-server/helpers/media/video-storyboard.js",
         "test/block486-video-storyboard.test.mjs",
         "docs/block486-c55-video-p2-storyboard-plan.md",
         "acceptance/block486-c55-video-p2/**"
@@ -43,7 +43,7 @@
       "id": "block483-c55-video-p1",
       "note": "BLOCK-483 / C-55 VIDEO-P1 科学证据与质量闭环：video-evidence.js 纯函数（来源五档分级/Claim–Evidence 表/数字单位换算/冲突并列/低置信标记/科学语义对照/AV 六项质检/完整性 fail-closed），零新依赖、只读消费 P0 产物。HK-01 22/22 + 真实 ffprobe/ffmpeg AV 证据（acceptance/block483-c55-video-p1/**）。改 helper/测试/证据即跑本包 HK-01 契约。",
       "patterns": [
-        "core/petri-server/helpers/video-evidence.js",
+        "core/petri-server/helpers/media/video-evidence.js",
         "test/block483-video-evidence.test.mjs",
         "docs/block483-c55-video-p1-plan.md",
         "acceptance/block483-c55-video-p1/**"
@@ -137,7 +137,8 @@
       "patterns": [
         "frontend/src/components/copilot/SimpleChat/hooks/useGuardAck.ts",
         "frontend/src/components/copilot/SimpleChat.tsx",
-        "src/main/_backend-ports.js"
+        "src/main/_backend-ports.js",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/block414-w5b-slice-1.test.mjs",
@@ -153,13 +154,13 @@
         "core/petri-server/routes/ai-agent/events.js",
         "core/petri-server/bootstrap.js",
         "core/petri-server/server.js",
-        "core/petri-server/helpers/stale-running-reconciler.js",
+        "core/petri-server/helpers/task/stale-running-reconciler.js",
         "core/shared-backend/execution-admission.js",
         "core/shared-backend/budget-constants.js",
         "core/shared-backend/llm-providers/io-transcript.js",
         "core/shared-backend/result-studio-table-query.js",
         "core/shared-backend/result-plugin-validator.js",
-        "core/petri-server/helpers/mesh-assets.js",
+        "core/petri-server/helpers/model3d/mesh-assets.js",
         "core/petri-server/mcp/ide-tools/git-blame.js",
         "core/petri-server/mcp/ide-tools/git-diff.js",
         "core/petri-server/mcp/ide-tools/git-show.js",
@@ -269,7 +270,7 @@
         "core/shared-backend/llm-providers/stream-stall-watchdog.js",
         "core/shared-backend/llm-providers/model-gateway.js",
         "core/petri-server/helpers/llm-client.js",
-        "core/petri-server/helpers/reason-codes.js",
+        "core/petri-server/helpers/decision/reason-codes.js",
         "core/petri-server/routes/ai-chat.js",
         "scripts/block338-stall-repro.mjs",
         "scripts/block338-stall-live.mjs",
@@ -372,8 +373,8 @@
       "id": "next04b-3d-vision-loop",
       "note": "NEXT-04B 多视角渲染 + vision 辅助 QA + 几何报告并排 + 节点选择上下文进 Composer；视觉只作观察线索，几何事实由 Blender 网格报告背书。",
       "patterns": [
-        "core/petri-server/helpers/model3d-review.js",
-        "core/petri-server/helpers/model3d-sketch.js",
+        "core/petri-server/helpers/model3d/model3d-review.js",
+        "core/petri-server/helpers/model3d/model3d-sketch.js",
         "core/petri-server/routes/model3d.js",
         "core/petri-server/packs/model3d/model3d-tools.js",
         "core/petri-server/packs/model3d/tool-defs.js",
@@ -417,9 +418,9 @@
       "id": "next05-3d-process",
       "note": "NEXT-05 参数化编辑/修订恢复/语义 diff/测量/书签/对比 + 五类 recipe（dryRun→执行→渲染→导出→manifest）+ recipe workflow 原语 + STL/OBJ 有界导入；SceneSpec 仍是源真相。",
       "patterns": [
-        "core/petri-server/helpers/model3d-scene-store.js",
-        "core/petri-server/helpers/model3d-recipes.js",
-        "core/petri-server/helpers/model3d-recipe-runner.js",
+        "core/petri-server/helpers/model3d/model3d-scene-store.js",
+        "core/petri-server/helpers/model3d/model3d-recipes.js",
+        "core/petri-server/helpers/model3d/model3d-recipe-runner.js",
         "resources/model3d/workflows/recipe-build.js",
         "frontend/src/lib/sceneEditClient.ts",
         "frontend/src/components/work-surface/Model3DEditPanel.tsx",
@@ -460,8 +461,8 @@
       "note": "NEXT-04A SceneSpec + Three.js 只读预览 + 可选 Blender 本地 provider + model3d_* 工具 + 导出 manifest；Three 为 MIT 单依赖，Blender 不随包分发。BLOCK-322 P1 外部资产入链（mesh-assets 格式单源 + 预览渲染 mesh-reference + UI 导入为场景节点）同属本面。",
       "patterns": [
         "core/petri-server/helpers/scene3d.js",
-        "core/petri-server/helpers/mesh-assets.js",
-        "core/petri-server/helpers/model3d-views.js",
+        "core/petri-server/helpers/model3d/mesh-assets.js",
+        "core/petri-server/helpers/model3d/model3d-views.js",
         "core/petri-server/helpers/blender-provider.js",
         "core/petri-server/routes/model3d.js",
         "core/petri-server/packs/model3d/model3d-tools.js",
@@ -520,7 +521,7 @@
       "id": "next03-prompt-enhance",
       "note": "NEXT-03 Composer 提示词增强：task-spec/v1 草稿、能力快照、点击触发预览、零自动替换/发送；真实当前 chat profile 凭据链。",
       "patterns": [
-        "core/petri-server/helpers/task-spec.js",
+        "core/petri-server/helpers/task/task-spec.js",
         "core/petri-server/routes/ai-agent/suggestions.js",
         "frontend/src/lib/promptEnhanceClient.ts",
         "frontend/src/components/copilot/SimpleChat/PromptEnhanceDialog.tsx",
@@ -531,7 +532,8 @@
         "frontend/src/lib/statusProjection.ts",
         "test/next03-*.test.mjs",
         "acceptance/next-03-prompt-enhance/**",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/next03-*.cjs"
+        ".agents/skills/petri-dev-infra/dev-verify/flows/next03-*.cjs",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/next03-task-spec.test.mjs",
@@ -549,8 +551,8 @@
         "core/petri-server/routes/ai-agent/workflow.js",
         "core/petri-server/routes/automation.js",
         "core/petri-server/helpers/automation-store.js",
-        "core/petri-server/helpers/automation-runner.js",
-        "core/petri-server/helpers/cron-schedule.js",
+        "core/petri-server/helpers/automation/automation-runner.js",
+        "core/petri-server/helpers/automation/cron-schedule.js",
         "test/block514-cron-schedule.test.mjs",
         "core/petri-server/agent-tools/workflow-tools.js",
         "core/petri-server/agent-tools/tool-defs/workflow.js",
@@ -781,7 +783,8 @@
         "test/block225-*.test.mjs",
         "test/block201-settings-baseline.test.mjs",
         "acceptance/block-225/**",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/block225-*.cjs"
+        ".agents/skills/petri-dev-infra/dev-verify/flows/block225-*.cjs",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "frontend/src/lib/auto-model.test.ts",
@@ -808,7 +811,8 @@
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/ModelSelectorControls.tsx",
         "test/block224-*.test.mjs",
         "acceptance/block-224/**",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/block224-*.cjs"
+        ".agents/skills/petri-dev-infra/dev-verify/flows/block224-*.cjs",
+        "frontend/src/components/copilot/simple-chat.parts/**"
       ],
       "tests": [
         "test/block224-model-profile-normalize.test.mjs",
@@ -849,7 +853,8 @@
         "test/block223-*.test.mjs",
         "test/block201-settings-baseline.test.mjs",
         "acceptance/block-223/**",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/block223-*.cjs"
+        ".agents/skills/petri-dev-infra/dev-verify/flows/block223-*.cjs",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/block223-desktop-shell-model.test.mjs",
@@ -883,7 +888,8 @@
         "frontend/src/pages/project-workspace.module.css",
         "test/block219-*.test.mjs",
         "acceptance/block-219/**",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/block219-*.cjs"
+        ".agents/skills/petri-dev-infra/dev-verify/flows/block219-*.cjs",
+        "frontend/src/pages/project-workspace.parts/**"
       ],
       "tests": [
         "test/block219-result-annotations.test.mjs",
@@ -904,7 +910,7 @@
         "frontend/src/components/copilot/gen-ui/**",
         "src/main/gen-ui/**",
         "src/ipc/gen-ui.js",
-        "core/petri-server/helpers/gen-ui-prompt.js",
+        "core/petri-server/helpers/ui/gen-ui-prompt.js",
         "resources/skills/visualize/**",
         "resources/skills/manifest.json",
         "resources/gen-ui/**",
@@ -921,8 +927,8 @@
         "scripts/block166-p3-live.mjs",
         "scripts/block166-nav-guard-live.mjs",
         "scripts/block171-w1-live.mjs",
-        "core/petri-server/helpers/tool-cancel-registry.js",
-        "core/petri-server/helpers/guard-ack-store.js",
+        "core/petri-server/helpers/tools/tool-cancel-registry.js",
+        "core/petri-server/helpers/approval/guard-ack-store.js",
         "test/block171-tool-cancel.test.mjs",
         "test/block171-guard-ack.test.mjs",
         "acceptance/block-171/**",
@@ -1050,7 +1056,7 @@
       "id": "block78-runtime-projection",
       "note": "BLOCK-78 摘要卡片项目化：远程资源实时快照——node-agent sys_resource verb（ensureAgent 哈希自动部署）/ gateway sysResource 方法 / harness 资源路由 projectId 路由（additive，无参/local 既有调用零改动）/ 归一化与 TTL 缓存 helper / 前端 hook projectId 参数与卡片 source 驱动。零网络测试锁归一化三态阈值 + TTL fresh/stale/unreachable + agent 脚本 bash 语法与本机执行；实机 dell 读数对账与断连三态归 BLOCK-78 P3 验收。",
       "patterns": [
-        "core/petri-server/helpers/remote-resource-snapshot.js",
+        "core/petri-server/helpers/remote-execution/remote-resource-snapshot.js",
         "core/petri-server/routes/harness/resources.js",
         "core/petri-server/helpers/remote-execution/node-agent.js",
         "core/petri-server/helpers/workspace-gateway.js",
@@ -1064,11 +1070,11 @@
         "core/petri-server/agent-tools/workspace-ssh-surface.js",
         "core/petri-server/agent-tools/workspace-tools.js",
         "core/petri-server/routes/ai-agent/background-processes.js",
-        "core/petri-server/helpers/project-storage.js",
+        "core/petri-server/helpers/storage/project-storage.js",
         "core/petri-server/routes/harness/project-storage.js",
         "core/petri-server/routes/harness/index.js",
-        "core/petri-server/helpers/project-notices.js",
-        "core/petri-server/helpers/project-notice-store.js",
+        "core/petri-server/helpers/storage/project-notices.js",
+        "core/petri-server/helpers/storage/project-notice-store.js",
         "core/petri-server/routes/harness/notices.js",
         "scripts/ui330-*"
       ],
@@ -1093,14 +1099,14 @@
       "id": "block186-funnel-ledger",
       "note": "BLOCK-186 本地漏斗事件台账（TTFS 程序②）：迁移 014_funnel_events + 共享白名单 core/packages/shared-telemetry（R3/R5 唯一合法跨进程共享层，src/telemetry-funnel.js re-export 单源）+ core 单写入器 helpers/funnel-log.js（best-effort，仿 decision-log）+ 4 接线点（server.listen app_started / api-data project_created / agent-task-store first_job_succeeded / final-report report_generated）。契约=test/block186-funnel-ledger.test.mjs；实机=scripts/block186-p4-live.mjs（隔离后端无人眼，不随 test:changed 自动跑）；查询 CLI=scripts/block186-ttfs.mjs。runtime_install（桌面进程事件）+ update_succeeded（G1+）G0 诚实未接。",
       "patterns": [
-        "core/petri-server/helpers/funnel-log.js",
+        "core/petri-server/helpers/observability/funnel-log.js",
         "core/packages/shared-telemetry/**",
         "src/telemetry-funnel.js",
         "src/migrations/014_funnel_events.sql",
         "core/petri-server/server.js",
         "core/petri-server/api-data.js",
         "core/petri-server/agent-task-store.js",
-        "core/petri-server/helpers/final-report.js",
+        "core/petri-server/helpers/artifact/final-report.js",
         "test/block186-*.test.mjs",
         "scripts/block186-*.mjs",
         "acceptance/block-186/**"
@@ -1267,7 +1273,7 @@
         "core/shared-backend/agent-workflow.js",
         "core/shared-backend/pack-artifact-profile-actors.js",
         "core/petri-server/helpers/tools-assets.js",
-        "core/petri-server/helpers/pack-demo-assets.js",
+        "core/petri-server/helpers/pack/pack-demo-assets.js",
         "test/fixtures/harness-scientific-task/**"
       ],
       "tests": [
@@ -1312,7 +1318,8 @@
         "frontend/src/lib/project-types.ts",
         "frontend/src/lib/project-store.ts",
         "frontend/src/components/copilot/copilotClient.ts",
-        "frontend/src/components/copilot/SimpleChat.tsx"
+        "frontend/src/components/copilot/SimpleChat.tsx",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/tool-job-conversation.test.mjs",
@@ -1348,7 +1355,8 @@
         "frontend/src/pages/settings/index.tsx",
         "frontend/src/pages/settings/settings.module.css",
         "frontend/src/lib/project-store.ts",
-        "core/petri-server/routes/tools-metadata.js"
+        "core/petri-server/routes/tools-metadata.js",
+        "frontend/src/pages/project-workspace.parts/**"
       ],
       "tests": [
         "test/tool-job-conversation.test.mjs",
@@ -1366,7 +1374,8 @@
         "frontend/src/components/copilot/ToolActivityDock.test.tsx",
         "frontend/src/components/copilot/toolSummaryPresentation.ts",
         "scripts/g0-rs-ux1h-*",
-        "acceptance/g0-rs-ux1h/**"
+        "acceptance/g0-rs-ux1h/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/g0-rs-ux1h-acceptance.test.mjs",
@@ -1435,7 +1444,9 @@
         "frontend/src/components/copilot/SimpleChat/attachments.ts",
         "scripts/block155-*.mjs",
         "acceptance/block-155/**",
-        "acceptance/conv-0d113948-4a2/**"
+        "acceptance/conv-0d113948-4a2/**",
+        "core/petri-server/helpers/loop-orchestrator/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/conv-0d113948-guidance.test.mjs",
@@ -1469,7 +1480,8 @@
         "core/petri-server/routes/tools-platform.js",
         "core/shared-backend/local-request-boundary.js",
         "plugins/pca-explorer/**",
-        "plugins/volcano-plot/**"
+        "plugins/volcano-plot/**",
+        "core/petri-server/helpers/tools-executor/**"
       ],
       "tests": [
         "test/g0-chf0-http.test.mjs",
@@ -1838,7 +1850,7 @@
     {
       "id": "perf-probe",
       "patterns": [
-        "core/petri-server/helpers/perf-probe.js",
+        "core/petri-server/helpers/devtools/perf-probe.js",
         "core/petri-server/routes/perf-probe.js",
         "core/petri-server/bootstrap.js",
         "core/petri-server/server.js"
@@ -2262,8 +2274,8 @@
       "id": "post-s7-failure-semantics",
       "note": "post-S7 H2 失败态与错误语义：原因码词表扩充（四事件/执行准入/输入面）+ 静默 catch 棘轮门 + 通知历史回看 + viewer 降级 status 语义。改词表即跑 taxonomy 契约（生产面每个 reasonCode 字面量必须已注册）；改棘轮即跑其负测。",
       "patterns": [
-        "core/petri-server/helpers/reason-codes.js",
-        "core/petri-server/helpers/no-stream-subscriber.js",
+        "core/petri-server/helpers/decision/reason-codes.js",
+        "core/petri-server/helpers/agent/no-stream-subscriber.js",
         "scripts/silent-catch-ratchet.mjs",
         "test/silent-catch-baseline.json",
         "frontend/src/components/common/ToastProvider.tsx",
@@ -2643,7 +2655,7 @@
       "patterns": [
         "core/petri-server/helpers/ai-usage.js",
         "core/petri-server/routes/ai-misc.js",
-        "core/petri-server/helpers/project-storage.js",
+        "core/petri-server/helpers/storage/project-storage.js",
         "core/shared-backend/llm-providers/model-gateway.js",
         "core/shared-backend/llm-providers/deepseek.js",
         "core/shared-backend/llm-providers/anthropic.js",
@@ -2795,7 +2807,8 @@
         "scripts/d7-baseline.mjs",
         "acceptance/harness-loop/scenarios/**",
         "scripts/block83-pack-source-check.cjs",
-        "scripts/tmp-d13-probe.cjs"
+        "scripts/tmp-d13-probe.cjs",
+        "core/petri-server/helpers/loop-orchestrator/**"
       ],
       "tests": [
         "test/block83-task-confirmation-hooks.test.mjs",
@@ -3038,7 +3051,7 @@
       "patterns": [
         "core/petri-server/helpers/knowledge-space.js",
         "core/petri-server/helpers/knowledge-ingest.js",
-        "core/petri-server/helpers/knowledge-parsers.js",
+        "core/petri-server/helpers/knowledge/knowledge-parsers.js",
         "core/petri-server/routes/knowledge.js",
         "core/petri-server/agent-tools/knowledge-tools.js",
         "core/petri-server/agent-runner.js",
@@ -3101,7 +3114,8 @@
         "frontend/src/components/copilot/SimpleChat/attachmentUpload.test.ts",
         "frontend/src/pages/project-workspace/FileTreeItem.tsx",
         "scripts/block91-*",
-        "acceptance/block-91/**"
+        "acceptance/block-91/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "frontend/src/components/copilot/SimpleChat/attachmentUpload.test.ts",
@@ -3191,7 +3205,7 @@
       "patterns": [
         "core/petri-server/helpers/knowledge-space.js",
         "core/petri-server/helpers/knowledge-ingest.js",
-        "core/petri-server/helpers/knowledge-confirm.js",
+        "core/petri-server/helpers/knowledge/knowledge-confirm.js",
         "core/petri-server/agent-tools/knowledge-tools.js",
         "core/petri-server/agent-tools/knowledge-console-tools.js",
         "core/petri-server/agent-tools/tool-defs.js",
@@ -3250,7 +3264,8 @@
         "frontend/src/components/copilot/ToolActivityList.tsx",
         "frontend/src/components/copilot/SimpleChat.tsx",
         "acceptance/block-107/**",
-        "acceptance/block-108/**"
+        "acceptance/block-108/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "frontend/src/components/copilot/conversationSegments.test.ts",
@@ -3396,7 +3411,8 @@
         "core/petri-server/agent-tools/spawn-agent-tools.js",
         "frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx",
         "acceptance/block-109/**",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/block109-agent-panel.cjs"
+        ".agents/skills/petri-dev-infra/dev-verify/flows/block109-agent-panel.cjs",
+        "core/petri-server/helpers/loop-orchestrator/**"
       ],
       "tests": [
         "test/block109-orchestration.test.mjs"
@@ -3466,7 +3482,7 @@
       "note": "HK-03 符号图/导入边精确分类查询（typescript Compiler API 零新增依赖；选型/回放/DEAD 语义边界=docs/hk03-symbol-graph-selection.md）。BLOCK-124（C-13）内核单源迁 core/petri-server/helpers/code-graph.js（scripts/symbol-graph.mjs 只剩 CLI 薄壳），契约测试随迁。补登原因=UI-445 提交 c3387d24 登记 test:changed fail-closed 拦截本脚本未登记，红旗归属 HK-03 收口清偿。",
       "patterns": [
         "scripts/symbol-graph.mjs",
-        "core/petri-server/helpers/code-graph.js",
+        "core/petri-server/helpers/devtools/code-graph.js",
         "test/symbol-graph.test.mjs"
       ],
       "tests": [
@@ -3551,7 +3567,7 @@
       "id": "block111-jev-w1-marker",
       "note": "BLOCK-111-JEV-W1-MARKER-CLASSIFICATION：决策内化弧 W1-1 marker→细胞类型判别二跳。interpret.js CELL_MARKERS 规则表候选生成 + decision-api choice 二跳（D-5 单阈值 θ=0.55 门控，D-4 默认关 PETRI_JEV_MARKER_GUARD=1 显式开）+ ai-legacy.js /api/ai/interpret cellTypeHintsDetailed additive（cellTypeHints 老契约零变化）。契约=test/block111-marker-classification.test.mjs（现行契约钉/候选推导/请求形状/降级五态/伪造候选拒收/门控边界 14 项）。P0 证据 acceptance/block-111/（calibration.json gate.passed + corpus 104 条）。P2 实机 flow 落地后把脚本加进 patterns。",
       "patterns": [
-        "core/petri-server/helpers/interpret.js",
+        "core/petri-server/helpers/agent/interpret.js",
         "core/petri-server/routes/ai-legacy.js",
         "scripts/block111-p0-calibrate.mjs",
         "scripts/block111-p1-ab.mjs",
@@ -3570,8 +3586,8 @@
       "id": "block112-copilot-intent",
       "note": "BLOCK-112-COPILOT-INTENT-ROUTING：W1-2 copilot 发送前意图路由。intent-router.js 决策接点（choice 四类，θ=0.70 门控，默认关 PETRI_JEV_INTENT_ROUTE=1）+ chitchat-fast-path.js 快路径（callModelTask 直答→run_started/delta 事件回放→markAgentTaskDone）+ chat.js 提交链分支（guard 关逐字节等价）。契约=test/block112-intent-routing.test.mjs（guard 零出站/降级五态/伪造类目拒收/采纳与门控/快路径事件契约/失败回退窗口 13 项）。P0 证据 acceptance/block-112/。P2 实机 flow 落地后把脚本加进 patterns。",
       "patterns": [
-        "core/petri-server/helpers/intent-router.js",
-        "core/petri-server/helpers/chitchat-fast-path.js",
+        "core/petri-server/helpers/decision/intent-router.js",
+        "core/petri-server/helpers/agent/chitchat-fast-path.js",
         "core/petri-server/routes/ai-agent/chat.js",
         "scripts/block112-p0-calibrate.mjs",
         "acceptance/block-112/**",
@@ -3613,12 +3629,12 @@
       "id": "block116-decision-platform",
       "note": "BLOCK-116-DECISION-PLATFORM：W2 决策平台化。decision-log.js 台账（migration 011 additive，best-effort 永不 throw，meta {point,threshold} 咽喉）+ decision-thresholds.js 阈值注册表（七接点阈值/门↔校准证据绑定，一致性契约机械承载重校准红线）+ decision-api meta 记账 + decisions.js 观测端点 + DecisionUsagePanel 设置面板 + calibration-common.mjs 校准共享库。契约=test/block116-decision-platform.test.mjs（记账行/降级行/never-throw/无 meta 零行/注册表一致性/聚合 7 项）。",
       "patterns": [
-        "core/petri-server/helpers/decision-log.js",
-        "core/petri-server/helpers/decision-thresholds.js",
+        "core/petri-server/helpers/decision/decision-log.js",
+        "core/petri-server/helpers/decision/decision-thresholds.js",
         "core/petri-server/helpers/decision-api.js",
         "core/petri-server/helpers/decision-config.js",
         "core/petri-server/helpers/credential-store.js",
-        "core/petri-server/helpers/mcp-env-crypto.js",
+        "core/petri-server/helpers/approval/mcp-env-crypto.js",
         "core/petri-server/routes/ai-agent/decisions.js",
         "src/migrations/011_decision_log.sql",
         "scripts/lib/calibration-common.mjs",
@@ -3658,7 +3674,7 @@
       "id": "block113-tool-prerouting",
       "note": "BLOCK-113-TOOL-PREROUTING：W1-3 工具两跳预路由。tool-router.js 决策接点（choice 九域+all，θ=0.80，默认关 PETRI_JEV_TOOL_ROUTE=1）+ narrowToolDefsByFamily 收窄器（路由域∪session 底座）+ agent-runner 下发链挂钩 + tool-defs.js DOMAIN_TOOL_DEFS additive 导出（71 工具恒等红线）。契约=test/block113-tool-prerouting.test.mjs（恒等/guard 零出站/降级五态/伪造域拒收/all 弃权/低置信/收窄器保序与保守回退 12 项）。P0 证据 acceptance/block-113/。",
       "patterns": [
-        "core/petri-server/helpers/tool-router.js",
+        "core/petri-server/helpers/tools/tool-router.js",
         "core/petri-server/agent-tools/tool-defs.js",
         "core/petri-server/agent-runner.js",
         "scripts/block113-p0-calibrate.mjs",
@@ -3686,9 +3702,10 @@
         "core/petri-server/routes/ai-agent/**",
         "scripts/arch-cycles-gate.mjs",
         "acceptance/block-109/**",
-        "core/petri-server/helpers/plan-intent.js",
-        "core/petri-server/helpers/agent-reconciliation.js",
-        "core/shared-backend/llm-providers/deepseek.js"
+        "core/petri-server/helpers/automation/plan-intent.js",
+        "core/petri-server/helpers/agent/agent-reconciliation.js",
+        "core/shared-backend/llm-providers/deepseek.js",
+        "core/petri-server/helpers/loop-orchestrator/**"
       ],
       "tests": [
         "test/block109-p0-baseline.test.mjs",
@@ -3712,7 +3729,7 @@
       "id": "block179-tool-call-repair",
       "note": "BLOCK-179 正文工具块修复提升（研究池④转正）：helpers/tool-call-repair.js 三形态解析+保护区间 fail-closed，loop-orchestrator toolCalls===0 分支提升接线；loop-orchestrator.js 本体另由 block155/block109 规则覆盖回归。",
       "patterns": [
-        "core/petri-server/helpers/tool-call-repair.js",
+        "core/petri-server/helpers/tools/tool-call-repair.js",
         "test/tool-call-repair*.test.mjs",
         "scripts/block179-*.mjs",
         "acceptance/block-179/**"
@@ -3728,8 +3745,8 @@
       "note": "BLOCK-180 执行审批一等资源化：helpers/approval-request-store.js（requestId/TTL/指纹放行）+command-risk-spans.js（span 分析）+command-risk-rules.js（规则单源，policy 共用）；agent-tool-policy.js 本体另由 block160 规则覆盖回归。",
       "patterns": [
         "core/petri-server/helpers/approval-request-store.js",
-        "core/petri-server/helpers/command-risk-spans.js",
-        "core/petri-server/helpers/command-risk-rules.js",
+        "core/petri-server/helpers/approval/command-risk-spans.js",
+        "core/petri-server/helpers/approval/command-risk-rules.js",
         "test/block180-*.test.mjs",
         "test/approval-request-store.test.mjs",
         "test/command-risk-spans.test.mjs",
@@ -3747,7 +3764,7 @@
       "id": "block182-memory-lifecycle",
       "note": "BLOCK-182 记忆生命周期治理：helpers/memory-lifecycle.js（衰减/合并/替代/审计单源）+user-facts 接线+ai-memory 路由（纠错语义/审计端点）+迁移 013+policy memory 维度（审批门）+MemoryPanel 纠错面；agent-tool-policy.js 本体归 block160 规则。",
       "patterns": [
-        "core/petri-server/helpers/memory-lifecycle.js",
+        "core/petri-server/helpers/memory/memory-lifecycle.js",
         "core/petri-server/helpers/user-facts.js",
         "core/petri-server/routes/ai-memory.js",
         "src/migrations/013_memory_lifecycle.sql",
@@ -3990,7 +4007,8 @@
         "scripts/ui437-*",
         "acceptance/ui-437/**",
         "acceptance/ui-439/**",
-        "acceptance/ui-eval-agent/**"
+        "acceptance/ui-eval-agent/**",
+        "frontend/src/components/copilot/simple-chat.parts/**"
       ],
       "tests": [
         "test/tool-activity-labels.test.mjs"
@@ -4014,8 +4032,8 @@
       "patterns": [
         "scripts/block119-*.mjs",
         "scripts/lib/harness/**",
-        "core/petri-server/helpers/judge-core.js",
-        "core/petri-server/helpers/report-guard.js",
+        "core/petri-server/helpers/decision/judge-core.js",
+        "core/petri-server/helpers/agent/report-guard.js",
         "core/petri-server/agent-runner.js",
         "acceptance/block-119/**",
         "test/block119-*.test.mjs"
@@ -4053,7 +4071,7 @@
       "note": "BLOCK-120-RECONCILIATION-LINKAGE（BK-03）：终态对账 v2 条目级归属。spawn_agent/followup_task 增可选 todoRefs（normalizeTodoRefs fail-closed + latestTodoIds 快照对照，未登记 id 丢弃回传）落 params.todoRefs；对账 v2=helpers/agent-reconciliation.js 按 refs 反查清单出 item_level_mismatch 条目级失真（无 linkage 回退 v1 kind）。契约=test/block49-spawn-agent-tools.test.mjs + test/block109-reporting-reconcile.test.mjs。证据 acceptance/block-120/。",
       "patterns": [
         "core/petri-server/agent-tools/spawn-agent-tools.js",
-        "core/petri-server/helpers/agent-reconciliation.js",
+        "core/petri-server/helpers/agent/agent-reconciliation.js",
         "acceptance/block-120/**"
       ],
       "tests": [
@@ -4119,11 +4137,12 @@
       "id": "ui444-conversation-export",
       "note": "UI-444 会话导出 Markdown：后端 helpers/conversation-export.js 纯组合器 + GET /ai/conversations/:id/export.md 路由（ai-conversations.js）+ SimpleChat composer 导出按钮（files.downloadFromUrl 静默落 Downloads）。",
       "patterns": [
-        "core/petri-server/helpers/conversation-export.js",
+        "core/petri-server/helpers/ui/conversation-export.js",
         "core/petri-server/routes/ai-conversations.js",
         "test/conversation-export.test.mjs",
         "acceptance/ui-444/**",
-        "frontend/src/components/copilot/SimpleChat.tsx"
+        "frontend/src/components/copilot/SimpleChat.tsx",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/conversation-export.test.mjs"
@@ -4145,7 +4164,10 @@
         "frontend/src/pages/project-workspace.module.css",
         "frontend/src/styles/custom.css",
         "acceptance/ui-448/**",
-        "scripts/ui448-diagnose-user-window.mjs"
+        "scripts/ui448-diagnose-user-window.mjs",
+        "frontend/src/pages/project-workspace.parts/**",
+        "frontend/src/components/copilot/simple-chat.parts/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "frontend/src/components/workspace-panels/CenterPanel.test.tsx",
@@ -4376,7 +4398,8 @@
         "core/petri-server/helpers/tools-executor.js",
         "core/petri-server/routes/tools-metadata.js",
         "test/block144-c22-log-layout-convergence.test.mjs",
-        "test/block144-tool-jobs-behavior.test.mjs"
+        "test/block144-tool-jobs-behavior.test.mjs",
+        "core/petri-server/helpers/tools-executor/**"
       ],
       "tests": [
         "test/block144-c22-log-layout-convergence.test.mjs",
@@ -4454,7 +4477,7 @@
       "note": "BLOCK-149 PL-D2 落地面：retention-sweeper（resolveToolJobsRetentionDays 纯函数+接线）与 tool-jobs-retention helper 的行为契约由 block136（终态窗口删/保护清单）与 pl4a（纯函数六分支）双测试锚定；改任一文件即跑两条。",
       "patterns": [
         "core/petri-server/jobs/retention-sweeper.js",
-        "core/petri-server/helpers/tool-jobs-retention.js"
+        "core/petri-server/helpers/task/tool-jobs-retention.js"
       ],
       "tests": [
         "test/block136-retention.test.mjs",
@@ -4761,7 +4784,7 @@
         "core/petri-server/agent-tools/agent-tool-policy.js",
         "core/petri-server/agent-tools/agent-tool-interceptor.js",
         "core/petri-server/helpers/agent-user-rules.js",
-        "core/petri-server/helpers/mcp-env-crypto.js",
+        "core/petri-server/helpers/approval/mcp-env-crypto.js",
         "core/petri-server/helpers/mcp-settings.js",
         "core/petri-server/helpers/mcp-config-import.js",
         "core/petri-server/routes/ai-settings-api.js",
@@ -4778,7 +4801,8 @@
         "frontend/src/lib/electron.d.ts",
         "scripts/block160-*.mjs",
         "acceptance/block-160/**",
-        "frontend/src/components/copilot/SimpleChat/slashSources.test.ts"
+        "frontend/src/components/copilot/SimpleChat/slashSources.test.ts",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/block160-dynamic-guards.test.mjs",
@@ -4845,7 +4869,8 @@
         "frontend/index.html",
         "frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx",
         "frontend/src/components/workspace-panels/WorkspaceSummaryCard.test.tsx",
-        "frontend/src/components/workspace-panels/CenterPanel.test.tsx"
+        "frontend/src/components/workspace-panels/CenterPanel.test.tsx",
+        "frontend/src/pages/project-workspace.parts/**"
       ],
       "tests": [
         "frontend/src/styles/theme-token-contract.test.ts",
@@ -4959,13 +4984,13 @@
         "core/packages/shared-config/**",
         "core/petri-server/helpers/feature-flags.js",
         "core/petri-server/helpers/decision-config.js",
-        "core/petri-server/helpers/decision-thresholds.js",
+        "core/petri-server/helpers/decision/decision-thresholds.js",
         "core/petri-server/helpers/ai-settings.js",
         "core/petri-server/helpers/cost-cap.js",
-        "core/petri-server/helpers/tool-router.js",
+        "core/petri-server/helpers/tools/tool-router.js",
         "test/block199-*.test.mjs",
         "scripts/block199-config-doctor.mjs",
-        "core/petri-server/helpers/report-guard.js",
+        "core/petri-server/helpers/agent/report-guard.js",
         "frontend/src/themes/ThemeProvider.tsx"
       ],
       "tests": [
@@ -4986,8 +5011,8 @@
       "id": "block200-settings-quickwins",
       "note": "BLOCK-200 阶段 A 速赢 I：键位单源与派发（keymap 族）+ 推理档位可编辑（reasoning 族）。覆盖=shared-config 的 keymap/reasoning 两族声明与 reasoning-defaults 映射表、后端读写面（helpers/keymap.js、helpers/reasoning-config.js、routes/keymap.js、ai-settings-api 的 reasoning-defaults 路由、chat.js 的默认档解析）、映射点 thinking-level.js、前端命令源与派发器（lib/appKeymap*、App.tsx、CommandPalette、useAppCommands、useWorkspacePanelShortcuts、SimpleChat 档位循环、thinkingLevel 词表单源）。",
       "patterns": [
-        "core/petri-server/helpers/keymap.js",
-        "core/petri-server/helpers/reasoning-config.js",
+        "core/petri-server/helpers/config/keymap.js",
+        "core/petri-server/helpers/config/reasoning-config.js",
         "core/petri-server/routes/keymap.js",
         "core/petri-server/routes/ai-settings-api.js",
         "core/petri-server/routes/ai-agent/chat.js",
@@ -5031,7 +5056,7 @@
         "core/petri-server/helpers/config-transfer.js",
         "core/petri-server/routes/config-transfer.js",
         "core/petri-server/helpers/decision-config.js",
-        "core/petri-server/helpers/reasoning-config.js",
+        "core/petri-server/helpers/config/reasoning-config.js",
         "frontend/src/lib/settingsSearch.ts",
         "frontend/src/lib/settingsSearch.test.ts",
         "frontend/src/lib/settingsFamilies.ts",
@@ -5062,7 +5087,7 @@
       "note": "BLOCK-202 W3 代理设置 + 全局审批档位/并发深度/工具曝光：network/runtime 两族 schema、后端 helper 与 REST、server 启动 apply、agent-runner 默认档位与曝光过滤、spawn 上限改配置源、设置面板两节。",
       "patterns": [
         "core/packages/shared-config/config-schema.js",
-        "core/petri-server/helpers/network-config.js",
+        "core/petri-server/helpers/web/network-config.js",
         "core/petri-server/helpers/runtime-policy.js",
         "core/petri-server/routes/runtime-config.js",
         "core/petri-server/server.js",
@@ -5172,10 +5197,10 @@
       "note": "BLOCK-205（W6）记忆与压缩策略：schema 族 memory-policy（9 可写标量 + 嵌入模型只读）、helpers/memory-policy 落点、conversation-compaction/memory-vectors/memory-lifecycle 九处接线（默认值逐字等于原常量）、GET/PUT /api/ai/memory-policy（400+diagnostics）、config-transfer/doctor/漂移门接入。",
       "patterns": [
         "core/packages/shared-config/config-schema.js",
-        "core/petri-server/helpers/memory-policy.js",
+        "core/petri-server/helpers/config/memory-policy.js",
         "core/petri-server/helpers/conversation-compaction.js",
-        "core/petri-server/helpers/memory-vectors.js",
-        "core/petri-server/helpers/memory-lifecycle.js",
+        "core/petri-server/helpers/memory/memory-vectors.js",
+        "core/petri-server/helpers/memory/memory-lifecycle.js",
         "core/petri-server/routes/ai-memory.js",
         "core/petri-server/helpers/config-transfer.js",
         "test/block205-*.test.mjs"
@@ -5196,7 +5221,7 @@
       "id": "ui523-run-stats",
       "note": "UI-523 composer 运行计量条：loop 每次调用发 additive usage 事件（helpers/run-usage 纯函数构造）、ai-usage 会话级只读聚合 + GET /api/ai/usage-conversation、前端事件管道（events/agentTaskStream）、两个 hook（useRunUsage 会话过滤 / useConversationUsage 节流+失败保留旧值）、RunStatsBar 展示（五读数、不可算显「—」、窄态降级）、预算环搬入条内、run 快照 iteration 字段。",
       "patterns": [
-        "core/petri-server/helpers/run-usage.js",
+        "core/petri-server/helpers/model/run-usage.js",
         "core/petri-server/loop-orchestrator.js",
         "core/petri-server/helpers/ai-usage.js",
         "core/petri-server/routes/ai-misc.js",
@@ -5216,7 +5241,9 @@
         "test/ui523-*.test.mjs",
         "acceptance/ui-523/**",
         "scripts/ui523-*",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/ui523-run-stats.cjs"
+        ".agents/skills/petri-dev-infra/dev-verify/flows/ui523-run-stats.cjs",
+        "core/petri-server/helpers/loop-orchestrator/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/ui523-conversation-usage.test.mjs",
@@ -5229,7 +5256,7 @@
       "note": "BLOCK-206（W7a）：schema 族 subagent-profile（default + name/role/model/concurrency/reportGuard，concurrency 域与 runtime 族逐字对账且只能 min 收紧）、helpers/subagent-profile 落点、spawn_agent 可选 profile 解析、routes/subagent-profiles（400）、transfer/doctor/NO_UI 门；C-29 把斜杠判定抽成 SimpleChat/slashExecute.ts 并给 D15 挂 unit 锚。",
       "patterns": [
         "core/packages/shared-config/config-schema.js",
-        "core/petri-server/helpers/subagent-profile.js",
+        "core/petri-server/helpers/config/subagent-profile.js",
         "core/petri-server/agent-tools/spawn-agent-tools.js",
         "core/petri-server/routes/subagent-profiles.js",
         "core/petri-server/routes/index.js",
@@ -5254,7 +5281,7 @@
       "note": "BLOCK-207（W7b）：schema 族 trust-policy（defaultLevel + project/level）、helpers/trust-policy 落点（只收紧天花板 + 追加式审计）、agent-runner accessMode 构造点接天花板、routes/trust-policy（400）、transfer/doctor/NO_UI 接入。",
       "patterns": [
         "core/packages/shared-config/config-schema.js",
-        "core/petri-server/helpers/trust-policy.js",
+        "core/petri-server/helpers/approval/trust-policy.js",
         "core/petri-server/routes/trust-policy.js",
         "core/petri-server/routes/index.js",
         "core/petri-server/agent-runner.js",
@@ -5289,8 +5316,8 @@
       "note": "BLOCK-210（W7e）：data-retention 族（historyDays/archiveDir/maxBytesPerDir，默认零删除）+ helpers/data-retention（纯函数规划、apply 默认 dryRun、allowDelete 才删、审计）+ helpers/data-dir-migration（只读计划器：步骤/备份/回退/阻塞项）+ routes/data-retention（400 守卫、迁移只出计划）+ transfer/doctor/NO_UI 接入。",
       "patterns": [
         "core/packages/shared-config/config-schema.js",
-        "core/petri-server/helpers/data-retention.js",
-        "core/petri-server/helpers/data-dir-migration.js",
+        "core/petri-server/helpers/config/data-retention.js",
+        "core/petri-server/helpers/storage/data-dir-migration.js",
         "core/petri-server/routes/data-retention.js",
         "core/petri-server/routes/index.js",
         "core/petri-server/helpers/config-transfer.js",
@@ -5408,7 +5435,7 @@
       "patterns": [
         "core/petri-server/agent-runner.js",
         "core/petri-server/helpers/system-prompt.js",
-        "core/petri-server/helpers/pack-prompt-fragments.js",
+        "core/petri-server/helpers/pack/pack-prompt-fragments.js",
         "test/block215-*.test.mjs",
         "acceptance/block-215/**",
         "evals/snapshots/golden.json"
@@ -5459,7 +5486,8 @@
         "src/preload.js",
         "frontend/src/lib/electron.d.ts",
         "test/block216-*.test.mjs",
-        "acceptance/block-216/**"
+        "acceptance/block-216/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/block216-pack-contributions.test.mjs",
@@ -5548,8 +5576,8 @@
       "id": "block232-qdomain-p4b-permissions",
       "note": "BLOCK-232 Q-DOMAIN P4-B 权限通用化 — data 资源权限 + single-cell/spatial legacy 别名；/api/data 写与 /api/run gate 收敛；零迁移、本地 admin 零变化。",
       "patterns": [
-        "core/petri-server/helpers/permissions.js",
-        "core/petri-server/helpers/guest-permissions.js",
+        "core/petri-server/helpers/approval/permissions.js",
+        "core/petri-server/helpers/approval/guest-permissions.js",
         "test/block232-*.test.mjs",
         "acceptance/block-232/**",
         ".agents/skills/petri-dev-infra/dev-verify/flows/block232-*.cjs"
@@ -5569,7 +5597,8 @@
         "core/petri-server/helpers/tools-executor/result-files.js",
         "test/block233-*.test.mjs",
         "test/tools-input-validation.test.mjs",
-        "acceptance/block-233/**"
+        "acceptance/block-233/**",
+        "core/petri-server/helpers/tools-executor/**"
       ],
       "tests": [
         "test/block233-tool-metadata-single-source.test.mjs",
@@ -5589,7 +5618,7 @@
         "core/shared-backend/artifact-profiles.js",
         "core/shared-backend/pack-artifact-profile-actors.js",
         "core/petri-server/helpers/tools-assets.js",
-        "core/petri-server/helpers/pack-demo-assets.js",
+        "core/petri-server/helpers/pack/pack-demo-assets.js",
         "core/petri-server/helpers/methods-export.js",
         "core/shared-backend/pack-scientific-profiles.js",
         "core/shared-backend/result-scientific-compare.js",
@@ -5604,7 +5633,7 @@
         "core/petri-server/packs/result-studio/result-context-edit-tools.js",
         "core/petri-server/agent-tools/learning.js",
         "core/petri-server/agent-tools/agent-loop-control.js",
-        "core/petri-server/helpers/interpret.js",
+        "core/petri-server/helpers/agent/interpret.js",
         "core/petri-server/helpers/user-facts.js",
         "core/petri-server/routes/ai-legacy.js",
         "core/petri-server/agent-tools/tool-defs/browser.js",
@@ -5720,7 +5749,7 @@
       "note": "BLOCK-243 Q1 — 审批契约 v2（scope once/task/always、updatedInput 重校验、permission.resolved 审计、重复 pending 计数）+ MCP trust='ask' 对 destructive 工具生效 + 审批卡 v2。",
       "patterns": [
         "core/petri-server/helpers/approval-request-store.js",
-        "core/petri-server/helpers/approval-input-revalidation.js",
+        "core/petri-server/helpers/approval/approval-input-revalidation.js",
         "core/petri-server/agent-tools/agent-tool-policy.js",
         "core/petri-server/agent-tools/agent-tool-interceptor.js",
         "core/petri-server/agent-tools/tool-events.js",
@@ -5741,7 +5770,9 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui551-approval-live.cjs",
         "docs/block-243-q1-approval-contract-plan.md",
         "acceptance/block-243/**",
-        "acceptance/ui-551/**"
+        "acceptance/ui-551/**",
+        "frontend/src/components/copilot/simple-chat.parts/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/block243-approval-contract.test.mjs",
@@ -5766,8 +5797,8 @@
       "id": "block244-q1-rem-approval-tail",
       "note": "BLOCK-244 Q1-REM — 逐工具审批策略（allow/ask/deny）、同参循环防护、审批意图/侧任务变体、AskUserQuestion 暂停、完全访问确认、编辑重发 checkpoint。",
       "patterns": [
-        "core/petri-server/helpers/tool-approval-policy.js",
-        "core/petri-server/helpers/user-question-store.js",
+        "core/petri-server/helpers/approval/tool-approval-policy.js",
+        "core/petri-server/helpers/agent/user-question-store.js",
         "core/petri-server/helpers/approval-request-store.js",
         "core/petri-server/agent-tools/ask-user-tools.js",
         "core/petri-server/agent-tools/agent-tool-policy.js",
@@ -5800,7 +5831,10 @@
         "docs/block-244-q1-rem-approval-tail-plan.md",
         "acceptance/block-244/**",
         "acceptance/ui-552/**",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/ui552-*.cjs"
+        ".agents/skills/petri-dev-infra/dev-verify/flows/ui552-*.cjs",
+        "frontend/src/components/copilot/simple-chat.parts/**",
+        "core/petri-server/helpers/loop-orchestrator/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/block244-tool-approval-policy.test.mjs",
@@ -5889,7 +5923,8 @@
         "docs/block-245-q2-context-assembly-plan.md",
         "acceptance/block-245/**",
         "acceptance/ui-553/**",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/ui553-*.cjs"
+        ".agents/skills/petri-dev-infra/dev-verify/flows/ui553-*.cjs",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "frontend/src/components/copilot/SimpleChat/contextChannels.baseline.test.ts",
@@ -5918,9 +5953,9 @@
       "id": "block247-q2b-web-access",
       "note": "BLOCK-247 Q2b — 联网检索与抓取：出网策略层（SSRF/重定向/大小/content-type/超时）+ 检索后端抽象（SearXNG）+ web_search/web_fetch 工具 + 授权设置面（默认关）。",
       "patterns": [
-        "core/petri-server/helpers/web-search-config.js",
+        "core/petri-server/helpers/web/web-search-config.js",
         "core/petri-server/helpers/web-fetch-policy.js",
-        "core/petri-server/helpers/web-search-provider.js",
+        "core/petri-server/helpers/web/web-search-provider.js",
         "core/petri-server/agent-tools/web-tools.js",
         "core/petri-server/agent-tools/tool-defs/web.js",
         "core/petri-server/routes/runtime-config.js",
@@ -5970,7 +6005,9 @@
         "docs/block-248-q3-execution-trace-plan.md",
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui558-*.cjs",
         "acceptance/block-248/**",
-        "acceptance/ui-558/**"
+        "acceptance/ui-558/**",
+        "frontend/src/components/copilot/simple-chat.parts/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/block248-trajectory.test.mjs",
@@ -5987,11 +6024,11 @@
       "id": "block249-q4a-agent-team",
       "note": "BLOCK-249 Q4a — 多智能体团队：team roster/停止回执/暂停恢复/工具约束/结构化输出/journal/调查员角色。（W5-01 2026-12-07 补挂：agent-runner/agent-task-store seq 单点契约）",
       "patterns": [
-        "core/petri-server/helpers/agent-team.js",
-        "core/petri-server/helpers/agent-journal.js",
-        "core/petri-server/helpers/agent-pause.js",
-        "core/petri-server/helpers/json-schema-subset.js",
-        "core/petri-server/helpers/tool-filter.js",
+        "core/petri-server/helpers/agent/agent-team.js",
+        "core/petri-server/helpers/agent/agent-journal.js",
+        "core/petri-server/helpers/agent/agent-pause.js",
+        "core/petri-server/helpers/agent/json-schema-subset.js",
+        "core/petri-server/helpers/tools/tool-filter.js",
         "core/petri-server/routes/ai-agent/team.js",
         "core/petri-server/routes/ai-agent/index.js",
         "core/petri-server/agent-tools/spawn-agent-tools.js",
@@ -6015,7 +6052,8 @@
         "docs/block-249-q4a-agent-team-plan.md",
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui559-*.cjs",
         "acceptance/block-249/**",
-        "acceptance/ui-559/**"
+        "acceptance/ui-559/**",
+        "core/petri-server/helpers/loop-orchestrator/**"
       ],
       "tests": [
         "test/block249-team.test.mjs",
@@ -6193,7 +6231,7 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/q2rem-*.cjs",
         "docs/block-255-q2-rem-plan.md",
         "acceptance/block-255/**",
-        "core/petri-server/helpers/run-usage.js",
+        "core/petri-server/helpers/model/run-usage.js",
         "core/petri-server/loop-orchestrator.js",
         "core/petri-server/agent-runner.js",
         "core/petri-server/conversation-adapter.js",
@@ -6214,7 +6252,10 @@
         "frontend/src/components/copilot/SimpleChat.tsx",
         "frontend/src/components/copilot/simple-chat.css",
         "frontend/src/components/copilot/conversationRunStore/types.ts",
-        "frontend/src/components/workspace-panels/LeftPanel.tsx"
+        "frontend/src/components/workspace-panels/LeftPanel.tsx",
+        "frontend/src/components/copilot/simple-chat.parts/**",
+        "core/petri-server/helpers/loop-orchestrator/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/block255-message-stats.test.mjs",
@@ -6242,9 +6283,9 @@
         "docs/block-256-q7-automation-goals-plan.md",
         "acceptance/block-256/**",
         "core/petri-server/helpers/automation-store.js",
-        "core/petri-server/helpers/cron-schedule.js",
+        "core/petri-server/helpers/automation/cron-schedule.js",
         "test/block514-cron-schedule.test.mjs",
-        "core/petri-server/helpers/automation-runner.js",
+        "core/petri-server/helpers/automation/automation-runner.js",
         "core/petri-server/routes/automation.js",
         "core/petri-server/routes/index.js",
         "core/petri-server/server.js",
@@ -6275,7 +6316,8 @@
         "frontend/src/App.tsx",
         "acceptance/block515-wakeup-trusted/**",
         "test/block515-wakeup-trusted.test.mjs",
-        ".agents/skills/petri-dev-infra/dev-verify/flows/ui724-wakeup-ui-live.cjs"
+        ".agents/skills/petri-dev-infra/dev-verify/flows/ui724-wakeup-ui-live.cjs",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/block256-automation.test.mjs",
@@ -6307,7 +6349,8 @@
         "frontend/src/components/workspace-panels/BottomTerminal.split.test.tsx",
         "frontend/src/hooks/useTerminalTabs.ts",
         "frontend/src/hooks/useTerminalTabs.test.ts",
-        "frontend/src/pages/project-workspace.module.css"
+        "frontend/src/pages/project-workspace.module.css",
+        "frontend/src/pages/project-workspace.parts/**"
       ],
       "tests": [
         "frontend/src/components/desktop/titlebar/TitleBarRightZone.toolMenu.test.tsx",
@@ -6365,7 +6408,8 @@
         "frontend/src/components/copilot/SimpleChat/SimpleChatMessageRow.tsx",
         "frontend/src/components/copilot/SimpleChat.tsx",
         "acceptance/block-92/size-baseline.json",
-        "test/block259-*.test.mjs"
+        "test/block259-*.test.mjs",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/block259-q9-rem-slice.test.mjs",
@@ -6450,10 +6494,10 @@
       "id": "block262-q4b-workflow-scripts",
       "note": "BLOCK-262 Q4b — 工作流脚本面：node:vm 沙箱（workflow-script/workflow-sandbox）+ runner/journal/resume（workflow-runner/workflow-journal）+ REST opt-in/dryRun/cancel（routes/ai-agent/workflow.js）；launchSubAgent 从 spawn-agent-tools 导出复用（agent() 唯一执行路径）。",
       "patterns": [
-        "core/petri-server/helpers/workflow-script.js",
-        "core/petri-server/helpers/workflow-sandbox.js",
-        "core/petri-server/helpers/workflow-runner.js",
-        "core/petri-server/helpers/workflow-journal.js",
+        "core/petri-server/helpers/automation/workflow-script.js",
+        "core/petri-server/helpers/automation/workflow-sandbox.js",
+        "core/petri-server/helpers/automation/workflow-runner.js",
+        "core/petri-server/helpers/automation/workflow-journal.js",
         "core/petri-server/routes/ai-agent/workflow.js",
         "core/petri-server/routes/ai-agent/index.js",
         "core/petri-server/agent-tools/spawn-agent-tools.js",
@@ -6495,8 +6539,8 @@
       "patterns": [
         "core/petri-server/routes/external-import.js",
         "core/petri-server/routes/app-activity.js",
-        "core/petri-server/helpers/assistant-suggestions.js",
-        "core/petri-server/helpers/model-access.js",
+        "core/petri-server/helpers/ui/assistant-suggestions.js",
+        "core/petri-server/helpers/model/model-access.js",
         "core/petri-server/helpers/browser-connector.js",
         "core/petri-server/routes/ai-agent/suggestions.js",
         "core/petri-server/routes/ai-settings-api.js",
@@ -6544,7 +6588,8 @@
         "frontend/src/components/copilot/SimpleChat/ModelChip.tsx",
         ".agents/skills/petri-dev-infra/dev-verify/flows/b266-composer-shrink.cjs",
         "scripts/block266-*.mjs",
-        "acceptance/block-266/**"
+        "acceptance/block-266/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/block264-external-import-apply.test.mjs",
@@ -6702,7 +6747,8 @@
         "frontend/src/components/annotations/AnnotationOverlay.module.css",
         "frontend/src/styles/theme-token-contract.test.ts",
         "acceptance/block-273/**",
-        "acceptance/tmp-block273-hover-probe/**"
+        "acceptance/tmp-block273-hover-probe/**",
+        "frontend/src/pages/project-workspace.parts/**"
       ],
       "tests": [
         "frontend/src/styles/theme-token-contract.test.ts"
@@ -6714,7 +6760,7 @@
       "note": "BLOCK-281 C-27 清偿：judge fit 量表拒绝读数口径（3/4 级含恰当拒绝条款 + 指令拒绝评分指引；行为级红绿=Jev cloud probe 同一拒绝 2.38→ESCALATE / 3.73→PASS）。",
       "patterns": [
         "test/block281-judge-refusal-scale.test.mjs",
-        "core/petri-server/helpers/judge-core.js"
+        "core/petri-server/helpers/decision/judge-core.js"
       ],
       "tests": [
         "test/block281-judge-refusal-scale.test.mjs",
@@ -7075,7 +7121,8 @@
       "patterns": [
         "scripts/block321b-send-stop-morph-live.cjs",
         "frontend/src/components/copilot/SimpleChat.tsx",
-        "acceptance/block-321b/**"
+        "acceptance/block-321b/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/block321b-send-stop-morph.test.mjs"
@@ -7147,8 +7194,8 @@
       "id": "ui638-viewer-open-leg",
       "note": "UI-638 点开腿两缺陷修复：model3d artifacts 投影补工作区读面 url（/api/workspaces/:projectId/file?path=，缺 url 时结果面回落 tools/file 必 404）+ Result Studio 3D viewer 宿主 absolute-fill（canvas 不再钉死 420、面板变矮不裁切）；红绿契约 + 实机 flow。加映：纯 spawn 流 dock 空壳（自动弹出即进编排图 + 标题按内容切换）+ /api/ai/chat 上游无响应兜底超时。 加映二：UI-301/385/501 代行验收（真实 spawn flow）+ dock 空壳修复。 加映三：识图默认 DeepSeek（模型档案 vision 能力 + 默认角色绑定 + 旧配置一次性迁移）。 加映四：embedding 换绑入口（向量模型角色 + 「向量」能力位）+ 1024 维闸门 + 知识空间可用性按角色绑定判定。",
       "patterns": [
-        "core/petri-server/helpers/model3d-artifact-projection.js",
-        "core/petri-server/helpers/model-timeout.js",
+        "core/petri-server/helpers/model3d/model3d-artifact-projection.js",
+        "core/petri-server/helpers/model/model-timeout.js",
         "core/petri-server/routes/ai-chat.js",
         "core/petri-server/packs/model3d/model3d-tools.js",
         "frontend/src/components/copilot/ToolActivityDock.tsx",
@@ -7168,16 +7215,17 @@
         "core/shared-backend/llm-providers/model-profile.js",
         "core/petri-server/helpers/ai-settings.js",
         "acceptance/ui638-vision-default/**",
-        "core/petri-server/helpers/embedding-dim-guard.js",
-        "core/petri-server/helpers/embedding-availability.js",
-        "core/petri-server/helpers/memory-vectors.js",
+        "core/petri-server/helpers/memory/embedding-dim-guard.js",
+        "core/petri-server/helpers/memory/embedding-availability.js",
+        "core/petri-server/helpers/memory/memory-vectors.js",
         "core/petri-server/routes/knowledge.js",
         "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/EmbeddingRoleBinding.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/EmbeddingRoleBinding.test.tsx",
         "frontend/src/components/desktop/desktop.css",
         "frontend/src/components/workspace-panels/KnowledgeSpacePanel.tsx",
-        "frontend/src/components/copilot/SimpleChat.tsx"
+        "frontend/src/components/copilot/SimpleChat.tsx",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/ui638-model3d-artifact-url.test.mjs",
@@ -7239,10 +7287,10 @@
       "id": "block322-p4-p6",
       "note": "BLOCK-322 P4-P6：BOM/公差/线稿/资产入链与库/FBX-USDZ/几何差值/分享包；定向测试与实机证据。",
       "patterns": [
-        "core/petri-server/helpers/model3d-bom.js",
-        "core/petri-server/helpers/model3d-assets.js",
-        "core/petri-server/helpers/model3d-geometry-compare.js",
-        "core/petri-server/helpers/model3d-share-package.js",
+        "core/petri-server/helpers/model3d/model3d-bom.js",
+        "core/petri-server/helpers/model3d/model3d-assets.js",
+        "core/petri-server/helpers/model3d/model3d-geometry-compare.js",
+        "core/petri-server/helpers/model3d/model3d-share-package.js",
         "scripts/block322-p4-p6-live.mjs",
         ".agents/skills/petri-dev-infra/dev-verify/flows/block322-p6-geometry-compare-live.cjs",
         "test/block322-p4-bom.test.mjs",
@@ -7257,13 +7305,13 @@
         "test/fixtures/model3d/**",
         "acceptance/block-322-ruling01/**",
         "acceptance/block-322-ruling04/**",
-        "core/petri-server/helpers/model3d-cad-drawing.js",
+        "core/petri-server/helpers/model3d/model3d-cad-drawing.js",
         "test/block322-p4-cad-routes.test.mjs",
         "test/block322-mesh-format-single-source.test.mjs",
         "frontend/src/lib/meshAssets.ts",
         "frontend/src/lib/sceneEditClient.ts",
         ".agents/skills/petri-dev-infra/dev-verify/flows/block322-ruling01-cad-ui-live.cjs",
-        "core/petri-server/helpers/model3d-generation-provider.js",
+        "core/petri-server/helpers/model3d/model3d-generation-provider.js",
         "test/block322-p5-generation.test.mjs",
         "frontend/src/components/work-surface/Model3DGenerateDialog.tsx",
         "frontend/src/components/work-surface/Model3DGenerateDialog.module.css",
@@ -7327,11 +7375,11 @@
       "id": "block323-progressive-autonomy",
       "note": "BLOCK-323 放权坡道：observe/allow 档 + policy_observations 存储 + 复盘面 + 通知桥；契约测 + 审批/规则族回归。",
       "patterns": [
-        "core/petri-server/helpers/policy-observation-store.js",
+        "core/petri-server/helpers/approval/policy-observation-store.js",
         "core/petri-server/agent-tools/agent-tool-policy.js",
         "core/petri-server/agent-tools/agent-tool-interceptor.js",
         "core/petri-server/helpers/agent-user-rules.js",
-        "core/petri-server/helpers/tool-approval-policy.js",
+        "core/petri-server/helpers/approval/tool-approval-policy.js",
         "core/petri-server/routes/ai-settings-api.js",
         "core/packages/shared-config/config-schema.js",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/AgentRulesPanel.tsx",
@@ -7359,7 +7407,7 @@
       "id": "block324-reason-taxonomy",
       "note": "BLOCK-324 统一原因码 taxonomy：封闭注册表 + 渲染器 + 源码扫描机械锁；改动落点连契约测与治理邻域。",
       "patterns": [
-        "core/petri-server/helpers/reason-codes.js",
+        "core/petri-server/helpers/decision/reason-codes.js",
         "core/petri-server/agent-tools/agent-tool-policy.js",
         "core/petri-server/agent-tools/agent-tool-interceptor.js",
         "core/petri-server/routes/ai-settings-api.js"
@@ -7412,7 +7460,7 @@
       "id": "block328-early-loop-guard",
       "note": "BLOCK-328 加载期守卫 + initSchema busy 重试；改动落点连契约测与 326 启动邻域。",
       "patterns": [
-        "core/petri-server/helpers/early-loop-guard.js",
+        "core/petri-server/helpers/runtime/early-loop-guard.js",
         "core/petri-server/db/schema.js",
         "core/petri-server/db/connection.js",
         "core/petri-server/server.js"
@@ -7427,7 +7475,7 @@
       "id": "block329-ffmpeg-turntable",
       "note": "BLOCK-329 转盘 mp4 外部 ffmpeg 合成回退：回退 helper + provider 接线 + 实机 flow（三档判据）；改动落点连转盘契约测。",
       "patterns": [
-        "core/petri-server/helpers/ffmpeg-turntable.js",
+        "core/petri-server/helpers/media/ffmpeg-turntable.js",
         "core/petri-server/helpers/blender-provider.js",
         "resources/model3d/blender_scene.py",
         ".agents/skills/petri-dev-infra/dev-verify/flows/block322-p2-04-turntable-live.cjs",
@@ -7544,11 +7592,11 @@
         "core/shared-backend/governance/**",
         "resources/governance-packs/**",
         "acceptance/block-337/**",
-        "core/petri-server/helpers/session-workspace.js",
+        "core/petri-server/helpers/agent/session-workspace.js",
         "core/petri-server/helpers/closeout-host.js",
         "core/petri-server/helpers/parallel-contract.js",
-        "core/petri-server/helpers/workflow-runner.js",
-        "core/petri-server/helpers/policy-observation-store.js",
+        "core/petri-server/helpers/automation/workflow-runner.js",
+        "core/petri-server/helpers/approval/policy-observation-store.js",
         "core/petri-server/helpers/system-prompt.js",
         "core/petri-server/agent-runner.js",
         "core/petri-server/routes/ai-chat.js",
@@ -7589,20 +7637,21 @@
       "id": "block335-self-optimization-loop",
       "note": "BLOCK-335 任务推进闭环：P0 判据驱动驾驶员（loop-decision 纯函数 + loop-orchestrator 验证器投票 + spawn verify spec）+ P1 基座（verify-host/checkpoint-host 宿主 + checkpoint 薄 REST + workflow verify/checkpoint 原语）+ P2 闭环脚本（resources/workflows/self-optimize.mjs）。改任一登记源即跑本包契约 + loop/contract/checkpoint/workflow 邻域。",
       "patterns": [
-        "core/petri-server/helpers/loop-decision.js",
-        "core/petri-server/helpers/verify-host.js",
-        "core/petri-server/helpers/checkpoint-host.js",
+        "core/petri-server/helpers/decision/loop-decision.js",
+        "core/petri-server/helpers/devtools/verify-host.js",
+        "core/petri-server/helpers/devtools/checkpoint-host.js",
         "core/petri-server/loop-orchestrator.js",
         "core/petri-server/agent-runner.js",
         "core/petri-server/agent-tools/spawn-agent-tools.js",
         "core/petri-server/api-data.js",
         "core/shared-backend/loop-contract.js",
         "core/shared-backend/workspace-checkpoint.js",
-        "core/petri-server/helpers/workflow-runner.js",
+        "core/petri-server/helpers/automation/workflow-runner.js",
         "resources/workflows/**",
         "scripts/block335-self-optimize-live.mjs",
         "acceptance/block-335/**",
-        "docs/block-335-self-optimization-loop-plan.md"
+        "docs/block-335-self-optimization-loop-plan.md",
+        "core/petri-server/helpers/loop-orchestrator/**"
       ],
       "tests": [
         "test/block335-self-optimization.test.mjs",
@@ -7623,7 +7672,7 @@
       "id": "block340-video-input-plane",
       "note": "BLOCK-340 视频输入面：video-frames 抽帧 helper（ffmpeg 复用 329 模式）+ read_video 工具（registry/tool-defs/tool-metadata）+ 附件面 video 门控（attachments.ts）。改任一登记源即跑本包契约 + 附件门控测试。",
       "patterns": [
-        "core/petri-server/helpers/video-frames.js",
+        "core/petri-server/helpers/media/video-frames.js",
         "core/petri-server/agent-tools/vision-tools.js",
         "core/petri-server/agent-tools/registry.js",
         "core/petri-server/agent-tools/tool-metadata.js",
@@ -7645,9 +7694,9 @@
       "id": "block341-game-engine-bridge",
       "note": "BLOCK-341 引擎桥：godot-provider 探针 + godot-tools（godotRun/scene_apply 白名单）+ godot-tools agent 工具 + model3d-blend-ops（.blend 白名单操作）。改任一登记源即跑本包契约 + 工具注册邻域。",
       "patterns": [
-        "core/petri-server/helpers/godot-provider.js",
-        "core/petri-server/helpers/godot-tools.js",
-        "core/petri-server/helpers/model3d-blend-ops.js",
+        "core/petri-server/helpers/godot/godot-provider.js",
+        "core/petri-server/helpers/godot/godot-tools.js",
+        "core/petri-server/helpers/model3d/model3d-blend-ops.js",
         "core/petri-server/packs/godot/godot-tools.js",
         "core/petri-server/packs/godot/tool-defs.js",
         "core/petri-server/packs/model3d/tool-defs.js",
@@ -7878,7 +7927,7 @@
         "src/mcp-server.js",
         "core/petri-server/routes/tools-platform.js",
         "core/petri-server/helpers/tools-assets.js",
-        "core/petri-server/helpers/reason-codes.js",
+        "core/petri-server/helpers/decision/reason-codes.js",
         "frontend/src/lib/browser-url.ts",
         "frontend/src/lib/projectionDataBridges.ts",
         "frontend/src/components/result-studio/viewerRegistry.ts"
@@ -8066,7 +8115,8 @@
         "frontend/src/components/copilot/SimpleChat/activeRunWindow.ts",
         "frontend/src/components/copilot/SimpleChat/modelConfigAndCollapse.test.tsx",
         "frontend/src/components/copilot/SimpleChat/SimpleChatMessageRow.tsx",
-        "frontend/src/components/copilot/SimpleChat.tsx"
+        "frontend/src/components/copilot/SimpleChat.tsx",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "frontend/src/components/copilot/SimpleChat/modelConfigAndCollapse.test.tsx"
@@ -8322,7 +8372,8 @@
         "scripts/post-s7-deferred-triage.mjs",
         "scripts/post-s7-cold-start-x5.cjs",
         "scripts/post-s7-cdp-event-projection.cjs",
-        "src/ipc/startup-timeline.js"
+        "src/ipc/startup-timeline.js",
+        "frontend/src/pages/project-workspace.parts/**"
       ],
       "tests": [
         "test/post-s7-h10-b05-cascade.test.mjs",
@@ -8375,13 +8426,13 @@
         "core/petri-server/agent-tools/tool-capability.js",
         "core/petri-server/agent-tools/long-task-observability.js",
         "core/petri-server/agent-tools/security-boundaries.js",
-        "core/petri-server/helpers/ddl-migrate.js",
+        "core/petri-server/helpers/storage/ddl-migrate.js",
         "core/petri-server/bootstrap.js",
         "test/m6a-*",
         "docs/block-434-*",
         "docs/block-435-*",
-        "core/petri-server/helpers/drag-source-roots.js",
-        "core/petri-server/helpers/content-type.js",
+        "core/petri-server/helpers/ui/drag-source-roots.js",
+        "core/petri-server/helpers/web/content-type.js",
         "src/main/subframe-navigation.js",
         "src/main/security-hardening.js",
         "scripts/build-packaged-isolated.sh",
@@ -8625,7 +8676,7 @@
         "frontend/src/components/copilot/SimpleChat/PromptEnhanceControls.tsx",
         "frontend/src/components/copilot/SimpleChat/PromptEnhanceControls.test.tsx",
         "frontend/src/lib/promptEnhanceClient.ts",
-        "core/petri-server/helpers/task-spec.js",
+        "core/petri-server/helpers/task/task-spec.js",
         "core/petri-server/routes/ai-agent/suggestions.js",
         "test/next03-task-spec.test.mjs",
         "acceptance/ui-633-add1/**"
@@ -8648,7 +8699,8 @@
       "patterns": [
         "frontend/src/components/copilot/SimpleChat.tsx",
         "test/ui-access-mode-menu.test.mjs",
-        "acceptance/ui-303-add1/**"
+        "acceptance/ui-303-add1/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/ui-access-mode-menu.test.mjs",
@@ -8676,7 +8728,8 @@
         "test/thinking-level.test.mjs",
         "acceptance/ui-707-add1/**",
         "acceptance/ui-707-interaction/**",
-        "acceptance/ui-707-positioning/**"
+        "acceptance/ui-707-positioning/**",
+        "frontend/src/components/copilot/simple-chat.parts/**"
       ],
       "tests": [
         "frontend/src/components/copilot/SimpleChat/modelConfigAndCollapse.test.tsx",
@@ -8698,7 +8751,8 @@
         "frontend/src/components/copilot/SimpleChat/ModelChip.tsx",
         "frontend/src/components/copilot/SimpleChat/ModelChip.test.tsx",
         "frontend/src/components/copilot/simple-chat.css",
-        "acceptance/ui-538-add1/**"
+        "acceptance/ui-538-add1/**",
+        "frontend/src/components/copilot/simple-chat.parts/**"
       ],
       "tests": [
         "frontend/src/components/copilot/SimpleChat/ModelChip.test.tsx",
@@ -8714,7 +8768,7 @@
       "id": "block458-model-capability-probe",
       "note": "BLOCK-458 模型思考能力一键探测：后端轻量 chat 请求+三态判定，设置页按钮写入显式能力位；无证据不写 false。证据 acceptance/block-458/**。",
       "patterns": [
-        "core/petri-server/helpers/model-capability-probe.js",
+        "core/petri-server/helpers/model/model-capability-probe.js",
         "core/petri-server/routes/ai-agent/capabilities.js",
         "core/petri-server/routes/ai-agent/index.js",
         "frontend/src/lib/modelCapabilityProbeClient.ts",
@@ -8866,7 +8920,8 @@
         "frontend/src/pages/project-workspace.module.css",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/Federation.tsx",
         "scripts/lib/v234-scorecard.mjs",
-        "acceptance/v234-layer-detail/**"
+        "acceptance/v234-layer-detail/**",
+        "frontend/src/pages/project-workspace.parts/**"
       ],
       "tests": [
         "frontend/src/styles/VisualLayerDiscipline.test.ts"
@@ -9002,7 +9057,9 @@
         "frontend/src/components/copilot/simple-chat.css",
         "frontend/src/components/desktop/desktop.css",
         "frontend/src/pages/extensions/styles.module.css",
-        "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.css"
+        "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.css",
+        "frontend/src/pages/project-workspace.parts/**",
+        "frontend/src/components/copilot/simple-chat.parts/**"
       ],
       "tests": [
         "frontend/src/styles/AccentScarcity.test.ts",
@@ -9135,7 +9192,7 @@
       "note": "BLOCK-460 3D P1 首包：SceneSpec v1 additive joints 校验 + sand3d GLB 归一器 + sand3d-runner sidecar + model3d-authoring 产品 Skill；改这些面必跑两条契约测试与 skills:check。 证据目录 acceptance/block460/** 同规则认领。",
       "patterns": [
         "core/petri-server/helpers/scene3d.js",
-        "core/petri-server/helpers/scene3d-import.js",
+        "core/petri-server/helpers/model3d/scene3d-import.js",
         "sidecars/sand3d-runner/**",
         "resources/skills/model3d-authoring/**",
         "acceptance/block460/**"
@@ -9394,7 +9451,7 @@
       "id": "block482-c55-video-p0",
       "note": "BLOCK-482 / C-55 VIDEO-P0 科普视频最小成片闭环：VideoProjectSpec 数据模型 + compose_video 通用合成窄口（复用 ffmpeg 6.1.1/DeepSeek TTS，零新依赖）+ 真实 3 镜头短视频（旁白/烧录字幕/讲稿/来源/QA/manifest 全链 sha256+血缘）。改 helper/tool/工具注册面或证据即跑本包 HK-01 契约 + 注册契约测试。证据 acceptance/block482-c55-video-p0/**。",
       "patterns": [
-        "core/petri-server/helpers/video-compose.js",
+        "core/petri-server/helpers/media/video-compose.js",
         "core/petri-server/packs/media/video-tools.js",
         "core/petri-server/agent-tools/tool-defs/browser.js",
         "core/petri-server/agent-tools/registry.js",
@@ -9520,7 +9577,7 @@
       "note": "BLOCK-497 MIGRATION-IDEMPOTENT：自愈补列收窄版记账（ensureProjectWorktreeColumn 补列+仅 MAX(version)===20 记账 v21 同事务）；证据变更选本包契约测试重跑（HK-01）+block336 worktree 邻域。",
       "patterns": [
         "test/block497-migration-idempotent-selfheal.test.mjs",
-        "core/petri-server/helpers/project-worktree.js",
+        "core/petri-server/helpers/git/project-worktree.js",
         "docs/block497-migration-idempotent-plan.md",
         "acceptance/block497-migration-idempotent/**"
       ],
@@ -9668,14 +9725,15 @@
       "id": "evo1-observe-wiring",
       "note": "EVO-1 Observe 接线：incident-log 写入咽喉（fail-soft + 内存失败计数 + error-log append）+ 5 类 catch 点旁路（fatal/tool_failure/sse_reason/stall/reject）。证据=acceptance/evo-1/**。零新依赖/纯本地零外发。",
       "patterns": [
-        "core/petri-server/helpers/incident-log.js",
+        "core/petri-server/helpers/observability/incident-log.js",
         "core/petri-server/loop-orchestrator.js",
         "core/petri-server/agent-tools/tool-execution.js",
         "core/petri-server/routes/ai-agent/events.js",
         "core/petri-server/helpers/system-prompt.js",
         "test/evo1-observe-wiring.test.mjs",
         "test/loop-orchestrator-subdomains.test.mjs",
-        "acceptance/evo-1/**"
+        "acceptance/evo-1/**",
+        "core/petri-server/helpers/loop-orchestrator/**"
       ],
       "tests": [
         "test/evo1-observe-wiring.test.mjs",
@@ -9691,8 +9749,8 @@
       "patterns": [
         "src/migrations/024_lessons.sql",
         "core/shared-backend/lesson-distiller.js",
-        "core/petri-server/helpers/lesson-store.js",
-        "core/petri-server/helpers/lesson-render.js",
+        "core/petri-server/helpers/learning/lesson-store.js",
+        "core/petri-server/helpers/learning/lesson-render.js",
         "core/petri-server/agent-tools/tool-defs.js",
         "core/petri-server/agent-tools/registry.js",
         "core/petri-server/helpers/system-prompt.js",
@@ -9714,8 +9772,8 @@
       "note": "EVO-3 Verify：lesson 前后频率曲线纯函数(降留/平降级/升回滚)+lesson-store verifyLessonFrequency/rollbackLesson+LEARNINGS.md 标记段投影+真实 BLOCK-510 错误闭环回放+证据 UI 只读 IPC+面板(零代签)。证据=acceptance/evo-3/**。纯本地零外发/红线 fail-closed/观感零代签。",
       "patterns": [
         "core/shared-backend/lesson-frequency.js",
-        "core/petri-server/helpers/lesson-store.js",
-        "core/petri-server/helpers/lesson-markdown-projection.js",
+        "core/petri-server/helpers/learning/lesson-store.js",
+        "core/petri-server/helpers/learning/lesson-markdown-projection.js",
         "src/ipc/channels.js",
         "src/preload.js",
         "frontend/src/lib/electron.d.ts",
@@ -9737,7 +9795,7 @@
       "id": "a3-d1-lesson-injection-guard",
       "note": "A3-D1 注入边界 frequency_rebound 事前机械门：lesson-injection-guard 纯函数（仅 rollback 剔除、verdict 随行留痕）+ agent-runner 注入前接线。degrade 不冻、不改 DB status、无 MD 回读与记忆门、红线表不变、零新依赖。证据=acceptance/harness-invisible-issues/A3-D1-EVIDENCE.md。HK-01 红绿先行。",
       "patterns": [
-        "core/petri-server/helpers/lesson-injection-guard.js",
+        "core/petri-server/helpers/learning/lesson-injection-guard.js",
         "core/petri-server/agent-runner.js",
         "test/a3-d1-lesson-injection-guard.test.mjs",
         "acceptance/harness-invisible-issues/A3-D1-EVIDENCE.md"
@@ -9896,7 +9954,7 @@
       "id": "qoder-yellow9-a2-explanation",
       "note": "2026-11-23 三类并档：QODER-YELLOW9-REOPEN 立项评审稿 + A2 P1 审批意图解释模型辅助。HK-01/邻域契约与 acceptance 证据由本规则认领；零新依赖（复用 callModelTask role=explanation）。",
       "patterns": [
-        "core/petri-server/helpers/approval-explanation.js",
+        "core/petri-server/helpers/approval/approval-explanation.js",
         "core/petri-server/routes/ai-agent/task-actions.js",
         "frontend/src/components/copilot/SimpleChat/GuardAckCard.tsx",
         "frontend/src/components/copilot/SimpleChat/GuardAckCard.test.tsx",
@@ -9911,7 +9969,7 @@
         "acceptance/qoder-yellow9-review/**",
         "acceptance/three-batch-launch/**",
         "acceptance/a2-approval-explanation/**",
-        "core/petri-server/helpers/notebook-edit.js",
+        "core/petri-server/helpers/tools/notebook-edit.js",
         "core/petri-server/agent-tools/notebook-tools.js",
         "core/petri-server/agent-tools/tool-defs/notebook.js",
         "test/qoder-e12-notebook-edit.test.mjs",
@@ -9947,7 +10005,9 @@
         "core/petri-server/routes/plugin-lifecycle-audit.js",
         "test/qoder-l6-write-route.test.mjs",
         "test/qoder-l6-audit-route.e2e.test.mjs",
-        "acceptance/qoder-final-sweep/**"
+        "acceptance/qoder-final-sweep/**",
+        "frontend/src/components/copilot/simple-chat.parts/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/qoder-a2-approval-explanation.test.mjs",
@@ -10006,11 +10066,11 @@
       "id": "block519-local-asr",
       "note": "BLOCK-519 SenseVoice 本地 ASR 阶段一：模型管理/native worker/provider 链/设置面与验收证据的机械认领（W5a 新增测试必须挂规则 + test-affected 对 acceptance/<dir>/evidence.json 全映射；只做映射不冒充验证）。",
       "patterns": [
-        "core/petri-server/helpers/local-asr-model.js",
-        "core/petri-server/helpers/local-asr.js",
-        "core/petri-server/helpers/local-asr-worker.js",
-        "core/petri-server/helpers/asr-provider.js",
-        "core/petri-server/helpers/speech-config.js",
+        "core/petri-server/helpers/media/local-asr-model.js",
+        "core/petri-server/helpers/media/local-asr.js",
+        "core/petri-server/helpers/media/local-asr-worker.js",
+        "core/petri-server/helpers/media/asr-provider.js",
+        "core/petri-server/helpers/media/speech-config.js",
         "core/petri-server/packs/media/speech-tools.js",
         "acceptance/voice-local-stage1/**"
       ],
@@ -10062,7 +10122,8 @@
         "core/petri-server/routes/ai-chat.js",
         "core/petri-server/server.js",
         "acceptance/harness-observability/**",
-        "scripts/gate-lock-integrity.mjs"
+        "scripts/gate-lock-integrity.mjs",
+        "core/petri-server/helpers/tools-executor/**"
       ],
       "tests": [
         "test/block520-p0-observability.test.mjs",
@@ -10117,7 +10178,8 @@
         "core/petri-server/agent-runner.js",
         "core/petri-server/agent-tools/spawn-agent-tools.js",
         "src/main.js",
-        "acceptance/harness-observability/**"
+        "acceptance/harness-observability/**",
+        "core/petri-server/helpers/loop-orchestrator/**"
       ],
       "tests": [
         "test/block520-p2-control.test.mjs"
@@ -10133,7 +10195,8 @@
         "core/petri-server/conversation-adapter.js",
         "test/silent-catch-baseline.json",
         "test/a1-silent-error-grading.test.mjs",
-        "acceptance/harness-invisible-issues/**"
+        "acceptance/harness-invisible-issues/**",
+        "core/petri-server/helpers/tools-executor/**"
       ],
       "tests": [
         "test/a1-silent-error-grading.test.mjs",
@@ -10148,12 +10211,13 @@
       "id": "block519-stage2-composer-mic",
       "note": "BLOCK-519 阶段二 composer 麦克风入口（2026-11-25）：转写 helper/REST 口/前端 hook+按钮/接 SimpleChat。whisper 并列依赖真值偏差与四问见 acceptance/voice-local-stage2/。HK-01 红绿先行。",
       "patterns": [
-        "core/petri-server/helpers/composer-mic-transcribe.js",
+        "core/petri-server/helpers/media/composer-mic-transcribe.js",
         "core/petri-server/routes/runtime-config.js",
         "frontend/src/components/copilot/SimpleChat/useComposerMic.ts",
         "frontend/src/components/copilot/SimpleChat/ComposerMicButton.tsx",
         "frontend/src/components/copilot/SimpleChat.tsx",
-        "acceptance/voice-local-stage2/**"
+        "acceptance/voice-local-stage2/**",
+        "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
         "test/block519-stage2-composer-mic.test.mjs"
@@ -10163,11 +10227,11 @@
       "id": "block519-stage2-whisper",
       "note": "BLOCK-519 阶段二 whisper 并列（owner 裁决 msg_0077c4847060，@fugood/whisper.node@1.0.13 第2新依赖）：独立模型管理/native worker 隔离/engine 分派（回退链零变化）/设置面二选一下载。",
       "patterns": [
-        "core/petri-server/helpers/whisper-model.js",
-        "core/petri-server/helpers/whisper-asr.js",
-        "core/petri-server/helpers/whisper-asr-worker.js",
-        "core/petri-server/helpers/local-asr.js",
-        "core/petri-server/helpers/asr-provider.js",
+        "core/petri-server/helpers/media/whisper-model.js",
+        "core/petri-server/helpers/media/whisper-asr.js",
+        "core/petri-server/helpers/media/whisper-asr-worker.js",
+        "core/petri-server/helpers/media/local-asr.js",
+        "core/petri-server/helpers/media/asr-provider.js",
         "core/petri-server/routes/runtime-config.js",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/ChannelPreferencePanel.tsx",
         "package.json",
@@ -10238,7 +10302,7 @@
       "id": "block520-a-supervisor-l2",
       "note": "BLOCK-520 A-会话级外部监督器直达 L2（owner 口令 msg_7cf0a3957a41）：身份+豁免+fail-safe、L2 resume 续跑、风暴熔断、L3 挂账。",
       "patterns": [
-        "core/petri-server/helpers/external-supervisor-controller.js",
+        "core/petri-server/helpers/runtime/external-supervisor-controller.js",
         "test/block520-a-supervisor-l2.test.mjs"
       ],
       "tests": [
@@ -10283,7 +10347,7 @@
       "patterns": [
         "core/petri-server/packs/media/generate-tools.js",
         "core/petri-server/agent-tools/agent-loop-control.js",
-        "core/petri-server/helpers/provider-tool-names.js",
+        "core/petri-server/helpers/agent/provider-tool-names.js",
         "core/petri-server/packs/media/tool-defs.js",
         "core/petri-server/agent-tools/tool-metadata.js",
         "core/petri-server/agent-tools/tool-events.js",
@@ -10295,9 +10359,9 @@
         "core/petri-server/routes/generated-file.js",
         "core/shared-backend/generated-artifact-path.js",
         "src/migrations/026_workbench.sql",
-        "core/petri-server/helpers/workbench-state-machine.js",
-        "core/petri-server/helpers/workbench-isolation.js",
-        "core/petri-server/helpers/workbench-docs.js",
+        "core/petri-server/helpers/workbench/workbench-state-machine.js",
+        "core/petri-server/helpers/workbench/workbench-isolation.js",
+        "core/petri-server/helpers/workbench/workbench-docs.js",
         "core/petri-server/helpers/ai-usage.js",
         "core/petri-server/routes/ai-misc.js",
         "frontend/src/components/work-surface/WorkbenchMetricsCard.tsx",
@@ -10323,15 +10387,15 @@
         "src/ipc/file-dialog.js",
         "test/item85-video-open-path.test.mjs",
         "frontend/src/lib/conversationSelection.ts",
-        "core/petri-server/helpers/workbench-interaction.js",
-        "core/petri-server/helpers/workbench-writeback.js",
-        "core/petri-server/helpers/workbench-change-order.js",
-        "core/petri-server/helpers/workbench-queue.js",
+        "core/petri-server/helpers/workbench/workbench-interaction.js",
+        "core/petri-server/helpers/workbench/workbench-writeback.js",
+        "core/petri-server/helpers/workbench/workbench-change-order.js",
+        "core/petri-server/helpers/workbench/workbench-queue.js",
         "frontend/src/components/work-surface/WorkbenchOverviewSurface.tsx",
         "frontend/src/components/workspace-panels/WorkbenchApprovalCard.tsx",
         "frontend/src/components/workspace-panels/WorkbenchFlagGate.tsx",
         "frontend/src/lib/generatedArtifactGroups.ts",
-        "core/petri-server/helpers/model3d-fallback.js",
+        "core/petri-server/helpers/model3d/model3d-fallback.js",
         "frontend/src/components/copilot/SimpleChat/Model3DFallbackDialog.tsx",
         "frontend/src/components/copilot/ChatArtifactGridCard.tsx"
       ],
@@ -10410,9 +10474,9 @@
       "patterns": [
         "scripts/verify-clean.mjs",
         "core/petri-server/helpers/kernel-registry.js",
-        "core/petri-server/helpers/permissions-contract.js",
-        "core/petri-server/helpers/permissions.js",
-        "core/petri-server/helpers/guest-permissions.js",
+        "core/petri-server/helpers/approval/permissions-contract.js",
+        "core/petri-server/helpers/approval/permissions.js",
+        "core/petri-server/helpers/approval/guest-permissions.js",
         "core/petri-server/helpers/automation-store.js",
         "core/petri-server/agent-tools/tool-defs.js",
         "core/petri-server/agent-tools/index.js",
@@ -10782,7 +10846,7 @@
       "patterns": [
         "core/shared-backend/keychain-crypto-bridge.js",
         "core/shared-backend/child-env-sanitizer.js",
-        "core/petri-server/helpers/mcp-env-crypto.js",
+        "core/petri-server/helpers/approval/mcp-env-crypto.js",
         "src/main/backend-proc-manager.js"
       ],
       "tests": [
@@ -10808,7 +10872,7 @@
         "core/shared-backend/db-connection-policy.js",
         "core/petri-server/db/connection.js",
         "src/database/_db-singleton.js",
-        "core/petri-server/helpers/memory-lifecycle.js",
+        "core/petri-server/helpers/memory/memory-lifecycle.js",
         "src/main/backend-proc-manager.js",
         "src/ipc/diagnostic.js"
       ],
@@ -10871,7 +10935,8 @@
         "core/petri-server/loop-orchestrator.js",
         "core/petri-server/agent-tools/index.js",
         ".dependency-cruiser.cjs",
-        "test/w10-01-pack-boundary.test.mjs"
+        "test/w10-01-pack-boundary.test.mjs",
+        "core/petri-server/helpers/loop-orchestrator/**"
       ],
       "tests": [
         "test/w10-01-pack-boundary.test.mjs",
@@ -10896,7 +10961,8 @@
       "note": "W11-02/UI-727 偏好预审闭环（owner 2026-12-10「按照你的建议推进下去」采纳推荐候选「统一 token 环、chrome 区提亮变体豁免」）：composer 十交互件键盘焦点环收编 2px accent token 环。accent 棘轮 19→20 重锚留因（focus/键盘可达五类合法语义）。判据=test/w11-02-composer-focus-ring-contract.test.mjs；实机复验证据落 acceptance/w11/（归 w11-test-infra-viewport 规则既有覆盖）。",
       "patterns": [
         "frontend/src/components/copilot/simple-chat.css",
-        "test/w11-02-composer-focus-ring-contract.test.mjs"
+        "test/w11-02-composer-focus-ring-contract.test.mjs",
+        "frontend/src/components/copilot/simple-chat.parts/**"
       ],
       "tests": [
         "test/w11-02-composer-focus-ring-contract.test.mjs",
@@ -10952,6 +11018,25 @@
       ],
       "tests": [
         "test/upg-p0-03-asset-slimming.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
+    },
+    {
+      "id": "upg-p0-04-code-entropy",
+      "note": "UPG-P0-04 代码减熵：5 个巨型文件拆分（helpers 域化 232→60 + std 收编、tools-executor/loop-orchestrator/SimpleChat/CSS 分卷）、工具契约分层标注与删除候选证据（不代删）、过时依赖只读评估清单；证据落 acceptance/upgrade-2026-12-14/UPG-P0-04-*。",
+      "patterns": [
+        "scripts/tool-contract-triage.mjs",
+        "scripts/lib/css-logical-read.mjs",
+        "test/upg-p0-04-code-entropy.test.mjs",
+        "core/petri-server/agent-tools/tool-surface-tiers.js",
+        "frontend/src/styles/cssLogicalRead.ts",
+        "acceptance/upgrade-2026-12-14/UPG-P0-04-*"
+      ],
+      "tests": [
+        "test/upg-p0-04-code-entropy.test.mjs"
       ],
       "commands": [
         "docs-check"

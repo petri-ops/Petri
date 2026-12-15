@@ -28,7 +28,7 @@ const { createRuntimeResourceSnapshot } = require('../../../shared-backend/runti
 const {
   buildRemoteSnapshot,
   createRemoteSnapshotCache,
-} = require('../../helpers/remote-resource-snapshot');
+} = require('../../helpers/remote-execution/remote-resource-snapshot');
 const {
   authorizeAndResolveOptions,
   boolQuery,

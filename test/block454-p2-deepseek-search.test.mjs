@@ -19,7 +19,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { searchWeb, SEARCH_PROVIDERS } = require('../core/petri-server/helpers/web-search-provider.js');
+const { searchWeb, SEARCH_PROVIDERS } = require('../core/petri-server/helpers/web/web-search-provider.js');
 
 const DEEPSEEK_ENDPOINT = 'https://api.deepseek.com/v1/tools/search';
 

@@ -19,7 +19,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = fs.readFileSync(path.join(ROOT, 'frontend/src/components/copilot/SimpleChat.tsx'), 'utf8');
+const SRC = fs.readFileSync(path.join(ROOT, 'frontend/src/components/copilot/SimpleChat/SimpleChatComposer.tsx'), 'utf8');
 
 test('UI-628 发送/停止不并存：Stop 渲染条件含「流式中且输入为空」（单钮形态）', () => {
   // 旧形态：{streaming && (<button ... data-testid="chat-stop">)}——Stop 与 Send 并存。

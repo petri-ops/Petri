@@ -27,7 +27,7 @@ const {
   appendWorkflowRecoveryAudit,
   createRecoveryConfirmationStore,
   validateWorkflowRecoveryAction,
-} = require('../../helpers/harness-workflow-recovery');
+} = require('../../helpers/automation/harness-workflow-recovery');
 const { reconcileToolJobArtifacts } = require('../tools-metadata');
 const {
   userId,

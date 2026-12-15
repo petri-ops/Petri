@@ -1,0 +1,668 @@
+/* ============================================================
+   Error Banner — user-friendly error display
+   ============================================================ */
+.sc-error-banner {
+  margin-top: 10px;
+  padding: 10px var(--petri-space-4);
+  border-radius: var(--petri-radius-lg);
+  font-size: var(--petri-font-size-body);
+}
+
+.sc-error-banner.sc-error-error {
+  background: var(--petri-status-error-bg, #fef2f2);
+  border: 1px solid var(--petri-status-error-border, #fecaca);
+  color: var(--petri-status-error-fg, #dc2626);
+}
+
+[data-theme='dark'] .sc-error-banner.sc-error-error {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(248, 113, 113, 0.32);
+  color: var(--petri-status-error-fg, #f87171);
+}
+
+.sc-error-banner.sc-error-warning {
+  background: var(--petri-status-warning-bg, #fef3c7);
+  border: 1px solid var(--petri-status-warning-border, #fbbf24);
+  color: var(--petri-status-warning-fg, #b45309);
+}
+
+[data-theme='dark'] .sc-error-banner.sc-error-warning {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(251, 191, 36, 0.3);
+  color: var(--petri-status-warning-fg, #fbbf24);
+}
+
+.sc-error-banner.sc-error-info {
+  background: var(--petri-accent-bg, #f0fdfa);
+  border: 1px solid var(--petri-accent-border, rgba(13, 148, 136, 0.4));
+  color: var(--petri-accent, #0d9488);
+}
+
+[data-theme='dark'] .sc-error-banner.sc-error-info {
+  background: rgba(45, 212, 191, 0.1);
+  border-color: rgba(45, 212, 191, 0.3);
+  color: var(--petri-accent, #2dd4bf);
+}
+
+.sc-error-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--petri-space-3);
+}
+
+.sc-error-header > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.sc-error-message {
+  flex: 1;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.sc-error-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  margin-top: var(--petri-space-3);
+  padding: var(--petri-space-1) var(--petri-space-3);
+  border: 0;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  font-weight: 500;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity var(--petri-duration-fast) ease;
+}
+
+.sc-error-toggle:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='dark'] .sc-error-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sc-error-details {
+  margin-top: var(--petri-space-2);
+}
+
+/* ===========================================================================
+ * BLOCK-38 P2 / UI-275 — 「继续执行」入口 + 中断恢复确认弹层
+ * =========================================================================== */
+
+.sc-resume-wrap {
+  position: relative;
+  margin-top: var(--petri-space-3);
+  display: inline-flex;
+}
+
+.sc-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--petri-accent-border, rgba(13, 148, 136, 0.4));
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-accent-bg, #f0fdfa);
+  color: var(--petri-accent, #0d9488);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sc-resume-btn:hover {
+  filter: brightness(0.97);
+}
+
+[data-theme='dark'] .sc-resume-btn {
+  background: rgba(45, 212, 191, 0.1);
+  border-color: rgba(45, 212, 191, 0.3);
+  color: var(--petri-accent, #2dd4bf);
+}
+
+.sc-resume-popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: var(--petri-z-dropdown);
+  width: 340px;
+  padding: var(--petri-space-4) 14px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-elevated, #ffffff);
+  box-shadow: var(--petri-shadow-menu);
+}
+
+.sc-resume-popover-title {
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+  color: var(--petri-text-primary, var(--petri-text, #111827));
+  margin-bottom: var(--petri-space-3);
+}
+
+.sc-resume-section {
+  margin-top: var(--petri-space-3);
+  padding-top: var(--petri-space-3);
+  border-top: 1px solid var(--petri-divider);
+}
+
+.sc-resume-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: var(--petri-space-1);
+}
+
+.sc-resume-label {
+  flex: none;
+  width: 72px;
+  color: var(--petri-text-muted);
+}
+
+.sc-resume-value {
+  color: var(--petri-text-primary, var(--petri-text, #111827));
+  word-break: break-all;
+}
+
+.sc-resume-digest {
+  margin: var(--petri-space-3) 0 0;
+  padding: var(--petri-space-3) 10px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  max-height: 132px;
+  overflow: auto;
+  font-family: var(--petri-font-mono, ui-monospace, monospace);
+  line-height: 1.55;
+  color: var(--petri-text-secondary, var(--petri-text, #374151));
+  white-space: pre-wrap;
+}
+
+.sc-resume-error {
+  margin-top: var(--petri-space-2);
+  color: var(--petri-danger, #dc2626);
+  word-break: break-all;
+}
+
+.sc-resume-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--petri-space-3);
+  margin-top: var(--petri-space-4);
+}
+
+.sc-resume-cancel,
+.sc-resume-confirm {
+  height: 26px;
+  padding: 0 var(--petri-space-4);
+  border-radius: var(--petri-radius-md);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sc-resume-cancel {
+  border: 1px solid var(--petri-border-card);
+  background: transparent;
+  color: var(--petri-text-secondary, #374151);
+}
+
+.sc-resume-cancel:hover {
+  background: var(--petri-hover);
+}
+
+.sc-resume-confirm {
+  border: 0;
+  background: var(--petri-accent, #0d9488);
+  color: #ffffff;
+}
+
+.sc-resume-confirm:hover {
+  filter: brightness(1.05);
+}
+
+.sc-resume-cancel:disabled,
+.sc-resume-confirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sc-error-details summary {
+  cursor: pointer;
+  opacity: 0.7;
+  user-select: none;
+}
+
+.sc-error-details summary:hover {
+  opacity: 1;
+}
+
+.sc-error-details-content {
+  margin-top: var(--petri-space-2);
+  padding: var(--petri-space-3) 10px;
+  border-radius: var(--petri-radius-sm);
+  background: rgba(0, 0, 0, 0.06);
+  font-family: var(--petri-font-mono, monospace);
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+[data-theme='dark'] .sc-error-details-content {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================================
+   Slash Command Panel
+   ============================================================ */
+
+.sc-slash-panel {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: var(--petri-z-raised);
+  width: min(320px, calc(100% - 16px));
+  margin: 0 auto;
+  max-height: 280px;
+  display: flex;
+  flex-direction: column;
+  background: var(--petri-bg-elevated);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  box-shadow: var(--petri-shadow-float);
+  overflow: hidden;
+  animation: sc-slash-fade-in 0.12s ease;
+}
+
+@keyframes sc-slash-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sc-slash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--petri-space-3) var(--petri-space-4) var(--petri-space-2);
+  border-bottom: 1px solid var(--petri-divider);
+  flex-shrink: 0;
+}
+
+.sc-slash-title {
+  font-weight: 700;
+  color: var(--petri-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sc-slash-hint {
+  font-size: var(--petri-font-size-xs);
+  color: var(--petri-text-muted);
+}
+
+.sc-slash-list {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--petri-space-1);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--petri-border-strong) 42%, transparent) transparent;
+}
+
+.sc-slash-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sc-slash-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sc-slash-list::-webkit-scrollbar-thumb {
+  border-radius: var(--petri-radius-pill);
+  background: color-mix(in srgb, var(--petri-border-strong) 42%, transparent);
+}
+
+.sc-slash-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: var(--petri-space-3) 10px;
+  border: none;
+  border-radius: var(--petri-radius-lg);
+  background: transparent;
+  color: var(--petri-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--petri-duration-fast);
+}
+
+.sc-slash-item:hover,
+.sc-slash-item-focused {
+  background: var(--petri-hover);
+}
+
+.sc-slash-item-label {
+  flex-shrink: 0;
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+  color: var(--petri-text);
+  min-width: 72px;
+}
+
+.sc-slash-item-desc {
+  flex: 1;
+  color: var(--petri-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-slash-empty {
+  padding: var(--petri-space-5) var(--petri-space-4);
+  text-align: center;
+  color: var(--petri-text-muted);
+}
+
+.sc-slash-help-hint {
+  padding: var(--petri-space-2) var(--petri-space-4) var(--petri-space-3);
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-muted);
+  text-align: center;
+  border-top: 1px solid var(--petri-divider);
+  flex-shrink: 0;
+}
+
+/* Dark mode adjustments */
+[data-theme='dark'] .sc-slash-panel {
+  background: var(--petri-bg-elevated);
+  border-color: var(--petri-border);
+}
+
+/* ============================================================
+   BLOCK-245 P4 — 统一 `@` 上下文菜单浮层
+   与 .sc-slash-panel 同族形态（composer 上方），差异两点：
+   ① 靠右缘锚定并向左展开（右栏 chat tab / 贴边 composer 下不被裁切，
+      先例 .notificationMenu）；② 分组 + 逐源上限/不可用原因区。
+   形态纪律：头部/提示/列表/空态/底部条**复用** .sc-slash-* 选择器（同一
+   浮层规格只有一处定义，也守住小字号棘轮与按钮清单棘轮）；本文件只新增
+   容器、分组与提示三族布局规则（不写 font-size，继承正文级）。
+   底色/边框/文字一律走 --petri-* token（亮暗同源，不需要独立暗色块）。
+   ============================================================ */
+.sc-mention-panel {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  left: auto;
+  z-index: var(--petri-z-raised);
+  width: min(420px, calc(100% - 16px));
+  max-height: 340px;
+  display: flex;
+  flex-direction: column;
+  background: var(--petri-bg-elevated);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  box-shadow: var(--petri-shadow-float);
+  overflow: hidden;
+  animation: sc-slash-fade-in 0.12s ease;
+}
+
+.sc-mention-group + .sc-mention-group {
+  margin-top: var(--petri-space-2);
+  padding-top: var(--petri-space-2);
+  border-top: 1px solid var(--petri-divider);
+}
+
+.sc-mention-group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-1) var(--petri-space-3);
+}
+
+.sc-mention-item {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  width: 100%;
+  padding: var(--petri-space-2) var(--petri-space-3);
+  border: none;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--petri-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--petri-duration-fast);
+}
+
+.sc-mention-item:hover {
+  background: var(--petri-hover);
+}
+
+.sc-mention-item-focused,
+.sc-mention-item-focused:hover {
+  background: var(--petri-accent-bg);
+}
+
+.sc-mention-item-source {
+  flex-shrink: 0;
+  color: var(--petri-text-muted);
+}
+
+.sc-mention-note {
+  padding: var(--petri-space-1) var(--petri-space-3);
+  color: var(--petri-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.sc-mention-unavailable {
+  margin-top: var(--petri-space-2);
+  padding: var(--petri-space-2) var(--petri-space-3);
+  border-top: 1px solid var(--petri-divider);
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-1);
+}
+
+.sc-mention-unavailable-row {
+  display: flex;
+  gap: var(--petri-space-2);
+  color: var(--petri-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.sc-mention-unavailable-label {
+  flex-shrink: 0;
+  color: var(--petri-text-tertiary);
+}
+
+/* BLOCK-246 C13 — 速记板面板：与 @ 菜单同族（composer 上方同一规格），
+   只多"搜索行 + 每行引用/删除动作"。颜色全部走既有 token，不新增字号。 */
+.sc-scratch-panel {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  left: auto;
+  z-index: var(--petri-z-raised);
+  width: min(520px, calc(100% - 16px));
+  max-height: 380px;
+  display: flex;
+  flex-direction: column;
+  background: var(--petri-bg-elevated);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  box-shadow: var(--petri-shadow-float);
+  overflow: hidden;
+  animation: sc-slash-fade-in 0.12s ease;
+}
+
+.sc-scratch-search {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-1) var(--petri-space-3);
+  border-bottom: 1px solid var(--petri-divider);
+  color: var(--petri-text-muted);
+}
+
+.sc-scratch-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--petri-text);
+  font: inherit;
+  padding: var(--petri-space-1) 0;
+}
+
+.sc-scratch-item {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-2) var(--petri-space-3);
+  border-radius: var(--petri-radius-md);
+}
+
+.sc-scratch-item:hover {
+  background: var(--petri-hover);
+}
+
+.sc-scratch-thumb {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--petri-radius-sm);
+  object-fit: cover;
+}
+
+.sc-scratch-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sc-scratch-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  flex-shrink: 0;
+}
+
+.sc-scratch-action {
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-muted);
+  font: inherit;
+  padding: 2px var(--petri-space-2);
+  cursor: pointer;
+}
+
+.sc-scratch-action:hover {
+  background: var(--petri-accent-bg);
+  color: var(--petri-text);
+}
+
+.sc-scratch-action-danger:hover {
+  color: var(--petri-danger);
+}
+
+/* BLOCK-254 P6 — 速记图片：缩略图可点开大图，大图区叠在列表之上做批注。
+   颜色/间距全部走既有 token，不新增字号档。 */
+.sc-scratch-thumb-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  flex-shrink: 0;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.sc-scratch-thumb-btn:hover {
+  opacity: 0.85;
+}
+
+.sc-scratch-viewer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--petri-z-base);
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-3);
+  overflow: auto;
+  border-radius: inherit;
+  background: var(--petri-bg-elevated);
+}
+
+.sc-scratch-viewer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-2);
+}
+
+.sc-scratch-viewer-note {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.sc-scratch-retry {
+  margin-left: var(--petri-space-2);
+  border: none;
+  background: transparent;
+  /* accent 用量受冻结棘轮约束（五类语义之外不加）：重试只靠下划线 + 指针表达可点 */
+  color: var(--petri-text);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* BLOCK-246 C12 — 划词动作条（视口定位，调用方已算好 left/top 与贴边翻转） */
+.sc-selection-bar {
+  position: fixed;
+  z-index: var(--petri-z-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  padding: var(--petri-space-1);
+  background: var(--petri-bg-elevated);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  box-shadow: var(--petri-shadow-float);
+}
+
+.sc-selection-action {
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text);
+  font: inherit;
+  padding: 2px var(--petri-space-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sc-selection-action:hover:not(:disabled) {
+  background: var(--petri-hover);
+}
+
+.sc-selection-action:disabled {
+  color: var(--petri-text-tertiary);
+  cursor: not-allowed;
+}
+

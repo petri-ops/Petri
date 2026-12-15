@@ -168,7 +168,7 @@ test('P1.4 — legacy SSE 双轨退役 + 组装单链断言（源码契约，pla
     'helpers/system-prompt',
     'helpers/knowledge-space',
     'helpers/llm-client',
-    'helpers/site-snapshot',
+    'helpers/web/site-snapshot',
     'helpers/user-facts',
     'helpers/desktop-agent-prompt',
     'agent-tools/knowledge-console-tools',

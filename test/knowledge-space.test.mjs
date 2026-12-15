@@ -609,7 +609,7 @@ function buildMinimalPdf(lines) {
 }
 
 test('F2 PDF: 文本层 PDF 摄取 ready（kind=pdf，文本可检索），.pdf 移出 fail-closed 清单', async () => {
-  const { checkSupported } = require('../core/petri-server/helpers/knowledge-parsers.js');
+  const { checkSupported } = require('../core/petri-server/helpers/knowledge/knowledge-parsers.js');
   checkSupported('paper.pdf');
 
   const pdf = buildMinimalPdf(['TP53 regulates cell cycle arrest.', 'BRCA1 mediates homologous recombination repair.']);
@@ -909,7 +909,7 @@ test('G3 注入: 绑定空间后按绑定范围召回（他空间文档不可达
 // ---------- BLOCK-99 G4：空间管理会话台（工具族 + 归类移动 + D4 确认门）----------
 
 const { dispatchTool } = require('../core/petri-server/agent-tools/index.js');
-const confirmStore = require('../core/petri-server/helpers/knowledge-confirm.js');
+const confirmStore = require('../core/petri-server/helpers/knowledge/knowledge-confirm.js');
 
 test('G4 moveDocumentsToSpace: 归属迁移非破坏（块/检索跟随，原空间即刻不可达）', async () => {
   const spaceB = ks.createSpace('G4 归类空间 B');

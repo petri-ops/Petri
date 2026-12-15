@@ -37,7 +37,7 @@ function _probeBlender() {
 
 function _probeGodot() {
   try {
-    const { findGodotBinary } = require('../helpers/godot-provider');
+    const { findGodotBinary } = require('../helpers/godot/godot-provider');
     return Boolean(findGodotBinary());
   } catch {
     return true; // fail-open

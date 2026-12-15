@@ -59,11 +59,11 @@ const BASELINE = new Set([
   'scripts/block340-video-live.mjs',
   // BLOCK-341 P1/P4 — Godot 桥：process.platform 仅用于二进制发现候选（win32 godot.exe）
   // 与实机证据文件名平台后缀。
-  'core/petri-server/helpers/godot-provider.js',
-  'core/petri-server/helpers/godot-tools.js',
+  'core/petri-server/helpers/godot/godot-provider.js',
+  'core/petri-server/helpers/godot/godot-tools.js',
   'scripts/block341-godot-live.mjs',
   // BLOCK-341 P5 — Blender 扩档：process.platform 仅用于二进制发现候选（win32 blender.exe）。
-  'core/petri-server/helpers/model3d-blend-ops.js',
+  'core/petri-server/helpers/model3d/model3d-blend-ops.js',
   'core/petri-server/agent-tools/system-info-tools.js',
   'core/petri-server/agent-tools/workspace-tools.js',
   'core/petri-server/agent-tools/workspace-tools/internals.js',
@@ -174,7 +174,7 @@ const BASELINE = new Set([
   'scripts/block323-observe-ui-live.mjs',
   // BLOCK-329 — ffmpeg 探测原语本身就是 OS 语义（win32 取 ffmpeg.exe / where，其余 which），
   // 与 skill-preflight 的 where/which 同型理由，收敛到 platform-compat 无收益，登记留痕。
-  'core/petri-server/helpers/ffmpeg-turntable.js',
+  'core/petri-server/helpers/media/ffmpeg-turntable.js',
   // BLOCK-331 — 测量脚本把 process.platform 写进证据头（跨平台证据可区分），非平台分支逻辑。
   'scripts/block331-tool-output-measure.mjs',
   // BLOCK-330/331 — 契约测以 process.platform 派生断言值（证据名平台化 / 跨平台命名），
@@ -207,10 +207,11 @@ const BASELINE = new Set([
   'test/block511-open-path-exec-guard.test.mjs',
   'test/nso-s2-handle-convergence.test.mjs',
   'test/workspace-exec-error-hint.test.mjs',
-  // W5-03（2026-12-07）：atomic-file 登记表原子写——chmod 仅在 POSIX 生效（win32 stat
-  // 无 POSIX 位，W7-12 已登记该保护强度限额；writeFileSync mode 传参在 win32 同为
-  // 最佳努力）。收敛到 platform-compat 无收益，登记即留痕。
-  'core/shared-backend/atomic-file.js',
+  // W5-03（2026-12-07）/ UPG-P0-04 D1：atomic-file 登记表原子写——chmod 仅在 POSIX 生效
+  // （win32 stat 无 POSIX 位，W7-12 已登记该保护强度限额；writeFileSync mode 传参在
+  // win32 同为最佳努力）。D1 收编后 canonical 在 core/packages/std/atomic-file.js；
+  // 旧路径 core/shared-backend/atomic-file.js 为薄 re-export（不再含 process.platform）。
+  'core/packages/std/atomic-file.js',
 ]);
 
 function scan() {

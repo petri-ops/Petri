@@ -16,11 +16,20 @@
  *   node scripts/css-modules-ratchet.mjs --write   # 重锚 baseline（迁移 plain→module 后）
  *   --baseline <path> --src <path>                  # 自测注入
  *
+ * UPG-P0-04 — family partial 规则：
+ *   白名单 plain CSS 可拆为 `@import` 桶 + `<name>.parts/*.css` family partials
+ *   （例：`frontend/src/components/copilot/simple-chat.css` 的 partial 放
+ *   `frontend/src/components/copilot/simple-chat.parts/*.css`）。partial 不计新增
+ *   plain CSS（其 family 根必须在白名单内）；根级新增 plain CSS、以及非白名单
+ *   根下的 `.parts/*.css` 仍判红。`--write` 只写 canonical 根文件清单，不把
+ *   partial 写入 baseline。
+ *
  * 可复现契约：同 HEAD 两次 --check 输出逐字节一致。
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { familyRootOf } from './lib/css-logical-read.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE = path.join(ROOT, 'acceptance', 'block-92', 'css-plain-baseline.json');
@@ -46,17 +55,24 @@ function scanPlainCss(srcDir = SRC_DIR) {
 
 /**
  * 门禁核心（纯函数，供 CLI 与自测共用）。
- * @returns {{ ok: boolean, violations: string[], warnings: string[] }}
+ * family partial（`<白名单>.parts/*.css`）不计新增；根级新增 plain CSS 仍红。
+ * @returns {{ ok: boolean, violations: string[], warnings: string[], familyPartials: string[] }}
  */
 export function evaluateGate({ current, baseline }) {
   const violations = [];
   const warnings = [];
+  const familyPartials = [];
   const baseSet = new Set(baseline.plainCssPaths || []);
   const currentSet = new Set(current);
 
-  // 新增 plain CSS（不在白名单）→ 红
+  // 新增 plain CSS（不在白名单）→ 红；白名单根文件的 family partials 放行。
   for (const p of current) {
     if (!baseSet.has(p)) {
+      const root = familyRootOf(p);
+      if (root && baseSet.has(root)) {
+        familyPartials.push(p);
+        continue;
+      }
       violations.push(`${p}: 新增 plain CSS——新代码必须使用 CSS Modules (*.module.css)，plain CSS 只出不进`);
     }
   }
@@ -66,7 +82,7 @@ export function evaluateGate({ current, baseline }) {
       warnings.push(`${p}: plain CSS 已移除——可 --write 收缩 baseline`);
     }
   }
-  return { ok: violations.length === 0, violations, warnings };
+  return { ok: violations.length === 0, violations, warnings, familyPartials };
 }
 
 function isDirectInvocation() {
@@ -86,6 +102,9 @@ async function main() {
   const baselinePath = argValue('--baseline') || BASELINE;
   const srcDir = argValue('--src') || SRC_DIR;
   const current = scanPlainCss(srcDir);
+  // canonical 根清单：family partials 不写入 baseline（只出不进白名单保持原路径集合）。
+  const canonical = current.filter((p) => familyRootOf(p) === null);
+  const familyPartials = current.filter((p) => familyRootOf(p) !== null);
 
   if (args.includes('--check')) {
     let baseline;
@@ -106,15 +125,15 @@ async function main() {
       for (const v of result.violations) console.error(`  - ${v}`);
       process.exit(1);
     }
-    console.log(`[css-modules-ratchet] PASS（plain CSS ${current.length} 个，全在白名单内；白名单 ${baseline.plainCssPaths.length} 个）`);
+    console.log(`[css-modules-ratchet] PASS（plain CSS 根 ${canonical.length} 个，全在白名单内；白名单 ${baseline.plainCssPaths.length} 个；family partials ${familyPartials.length} 个，归其白名单根）`);
     process.exit(0);
   }
 
-  const payload = JSON.stringify({ schema: SCHEMA_V1, plainCssPaths: current }, null, 2);
+  const payload = JSON.stringify({ schema: SCHEMA_V1, plainCssPaths: canonical }, null, 2);
   if (args.includes('--write')) {
     fs.mkdirSync(path.dirname(baselinePath), { recursive: true });
     fs.writeFileSync(baselinePath, `${payload}\n`);
-    console.log(`[css-modules-ratchet] baseline 已写入 ${path.relative(ROOT, baselinePath) || baselinePath}（${current.length} 个 plain CSS）`);
+    console.log(`[css-modules-ratchet] baseline 已写入 ${path.relative(ROOT, baselinePath) || baselinePath}（${canonical.length} 个 plain CSS 根；family partials 不入册）`);
   } else {
     console.log(payload);
   }

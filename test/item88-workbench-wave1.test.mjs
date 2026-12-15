@@ -36,7 +36,7 @@ test('HK-01 迁移025四表在册且幂等；workbench flag 默认 off', async (
 });
 
 test('HK-01 状态机全轮转、任意态可取消、非法跳转拒绝', () => {
-  const { STATES, transitionRun } = require_(path.join(ROOT, 'core', 'petri-server', 'helpers', 'workbench-state-machine.js'));
+  const { STATES, transitionRun } = require_(path.join(ROOT, 'core', 'petri-server', 'helpers', 'workbench', 'workbench-state-machine.js'));
   const events = ['confirm', 'queue', 'start', 'submit_review', 'accept'];
   let state = 'draft';
   for (const event of events) {
@@ -52,7 +52,7 @@ test('HK-01 状态机全轮转、任意态可取消、非法跳转拒绝', () =>
 });
 
 test('HK-01 隔离互踩：两子任务工作区不同，同写一文件互不可见，重复 attach 被拒', () => {
-  const { deriveTaskWorktree, checkTaskWorktreeConflict } = require_(path.join(ROOT, 'core', 'petri-server', 'helpers', 'workbench-isolation.js'));
+  const { deriveTaskWorktree, checkTaskWorktreeConflict } = require_(path.join(ROOT, 'core', 'petri-server', 'helpers', 'workbench', 'workbench-isolation.js'));
   const a = deriveTaskWorktree({ dataDir: temp, taskId: 'task-a' });
   const b = deriveTaskWorktree({ dataDir: temp, taskId: 'task-b' });
   assert.notEqual(a.root, b.root);
@@ -89,7 +89,7 @@ test('HK-01 任务书 schema 缺验收标准即红（requireAcceptanceCriteria�
 });
 
 test('HK-01 文档链 append-only + 计量按 taskId 聚合', () => {
-  const { appendWorkbenchDoc, verifyWorkbenchDocChain } = require_(path.join(ROOT, 'core', 'petri-server', 'helpers', 'workbench-docs.js'));
+  const { appendWorkbenchDoc, verifyWorkbenchDocChain } = require_(path.join(ROOT, 'core', 'petri-server', 'helpers', 'workbench', 'workbench-docs.js'));
   const writer = new Database(dbPath);
   const docs = [
     appendWorkbenchDoc(writer, { id: 'doc-1', type: 'task-book', version: 1, content: { goal: 'g' } }),
@@ -98,7 +98,7 @@ test('HK-01 文档链 append-only + 计量按 taskId 聚合', () => {
   assert.equal(verifyWorkbenchDocChain(docs).ok, true);
   const tampered = docs.map((d, i) => (i === 1 ? { ...d, content: { ac: 'tampered' } } : d));
   assert.equal(verifyWorkbenchDocChain(tampered).ok, false);
-  const src = read('core/petri-server/helpers/workbench-docs.js');
+  const src = read('core/petri-server/helpers/workbench/workbench-docs.js');
   assert.doesNotMatch(src, /UPDATE\s+wb_documents|DELETE\s+FROM\s+wb_documents/);
 
   const { recordAiUsage, summarizeTaskUsage } = require_(path.join(ROOT, 'core', 'petri-server', 'helpers', 'ai-usage.js'));

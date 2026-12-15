@@ -108,7 +108,7 @@ test('UI-653 产物落地动作：结果面复用既有事件，3D 工作台走�
   assert.ok(rightPanel.includes('active={ctx.rightTab === tab}'), '右栏非激活 tab 必须关闭 3D 渲染器');
   assert.ok(surface.includes('active={active}'), '工作面必须把可见性透传给渲染器');
 
-  const sceneStore = read('core/petri-server/helpers/model3d-scene-store.js');
+  const sceneStore = read('core/petri-server/helpers/model3d/model3d-scene-store.js');
   assert.ok(sceneStore.includes('normalizeSnapshotPath'), '后端必须允许 run 快照只读读取');
   assert.ok(sceneStore.includes('normalizeRelativePath(relativePath) || normalizeSnapshotPath(relativePath)'), '读面放行快照、写面仍只认 .scene3d.json');
 });

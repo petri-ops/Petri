@@ -55,7 +55,7 @@ record('B.preflight-tri-state', ['available', 'installable', 'missing_deps', 'bl
 // B2：审批链对齐（源码面：preflight 指引走既有 run_cmd 审批链；guard-ack 记录面在册）
 {
   const st = fs.readFileSync(path.join(ROOT, 'core/petri-server/agent-tools/skill-tools.js'), 'utf8');
-  const guardAckExists = fs.existsSync(path.join(ROOT, 'core/petri-server/helpers/guard-ack-store.js'));
+  const guardAckExists = fs.existsSync(path.join(ROOT, 'core/petri-server/helpers/approval/guard-ack-store.js'));
   record('B.install-governance-aligned', /审批确认/.test(st) && /未批准不执行/.test(st) && guardAckExists,
     'preflight 安装指引指向既有命令审批链（guard-ack/审批记录在册），未建第二确认通道；安装动作经用户授权会话按配方执行（defuddle/knap 已全局就位见 C 段）');
 }

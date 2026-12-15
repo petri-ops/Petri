@@ -86,7 +86,7 @@
     "noSemanticBorder": 0
   },
   "tokenGate": {
-    "assertions": 19,
+    "assertions": 21,
     "keyTitlesPresent": true,
     "keyTitles": [
       "defines every Petri token referenced in frontend source",
@@ -97,17 +97,17 @@
     ]
   },
   "uiDebt": {
-    "sections": 539,
-    "uniqueIds": 530,
-    "debt": 46,
-    "liveMissing": 28,
+    "sections": 541,
+    "uniqueIds": 532,
+    "debt": 43,
+    "liveMissing": 25,
     "blocked": 18,
-    "verified": 480,
+    "verified": 485,
     "closed": 13,
     "ceilingCrossCheck": {
-      "liveMissing": 28,
+      "liveMissing": 25,
       "blocked": 18,
-      "total": 46
+      "total": 43
     },
     "consistent": true
   },

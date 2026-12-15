@@ -218,7 +218,7 @@ describe('A2 WAVE2 — agent-runner.js 纯函数拆解 HK-01', () => {
     it('自进化注入块语义完整：D1 guard 已接线 + wave2 facade 重导出在场', () => {
       const src = fs.readFileSync(runnerPath, 'utf8');
       // D1 guard：真源判据（listActiveLessons + verifyLessonFrequency）必须先过 guard 再写注入
-      const guardCall = "require('./helpers/lesson-injection-guard').guardLessonInjection(listActiveLessons(8), verifyLessonFrequency)";
+      const guardCall = "require('./helpers/learning/lesson-injection-guard').guardLessonInjection(listActiveLessons(8), verifyLessonFrequency)";
       const guardIdx = src.indexOf(guardCall);
       const writeIdx = src.indexOf('ctxForPrompt.selfEvolutionLessons = lessons;');
       assert.ok(guardIdx >= 0, 'D1 guardLessonInjection 必须在注入点接线（真源判据入场）');

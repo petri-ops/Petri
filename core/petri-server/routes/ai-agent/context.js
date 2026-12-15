@@ -14,7 +14,7 @@
 const agentTaskStore = require('../../agent-task-store');
 const dbMod = require('../../db');
 // BLOCK-171 CP-1 — Stop 级联取消在途可取消工具（注册表协作 abort；无在途=零操作）
-const { getToolCancellation } = require('../../helpers/tool-cancel-registry');
+const { getToolCancellation } = require('../../helpers/tools/tool-cancel-registry');
 
 module.exports = {
   register(app) {

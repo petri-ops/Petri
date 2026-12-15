@@ -26,7 +26,7 @@ const coreRequire = createCoreRequire(path.join(ROOT, 'core/petri-server/package
 void coreRequire;
 
 const estimator = coreRequire(path.join(ROOT, 'core/petri-server/helpers/token-estimator.js'));
-const ratios = require(path.join(ROOT, 'core/petri-server/helpers/model-token-ratios'));
+const ratios = require(path.join(ROOT, 'core/petri-server/helpers/model/model-token-ratios'));
 
 test('BLOCK-163 MDL-1 预算窗口：preset 优先；已知模型 resolved:true', async () => {
   const preset = await estimator.getContextWindowForBudget('any-model', 'openai', null, null, 200000);

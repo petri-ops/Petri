@@ -35,7 +35,7 @@ const EVIDENCE = path.join(ROOT, 'acceptance', 'block-337');
 const AUTH = { Authorization: 'Bearer desktop-local' };
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const { startWorkflowRun } = require(path.join(ROOT, 'core/petri-server/helpers/workflow-runner.js'));
+const { startWorkflowRun } = require(path.join(ROOT, 'core/petri-server/helpers/automation/workflow-runner.js'));
 const { createCloseoutHost } = require(path.join(ROOT, 'core/petri-server/helpers/closeout-host.js'));
 const { ledgerEntriesFromRows } = require(path.join(ROOT, 'core/shared-backend/governance/observation-bridge.js'));
 const { createRuleLedger } = require(path.join(ROOT, 'core/shared-backend/governance/rule-lifecycle.js'));
@@ -445,7 +445,7 @@ try {
   // 首次查询触发建表（单一 schema 真相，不在 fixture 里手抄 DDL）。
   {
     process.env.PETRI_DB_PATH = dbPath;
-    const store = require(path.join(ROOT, 'core/petri-server/helpers/policy-observation-store.js'));
+    const store = require(path.join(ROOT, 'core/petri-server/helpers/approval/policy-observation-store.js'));
     await store.unreviewedCount();
   }
   const Database = require('better-sqlite3');

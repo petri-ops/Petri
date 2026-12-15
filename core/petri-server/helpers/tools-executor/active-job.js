@@ -5,8 +5,8 @@ const {
   scheduleHardTimeout,
   terminateChildProcess,
 } = require('../process-lifecycle');
-const { publishJobTerminalState } = require('../job-events');
-const { notifyScheduler } = require('../tool-job-lifecycle-registry');
+const { publishJobTerminalState } = require('../observability/job-events');
+const { notifyScheduler } = require('../task/tool-job-lifecycle-registry');
 
 function claimActiveToolJob(activeToolJobs, { jobId, toolId, now = Date.now } = {}) {
   if (activeToolJobs.has(jobId)) return null;

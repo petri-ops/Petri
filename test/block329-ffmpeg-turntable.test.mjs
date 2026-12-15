@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const turntable = require(resolve(root, 'core/petri-server/helpers/ffmpeg-turntable.js'));
+const turntable = require(resolve(root, 'core/petri-server/helpers/media/ffmpeg-turntable.js'));
 
 const read = (relative) => fs.readFileSync(resolve(root, relative), 'utf8');
 const hasFfmpeg = Boolean(turntable.findFfmpegBinary());
@@ -161,7 +161,7 @@ test('BLOCK-329 — composeTurntable 无可用帧时如实失败，不产出空�
 test('BLOCK-329 — provider 接线位置：读 report 后补片、登记 outputs 前完成、失败不覆盖 Blender 原因', () => {
   const provider = read('core/petri-server/helpers/blender-provider.js');
 
-  assert.match(provider, /require\('\.\/ffmpeg-turntable'\)/, '回退能力走独立 helper，不塞回 provider');
+  assert.match(provider, /require\('\.\/media\/ffmpeg-turntable'\)/, '回退能力走独立 helper，不塞回 provider');
   assert.match(provider, /const report = JSON\.parse\(fs\.readFileSync\(reportPath, 'utf8'\)\);\s*\n\s*await applyTurntableVideoFallback/,
     '必须在拿到 report 之后立刻补片——outputs 的 describe 在下面，晚一步 mp4 就登记不到');
   assert.match(provider, /async function applyTurntableVideoFallback\(\{ report, outDir, signal \}\)/);
@@ -179,6 +179,6 @@ test('BLOCK-329 — provider 接线位置：读 report 后补片、登记 output
   const python = read('resources/model3d/blender_scene.py');
   const stem = python.match(/TURNTABLE_VIDEO_STEM = '([^']+)'/)?.[1];
   assert.ok(stem, 'python 侧视频 stem 常量仍在');
-  const helper = read('core/petri-server/helpers/ffmpeg-turntable.js');
+  const helper = read('core/petri-server/helpers/media/ffmpeg-turntable.js');
   assert.match(helper, new RegExp(`stem = '${stem}'`), `合成输出名必须与 Blender 原生 stem 同名（${stem}.mp4）`);
 });

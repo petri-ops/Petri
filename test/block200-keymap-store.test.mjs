@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-keymap-'));
 process.env.PETRI_LOCAL_DATA_DIR = tmp;
-const keymap = require('../core/petri-server/helpers/keymap.js');
+const keymap = require('../core/petri-server/helpers/config/keymap.js');
 
 function reset() {
   try { fs.rmSync(keymap.storePath(), { force: true }); } catch { /* 不存在即已重置 */ }

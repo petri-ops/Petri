@@ -26,7 +26,7 @@ const { tool_create_goal, tool_get_goal, tool_update_goal } = require('./goal-to
 const { tool_run_workflow } = require('./workflow-tools');
 // BLOCK-157 W1 P1（KNW-1）— 产品 Skills 会话台只读工具（渐进披露：discover 无正文 / get 有界手册）
 const { tool_skill_discover, tool_skill_get, tool_skill_preflight } = require('./skill-tools');
-// BLOCK-124（C-13）— 符号图只读查询（内核单源 helpers/code-graph）
+// BLOCK-124（C-13）— 符号图只读查询（内核单源 helpers/devtools/code-graph）
 const { tool_codegraph_who_imports, tool_codegraph_classify_edges } = require('./codegraph-tools');
 const {
   tool_run_tool,
@@ -236,7 +236,7 @@ const HANDLERS = {
   model3d_share: tool_model3d_share,
   // BLOCK-97 — 任务清单维护（整单幂等替换；快照经 task_todo 事件广播）
   todo_write: tool_todo_write,
-  // BLOCK-116 W2（BK-04）— 决策台账只读观测面（数据源 helpers/decision-log 单源直调）
+  // BLOCK-116 W2（BK-04）— 决策台账只读观测面（数据源 helpers/decision/decision-log 单源直调）
   decision_summary: tool_decision_summary,
   decision_recent: tool_decision_recent,
   run_tool: tool_run_tool,
@@ -510,7 +510,7 @@ function getDefinitionName(definition) {
 }
 
 // provider 名投影/回填：独立 helper 承载零依赖映射表（避免 agent-loop-control→registry 架构环）。
-const providerToolNames = require('../helpers/provider-tool-names');
+const providerToolNames = require('../helpers/agent/provider-tool-names');
 const { toProviderToolName, fromProviderToolName } = providerToolNames;
 providerToolNames.registerCanonicalToolNames(TOOL_DEFS.map((t) => t.function.name));
 

@@ -52,7 +52,7 @@ async function main() {
   fs.mkdirSync(EVIDENCE, { recursive: true });
   migrate();
   const db = require(path.join(ROOT, 'core', 'petri-server', 'db.js'));
-  const sceneStore = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'model3d-scene-store.js'));
+  const sceneStore = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'model3d', 'model3d-scene-store.js'));
   const blender = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'blender-provider.js'));
   const cad = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'cad-exchange.js'));
   const tools = require(path.join(ROOT, 'core', 'petri-server', 'agent-tools', 'model3d-tools.js'));

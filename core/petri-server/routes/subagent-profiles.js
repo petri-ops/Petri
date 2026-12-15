@@ -9,7 +9,7 @@
 'use strict';
 
 const express = require('express');
-const profiles = require('../helpers/subagent-profile');
+const profiles = require('../helpers/config/subagent-profile');
 
 function registerSubagentProfileRoutes(app) {
   app.get('/api/subagent/profiles', (_req, res) => {

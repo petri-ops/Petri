@@ -21,7 +21,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const {
   validateDomainUploads,
-} = require('../core/petri-server/helpers/upload-domain-validation.js');
+} = require('../core/petri-server/helpers/approval/upload-domain-validation.js');
 
 function withFiles(files, run) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'block131-'));

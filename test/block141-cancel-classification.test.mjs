@@ -125,7 +125,7 @@ executorsMod.getExecutor = (lang) => ({
   getRuntimeVersion: () => 'block141-test-node',
 });
 
-const { activeToolJobs } = require('../core/petri-server/helpers/tool-job-lifecycle-registry.js');
+const { activeToolJobs } = require('../core/petri-server/helpers/task/tool-job-lifecycle-registry.js');
 const { requestActiveToolJobCancellation } = require('../core/petri-server/helpers/tools-executor/active-job.js');
 
 test('BLOCK-128-① 竞窗契约：取消击杀在途时 finalize 必须落 cancelled（分类先于 artifact/失败分支；HK-01 红转绿）', async () => {
@@ -248,11 +248,13 @@ test('BLOCK-128-① 对照组：HTTP finalizeJobRun 链 in-process 取消收敛 
 });
 
 test('BLOCK-128-① 源码契约：createJobRunFinalizer 取消分类先于 artifact 真值校验（回归守护）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/tools-executor.js'), 'utf8');
+  // UPG-P0-04：收尾工厂实现迁入 job-run-finalizer.js；主文件 executeJob 仍经工厂装配（单源）。
+  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/tools-executor/job-run-finalizer.js'), 'utf8');
+  const executorSrc = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/tools-executor.js'), 'utf8');
   const start = src.indexOf('function createJobRunFinalizer');
-  const end = src.indexOf('async function executeJob');
-  assert.ok(start > 0 && end > start, 'createJobRunFinalizer 工厂在 executeJob 之前');
-  const finalizerSrc = src.slice(start, end);
+  assert.ok(start > 0, 'createJobRunFinalizer 工厂应在 job-run-finalizer.js 中');
+  assert.ok(executorSrc.includes('createJobRunFinalizer('), 'executeJob 必须装配 createJobRunFinalizer');
+  const finalizerSrc = src.slice(start);
 
   const flagCheck = finalizerSrc.indexOf('if (active && active.cancelRequested)');
   const durableCheck = finalizerSrc.indexOf("currentJob.status === 'cancelled'");

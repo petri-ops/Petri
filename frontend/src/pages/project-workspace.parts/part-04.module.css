@@ -1,0 +1,642 @@
+/* UI-351 — 中栏过窄时摘要卡转悬浮层：不占列宽、盖在会话右上方 */
+.workspaceSummaryFloat {
+  position: absolute;
+  top: 8px;
+  /* UI-370 — 必须贴齐会话区右缘（原 right:4px）：
+     本层带 box-shadow(0 12px 32px rgba(15,23,42,.18))，而祖先
+     .workspaceSessionLayout/.workspaceSessionContent 是 overflow:hidden。
+     留 4px 内缩时阴影右侧几乎全被裁掉，只剩 4px 一条贯穿全卡高的灰带
+     （用户实测「每次摘要图都有」）。贴齐后右侧让位给裁切区 → 灰带消失，
+     只剩卡片自身 1px 边框；左/下阴影不受影响仍呈悬浮感。 */
+  right: 0;
+  z-index: var(--petri-z-raised);
+  max-height: calc(100% - 16px);
+  /* UI-448 加映 v25 — 帽放宽到把手钳制上限（原 312 是摘要默认宽的电气帽；
+     拖宽偏好可达 720，钳制逻辑在 FloatCardResizer，此处只兜底不越视口） */
+  max-width: min(720px, calc(100% - 24px));
+  overflow: auto;
+  border-radius: var(--petri-radius-lg);
+  /* UI-448 — 大柔和影收编 --petri-shadow-float 单源（原字面量同值，零视觉变化）；
+     侧边聊天悬浮面同用此 token，两个悬浮物说同一套阴影语言 */
+  box-shadow: var(--petri-shadow-float);
+  /* UI-351 加映 — 悬浮态默认轻微透出下层内容，hover 回到实感（渐进不突兀） */
+  opacity: 0.92;
+  transition: opacity var(--petri-duration-base) ease, box-shadow var(--petri-duration-base) ease, transform var(--petri-duration-base) ease;
+  animation: workspaceSummaryFloatIn 0.28s ease-out;
+}
+
+.workspaceSummaryFloat:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* UI-370 — 悬浮宿主里卡片铺满外层（撤掉卡片自身的 24px 右预留）。
+   `.workspacePinnedSummary` 的 `max-width: calc(100% - 24px)` 是给「钉住列」宿主
+   预留右边距的，而本层是 shrink-to-fit（宽度由卡片内容反推），两者互为循环依赖：
+   Chromium 的解析结果随可用宽度漂移，宽宿主下会残留 24px 右侧缝（卡片右缘贴不齐）。
+   悬浮态改为 `max-width: 100%`：卡片按自身声明宽度（内联 summaryOpenWidth）铺满外层，
+   宽度不再自我循环 → 恒贴齐会话区右缘。窄布局由外层 max-width 统一夹紧。 */
+.workspaceSummaryFloat .workspacePinnedSummary {
+  max-width: 100%;
+}
+
+/* UI-448 加映 v26 补 — 钉住列宿主同款铺满（UI-370 悬浮态修正的漏网兄弟）：
+   卡片根的 max-width: calc(100% - 24px) 右预留让钉住列比可见卡宽出一条，
+   拖宽把手指示线落在卡外空隙里（用户截图实指「摘要卡有多余的另一层」）。
+   铺满后把手/指示线贴齐卡缘，与悬浮态、会话列区三处一致。 */
+.workspaceSummaryColumn .workspacePinnedSummary {
+  max-width: 100%;
+}
+
+/* UI-370 — 入场位移方向修正：原 `translateX(16px)`（自右往左滑）在 right:0 贴齐后
+   起点有 16px 落在祖先 overflow 裁切区外，首帧被切；且注释本就写「右滑」。
+   改为自左往右滑入：起点完全落在可见区内，与注释语义一致，也不再被裁切。 */
+@keyframes workspaceSummaryFloatIn {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspaceSummaryFloat {
+    animation: none;
+    transition: none;
+  }
+}
+
+[data-theme='dark'] .workspaceSummaryFloat {
+  /* UI-448 — 暗色档同样收编 token（token 亮暗双套定义于 custom.css） */
+  box-shadow: var(--petri-shadow-float);
+}
+
+.workspaceSessionInset {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.workspaceSessionSurface {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.workspaceSessionContent {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-radius: 0;
+  padding-inline-start: 18px;
+  padding-inline-end: 18px;
+}
+
+.workspaceSessionFrameChat .workspaceSessionContent {
+  justify-content: flex-end;
+  padding-inline-start: 18px;
+  /* 右 padding 让位（UI-269）：thumb 需贴侧边栏最右缘，文字留白由 .sc-messages 自身 18px padding 保证 */
+  padding-inline-end: 0;
+}
+
+.workspaceSessionChrome {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--petri-space-2);
+  height: 24px;
+  min-height: 24px;
+  padding: 0 var(--petri-space-2) 0 var(--petri-space-3);
+  background: transparent;
+  border-bottom: none;
+  flex-shrink: 0;
+}
+
+.workspaceSessionChromeLeft {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  color: var(--petri-text-secondary);
+}
+
+.workspaceSessionChromeText {
+  min-width: 0;
+  display: grid;
+  gap: 0;
+}
+
+.workspaceSessionChromeEyebrow {
+  font-size: var(--petri-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--petri-text-tertiary);
+}
+
+.workspaceSessionChromeTitle {
+  min-width: 0;
+  font-weight: 600;
+  color: var(--petri-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workspaceSessionChromeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.workspaceSessionChromeBtn:hover {
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text);
+}
+
+.workspaceSessionChromeActions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.agentMain {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+/* UI-448 加映 v23 — 会话浮面让位机制（agentMainSideChatYield）整体退役：
+   用户双图对比裁决「项目摘要点击就悬浮了，而会话直接把消息框向左推了」——
+   摘要浮卡是纯悬浮不推挤内容，会话浮面应对齐同一行为（v12 引入的
+   padding-right 让位与 v16 的 display:none 补丁一并废除）。
+   浮面覆盖到什么就显示什么，与摘要浮卡同一取舍。 */
+
+/* UI-627（BLOCK-321）— v8/v12 让位类随页内侧聊退役：
+   侧聊为原生独立窗（/window/side-chat），不再与摘要同轨堆叠。 */
+
+/* UI-448 加映 v12 — 右轨：摘要钉住列 + 侧聊独立列区垂直堆叠共享右缘 */
+/* UI-448 加映 v14 — 子卡从顶部堆叠（摘要上、会话下），对齐顶栏按钮弹出方向 */
+/* UI-448 加映 v16 — 右轨底部让出 FAB（气泡入口按钮）高度 */
+.workspaceRightRail {
+  flex: 0 0 auto;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--petri-space-3);
+  padding-bottom: 44px;
+}
+
+.agentMain :global(.sc-root) {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.agentMain :global(.sc-body) {
+  padding: var(--petri-space-4) 0 14px;
+  /* UI-269 — ChatScrollbar/rail 锚定 .sc-outer（中栏最外边界），--scb-right 默认 0 即贴右缘 */
+}
+
+.agentMain :global(.sc-messages) {
+  /* 左 18px 让位给 UI-262 MessageRail 刻度条；右 18px（UI-268）与滚动条 thumb 分开 */
+  padding: 0 18px 0 18px;
+}
+
+.agentMain :global(.sc-composer) {
+  box-shadow: none;
+}
+
+.workspaceSummaryColumn {
+  /* UI-448 加映 v26 — 建立定位上下文：拖宽把手 absolute 左缘定位
+     （教训同 v25 补2 dockedColumn 逃逸），无 position 会逃逸到会话框左缘 */
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 0;
+  padding-top: var(--petri-space-3);
+  /* UI-370 — 钉住列同样贴齐会话区右缘（原 padding-right:var(--petri-space-1) + 卡片靠左，
+     使卡片右缘距会话区右缘 28px，与标题栏右区/输入区不在同一条线上）。
+     flex + flex-end 让卡片右对齐到内容右缘；去掉 var(--petri-space-1) 内缩消除多余缝。 */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.rightPanelCollapseBtn {
+  flex-shrink: 0;
+  color: var(--petri-text-secondary);
+}
+
+.workspaceModeSurface {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+
+.workspaceModeSurface :global(.petri-plugin-store-panel) {
+}
+
+.workspaceModeSurface :global(.petri-desktop-panel),
+.workspaceModeSurface :global(.petri-plugin-store-panel) {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.workspaceEmbeddedPage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--petri-bg-surface);
+}
+
+.workspacePinnedSummary {
+  position: relative;
+  width: 300px;
+  height: auto;
+  max-height: calc(100% - 16px);
+  max-width: calc(100% - 24px);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-elevated);
+  box-shadow: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+}
+
+.workspacePinnedSummaryOpen {
+  min-height: 0;
+}
+
+.workspacePinnedSummaryTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-3);
+  flex-shrink: 0;
+  min-height: 52px;
+  padding: 10px 13px 9px;
+  border-bottom: 1px solid color-mix(in srgb, var(--petri-text) 6%, transparent);
+}
+
+.workspacePinnedSummaryTopBarLeft {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  flex: 1;
+}
+
+.workspacePinnedSummaryActionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 var(--petri-space-4);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-surface-translucent);
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.workspacePinnedSummaryActionBtn:hover {
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+}
+
+.workspacePinnedSummaryHeaderText {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  width: 100%;
+}
+
+.workspacePinnedSummaryEyebrow {
+  font-size: var(--petri-font-size-xs);
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--petri-text-tertiary);
+}
+
+.workspacePinnedSummaryTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.workspacePinnedSummaryTitle {
+  min-width: 0;
+  flex: 1;
+  font-size: var(--petri-font-size-lg);
+  line-height: 1.2;
+  font-weight: 650;
+  color: var(--petri-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workspacePinnedSummaryStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-secondary);
+}
+
+.workspacePinnedSummaryStatus > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--petri-text-tertiary);
+}
+
+.workspacePinnedSummaryStatus[data-status='running'] > span {
+  background: var(--petri-status-online);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--petri-status-online) 12%, transparent);
+}
+
+.workspacePinnedSummaryStatus[data-status='failed'] > span {
+  background: var(--petri-status-error);
+}
+
+.workspacePinnedSummaryStatus[data-status='done'] > span {
+  background: var(--petri-status-info);
+}
+
+.workspacePinnedSummaryBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 9px 13px var(--petri-space-4);
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+}
+
+.workspacePinnedSummarySection {
+  display: grid;
+  gap: var(--petri-space-1);
+  min-width: 0;
+}
+
+.workspacePinnedSummaryOverview {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+
+.workspacePinnedSummaryPrimaryCard {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 3px;
+  border: 0;
+  border-top: 1px solid var(--petri-border-card);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.workspacePinnedSummaryPrimaryCard {
+  cursor: pointer;
+}
+
+button.workspacePinnedSummaryPrimaryCard:hover {
+  background: transparent; color: var(--petri-text);
+}
+
+.workspacePinnedSummaryPrimaryCard > svg {
+  flex-shrink: 0;
+  color: var(--petri-text-tertiary);
+}
+
+.workspacePinnedSummaryMetricGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--petri-border-card);
+  border-bottom: 1px solid var(--petri-border-card);
+}
+
+.workspacePinnedSummaryMetricCard {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding: var(--petri-space-2) var(--petri-space-1);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.workspacePinnedSummaryMetricCard + .workspacePinnedSummaryMetricCard {
+  padding-left: 10px;
+  border-left: 1px solid var(--petri-border-card);
+}
+
+button.workspacePinnedSummaryMetricCard {
+  cursor: pointer;
+}
+
+button.workspacePinnedSummaryMetricCard:hover {
+  background: transparent; color: var(--petri-text);
+}
+
+.workspacePinnedSummaryMetricCard > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  min-width: 0;
+  color: var(--petri-text-tertiary);
+  font-weight: 600;
+}
+
+.workspacePinnedSummaryMetricCard > strong {
+  margin-left: auto;
+  color: var(--petri-text);
+  font-weight: 650;
+  line-height: 1;
+}
+
+.workspacePinnedSummaryMetricCard > strong small {
+  color: var(--petri-text-tertiary);
+  font-weight: 500;
+}
+
+.workspacePinnedSummaryTaskRow {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  width: 100%;
+  min-height: 40px;
+  padding: var(--petri-space-2) 3px;
+  border: 0;
+  border-top: 1px solid var(--petri-border-card);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.workspacePinnedSummaryTaskRow:hover { background: var(--petri-hover);
+    color: var(--petri-text);
+}
+
+.workspacePinnedSummaryTaskRow > svg {
+  flex-shrink: 0;
+  color: var(--petri-text-tertiary);
+}
+
+.workspacePinnedSummarySectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  min-height: 24px;
+}
+
+.workspacePinnedSummarySectionHeading > button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--petri-text-tertiary);
+  cursor: pointer;
+}
+
+.workspacePinnedSummarySectionHeading > button:hover {
+  color: var(--petri-text);
+}
+
+.workspacePinnedSummaryContext,
+.workspacePinnedSummaryActivity,
+.workspacePinnedSummarySource {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  width: 100%;
+  border: none;
+  border-radius: var(--petri-radius-lg);
+  padding: var(--petri-space-1) var(--petri-space-2);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.workspacePinnedSummaryContext:hover,
+.workspacePinnedSummaryActivity:hover,
+.workspacePinnedSummarySource:hover {
+  background: var(--petri-user-bubble-bg);
+}
+
+.workspacePinnedSummaryContext > svg,
+.workspacePinnedSummaryContext > svg:last-child,
+.workspacePinnedSummaryActivity > svg {
+  flex-shrink: 0;
+  color: var(--petri-text-tertiary);
+}
+
+.workspacePinnedSummaryContext > span,
+.workspacePinnedSummaryActivityText {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.workspacePinnedSummaryContext strong,
+.workspacePinnedSummaryActivityText strong {
+  overflow: hidden;
+  color: var(--petri-text);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspacePinnedSummaryContext small,
+.workspacePinnedSummaryActivityText small {
+  overflow: hidden;
+  color: var(--petri-text-tertiary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.workspacePinnedSummaryActivityIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--petri-text-secondary);
+}
+
+.workspacePinnedSummaryActivityIcon[data-status='running'] {
+  background: transparent;
+  color: var(--petri-status-success-fg);
+}
+
+.workspacePinnedSummaryActivityIcon[data-status='failed'] {
+  background: transparent;
+  color: var(--petri-status-error-fg);
+}
+

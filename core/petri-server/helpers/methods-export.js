@@ -46,7 +46,7 @@ function TEMP_DIR() {
 // BLOCK-220 — 标准工具引用与工具标签是领域数据，随已安装领域包的
 // provides.methods 提供（pack-methods.js）。核心不再内联分析类型→引用表；
 // 包缺失/停用 → 无引用块、无标签（诚实降级，不伪造引文）。
-const packMethods = require('./pack-methods');
+const packMethods = require('./pack/pack-methods');
 
 
 function _gatherAnalysisContextForMethods(userId, opts) {
@@ -230,7 +230,7 @@ async function _renderMethodsParagraph(ctx, { language }) {
   }
 
   try {
-    const { callModelTask } = require('./model-tasks');
+    const { callModelTask } = require('./model/model-tasks');
     const result = await callModelTask({
       role: 'report',
       messages,

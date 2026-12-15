@@ -4,7 +4,7 @@
  * BLOCK-146 B 轨（审视发现 #7）契约测试——HK-01 红绿先行。
  *
  * 域校验主路径化：validateDomainUploads（小数 counts/重复基因名/样本级规则，
- * 单源=helpers/upload-domain-validation.js）此前只在 HTTP multipart 直跑路径
+ * 单源=helpers/approval/upload-domain-validation.js）此前只在 HTTP multipart 直跑路径
  * （tools-executor.js handleToolRun）调用；agent run_tool（MCP/会话）与
  * UI 表单链（AnalysisLaunchPanel 组装 prompt → 会话 → run_tool →
  * _runPluginScript）不触发——小数 counts 被脚本静默 round 后出假成功。

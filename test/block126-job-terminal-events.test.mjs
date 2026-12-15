@@ -31,7 +31,7 @@ function withBusSpy(run) {
 
 test('publishJobTerminalState broadcasts a jobs-domain invalidation with terminal payload', async () => {
   const calls = await withBusSpy(async () => {
-    const { publishJobTerminalState } = require('../core/petri-server/helpers/job-events');
+    const { publishJobTerminalState } = require('../core/petri-server/helpers/observability/job-events');
     publishJobTerminalState('tj_1', 'completed');
     publishJobTerminalState('tj_2', 'failed', { reason: 'hard_timeout' });
   });
@@ -48,7 +48,7 @@ test('publishJobTerminalState never throws even when the bus breaks', async () =
   const original = eventBus.publishInvalidation;
   eventBus.publishInvalidation = () => { throw new Error('bus down'); };
   try {
-    const { publishJobTerminalState } = require('../core/petri-server/helpers/job-events');
+    const { publishJobTerminalState } = require('../core/petri-server/helpers/observability/job-events');
     assert.doesNotThrow(() => publishJobTerminalState('tj_3', 'cancelled'));
   } finally {
     eventBus.publishInvalidation = original;

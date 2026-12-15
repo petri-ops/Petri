@@ -223,7 +223,7 @@ try {
     `目录已移除=${!fs.existsSync(expectedDir)} 分支保留=${branchKept}`);
 
   // ---------- V12 registry 转 removed ----------
-  const contract = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'worktree-contract.js'));
+  const contract = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'git', 'worktree-contract.js'));
   const registry = contract.loadRegistry(dataDir);
   const removedEntry = registry.entries.find((entry) => entry.projectId === child.id);
   assert('V12_registry_removed', removedEntry && removedEntry.status === 'removed' && Boolean(removedEntry.removedAt),

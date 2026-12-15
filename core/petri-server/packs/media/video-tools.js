@@ -4,7 +4,7 @@
  * agent-tools/video-tools.js — BLOCK-482 / C-55 VIDEO-P0 视频成片消费面。
  *
  * tool_compose_video：VideoProjectSpec → 真实 MP4 + 旁白/字幕/讲稿/来源/QA/manifest。
- * 复用 helpers/video-compose.composeVideo（零新依赖）；TTS 在此窄口内授权开启
+ * 复用 helpers/media/video-compose.composeVideo（零新依赖）；TTS 在此窄口内授权开启
  * （不翻转全局 speech-config 默认关）。产物只写工作区 `.petri/video/<runId>/` 影子目录。
  *
  * 诚实边界：ffmpeg/云 TTS 缺席或失败均返回结构化原因，不产出「成功但不可用」MP4；
@@ -75,7 +75,7 @@ async function tool_compose_video(args, ctx, deps = {}) {
   }
   const runId = safeRunId(args.runId);
   const outDir = path.join(resolved.workspaceRoot, '.petri', 'video', runId);
-  const composeFn = deps.composeFn || require('../../helpers/video-compose').composeVideo;
+  const composeFn = deps.composeFn || require('../../helpers/media/video-compose').composeVideo;
   try {
     const result = await composeFn({
       spec,

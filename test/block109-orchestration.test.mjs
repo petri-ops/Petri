@@ -78,11 +78,12 @@ test('callProviderWithNetworkRetry：瞬断重试后成功、耗尽上抛、非�
 });
 
 test('循环层网络重试挂重放过滤器契约（BLOCK-511 S1.1）', () => {
-  const src = readFileSync(resolve(root, 'core', 'petri-server', 'loop-orchestrator.js'), 'utf8');
+  // UPG-P0-04 拆分：单轮 provider 调用段（含网络重试包裹与重放钩子）迁至 provider-turn.js，锚随实现走。
+  const src = readFileSync(resolve(root, 'core', 'petri-server', 'helpers', 'loop-orchestrator', 'provider-turn.js'), 'utf8');
   assert.ok(src.includes('onBeforeRetry: () =>'), 'callProviderWithNetworkRetry 调用处必须挂 onBeforeRetry 钩子');
   assert.ok(src.includes('srEmittedTextLength > 0 || srEmittedToolIds.length > 0'), '仅当已有下发（文本/工具增量）时才装载过滤器');
   assert.ok(src.includes('srReplayFilter = createResumeFilter508'), '钩子必须用 BLOCK-508 同款重放过滤器');
-  const mod = readFileSync(resolve(root, 'core', 'petri-server', 'helpers', 'network-retry.js'), 'utf8');
+  const mod = readFileSync(resolve(root, 'core', 'petri-server', 'helpers', 'web', 'network-retry.js'), 'utf8');
   assert.ok(mod.includes('onBeforeRetry(retry)'), '重试包装必须在每次真实重发前调用钩子');
 });
 

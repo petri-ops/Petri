@@ -174,7 +174,7 @@ module.exports = {
 /**
  * BLOCK-340 P1 — tool_read_video：视频抽帧 → 帧清单 manifest → agent 可读描述。
  *
- * 消费 helpers/video-frames.js 的 extractVideoFrames（复用 ffmpeg 发现与诚实降级）。
+ * 消费 helpers/media/video-frames.js 的 extractVideoFrames（复用 ffmpeg 发现与诚实降级）。
  * 帧以 .petri/frames/<sha256>/ PNG 落盘（readOnly——不改工作区源文件）。
  * agent 收到帧清单 + 文件路径 + manifest 元数据（帧数 / 时长 / 策略）——
  * agent 可用 read_image 逐帧解读（帧 → image parts 的 vision 管线由 gateway 归一）。
@@ -187,7 +187,7 @@ async function tool_read_video(args, ctx) {
   const projectId = ctx && ctx.projectId;
   if (!projectId) return { error: 'project_required', message: '视频抽帧需要有效项目工作区' };
 
-  const { extractVideoFrames } = require('../helpers/video-frames');
+  const { extractVideoFrames } = require('../helpers/media/video-frames');
   const project = dbMod.getProject(String(projectId));
   if (!project || !project.workspace_path) {
     return { error: 'workspace_required', message: '视频抽帧需要本地工作区项目' };

@@ -8,9 +8,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { readCssLogical } from '../scripts/lib/css-logical-read.mjs';
 
 const srcRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'frontend', 'src');
-const read = (rel) => fs.readFileSync(path.join(srcRoot, rel), 'utf8');
+const read = (rel) => readCssLogical(path.join(srcRoot, rel));
 
 const chatCss = read('components/copilot/simple-chat.css');
 // 实现面语料 = copilot 域全部 tsx（sc-* 类消费方含 SimpleChat.tsx 与 SimpleChat/ 子组件）。

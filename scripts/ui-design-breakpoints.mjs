@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { collectLogicalCssSources } from './lib/css-logical-read.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const WIP_CSS = 'frontend/src/pages/project-workspace.module.css'; // 历史常量保留（B-11 并档后无 WIP 阈值）
@@ -78,9 +79,9 @@ export function extractJsBareThresholds(source) {
 
 export function readAllThresholds() {
   const byFile = new Map();
-  for (const f of walk(path.join(ROOT, 'frontend/src'), /\.css$/)) {
-    const rel = path.relative(ROOT, f).split(path.sep).join('/');
-    byFile.set(rel, extractCssThresholds(fs.readFileSync(f, 'utf8')));
+  // UPG-P0-04 — 按逻辑文件聚合（@import 桶 + family partials）；WIP 判断仍用 origin 路径。
+  for (const [rel, source] of collectLogicalCssSources({ root: ROOT })) {
+    byFile.set(rel, extractCssThresholds(source));
   }
   const jsBare = [];
   for (const root of JS_SCAN_ROOTS) {

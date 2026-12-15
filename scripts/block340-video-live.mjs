@@ -19,7 +19,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PLATFORM = process.platform;
 const EVIDENCE = path.join(ROOT, 'acceptance', 'block-340');
 
-const { extractVideoFrames, probeFfmpeg } = require(path.join(ROOT, 'core/petri-server/helpers/video-frames.js'));
+const { extractVideoFrames, probeFfmpeg } = require(path.join(ROOT, 'core/petri-server/helpers/media/video-frames.js'));
 
 const assertions = [];
 function assert(name, pass, detail) {

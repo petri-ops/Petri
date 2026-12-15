@@ -85,6 +85,7 @@ test('STALL-ROOT idle 段且已有可见输出 → 不重试（防重复交付�
 });
 
 test('W1 orchestrator 把 provider_retry 投影为 agent_status(phase=provider_retry, reasonCode)', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core', 'petri-server', 'loop-orchestrator.js'), 'utf8');
+  // UPG-P0-04 拆分：流事件聚合（provider_retry 投影）在 helpers/loop-orchestrator/provider-turn.js，锚随实现走。
+  const src = fs.readFileSync(path.join(ROOT, 'core', 'petri-server', 'helpers', 'loop-orchestrator', 'provider-turn.js'), 'utf8');
   assert.match(src, /event\.type === 'provider_retry'[\s\S]{0,400}phase: 'provider_retry'[\s\S]{0,200}reasonCode/, '投影接线在案');
 });

@@ -1,5 +1,7 @@
 'use strict';
 
+const { isPlainObject } = require('../../packages/std/is-plain-object');
+
 /**
  * helpers/user-prefs.js — 多端用户偏好（主题/字号/强调色）落点单源（BLOCK-203 W4a P2）。
  *
@@ -23,6 +25,7 @@ const fs = require('fs');
 const path = require('node:path');
 const schema = require('../../packages/shared-config/config-schema.js');
 const dataPaths = require('../../shared-backend/data-paths.js');
+const { atomicWriteJson } = require('../../packages/std/atomic-file');
 
 const FAMILY = 'user-prefs';
 const FILENAME = 'user-prefs.json';
@@ -31,10 +34,6 @@ const lookup = (family, storagePath) => schema.findEntryByPath(family, storagePa
 
 /** 钳位边界取注册表声明，不在这里抄第二份数字（history: "曾漏 blue" 就是两份集合各自维护的下场）。 */
 const FONT_SCALE_ENTRY = schema.findKeyEntry('userPrefs.fontScale');
-
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
 
 function diagnostic(code, keyPath, message) {
   return { code, path: keyPath, family: FAMILY, message };
@@ -85,12 +84,9 @@ function normalizeEntry(keyPath, raw) {
   return { value: check.normalized };
 }
 
-/** 原子写：临时文件 + rename（既有写法保留，避免半写文件）。 */
+/** 原子写：std atomic-file 单源（D1；pid 临时名 + rename，避免半写文件）。 */
 function persist(dataDir, prefs) {
-  fs.mkdirSync(path.dirname(prefsFile(dataDir)), { recursive: true });
-  const tmp = `${prefsFile(dataDir)}.tmp`;
-  fs.writeFileSync(tmp, `${JSON.stringify(prefs, null, 2)}\n`, 'utf8');
-  fs.renameSync(tmp, prefsFile(dataDir));
+  atomicWriteJson(prefsFile(dataDir), prefs, { trailingNewline: true });
   return prefs;
 }
 

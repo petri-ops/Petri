@@ -1,5 +1,7 @@
 'use strict';
 
+const { isPlainObject } = require('../../packages/std/is-plain-object');
+
 /**
  * helpers/mcp-server-policy.js — 服务级 MCP 治理策略（BLOCK-221 / Q8 垂直切片）。
  *
@@ -34,10 +36,6 @@ const EMPTY_POLICY = Object.freeze({ trust: 'ask', allow: [], block: [] });
 
 function policyFilePath() {
   return path.join(dataPaths.resolveDataDir(), FILENAME);
-}
-
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
 function normalizePolicy(raw) {

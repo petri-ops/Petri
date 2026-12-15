@@ -13,8 +13,8 @@
 
 const agentTaskStore = require('../../agent-task-store');
 const dbMod = require('../../db');
-const agentPause = require('../../helpers/agent-pause');
-const { buildTeamView, stopTeam } = require('../../helpers/agent-team');
+const agentPause = require('../../helpers/agent/agent-pause');
+const { buildTeamView, stopTeam } = require('../../helpers/agent/agent-team');
 
 function userIdOf(req) {
   return req.user && req.user.id ? String(req.user.id) : '';

@@ -41,7 +41,7 @@ const dataDir = process.env.PETRI_LOCAL_DATA_DIR;
 }
 
 const db = require(path.join(ROOT, 'core', 'petri-server', 'db.js'));
-const contract = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'worktree-contract.js'));
+const contract = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'git', 'worktree-contract.js'));
 
 after(() => {
   try { rmSync(tempRoot, { recursive: true, force: true }); } catch { /* Windows 句柄延迟释放 */ }

@@ -13,10 +13,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { familyRootOf, readCssLogical } from '../scripts/lib/css-logical-read.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'frontend', 'src');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = (rel) => readCssLogical(path.join(ROOT, rel));
 
 function walk(dir) {
   const out = [];
@@ -28,6 +29,7 @@ function walk(dir) {
     }
     if (!/\.(css|ts|tsx|js|jsx)$/.test(entry.name)) continue;
     if (/\.(test|spec)\.(ts|tsx|js|jsx)$/.test(entry.name)) continue;
+    if (entry.name.endsWith('.css') && familyRootOf(full) !== null) continue;
     out.push(full);
   }
   return out;
@@ -85,7 +87,7 @@ test('B1-3 全源零裸 z-index（CSS 94 + 内联 10 全量 token 化）', () =>
   const offenders = [];
   let tokenUses = 0;
   for (const file of walk(SRC)) {
-    const text = stripComments(fs.readFileSync(file, 'utf8'));
+    const text = stripComments(readCssLogical(file));
     const hits = text.match(BARE_Z);
     BARE_Z.lastIndex = 0;
     if (hits && hits.length) offenders.push(`${path.relative(SRC, file)}:${hits.length}`);

@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { collectLogicalCssSources } from './lib/css-logical-read.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = path.join(ROOT, 'acceptance/post-s7-2026-11-10/h10/color-baseline.json');
@@ -51,20 +52,10 @@ export function evaluate(perFile, baseline) {
   return { ok: issues.length === 0, issues, total: Object.values(perFile).reduce((a, c) => a + c, 0), perFile };
 }
 
-function walk(dir, out = {}) {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const abs = path.join(dir, e.name);
-    if (e.isDirectory()) { if (e.name !== 'node_modules') walk(abs, out); continue; }
-    if (!/\.(css|scss)$/.test(e.name)) continue;
-    const rel = path.relative(ROOT, abs).split(path.sep).join('/');
-    out[rel] = fs.readFileSync(abs, 'utf8');
-  }
-  return out;
-}
-
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
-  const files = walk(CSS_ROOT);
+  // UPG-P0-04 — CSS 面按逻辑文件聚合（@import 桶 + family partials），保持 perFile 键与计数口径。
+  const files = Object.fromEntries(collectLogicalCssSources({ root: ROOT, cssRoot: CSS_ROOT }));
   const perFile = scanColorDebt(files);
   const baseline = fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')) : null;
   const r = evaluate(perFile, baseline);

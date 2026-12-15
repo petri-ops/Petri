@@ -26,7 +26,7 @@ const {
   buildToolRouteDecisionRequest,
   narrowToolDefsByFamily,
   resolveToolRoute,
-} = require(path.join(root, 'core', 'petri-server', 'helpers', 'tool-router.js'));
+} = require(path.join(root, 'core', 'petri-server', 'helpers', 'tools', 'tool-router.js'));
 const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require(path.join(root, 'core', 'petri-server', 'agent-tools', 'tool-defs.js'));
 
 const NO_SLEEP = async () => {};

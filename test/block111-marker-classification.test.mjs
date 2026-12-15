@@ -37,7 +37,7 @@ const {
   buildMarkerDecisionRequest,
   isMarkerGuardEnabled,
   lookupCellTypeWithConfidence,
-} = require(path.join(root, 'core', 'petri-server', 'helpers', 'interpret.js'));
+} = require(path.join(root, 'core', 'petri-server', 'helpers', 'agent', 'interpret.js'));
 
 const NO_SLEEP = async () => {};
 

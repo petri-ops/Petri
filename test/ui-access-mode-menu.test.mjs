@@ -5,7 +5,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.join(ROOT, 'frontend/src/components/copilot/SimpleChat.tsx');
+const SRC = path.join(ROOT, 'frontend/src/components/copilot/SimpleChat/SimpleChatComposer.tsx');
 
 function accessMenuSource() {
   const src = fs.readFileSync(SRC, 'utf8');

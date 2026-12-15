@@ -350,7 +350,7 @@ async function _generateQuestionsViaLLM(doc, outcomes, count) {
     'learning_outcomes:\n' +
     outcomes.map((o, i) => i + 1 + '. ' + o).join('\n');
 
-  const { callModelTask, parseJsonText } = require('../helpers/model-tasks');
+  const { callModelTask, parseJsonText } = require('../helpers/model/model-tasks');
   const result = await callModelTask({
     role: 'explanation',
     messages: [

@@ -2,14 +2,14 @@
  * routes/ai-agent/decisions.js — BLOCK-116 W2 决策观测面（只读聚合）。
  *
  * GET /api/ai/decisions/summary?days=7 → 按接点聚合：调用量/均延迟/降级率/最近时间。
- * 数据源=decision_log（helpers/decision-log.js summarizeDecisions）；DB 不可用诚实返回
+ * 数据源=decision_log（helpers/decision/decision-log.js summarizeDecisions）；DB 不可用诚实返回
  * available:false，不伪造空统计。
  */
 'use strict';
 
 const express = require('express');
 
-const decisionLog = require('../../helpers/decision-log');
+const decisionLog = require('../../helpers/decision/decision-log');
 const decisionConfig = require('../../helpers/decision-config');
 
 module.exports = {

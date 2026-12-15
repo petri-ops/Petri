@@ -22,7 +22,7 @@ const settings = require('../helpers/mcp-settings');
 // BLOCK-511 S3.1b — MCP 变更路由统一挂本机桌面 Origin 门
 const { requireTrustedDesktopOrigin } = require('../helpers/local-request-boundary');
 // BLOCK-511 S3.4 — async 路由抛错兜底
-const { asyncHandler } = require('../helpers/async-handler');
+const { asyncHandler } = require('../helpers/runtime/async-handler');
 const manager = require('../mcp/client-manager');
 const toolPolicy = require('../helpers/mcp-tool-policy');
 const serverPolicy = require('../helpers/mcp-server-policy');

@@ -1,7 +1,7 @@
 /**
  * BLOCK-199 P4① — 「设置页改了阈值必须真的生效」的红→绿契约（离线·零网络）。
  *
- * 缺陷（P0 实码核实）：`core/petri-server/helpers/tool-router.js:22` 在模块加载时把
+ * 缺陷（P0 实码核实）：`core/petri-server/helpers/tools/tool-router.js:22` 在模块加载时把
  * `thresholdForPoint('tool-route')` 冻结成模块常量，`:90` 的 meta 与 `:96` 的采纳判定全程用它；
  * 而同族 `intent-router.js:81` 走的是 `runtime.threshold ?? INTENT_ROUTE_THRESHOLD`。
  * 后果=用户在设置页改 tool-route 阈值，落盘成功、回显正确，**判定值永不变**。
@@ -20,8 +20,8 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { resolveToolRoute, TOOL_ROUTE_THRESHOLD, TOOL_FAMILIES } = require(path.join(ROOT, 'core/petri-server/helpers/tool-router.js'));
-const { thresholdForPoint } = require(path.join(ROOT, 'core/petri-server/helpers/decision-thresholds.js'));
+const { resolveToolRoute, TOOL_ROUTE_THRESHOLD, TOOL_FAMILIES } = require(path.join(ROOT, 'core/petri-server/helpers/tools/tool-router.js'));
+const { thresholdForPoint } = require(path.join(ROOT, 'core/petri-server/helpers/decision/decision-thresholds.js'));
 
 const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), 'b199-toolroute-'));
 const decisionFile = path.join(sandbox, 'decision-config.json');

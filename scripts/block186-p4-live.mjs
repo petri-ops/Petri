@@ -219,7 +219,7 @@ async function main() {
     }
 
     // D：验证**已发布的 computeTTFS** 对真实跨进程数据算出非 null（注入 temp 库句柄，非重实现 SQL）
-    const funnelLog = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'funnel-log.js'));
+    const funnelLog = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'observability', 'funnel-log.js'));
     const readDb = new Database(dbPath, { readonly: true });
     funnelLog._setFunnelDb(readDb);
     const ttfs = await funnelLog.computeTTFS();

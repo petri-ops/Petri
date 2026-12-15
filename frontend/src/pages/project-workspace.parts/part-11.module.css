@@ -1,0 +1,375 @@
+/* ── BLOCK-89 / UI-378 文件操作：拖拽落点高亮 + 右键菜单 + 弹层族 ── */
+
+.fileTreeRowDropTarget {
+  background: var(--petri-accent-bg);
+  box-shadow: inset 0 0 0 1.5px var(--petri-text);
+}
+
+.fileTreeOpsError {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 5px 10px 7px;
+  color: var(--petri-danger);
+}
+
+.fileTreeMenuLayer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--petri-z-dropdown);
+}
+
+.fileTreeMenu {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  min-width: 148px;
+  padding: var(--petri-space-1);
+  background: var(--petri-bg-surface);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  box-shadow: var(--petri-shadow-menu);
+}
+
+.fileTreeMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  padding: var(--petri-space-1) 9px;
+  border: 0;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fileTreeMenuItem:hover {
+  background: var(--petri-hover);
+}
+
+.fileTreeMenuItemDanger {
+  color: var(--petri-danger);
+}
+
+.fileTreeDialogBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--petri-z-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.fileTreeDialog {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: min(360px, calc(100vw - 48px));
+  max-height: min(420px, calc(100vh - 64px));
+  padding: 14px;
+  background: var(--petri-bg-surface);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  box-shadow: var(--petri-shadow-float);
+}
+
+.fileTreeDialogTitle {
+  margin: 0;
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+}
+
+.fileTreeDeleteList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.fileTreeDeleteItem {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  margin: 0;
+  color: var(--petri-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fileTreeDialogHint {
+  margin: var(--petri-space-1) 0 0;
+  color: var(--petri-text-tertiary);
+  font-size: var(--petri-font-size-xs);
+}
+
+.fileTreeDialogInput {
+  min-width: 0;
+  padding: var(--petri-space-2) 9px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  font-family: inherit;
+}
+
+.fileTreeDialogInput:focus {
+  outline: none;
+  border-color: var(--petri-accent);
+}
+
+.fileTreeDialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--petri-space-3);
+  margin-top: 2px;
+}
+
+.fileTreeDialogButton {
+  padding: 5px var(--petri-space-4);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font-size: var(--petri-font-size-body);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.fileTreeDialogButton:hover {
+  background: var(--petri-hover);
+}
+
+.fileTreeDialogButton:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.fileTreeDialogButtonPrimary {
+  border-color: var(--petri-accent);
+  background: var(--petri-accent);
+  color: #fff;
+}
+
+.fileTreeDialogButtonDanger {
+  border-color: var(--petri-danger);
+  background: var(--petri-danger);
+  color: #fff;
+}
+
+.fileTreeDirCrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  min-height: 22px;
+  font-size: var(--petri-font-size-xs);
+}
+
+.fileTreeDirCrumbSeg {
+  border: 0;
+  padding: 1px 3px;
+  background: transparent;
+  color: var(--petri-text-muted);
+  font-size: var(--petri-font-size-xs);
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: var(--petri-radius-sm);
+}
+
+.fileTreeDirCrumbSeg:hover {
+  background: var(--petri-hover);
+}
+
+.fileTreeDirCrumbSep {
+  color: var(--petri-text-tertiary);
+}
+
+.fileTreeDirList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 120px;
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  padding: var(--petri-space-1);
+}
+
+.fileTreeDirRow {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  min-height: 26px;
+  padding: 2px var(--petri-space-2);
+  border: 0;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fileTreeDirRow:hover {
+  background: var(--petri-hover);
+}
+
+.fileTreeDirRow svg:last-child {
+  margin-left: auto;
+  color: var(--petri-text-tertiary);
+}
+
+.fileTreeDirEmpty {
+  margin: auto;
+  color: var(--petri-text-tertiary);
+}
+
+.workspaceFiles {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: var(--petri-surface);
+}
+
+.workspaceFilesMain {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspaceFilesToolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 5px var(--petri-space-3);
+  border-bottom: 1px solid var(--petri-divider);
+  background: var(--petri-surface);
+}
+
+.workspaceBreadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--petri-text-secondary);
+  font-size: var(--petri-font-size-sm);
+}
+
+.workspaceBreadcrumbSegment {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 150px;
+  overflow: hidden;
+  padding: 3px 2px;
+  border: 0;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.workspaceBreadcrumbSegment:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.workspaceBreadcrumbSeparator {
+  flex: 0 0 auto;
+  color: var(--petri-text-tertiary);
+}
+
+.workspaceBreadcrumbFile {
+  flex: 0 1 auto;
+  min-width: 32px;
+  overflow: hidden;
+  color: var(--petri-text);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspaceBreadcrumbEmpty {
+  flex: 0 0 auto;
+  padding-left: var(--petri-space-1);
+  color: var(--petri-text-tertiary);
+}
+
+.workspaceTreeToggle {
+  position: relative;
+  z-index: var(--petri-z-base);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+  margin-left: 0;
+  width: 36px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  padding: 0;
+  border-radius: var(--petri-radius-md);
+}
+
+.workspaceTreeToggle:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.workspaceFileTreePaneWrap {
+  display: flex;
+  flex-shrink: 0;
+  min-height: 0;
+  min-width: 96px;
+  border-left: 1px solid var(--petri-divider);
+  background: var(--petri-bg-surface);
+  overflow: hidden;
+}
+
+.workspaceFileTreePane {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: auto;
+  padding: 10px 10px var(--petri-space-3);
+  background: var(--petri-bg-surface);
+}
+
+.workspaceFileTreeResize {
+  width: 6px;
+  flex-shrink: 0;
+  cursor: ew-resize;
+  background: transparent;
+  position: relative;
+}
+

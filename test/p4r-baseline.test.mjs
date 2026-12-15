@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 
 import { fingerprintRealDataRoot } from '../scripts/g0-rs-p4r-capture.mjs';
 import { captureBaseline } from '../scripts/g0-rs-p4r-baseline.mjs';
+import { resolveBioPackRoot } from '../scripts/g0-rs-p4r-pack.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO_DB = path.join(REPO_ROOT, 'core', 'petri-server', 'petri.db');
@@ -44,10 +45,17 @@ function rRuntimeBlocker() {
 }
 
 const R_BLOCKER = rRuntimeBlocker();
+function bioPackBlocker() {
+  const root = resolveBioPackRoot();
+  if (!root) return 'requires petri-pack-bio (set PETRI_BIO_PACK_ROOT or check out sibling repo)';
+  if (!existsSync(path.join(root, 'registry', 'tool-registry.json'))) return 'petri-pack-bio is missing registry/tool-registry.json';
+  return null;
+}
+const BIO_BLOCKER = bioPackBlocker();
 
 test(
   'the baseline measures the real path, not argument validation',
-  { timeout: 900000, skip: R_BLOCKER ?? false },
+  { timeout: 900000, skip: R_BLOCKER ?? BIO_BLOCKER ?? false },
   async () => {
     const devDbBefore = existsSync(REPO_DB) ? statSync(REPO_DB).mtimeMs : null;
     const realRootBefore = fingerprintRealDataRoot(REAL_DATA_ROOT);
@@ -99,10 +107,12 @@ test(
 );
 
 test('the R-backed baseline test is not silently skipped', () => {
-  if (R_BLOCKER) {
-    assert.match(R_BLOCKER, /Rscript/);
-    console.error(`[p4r-baseline] real-path coverage SKIPPED: ${R_BLOCKER}`);
+  const blockers = [R_BLOCKER, BIO_BLOCKER].filter(Boolean);
+  if (blockers.length) {
+    for (const blocker of blockers) assert.match(blocker, /Rscript|petri-pack-bio/);
+    console.error(`[p4r-baseline] real-path coverage SKIPPED: ${blockers.join('; ')}`);
   } else {
     assert.equal(R_BLOCKER, null);
+    assert.equal(BIO_BLOCKER, null);
   }
 });

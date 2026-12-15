@@ -1,5 +1,7 @@
 'use strict';
 
+const { isPlainObject } = require('../../packages/std/is-plain-object');
+
 /**
  * helpers/config-transfer.js — 设置全景导出 / 导入 / 按区重置（BLOCK-201 W2）。
  *
@@ -23,23 +25,23 @@ const schema = require('../../packages/shared-config/config-schema.js');
 const flags = require('./feature-flags');
 const decisions = require('./decision-config');
 const aiSettings = require('./ai-settings');
-const keymap = require('./keymap');
-const reasoningConfig = require('./reasoning-config');
-const network = require('./network-config');
+const keymap = require('./config/keymap');
+const reasoningConfig = require('./config/reasoning-config');
+const network = require('./web/network-config');
 const runtimePolicy = require('./runtime-policy');
 const userPrefs = require('./user-prefs');
 const skillPrefs = require('../../shared-backend/skill-prefs.js');
 const userRules = require('./agent-user-rules');
 const mcpSettings = require('./mcp-settings');
 const toolPolicy = require('./mcp-tool-policy');
-const memoryPolicy = require('./memory-policy');
-const subagentProfile = require('./subagent-profile');
-const trustPolicy = require('./trust-policy');
-const retention = require('./data-retention');
-const webSearch = require('./web-search-config');
-const modelAccess = require('./model-access'); // BLOCK-264（C-37）
-const ocrConfig = require('./ocr-config'); // BLOCK-454-P3（2026-11-18 同步补接线：族登记已在上游，导出/导入/重置三面缺失）
-const speechConfig = require('./speech-config'); // BLOCK-454-P6（同上）
+const memoryPolicy = require('./config/memory-policy');
+const subagentProfile = require('./config/subagent-profile');
+const trustPolicy = require('./approval/trust-policy');
+const retention = require('./config/data-retention');
+const webSearch = require('./web/web-search-config');
+const modelAccess = require('./model/model-access'); // BLOCK-264（C-37）
+const ocrConfig = require('./media/ocr-config'); // BLOCK-454-P3（2026-11-18 同步补接线：族登记已在上游，导出/导入/重置三面缺失）
+const speechConfig = require('./media/speech-config'); // BLOCK-454-P6（同上）
 
 const CONFIG_TRANSFER_FORMAT = 'petri-config';
 const CONFIG_TRANSFER_VERSION = 1;
@@ -90,10 +92,6 @@ const CONFIG_TRANSFER_EXCLUDES = Object.freeze([
 ]);
 
 const lookup = (family, storagePath) => schema.findEntryByPath(family, storagePath);
-
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
 
 function readDecisionOverrides() {
   try {

@@ -6,7 +6,7 @@
 
 const { execFile } = require('child_process');
 const logger = require('../../../shared-backend/logger');
-const { publishJobTerminalState } = require('../../helpers/job-events');
+const { publishJobTerminalState } = require('../../helpers/observability/job-events');
 const { ARTIFACT_SCHEMA_VERSION } = require('../../../shared-backend/schema-versions');
 const { decodeRDeparseManifest } = require('../../../shared-backend/r-deparse-decode');
 const {
@@ -16,7 +16,7 @@ const {
   releaseActiveToolJob,
 } = require('../../helpers/tools-executor/active-job');
 const { resolveLifecycleDurations } = require('../../helpers/process-lifecycle');
-const { activeToolJobs, countActiveUserToolJobs, notifyScheduler } = require('../../helpers/tool-job-lifecycle-registry');
+const { activeToolJobs, countActiveUserToolJobs, notifyScheduler } = require('../../helpers/task/tool-job-lifecycle-registry');
 // 装置层（心跳/硬超时）直接走 better-sqlite3 原句柄；db 参数是高层模块。
 let lifecycleDb = null;
 try {
@@ -30,7 +30,7 @@ const {
 } = require('../../helpers/artifact-truth');
 const { checkAllowedDownstream } = require('../../agent-tools/agent-tool-policy');
 const { createResultArchive } = require('../../packs/result-studio/result-archive');
-const { validateDomainUploads } = require('../../helpers/upload-domain-validation');
+const { validateDomainUploads } = require('../../helpers/approval/upload-domain-validation');
 
 const { createExecutionProvenance, attachProvenanceToResult } = require('../../../shared-backend/execution-provenance');
 const { collectExecutionInputs, writeArtifactManifest } = require('../../../shared-backend/artifact-manifest');

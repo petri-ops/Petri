@@ -1,5 +1,7 @@
 'use strict';
 
+const { isPlainObject } = require('../../packages/std/is-plain-object');
+
 /**
  * helpers/mcp-oauth-store.js — BLOCK-239 MCP OAuth 凭据存储。
  *
@@ -17,7 +19,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const dataPaths = require('../../shared-backend/data-paths.js');
-const { encryptSecret, decryptSecret } = require('./mcp-env-crypto');
+const { encryptSecret, decryptSecret } = require('./approval/mcp-env-crypto');
 
 const FILENAME = 'mcp-oauth.json';
 const VERSION = 1;
@@ -25,10 +27,6 @@ const PENDING_TTL_MS = 10 * 60 * 1000;
 
 function oauthFilePath() {
   return path.join(dataPaths.resolveDataDir(), FILENAME);
-}
-
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
 function readRawStore() {
@@ -131,7 +129,7 @@ function writeEntry(serverId, entry) {
     const file = oauthFilePath();
     fs.mkdirSync(path.dirname(file), { recursive: true });
     // W5-03：登记表原子写单源（atomic-file，tmp+rename）
-    require('../../shared-backend/atomic-file').atomicWriteJson(file, { version: VERSION, servers: store.servers });
+    require('../../packages/std/atomic-file').atomicWriteJson(file, { version: VERSION, servers: store.servers });
     return { ok: true, entry: readEntry(id) };
   } catch (error) {
     return { ok: false, error: 'write_failed', message: String(error && error.message) };
@@ -171,7 +169,7 @@ function removeServer(serverId) {
     const file = oauthFilePath();
     fs.mkdirSync(path.dirname(file), { recursive: true });
     // W5-03：登记表原子写单源（atomic-file，tmp+rename）
-    require('../../shared-backend/atomic-file').atomicWriteJson(file, { version: VERSION, servers: store.servers });
+    require('../../packages/std/atomic-file').atomicWriteJson(file, { version: VERSION, servers: store.servers });
     return { ok: true, removed: true };
   } catch (error) {
     return { ok: false, error: 'write_failed', message: String(error && error.message) };

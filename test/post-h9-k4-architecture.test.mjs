@@ -123,7 +123,7 @@ test('K-22/K-18：债读数在场（读数型+活源一致；入册/收窄/拆�
   assert.equal(typeof truth.archDebt.sizeFiles, 'number');
   assert.equal(typeof truth.archDebt.loopOrchestratorInManifest, 'boolean');
 {
-  // BLOCK-511 S1：重试逻辑抽到 helpers/network-retry.js 后净减行；与 big-file-anchor/code-size 台账同源活源
+  // BLOCK-511 S1：重试逻辑抽到 helpers/web/network-retry.js 后净减行；与 big-file-anchor/code-size 台账同源活源
   const anchor = JSON.parse(fs.readFileSync(path.join(ROOT, 'acceptance/post-s7-2026-11-10/h9/big-file-anchor.json'), 'utf8'));
   assert.equal(truth.archDebt.loopOrchestratorLines, anchor.files.find((f) => f.path === 'core/petri-server/loop-orchestrator.js').lines);
 }

@@ -17,6 +17,9 @@ import { join, resolve } from 'node:path';
 const tempRoot = mkdtempSync(join(tmpdir(), 'block67-routes-'));
 process.env.PETRI_DB_PATH = join(tempRoot, 'routes.db');
 process.env.PETRI_LOCAL_DATA_DIR = join(tempRoot, 'local-data');
+// W7-10 起 drag-out token 为每 boot 随机（env 可覆写）；固定本测常量以继续验证
+// 「Origin:null + 正确 token 放行 / 错 token 拒绝」契约（既有测试未随 W7-10 同步）。
+process.env.PETRI_LOCAL_REQUEST_TOKEN = 'desktop-local';
 
 const require = createRequire(import.meta.url);
 {
@@ -88,7 +91,13 @@ after(async () => {
 });
 
 async function req(pathname, { method = 'GET', body, headers } = {}) {
-  const r = await fetch(`${baseUrl}${pathname}`, { method, headers: { 'content-type': 'application/json', ...headers }, ...(body ? { body: JSON.stringify(body) } : {}) });
+  // 本测固定 PETRI_LOCAL_REQUEST_TOKEN 以验证 drag-out token 契约；无 Origin 的本地变更动词
+  // 按 L1-3 需携带 x-petri-local-request-token 头（真实后端栈同约定）。
+  const testHeaders = { 'content-type': 'application/json' };
+  if (['POST', 'PUT', 'DELETE', 'PATCH'].includes(String(method).toUpperCase())) {
+    testHeaders['x-petri-local-request-token'] = 'desktop-local';
+  }
+  const r = await fetch(`${baseUrl}${pathname}`, { method, headers: { ...testHeaders, ...headers }, ...(body ? { body: JSON.stringify(body) } : {}) });
   return { status: r.status, headers: r.headers, body: r.headers.get('content-type')?.includes('json') ? await r.json() : Buffer.from(await r.arrayBuffer()) };
 }
 

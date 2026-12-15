@@ -5,31 +5,24 @@
  *
  * Pure agent loop state machine extracted from agent-runner.js.
  * Contains:
- * - 5 _loop* closures (_loopInit, _loopEmitIterationEvent, _loopPersistPhase,
- *   _loopSaveCheckpoint, _loopPersistProgressIteration)
- * - Loop body for-loop (MAX_AGENT_ITERS iterations)
+ * - Loop body for-loop (MAX_AGENT_ITERS iterations), tool batch assembly
+ *   (角色为 tool 的 messages 装配点在本文件 onResult —— post-s7-hygiene B-06)
  * - 6 loop state variables (loopState, loopRunId, loopSequence, loopIterations,
  *   loopAbortedByController, loopPublicConclusion)
+ * - Thin wrappers wiring the extracted modules below
+ *
+ * UPG-P0-04 split（helpers/loop-orchestrator/，均不反向 require 本文件）:
+ * - result-cards.js          结果卡 / 产物文件名纯函数
+ * - vision-cache.js          BLOCK-155 单 run 读图记忆化缓存
+ * - run-persistence.js       run/迭代持久化闭包（init / checkpoint / progress / loop_iteration 事件）
+ * - provider-turn.js         单轮 provider 调用 + finalization 重试 + BLOCK-508 stall-resume + 流事件聚合
+ * - post-turn.js             轮后收口（校验/诊断/决策/迭代落库/终态持久化）
  *
  * PHASE 3.1 split:
  * - NO harness-workflow-state references (avoids circular dependency)
  * - Receives dependencies via constructor/parameters
  * - Pure state machine, no system prompt or LLM client logic
  */
-
-const {
-  buildLoopRun,
-  buildIteration,
-  stableHash,
-  REASON_CODES,
-  normalizeLoopAutomationMode,
-} = require('../shared-backend/loop-contract');
-const {
-  deriveObservedStateDigest,
-  mapDecisionToIterationStatus,
-} = require('../shared-backend/loop-controller');
-const { logError } = require('../shared-backend/error-log');
-const { decideIterationOutcome } = require('./helpers/loop-decision');
 
 // W5-18（repair-roadmap-2026-12-07）— 事件/状态路径静默 catch 有界计数留痕：
 // 此前 4 处裸 catch {} 完全无痕（终态恢复/解析/校验/修复策略选择），失败不可见。
@@ -42,64 +35,36 @@ function noteSilentCatch(where, e) {
     console.warn(`[loop-orchestrator] silent-catch #${silentCatchCount} at ${where}: ${(e && e.message) || e}`);
   }
 }
-// BLOCK-508 — agent 循环层 stall-resume：纯函数决策/去重/checkpoint，不碰 provider 层
-const {
-  shouldResumeOnStall: shouldResumeStall508,
-  createResumeEventFilter: createResumeFilter508,
-  buildGenerationCheckpoint: buildGenCheckpoint508,
-  STALL_RESUME_LIMITS: STALL_LIMITS_508,
-} = require('../shared-backend/loop-stall-resume');
 // BLOCK-171 CP-1 — 运行内工具协作取消注册表（cancellable 族 AbortSignal 原语）
 const {
   createToolCancellation,
   releaseToolCancellation,
-} = require('./helpers/tool-cancel-registry');
+} = require('./helpers/tools/tool-cancel-registry');
 // BLOCK-171 CP-2 — 动态防护确认通道写侧（require-ack 放行真值，task 内内存态）
 const {
   createGuardAcks,
   releaseGuardAcks,
-} = require('./helpers/guard-ack-store');
+} = require('./helpers/approval/guard-ack-store');
 // BLOCK-180 P0 — 审批请求一等资源（任务内生命周期；注册/决策/指纹放行）
 const {
   createApprovalRequests,
   releaseApprovalRequests,
 } = require('./helpers/approval-request-store');
 // BLOCK-244 Q1-REM — 结构化提问资源随任务释放（超时/取消如实降级）
-const { releaseUserQuestions } = require('./helpers/user-question-store');
+const { releaseUserQuestions } = require('./helpers/agent/user-question-store');
 // BLOCK-176 CP-18 — 任务级成本硬熔断（ai-settings costCapCny；上限未配置=零行为变化）
 const { resolveCostCapCny, isCostCapExceeded } = require('./helpers/cost-cap');
 const { getAiSettings } = require('./helpers/ai-settings');
 const { summarizeAiUsage } = require('./helpers/ai-usage');
 // UI-523 — 每次模型调用的实测用量事件（composer 计量条数据源；纯函数构造）
-const { buildRunUsageEvent, createRunUsageTotals, accumulateRunUsage } = require('./helpers/run-usage');
+const { buildRunUsageEvent, createRunUsageTotals, accumulateRunUsage } = require('./helpers/model/run-usage');
 // BLOCK-179 — 正文工具块修复提升（扫描+fail-closed 决策；keep 零行为变化）
-const { scanPlainTextToolCalls } = require('./helpers/tool-call-repair');
+const { scanPlainTextToolCalls } = require('./helpers/tools/tool-call-repair');
 // EVO-1 — Observe 自观测写入咽喉（fail-soft；5 类 catch 点旁路落本地 incidents 表，零外发）
-const { recordIncident } = require('./helpers/incident-log');
-const {
-  persistLoopRun,
-  updateLoopRunStatus,
-  getLoopRun,
-  listLoopIterations,
-  persistLoopIteration,
-  saveContextCheckpoint,
-  getToolJob,
-} = require('./db');
-const {
-  buildIterationCheckpoint,
-} = require('../shared-backend/loop-checkpoint');
-const {
-  validateArtifact,
-} = require('../shared-backend/loop-validator-registry');
-const {
-  diagnoseFailure,
-} = require('../shared-backend/loop-failure-diagnoser');
-const {
-  selectRepairStrategy,
-} = require('../shared-backend/loop-repair-strategy');
+const { recordIncident } = require('./helpers/observability/incident-log');
+const { updateLoopRunStatus, getLoopRun } = require('./db');
 const {
   MAX_AGENT_ITERS,
-  MAX_FINALIZATION_ATTEMPTS,
   MAX_CONTINUATION_CHAINS,
   MAX_CONTINUATION_TOKENS,
   shouldFinalizeAgentIteration,
@@ -108,7 +73,6 @@ const {
   mergeContinuationText,
   resolveTruncationTokens,
   resolveOutputBudget,
-  buildFinalizationRetryRequest,
   createAgentProgressRecorder,
   createContinuationGuard,
   runAgentToolCallBatch,
@@ -133,22 +97,27 @@ const {
 // 此处曾错误地从 ./agent-tools 解构，得到 undefined，导致任何工具调用
 // 在 localizeToolResult(envelope.data) 处抛 "not a function"，agent task 整体 failed。
 const { localizeToolResult } = require('./helpers/system-prompt');
-const { isUserInputRequiredError } = require('../shared-backend/task-confirmation-hooks');
 // BLOCK-51 P2 — 上下文熔断：预算估算 + 超窗修剪
 const { runContextBudgetStep } = require('./agent-tools/context-budget-step');
 const { countTokens } = require('./helpers/token-estimator');
-const { createFreshnessTracker, applyFreshnessMark } = require('./helpers/context-freshness');
+const { createFreshnessTracker, applyFreshnessMark } = require('./helpers/agent/context-freshness');
 // BLOCK-155 — 真·单通道 vision：用户图片附件行在请求体侧内联为 image_url 部件
 //（纯变换，messages 本体不突变）；读图与 read_image 工具同源（vision-image-io）。
 const { inlineVisionImagesForRequest, lastUserAttachmentImagePaths } = require('./agent-tools/vision-inline');
-const { readWorkspaceImageDataUrl } = require('./agent-tools/vision-image-io');
-// BLOCK-511 S1.1 — 瞬断重试纯逻辑抽到 helpers/network-retry.js（主文件净减行），
+// BLOCK-511 S1.1 — 瞬断重试纯逻辑抽到 helpers/web/network-retry.js（主文件净减行），
 // 新增 onBeforeRetry 钩子供重发前装载 BLOCK-508 重放过滤器（防已下发正文重复）。
 // BLOCK-109 P1 语义不变：退避重试至多 retries 次、耗尽上抛、abort 即停。
 const {
   callProviderWithNetworkRetry,
   TRANSIENT_NETWORK_ERROR,
-} = require('./helpers/network-retry');
+} = require('./helpers/web/network-retry');
+// UPG-P0-04 — runLoop 拆分出的 5 个职责模块（helpers/loop-orchestrator/，均不反向 require 本文件）：
+// 结果卡纯函数 / vision 读缓存 / 运行持久化 / 单轮 provider 调用 / 轮后收口。
+const { pushUniqueResultCard, buildResultCardFromRunTool } = require('./helpers/loop-orchestrator/result-cards');
+const { createVisionImageCache } = require('./helpers/loop-orchestrator/vision-cache');
+const { initLoopRun, persistProgressIteration } = require('./helpers/loop-orchestrator/run-persistence');
+const { runProviderTurn } = require('./helpers/loop-orchestrator/provider-turn');
+const { processPostTurn } = require('./helpers/loop-orchestrator/post-turn');
 
 /**
  * Run the agent loop state machine.
@@ -221,27 +190,13 @@ async function runLoop({
   // 修剪后水位（滞回锚）才允许再修剪，防止贴线反复抖动。
   let contextBudgetTrims = 0;
   let contextBudgetHysteresisUntil = 0;
-  // BLOCK-155 — vision 内联读图：与 read_image 工具同一条 resolveWorkspaceImagePath
-  // 解析链（本地/SSH 双变体 + 4MB/白名单守卫）；data URL 按 attachment 相对路径
-  // 记忆化，多轮迭代不重复读盘（fail-soft：任何失败返回 null，跳过该图）。
-  // null 也记忆化：单 run 内瞬态读失败（如 SSH 抖动）不重试——read_image 兜底是
-  // 不共享本缓存的独立链路，实际影响有限（换眼评审 Minor-4，取舍留痕）。
-  const visionImageCache = new Map();
-  const readWorkspaceImageCached = async (relativePath) => {
-    if (!visionImageCache.has(relativePath)) {
-      let dataUrl = null;
-      try {
-        dataUrl = await readWorkspaceImageDataUrl(
-          { projectId: context && context.projectId, userId },
-          relativePath,
-        );
-      } catch {
-        dataUrl = null;
-      }
-      visionImageCache.set(relativePath, dataUrl);
-    }
-    return visionImageCache.get(relativePath);
-  };
+  // BLOCK-155 — vision 内联读图缓存（UPG-P0-04 抽到 helpers/loop-orchestrator/vision-cache.js）：
+  // 与 read_image 同一条 resolveWorkspaceImagePath 解析链（本地/SSH 双变体 + 4MB/白名单守卫）；
+  // data URL 按 attachment 相对路径记忆化，多轮迭代不重复读盘（fail-soft：失败返回 null）。
+  const visionImageCache = createVisionImageCache({
+    projectId: context && context.projectId,
+    userId,
+  });
   const assistantProgress = createAgentProgressRecorder();
   const toolResultEventsByCallId = {};
   const loopArtifactCache = {};
@@ -295,175 +250,41 @@ async function runLoop({
     }
   };
 
-  // ---------- Helper functions (mirror from agent-runner) ----------
-
-  function _extractArtifactFiles(parsed) {
-    if (!parsed || typeof parsed !== 'object') return [];
-    const out = new Set();
-    const INTERNAL_FILES = new Set([
-      '.tool_manifest.json', '.params.json', '.log', '.lock',
-      '__MACOSX', '.DS_Store', 'Thumbs.db',
-    ]);
-    const sources = [parsed.artifacts, parsed.outputs, parsed.files];
-    for (const list of sources) {
-      if (!Array.isArray(list)) continue;
-      for (const item of list) {
-        if (!item) continue;
-        const name = typeof item === 'string' ? item : item.name || item.filename;
-        if (!name) continue;
-        const base = typeof name === 'string' ? require('path').basename(name) : String(name);
-        if (base && !INTERNAL_FILES.has(base)) out.add(base);
-      }
-    }
-    return Array.from(out);
-  }
-
-  function _pushUniqueResultCard(cards, card) {
-    if (!card || !card.jobId) return;
-    if (cards.some((item) => item.jobId === card.jobId)) return;
-    cards.push(card);
-  }
-
-  function _buildResultCardFromRunTool(result, ctx) {
-    if (!result || typeof result !== 'object' || !result.toolJobId || result.needApproval) return null;
-    const toolId = String(result.toolId || 'analysis');
-    const payload = result.result && typeof result.result === 'object' ? result.result : {};
-    const artifacts = Array.isArray(payload.artifacts)
-      ? payload.artifacts.slice(0, 50).map((item) => {
-          if (!item || typeof item !== 'object') return { name: String(item), type: 'file' };
-          return {
-            id: item.id ? String(item.id) : undefined,
-            name: item.name ? String(item.name) : item.filename ? String(item.filename) : undefined,
-            filename: item.filename ? String(item.filename) : item.name ? String(item.name) : undefined,
-            type: item.type ? String(item.type) : 'file',
-            label: item.label ? String(item.label) : item.title ? String(item.title) : undefined,
-            title: item.title ? String(item.title) : item.label ? String(item.label) : undefined,
-          };
-        })
-      : [];
-    const files = Array.isArray(payload.files)
-      ? payload.files.slice(0, 50).map((f) => {
-          if (typeof f === 'string') return f;
-          if (f && typeof f === 'object') return String(f.name || f.filename || '');
-          return String(f);
-        }).filter(Boolean)
-      : [];
-    const outputs = Array.isArray(payload.outputs)
-      ? payload.outputs.slice(0, 50).map((item) => {
-          if (!item || typeof item !== 'object') return { name: String(item) };
-          return {
-            id: item.id ? String(item.id) : undefined,
-            name: item.name ? String(item.name) : undefined,
-            filename: item.filename ? String(item.filename) : undefined,
-            type: item.type ? String(item.type) : undefined,
-            label: item.label ? String(item.label) : undefined,
-          };
-        })
-      : [];
-    return {
-      jobId: String(result.toolJobId),
-      toolId,
-      title: `${toolId} 分析结果`,
-      status: result.error || result.ok === false ? 'failed' : 'done',
-      projectId: ctx && ctx.projectId ? String(ctx.projectId) : null,
-      error: result.error || result.message ? String(result.message || result.error).slice(0, 1200) : undefined,
-      artifacts,
-      files,
-      outputs,
-    };
-  }
-
-  // ---------- 5 _loop* closures ----------
+  // ---------- Loop persistence wrappers (UPG-P0-04：闭包实现见 helpers/loop-orchestrator/run-persistence.js) ----------
 
   function _loopInit(projectId, conversationId) {
-    if (loopRunId) return;
-    const pid = String(projectId || '');
-    const cid = String(conversationId || '');
-    const executionIntent = executionPolicy.allowExecution ? 'task_execute' : 'task_draft';
-    const automationMode = normalizeLoopAutomationMode(
-      context && context.automationMode,
-      toolCtx.accessMode === 'full' ? 'trusted' : 'guided',
-    );
-
-    let resumed = null;
-    if (kind !== 'subagent') {
-      try {
-        resumed = require('./db').getActiveLoopRunForConversation(pid, cid);
-      } catch { resumed = null; }
-    }
-
-    if (resumed && resumed.loopRunId) {
-      loopRunId = resumed.loopRunId;
-      loopState = resumed.loopStatus === 'planned' ? 'running' : resumed.loopStatus;
-      try {
-        const prior = listLoopIterations(loopRunId, { limit: 500 }) || [];
-        loopIterations = prior.slice().sort((a, b) => (a.sequence || 0) - (b.sequence || 0));
-        loopSequence = loopIterations.reduce((m, it) => Math.max(m, it.sequence || 0), 0);
-      } catch {
-        loopIterations = [];
-        loopSequence = 0;
-      }
-      if (resumed.loopStatus === 'planned' && executionPolicy.allowExecution) {
-        try {
-          updateLoopRunStatus(loopRunId, {
-            loopStatus: 'running',
-            hash: resumed.hash,
-            json: JSON.stringify(resumed.record || {}),
-            updatedAt: new Date().toISOString(),
-          });
-        } catch (e) { noteSilentCatch('loop_resume_persist', e); }
-      }
-      _emit({
-        event: 'loop_phase',
-        phase: 'resumed',
-        loopRunId,
-        automationMode: resumed.automationMode || automationMode,
-        executionIntent: resumed.executionIntent || executionIntent,
-        resumedFromSequence: loopSequence,
-      });
-      return;
-    }
-
-    const taskSpecHash = stableHash({
-      projectId: pid,
-      conversationId: cid,
-      executionIntent,
-    });
-    const run = buildLoopRun({
-      projectId: pid,
-      conversationId: cid,
-      taskSpecRef: taskSpecHash,
-      automationMode,
-      executionIntent,
-      loopStatus: 'running',
+    initLoopRun({
+      loopRunId,
+      executionPolicy,
+      context,
+      toolCtx,
       kind,
       parentLoopRunId,
-      metadata: { taskSpecHash },
-    });
-    loopRunId = run.loopRunId;
-    loopState = 'running';
-    persistLoopRun(run);
-    _emit({
-      event: 'loop_phase',
-      phase: 'started',
-      loopRunId,
-      automationMode,
-      executionIntent,
-    });
+      noteSilentCatch,
+      emit: _emit,
+      applyState: (next) => {
+        if ('loopRunId' in next) loopRunId = next.loopRunId;
+        if ('loopState' in next) loopState = next.loopState;
+        if ('loopIterations' in next) loopIterations = next.loopIterations;
+        if ('loopSequence' in next) loopSequence = next.loopSequence;
+      },
+    }, projectId, conversationId);
   }
 
-  function _loopEmitIterationEvent(iteration, decision, actionKey) {
-    _emit({
-      event: 'loop_iteration',
+  function _loopPersistProgressIteration(providerIteration, assistantToolActivitiesRef, eventsByCallId) {
+    return persistProgressIteration({
       loopRunId,
-      iterationId: iteration.iterationId,
-      sequence: iteration.sequence,
-      decision: iteration.decision,
-      decisionReasonCode: iteration.decisionReasonCode,
-      publicConclusion: iteration.publicConclusion,
-      status: iteration.status,
-      proposedActionKey: actionKey || null,
-      actionKeyHash: actionKey ? stableHash(actionKey) : null,
+      loopSequence,
+      loopIterations,
+      providerIteration,
+      assistantProgress,
+      toolCtx,
+      assistantToolActivities: assistantToolActivitiesRef,
+      toolResultEventsByCallId: eventsByCallId,
+      emit: _emit,
+      applyState: (next) => {
+        if ('loopSequence' in next) loopSequence = next.loopSequence;
+      },
     });
   }
 
@@ -496,138 +317,6 @@ async function runLoop({
     } catch (error) {
       console.warn('[harness-loop] failed to persist phase:', error && error.message);
     }
-  }
-
-  function _loopSaveCheckpoint(iteration, projectId, conversationId, extra = {}) {
-    if (!loopRunId || !iteration || !iteration.iterationId) return;
-    try {
-      const cp = buildIterationCheckpoint({
-        loopRunId,
-        loopRunHash: iteration.hash,
-        sequence: iteration.sequence,
-        observedStateDigest: iteration.observedStateDigest || iteration.hash,
-        goalGapIds: iteration.goalGapIds || [],
-        decision: iteration.decision,
-        decisionReasonCode: iteration.decisionReasonCode,
-        publicConclusion: iteration.publicConclusion,
-        status: iteration.status,
-        proposedActionHash: extra.proposedActionHash || null,
-        validatorResults: extra.validatorResults || [],
-        repairAttempt: extra.repairAttempt || null,
-        toolJobId: extra.toolJobId || null,
-        artifactIds: extra.artifactIds || [],
-        costSnapshot: extra.costSnapshot || null,
-      });
-      saveContextCheckpoint({
-        ...cp,
-        projectId: String(projectId || ''),
-        conversationId: String(conversationId || ''),
-        sourceDigest: cp.observedStateDigest || cp.checkpointId,
-      });
-    } catch (error) {
-      // 第二轮 harness 评估 M3：checkpoint 写失败不再静默（与第一轮 OB-004 同向留痕）
-      logError('checkpoint_write_failed', error, { loopRunId: loopRunId || null, conversationId: conversationId || null });
-    }
-  }
-
-  function _loopPersistProgressIteration(providerIteration, assistantToolActivities, toolResultEventsByCallIdRef) {
-    if (!loopRunId) return null;
-    const batch = assistantToolActivities
-      .snapshot()
-      .filter((activity) => activity.iteration === providerIteration);
-    if (batch.length === 0) return null;
-
-    const runToolJobs = batch
-      .filter((activity) => activity.name === 'run_tool' && activity.callId)
-      .map((activity) => {
-        const event = toolResultEventsByCallIdRef[activity.callId];
-        const resultData = event?.toolResult?.data || {};
-        const toolJobId = event?.toolJobId || resultData.toolJobId || null;
-        let job = null;
-        if (toolJobId) {
-          try { job = getToolJob(toolJobId) || null; } catch {}
-        }
-        const resultFailed = resultData.ok === false || Boolean(resultData.error);
-        return {
-          id: toolJobId || activity.callId,
-          toolJobId,
-          toolId: job?.tool_id || resultData.toolId || null,
-          status: job?.status || (
-            resultFailed
-              ? 'failed'
-              : activity.status === 'success'
-              ? 'completed'
-              : activity.status === 'awaiting_confirmation'
-                ? 'pending'
-                : 'failed'
-          ),
-          error: job?.error || resultData.error || resultData.message || null,
-          requiresUserInput: isUserInputRequiredError(resultData.error),
-          finished_at: job?.completed_at || null,
-        };
-      });
-    const failedCount = runToolJobs.filter((job) => ['failed', 'blocked'].includes(job.status)).length;
-    const pendingCount = runToolJobs.filter((job) => ['pending', 'queued', 'running'].includes(job.status)).length;
-    const completedTools = [...new Set(runToolJobs
-      .filter((job) => job.status === 'completed')
-      .map((job) => job.toolId)
-      .filter(Boolean))];
-    const latestProgress = assistantProgress
-      .snapshot()
-      .filter((progress) => progress.iteration === providerIteration)
-      .slice(-1)[0]?.content;
-
-    let decision = 'continue';
-    let reasonCode = REASON_CODES.TOOL_SUCCEEDED;
-    let publicConclusion = latestProgress || `本阶段已完成 ${batch.length} 项操作，继续推进。`;
-    if (failedCount > 0) {
-      const requiresUserInput = runToolJobs.some((job) => job.requiresUserInput);
-      decision = requiresUserInput ? 'wait' : 'retry';
-      reasonCode = requiresUserInput
-        ? REASON_CODES.USER_INPUT_REQUIRED
-        : REASON_CODES.TRANSIENT_RUNTIME_RETRY;
-      publicConclusion = requiresUserInput
-        ? '执行前置条件不完整，未创建非法 Job；需要补齐关键输入或科学确认。'
-        : `本阶段有 ${failedCount} 个工具任务未成功，已保留 Job 证据并进入自动诊断。`;
-    } else if (pendingCount > 0) {
-      decision = 'wait';
-      publicConclusion = `本阶段有 ${pendingCount} 个工具任务仍在执行或等待，继续监控。`;
-    } else if (completedTools.length > 0) {
-      publicConclusion = `${completedTools.join('、')} 已生成真实 Job/Artifact，继续验证下游目标。`;
-    }
-
-    loopSequence += 1;
-    const parentHash = loopIterations.length > 0
-      ? loopIterations[loopIterations.length - 1].hash
-      : null;
-    const iteration = buildIteration({
-      loopRunId,
-      sequence: loopSequence,
-      observedStateDigest: deriveObservedStateDigest({
-        toolJobs: runToolJobs,
-        conversationSummary: publicConclusion,
-        dagProgress: { providerIteration, persistedIterations: loopIterations.length },
-      }),
-      goalGapIds: [],
-      proposedAction: null,
-      decision,
-      decisionReasonCode: reasonCode,
-      publicConclusion,
-      status: mapDecisionToIterationStatus(decision),
-      parentIterationHash: parentHash,
-      createdAt: new Date().toISOString(),
-    }, {
-      validatorResults: [],
-      repairAttempt: null,
-      costSnapshot: null,
-    });
-    persistLoopIteration(iteration);
-    loopIterations.push(iteration);
-    _loopSaveCheckpoint(iteration, toolCtx.projectId, toolCtx.conversationId, {
-      toolJobId: runToolJobs.slice(-1)[0]?.toolJobId || null,
-    });
-    _loopEmitIterationEvent(iteration, decision, null);
-    return iteration;
   }
 
   // ---------- Pre-loop setup ----------
@@ -726,7 +415,7 @@ async function runLoop({
       // BLOCK-249（Q4a）— 暂停门：只在**迭代边界**生效（进行中的工具不冻结）。
       // 取消优先：暂停等待里一旦 shouldAbort 为真立即返回，由循环正常收口。
       if (toolCtx && toolCtx.taskId) {
-        const agentPause = require('./helpers/agent-pause');
+        const agentPause = require('./helpers/agent/agent-pause');
         if (agentPause.isPaused(toolCtx.taskId)) {
           await agentPause.waitWhilePaused(toolCtx.taskId, aborted);
           if (aborted()) break;
@@ -797,7 +486,7 @@ async function runLoop({
       if (visionInline) {
         try {
           requestMessages = await inlineVisionImagesForRequest(messages, {
-            readImageDataUrl: readWorkspaceImageCached,
+            readImageDataUrl: visionImageCache.read,
           });
         } catch (e) {
           try { console.warn('[block155] vision inline failed, falling back to plain messages:', e && e.message); } catch {}
@@ -828,199 +517,41 @@ async function runLoop({
             : 'auto'),
       };
 
-      let streamedText = '';
-      let upJson;
-      // BLOCK-508 — 循环层 stall-resume 现场：已发文本/工具游标 + 重放过滤器（仅非 finalizing）
-      let srReplayFilter = null;
-      let srEmittedTextLength = 0;
-      let srEmittedToolIds = [];
-      const srStartedAt = Date.now();
-      const attemptLimit = finalizing ? MAX_FINALIZATION_ATTEMPTS : 1;
-      for (let attempt = 1; attempt <= attemptLimit && !aborted(); attempt++) {
-        streamedText = '';
-        const protocolRecoveryAttempt = finalizing && attempt > 1;
-        // UI-523 — 端到端耗时实测（含网络与首 token 前 prefill），与
-        // ai_usage.latency_ms 同口径；用于 tok/s 与「最近一次调用」读数。
-        const callStartedAt = Date.now();
-        // 最终整理重试换请求体：加「不要输出思考过程、只给完整最终答复」提示并去掉工具，
-        // 否则推理模型会在同一预算里再次把正文饿死（2026-11-05 用户实测）。
-        const attemptBody = protocolRecoveryAttempt
-          ? buildFinalizationRetryRequest(reqBody)
-          : reqBody;
-        // BLOCK-109 P1 — 网络瞬断重试包裹（finalizing 走既有 attempt 循环不叠加）
-        // BLOCK-508 — 外层 stall-resume：已出字后 idle stall 不再直接失败，自动续跑+去重。
-        let srAttempt = 0;
-        for (;;) {
-        if (srAttempt > 0) {
-          // 续跑前建立本次重放过滤器（按已发文本长度剥离前缀，工具 id 集合去重）
-          const cp508 = buildGenCheckpoint508({
-            messages: requestMessages,
-            emittedTextLength: srEmittedTextLength,
-            emittedToolCallIds: srEmittedToolIds,
-            attempt: srAttempt,
-          });
-          srReplayFilter = createResumeFilter508(cp508);
-          const backoff = STALL_LIMITS_508.backoffMsByAttempt[Math.min(srAttempt, STALL_LIMITS_508.backoffMsByAttempt.length - 1)] || 0;
-          if (backoff > 0) await new Promise((r) => setTimeout(r, backoff));
-          _emit({
-            event: 'agent_status',
-            phase: 'stall_resume',
-            reasonCode: 'stream_stalled_no_output',
-            attempt: srAttempt + 1,
-            message: '模型流式响应停滞，正在从已生成内容后自动续跑（无需重试整轮）',
-          });
-        }
-        upJson = await callProviderWithNetworkRetry(
-          () => callChatProvider(
-            providerName,
-            apiKey,
-            attemptBody,
-            {
-            userId,
-            conversationId: _activeConv && _activeConv.id,
-            kind: attempt > 1 ? 'agent_finalization_retry' : 'agent_iter',
-          },
-          protocolRecoveryAttempt ? undefined : (rawEvent) => {
-            // BLOCK-508 — 续跑重放去重：已交付的重复帧在入口吞掉，用户侧零重复。
-            let event = rawEvent;
-            if (srReplayFilter && event) {
-              event = srReplayFilter(event);
-              if (event && event.suppressed === true) return;
-            }
-            // BLOCK-56 P1 — 请求级降级事件透传：gateway 内 primary→备用切换时
-            // 发出 model_fallback；此前该事件被吞掉用户不可见。_emit 落
-            // task_events + SSE，前端任务条显示「已降级到 X 模型」。
-            if (event && event.type === 'model_fallback') {
-              modelFallbackOccurred = true;
-              _emit({
-                event: 'model_fallback',
-                scope: 'request_level',
-                role: event.role || null,
-                fromProfileId: event.fromProfileId || null,
-                toProfileId: event.toProfileId || null,
-                reason: event.reason || null,
-                message: '模型服务异常，本次调用已自动降级到备用模型继续',
-              });
-              return;
-            }
-            // BLOCK-365（W1）重试可观测：首 token 停滞自动重试投影为 agent_status（带原因码）
-            if (event && event.type === 'provider_retry') {
-              _emit({
-                event: 'agent_status',
-                phase: 'provider_retry',
-                reasonCode: event.reason || 'provider_retry',
-                attempt: event.attempt || null,
-                message: '模型首 token 长时间无响应，已自动重试本次调用',
-              });
-              return;
-            }
-            if (event.type === 'content_delta' && event.content && !aborted()) {
-              streamedText += event.content;
-              srEmittedTextLength += event.content.length;
-              if (!resultEditCompletionGuard.required) {
-                _emit({ choices: [{ delta: { content: event.content } }] });
-              }
-            }
-            // UI-272 — 思考段增量：按迭代聚合（截断 6K）并实时下发前端
-            if (event.type === 'reasoning_delta' && event.content && !aborted()) {
-              const key = String(iter + 1);
-              const prev = reasoningByIteration[key] || '';
-              if (prev.length < 6144) {
-                reasoningByIteration[key] = (prev + event.content).length > 6144
-                  ? (prev + event.content).slice(0, 6144) + '\n…（思考段已截断）'
-                  : prev + event.content;
-              }
-              if (!resultEditCompletionGuard.required) {
-                _emit({ choices: [{ delta: { reasoning_content: event.content } }] });
-              }
-            }
-          },
-          {
-            baseUrl,
-            profileId,
-            modelOverride: modelName,
-            // BLOCK-56 P1 — 降级续跑任务关闭请求级 fallback（单级不连环）
-            ...(config.disableProviderFallback ? { disableFallback: true } : {}),
-            // BLOCK-81 P1 — 思考档位透传（未设置＝undefined＝不发任何思考参数）
-            ...(thinkingLevel ? { thinkingLevel } : {}),
-            ...(protocolRecoveryAttempt ? {
-              fallbackWhen: (result) => require('./agent-tools').finalizationFallbackReason(result, streamedText),
-            } : {}),
-            // BLOCK-109-CORE-ARCH 增量（2026-09-21 用户裁决「按你的建议来」）— 流中断
-            // 以异常穿透到重试包装：此前流中死亡（ECONNRESET 等）在 provider 层被
-            // resolve-with-error 吞掉，网络重试零触发（run 80669989 三败 + 实测 2/4 轮
-            // 复现）；开开关后瞬断整轮重试，耗尽仍走既有 fatal 路径。
-            errorsAsRejections: true,
-          }
-          ),
-          {
-            retries: 2,
-            baseDelayMs: 3000,
-            log: (message) => _emit({ event: 'agent_status', phase: 'network_retry', message }),
-            isAborted: aborted,
-            // BLOCK-511 S1.1 — 重发前若已有下发（文本或工具增量），装载 BLOCK-508
-            // 同款重放过滤器，按已发游标剥离前缀；无任何下发时不装载（行为不变）。
-            onBeforeRetry: () => {
-              if (srEmittedTextLength > 0 || srEmittedToolIds.length > 0) {
-                srReplayFilter = createResumeFilter508({
-                  emittedTextLength: srEmittedTextLength,
-                  emittedToolCallIds: srEmittedToolIds,
-                });
-              }
-            },
-          }
-        );
-        // BLOCK-508 — stall 且可续跑则重发（已出字也覆盖）；耗尽/非 stall/abort 则退出循环走既有终态。
-        if (!finalizing && upJson && upJson.error === 'stream_stalled' && !aborted()) {
-          const verdict508 = shouldResumeStall508({
-            error: upJson.error,
-            emittedOutput: upJson.emittedOutput,
-            emittedTextLength: srEmittedTextLength,
-            emittedToolCallIds: srEmittedToolIds,
-            attempt: srAttempt,
-            elapsedMs: Date.now() - srStartedAt,
-            budgetMs: STALL_LIMITS_508.maxTotalBudgetMs,
-            limits: STALL_LIMITS_508,
-          });
-          if (verdict508.action === 'resume') {
-            srAttempt = verdict508.nextAttempt;
-            continue;
-          }
-          _emit({
-            event: 'agent_status',
-            phase: 'stall_resume_exhausted',
-            reasonCode: verdict508.reason,
-            attempt: srAttempt + 1,
-            message: '模型连续停滞，自动续跑已达上限，本次调用如实结束',
-          });
-        }
-        srReplayFilter = null; // 本轮调用链结束，清除重放过滤
-        break; // BLOCK-508 stall-resume while 唯一正常出口
-        }
-        // BLOCK-56 P1 — finalization 档不传 onEvent，modelRouting 兜底追踪
-        if (upJson && upJson.modelRouting && upJson.modelRouting.fallbackFrom) {
-          modelFallbackOccurred = true;
-        }
-        // UI-523 — 每次调用结束发一条实测 usage（失败返回通常无 usage，构造器跳过）。
-        // 观测事件，additive：不进请求体、不改控制流。
-        _emitCallUsage(upJson, { iteration: iter + 1, attempt, durationMs: Date.now() - callStartedAt });
-        if (!finalizing) break;
-        finalizationAttempts = Math.max(finalizationAttempts, attempt);
-        const assessment = assessFinalizationResult(upJson, streamedText);
-        finalizationFailureReason = assessment.usable ? null : assessment.reason;
-        if (protocolRecoveryAttempt && assessment.usable && assessment.content) {
-          _emit({ choices: [{ delta: { content: assessment.content } }] });
-        }
-        if (assessment.usable || !assessment.retryable || attempt >= attemptLimit) break;
-        _emit({
-          event: 'agent_status',
-          phase: 'finalization_retry',
-          attempt: attempt + 1,
-          maxAttempts: attemptLimit,
-          reason: assessment.reason,
-          message: '模型未返回可展示的最终说明，正在自动重试整理…',
-        });
-      }
+      // UPG-P0-04 — 单轮 provider 调用（attempt × 最终整理重试 × BLOCK-508 stall-resume ×
+      // 流事件聚合 × UI-523 usage）抽到 helpers/loop-orchestrator/provider-turn.js；事件/返回值不变。
+      const providerTurn = await runProviderTurn({
+        iter,
+        finalizing,
+        aborted,
+        reqBody,
+        requestMessages,
+        callChatProvider,
+        providerName,
+        apiKey,
+        baseUrl,
+        profileId,
+        modelName,
+        thinkingLevel,
+        disableProviderFallback: config.disableProviderFallback,
+        userId,
+        conversationId: _activeConv && _activeConv.id,
+        resultEditCompletionGuard,
+        reasoningByIteration,
+        emit: _emit,
+        emitCallUsage: _emitCallUsage,
+        applyState: (next) => {
+          if ('finalizationAttempts' in next) finalizationAttempts = next.finalizationAttempts;
+          if ('finalizationFailureReason' in next) finalizationFailureReason = next.finalizationFailureReason;
+          if ('modelFallbackOccurred' in next) modelFallbackOccurred = next.modelFallbackOccurred;
+        },
+        finalizationAttempts,
+        finalizationFailureReason,
+        modelFallbackOccurred,
+      });
+      const { upJson, streamedText } = providerTurn;
+      finalizationAttempts = providerTurn.finalizationAttempts;
+      finalizationFailureReason = providerTurn.finalizationFailureReason;
+      modelFallbackOccurred = providerTurn.modelFallbackOccurred;
 
       if (!finalizing && (!upJson || upJson.error || !upJson.choices)) {
         providerFailureReason = String(
@@ -1214,7 +745,7 @@ async function runLoop({
           if (name === 'run_tool' && result && typeof result === 'object') {
             if (result.needApproval) pendingApprovalEmitted = true;
             if (result.toolJobId && !result.needApproval) {
-              _pushUniqueResultCard(assistantResultCards, _buildResultCardFromRunTool(result, context));
+              pushUniqueResultCard(assistantResultCards, buildResultCardFromRunTool(result, context));
             }
           }
           const toolResultEvent = buildToolResultEvent(envelope, args, { iteration: iter + 1 });
@@ -1286,293 +817,41 @@ async function runLoop({
 
     cancellationObserved = aborted();
 
-    // ---------- Post-turn loop processing ----------
-    if (loopRunId) {
-      const activities = assistantToolActivities.snapshot();
-      const toolJobs = activities
-        .filter((a) => a.name === 'run_tool' && a.callId)
-        .map((a) => {
-          const evt = toolResultEventsByCallId[a.callId];
-          const resultData = evt && evt.toolResult && evt.toolResult.data
-            ? evt.toolResult.data
-            : {};
-          const toolJobId = evt?.toolJobId || resultData.toolJobId || null;
-          let jobTruth = null;
-          if (toolJobId) {
-            try {
-              jobTruth = getToolJob(toolJobId) || null;
-              if (jobTruth) {
-                const parsed = jobTruth.result_json ? JSON.parse(jobTruth.result_json) : null;
-                loopArtifactCache[toolJobId] = {
-                  toolJobId,
-                  job: jobTruth,
-                  result_json: parsed,
-                  files: _extractArtifactFiles(parsed),
-                };
-              }
-            } catch (e) { noteSilentCatch('tool_result_parse', e); }
-          }
-          const resultFailed = resultData.ok === false || Boolean(resultData.error);
-          const status = jobTruth
-            ? jobTruth.status
-            : resultFailed
-              ? 'failed'
-              : (evt && evt.toolResult && evt.toolResult.status)
-                ? evt.toolResult.status
-                : (a.status === 'error' ? 'failed' : a.status === 'success' ? 'completed' : 'unknown');
-          return {
-            toolJobId: toolJobId || null,
-            toolId: jobTruth?.tool_id || resultData.toolId || evt?.toolId || null,
-            callId: a.callId,
-            name: a.name,
-            status,
-            iteration: a.iteration,
-            jobTruth,
-            error: jobTruth?.error || resultData.error || resultData.message || null,
-            reasonCode: resultData.reasonCode || resultData.reason_code || null,
-            requiresUserInput: isUserInputRequiredError(resultData.error),
-          };
-        });
-
-      // Validator check
-      const validatorResults = [];
-      for (const job of toolJobs) {
-        if (!job.toolJobId || !loopArtifactCache[job.toolJobId]) continue;
-        const cache = loopArtifactCache[job.toolJobId];
-        if (!cache.result_json) continue;
-        const sources = [
-          ...(cache.result_json.artifacts || []),
-          ...(cache.result_json.outputs || []),
-          ...(cache.result_json.files || []),
-        ];
-        for (const item of sources) {
-          if (!item || typeof item !== 'object') continue;
-          const artifact = {
-            kind: item.type || item.kind || cache.result_json.toolId || 'unknown',
-            type: item.type || item.kind || 'unknown',
-            name: item.name || item.filename || 'unknown',
-            url: item.url || null,
-            metadata: item,
-          };
-          try {
-            const vr = validateArtifact(artifact, {
-              toolJobId: job.toolJobId,
-              projectId: toolCtx.projectId,
-              userId,
-            });
-            if (vr.overallStatus !== 'unavailable' || (vr.findings && vr.findings.length > 0)) {
-              validatorResults.push({ ...vr, toolJobId: job.toolJobId, artifactName: artifact.name });
-            }
-          } catch (e) { noteSilentCatch('validator_result_parse', e); }
-        }
-      }
-
-      // Failure diagnosis and repair
-      let repairAttempt = null;
-      let diagnosis = null;
-      const failedJobs = toolJobs.filter((job) => ['failed', 'blocked'].includes(job.status));
-      if (failedJobs.length > 0) {
-        const primaryFailed = failedJobs.find((j) => j.toolJobId) || failedJobs[0];
-        try {
-          diagnosis = diagnoseFailure(
-            {
-              tool_id: primaryFailed.jobTruth ? primaryFailed.jobTruth.tool_id : null,
-              error: primaryFailed.jobTruth ? primaryFailed.jobTruth.error : primaryFailed.error,
-              reason_code: primaryFailed.reasonCode,
-              status: primaryFailed.jobTruth ? primaryFailed.jobTruth.status : primaryFailed.status,
-            },
-            {
-              toolId: primaryFailed.jobTruth ? primaryFailed.jobTruth.tool_id : null,
-              artifactValidationResults: validatorResults.filter((vr) => vr.toolJobId === primaryFailed.toolJobId),
-            }
-          );
-        } catch (e) {
-          diagnosis = {
-            faultType: 'unknown_failure',
-            defaultBehavior: 'require_user',
-            strategies: ['ask_user_design'],
-            message: `诊断失败: ${e.message}`,
-            confidence: 0.1,
-          };
-        }
-        if (diagnosis) {
-          try {
-            const repairCtx = {
-              parentJobId: primaryFailed.toolJobId,
-              originalToolId: primaryFailed.jobTruth ? primaryFailed.jobTruth.tool_id : null,
-              originalParams: primaryFailed.jobTruth && primaryFailed.jobTruth.params_json
-                ? JSON.parse(primaryFailed.jobTruth.params_json)
-                : null,
-              originalInputs: null,
-              parentArtifactIds: [],
-              dag: null,
-              fallbackProvider: null,
-            };
-            repairAttempt = selectRepairStrategy(diagnosis, repairCtx);
-          } catch (e) { noteSilentCatch('repair_strategy_select', e); }
-        }
-      }
-
-      // State digest
-      const stateDigest = deriveObservedStateDigest({
-        toolJobs: toolJobs.map((job) => ({
-          id: job.toolJobId || job.callId,
-          status: job.status,
-          error: job.jobTruth && job.jobTruth.error,
-          finished_at: job.jobTruth && job.jobTruth.completed_at,
-        })),
-        conversationSummary: assistantProgress.snapshot().slice(-1)[0]?.content || '',
-        dagProgress: {
-          persistedIterations: loopIterations.length,
-          toolActivities: activities.length,
-        },
-      });
-
-      const activeJobs = toolJobs.filter((j) => j.status === 'running' || j.status === 'pending');
-      const unresolvedFailedJobs = failedJobs.filter((_job) => !repairAttempt || !repairAttempt.repaired);
-
-      // False success check
-      const falseSuccessJobs = [];
-      for (const failed of unresolvedFailedJobs) {
-        if (!failed.toolJobId || !loopArtifactCache[failed.toolJobId]) continue;
-        const cache = loopArtifactCache[failed.toolJobId];
-        if (!cache.files || cache.files.length === 0) continue;
-        const truth = cache.result_json?.artifactTruth;
-        if (!truth || truth.status !== 'valid') {
-          falseSuccessJobs.push(failed.toolJobId);
-        }
-      }
-
-      if (cancellationObserved || loopAbortedByController) {
-        loopSequence += 1;
-        const parentHash = loopIterations.length > 0 ? loopIterations[loopIterations.length - 1].hash : null;
-        const iteration = buildIteration({
-          loopRunId,
-          sequence: loopSequence,
-          observedStateDigest: stateDigest,
-          goalGapIds: [],
-          proposedAction: null,
-          decision: 'cancel',
-          decisionReasonCode: REASON_CODES.TRANSIENT_RUNTIME_RETRY,
-          publicConclusion: cancellationObserved
-            ? '用户取消。已完成的阶段已保留。'
-            : 'Loop Controller 已终止任务。',
-          status: 'skipped',
-          parentIterationHash: parentHash,
-          createdAt: new Date().toISOString(),
-        }, {
-          validatorResults: validatorResults.slice(),
-          repairAttempt: null,
-          costSnapshot: null,
-        });
-        try { persistLoopIteration(iteration); loopIterations.push(iteration); } catch {}
-        _loopSaveCheckpoint(iteration, toolCtx.projectId, toolCtx.conversationId, {
-          validatorResults: validatorResults.slice(),
-        });
-        loopState = 'cancelled';
-        loopPublicConclusion = iteration.publicConclusion;
-        _loopEmitIterationEvent(iteration, 'cancel', null);
-        _loopPersistPhase('cancelled', iteration.publicConclusion);
-      } else {
-        const requiresUserDecision = unresolvedFailedJobs.some((job) => job.requiresUserInput) ||
-          (diagnosis?.defaultBehavior === 'require_user' || repairAttempt?.requiresUserAuth === true);
-
-        // BLOCK-335 P0 — 判据驱动驾驶员：模型自报 complete 前先跑结构化验证投票。
-        // 验证器不在场/抛错 = 无投票（现状语义零变化）；红票由 loop-decision 纯函数
-        // 强制 retry（连续上限）→ block，模型自报 complete 不再单独有效。
-        let verifyVote = null;
-        if (typeof decisionVerifier === 'function') {
-          try {
-            const base = decideIterationOutcome({
-              falseSuccessJobsCount: falseSuccessJobs.length,
-              requiresUserDecision,
-              unresolvedFailedJobsCount: unresolvedFailedJobs.length,
-              activeJobsCount: activeJobs.length,
-              modelFinalized,
-              noActivities: activities.length === 0,
-              verifyRedStreak,
-              reasonCodes: REASON_CODES,
-            });
-            if (base.decision === 'complete') {
-              verifyVote = await decisionVerifier({
-                taskId: toolCtx.taskId,
-                projectId: toolCtx.projectId,
-                loopRunId,
-                iteration: loopSequence,
-              });
-              if (verifyVote && verifyVote.verdict === 'ready') verifyRedStreak = 0;
-            }
-          } catch { /* 验证器故障 = 无投票，现状语义；不把故障伪装成绿 */ }
-        }
-
-        const outcome = decideIterationOutcome({
-          falseSuccessJobsCount: falseSuccessJobs.length,
-          requiresUserDecision,
-          unresolvedFailedJobsCount: unresolvedFailedJobs.length,
-          activeJobsCount: activeJobs.length,
-          modelFinalized,
-          noActivities: activities.length === 0,
-          verifyVote,
-          verifyRedStreak,
-          reasonCodes: REASON_CODES,
-        });
-        if (outcome.verifyVoteConsumed && verifyVote && verifyVote.verdict !== 'ready') verifyRedStreak += 1;
-        const decision = outcome.decision;
-
-        // BLOCK-520 P2 OB-008 — 目标证据验证器：未传=零变化，观测 verdict 不改写 decision（行为裁决待主人）
-        if (typeof goalVerifier === 'function' && (decision === 'complete' || decision === 'finalize')) {
-          try {
-            const gv = await goalVerifier({ taskId: toolCtx.taskId, projectId: toolCtx.projectId, loopRunId, iteration: loopSequence, context });
-            if (gv && gv.verdict) _emit({ event: 'goal_verdict', verdict: gv.verdict, reasonCodes: gv.reasonCodes || [] });
-          } catch { /* 验证器故障 = 无证据投票，不伪装成绿也不阻断终止 */ }
-        }
-        const decisionReasonCode = outcome.decisionReasonCode;
-        let publicConclusion = outcome.publicConclusion;
-        if (publicConclusion === '') {
-          publicConclusion = assistantProgress.snapshot().slice(-1)[0]?.content || '';
-        }
-
-        loopSequence += 1;
-        const parentHash = loopIterations.length > 0 ? loopIterations[loopIterations.length - 1].hash : null;
-        const iteration = buildIteration({
-          loopRunId,
-          sequence: loopSequence,
-          observedStateDigest: stateDigest,
-          goalGapIds: [],
-          proposedAction: null,
-          decision,
-          decisionReasonCode,
-          publicConclusion,
-          status: mapDecisionToIterationStatus(decision),
-          parentIterationHash: parentHash,
-          createdAt: new Date().toISOString(),
-        }, {
-          validatorResults: validatorResults.slice(),
-          repairAttempt,
-          costSnapshot: null,
-        });
-        try { persistLoopIteration(iteration); loopIterations.push(iteration); } catch {}
-        _loopSaveCheckpoint(iteration, toolCtx.projectId, toolCtx.conversationId, {
-          validatorResults: validatorResults.slice(),
-          repairAttempt,
-        });
-        _loopEmitIterationEvent(iteration, decision, null);
-
-        if (decision === 'complete') {
-          loopState = 'completed';
-          loopPublicConclusion = iteration.publicConclusion;
-          _loopPersistPhase('completed', iteration.publicConclusion);
-        } else if (decision === 'block') {
-          loopState = 'blocked';
-          loopPublicConclusion = iteration.publicConclusion;
-          _loopPersistPhase('blocked', iteration.publicConclusion);
-        } else if (decision === 'wait') {
-          loopState = 'waiting_for_user';
-          loopPublicConclusion = iteration.publicConclusion;
-          _loopPersistPhase('waiting_for_user', iteration.publicConclusion);
-        }
-      }
-    }
+    // ---------- Post-turn loop processing (UPG-P0-04：实现见 helpers/loop-orchestrator/post-turn.js) ----------
+    const postTurn = await processPostTurn({
+      loopRunId,
+      loopSequence,
+      loopIterations,
+      loopArtifactCache,
+      loopAbortedByController,
+      cancellationObserved,
+      modelFinalized,
+      loopState,
+      loopPublicConclusion,
+      verifyRedStreak,
+      assistantProgress,
+      assistantToolActivities,
+      toolResultEventsByCallId,
+      decisionVerifier,
+      goalVerifier,
+      toolCtx,
+      context,
+      userId,
+      emit: _emit,
+      persistPhase: _loopPersistPhase,
+      noteSilentCatch,
+      applyState: (next) => {
+        if ('loopSequence' in next) loopSequence = next.loopSequence;
+        if ('loopState' in next) loopState = next.loopState;
+        if ('loopPublicConclusion' in next) loopPublicConclusion = next.loopPublicConclusion;
+        if ('verifyRedStreak' in next) verifyRedStreak = next.verifyRedStreak;
+      },
+    });
+    loopSequence = postTurn.loopSequence;
+    loopIterations = postTurn.loopIterations;
+    loopState = postTurn.loopState;
+    loopPublicConclusion = postTurn.loopPublicConclusion;
+    verifyRedStreak = postTurn.verifyRedStreak;
 
     if (!cancellationObserved && !loopAbortedByController && modelFinalized) {
       emitDone();

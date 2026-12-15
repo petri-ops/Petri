@@ -19,11 +19,11 @@ const {
 } = req(path.resolve(ROOT, 'core/shared-backend/lesson-frequency.js'));
 const {
   buildLessonMarkdown, upsertLessonMarkdown, removeLessonMarkdown,
-} = req(path.resolve(ROOT, 'core/petri-server/helpers/lesson-markdown-projection.js'));
+} = req(path.resolve(ROOT, 'core/petri-server/helpers/learning/lesson-markdown-projection.js'));
 const {
   verifyLessonFrequency, rollbackLesson, listLessonEvidence,
   _setLessonDb,
-} = req(path.resolve(ROOT, 'core/petri-server/helpers/lesson-store.js'));
+} = req(path.resolve(ROOT, 'core/petri-server/helpers/learning/lesson-store.js'));
 const { normalizeIncidentFingerprint } = req(path.resolve(ROOT, 'core/shared-backend/incident-fingerprint.js'));
 
 function openTempDb() {

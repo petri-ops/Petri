@@ -30,8 +30,8 @@ for (const file of fs.readdirSync(path.join(root, 'src', 'migrations')).filter((
 db.close();
 process.env.PETRI_DB_PATH = path.join(tempRoot, 'petri.db');
 process.env.PETRI_LOCAL_DATA_DIR = dataDir;
-// act-tools 依赖 agent_audit/copilot_settings；生产由 helpers/act-tool 幂等建表。
-require('../core/petri-server/helpers/act-tool.js');
+// act-tools 依赖 agent_audit/copilot_settings；生产由 helpers/agent/act-tool 幂等建表。
+require('../core/petri-server/helpers/agent/act-tool.js');
 
 const packRegistry = require('../core/shared-backend/pack-registry.js');
 const actTools = require('../core/petri-server/agent-tools/act-tools.js');

@@ -40,7 +40,7 @@ process.on('exit', () => {
 });
 
 const { resolveSessionWorkspacePath, applySessionWorkspacePath } = require(
-  path.join(ROOT, 'core', 'petri-server', 'helpers', 'session-workspace.js')
+  path.join(ROOT, 'core', 'petri-server', 'helpers', 'agent', 'session-workspace.js')
 );
 const { renderGovernanceRuntimeSection } = require(
   path.join(ROOT, 'core', 'shared-backend', 'governance', 'workspace-rules.js')
@@ -60,7 +60,7 @@ const {
 const { createCloseoutHost } = require(
   path.join(ROOT, 'core', 'petri-server', 'helpers', 'closeout-host.js')
 );
-const runnerMod = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'workflow-runner.js'));
+const runnerMod = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'automation', 'workflow-runner.js'));
 
 function tempWorkspace(files = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'block337-b2-ws-'));
@@ -175,7 +175,7 @@ test('BLOCK-337 P7③ 渲染侧：降级规则按观察档标注，未装账本�
 });
 
 test('BLOCK-337 P7③ 观察存储：复盘结论落列 + 全量规则观察清单（账本桥数据源）', async () => {
-  const store = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'policy-observation-store.js'));
+  const store = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'approval', 'policy-observation-store.js'));
   const first = await store.recordObservation({
     kind: 'rule-observe', ruleId: 'software-governed::single-active-package', toolName: 'workspace_exec',
     fingerprint: 'fp-b2-1', guardKey: 'rule:x', samplePreview: '{}',

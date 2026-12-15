@@ -29,9 +29,9 @@ import {
   scanFocusGaps, stripCssComments, computeContrastPairs,
   FOCUS_GAP_BASELINE, STATE_MATRIX, WCAG_AA_BODY, WCAG_AA_LARGE,
 } from './ui-design-a11y.mjs';
+import { collectLogicalCssSources } from './lib/css-logical-read.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.join(ROOT, 'frontend/src');
 
 /** 冻结读数 = 设计不变量（跨工作包生命周期稳定），被消费测试逐读数深等。 */
 export const READING_IDS = Object.freeze([
@@ -56,16 +56,19 @@ function walk(dir, exts = /\.(css|ts|tsx|js|jsx)$/) {
   return out;
 }
 
-const relOf = (file) => path.relative(SRC, file).replaceAll('\\', '/');
-
 /** 纯函数：CSS 全源断点扫描。sourcesOverride 为 {rel:text} 映射（测试注入用）。 */
 export function scanBreakpoints(sourcesOverride = null) {
   const sources = new Map();
   if (sourcesOverride) {
     for (const [rel, text] of Object.entries(sourcesOverride)) sources.set(rel, stripCssComments(String(text)));
   } else {
-    for (const file of walk(path.join(ROOT, 'frontend/src'), /\.css$/)) {
-      sources.set(relOf(file), stripCssComments(fs.readFileSync(file, 'utf8')));
+    // UPG-P0-04 — CSS 面按逻辑文件聚合（@import 桶 + family partials）。
+    for (const [rel, text] of collectLogicalCssSources({
+      root: ROOT,
+      cssRoot: 'frontend/src',
+      keyBase: 'cssRoot',
+    })) {
+      sources.set(rel, stripCssComments(text));
     }
   }
   let media = 0, container = 0;
@@ -194,10 +197,12 @@ export function collectResponsiveA11y(root = ROOT) {
   const cmd = 'node scripts/c53-responsive-a11y.mjs';
 
   // A 键盘/焦点：复用 ui-design-a11y 真源扫描器（自身排除 WIP CSS）。
-  const cssSources = new Map();
-  for (const file of walk(path.join(root, 'frontend/src'), /\.css$/)) {
-    cssSources.set(relOf(file), fs.readFileSync(file, 'utf8'));
-  }
+  // UPG-P0-04 — 按逻辑文件聚合（@import 桶 + family partials）；WIP 判断仍用 origin 路径。
+  const cssSources = collectLogicalCssSources({
+    root,
+    cssRoot: 'frontend/src',
+    keyBase: 'cssRoot',
+  });
   const gaps = scanFocusGaps(cssSources);
   const focusGaps = Object.fromEntries([...gaps.entries()].sort(([a], [b]) => a.localeCompare(b)));
   const focusGapFiles = gaps.size;

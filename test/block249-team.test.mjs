@@ -22,11 +22,11 @@ const require = createRequire(import.meta.url);
   bootDb.close();
 }
 
-const jsonSchema = require('../core/petri-server/helpers/json-schema-subset');
-const toolFilter = require('../core/petri-server/helpers/tool-filter');
-const agentPause = require('../core/petri-server/helpers/agent-pause');
-const agentJournal = require('../core/petri-server/helpers/agent-journal');
-const agentTeam = require('../core/petri-server/helpers/agent-team');
+const jsonSchema = require('../core/petri-server/helpers/agent/json-schema-subset');
+const toolFilter = require('../core/petri-server/helpers/tools/tool-filter');
+const agentPause = require('../core/petri-server/helpers/agent/agent-pause');
+const agentJournal = require('../core/petri-server/helpers/agent/agent-journal');
+const agentTeam = require('../core/petri-server/helpers/agent/agent-team');
 const conversations = require('../core/petri-server/helpers/conversations');
 const store = require('../core/petri-server/agent-task-store');
 

@@ -9,7 +9,7 @@ const {
   TURNTABLE_MAX_FRAMES,
   TURNTABLE_MIN_ELEVATION_DEG,
   TURNTABLE_MAX_ELEVATION_DEG,
-} = require('../../helpers/model3d-views');
+} = require('../../helpers/model3d/model3d-views');
 
 const scene = {
   type: 'object',
@@ -17,7 +17,7 @@ const scene = {
   additionalProperties: true,
 };
 
-// 边界数值取自 helpers/model3d-views（唯一声明处），schema 不再自己抄一份。
+// 边界数值取自 helpers/model3d/model3d-views（唯一声明处），schema 不再自己抄一份。
 const turntable = {
   type: 'object',
   description: `转盘视频请求（属输出参数，不进 SceneSpec、不参与 hash）：产出 ${TURNTABLE_MIN_FRAMES}..${TURNTABLE_MAX_FRAMES} 帧 PNG 序列 + 同名 mp4（Blender 内置 ffmpeg，零新依赖）；缺省 ${DEFAULT_TURNTABLE_FRAMES} 帧。`,

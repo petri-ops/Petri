@@ -6,7 +6,7 @@
  * templates only — never result content, real paths, ids or credentials.
  */
 
-const perfProbe = require('../helpers/perf-probe');
+const perfProbe = require('../helpers/devtools/perf-probe');
 
 module.exports = function registerPerfProbeRoutes(app) {
   if (!perfProbe.envEnabled()) return;

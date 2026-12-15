@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "kind": "c53-visual-consistency",
   "capability": "block472-c53-p3-visual-consistency",
-  "sourceCommit": "63bef0ac4788af3be06aaef3fcb62242e909fe19",
-  "platform": "win32-x64",
+  "sourceCommit": "28497895b21ca2b38bca5bc6db616efa546b2548",
+  "platform": "darwin-arm64",
   "command": "node scripts/c53-visual-consistency.mjs",
-  "generatedAt": "2026-12-07T06:24:09.923Z",
+  "generatedAt": "2026-12-15T00:23:24.402Z",
   "evidenceClass": "mechanical-gate",
   "verdict": "measured",
   "humanEyeEquivalent": false,
@@ -44,7 +44,7 @@
       },
       "source": "frontend/src/styles/custom.css dark 块",
       "command": "node scripts/c53-visual-consistency.mjs",
-      "capturedAt": "2026-12-07T06:24:09.729Z"
+      "capturedAt": "2026-12-15T00:23:24.292Z"
     },
     "slateFamily": {
       "value": {
@@ -88,11 +88,11 @@
       },
       "source": "frontend/src 全源（广谱 slate ratchet）",
       "command": "node scripts/c53-visual-consistency.mjs",
-      "capturedAt": "2026-12-07T06:24:09.729Z"
+      "capturedAt": "2026-12-15T00:23:24.292Z"
     },
     "colorBudget": {
       "value": {
-        "total": 229,
+        "total": 228,
         "perFile": {
           "components/annotations/AnnotationOverlay.module.css": 2,
           "components/branch/BranchTabs.module.css": 5,
@@ -101,12 +101,12 @@
           "components/copilot/MessageRail.module.css": 2,
           "components/copilot/renderers/TableRenderer.module.css": 1,
           "components/copilot/ResultCard.module.css": 1,
-          "components/copilot/simple-chat.css": 19,
+          "components/copilot/simple-chat.css": 18,
           "components/copilot/ToolActivityDock.module.css": 5,
           "components/desktop/desktop.css": 10,
           "components/desktop/settings-redesign.css": 3,
-          "components/desktop/titlebar/UpdatePill.module.css": 3,
           "components/desktop/TitleBar.module.css": 10,
+          "components/desktop/titlebar/UpdatePill.module.css": 3,
           "components/desktop/WorkingTreeReview/ReviewMode.css": 7,
           "components/desktop/WorkingTreeReview/WorkingTreeReview.css": 4,
           "components/knowledge/KnowledgeConsoleChat.module.css": 3,
@@ -118,7 +118,6 @@
           "components/result-studio/ResultStudioChangeSetPanel.module.css": 4,
           "components/result-studio/RevisionCodeView.module.css": 1,
           "components/result-studio/ScientificInteractionViewer.module.css": 7,
-          "components/RouteErrorBoundary.module.css": 1,
           "components/svg-editor/SvgEditorViewer.module.css": 5,
           "components/ui/controls/button.module.css": 1,
           "components/viewers/MarkdownViewer.module.css": 1,
@@ -131,8 +130,8 @@
           "pages/extensions/styles.module.css": 7,
           "pages/home.module.css": 10,
           "pages/project-workspace.module.css": 63,
-          "pages/welcome.module.css": 3,
-          "styles/custom.css": 8,
+          "pages/welcome.module.css": 2,
+          "styles/custom.css": 10,
           "styles/global.css": 1
         },
         "declaredCeiling": 130,
@@ -140,18 +139,18 @@
       },
       "source": "frontend/src CSS 全源 + docs/design-charter.md §2",
       "command": "node scripts/c53-visual-consistency.mjs",
-      "capturedAt": "2026-12-07T06:24:09.729Z"
+      "capturedAt": "2026-12-15T00:23:24.292Z"
     },
     "undefinedTokens": {
       "value": {
         "undefinedColorRefs": [],
         "missingPetriRefs": [],
-        "definitionCount": 151,
-        "referenceCount": 141
+        "definitionCount": 152,
+        "referenceCount": 142
       },
       "source": "frontend/src 全源（token 定义/引用扫描）",
       "command": "node scripts/c53-visual-consistency.mjs",
-      "capturedAt": "2026-12-07T06:24:09.729Z"
+      "capturedAt": "2026-12-15T00:23:24.292Z"
     }
   }
 }

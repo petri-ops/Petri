@@ -1,0 +1,510 @@
+/* Right column — Results detail panel */
+.rightCol {
+  width: 360px;
+  min-width: 96px;
+  flex-shrink: 0;
+  /* 试用反馈⑧方案B：右栏微浅（bg-subtle 混 20%），中栏保持纯主底；暗色方向自然反转 */
+  background: color-mix(in srgb, var(--petri-bg-surface) 80%, var(--petri-bg-subtle) 20%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
+  transition: width var(--petri-duration-base) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* UI-341 加映二 — 收起态：宽度由内联 style 收到 0；min-width:96px 会挡住
+   归零动画，必须覆盖 */
+.rightColCollapsed {
+  min-width: 0;
+  border-left-color: transparent;
+}
+
+/* UI-309 加映 — 拖动期刚性一致：leftCol/rightCol 的 width transition 与
+   embeddedTerminal 的 left transition 会让栏体以 0.2s 级缓动「追赶」实时变量，
+   而顶栏分隔线随同一变量瞬时移动 → 拖动中肉眼可见两根线脱节。
+   useResizableColumns 拖动期间在 body 上挂 petri-resizing-columns 标记
+   （松手摘除），标记期间禁用这三条 transition；展开/收起动画不受影响。 */
+body:global(.petri-resizing-columns) .leftCol,
+body:global(.petri-resizing-columns) .rightCol,
+body:global(.petri-resizing-columns) .embeddedTerminal {
+  transition: none;
+}
+
+@media (max-width: 960px) {
+  .workspaceHeader {
+    padding: 0 var(--petri-space-3);
+    gap: var(--petri-space-2);
+  }
+
+  html:root {
+    --ws-frame-padding: var(--petri-space-4);
+    --ws-chat-frame-padding: var(--petri-space-4);
+    --ws-layout-gap: var(--petri-space-4);
+  }
+
+  .workspaceSummaryColumn {
+    padding-right: 0;
+  }
+
+  .workspacePinnedSummary {
+    max-width: 100%;
+  }
+
+  .headerLeft {
+    gap: var(--petri-space-2);
+  }
+
+  .projectTitle {
+    max-width: 140px;
+    font-size: var(--petri-font-size-body);
+  }
+
+  .scheduledWorkspace {
+    padding: var(--petri-space-4) var(--petri-space-4) 14px var(--petri-space-3);
+  }
+
+  .scheduledWorkspaceHeader {
+    flex-direction: column;
+  }
+
+  .scheduledStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scheduledWorkspaceBody {
+    grid-template-columns: 1fr;
+  }
+
+  .scheduledHistoryCol {
+    min-height: 220px;
+  }
+
+  .modalityBadge,
+  .workspacePathLabel,
+  .workspacePathAction,
+  .workspacePathNotice {
+    display: none;
+  }
+
+  .workspacePathBar {
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 auto;
+    margin: 0 2px;
+  }
+
+  .panelBackdrop {
+    position: absolute;
+    inset: 0;
+    z-index: var(--petri-z-overlay);
+    display: block;
+    border: none;
+    padding: 0;
+    background: var(--petri-overlay);
+    cursor: default;
+  }
+
+  .leftCol,
+  .rightCol {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: var(--petri-z-modal);
+    max-width: calc(100vw - 56px);
+    box-shadow: var(--petri-shadow-float);
+  }
+
+  .leftCol {
+    left: 0;
+  }
+
+  .rightCol {
+    right: 0;
+  }
+
+  .resizeHandleV {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .workspacePathBar {
+    display: none;
+  }
+
+  html:root {
+    --ws-frame-padding: 10px;
+    --ws-chat-frame-padding: 10px;
+  }
+
+  .workspaceSummaryColumn {
+    display: none;
+  }
+
+  .projectTitle {
+    max-width: min(180px, 30vw);
+  }
+
+  .scheduledStats {
+    grid-template-columns: 1fr;
+  }
+
+  .workspaceEmbeddedPage :global(.petri-page-header) {
+    padding-left: var(--petri-space-4);
+    padding-right: var(--petri-space-4);
+  }
+
+  .resultView {
+    padding-left: var(--petri-space-4);
+    padding-right: var(--petri-space-4);
+  }
+
+  .resultReportIframe {
+    min-height: 620px;
+  }
+
+  .scheduledResultCol {
+    padding-left: var(--petri-space-4);
+    padding-right: var(--petri-space-4);
+  }
+}
+
+.resultPanel {
+  display: flex;
+  flex-direction: column;
+  /* BLOCK-62 P1b — 列内 header 占 38px，正文改 flex 填充（同 leftPanelWrap）；
+     compact 下 columnHeader 未注入，单子元素 flex:1 仍填满 aside */
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--petri-bg-surface);
+}
+
+.resultPanelBody {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+}
+
+.resultDeliveryCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-3);
+  padding: var(--petri-space-3) var(--petri-space-4);
+  border-bottom: 1px solid var(--petri-divider);
+  background: var(--petri-surface-alt);
+}
+
+.resultScientificDelivery {
+  padding: 10px var(--petri-space-4);
+  border-bottom: 1px solid var(--petri-divider);
+  border-left: 3px solid var(--petri-status-online);
+  background: var(--petri-bg-surface);
+}
+
+.resultScientificDelivery[data-status='degraded'] {
+  border-left-color: var(--petri-warning-text);
+}
+
+.resultScientificDelivery[data-status='blocked'] {
+  border-left-color: var(--petri-danger);
+}
+
+.resultScientificDeliveryHeader,
+.resultScientificDeliveryMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-3);
+}
+
+.resultScientificDeliveryMeta {
+  flex-wrap: wrap;
+}
+
+.resultScientificDeliveryHeader strong {
+  color: var(--petri-text);
+}
+
+.resultScientificDeliveryHeader span,
+.resultScientificDeliveryMeta {
+  font-size: var(--petri-font-size-xs);
+  color: var(--petri-text-tertiary);
+}
+
+.resultScientificDeliveryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: var(--petri-space-3) 0;
+}
+
+.resultScientificDeliveryGrid small {
+  color: var(--petri-text-tertiary);
+}
+
+.resultScientificDeliveryGrid p {
+  margin: 3px 0 0;
+  color: var(--petri-text-secondary);
+  line-height: 1.45;
+}
+
+.resultScientificDeliveryActions {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+}
+
+.resultScientificDeliveryMeta a,
+.resultScientificDeliveryActions button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--petri-accent);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.resultScientificDeliveryActions button:disabled {
+  cursor: wait;
+  opacity: 0.62;
+}
+
+.resultReplayPackageMessage {
+  margin-top: var(--petri-space-2);
+  color: var(--petri-text-tertiary);
+}
+
+.resultReportReproductionActions {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  margin-top: var(--petri-space-3);
+}
+
+.resultReportReproductionActions a,
+.resultReportReproductionActions button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--petri-accent);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .resultScientificDeliveryGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container (max-width: 520px) {
+  .resultScientificDeliveryGrid {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+}
+
+.resultDeliveryCopy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.resultDeliveryCopy strong {
+  color: var(--petri-text);
+}
+
+.resultDeliveryCopy span,
+.resultDeliveryCopy em {
+  color: var(--petri-text-tertiary);
+  font-style: normal;
+}
+
+.resultDeliveryCopy em {
+  color: var(--petri-danger);
+}
+
+.resultDeliveryActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--petri-space-1);
+}
+
+.resultDeliveryActions button,
+.resultDeliveryActions a {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 var(--petri-space-3);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.resultDeliveryActions button:first-child {
+  border-color: var(--petri-accent-border);
+  background: var(--petri-accent);
+  color: #fff;
+}
+
+.resultDeliveryActions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+/* UI-668 — 激活/非激活只靠 visibility + pointer-events 区分，刻意不写 z-index：
+   z-index 会让本层成为堆叠上下文，把 tab 内的 fixed 浮层（整窗编辑器/对话框/右键菜单）
+   困在全局 z≈1，被中栏会话输入框（z 2）、消息导轨、滚动条压在下面（实机抓真）。
+   非激活 OOPIF 的合成泄漏 z-index 本就防不住，由下方 Pack 规则 display:none 处理。 */
+.rightPanelTabContent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rightPanelTabContentActive {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* BLOCK-216 Q5 — pack 视图是 OOPIF，父层 visibility:hidden 在 Chromium 下仍可能
+   继续合成（实机抓真：切走后黑底 iframe 盖住新 surface）。非激活时直接 display:none。 */
+.rightPanelTabContentPack:not(.rightPanelTabContentActive) {
+  display: none;
+}
+
+.rightPanelBrowserTab {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* BLOCK-28.5 — 审阅 tab：填满容器且不滚动（ReviewMode dock 形态自带布局） */
+.rightPanelReviewTab {
+  overflow: hidden;
+}
+
+.rightPanelTabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.rightPanelTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.rightPanelTab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  flex: 0 0 auto;
+  max-width: 132px;
+  height: 30px;
+  padding: 0 var(--petri-space-3);
+  border: none;
+  border-radius: var(--petri-radius-lg);
+  background: transparent;
+  color: var(--petri-text-tertiary);
+  cursor: pointer;
+}
+
+.rightPanelTab > span:not(.rightPanelTabClose) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rightPanelTab:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text-secondary);
+}
+
+.rightPanelTabActive {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+  font-weight: 600;
+}
+
+.rightPanelTabClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-right: -4px;
+  border-radius: var(--petri-radius-sm);
+  color: var(--petri-text-tertiary);
+}
+
+.rightPanelTabClose:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.terminalPanel,
+.browserPanel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--petri-surface);
+}
+
+.embeddedTerminal {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  z-index: var(--petri-z-sticky);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0 var(--petri-space-3);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-terminal);
+  color: var(--petri-text-terminal-strong);
+  box-shadow: var(--petri-shadow-menu);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  /* UI-341 加映二 — left/right 与侧栏 width 同曲线同时长（0.22s），
+     否则侧栏收合时终端边界会以不同节奏「追赶」，肉眼可见错位 */
+  transition: height var(--petri-duration-fast) ease, left var(--petri-duration-base) cubic-bezier(0.4, 0, 0.2, 1),
+    right var(--petri-duration-base) cubic-bezier(0.4, 0, 0.2, 1), opacity var(--petri-duration-fast) ease;
+  pointer-events: none;
+}
+
+.embeddedTerminalOpen {
+  min-height: 140px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+

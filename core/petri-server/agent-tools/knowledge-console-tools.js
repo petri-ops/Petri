@@ -8,7 +8,7 @@
  * 布局代码本身）。与手动 UI 操作同一套 helpers 底层（双通道同一真相）。
  *
  * D7 边界：只读 + 非破坏全开；破坏性三件（删空间/清空/批量删文档）走 D4 确认门
- * —— 首调返回影响面 + 一次性 confirmToken（helpers/knowledge-confirm.js），须用户
+ * —— 首调返回影响面 + 一次性 confirmToken（helpers/knowledge/knowledge-confirm.js），须用户
  * 在会话中明确确认后凭 token 重调（与 run_tool ack 先例同型，但服务端硬闸校验
  * action+subject 绑定）。
  *
@@ -20,7 +20,7 @@
 
 const ks = require('../helpers/knowledge-space');
 const ingest = require('../helpers/knowledge-ingest');
-const confirmStore = require('../helpers/knowledge-confirm');
+const confirmStore = require('../helpers/knowledge/knowledge-confirm');
 
 const DOC_LIST_LIMIT = 50;
 const GATED_ACTIONS = new Set(['knowledge_space_delete', 'knowledge_space_clear', 'knowledge_doc_delete']);

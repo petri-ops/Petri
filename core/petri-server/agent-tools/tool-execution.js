@@ -6,7 +6,7 @@ const { interceptAgentToolCall } = require('./agent-tool-interceptor');
 const { getToolContract } = require('./registry');
 const { toolTraceStore } = require('./tool-trace-store');
 // EVO-1 — Observe 工具失败自观测（fail-soft；appendTrace 旁路，零外发）
-const { recordIncident } = require('../helpers/incident-log');
+const { recordIncident } = require('../helpers/observability/incident-log');
 
 const { TOOL_CONTRACT_VERSION: TOOL_RESULT_CONTRACT_VERSION } = require('../../shared-backend/schema-versions');
 const MODEL_RESULT_LIMIT = 6000;

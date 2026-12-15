@@ -118,7 +118,7 @@ function registerAiSettingsRoutes(app) {
 
   // BLOCK-264（C-37）— 模型选择器权限来源（model-access 族；读投影 + 校验写）。
   app.get('/api/ai/model-access', (_req, res) => {
-    const modelAccess = require('../helpers/model-access');
+    const modelAccess = require('../helpers/model/model-access');
     const store = modelAccess.readStore();
     res.json({
       status: 'ok',
@@ -128,7 +128,7 @@ function registerAiSettingsRoutes(app) {
     });
   });
   app.put('/api/ai/model-access', express.json(), (req, res) => {
-    const modelAccess = require('../helpers/model-access');
+    const modelAccess = require('../helpers/model/model-access');
     const saved = modelAccess.saveModelAccess(req.body || {});
     if (!saved.ok) return res.status(400).json({ status: 'error', error: saved.error, diagnostics: saved.diagnostics });
     const store = modelAccess.readStore();
@@ -196,7 +196,7 @@ function registerAiSettingsRoutes(app) {
   // 与 generation-defaults 同一文件同一写入者，故挂在本模块而非另起 route 文件。
   app.get('/api/ai/reasoning-defaults', (req, res) => {
     try {
-      return res.json({ status: 'ok', reasoning: require('../helpers/reasoning-config').getReasoningSnapshot() });
+      return res.json({ status: 'ok', reasoning: require('../helpers/config/reasoning-config').getReasoningSnapshot() });
     } catch (e) {
       return res.status(500).json({ status: 'error', error: e.message });
     }
@@ -204,7 +204,7 @@ function registerAiSettingsRoutes(app) {
 
   app.put('/api/ai/reasoning-defaults', express.json({ limit: '8kb' }), (req, res) => {
     try {
-      const snapshot = require('../helpers/reasoning-config').saveReasoning(req.body || {});
+      const snapshot = require('../helpers/config/reasoning-config').saveReasoning(req.body || {});
       return res.json({ status: 'ok', reasoning: snapshot });
     } catch (e) {
       if (e && e.code === 'config_value_rejected') {
@@ -271,9 +271,9 @@ function registerAiSettingsRoutes(app) {
   // （逐工具审批静默失效，category/sideEffect/riskTier 也因查不到合同而为 null）。
   app.get('/api/ai/tool-approval-policy', (req, res) => {
     try {
-      const helper = require('../helpers/tool-approval-policy');
+      const helper = require('../helpers/approval/tool-approval-policy');
       const registry = require('../agent-tools/registry');
-      const providerNames = require('../helpers/provider-tool-names');
+      const providerNames = require('../helpers/agent/provider-tool-names');
       const store = helper.readStore();
       const tools = registry.getProviderToolDefs().map((definition) => {
         const projected = definition && definition.function ? definition.function.name : '';
@@ -295,8 +295,8 @@ function registerAiSettingsRoutes(app) {
 
   app.put('/api/ai/tool-approval-policy', express.json(), (req, res) => {
     try {
-      const helper = require('../helpers/tool-approval-policy');
-      const providerNames = require('../helpers/provider-tool-names');
+      const helper = require('../helpers/approval/tool-approval-policy');
+      const providerNames = require('../helpers/agent/provider-tool-names');
       const body = req.body || {};
       // W2-01：写入键归一为规范名（兼容旧前端/遗留投影名），存量 provider 形键由
       // modeFor 的双向映射兜底读取。
@@ -324,7 +324,7 @@ function registerAiSettingsRoutes(app) {
   // BLOCK-324 原因码 taxonomy — 词表出口：封闭 REASONS 注册表（code/category/template）。
   app.get('/api/ai/reason-codes', (req, res) => {
     try {
-      const registry = require('../helpers/reason-codes');
+      const registry = require('../helpers/decision/reason-codes');
       res.json({ status: 'ok', categories: registry.REASON_CATEGORIES, reasons: registry.listReasonCodes() });
     } catch (error) {
       res.status(500).json({ status: 'error', error: error.message });
@@ -335,7 +335,7 @@ function registerAiSettingsRoutes(app) {
   // 诚实状态公理：unreviewedCount === unreviewed.length 的聚合来源同表同查询。
   app.get('/api/ai/policy-observations', async (req, res) => {
     try {
-      const store = require('../helpers/policy-observation-store');
+      const store = require('../helpers/approval/policy-observation-store');
       const [unreviewed, autoAllow, policyChanges, unreviewedCount] = await Promise.all([
         store.listUnreviewed(),
         store.listAutoAllow(20),
@@ -350,7 +350,7 @@ function registerAiSettingsRoutes(app) {
 
   app.post('/api/ai/policy-observations/review', express.json(), async (req, res) => {
     try {
-      const store = require('../helpers/policy-observation-store');
+      const store = require('../helpers/approval/policy-observation-store');
       const body = req.body || {};
       // BLOCK-337 P7③ — decision: 'misfire' 让账本桥把该行命中计为误拦（降级数据源）
       const result = await store.markReviewed({ ids: body.ids, all: body.all === true, decision: body.decision });

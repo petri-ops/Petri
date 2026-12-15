@@ -147,7 +147,7 @@ function _applyProjectTrustCeiling(context) {
     ? context.accessMode
     : require('./runtime-policy').getDefaultApprovalMode();
   try {
-    const trust = require('./trust-policy');
+    const trust = require('./approval/trust-policy');
     const level = trust.levelForProject(context && context.projectId);
     return trust.applyTrustCeiling(explicit, level);
   } catch {

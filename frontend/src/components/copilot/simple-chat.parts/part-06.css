@@ -1,0 +1,402 @@
+/* W11-02/UI-727 偏好预审闭环 — composer 交互件键盘焦点环统一 token 环（owner 2026-12-10
+   「按照你的建议推进下去」采纳推荐候选；与 welcome/RouteErrorBoundary B4 同式样：
+   2px accent + offset 2px。标题栏 chrome 区提亮变体豁免见 TitleBar.module.css。
+   判据=test/w11-02-composer-focus-ring-contract.test.mjs；文本输入框 outline:none 走
+   border/caret 反馈惯例（sc-input 等），不在本判据。
+   sc-context-budget-btn：第一轮实机探针抓真补收编（ContextBudgetBar 圆钮，内联样式族
+   W9-09 冻结基线只补类不迁移）。 */
+.sc-prompt-enhance-inline:focus-visible,
+.sc-access-btn:focus-visible,
+.sc-model-btn:focus-visible,
+.sc-knowledge-toggle:focus-visible,
+.sc-send-cta:focus-visible,
+.sc-model-option:focus-visible,
+.sc-jump-bottom:focus-visible,
+.sc-attachment-remove:focus-visible,
+.sc-attachment-preview-btn:focus-visible,
+.sc-plan-approval-btn:focus-visible,
+.sc-context-budget-btn:focus-visible {
+  outline: 2px solid var(--petri-focus-ring);
+  outline-offset: 2px;
+}
+
+.sc-send-cta:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.sc-send-cta-send {
+  background: var(--petri-text);
+  color: var(--petri-on-solid);
+}
+
+.sc-send-cta-send:disabled {
+  background: var(--petri-text-muted);
+  color: var(--petri-on-solid);
+}
+
+/* BLOCK-171 CP-1/CP-4 — Stop 键与排队 chips 复位（原 BLOCK-28.8 移除位；
+   全 token 化，宪章档位） */
+.sc-send-cta-stop {
+  background: var(--petri-danger);
+  color: var(--petri-on-solid);
+}
+
+.sc-send-cta-stop:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--petri-danger) 85%, var(--petri-text));
+}
+
+/* BLOCK-178 加映 — 排队面板（ZCode ConversationQueuePanel 形态：竖排全宽行） */
+.sc-queue-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 var(--petri-space-2) var(--petri-space-2);
+  padding: var(--petri-space-1);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+}
+
+.sc-queue-panel__head {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  padding: 2px var(--petri-space-1) var(--petri-space-1);
+}
+
+.sc-queue-panel__title {
+  margin-right: auto;
+  color: var(--petri-text-muted);
+  font-size: var(--petri-font-size-sm);
+}
+
+.sc-queue-panel__headbtn {
+  padding: 1px var(--petri-space-2);
+  border: none;
+  border-radius: var(--petri-radius-pill);
+  background: transparent;
+  color: var(--petri-text-muted);
+  cursor: pointer;
+}
+
+.sc-queue-panel__headbtn:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.sc-queue-panel__notice {
+  padding: 2px var(--petri-space-1);
+  color: var(--petri-warning-text); /* BLOCK-178 — 既有状态语义 token（custom.css 定义） */
+}
+
+.sc-queue-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  padding: 3px var(--petri-space-1);
+  border-radius: var(--petri-radius-sm);
+}
+
+.sc-queue-row:hover {
+  background: var(--petri-hover);
+}
+
+.sc-queue-row__pos {
+  flex-shrink: 0;
+  min-width: 22px;
+  color: var(--petri-text-muted);
+}
+
+.sc-queue-row__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--petri-text);
+}
+
+.sc-queue-row__actions {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+}
+
+.sc-queue-row__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-muted);
+  cursor: pointer;
+}
+
+.sc-queue-row__btn:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.sc-queue-row__btn--danger:hover {
+  color: var(--petri-danger);
+}
+
+/* UI-620 — 逐条「插话」：Qoder chatQueue 形态（下一个安全边界交给 Agent）。 */
+.sc-queue-row__steer {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-pill);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sc-queue-row__steer:hover:not(:disabled) {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.sc-queue-row__steer:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sc-queue-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--petri-z-dropdown);
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.sc-queue-row__menu {
+  position: absolute;
+  right: 4px;
+  bottom: calc(100% + 4px);
+  z-index: var(--petri-z-dropdown);
+  display: flex;
+  flex-direction: column;
+  min-width: 172px;
+  padding: var(--petri-space-1);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-elevated);
+  box-shadow: var(--petri-shadow-float);
+}
+
+.sc-queue-row__menu button {
+  padding: 6px 9px;
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sc-queue-row__menu button:hover {
+  background: var(--petri-hover);
+}
+
+/* HLE-C4R: durable loop status panel. Shows the backend loop phase, attempt
+   count and public stage conclusions. Colour tone is honest — a blocked /
+   false-success loop uses the warning tone and must never look like a green
+   success. */
+.sc-loop-panel {
+  margin: 0 0 9px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-surface);
+  overflow: hidden;
+}
+
+.sc-loop-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  width: 100%;
+  padding: 7px 11px;
+  border: 0;
+  background: transparent;
+  color: var(--petri-text-secondary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sc-loop-summary:hover {
+  background: var(--petri-user-bubble-bg);
+}
+
+.sc-loop-status-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--petri-text-tertiary);
+}
+
+.sc-loop-status-label {
+  font-weight: 600;
+  color: var(--petri-text);
+}
+
+.sc-loop-attempts {
+  color: var(--petri-text-tertiary);
+}
+
+.sc-loop-latest {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--petri-text-secondary);
+}
+
+.sc-loop-panel .sc-loop-summary :last-child {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+/* Tones — running (blue), success (green), warning (blocked/failed), neutral */
+.sc-loop-tone-running .sc-loop-status-dot { background: var(--petri-status-info); }
+.sc-loop-tone-success .sc-loop-status-dot { background: var(--petri-status-online); }
+.sc-loop-tone-warning .sc-loop-status-dot { background: var(--petri-status-warning); }
+.sc-loop-tone-warning .sc-loop-status-label { color: var(--petri-status-warning-fg); }
+.sc-loop-tone-neutral .sc-loop-status-dot { background: var(--petri-text-tertiary); }
+
+.sc-loop-iterations {
+  display: grid;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-1) 11px 10px;
+  border-top: 1px solid var(--petri-divider);
+}
+
+.sc-loop-iteration {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: var(--petri-space-3);
+  align-items: start;
+  min-width: 0;
+  color: var(--petri-text-secondary);
+}
+
+.sc-loop-iteration-seq {
+  color: var(--petri-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-loop-iteration-decision {
+  font-weight: 600;
+  color: var(--petri-text);
+}
+
+.sc-loop-iteration-conclusion {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sc-loop-iteration-blocked .sc-loop-iteration-decision { color: var(--petri-status-warning-fg); }
+.sc-loop-iteration-failed .sc-loop-iteration-decision { color: var(--petri-status-error-fg); }
+
+[data-theme='dark'] .sc-loop-tone-warning .sc-loop-status-label { color: var(--petri-status-warning-fg); }
+[data-theme='dark'] .sc-loop-iteration-blocked .sc-loop-iteration-decision { color: var(--petri-status-warning-fg); }
+[data-theme='dark'] .sc-loop-iteration-failed .sc-loop-iteration-decision { color: var(--petri-status-error-fg); }
+
+/* AGENT-CONCURRENCY: background sub-agent task panel */
+.sc-send-cta-bg {
+  font-weight: 600;
+  padding: 0 10px;
+  min-width: auto;
+  height: 28px;
+  border-radius: var(--petri-radius-lg);
+  color: var(--petri-text-secondary);
+  background: var(--petri-surface-2, rgba(127, 127, 127, 0.12));
+  border: 1px solid var(--petri-border-card);
+}
+
+.sc-send-cta-bg:hover:not(:disabled) {
+  color: var(--petri-text);
+  border-color: var(--petri-accent, #3b82f6);
+}
+
+.sc-subtasks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-2);
+  margin: 10px auto 0;
+  width: 100%;
+  max-width: var(--sc-composer-width, 980px);
+  padding: 0 var(--petri-space-4);
+  box-sizing: border-box;
+}
+
+.sc-subtask {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  padding: var(--petri-space-3) 10px;
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-surface-2, rgba(127, 127, 127, 0.08));
+  border: 1px solid var(--petri-border-card);
+  font-size: var(--petri-font-size-body);
+  color: var(--petri-text);
+}
+
+.sc-subtask-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  background: var(--petri-status-idle, #9ca3af);
+}
+
+.sc-subtask-running .sc-subtask-dot {
+  background: var(--petri-accent, #3b82f6);
+  animation: sc-subtask-pulse 1.2s ease-in-out infinite;
+}
+
+.sc-subtask-done .sc-subtask-dot { background: var(--petri-status-success-fg, #22c55e); }
+.sc-subtask-error .sc-subtask-dot { background: var(--petri-status-error-fg, #ef4444); }
+.sc-subtask-stopped .sc-subtask-dot { background: var(--petri-status-warning-fg, #f59e0b); }
+
+@keyframes sc-subtask-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.sc-subtask-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-subtask-stop {
+  flex: 0 0 auto;
+  padding: 2px var(--petri-space-3);
+  border-radius: var(--petri-radius-md);
+  border: 1px solid var(--petri-border-card);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+}
+
+.sc-subtask-stop:hover { color: var(--petri-status-error-fg, #ef4444); border-color: var(--petri-status-error-fg, #ef4444); }
+

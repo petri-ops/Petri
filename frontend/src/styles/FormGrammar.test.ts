@@ -6,9 +6,10 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readLogicalSource } from './cssLogicalRead';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = (rel: string) => readLogicalSource(path.join(ROOT, rel));
 const CUSTOM = 'frontend/src/styles/custom.css';
 const CONTRACT = 'frontend/src/styles/theme-token-contract.test.ts';
 const ICON = 'frontend/src/components/icons/Icon.tsx';

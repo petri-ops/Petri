@@ -1,5 +1,7 @@
 'use strict';
 
+const { isPlainObject } = require('../packages/std/is-plain-object');
+
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -77,10 +79,6 @@ function relativeInside(root, target) {
   const resolvedTarget = path.resolve(target);
   if (resolvedTarget !== resolvedRoot && !resolvedTarget.startsWith(resolvedRoot + path.sep)) return null;
   return path.relative(resolvedRoot, resolvedTarget).split(path.sep).join('/');
-}
-
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
 function isSafePackageRelativePath(value) {
@@ -455,8 +453,7 @@ const expectedManifestFields = new Set(['replayPackageVersion', 'status', 'packa
 const allowedPrivacyModes = new Set(${JSON.stringify([...PACKAGE_PRIVACY_MODES])});
 const allowedStatuses = new Set(${JSON.stringify([...PACKAGE_STATUSES])});
 const sha256 = (value) => crypto.createHash('sha256').update(value).digest('hex');
-const isPlainObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-const isSha256 = (value) => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+const isSha256 = (value) => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value); const isPlainObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value); // UPG-P0-04 D2：生成脚本自包含
 const stableStringify = (value) => {
   if (value === null || typeof value !== 'object') return JSON.stringify(value);
   if (Array.isArray(value)) return '[' + value.map((item) => stableStringify(item)).join(',') + ']';

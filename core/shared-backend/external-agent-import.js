@@ -1,5 +1,7 @@
 'use strict';
 
+const { isPlainObject } = require('../packages/std/is-plain-object');
+
 /**
  * shared-backend/external-agent-import.js — 外部 Agent 配置的只读解析与映射（BLOCK-209 / W7d）。
  *
@@ -44,10 +46,6 @@ const CODEX_KNOWN = Object.freeze([
   'approval_policy',
   'sandbox_mode',
 ]);
-
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
 
 /** 去掉 TOML 行内注释（引号内的 # 不算注释）。 */
 function stripComment(line) {

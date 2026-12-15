@@ -22,7 +22,7 @@ const require = createRequire(import.meta.url);
     boot.exec(fs.readFileSync(path.join(migrationsDir, f), 'utf8'));
   }
   // 计划基础表 + BLOCK-55 additive DDL（与 ai-bridge 运行时迁移同一事实源）
-  const planLifecycle = require('../core/petri-server/helpers/plan-lifecycle.js');
+  const planLifecycle = require('../core/petri-server/helpers/automation/plan-lifecycle.js');
   planLifecycle.ensurePlanBaseSchema(boot);
   planLifecycle.ensureBlock55PlanSchema(boot);
   boot.close();
@@ -35,7 +35,7 @@ const require = createRequire(import.meta.url);
 const { decideAgentToolCall } = require('../core/petri-server/agent-tools/agent-tool-policy.js');
 const { getToolContract } = require('../core/petri-server/agent-tools/registry.js');
 const { tool_plan } = require('../core/petri-server/agent-tools/plan-ui-tools.js');
-const { approvePlanDraft, applyPlanRevision } = require('../core/petri-server/helpers/plan-lifecycle.js');
+const { approvePlanDraft, applyPlanRevision } = require('../core/petri-server/helpers/automation/plan-lifecycle.js');
 const dbMod = require('../core/petri-server/db.js');
 const adb = dbMod.getAsyncDatabase();
 

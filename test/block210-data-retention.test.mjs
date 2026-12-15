@@ -21,8 +21,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'b210-retention-'));
 process.env.PETRI_LOCAL_DATA_DIR = dir;
 
-const retention = require(path.join(ROOT, 'core/petri-server/helpers/data-retention.js'));
-const migration = require(path.join(ROOT, 'core/petri-server/helpers/data-dir-migration.js'));
+const retention = require(path.join(ROOT, 'core/petri-server/helpers/config/data-retention.js'));
+const migration = require(path.join(ROOT, 'core/petri-server/helpers/storage/data-dir-migration.js'));
 const schema = require(path.join(ROOT, 'core/packages/shared-config/config-schema.js'));
 
 const DAY = 24 * 60 * 60 * 1000;

@@ -24,10 +24,10 @@ import test from 'node:test';
 
 const require = createRequire(import.meta.url);
 const scene3dSource = readFileSync(new URL('../core/petri-server/helpers/scene3d.js', import.meta.url), 'utf8');
-const featuresSource = readFileSync(new URL('../core/petri-server/helpers/model3d-features.js', import.meta.url), 'utf8');
+const featuresSource = readFileSync(new URL('../core/petri-server/helpers/model3d/model3d-features.js', import.meta.url), 'utf8');
 
 const { validateSceneSpec, resolveSceneSpec } = require('../core/petri-server/helpers/scene3d.js');
-const { derivePrimitiveFeatures, deriveImportFeatures, featureId } = require('../core/petri-server/helpers/model3d-features.js');
+const { derivePrimitiveFeatures, deriveImportFeatures, featureId } = require('../core/petri-server/helpers/model3d/model3d-features.js');
 
 const boxNode = (id, position, dims) => ({
   id,
@@ -162,7 +162,7 @@ test('v2b D1②：特征 id=几何签名（禁内核哈希作跨会话 id）', (
 test('v2b D1③：派生消费接线——derivePrimitiveFeatures 进 scene3d（基元自动派生）；deriveImportFeatures 接口在册（导入链抽取=第二票）', () => {
   // 本票（BLOCK-498 后端契约票）：scene3d 必须消费基元派生（自动特征表导出）；
   // CAD 导入链抽特征=第二票，本票只钉 deriveImportFeatures 接口在册（不悬空）。
-  assert.ok(scene3dSource.includes("require('./model3d-features')"), 'scene3d 必须接线特征库单源');
+  assert.ok(scene3dSource.includes("require('./model3d/model3d-features')"), 'scene3d 必须接线特征库单源');
   assert.ok(scene3dSource.includes('derivePrimitiveFeatures'), 'scene3d 必须消费基元派生');
   assert.equal(typeof deriveImportFeatures, 'function', 'deriveImportFeatures 接口必须在册（导入链第二票的接缝）');
 });

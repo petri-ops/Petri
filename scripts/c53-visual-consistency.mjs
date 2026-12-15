@@ -22,6 +22,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { deepStrictEqual } from 'node:assert/strict';
+import { collectLogicalCssSources, collectLogicalFrontendSources } from './lib/css-logical-read.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -72,19 +73,6 @@ const ownGet = (obj, key) => Object.entries(obj ?? {}).find(([k]) => k === key)?
 
 const readText = (rel, root) => fs.readFileSync(path.join(root, rel), 'utf8');
 
-function walk(dir) {
-  if (!fs.existsSync(dir)) return [];
-  const out = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) { out.push(...walk(full)); continue; }
-    if (!/\.(css|ts|tsx|js|jsx)$/.test(entry.name)) continue;
-    if (/\.(test|spec)\.(ts|tsx|js|jsx)$/.test(entry.name)) continue;
-    out.push(full);
-  }
-  return out;
-}
-
 function stripComments(text) {
   return text
     .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -133,9 +121,14 @@ export function scanNavyLadder(customCss) {
 export function scanSlateFamily(root, injected = null) {
   const sources = new Map();
   if (root && typeof root === 'string' && fs.existsSync(path.join(root, 'frontend', 'src'))) {
-    for (const file of walk(path.join(root, 'frontend', 'src'))) {
-      sources.set(path.relative(path.join(root, 'frontend', 'src'), file).replaceAll('\\', '/'),
-        stripComments(fs.readFileSync(file, 'utf8')));
+    // UPG-P0-04 — 全源按逻辑文件聚合（CSS @import 桶 + family partials）。
+    for (const [rel, text] of collectLogicalFrontendSources({
+      root,
+      srcRoot: 'frontend/src',
+      keyBase: 'srcRoot',
+      excludeTests: true,
+    })) {
+      sources.set(rel, stripComments(text));
     }
   } else if (root && typeof root === 'object' && !injected) {
     // 允许直接传 sources 映射（纯函数形态）
@@ -183,10 +176,13 @@ export function scanColorBudget(root, cssSources = null) {
   if (cssSources) {
     for (const [rel, text] of Object.entries(cssSources)) sources.set(rel, stripComments(String(text)));
   } else {
-    for (const file of walk(path.join(root, 'frontend', 'src'))) {
-      if (!file.endsWith('.css')) continue;
-      sources.set(path.relative(path.join(root, 'frontend', 'src'), file).replaceAll('\\', '/'),
-        stripComments(fs.readFileSync(file, 'utf8')));
+    // UPG-P0-04 — CSS 面按逻辑文件聚合（@import 桶 + family partials）。
+    for (const [rel, text] of collectLogicalCssSources({
+      root,
+      cssRoot: 'frontend/src',
+      keyBase: 'cssRoot',
+    })) {
+      sources.set(rel, stripComments(text));
     }
   }
   const perFileEntries = [];
@@ -223,9 +219,14 @@ export function scanTokenIntegrity(root, sourcesOverride = null) {
   if (sourcesOverride) {
     for (const [rel, text] of Object.entries(sourcesOverride)) sources.set(rel, stripComments(String(text)));
   } else {
-    for (const file of walk(path.join(root, 'frontend', 'src'))) {
-      sources.set(path.relative(path.join(root, 'frontend', 'src'), file).replaceAll('\\', '/'),
-        stripComments(fs.readFileSync(file, 'utf8')));
+    // UPG-P0-04 — 全源按逻辑文件聚合（CSS @import 桶 + family partials）。
+    for (const [rel, text] of collectLogicalFrontendSources({
+      root,
+      srcRoot: 'frontend/src',
+      keyBase: 'srcRoot',
+      excludeTests: true,
+    })) {
+      sources.set(rel, stripComments(text));
     }
   }
   const definitions = new Set();

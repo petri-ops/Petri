@@ -1,0 +1,582 @@
+/* ============================================================
+   ProjectWorkspace — UI-REFACTOR Phase3
+   Three-column layout: left=resources, center=results+agent, right=history
+   ============================================================ */
+
+.workspaceRoot {
+  display: flex;
+  flex-direction: column;
+  /* BLOCK-62 P1b — regular：列内 header 占满视口（无 padding-top 让位）；
+     compact/早退页由 .workspaceRootCompact / .earlyReturnWrap 让位 fixed 条 */
+  height: 100vh;
+  max-height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+}
+
+/* compact（≤960px）：列变浮层无「列宽」语义 → fixed 整条回归，root 让位 38px */
+.workspaceRootCompact {
+  padding-top: var(--petri-titlebar-height);
+}
+
+/* loading/error 早退页：无列结构 → fixed 整条 + 让位容器（交通灯可达） */
+.earlyReturnWrap {
+  height: 100vh;
+  box-sizing: border-box;
+  padding-top: var(--petri-titlebar-height);
+}
+
+/* BLOCK-62 P1b regular：运行时缺失横幅悬浮在 header 带之下（列体占满视口，
+   占流会把列内 header 顶离视口顶部，破坏「顶栏在 0-38」不变量）。
+   compact 分支不加此类 → 维持占流（root 已 padding-top 让位 fixed 条，与今天一致）。 */
+.runtimeMissingBannerOverlay {
+  position: absolute;
+  top: var(--petri-titlebar-height);
+  left: 0;
+  right: 0;
+  z-index: var(--petri-z-overlay);
+}
+
+/* Header bar — draggable (no-drag on children) */
+.workspaceHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 0 var(--petri-space-3);
+  height: 48px;
+  background: var(--petri-bg-surface);
+  border-bottom: 1px solid var(--petri-divider);
+  flex-shrink: 0;
+  -webkit-app-region: drag;
+}
+
+.workspaceHeader > * {
+  -webkit-app-region: no-drag;
+}
+
+/* Three rail controls in header */
+.headerRailGroup {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.headerRailBtn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--petri-radius-lg);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  transition: background var(--petri-duration-fast), color var(--petri-duration-fast), box-shadow var(--petri-duration-fast);
+  flex-shrink: 0;
+}
+
+.headerRailBtn:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+@keyframes breathe {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--petri-text) 15%, transparent);
+    opacity: 0.7;
+  }
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+    opacity: 1;
+  }
+}
+
+.headerRailBtn.breathing {
+  animation: breathe 2.4s ease-in-out infinite;
+  color: var(--petri-text);
+  border-color: var(--petri-accent-border);
+  background: var(--petri-accent-bg);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-4);
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  flex-shrink: 0;
+}
+
+.projectTitle {
+  font-size: var(--petri-font-size-lg);
+  font-weight: 600;
+  margin: 0;
+  color: var(--petri-text);
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modalityBadge {
+  font-size: var(--petri-font-size-sm);
+  padding: 2px var(--petri-space-3);
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-accent-bg);
+  color: var(--petri-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.iconBtn {
+  width: 32px;
+  height: 32px;
+  transition: background var(--petri-duration-fast), color var(--petri-duration-fast);
+}
+
+.iconBtn:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.workspacePathBar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 180px;
+  max-width: min(560px, 48vw);
+  flex: 1 1 280px;
+  margin: 0 var(--petri-space-5);
+  padding: var(--petri-space-1) var(--petri-space-3);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg);
+  color: var(--petri-text-secondary);
+  overflow: hidden;
+}
+
+.workspacePathLabel {
+  font-weight: 600;
+  color: var(--petri-text-tertiary);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.workspacePathText {
+  min-width: 0;
+  flex: 1;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.workspacePathText:disabled {
+  cursor: default;
+  color: var(--petri-text-tertiary);
+}
+
+.workspacePathText:not(:disabled):hover { background: var(--petri-hover);
+    color: var(--petri-text);
+}
+
+.workspacePathAction {
+  flex-shrink: 0;
+  border: none;
+  border-left: 1px solid var(--petri-divider);
+  padding: 0 0 0 var(--petri-space-3);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+}
+
+.workspacePathAction:hover { background: var(--petri-hover);
+    color: var(--petri-text);
+}
+
+.workspacePathNotice {
+  flex-shrink: 0;
+  color: var(--petri-text-muted);
+}
+
+.workspaceSummaryBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px var(--petri-space-4);
+  border-bottom: 1px solid var(--petri-divider);
+  background: var(--petri-bg-surface);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.workspaceSummaryMain {
+  min-width: 0;
+  display: grid;
+  gap: var(--petri-space-1);
+}
+
+.workspaceSummaryEyebrow {
+  font-size: var(--petri-font-size-xs);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--petri-text-tertiary);
+}
+
+.workspaceSummaryTitleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.workspaceSummaryTitle {
+  min-width: 0;
+  font-size: var(--petri-font-size-body);
+  font-weight: 700;
+  color: var(--petri-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workspaceSummaryBadge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 var(--petri-space-3);
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-accent-bg);
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.workspaceSummaryMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-muted);
+}
+
+.workspaceSummaryMeta span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspaceSummaryChips {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--petri-space-3);
+  flex-wrap: wrap;
+}
+
+.workspaceSummaryChip,
+.workspaceSummaryChipBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-surface-translucent);
+  color: var(--petri-text-muted);
+  font-size: var(--petri-font-size-sm);
+  white-space: nowrap;
+}
+
+.workspaceSummaryChipBtn {
+  cursor: pointer;
+}
+
+.workspaceSummaryChipGood {
+  color: var(--petri-text);
+}
+
+.workspaceSummaryChipWarn {
+  color: var(--petri-status-warning-fg);
+}
+
+.workspaceSummaryChipMuted {
+  color: var(--petri-text-tertiary);
+}
+
+.workspaceSummaryChipBtn:hover {
+  border-color: var(--petri-accent-border); color: var(--petri-text);
+}
+
+.workspaceSummaryChipBtn strong {
+  color: var(--petri-text);
+}
+
+.workspaceSummaryDot,
+.workspaceSummaryMiniDot {
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-text-tertiary);
+}
+
+.workspaceSummaryDot[data-ready='true'] {
+  background: var(--petri-status-online);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--petri-status-online) 15%, transparent);
+}
+
+.workspaceSummaryDot[data-ready='false'] {
+  background: var(--petri-status-loading);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--petri-status-loading) 12%, transparent);
+}
+
+.workspaceSummaryMiniDot[data-status='online'],
+.workspaceSummaryMiniDot[data-status='runtime'] {
+  background: var(--petri-status-online);
+}
+
+.workspaceSummaryMiniDot[data-status='loading'] {
+  background: var(--petri-status-loading);
+}
+
+.workspaceSummaryMiniDot[data-status='offline'] {
+  background: var(--petri-status-warning);
+}
+
+/* ---- 4.5 Project switcher dropdown ---- */
+.switcherWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.switcherBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  border-radius: var(--petri-radius-sm);
+  transition: background var(--petri-duration-fast), color var(--petri-duration-fast);
+}
+
+.switcherBtn:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.switcherOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--petri-z-dropdown);
+}
+
+.switcherDropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 280px;
+  background: var(--petri-bg-elevated);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  box-shadow: var(--petri-shadow-menu);
+  z-index: var(--petri-z-dropdown);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.switcherSearch {
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  border-bottom: 1px solid var(--petri-divider);
+  font-size: var(--petri-font-size-body);
+  outline: none;
+  background: var(--petri-bg);
+  color: var(--petri-text);
+  box-sizing: border-box;
+}
+
+.switcherSearch:focus {
+  border-bottom-color: var(--petri-accent);
+}
+
+.switcherList {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: var(--petri-space-1);
+}
+
+.switcherEmpty {
+  padding: var(--petri-space-5) 14px;
+  font-size: var(--petri-font-size-body);
+  color: var(--petri-text-muted);
+  text-align: center;
+}
+
+.switcherItem {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  width: 100%;
+  padding: var(--petri-space-3) var(--petri-space-4);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--petri-radius-md);
+  text-align: left;
+  transition: background var(--petri-duration-fast);
+}
+
+.switcherItem:hover {
+  background: var(--petri-hover);
+}
+
+.switcherItemActive {
+  background: var(--petri-accent-bg);
+  font-weight: 600;
+}
+
+.switcherItemActive:hover {
+  background: var(--petri-accent-bg);
+}
+
+.switcherItemName {
+  flex: 1;
+  font-size: var(--petri-font-size-body);
+  color: var(--petri-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.switcherItemBadge {
+  font-size: var(--petri-font-size-xs);
+  padding: 1px var(--petri-space-2);
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-accent-bg);
+  color: var(--petri-text);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+
+.switcherNewProject {
+  display: block;
+  padding: 10px 14px;
+  font-size: var(--petri-font-size-body);
+  color: var(--petri-accent);
+  text-decoration: none;
+  border-top: 1px solid var(--petri-divider);
+  transition: background var(--petri-duration-fast);
+}
+
+.switcherNewProject:hover {
+  background: var(--petri-hover);
+}
+
+/* Body — three columns */
+.workspaceBody {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  background: var(--petri-bg-surface);
+}
+
+/* 运行时缺失引导横幅 —— 应用打开检测到 R/Python 缺失时主动引导安装 */
+.runtimeMissingBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-4);
+  flex: none;
+  padding: 10px var(--petri-space-5);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--petri-status-loading) 18%, transparent),
+    color-mix(in srgb, var(--petri-status-loading) 6%, transparent)
+  );
+  border-bottom: 1px solid color-mix(in srgb, var(--petri-status-loading) 35%, transparent);
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  animation: runtimeBannerIn 0.25s ease-out;
+}
+
+@keyframes runtimeBannerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.runtimeMissingBannerText {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  min-width: 0;
+}
+
+.runtimeMissingBannerBtn {
+  flex: none;
+  padding: var(--petri-space-2) 14px;
+  border-radius: var(--petri-radius-lg);
+  border: 1px solid color-mix(in srgb, var(--petri-status-loading) 50%, transparent);
+  background: color-mix(in srgb, var(--petri-status-loading) 18%, transparent);
+  color: var(--petri-text);
+  font-weight: 600;
+  font-size: var(--petri-font-size-body);
+  cursor: pointer;
+  transition: background var(--petri-duration-base) ease, transform var(--petri-duration-base) ease;
+}
+
+.runtimeMissingBannerBtn:hover {
+  background: color-mix(in srgb, var(--petri-status-loading) 32%, transparent);
+  transform: translateY(-1px);
+}
+
+.runtimeMissingBannerBtn:active {
+  transform: translateY(0);
+}
+
+.panelBackdrop {
+  display: none;
+  /* UI-215 补充：纯图标遮罩按钮收敛 UA 默认字号到 token */
+}
+

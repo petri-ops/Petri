@@ -57,7 +57,7 @@ module.exports = async function registerRoutes(app) {
         // → 一律不 attach（宁 spawn 不误认领）。
         const { buildHealthShape } = require('../../shared-backend/health');
         // A5 C 先行：supervisor 观测细节只读取值（零控制面），additive 字段。
-        const { supervisorHealthShape } = require('../helpers/external-supervisor');
+        const { supervisorHealthShape } = require('../helpers/runtime/external-supervisor');
         res.json({
           ...buildHealthShape({ service: 'petri-r', readiness, details: { db_ok: dbOk, write_probe_ok: writeOk } }),
           supervisorSnapshot: supervisorHealthShape().details,

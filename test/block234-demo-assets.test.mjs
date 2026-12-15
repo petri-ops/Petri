@@ -18,7 +18,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fixture = installDemoPackFixture();
 after(() => fixture.cleanup());
 
-const { loadPublicDemoAssets } = require(path.join(ROOT, 'core/petri-server/helpers/pack-demo-assets.js'));
+const { loadPublicDemoAssets } = require(path.join(ROOT, 'core/petri-server/helpers/pack/pack-demo-assets.js'));
 const { PUBLIC_DEMO_ASSETS, PUBLIC_DEMO_JOB_IDS } = require(path.join(ROOT, 'core/petri-server/helpers/tools-assets.js'));
 
 const tempDirs = [];

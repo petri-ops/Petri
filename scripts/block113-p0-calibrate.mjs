@@ -22,7 +22,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const decisionApi = require('../core/petri-server/helpers/decision-api.js');
 // P1 起分类请求组装单源于 intent-router.js（形状漂移即校准失效，契约测试钉住）。
-const { buildToolRouteDecisionRequest } = require('../core/petri-server/helpers/tool-router.js');
+const { buildToolRouteDecisionRequest } = require('../core/petri-server/helpers/tools/tool-router.js');
 const buildDecisionRequest = buildToolRouteDecisionRequest;
 
 const here = path.dirname(fileURLToPath(import.meta.url));

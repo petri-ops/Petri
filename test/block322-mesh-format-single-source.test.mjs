@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 
 // BLOCK-322 P1 — 外部 mesh 格式白名单与字节上限的跨语言对账门。
-// 单一声明处 = core/petri-server/helpers/mesh-assets.js；本门逐值核对其余消费面，
+// 单一声明处 = core/petri-server/helpers/model3d/mesh-assets.js；本门逐值核对其余消费面，
 // 任何一侧偷偷加/减格式或改上限即红（历史缺陷：12 份硬编码格式列表彼此漂移）。
 const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
 
@@ -27,7 +27,7 @@ function jsArray(source, name) {
     .sort();
 }
 
-const backend = read('../core/petri-server/helpers/mesh-assets.js');
+const backend = read('../core/petri-server/helpers/model3d/mesh-assets.js');
 const cadBackend = read('../core/petri-server/helpers/cad-exchange.js');
 const frontend = read('../frontend/src/lib/meshAssets.ts');
 const blender = read('../resources/model3d/blender_scene.py');
@@ -87,13 +87,13 @@ test('BLOCK-322 — 字节上限只有一个数值', () => {
 });
 
 test('BLOCK-322 — 工作区文件路由为每个受支持格式声明 content type', () => {
-  // BLOCK-437：content-type 映射从 routes/files.js 抽到 helpers/content-type.js
+  // BLOCK-437：content-type 映射从 routes/files.js 抽到 helpers/web/content-type.js
   //（体积棘轮要求净减），声明点随之迁移；files.js 只保留消费（require）。
-  const contentTypeSource = read('../core/petri-server/helpers/content-type.js');
+  const contentTypeSource = read('../core/petri-server/helpers/web/content-type.js');
   for (const format of canonical) {
     assert.match(contentTypeSource, new RegExp(`'\\.${format}':\\s*'model/`), `.${format} 缺 content type`);
   }
-  assert.match(filesRoute, /require\('\.\.\/helpers\/content-type'\)/, 'files.js 必须消费单源映射');
+  assert.match(filesRoute, /require\('\.\.\/helpers\/web\/content-type'\)/, 'files.js 必须消费单源映射');
 });
 
 test('BLOCK-322 — 消费面不再各自复制格式清单', () => {

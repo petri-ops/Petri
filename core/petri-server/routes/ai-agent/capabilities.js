@@ -2,7 +2,7 @@
 
 /** routes/ai-agent/capabilities.js — BLOCK-458 模型能力探测端点。 */
 
-const { probeReasoningCapability } = require('../../helpers/model-capability-probe');
+const { probeReasoningCapability } = require('../../helpers/model/model-capability-probe');
 
 module.exports = {
   register(app) {

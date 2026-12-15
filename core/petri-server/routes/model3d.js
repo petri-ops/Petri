@@ -3,21 +3,21 @@
 const db = require('../db');
 const blender = require('../helpers/blender-provider');
 const scene3d = require('../helpers/scene3d');
-const { runModel3DReview } = require('../helpers/model3d-review');
-const { sketchToTaskSpec } = require('../helpers/model3d-sketch');
-const sceneStore = require('../helpers/model3d-scene-store');
-const { compareGeometryReports } = require('../helpers/model3d-geometry-compare');
-const { inspectMeshAsset, inspectTextureAsset } = require('../helpers/mesh-assets');
+const { runModel3DReview } = require('../helpers/model3d/model3d-review');
+const { sketchToTaskSpec } = require('../helpers/model3d/model3d-sketch');
+const sceneStore = require('../helpers/model3d/model3d-scene-store');
+const { compareGeometryReports } = require('../helpers/model3d/model3d-geometry-compare');
+const { inspectMeshAsset, inspectTextureAsset } = require('../helpers/model3d/mesh-assets');
 const cadExchange = require('../helpers/cad-exchange');
-const assets = require('../helpers/model3d-assets');
-const { createCadDrawing } = require('../helpers/model3d-cad-drawing');
-const generation = require('../helpers/model3d-generation-provider');
-const { buildWorkspaceArtifactUrl } = require('../helpers/model3d-artifact-projection');
-const { normalizeRenderViews } = require('../helpers/model3d-views');
+const assets = require('../helpers/model3d/model3d-assets');
+const { createCadDrawing } = require('../helpers/model3d/model3d-cad-drawing');
+const generation = require('../helpers/model3d/model3d-generation-provider');
+const { buildWorkspaceArtifactUrl } = require('../helpers/model3d/model3d-artifact-projection');
+const { normalizeRenderViews } = require('../helpers/model3d/model3d-views');
 const { tool_model3d_export } = require('../packs/model3d/model3d-tools');
 const { authorizeProject } = require('../agent-tools/workspace-tools/internals');
 // BLOCK-511 S3.4 — async 路由抛错兜底
-const { asyncHandler } = require('../helpers/async-handler');
+const { asyncHandler } = require('../helpers/runtime/async-handler');
 
 // resolveWorkspaceTarget 的路径拒绝码 → 403（与 400「请求本身不合法」区分）。
 const PATH_REJECT_ERRORS = ['sensitive_path', 'path_escape', 'symlink_escape', 'symlink_not_allowed', 'workspace_unavailable'];
@@ -32,7 +32,7 @@ function requestUserId(req) {
   return req.userId || (req.user && req.user.id) || null;
 }
 
-// 视角合法性判据取自 helpers/model3d-views 单源（本处原先自写一份清单）。
+// 视角合法性判据取自 helpers/model3d/model3d-views 单源（本处原先自写一份清单）。
 function normalizeViews(input) {
   if (!Array.isArray(input)) return undefined;
   const views = normalizeRenderViews(input);
@@ -222,7 +222,7 @@ module.exports = function registerModel3DRoutes(app) {
   });
 
   // BLOCK-322 P1c — 外部 mesh 资产入链预检：服务端从工作区磁盘真实计算 sha256/字节，
-  // 格式与上限走 helpers/mesh-assets 单源。只读，不写文件、不产生第二份真相；
+  // 格式与上限走 helpers/model3d/mesh-assets 单源。只读，不写文件、不产生第二份真相；
   // 之后 Blender 构建仍逐字节复验（resources/model3d/blender_scene.py）。
   app.post('/api/model3d/asset/inspect', async (req, res) => {
     const auth = loadLocalProject(req, res, req.body?.projectId);
@@ -237,7 +237,7 @@ module.exports = function registerModel3DRoutes(app) {
     return res.json(result);
   });
 
-  // BLOCK-322 P2-03 — 贴图入链预检：与 mesh 同一内核（helpers/mesh-assets），只换格式白名单、
+  // BLOCK-322 P2-03 — 贴图入链预检：与 mesh 同一内核（helpers/model3d/mesh-assets），只换格式白名单、
   // 上限与错误码前缀。只读算 sha256/字节，不写文件；Blender 构建时仍逐字节复验。
   app.post('/api/model3d/texture/inspect', async (req, res) => {
     const auth = loadLocalProject(req, res, req.body?.projectId);

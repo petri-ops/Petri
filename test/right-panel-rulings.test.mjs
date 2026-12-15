@@ -14,7 +14,7 @@ const registry = read('frontend/src/lib/workSurface/registry.ts');
 const right = read('frontend/src/components/workspace-panels/RightPanel.tsx');
 const title = read('frontend/src/pages/project-workspace/useWorkspaceTitleBar.ts');
 const tabs = read('frontend/src/hooks/useWorkSurfaceTabs.ts');
-const helper = read('core/petri-server/helpers/panel-usage.js');
+const helper = read('core/petri-server/helpers/ui/panel-usage.js');
 
 test('HK-01-1：生成文件保留独立面板；workflow/evidence 从 core 注册撤除', () => {
   assert.match(registry, /coreSurface\('generated'/);

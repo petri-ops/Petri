@@ -2,7 +2,7 @@
 
 // BLOCK-109-CORE-ARCH P2 — 工具执行元数据（调度分组地基）
 const { getToolMetadata } = require('./tool-metadata');
-const { fromProviderToolName } = require('../helpers/provider-tool-names');
+const { fromProviderToolName } = require('../helpers/agent/provider-tool-names');
 
 // Scientific work is goal-terminated, not round-terminated. These compatibility
 // exports remain infinite so existing callers cannot accidentally reintroduce a

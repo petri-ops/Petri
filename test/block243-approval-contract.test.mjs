@@ -50,7 +50,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 }
 
 const store = require(resolve(root, 'core/petri-server/helpers/approval-request-store.js'));
-const revalidation = require(resolve(root, 'core/petri-server/helpers/approval-input-revalidation.js'));
+const revalidation = require(resolve(root, 'core/petri-server/helpers/approval/approval-input-revalidation.js'));
 const policy = require(resolve(root, 'core/petri-server/agent-tools/agent-tool-policy.js'));
 
 const ARGS = { command: 'format C: /q' };

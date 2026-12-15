@@ -1,0 +1,482 @@
+/* Loading / error states */
+.loadingWrap,
+.errorWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  gap: var(--petri-space-4);
+}
+
+.loadingWrap p,
+.errorWrap p {
+  font-size: var(--petri-font-size-lg);
+  color: var(--petri-text-secondary);
+}
+
+.backLink {
+  color: var(--petri-accent);
+  text-decoration: none;
+  font-size: var(--petri-font-size-body);
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+ * Phase 7: Toolbox panel (right column)
+ * ============================================================ */
+.toolSearch {
+  width: 100%;
+  padding: var(--petri-space-2) 10px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  color: var(--petri-text);
+  background: var(--petri-surface);
+  margin-bottom: var(--petri-space-3);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.toolSearch:focus {
+  border-color: var(--petri-accent);
+}
+
+.toolCats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--petri-space-1);
+  margin-bottom: var(--petri-space-3);
+}
+
+.toolCat {
+  padding: 2px var(--petri-space-3);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toolCat:hover {
+  background: var(--petri-hover);
+}
+
+.toolCatActive {
+  background: var(--petri-accent);
+  color: #fff;
+  border-color: var(--petri-accent);
+}
+
+.toolList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toolItem {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  padding: var(--petri-space-2) var(--petri-space-3);
+  border-radius: var(--petri-radius-md);
+  cursor: pointer;
+  transition: background var(--petri-duration-fast);
+}
+
+.toolItem:hover {
+  background: var(--petri-hover);
+}
+
+.toolDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.toolMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.toolName {
+  font-weight: 500;
+  color: var(--petri-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolSub {
+  color: var(--petri-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolBadge {
+  font-size: var(--petri-font-size-xs);
+  padding: 1px var(--petri-space-2);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-warning-bg);
+  color: var(--petri-warning-text);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---- 7.3: Toolbox tabs (tools / plugins) ---- */
+.toolboxTabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: var(--petri-space-3);
+  border-bottom: 1px solid var(--petri-divider);
+}
+
+.toolboxTab {
+  padding: var(--petri-space-1) var(--petri-space-4);
+  border: none;
+  background: transparent;
+  font-weight: 500;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  transition: color var(--petri-duration-fast), border-color var(--petri-duration-fast);
+}
+
+.toolboxTab:hover {
+  color: var(--petri-text);
+}
+
+.toolboxTabActive { color: var(--petri-text);
+  border-bottom-color: var(--petri-accent);
+}
+
+.toolboxTabBadge {
+  font-size: var(--petri-font-size-xs);
+  padding: 0 5px;
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-accent);
+  color: #fff;
+  line-height: 14px;
+}
+
+/* ---- 7.3: Plugin list items ---- */
+.pluginSection {
+  margin-bottom: 10px;
+}
+
+.pluginSectionTitle {
+  font-weight: 600;
+  color: var(--petri-text-secondary);
+  margin: 0 0 var(--petri-space-1) 0;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.pluginItem {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  padding: var(--petri-space-2) var(--petri-space-3);
+  border-radius: var(--petri-radius-md);
+  transition: background var(--petri-duration-fast);
+}
+
+.pluginItem:hover {
+  background: var(--petri-hover);
+}
+
+.pluginMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.pluginName {
+  font-weight: 500;
+  color: var(--petri-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pluginSub {
+  color: var(--petri-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pluginBtnInstall,
+.pluginBtnUninstall {
+  padding: 2px 10px;
+  border-radius: var(--petri-radius-sm);
+  border: 1px solid var(--petri-border-card);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--petri-duration-fast), border-color var(--petri-duration-fast);
+}
+
+.pluginBtnInstall {
+  background: var(--petri-accent);
+  color: #fff;
+  border-color: var(--petri-accent);
+}
+
+.pluginBtnInstall:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.pluginBtnUninstall {
+  background: transparent;
+  color: var(--petri-text-secondary);
+}
+
+.pluginBtnUninstall:hover:not(:disabled) {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.pluginBtnInstall:disabled,
+.pluginBtnUninstall:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pluginError {
+  color: var(--petri-danger);
+  background: var(--petri-danger-bg);
+  padding: var(--petri-space-1) var(--petri-space-3);
+  border-radius: var(--petri-radius-sm);
+  margin-bottom: var(--petri-space-3);
+}
+.workspaceNotice {
+  position: fixed;
+  top: calc(var(--petri-titlebar-height) + 8px);
+  left: 50%;
+  z-index: var(--petri-z-toast);
+  max-width: min(460px, calc(100vw - 24px));
+  padding: 7px 10px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-elevated);
+  color: var(--petri-text);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--petri-text) 14%, transparent);
+  line-height: 18px;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* AGENT-CONCURRENCY: global task monitor panel — LeftPanel quick-actions area */
+
+.taskMonitor {
+  padding: var(--petri-space-3) var(--petri-space-4);
+  border-top: 1px solid var(--petri-divider);
+}
+
+.taskMonitorHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  font-weight: 600;
+  color: var(--petri-text-secondary);
+  margin-bottom: var(--petri-space-2);
+}
+
+.taskMonitorItem {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-1) 0;
+}
+
+.taskDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.taskDot_running {
+  background: var(--petri-accent, #3b82f6);
+  animation: taskDotPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes taskDotPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.taskDot_done { background: var(--petri-status-success, #22c55e); }
+.taskDot_error { background: var(--petri-status-error, #ef4444); }
+.taskDot_stopped { background: var(--petri-status-warning, #f59e0b); }
+
+.taskText {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--petri-text);
+}
+
+.taskStopBtn {
+  background: none;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--petri-text-secondary);
+  display: flex;
+  align-items: center;
+  border-radius: var(--petri-radius-sm);
+  flex-shrink: 0;
+}
+
+.taskStopBtn:hover {
+  color: var(--petri-status-error, #ef4444);
+  background: var(--petri-bg-elevated);
+}
+
+/* UI-331 — 左栏会话行右侧短式相对时间（图1 形态：刚刚/N分/N小时） */
+.convItemTime {
+  flex: 0 0 auto;
+  font-size: var(--petri-font-size-sm);
+  line-height: 1;
+  color: var(--petri-text-muted);
+  opacity: 0.85;
+}
+
+.convItemActive .convItemTime { background: var(--petri-hover);
+    color: var(--petri-text);
+  opacity: 1;
+}
+
+/* UI-330 加映五 — 注意节未读通知徽标（button 复位 + accent） */
+.noticesUnreadBtn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--petri-accent);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.noticesUnreadBtn:hover {
+  text-decoration: underline;
+}
+
+/* UI-354 修订 1 — 左栏底部账户行 → UI-590（用户裁决「去掉文字只用图标、两图标右对齐」）：
+   纯图标钮（smartphone/settings）右对齐紧凑排布 */
+.leftFooterRow {
+  display: flex;
+  gap: var(--petri-space-2);
+  padding: 0 var(--petri-space-3) var(--petri-space-3);
+  justify-content: flex-end;
+}
+
+.leftFooterRow .leftQuickAction {
+  flex: 0 0 auto;
+  width: 30px;
+  justify-content: center;
+  padding: 0;
+  height: 30px;
+}
+
+.sidebarMobileOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--petri-z-dropdown);
+  border: none;
+  background: transparent;
+}
+
+.sidebarMobileCard {
+  position: fixed;
+  left: 12px;
+  bottom: 56px;
+  z-index: var(--petri-z-modal);
+  width: 320px;
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  padding: var(--petri-space-4) 14px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-elevated);
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--petri-text) 18%, transparent);
+}
+
+.sidebarMobileCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--petri-space-2);
+  font-size: var(--petri-font-size-body);
+}
+
+.leftFooterIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+}
+
+.leftFooterIconBtn:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+/* BLOCK-96 F2 — 大目录游标加载「加载更多」行 */
+.fileTreeLoadMore {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--petri-text-secondary, #888);
+  text-align: left;
+  padding: var(--petri-space-1) 0 var(--petri-space-2) 21px;
+  cursor: pointer;
+}
+
+.fileTreeLoadMore:hover {
+  color: var(--petri-text, #333);
+  text-decoration: underline;
+}
+
+.fileTreeLoadMore:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* UI-397 — SSH 项目行呼吸灯容器（行内右侧，不触发行点击） */
+.projectTreeSshDot {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  margin-right: var(--petri-space-2);
+  flex-shrink: 0;
+}
+

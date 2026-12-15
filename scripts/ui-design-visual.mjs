@@ -12,12 +12,11 @@
  *
  * 用法：node scripts/ui-design-visual.mjs [--check]
  */
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { collectLogicalCssSources } from './lib/css-logical-read.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.join(ROOT, 'frontend/src');
 export const WIP_CSS = 'frontend/src/pages/project-workspace.module.css';
 export const CUSTOM_CSS = 'frontend/src/styles/custom.css';
 export const GLOBAL_CSS = 'frontend/src/styles/global.css';
@@ -63,17 +62,6 @@ export const FALLBACK_SNAPSHOT = {
   'pages/window/command-center.module.css': 37,
 };
 
-function walk(dir, out = []) {
-  if (!fs.existsSync(dir)) return out;
-  for (const n of fs.readdirSync(dir)) {
-    const f = path.join(dir, n);
-    const st = fs.statSync(f);
-    if (st.isDirectory()) walk(f, out);
-    else if (/\.css$/.test(n)) out.push(f);
-  }
-  return out;
-}
-
 export function stripCssComments(source) {
   return source.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '));
 }
@@ -96,13 +84,15 @@ export function countFallbacks(source) {
 }
 
 export function readVisualState() {
-  const cssFiles = walk(SRC).map((f) => path.relative(ROOT, f).split(path.sep).join('/'));
+  // UPG-P0-04 — 按逻辑文件聚合（@import 桶 + family partials）；WIP 判断仍用 origin 路径。
+  const logicalCss = collectLogicalCssSources({ root: ROOT });
+  const cssFiles = [...logicalCss.keys()];
   const definitions = new Map();
   const fallbacks = new Map();
   const doubleSemis = new Map();
   const bareZTiers = [];
   for (const rel of cssFiles) {
-    const source = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const source = logicalCss.get(rel);
     definitions.set(rel, extractTokenDefinitions(source));
     fallbacks.set(rel, countFallbacks(source));
     if (rel === WIP_CSS) continue; // W 归属：零触碰，不计入门禁判据
@@ -115,8 +105,8 @@ export function readVisualState() {
     }
   }
   // 消费点必须排除「定义语句」（--petri-selected-x: ...）只数 var() 使用
-  const selectedConsumers = cssFiles.filter((rel) => /var\(--petri-selected-(?:bg|border|text)/.test(stripCssComments(fs.readFileSync(path.join(ROOT, rel), 'utf8')))
-    && !/--petri-selected-(?:bg|border|text)\s*:/.test(stripCssComments(fs.readFileSync(path.join(ROOT, rel), 'utf8'))));
+  const selectedConsumers = cssFiles.filter((rel) => /var\(--petri-selected-(?:bg|border|text)/.test(stripCssComments(logicalCss.get(rel)))
+    && !/--petri-selected-(?:bg|border|text)\s*:/.test(stripCssComments(logicalCss.get(rel))));
   return { cssFiles, definitions, fallbacks, doubleSemis, bareZTiers, selectedConsumers };
 }
 

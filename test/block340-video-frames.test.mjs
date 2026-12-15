@@ -35,7 +35,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 }
 
 const { extractVideoFrames, isVideoPath, probeFfmpeg, HARD_CAP_FRAMES, DEFAULT_MAX_FRAMES } = require(
-  path.join(ROOT, 'core/petri-server/helpers/video-frames.js'));
+  path.join(ROOT, 'core/petri-server/helpers/media/video-frames.js'));
 
 function tempWorkspace(files = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'block340-ws-'));

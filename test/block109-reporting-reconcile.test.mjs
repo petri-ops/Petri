@@ -22,10 +22,10 @@ const runnerSrc = require('node:fs').readFileSync(
   path.join(root, 'core', 'petri-server', 'agent-runner.js'), 'utf8'
 );
 const { detectAutoPlanIntent, latestUserText } = require(
-  path.join(root, 'core', 'petri-server', 'helpers', 'plan-intent.js')
+  path.join(root, 'core', 'petri-server', 'helpers', 'automation', 'plan-intent.js')
 );
 const { computeReconciliationNotice } = require(
-  path.join(root, 'core', 'petri-server', 'helpers', 'agent-reconciliation.js')
+  path.join(root, 'core', 'petri-server', 'helpers', 'agent', 'agent-reconciliation.js')
 );
 
 // ---------- 包一：汇报收敛 ----------

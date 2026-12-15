@@ -1,0 +1,339 @@
+/* BLOCK-273 统一规范 + UI-591 指针跟随渐晕 — 悬停唯一 accent 信号 = 渐隐 glow
+   （以把手左缘=分隔线位置为中心、随 --petri-resize-glow-y 跟手）；线保持中性
+   不转色（用户裁决：有光晕后同色竖带冗余）。默认态无任何实心条带。 */
+.workspaceFileTreeResize::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -7px;
+  right: -7px;
+  background: radial-gradient(
+    4px 170px at 0 var(--petri-resize-glow-y, 50%),
+    color-mix(in srgb, var(--petri-accent) 30%, transparent),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity var(--petri-duration-fast) ease;
+  pointer-events: none;
+}
+
+.workspaceFileTreeResize:hover::before,
+.workspaceFileTreeResize:active::before {
+  opacity: 1;
+}
+
+.workspaceFilePreviewPane {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspaceFilePreviewPane > * {
+  min-width: 0;
+}
+
+.workspacePreview,
+.workspacePreviewEmpty {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--petri-surface);
+  /* UI-323 加映 — md 悬浮切换/错误条 overlay 的定位上下文 */
+  position: relative;
+}
+
+.workspacePreviewEmpty {
+  align-items: center;
+  justify-content: center;
+  gap: var(--petri-space-3);
+  padding: 18px;
+  color: var(--petri-text-tertiary);
+  font-size: var(--petri-font-size-body);
+}
+
+.workspacePreviewActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--petri-space-1);
+  flex: 0 0 auto;
+}
+
+.workspacePreviewOpen {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  flex-shrink: 0;
+  min-height: 26px;
+  padding: 3px var(--petri-space-2);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.workspacePreviewOpen:hover:not(:disabled) {
+  border-color: var(--petri-border-strong);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text);
+}
+
+.workspacePreviewOpen:disabled {
+  cursor: progress;
+  opacity: 0.56;
+}
+
+@container (max-width: 640px) {
+  .workspaceFilesToolbar {
+    gap: var(--petri-space-1);
+  }
+}
+
+.workspacePreviewError {
+  padding: var(--petri-space-2) var(--petri-space-4);
+  border-bottom: 1px solid var(--petri-divider);
+  background: color-mix(in srgb, var(--petri-danger) 7%, transparent);
+  color: var(--petri-danger);
+}
+
+.workspacePreviewBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  background: var(--petri-bg);
+}
+
+/* BLOCK-246 C12 — 划词动作的结果提示（复制成功/已加入对话/存速记失败等） */
+.workspaceSelectionNotice {
+  flex-shrink: 0;
+  padding: var(--petri-space-1) var(--petri-space-3);
+  background: var(--petri-bg-elevated);
+  border-bottom: 1px solid var(--petri-divider);
+  color: var(--petri-text);
+}
+
+.workspaceBinaryFallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-7) 18px;
+  color: var(--petri-text-tertiary);
+  font-size: var(--petri-font-size-body);
+  text-align: center;
+}
+
+.workspaceBinaryMeta {
+  margin: 0;
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-tertiary);
+}
+
+.workspaceBinaryTitle {
+  margin: 0;
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+  color: var(--petri-text);
+}
+
+.workspaceOfficeDoc,
+.workspaceOfficeSheet,
+.workspaceOfficeListing {
+  padding: 18px 22px;
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-4);
+}
+
+.workspaceOfficeHeader {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--petri-text-secondary);
+  text-transform: uppercase;
+}
+
+.workspaceOfficeText {
+  margin: 0;
+  padding: 14px var(--petri-space-5);
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--petri-bg-subtle);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  font-family: var(--petri-font-mono, monospace);
+  line-height: 1.55;
+  color: var(--petri-text);
+}
+
+.workspaceOfficeHint {
+  margin: 0;
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-tertiary);
+}
+
+.workspaceOfficeSheet table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.workspaceOfficeSheet th,
+.workspaceOfficeSheet td {
+  border: 1px solid var(--petri-border-card);
+  padding: 5px var(--petri-space-3);
+  text-align: left;
+  white-space: nowrap;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workspaceOfficeSheet td:first-child {
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-secondary);
+  font-weight: 600;
+}
+
+.workspaceOfficeAssets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.workspaceOfficeAsset {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-3);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg);
+  font: inherit;
+  color: inherit;
+  cursor: zoom-in;
+}
+
+.workspaceOfficeAsset img {
+  max-height: 120px;
+  object-fit: contain;
+}
+
+.workspaceOfficeAsset span {
+  color: var(--petri-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspaceOfficeListing ul {
+  margin: 0;
+  padding: var(--petri-space-3) var(--petri-space-5);
+  background: var(--petri-bg-subtle);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  font-family: var(--petri-font-mono, monospace);
+  list-style-type: square;
+}
+
+.workspacePdfObject,
+.workspacePdfIframe,
+.workspaceHtmlIframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: var(--petri-bg-surface);
+}
+
+.workspaceCsvPreview {
+  padding: var(--petri-space-4);
+  background: var(--petri-bg-surface);
+}
+
+.workspaceCsvPreview table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.workspaceCsvPreview th,
+.workspaceCsvPreview td {
+  border: 1px solid var(--petri-border-card);
+  padding: 5px var(--petri-space-3);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 280px;
+}
+
+.workspaceCsvPreview th {
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-secondary);
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+}
+
+.workspaceCsvHint {
+  margin: 10px 0 0;
+  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-tertiary);
+}
+
+.workspaceTextPreview {
+  margin: 0;
+  padding: var(--petri-space-4);
+  min-height: 100%;
+  color: var(--petri-text);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--petri-bg-surface);
+}
+
+.workspaceCodePreview {
+  margin: 0;
+  padding: 14px var(--petri-space-5);
+  min-height: 100%;
+  overflow: auto;
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+  font: var(--petri-font-size-sm)/1.55 var(--petri-font-mono, monospace);
+  tab-size: 2;
+  white-space: pre;
+}
+
+.workspaceCodePreview code {
+  display: block;
+  min-width: max-content;
+  font: inherit;
+}
+
+.workspaceMarkdownPreview {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  /* 顶部 46px = 右上角悬浮钮簇（md 目录开关 + 编辑/预览切换）的安全带：
+     任何栏宽下长标题首行都不伸进按钮区（沿用 UI-323 悬浮设计，不设常驻工具条行） */
+  padding: 46px 18px 18px;
+  /* UI-400-6 补——目录展开/收起时左侧预留空间平滑过渡 */
+  transition: padding-left var(--petri-duration-base) ease;
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  line-height: 1.65;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+

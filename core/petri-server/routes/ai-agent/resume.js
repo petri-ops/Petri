@@ -20,7 +20,7 @@ const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('../../helpers/agent-task-event-
  *   模型调用的「最后状态」，供前端确认弹层展示。
  */
 
-const { noStreamSubscriber } = require('../../helpers/no-stream-subscriber');
+const { noStreamSubscriber } = require('../../helpers/agent/no-stream-subscriber');
 const os = require('os');
 const path = require('path');
 const agentTaskStore = require('../../agent-task-store');

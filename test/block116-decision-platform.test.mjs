@@ -36,10 +36,10 @@ const require = createRequire(import.meta.url);
   });
 }
 
-const decisionLog = require(path.join(root, 'core', 'petri-server', 'helpers', 'decision-log.js'));
+const decisionLog = require(path.join(root, 'core', 'petri-server', 'helpers', 'decision', 'decision-log.js'));
 const decisionApi = require(path.join(root, 'core', 'petri-server', 'helpers', 'decision-api.js'));
 const decisionConfigModule = require(path.join(root, 'core', 'petri-server', 'helpers', 'decision-config.js'));
-const thresholds = require(path.join(root, 'core', 'petri-server', 'helpers', 'decision-thresholds.js'));
+const thresholds = require(path.join(root, 'core', 'petri-server', 'helpers', 'decision', 'decision-thresholds.js'));
 const { DECISION_MODEL_PIN } = decisionApi;
 
 const NO_SLEEP = async () => {};
@@ -68,9 +68,9 @@ test('阈值注册表：八接点在册 + evidence 文件在位 + 模块常量�
     assert.equal(thresholds[point].model, DECISION_MODEL_PIN, `${point} 模型 pin 一致`);
   }
   // 模块常量=注册表值（re-export 兼容）
-  const interpret = require(path.join(root, 'core', 'petri-server', 'helpers', 'interpret.js'));
-  const intentRouter = require(path.join(root, 'core', 'petri-server', 'helpers', 'intent-router.js'));
-  const toolRouter = require(path.join(root, 'core', 'petri-server', 'helpers', 'tool-router.js'));
+  const interpret = require(path.join(root, 'core', 'petri-server', 'helpers', 'agent', 'interpret.js'));
+  const intentRouter = require(path.join(root, 'core', 'petri-server', 'helpers', 'decision', 'intent-router.js'));
+  const toolRouter = require(path.join(root, 'core', 'petri-server', 'helpers', 'tools', 'tool-router.js'));
   const triage = require(path.join(root, 'scripts', 'lib', 'block114-triage-core.mjs'));
   const suggest = require(path.join(root, 'scripts', 'block115-test-suggest.mjs'));
   assert.equal(interpret.MARKER_DECISION_THRESHOLD, thresholds['marker-celltype'].threshold);

@@ -144,7 +144,7 @@ test('BLOCK-56 P2 accessMode workspace-write 三档矩阵', async (t) => {
   });
 
   await t.test('inferExecutionPolicy：workspace-write 允许执行且 reason 可追溯', () => {
-    const { inferExecutionPolicy } = require('../core/petri-server/helpers/agent-execution-policy.js');
+    const { inferExecutionPolicy } = require('../core/petri-server/helpers/agent/agent-execution-policy.js');
     assert.deepStrictEqual(inferExecutionPolicy([], { accessMode: 'workspace-write' }), {
       allowExecution: true,
       reason: 'explicit_workspace_write_access_mode',
@@ -188,7 +188,7 @@ test('UI-303 accessMode plan 第四档矩阵', async (t) => {
   });
 
   await t.test('inferExecutionPolicy：plan 档不允许执行', () => {
-    const { inferExecutionPolicy } = require('../core/petri-server/helpers/agent-execution-policy.js');
+    const { inferExecutionPolicy } = require('../core/petri-server/helpers/agent/agent-execution-policy.js');
     assert.strictEqual(inferExecutionPolicy([], { accessMode: 'plan' }).allowExecution, false);
   });
 

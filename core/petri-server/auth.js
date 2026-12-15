@@ -28,7 +28,7 @@ function setupAuthRoutes(app, _db) {
   app.get('/api/auth/me', authMiddleware, async (req, res) => {
     try {
       let permissions = null;
-      const { effectivePermissions } = require('./helpers/permissions');
+      const { effectivePermissions } = require('./helpers/approval/permissions');
       const row = await lookupById(LOCAL_USER.id);
       if (row) permissions = effectivePermissions(row);
       res.json({ status: 'ok', user: { ...LOCAL_USER, permissions } });

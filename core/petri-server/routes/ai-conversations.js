@@ -180,7 +180,7 @@ module.exports = function mountConversations(app) {
   });
 
   // UI-444 — 会话导出 Markdown：配 preload files.downloadFromUrl（静默落 Downloads，
-  // 点击即下载心智）。组合逻辑单源在 helpers/conversation-export.js（纯函数可测）。
+  // 点击即下载心智）。组合逻辑单源在 helpers/ui/conversation-export.js（纯函数可测）。
   app.get('/api/ai/conversations/:id/export.md', async (req, res) => {
     const userId = req.user && req.user.id;
     if (!userId) return res.status(401).json({status:'error', error:'未授权'});
@@ -189,7 +189,7 @@ module.exports = function mountConversations(app) {
       if (!conv) return res.status(404).json({status:'error', error:'not_found'});
       // L-31 补腿（BLOCK-412）：流式分块导出——keyset（rowid>）500 行/块增量写响应，
       // 内存有界（块大小恒定，不再全量 .all 装载）；组合原语单源在 conversation-export.js。
-      const { composeExportHeader, formatMessageBlock, MAX_EXPORT_MESSAGES } = require('../helpers/conversation-export');
+      const { composeExportHeader, formatMessageBlock, MAX_EXPORT_MESSAGES } = require('../helpers/ui/conversation-export');
       const cnt = await adb.prepare("SELECT COUNT(*) AS c FROM copilot_messages WHERE conversation_id=? AND content IS NOT NULL AND trim(content) <> ''").get(req.params.id);
       const usableCount = cnt.c;
       const truncated = usableCount > MAX_EXPORT_MESSAGES;

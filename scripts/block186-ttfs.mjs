@@ -2,7 +2,7 @@
 /**
  * scripts/block186-ttfs.mjs — BLOCK-186 P3 TTFS 只读查询 CLI（本机自审计面）。
  *
- * 复用已发布原语（不重实现 SQL）：core/petri-server/helpers/funnel-log.js 的
+ * 复用已发布原语（不重实现 SQL）：core/petri-server/helpers/observability/funnel-log.js 的
  * computeTTFS() / recentFunnelEvents()，经 _setFunnelDb 注入本机 petri.db 只读句柄。
  * 读目标库：--db=<path> 显式，否则 process.env.PETRI_DB_PATH。断网可用、零外发、
  * 用户可直接查看/删除本机漏斗行（魂②本地主权 + ③证据自证）。只读，不改任何数据。
@@ -43,7 +43,7 @@ async function main() {
   const db = new Database(dbPath, { readonly: true });
   db.pragma('busy_timeout = 5000');
 
-  const funnelLog = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'funnel-log.js'));
+  const funnelLog = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'observability', 'funnel-log.js'));
   funnelLog._setFunnelDb(db);
 
   const filter = args.user ? { userId: args.user } : {};

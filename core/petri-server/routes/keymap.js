@@ -8,7 +8,7 @@
  */
 
 const express = require('express');
-const keymap = require('../helpers/keymap');
+const keymap = require('../helpers/config/keymap');
 
 module.exports = function mountKeymap(app) {
   app.get('/api/keymap', (req, res) => {

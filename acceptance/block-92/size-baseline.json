@@ -21,9 +21,9 @@
       "path": "frontend/src/components/copilot/SimpleChat.tsx",
       "wave": "A",
       "module": "W-03",
-      "lines": 1876,
-      "bytes": 92360,
-      "sha256": "38f4d3a3718a7f7adbe006dc4d9160747d716ba1539e60241d6c0f0d73fef935"
+      "lines": 915,
+      "bytes": 43367,
+      "sha256": "8c9a6672269f8eea58901cd46ed157b0a035a50d493ca8fe89f40837f783cb77"
     },
     {
       "path": "frontend/src/components/copilot/SimpleChat/hooks/useThinkingLevel.ts",
@@ -125,17 +125,17 @@
       "path": "core/petri-server/helpers/tools-executor.js",
       "wave": "C",
       "module": "P-03",
-      "lines": 2106,
-      "bytes": 90590,
-      "sha256": "77861c53d2e730e4973647ac427e4737d299ff962818de7f0498df4b6e65c9e8"
+      "lines": 966,
+      "bytes": 41466,
+      "sha256": "d2207373274276a585b274a35bcd598a6cc85e61fafb87d62b60559a03f9db22"
     },
     {
       "path": "core/petri-server/db.js",
       "wave": "C",
       "module": "P-01",
       "lines": 1537,
-      "bytes": 54341,
-      "sha256": "eb6285b332f89eb7e72243553d175e61f92bb98d61170ec6baf96d8ec87ed3ec"
+      "bytes": 54349,
+      "sha256": "2cbe12a9a0c018e0e80e208f32171c330e5ab259fab04812c4d6453a900bc800"
     },
     {
       "path": "core/shared-backend/result-studio-repository.js",
@@ -194,22 +194,6 @@
       "sha256": "63bb383679f53e8ef4eec23d05d8b4a3b94fea545f8d78e38389884353dd82b8"
     },
     {
-      "path": "frontend/src/pages/project-workspace.module.css",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 7757,
-      "bytes": 178691,
-      "sha256": "6f0dc4a6ec721f08d8b9ce0ee943e5148020c10d9b3e7aa891de1b9f876a432e"
-    },
-    {
-      "path": "frontend/src/components/copilot/simple-chat.css",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 5571,
-      "bytes": 136413,
-      "sha256": "530144033c38fbd2965ab2cf0ba3a783c64873f19e1b7f0c4c3901b43f9ed22b"
-    },
-    {
       "path": "frontend/src/components/desktop/desktop.css",
       "wave": "L0",
       "module": "auto-discovered",
@@ -232,14 +216,6 @@
       "lines": 1727,
       "bytes": 86421,
       "sha256": "c74889345dffe4cae632926cfe7cf4942d55e97acdb824c8f7ad4e76906bfdd8"
-    },
-    {
-      "path": "core/petri-server/loop-orchestrator.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1684,
-      "bytes": 78589,
-      "sha256": "85ef1eb960813c051a883e3dc9d5b39ac555049193941806d19350dfa85a0634"
     },
     {
       "path": "frontend/src/styles/custom.css",
@@ -269,25 +245,25 @@
       "path": "core/petri-server/helpers/scene3d.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 1288,
-      "bytes": 64912,
-      "sha256": "90b137048ddf9e82b6f944f89abce890bffaacb6cffcf033b9d13858b05653e6"
+      "lines": 1286,
+      "bytes": 64888,
+      "sha256": "ab6fa6c9a5841c5121180c0528832c926a3b182f5d0405e6c295af44e9f4361d"
     },
     {
       "path": "core/petri-server/agent-task-store.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1271,
-      "bytes": 52817,
-      "sha256": "901fec773ccc659fa55a67157cd40d2103bf1ab1c68bfe669a0a948373929e3c"
+      "bytes": 52849,
+      "sha256": "e5b815939a1c771c51cd1706f6124422e1482893142e73a2ce0326c66ff0b459"
     },
     {
       "path": "core/petri-server/agent-tools/learning.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1256,
-      "bytes": 50636,
-      "sha256": "1eca3b47669afacc89acd4a46b572682f522f81fbc42a410c8f7cf25ef22b5e9"
+      "bytes": 50642,
+      "sha256": "f18b60d7c472901c130189898d7a57d18de246f01aa0e240b15cadcfdf063d9c"
     },
     {
       "path": "core/packages/shared-config/config-schema.js",
@@ -318,8 +294,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1086,
-      "bytes": 53322,
-      "sha256": "c795f916951dbd141a3b5264a430e629aa09fb6687ce9f1bfd25cef068c62cf3"
+      "bytes": 53368,
+      "sha256": "4a6a2cfefb6fcc974cf2e02cae08add7be2c628d83710750682a1611915df33b"
     },
     {
       "path": "frontend/src/pages/project-workspace/RightFileTree.tsx",
@@ -398,8 +374,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 972,
-      "bytes": 51097,
-      "sha256": "2fb7a09291c10afa2750493aae50dfa944115e278659f8d391db3926534fec2e"
+      "bytes": 51213,
+      "sha256": "05d7ddc5a23577a529b189c8c81f7cdb8dd4f9f9b526d4bda3bda943c5368407"
     },
     {
       "path": "core/shared-backend/loop-repair-strategy.js",
@@ -408,6 +384,14 @@
       "lines": 972,
       "bytes": 36708,
       "sha256": "c81a0a06b01eaa87ac1dcc9fbee98db946783738c1ab6f36edb1a6cd175cc000"
+    },
+    {
+      "path": "core/petri-server/loop-orchestrator.js",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 963,
+      "bytes": 47153,
+      "sha256": "026eb3640f543d2162e84d0adf7a3d6830536ec4a447adeb6843e1596e75e2e5"
     },
     {
       "path": "frontend/src/components/copilot/toolActivity.ts",
@@ -421,9 +405,9 @@
       "path": "core/shared-backend/scientific-replay-package.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 942,
-      "bytes": 43190,
-      "sha256": "1b162d4c2cbc75f2a19cdcac316ac7d94776bcafe45bb4e8783f8a4c35438f6e"
+      "lines": 939,
+      "bytes": 43187,
+      "sha256": "95e3e020a7765ac2f8e5a80f8f86bd2cdde8e16fd7a554dcc0fca0676445e325"
     },
     {
       "path": "frontend/src/components/work-surface/Model3DSurface.tsx",
@@ -446,8 +430,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 912,
-      "bytes": 41582,
-      "sha256": "a7dda9b4d59293708ce826c49b97aa2d8507f2e211e8f59a6bdd5cc2c55ef15d"
+      "bytes": 41610,
+      "sha256": "ca68aecfc0c841e3910c0f0b8f267054bf45f63ce58935925c41ab756e1580a4"
     },
     {
       "path": "core/petri-server/plugin-loader.js",
@@ -486,8 +470,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 880,
-      "bytes": 32296,
-      "sha256": "7e0046a2783c1cc54bcc2d71d9e338806b68e748b3b8beda329df2a6025c39db"
+      "bytes": 32303,
+      "sha256": "1f49f4e0bd75b24fc74ea82fc4baac87d316a1ace8cd12875a78f778c02b6659"
     },
     {
       "path": "core/shared-backend/loop-checkpoint.js",
@@ -558,8 +542,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 730,
-      "bytes": 27605,
-      "sha256": "426cffc9beb4733d4da13005b6670b79ca9584a007116c9891f25543704292ef"
+      "bytes": 27616,
+      "sha256": "9f87a7f28472646dd6ad27f78f892c6d67ee0a8874738c4730e43f27bf11428c"
     },
     {
       "path": "frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx",
@@ -582,8 +566,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 713,
-      "bytes": 31812,
-      "sha256": "35632e9f4503dcc501645c68c204bc2ac43163086864c5ac23dcf3a23c61f395"
+      "bytes": 31818,
+      "sha256": "c84d2d2d93a6a4e718cff4b445e09122dc246284d80fa0a30d757211ebb30278"
     },
     {
       "path": "core/shared-backend/artifact-profiles.js",
@@ -594,7 +578,7 @@
       "sha256": "5c02d801453c7bb063eb77588cf684b20dba1c7fff3b8afa37e16a1953a47532"
     }
   ],
-  "total": 86917,
+  "total": 70762,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

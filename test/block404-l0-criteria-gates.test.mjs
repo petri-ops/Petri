@@ -123,9 +123,23 @@ test('L0-7 实测：发现器当次读数 ≥50 且全部已入基线（真实�
   const basePaths = new Set(baseline.files.map((f) => f.path));
   const missing = discovered.filter((d) => !basePaths.has(d.path));
   assert.deepEqual(missing, [], `未入册超预算文件：${missing.map((m) => m.path).join(', ')}`);
-  const css = discovered.find((d) => d.path.endsWith('project-workspace.module.css'));
-  assert.ok(css, 'project-workspace.module.css 必须在册（L-36）');
-  assert.ok(css.bytes > 100 * 1024, `CSS 字节入册：${css.bytes}`);
+  // UPG-P0-04 — 两巨型 CSS 已拆为 @import 桶 + family partials（每个 partial ≤ BUDGET_LINES）：
+  // 旧单文件不再 >700 行；partial 不新入台账（旧台账条目由 lead 统一重锚）。
+  const splitParts = discovered.filter((d) => /(?:project-workspace|simple-chat)\.parts\//.test(d.path));
+  assert.deepEqual(splitParts, [], `拆分 partial 全部 ≤${BUDGET_LINES} 行，不应新入台账：${splitParts.map((d) => d.path).join(', ')}`);
+  assert.equal(discovered.find((d) => d.path.endsWith('project-workspace.module.css')), undefined,
+    'project-workspace.module.css 已缩为 @import 桶（<700 行），不再属于发现集');
+  const countCssLines = (rel) => {
+    const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    return text.endsWith('\n') ? text.split('\n').length - 1 : text.split('\n').length;
+  };
+  assert.ok(countCssLines('frontend/src/pages/project-workspace.module.css') <= BUDGET_LINES, '桶文件应 ≤700 行');
+  for (const rel of [
+    'frontend/src/pages/project-workspace.parts/part-01.module.css',
+    'frontend/src/components/copilot/simple-chat.parts/part-01.css',
+  ]) {
+    assert.ok(countCssLines(rel) <= BUDGET_LINES, `${rel} 应 ≤${BUDGET_LINES} 行`);
+  }
 });
 
 // ---- L0-7/L-43：全库源码扫描断言第二棘轮 ----

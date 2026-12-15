@@ -31,7 +31,7 @@ import {
   stopServer,
 } from '../scripts/g0-rs-p4r-capture.mjs';
 import { generateCorpus } from '../scripts/g0-rs-p4r-corpus.mjs';
-import { buildPackEnv } from '../scripts/g0-rs-p4r-pack.mjs';
+import { buildPackEnv, resolveBioPackRoot } from '../scripts/g0-rs-p4r-pack.mjs';
 
 const require = createRequire(import.meta.url);
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -51,6 +51,13 @@ function rRuntimeBlocker() {
 }
 
 const R_BLOCKER = rRuntimeBlocker();
+function bioPackBlocker() {
+  const root = resolveBioPackRoot();
+  if (!root) return 'requires petri-pack-bio (set PETRI_BIO_PACK_ROOT or check out sibling repo)';
+  if (!existsSync(path.join(root, 'registry', 'tool-registry.json'))) return 'petri-pack-bio is missing registry/tool-registry.json';
+  return null;
+}
+const BIO_BLOCKER = bioPackBlocker();
 
 function openDisposableDb(dbPath) {
   const Database = require(require.resolve('better-sqlite3', {
@@ -110,7 +117,7 @@ function resultStudioWriteFingerprint(dbPath, projectId) {
   };
 }
 
-describe('G0-RS-P4R-0 invariants', { skip: R_BLOCKER ?? false, timeout: 900000 }, () => {
+describe('G0-RS-P4R-0 invariants', { skip: R_BLOCKER ?? BIO_BLOCKER ?? false, timeout: 900000 }, () => {
   let ctx = null;
 
   before(async () => {
@@ -458,10 +465,12 @@ export const RESULT_BODY_STATE_CONTRACT = Object.freeze({
 });
 
 test('the P4R-0 invariant suite is not silently skipped', () => {
-  if (R_BLOCKER) {
-    assert.match(R_BLOCKER, /Rscript/);
-    console.error(`[p4r-invariants] invariant coverage SKIPPED: ${R_BLOCKER}`);
+  const blockers = [R_BLOCKER, BIO_BLOCKER].filter(Boolean);
+  if (blockers.length) {
+    for (const blocker of blockers) assert.match(blocker, /Rscript|petri-pack-bio/);
+    console.error(`[p4r-invariants] invariant coverage SKIPPED: ${blockers.join('; ')}`);
   } else {
     assert.equal(R_BLOCKER, null);
+    assert.equal(BIO_BLOCKER, null);
   }
 });

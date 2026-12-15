@@ -17,9 +17,9 @@
  */
 
 const dataPaths = require('../../../shared-backend/data-paths');
-const runnerMod = require('../../helpers/workflow-runner');
-const workflowJournal = require('../../helpers/workflow-journal');
-const { loadWorkflowModule } = require('../../helpers/workflow-sandbox');
+const runnerMod = require('../../helpers/automation/workflow-runner');
+const workflowJournal = require('../../helpers/automation/workflow-journal');
+const { loadWorkflowModule } = require('../../helpers/automation/workflow-sandbox');
 
 // 进程内活跃 run 注册表（重启即丢；持久状态在 <dataDir>/workflows/<runId>/）
 const activeRuns = new Map();
@@ -42,12 +42,12 @@ function buildRealDeps({ parentTaskId, userId }) {
   const agentTaskStore = require('../../agent-task-store');
   const dbMod = require('../../db');
   const { authorizeProject } = require('../../agent-tools/workspace-tools/internals');
-  const { runModel3DRecipe } = require('../../helpers/model3d-recipe-runner');
+  const { runModel3DRecipe } = require('../../helpers/model3d/model3d-recipe-runner');
   // BLOCK-337 P4 — closeout 原语生产实现：子进程跑同一 closeout-gates.mjs（同一真相）
   const { createCloseoutHost } = require('../../helpers/closeout-host');
   // BLOCK-335 P1 — verify / checkpoint 原语生产实现（复用既有门禁与快照层）
-  const { createVerifyHost } = require('../../helpers/verify-host');
-  const { createCheckpointHost } = require('../../helpers/checkpoint-host');
+  const { createVerifyHost } = require('../../helpers/devtools/verify-host');
+  const { createCheckpointHost } = require('../../helpers/devtools/checkpoint-host');
   // 终态双写形态：markAgentTaskDone 落 status='completed'/agent_status='done'
   // （实测 DB 列序），failed/cancelled 同列同名——四个都收，避免漏识别。
   const TERMINAL = new Set(['done', 'completed', 'failed', 'cancelled']);

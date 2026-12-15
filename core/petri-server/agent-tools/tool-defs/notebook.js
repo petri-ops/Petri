@@ -3,7 +3,7 @@
 /**
  * QODER-E12 — Notebook cell 级编辑工具 Schema（2026-11-23）。
  *
- * 零新依赖：ipynb 即 JSON，handler 复用 helpers/notebook-edit.js 纯函数。
+ * 零新依赖：ipynb 即 JSON，handler 复用 helpers/tools/notebook-edit.js 纯函数。
  * 执行子操作借道既有 workspace_exec（继承审批门），本工具本身只做 cell CRUD。
  */
 module.exports = [

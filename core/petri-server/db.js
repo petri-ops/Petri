@@ -16,8 +16,8 @@ const {
   evaluateProjectBaselineCompatibility,
 } = require('../shared-backend/g0-baseline');
 const { runTaskConfirmationHooks } = require('../shared-backend/task-confirmation-hooks');
-// BLOCK-336 P2：项目层 worktreeOf 副本（git 调用与登记纪律在 helpers/project-worktree）
-const projectWorktree = require('./helpers/project-worktree');
+// BLOCK-336 P2：项目层 worktreeOf 副本（git 调用与登记纪律在 helpers/git/project-worktree）
+const projectWorktree = require('./helpers/git/project-worktree');
 const { resolveDataDir } = require('../shared-backend/data-paths');
 
 // BLOCK-92 Wave C-3 — 连接/DDL/用户与设置/子集与标签已拆入 db/ 子模块

@@ -2,8 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { familyRootOf, readLogicalSource } from './cssLogicalRead';
 
 const srcRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// UPG-P0-04 — CSS 拆为 @import 桶 + family partials 后走逻辑读取：partial 不单独入列，
+// 桶文件按原顺序内联 partials，per-file 棘轮 key/总数保持原口径。
+const readSource = (file: string): string => readLogicalSource(file);
 
 function walk(dir: string): string[] {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -16,6 +20,7 @@ function walk(dir: string): string[] {
     }
     if (!/\.(css|ts|tsx|js|jsx)$/.test(entry.name)) continue;
     if (/\.test\.(ts|tsx|js|jsx)$/.test(entry.name) || /\.spec\.(ts|tsx|js|jsx)$/.test(entry.name)) continue;
+    if (fullPath.endsWith('.css') && familyRootOf(fullPath) !== null) continue;
     files.push(fullPath);
   }
   return files;
@@ -33,7 +38,7 @@ describe('theme token contract', () => {
     const references = new Set<string>();
 
     for (const file of walk(srcRoot)) {
-      const text = stripComments(fs.readFileSync(file, 'utf8'));
+      const text = stripComments(readSource(file));
       for (const match of text.matchAll(/--petri-[A-Za-z0-9-]+(?=\s*:)/g)) {
         definitions.add(match[0]);
       }
@@ -62,7 +67,7 @@ describe('theme token contract', () => {
   it('holds no legacy undefined --color-* token references (零定义家族禁回潮)', () => {
     const offenders: string[] = [];
     for (const file of walk(srcRoot)) {
-      const text = stripComments(fs.readFileSync(file, 'utf8'));
+      const text = stripComments(readSource(file));
       if (/var\(--color-/.test(text)) offenders.push(path.relative(srcRoot, file));
     }
     expect(offenders).toEqual([]);
@@ -77,7 +82,7 @@ describe('theme token contract', () => {
     for (const file of walk(srcRoot)) {
       const rel = path.relative(srcRoot, file);
       const allowed = ALLOWED_FILES.get(rel.replaceAll('\\', '/')) || new Set<string>();
-      const text = stripComments(fs.readFileSync(file, 'utf8'));
+      const text = stripComments(readSource(file));
       for (const pattern of FORBIDDEN) {
         if (pattern.test(text) && !allowed.has(pattern.source)) {
           offenders.push(`${rel} :: ${pattern}`);
@@ -95,7 +100,7 @@ describe('theme token contract', () => {
     const stylesDir = path.join(srcRoot, 'styles');
     const offenders: string[] = [];
     for (const file of walk(stylesDir)) {
-      const text = stripComments(fs.readFileSync(file, 'utf8'));
+      const text = stripComments(readSource(file));
       for (const match of text.matchAll(
         /(?:^|\n)((?:[^\n{}]*,\n)*[^\n{}]*\[data-theme='dark'\][^\n{}]*)\s*\{([^{}]*)\}/g,
       )) {
@@ -148,7 +153,7 @@ describe('theme token contract', () => {
   it('holds no duplicate token definitions in the same :root/dark block (重复定义禁)', () => {
     const offenders: string[] = [];
     for (const file of CSS_FILES()) {
-      const text = stripComments(fs.readFileSync(file, 'utf8'));
+      const text = stripComments(readSource(file));
       for (const block of text.matchAll(/:root\s*\{([^{}]*)\}|html\[data-theme='dark'\][^{]*\{([^{}]*)\}/g)) {
         const body = block[1] ?? block[2] ?? '';
         const seen = new Set<string>();
@@ -198,7 +203,7 @@ describe('theme token contract', () => {
     const rootTokens = new Set<string>();
     const darkTokens = new Set<string>();
     for (const file of CSS_FILES()) {
-      const text = stripComments(fs.readFileSync(file, 'utf8'));
+      const text = stripComments(readSource(file));
       for (const block of text.matchAll(/:root\s*\{([^{}]*)\}/g)) {
         for (const m of block[1].matchAll(/--petri-[A-Za-z0-9-]+(?=\s*:)/g)) rootTokens.add(m[0]);
       }
@@ -218,7 +223,7 @@ describe('theme token contract', () => {
     const FORBIDDEN = /font-size:\s*\d+(?:\.\d+)?px/;
     const offenders: string[] = [];
     for (const file of CSS_FILES()) {
-      const text = stripComments(fs.readFileSync(file, 'utf8'));
+      const text = stripComments(readSource(file));
       const count = (text.match(new RegExp(FORBIDDEN.source, 'g')) || []).length;
       if (count > 0) offenders.push(`${path.relative(srcRoot, file)}:${count}`);
     }
@@ -248,7 +253,7 @@ describe('theme token contract', () => {
     // var(--petri-*, #hex|rgba) 的字面色 fallback 绕过主题系统——存量冻结、新增即红。
     const offenders: string[] = [];
     for (const file of CSS_FILES()) {
-      const text = stripComments(fs.readFileSync(file, 'utf8'));
+      const text = stripComments(readSource(file));
       const count = (text.match(/var\(--petri-[A-Za-z0-9-]+\s*,\s*(?:#[0-9a-fA-F]{3,8}|rgba?\()/g) || []).length;
       if (count > 0) offenders.push(`${path.relative(srcRoot, file)}:${count}`);
     }
@@ -300,7 +305,7 @@ describe('theme token contract', () => {
   // 口径=全 CSS 面（module.css + 普通 css），为 plan §3 数字的 canonical 计数器。
   // ============================================================
 
-  const stripCss = (file: string): string => stripComments(fs.readFileSync(file, 'utf8'));
+  const stripCss = (file: string): string => stripComments(readSource(file));
 
   /** 每文件计数快照（相对 frontend/src 的 posix 路径 → 次数）。 */
   function countPerFile(re: RegExp, transform: (css: string) => string = (css) => css): Record<string, number> {
@@ -623,7 +628,7 @@ describe('theme token contract', () => {
   it('holds no digital z-index beyond the frozen ratchet across tsx/ts/css (BLOCK-413 L-66/L-71 棘轮)', () => {
     const offenders: string[] = [];
     for (const file of walk(srcRoot)) {
-      const text = stripComments(fs.readFileSync(file, 'utf8'));
+      const text = stripComments(readSource(file));
       const count = (text.match(/z-?[Ii]ndex\s*:\s*(?!["'`]?\s*var\()\d/g) || []).length;
       if (count > 0) offenders.push(`${path.relative(srcRoot, file)}:${count}`);
     }
@@ -657,7 +662,7 @@ describe('theme token contract', () => {
     const offenders: string[] = [];
     for (const file of walk(srcRoot)) {
       if (!file.endsWith('.tsx')) continue;
-      const text = stripComments(fs.readFileSync(file, 'utf8'));
+      const text = stripComments(readSource(file));
       const count = (text.match(/#[0-9a-fA-F]{6}\b|rgba?\(\s*\d{1,3}/g) || []).length;
       if (count > 0) offenders.push(`${path.relative(srcRoot, file)}:${count}`);
     }
@@ -707,7 +712,7 @@ describe('theme token contract', () => {
     for (const file of walk(srcRoot)) {
       const rel = path.relative(srcRoot, file).replaceAll('\\', '/');
       const isTest = rel.includes('.test.');
-      const text = fs.readFileSync(file, 'utf8');
+      const text = readSource(file);
       if (!isTest && rel.endsWith('.tsx')) inlineStyles += (text.match(/style=\{\{/g) || []).length;
       if (rel.endsWith('.css')) important += (text.match(/!important/g) || []).length;
       if (!isTest && /\.(ts|tsx)$/.test(rel)) localStorageRaw += (text.match(/localStorage\./g) || []).length;

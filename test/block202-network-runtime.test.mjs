@@ -20,7 +20,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), 'b202-runtime-'));
 process.env.PETRI_LOCAL_DATA_DIR = sandbox;
 
-const network = require(path.join(ROOT, 'core/petri-server/helpers/network-config.js'));
+const network = require(path.join(ROOT, 'core/petri-server/helpers/web/network-config.js'));
 const runtime = require(path.join(ROOT, 'core/petri-server/helpers/runtime-policy.js'));
 
 test.after(() => {

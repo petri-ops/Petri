@@ -26,10 +26,10 @@ const skillPrefs = require('../core/shared-backend/skill-prefs.js');
 const userRules = require('../core/petri-server/helpers/agent-user-rules.js');
 const mcpSettings = require('../core/petri-server/helpers/mcp-settings.js');
 const toolPolicy = require('../core/petri-server/helpers/mcp-tool-policy.js');
-const memoryPolicy = require('../core/petri-server/helpers/memory-policy.js');
-const subagentProfile = require('../core/petri-server/helpers/subagent-profile.js');
-const trustPolicy = require('../core/petri-server/helpers/trust-policy.js');
-const retention = require('../core/petri-server/helpers/data-retention.js');
+const memoryPolicy = require('../core/petri-server/helpers/config/memory-policy.js');
+const subagentProfile = require('../core/petri-server/helpers/config/subagent-profile.js');
+const trustPolicy = require('../core/petri-server/helpers/approval/trust-policy.js');
+const retention = require('../core/petri-server/helpers/config/data-retention.js');
 const aiSettings = require('../core/petri-server/helpers/ai-settings.js');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 

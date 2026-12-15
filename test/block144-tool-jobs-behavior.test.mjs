@@ -164,8 +164,8 @@ const executor = createToolsExecutor({
 //（block130 同款前提）。
 await new Promise((resolve) => setTimeout(resolve, 80));
 
-const { notifyScheduler, setSchedulerPump } = require('../core/petri-server/helpers/tool-job-lifecycle-registry.js');
-const { activeToolJobs } = require('../core/petri-server/helpers/tool-job-lifecycle-registry.js');
+const { notifyScheduler, setSchedulerPump } = require('../core/petri-server/helpers/task/tool-job-lifecycle-registry.js');
+const { activeToolJobs } = require('../core/petri-server/helpers/task/tool-job-lifecycle-registry.js');
 
 async function submitToolRun(toolId, params = {}) {
   let response = null;

@@ -1,7 +1,7 @@
 /**
  * agent-tools/tool-defs/worktree.js — worktree 域工具 Schema（BLOCK-336 P1；物理目录即域）。
  * 由 tool-defs.js facade 汇编，勿直接 require。执行元数据见 ../tool-metadata.js；
- * 纪律翻译见 ../../helpers/worktree-contract.js 与 docs/worktree-governance.md。
+ * 纪律翻译见 ../../helpers/git/worktree-contract.js 与 docs/worktree-governance.md。
  */
 
 module.exports = [

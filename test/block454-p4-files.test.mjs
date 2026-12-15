@@ -32,8 +32,8 @@ const {
   FILES_ENDPOINT,
   FILES_BETA_HEADER,
   bodyHasFileReference,
-} = require('../core/petri-server/helpers/files-provider.js');
-const filesRegistry = require('../core/petri-server/helpers/files-registry.js');
+} = require('../core/petri-server/helpers/model/files-provider.js');
+const filesRegistry = require('../core/petri-server/helpers/model/files-registry.js');
 
 // ---------- A) Files API 上传契约 ----------
 

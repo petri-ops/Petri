@@ -3,6 +3,7 @@
 // After = 现读（V1/V2/V3/V4 收尾后）。纯读，无写副作用。
 import fs from 'node:fs';
 import path from 'node:path';
+import { readCssLogical } from './css-logical-read.mjs';
 
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
 const has = (s, re) => re.test(s);
@@ -11,7 +12,7 @@ export function collectV234Scorecard(root) {
   const css = strip(fs.readFileSync(path.join(root, 'frontend/src/styles/custom.css'), 'utf8'));
   const contract = fs.readFileSync(path.join(root, 'frontend/src/styles/theme-token-contract.test.ts'), 'utf8');
   const global = fs.readFileSync(path.join(root, 'frontend/src/styles/global.css'), 'utf8');
-  const pw = strip(fs.readFileSync(path.join(root, 'frontend/src/pages/project-workspace.module.css'), 'utf8'));
+  const pw = strip(readCssLogical(path.join(root, 'frontend/src/pages/project-workspace.module.css')));
 
   const readings = {
     // A 质感标准：身份 token 亮暗双套 + 判据门禁在场

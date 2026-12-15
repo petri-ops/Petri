@@ -1,5 +1,7 @@
 'use strict';
 
+const { isPlainObject } = require('../packages/std/is-plain-object');
+
 /**
  * BLOCK-234 — installed packs' artifact-profile actor lists.
  *
@@ -25,10 +27,6 @@ const MAX_ACTORS = 100;
 const ID_RE = /^[A-Za-z0-9_.-]{1,128}$/;
 
 const ACTOR_FIELDS = ['producers', 'directProducers', 'consumers'];
-
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
 
 function readBoundedJson(filePath, packRoot, packId, warnings, label) {
   const resolved = path.resolve(filePath);

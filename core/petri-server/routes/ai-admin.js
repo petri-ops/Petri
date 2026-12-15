@@ -11,7 +11,7 @@ const adb = dbMod.getAsyncDatabase();
 const {
   isAgentGloballyPausedAsync,
   setAgentGlobalPauseAsync,
-} = require('../helpers/admin-gov');
+} = require('../helpers/approval/admin-gov');
 
 function _undoneTrue(col = 'undone') {
   return `${col}=1`;

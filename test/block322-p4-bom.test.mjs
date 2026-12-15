@@ -6,7 +6,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const bom = require('../core/petri-server/helpers/model3d-bom.js');
+const bom = require('../core/petri-server/helpers/model3d/model3d-bom.js');
 const scene3d = require('../core/petri-server/helpers/scene3d.js');
 
 function scene(overrides = {}) {

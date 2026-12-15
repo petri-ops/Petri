@@ -1,7 +1,7 @@
 /**
  * DashScope Embedding Provider — 向量化 provider
  *
- * 从 petri-server/helpers/memory-vectors.js 的 dashscopeEmbed 抽取，
+ * 从 petri-server/helpers/memory/memory-vectors.js 的 dashscopeEmbed 抽取，
  * 实现 LLMProvider 接口。apiKey 从参数传入（不再从 process.env 硬读）。
  *
  * 桌面版用户在设置页填 DashScope API key（阿里云百炼平台获取）。

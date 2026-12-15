@@ -1,0 +1,519 @@
+/* Approval card */
+.sc-approval-card {
+  align-self: stretch;
+  margin-left: 38px;
+  border: 1px solid var(--petri-status-loading);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-status-warning-bg);
+  padding: var(--petri-space-4);
+}
+
+.sc-approval-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sc-approval-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--petri-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--petri-status-warning-bg);
+  color: var(--petri-status-warning-fg);
+}
+
+.sc-approval-title-wrap {
+  min-width: 0;
+}
+
+.sc-approval-title {
+  font-size: var(--petri-font-size-body);
+  font-weight: 700;
+  color: var(--petri-status-warning-fg);
+}
+
+.sc-approval-sub {
+  margin-top: 2px;
+  color: var(--petri-status-warning-fg);
+  overflow-wrap: anywhere;
+}
+
+.sc-approval-message,
+.sc-approval-risk {
+  margin-top: 10px;
+  line-height: 1.5;
+  color: var(--petri-status-warning-fg);
+}
+
+.sc-approval-params {
+  margin-top: 10px;
+  display: grid;
+  gap: var(--petri-space-3);
+}
+
+.sc-approval-param-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 32%) minmax(0, 1fr);
+  gap: var(--petri-space-3);
+  align-items: center;
+}
+
+.sc-approval-param-key {
+  min-width: 0;
+  font-weight: 600;
+  color: var(--petri-status-warning-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-approval-param-input {
+  min-width: 0;
+  height: 30px;
+  border: 1px solid var(--petri-status-warning-border);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-surface);
+  padding: 5px var(--petri-space-3);
+  color: var(--petri-text);
+}
+
+.sc-approval-param-input:focus {
+  outline: none;
+  border-color: var(--petri-status-loading);
+}
+
+.sc-approval-harness {
+  margin-top: 10px;
+  border: 1px solid var(--petri-accent-border);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-accent-surface);
+  padding: var(--petri-space-3) 10px;
+  line-height: 1.45;
+  color: var(--petri-text-secondary);
+}
+
+.sc-approval-harness-title {
+  margin-bottom: 5px;
+  font-weight: 700;
+  color: var(--petri-text);
+}
+
+.sc-approval-harness-list {
+  margin: 0;
+  padding-left: 17px;
+}
+
+.sc-approval-harness-list li + li {
+  margin-top: 3px;
+}
+
+.sc-approval-harness-muted {
+  background: var(--petri-surface-translucent);
+  border-color: var(--petri-border-subtle);
+}
+
+.sc-approval-harness-blocked {
+  background: var(--petri-status-warning-bg);
+  border-color: var(--petri-status-warning-border);
+}
+
+.sc-approval-harness-warning {
+  margin-top: var(--petri-space-2);
+  color: var(--petri-status-warning-fg);
+}
+
+.sc-approval-harness-next {
+  margin-top: var(--petri-space-2);
+  color: var(--petri-text-secondary);
+  line-height: 1.45;
+}
+
+.sc-approval-next-actions {
+  margin-top: 10px;
+}
+
+.sc-approval-next-actions-title {
+  margin-bottom: var(--petri-space-2);
+  font-weight: 700;
+  color: var(--petri-status-warning-fg);
+}
+
+.sc-approval-next-actions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--petri-space-3);
+}
+
+.sc-approval-action-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 5px 10px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-surface-translucent);
+  color: var(--petri-text-secondary);
+  font-size: var(--petri-font-size-sm);
+  cursor: pointer;
+}
+
+.sc-approval-action-chip:hover:not(:disabled) {
+  border-color: var(--petri-accent-border);
+  color: var(--petri-text);
+  background: var(--petri-accent-surface);
+}
+
+.sc-approval-action-chip-primary {
+  border-color: var(--petri-accent-border);
+  background: var(--petri-accent-bg);
+  color: var(--petri-text);
+}
+
+.sc-approval-action-chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sc-approval-actions {
+  margin-top: var(--petri-space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--petri-space-3);
+}
+
+.sc-approval-btn {
+  gap: 5px;
+  min-height: 30px;
+  padding: 5px 11px;
+  border-radius: var(--petri-radius-md);
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+
+.sc-approval-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sc-approval-approve {
+  background: var(--petri-accent);
+  border-color: var(--petri-accent);
+  color: var(--petri-on-accent);
+}
+
+.sc-approval-cancel {
+  background: var(--petri-bg-surface);
+  border-color: var(--petri-status-loading);
+  color: var(--petri-status-warning-fg);
+}
+
+/* Input area */
+.sc-input-area {
+  --sc-composer-width: 560px;
+  flex-shrink: 0;
+  margin-top: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+}
+
+.sc-composer {
+  position: relative;
+  z-index: var(--petri-z-base);
+  width: min(100%, var(--sc-composer-width));
+  max-width: min(100%, 980px);
+  border: 1px solid var(--petri-border-card);
+  border-radius: 24px;
+  background: var(--petri-bg-elevated);
+  box-shadow: var(--petri-shadow-float);
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  transition: width var(--petri-duration-fast) ease, border-color var(--petri-duration-fast) ease, background var(--petri-duration-fast) ease;
+}
+
+.sc-composer-body {
+  display: flex;
+  min-height: 0;
+  /* 试用反馈⑩：优化提示词内联于输入文字右侧（绝对定位锚点），错误浮层不占工具栏 */
+  position: relative;
+}
+
+.sc-prompt-enhance-inline {
+  position: absolute;
+  right: var(--petri-space-4);
+  bottom: var(--petri-space-3);
+  border: none;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-accent-bg);
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  padding: 3px 6px;
+  line-height: 1;
+}
+.sc-prompt-enhance-inline:hover:not(:disabled) { background: color-mix(in srgb, var(--petri-accent-bg) 60%, var(--petri-text) 8%); }
+.sc-prompt-enhance-inline:disabled { cursor: default; opacity: 0.6; }
+.sc-prompt-enhance-notice {
+  position: absolute;
+  right: var(--petri-space-4);
+  bottom: calc(100% + 4px);
+  z-index: var(--petri-z-dropdown);
+  max-width: 80%;
+  padding: 4px 8px;
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-elevated);
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--petri-text) 12%, transparent);
+}
+
+.sc-input {
+  width: 100%;
+  min-height: 52px;
+  max-height: 220px;
+  resize: none;
+  border: none;
+  padding: var(--petri-space-4) 14px var(--petri-space-3);
+  font-size: var(--petri-font-size-lg);
+  font-family: inherit;
+  line-height: 1.6;
+  color: var(--petri-text);
+  background: transparent;
+  transition: background var(--petri-duration-fast) ease;
+  outline: none;
+  overflow-y: auto;
+}
+
+.sc-input:focus {
+  background: transparent;
+}
+
+.sc-input::placeholder {
+  color: var(--petri-text-tertiary);
+  opacity: 0.7;
+}
+
+.sc-composer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-4);
+  padding: 0 10px 10px 10px;
+  min-height: 46px;
+  align-items: flex-end;
+}
+
+.sc-composer-left,
+.sc-composer-right {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  min-width: 0;
+}
+
+/* BLOCK-60 — 容器查询自适应：composer 自身宽度 <680px 时收纳低频/次要控件
+   （UI-303 后计划模式走档位菜单不受窄态影响；模型/供应商按钮文字收起见下）。 */
+.sc-composer {
+  container-type: inline-size;
+}
+
+/* UI-448 加映 v3 — slimComposer（悬挂面纯聊天）：工具栏删减，只留档位锁定
+   徽标 + 模型选择 + 发送键；知识开关隐藏（display:none，中栏不受影响）。
+   UI-448 加映 v4 — 模型/供应商选择对恢复显示（用户裁决「就是个聊天窗口
+   但是可以选择模型」）：窄面板下由容器查询自动图标化。 */
+.sc-composer-slim .sc-knowledge-toggle {
+  display: none;
+}
+
+/* BLOCK-49 加映二 — 窄态模型/供应商按钮文字收起（图标化；JS composerNarrow 双保险） */
+@container (max-width: 679px) {
+  .sc-composer .sc-model-btn span {
+    display: none;
+  }
+
+  .sc-composer .sc-model-btn {
+    padding: var(--petri-space-1) var(--petri-space-2);
+  }
+}
+
+/* BLOCK-60 — 策略组视觉分组：访问模式与模式/目标控件之间加大区隔 */
+.sc-composer-left {
+  gap: 14px;
+}
+
+.sc-composer-right {
+  margin-left: auto;
+  gap: 10px;
+}
+
+.sc-composer-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--petri-radius-pill);
+  background: transparent;
+  color: var(--petri-text-tertiary);
+  cursor: pointer;
+  transition: background var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease;
+  /* UI-215 补充：纯图标按钮收敛 UA 默认字号到 token */
+  font-size: inherit; /* BLOCK-178 存量棘轮清偿：正文/标题性小字归位 14px */
+}
+
+.sc-composer-icon-btn:hover {
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text);
+}
+
+/* T83: dead `+` button and no-reference refresh state. */
+.sc-composer-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sc-composer-icon-btn.is-faded {
+  opacity: 0.4;
+}
+
+.sc-icon-spin {
+  animation: sc-icon-spin 0.7s linear infinite;
+}
+
+@keyframes sc-icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sc-access-picker {
+  position: relative;
+}
+
+.sc-access-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--petri-radius-pill);
+  background: transparent;
+  color: var(--petri-accent-orange);
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sc-access-btn:hover {
+  background: var(--petri-accent-orange-bg);
+}
+
+.sc-access-btn span {
+  white-space: nowrap;
+}
+
+/* BLOCK-69 / UI-318 — 知识空间大脑开关（composer 左区，独立 icon 开关；启用态高亮） */
+.sc-knowledge-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: var(--petri-radius-pill);
+  background: transparent;
+  color: var(--petri-text-tertiary, var(--petri-text-secondary, #9ca3af));
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sc-knowledge-toggle:hover:not(:disabled) {
+  background: var(--petri-accent-surface); color: var(--petri-text);
+}
+
+.sc-knowledge-toggle:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sc-knowledge-toggle-on,
+.sc-knowledge-toggle-on:hover:not(:disabled) {
+  background: var(--petri-accent-surface); color: var(--petri-text);
+}
+
+.sc-access-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--petri-z-dropdown);
+}
+
+.sc-access-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: var(--petri-z-dropdown);
+  width: 240px;
+  padding: var(--petri-space-2);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-surface);
+  box-shadow: var(--petri-shadow-float);
+}
+
+.sc-access-option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 11px;
+  border: none;
+  border-radius: var(--petri-radius-lg);
+  background: transparent;
+  color: var(--petri-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sc-access-option:hover,
+.sc-access-option-active {
+  background: var(--petri-bg-canvas);
+}
+
+.sc-access-option-title {
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+}
+
+.sc-access-option-sub {
+  color: var(--petri-text-tertiary);
+}
+
+.sc-send-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--petri-radius-pill);
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform var(--petri-duration-fast) ease, background var(--petri-duration-fast) ease, opacity var(--petri-duration-fast) ease;
+  /* UI-215 补充：纯图标按钮收敛 UA 默认字号到 token */
+}
+
+.sc-send-cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+

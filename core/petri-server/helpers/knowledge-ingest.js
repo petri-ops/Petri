@@ -20,12 +20,12 @@ const path = require('path');
 const crypto = require('crypto');
 const { v4: uuidv4 } = require('uuid');
 const ks = require('./knowledge-space');
-const { parseDocument, checkSupported } = require('./knowledge-parsers');
+const { parseDocument, checkSupported } = require('./knowledge/knowledge-parsers');
 // BLOCK-454 P3 — 扫描件（无文本层）PDF 的 OCR 补解析（云 adapter，默认关；见 ocr-config）。
-const ocrProvider = require('./ocr-provider');
+const ocrProvider = require('./media/ocr-provider');
 // BLOCK-454 P4 — Files API 窄口 + file_id 归属注册表（显式动作，不自动触发）。
-const filesProvider = require('./files-provider');
-const filesRegistry = require('./files-registry');
+const filesProvider = require('./model/files-provider');
+const filesRegistry = require('./model/files-registry');
 
 const sqlite = require('../db').getDatabase();
 
@@ -71,7 +71,7 @@ async function attemptOcrParse(buffer, filename, docId, { ocrFn, ocrConfig } = {
     || (() => {
       try {
          
-        const { getEffectiveConfig } = require('./ocr-config');
+        const { getEffectiveConfig } = require('./media/ocr-config');
         return getEffectiveConfig();
       } catch {
         return { enabled: false, provider: 'none', purpose: 'rich_layout_recognition', timeoutMs: 60000 };

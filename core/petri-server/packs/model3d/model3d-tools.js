@@ -12,17 +12,17 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const db = require('../../db');
 const scene3d = require('../../helpers/scene3d');
-const sceneStore = require('../../helpers/model3d-scene-store');
-const { DEFAULT_RENDER_VIEWS, normalizeTurntable } = require('../../helpers/model3d-views');
-const { runModel3DRecipe } = require('../../helpers/model3d-recipe-runner');
+const sceneStore = require('../../helpers/model3d/model3d-scene-store');
+const { DEFAULT_RENDER_VIEWS, normalizeTurntable } = require('../../helpers/model3d/model3d-views');
+const { runModel3DRecipe } = require('../../helpers/model3d/model3d-recipe-runner');
 const blender = require('../../helpers/blender-provider');
-const { runModel3DReview } = require('../../helpers/model3d-review');
-const bomHelper = require('../../helpers/model3d-bom');
-const assets = require('../../helpers/model3d-assets');
+const { runModel3DReview } = require('../../helpers/model3d/model3d-review');
+const bomHelper = require('../../helpers/model3d/model3d-bom');
+const assets = require('../../helpers/model3d/model3d-assets');
 const cadExchange = require('../../helpers/cad-exchange');
-const { createCadDrawing } = require('../../helpers/model3d-cad-drawing');
-const { createModel3DSharePackage } = require('../../helpers/model3d-share-package');
-const { buildModel3dArtifactRecords } = require('../../helpers/model3d-artifact-projection');
+const { createCadDrawing } = require('../../helpers/model3d/model3d-cad-drawing');
+const { createModel3DSharePackage } = require('../../helpers/model3d/model3d-share-package');
+const { buildModel3dArtifactRecords } = require('../../helpers/model3d/model3d-artifact-projection');
 const {
   authorizeProject,
 } = require('../../agent-tools/workspace-tools/internals');
@@ -133,7 +133,7 @@ async function runProvider(args, ctx) {
   if (checked.error) return checked.error;
   const resolved = scene3d.resolveSceneSpec(checked.scene);
   if (!resolved.ok) return resolved;
-  // 转盘参数是输出请求（不进 SceneSpec/hash）；边界只在 helpers/model3d-views 声明一处。
+  // 转盘参数是输出请求（不进 SceneSpec/hash）；边界只在 helpers/model3d/model3d-views 声明一处。
   const requestedTurntable = normalizeTurntable(args.turntable);
   if (!requestedTurntable.ok) return { ok: false, error: requestedTurntable.error };
   const capability = await blender.probeBlender();
@@ -520,7 +520,7 @@ async function tool_model3d_blend_ops(args, ctx) {
   if (!project || !project.workspace_path) {
     return { error: 'workspace_required', message: 'model3d_blend_ops 需要本地工作区项目' };
   }
-  const { runBlendOp } = require('../../helpers/model3d-blend-ops');
+  const { runBlendOp } = require('../../helpers/model3d/model3d-blend-ops');
   const result = runBlendOp({
     workspaceRoot: project.workspace_path,
     blendPath: args ? args.blendPath : undefined,

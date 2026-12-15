@@ -87,13 +87,13 @@ async function tool_transcribe_audio(args, ctx, deps = {}) {
   const speechConfig = deps.speechConfig
     || (() => {
       try {
-        const { getEffectiveConfig } = require('../../helpers/speech-config');
+        const { getEffectiveConfig } = require('../../helpers/media/speech-config');
         return getEffectiveConfig();
       } catch {
         return { enabled: false, provider: 'none', timeoutMs: 60000 };
       }
     })();
-  const invoke = deps.asrFn || require('../../helpers/asr-provider').transcribeAudio;
+  const invoke = deps.asrFn || require('../../helpers/media/asr-provider').transcribeAudio;
   const result = await invoke({ buffer, filename: path.basename(target), config: speechConfig });
   if (!result || !result.ok) {
     const code = (result && result.code) || 'asr_failed';
@@ -136,13 +136,13 @@ async function tool_speak_text(args, ctx, deps = {}) {
   const speechConfig = deps.speechConfig
     || (() => {
       try {
-        const { getEffectiveConfig } = require('../../helpers/speech-config');
+        const { getEffectiveConfig } = require('../../helpers/media/speech-config');
         return getEffectiveConfig();
       } catch {
         return { enabled: false, provider: 'none', ttsVoice: 'stella', ttsFormat: 'wav', filterMarkdown: true, timeoutMs: 60000 };
       }
     })();
-  const invoke = deps.ttsFn || require('../../helpers/tts-provider').synthesizeSpeech;
+  const invoke = deps.ttsFn || require('../../helpers/media/tts-provider').synthesizeSpeech;
   const result = await invoke({
     text,
     voiceId: args && args.voiceId,

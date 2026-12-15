@@ -14,13 +14,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 test('W8-17 DDL 每 handle 一次：WeakSet guard 在场', () => {
-  const src = read('core/petri-server/helpers/memory-lifecycle.js');
+  const src = read('core/petri-server/helpers/memory/memory-lifecycle.js');
   assert.match(src, /WeakSet/);
   assert.match(src, /_ddlDone\.has\(sqlite\)/);
 });
 
 test('W8-17 DDL catch 收窄：只吞「已存在」类错误', () => {
-  const src = read('core/petri-server/helpers/memory-lifecycle.js');
+  const src = read('core/petri-server/helpers/memory/memory-lifecycle.js');
   assert.match(src, /duplicate column|already exists/i);
 });
 

@@ -7,7 +7,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const assetContract = require('../core/petri-server/helpers/mesh-assets.js');
+const assetContract = require('../core/petri-server/helpers/model3d/mesh-assets.js');
 const scene3d = require('../core/petri-server/helpers/scene3d.js');
 
 const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
@@ -129,7 +129,7 @@ test('BLOCK-322 P2-03 — 贴图预检与 mesh 共用同一内核但错误码分
 });
 
 test('BLOCK-322 P2-03 — 贴图格式/上限跨 JS/TS/Python 逐值一致', () => {
-  const backend = read('../core/petri-server/helpers/mesh-assets.js');
+  const backend = read('../core/petri-server/helpers/model3d/mesh-assets.js');
   const frontend = read('../frontend/src/lib/meshAssets.ts');
   const python = read('../resources/model3d/blender_scene.py');
   const grabArray = (source, name) => {

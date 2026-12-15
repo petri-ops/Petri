@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "kind": "post-s7-big-file-anchor",
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-15",
   "policy": "行数只减不增 + 内容指纹必须同批重打；与 code-size-ledger 集合互斥",
   "files": [
     {
       "path": "core/petri-server/loop-orchestrator.js",
-      "lines": 1684,
-      "sha256": "85ef1eb960813c051a883e3dc9d5b39ac555049193941806d19350dfa85a0634",
+      "lines": 963,
+      "sha256": "026eb3640f543d2162e84d0adf7a3d6830536ec4a447adeb6843e1596e75e2e5",
       "missing": false
     },
     {
       "path": "frontend/src/components/copilot/SimpleChat.tsx",
-      "lines": 1876,
-      "sha256": "38f4d3a3718a7f7adbe006dc4d9160747d716ba1539e60241d6c0f0d73fef935",
+      "lines": 915,
+      "sha256": "8c9a6672269f8eea58901cd46ed157b0a035a50d493ca8fe89f40837f783cb77",
       "missing": false
     },
     {

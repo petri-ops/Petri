@@ -17,7 +17,7 @@ import { join } from 'node:path';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SUPERVISOR = path.join(ROOT, 'core/petri-server/helpers/external-supervisor.js');
+const SUPERVISOR = path.join(ROOT, 'core/petri-server/helpers/runtime/external-supervisor.js');
 
 const raw = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
@@ -151,7 +151,7 @@ test('⑥ 快照可观测：按 reasonCode 累计', () => {
 // ---- 零控制面 / 接线源级断言 -------------------------------------------
 
 test('⑦ 红线：观测模块无任何控制面动作代码', () => {
-  const s = raw('core/petri-server/helpers/external-supervisor.js');
+  const s = raw('core/petri-server/helpers/runtime/external-supervisor.js');
   for (const pattern of [
     /process\.kill/, /\.kill\(/, /child_process/, /\bspawn\s*\(/,
     /setInterval/, /setTimeout/, /process\.exit/,
@@ -177,7 +177,7 @@ test('⑧ 接线：metrics.js 增 additive supervisor 计数（不改既有字�
 test('⑨ 接线：对账器仅在真收口时通知观测（默认 no-op / 抛错不阻断 / DB 语义不变）', () => {
   const Database = require(path.join(ROOT, 'core/petri-server/node_modules/better-sqlite3'));
   const { reconcileStaleRunningToolJobs, DEFAULT_STALE_AFTER_MS } = require(
-    path.join(ROOT, 'core/petri-server/helpers/stale-running-reconciler.js'));
+    path.join(ROOT, 'core/petri-server/helpers/task/stale-running-reconciler.js'));
   const dir = mkdtempSync(join(tmpdir(), 'a5-reconciler-'));
   const db = new Database(join(dir, 't.db'));
   db.exec('CREATE TABLE tool_jobs (id TEXT PRIMARY KEY, status TEXT, created_at INTEGER, heartbeat_at INTEGER, error TEXT, completed_at INTEGER)');

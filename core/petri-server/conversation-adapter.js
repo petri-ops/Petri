@@ -1,7 +1,7 @@
 'use strict';
 
 // A1 静默吞错分级治理：用户可见失败走既有 error-log（BLOCK-520 OB-004 单源），零新依赖。
-const { logError } = require('./helpers/error-log');
+const { logError } = require('./helpers/observability/error-log');
 
 /**
  * conversation-adapter.js
@@ -25,17 +25,17 @@ const {
   _maybeAutoTitleConversation,
   _maybeDetectTopicShift,
 } = convSync;
-const { logChatAudit } = require('./helpers/memory-privacy');
+const { logChatAudit } = require('./helpers/memory/memory-privacy');
 const {
   dashscopeEmbed,
   saveMemoryVector,
   MAX_CONTENT_LEN,
-} = require('./helpers/memory-vectors');
+} = require('./helpers/memory/memory-vectors');
 const { backgroundExtractFacts } = require('./helpers/user-facts');
 const {
   getChatSummaryAsync,
   summarizeMessages,
-} = require('./helpers/chat-summary');
+} = require('./helpers/agent/chat-summary');
 require('./agent-task-store');
 
 /**

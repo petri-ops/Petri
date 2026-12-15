@@ -15,8 +15,8 @@ const { execFile, spawn } = require('node:child_process');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
 const SCRIPT_PATH = path.join(REPO_ROOT, 'resources', 'model3d', 'blender_scene.py');
-const { DEFAULT_RENDER_VIEWS } = require('./model3d-views');
-const { shouldFallback, composeTurntable } = require('./ffmpeg-turntable');
+const { DEFAULT_RENDER_VIEWS } = require('./model3d/model3d-views');
+const { shouldFallback, composeTurntable } = require('./media/ffmpeg-turntable');
 const TIMEOUT_MS = 180_000;
 let cachedBinary;
 

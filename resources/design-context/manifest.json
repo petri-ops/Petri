@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "generator": "node scripts/c53-design-baseline.mjs",
-  "sourceCommit": "63bef0ac4788af3be06aaef3fcb62242e909fe19",
-  "generatedAt": "2026-12-07T06:26:16.141Z",
+  "sourceCommit": "28497895b21ca2b38bca5bc6db616efa546b2548",
+  "generatedAt": "2026-12-15T00:24:19.338Z",
   "note": "模型可读设计上下文包；由 collector 从 canonical 真源派生，被 test/c53-design-context-pack.test.mjs 锚定。files=自有 design-context.json + 各外部条目（合并保留，不整写）。",
   "files": [
     {
       "path": "design-context.json",
-      "sha256": "9376dac8784f2377a78975677a8f00de7e62b41542fc67827beb047a23914fab"
+      "sha256": "1a81d66b3200909520a749b783e686e0455e206597dfddcdcf10f625d9e403cb"
     },
     {
       "path": "ia-map.json",
@@ -15,15 +15,15 @@
     },
     {
       "path": "visual-consistency.json",
-      "sha256": "a32abb079448a5c98bf85868875ac96118a6bc05fd22d4ea34e305851f3ea1a3"
+      "sha256": "567012eef162b833d5579ec84743a554a0807ab633fad73e93215a13600222a4"
     },
     {
       "path": "responsive-a11y.json",
-      "sha256": "f2025579cee4122142cc317cbae684d5a85f268ae14429a184bf3a0961ffe092"
+      "sha256": "464db668260bf3dbc17771f2004cca8e76e300bc16a0a26f35e1b96f21c78e5e"
     },
     {
       "path": "performance-trust.json",
-      "sha256": "60bfbfb53b96415f4ebbfc783003f3011c1c821da975a2dfc4e5245ed7cd950b"
+      "sha256": "018d47992d290f7f3ad5c38ef8b3d7fc0f617f9bd404dde009c6f8ec0e0473a1"
     },
     {
       "path": "skill-contract.json",
@@ -31,7 +31,7 @@
     },
     {
       "path": "human-eye-closeout.json",
-      "sha256": "93bc5ee176a5154e128127724a348f72be823acaedd3619eb7b28f21307ae51a"
+      "sha256": "32d8059f03a8589c8e5a5ad50a0e3b0f7377087f206ea2365df51eceafc124fb"
     },
     {
       "path": "assistant-ui-pattern.json",

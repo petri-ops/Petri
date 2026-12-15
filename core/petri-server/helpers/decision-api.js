@@ -218,7 +218,7 @@ async function askDecision({ state, questions, meta, overrides = {} } = {}) {
     // BLOCK-326 — 配置缺席同样落账（degraded）：否则 next:suggest 实跑次数在台账上
     // 不可见（2026-10-30 🟡 抓真：3 次实跑 0 行，强制行使条款被架空）。
     if (meta && meta.point) {
-      const { logDecision } = require('./decision-log');
+      const { logDecision } = require('./decision/decision-log');
       try {
         await logDecision({
           point: meta.point,
@@ -326,7 +326,7 @@ async function askDecision({ state, questions, meta, overrides = {} } = {}) {
         if (meta && meta.point) {
           const firstKey = Object.keys(payload.answers)[0];
           const firstAnswer = payload.answers[firstKey];
-          const { logDecision } = require('./decision-log');
+          const { logDecision } = require('./decision/decision-log');
           try {
             await logDecision({
               point: meta.point,
@@ -366,7 +366,7 @@ async function askDecision({ state, questions, meta, overrides = {} } = {}) {
     attempts: config.maxAttempts,
   };
   if (meta && meta.point) {
-    const { logDecision } = require('./decision-log');
+    const { logDecision } = require('./decision/decision-log');
     try {
       await logDecision({
         point: meta.point,

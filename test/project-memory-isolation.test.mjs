@@ -14,10 +14,10 @@ process.env.PETRI_DB_PATH = join(tempRoot, 'memory.db');
 bootstrapTestDb();
 const dbMod = require('../core/petri-server/db.js');
 const sqlite = dbMod.getDatabase();
-const memories = require('../core/petri-server/helpers/memory-vectors.js');
+const memories = require('../core/petri-server/helpers/memory/memory-vectors.js');
 const facts = require('../core/petri-server/helpers/user-facts.js');
-const summaries = require('../core/petri-server/helpers/chat-summary.js');
-const { buildSiteSnapshotAsync } = require('../core/petri-server/helpers/site-snapshot.js');
+const summaries = require('../core/petri-server/helpers/agent/chat-summary.js');
+const { buildSiteSnapshotAsync } = require('../core/petri-server/helpers/web/site-snapshot.js');
 const { tool_query, tool_search } = require('../core/petri-server/agent-tools/query-tools.js');
 
 const userId = 'user-memory-test';

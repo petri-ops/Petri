@@ -8,6 +8,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { familyRootOf, readCssLogical } from './cssLogicalRead';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -17,7 +18,8 @@ const cssFiles = (): string[] => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       if (e.isDirectory()) walk(p);
-      else if (p.endsWith('.css')) out.push(p);
+      // UPG-P0-04：`.parts/` 为拆分产物，按逻辑根文件聚合（manifest 键仍为原路径）。
+      else if (p.endsWith('.css') && familyRootOf(p) === null) out.push(p);
     }
   };
   walk(ROOT);
@@ -27,7 +29,7 @@ type Rule = { file: string; sel: string; body: string };
 const rules = (): Rule[] => {
   const out: Rule[] = [];
   for (const f of cssFiles()) {
-    const t = strip(fs.readFileSync(f, 'utf8'));
+    const t = strip(readCssLogical(f));
     const re = /([^{}]+)\{([^{}]*)\}/g;
     let m;
     while ((m = re.exec(t))) out.push({
@@ -41,7 +43,7 @@ const rules = (): Rule[] => {
 };
 const accentColor = (b: string) => /(?:^|;)\s*color:\s*var\(--petri-accent\)(?!-)/.test(b);
 const hoverOrActive = (s: string) => /:hover|Active|active/.test(s) && !/focus/i.test(s);
-const totalAccent = () => cssFiles().reduce((n, f) => n + (strip(fs.readFileSync(f, 'utf8')).match(/var\(--petri-accent\)/g) || []).length, 0);
+const totalAccent = () => cssFiles().reduce((n, f) => n + (strip(readCssLogical(f)).match(/var\(--petri-accent\)/g) || []).length, 0);
 
 describe('V1-U semantic accent convergence', () => {
   it('no accent text color remains in hover/active rules', () => {

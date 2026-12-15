@@ -5,7 +5,7 @@ const {
   STAGED_INPUT_EXCLUSION_POLICY,
   reconcileArtifactTruth,
 } = require('../helpers/artifact-truth');
-const { publicRecoveryParams } = require('../helpers/harness-workflow-recovery');
+const { publicRecoveryParams } = require('../helpers/automation/harness-workflow-recovery');
 const { resolveProjectRunLayout } = require('../../shared-backend/project-run-layout');
 // C-22（BLOCK-144）：项目布局契约单源——日志端点 UI-454 兜底不再手拼
 // <workspace>/results/jobs/<id>，复用导出端 C-21 同款候选链纯函数。
@@ -291,7 +291,7 @@ function createToolsMetadataRoutes({db, getUserId, jobsDir = ''}) {
           // 全量真相仍是 finalize 落盘的 run.log；缓冲无内容时维持诚实 no_log 语义。
           if (running) {
             try {
-              const { readJobLiveLogTail } = require('../helpers/job-live-log');
+              const { readJobLiveLogTail } = require('../helpers/observability/job-live-log');
               const live = readJobLiveLogTail(job.id, LOG_TAIL_BYTES);
               if (live && live.log) {
                 return res.json({

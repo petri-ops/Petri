@@ -1,5 +1,7 @@
 'use strict';
 
+const { isPlainObject } = require('../../packages/std/is-plain-object');
+
 /**
  * helpers/scene3d.js — NEXT-04A SceneSpec v1 纯函数层。
  *
@@ -8,10 +10,10 @@
  */
 
 const crypto = require('node:crypto');
-const { meshFormatForPath, textureFormatForPath } = require('./mesh-assets');
+const { meshFormatForPath, textureFormatForPath } = require('./model3d/mesh-assets');
 // BLOCK-498（P3-03 v2b 后端契约票）——特征库单源（D1 基元自动派生 + D2 引用解析）；
 // 内核哈希不作特征 id（探针定案），禁 OCCT 建模 API（D3，静态负测守护）。
-const model3dFeatures = require('./model3d-features');
+const model3dFeatures = require('./model3d/model3d-features');
 
 const SCENE_VERSION = 'scene3d/v1';
 const UNITS = new Set(['mm']);
@@ -77,10 +79,6 @@ const LIMITS = Object.freeze({
   maxModifiers: 8,
   maxFeatures: 64,
 });
-
-function isPlainObject(value) {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
-}
 
 function stableStringify(value) {
   if (value === undefined) return 'null';

@@ -66,7 +66,7 @@ test.after(() => {
 });
 
 function withStubbedModel(fn) {
-  const modelTasks = require(resolve('core/petri-server/helpers/model-tasks'));
+  const modelTasks = require(resolve('core/petri-server/helpers/model/model-tasks'));
   const original = modelTasks.callModelTask;
   const captured = [];
   modelTasks.callModelTask = async ({ messages }) => {
@@ -125,7 +125,7 @@ test('S1-G04 后台压缩失败 → 会话主任务 task_events 追加 compactio
     params: { conversationId: CONV, kind: 'primary' },
   });
   const taskId = task.taskId || task.id;
-  const modelTasks = require(resolve('core/petri-server/helpers/model-tasks'));
+  const modelTasks = require(resolve('core/petri-server/helpers/model/model-tasks'));
   const original = modelTasks.callModelTask;
   modelTasks.callModelTask = async () => { throw new Error('S1 模拟压缩模型故障'); };
   try {

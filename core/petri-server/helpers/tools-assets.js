@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const {safeJoinUnder} = require('../../shared-backend/path-safe');
 // L2-5（L-06）：sendThemedHtmlFile 随 handlePublicFile 退役（唯一消费方）移除。
-const {loadPublicDemoAssets} = require('./pack-demo-assets');
+const {loadPublicDemoAssets} = require('./pack/pack-demo-assets');
 
 // Published demo assets are immutable local job output directories. They must
 // remain visible even if the mutable tool_jobs table is re-migrated, truncated,

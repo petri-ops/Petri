@@ -27,7 +27,7 @@ const require = createRequire(import.meta.url);
 
 // ---------- A) 窄口契约（无 DB 依赖） ----------
 
-const { ocrDocument, OCR_PROVIDERS, OCR_MAX_UPLOAD_BYTES, OCR_PURPOSES } = require('../core/petri-server/helpers/ocr-provider.js');
+const { ocrDocument, OCR_PROVIDERS, OCR_MAX_UPLOAD_BYTES, OCR_PURPOSES } = require('../core/petri-server/helpers/media/ocr-provider.js');
 
 const OCR_ENDPOINT = 'https://api.deepseek.com/v1/tools/ocr';
 

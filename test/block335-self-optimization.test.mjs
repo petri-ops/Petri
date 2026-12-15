@@ -39,14 +39,14 @@ process.on('exit', () => {
 });
 
 const { decideIterationOutcome, MAX_VERIFY_RETRIES, VERIFY_VERDICTS } = require(
-  path.join(ROOT, 'core/petri-server/helpers/loop-decision.js'));
+  path.join(ROOT, 'core/petri-server/helpers/decision/loop-decision.js'));
 const { REASON_CODES } = require(path.join(ROOT, 'core/shared-backend/loop-contract.js'));
 const { createVerifyHost, createDecisionVerifier, detectRestartRequired, VERIFY_KINDS } = require(
-  path.join(ROOT, 'core/petri-server/helpers/verify-host.js'));
+  path.join(ROOT, 'core/petri-server/helpers/devtools/verify-host.js'));
 const { createCheckpointHost } = require(
-  path.join(ROOT, 'core/petri-server/helpers/checkpoint-host.js'));
-const runnerMod = require(path.join(ROOT, 'core/petri-server/helpers/workflow-runner.js'));
-const sandboxMod = require(path.join(ROOT, 'core/petri-server/helpers/workflow-sandbox.js'));
+  path.join(ROOT, 'core/petri-server/helpers/devtools/checkpoint-host.js'));
+const runnerMod = require(path.join(ROOT, 'core/petri-server/helpers/automation/workflow-runner.js'));
+const sandboxMod = require(path.join(ROOT, 'core/petri-server/helpers/automation/workflow-sandbox.js'));
 
 function tempGitRepo() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'block335-repo-'));

@@ -23,7 +23,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'b207-trust-'));
 process.env.PETRI_LOCAL_DATA_DIR = dir;
 
-const trust = require(path.join(ROOT, 'core/petri-server/helpers/trust-policy.js'));
+const trust = require(path.join(ROOT, 'core/petri-server/helpers/approval/trust-policy.js'));
 
 test('BLOCK-207 基线 — 天花板的四档 × 三信任级矩阵（只能收紧）', () => {
   // inherit：零行为变化

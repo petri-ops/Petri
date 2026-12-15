@@ -12,7 +12,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const source = fs.readFileSync(
-  path.resolve(process.cwd(), 'src/components/copilot/SimpleChat.tsx'),
+  path.resolve(process.cwd(), 'src/components/copilot/SimpleChat/SimpleChatComposer.tsx'),
   'utf8',
 );
 

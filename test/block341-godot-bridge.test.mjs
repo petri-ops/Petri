@@ -35,8 +35,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   });
 }
 
-const provider = require(path.join(ROOT, 'core/petri-server/helpers/godot-provider.js'));
-const godotTools = require(path.join(ROOT, 'core/petri-server/helpers/godot-tools.js'));
+const provider = require(path.join(ROOT, 'core/petri-server/helpers/godot/godot-provider.js'));
+const godotTools = require(path.join(ROOT, 'core/petri-server/helpers/godot/godot-tools.js'));
 
 function tempWorkspace(files = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'block341-ws-'));
@@ -61,7 +61,7 @@ test('BLOCK-341 P1 探针：版本解析 + 本机 Godot 在场性接口', () => 
 });
 
 test('BLOCK-341 P1 版本解析：majorVersion 语义', () => {
-  const provider2 = require(path.join(ROOT, 'core/petri-server/helpers/godot-provider.js'));
+  const provider2 = require(path.join(ROOT, 'core/petri-server/helpers/godot/godot-provider.js'));
   // 内部函数经探针间接验证——直接测 major 语义（4.x → >=4）
   const probe = provider2.probeGodot();
   if (probe.ok) assert.ok(probe.major >= 3);
@@ -70,7 +70,7 @@ test('BLOCK-341 P1 版本解析：majorVersion 语义', () => {
 // W3-06：godot 探针检查在 project/path 校验之前——无 Godot 环境下探针先失败
 // （capability_unavailable）遮蔽后续校验。有 Godot 环境时照常跑完整校验。
 const GODOT_AVAILABLE = (() => {
-  const p = require(path.join(ROOT, 'core/petri-server/helpers/godot-provider.js')).probeGodot();
+  const p = require(path.join(ROOT, 'core/petri-server/helpers/godot/godot-provider.js')).probeGodot();
   return Boolean(p && p.ok);
 })();
 

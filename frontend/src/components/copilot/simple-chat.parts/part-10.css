@@ -1,0 +1,652 @@
+/* ============================================================
+ * BLOCK-28.7 — 工作区改动卡片（AgentChangesCard）
+ * agentTaskDone 后展示每文件 ±统计；点击行派发 reviewOpenFile 跳审阅。
+ * ============================================================ */
+.sc-changes-card {
+  flex-shrink: 0;
+  margin: var(--petri-space-2) 14px 0;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-surface);
+  overflow: hidden;
+}
+
+/* UI-252 — 文件行悬停浮动预览：只读 diff（与审阅详情同源；fixed 定位不拦截点击） */
+.sc-changes-hover-preview {
+  position: fixed;
+  z-index: var(--petri-z-dropdown);
+  width: 420px;
+  max-width: calc(100vw - 16px);
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--petri-bg-elevated, var(--petri-bg-surface));
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  box-shadow: var(--petri-shadow-menu);
+  overflow: hidden;
+}
+
+.sc-changes-hover-head {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  padding: var(--petri-space-2) 10px;
+  border-bottom: 1px solid var(--petri-divider);
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.sc-changes-hover-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--petri-font-mono);
+  color: var(--petri-text-secondary);
+}
+
+.sc-changes-hover-body {
+  overflow: auto;
+  min-height: 0;
+}
+
+.sc-changes-hover-empty {
+  padding: 14px var(--petri-space-4);
+  color: var(--petri-text-secondary);
+  text-align: center;
+}
+
+.sc-changes-header {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  background: transparent;
+  color: var(--petri-text);
+  cursor: pointer;
+  text-align: left;
+}
+
+/* BLOCK-31 P3 — 会话/全部 作用域切换（仅当前会话有归属记录时渲染） */
+.sc-changes-scope-toggle {
+  display: flex;
+  gap: 2px;
+  margin: 0 10px var(--petri-space-2);
+  padding: 2px;
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+  width: fit-content;
+}
+
+.sc-changes-scope-btn {
+  padding: 2px 10px;
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--petri-duration-fast), background var(--petri-duration-fast);
+}
+
+.sc-changes-scope-btn:hover {
+  color: var(--petri-text);
+}
+
+.sc-changes-scope-btn-active {
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+  font-weight: 600;
+  box-shadow: var(--petri-shadow-sm);
+}
+
+.sc-changes-header:hover {
+  background: var(--petri-bg-subtle);
+}
+
+.sc-changes-title {
+  flex: 1;
+  font-weight: 600;
+  color: var(--petri-text);
+  white-space: nowrap;
+}
+
+.sc-changes-count {
+  font-size: var(--petri-font-size-xs);
+  color: var(--petri-text-secondary);
+  white-space: nowrap;
+}
+
+.sc-changes-total {
+  display: inline-flex;
+  gap: var(--petri-space-2);
+  font-family: var(--petri-font-mono, monospace);
+}
+
+.sc-changes-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--petri-radius-sm);
+  color: var(--petri-text-muted);
+}
+
+.sc-changes-dismiss:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.sc-changes-list {
+  max-height: 176px;
+  overflow-y: auto;
+  border-top: 1px solid var(--petri-divider);
+  padding: 3px 0;
+}
+
+/* UI-273 — 本会话改动按执行步骤（迭代轮次）分组：组头一行标签 */
+.sc-changes-group-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px 2px;
+  color: var(--petri-text-tertiary);
+  font-weight: 650;
+}
+
+.sc-changes-group-count {
+  font-weight: 400;
+  color: var(--petri-text-muted);
+}
+
+.sc-changes-row {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  width: 100%;
+  padding: var(--petri-space-1) 10px;
+  border: none;
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--petri-font-mono, monospace);
+}
+
+.sc-changes-row:hover {
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text);
+}
+
+.sc-changes-row-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-changes-row-all {
+  color: var(--petri-text);
+}
+
+.sc-changes-add {
+  color: var(--petri-status-success-fg);
+}
+
+.sc-changes-del {
+  color: var(--petri-status-error-fg);
+}
+
+.sc-changes-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: var(--petri-radius-sm);
+  font-size: var(--petri-font-size-xs);
+  font-weight: 700;
+  font-family: var(--petri-font-mono, monospace);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-secondary);
+}
+
+.sc-changes-badge-add {
+  background: var(--petri-status-success-bg);
+  color: var(--petri-status-success-fg);
+}
+
+.sc-changes-badge-del {
+  background: var(--petri-status-error-bg);
+  color: var(--petri-status-error-fg);
+}
+
+.sc-changes-badge-untracked {
+  background: var(--petri-accent-soft, var(--petri-bg-subtle));
+  color: var(--petri-accent);
+}
+
+/* ============================================================
+ * BLOCK-95 P1 — A1 游标加载 / A3 滚动守卫 / A4 话题小节分隔
+ * 颜色全部走 --petri-* token（petri-css-theme 铁律：禁裸色值/禁遗留家族）
+ * ============================================================ */
+
+/* A1 — 向上补页顶部加载指示 */
+.sc-loading-older {
+  text-align: center;
+  padding: 10px 0 2px;
+  color: var(--petri-text-tertiary);
+  font-size: var(--petri-font-size-body);
+}
+
+/* A4 — 话题小节分隔卡：轻量胶囊，随消息流左对齐呼吸感 */
+.sc-topic-shift {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  width: fit-content;
+  margin: var(--petri-space-2) 0 2px;
+  padding: var(--petri-space-1) var(--petri-space-4);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-tertiary);
+  font-size: var(--petri-font-size-body);
+}
+
+.sc-topic-shift-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 420px;
+}
+
+/* A3 — 回到底部浮标：锚定输入区顶缘（bottom:100%），不随消息滚动 */
+.sc-input-area {
+  position: relative;
+}
+
+.sc-jump-bottom {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-2) 14px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-bg-elevated);
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  box-shadow: var(--petri-shadow-menu);
+  cursor: pointer;
+  z-index: var(--petri-z-base);
+}
+
+.sc-jump-bottom:hover {
+  background: var(--petri-hover);
+}
+
+/* B2/A5 — 压缩诚实可见标记卡（信息流顶部） */
+.sc-compaction-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--petri-space-2);
+  margin: var(--petri-space-1) 0 2px;
+  padding: var(--petri-space-3) var(--petri-space-4);
+  border: 1px dashed var(--petri-border-strong);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-tertiary);
+  font-size: var(--petri-font-size-body);
+  cursor: help;
+}
+
+.sc-compaction-notice-sub {
+  color: var(--petri-text-muted, var(--petri-text-tertiary));
+}
+
+/* ============================================================
+ * BLOCK-108 P2/P3 — 会话信息流 Qoder 化
+ * 过渡叙述正文式上轴 + 簇内统一单行行式（计数式簇头见 ToolActivityList）。
+ * ============================================================ */
+
+/* 过渡叙述（progress 分段，簇前）：轴节奏 + 正文式段落。排版贴近正文
+   （pre-wrap、body-sm 字号、primary 色阶），区别于最终正文的 markdown 块——
+   它是「模型说话」的转场句，不承载标题/表格等复杂结构。 */
+.sc-timeline-transition {
+  margin: 2px 0;
+}
+
+.sc-timeline-transition-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0 0 var(--petri-space-1);
+  color: var(--petri-text-primary);
+  font-size: var(--petri-font-size-body);
+  line-height: 1.6;
+}
+
+/* Qoder 统一单行行式：折叠态一行（状态字形 + 类别标签 + 单行预览 + 耗时），
+   点击展开终端块/详情体。行头复用 .sc-tool-row-head 的 hover/chevron 语义。 */
+.sc-tool-qoder-head {
+  padding: 3px var(--petri-space-1);
+}
+
+.sc-tool-qoder-glyph {
+  flex: 0 0 auto;
+  width: 14px;
+  text-align: center;
+  color: var(--petri-text-tertiary);
+}
+
+.sc-tool-qoder-glyph-success {
+  color: var(--petri-status-success-fg);
+}
+
+.sc-tool-qoder-glyph-error,
+.sc-tool-qoder-glyph-denied {
+  color: var(--petri-danger);
+}
+
+.sc-tool-qoder-kind {
+  display: flex;
+  flex: 0 0 auto;
+  color: var(--petri-text-tertiary);
+}
+
+.sc-tool-qoder-label {
+  flex: 0 0 auto;
+  color: var(--petri-text-secondary);
+  white-space: nowrap;
+}
+
+/* UI-437 v5.15 — 思考预览与工具明细同族：.sc-timeline-reasoning-preview 此前
+   无任何规则命中、回退正文样式（更大更黑），与工具行的 xs+三级灰并排时看着
+   像两个部分（用户实测反馈）。两类预览统一字号/颜色/单行截断。 */
+.sc-tool-qoder-preview,
+.sc-timeline-reasoning-preview {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--petri-font-size-xs);
+  color: var(--petri-text-tertiary);
+  /* UI-437 v5/v5.1 — 元素用 span（全局 code 灰底规则不再命中）；
+     等宽字体保留命令/路径的扫读性 */
+  font-family: var(--petri-font-mono);
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.sc-tool-row-head[data-expanded] .sc-tool-qoder-preview {
+  white-space: normal;
+}
+
+/* BLOCK-108 实机腿视觉修正：长命令预览换行时耗时数字会被挤成竖排
+   （「4.3 s」逐字符断行），qoder 行内锁定不换行、不收缩。 */
+.sc-tool-qoder-head .sc-tool-activity-duration {
+  flex: 0 0 auto;
+  width: 56px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* UI-437 — 写入/编辑行的差异角标（ZCode 形态：+N 绿 / -N 红，等宽字体）。 */
+.sc-tool-qoder-diffstat {
+  flex: 0 0 auto;
+  display: inline-flex;
+  gap: 5px;
+  font-family: var(--petri-font-mono);
+  font-size: var(--petri-font-size-xs);
+  white-space: nowrap;
+}
+
+.sc-tool-qoder-diffstat-add {
+  color: var(--petri-status-success-fg);
+}
+
+.sc-tool-qoder-diffstat-del {
+  color: var(--petri-danger);
+}
+
+/* UI-437 v5.8 — 事件行级复制钮：折叠态悬停显现（不占常态视觉），点击复制该行内容。
+   行容器改 flex（wrap）：行头占满首行，复制钮行尾；展开详情体 flex-basis 100%
+   独占整行——修复 flex row 把详情体挤成竖排列的布局破坏。 */
+.sc-tool-qoder-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.sc-tool-qoder-row > .sc-tool-qoder-head {
+  /* v5.13 — flex-basis 定 0：行头基样式带 width:100%（flex-basis auto 会继承它
+     当假设主尺寸），在 wrap 容器里永远独占首行、把行级复制钮挤到下一行行首
+     （用户实测「复制钮掉到信息下一行有脱离感」）。basis 0 + grow 1 = 头部与
+     复制钮恒同排，钮落在行尾右侧；预览截断仍由 min-width:0 + overflow 承担。 */
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.sc-tool-qoder-row > .sc-tool-reasoning-text,
+.sc-tool-qoder-row > .sc-tool-activity-body,
+.sc-tool-qoder-row > .sc-tool-resultdata {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.sc-tool-qoder-row .sc-tool-row-copy {
+  flex: 0 0 auto;
+  border: none;
+  background: transparent;
+  color: var(--petri-text-tertiary);
+  cursor: pointer;
+  padding: 2px var(--petri-space-1);
+  border-radius: var(--petri-radius-sm);
+  opacity: 0;
+  transition: opacity var(--petri-duration-fast) ease;
+}
+
+.sc-tool-qoder-row:hover .sc-tool-row-copy,
+.sc-tool-qoder-row .sc-tool-row-copy.is-copied {
+  opacity: 1;
+}
+
+.sc-tool-qoder-row .sc-tool-row-copy:hover { background: var(--petri-hover);
+    color: var(--petri-text);
+}
+
+.sc-tool-qoder-row .sc-tool-row-copy.is-copied {
+  color: var(--petri-status-success-fg);
+}
+
+/* UI-437 v5.12 — 溢出逃逸根治：min-width:0 必须贯穿整条 grid/flex 祖先链。
+   实测（祖先链走查）：可视消息列右缘 1054px，而工具行被长 JSON 行经
+   cluster/list/inline 三层 min-width:auto 网格项撑到 1388px——复制钮被顶进
+   右栏下方（不可见）、长行被右栏裁切（看似截断）。v5.9–v5.11 只修结果块
+   自身属打地鼠；本规则让内容在 JSON 框内收敛为横向滚动。 */
+.sc-conversation-timeline > *,
+.sc-tool-activity-list > *,
+.sc-tool-activity-inline > * {
+  min-width: 0;
+}
+
+/* UI-437 v5.7/v5.11 — 工具返回详情块：JSON 框即全部（v5.11 去标题栏/工具名行，
+   展开体首个元素直接是框；复制钮悬浮框内右上角）。等宽、画布底色 inset、限高滚动。 */
+.sc-tool-resultdata {
+  margin: var(--petri-space-1) 0 2px;
+  /* v5.11 — 溢出收敛加固：块自身不撑破宿主列（长 JSON 由框内横滚消化） */
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sc-tool-activity-detail > .sc-tool-resultdata {
+  /* UI-437 v5.9 — 结果块独占整行（flex 行内不被挤成竖排） */
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.sc-tool-resultdata-json {
+  margin: 0;
+  padding: var(--petri-space-3) 10px;
+  background: var(--petri-bg-canvas);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  font-family: var(--petri-font-mono);
+  line-height: 1.5;
+  color: var(--petri-text-secondary);
+  /* UI-437 v5.9 — 长行不换行，横向滚动看全（JSON 左对齐） */
+  white-space: pre;
+  overflow-x: auto;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+/* UI-437 v5.12 — 滚动可见性：框内横滚必须带可见滚动条——auto 滚动条在
+   覆盖式滚动条环境下不渲染，长行看起来像被截断（用户实测反馈） */
+.sc-tool-resultdata-json::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+
+.sc-tool-resultdata-json::-webkit-scrollbar-thumb {
+  background: var(--petri-border-strong);
+  border: 2px solid transparent;
+  border-radius: var(--petri-radius-sm);
+  background-clip: padding-box;
+}
+
+.sc-tool-resultdata-json::-webkit-scrollbar-thumb:hover {
+  background: var(--petri-text-tertiary);
+  background-clip: padding-box;
+}
+
+.sc-tool-resultdata-json::-webkit-scrollbar-track,
+.sc-tool-resultdata-json::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* UI-437 v4 — 运行级折叠行：整段任务（多轮）收成一行运行摘要，
+   点开才是每轮思考和执行的细节。复用 qoder 行骨架，识别度靠 ✓ + 轮次计数。 */
+.sc-run-fold-line {
+  padding: 5px var(--petri-space-2);
+}
+
+.sc-run-fold .sc-tool-qoder-label {
+  color: var(--petri-text-secondary);
+}
+
+.sc-run-fold .sc-tool-qoder-diffstat-del {
+  font-size: var(--petri-font-size-xs);
+  white-space: nowrap;
+}
+
+
+/* UI-437 v5.10 — 复制钮悬浮于 JSON 框内右上角（GitHub 代码块同款） */
+.sc-tool-resultdata-frame {
+  position: relative;
+}
+
+.sc-tool-resultdata-copy {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--petri-space-1);
+  /* v5.12 — 实底 + 强边框：悬浮钮必须与 JSON 文本有明确对比度（85% 透明混色
+     在浅色主题下几乎不可见，用户实测反馈「复制图标没有修复」） */
+  border: 1px solid var(--petri-border-card);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+}
+
+.sc-tool-resultdata-copy:hover { color: var(--petri-text);
+  border-color: var(--petri-border-strong);
+}
+
+.sc-tool-resultdata-copy.is-copied {
+  color: var(--petri-status-success-fg);
+  border-color: var(--petri-status-success);
+}
+
+/* BLOCK-150 加映（UI-477）— 用户消息图片附件内联渲染：悬挂式小图不占正文主区 */
+.sc-msg-inline-images {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--petri-space-2);
+  margin-top: var(--petri-space-2);
+}
+
+.sc-msg-inline-image-btn {
+  padding: 0;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-surface, transparent);
+  box-shadow: var(--petri-shadow-float, 0 4px 12px rgb(0 0 0 / 12%));
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: transform var(--petri-duration-fast) ease, box-shadow var(--petri-duration-fast) ease;
+}
+
+.sc-msg-inline-image-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--petri-shadow-float, 0 6px 16px rgb(0 0 0 / 18%));
+}
+
+.sc-msg-inline-image {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+}
+
+/* UI-477 加映 — 图片附件芯片：无文件名形态（缩略图+悬浮移除），紧凑圆角 */
+.sc-attachment:has(.sc-attachment-preview-btn) {
+  padding: 2px;
+  gap: 0;
+  background: transparent;
+}
+
+.sc-attachment:has(.sc-attachment-preview-btn) .sc-attachment-remove {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--petri-border-card);
+  background: var(--petri-bg-elevated);
+  opacity: 0;
+  transition: opacity var(--petri-duration-fast) ease;
+}
+
+.sc-attachment:has(.sc-attachment-preview-btn) {
+  position: relative;
+}
+
+.sc-attachment:has(.sc-attachment-preview-btn):hover .sc-attachment-remove {
+  opacity: 1;
+}
+

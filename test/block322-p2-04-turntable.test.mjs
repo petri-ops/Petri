@@ -4,7 +4,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const views = require('../core/petri-server/helpers/model3d-views.js');
+const views = require('../core/petri-server/helpers/model3d/model3d-views.js');
 
 const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
 
@@ -114,7 +114,7 @@ test('BLOCK-322 P2-04 — mp4 进成果登记、序列帧只作可核过程产�
   assert.match(provider, /report\.turntable\?\.video \|\| null,/);
   assert.match(provider, /const frameAssets = \(report\.turntable\?\.stills \|\| \[\]\)\.map\(describe\)/);
   assert.match(provider, /frameAssets,/, 'frameAssets 单独回传：帧图不进 outputs，否则 24 张近似帧会淹没成果面');
-  const projection = read('../core/petri-server/helpers/model3d-artifact-projection.js');
+  const projection = read('../core/petri-server/helpers/model3d/model3d-artifact-projection.js');
   assert.match(projection, /buildWorkspaceArtifactUrl\(projectId, outputPath\)/, 'mp4 走工作区读面 URL；缺 url 时结果面回落 /api/tools/file 必 404（UI-638 教训）');
   const routes = read('../core/petri-server/routes/model3d.js');
   assert.match(routes, /turntable: req\.body\?\.turntable \?\? null/);

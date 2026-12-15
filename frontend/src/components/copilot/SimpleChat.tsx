@@ -11,10 +11,9 @@
 // Pure code organization change; 0 behavior difference. All public exports
 // re-exported from main file to keep `import { ... } from '@/components/copilot/SimpleChat'` working.
 // ============================================================
-import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 // ── BLOCK-9.2 PHASE 4: types + helpers + attachments re-exports for backward compat ──
 import {
-  SLASH_COMMANDS,
   shouldOpenWithSystemApp,
   restoreSimpleMessage,
   type SlashCommand,
@@ -27,74 +26,37 @@ import {
   type ErrorBannerProps,
   type PendingApproval,
 } from './SimpleChat/types';
-// BLOCK-160 W2 P3（KNW-3）— 斜杠菜单动态数据源（产品 Skills + run_tool 模板；
-// 选中注入执行意图文本模板，v1 不跳页不自动执行）
-import { fetchSlashEntries, filterSlashEntries, slashIntentTemplate, type SlashEntry } from './SimpleChat/slashSources';
-import { classifySlashCommand } from './SimpleChat/slashExecute';
-import { buildSkillItem } from './SimpleChat/contextSources';
-// BLOCK-245 P4 — 斜杠面板 JSX 平移 + 统一 `@` 上下文菜单（composer 浮层两件套）
-import { SlashCommandPanel } from './SimpleChat/SlashCommandPanel';
-import { QueuedMessagesPanel } from './SimpleChat/QueuedMessagesPanel';
-import { ContextMentionMenu } from './SimpleChat/ContextMentionMenu';
 import { useContextMention } from './SimpleChat/hooks/useContextMention';
-import {
-  useDomainExamplePrompts,
-  ExamplePrompts,
-  compactStageConclusion,
-} from './SimpleChat/helpers';
-import {
-  type AttachmentFile,
-  onPaste,
-  removeAttachmentById,
-  openImagePreview,
-  closeImagePreview,
-  addExternalImage,
-} from './SimpleChat/attachments';
-import { useComposerDrop } from './SimpleChat/hooks/useComposerDrop';
-import { uploadAttachment, type UploadedAttachmentRef } from './SimpleChat/attachmentUpload';
+import { compactStageConclusion } from './SimpleChat/helpers';
+import type { AttachmentFile } from './SimpleChat/attachments';
 import { ImagePreviewModal } from './SimpleChat/ImagePreviewModal';
 import { ScheduleDialog } from './SimpleChat/ScheduleDialog';
-import { PromptEnhanceControls } from './SimpleChat/PromptEnhanceControls';
-// BLOCK-519 阶段二 — composer 麦克风入口（转写文本追加进输入框，不自动发送）
-import { ComposerMicButton } from './SimpleChat/ComposerMicButton';
 import { useScheduleComposer } from './SimpleChat/hooks/useScheduleComposer';
-import { runCompactSlash } from './SimpleChat/compactSlash';
-// BLOCK-92 三波拆分 — 思考档位/滚动守卫两簇外迁 hooks/（原样平移）
 import { useThinkingLevel } from './SimpleChat/hooks/useThinkingLevel';
 import { useModelQuickConfig } from './SimpleChat/hooks/useModelQuickConfig';
 import { useScrollGuard } from './SimpleChat/hooks/useScrollGuard';
-// UI-268: 「后台进程」浮窗（持久输出独立小窗口）；工具活动记录改为内联手风琴
-import { ToolActivityDock } from './ToolActivityDock';
 import { MessageRail } from './MessageRail';
 import { ChatScrollbar } from './ChatScrollbar';
-// UI-305 P0.1 — 尾部内联渲染组件外迁（LoopStatusPanel / AgentProgressList /
-// ResultEditProgressList / ErrorBanner / ApprovalCard+ApprovalRepairHint），
-// 零行为变化；ResultEditProgressList 按惯例在此再导出保持导入路径兼容。
-import { LoopStatusPanel } from './SimpleChat/LoopStatusPanel';
-import { ApprovalCard } from './SimpleChat/ApprovalCard';
 import { ResultEditProgressList } from './SimpleChat/ResultEditProgressList';
-// BLOCK-154 波次 3 — 消息行组件（memo 渲染边界，契约见该文件头与 SimpleChatMessageRow.test.tsx）。
-import { SimpleChatMessageRow } from './SimpleChat/SimpleChatMessageRow';
-import { ChatWorkingStatus } from './SimpleChat/ChatWorkingStatus';
-import { CompactionNotice } from './SimpleChat/CompactionNotice';
-import { TurnBoundary } from './TimelineBoundaries';
 import { StreamReconnectBanner, deriveReconnectPhase } from './StreamReconnectBanner';
-import { GuardAckCard } from './SimpleChat/GuardAckCard';
-import { ApprovalSurfaces } from './SimpleChat/ApprovalSurfaces';
 import { useApprovalSurfaces } from './SimpleChat/hooks/useApprovalSurfaces';
-import { resolveGenUiFollowUp, type GenUiFollowUpRequest, type GenUiFollowUpResult } from './gen-ui/followUp';
 import { useSummaryRetry } from './SimpleChat/hooks/useSummaryRetry';
 import { useModelAccessMenus } from './SimpleChat/hooks/useModelAccessMenus';
 import { useConversationResume } from './SimpleChat/hooks/useConversationResume';
 import { useAutoFileReferenceRefresh } from './SimpleChat/hooks/useAutoFileReferenceRefresh';
 import { useKnowledgeSpaceToggle } from './SimpleChat/hooks/useKnowledgeSpace';
-// BLOCK-92 Wave A-3 — 状态/派生簇外迁（纯搬运，调用点见组件内标注）。
-import { applyConversationNotices, buildBaseDisplayMessages, buildRailItems } from './SimpleChat/displayMessages';
+import { applyConversationNotices, buildBaseDisplayMessages } from './SimpleChat/displayMessages';
 import { useApprovalFlow } from './SimpleChat/hooks/useApprovalFlow';
 import { useComposerFocus } from './SimpleChat/hooks/useComposerFocus';
 import { useForkConversation } from './SimpleChat/hooks/useForkConversation';
 import { usePlanApprovalFlow } from './SimpleChat/hooks/usePlanApprovalFlow';
-import { useTokenBudgetState } from './SimpleChat/hooks/useTokenBudgetState';
+import { useComposerDraft } from './SimpleChat/hooks/useComposerDraft';
+import { useComposerAttachments } from './SimpleChat/hooks/useComposerAttachments';
+import { useSlashComposer } from './SimpleChat/hooks/useSlashComposer';
+import { useComposerSend } from './SimpleChat/hooks/useComposerSend';
+import { useMessageChrome } from './SimpleChat/hooks/useMessageChrome';
+import { SimpleChatTimeline } from './SimpleChat/SimpleChatTimeline';
+import { SimpleChatComposer } from './SimpleChat/SimpleChatComposer';
 export { ResultEditProgressList };
 
 // Re-export helpers (so `import { restoreSimpleMessage } from './SimpleChat'` keeps working)
@@ -120,16 +82,12 @@ import { useCopilotContext } from '@/lib/copilotContextProvider';
 import { useConversations } from '@/hooks/useConversations';
 import { petriEvents, dispatchPetriEvent, subscribePetriEvent } from '@/lib/events';
 import '@/lib/chat-file-references';
-import type { ExtractContext, FileReferenceClickDetail } from '@/lib/chat-file-references';
-
-// SYSTEM_OPEN_FILE_EXTENSIONS + shouldOpenWithSystemApp moved to ./SimpleChat/types.ts (BLOCK-9.2 PHASE 4).
+import type { ExtractContext } from '@/lib/chat-file-references';
 
 import { useAiSettings } from '@/hooks/useAiSettings';
 // BLOCK-81 P2 — 思考档位（会话级持久化 + 词表）；载入/持久化 helper 已随
 // useThinkingLevel 簇迁至 SimpleChat/hooks/useThinkingLevel.ts
 import {
-  THINKING_LEVEL_LABELS,
-  THINKING_LEVELS,
   hasExplicitThinkingLevel,
   nextThinkingLevel,
   resolveEffectiveThinkingLevel,
@@ -143,7 +101,6 @@ import {
   useConversationRun,
   useSubAgentTasksForConversation,
   resumeOrphanAgentTasks,
-  getConversationRunSnapshot,
 } from './conversationRunStore';
 import { useErrorFormatter } from './useErrorFormatter';
 import { useDurableConversationLoop } from '@/hooks/useDurableConversationLoop';
@@ -151,75 +108,25 @@ import { useExtraRenderersFlag } from './extraRenderers';
 import './simple-chat.css';
 import { Icon } from '@/components/icons/Icon';
 
-// BLOCK-154 波次 3 — 无 timeline 分段消息的共享空数组（行 memo 的 segments prop
-// 需要稳定引用；`?? []` 每次新建会击穿 memo）。
-const EMPTY_ROW_SEGMENTS: ConversationSegment[] = [];
-import { ModelMenu } from './SimpleChat/ModelMenu';
 import { resolveActiveRunStartIndex } from './SimpleChat/activeRunWindow';
-import { ModelChip } from './SimpleChat/ModelChip';
 import { useAutoModelPreference } from '@/hooks/useAutoModelPreference';
 import { describeAutoDecision, resolveAutoPreset } from '@/lib/auto-model';
 import { useTurnNotifications } from './useTurnNotifications';
 import { matchesCombo } from '@/lib/appKeymap';
 import { useKeymapSafe } from '@/lib/appKeymapContext';
-import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 import { INITIAL_NAV_STATE, stepHistoryNavigation } from './chatHistoryNav';
-import {
-  clearConversationDraft,
-  loadConversationDraft,
-  saveConversationDraft,
-} from './conversationDraft';
-// BLOCK-9.2 PHASE 4: stream control extracted from this file.
-// The hook owns send/stop/regenerate/queue/runInBackground plus the
-// `starting` state, messagesRef/sendRef indirection, the copilotAsk
-// event subscription, and the queue drain effect.
-import { useChatStream, enqueueQueuedPrompt, QUEUE_CAP } from './SimpleChat/hooks/useChatStream';
+import { loadConversationDraft, saveConversationDraft } from './conversationDraft';
+import { useChatStream } from './SimpleChat/hooks/useChatStream';
 import { usePromptQueue } from './SimpleChat/hooks/usePromptQueue';
 import { useGuardAck } from './SimpleChat/hooks/useGuardAck';
-// BLOCK-52 P1/P2 → BLOCK-245 P2：上下文引用从三条平行通道收敛为单列表
-// （状态簇 hooks/useComposerContext + 渲染簇 ComposerContextChips）。
 import { useComposerContext } from './SimpleChat/hooks/useComposerContext';
-// BLOCK-246 C13 速记板（钮 + 面板一体，引用结果已转成 ContextItem，宿主只背一行）
-import { ScratchpadDock } from './SimpleChat/ScratchpadDock';
-// BLOCK-246 C4 — 消息行新增动作（加入上下文 / 评价）的状态簇
 import { useMessageActions } from './SimpleChat/hooks/useMessageActions';
-import { ComposerContextChips } from './SimpleChat/ComposerContextChips';
-// BLOCK-20: orphaned helpers (8/21, commit 9cbf8e3) wired into
-// the SimpleChat consumption side. The two helpers below are pure
-// UI utilities and safe to import from the renderer:
-//   • accessModeValidator — provides a defensive pre-send guard that
-//     mirrors the backend agent-tool-policy. The backend is the
-//     authoritative enforcer (test/accessmode-validation.test.mjs);
-//     the validator here is a UI feedback hook (validateToolCall
-//     throws synchronously before any network IO). Used inside the
-//     read-only auto-approve gate below.
-//   • ContextBudgetBar — renders a passive ring + popover for the
-//     active turn's token budget. Backed today by the 3 backend
-//     helpers (token-estimator / model-context-windows /
-//     message-trimmer); until those land a tiktoken dep + an SSE
-//     event we render in idle mode with no live `budget`, which
-//     surfaces the placeholder (`—`) instead of fake numbers.
-// BLOCK-55 P1/P2/P3 — Spec 门：计划模式开关 + 批准三选一 + 修订批准
 import { PlanApprovalCard } from './SimpleChat/PlanApprovalCard';
-import { composerPlaceholder } from './SimpleChat/ComposerYield';
-import { ContextBudgetButton } from './ContextBudgetBar';
-// UI-523 — composer 运行计量条（卡片下方读数；环组件搬进条内，单一实例）
-import { RunStatsBar } from './RunStatsBar';
-import { useRunUsage } from './SimpleChat/hooks/useRunUsage';
 import { useRunUsageTotals } from './SimpleChat/hooks/useRunUsageTotals';
-import { useConversationUsage } from './SimpleChat/hooks/useConversationUsage';
 
 // SimpleMessage + restoreSimpleMessage + AgentProgressUpdate + restoreProgressUpdates + MessageMeta moved to
 // ./SimpleChat/{types,helpers}.ts (BLOCK-9.2 PHASE 4).
-
-// ExamplePrompt interface + DEFAULT_EXAMPLE_PROMPTS + ExamplePromptsProps + ExamplePrompts moved to
-// ./SimpleChat/{types,helpers}.ts (BLOCK-9.2 PHASE 4).
 // SimpleChatHandle + SimpleChatProps moved to ./SimpleChat/types.ts (BLOCK-9.2 PHASE 4).
-
-// AttachmentFile type moved to ./SimpleChat/attachments.ts (BLOCK-9.2 PHASE 4).
-// The type is imported at the top of the file alongside the handler helpers
-// and re-exported from this file's header for any consumer that previously
-// reached for AttachmentFile via the SimpleChat path.
 
 // UI-386 — spawn 自动唤起去重表（模块级：跨 SimpleChat 实例/重挂载每 task 只切一次）
 const autoOpenedSubAgents = new Set<string>();
@@ -237,41 +144,21 @@ export function SimpleChat({
   slimComposer = false,
 }: SimpleChatProps): React.ReactElement {
   const [messages, setMessages] = useState<SimpleMessage[]>([]);
-  const [copiedMessageKey, setCopiedMessageKey] = useState<string | null>(null);
-  const [input, setInput] = useState('');
   // BLOCK-511 S1.4 — 队列状态/水合/回写/清空统一由 usePromptQueue 管理（挂载不清空）。
   const { queuedPrompts, setQueuedPrompts } = usePromptQueue(conversationId, projectId);
   // BLOCK-178 — 暂停排水 + 溢出提示（UI-620：投递模式不再全局切换——
   // 运行中发送默认进消息排队，逐条在队列行内「插话」/「立即执行」）。
   const [autoDrain, setAutoDrain] = useState(true);
-  const [queueOverflow, setQueueOverflow] = useState(false);
-  const queueOverflowTimerRef = useRef<number | null>(null);
-  const showQueueOverflow = useCallback(() => {
-    setQueueOverflow(true);
-    if (queueOverflowTimerRef.current) window.clearTimeout(queueOverflowTimerRef.current);
-    queueOverflowTimerRef.current = window.setTimeout(() => setQueueOverflow(false), 4000);
-  }, []);
-  const [attachments, setAttachments] = useState<AttachmentFile[]>([]);
-  // BLOCK-91 — 附件发送失败/守卫提示（诚实可见，不再静默丢弃）。
-  const [attachmentNotice, setAttachmentNotice] = useState<string | null>(null);
-  // BLOCK-518 声明面退役 — 原 visionConfigured（/ai/settings vision_configured 前置
-  // 取数）+ chatVisionCapable（渠道 vision 声明位）双位贴图门整体退役：多模态时代
-  // 贴图/拖图始终放行，图片直接进请求体；文本模型收图=上游诚实报错（可见、可换
-  // 模型重试），不再前置封锁。
-  // BLOCK-171 CP-4 — steer 状态行内提示（原 CK-01 4s 自动消退形态；
-  // 持续可见语义见 hook 调用后的 steerNotice 副本——state 移至 useChatStream
-  // 之后声明，使 effect 依赖可读 streaming）
-
+  // BLOCK-171 CP-4 — steer 状态行内提示（原 CK-01 4s 自动消退形态；清理 effect 仍在流式 hook 之后）。
+  const [steerNotice, setSteerNotice] = useState<string | null>(null);
+  const draft = useComposerDraft({ projectId, conversationId });
+  const { input, setInput, taRef, historyNavRef, resizeTextarea, composerWidth, handleInsertComposerText } = draft;
   // BLOCK-245 P2 — 上下文装配单列表（选中文段 / 图片引用 / 后续 @ 候选共用一条
   // 列表与一条渲染入口）；右栏引用事件订阅与跨项目过滤都在簇内，仅 copilotAsk
   // 拥有者（中央会话）消费，避免右栏 chat tab 与中央会话重复入列。
   const composerContext = useComposerContext({ projectId, ownsEventBus: ownsCopilotAsk });
-  // BLOCK-246 C4 — 行级新增动作（加入上下文/评价）；失败复用附件提示条，不静默。
-  const messageActions = useMessageActions({ conversationId, projectId, addItem: composerContext.addItem, onNotice: setAttachmentNotice, insertComposerText: setInput });
   // BLOCK-256 Q7 — `/schedule` 草稿与确认框
   const scheduleComposer = useScheduleComposer();
-  const [isDraggingOver, setIsDraggingOver] = useState(false);
-  const [previewImage, setPreviewImage] = useState<AttachmentFile | null>(null);
   const [loading, setLoading] = useState(false);
   // BLOCK-57：远程执行目标——确认卡选择器数据（仅当存在已注册目标时渲染，本机永远是默认）
   // BLOCK-60 — composer 工具栏容器查询窄态（ResizeObserver 只读宽度，不影响弹性宽度逻辑）
@@ -280,8 +167,8 @@ export function SimpleChat({
   // BLOCK-81 P2 — 思考档位：会话级态（随会话恢复），默认「标准」＝不发任何上游参数。
   // BLOCK-92 三波拆分 — 296-308 连续簇抽入 useThinkingLevel（调用点原位保持 hook
   // 顺序；Ctrl+T 循环 effect 与簇不连续，仍在下方原位经 setThinkingLevel 驱动）。
-  const { thinkingLevel, setThinkingLevel, thinkingMenuOpen, setThinkingMenuOpen, applyThinkingLevel } =
-    useThinkingLevel(projectId, conversationId);
+  const thinking = useThinkingLevel(projectId, conversationId);
+  const { thinkingLevel, setThinkingLevel } = thinking;
   useEffect(() => {
     const el = composerBarRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
@@ -302,16 +189,7 @@ export function SimpleChat({
   // and also mis-promotes a backend flag into a user-facing product signal.
   // Tool-level Python runtime issues (e.g. scanpy missing) are surfaced by
   // the tool-execution error path inside conversationRunStore, not here.
-  const taRef = useRef<HTMLTextAreaElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  // Slash command state
-  const [slashOpen, setSlashOpen] = useState(false);
-  const [slashQuery, setSlashQuery] = useState('');
-  // BLOCK-160 W2 P3（KNW-3）— 斜杠动态条目（Skills+模板；面板打开时拉取，模块级 60s 缓存）
-  const [dynamicSlashEntries, setDynamicSlashEntries] = useState<SlashEntry[]>([]);
-  const [slashFocusedIndex, setSlashFocusedIndex] = useState(0);
-  const slashPanelRef = useRef<HTMLDivElement>(null);
-  const slashListRef = useRef<HTMLDivElement>(null);
   // BLOCK-245 P4 — 统一 `@` 菜单：触发/过滤/键盘/选中回落全在簇内；选中只产 ComposerContextItem 进 P2 单列表
   const mention = useContextMention({
     projectId, conversationId,
@@ -322,17 +200,6 @@ export function SimpleChat({
       requestAnimationFrame(() => taRef.current?.setSelectionRange(caret, caret));
     },
   });
-  // Filtered commands based on query
-  const combinedSlashEntries = useMemo(
-    () => [
-      ...SLASH_COMMANDS.map((cmd) => ({ kind: 'action' as const, id: cmd.id, label: cmd.label, description: cmd.description })),
-      ...dynamicSlashEntries,
-    ],
-    [dynamicSlashEntries]
-  );
-  const filteredCommands = useMemo(() => filterSlashEntries(combinedSlashEntries, slashQuery), [combinedSlashEntries, slashQuery]);
-  // 输入框 ↑/↓ 历史回溯的导航态（null = 未进入导航，输入框即实时草稿）。
-  const historyNavRef = useRef<typeof INITIAL_NAV_STATE>(INITIAL_NAV_STATE);
   const activeRun = useConversationRun(conversationId);
   // BLOCK-394 B-14 — 重连次数从既有 statusMessage 文案派生（与 store 同源，不建第二真相）。
   const reconnectAttempt = useMemo(() => {
@@ -424,45 +291,18 @@ export function SimpleChat({
   // UI-305 P0.3 — 模型菜单 + 访问档位菜单状态簇（原 322-330 useState/派生 +
   // 1322-1371 分组与 selectModel）整簇抽入 useModelAccessMenus，簇内 hook 相对
   // 顺序保持原样、零行为变化；调用点在 useAiSettings 解构之后。
-  const {
-    modelMenuOpen,
-    setModelMenuOpen,
-    setModelSupplierKey,
-    accessMenuOpen,
-    setAccessMenuOpen,
-    accessMode,
-    setAccessMode,
-    accessModeLocked,
-    planMode,
-    prePlanAccessModeRef,
-    accessModeLabel,
-    modelGroups,
-    activeSupplierGroup,
-    selectedSupplierGroup,
-    catalogSummary,
-    preferredPresetForSupplier,
-    selectModel,
-  } = useModelAccessMenus({
+  const modelAccess = useModelAccessMenus({
     modelPresets,
     activeModelId,
     setActiveModelId,
     catalog: modelCatalog,
     lockedAccessMode,
   });
+  const { accessMode, planMode, setModelMenuOpen, setAccessMode, prePlanAccessModeRef } = modelAccess;
 
   // BLOCK-92 Wave A-3 — 焦点管理簇外迁（挂载聚焦 + 窗口获焦/可打印击键兜底，
   // 仅 copilotAsk 拥有者执行；见 ./SimpleChat/hooks/useComposerFocus.ts）。
-  useComposerFocus({ taRef, ownsCopilotAsk, accessMenuOpen, modelMenuOpen });
-
-  // BLOCK-343 P3 — 外部图片进附件区（渲染回验快照等；仅 copilotAsk 拥有者订阅，多实例不重复收）。
-  const attachmentsCountRef = useRef(0);
-  useEffect(() => { attachmentsCountRef.current = attachments.length; }, [attachments]);
-  useEffect(() => {
-    if (!ownsCopilotAsk) return undefined;
-    return subscribePetriEvent(petriEvents.composerAttachImage, (detail) => {
-      addExternalImage(setAttachments, detail, attachmentsCountRef.current);
-    });
-  }, [ownsCopilotAsk, setAttachments]);
+  useComposerFocus({ taRef, ownsCopilotAsk, accessMenuOpen: modelAccess.accessMenuOpen, modelMenuOpen: modelAccess.modelMenuOpen });
 
   // 能力位门控（D3 双保险①的 UI 侧）：仅当当前渠道声明 reasoning 才渲染档位控件，
   // 避免对不支持的渠道出现「假开关」。后端仍会二次门控。
@@ -496,15 +336,7 @@ export function SimpleChat({
   // UI-305 P0.2 — summary retry 状态簇（原 297-303 的 5 个 useState +
   // retrySummary useCallback + UX1H 冷却 tick effect）整簇抽入 useSummaryRetry，
   // 簇内 hook 相对顺序保持原样、零行为变化；调用点在全部依赖声明之后。
-  const {
-    retrySummary,
-    summaryRetryState,
-    summaryRetryErrors,
-    summaryRetryAttempts,
-    summaryRetryCooldownUntil,
-    MAX_SUMMARY_RETRIES,
-    retryTick,
-  } = useSummaryRetry({
+  const summaryRetry = useSummaryRetry({
     conversationId,
     projectId,
     activeModel,
@@ -516,7 +348,8 @@ export function SimpleChat({
   // BLOCK-154 波次 3 — 冷却计时采样：retryTick 变化时刷新采样点，行组件以
   // cooldownNow 计算「冷却中 Ns」。tick 调度点（minUntil）不变，标签刷新精度等价；
   // 四个 retry record 的身份不因 tick 变化，行 memo 不被冷却期 tick 击穿。
-  const cooldownNow = useMemo(() => Date.now(), [retryTick]);
+  const { retryTick } = summaryRetry;
+  const cooldownNow = useMemo(() => new Date().getTime(), [retryTick]);
 
   // Error formatter hook for user-friendly error display
   const { formatError, getTechnicalDetails } = useErrorFormatter();
@@ -549,43 +382,6 @@ export function SimpleChat({
     // explicit petri artifact URIs still carry and verify their own job ID.
     setSettledContext({ projectId });
   }, [loading, projectId]);
-
-  // BLOCK-22 P4.5: line/column forwarding note.
-  // FileReferenceClickDetail currently carries no line/column — we default to 1.
-  // Future enhancement: extract from the raw URI if it contains a line anchor (e.g. /path#L10).
-  const handleFileReferenceClick = useCallback((detail: FileReferenceClickDetail) => {
-    const resolved = detail.resolved;
-    if (!resolved || resolved.projectId !== projectId) return;
-    if (resolved.kind === 'artifact') {
-      dispatchPetriEvent(petriEvents.projectOpenArtifact, {
-        jobId: resolved.jobId,
-        artifactName: resolved.artifactName,
-        projectId,
-      });
-      return;
-    }
-    dispatchPetriEvent(petriEvents.projectOpenWorkspaceFile, {
-      projectId,
-      relativePath: resolved.relativePath,
-      name: resolved.name,
-      openWithSystemApp: shouldOpenWithSystemApp(resolved.name || resolved.relativePath),
-      // BLOCK-22 P4.5: default line/column — future: parse from raw URI anchor
-      line: 1,
-      column: 0,
-    });
-  }, [projectId]);
-
-  const copyMessage = useCallback(async (messageKey: string, content: string) => {
-    try {
-      await navigator.clipboard.writeText(content);
-      setCopiedMessageKey(messageKey);
-      window.setTimeout(() => {
-        setCopiedMessageKey((current) => current === messageKey ? null : current);
-      }, 1500);
-    } catch {
-      // Clipboard may be unavailable in an embedded or non-secure preview.
-    }
-  }, []);
 
   // UI-305 P0.4 — 会话恢复/对账簇（原 609-668 三个 effect：消息重载、
   // 隐藏期完结对账、T82 resumable 重连）整簇抽入 useConversationResume，
@@ -621,9 +417,9 @@ export function SimpleChat({
   // BLOCK-154 波次 3 — WeakMap 身份缓存：displayMessages 数组每个流式 tick 重建
   // （尾消息替换/推送致新数组），本 map 随之重建；历史消息对象引用恒定，WeakMap
   // 命中即复用原分段数组——行 memo 的 segments prop 身份稳定，未变行零重算零重渲染。
-  const timelineSegmentsCacheRef = useRef(new WeakMap<SimpleMessage, ConversationSegment[]>());
+  const [timelineSegmentsCache] = useState(() => new WeakMap<SimpleMessage, ConversationSegment[]>());
   const timelineSegmentsByMessage = useMemo(() => {
-    const segmentsCache = timelineSegmentsCacheRef.current;
+    const segmentsCache = timelineSegmentsCache;
     const map = new Map<string, ConversationSegment[]>();
     displayMessages.forEach((message, index) => {
       if (message.role !== 'assistant') return;
@@ -641,7 +437,7 @@ export function SimpleChat({
       map.set(message.id ?? `idx:${index}`, messageSegments);
     });
     return map;
-  }, [displayMessages]);
+  }, [displayMessages, timelineSegmentsCache]);
   const standaloneDurableLoop = durableLoop.loop && !displayMessages.some((message) => message.loop)
     ? durableLoop.loop
     : null;
@@ -689,51 +485,58 @@ export function SimpleChat({
     });
   }, [conversationId]);
 
-  // UI-262 — 左缘用户消息导航条（构建逻辑外迁至 ./SimpleChat/displayMessages.ts）。
-  const railItems = useMemo(() => buildRailItems(displayMessages), [displayMessages]);
+  // 消息区外围动作/派生（rail、话题分隔、复制、取消工具、文件引用跳转）外迁。
+  const messageChrome = useMessageChrome({
+    projectId,
+    conversationId,
+    conversationList,
+    displayMessages,
+    liveTopicShift,
+    scrollRef,
+  });
 
-  // BLOCK-95 A4 — 话题小节分隔位置：转移时刻之后的第一条 user 消息。仅持久化
-  // 消息（有 id）参与判断——run 投影的临时 user 消息 ts 是发送时刻，晚于检测
-  // 完成时刻，会被误标；index 以 displayMessages 计，与渲染 map 直接对齐。
-  const activeConversationMeta = conversationList.find((c) => c.id === conversationId);
-  const topicShiftAt = liveTopicShift?.at || activeConversationMeta?.last_topic_shift_at || null;
-  const topicShiftReason = liveTopicShift?.reason || activeConversationMeta?.last_topic_shift_reason || '';
-  const topicShiftIndex = useMemo(() => {
-    if (!topicShiftAt) return -1;
-    const atMs = Date.parse(topicShiftAt);
-    if (Number.isNaN(atMs)) return -1;
-    return displayMessages.findIndex(
-      (m) => m.role === 'user' && m.id && m.ts && Date.parse(m.ts) >= atMs
-    );
-  }, [displayMessages, topicShiftAt]);
+  // 斜杠命令状态/键盘/执行簇外迁。
+  const slash = useSlashComposer({
+    projectId,
+    conversationId,
+    input,
+    setInput,
+    taRef,
+    historyNavRef,
+    resizeTextarea,
+    displayMessages,
+    setMessages,
+    setQueuedPrompts,
+    onConversationChange,
+    setModelMenuOpen,
+    scheduleComposerOpen: scheduleComposer.open,
+    composerContext,
+    setSteerNotice,
+  });
 
-  const handleRailJump = useCallback((index: number) => {
-    const container = scrollRef.current;
-    if (!container) return;
-    const nodes = container.querySelectorAll<HTMLElement>('.sc-msg-user');
-    nodes[index]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, []);
+  // 附件状态/拖放/粘贴/预览/上传簇外迁；行级消息动作复用附件提示条。
+  const attachments = useComposerAttachments({
+    projectId,
+    conversationId,
+    ownsCopilotAsk,
+    composerContext,
+  });
+  const messageActions = useMessageActions({
+    conversationId,
+    projectId,
+    addItem: composerContext.addItem,
+    onNotice: attachments.setAttachmentNotice,
+    insertComposerText: setInput,
+  });
 
-  const inputLength = input.trim().length;
-  const composerWidth = Math.min(980, Math.max(720, 720 + Math.sqrt(inputLength) * 42));
-
-  // Auto-resize textarea height. Width is handled by the composer CSS var.
-  const resizeTextarea = useCallback((ta: HTMLTextAreaElement | null) => {
-    if (!ta) return;
-    ta.style.height = 'auto';
-    const nextHeight = Math.min(Math.max(ta.scrollHeight, 52), 220);
-    ta.style.height = `${nextHeight}px`;
-  }, []);
-
-  useEffect(() => {
-    resizeTextarea(taRef.current);
-  }, [input, resizeTextarea]);
-
+  // 切会话载入草稿。BLOCK-511 S1.4 — 队列清空移入 usePromptQueue 的「仅会话/项目变化时」守卫。
+  // 注意：此 effect 同步 setInput，承载 react-hooks/set-state-in-effect 抑制（L0-6 台账），
+  // 必须保留在主文件，不随 composer 拆分外迁。
   useEffect(() => {
     setInput(loadConversationDraft(projectId, conversationId) || '');
     historyNavRef.current = INITIAL_NAV_STATE;
     // BLOCK-511 S1.4 — 队列清空移入 usePromptQueue 的「仅会话/项目变化时」守卫。
-  }, [conversationId, projectId]);
+  }, [conversationId, projectId, setInput, historyNavRef]);
 
   const onInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const value = e.target.value;
@@ -743,46 +546,8 @@ export function SimpleChat({
     resizeTextarea(e.target);
     // BLOCK-245 P4 — 光标处 `@` 触发（只在 token 边界触发，邮箱/路径不弹）
     mention.syncInput(value, e.target.selectionStart ?? value.length);
-
-    // Slash command detection
-    if (value.startsWith('/')) {
-      const query = value.slice(1);
-      setSlashQuery(query);
-      setSlashOpen(true);
-      setSlashFocusedIndex(0);
-      void fetchSlashEntries().then((entries) => setDynamicSlashEntries(entries));
-    } else {
-      setSlashOpen(false);
-      setSlashQuery('');
-    }
+    slash.syncInput(value);
   };
-
-  // Drag/drop handlers（附件 + BLOCK-255 会话引用；逻辑在 hooks/useComposerDrop）
-  const { handleDragOver, handleDragLeave, handleDrop } = useComposerDrop({
-    conversationId,
-    addItem: composerContext.addItem,
-    setAttachments,
-    setIsDraggingOver,
-    existingCount: attachments.length,
-    onNotice: setAttachmentNotice,
-  });
-
-  const handlePaste = useCallback((e: React.ClipboardEvent) => {
-    const notice = onPaste(e, setAttachments);
-    if (notice) setAttachmentNotice(notice);
-  }, []);
-
-  const removeAttachment = useCallback((id: string) => {
-    removeAttachmentById(id, setAttachments);
-  }, []);
-
-  const openPreview = useCallback((attachment: AttachmentFile) => {
-    openImagePreview(attachment, setPreviewImage);
-  }, []);
-
-  const closePreview = useCallback(() => {
-    closeImagePreview(setPreviewImage);
-  }, []);
 
   // BLOCK-9.2 PHASE 4: extracted the 5 stream-related callbacks
   // (send / stop / regenerate / queue / runInBackground) plus the
@@ -870,7 +635,6 @@ export function SimpleChat({
 
   // BLOCK-171 CP-4 — steer 状态持续可见：state 移到 hook 后声明（effect 依赖
   // 可读 streaming）。流式期间不自动消退；run 结束 4s 后消退。
-  const [steerNotice, setSteerNotice] = useState<string | null>(null);
   useEffect(() => {
     if (!steerNotice) return undefined;
     if (streaming) return undefined;
@@ -880,18 +644,7 @@ export function SimpleChat({
 
   // BLOCK-171 CP-2 确认通道卡簇（状态/派生/批准拒绝上送）——W5b 第一刀（BLOCK-414）
   // 平移至 SimpleChat/hooks/useGuardAck.ts（逻辑逐行保持，仅容器变更）。
-  const {
-    pendingGuardAck,
-    guardAckBusy,
-    guardAckNotice,
-    ackedGuardKeys,
-    guardExplainBusy,
-    modelExplanation,
-    explainNotice,
-    handleGuardAck,
-    handleGuardDismiss,
-    handleGuardExplain,
-  } = useGuardAck(conversationId, activeRun);
+  const guardAck = useGuardAck(conversationId, activeRun);
 
   // BLOCK-244 Q1-REM — 审批控制面收尾簇（完全访问确认/结构化提问/编辑重发 checkpoint）。
   const approvalSurfaces = useApprovalSurfaces({ conversationId, projectId, activeRun, messages, setMessages, setInput, taRef, streaming, setAccessMode });
@@ -901,59 +654,28 @@ export function SimpleChat({
   // 边界计算抽为纯函数（SimpleChat/activeRunWindow.ts），便于契约测试。
   const activeRunStartIndex = resolveActiveRunStartIndex(displayMessages, streaming);
 
-  // BLOCK-171 CP-4 — 排队追问可见可撤（当前会话的 queued 条目，带位次）。
-  // BLOCK-178 P1 — 管理操作锚点改稳定 id；撤回=回填输入框编辑重发。
-  const visibleQueuedPrompts = queuedPrompts.filter((q) => q.conversationId === conversationId);
-  const handleWithdrawQueued = useCallback((id: string) => {
-    const result = withdrawQueued(id);
-    if (result.ok && result.text) {
-      setInput(result.text);
-      if (taRef.current) {
-        taRef.current.focus();
-        const len = result.text.length;
-        taRef.current.setSelectionRange(len, len);
-      }
-    }
-  }, [withdrawQueued]);
-  const handleSendNowQueued = useCallback((id: string) => {
-    sendNowQueued(id);
-  }, [sendNowQueued]);
-  const handleMoveQueued = useCallback((id: string, dir: -1 | 1) => {
-    moveQueued(id, dir);
-  }, [moveQueued]);
-  // UI-620 — 逐条插话：运行中把该排队消息交给当前任务下一安全边界；
-  // 失败保留在队列并诚实提示（不再有全局投递开关）。
-  const [steeringQueuedId, setSteeringQueuedId] = useState<string | null>(null);
-  const handleSteerQueued = useCallback(async (id: string) => {
-    if (steeringQueuedId) return;
-    setSteeringQueuedId(id);
-    const result = await steerQueuedPrompt(id);
-    setSteeringQueuedId(null);
-    if (!result.ok) setSteerNotice('插话未受理：' + (result.error || '未知原因') + '（消息继续排队）');
-  }, [steerQueuedPrompt, steeringQueuedId]);
-
-  // BLOCK-178 P0 — 用户消息「编辑」：回退到该消息之前 + 文本回填输入框（重发即新轮）。
-  // BLOCK-244 — checkpoint 回退选择在 useApprovalSurfaces（仅历史消息可编辑）。
-
-  // BLOCK-171 CP-1 — 运行簇取消：POST tool-cancel（后端注册表精确 abort + tool_cancel
-  // 事件留痕）。标识稳定（taskId 经 snapshot 读，不入依赖）→ 不破坏行级 memo。
-  const handleCancelTools = useCallback((callIds: string[]) => {
-    if (!conversationId || callIds.length === 0) return;
-    const runTaskId = getConversationRunSnapshot(conversationId)?.taskId;
-    if (!runTaskId) return;
-    for (const callId of callIds) {
-      void fetch(getPlatformApiPrefix() + '/ai/agent/task/' + encodeURIComponent(runTaskId) + '/tool-cancel', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(getToken() ? { Authorization: 'Bearer ' + getToken() } : {}),
-        },
-        body: JSON.stringify({ callId }),
-      }).catch(() => {
-        // 取消请求失败不阻塞界面（run 仍受 Stop/轮边界收尾兜底）
-      });
-    }
-  }, [conversationId]);
+  // 发送/排队/插话/GenUI 追问与队列动作簇外迁。
+  const sendApi = useComposerSend({
+    projectId,
+    conversationId,
+    attachments,
+    composerContext,
+    send,
+    streaming,
+    steerText,
+    queuedPrompts,
+    setQueuedPrompts,
+    setInput,
+    taRef,
+    historyNavRef,
+    atBottomRef,
+    setShowJumpToBottom,
+    setSteerNotice,
+    withdrawQueued,
+    sendNowQueued,
+    moveQueued,
+    steerQueuedPrompt,
+  });
 
   // BLOCK-92 Wave A-3 — 审批流状态簇外迁（参数草稿同步/harness 修复/自动批准门，
   // 见 ./SimpleChat/hooks/useApprovalFlow.ts）+ 计划批准状态簇外迁（BLOCK-55，
@@ -987,95 +709,7 @@ export function SimpleChat({
     prePlanAccessModeRef,
   });
 
-  // BLOCK-52 P1（选中即引用）：带引用块的发送包装——发送前把引用块渲染进
-  // 消息正文，接受成功后清空引用块；被守卫拦截（空文本 / 运行中）时保留待重试。
-  // BLOCK-52 P2：图片引用卡同管道——artifact 元数据合成进正文，成功后一并清空。
-  // BLOCK-178 P2 — prompt 历史跨会话持久化（按项目隔离；去重连续项，上限 50）。
-  const appendPromptHistory = useCallback((text: string) => {
-    try {
-      const key = `petri:prompt-history:v1:${projectId || 'global'}`;
-      const raw = localStorage.getItem(key);
-      const list: string[] = raw ? (JSON.parse(raw) as string[]) : [];
-      if (list[list.length - 1] !== text) list.push(text);
-      localStorage.setItem(key, JSON.stringify(list.slice(-50)));
-    } catch { /* 存储不可用=会话内历史兜底 */ }
-  }, [projectId]);
-  const loadPromptHistory = useCallback((): string[] => {
-    try {
-      const key = `petri:prompt-history:v1:${projectId || 'global'}`;
-      const raw = localStorage.getItem(key);
-      return raw ? (JSON.parse(raw) as string[]).slice().reverse() : [];
-    } catch { return []; }
-  }, [projectId]);
-
-  const sendWithRefs = useCallback(async (text: string): Promise<boolean> => {
-    // BLOCK-91 — 附件真实接入：发送前上传到工作区 .chat-attachments/，
-    // 引用行由上下文单列表尾追（模型按路径读取）。无项目（欢迎页）
-    // 诚实报错——不再静默丢弃附件。
-    const uploadedRefs: UploadedAttachmentRef[] = [];
-    if (attachments.length > 0) {
-      if (!projectId) {
-        setAttachmentNotice('附件需在项目工作区中使用；请先选择项目再发送附件');
-        return false;
-      }
-      try {
-        for (const att of attachments) {
-          uploadedRefs.push(await uploadAttachment(projectId, att));
-        }
-      } catch (error) {
-        setAttachmentNotice((error as Error).message || '附件上传失败');
-        return false;
-      }
-    }
-    const composed = composerContext.composeForSend(text, uploadedRefs);
-    // A3 — 用户主动发送 = 回到底部意图，恢复自动跟随。
-    atBottomRef.current = true;
-    setShowJumpToBottom(false);
-    const ok = await send(composed);
-    if (ok) {
-      appendPromptHistory(composed);
-      composerContext.clearAll();
-      if (attachments.length > 0) {
-        for (const att of attachments) {
-          if (att.previewUrl && !att.dataUrl) URL.revokeObjectURL(att.previewUrl);
-        }
-        setAttachments([]);
-        setAttachmentNotice(null);
-      }
-    }
-    return ok;
-  }, [send, attachments, projectId, appendPromptHistory, composerContext.composeForSend, composerContext.clearAll]);
-
-  // BLOCK-166 P2 — Gen UI follow-up 追问（规格 §8）：判定走 followUp.ts 纯函数
-  // （只读/过期/非当前会话明确拒绝），确认框标题=卡片给定的 title（≤250）；
-  // 通过后写入现有输入绑定的发送路径——非流式直接发，流式走既有排队（BLOCK-52），
-  // 与 Enter 路径完全同构；状态变化绝不自动开启新模型轮次，follow-up 是唯一显式入口。
-  const handleGenUiFollowUp = useCallback((request: GenUiFollowUpRequest): Promise<GenUiFollowUpResult> => {
-    const verdict = resolveGenUiFollowUp({
-      request,
-      currentConversationId: conversationId,
-      inputAvailable: Boolean(taRef.current),
-    });
-    if (!verdict.ok) return Promise.resolve({ ok: false, reason: verdict.reason });
-    const prompt = verdict.prompt ?? '';
-    const confirmed = window.confirm(`${verdict.title}\n\n${prompt.length > 500 ? `${prompt.slice(0, 500)}…` : prompt}`);
-    if (!confirmed) return Promise.resolve({ ok: false, reason: '已取消' });
-    if (streaming) {
-      const queuedWithRefs = composerContext.composeSelectionsOnly(prompt);
-      const enqueued = enqueueQueuedPrompt(queuedPrompts, queuedWithRefs, conversationId ?? '');
-      if (!enqueued.ok) { showQueueOverflow(); return Promise.resolve({ ok: false, reason: '队列已满（上限 20）' }); }
-      setQueuedPrompts(enqueued.next);
-      setInput('');
-      historyNavRef.current = INITIAL_NAV_STATE;
-      clearConversationDraft(projectId, conversationId);
-      if (taRef.current) taRef.current.style.height = 'auto';
-      composerContext.clearSelections();
-    } else {
-      void sendWithRefs(prompt);
-    }
-    return Promise.resolve({ ok: true });
-  }, [conversationId, projectId, streaming, sendWithRefs, composerContext.composeSelectionsOnly, composerContext.clearSelections]);
-
+  // 发送/引用组装/附件上传/GenUI follow-up/prompt 历史已迁至 useComposerSend。
   // BLOCK-68 / UI-317 —— 「刷新文件链接」入口删除后改自动化（hook 外迁可单测）：
   // 订阅 agent 写档/数据导入信号，debounce 后清解析缓存并 bump resolveNonce。
   useAutoFileReferenceRefresh(() => setResolveNonce((value) => value + 1));
@@ -1088,50 +722,11 @@ export function SimpleChat({
     refreshConversations,
     onConversationChange,
   });
-  const tokenBudgetState = useTokenBudgetState(), tokenBudget = tokenBudgetState.budget; // item99/0C: 缓存 active run 上下文窗口做待机分母
-
-  // UI-523 — composer 运行计量条数据：最近一次调用实测（事件）+ 本会话累计（只读聚合）。
-  // 运行结束（status 变化）强制刷一次会话累计；运行中由事件 2s 节流刷新。
-  const runUsage = useRunUsage(conversationId);
-  const conversationUsage = useConversationUsage(conversationId, activeRun?.status ?? null);
-  const runSteps = activeRun ? activeRun.toolActivities.length : null;
-  const runRounds = activeRun ? (activeRun.iteration ?? activeRun.loop?.iterations.length ?? null) : null;
-
   const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     // BLOCK-245 P4 — `@` 菜单优先消费方向键/回车/Esc（展开时正文不接收这些键）
     if (mention.handleKeyDown(e)) return;
-    // Handle slash command navigation
-    if (slashOpen) {
-      if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        setSlashFocusedIndex((prev) => Math.max(0, prev - 1));
-        return;
-      }
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        setSlashFocusedIndex((prev) => Math.min(filteredCommands.length - 1, prev + 1));
-        return;
-      }
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        const cmd = filteredCommands[slashFocusedIndex];
-        if (cmd) executeSlashCommand(cmd.id);
-        return;
-      }
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        setSlashOpen(false);
-        setSlashQuery('');
-        return;
-      }
-      // If user types something other than part of query (like space after /), close panel
-      if (e.key === ' ' && input === '/') {
-        e.preventDefault();
-        setSlashOpen(false);
-        setSlashQuery('');
-        return;
-      }
-    }
+    // Slash command navigation (state/key handling lives in useSlashComposer)
+    if (slash.handleKeyDown(e)) return;
 
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       const direction = e.key === 'ArrowUp' ? 'up' : 'down';
@@ -1143,7 +738,7 @@ export function SimpleChat({
         .filter((c) => c.trim() !== '')
         .reverse();
       const seen = new Set(inConversation);
-      const history = [...inConversation, ...loadPromptHistory().filter((h) => !seen.has(h))];
+      const history = [...inConversation, ...sendApi.loadPromptHistory().filter((h) => !seen.has(h))];
       const { state, value } = stepHistoryNavigation(
         history,
         historyNavRef.current,
@@ -1162,166 +757,9 @@ export function SimpleChat({
       const trimmed = input.trim();
       if (!trimmed) return;
       // UI-620 — 运行中 Enter=进消息排队；Ctrl/Alt+Enter=直接插话（Qoder chatQueue 同义）。
-      void submitComposer(trimmed, { steer: e.ctrlKey || e.altKey });
+      void sendApi.submitComposer(trimmed, { steer: e.ctrlKey || e.altKey });
     }
   };
-
-  // UI-620 — 统一提交路由：空闲直发；运行中默认进消息排队（Qoder chatQueue 形态），
-  // Ctrl/Alt+Enter（或发送键带修饰键）= 直接插话：task/:id/steer 在下一个安全边界注入。
-  // 插话被拒（非运行/网络）时回退为普通排队并诚实提示；入队即不可撤语义不变。
-  const submitComposer = useCallback(async (rawText: string, opts?: { steer?: boolean }) => {
-    const trimmed = rawText.trim();
-    if (!trimmed) return;
-    if (!streaming) {
-      await sendWithRefs(trimmed);
-      return;
-    }
-    const composed = composerContext.composeSelectionsOnly(trimmed);
-    if (opts?.steer) {
-      const result = await steerText(composed);
-      if (result.ok) {
-        setInput('');
-        historyNavRef.current = INITIAL_NAV_STATE;
-        clearConversationDraft(projectId, conversationId);
-        if (taRef.current) taRef.current.style.height = 'auto';
-        composerContext.clearSelections();
-        return;
-      }
-      setSteerNotice('插话未受理，已转入消息排队（收尾后自动发送）');
-    }
-    const enqueued = enqueueQueuedPrompt(queuedPrompts, composed, conversationId);
-    if (!enqueued.ok) { showQueueOverflow(); return; }
-    setQueuedPrompts(enqueued.next);
-    setInput('');
-    historyNavRef.current = INITIAL_NAV_STATE;
-    clearConversationDraft(projectId, conversationId);
-    if (taRef.current) taRef.current.style.height = 'auto';
-    composerContext.clearSelections();
-  }, [
-    conversationId,
-    projectId,
-    queuedPrompts,
-    steerText,
-    sendWithRefs,
-    showQueueOverflow,
-    streaming,
-    composerContext.composeSelectionsOnly,
-    composerContext.clearSelections,
-  ]);
-
-  // BLOCK-28.8 — 排队/停止按钮曾按用户裁决移除；BLOCK-171 CP-1/CP-4 经用户
-  // 整波授权恢复（Stop 键随 streaming 条件渲染、排队 chips 可见可撤），
-  // stop/queue 能力仍以 useChatStream 为单一实现源。
-
-  // Create new conversation
-  const newConversation = useCallback(() => {
-    onConversationChange(null);
-    setMessages([]);
-    setQueuedPrompts([]);
-  }, [onConversationChange]);
-
-  const executeSlashCommand = useCallback((commandId: string) => {
-    switch (classifySlashCommand(commandId)) {
-      case 'new-conversation':
-        void newConversation();
-        break;
-      case 'clear-conversation':
-        setMessages([]);
-        clearConversationDraft(projectId, conversationId);
-        break;
-      case 'toggle-model-menu':
-        setModelMenuOpen((current) => current ? null : 'model');
-        break;
-      case 'export-markdown': {
-        const markdown = displayMessages
-          .map((m) => `### ${m.role === 'user' ? '用户' : 'AI'}\n\n${m.content}\n`)
-          .join('\n---\n\n');
-        const blob = new Blob([`# 对话导出\n\n> 导出时间: ${new Date().toLocaleString()}\n\n---\n\n${markdown}`], { type: 'text/markdown' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `conversation-${Date.now()}.md`;
-        a.click();
-        URL.revokeObjectURL(url);
-        break;
-      }
-      case 'compact-context':
-        if (!conversationId) {
-          setSteerNotice('压缩上下文：当前无会话');
-          break;
-        }
-        setSteerNotice('正在压缩上下文（生成摘要中）…');
-        void runCompactSlash(conversationId).then(setSteerNotice);
-        break;
-      case 'schedule-task':
-        scheduleComposer.open(input);
-        break;
-      case 'dismiss-slash':
-        setSlashQuery('');
-        break;
-    }
-    // BLOCK-160 W2 P3（KNW-3）— 执行意图条目。BLOCK-284（C-29 chip v2）：skill 条目
-    // 走结构化 chip（buildSkillItem → composerContext，与 @ 菜单同源同形）；template
-    // 条目保持文本模板注入（v1 预裁决不变）。
-    if (commandId.startsWith('skill:')) {
-      const id = commandId.slice('skill:'.length);
-      const entry = combinedSlashEntries.find((e) => e.id === commandId);
-      composerContext.addItem(buildSkillItem({ id, label: entry?.label, description: entry?.description }));
-      setSlashOpen(false);
-      setSlashQuery('');
-      historyNavRef.current = INITIAL_NAV_STATE;
-      return;
-    }
-    if (commandId.startsWith('template:')) {
-      const id = commandId.slice('template:'.length);
-      const template = slashIntentTemplate({ kind: 'template', id, label: '', description: '' });
-      setInput(template);
-      saveConversationDraft(projectId, conversationId, template);
-      setSlashOpen(false);
-      setSlashQuery('');
-      historyNavRef.current = INITIAL_NAV_STATE;
-      requestAnimationFrame(() => {
-        if (taRef.current) {
-          taRef.current.focus();
-          taRef.current.setSelectionRange(template.length, template.length);
-          resizeTextarea(taRef.current);
-        }
-      });
-      return;
-    }
-    // Close panel and clear input
-    setSlashOpen(false);
-    setSlashQuery('');
-    setInput('');
-    historyNavRef.current = INITIAL_NAV_STATE;
-    clearConversationDraft(projectId, conversationId);
-    if (taRef.current) taRef.current.style.height = 'auto';
-  }, [newConversation, projectId, conversationId, displayMessages, resizeTextarea, scheduleComposer.open]);
-
-  // Close slash panel on outside click
-  useEffect(() => {
-    if (!slashOpen) return;
-    const handleClickOutside = (e: MouseEvent) => {
-      if (slashPanelRef.current && !slashPanelRef.current.contains(e.target as Node)) {
-        setSlashOpen(false);
-        setSlashQuery('');
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [slashOpen]);
-
-  // Handle example prompt selection
-  const handleInsertComposerText = useCallback((prompt: string) => {
-    setInput(prompt);
-    saveConversationDraft(projectId, conversationId, prompt);
-    taRef.current?.focus();
-  }, [projectId, conversationId]);
-
-  // 2026-09-18 历史残留清理 — 领域感知示例卡（通用卡兜底 + 已装领域包动态追加）
-  const examplePrompts = useDomainExamplePrompts();
-
-  const examplePromptsToShow = displayMessages.length === 0 ? examplePrompts : [];
 
   return (
     <div className={`sc-outer${composerOnly ? ' sc-outer-composer-only' : ''}`} data-rail-body>
@@ -1331,540 +769,141 @@ export function SimpleChat({
             {reconnectPhase !== 'hidden' && (
               <StreamReconnectBanner statusMessage={activeRun?.statusMessage} attempt={reconnectAttempt} />
             )}
-          {older.loadingMore && <div className="sc-loading-older">加载更早消息…</div>}
-          {/* BLOCK-95 B2/A5 — 压缩诚实可见（抽件：CompactionNotice） */}
-          {compaction && !composerOnly && displayMessages.length > 0 && (
-            <CompactionNotice coversCount={compaction.coversCount} sourceTokens={compaction.sourceTokens} summary={compaction.summary} />
-          )}
-          {loading && <div className="sc-loading">加载会话…</div>}
-          {!loading && displayMessages.length === 0 && (
-            <div className="sc-empty">
-              <div className="sc-empty-icon">
-                <Icon name="message-circle" size={32} />
-              </div>
-              <p>开始新的对话</p>
-              <span>在下方输入框中提问</span>
-              {examplePromptsToShow.length > 0 && (
-                <ExamplePrompts prompts={examplePromptsToShow} onSelect={handleInsertComposerText} />
-              )}
-            </div>
-          )}
-          {/* BLOCK-154 波次 3 — 行渲染走 memo 化 SimpleChatMessageRow：历史消息对象
-              引用恒定（派生链 slice+尾替换）+ 回调/记录身份稳定 → 流式 tick 只重渲染
-              实际变化的行；topicShift 分隔与行 DOM 结构逐行保留在行组件内。 */}
-          {displayMessages.map((m, i) => {
-            const key = m.ts ? `${m.role}-${m.ts}-${i}` : `${m.role}-${i}`;
-            return (
-              <TurnBoundary key={key} resetKey={key}>
-                <SimpleChatMessageRow
-                  {...messageActions.rowProps(key)}
-                  m={m}
-                  messageKey={key}
-                  isTopicShiftStart={i === topicShiftIndex}
-                  topicShiftReason={topicShiftReason}
-                  activeRun={activeRunStartIndex >= 0 && i > activeRunStartIndex}
-                  segments={timelineSegmentsByMessage.get(m.id ?? `idx:${i}`) ?? EMPTY_ROW_SEGMENTS}
-                  streaming={streaming}
-                  onCancelTools={handleCancelTools}
-                  settledContext={settledContext}
-                  resolveNonce={resolveNonce}
-                  extraRenderersFlag={extraRenderersFlag}
-                  conversationId={conversationId}
-                  projectId={projectId}
-                  copiedMessageKey={copiedMessageKey}
-                  forkingAtIndex={forkingAtIndex}
-                  forkAbsoluteIndex={older.windowOffset + i}
-                  summaryRetryState={summaryRetryState}
-                  summaryRetryErrors={summaryRetryErrors}
-                  summaryRetryAttempts={summaryRetryAttempts}
-                  summaryRetryCooldownUntil={summaryRetryCooldownUntil}
-                  cooldownNow={cooldownNow}
-                  maxSummaryRetries={MAX_SUMMARY_RETRIES}
-                  formatError={formatError}
-                  getTechnicalDetails={getTechnicalDetails}
-                  onFileReferenceClick={handleFileReferenceClick}
-                  onCopyMessage={copyMessage}
-                  onRegenerate={regenerate}
-                  onEditUserMessage={m.role === 'user' && !m.pending && i < messages.length && !streaming ? approvalSurfaces.handleEditUserMessage : undefined}
-                  onForkAt={handleForkAt}
-                  onRetrySummary={retrySummary}
-                  onGenUiFollowUp={handleGenUiFollowUp}
-                  />
-              </TurnBoundary>
-            );
-          })}
-          {/* UI-712 — ZCode 形态底部运行反馈：运行期常驻「工作中 · 已运行 N 秒」，
-              正文与过程折叠仍由既有行组件负责，卸载即停表。 */}
-          <ChatWorkingStatus running={streaming} startedAt={activeRun?.startedAt} />
-          {standaloneDurableLoop && (
-            <div className="sc-msg sc-msg-assistant" aria-label="历史任务循环">
-              <div className="sc-msg-avatar">
-                <Icon name="cpu" size={16} />
-              </div>
-              <div className="sc-msg-body">
-                <LoopStatusPanel loop={standaloneDurableLoop} pending={false} />
-              </div>
-            </div>
-          )}
-          {/* BLOCK-345 P1 — 审批卡不再与 full 档互斥：控制类只在 full 档放行，full 档反而必须能看见确认卡 */}
-          {pendingApproval && (
-            <ApprovalCard
-              approval={pendingApproval}
-              repairState={approvalRepair}
-              onApprove={() => void approvePending()}
-              onReject={() => void rejectPending()}
-              busy={streaming}
-            />
-          )}
-        </div>
-
-        {/* BLOCK-55 P1/P3 — 计划批准卡 + 修订批准条（仅在有待批准内容时渲染） */}
-        {pendingPlan && (
-          <PlanApprovalCard
-            plan={pendingPlan}
-            busy={planCardBusy}
-            onApprove={(action, options) => void handlePlanApprove(action, options)}
-            onDismiss={() => setPendingPlan(null)} onOpenInTab={(planId) => dispatchPetriEvent(petriEvents.planSurfaceOpen, { planId })}
-          />
-        )}
-        {pendingRevision && !pendingPlan && (
-          <div className="sc-plan-revision-banner" role="status">
-            <Icon name="git-branch" size={14} />
-            <span className="sc-plan-revision-text">
-              计划「{pendingRevision.title}」有待批准修订案 #{pendingRevision.revNo}
-            </span>
-            <button
-              type="button"
-              className="sc-plan-approval-btn sc-plan-approval-btn-primary"
-              disabled={planCardBusy}
-              onClick={() => void handleRevisionApprove()}
-            >
-              批准修订
-            </button>
-          </div>
-        )}
-
-        {/* UI-386 — 聊天区子智能体聚合条退役：聚合/历史图标化进摘要卡「智能体」节，
-            实时状态由时间线内联卡 + 右栏「智能体」tab 承载 */}
-        <div
-          className="sc-input-area"
-          style={{ ['--sc-composer-width' as string]: `${composerWidth}px` }}
-        >
-          {/* BLOCK-95 A3 — 回到底部浮标：锚定输入区顶缘（bottom:100%），用户上翻且
-              距底 >600px 时出现，点击回底并恢复自动跟随 */}
-          {showJumpToBottom && !composerOnly && (
-            <button
-              type="button"
-              className="sc-jump-bottom"
-              onClick={() => scrollToBottom(true)}
-              aria-label="回到底部"
-            >
-              <Icon name="chevron-down" size={14} />
-              回到底部
-            </button>
-          )}
-          {/* Slash command panel（BLOCK-245 P4 平移为子模块，零行为变化） */}
-          <SlashCommandPanel
-            open={slashOpen}
-            query={slashQuery}
-            entries={filteredCommands}
-            focusedIndex={slashFocusedIndex}
-            panelRef={slashPanelRef}
-            listRef={slashListRef}
-            onFocusIndex={setSlashFocusedIndex}
-            onPick={executeSlashCommand}
-          />
-          {/* BLOCK-245 P4 — 统一 `@` 上下文菜单（按源分组 / 来源标签 / 上限 / 不可用原因） */}
-          {mention.open && (
-            <ContextMentionMenu sources={mention.sources} activeId={mention.activeId}
-              loading={mention.loading} onPick={mention.pick} onHover={mention.hover} />
-          )}
-          <div
-            ref={composerBarRef}
-            className={`sc-composer${isDraggingOver ? ' sc-composer-dragging' : ''}${slimComposer ? ' sc-composer-slim' : ''}`}
-            onDragOver={handleDragOver}
-            onDragLeave={handleDragLeave}
-            onDrop={handleDrop}
-            onPaste={handlePaste}
-          >
-            {/* BLOCK-91 — 附件守卫/失败提示 */}
-            {attachmentNotice && (
-              <div className="sc-attachment-notice" role="alert">{attachmentNotice}</div>
-            )}
-            {steerNotice && (
-              <div className="sc-attachment-notice" role="status">{steerNotice}</div>
-            )}
-            {/* BLOCK-244 — 完全访问确认 / checkpoint 回退 / 结构化提问卡 */}
-            <ApprovalSurfaces state={approvalSurfaces} />
-
-            {/* BLOCK-171 CP-2 — 动态防护确认卡（require-ack 用户可见面）；
-                BLOCK-180 — 审批资源面：requestId 级决策/command span 高亮/两步武装；
-                BLOCK-243 — 三变体/确定性解释/参数编辑/范围/计数 */}
-            {guardAckNotice && (
-              <div className="sc-attachment-notice" role="status" data-testid="guard-ack-notice">{guardAckNotice}</div>
-            )}
-            {pendingGuardAck && (
-              <GuardAckCard
-                key={pendingGuardAck.requestId || pendingGuardAck.guardKey}
-                toolName={pendingGuardAck.toolName}
-                guardKey={pendingGuardAck.guardKey}
-                message={pendingGuardAck.message}
-                busy={guardAckBusy}
-                requestId={pendingGuardAck.requestId}
-                command={pendingGuardAck.command}
-                spans={pendingGuardAck.spans}
-                armedGuardKeys={ackedGuardKeys}
-                variant={pendingGuardAck.variant}
-                explanation={pendingGuardAck.explanation}
-                intent={pendingGuardAck.intent}
-                source={pendingGuardAck.source}
-                argsPreview={pendingGuardAck.argsPreview}
-                inputEditable={pendingGuardAck.inputEditable}
-                pendingRequestCount={pendingGuardAck.pendingRequestCount}
-                duplicatePending={pendingGuardAck.duplicatePending}
-                mcpServerId={pendingGuardAck.mcpServerId}
-                canAlways={pendingGuardAck.canAlways}
-                guardExplainBusy={guardExplainBusy}
-                modelExplanation={modelExplanation}
-                explainNotice={explainNotice}
-                onExplain={pendingGuardAck.requestId ? handleGuardExplain : undefined}
-                onAck={handleGuardAck}
-                onDismiss={handleGuardDismiss}
-              />
-            )}
-            {/* UI-620 — 消息排队面板（Qoder chatQueue 形态）：每条排队消息自带
-                插话/编辑/移除；立即执行与排序收进行内「更多」。 */}
-            <QueuedMessagesPanel
-              prompts={visibleQueuedPrompts}
-              autoDrain={autoDrain}
-              overflow={queueOverflow}
+            <SimpleChatTimeline
+              olderLoadingMore={older.loadingMore}
+              compaction={compaction}
+              composerOnly={composerOnly}
+              loading={loading}
+              displayMessages={displayMessages}
+              messageActions={messageActions}
+              messages={messages}
+              topicShiftIndex={messageChrome.topicShiftIndex}
+              topicShiftReason={messageChrome.topicShiftReason}
+              activeRunStartIndex={activeRunStartIndex}
+              timelineSegmentsByMessage={timelineSegmentsByMessage}
               streaming={streaming}
-              steeringId={steeringQueuedId}
-              queueCap={QUEUE_CAP}
-              onPause={() => setAutoDrain(false)}
-              onResume={() => setAutoDrain(true)}
-              onSteer={(id) => void handleSteerQueued(id)}
-              onEdit={handleWithdrawQueued}
-              onRemove={removeQueuedById}
-              onSendNow={handleSendNowQueued}
-              onMove={handleMoveQueued}
-            />
-            {/* Attachments preview */}
-            {attachments.length > 0 && (
-              <div className="sc-attachments">
-                {attachments.map((att) => (
-                  <div key={att.id} className="sc-attachment">
-                    {att.previewUrl ? (
-                      <button
-                        type="button"
-                        className="sc-attachment-preview-btn"
-                        onClick={() => openPreview(att)}
-                        title={`预览 ${att.name}`}
-                        aria-label={`预览 ${att.name}`}
-                      >
-                        <img
-                          src={att.previewUrl}
-                          alt={att.name}
-                          className="sc-attachment-thumb"
-                          data-testid="composer-attachment-thumb"
-                        />
-                        <span className="sc-attachment-overlay">
-                          <Icon name="eye" size={16} />
-                        </span>
-                      </button>
-                    ) : (
-                      <div className="sc-attachment-file">
-                        <Icon name="file" size={20} />
-                      </div>
-                    )}
-                    {/* UI-477 加映（用户裁决「直接是个缩小的图就行」）：图片附件
-                        不再显示文件名（缩略图即语义）；非图片文件保留文件名。 */}
-                    {!att.previewUrl && (
-                      <span className="sc-attachment-name" title={att.name}>
-                        {att.name}
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      className="sc-attachment-remove"
-                      onClick={() => removeAttachment(att.id)}
-                      title="移除"
-                      aria-label="移除"
-                    >
-                      <Icon name="x" size={12} />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-            {/* BLOCK-52 P1/P2 → BLOCK-245 P2 — composer 上下文引用条
-                （选中文段 chips + 图片引用卡，随下一条消息发送） */}
-            <ComposerContextChips
-              selections={composerContext.selections}
-              images={composerContext.images}
-              others={composerContext.others}
-              onRemove={composerContext.removeItem}
-              notice={composerContext.notice}
-            />
-            <div className="sc-composer-body">
-              <textarea
-                ref={taRef}
-                className="sc-input"
-                data-testid="composer-input"
-                rows={1}
-                value={input}
-                placeholder={composerPlaceholder(compact)}
-                onChange={onInputChange}
-                onKeyDown={onKeyDown}
-              />
-              {!slimComposer && <PromptEnhanceControls prompt={input} hasProject={Boolean(projectId)} contextItems={composerContext.items} onApplyText={handleInsertComposerText} />}
-            </div>
-            <div className="sc-composer-bar">
-              <div className="sc-composer-left">
-                {/* BLOCK-60：死控件 + 已移除；刷新/I-O 收进 ⋯ 溢出菜单 */}
-                <div className="sc-access-picker">
-                  <button
-                    type="button"
-                    className="sc-access-btn"
-                    data-testid="access-mode-trigger"
-                    onClick={() => setAccessMenuOpen((value) => !value)}
-                    disabled={Boolean(lockedAccessMode)}
-                    title={lockedAccessMode
-                      ? '此面板仅聊天（只读档）：如需修改文件请回中栏输入'
-                      : '选择访问模式'}
-                  >
-                    <Icon name="shield" size={14} />
-                    <span>{accessModeLabel}</span>
-                    {!lockedAccessMode && <Icon name="chevron-down" size={12} />}
-                  </button>
-                  {accessMenuOpen && (
-                    <>
-                      <div className="sc-access-overlay" onClick={() => setAccessMenuOpen(false)} />
-                      <div className="sc-access-menu">
-                        {/* BLOCK-346 T3 — 锁定档须显式说明，不得点了没反应 */}
-                        {accessModeLocked && <div className="sc-access-locked-note" role="status" data-testid="access-locked-note">本窗口锁定为只读档（悬挂聊天面），档位切换不可用</div>}
-                        <button type="button" disabled={accessModeLocked}
-                          data-testid="access-option-full"
-                          className={`sc-access-option ${accessMode === 'full' ? 'sc-access-option-active' : ''}`}
-                          onClick={() => {
-                            approvalSurfaces.requestFullAccess();
-                            setAccessMenuOpen(false);
-                          }}
-                        >
-                          <span className="sc-access-option-title">完全访问</span>
-                          <span className="sc-access-option-sub">允许命令行、文件修改与工具调用</span>
-                        </button>
-                        <button type="button" disabled={accessModeLocked}
-                          data-testid="access-option-plan"
-                          className={`sc-access-option ${accessMode === 'plan' ? 'sc-access-option-active' : ''}`}
-                          onClick={() => {
-                            if (accessMode !== 'plan') prePlanAccessModeRef.current = accessMode;
-                            setAccessMode('plan');
-                            setAccessMenuOpen(false);
-                          }}
-                        >
-                          <span className="sc-access-option-title">计划模式</span>
-                          <span className="sc-access-option-sub">只读探索并起草计划，获批后再执行</span>
-                        </button>
-                      </div>
-                    </>
-                  )}
-                </div>
-                {/* BLOCK-69 / UI-318 — 知识空间大脑开关（独立 icon 开关，不挂已移除的 ⋯ 菜单） */}
-                <button
-                  type="button"
-                  className={`sc-knowledge-toggle${knowledgeSpace.enabled ? ' sc-knowledge-toggle-on' : ''}`}
-                  onClick={() => void knowledgeSpace.toggle()}
-                  disabled={knowledgeSpace.busy || !knowledgeSpace.embeddingAvailable}
-                  title={
-                    !knowledgeSpace.embeddingAvailable
-                      ? '知识空间不可用：请先在知识空间页绑定向量模型'
-                      : knowledgeSpace.enabled
-                        ? '知识空间已启用：对话自动检索知识库（点击关闭）'
-                        : '启用知识空间：对话自动检索知识库'
-                  }
-                  data-testid="knowledge-composer-toggle"
-                >
-                  <Icon name="brain" size={14} />
-                </button>
-              </div>
-              <div className="sc-composer-right">
-                {/* BLOCK-68 / UI-317 —— ⋯ 工具菜单整体移除：刷新文件链接改自动化
-                    （订阅 projectWorkspaceChanged），模型 I/O 迁右栏 tab；不预留空壳 */}
-                {/* UI-268 改造：后台进程指示器从独立浮条收入 composer 工具栏（图标+状态点，点击展开浮层） */}
-                <ToolActivityDock conversationId={conversationId} projectId={projectId} />
-                {/* UI-523 — 上下文预算环搬进卡片下方计量条右端（同一组件实例；
-                    UI-448 加映 v3 — slimComposer 悬挂面整条不渲染）。 */}
-                <div className="sc-model-picker-pair">
-                {/* BLOCK-266 并钮——供应商+模型合一：单钮开组合菜单（分组标题+全部模型平铺） */}
-                <ModelChip
-                  supplier={activeSupplierGroup?.supplier || activeModel?.label || ''}
-                  modelName={activeModel?.model || ''}
-                  autoModel={autoModel}
-                  autoPreview={autoPreview}
-                  onOpenModel={() => {
-                    setModelSupplierKey(selectedSupplierGroup?.key || null);
-                    setModelMenuOpen((current) => current === 'all' ? null : 'all');
-                  }}
-                />
-                  {/* UI-620 — 全局投递开关已移除：运行中发送默认进消息排队，
-                      每条排队消息在自己的行内选择「插话」或「立即执行」。 */}
-                  {autoDrain ? null : (
-                    <div className="sc-model-picker sc-model-picker-footer">
-                      <button
-                        type="button"
-                        className="sc-model-btn sc-thinking-btn"
-                        onClick={() => setAutoDrain(true)}
-                        title="自动排水已暂停——点击恢复（跑完自动发送排队项）"
-                        aria-label="恢复自动排水"
-                        data-testid="autodrain-toggle"
-                      >
-                        <Icon name="clock" size={14} />
-                        {!composerNarrow && <span>已暂停</span>}
-                      </button>
-                    </div>
-                  )}
-                  {reasoningSupported && (
-                    <div className="sc-model-picker sc-model-picker-footer">
-                      <button
-                        type="button"
-                        className="sc-model-btn sc-thinking-btn"
-                        onClick={() => setThinkingMenuOpen((current) => !current)}
-                        title={`思考档位：${THINKING_LEVEL_LABELS[effectiveThinkingLevel]}（Ctrl+T 循环切换）`}
-                        aria-label={`思考档位：${THINKING_LEVEL_LABELS[effectiveThinkingLevel]}`}
-                        aria-expanded={thinkingMenuOpen}
-                        data-testid="thinking-level-trigger"
-                        data-level={effectiveThinkingLevel}
-                      >
-                        <Icon name="brain" size={14} />
-                        {!composerNarrow && <span>{THINKING_LEVEL_LABELS[effectiveThinkingLevel]}</span>}
-                        <Icon name="chevron-down" size={12} />
-                      </button>
-                    </div>
-                  )}
-                  {thinkingMenuOpen && (
-                    <>
-                      <div className="sc-model-overlay" onClick={() => setThinkingMenuOpen(false)} />
-                      <div className="sc-model-menu" role="menu" aria-label="思考档位">
-                        {THINKING_LEVELS.map((level) => (
-                          <button
-                            type="button"
-                            key={level}
-                            className="sc-model-option"
-                            role="menuitemradio"
-                            aria-checked={level === effectiveThinkingLevel}
-                            data-testid={`thinking-level-option-${level}`}
-                            onClick={() => applyThinkingLevel(level)}
-                            title={level === 'standard' ? '不发任何思考参数（默认）' : undefined}
-                          >
-                            <span className="sc-model-option-title">{THINKING_LEVEL_LABELS[level]}</span>
-                            <span className="sc-model-option-meta">
-                              {level === effectiveThinkingLevel ? '当前使用' : level === 'standard' ? '默认·不发参数' : '点击切换'}
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                  {modelMenuOpen && (
-                    <ModelMenu
-                      mode={modelMenuOpen === 'supplier' ? 'supplier' : modelMenuOpen === 'model' ? 'model' : 'all'}
-                      groups={modelGroups}
-                      selectedGroup={selectedSupplierGroup}
-                      activeModelId={activeModelId}
-                      summary={catalogSummary}
-                      autoModel={autoModel}
-                      autoPreview={autoPreview}
-                      autoError={autoModelError}
-                      onToggleAuto={() => void setAutoModel(!autoModel)}
-                      onClose={() => setModelMenuOpen(null)}
-                      onPickSupplier={(group) => {
-                        setModelSupplierKey(group.key);
-                        const preferred = preferredPresetForSupplier(group);
-                        if (preferred) void selectModel(preferred);
-                      }}
-                      onPickModel={(preset) => void selectModel(preset)}
-                      onModelConfigChange={updateModelConfig}
-                      quickNotice={quickSaveNotice}
-                    />
-                  )}
-                </div>
-                {/* BLOCK-246 C13 — 速记板入口（引用结果入同一条 ContextItem 通道） */}
-                <ScratchpadDock onQuote={composerContext.addItem} projectId={projectId} />
-                {/* BLOCK-519 阶段二 + 试用反馈⑨（msg_91d38f2e2664）— mic 与速记板位置对换；转写追加输入框不自动发送 */}
-                <ComposerMicButton
-                  onTranscript={(text) => handleInsertComposerText(input ? `${input}${text}` : text)}
-                />
-                {/* BLOCK-171 CP-1 Stop 复出（级联取消）；BLOCK-178 运行中发送可点
-                    （转向/排队路由）；UI-628 单钮态机：流式无新输入=停止，有新输入=发送。 */}
-                <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-                  {streaming && !input.trim() ? (
-                    <button
-                      type="button"
-                      className="sc-send-cta sc-send-cta-stop"
-                      onClick={stop}
-                      title="停止生成"
-                      aria-label="停止生成"
-                      data-testid="chat-stop"
-                    >
-                      <Icon name="square" size={12} />
-                    </button>
-                  ) : (
-                    <button
-                      className="sc-send-cta sc-send-cta-send"
-                      onClick={(e) => void submitComposer(input, { steer: e.ctrlKey || e.altKey })}
-                      disabled={!input.trim()}
-                      title={streaming
-                        ? '发送 · 加入消息排队（Ctrl+Enter 或 Ctrl+点击 直接插话）'
-                        : '发送消息'}
-                      aria-label={streaming ? '发送（运行中加入消息排队）' : '发送消息'}
-                      data-testid="chat-send"
-                    >
-                      <Icon name="arrow-up" size={12} />
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-          {/* UI-523 — 输入卡片下方运行计量条（本次/会话/上下文三段）。
-              slimComposer 悬挂面整条不渲染（UI-448 加映 v3 既有纪律）。 */}
-          {!slimComposer && (
-            <RunStatsBar
-              rounds={runRounds}
-              steps={runSteps}
-              runUsage={runUsage}
-              conversationUsage={conversationUsage}
-              contextPct={tokenBudget ? tokenBudget.pct : null}
-              contextSlot={<ContextBudgetButton budget={tokenBudget} activeContextWindow={tokenBudgetState.activeContextWindow} />}
-              narrow={composerNarrow}
-              running={Boolean(streaming)}
+              handleCancelTools={messageChrome.handleCancelTools}
+              settledContext={settledContext}
+              resolveNonce={resolveNonce}
+              extraRenderersFlag={extraRenderersFlag}
               conversationId={conversationId}
+              projectId={projectId}
+              copiedMessageKey={messageChrome.copiedMessageKey}
+              forkingAtIndex={forkingAtIndex}
+              forkOffset={older.windowOffset}
+              summaryRetry={summaryRetry}
+              cooldownNow={cooldownNow}
+              formatError={formatError}
+              getTechnicalDetails={getTechnicalDetails}
+              handleFileReferenceClick={messageChrome.handleFileReferenceClick}
+              copyMessage={messageChrome.copyMessage}
+              regenerate={regenerate}
+              approvalSurfaces={approvalSurfaces}
+              handleForkAt={handleForkAt}
+              handleGenUiFollowUp={sendApi.handleGenUiFollowUp}
+              activeRun={activeRun}
+              standaloneDurableLoop={standaloneDurableLoop}
+              pendingApproval={pendingApproval}
+              approvalRepair={approvalRepair}
+              approvePending={approvePending}
+              rejectPending={rejectPending}
+              handleInsertComposerText={handleInsertComposerText}
+            />
+          </div>
+
+          {/* BLOCK-55 P1/P3 — 计划批准卡 + 修订批准条（仅在有待批准内容时渲染） */}
+          {pendingPlan && (
+            <PlanApprovalCard
+              plan={pendingPlan}
+              busy={planCardBusy}
+              onApprove={(action, options) => void handlePlanApprove(action, options)}
+              onDismiss={() => setPendingPlan(null)} onOpenInTab={(planId) => dispatchPetriEvent(petriEvents.planSurfaceOpen, { planId })}
             />
           )}
+          {pendingRevision && !pendingPlan && (
+            <div className="sc-plan-revision-banner" role="status">
+              <Icon name="git-branch" size={14} />
+              <span className="sc-plan-revision-text">
+                计划「{pendingRevision.title}」有待批准修订案 #{pendingRevision.revNo}
+              </span>
+              <button
+                type="button"
+                className="sc-plan-approval-btn sc-plan-approval-btn-primary"
+                disabled={planCardBusy}
+                onClick={() => void handleRevisionApprove()}
+              >
+                批准修订
+              </button>
+            </div>
+          )}
+
+          {/* UI-386 — 聊天区子智能体聚合条退役：聚合/历史图标化进摘要卡「智能体」节，
+              实时状态由时间线内联卡 + 右栏「智能体」tab 承载 */}
+          <SimpleChatComposer
+            composerOnly={composerOnly}
+            slimComposer={slimComposer}
+            compact={compact}
+            composerWidth={composerWidth}
+            showJumpToBottom={showJumpToBottom}
+            scrollToBottom={scrollToBottom}
+            composerBarRef={composerBarRef}
+            composerNarrow={composerNarrow}
+            lockedAccessMode={lockedAccessMode}
+            projectId={projectId}
+            conversationId={conversationId}
+            draft={draft}
+            onInputChange={onInputChange}
+            onKeyDown={onKeyDown}
+            slash={slash}
+            mention={mention}
+            attachments={attachments}
+            composerContext={composerContext}
+            approvalSurfaces={approvalSurfaces}
+            guardAck={guardAck}
+            steerNotice={steerNotice}
+            autoDrain={autoDrain}
+            setAutoDrain={setAutoDrain}
+            sendApi={sendApi}
+            removeQueuedById={removeQueuedById}
+            modelAccess={modelAccess}
+            knowledgeSpace={knowledgeSpace}
+            thinking={thinking}
+            reasoningSupported={reasoningSupported}
+            effectiveThinkingLevel={effectiveThinkingLevel}
+            autoModel={autoModel}
+            autoModelError={autoModelError}
+            autoPreview={autoPreview}
+            activeModel={activeModel}
+            activeModelId={activeModelId}
+            setAutoModel={setAutoModel}
+            updateModelConfig={updateModelConfig}
+            quickSaveNotice={quickSaveNotice}
+            streaming={streaming}
+            stop={stop}
+            activeRun={activeRun}
+          />
         </div>
-      </div>
       </div>
 
       {/* UI-262 — 聊天区左缘用户消息导航条：锚定 sc-outer（会话栏最左边界），
           会话内容卡片（sc-root）固定宽度居中时 rail 仍贴列缘；悬浮预览、点击跳转对应消息。
           UI-448 加映 v5 — 悬挂面（slimComposer）不渲染：300px 面板内刻度条挤占正文宽度 */}
-      {!slimComposer && railItems.length > 0 && <MessageRail items={railItems} onJump={handleRailJump} />}
+      {!slimComposer && messageChrome.railItems.length > 0 && <MessageRail items={messageChrome.railItems} onJump={messageChrome.handleRailJump} />}
 
       {/* UI-269 — 右缘自定义滚动条：锚定 sc-outer（会话栏最右边界），与 rail 左右对称；
           隐藏系统原生 thumb，常驻纤细 thumb + 轨道线 */}
       {!composerOnly && <ChatScrollbar containerRef={scrollRef} />}
 
       {/* Image Preview Modal（C11：同批图片一起传入，多图导航在模态内部推进） */}
-      {previewImage && (
-        <ImagePreviewModal attachment={previewImage} items={attachments.filter((att) => att.previewUrl)} onClose={closePreview} />
+      {attachments.previewImage && (
+        <ImagePreviewModal attachment={attachments.previewImage} items={attachments.attachments.filter((att) => att.previewUrl)} onClose={attachments.closePreview} />
       )}
       <ScheduleDialog
         open={scheduleComposer.isOpen}
         prompt={scheduleComposer.prompt}
         projectId={projectId}
         onClose={scheduleComposer.close}
-        onCreated={() => { scheduleComposer.close(); setAttachmentNotice('定时计划已创建'); }}
+        onCreated={() => { scheduleComposer.close(); attachments.setAttachmentNotice('定时计划已创建'); }}
       />
     </div>
   );

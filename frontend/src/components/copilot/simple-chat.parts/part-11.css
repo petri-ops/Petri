@@ -1,0 +1,610 @@
+/* ============================================================
+ * BLOCK-166 用户反馈（2026-10-12）——Gen UI 卡片占满会话流全宽。
+ * 卡片宿主行默认按内容收缩（336px 窄列），可视化页需要全宽才可读；
+ * 高度已由 guest 回报内容自适应，宽度同样跟随会话流容器（不再锁窄列）。
+ * :has 为 Chromium 105+ 原生能力（本仓 Electron 41）。放大按钮保留为
+ * 可选项（全屏细看场景），不再是达到可用宽度的必要动作。
+ * ============================================================ */
+.sc-msg:has([data-testid='gen-ui-card']) {
+  width: 100%;
+  max-width: 100%;
+}
+
+.sc-msg:has([data-testid='gen-ui-card']) .sc-msg-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* BLOCK-171 CP-1 — 运行簇取消钮（簇头右上角，danger 语义 token） */
+.sc-timeline-cluster {
+  position: relative;
+}
+
+.sc-tool-cluster-cancel {
+  position: absolute;
+  top: var(--petri-space-1);
+  right: var(--petri-space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  padding: 2px var(--petri-space-2);
+  border: none;
+  border-radius: var(--petri-radius-pill);
+  background: transparent;
+  color: var(--petri-text-muted);
+  font-size: var(--petri-font-size-xs);
+  cursor: pointer;
+  transition: background var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease;
+}
+
+.sc-tool-cluster-cancel:hover {
+  background: var(--petri-danger-bg);
+  color: var(--petri-danger);
+}
+
+
+/* BLOCK-171 CP-2 — 动态防护确认卡（danger 语义 + 宪章档位） */
+.sc-guard-card {
+  margin: 0 var(--petri-space-2) var(--petri-space-2);
+  padding: var(--petri-space-3);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-danger-bg);
+}
+
+.sc-guard-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+}
+
+.sc-guard-card__icon {
+  display: inline-flex;
+  color: var(--petri-danger);
+}
+
+.sc-guard-card__title {
+  font-size: inherit; /* BLOCK-178 存量棘轮清偿：正文/标题性小字归位 14px */
+  color: var(--petri-text);
+}
+
+.sc-guard-card__key {
+  margin-inline-start: auto;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px var(--petri-space-2);
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-muted);
+  font-size: var(--petri-font-size-xs);
+}
+
+.sc-guard-card__message {
+  margin: var(--petri-space-2) 0;
+  color: var(--petri-text-muted);
+  font-size: inherit; /* BLOCK-178 存量棘轮清偿：正文/标题性小字归位 14px */
+}
+
+.sc-guard-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--petri-space-2);
+}
+
+.sc-guard-card__btn {
+  padding: var(--petri-space-1) var(--petri-space-3);
+  border: none;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text);
+  font-size: inherit; /* BLOCK-178 存量棘轮清偿：正文/标题性小字归位 14px */
+  cursor: pointer;
+  transition: background var(--petri-duration-fast) ease;
+}
+
+.sc-guard-card__btn:hover:not(:disabled) {
+  background: var(--petri-hover);
+}
+
+.sc-guard-card__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sc-guard-card__btn-primary {
+  background: var(--petri-danger);
+  color: var(--petri-on-solid);
+}
+
+.sc-guard-card__btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--petri-danger) 85%, var(--petri-text));
+}
+
+.sc-guard-card__btn-ghost {
+  background: transparent;
+  color: var(--petri-text-muted);
+}
+
+/* BLOCK-243 — 审批卡 v2：变体 / 解释 / 命令折叠 / 参数编辑 / 计数 */
+.sc-guard-card--danger {
+  background: var(--petri-danger-bg);
+}
+
+.sc-guard-card--warning {
+  background: var(--petri-warning-bg);
+}
+
+.sc-guard-card--info {
+  background: var(--petri-bg-subtle);
+  border-inline-start: 3px solid var(--petri-info);
+}
+
+.sc-guard-card--sideTask {
+  background: var(--petri-bg-subtle);
+  border-inline-start: 3px solid var(--petri-warning);
+}
+
+.sc-guard-card--sideTask .sc-guard-card__icon {
+  color: var(--petri-warning);
+}
+
+.sc-guard-card--warning .sc-guard-card__icon {
+  color: var(--petri-warning);
+}
+
+.sc-guard-card--info .sc-guard-card__icon {
+  color: var(--petri-info);
+}
+
+.sc-guard-card--warning .sc-guard-card__btn-primary {
+  background: var(--petri-warning);
+  color: var(--petri-on-solid);
+}
+
+.sc-guard-card--warning .sc-guard-card__btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--petri-warning) 85%, var(--petri-text));
+}
+
+.sc-guard-card--info .sc-guard-card__btn-primary {
+  background: var(--petri-info);
+  color: var(--petri-on-solid);
+}
+
+.sc-guard-card--info .sc-guard-card__btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--petri-info) 85%, var(--petri-text));
+}
+
+.sc-guard-card__explanation {
+  margin: 0 0 var(--petri-space-2);
+  color: var(--petri-text);
+  font-size: inherit; /* BLOCK-178 存量棘轮清偿：正文/标题性小字归位 14px */
+  line-height: 1.5;
+}
+
+/* QODER-A2 P3 — 按需解释：按钮/骨架/提示，全部走既有 token，零新颜色字面量。 */
+.sc-guard-card__explain {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  margin: 0 0 var(--petri-space-2);
+  flex-wrap: wrap;
+}
+.sc-guard-card__explain-skeleton {
+  display: inline-block;
+  width: 8rem;
+  height: 0.7em;
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-surface-hover);
+  animation: scGuardExplainPulse 1.2s ease-in-out infinite;
+}
+.sc-guard-card__explain-notice {
+  color: var(--petri-text-tertiary);
+  font-size: inherit;
+}
+@keyframes scGuardExplainPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+
+.sc-guard-card__meta {
+  margin: var(--petri-space-1) 0;
+  color: var(--petri-text-tertiary);
+  font-size: inherit;
+}
+
+.sc-guard-card__intent {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 var(--petri-space-2);
+  padding: var(--petri-space-2);
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-bg-canvas);
+  color: var(--petri-text-secondary);
+  font-size: inherit;
+}
+
+.sc-guard-card__intent b {
+  color: var(--petri-text);
+  font-weight: 600;
+}
+
+.sc-guard-card__intent-reason {
+  color: var(--petri-text-tertiary);
+}
+
+.sc-guard-card__command-row,
+.sc-guard-card__args {
+  min-width: 0;
+  margin: var(--petri-space-2) 0;
+}
+
+.sc-guard-card__command-fold {
+  max-height: 4.5em;
+  overflow: hidden;
+}
+
+.sc-guard-card__command-fold.is-expanded {
+  max-height: none;
+}
+
+.sc-guard-card__command {
+  display: block;
+  margin: 0;
+  padding: var(--petri-space-2);
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-bg-canvas);
+  color: var(--petri-text);
+  font-family: var(--petri-font-mono);
+  font-size: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sc-guard-card__fold-toggle {
+  margin-top: var(--petri-space-1);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.sc-guard-card__fold-toggle:hover {
+  text-decoration: underline;
+}
+
+.sc-guard-card__args-preview,
+.sc-guard-card__args-input {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 12em;
+  overflow: auto;
+  margin: 0;
+  padding: var(--petri-space-2);
+  border: 1px solid var(--petri-border-input);
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-bg-canvas);
+  color: var(--petri-text);
+  font-family: var(--petri-font-mono);
+  font-size: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sc-guard-card__args-input {
+  min-height: 4.5em;
+  resize: vertical;
+}
+
+.sc-guard-card__args-error {
+  margin: var(--petri-space-1) 0 0;
+  color: var(--petri-danger);
+  font-size: inherit;
+}
+
+.sc-guard-card__hint {
+  align-self: center;
+  color: var(--petri-text-tertiary);
+  font-size: inherit;
+}
+
+/* 审批记录（设置→决策原语） */
+.sc-guard-history {
+  margin-top: var(--petri-space-3);
+}
+
+.sc-guard-history__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-1);
+}
+
+.sc-guard-history__row {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-1) var(--petri-space-2);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+  font-size: inherit; /* BLOCK-178 存量棘轮清偿：正文/标题性小字归位 14px */
+}
+
+.sc-guard-history__time {
+  color: var(--petri-text-muted);
+}
+
+.sc-guard-history__key {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--petri-text);
+}
+
+.sc-guard-history__scope {
+  color: var(--petri-text-muted);
+}
+
+.sc-guard-history__task {
+  margin-inline-start: auto;
+  color: var(--petri-text-muted);
+}
+
+.sc-guard-history__empty {
+  margin-top: var(--petri-space-3);
+  color: var(--petri-text-muted);
+  font-size: inherit; /* BLOCK-178 存量棘轮清偿：正文/标题性小字归位 14px */
+}
+
+.sc-guard-history__retry {
+  margin-inline-start: var(--petri-space-2);
+  border: none;
+  background: transparent;
+  color: var(--petri-text);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* BLOCK-244 — AskUserQuestion 结构化提问卡 */
+.sc-question-card {
+  margin: 0 var(--petri-space-2) var(--petri-space-2);
+  padding: var(--petri-space-3);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+  border-inline-start: 3px solid var(--petri-info);
+}
+
+.sc-question-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+}
+
+.sc-question-card__icon {
+  display: inline-flex;
+  color: var(--petri-info);
+}
+
+.sc-question-card__title {
+  font-size: inherit;
+  color: var(--petri-text);
+  font-weight: 600;
+}
+
+.sc-question-card__question {
+  margin: var(--petri-space-2) 0;
+  color: var(--petri-text);
+  font-size: inherit;
+  line-height: 1.5;
+}
+
+.sc-question-card__options {
+  display: grid;
+  gap: var(--petri-space-1);
+  margin-bottom: var(--petri-space-2);
+}
+
+.sc-question-card__option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--petri-space-2);
+  width: 100%;
+  padding: var(--petri-space-2);
+  border: 1px solid var(--petri-border-input);
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-bg-canvas);
+  color: var(--petri-text);
+  font-size: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sc-question-card__option:hover:not(:disabled) {
+  background: var(--petri-hover);
+}
+
+.sc-question-card__option.is-selected {
+  border-color: var(--petri-info);
+  background: var(--petri-bg-elevated);
+}
+
+.sc-question-card__option:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.sc-question-card__marker {
+  flex: 0 0 1.2em;
+  color: var(--petri-info);
+  font-weight: 600;
+}
+
+.sc-question-card__option-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sc-question-card__option-label {
+  color: var(--petri-text);
+}
+
+.sc-question-card__option-desc {
+  color: var(--petri-text-tertiary);
+}
+
+.sc-question-card__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3em;
+  margin-bottom: var(--petri-space-2);
+  padding: var(--petri-space-2);
+  border: 1px solid var(--petri-border-input);
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-bg-canvas);
+  color: var(--petri-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.sc-question-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--petri-space-2);
+}
+
+.sc-question-card__btn {
+  padding: var(--petri-space-1) var(--petri-space-3);
+  border: none;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text);
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.sc-question-card__btn:hover:not(:disabled) {
+  background: var(--petri-hover);
+}
+
+.sc-question-card__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sc-question-card__btn-primary {
+  background: var(--petri-info);
+  color: var(--petri-on-solid);
+}
+
+.sc-question-card__btn-ghost {
+  background: transparent;
+  color: var(--petri-text-muted);
+}
+
+/* BLOCK-244 — 完全访问确认层 */
+.sc-full-access-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--petri-z-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--petri-space-4);
+  background: color-mix(in srgb, var(--petri-bg-canvas) 72%, transparent);
+}
+
+.sc-full-access-dialog {
+  width: min(520px, 100%);
+  padding: var(--petri-space-4);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-elevated);
+  color: var(--petri-text);
+  box-shadow: var(--petri-shadow-float);
+}
+
+.sc-full-access-dialog__head {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+}
+
+.sc-full-access-dialog__icon {
+  display: inline-flex;
+  color: var(--petri-danger);
+}
+
+.sc-full-access-dialog__intro,
+.sc-full-access-dialog__risk {
+  margin: var(--petri-space-2) 0;
+  color: var(--petri-text-secondary);
+  font-size: inherit;
+  line-height: 1.5;
+}
+
+.sc-full-access-dialog__risk {
+  color: var(--petri-warning-text);
+}
+
+.sc-full-access-dialog__list {
+  margin: var(--petri-space-2) 0;
+  padding-inline-start: 1.4em;
+  color: var(--petri-text-secondary);
+  font-size: inherit;
+  line-height: 1.6;
+}
+
+.sc-full-access-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--petri-space-2);
+  margin-top: var(--petri-space-3);
+}
+
+.sc-full-access-dialog__btn {
+  padding: var(--petri-space-1) var(--petri-space-3);
+  border: none;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text);
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.sc-full-access-dialog__btn:hover {
+  background: var(--petri-hover);
+}
+
+.sc-full-access-dialog__btn-primary {
+  background: var(--petri-danger);
+  color: var(--petri-on-solid);
+}
+
+/* BLOCK-266 并钮组合菜单——供应商分组标题行（非输入语义，弱化样式） */
+
+/* UI-712 — 聊天底部工作反馈：运行中常驻，正文/过程折叠不由本类接管 */
+.sc-working-status {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-2) 0;
+  color: var(--petri-text-secondary);
+  font-size: var(--petri-font-size-base);
+}
+
+.sc-working-status-label {
+  color: var(--petri-text);
+}
+
+.sc-working-status-elapsed {
+  color: var(--petri-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}

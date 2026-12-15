@@ -12,7 +12,7 @@ const {
   recordToolCall,
 } = require('../helpers/approval-request-store');
 // BLOCK-244 — 逐工具审批策略（ask/deny/allow）在拦截器注入，policy 保持纯函数。
-const toolApprovalPolicy = require('../helpers/tool-approval-policy');
+const toolApprovalPolicy = require('../helpers/approval/tool-approval-policy');
 
 function matchesType(value, expected) {
   if (expected === 'object') return !!value && typeof value === 'object' && !Array.isArray(value);
@@ -192,7 +192,7 @@ function recordPolicyObservation(ctx, observation, { name, args }) {
   try {
     const { boundedJsonPreview } = require('../helpers/approval-request-store');
     const preview = boundedJsonPreview(args);
-    void require('../helpers/policy-observation-store')
+    void require('../helpers/approval/policy-observation-store')
       .recordObservation({
         kind: observation.kind === 'rule' ? 'rule-observe' : 'tool-observe',
         ruleId: observation.ruleId || '',
@@ -209,7 +209,7 @@ function recordAutoAllow(ctx, autoAllowed, { name, args }) {
   try {
     const { boundedJsonPreview } = require('../helpers/approval-request-store');
     const preview = boundedJsonPreview(args);
-    void require('../helpers/policy-observation-store')
+    void require('../helpers/approval/policy-observation-store')
       .recordObservation({
         kind: 'rule-auto-allow',
         ruleId: autoAllowed.ruleId || '',
@@ -234,7 +234,7 @@ function recordAutoAllow(ctx, autoAllowed, { name, args }) {
         fingerprint: autoAllowed.fingerprint || '',
         // BLOCK-324 原因码 taxonomy：审计事件携结构化原因码 + 渲染文本（加性，契约不变）
         reasonCode: 'rule_auto_allow',
-        reasonText: require('../helpers/reason-codes').renderReason('rule_auto_allow', {
+        reasonText: require('../helpers/decision/reason-codes').renderReason('rule_auto_allow', {
           ruleId: autoAllowed.ruleId || '',
         }),
         at: new Date().toISOString(),

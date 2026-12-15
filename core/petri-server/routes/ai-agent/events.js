@@ -21,7 +21,7 @@
 
 const agentTaskStore = require('../../agent-task-store');
 // EVO-1 — Observe SSE 具名失败自观测（fail-soft；sseSend reasonCode 窄守卫，零外发）
-const { recordIncident } = require('../../helpers/incident-log');
+const { recordIncident } = require('../../helpers/observability/incident-log');
 const logger = require('../../../shared-backend/logger');
 
 module.exports = {

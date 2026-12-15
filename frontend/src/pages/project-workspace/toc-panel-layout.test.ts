@@ -15,12 +15,12 @@
  * 红阶段：宽度仍是 min(220px,56%)、无 scrollbar 样式 → 断言即红。
  */
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readCssLogical } from '../../styles/cssLogicalRead';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const css = readFileSync(resolve(here, '../project-workspace.module.css'), 'utf8');
+const css = readCssLogical(resolve(here, '../project-workspace.module.css'));
 
 function extractBlock(selector: string): string {
   const start = css.indexOf(`${selector} {`);

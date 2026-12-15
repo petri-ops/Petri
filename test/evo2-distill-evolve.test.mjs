@@ -20,10 +20,10 @@ const {
 const {
   applyLessonDecision, upsertLesson, listActiveLessons, lessonStoreStats,
   _setLessonDb, _resetLessonStats,
-} = req(path.resolve(ROOT, 'core/petri-server/helpers/lesson-store.js'));
+} = req(path.resolve(ROOT, 'core/petri-server/helpers/learning/lesson-store.js'));
 const {
   renderSelfEvolutionForPrompt,
-} = req(path.resolve(ROOT, 'core/petri-server/helpers/lesson-render.js'));
+} = req(path.resolve(ROOT, 'core/petri-server/helpers/learning/lesson-render.js'));
 
 function incident(source, errorCode, message, conv, at) {
   return { source, error_code: errorCode, normalized: message, conversation_id: conv, created_at: at };

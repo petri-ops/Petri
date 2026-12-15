@@ -5,9 +5,10 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readLogicalSource } from './cssLogicalRead';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = (rel: string) => readLogicalSource(path.join(ROOT, rel));
 const PW = 'frontend/src/pages/project-workspace.module.css';
 const GLOBAL = 'frontend/src/styles/global.css';
 

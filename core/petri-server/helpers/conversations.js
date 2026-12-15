@@ -189,7 +189,7 @@ async function _maybeAutoTitleConversation(conversationId, userId) {
     if (!userBits) return;
 
     const prompt = '基于以下用户提问和助手回答，生成一个 6 到 12 个字的中文短标题，概括对话核心。不要标点，不要引号，直接输出标题文本。\n\n用户：' + userBits + '\n助手：' + assistantBits;
-    const { callModelTask } = require('./model-tasks');
+    const { callModelTask } = require('./model/model-tasks');
     const result = await callModelTask({
       role: 'summary',
       messages: [
@@ -294,7 +294,7 @@ async function _maybeDetectTopicShift(conversationId, userId) {
     const latest = recent.slice(-4).map(m => m.role + ': ' + String(m.content || '').slice(0, 200)).join('\n');
     if (!earlier || !latest) return null;
 
-    const { callModelTask, parseJsonText } = require('./model-tasks');
+    const { callModelTask, parseJsonText } = require('./model/model-tasks');
     const result = await callModelTask({
       role: 'summary',
       messages: [

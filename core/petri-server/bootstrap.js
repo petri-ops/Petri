@@ -80,7 +80,7 @@ function rejectUntrustedOrigin(req, res, next) {
  * PETRI_PERF_PROBE=1; the probe stores a route template, never the real path.
  */
 function requestTimingMiddleware(req, res, next) {
-  const perfProbe = require('./helpers/perf-probe');
+  const perfProbe = require('./helpers/devtools/perf-probe');
   const startedAt = process.hrtime.bigint();
   let ttfbMs = null;
   const elapsed = () => Number(process.hrtime.bigint() - startedAt) / 1e6;
@@ -105,13 +105,13 @@ function setupBootstrap(app, { db }) {
   app.use(requestIdMiddleware);
   // BLOCK-434 W2（M5 接线）：全局 Origin 门——必须在业务路由之前挂载。
   app.use(rejectUntrustedOrigin);
-  if (require('./helpers/perf-probe').envEnabled()) app.use(requestTimingMiddleware);
+  if (require('./helpers/devtools/perf-probe').envEnabled()) app.use(requestTimingMiddleware);
 
   setupAuthRoutes(app, db);
   app.use(localIdentityMiddleware);
 
   try {
-    const { moduleGate } = require('./helpers/permissions');
+    const { moduleGate } = require('./helpers/approval/permissions');
     app.use(moduleGate);
   } catch (error) {
     // BLOCK-102 P1 — fail-open must be LOUD: without the gate, module

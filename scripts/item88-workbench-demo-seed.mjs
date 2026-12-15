@@ -174,7 +174,7 @@ function seedClean(db) {
 }
 
 function seedInsert(db) {
-  const { transitionRun, appendWorkbenchEvent } = require_(path.join(ROOT, 'core', 'petri-server', 'helpers', 'workbench-state-machine.js'));
+  const { transitionRun, appendWorkbenchEvent } = require_(path.join(ROOT, 'core', 'petri-server', 'helpers', 'workbench', 'workbench-state-machine.js'));
   ensureCompatSchema(db);
   const dbStore = require_(path.join(ROOT, 'core', 'petri-server', 'db.js'));
   const conversations = require_(path.join(ROOT, 'core', 'petri-server', 'helpers', 'conversations.js'));

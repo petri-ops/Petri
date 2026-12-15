@@ -26,7 +26,7 @@ test('W7-09-1 loadKey 优先读 env 注入的 hex key（同步，无文件写入
     if (prevKey === undefined) delete process.env.PETRI_MCP_ENV_KEY; else process.env.PETRI_MCP_ENV_KEY = prevKey;
     fs.rmSync(dir, { recursive: true, force: true });
   });
-  const cryptoPath = require.resolve(path.join(ROOT, 'core/petri-server/helpers/mcp-env-crypto.js'));
+  const cryptoPath = require.resolve(path.join(ROOT, 'core/petri-server/helpers/approval/mcp-env-crypto.js'));
   const injected = 'a'.repeat(64);
 
   // ① env 注入优先：模块加载即读 env，绝不落明文 key 文件

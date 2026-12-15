@@ -34,7 +34,7 @@ const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8'
 const item = (id, passed, evidence, detail) => ({ id, passed: passed === true, evidence, detail });
 
 const sourceFiles = {
-  probe: 'core/petri-server/helpers/perf-probe.js',
+  probe: 'core/petri-server/helpers/devtools/perf-probe.js',
   probeRoutes: 'core/petri-server/routes/perf-probe.js',
   bootstrap: 'core/petri-server/bootstrap.js',
   routes: 'core/petri-server/routes/result-studio.js',
@@ -273,7 +273,7 @@ function probeIsolationBehaviour() {
 
 /** Exercise the probe rather than grepping it: off by default, real samples when armed. */
 function probeBehaviourCheck() {
-  const perfProbe = createRequire(import.meta.url)(join(root, 'core/petri-server/helpers/perf-probe.js'));
+  const perfProbe = createRequire(import.meta.url)(join(root, 'core/petri-server/helpers/devtools/perf-probe.js'));
   const hadFlag = process.env.PETRI_PERF_PROBE;
   delete process.env.PETRI_PERF_PROBE;
   perfProbe.disableProbe();

@@ -28,7 +28,7 @@ const decisionApi = require('../core/petri-server/helpers/decision-api.js');
 const {
   deriveMarkerCandidates,
   buildMarkerDecisionRequest,
-} = require('../core/petri-server/helpers/interpret.js');
+} = require('../core/petri-server/helpers/agent/interpret.js');
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');

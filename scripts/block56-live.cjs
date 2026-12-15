@@ -31,7 +31,7 @@ const EVIDENCE_DIR = path.join(ROOT, 'acceptance', 'block-56');
 const { saveAiSettings } = require(ROOT + '/core/petri-server/helpers/ai-settings');
 const { modelGateway } = require(ROOT + '/core/petri-server/helpers/model-gateway');
 const agentTaskStore = require(ROOT + '/core/petri-server/agent-task-store');
-const { classifyDegradableError } = require(ROOT + '/core/petri-server/helpers/model-fallback-policy');
+const { classifyDegradableError } = require(ROOT + '/core/petri-server/helpers/model/model-fallback-policy');
 const { maybeLaunchTaskLevelFallback } = require(ROOT + '/core/petri-server/helpers/agent-fallback');
 const { aiTaskConcurrencyRelease } = require(ROOT + '/core/petri-server/helpers/runtime');
 

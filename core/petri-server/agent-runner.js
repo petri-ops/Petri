@@ -1,6 +1,6 @@
 'use strict';
 // A1 静默吞错分级治理：用户可见失败走既有 error-log（BLOCK-520 OB-004 单源），零新依赖。
-const { logError } = require('./helpers/error-log');
+const { logError } = require('./helpers/observability/error-log');
 const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('./helpers/agent-task-event-limits'); // post-H9 K2/K-12: 全量回放上限具名单源
 // A2 WAVE2 — 顶层纯函数 facade 重导出（实现落 helpers/agent-loop-helpers.js）；外部 require 零变化。
 const {
@@ -29,7 +29,7 @@ const { estimateRequestTokens } = require('./helpers/token-estimator');
 const { getAiSettings, getGenerationDefaults } = require('./helpers/ai-settings');
 const { buildSystemPromptParts, loadWorkingTreeRejectEntries, resolveWorkingTreeRejectRoot } = require('./helpers/system-prompt');
 const { appendDesktopAgentInstructions, appendMemoryWriteGuide } = require('./helpers/desktop-agent-prompt');
-const { renderPackPromptFragments } = require('./helpers/pack-prompt-fragments');
+const { renderPackPromptFragments } = require('./helpers/pack/pack-prompt-fragments');
 // BLOCK-157 W1 P2（KNW-2）— 技能索引常驻注入（渐进披露闭环）
 const { buildSkillsIndexBlock, tool_skill_discover } = require('./agent-tools/skill-tools');
 const llmClient = require('./helpers/llm-client');
@@ -45,7 +45,7 @@ const baseCallChatProvider =
     return result;
   });
 const { maybeEmitTaskTodo } = require('./agent-tools/todo-tools');
-const { buildSiteSnapshotAsync, renderSiteSnapshotForPrompt } = require('./helpers/site-snapshot');
+const { buildSiteSnapshotAsync, renderSiteSnapshotForPrompt } = require('./helpers/web/site-snapshot');
 // BLOCK-69 — 知识空间（自动召回注入 + knowledge_search/status 工具数据面）
 const knowledgeSpace = require('./helpers/knowledge-space');
 // BLOCK-99 G4 — 空间管理会话台：工具子集过滤 + 管理台纪律段
@@ -57,11 +57,11 @@ const { buildFactsBlockAsync } = require('./helpers/user-facts');
 const {
   _getChatSummary,
   getChatSummaryAsync,
-} = require('./helpers/chat-summary');
+} = require('./helpers/agent/chat-summary');
 const { getActivePlanForUserAsync, renderActivePlanForPrompt, PLAN_MODE_PROMPT_SECTION } = require('./helpers/plans');
 // BLOCK-109 候选落地——自动计划意图恢复 + 终态对账
-const { detectAutoPlanIntent, latestUserText } = require('./helpers/plan-intent');
-const { computeReconciliationNotice } = require('./helpers/agent-reconciliation');
+const { detectAutoPlanIntent, latestUserText } = require('./helpers/automation/plan-intent');
+const { computeReconciliationNotice } = require('./helpers/agent/agent-reconciliation');
 const convSync = require('./helpers/conversations');
 const {
   _maybeAutoTitleConversation,
@@ -70,7 +70,7 @@ const {
 const {
   dashscopeEmbed,
   cosineSim,
-} = require('./helpers/memory-vectors');
+} = require('./helpers/memory/memory-vectors');
 const { aiTaskConcurrencyRelease } = require('./helpers/runtime');
 
 // Loop orchestrator (pure state machine)
@@ -117,7 +117,7 @@ const {
 } = require('./agent-tools');
 
 
-const { inferExecutionPolicy } = require('./helpers/agent-execution-policy');
+const { inferExecutionPolicy } = require('./helpers/agent/agent-execution-policy');
 const {
   _gatherAnalysisContextForMethods,
   _renderMethodsParagraph,
@@ -187,8 +187,8 @@ async function runAgentLoop({
   // lessons 走系统提示词动态段，不进 staticPrefix，保护历史 prompt 前缀缓存）。
   if (!isGuest) {
     try {
-      const { listActiveLessons, verifyLessonFrequency } = require('./helpers/lesson-store');
-      const { lessons } = require('./helpers/lesson-injection-guard').guardLessonInjection(listActiveLessons(8), verifyLessonFrequency);
+      const { listActiveLessons, verifyLessonFrequency } = require('./helpers/learning/lesson-store');
+      const { lessons } = require('./helpers/learning/lesson-injection-guard').guardLessonInjection(listActiveLessons(8), verifyLessonFrequency);
       if (lessons.length > 0) ctxForPrompt.selfEvolutionLessons = lessons;
     } catch { /* 自进化经验读取 / 冻结失败不影响本轮运行 */ }
   }
@@ -196,7 +196,7 @@ async function runAgentLoop({
   // BLOCK-337 P2 — 会话侧治理装载：workspacePath 只从 projects 表派生（覆盖/剥除客户端
   // 传值）；主链、resume、子代理三路都经 runAgentLoop，在此单点接线。失败=零治理注入。
   try {
-    require('./helpers/session-workspace').applySessionWorkspacePath(ctxForPrompt);
+    require('./helpers/agent/session-workspace').applySessionWorkspacePath(ctxForPrompt);
   } catch { /* 治理上下文装载失败不影响 agent 循环 */ }
 
   // BLOCK-16 PHASE 3：把 working-tree-review 拒绝清单注入 ctxForPrompt。
@@ -257,7 +257,7 @@ async function runAgentLoop({
 
   // BLOCK-166 P0 — Gen UI 可视化输出根（仅 workspace 绑定会话注入；未绑定=能力诚实缺席）
   try {
-    const genUiBlock = require('./helpers/gen-ui-prompt').buildGenUiOutputRootBlock({
+    const genUiBlock = require('./helpers/ui/gen-ui-prompt').buildGenUiOutputRootBlock({
       projectId: context && context.projectId,
       conversationId: (_activeConv && _activeConv.id) || conversationId || null,
     });
@@ -540,7 +540,7 @@ async function runAgentLoop({
   const baseTools = resolveToolDefsForContext(context, getToolDefs());
   // BLOCK-249（Q4a）— 子代理工具约束（只收紧）：deny 优先、allow 取交集；
   // 未配置 policy 时原样返回（零行为变化）。
-  const tools = require('./helpers/tool-filter').filterToolDefs(baseTools, context && context.toolPolicy);
+  const tools = require('./helpers/tools/tool-filter').filterToolDefs(baseTools, context && context.toolPolicy);
   // BLOCK-113 W1-3 — 工具两跳预路由（默认关 PETRI_JEV_TOOL_ROUTE=1）：
   // 主任务且无既有子集时，最近一条用户消息经决策原语九域+all 分类；采纳（特定域且
   // conf≥θ）→ defs 收窄为「路由域 ∪ session 基础件」；all/低置信/任何失败 → 全量
@@ -550,7 +550,7 @@ async function runAgentLoop({
     const _lastUserMsg = [...messages].reverse().find((m) => m && m.role === 'user');
     if (_lastUserMsg && String(_lastUserMsg.content || '').trim()) {
       try {
-        const { resolveToolRoute, narrowToolDefsByFamily } = require('./helpers/tool-router');
+        const { resolveToolRoute, narrowToolDefsByFamily } = require('./helpers/tools/tool-router');
         const route = await resolveToolRoute(String(_lastUserMsg.content));
         if (route.route) {
           effectiveTools = narrowToolDefsByFamily(tools, route.family, DOMAIN_TOOL_DEFS);
@@ -706,7 +706,7 @@ async function runAgentLoop({
 
   // BLOCK-119 P2 — 子智能体汇报门（默认关 PETRI_JEV_REPORT_GUARD=1；fail-open + RETRY×1）：
   // runLoop 终态后、落库/child_finished 投递前，对子侧汇报过 output-judge 三态门。
-  // 关闭=零出站零行为变化（isReportGuardEnabled 短路）；详见 helpers/report-guard.js 契约头。
+  // 关闭=零出站零行为变化（isReportGuardEnabled 短路）；详见 helpers/agent/report-guard.js 契约头。
   // 加映 3（2026-09-23）— goals 随 spawn 声明（params.goals）逐目标完备性门控；
   // steeringLines=运行中注入的显式指令行（【父智能体消息】/【用户留言】/[用户插入] 前缀，
   // 由 M4 注入同步进 fullMessages），重写时逐字保留（修🟡重写丢指令行缺口）。
@@ -719,7 +719,7 @@ async function runAgentLoop({
     const taskRow = agentTaskStore.getAgentTask(taskId);
     spawnGoals = Array.isArray(taskRow && taskRow.params && taskRow.params.goals) ? taskRow.params.goals : [];
   } catch { /* 读取失败=无目标，门按无 goals 语义走 */ }
-  const _reportGuardApply = (loopResult) => require('./helpers/report-guard').applyToLoopResult(loopResult, {
+  const _reportGuardApply = (loopResult) => require('./helpers/agent/report-guard').applyToLoopResult(loopResult, {
     enabled: kind === 'subagent',
     request: String(((Array.isArray(messages) ? messages : []).find((m) => m && m.role === 'user') || {}).content || '').slice(0, 800),
     goals: spawnGoals,
@@ -902,7 +902,7 @@ async function runAgentLoop({
     // （reconciliation_notice 事件 + agent_status 用户可见面；不改写清单、不阻断终态）。
     // v2 条目级归属：子任务 params.todoRefs（spawn_agent/followup_task 声明制）反查清单，
     // 已 completed 条目出条目级失真明细（kind=item_level_mismatch）；无 linkage=回退 v1
-    // 粗粒度 kind（向后兼容）。口径见 helpers/agent-reconciliation.js 头注。
+    // 粗粒度 kind（向后兼容）。口径见 helpers/agent/agent-reconciliation.js 头注。
     if (kind !== 'subagent') {
       try {
         const allEvents = agentTaskStore.getAgentTaskEventsSince(taskId, 0, AGENT_TASK_EVENTS_ALL_LIMIT);

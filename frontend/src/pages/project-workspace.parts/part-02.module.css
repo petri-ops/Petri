@@ -1,0 +1,602 @@
+/* Left column */
+.leftCol {
+  width: 220px;
+  flex-shrink: 0;
+  /* 试用反馈⑧方案B（owner 双裁决 msg_b2c65cbb4890）：左栏微深、中栏纯主底、右栏微浅；
+     仅既有 token color-mix 派生、零新 token；暗色下 subtle 更亮方向自然反转。 */
+  background: color-mix(in srgb, var(--petri-bg-surface) 96%, var(--petri-text) 4%);
+  color: var(--petri-text);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: width var(--petri-duration-base) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* UI-341 加映二 — 收起态：宽度由内联 style 收到 0（由上面的 transition 平滑
+   驱动），此处只兜住 min-width 与边框残留 */
+.leftColCollapsed {
+  min-width: 0;
+  border-right-color: transparent;
+}
+
+/* Left panel — project tree (AionUi style) */
+.leftPanelWrap {
+  /* V2 层级单源：UI-262 浮卡锚点 position:relative 原为第二同名块，合并至此单一定义。 */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* BLOCK-62 P1b — 列内 header 占 38px，正文改 flex 填充（原 height:100% 会与
+     header 叠加溢出 aside 底 38px，把「设置」行顶出可视区） */
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--petri-space-1) var(--petri-space-3) 10px;
+}
+
+.leftWorkspaceBar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  margin: 0 0 10px;
+  padding: 0 10px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text-secondary);
+  overflow: hidden;
+}
+
+.leftWorkspaceLabel {
+  font-weight: 600;
+  color: var(--petri-text-tertiary);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.leftWorkspaceText {
+  min-width: 0;
+  flex: 1;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.leftWorkspaceText:disabled {
+  cursor: default;
+  color: var(--petri-text-tertiary);
+}
+
+.leftWorkspaceText:not(:disabled):hover { background: var(--petri-hover);
+    color: var(--petri-text);
+}
+
+.leftWorkspaceAction {
+  flex-shrink: 0;
+  border: none;
+  border-left: 1px solid var(--petri-divider);
+  padding: 0 0 0 var(--petri-space-3);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+}
+
+.leftWorkspaceAction:hover { background: var(--petri-hover);
+    color: var(--petri-text);
+}
+
+.leftWorkspaceNotice {
+  flex-shrink: 0;
+  color: var(--petri-text-muted);
+}
+
+.leftSidebarIntro {
+  display: grid;
+  grid-template-rows: 20px 14px;
+  align-content: center;
+  gap: 0;
+  min-height: 40px;
+  padding: 2px var(--petri-space-1);
+  margin-bottom: var(--petri-space-3);
+  border-bottom: 1px solid var(--petri-divider);
+}
+
+.leftSidebarEyebrow {
+  display: none;
+}
+
+.leftSidebarTitleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  min-width: 0;
+}
+
+.leftSidebarTitle {
+  flex: 1;
+  min-width: 0;
+  line-height: 20px;
+  font-weight: 650;
+  color: var(--petri-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leftSidebarMeta {
+  display: none;
+}
+
+.leftSidebarPathRow {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  min-width: 0;
+}
+
+.leftSidebarPathText {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font: inherit;
+  line-height: 14px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.leftSidebarPathText:disabled {
+  cursor: default;
+  color: var(--petri-text-tertiary);
+}
+
+.leftSidebarPathText:not(:disabled):hover { background: var(--petri-hover);
+    color: var(--petri-text);
+}
+
+.leftSidebarPathAction {
+  flex-shrink: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--petri-accent);
+  cursor: pointer;
+}
+
+.leftSidebarPathAction:hover {
+  text-decoration: underline;
+}
+
+.leftSidebarPathNotice {
+  color: var(--petri-text-muted);
+}
+
+.leftSidebarAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.leftSidebarAction:hover {
+  background: var(--petri-hover);
+  color: var(--petri-teal);
+}
+
+.leftQuickActions {
+  display: grid;
+  gap: 2px;
+  padding: 0 0 10px;
+  flex-shrink: 0;
+}
+
+.leftQuickSectionLabel {
+  padding: 2px var(--petri-space-3) var(--petri-space-2);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--petri-text-muted);
+  text-transform: uppercase;
+}
+
+.leftQuickAction {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 30px;
+  border: none;
+  /* form grammar: 整行工具座用图标档 squircle（比小方块更柔，仍克制）。 */
+  border-radius: var(--petri-radius-icon);
+  padding: 0 10px;
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font-size: var(--petri-font-size-body);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--petri-duration-fast) ease-in-out, color var(--petri-duration-fast) ease-in-out, box-shadow var(--petri-duration-fast) ease-in-out;
+}
+
+.leftQuickAction:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.leftQuickAction:focus-visible {
+  outline: 2px solid var(--petri-border-color, var(--petri-text-secondary));
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--petri-accent-bg, transparent);
+}
+
+.leftQuickActionActive {
+  background: var(--petri-accent-bg);
+  color: var(--petri-text);
+}
+
+.leftQuickAction span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* UI-335 — 左栏顶部「新建任务」悬浮行已移除：入口归组至工作台快捷区首位
+   （leftQuickAction 同款样式），孤儿 CSS 随组件移除。 */
+
+.leftPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px var(--petri-space-3) var(--petri-space-3);
+  flex-shrink: 0;
+}
+
+.leftPanelTitle {
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--petri-text-muted);
+}
+
+/* UI-308 — header 右侧按钮组（新建项目；返回工作台入口已移除） */
+.leftPanelHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.leftPanelHeaderActions .iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* UI-262 定位锚点已并入上方 .leftPanelWrap 单一定义（V2 层级单源）。 */
+
+/* UI-257 — 内联创建项目面板：路径可粘贴/可编辑，绕过系统目录面板限制 */
+.leftCreatePanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-3);
+  padding: var(--petri-space-3);
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--petri-divider);
+  background: var(--petri-bg-surface);
+}
+
+.leftCreateRow {
+  display: flex;
+  min-width: 0;
+}
+
+.leftCreateInput {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--petri-font-mono);
+  padding: 5px var(--petri-space-3);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-canvas);
+  color: var(--petri-text);
+}
+
+.leftCreateInput:focus {
+  outline: none;
+  border-color: var(--petri-accent);
+}
+
+.leftCreateError {
+  margin: 0;
+  color: var(--petri-danger, #d9534f);
+  word-break: break-all;
+}
+
+/* UI-304 — 确认态：完整路径展示 + 自动项目名（对齐首页 UI-253 确认面板口径） */
+.leftCreateConfirmLabel {
+  margin: 0;
+  color: var(--petri-text-secondary, var(--petri-text, inherit));
+}
+
+.leftCreateConfirmPath {
+  margin: 0;
+  font-family: var(--petri-font-mono);
+  color: var(--petri-text);
+  word-break: break-all;
+}
+
+.leftCreateActions {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  flex-wrap: wrap;
+}
+
+/* UI-259 — 应用内文件夹选择器占满整行（flex-wrap 换行到按钮下方） */
+.leftCreatePickerWrap {
+  width: 100%;
+  min-width: 0;
+}
+
+.projectTreeScroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--petri-space-1) 0;
+  min-height: 0;
+}
+
+.leftPanelFooter {
+  flex-shrink: 0;
+  padding: var(--petri-space-3) 0 0;
+}
+
+.projectTreeNode {
+  display: flex;
+  flex-direction: column;
+}
+
+.projectTreeRow {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  padding: var(--petri-space-2) var(--petri-space-3);
+  cursor: pointer;
+  transition: background var(--petri-duration-fast) ease;
+  color: var(--petri-text-secondary);
+  user-select: none;
+}
+
+.projectTreeRow:hover {
+  background: var(--petri-hover);
+}
+
+.projectTreeRowActive {
+  background: var(--petri-accent-bg);
+  color: var(--petri-text);
+  font-weight: 500;
+}
+
+.projectTreeName {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: text;
+  font-size: var(--petri-font-size-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.projectTreeAddBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  color: var(--petri-text-tertiary);
+  border-radius: var(--petri-radius-sm);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--petri-duration-fast), background var(--petri-duration-fast);
+}
+
+.projectTreeRow:hover .projectTreeAddBtn,
+.projectTreeRow:focus-within .projectTreeAddBtn,
+.projectTreeAddBtn:focus-visible {
+  opacity: 1;
+}
+
+.projectTreeAddBtn:hover {
+  background: var(--petri-hover); color: var(--petri-text);
+}
+
+/* BLOCK-161 W1 键盘可达性：focus 环显形（原 opacity:0 仅 hover 显形，
+   实机 Tab 50 步困左栏——键盘用户须能看到焦点落点） */
+.projectTreeAddBtn:focus-visible {
+  outline: 2px solid var(--petri-accent);
+  outline-offset: 1px;
+  border-radius: var(--petri-radius-sm);
+}
+
+.convList {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--petri-space-1) 0;
+}
+
+.convEmpty {
+  padding: var(--petri-space-1) var(--petri-space-3) var(--petri-space-1) 34px;
+  color: var(--petri-text-muted);
+}
+
+.convItem {
+  /* BLOCK-369（NSO-W3b）DOM 预算：会话列表行视口外跳过渲染。 */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 52px;
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  padding: 5px var(--petri-space-3) 5px 26px;
+  cursor: pointer;
+  color: var(--petri-text-secondary);
+  transition: background var(--petri-duration-fast) ease;
+  user-select: none;
+}
+
+.convItem:hover {
+  background: var(--petri-hover);
+}
+
+.convItemActive {
+  background: var(--petri-accent-bg);
+  color: var(--petri-text);
+  font-weight: 500;
+}
+
+.convRunningDot {
+  width: 8px;
+  height: 8px;
+  margin: 0 2px;
+  flex: 0 0 auto;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--petri-text) 14%, transparent);
+  animation: conv-running-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes conv-running-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .convRunningDot {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+.convItemTitle {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.convItemTrashBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-muted);
+  cursor: pointer;
+  opacity: 0;
+}
+
+.convItem:hover .convItemTrashBtn,
+.convItemTrashBtn:focus-visible {
+  opacity: 1;
+}
+
+.convItemTrashBtn:hover {
+  background: var(--petri-hover);
+  color: var(--petri-status-error-fg);
+}
+
+.convItemTrashBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.25;
+}
+
+/* Branch support */
+.convItemBranch {
+  padding-left: 22px;
+}
+
+.convBranchIndicator {
+  flex: 0 0 auto;
+  color: var(--petri-text-muted);
+  margin-right: 2px;
+}
+
+.convItemForkBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-muted);
+  cursor: pointer;
+  opacity: 0;
+}
+
+.convItem:hover .convItemForkBtn,
+.convItemForkBtn:focus-visible {
+  opacity: 1;
+}
+
+.convItemForkBtn:hover {
+  background: var(--petri-hover); color: var(--petri-text);
+}
+
+.treeRenameInput {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 0 5px;
+  border: 1px solid var(--petri-accent-border);
+  border-radius: var(--petri-radius-sm);
+  outline: none;
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+  font: inherit;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--petri-text) 10%, transparent);
+}
+

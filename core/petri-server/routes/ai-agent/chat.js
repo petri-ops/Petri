@@ -13,15 +13,15 @@
  * llm-client 等拼装件）。
  */
 
-const { noStreamSubscriber } = require('../../helpers/no-stream-subscriber');
-const agentTaskLifecycle = require('../../helpers/agent-task-lifecycle');
+const { noStreamSubscriber } = require('../../helpers/agent/no-stream-subscriber');
+const agentTaskLifecycle = require('../../helpers/agent/agent-task-lifecycle');
 const path = require('node:path');
 
 const express = require('express');
 
 // BLOCK-81 P1 — 思考档位归一（中性档位词表与映射内核同源）
 const { normalizeThinkingLevel } = require('../../../shared-backend/llm-providers/thinking-level');
-const reasoningConfig = require('../../helpers/reasoning-config');
+const reasoningConfig = require('../../helpers/config/reasoning-config');
 const dbMod = require('../../db');
 const convSync = require('../../helpers/conversations');
 const {
@@ -30,7 +30,7 @@ const {
   _maybeAutoTitleConversation,
   _maybeDetectTopicShift,
 } = convSync;
-const { _getChatSummary } = require('../../helpers/chat-summary');
+const { _getChatSummary } = require('../../helpers/agent/chat-summary');
 // BLOCK-95 B1 — 历史拼装权收归后端（组装单链唯一入口）
 const { isServerHistoryAssemblyEnabled, assembleServerHistory } = require('../../helpers/history-assembly');
 // BLOCK-95 B2 — 会话级 rolling compaction（视图层投影，DB 原文不动；开关默认关）
@@ -341,10 +341,10 @@ module.exports = {
           (async () => {
             try {
               if (wantKind === 'primary' && userMessageText) {
-                const { shouldUseChitchatFastPath } = require('../../helpers/intent-router');
+                const { shouldUseChitchatFastPath } = require('../../helpers/decision/intent-router');
                 const decision = await shouldUseChitchatFastPath(userMessageText);
                 if (decision.fastPath) {
-                  const { runChitchatFastPath } = require('../../helpers/chitchat-fast-path');
+                  const { runChitchatFastPath } = require('../../helpers/agent/chitchat-fast-path');
                   await runChitchatFastPath({
                     taskId,
                     effectiveMessages,

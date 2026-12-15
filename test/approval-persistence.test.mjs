@@ -10,8 +10,8 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const persist = read('core/petri-server/helpers/approval-persistence.js');
-const guard = read('core/petri-server/helpers/guard-ack-store.js');
+const persist = read('core/petri-server/helpers/approval/approval-persistence.js');
+const guard = read('core/petri-server/helpers/approval/guard-ack-store.js');
 const approval = read('core/petri-server/helpers/approval-request-store.js');
 
 test('HK-01-1：持久化表与 load/save/delete 原语（同步、幂等）', () => {

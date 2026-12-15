@@ -24,7 +24,7 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'b206-subagent-profile-'));
 process.env.PETRI_LOCAL_DATA_DIR = dir;
 
 const schema = require(path.join(ROOT, 'core/packages/shared-config/config-schema.js'));
-const profiles = require(path.join(ROOT, 'core/petri-server/helpers/subagent-profile.js'));
+const profiles = require(path.join(ROOT, 'core/petri-server/helpers/config/subagent-profile.js'));
 const { effectiveSpawnConcurrency } = profiles;
 
 test('BLOCK-206 基线 — 对账：profile.concurrency 的域与 runtime.spawnConcurrency 逐字相等', () => {

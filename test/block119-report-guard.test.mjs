@@ -1,7 +1,7 @@
 /**
  * BLOCK-119 P2 — 子智能体汇报门契约（默认关零行为/fail-open/RETRY×1 带判词重写/复判标注）。
  *
- * 契约红线（plan §P2 + helpers/report-guard.js 头注）：
+ * 契约红线（plan §P2 + helpers/agent/report-guard.js 头注）：
  *  - 默认关：PETRI_JEV_REPORT_GUARD≠1 → 结果对象原样返回（零出站零改动）；
  *  - 非 subagent（enabled=false）→ 同上；
  *  - 降级（决策失败）=放行 + degraded 标注；
@@ -19,7 +19,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const require = createRequire(import.meta.url);
 
-const reportGuard = require(path.join(root, 'core', 'petri-server', 'helpers', 'report-guard.js'));
+const reportGuard = require(path.join(root, 'core', 'petri-server', 'helpers', 'agent', 'report-guard.js'));
 
 const NO_SLEEP = async () => {};
 const API_KEY_OVERRIDE = { apiKey: 'test-key-do-not-call-real-api' };

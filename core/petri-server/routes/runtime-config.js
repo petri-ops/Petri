@@ -20,15 +20,15 @@
  */
 
 const express = require('express');
-const network = require('../helpers/network-config');
+const network = require('../helpers/web/network-config');
 const runtime = require('../helpers/runtime-policy');
 // BLOCK-247（Q2b）— 联网检索授权面（默认关；即时生效，无"需重启"语义）
-const webSearch = require('../helpers/web-search-config');
+const webSearch = require('../helpers/web/web-search-config');
 // BLOCK-454（P3）— 扫描件 OCR 授权面（默认关；即时生效；key 走凭据族）
-const ocrConfig = require('../helpers/ocr-config');
+const ocrConfig = require('../helpers/media/ocr-config');
 // BLOCK-454（P6）— 语音（ASR/TTS）授权面（默认关；即时生效；key 走凭据族）
-const speechConfig = require('../helpers/speech-config');
-const localAsrModel = require('../helpers/local-asr-model');
+const speechConfig = require('../helpers/media/speech-config');
+const localAsrModel = require('../helpers/media/local-asr-model');
 
 function sendRejection(res, error) {
   if (error && error.message === 'config_value_rejected') {
@@ -164,7 +164,7 @@ module.exports = function mountRuntimeConfig(app) {
   // BLOCK-519 阶段二 — whisper 并列模型管理（与 SenseVoice local-models 并存，二选一下载）。
   app.get('/api/speech/whisper-models', (_req, res) => {
     try {
-      const whisperModel = require('../helpers/whisper-model');
+      const whisperModel = require('../helpers/media/whisper-model');
       return res.json({ status: 'ok', models: whisperModel.listWhisperModels() });
     } catch (error) {
       return res.status(500).json({ status: 'error', error: error.message });
@@ -173,7 +173,7 @@ module.exports = function mountRuntimeConfig(app) {
 
   app.post('/api/speech/whisper-models/:id/download', async (req, res) => {
     try {
-      const whisperModel = require('../helpers/whisper-model');
+      const whisperModel = require('../helpers/media/whisper-model');
       const result = await whisperModel.downloadWhisperModel(req.params.id);
       if (!result.ok) return res.status(400).json({ status: 'error', error: result.code, message: result.message });
       return res.json({ status: 'ok', ...result });
@@ -184,7 +184,7 @@ module.exports = function mountRuntimeConfig(app) {
 
   app.delete('/api/speech/whisper-models/:id', (req, res) => {
     try {
-      const whisperModel = require('../helpers/whisper-model');
+      const whisperModel = require('../helpers/media/whisper-model');
       const result = whisperModel.deleteWhisperModel(req.params.id);
       if (!result.ok) return res.status(400).json({ status: 'error', error: result.code });
       return res.json({ status: 'ok', ...result });
@@ -201,7 +201,7 @@ module.exports = function mountRuntimeConfig(app) {
       if (!buffer || buffer.length === 0) {
         return res.status(400).json({ status: 'error', error: 'mic_audio_empty', message: '麦克风音频为空' });
       }
-      const { transcribeMicAudio } = require('../helpers/composer-mic-transcribe');
+      const { transcribeMicAudio } = require('../helpers/media/composer-mic-transcribe');
       const result = await transcribeMicAudio({
         buffer,
         filename: String(req.query.filename || 'mic.wav'),

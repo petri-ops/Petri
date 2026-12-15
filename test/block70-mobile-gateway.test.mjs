@@ -83,11 +83,11 @@ test('BLOCK-70 sessions persist hashed tokens, authenticate and revoke', () => {
 test('BLOCK-70 gateway config defaults to off and round-trips writes', () => {
   const root = tmpRoot();
   try {
-    assert.deepEqual(readConfig(root), { enabled: false, port: 3005, bind: '0.0.0.0' });
+    assert.deepEqual(readConfig(root), { enabled: false, port: 3005, bind: '127.0.0.1' });
     assert.equal(resolveEnabled({ dataDir: root, env: {} }), false, 'must default to disabled');
     assert.equal(resolveEnabled({ dataDir: root, env: { PETRI_MOBILE_ENABLED: '1' } }), true, 'env override enables');
     const next = writeConfig(root, { enabled: true, port: 3007 });
-    assert.deepEqual(next, { enabled: true, port: 3007, bind: '0.0.0.0' });
+    assert.deepEqual(next, { enabled: true, port: 3007, bind: '127.0.0.1' });
     assert.deepEqual(readConfig(root), next);
     assert.equal(resolvePort({ dataDir: root, env: {} }), 3007);
     assert.equal(resolvePort({ dataDir: root, env: { PETRI_MOBILE_PORT: '3010' } }), 3010);

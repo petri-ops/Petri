@@ -7,7 +7,7 @@ const express = require('express');
 const db = require('./db');
 const { getPublicG0BaselineSummary } = require('../shared-backend/g0-baseline');
 const { resolveProjectModality } = require('../shared-backend/project-modality');
-const { recordFunnelEvent } = require('./helpers/funnel-log');
+const { recordFunnelEvent } = require('./helpers/observability/funnel-log');
 
 const router = express.Router();
 

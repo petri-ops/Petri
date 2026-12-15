@@ -506,7 +506,7 @@ ddlStep(db, 'ALTER TABLE tool_jobs ADD COLUMN ack_expires_at BIGINT', 'tool_jobs
 ddlStep(db, 'ALTER TABLE tool_jobs ADD COLUMN project_id TEXT', 'tool_jobs.col.project_id');
 ddlStep(db, 'ALTER TABLE tool_jobs ADD COLUMN process_pid INTEGER', 'tool_jobs.col.process_pid');
 ddlStep(db, 'ALTER TABLE tool_jobs ADD COLUMN heartbeat_at BIGINT', 'tool_jobs.col.heartbeat_at');
-// BLOCK-135（PL-3 二刀）：分析级重试计数（0=未重试；瞬态判定策略见 helpers/tool-retry-policy.js）
+// BLOCK-135（PL-3 二刀）：分析级重试计数（0=未重试；瞬态判定策略见 helpers/task/tool-retry-policy.js）
 ddlStep(db, 'ALTER TABLE tool_jobs ADD COLUMN retry_count INTEGER NOT NULL DEFAULT 0', 'tool_jobs.col.retry_count');
 ddlStep(db, 'CREATE INDEX IF NOT EXISTS idx_tool_jobs_project ON tool_jobs(project_id)', 'tool_jobs.idx_project');
 // BLOCK-57：远程执行目标（作业级 ExecutionTarget，本地永远是默认——列为 NULL 即本地路径）
