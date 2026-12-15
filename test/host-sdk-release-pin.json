@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "kind": "host-sdk-release-pin",
+  "protocolVersion": 1,
+  "kernelContractVersion": 1,
+  "hostSdkVersion": "1.0.0",
+  "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+  "hostSdkFreezeSha256": "ff5829a78837da258f4ceb6ca76fc2726c7fe9814daf78e5a3e0f0c4b918bb75",
+  "node": {
+    "minMajor": 24,
+    "testedVersions": [
+      "v24.16.0",
+      "v24.24.0"
+    ]
+  },
+  "evalBaseline": {
+    "path": "test/host-sdk-eval-baseline.json",
+    "schemaVersion": 1,
+    "kind": "host-sdk-eval-baseline"
+  },
+  "runbook": "docs/rel-1-host-sdk-version-pin-canary-rollback-2026-12-15.md"
+}

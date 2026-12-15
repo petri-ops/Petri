@@ -12009,6 +12009,26 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "rel-1-host-sdk",
+      "note": "REL-1：Host SDK 版本 pin（commit/tag、Node 绝对路径/版本、protocol schema SHA、host-sdk freeze、EVAL-1 衔接）+ 本地 canary→full 与 release/service/state 快照回滚演练；云上操作仍需发令。",
+      "patterns": [
+        "scripts/host-sdk-release-pin.mjs",
+        "scripts/host-sdk-release-drill.mjs",
+        "test/host-sdk-release-pin.json",
+        "test/host-sdk-release-drill.test.mjs",
+        "docs/rel-1-host-sdk-version-pin-canary-rollback-2026-12-15.md",
+        "acceptance/rel-1-host-sdk-2026-12-15/**"
+      ],
+      "tests": [
+        "test/host-sdk-release-drill.test.mjs",
+        "test/host-sdk-eval.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

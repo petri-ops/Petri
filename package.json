@@ -289,7 +289,9 @@
     "gate:lock-integrity": "node scripts/gate-lock-integrity.mjs",
     "eval:host-sdk": "node scripts/host-sdk-eval.mjs",
     "eval:host-sdk:gate": "node scripts/host-sdk-eval.mjs --gate",
-    "eval:host-sdk:baseline": "node scripts/host-sdk-eval.mjs --write-baseline"
+    "eval:host-sdk:baseline": "node scripts/host-sdk-eval.mjs --write-baseline",
+    "release:host-sdk:pin": "node scripts/host-sdk-release-pin.mjs",
+    "release:host-sdk:drill": "node scripts/host-sdk-release-drill.mjs"
   },
   "dependencies": {
     "@fugood/whisper.node": "1.0.13",

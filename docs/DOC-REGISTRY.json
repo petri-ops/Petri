@@ -10,11 +10,32 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 708,
+    "documentCount": 709,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 690
+    "managedMarkdown": 691
   },
   "documents": [
+    {
+      "id": "REL-1-HOST-SDK-RELEASE-PIN-CANARY-ROLLBACK-2026-12-15",
+      "path": "docs/rel-1-host-sdk-version-pin-canary-rollback-2026-12-15.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "rel-1-host-sdk-release-pin-canary-rollback",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "IN_PROGRESS",
+      "tags": [
+        "rel-1",
+        "release-pin",
+        "canary",
+        "rollback",
+        "host-sdk",
+        "governance"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 用户发令继续 REL-1：版本 pin 校验（commit/tag、Node 绝对路径版本、protocol schema SHA、host-sdk freeze、EVAL-1 gate 衔接）+ 本地 canary→full/服务/客户端/state 快照回滚演练，runbook 对齐阿里云 §4；不自动发布、不操作云（需逐项发令）。"
+    },
     {
       "id": "EVAL-1-HOST-SDK-EVAL-GATE-2026-12-15",
       "path": "docs/eval-1-host-sdk-gate-2026-12-15.md",
