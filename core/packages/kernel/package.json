@@ -13,6 +13,12 @@
     "./runtime": "./runtime/index.js",
     "./orchestration": "./orchestration/index.js",
     "./sdk": "./sdk/index.js",
+    "./model": "./model/index.js",
+    "./policy": "./policy/index.js",
+    "./agent": "./agent/index.js",
+    "./memory": "./memory/index.js",
+    "./task": "./task/index.js",
+    "./lib": "./lib/index.js",
     "./lib/redaction": "./lib/redaction.js"
   },
   "engines": {

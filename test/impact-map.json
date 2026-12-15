@@ -11409,6 +11409,32 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "agent-kernel-sdk-s4",
+      "note": "KERNEL-SDK-S4 二批内核抽取：kernel model/policy/agent/memory/task/lib/result-cards 纯模块与薄 shim、S4 Golden/证据。",
+      "patterns": [
+        "core/packages/kernel/model/**",
+        "core/packages/kernel/policy/**",
+        "core/packages/kernel/agent/**",
+        "core/packages/kernel/memory/**",
+        "core/packages/kernel/task/**",
+        "core/packages/kernel/lib/**",
+        "core/packages/kernel/loop/result-cards.js",
+        "scripts/agent-kernel-sdk-s4.mjs",
+        "test/agent-kernel-sdk-s4.test.mjs",
+        "acceptance/agent-kernel-sdk-s4/**"
+      ],
+      "tests": [
+        "test/agent-kernel-sdk-s4.test.mjs",
+        "test/model-profile.test.mjs",
+        "test/block56-model-fallback.test.mjs",
+        "test/block322-mesh-format-single-source.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

@@ -78,7 +78,7 @@ test('BLOCK-322 — 字节上限只有一个数值', () => {
   //（值不变、形态变派生）——跨语言值对等语义保持：后端派生常量 == 前端字面量 == Python 换算值。
   assert.equal(limit(backend, 'MAX_MESH_BYTES'), 'MAX_ASSET_BYTES');
   assert.equal(limit(frontend, 'MAX_MESH_BYTES'), '64 * 1024 * 1024');
-  const budget = read('../core/shared-backend/budget-constants.js');
+  const budget = read('../core/packages/kernel/lib/budget-constants.js');
   assert.equal(limit(budget, 'MAX_ASSET_BYTES'), '64 * 1024 * 1024', 'budget-constants 单源值必须仍是 64MB');
   // Python 侧写的是同值不同形（1MB 粒度），换算后必须等于 64MB。
   const py = blender.match(/MAX_MESH_BYTES\s*=\s*(\d+)\s*\*\s*1024\s*\*\s*1024/);

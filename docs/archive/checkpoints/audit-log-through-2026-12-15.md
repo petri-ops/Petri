@@ -50,3 +50,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T05:14:14.889Z -->
 最后更新：2026-12-15（✅ **UPG-P2-02 标杆领域包 收口（连续推进 · closeout PASS · 证据 `acceptance/upgrade-2026-12-14/UPG-P2-02-EVIDENCE.md`）**：①3 个标杆 pack `resources/built-in-packs/petri-pack-bench-{bio,cad3d,svcdoc}`（schemaVersion 2/semver 1.0.0/权限/requires.core/tests）：模板技能 SKILL.md、领域提示片段 `[BENCH-*]`、结果展示面 ui/result.html + provides.resultSurfaces、示例提示、README、黄金任务 golden/task.json + 包自测。②一键安装：`discoverAvailablePacks` 纳入仓内 built-in-packs，沿用既有 pack 注册表/商店链路。③装包即得能力：安装后贡献投影/提示注入/技能发现实测，停用即消失。④Golden（每包独立隔离后端+mock provider 真写产物）：3 包黄金判据各 3/3（合计 **9/9=100%**）、首请求 system prompt 含对应 `[BENCH-*]`、certify 自测 exit=0、install 成功；门禁 **7/7**。⑤HK-01 `test/upg-p2-02-benchmark-packs.test.mjs` **5/5**；既有 pack 回归 27/27；0 新依赖；18 WIP 零触碰。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T05:21:47.854Z -->
+最后更新：2026-12-15（🚀 **UPG-P2-03 Learning loop 启动登记（active · 串行槽位 · M · 连续推进）**：plan=`docs/product-upgrade-plan-2026-12-14.md` §4 UPG-P2-03；范围=本地轨迹采集（opt-in 默认不出本机）→ replay/eval → 改进候选（prompt/skill/tool）→ 人工批准 → 发布；失败库 incidents/lessons；每版评测报告；验收=真实失败→修复→回归闭环案例 + 评测分数逐版本可对比 + 隐私承诺可验证。红线=默认不外发、不自动发布、0 新依赖、18 WIP 零触碰。G0 永久 maintained · G1 进行中（六序按令推进）。）

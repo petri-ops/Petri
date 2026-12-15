@@ -8,6 +8,12 @@ const state = require('./state');
 const runtime = require('./runtime');
 const orchestration = require('./orchestration');
 const sdk = require('./sdk');
+const lib = require('./lib');
+const model = require('./model');
+const policy = require('./policy');
+const agent = require('./agent');
+const memory = require('./memory');
+const task = require('./task');
 const redaction = require('./lib/redaction');
 
 function describeKernel() {
@@ -32,5 +38,11 @@ module.exports = {
   runtime,
   orchestration,
   sdk,
+  lib,
+  model,
+  policy,
+  agent,
+  memory,
+  task,
   redaction,
 };

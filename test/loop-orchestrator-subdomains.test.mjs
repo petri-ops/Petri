@@ -180,7 +180,8 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
       // （逻辑全部在独立 harness-integration.js + helpers/harness/*），以及验证红
       // 自动重试时的系统提示注入；无 harness 上下文（裸驱动/子 agent）零事件零变化。
       { file: 'core/petri-server/loop-orchestrator.js', anchor: 962 },
-      { file: 'core/petri-server/helpers/loop-orchestrator/result-cards.js', anchor: 94 },
+      // KERNEL-SDK-S4：result-cards 实现迁入 core/packages/kernel/loop/result-cards.js；旧路径薄 shim 2 行（棘轮下调）。
+      { file: 'core/petri-server/helpers/loop-orchestrator/result-cards.js', anchor: 2 },
       { file: 'core/petri-server/helpers/loop-orchestrator/vision-cache.js', anchor: 43 },
       // UPG-P1-01 重锚 352→391（+39）：新增 checkpoint 透传字段 + 从 loop-orchestrator 迁入
       // _loopPersistPhase 实现（原 963 行巨型文件净零保持；纯搬运行为不变）。

@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "kind": "kernel-sdk-s4-evidence",
+  "generatedAt": "2026-12-15T05:21:24.153Z",
+  "moved": {
+    "files": 30,
+    "lines": 3022,
+    "groups": [
+      "model",
+      "policy",
+      "agent",
+      "memory",
+      "task",
+      "loop/result-cards",
+      "lib/canonical-json",
+      "lib/budget-constants"
+    ]
+  },
+  "boundary": {
+    "root": "core/packages/kernel",
+    "filesScanned": 70,
+    "violations": [],
+    "ok": true
+  },
+  "smoke": {
+    "canonical": "{\"a\":2,\"b\":1}",
+    "maxAsset": 67108864,
+    "contextWindow": 128000,
+    "validated": [],
+    "permission": true,
+    "commandRisk": "rm",
+    "memoryGuard": {
+      "ok": true,
+      "content": "User prefers tabs"
+    },
+    "retrieval": [
+      "petri",
+      "kernel",
+      "memory"
+    ],
+    "resultCards": [
+      "a.txt"
+    ]
+  },
+  "shims": [
+    {
+      "old": "core/shared-backend/llm-providers/model-profile.js",
+      "new": "core/packages/kernel/model/model-profile.js",
+      "thin": true
+    },
+    {
+      "old": "core/shared-backend/llm-providers/protocol-conversion.js",
+      "new": "core/packages/kernel/model/protocol-conversion.js",
+      "thin": true
+    },
+    {
+      "old": "core/shared-backend/llm-providers/protocol-usage.js",
+      "new": "core/packages/kernel/model/protocol-usage.js",
+      "thin": true
+    },
+    {
+      "old": "core/shared-backend/llm-providers/stream-aggregate.js",
+      "new": "core/packages/kernel/model/stream-aggregate.js",
+      "thin": true
+    },
+    {
+      "old": "core/shared-backend/llm-providers/dsml-guard.js",
+      "new": "core/packages/kernel/model/dsml-guard.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/model/model-fallback-policy.js",
+      "new": "core/packages/kernel/model/model-fallback-policy.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/model/model-timeout.js",
+      "new": "core/packages/kernel/model/model-timeout.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/model/model-token-ratios.js",
+      "new": "core/packages/kernel/model/model-token-ratios.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/model/run-usage.js",
+      "new": "core/packages/kernel/model/run-usage.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/approval/permissions-contract.js",
+      "new": "core/packages/kernel/policy/permissions-contract.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/approval/command-risk-rules.js",
+      "new": "core/packages/kernel/policy/command-risk-rules.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/approval/command-risk-spans.js",
+      "new": "core/packages/kernel/policy/command-risk-spans.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/approval/upload-domain-validation.js",
+      "new": "core/packages/kernel/policy/upload-domain-validation.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/agent/agent-execution-policy.js",
+      "new": "core/packages/kernel/agent/agent-execution-policy.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/agent/agent-pause.js",
+      "new": "core/packages/kernel/agent/agent-pause.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/agent/agent-reconciliation.js",
+      "new": "core/packages/kernel/agent/agent-reconciliation.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/agent/agent-task-lifecycle.js",
+      "new": "core/packages/kernel/agent/agent-task-lifecycle.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/agent/context-freshness.js",
+      "new": "core/packages/kernel/agent/context-freshness.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/agent/generation-intent.js",
+      "new": "core/packages/kernel/agent/generation-intent.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/agent/json-schema-subset.js",
+      "new": "core/packages/kernel/agent/json-schema-subset.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/agent/no-stream-subscriber.js",
+      "new": "core/packages/kernel/agent/no-stream-subscriber.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/agent/prompt-enhance-retry.js",
+      "new": "core/packages/kernel/agent/prompt-enhance-retry.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/agent/provider-tool-names.js",
+      "new": "core/packages/kernel/agent/provider-tool-names.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/memory/memory-guard.js",
+      "new": "core/packages/kernel/memory/memory-guard.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/memory/local-retrieval.js",
+      "new": "core/packages/kernel/memory/local-retrieval.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/memory/embedding-dim-guard.js",
+      "new": "core/packages/kernel/memory/embedding-dim-guard.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/loop-orchestrator/result-cards.js",
+      "new": "core/packages/kernel/loop/result-cards.js",
+      "thin": true
+    },
+    {
+      "old": "core/petri-server/helpers/task/tool-job-lifecycle-registry.js",
+      "new": "core/packages/kernel/task/tool-job-lifecycle-registry.js",
+      "thin": true
+    },
+    {
+      "old": "core/shared-backend/canonical-json.js",
+      "new": "core/packages/kernel/lib/canonical-json.js",
+      "thin": true
+    },
+    {
+      "old": "core/shared-backend/budget-constants.js",
+      "new": "core/packages/kernel/lib/budget-constants.js",
+      "thin": true
+    }
+  ],
+  "gates": {
+    "allPass": true,
+    "passed": 6,
+    "total": 6,
+    "failed": [],
+    "items": [
+      {
+        "name": "extraction_surface_modules",
+        "ok": true,
+        "detail": "movedFiles=30 movedLines=3022 modules=model/policy/agent/memory/task/loop/lib"
+      },
+      {
+        "name": "shims_single_source",
+        "ok": true,
+        "detail": "30/30 thin shims same module"
+      },
+      {
+        "name": "env_coupled_not_in_kernel",
+        "ok": true,
+        "detail": "env-coupled stream-stall-watchdog/tool-retry-policy 保持宿主侧（未进内核）"
+      },
+      {
+        "name": "behavior_smoke",
+        "ok": true,
+        "detail": "canonical={\"a\":2,\"b\":1} contextWindow=128000 validated=[] permission=true retrieval=3 resultCards=1"
+      },
+      {
+        "name": "boundary_gate",
+        "ok": true,
+        "detail": "files=70 violations=0"
+      },
+      {
+        "name": "source_anchor_updated",
+        "ok": true,
+        "detail": "budget-constants 单源测试指向内核路径"
+      }
+    ]
+  },
+  "honestGaps": [
+    "env-coupled stream-stall-watchdog/tool-retry-policy 保持宿主侧（process.env 耦合，未进内核）。",
+    "providers/ai-settings/tools-executor/loop-orchestrator 等 db/routes/network/env 耦合模块仍留宿主 adapter；下一包 S5 补参考 provider adapter、模型规划器与模拟 packaged 路径测试。"
+  ]
+}

@@ -9,4 +9,5 @@ module.exports = {
   repairStrategy: require('./loop-repair-strategy.js'),
   checkpoint: require('./loop-checkpoint.js'),
   stallResume: require('./loop-stall-resume.js'),
+  resultCards: require('./result-cards.js'),
 };
