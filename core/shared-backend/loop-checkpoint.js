@@ -55,7 +55,7 @@ function buildIterationCheckpoint({
   repairAttempt = null,
   toolJobId = null,
   artifactIds = [],
-  costSnapshot = null,
+  costSnapshot = null, harnessState = null, failureExplanation = null,
 }) {
   const checkpoint = {
     schemaVersion: CHECKPOINT_VERSION,
@@ -74,7 +74,7 @@ function buildIterationCheckpoint({
     repairAttempt: repairAttempt ? sanitizeRepairAttempt(repairAttempt) : null,
     toolJobId: toolJobId || null,
     artifactIds: Object.freeze([...(artifactIds || [])]),
-    costSnapshot: costSnapshot ? Object.freeze({ ...costSnapshot }) : null,
+    costSnapshot: costSnapshot ? Object.freeze({ ...costSnapshot }) : null, ...(harnessState || failureExplanation ? { ...(harnessState ? { harnessState } : {}), ...(failureExplanation ? { failureExplanation } : {}) } : {}),
     createdAt: new Date().toISOString(),
   };
   return Object.freeze(checkpoint);

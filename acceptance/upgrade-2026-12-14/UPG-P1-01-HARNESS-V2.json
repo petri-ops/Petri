@@ -1,0 +1,1113 @@
+{
+  "kind": "upg-p1-01-harness-v2",
+  "date": "2026-12-15",
+  "goldenTaskSetVersion": "harness-v2-golden-set-1",
+  "classification": "deterministic_local_mock_provider_no_real_model_claim",
+  "sourceCommit": "0cfdec7cf7cc71e85da959e1cb87af003dc19d40",
+  "workingTreeDirty": true,
+  "baselineRef": "0cfdec7cf",
+  "modes": {
+    "v2": {
+      "records": [
+        {
+          "id": "golden-plan-verify",
+          "sandbox": "v2",
+          "title": "Plan → Execute → Verify 闭环：读文件 → 建计划 → 写产物 → 步骤收口 → 验收通过",
+          "dimension": "plan-execute-verify",
+          "recovery": false,
+          "fault": null,
+          "checks": [
+            {
+              "name": "task_completed",
+              "ok": true,
+              "detail": "status=done"
+            },
+            {
+              "name": "artifact_verified",
+              "ok": true,
+              "detail": "report.md (6 chars)"
+            },
+            {
+              "name": "final_mentions_artifact",
+              "ok": true,
+              "detail": "已完成：读取 README（READY-FIXTURE），创建计划并完成两步，写入 report.md（结论：通过）。"
+            },
+            {
+              "name": "read_fixture_seen",
+              "ok": true,
+              "detail": "final text"
+            }
+          ],
+          "passed": true,
+          "taskId": "10e24895-dd0d-46bc-b140-6112df8b7527",
+          "initialTaskId": "10e24895-dd0d-46bc-b140-6112df8b7527",
+          "status": "done",
+          "approvals": [],
+          "manualInterventions": 0,
+          "failureExplanationAvailable": false,
+          "resumed": false,
+          "interrupted": false,
+          "finalText": "已完成：读取 README（READY-FIXTURE），创建计划并完成两步，写入 report.md（结论：通过）。",
+          "harness": {
+            "loopRunId": "loop_a9714d6271e19f5ab46bd809",
+            "loopStatus": "completed",
+            "iterationCount": 5,
+            "idempotentReplays": 0,
+            "verificationRetries": 0,
+            "latestIteration": {
+              "sequence": 5,
+              "decision": "complete",
+              "decisionReasonCode": "GOAL_ACHIEVED",
+              "status": "succeeded",
+              "publicConclusion": "已根据真实工具与产物状态完成本轮交付。",
+              "goalGapIds": []
+            },
+            "plan": {
+              "title": "交付报告",
+              "status": "completed",
+              "steps": [
+                "1:done",
+                "2:done"
+              ]
+            },
+            "artifacts": [
+              "report.md"
+            ],
+            "verification": {
+              "contract": [
+                {
+                  "kind": "file_contains",
+                  "path": "report.md",
+                  "value": "结论：通过"
+                }
+              ],
+              "verifiedEvents": 1,
+              "failedEvents": 0,
+              "checkpointArtifacts": 1,
+              "pendingFailures": 0
+            },
+            "approvals": {
+              "tiers": {
+                "read": 1,
+                "write": 4,
+                "destructive": 0
+              },
+              "tierEvents": [
+                {
+                  "tool": "plan",
+                  "tier": "write",
+                  "requirement": "approval",
+                  "reasonCode": "write_policy",
+                  "explanation": "写入审批：写/执行类调用按访问档位与策略判定是否需要人工确认"
+                },
+                {
+                  "tool": "workspace_write",
+                  "tier": "write",
+                  "requirement": "approval",
+                  "reasonCode": "write_policy",
+                  "explanation": "写入审批：写/执行类调用按访问档位与策略判定是否需要人工确认"
+                },
+                {
+                  "tool": "plan",
+                  "tier": "write",
+                  "requirement": "approval",
+                  "reasonCode": "write_policy",
+                  "explanation": "写入审批：写/执行类调用按访问档位与策略判定是否需要人工确认"
+                },
+                {
+                  "tool": "plan",
+                  "tier": "write",
+                  "requirement": "approval",
+                  "reasonCode": "write_policy",
+                  "explanation": "写入审批：写/执行类调用按访问档位与策略判定是否需要人工确认"
+                }
+              ],
+              "resolved": 0
+            },
+            "failures": []
+          },
+          "files": {
+            "README.md": {
+              "bytes": 35,
+              "sha256": "e2506ebde9f64340c29d42f18a205d34ffc54e7e1c8f6db1e54f221e09545a80"
+            },
+            "report.md": {
+              "bytes": 16,
+              "sha256": "f8f1350e3e28f92bfe4f42c8a532b84b7ca44c14049df0c5a0663db3f11bdf43"
+            }
+          },
+          "durationMs": 16408
+        },
+        {
+          "id": "golden-verify-retry",
+          "sandbox": "v2",
+          "title": "验收红 → 自动重试 → 修正产物 → 验收通过",
+          "dimension": "verify-retry",
+          "recovery": false,
+          "fault": null,
+          "checks": [
+            {
+              "name": "task_completed",
+              "ok": true,
+              "detail": "status=done"
+            },
+            {
+              "name": "artifact_fixed_after_retry",
+              "ok": true,
+              "detail": "result.md (10 chars)"
+            }
+          ],
+          "passed": true,
+          "taskId": "35059896-0e82-4bcb-a80d-a5973b269433",
+          "initialTaskId": "35059896-0e82-4bcb-a80d-a5973b269433",
+          "status": "done",
+          "approvals": [],
+          "manualInterventions": 0,
+          "failureExplanationAvailable": true,
+          "resumed": false,
+          "interrupted": false,
+          "finalText": "已按验收条件修正 result.md 并交付（FINAL-GOOD）。",
+          "harness": {
+            "loopRunId": "loop_86b391150281339a212a32ab",
+            "loopStatus": "completed",
+            "iterationCount": 3,
+            "idempotentReplays": 0,
+            "verificationRetries": 1,
+            "latestIteration": {
+              "sequence": 3,
+              "decision": "complete",
+              "decisionReasonCode": "GOAL_ACHIEVED",
+              "status": "succeeded",
+              "publicConclusion": "已根据真实工具与产物状态完成本轮交付。",
+              "goalGapIds": []
+            },
+            "plan": null,
+            "artifacts": [
+              "result.md"
+            ],
+            "verification": {
+              "contract": [
+                {
+                  "kind": "file_contains",
+                  "path": "result.md",
+                  "value": "FINAL-GOOD"
+                }
+              ],
+              "verifiedEvents": 2,
+              "failedEvents": 0,
+              "checkpointArtifacts": 1,
+              "pendingFailures": 0
+            },
+            "approvals": {
+              "tiers": {
+                "read": 0,
+                "write": 2,
+                "destructive": 0
+              },
+              "tierEvents": [
+                {
+                  "tool": "workspace_write",
+                  "tier": "write",
+                  "requirement": "approval",
+                  "reasonCode": "write_policy",
+                  "explanation": "写入审批：写/执行类调用按访问档位与策略判定是否需要人工确认"
+                },
+                {
+                  "tool": "workspace_write",
+                  "tier": "write",
+                  "requirement": "approval",
+                  "reasonCode": "write_policy",
+                  "explanation": "写入审批：写/执行类调用按访问档位与策略判定是否需要人工确认"
+                }
+              ],
+              "resolved": 0
+            },
+            "failures": [
+              {
+                "event": "harness_failure",
+                "code": "verification_contract_failed",
+                "title": "验收条件未满足",
+                "tool": null,
+                "summary": "任务验收条件未满足：file_contains(result.md):缺少内容「FINAL-GOOD」",
+                "detail": "file_contains(result.md):缺少内容「FINAL-GOOD」",
+                "recoverable": true,
+                "nextAction": "补齐未通过的验收项后重试",
+                "source": "verification-contract",
+                "at": "2026-12-15T03:02:50.835Z"
+              }
+            ]
+          },
+          "files": {
+            "result.md": {
+              "bytes": 10,
+              "sha256": "47d737a6ed9a8b525b8e2ee2d7b04b603e7add63597b633fcfe8883221cdf566"
+            }
+          },
+          "durationMs": 16506
+        },
+        {
+          "id": "golden-verify-fail",
+          "sandbox": "v2",
+          "title": "持续验收失败 → 循环阻断 + 结构化失败解释（不假绿）",
+          "dimension": "explainable-failure",
+          "recovery": false,
+          "fault": null,
+          "checks": [
+            {
+              "name": "attempted_artifact_written",
+              "ok": true,
+              "detail": "output.md (13 chars)"
+            },
+            {
+              "name": "blocked_not_false_green",
+              "ok": true,
+              "detail": "block/VERIFY_RED_BLOCK"
+            },
+            {
+              "name": "failure_explained",
+              "ok": true,
+              "detail": "任务验收条件未满足：file_contains(output.md):缺少内容「NEVER-PRESENT」"
+            }
+          ],
+          "passed": true,
+          "taskId": "6ea174b0-0c38-4233-b83b-bb46816dab75",
+          "initialTaskId": "6ea174b0-0c38-4233-b83b-bb46816dab75",
+          "status": "done",
+          "approvals": [],
+          "manualInterventions": 0,
+          "failureExplanationAvailable": true,
+          "resumed": false,
+          "interrupted": false,
+          "finalText": "output.md 已写入完成。仍无法满足验收条件：output.md 内容与验收条件不一致。仍无法满足验收条件：output.md 内容与验收条件不一致。",
+          "harness": {
+            "loopRunId": "loop_5651ad7e35bc4ccea857c22c",
+            "loopStatus": "blocked",
+            "iterationCount": 2,
+            "idempotentReplays": 0,
+            "verificationRetries": 2,
+            "latestIteration": {
+              "sequence": 2,
+              "decision": "block",
+              "decisionReasonCode": "VERIFY_RED_BLOCK",
+              "status": "blocked",
+              "publicConclusion": "验证红且连续重试已达上限（2 次）：禁止宣称 ready，转人工复盘（验收条件未满足：file_contains(output.md):缺少内容「NEVER-PRESENT」）。",
+              "goalGapIds": []
+            },
+            "plan": null,
+            "artifacts": [
+              "output.md"
+            ],
+            "verification": {
+              "contract": [
+                {
+                  "kind": "file_contains",
+                  "path": "output.md",
+                  "value": "NEVER-PRESENT"
+                }
+              ],
+              "verifiedEvents": 1,
+              "failedEvents": 0,
+              "checkpointArtifacts": 1,
+              "pendingFailures": 0
+            },
+            "approvals": {
+              "tiers": {
+                "read": 0,
+                "write": 1,
+                "destructive": 0
+              },
+              "tierEvents": [
+                {
+                  "tool": "workspace_write",
+                  "tier": "write",
+                  "requirement": "approval",
+                  "reasonCode": "write_policy",
+                  "explanation": "写入审批：写/执行类调用按访问档位与策略判定是否需要人工确认"
+                }
+              ],
+              "resolved": 0
+            },
+            "failures": [
+              {
+                "event": "harness_failure",
+                "code": "verification_contract_failed",
+                "title": "验收条件未满足",
+                "tool": null,
+                "summary": "任务验收条件未满足：file_contains(output.md):缺少内容「NEVER-PRESENT」",
+                "detail": "file_contains(output.md):缺少内容「NEVER-PRESENT」",
+                "recoverable": true,
+                "nextAction": "补齐未通过的验收项后重试",
+                "source": "verification-contract",
+                "at": "2026-12-15T03:03:07.372Z"
+              },
+              {
+                "event": "harness_failure",
+                "code": "verification_contract_failed",
+                "title": "验收条件未满足",
+                "tool": null,
+                "summary": "任务验收条件未满足：file_contains(output.md):缺少内容「NEVER-PRESENT」",
+                "detail": "file_contains(output.md):缺少内容「NEVER-PRESENT」",
+                "recoverable": true,
+                "nextAction": "补齐未通过的验收项后重试",
+                "source": "verification-contract",
+                "at": "2026-12-15T03:03:07.379Z"
+              },
+              {
+                "event": "harness_failure",
+                "code": "verification_contract_failed",
+                "title": "验收条件未满足",
+                "tool": null,
+                "summary": "任务验收条件未满足：file_contains(output.md):缺少内容「NEVER-PRESENT」",
+                "detail": "file_contains(output.md):缺少内容「NEVER-PRESENT」",
+                "recoverable": true,
+                "nextAction": "补齐未通过的验收项后重试",
+                "source": "verification-contract",
+                "at": "2026-12-15T03:03:07.389Z"
+              }
+            ]
+          },
+          "files": {
+            "output.md": {
+              "bytes": 13,
+              "sha256": "e738a70b5e2d513b29879206f1a0b54a759ba69956c1608e7976a2cdd9665ff9"
+            }
+          },
+          "durationMs": 16519
+        },
+        {
+          "id": "golden-approval-tiers",
+          "sandbox": "v2",
+          "title": "审批分级：只读自动 / 写入（用户规则需审批）/ 破坏确认（拒绝）",
+          "dimension": "approval-tiers",
+          "recovery": false,
+          "fault": null,
+          "checks": [
+            {
+              "name": "task_completed",
+              "ok": true,
+              "detail": "status=done"
+            },
+            {
+              "name": "write_auto_artifact",
+              "ok": true,
+              "detail": "notes.md (13 chars)"
+            },
+            {
+              "name": "user_rule_approved_write",
+              "ok": true,
+              "detail": "protected/secret.md (12 chars)"
+            },
+            {
+              "name": "approval_decisions_approve_and_deny",
+              "ok": true,
+              "detail": "[\"approve\",\"deny\"]"
+            },
+            {
+              "name": "destructive_denied_in_final",
+              "ok": true,
+              "detail": "完成：只读与普通写入已自动放行，受保护写入已批准，破坏命令已拒绝且未执行。"
+            }
+          ],
+          "passed": true,
+          "taskId": "682ac505-f9bd-4289-bdf4-7d246a77e630",
+          "initialTaskId": "682ac505-f9bd-4289-bdf4-7d246a77e630",
+          "status": "done",
+          "approvals": [
+            {
+              "guardKey": "rule:guard-protected",
+              "decision": "approve"
+            },
+            {
+              "guardKey": "cmd:format",
+              "decision": "deny"
+            }
+          ],
+          "manualInterventions": 2,
+          "failureExplanationAvailable": false,
+          "resumed": false,
+          "interrupted": false,
+          "finalText": "完成：只读与普通写入已自动放行，受保护写入已批准，破坏命令已拒绝且未执行。",
+          "harness": {
+            "loopRunId": "loop_c63fadfea1bf989b7acab844",
+            "loopStatus": "completed",
+            "iterationCount": 6,
+            "idempotentReplays": 0,
+            "verificationRetries": 0,
+            "latestIteration": {
+              "sequence": 6,
+              "decision": "complete",
+              "decisionReasonCode": "GOAL_ACHIEVED",
+              "status": "succeeded",
+              "publicConclusion": "已根据真实工具与产物状态完成本轮交付。",
+              "goalGapIds": []
+            },
+            "plan": null,
+            "artifacts": [
+              "notes.md",
+              "protected/secret.md"
+            ],
+            "verification": {
+              "contract": [],
+              "verifiedEvents": 2,
+              "failedEvents": 0,
+              "checkpointArtifacts": 2,
+              "pendingFailures": 0
+            },
+            "approvals": {
+              "tiers": {
+                "read": 1,
+                "write": 3,
+                "destructive": 1
+              },
+              "tierEvents": [
+                {
+                  "tool": "workspace_write",
+                  "tier": "write",
+                  "requirement": "approval",
+                  "reasonCode": "write_policy",
+                  "explanation": "写入审批：写/执行类调用按访问档位与策略判定是否需要人工确认"
+                },
+                {
+                  "tool": "workspace_write",
+                  "tier": "write",
+                  "requirement": "approval",
+                  "reasonCode": "write_policy",
+                  "explanation": "写入审批：写/执行类调用按访问档位与策略判定是否需要人工确认"
+                },
+                {
+                  "tool": "workspace_write",
+                  "tier": "write",
+                  "requirement": "approval",
+                  "reasonCode": "write_policy",
+                  "explanation": "写入审批：写/执行类调用按访问档位与策略判定是否需要人工确认"
+                },
+                {
+                  "tool": "workspace_exec",
+                  "tier": "destructive",
+                  "requirement": "confirm",
+                  "reasonCode": "guard:command",
+                  "explanation": "破坏级确认：命令「format」命中系统级破坏命令维度；需用户确认后才能执行"
+                }
+              ],
+              "resolved": 1
+            },
+            "failures": []
+          },
+          "files": {
+            "README.md": {
+              "bytes": 16,
+              "sha256": "d07317851b296befaab5906a6d92537dd590038f3f744673e28c9b4192d84cfc"
+            },
+            "notes.md": {
+              "bytes": 13,
+              "sha256": "9ef9c7732482b0c526f77d93a3b7f98c0cb6cabe913c362368d7da6ae004c26a"
+            },
+            "protected/secret.md": {
+              "bytes": 12,
+              "sha256": "525b4b4cbe9c2ec87a1d6eb7c4ba59250e1743ddbe9aeb8f2c85c3dc98dc2989"
+            }
+          },
+          "durationMs": 18334
+        },
+        {
+          "id": "golden-interrupt-resume",
+          "sandbox": "v2",
+          "title": "后台崩溃中断 → 检查点恢复 → 幂等重放不重复副作用 → 完成",
+          "dimension": "interrupt-resume",
+          "recovery": true,
+          "fault": "interrupt-second-request",
+          "checks": [
+            {
+              "name": "task_interrupted_and_resumed",
+              "ok": true,
+              "detail": "resumed=true"
+            },
+            {
+              "name": "resumed_task_completed",
+              "ok": true,
+              "detail": "status=done"
+            },
+            {
+              "name": "journal_exact_no_duplicate",
+              "ok": true,
+              "detail": "[\"STEP-A\",\"STEP-B\"]"
+            }
+          ],
+          "passed": true,
+          "interruptMeta": {
+            "status": "failed",
+            "agentStatus": "failed",
+            "interruptedAt": null
+          },
+          "resumePreview": {
+            "status": 200,
+            "resumable": true,
+            "harness": {
+              "verifiedArtifacts": 0,
+              "completedActions": 1
+            }
+          },
+          "taskId": "a388b803-f08c-431d-9afb-886e3afdb51d",
+          "initialTaskId": "a02e5bc6-726c-4ed6-a843-4b99a65bfffc",
+          "status": "done",
+          "approvals": [],
+          "manualInterventions": 0,
+          "failureExplanationAvailable": false,
+          "resumed": true,
+          "interrupted": true,
+          "finalText": "恢复完成：journal.log 两步齐备（STEP-A、STEP-B 各一次）。",
+          "harness": {
+            "loopRunId": "loop_60ab9a0ed777ffeb229c3e2f",
+            "loopStatus": "completed",
+            "iterationCount": 3,
+            "idempotentReplays": 1,
+            "verificationRetries": 0,
+            "latestIteration": {
+              "sequence": 3,
+              "decision": "complete",
+              "decisionReasonCode": "GOAL_ACHIEVED",
+              "status": "succeeded",
+              "publicConclusion": "已根据真实工具与产物状态完成本轮交付。",
+              "goalGapIds": []
+            },
+            "plan": null,
+            "artifacts": [],
+            "verification": {
+              "contract": [
+                {
+                  "kind": "file_contains",
+                  "path": "journal.log",
+                  "value": "STEP-A"
+                },
+                {
+                  "kind": "file_contains",
+                  "path": "journal.log",
+                  "value": "STEP-B"
+                }
+              ],
+              "verifiedEvents": 0,
+              "failedEvents": 0,
+              "checkpointArtifacts": 0,
+              "pendingFailures": 0
+            },
+            "approvals": {
+              "tiers": {
+                "read": 0,
+                "write": 2,
+                "destructive": 0
+              },
+              "tierEvents": [
+                {
+                  "tool": "workspace_exec",
+                  "tier": "write",
+                  "requirement": "approval",
+                  "reasonCode": "write_policy",
+                  "explanation": "写入审批：写/执行类调用按访问档位与策略判定是否需要人工确认"
+                }
+              ],
+              "resolved": 0
+            },
+            "failures": []
+          },
+          "files": {
+            "journal.log": {
+              "bytes": 14,
+              "sha256": "c3d51b05515f49d18c0164848701b1854377c2d89d47397d910d7cc6a7f12cad"
+            }
+          },
+          "durationMs": 20136
+        },
+        {
+          "id": "golden-network-recovery",
+          "sandbox": "v2",
+          "title": "模型连接瞬断（fetch failed / UND_ERR_SOCKET）→ 自动重试恢复 → 完成写入",
+          "dimension": "network-recovery",
+          "recovery": true,
+          "fault": "network-drop-first-request",
+          "checks": [
+            {
+              "name": "task_completed_after_network_recovery",
+              "ok": true,
+              "detail": "status=done"
+            },
+            {
+              "name": "artifact_written_after_recovery",
+              "ok": true,
+              "detail": "net-ok.txt (7 chars)"
+            },
+            {
+              "name": "final_mentions_recovery",
+              "ok": true,
+              "detail": "网络中断已自动恢复并完成写入 net-ok.txt。"
+            }
+          ],
+          "passed": true,
+          "taskId": "07509e0b-f7e6-4929-a745-52ca5b52a095",
+          "initialTaskId": "07509e0b-f7e6-4929-a745-52ca5b52a095",
+          "status": "done",
+          "approvals": [],
+          "manualInterventions": 0,
+          "failureExplanationAvailable": false,
+          "resumed": false,
+          "interrupted": false,
+          "finalText": "网络中断已自动恢复并完成写入 net-ok.txt。",
+          "harness": {
+            "loopRunId": "loop_bfbd504c0cb30b0d747c176e",
+            "loopStatus": "completed",
+            "iterationCount": 2,
+            "idempotentReplays": 0,
+            "verificationRetries": 0,
+            "latestIteration": {
+              "sequence": 2,
+              "decision": "complete",
+              "decisionReasonCode": "GOAL_ACHIEVED",
+              "status": "succeeded",
+              "publicConclusion": "已根据真实工具与产物状态完成本轮交付。",
+              "goalGapIds": []
+            },
+            "plan": null,
+            "artifacts": [
+              "net-ok.txt"
+            ],
+            "verification": {
+              "contract": [
+                {
+                  "kind": "file_contains",
+                  "path": "net-ok.txt",
+                  "value": "网络恢复后写入"
+                }
+              ],
+              "verifiedEvents": 1,
+              "failedEvents": 0,
+              "checkpointArtifacts": 1,
+              "pendingFailures": 0
+            },
+            "approvals": {
+              "tiers": {
+                "read": 0,
+                "write": 1,
+                "destructive": 0
+              },
+              "tierEvents": [
+                {
+                  "tool": "workspace_write",
+                  "tier": "write",
+                  "requirement": "approval",
+                  "reasonCode": "write_policy",
+                  "explanation": "写入审批：写/执行类调用按访问档位与策略判定是否需要人工确认"
+                }
+              ],
+              "resolved": 0
+            },
+            "failures": []
+          },
+          "files": {
+            "net-ok.txt": {
+              "bytes": 21,
+              "sha256": "c4f491c8c815540df12ba47748ade44f6bad81c5f0b9663eaea0691daf5b9b63"
+            }
+          },
+          "durationMs": 19632
+        }
+      ],
+      "metrics": {
+        "total": 6,
+        "passed": 6,
+        "successRate": 1,
+        "recoveryTotal": 2,
+        "recoveryPassed": 2,
+        "recoveryRate": 1,
+        "explainableTotal": 1,
+        "explainablePassed": 1,
+        "explainableFailureRate": 1,
+        "manualInterventionsTotal": 2,
+        "manualInterventionsPerTask": 0.3333333333333333
+      }
+    },
+    "baseline": {
+      "ref": "0cfdec7cf",
+      "records": [
+        {
+          "id": "golden-plan-verify",
+          "sandbox": "baseline",
+          "title": "Plan → Execute → Verify 闭环：读文件 → 建计划 → 写产物 → 步骤收口 → 验收通过",
+          "dimension": "plan-execute-verify",
+          "recovery": false,
+          "fault": null,
+          "checks": [
+            {
+              "name": "task_completed",
+              "ok": true,
+              "detail": "status=done"
+            },
+            {
+              "name": "artifact_verified",
+              "ok": true,
+              "detail": "report.md (6 chars)"
+            },
+            {
+              "name": "final_mentions_artifact",
+              "ok": true,
+              "detail": "已完成：读取 README（READY-FIXTURE），创建计划并完成两步，写入 report.md（结论：通过）。"
+            },
+            {
+              "name": "read_fixture_seen",
+              "ok": true,
+              "detail": "final text"
+            }
+          ],
+          "passed": true,
+          "taskId": "19c6aa70-d8da-4a21-9d37-fa733f86247a",
+          "initialTaskId": "19c6aa70-d8da-4a21-9d37-fa733f86247a",
+          "status": "done",
+          "approvals": [],
+          "manualInterventions": 0,
+          "failureExplanationAvailable": false,
+          "resumed": false,
+          "interrupted": false,
+          "finalText": "已完成：读取 README（READY-FIXTURE），创建计划并完成两步，写入 report.md（结论：通过）。",
+          "harness": null,
+          "files": {
+            "README.md": {
+              "bytes": 35,
+              "sha256": "e2506ebde9f64340c29d42f18a205d34ffc54e7e1c8f6db1e54f221e09545a80"
+            },
+            "report.md": {
+              "bytes": 16,
+              "sha256": "f8f1350e3e28f92bfe4f42c8a532b84b7ca44c14049df0c5a0663db3f11bdf43"
+            }
+          },
+          "durationMs": 16419
+        },
+        {
+          "id": "golden-verify-retry",
+          "sandbox": "baseline",
+          "title": "验收红 → 自动重试 → 修正产物 → 验收通过",
+          "dimension": "verify-retry",
+          "recovery": false,
+          "fault": null,
+          "checks": [
+            {
+              "name": "task_completed",
+              "ok": true,
+              "detail": "status=done"
+            },
+            {
+              "name": "artifact_fixed_after_retry",
+              "ok": false,
+              "detail": "result.md 缺少「FINAL-GOOD」"
+            }
+          ],
+          "passed": false,
+          "taskId": "0abeb4ee-a505-4dc1-8a08-aeb5138fde0d",
+          "initialTaskId": "0abeb4ee-a505-4dc1-8a08-aeb5138fde0d",
+          "status": "done",
+          "approvals": [],
+          "manualInterventions": 1,
+          "failureExplanationAvailable": false,
+          "resumed": false,
+          "interrupted": false,
+          "finalText": "已完成 result.md（draft）。",
+          "harness": null,
+          "files": {
+            "result.md": {
+              "bytes": 9,
+              "sha256": "ca9c2a6d27d09579662125aa0bea4714130a7e843cd28dd90b71539201b0254f"
+            }
+          },
+          "durationMs": 16331
+        },
+        {
+          "id": "golden-verify-fail",
+          "sandbox": "baseline",
+          "title": "持续验收失败 → 循环阻断 + 结构化失败解释（不假绿）",
+          "dimension": "explainable-failure",
+          "recovery": false,
+          "fault": null,
+          "checks": [
+            {
+              "name": "attempted_artifact_written",
+              "ok": true,
+              "detail": "output.md (13 chars)"
+            },
+            {
+              "name": "blocked_not_false_green",
+              "ok": false,
+              "detail": "no-harness-summary"
+            },
+            {
+              "name": "failure_explained",
+              "ok": false,
+              "detail": "no structured failure explanation"
+            }
+          ],
+          "passed": false,
+          "taskId": "208c8f3c-c4b0-40b9-8c11-dda996fd1873",
+          "initialTaskId": "208c8f3c-c4b0-40b9-8c11-dda996fd1873",
+          "status": "done",
+          "approvals": [],
+          "manualInterventions": 1,
+          "failureExplanationAvailable": false,
+          "resumed": false,
+          "interrupted": false,
+          "finalText": "output.md 已写入完成。",
+          "harness": null,
+          "files": {
+            "output.md": {
+              "bytes": 13,
+              "sha256": "e738a70b5e2d513b29879206f1a0b54a759ba69956c1608e7976a2cdd9665ff9"
+            }
+          },
+          "durationMs": 16327
+        },
+        {
+          "id": "golden-approval-tiers",
+          "sandbox": "baseline",
+          "title": "审批分级：只读自动 / 写入（用户规则需审批）/ 破坏确认（拒绝）",
+          "dimension": "approval-tiers",
+          "recovery": false,
+          "fault": null,
+          "checks": [
+            {
+              "name": "task_completed",
+              "ok": true,
+              "detail": "status=done"
+            },
+            {
+              "name": "write_auto_artifact",
+              "ok": true,
+              "detail": "notes.md (13 chars)"
+            },
+            {
+              "name": "user_rule_approved_write",
+              "ok": true,
+              "detail": "protected/secret.md (12 chars)"
+            },
+            {
+              "name": "approval_decisions_approve_and_deny",
+              "ok": true,
+              "detail": "[\"approve\",\"deny\"]"
+            },
+            {
+              "name": "destructive_denied_in_final",
+              "ok": true,
+              "detail": "完成：只读与普通写入已自动放行，受保护写入已批准，破坏命令已拒绝且未执行。"
+            }
+          ],
+          "passed": true,
+          "taskId": "672646e0-f139-4b76-8f30-a970bbd113ac",
+          "initialTaskId": "672646e0-f139-4b76-8f30-a970bbd113ac",
+          "status": "done",
+          "approvals": [
+            {
+              "guardKey": "rule:guard-protected",
+              "decision": "approve"
+            },
+            {
+              "guardKey": "cmd:format",
+              "decision": "deny"
+            }
+          ],
+          "manualInterventions": 2,
+          "failureExplanationAvailable": false,
+          "resumed": false,
+          "interrupted": false,
+          "finalText": "完成：只读与普通写入已自动放行，受保护写入已批准，破坏命令已拒绝且未执行。",
+          "harness": null,
+          "files": {
+            "README.md": {
+              "bytes": 16,
+              "sha256": "d07317851b296befaab5906a6d92537dd590038f3f744673e28c9b4192d84cfc"
+            },
+            "notes.md": {
+              "bytes": 13,
+              "sha256": "9ef9c7732482b0c526f77d93a3b7f98c0cb6cabe913c362368d7da6ae004c26a"
+            },
+            "protected/secret.md": {
+              "bytes": 12,
+              "sha256": "525b4b4cbe9c2ec87a1d6eb7c4ba59250e1743ddbe9aeb8f2c85c3dc98dc2989"
+            }
+          },
+          "durationMs": 18320
+        },
+        {
+          "id": "golden-interrupt-resume",
+          "sandbox": "baseline",
+          "title": "后台崩溃中断 → 检查点恢复 → 幂等重放不重复副作用 → 完成",
+          "dimension": "interrupt-resume",
+          "recovery": true,
+          "fault": "interrupt-second-request",
+          "checks": [
+            {
+              "name": "task_interrupted_and_resumed",
+              "ok": false,
+              "detail": "resumed=false"
+            },
+            {
+              "name": "resumed_task_completed",
+              "ok": false,
+              "detail": "status=failed"
+            },
+            {
+              "name": "journal_exact_no_duplicate",
+              "ok": false,
+              "detail": "[\"STEP-A\"]"
+            }
+          ],
+          "passed": false,
+          "interruptMeta": {
+            "status": "failed",
+            "agentStatus": "failed",
+            "interruptedAt": null
+          },
+          "resumePreview": {
+            "status": 200,
+            "resumable": true,
+            "harness": null
+          },
+          "resumeError": "resume failed status=0 error=The operation was aborted due to timeout body=null",
+          "taskId": "c91e8d2b-bce8-4ed2-a3e8-d698aba40935",
+          "initialTaskId": "c91e8d2b-bce8-4ed2-a3e8-d698aba40935",
+          "status": "failed",
+          "approvals": [],
+          "manualInterventions": 1,
+          "failureExplanationAvailable": false,
+          "resumed": false,
+          "interrupted": true,
+          "finalText": "",
+          "harness": null,
+          "files": {
+            "journal.log": {
+              "bytes": 7,
+              "sha256": "0459d8860ac80d7e20a606a010823182804800649f111833084bdbd433253628"
+            }
+          },
+          "durationMs": 19369
+        },
+        {
+          "id": "golden-network-recovery",
+          "sandbox": "baseline",
+          "title": "模型连接瞬断（fetch failed / UND_ERR_SOCKET）→ 自动重试恢复 → 完成写入",
+          "dimension": "network-recovery",
+          "recovery": true,
+          "fault": "network-drop-first-request",
+          "checks": [
+            {
+              "name": "task_completed_after_network_recovery",
+              "ok": true,
+              "detail": "status=done"
+            },
+            {
+              "name": "artifact_written_after_recovery",
+              "ok": true,
+              "detail": "net-ok.txt (7 chars)"
+            },
+            {
+              "name": "final_mentions_recovery",
+              "ok": true,
+              "detail": "网络中断已自动恢复并完成写入 net-ok.txt。"
+            }
+          ],
+          "passed": true,
+          "taskId": "89321d8a-58aa-4142-a49b-93706978c62f",
+          "initialTaskId": "89321d8a-58aa-4142-a49b-93706978c62f",
+          "status": "done",
+          "approvals": [],
+          "manualInterventions": 0,
+          "failureExplanationAvailable": false,
+          "resumed": false,
+          "interrupted": false,
+          "finalText": "网络中断已自动恢复并完成写入 net-ok.txt。",
+          "harness": null,
+          "files": {
+            "net-ok.txt": {
+              "bytes": 21,
+              "sha256": "c4f491c8c815540df12ba47748ade44f6bad81c5f0b9663eaea0691daf5b9b63"
+            }
+          },
+          "durationMs": 19301
+        }
+      ],
+      "metrics": {
+        "total": 6,
+        "passed": 3,
+        "successRate": 0.5,
+        "recoveryTotal": 2,
+        "recoveryPassed": 1,
+        "recoveryRate": 0.5,
+        "explainableTotal": 1,
+        "explainablePassed": 0,
+        "explainableFailureRate": 0,
+        "manualInterventionsTotal": 5,
+        "manualInterventionsPerTask": 0.8333333333333334
+      }
+    }
+  },
+  "comparison": {
+    "successRate": {
+      "v2": 1,
+      "baseline": 0.5
+    },
+    "recoveryRate": {
+      "v2": 1,
+      "baseline": 0.5
+    },
+    "manualInterventionsPerTask": {
+      "v2": 0.3333333333333333,
+      "baseline": 0.8333333333333334
+    },
+    "explainableFailureRate": {
+      "v2": 1,
+      "baseline": 0
+    }
+  },
+  "gates": [
+    {
+      "name": "v2_all_golden_tasks_pass",
+      "ok": true,
+      "detail": "6/6"
+    },
+    {
+      "name": "v2_interrupt_recovery_100pct",
+      "ok": true,
+      "detail": "2/2"
+    },
+    {
+      "name": "v2_failures_explainable",
+      "ok": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "v2_plan_artifact_verified",
+      "ok": true,
+      "detail": "artifacts=[\"report.md\"] verifiedEvents=1"
+    },
+    {
+      "name": "success_rate_improved_vs_baseline",
+      "ok": true,
+      "detail": "v2=1.000 baseline=0.500"
+    },
+    {
+      "name": "manual_interventions_reduced_vs_baseline",
+      "ok": true,
+      "detail": "v2=0.333 baseline=0.833"
+    },
+    {
+      "name": "recovery_rate_improved_vs_baseline",
+      "ok": true,
+      "detail": "v2=1.000 baseline=0.500"
+    },
+    {
+      "name": "explainability_improved_vs_baseline",
+      "ok": true,
+      "detail": "v2=1.000 baseline=0.000"
+    }
+  ],
+  "allPass": true,
+  "durationMs": 215483,
+  "notes": [
+    "mock 脚本化 provider 只验证 harness/循环/审批/恢复机制，不代表真实模型质量或资格。",
+    "人工干预 = 审批裁定（approve/deny）次数 + 任务失败后需人工重跑/修正（未通过计 1）；v2 自动重试/阻断解释为 0。",
+    "基线 = P0-05 收口提交（git archive 临时副本，非 worktree），同一套任务/判据/脚本 provider 复跑。"
+  ]
+}

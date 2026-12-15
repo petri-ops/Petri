@@ -62,7 +62,6 @@ const { buildRunUsageEvent, createRunUsageTotals, accumulateRunUsage } = require
 const { scanPlainTextToolCalls } = require('./helpers/tools/tool-call-repair');
 // EVO-1 — Observe 自观测写入咽喉（fail-soft；5 类 catch 点旁路落本地 incidents 表，零外发）
 const { recordIncident } = require('./helpers/observability/incident-log');
-const { updateLoopRunStatus, getLoopRun } = require('./db');
 const {
   MAX_AGENT_ITERS,
   MAX_CONTINUATION_CHAINS,
@@ -115,9 +114,16 @@ const {
 // 结果卡纯函数 / vision 读缓存 / 运行持久化 / 单轮 provider 调用 / 轮后收口。
 const { pushUniqueResultCard, buildResultCardFromRunTool } = require('./helpers/loop-orchestrator/result-cards');
 const { createVisionImageCache } = require('./helpers/loop-orchestrator/vision-cache');
-const { initLoopRun, persistProgressIteration } = require('./helpers/loop-orchestrator/run-persistence');
+const { initLoopRun, persistProgressIteration, persistLoopPhase } = require('./helpers/loop-orchestrator/run-persistence');
 const { runProviderTurn } = require('./helpers/loop-orchestrator/provider-turn');
 const { processPostTurn } = require('./helpers/loop-orchestrator/post-turn');
+const {
+  initHarnessRun,
+  makeHarnessDecisionVerifier,
+  executeToolWithHarness,
+  applyHarnessToolGuards,
+  checkHarnessVerifyGate,
+} = require('./helpers/loop-orchestrator/harness-integration');
 
 /**
  * Run the agent loop state machine.
@@ -181,6 +187,7 @@ async function runLoop({
   // BLOCK-335 P0 — 验证红连续计数（跨迭代持久；验证绿即清零；上限在 loop-decision）
   let verifyRedStreak = 0;
   let loopPublicConclusion = null;
+  let harnessState = null;
 
   // ---------- Internal state ----------
   // BLOCK-51 P2 — 上下文熔断：agent-runner 已把 safeCtx（>0）放入 config.contextWindow；
@@ -273,50 +280,15 @@ async function runLoop({
 
   function _loopPersistProgressIteration(providerIteration, assistantToolActivitiesRef, eventsByCallId) {
     return persistProgressIteration({
-      loopRunId,
-      loopSequence,
-      loopIterations,
-      providerIteration,
-      assistantProgress,
-      toolCtx,
-      assistantToolActivities: assistantToolActivitiesRef,
-      toolResultEventsByCallId: eventsByCallId,
-      emit: _emit,
-      applyState: (next) => {
-        if ('loopSequence' in next) loopSequence = next.loopSequence;
-      },
+      loopRunId, loopSequence, loopIterations, providerIteration, assistantProgress, toolCtx,
+      assistantToolActivities: assistantToolActivitiesRef, toolResultEventsByCallId: eventsByCallId,
+      harnessState: harnessState ? harnessState.toCheckpoint() : null, emit: _emit,
+      applyState: (next) => { if ('loopSequence' in next) loopSequence = next.loopSequence; },
     });
   }
 
   function _loopPersistPhase(nextStatus, publicConclusion) {
-    if (!loopRunId || !nextStatus || nextStatus === 'running') return;
-    try {
-      const current = getLoopRun(loopRunId);
-      if (!current || current.loopStatus === nextStatus) return;
-      updateLoopRunStatus(loopRunId, {
-        loopStatus: nextStatus,
-        hash: current.hash,
-        json: JSON.stringify({
-          ...(current.record || {}),
-          loopStatus: nextStatus,
-          publicConclusion: publicConclusion || null,
-          completedAt: ['completed', 'failed', 'cancelled'].includes(nextStatus)
-            ? new Date().toISOString()
-            : null,
-        }),
-        updatedAt: new Date().toISOString(),
-      });
-      _emit({
-        event: 'loop_phase',
-        phase: nextStatus,
-        loopRunId,
-        publicConclusion: publicConclusion || undefined,
-        automationMode: current.automationMode,
-        executionIntent: current.executionIntent,
-      });
-    } catch (error) {
-      console.warn('[harness-loop] failed to persist phase:', error && error.message);
-    }
+    persistLoopPhase({ loopRunId, nextStatus, publicConclusion, emit: _emit });
   }
 
   // ---------- Pre-loop setup ----------
@@ -370,6 +342,13 @@ async function runLoop({
     // BLOCK-171 CP-1 — 每运行建工具取消注册表（task 锚定；单返回点 release）。
     // run_tool 等异步 job 族不受此表管辖（job 级取消走既有 /api/tools/cancel 链）。
     const toolCancellation = toolCtx.taskId ? createToolCancellation(toolCtx.taskId) : null;
+    // Harness v2（UPG-P1-01）— 主链建 LoopRun + 产物验证/幂等/检查点/验收投票（裸驱动与子 agent 零变化）。
+    harnessState = initHarnessRun({
+      toolCtx, kind, context,
+      ensureLoop: () => _loopInit(toolCtx.projectId, toolCtx.conversationId),
+      getLoopRunId: () => loopRunId, noteSilentCatch,
+    });
+    const effectiveDecisionVerifier = typeof decisionVerifier === 'function' ? decisionVerifier : makeHarnessDecisionVerifier(harnessState);
     // BLOCK-172 CP-7 — 生成参数全局缺省（ai-settings generation 键/env 覆盖；
     // 未配置=0.4/16384 零行为变化）。预算 est/headroom 同源消费，口径一致。
     const generationDefaults = (typeof toolCtx === 'object' && toolCtx && typeof toolCtx.generationDefaults === 'object')
@@ -634,6 +613,16 @@ async function runLoop({
           continue;
         }
         if (assessment.usable && !assessment.truncated) continuationGuard.recordStop();
+        if (harnessState && assessment.usable && !assessment.truncated) {
+          const gate = await checkHarnessVerifyGate({
+            harnessState, streak: verifyRedStreak, messages, content: assessment.content || msg.content || '',
+          });
+          if (gate.retry) {
+            verifyRedStreak = gate.streak;
+            for (const evt of gate.events || []) _emit(evt);
+            continue;
+          }
+        }
         
         // 上游本次没有可用正文时不得让结果工具守卫改写真因（空答复/预算耗尽/上游错误
         // 都必须原样透出），只在校验通过的回答上判定「伪成功结论」（2026-11-05 排查）。
@@ -703,21 +692,30 @@ async function runLoop({
               }
             },
           });
-          // BLOCK-171 CP-1 — 可取消调用：注册 signal 注入 toolCtx（协作取消），
-          // 结算后立即 release；不可取消调用 toolCtx 原样（零行为变化）。
-          const toolCancelSignal = toolCancellation ? toolCancellation.register(callId, name) : undefined;
-          let envelope = await executeToolCall(name, args, toolCancelSignal ? { ...toolCtx, toolCancelSignal } : toolCtx, {
-            traceId,
-            callId,
-            ...(name === 'workspace_exec' ? { onOutput: outputStream.onOutput } : {}),
+          // Harness v2 — 恢复幂等重放 + 变更前快照（回滚依据）；验证/重试/回滚经 helper 收口。
+          const harnessExec = await executeToolWithHarness({
+            harnessState, name, args, callId, traceId, iteration: iter + 1, toolCtx,
+            outputOptions: name === 'workspace_exec' ? { onOutput: outputStream.onOutput } : null,
+            registerCancel: toolCancellation ? (id, n) => toolCancellation.register(id, n) : null,
+            releaseCancel: toolCancellation ? (id) => toolCancellation.release(id) : null,
+            executeToolCall, emit: _emit,
           });
-          if (toolCancellation) toolCancellation.release(callId);
+          let envelope = harnessExec.envelope;
           outputStream.flush();
           let result = localizeToolResult(envelope.data);
           // BLOCK-56 P3 — workspace_read 附内容短指纹 + unchanged/changedSinceLastRead
           // 三态标记（内存 map 判定；不自动重读，重读与否由模型裁决）。
           if (name === 'workspace_read') {
             result = applyFreshnessMark(result, freshnessTracker, iter + 1);
+          }
+          if (harnessState && !harnessExec.replayEntry) {
+            const guarded = await applyHarnessToolGuards({
+              harnessState, name, args, callId, iteration: iter + 1, envelope,
+              preImage: harnessExec.preImage, toolCtx, retryExecute: harnessExec.executeOnce,
+              emit: _emit, noteSilentCatch, localize: localizeToolResult,
+            });
+            envelope = guarded.envelope;
+            if (guarded.patch) result = guarded.patch;
           }
           resultEditCompletionGuard.recordToolResult(name, result);
           envelope = replaceToolResultData(envelope, result);
@@ -832,8 +830,9 @@ async function runLoop({
       assistantProgress,
       assistantToolActivities,
       toolResultEventsByCallId,
-      decisionVerifier,
+      decisionVerifier: effectiveDecisionVerifier,
       goalVerifier,
+      harnessState,
       toolCtx,
       context,
       userId,
@@ -852,7 +851,7 @@ async function runLoop({
     loopState = postTurn.loopState;
     loopPublicConclusion = postTurn.loopPublicConclusion;
     verifyRedStreak = postTurn.verifyRedStreak;
-
+    if (postTurn.verifyFeedback) messages.push({ role: 'system', content: `【Harness 验证未通过（自动重试）】${postTurn.verifyFeedback}。请修正未通过的验收项后重新交付；已完成的步骤不要重复。` });
     if (!cancellationObserved && !loopAbortedByController && modelFinalized) {
       emitDone();
     }

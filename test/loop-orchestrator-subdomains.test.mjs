@@ -174,12 +174,23 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
       // helpers/loop-orchestrator/ 5 个模块（结果卡/vision 读缓存/运行持久化/单轮
       // provider 调用/轮后收口），主文件仅保留循环骨架与 B-06 tool 装配点；新模块
       // 逐个入锚（只减不增棘轮随拆分延伸），全部 ≤700 行、主文件 ≤1000 行。
-      { file: 'core/petri-server/loop-orchestrator.js', anchor: 963 },
+      // UPG-P1-01 收紧（963→962）：Harness v2 薄接线新增行由 _loopPersistPhase 抽到
+      // run-persistence.js 抵消并摘除未用 db import（巨型文件只减不增继续生效；薄接线逻辑在 harness-integration.js）：Harness v2 主链薄接线——
+      // LoopRun 起点建立、工具调用经 executeToolWithHarness/applyHarnessToolGuards
+      // （逻辑全部在独立 harness-integration.js + helpers/harness/*），以及验证红
+      // 自动重试时的系统提示注入；无 harness 上下文（裸驱动/子 agent）零事件零变化。
+      { file: 'core/petri-server/loop-orchestrator.js', anchor: 962 },
       { file: 'core/petri-server/helpers/loop-orchestrator/result-cards.js', anchor: 94 },
       { file: 'core/petri-server/helpers/loop-orchestrator/vision-cache.js', anchor: 43 },
-      { file: 'core/petri-server/helpers/loop-orchestrator/run-persistence.js', anchor: 352 },
+      // UPG-P1-01 重锚 352→391（+39）：新增 checkpoint 透传字段 + 从 loop-orchestrator 迁入
+      // _loopPersistPhase 实现（原 963 行巨型文件净零保持；纯搬运行为不变）。
+      { file: 'core/petri-server/helpers/loop-orchestrator/run-persistence.js', anchor: 391 },
       { file: 'core/petri-server/helpers/loop-orchestrator/provider-turn.js', anchor: 300 },
-      { file: 'core/petri-server/helpers/loop-orchestrator/post-turn.js', anchor: 401 },
+      // UPG-P1-01：post-turn 401→444（+43）——Plan 缺口收集/失败解释/验收投票反馈
+      // 委托 harness-integration，主文件仅新增薄调用与 checkpoint 透传；旧路径零变化。
+      { file: 'core/petri-server/helpers/loop-orchestrator/post-turn.js', anchor: 444 },
+      // UPG-P1-01 新增薄接线模块纳入棘轮（逻辑在 helpers/harness/*，本文件只做接线）。
+      { file: 'core/petri-server/helpers/loop-orchestrator/harness-integration.js', anchor: 304 },
       { file: 'core/petri-server/conversation-adapter.js', anchor: 465 },
     ];
     // 行数口径与 `wc -l` 一致（末行换行不额外计 1）。此前 readLines 用 split('\n').length，

@@ -1,6 +1,6 @@
 'use strict';
 
-const { decideAgentToolCall } = require('./agent-tool-policy');
+const { decideAgentToolCall, enrichDecisionWithTier } = require('./agent-tool-policy');
 const { getToolEntry, listBuiltinToolNames } = require('./registry');
 const { preflightWorkspaceTool } = require('./workspace-tools');
 const { bindResultStudioContextToken } = require('../packs/result-studio/result-context-binding');
@@ -93,6 +93,10 @@ function approvalFields(decision) {
     ...(decision.mcpServerId ? { mcpServerId: decision.mcpServerId } : {}),
     ...(decision.approvalVariant ? { approvalVariant: decision.approvalVariant } : {}),
     ...(decision.explanation ? { explanation: decision.explanation } : {}),
+    ...(decision.approvalTier ? { approvalTier: decision.approvalTier } : {}),
+    ...(decision.tierRequirement ? { tierRequirement: decision.tierRequirement } : {}),
+    ...(decision.tierReasonCode ? { tierReasonCode: decision.tierReasonCode } : {}),
+    ...(decision.tierExplanation ? { tierExplanation: decision.tierExplanation } : {}),
   };
 }
 
@@ -373,7 +377,10 @@ function createAgentToolInterceptor(options = {}) {
     let recordedFingerprint = null;
     try { recordedFingerprint = recordToolCall(ctx, name, boundOriginalArgs); } catch { /* 历史层故障不阻断调用 */ }
 
-    const initialDecision = decide({ name, args, ctx: decisionCtx, contract: entry.contract });
+    const initialDecision = enrichDecisionWithTier(
+      decide({ name, args, ctx: decisionCtx, contract: entry.contract }),
+      { name, args, ctx: decisionCtx, contract: entry.contract }
+    );
     if (initialDecision.decision === 'deny') {
       if (recordedFingerprint && initialDecision.error !== 'loop_guard') {
         try { require('../helpers/approval-request-store').removeToolCall(ctx, recordedFingerprint); } catch { /* ignore */ }
@@ -391,7 +398,10 @@ function createAgentToolInterceptor(options = {}) {
     if (entry.contract.category === 'workspace') {
       preflight = await workspacePreflight(name, args, decisionCtx);
     }
-    const decision = decide({ name, args, ctx: decisionCtx, contract: entry.contract, preflight });
+    const decision = enrichDecisionWithTier(
+      decide({ name, args, ctx: decisionCtx, contract: entry.contract, preflight }),
+      { name, args, ctx: decisionCtx, contract: entry.contract }
+    );
     if (decision.decision === 'deny') {
       if (recordedFingerprint && decision.error !== 'loop_guard') {
         try { require('../helpers/approval-request-store').removeToolCall(ctx, recordedFingerprint); } catch { /* ignore */ }

@@ -6,8 +6,8 @@
   "files": [
     {
       "path": "core/petri-server/loop-orchestrator.js",
-      "lines": 963,
-      "sha256": "026eb3640f543d2162e84d0adf7a3d6830536ec4a447adeb6843e1596e75e2e5",
+      "lines": 962,
+      "sha256": "d023abce8e10e8a0fccd0fc675dfdac93fab31d2cfe77aa1a4af3cd9a4023cab",
       "missing": false
     },
     {

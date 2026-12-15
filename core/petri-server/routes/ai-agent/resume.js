@@ -73,6 +73,54 @@ function buildLastModelCallSummary(conversationId) {
   };
 }
 
+function readHarnessResumeState(task) {
+  try {
+    const originalParams = task && task.params && typeof task.params === 'object' ? task.params : {};
+    const context = originalParams.context && typeof originalParams.context === 'object' ? originalParams.context : {};
+    const conversationId = originalParams.conversationId || null;
+    const projectId = context.projectId && String(context.projectId).trim() ? String(context.projectId) : null;
+    if (!conversationId || !projectId) return null;
+    const db = require('../../db');
+    const activeLoop = db.getActiveLoopRunForConversation(projectId, conversationId);
+    const latest = db.getLatestContextCheckpoint(projectId, conversationId);
+    const snapshot = latest && latest.harnessState;
+    if (!snapshot || typeof snapshot !== 'object') return null;
+    if (activeLoop && snapshot.loopRunId && snapshot.loopRunId !== activeLoop.loopRunId) return null;
+    return snapshot;
+  } catch {
+    return null;
+  }
+}
+
+function buildHarnessResumeSummary(snapshot) {
+  if (!snapshot || typeof snapshot !== 'object') return null;
+  const artifacts = Array.isArray(snapshot.artifacts) ? snapshot.artifacts.filter((a) => a && a.verified) : [];
+  const pending = Array.isArray(snapshot.pendingFailures) ? snapshot.pendingFailures : [];
+  const actions = Array.isArray(snapshot.completedActions) ? snapshot.completedActions.filter((a) => a && a.ok) : [];
+  return {
+    loopRunId: snapshot.loopRunId || null,
+    verifiedArtifacts: artifacts.map((a) => ({ path: a.path, sha256: a.sha256 || null, bytes: a.bytes || 0, tool: a.tool || null })),
+    completedActions: actions.length,
+    pendingFailures: pending.map((f) => ({ code: f.code, summary: f.summary })),
+    verificationContract: Array.isArray(snapshot.contract) ? snapshot.contract : [],
+    tierCounts: snapshot.tierCounts || null,
+  };
+}
+
+function buildHarnessResumeInstructionLines(summary) {
+  if (!summary) return [];
+  const lines = ['=== Harness 检查点（系统注入） ==='];
+  if (summary.verifiedArtifacts.length > 0) {
+    lines.push(`已验证产物：${summary.verifiedArtifacts.map((a) => `${a.path}（sha256 ${String(a.sha256 || '').slice(0, 12)}，${a.bytes} B）`).join('、')}`);
+  } else {
+    lines.push('已验证产物：无');
+  }
+  if (summary.completedActions > 0) lines.push(`已完成动作 ${summary.completedActions} 项：恢复后重复调用会自动幂等重放，不要重复执行。`);
+  if (summary.pendingFailures.length > 0) lines.push(`未解决验证失败：${summary.pendingFailures.map((f) => f.summary).join('；')}`);
+  if (summary.verificationContract.length > 0) lines.push(`验收条件：${summary.verificationContract.map((item) => `${item.kind}:${item.path}`).join('、')}`);
+  return lines;
+}
+
 module.exports = {
   /**
    * @param {object} app Express app
@@ -128,6 +176,7 @@ module.exports = {
         interruptedAt: task.interruptedAt,
         lastModelCall: buildLastModelCallSummary(conversationId),
         progressDigest: digest || null,
+        harness: buildHarnessResumeSummary(readHarnessResumeState(task)),
       });
     });
 
@@ -153,19 +202,22 @@ module.exports = {
         return res.status(409).json({ status: 'error', error: '原任务缺少可复用的请求上下文，无法续跑' });
       }
       const conversationId = originalParams.conversationId || null;
-      const context = originalParams.context && typeof originalParams.context === 'object'
-        ? originalParams.context
-        : {};
+      const context = {
+        ...(originalParams.context && typeof originalParams.context === 'object' ? originalParams.context : {}),
+        harnessResume: true,
+      };
 
       // 中断前执行进度（task_events）→ 合成恢复指令（不落 conversation 消息，transcript 可见即取证）
       let digest = '';
       try {
         digest = buildProgressDigest(agentTaskStore.getAgentTaskEventsSince(taskId, 0, AGENT_TASK_EVENTS_ALL_LIMIT));
       } catch {}
+      const harnessSummary = buildHarnessResumeSummary(readHarnessResumeState(task));
       const resumeInstruction = [
         '=== 任务恢复（系统注入，非用户输入） ===',
         '上次执行因服务重启中断。中断前的执行进度：',
         digest || '（无已记录的工具执行）',
+        ...buildHarnessResumeInstructionLines(harnessSummary),
         '请基于以上进度继续完成原任务；已完成的步骤不要重复执行。',
       ].join('\n');
       const resumeMessages = [...originalMessages, { role: 'user', content: resumeInstruction }];
@@ -236,8 +288,10 @@ module.exports = {
         });
       } catch {}
 
-      // item 86 环解耦：默认分支改走组合根 locator（注入优先语义不变）
-      const runAgentLoop = injectedRunAgentLoop || require('../../helpers/kernel-registry').getAgentLoopEntry();
+      // item 86 环解耦：默认分支改走组合根 locator（注入优先语义不变）。
+      // 服务重启冷启动由 server-main 预加载 agent-runner 组合根保证 registry 已注册。
+      const runAgentLoop = injectedRunAgentLoop
+        || require('../../helpers/kernel-registry').getAgentLoopEntry();
       setImmediate(() => {
         runAgentLoop({
           messages: resumeMessages,
@@ -271,9 +325,12 @@ module.exports = {
         resumeOfTaskId: taskId,
         interruptedAt: task.interruptedAt,
         lastModelCall,
+        harness: harnessSummary,
       });
     });
   },
   buildProgressDigest,
   buildLastModelCallSummary,
+  buildHarnessResumeSummary,
+  buildHarnessResumeInstructionLines,
 };

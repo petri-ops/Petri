@@ -11067,6 +11067,37 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "upg-p1-01-harness-v2",
+      "note": "UPG-P1-01 Harness v2：主链 Plan→Execute→Verify（产物验证/失败重试回滚/验收投票）、分级审批、checkpoint/resume 幂等恢复、后台可观测与失败解释、Golden Task 集 v2 vs P0-05 基线对照；证据 acceptance/upgrade-2026-12-14/UPG-P1-01-*。",
+      "patterns": [
+        "scripts/upg-p1-01-*.mjs",
+        "scripts/lib/upg-p1-01-*.mjs",
+        "test/upg-p1-01-harness-v2.test.mjs",
+        "acceptance/upgrade-2026-12-14/UPG-P1-01-*",
+        "core/petri-server/helpers/harness/**",
+        "core/petri-server/helpers/loop-orchestrator/harness-integration.js",
+        "core/petri-server/server-main.js",
+        "core/petri-server/helpers/loop-orchestrator/post-turn.js",
+        "core/petri-server/helpers/loop-orchestrator/run-persistence.js",
+        "core/petri-server/helpers/web/network-retry.js",
+        "core/petri-server/loop-orchestrator.js",
+        "core/shared-backend/loop-checkpoint.js",
+        "core/petri-server/agent-tools/agent-tool-policy.js",
+        "core/petri-server/agent-tools/agent-tool-interceptor.js",
+        "core/petri-server/routes/ai-agent/resume.js",
+        "core/petri-server/routes/ai-agent/harness.js",
+        "core/petri-server/routes/ai-agent/index.js",
+        "test/loop-orchestrator-subdomains.test.mjs"
+      ],
+      "tests": [
+        "test/upg-p1-01-harness-v2.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

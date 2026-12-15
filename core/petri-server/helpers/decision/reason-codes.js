@@ -113,6 +113,14 @@ const REASONS = Object.freeze({
   // —— EVO-3（BLOCK-462 期注册 · R2 清偿批清退票补登）：lesson 回滚原因域 ——
   rollback: { category: 'evolution', template: '该 lesson 已回滚（{reason}）。' },
   frequency_rebound: { category: 'evolution', template: '生效后频率回升（{before}→{after}）：自动回滚该 lesson。' },
+  // —— Harness v2 审批分级（UPG-P1-01）：只读自动 / 写入审批 / 破坏确认 + 用户规则归因 ——
+  read_only_auto: { category: 'autonomy', template: '只读调用自动放行（无需人工确认）。' },
+  write_policy: { category: 'governance', template: '写入/执行类调用按访问档位与策略判定审批。' },
+  user_rule_allow: { category: 'autonomy', template: '用户规则「{ruleId}」放行档自动执行。' },
+  user_rule_observe: { category: 'autonomy', template: '用户规则「{ruleId}」观察档命中（仅记录，不拦截）。' },
+  risk_r3: { category: 'governance', template: '工具风险等级 R3：破坏级确认。' },
+  mcp_destructive: { category: 'governance', template: 'MCP 工具声明 destructiveHint（可能不可逆）：破坏级确认。' },
+  destructive_risk: { category: 'governance', template: '高风险不可逆操作：破坏级确认。' },
 });
 
 /** 渲染原因文本：{placeholder} 按 values 替换；未注册 code 走诚实的回退文本。 */

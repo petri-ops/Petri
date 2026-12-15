@@ -28,6 +28,7 @@ const { getToolJob, persistLoopIteration } = require('../../db');
 const { decideIterationOutcome } = require('../decision/loop-decision');
 const { extractArtifactFiles } = require('./result-cards');
 const { saveLoopCheckpoint, emitIterationEvent } = require('./run-persistence');
+const { collectPlanGoalGaps, buildPostTurnFailure, explainHarnessFailure } = require('./harness-integration');
 
 /**
  * 轮后收口处理：仅 loopRunId 存在时执行；未建 run 时原样返回状态。
@@ -73,6 +74,7 @@ async function processPostTurn({
   toolResultEventsByCallId,
   decisionVerifier,
   goalVerifier,
+  harnessState = null,
   toolCtx,
   context,
   userId,
@@ -93,6 +95,8 @@ async function processPostTurn({
     conclusion = nextConclusion;
     applyState({ loopState: nextState, loopPublicConclusion: nextConclusion });
   };
+  let verifyFeedback = null;
+  const goalGapIds = harnessState ? collectPlanGoalGaps(userId, toolCtx && toolCtx.conversationId) : [];
 
   const activities = assistantToolActivities.snapshot();
   const toolJobs = activities
@@ -176,6 +180,7 @@ async function processPostTurn({
   // Failure diagnosis and repair
   let repairAttempt = null;
   let diagnosis = null;
+  let diagnosisExplanation = null;
   const failedJobs = toolJobs.filter((job) => ['failed', 'blocked'].includes(job.status));
   if (failedJobs.length > 0) {
     const primaryFailed = failedJobs.find((j) => j.toolJobId) || failedJobs[0];
@@ -216,6 +221,14 @@ async function processPostTurn({
         };
         repairAttempt = selectRepairStrategy(diagnosis, repairCtx);
       } catch (e) { noteSilentCatch('repair_strategy_select', e); }
+      if (harnessState) {
+        try {
+          diagnosisExplanation = explainHarnessFailure({
+            diagnosis,
+            toolName: primaryFailed.toolId || primaryFailed.name || null,
+          });
+        } catch { diagnosisExplanation = null; }
+      }
     }
   }
 
@@ -257,7 +270,7 @@ async function processPostTurn({
       loopRunId,
       sequence,
       observedStateDigest: stateDigest,
-      goalGapIds: [],
+      goalGapIds,
       proposedAction: null,
       decision: 'cancel',
       decisionReasonCode: REASON_CODES.TRANSIENT_RUNTIME_RETRY,
@@ -278,7 +291,10 @@ async function processPostTurn({
       iteration,
       projectId: toolCtx.projectId,
       conversationId: toolCtx.conversationId,
-      extra: { validatorResults: validatorResults.slice() },
+      extra: {
+        validatorResults: validatorResults.slice(),
+        ...(harnessState ? { harnessState: harnessState.toCheckpoint() } : {}),
+      },
     });
       applyOutcome('cancelled', iteration.publicConclusion);
       emitIterationEvent({ loopRunId, iteration, actionKey: null, emit });
@@ -334,6 +350,27 @@ async function processPostTurn({
       applyState({ verifyRedStreak: nextVerifyRedStreak });
     }
     const decision = outcome.decision;
+    const failureOutcome = harnessState
+      ? buildPostTurnFailure({
+        harnessState,
+        diagnosisExplanation,
+        verifyVote,
+        verifyVoteConsumed: outcome.verifyVoteConsumed,
+        decision,
+      })
+      : { failureExplanation: null, verifyFeedback: null };
+    const failureExplanation = failureOutcome.failureExplanation;
+    if (failureOutcome.verifyFeedback) verifyFeedback = failureOutcome.verifyFeedback;
+    if (failureExplanation) {
+      emit({
+        event: 'harness_failure',
+        loopRunId,
+        sequence: sequence + 1,
+        decision,
+        reasonCode: outcome.decisionReasonCode,
+        explanation: failureExplanation,
+      });
+    }
 
     // BLOCK-520 P2 OB-008 — 目标证据验证器：未传=零变化，观测 verdict 不改写 decision（行为裁决待主人）
     if (typeof goalVerifier === 'function' && (decision === 'complete' || decision === 'finalize')) {
@@ -355,7 +392,7 @@ async function processPostTurn({
       loopRunId,
       sequence,
       observedStateDigest: stateDigest,
-      goalGapIds: [],
+      goalGapIds,
       proposedAction: null,
       decision,
       decisionReasonCode,
@@ -374,7 +411,12 @@ async function processPostTurn({
       iteration,
       projectId: toolCtx.projectId,
       conversationId: toolCtx.conversationId,
-      extra: { validatorResults: validatorResults.slice(), repairAttempt },
+      extra: {
+        validatorResults: validatorResults.slice(),
+        repairAttempt,
+        ...(harnessState ? { harnessState: harnessState.toCheckpoint() } : {}),
+        ...(failureExplanation ? { failureExplanation } : {}),
+      },
     });
     emitIterationEvent({ loopRunId, iteration, actionKey: null, emit });
 
@@ -395,6 +437,7 @@ async function processPostTurn({
     loopState: state,
     loopPublicConclusion: conclusion,
     verifyRedStreak: nextVerifyRedStreak,
+    verifyFeedback,
   };
 }
 

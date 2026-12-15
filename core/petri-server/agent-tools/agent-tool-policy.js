@@ -22,6 +22,10 @@ const {
   callFingerprint,
   isFingerprintApproved,
 } = require('../helpers/approval-request-store');
+const {
+  classifyApprovalTier,
+  tierFields,
+} = require('../helpers/harness/approval-tiers');
 const SCIENTIFIC_SOURCE_EXTENSIONS = new Set([
   '.csv', '.tsv', '.h5ad', '.h5', '.loom', '.rds', '.rdata', '.mtx',
   '.vcf', '.bam', '.sam', '.fastq', '.fq', '.bed', '.gff', '.gtf',
@@ -498,6 +502,31 @@ function decideAgentToolCall({ name, args = {}, ctx = {}, contract, preflight = 
   });
 }
 
+/**
+ * Harness v2 审批分级外壳：不改既有判定，只在结果上附加统一三档标签与解释
+ * （read 自动 / write 审批 / destructive 确认 + 用户规则归因）。
+ */
+function enrichDecisionWithTier(decision, { name, args = {}, ctx = {}, contract } = {}) {
+  if (!decision || typeof decision !== 'object') return decision;
+  if (decision.approvalTier) return decision;
+  try {
+    const operation = effectiveOperation(name, args, contract);
+    const guard = operation.mutating ? evaluateDynamicGuards(name, args) : null;
+    const ruleMatch = operation.mutating ? evaluateUserRules(name, args, ctx) : null;
+    const info = classifyApprovalTier({
+      mutating: operation.mutating,
+      contract,
+      guard,
+      mcpApproval: ctx && ctx.mcpApproval,
+      userRule: ruleMatch,
+    });
+    const fields = tierFields(info, { guard, userRule: ruleMatch, toolName: name, mcpApproval: ctx && ctx.mcpApproval });
+    return { ...decision, ...fields };
+  } catch {
+    return decision;
+  }
+}
+
 function evaluateUserRules(name, args, ctx = {}) {
   // 纯函数委托：规则数组来自 ctx.userRules（拦截器注入），policy 不做 I/O。
   return require('../helpers/agent-user-rules').evaluateUserRules(name, args, ctx && ctx.userRules);
@@ -528,6 +557,7 @@ function evaluateLoopGuard(name, args, ctx = {}) {
 
 module.exports = {
   decideAgentToolCall,
+  enrichDecisionWithTier,
   effectiveOperation,
   evaluateUserRules,
   evaluateDynamicGuards,

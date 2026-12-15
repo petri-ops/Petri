@@ -120,11 +120,13 @@
 
 ### P1 Agent 内核深化（5–10 周）
 
-#### UPG-P1-01 Harness v2（L）
+#### UPG-P1-01 Harness v2（L；✅ 2026-12-15 已收口 · 证据 `acceptance/upgrade-2026-12-14/`）
 - **目标**：Plan → Execute → Verify 闭环成为主执行链；失败可恢复、结果可验证。
 - **任务**：规划（任务分解/计划）→ 执行（工具调用）→ 验证（每个产物有验证步骤；失败自动重试/降级/回滚）；长任务 checkpoint/resume、崩溃/断网恢复、后台任务可观测、幂等；审批分级（只读自动/写入审批/破坏确认 + 用户规则）可中断、可解释。
 - **验收**：以 P0-05 的 Golden Task 集对比：任务成功率提升、中断恢复成功率 100%（golden 集）、每任务人工干预次数下降、失败可解释；定向测试 + closeout 绿。
 - **依赖**：P0-05（golden 集基线）。
+
+> **收口（2026-12-15）**：①**主链 Plan→Execute→Verify**：primary+项目会话从 loop 起点即建 LoopRun；`harness-integration.js` 薄接线（loop-orchestrator 963→962（收紧：`_loopPersistPhase` 实现迁 run-persistence 抵消增量））；`harness-state.js` 每产物验证（workspace_write/replace pre-image + sha256/content 校验）→ 失败自动回滚+同参重试 1 次 → 仍败结构化 `artifact_verification_failed`；`context.verification[]` 验收契约作决策投票门（模型收尾前校验，红则注入原因自动重试 ≤2 次，耗尽 block `VERIFY_RED_BLOCK` 禁假绿）；Plan 未完成步骤进 loop `goalGapIds`；`harness_artifact_verified / harness_failure / harness_approval_tier` 事件。②**审批分级**：`approval-tiers.js` 统一 read 自动 / write 审批 / destructive 确认（动态防护/R3/MCP destructiveHint）+ 用户规则 first-match 归因；`enrichDecisionWithTier` 附加 `approvalTier/tierRequirement/tierReasonCode/tierExplanation`（不改既有 allow/deny 语义）；guard-ack 可中断链沿用。③**checkpoint/resume/幂等/可观测**：迭代 checkpoint 扩展 `harnessState`（已验证产物/已完成动作键/契约/分级/失败，旧形状零变化）；恢复后已完成副作用按动作键幂等重放（`harness_idempotent_replay`）；修复重启后 resume 冷加载组合根与跨重启 checkpoint 回填；`network-retry.js` 补 undici `fetch failed` cause 识别；新增只读 `GET /api/ai/agent/task/:taskId/harness`（loop/plan/artifacts/verification/approvals/failures/resumable）。④**Golden Task 集实测**（6 任务×mock 脚本 provider×隔离后端；基线 `git archive 0cfdec7cf` 同判据复跑）：v2 **6/6=100%** vs 基线 3/6=50%；恢复 **2/2=100%** vs 1/2=50%；人工干预/任务 **0.333**（2/6）vs 0.833（5/6，−60%）；失败可解释 **1/1=100%** vs 0/1=0%；门禁 **8/8**。⑤**验证**：HK-01 `test/upg-p1-01-harness-v2.test.mjs` **16/16**；loop/evals 回归 124/124、审批回归 71/71；`closeout` **28/28 全绿**；`gate:code-size`/lint ledger/types/arch/knip PASS；0 新依赖；18 项 WIP 零触碰；无 UI 视觉变更（不占 UI 台账段）。证据=`acceptance/upgrade-2026-12-14/UPG-P1-01-EVIDENCE.md` + `UPG-P1-01-HARNESS-V2.json`。
 
 #### UPG-P1-02 上下文与记忆（M）
 - **目标**：长会话不崩、记忆可控、越用越懂你。
@@ -203,7 +205,7 @@
 
 **建议首发 UPG-P0-01（基线仪表 + 审核小账，S）**：先把尺子立起来、把 3 项审核小账清零、把分支对齐，再进入 P0-02/03/04/05。之后按 P0 → P1 → P2 逐包发令。
 
-> **UPG-P0-01 已于 2026-12-14 同会话收口**；**UPG-P0-02 已于 2026-12-15 收口**（指令 156,716→59,770 字符；HK-01 6/6）；**UPG-P0-03 已于 2026-12-15 收口**（acceptance 340.78→44.68MiB / repo-eligible 48.22MiB）；**UPG-P0-04 已于 2026-12-15 收口**（Top 5 巨型文件 7,758/5,572/2,106/1,876/1,684→21/16/966/915/963；helpers 232→60；工具契约 124 分层 53/69/2 不代删；closeout 28/28；证据 `acceptance/upgrade-2026-12-14/UPG-P0-04-EVIDENCE.md`）。**UPG-P0-05 已于 2026-12-15 收口**（Golden Path 8 阶段 allPass 29/29、TTFR 4.74s；挂账 22 条 verified 9/superseded 3/deferred 10；证据 `acceptance/upgrade-2026-12-14/UPG-P0-05-EVIDENCE.md`）。**下一包 UPG-P1-01 Harness v2（L）待发令。**
+> **UPG-P0-01 已于 2026-12-14 同会话收口**；**UPG-P0-02 已于 2026-12-15 收口**（指令 156,716→59,770 字符；HK-01 6/6）；**UPG-P0-03 已于 2026-12-15 收口**（acceptance 340.78→44.68MiB / repo-eligible 48.22MiB）；**UPG-P0-04 已于 2026-12-15 收口**（Top 5 巨型文件 7,758/5,572/2,106/1,876/1,684→21/16/966/915/963；helpers 232→60；工具契约 124 分层 53/69/2 不代删；closeout 28/28；证据 `acceptance/upgrade-2026-12-14/UPG-P0-04-EVIDENCE.md`）。**UPG-P0-05 已于 2026-12-15 收口**（Golden Path 8 阶段 allPass 29/29、TTFR 4.74s；挂账 22 条 verified 9/superseded 3/deferred 10；证据 `acceptance/upgrade-2026-12-14/UPG-P0-05-EVIDENCE.md`）。**UPG-P1-01 Harness v2 已于 2026-12-15 收口**（Golden Task 集 v2 6/6 vs 基线 3/6、恢复 2/2=100%、人工干预 0.333 vs 0.833、失败可解释 1/1、门禁 8/8；HK-01 16/16；closeout 28/28；证据 `acceptance/upgrade-2026-12-14/UPG-P1-01-EVIDENCE.md`）。**下一包 UPG-P1-02 上下文与记忆（M）待发令。**
 
 ---
 

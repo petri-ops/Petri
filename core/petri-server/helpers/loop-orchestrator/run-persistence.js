@@ -32,6 +32,7 @@ const { isUserInputRequiredError } = require('../../../shared-backend/task-confi
 const {
   persistLoopRun,
   updateLoopRunStatus,
+  getLoopRun,
   listLoopIterations,
   persistLoopIteration,
   saveContextCheckpoint,
@@ -197,6 +198,8 @@ function saveLoopCheckpoint({ loopRunId, iteration, projectId, conversationId, e
       toolJobId: extra.toolJobId || null,
       artifactIds: extra.artifactIds || [],
       costSnapshot: extra.costSnapshot || null,
+      harnessState: extra.harnessState || null,
+      failureExplanation: extra.failureExplanation || null,
     });
     saveContextCheckpoint({
       ...cp,
@@ -234,6 +237,7 @@ function persistProgressIteration({
   toolCtx,
   assistantToolActivities,
   toolResultEventsByCallId,
+  harnessState = null,
   emit,
   applyState,
 }) {
@@ -338,10 +342,44 @@ function persistProgressIteration({
     conversationId: toolCtx.conversationId,
     extra: {
       toolJobId: runToolJobs.slice(-1)[0]?.toolJobId || null,
+      ...(harnessState ? { harnessState } : {}),
     },
   });
   emitIterationEvent({ loopRunId, iteration, actionKey: null, emit });
   return iteration;
+}
+
+/**
+ * 阶段终态持久化 + loop_phase 事件外发（等价于原 loop-orchestrator 内 `_loopPersistPhase`）。
+ * @param {{ loopRunId: string|null, nextStatus: string, publicConclusion?: string|null, emit: (evt: object) => void }} d
+ */
+function persistLoopPhase({ loopRunId, nextStatus, publicConclusion, emit }) {
+  if (!loopRunId || !nextStatus || nextStatus === 'running') return;
+  try {
+    const current = getLoopRun(loopRunId);
+    if (!current || current.loopStatus === nextStatus) return;
+    updateLoopRunStatus(loopRunId, {
+      loopStatus: nextStatus,
+      hash: current.hash,
+      json: JSON.stringify({
+        ...(current.record || {}),
+        loopStatus: nextStatus,
+        publicConclusion: publicConclusion || null,
+        completedAt: ['completed', 'failed', 'cancelled'].includes(nextStatus) ? new Date().toISOString() : null,
+      }),
+      updatedAt: new Date().toISOString(),
+    });
+    emit({
+      event: 'loop_phase',
+      phase: nextStatus,
+      loopRunId,
+      publicConclusion: publicConclusion || undefined,
+      automationMode: current.automationMode,
+      executionIntent: current.executionIntent,
+    });
+  } catch (error) {
+    logError('loop_phase_persist_failed', error, { loopRunId: loopRunId || null });
+  }
 }
 
 module.exports = {
@@ -349,4 +387,5 @@ module.exports = {
   emitIterationEvent,
   saveLoopCheckpoint,
   persistProgressIteration,
+  persistLoopPhase,
 };

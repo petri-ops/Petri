@@ -369,6 +369,10 @@ try {
 // ============================================================
 const { setupAiBridge } = require('./ai-bridge');
 setupAiBridge({ tempDir: TEMP_DIR });
+// UPG-P1-01 Harness v2：服务重启后 resume 可能是首个请求（chat 懒加载路径尚未触达）；
+// 在 ai-bridge/计划表等基础 schema 就绪后装载 agent-runner 组合根（注册 kernel-registry），
+// 避免冷 resume 未注册失败（顺序在 ai-bridge 之后，确保 plans.js 的补列 ALTER 能命中已建表）。
+try { require('./agent-runner'); } catch (e) { logger.warn('[p1-01] agent-runner preload failed:', e && e.message); }
 
 // buildSystemPrompt — moved to helpers/system-prompt.js
 
