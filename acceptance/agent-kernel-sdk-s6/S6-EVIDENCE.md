@@ -31,7 +31,7 @@
 
 - HK-01 `test/agent-kernel-sdk-s6.test.mjs` **6/6**（env DI+旧 wrapper、providers 迁入+shim 同源、file storage 契约、db adapter 工厂+旧 binder、route adapter 工厂+旧 binder、adapter 边界正负例）。
 - Golden `scripts/agent-kernel-sdk-s6.mjs` → `KERNEL-SDK-S6.json` **5/5**：env_di_modules、provider_adapters_package（10 providers / 12 shims）、storage_adapter_contract、db_route_adapters、boundary_gates（kernel 73/adapters 17，全 0 违规）。
-- 回归：S0–S6 HK 合并 **41/41**（35 + S6 6）；相关受影回归 **222/222**（provider/protocol/policy/command-risk/tool-router/loop persistence/durable/recovery/controller/agent-integration 等）+ harness-round2/block95/post-h9 等 **110/110**；`closeout` 28/28。
+- 回归：S0–S6 HK 合并 **35/35**；相关受影回归 **222/222**（provider/protocol/policy/command-risk/tool-router/loop persistence/durable/recovery/controller/agent-integration 等）+ harness-round2/block95/post-h9 等 **110/110**；`closeout` 28/28。
 
 ## 5. 剩余项（如实）
 
