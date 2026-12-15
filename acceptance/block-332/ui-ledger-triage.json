@@ -1,20 +1,25 @@
 {
-  "generatedAt": "2026-12-15T03:47:51.385Z",
+  "generatedAt": "2026-12-15T04:02:00.108Z",
   "ledger": "docs/ui-productization-audit.md",
-  "sections": 544,
-  "uniqueIds": 535,
+  "sections": 545,
+  "uniqueIds": 536,
   "counts": {
-    "live-missing": 17,
+    "live-missing": 18,
     "blocked": 17,
     "verified": 494,
     "closed": 16
   },
-  "debt": 34,
+  "debt": 35,
   "liveMissing": [
     {
       "id": "UI-757",
       "deps": [],
       "title": "空/载/错/恢复态组件统一（UPG-P0-05；2026-12-15 **in_progress**；代码+单测+Golden Path 实机路由不破，逐组件状态视觉待过目）"
+    },
+    {
+      "id": "UI-760",
+      "deps": [],
+      "title": "产物来源链/证据包与信任边界只读块（UPG-P1-05；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）"
     },
     {
       "id": "UI-759",

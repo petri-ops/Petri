@@ -29,6 +29,7 @@ const suggestions = require('./suggestions'); // BLOCK-264（C-36）模型侧追
 const capabilities = require('./capabilities'); // BLOCK-458 模型能力探测
 const costCap = require('./cost-cap'); // BLOCK-176 CP-18 任务级成本硬熔断
 const harness = require('./harness'); // UPG-P1-01 Harness v2 后台任务可观测端点
+const trust = require('./trust'); // UPG-P1-05 信任产品化只读面（来源链/证据包/出网与权限）
 
 // AGENT_TASK_MODE_v1：默认 task 模式（loop 后台跑 + 订阅重连），legacy 回退到直连 SSE
 const USE_AGENT_TASK_MODE = (process.env.PETRI_AGENT_TASK_MODE || 'task') !== 'legacy';
@@ -60,6 +61,7 @@ module.exports = {
     resume.register(app);
     taskActions.register(app);
     harness.register(app);
+    trust.register(app);
     decisions.register(app);
     workflow.register(app); // BLOCK-262（Q4b）
     suggestions.register(app); // BLOCK-264（C-36）
@@ -67,5 +69,5 @@ module.exports = {
   },
 
   // 子模块 surface（方便测试与子域调试）
-  _submodules: { chat, context, events, tools, backgroundProcesses, llmTranscripts, conversationChanges, resume, harness },
+  _submodules: { chat, context, events, tools, backgroundProcesses, llmTranscripts, conversationChanges, resume, harness, trust },
 };

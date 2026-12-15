@@ -35,6 +35,17 @@ interface WebAccessSnapshot {
   diagnostics: Array<{ code?: string; path?: string; message?: string }>;
 }
 
+interface TrustOverview {
+  outbound?: {
+    web?: Array<{ at?: string; tool?: string; source?: string; query?: string; ok?: boolean; status?: number; code?: string }>;
+    webCount?: number;
+    memoryCount?: number;
+  };
+  credentials?: { configuredProviders?: string[]; profilesConfigured?: number; profilesTotal?: number; backend?: string };
+  permissions?: { total?: number; tiers?: { readAuto?: number; writeApproval?: number; destructiveConfirm?: number } };
+  sandbox?: { workspaceBoundary?: string; networkBoundary?: string; credentialBoundary?: string };
+}
+
 const EMPTY: WebAccessEffective = {
   enabled: false,
   provider: 'none',
@@ -57,6 +68,7 @@ export function WebAccessPanel(): React.ReactElement {
   const [notice, setNotice] = useState<string | null>(null);
   const [diagnostics, setDiagnostics] = useState<Array<{ path?: string; message?: string }>>([]);
   const [busy, setBusy] = useState(false);
+  const [trustOverview, setTrustOverview] = useState<TrustOverview | null>(null);
 
   const applySnapshot = useCallback((next: WebAccessSnapshot) => {
     setSnapshot(next);
@@ -74,6 +86,13 @@ export function WebAccessPanel(): React.ReactElement {
       } catch {
         if (!cancelled) setNotice('加载失败');
       }
+    })();
+    void (async () => {
+      try {
+        const response = await fetch(`${getPlatformApiPrefix()}/ai/trust/overview`, { headers: authHeader() });
+        const data = (await response.json().catch(() => ({}))) as TrustOverview & { ok?: boolean };
+        if (!cancelled && response.ok && data.outbound) setTrustOverview(data);
+      } catch { /* 信任概览读取失败不阻塞联网授权面 */ }
     })();
     return () => { cancelled = true; };
   }, [applySnapshot]);
@@ -265,6 +284,32 @@ export function WebAccessPanel(): React.ReactElement {
               {[row.path, row.message].filter(Boolean).join('：')}
             </span>
           ))}
+        </div>
+      )}
+      {trustOverview && (
+        <div className={styles.field} data-testid="trust-boundary-panel">
+          <label>出网记录、凭据与权限边界（本机只读）</label>
+          <span className={styles.hint} data-testid="trust-outbound-summary">
+            出网记录：{trustOverview.outbound?.webCount ?? 0} 条联网访问 · {trustOverview.outbound?.memoryCount ?? 0} 条记忆/模型调用
+            （只记元信息，不落正文）
+          </span>
+          {(trustOverview.outbound?.web || []).slice(0, 5).map((row, index) => (
+            <span key={`out-${index}`} className={styles.hint} data-testid="trust-outbound-row">
+              {String(row.at || '').slice(0, 19).replace('T', ' ')} · {row.tool || 'web'} · {row.source || row.query || '—'} · {row.ok ? 'ok' : (row.code || `status ${row.status ?? '—'}`)}
+            </span>
+          ))}
+          <span className={styles.hint} data-testid="trust-credentials-summary">
+            凭据：已配置 {trustOverview.credentials?.profilesConfigured ?? 0}/{trustOverview.credentials?.profilesTotal ?? 0} 个模型渠道
+            （{(trustOverview.credentials?.configuredProviders || []).join('、') || '无'}）；仅展示配置状态，密钥不返回、不进入导出/证据包。
+          </span>
+          <span className={styles.hint} data-testid="trust-permissions-summary">
+            权限分级：只读自动 {trustOverview.permissions?.tiers?.readAuto ?? 0} · 写入审批 {trustOverview.permissions?.tiers?.writeApproval ?? 0} · 破坏确认 {trustOverview.permissions?.tiers?.destructiveConfirm ?? 0} 个工具
+          </span>
+          {trustOverview.sandbox?.workspaceBoundary && (
+            <span className={styles.hint} data-testid="trust-sandbox-summary">
+              沙箱与边界：{trustOverview.sandbox.workspaceBoundary}；{trustOverview.sandbox.networkBoundary || ''}
+            </span>
+          )}
         </div>
       )}
     </div>

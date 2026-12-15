@@ -11190,6 +11190,33 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "upg-p1-05-trust-productization",
+      "note": "UPG-P1-05 信任产品化：产物可读来源链（输入/命令/模型/审批/文件 diff/验证/复现）、证据包导出与纯离线校验（helper+HTTP+CLI）、出网/凭据/权限/沙箱只读界面、安全回归。证据 acceptance/upgrade-2026-12-14/UPG-P1-05-*。",
+      "patterns": [
+        "core/petri-server/helpers/trust/**",
+        "core/petri-server/routes/ai-agent/trust.js",
+        "core/petri-server/routes/ai-agent/index.js",
+        "scripts/evidence-bundle-verify.mjs",
+        "scripts/upg-p1-05-*.mjs",
+        "test/upg-p1-05-*.test.mjs",
+        "acceptance/upgrade-2026-12-14/UPG-P1-05-*",
+        "frontend/src/components/work-surface/ArtifactTrustSection.tsx",
+        "frontend/src/components/work-surface/ArtifactTrustSection.test.tsx",
+        "frontend/src/components/work-surface/GeneratedFilesSurface.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/WebAccessPanel.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/WebAccessPanel.trust.test.tsx"
+      ],
+      "tests": [
+        "test/upg-p1-05-trust-productization.test.mjs",
+        "test/execution-provenance.test.mjs",
+        "test/block247-web-tools.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

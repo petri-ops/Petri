@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "kind": "petri-evidence-bundle",
+  "generatedAt": "2026-12-15T04:02:33.672Z",
+  "offlineVerification": {
+    "algorithm": "sha256",
+    "canonicalization": "stableStringify",
+    "verifier": "scripts/evidence-bundle-verify.mjs",
+    "note": "bundleHash = sha256(stableStringify(bundle without bundleHash)); 每个含 content 的产物 sha256(content) 必须等于 artifact.sha256。"
+  },
+  "task": {
+    "taskId": "3231cf01-528b-407c-bbef-41bdcf6cc445",
+    "projectId": "p_mxo6e5cf_9veu",
+    "status": "completed",
+    "agentStatus": "done",
+    "createdAt": "2026-12-15T04:02:33.394Z",
+    "finishedAt": "2026-12-15T04:02:33.446Z",
+    "error": null
+  },
+  "artifacts": [
+    {
+      "path": "trust-artifact.md",
+      "verified": true,
+      "declaredSha256": "9cc8b72b78d51797942af53d1271080503d99c27b5370583187cb819c7e5b34a",
+      "computedSha256": "9cc8b72b78d51797942af53d1271080503d99c27b5370583187cb819c7e5b34a",
+      "sha256": "9cc8b72b78d51797942af53d1271080503d99c27b5370583187cb819c7e5b34a",
+      "sizeBytes": 34,
+      "contentStatus": "included",
+      "contentEncoding": "utf8",
+      "content": "# 证据自证\n结论：可信。\n"
+    }
+  ],
+  "provenance": {
+    "items": [
+      {
+        "path": "trust-artifact.md",
+        "artifact": {
+          "path": "trust-artifact.md",
+          "verified": true,
+          "sha256": "9cc8b72b78d51797942af53d1271080503d99c27b5370583187cb819c7e5b34a",
+          "bytes": 34
+        },
+        "sections": {
+          "input": {
+            "userRequest": "P105-TRUST 请写入 trust-artifact.md（内容含「结论：可信」）。",
+            "inputFiles": []
+          },
+          "commands": [
+            {
+              "callId": "call_p105_write_1",
+              "tool": "workspace_write",
+              "iteration": 1,
+              "at": null,
+              "argsSummary": "{\"path\":\"trust-artifact.md\",\"content\":\"# 证据自证\\n结论：可信。\\n\"}",
+              "command": null,
+              "path": "trust-artifact.md",
+              "relatedToArtifact": true
+            }
+          ],
+          "models": [
+            {
+              "model": "golden-p105-model",
+              "provider": "openai-compatible",
+              "kind": "agent_iter",
+              "calls": 2,
+              "inputTokens": 360,
+              "outputTokens": 90,
+              "cacheReadTokens": 0,
+              "estimatedCostCny": 0.0009,
+              "unknownCostCalls": 0
+            }
+          ],
+          "approvals": [
+            {
+              "event": "harness_approval_tier",
+              "tool": "workspace_write",
+              "decision": null,
+              "requirement": "approval",
+              "tier": "write",
+              "reasonCode": "write_policy",
+              "requestId": null,
+              "at": null
+            }
+          ],
+          "fileDiff": {
+            "available": true,
+            "path": "trust-artifact.md",
+            "tool": "workspace_write",
+            "callId": "call_p105_write_1",
+            "iteration": 1,
+            "added": 2,
+            "removed": 0,
+            "truncated": false,
+            "hunks": [
+              {
+                "oldStart": 1,
+                "newStart": 1,
+                "lines": [
+                  {
+                    "type": "add",
+                    "text": "# 证据自证"
+                  },
+                  {
+                    "type": "add",
+                    "text": "结论：可信。"
+                  }
+                ]
+              }
+            ]
+          },
+          "verification": [
+            {
+              "type": "harness_artifact_verified",
+              "event": "harness_artifact_verified",
+              "tool": "workspace_write",
+              "callId": "call_p105_write_1",
+              "iteration": 1,
+              "path": "trust-artifact.md",
+              "sha256": "9cc8b72b78d51797942af53d1271080503d99c27b5370583187cb819c7e5b34a",
+              "bytes": 34,
+              "checks": 4,
+              "at": null
+            }
+          ]
+        },
+        "reproduction": {
+          "steps": [
+            "workspace_write trust-artifact.md"
+          ],
+          "note": "复现步骤来自本任务已记录的工具调用；重新执行前请核对作用域与审批。"
+        },
+        "sourceChain": [
+          {
+            "step": "input",
+            "label": "用户输入",
+            "detail": "P105-TRUST 请写入 trust-artifact.md（内容含「结论：可信」）。"
+          },
+          {
+            "step": "command",
+            "label": "调用 workspace_write · trust-artifact.md",
+            "detail": "{\"path\":\"trust-artifact.md\",\"content\":\"# 证据自证\\n结论：可信。\\n\"}"
+          },
+          {
+            "step": "approval",
+            "label": "审批 approval · workspace_write",
+            "detail": "write_policy"
+          },
+          {
+            "step": "model",
+            "label": "模型 openai-compatible/golden-p105-model · 2 次",
+            "detail": "360 in / 90 out · 估算 ¥0.0009"
+          },
+          {
+            "step": "diff",
+            "label": "文件 diff workspace_write · +2 / -0",
+            "detail": "1 个 hunk"
+          },
+          {
+            "step": "verify",
+            "label": "产物已验证",
+            "detail": "sha256=9cc8b72b78d51797…"
+          }
+        ]
+      }
+    ],
+    "sourceChain": [
+      {
+        "step": "input",
+        "label": "用户输入",
+        "detail": "P105-TRUST 请写入 trust-artifact.md（内容含「结论：可信」）。"
+      },
+      {
+        "step": "command",
+        "label": "调用 workspace_write · trust-artifact.md",
+        "detail": "{\"path\":\"trust-artifact.md\",\"content\":\"# 证据自证\\n结论：可信。\\n\"}"
+      },
+      {
+        "step": "approval",
+        "label": "审批 approval · workspace_write",
+        "detail": "write_policy"
+      },
+      {
+        "step": "model",
+        "label": "模型 openai-compatible/golden-p105-model · 2 次",
+        "detail": "360 in / 90 out · 估算 ¥0.0009"
+      },
+      {
+        "step": "diff",
+        "label": "文件 diff workspace_write · +2 / -0",
+        "detail": "1 个 hunk"
+      },
+      {
+        "step": "verify",
+        "label": "产物已验证",
+        "detail": "sha256=9cc8b72b78d51797…"
+      }
+    ]
+  },
+  "bundleId": "evb_88d2d5f3056804ad",
+  "bundleHash": "88d2d5f3056804ad87c89dbe778b01222b53ce873b3d253aac347deaba75c1eb"
+}

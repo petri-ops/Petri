@@ -20,6 +20,7 @@ import {
   type GeneratedVideoArtifact,
 } from '@/lib/workSurface/generatedFileSource';
 import styles from './WorkSurfacePanels.module.css';
+import { ArtifactTrustSection } from './ArtifactTrustSection';
 
 export function GeneratedFilesSurface({
   project,
@@ -258,6 +259,7 @@ export function GeneratedFilesSurface({
           ))}
         </div>
       )}
+      <ArtifactTrustSection conversationId={conversationId} />
     </div>
   );
 }

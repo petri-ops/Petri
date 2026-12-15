@@ -11,6 +11,13 @@
 - **验证**：`StatusStates.test.tsx` 4/4；定向前端 5 文件 37/37；Golden Path 29/29（应用路由/截图不破）；`quality:types` / `quality:lint`（0 error，warnings 分域未涨）/ `quality:knip:check` PASS。
 - **边界**：逐组件状态视觉未做逐屏实机过目（偏好预审闭环待 owner 集中过目）；观感零代签保持 in_progress。证据 `acceptance/upgrade-2026-12-14/UPG-P0-05-EVIDENCE.md`。G0 永久 maintained · G1 进行中（六序按令推进）。
 
+## UI-760: 产物来源链/证据包与信任边界只读块（UPG-P1-05；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）
+
+- **来源**：UPG-P1-05 信任产品化「每个产物带 provenance / 导出证据包 / 出网记录·凭据管理·沙箱权限说明做进界面」。
+- **改动**：新增 `ArtifactTrustSection` 嵌入既有「生成文件」面板（`GeneratedFilesSurface`）：每产物来源链摘要（输入/命令/模型/审批/diff/验证）+ 复现步骤 +「导出证据包」/「离线校验」按钮（数据源 `/api/ai/agent/provenance`、`/api/ai/agent/evidence-bundle`、`/api/ai/evidence-bundle/verify`）；`WebAccessPanel` 既有位置新增只读「出网记录、凭据与权限边界」块（出网/记忆审计计数与最近记录、凭据配置状态无密钥、三档权限计数、沙箱说明；数据源 `/api/ai/trust/overview`）。无新页面/路由/入口/内联样式/样式 token。
+- **验证**：`ArtifactTrustSection.test.tsx` 2/2、`WebAccessPanel.trust.test.tsx` 1/1；既有 WebAccessPanel/GeneratedFilesSurface/theme-token-contract 35/35；后端 Golden 11/11 + HK-01 6/6。
+- **边界**：新块的实际视觉/布局未做 owner 实机过目；观感零代签保持 in_progress。G0 永久 maintained · G1 进行中（六序按令推进）。
+
 ## UI-759: 用量与成本面板任务级成本账本（UPG-P1-04；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）
 
 - **来源**：UPG-P1-04 模型路由与成本账本任务 1「任务级 token/费用账本 UI」。
