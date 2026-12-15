@@ -63,6 +63,7 @@
   font-size: var(--petri-font-size-sm);
   color: var(--petri-text-secondary);
   line-height: 1.5;
+  white-space: pre-line;
 }
 
 .error {

@@ -659,13 +659,15 @@ declare global {
         check: () => Promise<{
           ok: boolean;
           hasUpdate?: boolean;
-          info?: { version: string };
+          info?: { version: string; releaseNotes?: string };
           version?: string;
+          rollback?: { available: boolean; version?: string; path?: string; downloadedAt?: string };
           error?: string;
         }>;
         download: () => Promise<{ ok: boolean; error?: string } | void>;
         install: () => Promise<{ ok: boolean; error?: string } | void>;
-        onUpdateAvailable: (cb: (info: { version: string }) => void) => () => void;
+        rollback: () => Promise<{ ok: boolean; version?: string; path?: string; error?: string }>;
+        onUpdateAvailable: (cb: (info: { version: string; releaseNotes?: string }) => void) => () => void;
         onUpdateNotAvailable: (cb: () => void) => () => void;
         onDownloadProgress: (
           cb: (p: { ratio: number; transferred: number; total: number }) => void

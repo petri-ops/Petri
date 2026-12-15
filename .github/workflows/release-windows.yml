@@ -65,6 +65,12 @@ jobs:
         #（无 GH_TOKEN 会红）；发布统一交给下面 gh release upload 步骤。
         run: npm run build:win -- --publish never
 
+      - name: Inject release notes into update manifest
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        shell: pwsh
+        run: node scripts/upg-p2-04-release-notes.mjs --inject --manifest dist/latest-win.yml --tag "$env:RELEASE_TAG" --optional
+
       - name: Compute SHA-256
         shell: pwsh
         run: |

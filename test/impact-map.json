@@ -11278,6 +11278,49 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "upg-p2-04-delivery",
+      "note": "UPG-P2-04 交付体验收口：更新说明/更新日志（docs/releases ↔ latest-*.yml releaseNotes 注入/解析）、已验证旧包回滚与 SHA-512 复校、安装包 source map/lockfile 瘦身（electron-builder + afterPack pack-prune）、发布流水注入步骤；证据 acceptance/upgrade-2026-12-14/UPG-P2-04-*。",
+      "patterns": [
+        "src/release-notes.js",
+        "src/update-history.js",
+        "src/macos-oss-updater.js",
+        "src/windows-release-updater.js",
+        "src/ipc/auto-update.js",
+        "build/pack-prune.js",
+        "build/afterPack.js",
+        "electron-builder.yml",
+        "scripts/upg-p2-04-*.mjs",
+        "test/upg-p2-04-*.test.mjs",
+        "acceptance/upgrade-2026-12-14/UPG-P2-04-*",
+        "docs/releases/v0.0.7.md",
+        "CHANGELOG.md",
+        ".github/workflows/release.yml",
+        ".github/workflows/release-windows.yml",
+        "frontend/src/components/desktop/titlebar/UpdatePill*",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/UpdateChecker*",
+        "frontend/src/hooks/useAutoUpdate*",
+        "frontend/src/lib/electron.d.ts"
+      ],
+      "tests": [
+        "test/upg-p2-04-delivery.test.mjs",
+        "test/macos-oss-updater.test.mjs",
+        "test/windows-release-updater.test.mjs",
+        "test/update-feed-github-releases.test.mjs",
+        "test/ui705-update-pill.test.mjs",
+        "test/oss-auto-update.test.mjs",
+        "test/release-contract.test.mjs",
+        "test/block522-release-contract-alignment.test.mjs",
+        "test/item91-release-mac.test.mjs",
+        "test/release-pack-core-deps.test.mjs"
+      ],
+      "commands": [
+        "docs-check",
+        "ui-audit",
+        "frontend-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

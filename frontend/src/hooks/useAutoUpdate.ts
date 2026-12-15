@@ -14,6 +14,8 @@ export interface AutoUpdateState {
   available: boolean;
   /** Version string of the available update. */
   availableVersion: string;
+  /** UPG-P2-04: 更新说明（来自发布清单 releaseNotes）。 */
+  releaseNotes: string;
   /** True while `check()` is in flight. */
   checking: boolean;
   /** True while a download is in progress. */
@@ -28,17 +30,29 @@ export interface AutoUpdateState {
   upToDate: boolean;
   /** True while `install()` is in flight. */
   installing: boolean;
+  /** UPG-P2-04: 可回滚的已验证旧版安装包版本（空=没有）。 */
+  rollbackVersion: string;
+  /** True while `rollback()` is in flight. */
+  rollingBack: boolean;
 }
 
 export interface AutoUpdateActions {
   check: () => Promise<void>;
   download: () => Promise<void>;
   install: () => Promise<void>;
+  rollback: () => Promise<void>;
+}
+
+type UpdaterBridge = NonNullable<Window['petriDesktop']>['updater'];
+
+function getUpdater(): UpdaterBridge | undefined {
+  return window.petriDesktop?.updater;
 }
 
 export function useAutoUpdate(): AutoUpdateState & AutoUpdateActions {
   const [available, setAvailable] = useState(false);
   const [availableVersion, setAvailableVersion] = useState('');
+  const [releaseNotes, setReleaseNotes] = useState('');
   const [checking, setChecking] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [progress, setProgress] = useState<number | null>(null);
@@ -46,11 +60,13 @@ export function useAutoUpdate(): AutoUpdateState & AutoUpdateActions {
   const [error, setError] = useState('');
   const [upToDate, setUpToDate] = useState(false);
   const [installing, setInstalling] = useState(false);
+  const [rollbackVersion, setRollbackVersion] = useState('');
+  const [rollingBack, setRollingBack] = useState(false);
 
   // BLOCK-453 架构修正：轮询与系统通知由主进程持有（主进程常驻，不依赖本 hook 挂载）。
   // 本 hook 只做两件事：①打开设置页时拉一次当前状态；②订阅主进程推送的检查结果。
   useEffect(() => {
-    const updater = window.petriDesktop?.updater;
+    const updater = getUpdater();
     if (!updater) return;
 
     let cancelled = false;
@@ -60,6 +76,7 @@ export function useAutoUpdate(): AutoUpdateState & AutoUpdateActions {
       .then(() => updater.check())
       .then((r) => {
         if (cancelled || !r?.ok) return;
+        if (r.rollback?.available && r.rollback.version) setRollbackVersion(r.rollback.version);
         if (!r.hasUpdate) {
           setUpToDate(true);
           return;
@@ -67,17 +84,19 @@ export function useAutoUpdate(): AutoUpdateState & AutoUpdateActions {
         setUpToDate(false);
         setAvailable(true);
         setAvailableVersion(r.info?.version ?? r.version ?? '');
+        setReleaseNotes(r.info?.releaseNotes ?? '');
       })
       .catch(() => {
         // 初次探测失败静默（手动 check 才展示错误）
       });
 
     // ② 订阅主进程后台轮询的结果推送（preload 已包装，此前从未被消费）
-    const offAvailable = updater.onUpdateAvailable?.((info?: { version?: string }) => {
+    const offAvailable = updater.onUpdateAvailable?.((info?: { version?: string; releaseNotes?: string }) => {
       if (cancelled) return;
       setUpToDate(false);
       setAvailable(true);
       setAvailableVersion(info?.version ?? '');
+      setReleaseNotes(info?.releaseNotes ?? '');
     });
     const offNotAvailable = updater.onUpdateNotAvailable?.(() => {
       if (cancelled) return;
@@ -93,7 +112,7 @@ export function useAutoUpdate(): AutoUpdateState & AutoUpdateActions {
 
   // Subscribe to live events
   useEffect(() => {
-    const updater = window.petriDesktop?.updater;
+    const updater = getUpdater();
     if (!updater) return;
 
     const offProgress = updater.onDownloadProgress?.((p) => {
@@ -107,6 +126,7 @@ export function useAutoUpdate(): AutoUpdateState & AutoUpdateActions {
     const offError = updater.onError?.((msg: string) => {
       setDownloading(false);
       setInstalling(false);
+      setRollingBack(false);
       setError(msg || '更新失败');
     });
 
@@ -118,23 +138,26 @@ export function useAutoUpdate(): AutoUpdateState & AutoUpdateActions {
   }, []);
 
   const check = useCallback(async () => {
-    const updater = window.petriDesktop?.updater;
+    const updater = getUpdater();
     if (!updater || checking) return;
     setChecking(true);
     setError('');
     setUpToDate(false);
     try {
       const r = await updater.check();
+      if (r?.rollback?.available && r.rollback.version) setRollbackVersion(r.rollback.version);
       if (!r?.ok) {
         setError(r?.error || '检查失败');
       } else if (!r.hasUpdate) {
         setAvailable(false);
         setAvailableVersion('');
+        setReleaseNotes('');
         setUpToDate(true);
       } else {
         setUpToDate(false);
         setAvailable(true);
         setAvailableVersion(r.info?.version ?? r.version ?? '');
+        setReleaseNotes(r.info?.releaseNotes ?? '');
       }
     } catch (e) {
       setError(String(e) || '检查失败');
@@ -144,7 +167,7 @@ export function useAutoUpdate(): AutoUpdateState & AutoUpdateActions {
   }, [checking]);
 
   const download = useCallback(async () => {
-    const updater = window.petriDesktop?.updater;
+    const updater = getUpdater();
     if (!updater || downloading) return;
     setError('');
     setDownloading(true);
@@ -163,7 +186,7 @@ export function useAutoUpdate(): AutoUpdateState & AutoUpdateActions {
   }, [downloading]);
 
   const install = useCallback(async () => {
-    const updater = window.petriDesktop?.updater;
+    const updater = getUpdater();
     if (!updater || installing) return;
     setError('');
     setInstalling(true);
@@ -179,9 +202,27 @@ export function useAutoUpdate(): AutoUpdateState & AutoUpdateActions {
     }
   }, [installing]);
 
+  const rollback = useCallback(async () => {
+    const updater = getUpdater();
+    if (!updater || rollingBack) return;
+    setError('');
+    setRollingBack(true);
+    try {
+      const result = await updater.rollback();
+      if (!result.ok) {
+        throw new Error(result.error || '回滚失败');
+      }
+      setRollingBack(false);
+    } catch (e) {
+      setRollingBack(false);
+      setError(e instanceof Error ? e.message : String(e) || '回滚失败');
+    }
+  }, [rollingBack]);
+
   return {
     available,
     availableVersion,
+    releaseNotes,
     checking,
     downloading,
     progress,
@@ -189,8 +230,11 @@ export function useAutoUpdate(): AutoUpdateState & AutoUpdateActions {
     error,
     upToDate,
     installing,
+    rollbackVersion,
+    rollingBack,
     check,
     download,
     install,
+    rollback,
   };
 }

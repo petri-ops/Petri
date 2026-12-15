@@ -214,6 +214,7 @@ const CHANNELS = {
     downloadProgress: 'updater:download-progress',
     error: 'updater:error',
     install: 'updater:install',
+    rollback: 'updater:rollback',
     updateAvailable: 'updater:update-available',
     updateDownloaded: 'updater:update-downloaded',
     updateNotAvailable: 'updater:update-not-available',

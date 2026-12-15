@@ -1,16 +1,21 @@
 {
-  "generatedAt": "2026-12-15T04:02:00.108Z",
+  "generatedAt": "2026-12-15T04:28:39.935Z",
   "ledger": "docs/ui-productization-audit.md",
-  "sections": 545,
-  "uniqueIds": 536,
+  "sections": 546,
+  "uniqueIds": 537,
   "counts": {
-    "live-missing": 18,
+    "live-missing": 19,
     "blocked": 17,
     "verified": 494,
     "closed": 16
   },
-  "debt": 35,
+  "debt": 36,
   "liveMissing": [
+    {
+      "id": "UI-761",
+      "deps": [],
+      "title": "更新说明与已验证旧包回滚入口（UPG-P2-04；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）"
+    },
     {
       "id": "UI-757",
       "deps": [],

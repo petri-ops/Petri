@@ -502,6 +502,7 @@ const desktopBridgeSurface = {
     check: () => ipcRenderer.invoke('updater:check'),
     download: () => ipcRenderer.invoke('updater:download'),
     install: () => ipcRenderer.invoke('updater:install'),
+    rollback: () => ipcRenderer.invoke('updater:rollback'),
     // 事件监听（前端订阅更新通知）
     onUpdateAvailable: (cb) => {
       const handler = (_e, info) => cb(info);

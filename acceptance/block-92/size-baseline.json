@@ -317,9 +317,9 @@
       "path": "frontend/src/lib/electron.d.ts",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 1059,
-      "bytes": 49323,
-      "sha256": "cd55822084f2d28366b3e27d1d9b9b632832cc85cc0673045bbd1a409c22a5fc"
+      "lines": 1061,
+      "bytes": 49569,
+      "sha256": "7eb113a81e874574acc35e5a9e0a71b651e7f94eb611a00db66c842036c1362f"
     },
     {
       "path": "src/main.js",
@@ -578,7 +578,7 @@
       "sha256": "5c02d801453c7bb063eb77588cf684b20dba1c7fff3b8afa37e16a1953a47532"
     }
   ],
-  "total": 70759,
+  "total": 70761,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1639,6 +1639,19 @@
       "to": {
         "lines": 999,
         "bytes": 49165
+      }
+    },
+    {
+      "path": "frontend/src/lib/electron.d.ts",
+      "reason": "UPG-P2-04 更新说明 releaseNotes 与回滚 rollback/Rollback 类型契约（3 行类型字段，无逻辑增长）",
+      "date": "2026-12-15",
+      "from": {
+        "lines": 1059,
+        "bytes": 49323
+      },
+      "to": {
+        "lines": 1061,
+        "bytes": 49569
       }
     }
   ]

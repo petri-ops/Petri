@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const os = require('os');
+const { prunePayloadTree } = require('./pack-prune');
 
 // W6-10（repair-roadmap-2026-12-07）：修正 electron-builder Arch 枚举映射——
 // 原表 { 0:'x64', 1:'ia32' } 与 electron-builder 实际枚举**对调了 x64/ia32**：
@@ -383,6 +384,8 @@ exports.default = async function afterPack(context) {
         fs.mkdirSync(electronShimDst, { recursive: true });
         fs.writeFileSync(path.join(electronShimDst, 'index.js'), 'module.exports = {};');
         fs.writeFileSync(path.join(electronShimDst, 'package.json'), JSON.stringify({ name: 'electron', version: '0.0.0-block353-shim', main: 'index.js' }));
+        // UPG-P2-04 包体瘦身：解出树去掉 source map / lockfile（运行时不消费）
+        prunePayloadTree(target);
       } finally {
         fs.rmSync(tmpExtract, { recursive: true, force: true });
       }
@@ -514,6 +517,8 @@ exports.default = async function afterPack(context) {
     // 主进程用的原生副本同样换成通过 ABI 实测的权威副本。
     const stagingNative = path.join(staging, 'node_modules', 'better-sqlite3', 'build', 'Release', 'better_sqlite3.node');
     if (fs.existsSync(stagingNative)) fs.copyFileSync(source, stagingNative);
+    // UPG-P2-04 包体瘦身：重打包前去掉 source map / lockfile
+    prunePayloadTree(path.join(staging, 'node_modules'));
     // @electron/asar ≥3 的 createPackage* 是 async：不 await 会让 finally 先删
     // staging，crawlfs 随即 ENOENT（本轮多轮 build=1 的真因）。
     // unpack 规则必须保留：builder 默认把 .node 放 app.asar.unpacked，重打包若
@@ -555,6 +560,9 @@ exports.default = async function afterPack(context) {
       });
     }
   }
+
+  // UPG-P2-04 包体瘦身：core 嵌套树去掉 source map / lockfile
+  prunePayloadTree(path.join(resourcesDir, 'core'));
 
   // RELEASE-PACK-CORE-DEPS / HK-01-R2 — 合并后完整性断言（fail-closed）：
   // postinstall 即使静默失败（v0.0.5 Windows CI 实况），此处也必红拦截坏包出厂。

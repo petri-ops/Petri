@@ -72,6 +72,11 @@ jobs:
         # softprops/action-gh-release 步骤，这里只构建。
         run: npm run build:mac -- --publish never
 
+      - name: Inject release notes into update manifest
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: node scripts/upg-p2-04-release-notes.mjs --inject --manifest dist/latest-mac.yml --tag "$RELEASE_TAG" --optional
+
       - name: Compute SHA-256
         run: shasum -a 256 dist/*.dmg > dist/SHA256SUMS-mac.txt
 

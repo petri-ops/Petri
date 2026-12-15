@@ -3,9 +3,11 @@
 All notable changes to the Petri desktop app are documented in this
 file. The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## Unreleased (v0.0.7 candidate)
 
-- G0 开发期进行中的工作以文档入口为准：当前可恢复状态与文档索引见 [`docs/README.md`](./docs/README.md)，受治理文档的登记/分类真相见 [`docs/DOC-REGISTRY.json`](./docs/DOC-REGISTRY.json)。版本以 `package.json` 为准。
+- 更新说明/更新日志、已验证旧包回滚、安装包 source map/lockfile 瘦身与发布流水注入步骤见 [`docs/releases/v0.0.7.md`](./docs/releases/v0.0.7.md)（工作树候选·未发布；对外发布以 GitHub Releases 页现读为准）。
+- 上一已发布版本（v0.0.5）说明见 [`docs/releases/v0.0.5.md`](./docs/releases/v0.0.5.md)。
+- 当前可恢复状态与文档索引见 [`docs/README.md`](./docs/README.md)，受治理文档登记/分类真相见 [`docs/DOC-REGISTRY.json`](./docs/DOC-REGISTRY.json)。版本以 `package.json` 为准。
 
 ## Week 4 (2026-07-14) -- RC Gate 1 close-out + Gate 4 macOS DMG + release CI
 

@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "kind": "upg-p2-04-delivery-evidence",
+  "generatedAt": "2026-12-15T04:41:11.424Z",
+  "classification": "deterministic_local_offline_drill_no_network_no_signing_no_notarization",
+  "releaseNotes": {
+    "source": "docs/releases/v0.0.5.md",
+    "version": "0.0.5",
+    "bullets": 5,
+    "notes": "- 通用 Agent 内核：任务规划、工具调用、子智能体编排、工作区改动审阅（PR 风格 diff）。\n- MCP 原生：stdio / streamable HTTP 双传输，第三方工具即插即审。\n- 本地执行：本地文件 + SQLite + 内嵌运行时，数据不出本机。\n- 领域包按需加载；内置厂商预设库（16 个模板）与供应商下拉集成。\n- 侧聊默认内嵌右栏，可拖拽或按钮弹出独立窗。",
+    "injection": {
+      "mac": {
+        "files": 2,
+        "releaseNotes": "- 通用 Agent 内核：任务规划、工具调用、子智能体编排、工作区改动审阅（PR 风格 diff）。\n- MCP 原生：stdio / streamable HTTP 双传输，第三方工具即插即审。\n- 本地执行：本地文件 + SQLite + 内嵌运行时，数据不出本机。\n- 领域包按需加载；内置厂商预设库（16 个模板）与供应商下拉集成。\n- 侧聊默认内嵌右栏，可拖拽或按钮弹出独立窗。"
+      },
+      "win": {
+        "files": 1,
+        "releaseNotes": "- 通用 Agent 内核：任务规划、工具调用、子智能体编排、工作区改动审阅（PR 风格 diff）。\n- MCP 原生：stdio / streamable HTTP 双传输，第三方工具即插即审。\n- 本地执行：本地文件 + SQLite + 内嵌运行时，数据不出本机。\n- 领域包按需加载；内置厂商预设库（16 个模板）与供应商下拉集成。\n- 侧聊默认内嵌右栏，可拖拽或按钮弹出独立窗。"
+      },
+      "idempotent": true,
+      "mismatchRejected": true
+    },
+    "cli": {
+      "injectExit": 0,
+      "optionalSkipExit": 0,
+      "optionalSkipOut": "[release-notes] skipped: release doc missing: /Users/zhangdiandian/Documents/1.WorkDir/Petri/docs/releases/v9.9.9.md"
+    }
+  },
+  "drills": {
+    "macos": {
+      "check6": {
+        "hasUpdate": true,
+        "version": "0.0.6"
+      },
+      "notes7": "- 0.0.7 更新说明\n- 支持回滚",
+      "downloaded": {
+        "v006": "Petri-0.0.6-arm64.dmg",
+        "v007": "Petri-0.0.7-arm64.dmg"
+      },
+      "rollbackInfo": {
+        "available": true,
+        "version": "0.0.6"
+      },
+      "rollback": {
+        "ok": true,
+        "version": "0.0.6",
+        "openedV006": true
+      },
+      "tamper": {
+        "ok": false,
+        "error": "旧版安装包校验失败，已拒绝打开",
+        "openedUnchanged": true
+      },
+      "historyEntries": 2,
+      "historyAfterRefusal": 1,
+      "openedCount": 3
+    },
+    "windows": {
+      "check6": {
+        "hasUpdate": true,
+        "version": "0.0.6"
+      },
+      "notes7": "- 0.0.7 更新说明\n- 支持回滚",
+      "downloaded": {
+        "v006": "Petri-0.0.6-x64.exe",
+        "v007": "Petri-0.0.7-x64.exe"
+      },
+      "rollbackInfo": {
+        "available": true,
+        "version": "0.0.6"
+      },
+      "rollback": {
+        "ok": true,
+        "version": "0.0.6",
+        "openedV006": true
+      },
+      "tamper": {
+        "ok": false,
+        "error": "旧版安装包校验失败，已拒绝打开",
+        "openedUnchanged": true
+      },
+      "historyEntries": 2,
+      "historyAfterRefusal": 1,
+      "openedCount": 3
+    }
+  },
+  "packageSlim": {
+    "method": "prune source maps + package-lock/npm-shrinkwrap from packaged node_modules/core at afterPack; electron-builder extraResources filters also exclude them. LICENSE/README (.md) preserved.",
+    "sourcePayload": {
+      "scope": "repo source payload dirs mirrored by electron-builder extraResources (core/petri-server, core/shared-backend, core/packages, frontend/dist, resources/skills, resources/built-in-packs)",
+      "dirs": {
+        "core/petri-server": {
+          "present": true,
+          "files": 2802,
+          "totalBytes": 91903597,
+          "pruneEligibleBytes": 20068983
+        },
+        "core/shared-backend": {
+          "present": true,
+          "files": 197,
+          "totalBytes": 2083737,
+          "pruneEligibleBytes": 0
+        },
+        "core/packages": {
+          "present": true,
+          "files": 14,
+          "totalBytes": 134789,
+          "pruneEligibleBytes": 0
+        },
+        "frontend/dist": {
+          "present": true,
+          "files": 126,
+          "totalBytes": 15227017,
+          "pruneEligibleBytes": 0
+        },
+        "resources/skills": {
+          "present": true,
+          "files": 26,
+          "totalBytes": 52661,
+          "pruneEligibleBytes": 0
+        },
+        "resources/built-in-packs": {
+          "present": true,
+          "files": 34,
+          "totalBytes": 39713,
+          "pruneEligibleBytes": 0
+        }
+      },
+      "totalBytes": 109441514,
+      "pruneEligibleBytes": 20068983,
+      "pruneEligibleFiles": 51,
+      "projectedBytes": 89372531,
+      "savingsPct": 18.34
+    },
+    "packagedApp": {
+      "path": "dist/mac-arm64/Petri.app/Contents/Resources",
+      "note": "本机既有 v0.0.5 打包产物（gitignored，信息性基线）；afterPack prune 适用于 app.asar(node_modules) + Resources/node_modules + core。",
+      "files": 6034,
+      "totalBytes": 498572707,
+      "pruneEligibleBytes": 22426340,
+      "pruneEligibleFiles": 591,
+      "sample": [
+        "app.asar.unpacked/node_modules/node-pty/lib/conpty_console_list_agent.js.map",
+        "app.asar.unpacked/node_modules/node-pty/lib/eventEmitter2.js.map",
+        "app.asar.unpacked/node_modules/node-pty/lib/eventEmitter2.test.js.map",
+        "app.asar.unpacked/node_modules/node-pty/lib/index.js.map",
+        "app.asar.unpacked/node_modules/node-pty/lib/interfaces.js.map"
+      ],
+      "projectedBytes": 476146367
+    },
+    "fixture": {
+      "removedFiles": 2,
+      "removedBytes": 192
+    },
+    "builderFilters": [
+      "!**/*.map",
+      "!**/package-lock.json"
+    ]
+  },
+  "releasePipeline": {
+    "cli": "scripts/upg-p2-04-release-notes.mjs",
+    "doc007Version": "0.0.7",
+    "doc007Status": "未发布（工作树候选版；非 GA）",
+    "workflowsWired": true,
+    "manifestAssert": {
+      "executed": true,
+      "pass": true,
+      "output": "[release-manifest] PASS（1 对 产物↔清单 sha512+size 逐条一致）"
+    }
+  },
+  "gates": {
+    "allPass": true,
+    "passed": 9,
+    "total": 9,
+    "failed": [],
+    "items": [
+      {
+        "name": "release_notes_parsed",
+        "ok": true,
+        "detail": "version=0.0.5 bullets=5 notesLen=195"
+      },
+      {
+        "name": "release_notes_injected_manifests",
+        "ok": true,
+        "detail": "macFiles=2 winFiles=1 idempotent=true mismatchRejected=true"
+      },
+      {
+        "name": "release_notes_cli",
+        "ok": true,
+        "detail": "injectExit=0 skipExit=0 skipOut=[release-notes] skipped: release doc missing: /Users/zhangdiandian/Documents/1.WorkDir/Petri/docs/releases/v9.9.9.md"
+      },
+      {
+        "name": "upgrade_rollback_drill_macos",
+        "ok": true,
+        "detail": "check6=0.0.6 rollback=0.0.6 openedV006=true tamperRefused=true"
+      },
+      {
+        "name": "upgrade_rollback_drill_windows",
+        "ok": true,
+        "detail": "check6=0.0.6 rollback=0.0.6 openedV006=true tamperRefused=true"
+      },
+      {
+        "name": "package_prune_behavior",
+        "ok": true,
+        "detail": "fixtureRemoved=2/192B builderFilters=true afterPackWired=true"
+      },
+      {
+        "name": "package_payload_compared",
+        "ok": true,
+        "detail": "source 109441514B → 89372531B (-20068983B/-18.34%); packagedApp 498572707B → 476146367B (-22426340B)"
+      },
+      {
+        "name": "release_pipeline_wired",
+        "ok": true,
+        "detail": "doc007=0.0.7 changelog007=true workflowsWired=true"
+      },
+      {
+        "name": "release_manifest_assert",
+        "ok": true,
+        "detail": "[release-manifest] PASS（1 对 产物↔清单 sha512+size 逐条一致）"
+      }
+    ]
+  },
+  "honestGaps": [
+    "本包不启动签名/公证（G1 序列 5 等外部条件）；未签名首次打开/手动替换语义不变。",
+    "更新/回滚演练用本地假 feed + 临时下载目录验证真实 updater 代码路径；未联网拉取 GitHub Releases，未重打完整安装包。",
+    "包体对比为 payload 字节级（source payload + 本机既有 v0.0.5 打包 app 资源树）；DMG/NSIS 压缩后实际体积差需下次 owner 发令出包时实读。",
+    "跨平台一致性回归（W11-03）等 macOS 真环境条件，本包按计划不硬做、登记 external-blocked。"
+  ]
+}

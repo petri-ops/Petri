@@ -6,7 +6,7 @@
     "types",
     "files"
   ],
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "keys": [
     "exports::.agents/skills/petri-dev-infra/dev-verify/lib.cjs::DEFAULT_PORT",
     "exports::.agents/skills/petri-dev-infra/dev-verify/lib.cjs::TEST_INSTANCE_PORT",
@@ -82,7 +82,12 @@
     "exports::src/plugin-manager.js::uninstallRuntime",
     "exports::src/plugin-manager.js::unregisterContentPlugin",
     "exports::src/plugin-manager.js::validateManifest",
+    "exports::src/release-notes.js::injectReleaseNotes",
+    "exports::src/release-notes.js::parseReleaseDoc",
     "exports::src/telemetry.js::reportEvent",
+    "exports::src/update-history.js::historyPath",
+    "exports::src/update-history.js::readHistory",
+    "exports::src/update-history.js::rollbackCandidate",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/_template.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/a4-editorial-preference.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/a4-harmony-preview.cjs",
@@ -607,6 +612,31 @@
       "key": "files::acceptance/stall-verify-2026-11-19/flow-507-508-stall-live.cjs",
       "reason": "stall-verify 取证探针脚本（前序包遗留未跟踪 WIP，非本包；一次性动态入口，同 acceptance/stall-live-* 先例）",
       "date": "2026-12-14"
+    },
+    {
+      "key": "exports::src/release-notes.js::injectReleaseNotes",
+      "reason": "UPG-P2-04 release-notes 模块由 scripts/upg-p2-04-release-notes.mjs 经 path.join(ROOT, ...) 动态 require（knip 静态图盲区）+ test/upg-p2-04-delivery.test.mjs 契约覆盖",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/release-notes.js::parseReleaseDoc",
+      "reason": "同上：发布说明文档解析由 CLI/脚本动态 require 与 HK-01 测试覆盖",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/update-history.js::historyPath",
+      "reason": "UPG-P2-04 回滚历史路径供 HK-01 测试构造安全用例（动态 require 盲区）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/update-history.js::readHistory",
+      "reason": "UPG-P2-04 回滚历史读取供 HK-01 测试验证去重/越界过滤",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/update-history.js::rollbackCandidate",
+      "reason": "UPG-P2-04 回滚候选选择供 HK-01 测试验证越界忽略与版本筛选",
+      "date": "2026-12-15"
     }
   ]
 }

@@ -12,20 +12,25 @@ vi.mock('@/hooks/useAutoUpdate', () => ({
 
 type DesktopGlobal = { petriDesktop?: { updater?: unknown } };
 
-function autoUpdateState() {
+function autoUpdateState(overrides: Record<string, unknown> = {}) {
   return {
     checking: false,
     available: false,
     availableVersion: '',
+    releaseNotes: '',
     downloading: false,
     progress: null,
     downloaded: false,
     error: '',
     upToDate: false,
     installing: false,
+    rollbackVersion: '',
+    rollingBack: false,
     check: vi.fn(),
     download: vi.fn(),
     install: vi.fn(),
+    rollback: vi.fn(),
+    ...overrides,
   };
 }
 
@@ -55,5 +60,22 @@ describe('UpdateChecker hooks order', () => {
     expect(useAutoUpdateMock).toHaveBeenCalledTimes(1);
     expect(container.querySelector('.petri-update-section')).toBeTruthy();
     expect(screen.getAllByRole('button').length).toBeGreaterThan(0);
+  });
+
+  it('显示更新说明与回滚入口，点击回滚调用 rollback', () => {
+    (window as unknown as DesktopGlobal).petriDesktop = { updater: { check: vi.fn() } };
+    const rollback = vi.fn();
+    useAutoUpdateMock.mockReturnValue(autoUpdateState({
+      available: true,
+      availableVersion: '0.0.7',
+      releaseNotes: '- 修复 A\n- 修复 B',
+      rollbackVersion: '0.0.6',
+      rollback,
+    }));
+    render(<UpdateChecker />);
+    expect(screen.getByTestId('update-release-notes').textContent).toContain('修复 A');
+    const btn = screen.getByRole('button', { name: '回滚到 v0.0.6' });
+    btn.click();
+    expect(rollback).toHaveBeenCalled();
   });
 });

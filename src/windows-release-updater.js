@@ -4,6 +4,8 @@ const path = require("path");
 const { pipeline } = require("stream/promises");
 const { Readable, Transform } = require("stream");
 const { compareVersions } = require("./macos-oss-updater");
+const { extractReleaseNotes } = require("./release-notes");
+const { recordVerifiedDownload, rollbackInfo, rollbackToPrevious } = require("./update-history");
 
 // Windows 应用内更新源（2026-12-05 起）：GitHub Releases latest/download/。
 // 与 macOS 同构：清单 latest-win.yml 随 release 发布，与 exe 同域（github.com），
@@ -39,6 +41,7 @@ function parseLatestWinYaml(source) {
   return {
     version: parseScalar(version),
     releaseDate: parseScalar(source.match(/^releaseDate:\s*(.+)$/m)?.[1]),
+    releaseNotes: extractReleaseNotes(source),
     files,
   };
 }
@@ -102,6 +105,7 @@ function createWindowsReleaseUpdater({
     pending = {
       version: manifest.version,
       releaseDate: manifest.releaseDate,
+      releaseNotes: manifest.releaseNotes || "",
       file,
       downloadUrl: resolveArtifactUrl(feedUrl, file.url),
     };
@@ -147,6 +151,14 @@ function createWindowsReleaseUpdater({
       }
       fs.renameSync(partial, target);
       downloadedPath = target;
+      recordVerifiedDownload(downloadsDir, {
+        version: pending.version,
+        path: target,
+        sha512: pending.file.sha512,
+        size: pending.file.size,
+        arch: "x64",
+        downloadedAt: new Date().toISOString(),
+      });
       return { path: target };
     } catch (error) {
       fs.rmSync(partial, { force: true });
@@ -162,7 +174,20 @@ function createWindowsReleaseUpdater({
     return { opened: true, path: downloadedPath };
   }
 
-  return { check, download, install };
+  function currentRollbackInfo() {
+    return rollbackInfo(downloadsDir, currentVersion, compareVersions);
+  }
+
+  async function rollback() {
+    return rollbackToPrevious({
+      downloadsDir,
+      currentVersion,
+      compareVersions,
+      openPath: async (target) => openPath(target),
+    });
+  }
+
+  return { check, download, install, rollbackInfo: currentRollbackInfo, rollback };
 }
 
 module.exports = {

@@ -107,11 +107,16 @@ extraResources:
       - "!**/*.db"
       - "!**/*.db-wal"
       - "!**/*.db-shm"
+      # UPG-P2-04：source map / lockfile 不参与运行时（与 afterPack pruner 双保险）
+      - "!**/*.map"
+      - "!**/package-lock.json"
   - from: ./core/shared-backend
     to: core/shared-backend
     filter:
       - "**/*"
       - "!**/.DS_Store"
+      - "!**/*.map"
+      - "!**/package-lock.json"
   # BLOCK-353（packaged 回归）— core/packages 纳入：petri-server 经 ../../packages/*
   # 相对 require 四个共享包（shared-telemetry/config/copilot/pack-assets），缺则打包后端
   # boot 崩（同类：Resources/src 已由 afterPack 从 asar 解出）。
@@ -120,12 +125,16 @@ extraResources:
     filter:
       - "**/*"
       - "!**/.DS_Store"
+      - "!**/*.map"
+      - "!**/package-lock.json"
   # Vite SPA build 产物 — 主窗口加载
   - from: ./frontend/dist
     to: frontend/dist
     filter:
       - "**/*"
       - "!**/.DS_Store"
+      - "!**/*.map"
+      - "!**/package-lock.json"
   # BLOCK-163 W3 P12（DIST-4）— resources/skills 纳入 extraResources：
   # 修打包态内置技能供给断链（BUILT_IN_SKILLS_DIR 解析 <Resources>/skills）
   - from: ./resources/skills

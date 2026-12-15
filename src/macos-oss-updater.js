@@ -3,6 +3,8 @@ const fs = require("fs");
 const path = require("path");
 const { pipeline } = require("stream/promises");
 const { Readable, Transform } = require("stream");
+const { extractReleaseNotes } = require("./release-notes");
+const { recordVerifiedDownload, rollbackInfo, rollbackToPrevious } = require("./update-history");
 
 // 更新源（2026-12-05 起）：GitHub Releases latest/download/。
 // 产物真源在 GitHub Release（petri-ops/Petri），清单 latest-mac.yml 随 release 发布；
@@ -40,6 +42,7 @@ function parseLatestMacYaml(source) {
   return {
     version: parseScalar(version),
     releaseDate: parseScalar(source.match(/^releaseDate:\s*(.+)$/m)?.[1]),
+    releaseNotes: extractReleaseNotes(source),
     files,
   };
 }
@@ -128,6 +131,7 @@ function createMacOssUpdater({
     pending = {
       version: manifest.version,
       releaseDate: manifest.releaseDate,
+      releaseNotes: manifest.releaseNotes || "",
       file,
       downloadUrl: resolveArtifactUrl(feedUrl, file.url),
     };
@@ -173,6 +177,14 @@ function createMacOssUpdater({
       }
       fs.renameSync(partial, target);
       downloadedPath = target;
+      recordVerifiedDownload(downloadsDir, {
+        version: pending.version,
+        path: target,
+        sha512: pending.file.sha512,
+        size: pending.file.size,
+        arch: String(arch),
+        downloadedAt: new Date().toISOString(),
+      });
       return { path: target };
     } catch (error) {
       fs.rmSync(partial, { force: true });
@@ -187,7 +199,23 @@ function createMacOssUpdater({
     return { opened: true, path: downloadedPath };
   }
 
-  return { check, download, install };
+  function currentRollbackInfo() {
+    return rollbackInfo(downloadsDir, currentVersion, compareVersions);
+  }
+
+  async function rollback() {
+    return rollbackToPrevious({
+      downloadsDir,
+      currentVersion,
+      compareVersions,
+      openPath: async (target) => {
+        const error = await openPath(target);
+        return error || "";
+      },
+    });
+  }
+
+  return { check, download, install, rollbackInfo: currentRollbackInfo, rollback };
 }
 
 module.exports = {

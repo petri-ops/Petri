@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 689,
+    "documentCount": 690,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 671
+    "managedMarkdown": 672
   },
   "documents": [
     {
@@ -14172,6 +14172,23 @@
         "unsigned"
       ],
       "notes": "v0.0.5 发布说明（2026-12-03 首发 + 同版本 Windows 包刷新）：真实产物 arm64/x64 dmg + x64 exe + 双平台 SHA256SUMS；未签名限制与首次打开方式如实写明；配套 BLOCK-522 W4 release-contract.json 口径对齐（version v0.0.5 / tagline 对齐 BLOCK-339 / supported 保持 false）。"
+    },
+    {
+      "id": "RELEASE-V007",
+      "path": "docs/releases/v0.0.7.md",
+      "kind": "release",
+      "status": "reference",
+      "canonical": false,
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-15",
+      "tags": [
+        "release",
+        "v0.0.7",
+        "unreleased",
+        "unsigned"
+      ],
+      "notes": "v0.0.7 工作树候选更新说明（未发布，非 GA）：更新说明 releaseNotes 注入、已验证旧包回滚、安装包 source map/lockfile 瘦身、上下文/工具契约/成本账本/信任/Pack SDK/标杆包/Learning loop 范围与未签名限制；W11-03 维持 external-blocked，不以本说明宣称已发布。"
     },
     {
       "id": "REPAIR-ROADMAP-2026-12-07",

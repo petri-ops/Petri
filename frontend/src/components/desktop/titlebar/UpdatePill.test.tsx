@@ -97,4 +97,13 @@ describe('UI-705 — 标题栏更新 pill', () => {
     await waitFor(() => expect(screen.getByTestId('update-pill')).toBeTruthy());
     expect(screen.getByTestId('update-pill').textContent).toContain('安装更新');
   });
+
+  it('推送携带更新说明 → 面板显示说明要点', async () => {
+    render(<UpdatePill />);
+    await waitFor(() => expect(updaterStubs.onUpdateAvailable).toHaveBeenCalled());
+    pushEvent('onUpdateAvailable', { version: '0.0.7', releaseNotes: '- 修复 A\n- 修复 B' });
+    await waitFor(() => expect(screen.getByTestId('update-pill')).toBeTruthy());
+    fireEvent.click(screen.getByRole('button', { name: '更新面板' }));
+    expect(screen.getByTestId('update-release-notes').textContent).toContain('修复 A');
+  });
 });

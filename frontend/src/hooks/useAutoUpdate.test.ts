@@ -3,9 +3,17 @@ import { act, cleanup, renderHook } from '@testing-library/react';
 import { useAutoUpdate } from '@/hooks/useAutoUpdate';
 
 type MockUpdater = {
-  check: () => Promise<{ ok: boolean; hasUpdate?: boolean; version?: string; info?: { version: string }; error?: string }>;
+  check: () => Promise<{
+    ok: boolean;
+    hasUpdate?: boolean;
+    version?: string;
+    info?: { version: string; releaseNotes?: string };
+    rollback?: { available: boolean; version?: string };
+    error?: string;
+  }>;
   download: () => Promise<void>;
   install: () => Promise<void>;
+  rollback?: () => Promise<{ ok: boolean; error?: string }>;
   onDownloadProgress?: (fn: (p: { ratio: number }) => void) => () => void;
   onUpdateDownloaded?: (fn: () => void) => () => void;
   onError?: (fn: (msg: string) => void) => () => void;
@@ -229,5 +237,27 @@ describe('useAutoUpdate', () => {
     expect(check).toHaveBeenCalledTimes(1); // initial state only
     await act(async () => { await vi.advanceTimersByTimeAsync(60 * 60 * 1000); });
     expect(check).toHaveBeenCalledTimes(1); // no renderer-side interval
+  });
+
+  it('exposes release notes & rollback version from check, rollback() invokes bridge', async () => {
+    const rollback = vi.fn(() => Promise.resolve({ ok: true }));
+    installMock({
+      check: () => Promise.resolve({
+        ok: true,
+        hasUpdate: true,
+        info: { version: '0.0.7', releaseNotes: '- 更新说明' },
+        rollback: { available: true, version: '0.0.6' },
+      }),
+      download: () => Promise.resolve(),
+      install: () => Promise.resolve(),
+      rollback,
+    });
+    const { result } = renderHook(() => useAutoUpdate());
+    await act(async () => { await vi.runOnlyPendingTimersAsync(); });
+    expect(result.current.releaseNotes).toBe('- 更新说明');
+    expect(result.current.rollbackVersion).toBe('0.0.6');
+    await act(async () => { await result.current.rollback(); });
+    expect(rollback).toHaveBeenCalledTimes(1);
+    expect(result.current.rollingBack).toBe(false);
   });
 });

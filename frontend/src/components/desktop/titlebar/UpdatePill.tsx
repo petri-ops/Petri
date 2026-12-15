@@ -82,6 +82,11 @@ export function UpdatePill(): React.ReactElement | null {
                 ? '正在下载更新包，完成后可一键安装。'
                 : '新版本已发布。下载走本地更新链（进度可追踪，安装包落本机下载目录）。'}
           </p>
+          {auto.releaseNotes && (
+            <p className={styles.note} data-testid="update-release-notes">
+              {auto.releaseNotes.split('\n').filter(Boolean).slice(0, 3).join(' · ')}
+            </p>
+          )}
           {auto.error && <p className={styles.error} role="alert">更新失败：{auto.error}</p>}
           <div className={styles.actions}>
             {auto.downloaded ? (

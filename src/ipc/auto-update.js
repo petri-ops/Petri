@@ -48,6 +48,7 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
         return { ok: true };
       });
       ipcMain.handle(CHANNELS.updater.install, async () => ({ ok: demoDownloaded, error: demoDownloaded ? undefined : "nothing downloaded" }));
+      ipcMain.handle(CHANNELS.updater.rollback, async () => ({ ok: false, error: "no previous installer in demo mode" }));
       return;
     }
     ipcMain.handle(CHANNELS.updater.check, async () => ({
@@ -59,6 +60,10 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
       error: "auto-update disabled",
     }));
     ipcMain.handle(CHANNELS.updater.install, async () => ({
+      ok: false,
+      error: "auto-update disabled",
+    }));
+    ipcMain.handle(CHANNELS.updater.rollback, async () => ({
       ok: false,
       error: "auto-update disabled",
     }));
@@ -95,7 +100,8 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
           _updateInfo,
         );
       }
-      return { ok: true, hasUpdate: result.hasUpdate, info: _updateInfo };
+      const rollback = typeof updater.rollbackInfo === "function" ? updater.rollbackInfo() : { available: false };
+      return { ok: true, hasUpdate: result.hasUpdate, info: _updateInfo, rollback };
     } catch (e) {
       console.error("[updater] check failed:", e.message);
       return { ok: false, error: e.message };
@@ -120,6 +126,15 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
       return { ok: true };
     } catch (e) {
       console.error("[updater] open installer failed:", e.message);
+      if (mainWindow) mainWindow.webContents.send(CHANNELS.updater.error, e.message);
+      return { ok: false, error: e.message };
+    }
+  });
+
+  ipcMain.handle(CHANNELS.updater.rollback, async () => {
+    try {
+      return await updater.rollback();
+    } catch (e) {
       if (mainWindow) mainWindow.webContents.send(CHANNELS.updater.error, e.message);
       return { ok: false, error: e.message };
     }

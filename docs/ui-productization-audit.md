@@ -4,6 +4,13 @@
 
 > **前端契约红清零——MAIN-GREEN-FIRST-AID（2026-12-07；不占 UI 编号：无新增界面、无交互变化）**：前端全量 7 文件 16 红转 0。UI-752 / UI-753 的遗留见各自补记，另有四处——①`PluginStorePanel.tsx` 纯内容包展开行（item94，`39a405d6a`）内联样式带原始色值回退 `var(--petri-border, rgba(…))`，内联色值棘轮 8→9 破线：去掉回退（`--petri-border` 明暗两套均有定义，回退本就不生效，渲染零变化），棘轮基线不下调；②`V1UAccentSemantics.test.ts` 在 Windows 上拿 `path.relative` 的反斜杠路径去比清单里的正斜杠，47 条全不命中（假红，macOS 上为绿）：路径归一；③`ModelSelectorControls.test.tsx` 7 条断言 BLOCK-518 阶段一（`8368a41de`）已退役的思考合并下拉，自退役起即红：随退役面退场，补「默认可见 / 取消勾选写回 false」与「下拉不回潮」两钉；④`EndpointMainTable.test.ts` 断言角色绑定挂在本面板并把已发现模型传入两个绑定组件，UI-730（`8772cf0fc`）已把绑定迁出：改为断言现挂载点（知识空间）。**已知缺口（待 owner 裁决，未在本台账固化为预期）**：新挂载点 `EmbeddingRoleBindingPanel` 未传 `availableModels`，向量绑定候选只剩各渠道默认模型，连通性测试发现的模型不再可选——UI-730 自述「只做归属迁移、其余零变化」，此处与自述不符。**证据边界**：单测与静态门；未做实机腿。
 
+## UI-761: 更新说明与已验证旧包回滚入口（UPG-P2-04；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）
+
+- **来源**：UPG-P2-04 交付体验收口「更新说明/更新日志、回滚体验」。
+- **改动**：`UpdatePill` 更新面板与「关于」页 `UpdateChecker` 展示发布清单 `releaseNotes` 的前 3 条要点（数据源 updater `info.releaseNotes`，无新页面/入口/内联样式；`UpdatePill.module.css` 仅 `.note` 增 `white-space: pre-line`）；`UpdateChecker` 在存在已验证旧版安装包时显示「回滚到 vX」按钮（调用 `updater:rollback`，打开已校验旧包；失败经既有错误提示行展示）；`useAutoUpdate` 暴露 `releaseNotes/rollbackVersion/rollingBack/rollback()` 并统一 updater 桥读取。
+- **验证**：前端 `UpdateChecker.test.tsx` 3/3、`useAutoUpdate.test.ts` 18/18、`UpdatePill.test.tsx` 5/5（合计 26/26）；theme-token-contract 21/21；后端 HK-01 7/7 + Golden 9/9。
+- **边界**：更新说明与回滚按钮的实际观感/布局未做 owner 实机过目；观感零代签保持 in_progress。G0 永久 maintained · G1 进行中（六序按令推进）。
+
 ## UI-757: 空/载/错/恢复态组件统一（UPG-P0-05；2026-12-15 **in_progress**；代码+单测+Golden Path 实机路由不破，逐组件状态视觉待过目）
 
 - **来源**：UPG-P0-05 产品主路径收敛任务 4「统一空/载/错/恢复态组件；默认值写进默认」。

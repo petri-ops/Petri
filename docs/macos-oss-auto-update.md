@@ -10,6 +10,9 @@
 - **发布**：用 `gh release upload <tag> release/latest-mac.yml release/latest-win.yml --clobber`（gh CLI 已认证 petri-ops，需 `repo` scope）；清单最后上传，避免半发布态
 - **客户端**：自动检查（主进程常驻轮询 + 窗口聚焦，BLOCK-453）+ 设置页手动检查；下载后 SHA-512 校验 → 打开 DMG/NSIS 向导由用户完成（未签名，无静默覆盖）
 - **安装语义**：macOS 打开 DMG 由用户拖入 Applications；Windows 打开 NSIS 安装向导由用户替换（均未签名，不做静默自替换）
+- **更新说明（UPG-P2-04，2026-12-15）**：`docs/releases/v<version>.md` 经 `node scripts/upg-p2-04-release-notes.mjs --inject --manifest <latest-*.yml> --tag v<version>`注入顶层 `releaseNotes`；updater `check()` 返回 `info.releaseNotes`，标题栏更新面板与「关于」页显示要点；版本不符拒绝注入。发布 workflow 已加可选注入步骤。
+- **回滚（UPG-P2-04，2026-12-15）**：校验通过的下载记入 `<downloadsDir>/.petri-update-history.json`（≤10 条）；关于页「回滚到 v上一版」经 `updater:rollback` 打开严格低于当前版本的最近已验证旧包，打开前再次流式 SHA-512 校验，缺失/篡改拒绝并剔除记录。
+- **包体瘦身（UPG-P2-04，2026-12-15）**：`electron-builder.yml` extraResources 排除 + `build/afterPack.js` `pack-prune` 移除 `*.map` 与 lockfile（保留 LICENSE/README）。
 - **验证**：`curl -sIL <feed>/latest-mac.yml` 与 `latest-win.yml` 均 200；真实 `createMacOssUpdater.check()` / `createWindowsReleaseUpdater.check()` 对线上 feed 实测：0.0.4 → `hasUpdate=true, version=0.0.5`，0.0.5 → `false`（不误报）；HK-01 `test/update-feed-github-releases.test.mjs` 3/3 绿
 
 ## 历史方案（ECS · 2026-11-16～12-05，已退役）
