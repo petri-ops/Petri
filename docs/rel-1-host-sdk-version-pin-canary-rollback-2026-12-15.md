@@ -2,7 +2,7 @@
 
 - **工作包**：`REL-1-HOST-SDK-RELEASE-PIN-CANARY-ROLLBACK-2026-12-15`
 - **输入**：用户发令「把 `docs/host-sdk-post-1.0-optimization-plan-2026-12-15.md` 的 P0–P3 依次推完；OBS-1、EVAL-1 已收口，现在继续 REL-1」；定义与验收见规划 §P0 REL-1（依赖 EVAL-1 发布门）。
-- **状态**：`in_progress`（实现与本地演练完成；待 closeout 收口回写）
+- **状态**：`completed`（代码 `2640854e2` + 本收口提交；`DONE-VERIFIED`）
 - **范围**：把现有发布/回滚 runbook（对齐 `docs/aliyun-deployment-implementation-2026-12-15.md` §4）固化为可执行/可检查流程——版本 pin 校验（代码 commit/tag、Node 绝对路径版本、protocol v1 schema SHA、host-sdk 1.0 freeze 记录/包 exports、EVAL-1 基线绑定与发布门结果）；本地灰度（canary 白名单 → full 全量）与发布记录；服务/客户端版本回滚、state 快照回滚本地演练与证据。
 - **非目标**：不引入自动发布到公网；不做阿里云/服务器/nginx/DNS/证书变更（云上操作需 owner 逐项发令）；不启动 TOOL-* / ORCH-* 等后续包；不改 protocol v1 冻结 schema / host-sdk 1.0 freeze exports；0 新依赖；不运行真实模型；并发 notes WIP 不提交。
 
@@ -72,6 +72,8 @@ npm run release:host-sdk:drill -- --out acceptance/rel-1-host-sdk-2026-12-15
 - 灰度/回滚演练记录：canary 白名单拒绝→放行→full；rel-b 部署后服务回滚 rel-a 验证任务/state 保留、PID 切换、客户端回滚可用；state 快照回滚后保留历史任务且丢弃回滚点后任务；证据 JSON 落 `acceptance/rel-1-host-sdk-2026-12-15/`。
 - 与 §4 对齐：runbook 覆盖 systemd/nginx/current symlink/state 备份恢复/客户端 TLS 配置引用；云上操作不自动执行。
 - 定向回归：`test/host-sdk-release-drill.test.mjs`、`test/host-sdk-eval.test.mjs`、`test/obs-1-observability.test.mjs`、`host-sdk-h1..h5`、`kernel-protocol-loopback` 等；边界门禁 0 违规；静态门/closeout 全绿。
+
+**验收结果（2026-12-15）**：HK-01 `test/host-sdk-release-drill.test.mjs` **3/3**；pin manifest/CLI PASS（node v24.16.0 / schema `ffcb842c…` / freeze hash），负样本全 fail-closed；pin record `--write-record` 需 EVAL gate ok 且篡改校验全拒；本地演练 6 阶段 PASS（canary 403→200→200 + RPC describe 200；服务回滚 rel-a 保留 `rel-task-1/2`、PID 切换、客户端回滚完成；state 快照回滚恢复 `rel-task-1`、移除 `rel-task-2` 后可继续任务）。closeout `test:changed` changed=115 / nodeTests=69（460 tests：459 pass / 0 fail / 1 skip）+ 前端 7/7；post-h9 11 文件 187 项 PASS；边界 75/41/35 0 违规；lint ledger 181/116 warnings 2371 未涨；knip 351；code-size 73/70766；tracked-consistency 5183；`docs:check` 工作树 710 registered（clean 提交树 709/691）PASS；`closeout` 29/29 PASS（`gate:arch-cycles`/`quality:arch` 域不相交 SKIPPED 如实标注；report-only perf/ear 既有红）。收口文档定稿后最终 `npm run closeout -- --gate release:host-sdk:pin` **30/30 PASS（exit 0）**：changed=121 / nodeTests=61（414 tests：413 pass / 0 fail / 1 skip）+ 前端 7/7；可选 `release:host-sdk:pin` PASS；`gate:arch-cycles`/`quality:arch` 域不相交 SKIPPED 如实标注。证据 `acceptance/rel-1-host-sdk-2026-12-15/`（RELEASE-PIN-RECORD/EVAL-GATE-RESULT/RELEASE-DRILL-RESULT/PIN-CHECK/EVIDENCE/CLOSEOUT-*.log.gz）。
 
 ## 4. 待 owner 拍板 / 遗留限制
 

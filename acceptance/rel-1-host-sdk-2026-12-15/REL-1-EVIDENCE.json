@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "kind": "rel-1-host-sdk-release-pin-canary-rollback-evidence",
+  "workPackage": "REL-1-HOST-SDK-RELEASE-PIN-CANARY-ROLLBACK-2026-12-15",
+  "generatedAt": "2026-12-15T11:08:00.000Z",
+  "codeCommit": "2640854e2",
+  "closeoutCommit": "this-closeout-commit",
+  "deliverables": {
+    "pinManifest": "test/host-sdk-release-pin.json",
+    "pinScript": "scripts/host-sdk-release-pin.mjs",
+    "drillScript": "scripts/host-sdk-release-drill.mjs",
+    "runbook": "docs/rel-1-host-sdk-version-pin-canary-rollback-2026-12-15.md",
+    "hk01": "test/host-sdk-release-drill.test.mjs",
+    "evidenceArtifacts": [
+      "RELEASE-PIN-RECORD.json",
+      "EVAL-GATE-RESULT.json",
+      "RELEASE-DRILL-RESULT.json",
+      "PIN-CHECK.json"
+    ]
+  },
+  "pin": {
+    "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+    "hostSdkFreezeSha256": "ff5829a78837da258f4ceb6ca76fc2726c7fe9814daf78e5a3e0f0c4b918bb75",
+    "hostSdkVersion": "1.0.0",
+    "nodeTestedVersions": [
+      "v24.16.0",
+      "v24.24.0"
+    ],
+    "recordCheck": true
+  },
+  "drill": {
+    "status": "passed",
+    "stages": [
+      "eval_gate",
+      "release_pin",
+      "canary_to_full",
+      "deploy_rel_b",
+      "service_and_client_rollback",
+      "state_snapshot_rollback"
+    ],
+    "canary": {
+      "deniedStatus": 403,
+      "allowedStatus": 200,
+      "fullStatus": 200,
+      "rpcDescribeStatus": 200
+    },
+    "serviceRollback": {
+      "ok": true,
+      "pidSwitched": true,
+      "currentAfterRollback": "rel-a",
+      "tasksRetained": [
+        "rel-task-1",
+        "rel-task-2"
+      ]
+    },
+    "stateSnapshotRollback": {
+      "ok": true,
+      "tasksAfterRestore": [
+        "rel-task-1"
+      ],
+      "resumedServiceTaskStatus": "completed"
+    },
+    "clientRollback": {
+      "ok": true
+    }
+  },
+  "acceptance": {
+    "hk01": "3/3 PASS",
+    "closeoutCodeStage": {
+      "changedFiles": 115,
+      "nodeTestFiles": 69,
+      "nodeTests": 460,
+      "nodePass": 459,
+      "nodeFail": 0,
+      "nodeSkip": 1,
+      "frontendTestFiles": 1,
+      "frontendTests": 7,
+      "frontendPass": 7,
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "gateChain": "29/29 PASS (arch-cycles/quality:arch SKIPPED domain-disjoint; report-only perf/ear pre-existing red)"
+    },
+    "static": {
+      "boundary": "kernel 75 / adapters 41 / host 35, 0 violations",
+      "lintLedger": "PASS (181 actual / 116 entries; warnings 2371 unchanged)",
+      "knip": "PASS (351 keys)",
+      "codeSize": "PASS (73 files / 70766 lines)",
+      "trackedConsistency": "PASS (5183 refs)"
+    },
+    "docsCheck": "PASS (working 710 registered; clean commit tree 709/691)",
+    "finalCloseout": {
+      "ok": true,
+      "exitCode": 0,
+      "gateChain": "30/30 PASS including optional release:host-sdk:pin",
+      "testChanged": {
+        "changedFiles": 121,
+        "nodeTestFiles": 61,
+        "nodeTests": 414,
+        "nodePass": 413,
+        "nodeFail": 0,
+        "nodeSkip": 1,
+        "frontendTestFiles": 1,
+        "frontendTests": 7,
+        "frontendPass": 7
+      },
+      "postH9Contracts": "11 files / 187 tests PASS",
+      "archCycles": "SKIPPED domain-disjoint (honestly marked)",
+      "qualityArch": "SKIPPED domain-disjoint (honestly marked)",
+      "pinGate": "PASS (node=v24.16.0 schema=ffcb842c… freeze=ff5829a7…)",
+      "log": "acceptance/rel-1-host-sdk-2026-12-15/CLOSEOUT-FINAL.log.gz"
+    }
+  },
+  "pendingOwnerDecisions": [
+    "Cloud canary/full switch, server release/current symlink/systemd restart/rollback, state snapshot restore, ExecStartPre pin hook: per-item authorization required; not executed",
+    "Q2 real-model eval remains pending from EVAL-1"
+  ],
+  "opsTouched": false,
+  "published": false,
+  "concurrentWipUntouched": true
+}

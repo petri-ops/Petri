@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "kind": "host-sdk-release-drill-result",
+  "generatedAt": "2026-12-15T10:59:39.746Z",
+  "status": "passed",
+  "stages": [
+    {
+      "name": "eval_gate",
+      "ok": true
+    },
+    {
+      "name": "release_pin",
+      "ok": true
+    },
+    {
+      "name": "canary_to_full",
+      "ok": true
+    },
+    {
+      "name": "deploy_rel_b",
+      "ok": true,
+      "release": "rel-b",
+      "tasks": [
+        "rel-task-1",
+        "rel-task-2"
+      ]
+    },
+    {
+      "name": "service_and_client_rollback",
+      "ok": true
+    },
+    {
+      "name": "state_snapshot_rollback",
+      "ok": true
+    }
+  ],
+  "serviceRollback": {
+    "ok": true,
+    "previousRelease": "rel-a",
+    "candidateRelease": "rel-b",
+    "currentAfterRollback": "rel-a",
+    "pidSwitched": true,
+    "tasksRetained": [
+      "rel-task-1",
+      "rel-task-2"
+    ],
+    "clientRollbackTaskStatus": "completed"
+  },
+  "stateSnapshotRollback": {
+    "ok": true,
+    "snapshotSha256": "4208b971eb6b64f0fadc375b30e96d4d6b0ac3c915692754775fbf0b34ef32e9",
+    "snapshotBytes": 1781,
+    "tasksAfterRestore": [
+      "rel-task-1"
+    ],
+    "resumedServiceTaskStatus": "completed"
+  },
+  "clientRollback": {
+    "ok": true,
+    "clientPackage": "core/packages/host-protocol/index.js",
+    "release": "rel-a"
+  },
+  "canary": {
+    "stages": [
+      {
+        "stage": "canary",
+        "allowList": [
+          "10.0.0.1"
+        ],
+        "localSourceHttpStatus": 403,
+        "expect": 403
+      },
+      {
+        "stage": "canary",
+        "allowList": [
+          "127.0.0.1"
+        ],
+        "localSourceHttpStatus": 200,
+        "rpcDescribeStatus": 200,
+        "rpcDescribeOk": true,
+        "expect": 200
+      },
+      {
+        "stage": "full",
+        "allowList": [
+          "*"
+        ],
+        "localSourceHttpStatus": 200,
+        "expect": 200
+      }
+    ],
+    "pureChecks": {
+      "canaryAllowsLoopback": true,
+      "canaryDeniesExternal": false,
+      "fullAllowsExternal": true
+    }
+  },
+  "stateTasks": {
+    "afterReleaseA": [
+      "rel-task-1"
+    ],
+    "afterReleaseB": [
+      "rel-task-1",
+      "rel-task-2"
+    ],
+    "afterServiceRollback": [
+      "rel-task-1",
+      "rel-task-2"
+    ],
+    "afterStateSnapshotRestore": [
+      "rel-task-1"
+    ]
+  },
+  "evalGate": {
+    "ok": true,
+    "scenarios": 7,
+    "successRatePct": 100,
+    "totalTokens": 69,
+    "costCNY": 0
+  },
+  "pin": {
+    "ok": true,
+    "commit": "2640854e2a3aa504be7245be7154a5a208d66ad1",
+    "tag": null,
+    "node": {
+      "absolutePath": "/opt/homebrew/Cellar/node@24/24.16.0/bin/node",
+      "version": "v24.16.0"
+    },
+    "protocolVersion": 1,
+    "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+    "hostSdkFreezeSha256": "ff5829a78837da258f4ceb6ca76fc2726c7fe9814daf78e5a3e0f0c4b918bb75",
+    "hostSdkVersion": "1.0.0",
+    "evalBaselineSha256": "1427f32d0e02d749b39bff5808dff8bd85957dbd53960dc26e2210bc4d32f4f1"
+  },
+  "ok": true
+}

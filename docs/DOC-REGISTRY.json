@@ -19,12 +19,12 @@
       "id": "REL-1-HOST-SDK-RELEASE-PIN-CANARY-ROLLBACK-2026-12-15",
       "path": "docs/rel-1-host-sdk-version-pin-canary-rollback-2026-12-15.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "rel-1-host-sdk-release-pin-canary-rollback",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "IN_PROGRESS",
+      "phase": "DONE-VERIFIED",
       "tags": [
         "rel-1",
         "release-pin",
@@ -34,7 +34,8 @@
         "governance"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 用户发令继续 REL-1：版本 pin 校验（commit/tag、Node 绝对路径版本、protocol schema SHA、host-sdk freeze、EVAL-1 gate 衔接）+ 本地 canary→full/服务/客户端/state 快照回滚演练，runbook 对齐阿里云 §4；不自动发布、不操作云（需逐项发令）。"
+      "notes": "2026-12-15 用户发令继续 REL-1：版本 pin 校验（commit/tag、Node 绝对路径版本、protocol schema SHA、host-sdk freeze、EVAL-1 gate 衔接）+ 本地 canary→full/服务/客户端/state 快照回滚演练，runbook 对齐阿里云 §4；HK-01 3/3、closeout 29/29 PASS；代码 2640854e2；未发布/未操作阿里云；并发 notes WIP 未提交。",
+      "lastVerifiedAt": "2026-12-15"
     },
     {
       "id": "EVAL-1-HOST-SDK-EVAL-GATE-2026-12-15",
@@ -137,7 +138,7 @@
         "plan"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。 2026-12-15 EVAL-1 已收口（代码 638902c8f）；REL-1 等后续包未启动。"
+      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。 2026-12-15 EVAL-1 已收口（代码 638902c8f）；REL-1 等后续包未启动。 2026-12-15 REL-1 已收口（代码 2640854e2）；后续包未启动。"
     },
     {
       "id": "NEXT-PHASE-E2E-PROMPT-2026-11-20",

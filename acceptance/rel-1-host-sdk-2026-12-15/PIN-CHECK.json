@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "failures": [],
+  "record": {
+    "schemaVersion": 1,
+    "kind": "host-sdk-release-pin-record",
+    "status": "pinned",
+    "generatedAt": "2026-12-15T10:59:40.406Z",
+    "manifest": {
+      "path": "test/host-sdk-release-pin.json",
+      "sha256": "5e358915e7be1eed5e8f306bf88192efe537ffd7e19ac5ed8913aab6b1b93b07"
+    },
+    "code": {
+      "commit": "2640854e2a3aa504be7245be7154a5a208d66ad1",
+      "tag": null,
+      "ref": "2640854e2a3aa504be7245be7154a5a208d66ad1"
+    },
+    "node": {
+      "absolutePath": "/opt/homebrew/Cellar/node@24/24.16.0/bin/node",
+      "version": "v24.16.0"
+    },
+    "protocolVersion": 1,
+    "kernelContractVersion": 1,
+    "hostSdkVersion": "1.0.0",
+    "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+    "hostSdkFreezeSha256": "ff5829a78837da258f4ceb6ca76fc2726c7fe9814daf78e5a3e0f0c4b918bb75",
+    "evalBaseline": {
+      "path": "test/host-sdk-eval-baseline.json",
+      "sha256": "1427f32d0e02d749b39bff5808dff8bd85957dbd53960dc26e2210bc4d32f4f1",
+      "schemaVersion": 1,
+      "kind": "host-sdk-eval-baseline",
+      "bindingProtocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483"
+    },
+    "evalGate": {
+      "ok": true,
+      "kind": "host-sdk-eval-gate-result",
+      "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+      "scenarios": 7,
+      "successRatePct": 100,
+      "totalTokens": 69,
+      "costCNY": 0,
+      "p95Ms": 62
+    }
+  },
+  "snapshot": {
+    "protocolVersion": 1,
+    "kernelContractVersion": 1,
+    "hostSdkVersion": "1.0.0",
+    "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+    "hostSdkFreezeSha256": "ff5829a78837da258f4ceb6ca76fc2726c7fe9814daf78e5a3e0f0c4b918bb75",
+    "node": {
+      "absolutePath": "/opt/homebrew/Cellar/node@24/24.16.0/bin/node",
+      "version": "v24.16.0"
+    },
+    "evalBaseline": {
+      "path": "test/host-sdk-eval-baseline.json",
+      "sha256": "1427f32d0e02d749b39bff5808dff8bd85957dbd53960dc26e2210bc4d32f4f1",
+      "schemaVersion": 1,
+      "kind": "host-sdk-eval-baseline",
+      "bindingProtocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483"
+    }
+  }
+}
