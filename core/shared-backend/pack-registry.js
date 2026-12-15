@@ -187,9 +187,12 @@ function installPack(dataDir, packRoot) {
     requiresRuntimes: validated.pack.requiresRuntimes,
     installedAt: new Date().toISOString(),
   };
-  if (existing >= 0) packs[existing] = record;
-  else packs.push(record);
-  writeInstalledPacks(dataDir, packs);
+  if (existing >= 0) {
+    writeInstalledPacks(dataDir, packs.map((p, i) => (i === existing ? record : p)));
+  } else {
+    packs.push(record);
+    writeInstalledPacks(dataDir, packs);
+  }
   return { ok: true, pack: validated.pack, installed: true, updated: existing >= 0 };
 }
 
@@ -200,6 +203,84 @@ function uninstallPack(dataDir, packId) {
   if (next.length === packs.length) return { ok: false, error: 'pack_not_installed' };
   writeInstalledPacks(dataDir, next);
   return { ok: true, removed: packId };
+}
+
+function snapshotInstalledRecord(record) {
+  if (!record || typeof record !== 'object') return null;
+  const snapshot = {
+    packId: record.packId,
+    name: record.name,
+    packRoot: record.packRoot,
+    version: record.version,
+    installedAt: record.installedAt,
+    ...(record.permissions ? { permissions: record.permissions } : {}),
+    ...(Array.isArray(record.requiresRuntimes) ? { requiresRuntimes: record.requiresRuntimes } : {}),
+    ...(typeof record.enabled === 'boolean' ? { enabled: record.enabled } : {}),
+  };
+  return snapshot;
+}
+
+/**
+ * UPG-P2-01 — 升级（semver 必须严格更高；旧记录存档到 previous 供回滚）。
+ * 同版本视为已是最新（幂等，不覆盖 previous）；降级/非法版本拒绝。
+ */
+function upgradePack(dataDir, packRoot) {
+  const validated = validatePackDir(packRoot);
+  if (!validated.ok) return validated;
+  let semver = null;
+  try { semver = require('./pack-semver'); } catch { semver = null; }
+  if (!semver || typeof semver.compareSemver !== 'function') return { ok: false, error: 'pack_semver_unavailable' };
+  const packs = readInstalledPacks(dataDir);
+  const existing = packs.find((p) => p.packId === validated.pack.packId);
+  if (!existing) return { ok: false, error: 'pack_not_installed' };
+  const cmp = semver.compareSemver(validated.pack.version, existing.version);
+  if (cmp === null) return { ok: false, error: 'pack_version_invalid' };
+  if (cmp === 0) {
+    return { ok: true, pack: validated.pack, updated: false, alreadyCurrent: true, version: existing.version };
+  }
+  if (cmp < 0) return { ok: false, error: 'pack_version_not_newer', message: `${validated.pack.version} < ${existing.version}` };
+  const record = {
+    packId: validated.pack.packId,
+    ...(validated.pack.permissions ? { permissions: validated.pack.permissions } : {}),
+    name: validated.pack.name,
+    packRoot: validated.pack.packRoot,
+    version: validated.pack.version,
+    requiresRuntimes: validated.pack.requiresRuntimes,
+    installedAt: new Date().toISOString(),
+    previous: snapshotInstalledRecord(existing),
+  };
+  writeInstalledPacks(dataDir, packs.map((p) => (p.packId === validated.pack.packId ? record : p)));
+  return {
+    ok: true,
+    pack: validated.pack,
+    updated: true,
+    upgraded: true,
+    fromVersion: existing.version,
+    toVersion: record.version,
+  };
+}
+
+/** UPG-P2-01 — 回滚到安装记录存档的上一版本；无上版本/未安装诚实拒绝。 */
+function rollbackPack(dataDir, packId) {
+  const packs = readInstalledPacks(dataDir);
+  const current = packs.find((p) => p.packId === packId);
+  if (!current) return { ok: false, error: 'pack_not_installed' };
+  if (!current.previous || typeof current.previous !== 'object') {
+    return { ok: false, error: 'pack_no_previous_version' };
+  }
+  const restored = {
+    ...current.previous,
+    installedAt: new Date().toISOString(),
+    rolledBackFrom: current.version,
+  };
+  writeInstalledPacks(dataDir, packs.map((p) => (p.packId === packId ? restored : p)));
+  return {
+    ok: true,
+    packId,
+    fromVersion: current.version,
+    version: restored.version,
+    restored,
+  };
 }
 
 /**
@@ -338,6 +419,10 @@ module.exports = {
   describePackContents,
   describePackExamplePrompts,
   installPack,
+  upgradePack,
+  rollbackPack,
   uninstallPack,
   computeRuntimeRemovalPlan,
+  PERMISSION_VOCABULARY,
+  normalizePermissions,
 };

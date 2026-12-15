@@ -11217,6 +11217,27 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "upg-p2-01-pack-sdk",
+      "note": "UPG-P2-01 Pack SDK / 领域包生命周期：manifest/semver/权限/内核兼容 + 独立测试认证 + release 摘要校验 + 安装/升级/回滚/卸载（pack-registry 增量）；证据 acceptance/upgrade-2026-12-14/UPG-P2-01-*。",
+      "patterns": [
+        "core/shared-backend/pack-sdk.js",
+        "core/shared-backend/pack-registry.js",
+        "scripts/upg-p2-01-*.mjs",
+        "test/upg-p2-01-*.test.mjs",
+        "acceptance/upgrade-2026-12-14/UPG-P2-01-*"
+      ],
+      "tests": [
+        "test/upg-p2-01-pack-sdk.test.mjs",
+        "test/pack-registry.test.mjs",
+        "test/block157-pack-enabled.test.mjs",
+        "test/block163-pack-permissions.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }
