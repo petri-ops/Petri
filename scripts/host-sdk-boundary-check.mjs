@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * scripts/host-sdk-boundary-check.mjs — Host SDK 边界门禁（H1/H2/H3）。
- * 扫描 core/packages/host-protocol、host-run-state、host-policy、host-tools、host-runtime：
+ * scripts/host-sdk-boundary-check.mjs — Host SDK 边界门禁（H1/H2/H3/H4）。
+ * 扫描 core/packages/host-protocol、host-run-state、host-policy、host-tools、host-runtime、host-sdk（含第二宿主示例）：
  * - 仅允许 Node 内置、包内相对 require、std，以及明确白名单的共享纯原语
  *   （host-protocol -> kernel-sdk-ts/protocol.js；host-policy/host-tools/host-runtime -> kernel/lib/{canonical-json,redaction}.js）；
  * - 禁止 @petri/kernel 运行时 / petri-server / shared-backend / express / electron / DB / PETRI_* env；
@@ -38,13 +38,24 @@ const HOST_PACKAGES = [
     allowedFiles: ['core/packages/kernel/lib/canonical-json.js', 'core/packages/kernel/lib/redaction.js'],
     allowProcessEnv: [],
   },
+  {
+    rel: 'core/packages/host-sdk',
+    allowedFiles: [
+      'core/packages/host-protocol/index.js',
+      'core/packages/host-tools/index.js',
+      'core/packages/host-policy/index.js',
+      'core/packages/host-runtime/index.js',
+      'core/packages/host-run-state/index.js',
+    ],
+    allowProcessEnv: [],
+  },
 ];
 const BUILTIN_ALLOW = new Set([
   'crypto', 'path', 'fs', 'fs/promises', 'os', 'util', 'events', 'stream', 'buffer', 'url', 'http', 'https', 'zlib', 'net', 'tls',
-  'assert', 'string_decoder', 'timers', 'child_process',
+  'assert', 'string_decoder', 'timers', 'child_process', 'sqlite',
   'node:crypto', 'node:path', 'node:fs', 'node:fs/promises', 'node:os', 'node:util', 'node:events', 'node:stream', 'node:buffer',
   'node:url', 'node:http', 'node:https', 'node:zlib', 'node:net', 'node:tls', 'node:assert', 'node:string_decoder',
-  'node:timers', 'node:child_process',
+  'node:timers', 'node:child_process', 'node:sqlite',
 ]);
 const FORBIDDEN_TOKENS = [
   { name: 'process.env', re: /\bprocess\.env\b/, allowFileException: true },

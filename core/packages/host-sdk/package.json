@@ -1,0 +1,29 @@
+{
+  "name": "@petri/host-sdk",
+  "version": "0.1.0-preview.0",
+  "private": true,
+  "description": "Petri Host SDK 组合包（装配 host-protocol/host-tools/host-policy/host-runtime/host-run-state；start/close 生命周期与兼容矩阵；含最小 Web 第二宿主示例）",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "examples/web-host/server.js",
+    "examples/web-host/README.md",
+    "README.md",
+    "CHANGELOG.md",
+    "examples/web-host/ui.js",
+    "examples/web-host/sqlite-driver.js"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "author": "Petri"
+}

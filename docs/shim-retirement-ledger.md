@@ -117,3 +117,7 @@
 ## 6. HOST-SDK-H3 host-runtime（无新增旧路径 shim）
 
 - `@petri/host-runtime` 为新增宿主无关包（`host_*` 独立命名空间、driver 注入）；Petri 既有 `src/migration-runner.js`、`core/petri-server/helpers/approval/approval-persistence.js` 等迁移/持久化路径保持原行为不变（草案非目标：不改 Petri 产品表/29 SQL migrations/协议 stateFile），不新增 shim 行。
+
+## 7. HOST-SDK-H4 host-sdk 组合（无新增旧路径 shim）
+
+- `@petri/host-sdk` 为组合装配包（host-protocol/host-tools/host-policy/host-runtime/host-run-state + 第二宿主 Web 示例）；Petri 既有宿主/服务端行为不变，无新增旧路径 shim 行。
