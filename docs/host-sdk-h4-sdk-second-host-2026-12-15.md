@@ -2,7 +2,7 @@
 
 - **工作包**：`HOST-SDK-H4`（用户发令「H3 已验收，继续按草案推进 H4」，按 `docs/host-sdk-public-api-draft-2026-12-15.md` §6/§7/§9 D3 草案默认值推进）
 - **前置**：`HOST-SDK-PUBLIC-API-DRAFT-2026-12-15`（草案 `89b44454a`）；`HOST-SDK-H3` 已收口（代码 `3d7d8a0`、收口 `e1d95fe`）
-- **状态**：`active`（H4 代码/契约/第二宿主 smoke/治理实现中）
+- **状态**：`completed`（代码 `19a54cda7` + 本收口提交；`DONE-VERIFIED`）
 - **范围**：仅 H4——抽取 `@petri/host-sdk` 组合包（装配 host-protocol / host-tools / host-policy / host-runtime / host-run-state；`start`/`close` 生命周期、默认配置、兼容矩阵/API RC 契约）+ 第二宿主 smoke（独立最小 Web/HTTP 宿主 + 浏览器极简 UI + `node:sqlite` driver 适配，仅依赖 host-* 公共入口与 Node 内置）；**不启动 H5**，不做 1.0 冻结/不发布/不建仓/不操作阿里云/不改 protocol v1 schema。
 
 ## 1. 交付边界
@@ -43,6 +43,7 @@
 ## 4. 证据与状态
 
 - 证据目录：`acceptance/host-sdk-h4-2026-12-15/`（`HOST-SDK-H4-EVIDENCE.md` + `HOST-SDK-H4-EVIDENCE.json` + `API-RC-SNAPSHOT.json`）。
-- 结果与遗留限制见收口提交与证据文档。
+- 收口结果（代码 `19a54cda7`）：HK-01 `test/host-sdk-h4.test.mjs` **4/4**；受影响定向回归 12 文件 **63/63**（含 H1 7/7、H2 6/6、H3 7/7、host-tools 9/9、cutover 5/5、回环 E2E 2/2、S3/S10/S11、boundary 3/3、closeout-cleanup 5/5）；第二宿主 smoke 经独立 loopback 进程 + drop proxy 覆盖握手/SSE/工具/审批/取消/重连/resume/410/迁移备份/审计/独立 UI；`kernel-boundary-gates` PASS（kernel 75 / adapters 41 / host 34，0 违规）；`gate:code-size`/`quality:knip:check`/`quality:lint:ledger`/`gate:checkjs` PASS；protocol v1 schema sha256 未变；`closeout` 29/29（见收口提交与证据）。并发 WIP 保持未提交。
+- 遗留限制：0.x 预览、`private: true`（未发布/未建仓，H5 1.0 冻结未开始）；第二宿主为最小 Web/HTTP 示例（无账号/多租户/生产鉴权；独立 UI 为极简演示页，非产品前端）；host-runtime 仍由宿主注入 driver（第二宿主用 Node 内置 `node:sqlite`）；Petri 既有宿主/服务端代码未切换为 host-sdk（H5 范围）；仅通过公共 API/结构接口集成验证；未操作阿里云。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

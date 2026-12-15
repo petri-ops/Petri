@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "kind": "host-sdk-h4-evidence",
+  "workPackage": "HOST-SDK-H4",
+  "generatedAt": "2026-12-15T08:58:00.000Z",
+  "codeCommit": "19a54cda7",
+  "closeoutCommit": "this-closeout-commit",
+  "scope": {
+    "packages": [
+      {
+        "name": "@petri/host-sdk",
+        "version": "0.1.0-preview.0",
+        "path": "core/packages/host-sdk",
+        "format": "CJS + .d.ts",
+        "private": true
+      }
+    ],
+    "secondHost": {
+      "path": "core/packages/host-sdk/examples/web-host",
+      "form": "minimal Web/HTTP + independent Fetch/SSE HTML UI",
+      "driver": "node:sqlite (Node built-in HostSqliteDriver adapter)",
+      "dependencies": "host-sdk + host-tools public entries + Node built-ins only (no Petri project code)"
+    },
+    "apiRcSnapshot": "acceptance/host-sdk-h4-2026-12-15/API-RC-SNAPSHOT.json",
+    "boundaryGate": "scripts/host-sdk-boundary-check.mjs",
+    "frozenSchema": {
+      "path": "core/packages/kernel/sdk/protocol.v1.schema.json",
+      "sha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+      "matchesFreezeBaseline": true,
+      "changed": false
+    },
+    "notStarted": [
+      "HOST-SDK-H5"
+    ],
+    "onePointZeroFreezeExecuted": false,
+    "newDependencies": 0,
+    "published": false,
+    "independentRepo": false,
+    "aliyunTouched": false
+  },
+  "acceptance": {
+    "hk01": {
+      "command": "node --test test/host-sdk-h4.test.mjs",
+      "files": 1,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0
+    },
+    "targetedRegression": {
+      "files": 12,
+      "tests": 63,
+      "pass": 63,
+      "fail": 0,
+      "includes": [
+        "test/host-sdk-h4.test.mjs",
+        "test/host-sdk-h3.test.mjs",
+        "test/host-sdk-h2.test.mjs",
+        "test/host-sdk-h1.test.mjs",
+        "test/kernel-protocol-host-tools.test.mjs",
+        "test/kernel-protocol-cutover.test.mjs",
+        "test/kernel-protocol-loopback.test.mjs",
+        "test/agent-kernel-sdk-s3.test.mjs",
+        "test/agent-kernel-sdk-s10.test.mjs",
+        "test/agent-kernel-sdk-s11.test.mjs",
+        "test/kernel-boundary-gates.test.mjs",
+        "test/closeout-cleanup-2026-12-15.test.mjs"
+      ]
+    },
+    "secondHostSmoke": {
+      "ok": true,
+      "coverage": [
+        "handshake",
+        "SSE stream",
+        "tool call",
+        "approval via HTTP UI",
+        "auto reconnect via drop proxy",
+        "cancel",
+        "resume",
+        "410 events_unavailable",
+        "migration",
+        "backup/restore",
+        "audit chain",
+        "independent Fetch/SSE UI",
+        "node:sqlite driver"
+      ],
+      "tokenNotLogged": true
+    },
+    "boundaryGates": {
+      "command": "node scripts/kernel-boundary-gates.mjs",
+      "ok": true,
+      "filesScanned": {
+        "kernel": 75,
+        "adapters": 41,
+        "host": 34
+      },
+      "violations": 0,
+      "negativeCases": [
+        "better-sqlite3 require",
+        "process.env in host-sdk",
+        "PETRI_* env token",
+        "petri-server relative require"
+      ]
+    },
+    "staticGates": {
+      "codeSize": "PASS",
+      "knipRatchet": "PASS (442 keys; host-sdk/index.d.ts allow-grow with reason)",
+      "lintLedger": "PASS (warnings production=1447 test=396 scripts=528; no increase)",
+      "checkjs": "PASS"
+    },
+    "docs": {
+      "docsCheck": "PASS",
+      "workingTreeRegistered": 702,
+      "cleanTreeRegistered": 701,
+      "cleanTreeManagedMarkdown": 683
+    },
+    "closeout": {
+      "command": "npm run closeout",
+      "firstRun": {
+        "ok": false,
+        "failedGate": "gate:console",
+        "reason": "new web-host server.js had 3 console usages > baseline 0; fixed in 19a54cda7 (process.stdout/stderr.write); no gate baseline relaxed"
+      },
+      "finalRun": {
+        "ok": true,
+        "gates": "29/29 PASS",
+        "testChanged": {
+          "changedFiles": 118,
+          "nodeTestFiles": 54,
+          "nodeTests": 379,
+          "nodePass": 378,
+          "nodeFail": 0,
+          "nodeSkip": 1,
+          "frontendTestFiles": 1,
+          "frontendTests": 7,
+          "frontendPass": 7,
+          "frontendFail": 0,
+          "postH9Contracts": "11 files / 187 tests PASS"
+        },
+        "reportOnly": {
+          "skills:check": "OK",
+          "next:prompt:report": "OK",
+          "quality:perf": "red (pre-existing report-only)",
+          "quality:ear": "red (pre-existing report-only)",
+          "quality:surface": "OK",
+          "deps:outdated": "OK",
+          "assets:report": "OK"
+        }
+      }
+    }
+  },
+  "concurrentWipUntouched": true,
+  "notes": [
+    "仅 H4 范围：host-sdk 组合包、第二宿主 Web smoke、API RC 快照与治理回写。",
+    "全部包 private:true、0.1.0-preview.0；未做 H5 1.0 冻结、未 npm publish、未建独立仓、未操作阿里云。",
+    "第二宿主仅依赖 host-sdk/host-tools 公共入口 + Node 内置；driver 使用 Node 内置 node:sqlite。",
+    "protocol v1 冻结 schema 未改；并发 notes WIP 未提交。"
+  ],
+  "codeBaseCommit": "d57e2db"
+}

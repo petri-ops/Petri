@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "kind": "host-sdk-api-rc-snapshot",
+  "generatedAt": "2026-12-15T08:55:00.000Z",
+  "status": "preview",
+  "hostSdk": {
+    "name": "@petri/host-sdk",
+    "version": "0.1.0-preview.0",
+    "apiVersion": 1,
+    "protocolVersions": [
+      1
+    ],
+    "kernelContracts": [
+      1
+    ],
+    "compatibilityMatrix": [
+      {
+        "hostSdkRange": "^0.1.0-preview.0",
+        "hostApiVersion": 1,
+        "protocolVersion": 1,
+        "kernelContractVersion": 1,
+        "stateSchemaVersion": 1,
+        "status": "preview"
+      }
+    ],
+    "exports": [
+      "HOST_SDK_API_VERSION",
+      "HOST_SDK_COMPATIBILITY_MATRIX",
+      "HOST_SDK_KERNEL_CONTRACTS",
+      "HOST_SDK_PROTOCOL_VERSIONS",
+      "createHostSdk"
+    ],
+    "errorCodes": [
+      "host_sdk_invalid_options",
+      "host_sdk_start_failed",
+      "host_sdk_close_failed"
+    ],
+    "requiredFeatures": {
+      "default": [
+        "task_events"
+      ],
+      "withTools": [
+        "task_events",
+        "tool_call_callbacks"
+      ],
+      "overrideVia": "options.requiredFeatures"
+    },
+    "lifecycle": {
+      "start": "idempotent; autoMigrate(default true)+autoConnect(default true); fail-closed rollback on connect failure",
+      "close": "idempotent reverse (bridges -> protocol -> runtime); aggregate errors into host_sdk_close_failed"
+    }
+  },
+  "capabilityPackages": [
+    {
+      "name": "@petri/host-protocol",
+      "version": "0.1.0-preview.0",
+      "path": "core/packages/host-protocol",
+      "apiVersion": 1,
+      "exports": [
+        "HOST_PROTOCOL_API_VERSION",
+        "HOST_PROTOCOL_ERROR_CODES",
+        "HOST_PROTOCOL_KINDS",
+        "HOST_PROTOCOL_VERSION",
+        "TERMINAL_EVENT_TYPES",
+        "createHostProtocolClient",
+        "createNodeHttpTransport"
+      ]
+    },
+    {
+      "name": "@petri/host-tools",
+      "version": "0.1.0-preview.0",
+      "path": "core/packages/host-tools",
+      "apiVersion": 1,
+      "contractVersion": "2.0",
+      "exports": [
+        "HOST_TOOLS_API_VERSION",
+        "HOST_TOOL_MANIFEST_VERSION",
+        "IDEMPOTENCY_KEY_STRATEGIES",
+        "TOOL_CONTRACT_VERSION",
+        "TOOL_ERROR_CODES",
+        "TOOL_IDEMPOTENCY_MODES",
+        "TOOL_RISK_TIERS",
+        "TOOL_SIDE_EFFECTS",
+        "TOOL_SOURCE_KINDS",
+        "createProtocolToolDispatcher",
+        "createToolRegistry",
+        "createWorkspaceToolPack",
+        "defineTool",
+        "describeExternalToolContract",
+        "normalizeToolResult",
+        "structuredToolError",
+        "toKernelToolRegistry",
+        "validateToolManifest"
+      ]
+    },
+    {
+      "name": "@petri/host-policy",
+      "version": "0.1.0-preview.0",
+      "path": "core/packages/host-policy",
+      "apiVersion": 1,
+      "exports": [
+        "ACCESS_MODES",
+        "APPROVAL_SCOPES",
+        "APPROVAL_STATUSES",
+        "HOST_POLICY_API_VERSION",
+        "POLICY_DECISIONS",
+        "POLICY_RULE_ACTIONS",
+        "TRUST_LEVELS",
+        "applyTrustCeiling",
+        "createApprovalService",
+        "createExecutionAdmissionService",
+        "createPolicyEngine"
+      ]
+    },
+    {
+      "name": "@petri/host-runtime",
+      "version": "0.1.0-preview.0",
+      "path": "core/packages/host-runtime",
+      "apiVersion": 1,
+      "schemaVersion": 1,
+      "exports": [
+        "HOST_RUNTIME_API_VERSION",
+        "HOST_RUNTIME_SCHEMA_VERSION",
+        "createHostRuntime"
+      ]
+    },
+    {
+      "name": "@petri/host-run-state",
+      "version": "0.1.0-preview.0",
+      "path": "core/packages/host-run-state",
+      "apiVersion": 1,
+      "phases": [
+        "Idle",
+        "AwaitingModel",
+        "Streaming",
+        "SchedulingTools",
+        "ExecutingTools",
+        "Aggregating",
+        "AwaitingPermission",
+        "Completing",
+        "Error",
+        "Cancelled"
+      ],
+      "statuses": [
+        "idle",
+        "running",
+        "awaiting_approval",
+        "completed",
+        "failed",
+        "cancelled",
+        "stalled"
+      ],
+      "exports": [
+        "HOST_RUN_STATE_API_VERSION",
+        "RUN_PHASES",
+        "RUN_STATUSES",
+        "TERMINAL_RUN_STATUSES",
+        "createEventBridge",
+        "createRunStateStore"
+      ]
+    }
+  ],
+  "frozenProtocol": {
+    "schemaPath": "core/packages/kernel/sdk/protocol.v1.schema.json",
+    "freezePath": "core/packages/kernel/sdk/protocol.v1.freeze.json",
+    "schemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+    "freezeSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+    "matchesFreeze": true,
+    "changed": false
+  },
+  "kernelSdk": {
+    "name": "@petri/kernel-sdk",
+    "version": "1.0.0-preview.2"
+  },
+  "secondHost": {
+    "path": "core/packages/host-sdk/examples/web-host",
+    "form": "minimal Web/HTTP + browser Fetch/SSE UI",
+    "driver": "node:sqlite (Node built-in adapter)",
+    "dependencies": "host-sdk + host-tools public entries + Node built-ins only (no Petri project code)",
+    "endpoints": [
+      "/",
+      "GET /api/health",
+      "POST /api/start",
+      "GET/POST /api/tasks",
+      "GET /api/tasks/:id",
+      "GET /api/tasks/:id/events",
+      "POST /api/tasks/:id/cancel",
+      "GET /api/approvals",
+      "POST /api/approvals/:id/decide",
+      "GET /api/audit",
+      "GET /api/audit/export",
+      "POST /api/backup",
+      "GET /api/backups",
+      "POST /api/restore",
+      "GET /api/protocol/events",
+      "GET /api/protocol/state"
+    ]
+  },
+  "notes": [
+    "H4 API RC snapshot (preview); H5 1.0 freeze not started; packages private:true, not published; protocol v1 schema frozen unchanged."
+  ]
+}
