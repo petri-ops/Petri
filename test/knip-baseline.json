@@ -73,6 +73,7 @@
     "exports::src/main/security-hardening.js::isHttpOrHttps",
     "exports::src/main/security-hardening.js::safeOrigin",
     "exports::src/main/security-hardening.js::verifyWebviewAttach",
+    "exports::src/migration-runner.js::getAppliedVersion",
     "exports::src/platform-compat.js::getRuntimeBinName",
     "exports::src/plugin-manager.js::ALLOWED_RUNTIME_HOSTS",
     "exports::src/plugin-manager.js::BUILT_IN_PLUGINS_DIR",
@@ -132,11 +133,9 @@
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui693-inkscape-live.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/local-token.cjs",
     "files::.agents/skills/petri-dev-infra/scripts/normalize-eol.mjs",
-    "files::acceptance/a4-editorial-preference/run-a4.cjs",
     "files::acceptance/block-139/block139-selection-walk.cjs",
     "files::acceptance/block-140/block140-split-walk.cjs",
     "files::acceptance/block-65/block65-verify.cjs",
-    "files::acceptance/block460/e2e-run.mjs",
     "files::acceptance/block482-c55-video-p0/probe-live.mjs",
     "files::acceptance/block503-outputs/yi-rest/_tools/cdp.cjs",
     "files::acceptance/block503-outputs/yi-rest/_tools/discover.cjs",
@@ -190,6 +189,7 @@
     "files::sidecars/sand3d-runner/sand3d-runner.mjs",
     "files::sidecars/three-live-runner/gym.mjs",
     "files::sidecars/three-live-runner/verify.mjs",
+    "files::src/ipc/_channel-classification.js",
     "files::src/main/computer-use-pip-preload.js",
     "types::core/shared-packages/shared-copilot/chat-file-references.ts::ResolveRequest",
     "types::core/shared-packages/shared-copilot/chat-file-references.ts::ResolvedArtifact",
@@ -770,6 +770,36 @@
     {
       "key": "types::frontend/src/components/copilot/SimpleChat.tsx::AttachmentFile",
       "reason": "历史测试精简后保留（仅旧测试引用/动态入口，2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "files::src/ipc/_channel-classification.js",
+      "reason": "历史测试精简后保留（2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/migration-runner.js::getAppliedVersion",
+      "reason": "历史测试精简后保留（2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/ipc/_ipc-trust.js::decideIpcSenderTrust",
+      "reason": "历史测试精简后保留（2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/ipc/_ipc-trust.js::installGlobalIpcSenderGuard",
+      "reason": "历史测试精简后保留（2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/ipc/_ipc-trust.js::registerTrustedFileSenderHost",
+      "reason": "历史测试精简后保留（2026-12-15 清理留因）",
+      "date": "2026-12-15"
+    },
+    {
+      "key": "exports::src/ipc/_ipc-trust.js::resetRegisteredFileSenderHosts",
+      "reason": "历史测试精简后保留（2026-12-15 清理留因）",
       "date": "2026-12-15"
     }
   ]
