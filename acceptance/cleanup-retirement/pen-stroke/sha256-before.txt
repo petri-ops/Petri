@@ -1,2 +1,0 @@
-41397953d9e129fdcbe6c1c777d8917156a16351a01f3f769805c572f1fc65d4  frontend/src/components/common/GlobalWatermark.tsx
-5aaaecb109781338174ae920ef7848c271df6c763cee2432b94cd7eb07244780  frontend/src/styles/watermark.css

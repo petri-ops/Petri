@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "nso-wave0-full-test-shards",
+  "generatedAt": "2026-11-24T05:10:50.708Z",
+  "timeoutMsPerShard": 2700000,
+  "shards": [
+    {
+      "shard": "node-core",
+      "id": "20261124-050043-nso-w0-shard-node-core-03qnn",
+      "state": "ended",
+      "exitCode": 1,
+      "signal": null,
+      "logPath": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs/20261124-050043-nso-w0-shard-node-core-03qnn.log",
+      "timedOut": false,
+      "verdict": "failed"
+    },
+    {
+      "shard": "frontend",
+      "id": "20261124-051019-nso-w0-shard-frontend-g401k",
+      "state": "ended",
+      "exitCode": 0,
+      "signal": null,
+      "logPath": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs/20261124-051019-nso-w0-shard-frontend-g401k.log",
+      "timedOut": false,
+      "verdict": "passed"
+    },
+    {
+      "shard": "node-long",
+      "id": "20261124-051049-nso-w0-shard-node-long-5amyo",
+      "state": "ended",
+      "exitCode": 0,
+      "signal": null,
+      "logPath": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs/20261124-051049-nso-w0-shard-node-long-5amyo.log",
+      "timedOut": false,
+      "verdict": "passed"
+    }
+  ],
+  "allPassed": false,
+  "note": "verdict=unknown 表示超时或 runner 丢失——结论为未知，不得写 PASS（BLOCK-359 有界语义）。"
+}

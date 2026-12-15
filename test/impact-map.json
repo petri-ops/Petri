@@ -9850,8 +9850,6 @@
         "docs/block508-loop-stall-resume-plan.md",
         "test/loop-stall-resume.test.mjs",
         "acceptance/block508-loop-stall-resume/**",
-        "acceptance/stall-live-2026-11-19/**",
-        "acceptance/stall-verify-2026-11-19/**",
         "core/packages/kernel/**"
       ],
       "tests": [
@@ -10060,7 +10058,6 @@
         "acceptance/project-evaluation-prompt-2026-11-20/**",
         "acceptance/project-status-assessment-2026-11-20/**",
         "acceptance/ui-visual-upgrade-2026-11-20/**",
-        "acceptance/cleanup-retirement/**",
         "acceptance/project-panoramic-assessment-2026-11-24/**",
         "acceptance/panoramic-remediation-2026-11-24/**",
         "acceptance/block512-local-sweep-2026-11-24/**",

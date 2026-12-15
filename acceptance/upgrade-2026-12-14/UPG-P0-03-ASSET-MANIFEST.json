@@ -4441,6 +4441,156 @@
         "archivePath": "acceptance/w11/w11-01-walkthrough-run1.txt",
         "sha256": "b61eb53647030a3195c838744e3fe7b1bd872859052ec48a4df1490868e517a7",
         "bytes": 527
+      },
+      {
+        "path": "acceptance/cleanup-retirement/block463-junk/projects-snapshot.json",
+        "archivePath": "acceptance/cleanup-retirement/block463-junk/projects-snapshot.json",
+        "sha256": "f108c51029c464bfc082ab63bfeac2e0b7e36a671e24d9914a2ed8b8040ed94b",
+        "bytes": 25961
+      },
+      {
+        "path": "acceptance/cleanup-retirement/pen-stroke/GlobalWatermark.tsx",
+        "archivePath": "acceptance/cleanup-retirement/pen-stroke/GlobalWatermark.tsx",
+        "sha256": "41397953d9e129fdcbe6c1c777d8917156a16351a01f3f769805c572f1fc65d4",
+        "bytes": 741
+      },
+      {
+        "path": "acceptance/cleanup-retirement/pen-stroke/sha256-before.txt",
+        "archivePath": "acceptance/cleanup-retirement/pen-stroke/sha256-before.txt",
+        "sha256": "c7d244570f51acf52ca4b76fd7371c3ebb3beea42f8829e2c74ce470c8b9722b",
+        "bytes": 217
+      },
+      {
+        "path": "acceptance/cleanup-retirement/pen-stroke/watermark.css",
+        "archivePath": "acceptance/cleanup-retirement/pen-stroke/watermark.css",
+        "sha256": "5aaaecb109781338174ae920ef7848c271df6c763cee2432b94cd7eb07244780",
+        "bytes": 4891
+      },
+      {
+        "path": "acceptance/evals/golden-2026-11-21T04-33-23-871Z.json",
+        "archivePath": "acceptance/evals/golden-2026-11-21T04-33-23-871Z.json",
+        "sha256": "44acd07c04f4b7c180c784b8b533e8fae3953d226521cbb106d727ce5739953b",
+        "bytes": 1437
+      },
+      {
+        "path": "acceptance/evals/real-replay-2026-11-21T04-34-18-535Z.json",
+        "archivePath": "acceptance/evals/real-replay-2026-11-21T04-34-18-535Z.json",
+        "sha256": "8004f011a8428388dd51fec3c45d8b50df36813b20f35d6cfcd2db750658a541",
+        "bytes": 2731
+      },
+      {
+        "path": "acceptance/evals/smoke-2026-11-21T04-33-51-823Z.json",
+        "archivePath": "acceptance/evals/smoke-2026-11-21T04-33-51-823Z.json",
+        "sha256": "51da254fe3e28278e7fee12f5de93f8d456ee98704fd63b65f5041b8713353a8",
+        "bytes": 7716
+      },
+      {
+        "path": "acceptance/harness-observability/L3-PROCESS-RESTART-BOUNDARY.md",
+        "archivePath": "acceptance/harness-observability/L3-PROCESS-RESTART-BOUNDARY.md",
+        "sha256": "43a81de2ec6258c6f6aa23ffeb54c92db6c108fca68bec800fd6ebc535d0136e",
+        "bytes": 6409
+      },
+      {
+        "path": "acceptance/stall-live-2026-11-19/live-leg-events.ndjson",
+        "archivePath": "acceptance/stall-live-2026-11-19/live-leg-events.ndjson",
+        "sha256": "20eea5db8ef66d0d8bd62be5068ae56b04dfe7f83072e60e64198a953a47d2de",
+        "bytes": 21563
+      },
+      {
+        "path": "acceptance/stall-live-2026-11-19/live-leg-result.json",
+        "archivePath": "acceptance/stall-live-2026-11-19/live-leg-result.json",
+        "sha256": "e61909bb02c2d00ccd29a7ff6bf46035b44f89cf6b9550711907acdf97e935fb",
+        "bytes": 7399
+      },
+      {
+        "path": "acceptance/stall-live-2026-11-19/live-leg-sse.ndjson",
+        "archivePath": "acceptance/stall-live-2026-11-19/live-leg-sse.ndjson",
+        "sha256": "13748859b68d0030f8e6fb38b69efa61e371c932e950afb540fd31cadc34f3c9",
+        "bytes": 36725
+      },
+      {
+        "path": "acceptance/stall-live-2026-11-19/mock-leg-events.ndjson",
+        "archivePath": "acceptance/stall-live-2026-11-19/mock-leg-events.ndjson",
+        "sha256": "c4f1d3a88a528a25f839296e7ce365953323ca642ba0af504111b7c93bf61262",
+        "bytes": 2688
+      },
+      {
+        "path": "acceptance/stall-live-2026-11-19/mock-leg-result.json",
+        "archivePath": "acceptance/stall-live-2026-11-19/mock-leg-result.json",
+        "sha256": "edcacb9b9cd8766c42b45e39f481607e3c2b090fe97821280e3e86b0799f9ef6",
+        "bytes": 4375
+      },
+      {
+        "path": "acceptance/stall-live-2026-11-19/mock-leg-sse.ndjson",
+        "archivePath": "acceptance/stall-live-2026-11-19/mock-leg-sse.ndjson",
+        "sha256": "53c564995ca96f10802aec29e31c5c68dddf45229267c4f52cad3fcf64bd1716",
+        "bytes": 776
+      },
+      {
+        "path": "acceptance/stall-live-2026-11-19/run-live-leg.mjs",
+        "archivePath": "acceptance/stall-live-2026-11-19/run-live-leg.mjs",
+        "sha256": "7a035ad5f950e10cbb66be731c2c6b91bb877ffbe848b86be2f288c526116a3e",
+        "bytes": 13355
+      },
+      {
+        "path": "acceptance/stall-live-2026-11-19/run-mock-leg.mjs",
+        "archivePath": "acceptance/stall-live-2026-11-19/run-mock-leg.mjs",
+        "sha256": "b74e382fefb500f30d6aa0b7e95b1b1caf0dd03059d2ed2d43d10a2235c484af",
+        "bytes": 14428
+      },
+      {
+        "path": "acceptance/stall-verify-2026-11-19/block338-stream-stall-watchdog.txt",
+        "archivePath": "acceptance/stall-verify-2026-11-19/block338-stream-stall-watchdog.txt",
+        "sha256": "eadd6a6f46f87db17c9449fa974b2e2d0441d5070a6d6b360580b5f73ad17949",
+        "bytes": 1900
+      },
+      {
+        "path": "acceptance/stall-verify-2026-11-19/block507-context-aware-stall.txt",
+        "archivePath": "acceptance/stall-verify-2026-11-19/block507-context-aware-stall.txt",
+        "sha256": "33d3004512a5cf8d05c7371426750274eaed410941d67c3ff55bc0268574ef9d",
+        "bytes": 629
+      },
+      {
+        "path": "acceptance/stall-verify-2026-11-19/block507-stall-recovery.txt",
+        "archivePath": "acceptance/stall-verify-2026-11-19/block507-stall-recovery.txt",
+        "sha256": "b9bf62814daba551051cf3315ec9d8f7ae41fca7ca79c73b74deb990be39e662",
+        "bytes": 1285
+      },
+      {
+        "path": "acceptance/stall-verify-2026-11-19/flow-507-508-stall-live.cjs",
+        "archivePath": "acceptance/stall-verify-2026-11-19/flow-507-508-stall-live.cjs",
+        "sha256": "6cb13d2999c7b6141c968d5b6232ed97bcdcfc03e48507442fe033d02a4f373c",
+        "bytes": 12612
+      },
+      {
+        "path": "acceptance/stall-verify-2026-11-19/live-darwin.json",
+        "archivePath": "acceptance/stall-verify-2026-11-19/live-darwin.json",
+        "sha256": "e3fa0fb349401e68e89b923af424fa89fa308c7b0b343eaa525d16c932e5d2f8",
+        "bytes": 4503
+      },
+      {
+        "path": "acceptance/stall-verify-2026-11-19/loop-stall-resume.txt",
+        "archivePath": "acceptance/stall-verify-2026-11-19/loop-stall-resume.txt",
+        "sha256": "8b42cbadc9803096788230ec0b1bfe932fca304ba22f8d9d1b174d232aa22c7c",
+        "bytes": 1844
+      },
+      {
+        "path": "acceptance/stall-verify-2026-11-19/model-gateway.txt",
+        "archivePath": "acceptance/stall-verify-2026-11-19/model-gateway.txt",
+        "sha256": "8018c835ca09f6534fefcbeea24636305ce688708ba05cc55ec89b90ede639da",
+        "bytes": 1967
+      },
+      {
+        "path": "acceptance/stall-verify-2026-11-19/negtest-restored.txt",
+        "archivePath": "acceptance/stall-verify-2026-11-19/negtest-restored.txt",
+        "sha256": "8a4d33f846c689e464a38798f884d991575ce0f0b65e2ec59b0026f7d01cac66",
+        "bytes": 1844
+      },
+      {
+        "path": "acceptance/stall-verify-2026-11-19/negtest-tampered.txt",
+        "archivePath": "acceptance/stall-verify-2026-11-19/negtest-tampered.txt",
+        "sha256": "64d9a5e30d58a207cb885b49c9d3cc46c713bcab4796d0b1f8557ae52f2c3d36",
+        "bytes": 2915
       }
     ]
   },
