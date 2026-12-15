@@ -7,7 +7,7 @@
  */
 
 const fs = require('fs');
-const { createKernelProtocolClient } = require('./client');
+const { createHostProtocolClient } = require('../../packages/host-protocol/index.js');
 const { resolveKernelProtocolConfig, publicKernelProtocolConfig } = require('./config');
 const { createHostToolRegistry } = require('./host-tools');
 const { createProtocolApprovalService } = require('./approval');
@@ -60,13 +60,16 @@ function createKernelProtocolService(options = {}) {
         });
       }
     }
-    return createKernelProtocolClient({
-      host: config.endpoint.host,
-      port: config.endpoint.port,
+    return createHostProtocolClient({
+      endpoint: {
+        host: config.endpoint.host,
+        port: config.endpoint.port,
+        tls: config.endpoint.tls,
+        servername: config.endpoint.servername || undefined,
+        ca,
+        rejectUnauthorized: true,
+      },
       token: config.token,
-      tls: config.endpoint.tls,
-      servername: config.endpoint.servername || undefined,
-      ca,
       requestTimeoutMs: config.requestTimeoutMs,
       reconnect: config.reconnect,
     });
@@ -149,13 +152,16 @@ function createKernelProtocolService(options = {}) {
       if (typeof handler === 'function') callbacks.set(name, (args, meta) => handler(args, meta, hostContext));
     }
     try {
-      const run = await client.runTaskWithEvents(task, {
+      const streamOptions = {
         tools: Object.fromEntries(callbacks),
         context: context && typeof context === 'object' ? context : {},
         onEvent: typeof onEvent === 'function' ? onEvent : null,
         signal: signal || null,
         reconnect: config.reconnect,
-      });
+      };
+      const run = typeof client.runTaskWithEvents === 'function'
+        ? await client.runTaskWithEvents(task, streamOptions)
+        : await client.runTaskStream(task, streamOptions);
       return { ...run, hostToolCallbacks: [...callbacks.keys()] };
     } catch (error) {
       throw wrapError(error, config);

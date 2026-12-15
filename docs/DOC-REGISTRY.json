@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 701,
+    "documentCount": 703,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 683
+    "managedMarkdown": 685
   },
   "documents": [
     {
@@ -14624,6 +14624,60 @@
       "registeredAt": "2026-12-15",
       "notes": "2026-12-15 HOST-SDK-H4：抽 host-sdk 0.1.0-preview.0 组合包（装配 5 能力包/start-close/兼容矩阵/API RC 契约）+ 第二宿主最小 Web/HTTP smoke（Fetch/SSE 独立 UI + node:sqlite driver，仅 host-* 公共入口）；HK 4/4、定向回归 63/63、边界 75/41/34 0 违规；不启动 H5、不冻结 1.0、不发布。",
       "lastVerifiedAt": "2026-12-15"
+    },
+    {
+      "id": "HOST-SDK-H5",
+      "path": "docs/host-sdk-h5-1.0-pure-petri-2026-12-15.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "host-sdk-h5",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "H5-CODE-TESTS",
+      "touchSurface": [
+        "core/packages/host-protocol/**",
+        "core/packages/host-run-state/**",
+        "core/packages/host-policy/**",
+        "core/packages/host-tools/**",
+        "core/packages/host-runtime/**",
+        "core/packages/host-sdk/**",
+        "core/petri-server/kernel-protocol/**",
+        "test/host-sdk-h5.test.mjs",
+        "test/impact-map.json",
+        ".agents/skills/**",
+        "acceptance/host-sdk-h5-2026-12-15/**",
+        "docs/host-sdk-h5-1.0-pure-petri-2026-12-15.md",
+        "docs/project-skills-ownership-2026-12-15.md"
+      ],
+      "sharedBaselines": [],
+      "tags": [
+        "agent-kernel",
+        "sdk",
+        "api-freeze",
+        "petri-host",
+        "skills",
+        "harness"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 HOST-SDK-H5：5+1 host 包 API 1.0 冻结（1.0.0/兼容矩阵/冻结记录/CHANGELOG）+ Petri 纯宿主迁移（service 直连 host-protocol 公共入口，退役 client shim）+ project skills/文档归属盘点；不发布/不建仓/不改 protocol v1 schema。"
+    },
+    {
+      "id": "PROJECT-SKILLS-OWNERSHIP-2026-12-15",
+      "path": "docs/project-skills-ownership-2026-12-15.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": false,
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "tags": [
+        "agent-kernel",
+        "sdk",
+        "skills",
+        "ownership"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 H5 附带盘点：Petri project skills（.agents/skills 7 项）、技能相关文档与内置产品技能按新结构标注归属（Petri 宿主专用 / 迁去内核仓 / 共享）；过期技能文档状态清理。"
     }
   ],
   "lastUpdated": "2026-12-15"

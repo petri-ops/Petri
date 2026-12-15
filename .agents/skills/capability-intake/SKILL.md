@@ -2,6 +2,8 @@
 name: capability-intake
 description: Use when an external capability must be internalized (idea/URL/kb-ref): register candidate + draft only. 外部能力内化。
 ---
+> 归属（2026-12-15 H5 新结构）：**共享** — 外部能力内化流程（候选+评审稿）可复用；Petri 候选池/AUDIT-LOG/治理红线属宿主接线。
+
 
 # Capability Intake
 

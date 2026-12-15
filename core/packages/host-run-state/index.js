@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * @petri/host-run-state — headless run 状态机 / reducer / 事件桥（0.1.0-preview.0）。
+ * @petri/host-run-state — headless run 状态机 / reducer / 事件桥（1.0.0）。
  * 无 React/DOM、无网络/存储 I/O；内核事件 seq 与宿主本地事件 localSeq 分离。
  */
 

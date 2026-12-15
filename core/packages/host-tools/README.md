@@ -1,4 +1,4 @@
-# @petri/host-tools（0.1.0-preview.0）
+# @petri/host-tools（1.0.0）
 
 Petri Host SDK 宿主工具层：工具 manifest v1、注册表、通用 workspace 工具包与协议 `tool_call` 分发器。无 `petri-server` / Express / SQLite / 项目库 / `PETRI_*` 依赖。
 

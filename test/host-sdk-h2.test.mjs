@@ -76,7 +76,7 @@ test('H2 包面与边界：0.x 元数据/导出/文档、冻结 schema 未改、
   ]) {
     const pkg = readJson(`${rel}/package.json`);
     assert.equal(pkg.name, name);
-    assert.equal(pkg.version, '0.1.0-preview.0');
+    assert.equal(pkg.version, '1.0.0');
     assert.equal(pkg.private, true);
     assert.equal(pkg.main, 'index.js');
     assert.equal(pkg.types, 'index.d.ts');
@@ -114,7 +114,7 @@ test('H2 包面与边界：0.x 元数据/导出/文档、冻结 schema 未改、
 
   const policyShim = read('core/petri-server/kernel-protocol/host-policy.js');
   assert.ok(policyShim.includes('packages/host-policy'), 'Petri host-policy 旧路径为 thin shim');
-  assert.ok(read('core/petri-server/kernel-protocol/approval.js').includes('packages/host-policy/lib/approval-core.js'));
+  assert.equal(read('core/petri-server/kernel-protocol/approval.js').includes('packages/host-policy/lib/'), false, 'Petri 宿主适配不得依赖 host-policy 内部实现');
   const toolsShim = read('core/petri-server/kernel-protocol/host-tools.js');
   assert.ok(toolsShim.includes('packages/host-tools'), 'Petri host-tools 旧路径为 thin shim');
   assert.equal(/function\s+wrapHandler/.test(toolsShim), false, '旧 host-tools 不再保留旧 wrapHandler 实现');

@@ -104,15 +104,15 @@
 
 | 旧路径 | 目标实现 | 生产/测试引用 | 处置 | 期限 |
 | --- | --- | --- | --- | --- |
-| `core/petri-server/kernel-protocol/client.js` | `core/packages/host-protocol/index.js` | 2/1 | 保留（薄 shim：旧 `createKernelProtocolClient`/`runTaskWithEvents`/env helper；实现在 `@petri/host-protocol`） | 2027-06-30 / v2.0 先到者 |
+| `core/petri-server/kernel-protocol/client.js` | `core/packages/host-protocol/index.js` | 0/0 | **已退役（H5 删除）**：Petri `kernel-protocol/service.js` 直连 `@petri/host-protocol` 公共入口 `createHostProtocolClient`；旧 env/客户端薄 shim 清理 | 已移除（2026-12-15 H5） |
 
 ## 5. HOST-SDK-H2 新增宿主旧路径薄适配（3）
 
 | 旧路径 | 目标实现 | 生产/测试引用 | 处置 | 期限 |
 | --- | --- | ---: | --- | --- |
-| `core/petri-server/kernel-protocol/host-policy.js` | `core/packages/host-policy/index.js` | 2/1 | 保留（薄适配：旧 `decideHostToolPolicy/riskOf/capabilityGranted` 形状；规则引擎在 `@petri/host-policy`） | 2027-06-30 / v2.0 先到者 |
-| `core/petri-server/kernel-protocol/approval.js` | `core/packages/host-policy/lib/approval-core.js` | 2/1 | 保留（薄适配：旧同步 API + SQLite 持久化形状；记录/指纹/消费逻辑在 `@petri/host-policy`） | 2027-06-30 / v2.0 先到者 |
-| `core/petri-server/kernel-protocol/host-tools.js` | `core/packages/host-tools/index.js` | 2/1 | 保留（薄适配：旧回调 Map/扁平结果/executeToolCall 桥接；manifest/policy/approval/dispatcher 在 `@petri/host-tools`） | 2027-06-30 / v2.0 先到者 |
+| `core/petri-server/kernel-protocol/host-policy.js` | `core/packages/host-policy/index.js` | 2/1 | 保留（Petri 宿主策略适配；仅经 `@petri/host-policy` 公共入口；H5 更新） | 2027-06-30 / v2.0 先到者 |
+| `core/petri-server/kernel-protocol/approval.js` | Petri 宿主同步审批/SQLite 适配（无 host 包内部实现依赖） | 2/1 | 保留（旧同步 API + `approval_persistence` 形状；H5 去除对 `host-policy/lib` 内部依赖；待 UI/API 迁移后退役） | 2027-06-30 / v2.0 先到者 |
+| `core/petri-server/kernel-protocol/host-tools.js` | `core/packages/host-tools/index.js` | 2/1 | 保留（Petri 项目桥接适配：旧回调 Map/扁平结果/`executeToolCall`；manifest/policy/approval/dispatcher 经 `@petri/host-tools`/`@petri/host-policy` 公共入口；H5 更新） | 2027-06-30 / v2.0 先到者 |
 
 ## 6. HOST-SDK-H3 host-runtime（无新增旧路径 shim）
 
@@ -121,3 +121,9 @@
 ## 7. HOST-SDK-H4 host-sdk 组合（无新增旧路径 shim）
 
 - `@petri/host-sdk` 为组合装配包（host-protocol/host-tools/host-policy/host-runtime/host-run-state + 第二宿主 Web 示例）；Petri 既有宿主/服务端行为不变，无新增旧路径 shim 行。
+
+## 8. HOST-SDK-H5 Petri 纯净版迁移 / shim 退役
+
+- 已退役删除：`core/petri-server/kernel-protocol/client.js`（原 H1 薄 shim）；`service.js` 改用 `@petri/host-protocol/index.js` 公共入口 `createHostProtocolClient` + `runTaskStream`。
+- 保留的 Petri 宿主适配（仅公共入口/自有同步持久化，无 host 包 `lib/` 内部依赖）：`host-policy.js`（`@petri/host-policy`）、`host-tools.js`（`@petri/host-tools` + `@petri/host-policy`）、`approval.js`（Petri 旧同步审批 + `approval_persistence`，待 UI/API 后续迁移退役）。
+- 退役计划：H5 后 Petri 云协议服务走 host 公共 API；剩余适配属 Petri 宿主 UI/项目桥接，期限保持 2027-06-30 / v2.0 先到者；独立 repo/npm 发布未执行。

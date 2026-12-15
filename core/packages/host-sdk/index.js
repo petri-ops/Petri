@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * @petri/host-sdk — Host SDK 组合装配与生命周期（0.1.0-preview.0）。
+ * @petri/host-sdk — Host SDK 组合装配与生命周期（1.0.0）。
  * 仅装配五个能力包；不读 env、不实现业务编排/UI/服务端。
  */
 
@@ -20,12 +20,12 @@ const HOST_SDK_PROTOCOL_VERSIONS = Object.freeze([1]);
 const HOST_SDK_KERNEL_CONTRACTS = Object.freeze([1]);
 const HOST_SDK_COMPATIBILITY_MATRIX = Object.freeze([
   Object.freeze({
-    hostSdkRange: '^0.1.0-preview.0',
+    hostSdkRange: '^1.0.0',
     hostApiVersion: 1,
     protocolVersion: 1,
     kernelContractVersion: 1,
     stateSchemaVersion: 1,
-    status: 'preview',
+    status: 'current',
   }),
 ]);
 

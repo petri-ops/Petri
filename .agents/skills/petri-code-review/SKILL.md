@@ -2,6 +2,8 @@
 name: petri-code-review
 description: Use when reviewing code diffs/commits; auditing contract drift, second truth, silent failures, patch stacking; grading severity or writing review report. 评审代码/diff、质量把关时使用。
 ---
+> 归属（2026-12-15 H5 新结构）：**共享** — 七维度代码评审方法跨仓共用；Petri 门禁/台账接线留 Petri 宿主。
+
 
 # Petri Code Review（代码评审）
 

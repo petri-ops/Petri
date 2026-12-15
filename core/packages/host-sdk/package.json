@@ -1,6 +1,6 @@
 {
   "name": "@petri/host-sdk",
-  "version": "0.1.0-preview.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Petri Host SDK 组合包（装配 host-protocol/host-tools/host-policy/host-runtime/host-run-state；start/close 生命周期与兼容矩阵；含最小 Web 第二宿主示例）",
   "main": "index.js",
@@ -19,7 +19,8 @@
     "README.md",
     "CHANGELOG.md",
     "examples/web-host/ui.js",
-    "examples/web-host/sqlite-driver.js"
+    "examples/web-host/sqlite-driver.js",
+    "host-sdk.v1.freeze.json"
   ],
   "engines": {
     "node": ">=24"

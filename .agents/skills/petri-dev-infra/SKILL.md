@@ -2,6 +2,8 @@
 name: petri-dev-infra
 description: Use Petri development infrastructure when starting or resuming a session, before claiming a work-package closeout, verifying UI work against the dev Electron stack, checking workspace hygiene, authoring or validating product Skills, or delegating tasks to subagents. Self-contained toolkit bundled in this folder scripts, templates, principles, and a PORTING guide for reuse in other repos.
 ---
+> 归属（2026-12-15 H5 新结构）：**共享** — 流程/脚本/模板工具包，`PORTING.md` 说明可复制到内核仓/其他宿主；npm 命令/paths 为 Petri 宿主实例。
+
 
 # Petri Dev Infra（开发基础设施 · 自洽工具包）
 

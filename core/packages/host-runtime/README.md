@@ -1,4 +1,4 @@
-# @petri/host-runtime（0.1.0-preview.0）
+# @petri/host-runtime（1.0.0）
 
 Petri Host SDK 宿主无关本地持久化与生命周期：SQLite schema/迁移器/备份恢复 + 宿主侧存储（runs / toolJobs / localEvents / approvals / idempotency / artifacts / audit）。不依赖 `better-sqlite3`、Electron、`petri-server` 或 `PETRI_*` 环境变量。
 

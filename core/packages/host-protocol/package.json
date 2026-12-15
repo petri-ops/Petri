@@ -1,6 +1,6 @@
 {
   "name": "@petri/host-protocol",
-  "version": "0.1.0-preview.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Petri Host SDK protocol v1 网络客户端（RPC/SSE/tool_call 回调/握手；不依赖 kernel 运行时）",
   "main": "index.js",

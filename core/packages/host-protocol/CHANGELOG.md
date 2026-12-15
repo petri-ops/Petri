@@ -4,6 +4,10 @@ All notable changes to `@petri/host-protocol` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] - 2026-12-15
+
+- Host SDK 1.0 public API freeze（公开 exports/类型/错误模型与 0.1.0-preview.0 契约兼容；private，不发布）；兼容矩阵 current；protocol v1 冻结 schema 未改。
+
 ## [0.1.0-preview.0] - 2026-12-15
 
 ### Added

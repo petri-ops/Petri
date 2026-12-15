@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "kind": "host-sdk-api-freeze",
+  "status": "frozen",
+  "frozenAt": "2026-12-15",
+  "hostSdkVersion": "1.0.0",
+  "apiVersion": 1,
+  "protocolVersion": 1,
+  "kernelContractVersion": 1,
+  "stateSchemaVersion": 1,
+  "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+  "compatibilityMatrix": [
+    {
+      "hostSdkRange": "^1.0.0",
+      "hostApiVersion": 1,
+      "protocolVersion": 1,
+      "kernelContractVersion": 1,
+      "stateSchemaVersion": 1,
+      "status": "current"
+    }
+  ],
+  "deprecationPolicy": {
+    "minMinorReleases": 2,
+    "minDays": 90,
+    "requireReplacement": true,
+    "breakingRequiresMajor": true
+  },
+  "packages": [
+    {
+      "name": "@petri/host-protocol",
+      "version": "1.0.0",
+      "path": "core/packages/host-protocol",
+      "private": true,
+      "exports": [
+        "HOST_PROTOCOL_API_VERSION",
+        "HOST_PROTOCOL_ERROR_CODES",
+        "HOST_PROTOCOL_KINDS",
+        "HOST_PROTOCOL_VERSION",
+        "TERMINAL_EVENT_TYPES",
+        "createHostProtocolClient",
+        "createNodeHttpTransport"
+      ]
+    },
+    {
+      "name": "@petri/host-tools",
+      "version": "1.0.0",
+      "path": "core/packages/host-tools",
+      "private": true,
+      "exports": [
+        "HOST_TOOLS_API_VERSION",
+        "HOST_TOOL_MANIFEST_VERSION",
+        "IDEMPOTENCY_KEY_STRATEGIES",
+        "TOOL_CONTRACT_VERSION",
+        "TOOL_ERROR_CODES",
+        "TOOL_IDEMPOTENCY_MODES",
+        "TOOL_RISK_TIERS",
+        "TOOL_SIDE_EFFECTS",
+        "TOOL_SOURCE_KINDS",
+        "createProtocolToolDispatcher",
+        "createToolRegistry",
+        "createWorkspaceToolPack",
+        "defineTool",
+        "describeExternalToolContract",
+        "normalizeToolResult",
+        "structuredToolError",
+        "toKernelToolRegistry",
+        "validateToolManifest"
+      ]
+    },
+    {
+      "name": "@petri/host-policy",
+      "version": "1.0.0",
+      "path": "core/packages/host-policy",
+      "private": true,
+      "exports": [
+        "ACCESS_MODES",
+        "APPROVAL_SCOPES",
+        "APPROVAL_STATUSES",
+        "HOST_POLICY_API_VERSION",
+        "POLICY_DECISIONS",
+        "POLICY_RULE_ACTIONS",
+        "TRUST_LEVELS",
+        "applyTrustCeiling",
+        "createApprovalService",
+        "createExecutionAdmissionService",
+        "createPolicyEngine"
+      ]
+    },
+    {
+      "name": "@petri/host-runtime",
+      "version": "1.0.0",
+      "path": "core/packages/host-runtime",
+      "private": true,
+      "exports": [
+        "HOST_RUNTIME_API_VERSION",
+        "HOST_RUNTIME_SCHEMA_VERSION",
+        "createHostRuntime"
+      ]
+    },
+    {
+      "name": "@petri/host-run-state",
+      "version": "1.0.0",
+      "path": "core/packages/host-run-state",
+      "private": true,
+      "exports": [
+        "HOST_RUN_STATE_API_VERSION",
+        "RUN_PHASES",
+        "RUN_STATUSES",
+        "TERMINAL_RUN_STATUSES",
+        "createEventBridge",
+        "createRunStateStore"
+      ]
+    },
+    {
+      "name": "@petri/host-sdk",
+      "version": "1.0.0",
+      "path": "core/packages/host-sdk",
+      "private": true,
+      "exports": [
+        "HOST_SDK_API_VERSION",
+        "HOST_SDK_COMPATIBILITY_MATRIX",
+        "HOST_SDK_KERNEL_CONTRACTS",
+        "HOST_SDK_PROTOCOL_VERSIONS",
+        "createHostSdk"
+      ]
+    }
+  ],
+  "notes": [
+    "5+1 host packages frozen at public API 1.0.0 (CJS + .d.ts; private:true; no npm publish/independent repo).",
+    "Frozen only host-* public APIs: protocol v1 wire schema unchanged (sha locked), kernel SDK stays 1.0.0-preview.2.",
+    "Compatibility row current: hostSdkRange ^1.0.0 / hostApiVersion 1 / protocolVersion 1 / kernelContractVersion 1 / stateSchemaVersion 1; deprecation policy requires major for breaking changes, >=2 minor releases & >=90 days for deprecations."
+  ]
+}

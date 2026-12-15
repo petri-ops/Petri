@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * @petri/host-runtime — Host SDK 宿主无关本地持久化与生命周期（0.1.0-preview.0）。
+ * @petri/host-runtime — Host SDK 宿主无关本地持久化与生命周期（1.0.0）。
  * SQLite driver 注入；不依赖 better-sqlite3/Electron/petri-server/PETRI_* env。
  */
 

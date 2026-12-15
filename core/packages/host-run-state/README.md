@@ -1,6 +1,6 @@
 # @petri/host-run-state
 
-Host SDK headless run 状态机 / reducer / 事件桥（`0.1.0-preview.0`，CJS + `.d.ts`，`private: true`）。无 React/DOM、无网络/存储副作用。
+Host SDK headless run 状态机 / reducer / 事件桥（`1.0.0`，CJS + `.d.ts`，`private: true`）。无 React/DOM、无网络/存储副作用。
 
 - `createRunStateStore({ taskId?, maxToolActivities?, clock? })`：`apply(event) → {ok,reason?}`、`applyLocal(type,data)`、`snapshot()`、`subscribe(listener)`、`reset(taskId?)`
 - 事件来源分离：`source:'kernel'` 使用 protocol v1 SSE 的 `seq`；`source:'host'`（审批/工具作业/断流/快照要求）使用 `localSeq`，两者互不插入

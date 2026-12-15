@@ -1,8 +1,9 @@
 # Petri Desktop Skills 与工作流集成
 
-> 状态：**设计稿**（待实现）
+> 状态：历史设计稿（部分设计已被后续实现/治理取代；现读实现见 `core/shared-backend/skill-runtime.js`、`core/petri-server/` 与 `resources/skills/`）
+> 归属（2026-12-15 H5 新结构）：**Petri 宿主专用**（MCP/Plugin/Workflow 集成与 Petri 迁移路径）
 >
-> 最后更新：2026-08-14
+> 最后更新：2026-12-15
 >
 > 阅读前置：`docs/skills-architecture.md`（整体架构）、`docs/skills-schema.md`（Skill Schema）、`docs/skills-registry.md`（注册机制）、`docs/stage3-standard-workflows-design.md`（现有 Workflow 设计）
 

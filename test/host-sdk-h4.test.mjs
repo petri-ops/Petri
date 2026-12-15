@@ -13,6 +13,7 @@ import { createRequire } from 'node:module';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DatabaseSync, backup as sqliteBackup } from 'node:sqlite';
+import { assertHostProtocolContract, assertHostTaskStreamContract, assertHostAuditContract } from './helpers/host-sdk-contract.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -160,7 +161,7 @@ function makeFakeTransport(config = {}) {
 test('H4 包面与边界：host-sdk 元数据/导出/兼容矩阵/API RC 快照、边界门禁正负例与独立依赖约束', async () => {
   const pkg = readJson('core/packages/host-sdk/package.json');
   assert.equal(pkg.name, '@petri/host-sdk');
-  assert.equal(pkg.version, '0.1.0-preview.0');
+  assert.equal(pkg.version, '1.0.0');
   assert.equal(pkg.private, true);
   assert.equal(pkg.main, 'index.js');
   assert.equal(pkg.types, 'index.d.ts');
@@ -171,18 +172,18 @@ test('H4 包面与边界：host-sdk 元数据/导出/兼容矩阵/API RC 快照�
   assert.deepEqual([...hostSdk.HOST_SDK_PROTOCOL_VERSIONS], [1]);
   assert.deepEqual([...hostSdk.HOST_SDK_KERNEL_CONTRACTS], [1]);
   assert.deepEqual(hostSdk.HOST_SDK_COMPATIBILITY_MATRIX, [{
-    hostSdkRange: '^0.1.0-preview.0',
+    hostSdkRange: '^1.0.0',
     hostApiVersion: 1,
     protocolVersion: 1,
     kernelContractVersion: 1,
     stateSchemaVersion: 1,
-    status: 'preview',
+    status: 'current',
   }]);
   assert.equal(typeof hostSdk.createHostSdk, 'function');
   for (const name of ['host-protocol', 'host-tools', 'host-policy', 'host-runtime', 'host-run-state']) {
     const capabilityPkg = readJson(`core/packages/${name}/package.json`);
     assert.equal(capabilityPkg.name, `@petri/${name}`);
-    assert.equal(capabilityPkg.version, '0.1.0-preview.0');
+    assert.equal(capabilityPkg.version, '1.0.0');
     assert.equal(capabilityPkg.private, true);
     assert.equal(fs.existsSync(path.join(ROOT, `core/packages/${name}/index.js`)), true);
     assert.equal(fs.existsSync(path.join(ROOT, `core/packages/${name}/index.d.ts`)), true);
@@ -692,10 +693,7 @@ test('H4 第二宿主 smoke：独立 Web/HTTP 宿主（Fetch/SSE UI + node:sqlit
     const start1 = await api(base, 'POST', '/api/start', {});
     assert.equal(start1.status, 200);
     assert.equal(start1.json.ok, true);
-    assert.equal(start1.json.handshake.protocolVersion, 1);
-    assert.equal(start1.json.handshake.kernelContractVersion, 1);
-    assert.ok(start1.json.handshake.features.includes('task_events'));
-    assert.ok(start1.json.handshake.features.includes('tool_call_callbacks'));
+    assertHostProtocolContract(start1.json.handshake);
     assert.equal(start1.json.migration.toVersion, 1);
     assert.deepEqual(start1.json.migration.applied, [{ version: 1, name: 'host_runtime_core' }]);
     const start2 = await api(base, 'POST', '/api/start', {});
@@ -731,8 +729,7 @@ test('H4 第二宿主 smoke：独立 Web/HTTP 宿主（Fetch/SSE UI + node:sqlit
       const res = await api(base, 'GET', '/api/tasks/web-1');
       return res.json && res.json.ok && res.json.task.status === 'completed' ? res.json.task : null;
     });
-    assert.equal(completed.result.status, 'completed');
-    assert.equal(completed.result.output, 'tool:hello-web');
+    assertHostTaskStreamContract(completed.result, { output: 'tool:hello-web' });
     assert.ok(completed.result.reconnectAttempts >= 1, `expected reconnect via drop proxy, got ${completed.result.reconnectAttempts}`);
     assert.equal(completed.snapshot.status, 'completed');
     assert.equal(completed.snapshot.terminal, true);
@@ -744,7 +741,7 @@ test('H4 第二宿主 smoke：独立 Web/HTTP 宿主（Fetch/SSE UI + node:sqlit
     const audit1 = await api(base, 'GET', '/api/audit');
     assert.equal(audit1.status, 200);
     assert.equal(audit1.json.ok, true);
-    assert.equal(audit1.json.chain.ok, true);
+    assertHostAuditContract(audit1.json.chain, audit1.json.records);
     assert.ok(audit1.json.records.length >= 2);
     assert.ok(audit1.json.records.some((record) => record.kind === 'tool_call' && record.payload.tool === 'echo'));
     assert.ok(audit1.json.records.some((record) => record.kind === 'tool_result' && record.payload.ok === true));

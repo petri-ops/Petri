@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * @petri/host-tools — Host SDK 工具 manifest/registry/通用 workspace 工具包/协议 tool_call 分发器（0.1.0-preview.0）。
+ * @petri/host-tools — Host SDK 工具 manifest/registry/通用 workspace 工具包/协议 tool_call 分发器（1.0.0）。
  * 不依赖 petri-server/Express/项目库/G0；不读取 PETRI_* env。
  */
 

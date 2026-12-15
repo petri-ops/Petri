@@ -79,7 +79,7 @@ function sqliteQuery(databasePath, sql, params = []) {
 test('H3 包面与边界：0.x 元数据/导出/文档、冻结 schema 未改、边界门禁正负例与依赖隔离', async () => {
   const pkg = readJson('core/packages/host-runtime/package.json');
   assert.equal(pkg.name, '@petri/host-runtime');
-  assert.equal(pkg.version, '0.1.0-preview.0');
+  assert.equal(pkg.version, '1.0.0');
   assert.equal(pkg.private, true);
   assert.equal(pkg.main, 'index.js');
   assert.equal(pkg.types, 'index.d.ts');

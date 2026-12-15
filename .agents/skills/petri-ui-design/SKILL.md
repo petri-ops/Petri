@@ -2,6 +2,8 @@
 name: petri-ui-design
 description: Use when designing, reviewing, or refactoring Petri's own UI/UX, or producing a design brief, state matrix, reference analysis, or Gen UI prototype. 适用于 Petri 界面设计/评审/重构。
 ---
+> 归属（2026-12-15 H5 新结构）：**Petri 宿主专用** — Petri 自家 UI 设计/验收/设计上下文与 UI 台账。
+
 
 # Petri UI Design
 

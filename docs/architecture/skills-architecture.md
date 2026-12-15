@@ -2,9 +2,10 @@
 
 > 本文档定义 Petri Desktop 的 Skills 层架构，作为四层抽象体系的顶层。
 >
-> 状态：Draft → Active
+> 状态：Active（历史架构设计；实现现状见 `core/shared-backend/skill-*.js` + `resources/skills/manifest.json`）
+> 归属（2026-12-15 H5 新结构）：**迁去内核仓（通用 Skills 分层/契约）**；Petri 宿主实现、内置领域技能内容与 UI 留 Petri 宿主
 > 版本：1.0.0
-> 最后更新：2026-08-14
+> 最后更新：2026-12-15
 
 ---
 

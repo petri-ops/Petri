@@ -110,14 +110,14 @@ const ECHO_EVENTS = [
 test('H1 包面与边界：0.x 包元数据、导出、README/CHANGELOG、协议核心单源与冻结 schema 未改', () => {
   const pkg = readJson('core/packages/host-protocol/package.json');
   assert.equal(pkg.name, '@petri/host-protocol');
-  assert.equal(pkg.version, '0.1.0-preview.0');
+  assert.equal(pkg.version, '1.0.0');
   assert.equal(pkg.private, true);
   assert.equal(pkg.main, 'index.js');
   assert.equal(pkg.types, 'index.d.ts');
   assert.equal(pkg.exports['.'].default, './index.js');
   const runPkg = readJson('core/packages/host-run-state/package.json');
   assert.equal(runPkg.name, '@petri/host-run-state');
-  assert.equal(runPkg.version, '0.1.0-preview.0');
+  assert.equal(runPkg.version, '1.0.0');
   assert.equal(runPkg.private, true);
   assert.equal(runPkg.types, 'index.d.ts');
   for (const rel of [
@@ -145,9 +145,8 @@ test('H1 包面与边界：0.x 包元数据、导出、README/CHANGELOG、协议
   assert.deepEqual([...hostProtocol.HOST_PROTOCOL_KINDS], schema.properties.kind.enum);
   assert.ok(read('core/packages/kernel-sdk-ts/index.ts').includes("require('./protocol.js')"), 'TS 薄 client 复用 protocol core');
   assert.ok(read('core/packages/host-protocol/lib/client.js').includes("../kernel-sdk-ts/protocol.js"), 'host-protocol 复用 protocol core');
-  const shimSource = read('core/petri-server/kernel-protocol/client.js');
-  assert.ok(shimSource.includes('packages/host-protocol'), 'Petri 旧路径为 host-protocol 薄 shim');
-  assert.equal(shimSource.includes('packages/kernel'), false, '旧 shim 不得回落 kernel');
+  assert.equal(fs.existsSync(path.join(ROOT, 'core/petri-server/kernel-protocol/client.js')), false, 'H5：旧 client shim 已退役删除');
+  assert.ok(read('core/petri-server/kernel-protocol/service.js').includes("packages/host-protocol/index.js"), 'Petri service 直连 @petri/host-protocol 公共入口');
   const hostProtocolSources = ['core/packages/host-protocol/index.js', 'core/packages/host-protocol/lib/client.js', 'core/packages/host-protocol/lib/stream.js', 'core/packages/host-protocol/lib/node-transport.js'].map(read).join('\n');
   assert.equal(/require\(['"](?:\.\.\/)*kernel\/|require\(['"]@petri\/kernel/.test(hostProtocolSources), false, 'host-protocol 不得 require kernel 运行时');
   assert.equal(/process\.env/.test(hostProtocolSources), false, 'host-protocol 不读 env');
@@ -451,22 +450,23 @@ test('host-run-state：eventBridge 消费 streamTaskEvents、410→snapshot_requ
   assert.throws(() => hostRunState.createEventBridge({ client: {}, taskId: 't', store: stopStore }), (error) => error.code === 'invalid_run_state_options');
 });
 
-test('Petri 旧路径薄 shim：保留旧 API 形状且 env 解析只在适配层', () => {
-  const legacy = require(path.join(ROOT, 'core/petri-server/kernel-protocol/client.js'));
-  assert.equal(legacy.PROTOCOL_VERSION, 1);
-  assert.equal(typeof legacy.createKernelProtocolClient, 'function');
-  assert.equal(typeof legacy.createKernelProtocolClientFromEnv, 'function');
-  assert.throws(() => legacy.createKernelProtocolClientFromEnv({}), (error) => error.code === 'kernel_protocol_not_configured');
-  const client = legacy.createKernelProtocolClient({ host: '127.0.0.1', port: 47890, token: 'fake' });
+test('Petri 纯宿主公共入口：旧 client shim 退役，service 直连 host-protocol 公共 API', () => {
+  assert.equal(fs.existsSync(path.join(ROOT, 'core/petri-server/kernel-protocol/client.js')), false);
+  const serviceSource = read('core/petri-server/kernel-protocol/service.js');
+  assert.ok(serviceSource.includes("packages/host-protocol/index.js"));
+  assert.equal(serviceSource.includes("require('./client')"), false);
+  const client = hostProtocol.createHostProtocolClient({ endpoint: { host: '127.0.0.1', port: 47890 }, token: 'fake' });
   for (const [method, fn] of Object.entries({
+    connect: client.connect,
     describe: client.describe,
     capabilities: client.capabilities,
     runTask: client.runTask,
-    runTaskWithEvents: client.runTaskWithEvents,
+    runTaskStream: client.runTaskStream,
+    streamTaskEvents: client.streamTaskEvents,
     exportState: client.exportState,
     importState: client.importState,
   })) {
-    assert.equal(typeof fn, 'function', `旧 client 缺少 ${method}`);
+    assert.equal(typeof fn, 'function', `host-protocol 公共 client 缺少 ${method}`);
   }
   assert.equal(client.protocolVersion, 1);
 });

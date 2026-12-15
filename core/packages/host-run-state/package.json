@@ -1,6 +1,6 @@
 {
   "name": "@petri/host-run-state",
-  "version": "0.1.0-preview.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Petri Host SDK headless run 状态机 / reducer / 事件桥（无 UI 框架；内核 seq 与宿主 localSeq 分离）",
   "main": "index.js",

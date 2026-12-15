@@ -3,23 +3,41 @@
 /**
  * 协议模式宿主工具审批服务（host-policy 适配；持久化复用 approval_persistence 表）。
  *
- * 旧路径薄适配：记录构造/指纹/过期/决定/一次性消费委托 @petri/host-policy
- * `lib/approval-core.js`；本文件只保留同步 API、SQLite 持久化与协议模式最小安全面
- * （inputEditable:false、仅脱敏有界 argsPreview、不保存结构化原始 args）。
+ * - 请求/决策/一次性消费写穿 SQLite（kind=protocol_approval），重启后 loadAll 恢复；
+ * - 指纹 = sha256(canonical({name,args})) 前 32 hex（与 helpers/approval-request-store.callFingerprint 同算法）；
+ * - 同 taskId+fingerprint+guardKey 的 pending 请求幂等复用；
+ * - 仅 pending 可决定；过期惰性 sweep→expired；取消→cancelled；
+ * - approved 执行前校验实际参数指纹并做一次性 consume（防参数篡改/重复执行）；
+ * - 不支持 updatedInput（协议模式最小安全面，拒绝参数编辑）。
  */
 
-const {
-  fingerprintFor,
-  createApprovalRecord,
-  storedDraftToRecord,
-  expireRecordIfNeeded,
-  applyApprovalDecision,
-  consumeApprovalRecord,
-} = require('../../packages/host-policy/lib/approval-core.js');
+const crypto = require('crypto');
+const { stableStringify } = require('../../shared-backend/canonical-json');
+const { redactSensitiveValue } = require('../../shared-backend/redaction');
 
 const PERSISTENCE_KIND = 'protocol_approval';
 const DEFAULT_TTL_MS = 45000;
+const MAX_PREVIEW_CHARS = 2000;
 const MIN_TTL_MS = 50;
+
+function fingerprintFor(toolName, args) {
+  const canonical = (() => {
+    try { return stableStringify({ name: String(toolName || ''), args: args && typeof args === 'object' ? args : {} }); }
+    catch { return JSON.stringify(String(toolName || '')); }
+  })();
+  return crypto.createHash('sha256').update(canonical).digest('hex').slice(0, 32);
+}
+
+function previewArgs(args) {
+  try {
+    const redacted = redactSensitiveValue(args && typeof args === 'object' ? args : {});
+    const text = JSON.stringify(redacted);
+    if (typeof text !== 'string') return '{}';
+    return text.length <= MAX_PREVIEW_CHARS ? text : `${text.slice(0, MAX_PREVIEW_CHARS)}…`;
+  } catch {
+    return '{}';
+  }
+}
 
 function publicView(request) {
   if (!request || typeof request !== 'object') return null;
@@ -47,34 +65,6 @@ function publicView(request) {
   };
 }
 
-function legacyRecord(raw) {
-  const base = storedDraftToRecord(raw);
-  if (!base || !base.requestId) return null;
-  return {
-    requestId: base.requestId,
-    taskId: base.taskId,
-    toolName: base.toolName,
-    fingerprint: base.fingerprint,
-    originalFingerprint: base.originalFingerprint || base.fingerprint,
-    effectiveFingerprint: null,
-    guardKey: base.guardKey,
-    scope: base.scope || 'once',
-    status: base.status || 'pending',
-    capability: base.capability || 'write',
-    riskTier: base.riskTier || 'R2',
-    sideEffect: base.sideEffect || 'workspace-write',
-    argsPreview: typeof base.argsPreview === 'string' ? base.argsPreview : '{}',
-    inputEditable: false,
-    context: base.context || null,
-    createdAt: base.createdAt,
-    expiresAt: base.expiresAt,
-    decidedAt: base.decidedAt === undefined ? null : base.decidedAt,
-    decidedBy: base.decidedBy || null,
-    decisionReason: base.decisionReason === undefined ? null : base.decisionReason,
-    consumedAt: base.consumedAt === undefined ? null : base.consumedAt,
-  };
-}
-
 function createProtocolApprovalService(options = {}) {
   const env = options.env || process.env;
   const clock = typeof options.clock === 'function' ? options.clock : (() => Date.now());
@@ -98,9 +88,8 @@ function createProtocolApprovalService(options = {}) {
     }
     const all = store.loadAll(PERSISTENCE_KIND);
     for (const perTask of all.values()) {
-      for (const raw of perTask.values()) {
-        const record = legacyRecord(raw);
-        if (record && record.requestId) requests.set(record.requestId, record);
+      for (const request of perTask.values()) {
+        if (request && request.requestId) requests.set(request.requestId, request);
       }
     }
     loaded = true;
@@ -123,7 +112,11 @@ function createProtocolApprovalService(options = {}) {
     ensureLoaded();
     let changed = 0;
     for (const request of requests.values()) {
-      if (expireRecordIfNeeded(request, now)) {
+      if (request.status === 'pending' && request.expiresAt <= now) {
+        request.status = 'expired';
+        request.decidedAt = now;
+        request.decidedBy = 'system';
+        request.decisionReason = 'approval_timeout';
         persist(request);
         notify(request.requestId);
         changed += 1;
@@ -157,33 +150,32 @@ function createProtocolApprovalService(options = {}) {
         riskTier: input.context.riskTier || null,
       }
       : null;
-    let record;
-    try {
-      record = legacyRecord(createApprovalRecord({
-        taskId,
-        toolName,
-        args,
-        fingerprint,
-        guardKey,
-        scope: String(input.scope || 'once'),
-        ttlMs: requestedTtl,
-        capability: String(input.capability || 'write'),
-        riskTier: String(input.riskTier || 'R2'),
-        sideEffect: String(input.sideEffect || 'workspace-write'),
-        inputEditable: false,
-        context,
-      }, {
-        clock: () => now,
-        defaultTtlMs,
-        defaultScope: 'once',
-        redact: undefined,
-      }));
-    } catch (error) {
-      return { ok: false, error: error && error.code ? error.code : 'approval_request_invalid' };
-    }
-    requests.set(record.requestId, record);
-    persist(record);
-    return { ok: true, created: true, request: record };
+    const request = {
+      requestId: `apr_${crypto.randomBytes(9).toString('hex')}`,
+      taskId,
+      toolName,
+      fingerprint,
+      originalFingerprint: fingerprint,
+      effectiveFingerprint: null,
+      guardKey,
+      scope: String(input.scope || 'once'),
+      status: 'pending',
+      capability: String(input.capability || 'write'),
+      riskTier: String(input.riskTier || 'R2'),
+      sideEffect: String(input.sideEffect || 'workspace-write'),
+      argsPreview: previewArgs(args),
+      inputEditable: false,
+      context,
+      createdAt: now,
+      expiresAt: now + requestedTtl,
+      decidedAt: null,
+      decidedBy: null,
+      decisionReason: null,
+      consumedAt: null,
+    };
+    requests.set(request.requestId, request);
+    persist(request);
+    return { ok: true, created: true, request };
   }
 
   function get(requestId) {
@@ -212,30 +204,15 @@ function createProtocolApprovalService(options = {}) {
     if (request.status !== 'pending') {
       return { ok: false, error: 'approval_already_decided', status: request.status, request: publicView(request) };
     }
-    const outcome = applyApprovalDecision(request, { decision, reason, actor }, {
-      now: clock(),
-      allowPersistent: false,
-      redact: undefined,
-    });
-    if (!outcome.ok) {
-      if (outcome.error === 'approval_expired') {
-        if (request.status === 'expired') {
-          persist(request);
-          notify(request.requestId);
-        }
-        return { ok: false, error: 'approval_expired', request: publicView(request) };
-      }
-      return {
-        ok: false,
-        error: outcome.error || 'invalid_decision',
-        ...(outcome.status ? { status: outcome.status } : {}),
-      };
-    }
-    const sanitized = legacyRecord(request) || request;
-    requests.set(sanitized.requestId, sanitized);
-    persist(sanitized);
-    notify(sanitized.requestId);
-    return { ok: true, request: sanitized };
+    const normalized = decision === 'approve' ? 'approved' : decision === 'deny' ? 'denied' : decision;
+    if (!['approved', 'denied'].includes(normalized)) return { ok: false, error: 'invalid_decision' };
+    request.status = normalized;
+    request.decidedAt = clock();
+    request.decidedBy = String(actor || 'local-user').slice(0, 100);
+    request.decisionReason = reason === null || reason === undefined ? null : String(reason).slice(0, 500);
+    persist(request);
+    notify(request.requestId);
+    return { ok: true, request };
   }
 
   function cancel(requestId, reason = 'approval_cancelled') {
@@ -309,18 +286,54 @@ function createProtocolApprovalService(options = {}) {
     if (!current) {
       return { approved: false, requestId: null, status: 'cancelled', reason: 'approval_not_found', errorCode: 'approval_failed', request: null };
     }
-    const outcome = consumeApprovalRecord(current, {
-      toolName,
-      args: args && typeof args === 'object' ? args : {},
-      now: clock(),
-    });
-    if (outcome.approved) {
-      persist(current);
-      const { record: _record, ...rest } = outcome;
-      return { ...rest, request: publicView(current) };
+    if (current.status !== 'approved') {
+      const errorCode = current.status === 'expired'
+        ? 'approval_timeout'
+        : current.status === 'cancelled'
+          ? 'approval_cancelled'
+          : current.status === 'denied'
+            ? 'approval_denied'
+            : 'approval_failed';
+      return {
+        approved: false,
+        requestId: current.requestId,
+        status: current.status,
+        reason: current.decisionReason || current.status,
+        errorCode,
+        request: publicView(current),
+      };
     }
-    const { record: outcomeRecord, ...rest } = outcome;
-    return { ...rest, request: publicView(outcomeRecord || current) };
+    const actualFingerprint = fingerprintFor(toolName, args && typeof args === 'object' ? args : {});
+    if (actualFingerprint !== current.fingerprint || actualFingerprint !== current.originalFingerprint) {
+      return {
+        approved: false,
+        requestId: current.requestId,
+        status: 'denied',
+        reason: 'approval_fingerprint_mismatch',
+        errorCode: 'approval_fingerprint_mismatch',
+        request: publicView(current),
+      };
+    }
+    if (current.consumedAt) {
+      return {
+        approved: false,
+        requestId: current.requestId,
+        status: 'consumed',
+        reason: 'approval_already_used',
+        errorCode: 'approval_already_used',
+        request: publicView(current),
+      };
+    }
+    current.consumedAt = clock();
+    persist(current);
+    return {
+      approved: true,
+      requestId: current.requestId,
+      status: 'approved',
+      effectiveFingerprint: current.fingerprint,
+      effectiveArgs: args && typeof args === 'object' ? args : {},
+      request: publicView(current),
+    };
   }
 
   async function requestAndWait(input = {}, waitOptions = {}) {
@@ -334,8 +347,7 @@ function createProtocolApprovalService(options = {}) {
     if (signal && signal.aborted) cancel(request.requestId, 'approval_cancelled');
     if (request.status === 'pending') {
       await waitForDecision(request.requestId, signal);
-      const current = requests.get(request.requestId);
-      if (signal && signal.aborted && current && current.status === 'pending') cancel(request.requestId, 'approval_cancelled');
+      if (signal && signal.aborted && request.status === 'pending') cancel(request.requestId, 'approval_cancelled');
       sweepExpired();
     }
     return consumeApproved(request.requestId, { toolName: input.toolName, args: input.args || {} });

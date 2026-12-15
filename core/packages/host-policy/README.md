@@ -1,6 +1,6 @@
 # @petri/host-policy
 
-Host SDK 宿主策略、审批与一次性执行准入（`0.1.0-preview.0`，CJS + `.d.ts`，`private: true`）。
+Host SDK 宿主策略、审批与一次性执行准入（`1.0.0`，CJS + `.d.ts`，`private: true`）。
 
 - `createPolicyEngine({ rules, defaultDecision, defaultApprovalTtlMs, admission, clock, onDecision })`
   - 规则动作 `allow / ask / deny / observe` → kernel `Policy` 三值 `allow | approval | deny`

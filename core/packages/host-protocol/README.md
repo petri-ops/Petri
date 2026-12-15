@@ -1,6 +1,6 @@
 # @petri/host-protocol
 
-Host SDK protocol v1 网络客户端（`0.1.0-preview.0`，CJS + `.d.ts`，`private: true`）。
+Host SDK protocol v1 网络客户端（`1.0.0`，CJS + `.d.ts`，`private: true`）。
 
 - RPC：`describe / capabilities / run_task / export_state / import_state`
 - SSE：`/protocol/v1/events`（`after` 游标重连、seq 连续性校验、心跳注释帧忽略）

@@ -4,6 +4,10 @@ All notable changes to `@petri/host-run-state` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] - 2026-12-15
+
+- Host SDK 1.0 public API freeze（reducer/事件桥/阶段与状态枚举公开面冻结；private，不发布）；兼容矩阵 current。
+
 ## [0.1.0-preview.0] - 2026-12-15
 
 ### Added

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * @petri/host-protocol — Host SDK protocol v1 网络客户端（0.1.0-preview.0）。
+ * @petri/host-protocol — Host SDK protocol v1 网络客户端（1.0.0）。
  * 不依赖 @petri/kernel 运行时；线协议核心复用 ../kernel-sdk-ts/protocol.js。
  */
 
