@@ -22,6 +22,12 @@ test/brand-icon-integration.test.mjs HK-01-2 活测试守卫：「旧图标备�
   git rm + .gitignore 补 model3d/bom/（runs/ 已有）
 - 2 个 .scene3d.json = block-322 有意入库的实机测试素材（ea6e717ce），保留
 
+## 追记（2026-12-15）：icons-legacy-backup/ 出库冷存
+
+owner 授权清理后，20 文件整体移出仓库至 `../Petri-legacy-artifacts/icons-legacy-backup/`（需回退直接拷回 `icons-legacy-backup/`）。
+`test/brand-icon-integration.test.mjs` HK-01-2 同步改为断言仓库内不再保留 `icons-legacy-backup/`（防回库），其余图标断言不变。
+
 ## 验证
 
 - docs:check / ui:audit:check PASS；inbound 引用面核清（html 无代码引用；icons-backup 有活守卫测试；model3d 运行时写入目标是用户工作区非仓库）
+- 2026-12-15 追记：定向 `node --test test/brand-icon-integration.test.mjs` PASS；docs:check PASS

@@ -276,6 +276,7 @@
 - W10-09【优化·2026-12-09 已收口】validate-runtime-first-use 删 macos-arm64 硬编码前置检查（平台产物有无由 manifest artifacts[platform] 决定，typed ARTIFACT_MISSING 禁静默 fallback）；tool-defs 注释注明拆分时点值+现读 124+以聚合数为准（防再漂移）。
 - W10-10【优化·2026-12-09 复核后零改动】review.tsx 是 /review 路由页路由-组件分离惯例（实现本体在 ReviewMode.tsx，活页面）；/skills、/plugins 重定向是 BLOCK-156 裁决的「旧深链 fail-closed 重定向保底」——删除=推翻已裁事项，需 owner 显式裁决。证据=acceptance/w10-product-slice/w10-10-LEDGER.md。
 - W10-11【治理·2026-12-09 已收口】6 个 live/fixture html 按 provenance 归档到 acceptance 对应证据目录（frontend 只剩 index.html）；icons-legacy-backup/ 保留（HK-01-2 活测试守卫「备份留档可一键回退」，非遗留物）；model3d/ 拆分——runs/(22)+bom/(4) 运行时产物出库+gitignore（延续 b4c2b26b8 先例），2 个 .scene3d.json 是 block-322 有意入库素材保留。净 −1019 行。证据=acceptance/w10-product-slice/w10-11-LEDGER.md。
+- W10-11 追记【治理·2026-12-15 清理】icons-legacy-backup/ 20 文件移出仓库冷存至 `../Petri-legacy-artifacts/icons-legacy-backup/`（仍可拷回一键回退）；HK-01-2 改为断言仓库内不再保留。证据=acceptance/w10-product-slice/w10-11-LEDGER.md 追记。
 
 ### W11 验证债（S × 若干）
 

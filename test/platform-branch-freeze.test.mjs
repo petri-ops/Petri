@@ -217,6 +217,11 @@ const BASELINE = new Set([
   'core/packages/host-tools/lib/node-adapters.js',
   // HOST-SDK H4 登记：第二宿主示例 server.js 仅把 process.platform 写入 host 元数据字段，无分支逻辑。
   'core/packages/host-sdk/examples/web-host/server.js',
+  // PKG-1（2026-12-15）补登：packaged runtime smoke 仅把 process.platform 写入 build-subject 元数据字段；
+  // win-installer smoke 用 process.platform 做 Windows 执行平台门（非 Windows 直接报错退出）。
+  // 均为打包 smoke 脚本，OS 语义本身，收敛到 platform-compat 无收益，登记留痕。
+  'scripts/pkg1-packaged-runtime-smoke.cjs',
+  'scripts/pkg1-win-installer-smoke.mjs',
 ]);
 
 function scan() {

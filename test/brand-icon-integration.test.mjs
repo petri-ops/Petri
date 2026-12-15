@@ -1,6 +1,6 @@
 /**
  * 品牌图标 B 案集成（owner msg_c125e225fb56）HK-01：
- * 全套文件就位、builder 引用不变、tray 优先单色 template（macOS 菜单栏规范）、旧图备份可回退。
+ * 全套文件就位、builder 引用不变、tray 优先单色 template（macOS 菜单栏规范）、旧图已出库归档。
  */
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
@@ -21,10 +21,8 @@ test('HK-01-1：新图标全套就位（含 icns/ico/tray/template/iconset）', 
   }
 });
 
-test('HK-01-2：旧图标备份留档可一键回退（不删旧图）', () => {
-  for (const f of ['icon-512.png', 'icon.icns', 'icon.ico', 'icon.png', 'icon.iconset']) {
-    assert.ok(exists(`icons-legacy-backup/${f}`), `备份缺 ${f}`);
-  }
+test('HK-01-2：旧图标备份已出库归档（仓库内不再保留，2026-12-15 清理）', () => {
+  assert.ok(!exists('icons-legacy-backup'), 'icons-legacy-backup 应已出库归档，不得回库');
 });
 
 test('HK-01-3：builder/窗口/tray 引用路径不变且文件已替换', () => {
