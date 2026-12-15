@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 714,
+    "documentCount": 715,
     "lastUpdated": "2026-12-15",
-    "managedMarkdown": 696
+    "managedMarkdown": 697
   },
   "documents": [
     {
@@ -31,6 +31,27 @@
       ],
       "registeredAt": "2026-12-15",
       "notes": "ORCH-2 swarm ADR（Q5 路线 A，Accepted）：能力/选项/决策/动态 spawn 指令/角色/预算 12·3/重试/终止/取消/血缘 + PROTO-2 候选清单 + 诚实边界（不把未实现写成已支持）。"
+    },
+    {
+      "id": "PKG-1-PACKAGING-X64-DMG-WINDOWS-NSIS-2026-12-15",
+      "path": "docs/pkg-1-packaging-x64-dmg-windows-nsis-2026-12-15.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "pkg-1-packaging-x64-dmg-windows-nsis",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "IN_PROGRESS",
+      "tags": [
+        "pkg-1",
+        "packaging",
+        "x64-dmg",
+        "windows-nsis",
+        "ci",
+        "governance"
+      ],
+      "registeredAt": "2026-12-15",
+      "notes": "2026-12-15 用户发令继续 PKG-1 + 拍板 Q7 路线 A：GitHub Actions 原生 runner build-only（macos-latest x64 DMG / windows-latest NSIS），不发布/不建 tag/不依赖 desktop-ci/仅 artifact；签名后置/0 新依赖；实现与 CI 验收进行中。"
     },
     {
       "id": "ORCH-2-SWARM-EXTENSION-2026-12-15",

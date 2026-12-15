@@ -1,0 +1,158 @@
+name: pkg-1-build-only
+
+# PKG-1：x64 DMG / Windows NSIS 仅构建验证（build-only）。
+# - 不上传 GitHub Release、不创建 tag、不依赖既有 CI 门禁、不需要既有 Release tag；
+# - 仅 actions/upload-artifact 保存构建产物与 smoke 证据供下载复核；
+# - 签名/公证后置（未签不翻 supported、不伪造证据）。
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - pkg-1-build-only
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pkg-1-build-only-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos-x64:
+    name: Build and smoke macOS x64 DMG (no publish)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      PETRI_PKG_BUILD_ONLY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm --prefix frontend ci
+
+      - name: Ensure Rosetta for x64 runtime smoke
+        run: |
+          if [ "$(uname -m)" = "arm64" ]; then
+            if ! arch -x86_64 /usr/bin/true >/dev/null 2>&1; then
+              sudo softwareupdate --install-rosetta --agree-to-license
+            fi
+          fi
+
+      - name: Preflight checks (no publish)
+        run: |
+          node --check scripts/pkg1-packaged-smoke.mjs
+          node --check scripts/pkg1-packaged-runtime-smoke.cjs
+          node scripts/kernel-packaged-layout-check.mjs --json
+
+      - name: Build macOS x64 DMG (build-only, --publish never)
+        run: npm run build:mac-x64 -- --publish never
+
+      - name: Inject release notes into latest-mac.yml
+        run: node scripts/upg-p2-04-release-notes.mjs --inject --manifest dist/latest-mac.yml --doc docs/releases/v0.0.7.md
+
+      - name: Compute SHA-256 and verify manifest
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          DMG="dist/Petri-${VERSION}-x64.dmg"
+          test -f "$DMG"
+          shasum -a 256 "$DMG" > dist/SHA256SUMS-mac-x64.txt
+          node scripts/release-manifest-assert.mjs --dmg "$DMG" --manifest dist/latest-mac.yml
+
+      - name: Packaged smoke (DMG mount + Resources/core/packages + protocol client)
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          DMG="dist/Petri-${VERSION}-x64.dmg"
+          node scripts/pkg1-packaged-smoke.mjs \
+            --platform=mac \
+            --dmg="$DMG" \
+            --manifest=dist/latest-mac.yml \
+            --artifact="$DMG" \
+            --release-doc=docs/releases/v0.0.7.md \
+            --out=dist/pkg1-smoke-macos-x64.json
+
+      - name: Upload build-only artifact (no GitHub Release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: pkg-1-macos-x64
+          path: |
+            dist/Petri-*-x64.dmg
+            dist/latest-mac.yml
+            dist/SHA256SUMS-mac-x64.txt
+            dist/pkg1-smoke-macos-x64.json
+          retention-days: 14
+
+  windows-x64:
+    name: Build and smoke Windows x64 NSIS (no publish)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      PETRI_PKG_BUILD_ONLY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm --prefix frontend ci
+
+      - name: Preflight checks (no publish)
+        run: |
+          node --check scripts/pkg1-packaged-smoke.mjs
+          node --check scripts/pkg1-packaged-runtime-smoke.cjs
+          node --check scripts/pkg1-win-installer-smoke.mjs
+          node scripts/kernel-packaged-layout-check.mjs --json
+
+      - name: Build Windows x64 NSIS (build-only, --publish never)
+        run: npm run build:win -- --publish never
+
+      - name: Inject release notes into latest-win.yml
+        run: node scripts/upg-p2-04-release-notes.mjs --inject --manifest dist/latest-win.yml --doc docs/releases/v0.0.7.md
+
+      - name: Compute SHA-256 and verify manifest
+        shell: pwsh
+        run: |
+          $version = (node -p "require('./package.json').version").Trim()
+          $exe = "dist/Petri-$version-x64.exe"
+          if (-not (Test-Path $exe)) { throw "missing $exe" }
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  $([System.IO.Path]::GetFileName($exe))" | Set-Content dist/SHA256SUMS-win-x64.txt
+          node scripts/release-manifest-assert.mjs --exe $exe --manifest dist/latest-win.yml
+
+      - name: Packaged smoke + NSIS install/reinstall/uninstall smoke
+        run: node scripts/pkg1-win-installer-smoke.mjs --installer=dist/Petri-0.0.7-x64.exe --manifest=dist/latest-win.yml --out=dist/pkg1-smoke-windows-x64.json
+
+      - name: Upload build-only artifact (no GitHub Release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: pkg-1-windows-x64
+          path: |
+            dist/Petri-*-x64.exe
+            dist/latest-win.yml
+            dist/SHA256SUMS-win-x64.txt
+            dist/pkg1-smoke-windows-x64.json
+            dist/pkg1-smoke-windows-x64-installed.json
+          retention-days: 14

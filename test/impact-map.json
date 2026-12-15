@@ -12143,6 +12143,29 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "pkg-1-build-only",
+      "classifiesScripts": true,
+      "note": "PKG-1：build-only workflow（macos-latest x64 DMG / windows-latest NSIS）+ packaged smoke/installer smoke；不发布/不建 tag/不依赖 desktop-ci；Q7 路线 A。",
+      "patterns": [
+        ".github/workflows/pkg-1-build-only.yml",
+        "scripts/pkg1-packaged-smoke.mjs",
+        "scripts/pkg1-packaged-runtime-smoke.cjs",
+        "scripts/pkg1-win-installer-smoke.mjs",
+        "test/pkg-1-build-only-workflow.test.mjs",
+        "docs/pkg-1-packaging-x64-dmg-windows-nsis-2026-12-15.md",
+        "docs/releases/v0.0.7.md",
+        "acceptance/pkg-1-packaging-2026-12-15/**"
+      ],
+      "tests": [
+        "test/pkg-1-build-only-workflow.test.mjs",
+        "test/release-pack-core-deps.test.mjs",
+        "test/upg-p2-04-delivery.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }
