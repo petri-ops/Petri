@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "kind": "petri-server-kernel-tools-policy-evidence",
+  "generatedAt": "2026-12-15T07:57:27.469Z",
+  "workPackage": "PETRI-SERVER-KERNEL-TOOLS-POLICY",
+  "catalog": {
+    "opened": [
+      {
+        "name": "workspace_write",
+        "capability": "write",
+        "readOnly": false,
+        "needsApproval": true,
+        "riskTier": "R2",
+        "sideEffect": "workspace-write",
+        "idempotency": "keyed"
+      }
+    ],
+    "readOnlyUnchanged": [
+      "echo",
+      "workspace_list",
+      "workspace_find",
+      "workspace_search",
+      "workspace_read"
+    ],
+    "stillClosed": [
+      "workspace_replace",
+      "workspace_exec",
+      "workspace_exec_background",
+      "process_status",
+      "process_stop",
+      "resident_task_create"
+    ]
+  },
+  "policy": {
+    "hostFinalGate": true,
+    "mutatingDefault": "approval",
+    "denySwitch": "PETRI_KERNEL_PROTOCOL_TOOL_POLICY=deny",
+    "approvalTimeoutEnv": "PETRI_KERNEL_PROTOCOL_APPROVAL_TIMEOUT_MS",
+    "approvalInProtocolSchema": false
+  },
+  "cloud": {
+    "host": "47.110.228.168",
+    "port": 443,
+    "sni": "kernel-protocol.petri.internal",
+    "egressIp": "117.147.47.60",
+    "allowlistUnchanged": true
+  },
+  "checks": {
+    "approved": {
+      "taskId": "policy-20261215075729-2e47-approve",
+      "requestId": "apr_33acf6ffee78a57006",
+      "fingerprint": "079d2f2cfc0d04addaa834f0e0c4894b",
+      "capability": "write",
+      "riskTier": "R2",
+      "decision": "approved",
+      "consumedAt": true,
+      "status": "completed",
+      "outputPreview": "OK",
+      "toolResultOk": true,
+      "fileContent": "approved-content\n",
+      "eventTypes": [
+        "task_started",
+        "model_requested",
+        "tool_called",
+        "tool_call",
+        "tool_result",
+        "model_requested",
+        "task_completed"
+      ],
+      "hostToolCallbacks": [
+        "workspace_write"
+      ]
+    },
+    "denied": {
+      "taskId": "policy-20261215075729-2e47-deny",
+      "requestId": "apr_656067bcd92909b44e",
+      "decision": "denied",
+      "reason": "acceptance deny",
+      "toolResultError": "approval_denied",
+      "fileCreated": false,
+      "status": "completed"
+    },
+    "permissionDenied": {
+      "taskId": "policy-20261215075729-2e47-permission",
+      "toolDenied": [
+        {
+          "tool": "workspace_write",
+          "error": "permission_denied",
+          "reason": "missing_permission:write"
+        }
+      ],
+      "toolCallCount": 0,
+      "approvalsCreated": 0,
+      "fileCreated": false
+    },
+    "cancelled": {
+      "taskId": "policy-20261215075729-2e47-cancel",
+      "requestId": "apr_eb2569638e17c96aec",
+      "status": "cancelled",
+      "decisionReason": "approval_cancelled",
+      "fileCreated": false
+    },
+    "timeout": {
+      "taskId": "policy-20261215075729-2e47-timeout",
+      "requestId": "apr_3f7d5563b7d176970e",
+      "approvalStatus": "expired",
+      "toolResultError": "approval_timeout",
+      "fileCreated": false,
+      "status": "completed",
+      "ttlMs": 1200
+    },
+    "restartRecovery": {
+      "pendingTaskId": "policy-20261215075729-2e47-restart",
+      "requestId": "apr_6701764603126b0117",
+      "pendingVisibleAfterRestart": true,
+      "decidedAfterRestart": "denied",
+      "historyPersistedAfterRestart": {
+        "approvedRequestFound": true,
+        "approvedConsumedAt": true,
+        "deniedRequestFound": true,
+        "deniedReason": "deny after restart"
+      },
+      "note": "in-flight protocol task SSE connection is lost on petri-server restart; approval state persists and is decidable, automatic continuation of the old task is not implemented"
+    },
+    "localRegression": {
+      "command": "node --test test/kernel-protocol-host-tools.test.mjs test/kernel-protocol-cutover.test.mjs test/kernel-protocol-loopback.test.mjs",
+      "exitCode": 0,
+      "pass": true,
+      "covers": [
+        "host-policy allow/approval/deny/R3",
+        "approval fingerprint/idempotency/consume-once/tamper",
+        "approval restart persistence",
+        "approval deny/timeout/cancel",
+        "workspace_write approved file write",
+        "policy deny switch",
+        "approval routes",
+        "read-only tools unchanged",
+        "protocol loopback"
+      ]
+    },
+    "leakAudit": {
+      "petriServerLogsTokenLeak": false,
+      "petriServerLogsCertificatePemLeak": false,
+      "responsesTokenLeak": false,
+      "evidenceTokenLeak": false,
+      "caFileOutsideRepo": true,
+      "tempSecretsCleaned": true
+    }
+  },
+  "server": {
+    "release": "/opt/petri/releases/f0fab04eb",
+    "previousRelease": "/opt/petri/releases/b783a4ea5",
+    "previousReleaseStillPresent": true,
+    "backupDir": "/root/backup-petri-policy-20261215-155624",
+    "stateBackup": "/var/lib/petri-kernel-protocol/backups/state-20261215T075624Z.json",
+    "rollback": "ln -sfn /opt/petri/releases/b783a4ea5 /opt/petri/current && systemctl restart petri-kernel-protocol",
+    "serviceActive": "active",
+    "serviceEnabled": "enabled",
+    "dockerContainerCount": 6,
+    "nginxChanged": false,
+    "envChanged": false
+  }
+}

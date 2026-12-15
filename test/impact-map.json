@@ -11756,7 +11756,7 @@
     },
     {
       "id": "petri-server-cloud-cutover-2026-12-15",
-      "note": "petri-server 云端 protocol 接入：env 配置/TLS-SNI-CA 复用/本地 kernel-protocol 路由/宿主 echo 回调/回退开关 + 验收证据。 2026-12-15 工具目录扩展（echo + 只读 workspace 工具）与宿主回调对齐。",
+      "note": "petri-server 云端 protocol 接入：env 配置/TLS-SNI-CA 复用/本地 kernel-protocol 路由/宿主 echo 回调/回退开关 + 验收证据。 2026-12-15 工具目录扩展（echo + 只读 workspace 工具）与宿主回调对齐。 2026-12-15 工具策略/本地审批通道（workspace_write）与持久化审批证据。",
       "patterns": [
         "core/petri-server/kernel-protocol/**",
         "core/petri-server/routes/kernel-protocol.js",
@@ -11764,7 +11764,8 @@
         "test/kernel-protocol-cutover.test.mjs",
         "acceptance/petri-server-cloud-cutover-2026-12-15/**",
         "core/shared-backend/kernel-protocol-tools.js",
-        "acceptance/petri-server-kernel-tools-extend-2026-12-15/**"
+        "acceptance/petri-server-kernel-tools-extend-2026-12-15/**",
+        "acceptance/petri-server-kernel-tools-policy-2026-12-15/**"
       ],
       "tests": [
         "test/kernel-protocol-cutover.test.mjs",

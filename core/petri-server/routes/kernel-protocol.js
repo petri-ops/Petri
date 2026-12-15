@@ -154,6 +154,14 @@ function registerKernelProtocolRoutes(app, options = {}) {
     }
     const context = body.context && typeof body.context === 'object' ? body.context : {};
     const wantsSse = String(req.headers.accept || '').includes('text/event-stream') || body.stream === true;
+    const controller = new AbortController();
+    let closed = false;
+    res.on('close', () => {
+      if (!res.writableEnded) {
+        closed = true;
+        controller.abort();
+      }
+    });
 
     if (wantsSse) {
       let preflight;
@@ -176,8 +184,6 @@ function registerKernelProtocolRoutes(app, options = {}) {
       res.setHeader('X-Accel-Buffering', 'no');
       if (typeof res.flushHeaders === 'function') res.flushHeaders();
 
-      const controller = new AbortController();
-      let closed = false;
       const sendFrame = (eventName, data) => {
         if (closed) return;
         try {
@@ -189,13 +195,6 @@ function registerKernelProtocolRoutes(app, options = {}) {
         try { res.write(': ping\n\n'); } catch { /* closed */ }
       }, 15000);
       if (typeof heartbeat.unref === 'function') heartbeat.unref();
-      res.on('close', () => {
-        if (!res.writableEnded) {
-          closed = true;
-          controller.abort();
-        }
-      });
-
       try {
         const run = await service.runTask({
           task,
@@ -217,10 +216,10 @@ function registerKernelProtocolRoutes(app, options = {}) {
     }
 
     try {
-      const run = await service.runTask({ task, context });
+      const run = await service.runTask({ task, context, signal: controller.signal });
       res.json({ ok: true, result: run });
     } catch (error) {
-      sendError(res, error, service);
+      if (!closed) sendError(res, error, service);
     }
     return undefined;
   });

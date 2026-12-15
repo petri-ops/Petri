@@ -14,3 +14,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-15T07:49:40.976Z -->
 | 🏁 **W9 前端体验与性能 14 项处理完毕**：5 批落地（语义标题/向量绑定回归/context 稳定/项目读去重/空catch留痕/帧探针/fetch超时/体积报告/多棘轮+存储封装），W9-12/13 观察维持；前端定向测试全绿、closeout 27 门全绿、UI-754 in_progress 待实机。 | 2026-12-08 | W9 / DONE |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-15T07:58:30.125Z -->
+| 🏁 **W9 实质功能缺口补齐**：delta rAF 合帧 + prefs 共享缓存（保留跨设备同步）+ fetch 37 处统一 + vendor 拆包 + storage 封装；test:changed 331 pass、closeout 全绿。样式/hook/CSS 大重构需观感签字保持棘轮冻结。 | 2026-12-08 | W9-FUNC / DONE |
