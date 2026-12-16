@@ -434,7 +434,7 @@ describe('CTRL-7 decideNextAction', () => {
     };
     const d = decideNextAction(ctx);
     assert.strictEqual(d.decision, 'block');
-    assert.strictEqual(d.decisionReasonCode, REASON.TRANSIENT_RUNTIME_RETRY);
+    assert.strictEqual(d.decisionReasonCode, REASON.REPEATED_ACTION_BLOCKED);
     assert.strictEqual(d.proposedAction, null);
   });
 });
