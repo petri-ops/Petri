@@ -21,7 +21,7 @@ Petri Desktop（格物）= Electron 桌面应用 + Vite SPA 前端 + MCP Server�
 
 ## 技术栈与目录
 
-Electron 主进程 `src/main.js`（行为多落在 `src/main/` 与 `src/ipc/`）· 前端 React 18 + Vite + TS `frontend/src/` · MCP 工具真实注册在 `host/server/mcp/registry.js` + `host/server/agent-tools/`（`src/mcp-server.js` 只是 stdio 壳）· 数据 better-sqlite3（桌面 `src/database/` + `src/migrations/`，后端 `host/server/db/`）。目录：`src/{main,ipc,preload.js,migrations,database,plugin-manager.js,mcp-server.js}` · `frontend/src/{pages,components,hooks,lib/desktopBridge.ts,themes}` · `test/`（Node 测试；前端测试同目录）· `host/`（`server/`、`shared-backend/`、`shared-packages/`；`packages`→`../petri-kernel/packages`）。路由以 `frontend/src/App.tsx` 现读为准；分析能力由插件与 artifact 内核承载。规模数字一律现读，不写死。
+Electron 主进程 `src/main.js`（行为多落在 `src/main/` 与 `src/ipc/`）· 前端 React 18 + Vite + TS `frontend/src/` · MCP 工具真实注册在 `host/server/mcp/registry.js` + `host/server/agent-tools/`（`src/mcp-server.js` 只是 stdio 壳）· 数据 better-sqlite3（桌面 `src/database/` + `src/migrations/`，后端 `host/server/db/`）。目录：`src/{main,ipc,preload.js,migrations,database,plugin-manager.js,mcp-server.js}` · `frontend/src/{pages,components,hooks,lib/desktopBridge.ts,themes}` · `test/`（Node 测试；前端测试同目录）· `host/`（`server/`、`shared-backend/`、`shared-packages/`；`packages/` 为目录，含 12 个包级符号链接：kernel 6 包 → `../../../petri-kernel/packages/<pkg>`，host 6 包 → `../../../petri-host-sdk/packages/<pkg>`）。路由以 `frontend/src/App.tsx` 现读为准；分析能力由插件与 artifact 内核承载。规模数字一律现读，不写死。
 
 ## 关键规范
 
@@ -32,6 +32,7 @@ Electron 主进程 `src/main.js`（行为多落在 `src/main/` 与 `src/ipc/`）
 5. 改行为前先读：`SimpleChat.tsx`（`conversationRunStore`）、`ReviewMode.tsx` + `pages/project-workspace.tsx`、`src/main.js` 与 `src/ipc/`；体积由 `npm run gate:code-size` 守护。
 6. Lint 债务见 `eslint-suppressions.json`（**新增违规即红**，存量只缩不放；豁免须 `--suppress-all` + reason，禁止全局关规则）。
 7. 新增功能：路由页 `frontend/src/pages/` · 类型 `*.types.ts` · 测试同目录 `*.test.ts` · MCP 工具在 core registry 登记。委派契约见 `.agents/skills/petri-dev-infra/templates/delegation-contract.md`（主 Agent 终审）。
+8. 内核/Host SDK 独立仓协作：`host/packages/<pkg>` 是符号链接，**不要直接改其中文件**；源码真源在 `../petri-kernel`（6 包，pin `kernel-repo.pin.json`）与 `../petri-host-sdk`（host 5+1 包 + 自包含 kernel 侧快照，pin `host-sdk-repo.pin.json`）。改动流程：在对应独立仓提交并跑其 `npm run check` → 更新本仓对应 pin 的 `commit`（冻结面哈希变化须 owner 裁决）→ 跑 `npm run gate:kernel-repo`（`scripts/kernel-repo-pin-gate.mjs` 校验两仓 HEAD/干净工作区/12 个符号链接/版本/冻结 SHA；host 仓 `versions.json.vendoredPackages` 快照包不计入 host pin 包集合与符号链接映射）。`../petri-host-sdk` 自包含快照（`std`/`kernel-sdk-ts`/`kernel`/`kernel-cli`/`kernel-adapters/storage/file-storage.js`/ORCH-2 ADR）由 `packages/vendor.lock.json` 锁定，kernel 侧命中这些路径后需在 host 仓 `npm run vendor:sync` 重新同步，详见 `../petri-host-sdk/docs/VENDORING.md`。`electron-builder.yml` 只从 host 仓打包 `host-*/**`，不重复打包其快照。
 
 ## 开发命令（清单以 `package.json` 现读为准）
 
