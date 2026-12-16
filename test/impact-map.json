@@ -8482,7 +8482,6 @@
       "id": "upg-p0-05-product-convergence",
       "note": "UPG-P0-05 产品主路径收敛：Golden Path 实测 flow（脚本网关+9223 离屏）+ 主界面收敛对账 + 挂账处置 + Status 四件套（空/载/错/恢复）与主路径接入；证据 acceptance/upgrade-2026-12-14/UPG-P0-05-*。",
       "patterns": [
-        "scripts/upg-p0-05-*.mjs",
         "test/upg-p0-05-product-convergence.test.mjs",
         "acceptance/upgrade-2026-12-14/UPG-P0-05-*",
         "frontend/src/components/ui/controls/Status.tsx",
@@ -8506,7 +8505,6 @@
       "id": "upg-p1-01-harness-v2",
       "note": "UPG-P1-01 Harness v2：主链 Plan→Execute→Verify（产物验证/失败重试回滚/验收投票）、分级审批、checkpoint/resume 幂等恢复、后台可观测与失败解释、Golden Task 集 v2 vs P0-05 基线对照；证据 acceptance/upgrade-2026-12-14/UPG-P1-01-*。",
       "patterns": [
-        "scripts/lib/upg-p1-01-*.mjs",
         "test/upg-p1-01-harness-v2.test.mjs",
         "acceptance/upgrade-2026-12-14/UPG-P1-01-*",
         "core/petri-server/helpers/harness/**",
@@ -8598,7 +8596,6 @@
         "core/petri-server/routes/ai-misc.js",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/UsageCostPanel.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/UsageCostPanel.test.tsx",
-        "scripts/lib/upg-p1-04-*.mjs",
         "test/upg-p1-04-*.test.mjs",
         "acceptance/upgrade-2026-12-14/UPG-P1-04-*"
       ],
