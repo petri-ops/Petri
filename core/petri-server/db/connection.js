@@ -80,7 +80,11 @@ function scheduleAutoBackup(dbHandle, { keep = 7, intervalMs = 24 * 60 * 60 * 10
   // 直 parse stdout）——备份日志一律走 **stderr**（logger 的 info/warn 也写 stdout，
   // 不能用），绝不污染 stdout。
   const backupStderr = (msg) => process.stderr.write(`[db] ${msg}\n`);
-  const backupDir = path.join(process.env.PETRI_LOCAL_DATA_DIR || process.cwd(), 'backups');
+  // 备份目录跟随实际数据根：优先 PETRI_LOCAL_DATA_DIR；否则跟随 DB_PATH 所在目录，
+  // 避免测试/独立后端在未设数据根时把备份落到进程 cwd（仓库根 backups/）。内存库不备份。
+  if (DB_PATH === ':memory:') return;
+  const backupRoot = process.env.PETRI_LOCAL_DATA_DIR || path.dirname(DB_PATH);
+  const backupDir = path.join(backupRoot, 'backups');
   const runBackup = async (trigger) => {
     try {
       fs.mkdirSync(backupDir, { recursive: true });
