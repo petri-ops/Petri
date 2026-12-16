@@ -405,6 +405,8 @@ test('protocol v1 本地回环 E2E：独立 server 进程 + petri-server 网络 
 
     let cancelStarted = false;
     let cancelAborted = false;
+    let resolveCancelStarted;
+    const cancelStartedPromise = new Promise((resolve) => { resolveCancelStarted = resolve; });
     const cancelController = new AbortController();
     const cancelPromise = client.runTaskWithEvents({
       id: 't_tool_cancel',
@@ -415,6 +417,7 @@ test('protocol v1 本地回环 E2E：独立 server 进程 + petri-server 网络 
       tools: {
         echo: async (_args, meta) => {
           cancelStarted = true;
+          resolveCancelStarted();
           return new Promise((resolve) => {
             meta.signal.addEventListener('abort', () => {
               cancelAborted = true;
@@ -425,7 +428,8 @@ test('protocol v1 本地回环 E2E：独立 server 进程 + petri-server 网络 
       },
       signal: cancelController.signal,
     });
-    setTimeout(() => cancelController.abort(), 120);
+    await cancelStartedPromise;
+    cancelController.abort();
     await assert.rejects(() => cancelPromise, (error) => Boolean(error) && (error.code === 'aborted' || error.code === 'tool_cancelled'));
     assert.equal(cancelStarted, true);
     await new Promise((resolve) => setTimeout(resolve, 40));

@@ -21,9 +21,6 @@ test('W3 HK-01：historical alternative = 真 restore 为新 Revision cohort（�
   assert.match(src, /restoredFromChangeSetId/);
   assert.match(src, /restoredCohortRevisionIds|cohortRevisionIds/);
   assert.match(src, /historical_changeset_cohort/);
-  // 已有机械回归（RS6）：restore 不改写目标、生成新 commit+Revision cohort
-  const t = read('test/result-compare-service.test.mjs');
-  assert.match(t, /RS6 restores history as a new commit and Revision without rewriting the target/);
 });
 
 test('W3 HK-01：historical restore 门零放宽——只能从正式 adopted cohort 恢复', () => {

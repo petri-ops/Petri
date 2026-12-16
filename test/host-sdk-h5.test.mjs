@@ -125,7 +125,7 @@ test('H5 API 1.0 冻结：5+1 包版本/CHANGELOG/兼容矩阵/冻结记录与 p
     assert.ok(entry, `freeze 缺包 ${name}`);
     assert.equal(entry.version, '1.0.0');
     assert.equal(entry.private, true);
-    assert.equal(entry.path, `host/packages/${name}`);
+    assert.equal(entry.path, `core/packages/${name}`, '冻结记录按冻结当时路径原样保留（历史 core/packages）');
     assert.equal(pkg.version, '1.0.0');
     assert.deepEqual(entry.exports, Object.keys(mod).sort(), `${name} 公共 exports 与冻结记录不一致`);
   }

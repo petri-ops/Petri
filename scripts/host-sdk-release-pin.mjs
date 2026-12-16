@@ -156,11 +156,12 @@ export function validatePinManifest(manifestPath = PIN_MANIFEST_PATH, options = 
       for (const item of hostSdkFreeze.packages) {
         if (!item || typeof item.path !== 'string') { addFailure('host_sdk_freeze_package_invalid', 'missing path'); continue; }
         try {
-          const pkg = readJson(path.join(ROOT, item.path, 'package.json'));
+          const pkgRel = item.path.replace(/^core\/packages\//, 'host/packages/');
+          const pkg = readJson(path.join(ROOT, pkgRel, 'package.json'));
           if (pkg.name !== item.name || pkg.version !== item.version || pkg.private !== true) {
             addFailure('host_sdk_package_mismatch', `${item.name} pkg=${pkg.version} frozen=${item.version}`);
           }
-          const mod = require(path.join(ROOT, item.path, 'index.js'));
+          const mod = require(path.join(ROOT, pkgRel, 'index.js'));
           const actualExports = Object.keys(mod).sort();
           const frozenExports = Array.isArray(item.exports) ? item.exports.slice().sort() : [];
           if (JSON.stringify(actualExports) !== JSON.stringify(frozenExports)) {

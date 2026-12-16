@@ -190,9 +190,6 @@
     "files::sidecars/three-live-runner/verify.mjs",
     "files::src/ipc/_channel-classification.js",
     "files::src/main/computer-use-pip-preload.js",
-    "types::host/shared-packages/shared-copilot/chat-file-references.ts::ResolveRequest",
-    "types::host/shared-packages/shared-copilot/chat-file-references.ts::ResolvedArtifact",
-    "types::host/shared-packages/shared-copilot/chat-file-references.ts::ResolvedWorkspaceFile",
     "types::frontend/src/components/common/ToastProvider.tsx::ToastItem",
     "types::frontend/src/components/copilot/SimpleChat.tsx::AgentProgressUpdate",
     "types::frontend/src/components/copilot/SimpleChat.tsx::AttachmentFile",
@@ -253,7 +250,10 @@
     "types::frontend/src/lib/scene3d.ts::Scene3DNodeType",
     "types::frontend/src/lib/scene3d.ts::Scene3DRenderSettings",
     "types::frontend/src/themes/ThemeProvider.tsx::AccentId",
-    "types::frontend/src/types/branch.types.ts::Message"
+    "types::frontend/src/types/branch.types.ts::Message",
+    "types::host/shared-packages/shared-copilot/chat-file-references.ts::ResolveRequest",
+    "types::host/shared-packages/shared-copilot/chat-file-references.ts::ResolvedArtifact",
+    "types::host/shared-packages/shared-copilot/chat-file-references.ts::ResolvedWorkspaceFile"
   ],
   "growAllowances": [
     {

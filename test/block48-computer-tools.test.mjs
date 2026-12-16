@@ -226,9 +226,9 @@ describe('工具 handler：确认门 + 真实 sidecar', { skip: process.platform
       { text: 'x', confirm: true, ackToken: first.ackToken },
       { userId: 'u_test' },
     );
-    // 过门后打到真实 sidecar：无快照目标 → no_target_snapshot（而非确认类错误）
+    // 过门后打到真实 sidecar：无快照目标 → no_target_snapshot；无 TCC 授权时 sidecar 返回 not_trusted（双态均证明过门）
     assert.equal(res.ok, false);
-    assert.equal(res.error, 'no_target_snapshot');
+    assert.ok(['no_target_snapshot', 'not_trusted'].includes(res.error), `过门后应落到 sidecar，实际 ${res.error}`);
   });
 
   test('screenshot：无项目 ctx → project_required（路径白名单门）', async () => {

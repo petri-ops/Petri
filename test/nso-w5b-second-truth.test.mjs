@@ -49,7 +49,7 @@ test('W5b 已删除的死码不得回潮（此前逐码实证零生产者）', (
 });
 
 test('W5b 重试分类单源：provider-reliability.shouldRetry 委托网关判定，矩阵一致', () => {
-  const reliabilityPath = path.join(ROOT, 'host', 'shared-backend', 'llm-providers', 'provider-reliability.js');
+  const reliabilityPath = path.join(ROOT, 'host', 'packages', 'kernel-adapters', 'providers', 'provider-reliability.js');
   const src = fs.readFileSync(reliabilityPath, 'utf8');
   assert.match(src, /isRetryableProviderError/, 'shouldRetry 必须委托网关分类器（不再自持一套阈值）');
   const { shouldRetry } = require(reliabilityPath);

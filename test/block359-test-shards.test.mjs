@@ -30,8 +30,8 @@ test('block359 shards: node-long 只收真实进程/端到端形态测试', () =
   }
   // 抽样反例：普通契约测试绝不允许因文件名巧合漏进 node-long
   const core = plan['node-core'].files;
-  assert.ok(core.includes('block350-perf-gate.test.mjs'), 'perf-gate 契约测试属 node-core（非采集器）');
-  assert.ok(core.includes('tool-activity-labels.test.mjs'));
+  assert.ok(core.includes('block408-l4-performance.test.mjs'), '性能契约测试属 node-core（非采集器）');
+  assert.ok(core.includes('test-affected.test.mjs'));
   assert.ok(!core.some((f) => /mcp-bin-e2e|p4r-live/.test(f)), 'e2e/live 文件必须留在 node-long');
 });
 

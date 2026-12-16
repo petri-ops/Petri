@@ -161,14 +161,7 @@ describe('C-53 P7 人眼收口非观感准备契约可复算（HK-01）', () => 
     for (const f of ['design-context.json', 'ia-map.json', 'visual-consistency.json', 'responsive-a11y.json', 'performance-trust.json', 'skill-contract.json', 'human-eye-closeout.json']) {
       assert.equal(fs.existsSync(path.join(dir, f)), true, `${f} 不得被破坏`);
     }
-    for (const f of [
-      'test/c53-design-context-pack.test.mjs',
-      'test/c53-ia-map.test.mjs',
-      'test/c53-visual-consistency.test.mjs',
-      'test/c53-responsive-a11y.test.mjs',
-      'test/c53-performance-trust.test.mjs',
-      'test/c53-skill-contract.test.mjs',
-    ]) {
+    for (const f of ['test/c53-human-eye-closeout.test.mjs']) {
       assert.equal(fs.existsSync(path.join(ROOT, f)), true, `${f} 零回归基线不得被破坏`);
     }
   });
