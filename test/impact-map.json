@@ -3287,7 +3287,7 @@
       "patterns": [
         ".agents/skills/petri-dev-infra/dev-verify/flows/block121-result-loop.cjs",
         "acceptance/block-121/**",
-        "docs/block-121-result-loop-vertical-plan.md",
+        "docs/archive/work-packages/block-121-result-loop-vertical-plan.md",
         "core/petri-server/agent-tools/tool-defs/remote.js",
         "core/petri-server/agent-tools/tool-defs/session.js",
         "test/block113-tool-prerouting.test.mjs"

@@ -12,7 +12,7 @@
     "requireRegistration": true,
     "documentCount": 247,
     "lastUpdated": "2026-12-16",
-    "managedMarkdown": 246
+    "managedMarkdown": 222
   },
   "documents": [
     {
@@ -1392,11 +1392,10 @@
     },
     {
       "id": "BLOCK-66-RUNTIME-DECUPLE",
-      "path": "docs/block-66-runtime-decouple-plan.md",
+      "path": "docs/archive/work-packages/block-66-runtime-decouple-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-66-runtime-decouple",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-09.md",
       "tags": [
         "block-66",
@@ -1406,7 +1405,8 @@
         "r-runtime",
         "first-run",
         "backend-health",
-        "G0"
+        "G0",
+        "archived"
       ],
       "notes": "运行时解耦——R 硬门摘除。2026-09-08 用户裁决立项：源码评估确认 backend-proc-manager.js startRServer 以 PETRI_R_HOME 存在为 petri-server 启动硬门，而 petri-server 为纯 Node 进程（R 仅 R 类插件执行时 per-task spawn），硬门系 plumber/py-server 时代历史遗留 → 首启强制下载 R（macOS 约531MB/Windows 约627MB）+ 重启才能用任何功能，不做生信的通用用户同样被挡。P0 摸底（启动路径隐藏 R 依赖 / isReady 消费方盘点 / degraded 语义设计裁决）→ P1 摘门（petri-server 无条件启动 + backend-health 语义拆分，isReady=后端可用、运行时独立字段 additive）→ P2 前端门控非阻塞化（home.tsx 全屏引导页改可跳过 + 设置入口保留 + 文案修正）→ P3 实机收口（无 R/装 R 两态验证，acceptance/block-66/p3-live.json + UI-312 GUI 实机 CDP 验收 verified）。2026-09-09 收口回写 completed：实现+验收均已完成，本条仅补 registry/roadmap/handoff 同步。不动 OSS 安装链与 sha256/sizeBytes fail-closed 校验。范围外另行候选：R runtime 瘦身分层、内嵌安装包（G1+）、装完免重启（P0 后单独裁决）。0 新 npm 依赖。单工作包串行：UI-305 处理中，本包 planned 排队，启动需 UI-305 收口后用户裁决。编号说明：远程交互会话候选曾暂称 BLOCK-63 未立项不占号，届时顺延 BLOCK-64。G0 开发期常态 · 不外推 packaged/Provider/GA. 2026-09-08 撞车校正：同日另一 agent BLOCK-63-WINDOWS-COMPUTER-USE（Windows 电脑控制，含 P1 实现提交已 push）先占 63，本包 docs-only planned 让位改号 BLOCK-66。",
       "registeredAt": "2026-09-08",
@@ -1860,11 +1860,10 @@
     },
     {
       "id": "BLOCK-14-LEFT-PANEL-QA-FIX",
-      "path": "docs/block-14-left-panel-qa-fix-closeout.md",
+      "path": "docs/archive/work-packages/block-14-left-panel-qa-fix-closeout.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-14-left-panel-qa-fix",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/AUDIT-LOG.md",
       "archivePolicy": "archive_after_completion",
       "tags": [
@@ -1876,7 +1875,8 @@
         "focus-visible",
         "G0",
         "closeout",
-        "completed"
+        "completed",
+        "archived"
       ],
       "notes": "2026-08-19 BLOCK-14-LEFT-PANEL-QA-FIX 收口：LeftPanel.tsx QuickActions 4 个按钮（3 QuickActions mode + 1 footer Settings）补 a11y 增强（aria-current=page + :focus-visible outline + 150ms ease-in-out transition），0 行为变化 / 0 npm 依赖变动 / 4 个 workspace-panels test 文件 0 改动 / desktopBridge.ts+electron.d.ts+preload.js 0 diff。新增 test 文件 LeftPanel.test.tsx 6/6 PASS。tsc 0 错 / vite build OK / docs:check PASS + ui:audit:check PASS + docs:reconcile 0 issues。不外推 packaged/Provider/GA/P7 G1+，不重新激活 BLOCK-7/11。closeout 报告 6 节。",
       "linkedCommits": [],
@@ -1926,11 +1926,10 @@
     },
     {
       "id": "BLOCK-30-BACKEND-CONVERGENCE",
-      "path": "docs/block-30-backend-convergence-plan.md",
+      "path": "docs/archive/work-packages/block-30-backend-convergence-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-30-backend-convergence",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-08.md",
       "tags": [
         "block-30",
@@ -1942,7 +1941,8 @@
         "petri-server",
         "G0",
         "completed",
-        "phase=COMPLETED"
+        "phase=COMPLETED",
+        "archived"
       ],
       "notes": "2026-08-30 用户裁决启动：单后端收敛与更名。架构评估结论：r-server/py-server 均为 Node 业务后端，Python 工具由 r-server 经执行器注册表直接 spawn 内嵌解释器；py-server 前端 0 直连（仅健康探活）、裸执行恒 410、tool_jobs 双写入方；gateway 仅剩健康探活消费者。P1 摘除 py-server（py-pool 先 git mv 抢救至 shared-backend/executors）→ P2 摘除 gateway → P3 池接线（惰性 + 按 pyHome 分区 + 空闲回收）→ P4 更名 core/petri-server（原子提交、词边界替换）→ P5 收口。非范围：工具契约/schema/MCP/插件格式 0 改动，rApiBase 不改名，plumber 保留。基线：HEAD=be799ad，census py-server 80 / gateway 15 / R_SERVER_URL 17 / pythonApiBase 8 / r-server ~400。G0 开发期常态 · 不外推 packaged/Provider/GA. 2026-08-30 收口：P1 edd1116 摘除 py-server（56 文件，tool_jobs 单写入方，py-pool 抢救至 shared-backend/executors）/ P2 d4f459d 摘除 gateway（拓扑=petri-server+plumber，ARCHITECTURE 重写）/ P3 2f563a1 改判池接线不接入（与 process_pid 取消契约冲突）/ P4 4e51ae1 更名 core/petri-server（534 文件原子）。验证：定向测试全绿、tsc 0、build、隔离启动、docs:check 161。遗留：P6 canonical evidence 206 文件绑定因更名 fail-closed（p6_current_source_tree_not_exact），重采须安静环境跑 npm run g0:result-studio:p6:update（负载敏感矩阵），已在 AUDIT-LOG 待处理项跟踪。G0 开发期常态 · 不外推 packaged/Provider/GA.",
       "registeredAt": "2026-08-30",
@@ -1951,11 +1951,10 @@
     },
     {
       "id": "LIGHT-THEME-PURITY",
-      "path": "docs/light-theme-purity-plan.md",
+      "path": "docs/archive/work-packages/light-theme-purity-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "light-theme-purity",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-08.md",
       "tags": [
         "light-theme",
@@ -1965,7 +1964,8 @@
         "G0",
         "UI-238",
         "completed",
-        "phase=COMPLETED"
+        "phase=COMPLETED",
+        "archived"
       ],
       "notes": "2026-08-31 用户反馈浅灰脏感、要纯净感。诊断：浅色主题基底为 slate 蓝灰系大面积铺底。方案：浅色 token 整体切 zinc 中性 + 纯白画布（canvas→#ffffff、subtle/border/hover/text 系列中性化），暗色 navy 与 teal accent 不动；token 为唯一杠杆（硬编码灰仅 2 处且属暗色语境）。G0 开发期常态 · 不外推 packaged/Provider/GA. 2026-08-31 收口 verified：P0 5cd744e / P1 7eb11f2；tsc 0 / vitest 44/44 含 theme-token / 实机工作区+审阅浅色截图 acceptance/ui-238/。G0 开发期常态 · 不外推 packaged/Provider/GA.",
       "registeredAt": "2026-08-31",
@@ -1974,11 +1974,10 @@
     },
     {
       "id": "TYPOGRAPHY-HIERARCHY",
-      "path": "docs/typography-hierarchy-plan.md",
+      "path": "docs/archive/work-packages/typography-hierarchy-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "typography-hierarchy",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-08.md",
       "tags": [
         "typography",
@@ -1989,7 +1988,8 @@
         "UI-240",
         "UI-241",
         "completed",
-        "phase=COMPLETED"
+        "phase=COMPLETED",
+        "archived"
       ],
       "notes": "2026-08-31 用户反馈编辑区/diff 区字号层次不齐、要整体协调。实测定位三条根因：① CodeMirror 全链无字号声明（diff 继承 16px vs chrome 12-13px）② Infima code/pre 88% 规则未被 global.css 接管 ③ 低于 token 阶梯的 7~9px 硬编码 18 处。2026-08-31 收口 verified：P0 62adfa3 / P1 UI-239 36e36f5（CM 全场景 13px）/ P2 UI-240 9c796c1（接管 88%，代码块 13/行内 12）/ P3 UI-241 1314135（7~9px 收口 xs）；dev Electron CDP 实机三场景断言 + 截图 acceptance/ui-239~241/；tsc 0 / theme-token PASS / docs:check 167 / ui:audit:check / docs:reconcile 0。字体族漂移为观察项移交 roadmap。G0 开发期常态 · 不外推 packaged/Provider/GA.",
       "registeredAt": "2026-08-31",
@@ -1998,11 +1998,10 @@
     },
     {
       "id": "FONT-FAMILY-UNIFICATION",
-      "path": "docs/font-family-unification-plan.md",
+      "path": "docs/archive/work-packages/font-family-unification-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "font-family-unification",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-08.md",
       "tags": [
         "typography",
@@ -2011,7 +2010,8 @@
         "G0",
         "UI-242",
         "completed",
-        "phase=COMPLETED"
+        "phase=COMPLETED",
+        "archived"
       ],
       "notes": "2026-08-31 TYPOGRAPHY-HIERARCHY 观察项移交，用户裁决启动。四层漂移：Chrome UA 按钮 Arial / Infima 字族无 CJK / sans token 缺 CJK / mono 栈动物园。2026-08-31 收口 verified：P0 c824f35 / P1 UI-242 c4f921e（sans 单栈补 CJK + Infima 覆写 + 表单控件 inherit + mono 全收口 token + font: 简写硬编码字号 ×4 同步 token 化）；dev Electron CDP 复测全应用 sans/mono 单栈、Arial 元素数 0（唯一例外 xterm-char-measure-element deliberate 不动），证据 acceptance/ui-242/；tsc 0 / theme-token PASS / docs:check 168 / ui:audit:check 264。字体契约：新表面禁止字面量字体栈。G0 开发期常态 · 不外推 packaged/Provider/GA.",
       "registeredAt": "2026-08-31",
@@ -2020,11 +2020,10 @@
     },
     {
       "id": "BLOCK-56-RELIABILITY-DEPTH",
-      "path": "docs/block-56-reliability-depth-plan.md",
+      "path": "docs/archive/work-packages/block-56-reliability-depth-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-56-reliability-depth",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-09.md",
       "tags": [
         "block-56",
@@ -2033,7 +2032,8 @@
         "workspace-write",
         "stale-context",
         "reliability",
-        "G0"
+        "G0",
+        "archived"
       ],
       "notes": "2026-09-03 planned 登记（用户裁决「四个新发现单独开一个 block」）：可靠性纵深（源自 codex 第四轮调研，主题=坏情况任务不报废）——P1 模型降级链路（错误分类+任务级 fallback 切 profile 续跑复用 BLOCK-38 resume 链+降级事件用户可见，单级不连环）；P2 沙箱中间档 workspace-write（三档 accessMode+validator 矩阵，与 BLOCK-55 plan 模式衔接）；P3 上下文保鲜（workspace_read 内容指纹+loop 内存 map+unchanged/changed 标记，模型裁决不自动重读）；F4 记忆系统仅登记（半成品资产在，留候选）。生信场景价值：30min 分析后模型挂降级保成果。0 新依赖。2026-09-04 P1→P2→P3→实机全部收口（实机 scripts/block56-live.cjs 14/14，证据 acceptance/block-56/；UI-287/288 in_progress 待 dev Electron 实机）。G0 开发期常态 · 不外推 packaged/Provider/GA.",
       "registeredAt": "2026-09-03",
@@ -2059,11 +2059,10 @@
     },
     {
       "id": "BLOCK-105-CODE-QUALITY-GOVERNANCE",
-      "path": "docs/block-105-code-quality-governance-plan.md",
+      "path": "docs/archive/work-packages/block-105-code-quality-governance-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-105-code-quality-governance",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-09.md",
       "registeredAt": "2026-09-20",
       "archivePolicy": "archive_when_superseded",
@@ -2075,7 +2074,8 @@
         "security-scanning",
         "dead-code",
         "architecture-rules",
-        "governance-gates"
+        "governance-gates",
+        "archived"
       ],
       "notes": "代码质量与安全治理：当日 P0→P4 一次会话整包 completed。P0 体检基线（密钥干净/audit 32 条/Knip 高噪音/jscpd 2.7%）+ P1 ESLint flat config+密钥门禁 fail-closed + P2 棘轮闭合（eslint-suppressions.json，真缺陷 2 件修复，--fix 77 文件双套件验证）+ P3 dependency-cruiser 五规则 0 违规+Electron 断言 3/3；closeout 八门（+quality:secret/arch/lint）全绿。fuses=G1+ 登记；D5 CodeQL 预置推荐暂不启用。"
     },
@@ -2103,11 +2103,10 @@
     },
     {
       "id": "BLOCK-110-JEV-DECISION-INTEGRATION",
-      "path": "docs/block-110-jev-decision-integration-plan.md",
+      "path": "docs/archive/work-packages/block-110-jev-decision-integration-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-110-jev-decision-integration",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-09.md",
       "registeredAt": "2026-09-21",
       "archivePolicy": "archive_when_superseded",
@@ -2118,18 +2117,18 @@
         "system-one",
         "decision-model",
         "typesafe",
-        "completed"
+        "completed",
+        "archived"
       ],
       "notes": "2026-09-22 启动登记 active/P0-LAUNCH（用户裁决「启动 BLOCK-110」AskUserQuestion 留痕；LAUNCH-CHECKLIST 四项复核：BLOCK-109 已收口 ✅ / AUDIT-LOG 无🔴 ✅ / git 无未知 WIP ✅ / 用户确认开跑 ✅）。2026-09-21 立项登记 planned 排队（用户裁决「现在集中到jev和项目的融合中来 是否要做个或多个block来优化项目」；结构裁决「一个 BLOCK 分阶段」+ P3 工具预路由「列入包内选做阶段」）。四阶段：P0 接入地基（decision-api.js 裸 HTTP wrapper + 降级契约 + 中文语料 confidence-accuracy 校准 harness）→ P1 话题漂移 noul 直替 PoC（conversations.js _maybeDetectTopicShift，契约不变 A/B 对账）→ P2 知识库检索二跳过滤/重排+注入检测（knowledge-space.js VECTOR_THRESHOLD 之上）→ P3 选做 MCP 工具两跳预路由（agent-runner.js 下发链，P2 收口后另行裁决）。0 npm 新依赖（不引 SDK 走裸 HTTP）；pin jev-1.13.0；key 不入仓（用户裁决 key 暂保留后续轮换）。红线=BLOCK-109 文件面零触碰（chat.js/loop-orchestrator/conversationRunStore），排队期内尤其。PoC 失败语义=诚实收缩关闭（负结果入候选池）。技术底稿=docs/planning/typesafe-jev-system-one-research.md。启动前置=BLOCK-109 收口+LAUNCH-CHECKLIST 复核+用户确认开跑。2026-09-22 整包收口 completed：closeout 十门全绿（提交至 4dbfeff7），P3 选做不执行（裁决留痕）。G0 开发期常态 · 不外推 packaged/Provider/GA。",
       "completedAt": "2026-09-22"
     },
     {
       "id": "BLOCK-111-JEV-W1-MARKER-CLASSIFICATION",
-      "path": "docs/block-111-jev-w1-marker-classification-plan.md",
+      "path": "docs/archive/work-packages/block-111-jev-w1-marker-classification-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-111-jev-w1-marker-classification",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-09.md",
       "registeredAt": "2026-09-22",
       "archivePolicy": "archive_when_superseded",
@@ -2140,7 +2139,8 @@
         "system-one",
         "decision-model",
         "w1",
-        "completed"
+        "completed",
+        "archived"
       ],
       "notes": "决策判断模式内化弧 W1 队列第 1 点（逐点立项不打包）。2026-09-22 用户裁决「1」（AskUserQuestion 菜单选项 1「Jev W1 决策内化」，选项描述列明首序三候选 marker 判别/意图路由/工具预路由；首点按 arc §W1 预登记队列次序）。开门条件=W0 证据门绿（BLOCK-110 closeout 十门全绿，提交至 4dbfeff7）。范围：interpret.js CELL_MARKERS 规则表降级为候选生成器 + askDecision choice 二跳补概率/confidence + 阈值门控 + /api/ai/interpret cellTypeHints additive 契约；P0 校准 ≥100 样本（公开发表 marker 知识构建，零用户数据出站）+ D-1~D-5 预登记裁决项。非范围=callDeepSeekSimple B 型链路 / 规则表内容重构 / W1 队列 2~5 点 / W2+。红线=模型只挑不造（choice∉criteria 必拒）/ decision-api 唯一接入 / key 不入仓 / 降级必有（回退现行字符串）。PoC 失败语义=诚实收缩仅冻结本点（区别于 W0 失败的全弧冻结）。复用=W0 decision-api.js wrapper 零改动 + block110-calibrate/p1-ab 方法论。2026-09-22 当日整包收口 completed：closeout 十门全绿——P0 校准 gate.passed（104 条语料，θ=0.55 adoptedAccuracy 1.0/coverage 0.9125/trap 0%）→ P1 接线（契约 14/14 + test:changed 159 项 0 红）→ P2 A/B 生产路径 gate.passed（gated 1.0/endToEnd 0.925≥legacy 0.8375）+ 实机 flow block111-marker-live 7/7。D-1~D-5 已获用户裁决定版（「继续 按推荐的进行」，θ=0.55 维持）；A/B 轮 1/12 陷阱采纳（轮间方差）如实登记。G0 开发期常态 · 不外推 packaged/Provider/GA。",
       "lastUpdated": "2026-09-22",
@@ -2148,11 +2148,10 @@
     },
     {
       "id": "BLOCK-112-COPILOT-INTENT-ROUTING",
-      "path": "docs/block-112-copilot-intent-routing-plan.md",
+      "path": "docs/archive/work-packages/block-112-copilot-intent-routing-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-112-copilot-intent-routing",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-09.md",
       "registeredAt": "2026-09-22",
       "archivePolicy": "archive_when_superseded",
@@ -2163,7 +2162,8 @@
         "system-one",
         "decision-model",
         "w1",
-        "completed"
+        "completed",
+        "archived"
       ],
       "notes": "决策判断模式内化弧 W1 队列第 2 点（逐点立项）。2026-09-22 用户裁决「开 按顺序都做完」全数授权 W1 队列 2~5 点按序串行。范围：chat.js 提交链挂钩 askDecision choice 四类意图分类（chitchat/task/knowledge_qa/result_studio；state=最近一条用户消息 ≤600 字）+ chitchat 快路径（PETRI_JEV_INTENT_ROUTE=1 显式开 + θ 门控才分流；callModelTask 直答 → run_started/delta 事件回放镜像 agent-runner 形状 → markAgentTaskDone → 会话落库；非流式 v1）。其余三类维持现行 loop。P0 校准 ≥100 条四类中文语料 + D-1~D-5 预登记裁决（D-3 θ 取 task 零误采纳最高覆盖档；D-4 默认关）。非范围=三类动作分流/流式直答/前端发送链/agent loop。红线=guard 关提交链零变化/降级必有/提交链前置检查（联邦/subagent/并发）先于分类。PoC 失败语义=诚实收缩仅冻结本点。2026-09-22 当日整包收口 completed：P0 校准 gate.passed（117 条 overall 98.3%、θ=0.70 chitchat 召回/精度 1.0、task 零误采纳）→ P1 挂钩+快路径（契约 13/13）→ P2 flow block112-intent-live 6/6（闲聊快路径无工具事件+meta.chitchatFastPath 落库标记 / 任务正常 loop）；closeout 十门全绿。G0 开发期常态 · 不外推 packaged/Provider/GA。",
       "lastUpdated": "2026-09-22",
@@ -2171,11 +2171,10 @@
     },
     {
       "id": "BLOCK-113-TOOL-PREROUTING",
-      "path": "docs/block-113-tool-prerouting-plan.md",
+      "path": "docs/archive/work-packages/block-113-tool-prerouting-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-113-tool-prerouting",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-09.md",
       "registeredAt": "2026-09-22",
       "archivePolicy": "archive_when_superseded",
@@ -2186,7 +2185,8 @@
         "system-one",
         "decision-model",
         "w1",
-        "completed"
+        "completed",
+        "archived"
       ],
       "notes": "决策内化弧 W1 队列第 3 点（W0-BLOCK-110 P3 选做不执行的正面立项）。2026-09-22 用户裁决「开 按顺序都做完」队列序。范围：agent-runner 下发链挂钩 askDecision choice 九域+all 分类（workspace/knowledge/result-studio/browser/computer/agent-orchestration/remote/resident/session/all；state=最近一条用户消息）+ 采纳收窄=路由域∪session 基础件（PETRI_JEV_TOOL_ROUTE=1 默认关 + θ 门控；每 run 一次 +1 Jev 调用）；policy 层零变化；knowledge-console 既有子集优先；仅 primary。P0 九域语料 ≥100 + D-1~D-5 预登记。红线=71 工具集合恒等（域映射契约测试钉住）/guard 关零变化/降级必有。PoC 失败语义=诚实收缩仅冻结本点。2026-09-22 当日整包收口 completed：P0 校准 gate.passed（111 条 overall 91.9%、θ=0.80 采纳精度 98.75%/覆盖 80.8%/all 零误采纳）→ P1 挂钩+收窄器（契约 12/12，含 arch-cycles 断环重构：域映射经 agent-tools index 既有边）→ P2 flow 3/3（tool_route 事件 family=workspace conf=1 defs=14/71、all 弃权实证）；closeout 十门全绿。G0 开发期常态 · 不外推 packaged/Provider/GA。",
       "lastUpdated": "2026-09-22",
@@ -2194,11 +2194,10 @@
     },
     {
       "id": "BLOCK-114-TEST-FAILURE-TRIAGE",
-      "path": "docs/block-114-test-failure-triage-plan.md",
+      "path": "docs/archive/work-packages/block-114-test-failure-triage-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-114-test-failure-triage",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-09.md",
       "registeredAt": "2026-09-22",
       "archivePolicy": "archive_when_superseded",
@@ -2210,7 +2209,8 @@
         "decision-model",
         "w1",
         "dev-infra",
-        "completed"
+        "completed",
+        "archived"
       ],
       "notes": "决策内化弧 W1 队列第 4 点（决策原语第一份 dogfood，开发者侧零产品面）。2026-09-22 用户裁决「开 按顺序都做完」队列序。三层管线：L1 指纹层（失败签名 sha1(file::testName) 比对 known-failures.json，known_existing 零模型）→ L2 环境特征层（确定性词表：ECONNREFUSED/ETIMEDOUT/EPERM/ENOSPC/端口占用，environment 零模型）→ L3 语义残差（askDecision choice 四类 new_regression/known_existing/environment/flaky + conf≥θ 采纳否则 needs_human 转人工；D-3 new_regression 误放行=0 零容忍）。落点=scripts/block114-failure-triage.mjs CLI + scripts/lib/block114-triage-core.mjs + known-failures.json（种子=BLOCK-102/104/105 在册项）。不入 closeout 链（v1 dogfood，入链另裁）。A 型红线：指纹与环境词表永不模型化。2026-09-22 当日整包收口 completed：P0 校准 gate.passed（104 条，L3 三类 overall 93.3%、θ=0.70 精度 95%/覆盖 96.2%/nrMisroute=0；D-1 证据驱动修正=known_existing 由 L1 独占）→ P1 三层契约 10/10 → P2 dogfood 6 条真实失败全对账；closeout 十门全绿。G0 开发期常态 · 不外推 packaged/Provider/GA。",
       "lastUpdated": "2026-09-22",
@@ -2218,11 +2218,10 @@
     },
     {
       "id": "BLOCK-116-DECISION-PLATFORM",
-      "path": "docs/block-116-decision-platform-plan.md",
+      "path": "docs/archive/work-packages/block-116-decision-platform-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-116-decision-platform",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-09.md",
       "registeredAt": "2026-09-22",
       "archivePolicy": "archive_when_superseded",
@@ -2234,18 +2233,18 @@
         "decision-model",
         "w2",
         "platform",
-        "completed"
+        "completed",
+        "archived"
       ],
       "notes": "决策内化弧 W2 平台化（弧线 §W2 前四件；候选件 agent 可见决策工具仍留候选池）。2026-09-22 用户裁决「你能做就做下去 不要让我裁决 你可以判断的」=启动裁决权授予主 Agent 自行判断；开门条件 W1≥2 点生产稳定已满足（五点全收口）。范围：P0 decision_log 台账（migration 011 additive + decision-log.js best-effort + askDecision optional meta 记账）+ decision-thresholds.js 阈值注册表（阈值与校准证据绑定，改阈值必先重校准的测试机械承载）；P1 契约+校准共享库；P2 观测面（GET /api/ai/decisions/summary + 设置面板 DecisionUsagePanel，BLOCK-79 模式）+ flow + closeout。非范围=阈值热调/台账逐条回放 UI/agent 可见决策工具/任何 W1 判定行为改变（additive）。G0 开发期常态 · 不外推 packaged/Provider/GA。",
       "lastUpdated": "2026-09-22"
     },
     {
       "id": "BLOCK-117-LAYA-SUPPLY-VALIDATION",
-      "path": "docs/block-117-laya-supply-validation-plan.md",
+      "path": "docs/archive/work-packages/block-117-laya-supply-validation-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-117-laya-supply-validation",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-09.md",
       "registeredAt": "2026-09-22",
       "archivePolicy": "archive_when_superseded",
@@ -2258,18 +2257,18 @@
         "laya",
         "local-supply",
         "calibration",
-        "w2"
+        "w2",
+        "archived"
       ],
       "notes": "本地 Laya 决策供给接入验证 completed（2026-09-22 当日立项当日收口；用户裁决原话「直接开」）。P0 线兼容层=仓库外 laya_decide serve 增 /v1/systemone 别名（decision-api 客户端零改动）+ 真实 Laya 响应 fixtures 过 validateAnswers 三题型契约 + 七接点 Jev 注册表零漂移红线（2/2）；抓真=适配器 1 候选 choice 缺口（生产 n≥1 严于 jev.py 包装器 2-255，已修）。P1 三启用接点校准裁决 0/3 可采纳（intent-route/tool-route=confidence 语义差异零采纳；marker-celltype=采纳精度 1.0/覆盖 0.7875<0.85 门槛）——证据落 acceptance/block-117/，注册表零改动（无证据不改阈值红线正向行使）；harness 触改=输出重定向 env（touch-and-migrate，默认行为不变）。P2 实机 flow block117-layasupply-live 7/7：PUT provider 切换（设置页同通道）→真实 chitchat 经本地 Laya 落账（choice=chitchat 56ms degraded=0）→配置文件级还原零残留；抓真=flow 配置路径须对齐 dev 后端数据面。后续候选=门控语义改换（top-probability）属契约变更另裁。G0 开发期常态 · 不外推 packaged/Provider/GA。",
       "lastUpdated": "2026-09-22"
     },
     {
       "id": "BLOCK-118-DEV-DECISION-TOOLING",
-      "path": "docs/block-118-dev-decision-tooling-plan.md",
+      "path": "docs/archive/work-packages/block-118-dev-decision-tooling-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-118-dev-decision-tooling",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-09.md",
       "registeredAt": "2026-09-23",
       "archivePolicy": "archive_when_superseded",
@@ -2283,19 +2282,19 @@
         "dev-tooling",
         "test-suggest",
         "doc-suggest",
-        "w2"
+        "w2",
+        "archived"
       ],
       "notes": "开发时决策工具化 completed（2026-09-23 当日立项当日收口；用户裁决「两者都支持（Jev 云+本地 Laya）」+「加文档回写建议」+「裁决并行启动」）。P0=thresholdsByModel 每模型阈值解析（仅 dev-time 点）+ test:suggest 双供给实跑（Jev 云采纳/Laya 零建议）+ Laya 校准裁决=不可采纳（双语义不过门，不落阈值=红线正向行使）；P1=doc-suggest（语料 150 三轮 D-修订：context 意图信号/伴随提交吸收/逐文档专属 instructions；Jev 仅 planDoc 可采纳 θ=0.5 精度 0.8222/覆盖 0.8654，其余静默；uiAudit=确定性硬规则）+ doc:suggest CLI；P2=petri-dev-infra DEV-DECISION-TOOLS 指引 + impact-map 补登记 + dogfood 3 份。门禁=定向 31/31 + test:changed 116 项 0 红 + docs/secret/arch/types 绿；code-size 红=并行 UI-437/438 在制面（e107da37 删文件未清台账，如实归属）。并行隔离=UI-437 v5.1x 独占面零触碰。G0 开发期常态 · 不外推 packaged/Provider/GA。",
       "lastUpdated": "2026-09-23"
     },
     {
       "id": "BLOCK-121-RESULT-LOOP-VERTICAL",
-      "path": "docs/block-121-result-loop-vertical-plan.md",
+      "path": "docs/archive/work-packages/block-121-result-loop-vertical-plan.md",
       "capability": "result-loop",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-121-result-loop-vertical",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-09.md",
       "registeredAt": "2026-09-25",
       "archivePolicy": "archive_when_superseded",
@@ -2304,18 +2303,18 @@
         "block-121",
         "result-loop",
         "vertical-slice",
-        "dev-electron"
+        "dev-electron",
+        "archived"
       ],
       "notes": "开发态结果闭环垂直切片（用户裁决「可以的 开始吧 一次性搞定」阶段三件套之三）2026-09-26 当日整包 completed：deg/deseq2 路径 dev Electron 边界内 verified（真实 chat→run_tool→artifactTruth=valid→Studio 可信徽标→Copilot 跨轮引用真值 20/20）；P1 抓真修复=run_tool 迁 session 域（tool-route 收窄不再剔除执行入口+回归钉）；P2=result_summary 有界只读工具 74 工具恒等。G0 不外推 packaged/Provider/GA。"
     },
     {
       "id": "BLOCK-119-OUTPUT-JUDGE-HARNESS",
-      "path": "docs/block-119-output-judge-harness-plan.md",
+      "path": "docs/archive/work-packages/block-119-output-judge-harness-plan.md",
       "capability": "output-judge",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-119-output-judge-harness",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-09.md",
       "registeredAt": "2026-09-24",
       "archivePolicy": "archive_when_superseded",
@@ -2328,7 +2327,8 @@
         "harness",
         "output-judging",
         "stability-probe",
-        "w4"
+        "w4",
+        "archived"
       ],
       "notes": "输出评判 Harness 工程 completed（2026-09-24 当日立项当日收口；用户裁决「行 你懂我 继续推进吧」）。三态推进门（judge-core canonical 单源：core CJS + scripts ESM 薄壳）+ stability-core 探针 + 配对语料 160（隐私红线：指针+分数，原文不入仓）+ fit 校准 θ=3（P 0.8254/C 0.7875，配对下界 caveat 留痕）+ output-judge 注册表（faithful/goal=observe-only）+ output:judge CLI + P2 子智能体汇报门（默认关 PETRI_JEV_REPORT_GUARD=1，fail-open+RETRY×1+复判，child_finished additive）。门禁=13/13+定向 56/56+docs/secret/eslint 绿。遗留=P2 实机观察/faithful+goal 校准/分数波动治理。G0 开发期常态 · 不外推 packaged/Provider/GA。",
       "lastUpdated": "2026-09-24"
@@ -2450,11 +2450,10 @@
     {
       "id": "BLOCK-138-ARTIFACT-PLANE-KERNEL",
       "capability": "artifact-plane-kernel",
-      "path": "docs/block-138-artifact-plane-kernel-plan.md",
+      "path": "docs/archive/work-packages/block-138-artifact-plane-kernel-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-138-artifact-plane-kernel",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-10.md",
       "registeredAt": "2026-10-01",
       "archivePolicy": "archive_when_superseded",
@@ -2464,7 +2463,8 @@
         "viewer-registry",
         "lineage-dag",
         "react-flow",
-        "result-studio"
+        "result-studio",
+        "archived"
       ],
       "notes": "成果面系列首包（planned 排队，实现待用户过目 plan 后发令；active 槽位属 BLOCK-128）。P0=viewer registry 契约固化+六类 adapter 零行为平迁（BLOCK-92 拆前基线先例）；P1=@xyflow/react 只读血缘 DAG（复用 UI-456 GET /lineage + listProjectWorkflowGraphs，节点点击打开 artifact）。唯一新依赖 @xyflow/react ^12.12.0 MIT（四问+用户裁决留痕 plan §4）。非范围：切片 C/D/E、编辑型 DAG、插件 viewer 运行时接线、通用编码工作台。 2026-10-01 用户裁决「按照计划有序推进」发令翻 active（P0-LAUNCH）；实现流水线=dynamic workflow（串行红绿+确定性门禁+独立评审），主代理终审后集成台账与提交，工作流内不提交；BLOCK-128（core/src 面）零触碰。",
       "phase": "P0-LAUNCH"
@@ -2472,11 +2472,10 @@
     {
       "id": "BLOCK-139-SELECTION-LOOP",
       "capability": "artifact-plane-selection-loop",
-      "path": "docs/block-139-selection-loop-plan.md",
+      "path": "docs/archive/work-packages/block-139-selection-loop-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-139-selection-loop",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-10.md",
       "registeredAt": "2026-10-03",
       "archivePolicy": "archive_when_superseded",
@@ -2485,7 +2484,8 @@
         "artifact-plane",
         "selection-loop",
         "composer-injection",
-        "mark-to-entity"
+        "mark-to-entity",
+        "archived"
       ],
       "domainTags": [
         "frontend"
@@ -2496,11 +2496,10 @@
     {
       "id": "BLOCK-140-ARTIFACT-PLANE-SPLIT",
       "capability": "artifact-plane-split",
-      "path": "docs/block-140-artifact-plane-split-plan.md",
+      "path": "docs/archive/work-packages/block-140-artifact-plane-split-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-140-artifact-plane-split",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-10.md",
       "registeredAt": "2026-10-05",
       "archivePolicy": "archive_when_superseded",
@@ -2510,18 +2509,18 @@
         "artifact-plane",
         "slice-c",
         "split-view",
-        "rider-r1"
+        "rider-r1",
+        "archived"
       ],
       "notes": "成果面切片 C（用户裁决「整下一个工作包」接受推荐切片 C+R-1）。P0 分屏骨架（钉住+主区切换）+R-1 空态切换器（自 BLOCK-138 台账迁入）+P1 lineage 节点钉住。零新依赖/后端零改动/不推翻 isSingleActiveMode。实现=dynamic workflow，主代理终审集成。 2026-10-05 收口 completed：P0 分屏+R-1 空态切换器+P1 节点钉住全链交付（契约 5/5+7/7+24 绿，RS 面 133+ 回归绿）；实机三断言全过+换眼复核 confirmed（698d10a9，P6 门 13/13 刷新）；UI-464 待用户过目翻 verified；hle-c5r skip 守卫环境感知扩展（主线裁决 B）；R-2 拖拽分隔条留后续。"
     },
     {
       "id": "BLOCK-141-RIDERS-CLEARING",
       "capability": "riders-clearing",
-      "path": "docs/block-141-riders-clearing-plan.md",
+      "path": "docs/archive/work-packages/block-141-riders-clearing-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-141-riders-clearing",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-10.md",
       "registeredAt": "2026-10-05",
       "archivePolicy": "archive_when_superseded",
@@ -2532,18 +2531,18 @@
         "r-2",
         "r-5",
         "r-6",
-        "block-128-addendum"
+        "block-128-addendum",
+        "archived"
       ],
       "notes": "清尾批（用户裁决「开启新的工作继续 搞完」）：R-2 bundle 体积基线机制+锚定 / R-5 D2 注入归属校验 / R-6 matrix idField 加固 / BLOCK-128-①取消终态竞窗分类修复+③ process_pid 核实。轻量批扩形（四项单验收边界：在册 riders/加映清零）。非范围=②墙面板跨后端（结构性）/BK-08/adopt 流 UI。实现=dynamic workflow 三并行实现员（文件面互斥），主代理终审集成。 2026-10-05 收口 completed：四项全闭环（契约红绿+五门+closeout 十一门 PASS）；集成 b21db4d6（P6 门 13/13 刷新）+R-2 真构建锚定 45 键。BLOCK-128-① closed、③ 已核实；②墙面板跨后端留结构性。"
     },
     {
       "id": "BLOCK-142-ARTIFACT-PLANE-RENDERERS",
       "capability": "artifact-plane-renderers",
-      "path": "docs/block-142-artifact-plane-renderers-plan.md",
+      "path": "docs/archive/work-packages/block-142-artifact-plane-renderers-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-142-artifact-plane-renderers",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/doc-index-2026-10.md",
       "registeredAt": "2026-10-05",
       "archivePolicy": "archive_when_superseded",
@@ -2555,18 +2554,18 @@
         "renderers",
         "markdown",
         "xlsx",
-        "pdf"
+        "pdf",
+        "archived"
       ],
       "notes": "成果面切片 E（用户裁决「开启新的工作继续 搞完」+依赖 AskUserQuestion「全批 md+xlsx+pdf（推荐）」）。P0=md/xlsx/pdf 三 viewer 注册（viewerRegistry 三条新规则+Shell renderPreview 接线）+react-markdown/remark-gfm/exceljs 三新依赖（四问留痕 plan §2；pdfjs-dist 零新增复用）。兼作切片 A 扩展性判据验收。非范围=xlsx 写回/raw HTML/selection 接线。实现=dynamic workflow，主代理终审集成。 2026-10-05 收口 completed：三 viewer 注册+实机走查三断言全过（fixture 三件套+换眼 confirmed）；六门绿（bundle 基线 46 键首用重锚）；集成 dbece735（P6 门 13/13 刷新）；环境事件=老化 dev profile pdfjs 悬挂（非代码缺陷，重启即愈）。"
     },
     {
       "id": "BLOCK-152-REFACTOR-CANDIDATES",
       "capability": "refactor-candidates",
-      "path": "docs/block-152-refactor-candidates-plan.md",
+      "path": "docs/archive/work-packages/block-152-refactor-candidates-plan.md",
       "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-152-refactor",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/README.md",
       "registeredAt": "2026-10-09",
       "archivePolicy": "archive_when_superseded",
@@ -2576,7 +2575,8 @@
         "refactor",
         "platform-map",
         "hunk-stage",
-        "tunnel-probe"
+        "tunnel-probe",
+        "archived"
       ],
       "notes": "重构候选批（平台映射三副本收敛/hunk 级后端 stage/隧道 publicUrl 自探活；用户「继续 按顺序都搞完」批量授权）。三轨并行红绿先行，工作流内不提交。 2026-10-09 当日收口 completed：三轨根修复+评审两轮 P1 修复（10 场临时仓亲验）+closeout 十一门 PASS（预算例外登记 expires 2026-11-30）；UI-471 in_progress 待实机；H 边缘 P2 三条归下波候选。"
     },

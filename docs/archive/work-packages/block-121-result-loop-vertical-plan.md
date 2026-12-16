@@ -4,7 +4,7 @@ goal: 用户在 dev Electron 对真实项目跑通一次插件分析——Studio
 acceptance:
   - block121-result-loop flow 20/20
   - block113 契约 run_tool 恒在场
-status: completed
+status: archived
 ---
 
 # BLOCK-121 — 开发态结果闭环垂直切片（Result Loop Vertical）

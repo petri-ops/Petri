@@ -7,7 +7,7 @@ acceptance:
   - 实机（dev Electron）：真实跨 Job 链（BIO-4 解冻后 bulk 主链）DAG 渲染 + 节点点击打开 artifact + 条带/DAG 形态切换，断言落 acceptance/block-138/
   - code-size 棘轮登记 @xyflow/react 增量 + knip 棘轮新导出登记
 reopen: 条带（LineageStrip）去留在 P1 实机后按体感裁决（D1）
-status: completed
+status: archived
 ---
 
 # BLOCK-138 — 成果面内核 + 血缘 DAG 画布（成果面系列首包）

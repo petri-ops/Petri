@@ -8,7 +8,7 @@ acceptance:
   - ③probe 结果进 tunnel status()（probeState/probedAt 字段）+ MobileSync 徽标消费（probe 失败时即使 ≥15min 也不宣称公网可用——从紧）；自签 CA 依赖既有 NODE_EXTRA_CA_CERTS 链路
   - 定向门禁 + closeout 十一门（集成提交后）
 reopen: src 侧薄实现合并（若本批证实 arch 允许则本波内做，不允许则维持锚守护形态）
-status: completed
+status: archived
 ---
 
 # BLOCK-152 重构候选批（审视序列第 7 波·内功）

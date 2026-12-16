@@ -6123,7 +6123,7 @@ BLOCK-22 PHASE 4 落地：acceptHunk / rejectHunk IPC 成功后派发 typed even
 
 ## UI-463: 选择回路 P0+P1——selectionBus 单选择真相 + composer 结构化注入 + mark-to-entity（BLOCK-139 切片 D）(2026-10-04 **verified**，用户真窗过目认可「可以了 继续下去」2026-10-05；实机三断言 S2/S3 全过+S1 抓真已修)
 
-- **来源**：BLOCK-139（plan=[`block-139-selection-loop-plan.md`](./block-139-selection-loop-plan.md)，切片 D 按方向文档 §3 勘正编号；用户发令「你看看呢 可以的 开冲」；实现=dynamic workflow dwfrun-aa9f95ff 串行红绿+world.run 门禁+独立评审，中途 provider 流超时停滞经用户授权停-恢复一次）。收 G0-RS §22.2 #1/#2/#3。
+- **来源**：BLOCK-139（plan=[`block-139-selection-loop-plan.md`](./archive/work-packages/block-139-selection-loop-plan.md)，切片 D 按方向文档 §3 勘正编号；用户发令「你看看呢 可以的 开冲」；实现=dynamic workflow dwfrun-aa9f95ff 串行红绿+world.run 门禁+独立评审，中途 provider 流超时停滞经用户授权停-恢复一次）。收 G0-RS §22.2 #1/#2/#3。
 - **交付**：①`selectionBus.ts`——单选择真相 store（`setSelectionBusArtifact` 换上下文即清选=防泄漏唯一执行点；`setSelectionBusSelection` 恒等 summarizeSelectionForAgent 投影；`useSelectionBus`=useSyncExternalStore；`petri:selection-bus` 事件注册表键）；②composer 注入——`useResultStudioEditContext.copilotActiveArtifact` 在 shell 未投影选择时读总线（compatibility 口径与既有链同宽，D2 单通道不另开）；③viewer 平迁——`ScientificInteractionViewer` 保持回调为主（持久化流不被绕过），总线为镜像读真相+可选模式；生产绑定执行点=`useArtifactInteractionSelection`（rebind 即 setSelectionBusArtifact+选择镜像）；④P1 mark-to-entity——总线出口携带 manifest.idField；⑤「继续分析」——prompt 携真实实体列表（≤12 样本+真实规模+selectionId 持久化通道如实注明，MAX_AGENT_SAMPLE_IDS 导出单一书写）。
 - **证据**：红门=3 契约测试文件先证红（exit 1）→7 测试文件 37 用例绿；定向回归 79 用例绿；quality:types 0；独立评审 2 P1（生产链未接总线/petri:copilot-ask 死负载+对 Agent 虚假声明）经修复员真修复（生产接线落 useArtifactInteractionSelection、死负载不引入+文案改如实）；touch 面 eslint 错误清零后 `--suppress-all` 基线刷新（6 处 render 期 ref 同步=新规则族 react-hooks/refs 边缘形态，代码内理由留痕，BK-06 先例）；test:changed=P6 绑定源门 accepted-red（BLOCK-107 先例，集成提交刷新转绿）。
 - **实机证据（2026-10-04 R1 走查 dwfrun-332b6002 + S1 修复，acceptance/block-139/）**：真实 deseq2 结果上——S2 ✓ confirmed（「继续分析→DEG 标准化」petri:copilot-ask 载荷逐字含实体清单「用户已选中 3 个 gene：Gene61、Gene73、Gene77…请优先基于所选实体执行分析」+selectionId）；S3 ✓ confirmed（selection-bus 总线态 entityType=gene/idField=gene/ids 三条，生产链 useArtifactInteractionSelection.ts:233-235）；S1 ✗→已修（**走查抓真**：D2 注入通道正常但 composer 可见通道自相矛盾——ResultAgentComposer 读到被弃 prop 通道透传的 stale「当前选择已过期，不会交给 Agent」；根因=useResultStudioEditContext 双通道合成把被弃 prop 的 compatibility 透传；修法=compatibility 跟随实际注入通道〔prop compatible 沿用/总线 fresh 即 null/双不可用如实透出〕，双通道合成契约测试 4/4 红→绿）；证据复核员换眼 S2/S3 confirmed+S1 refuted 有据（修复员无伪造）。
@@ -6134,7 +6134,7 @@ BLOCK-22 PHASE 4 落地：acceptHunk / rejectHunk IPC 成功后派发 typed even
 
 ## UI-464: 成果面切片 C——多 artifact 分屏（钉住副栏）+ R-1 空态切换器（BLOCK-140）(2026-10-05 **verified**，用户真窗过目认可「可以了 继续下去」；实机三断言全过经换眼复核)
 
-- **来源**：BLOCK-140（plan=[`block-140-artifact-plane-split-plan.md`](./block-140-artifact-plane-split-plan.md)，方向文档 §3 切片 C；用户裁决「整下一个工作包」接受推荐切片 C+R-1；R-1 自 BLOCK-138 台账迁入两账注记）。实现=dynamic workflow dwfrun-1dea4da6（串行红绿+world.run 门禁+实机走查+换眼复核），主代理终审集成 698d10a9。零新依赖/后端零改动。
+- **来源**：BLOCK-140（plan=[`block-140-artifact-plane-split-plan.md`](./archive/work-packages/block-140-artifact-plane-split-plan.md)，方向文档 §3 切片 C；用户裁决「整下一个工作包」接受推荐切片 C+R-1；R-1 自 BLOCK-138 台账迁入两账注记）。实现=dynamic workflow dwfrun-1dea4da6（串行红绿+world.run 门禁+实机走查+换眼复核），主代理终审集成 698d10a9。零新依赖/后端零改动。
 - **交付三件**：①**P0 分屏**——ArtifactPinPane（视图级快照渲染+解除钉住，40% 副栏）+「钉住」动作（ResultArtifactShell 更多操作菜单，捕获当前产物渲染载荷）+主区自由切换副栏保持+mode≠result 副栏自隐快照保留；②**R-1 空态切换器**——LineageViewSwitch 自取 fetchResultLineage（D3 判空与 builder 真值同源）：lineage null/chain<2/加载中/取数失败整组不渲染（observation key 防旧链闪现），有链回归不误伤；③**P1 lineage 节点钉住**——条带悬停小钮/画布右键→crossJobPinSnapshot 按既有打开链同源数据源一次取数构建快照（副栏零取数；失败静默诚实）。
 - **证据**：HK-01 红绿（P0 契约 5/5 组件不存在红→绿+RS 面 66 绿；R-1 7/7 含 3 既有不破+RS 面 84 绿；P1 24 绿+theme 4/4）；门禁五门（types 0/lint 0 error/code-size 22666 重打/knip 235/test:changed P6 绑定门 accepted-red→698d10a9 刷新 13/13）；**实机走查**（dwfrun-1dea4da6）：W1 双产物同屏（钉住 volcano.png 40% 副栏+主区切 classified_table.csv 副栏保持+解除恢复单栏）/W2 空态隐藏（无图 job 切换器整组不在场，对照 BLOCK-138 空态常驻缺陷）/W3 有链回归+跨 job 钉住（点击条带祖先节点→副栏 tj_mus4uxjq_s69m 快照）——三截图换眼复核全 confirmed。
 - **待验**：仅剩用户本人真窗过目翻 verified。拖拽分隔条/compare 差异计算升级=plan 非范围。
@@ -6143,7 +6143,7 @@ BLOCK-22 PHASE 4 落地：acceptHunk / rejectHunk IPC 成功后派发 typed even
 
 ## UI-465: 成果面切片 E——renderer 补课 md/xlsx/pdf 三 viewer 注册（BLOCK-142）(2026-10-05 **verified**，用户真窗过目认可「可以了 继续下去」；实机三断言全过经换眼复核)
 
-- **来源**：BLOCK-142（plan=[`block-142-artifact-plane-renderers-plan.md`](./block-142-artifact-plane-renderers-plan.md)，方向文档 §3 切片 E；用户裁决「开启新的工作继续 搞完」+ 依赖 AskUserQuestion 裁决「全批 md+xlsx+pdf（推荐）」；BLOCK-141 清尾后接棒）。实现=dynamic workflow dwfrun-c2cfc326 系（串行红绿+六门含 bundle 基线首用+实机走查+换眼复核），主代理终审集成 dbece735。
+- **来源**：BLOCK-142（plan=[`block-142-artifact-plane-renderers-plan.md`](./archive/work-packages/block-142-artifact-plane-renderers-plan.md)，方向文档 §3 切片 E；用户裁决「开启新的工作继续 搞完」+ 依赖 AskUserQuestion 裁决「全批 md+xlsx+pdf（推荐）」；BLOCK-141 清尾后接棒）。实现=dynamic workflow dwfrun-c2cfc326 系（串行红绿+六门含 bundle 基线首用+实机走查+换眼复核），主代理终审集成 dbece735。
 - **依赖裁决（四问留痕 plan §2）**：react-markdown ^9（替代自研/marked+dompurify：无 innerHTML 天然防 XSS）+ remark-gfm ^4（GFM 标准）+ exceljs ^4（替代 SheetJS npm 停更版：MIT 活跃）；pdfjs-dist 4.10.38 零新增复用；bundle 增量按 R-2 机制 --write 重锚（46 键，exceljs.min.js 248KB gz 在册）。
 - **交付三件**：①**md viewer**——新 adapter markdown（.md/.markdown 先于 text 规则）+ MarkdownResultViewer（ReactMarkdown+remarkGfm，默认禁 raw HTML）；②**xlsx viewer**——新 adapter spreadsheet（.xlsx/.xlsm 替换 binary 位）+ SpreadsheetResultViewer（exceljs 解析+多工作表 tab+行 200/列 50 有界+截断如实）；③**pdf viewer**——新 adapter pdf（.pdf 替换 binary 位先于 image）+ PdfResultViewer（pdfjs-dist 复用，canvas 出图）。viewerRegistry 三条规则带原位行号锚点注释；能力声明位定值（markdown/pdf canExport=true，spreadsheet selection 接线后续包占位）。
 - **证据**：HK-01 红绿（注册表契约 17 用例）；门禁六门（types 0/lint 0 error/code-size 22699 重打/knip 236/bundle-baseline 46 键绿——R-2 机制首用/test:changed P6 门 accepted-red→dbece735 刷新 13/13）；**实机走查**（fixture 三件套注入 job 产物目录——产物列表「manifest+磁盘扫描合并」机制实证新文件免 manifest 即被发现）：V1 md 富渲染（GFM 表格/任务列表）+XSS 探针三零（img/script/on* 全零，raw HTML 惰性文本不执行）/V2 xlsx 网格精确一致（概览 5 行+全量 215×55→200×50 截断逐字）+多工作表 tab/V3 pdf canvas 出图（648×838 非空白）——三截图换眼复核全 confirmed。
@@ -6202,14 +6202,14 @@ BLOCK-22 PHASE 4 落地：acceptHunk / rejectHunk IPC 成功后派发 typed even
 
 ## UI-468 加映: 徽标宣称叠加端到端探活证据——时长+probe 双判据（BLOCK-152 T）(2026-10-15 in_progress（BLOCK-184 代行批：徽标 live 在场+诚实态已证〔UI-468 本体翻 verified〕；端到端 probe 段无真实隧道环境，按 plan §6 分档挂起待环境）)；**RW-02 b 档对账 2026-10-30：触发条件=需真实数据/环境，如实保留 in_progress 不算失败（触发即补实机腿）**（条件：端到端 probe 段需真实隧道环境）
 
-- **来源**：BLOCK-152 重构候选批 T 轨（plan=[`block-152-refactor-candidates-plan.md`](./block-152-refactor-candidates-plan.md)）；即主条目「待验」行预留的「后端 publicUrl 周期自探活」，本批落地后端+前端消费两半。
+- **来源**：BLOCK-152 重构候选批 T 轨（plan=[`block-152-refactor-candidates-plan.md`](./archive/work-packages/block-152-refactor-candidates-plan.md)）；即主条目「待验」行预留的「后端 publicUrl 周期自探活」，本批落地后端+前端消费两半。
 - **交付**：后端 `tunnel.js`——connected 后每 60s 经公网门 GET `/api/mobile/status` 期待 401（会话门活=端到端通；redirect:manual 按反代误配 3xx=fail），probeState ok/fail/unknown + probedAt 入 status()；单计时器串行绝不叠加、unref 不吊 event loop、断连即作废证据、在途结论陈旧不回写。前端 `MobileSync.tsx`——`isTunnelPublicReady` 升级「时长+探活」双判据：probe fail 即使 ≥15min 也不宣称，降级「● 连接建立中 · 公网未确认」；probe ok/unknown/旧后端缺省维持 stateSinceTs 原判据（向后兼容，从紧不变）。
 - **证据**：`MobileSync.test.tsx` 8/8 → 12/12（probe fail 降级／ok+≥15min 宣称／ok+<15min 时长独立／probeState 缺省向后兼容四测）；隧道探活契约 `test/block152-tunnel-probe.test.mjs` 5 项（三态/调度不叠加/冷启动零探活/unref/断连作废）；门禁修复员会话实跑 `npm run test:changed` Node 腿 381 tests 0 fail（13 skipped 存量）+ 前端 MobileSync 12/12。
 - **待验**：dev Electron 实机走查（真窗徽标 probe fail 降级与翻转）+ 主代理终审集成提交 + closeout 台账五件回写归并。G0 开发期常态 · 不外推 packaged/Provider/GA。
 
 ## UI-471: 隧道徽标端到端自探活——probe 三态消费，probe 失败即使 ≥15min 也不宣称公网可用（BLOCK-152 T 轨）(2026-10-15 **cancelled（2026-11-05：真隧道/真公网门环境不可得——装第三方服务违反 BLOCK-349 计划 §3。何时可补=真隧道环境就位时观察断反代降级；徽标本体与 mock 三态已在案〔UI-468 verified〕）**（BLOCK-184 代行批：徽标 live 在场+诚实态已证〔UI-468 本体翻 verified〕）)；**RW-02 b 档对账 2026-10-30：触发条件=需真隧道/真公网门 probe 翻转——如实保留 in_progress 不算失败，触发即补实机腿**
 
-- **来源**：BLOCK-149 非范围留痕方向（468 深化）；plan=[`block-152-refactor-candidates-plan.md`](./block-152-refactor-candidates-plan.md)。
+- **来源**：BLOCK-149 非范围留痕方向（468 深化）；plan=[`block-152-refactor-candidates-plan.md`](./archive/work-packages/block-152-refactor-candidates-plan.md)。
 - **交付**：tunnel.js connected 态周期 probe publicUrl（60s/5s 超时/401=活，单计时器串行不叠加、unref 不进冷启动、断连即废证据）→ status() 增 probeState/probedAt；MobileSync 徽标消费从紧——公网可用=probe ok 且 ≥15min；probe fail 降级「连接建立中 · 公网未确认」；unknown 维持 149 判据（向后兼容）。
 - **证据**：红绿两轮——tunnel probe 0/5→5/5（mock 三态+调度不叠加）；MobileSync 1红（probe fail+17min 假宣称，正是本轨要杀的）→12/12；隧道族回归 14/14（block145 非阻塞契约保绿=probe 未进关键路径）。
 - **待验**：真隧道/真公网门的 probe 翻转实机观察（断反代验证降级）。

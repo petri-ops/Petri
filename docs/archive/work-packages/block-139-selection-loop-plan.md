@@ -7,7 +7,7 @@ acceptance:
   - 实机（dev Electron，收口阶段）：viewer 内选中 → composer 可见结构化上下文 → 继续分析携实体列表，断言落 acceptance/block-139/
   - 门禁：closeout 十一门（主代理集成时跑）；theme 契约测试随触碰面
 reopen: 切片 C 多 artifact 分屏与切片 E renderer 补课独立立项；D1 rider（空态切换器形态）仍属 BLOCK-138 台账，不在本包
-status: completed
+status: archived
 ---
 
 # BLOCK-139 — 选择回路（成果面切片 D）
