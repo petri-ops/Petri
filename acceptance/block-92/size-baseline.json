@@ -502,8 +502,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 742,
-      "bytes": 34517,
-      "sha256": "44f287a0ceec7d87049f1d9dd1f3e1d7485f4847c1dc960d841f24f52b664dbd"
+      "bytes": 34533,
+      "sha256": "1dee6d889cc856d213a669507bb058cf44a54c2992e753277b6f11400ab301a7"
     },
     {
       "path": "core/petri-server/helpers/methods-export.js",

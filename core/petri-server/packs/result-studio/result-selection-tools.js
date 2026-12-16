@@ -681,7 +681,7 @@ async function tool_result_selection_run(args, ctx, dependencies = {}) {
     );
   }
 
-  const runTool = dependencies.runTool || require('./learning').tool_run_tool;
+  const runTool = dependencies.runTool || require('../../agent-tools/learning').tool_run_tool;
   const resultStudioInputLineage = {
     deg_table: {
       lineageVersion: 1,
