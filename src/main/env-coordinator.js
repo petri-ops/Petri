@@ -299,6 +299,32 @@ function resolveLocalDataDir(appLike) {
   );
 }
 
+// 本地内核协议配置（默认云端执行后端）：<PETRI_LOCAL_DATA_DIR>/kernel-protocol.env（0600，gitignore 外）。
+// 只接受 PETRI_KERNEL_* / KERNEL_PROTOCOL_* 键；已有环境变量优先，不覆盖显式注入。
+function loadKernelProtocolEnvFile(userDataDir) {
+  const file = path.join(userDataDir, "kernel-protocol.env");
+  let raw;
+  try {
+    raw = fs.readFileSync(file, "utf8");
+  } catch {
+    return;
+  }
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eq = trimmed.indexOf("=");
+    if (eq <= 0) continue;
+    const key = trimmed.slice(0, eq).trim();
+    if (!/^(PETRI_KERNEL_[A-Z0-9_]+|KERNEL_PROTOCOL_[A-Z0-9_]+)$/.test(key)) continue;
+    let value = trimmed.slice(eq + 1).trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1);
+    }
+    if (Reflect.get(process.env, key) !== undefined && Reflect.get(process.env, key) !== "") continue;
+    Reflect.set(process.env, key, value);
+  }
+}
+
 function setupDesktopEnv(backendPorts) {
   process.env.PETRI_DESKTOP = "1";
   process.env.PETRI_SITE_DIR = resolveResource("build");
@@ -306,6 +332,7 @@ function setupDesktopEnv(backendPorts) {
   // 用户数据目录（先确定，resolveRuntime 要用）
   const userDataDir = resolveLocalDataDir(app);
   process.env.PETRI_LOCAL_DATA_DIR = userDataDir;
+  loadKernelProtocolEnvFile(userDataDir);
   process.env.PETRI_LOCAL_RESULTS_DIR = path.join(userDataDir, "results");
   process.env.PETRI_LOCAL_UPLOADS_DIR = path.join(userDataDir, "uploads");
   process.env.PETRI_TEMP_DIR = path.join(userDataDir, "tmp");

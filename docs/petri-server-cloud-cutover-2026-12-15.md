@@ -78,3 +78,9 @@ KERNEL_PROTOCOL_RECONNECT_DELAY_MS=80
 6. **范围红线**：0 新依赖、冻结 protocol v1 schema 未改、未发布/未建独立仓；未触碰并发 WIP 文档改动。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。
+
+## 6. 本地默认云端配置（2026-12-16）
+
+- 桌面端 `setupDesktopEnv` 启动时加载 `<PETRI_LOCAL_DATA_DIR>/kernel-protocol.env`（0600，位于数据目录、不进仓库）；只接受 `PETRI_KERNEL_*` / `KERNEL_PROTOCOL_*` 键，已有环境变量优先，不覆盖显式注入。
+- 当前本机已写入云端配置（`PETRI_KERNEL_EXECUTION_BACKEND=protocol` + 阿里云端点/TLS/SNI/CA/受限 token 文件），因此 `npm run dev` / 桌面启动默认走云端 protocol 后端；删除该文件或设 `PETRI_KERNEL_EXECUTION_BACKEND=local` 回退本地。
+- 范围不变：该开关作用于 `/api/kernel-protocol/*`；普通对话 agent 主路径仍走本地内核包（未整体替换为远端执行）。

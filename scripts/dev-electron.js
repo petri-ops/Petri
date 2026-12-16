@@ -479,6 +479,9 @@ async function main() {
       '--env',
       `PETRI_LOCAL_DATA_DIR=${electronLocalDataDir}`,
     ];
+    if (process.env.PETRI_KERNEL_EXECUTION_BACKEND) {
+      openArgs.push('--env', `PETRI_KERNEL_EXECUTION_BACKEND=${process.env.PETRI_KERNEL_EXECUTION_BACKEND}`);
+    }
     if (process.env.ELECTRON_DISABLE_SANDBOX) {
       openArgs.push('--env', `ELECTRON_DISABLE_SANDBOX=${process.env.ELECTRON_DISABLE_SANDBOX}`);
     }
