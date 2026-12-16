@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "kernel-repo-pin",
   "repo": "../petri-kernel",
-  "commit": "08118f0c78b47fc62d138e98102b7e70561b077a",
+  "commit": "3e31b1eb4586e5e96c945a3b97186bbaee4904d6",
   "tag": null,
   "symlink": "host/packages",
   "packages": {
