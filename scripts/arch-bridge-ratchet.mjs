@@ -15,9 +15,9 @@ const SKIP = new Set(['node_modules', 'dist', 'build', '.git']);
 
 // 动态 require 到 host/server（R5 实质违反，字面规则看不见）
 const TO_BACKEND = [
-  /require\(\s*resolveCore\(\s*['"]petri-server['"]/g,
-  /require\(\s*_resolveResource\(\s*['"]petri-server['"]/g,
-  /require\(\s*path\.join\([^)]*['"]petri-server['"]/g,
+  /require\(\s*resolveCore\(\s*['"]server['"]/g,
+  /require\(\s*_resolveResource\(\s*['"]host['"]\s*,\s*['"]server['"]/g,
+  /require\(\s*path\.join\([^)]*['"]server['"]/g,
 ];
 // core → src/main/env-coordinator 反向 require（R3 唯一登记桥）
 const TO_ENV_COORD = /require\(['"][^'"]*src\/main\/env-coordinator(?:\.js)?['"]\)/g;
