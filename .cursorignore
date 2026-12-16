@@ -1,6 +1,5 @@
 # Embedded core server dependencies (formerly vendor/petri-core submodule)
 host/server/node_modules/
-host/py-server/node_modules/
 host/**/node_modules/
 
 # Build outputs
