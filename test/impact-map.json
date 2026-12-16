@@ -1779,10 +1779,8 @@
       "patterns": [
         "acceptance/g0-living-foundation/**",
         "acceptance/g0-qualification/**",
-        "acceptance/harness-phase7/**",
         "acceptance/harness-plugin-prototype/**",
         "acceptance/harness-plugins/**",
-        "acceptance/harness-scientific-task/**",
         "acceptance/harness-observability/**",
         "acceptance/ui-034/**",
         "acceptance/ui-199/**",
@@ -2637,8 +2635,7 @@
         "frontend/src/components/copilot/copilotConversationsClient.ts",
         "frontend/src/components/copilot/copilotClient/agentTaskApi.ts",
         "frontend/src/components/workspace-panels/LeftPanel.tsx",
-        "frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx",
-        "acceptance/block-88/**"
+        "frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx"
       ],
       "tests": [],
       "frontendRelated": true,
@@ -5190,7 +5187,6 @@
         "frontend/src/lib/desktopBridge.ts",
         "frontend/src/lib/electron.d.ts",
         ".agents/skills/petri-dev-infra/dev-verify/flows/b264-evidence-live.cjs",
-        "acceptance/block-265/**",
         "frontend/src/components/copilot/RunStatsBar.tsx",
         "frontend/src/components/copilot/RunStatsBar.module.css",
         "frontend/src/components/copilot/RunStatsBar.test.tsx",
@@ -7521,7 +7517,6 @@
       "patterns": [
         "acceptance/ui-711-live/**",
         "acceptance/ui-712-working-status/**",
-        "acceptance/c56-user-manuscript/**",
         "acceptance/ui-visual-upgrade-2026-11-20/**",
         "acceptance/panoramic-remediation-2026-11-24/**",
         "acceptance/block512-local-sweep-2026-11-24/**",
