@@ -257,6 +257,70 @@ async function waitPageTarget(cdpPort, timeoutMs = 30000) {
   );
 }
 
+
+function spawnPackagedApp({ executable, electronDataDir, cdpPort, baseEnv, extraEnv = {} }) {
+  const state = { log: '', port: null, exited: false, exitCode: null, pid: null, cdpPort };
+  const env = { ...baseEnv, ...extraEnv };
+  delete env.ELECTRON_RUN_AS_NODE;
+  delete env.PETRI_TEST_INSTANCE;
+  const child = spawn(
+    executable,
+    ['--no-sandbox', `--user-data-dir=${electronDataDir}`, `--remote-debugging-port=${cdpPort}`],
+    { cwd: ROOT, detached: true, env, stdio: ['ignore', 'pipe', 'pipe'] },
+  );
+  state.pid = child.pid;
+  const append = (chunk) => {
+    state.log = `${state.log}${String(chunk)}`.slice(-262144);
+    const spawned = state.log.match(/petri-server spawned[^\n]*on :(\d+)/);
+    const attached = state.log.match(/already healthy at :(\d+)/);
+    if (spawned) state.port = Number(spawned[1]);
+    else if (attached) state.port = Number(attached[1]);
+  };
+  child.stdout.on('data', append);
+  child.stderr.on('data', append);
+  child.on('exit', (code) => {
+    state.exited = true;
+    state.exitCode = code;
+  });
+  return { child, state };
+}
+
+async function stopPackagedApp(app, { timeoutMs = 15000, signalGroup = true } = {}) {
+  const { child, state } = app;
+  if (!state.exited) {
+    try {
+      if (signalGroup) process.kill(-child.pid, 'SIGTERM');
+      else process.kill(child.pid, 'SIGTERM');
+    } catch {
+      /* already gone */
+    }
+  }
+  const deadline = Date.now() + timeoutMs;
+  while (!state.exited && Date.now() < deadline) await sleep(150);
+  if (!state.exited) {
+    try {
+      if (signalGroup) process.kill(-child.pid, 'SIGKILL');
+      else process.kill(child.pid, 'SIGKILL');
+    } catch {
+      /* already gone */
+    }
+  }
+  return state.exited;
+}
+
+async function waitAppHealthy(state, label, timeoutMs = 120000) {
+  return poll(
+    async () => {
+      if (state.exited) return { ok: false, error: `app_exited_${state.exitCode}` };
+      if (!state.port) return { ok: false, error: 'port_not_logged' };
+      const health = await fetchHealth(state.port);
+      if (!health || health.status !== 'ok' || health.db_ok !== true) return { ok: false, health };
+      return { ok: true, health };
+    },
+    { timeoutMs, label, intervalMs: 400 },
+  );
+}
+
 async function main() {
   const contents = path.join(APP_PATH, 'Contents');
   const executable = path.join(contents, 'MacOS', 'Petri');
@@ -353,8 +417,10 @@ async function main() {
   );
   const append = (chunk) => {
     state.log = `${state.log}${String(chunk)}`.slice(-262144);
-    const m = state.log.match(/petri-server spawned[^\n]*on :(\d+)/);
-    if (m) state.port = Number(m[1]);
+    const spawned = state.log.match(/petri-server spawned[^\n]*on :(\d+)/);
+    const attached = state.log.match(/already healthy at :(\d+)/);
+    if (spawned) state.port = Number(spawned[1]);
+    else if (attached) state.port = Number(attached[1]);
   };
   child.stdout.on('data', append);
   child.stderr.on('data', append);
@@ -554,6 +620,134 @@ async function main() {
   }
 
   const healthAfterStop = state.port ? await fetchHealth(state.port, 800) : null;
+
+  // ── P6 detach → attach 实机链路 ─────────────────────────────
+  if (ok) {
+    let appB = null;
+    let appC = null;
+    let detachedPid = null;
+    let detachedPort = null;
+    let cleanupDone = false;
+    try {
+      mark('detach-attach-phase');
+      const baseEnv = {
+        ...process.env,
+        NODE_ENV: 'production',
+        PETRI_LOCAL_DATA_DIR: dataDir,
+        PETRI_RUNTIME_STORE_ROOT: storeRoot,
+        PETRI_RUNTIME_ROOT: slotInfo['0.0.7'].slotDir,
+      };
+      // 1) 壳 B 以 detach 模式启动并优雅退出：server 不被排水/杀，继续持有在途
+      appB = spawnPackagedApp({
+        executable,
+        electronDataDir,
+        cdpPort: await freePort(),
+        baseEnv,
+        extraEnv: { PETRI_DETACH_SERVER_ON_QUIT: '1' },
+      });
+      await waitAppHealthy(appB.state, 'detach_boot');
+      const healthB = await fetchHealth(appB.state.port);
+      detachedPid = healthB.pid;
+      detachedPort = appB.state.port;
+      // 等壳完成 main() 后半段（setupRuntimeHotswap 写 runtime-state）再退出
+      await poll(
+        async () => {
+          try {
+            const st = JSON.parse(fs.readFileSync(path.join(storeRoot, 'runtime-state.json'), 'utf8'));
+            return { ok: st.pid === detachedPid && st.version === '0.0.7' && st.minShellVersion === '0.0.7', st };
+          } catch (e) {
+            return { ok: false, error: e && e.message };
+          }
+        },
+        { timeoutMs: 30000, label: 'runtime_state_written', intervalMs: 250 },
+      );
+      await stopPackagedApp(appB, { signalGroup: false });
+      assert.equal(appB.state.exited, true, 'detach shell should exit');
+      await poll(
+        async () => {
+          const health = await fetchHealth(appB.state.port);
+          return { ok: Boolean(health && health.status === 'ok' && health.pid === detachedPid), health };
+        },
+        { timeoutMs: 15000, label: 'detached_server_alive', intervalMs: 300 },
+      );
+      const detachState = JSON.parse(fs.readFileSync(path.join(storeRoot, 'runtime-state.json'), 'utf8'));
+      assert.equal(detachState.pid, detachedPid, 'runtime-state.pid should equal detached server pid');
+      assert.equal(detachState.version, '0.0.7', 'runtime-state.version should be active slot version');
+      assert.equal(detachState.minShellVersion, '0.0.7', 'runtime-state.minShellVersion should come from manifest');
+      assert.equal(detachState.dataDir, dataDir, 'runtime-state.dataDir should match sandbox dataDir');
+      steps.push({
+        step: 'detach_on_quit',
+        ok: true,
+        shellPid: appB.state.pid,
+        shellExited: appB.state.exited,
+        serverPid: detachedPid,
+        serverAliveAfterShellExit: true,
+        runtimeState: detachState,
+      });
+
+      // 2) 新壳 C 启动：读 runtime-state + 身份探活 → attach 既有进程，不 spawn 新后端
+      appC = spawnPackagedApp({
+        executable,
+        electronDataDir,
+        cdpPort: await freePort(),
+        baseEnv,
+      });
+      await waitAppHealthy(appC.state, 'attach_boot');
+      const healthC = await fetchHealth(appC.state.port);
+      assert.equal(healthC.pid, detachedPid, 'new shell should attach existing server pid');
+      assert.match(appC.state.log, /attaching, no spawn/, 'new shell log should record attach (no spawn)');
+      const targetC = await waitPageTarget(appC.state.cdpPort);
+      steps.push({
+        step: 'attach_on_restart',
+        ok: true,
+        shellPid: appC.state.pid,
+        serverPid: healthC.pid,
+        sameServerPid: healthC.pid === detachedPid,
+        attachedWithoutSpawn: /attaching, no spawn/.test(appC.state.log),
+        pageUrl: targetC.target.url,
+      });
+      await stopPackagedApp(appC, { signalGroup: true });
+
+      // 3) 清理被 attach 的独立 server（显式排水端点，带本机 token）
+      const tokenFile = path.join(dataDir, 'local-request-token');
+      const token = fs.existsSync(tokenFile) ? fs.readFileSync(tokenFile, 'utf8').trim() : '';
+      await fetch(`http://127.0.0.1:${detachedPort}/api/_internal/shutdown`, {
+        method: 'POST',
+        headers: token ? { 'x-petri-local-request-token': token } : {},
+        signal: AbortSignal.timeout(3000),
+      }).catch(() => {});
+      await poll(
+        async () => ({ ok: (await fetchHealth(detachedPort, 600)) === null }),
+        { timeoutMs: 15000, label: 'detached_server_stopped', intervalMs: 300 },
+      );
+      cleanupDone = true;
+      steps.push({ step: 'detached_server_cleanup', ok: true, serverPid: detachedPid, backendStopped: true });
+    } catch (e) {
+      ok = false;
+      failure = e && e.stack ? e.stack : String(e);
+    } finally {
+      if (appC && !appC.state.exited) await stopPackagedApp(appC, { signalGroup: true });
+      if (appB && !appB.state.exited) await stopPackagedApp(appB, { signalGroup: false });
+      if (!cleanupDone && detachedPid && detachedPort) {
+        try {
+          const tokenFile = path.join(dataDir, 'local-request-token');
+          const token = fs.existsSync(tokenFile) ? fs.readFileSync(tokenFile, 'utf8').trim() : '';
+          await fetch(`http://127.0.0.1:${detachedPort}/api/_internal/shutdown`, {
+            method: 'POST',
+            headers: token ? { 'x-petri-local-request-token': token } : {},
+            signal: AbortSignal.timeout(3000),
+          });
+        } catch {
+          /* cleanup best-effort */
+        }
+        await poll(
+          async () => ({ ok: !pidAlive(detachedPid) }),
+          { timeoutMs: 10000, label: 'cleanup_detached_server', intervalMs: 250 },
+        ).catch(() => {});
+      }
+    }
+  }
+
   const evidence = {
     kind: 'runtime-hotswap-packaged-drill',
     at: new Date().toISOString(),

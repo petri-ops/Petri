@@ -574,12 +574,17 @@ async function main() {
   // BLOCK-457 P3 — 主实例传入身份探活与数据根：selectBackendPorts 判定 3001 在场
   // 者是否同源后端（attachExisting），main.js 据此 attach 而非 spawn。
   const { resolveLocalDataDir } = require("./main/env-coordinator");
+  const runtimeDetach = require("./main/runtime-detach");
+  const runtimeStoreRoot = process.env.PETRI_RUNTIME_STORE_ROOT || require("path").join(app.getPath("userData"), "runtimes");
   const backendPorts = IS_TEST_INSTANCE
     ? { r: Number(process.env.R_SERVER_PORT) || 3001, renderer: null }
     : await selectBackendPorts({
         reserveAvailablePort,
         isDevMode,
         ownDataDir: resolveLocalDataDir(app),
+        runtimeState: runtimeDetach.readRuntimeState(runtimeDetach.runtimeStatePath(runtimeStoreRoot)),
+        shellVersion: app.getVersion(),
+        pidAlive: (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } },
       });
   // BLOCK-9.1 PHASE 3: setupDesktopEnv moved to src/main/env-coordinator.js
   const { setupDesktopEnv } = require("./main/env-coordinator");

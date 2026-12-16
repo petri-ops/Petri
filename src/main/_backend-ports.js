@@ -9,6 +9,7 @@
 // ============================================================
 
 const { decideBackendOwnership, probeBackendIdentity } = require('./backend-ownership');
+const { evaluateAttach } = require('./runtime-detach');
 
 /**
  * Reserve localhost ports for all backend roles.
@@ -27,17 +28,38 @@ const { decideBackendOwnership, probeBackendIdentity } = require('./backend-owne
  * @param {string}   [deps.ownDataDir]        — 本实例数据根（attach 判据；未设=永不 attach）
  * @returns {Promise<{r:number, renderer:number|null, attachExisting:boolean}>}
  */
-async function selectBackendPorts({ reserveAvailablePort, isDevMode, probeIdentity, ownDataDir } = {}) {
+async function selectBackendPorts({
+  reserveAvailablePort,
+  isDevMode,
+  probeIdentity,
+  ownDataDir,
+  runtimeState,
+  shellVersion,
+  pidAlive,
+} = {}) {
   const probe = probeIdentity || probeBackendIdentity;
   const r = await reserveAvailablePort(3001);
   if (r !== 3001) {
     const identity = await probe(3001);
     if (decideBackendOwnership({ identity, ownDataDir }) === 'attach') {
-      console.warn(`[desktop] port 3001 occupied by our petri-server (dataDir match) — attaching, no spawn`);
-      const renderer = isDevMode ? null : await reserveAvailablePort(3002);
-      return { r: 3001, renderer, attachExisting: true };
+      // RUNTIME-HOTSWAP P6：detach 状态在场时追加版本矩阵/进程判据（runtime-detach
+      // evaluateAttach）；状态缺席（升级前旧壳）保持 BLOCK-457 dataDir 同源判据。
+      let verdict = { attach: true, reason: 'ok' };
+      if (runtimeState) {
+        const alive = Number.isInteger(runtimeState.pid)
+          ? (typeof pidAlive === 'function' ? pidAlive(runtimeState.pid) : identity?.pid === runtimeState.pid)
+          : true;
+        verdict = evaluateAttach({ state: runtimeState, ownDataDir, pidAlive: alive, shellVersion });
+      }
+      if (verdict.attach) {
+        console.warn(`[desktop] port 3001 occupied by our petri-server (dataDir match) — attaching, no spawn`);
+        const renderer = isDevMode ? null : await reserveAvailablePort(3002);
+        return { r: 3001, renderer, attachExisting: true, attachReason: verdict.reason };
+      }
+      console.warn(`[desktop] port 3001 occupied by our petri-server but attach refused (${verdict.reason}) — spawning separate backend`);
+    } else {
+      console.warn(`[desktop] port 3001 occupied; petri-server will use ${r}`);
     }
-    console.warn(`[desktop] port 3001 occupied; petri-server will use ${r}`);
   }
   const renderer = isDevMode ? null : await reserveAvailablePort(3002);
   if (renderer && renderer !== 3002) console.warn(`[desktop] port 3002 occupied; using ${renderer} for renderer`);

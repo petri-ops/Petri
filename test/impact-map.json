@@ -9432,7 +9432,8 @@
         "test/runtime-detach.test.mjs",
         "docs/runtime-hotswap-plan-2026-12-16.md",
         "acceptance/runtime-hotswap-2026-12-16/**",
-        "scripts/runtime-hotswap-packaged-drill.mjs"
+        "scripts/runtime-hotswap-packaged-drill.mjs",
+        "test/runtime-attach.test.mjs"
       ],
       "tests": [
         "test/runtime-slots.test.mjs",
@@ -9443,7 +9444,8 @@
         "test/runtime-snapshot.test.mjs",
         "test/runtime-feed.test.mjs",
         "test/runtime-detach.test.mjs",
-        "test/block409-l5-structure.test.mjs"
+        "test/block409-l5-structure.test.mjs",
+        "test/runtime-attach.test.mjs"
       ],
       "commands": [
         "docs-check"

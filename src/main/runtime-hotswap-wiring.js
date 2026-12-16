@@ -9,6 +9,7 @@ const path = require("path");
 const { resolveCore, NODE_BIN } = require("./core-utils");
 const { createSlotController } = require("./runtime-slot-controller");
 const { createProbeRunner, createBackendBridge } = require("./runtime-backend-bridge");
+const slots = require("./runtime-slots");
 
 /** 壳侧协议契约摘要：bundled kernel-sdk-ts/protocol.js 内容 sha256。 */
 function computeProtocolDigest() {
@@ -39,18 +40,42 @@ function setupRuntimeHotswap({ getMainWindow, appInstance } = {}) {
   });
   const probeSlot = createProbeRunner({ nodeBin: NODE_BIN, env: process.env });
 
+  // P6 — runtime-state.json：detach 后新壳 attach 判据（pid 存活 + dataDir 同源 +
+  // 壳版本 ≥ 活动槽 minShellVersion）。启动与每次切换成功后各写一次。
+  const writeRuntimeStateNow = () => {
+    try {
+      const { runtimeStatePath, writeRuntimeState } = require("./runtime-detach");
+      const current = slots.readCurrent(storeRoot);
+      let minShellVersion = null;
+      if (current) {
+        try {
+          const manifest = JSON.parse(
+            fs.readFileSync(path.join(slots.runtimePaths(storeRoot).slots, current.version, "runtime.manifest.json"), "utf8"),
+          );
+          minShellVersion = manifest.minShellVersion || null;
+        } catch {
+          minShellVersion = null;
+        }
+      }
+      const proc = typeof rServerSupervisor.getProcess === "function" ? rServerSupervisor.getProcess() : null;
+      writeRuntimeState(runtimeStatePath(storeRoot), {
+        shellVersion: targetApp.getVersion(),
+        version: current ? current.version : null,
+        minShellVersion,
+        pid: proc && Number.isInteger(proc.pid) ? proc.pid : null,
+        port,
+        dataDir: process.env.PETRI_LOCAL_DATA_DIR || null,
+        slot: process.env.PETRI_RUNTIME_ROOT || null,
+        updatedAt: new Date().toISOString(),
+      });
+    } catch {
+      /* 状态文件 best-effort */
+    }
+  };
+
   const notify = (evt) => {
     try {
-      if (evt && evt.type === "switched") {
-        const { runtimeStatePath, writeRuntimeState } = require("./runtime-detach");
-        writeRuntimeState(runtimeStatePath(storeRoot), {
-          shellVersion: targetApp.getVersion(),
-          port,
-          dataDir: process.env.PETRI_LOCAL_DATA_DIR || null,
-          slot: process.env.PETRI_RUNTIME_ROOT || null,
-          updatedAt: new Date().toISOString(),
-        });
-      }
+      if (evt && evt.type === "switched") writeRuntimeStateNow();
       const win = typeof getMainWindow === "function" ? getMainWindow() : null;
       if (!win || !win.webContents || win.webContents.isDestroyed()) return;
       win.webContents.send(CHANNELS.hotswap.event, evt);
@@ -82,18 +107,7 @@ function setupRuntimeHotswap({ getMainWindow, appInstance } = {}) {
     },
   });
   setupHotSwapIpc({ controller });
-  try {
-    const { runtimeStatePath, writeRuntimeState } = require("./runtime-detach");
-    writeRuntimeState(runtimeStatePath(storeRoot), {
-      shellVersion: targetApp.getVersion(),
-      port,
-      dataDir: process.env.PETRI_LOCAL_DATA_DIR || null,
-      slot: process.env.PETRI_RUNTIME_ROOT || null,
-      updatedAt: new Date().toISOString(),
-    });
-  } catch {
-    /* 状态文件 best-effort */
-  }
+  writeRuntimeStateNow();
   return controller;
 }
 

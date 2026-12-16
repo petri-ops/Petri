@@ -314,20 +314,20 @@
       "sha256": "7eb113a81e874574acc35e5a9e0a71b651e7f94eb611a00db66c842036c1362f"
     },
     {
+      "path": "src/main.js",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 1037,
+      "bytes": 54027,
+      "sha256": "000aae0f6753f0b6393d0fed5fd864af92ee24c4b2420c321df17b7aafb34a9e"
+    },
+    {
       "path": "frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1033,
       "bytes": 48507,
       "sha256": "958dbe933f0eb9a4c746bb3d3df82866c003fb50e1cb209e90d21bbdb093814c"
-    },
-    {
-      "path": "src/main.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1032,
-      "bytes": 53600,
-      "sha256": "322b8412dcbf08e81a76e50b0fd7d2a326e2e5e152e5e6eb3928d48743bc30b9"
     },
     {
       "path": "frontend/src/components/copilot/ToolActivityList.tsx",
@@ -546,7 +546,7 @@
       "sha256": "9ac3df46113dfa508a80a5250534a6130f41926d0cb4e467b574897b726ba77f"
     }
   ],
-  "total": 66037,
+  "total": 66042,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1646,6 +1646,19 @@
       "to": {
         "lines": 1032,
         "bytes": 53600
+      }
+    },
+    {
+      "path": "src/main.js",
+      "reason": "RUNTIME-HOTSWAP P6 壳启动读取 runtime-state 并传入 attach 版本判据",
+      "date": "2026-12-16",
+      "from": {
+        "lines": 1032,
+        "bytes": 53600
+      },
+      "to": {
+        "lines": 1037,
+        "bytes": 53972
       }
     }
   ]
