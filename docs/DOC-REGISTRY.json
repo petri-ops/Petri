@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 393,
-    "lastUpdated": "2026-12-15",
-    "managedMarkdown": 375
+    "documentCount": 247,
+    "lastUpdated": "2026-12-16",
+    "managedMarkdown": 246
   },
   "documents": [
     {
@@ -94,68 +94,6 @@
       ],
       "registeredAt": "2026-12-15",
       "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。 2026-12-15 EVAL-1 已收口（代码 638902c8f）；REL-1 等后续包未启动。 2026-12-15 REL-1 已收口（代码 2640854e2）；后续包未启动。 2026-12-15 TOOL-1 已收口（代码 64390fbcd）；TOOL-2 已收口（代码 207039367）；ORCH-1 已收口（代码 e193aeebf）；ORCH-2 已收口（代码 e7eeb55d8）；PKG-1 已收口（代码 ccfc818ec + CI run 49540280098）；SEC-1/HA-1/PROTO-2 等后续包未启动。"
-    },
-    {
-      "id": "PETRI-REDUNDANCY-INVENTORY-2026-12-15",
-      "path": "docs/petri-redundancy-inventory-2026-12-15.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "petri-redundancy-inventory",
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "redundancy",
-        "inventory",
-        "cleanup",
-        "governance"
-      ],
-      "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 只读冗余盘点：删/并/留清单（重复实现、待退役适配、旧迁移/持久化、未用依赖/导出、过期文档/元数据、skills、并发 WIP/未跟踪临时文件、worktree 卫生）；仅文档，不删除/不修改产品代码，清理待用户确认。"
-    },
-    {
-      "id": "BLOCK-492-FULL-WORK-EXECUTION-PROMPT",
-      "path": "docs/block492-full-work-execution-prompt.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block492-full-work-execution-prompt",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "ACTIVE",
-      "touchSurface": [
-        "docs/block492-full-work-execution-prompt.md",
-        "docs/block492-full-work-execution-plan.md"
-      ],
-      "tags": [
-        "PLAN",
-        "PROMPT",
-        "G0"
-      ],
-      "registeredAt": "2026-11-18",
-      "notes": "2026-11-18 落档（BLOCK-492 配套无人值守执行提示词）。§2 自包含正文复制即用；按 plan 波次 W1 基础设施清偿→W2 已裁决实现票准备（不落地产品实现）→W3 候选池评审。预置裁决 R1–R4 + 两条绝对红线（观感不代签/C 类保护停止）+ 工程教训（含 PowerShell 下 Jev 显式 $env）。用户动作=post-h9 D5/Polyfork 授权/C-47 方向/W2 各票发令/候选启动。G0 开发期常态 · 不外推 packaged/Provider/GA."
-    },
-    {
-      "id": "BLOCK-492",
-      "path": "docs/block492-full-work-execution-plan.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block492-full-work-execution-plan",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "PLANNED",
-      "touchSurface": [
-        "docs/block492-full-work-execution-plan.md",
-        "docs/block492-full-work-execution-prompt.md"
-      ],
-      "tags": [
-        "PLAN",
-        "GOVERNANCE",
-        "G0"
-      ],
-      "registeredAt": "2026-11-18",
-      "notes": "2026-11-18 落档（用户发令「全面核对与审查…提取全部可执行任务…生成提示词交由其他 agent 全量执行」）。盘点所有欠缺与待完善（实现票/既有红/候选池/3D 域/母纲余项），按波次分组：W1 基础设施清偿（零产品代码）→W2 已裁决实现票（P4-05b/v2a/v2b 逐票发令）→W3 候选池转正评审（不启动实现）→人工区 W4 观感签字/W5 裁决与资产处置（统一殿后）。明确排除 G1+ 与观感代签；3D 蓝图 §10 裁决漂移如实登记。零产品代码；六件套回写 + docs:check（仅 post-h9 既有红）+ commit/push。G0 开发期常态 · 不外推 packaged/Provider/GA."
     },
     {
       "id": "BLOCK-491",
@@ -295,58 +233,6 @@
       "notes": "2026-11-18 立项+收口（用户发令「开始 C-55-VIDEO-P0」+ 裁决「TTS 默认开/外部素材允许/尽可能做好」）。VideoProjectSpec + compose_video 通用合成窄口（复用 ffmpeg 6.1.1/TTS，零新依赖）+ 真实 3 镜头短视频成片（旁白/烧录字幕/讲稿/来源/QA/manifest 全链 sha256+血缘）+ ffprobe 独立解码验证（h264/1280x720/24fps/aac/21.9s exit=0）。HK-01 14/14（缺席红+6类篡改负测）、注册契约 39/39、QA machine_pass、subtitles_burned=true、CJK 无豆腐块。TTS 仅视频窄口授权开启不翻转全局 speech-config；外部素材须 provenance。观感成片终审 pending_human_eye 零代签。有意增长=TOOL_DEFS 117→118（compose_video）+ model-surface/code-size/surface-matrix/K-24 truth 同步对账；probe-live.mjs 定性动态入口入 knip 保留面。既有红 docs:check/test:changed 3 缺口/lint:ledger test 域既有漂移(本包贡献0)/EAR/perf/post-h9 6 红如实归属非本包文件面。证据=acceptance/block482-c55-video-p0/。"
     },
     {
-      "id": "BLOCK-481",
-      "path": "docs/block481-c52-p5-reference-board-review-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block481-c52-p5-reference-board-review",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "CLOSED",
-      "touchSurface": [
-        "docs/block481-c52-p5-reference-board-review-plan.md",
-        "scripts/c52-reference-board-review.mjs",
-        "test/c52-reference-board-review.test.mjs",
-        "resources/design-context/reference-board-review.json",
-        "resources/design-context/manifest.json",
-        "acceptance/block481-c52-p5-reference-board-review/"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "C-52",
-        "G0"
-      ],
-      "registeredAt": "2026-11-18",
-      "notes": "2026-11-18 立项+收口（用户发令「开始 C-52-P5」；发令边界逐字=P5）。范围=静态扫描器 + reference-board-review.json 模型可读契约（六组读数：inspirationBoard/structuredDesignMd/moduleObservation/reviewMaterialOnly/licenseProvenance/boundaries）+ 消费测试 + manifest 同步；Pinterest 灵感画板/Refero DESIGN.md 结构化/CTA-Footer 模块级观察/仅评审素材不进产品。HK-01 红→绿 11/11（缺席红+四类篡改负测）、--check PASS、C-52 P2–P5+C-53 P0–P7 Node 112/112 零回归、theme-token 19/19、manifest sha 一致；零 UI 写面/观感代签/新依赖/不抄品牌资产/不照搬营销 CTA-Footer；C-52 余项收官包（P2–P5 全阶段收官）。既有红 docs:check（post-h9 未跟踪蓝图）/ test:changed（block464/470/477 evidence.json 未映射）如实归属。观感 UI-706/707/709/710 保持 in_progress 零代签。证据=acceptance/block481-c52-p5-reference-board-review/。"
-    },
-    {
-      "id": "BLOCK-480",
-      "path": "docs/block480-c52-p4-21st-snippet-library-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block480-c52-p4-21st-snippet-library",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "CLOSED",
-      "touchSurface": [
-        "docs/block480-c52-p4-21st-snippet-library-plan.md",
-        "scripts/c52-21st-snippet-library.mjs",
-        "test/c52-21st-snippet-library.test.mjs",
-        "resources/design-context/21st-snippet-library.json",
-        "resources/design-context/manifest.json",
-        "acceptance/block480-c52-p4-21st-snippet-library/"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "C-52",
-        "G0"
-      ],
-      "registeredAt": "2026-11-18",
-      "notes": "2026-11-18 立项+收口（用户发令「开始 C-52-P4」；发令边界逐字=P4）。范围=静态扫描器 + 21st-snippet-library.json 模型可读契约（六组读数：snippetInventory/licenseAudit/referenceOnly/styleDriftGuard/dependencyBloatGuard/boundaries）+ 消费测试 + manifest 同步；逐组件查许可、仅参考不搬、防风格漂移、防依赖膨胀。HK-01 红→绿 11/11（缺席红+篡改负测）、--check PASS、C-52 P2/P3/P4+C-53 P0–P7 Node 101/101 零回归、theme-token 19/19、manifest sha 一致、output:judge fit 3.36 PASS；零 UI 写面/观感代签/新依赖/不抄品牌资产。closeout 本包自身门全绿、既有红 docs:check（post-h9 未跟踪蓝图）如实归属。观感 UI-706/707/709/710 保持 in_progress 零代签；C-52 P5 候选未启动。证据=acceptance/block480-c52-p4-21st-snippet-library/。"
-    },
-    {
       "id": "BLOCK-479",
       "path": "docs/block479-c52-p3-react-bits-motion-plan.md",
       "kind": "work-package",
@@ -427,80 +313,6 @@
         "G0"
       ],
       "notes": "2026-11-17 立项（用户裁决「我希望根治 应该避免多重启动 后续测试有一个唯一入口即可」）：dev 后端单一所有权根治——server.js 拆薄 bootstrap 端口绑定前置（绑不上 exit 77 零 DB 副作用，僵尸 boot 不再触达启动清扫）+ supervisor noRetryExitCodes + BLOCK-414 端口号复用升级为身份探活 attach（health 增 instanceId/pid/dataDir，同源 attach / 异源 fallback spawn）+ wrapper（npm run dev）删自起后端与迁移子进程（main.js 唯一 spawner，packaged 同链）。唯一测试入口=start-test-instance.sh 不变。回归定位=BLOCK-414（2026-11-11）把 §76.1 随机端口脑裂升级为确定性 EADDRINUSE 30s 循环（实机当日 749 boot/734 崩溃/4 任务误杀）。sweep 实例归属判据登记 backlog 不在本包。"
-    },
-    {
-      "id": "E2E-PROMPT",
-      "path": "docs/E2E-PROMPT.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "e2e-prompt",
-      "entrypoint": "docs/next-steps-roadmap.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "prompt",
-        "e2e",
-        "automation",
-        "self-contained"
-      ],
-      "notes": "可独立驱动全流程的端到端自动执行提示词（2026-11-17）：自包含、预置 D1-D8 裁决免人工介入、W1-W9 逐步指令、全局纪律、收尾与结束条件。复制给新 Agent 即可端到端推完全部工作。",
-      "registeredAt": "2026-11-17"
-    },
-    {
-      "id": "E2E-EXECUTION-PLAN-2026-11-17",
-      "path": "docs/e2e-execution-plan-2026-11-17.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "e2e-execution-plan-2026-11-17",
-      "entrypoint": "docs/next-steps-roadmap.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "execution-plan",
-        "e2e",
-        "automation",
-        "block-454",
-        "settings-ia"
-      ],
-      "notes": "端到端自动执行方案（2026-11-17）：把统一蓝图 W1-W10 细化为可执行任务卡。已确认建议整合清单 C1-C9 + 自动化前置硬门 + D1-D8 预置裁决（无人值守关键）+ W1-W9 逐项步骤/交付物/依赖/门禁/验收 + 异常失败处理统一契约 + 整体完成语义 + 完整交付成果清单。配套 E2E-PROMPT.md 为可直接复制驱动全流程的自包含提示词。",
-      "registeredAt": "2026-11-17"
-    },
-    {
-      "id": "PRODUCT-FRONTIER-MINIMAL-DESIGN",
-      "path": "docs/product-function-frontier-and-minimal-design.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "product-function-frontier-and-minimal-design",
-      "entrypoint": "docs/next-work-blueprint-2026-11-16.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "product-design",
-        "function-frontier",
-        "minimalism",
-        "evaluation"
-      ],
-      "notes": "产品功能全景与极简设计评估·深度版（2026-11-16，用户「重新梳理尽可能发挥能力」）：以代码事实为底重建（115 内置工具/9 provider/CommandPalette 等极简组件已在）。三层能力全景=核心 agent(永不缩水)/放大器/护城河(本地主权·审计·治理·证据自证)；四类现状诊断=A可见/B不可见/C占位/D真缺，B类是「功能齐全但简陋」主因；三层信息架构极简系统(目标→产物→审计，渐进披露+单一入口+主动呈现)。聚焦建议 R1 显化率入宪法/R2 三层架构为 W7 验收/R3 命令面板单一入口。待认可融入蓝图。",
-      "registeredAt": "2026-11-16"
-    },
-    {
-      "id": "AGENT-EXPERIENCE-PRINCIPLES",
-      "path": "docs/agent-experience-design-principles.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "agent-experience-design-principles",
-      "entrypoint": "docs/next-work-blueprint-2026-11-16.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "design-principles",
-        "agent-experience",
-        "autonomy",
-        "governance",
-        "G0"
-      ],
-      "notes": "Agent 能力体验设计原则确认版（2026-11-16，用户 5 条+补充约束）：P1 体验优先/P2 自主范围/accessMode 四档/P3 自动化信息获取/P4 方案择优/P5 人工介入最小化——逐条确认+细化，加 P1-a 证据不可省/P2-a 权限只认 UI 档位禁文本推断/P3-a-b-c 来源诚实本地主权/P4-a-b 可追溯可覆盖/P5-a-b-c 护栏偏好记忆可接管 + 横向 X1-X5。核心裁决：对标借形不改魂，人工介入最小化不得吃掉治理透明/动态审批/全链可审计。指导 W2/W3/W7。",
-      "registeredAt": "2026-11-16"
     },
     {
       "id": "NEXT-WORK-BLUEPRINT-2026-11-16",
@@ -622,24 +434,6 @@
         "ui-ledger"
       ],
       "notes": "交接 E 类 22 条人眼项诚实分层（11 verified/2 cancelled/9 in_progress，其中 3 条可过目）+ 可操作过目指引；Agent 给判断建议不代签，签字槽保持 pending_human_eye。",
-      "registeredAt": "2026-11-16"
-    },
-    {
-      "id": "U-E-RECON-2026-11-16",
-      "capability": "u-e-decision-materials-reconciliation-2026-11-16",
-      "path": "docs/u-e-decision-materials-reconciliation-2026-11-16.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "decision-material",
-        "u-class",
-        "e-class",
-        "governance",
-        "handoff-queue-3"
-      ],
-      "notes": "交接执行队列③：U 类 7 项逐项核对（2 项已有材料指针 / 5 项补六段决策材料）+ E 类人眼路线核对；全批 pending_user_ruling / pending_human_eye、不代答不改默认、零产品代码。",
       "registeredAt": "2026-11-16"
     },
     {
@@ -930,25 +724,6 @@
       "notes": "补腿批第一刀 completed（2026-11-11）：L-31 续——独立 COUNT 退役（窗口列 COUNT(*) OVER 在页查询内算绝对偏移，rowid 语义保持=fork 同 ts 安全；20 页滚动 COUNT 调用数 1→0 蓝图口径）+ export 流式分块（keyset rowid> 500 行/块增量写，组合原语抽取单源保持）。红 2→4/4；同套绿 35/35；批跑 422/424（P6=W、BLOCK-87 flake 单跑绿）。零新增依赖。G0 开发期常态 · 不外推 packaged/Provider/GA。"
     },
     {
-      "id": "BLOCK-411",
-      "capability": "block-411-post-k7-l7-final-closeout",
-      "path": "docs/block-411-post-k7-l7-final-closeout-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-411-post-k7-l7-final-closeout",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "COMPLETED",
-      "tags": [
-        "post-k7",
-        "l7",
-        "closeout",
-        "evidence"
-      ],
-      "notes": "第五轮 L7 总收口 completed（2026-11-11）：L7-1 90 条逐件终态 gap-ledger（93 条目含 3 边界批，零 in_progress：done 64/done-partial 19/pending_user_ruling 2/retain-with-reason 5/pending_human_eye 1/external-blocked 2）/L7-3 closeout:full fail-fast 三连（20/21 门 PASS 0 SKIP，唯一未绿 ui:audit:check=CSS WIP W 归属；逐门权威取样 20 门全 PASS 含 EAR 45% 达标、perf 5/5、契约 186）/L7-4 十一维第六列复评 11 升 0 平 0 降（逐维归因+锚点）/L7-5 真实任务与人眼如实终态带补腿。卫生门抓真控制字节修复（d8339818）。零新增依赖。证据=acceptance/post-k7-2026-11-10/l7/。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
       "id": "BLOCK-410",
       "capability": "block-410-post-k7-l6-experience-accessibility",
       "path": "docs/block-410-post-k7-l6-experience-accessibility-plan.md",
@@ -1100,22 +875,6 @@
       "notes": "第五轮全量深度审计与 L0–L7 优化蓝图（HEAD f9873243）：七路只读源码实证 + 十九门当次取样，90 条逐项发现（P1 24 / P2 51 / Minor 15），十一维复核，阶段目标/优先级/验收标准，U/E/V/W 边界与证据协议。planned 多包程序文档，不占单包串行槽位；各 L 阶段发令时各自注册 work-package。零产品代码改动、零触碰用户资产与在制 WIP。G0 开发期常态 · 不外推 packaged/Provider/GA。"
     },
     {
-      "id": "POST-K7-EXECUTION-PROMPT-2026-11-10",
-      "capability": "post-k7-execution-prompt-2026-11-10",
-      "path": "docs/post-k7-execution-prompt-2026-11-10.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "entrypoint": "docs/post-k7-full-audit-and-blueprint-2026-11-10.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "next-stage",
-        "execution-prompt",
-        "preauthorized-work"
-      ],
-      "notes": "第五轮 L0–L7 自包含执行提示词：输入与恢复顺序、预授权边界、十条硬红线、八步固定循环、逐阶段任务与出口判据、U/E/V/W 合规解法、委派规则、完成定义与禁止事项。与蓝图发现 ID 逐字对应；不新建第二套规范。"
-    },
-    {
       "id": "POST-H9-2026-11-10-FINAL-REPORT",
       "capability": "post-h9-2026-11-10-final-report",
       "path": "docs/post-h9-2026-11-10-final-report.md",
@@ -1183,23 +942,6 @@
       "notes": "用户 2026-11-10 预授权连续工作「按 post-h9-optimization-blueprint-2026-11-10.md 从 K0 到 K7 全部推完」→ K6 安全与边界纵深。PiP 四项安全基线红绿先行（加名单必红→补 sandbox/webSecurity 转绿 3/3）/ 窗口名单覆盖门 / ADMISSION·FK·IPC U 类一页材料不代答 / 14 契约全绿 G0 开发期常态 · 不外推 packaged/Provider/GA。 【收口】PiP 四项基线红绿先行（红 1 fail→绿 3/3）/ 窗口名单覆盖门 + 5 漏配负测 / ADMISSION·FK·IPC U 类一页材料不代答 / 14 契约全绿 / 32 条缺口仅 K-30 留 K7 / closeout 全绿"
     },
     {
-      "id": "POST-H9-K6-DECISION-MATERIAL",
-      "capability": "post-h9-k6-decision-material",
-      "path": "docs/post-h9-k6-decision-material.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "entrypoint": "docs/block-402-post-h9-k6-security-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "post-h9",
-        "decision-material",
-        "user-ruling",
-        "security"
-      ],
-      "notes": "K6 U 类：ADMISSION 默认档 / FK 全量切换 / 统一 IPC 参数 schema / 空 catch 扫描根 / dev 双后端归属的现状·候选·风险·推荐·证据·补腿条件。未裁决前不生效，既有裁决不回退。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
       "id": "BLOCK-401",
       "capability": "block-401-post-h9-k5-perf-evidence",
       "path": "docs/block-401-post-h9-k5-perf-evidence-plan.md",
@@ -1223,23 +965,6 @@
         "k5"
       ],
       "notes": "用户 2026-11-10 预授权连续工作「按 post-h9-optimization-blueprint-2026-11-10.md 从 K0 到 K7 全部推完」→ K5 性能与证据门禁化。严格证据元数据门（本程序 33 份 JSON 全合规+8 字段负测）/ DOM 阈值纯函数门植 2 万必红 / 三矩阵同源与 165 通道账本 / EAR 分子分母如实报 / perf 默认写盘冲突出 U 类材料不擅改 / 22 契约全绿 G0 开发期常态 · 不外推 packaged/Provider/GA。 【收口】严格证据元数据门 38 份零例外+11 负测 / DOM 阈值纯函数门植 2 万必红 / 三矩阵·165 通道·EAR 机械对账 / 显式 perf 5/5 证据 / EAR 44.1% 分子真实增长未达 45% 如实标注 / perf 默认写盘冲突 U 类材料不擅改 / 22 契约全绿"
-    },
-    {
-      "id": "POST-H9-K5-DECISION-MATERIAL",
-      "capability": "post-h9-k5-decision-material",
-      "path": "docs/post-h9-k5-decision-material.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "entrypoint": "docs/block-401-post-h9-k5-perf-evidence-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "post-h9",
-        "decision-material",
-        "perf",
-        "external-blocked"
-      ],
-      "notes": "K5 U 类（perf 默认写盘与干净树纪律冲突）与 V/L 边界（T7 自然长任务/DOM 真量测/冷启动 ×5/请求体占比）的现状/候选/风险/推荐/证据/补腿条件。未裁决前不生效。G0 开发期常态 · 不外推 packaged/Provider/GA。"
     },
     {
       "id": "BLOCK-400",
@@ -1267,23 +992,6 @@
       "notes": "用户 2026-11-10 预授权连续工作「按 post-h9-optimization-blueprint-2026-11-10.md 从 K0 到 K7 全部推完」→ K4 架构去补丁与单源收编。源码扫描契约只减不增棘轮门（4 文件冻结+负测）/ 插件源解析面单源防回退（装配面两处如实标注）/ 三树版本只读对账检出 typescript 漂移 / H10 8 证据 tracked 校准 120→90 / W5b 五刀 U 类材料 / 19 契约全绿 G0 开发期常态 · 不外推 packaged/Provider/GA。 【收口】源码扫描只减不增棘轮门（4 文件冻结+3 负测）/ 插件源解析面单源防回退装配面两处如实标注 / typescript 漂移只读检出 U 类材料 / H10 8 证据 tracked + 120→90 校准 / W5b 六刀补腿条件 / 19 契约全绿 / closeout 全绿"
     },
     {
-      "id": "POST-H9-K4-DECISION-MATERIAL",
-      "capability": "post-h9-k4-decision-material",
-      "path": "docs/post-h9-k4-decision-material.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "entrypoint": "docs/block-400-post-h9-k4-architecture-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "post-h9",
-        "decision-material",
-        "user-ruling",
-        "w5b"
-      ],
-      "notes": "K4 U 类版本策略裁决与 W5b 五刀结构性重构切片的现状/候选/风险/推荐/证据/补腿条件。未裁决未发令前不生效。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
       "id": "BLOCK-399",
       "capability": "block-399-post-h9-k3-experience",
       "path": "docs/block-399-post-h9-k3-experience-plan.md",
@@ -1309,23 +1017,6 @@
       "notes": "用户 2026-11-10 预授权连续工作「按 post-h9-optimization-blueprint-2026-11-10.md 从 K0 到 K7 全部推完」→ K3 用户可感知体验收官。四事件投影反向契约 22/22 / 内联样式债棘轮门（55 颜色+5 zIndex 冻结，新增即红）/ B-11 布局防回退 / debt 35 机械分诊人眼项不冒 verified / E·L 一页材料 / UI 台账同批回写且 debt 棘轮零改动 G0 开发期常态 · 不外推 packaged/Provider/GA。 【收口】四事件反向契约 22/22 / 内联样式债棘轮门 5 文件 60 字面量冻结 / B-11 布局防回退 / debt 35 分诊 22 人眼保持 pending_human_eye / E·L 一页材料 / UI 台账同批回写棘轮零改动 / lint 红门删死导入根修（3db14806）后 closeout 19 门全绿"
     },
     {
-      "id": "POST-H9-K3-DECISION-MATERIAL",
-      "capability": "post-h9-k3-decision-material",
-      "path": "docs/post-h9-k3-decision-material.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "entrypoint": "docs/block-399-post-h9-k3-experience-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "post-h9",
-        "decision-material",
-        "human-eye",
-        "live-probe"
-      ],
-      "notes": "K3 E/L 边界材料：人眼路线未签字、SSE 断线注入三态 flow 缺席、颜色/布局/focus trap 独立切片补腿条件。未签字前不生效，Agent 不代答。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
       "id": "BLOCK-398",
       "capability": "block-398-post-h9-k2-data-plane",
       "path": "docs/block-398-post-h9-k2-data-plane-plan.md",
@@ -1349,22 +1040,6 @@
         "k2"
       ],
       "notes": "用户 2026-11-10 预授权连续工作「按 post-h9-optimization-blueprint-2026-11-10.md 从 K0 到 K7 全部推完」→ K2 服务端数据面与规模化。红绿先行 12 项 5 红→15/15 绿 / 具名上限常量收编 10 文件 15 行 / 会话列表 additive hasMore+nextCursor（>100 条 HTTP 行为 3/3）/ 复合索引查询计划命中+rowid 负测 / 拆后既有四套 18/18 / W5b 五刀挂起带补腿条件 G0 开发期常态 · 不外推 packaged/Provider/GA。 【收口】红绿先行 5 红→15 绿 / 拆前 HEAD 快照 18/18 + 拆后 18/18 同套绿 / >100 会话 HTTP 行为 3/3 / 具名上限常量 10 文件 15 行 / 复合索引查询计划命中+rowid 负测 / W5b 五刀挂起带补腿条件 / closeout PASS"
-    },
-    {
-      "id": "POST-H9-K1-DECISION-MATERIAL",
-      "capability": "post-h9-k1-decision-material",
-      "path": "docs/post-h9-k1-decision-material.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "entrypoint": "docs/block-397-post-h9-k1-agent-mainline-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "post-h9",
-        "decision-material",
-        "user-ruling"
-      ],
-      "notes": "K1 U 类决策材料：MCP 桌面计量语义（K-08）与 tools_only/IDE accessMode 档位（K-09）的现状/候选/风险/推荐/证据/补腿条件。未裁决前不生效，Agent 不代答；证据类=decision-material，不得冒充行为测试或实机证据。G0 开发期常态 · 不外推 packaged/Provider/GA。"
     },
     {
       "id": "BLOCK-397",
@@ -1621,101 +1296,6 @@
       "notes": "H1 两个 U 类裁决点的一页决策材料（执行准入默认档 / SQLite 外键全量切换）：现状、候选、风险、推荐、复跑证据。未裁决前维持 observe 与 FK=OFF。"
     },
     {
-      "id": "BLOCK-387",
-      "capability": "block-387-post-s7-h2-failure-semantics",
-      "path": "docs/block-387-post-s7-h2-failure-semantics-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-387-post-s7-h2-failure-semantics",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "COMPLETED",
-      "tags": [
-        "post-s7",
-        "h2",
-        "error-semantics",
-        "observability"
-      ],
-      "notes": "post-S7 蓝图 H2 承载包 completed：原因码 25→42（execution/input 两类新增）+ 生产面 reasonCode 全覆盖门 / 静默 catch 棘轮门（100 文件 403 处冻结 + 负测，入 closeout 第 6 门）/ onEvent 空回调改具名占位 / toast 有界历史回看（去重·上限 50·可清空）/ viewer 降级 status 语义。四事件前端投影与 SSE 横幅挂起归 H3。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "BLOCK-388",
-      "capability": "block-388-post-s7-h3-experience-closeout",
-      "path": "docs/block-388-post-s7-h3-experience-closeout-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-388-post-s7-h3-experience-closeout",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "COMPLETED",
-      "tags": [
-        "post-s7",
-        "h3",
-        "a11y",
-        "ui-ledger"
-      ],
-      "notes": "post-S7 蓝图 H3 承载包 completed（可机械验证子集）：台账状态否定语境修正（不标 verified 不再计 verified）+ 债棘轮改分桶+总债双守 / 分屏 handle ARIA separator→slider（值域+valuetext+键盘断言）。DOM 预算 / 树 roving tabindex / 布局单源 / 颜色 token / 32 条 debt 终态化 = 实机量测后才能动，逐项挂起并带量测方案。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "BLOCK-389",
-      "capability": "block-389-post-s7-h4-single-source",
-      "path": "docs/block-389-post-s7-h4-single-source-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-389-post-s7-h4-single-source",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "COMPLETED",
-      "tags": [
-        "post-s7",
-        "h4",
-        "single-source",
-        "maintainability"
-      ],
-      "notes": "post-S7 蓝图 H4 承载包 completed（可机械验证子集）：schema/契约版本单一登记处（六处字面量收编，intent 域保持独立）/ DB 路径解析单源（branch-db 委托 resolveDbPath 认 PETRI_DB_PATH）。大拆片（W5b 一切片一会话）/插件源三处/环与依赖/源码扫描契约=结构性重构，逐项挂起并写补腿条件。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "BLOCK-390",
-      "capability": "block-390-post-s7-h5-perf-scale",
-      "path": "docs/block-390-post-s7-h5-perf-scale-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-390-post-s7-h5-perf-scale",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "COMPLETED",
-      "tags": [
-        "post-s7",
-        "h5",
-        "performance",
-        "evidence"
-      ],
-      "notes": "post-S7 蓝图 H5 承载包（证据面）completed：quality:perf 支持 PETRI_PERF_EVIDENCE 落机器可读证据（sourceCommit/platform/command/每轮 rows）；当次 5/5 全绿证据在册；负测 10/10 未削弱；三矩阵同源链复核。五段分解/DOM 门/帧率/请求体占比/自然长任务=需实机取数，逐项挂起并写取数步骤。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "BLOCK-391",
-      "capability": "block-391-post-s7-h6-governance-ledger",
-      "path": "docs/block-391-post-s7-h6-governance-ledger-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-391-post-s7-h6-governance-ledger",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "COMPLETED",
-      "tags": [
-        "post-s7",
-        "h6",
-        "governance",
-        "ledger"
-      ],
-      "notes": "post-S7 蓝图 H6 承载包 completed：AUDIT-LOG 10933B 超长行按搬移不改写迁档（迁后最长 2695B）/ 根级与 coverage lastUpdated 单写入者同批写 + 分叉校验与负测 / canonical 对账复核无回弹 / 交接协议六批执行。B-29 历史证据元数据回填与 roll-index 入 closeout 挂起（改写历史证据=伪造，只对新产出强制）。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
       "id": "BLOCK-392",
       "capability": "block-392-post-s7-h7-final-report",
       "path": "docs/block-392-post-s7-h7-final-report.md",
@@ -1811,22 +1391,6 @@
       "notes": "H7 人眼验收路线：步骤/输入/每步预期/证据留存点 + 签名区。覆盖 UI-702（通知历史/降级语义）、分屏键盘与读屏、32 条 debt 人眼子集、长内容三态。Agent 不代答，签名区为空则保持 pending_human_eye。"
     },
     {
-      "id": "PETRI-DESKTOP-HOLISTIC-EVALUATION-2026-11-06",
-      "capability": "holistic-evaluation-2026-11-06",
-      "path": "docs/Petri-Desktop-Holistic-Evaluation-2026-11-06.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "next-stage",
-        "ui-ux",
-        "workflow"
-      ],
-      "notes": "十一维度全量评估；含当前门禁、源码证据、发现台账、评分与证据边界；机器摘要在 acceptance/evaluation-2026-11-06/。"
-    },
-    {
       "id": "BLOCK-66-RUNTIME-DECUPLE",
       "path": "docs/block-66-runtime-decouple-plan.md",
       "kind": "work-package",
@@ -1863,38 +1427,6 @@
       "truthDomain": "agent-concurrency-design",
       "entrypoint": "docs/doc-index-2026-08.md",
       "archivePolicy": "retain_stable_path"
-    },
-    {
-      "id": "AGENT-HANDOFF-PROMPT",
-      "path": "docs/archive/checkpoints/agent-handoff-prompt.md",
-      "kind": "reference",
-      "status": "archived",
-      "canonical": false,
-      "archivePolicy": "archive_after_completion"
-    },
-    {
-      "id": "AGENT-INTERACTION-EVAL-20260814",
-      "path": "docs/planning/agent-interaction-evaluation.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "agent-interaction-evaluation",
-      "entrypoint": "docs/DOC-REGISTRY.json",
-      "archivePolicy": "retain_stable_path",
-      "title": "Agent interaction evaluation — AI Agent 交互评估（5cafe0a）",
-      "owner": "agent",
-      "registeredAt": "2026-08-16",
-      "linkedCommits": [
-        "5cafe0a"
-      ],
-      "notes": "从仓库根迁移到 docs/planning/；修复 managedRoots=['docs'] 登记违反。",
-      "tags": [
-        "agent",
-        "interaction",
-        "evaluation",
-        "5cafe0a",
-        "relocated-from-root"
-      ]
     },
     {
       "id": "AGENT-WORKBENCH",
@@ -1965,170 +1497,6 @@
       "archivePolicy": "never_archive"
     },
     {
-      "id": "AUDIT-PROJECT-WIDE-2026-07",
-      "path": "docs/project-wide-audit-2026-07.md",
-      "kind": "audit",
-      "status": "reference",
-      "canonical": false,
-      "archivePolicy": "retain_stable_path"
-    },
-    {
-      "id": "BLOCK-10-ARCHITECTURE",
-      "path": "docs/block-10-architecture-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "agent-harness-architecture-refactor",
-      "entrypoint": "docs/doc-index-2026-08.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-10-architecture",
-        "work-package",
-        "completed",
-        "G0"
-      ],
-      "notes": "BLOCK-10-ARCHITECTURE 工作包全部完成（2026-08-18 PHASE 4 closeout）。12 主范围全部落地（A-001/2/3/5/7/8/9/10 + PR-012 + E-019 full + A-006 部分）；5 commits PHASE 2（result-studio/harness/ai-agent 各子域拆分）；2 commits PHASE 3（agent-runner 拆分 + configure/act-tools）；7 关联候选不外推（observability-work-package / rserver-http-debt-pack / type-drift-pack 等）。详见 docs/block-10-architecture-closeout.md。",
-      "registeredAt": "2026-08-18",
-      "completedAt": "2026-08-18",
-      "phasesCompleted": [
-        "0",
-        "1.1",
-        "1.2",
-        "2.0",
-        "2.1a",
-        "2.1b",
-        "2.2a",
-        "2.2b",
-        "3.0",
-        "3.1",
-        "3.2"
-      ],
-      "linkedCommits": [
-        "cf70c85",
-        "a4f8bcb",
-        "48e19e2",
-        "427cf07",
-        "e832e2d",
-        "101dcfc",
-        "cd287f5",
-        "d620aa3",
-        "9bfa01e",
-        "5f6c2de",
-        "3635e7e",
-        "3fc712a"
-      ]
-    },
-    {
-      "id": "BLOCK-10-ARCHITECTURE-PHASE3-AGENT-RUNNER-MAPPING",
-      "path": "docs/block-10-arch-ph3-agent-runner-mapping.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "agent-harness-architecture-refactor",
-      "entrypoint": "docs/block-10-architecture-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "owner": "block-10-architecture",
-      "notes": "PHASE 3 调研报告：agent-runner.js 1799 行分析 + A-001 3 子模块拆分方案（loop-orchestrator + conversation-adapter + 主文件 facade）+ A-003 configure 注入 shared-backend 方案 + A-008 解环方案（act-tools 循环解环）+ A-006 部分（_pendingActAcks 到 SQLite 候选）。被 block-10-architecture-plan.md PHASE 3 / 9 引用。",
-      "registeredAt": "2026-08-18",
-      "tags": [
-        "block-10-architecture",
-        "phase-3",
-        "research-report",
-        "G0"
-      ]
-    },
-    {
-      "id": "BLOCK-10-ARCHITECTURE-PHASE0-FIX-ORDER",
-      "path": "docs/block-10-arch-ph0-fix-order.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "agent-harness-architecture-refactor",
-      "entrypoint": "docs/block-10-architecture-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-10-architecture",
-        "phase-0",
-        "research-report",
-        "G0"
-      ],
-      "notes": "BLOCK-10-ARCHITECTURE PHASE 0 修复顺序 DAG + commit 拆分（7 commit 主收口 + 2-3 commit closeout）+ PHASE 划分 + 关键路径 + 可并行 ID。被 block-10-architecture-plan.md §4 / §5 引用作为 PHASE 0 commit 拆分依据。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-10-ARCHITECTURE-PHASE0-RISKS",
-      "path": "docs/block-10-arch-ph0-risks.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "agent-harness-architecture-refactor",
-      "entrypoint": "docs/block-10-architecture-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-10-architecture",
-        "phase-0",
-        "research-report",
-        "G0"
-      ],
-      "notes": "BLOCK-10-ARCHITECTURE PHASE 0 风险登记表：19 项风险矩阵 / 跨包冲突（BLOCK-3/4/5/9/9.1/9.2/10 边界）/ 性能 / 兼容性（preload.js / electron.d.ts / desktopBridge.ts 不动）/ r-server 大文件拆分特别风险 / G1+ 不外推清单。被 block-10-architecture-plan.md §7 引用作为 PHASE 0 风险登记依据。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-10-ARCHITECTURE-PHASE0-SURVEY",
-      "path": "docs/block-10-arch-ph0-survey.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "agent-harness-architecture-refactor",
-      "entrypoint": "docs/block-10-architecture-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-10-architecture",
-        "phase-0",
-        "research-report",
-        "G0"
-      ],
-      "notes": "BLOCK-10-ARCHITECTURE PHASE 0 调研报告：19 项修复单元详细清单 + 同根组合（BLOCK-10 partial 重叠 A-007 / E-019 full / PR-012）+ 跨包边界 + 阶段归属（12 主范围 + 7 关联候选）+ 工作量估算。被 block-10-architecture-plan.md §2 / §3 / §4 引用作为 PHASE 0 修复基线。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-10-ARCHITECTURE-PHASE0-TEST-MATRIX",
-      "path": "docs/block-10-arch-ph0-test-matrix.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "agent-harness-architecture-refactor",
-      "entrypoint": "docs/block-10-architecture-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-10-architecture",
-        "phase-0",
-        "research-report",
-        "G0"
-      ],
-      "notes": "BLOCK-10-ARCHITECTURE PHASE 0 测试覆盖矩阵：现有测试 / 19 项测试需求 / 新测试文件建议（11 files / 50+ tests）/ 验证门限。被 block-10-architecture-plan.md §6 引用作为 PHASE 0 测试需求基线。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-10-ARCHITECTURE-PHASE2-ROUTES-MAPPING",
-      "path": "docs/block-10-arch-ph2-routes-mapping.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "agent-harness-architecture-refactor",
-      "archivePolicy": "retain_stable_path",
-      "owner": "block-10-architecture",
-      "notes": "PHASE 2 调研报告（v0.2 升级新增）：49 端点完整清单（result-studio 27 + harness 19 + ai-agent 3）+ 22 子模块 + 6 `_helpers/` 拆分范式 + 5 commit 拆分建议（2.1a facade / 2.1b 9 子域 / 2.2a / 2.2b 8 子域 / 2.2c 5 子文件）+ 0 循环依赖 + 3 红旗。被 block-10-architecture-plan.md §PHASE 2 / §8.8 引用作为 PHASE 2 commit 拆分依据。",
-      "entrypoint": "docs/block-10-architecture-plan.md",
-      "tags": [
-        "block-10-architecture",
-        "phase-2",
-        "research-report",
-        "G0"
-      ],
-      "registeredAt": "2026-08-18"
-    },
-    {
       "id": "BLOCK-10-AUDIT-CLOSEOUT",
       "path": "docs/code-audit-closeout-plan.md",
       "kind": "work-package",
@@ -2158,111 +1526,6 @@
       ]
     },
     {
-      "id": "BLOCK-10-PHASE0-FIX-ORDER",
-      "path": "docs/block-10-ph0-fix-order.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "agent-harness-audit-closeout",
-      "entrypoint": "docs/code-audit-closeout-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-10",
-        "phase-0",
-        "research-report",
-        "G0"
-      ],
-      "notes": "PHASE 0 修复顺序 DAG + commit 拆分 + PHASE 划分 + 关键路径 + 可并行 ID。被 code-audit-closeout-plan.md §4 / §14 引用作为 PHASE 0 commit 拆分依据。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-10-PHASE0-RISKS",
-      "path": "docs/block-10-ph0-risks.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "agent-harness-audit-closeout",
-      "entrypoint": "docs/code-audit-closeout-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-10",
-        "phase-0",
-        "research-report",
-        "G0"
-      ],
-      "notes": "PHASE 0 风险登记表：风险矩阵 / 跨包冲突 / 性能 / 安全 / 兼容性 / 不外推 G1+。被 code-audit-closeout-plan.md §6 / §14 引用作为 PHASE 0 风险登记依据。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-10-PHASE0-SURVEY",
-      "path": "docs/block-10-ph0-survey.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "agent-harness-audit-closeout",
-      "entrypoint": "docs/code-audit-closeout-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-10",
-        "phase-0",
-        "research-report",
-        "G0"
-      ],
-      "notes": "PHASE 0 调研报告：25 项修复单元详细清单 / 同根组合 / 跨包边界 / 阶段归属 / 工作量估算 / 修复顺序建议。被 code-audit-closeout-plan.md §1-§3 / §10 / §14 引用作为 PHASE 0 修复基线。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-10-PHASE0-TEST-MATRIX",
-      "path": "docs/block-10-ph0-test-matrix.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "agent-harness-audit-closeout",
-      "entrypoint": "docs/code-audit-closeout-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-10",
-        "phase-0",
-        "research-report",
-        "G0"
-      ],
-      "notes": "PHASE 0 测试覆盖矩阵：现有测试 / 25 项测试需求 / 新测试文件建议 / 验证门限。被 code-audit-closeout-plan.md §5 引用作为 PHASE 0 测试需求基线。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-10-PHASE-0-SCOPE-ASSESSMENT",
-      "path": "docs/block-10-phase-0-scope-assessment.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "block-10-phase-0-scope-assessment",
-      "entrypoint": "docs/block-10-phase-0-scope-assessment.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-10",
-        "phase-0",
-        "scope-assessment",
-        "G0"
-      ],
-      "notes": "BLOCK-10 PHASE 0 范围评估（worker 委派产物，2026-08-18）。评估结果：仓库内 BLOCK-10 = BLOCK-10-AUDIT-CLOSEOUT + BLOCK-10-ARCHITECTURE 双包，均 status=completed，无未启动 PHASE 0；用户裁决前不启动新 BLOCK-10 work。包含 §1 BLOCK-10 识别 / §2 当前证据 / §3 与其他 Block 关系 / §4 PHASE 1 范围草案（选项 A 推荐 + 选项 B 不推荐）/ §5 G0 阶段纪律合规检查 / §6 待用户裁决 5 项。不外推 packaged/Provider/GA/qualificationEligible。"
-    },
-    {
-      "id": "BLOCK-2-UI-157-REVIEW-CLOSEOUT",
-      "path": "docs/block-2-ui-157-review-closeout.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block-2-ui-157-review-closeout",
-      "archivePolicy": "retain_stable_path",
-      "linkedCommits": [
-        "2d81377",
-        "0be5483",
-        "7e010a4",
-        "5c98ca8"
-      ],
-      "entrypoint": "docs/doc-index-2026-08.md"
-    },
-    {
       "id": "BLOCK-3-IPC-BRIDGE-HARDENING",
       "path": "docs/block-3-ipc-bridge-hardening-plan.md",
       "kind": "work-package",
@@ -2280,83 +1543,6 @@
       ]
     },
     {
-      "id": "BLOCK-9-MEGA-FILE-REFACTOR",
-      "path": "docs/block-9-mega-file-refactor-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-9-mega-file-refactor",
-      "entrypoint": "docs/doc-index-2026-08.md",
-      "archivePolicy": "retain_stable_path",
-      "linkedCommits": [
-        "d87a0f8",
-        "e78567c",
-        "1c14f49",
-        "c1e2bd5"
-      ],
-      "qualificationEligible": false,
-      "cancelledReason": null
-    },
-    {
-      "id": "BLOCK-9.1-MAIN-JS-SPLIT",
-      "path": "docs/block-9-1-main-js-split-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-9-1-main-js-split",
-      "entrypoint": "docs/doc-index-2026-08.md",
-      "archivePolicy": "retain_stable_path",
-      "linkedCommits": [
-        "fa8353a",
-        "f63185b",
-        "2d94732",
-        "aed7498",
-        "2493587"
-      ]
-    },
-    {
-      "id": "BLOCK-9.2-MEGA-FILE-REFACTOR",
-      "path": "docs/block-9-2-mega-file-refactor-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-9-2-mega-file-refactor",
-      "entrypoint": "docs/doc-index-2026-08.md",
-      "archivePolicy": "retain_stable_path",
-      "linkedCommits": [
-        "1ddd61d",
-        "45448a8",
-        "d06b66e",
-        "014ad0d",
-        "49652f3",
-        "e599ee0",
-        "810390f",
-        "ba23456",
-        "4207466",
-        "1a58f2c",
-        "b2564ac"
-      ]
-    },
-    {
-      "id": "BRANCH-DATA-MODEL",
-      "path": "docs/branch-data-model.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "branch-conversation-data-model",
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "branch",
-        "conversation",
-        "database",
-        "mcp",
-        "ipc"
-      ],
-      "notes": "Phase 1+2 后端核心：分支对话（§1-§8）+ Result Studio（§9-§13）SQLite 持久化 + IPC 通道。详见 docs/branch-data-model.md。",
-      "registeredAt": "2026-08-17"
-    },
-    {
       "id": "COLLABORATION",
       "path": "docs/COLLABORATION.md",
       "kind": "governance",
@@ -2365,16 +1551,6 @@
       "truthDomain": "team-collaboration-convention",
       "entrypoint": "docs/README.md",
       "archivePolicy": "never_archive"
-    },
-    {
-      "id": "DESKTOP-EVAL-20260814",
-      "path": "docs/Petri-Desktop-Evaluation-Report-2026-08-14.md",
-      "kind": "audit",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "desktop-evaluation",
-      "entrypoint": "docs/doc-index-2026-08.md",
-      "archivePolicy": "retain_stable_path"
     },
     {
       "id": "DOC-GOVERNANCE-GATES",
@@ -2403,35 +1579,6 @@
         "1049ac5",
         "d4822ea"
       ]
-    },
-    {
-      "id": "DOC-GOVERNANCE-GATES-CLOSEOUT",
-      "path": "docs/doc-governance-gates-closeout.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "docs-governance-gates-closeout",
-      "entrypoint": "docs/doc-index-2026-08.md",
-      "archivePolicy": "retain_stable_path",
-      "registeredAt": "2026-08-16",
-      "linkedCommits": [
-        "a363105",
-        "aea70a6",
-        "c552100",
-        "1b7ce3e",
-        "76e0f75",
-        "c1ce38c",
-        "1049ac5",
-        "d4822ea"
-      ],
-      "tags": [
-        "docs",
-        "governance",
-        "gates",
-        "closeout",
-        "implemented"
-      ],
-      "notes": "DOC-GOVERNANCE-GATES 工作包（2026-08-16 启动同日收口）canonical 收口记录；GATES-0~GATES-4 五阶段全部完成；docs:check 63 / ui:audit:check 131 / docs:reconcile 0 issues。详见 closeout §1-§8。"
     },
     {
       "id": "DOC-INDEX",
@@ -2512,49 +1659,6 @@
       "archivePolicy": "retain_stable_path"
     },
     {
-      "id": "G0-SDC",
-      "path": "docs/g0-scientific-data-contract-plan.md",
-      "kind": "living-plan",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "g0-scientific-data-contract",
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "notes": "2026-09-15 用户裁决：SDC 不在本阶段推进、移出队列候选——BLOCK-83 后架构前提已变（生信迁领域包、核心中性化），SDC-3～7 重启前须先做 P0 归属对账（核心 vs 领域包 + 与 Result Studio/Agent 工作台重叠面）。SDC-0/SDC1-A/SDC-1/SDC-2 维持已收口事实不变。"
-    },
-    {
-      "id": "GATE-REPORT-SCHEMAS",
-      "path": "docs/schemas/README.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "gate-report-json-schemas",
-      "entrypoint": "docs/document-governance.md",
-      "archivePolicy": "retain_stable_path",
-      "registeredAt": "2026-08-16",
-      "linkedCommits": [
-        "1049ac5"
-      ],
-      "tags": [
-        "schema",
-        "gates-2",
-        "json-output",
-        "machine-readable",
-        "validation"
-      ],
-      "notes": "DOC-GOVERNANCE-GATES / GATES-2 (2026-08-16) 阶段产物。3 个 JSON Schema (docs-governance-report / ui-audit-report / test-affected-report) 的 markdown 索引；actual .schema.json 文件不登记 (path 有效性约束仍为 docs/*.md)。schemaVersion=1 由 scripts/lib/gate-report-schema.mjs 守门 (Ajv 6.x 优先，缺失时降级 draft-07 子集)。"
-    },
-    {
-      "id": "GATEWAY-DESIGN",
-      "path": "docs/architecture/gateway-design.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "backend-gateway-architecture",
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path"
-    },
-    {
       "id": "GOV-DOC-1",
       "path": "docs/document-governance.md",
       "kind": "governance",
@@ -2575,24 +1679,6 @@
       "archivePolicy": "never_archive"
     },
     {
-      "id": "HARNESS-ENGINE-V1",
-      "path": "docs/harness-engine-spec.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "harness-engine-contract",
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path"
-    },
-    {
-      "id": "HARNESS-ROADMAP",
-      "path": "docs/harness-roadmap.md",
-      "kind": "roadmap",
-      "status": "reference",
-      "canonical": false,
-      "archivePolicy": "retain_stable_path"
-    },
-    {
       "id": "HARNESS-TOOL-TEMPLATE",
       "path": "docs/harness-tool-template.md",
       "kind": "reference",
@@ -2601,46 +1687,6 @@
       "truthDomain": "harness-tool-template",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path"
-    },
-    {
-      "id": "HLE-PRODUCTION-CLOSURE",
-      "path": "docs/harness-loop-production-closure-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": false,
-      "archivePolicy": "retain_stable_path"
-    },
-    {
-      "id": "HLE-V1",
-      "path": "docs/harness-loop-engineering-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": false,
-      "archivePolicy": "retain_stable_path"
-    },
-    {
-      "id": "IDE-MCP-TOOLS-DESIGN",
-      "path": "docs/archive/ide-transformation-retired/ide-research/mcp-ide-tools-design.md",
-      "kind": "reference",
-      "status": "archived",
-      "canonical": false,
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "archive_after_completion",
-      "supersededBy": [
-        "G0-IDE-MCP-TOOLS"
-      ]
-    },
-    {
-      "id": "IDE-MONACO-RESEARCH",
-      "path": "docs/archive/ide-transformation-retired/ide-research/monaco-integration-research.md",
-      "kind": "reference",
-      "status": "archived",
-      "canonical": false,
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "archive_after_completion",
-      "supersededBy": [
-        "G0-IDE-MCP-TOOLS"
-      ]
     },
     {
       "id": "IDE-TRANSFORMATION",
@@ -2659,24 +1705,6 @@
       "supersededBy": [
         "G0-IDE-MCP-TOOLS"
       ]
-    },
-    {
-      "id": "MACOS-OSS-UPDATE",
-      "path": "docs/macos-oss-auto-update.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "macos-oss-update",
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path"
-    },
-    {
-      "id": "MODEL-PROVIDER-AUDIT",
-      "path": "docs/archive/checkpoints/model-provider-audit.md",
-      "kind": "audit",
-      "status": "archived",
-      "canonical": false,
-      "archivePolicy": "archive_after_completion"
     },
     {
       "id": "MODULE-MAP",
@@ -2699,63 +1727,9 @@
       "archivePolicy": "never_archive"
     },
     {
-      "id": "PIPELINE-API",
-      "path": "docs/architecture/pipeline-api.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "pipeline-orchestration-design",
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path"
-    },
-    {
-      "id": "PLUGIN-ARTIFACT-SCHEMA",
-      "path": "docs/plugin-artifact-schema.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "plugin-artifact-contract",
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path"
-    },
-    {
-      "id": "PLUGIN-THIRD-PARTY-GUIDE",
-      "path": "docs/third-party-plugin-guide.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "third-party-plugin-development",
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path"
-    },
-    {
       "id": "RELEASE-RC2",
       "path": "docs/releases/v0.0.1-rc.2.md",
       "kind": "release",
-      "status": "reference",
-      "canonical": false,
-      "archivePolicy": "retain_stable_path"
-    },
-    {
-      "id": "RELEASE-RC6",
-      "path": "docs/releases/v0.0.1-rc.6.md",
-      "kind": "release",
-      "status": "reference",
-      "canonical": false,
-      "archivePolicy": "retain_stable_path"
-    },
-    {
-      "id": "RELEASE-RC7",
-      "path": "docs/releases/v0.0.1-rc.7.md",
-      "kind": "release",
-      "status": "reference",
-      "canonical": false,
-      "archivePolicy": "retain_stable_path"
-    },
-    {
-      "id": "CODE-SIGNING-POLICY",
-      "path": "docs/releases/code-signing-policy.md",
-      "kind": "reference",
       "status": "reference",
       "canonical": false,
       "archivePolicy": "retain_stable_path"
@@ -2769,18 +1743,6 @@
       "truthDomain": "current-priorities",
       "entrypoint": "docs/README.md",
       "archivePolicy": "never_archive"
-    },
-    {
-      "id": "ROADMAP-V1",
-      "path": "docs/archive/productization-retired/v1-productization-roadmap.md",
-      "kind": "roadmap",
-      "status": "archived",
-      "canonical": false,
-      "archivePolicy": "archive_after_completion",
-      "supersededBy": [
-        "ROADMAP-NEXT"
-      ],
-      "notes": "2026-12-01 item 100 / Wave 1A 归档：Stage 1→4 / rc.7 v1 产品化阶段顺序已被 G0 永久 maintained · G1 进行中（六序按令推进）取代；当前阶段真源=acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md + docs/next-steps-roadmap.md。仅历史追溯。"
     },
     {
       "id": "RUNTIME-VERSION-BASELINE",
@@ -2867,38 +1829,6 @@
       ]
     },
     {
-      "id": "STAGE2-ACCEPTANCE-AUDIT",
-      "path": "docs/archive/checkpoints/stage2-acceptance-audit.md",
-      "kind": "audit",
-      "status": "archived",
-      "canonical": false,
-      "archivePolicy": "archive_after_completion"
-    },
-    {
-      "id": "STAGE3-M1-AUDIT",
-      "path": "docs/archive/checkpoints/stage3-m1-audit.md",
-      "kind": "audit",
-      "status": "archived",
-      "canonical": false,
-      "archivePolicy": "archive_after_completion"
-    },
-    {
-      "id": "STAGE3-WORKFLOWS-DESIGN",
-      "path": "docs/stage3-standard-workflows-design.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "archivePolicy": "retain_stable_path"
-    },
-    {
-      "id": "UI-035-064-ACCEPTANCE",
-      "path": "docs/archive/checkpoints/ui-035-064-real-acceptance.md",
-      "kind": "audit",
-      "status": "archived",
-      "canonical": false,
-      "archivePolicy": "archive_after_completion"
-    },
-    {
       "id": "UI-PRODUCTIZATION-AUDIT",
       "path": "docs/ui-productization-audit.md",
       "kind": "audit",
@@ -2907,16 +1837,6 @@
       "truthDomain": "ui-productization-status",
       "entrypoint": "docs/README.md",
       "archivePolicy": "never_archive"
-    },
-    {
-      "id": "UI-WORKBENCH-DIRECTION",
-      "path": "docs/codex-style-workbench-direction.md",
-      "kind": "vision",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "workbench-ui-direction",
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path"
     },
     {
       "id": "VISION-SCIENTIFIC-OS",
@@ -2937,229 +1857,6 @@
       "truthDomain": "recoverable-workspace-state",
       "entrypoint": "docs/README.md",
       "archivePolicy": "never_archive"
-    },
-    {
-      "id": "BLOCK-11-BIOSKILLS-INTEGRATION",
-      "path": "docs/block-11-bioSkills-integration-plan-v1.0.md",
-      "kind": "work-package",
-      "status": "superseded",
-      "canonical": false,
-      "entrypoint": "docs/doc-index-2026-08.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-11",
-        "bioSkills",
-        "G0",
-        "ecosystem",
-        "plugin",
-        "skill"
-      ],
-      "notes": "2026-08-18 BLOCK-11 bioSkills 生态集成（GPTomics/bioSkills.git → Petri plugin/skill 映射）active 启动。Top 5 priority categories: single-cell (P0) / variant-calling (P0) / pathway-analysis (P1) / methylation-analysis (P1) / read-qc (P2)。6 PHASE：PHASE 0 调研 + PHASE 1 single-cell plugin/skill + PHASE 2 variant-calling + PHASE 3 pathway+methylation + PHASE 4 read-qc + PHASE 5 收口。用户 2026-08-18 显式裁决启动。 2026-08-21 用户裁决 G-1：冻结为 paused，BLOCK-17 接管 active 槽位。 2026-08-21 G-1 裁决：superseded by BLOCK-17 active. 冻结为 paused 语义对应 superseded。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-11-PHASE1-CLOSEOUT",
-      "path": "docs/archive/blocks-11-15/block-11-phase-1-closeout.md",
-      "kind": "reference",
-      "status": "archived",
-      "canonical": false,
-      "entrypoint": "docs/block-11-bioSkills-integration-plan-v1.0.md",
-      "archivePolicy": "archive_after_completion",
-      "tags": [
-        "block-11",
-        "bioSkills",
-        "G0",
-        "phase-1",
-        "single-cell",
-        "closeout",
-        "completed"
-      ],
-      "notes": "2026-08-18 BLOCK-11 PHASE 1 正式收口文档。含 §1 批次概览 / §2 交付物清单 / §3 验收证据（4 治理门）/ §4 关键技术决策 / §5 G0 阶段语义 / §6 不变量守住 / §7 PHASE 2+ 预留 / §8 治理门禁复核详情 / §9 子任务收口汇总。generated by SUB-1.7 closeout。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-11-BIOSKILLS-INTEGRATION-PLAN-V0.2",
-      "path": "docs/archive/checkpoints/block-11-bioSkills-integration-plan-v0.2-superseded.md",
-      "kind": "reference",
-      "status": "archived",
-      "canonical": false,
-      "entrypoint": "docs/block-11-bioSkills-integration-plan.md",
-      "archivePolicy": "archive_after_completion",
-      "tags": [
-        "block-11",
-        "bioSkills",
-        "G0",
-        "plan-v0.2",
-        "superset",
-        "superseded"
-      ],
-      "notes": "2026-08-18 BLOCK-11 v0.2 整合计划（PHASE 0 三份报告合并后 superset）。包含 §0.5 PHASE 0 关键结论（规模 32/~170 → 101/562 修正 + Top 5 调整 + 覆盖目标 3.3%→82% / 49/60 + runtime 扩展决策） + §0.6 G0 阶段纪律 + §4.5 runtime 扩展矩阵。注意：v0.2 源文件位于 `agent-tools/`（docs:check 不接受 agent-tools 路径），本 entry 把 canonical 路径登记到 `docs/archive/checkpoints/` 是 v0.2 物理位置的可发现镜像。v1.0 active canonical `docs/block-11-bioSkills-integration-plan-v1.0.md` 仍为当前真值源；v0.2 与 v1.0 关系 待主 agent 决定是否 promote v0.2 → v1.1。generated by BLOCK-11 PHASE 1 协调 worker。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-11-PHASE-0-GAP-MATRIX",
-      "path": "docs/block-11-bioSkills-gap-matrix.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "block-11-bioSkills-integration",
-      "entrypoint": "docs/block-11-bioSkills-integration-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-11",
-        "bioSkills",
-        "G0",
-        "phase-0",
-        "gap-matrix",
-        "reference"
-      ],
-      "notes": "2026-08-18 worker A 输出（PHASE 0 调研）。bioSkills 仓库真实规模测量（60 domain + 41 workflow = 101 categories / 562 SKILL.md）+ Petri 现状盘点（10 真分析 plugin + 2 skill + 19 figcode-card）+ Top 5 重新评分（single-cell P0 95 / variant-calling P0 92 / methylation-analysis P1 84 / rna-quantification P2 78 / alignment-files P2 76）+ 47 gap category 排序。generated by worker A (BLOCK-11 PHASE 0)。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-11-PHASE-0-RUNTIME-INVENTORY",
-      "path": "docs/block-11-bioSkills-runtime-inventory.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "block-11-bioSkills-integration",
-      "entrypoint": "docs/block-11-bioSkills-integration-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-11",
-        "bioSkills",
-        "G0",
-        "phase-0",
-        "runtime-inventory",
-        "reference"
-      ],
-      "notes": "2026-08-18 worker B 输出（PHASE 0 伴随调研）。petri-py-runtime（10 核心包 + 6 个 figcode-card artifact 携带 squidpy/scvelo/liana/xgboost/shap）与 petri-r-runtime（26 核心包 + 5 个 figcode-card artifact 携带 monocle3/scDblFinder/CytoTRACE + BSgenome）已装清单 + Top 5 缺口扩展需求矩阵（PHASE 2 新建 variant-tools 子集 / PHASE 3 增量 methylKit-bsseq / PHASE 4 新建 quant-tools / PHASE 5 增量 pysam）。generated by worker B (BLOCK-11 PHASE 0)。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-11-PHASE-0-IMPLEMENTATION-PATTERNS",
-      "path": "docs/block-11-bioSkills-implementation-patterns.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "block-11-bioSkills-integration",
-      "entrypoint": "docs/block-11-bioSkills-integration-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-11",
-        "bioSkills",
-        "G0",
-        "phase-0",
-        "implementation-patterns",
-        "reference"
-      ],
-      "notes": "2026-08-18 worker C 输出（PHASE 0 伴随调研）。10 built-in plugin + 2 built-in skill 资产盘点 + plugin 八件套模式（plugin.json + environment.json + tool-definition.json + scripts/<id>.R + acceptance.json + README + demo-data + report-template）+ R 脚本三件套（commandArgs+_petri-theme+params.json）+ PNG 重写稳定 hash + skill 必须用 plugin id（非裸 R 包名）+ acceptance 至少 3 fixture。generated by worker C (BLOCK-11 PHASE 0)。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-13-UI-AUDIT-LEGACY-CLOSEOUT",
-      "path": "docs/archive/blocks-11-15/block-13-ui-audit-legacy-closeout.md",
-      "kind": "reference",
-      "status": "archived",
-      "canonical": false,
-      "entrypoint": "docs/AUDIT-LOG.md",
-      "archivePolicy": "archive_after_completion",
-      "tags": [
-        "block-13",
-        "ui-audit-legacy",
-        "G0",
-        "closeout",
-        "completed",
-        "legitimate-exemption"
-      ],
-      "notes": "2026-08-18 BLOCK-13 UI-AUDIT-LEGACY-CLOSEOUT 收口：UI-AUDIT-FIX 第二批 4 个 pre-existing historic commit LEGACY 豁免机制落地（d9906fd fix(mac) fullscreen button / d08d8b1 refactor(mac) maximize→fullscreen / c271010 feat(copilot-chat) SimpleChat + workspace panels + skills / e40313e feat(branch-result-studio) frontend + persistence），scripts/check-ui-productization-audit.mjs 的 LEGACY_MESSAGE_EXEMPTIONS + LEGACY_AUDIT_SYNC_EXEMPTIONS 各追加 4 个 hash，台账 docs/ui-productization-audit.md 末尾追加 4 个 UI row (UI-BLOCK13-1～4, in_progress)，本工作包 0 行代码改动 / 0 新 commit / 0 新依赖。4 治理门 GREEN（docs:check 123 / ui:audit:check 149 / tsc 0 / docs:reconcile 0）。8 节 closeout 报告 + 不外推 packaged/Provider/GA/P7。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-14-DOC-REGISTRY-EPIC-ENTRY-RECONCILE",
-      "path": "docs/archive/blocks-11-15/block-14-doc-registry-epic-entry-reconcile.md",
-      "kind": "reference",
-      "status": "archived",
-      "canonical": false,
-      "entrypoint": "docs/AUDIT-LOG.md",
-      "archivePolicy": "archive_after_completion",
-      "tags": [
-        "block-14",
-        "doc-registry",
-        "epic-entry",
-        "G0",
-        "closeout",
-        "completed",
-        "audit-reconcile"
-      ],
-      "notes": "2026-08-18 BLOCK-14 DOC-REGISTRY-EPIC-ENTRY-RECONCILE 收口：13+ 个已收口 BLOCK 工作包（BLOCK-2..13）truthDomain 命名唯一性复核；按 document-governance.md §3 canonical 文档 truthDomain 唯一性约束 + §3.1.6 status=archived/superseded 不留 truthDomain 约束。逐项核验 14 个 distinct truthDomain 互不重叠 + 符合 PF-命名规范（kebab-case）。本工作包 0 行代码改动 / 0 新 commit / 0 新依赖。4 治理门 GREEN（docs:check / ui:audit:check / tsc / docs:reconcile）。reference kind + canonical=false 不影响 G0 阶段纪律验证等级。",
-      "registeredAt": "2026-08-18"
-    },
-    {
-      "id": "BLOCK-14-IPC-CHANNEL-CATALOG",
-      "path": "docs/archive/blocks-11-15/ipc-channel-catalog.md",
-      "kind": "reference",
-      "status": "archived",
-      "canonical": false,
-      "entrypoint": "docs/AUDIT-LOG.md",
-      "archivePolicy": "archive_after_completion",
-      "tags": [
-        "block-14",
-        "ipc-catalog",
-        "static-scan",
-        "G0",
-        "reference",
-        "completed",
-        "read-only"
-      ],
-      "notes": "2026-08-19 BLOCK-14-IPC-CHANNEL-CATALOG 收口:BLOCK-9.6 'IPC channel 常量集中' deferred 转静态收集版。ripgrep 扫描 src/main.js+src/main/*.js+src/ipc/*.js+src/mcp-server.js+src/preload.js+frontend/src/lib/desktopBridge.ts+frontend/src/lib/electron.d.ts,输出 docs/ipc-channel-catalog.md 共 5 表 + 2 附录:表 1 main handler 80 项(ipcMain.handle/on)/表 2 preload invoke+on 77 项(64 invoke + 13 on)/表 3 contextBridge.exposeInMainWorld 3 个 namespace(petri + petriDesktop + process)/表 4 desktopBridge.ts typed accessor 4 个 API(isDesktop+getBridge+requireBridge+BridgeUnavailableError)/表 5 electron.d.ts typed IPC method 21 个 namespace 共 ~80 typed method(window/app/aiSettings/computeSettings/harnessCapabilities/plugins/skills/contentPlugins/runtime/backend/py/plumber/files/diagnostic/telemetry/data/terminal/updater/branch/result + petri.agentWorkbenchFlags + process.env)。附录 A 孤儿 channel 清单 13 项(12 个 branch-handlers.js + 1 个 result:createWithBranch:result:createWithBranch + branch:project:create/get/update/list + branch:get + branch:children + message:append/list/get/count/delete/clear,全部 main 注册但 preload/d.ts 未透出)。附录 B renderer-only CustomEvent 事件 10 项(仅背景非 IPC)。本工作包 0 源代码改动 / 0 npm 依赖变动 / 4 治理门 GREEN。G0 开发期常态 · 不外推 packaged/Provider/GA。",
-      "linkedCommits": [],
-      "registeredAt": "2026-08-19"
-    },
-    {
-      "id": "BLOCK-14-GATES-3-EXIT-2-ENFORCEMENT",
-      "path": "docs/archive/blocks-11-15/block-14-gates-3-exit-2-enforcement-closeout.md",
-      "kind": "reference",
-      "status": "archived",
-      "canonical": false,
-      "entrypoint": "docs/AUDIT-LOG.md",
-      "archivePolicy": "archive_after_completion",
-      "tags": [
-        "block-14",
-        "gates-3",
-        "ui-audit",
-        "exit-2",
-        "classification-conflict",
-        "G0",
-        "closeout",
-        "completed"
-      ],
-      "notes": "2026-08-19 BLOCK-14-GATES-3-EXIT-2-ENFORCEMENT 收口：DOC-GOVERNANCE-GATES / GATES-3 退出码 2 首次落地真实分类冲突分支。scripts/check-ui-productization-audit.mjs 激活 hasUnmappedSurface 检测：commit subject 含 UI-### 但 docs/ui-productization-audit.md 未注册且不在 LEGACY_*_EXEMPTIONS → exit 2。引入新 CLI 选项 --print-mode=development：默认关闭，LEGACY_*_EXEMPTIONS 未命中场景降级为 exit 2（分类冲突，不 fail-closed）。新增纯函数 detectUnmappedSurface / decideExitCode / isClassificationConflict / parsePrintMode / loadRegisteredUiIds / loadRegisteredUiIdsSync / runUiAuditAsync（exported for testing）。legacy synchronous runUiAudit() 路径不变。新增测试 test/scripts/check-ui-productization-audit-exit-2.test.mjs 10/10 PASS（3 fixture [registered/unmapped/legacy] + 4 exit-code-decision + 1 parsePrintMode + 2 subprocess 真实 repo 默认模式 + development 模式各 1）。docs/document-governance.md §4.5 退出码契约表扩展为 GATES-3 触发条件。docs/schemas/ui-audit-report.schema.json 扩展失败码 enum 加 UI_AUDIT_UNMAPPED + failures[*].properties 增 unmappedIds + classification 字段。LEGACY_MESSAGE_EXEMPTIONS 与 LEGACY_AUDIT_SYNC_EXEMPTIONS 各追加 4 个 hash（d9906fd / d08d8b1 / c271010 / e40313e，最近 UI 实现 commit；台账已补登为 UI-161/UI-161/UI-162/UI-163），原有 11 项 0 改动。0 npm 依赖变动 / 0 源文件 src/main.js+preload.js+desktopBridge.ts+electron.d.ts+core/shared-backend/* 改动 / 不修改 ENFORCEMENT_BASELINE / UI_AUDIT_HOOKS_WHITELIST / UI_ID_PATTERN。G0 开发期常态 · 不外推 packaged/Provider/GA。",
-      "linkedCommits": [
-        "2b106b5",
-        "a3fa91c"
-      ],
-      "registeredAt": "2026-08-19"
-    },
-    {
-      "id": "BLOCK-14-AGENT-RUNNER-TESTS-CLOSEOUT",
-      "path": "docs/archive/blocks-11-15/block-14-agent-runner-tests.md",
-      "kind": "reference",
-      "status": "archived",
-      "canonical": false,
-      "entrypoint": "docs/AUDIT-LOG.md",
-      "archivePolicy": "archive_after_completion",
-      "tags": [
-        "block-14",
-        "agent-runner",
-        "tests",
-        "G0",
-        "closeout",
-        "verification-only",
-        "PHASE-3.1"
-      ],
-      "notes": "2026-08-19 BLOCK-14-AGENT-RUNNER-TESTS 收口: BLOCK-10-ARCHITECTURE PHASE 3.1 (commit 5f6c2de) 把 core/r-server/agent-runner.js 1799 行拆为 loop-orchestrator.js (1070) + conversation-adapter.js (411) + facade agent-runner.js (683) 后, 新增 3 个独立 node --test 测试文件: test/agent-runner-facade.test.mjs (3 PASS) + test/agent-runner-loop-orchestrator.test.mjs (3 PASS) + test/agent-runner-conversation-adapter.test.mjs (3 PASS) = 9/9 PASS。聚焦既有 43 PASS (agent-runner-facade-compat 28 + loop-orchestrator-subdomains 15) 未覆盖的具体行为契约: facade re-export 严格性 + resolveAgentTaskTerminal 5 分支 envelope + resolveFailedJobReplacements fail-closed path + runLoop 9-field input/output 契约 + facade 4 emit 回调 wiring + buildConversationMetadata pure normalization + announceActiveConversation session-isolation guard + appendAssistantMessage 4 道 fail-closed guard。本工作包 0 源代码改动 / 0 npm 依赖变动 / 0 既有测试改动 (verification-only 收口, 与 BLOCK-12/BLOCK-13 同范式)。9 节 closeout 报告 + 不外推 packaged/Provider/GA/P7/dist staleness G1+。",
-      "registeredAt": "2026-08-19"
     },
     {
       "id": "BLOCK-14-LEFT-PANEL-QA-FIX",
@@ -3200,80 +1897,6 @@
       ],
       "notes": "SUB-15.2 PHASE 1 output: machine-readable IPC channel catalog generated by scripts/validate-ipc-catalog.mjs. Contains 108 main-side registrations, 50 consistent pairs, 42 shadow channels, 0 orphans.",
       "registeredAt": "2026-08-19"
-    },
-    {
-      "id": "BLOCK-16-WORKING-TREE-REVIEW-SURVEY",
-      "kind": "reference",
-      "status": "reference",
-      "truthDomain": "block-16-working-tree-review",
-      "archivePolicy": "retain_stable_path",
-      "title": "BLOCK-16 Working Tree Review Mode — 架构调研",
-      "path": "docs/block-16-working-tree-review-survey.md",
-      "canonical": false
-    },
-    {
-      "id": "BLOCK-16-WORKING-TREE-REVIEW-MODE-CLOSEOUT",
-      "path": "docs/block-16-working-tree-review-mode-closeout.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block-16-working-tree-review-closeout",
-      "archivePolicy": "retain_stable_path",
-      "linkedCommits": [
-        "7f94854",
-        "59aeb95",
-        "da48006"
-      ],
-      "entrypoint": "docs/doc-index-2026-08.md"
-    },
-    {
-      "id": "BLOCK-20-CODE-REVIEW-PANEL-CLOSEOUT",
-      "path": "docs/block-20-code-review-panel-closeout.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block-20-code-review-closeout",
-      "archivePolicy": "retain_stable_path",
-      "linkedCommits": [
-        "b855b54",
-        "18995bb",
-        "ea03eaf",
-        "2dee4d1",
-        "6482cd9",
-        "3d0c874",
-        "0d5b7e3",
-        "1292e24"
-      ],
-      "entrypoint": "docs/doc-index-2026-08.md",
-      "tags": [
-        "block-20",
-        "code-review",
-        "closeout",
-        "G0",
-        "ui-panel"
-      ],
-      "notes": "2026-08-22 BLOCK-20-CODE-REVIEW-PANEL 收口笔录。4 PHASE 全部落地：PHASE 0 治理登记 b855b54 / PHASE 1 git-adapter 5 方法 + IPC 5 通道 + 38 测试 18995bb / PHASE 1 ui-audit 同步 ea03eaf / PHASE 2 WorkingTreeReview 浮层→常驻右侧面板 2dee4d1 / PHASE 3 workspace.writeTextFile IPC + 项目文件 inline-edit 6482cd9 / PHASE 3 资产收口 BLOCK-17/19 markdownDiff.ts + 4 测试文件 3d0c874 / 综合笔录 + handoff + 调试归档 0d5b7e3 / AUDIT-LOG 收口 entry + pre-existing UI-AUDIT 登记 1292e24。PHASE 4 per-hunk reject inverse 在 working tree（4 文件 +1 测试 +1 脚本）。4 治理门 GREEN（docs:check 137 / ui:audit:check BLOCK-20 范围 0 错 / docs:reconcile 0 issues / tsc --noEmit 0 错）+ 1 专项门禁 8/8 PASS（block:code-review）。不变量守住：preload.js 19 命名空间 0 diff / electron.d.ts 既有类型 0 diff / BLOCK-16 既有组件 0 diff / Result Studio 既有 diff 组件 0 diff / core/shared-backend 既有方法 0 diff / 0 新 npm 依赖。",
-      "registeredAt": "2026-08-22"
-    },
-    {
-      "id": "BLOCK-21-HARNESS-INDEX-500-CLOSEOUT",
-      "path": "docs/block-21-harness-index-500-closeout.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block-21-harness-index-500-closeout",
-      "entrypoint": "docs/doc-index-2026-08.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-21",
-        "harness",
-        "closeout",
-        "G0"
-      ],
-      "linkedCommits": [
-        "TBD"
-      ],
-      "notes": "2026-08-24 BLOCK-21 收口笔录。路径深度 3→4 层修 + 2 端到端回归测试 PASS。同 bug 影响所有调 loadHarnessModule() 的端点。"
     },
     {
       "id": "BLOCK-22-CODEMIRROR-INLINE-DIFF-CLOSEOUT",
@@ -3396,48 +2019,6 @@
       "phase": "COMPLETED"
     },
     {
-      "id": "DESIGN-REVIEW-2026-09",
-      "path": "docs/design-review-2026-09.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "design-review-2026-09",
-      "entrypoint": "docs/doc-index-2026-09.md",
-      "tags": [
-        "design-review",
-        "architecture",
-        "ipc-contract",
-        "store-kernel",
-        "render-pipeline",
-        "test-architecture",
-        "G0"
-      ],
-      "notes": "2026-09-03 只读设计层评审（与 AUDIT-51 四域代码审计互补）：7 项结论——IPC 双层手工类型声明复发 ≥3 次（单一事实源候选）/ store 集群缺共享内核 / SimpleChat 拆分实质 -7% 未完成 / 渲染管线整树重绘为僵硬根因 / 测试层级错位（M1 推广）/ 产品重心观察 / 三项做对的设计。候选队列：BLOCK-51（审计修复含 M1）+ 设计评审 5 项 + BLOCK-48/49。G0 开发期常态 · 不外推 packaged/Provider/GA.",
-      "registeredAt": "2026-09-03",
-      "archivePolicy": "retain_stable_path",
-      "phase": "REFERENCE"
-    },
-    {
-      "id": "PRODUCT-STRATEGY-REVIEW-2026-09",
-      "path": "docs/product-strategy-review-2026-09.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "product-strategy-review-2026-09",
-      "entrypoint": "docs/doc-index-2026-09.md",
-      "tags": [
-        "product-strategy",
-        "positioning",
-        "bioinformatics",
-        "agent-platform",
-        "G0"
-      ],
-      "notes": "2026-09-03 战略定位评审（用户犹豫中先固化，不改变当前执行队列）：核心判断=通用 agent 为底座 / 生信工作台为旗舰；稀缺资产盘点（Artifact Truth 链/parameterImpacts/R runtime/bioSkills/版本化科学编辑）vs 已商品化能力（chat/git/终端）；若未来转向，候选队列重排参照（BLOCK-49 升/BLOCK-48 降）；任何转向须用户显式裁决。G0 开发期常态 · 不外推 packaged/Provider/GA.",
-      "registeredAt": "2026-09-03",
-      "archivePolicy": "retain_stable_path",
-      "phase": "REFERENCE"
-    },
-    {
       "id": "BLOCK-56-RELIABILITY-DEPTH",
       "path": "docs/block-56-reliability-depth-plan.md",
       "kind": "work-package",
@@ -3460,135 +2041,6 @@
       "phase": "COMPLETED"
     },
     {
-      "id": "BLOCK-57-DESIGN-REVIEW",
-      "path": "docs/block-57-design-review.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "block-57-design-review",
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "archive_when_superseded",
-      "title": "BLOCK-57 P0 设计评审 — 远程执行深水区（confirmed，2026-09-04 用户全项确认）",
-      "owner": "agent",
-      "registeredAt": "2026-09-04",
-      "tags": [
-        "block-57",
-        "remote-execution",
-        "design-review",
-        "ssh",
-        "reconcile",
-        "artifact-integrity",
-        "G0"
-      ],
-      "notes": "BLOCK-57 P0 评审产出（2026-09-04）：代码事实基线 + 九项设计裁决（daemonless 节点侧 / tar-over-ssh 基线 / remote-execution 目标级模块 / 节点真相状态映射 / 断线 reconcile 语义 + 远程豁免本地 zombie 与硬超时 / 凭据 strict / transfer-manifest 双层 hash / 错误分类表 / ExecutionTarget 零回归不变量）+ 五项 plan 偏差清单 + P1 In/Out + 验证策略 + 八项待确认问题。用户全部确认后转 confirmed，BLOCK-57 进 P1。"
-    },
-    {
-      "id": "UI-LEDGER-CLOSEOUT",
-      "path": "docs/ui-ledger-closeout-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "ui-ledger-closeout",
-      "entrypoint": "docs/doc-index-2026-09.md",
-      "tags": [
-        "ui-audit",
-        "ledger",
-        "closeout",
-        "cdp",
-        "verification",
-        "G0"
-      ],
-      "notes": "UI 产品化台账 in_progress 清债，2026-09-09 整包收口 completed。台账 9 项 + 隐藏拼行 UI-184 全部裁决：verified 8（UI-156/180/181/183×3行/ATTCH-001/AGENTWB-001/002/P2-001/184）、cancelled 2（UI-195 acceptRejectWidget 已随 f57089cb 退休——活路径 BLOCK-28 hunkControls；UI-196 首批已 cancelled）。随包修复：a9df9f95（UI-180 reject EOF 反向 patch + revertPaths untracked 分区 + UI-P2-001 branchBridge 信封拆包）、1dc133c3（agent-workbench-flags IPC 裸调 publish 致 extraRenderers 开关永久回滚）。证据 acceptance/ui-ledger-closeout/（ui180-live / ui-p2001-live / ui-agentwb-live / ui183-error-details / ui156-uiattch-verdict / harness-checkpoints）。治理门：ui:audit:check / docs:check / docs:reconcile / tsc 0。台账 in_progress 清零。G0 开发期常态 · 不外推 packaged/Provider/GA。",
-      "registeredAt": "2026-09-08",
-      "archivePolicy": "archive_when_superseded",
-      "phase": "QUEUED",
-      "completedAt": "2026-09-09",
-      "linkedCommits": [
-        "a9df9f95",
-        "1dc133c3",
-        "835332dc"
-      ]
-    },
-    {
-      "id": "BLOCK-70-P0-DESIGN-REVIEW",
-      "path": "docs/block-70-p0-design-review.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block-70-p0-design-review",
-      "entrypoint": "docs/doc-index-2026-09.md",
-      "tags": [
-        "block-70",
-        "p0-design-review",
-        "mobile-gateway",
-        "G0"
-      ],
-      "notes": "BLOCK-70 P0 设计评审稿（2026-09-13）：plan §4 代码事实基线逐项核对一致（8/8）；D1-D10 逐项评审确认（D2 附 qrcode-generator 依赖裁决 ⏳ 用户追认）；本次会话范围=A1 PoC+P1 主体，真实手机验收留用户；验收门禁预声明四条。",
-      "registeredAt": "2026-09-13",
-      "archivePolicy": "archive_when_superseded"
-    },
-    {
-      "id": "MOBILE-TUNNEL-ALIYUN-SETUP",
-      "path": "docs/guides/mobile-tunnel-aliyun-setup.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "mobile-tunnel-aliyun-setup",
-      "entrypoint": "docs/README.md",
-      "tags": [
-        "block-70",
-        "mobile-sync",
-        "aliyun",
-        "reverse-tunnel",
-        "self-signed",
-        "G0"
-      ],
-      "notes": "BLOCK-70 P3 aliyun 反向隧道一次性配置指引（无域名/IP 版）：自签证书 + nginx 443 反代（SSE 关缓冲）+ 安全组放行 + 桌面端面板配置 + 验证与排障 + ZeroSSL IP 证书升级路径。属用户运维操作文档（plan 范围外条款：aliyun 运维不自动化）。",
-      "registeredAt": "2026-09-13",
-      "archivePolicy": "retain_stable_path"
-    },
-    {
-      "id": "SESSION-HANDOFF-2026-09-10",
-      "path": "docs/session-handoff-2026-09-10.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "session-handoff-2026-09-10",
-      "entrypoint": "docs/doc-index-2026-09.md",
-      "tags": [
-        "session-handoff",
-        "2026-09-10",
-        "block-76",
-        "block-77",
-        "G0"
-      ],
-      "notes": "2026-09-10 会话交接文档：BLOCK-76 整包 completed + BLOCK-77 P0-P3 完成 P4 受阻（dell 隧道，已切 aliyun 待跑）+ 清债 974/974 + SKILL 沉淀 6 条规则；技术决策与教训 6 条 + 文件索引 + BLOCK-77 P4 恢复指引。",
-      "registeredAt": "2026-09-10",
-      "archivePolicy": "archive_when_superseded",
-      "phase": "REFERENCE"
-    },
-    {
-      "id": "SESSION-HANDOFF-2026-09-13",
-      "path": "docs/session-handoff-2026-09-13.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "session-handoff-2026-09-13",
-      "entrypoint": "docs/doc-index-2026-09.md",
-      "tags": [
-        "session-handoff",
-        "2026-09-13",
-        "block-84",
-        "test-infra-debt",
-        "block-83",
-        "G0"
-      ],
-      "notes": "2026-09-13 会话交接文档（晚间更新）：当晚成果（BLOCK-84 收口/遗留 A 清债/ABI 销号/BLOCK-70 P0–P4 整包 completed 真机验证）+ 当前无 active 工作包 + 下阶段计划（BLOCK-70 P5 候选/G0-RS/G0-SDC/挂账事项）+ 手机远程速查（公网入口/面板/吊销/孤儿清理）+ 环境硬前置 + 门禁与纪律 + 开工动作。",
-      "registeredAt": "2026-09-13",
-      "archivePolicy": "archive_when_superseded",
-      "phase": "REFERENCE"
-    },
-    {
       "id": "GIT-SYNC-AGENT-FLOW-EVAL-2026-09-13",
       "path": "docs/git-sync-agent-flow-eval-2026-09-13.md",
       "kind": "audit",
@@ -3604,110 +2056,6 @@
       ],
       "notes": "2026-09-13 只读评估：Git 仓库同步（分支/tag/提交规范）+ 智能体系统交互流程（恢复链/门禁覆盖/易漂移事实复制面）。结论=同步健康、流程成熟，发现 3 处治理元数据静默漂移（AUDIT-LOG 待处理项纯度 27% / DOC-REGISTRY 2 条 orphan active / 易漂移事实 23 处复制），均不影响功能。处置建议分级待用户裁决；同日 A-1/A-2/A-3/B-1 全执行收口（待处理项 28→8 行 / orphan active 降级 / 单 active 工作包与 orphan 评审双门禁落地 test/docs-governance.test.mjs 6/6），见 AUDIT-LOG 最近处理记录 2026-09-13 治理元数据条。G0 开发期常态 · 不外推 packaged/Provider/GA。",
       "registeredAt": "2026-09-13"
-    },
-    {
-      "id": "BLOCK-85-FEDERATION-P0-DESIGN-REVIEW",
-      "path": "docs/block-85-federation-p0-design-review.md",
-      "kind": "reference",
-      "status": "reference",
-      "phase": "P0-REVIEW",
-      "supersedes": [],
-      "canonical": false,
-      "archivePolicy": "archive_when_superseded",
-      "tags": [
-        "block-85",
-        "federation",
-        "design-review",
-        "P0"
-      ],
-      "notes": "格物联邦 P0 设计评审：两个格物软件实例互派任务（分析作业级+Agent 委托级），D1-D8 待用户裁决。SSH 节点方案作废。 【P4 closeout 2026-09-18】P1-P3 已交付+四门绿+联邦探针 3/3；唯余双真机端到端验收待 Mac 在网+用户配对（验收包已备 acceptance/block-85/）；完成后整包 completed 并解锁 BLOCK-88 P1（D7）。",
-      "registeredAt": "2026-09-13"
-    },
-    {
-      "id": "SESSION-HANDOFF-2026-09-14",
-      "path": "docs/session-handoff-2026-09-14.md",
-      "kind": "handoff",
-      "status": "reference",
-      "canonical": false,
-      "archivePolicy": "archive_when_superseded",
-      "tags": [
-        "handoff",
-        "block-85",
-        "block-87",
-        "block-88",
-        "g0-rs"
-      ],
-      "notes": "多端同步(BLOCK-87 收口)+联邦(BLOCK-85 P0-P4 待双真机验收)+BLOCK-88 排队交接",
-      "registeredAt": "2026-09-14"
-    },
-    {
-      "id": "BLOCK-91-COMPOSER-ATTACH-EXPORT",
-      "path": "docs/archive/checkpoints/block-91-composer-attach-export-plan.md",
-      "kind": "work-package",
-      "status": "archived",
-      "canonical": false,
-      "archivePolicy": "archive_after_completion",
-      "phase": "COMPLETED",
-      "lastUpdated": "2026-09-16",
-      "notes": "｜2026-11-02 BLOCK-331 批次收口按 docs:reconcile 归档清债（零入向引用，仅注册表自指）：文件原样搬移 docs/archive/checkpoints/，不改写内容。",
-      "tags": [
-        "archived-2026-11"
-      ]
-    },
-    {
-      "id": "BLOCK-90-OS-DRAG-IMPORT",
-      "path": "docs/archive/checkpoints/block-90-os-drag-import-plan.md",
-      "kind": "work-package",
-      "status": "archived",
-      "canonical": false,
-      "archivePolicy": "archive_after_completion",
-      "phase": "COMPLETED",
-      "lastUpdated": "2026-09-15",
-      "tags": [
-        "archived-2026-11"
-      ],
-      "notes": "｜2026-11-02 BLOCK-332 收口按 docs:reconcile 归档清债（零入向引用，仅注册表自指）：文件原样搬移 docs/archive/checkpoints/，不改写内容。"
-    },
-    {
-      "id": "SESSION-HANDOFF-2026-09-15",
-      "path": "docs/session-handoff-2026-09-15.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "session-handoff-2026-09-15",
-      "entrypoint": "docs/doc-index-2026-09.md",
-      "tags": [
-        "session-handoff",
-        "2026-09-15",
-        "G0-RS",
-        "P4R-CORPUS",
-        "P6-recapture",
-        "closeout"
-      ],
-      "notes": "2026-09-15 会话交接文档（换 Agent 继续）：G0-RS P2 P4R-CORPUS 当日收口 completed，整包余 closeout 一环。",
-      "registeredAt": "2026-09-15",
-      "archivePolicy": "archive_when_superseded",
-      "phase": "REFERENCE"
-    },
-    {
-      "id": "BLOCK-88-ENGINEER-COLLAB",
-      "path": "docs/block-88-engineer-collab-p0-design-review.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-88-engineer-collab",
-      "entrypoint": "docs/doc-index-2026-09.md",
-      "registeredAt": "2026-09-18",
-      "archivePolicy": "archive_when_superseded",
-      "phase": "COMPLETED",
-      "tags": [
-        "block-88",
-        "engineer-collab",
-        "identity",
-        "federation"
-      ],
-      "notes": "工程师协作立项评审（2026-09-18 用户裁决「开始 BLOCK-88 立项评审」；概念源自 2026-09-14 f52e7d87 用户裁决「可以的 非常棒」）：联邦主体=不同的工程师。三层缺口=①配对带身份②任务归属隔离（tasks.user_id 列已存在）③项目授权边界。代码底座=users DAO/tasks.user_id/peers 注册表/mobile-gateway 配对会话全套。裁决点 D1-D8（D1 身份模型推荐轻量声明身份不动单管理员；D7 顺序依赖=BLOCK-85 双真机收口先行，88 不占 active 槽位）。非范围=协同编辑/合并/账号密码体系/中继拓扑。 2026-09-18 用户裁决「都按推荐」：D1-D8 全部落定（D1 轻量声明身份/D2 握手身份化/D3 列标记+视图隔离/D4 默认零授权逐项目 grants/D5 粗档×grants/D6 验收 1:1/D7 BLOCK-85 双真机收口先行/D8 非范围确认）。实现启动门槛=BLOCK-85 P4 收口后用户裁决启动 P1。 2026-09-19 用户夜间裁决「都搞 我要睡觉了」启动 P1（与侧边聊天悬挂化两项串行，队列序 88 先行）；D7 门槛由 BLOCK-85 双真机收口 87298a22 满足。 2026-09-19 夜间会话 P1 收口 completed（7cc5cbf3，plan §9；UI-418 verified；实机 15/15 acceptance/block-88/）；P2 收口 completed（8ad51d36，plan §10；UI-419 verified；实机 13/13 acceptance/block-88/p2-attribution.json）；P3 收口 completed（fe7649fc，plan §11；UI-420 verified；实机 16/16 acceptance/block-88/p3-grants.json）；整包 COMPLETED（2026-09-19，plan §12）：P1 15/15+P2 13/13+P3 16/16+P4 双真机 12/12（Mac×Windows 真机 DESKTOP-N94BLO7）+closeout 5/5；UI-418/419/420 verified。",
-      "lastUpdated": "2026-09-19"
     },
     {
       "id": "BLOCK-105-CODE-QUALITY-GOVERNANCE",
@@ -3869,30 +2217,6 @@
       "completedAt": "2026-09-22"
     },
     {
-      "id": "BLOCK-115-TEST-SUGGEST",
-      "path": "docs/block-115-test-suggest-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-115-test-suggest",
-      "entrypoint": "docs/doc-index-2026-09.md",
-      "registeredAt": "2026-09-22",
-      "archivePolicy": "archive_when_superseded",
-      "phase": "COMPLETED",
-      "tags": [
-        "block-115",
-        "jev",
-        "system-one",
-        "decision-model",
-        "w1",
-        "dev-infra",
-        "completed"
-      ],
-      "notes": "决策内化弧 W1 队列第 5 点=末项（谨慎档）。2026-09-22 用户裁决「开 按顺序都做完」队列序。范围：impact-map 静态下限之上（fail-closed 红线零改动）的增量建议——scripts/block115-test-suggest.mjs CLI 接收改动文件清单 → askDecision choice 12 测试域+none 分类（conf≥θ 才出建议，否则零建议）→ 展开为定向测试文件建议（只加不减，结构化保证）。P0 ≥100 语料校准 + D-1~D-5 预登记（D-3 precision≥0.80 门；D-4 独立 CLI 不接门禁链）。PoC 失败语义=诚实收缩关闭。2026-09-22 当日整包收口 completed：P0 校准 gate.passed（104 条六域+确定性 docs 前置层，θ=0.8 精度 89.8%/覆盖 94.6%；12 域两轮 72-74% 平台→粗化修正留痕）→ P1 契约 10/10 → P2 dogfood（真实改动集→agent-backend 7 建议 conf=1、docs-only 零建议对照）；closeout 十门全绿。G0 开发期常态 · 不外推 packaged/Provider/GA。",
-      "lastUpdated": "2026-09-22",
-      "completedAt": "2026-09-22"
-    },
-    {
       "id": "BLOCK-116-DECISION-PLATFORM",
       "path": "docs/block-116-decision-platform-plan.md",
       "kind": "work-package",
@@ -3914,28 +2238,6 @@
       ],
       "notes": "决策内化弧 W2 平台化（弧线 §W2 前四件；候选件 agent 可见决策工具仍留候选池）。2026-09-22 用户裁决「你能做就做下去 不要让我裁决 你可以判断的」=启动裁决权授予主 Agent 自行判断；开门条件 W1≥2 点生产稳定已满足（五点全收口）。范围：P0 decision_log 台账（migration 011 additive + decision-log.js best-effort + askDecision optional meta 记账）+ decision-thresholds.js 阈值注册表（阈值与校准证据绑定，改阈值必先重校准的测试机械承载）；P1 契约+校准共享库；P2 观测面（GET /api/ai/decisions/summary + 设置面板 DecisionUsagePanel，BLOCK-79 模式）+ flow + closeout。非范围=阈值热调/台账逐条回放 UI/agent 可见决策工具/任何 W1 判定行为改变（additive）。G0 开发期常态 · 不外推 packaged/Provider/GA。",
       "lastUpdated": "2026-09-22"
-    },
-    {
-      "id": "DECISION-PRIMITIVE-INTERNALIZATION-ARC",
-      "path": "docs/planning/decision-primitive-internalization-arc.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "decision-primitive-internalization-arc",
-      "entrypoint": "docs/DOC-REGISTRY.json",
-      "archivePolicy": "retain_stable_path",
-      "owner": "research",
-      "registeredAt": "2026-09-21",
-      "title": "决策判断模式内化总体规划（W0-W4 五波弧线）",
-      "notes": "长期规划弧（reference，非工作包，不改变 roadmap 优先级、不预授权启动）：判断点 A/B/C/D 分类学（内化思想内核）+ 五波路线 W0=BLOCK-110 地基与PoC → W1 横向复制（marker判别/意图路由/工具预路由，逐点立项）→ W2 平台化（decision_log 台账/阈值配置中心/校准工具化/观测面）→ W3 供给多样化与数据分级路由（云Jev/本地/拒绝出站，兑现 D-A/D-B）→ W4 工程制度内化（dev-infra checklist/AGENTS.md 条目/门禁/反模式红线/cookbook 内化）。全程约束：单工作包串行、A 型规则永不模型化、生成链路零迁移、降级必有、G0 纪律。风险对账含「过度内化」与「供给锁定」。上游=typesafe-jev-system-one-research.md；W0 载体=block-110-jev-decision-integration-plan.md。W1+ 启动均需用户裁决。",
-      "tags": [
-        "decision-primitive",
-        "internalization",
-        "planning-arc",
-        "jev",
-        "system-one",
-        "G0"
-      ]
     },
     {
       "id": "BLOCK-117-LAYA-SUPPLY-VALIDATION",
@@ -4064,24 +2366,6 @@
       "archivePolicy": "retain_stable_path"
     },
     {
-      "id": "BLOCK-124-HARNESS-PRODUCTIZATION",
-      "path": "docs/block-124-harness-productization-plan.md",
-      "capability": "harness-productization",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "harness-productization-plan",
-      "entrypoint": "docs/doc-index-2026-09.md",
-      "registeredAt": "2026-09-26",
-      "tags": [
-        "BLOCK-124",
-        "harness",
-        "productization",
-        "C-13"
-      ],
-      "archivePolicy": "retain_stable_path"
-    },
-    {
       "id": "G0-PLATFORM",
       "capability": "platform-reliability",
       "path": "docs/g0-platform-goal-plan.md",
@@ -4119,17 +2403,6 @@
         "workflow-lineage"
       ],
       "notes": "2026-09-28 用户裁决两视角成对立项。Goal 线下辖工作包种子 BIO-1~BIO-7（信息密度/交互上限/lineage 可视化+继续分析/bulk 链解冻/输入显式化/解读层/领域深化池）；吸收候选池 C-15（本日编入 BIO-3/BIO-4）与 C-12（转 BIO-7 池）；BIO-4 硬依赖 G0-PLATFORM PL-1；dormant 插件解冻（BIO-D1）未经用户裁决不得预激活。 2026-10-09 BLOCK-153 Goal 收口对账：出口判据 verified 证据背书（详见 plan §9），池态/尾巴入候选池 C-24。"
-    },
-    {
-      "id": "G0-GOAL-STAGE-EXPANSION-RECON-2026-09",
-      "path": "docs/g0-goal-stage-expansion-recon-2026-09.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": null,
-      "archivePolicy": "archive_after_completion",
-      "notes": "五粒种子（PL-4/5/6+BIO-5/6）拆包勘察素材：11 子包可裁决单元+关键发现；素材性质（权威在两 Goal plan+backlog），backlog 展开后转 archived。2026-09-29 UI-451~453 会话三路只读勘察产出。",
-      "entrypoint": "docs/README.md"
     },
     {
       "id": "ARTIFACT-PLANE-DIRECTION",
@@ -4173,25 +2446,6 @@
         "local-sovereignty"
       ],
       "notes": "2026-10-21 P0 台账对账：W1–W5/W7 completed（BLOCK-171~176）；W6 改判 partial——CP-19 由 BLOCK-183 交付，CP-16（联邦委托 v2）/CP-17（工作树安全网）/CP-18（成本硬熔断）在注册表无承接包=未立项，需用户裁决单独立项。总纲保持 planned（方向母纲）。 2026-11-21 治理归位包翻 completed（全波次闭环对账在案，frontmatter 滞后第 4 例同族）。"
-    },
-    {
-      "id": "BLOCK-172-CP6-MEMORY-EVALUATION",
-      "capability": "agent-competitiveness",
-      "path": "docs/block-172-cp6-memory-evaluation.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block-172-cp6-memory-evaluation",
-      "entrypoint": "docs/doc-index-2026-10.md",
-      "registeredAt": "2026-10-12",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "agent-competitiveness",
-        "memory-layers",
-        "project-memory",
-        "evaluation"
-      ],
-      "notes": "2026-10-12 CP-6 评估落档：项目记忆文件（.petri/MEMORY.md 读侧有界注入+写侧 workspace_write 治理门继承）已实施；分层/ANN 评估结论=事实生命周期治理优先、ANN 触发条件（>50k 向量或 p95>200ms）登记不预做、召回基线=30 问 top3 命中率法（随知识域包落地）。G0 开发期常态 · 不外推 packaged/Provider/GA。"
     },
     {
       "id": "BLOCK-138-ARTIFACT-PLANE-KERNEL",
@@ -4349,48 +2603,6 @@
       "notes": "2026-10-10 **当日达成**（用户裁决蓝图+三波连打 BLOCK-157/160/163 同日全收口）：满级=G0 天花板定义 + 25 种子全部 completed + 五层画像逐项覆盖（§7.1 蓝图达成宣告）；残余差距=G1+ 画线项（§6 出籍）；W1 内嵌 BLOCK-157/W2=BLOCK-160/W3=BLOCK-163 三包收口笔录链。蓝图留 reference 态作方向 canonical（后续种子迭代在 G1+ 或用户新裁决下另行立项）。"
     },
     {
-      "id": "BLOCK-165-PETRI-OSS-RENAME",
-      "path": "docs/block-165-petri-oss-rename-plan.md",
-      "capability": "platform-branding",
-      "kind": "work-package",
-      "status": "completed",
-      "phase": "DONE",
-      "canonical": true,
-      "truthDomain": "block-165-petri-oss-rename-plan",
-      "entrypoint": "docs/doc-index-2026-10.md",
-      "registeredAt": "2026-10-10",
-      "tags": [
-        "BLOCK-165",
-        "petri",
-        "rename",
-        "open-source",
-        "repo-migration",
-        "codemod"
-      ],
-      "archivePolicy": "retain_stable_path",
-      "notes": "BLOCK-165 换库开源改名 active（用户裁决「立一个独立的工作包 统统修改完成 再上传」+「D0-D7 全按推荐 一次搞完」+定名 Petri）：全仓 gewu/biof3→petri case-aware 替换（内容 1680 文件 27912 处+路径 git mv 目录 21+文件 14）+行为锚八项红绿（db 不变式/env 族/事件桥/token 契约/MCP/CI/builder/IPC）+四基线重锚+4 技能改名与发现桥重建+OSS 三件套（LICENSE/根 README/tagline）+secret 与个人标识扫描+新仓 petri-ops/Petri 推送与旧 origin 改名 origin-biof3 保留；P0→P7 连续执行（dry-run 中途过目门经用户裁决豁免）；BLOCK-161 维持 planned 排队串行在后（token 治理待改名后新前缀上做）。doc:suggest 零建议（如实）。"
-    },
-    {
-      "id": "GEN-UI-MIGRATION-SPEC",
-      "path": "docs/gen-ui-migration-prompt.md",
-      "capability": "gen-ui",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "gen-ui-migration-spec",
-      "entrypoint": "docs/doc-index-2026-10.md",
-      "registeredAt": "2026-10-10",
-      "tags": [
-        "gen-ui",
-        "visualize",
-        "spec",
-        "zcode-reference",
-        "migration"
-      ],
-      "archivePolicy": "retain_stable_path",
-      "notes": "Gen UI 迁移任务书（能力规格真值源）：对 ZCode 参考实现（只读）分析的完整迁移规格——效果定义/六层架构/模型侧契约/解析器/沙箱页面宿主/guest 桥/持久化/分阶段计划/实测十一坑/验收清单/参考代码索引。BLOCK-166 计划（docs/block-166-gen-ui-sandbox-plan.md）引用本件为规格细节真值，裁决与技术选型在 BLOCK-166 plan。"
-    },
-    {
       "id": "DESIGN-CHARTER",
       "path": "docs/design-charter.md",
       "capability": "ui-design-quality",
@@ -4532,73 +2744,6 @@
       "notes": "阶段 3–4 连续推进执行序（2026-10-17 一次性推完计划）completed：13 包（BLOCK-199 收尾~211）全部收口（各行 AUDIT-LOG 在案；W8 尾巴=双机 riders/BK-08 与 i18n 各有 deferred 归宿）；执行表使命完成（本表明文「不是第二进度真相」）。BLOCK-326 机械核对后翻转。"
     },
     {
-      "id": "DESKTOP-EVAL-20261015",
-      "path": "docs/Petri-Desktop-Evaluation-Report-2026-10-15.md",
-      "kind": "audit",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "desktop-eval-20261015",
-      "entrypoint": "docs/doc-index-2026-10.md",
-      "registeredAt": "2026-10-15",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "evaluation",
-        "blueprint",
-        "scorecard",
-        "reference-benchmark",
-        "iteration-roadmap",
-        "G0"
-      ],
-      "notes": "2026-10-15 落档 reference（用户裁决「这应该是个蓝图研判 有落档吗」）：全方位评估报告 v2——进度追踪链（§0 六级读序回答「做到哪里了」）+11 棱镜合并评分卡（4 族：结果/投入/风险/外部标尺）+ZCode/Codex 参照库 evals v2 施工图（catalog 五列/判据七层/mock capture-replay/判据三件套禁 sleep/context_snapshot 棘轮；Apache-2.0 模式借鉴零拷贝）+五步迭代路线（①BLOCK-184 UI 过目清偿批 planned → ②TTFS/v2 二选一 → ③v2 含双后端 attach → ④8 维复测随包 → ⑤收尾族）+外部专家团映射。核心判词=病因从能力缺失转为确认与兑现缺失。进度真值以 §0 追踪链 canonical 台账为准。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "SETTINGS-CAPABILITY-GAP-20261015",
-      "path": "docs/settings-capability-gap-analysis-2026-10-15.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "settings-capability-gap",
-      "entrypoint": "docs/doc-index-2026-10.md",
-      "registeredAt": "2026-10-15",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "settings",
-        "gap-analysis",
-        "zcode",
-        "codex",
-        "shortcuts",
-        "approval",
-        "config-schema",
-        "proxy",
-        "phase-plan",
-        "G0"
-      ],
-      "notes": "2026-10-15 落档 reference（用户指令：全面梳理 ZCode/Codex 设置页全部配置项并与本项目对比给出优先级与分阶段方案）：三方全量盘点（ZCode≈150 项三层落点+zod schema；Codex 103 顶层键/1402 字段路径/9 层优先级+profile+requirements；Petri 8 分区≈60 项六落点无 schema）+架构对比+差距矩阵+优先级表+三阶段落地（速赢4/结构3/治理5）。核心缺口=快捷键面/全局审批档位/设置搜索重置导出/配置 schema 优先级/代理设置/推理档位；Petri 独有优势=决策原语阈值台账/成本熔断/记忆审计。i18n 与 hooks 保持待裁决不并入路线。模式借鉴零拷贝。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "FULL-STACK-BENCHMARK-BLUEPRINT-20261015",
-      "path": "docs/full-stack-benchmark-blueprint-2026-10-15.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "full-stack-benchmark-blueprint",
-      "entrypoint": "docs/doc-index-2026-10.md",
-      "registeredAt": "2026-10-15",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "benchmark",
-        "harness",
-        "ui",
-        "layer-comparison",
-        "upgrade-direction",
-        "zcode",
-        "codex",
-        "blueprint",
-        "G0"
-      ],
-      "notes": "2026-10-15 落档 reference（用户指令「蓝图内容不够全面…后端 harness 与前端界面同类型比较…确定到每个细节点…规划优化升级计划」）：六路只读清点（ZCode/Codex/Petri × 后端/前端）后统一比对——①架构分层三方对照（后端 12 层 + 前端 12 层）②逐层细颗粒缺口表（含机制名+代码锚点+价值+方向判定）③四类筛子（学/借/不做/自强化）④缺口映射回五阶段队列。三反转发现：Petri loop 工程四件套（contract/controller/validators/repair/checkpoint）领先两家、成果面+设计系统棘轮领先、传输面接近平齐；真正落后在协议信封/并行调度/压缩参数化/approval 交集/hooks/context_snapshot/虚拟滚动/testid 合同。模式借鉴零拷贝。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
       "id": "QODER-ESSENCE-ABSORPTION",
       "capability": "qoder-essence-absorption",
       "path": "docs/qoder-essence-absorption-plan.md",
@@ -4644,49 +2789,6 @@
       "notes": "2026-10-27 用户裁决「鼠标放到拖拽的地方有渐变的渲染效果……任何可以变化的窗口不应该被固定宽度的条带干扰影响美观」+「项目摘要和侧边聊天的窗口左侧也不要默认有这么宽 换成 一致的统一规范」（附截图）。拖拽边界悬停统一「细线+渐变高光」规范：workspaceFileTreeResize 4px 实心带重构 / FloatCardResizer 常驻线 3px 收窄（可发现性不回退，v25 教训在案）/ 清 desktop.css 死把手样式；QODER-ESSENCE-ABSORPTION 切片（用户实测反馈，非矩阵行）。"
     },
     {
-      "id": "BLOCK-307-ANNOTATION-HANDOFF",
-      "path": "docs/block-307-annotation-handoff.md",
-      "kind": "handoff",
-      "status": "reference",
-      "canonical": false,
-      "archivePolicy": "archive_when_superseded",
-      "tags": [
-        "handoff",
-        "block-303",
-        "block-304",
-        "block-305",
-        "block-306",
-        "block-307",
-        "annotation",
-        "ui",
-        "g0"
-      ],
-      "notes": "批注交互线交接：BLOCK-303~307 五包已交付（箭头真形态/prompt 溯源/透明淡染/标题栏菜单修复/✓×真实鼠标+拖拽移动+布局）；遗留三条待办（拖拽延迟根因与修法、箭头 pointer-events 漏配、左栏 .kinds 网格布局）+ 验证探针清单 + 3001 手动后端坑 + CDP 踩坑清单。",
-      "registeredAt": "2026-10-28"
-    },
-    {
-      "id": "REMAINING-WORK-EXECUTION-PLAN",
-      "capability": "remaining-work-execution-plan",
-      "path": "docs/remaining-work-execution-plan.md",
-      "kind": "living-plan",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "remaining-work-execution-plan",
-      "entrypoint": "docs/doc-index-2026-10.md",
-      "registeredAt": "2026-10-30",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "remaining-work",
-        "artifact-plane",
-        "ui-evidence",
-        "governance",
-        "harness",
-        "hygiene",
-        "G0"
-      ],
-      "notes": "RW 六包全部收口（2026-10-30：RW-01/02/04/05 completed、RW-03 判销、RW-06 completed 含独立重放复盘）；C 档 6 条人眼清单待用户一次栈窗口；本文件转 reference 保留恢复协议历史。"
-    },
-    {
       "id": "RW-01-3D-ARTIFACT-REVISION",
       "capability": "rw-01-3d-artifact-revision",
       "path": "docs/rw-01-3d-artifact-revision-plan.md",
@@ -4706,27 +2808,6 @@
         "G0"
       ],
       "notes": "RW 队首 completed（2026-10-30）：3D 产物接入成果面四线（kind=model3d/导出即登记桥/薄壳 viewer/一方 validator 描述符）；closeout 十三门 + 实机 18/18（真实 Blender 5.2.3 LTS）；UI-638 in_progress（面板发现腿随 RW-02）。"
-    },
-    {
-      "id": "RW-02-UI-EVIDENCE-PACK-WRITE-BRIDGE",
-      "capability": "rw-02-ui-evidence-pack-write-bridge",
-      "path": "docs/rw-02-ui-evidence-pack-write-bridge-plan.md",
-      "kind": "living-plan",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "rw-02-ui-evidence-pack-write-bridge",
-      "entrypoint": "docs/doc-index-2026-10.md",
-      "registeredAt": "2026-10-30",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "rw",
-        "ui-evidence",
-        "pack",
-        "write-bridge",
-        "approval",
-        "G0"
-      ],
-      "notes": "RW 第二包 completed（2026-10-30）：B 线 C-44 写桥全链（实机 9/9）+ A 线 62 条四档全处置（a 档 9 verified+638 发现腿+d28+b18+c6 清单）；UI-639 in_progress（iframe 端到端随 UI-532）。"
     },
     {
       "id": "BLOCK-322-MODEL3D-FULL-SPECTRUM",
@@ -4873,43 +2954,6 @@
       "notes": "由 scripts/functional-surface-audit.mjs 生成的全量核对矩阵（勿手改，复跑即刷新）：114 契约 / 111 已汇编工具 / 180 IPC 通道 / 285 路由端点 / 7 存储键逐点判定，基线取 git HEAD（在制文件不计入）。2026-11-04 首跑判定 P1=5、P2=5、P3=5；机器可读源=acceptance/functional-audit-2026-11-04/surface-matrix.json。"
     },
     {
-      "id": "EVALUATION-2026-11-04",
-      "path": "docs/Petri-Desktop-Evaluation-Report-2026-11-04.md",
-      "kind": "audit",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "evaluation-2026-11-04",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "registeredAt": "2026-11-04",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "evaluation",
-        "G0",
-        "surface-matrix",
-        "next-phase"
-      ],
-      "notes": "2026-11-04 全面重评（承接 2026-10-15 轮）：工程成熟度 A-(≈4.2/5) vs 产品兑现度 C+(≈2.6/5)。机械取数：958 提交/月、后端 158141 行 + 前端 151799 行、115 工具、285 路由、168 IPC、976 测试文件、1919 验收证据、460 文档、closeout 14 门、矩阵 P1=0/P2=0/P3=2。七维度缺口与优化方向 + 下阶段任务清单 P0(T-A 通用任务基准实测/T-B 13 条实机证据清偿) P1(性能基线/证据资产化/扩展生态可用性) P2(packaged 回归/G0→G1 出籍判据)。核心结论：集成债已清，上轮点名的四个价值兑现短板均未动。"
-    },
-    {
-      "id": "NEXT-PHASE-PROGRAM-2026-11-05",
-      "capability": "next-phase-program-2026-11-05",
-      "path": "docs/next-phase-program-2026-11-05.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "next-phase-program-2026-11-05",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "registeredAt": "2026-11-05",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "program",
-        "planning",
-        "G0",
-        "next-phase"
-      ],
-      "notes": "2026-11-05 下一阶段更新计划总纲（用户「按照我们的工作模式做个全方位的更新计划，后面就是逐个开发」）。依据 Petri-Desktop-Evaluation-Report-2026-11-04。含工作模式契约（单包串行/三段式/复核门/基线纪律/证据纪律）、7 个串行包依赖图、逐包开工与收口命令级检查单、防跑偏红线 10 条、进度台账。机器可读索引=acceptance/program-2026-11-05/index.json。零产品代码改动。"
-    },
-    {
       "id": "BLOCK-348",
       "capability": "block-348-universal-agent-eval",
       "path": "docs/block-348-universal-agent-eval-plan.md",
@@ -4942,57 +2986,6 @@
       "notes": "2026-11-05 收口 completed（总纲包 1/7）。8 跨域任务 real provider（deepseek-chat）判据冻结实测：自主完成率 6/8（机械口径）/干预 0/工具选择 24/24/产物可用性 23/24；实锤 P1=上下文熔断裁剪破坏 tool 配对（入池 C-45 待裁决）；T4 浏览器 headless 环境不可得。报告=docs/block-348-eval-report.md，证据=acceptance/block-348/，单测 test/block348-task-suite.test.mjs 9/9（判据冻结指纹 4b69b2d092bcae22）。"
     },
     {
-      "id": "BLOCK-348-EVAL-REPORT",
-      "path": "docs/block-348-eval-report.md",
-      "kind": "audit",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block-348-eval-report",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "registeredAt": "2026-11-05",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "program-2026-11-05",
-        "BLOCK-348",
-        "evidence"
-      ],
-      "notes": "BLOCK-348 实测报告：四项度量总表 + 逐任务结果 + 短板分级清单（P1 压缩断链/P2 headless 浏览器桥/P3×3）+ 复跑命令。判据表冻结指纹 4b69b2d092bcae22。"
-    },
-    {
-      "id": "BLOCK-349-CLEARANCE-REPORT",
-      "path": "docs/block-349-clearance-report.md",
-      "kind": "audit",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block-349-clearance-report",
-      "entrypoint": "docs/README.md",
-      "registeredAt": "2026-11-05",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "program-2026-11-05",
-        "BLOCK-349",
-        "evidence"
-      ],
-      "notes": "BLOCK-349 清偿报告：环境清单 8 项 + 13 条终态表（10 verified + 3 cancelled 均带何时可补）+ 过程发现（pack deseq2.R 语法错 P2 / resultSurfaces 回流缺失 / 文件树复击惰性）+ 判据口径漂移如实登记。"
-    },
-    {
-      "id": "BLOCK-350-PERF-REPORT",
-      "path": "docs/block-350-perf-report.md",
-      "kind": "audit",
-      "status": "reference",
-      "truthDomain": "block-350-perf-report",
-      "entrypoint": "docs/README.md",
-      "registeredAt": "2026-11-05",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "program-2026-11-05",
-        "BLOCK-350",
-        "evidence"
-      ],
-      "notes": "BLOCK-350 性能基线报告：三场景数值（冷启 546ms/长会话 20ms/大树 12ms，采样 5 中位+60% 容差）+ ④ packaged skipped（环境不可得，BLOCK-353 补建）+ 门接线（quality:perf 入 closeout 15 门）+ 负测契约 6/6 + electron-builder ABI 副作用注记。",
-      "canonical": true
-    },
-    {
       "id": "BLOCK-351-EAR-DEFINITION",
       "path": "docs/block351-ear-definition.md",
       "kind": "governance",
@@ -5008,57 +3001,6 @@
         "governance"
       ],
       "notes": "EAR 口径定义（冻结）：分子=acceptance 文件被 test 源码字面引用 ∧ impact-map 规则匹配；分母=acceptance 全量禁缩；达标线 40% 棘轮只进不退；不可资产化登记即止。"
-    },
-    {
-      "id": "BLOCK-352-SHELF-REPORT",
-      "path": "docs/block-352-shelf-report.md",
-      "kind": "audit",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block352-shelf-report",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "registeredAt": "2026-11-05",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "program-2026-11-05",
-        "BLOCK-352",
-        "evidence"
-      ],
-      "notes": "BLOCK-352 货架点验报告：三货架 21+2 项全判定（17 available/4 detour 带绕路步骤/0 shell）；插件 3 件真跑真 artifact；MCP stdio 握手 21 工具；判词修正=无空壳。"
-    },
-    {
-      "id": "BLOCK-353-REGRESSION-REPORT",
-      "path": "docs/block-353-regression-report.md",
-      "kind": "audit",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block353-regression-report",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "registeredAt": "2026-11-05",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "program-2026-11-05",
-        "BLOCK-353",
-        "evidence"
-      ],
-      "notes": "BLOCK-353 打包回归报告：两处打包阻断缺陷（boot 三层断链+双 ABI 漂移）实锤修复；四项健康全绿；T2 真跑与 dev 一致；④ 性能基线补建 469ms 闭环；构建铁律沉淀。"
-    },
-    {
-      "id": "BLOCK-354-READINESS-REPORT",
-      "path": "docs/block-354-readiness-report.md",
-      "kind": "audit",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block354-readiness-report",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "registeredAt": "2026-11-05",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "program-2026-11-05",
-        "BLOCK-354",
-        "evidence"
-      ],
-      "notes": "G0→G1 出籍就绪度报告：6/6 达标（脚本零人工干预复算）；宣称红线=出籍就绪≠已出籍，G1 启动需用户显式发令。"
     },
     {
       "id": "BLOCK-349",
@@ -5223,38 +3165,6 @@
       "notes": "2026-11-05 收口 completed（总纲包 6/7）。实锤并修复两处打包阻断缺陷（src/依赖/electron-shim 三层 boot 断链 + better-sqlite3 双 ABI 漂移）→ 打包态四项健康全绿（后端 1s/迁移 21 文件 71 表/R+Python ✓）+ T2 数据任务真跑 completed 四判据全过 + 与 dev consistent=true。④ 性能基线补建 469ms 闭环。GUI 直启验证=用户实机 reopen。报告=docs/block-353-regression-report.md。"
     },
     {
-      "id": "BLOCK-354",
-      "capability": "block-354-g0-exit-criteria",
-      "path": "docs/block-354-g0-exit-criteria-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-354-g0-exit-criteria",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "registeredAt": "2026-11-05",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "program-2026-11-05",
-        "P2",
-        "G0"
-      ],
-      "touchSurface": [
-        "scripts/block354-*.mjs",
-        "test/block354-*.test.mjs",
-        "docs/block-354-*.md",
-        "acceptance/block-354/**",
-        "test/impact-map.json"
-      ],
-      "sharedBaselines": [
-        "test/impact-map.json",
-        "test/functional-surface-baseline.json",
-        "test/model-surface-baselines.json",
-        "test/knip-baseline.json",
-        "eslint-suppressions.json"
-      ],
-      "notes": "2026-11-05 收口 completed（总纲包 7/7）。出籍就绪度 6/6 达标（脚本零人工干预复算）：①基准 ②清偿 ③性能基线 ④EAR 43.3% ⑤货架 ⑥packaged 一致；负测 6/6（移证据判未达/EAR 跌破/恢复回升）；**宣称红线=出籍就绪≠已出籍，G1 启动需用户显式发令**。本包不启动 G1。报告=docs/block-354-readiness-report.md。"
-    },
-    {
       "id": "EVALUATION-2026-11-05",
       "path": "docs/Petri-Desktop-Evaluation-Report-2026-11-05.md",
       "kind": "audit",
@@ -5288,23 +3198,6 @@
         "post-C48"
       ],
       "notes": "2026-11-05 C-48 更新后复核的精准任务卡（HEAD a8796ed7）。修订 11-05 早版评估两处偏差：quality:perf 非稳定红（当次 4 绿 / closeout PASS 16 门，属波动）→ T-2 降级 J-1；C-48 打包 GUI 断链已销号 → T-4 移出。当前精准任务 8 项：A 组需发令/授权 4 项（A-1 C-45 P1 压缩 tool 配对 / A-2 C-46 pack 仓授权 / A-3 G1 裁决 / A-4 C-47 需人工归因）；B 组本仓可执行 3 项（B-1 348 套件 v2 / B-2 四个 detour / B-3 用户向能力地图）；C 组人工观察 1 项（O-1 屏幕观感与点击体感）。每项写死启动条件、精确文件、动作、验收、命令、体量。单一建议=先发 BLOCK-355 开整（C-45）。"
-    },
-    {
-      "id": "NEXT-BATCH-PROGRAM-2026-11-05",
-      "path": "docs/next-batch-program-2026-11-05.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "next-batch-program-2026-11-05",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "registeredAt": "2026-11-05",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "batch-program",
-        "G0",
-        "auto-advance"
-      ],
-      "notes": "2026-11-05 第二批一次性编排（用户「有几个 block 要做，一次性安排好，逐个推完，中间不用问我意见」）。4 个串行包 355→358；三项客观排除=C-46 pack 仓（兄弟仓不在工作区）/ G1 启动（需显式发令）/ O-1 屏幕观感（人工）。含统一执行协议 9 步与进度台账。"
     },
     {
       "id": "BLOCK-355",
@@ -5403,40 +3296,6 @@
       "notes": "2026-11-05 立项 planned（第二批总纲，批量开工授权已给，逐包自动推进不逐项确认）。文件树分页归因（C-47）。依据 docs/next-tasks-2026-11-05.md。 | 2026-11-05 收口：C-47 结论 observed_but_not_reproduced（B3 观察在场、headless 未独立复现、根因未归因），不猜测性修复、不销票；证据回放脚本 + 3 个静态候选竞态点；契约 5/5。报告=docs/block-358-report.md。"
     },
     {
-      "id": "BLOCK-355-REPORT",
-      "path": "docs/block-355-report.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block-355-report",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "registeredAt": "2026-11-05",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-355",
-        "C-45",
-        "G0"
-      ],
-      "notes": "C-45 收口报告：根因=三档贪心拆链 + age 升序倒置；三层修复；T7 冻结场景复跑 completed。"
-    },
-    {
-      "id": "BLOCK-356-SUITE-V2-REPORT",
-      "path": "docs/block-356-suite-v2-report.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block-356-report",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "registeredAt": "2026-11-05",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-356",
-        "task-suite",
-        "G0"
-      ],
-      "notes": "通用任务套件 v2 收口报告：判据双语内容等价物、两次全套复跑 7/8、T6 波动如实登记。"
-    },
-    {
       "id": "CAPABILITY-MAP",
       "path": "docs/capability-map.md",
       "kind": "reference",
@@ -5452,41 +3311,6 @@
         "G0"
       ],
       "notes": "BLOCK-357 生成的用户向能力地图（按能力域组织，17 域）。生成器 scripts/block357-capability-map.mjs；勿手改；测试 test/block357-shelf-and-map.test.mjs 校验产物一致性。"
-    },
-    {
-      "id": "BLOCK-357-REPORT",
-      "path": "docs/block-357-report.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block-357-report",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "registeredAt": "2026-11-05",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-357",
-        "shelf",
-        "capability-map",
-        "G0"
-      ],
-      "notes": "4 个 detour 逐件裁决 + 能力地图生成器收口报告；如实声明未清零 4D。"
-    },
-    {
-      "id": "BLOCK-358-REPORT",
-      "path": "docs/block-358-report.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "block-358-report",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "registeredAt": "2026-11-05",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "block-358",
-        "C-47",
-        "G0"
-      ],
-      "notes": "文件树分页 C-47 归因收口报告：观察未复现、根因未归因、票保持 open；第二批四包全部收口。"
     },
     {
       "id": "BLOCK-359",
@@ -5913,215 +3737,6 @@
       "notes": "第三轮方向蓝图。2026-11-09 用户预授权连续工作后转 active(living-plan) 并由 BLOCK-385~392 八包执行完毕：H0-H7 全部收口，34 条缺口逐件定终态（done 5/done-partial 15/retain 12/pending_human_eye 1/external-blocked 1），十一维终验四升七平零降（达标 3/11）。终验报告=docs/block-392-post-s7-h7-final-report.md。G0 开发期常态 · 不外推 packaged/Provider/GA。"
     },
     {
-      "id": "M-BLUEPRINT-2026-11-11-PROGRAM",
-      "path": "docs/m-blueprint-2026-11-11-program.md",
-      "kind": "living-plan",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "m-blueprint-2026-11-11-program",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "next-stage",
-        "m-blueprint",
-        "long-task"
-      ],
-      "notes": "第六轮 M0-M7 程序状态台账（living-plan，层 2 常驻不占串行槽位）。唯一审计输入=acceptance/m-blueprint-2026-11-11/FULL-AUDIT-AND-BLUEPRINT.md + EXECUTION-PROMPT.md（acceptance 非 managedRoot，按 PATH_INVALID 契约由本台账指向，原件零触碰）。用户 2026-11-11 预授权连续工作裁决留痕。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "BLOCK-426-M0-CRITERIA-CALIBRATION",
-      "capability": "block-426-m0-criteria-calibration",
-      "path": "docs/block-426-m0-criteria-calibration-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block-426-m0-criteria-calibration",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "COMPLETED",
-      "touchSurface": [
-        "scripts/m-blueprint-m0-criteria.mjs",
-        "test/m0-criteria-calibration.test.mjs",
-        "docs/m-blueprint-2026-11-11-program.md",
-        "docs/block-426-m0-criteria-calibration-plan.md",
-        "acceptance/m-blueprint-2026-11-11/m0/**"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "m-blueprint",
-        "m0",
-        "criteria"
-      ],
-      "notes": "M0 判据校准与可信起点（零产品行为变化）：14 门当次复取样 / 状态对账门 / gap-ledger 只读视图 / 数字口径单源 / WIP owner 归属。HK-01 红→绿负测 7/7。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "BLOCK-428-M2-LONG-TASK-RESUME",
-      "path": "docs/block-428-m2-long-task-resume-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": false,
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "COMPLETED",
-      "touchSurface": [
-        "core/petri-server/agent-tools/long-task-resume.js",
-        "scripts/m-blueprint-m2-resume-gate.mjs",
-        "test/m2-long-task-resume.test.mjs",
-        "test/m2-resume-gate.test.mjs",
-        "acceptance/m-blueprint-2026-11-11/m2/**"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "m-blueprint",
-        "m2",
-        "long-task"
-      ],
-      "notes": "M2 长任务可靠性：单一纯模块收敛 append-only transcript + hydrate 中断 tool result 合成 / checkpoint 写读校验（损坏 fail-closed）/ 8 阶段任务图（maxConsecutiveErrors 暂停 + 失败重派 + kill/resume 不回退）/ commandId CAS + ACK duplicate-stale-noop / 单一 owner 持久化租约。HK-01 14/14、gate:long-task-resume 连续 3 轮 PASS。DB 层 UNIQUE(task_id,seq) 因触及 perf 基线 HOT_PATH_FILES 登记 external-blocked；9223 实机腿 external-blocked；schema/server/agent-task-store 零改动。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "BLOCK-429-M3-TOOL-CAPABILITY",
-      "path": "docs/block-429-m3-tool-capability-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": false,
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "COMPLETED",
-      "touchSurface": [
-        "core/petri-server/agent-tools/tool-capability.js",
-        "scripts/m-blueprint-m3-capability-gate.mjs",
-        "test/m3-tool-capability.test.mjs",
-        "test/m3-capability-gate.test.mjs",
-        "acceptance/m-blueprint-2026-11-11/m3/**"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "m-blueprint",
-        "m3",
-        "tool-capability"
-      ],
-      "notes": "M3 上下文与工具能力面：compact 五字段恢复契约 + 有界重读 / 跨表只读对账门（CONTRACTS ⊆ TOOL_METADATA）/ 声明驱动拓扑并行调度与合成取消结果 / 结果预算落 artifact 与错误结构化投影 / 权限 fail-closed + 竞速 settled 闩 + 可恢复拒绝（needsApproval 真实生产消费者）/ untrusted 包装与来源标注。HK-01 18/18、gate:tool-capability 0 issues、lint 0。不改四表与 workspace_exec 默认放行裁决；生成器改造（新增 1 工具 7→1）done-partial 归 M6-A。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "BLOCK-430-M4-EVAL-OBSERVABILITY",
-      "path": "docs/block-430-m4-eval-observability-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": false,
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "COMPLETED",
-      "touchSurface": [
-        "core/petri-server/agent-tools/long-task-observability.js",
-        "scripts/m-blueprint-m4-fixture.mjs",
-        "scripts/m-blueprint-m4-observability-gate.mjs",
-        "test/m4-long-task-observability.test.mjs",
-        "test/m4-observability-gate.test.mjs",
-        "acceptance/m-blueprint-2026-11-11/m4/**"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "m-blueprint",
-        "m4",
-        "observability"
-      ],
-      "notes": "M4 评测与可观测：1000 轮本地 fixture（生成/校验/删除三命令 + manifest，零出网零真实 Provider）/ 成功率·完成度·跨恢复一致性基线（claimStableLongTask 恒 false）/ traceId 五类节点持久化投影 / usage 三层事实表 + 失败请求记账 / 用户可感性能常驻门（400+ 节点必红）+ 零依赖窗口化。HK-01 14/14、gate:long-task-observability 0 issues、lint 0。evals:run 当次 1/9 PASS（ECONNRESET，external-blocked）；evals:gate 恢复既有证据后 exit 0 明确标注复用、不冒充当次通过；evals-run 覆写 smoke-latest.json 已自纠恢复 HEAD 版。closeout 接线/perf 扩面/real 档 external-blocked 或 W 类。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "BLOCK-431-M5-SECURITY-HARDENING",
-      "path": "docs/block-431-m5-security-hardening-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": false,
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "COMPLETED",
-      "touchSurface": [
-        "core/petri-server/agent-tools/security-boundaries.js",
-        "scripts/m-blueprint-m5-security-gate.mjs",
-        "test/m5-security-boundaries.test.mjs",
-        "test/m5-security-gate.test.mjs",
-        "acceptance/m-blueprint-2026-11-11/m5/**"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "m-blueprint",
-        "m5",
-        "security"
-      ],
-      "notes": "M5 安全与正确性纵深（不委派）：8 类判据收敛单一纯模块——per-boot token + 全局 Origin / MCP command 白名单 / drag 登记根+realpath+basename+长度 / 帧导航 allowlist + 权限 session 全覆盖 / tar 条目 + zip 失败清理 / 假成功治理统一失败信封 + DDL 静默判红 / git grep fail-closed + 日志脱敏 / limit-offset + 原子写。HK-01 15/15、gate:m5-security 0 issues、lint 0、quality:secret/arch PASS。不改 workspace_exec 默认放行裁决；生产接线 done-partial 归 M6-A（带 BLOCK-92 拆前拆后同套绿基线）。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "BLOCK-432-M6-ENGINEERING-DEBT",
-      "path": "docs/block-432-m6-engineering-debt-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": false,
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "COMPLETED",
-      "touchSurface": [
-        "scripts/m-blueprint-m6-debt-gate.mjs",
-        "test/m6-engineering-debt.test.mjs",
-        "acceptance/m-blueprint-2026-11-11/m6/**"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "m-blueprint",
-        "m6",
-        "engineering-debt"
-      ],
-      "notes": "M6 工程债务与体验 A–F 六组组内串行：全部为只读视图/判据/决策材料，零改写基线（silent-catch 412 / knip 330 / code-size 86605 / arch-cycles 12 / UI debt 35 / surface-matrix 在制 WIP 零触碰）。三矩阵共用 schema 只读对账 + IPC 三真相视图 / 巨型文件只读清单 / 静默 catch 分域下降表 / 165 通道逐件分诊（结构·行为双列）/ W 类零触碰 + E 类人眼路线（pending_human_eye 签字槽全空）/ U 类材料（pending_user_ruling 不改默认）。HK-01 9/9、gate:m6-debt 0 issues、lint 0。六组终态均 done-partial / W / U / E，无一组冒充 done 或 verified；补腿条件逐组在册，M7 gap-ledger 终态化。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "BLOCK-433-M7-FINAL-CLOSEOUT",
-      "path": "docs/block-433-m7-final-closeout-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": false,
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "COMPLETED",
-      "touchSurface": [
-        "scripts/m-blueprint-m7-final.mjs",
-        "test/m7-final-closeout.test.mjs",
-        "acceptance/m-blueprint-2026-11-11/m7/**"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "m-blueprint",
-        "m7",
-        "closeout"
-      ],
-      "notes": "M7 总收口与证据：70 条发现 + 12 差距逐件终态（机械解析、零 in_progress、零编造计数）/ 十一维第八列复评（不回溯改第七列）/ 长任务自证包 / 六件套回写 / 蓝图由 candidate 转 completed（正式注册流程）。HK-01 7/7、逐件终态门 0 issues、lint 0；gate:post-h9-contracts 186/186 全绿。干净树 closeout:full 三连受 W 类在制 WIP 拦停，按 G0 纪律与零触碰红线如实登记并给补腿条件，不冒充通过。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "BLOCK-434-M5-WIRING-CLOSEOUT",
-      "path": "docs/block-434-m5-wiring-closeout-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": false,
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "COMPLETED",
-      "touchSurface": [
-        "scripts/secret-scan.mjs",
-        "core/petri-server/bootstrap.js",
-        "core/petri-server/helpers/ddl-migrate.js",
-        "core/petri-server/routes/ai-memory.js",
-        "src/plugin/zip.js",
-        "test/m5a-production-wiring.test.mjs",
-        "core/petri-server/mcp/client-manager.js"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "m-blueprint",
-        "m5",
-        "wiring"
-      ],
-      "notes": "M5 判据层→生产路径接线（5 项判据接线：4 done + 1 done-partial 带 U 类待裁决）：W1 secret-scan git grep 故障 fail-closed / W2 全局 Origin 门挂载（只拦真实 http(s) 不可信来源，Origin:null+token 语义零破坏）/ W3 ai-memory 迁移期 DDL 收敛单一入口 ddl-migrate / W4 zip 解压失败清理半成品目录 / W5 MCP stdio spawn 前接入 adjudicateStdioConfig（注入硬化恒生效；命令白名单按 PETRI_MCP_COMMAND_ALLOWLIST 显式生效，默认不收窄=U 类待裁决）。HK-01 10/10（含 7 项边界负测与 spawn 顺序断言）；改动 6 文件 lint 0、quality:arch/secret PASS、docs:check 579、reconcile 0 issues、silent-catch PASS；test:changed 1778 项 2 fail 仍为同一 W 类两红。仍 done-partial：drag 登记根（需新 IPC 通道）、帧导航 allowlist（需主进程装配+9223 实机腿）。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
       "id": "BLOCK-446-CREDENTIAL-FILE-ENCRYPTION",
       "path": "docs/block-446-credential-file-encryption-plan.md",
       "kind": "work-package",
@@ -6220,33 +3835,6 @@
       "registeredAt": "2026-11-17"
     },
     {
-      "id": "BLOCK-469",
-      "path": "docs/block469-img2threejs-shim-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block469-img2threejs-shim",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "CLOSED",
-      "touchSurface": [
-        "docs/block469-img2threejs-shim-plan.md",
-        "sidecars/img2threejs-shim/spec-gate.mjs",
-        "test/block469-img2threejs-shim.test.mjs",
-        "acceptance/block469-img2threejs-shim/"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "img2threejs",
-        "borrow-shape",
-        "quality-gate",
-        "source-c",
-        "G0"
-      ],
-      "registeredAt": "2026-11-18",
-      "notes": "2026-11-18 立项（用户预授权 R4=img2threejs 借形封装首片；五步串行 S5 最后一步，B-5 延续）。范围=只读核实 IMG2THREEJS-EVALUATION.md（不联网/不装包/不进宿主目录）+ 抽质量门禁范式（script-enforce/fail-closed/pass-gated/per-region confidence）成 sidecars/img2threejs-shim/spec-gate.mjs 纯 JS 受治理骨架 + HK-01 契约测试。外部服务默认关（hosted TRELLIS/Context7 等默认 deny、无 transport）；零整包安装证明；零产品依赖；不碰 agent 内核/SceneSpec/capability 开合/观感。非范围=整包安装/Python 脚本复制/doctor/宿主目录写入/来源 C 真重建/G1+。plan=docs/block469-img2threejs-shim-plan.md。【收口 2026-11-18】只读核实 IMG2THREEJS-EVALUATION.md（零联网/零安装/零宿主目录）+ 抽门禁范式（fail-closed 不写 factory / pass-gated 逐阶 / per-region confidence / 外部服务默认关）成 sidecars/img2threejs-shim/spec-gate.mjs 纯 JS 受治理骨架；HK-01 红 1→绿 7/7 + 零整包安装证明 + 零依赖面断言；knip 346 键冻结无新增 + lint ledger 2441 PASS；零产品代码/UI/观感，外部服务默认 deny 无 transport。证据=acceptance/block469-img2threejs-shim/。"
-    },
-    {
       "id": "BLOCK-468",
       "path": "docs/block468-infra-debt-settlement-plan.md",
       "kind": "work-package",
@@ -6273,33 +3861,6 @@
       ],
       "registeredAt": "2026-11-18",
       "notes": "2026-11-18 立项（用户预授权 R5=基础设施清偿批；五步串行 S4，治理批无产品代码）。范围=① 修 lint-ledger --update 死代码路径（抽 planWarnBaselineUpdate 纯函数：基线在场可下调、任一域上涨拒绝、缺席首打；棘轮语义不放宽）+ 工具负测红绿（BLOCK-426 判据侧证据先例）；② Q-MATRIX §5 统计行（qoder-essence-absorption-plan.md:318）收拢到 BLOCK-263 changelog 口径 74/21/0/7=102（来源 §12 :769）；③ knip 346 键逐类定性旁挂报告落 acceptance（不放宽守卫）。非范围=产品代码/UI/观感/任何基线放宽/C-53 P2-P7/G1+。plan=docs/block468-infra-debt-settlement-plan.md。【收口 2026-11-18】① lint-ledger --update 死代码修复（planWarnBaselineUpdate 纯函数：缺席 create / 上涨 reject / 下降下调，棘轮不放宽）+ 工具负测红 4→绿 4/4，既有 lint 负测 34/34、quality:lint:ledger PASS（2441 基线不动）；② Q-MATRIX §5 统计行（qoder-essence-absorption-plan.md:318）收拢到 BLOCK-263 口径 ✅74/🟡21/🔴0/⛔7=102（与 §12 :769 两处一致）；③ knip 346 键逐类定性报告 acceptance/block468-infra-debt/knip-qualification-report.md（exports71/files146/types129，守卫不放宽）；单源 JSON 重生成 406 规则/621 文档（L0-8 15/15）。零产品代码/UI/观感/基线放宽。证据=acceptance/block468-infra-debt/。"
-    },
-    {
-      "id": "BLOCK-467",
-      "path": "docs/block467-3d-p4-reconciliation-gym-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block467-3d-p4-reconciliation-gym",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "CLOSED",
-      "touchSurface": [
-        "docs/block467-3d-p4-reconciliation-gym-plan.md",
-        "sidecars/three-live-runner/gym.mjs",
-        "test/block467-gym-orchestrator.test.mjs",
-        "acceptance/block467-3d-p4/"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "3d-p4",
-        "agent-gym",
-        "three-live",
-        "reconciliation",
-        "G0"
-      ],
-      "registeredAt": "2026-11-18",
-      "notes": "2026-11-18 立项（用户预授权 R3=3D Agent Gym 编排首片；五步串行 S3）。范围=3D 蓝图 §9 里程碑对账（M0=459/M1=460/M2=462 部分/M3=463/M4=本次；461 属 W11 非 3D，明确排除）+ three-live-runner 新增 gym.mjs 编排（reset→step×N→close 语义，CLI reset/step+session finalize，MCP gym_close CLI-only 缺口如实登记；消费 BLOCK-459 探针 GLB；JSON 证据 sha256 在册）。HK-01 红绿+digest 双跑一致+失败诚实；只做编排与证据、不引训练框架（R3 边界）；零新增产品依赖（three-live 隔离 sidecar）。非范围=训练框架/R L/策略网络/agent 内核/three-live 包/capability 开合/G1+。plan=docs/block467-3d-p4-reconciliation-gym-plan.md。【收口 2026-11-18】§9 里程碑对账表落 acceptance/block467-3d-p4/MILESTONES-RECONCILIATION.md（M0=459/M1=460/M3=463 闭环、M2=462 部分闭环、M4=本次；461 属 W11 非 3D 排除）；gym.mjs 编排 reset→step×N→finalize（CLI gym_close 缺席、MCP-only 如实登记），真跑 BLOCK-459 探针 GLB verdict=pass、digest=4015235a…、证据 sha256=b7e4fbbb… 在册；HK-01 红 6→绿 6/6 + digest 双跑一致 + 失败诚实；零新增依赖/零训练框架/零观感面；knip files::gym.mjs 动态入口定性。证据=acceptance/block467-3d-p4/。"
     },
     {
       "id": "BLOCK-466",
@@ -6358,25 +3919,6 @@
       "notes": "2026-11-18 立项（用户预授权 2026-11-18「梳理剩余工作+不用人参与的提示词」R1=C-53 仅 P0+P1；五步串行 S1）。C-53 母规划=AUDIT-LOG 条目/候选池；本包为独立可收口验收边界（快照+包+测试）立 BLOCK-465。范围=P0 设计基线冻结（collectDesignBaseline 纯函数机械复算 design-charter/theme token 契约/UI 债 38/组件规则/registry+AUDIT-LOG 状态面，快照可复算）+ P1 设计上下文包硬化（同真源派生 resources/design-context/ 模型可读输入，沿 compose-templates 先例，被最小消费测试锚定）。HK-01 红绿先行+篡改负测；零新增产品依赖/零 UI 写面/零观感代签。非范围=C-53 P2-P7（停下等下批授权）/新产品 Skill（C-52 design-brief 已在）/档位预算变更/G1+。plan=docs/block465-c53-design-baseline-context-pack-plan.md。【收口 2026-11-18】P0=collector 9 冻结读数快照可复算（--check exit 0，readings 9 + captureContext 2）；P1=resources/design-context/ 模型可读输入（design-context.json+manifest.json，sha256 一致）被消费测试 8/8 锚定（含篡改负测）；HK-01 红 1→绿 8/8；theme-token 19/19 + docs/ui-audit 绿；零新增依赖/零 UI 写面/零观感代签。证据=acceptance/block465-c53-p0p1/。C-53 P2-P7 按 R1 停下等下批授权。"
     },
     {
-      "id": "GEN-UI-DATA-PLANE-EVALUATION-2026-11-17",
-      "capability": "gen-ui-data-plane-evaluation",
-      "path": "docs/gen-ui-data-plane-evaluation-2026-11-17.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "gen-ui",
-        "json-render",
-        "data-plane",
-        "evaluation",
-        "pending-user-ruling"
-      ],
-      "registeredAt": "2026-11-17",
-      "notes": "2026-11-17 Gen UI 数据面形态演进全方位评估（决策材料，用户裁决「我有这个想法了 你可以全方位评估一下 落文档」）：json-render（Vercel Generative UI）调研 + 仓库双线只读探查 → 现状结论=Gen UI 数据面已有 BLOCK-166/168/174/175/196 交付链（HTML fragment 沙箱 + CP-11 数据绑定，dim6 5.0/5 满锚），本方向为其上的形态演进非从零立项；差距=审计单元/治理契约/流式/领域扩展四点结构性升级；推荐路径 A=借形自实现 mini spec 引擎（零新依赖，通电 ResultNode 未通电插座 + 复用 get-data/directive parser），路径 B 引包需另过 DEPENDENCY-CHANGE-CHECKLIST；双形态并存非替代；三裁决点 U-G1/G2/G3 pending_user_ruling，Agent 不代答；不触碰 Result Studio 资格线、不重写 artifact-plane-direction、不启动工作包。"
-    },
-    {
       "id": "3D-AUTHORING-DOMAIN-CHARTER",
       "capability": "3d-authoring-domain-charter",
       "path": "docs/3d-authoring-domain-charter.md",
@@ -6397,25 +3939,6 @@
       "notes": "2026-11-17 3D 造物域稳定顶层设计（用户裁决「必须包含一份总体蓝图……保持稳定，作为长期不变的顶层设计依据……分阶段方案须与总体蓝图保持一致，冲突以总体蓝图为准」）。canonical charter：冻结 §1 核心目标（五条北极星，含不动通用主线/Scene IR 枢纽）/§2 范围边界（含全部排除项）/§3 七条关键原则（内核零改动/fail-closed/三源并存等）/§4 约束条件；§5 稳定性契约=冻结项清单 + 六步变更评估（触发条件/影响面/依赖复评/用户裁决/三件套回写/版本留痕）+ 派生层一致性自查；§6 派生实施层索引（blueprint/dependency-ruling/IMG2THREEJS 评估/C-54 投影）。所有 3D 派生文档冲突时以本文件为最终依据。kind=reference status=active canonical=true，不启动工作包、不改运行时、默认行为不变。G0 开发期常态 · 不外推 packaged/Provider/GA。"
     },
     {
-      "id": "3D-AUTHORING-DEPENDENCY-RULING-2026-11-17",
-      "capability": "3d-authoring-domain",
-      "path": "docs/3d-authoring-dependency-ruling-2026-11-17.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "3d-authoring",
-        "dependency-ruling",
-        "decision-material",
-        "G0",
-        "ruled-2026-11-18"
-      ],
-      "registeredAt": "2026-11-17",
-      "notes": "2026-11-17 3D 造物域五方依赖与授权裁决材料（从属于 3D-AUTHORING-DOMAIN-CHARTER）：U-3D-D1 sand3d（推荐隔离探针）/D2 three-live（引入但 MCP+adapter 隔离）/D3 立项首包（先立 P0 探针包）/D4 Polyfork（引入，授权核清后，含禁再分发.mjs/HD+禁商业资产生成器红线）/D5 img2threejs（借形封装不整包，外部服务默认关）。每项按 DEPENDENCY-CHANGE-CHECKLIST 四问（替代/许可证维护度/影响面/退出成本）答全，五段式（现状/候选/四问/风险/推荐/状态）；2026-11-18 用户端到端预授权批量裁决 B-1..B-5 已逐项回填 ruled（原话+日期在各 U 状态行；B-10 观感不适用预置）。P0 探针包=BLOCK-459。不启动工作包、不改运行时。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
       "id": "PETRI-MASTER-CHARTER",
       "capability": "petri-master-charter",
       "path": "docs/petri-master-charter.md",
@@ -6434,25 +3957,6 @@
       ],
       "registeredAt": "2026-11-17",
       "notes": "2026-11-17 Petri 全局稳定总蓝图（用户裁决「摊子铺的有点大 如果你漏掉了什么 我也不知道 你能否详细稳定下来呢 应该不仅仅是3D的内容 全局总蓝图」）。性质=全局导航/稳定性锚/完整性对照，非第二真相：不重定义方向/阶段/任务/状态，全部指针化。§1 全局冻结层明示既有 canonical 权威链（愿景→v1 路线图→next-steps+blueprint→handoff→专项）+ 北极星 + G0 永久基础 + 产品个性纪律 + 工程不变量；§2 范围边界；§3 七条关键原则；§4 穷尽索引全部在册工作面（registry 现读 607 文档/9 kind/active49/planned5，顶层方向面/执行面/待裁决签字面/候选池/治理基础设施面）；§5 稳定性契约（冻结项+六步变更评估+冲突仲裁表）；§6 完整性自检命令。kind=reference status=active canonical=true，不启动工作包、不改运行时、默认行为不变。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "NEXT-PHASE-E2E-PROMPT-2026-11-17",
-      "capability": "next-phase-e2e",
-      "path": "docs/next-phase-e2e-prompt-2026-11-17.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "e2e",
-        "prompt",
-        "batched-ruling",
-        "self-contained",
-        "G0"
-      ],
-      "registeredAt": "2026-11-17",
-      "notes": "2026-11-17 下一阶段端到端提示词（批量裁决版，用户裁决「起草一份新的端到端提示词……区分可预置自动执行与必须人工签字裁决……观感不代签……先自动推进可预置部分再把待裁决汇总成批统一提交」）。自包含可复制代码块，六要素：目标/自动范围与前置/三分类判定(A自动|B裁决|C立即停)/集中裁决触发与批次格式/越权防范/交付物与验收。核心创新=相对旧 E2E 全预置默认值，改为 A 段先榨干+B 项攒批一次提交；观感 pending_human_eye 三处红线零代签；C 类保护性停止优先于批量。配套 plan=next-phase-e2e-plan-2026-11-17.md。kind=reference，不启动工作包、不改产品行为。G0 开发期常态 · 不外推 packaged/Provider/GA。"
     },
     {
       "id": "NEXT-PHASE-E2E-PLAN-2026-11-17",
@@ -6663,27 +4167,6 @@
       "notes": "2026-11-18 立项（用户发令「开始 C-47」）。范围=复现+归因专项（沿 BLOCK-358 未竟路径）：源码锚定（loadMoreRoot append / refreshFiles offset=0 覆盖 / 2s 轮询）+ 分页时序状态机确定性复现 + CDP 9223 离屏实机连续点击（环境允许时）+ 三态结论；HK-01 红绿先行（缺席红→5/5 绿含负测）；归因成立只立修复票不修产品代码、不销票。非范围=猜测性修复/RightFileTree.tsx 与 files.js 写面/观感代签/新依赖/用户资产/G1+。plan=docs/block477-filetree-repro-attribution-plan.md。【收口 2026-11-18】三态结论 reproduced_and_attributed：源码三处模式在场 + 状态机复现 200→400→(2s)→200 + CDP 9223 离屏实机分相位采样实测同一轨迹（hidden=false 轮询真触发）；HK-01 红→绿 5/5（含负测/篡改锚定）；closeout 全链 PASS（test:changed 44/44、quality:perf 110.7s 实跑、arch 两门零改动 SKIP）；C-47 票保持 open，修复票候选方向 A/B 待用户发令，未改一行产品代码。证据=acceptance/block477-filetree-attribution/；报告=docs/block477-filetree-attribution-report.md。"
     },
     {
-      "id": "BLOCK-477-REPORT",
-      "path": "docs/block477-filetree-attribution-report.md",
-      "kind": "work-package",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "block477-filetree-repro-attribution",
-      "entrypoint": "docs/block477-filetree-repro-attribution-plan.md",
-      "archivePolicy": "retain_stable_path",
-      "touchSurface": [
-        "docs/block477-filetree-attribution-report.md"
-      ],
-      "tags": [
-        "c47",
-        "attribution",
-        "report",
-        "G0"
-      ],
-      "registeredAt": "2026-11-18",
-      "notes": "BLOCK-477 归因报告（reference）：三态结论 reproduced_and_attributed；根因=本地 2s 轮询 refreshFiles() 以 offset=0 覆盖 loadMoreRoot 续拉的第 2 页；三重证据（源码锚定+状态机+CDP 实机 400→200）；修复票候选方向 A/B 供用户裁决，未实施、未销票。"
-    },
-    {
       "id": "BLOCK-476",
       "path": "docs/block476-c53-p7-human-eye-closeout-plan.md",
       "kind": "work-package",
@@ -6891,52 +4374,6 @@
       "notes": "2026-11-18 立项（用户发令「补强方案 B + handoff 太大优化为只读最近一次」）。治理批无产品代码。T1=把方案 A 自动落档提示词从 skill 纪律勾选项升机械档：生成器脚本（读 state/AUDIT-LOG/上一批提示词/next:suggest 现读派生草案，仅 advice 不发令，继承 R 项、观感零代签、幂等）+ package.json next:prompt + closeout --report next:prompt + HK-01 负测。T2=handoff 结构优化：handoff-compact.mjs（import chooseArchiveTarget，自写 ｜ 拆分纯函数，头部 30 条收敛最近 1 条，历史原文搬移 project-workspace-handoff-through-<日期>.md，幂等），正文快照刷新现读；引用面已核（g0 正则文本已不存在、历史脚本锚点已失效、README 直链/registry 不变）。非范围=产品代码/UI/观感/发令/C-53 P2 起/G1+/改 audit-log-compact 本体。plan=docs/block470-prompt-mechanization-handoff-compact-plan.md。【收口 2026-11-18】T1=next:prompt 生成器（core 纯函数+CLI+next:prompt/next:prompt:report 接线+closeout --report 报告级非阻塞不落盘），HK-01 6/6，报告实跑继承 7 条 R 项仅 advice 未发令；T2=handoff-compact（头部链 35→1 条、34 条原文搬移 project-workspace-handoff-through-2026-11-18.md、活跃 27KB→9.9KB、快照刷新 11-18），HK-01 7/7 幂等；干跑抓真链区多行 bug 已修。两测试 13/13 + docs:check(624) + hygiene 绿。零产品代码/UI/观感/依赖/自动发令，未改 audit-log-compact 本体。证据=acceptance/block470/。"
     },
     {
-      "id": "NEXT-PHASE-E2E-PROMPT-2026-11-18-B2",
-      "path": "docs/next-phase-e2e-prompt-2026-11-18-b2.md",
-      "kind": "roadmap",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "next-phase-e2e-prompt-20261118-b2",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "touchSurface": [
-        "docs/next-phase-e2e-prompt-2026-11-18-b2.md"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "e2e-prompt",
-        "staged-autonomy",
-        "c53-p2-p7",
-        "polyfork-readonly",
-        "G0"
-      ],
-      "registeredAt": "2026-11-18",
-      "notes": "2026-11-18 立项登记（用户发令「为下一阶段的工作设计无人值守全自动执行提示词」）：上一批 S1-S5 全收口后的后继批。承接 Jev 单一建议 C-53-P2（0.58），按单工作包串行推进 C-53 P2 IA/高频路径→P3 视觉一致性→P4 响应式/a11y→P5 性能/可信态→P6 产品 Skill v1.1→P7 非观感准备（人眼签字留用户）+ Polyfork 授权材料只读收集附线（材料齐即停、接入决策归用户）。预置裁决 R8-R15；红线=观感不代签+C 类保护停止；§2 自包含正文复制整块给新 Agent 即可无人值守。覆盖用户要求七要素（目标/任务清单/触发依赖/完成标准/降级/输出汇报/边界）。用户动作清单=C-53 P7 人眼签字+UI-706/707/709/710+E 类 22 条+Polyfork 授权结论+D5。"
-    },
-    {
-      "id": "NEXT-PHASE-E2E-PROMPT-2026-11-18",
-      "path": "docs/next-phase-e2e-prompt-2026-11-18.md",
-      "kind": "roadmap",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "next-phase-e2e-prompt-20261118",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "touchSurface": [
-        "docs/next-phase-e2e-prompt-2026-11-18.md"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "e2e-prompt",
-        "staged-autonomy",
-        "c53",
-        "w11-p3",
-        "G0"
-      ],
-      "registeredAt": "2026-11-18",
-      "notes": "2026-11-18 立项登记（用户发令「梳理剩余工作 + 不用人参与的提示词，阶段性推进」）：C-54 六档收束后的下一阶段无人值守提示词入口——S1 C-53 P0/P1（R1 仅 P0+P1，P2 起停下等批）→S2 W11 P3 流式首切片（R2）→S3 3D P4 对账+Agent Gym 首片（R3）→S4 基础设施清偿（R5：lint-ledger 工具修复/Q-MATRIX 统计行收拢/knip 定性批）→S5 img2threejs 借形封装首片（R4）；R6 Polyfork 只做授权材料只读收集（接入决策归用户=红线 2）；红线=观感不代签+C 类停止+他方 WIP 零触碰；§10 自包含提示词正文，复制整块给新 Agent 即可。用户动作清单=观感签字 UI-706/707/709/710+E 类 22 条+post-h9 D5+Polyfork 授权确认+C-53 P2 起发令。"
-    },
-    {
       "id": "BLOCK-493",
       "path": "docs/block493-infra-debt-clearance-plan.md",
       "kind": "work-package",
@@ -7016,34 +4453,6 @@
       ],
       "registeredAt": "2026-11-19",
       "notes": "2026-11-19 立项（用户预授权无人值守提示词 §5 S3 / BLOCK-492 plan §3 W3 波次）。W3 候选池转正评审：六组候选逐条六段材料（现状/候选/风险/推荐/影响面/退出成本），状态 pending_user_ruling 不启动实现。核对结论：C-45 已由 BLOCK-355 完成（trimmer 单元化+防御层+6/6 测试）、C-35~C-44 已由 BLOCK-264 完成（登记滞后第 3 次抓到）——两组候选消亡如实钉死；真候选四项=MIGRATION-IDEMPOTENT（推荐自愈补列收窄版记账）/BLOCK-490（推荐 D2/D8 先裁+最小垂直切片）/C-50（推荐维持登记等场景）/C-56（推荐手册内容稿先行）。他方 WIP（backlog 原件/block490 原件/gateway-design.md）零触碰；零实现/零新依赖/观感零代签/不碰 G1+。G0 开发期常态 · 不外推 packaged/Provider/GA。【2026-11-19 收口】docs 门禁全绿；两组候选消亡钉死/真候选四项材料齐；串行槽位回空，无人值守三波次全收口。"
-    },
-    {
-      "id": "BLOCK-496",
-      "path": "docs/block496-ruling-registration-realign-plan.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block496-ruling-registration-realign",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "CLOSED",
-      "touchSurface": [
-        "docs/block496-ruling-registration-realign-plan.md",
-        "scripts/block491-ruling-codification.mjs",
-        "test/block491-ruling-codification.test.mjs",
-        "resources/ruling-codification/block322-ruling-codification.json",
-        "docs/block-322-ruling-04-feature-reference-v2.md",
-        "test/impact-map.json",
-        "acceptance/block496-ruling-registration-realign/"
-      ],
-      "tags": [
-        "BLOCK-491",
-        "BLOCK-322",
-        "registration-realign",
-        "G0"
-      ],
-      "registeredAt": "2026-11-19",
-      "notes": "2026-11-19 立项（用户裁决 B 组按推荐=B7 对齐授权）。登记漂移对齐：按 BLOCK-491 自带 reopen 条款把 block322-ruling-codification 契约 implementationTickets 从收口时点快照（四票全 deferred）重算为当前真值（P4-05b/v2a implemented 含证据指针 / v2b authorized_pending_start 2026-11-19 / v2c deferred_maintained；P4-05 完整链附属读数 authorized_pending_start）；D1–D5 五裁决形态一字不动；消费测试 fail-closed 锚迁移=钉住当前真值+篡改即红（越权推进/抹证据/抹授权段均红）；对齐真源=本包 plan §3 机器可读状态表（扫描器读数组新源）。零产品代码/零新依赖/观感零代签/不碰 G1+。G0 开发期常态 · 不外推 packaged/Provider/GA。【2026-11-19 收口】HK-01 红5→绿11/11+--check PASS；契约重算完成（reopen 条款）；串行槽位回空，包2 接续。"
     },
     {
       "id": "BLOCK-497",
@@ -7128,28 +4537,6 @@
       "notes": "2026-11-19 立项（用户 A 组 #3 发令；BLOCK-496 对齐表 P4-05 完整链落地）。P4-05 完整尺寸链：特征引用解析（feat: id/特征名，features[] 缓存优先+基元派生回落，source='feature'）+ 尺寸链代数（Σlinks vs total，跨节点 {nodeId,ref} 装配链，缺省 total=沿轴维度总量，|偏差|≤1e-6 consistent）+ SVG data-gdt-chains 文本层 + manifest capabilities.dimensions/dimensionChains 诚实翻转（链齐且全一致才 true；gdt 恒 false=形位另案）。HK-01 红 9→绿 9（含真实 occt-wasm STEP 实机腿）；邻域 17/17；契约 reopen 同步（P4-05=implemented，sha 3abe9fd5）。零新依赖/观感零代签/不碰 G1+。G0 开发期常态 · 不外推 packaged/Provider/GA。【2026-11-19 收口】HK-01 红9→绿9 含实机腿；邻域 17/17；契约 P4-05=implemented；串行槽位回空，包 5 接续。"
     },
     {
-      "id": "BLOCK-500",
-      "path": "docs/c56-paper-writing-manual-draft-2026-11-19.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "c56-paper-writing-manual-draft",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "APPROVED-FOR-REGISTRATION",
-      "touchSurface": [
-        "docs/c56-paper-writing-manual-draft-2026-11-19.md"
-      ],
-      "tags": [
-        "C-56",
-        "A4",
-        "manual-draft",
-        "G0"
-      ],
-      "registeredAt": "2026-11-19",
-      "notes": "2026-11-19 交付（用户 A 组 #4 发令；BLOCK-495 评审材料 §6 推荐候选②=手册内容先行）。C-56 论文写作/修改保真 Skill 的十节手册内容稿 v0.1：事实保真内核四保护（确定程度/归因/完成状态/数字锁定）+不编造红线+方法结果段锁定（只校验不改）+中文 F 类 6 检查（每项形态→改写示例）+claim 保真三栏对照（无默认最终稿）+provenance/未覆盖说明+人机边界+执行流程+反模式。零注册面（skill 目录/manifest/桥待用户对手册认可后另批）；评审要点 4 项列文末。零运行时改动/观感零代签/不碰 G1+。2026-11-19 用户口令「甲1：①认可 ②维持六项，英文另批 ③逐字符 ④注册面开工」→phase APPROVED-FOR-REGISTRATION；英文论文另批未裁决。G0 开发期常态 · 不外推 packaged/Provider/GA。 【2026-11-23 C-56 合成稿件端到端改写验证】链路可用（数字锁定/三栏对照/F六项/provenance），证据 acceptance/c56-real-manuscript/；手册 §9 真实稿件判据仍有效，真实论文改写仍需用户给路径。 【2026-11-23 网络素材稿件】开放许可 arXiv:1412.3050 事实重组链路已验（acceptance/c56-web-sourced-manuscript/），§9 真实稿件判据仍有效。"
-    },
-    {
       "id": "BLOCK-502",
       "path": "docs/block502-c47-filetree-poll-fix-plan.md",
       "kind": "work-package",
@@ -7173,29 +4560,6 @@
       ],
       "registeredAt": "2026-11-19",
       "notes": "2026-11-19 交付（用户裁决「方向 A（推荐）」；处置 BLOCK-477 open 票）。C-47 修复：轮询路径收窄为 reconcileActiveFile 签名对账（readActiveSignature 读数核拆分），不重建树/不重置 rootMore 续拉游标；整树重拉限定结构变更事件（初始加载/换项目/agent 写档/手动刷新）。HK-01 红（两 tick 根拉取增长=症状复现）→绿 2/2（fake timers：零根拉取+签名对账 ≥2+广播事件重建保留）；tsc 零红；既有 UI-399 测试零回归。方向 B 不实施（用户选 A）。零新依赖/观感零代签/不碰 G1+。G0 开发期常态 · 不外推 packaged/Provider/GA。【2026-11-19 收口】HK-01 红→绿 2/2+tsc 零红+UI-399 零回归；closeout exit=0；C-47 票关闭。"
-    },
-    {
-      "id": "BLOCK-503",
-      "path": "docs/block503-human-eye-review-checklist-2026-11-19.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block503-human-eye-review-checklist",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "CLOSED",
-      "touchSurface": [
-        "docs/block503-human-eye-review-checklist-2026-11-19.md"
-      ],
-      "sharedBaselines": [],
-      "tags": [
-        "W4",
-        "human-eye",
-        "checklist",
-        "G0"
-      ],
-      "registeredAt": "2026-11-19",
-      "notes": "2026-11-19 交付（用户发令「立一个包 把需要肉眼核对的内容 梳理出来，我一个个判断」）。肉眼核对总清单：甲组=读材料即可裁决 3 项（甲1 C-56 手册稿 4 评审要点/甲2 capability-intake 两源 license_unknown 裁决/甲3 E-03 SUS 评分方式）+ 乙组=实机观感签字 9 组（乙1-4 UI-710/709/707/706 各给入口与判据/乙5 P4 八态矩阵/乙6 P5+P6 四槽/乙7 H-01~H-08 路线表/乙8 E-01 树测试+E-02 22 条 debt/乙9 C-55 成片终审 video.mp4）。全部条目现读真源（human-eye-closeout.json 契约+UI 台账+人眼路线），逐项给判什么/怎么看/裁决口令格式；签字槽零代签、观感状态零写面（本包=汇总投影，状态真源仍是台账/契约）；回写方式=用户给口令→Agent 按台账纪律回写。docs-only 零运行时。G0 开发期常态 · 不外推 packaged/Provider/GA。 2026-11-21 R2 清偿批 S4/P1-4 状态归位：MATERIAL 交付完成态翻 completed/CLOSED（对账收口先例 W11-GENUI/POST-H9/BLOCK-490；材料在盘 acceptance/block503-outputs/ 等 + 提示词/研究文档 canonical 在盘；R2 评估判定「3 个 active 槽位登记漂移」清偿）。"
     },
     {
       "id": "BLOCK-504",
@@ -7226,28 +4590,6 @@
       ],
       "registeredAt": "2026-11-19",
       "notes": "2026-11-19 立项（用户发令「开始 v2b 第二票」；编号避让 BLOCK-503 人眼包）。P3-03 v2b 第二票，承接 BLOCK-498 第一票 reopen 接缝=buildImportFeatureTable：CAD 导入链 occt-wasm 只读 faces 枚举→deriveImportFeatures 消费→features[]+featuresVersionKey=sourceSha256 写入节点+sidecar provenance 锚定；前端 SceneConstraintEditor 发送面切 aFeature/bFeature 契约键（additive，aFace/bFace 求值主键保留）；sceneFeatures 优先消费 node.features 缓存。HK-01 红绿先行；零新依赖/D3 禁建模 API（只读分析）/观感零代签/求值几何不变/不碰 G1+。曲面=v2c 维持 deferred。【2026-11-19 收口】HK-01 红 6→绿 8/8（真 STEP 只读腿 6 面+D3 静态负测）；前端 21/21+tsc 零红+邻域 32/32+契约联动 11/11（block496 v2b=implemented，sha cb37813f69a5）；版本键根因修正（派生资产 sha，非原始 STEP sha）；Jev doc:suggest uiAudit 命中已按数据面增量登记零代签；closeout 定向绿；证据=acceptance/block504-v2b-import-features/。G0 开发期常态 · 不外推 packaged/Provider/GA。"
-    },
-    {
-      "id": "BLOCK-505",
-      "path": "docs/block505-review-prompts-2026-11-19.md",
-      "kind": "work-package",
-      "status": "completed",
-      "canonical": true,
-      "truthDomain": "block505-review-prompts",
-      "entrypoint": "docs/doc-index-2026-11.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "CLOSED",
-      "touchSurface": [
-        "docs/block505-review-prompts-2026-11-19.md"
-      ],
-      "tags": [
-        "W4",
-        "review-prompts",
-        "G0"
-      ],
-      "registeredAt": "2026-11-19",
-      "notes": "2026-11-19 交付（用户发令「针对每一个核对的点给提示词——输入后工作产出我再来核对」；BLOCK-503 清单执行层配套）。15 段自包含提示词：P-甲1 C-56 手册真实改写演练（三栏对照+F类报告+数字锁定校验）/P-甲2 两源 license 补抓（append-only 更正行）/P-甲3 SUS 问卷草案/P-乙0 环境准备（三面齐+9223 离屏）/P-乙1-4 UI-710/709/707/706 截图+DOM 读数/P-乙5 八态矩阵逐格/P-乙6 P5 流式态+P6 skill 链/P-乙7-A/B/C H-01~H-06 截图组（读屏主观部分如实留给真人）/P-乙8 E-01 树测试机械读数+E-02 22 条扫描/P-乙9 C-55 帧提取+ffprobe。统一纪律=9223 离屏跑完 kill/截图不可得如实标注/产出落 acceptance/block503-outputs/<item>//不写 verified 不代签（判定归用户）。docs-only 零运行时。G0 开发期常态 · 不外推 packaged/Provider/GA。 2026-11-21 R2 清偿批 S4/P1-4 状态归位：MATERIAL 交付完成态翻 completed/CLOSED（对账收口先例 W11-GENUI/POST-H9/BLOCK-490；材料在盘 acceptance/block503-outputs/ 等 + 提示词/研究文档 canonical 在盘；R2 评估判定「3 个 active 槽位登记漂移」清偿）。",
-      "sharedBaselines": []
     },
     {
       "id": "BLOCK-507",
@@ -7578,22 +4920,6 @@
       "notes": "2026-11-28 UI 精准复核立项（planned，零产品代码，交棒下一位 Agent 开发）：W1 修绿 theme-token-contract（OrchestrationGraph 内联色 12>8+五态图例）与 gate:ui-layout（705>703）/gate:css-modules WARN、解决 ToolActivityDock 浮卡遮挡总览轨迹与高度链路断裂、修复暗色自定义水印反色、9223 补拍最新实机截图；W2 设置/欢迎页构图精修与强调色/focus 收敛。观感零代签、零新依赖、G0 永久 maintained · G1 进行中。 2026-11-28 用户发令「开始 BLOCK-521 W1」启动（active/P0-LAUNCH）：先 W1 五项，HK-01 红绿先行、零新依赖、不放宽棘轮、观感零代签；与 BLOCK-520/HARNESS-INVISIBLE 文件面隔离，基座 merge-base=origin/main=3beb4aa0f。 2026-11-28 W2 启动（owner 发令，phase=P1-W2）：W1 已 CI 绿（`533d44d43`/run `46204129578`）并回写台账；W2 三大项=①设置/欢迎页构图多档对比预审（不动 IA、等 owner 选档、零代签）②强调色稀缺化向宪章 ≤130 推进并同步下调 theme-token 棘轮（owner WIP `project-workspace.module.css` 零触碰）③a11y focus-visible/caret-color/tabular-nums 收尾；HK-01 红绿先行、零新依赖、不放宽棘轮。"
     },
     {
-      "id": "SETTINGS-IA-CHANNELS-SECTION-PLAN",
-      "path": "docs/settings-ia-channels-section-plan.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "archivePolicy": "retain_stable_path",
-      "tags": [
-        "settings",
-        "ia",
-        "plan",
-        "draft"
-      ],
-      "notes": "2026-11-25 历史计划草稿：设置页 IA channels 分区方案。原存于 owner 主工作目录未提交，2026-12-02 随 A 类有效成果 selective 提交归档（非 canonical，仅留档）。",
-      "registeredAt": "2026-12-02"
-    },
-    {
       "id": "BLOCK-522",
       "path": "docs/block522-truth-reconciliation-plan.md",
       "kind": "work-package",
@@ -7679,40 +5005,6 @@
       "notes": "2026-12-06 全项目只读审查的修复与优化总计划（151 项 + 12 项已清偿，W1–W11 + G1 余项批次）；用户 2026-12-07「开整 不用问我都是行」= 8 项裁决全批。批次执行序以 §1 为准；G1 六序与 B/C 类等裁决仍以 remaining-work-plan / G1 EXECUTION-PLAN 为准。"
     },
     {
-      "id": "HANDOFF-W7-SECURITY-2026-12-08",
-      "path": "docs/HANDOFF-W7-SECURITY-2026-12-08.md",
-      "kind": "handoff",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "w7-security-handoff-2026-12-08",
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "registeredAt": "2026-12-08",
-      "tags": [
-        "handoff",
-        "w7",
-        "security"
-      ],
-      "notes": "W7 安全加固换 Agent 交接快照（2026-12-08）；含分支/tag/进度/剩余项/关键文件索引。快照性文档，状态以 AUDIT-LOG 与 repair-roadmap §W7 为准。"
-    },
-    {
-      "id": "PROJECT-REVIEW-2026-12-06",
-      "path": "docs/petri-project-review-2026-12-06.md",
-      "kind": "audit",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "project-review-2026-12-06",
-      "entrypoint": "docs/repair-roadmap-2026-12-07.md",
-      "archivePolicy": "retain_stable_path",
-      "registeredAt": "2026-12-07",
-      "tags": [
-        "audit",
-        "review",
-        "2026-12"
-      ],
-      "notes": "全项目只读审查报告（十角度 + 深挖 8.0–8.11；8.0 为对首轮的更正）。结论逐项由 docs/repair-roadmap-2026-12-07.md 承接；MAIN-GREEN-FIRST-AID（W0 批）已清偿部分见该计划 §2。"
-    },
-    {
       "id": "NEXT-PHASE-W10-HANDOFF-2026-12-08",
       "path": "docs/next-phase-w10-handoff-2026-12-08.md",
       "kind": "roadmap",
@@ -7729,23 +5021,6 @@
         "G0"
       ],
       "notes": "W8/W9 收口后交接（advice_only）：W10 产品向 11 项盘点 + §2 自包含七要素提示词；方向裁决项不预授权，观感零代签。"
-    },
-    {
-      "id": "W8-REMAINING-INVENTORY-2026-12-08",
-      "path": "docs/w8-remaining-inventory-2026-12-08.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "truthDomain": "w8-remaining-inventory-2026-12-08",
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "registeredAt": "2026-12-08",
-      "tags": [
-        "w8",
-        "inventory",
-        "report-only"
-      ],
-      "notes": "W8 剩余 4 项 report-only 清点（W8-16 保留策略 / W8-18 依赖 / W8-20 RS 模块 / W8-21 轮询）；含用户裁决边界，不是完成声明。"
     },
     {
       "id": "PRODUCT-UPGRADE-PLAN-2026-12-14",
@@ -7798,24 +5073,6 @@
       "notes": "2026-12-15 用户裁决「UPG 全部完成之后再做比较好，可以先立项，排上队」：通用 Agent 内核 SDK 边界化立项排队（planned；不占串行槽位、不自动开工）；排 UPG-P0-01…UPG-P2-04 全部收口后逐包发令（S0 边界测绘 → S1 仓内抽包 core/packages/kernel + Petri 第一宿主 → S2 第二宿主 demo → S3 对外 SDK 另行裁决）。2026-12-15 用户预授权连续推进：S0 边界测绘、S1 仓内抽包（@petri/kernel 0.1.0/7 ports/state/runtime/边界门禁）、S2 第二宿主 kernel-cli + 编排 Task API、S3 仓内 SDK 面（协议 v1/兼容矩阵/TS+Python+Java 薄 client/Quickstart）全部收口；2026-12-15 用户「继续」：S4 二批抽取（30 文件/3,022 行）、S5 缺口补强（参考 adapter/planner+--auto-plan/模拟 packaged 布局）收口；G-03/G-04/G-07/G-09/G-10 保持外部或待 owner；独立仓 / npm publish 未执行。2026-12-15 用户裁决「先做下一批宿主 adapter 迁移」：S6 迁移 env 耦合 2 文件至 kernel DI、providers/logger/ai-usage/文件存储 + db/route adapters 至 core/packages/kernel-adapters（17 文件）+ adapter 边界门禁；深层宿主组合模块 G-15 留下一批。2026-12-15 用户发令 S7-DEEP-HOST-MODULES：S7 迁移 harness-integration/post-turn/result-files/job-provenance/tool-result-misc；剩余 G-16 留下一批。2026-12-15 用户确认 S7 并同意继续推进：S8 迁移 approval 策略/权限 4 模块 + incident-log + preflight；剩余 G-17 留下一批。2026-12-15 用户确认继续并开工 KERNEL-SDK-S9-REMAINING-HOST-MODULES：S9 迁移 G-17 剩余深层宿主模块 11 模块/3,587 行（tools-executor 核心/active-job/job-support/job-run-finalizer/private-file-handlers/ssh-direct-cluster、agent-resilience、conversation-compaction、memory-vectors、funnel-log/job-events）至 kernel-adapters 工厂 + 宿主薄 binder；G-17 全部收口。2026-12-15 用户明确「可以打安装包、做好版本控制，但不需要发布」：S10 重打 macOS arm64 DMG 并实测真实 packaged `Resources/core/packages` 加载（kernel 0.2.0/contract 1/runtime completed packaged-ok、SDK 1.0.0-preview.2）；kernel/adapters/cli 0.2.0、kernel-sdk 1.0.0-preview.2 + 包级 CHANGELOG（private、未发布）；x64 下载超时/NSIS 环境限制如实登记。2026-12-15 用户完成 KERNEL-SDK-EXTERNAL-CONDITIONS 裁决并落地 S11：G-03 Java client 经 JDK17 编译+kernel-cli --protocol 实测通过；G-09 protocol v1 仓内冻结基线（in-repo-frozen-preview、不公告、schema sha256 锁定、breaking-only-major，版本保持 preview）；G-10 按裁决 C 本地 OpenAI-compatible 端点待提供（adapter/CLI 缺配置 fail-closed 已验）；G-04 确认不发布/private。2026-12-15 用户确认本地 DeepSeek 端点并落地 G-10：profile deepseek-chat/openai-compatible/https://api.deepseek.com/deepseek-flash，credential-store.get('deepseek') 内存解密（key 零落盘/零输出），单次最小 kernel-cli --provider openai-compatible smoke completed/usage 294+2/792ms/output OK；G-03/G-09/G-10 全部收口。2026-12-15 收尾整理工作包：旧 shim/binder 台账（29+27+24 保留）、core/三层+9 子包 README、canonical JSON/helper/常量/60 零引用导出收缩/本机缓存清理、边界入口统一（S6–S9 重复用例合并 + closeout gate）、归档索引（阶段证据保留原位）。2026-12-15 本地 protocol 回环验证：独立 server（127.0.0.1/Bearer/SSE/tool_call/stateFile/重连）+ petri-server 网络 client（不回落 in-process kernel）；冻结 protocol v1 schema 未改；E2E 鉴权/事件流/回调/重启恢复/重连/410 明确错误全过。2026-12-15 阿里云部署边界评审（只读/不操作云）：文档 docs/aliyun-deployment-boundary-review-2026-12-15.md（TLS/SSE、鉴权与密钥、状态/HA、资源与 Node24-systemd、验收/回滚、风险未决 D1–D9、分步方案）。G0 永久 maintained · G1 进行中（六序按令推进）。 2026-12-15 阿里云部署实施（D1–D9 all_recommended）：Node v24.24.0 + release 03cface0f + systemd 127.0.0.1:47890（petri 用户、state 600、备份 timer 保留 7）+ nginx 443 独立 SNI/内部 CA/来源白名单 + DeepSeek 服务端 600 env（无 fallback）+ D8 /healthz/SSE 心跳 + D9 tool callback 幂等/权限/超时；TLS/反代端到端验收/真实 DeepSeek smoke/重启恢复/断线重连/崩溃自启/回滚演练全过；冻结 schema 未改、0 新依赖、未发布；文档 docs/aliyun-deployment-implementation-2026-12-15.md；证据 acceptance/aliyun-deployment-2026-12-15/。 2026-12-15 petri-server 云端 protocol 接入（PETRI-SERVER-CLOUD-CUTOVER）：env 驱动 TLS/SNI/CA/token（PETRI_KERNEL_EXECUTION_BACKEND=auto|protocol|local，local 回退）+ 新增 /api/kernel-protocol/{status,describe,capabilities,state,tasks}（JSON/SSE、echo 宿主回调、state/resume）+ 复用 client.js；真实 petri-server 端到端通过 DeepSeek smoke/SSE tool_call/重启恢复/断线重连/401/回退/泄漏审计；当前出口命中白名单无需改云端；0 新依赖、冻结 schema 未改、未发布；文档 docs/petri-server-cloud-cutover-2026-12-15.md；证据 acceptance/petri-server-cloud-cutover-2026-12-15/。 2026-12-15 petri-server 内核工具扩展（PETRI-SERVER-KERNEL-TOOLS-EXTEND）：共享目录单源 echo+只读 workspace_list/find/search/read 对齐云端 server 与宿主回调；host-tools 经 executeToolCall 在 accessMode=read 真实执行（D9 权限/幂等/超时/取消/结构化错误、context.projectId 绑定）+ client 取消传播；危险写/执行工具不入目录；云端 release b783a4ea5 发布（备份/回滚 03cface0f 保留、nginx/env 未改）；真实 DeepSeek+workspace_read SSE 往返/错误/权限拒绝/危险排除/泄漏审计/本地回归 12/12 全过；0 新依赖、冻结 schema 未改、未发布；文档 docs/petri-server-kernel-tools-extend-2026-12-15.md；证据 acceptance/petri-server-kernel-tools-extend-2026-12-15/。 2026-12-15 petri-server 工具策略/审批（PETRI-SERVER-KERNEL-TOOLS-POLICY）：目录 capability/风险元数据单源，开放 workspace_write（write/R2/workspace-write/需审批）；host-policy 宿主最终门（只读 allow/写默认 approval/deny 开关）；持久化本地审批通道（approval_persistence kind=protocol_approval、指纹/幂等/一次性消费/超时/取消/防篡改/重启历史）+ /api/kernel-protocol/approvals + 路由 JSON/SSE Abort；云端 release f0fab04eb 发布（备份/回滚 b783a4ea5 保留、nginx/env 未改）；真实 DeepSeek 云端审批通过/拒绝/权限拒绝/取消/超时/重启恢复/泄漏审计与本地回归 16/16 全过；0 新依赖、冻结 schema 未改、未发布；限制：在途任务跨重启不续跑、仅 workspace_write、不支持 updatedInput、审批 TTL<云端 tool timeout、内部 CA/静态 token/单实例不变。文档 docs/petri-server-kernel-tools-policy-2026-12-15.md；证据 acceptance/petri-server-kernel-tools-policy-2026-12-15/。 2026-12-15 冗余清理：标题由 planned/queued 更新为 S0–S11 与 host-sdk H1–H5 已收口 / 仓内 1.0 冻结，准入说明同步。"
     },
     {
-      "id": "GENERAL-AGENT-SDK-NOTES-2026-12-15",
-      "path": "docs/general-agent-sdk-notes-2026-12-15.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": false,
-      "entrypoint": "docs/README.md",
-      "archivePolicy": "retain_stable_path",
-      "registeredAt": "2026-12-15",
-      "tags": [
-        "agent-kernel",
-        "sdk",
-        "orchestration",
-        "evaluation",
-        "harness"
-      ],
-      "notes": "2026-12-15 通用 Agent SDK 讨论纪要：分层（宿主/适配层/内核）、边界三筛、编排层、稳定与精确四件事、模型无关、可迁移性、易漏清单、抽离期顺序与 12-14 基线数字；供后续 SDK 抽离与迭代参考，不决定当前优先级。"
-    },
-    {
       "id": "SHIM-RETIREMENT-LEDGER",
       "path": "docs/shim-retirement-ledger.md",
       "kind": "reference",
@@ -7833,27 +5090,6 @@
       "registeredAt": "2026-12-15",
       "lastVerifiedAt": "2026-12-15",
       "notes": "收尾整理 2026-12-15：旧 shim/宿主 binder 处置台账（shared-backend 29 / helpers 27 shim + 24 binder；全部保留，不擅删在用兼容层；复核期限 2027-03-31 / 2027-06-30 或 v2.0）。"
-    },
-    {
-      "id": "ALIYUN-DEPLOYMENT-BOUNDARY-REVIEW-2026-12-15",
-      "path": "docs/aliyun-deployment-boundary-review-2026-12-15.md",
-      "kind": "reference",
-      "status": "reference",
-      "canonical": true,
-      "truthDomain": "aliyun-deployment-boundary-review",
-      "entrypoint": "docs/agent-kernel-sdk-plan-2026-12-15.md",
-      "archivePolicy": "retain_stable_path",
-      "phase": "ACTIVE",
-      "tags": [
-        "aliyun",
-        "deployment",
-        "protocol",
-        "security",
-        "review"
-      ],
-      "registeredAt": "2026-12-15",
-      "lastVerifiedAt": "2026-12-15",
-      "notes": "2026-12-15 只读评审落档：阿里云部署边界评审结论、风险/未决 D1–D9、nginx TLS+SSE 配置要点、双层鉴权/密钥/模型服务端化、state/HA 边界、资源与 systemd/Node24 选型、发布运维验收与分步方案；未操作阿里云。"
     },
     {
       "id": "ALIYUN-DEPLOYMENT-IMPLEMENTATION-2026-12-15",
@@ -8104,7 +5340,91 @@
       ],
       "registeredAt": "2026-12-15",
       "notes": "2026-12-15 H5 附带盘点：Petri project skills（.agents/skills 7 项）、技能相关文档与内置产品技能按新结构标注归属（Petri 宿主专用 / 迁去内核仓 / 共享）；过期技能文档状态清理。"
+    },
+    {
+      "id": "POST-H9-K1-DECISION-MATERIAL",
+      "capability": "post-h9-k1-decision-material",
+      "path": "docs/post-h9-k1-decision-material.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": false,
+      "entrypoint": "docs/block-397-post-h9-k1-agent-mainline-plan.md",
+      "archivePolicy": "retain_stable_path",
+      "tags": [
+        "post-h9",
+        "decision-material",
+        "user-ruling"
+      ],
+      "notes": "K1 U 类决策材料：MCP 桌面计量语义（K-08）与 tools_only/IDE accessMode 档位（K-09）的现状/候选/风险/推荐/证据/补腿条件。未裁决前不生效，Agent 不代答；证据类=decision-material，不得冒充行为测试或实机证据。G0 开发期常态 · 不外推 packaged/Provider/GA。"
+    },
+    {
+      "id": "POST-H9-K3-DECISION-MATERIAL",
+      "capability": "post-h9-k3-decision-material",
+      "path": "docs/post-h9-k3-decision-material.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": false,
+      "entrypoint": "docs/block-399-post-h9-k3-experience-plan.md",
+      "archivePolicy": "retain_stable_path",
+      "tags": [
+        "post-h9",
+        "decision-material",
+        "human-eye",
+        "live-probe"
+      ],
+      "notes": "K3 E/L 边界材料：人眼路线未签字、SSE 断线注入三态 flow 缺席、颜色/布局/focus trap 独立切片补腿条件。未签字前不生效，Agent 不代答。G0 开发期常态 · 不外推 packaged/Provider/GA。"
+    },
+    {
+      "id": "POST-H9-K4-DECISION-MATERIAL",
+      "capability": "post-h9-k4-decision-material",
+      "path": "docs/post-h9-k4-decision-material.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": false,
+      "entrypoint": "docs/block-400-post-h9-k4-architecture-plan.md",
+      "archivePolicy": "retain_stable_path",
+      "tags": [
+        "post-h9",
+        "decision-material",
+        "user-ruling",
+        "w5b"
+      ],
+      "notes": "K4 U 类版本策略裁决与 W5b 五刀结构性重构切片的现状/候选/风险/推荐/证据/补腿条件。未裁决未发令前不生效。G0 开发期常态 · 不外推 packaged/Provider/GA。"
+    },
+    {
+      "id": "POST-H9-K5-DECISION-MATERIAL",
+      "capability": "post-h9-k5-decision-material",
+      "path": "docs/post-h9-k5-decision-material.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": false,
+      "entrypoint": "docs/block-401-post-h9-k5-perf-evidence-plan.md",
+      "archivePolicy": "retain_stable_path",
+      "tags": [
+        "post-h9",
+        "decision-material",
+        "perf",
+        "external-blocked"
+      ],
+      "notes": "K5 U 类（perf 默认写盘与干净树纪律冲突）与 V/L 边界（T7 自然长任务/DOM 真量测/冷启动 ×5/请求体占比）的现状/候选/风险/推荐/证据/补腿条件。未裁决前不生效。G0 开发期常态 · 不外推 packaged/Provider/GA。"
+    },
+    {
+      "id": "POST-H9-K6-DECISION-MATERIAL",
+      "capability": "post-h9-k6-decision-material",
+      "path": "docs/post-h9-k6-decision-material.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": false,
+      "entrypoint": "docs/block-402-post-h9-k6-security-plan.md",
+      "archivePolicy": "retain_stable_path",
+      "tags": [
+        "post-h9",
+        "decision-material",
+        "user-ruling",
+        "security"
+      ],
+      "notes": "K6 U 类：ADMISSION 默认档 / FK 全量切换 / 统一 IPC 参数 schema / 空 catch 扫描根 / dev 双后端归属的现状·候选·风险·推荐·证据·补腿条件。未裁决前不生效，既有裁决不回退。G0 开发期常态 · 不外推 packaged/Provider/GA。"
     }
   ],
-  "lastUpdated": "2026-12-15"
+  "lastUpdated": "2026-12-16"
 }

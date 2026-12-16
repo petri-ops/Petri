@@ -70,7 +70,7 @@ test('measureProjectHealth：当前仓库可测量且体积字段有界', async 
   const mod = await loadModule();
   const m = mod.measureProjectHealth(ROOT, { date: '2026-12-14' });
   assert.ok(m.code.lines > 100000, `当前 product 代码行数异常: ${m.code.lines}`);
-  assert.ok(m.docs.registryDocuments > 600, `registry 文档数异常: ${m.docs.registryDocuments}`);
+  assert.ok(m.docs.registryDocuments > 200, `registry 文档数异常: ${m.docs.registryDocuments}`);
   assert.ok(m.acceptanceBytes !== undefined || m.sizes, '应包含体积字段');
   assert.equal(typeof m.workspace.head, 'string');
   assert.ok(m.workspace.head.length >= 7);

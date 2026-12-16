@@ -70,8 +70,6 @@
 
 
 # Petri Desktop（格物）文档入口
-336. [`block-349-clearance-report.md`](./block-349-clearance-report.md)
-337. [`block-350-perf-report.md`](./block-350-perf-report.md)
 294. [](./../acceptance/block-265/) — 2026-10-26 **BLOCK-265 实机验证补腿批 completed**：UI-578~582 五条翻 verified（亮/暗各 12/12；PiP 真窗口 CDP 取证）；台账 154 verified。
 
 
@@ -92,14 +90,12 @@
 4. [`DOC-REGISTRY.json`](./DOC-REGISTRY.json) — 非归档 Markdown 的机器可读目录与 canonical truth 注册表。
 5. [`AUDIT-LOG.md`](./AUDIT-LOG.md) — 每次 Agent 会话优先处理的审计广播台。
 6. [`parallel-development-guide.md`](./parallel-development-guide.md) — 多模块并行开发的冲突风险管控策略；独立模块大胆并行，跨层接口变更必须串行。
-7. [`architecture/gateway-design.md`](./architecture/gateway-design.md) — Backend Gateway 架构设计；统一入口、路由分发与断路器。
 
 ## 长期核心指引
 
 8. [`block-6-ui-158-ui-159-verification-plan.md`](./block-6-ui-158-ui-159-verification-plan.md)
 76. [`g0-living-foundation-plan.md`](./g0-living-foundation-plan.md) — 当前永久 G0 可信基础层主线；LF12 原始核心资格保持 maintained，Result Studio 产品支持声明暂停，P7 deferred。
 77. [`g0-lf12-baseline-qualification-plan.md`](./g0-lf12-baseline-qualification-plan.md) — 已完成的 G0 Baseline v1 资格认证、证据边界与永久维护契约。
-78. [`g0-scientific-data-contract-plan.md`](./g0-scientific-data-contract-plan.md) — SDC-0 / SDC-1-A / SDC-1 / SDC-2 已完成；SDC-3～SDC-7 deferred。
 79. [`g0-result-studio-plan.md`](./g0-result-studio-plan.md) — UX1A～UX1G-2 结果体验短闭环已完成；P4R-0～P6 已按非资格边界收口，发布级 P7 deferred。
 80. [`g0-critical-crosscut-hardening-plan.md`](./g0-critical-crosscut-hardening-plan.md) — 已重新真实收口的横切修复工作包；保留科学、进程、HTTP 与逐契约 Acceptance 证据。
 81. [`g0-rs0-result-studio-audit.md`](./g0-rs0-result-studio-audit.md) — G0-RS0 现状审计与架构 ADR；Result Studio 的复用/新增边界、契约缺陷与 Git 风险矩阵的唯一裁决记录。
@@ -119,7 +115,6 @@
 
 
 
-120. [`mobile-tunnel-aliyun-setup.md`](./guides/mobile-tunnel-aliyun-setup.md) — BLOCK-70 P3 aliyun 反向隧道一次性配置指引（无域名/IP 版：自签证书 + nginx 443 反代 SSE 关缓冲 + 安全组 + 面板配置 + 排障 + ZeroSSL IP 证书升级路径）。
 
 ## Branch Conversation 架构
 
