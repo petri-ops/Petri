@@ -5,6 +5,8 @@
  * （kernel 6 包 → ../petri-kernel/packages/<pkg>，host 6 包 → ../petri-host-sdk/packages/<pkg>）。
  * 校验项：两个 pin 文件 schema、两仓 HEAD == pin.commit 且工作区干净、包级符号链接指向正确、
  * 包版本与 pin 一致、protocol v1 schema / protocol freeze / host-sdk freeze SHA 一致。
+ * 注：petri-host-sdk 为自包含仓，packages/ 下含 vendored 的 kernel 侧快照包（versions.json.vendoredPackages），
+ * 这些包不参与 host pin 包集合与 host/packages 符号链接映射（kernel 侧仍由 petri-kernel pin 单源挂载）。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -63,6 +65,18 @@ for (const spec of PINS) {
   } catch (error) {
     fail(`读取 ${spec.label} git 状态失败: ${error && error.message ? error.message : String(error)}`);
   }
+  const vendoredVersions = new Map();
+  try {
+    const versionsPath = path.join(repoDir, 'versions.json');
+    if (fs.existsSync(versionsPath)) {
+      const repoVersions = JSON.parse(fs.readFileSync(versionsPath, 'utf8'));
+      for (const [name, version] of Object.entries(repoVersions.vendoredPackages && typeof repoVersions.vendoredPackages === 'object' ? repoVersions.vendoredPackages : {})) {
+        vendoredVersions.set(name, version);
+      }
+    }
+  } catch (error) {
+    fail(`读取 ${spec.label} versions.json 失败: ${error && error.message ? error.message : String(error)}`);
+  }
   const actualPackages = new Map();
   try {
     for (const entry of fs.readdirSync(path.join(repoDir, 'packages'), { withFileTypes: true })) {
@@ -70,6 +84,12 @@ for (const spec of PINS) {
       const pj = path.join(repoDir, 'packages', entry.name, 'package.json');
       if (!fs.existsSync(pj)) continue;
       const j = JSON.parse(fs.readFileSync(pj, 'utf8'));
+      if (vendoredVersions.has(j.name)) {
+        if (vendoredVersions.get(j.name) !== j.version) {
+          fail(`${spec.label} vendored ${j.name} version=${j.version} != versions.json=${vendoredVersions.get(j.name)}`);
+        }
+        continue;
+      }
       actualPackages.set(j.name, { version: j.version, dir: entry.name });
       expectedLinkTargets.set(entry.name, path.join(repoDir, 'packages', entry.name));
     }

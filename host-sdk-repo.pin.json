@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "host-sdk-repo-pin",
   "repo": "../petri-host-sdk",
-  "commit": "3116d325f1dc255485ea21f875798079f6c3263e",
+  "commit": "b45bb85c72a06ae21a076ad21066ba21f87ee950",
   "tag": null,
   "packagesDir": "host/packages",
   "packages": {
