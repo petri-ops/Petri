@@ -24,7 +24,7 @@ const require_ = createRequire(import.meta.url);
 
 // DB 自举（临时库 + src/migrations 全量，PETRI_DB_PATH 须在 require store 前生效）
 {
-  const Database = require_(path.join(ROOT, 'core/petri-server/node_modules/better-sqlite3'));
+  const Database = require_(path.join(ROOT, 'host/server/node_modules/better-sqlite3'));
   const tempDbDir = fs.mkdtempSync(path.join(os.tmpdir(), 'w5-01-seq-db-'));
   const db = new Database(path.join(tempDbDir, 'petri.db'));
   const migrationsDir = path.join(ROOT, 'src', 'migrations');
@@ -38,7 +38,7 @@ const require_ = createRequire(import.meta.url);
   });
 }
 
-const store = require_(path.join(ROOT, 'core/petri-server/agent-task-store.js'));
+const store = require_(path.join(ROOT, 'host/server/agent-task-store.js'));
 
 function seqsOf(taskId) {
   return store.getAgentTaskEventsSince(taskId, 0, 5000).map((e) => Number(e.seq)).sort((a, b) => a - b);

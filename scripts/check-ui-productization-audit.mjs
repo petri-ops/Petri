@@ -311,7 +311,7 @@ const LEGACY_MESSAGE_EXEMPTIONS = new Set([
   '4844e8855ae5b25ce95e949e784b4cd0d312c1d3',
   // 2026-08-30 BLOCK-30-BACKEND-CONVERGENCE 不可变实现提交 (P1/P2/P4)：
   // 后端收敛与更名（py-server 摘除 / gateway 摘除 / core/r-server →
-  // core/petri-server），前端仅路径级 import 变化。UI 影响补登为 UI-222
+  // host/server），前端仅路径级 import 变化。UI 影响补登为 UI-222
   // （合并条目）。豁免同提交台账与 UI-### 编号要求。
   'edd1116b2b524bfdc96fc16bc16fa2ad8318b216',
   'd4f459d734b5b7d71076cfb34f661d27e9b8117a',

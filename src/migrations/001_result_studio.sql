@@ -1,6 +1,6 @@
 -- G0-RS2 — Result Studio 版本与选择持久化（migration 001）
 --
--- 本文件由 core/shared-backend/result-studio-schema.js 的 buildMigrationSql()
+-- 本文件由 host/shared-backend/result-studio-schema.js 的 buildMigrationSql()
 -- 定义，两者必须逐字节一致；test/result-studio-migration.test.mjs 强制该约束。
 -- 不要手工编辑本文件：改 schema 请改 result-studio-schema.js 后重新生成。
 --

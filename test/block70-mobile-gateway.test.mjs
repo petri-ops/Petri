@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const { resetStoresForTest, createPairingStore, createSessionStore, PAIR_TOKEN_TTL_MS } = require(path.join(ROOT, 'core/petri-server/mobile-gateway/pairing.js'));
-const { readConfig, writeConfig, lanAddresses, resolveEnabled, resolvePort } = require(path.join(ROOT, 'core/petri-server/mobile-gateway/config.js'));
-const { buildMobileGateway, startMobileGateway } = require(path.join(ROOT, 'core/petri-server/mobile-gateway/index.js'));
+const { resetStoresForTest, createPairingStore, createSessionStore, PAIR_TOKEN_TTL_MS } = require(path.join(ROOT, 'host/server/mobile-gateway/pairing.js'));
+const { readConfig, writeConfig, lanAddresses, resolveEnabled, resolvePort } = require(path.join(ROOT, 'host/server/mobile-gateway/config.js'));
+const { buildMobileGateway, startMobileGateway } = require(path.join(ROOT, 'host/server/mobile-gateway/index.js'));
 
 function tmpRoot() {
   return mkdtempSync(path.join(tmpdir(), 'petri-mobile-test-'));
@@ -225,7 +225,7 @@ test('BLOCK-70 admin REST and gateway share one session truth (revoke is instant
     const express = require('express');
     const adminApp = express();
     adminApp.use(express.json({ limit: '4kb' }));
-    require(path.join(ROOT, 'core/petri-server/routes/mobile-admin.js'))(adminApp, { dataDir: root });
+    require(path.join(ROOT, 'host/server/routes/mobile-admin.js'))(adminApp, { dataDir: root });
     const adminServer = await listen(adminApp);
     const adminBase = `http://127.0.0.1:${adminServer.address().port}`;
 
@@ -326,7 +326,7 @@ test('BLOCK-70 加映4: pair reuses a valid session instead of minting a new one
     const express = require('express');
     const adminApp = express();
     adminApp.use(express.json({ limit: '4kb' }));
-    require(path.join(ROOT, 'core/petri-server/routes/mobile-admin.js'))(adminApp, { dataDir: root });
+    require(path.join(ROOT, 'host/server/routes/mobile-admin.js'))(adminApp, { dataDir: root });
     const adminServer = await listen(adminApp);
     const adminBase = `http://127.0.0.1:${adminServer.address().port}`;
 

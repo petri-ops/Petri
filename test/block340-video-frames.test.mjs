@@ -35,7 +35,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 }
 
 const { extractVideoFrames, isVideoPath, probeFfmpeg, HARD_CAP_FRAMES, DEFAULT_MAX_FRAMES } = require(
-  path.join(ROOT, 'core/petri-server/helpers/media/video-frames.js'));
+  path.join(ROOT, 'host/server/helpers/media/video-frames.js'));
 
 function tempWorkspace(files = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'block340-ws-'));
@@ -102,13 +102,13 @@ test('BLOCK-340 P0 ffmpeg 缺席诚实降级（能力探测接口在场）', () 
 });
 
 test('BLOCK-340 P1 registry：read_video 注册且 readOnly', () => {
-  const registry = require(path.join(ROOT, 'core/petri-server/agent-tools/registry.js'));
+  const registry = require(path.join(ROOT, 'host/server/agent-tools/registry.js'));
   const entry = registry.getToolEntry('read_video');
   assert.ok(entry, 'read_video 应注册（getToolEntry）');
   assert.equal(typeof entry.handler, 'function', 'read_video handler 应为函数');
   const contract = registry.getToolContract('read_video');
   assert.ok(contract, 'read_video contract 应在场');
-  const { getToolMetadata } = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-metadata.js'));
+  const { getToolMetadata } = require(path.join(ROOT, 'host/server/agent-tools/tool-metadata.js'));
   const meta = getToolMetadata('read_video');
   assert.equal(meta.known, true, 'read_video 元数据应已知（注册在 TOOL_METADATA）');
   assert.equal(meta.readOnly, true, 'read_video 应为 readOnly');
@@ -116,7 +116,7 @@ test('BLOCK-340 P1 registry：read_video 注册且 readOnly', () => {
 });
 
 test('BLOCK-340 P1 tool-defs：read_video schema 在场（required filePath）', () => {
-  const { TOOL_DEFS } = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs.js'));
+  const { TOOL_DEFS } = require(path.join(ROOT, 'host/server/agent-tools/tool-defs.js'));
   const def = TOOL_DEFS.find((d) => d.function?.name === 'read_video');
   assert.ok(def, 'read_video schema 应在 TOOL_DEFS 中');
   assert.equal(def.function.parameters.required[0], 'filePath');

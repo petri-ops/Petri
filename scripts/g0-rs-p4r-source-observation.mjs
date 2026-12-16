@@ -23,9 +23,9 @@ const evidencePath = path.join(rootDir, 'acceptance/g0-result-studio/rs-p4r-sour
 const sourceFiles = Object.freeze({
   observation: 'scripts/g0-rs-p4r-source-observation.mjs',
   corpus: 'scripts/g0-rs-p4r-corpus.mjs',
-  routes: 'core/petri-server/routes/result-studio.js',
-  sourceProjection: 'core/shared-backend/result-revision-source.js',
-  replayService: 'core/shared-backend/result-replay-service.js',
+  routes: 'host/server/routes/result-studio.js',
+  sourceProjection: 'host/shared-backend/result-revision-source.js',
+  replayService: 'host/shared-backend/result-replay-service.js',
 });
 /** 插件定义/脚本自 BLOCK-83 起随领域包交付：按 dormant 感知定位解析为包相对路径
  * （封存态下 volcano-plot 等在 plugins.dormant/），绑定走包 commit+哈希对账。 */

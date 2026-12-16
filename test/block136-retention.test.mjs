@@ -18,13 +18,13 @@ import { createRequire } from 'node:module';
 import Database from 'better-sqlite3';
 
 const require = createRequire(import.meta.url);
-const { retentionSweep } = require('../core/petri-server/helpers/task/tool-jobs-retention.js');
+const { retentionSweep } = require('../host/server/helpers/task/tool-jobs-retention.js');
 const {
   runRetentionSweep,
   // PL-D2（BLOCK-149）——实现面新增导出：env 缺省解析器 + 缺省常量（红阶段尚不存在）
   resolveToolJobsRetentionDays,
   DEFAULT_TOOL_JOBS_RETENTION_DAYS,
-} = require('../core/petri-server/jobs/retention-sweeper.js');
+} = require('../host/server/jobs/retention-sweeper.js');
 
 const DAY = 24 * 60 * 60 * 1000;
 // 固定 now：边界（恰好等于 retentionDays 天龄）可精确断言，不依赖真实时钟

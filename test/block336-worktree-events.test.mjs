@@ -37,10 +37,10 @@ process.env.PETRI_LOCAL_DATA_DIR = path.join(tempRoot, 'data');
   boot.close();
 }
 
-const db = require(path.join(ROOT, 'core', 'petri-server', 'db.js'));
+const db = require(path.join(ROOT, 'host', 'server', 'db.js'));
 // task_events 由 agent-task-store 加载即建表（生产后端启动同源），测试需显式走同一初始化
-require(path.join(ROOT, 'core', 'petri-server', 'agent-task-store.js'));
-const tools = require(path.join(ROOT, 'core', 'petri-server', 'agent-tools', 'worktree-tools.js'));
+require(path.join(ROOT, 'host', 'server', 'agent-task-store.js'));
+const tools = require(path.join(ROOT, 'host', 'server', 'agent-tools', 'worktree-tools.js'));
 
 after(() => {
   try { rmSync(tempRoot, { recursive: true, force: true }); } catch { /* Windows 句柄延迟释放 */ }
@@ -183,7 +183,7 @@ test('BLOCK-336 P3 best-effort：事件写失败时 git 动作仍成功且审计
 
   const created = await tools.createWorktree(core, { branch: 'feat/p3-best' });
   assert.equal(created.ok, true, '事件写失败不得阻断 create');
-  const contract = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'git', 'worktree-contract.js'));
+  const contract = require(path.join(ROOT, 'host', 'server', 'helpers', 'git', 'worktree-contract.js'));
   assert.ok(require('node:fs').existsSync(contract.auditPath(dataDir)), '审计 jsonl 仍应写入（治理证据不依赖 task_events）');
   assert.equal(eventsOf(created.worktree.id).length, 0, '坏连接下不应有事件行');
 });

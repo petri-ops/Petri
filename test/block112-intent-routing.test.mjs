@@ -24,8 +24,8 @@ const {
   buildIntentDecisionRequest,
   isIntentRouteEnabled,
   shouldUseChitchatFastPath,
-} = require(path.join(root, 'core', 'petri-server', 'helpers', 'decision', 'intent-router.js'));
-const { runChitchatFastPath, CHITCHAT_SYSTEM_PROMPT } = require(path.join(root, 'core', 'petri-server', 'helpers', 'agent', 'chitchat-fast-path.js'));
+} = require(path.join(root, 'host', 'server', 'helpers', 'decision', 'intent-router.js'));
+const { runChitchatFastPath, CHITCHAT_SYSTEM_PROMPT } = require(path.join(root, 'host', 'server', 'helpers', 'agent', 'chitchat-fast-path.js'));
 
 const NO_SLEEP = async () => {};
 const GUARD_ON = { PETRI_JEV_INTENT_ROUTE: '1' };

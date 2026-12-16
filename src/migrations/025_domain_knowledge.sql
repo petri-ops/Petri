@@ -1,6 +1,6 @@
 -- item 87 第一阶段 — 领域知识层（migration 025）
 --
--- This file is generated from core/shared-backend/do-knowledge-schema.js.
+-- This file is generated from host/shared-backend/do-knowledge-schema.js.
 -- 知识卡片（结论/证据等级/来源/日期/有效期/版本链）与引用记录（DOI/题录/验真），
 -- 领域包 2.0 知识层 MVP（方案 do_* §8）。全本地 SQLite，零外发。
 --

@@ -45,9 +45,9 @@ const require = createRequire(import.meta.url);
   });
 }
 
-const { DeepSeekProvider } = require(path.join(root, 'core', 'shared-backend', 'llm-providers', 'deepseek.js'));
-const { callProviderWithNetworkRetry } = require(path.join(root, 'core', 'petri-server', 'loop-orchestrator.js'));
-const { createResumeEventFilter } = require(path.join(root, 'core', 'packages', 'kernel', 'loop', 'loop-stall-resume.js'));
+const { DeepSeekProvider } = require(path.join(root, 'host', 'shared-backend', 'llm-providers', 'deepseek.js'));
+const { callProviderWithNetworkRetry } = require(path.join(root, 'host', 'server', 'loop-orchestrator.js'));
+const { createResumeEventFilter } = require(path.join(root, 'host', 'packages', 'kernel', 'loop', 'loop-stall-resume.js'));
 
 const sseFrame = (obj) => `data: ${JSON.stringify(obj)}\n\n`;
 

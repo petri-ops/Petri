@@ -36,7 +36,7 @@ import { fileURLToPath } from 'node:url';
 import { GATE_REPORT_SCHEMA_VERSION, validateReport } from './lib/gate-report-schema.mjs';
 // BLOCK-337 P3 — 并行互斥契约（CJS 纯函数；registry 条目 truthDomain/touchSurface/
 // sharedBaselines 的机械校验源）
-import parallelContract from '../core/petri-server/helpers/parallel-contract.js';
+import parallelContract from '../host/server/helpers/parallel-contract.js';
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 // W4-08：active living-plan 最后核验窗（天）——登记滞后机械门阈值。

@@ -39,9 +39,9 @@ before(async () => {
   process.env.PETRI_DB_PATH = dbPath;
   const { runMigrations } = require(resolve('src/migration-runner.js'));
   await runMigrations(dbPath, resolve('src/migrations'));
-  require(resolve('core/petri-server/helpers/conversations'));
-  adb = require(resolve('core/petri-server/db')).getAsyncDatabase();
-  assembly = require(resolve('core/petri-server/helpers/history-assembly'));
+  require(resolve('host/server/helpers/conversations'));
+  adb = require(resolve('host/server/db')).getAsyncDatabase();
+  assembly = require(resolve('host/server/helpers/history-assembly'));
 
   await adb.prepare('INSERT INTO copilot_conversations(id, user_id, title, status, created_at, updated_at) VALUES (?,?,?,?,?,?)')
     .run(CONV, USER_ID, 't', 'active', new Date().toISOString(), new Date().toISOString());

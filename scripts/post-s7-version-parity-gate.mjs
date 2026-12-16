@@ -2,7 +2,7 @@
 /**
  * scripts/post-s7-version-parity-gate.mjs — 跨语言版本字面量对账门（B-17 followUp）。
  *
- * H4 把后端六处版本字面量收编到 core/shared-backend/schema-versions.js，但前端 TS
+ * H4 把后端六处版本字面量收编到 host/shared-backend/schema-versions.js，但前端 TS
  * (ArtifactSelection.contractVersion: 1) 与插件 run-plugin-script 的 artifactSchemaVersion
  * 属跨进程/跨语言边界，前端不能 require 后端模块（R4）。故这里**不新建第二真相源**、
  * 不复制常量，只做机械对账：扫描生产面字面量，与登记处的值逐一比对，漂移即红。
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const versions = require(path.join(ROOT, 'core/shared-backend/schema-versions.js'));
+const versions = require(path.join(ROOT, 'host/shared-backend/schema-versions.js'));
 
 /** 生产面字面量点（测试 fixture 不算：它们是冻结契约的输入，不是第二定义）。 */
 /**
@@ -25,11 +25,11 @@ const versions = require(path.join(ROOT, 'core/shared-backend/schema-versions.js
  * 防止有人把引用改回硬编码（那会重新制造单边升版漏改）。
  */
 export const SCHEMA_REFERENCE_POINTS = [
-  'core/petri-server/mcp/registry/run-plugin-script.js',
-  'core/petri-server/plugin-loader.js',
-  'core/petri-server/helpers/tools-executor.js',
-  'core/petri-server/helpers/artifact-truth.js',
-  'core/shared-backend/scientific-replay-package.js',
+  'host/server/mcp/registry/run-plugin-script.js',
+  'host/server/plugin-loader.js',
+  'host/server/helpers/tools-executor.js',
+  'host/server/helpers/artifact-truth.js',
+  'host/shared-backend/scientific-replay-package.js',
 ];
 
 export const PRODUCTION_LITERAL_POINTS = [

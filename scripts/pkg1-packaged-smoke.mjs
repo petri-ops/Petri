@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * PKG-1 packaged-smoke — 校验 mac x64 DMG / Windows x64 NSIS 产物的版本/清单/哈希/签名现状，
- * 并在打包后的 Electron 运行时内验证 Resources/core/packages 加载 + kernel runtime + host-protocol 客户端 smoke。
+ * 并在打包后的 Electron 运行时内验证 Resources/host/packages 加载 + kernel runtime + host-protocol 客户端 smoke。
  * 只读、不发布；`--dmg` 在 macOS 上挂载 DMG 后校验内部 Petri.app，随后卸载。
  */
 import crypto from 'node:crypto';
@@ -195,16 +195,16 @@ async function main() {
     if (!fs.existsSync(resources)) throw new Error(`resources missing: ${resources}`);
     const expectedPackages = ['kernel', 'kernel-adapters', 'kernel-cli', 'kernel-sdk-ts', 'std', 'shared-config', 'host-protocol', 'host-sdk', 'host-tools', 'host-policy', 'host-runtime', 'host-run-state'];
     const repoVersions = {
-      kernel: readRepoPackageVersion('core/packages/kernel/package.json'),
-      'kernel-adapters': readRepoPackageVersion('core/packages/kernel-adapters/package.json'),
-      'kernel-cli': readRepoPackageVersion('core/packages/kernel-cli/package.json'),
-      'kernel-sdk-ts': readRepoPackageVersion('core/packages/kernel-sdk-ts/package.json'),
-      'host-protocol': readRepoPackageVersion('core/packages/host-protocol/package.json'),
-      'host-sdk': readRepoPackageVersion('core/packages/host-sdk/package.json'),
+      kernel: readRepoPackageVersion('host/packages/kernel/package.json'),
+      'kernel-adapters': readRepoPackageVersion('host/packages/kernel-adapters/package.json'),
+      'kernel-cli': readRepoPackageVersion('host/packages/kernel-cli/package.json'),
+      'kernel-sdk-ts': readRepoPackageVersion('host/packages/kernel-sdk-ts/package.json'),
+      'host-protocol': readRepoPackageVersion('host/packages/host-protocol/package.json'),
+      'host-sdk': readRepoPackageVersion('host/packages/host-sdk/package.json'),
     };
     for (const name of expectedPackages) {
-      const dir = path.join(resources, 'core', 'packages', name);
-      if (!fs.existsSync(dir)) throw new Error(`missing packaged package dir: core/packages/${name}`);
+      const dir = path.join(resources, 'host', 'packages', name);
+      if (!fs.existsSync(dir)) throw new Error(`missing packaged package dir: host/packages/${name}`);
     }
     const buildSubjectPath = path.join(resources, 'g0-build-subject.json');
     if (!fs.existsSync(buildSubjectPath)) throw new Error('g0-build-subject.json missing');
@@ -287,7 +287,7 @@ async function main() {
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, `${JSON.stringify(report, null, 2)}\n`);
   }
-  console.log(`[pkg1-smoke] PASS ${report.platform} v${version} ${artifactName} sha256=${artifactSha256.slice(0, 16)}… resources=core/packages protocol-client=ok`);
+  console.log(`[pkg1-smoke] PASS ${report.platform} v${version} ${artifactName} sha256=${artifactSha256.slice(0, 16)}… resources=host/packages protocol-client=ok`);
   console.log(JSON.stringify({ ok: report.ok, platform: report.platform, version, artifactSha256, artifactBytes: artifactBytes }));
 }
 

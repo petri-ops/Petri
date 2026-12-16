@@ -11,7 +11,7 @@ after(() => workflowPack.cleanup());
 
 const require = createRequire(import.meta.url);
 const { bindVerifiedArtifact, createAgentWorkflowPlan, projectWorkflowPlan } = require(
-  '../core/shared-backend/agent-workflow.js'
+  '../host/shared-backend/agent-workflow.js'
 );
 const fixturePath = path.join(
   path.dirname(fileURLToPath(import.meta.url)),

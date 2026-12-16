@@ -5,7 +5,7 @@ const CHANNELS = require('./channels');
 // Extracted from src/main.js by BLOCK-9.1 PHASE 1.
 // Original location: src/main.js ~line 2327 (setupHarnessCapabilitiesIpc).
 //
-// Pure forwarder to core/shared-backend/capability-provisioning.js.
+// Pure forwarder to host/shared-backend/capability-provisioning.js.
 // On any failure, returns empty capabilities list so the UI can
 // degrade gracefully.
 // ============================================================

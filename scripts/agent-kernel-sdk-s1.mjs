@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const reportPath = (args.find((a) => a.startsWith('--report=')) || '').split('=').slice(1).join('=')
   || path.join(ROOT, 'acceptance', 'agent-kernel-sdk-s1', 'KERNEL-SDK-S1.json');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const kernel = require(path.join(ROOT, 'core/packages/kernel/index.js'));
+const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
 
 const checks = [];
 const gate = (name, ok, detail) => checks.push({ name, ok: Boolean(ok), detail: String(detail || '') });
@@ -31,10 +31,10 @@ gate('kernel_package_surface', desc.name === '@petri/kernel' && desc.hostDepende
 
 // 2. 旧路径薄 shim 单源
 const shimSpecs = [
-  ['core/shared-backend/loop-contract.js', kernel.loop.contract, 'LOOP_CONTRACT_VERSION'],
-  ['core/shared-backend/loop-checkpoint.js', kernel.loop.checkpoint, 'buildIterationCheckpoint'],
-  ['core/shared-backend/loop-repair-strategy.js', kernel.loop.repairStrategy, 'selectRepairStrategy'],
-  ['core/shared-backend/redaction.js', kernel.redaction, 'redactSensitiveText'],
+  ['host/shared-backend/loop-contract.js', kernel.loop.contract, 'LOOP_CONTRACT_VERSION'],
+  ['host/shared-backend/loop-checkpoint.js', kernel.loop.checkpoint, 'buildIterationCheckpoint'],
+  ['host/shared-backend/loop-repair-strategy.js', kernel.loop.repairStrategy, 'selectRepairStrategy'],
+  ['host/shared-backend/redaction.js', kernel.redaction, 'redactSensitiveText'],
 ];
 const shimChecks = shimSpecs.map(([rel, expected, marker]) => {
   const text = read(rel);
@@ -140,19 +140,19 @@ gate('runtime_golden', runtimeResult.status === 'completed' && runtimeResult.out
 
 // 7. 宿主消费 + packaged 路径
 const hostAnchors = [
-  ['core/petri-server/db.js', 'packages/kernel/loop/loop-contract.js'],
-  ['core/petri-server/routes/harness/loop.js', 'packages/kernel/loop/loop-contract.js'],
-  ['core/packages/kernel-adapters/loop/post-turn.js', 'kernel/loop/loop-contract.js'],
-  ['core/packages/kernel-adapters/loop/run-persistence.js', 'kernel/loop/loop-checkpoint.js'],
-  ['core/petri-server/helpers/loop-orchestrator/provider-turn.js', 'packages/kernel/loop/loop-stall-resume.js'],
-  ['core/packages/kernel-adapters/loop/harness-integration.js', 'kernel/harness/harness-state.js'],
-  ['core/petri-server/agent-tools/agent-tool-policy.js', 'packages/kernel/harness/approval-tiers.js'],
+  ['host/server/db.js', 'packages/kernel/loop/loop-contract.js'],
+  ['host/server/routes/harness/loop.js', 'packages/kernel/loop/loop-contract.js'],
+  ['host/packages/kernel-adapters/loop/post-turn.js', 'kernel/loop/loop-contract.js'],
+  ['host/packages/kernel-adapters/loop/run-persistence.js', 'kernel/loop/loop-checkpoint.js'],
+  ['host/server/helpers/loop-orchestrator/provider-turn.js', 'packages/kernel/loop/loop-stall-resume.js'],
+  ['host/packages/kernel-adapters/loop/harness-integration.js', 'kernel/harness/harness-state.js'],
+  ['host/server/agent-tools/agent-tool-policy.js', 'packages/kernel/harness/approval-tiers.js'],
 ];
 const hostMissing = hostAnchors.filter(([rel, token]) => !read(rel).includes(token));
 const builder = read('electron-builder.yml');
 const afterPack = read('build/afterPack.js');
 gate('host_consumer_and_packaged_path', hostMissing.length === 0
-  && builder.includes('core/packages') && afterPack.includes('packages') && afterPack.includes('core'),
+  && builder.includes('host/packages') && afterPack.includes('packages') && afterPack.includes('host'),
   `hostAnchors=${hostAnchors.length - hostMissing.length}/${hostAnchors.length} packagedCorePackages=true`);
 
 // 8. 内核文件清单
@@ -165,8 +165,8 @@ const walk = (dir) => {
     else if (full.endsWith('.js')) kernelFiles.push(path.relative(ROOT, full).split(path.sep).join('/'));
   }
 };
-walk(path.join(ROOT, 'core/packages/kernel'));
-gate('kernel_files_concentrated', kernelFiles.length >= 20 && kernelFiles.every((f) => f.startsWith('core/packages/kernel/')),
+walk(path.join(ROOT, 'host/packages/kernel'));
+gate('kernel_files_concentrated', kernelFiles.length >= 20 && kernelFiles.every((f) => f.startsWith('host/packages/kernel/')),
   `files=${kernelFiles.length}`);
 
 const evidence = {

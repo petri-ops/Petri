@@ -12,17 +12,17 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const { sanitizeChildEnv } = require(path.join(ROOT, 'core/shared-backend/child-env-sanitizer.js'));
+const { sanitizeChildEnv } = require(path.join(ROOT, 'host/shared-backend/child-env-sanitizer.js'));
 
 const EXECUTORS = [
-  'core/shared-backend/executors/py-executor.js',
-  'core/shared-backend/executors/r-executor.js',
-  'core/shared-backend/executors/py-pool.js',
-  'core/shared-backend/r-libs-resolver.js',
+  'host/shared-backend/executors/py-executor.js',
+  'host/shared-backend/executors/r-executor.js',
+  'host/shared-backend/executors/py-pool.js',
+  'host/shared-backend/r-libs-resolver.js',
   'src/ipc/terminal.js',
   'src/ipc/ssh-host.js',
-  'core/petri-server/mcp/ide-tools/terminal.js',
-  'core/petri-server/federation-terminal.js',
+  'host/server/mcp/ide-tools/terminal.js',
+  'host/server/federation-terminal.js',
 ];
 
 test('W7-03 R/Python 执行器：env 经 childEnv 剥离，不再裸继承 process.env', () => {

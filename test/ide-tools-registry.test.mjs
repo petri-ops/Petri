@@ -14,7 +14,7 @@ import { bootstrapTestDb } from './helpers/bootstrap-db.mjs';
 bootstrapTestDb();
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const REGISTRY_PATH = resolve(__dirname, '..', 'core', 'petri-server', 'mcp', 'registry.js');
+const REGISTRY_PATH = resolve(__dirname, '..', 'host', 'server', 'mcp', 'registry.js');
 
 const registry = await import(pathToFileURL(REGISTRY_PATH).href);
 

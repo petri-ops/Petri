@@ -24,14 +24,14 @@ export const GOAL_TOOLS = Object.freeze(['create_goal', 'get_goal', 'update_goal
 export function collectMainlineTruth(root = ROOT) {
   const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
   const mcpShell = read('src/mcp-server.js');
-  const registrySrc = read('core/petri-server/mcp/registry.js');
-  const aiUsageSrc = read('core/petri-server/helpers/ai-usage.js');
-  const permissionsSrc = read('core/packages/kernel-adapters/approval/permissions.js');
-  const ideContractsSrc = read('core/petri-server/mcp/ide-tools/contracts.js');
+  const registrySrc = read('host/server/mcp/registry.js');
+  const aiUsageSrc = read('host/server/helpers/ai-usage.js');
+  const permissionsSrc = read('host/packages/kernel-adapters/approval/permissions.js');
+  const ideContractsSrc = read('host/server/mcp/ide-tools/contracts.js');
   const viewerSrc = read('frontend/src/components/result-studio/viewerRegistry.ts');
 
   // ① MCP 目录内所有 .js 的 require 图是否含 LLM 链路
-  const mcpDir = path.join(root, 'core/petri-server/mcp');
+  const mcpDir = path.join(root, 'host/server/mcp');
   const mcpFiles = [];
   const walk = (dir) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -51,11 +51,11 @@ export function collectMainlineTruth(root = ROOT) {
   const conversationFiltered = /conversation_id\s*=\s*\?|conversationId/.test(aiUsageSrc);
 
   // ③ goals 三定义是否已在运行时 TOOL_DEFS（真实 require，不靠 src.includes）
-  const { TOOL_DEFS } = require(path.join(root, 'core/petri-server/agent-tools/tool-defs.js'));
+  const { TOOL_DEFS } = require(path.join(root, 'host/server/agent-tools/tool-defs.js'));
   const runtimeToolNames = new Set(TOOL_DEFS.map((t) => t.function.name));
   const goalsInToolDefs = GOAL_TOOLS.filter((n) => runtimeToolNames.has(n));
-  const goalsFacadeDirect = /require\('\.\/tool-defs\/goals'\)|require\("\.\/tool-defs\/goals"\)/.test(read('core/petri-server/agent-tools/tool-defs.js'));
-  const goalsOrchestrationSpread = /\.\.\.require\('\.\/goals'\)/.test(read('core/petri-server/agent-tools/tool-defs/agent-orchestration.js'));
+  const goalsFacadeDirect = /require\('\.\/tool-defs\/goals'\)|require\("\.\/tool-defs\/goals"\)/.test(read('host/server/agent-tools/tool-defs.js'));
+  const goalsOrchestrationSpread = /\.\.\.require\('\.\/goals'\)/.test(read('host/server/agent-tools/tool-defs/agent-orchestration.js'));
 
   // ④ viewer 能力位：从 TS 源码解析 12 档 profile 的 true 计数
   const profileBlock = viewerSrc.slice(viewerSrc.indexOf('const VIEWER_PROFILES'), viewerSrc.indexOf('/**', viewerSrc.indexOf('const VIEWER_PROFILES')));

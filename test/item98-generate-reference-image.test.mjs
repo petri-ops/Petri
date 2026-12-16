@@ -20,7 +20,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // generate-tools 顶层 require 触达 DB 模块——自举临时库（同 item84 口径）。
 {
-  const Database = require_(path.join(ROOT, 'core', 'petri-server', 'node_modules', 'better-sqlite3'));
+  const Database = require_(path.join(ROOT, 'host', 'server', 'node_modules', 'better-sqlite3'));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'item98-ref-db-'));
   const boot = new Database(path.join(dir, 'petri.db'));
   const migrations = path.join(ROOT, 'src', 'migrations');
@@ -32,7 +32,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   process.on('exit', () => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} });
 }
 
-const { resolveReferenceImage } = require_(path.join(ROOT, 'core/petri-server/packs/media/generate-tools.js'));
+const { resolveReferenceImage } = require_(path.join(ROOT, 'host/server/packs/media/generate-tools.js'));
 
 function fixture() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'item98-ref-'));

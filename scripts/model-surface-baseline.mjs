@@ -46,7 +46,7 @@ function ensureBackendDatabase() {
 function bootIsolatedDatabase() {
   const os = require('node:os');
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-model-surface-'));
-  const Database = require(path.join(ROOT, 'core', 'petri-server', 'node_modules', 'better-sqlite3'));
+  const Database = require(path.join(ROOT, 'host', 'server', 'node_modules', 'better-sqlite3'));
   const dbPath = path.join(tempDir, 'petri.db');
   const boot = new Database(dbPath);
   const migrationsDir = path.join(ROOT, 'src', 'migrations');
@@ -65,8 +65,8 @@ function bootIsolatedDatabase() {
 /** 测量核心模型可见面（纯函数式：不落盘）。 */
 export function measureModelSurface() {
   ensureBackendDatabase();
-  const { buildSystemPromptSections } = require(resolve(ROOT, 'core/petri-server/helpers/system-prompt.js'));
-  const { getProviderToolDefs } = require(resolve(ROOT, 'core/petri-server/agent-tools/registry.js'));
+  const { buildSystemPromptSections } = require(resolve(ROOT, 'host/server/helpers/system-prompt.js'));
+  const { getProviderToolDefs } = require(resolve(ROOT, 'host/server/agent-tools/registry.js'));
 
   // 确定性代表页：desktop-project 空数据态（含页提示与脚手架模板）为最厚的确定性组装；
   // 动态上下文（真实数据集/任务列表）随会话变化，不进基线。

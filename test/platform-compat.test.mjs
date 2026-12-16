@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 
 const req = createRequire(import.meta.url);
 const compat = req(resolve(process.cwd(), 'src/platform-compat.js'));
-const runtimePaths = req(resolve(process.cwd(), 'core/shared-backend/runtime-paths.js'));
+const runtimePaths = req(resolve(process.cwd(), 'host/shared-backend/runtime-paths.js'));
 
 test('platform compat chooses runtime binary names per OS', () => {
   assert.deepEqual(compat.getRuntimeBinCandidates('r', 'win32'), ['Rscript.exe', 'R.exe']);
@@ -108,8 +108,8 @@ test('runtime sources never probe an extensionless Rscript literal', () => {
   const guardedFiles = [
     'src/plugin-manager.js',
     'src/main.js',
-    'core/shared-backend/executors/r-executor.js',
-    'core/shared-backend/runtime-paths.js',
+    'host/shared-backend/executors/r-executor.js',
+    'host/shared-backend/runtime-paths.js',
     'src/platform-compat.js',
   ];
 

@@ -21,7 +21,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('handleToolRun enqueues instead of rejecting when busy, with a depth ceiling', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core/packages/kernel-adapters/tools/tools-executor.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'host/packages/kernel-adapters/tools/tools-executor.js'), 'utf8');
   assert.ok(src.includes('shouldQueue = true'), 'busy path must set the enqueue flag instead of returning 429');
   assert.ok(src.includes('PETRI_TOOL_QUEUE_DEPTH_LIMIT'), 'depth ceiling must be configurable');
   assert.ok(src.includes("error: 'max_concurrent'"), '429 remains only for the depth ceiling');
@@ -33,13 +33,13 @@ test('handleToolRun enqueues instead of rejecting when busy, with a depth ceilin
 });
 
 test('terminal CAS primitives notify the scheduler pump (slot release triggers dequeue)', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core/packages/kernel-adapters/tools/active-job.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'host/packages/kernel-adapters/tools/active-job.js'), 'utf8');
   const notifications = (src.match(/notifyScheduler\(\)/g) || []).length;
   assert.ok(notifications >= 3, 'all three terminal primitives must notify, got ' + notifications);
 });
 
 test('registry scheduler slot: set → notify invokes; unset/throwing pumps never break the terminal path', () => {
-  const { setSchedulerPump, notifyScheduler } = require('../core/petri-server/helpers/task/tool-job-lifecycle-registry.js');
+  const { setSchedulerPump, notifyScheduler } = require('../host/server/helpers/task/tool-job-lifecycle-registry.js');
   let called = 0;
   setSchedulerPump(() => { called += 1; });
   notifyScheduler();
@@ -81,7 +81,7 @@ test('queue pump drives pending rows through the async db facade (BLOCK-135 复�
   // 先跑生产 migration 链再加载 db 模块。
   const { runMigrations } = require('../src/migration-runner');
   await runMigrations(process.env.PETRI_DB_PATH, path.join(ROOT, 'src', 'migrations'));
-  const dbMod = require('../core/petri-server/db.js');
+  const dbMod = require('../host/server/db.js');
   const db = dbMod.getAsyncDatabase();
 
   // 计数包装保持 async 契约（与真 facade 同构），按 SQL 精确计数观察泵的迭代进度
@@ -105,7 +105,7 @@ test('queue pump drives pending rows through the async db facade (BLOCK-135 复�
     },
   };
 
-  const { createToolsExecutor } = require('../core/petri-server/helpers/tools-executor.js');
+  const { createToolsExecutor } = require('../host/server/helpers/tools-executor.js');
   const jobsDir = path.join(tempDir, 'tool-jobs'); // 故意不创建：jobRoot 缺失 → 泵迭代后跳过，不真执行作业
   createToolsExecutor({
     db: countingDb,
@@ -129,7 +129,7 @@ test('queue pump drives pending rows through the async db facade (BLOCK-135 复�
   insert.run('pump-j1', 'u1', 0, Date.now());
   insert.run('pump-j2', 'u1', 0, Date.now() + 1);
   insert.run('pump-j3', 'u1', 1, Date.now() + 2);
-  const { notifyScheduler, setSchedulerPump } = require('../core/petri-server/helpers/task/tool-job-lifecycle-registry.js');
+  const { notifyScheduler, setSchedulerPump } = require('../host/server/helpers/task/tool-job-lifecycle-registry.js');
   try {
     notifyScheduler(); // 工厂已注册真泵到共享 registry
     const deadline = Date.now() + 3000;

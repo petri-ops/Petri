@@ -1,7 +1,7 @@
 /**
  * BLOCK-203 W4a P7 — 外观偏好缓存 ↔ 配置注册表 漂移测。
  *
- * 为什么需要跨层读 `core/packages/shared-config`：生产代码**不允许**让前端 import `core/**`
+ * 为什么需要跨层读 `host/packages/shared-config`：生产代码**不允许**让前端 import `core/**`
  * （`quality:arch` 的 R5 会拦），所以"缓存键名/枚举/钳位边界与注册表同源"这件事只能由
  * 测试承担 —— 先例是 `frontend/src/lib/appKeymap.drift.test.ts`（键位族同款结构）。
  *
@@ -16,7 +16,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 // CJS 单源注册表，只在测试里跨语言对账（生产构建不引 CJS，故不为它手写 .d.ts）。
 // @ts-expect-error 无声明文件；vitest 走 CJS 互操作可用
-import * as rawSchema from '../../../core/packages/shared-config/config-schema.js';
+import * as rawSchema from '../../../host/packages/shared-config/config-schema.js';
 import {
   ACCENT_STORAGE_KEY,
   ACCENT_VALUES,

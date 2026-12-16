@@ -51,7 +51,7 @@ const require = createRequire(import.meta.url);
 function countRevisions(dbPath) {
   try {
     const Database = require(require.resolve('better-sqlite3', {
-      paths: [path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'core', 'petri-server')],
+      paths: [path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'host', 'server')],
     }));
     const db = new Database(dbPath, { readonly: true });
     try {

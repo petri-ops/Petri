@@ -81,7 +81,7 @@ async function proveSocketIdleReset() {
 
 // ---------- B：真 provider 在心跳上游面前零 token、长挂 ----------
 async function proveProviderHangs() {
-  const { DeepSeekProvider } = require(path.join(ROOT, 'core', 'shared-backend', 'llm-providers', 'deepseek.js'));
+  const { DeepSeekProvider } = require(path.join(ROOT, 'host', 'shared-backend', 'llm-providers', 'deepseek.js'));
   const { port, stop } = await startSseServer('heartbeat');
   const events = [];
   let settled = false;

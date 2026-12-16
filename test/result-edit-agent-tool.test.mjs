@@ -23,7 +23,7 @@ const RERUN_PROFILE = {
   const pth = require('node:path');
   const urlx = require('node:url');
   const hereDir = pth.dirname(urlx.fileURLToPath(import.meta.url));
-  const Database = require(pth.resolve(hereDir, '..', 'core', 'petri-server', 'node_modules', 'better-sqlite3'));
+  const Database = require(pth.resolve(hereDir, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
   const tempDbDir = fsx.mkdtempSync(pth.join(osx.tmpdir(), 'petri-sweep-db-'));
   const boot = new Database(pth.join(tempDbDir, 'petri.db'));
   const migrationsDir = pth.resolve(hereDir, '..', 'src', 'migrations');
@@ -38,9 +38,9 @@ const {
   createResultEditPlanTool,
   createResultChangeSetTools,
   projectDirectEnrichmentSubgraph,
-} = require('../core/petri-server/packs/result-studio/result-edit-tools');
-const { normalizePluginManifest } = require('../core/petri-server/plugin-loader');
-const { computeExecutionProvenanceHash } = require('../core/shared-backend/execution-provenance');
+} = require('../host/server/packs/result-studio/result-edit-tools');
+const { normalizePluginManifest } = require('../host/server/plugin-loader');
+const { computeExecutionProvenanceHash } = require('../host/shared-backend/execution-provenance');
 
 function makeJob(projectId = 'p_1') {
   const provenance = {

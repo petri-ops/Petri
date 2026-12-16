@@ -8,7 +8,7 @@ import type {
 /**
  * annotation-client.ts — BLOCK-219 Q6 批注 REST 客户端（item 90 阶段二迁至独立 /api/annotations）。
  *
- * 端点唯一来源 = `core/petri-server/routes/annotations.js`；
+ * 端点唯一来源 = `host/server/routes/annotations.js`；
  * 前端不推导 scope（`surface` 决定 artifact/revision 还是 filePath），也不做
  * 二次上限判断——服务端 409 才是裁决，这里只把响应归一成可显示的错误。
  */

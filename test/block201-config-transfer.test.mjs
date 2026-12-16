@@ -22,11 +22,11 @@ const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), 'b201-transfer-'));
 process.env.PETRI_LOCAL_DATA_DIR = sandbox;
 process.env.PETRI_DECISION_CONFIG_PATH = path.join(sandbox, 'decision-config.json');
 
-const transfer = require(path.join(ROOT, 'core/petri-server/helpers/config-transfer.js'));
-const flags = require(path.join(ROOT, 'core/petri-server/helpers/feature-flags.js'));
-const keymap = require(path.join(ROOT, 'core/petri-server/helpers/config/keymap.js'));
-const aiSettings = require(path.join(ROOT, 'core/petri-server/helpers/ai-settings.js'));
-const reasoning = require(path.join(ROOT, 'core/petri-server/helpers/config/reasoning-config.js'));
+const transfer = require(path.join(ROOT, 'host/server/helpers/config-transfer.js'));
+const flags = require(path.join(ROOT, 'host/server/helpers/feature-flags.js'));
+const keymap = require(path.join(ROOT, 'host/server/helpers/config/keymap.js'));
+const aiSettings = require(path.join(ROOT, 'host/server/helpers/ai-settings.js'));
+const reasoning = require(path.join(ROOT, 'host/server/helpers/config/reasoning-config.js'));
 
 test.after(() => {
   try { fs.rmSync(sandbox, { recursive: true, force: true }); } catch { /* 清理失败不影响结论 */ }

@@ -23,13 +23,13 @@ import {
 
 const require_ = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const kernel = require_(path.join(ROOT, 'core/packages/kernel/index.js'));
-const { createHostProtocolClient } = require_(path.join(ROOT, 'core/packages/host-protocol/index.js'));
-const hostSdk = require_(path.join(ROOT, 'core/packages/host-sdk/index.js'));
-const { createNodeSqliteDriver } = require_(path.join(ROOT, 'core/packages/host-sdk/examples/web-host/sqlite-driver.js'));
+const kernel = require_(path.join(ROOT, 'host/packages/kernel/index.js'));
+const { createHostProtocolClient } = require_(path.join(ROOT, 'host/packages/host-protocol/index.js'));
+const hostSdk = require_(path.join(ROOT, 'host/packages/host-sdk/index.js'));
+const { createNodeSqliteDriver } = require_(path.join(ROOT, 'host/packages/host-sdk/examples/web-host/sqlite-driver.js'));
 const SERVER_SCRIPT = path.join(ROOT, 'scripts/kernel-protocol-loopback-server.mjs');
-const SCHEMA_PATH = path.join(ROOT, 'core/packages/kernel/sdk/protocol.v1.schema.json');
-const FREEZE_PATH = path.join(ROOT, 'core/packages/kernel/sdk/protocol.v1.freeze.json');
+const SCHEMA_PATH = path.join(ROOT, 'host/packages/kernel/sdk/protocol.v1.schema.json');
+const FREEZE_PATH = path.join(ROOT, 'host/packages/kernel/sdk/protocol.v1.freeze.json');
 const ALLOWED_EVENT_TYPES = new Set(['task_started', 'model_requested', 'tool_called', 'tool_call', 'tool_result', 'tool_denied', 'task_completed', 'task_failed', 'task_cancelled']);
 
 function sleep(ms) {

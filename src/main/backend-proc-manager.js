@@ -152,12 +152,12 @@ const rServerSupervisor = createOwnedBackendSupervisor({
     });
   },
   drainTimeoutMs: 4000,
-  // BLOCK-457 P2 — 77 = port-guard 的 PORT_IN_USE_EXIT_CODE（core/petri-server/
+  // BLOCK-457 P2 — 77 = port-guard 的 PORT_IN_USE_EXIT_CODE（host/server/
   // port-guard.js 契约值；不在 src 引 core——R5 主进程禁引后端，以数字+注释对账，
   // test/block457-bind-first.test.mjs C1 双向钉住该值）。
   noRetryExitCodes: [77],
   spawnProcess: () => {
-    const rServerPath = resolveCore("petri-server", "server.js");
+    const rServerPath = resolveCore("server", "server.js");
     // L1-3（蓝图 L-52）：每 boot 随机本机请求 token——无 Origin 的变更动词请求必须携带
     // （curl/脚本类本地调用方经 <dataDir>/local-request-token 0600 文件读取；浏览器请求
     // 走回环 origin 门，不需要它）。
@@ -218,7 +218,7 @@ function startRServer(reason = "boot") {
     );
   }
 
-  const rServerPath = resolveCore("petri-server", "server.js");
+  const rServerPath = resolveCore("server", "server.js");
   if (!fs.existsSync(rServerPath)) {
     console.error("[desktop] petri-server not found:", rServerPath);
     return { ok: false, error: "petri-server script not found" };

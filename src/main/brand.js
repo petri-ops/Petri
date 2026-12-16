@@ -6,7 +6,7 @@
 // test/brand-identity.test.mjs 契约锁一致），再跑一次机械同步。
 // 业务代码禁止裸写品牌字面量——一律 import 本模块。
 //
-// BLOCK-165：Gewu/BioF3 → Petri 开源改名。协议面（core/petri-server
+// BLOCK-165：Gewu/BioF3 → Petri 开源改名。协议面（host/server
 // 路径、.petri-* 用户数据目录、PETRI_* 环境变量前缀）随改名机械同步；
 // 历史名链 BioF3 → Gewu → Petri 由 LEGACY_* 常量承载（旧数据目录探测）。
 // ============================================================

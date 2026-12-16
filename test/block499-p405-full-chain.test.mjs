@@ -31,9 +31,9 @@ const {
   buildDimensionChain,
   buildChainAnnotationLayer,
   buildGdtAnnotationLayer,
-} = require('../core/petri-server/helpers/model3d/model3d-dimensions.js');
-const { createCadDrawing } = require('../core/petri-server/helpers/model3d/model3d-cad-drawing.js');
-const { derivePrimitiveFeatures } = require('../core/petri-server/helpers/model3d/model3d-features.js');
+} = require('../host/server/helpers/model3d/model3d-dimensions.js');
+const { createCadDrawing } = require('../host/server/helpers/model3d/model3d-cad-drawing.js');
+const { derivePrimitiveFeatures } = require('../host/server/helpers/model3d/model3d-features.js');
 
 const sceneOf = (nodes) => ({ nodes });
 const box = (id, dims, extra = {}) => ({ id, type: 'box', dimensions: dims, ...extra });

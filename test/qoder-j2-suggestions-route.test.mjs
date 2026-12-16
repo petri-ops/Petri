@@ -18,7 +18,7 @@ const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'j2-suggestions-'));
 process.env.PETRI_LOCAL_DATA_DIR = tmpDir;
 process.env.PETRI_DB_PATH = path.join(tmpDir, 'petri.db');
 
-const Database = require(path.join(ROOT, 'core/petri-server/node_modules/better-sqlite3'));
+const Database = require(path.join(ROOT, 'host/server/node_modules/better-sqlite3'));
 const bootDb = new Database(process.env.PETRI_DB_PATH);
 for (const file of fs.readdirSync(path.join(ROOT, 'src/migrations')).filter((n) => n.endsWith('.sql')).sort()) {
   bootDb.exec(fs.readFileSync(path.join(ROOT, 'src/migrations', file), 'utf8'));
@@ -28,7 +28,7 @@ bootDb.exec(`INSERT INTO lessons (source_fingerprint, title, action, scope, conf
   VALUES ('j2_fp1', '工具描述含糊', '按编码规范补充 coding review 的工具 description 示例', 'draft', 0.8, 'active', 3, 0, datetime('now'), datetime('now'))`);
 bootDb.close();
 
-const register = require(path.join(ROOT, 'core/petri-server/routes/skill-suggestions.js'));
+const register = require(path.join(ROOT, 'host/server/routes/skill-suggestions.js'));
 let server;
 let base;
 

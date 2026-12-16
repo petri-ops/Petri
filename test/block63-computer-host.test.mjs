@@ -18,7 +18,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const R_SERVER = path.resolve(__dirname, '..', 'core', 'petri-server');
+const R_SERVER = path.resolve(__dirname, '..', 'host', 'server');
 
 // 全量套件防挂 watchdog（对标 block48：sidecar stdio 受限环境可能挂起）
 setTimeout(() => {

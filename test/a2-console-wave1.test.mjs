@@ -19,20 +19,20 @@ const consoleCount = (src) => (src.match(/console\./g) || []).length;
 
 // 每个文件改动后允许的 console 残留数（0 = 定向清零；2 = registry.js 内子进程源码字符串，非本进程日志）
 const TARGETS = {
-  'core/petri-server/mcp/registry/run-plugin-script.js': 0,
-  'core/petri-server/mcp/registry.js': 2,
-  'core/petri-server/routes/feedback.js': 0,
-  'core/petri-server/helpers/conversations.js': 0,
-  'core/petri-server/cache-manager.js': 0,
-  'core/shared-backend/skill-runtime.js': 0,
-  'core/petri-server/routes/ai-agent/events.js': 0,
+  'host/server/mcp/registry/run-plugin-script.js': 0,
+  'host/server/mcp/registry.js': 2,
+  'host/server/routes/feedback.js': 0,
+  'host/server/helpers/conversations.js': 0,
+  'host/server/cache-manager.js': 0,
+  'host/shared-backend/skill-runtime.js': 0,
+  'host/server/routes/ai-agent/events.js': 0,
 };
 
 // 绝对不动 / 注释默认值保留面：计数必须原样（防止误伤桥接链或抢走第二波同文件）
 const PRESERVED = {
-  'core/petri-server/agent-runner.js': 15,          // 第二波聚宝盆拆解同文件，本波零触碰
-  'core/shared-backend/error-log.js': 12,           // BLOCK-520 OB-004 console.error→logError 桥接与写盘兜底（12 处调用 = 11 行）
-  'core/petri-server/jobs/retention-sweeper.js': 5, // 全是注释与 warn 默认值中的 console 字样
+  'host/server/agent-runner.js': 15,          // 第二波聚宝盆拆解同文件，本波零触碰
+  'host/shared-backend/error-log.js': 12,           // BLOCK-520 OB-004 console.error→logError 桥接与写盘兜底（12 处调用 = 11 行）
+  'host/server/jobs/retention-sweeper.js': 5, // 全是注释与 warn 默认值中的 console 字样
 };
 
 test('A2-WAVE1 低风险目标文件 console 定向清零（仅留已登记残留）', () => {

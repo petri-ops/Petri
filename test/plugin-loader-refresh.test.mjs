@@ -6,8 +6,8 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const pluginLoader = require('../core/petri-server/plugin-loader.js');
-const { renderPluginDemoPathsForPrompt } = require('../core/petri-server/helpers/pack/plugin-demo-prompt.js');
+const pluginLoader = require('../host/server/plugin-loader.js');
+const { renderPluginDemoPathsForPrompt } = require('../host/server/helpers/pack/plugin-demo-prompt.js');
 
 test('loadPluginsFromDisk refreshes changed installed plugin metadata and removes deleted plugins', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-plugin-refresh-'));

@@ -7,8 +7,8 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const assetContract = require('../core/petri-server/helpers/model3d/mesh-assets.js');
-const scene3d = require('../core/petri-server/helpers/scene3d.js');
+const assetContract = require('../host/server/helpers/model3d/mesh-assets.js');
+const scene3d = require('../host/server/helpers/scene3d.js');
 
 const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
 
@@ -129,7 +129,7 @@ test('BLOCK-322 P2-03 — 贴图预检与 mesh 共用同一内核但错误码分
 });
 
 test('BLOCK-322 P2-03 — 贴图格式/上限跨 JS/TS/Python 逐值一致', () => {
-  const backend = read('../core/petri-server/helpers/model3d/mesh-assets.js');
+  const backend = read('../host/server/helpers/model3d/mesh-assets.js');
   const frontend = read('../frontend/src/lib/meshAssets.ts');
   const python = read('../resources/model3d/blender_scene.py');
   const grabArray = (source, name) => {
@@ -151,7 +151,7 @@ test('BLOCK-322 P2-03 — 贴图格式/上限跨 JS/TS/Python 逐值一致', () 
   assert.match(frontend, /const MAX_MESH_BYTES = 64 \* 1024 \* 1024/);
 
   const materialFields = ['baseColorTexture', 'color', 'densityKgM3', 'emissive', 'metallic', 'roughness'];
-  const backendScene = read('../core/petri-server/helpers/scene3d.js');
+  const backendScene = read('../host/server/helpers/scene3d.js');
   const frontendScene = read('../frontend/src/lib/scene3d.ts');
   assert.deepEqual(
     /MATERIAL_FIELDS = \[([^\]]*)\]/.exec(backendScene)[1].split(',').map((item) => item.trim().replace(/['"]/g, '')).sort(),
@@ -189,7 +189,7 @@ test('BLOCK-322 P2-03 — Blender 侧逐字节复验贴图且声明 PBR 材质�
 });
 
 test('BLOCK-322 P2-03 — 预检端点共用状态映射（不复制第二份 404/413/403 逻辑）', () => {
-  const routes = read('../core/petri-server/routes/model3d.js');
+  const routes = read('../host/server/routes/model3d.js');
   assert.match(routes, /app\.post\('\/api\/model3d\/texture\/inspect'/);
   assert.match(routes, /const assetErrorStatus = \(error, kind\)/);
   assert.equal((routes.match(/PATH_REJECT_ERRORS\.includes/g) || []).length, 1,

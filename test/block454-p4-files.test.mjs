@@ -32,8 +32,8 @@ const {
   FILES_ENDPOINT,
   FILES_BETA_HEADER,
   bodyHasFileReference,
-} = require('../core/petri-server/helpers/model/files-provider.js');
-const filesRegistry = require('../core/petri-server/helpers/model/files-registry.js');
+} = require('../host/server/helpers/model/files-provider.js');
+const filesRegistry = require('../host/server/helpers/model/files-registry.js');
 
 // ---------- A) Files API 上传契约 ----------
 
@@ -211,10 +211,10 @@ test('P4-C3 — docId 归属：按知识文档登记后可按 docId 校验', () 
 
 test('P4-D1 — uploadKnowledgeDocumentForChat：读取 doc 原件 → 上传 → 注册表留痕（docId 归属）', async () => {
   process.env.PETRI_DB_PATH = path.join(tempRoot, 'petri.db');
-  process.env.PETRI_BETTER_SQLITE3_ROOT = resolve(__dirname, '..', 'core', 'petri-server');
+  process.env.PETRI_BETTER_SQLITE3_ROOT = resolve(__dirname, '..', 'host', 'server');
   const { runMigrations } = require('../src/migration-runner.js');
   await runMigrations(process.env.PETRI_DB_PATH, resolve(__dirname, '..', 'src', 'migrations'));
-  const ingest = require('../core/petri-server/helpers/knowledge-ingest.js');
+  const ingest = require('../host/server/helpers/knowledge-ingest.js');
   const doc = await ingest.createDocument({ name: 'report.txt', buffer: Buffer.from('知识库文档正文'), autoIngest: false });
   const regPath = path.join(tempRoot, 'files-registry-knowledge.json');
   const uploadCalls = [];
@@ -243,7 +243,7 @@ test('P4-D1 — uploadKnowledgeDocumentForChat：读取 doc 原件 → 上传 �
 });
 
 test('P4-D2 — anthropic.js：body 含 file 块 → 请求带 anthropic-beta files header + document 块转换', async () => {
-  const anthropicMod = require('../core/shared-backend/llm-providers/anthropic.js');
+  const anthropicMod = require('../host/shared-backend/llm-providers/anthropic.js');
   const provider = new anthropicMod.AnthropicProvider();
   const sentRequests = [];
   const originalFetch = globalThis.fetch;

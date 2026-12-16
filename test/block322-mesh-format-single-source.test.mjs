@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 
 // BLOCK-322 P1 — 外部 mesh 格式白名单与字节上限的跨语言对账门。
-// 单一声明处 = core/petri-server/helpers/model3d/mesh-assets.js；本门逐值核对其余消费面，
+// 单一声明处 = host/server/helpers/model3d/mesh-assets.js；本门逐值核对其余消费面，
 // 任何一侧偷偷加/减格式或改上限即红（历史缺陷：12 份硬编码格式列表彼此漂移）。
 const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
 
@@ -27,11 +27,11 @@ function jsArray(source, name) {
     .sort();
 }
 
-const backend = read('../core/petri-server/helpers/model3d/mesh-assets.js');
-const cadBackend = read('../core/petri-server/helpers/cad-exchange.js');
+const backend = read('../host/server/helpers/model3d/mesh-assets.js');
+const cadBackend = read('../host/server/helpers/cad-exchange.js');
 const frontend = read('../frontend/src/lib/meshAssets.ts');
 const blender = read('../resources/model3d/blender_scene.py');
-const filesRoute = read('../core/petri-server/routes/files.js');
+const filesRoute = read('../host/server/routes/files.js');
 const registry = read('../frontend/src/components/result-studio/viewerRegistry.ts');
 const scene = read('../frontend/src/components/work-surface/Model3DScene.tsx');
 const surface = read('../frontend/src/components/work-surface/Model3DSurface.tsx');
@@ -78,7 +78,7 @@ test('BLOCK-322 — 字节上限只有一个数值', () => {
   //（值不变、形态变派生）——跨语言值对等语义保持：后端派生常量 == 前端字面量 == Python 换算值。
   assert.equal(limit(backend, 'MAX_MESH_BYTES'), 'MAX_ASSET_BYTES');
   assert.equal(limit(frontend, 'MAX_MESH_BYTES'), '64 * 1024 * 1024');
-  const budget = read('../core/packages/kernel/lib/budget-constants.js');
+  const budget = read('../host/packages/kernel/lib/budget-constants.js');
   assert.equal(limit(budget, 'MAX_ASSET_BYTES'), '64 * 1024 * 1024', 'budget-constants 单源值必须仍是 64MB');
   // Python 侧写的是同值不同形（1MB 粒度），换算后必须等于 64MB。
   const py = blender.match(/MAX_MESH_BYTES\s*=\s*(\d+)\s*\*\s*1024\s*\*\s*1024/);
@@ -89,7 +89,7 @@ test('BLOCK-322 — 字节上限只有一个数值', () => {
 test('BLOCK-322 — 工作区文件路由为每个受支持格式声明 content type', () => {
   // BLOCK-437：content-type 映射从 routes/files.js 抽到 helpers/web/content-type.js
   //（体积棘轮要求净减），声明点随之迁移；files.js 只保留消费（require）。
-  const contentTypeSource = read('../core/petri-server/helpers/web/content-type.js');
+  const contentTypeSource = read('../host/server/helpers/web/content-type.js');
   for (const format of canonical) {
     assert.match(contentTypeSource, new RegExp(`'\\.${format}':\\s*'model/`), `.${format} 缺 content type`);
   }

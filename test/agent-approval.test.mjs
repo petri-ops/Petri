@@ -12,7 +12,7 @@ const workflowPack = installWorkflowPackFixture();
 process.on('exit', () => workflowPack.cleanup());
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const R_SERVER = resolve(__dirname, '..', 'core', 'petri-server');
+const R_SERVER = resolve(__dirname, '..', 'host', 'server');
 const req = createRequire(import.meta.url);
 
 // BLOCK-49 加映清债 —— 统一临时 DB 自举（存量：单跑/全量缺 projects 表）
@@ -23,7 +23,7 @@ const req = createRequire(import.meta.url);
   const pth = req('node:path');
   const urlx = req('node:url');
   const hereDir = pth.dirname(urlx.fileURLToPath(import.meta.url));
-  const Database = req(pth.resolve(hereDir, '..', 'core', 'petri-server', 'node_modules', 'better-sqlite3'));
+  const Database = req(pth.resolve(hereDir, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
   const tempDbDir = fsx.mkdtempSync(pth.join(osx.tmpdir(), 'petri-sweep-db-'));
   const boot = new Database(pth.join(tempDbDir, 'petri.db'));
   const migrationsDir = pth.resolve(hereDir, '..', 'src', 'migrations');

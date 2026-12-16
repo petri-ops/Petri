@@ -19,8 +19,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PLATFORM = process.platform;
 const EVIDENCE = path.join(ROOT, 'acceptance', 'block-341');
 
-const provider = require(path.join(ROOT, 'core/petri-server/helpers/godot/godot-provider.js'));
-const godotTools = require(path.join(ROOT, 'core/petri-server/helpers/godot/godot-tools.js'));
+const provider = require(path.join(ROOT, 'host/server/helpers/godot/godot-provider.js'));
+const godotTools = require(path.join(ROOT, 'host/server/helpers/godot/godot-tools.js'));
 
 const assertions = [];
 function assert(name, pass, detail) {

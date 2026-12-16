@@ -1,6 +1,6 @@
 -- BLOCK-246 C4 — message ratings (migration 017)
 --
--- This file is generated from core/shared-backend/message-rating-schema.js.
+-- This file is generated from host/shared-backend/message-rating-schema.js.
 -- One row per message (message_key is the primary key): re-rating overwrites,
 -- clearing a rating deletes the row. Ratings are model-quality signals, not the
 -- human "feedback inbox" (see routes/feedback.js) — keeping them apart avoids

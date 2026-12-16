@@ -17,32 +17,32 @@ const require = createRequire(import.meta.url);
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const { parseSshConfig, isValidHostAlias } = require(
-  path.join(repoRoot, 'core/petri-server/helpers/remote-execution/ssh-config-parser.js')
+  path.join(repoRoot, 'host/server/helpers/remote-execution/ssh-config-parser.js')
 );
 const { classifySshFailure } = require(
-  path.join(repoRoot, 'core/petri-server/helpers/remote-execution/error-classifier.js')
+  path.join(repoRoot, 'host/server/helpers/remote-execution/error-classifier.js')
 );
 const {
   PETRI_AGENT_SH,
   agentVersionHash,
   remoteAgentCommand,
 } = require(
-  path.join(repoRoot, 'core/petri-server/helpers/remote-execution/node-agent.js')
+  path.join(repoRoot, 'host/server/helpers/remote-execution/node-agent.js')
 );
 const {
   buildSshArgv,
 } = require(
-  path.join(repoRoot, 'core/petri-server/helpers/remote-execution/ssh-transport.js')
+  path.join(repoRoot, 'host/server/helpers/remote-execution/ssh-transport.js')
 );
 const { createTargetRegistry, newTargetId } = require(
-  path.join(repoRoot, 'core/petri-server/helpers/remote-execution/target-registry.js')
+  path.join(repoRoot, 'host/server/helpers/remote-execution/target-registry.js')
 );
 const { markUnownedStaleJobs } = require(
-  path.join(repoRoot, 'core/petri-server/helpers/process-lifecycle.js')
+  path.join(repoRoot, 'host/server/helpers/process-lifecycle.js')
 );
 
 function tempDb() {
-  const Database = require(path.join(repoRoot, 'core/petri-server/node_modules/better-sqlite3'));
+  const Database = require(path.join(repoRoot, 'host/server/node_modules/better-sqlite3'));
   const db = new Database(':memory:');
   db.exec(`CREATE TABLE execution_targets (
     id TEXT PRIMARY KEY, alias TEXT NOT NULL, label TEXT DEFAULT '',
@@ -195,7 +195,7 @@ test('target registry registers, dedupes, fetches, and removes targets', async (
 // ── local stale-fail must exempt remote jobs (D5.3) ─────────
 
 test('markUnownedStaleJobs excludes remote-target jobs when asked', async () => {
-  const Database = require(path.join(repoRoot, 'core/petri-server/node_modules/better-sqlite3'));
+  const Database = require(path.join(repoRoot, 'host/server/node_modules/better-sqlite3'));
   const db = new Database(':memory:');
   db.exec(`CREATE TABLE tool_jobs (
     id TEXT PRIMARY KEY, status TEXT, error TEXT, completed_at BIGINT, heartbeat_at BIGINT,
@@ -218,14 +218,14 @@ test('markUnownedStaleJobs excludes remote-target jobs when asked', async () => 
 
 test('tools-executor keeps local path untouched and remote branch additive', () => {
   const src = fs.readFileSync(
-    path.join(repoRoot, 'core/packages/kernel-adapters/tools/tools-executor.js'), 'utf8'
+    path.join(repoRoot, 'host/packages/kernel-adapters/tools/tools-executor.js'), 'utf8'
   );
   // UPG-P0-04/KERNEL-SDK-S9：zombie 恢复迁入 job-support adapter；收尾工厂实现迁入 job-run-finalizer adapter。
   const supportSrc = fs.readFileSync(
-    path.join(repoRoot, 'core/packages/kernel-adapters/tools/job-support.js'), 'utf8'
+    path.join(repoRoot, 'host/packages/kernel-adapters/tools/job-support.js'), 'utf8'
   );
   const finalizerSrc = fs.readFileSync(
-    path.join(repoRoot, 'core/packages/kernel-adapters/tools/job-run-finalizer.js'), 'utf8'
+    path.join(repoRoot, 'host/packages/kernel-adapters/tools/job-run-finalizer.js'), 'utf8'
   );
   // 本地运行时块仅在无远程目标时进入
   assert.match(src, /if \(!remoteDispatch\) \{\s*\n\s*const executor = getExecutor\(/);
@@ -244,7 +244,7 @@ test('tools-executor keeps local path untouched and remote branch additive', () 
 
 test('handleToolRun unknown execution target fails closed before job creation', () => {
   const src = fs.readFileSync(
-    path.join(repoRoot, 'core/packages/kernel-adapters/tools/tools-executor.js'), 'utf8'
+    path.join(repoRoot, 'host/packages/kernel-adapters/tools/tools-executor.js'), 'utf8'
   );
   const gate = src.indexOf("error: 'unknown_execution_target'");
   const insert = src.indexOf('INSERT INTO tool_jobs');

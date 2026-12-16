@@ -1,5 +1,5 @@
 // BLOCK-69 P0 — 知识空间检索内核单测
-// 跑法：node --test test/knowledge-space.test.mjs（必须 Node 24：core/petri-server better-sqlite3 ABI 137）
+// 跑法：node --test test/knowledge-space.test.mjs（必须 Node 24：host/server better-sqlite3 ABI 137）
 // PETRI_DB_PATH / PETRI_LOCAL_DATA_DIR 必须在 require db.js 前生效。
 
 import test from 'node:test';
@@ -12,7 +12,7 @@ import { dirname, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const R_SERVER = resolve(__dirname, '..', 'core', 'petri-server');
+const R_SERVER = resolve(__dirname, '..', 'host', 'server');
 const require = createRequire(import.meta.url);
 
 const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-block69-'));
@@ -37,7 +37,7 @@ test('migration 009 已应用且重放为 no-op：三表 + FTS 虚表 + 默认�
   // 重放：schema_migrations 已记录 → 幂等 no-op（不重复 ALTER/INSERT）
   const replay = await runMigrations(process.env.PETRI_DB_PATH, migrationsDir);
   assert.equal(replay, bootVersion);
-  const ksFresh = require('../core/petri-server/helpers/knowledge-space.js');
+  const ksFresh = require('../host/server/helpers/knowledge-space.js');
   const space = ksFresh.getSpace();
   assert.ok(space, 'default space row seeded');
   assert.equal(space.id, 'ks_default');
@@ -45,8 +45,8 @@ test('migration 009 已应用且重放为 no-op：三表 + FTS 虚表 + 默认�
   assert.equal(ksFresh.listDocuments().length, 0);
 });
 
-const ks = require('../core/petri-server/helpers/knowledge-space.js');
-const sqlite = require('../core/petri-server/db.js').getDatabase();
+const ks = require('../host/server/helpers/knowledge-space.js');
+const sqlite = require('../host/server/db.js').getDatabase();
 
 // ---------- D3 chunker ----------
 
@@ -267,9 +267,9 @@ test('clearSpace: 全清文档+分块+FTS，空间行保留', async () => {
 
 // ---------- P1：agent 工具面 ----------
 
-const { getToolContract } = require('../core/petri-server/agent-tools/registry.js');
-const { decideAgentToolCall } = require('../core/petri-server/agent-tools/agent-tool-policy.js');
-const { tool_knowledge_search, tool_knowledge_status } = require('../core/petri-server/agent-tools/knowledge-tools.js');
+const { getToolContract } = require('../host/server/agent-tools/registry.js');
+const { decideAgentToolCall } = require('../host/server/agent-tools/agent-tool-policy.js');
+const { tool_knowledge_search, tool_knowledge_status } = require('../host/server/agent-tools/knowledge-tools.js');
 
 test('knowledge 工具契约：retrieval/none/R0，只读面全档位可用', () => {
   const search = getToolContract('knowledge_search');
@@ -320,7 +320,7 @@ test('knowledge_status 工具：状态投影', () => {
 
 // ---------- P1：摄取管道 ----------
 
-const ingest = require('../core/petri-server/helpers/knowledge-ingest.js');
+const ingest = require('../host/server/helpers/knowledge-ingest.js');
 
 test('摄取管道: uploaded→parsing→chunking→embedding→ready，分块+FTS+向量落库', async () => {
   const content = [
@@ -609,7 +609,7 @@ function buildMinimalPdf(lines) {
 }
 
 test('F2 PDF: 文本层 PDF 摄取 ready（kind=pdf，文本可检索），.pdf 移出 fail-closed 清单', async () => {
-  const { checkSupported } = require('../core/petri-server/helpers/knowledge/knowledge-parsers.js');
+  const { checkSupported } = require('../host/server/helpers/knowledge/knowledge-parsers.js');
   checkSupported('paper.pdf');
 
   const pdf = buildMinimalPdf(['TP53 regulates cell cycle arrest.', 'BRCA1 mediates homologous recombination repair.']);
@@ -697,7 +697,7 @@ test('F5 citations: buildTurnInjection 返回注入块清单（溯源数据源�
 });
 
 test('F5 knowledge_read: 按 docId 深读分块原文（未就绪/未知 fail-closed）', async () => {
-  const { tool_knowledge_read } = require('../core/petri-server/agent-tools/knowledge-tools.js');
+  const { tool_knowledge_read } = require('../host/server/agent-tools/knowledge-tools.js');
   const doc = await ingest.createDocument({
     name: 'read-me.txt',
     buffer: Buffer.from('整篇深读目标：TP53 通路要点，含多个分块。', 'utf8'),
@@ -908,8 +908,8 @@ test('G3 注入: 绑定空间后按绑定范围召回（他空间文档不可达
 
 // ---------- BLOCK-99 G4：空间管理会话台（工具族 + 归类移动 + D4 确认门）----------
 
-const { dispatchTool } = require('../core/petri-server/agent-tools/index.js');
-const confirmStore = require('../core/petri-server/helpers/knowledge/knowledge-confirm.js');
+const { dispatchTool } = require('../host/server/agent-tools/index.js');
+const confirmStore = require('../host/server/helpers/knowledge/knowledge-confirm.js');
 
 test('G4 moveDocumentsToSpace: 归属迁移非破坏（块/检索跟随，原空间即刻不可达）', async () => {
   const spaceB = ks.createSpace('G4 归类空间 B');

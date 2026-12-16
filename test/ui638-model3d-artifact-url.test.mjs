@@ -14,7 +14,7 @@ import { describe, it } from 'node:test';
 import {
   buildModel3dArtifactRecords,
   buildWorkspaceArtifactUrl,
-} from '../core/petri-server/helpers/model3d/model3d-artifact-projection.js';
+} from '../host/server/helpers/model3d/model3d-artifact-projection.js';
 
 describe('UI-638 model3d artifact url projection', () => {
   it('工作区相对路径 → /api/workspaces/<projectId>/file?path=<encoded>', () => {

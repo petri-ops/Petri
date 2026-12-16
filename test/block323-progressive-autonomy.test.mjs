@@ -41,10 +41,10 @@ process.env.PETRI_LOCAL_DATA_DIR = dataDir;
   });
 }
 
-const userRules = require(resolve(root, 'core/petri-server/helpers/agent-user-rules.js'));
-const policy = require(resolve(root, 'core/petri-server/agent-tools/agent-tool-policy.js'));
-const riskRules = require(resolve(root, 'core/petri-server/helpers/approval/command-risk-rules.js'));
-const interceptorMod = require(resolve(root, 'core/petri-server/agent-tools/agent-tool-interceptor.js'));
+const userRules = require(resolve(root, 'host/server/helpers/agent-user-rules.js'));
+const policy = require(resolve(root, 'host/server/agent-tools/agent-tool-policy.js'));
+const riskRules = require(resolve(root, 'host/server/helpers/approval/command-risk-rules.js'));
+const interceptorMod = require(resolve(root, 'host/server/agent-tools/agent-tool-interceptor.js'));
 
 const EXEC_CONTRACT = { category: 'workspace', sideEffect: 'execution', riskTier: 'R2' };
 const READ_CONTRACT = { category: 'retrieval', sideEffect: 'none', riskTier: 'R1' };
@@ -113,7 +113,7 @@ test('BLOCK-323 policy：allow 命中跳工具策略 ask/deny，但动态防护/
   assert.equal(hardFloor.decision, 'deny');
   assert.equal(hardFloor.reason, 'dynamic_guard');
   // 安全地板：循环防护仍拦（同指纹连续 ≥ 阈值）
-  const fingerprint = require(resolve(root, 'core/petri-server/helpers/approval-request-store.js')).callFingerprint('workspace_exec', { command: 'npm install' });
+  const fingerprint = require(resolve(root, 'host/server/helpers/approval-request-store.js')).callFingerprint('workspace_exec', { command: 'npm install' });
   const looped = policy.decideAgentToolCall({
     name: 'workspace_exec', args: { command: 'npm install' },
     ctx: {
@@ -153,7 +153,7 @@ test('BLOCK-323 policy：工具层 observe 仅 mutating 记录；规则在先不
 });
 
 test('BLOCK-323 观察存储：UPSERT 合并/首见样本保留/复盘/审计/留痕', async () => {
-  const store = require(resolve(root, 'core/petri-server/helpers/approval/policy-observation-store.js'));
+  const store = require(resolve(root, 'host/server/helpers/approval/policy-observation-store.js'));
   const first = await store.recordObservation({
     kind: 'rule-observe', ruleId: 'r-obs', toolName: 'workspace_exec',
     fingerprint: 'fp-a', guardKey: 'rule:r-obs', samplePreview: '{"command":"npm install"}',
@@ -198,7 +198,7 @@ test('BLOCK-323 观察存储：UPSERT 合并/首见样本保留/复盘/审计/�
 });
 
 test('BLOCK-323 拦截器胶水：最终 allow 上的 observation 落账、deny 不落账', async () => {
-  const store = require(resolve(root, 'core/petri-server/helpers/approval/policy-observation-store.js'));
+  const store = require(resolve(root, 'host/server/helpers/approval/policy-observation-store.js'));
   const handlerCalls = [];
   const interceptor = interceptorMod.createAgentToolInterceptor({
     getToolEntry: (name) => ({
@@ -238,7 +238,7 @@ test('BLOCK-323 拦截器胶水：最终 allow 上的 observation 落账、deny 
 });
 
 test('BLOCK-323 saveUserRules：动作变化记 policy-change 行（best-effort）', async () => {
-  const store = require(resolve(root, 'core/petri-server/helpers/approval/policy-observation-store.js'));
+  const store = require(resolve(root, 'host/server/helpers/approval/policy-observation-store.js'));
   const saved = userRules.saveUserRules([
     rule('r-obs', 'command-token', 'npm', 'observe'),
     rule('r-keep', 'path-glob', 'secrets/**', 'deny'),

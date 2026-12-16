@@ -39,14 +39,14 @@ process.on('exit', () => {
 });
 
 const { decideIterationOutcome, MAX_VERIFY_RETRIES, VERIFY_VERDICTS } = require(
-  path.join(ROOT, 'core/petri-server/helpers/decision/loop-decision.js'));
-const { REASON_CODES } = require(path.join(ROOT, 'core/shared-backend/loop-contract.js'));
+  path.join(ROOT, 'host/server/helpers/decision/loop-decision.js'));
+const { REASON_CODES } = require(path.join(ROOT, 'host/shared-backend/loop-contract.js'));
 const { createVerifyHost, createDecisionVerifier, detectRestartRequired, VERIFY_KINDS } = require(
-  path.join(ROOT, 'core/petri-server/helpers/devtools/verify-host.js'));
+  path.join(ROOT, 'host/server/helpers/devtools/verify-host.js'));
 const { createCheckpointHost } = require(
-  path.join(ROOT, 'core/petri-server/helpers/devtools/checkpoint-host.js'));
-const runnerMod = require(path.join(ROOT, 'core/petri-server/helpers/automation/workflow-runner.js'));
-const sandboxMod = require(path.join(ROOT, 'core/petri-server/helpers/automation/workflow-sandbox.js'));
+  path.join(ROOT, 'host/server/helpers/devtools/checkpoint-host.js'));
+const runnerMod = require(path.join(ROOT, 'host/server/helpers/automation/workflow-runner.js'));
+const sandboxMod = require(path.join(ROOT, 'host/server/helpers/automation/workflow-sandbox.js'));
 
 function tempGitRepo() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'block335-repo-'));
@@ -177,7 +177,7 @@ test('BLOCK-335 P1 决策验证器：spec 缺失=无投票（零变化），红�
   fs.writeFileSync(path.join(fakeRepo.dir, 'scripts', 'test-affected.mjs'),
     "process.exit(Number(process.env.FAKE_EXIT ?? '0'));");
   // 项目行落库：验证器经 projects 表解析工作区（不信任调用方传 cwd）
-  const dbMod = require(path.join(ROOT, 'core/petri-server/db.js'));
+  const dbMod = require(path.join(ROOT, 'host/server/db.js'));
   const projectRow = dbMod.createProject({ name: 'b335 verifier', userId: 'u1', workspacePath: fakeRepo.dir });
   const verifier = createDecisionVerifier({ kind: 'test-affected', projectId: projectRow.id }, { userId: 'u1' });
   assert.equal(typeof verifier, 'function');

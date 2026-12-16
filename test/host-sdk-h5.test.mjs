@@ -16,9 +16,9 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const readJson = (rel) => JSON.parse(read(rel));
-const hostSdk = require(path.join(ROOT, 'core/packages/host-sdk/index.js'));
+const hostSdk = require(path.join(ROOT, 'host/packages/host-sdk/index.js'));
 const LOOPBACK_SERVER = path.join(ROOT, 'scripts/kernel-protocol-loopback-server.mjs');
-const SERVICE_PATH = path.join(ROOT, 'core/petri-server/kernel-protocol/service.js');
+const SERVICE_PATH = path.join(ROOT, 'host/server/kernel-protocol/service.js');
 
 function sha256Hex(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -80,16 +80,16 @@ function stopChild(child) {
 test('H5 API 1.0 冻结：5+1 包版本/CHANGELOG/兼容矩阵/冻结记录与 protocol v1 schema 锁定', () => {
   const packages = ['host-protocol', 'host-tools', 'host-policy', 'host-runtime', 'host-run-state', 'host-sdk'];
   for (const name of packages) {
-    const pkg = readJson(`core/packages/${name}/package.json`);
+    const pkg = readJson(`host/packages/${name}/package.json`);
     assert.equal(pkg.name, `@petri/${name}`);
     assert.equal(pkg.version, '1.0.0');
     assert.equal(pkg.private, true);
     assert.equal(pkg.main, 'index.js');
     assert.equal(pkg.types, 'index.d.ts');
-    assert.ok(read(`core/packages/${name}/CHANGELOG.md`).includes('1.0.0'), `${name} CHANGELOG 缺 1.0.0`);
-    assert.ok(read(`core/packages/${name}/README.md`).includes('1.0.0'), `${name} README 缺 1.0.0`);
+    assert.ok(read(`host/packages/${name}/CHANGELOG.md`).includes('1.0.0'), `${name} CHANGELOG 缺 1.0.0`);
+    assert.ok(read(`host/packages/${name}/README.md`).includes('1.0.0'), `${name} README 缺 1.0.0`);
   }
-  const freeze = readJson('core/packages/host-sdk/host-sdk.v1.freeze.json');
+  const freeze = readJson('host/packages/host-sdk/host-sdk.v1.freeze.json');
   assert.equal(freeze.schemaVersion, 1);
   assert.equal(freeze.kind, 'host-sdk-api-freeze');
   assert.equal(freeze.status, 'frozen');
@@ -98,9 +98,9 @@ test('H5 API 1.0 冻结：5+1 包版本/CHANGELOG/兼容矩阵/冻结记录与 p
   assert.equal(freeze.protocolVersion, 1);
   assert.equal(freeze.kernelContractVersion, 1);
   assert.equal(freeze.stateSchemaVersion, 1);
-  const protocolSchemaPath = 'core/packages/kernel/sdk/protocol.v1.schema.json';
+  const protocolSchemaPath = 'host/packages/kernel/sdk/protocol.v1.schema.json';
   const actualSchemaSha = sha256Hex(fs.readFileSync(path.join(ROOT, protocolSchemaPath)));
-  const protocolFreeze = readJson('core/packages/kernel/sdk/protocol.v1.freeze.json');
+  const protocolFreeze = readJson('host/packages/kernel/sdk/protocol.v1.freeze.json');
   assert.equal(actualSchemaSha, protocolFreeze.schemaSha256, 'protocol v1 schema 冻结 sha 不得变化');
   assert.equal(actualSchemaSha, 'ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483');
   assert.equal(freeze.protocolSchemaSha256, actualSchemaSha, 'API freeze 必须锁定 protocol v1 schema sha');
@@ -119,27 +119,27 @@ test('H5 API 1.0 冻结：5+1 包版本/CHANGELOG/兼容矩阵/冻结记录与 p
   assert.deepEqual(freeze.deprecationPolicy, { minMinorReleases: 2, minDays: 90, requireReplacement: true, breakingRequiresMajor: true });
   assert.equal(freeze.packages.length, 6);
   for (const name of packages) {
-    const mod = require(path.join(ROOT, `core/packages/${name}/index.js`));
-    const pkg = readJson(`core/packages/${name}/package.json`);
+    const mod = require(path.join(ROOT, `host/packages/${name}/index.js`));
+    const pkg = readJson(`host/packages/${name}/package.json`);
     const entry = freeze.packages.find((item) => item.name === `@petri/${name}`);
     assert.ok(entry, `freeze 缺包 ${name}`);
     assert.equal(entry.version, '1.0.0');
     assert.equal(entry.private, true);
-    assert.equal(entry.path, `core/packages/${name}`);
+    assert.equal(entry.path, `host/packages/${name}`);
     assert.equal(pkg.version, '1.0.0');
     assert.deepEqual(entry.exports, Object.keys(mod).sort(), `${name} 公共 exports 与冻结记录不一致`);
   }
-  assert.ok(readJson('core/packages/host-sdk/package.json').files.includes('host-sdk.v1.freeze.json'));
+  assert.ok(readJson('host/packages/host-sdk/package.json').files.includes('host-sdk.v1.freeze.json'));
   assert.equal(typeof hostSdk.createHostSdk, 'function');
 });
 
 test('H5 Petri 纯宿主：旧 client shim 退役，kernel-protocol 适配仅使用 host 公共入口/自有同步持久化', () => {
-  assert.equal(fs.existsSync(path.join(ROOT, 'core/petri-server/kernel-protocol/client.js')), false, '旧 client.js shim 必须已删除');
-  const files = fs.readdirSync(path.join(ROOT, 'core/petri-server/kernel-protocol')).filter((name) => name.endsWith('.js')).sort();
+  assert.equal(fs.existsSync(path.join(ROOT, 'host/server/kernel-protocol/client.js')), false, '旧 client.js shim 必须已删除');
+  const files = fs.readdirSync(path.join(ROOT, 'host/server/kernel-protocol')).filter((name) => name.endsWith('.js')).sort();
   assert.deepEqual(files, ['approval.js', 'config.js', 'host-policy.js', 'host-tools-exec.js', 'host-tools.js', 'service.js']);
   const allowedHostRequire = /^\.\.\/\.\.\/packages\/host-(?:protocol|tools|policy|runtime|run-state|sdk)\/index\.js$/;
   for (const file of files) {
-    const source = read(`core/petri-server/kernel-protocol/${file}`);
+    const source = read(`host/server/kernel-protocol/${file}`);
     assert.equal(source.includes('packages/host-') && source.includes('/lib/'), false, `${file} 不得依赖 host 包内部 lib`);
     assert.equal(/require\(\s*['"][^'"]*packages\/host-[^'"]*['"]\s*\)/.test(source) && !allowedHostRequire.test((/require\(\s*['"]([^'"]*packages\/host-[^'"]*)['"]\s*\)/.exec(source) || ['', ''])[1]), false, `${file} host 包 require 必须是公共 index.js`);
     for (const match of source.matchAll(/require\(\s*['"]([^'"]*packages\/host-[^'"]*)['"]\s*\)/g)) {
@@ -147,15 +147,15 @@ test('H5 Petri 纯宿主：旧 client shim 退役，kernel-protocol 适配仅使
     }
     assert.equal(/require\(\s*['"]\.\/client['"]\s*\)/.test(source), false, `${file} 不得引用已退役 client shim`);
   }
-  const serviceSource = read('core/petri-server/kernel-protocol/service.js');
+  const serviceSource = read('host/server/kernel-protocol/service.js');
   assert.ok(serviceSource.includes("require('../../packages/host-protocol/index.js')"));
   assert.ok(serviceSource.includes('createHostProtocolClient'));
   assert.ok(serviceSource.includes('runTaskStream'));
   const ledger = read('docs/shim-retirement-ledger.md');
   assert.ok(ledger.includes('已退役（H5 删除）'));
   assert.ok(ledger.includes('HOST-SDK-H5 Petri 纯净版迁移'));
-  assert.ok(read('core/petri-server/kernel-protocol/host-policy.js').includes("require('../../packages/host-policy/index.js')"));
-  assert.ok(read('core/petri-server/kernel-protocol/host-tools.js').includes("require('../../packages/host-tools/index.js')"));
+  assert.ok(read('host/server/kernel-protocol/host-policy.js').includes("require('../../packages/host-policy/index.js')"));
+  assert.ok(read('host/server/kernel-protocol/host-tools.js').includes("require('../../packages/host-tools/index.js')"));
 });
 
 test('H5 Petri 纯宿主真实 loopback smoke：service 经 @petri/host-protocol 公共入口跑通 describe/capabilities/stream/tool', { timeout: 60000 }, async () => {

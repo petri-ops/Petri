@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const web = fs.readFileSync(path.join(ROOT, 'core/petri-server/agent-tools/web-tools.js'), 'utf8');
+const web = fs.readFileSync(path.join(ROOT, 'host/server/agent-tools/web-tools.js'), 'utf8');
 
 test('HK-01-1：web_access_disabled 错误提示含「不要重试/重复调用」指令', () => {
   const hits = [...web.matchAll(/message:\s*'([^']*联网能力未开启[^']*)'/g)].map((m) => m[1]);

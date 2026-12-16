@@ -25,7 +25,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const coreRequire = createRequire(path.join(ROOT, 'core', 'petri-server', 'package.json'));
+const coreRequire = createRequire(path.join(ROOT, 'host', 'server', 'package.json'));
 const Database = coreRequire('better-sqlite3');
 
 function bootstrap(dbPath) {
@@ -46,13 +46,13 @@ const ROOT = ${JSON.stringify(ROOT)};
 function out(obj) { fs.writeFileSync(process.argv[4], JSON.stringify(obj)); process.exit(0); }
 process.env.PETRI_DB_PATH = process.argv[3];
 if (scenario === 'fresh-db-contract') {
-  require(ROOT + '/core/petri-server/agent-task-store.js');
+  require(ROOT + '/host/server/agent-task-store.js');
   const db = new Database(process.argv[3]);
   const idx = db.prepare("SELECT name FROM sqlite_master WHERE type='index' AND name='uq_task_events_task_seq'").get();
   out({ uniqueIndexPresent: Boolean(idx) });
 }
 if (scenario === 'same-seq-double-append') {
-  const store = require(ROOT + '/core/petri-server/agent-task-store.js');
+  const store = require(ROOT + '/host/server/agent-task-store.js');
   const taskId = store.createAgentTask({ status: 'running', agentStatus: 'running', userId: 'u-t', params: { messages: [] } }).taskId;
   store.appendAgentTaskEvent(taskId, 1, 'tool_call', { a: 1 });
   store.appendAgentTaskEvent(taskId, 1, 'token_budget', { b: 2 });
@@ -62,7 +62,7 @@ if (scenario === 'same-seq-double-append') {
   out({ rows, dupGroups });
 }
 if (scenario === 'collision-renumber') {
-  require(ROOT + '/core/petri-server/agent-task-store.js');
+  require(ROOT + '/host/server/agent-task-store.js');
   const db = new Database(process.argv[3]);
   const taskId = 'legacy-collision-task';
   const rows = db.prepare('SELECT seq, event_type, created_at FROM task_events WHERE task_id=? ORDER BY created_at, rowid').all(taskId);

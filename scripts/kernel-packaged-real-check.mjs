@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * scripts/kernel-packaged-real-check.mjs — S10：校验真实打包产物 Resources/core/packages/... 加载。
+ * scripts/kernel-packaged-real-check.mjs — S10：校验真实打包产物 Resources/host/packages/... 加载。
  * 使用打包后的 Electron 运行时（ELECTRON_RUN_AS_NODE=1）加载 kernel / kernel-adapters
  * 与宿主旧路径薄 binder，并核对包版本、CHANGELOG 与 build-subject。只读，不发布。
  */
@@ -33,8 +33,8 @@ try {
   const expectedPackages = ['kernel', 'kernel-adapters', 'kernel-cli', 'kernel-sdk-ts', 'std', 'shared-config'];
   const packages = {};
   for (const name of expectedPackages) {
-    const dir = path.join(resources, 'core', 'packages', name);
-    if (!fs.existsSync(dir)) throw new Error(`missing packaged package dir: core/packages/${name}`);
+    const dir = path.join(resources, 'host', 'packages', name);
+    if (!fs.existsSync(dir)) throw new Error(`missing packaged package dir: host/packages/${name}`);
     const pkgJsonPath = path.join(dir, 'package.json');
     const pkg = fs.existsSync(pkgJsonPath) ? JSON.parse(fs.readFileSync(pkgJsonPath, 'utf8')) : null;
     Object.defineProperty(packages, name, {
@@ -51,11 +51,11 @@ try {
     });
   }
   for (const rel of [
-    'core/petri-server/server.js',
-    'core/petri-server/helpers/tools-executor/active-job.js',
-    'core/petri-server/helpers/observability/funnel-log.js',
-    'core/packages/kernel/index.js',
-    'core/packages/kernel-adapters/index.js',
+    'host/server/server.js',
+    'host/server/helpers/tools-executor/active-job.js',
+    'host/server/helpers/observability/funnel-log.js',
+    'host/packages/kernel/index.js',
+    'host/packages/kernel-adapters/index.js',
   ]) {
     if (!fs.existsSync(path.join(resources, rel))) throw new Error(`missing packaged resource: ${rel}`);
   }
@@ -76,10 +76,10 @@ try {
     fs.writeFileSync(script, `'use strict';
 const path = require('path');
 const resources = process.env.PETRI_RESOURCES;
-const kernel = require(path.join(resources, 'core/packages/kernel/index.js'));
-const adapters = require(path.join(resources, 'core/packages/kernel-adapters/index.js'));
-const oldActiveJob = require(path.join(resources, 'core/petri-server/helpers/tools-executor/active-job.js'));
-const oldFunnel = require(path.join(resources, 'core/petri-server/helpers/observability/funnel-log.js'));
+const kernel = require(path.join(resources, 'host/packages/kernel/index.js'));
+const adapters = require(path.join(resources, 'host/packages/kernel-adapters/index.js'));
+const oldActiveJob = require(path.join(resources, 'host/server/helpers/tools-executor/active-job.js'));
+const oldFunnel = require(path.join(resources, 'host/server/helpers/observability/funnel-log.js'));
 (async () => {
   const desc = kernel.describeKernel();
   const result = await kernel.runtime.runAgentTask({

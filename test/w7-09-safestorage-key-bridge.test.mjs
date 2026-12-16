@@ -26,7 +26,7 @@ test('W7-09-1 loadKey 优先读 env 注入的 hex key（同步，无文件写入
     if (prevKey === undefined) delete process.env.PETRI_MCP_ENV_KEY; else process.env.PETRI_MCP_ENV_KEY = prevKey;
     fs.rmSync(dir, { recursive: true, force: true });
   });
-  const cryptoPath = require.resolve(path.join(ROOT, 'core/petri-server/helpers/approval/mcp-env-crypto.js'));
+  const cryptoPath = require.resolve(path.join(ROOT, 'host/server/helpers/approval/mcp-env-crypto.js'));
   const injected = 'a'.repeat(64);
 
   // ① env 注入优先：模块加载即读 env，绝不落明文 key 文件
@@ -55,10 +55,10 @@ test('W7-09-1 loadKey 优先读 env 注入的 hex key（同步，无文件写入
 });
 
 test('W7-09-2 bridge：safeStorage 加密落 blob、解密回 hex；不可用时诚实降级', () => {
-  const bridgeSrc = read('core/shared-backend/keychain-crypto-bridge.js');
+  const bridgeSrc = read('host/shared-backend/keychain-crypto-bridge.js');
   assert.match(bridgeSrc, /safeStorage/);
   assert.match(bridgeSrc, /isEncryptionAvailable/);
-  const childSrc = read('core/shared-backend/child-env-sanitizer.js');
+  const childSrc = read('host/shared-backend/child-env-sanitizer.js');
   assert.match(childSrc, /PETRI_MCP_ENV_KEY/);
   const mainSrc = read('src/main/backend-proc-manager.js');
   assert.match(mainSrc, /keychain-crypto-bridge\.js/);

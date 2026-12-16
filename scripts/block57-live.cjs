@@ -39,10 +39,10 @@ process.env.PETRI_LOCAL_DATA_DIR = path.join(tmpRoot, 'local-data');
 
 const {
   createRemoteJobRunner,
-} = require(ROOT + '/core/petri-server/helpers/remote-execution/remote-job-runner');
-const { runSshOp, remoteJobDirPath } = require(ROOT + '/core/petri-server/helpers/remote-execution/ssh-transport');
-const { remoteAgentCommand } = require(ROOT + '/core/petri-server/helpers/remote-execution/node-agent');
-const { createTargetRegistry } = require(ROOT + '/core/petri-server/helpers/remote-execution/target-registry');
+} = require(ROOT + '/host/server/helpers/remote-execution/remote-job-runner');
+const { runSshOp, remoteJobDirPath } = require(ROOT + '/host/server/helpers/remote-execution/ssh-transport');
+const { remoteAgentCommand } = require(ROOT + '/host/server/helpers/remote-execution/node-agent');
+const { createTargetRegistry } = require(ROOT + '/host/server/helpers/remote-execution/target-registry');
 
 const runner = createRemoteJobRunner();
 const results = [];
@@ -279,20 +279,20 @@ async function runInAppChain() {
 
   // 生产同款：先跑 src/migrations（db.js 模块级 prepare 依赖 projects 等表存在）
   process.env.PETRI_BETTER_SQLITE3_ROOT = process.env.PETRI_BETTER_SQLITE3_ROOT
-    || path.join(ROOT, 'core', 'petri-server', 'node_modules');
+    || path.join(ROOT, 'host', 'server', 'node_modules');
   const { runMigrations } = require(ROOT + '/src/migration-runner.js');
   await runMigrations(path.join(tmpRoot, 'live.db'), path.join(ROOT, 'src', 'migrations'));
-  const dbMod = require(ROOT + '/core/petri-server/db');
+  const dbMod = require(ROOT + '/host/server/db');
   const db = dbMod.getAsyncDatabase();
   const config = {
     localResultsDir: path.join(tmpRoot, 'results'),
     mkdirSandbox: (p) => fs.mkdirSync(p, { recursive: true }),
   };
-  const pluginLoader = require(ROOT + '/core/petri-server/plugin-loader');
+  const pluginLoader = require(ROOT + '/host/server/plugin-loader');
   pluginLoader.loadPluginsFromDisk(pluginsDir);
-  const { createToolsExecutor } = require(ROOT + '/core/petri-server/helpers/tools-executor');
-  const { createToolsAssetHandlers } = require(ROOT + '/core/petri-server/helpers/tools-assets');
-  const notify = require(ROOT + '/core/petri-server/notify-feishu');
+  const { createToolsExecutor } = require(ROOT + '/host/server/helpers/tools-executor');
+  const { createToolsAssetHandlers } = require(ROOT + '/host/server/helpers/tools-assets');
+  const notify = require(ROOT + '/host/server/notify-feishu');
 
   const jobsDir = path.join(tmpRoot, 'results', 'tool-jobs');
   const { publicDemoJobIds, safeJoinUnder } = createToolsAssetHandlers({
@@ -308,7 +308,7 @@ async function runInAppChain() {
     config,
     notify,
     jobsDir,
-    scriptsDir: path.join(ROOT, 'core', 'petri-server', 'tool-scripts'),
+    scriptsDir: path.join(ROOT, 'host', 'server', 'tool-scripts'),
     publicDemoJobIds,
     safeJoinUnder,
     getUserId: (req) => (req.user && (req.user.id || req.user.userId)) || null,

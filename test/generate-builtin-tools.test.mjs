@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const require_ = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const AGENT_TOOLS = path.join(ROOT, 'core', 'petri-server', 'agent-tools');
+const AGENT_TOOLS = path.join(ROOT, 'host', 'server', 'agent-tools');
 const NAMES = ['generate.image', 'generate.video', 'generate.model3d'];
 
 // registry.js 模块加载期要求 DB 可用——自举临时库（与 workspace-exec-error-hint 同款）。
@@ -21,7 +21,7 @@ const NAMES = ['generate.image', 'generate.video', 'generate.model3d'];
   const fs_ = require_('node:fs');
   const os_ = require_('node:os');
   const path_ = require_('node:path');
-  const Database = require_(path.join(ROOT, 'core', 'petri-server', 'node_modules', 'better-sqlite3'));
+  const Database = require_(path.join(ROOT, 'host', 'server', 'node_modules', 'better-sqlite3'));
   const dir = fs_.mkdtempSync(path_.join(os_.tmpdir(), 'gen-builtin-db-'));
   const boot = new Database(path_.join(dir, 'petri.db'));
   const migrations = path.join(ROOT, 'src', 'migrations');
@@ -48,10 +48,10 @@ test('HK-01-1：三工具注册齐备（defs/handler/contract），且 ⋃域 ==
 
 test('HK-01-2：内核 generate 接线零 provider 领域硬编码', () => {
   const files = [
-    path.join(ROOT, 'core', 'petri-server', 'packs', 'media', 'generate-tools.js'),
+    path.join(ROOT, 'host', 'server', 'packs', 'media', 'generate-tools.js'),
     path.join(AGENT_TOOLS, 'registry.js'),
     path.join(AGENT_TOOLS, 'tool-defs.js'),
-    path.join(ROOT, 'core', 'petri-server', 'packs', 'media', 'tool-defs.js'),
+    path.join(ROOT, 'host', 'server', 'packs', 'media', 'tool-defs.js'),
     path.join(AGENT_TOOLS, 'tool-metadata.js'),
   ];
   let all = '';
@@ -71,7 +71,7 @@ function seedPack(root, { pluginBody, exportName = 'fakeGenerate', credentialPro
 }
 
 test('HK-01-3：通用 handler 动态派发——产出 artifact 描述符，outDir 在 dataDir 下', async () => {
-  const { createGenerateHandler } = require_(path.join(ROOT, 'core', 'petri-server', 'packs', 'media', 'generate-tools.js'));
+  const { createGenerateHandler } = require_(path.join(ROOT, 'host', 'server', 'packs', 'media', 'generate-tools.js'));
   const secret = 'sk-test-DO-NOT-LEAK-123';
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gen-builtin-'));
   const outDir = path.join(tmp, 'out');
@@ -105,7 +105,7 @@ test('HK-01-3：通用 handler 动态派发——产出 artifact 描述符，out
 });
 
 test('HK-01-4：entry 路径越界被拒（内置包边界 fail-closed）', async () => {
-  const { createGenerateHandler } = require_(path.join(ROOT, 'core', 'petri-server', 'packs', 'media', 'generate-tools.js'));
+  const { createGenerateHandler } = require_(path.join(ROOT, 'host', 'server', 'packs', 'media', 'generate-tools.js'));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gen-builtin-bound-'));
   seedPack(path.join(tmp, 'pack'), { pluginBody: 'module.exports.fakeGenerate = async () => ({ ok: true });' });
   fs.writeFileSync(path.join(tmp, 'pack', 'registry', 'generate-tools.json'), JSON.stringify({

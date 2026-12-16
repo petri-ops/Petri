@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 function loadKernel() {
-  return require(path.join(ROOT, 'core/packages/kernel/index.js'));
+  return require(path.join(ROOT, 'host/packages/kernel/index.js'));
 }
 
 test('S1 内核包表面 + 旧路径薄 shim 同源（无第二份实现）', () => {
@@ -35,15 +35,15 @@ test('S1 内核包表面 + 旧路径薄 shim 同源（无第二份实现）', ()
   assert.equal(typeof kernel.harness.harnessState.createHarnessRunState, 'function');
   assert.equal(typeof kernel.redaction.redactSensitiveValue, 'function');
 
-  const oldLoopContract = require(path.join(ROOT, 'core/shared-backend/loop-contract.js'));
+  const oldLoopContract = require(path.join(ROOT, 'host/shared-backend/loop-contract.js'));
   assert.equal(oldLoopContract, kernel.loop.contract, '旧路径 shim 必须与内核同源（同一模块对象）');
-  const oldRedaction = require(path.join(ROOT, 'core/shared-backend/redaction.js'));
+  const oldRedaction = require(path.join(ROOT, 'host/shared-backend/redaction.js'));
   assert.equal(oldRedaction, kernel.redaction);
 
   for (const [rel, implementationMarker] of [
-    ['core/shared-backend/loop-contract.js', 'LOOP_CONTRACT_VERSION'],
-    ['core/shared-backend/loop-checkpoint.js', 'buildIterationCheckpoint'],
-    ['core/shared-backend/redaction.js', 'redactSensitiveText'],
+    ['host/shared-backend/loop-contract.js', 'LOOP_CONTRACT_VERSION'],
+    ['host/shared-backend/loop-checkpoint.js', 'buildIterationCheckpoint'],
+    ['host/shared-backend/redaction.js', 'redactSensitiveText'],
   ]) {
     const text = read(rel);
     assert.ok(text.split('\n').length <= 4, `${rel} 应为薄 shim（≤4 行）`);
@@ -253,16 +253,16 @@ test('S1 kernel runtime：模型→工具→审批/策略→事件/成本/loop �
 
 test('S1 宿主消费：Petri 生产代码直接 require 内核包（loop/harness 路径迁移）', () => {
   const anchors = [
-    ['core/petri-server/db.js', 'packages/kernel/loop/loop-contract.js'],
-    ['core/petri-server/routes/harness/loop.js', 'packages/kernel/loop/loop-contract.js'],
-    ['core/packages/kernel-adapters/loop/post-turn.js', 'kernel/loop/loop-contract.js'],
-    ['core/packages/kernel-adapters/loop/run-persistence.js', 'kernel/loop/loop-checkpoint.js'],
-    ['core/petri-server/helpers/loop-orchestrator/provider-turn.js', 'packages/kernel/loop/loop-stall-resume.js'],
-    ['core/packages/kernel-adapters/loop/harness-integration.js', 'kernel/harness/harness-state.js'],
-    ['core/petri-server/agent-tools/agent-tool-policy.js', 'packages/kernel/harness/approval-tiers.js'],
+    ['host/server/db.js', 'packages/kernel/loop/loop-contract.js'],
+    ['host/server/routes/harness/loop.js', 'packages/kernel/loop/loop-contract.js'],
+    ['host/packages/kernel-adapters/loop/post-turn.js', 'kernel/loop/loop-contract.js'],
+    ['host/packages/kernel-adapters/loop/run-persistence.js', 'kernel/loop/loop-checkpoint.js'],
+    ['host/server/helpers/loop-orchestrator/provider-turn.js', 'packages/kernel/loop/loop-stall-resume.js'],
+    ['host/packages/kernel-adapters/loop/harness-integration.js', 'kernel/harness/harness-state.js'],
+    ['host/server/agent-tools/agent-tool-policy.js', 'packages/kernel/harness/approval-tiers.js'],
   ];
   for (const [rel, token] of anchors) {
     assert.ok(read(rel).includes(token), `${rel} 应直接消费 ${token}`);
   }
-  assert.match(read('electron-builder.yml'), /core\/packages/);
+  assert.match(read('electron-builder.yml'), /host\/packages/);
 });

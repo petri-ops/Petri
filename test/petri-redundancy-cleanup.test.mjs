@@ -15,37 +15,37 @@ const readJson = (rel) => JSON.parse(read(rel));
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 
 const DELETED_SHIMS = [
-  'core/shared-backend/llm-providers/dashscope-vision.js',
-  'core/shared-backend/llm-providers/dashscope.js',
-  'core/shared-backend/loop-controller.js',
-  'core/shared-backend/loop-stall-resume.js',
-  'core/petri-server/helpers/approval/permissions-contract.js',
-  'core/petri-server/helpers/harness/approval-tiers.js',
-  'core/petri-server/helpers/harness/artifact-verify.js',
-  'core/petri-server/helpers/harness/harness-state.js',
-  'core/petri-server/helpers/tools-executor/tool-result-misc.js',
+  'host/shared-backend/llm-providers/dashscope-vision.js',
+  'host/shared-backend/llm-providers/dashscope.js',
+  'host/shared-backend/loop-controller.js',
+  'host/shared-backend/loop-stall-resume.js',
+  'host/server/helpers/approval/permissions-contract.js',
+  'host/server/helpers/harness/approval-tiers.js',
+  'host/server/helpers/harness/artifact-verify.js',
+  'host/server/helpers/harness/harness-state.js',
+  'host/server/helpers/tools-executor/tool-result-misc.js',
 ];
 
 test('删档 1：9 个零引用 shim 已删除，真实 kernel 实现仍在且合同测试/脚本已直连', () => {
   for (const rel of DELETED_SHIMS) assert.equal(exists(rel), false, `零引用 shim 应已删除: ${rel}`);
   for (const rel of [
-    'core/packages/kernel-adapters/providers/dashscope-vision.js',
-    'core/packages/kernel-adapters/providers/dashscope.js',
-    'core/packages/kernel/loop/loop-controller.js',
-    'core/packages/kernel/loop/loop-stall-resume.js',
-    'core/packages/kernel/policy/permissions-contract.js',
-    'core/packages/kernel/harness/approval-tiers.js',
-    'core/packages/kernel/harness/artifact-verify.js',
-    'core/packages/kernel/harness/harness-state.js',
-    'core/packages/kernel/lib/tool-result-misc.js',
+    'host/packages/kernel-adapters/providers/dashscope-vision.js',
+    'host/packages/kernel-adapters/providers/dashscope.js',
+    'host/packages/kernel/loop/loop-controller.js',
+    'host/packages/kernel/loop/loop-stall-resume.js',
+    'host/packages/kernel/policy/permissions-contract.js',
+    'host/packages/kernel/harness/approval-tiers.js',
+    'host/packages/kernel/harness/artifact-verify.js',
+    'host/packages/kernel/harness/harness-state.js',
+    'host/packages/kernel/lib/tool-result-misc.js',
   ]) {
     assert.ok(exists(rel), `真实实现不得缺失: ${rel}`);
   }
-  const loopController = require(path.join(ROOT, 'core/packages/kernel/loop/loop-controller.js'));
+  const loopController = require(path.join(ROOT, 'host/packages/kernel/loop/loop-controller.js'));
   assert.equal(typeof loopController.deriveObservedStateDigest, 'function');
-  const harnessState = require(path.join(ROOT, 'core/packages/kernel/harness/harness-state.js'));
+  const harnessState = require(path.join(ROOT, 'host/packages/kernel/harness/harness-state.js'));
   assert.equal(typeof harnessState.createHarnessRunState, 'function');
-  const toolResultMisc = require(path.join(ROOT, 'core/packages/kernel/lib/tool-result-misc.js'));
+  const toolResultMisc = require(path.join(ROOT, 'host/packages/kernel/lib/tool-result-misc.js'));
   assert.equal(toolResultMisc.parseStoredToolResult({ result_json: '{"ok":true}' }).ok, true);
 
   for (const rel of [
@@ -54,7 +54,7 @@ test('删档 1：9 个零引用 shim 已删除，真实 kernel 实现仍在且�
     'test/loop-stall-resume.test.mjs',
     'test/upg-p1-01-harness-v2.test.mjs',
   ]) {
-    assert.equal(read(rel).includes('core/shared-backend/loop-controller.js'), false, `${rel} 不应再引用已删 shim`);
+    assert.equal(read(rel).includes('host/shared-backend/loop-controller.js'), false, `${rel} 不应再引用已删 shim`);
   }
   for (const rel of [
     'scripts/agent-kernel-sdk-s1.mjs',
@@ -63,7 +63,7 @@ test('删档 1：9 个零引用 shim 已删除，真实 kernel 实现仍在且�
     'scripts/agent-kernel-sdk-s7.mjs',
   ]) {
     const source = read(rel);
-    for (const dead of ['core/shared-backend/loop-controller.js', 'core/petri-server/helpers/harness/approval-tiers.js', 'core/petri-server/helpers/tools-executor/tool-result-misc.js']) {
+    for (const dead of ['host/shared-backend/loop-controller.js', 'host/server/helpers/harness/approval-tiers.js', 'host/server/helpers/tools-executor/tool-result-misc.js']) {
       assert.equal(source.includes(dead), false, `${rel} 不应再引用已删 shim ${dead}`);
     }
   }

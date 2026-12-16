@@ -21,7 +21,7 @@ const {
   deriveImportFeatures,
   featureId,
   primitiveHasPlanarFace,
-} = require('../core/petri-server/helpers/model3d/model3d-features.js');
+} = require('../host/server/helpers/model3d/model3d-features.js');
 
 test('P3-03 v2b ①：基元特征表派生——box 6 平面/cylinder 2 平面+1 圆柱侧', () => {
   const boxFeatures = derivePrimitiveFeatures({ id: 'base', type: 'box', dimensions: { width: 120, depth: 80, height: 30 } });

@@ -16,52 +16,52 @@ const outDirArg = (args.find((a) => a.startsWith('--out=')) || '').slice('--out=
 const outDir = outDirArg ? path.resolve(ROOT, outDirArg) : path.join(ROOT, 'acceptance', 'agent-kernel-sdk-s0');
 
 const CANDIDATE_ROOTS = [
-  'core/shared-backend/llm-providers',
-  'core/petri-server/helpers/model',
-  'core/petri-server/helpers/harness',
-  'core/petri-server/helpers/loop-orchestrator',
-  'core/petri-server/helpers/memory',
-  'core/petri-server/helpers/observability',
-  'core/petri-server/helpers/task',
-  'core/petri-server/helpers/agent',
-  'core/petri-server/helpers/approval',
-  'core/petri-server/helpers/tools',
-  'core/petri-server/helpers/tools-executor',
+  'host/shared-backend/llm-providers',
+  'host/server/helpers/model',
+  'host/server/helpers/harness',
+  'host/server/helpers/loop-orchestrator',
+  'host/server/helpers/memory',
+  'host/server/helpers/observability',
+  'host/server/helpers/task',
+  'host/server/helpers/agent',
+  'host/server/helpers/approval',
+  'host/server/helpers/tools',
+  'host/server/helpers/tools-executor',
 ];
 const CANDIDATE_FILES = [
-  'core/shared-backend/loop-contract.js',
-  'core/shared-backend/loop-controller.js',
-  'core/shared-backend/loop-validators.js',
-  'core/shared-backend/loop-validator-registry.js',
-  'core/shared-backend/loop-failure-diagnoser.js',
-  'core/shared-backend/loop-repair-strategy.js',
-  'core/shared-backend/loop-checkpoint.js',
-  'core/shared-backend/loop-stall-resume.js',
-  'core/shared-backend/redaction.js',
-  'core/shared-backend/canonical-json.js',
-  'core/shared-backend/budget-constants.js',
-  'core/petri-server/helpers/agent-resilience.js',
-  'core/petri-server/helpers/agent-loop-helpers.js',
-  'core/petri-server/helpers/conversation-compaction.js',
-  'core/petri-server/helpers/message-trimmer.js',
-  'core/petri-server/helpers/token-estimator.js',
-  'core/petri-server/helpers/tools-executor.js',
-  'core/petri-server/agent-tools/tool-contract-v2.js',
+  'host/shared-backend/loop-contract.js',
+  'host/shared-backend/loop-controller.js',
+  'host/shared-backend/loop-validators.js',
+  'host/shared-backend/loop-validator-registry.js',
+  'host/shared-backend/loop-failure-diagnoser.js',
+  'host/shared-backend/loop-repair-strategy.js',
+  'host/shared-backend/loop-checkpoint.js',
+  'host/shared-backend/loop-stall-resume.js',
+  'host/shared-backend/redaction.js',
+  'host/shared-backend/canonical-json.js',
+  'host/shared-backend/budget-constants.js',
+  'host/server/helpers/agent-resilience.js',
+  'host/server/helpers/agent-loop-helpers.js',
+  'host/server/helpers/conversation-compaction.js',
+  'host/server/helpers/message-trimmer.js',
+  'host/server/helpers/token-estimator.js',
+  'host/server/helpers/tools-executor.js',
+  'host/server/agent-tools/tool-contract-v2.js',
 ];
 
 const S1_BATCH = [
-  'core/shared-backend/loop-contract.js',
-  'core/shared-backend/loop-controller.js',
-  'core/shared-backend/loop-validators.js',
-  'core/shared-backend/loop-validator-registry.js',
-  'core/shared-backend/loop-failure-diagnoser.js',
-  'core/shared-backend/loop-repair-strategy.js',
-  'core/shared-backend/loop-checkpoint.js',
-  'core/shared-backend/loop-stall-resume.js',
-  'core/shared-backend/redaction.js',
-  'core/petri-server/helpers/harness/approval-tiers.js',
-  'core/petri-server/helpers/harness/artifact-verify.js',
-  'core/petri-server/helpers/harness/harness-state.js',
+  'host/shared-backend/loop-contract.js',
+  'host/shared-backend/loop-controller.js',
+  'host/shared-backend/loop-validators.js',
+  'host/shared-backend/loop-validator-registry.js',
+  'host/shared-backend/loop-failure-diagnoser.js',
+  'host/shared-backend/loop-repair-strategy.js',
+  'host/shared-backend/loop-checkpoint.js',
+  'host/shared-backend/loop-stall-resume.js',
+  'host/shared-backend/redaction.js',
+  'host/server/helpers/harness/approval-tiers.js',
+  'host/server/helpers/harness/artifact-verify.js',
+  'host/server/helpers/harness/harness-state.js',
 ];
 
 function walkJs(dirRel, out) {
@@ -115,7 +115,7 @@ function countLines(src) {
 }
 
 function scanProductionLines() {
-  const roots = ['src', 'core', 'frontend/src'];
+  const roots = ['src', 'host', 'frontend/src'];
   const skip = new Set(['node_modules', 'dist', 'build', '.git', 'coverage', '__pycache__']);
   let files = 0;
   let lines = 0;
@@ -201,9 +201,9 @@ function main() {
       lines: entry ? entry.lines : 0,
       recommendation: entry ? entry.recommendation : 'missing',
       coupling: entry ? entry.coupling : [],
-      target: rel.startsWith('core/shared-backend/loop-') ? `core/packages/kernel/loop/${path.basename(rel)}`
-        : rel.endsWith('/redaction.js') ? 'core/packages/kernel/lib/redaction.js'
-        : `core/packages/kernel/harness/${path.basename(rel)}`,
+      target: rel.startsWith('host/shared-backend/loop-') ? `host/packages/kernel/loop/${path.basename(rel)}`
+        : rel.endsWith('/redaction.js') ? 'host/packages/kernel/lib/redaction.js'
+        : `host/packages/kernel/harness/${path.basename(rel)}`,
     };
   });
   const s1BatchTotals = { files: s1Batch.length, lines: s1Batch.reduce((sum, f) => sum + f.lines, 0) };
@@ -248,16 +248,16 @@ function main() {
       evalGateMetrics: ['golden_success_rate', 'cost_per_task', 'p95_latency_ms', 'false_positive_rate'],
     },
     gateDesign: {
-      zeroHostDependencyLint: '扫描 core/packages/kernel/**：仅允许 node:*、包内相对路径、纯共享包（core/packages/std）',
+      zeroHostDependencyLint: '扫描 host/packages/kernel/**：仅允许 node:*、包内相对路径、纯共享包（host/packages/std）',
       adapterContractTests: 'test/agent-kernel-sdk-s0/... 或 S1 单测模板，每个 port 正/负例',
       goldenRegressionGate: '既有 Golden Task 集（6/6）+ 内核 runtime golden 作为跨宿主回归门禁',
-      packagePathRegression: 'packaged extraResources core/packages/kernel 与 std 可解析（afterPack 覆盖）',
+      packagePathRegression: 'packaged extraResources host/packages/kernel 与 std 可解析（afterPack 覆盖）',
     },
     risks: [
       { id: 'R1', risk: '隐式宿主耦合导致抽包行为漂移', mitigation: 'S0 耦合清单 + 零宿主依赖 lint + 同套 Golden 回归 + 旧路径薄 shim 过渡' },
       { id: 'R2', risk: 'state schema 漂移/迁移失败', mitigation: 'schemaVersion + 迁移表 + 导出导入往返测试' },
       { id: 'R3', risk: '私有提示词/凭据/审批边界泄漏', mitigation: '参数化进宿主 adapter；内核禁止引用宿主 prompts/credential/store' },
-      { id: 'R4', risk: '打包路径解析断裂', mitigation: 'core/packages 已随 extraResources + asar 注入；S1 增加路径回归测试' },
+      { id: 'R4', risk: '打包路径解析断裂', mitigation: 'host/packages 已随 extraResources + asar 注入；S1 增加路径回归测试' },
       { id: 'R5', risk: '真实 Provider 验证依赖外部凭据/网络', mitigation: 'S2 默认 mock golden，真实 Provider 条件到位再测并如实登记' },
       { id: 'R6', risk: 'S3 对外发布范围膨胀', mitigation: '独立仓/npm 发布保持待 owner 发令' },
     ],

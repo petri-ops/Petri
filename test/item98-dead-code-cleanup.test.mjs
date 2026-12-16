@@ -12,17 +12,17 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 
 const DEAD_HELPERS = [
-  'core/petri-server/routes/_helpers/context.js',
-  'core/petri-server/routes/_helpers/format.js',
-  'core/petri-server/routes/_helpers/repository.js',
-  'core/petri-server/routes/_helpers/storage.js',
-  'core/petri-server/routes/_helpers/workflow.js',
+  'host/server/routes/_helpers/context.js',
+  'host/server/routes/_helpers/format.js',
+  'host/server/routes/_helpers/repository.js',
+  'host/server/routes/_helpers/storage.js',
+  'host/server/routes/_helpers/workflow.js',
 ];
 
 const RS_REMNANTS = [
-  'core/shared-backend/result-studio-background.js',
-  'core/shared-backend/result-studio-background-child.js',
-  'core/shared-backend/result-studio-lineage.js',
+  'host/shared-backend/result-studio-background.js',
+  'host/shared-backend/result-studio-background-child.js',
+  'host/shared-backend/result-studio-lineage.js',
   'test/result-studio-background.test.mjs',
   'test/block127-lineage.test.mjs',
 ];
@@ -30,9 +30,9 @@ const RS_REMNANTS = [
 test('HK-98-clean-1：routes/_helpers 5 个无引用死文件已删除，存活 helper 保留', () => {
   for (const rel of DEAD_HELPERS) assert.equal(exists(rel), false, `${rel} 应删除`);
   for (const rel of [
-    'core/petri-server/routes/_helpers/validate.js',
-    'core/petri-server/routes/_helpers/harness-shared.js',
-    'core/petri-server/routes/_helpers/workspace-file-index.js',
+    'host/server/routes/_helpers/validate.js',
+    'host/server/routes/_helpers/harness-shared.js',
+    'host/server/routes/_helpers/workspace-file-index.js',
   ]) assert.equal(exists(rel), true, `${rel} 仍在用，不得误删`);
 });
 
@@ -41,8 +41,8 @@ test('HK-98-clean-2：RS background/lineage 残留（含专属测试）已删除
 });
 
 test('HK-98-clean-3：/api/health 只在 modular registry 注册一次，权限门字段不丢', () => {
-  const registry = read('core/petri-server/routes/index.js');
-  const main = read('core/petri-server/server-main.js');
+  const registry = read('host/server/routes/index.js');
+  const main = read('host/server/server-main.js');
   assert.equal((registry.match(/app\.get\(['"]\/api\/health['"]/g) || []).length, 1);
   assert.equal((main.match(/app\.get\(['"]\/api\/health['"]/g) || []).length, 0, 'server-main 的 legacy 重复注册须删除');
   assert.match(registry, /permissionGateDegraded/, '被删 legacy 面的字段须并入 modular handler');
@@ -57,7 +57,7 @@ test('HK-98-clean-4：删除文件在源码/测试/脚本/package.json 中无残
   ];
   const pkg = read('package.json');
   for (const rel of exactPaths) assert.doesNotMatch(pkg, new RegExp(escaped(rel)), `package.json 仍引用 ${rel}`);
-  for (const root of ['core', 'src', 'scripts', 'test']) {
+  for (const root of ['host', 'src', 'scripts', 'test']) {
     const walk = (current) => {
       for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
         if (entry.name === 'node_modules' || entry.name === '.git') continue;

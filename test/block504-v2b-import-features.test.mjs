@@ -22,14 +22,14 @@ import { fileURLToPath } from 'node:url';
 import { OcctKernel } from 'occt-wasm';
 
 const require = createRequire(import.meta.url);
-const cadExchange = require('../core/petri-server/helpers/cad-exchange.js');
-const assets = require('../core/petri-server/helpers/model3d/model3d-assets.js');
-const scene3d = require('../core/petri-server/helpers/scene3d.js');
-const model3dFeatures = require('../core/petri-server/helpers/model3d/model3d-features.js');
+const cadExchange = require('../host/server/helpers/cad-exchange.js');
+const assets = require('../host/server/helpers/model3d/model3d-assets.js');
+const scene3d = require('../host/server/helpers/scene3d.js');
+const model3dFeatures = require('../host/server/helpers/model3d/model3d-features.js');
 
 const read = (rel) => fs.readFileSync(new URL(rel, import.meta.url), 'utf8');
-const cadSource = read('../core/petri-server/helpers/cad-exchange.js');
-const assetsSource = read('../core/petri-server/helpers/model3d/model3d-assets.js');
+const cadSource = read('../host/server/helpers/cad-exchange.js');
+const assetsSource = read('../host/server/helpers/model3d/model3d-assets.js');
 const editorSource = read('../frontend/src/components/work-surface/SceneConstraintEditor.tsx');
 const frontFeaturesSource = read('../frontend/src/lib/workSurface/sceneFeatures.ts');
 const FIXTURE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'model3d');

@@ -22,19 +22,19 @@ exports.assertPackagedCoreDeps = assertPackagedCoreDeps;
 
 // RELEASE-PACK-CORE-DEPS / HK-01-R2 — 打包后端 core 依赖完整性 fail-closed 门。
 // 背景：v0.0.5 Windows 包在 CI 上 postinstall 静默失败（npm.cmd spawn EINVAL），
-// core/petri-server/node_modules 整包缺席 → 下合并块无输入可合且无人兜底 →
+// host/server/node_modules 整包缺席 → 下合并块无输入可合且无人兜底 →
 // 后端 require('multer') 顶层抛错 fail-open 丢弃 Files/Knowledge 路由 →
 // 工作区文件树/上传/知识库整域 404（装好的坏包实机案底）。本门在打包末尾对
-// core/petri-server/package.json 声明的每个依赖做存在性断言。
+// host/server/package.json 声明的每个依赖做存在性断言。
 // W6-01（repair-roadmap-2026-12-07）断言收紧：解析点收窄到 **core 嵌套树**
-//（resources/core/petri-server/node_modules——合并块已把 core 侧依赖整树填入），
+//（resources/host/server/node_modules——合并块已把 core 侧依赖整树填入），
 // 且实际安装版本必须满足 core 声明的 semver 范围。旧「嵌套缺席回落根树」通道
 // 退役：根树版本服务于主进程/MCP SDK，与 core 声明可跨主版本（express 5.2.1
 // vs ^4.18 即实案——存在性检查放行了错误大版本）。
 function assertPackagedCoreDeps({ resourcesDir, projectDir, fsMod = fs } = {}) {
-  const pkgPath = path.join(projectDir, 'core', 'petri-server', 'package.json');
+  const pkgPath = path.join(projectDir, 'host', 'server', 'package.json');
   const { dependencies = {} } = JSON.parse(fsMod.readFileSync(pkgPath, 'utf8'));
-  const nestedBase = path.join(resourcesDir, 'core', 'petri-server', 'node_modules');
+  const nestedBase = path.join(resourcesDir, 'host', 'server', 'node_modules');
   const issues = [];
   for (const [name, range] of Object.entries(dependencies)) {
     const pkgJson = path.join(nestedBase, name, 'package.json');
@@ -65,13 +65,13 @@ function assertPackagedCoreDeps({ resourcesDir, projectDir, fsMod = fs } = {}) {
   }
 
   // W6-09（repair-roadmap-2026-12-07）：入口可解析断言——此前只做「目录存在性」，
-  // 不检查 core/petri-server 的主入口（server.js）是否真实存在于打包产物内。
-  // 首次启动 require 入口失败=整域死。同断言 core/shared-backend 入口。
-  const coreEntrypoint = path.join(resourcesDir, 'core', 'petri-server', 'server.js');
+  // 不检查 host/server 的主入口（server.js）是否真实存在于打包产物内。
+  // 首次启动 require 入口失败=整域死。同断言 host/shared-backend 入口。
+  const coreEntrypoint = path.join(resourcesDir, 'host', 'server', 'server.js');
   if (!fsMod.existsSync(coreEntrypoint)) {
     throw new Error(`[afterPack] core 入口缺失（fail-closed）：${coreEntrypoint} 不存在——打包产物不完整`);
   }
-  const sbEntrypoint = path.join(resourcesDir, 'core', 'shared-backend', 'index.js');
+  const sbEntrypoint = path.join(resourcesDir, 'host', 'shared-backend', 'index.js');
   if (!fsMod.existsSync(sbEntrypoint)) {
     throw new Error(`[afterPack] shared-backend 入口缺失（fail-closed）：${sbEntrypoint} 不存在`);
   }
@@ -340,7 +340,7 @@ exports.default = async function afterPack(context) {
   if (fs.existsSync(iconsSrc)) fs.cpSync(iconsSrc, iconsDst, { recursive: true, force: true });
 
   // BLOCK-353（packaged 回归）— 把 asar 内生产依赖解出到 Resources/node_modules：
-  // 打包后端（Resources/core/petri-server/server.js，ELECTRON_RUN_AS_NODE）的模块解析
+  // 打包后端（Resources/host/server/server.js，ELECTRON_RUN_AS_NODE）的模块解析
   // 上溯链为 petri-server/node_modules → core/node_modules → Resources/node_modules → …，
   // 而 asar 内的 node_modules 对子进程不可见（ELECTRON_RUN_AS_NODE 无 asar 钩子）、
   // bundle 内上溯也不会越出 .app——不补这一层则 express 等运行时依赖不可解析，
@@ -392,10 +392,10 @@ exports.default = async function afterPack(context) {
     }
   }
   // W6-11（2026-12-07）：py-server 已摘除（阶段 3 去 Python 后端），循环收窄到 petri-server
-  for (const server of ['petri-server']) {
+  for (const server of ['server']) {
     const target = path.join(
       resourcesDir,
-      'core',
+      'host',
       server,
       'node_modules',
       'better-sqlite3',
@@ -410,7 +410,7 @@ exports.default = async function afterPack(context) {
     //（node-ABI 副本）→ ERR_DLOPEN_FAILED。以仓库副本（纯 JS+manifest）为底、
     // .node 用 Electron-ABI 权威副本覆盖。
     const corePkgSrc = path.join(context.packager.projectDir, 'node_modules', 'better-sqlite3');
-    const corePkgDst = path.join(resourcesDir, 'core', server, 'node_modules', 'better-sqlite3');
+    const corePkgDst = path.join(resourcesDir, 'host', server, 'node_modules', 'better-sqlite3');
     if (fs.existsSync(corePkgSrc) && !fs.existsSync(path.join(corePkgDst, 'package.json'))) {
       fs.cpSync(corePkgSrc, corePkgDst, { recursive: true, force: true });
       fs.copyFileSync(source, path.join(corePkgDst, 'build', 'Release', 'better_sqlite3.node'));
@@ -424,10 +424,10 @@ exports.default = async function afterPack(context) {
   //（builder 原生重建存在缓存跳过），用 core 内刚复制的已知 Electron-ABI 副本覆盖
   //（解出树是后端 require 的祖先链，会遮蔽 core 副本——必须就地替换）。
   // W6-11：py-server 循环已收窄到 petri-server。
-  for (const server of ['petri-server']) {
+  for (const server of ['server']) {
     const knownGood = path.join(
       resourcesDir,
-      'core',
+      'host',
       server,
       'node_modules',
       'better-sqlite3',
@@ -453,7 +453,7 @@ exports.default = async function afterPack(context) {
   // review. This bounded metadata contains no paths, URLs or credentials and
   // is written before signing so code-signature integrity remains valid.
   const projectDir = context.packager.projectDir;
-  const g0 = require(path.join(projectDir, 'core', 'shared-backend', 'g0-baseline.js'));
+  const g0 = require(path.join(projectDir, 'host', 'shared-backend', 'g0-baseline.js'));
   const subject = g0.getQualificationSubjectBaseline();
   const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], {
     cwd: projectDir,
@@ -484,7 +484,7 @@ exports.default = async function afterPack(context) {
   // 首启错误框。本轮已把静态 require 全量路由 resolveCore（dev=repo/core、
   // packaged=Resources/core）+ tripwire 防复发；注入 asar 内 core/ 是第二层兜底，
   // 让残留/新增的相对路径同样可解，不必逐处打补丁。
-  // 做法：extractAll → 注入 core/shared-backend + core/packages（纯 JS 2.4M）
+  // 做法：extractAll → 注入 host/shared-backend + host/packages（纯 JS 2.4M）
   // → createPackageWithOptions 重写 asar（保留 *.node 的 unpack 规则）。
   // 本机无有效签名身份时 builder 会整段跳过 macOS 签名（日志 "skipped macOS
   // application code signing"），此时重打包过的 asar 会留下失效的 Electron
@@ -508,10 +508,10 @@ exports.default = async function afterPack(context) {
     if (fs.existsSync(unpackedDir)) {
       fs.rmSync(unpackedDir, { recursive: true, force: true });
     }
-    const srcCore = path.join(context.packager.projectDir, 'core');
-    fs.cpSync(path.join(srcCore, 'shared-backend'), path.join(staging, 'core', 'shared-backend'), { recursive: true });
-    // core/packages 迁出后为指向 petri-kernel/packages 的符号链接：按真实路径复制，避免把外部链接带进 asar
-    fs.cpSync(fs.realpathSync(path.join(srcCore, 'packages')), path.join(staging, 'core', 'packages'), { recursive: true, dereference: true });
+    const srcCore = path.join(context.packager.projectDir, 'host');
+    fs.cpSync(path.join(srcCore, 'shared-backend'), path.join(staging, 'host', 'shared-backend'), { recursive: true });
+    // host/packages 迁出后为指向 petri-kernel/packages 的符号链接：按真实路径复制，避免把外部链接带进 asar
+    fs.cpSync(fs.realpathSync(path.join(srcCore, 'packages')), path.join(staging, 'host', 'packages'), { recursive: true, dereference: true });
     // crawlfs 对悬空/指向 staging 外的符号链接会 lstat 失败——node_modules/.bin
     // 全是这类 shim（require 不消费），整目录移除。
     fs.rmSync(path.join(staging, 'node_modules', '.bin'), { recursive: true, force: true });
@@ -536,18 +536,18 @@ exports.default = async function afterPack(context) {
   if (fs.existsSync(unpackedNative)) fs.copyFileSync(source, unpackedNative);
 
   // BLOCK-353/C-48 — 打包后端 core 侧独有依赖补齐。
-  // extraResources 不复制 core/petri-server/node_modules（产物内原本只有
+  // extraResources 不复制 host/server/node_modules（产物内原本只有
   // afterPack 建的 better-sqlite3），而 multer/busboy/pdfjs-dist 等只在 core 侧。
   //
   // W6-01（repair-roadmap-2026-12-07）合并目标从根树改到 **core 自己的嵌套
-  // node_modules**（resources/core/petri-server/node_modules）：后端子进程的模块
+  // node_modules**（resources/host/server/node_modules）：后端子进程的模块
   // 上溯链第一优先=嵌套树。此前合并进根树且「已存在不覆盖」→ 树里 express 5.2.1
   //（@modelcontextprotocol/sdk 要的）占位，core 声明的 express ^4.18（锁 4.22.2）
   // 永远进不了包 → 出厂后端跑在与测试不同的 Express 大版本上。嵌套树在场后，
   // 后端 require 命中自己的版本；根树继续服务主进程/MCP SDK（Express 5），两树
   // 各归各位。better-sqlite3 不动（嵌套里已是 Electron-ABI 权威副本，跳过覆盖）。
-  const coreNodeModules = path.join(context.packager.projectDir, 'core', 'petri-server', 'node_modules');
-  const nestedNodeModules = path.join(resourcesDir, 'core', 'petri-server', 'node_modules');
+  const coreNodeModules = path.join(context.packager.projectDir, 'host', 'server', 'node_modules');
+  const nestedNodeModules = path.join(resourcesDir, 'host', 'server', 'node_modules');
   if (fs.existsSync(coreNodeModules)) {
     fs.mkdirSync(nestedNodeModules, { recursive: true });
     for (const entry of fs.readdirSync(coreNodeModules, { withFileTypes: true })) {
@@ -563,7 +563,7 @@ exports.default = async function afterPack(context) {
   }
 
   // UPG-P2-04 包体瘦身：core 嵌套树去掉 source map / lockfile
-  prunePayloadTree(path.join(resourcesDir, 'core'));
+  prunePayloadTree(path.join(resourcesDir, 'host'));
 
   // RELEASE-PACK-CORE-DEPS / HK-01-R2 — 合并后完整性断言（fail-closed）：
   // postinstall 即使静默失败（v0.0.5 Windows CI 实况），此处也必红拦截坏包出厂。

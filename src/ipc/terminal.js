@@ -48,7 +48,7 @@ function safeChildEnv() {
   if (!_childEnv) {
     let mod;
     try { mod = require(resolveCore("shared-backend", "child-env-sanitizer.js")); }
-    catch { mod = require(path.join(path.dirname(path.dirname(__dirname)), 'core', 'shared-backend', 'child-env-sanitizer.js')); }
+    catch { mod = require(path.join(path.dirname(path.dirname(__dirname)), 'host', 'shared-backend', 'child-env-sanitizer.js')); }
     _childEnv = mod.childEnv;
   }
   return _childEnv();
@@ -120,7 +120,7 @@ function setupTerminalIpc({ mainWindow, getProcs, getLogDir, readLogTail } = {})
         {
           id: "petri-server",
           label: "R 后端",
-          command: `node ${resolveCore("petri-server", "server.js")}`,
+          command: `node ${resolveCore("server", "server.js")}`,
           status: rServerProc && !rServerProc.killed ? "running" : "stopped",
           pid: rServerProc?.pid || null,
           logPath: path.join(logDir, "petri-server.log"),

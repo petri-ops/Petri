@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * scripts/kernel-packaged-layout-check.mjs — KERNEL-SDK-S5 模拟 packaged 布局加载测试。
- * 复制 core/packages/{kernel,std} 到临时 Resources/core/packages/，在模拟 petri-server 宿主中
+ * 复制 host/packages/{kernel,std} 到临时 Resources/host/packages/，在模拟 petri-server 宿主中
  * 以相对 require 加载并跑一次最小 runtime，验证打包后路径可解析（不重打安装包）。
  */
 import fs from 'node:fs';
@@ -16,12 +16,12 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-kernel-packaged-'));
 let result = { ok: false, filesCopied: 0, kernelName: null, runtimeStatus: null };
 try {
   const resources = path.join(tmp, 'Resources');
-  const packagesDir = path.join(resources, 'core', 'packages');
+  const packagesDir = path.join(resources, 'host', 'packages');
   fs.mkdirSync(packagesDir, { recursive: true });
   for (const name of ['kernel', 'std']) {
-    fs.cpSync(path.join(ROOT, 'core', 'packages', name), path.join(packagesDir, name), { recursive: true });
+    fs.cpSync(path.join(ROOT, 'host', 'packages', name), path.join(packagesDir, name), { recursive: true });
   }
-  const hostDir = path.join(resources, 'core', 'petri-server');
+  const hostDir = path.join(resources, 'host', 'server');
   fs.mkdirSync(hostDir, { recursive: true });
   const hostFile = path.join(hostDir, 'host-smoke.js');
   fs.writeFileSync(hostFile, `'use strict';

@@ -190,9 +190,9 @@
     "files::sidecars/three-live-runner/verify.mjs",
     "files::src/ipc/_channel-classification.js",
     "files::src/main/computer-use-pip-preload.js",
-    "types::core/shared-packages/shared-copilot/chat-file-references.ts::ResolveRequest",
-    "types::core/shared-packages/shared-copilot/chat-file-references.ts::ResolvedArtifact",
-    "types::core/shared-packages/shared-copilot/chat-file-references.ts::ResolvedWorkspaceFile",
+    "types::host/shared-packages/shared-copilot/chat-file-references.ts::ResolveRequest",
+    "types::host/shared-packages/shared-copilot/chat-file-references.ts::ResolvedArtifact",
+    "types::host/shared-packages/shared-copilot/chat-file-references.ts::ResolvedWorkspaceFile",
     "types::frontend/src/components/common/ToastProvider.tsx::ToastItem",
     "types::frontend/src/components/copilot/SimpleChat.tsx::AgentProgressUpdate",
     "types::frontend/src/components/copilot/SimpleChat.tsx::AttachmentFile",
@@ -452,47 +452,47 @@
       "date": "2026-12-15"
     },
     {
-      "key": "files::core/packages/kernel-sdk-ts/index.ts",
-      "reason": "KERNEL-SDK-S3 TS 薄 client 源码包（knip project 仅 core/**/*.js，TS client 由 tsc --noEmit 校验；非死代码）",
+      "key": "files::host/packages/kernel-sdk-ts/index.ts",
+      "reason": "KERNEL-SDK-S3 TS 薄 client 源码包（knip project 仅 host/**/*.js，TS client 由 tsc --noEmit 校验；非死代码）",
       "date": "2026-12-15"
     },
     {
-      "key": "files::core/packages/kernel/examples/quickstart.mjs",
+      "key": "files::host/packages/kernel/examples/quickstart.mjs",
       "reason": "KERNEL-SDK-S3 quickstart 可运行示例（动态入口，由 S3 测试/Golden 执行；非死代码）",
       "date": "2026-12-15"
     },
     {
-      "key": "files::core/packages/host-protocol/index.d.ts",
+      "key": "files::host/packages/host-protocol/index.d.ts",
       "reason": "HOST-SDK-H1 public API type declarations (D1 CJS + .d.ts; non-runtime contract)",
       "date": "2026-12-15"
     },
     {
-      "key": "files::core/packages/host-run-state/index.d.ts",
+      "key": "files::host/packages/host-run-state/index.d.ts",
       "reason": "HOST-SDK-H1 public API type declarations (D1 CJS + .d.ts; non-runtime contract)",
       "date": "2026-12-15"
     },
     {
-      "key": "files::core/packages/kernel-sdk-ts/protocol.d.ts",
+      "key": "files::host/packages/kernel-sdk-ts/protocol.d.ts",
       "reason": "HOST-SDK-H1 shared protocol core declarations (type-only for tsc)",
       "date": "2026-12-15"
     },
     {
-      "key": "files::core/packages/host-policy/index.d.ts",
+      "key": "files::host/packages/host-policy/index.d.ts",
       "reason": "0.1.0-preview.0 公共 TypeScript 类型契约（与 host-protocol/host-run-state 同口径）",
       "date": "2026-12-15"
     },
     {
-      "key": "files::core/packages/host-tools/index.d.ts",
+      "key": "files::host/packages/host-tools/index.d.ts",
       "reason": "0.1.0-preview.0 公共 TypeScript 类型契约（与 host-protocol/host-run-state 同口径）",
       "date": "2026-12-15"
     },
     {
-      "key": "files::core/packages/host-runtime/index.d.ts",
+      "key": "files::host/packages/host-runtime/index.d.ts",
       "reason": "0.1.0-preview.0 公共 TypeScript 类型契约（与 host-protocol/host-policy/host-tools 同口径）",
       "date": "2026-12-15"
     },
     {
-      "key": "files::core/packages/host-sdk/index.d.ts",
+      "key": "files::host/packages/host-sdk/index.d.ts",
       "reason": "0.1.0-preview.0 公共 TypeScript 类型契约（host-sdk 组合包 API RC）",
       "date": "2026-12-15"
     },

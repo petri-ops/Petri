@@ -8,7 +8,7 @@ const {
   createRecoveryConfirmationStore,
   publicRecoveryParams,
   validateWorkflowRecoveryAction,
-} = require('../core/petri-server/helpers/automation/harness-workflow-recovery.js');
+} = require('../host/server/helpers/automation/harness-workflow-recovery.js');
 
 test('reconcile requires an existing result and rejects agent-only actions', () => {
   assert.deepEqual(

@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const kernel = require(path.join(ROOT, 'core/packages/kernel/index.js'));
+const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
 
 test('S3 SDK 面导出版本/兼容矩阵/弃用策略并校验契约兼容', () => {
   const sdk = kernel.sdk;
@@ -41,7 +41,7 @@ test('S3 SDK 面导出版本/兼容矩阵/弃用策略并校验契约兼容', ()
 });
 
 test('S3 协议 v1：schema JSON 在场 + request/response 校验/版本协商/结构化错误', () => {
-  const schemaPath = path.join(ROOT, 'core/packages/kernel/sdk/protocol.v1.schema.json');
+  const schemaPath = path.join(ROOT, 'host/packages/kernel/sdk/protocol.v1.schema.json');
   const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
   assert.equal(schema.protocolVersion, 1);
   assert.ok(schema.properties && schema.properties.kind && schema.properties.protocolVersion && schema.properties.payload);
@@ -107,7 +107,7 @@ test('S3 CLI 协议模式 + Python 薄 client（JSON 协议跨语言）', () => 
     task: { id: 'proto-1', goal: 'echo hello', tools: ['echo'], permissions: ['read', 'write'] },
   }, { id: 'r1' });
   const res = spawnSync(process.execPath, [
-    path.join(ROOT, 'core/packages/kernel-cli/cli.js'),
+    path.join(ROOT, 'host/packages/kernel-cli/cli.js'),
     '--protocol', '--auto-approve', '--store', path.join(os.tmpdir(), `petri-ksdk-proto-${process.pid}.json`),
   ], { cwd: ROOT, encoding: 'utf8', input: `${JSON.stringify(request)}\n`, timeout: 30000 });
   assert.equal(res.status, 0, res.stderr || res.stdout);
@@ -123,9 +123,9 @@ test('S3 CLI 协议模式 + Python 薄 client（JSON 协议跨语言）', () => 
   if (py.status === 0) {
     const script = `
 import json, sys
-sys.path.insert(0, ${JSON.stringify(path.join(ROOT, 'core/packages/kernel/sdk/clients/python'))})
+sys.path.insert(0, ${JSON.stringify(path.join(ROOT, 'host/packages/kernel/sdk/clients/python'))})
 from petri_kernel_client import PetriKernelClient
-client = PetriKernelClient(cli_path=${JSON.stringify(path.join(ROOT, 'core/packages/kernel-cli/cli.js'))}, cli_args=['--auto-approve','--store', ${JSON.stringify(path.join(os.tmpdir(), `petri-ksdk-py-${process.pid}.json`))}])
+client = PetriKernelClient(cli_path=${JSON.stringify(path.join(ROOT, 'host/packages/kernel-cli/cli.js'))}, cli_args=['--auto-approve','--store', ${JSON.stringify(path.join(os.tmpdir(), `petri-ksdk-py-${process.pid}.json`))}])
 try:
     desc = client.describe()
     res = client.run_task({'id':'py-1','goal':'echo py','tools':['echo'],'permissions':['read','write']})
@@ -147,13 +147,13 @@ test('S3 Java 薄 client：javac 编译 + 通过 CLI --protocol 跑通 describe/
   if (javac.status !== 0) return;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ksdk-java-'));
   try {
-    const javaFile = path.join(ROOT, 'core/packages/kernel/sdk/clients/java/PetriKernelClient.java');
+    const javaFile = path.join(ROOT, 'host/packages/kernel/sdk/clients/java/PetriKernelClient.java');
     const compile = spawnSync('javac', ['-d', tmp, javaFile], { cwd: ROOT, encoding: 'utf8', timeout: 60000 });
     assert.equal(compile.status, 0, compile.stderr || compile.stdout);
     const main = `import java.util.*;
 public class Main {
   public static void main(String[] args) throws Exception {
-    PetriKernelClient client = new PetriKernelClient("node", ${JSON.stringify(path.join(ROOT, 'core/packages/kernel-cli/cli.js'))}, Arrays.asList("--auto-approve", "--store", ${JSON.stringify(path.join(tmp, 'store.json'))}));
+    PetriKernelClient client = new PetriKernelClient("node", ${JSON.stringify(path.join(ROOT, 'host/packages/kernel-cli/cli.js'))}, Arrays.asList("--auto-approve", "--store", ${JSON.stringify(path.join(tmp, 'store.json'))}));
     System.out.println(client.describe());
     char q = '"';
     String taskJson = "{" + q + "id" + q + ":" + q + "java-1" + q + "," + q + "goal" + q + ":" + q + "echo java" + q + "," + q + "tools" + q + ":[" + q + "echo" + q + "]," + q + "permissions" + q + ":[" + q + "read" + q + "," + q + "write" + q + "]}";
@@ -174,16 +174,16 @@ public class Main {
 });
 
 test('S3 文档/示例/TS client：quickstart 可运行、TS 可编译、发布边界声明在场', () => {
-  const readme = read('core/packages/kernel/README.md');
+  const readme = read('host/packages/kernel/README.md');
   assert.ok(readme.includes('quickstart') || readme.includes('Quickstart') || readme.includes('快速开始'));
   assert.ok(readme.includes('npm publish') || readme.includes('独立仓') || readme.includes('待 owner'));
   assert.ok(readme.includes('protocol') || readme.includes('协议'));
-  const example = spawnSync(process.execPath, [path.join(ROOT, 'core/packages/kernel/examples/quickstart.mjs')], { cwd: ROOT, encoding: 'utf8', timeout: 30000 });
+  const example = spawnSync(process.execPath, [path.join(ROOT, 'host/packages/kernel/examples/quickstart.mjs')], { cwd: ROOT, encoding: 'utf8', timeout: 30000 });
   assert.equal(example.status, 0, example.stderr || example.stdout);
   const parsed = JSON.parse(example.stdout.trim().split('\n').slice(-1)[0]);
   assert.equal(parsed.status, 'completed');
   assert.equal(parsed.output, 'quickstart-ok');
-  const tsPath = path.join(ROOT, 'core/packages/kernel-sdk-ts/index.ts');
+  const tsPath = path.join(ROOT, 'host/packages/kernel-sdk-ts/index.ts');
   const ts = fs.readFileSync(tsPath, 'utf8');
   assert.ok(ts.includes('export function createKernelClient'));
   assert.ok(ts.includes('runTask'));
@@ -192,6 +192,6 @@ test('S3 文档/示例/TS client：quickstart 可运行、TS 可编译、发布�
     const compiled = spawnSync(tscBin, ['--noEmit', '--strict', '--skipLibCheck', '--target', 'ES2022', '--module', 'NodeNext', '--moduleResolution', 'NodeNext', tsPath], { cwd: ROOT, encoding: 'utf8', timeout: 60000 });
     assert.equal(compiled.status, 0, compiled.stdout + compiled.stderr);
   }
-  const tsPkg = JSON.parse(read('core/packages/kernel-sdk-ts/package.json'));
+  const tsPkg = JSON.parse(read('host/packages/kernel-sdk-ts/package.json'));
   assert.equal(tsPkg.private, true, '对外发布前保持 private（独立仓/npm 发布待 owner 单独发令）');
 });

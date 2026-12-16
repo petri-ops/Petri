@@ -1,6 +1,6 @@
 -- item 87 第二阶段 — 教练循环（migration 027）
 --
--- This file is generated from core/shared-backend/do-coaching-schema.js.
+-- This file is generated from host/shared-backend/do-coaching-schema.js.
 -- 品味样本库（好/坏判例对照）+ 教练循环运行态（影子/交接/复盘 + 渐进放权滑移）
 -- + 用户能力画像（复盘分歧点，结构化 append-only）。方案 §3/§4/§8。
 --

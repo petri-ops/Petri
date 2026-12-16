@@ -18,8 +18,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const require = createRequire(import.meta.url);
 
-const decisionApi = require(path.join(root, 'core', 'petri-server', 'helpers', 'decision-api.js'));
-const thresholds = require(path.join(root, 'core', 'petri-server', 'helpers', 'decision', 'decision-thresholds.js'));
+const decisionApi = require(path.join(root, 'host', 'server', 'helpers', 'decision-api.js'));
+const thresholds = require(path.join(root, 'host', 'server', 'helpers', 'decision', 'decision-thresholds.js'));
 
 const FIXTURES_DIR = path.join(root, 'acceptance', 'block-117', 'fixtures');
 const FIXTURES = ['laya-answers-stuck-loop.json', 'laya-answers-test-weakening.json'];

@@ -89,9 +89,9 @@ function _hasPackagedResourcesPath() {
 function resolveCoreRoot() {
   _ensureElectronState();
   if (_IS_DEV || !_hasPackagedResourcesPath()) {
-    return path.join(_PROJECT_ROOT, "core");
+    return path.join(_PROJECT_ROOT, "host");
   }
-  return path.join(process.resourcesPath, "core");
+  return path.join(process.resourcesPath, "host");
 }
 
 function resolveResource(...parts) {

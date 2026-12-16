@@ -30,7 +30,7 @@
 | `templates/delegation-contract.md` | 开箱即用 | 纯流程模板 |
 | `references/PRODUCT-PRINCIPLES.md` | 开箱即读 | 非 canonical 速查，按目标仓治理校正 |
 | `references/DEV-DECISION-TOOLS.md` | 开箱即读（方法论层） | 时点表/`--supply` 选型/θ 门与红线通用；npm 命令按目标仓接线 |
-| 决策/校准代码层 | 需一步对接 | 源码在格物 `core/petri-server/helpers/` + `scripts/`：`judge-core` 经 overrides 解耦；`decision-api` 打 `{baseUrl}/v1/systemone`；校准方法论照搬 |
+| 决策/校准代码层 | 需一步对接 | 源码在格物 `host/server/helpers/` + `scripts/`：`judge-core` 经 overrides 解耦；`decision-api` 打 `{baseUrl}/v1/systemone`；校准方法论照搬 |
 
 ## 4. 写第一个 flow
 

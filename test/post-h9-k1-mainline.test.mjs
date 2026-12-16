@@ -29,13 +29,13 @@ const mustRed = (v, prefix) => {
 
 /**
  * HK-01：把行为测试的 DB 钉在迁移过的临时库。
- * 不设 PETRI_DB_PATH 时 registry 会打开包内 `core/petri-server/petri.db`（无 projects 表），
+ * 不设 PETRI_DB_PATH 时 registry 会打开包内 `host/server/petri.db`（无 projects 表），
  * 既复现 SQLITE_ERROR 又会写真实 dataDir——这是「DB 未隔离」的根因。
  */
 function bootstrapIsolatedDb() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-h9-k1-db-'));
   const dbPath = path.join(dir, 'petri.db');
-  const Database = require(path.join(ROOT, 'core/petri-server/node_modules/better-sqlite3'));
+  const Database = require(path.join(ROOT, 'host/server/node_modules/better-sqlite3'));
   const db = new Database(dbPath);
   try {
     const migrations = path.join(ROOT, 'src/migrations');
@@ -92,12 +92,12 @@ test('K-08：ai_usage 是单表 token 计量，写零 token 行会污染（禁�
   assert.equal(truth.singleTable, true);
   assert.equal(truth.tokenSemantics, true);
   assert.equal(truth.conversationFiltered, true);
-  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/ai-usage.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'host/server/helpers/ai-usage.js'), 'utf8');
   assert.match(src, /conversation_id 为空的行不计入项目口径|conversation_id.*不计入/);
 });
 
 test('K-10：goals 三定义在运行时 TOOL_DEFS 中（真实 require，非源码扫描）', () => {
-  const { TOOL_DEFS } = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs.js'));
+  const { TOOL_DEFS } = require(path.join(ROOT, 'host/server/agent-tools/tool-defs.js'));
   const names = new Set(TOOL_DEFS.map((t) => t.function.name));
   for (const n of GOAL_TOOLS) assert.ok(names.has(n), `${n} 不在 TOOL_DEFS`);
   assert.deepEqual(truth.goalsInToolDefs, [...GOAL_TOOLS]);
@@ -120,11 +120,11 @@ test('K-09：tools_only 未强制、IDE accessMode 留 reopen（U 类现状）',
 // ---- 真实行为断言：注入计量 spy 后 MCP 工具调用仍零计量且结果不变 ----
 test('行为：ai-usage-helper 注入 spy 后 callTool(ide_file_exists) 不触发计量，工具结果正确', async () => {
   const restoreDb = bootstrapIsolatedDb();
-  const helper = require(path.join(ROOT, 'core/packages/kernel-adapters/lib/ai-usage-helper.js'));
+  const helper = require(path.join(ROOT, 'host/packages/kernel-adapters/lib/ai-usage-helper.js'));
   const calls = [];
   helper.configure({ recordAiUsage: (args) => { calls.push(args); } });
   try {
-    const registry = await import(pathToFileURL(path.join(ROOT, 'core/petri-server/mcp/registry.js')).href);
+    const registry = await import(pathToFileURL(path.join(ROOT, 'host/server/mcp/registry.js')).href);
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-h9-k1-'));
     const res = await registry.callTool('ide_file_exists', { path: tmp });
     fs.rmSync(tmp, { recursive: true, force: true });
@@ -138,14 +138,14 @@ test('行为：ai-usage-helper 注入 spy 后 callTool(ide_file_exists) 不触�
 });
 
 test('行为：ai-usage-helper 未注入时 no-op 不抛错（既有裁决语义保持）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core/packages/kernel-adapters/lib/ai-usage-helper.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'host/packages/kernel-adapters/lib/ai-usage-helper.js'), 'utf8');
   assert.match(src, /未注入：no-op/);
   assert.match(src, /if \(_recordAiUsage\) return _recordAiUsage\(args\)/);
 });
 
 // ---- 篡改负测：任一事实回潮/被改写必须判红 ----
 test('负测 K-08：MCP require 图混入 llm-providers → 判红', () => {
-  mustRed(tamper({ llmHits: ['core/petri-server/mcp/registry.js'] }), 'K-08');
+  mustRed(tamper({ llmHits: ['host/server/mcp/registry.js'] }), 'K-08');
 });
 
 test('负测 K-08：ai_usage 被拆成第二张表 → 判红', () => {

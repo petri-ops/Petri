@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const kernel = require(path.join(ROOT, 'core/packages/kernel/index.js'));
+const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
 
 test('S4 内核二批模块表面齐备并保持既有导出', () => {
   assert.ok(kernel.model && typeof kernel.model.modelProfile === 'object');
@@ -31,23 +31,23 @@ test('S4 内核二批模块表面齐备并保持既有导出', () => {
 
 test('S4 旧路径薄 shim 同源且无实现标记', () => {
   const shims = [
-    ['core/shared-backend/llm-providers/model-profile.js', kernel.model.modelProfile, 'resolveModelContextWindow'],
-    ['core/shared-backend/llm-providers/protocol-conversion.js', kernel.model.protocolConversion, 'openAIToAnthropicRequest'],
-    ['core/shared-backend/llm-providers/protocol-usage.js', kernel.model.protocolUsage, 'normalizeUsage'],
-    ['core/shared-backend/llm-providers/stream-aggregate.js', kernel.model.streamAggregate, 'OpenAIStreamAggregator'],
-    ['core/shared-backend/llm-providers/dsml-guard.js', kernel.model.dsmlGuard, 'stripLeakedToolMarkup'],
-    ['core/petri-server/helpers/approval/command-risk-rules.js', kernel.policy.commandRiskRules, 'DANGEROUS_FIRST_TOKENS'],
-    ['core/petri-server/helpers/approval/upload-domain-validation.js', kernel.policy.uploadDomainValidation, 'validateDomainUploads'],
-    ['core/petri-server/helpers/agent/agent-execution-policy.js', kernel.agent.agentExecutionPolicy, 'inferExecutionPolicy'],
-    ['core/petri-server/helpers/agent/json-schema-subset.js', kernel.agent.jsonSchemaSubset, 'validateSubset'],
-    ['core/petri-server/helpers/agent/provider-tool-names.js', kernel.agent.providerToolNames, 'toProviderToolName'],
-    ['core/petri-server/helpers/memory/memory-guard.js', kernel.memory.memoryGuard, 'checkFactCandidate'],
-    ['core/petri-server/helpers/memory/local-retrieval.js', kernel.memory.localRetrieval, 'searchLocalMemories'],
-    ['core/petri-server/helpers/model/model-fallback-policy.js', kernel.model.modelFallbackPolicy, 'classifyDegradableError'],
-    ['core/petri-server/helpers/model/run-usage.js', kernel.model.runUsage, 'buildRunUsageEvent'],
-    ['core/petri-server/helpers/loop-orchestrator/result-cards.js', kernel.loop.resultCards, 'extractArtifactFiles'],
-    ['core/shared-backend/canonical-json.js', kernel.lib.canonicalJson, 'stableStringify'],
-    ['core/shared-backend/budget-constants.js', kernel.lib.budgetConstants, 'MAX_ASSET_BYTES'],
+    ['host/shared-backend/llm-providers/model-profile.js', kernel.model.modelProfile, 'resolveModelContextWindow'],
+    ['host/shared-backend/llm-providers/protocol-conversion.js', kernel.model.protocolConversion, 'openAIToAnthropicRequest'],
+    ['host/shared-backend/llm-providers/protocol-usage.js', kernel.model.protocolUsage, 'normalizeUsage'],
+    ['host/shared-backend/llm-providers/stream-aggregate.js', kernel.model.streamAggregate, 'OpenAIStreamAggregator'],
+    ['host/shared-backend/llm-providers/dsml-guard.js', kernel.model.dsmlGuard, 'stripLeakedToolMarkup'],
+    ['host/server/helpers/approval/command-risk-rules.js', kernel.policy.commandRiskRules, 'DANGEROUS_FIRST_TOKENS'],
+    ['host/server/helpers/approval/upload-domain-validation.js', kernel.policy.uploadDomainValidation, 'validateDomainUploads'],
+    ['host/server/helpers/agent/agent-execution-policy.js', kernel.agent.agentExecutionPolicy, 'inferExecutionPolicy'],
+    ['host/server/helpers/agent/json-schema-subset.js', kernel.agent.jsonSchemaSubset, 'validateSubset'],
+    ['host/server/helpers/agent/provider-tool-names.js', kernel.agent.providerToolNames, 'toProviderToolName'],
+    ['host/server/helpers/memory/memory-guard.js', kernel.memory.memoryGuard, 'checkFactCandidate'],
+    ['host/server/helpers/memory/local-retrieval.js', kernel.memory.localRetrieval, 'searchLocalMemories'],
+    ['host/server/helpers/model/model-fallback-policy.js', kernel.model.modelFallbackPolicy, 'classifyDegradableError'],
+    ['host/server/helpers/model/run-usage.js', kernel.model.runUsage, 'buildRunUsageEvent'],
+    ['host/server/helpers/loop-orchestrator/result-cards.js', kernel.loop.resultCards, 'extractArtifactFiles'],
+    ['host/shared-backend/canonical-json.js', kernel.lib.canonicalJson, 'stableStringify'],
+    ['host/shared-backend/budget-constants.js', kernel.lib.budgetConstants, 'MAX_ASSET_BYTES'],
   ];
   for (const [rel, expected] of shims) {
     const text = read(rel);
@@ -58,9 +58,9 @@ test('S4 旧路径薄 shim 同源且无实现标记', () => {
   }
   // 关键旧实现标记不得留在 shim 中
   for (const [rel, marker] of [
-    ['core/shared-backend/llm-providers/model-profile.js', 'resolveModelContextWindow'],
-    ['core/shared-backend/canonical-json.js', 'stableStringify'],
-    ['core/petri-server/helpers/memory/local-retrieval.js', 'searchLocalMemories'],
+    ['host/shared-backend/llm-providers/model-profile.js', 'resolveModelContextWindow'],
+    ['host/shared-backend/canonical-json.js', 'stableStringify'],
+    ['host/server/helpers/memory/local-retrieval.js', 'searchLocalMemories'],
   ]) {
     assert.ok(!read(rel).includes(marker), `${rel} 不得保留实现（${marker}）`);
   }
@@ -87,5 +87,5 @@ test('S4 行为回归：二批模块核心纯函数可正常执行', () => {
 
 test('S4 源码锚点同步：budget-constants 单源测试读取内核路径', () => {
   const anchor = read('test/block322-mesh-format-single-source.test.mjs');
-  assert.ok(anchor.includes('core/packages/kernel/lib/budget-constants.js'));
+  assert.ok(anchor.includes('host/packages/kernel/lib/budget-constants.js'));
 });

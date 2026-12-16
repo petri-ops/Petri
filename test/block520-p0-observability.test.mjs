@@ -14,7 +14,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const EL = path.join(ROOT, 'core/shared-backend/error-log.js');
+const EL = path.join(ROOT, 'host/shared-backend/error-log.js');
 
 function runChild(body, extraEnv = {}) {
   const r = spawnSync(process.execPath, ['-e', body], {
@@ -28,10 +28,10 @@ function runChild(body, extraEnv = {}) {
 // ---- OB-001 静态收敛 ----------------------------------------------------
 
 const CONSOLE_TARGETS = [
-  'core/petri-server/helpers/tools-executor.js',
-  'core/petri-server/server-main.js',
-  'core/petri-server/routes/ai-chat.js',
-  'core/petri-server/server.js',
+  'host/server/helpers/tools-executor.js',
+  'host/server/server-main.js',
+  'host/server/routes/ai-chat.js',
+  'host/server/server.js',
 ];
 
 test('OB-001 选定 4 文件 console. 合计 < 10 且均引入可解析的结构化 logger', () => {

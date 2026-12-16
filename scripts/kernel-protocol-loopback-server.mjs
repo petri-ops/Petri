@@ -21,11 +21,11 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const kernel = require(path.join(ROOT, 'core/packages/kernel/index.js'));
-const { atomicWriteJson } = require(path.join(ROOT, 'core/packages/std/atomic-file.js'));
-const { createOpenAICompatibleProvider } = require(path.join(ROOT, 'core/packages/kernel-cli/adapters/openai-compatible.js'));
-const { listProtocolToolDescriptors } = require(path.join(ROOT, 'core/shared-backend/kernel-protocol-tools.js'));
-const { createObservability, traceIdForTask } = require(path.join(ROOT, 'core/packages/std/observability.js'));
+const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
+const { atomicWriteJson } = require(path.join(ROOT, 'host/packages/std/atomic-file.js'));
+const { createOpenAICompatibleProvider } = require(path.join(ROOT, 'host/packages/kernel-cli/adapters/openai-compatible.js'));
+const { listProtocolToolDescriptors } = require(path.join(ROOT, 'host/shared-backend/kernel-protocol-tools.js'));
+const { createObservability, traceIdForTask } = require(path.join(ROOT, 'host/packages/std/observability.js'));
 import { TASK_ORCHESTRATION_FEATURE, normalizeProtocolOrchestration } from './kernel-protocol-orchestration.mjs';
 import { createHaVolumeStore, HA_FEATURE } from './kernel-protocol-ha.mjs';
 

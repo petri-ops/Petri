@@ -9,7 +9,7 @@ test('impact map validates and classifies the current script inventory', () => {
   assert.ok(plan.tests.includes('test/test-affected.test.mjs'));
 });
 test('result studio backend changes select one deduplicated domain bundle', () => {
-  const plan = resolveImpact(['core/shared-backend/result-edit-intent.js', 'core/shared-backend/result-edit-controls.js', 'core/petri-server/routes/result-studio.js']);
+  const plan = resolveImpact(['host/shared-backend/result-edit-intent.js', 'host/shared-backend/result-edit-controls.js', 'host/server/routes/result-studio.js']);
   assert.deepEqual(plan.unknown, []);
   assert.equal(new Set(plan.tests).size, plan.tests.length);
   for (const file of plan.tests) assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), `计划测试必须存在: ${file}`);
@@ -46,9 +46,9 @@ test('SDC1 scripts have one maintained classification and select the focused gat
 });
 test('Result Studio Agent production wiring selects binding and prompt regressions', () => {
   for (const file of [
-    'core/petri-server/agent-runner.js',
-    'core/petri-server/routes/ai-agent.js',
-    'core/petri-server/helpers/system-prompt.js',
+    'host/server/agent-runner.js',
+    'host/server/routes/ai-agent.js',
+    'host/server/helpers/system-prompt.js',
   ]) {
     const plan = resolveImpact([file]);
     assert.deepEqual(plan.unknown, []);
@@ -56,12 +56,12 @@ test('Result Studio Agent production wiring selects binding and prompt regressio
   }
 });
 test('low-level Git and interceptor changes keep their domain-specific test scopes', () => {
-  for (const file of ['core/shared-backend/git-adapter.js', 'core/shared-backend/git-repository-binding.js']) {
+  for (const file of ['host/shared-backend/git-adapter.js', 'host/shared-backend/git-repository-binding.js']) {
     const plan = resolveImpact([file]);
     assert.deepEqual(plan.unknown, []);
     for (const testFile of plan.tests) assert.ok(existsSync(new URL(`../${testFile}`, import.meta.url)), `计划测试必须存在: ${testFile}`);
   }
-  const interceptor = resolveImpact(['core/petri-server/agent-tools/agent-tool-interceptor.js']);
+  const interceptor = resolveImpact(['host/server/agent-tools/agent-tool-interceptor.js']);
   assert.deepEqual(interceptor.unknown, []);
   assert.ok(interceptor.tests.includes('test/agent-tool-policy.test.mjs'));
 });
@@ -120,9 +120,9 @@ test('P6 UI-110 producer and evidence select direct trace, transport, and redact
 });
 test('P6 runtime durability and resource paths select their direct regressions', () => {
   for (const file of [
-    'core/shared-backend/result-studio-runtime-lease.js',
-    'core/shared-backend/result-studio-resource-summary.js',
-    'core/shared-backend/tool-resource-sampler.js',
+    'host/shared-backend/result-studio-runtime-lease.js',
+    'host/shared-backend/result-studio-resource-summary.js',
+    'host/shared-backend/tool-resource-sampler.js',
   ]) {
     const plan = resolveImpact([file]);
     assert.deepEqual(plan.unknown, []);
@@ -154,10 +154,10 @@ test('future canonical P6 product producer and evidence fail closed into the com
 });
 test('every representative P6 bound runtime ancestor selects the canonical source verifier', () => {
   for (const file of [
-    'core/shared-backend/result-changeset-service.js',
-    'core/shared-backend/result-studio-table-query.js',
-    'core/shared-backend/llm-providers/index.js',
-    'core/shared-backend/ai-usage-helper.js',
+    'host/shared-backend/result-changeset-service.js',
+    'host/shared-backend/result-studio-table-query.js',
+    'host/shared-backend/llm-providers/index.js',
+    'host/shared-backend/ai-usage-helper.js',
     'src/migration-runner.js',
     'src/migrations/001_result_studio.sql',
     'frontend/src/components/result-studio/ScientificInteractionViewer.module.css',
@@ -218,8 +218,8 @@ test('duplicate impact rule ids fail closed instead of silently merging', () => 
   const base = {
     schema: 'petri/test-impact-map.v1',
     rules: [
-      { id: 'probe-dup', patterns: ['core/petri-server/helpers/system-prompt.js'], tests: [] },
-      { id: 'probe-dup', patterns: ['core/petri-server/helpers/system-prompt.js'], tests: [] },
+      { id: 'probe-dup', patterns: ['host/server/helpers/system-prompt.js'], tests: [] },
+      { id: 'probe-dup', patterns: ['host/server/helpers/system-prompt.js'], tests: [] },
     ],
   };
   assert.throws(() => resolveImpact([], base), /duplicate impact rule id: probe-dup/);

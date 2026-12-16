@@ -2,7 +2,7 @@
 /**
  * scripts/pack-asset-lint.mjs — 领域包内容资产离线校验脚本（item 94 从运行时迁出收敛）。
  *
- * 原由 core/shared-backend/do-sources.js 与 citation-discipline.js 承载；
+ * 原由 host/shared-backend/do-sources.js 与 citation-discipline.js 承载；
  * 领域包重构为纯内容容器后，sources.yaml 解析、引用纪律与三件套自洽检查收敛为
  * 离线资产 lint 脚本（不进入运行时请求链）。
  *

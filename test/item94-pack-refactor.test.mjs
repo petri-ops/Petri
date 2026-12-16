@@ -28,15 +28,15 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireFrom = (rel) => require(path.join(ROOT, rel));
 
 const { bootstrapTestDb } = requireFrom('test/helpers/bootstrap-db.mjs');
-const registerRoutes = requireFrom('core/petri-server/routes/index.js');
-const Database = requireFrom('core/petri-server/node_modules/better-sqlite3');
+const registerRoutes = requireFrom('host/server/routes/index.js');
+const Database = requireFrom('host/server/node_modules/better-sqlite3');
 const { runMigrations } = requireFrom('src/migration-runner.js');
-const packRegistry = requireFrom('core/shared-backend/pack-registry.js');
-const { SkillRegistry } = requireFrom('core/shared-backend/skill-registry.js');
-const { renderPackPromptFragments } = requireFrom('core/petri-server/helpers/pack/pack-prompt-fragments.js');
-const { loadPackContributions } = requireFrom('core/petri-server/helpers/pack-contributions.js');
-const toolRegistry = requireFrom('core/petri-server/tool-registry.js');
-const citationVerify = requireFrom('core/shared-backend/citation-verify.js');
+const packRegistry = requireFrom('host/shared-backend/pack-registry.js');
+const { SkillRegistry } = requireFrom('host/shared-backend/skill-registry.js');
+const { renderPackPromptFragments } = requireFrom('host/server/helpers/pack/pack-prompt-fragments.js');
+const { loadPackContributions } = requireFrom('host/server/helpers/pack-contributions.js');
+const toolRegistry = requireFrom('host/server/tool-registry.js');
+const citationVerify = requireFrom('host/shared-backend/citation-verify.js');
 
 const dbPath = bootstrapTestDb('item94-retired-');
 
@@ -163,7 +163,7 @@ test('item 94 退役钉②：029 迁移后 5 张 do_* 表与 append-only 触发�
 
 test('item 94 退役钉③：core/ 与 frontend/src/ 无 PILOT_DOMAINS 与已拆除旁路残留，citation-verify 仍在', () => {
   const files = [
-    ...walkCodeFiles(path.join(ROOT, 'core')),
+    ...walkCodeFiles(path.join(ROOT, 'host')),
     ...walkCodeFiles(path.join(ROOT, 'frontend', 'src')),
   ];
   const forbidden = [
@@ -182,7 +182,7 @@ test('item 94 退役钉③：core/ 与 frontend/src/ 无 PILOT_DOMAINS 与已拆
     }
   }
   assert.equal(fs.existsSync(path.join(ROOT, 'resources', 'domain-onboarding')), false, 'resources/domain-onboarding 应已删除');
-  assert.equal(fs.existsSync(path.join(ROOT, 'core', 'petri-server', 'agent-tools', 'content-plugins.js')), false, 'content-plugins.js 应已删除');
+  assert.equal(fs.existsSync(path.join(ROOT, 'host', 'server', 'agent-tools', 'content-plugins.js')), false, 'content-plugins.js 应已删除');
   assert.equal(typeof citationVerify.verifyCitation, 'function', 'citation-verify.js 通用能力应保留');
   assert.equal(typeof citationVerify.normalizeDoi, 'function');
   assert.ok(fs.existsSync(path.join(ROOT, 'src', 'migrations', '025_domain_knowledge.sql')), '025 历史迁移必须保留');

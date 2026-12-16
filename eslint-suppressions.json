@@ -1,10 +1,10 @@
 {
-  "core/petri-server/agent-runner.js": {
+  "host/server/agent-runner.js": {
     "no-unused-vars": {
       "count": 2
     }
   },
-  "core/petri-server/loop-orchestrator.js": {
+  "host/server/loop-orchestrator.js": {
     "no-unused-vars": {
       "count": 2
     }

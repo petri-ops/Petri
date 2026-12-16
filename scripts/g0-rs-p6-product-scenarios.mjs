@@ -42,16 +42,16 @@ const WORKER_TIMEOUT_MS = 5 * 60 * 1000;
 const SHA256_PATTERN = /^[a-f0-9]{64}$/;
 
 const Database = require(require.resolve('better-sqlite3', {
-  paths: [path.join(ROOT, 'core', 'petri-server'), ROOT],
+  paths: [path.join(ROOT, 'host', 'server'), ROOT],
 }));
 const {
   ModelGateway,
   getProvider,
   isRetryableProviderError,
-} = require('../core/shared-backend/llm-providers');
+} = require('../host/shared-backend/llm-providers');
 const {
   computeCheckpointHash,
-} = require('../core/shared-backend/result-studio-contracts');
+} = require('../host/shared-backend/result-studio-contracts');
 
 export const P6_PRODUCT_SCENARIO_CLASSIFICATION = Object.freeze({
   stage: 'G0-RS-P6',
@@ -73,29 +73,29 @@ export const P6_PRODUCT_SCENARIO_SOURCE_FILES = Object.freeze({
   migrationRunner: 'src/migration-runner.js',
   resultStudioMigration: 'src/migrations/001_result_studio.sql',
   workflowMigration: 'src/migrations/002_result_workflow_graph.sql',
-  providerRegistry: 'core/shared-backend/llm-providers/index.js',
-  providerAdapter: 'core/shared-backend/llm-providers/deepseek.js',
-  providerAnthropic: 'core/shared-backend/llm-providers/anthropic.js',
-  providerDashscope: 'core/packages/kernel-adapters/providers/dashscope.js',
-  providerDashscopeVision: 'core/packages/kernel-adapters/providers/dashscope-vision.js',
-  modelGateway: 'core/shared-backend/llm-providers/model-gateway.js',
-  modelProfile: 'core/shared-backend/llm-providers/model-profile.js',
-  providerProtocolConversion: 'core/shared-backend/llm-providers/protocol-conversion.js',
-  providerProtocolUsage: 'core/shared-backend/llm-providers/protocol-usage.js',
-  providerReliability: 'core/shared-backend/llm-providers/provider-reliability.js',
-  providerStreamAggregate: 'core/shared-backend/llm-providers/stream-aggregate.js',
-  aiUsageHelper: 'core/shared-backend/ai-usage-helper.js',
-  sharedLogger: 'core/shared-backend/logger.js',
-  rServerLogger: 'core/petri-server/logger.js',
-  resultEditTools: 'core/petri-server/agent-tools/result-edit-tools.js',
-  resultContextEditTools: 'core/petri-server/agent-tools/result-context-edit-tools.js',
-  changeSetService: 'core/shared-backend/result-changeset-service.js',
-  compareService: 'core/shared-backend/result-compare-service.js',
-  resultStudioContracts: 'core/shared-backend/result-studio-contracts.js',
-  resultStudioSchema: 'core/shared-backend/result-studio-schema.js',
-  scientificTaskSpec: 'core/shared-backend/scientific-task-spec.js',
-  lifecycle: 'core/shared-backend/result-studio-lifecycle.js',
-  routes: 'core/petri-server/routes/result-studio.js',
+  providerRegistry: 'host/shared-backend/llm-providers/index.js',
+  providerAdapter: 'host/shared-backend/llm-providers/deepseek.js',
+  providerAnthropic: 'host/shared-backend/llm-providers/anthropic.js',
+  providerDashscope: 'host/packages/kernel-adapters/providers/dashscope.js',
+  providerDashscopeVision: 'host/packages/kernel-adapters/providers/dashscope-vision.js',
+  modelGateway: 'host/shared-backend/llm-providers/model-gateway.js',
+  modelProfile: 'host/shared-backend/llm-providers/model-profile.js',
+  providerProtocolConversion: 'host/shared-backend/llm-providers/protocol-conversion.js',
+  providerProtocolUsage: 'host/shared-backend/llm-providers/protocol-usage.js',
+  providerReliability: 'host/shared-backend/llm-providers/provider-reliability.js',
+  providerStreamAggregate: 'host/shared-backend/llm-providers/stream-aggregate.js',
+  aiUsageHelper: 'host/shared-backend/ai-usage-helper.js',
+  sharedLogger: 'host/shared-backend/logger.js',
+  rServerLogger: 'host/server/logger.js',
+  resultEditTools: 'host/server/agent-tools/result-edit-tools.js',
+  resultContextEditTools: 'host/server/agent-tools/result-context-edit-tools.js',
+  changeSetService: 'host/shared-backend/result-changeset-service.js',
+  compareService: 'host/shared-backend/result-compare-service.js',
+  resultStudioContracts: 'host/shared-backend/result-studio-contracts.js',
+  resultStudioSchema: 'host/shared-backend/result-studio-schema.js',
+  scientificTaskSpec: 'host/shared-backend/scientific-task-spec.js',
+  lifecycle: 'host/shared-backend/result-studio-lifecycle.js',
+  routes: 'host/server/routes/result-studio.js',
 });
 
 function invariant(condition, code, detail = null) {
@@ -288,17 +288,17 @@ function workerSummary(result, planned) {
 async function runScenarioWorkerMain() {
   const payloadIndex = process.argv.indexOf('--scenario-worker') + 1;
   const spec = JSON.parse(Buffer.from(process.argv[payloadIndex], 'base64url').toString('utf8'));
-  const db = require(path.join(ROOT, 'core/petri-server/db.js'));
-  const mcpRegistry = require(path.join(ROOT, 'core/petri-server/mcp/registry.js'));
+  const db = require(path.join(ROOT, 'host/server/db.js'));
+  const mcpRegistry = require(path.join(ROOT, 'host/server/mcp/registry.js'));
   const {
     createResultChangeSetTools,
-  } = require(path.join(ROOT, 'core/petri-server/agent-tools/result-edit-tools.js'));
+  } = require(path.join(ROOT, 'host/server/agent-tools/result-edit-tools.js'));
   const {
     createResultChangeSet,
-  } = require(path.join(ROOT, 'core/shared-backend/result-changeset-service.js'));
+  } = require(path.join(ROOT, 'host/shared-backend/result-changeset-service.js'));
   const {
     createResultContextEditTools,
-  } = require(path.join(ROOT, 'core/petri-server/agent-tools/result-context-edit-tools.js'));
+  } = require(path.join(ROOT, 'host/server/agent-tools/result-context-edit-tools.js'));
 
   const project = db.getProject(spec.projectId);
   invariant(project?.id === spec.projectId, 'p6_product_worker_project_missing');

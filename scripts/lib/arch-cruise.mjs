@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const SELF = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(SELF, '..', '..');
-const CRUISE_TARGETS = ['src', 'core', 'frontend/src'];
+const CRUISE_TARGETS = ['src', 'host', 'frontend/src'];
 // 与 arch-cycles-gate.mjs 原 cruiseCycles() 的环规则逐字段一致。
 const CYCLE_RULE = {
   name: 'P3-no-cycles',

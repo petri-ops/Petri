@@ -19,8 +19,8 @@ await runMigrations(process.env.PETRI_DB_PATH, path.join(__dirname, '../src/migr
 function resolve(...segments) {
   return path.resolve(__dirname, '..', ...segments);
 }
-const runnerPath = resolve('core/petri-server/agent-runner.js');
-const helpersPath = resolve('core/petri-server/helpers/agent-loop-helpers.js');
+const runnerPath = resolve('host/server/agent-runner.js');
+const helpersPath = resolve('host/server/helpers/agent-loop-helpers.js');
 const runnerUrl = pathToFileURL(runnerPath).href;
 const helpersUrl = pathToFileURL(helpersPath).href;
 

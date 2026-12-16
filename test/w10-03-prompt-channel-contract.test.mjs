@@ -21,7 +21,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 {
   const osx = require('node:os');
   const hereDir = path.dirname(fileURLToPath(import.meta.url));
-  const Database = require(path.resolve(hereDir, '..', 'core', 'petri-server', 'node_modules', 'better-sqlite3'));
+  const Database = require(path.resolve(hereDir, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
   const tempDbDir = fs.mkdtempSync(path.join(osx.tmpdir(), 'petri-w1003-db-'));
   const boot = new Database(path.join(tempDbDir, 'petri.db'));
   const migrationsDir = path.resolve(hereDir, '..', 'src', 'migrations');
@@ -34,7 +34,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 }
 
 test('W10-03 read_page schema 不再承诺插件教程通道', () => {
-  const defs = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs/browser.js'));
+  const defs = require(path.join(ROOT, 'host/server/agent-tools/tool-defs/browser.js'));
   const readPage = defs.find(
     (d) => d.type === 'function' && d.function && d.function.name === 'read_page'
   );
@@ -48,7 +48,7 @@ test('W10-03 read_page schema 不再承诺插件教程通道', () => {
 });
 
 test('W10-03 search scope enum 与实现支持值严格一致', () => {
-  const defs = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs/browser.js'));
+  const defs = require(path.join(ROOT, 'host/server/agent-tools/tool-defs/browser.js'));
   const search = defs.find(
     (d) => d.type === 'function' && d.function && d.function.name === 'search'
   );
@@ -64,7 +64,7 @@ test('W10-03 search scope enum 与实现支持值严格一致', () => {
 });
 
 test('W10-03 query-tools 无服务器时代路径残留', () => {
-  const src = read('core/petri-server/agent-tools/query-tools.js');
+  const src = read('host/server/agent-tools/query-tools.js');
   for (const remnant of ['/root/Petri', '/opt/petri-content', '/opt/Petri', '/opt/petri-tutorial']) {
     assert.ok(!src.includes(remnant), `不再含服务器路径 ${remnant}`);
   }
@@ -74,7 +74,7 @@ test('W10-03 桌面规则块（模型真实可见提示）不再指示模型调 
   // 注：agent-runner.js 的旧「Tool Calling 指南」段在桌面路径被 desktop-agent-prompt strip
   // 切掉（W10-08 死段删除目标），模型真实可见的规则块是 desktop-agent-prompt 的输出。
   const { appendDesktopAgentInstructions } = require(
-    path.join(ROOT, 'core/petri-server/helpers/desktop-agent-prompt.js')
+    path.join(ROOT, 'host/server/helpers/desktop-agent-prompt.js')
   );
   const out = appendDesktopAgentInstructions('BASE');
   assert.ok(!out.includes('/plugin/'), '桌面规则块不含 /plugin 指令');
@@ -83,7 +83,7 @@ test('W10-03 桌面规则块（模型真实可见提示）不再指示模型调 
 
 test('W10-03 行为锚：/plugin 路径与 plugins scope 仍如实报错/不支持', async () => {
   const { tool_read_page, tool_search } = require(
-    path.join(ROOT, 'core/petri-server/agent-tools/query-tools.js')
+    path.join(ROOT, 'host/server/agent-tools/query-tools.js')
   );
   const ctx = { docsIndex: {}, userId: null };
   const page = await tool_read_page({ url: '/plugin/foo/bar' }, ctx);

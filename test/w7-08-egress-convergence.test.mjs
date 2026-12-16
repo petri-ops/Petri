@@ -14,14 +14,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 test('W7-08 docs-index：不保留私网/本机候选 URL，网络出口走 guardedFetch', () => {
-  const src = read('core/petri-server/helpers/docs-index.js');
+  const src = read('host/server/helpers/docs-index.js');
   assert.match(src, /guardedFetch/);
   assert.doesNotMatch(src, /172\.17\.0\.1|localhost/);
   assert.doesNotMatch(src, /require\(['"]https?['"]\)/);
 });
 
 test('W7-08 methods-export：图片 fetch 前经出网策略校验，禁止裸 fetch', () => {
-  const src = read('core/petri-server/helpers/methods-export.js');
+  const src = read('host/server/helpers/methods-export.js');
   assert.match(src, /parseTargetUrl/);
   assert.match(src, /resolveHostAddresses/);
   assert.match(src, /isPublicAddress/);
@@ -30,7 +30,7 @@ test('W7-08 methods-export：图片 fetch 前经出网策略校验，禁止裸 f
 });
 
 test('W7-08 策略单源：私网/本机 URL 被 parseTargetUrl 拒绝', () => {
-  const { parseTargetUrl } = require(path.join(ROOT, 'core/petri-server/helpers/web-fetch-policy.js'));
+  const { parseTargetUrl } = require(path.join(ROOT, 'host/server/helpers/web-fetch-policy.js'));
   for (const u of ['http://127.0.0.1/x', 'http://localhost/x', 'http://172.17.0.1/x', 'file:///etc/passwd']) {
     assert.equal(parseTargetUrl(u).ok, false, `${u} 必须被拒`);
   }

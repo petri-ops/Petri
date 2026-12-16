@@ -18,7 +18,7 @@ const __dirname = path.dirname(__filename);
 const require = createRequire(import.meta.url);
 const resolve = (...s) => path.resolve(__dirname, '..', ...s);
 
-const { extractCacheFields, normalizeUsage } = require(resolve('core/shared-backend/llm-providers/protocol-usage.js'));
+const { extractCacheFields, normalizeUsage } = require(resolve('host/shared-backend/llm-providers/protocol-usage.js'));
 
 test('extractCacheFields：四种 provider usage 形状', () => {
   assert.deepEqual(extractCacheFields({ prompt_tokens_details: { cached_tokens: 896 } }),
@@ -39,12 +39,12 @@ test('deepseek usageArgs 落库参数含 cache 字段（断链回归锁）', () 
   // 这里直接 require deepseek 模块（chat 不调用，仅确认加载与导出面无破坏），
   // 并对 usageArgs 的行为以「解析源码后的同构调用」覆盖：直接构造 provider 文件
   // 中 usageArgs 的输入形状断言其返回（经模块内函数不可达时退化为形状兼容断言）。
-  const ds = require(resolve('core/packages/kernel-adapters/providers/deepseek.js'));
+  const ds = require(resolve('host/packages/kernel-adapters/providers/deepseek.js'));
   assert.ok(ds);
   // 收尾整理后 usageArgsFactory 抽到 provider-usage.js（deepseek.js 仍经该工厂消费）
-  const srcUsage = require('node:fs').readFileSync(resolve('core/packages/kernel-adapters/providers/provider-usage.js'), 'utf8');
+  const srcUsage = require('node:fs').readFileSync(resolve('host/packages/kernel-adapters/providers/provider-usage.js'), 'utf8');
   assert.match(srcUsage, /cacheFieldsOf\(usage\)/, 'usageArgs 必须透传 cache 字段');
-  const srcA = require('node:fs').readFileSync(resolve('core/packages/kernel-adapters/providers/anthropic.js'), 'utf8');
+  const srcA = require('node:fs').readFileSync(resolve('host/packages/kernel-adapters/providers/anthropic.js'), 'utf8');
   assert.match(srcA, /cacheFieldsOf\(usage\)/, 'usageRecord 必须透传 cache 字段');
 });
 

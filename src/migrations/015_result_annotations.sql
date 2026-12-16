@@ -1,6 +1,6 @@
 -- BLOCK-219 Q6 — artifact annotations (migration 015)
 --
--- This file is generated from core/shared-backend/result-annotation-schema.js.
+-- This file is generated from host/shared-backend/result-annotation-schema.js.
 -- Annotations are sidecar metadata: they never write back into the original
 -- artifact file, and coordinates are always normalized to 0..1 so the same
 -- annotation survives zoom/scale changes.

@@ -20,13 +20,13 @@ async function startMcpServer() {
   // 注意：本文件是 CJS（有 require/module.exports），用 __dirname 全局，不用 ESM 的 import.meta.url
   const path = require('node:path');
   const fs = require('node:fs');
-  const devCorePath = path.resolve(__dirname, '..', 'core');
+  const devCorePath = path.resolve(__dirname, '..', 'host');
   const coreRoot = fs.existsSync(devCorePath)
     ? devCorePath
-    : path.join(process.resourcesPath || '', 'core');
+    : path.join(process.resourcesPath || '', 'host');
   // L2-2（蓝图 L-02）：resources 单源 = registry（ide://projects / ide://git-status 等经
   // listIdeMcpResources/readIdeMcpResource 暴露，与 legacy stdio server 同一实现）。
-  const { listTools, callTool, listIdeMcpResources, readIdeMcpResource } = require(path.join(coreRoot, 'petri-server', 'mcp', 'registry'));
+  const { listTools, callTool, listIdeMcpResources, readIdeMcpResource } = require(path.join(coreRoot, 'server', 'mcp', 'registry'));
 
   const server = new Server(
     { name: 'petri-mcp', version: '0.1.0' },

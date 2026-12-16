@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const spec = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/task/task-spec.js'), 'utf8');
+const spec = fs.readFileSync(path.join(ROOT, 'host/server/helpers/task/task-spec.js'), 'utf8');
 
 function fnBody(name) {
   const at = spec.indexOf(`function ${name}(`);

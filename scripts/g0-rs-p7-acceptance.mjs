@@ -47,15 +47,15 @@ const SOURCE_FILES = Object.freeze([
   'scripts/g0-rs-p7-cdp.cjs',
   'scripts/g0-rs-p6-ui110-driver.cjs',
   'scripts/g0-rs-p5-acceptance.mjs',
-  'core/shared-backend/result-studio-qualification.js',
-  'core/shared-backend/result-studio-evidence-bundle.js',
+  'host/shared-backend/result-studio-qualification.js',
+  'host/shared-backend/result-studio-evidence-bundle.js',
   // git-repository-consent-schema.js removed by UI-462 (existing-repository retirement)
   'src/migrations/004_git_repository_consent.sql',
-  'core/petri-server/helpers/ai-settings.js',
-  'core/petri-server/agent-runner.js',
-  'core/petri-server/agent-tools/agent-loop-control.js',
-  'core/petri-server/packs/result-studio/result-context-binding.js',
-  'core/petri-server/routes/ai-agent.js',
+  'host/server/helpers/ai-settings.js',
+  'host/server/agent-runner.js',
+  'host/server/agent-tools/agent-loop-control.js',
+  'host/server/packs/result-studio/result-context-binding.js',
+  'host/server/routes/ai-agent.js',
   'frontend/src/pages/project-workspace.tsx',
   'frontend/src/components/result-studio/ResultAgentComposer.tsx',
   'frontend/src/components/result-studio/ResultEditPanel.tsx',
@@ -71,17 +71,17 @@ const SOURCE_FILES = Object.freeze([
 const COMMIT = /^[a-f0-9]{40}$/;
 
 const Database = require(require.resolve('better-sqlite3', {
-  paths: [path.join(ROOT, 'core/petri-server'), ROOT],
+  paths: [path.join(ROOT, 'host/server'), ROOT],
 }));
-const aiSettings = require('../core/petri-server/helpers/ai-settings');
-const { ModelGateway, getProvider } = require('../core/shared-backend/llm-providers');
+const aiSettings = require('../host/server/helpers/ai-settings');
+const { ModelGateway, getProvider } = require('../host/shared-backend/llm-providers');
 const {
   REQUIRED_INVARIANTS,
   REQUIRED_TRACE_STEPS,
   RESULT_STUDIO_PRODUCT_TRACE_VERSION,
   RESULT_STUDIO_QUALIFICATION_VERSION,
   evaluateResultStudioQualification,
-} = require('../core/shared-backend/result-studio-qualification');
+} = require('../host/shared-backend/result-studio-qualification');
 const { runProductTrace } = require('./g0-rs-p6-ui110-driver.cjs');
 const {
   connectToPackagedPage,

@@ -10,8 +10,8 @@
  * - Unified search/filter pipeline
  *
  * References:
- * - core/shared-backend/skill-registry.js — backend Skill registry
- * - core/shared-backend/skill-schema.js — Skill manifest schema
+ * - host/shared-backend/skill-registry.js — backend Skill registry
+ * - host/shared-backend/skill-schema.js — Skill manifest schema
  * - frontend/src/hooks/usePluginStore.ts — adopted pattern
  */
 

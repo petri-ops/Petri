@@ -93,7 +93,7 @@ export function localRealProviderSettings() {
     const settingsPath = path.join(dir, 'ai-settings.json');
     if (!fsx.existsSync(settingsPath)) continue;
     try {
-      const { createCredentialStore } = require(path.join(ROOT_DIR, 'core', 'petri-server', 'helpers', 'credential-store.js'));
+      const { createCredentialStore } = require(path.join(ROOT_DIR, 'host', 'server', 'helpers', 'credential-store.js'));
       const store = createCredentialStore({ settingsDir: dir });
       return { settings: JSON.parse(fsx.readFileSync(settingsPath, 'utf8')), settingsFound: true, getCredential: (p) => store.get(p), settingsDir: dir, lookedIn: candidates };
     } catch { /* 该候选目录读取失败，继续下一个 */ }
@@ -173,7 +173,7 @@ export async function spawnIsolatedBackend({ root, tmpDir, mode = 'mock' }) {
       contextWindow: evalContextWindow,
     }],
   }, null, 2));
-  const backend = spawn(process.execPath, [path.join(root, 'core', 'petri-server', 'server.js')], {
+  const backend = spawn(process.execPath, [path.join(root, 'host', 'server', 'server.js')], {
     env: {
       ...process.env,
       PETRI_DB_PATH: path.join(tmpDir, 'petri.db'),
@@ -401,7 +401,7 @@ async function resolveProjectWorkspace(api, tmpDir, projectId) {
 
 /**
  * 读取隔离后端临时库的漏斗快照（BLOCK-187 黄金路径判据）：复用**已发布**的
- * core/petri-server/helpers/observability/funnel-log.js 原语（recentFunnelEvents/computeTTFS），
+ * host/server/helpers/observability/funnel-log.js 原语（recentFunnelEvents/computeTTFS），
  * 不重实现 SQL。父进程只读打开后端进程写的同一 petri.db（WAL 可见）。
  * 失败/表缺→诚实返回空快照（判据据此红，不编造）。
  */
@@ -409,7 +409,7 @@ export async function readFunnelSnapshot(tmpDir) {
   let db;
   try {
     const Database = require('better-sqlite3');
-    const funnelLog = require(path.join(ROOT_DIR, 'core', 'petri-server', 'helpers', 'observability', 'funnel-log.js'));
+    const funnelLog = require(path.join(ROOT_DIR, 'host', 'server', 'helpers', 'observability', 'funnel-log.js'));
     db = new Database(path.join(tmpDir, 'petri.db'), { readonly: true });
     db.pragma('busy_timeout = 5000');
     funnelLog._setFunnelDb(db);

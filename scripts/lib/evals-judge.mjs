@@ -3,7 +3,7 @@
  * scripts/lib/evals-judge.mjs — BLOCK-194 LLM-as-judge real 模式（评测 v2 第六切片）。
  *
  * 骨架决定（P0 实码勘察）：**本包不新建 judge**。出题、算分、三态路由、邻域 k=3 中位数复核、
- * fail-open 降级全在 BLOCK-119 的 canonical 单源 `core/petri-server/helpers/decision/judge-core.js`
+ * fail-open 降级全在 BLOCK-119 的 canonical 单源 `host/server/helpers/decision/judge-core.js`
  * （ESM 薄壳 ./harness/judge-core.mjs）；门控阈值与校准证据留在 decision-thresholds 的
  * 'output-judge' 注册表里（本层不复制键名不复制数值，改键必先重校准是既有红线）。
  * 本模块只补评测侧缺的三件事：

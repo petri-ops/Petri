@@ -22,7 +22,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
-const schema = require(path.join(ROOT, 'core/packages/shared-config/config-schema.js'));
+const schema = require(path.join(ROOT, 'host/packages/shared-config/config-schema.js'));
 
 const SETTINGS_TYPES = 'frontend/src/components/desktop/DesktopSettingsPanel/types.ts';
 
@@ -98,7 +98,7 @@ test('配置注册表冻结：21 族 / 124 键（BLOCK-210 data-retention；BLOC
 });
 
 test('导出/导入的族集合 == 注册表族集合（漏族/未注册族都算红）', () => {
-  const { CONFIG_TRANSFER_FAMILIES } = require(path.join(ROOT, 'core/petri-server/helpers/config-transfer.js'));
+  const { CONFIG_TRANSFER_FAMILIES } = require(path.join(ROOT, 'host/server/helpers/config-transfer.js'));
   assert.deepEqual(
     [...CONFIG_TRANSFER_FAMILIES].sort(),
     Object.keys(schema.CONFIG_FAMILIES).sort(),
@@ -106,7 +106,7 @@ test('导出/导入的族集合 == 注册表族集合（漏族/未注册族都�
 });
 
 test('导出永不包含凭据字段（D-2 静态面：schema 与 transfer 源码都不出现 key 明文出口）', () => {
-  const src = read('core/petri-server/helpers/config-transfer.js');
+  const src = read('host/server/helpers/config-transfer.js');
   for (const forbidden of ['apiKey', 'credential', 'secret']) {
     assert.ok(!new RegExp(`${forbidden}\\s*:`).test(src), `config-transfer 不得构造 ${forbidden} 字段`);
   }

@@ -14,7 +14,7 @@ const CHANNELS = require('./channels');
 //   git:working-tree-revert      → git-adapter.revertPaths
 //   agent:task-done              → main→renderer 通知（webContents.send）
 //
-// 路径入参统一走 core/shared-backend/git-adapter.js 的 assertSafePathspecs。
+// 路径入参统一走 host/shared-backend/git-adapter.js 的 assertSafePathspecs。
 // ============================================================
 
 const path = require('path');
@@ -37,7 +37,7 @@ const { classifyReviewStageSurface } = require('./working-tree-review/review-sta
 // BLOCK-176 CP-17 — 工作树 checkpoint 安全网（shared-backend 共享层；R5 放行面）。
 const { createCheckpoint, rollbackToCheckpoint } = require(resolveCore('shared-backend/workspace-checkpoint'));
 
-// BLOCK-125：拒绝清单根目录解析——与 core/petri-server/helpers/system-prompt.js
+// BLOCK-125：拒绝清单根目录解析——与 host/server/helpers/system-prompt.js
 // resolveWorkingTreeRejectRoot 同优先级（LOCAL_DATA_DIR 优先 / USER_DATA_DIR 回退），
 // 两侧口径由 test/reject-loop-root.test.mjs 源码扫描守卫钉住（本文件受 quality:arch
 // R5 限制不能 require core helper，故内联同逻辑；改解析规则必须两侧同批改）。

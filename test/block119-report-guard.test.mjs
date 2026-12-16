@@ -19,7 +19,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const require = createRequire(import.meta.url);
 
-const reportGuard = require(path.join(root, 'core', 'petri-server', 'helpers', 'agent', 'report-guard.js'));
+const reportGuard = require(path.join(root, 'host', 'server', 'helpers', 'agent', 'report-guard.js'));
 
 const NO_SLEEP = async () => {};
 const API_KEY_OVERRIDE = { apiKey: 'test-key-do-not-call-real-api' };

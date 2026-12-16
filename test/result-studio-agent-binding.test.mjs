@@ -13,7 +13,7 @@ const require = createRequire(import.meta.url);
   const pth = require('node:path');
   const urlx = require('node:url');
   const hereDir = pth.dirname(urlx.fileURLToPath(import.meta.url));
-  const Database = require(pth.resolve(hereDir, '..', 'core', 'petri-server', 'node_modules', 'better-sqlite3'));
+  const Database = require(pth.resolve(hereDir, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
   const tempDbDir = fsx.mkdtempSync(pth.join(osx.tmpdir(), 'petri-sweep-db-'));
   const boot = new Database(pth.join(tempDbDir, 'petri.db'));
   const migrationsDir = pth.resolve(hereDir, '..', 'src', 'migrations');
@@ -29,8 +29,8 @@ const {
   createResultEditProgressRecorder,
   finalizeResultEditProgress,
   projectResultStudioToolContext,
-} = require('../core/petri-server/packs/result-studio/result-context-binding');
-const { createAgentToolInterceptor } = require('../core/petri-server/agent-tools/agent-tool-interceptor');
+} = require('../host/server/packs/result-studio/result-context-binding');
+const { createAgentToolInterceptor } = require('../host/server/agent-tools/agent-tool-interceptor');
 
 const TOKEN = 'f'.repeat(64);
 
@@ -236,11 +236,11 @@ test('P4R-3 wires the context/progress helpers into the durable task production 
   // loop-orchestrator 承载进度记录/完成守卫/终态收尾。
   // BLOCK-109-CORE-ARCH P1 — legacy SSE 路径（chat.js 内的 guard 接线）已物理退役，
   // 原 chat.js 断言段随之删除；durable 路径即唯一生产路径。
-  const runnerText = source('core/petri-server/agent-runner.js');
+  const runnerText = source('host/server/agent-runner.js');
   assert.match(runnerText, /\.\.\.projectResultStudioToolContext\(context\)/);
   assert.match(runnerText, /providerFailureReason/);
 
-  const orchestratorText = source('core/petri-server/loop-orchestrator.js');
+  const orchestratorText = source('host/server/loop-orchestrator.js');
   for (const pattern of [
     /createResultEditProgressRecorder\(\)/,
     /providerFailureReason/,
@@ -253,5 +253,5 @@ test('P4R-3 wires the context/progress helpers into the durable task production 
   ]) {
     assert.match(orchestratorText, pattern);
   }
-  assert.match(source('core/petri-server/packs/result-studio/result-context-binding.js'), /已完成的阶段结论已保留/);
+  assert.match(source('host/server/packs/result-studio/result-context-binding.js'), /已完成的阶段结论已保留/);
 });

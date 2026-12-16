@@ -16,7 +16,7 @@ const require = createRequire(import.meta.url);
   const pth = require('node:path');
   const urlx = require('node:url');
   const hereDir = pth.dirname(urlx.fileURLToPath(import.meta.url));
-  const Database = require(pth.resolve(hereDir, '..', 'core', 'petri-server', 'node_modules', 'better-sqlite3'));
+  const Database = require(pth.resolve(hereDir, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
   const tempDbDir = fsx.mkdtempSync(pth.join(osx.tmpdir(), 'petri-sweep-db-'));
   const boot = new Database(pth.join(tempDbDir, 'petri.db'));
   const migrationsDir = pth.resolve(hereDir, '..', 'src', 'migrations');
@@ -27,7 +27,7 @@ const require = createRequire(import.meta.url);
   process.env.PETRI_DB_PATH = pth.join(tempDbDir, 'petri.db');
   process.on('exit', () => { try { fsx.rmSync(tempDbDir, { recursive: true, force: true }); } catch {} });
 }
-const { createResultChangeSetTools } = require('../core/petri-server/packs/result-studio/result-edit-tools');
+const { createResultChangeSetTools } = require('../host/server/packs/result-studio/result-edit-tools');
 
 test('Result Edit executeJob forwards the trusted tool context conversation', async (context) => {
   const root = mkdtempSync(join(tmpdir(), 'petri-execution-conversation-'));

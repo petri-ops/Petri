@@ -40,8 +40,8 @@ test.before(async () => {
   const { runMigrations } = require(resolve('src/migration-runner.js'));
   // W5-05 起含 await 点（迁移前备份）——必须 await 完成态再 require db
   await runMigrations(dbPath, resolve('src/migrations'));
-  const dbMod = require(resolve('core/petri-server/db'));
-  require(resolve('core/petri-server/helpers/conversations'));
+  const dbMod = require(resolve('host/server/db'));
+  require(resolve('host/server/helpers/conversations'));
   sqlite = dbMod.getDatabase();
   const now = new Date().toISOString();
   sqlite.prepare('INSERT INTO copilot_conversations(id, user_id, title, status, created_at, updated_at) VALUES (?,?,?,?,?,?)')
@@ -54,7 +54,7 @@ test.before(async () => {
   });
   tx();
   const express = require('express');
-  const mount = require(resolve('core/petri-server/routes/ai-conversations.js'));
+  const mount = require(resolve('host/server/routes/ai-conversations.js'));
   const app = express();
   app.use((req, _res, next) => { req.user = { id: USER_ID }; next(); });
   mount(app);
@@ -83,7 +83,7 @@ test('L-31 红→绿：分页行为基线逐字对齐（K2 同族——windowOff
 });
 
 test('L-31 红→绿：独立 COUNT 退役（窗口列在页查询内算偏移——COUNT(*) 调用数 1→0，蓝图验收口径）', () => {
-  const routeSrc = fs.readFileSync(resolve('core/petri-server/routes/ai-conversations.js'), 'utf8');
+  const routeSrc = fs.readFileSync(resolve('host/server/routes/ai-conversations.js'), 'utf8');
   assert.doesNotMatch(routeSrc, /COUNT\(\*\) AS c FROM copilot_messages WHERE conversation_id=\?\s*AND rowid < \?/, 'rowid 版独立 COUNT 已退役');
   assert.match(routeSrc, /COUNT\(\*\) OVER \(PARTITION BY conversation_id ORDER BY rowid/, '窗口列在档（rowid 语义保持=fork 同 ts 安全）');
   const plan = sqlite.prepare("EXPLAIN QUERY PLAN SELECT id, rowid AS _rid, COUNT(*) OVER (PARTITION BY conversation_id ORDER BY rowid ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS _offset1 FROM copilot_messages WHERE conversation_id=? ORDER BY rowid DESC LIMIT ?").all(CONV, 20);
@@ -93,7 +93,7 @@ test('L-31 红→绿：独立 COUNT 退役（窗口列在页查询内算偏移�
 
 
 test('L-31 红→绿：export 走分块组装（无全量 .all 无界装载）', () => {
-  const src = fs.readFileSync(resolve('core/petri-server/routes/ai-conversations.js'), 'utf8');
+  const src = fs.readFileSync(resolve('host/server/routes/ai-conversations.js'), 'utf8');
   const exportBlock = src.slice(src.indexOf('export.md'));
   assert.doesNotMatch(exportBlock, /\.all\(req\.params\.id\)\s*;[\s\S]*?composeConversationMarkdown\(\{[\s\S]*?messages:\s*rows/, '全量 .all 装载已退役');
   assert.match(exportBlock, /chunk|CHUNK/i, '分块组装在档');

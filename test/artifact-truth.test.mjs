@@ -20,8 +20,8 @@ const {
 } = req(resolve(
   __dirname,
   '..',
-  'core',
-  'petri-server',
+  'host',
+  'server',
   'helpers',
   'artifact-truth.js',
 ));
@@ -68,16 +68,16 @@ test('artifact response type hints produce valid HTTP MIME headers', async (cont
 const { _test: metadataTest, reconcileToolJobArtifacts } = req(resolve(
   __dirname,
   '..',
-  'core',
-  'petri-server',
+  'host',
+  'server',
   'routes',
   'tools-metadata.js',
 ));
 const { _test: executorTest } = req(resolve(
   __dirname,
   '..',
-  'core',
-  'petri-server',
+  'host',
+  'server',
   'helpers',
   'tools-executor.js',
 ));

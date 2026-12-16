@@ -69,11 +69,11 @@ test('PKG-1 脚本在场、语法通过、帮助入口可用且无发布动作',
     assert.ok(`${run.stdout}${run.stderr}`.includes('用法'));
   }
   const smoke = read('scripts/pkg1-packaged-smoke.mjs');
-  for (const needle of ['Resources/core/packages', 'protocolClientSmoke', 'releaseNotesPresent', 'manifestSha512Matched', 'hdiutil', 'x64', '未签名']) {
+  for (const needle of ['Resources/host/packages', 'protocolClientSmoke', 'releaseNotesPresent', 'manifestSha512Matched', 'hdiutil', 'x64', '未签名']) {
     assert.ok(smoke.includes(needle) || read('scripts/pkg1-packaged-runtime-smoke.cjs').includes(needle), `packaged smoke 缺 ${needle}`);
   }
   const runtime = read('scripts/pkg1-packaged-runtime-smoke.cjs');
-  for (const needle of ['core/packages/kernel/index.js', 'core/packages/host-protocol/index.js', 'core/packages/host-sdk/index.js', 'createHostProtocolClient', 'createKernelServer', 'ELECTRON_RUN_AS_NODE']) {
+  for (const needle of ['host/packages/kernel/index.js', 'host/packages/host-protocol/index.js', 'host/packages/host-sdk/index.js', 'createHostProtocolClient', 'createKernelServer', 'ELECTRON_RUN_AS_NODE']) {
     assert.ok(runtime.includes(needle), `runtime smoke 缺 ${needle}`);
   }
   const installer = read('scripts/pkg1-win-installer-smoke.mjs');

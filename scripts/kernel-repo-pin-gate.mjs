@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * gate:kernel-repo — 校验 Petri 对本地独立内核仓 petri-kernel 的 pin 与单源挂载。
- * 约束：不建远端、不发布；本地 Git 版本控制；core/packages 为指向 petri-kernel/packages 的符号链接。
+ * 约束：不建远端、不发布；本地 Git 版本控制；host/packages 为指向 petri-kernel/packages 的符号链接。
  * 校验项：pin 文件 schema、petri-kernel HEAD == pin.commit 且工作区干净、符号链接指向正确、
  * 12 包版本与 pin 一致、protocol v1 schema SHA / protocol freeze / host-sdk freeze SHA 一致。
  */
@@ -38,17 +38,17 @@ if (pin) {
     } catch (error) {
       fail('读取 petri-kernel git 状态失败: ' + (error && error.message ? error.message : String(error)));
     }
-    const linkPath = path.join(ROOT, pin.symlink || 'core/packages');
+    const linkPath = path.join(ROOT, pin.symlink || 'host/packages');
     try {
       const linkStat = fs.lstatSync(linkPath);
-      if (!linkStat.isSymbolicLink()) fail('core/packages 不是符号链接');
+      if (!linkStat.isSymbolicLink()) fail('host/packages 不是符号链接');
       else {
         const realLink = fs.realpathSync(linkPath);
         const realKernelPackages = fs.realpathSync(path.join(kernelDir, 'packages'));
-        if (realLink !== realKernelPackages) fail(`core/packages 指向 ${realLink}，期望 ${realKernelPackages}`);
+        if (realLink !== realKernelPackages) fail(`host/packages 指向 ${realLink}，期望 ${realKernelPackages}`);
       }
     } catch (error) {
-      fail('校验 core/packages 符号链接失败: ' + (error && error.message ? error.message : String(error)));
+      fail('校验 host/packages 符号链接失败: ' + (error && error.message ? error.message : String(error)));
     }
     const actualPackages = {};
     try {
@@ -89,5 +89,5 @@ if (failures.length) {
   for (const f of failures) console.error('  - ' + f);
   process.exitCode = 1;
 } else {
-  console.log(`[kernel-repo-pin] PASS（commit=${pin.commit.slice(0, 7)} · ${Object.keys(pin.packages).length} packages · core/packages -> ${pin.repo}/packages）`);
+  console.log(`[kernel-repo-pin] PASS（commit=${pin.commit.slice(0, 7)} · ${Object.keys(pin.packages).length} packages · host/packages -> ${pin.repo}/packages）`);
 }

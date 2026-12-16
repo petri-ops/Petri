@@ -44,7 +44,7 @@ const {
   validateLineageEntry,
   runToolJobs,
   listAgentWorkflowTemplates,
-} = require('../core/shared-backend/agent-workflow.js');
+} = require('../host/shared-backend/agent-workflow.js');
 
 // ---------------------------------------------------------------------------
 // Helpers

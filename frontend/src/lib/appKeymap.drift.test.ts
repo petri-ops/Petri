@@ -5,7 +5,7 @@
 import { describe, it, expect } from 'vitest';
 // CJS 单源语法/注册表，只在测试里跨语言对账（生产构建不引 CJS，故不为它手写 .d.ts）。
 // @ts-expect-error 无声明文件；vitest 走 CJS 互操作可用
-import * as rawSchema from '../../../core/packages/shared-config/config-schema.js';
+import * as rawSchema from '../../../host/packages/shared-config/config-schema.js';
 
 // 在测试边界显式收窄（不是绕过检查）：无 .d.ts 的 CJS 模块不这样收窄会整文件落在 error-typed 上
 interface RegistryEntry { key: string; family: string; path: string; domain?: { pattern?: string } }

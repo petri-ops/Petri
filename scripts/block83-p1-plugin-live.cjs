@@ -28,10 +28,10 @@ function assert(name, ok, detail) {
 }
 
 (async () => {
-  const registry = require(path.join(root, 'core/petri-server/mcp/registry.js'));
-  const hooks = require(path.join(root, 'core/shared-backend/task-confirmation-hooks.js'));
-  const sdk = require(path.join(root, 'core/shared-backend/result-studio-plugin-sdk.js'));
-  require(path.join(root, 'core/petri-server/plugin-loader.js'));
+  const registry = require(path.join(root, 'host/server/mcp/registry.js'));
+  const hooks = require(path.join(root, 'host/shared-backend/task-confirmation-hooks.js'));
+  const sdk = require(path.join(root, 'host/shared-backend/result-studio-plugin-sdk.js'));
+  require(path.join(root, 'host/server/plugin-loader.js'));
 
   const bioIds = fs.readdirSync(path.join(root, 'resources/built-in-plugins'))
     .filter((d) => fs.existsSync(path.join(root, 'resources/built-in-plugins', d, 'plugin.json')));

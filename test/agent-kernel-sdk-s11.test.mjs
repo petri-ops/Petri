@@ -49,14 +49,14 @@ test('S11 G-03：JDK 可用时 javac 编译 Java client 并通过 kernel-cli --p
   }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ksdk-s11-java-'));
   try {
-    const javaFile = path.join(ROOT, 'core/packages/kernel/sdk/clients/java/PetriKernelClient.java');
+    const javaFile = path.join(ROOT, 'host/packages/kernel/sdk/clients/java/PetriKernelClient.java');
     const compile = spawnSync(jdk.javac, ['-d', tmp, javaFile], { cwd: ROOT, encoding: 'utf8', timeout: 60000 });
     assert.equal(compile.status, 0, compile.stderr || compile.stdout);
     const store = path.join(tmp, 'store.json');
     const main = `import java.util.*;
 public class Main {
   public static void main(String[] args) throws Exception {
-    PetriKernelClient client = new PetriKernelClient("node", ${JSON.stringify(path.join(ROOT, 'core/packages/kernel-cli/cli.js'))}, Arrays.asList("--auto-approve", "--store", ${JSON.stringify(store)}));
+    PetriKernelClient client = new PetriKernelClient("node", ${JSON.stringify(path.join(ROOT, 'host/packages/kernel-cli/cli.js'))}, Arrays.asList("--auto-approve", "--store", ${JSON.stringify(store)}));
     System.out.println(client.describe());
     char q = '"';
     String taskJson = "{" + q + "id" + q + ":" + q + "java-s11" + q + "," + q + "goal" + q + ":" + q + "echo java s11" + q + "," + q + "tools" + q + ":[" + q + "echo" + q + "]," + q + "permissions" + q + ":[" + q + "read" + q + "," + q + "write" + q + "]}";
@@ -77,8 +77,8 @@ public class Main {
 });
 
 test('S11 G-09：protocol v1 仓内冻结基线（preview、不公告、breaking-only-major、schema 指纹锁定）', () => {
-  const freeze = readJson('core/packages/kernel/sdk/protocol.v1.freeze.json');
-  const kernel = require(path.join(ROOT, 'core/packages/kernel/index.js'));
+  const freeze = readJson('host/packages/kernel/sdk/protocol.v1.freeze.json');
+  const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
   const sdk = kernel.sdk;
   assert.equal(freeze.schemaVersion, 1);
   assert.equal(freeze.kind, 'kernel-sdk-protocol-v1-freeze');
@@ -92,18 +92,18 @@ test('S11 G-09：protocol v1 仓内冻结基线（preview、不公告、breaking
   assert.equal(freeze.breakingChangesPolicy, 'major-only');
   assert.equal(freeze.sdkVersionAtFreeze, sdk.SDK_VERSION);
   assert.match(sdk.SDK_VERSION, /^1\.0\.0-preview\.\d+$/);
-  const schema = fs.readFileSync(path.join(ROOT, 'core/packages/kernel/sdk/protocol.v1.schema.json'));
+  const schema = fs.readFileSync(path.join(ROOT, 'host/packages/kernel/sdk/protocol.v1.schema.json'));
   const sha = crypto.createHash('sha256').update(schema).digest('hex');
   assert.equal(freeze.schemaSha256, sha, 'protocol.v1.schema.json 变更必须显式重打仓内冻结基线');
   assert.equal(sdk.PROTOCOL_V1_FREEZE.status, 'in-repo-frozen-preview');
   assert.equal(sdk.PROTOCOL_V1_FREEZE.announced, false);
   assert.equal(sdk.PROTOCOL_V1_FREEZE.breakingChangesPolicy, 'major-only');
   assert.equal(sdk.DEPRECATION_POLICY.breakingRequiresMajor, true);
-  assert.match(read('core/packages/kernel/README.md'), /in-repo-frozen-preview/);
+  assert.match(read('host/packages/kernel/README.md'), /in-repo-frozen-preview/);
 });
 
 test('S11 G-10：参考 adapter 就绪且缺配置 fail-closed；端点未提供前不执行线上调用', () => {
-  const adapterPath = path.join(ROOT, 'core/packages/kernel-cli/adapters/openai-compatible.js');
+  const adapterPath = path.join(ROOT, 'host/packages/kernel-cli/adapters/openai-compatible.js');
   const { createOpenAICompatibleProvider } = require(adapterPath);
   assert.equal(typeof createOpenAICompatibleProvider, 'function');
   assert.throws(() => createOpenAICompatibleProvider({}), (err) => err.code === 'provider_config_missing');
@@ -112,7 +112,7 @@ test('S11 G-10：参考 adapter 就绪且缺配置 fail-closed；端点未提供
   delete env.KERNEL_CLI_BASE_URL;
   delete env.KERNEL_CLI_MODEL;
   const res = spawnSync(process.execPath, [
-    path.join(ROOT, 'core/packages/kernel-cli/cli.js'),
+    path.join(ROOT, 'host/packages/kernel-cli/cli.js'),
     '--provider', 'openai-compatible', '--goal', 'local-smoke-pending-endpoint', '--json',
   ], { cwd: ROOT, encoding: 'utf8', env, timeout: 30000 });
   assert.equal(res.status, 1);
@@ -120,7 +120,7 @@ test('S11 G-10：参考 adapter 就绪且缺配置 fail-closed；端点未提供
 });
 
 test('S11 G-04：确认不发布——包 private、无 publishConfig、package scripts 无对外发布命令', () => {
-  for (const dir of ['core/packages/kernel', 'core/packages/kernel-adapters', 'core/packages/kernel-cli', 'core/packages/kernel-sdk-ts']) {
+  for (const dir of ['host/packages/kernel', 'host/packages/kernel-adapters', 'host/packages/kernel-cli', 'host/packages/kernel-sdk-ts']) {
     const pkg = readJson(`${dir}/package.json`);
     assert.equal(pkg.private, true);
     assert.equal(pkg.publishConfig, undefined);

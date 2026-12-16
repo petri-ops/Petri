@@ -17,9 +17,9 @@ test('S8 trust-policy / tool-approval-policy adapter：注入 dataPaths，旧路
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ksdk-s8-policy-'));
   try {
     const fakeDataPaths = { dataFile: (name) => path.join(tmp, name), resolveDataDir: () => tmp };
-    const trustAdapter = require(path.join(ROOT, 'core/packages/kernel-adapters/approval/trust-policy.js'));
+    const trustAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/approval/trust-policy.js'));
     assert.equal(typeof trustAdapter.createTrustPolicy, 'function');
-    const trustText = read('core/packages/kernel-adapters/approval/trust-policy.js');
+    const trustText = read('host/packages/kernel-adapters/approval/trust-policy.js');
     assert.ok(!trustText.includes('shared-backend'));
     assert.ok(!trustText.includes("require('../../../packages/"));
     const trust = trustAdapter.createTrustPolicy({ dataPaths: fakeDataPaths });
@@ -31,14 +31,14 @@ test('S8 trust-policy / tool-approval-policy adapter：注入 dataPaths，旧路
     assert.equal(trust.levelForProject('unknown'), 'trusted');
     assert.equal(trust.applyTrustCeiling('full', 'untrusted'), 'read');
     assert.equal(trust.applyTrustCeiling('read', 'untrusted'), 'read');
-    const oldTrust = require(path.join(ROOT, 'core/petri-server/helpers/approval/trust-policy.js'));
-    assert.ok(read('core/petri-server/helpers/approval/trust-policy.js').includes('createTrustPolicy'));
+    const oldTrust = require(path.join(ROOT, 'host/server/helpers/approval/trust-policy.js'));
+    assert.ok(read('host/server/helpers/approval/trust-policy.js').includes('createTrustPolicy'));
     assert.equal(typeof oldTrust.readStore, 'function');
     assert.equal(typeof oldTrust.applyTrustCeiling, 'function');
 
-    const tapAdapter = require(path.join(ROOT, 'core/packages/kernel-adapters/approval/tool-approval-policy.js'));
+    const tapAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/approval/tool-approval-policy.js'));
     assert.equal(typeof tapAdapter.createToolApprovalPolicy, 'function');
-    const tapText = read('core/packages/kernel-adapters/approval/tool-approval-policy.js');
+    const tapText = read('host/packages/kernel-adapters/approval/tool-approval-policy.js');
     assert.ok(!tapText.includes('shared-backend'));
     assert.ok(!tapText.includes("require('../agent/"));
     const tap = tapAdapter.createToolApprovalPolicy({ dataPaths: fakeDataPaths });
@@ -48,10 +48,10 @@ test('S8 trust-policy / tool-approval-policy adapter：注入 dataPaths，旧路
     assert.equal(tap.modeFor('workspace_exec'), 'ask');
     assert.equal(tap.modeFor('generate.image'), 'deny');
     assert.equal(tap.modeFor('unknown_tool'), 'allow');
-    const oldTap = require(path.join(ROOT, 'core/petri-server/helpers/approval/tool-approval-policy.js'));
+    const oldTap = require(path.join(ROOT, 'host/server/helpers/approval/tool-approval-policy.js'));
     assert.equal(typeof oldTap.readStore, 'function');
     assert.equal(typeof oldTap.modeFor, 'function');
-    assert.ok(read('core/petri-server/helpers/approval/tool-approval-policy.js').includes('createToolApprovalPolicy'));
+    assert.ok(read('host/server/helpers/approval/tool-approval-policy.js').includes('createToolApprovalPolicy'));
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
@@ -68,7 +68,7 @@ test('S8 permissions / guest-permissions adapter：注入 dbMod + 游客权限�
       return null;
     },
   };
-  const guestAdapter = require(path.join(ROOT, 'core/packages/kernel-adapters/approval/guest-permissions.js'));
+  const guestAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/approval/guest-permissions.js'));
   assert.equal(typeof guestAdapter.createGuestPermissions, 'function');
   const guest = guestAdapter.createGuestPermissions({ dbMod: fakeDb });
   assert.equal(guest.canGuest('docs'), true);
@@ -77,11 +77,11 @@ test('S8 permissions / guest-permissions adapter：注入 dbMod + 游客权限�
   assert.equal(guest.canGuest('copilot'), true);
   guest.setGuestPermissions({});
   assert.equal(guest.canGuest('copilot'), false);
-  const guestText = read('core/packages/kernel-adapters/approval/guest-permissions.js');
+  const guestText = read('host/packages/kernel-adapters/approval/guest-permissions.js');
   assert.ok(!guestText.includes("require('../../db')"));
   assert.ok(!guestText.includes('shared-backend'));
 
-  const permAdapter = require(path.join(ROOT, 'core/packages/kernel-adapters/approval/permissions.js'));
+  const permAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/approval/permissions.js'));
   assert.equal(typeof permAdapter.createPermissions, 'function');
   const perms = permAdapter.createPermissions({ dbMod: fakeDb, getGuestPermissions: () => guest });
   assert.equal(typeof perms.effectivePermissions({ id: 'u-data', role: 'user', permissions: JSON.stringify({ data: true }) }).data, 'boolean');
@@ -95,18 +95,18 @@ test('S8 permissions / guest-permissions adapter：注入 dbMod + 游客权限�
   assert.equal(statusCode, 403);
   perms.moduleGate({ path: '/api/ai/chat', method: 'POST', user: { id: 'u-data', role: 'user' } }, res, () => { nextCalled += 1; });
   assert.equal(nextCalled, 1);
-  const permText = read('core/packages/kernel-adapters/approval/permissions.js');
+  const permText = read('host/packages/kernel-adapters/approval/permissions.js');
   assert.ok(!permText.includes("require('../../db')"));
   assert.ok(!permText.includes("require('./guest-permissions')"));
   assert.ok(permText.includes('tools_only'));
-  assert.ok(read('core/petri-server/helpers/approval/permissions.js').includes('createPermissions'));
-  assert.ok(read('core/petri-server/helpers/approval/guest-permissions.js').includes('createGuestPermissions'));
+  assert.ok(read('host/server/helpers/approval/permissions.js').includes('createPermissions'));
+  assert.ok(read('host/server/helpers/approval/guest-permissions.js').includes('createGuestPermissions'));
 });
 
 test('S8 incident-log adapter：注入 db/normalize/logError/env，失败计数与 DEBUG 留痕保持', () => {
-  const adapter = require(path.join(ROOT, 'core/packages/kernel-adapters/observability/incident-log.js'));
+  const adapter = require(path.join(ROOT, 'host/packages/kernel-adapters/observability/incident-log.js'));
   assert.equal(typeof adapter.createIncidentLog, 'function');
-  const text = read('core/packages/kernel-adapters/observability/incident-log.js');
+  const text = read('host/packages/kernel-adapters/observability/incident-log.js');
   assert.ok(!text.includes("require('../../../shared-backend"));
   assert.ok(!text.includes('process.env'));
   const captured = [];
@@ -134,16 +134,16 @@ test('S8 incident-log adapter：注入 db/normalize/logError/env，失败计数�
   assert.equal(logged, 1);
   log._resetIncidentStats();
   assert.equal(log.incidentWriteStats().failures, 0);
-  const old = require(path.join(ROOT, 'core/petri-server/helpers/observability/incident-log.js'));
+  const old = require(path.join(ROOT, 'host/server/helpers/observability/incident-log.js'));
   assert.equal(typeof old.recordIncident, 'function');
   assert.equal(typeof old._setIncidentDb, 'function');
-  assert.ok(read('core/petri-server/helpers/observability/incident-log.js').includes('createIncidentLog'));
+  assert.ok(read('host/server/helpers/observability/incident-log.js').includes('createIncidentLog'));
 });
 
 test('S8 preflight adapter：注入 script-host-languages + lifecycle，旧 binder 常量/行为一致', () => {
-  const adapter = require(path.join(ROOT, 'core/packages/kernel-adapters/tools/preflight.js'));
+  const adapter = require(path.join(ROOT, 'host/packages/kernel-adapters/tools/preflight.js'));
   assert.equal(typeof adapter.createPreflight, 'function');
-  const text = read('core/packages/kernel-adapters/tools/preflight.js');
+  const text = read('host/packages/kernel-adapters/tools/preflight.js');
   assert.ok(!text.includes('shared-backend'));
   assert.ok(!text.includes('process-lifecycle'));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ksdk-s8-preflight-'));
@@ -167,8 +167,8 @@ test('S8 preflight adapter：注入 script-host-languages + lifecycle，旧 bind
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
-  const old = require(path.join(ROOT, 'core/petri-server/helpers/tools-executor/preflight.js'));
+  const old = require(path.join(ROOT, 'host/server/helpers/tools-executor/preflight.js'));
   assert.equal(typeof old.evaluateRuntimePreflight, 'function');
   assert.equal(typeof old.ZOMBIE_TIMEOUT_MS, 'number');
-  assert.ok(read('core/petri-server/helpers/tools-executor/preflight.js').includes('createPreflight'));
+  assert.ok(read('host/server/helpers/tools-executor/preflight.js').includes('createPreflight'));
 });

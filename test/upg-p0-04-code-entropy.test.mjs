@@ -24,8 +24,8 @@ const countLines = (rel) => { const a = read(rel).split('\n'); if (a.length && a
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 
 test('工具契约：124 工具逐条分层/pack 标注，删除候选仅证据未代删', () => {
-  const { TOOL_DEFS } = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs.js'));
-  const tiers = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-surface-tiers.js'));
+  const { TOOL_DEFS } = require(path.join(ROOT, 'host/server/agent-tools/tool-defs.js'));
+  const tiers = require(path.join(ROOT, 'host/server/agent-tools/tool-surface-tiers.js'));
   assert.equal(TOOL_DEFS.length, 124, '本包不删工具，124 契约数保持');
   const names = TOOL_DEFS.map((t) => t.function.name);
   assert.equal(new Set(names).size, 124);
@@ -61,7 +61,7 @@ test('依赖过时：只读评估清单在册、未升级（60 行 / 26 同 majo
 });
 
 test('helpers 域化：顶层 ≤60、基线一致、std 单源（isPlainObject/atomic-file）', () => {
-  const dir = path.join(ROOT, 'core/petri-server/helpers');
+  const dir = path.join(ROOT, 'host/server/helpers');
   const top = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && /\.(js|mjs|cjs)$/.test(e.name)).map((e) => e.name).sort();
   const baseline = readJson('test/helpers-placement-baseline.json');
   assert.ok(top.length <= 60, `helpers 顶层 ${top.length} > 60`);
@@ -79,20 +79,20 @@ test('helpers 域化：顶层 ≤60、基线一致、std 单源（isPlainObject/
       if (/^(function isPlainObject\b|const isPlainObject\s*=|let isPlainObject\s*=)/m.test(fs.readFileSync(p, 'utf8'))) localDefs.push(path.relative(ROOT, p));
     }
   };
-  walk(path.join(ROOT, 'core/petri-server/helpers'));
-  walk(path.join(ROOT, 'core/shared-backend'));
+  walk(path.join(ROOT, 'host/server/helpers'));
+  walk(path.join(ROOT, 'host/shared-backend'));
   assert.deepEqual(localDefs, [], `存在 isPlainObject 本地定义：${localDefs.join(', ')}`);
-  assert.ok(exists('core/packages/std/is-plain-object.js'));
-  assert.ok(exists('core/packages/std/atomic-file.js'));
-  assert.match(read('core/shared-backend/atomic-file.js'), /packages\/std\/atomic-file|require\(['"][^'"]*std\/atomic-file/);
+  assert.ok(exists('host/packages/std/is-plain-object.js'));
+  assert.ok(exists('host/packages/std/atomic-file.js'));
+  assert.match(read('host/shared-backend/atomic-file.js'), /packages\/std\/atomic-file|require\(['"][^'"]*std\/atomic-file/);
   const atomicUsers = [
-    'core/petri-server/helpers/model3d/model3d-assets.js',
-    'core/petri-server/helpers/model3d/model3d-scene-store.js',
-    'core/petri-server/helpers/git/worktree-contract.js',
-    'core/petri-server/helpers/user-prefs.js',
-    'core/petri-server/helpers/model/files-registry.js',
-    'core/petri-server/helpers/automation/workflow-journal.js',
-    'core/petri-server/helpers/credential-store.js',
+    'host/server/helpers/model3d/model3d-assets.js',
+    'host/server/helpers/model3d/model3d-scene-store.js',
+    'host/server/helpers/git/worktree-contract.js',
+    'host/server/helpers/user-prefs.js',
+    'host/server/helpers/model/files-registry.js',
+    'host/server/helpers/automation/workflow-journal.js',
+    'host/server/helpers/credential-store.js',
   ];
   for (const f of atomicUsers) {
     if (!exists(f)) continue;
@@ -104,9 +104,9 @@ test('巨型文件：Top 5 主文件 ≤1,000 行、拆分模块 ≤700 行、CS
   const origins = {
     'frontend/src/pages/project-workspace.module.css': 1000,
     'frontend/src/components/copilot/simple-chat.css': 1000,
-    'core/petri-server/helpers/tools-executor.js': 1000,
+    'host/server/helpers/tools-executor.js': 1000,
     'frontend/src/components/copilot/SimpleChat.tsx': 1000,
-    'core/petri-server/loop-orchestrator.js': 1000,
+    'host/server/loop-orchestrator.js': 1000,
   };
   for (const [rel, max] of Object.entries(origins)) {
     const n = countLines(rel);
@@ -134,8 +134,8 @@ test('巨型文件：Top 5 主文件 ≤1,000 行、拆分模块 ≤700 行、CS
   }
   // 其余新拆分模块 ≤700
   const splitDirs = [
-    'core/petri-server/helpers/tools-executor',
-    'core/petri-server/helpers/loop-orchestrator',
+    'host/server/helpers/tools-executor',
+    'host/server/helpers/loop-orchestrator',
     'frontend/src/components/copilot/SimpleChat',
   ];
   for (const d of splitDirs) {

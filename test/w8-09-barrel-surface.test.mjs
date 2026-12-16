@@ -11,7 +11,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BARREL = path.join(ROOT, 'core/shared-backend/index.js');
+const BARREL = path.join(ROOT, 'host/shared-backend/index.js');
 
 test('W8-09 barrel 仍导出 configure（两个消费者的唯一用途）', () => {
   const mod = require(BARREL);

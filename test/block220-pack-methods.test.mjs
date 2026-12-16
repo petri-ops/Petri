@@ -20,7 +20,7 @@ const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'block220-methods-'));
 process.env.PETRI_LOCAL_DATA_DIR = TMP;
 
 const require = createRequire(import.meta.url);
-const packMethods = require('../core/petri-server/helpers/pack/pack-methods.js');
+const packMethods = require('../host/server/helpers/pack/pack-methods.js');
 
 function writePack(packId, { enabled = true, citations, toolLabels, packJson, extraFiles = {} } = {}) {
   const packRoot = path.join(TMP, 'packs', packId);
@@ -208,7 +208,7 @@ test('BLOCK-220 未声明 provides.methods 的包被跳过', () => {
 
 test('BLOCK-220 _scriptHeader 无 pack → 只写类型名（不伪造工具标签）', () => {
   reset();
-  const { _scriptHeader } = require('../core/petri-server/helpers/methods-export.js');
+  const { _scriptHeader } = require('../host/server/helpers/methods-export.js');
   const header = _scriptHeader({
     analysis: { type: 'deg', name: 'DEG 分析', params: { group1: 'A' } },
     dataset: { name: 'demo', n_cells: 100, n_genes: 2000 },
@@ -227,7 +227,7 @@ test('BLOCK-220 _scriptHeader 有 pack → 写 pack 提供的工具标签', () =
     toolLabels: JSON.stringify({ deg: 'FindMarkers (Wilcoxon)' }),
   });
   writeInstalled([pack]);
-  const { _scriptHeader } = require('../core/petri-server/helpers/methods-export.js');
+  const { _scriptHeader } = require('../host/server/helpers/methods-export.js');
   const header = _scriptHeader({
     analysis: { type: 'deg', params: {} },
     dataset: null,
@@ -241,7 +241,7 @@ test('BLOCK-220 _scriptHeader 有 pack → 写 pack 提供的工具标签', () =
 
 test('BLOCK-220 核心不再内联 methods 引用表（单源检查）', () => {
   const source = fs.readFileSync(
-    path.join(process.cwd(), 'core', 'petri-server', 'helpers', 'methods-export.js'),
+    path.join(process.cwd(), 'host', 'server', 'helpers', 'methods-export.js'),
     'utf8',
   );
   assert.equal(source.includes('_METHODS_CITATIONS'), false);

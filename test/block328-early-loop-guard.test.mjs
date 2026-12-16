@@ -31,7 +31,7 @@ function freePort() {
 }
 
 test('BLOCK-328 防线①：early-loop-guard 阈值/告警/测试注入语义', () => {
-  const guard = require(resolve(root, 'core/petri-server/helpers/runtime/early-loop-guard.js'));
+  const guard = require(resolve(root, 'host/server/helpers/runtime/early-loop-guard.js'));
   // 干净模块：几乎瞬时 → 不告警
   const quiet = guard.reportLoadBlock({ thresholdMs: 60_000, warn: () => { throw new Error('should not warn'); } });
   assert.equal(quiet.blocked, false);
@@ -46,7 +46,7 @@ test('BLOCK-328 防线①：early-loop-guard 阈值/告警/测试注入语义', 
 });
 
 test('BLOCK-328 防线①：server.js 源码契约（守卫先于 db require，报告随后）', () => {
-  const source = fs.readFileSync(resolve(root, 'core/petri-server/server-main.js'), 'utf8');
+  const source = fs.readFileSync(resolve(root, 'host/server/server-main.js'), 'utf8');
   const codeLines = source.split('\n').map((l, i) => ({ l, i })).filter(({ l }) => !l.trim().startsWith('//'));
   const guardFirst = codeLines.find(({ l }) => l.includes("require('./helpers/runtime/early-loop-guard')"))?.i ?? -1;
   const dbRequire = codeLines.find(({ l }) => l.includes("require('./db')"))?.i ?? -1;
@@ -66,8 +66,8 @@ test('BLOCK-328 防线②：SQLITE_BUSY 按退避表重试（单元：注入失�
   { const Database = require('better-sqlite3'); const b = new Database(dbp); const md = path.join(root, 'src', 'migrations'); for (const f of fs.readdirSync(md).filter((x) => x.endsWith('.sql')).sort()) b.exec(fs.readFileSync(path.join(md, f), 'utf8')); b.close(); }
   process.env.PETRI_DB_PATH = dbp;
   process.env.PETRI_LOCAL_DATA_DIR = path.join(tmp, 'data');
-  require(resolve(root, 'core/petri-server/db.js'));
-  const schema = require(resolve(root, 'core/petri-server/db/schema.js'));
+  require(resolve(root, 'host/server/db.js'));
+  const schema = require(resolve(root, 'host/server/db/schema.js'));
   assert.deepEqual([...schema.BUSY_RETRY_DELAYS_MS], [2000, 5000]);
   assert.equal(typeof schema.initSchemaWithBusyRetry, 'function');
 });
@@ -94,7 +94,7 @@ test('BLOCK-328 防线②：真进程持写锁 2.5s 启动——busy_timeout 吸
   setTimeout(() => { try { locker.exec('COMMIT'); locker.close(); } catch { /* already closed */ } }, 2500);
 
   const port = await freePort();
-  const child = spawn(process.execPath, [path.join(root, 'core', 'petri-server', 'server.js')], {
+  const child = spawn(process.execPath, [path.join(root, 'host', 'server', 'server.js')], {
     env: { ...process.env, PETRI_DB_PATH: dbPath, PETRI_LOCAL_DATA_DIR: dataDir, R_SERVER_PORT: String(port) },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -117,6 +117,6 @@ test('BLOCK-328 防线②：真进程持写锁 2.5s 启动——busy_timeout 吸
 });
 
 test('BLOCK-328 防线②：connection.js 走 retry 包装（源码契约）', () => {
-  const source = fs.readFileSync(resolve(root, 'core/petri-server/db/connection.js'), 'utf8');
+  const source = fs.readFileSync(resolve(root, 'host/server/db/connection.js'), 'utf8');
   assert.ok(source.includes('initSchemaWithBusyRetry(db)'), 'connection.js 应调用带重试的包装');
 });

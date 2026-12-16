@@ -30,7 +30,7 @@ test('S2-§8.7 SIGTERM → checkpoint+close → exit 0（真实进程回归）',
   const childScript = [
     // .cjs 内 require 已内建——不得重复声明（ERR_REQUIRE_ESM 假象的实因）
     `require('better-sqlite3');`,
-    `const conn = require(${JSON.stringify(path.join(ROOT, 'core/petri-server/db/connection.js'))});`,
+    `const conn = require(${JSON.stringify(path.join(ROOT, 'host/server/db/connection.js'))});`,
     `conn.db.prepare("CREATE TABLE IF NOT EXISTS probe(id INTEGER PRIMARY KEY, v TEXT)").run();`,
     `conn.db.prepare("INSERT INTO probe(v) VALUES ('wal-pending')").run();`,
     `console.log('READY');`,

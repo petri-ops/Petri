@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * scripts/host-sdk-boundary-check.mjs — Host SDK 边界门禁（H1/H2/H3/H4）。
- * 扫描 core/packages/host-protocol、host-run-state、host-policy、host-tools、host-runtime、host-sdk（含第二宿主示例）：
+ * 扫描 host/packages/host-protocol、host-run-state、host-policy、host-tools、host-runtime、host-sdk（含第二宿主示例）：
  * - 仅允许 Node 内置、包内相对 require、std，以及明确白名单的共享纯原语
  *   （host-protocol -> kernel-sdk-ts/protocol.js；host-policy/host-tools/host-runtime -> kernel/lib/{canonical-json,redaction}.js）；
  * - 禁止 @petri/kernel 运行时 / petri-server / shared-backend / express / electron / DB / PETRI_* env；
@@ -14,38 +14,38 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOST_PACKAGES = [
   {
-    rel: 'core/packages/host-protocol',
-    allowedFiles: ['core/packages/kernel-sdk-ts/protocol.js'],
+    rel: 'host/packages/host-protocol',
+    allowedFiles: ['host/packages/kernel-sdk-ts/protocol.js'],
     allowProcessEnv: [],
   },
   {
-    rel: 'core/packages/host-run-state',
+    rel: 'host/packages/host-run-state',
     allowedFiles: [],
     allowProcessEnv: [],
   },
   {
-    rel: 'core/packages/host-policy',
-    allowedFiles: ['core/packages/kernel/lib/canonical-json.js', 'core/packages/kernel/lib/redaction.js'],
+    rel: 'host/packages/host-policy',
+    allowedFiles: ['host/packages/kernel/lib/canonical-json.js', 'host/packages/kernel/lib/redaction.js'],
     allowProcessEnv: [],
   },
   {
-    rel: 'core/packages/host-tools',
-    allowedFiles: ['core/packages/kernel/lib/canonical-json.js', 'core/packages/kernel/lib/redaction.js'],
-    allowProcessEnv: ['core/packages/host-tools/lib/node-adapters.js'],
+    rel: 'host/packages/host-tools',
+    allowedFiles: ['host/packages/kernel/lib/canonical-json.js', 'host/packages/kernel/lib/redaction.js'],
+    allowProcessEnv: ['host/packages/host-tools/lib/node-adapters.js'],
   },
   {
-    rel: 'core/packages/host-runtime',
-    allowedFiles: ['core/packages/kernel/lib/canonical-json.js', 'core/packages/kernel/lib/redaction.js'],
+    rel: 'host/packages/host-runtime',
+    allowedFiles: ['host/packages/kernel/lib/canonical-json.js', 'host/packages/kernel/lib/redaction.js'],
     allowProcessEnv: [],
   },
   {
-    rel: 'core/packages/host-sdk',
+    rel: 'host/packages/host-sdk',
     allowedFiles: [
-      'core/packages/host-protocol/index.js',
-      'core/packages/host-tools/index.js',
-      'core/packages/host-policy/index.js',
-      'core/packages/host-runtime/index.js',
-      'core/packages/host-run-state/index.js',
+      'host/packages/host-protocol/index.js',
+      'host/packages/host-tools/index.js',
+      'host/packages/host-policy/index.js',
+      'host/packages/host-runtime/index.js',
+      'host/packages/host-run-state/index.js',
     ],
     allowProcessEnv: [],
   },
@@ -95,7 +95,7 @@ function isInside(target, base) {
 export function scanHostSdkBoundary(rootDir = ROOT) {
   const violations = [];
   let filesScanned = 0;
-  const stdRoot = path.join(rootDir, 'core/packages/std');
+  const stdRoot = path.join(rootDir, 'host/packages/std');
   for (const pkg of HOST_PACKAGES) {
     const scanRoot = path.join(rootDir, pkg.rel);
     const allowedFiles = (pkg.allowedFiles || []).map((rel) => path.join(rootDir, rel));

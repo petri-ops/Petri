@@ -29,7 +29,7 @@ const {
   registerBuiltinToolNames,
   getBuiltinToolNames,
   __resetKernelRegistryForTest,
-} = requireFrom('core/petri-server/helpers/kernel-registry.js');
+} = requireFrom('host/server/helpers/kernel-registry.js');
 
 test('HK-86-1：register→get 往返，未注册时 fail-fast 抛错', () => {
   __resetKernelRegistryForTest();
@@ -64,9 +64,9 @@ test('HK-86-4（值岗）：真实模块已从 locator 取服务、不再反向 
   const fs = require('node:fs');
   // spawn-agent-tools / agent-fallback / resume 不再 require agent-runner
   for (const rel of [
-    'core/petri-server/agent-tools/spawn-agent-tools.js',
-    'core/petri-server/helpers/agent-fallback.js',
-    'core/petri-server/routes/ai-agent/resume.js',
+    'host/server/agent-tools/spawn-agent-tools.js',
+    'host/server/helpers/agent-fallback.js',
+    'host/server/routes/ai-agent/resume.js',
   ]) {
     const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     assert.equal(
@@ -76,18 +76,18 @@ test('HK-86-4（值岗）：真实模块已从 locator 取服务、不再反向 
     );
   }
   // automation-store 不再 require registry
-  const store = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/automation-store.js'), 'utf8');
+  const store = fs.readFileSync(path.join(ROOT, 'host/server/helpers/automation-store.js'), 'utf8');
   assert.equal(/require\((['"]).*agent-tools\/registry\1\)/.test(store), false,
     'automation-store 不得 require agent-tools/registry（改走 kernel-registry）');
   // tool-defs 不再 require registry（环 D 的反向边）
-  const toolDefs = fs.readFileSync(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs.js'), 'utf8');
+  const toolDefs = fs.readFileSync(path.join(ROOT, 'host/server/agent-tools/tool-defs.js'), 'utf8');
   assert.equal(/require\((['"]).*\.\/registry\1\)/.test(toolDefs), false,
     'tool-defs 不得 require ./registry（getToolDefs 改由 index 从 registry 转出）');
 });
 
 test('HK-86-5（值岗）：组合根已完成注册（真模块加载后 get 即命中）', () => {
   // 直接 require agent-runner（组合根）：应向 locator 注册 loop entry；registry 应注册内置名单
-  const runner = requireFrom('core/petri-server/agent-runner.js');
+  const runner = requireFrom('host/server/agent-runner.js');
   assert.equal(typeof getAgentLoopEntry(), 'function', 'agent-runner 加载后应注册 runAgentLoop');
   const names = getBuiltinToolNames();
   assert.ok(Array.isArray(names) && names.length > 100, `内置工具名单应已注册（实际 ${Array.isArray(names) ? names.length : '无'}）`);

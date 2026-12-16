@@ -17,7 +17,7 @@ const require = createRequire(import.meta.url);
 const {
   resolveToleranceEndpoints,
   buildGdtDimensionLines,
-} = require('../core/petri-server/helpers/model3d/model3d-dimensions.js');
+} = require('../host/server/helpers/model3d/model3d-dimensions.js');
 
 test('P4-05b ⑤：height 端点解析——box 无旋转 → 两端点 z 分量差=height', () => {
   const scene = { nodes: [{ id: 'base', type: 'box', dimensions: { width: 120, depth: 80, height: 30 }, transform: { position: [0, 0, 15], rotation: [0, 0, 0] } }] };

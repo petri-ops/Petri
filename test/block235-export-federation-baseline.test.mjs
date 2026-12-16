@@ -16,10 +16,10 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { composeConversationMarkdown } = require(path.join(ROOT, 'core/petri-server/helpers/ui/conversation-export.js'));
-const { writeArtifactManifest } = require(path.join(ROOT, 'core/shared-backend/artifact-manifest.js'));
-const { createDeliveryManifest } = require(path.join(ROOT, 'core/shared-backend/delivery-manifest.js'));
-const grants = require(path.join(ROOT, 'core/shared-backend/federation-grants.js'));
+const { composeConversationMarkdown } = require(path.join(ROOT, 'host/server/helpers/ui/conversation-export.js'));
+const { writeArtifactManifest } = require(path.join(ROOT, 'host/shared-backend/artifact-manifest.js'));
+const { createDeliveryManifest } = require(path.join(ROOT, 'host/shared-backend/delivery-manifest.js'));
+const grants = require(path.join(ROOT, 'host/shared-backend/federation-grants.js'));
 
 const tempDirs = [];
 after(() => {

@@ -16,7 +16,7 @@ import {
   createResumeEventFilter,
   buildGenerationCheckpoint,
   STALL_RESUME_LIMITS,
-} from '../core/packages/kernel/loop/loop-stall-resume.js';
+} from '../host/packages/kernel/loop/loop-stall-resume.js';
 
 describe('BLOCK-508 · HK-01 stall-resume 判据（含已出字痛点）', () => {
   const base = {
@@ -115,8 +115,8 @@ describe('BLOCK-508 · orchestrator 接线合同（结构断言）', () => {
   const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   // UPG-P0-04 拆分：stall-resume 接线段抽到 helpers/loop-orchestrator/provider-turn.js；
   // ④ 的既有终态判定仍留在 loop-orchestrator.js 主循环体——两处各扫其半，契约整体不变。
-  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/loop-orchestrator/provider-turn.js'), 'utf8');
-  const loopSrc = fs.readFileSync(path.join(ROOT, 'core/petri-server/loop-orchestrator.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'host/server/helpers/loop-orchestrator/provider-turn.js'), 'utf8');
+  const loopSrc = fs.readFileSync(path.join(ROOT, 'host/server/loop-orchestrator.js'), 'utf8');
 
   it('① 引入 508 纯函数模块并用于决策', () => {
     assert.match(src, /require\(['"](?:\.\.\/)+packages\/kernel\/loop\/loop-stall-resume\.js['"]\)/);

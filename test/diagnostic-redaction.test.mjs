@@ -14,17 +14,17 @@ test("diagnostic redaction resolves the packaged core resource path", () => {
   const resourcesPath = "/Applications/Petri.app/Contents/Resources";
   assert.equal(
     resolveDiagnosticRedactionModule({ isPackaged: true, resourcesPath }),
-    path.join(resourcesPath, "core", "shared-backend", "redaction.js"),
+    path.join(resourcesPath, "host", "shared-backend", "redaction.js"),
   );
   // Normalize separators so the trailing-suffix assertion is platform-independent.
   // dev 路径断言只锚 resolver 的真实承诺（src/diagnostic-redaction.js:12 =
-  // <repo>/core/shared-backend/redaction.js，由本测试文件位置等价推导），
+  // <repo>/host/shared-backend/redaction.js，由本测试文件位置等价推导），
   // 不锚检出目录名——历史字面量 `desktop/` 把仓库改名/换位（本仓 checkout=
   // petri-desktop-fresh）变成与环境耦合的确定性红，与本测试语义无关。
   const devPath = resolveDiagnosticRedactionModule({ isPackaged: false });
   assert.equal(
     devPath,
-    path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "core", "shared-backend", "redaction.js"),
+    path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "host", "shared-backend", "redaction.js"),
   );
 });
 
@@ -59,7 +59,7 @@ test("diagnostic redaction does not mistake task identifiers for provider keys",
 });
 
 // W7-06 — 脱敏扩面：驼峰复合键 / PEM / JWT / URL 口令。HK-01 红绿先行。
-const { redactSensitiveValue } = require("../core/shared-backend/redaction.js");
+const { redactSensitiveValue } = require("../host/shared-backend/redaction.js");
 
 test("W7-06 驼峰复合键名（对象键）脱敏", () => {
   const value = {

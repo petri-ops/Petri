@@ -69,14 +69,14 @@ before(async () => {
   const { runMigrations } = require(resolve('src/migration-runner.js'));
   await runMigrations(dbPath, resolve('src/migrations'));
   // helpers/conversations.js require 即建 copilot_* 表（同步侧）
-  require(resolve('core/petri-server/helpers/conversations'));
-  adb = require(resolve('core/petri-server/db')).getAsyncDatabase();
+  require(resolve('host/server/helpers/conversations'));
+  adb = require(resolve('host/server/db')).getAsyncDatabase();
 
   await seedMessages(CONV_BIG, TOTAL, false);
   await seedMessages(CONV_FORK, TOTAL, true);
 
   const express = require('express');
-  const mount = require(resolve('core/petri-server/routes/ai-conversations.js'));
+  const mount = require(resolve('host/server/routes/ai-conversations.js'));
   const app = express();
   app.use((req, _res, next) => { req.user = { id: USER_ID }; next(); });
   mount(app);

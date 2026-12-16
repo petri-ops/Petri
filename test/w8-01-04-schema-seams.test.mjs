@@ -22,11 +22,11 @@ test('W8-01 verify-schema 含 runtime-only DDL 门与冻结基线', () => {
 });
 
 test('W8-04 db.js / connection 暴露显式 DDL seam，加载期调用保留', () => {
-  const conn = read('core/petri-server/db/connection.js');
+  const conn = read('host/server/db/connection.js');
   assert.match(conn, /function initializeRuntimeSchema\(\)/);
   assert.match(conn, /initializeRuntimeSchema\(\);/);
   assert.match(conn, /module\.exports\.initializeRuntimeSchema/);
-  const db = read('core/petri-server/db.js');
+  const db = read('host/server/db.js');
   assert.match(db, /function ensureLegacySchemaSelfHeal\(\)/);
   assert.match(db, /ensureLegacySchemaSelfHeal\(\);/);
   assert.match(db, /initializeRuntimeSchema,/);
@@ -35,7 +35,7 @@ test('W8-04 db.js / connection 暴露显式 DDL seam，加载期调用保留', (
 
 // W8-05/06/13 — 结构 seam 与巨型文件 sha 门
 test('W8-05 agent-task-store 暴露 readModel 命名空间 seam', () => {
-  const src = read('core/petri-server/agent-task-store.js');
+  const src = read('host/server/agent-task-store.js');
   assert.match(src, /readModel: \{/);
   assert.match(src, /getAgentTaskTrajectoryStats,/);
   assert.match(src, /coalesceTaskDeltas,/);
@@ -43,8 +43,8 @@ test('W8-05 agent-task-store 暴露 readModel 命名空间 seam', () => {
 
 test('W8-06 tools-executor 五簇子模块在场且被消费', () => {
   // KERNEL-SDK-S9：实现迁入 kernel-adapters；宿主 binder 装配四簇，tool-result-misc 直连 kernel/lib 单源。
-  const binder = read('core/petri-server/helpers/tools-executor.js');
-  const adapter = read('core/packages/kernel-adapters/tools/tools-executor.js');
+  const binder = read('host/server/helpers/tools-executor.js');
+  const adapter = read('host/packages/kernel-adapters/tools/tools-executor.js');
   for (const m of ['job-provenance','active-job','result-files','preflight']) {
     assert.match(binder, new RegExp(`tools-executor/${m}`), `${m} 未被消费`);
   }

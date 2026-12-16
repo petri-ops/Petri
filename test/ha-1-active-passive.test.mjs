@@ -21,8 +21,8 @@ import {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SERVER_SCRIPT = path.join(ROOT, 'scripts/kernel-protocol-loopback-server.mjs');
-const SCHEMA_PATH = path.join(ROOT, 'core/packages/kernel/sdk/protocol.v1.schema.json');
-const FREEZE_PATH = path.join(ROOT, 'core/packages/kernel/sdk/protocol.v1.freeze.json');
+const SCHEMA_PATH = path.join(ROOT, 'host/packages/kernel/sdk/protocol.v1.schema.json');
+const FREEZE_PATH = path.join(ROOT, 'host/packages/kernel/sdk/protocol.v1.freeze.json');
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));

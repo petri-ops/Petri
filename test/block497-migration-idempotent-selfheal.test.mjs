@@ -2,7 +2,7 @@
  * BLOCK-497 MIGRATION-IDEMPOTENT — 自愈补列收窄版记账契约（HK-01 红绿先行）。
  *
  * 缺口（AUDIT-LOG 🟡 2026-11-17 实机案底；用户 2026-11-19 发令 A1 开工）：
- *   core/petri-server/helpers/git/project-worktree.js 的 ensureProjectWorktreeColumn 自愈补列
+ *   host/server/helpers/git/project-worktree.js 的 ensureProjectWorktreeColumn 自愈补列
  *   不记 schema_migrations；无头栈（dev-verify 直接 `node server.js`）先开同一 petri.db 补列后，
  *   桌面壳 src/migration-runner.js 在 boot 重放 021_project_worktree_of.sql（裸 ALTER TABLE）
  *   → duplicate column 拒启。
@@ -27,7 +27,7 @@ import test from 'node:test';
 
 const require = createRequire(import.meta.url);
 const Database = require('better-sqlite3');
-const { ensureProjectWorktreeColumn } = require('../core/petri-server/helpers/git/project-worktree.js');
+const { ensureProjectWorktreeColumn } = require('../host/server/helpers/git/project-worktree.js');
 const { runMigrations } = require('../src/migration-runner.js');
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

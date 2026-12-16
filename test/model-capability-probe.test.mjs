@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url);
 const {
   reasoningEvidenceFromResult,
   probeVerdictFromResult,
-} = require('../core/petri-server/helpers/model/model-capability-probe.js');
+} = require('../host/server/helpers/model/model-capability-probe.js');
 
 test('reasoningEvidenceFromResult — 从 OpenAI 兼容响应抽取思考证据', () => {
   const ev = reasoningEvidenceFromResult({

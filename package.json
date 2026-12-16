@@ -14,7 +14,7 @@
     "postinstall": "node scripts/install-core-deps.mjs",
     "dev": "node scripts/dev-electron.js",
     "dev:electron": "electron . --dev",
-    "prebuild": "node --check src/main.js && node --check src/preload.js && node --check src/plugin-manager.js && node --check core/petri-server/plugin-loader.js && node scripts/kernel-repo-pin-gate.mjs",
+    "prebuild": "node --check src/main.js && node --check src/preload.js && node --check src/plugin-manager.js && node --check host/server/plugin-loader.js && node scripts/kernel-repo-pin-gate.mjs",
     "test": "node scripts/test-affected.mjs --run",
     "test:changed": "node scripts/test-affected.mjs --run",
     "test:changed:list": "node scripts/test-affected.mjs --json",

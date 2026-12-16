@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
-const coreServerRoot = path.join(root, 'core', 'petri-server');
+const coreServerRoot = path.join(root, 'host', 'server');
 const req = createRequire(path.join(coreServerRoot, 'package.json'));
 
 // Core's better-sqlite3 — the migration-runner paths and singleton both
@@ -31,7 +31,7 @@ const req = createRequire(path.join(coreServerRoot, 'package.json'));
 req('better-sqlite3');
 
 import { openDb, closeDb, closeAll, _reset } from '../src/database/_db-singleton.js';
-import configHelper from '../core/shared-backend/config-helper.js';
+import configHelper from '../host/shared-backend/config-helper.js';
 const { getBusyTimeout, setDbConfig, getDbConfig } = configHelper;
 
 function mkTmp() {

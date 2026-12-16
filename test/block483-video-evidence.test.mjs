@@ -22,7 +22,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const H = require('../core/petri-server/helpers/media/video-evidence.js');
+const H = require('../host/server/helpers/media/video-evidence.js');
 
 const SRC = (id, over = {}) => ({
   id, kind: 'web', urlOrPath: `https://example.org/${id}`, title: `${id} 资料`,

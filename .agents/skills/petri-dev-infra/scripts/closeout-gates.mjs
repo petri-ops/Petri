@@ -88,16 +88,16 @@ function repoGate(id, title, relScript, args) {
 // **门禁自身实现脚本属于其域**——改门禁代码必须重跑该门禁，不得域跳过（BLOCK-272 自纠）。
 const GATE_DOMAINS = {
   'gate:arch-cycles': {
-    label: '源码域(src/core/frontend/src)',
+    label: '源码域(src/host/frontend/src)',
     matchFile: (f) =>
-      f.startsWith('src/') || f.startsWith('core/') || f.startsWith('frontend/src/') ||
+      f.startsWith('src/') || f.startsWith('host/') || f.startsWith('frontend/src/') ||
       f === 'scripts/arch-cycles-gate.mjs' || f === 'scripts/lib/arch-cruise.mjs',
     configPaths: ['.dependency-cruiser.cjs', 'acceptance/block-109/arch-cycles-baseline.json'],
   },
   'quality:arch': {
-    label: '源码域(src/core/frontend/src)',
+    label: '源码域(src/host/frontend/src)',
     matchFile: (f) =>
-      f.startsWith('src/') || f.startsWith('core/') || f.startsWith('frontend/src/') ||
+      f.startsWith('src/') || f.startsWith('host/') || f.startsWith('frontend/src/') ||
       f === 'scripts/quality-arch.mjs' || f === 'scripts/lib/arch-cruise.mjs',
     configPaths: ['.dependency-cruiser.cjs'],
   },

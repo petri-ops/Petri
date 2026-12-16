@@ -21,12 +21,12 @@ Petri Desktop（格物）= Electron 桌面应用 + Vite SPA 前端 + MCP Server�
 
 ## 技术栈与目录
 
-Electron 主进程 `src/main.js`（行为多落在 `src/main/` 与 `src/ipc/`）· 前端 React 18 + Vite + TS `frontend/src/` · MCP 工具真实注册在 `core/petri-server/mcp/registry.js` + `core/petri-server/agent-tools/`（`src/mcp-server.js` 只是 stdio 壳）· 数据 better-sqlite3（桌面 `src/database/` + `src/migrations/`，后端 `core/petri-server/db/`）。目录：`src/{main,ipc,preload.js,migrations,database,plugin-manager.js,mcp-server.js}` · `frontend/src/{pages,components,hooks,lib/desktopBridge.ts,themes}` · `test/`（Node 测试；前端测试同目录）· `core/`（`core/packages`→`../petri-kernel/packages`）。路由以 `frontend/src/App.tsx` 现读为准；分析能力由插件与 artifact 内核承载。规模数字一律现读，不写死。
+Electron 主进程 `src/main.js`（行为多落在 `src/main/` 与 `src/ipc/`）· 前端 React 18 + Vite + TS `frontend/src/` · MCP 工具真实注册在 `host/server/mcp/registry.js` + `host/server/agent-tools/`（`src/mcp-server.js` 只是 stdio 壳）· 数据 better-sqlite3（桌面 `src/database/` + `src/migrations/`，后端 `host/server/db/`）。目录：`src/{main,ipc,preload.js,migrations,database,plugin-manager.js,mcp-server.js}` · `frontend/src/{pages,components,hooks,lib/desktopBridge.ts,themes}` · `test/`（Node 测试；前端测试同目录）· `core/`（`host/packages`→`../petri-kernel/packages`）。路由以 `frontend/src/App.tsx` 现读为准；分析能力由插件与 artifact 内核承载。规模数字一律现读，不写死。
 
 ## 关键规范
 
 1. 前端 TypeScript strict；Electron IPC 必须经 `lib/desktopBridge.ts`，渲染进程禁直引 electron/node 内建。
-2. MCP 工具真实注册处 = `core/petri-server/mcp/registry.js`（`listTools()`/`callTool()` 单入口）与 `core/petri-server/agent-tools/`；`src/mcp-server.js` 不得声明工具。
+2. MCP 工具真实注册处 = `host/server/mcp/registry.js`（`listTools()`/`callTool()` 单入口）与 `host/server/agent-tools/`；`src/mcp-server.js` 不得声明工具。
 3. 状态管理 React useState + 自定义 hooks，**禁止 zustand**；路由页面在 `pages/`，非页面组件 `_` 前缀；样式 CSS Modules；组件函数式 + 命名导出；工具函数 `lib/` 按功能分组。
 4. 新增 IPC 通道先在 `src/ipc/channels.js` 登记（唯一注册表），再在 `preload.js` 加同名包装（保持自包含字面量）；漂移由 `test/ipc-channels-registry.test.mjs` 双向守护。
 5. 改行为前先读：`SimpleChat.tsx`（`conversationRunStore`）、`ReviewMode.tsx` + `pages/project-workspace.tsx`、`src/main.js` 与 `src/ipc/`；体积由 `npm run gate:code-size` 守护。

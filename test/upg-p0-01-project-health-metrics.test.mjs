@@ -27,8 +27,8 @@ test('measureProjectHealth：文件指标从目录现读（无 git 环境优雅�
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-health-metrics-'));
   try {
     write(path.join(tmp, 'src/a.js'), 'const a = 1;\nconst b = 2;\n');
-    write(path.join(tmp, 'core/petri-server/node_modules/skip/ignored.js'), 'x\n');
-    write(path.join(tmp, 'core/petri-server/x.js'), 'export const x = 1;\n');
+    write(path.join(tmp, 'host/server/node_modules/skip/ignored.js'), 'x\n');
+    write(path.join(tmp, 'host/server/x.js'), 'export const x = 1;\n');
     write(path.join(tmp, 'frontend/src/b.tsx'), 'export {};\n');
     write(path.join(tmp, 'frontend/src/b.module.css'), '.a { color: red; }\n');
     write(path.join(tmp, 'test/a.test.mjs'), '// test\n');

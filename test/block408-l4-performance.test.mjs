@@ -43,8 +43,8 @@ test.before(async () => {
   const { runMigrations } = require(resolve('src/migration-runner.js'));
   // W5-05 起含 await 点（迁移前备份 db.backup）——必须 await 完成态再 require db
   await runMigrations(dbPath, resolve('src/migrations'));
-  dbMod = require(resolve('core/petri-server/db'));
-  require(resolve('core/petri-server/helpers/conversations'));
+  dbMod = require(resolve('host/server/db'));
+  require(resolve('host/server/helpers/conversations'));
   sqlite = dbMod.getDatabase();
   const now = new Date().toISOString();
   sqlite.prepare('INSERT INTO copilot_conversations(id, user_id, title, status, created_at, updated_at) VALUES (?,?,?,?,?,?)')
@@ -54,7 +54,7 @@ test.before(async () => {
       .run(`msg_408_${i}`, CONV, i % 2 === 0 ? 'user' : 'assistant', `消息-${i}`, null, new Date(Date.now() + i).toISOString());
   }
   const express = require('express');
-  const mount = require(resolve('core/petri-server/routes/ai-conversations.js'));
+  const mount = require(resolve('host/server/routes/ai-conversations.js'));
   const app = express();
   app.use((req, _res, next) => { req.user = { id: USER_ID }; next(); });
   mount(app);

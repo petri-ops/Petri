@@ -32,9 +32,9 @@ const EVIDENCE = path.join(ROOT, 'acceptance', 'block-335');
 const AUTH = { Authorization: 'Bearer desktop-local' };
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const { startWorkflowRun } = require(path.join(ROOT, 'core/petri-server/helpers/automation/workflow-runner.js'));
-const { createVerifyHost } = require(path.join(ROOT, 'core/petri-server/helpers/devtools/verify-host.js'));
-const { createCheckpointHost } = require(path.join(ROOT, 'core/petri-server/helpers/devtools/checkpoint-host.js'));
+const { startWorkflowRun } = require(path.join(ROOT, 'host/server/helpers/automation/workflow-runner.js'));
+const { createVerifyHost } = require(path.join(ROOT, 'host/server/helpers/devtools/verify-host.js'));
+const { createCheckpointHost } = require(path.join(ROOT, 'host/server/helpers/devtools/checkpoint-host.js'));
 const SELF_OPTIMIZE_SRC = fs.readFileSync(path.join(ROOT, 'resources', 'workflows', 'self-optimize.mjs'), 'utf8');
 
 function killTree(pid) {
@@ -195,7 +195,7 @@ async function main() {
   mockUpstream = await startMockUpstream();
   const port = await findFreePort();
   apiBase = `http://127.0.0.1:${port}/api`;
-  backend = spawn(process.execPath, [path.join(ROOT, 'core', 'petri-server', 'server.js')], {
+  backend = spawn(process.execPath, [path.join(ROOT, 'host', 'server', 'server.js')], {
     env: {
       ...process.env,
       PETRI_DB_PATH: dbPath,
@@ -261,7 +261,7 @@ async function main() {
   mockUpstream.plans.set('B335-GREEN-PROBE', { toolCall: { name: 'workspace_write', arguments: {} } });
   const inProcessVerify = createVerifyHost({});
   const inProcessCheckpoint = createCheckpointHost({
-    dbMod: require(path.join(ROOT, 'core/petri-server/db.js')),
+    dbMod: require(path.join(ROOT, 'host/server/db.js')),
   });
   const greenDeps = {
     launchSubAgent: () => {

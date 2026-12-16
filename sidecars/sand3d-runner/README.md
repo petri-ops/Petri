@@ -33,7 +33,7 @@ node sidecars/sand3d-runner/sand3d-runner.mjs run --program model3d/probe_assemb
 
 ## 下游
 
-GLB 产物经 `core/petri-server/helpers/scene3d-import.js::importSand3dGlb` 归一为 SceneSpec v1(+joints)
+GLB 产物经 `host/server/helpers/scene3d-import.js::importSand3dGlb` 归一为 SceneSpec v1(+joints)
 （rest 校验 fail-closed：posed 导出拒绝）。完整链路见 `resources/skills/3d-authoring/` Skill 手册。
 
 ## 跨端

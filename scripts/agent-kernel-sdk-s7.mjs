@@ -15,14 +15,14 @@ const args = process.argv.slice(2);
 const reportPath = (args.find((a) => a.startsWith('--report=')) || '').split('=').slice(1).join('=')
   || path.join(ROOT, 'acceptance', 'agent-kernel-sdk-s7', 'KERNEL-SDK-S7.json');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const kernel = require(path.join(ROOT, 'core/packages/kernel/index.js'));
+const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
 const checks = [];
 const gate = (name, ok, detail) => checks.push({ name, ok: Boolean(ok), detail: String(detail || '') });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ksdk-s7-'));
 
 try {
   // 1. harness-integration
-  const hiAdapter = require(path.join(ROOT, 'core/packages/kernel-adapters/loop/harness-integration.js'));
+  const hiAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/loop/harness-integration.js'));
   const hi = hiAdapter.createHarnessIntegration({
     TOOL_CONTRACT_VERSION: '9.9.9',
     MAX_VERIFY_RETRIES: 2,
@@ -32,8 +32,8 @@ try {
     getLatestContextCheckpoint: () => null,
     getActivePlanForUser: () => ({ id: 'p1', steps: [{ n: 1, status: 'open' }] }),
   });
-  const oldHi = require(path.join(ROOT, 'core/petri-server/helpers/loop-orchestrator/harness-integration.js'));
-  const hiText = read('core/packages/kernel-adapters/loop/harness-integration.js');
+  const oldHi = require(path.join(ROOT, 'host/server/helpers/loop-orchestrator/harness-integration.js'));
+  const hiText = read('host/packages/kernel-adapters/loop/harness-integration.js');
   gate('harness_integration_adapter', typeof hiAdapter.createHarnessIntegration === 'function'
     && hi.computeLiveToolTier('workspace_read', {}, {}).tier === 'read'
     && hi.createReplayEnvelope({ name: 't', traceId: 'tr', callId: 'c', replayEntry: null }).contractVersion === '9.9.9'
@@ -43,11 +43,11 @@ try {
   `tier=${hi.computeLiveToolTier('workspace_read', {}, {}).tier} gaps=${hi.collectPlanGoalGaps('u', 'c').length} oldBinder=ok`);
 
   // 2. post-turn
-  const ptAdapter = require(path.join(ROOT, 'core/packages/kernel-adapters/loop/post-turn.js'));
-  const ptText = read('core/packages/kernel-adapters/loop/post-turn.js');
+  const ptAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/loop/post-turn.js'));
+  const ptText = read('host/packages/kernel-adapters/loop/post-turn.js');
   const pt = ptAdapter.createPostTurn({});
   const ptNoop = await pt.processPostTurn({ loopRunId: null, loopSequence: 5, loopIterations: [], loopState: null, loopPublicConclusion: null, verifyRedStreak: 2 });
-  const oldPt = require(path.join(ROOT, 'core/petri-server/helpers/loop-orchestrator/post-turn.js'));
+  const oldPt = require(path.join(ROOT, 'host/server/helpers/loop-orchestrator/post-turn.js'));
   const oldPtNoop = await oldPt.processPostTurn({ loopRunId: null, loopSequence: 6, loopIterations: [], loopState: null, loopPublicConclusion: null, verifyRedStreak: 0 });
   gate('post_turn_adapter', typeof ptAdapter.createPostTurn === 'function' && ptNoop.loopSequence === 5 && ptNoop.verifyRedStreak === 2
     && oldPtNoop.loopSequence === 6 && typeof oldPt.processPostTurn === 'function'
@@ -56,7 +56,7 @@ try {
   `factorySeq=${ptNoop.loopSequence} oldSeq=${oldPtNoop.loopSequence} hostRequires=false`);
 
   // 3. result-files + tool-result-misc
-  const rfAdapter = require(path.join(ROOT, 'core/packages/kernel-adapters/tools/result-files.js'));
+  const rfAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/tools/result-files.js'));
   const rf = rfAdapter.createResultFiles({
     isInternalArtifactName: (name) => name === 'manifest.json',
     isSafeFlatFilename: (name) => /^[\w.-]+$/.test(String(name)),
@@ -66,8 +66,8 @@ try {
     toolAcceptsSingleColumnGeneList: () => false,
   });
   const rfNames = [...rf.declaredResultFilenames({ files: [{ name: 'a.txt' }, { name: 'manifest.json' }, { name: '../evil' }] })];
-  const oldRf = require(path.join(ROOT, 'core/petri-server/helpers/tools-executor/result-files.js'));
-  const rfText = read('core/packages/kernel-adapters/tools/result-files.js');
+  const oldRf = require(path.join(ROOT, 'host/server/helpers/tools-executor/result-files.js'));
+  const rfText = read('host/packages/kernel-adapters/tools/result-files.js');
   gate('result_files_and_tool_result_misc', typeof rfAdapter.createResultFiles === 'function'
     && JSON.stringify(rfNames) === JSON.stringify(['a.txt'])
     && typeof oldRf.resolveToolJobExportDirs === 'function'
@@ -76,7 +76,7 @@ try {
   `names=${rfNames.join(',')} toolResultMiscSame=true`);
 
   // 4. job-provenance
-  const jpAdapter = require(path.join(ROOT, 'core/packages/kernel-adapters/tools/job-provenance.js'));
+  const jpAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/tools/job-provenance.js'));
   const jobDir = path.join(tmp, 'job');
   fs.mkdirSync(jobDir, { recursive: true });
   const jp = jpAdapter.createJobProvenance({
@@ -100,8 +100,8 @@ try {
     startedAt: '2026-01-01T00:00:00.000Z',
     artifacts: [],
   });
-  const oldJp = require(path.join(ROOT, 'core/petri-server/helpers/tools-executor/job-provenance.js'));
-  const jpText = read('core/packages/kernel-adapters/tools/job-provenance.js');
+  const oldJp = require(path.join(ROOT, 'host/server/helpers/tools-executor/job-provenance.js'));
+  const jpText = read('host/packages/kernel-adapters/tools/job-provenance.js');
   gate('job_provenance_adapter', typeof jpAdapter.createJobProvenance === 'function'
     && fs.existsSync(path.join(jobDir, 'provenance.json'))
     && JSON.parse(fs.readFileSync(path.join(jobDir, 'provenance.json'), 'utf8')).marker === 's7'
@@ -124,19 +124,19 @@ try {
     kind: 'kernel-sdk-s7-evidence',
     generatedAt: new Date().toISOString(),
     migrated: {
-      harnessIntegration: 'core/packages/kernel-adapters/loop/harness-integration.js',
-      postTurn: 'core/packages/kernel-adapters/loop/post-turn.js',
-      resultFiles: 'core/packages/kernel-adapters/tools/result-files.js',
-      jobProvenance: 'core/packages/kernel-adapters/tools/job-provenance.js',
-      toolResultMisc: 'core/packages/kernel/lib/tool-result-misc.js',
+      harnessIntegration: 'host/packages/kernel-adapters/loop/harness-integration.js',
+      postTurn: 'host/packages/kernel-adapters/loop/post-turn.js',
+      resultFiles: 'host/packages/kernel-adapters/tools/result-files.js',
+      jobProvenance: 'host/packages/kernel-adapters/tools/job-provenance.js',
+      toolResultMisc: 'host/packages/kernel/lib/tool-result-misc.js',
     },
     boundary: { kernel: kernelSummary, adapters: adapterSummary },
     gates: { allPass: checks.every((c) => c.ok), passed: checks.filter((c) => c.ok).length, total: checks.length, failed: checks.filter((c) => !c.ok).map((c) => c.name), items: checks },
     remainingDeepHostModules: [
-      'core/petri-server/helpers/tools-executor.js（966 行宿主工具执行编排：db/routes/fs/network/prompts 深度组合）',
-      'core/petri-server/helpers/tools-executor/{active-job,job-run-finalizer,job-support,preflight,private-file-handlers,ssh-direct-cluster}.js',
-      'core/petri-server/helpers/agent-resilience.js、conversation-compaction.js、memory/memory-vectors.js',
-      'core/petri-server/helpers/approval/{permissions,guest-permissions,trust-policy,tool-approval-policy}.js、observability/incident-log.js 等',
+      'host/server/helpers/tools-executor.js（966 行宿主工具执行编排：db/routes/fs/network/prompts 深度组合）',
+      'host/server/helpers/tools-executor/{active-job,job-run-finalizer,job-support,preflight,private-file-handlers,ssh-direct-cluster}.js',
+      'host/server/helpers/agent-resilience.js、conversation-compaction.js、memory/memory-vectors.js',
+      'host/server/helpers/approval/{permissions,guest-permissions,trust-policy,tool-approval-policy}.js、observability/incident-log.js 等',
     ],
     honestGaps: [
       'S7 迁移 harness-integration/post-turn（loop 组合）+ result-files/job-provenance/tool-result-misc（tools 组合）5 模块；tools-executor 核心与 job-run-finalizer 等、agent-resilience/conversation-compaction/memory-vectors/approval host stores 仍留宿主（下一批）。',

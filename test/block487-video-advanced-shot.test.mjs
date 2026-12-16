@@ -18,7 +18,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const H = require('../core/petri-server/helpers/media/video-advanced-shot.js');
+const H = require('../host/server/helpers/media/video-advanced-shot.js');
 
 // 规范本地 3D 高级镜头（来源=SceneSpec v1 specRef，参数=camera/joints 引用，验证=digest+verdict）
 const SHOT = (over = {}) => ({

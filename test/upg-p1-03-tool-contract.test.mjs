@@ -25,11 +25,11 @@ for (const file of fs.readdirSync(migrationsDir).filter((f) => f.endsWith('.sql'
 }
 db.close();
 
-const contractV2 = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-contract-v2.js'));
-const tiers = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-surface-tiers.js'));
-const registry = require(path.join(ROOT, 'core/petri-server/agent-tools/registry.js'));
-const { TOOL_DEFS } = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs.js'));
-const { createToolTraceStore } = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-trace-store.js'));
+const contractV2 = require(path.join(ROOT, 'host/server/agent-tools/tool-contract-v2.js'));
+const tiers = require(path.join(ROOT, 'host/server/agent-tools/tool-surface-tiers.js'));
+const registry = require(path.join(ROOT, 'host/server/agent-tools/registry.js'));
+const { TOOL_DEFS } = require(path.join(ROOT, 'host/server/agent-tools/tool-defs.js'));
+const { createToolTraceStore } = require(path.join(ROOT, 'host/server/agent-tools/tool-trace-store.js'));
 
 after(() => {
   try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch { /* Windows handle delay */ }

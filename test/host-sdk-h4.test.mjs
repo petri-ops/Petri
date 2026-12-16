@@ -20,9 +20,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const readJson = (rel) => JSON.parse(read(rel));
 
-const hostSdk = require(path.join(ROOT, 'core/packages/host-sdk/index.js'));
+const hostSdk = require(path.join(ROOT, 'host/packages/host-sdk/index.js'));
 const LOOPBACK_SERVER = path.join(ROOT, 'scripts/kernel-protocol-loopback-server.mjs');
-const WEB_HOST_SERVER = path.join(ROOT, 'core/packages/host-sdk/examples/web-host/server.js');
+const WEB_HOST_SERVER = path.join(ROOT, 'host/packages/host-sdk/examples/web-host/server.js');
 
 function sha256Hex(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -159,15 +159,15 @@ function makeFakeTransport(config = {}) {
 }
 
 test('H4 包面与边界：host-sdk 元数据/导出/兼容矩阵/API RC 快照、边界门禁正负例与独立依赖约束', async () => {
-  const pkg = readJson('core/packages/host-sdk/package.json');
+  const pkg = readJson('host/packages/host-sdk/package.json');
   assert.equal(pkg.name, '@petri/host-sdk');
   assert.equal(pkg.version, '1.0.0');
   assert.equal(pkg.private, true);
   assert.equal(pkg.main, 'index.js');
   assert.equal(pkg.types, 'index.d.ts');
   assert.equal(pkg.exports['.'].default, './index.js');
-  assert.ok(read('core/packages/host-sdk/README.md').trim().length > 80);
-  assert.ok(read('core/packages/host-sdk/CHANGELOG.md').includes('0.1.0-preview.0'));
+  assert.ok(read('host/packages/host-sdk/README.md').trim().length > 80);
+  assert.ok(read('host/packages/host-sdk/CHANGELOG.md').includes('0.1.0-preview.0'));
   assert.equal(hostSdk.HOST_SDK_API_VERSION, 1);
   assert.deepEqual([...hostSdk.HOST_SDK_PROTOCOL_VERSIONS], [1]);
   assert.deepEqual([...hostSdk.HOST_SDK_KERNEL_CONTRACTS], [1]);
@@ -181,27 +181,27 @@ test('H4 包面与边界：host-sdk 元数据/导出/兼容矩阵/API RC 快照�
   }]);
   assert.equal(typeof hostSdk.createHostSdk, 'function');
   for (const name of ['host-protocol', 'host-tools', 'host-policy', 'host-runtime', 'host-run-state']) {
-    const capabilityPkg = readJson(`core/packages/${name}/package.json`);
+    const capabilityPkg = readJson(`host/packages/${name}/package.json`);
     assert.equal(capabilityPkg.name, `@petri/${name}`);
     assert.equal(capabilityPkg.version, '1.0.0');
     assert.equal(capabilityPkg.private, true);
-    assert.equal(fs.existsSync(path.join(ROOT, `core/packages/${name}/index.js`)), true);
-    assert.equal(fs.existsSync(path.join(ROOT, `core/packages/${name}/index.d.ts`)), true);
+    assert.equal(fs.existsSync(path.join(ROOT, `host/packages/${name}/index.js`)), true);
+    assert.equal(fs.existsSync(path.join(ROOT, `host/packages/${name}/index.d.ts`)), true);
   }
   for (const symbol of ['HostSdkOptions', 'HostSdk', 'HostSdkCompatibilityRow', 'HOST_SDK_COMPATIBILITY_MATRIX', 'createHostSdk']) {
-    assert.ok(read('core/packages/host-sdk/index.d.ts').includes(symbol), `host-sdk index.d.ts missing ${symbol}`);
+    assert.ok(read('host/packages/host-sdk/index.d.ts').includes(symbol), `host-sdk index.d.ts missing ${symbol}`);
   }
 
-  const freeze = readJson('core/packages/kernel/sdk/protocol.v1.freeze.json');
-  const schemaSha = sha256Hex(fs.readFileSync(path.join(ROOT, 'core/packages/kernel/sdk/protocol.v1.schema.json')));
+  const freeze = readJson('host/packages/kernel/sdk/protocol.v1.freeze.json');
+  const schemaSha = sha256Hex(fs.readFileSync(path.join(ROOT, 'host/packages/kernel/sdk/protocol.v1.schema.json')));
   assert.equal(schemaSha, freeze.schemaSha256, 'protocol v1 schema 冻结 sha 不得变化');
   assert.equal(schemaSha, 'ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483');
 
-  const sdkSource = read('core/packages/host-sdk/index.js');
+  const sdkSource = read('host/packages/host-sdk/index.js');
   const webSource = [
-    read('core/packages/host-sdk/examples/web-host/server.js'),
-    read('core/packages/host-sdk/examples/web-host/ui.js'),
-    read('core/packages/host-sdk/examples/web-host/sqlite-driver.js'),
+    read('host/packages/host-sdk/examples/web-host/server.js'),
+    read('host/packages/host-sdk/examples/web-host/ui.js'),
+    read('host/packages/host-sdk/examples/web-host/sqlite-driver.js'),
   ].join('\n');
   const combined = `${sdkSource}\n${webSource}`;
   assert.equal(/require\(['"][^'"]*(?:petri-server|shared-backend|kernel\/|better-sqlite3|electron|express)[^'"]*['"]\)/.test(combined), false, 'host-sdk/第二宿主不得依赖 Petri 项目代码/DB/Electron');
@@ -213,7 +213,7 @@ test('H4 包面与边界：host-sdk 元数据/导出/兼容矩阵/API RC 快照�
   const webRequires = [...webSource.matchAll(/require\(['"]([^'"]+)['"]\)/g)].map((match) => match[1]);
   const allowedWebRequires = new Set(['http', 'fs', 'path', 'crypto', '../../index.js', '../../../host-tools/index.js', './host-observability.js', './ui.js', './sqlite-driver.js']);
   assert.ok(webRequires.every((spec) => spec.startsWith('node:') || allowedWebRequires.has(spec)), `unexpected web-host requires: ${webRequires.join(',')}`);
-  assert.ok(read('core/packages/host-sdk/examples/web-host/README.md').trim().length > 80);
+  assert.ok(read('host/packages/host-sdk/examples/web-host/README.md').trim().length > 80);
 
   const boundary = await import(pathToFileURL(path.join(ROOT, 'scripts/host-sdk-boundary-check.mjs')).href);
   const current = boundary.scanHostSdkBoundary();
@@ -223,7 +223,7 @@ test('H4 包面与边界：host-sdk 元数据/导出/兼容矩阵/API RC 快照�
 
   const tmp = makeTmpDir('petri-h4-boundary-');
   try {
-    const badDir = path.join(tmp, 'core/packages/host-sdk');
+    const badDir = path.join(tmp, 'host/packages/host-sdk');
     fs.mkdirSync(badDir, { recursive: true });
     fs.writeFileSync(path.join(badDir, 'bad.js'), "const db = require('better-sqlite3');\nconst secret = process.env.PETRI_SECRET;\nconst petri = require('../../petri-server/db');\n");
     const negative = boundary.scanHostSdkBoundary(tmp);

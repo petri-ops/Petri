@@ -51,7 +51,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const {
   resolveExecutionInputPath,
   verifyExecutionProvenance,
-} = require(path.join(ROOT, 'core/shared-backend/execution-provenance.js'));
+} = require(path.join(ROOT, 'host/shared-backend/execution-provenance.js'));
 const EVIDENCE_PATH = path.join(ROOT, 'acceptance/g0-result-studio/rs-p6-ui110-electron-scientific-trace.json');
 const SCREENSHOT_DIR = path.join(ROOT, 'acceptance/g0-result-studio/rs-p6-ui110-electron');
 const DRIVER_PATH = path.join(ROOT, 'scripts/g0-rs-p6-ui110-driver.cjs');
@@ -96,17 +96,17 @@ export const P6_UI110_SOURCE_SENTINELS = Object.freeze({
   p6GatewayTest: 'test/g0-rs-p6-ui110-local-gateway.test.mjs',
   baselineRouteTest: 'test/result-studio-route-baseline.test.mjs',
   electronPreload: 'src/preload.js',
-  aiSettings: 'core/petri-server/helpers/ai-settings.js',
-  modelProfile: 'core/shared-backend/llm-providers/model-profile.js',
-  providerTransport: 'core/shared-backend/llm-providers/deepseek.js',
-  modelGateway: 'core/petri-server/helpers/model-gateway.js',
-  agentRoute: 'core/petri-server/routes/ai-agent.js',
-  agentRunner: 'core/petri-server/agent-runner.js',
-  redaction: 'core/packages/kernel/lib/redaction.js',
+  aiSettings: 'host/server/helpers/ai-settings.js',
+  modelProfile: 'host/shared-backend/llm-providers/model-profile.js',
+  providerTransport: 'host/shared-backend/llm-providers/deepseek.js',
+  modelGateway: 'host/server/helpers/model-gateway.js',
+  agentRoute: 'host/server/routes/ai-agent.js',
+  agentRunner: 'host/server/agent-runner.js',
+  redaction: 'host/packages/kernel/lib/redaction.js',
   diagnosticRedactionTest: 'test/diagnostic-redaction.test.mjs',
-  capabilityProvisioning: 'core/shared-backend/capability-provisioning.js',
-  capabilityBundles: 'core/shared-backend/capability-bundles.js',
-  rLibraryResolver: 'core/shared-backend/r-libs-resolver.js',
+  capabilityProvisioning: 'host/shared-backend/capability-provisioning.js',
+  capabilityBundles: 'host/shared-backend/capability-bundles.js',
+  rLibraryResolver: 'host/shared-backend/r-libs-resolver.js',
   projectWorkspace: 'frontend/src/pages/project-workspace.tsx',
   centerPanel: 'frontend/src/components/workspace-panels/CenterPanel.tsx',
   rightPanel: 'frontend/src/components/workspace-panels/RightPanel.tsx',
@@ -741,7 +741,7 @@ function renderContractFromSvg(filePath) {
 
 function openReadonlyDatabase(dbPath) {
   const Database = require(require.resolve('better-sqlite3', {
-    paths: [path.join(ROOT, 'core/petri-server'), ROOT],
+    paths: [path.join(ROOT, 'host/server'), ROOT],
   }));
   return new Database(dbPath, { readonly: true });
 }

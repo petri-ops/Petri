@@ -26,9 +26,9 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
 // ── B-04 ──────────────────────────────────────────────────────────────
 export const ADMISSION_ENTRYPOINTS = [
-  { id: 'workspace_exec', file: 'core/petri-server/agent-tools/workspace-tools.js', marker: 'consumeExecutionAdmission', state: 'consumed' },
-  { id: 'tools_executor', file: 'core/petri-server/helpers/tools-executor.js', marker: 'consumeExecutionAdmission', state: 'deferred' },
-  { id: 'ssh_direct_runner', file: 'core/petri-server/helpers/remote-execution/ssh-direct-runner.js', marker: 'consumeExecutionAdmission', state: 'deferred' },
+  { id: 'workspace_exec', file: 'host/server/agent-tools/workspace-tools.js', marker: 'consumeExecutionAdmission', state: 'consumed' },
+  { id: 'tools_executor', file: 'host/server/helpers/tools-executor.js', marker: 'consumeExecutionAdmission', state: 'deferred' },
+  { id: 'ssh_direct_runner', file: 'host/server/helpers/remote-execution/ssh-direct-runner.js', marker: 'consumeExecutionAdmission', state: 'deferred' },
 ];
 
 export function evaluateAdmissionChannels(files) {
@@ -52,7 +52,7 @@ export function evaluateAdmissionChannels(files) {
 
 // ── B-16 ──────────────────────────────────────────────────────────────
 export const BIG_FILES = [
-  'core/petri-server/loop-orchestrator.js',
+  'host/server/loop-orchestrator.js',
   'frontend/src/components/copilot/SimpleChat.tsx',
   'frontend/src/pages/project-workspace.tsx',
   'frontend/src/components/desktop/WorkingTreeReview/ReviewMode.tsx',
@@ -85,8 +85,8 @@ export function evaluateBigFileLedger(files, anchor) {
 
 // ── B-18 ──────────────────────────────────────────────────────────────
 export const PLUGIN_SOURCE_SITES = [
-  { id: 'mcp_registry', file: 'core/petri-server/mcp/registry.js', role: 'pack_aware' },
-  { id: 'server_boot', file: 'core/petri-server/server-main.js', role: 'pack_aware' },
+  { id: 'mcp_registry', file: 'host/server/mcp/registry.js', role: 'pack_aware' },
+  { id: 'server_boot', file: 'host/server/server-main.js', role: 'pack_aware' },
   // 桌面侧插件安装/校验器：职责是开发态源检查与注册，不消费领域包 pack 通道。
   // 按职责分域（2026-11-10 判据修正），不要求 packAware。
   { id: 'plugin_manager', file: 'src/plugin-manager.js', role: 'installer' },

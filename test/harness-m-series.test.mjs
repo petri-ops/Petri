@@ -12,20 +12,20 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 test('HK-01-M2：未设 env 时工具重试默认 1（原为 0=重试关闭）', () => {
-  const src = read('core/packages/kernel/task/tool-retry-policy.js');
+  const src = read('host/packages/kernel/task/tool-retry-policy.js');
   const at = src.indexOf('function getRetryMax(');
   const fn = src.slice(at, src.indexOf('\n}', at));
   assert.match(fn, /if \(raw === undefined \|\| raw === ''\) return 1;/);
 });
 
 test('HK-01-M2：env 显式配置仍可覆盖默认（0 仍可关闭）', () => {
-  const src = read('core/packages/kernel/task/tool-retry-policy.js');
+  const src = read('host/packages/kernel/task/tool-retry-policy.js');
   assert.match(src, /Number\.parseInt\(raw, 10\)/);
   assert.match(src, /parsed < 0\) return 0/);
 });
 
 test('HK-01-M5：AI_PRICING 覆盖当前活跃模型集（不再 3 模型）', () => {
-  const src = read('core/petri-server/helpers/ai-usage.js');
+  const src = read('host/server/helpers/ai-usage.js');
   const at = src.indexOf('const AI_PRICING');
   const block = src.slice(at, src.indexOf('};', at));
   for (const model of ['deepseek-chat', 'deepseek-flash', 'deepseek-reasoner', 'qwen-vl-max', 'text-embedding-v3']) {
@@ -37,7 +37,7 @@ test('HK-01-M5：AI_PRICING 覆盖当前活跃模型集（不再 3 模型）', (
 
 
 test('HK-01-M5：估算定价显式标 estimated（不冒充真实单价）', () => {
-  const src = read('core/petri-server/helpers/ai-usage.js');
+  const src = read('host/server/helpers/ai-usage.js');
   const at = src.indexOf('const AI_PRICING');
   const block = src.slice(at, src.indexOf('};', at));
   assert.match(block, /estimated: true/);

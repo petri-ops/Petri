@@ -19,26 +19,26 @@ test('loop-orchestrator.js 双层守护：UPG-P0-04 拆分后独立行数锚 + L
   assert.equal(manifestSrc.includes('loop-orchestrator.js'), false);
   assert.ok(fs.existsSync(path.join(ROOT, 'scripts/post-s7-big-file-ratchet.mjs')));
   const anchor = JSON.parse(fs.readFileSync(path.join(ROOT, 'acceptance/post-s7-2026-11-10/h9/big-file-anchor.json'), 'utf8'));
-  const row = anchor.files.find((f) => f.path === 'core/petri-server/loop-orchestrator.js');
+  const row = anchor.files.find((f) => f.path === 'host/server/loop-orchestrator.js');
   // UPG-P0-04：1684 → 963（拆至 helpers/loop-orchestrator/ 5 模块，全部 ≤700 行）；
   // 行数锚随真拆分收紧并保持只减不增（新上限 1,000 行，见 plan §4 P0-04）。
   assert.ok(row && row.lines > 700 && row.lines <= 1000, `行数锚异常: ${JSON.stringify(row)}`);
-  assert.ok(fs.existsSync(path.join(ROOT, 'core/petri-server/helpers/loop-orchestrator/post-turn.js')), '拆分模块应在册');
-  assert.ok(fs.existsSync(path.join(ROOT, 'core/petri-server/helpers/loop-orchestrator/provider-turn.js')), '拆分模块应在册');
+  assert.ok(fs.existsSync(path.join(ROOT, 'host/server/helpers/loop-orchestrator/post-turn.js')), '拆分模块应在册');
+  assert.ok(fs.existsSync(path.join(ROOT, 'host/server/helpers/loop-orchestrator/provider-turn.js')), '拆分模块应在册');
   // L0-7：尺寸台账已覆盖该文件（行数冻结棘轮）
-  const ledgerRow = baseline.files.find((f) => f.path === 'core/petri-server/loop-orchestrator.js');
+  const ledgerRow = baseline.files.find((f) => f.path === 'host/server/loop-orchestrator.js');
   assert.ok(ledgerRow, 'loop-orchestrator.js 应已入尺寸台账（L0 发现入册）');
   assert.equal(ledgerRow.wave, 'L0');
   assert.equal(ledgerRow.lines, row.lines, '尺寸台账与行数锚读数一致');
 });
 
 test('tools-executor.js 拆分后主文件基线一致：仍保留 B-17 单源引用', () => {
-  const row = baseline.files.find((f) => f.path === 'core/petri-server/helpers/tools-executor.js');
+  const row = baseline.files.find((f) => f.path === 'host/server/helpers/tools-executor.js');
   assert.ok(row);
-  const adapterRow = baseline.files.find((f) => f.path === 'core/packages/kernel-adapters/tools/tools-executor.js');
+  const adapterRow = baseline.files.find((f) => f.path === 'host/packages/kernel-adapters/tools/tools-executor.js');
   assert.ok(adapterRow, 'S9 迁入 kernel-adapters 的 tools-executor 实现应已入尺寸台账');
-  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/tools-executor.js'), 'utf8');
-  const adapterSrc = fs.readFileSync(path.join(ROOT, 'core/packages/kernel-adapters/tools/tools-executor.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'host/server/helpers/tools-executor.js'), 'utf8');
+  const adapterSrc = fs.readFileSync(path.join(ROOT, 'host/packages/kernel-adapters/tools/tools-executor.js'), 'utf8');
   assert.ok(src.includes("ARTIFACT_SCHEMA_VERSION: require('../../shared-backend/schema-versions').ARTIFACT_SCHEMA_VERSION"),
     '宿主 binder 必须保留 schema-versions 单源注入');
   assert.ok(adapterSrc.includes('ARTIFACT_SCHEMA_VERSION'),
@@ -48,8 +48,8 @@ test('tools-executor.js 拆分后主文件基线一致：仍保留 B-17 单源�
 });
 
 test('负测：棘轮语义不能变成「允许增长」——源码若多一行无留因应被识别', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/tools-executor.js'), 'utf8');
-  const row = baseline.files.find((f) => f.path === 'core/petri-server/helpers/tools-executor.js');
+  const src = fs.readFileSync(path.join(ROOT, 'host/server/helpers/tools-executor.js'), 'utf8');
+  const row = baseline.files.find((f) => f.path === 'host/server/helpers/tools-executor.js');
   const countLines = (t) => { const a = t.split('\n'); if (a.length && a.at(-1) === '') a.pop(); return a.length; };
   assert.equal(countLines(src), row.lines);
   assert.notEqual(countLines(src) + 1, row.lines, '多一行即应触发棘轮');

@@ -21,7 +21,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 {
   const osx = require('node:os');
   const hereDir = path.dirname(fileURLToPath(import.meta.url));
-  const Database = require(path.resolve(hereDir, '..', 'core', 'petri-server', 'node_modules', 'better-sqlite3'));
+  const Database = require(path.resolve(hereDir, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
   const tempDbDir = fs.mkdtempSync(path.join(osx.tmpdir(), 'petri-w1002-db-'));
   const boot = new Database(path.join(tempDbDir, 'petri.db'));
   const migrationsDir = path.resolve(hereDir, '..', 'src', 'migrations');
@@ -33,8 +33,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   process.on('exit', () => { try { fs.rmSync(tempDbDir, { recursive: true, force: true }); } catch {} });
 }
 
-const AV = require(path.join(ROOT, 'core/petri-server/packs/domain-availability.js'));
-const { DOMAIN_TOOL_DEFS } = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs.js'));
+const AV = require(path.join(ROOT, 'host/server/packs/domain-availability.js'));
+const { DOMAIN_TOOL_DEFS } = require(path.join(ROOT, 'host/server/agent-tools/tool-defs.js'));
 
 const ALL_DEFS = Object.values(DOMAIN_TOOL_DEFS).flat();
 const names = (defs) => defs.map((d) => d.function.name);
@@ -92,7 +92,7 @@ test('W10-02 PETRI_TOOL_DEFS_FULL=1 强制全量（审计开关）', () => {
 
 test('W10-02 resolveToolDefsForContext 叠加域过滤且 knowledge-console 白名单优先生效', () => {
   const { resolveToolDefsForContext } = require(
-    path.join(ROOT, 'core/petri-server/agent-tools/knowledge-console-tools.js')
+    path.join(ROOT, 'host/server/agent-tools/knowledge-console-tools.js')
   );
   // 两种合法结果：本机探测可用→全量保留（fail-open）；探测不可用→域过滤生效。
   // 断言只锁「不会比全量多」与子集语义——不锁本机 blender/godot 安装状态。

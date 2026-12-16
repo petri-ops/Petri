@@ -7,7 +7,7 @@ import { describe, it } from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { embeddingRoleAvailable } = require('../core/petri-server/helpers/memory/embedding-availability.js');
+const { embeddingRoleAvailable } = require('../host/server/helpers/memory/embedding-availability.js');
 
 const local = { id: 'ollama-embedding', provider: 'ollama', capabilities: ['embedding'] };
 const cloud = { id: 'ds-embed', provider: 'dashscope', capabilities: ['embedding'] };

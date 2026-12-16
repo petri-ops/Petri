@@ -66,12 +66,12 @@ function copyDirFiltered(src, dest) {
 
 function copyReleaseRuntime(destDir, marker) {
   fs.mkdirSync(path.join(destDir, 'scripts'), { recursive: true });
-  fs.mkdirSync(path.join(destDir, 'core'), { recursive: true });
+  fs.mkdirSync(path.join(destDir, 'host'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'scripts', 'kernel-protocol-loopback-server.mjs'), path.join(destDir, 'scripts', 'kernel-protocol-loopback-server.mjs'));
   fs.copyFileSync(path.join(ROOT, 'scripts', 'kernel-protocol-orchestration.mjs'), path.join(destDir, 'scripts', 'kernel-protocol-orchestration.mjs'));
   fs.copyFileSync(path.join(ROOT, 'scripts', 'kernel-protocol-ha.mjs'), path.join(destDir, 'scripts', 'kernel-protocol-ha.mjs'));
-  copyDirFiltered(path.join(ROOT, 'core', 'packages'), path.join(destDir, 'core', 'packages'));
-  copyDirFiltered(path.join(ROOT, 'core', 'shared-backend'), path.join(destDir, 'core', 'shared-backend'));
+  copyDirFiltered(path.join(ROOT, 'host', 'packages'), path.join(destDir, 'host', 'packages'));
+  copyDirFiltered(path.join(ROOT, 'host', 'shared-backend'), path.join(destDir, 'host', 'shared-backend'));
   writeJson(path.join(destDir, 'RELEASE-MARKER.json'), marker);
 }
 
@@ -198,7 +198,7 @@ function createCanaryGateway({ targetPort, policy }) {
 }
 
 function loadReleaseClientFactory(releaseDir) {
-  const mod = require(path.join(releaseDir, 'core', 'packages', 'host-protocol', 'index.js'));
+  const mod = require(path.join(releaseDir, 'host', 'packages', 'host-protocol', 'index.js'));
   return mod.createHostProtocolClient;
 }
 
@@ -370,7 +370,7 @@ export async function runReleaseDrill({ outDir } = {}) {
       clientRollbackTaskStatus: rollbackTask.status,
     };
     if (!result.serviceRollback.ok) throw new Error('service rollback drill failed');
-    result.clientRollback = { ok: true, clientPackage: 'core/packages/host-protocol/index.js', release: path.basename(realRollback) };
+    result.clientRollback = { ok: true, clientPackage: 'host/packages/host-protocol/index.js', release: path.basename(realRollback) };
     result.stages.push({ name: 'service_and_client_rollback', ok: true });
 
     await stopChild(server.child);

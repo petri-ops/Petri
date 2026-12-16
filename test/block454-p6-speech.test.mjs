@@ -30,8 +30,8 @@ const require = createRequire(import.meta.url);
 
 // ---------- A) ASR 窄口契约 ----------
 
-const { transcribeAudio, ASR_ENDPOINT, ASR_MAX_UPLOAD_BYTES } = require('../core/petri-server/helpers/media/asr-provider.js');
-const { synthesizeSpeech, TTS_ENDPOINT, TTS_VOICES, TTS_FORMATS, TTS_MAX_TEXT_CHARS } = require('../core/petri-server/helpers/media/tts-provider.js');
+const { transcribeAudio, ASR_ENDPOINT, ASR_MAX_UPLOAD_BYTES } = require('../host/server/helpers/media/asr-provider.js');
+const { synthesizeSpeech, TTS_ENDPOINT, TTS_VOICES, TTS_FORMATS, TTS_MAX_TEXT_CHARS } = require('../host/server/helpers/media/tts-provider.js');
 
 const ENABLED = { enabled: true, provider: 'deepseek', timeoutMs: 30000 };
 
@@ -205,12 +205,12 @@ test('P6-B2 — 诚实拒绝：voice/format 白名单外、text 空缺、超 100
 
 // ---------- C) speech config 族（治理面） ----------
 
-const { CONFIG_FAMILIES } = require('../core/packages/shared-config/config-schema.js');
+const { CONFIG_FAMILIES } = require('../host/packages/shared-config/config-schema.js');
 
 test('P6-C1 — config 族 speech 注册：默认关 + 五键 + 守卫拒绝非法 voice/format/provider', async () => {
   assert.ok(CONFIG_FAMILIES.speech, 'speech 族必须在注册表');
   assert.equal(CONFIG_FAMILIES.speech.store, 'file:speech-config.json');
-  const { saveSpeechConfig, getEffectiveConfig } = require('../core/petri-server/helpers/media/speech-config.js');
+  const { saveSpeechConfig, getEffectiveConfig } = require('../host/server/helpers/media/speech-config.js');
   const defaults = getEffectiveConfig();
   assert.equal(defaults.enabled, false, '默认关（P5-a）');
   assert.equal(defaults.provider, 'none');
@@ -229,11 +229,11 @@ process.env.PETRI_LOCAL_DATA_DIR = tempRoot;
 process.on('exit', () => {
   try { fs.rmSync(tempRoot, { recursive: true, force: true }); } catch {}
 });
-process.env.PETRI_BETTER_SQLITE3_ROOT = resolve(__dirname, '..', 'core', 'petri-server');
+process.env.PETRI_BETTER_SQLITE3_ROOT = resolve(__dirname, '..', 'host', 'server');
 const { runMigrations } = require('../src/migration-runner.js');
 await runMigrations(process.env.PETRI_DB_PATH, resolve(__dirname, '..', 'src', 'migrations'));
-const db = require('../core/petri-server/db.js').getDatabase();
-const { tool_transcribe_audio, tool_speak_text } = require('../core/petri-server/packs/media/speech-tools.js');
+const db = require('../host/server/db.js').getDatabase();
+const { tool_transcribe_audio, tool_speak_text } = require('../host/server/packs/media/speech-tools.js');
 
 const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-p6-workspace-'));
 db.prepare(
@@ -242,12 +242,12 @@ db.prepare(
 const CTX = { projectId: 'p_speech', userId: 'local-user' };
 
 test('P6-D0 — 工具注册：transcribe_audio / speak_text 在 registry 与 tool-defs 双面在场', () => {
-  const registry = require('../core/petri-server/agent-tools/registry.js');
+  const registry = require('../host/server/agent-tools/registry.js');
   assert.equal(typeof registry.getToolHandler('transcribe_audio'), 'function', 'registry 必须有 transcribe_audio handler');
   assert.equal(typeof registry.getToolHandler('speak_text'), 'function', 'registry 必须有 speak_text handler');
   const tEntry = registry.getToolEntry('transcribe_audio');
   assert.ok(tEntry && tEntry.contract, 'transcribe_audio 必须带契约（出网=external-request）');
-  const defs = require('../core/petri-server/agent-tools/tool-defs.js');
+  const defs = require('../host/server/agent-tools/tool-defs.js');
   const names = defs.TOOL_DEFS.map((d) => d.function.name);
   assert.ok(names.includes('transcribe_audio'), 'tool-defs 必须含 transcribe_audio');
   assert.ok(names.includes('speak_text'), 'tool-defs 必须含 speak_text');

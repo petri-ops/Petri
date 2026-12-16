@@ -1,6 +1,6 @@
 -- BLOCK-246 C13 — scratchpad (migration 016)
 --
--- This file is generated from core/shared-backend/scratchpad-schema.js.
+-- This file is generated from host/shared-backend/scratchpad-schema.js.
 -- The scratchpad is a user asset (sidecar store): it never participates in the
 -- chat context block. Entries only become context when the user explicitly
 -- quotes one, at which point they travel the single ComposerContextItem path.

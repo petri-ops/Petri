@@ -12,8 +12,8 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const kernel = require(path.join(ROOT, 'core/packages/kernel/index.js'));
-const adapterPath = path.join(ROOT, 'core/packages/kernel-cli/adapters/openai-compatible.js');
+const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
+const adapterPath = path.join(ROOT, 'host/packages/kernel-cli/adapters/openai-compatible.js');
 
 test('S5 OpenAI-compatible 参考 adapter：请求映射/响应解析/错误脱敏/配置缺失', async () => {
   const { createOpenAICompatibleProvider } = require(adapterPath);
@@ -148,7 +148,7 @@ test('S5 CLI --auto-plan：mock provider 生成计划并由编排执行', () => 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ksdk-s5-cli-'));
   try {
     const res = spawnSync(process.execPath, [
-      path.join(ROOT, 'core/packages/kernel-cli/cli.js'),
+      path.join(ROOT, 'host/packages/kernel-cli/cli.js'),
       '--goal', 'echo hello', '--tools', 'echo', '--auto-approve', '--auto-plan', '--json',
       '--store', path.join(tmp, 'store.json'),
     ], { cwd: ROOT, encoding: 'utf8', timeout: 30000 });
@@ -164,7 +164,7 @@ test('S5 CLI --auto-plan：mock provider 生成计划并由编排执行', () => 
   }
 });
 
-test('S5 模拟 packaged 布局：Resources/core/packages/{kernel,std} 复制后可直接 require 运行', () => {
+test('S5 模拟 packaged 布局：Resources/host/packages/{kernel,std} 复制后可直接 require 运行', () => {
   const script = path.join(ROOT, 'scripts/kernel-packaged-layout-check.mjs');
   assert.ok(fs.existsSync(script));
   const res = spawnSync(process.execPath, [script, '--json'], { cwd: ROOT, encoding: 'utf8', timeout: 30000 });
@@ -182,7 +182,7 @@ test('S5 CLI --provider=openai-compatible 缺配置时结构化报错（无网�
   delete env.KERNEL_CLI_BASE_URL;
   delete env.KERNEL_CLI_MODEL;
   const res = spawnSync(process.execPath, [
-    path.join(ROOT, 'core/packages/kernel-cli/cli.js'),
+    path.join(ROOT, 'host/packages/kernel-cli/cli.js'),
     '--provider', 'openai-compatible', '--goal', 'hi', '--json',
   ], { cwd: ROOT, encoding: 'utf8', env, timeout: 30000 });
   assert.equal(res.status, 1);

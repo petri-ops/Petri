@@ -33,7 +33,7 @@ function classifySubframeNavigation(urlText) {
   // 只对真实 http(s) 来源做判定：about:blank / data: / 'null' 等不透明来源交既有 CSP 与帧策略。
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return { kind: 'other' };
   const { resolveCore } = require('./core-utils');
-  const { adjudicateFrameNavigation } = require(resolveCore('petri-server', 'agent-tools', 'security-boundaries'));
+  const { adjudicateFrameNavigation } = require(resolveCore('server', 'agent-tools', 'security-boundaries'));
   const verdict = adjudicateFrameNavigation({ url: text, allowlist: [...trustedFrameOrigins()] });
   return verdict.ok
     ? { kind: 'trusted', origin: verdict.origin }

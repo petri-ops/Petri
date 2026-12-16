@@ -29,7 +29,7 @@ description: Use Petri development infrastructure when starting or resuming a se
 
 ## dev 栈上验证 UI 工作
 
-- **无可见窗口纪律**（canonical → `dev-verify/README.md`）：验证不靠 `npm run dev` 主窗；无窗口栈 = `core/petri-server` :3001 + vite :3000；UI 腿只用 `bash scripts/start-test-instance.sh`（离屏、禁 `--onscreen`），跑完立即 kill；**Agent 脚本一律不得设置 `PETRI_TEST_ONSCREEN`**（门禁 `test/live-window-policy.test.mjs`）；截图失败如实记 `screenshot_unavailable`，不得靠开窗换证据；经 CDP 触发会 `main.show()` 的操作后立即终止测试实例；后端改动后必须重启 backend。
+- **无可见窗口纪律**（canonical → `dev-verify/README.md`）：验证不靠 `npm run dev` 主窗；无窗口栈 = `host/server` :3001 + vite :3000；UI 腿只用 `bash scripts/start-test-instance.sh`（离屏、禁 `--onscreen`），跑完立即 kill；**Agent 脚本一律不得设置 `PETRI_TEST_ONSCREEN`**（门禁 `test/live-window-policy.test.mjs`）；截图失败如实记 `screenshot_unavailable`，不得靠开窗换证据；经 CDP 触发会 `main.show()` 的操作后立即终止测试实例；后端改动后必须重启 backend。
 - **dev 栈就绪三面齐**：vite :3000 + 后端 :3001 + CDP 页面；只打后端 API 不构成 UI 在场证据。起栈须认 `[dev-electron]` 日志指纹（cwd 陷阱）；黑屏恢复=`cd frontend && npm run dev` 等 :3000 后主窗 `location.href` 重导航。细节见 `scripts/restart-dev-stack.sh` 头注释与 `dev-verify/README.md`。
 - 建 flow 从 `dev-verify/flows/_template.cjs` 拷贝，用 `dev-verify/lib.cjs` 原语；`npm run verify -- <flow>`；证据 JSON/PNG 落 `acceptance/`，断言不可编造。
 - **无人化验收阶梯**（2026-09-10 裁决）：①CDP 够得着 → dev-verify flow；②够不着 + 影响低 → 诚实分级、维持 `in_progress`，不补拍形式截图；③够不着 + 影响高（原生对话框/OS 权限）→ OS 级自动化，人工只兜底；④人测兜底 → Agent 先自动产出测试路线（步骤/输入/预期/证据点），人实测确认；证据 = 路线原文 + 人的确认记录。

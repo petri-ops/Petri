@@ -2,7 +2,7 @@
 /**
  * scripts/post-s7-dependency-parity-gate.mjs — 三套依赖树机械对账（BLOCK-394 B-24）。
  *
- * 事实：根 / core/petri-server / frontend 三份 package.json 各自维护依赖，
+ * 事实：根 / host/server / frontend 三份 package.json 各自维护依赖，
  * 同名包版本漂移无人报警（BLOCK-105 的 knip 明确说 dependencies 不纳棘轮）。
  * 本门**不新增依赖、不升级版本、不改任何 package.json**，只做逐值 diff：
  *   ① 同名运行时依赖在三树间版本不一致 → 红（漂移）；
@@ -20,7 +20,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const PACKAGE_TREES = [
   { label: 'root', file: 'package.json' },
-  { label: 'core', file: 'core/petri-server/package.json' },
+  { label: 'core', file: 'host/server/package.json' },
   { label: 'frontend', file: 'frontend/package.json' },
 ];
 

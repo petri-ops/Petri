@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const R_SERVER = resolve(__dirname, '..', 'core', 'petri-server');
+const R_SERVER = resolve(__dirname, '..', 'host', 'server');
 const require = createRequire(import.meta.url);
 
 // 与 block49-spawn-agent-tools.test.mjs 同一自举手法：临时 DB（src/migrations 全量），
@@ -22,7 +22,7 @@ const require = createRequire(import.meta.url);
     boot.exec(fs.readFileSync(path.join(migrationsDir, f), 'utf8'));
   }
   // 计划基础表 + BLOCK-55 additive DDL（与 ai-bridge 运行时迁移同一事实源）
-  const planLifecycle = require('../core/petri-server/helpers/automation/plan-lifecycle.js');
+  const planLifecycle = require('../host/server/helpers/automation/plan-lifecycle.js');
   planLifecycle.ensurePlanBaseSchema(boot);
   planLifecycle.ensureBlock55PlanSchema(boot);
   boot.close();
@@ -32,11 +32,11 @@ const require = createRequire(import.meta.url);
   });
 }
 
-const { decideAgentToolCall } = require('../core/petri-server/agent-tools/agent-tool-policy.js');
-const { getToolContract } = require('../core/petri-server/agent-tools/registry.js');
-const { tool_plan } = require('../core/petri-server/agent-tools/plan-ui-tools.js');
-const { approvePlanDraft, applyPlanRevision } = require('../core/petri-server/helpers/automation/plan-lifecycle.js');
-const dbMod = require('../core/petri-server/db.js');
+const { decideAgentToolCall } = require('../host/server/agent-tools/agent-tool-policy.js');
+const { getToolContract } = require('../host/server/agent-tools/registry.js');
+const { tool_plan } = require('../host/server/agent-tools/plan-ui-tools.js');
+const { approvePlanDraft, applyPlanRevision } = require('../host/server/helpers/automation/plan-lifecycle.js');
+const dbMod = require('../host/server/db.js');
 const adb = dbMod.getAsyncDatabase();
 
 const USER = 'u_block55';
@@ -91,7 +91,7 @@ test("accessMode='plan' 档位等效 planMode：mutating 拒绝 + plan/只读放
 });
 
 test('UI-303 — PLAN_MODE_PROMPT_SECTION 共享常量导出且两条 agent 路径同源', () => {
-  const { PLAN_MODE_PROMPT_SECTION } = require('../core/petri-server/helpers/plans.js');
+  const { PLAN_MODE_PROMPT_SECTION } = require('../host/server/helpers/plans.js');
   assert.match(PLAN_MODE_PROMPT_SECTION, /=== 计划模式（Spec 门）===/);
   assert.match(PLAN_MODE_PROMPT_SECTION, /plan\(op="create"/);
 });

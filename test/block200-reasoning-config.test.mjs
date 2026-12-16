@@ -19,8 +19,8 @@ const require = createRequire(import.meta.url);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-reasoning-'));
 process.env.PETRI_LOCAL_DATA_DIR = tmp;
 
-const reasoningConfig = require('../core/petri-server/helpers/config/reasoning-config.js');
-const thinking = require('../core/shared-backend/llm-providers/thinking-level.js');
+const reasoningConfig = require('../host/server/helpers/config/reasoning-config.js');
+const thinking = require('../host/shared-backend/llm-providers/thinking-level.js');
 const CAPS = ['reasoning'];
 
 function clearSection() {

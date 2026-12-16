@@ -201,7 +201,7 @@ export default defineConfig({
   // /project/:id 等深层路由直接刷新时仍从 /assets 加载资源。
   base: '/',
   resolve: {
-    // 单实例 React：core/shared-packages/shared-copilot 位于 frontend 之外，Vite 8 按文件位置
+    // 单实例 React：host/shared-packages/shared-copilot 位于 frontend 之外，Vite 8 按文件位置
     // 解析会命中仓库根 node_modules 的 react 副本（双实例 → hooks dispatcher null）。
     dedupe: ['react', 'react-dom'],
     alias: {

@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const {
   buildGeneratedArtifactUrl,
   resolveGeneratedArtifactPath,
-} = require_(path.join(ROOT, 'core', 'petri-server', 'routes', 'generated-file.js'));
+} = require_(path.join(ROOT, 'host', 'server', 'routes', 'generated-file.js'));
 
 test('HK-01-1：四类产物的 URL 单一真值', () => {
   assert.equal(buildGeneratedArtifactUrl('image', 'a b.png'), '/api/generated/file/image/a%20b.png');

@@ -21,9 +21,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'b210-retention-'));
 process.env.PETRI_LOCAL_DATA_DIR = dir;
 
-const retention = require(path.join(ROOT, 'core/petri-server/helpers/config/data-retention.js'));
-const migration = require(path.join(ROOT, 'core/petri-server/helpers/storage/data-dir-migration.js'));
-const schema = require(path.join(ROOT, 'core/packages/shared-config/config-schema.js'));
+const retention = require(path.join(ROOT, 'host/server/helpers/config/data-retention.js'));
+const migration = require(path.join(ROOT, 'host/server/helpers/storage/data-dir-migration.js'));
+const schema = require(path.join(ROOT, 'host/packages/shared-config/config-schema.js'));
 
 const DAY = 24 * 60 * 60 * 1000;
 const entry = (name, daysOld, size = 100) => ({ path: `/d/${name}`, size, mtimeMs: Date.now() - daysOld * DAY });
@@ -128,7 +128,7 @@ test('BLOCK-210 — 注册面：data-retention 三键、全部 ui:none', () => {
 test('BLOCK-210 — HTTP 面：PUT 400 守卫；迁移计划缺参 400、正常 200 且 executed:false', async () => {
   const express = require('express');
   const app = express();
-  require(path.join(ROOT, 'core/petri-server/routes/data-retention.js')).registerDataRetentionRoutes(app);
+  require(path.join(ROOT, 'host/server/routes/data-retention.js')).registerDataRetentionRoutes(app);
   const server = await new Promise((resolve) => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });
   const base = `http://127.0.0.1:${server.address().port}`;
   try {

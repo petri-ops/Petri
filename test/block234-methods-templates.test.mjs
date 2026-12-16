@@ -18,8 +18,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pack = installMethodsPackFixture();
 after(() => pack.cleanup());
 
-const methods = require(path.join(ROOT, 'core/petri-server/helpers/methods-export.js'));
-const packMethods = require(path.join(ROOT, 'core/petri-server/helpers/pack/pack-methods.js'));
+const methods = require(path.join(ROOT, 'host/server/helpers/methods-export.js'));
+const packMethods = require(path.join(ROOT, 'host/server/helpers/pack/pack-methods.js'));
 
 function renderReport() {
   return methods._buildReportHtml({

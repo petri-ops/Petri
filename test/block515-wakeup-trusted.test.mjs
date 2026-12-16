@@ -35,11 +35,11 @@ fs.mkdirSync(process.env.PETRI_LOCAL_DATA_DIR, { recursive: true });
 const { runMigrations } = require('../src/migration-runner');
 await runMigrations(dbPath, path.join(REPO_ROOT, 'src', 'migrations'));
 
-const store = require('../core/petri-server/helpers/automation-store.js');
-const runner = require('../core/petri-server/helpers/automation/automation-runner.js');
+const store = require('../host/server/helpers/automation-store.js');
+const runner = require('../host/server/helpers/automation/automation-runner.js');
 
 // 注册表声明面（同步内置名单；校验用已知存在的工具名）
-const { listBuiltinToolNames } = require('../core/petri-server/agent-tools/registry.js');
+const { listBuiltinToolNames } = require('../host/server/agent-tools/registry.js');
 const knownTools = listBuiltinToolNames();
 assert.ok(Array.isArray(knownTools) && knownTools.length >= 2, `registry 内置名单应非空：${knownTools.length}`);
 const KNOWN_TOOL = knownTools[0];
@@ -141,7 +141,7 @@ test('runner：trusted schedule 提交带 automationMode=trusted + autoToolAllow
 });
 
 test('interceptor：白名单外硬拒绝（不进审批队列）；白名单内放行进正常决策；无白名单零变化', async () => {
-  const { createAgentToolInterceptor } = require('../core/petri-server/agent-tools/agent-tool-interceptor.js');
+  const { createAgentToolInterceptor } = require('../host/server/agent-tools/agent-tool-interceptor.js');
   const entryFor = (name) => ({
     contract: { category: 'read', sideEffect: 'none' },
     definition: { function: { name, parameters: { type: 'object', properties: {} } } },

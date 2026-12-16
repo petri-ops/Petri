@@ -17,7 +17,7 @@ import { test } from 'node:test';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MODULE = path.join(ROOT, 'core', 'petri-server', 'helpers', 'tools', 'notebook-edit.js');
+const MODULE = path.join(ROOT, 'host', 'server', 'helpers', 'tools', 'notebook-edit.js');
 const load = () => require(MODULE);
 
 const ipynb = (cells) => JSON.stringify({
@@ -79,7 +79,7 @@ test('执行参数构造：借道 workspace_exec，语言驱动映射 + 既有�
 
 test('红线：不碰产品安全边界与既有工具注册', () => {
   const scheme = fs.readFileSync(path.join(ROOT, 'src', 'main', 'pack-ui', 'scheme.js'), 'utf8');
-  const policy = fs.readFileSync(path.join(ROOT, 'core', 'petri-server', 'agent-tools', 'agent-tool-policy.js'), 'utf8');
+  const policy = fs.readFileSync(path.join(ROOT, 'host', 'server', 'agent-tools', 'agent-tool-policy.js'), 'utf8');
   assert.match(scheme, /protocol\.handle\(SCHEME/, 'pack handler 未改');
   assert.match(policy, /MUTATING_SIDE_EFFECTS/, '既有策略门未改');
 });

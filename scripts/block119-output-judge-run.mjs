@@ -28,7 +28,7 @@ process.env.NODE_USE_ENV_PROXY = process.env.NODE_USE_ENV_PROXY || '1';
 const { judgeOutput, buildJudgeRequest, JUDGE_INPUT_LIMITS } = require('./lib/harness/judge-core.mjs');
 const { probeStability } = require('./lib/harness/stability-core.mjs');
 const { resolveCloudJudgeOverrides, anchorJudgeDecisionDb } = require('./lib/harness/judge-supply.mjs');
-const decisionApi = require('../core/petri-server/helpers/decision-api.js');
+const decisionApi = require('../host/server/helpers/decision-api.js');
 
 const SEPARATOR = String.fromCharCode(10);
 const TRANSCRIPT_DIR = path.join(root, '.petri-dev-user-data', 'data', 'llm-transcripts');

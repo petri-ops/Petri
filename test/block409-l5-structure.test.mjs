@@ -48,16 +48,16 @@ test('L5-1 负测：core-utils 之外不得定义 resolveCore/resolveCoreRoot（
 test('L5-1 附带修复：terminal snapshot command 不再丢子路径（mirror 丢参 bug）', () => {
   const src = read('src/ipc/terminal.js');
   assert.doesNotMatch(src, /resolveCore\(\.\.\._parts\)/, '丢参签名已退役');
-  assert.match(src, /resolveCore\("petri-server", "server\.js"\)/, '调用点带子路径');
+  assert.match(src, /resolveCore\("server", "server\.js"\)/, '调用点带子路径');
 });
 
 
 // ---- L5-2 / L-39：双表跨一致性锚（单一 schema 生成两视图=补腿；锚先落） ----
 test('L5-2 跨表锚：CONTRACTS ⊆ TOOL_METADATA（源码键扫描——registry 有 DB 侧效应不可整模块导入）', async () => {
-  const { TOOL_METADATA } = await import('../core/petri-server/agent-tools/tool-metadata.js');
+  const { TOOL_METADATA } = await import('../host/server/agent-tools/tool-metadata.js');
   // 源码键扫描（registry.js 装载有 DB 侧效应，整模块导入在测试环境不可行——
   // 与 k4 源码扫描同族口径；CONTRACTS 键 = '"name": "xxx"' 形态）
-  const registrySrc = read('core/petri-server/agent-tools/registry.js');
+  const registrySrc = read('host/server/agent-tools/registry.js');
   // 注意 [a-z0-9_]+：model3d 系含数字——[a-z_]+ 会在 '3' 断开（历史提取口径 bug 实测锚定）
   // W3-06（2026-12-07）：键名兼容带引号形态——generate.* 四工具的键是
   // `'generate.image':`（规范名含点），裸标识符正则看不见它们 = 假 orphan。
@@ -86,8 +86,8 @@ test('L5-2 文档定性统一：backlog 2c 行加第五轮复核注记（职责�
 test('L5-6 engines：三份 package.json node>=24 对齐（机械锚）', () => {
   const rootPkg = JSON.parse(read('package.json'));
   const fePkg = JSON.parse(read('frontend/package.json'));
-  const corePkg = JSON.parse(read('core/petri-server/package.json'));
-  for (const [name, pkg] of [['root', rootPkg], ['frontend', fePkg], ['core', corePkg]]) {
+  const corePkg = JSON.parse(read('host/server/package.json'));
+  for (const [name, pkg] of [['root', rootPkg], ['frontend', fePkg], ['host', corePkg]]) {
     assert.equal(pkg.engines?.node, '>=24', `${name} engines.node 缺失或不一致`);
   }
 });

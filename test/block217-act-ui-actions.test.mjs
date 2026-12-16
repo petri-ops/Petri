@@ -31,13 +31,13 @@ db.close();
 process.env.PETRI_DB_PATH = path.join(tempRoot, 'petri.db');
 process.env.PETRI_LOCAL_DATA_DIR = dataDir;
 // act-tools 依赖 agent_audit/copilot_settings；生产由 helpers/agent/act-tool 幂等建表。
-require('../core/petri-server/helpers/agent/act-tool.js');
+require('../host/server/helpers/agent/act-tool.js');
 
-const packRegistry = require('../core/shared-backend/pack-registry.js');
-const actTools = require('../core/petri-server/agent-tools/act-tools.js');
-const browserDefs = require('../core/petri-server/agent-tools/tool-defs/browser.js');
-const { getProviderToolDefs } = require('../core/petri-server/agent-tools/registry.js');
-const { buildToolResultEvent } = require('../core/petri-server/agent-tools/tool-events.js');
+const packRegistry = require('../host/shared-backend/pack-registry.js');
+const actTools = require('../host/server/agent-tools/act-tools.js');
+const browserDefs = require('../host/server/agent-tools/tool-defs/browser.js');
+const { getProviderToolDefs } = require('../host/server/agent-tools/registry.js');
+const { buildToolResultEvent } = require('../host/server/agent-tools/tool-events.js');
 
 function writePack({ enabled = true, actionSurface = 'lab' } = {}) {
   fs.writeFileSync(path.join(packRoot, 'pack.json'), JSON.stringify({

@@ -27,24 +27,24 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
 
   describe('loop-orchestrator.js', () => {
     it('should require without error', async () => {
-      const mod = await import(pathToFileURL(resolve('core/petri-server/loop-orchestrator.js')).href);
+      const mod = await import(pathToFileURL(resolve('host/server/loop-orchestrator.js')).href);
       assert.ok(mod, 'module should be loaded');
     });
 
     it('should export runLoop function', async () => {
-      const { runLoop } = await import(pathToFileURL(resolve('core/petri-server/loop-orchestrator.js')).href);
+      const { runLoop } = await import(pathToFileURL(resolve('host/server/loop-orchestrator.js')).href);
       assert.strictEqual(typeof runLoop, 'function', 'runLoop should be a function');
     });
 
     it('runLoop should be async function', async () => {
-      const { runLoop } = await import(pathToFileURL(resolve('core/petri-server/loop-orchestrator.js')).href);
+      const { runLoop } = await import(pathToFileURL(resolve('host/server/loop-orchestrator.js')).href);
       assert.ok(runLoop.constructor.name === 'AsyncFunction', 'runLoop should be async');
     });
 
     it('should NOT reference harness-workflow-state', async () => {
       const fs = await import('fs');
       const content = fs.readFileSync(
-        resolve('core/petri-server/loop-orchestrator.js'),
+        resolve('host/server/loop-orchestrator.js'),
         'utf8'
       );
       const matches = content.match(/require.*harness-workflow-state|harnessWorkflowState/g);
@@ -58,12 +58,12 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
 
   describe('conversation-adapter.js', () => {
     it('should require without error', async () => {
-      const mod = await import(pathToFileURL(resolve('core/petri-server/conversation-adapter.js')).href);
+      const mod = await import(pathToFileURL(resolve('host/server/conversation-adapter.js')).href);
       assert.ok(mod, 'module should be loaded');
     });
 
     it('should export required functions', async () => {
-      const mod = await import(pathToFileURL(resolve('core/petri-server/conversation-adapter.js')).href);
+      const mod = await import(pathToFileURL(resolve('host/server/conversation-adapter.js')).href);
       assert.strictEqual(typeof mod.appendAssistantMessage, 'function');
       assert.strictEqual(typeof mod.appendUserMessage, 'function');
       assert.strictEqual(typeof mod.saveChatTurnToMemory, 'function');
@@ -75,7 +75,7 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
     });
 
     it('should re-export conversation helpers', async () => {
-      const mod = await import(pathToFileURL(resolve('core/petri-server/conversation-adapter.js')).href);
+      const mod = await import(pathToFileURL(resolve('host/server/conversation-adapter.js')).href);
       assert.strictEqual(typeof mod.getOrCreateActiveConversation, 'function');
       assert.strictEqual(typeof mod.appendMessageToConversation, 'function');
       assert.strictEqual(typeof mod._maybeAutoTitleConversation, 'function');
@@ -85,22 +85,22 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
 
   describe('agent-runner.js facade', () => {
     it('should require without error', async () => {
-      const mod = await import(pathToFileURL(resolve('core/petri-server/agent-runner.js')).href);
+      const mod = await import(pathToFileURL(resolve('host/server/agent-runner.js')).href);
       assert.ok(mod, 'module should be loaded');
     });
 
     it('should export runAgentLoop function', async () => {
-      const { runAgentLoop } = await import(pathToFileURL(resolve('core/petri-server/agent-runner.js')).href);
+      const { runAgentLoop } = await import(pathToFileURL(resolve('host/server/agent-runner.js')).href);
       assert.strictEqual(typeof runAgentLoop, 'function', 'runAgentLoop should be a function');
     });
 
     it('runAgentLoop should be async function', async () => {
-      const { runAgentLoop } = await import(pathToFileURL(resolve('core/petri-server/agent-runner.js')).href);
+      const { runAgentLoop } = await import(pathToFileURL(resolve('host/server/agent-runner.js')).href);
       assert.ok(runAgentLoop.constructor.name === 'AsyncFunction', 'runAgentLoop should be async');
     });
 
     it('should export 5 named functions (signature unchanged)', async () => {
-      const mod = await import(pathToFileURL(resolve('core/petri-server/agent-runner.js')).href);
+      const mod = await import(pathToFileURL(resolve('host/server/agent-runner.js')).href);
       const namedExports = Object.keys(mod).filter(
         k => !k.startsWith('default') && !k.startsWith('module')
       );
@@ -116,7 +116,7 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
     });
 
     it('runAgentLoop should be callable with documented parameters', async () => {
-      const { runAgentLoop } = await import(pathToFileURL(resolve('core/petri-server/agent-runner.js')).href);
+      const { runAgentLoop } = await import(pathToFileURL(resolve('host/server/agent-runner.js')).href);
       // runAgentLoop uses destructuring with defaults, so length reports all params
       // We verify it's a function that can be called
       assert.ok(typeof runAgentLoop === 'function', 'runAgentLoop should be callable');
@@ -156,7 +156,7 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
       // desktop-agent-prompt 的 strip 把该标记后的整段切掉，模型从未看到（含 Act 反馈/
       // vision 指引/Action Card 协议段；规则块已覆盖语义）+ demo 路径渲染 import 摘除；
       // BLOCK-172 CP-6 MEMORY.md 写入指引恢复为 strip 后注入（+2 行接线，见 W10-08 契约）。
-      { file: 'core/petri-server/agent-runner.js', anchor: 973 },
+      { file: 'host/server/agent-runner.js', anchor: 973 },
       // BLOCK-508 重锚 1579→1647（+68）：循环层 stall-resume 接线（import/重放过滤入口/
       // 有界续跑 for(;;)/stall 决策与去重），修复「已出字后停摆→break→手动重试」痛点。
       // 纯逻辑在独立模块 loop-stall-resume.js（本文件只薄接线）；按本测试纪律显式重锚留因，
@@ -179,20 +179,20 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
       // LoopRun 起点建立、工具调用经 executeToolWithHarness/applyHarnessToolGuards
       // （逻辑全部在独立 harness-integration.js + helpers/harness/*），以及验证红
       // 自动重试时的系统提示注入；无 harness 上下文（裸驱动/子 agent）零事件零变化。
-      { file: 'core/petri-server/loop-orchestrator.js', anchor: 962 },
-      // KERNEL-SDK-S4：result-cards 实现迁入 core/packages/kernel/loop/result-cards.js；旧路径薄 shim 2 行（棘轮下调）。
-      { file: 'core/petri-server/helpers/loop-orchestrator/result-cards.js', anchor: 2 },
-      { file: 'core/petri-server/helpers/loop-orchestrator/vision-cache.js', anchor: 43 },
+      { file: 'host/server/loop-orchestrator.js', anchor: 962 },
+      // KERNEL-SDK-S4：result-cards 实现迁入 host/packages/kernel/loop/result-cards.js；旧路径薄 shim 2 行（棘轮下调）。
+      { file: 'host/server/helpers/loop-orchestrator/result-cards.js', anchor: 2 },
+      { file: 'host/server/helpers/loop-orchestrator/vision-cache.js', anchor: 43 },
       // UPG-P1-01 重锚 352→391（+39）：新增 checkpoint 透传字段 + 从 loop-orchestrator 迁入
       // _loopPersistPhase 实现（原 963 行巨型文件净零保持；纯搬运行为不变）。
-      { file: 'core/petri-server/helpers/loop-orchestrator/run-persistence.js', anchor: 20 }, // KERNEL-SDK-S6：实现迁入 core/packages/kernel-adapters/loop/run-persistence.js，旧路径薄 host binder
-      { file: 'core/petri-server/helpers/loop-orchestrator/provider-turn.js', anchor: 300 },
+      { file: 'host/server/helpers/loop-orchestrator/run-persistence.js', anchor: 20 }, // KERNEL-SDK-S6：实现迁入 host/packages/kernel-adapters/loop/run-persistence.js，旧路径薄 host binder
+      { file: 'host/server/helpers/loop-orchestrator/provider-turn.js', anchor: 300 },
       // UPG-P1-01：post-turn 401→444（+43）——Plan 缺口收集/失败解释/验收投票反馈
       // 委托 harness-integration，主文件仅新增薄调用与 checkpoint 透传；旧路径零变化。
-      { file: 'core/petri-server/helpers/loop-orchestrator/post-turn.js', anchor: 22 },
+      { file: 'host/server/helpers/loop-orchestrator/post-turn.js', anchor: 22 },
       // UPG-P1-01 新增薄接线模块纳入棘轮（逻辑在 helpers/harness/*，本文件只做接线）。
-      { file: 'core/petri-server/helpers/loop-orchestrator/harness-integration.js', anchor: 21 },
-      { file: 'core/petri-server/conversation-adapter.js', anchor: 465 },
+      { file: 'host/server/helpers/loop-orchestrator/harness-integration.js', anchor: 21 },
+      { file: 'host/server/conversation-adapter.js', anchor: 465 },
     ];
     // 行数口径与 `wc -l` 一致（末行换行不额外计 1）。此前 readLines 用 split('\n').length，
     // 比 wc -l 恒多 1，而锚值来自 wc -l 口径 → 两个断言长期互相打架（POST-S7 H0 抓真）。

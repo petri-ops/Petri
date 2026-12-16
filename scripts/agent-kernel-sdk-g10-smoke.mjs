@@ -41,7 +41,7 @@ async function runSmoke() {
   if (providerType !== 'openai-compatible') throw new Error(`provider_type_unsupported:${providerType}`);
   if (!baseUrl || !model) throw new Error('model_profile_incomplete');
 
-  const { createCredentialStore } = require(path.join(ROOT, 'core/petri-server/helpers/credential-store.js'));
+  const { createCredentialStore } = require(path.join(ROOT, 'host/server/helpers/credential-store.js'));
   const credentialStore = createCredentialStore({ settingsDir: dataDir });
   secret = String(credentialStore.get('deepseek') || '');
   const credentialProvided = secret.length > 0;
@@ -53,7 +53,7 @@ async function runSmoke() {
   const startedAt = Date.now();
   let run;
   try {
-    const cliPath = path.join(ROOT, 'core/packages/kernel-cli/cli.js');
+    const cliPath = path.join(ROOT, 'host/packages/kernel-cli/cli.js');
     const env = {
       ...process.env,
       KERNEL_CLI_API_KEY: secret,
@@ -114,7 +114,7 @@ async function runSmoke() {
       persisted: false,
     },
     command: {
-      kernelCli: 'core/packages/kernel-cli/cli.js',
+      kernelCli: 'host/packages/kernel-cli/cli.js',
       args: ['--provider', 'openai-compatible', '--goal', goal, '--json', '--no-orchestrator', '--max-steps', '2', '--store', '<tmp>'],
       apiKeyTransport: 'child_process env KERNEL_CLI_API_KEY (memory only)',
     },

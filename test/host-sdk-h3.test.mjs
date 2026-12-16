@@ -15,10 +15,10 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const readJson = (rel) => JSON.parse(read(rel));
-const Database = require(path.join(ROOT, 'core/petri-server/node_modules/better-sqlite3'));
-const hostRuntime = require(path.join(ROOT, 'core/packages/host-runtime/index.js'));
-const hostPolicy = require(path.join(ROOT, 'core/packages/host-policy/index.js'));
-const hostTools = require(path.join(ROOT, 'core/packages/host-tools/index.js'));
+const Database = require(path.join(ROOT, 'host/server/node_modules/better-sqlite3'));
+const hostRuntime = require(path.join(ROOT, 'host/packages/host-runtime/index.js'));
+const hostPolicy = require(path.join(ROOT, 'host/packages/host-policy/index.js'));
+const hostTools = require(path.join(ROOT, 'host/packages/host-tools/index.js'));
 
 function sha256Hex(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -77,35 +77,35 @@ function sqliteQuery(databasePath, sql, params = []) {
 }
 
 test('H3 包面与边界：0.x 元数据/导出/文档、冻结 schema 未改、边界门禁正负例与依赖隔离', async () => {
-  const pkg = readJson('core/packages/host-runtime/package.json');
+  const pkg = readJson('host/packages/host-runtime/package.json');
   assert.equal(pkg.name, '@petri/host-runtime');
   assert.equal(pkg.version, '1.0.0');
   assert.equal(pkg.private, true);
   assert.equal(pkg.main, 'index.js');
   assert.equal(pkg.types, 'index.d.ts');
   assert.equal(pkg.exports['.'].default, './index.js');
-  assert.ok(read('core/packages/host-runtime/README.md').trim().length > 80);
-  assert.ok(read('core/packages/host-runtime/CHANGELOG.md').includes('0.1.0-preview.0'));
+  assert.ok(read('host/packages/host-runtime/README.md').trim().length > 80);
+  assert.ok(read('host/packages/host-runtime/CHANGELOG.md').includes('0.1.0-preview.0'));
   assert.equal(hostRuntime.HOST_RUNTIME_API_VERSION, 1);
   assert.equal(hostRuntime.HOST_RUNTIME_SCHEMA_VERSION, 1);
   assert.equal(typeof hostRuntime.createHostRuntime, 'function');
 
-  const freeze = readJson('core/packages/kernel/sdk/protocol.v1.freeze.json');
-  const schemaSha = sha256Hex(fs.readFileSync(path.join(ROOT, 'core/packages/kernel/sdk/protocol.v1.schema.json')));
+  const freeze = readJson('host/packages/kernel/sdk/protocol.v1.freeze.json');
+  const schemaSha = sha256Hex(fs.readFileSync(path.join(ROOT, 'host/packages/kernel/sdk/protocol.v1.schema.json')));
   assert.equal(schemaSha, freeze.schemaSha256, 'protocol v1 schema 冻结 sha 不得变化');
   assert.equal(schemaSha, 'ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483');
 
   const runtimeFiles = [
-    'core/packages/host-runtime/index.js',
-    'core/packages/host-runtime/lib/common.js',
-    'core/packages/host-runtime/lib/migrations.js',
-    'core/packages/host-runtime/lib/stores/run-store.js',
-    'core/packages/host-runtime/lib/stores/tool-job-store.js',
-    'core/packages/host-runtime/lib/stores/local-event-store.js',
-    'core/packages/host-runtime/lib/stores/approval-store.js',
-    'core/packages/host-runtime/lib/stores/idempotency-store.js',
-    'core/packages/host-runtime/lib/stores/artifact-store.js',
-    'core/packages/host-runtime/lib/stores/audit-store.js',
+    'host/packages/host-runtime/index.js',
+    'host/packages/host-runtime/lib/common.js',
+    'host/packages/host-runtime/lib/migrations.js',
+    'host/packages/host-runtime/lib/stores/run-store.js',
+    'host/packages/host-runtime/lib/stores/tool-job-store.js',
+    'host/packages/host-runtime/lib/stores/local-event-store.js',
+    'host/packages/host-runtime/lib/stores/approval-store.js',
+    'host/packages/host-runtime/lib/stores/idempotency-store.js',
+    'host/packages/host-runtime/lib/stores/artifact-store.js',
+    'host/packages/host-runtime/lib/stores/audit-store.js',
   ];
   const runtimeSource = runtimeFiles.map(read).join('\n');
   assert.equal(/require\(['"](?:better-sqlite3|electron|express|petri-server|shared-backend)[^'"]*['"]\)/.test(runtimeSource), false, 'host-runtime 不得绑定宿主或具体 SQLite 包');
@@ -121,7 +121,7 @@ test('H3 包面与边界：0.x 元数据/导出/文档、冻结 schema 未改、
 
   const tmp = makeTmpDir('petri-h3-boundary-');
   try {
-    const badDir = path.join(tmp, 'core/packages/host-runtime');
+    const badDir = path.join(tmp, 'host/packages/host-runtime');
     fs.mkdirSync(badDir, { recursive: true });
     fs.writeFileSync(path.join(badDir, 'bad.js'), "const db = require('better-sqlite3');\nconst secret = process.env.PETRI_SECRET;\nconst petri = require('../../petri-server/db');\n");
     const negative = boundary.scanHostSdkBoundary(tmp);

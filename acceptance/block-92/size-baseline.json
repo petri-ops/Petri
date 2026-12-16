@@ -103,7 +103,7 @@
       "module": "W-02",
       "lines": 623,
       "bytes": 22059,
-      "sha256": "5583098b47462a1853dc94f606284e17ba7b0d0d96a8174bd3350a9b3085dffc"
+      "sha256": "9de71f8b3d242492bf62e6faf3aff4448d2c9714514edba7598f4b142fb6088c"
     },
     {
       "path": "frontend/src/components/result-studio/ResultStudioChangeSetPanel.tsx",
@@ -114,7 +114,7 @@
       "sha256": "0abc71f5c0adf116edcf0353c4fc0893de0b770439ed8e5ac43f884547f7e985"
     },
     {
-      "path": "core/shared-backend/result-changeset-service.js",
+      "path": "host/shared-backend/result-changeset-service.js",
       "wave": "C",
       "module": "W-04",
       "lines": 769,
@@ -122,23 +122,23 @@
       "sha256": "815ab76889eadbc2edad8627c72759272702e1eda925cfa1c4b53ce5159ab702"
     },
     {
-      "path": "core/petri-server/helpers/tools-executor.js",
+      "path": "host/server/helpers/tools-executor.js",
       "wave": "C",
       "module": "P-03",
       "lines": 37,
       "bytes": 2661,
-      "sha256": "d3a51b526849b9938dbb720ff491365b34e80ddc8c86f99a1ccd18c1b65a564e"
+      "sha256": "a0858fbcc08b40bc14e398427732675d38ac576013deb1e910dbc663889213cf"
     },
     {
-      "path": "core/petri-server/db.js",
+      "path": "host/server/db.js",
       "wave": "C",
       "module": "P-01",
       "lines": 1537,
       "bytes": 54376,
-      "sha256": "52a6070ea26c84be69ece85ee39eb5328ec35304c47d9e3abacf4eb591b24d7f"
+      "sha256": "e349ef34f274efcac4251e2c603ee379ee6c72516b2578465aa1ee7a630e6b9a"
     },
     {
-      "path": "core/shared-backend/result-studio-repository.js",
+      "path": "host/shared-backend/result-studio-repository.js",
       "wave": "C",
       "module": "W-04",
       "lines": 1793,
@@ -146,7 +146,7 @@
       "sha256": "ef344a765d5a14899b5bd6d08002d5015fb6b959464a57d738e5dd6d35061201"
     },
     {
-      "path": "core/petri-server/agent-tools/workspace-tools.js",
+      "path": "host/server/agent-tools/workspace-tools.js",
       "wave": "C",
       "module": "P-03",
       "lines": 1687,
@@ -154,7 +154,7 @@
       "sha256": "964dcb8c1cd3e921e08515789ba82d54dcc411df9e045b6b4dfd2f3a9547d2b9"
     },
     {
-      "path": "core/petri-server/mcp/registry.js",
+      "path": "host/server/mcp/registry.js",
       "wave": "C",
       "module": "P-02",
       "lines": 984,
@@ -162,7 +162,7 @@
       "sha256": "cbc341001d292d3ce215bb6ca412c65ca31b99481ac80ac1403abb97a6ef8dbf"
     },
     {
-      "path": "core/shared-backend/result-studio-lifecycle.js",
+      "path": "host/shared-backend/result-studio-lifecycle.js",
       "wave": "C",
       "module": "W-04",
       "lines": 936,
@@ -170,7 +170,7 @@
       "sha256": "4f267fd825c91db336df7284f0079888ef14eba7c8c733bc24e3a47e8b34316a"
     },
     {
-      "path": "core/shared-backend/result-replay-service.js",
+      "path": "host/shared-backend/result-replay-service.js",
       "wave": "C",
       "module": "W-04",
       "lines": 712,
@@ -178,7 +178,7 @@
       "sha256": "999488871d51b9233095b4bc2b12ae09d8881e2d4b20cf7996915557ecd52741"
     },
     {
-      "path": "core/shared-backend/git-adapter.js",
+      "path": "host/shared-backend/git-adapter.js",
       "wave": "C",
       "module": "P-01",
       "lines": 1396,
@@ -190,8 +190,8 @@
       "wave": "D",
       "module": "P-01",
       "lines": 776,
-      "bytes": 37957,
-      "sha256": "63bb383679f53e8ef4eec23d05d8b4a3b94fea545f8d78e38389884353dd82b8"
+      "bytes": 37951,
+      "sha256": "5917e88fcf6a18c7de127f98b30a51ad80011ad1aa83df6778c7079327b906f7"
     },
     {
       "path": "frontend/src/components/desktop/desktop.css",
@@ -226,7 +226,7 @@
       "sha256": "60572e3d6c258e73078dccd62217bf6a8161a47e7c979b1524ef068fac6f7d4d"
     },
     {
-      "path": "core/shared-backend/skill-schema.js",
+      "path": "host/shared-backend/skill-schema.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1345,
@@ -242,7 +242,7 @@
       "sha256": "fc02f22426e3ca79c519bc3664aad3edc4259261df625a1c9a8ddb70bd8c9765"
     },
     {
-      "path": "core/petri-server/helpers/scene3d.js",
+      "path": "host/server/helpers/scene3d.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1281,
@@ -250,15 +250,15 @@
       "sha256": "4fee165999112344f5881092a1e3b114bc3de129b3ae0d57571f2a52ea433311"
     },
     {
-      "path": "core/petri-server/agent-task-store.js",
+      "path": "host/server/agent-task-store.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1271,
-      "bytes": 52919,
-      "sha256": "632a43d1bbe987125c1af8a2fff7c36bfc32e89205c45258405c3f691b406fce"
+      "bytes": 52913,
+      "sha256": "559e79ab2873faae08921bb00af0a23ff469df188fa8018a2d452ccfbc7bff99"
     },
     {
-      "path": "core/petri-server/agent-tools/learning.js",
+      "path": "host/server/agent-tools/learning.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1256,
@@ -266,15 +266,15 @@
       "sha256": "f18b60d7c472901c130189898d7a57d18de246f01aa0e240b15cadcfdf063d9c"
     },
     {
-      "path": "core/shared-backend/skill-runtime.js",
+      "path": "host/shared-backend/skill-runtime.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1139,
       "bytes": 32229,
-      "sha256": "404654f62b00c2e52706f3f9caa234637a4464a710490b10cf405f463e5fb58a"
+      "sha256": "1c7613b34db22d02f3eba9b214d11cae664744f6f3f035c5eb32b2e8585ce420"
     },
     {
-      "path": "core/shared-backend/result-changeset-service/baseline-cohort.js",
+      "path": "host/shared-backend/result-changeset-service/baseline-cohort.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1110,
@@ -282,7 +282,7 @@
       "sha256": "9b4943ebb626532b5025b882b9a94e77d67f4f2b33173899db144c0c4f4d9106"
     },
     {
-      "path": "core/petri-server/agent-tools/spawn-agent-tools.js",
+      "path": "host/server/agent-tools/spawn-agent-tools.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1086,
@@ -298,7 +298,7 @@
       "sha256": "fc05ccd5a7727248e9514bc7c9e85a685ff7922c118e405a4f16e886d84507dd"
     },
     {
-      "path": "core/shared-backend/result-compare-service.js",
+      "path": "host/shared-backend/result-compare-service.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1072,
@@ -326,8 +326,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1030,
-      "bytes": 53403,
-      "sha256": "5f1d37c120690080b9c3f7a9350bb20b616d0ce5dac115992b82df153e6329ea"
+      "bytes": 53385,
+      "sha256": "8a6debe6408c5879e1562370c813c6d8fd6249bc166dded5631c5ee4af808334"
     },
     {
       "path": "frontend/src/components/copilot/ToolActivityList.tsx",
@@ -338,7 +338,7 @@
       "sha256": "afd0d3f1a098c9a103eb07fc0a28f13a5e36ca7da32dff5edab750f1e3f99e11"
     },
     {
-      "path": "core/shared-backend/result-replay-service/cohort-package.js",
+      "path": "host/shared-backend/result-replay-service/cohort-package.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1019,
@@ -362,7 +362,7 @@
       "sha256": "a26ce0c08b135e4497dc31586c7ce442bdacb25f360d290afcb94b74b4cc0a48"
     },
     {
-      "path": "core/petri-server/agent-runner.js",
+      "path": "host/server/agent-runner.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 972,
@@ -370,7 +370,7 @@
       "sha256": "a825807bc29dbccabcdaff9cab8b3ba58d384ddd8a12babfde786901dc758b1d"
     },
     {
-      "path": "core/petri-server/loop-orchestrator.js",
+      "path": "host/server/loop-orchestrator.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 962,
@@ -386,7 +386,7 @@
       "sha256": "781b67630a9183d9925c1a80d7fb472a57eec138de7d8d5393dbcd7d504c0421"
     },
     {
-      "path": "core/shared-backend/scientific-replay-package.js",
+      "path": "host/shared-backend/scientific-replay-package.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 939,
@@ -410,7 +410,7 @@
       "sha256": "4a055907f0c6cffe3f4bdaf2e8fbc39a5b0b8b8129c6fb794cbef015c334d87f"
     },
     {
-      "path": "core/petri-server/mcp/registry/run-plugin-script.js",
+      "path": "host/server/mcp/registry/run-plugin-script.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 912,
@@ -418,7 +418,7 @@
       "sha256": "ca68aecfc0c841e3910c0f0b8f267054bf45f63ce58935925c41ab756e1580a4"
     },
     {
-      "path": "core/petri-server/plugin-loader.js",
+      "path": "host/server/plugin-loader.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 906,
@@ -426,7 +426,7 @@
       "sha256": "048904bca6ce777ef027dcdb277056098632416953a9f59cfb5b1e7b8a6304c2"
     },
     {
-      "path": "core/shared-packages/shared-copilot/copilotMarkdown.tsx",
+      "path": "host/shared-packages/shared-copilot/copilotMarkdown.tsx",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 896,
@@ -434,15 +434,15 @@
       "sha256": "9f58b58670ec4731de495ff2a138146046a5d8ebf681693ef17ac16b21ea34a8"
     },
     {
-      "path": "core/shared-backend/result-workflow-graph.js",
+      "path": "host/shared-backend/result-workflow-graph.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 889,
       "bytes": 37866,
-      "sha256": "2a4500eb0e6129e20359c99aaaf91836c2317c258abdbf03bafc94e58421e40f"
+      "sha256": "9dac258a768d39baa6a0d0b614cfe6e9932e6b6b0923f87953879bd284669be8"
     },
     {
-      "path": "core/shared-backend/skill-registry.js",
+      "path": "host/shared-backend/skill-registry.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 882,
@@ -450,7 +450,7 @@
       "sha256": "da47c13575d39b4307d58517d769b659f1ec72b2a5bef710e536b90aad8e739a"
     },
     {
-      "path": "core/petri-server/helpers/knowledge-space.js",
+      "path": "host/server/helpers/knowledge-space.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 880,
@@ -458,7 +458,7 @@
       "sha256": "06265f773e95dbfdf49c027b7f317bfa4cea9365b6d074963653b7fd219b7d6b"
     },
     {
-      "path": "core/petri-server/agent-tools/tool-events.js",
+      "path": "host/server/agent-tools/tool-events.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 810,
@@ -474,7 +474,7 @@
       "sha256": "27dc93b49d5e0f44544b06b8bf9d0de22bca039d5b08369c5eadb5ef5d440806"
     },
     {
-      "path": "core/petri-server/packs/svg/svg-ops.js",
+      "path": "host/server/packs/svg/svg-ops.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 800,
@@ -498,7 +498,7 @@
       "sha256": "8b4f78e5eedbd0448eba86316cdc5822ecf75d2a8c33f1e7875e981208197fae"
     },
     {
-      "path": "core/petri-server/packs/result-studio/result-selection-tools.js",
+      "path": "host/server/packs/result-studio/result-selection-tools.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 742,
@@ -506,7 +506,7 @@
       "sha256": "1dee6d889cc856d213a669507bb058cf44a54c2992e753277b6f11400ab301a7"
     },
     {
-      "path": "core/petri-server/helpers/methods-export.js",
+      "path": "host/server/helpers/methods-export.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 730,
@@ -522,7 +522,7 @@
       "sha256": "e15d43a891f180939131cdaa8f69bdc81c60a6ee11d4205fcd3063d49c2450a7"
     },
     {
-      "path": "core/shared-backend/result-studio-contracts.js",
+      "path": "host/shared-backend/result-studio-contracts.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 721,
@@ -530,7 +530,7 @@
       "sha256": "826b30721b6c052f934fd26534ae66c3196f68d816ac79f9c11846ab546649eb"
     },
     {
-      "path": "core/petri-server/agent-tools/agent-loop-control.js",
+      "path": "host/server/agent-tools/agent-loop-control.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 713,
@@ -538,7 +538,7 @@
       "sha256": "c84d2d2d93a6a4e718cff4b445e09122dc246284d80fa0a30d757211ebb30278"
     },
     {
-      "path": "core/shared-backend/artifact-profiles.js",
+      "path": "host/shared-backend/artifact-profiles.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 701,

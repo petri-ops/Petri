@@ -4,7 +4,7 @@
 // 职责：main 实例启动时判断「:3001 上已有的进程是不是我们自己的后端」，
 // 决定 attach（复用 BLOCK-100 attach 桩，不 spawn）还是 spawn。
 // 判据 = /api/health 的实例身份三字段（instanceId/pid/dataDir，由
-// core/petri-server/routes/index.js Health 提供）；dataDir 同源才允许
+// host/server/routes/index.js Health 提供）；dataDir 同源才允许
 // attach——跨 dataDir 认领即脑裂（BLOCK-128 家族红线）。
 //
 // 缺陷史：BLOCK-414（2026-11-11）探到「3001 是自家后端」后只复用端口号、

@@ -25,7 +25,7 @@ import { findToolDeclarations } from '../scripts/post-s7-tool-declaration.mjs';
   const _createRequire = (await import('node:module')).default.createRequire;
   const _req = _createRequire(import.meta.url);
   const _here = dirname(fileURLToPath(import.meta.url));
-  const _Database = _req(resolve(_here, '..', 'core', 'petri-server', 'node_modules', 'better-sqlite3'));
+  const _Database = _req(resolve(_here, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
   const _dir = _fs.mkdtempSync(_path.resolve(_os.tmpdir(), 'petri-sweep-db-'));
   const _boot = new _Database(_path.resolve(_dir, 'petri.db'));
   const _mig = _path.resolve(_here, '..', 'src', 'migrations');

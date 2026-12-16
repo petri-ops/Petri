@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const SCAN_ROOTS = ['src', 'core', 'scripts', 'test'];
+const SCAN_ROOTS = ['src', 'host', 'scripts', 'test'];
 const BASELINE = new Set([
   // POST-S7 H5/B-22 登记：scripts/block350-perf-gate.mjs 内 process.platform 仅用于性能证据头的
   // platform 字段（sourceCommit/platform/command 三元组），无平台分支逻辑；证据元数据必须能
@@ -27,9 +27,9 @@ const BASELINE = new Set([
   'scripts/block101-startup-timeline-live.cjs',
   // BLOCK-176 W7 CP-21/22 — 技能依赖 preflight 面的 win32 差异（where/which、npm.cmd、
   // 平台门控展示字段）：探测原语属 OS 语义本身，收敛到 platform-compat 无收益，登记留痕。
-  'core/shared-backend/skill-preflight.js',
-  'core/petri-server/agent-tools/skill-tools.js',
-  'core/petri-server/routes/projection-data.js',
+  'host/shared-backend/skill-preflight.js',
+  'host/server/agent-tools/skill-tools.js',
+  'host/server/routes/projection-data.js',
   'scripts/block176-w7-live.mjs',
   // BLOCK-178 — 探针 win32 npm.cmd spawn 差异（Node spawnSync 对 .cmd 需 shell，同 W7 登记理由）
   'scripts/block178-live.mjs',
@@ -59,43 +59,43 @@ const BASELINE = new Set([
   'scripts/block340-video-live.mjs',
   // BLOCK-341 P1/P4 — Godot 桥：process.platform 仅用于二进制发现候选（win32 godot.exe）
   // 与实机证据文件名平台后缀。
-  'core/petri-server/helpers/godot/godot-provider.js',
-  'core/petri-server/helpers/godot/godot-tools.js',
+  'host/server/helpers/godot/godot-provider.js',
+  'host/server/helpers/godot/godot-tools.js',
   'scripts/block341-godot-live.mjs',
   // BLOCK-341 P5 — Blender 扩档：process.platform 仅用于二进制发现候选（win32 blender.exe）。
-  'core/petri-server/helpers/model3d/model3d-blend-ops.js',
-  'core/petri-server/agent-tools/system-info-tools.js',
-  'core/petri-server/agent-tools/workspace-tools.js',
-  'core/petri-server/agent-tools/workspace-tools/internals.js',
-  'core/petri-server/federation-terminal.js',
-  'core/petri-server/helpers/chat-file-references.js',
-  'core/petri-server/packs/computer/computer-use-host.js',
+  'host/server/helpers/model3d/model3d-blend-ops.js',
+  'host/server/agent-tools/system-info-tools.js',
+  'host/server/agent-tools/workspace-tools.js',
+  'host/server/agent-tools/workspace-tools/internals.js',
+  'host/server/federation-terminal.js',
+  'host/server/helpers/chat-file-references.js',
+  'host/server/packs/computer/computer-use-host.js',
   // NEXT-04A — Blender 可执行文件发现天然是 OS 路径差异（Windows Program Files /
   // macOS .app / where|which），属外部能力探测原语；不涉及产品行为分支，登记留痕。
-  'core/petri-server/helpers/blender-provider.js',
-  'core/petri-server/helpers/credential-store.js',
-  'core/petri-server/helpers/desktop-agent-prompt.js',
-  'core/petri-server/helpers/remote-execution/ssh-multiplexer.js',
-  'core/petri-server/mcp/ide-tools/diff.js',
-  'core/petri-server/mobile-gateway/index.js',
-  'core/petri-server/mobile-gateway/tunnel.js',
-  'core/shared-backend/capability-bundles.js',
+  'host/server/helpers/blender-provider.js',
+  'host/server/helpers/credential-store.js',
+  'host/server/helpers/desktop-agent-prompt.js',
+  'host/server/helpers/remote-execution/ssh-multiplexer.js',
+  'host/server/mcp/ide-tools/diff.js',
+  'host/server/mobile-gateway/index.js',
+  'host/server/mobile-gateway/tunnel.js',
+  'host/shared-backend/capability-bundles.js',
   // BLOCK-152 P 轨：宿主→平台键推导单源（deriveHostPlatform 缺省参数读宿主），
   // 三副本收敛落点——capability-bundles.js / build-r-bundle.mjs / runtime.js 的
   // 平台映射分支均迁入此处，登记即留痕。
-  'core/shared-backend/host-platform.js',
-  'core/shared-backend/executors/py-executor.js',
-  'core/shared-backend/executors/r-executor.js',
-  'core/shared-backend/result-studio-lifecycle.js',
-  'core/shared-backend/runtime-paths.js',
-  'core/shared-backend/runtime-resource-probe.js',
-  'core/shared-backend/runtime-resource-snapshot.js',
-  'core/shared-backend/tool-resource-sampler.js',
+  'host/shared-backend/host-platform.js',
+  'host/shared-backend/executors/py-executor.js',
+  'host/shared-backend/executors/r-executor.js',
+  'host/shared-backend/result-studio-lifecycle.js',
+  'host/shared-backend/runtime-paths.js',
+  'host/shared-backend/runtime-resource-probe.js',
+  'host/shared-backend/runtime-resource-snapshot.js',
+  'host/shared-backend/tool-resource-sampler.js',
   'scripts/block63-p1-live.mjs',
   'scripts/block63-p4-live.cjs',
   'scripts/block83-p1-plugin-live.cjs',
   // BLOCK-152 P 轨收缩：build-r-bundle.mjs 的 currentPlatform 副本已删（改
-  // require core/shared-backend/host-platform.js 单源），文件内已无
+  // require host/shared-backend/host-platform.js 单源），文件内已无
   // process.platform 读取，按基线存活纪律同步移出。
   'scripts/build-win-r-runtime-artifact.mjs',
   'scripts/build-win-runtime-artifact.mjs',
@@ -171,7 +171,7 @@ const BASELINE = new Set([
   'scripts/block323-observe-ui-live.mjs',
   // BLOCK-329 — ffmpeg 探测原语本身就是 OS 语义（win32 取 ffmpeg.exe / where，其余 which），
   // 与 skill-preflight 的 where/which 同型理由，收敛到 platform-compat 无收益，登记留痕。
-  'core/petri-server/helpers/media/ffmpeg-turntable.js',
+  'host/server/helpers/media/ffmpeg-turntable.js',
   // BLOCK-331 — 测量脚本把 process.platform 写进证据头（跨平台证据可区分），非平台分支逻辑。
   'scripts/block331-tool-output-measure.mjs',
   // BLOCK-330/331 — 契约测以 process.platform 派生断言值（证据名平台化 / 跨平台命名），
@@ -206,14 +206,14 @@ const BASELINE = new Set([
   'test/workspace-exec-error-hint.test.mjs',
   // W5-03（2026-12-07）/ UPG-P0-04 D1：atomic-file 登记表原子写——chmod 仅在 POSIX 生效
   // （win32 stat 无 POSIX 位，W7-12 已登记该保护强度限额；writeFileSync mode 传参在
-  // win32 同为最佳努力）。D1 收编后 canonical 在 core/packages/std/atomic-file.js；
-  // 旧路径 core/shared-backend/atomic-file.js 为薄 re-export（不再含 process.platform）。
-  'core/packages/std/atomic-file.js',
+  // win32 同为最佳努力）。D1 收编后 canonical 在 host/packages/std/atomic-file.js；
+  // 旧路径 host/shared-backend/atomic-file.js 为薄 re-export（不再含 process.platform）。
+  'host/packages/std/atomic-file.js',
   // HOST-SDK H2 登记：host-tools 的 Node fs/process 适配器（纯包边界）用 process.platform
   // 做 POSIX/Windows 进程终止与 platform 字段；不得依赖宿主 src/platform-compat.js，登记留痕。
-  'core/packages/host-tools/lib/node-adapters.js',
+  'host/packages/host-tools/lib/node-adapters.js',
   // HOST-SDK H4 登记：第二宿主示例 server.js 仅把 process.platform 写入 host 元数据字段，无分支逻辑。
-  'core/packages/host-sdk/examples/web-host/server.js',
+  'host/packages/host-sdk/examples/web-host/server.js',
   // PKG-1（2026-12-15）补登：packaged runtime smoke 仅把 process.platform 写入 build-subject 元数据字段；
   // win-installer smoke 用 process.platform 做 Windows 执行平台门（非 Windows 直接报错退出）。
   // 均为打包 smoke 脚本，OS 语义本身，收敛到 platform-compat 无收益，登记留痕。

@@ -149,7 +149,7 @@ function pickArtifact(outputs) {
 
 function alignDisposableDesktopIdentity(databasePath, projectId) {
   const Database = require(require.resolve('better-sqlite3', {
-    paths: [path.join(repoRoot, 'core/petri-server'), repoRoot],
+    paths: [path.join(repoRoot, 'host/server'), repoRoot],
   }));
   const sqlite = new Database(databasePath);
   try {
@@ -177,7 +177,7 @@ function alignDisposableDesktopIdentity(databasePath, projectId) {
  */
 function bindCorpusTargetConversation(databasePath, jobId, conversationId) {
   const Database = require(require.resolve('better-sqlite3', {
-    paths: [path.join(repoRoot, 'core/petri-server'), repoRoot],
+    paths: [path.join(repoRoot, 'host/server'), repoRoot],
   }));
   const sqlite = new Database(databasePath);
   try {

@@ -448,7 +448,7 @@ const desktopBridgeSurface = {
 
   // BLOCK-4: 对齐 frontend/src/lib/electron.d.ts L114-218（PHASE 1 落地后 d.ts
   // 扩展为 ADDITIVE +2 字段 cancel + onProgress，C3 修正原注释 L114-169 偏差）
-  // 主进程 SkillsSDK 单例负责真正调用 core/shared-backend/skills-sdk.js；
+  // 主进程 SkillsSDK 单例负责真正调用 host/shared-backend/skills-sdk.js；
   // progress 通过 ipcRenderer.on('skills:progress') 推送（替代 useSkillStore 旧 2s 轮询）
   skills: {
     discover: () => ipcRenderer.invoke('skills:discover'),

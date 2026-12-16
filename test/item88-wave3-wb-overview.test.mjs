@@ -19,7 +19,7 @@ const { bootstrapTestDb } = require_(path.join(ROOT, 'test', 'helpers', 'bootstr
 const dbPath = bootstrapTestDb('item88-wave3-wb-');
 
 process.env.PETRI_DB_PATH = dbPath;
-const Database = require_(path.join(ROOT, 'core', 'petri-server', 'node_modules', 'better-sqlite3'));
+const Database = require_(path.join(ROOT, 'host', 'server', 'node_modules', 'better-sqlite3'));
 
 // 迁移库补 wb 两表（026 已含则 no-op）+ 演示数据
 {
@@ -49,7 +49,7 @@ const Database = require_(path.join(ROOT, 'core', 'petri-server', 'node_modules'
   db.close();
 }
 
-const { registerWbOverviewRoutes } = require_(path.join(ROOT, 'core', 'petri-server', 'routes', 'wb-overview.js'));
+const { registerWbOverviewRoutes } = require_(path.join(ROOT, 'host', 'server', 'routes', 'wb-overview.js'));
 
 // item98：项目可见性夹具——公开/无归属项目照常可读，私有项目须归属校验。
 {

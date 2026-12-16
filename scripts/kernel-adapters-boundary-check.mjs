@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * scripts/kernel-adapters-boundary-check.mjs — KERNEL-SDK-S6 adapter 层边界门禁。
- * 扫描 core/packages/kernel-adapters/**：允许 node 内置（含 http/https 网络 adapter）与
- * core/packages/{kernel,std,shared-config}（纯共享包）；禁止直连 petri-server/shared-backend/
+ * 扫描 host/packages/kernel-adapters/**：允许 node 内置（含 http/https 网络 adapter）与
+ * host/packages/{kernel,std,shared-config}（纯共享包）；禁止直连 petri-server/shared-backend/
  * express/electron/better-sqlite3（宿主依赖必须由工厂注入）。
  */
 import fs from 'node:fs';
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const rootArg = (args.find((a) => a.startsWith('--root=')) || '').slice('--root='.length);
-const scanRoot = rootArg ? path.resolve(ROOT, rootArg) : path.join(ROOT, 'core/packages/kernel-adapters');
+const scanRoot = rootArg ? path.resolve(ROOT, rootArg) : path.join(ROOT, 'host/packages/kernel-adapters');
 const jsonMode = args.includes('--json');
 
 const BUILTIN_ALLOW = new Set([
@@ -21,9 +21,9 @@ const BUILTIN_ALLOW = new Set([
 ]);
 const ALLOWED_ROOTS = [
   scanRoot,
-  path.join(ROOT, 'core/packages/kernel'),
-  path.join(ROOT, 'core/packages/std'),
-  path.join(ROOT, 'core/packages/shared-config'),
+  path.join(ROOT, 'host/packages/kernel'),
+  path.join(ROOT, 'host/packages/std'),
+  path.join(ROOT, 'host/packages/shared-config'),
 ];
 
 function walkJs(dir, out = []) {

@@ -7,8 +7,8 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const meshAssets = require('../core/petri-server/helpers/model3d/mesh-assets.js');
-const scene3d = require('../core/petri-server/helpers/scene3d.js');
+const meshAssets = require('../host/server/helpers/model3d/mesh-assets.js');
+const scene3d = require('../host/server/helpers/scene3d.js');
 
 function tempWorkspace(prefix = 'b322-asset-') {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));

@@ -18,12 +18,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SERVER_SCRIPT = path.join(ROOT, 'scripts/kernel-protocol-loopback-server.mjs');
 const {
   createObservability, traceIdForTask, normalizeUsage, evaluateAlerts, sanitizeText,
-} = require(path.join(ROOT, 'core/packages/std/observability.js'));
-const { createHostProtocolClient } = require(path.join(ROOT, 'core/packages/host-protocol/index.js'));
-const { createWebHost } = require(path.join(ROOT, 'core/packages/host-sdk/examples/web-host/server.js'));
-const { createKernelProtocolService } = require(path.join(ROOT, 'core/petri-server/kernel-protocol/service.js'));
-const { createHostToolRegistry } = require(path.join(ROOT, 'core/petri-server/kernel-protocol/host-tools.js'));
-const { createProtocolApprovalService } = require(path.join(ROOT, 'core/petri-server/kernel-protocol/approval.js'));
+} = require(path.join(ROOT, 'host/packages/std/observability.js'));
+const { createHostProtocolClient } = require(path.join(ROOT, 'host/packages/host-protocol/index.js'));
+const { createWebHost } = require(path.join(ROOT, 'host/packages/host-sdk/examples/web-host/server.js'));
+const { createKernelProtocolService } = require(path.join(ROOT, 'host/server/kernel-protocol/service.js'));
+const { createHostToolRegistry } = require(path.join(ROOT, 'host/server/kernel-protocol/host-tools.js'));
+const { createProtocolApprovalService } = require(path.join(ROOT, 'host/server/kernel-protocol/approval.js'));
 
 function makeTmp(prefix) {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));

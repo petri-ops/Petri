@@ -11,7 +11,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { classifyDegradableError } = require('../core/petri-server/helpers/model/model-fallback-policy.js');
+const { classifyDegradableError } = require('../host/server/helpers/model/model-fallback-policy.js');
 
 test('W1-F16 负测：用户取消复合超时文案不可降级（不得在用户取消后自动续跑）', () => {
   assert.equal(classifyDegradableError('cancelled: timeout while waiting').degradable, false);

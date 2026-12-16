@@ -22,23 +22,23 @@ const path = require('path');
 const fs = require('fs');
 
 function resolveSharedBackendDir() {
-  // 开发模式：从 src/ 向上一级到 desktop 仓根，再进 core/shared-backend（去 submodule 后内嵌）
+  // 开发模式：从 src/ 向上一级到 desktop 仓根，再进 host/shared-backend（去 submodule 后内嵌）
   if (app && !app.isPackaged) {
-    const devPath = path.resolve(__dirname, '..', '..', 'core', 'shared-backend');
+    const devPath = path.resolve(__dirname, '..', '..', 'host', 'shared-backend');
     if (fs.existsSync(devPath)) return devPath;
   }
   // 打包模式：core 在 extraResources/core 下
   if (process.resourcesPath) {
-    const pkgPath = path.join(process.resourcesPath, 'core', 'shared-backend');
+    const pkgPath = path.join(process.resourcesPath, 'host', 'shared-backend');
     if (fs.existsSync(pkgPath)) return pkgPath;
   }
   // 兜底：回退到开发模式路径（即使 fs.existsSync 失败，让 require 抛错更明确）
-  return path.resolve(__dirname, '..', '..', 'core', 'shared-backend');
+  return path.resolve(__dirname, '..', '..', 'host', 'shared-backend');
 }
 
 function resolveProjectRoot() {
-  if (app && app.isPackaged && process.resourcesPath) return path.join(process.resourcesPath, 'core');
-  return path.resolve(__dirname, '..', '..', 'core');
+  if (app && app.isPackaged && process.resourcesPath) return path.join(process.resourcesPath, 'host');
+  return path.resolve(__dirname, '..', '..', 'host');
 }
 
 // Constants module-level so install/teardown code reads them once.

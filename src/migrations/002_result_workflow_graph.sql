@@ -1,6 +1,6 @@
 -- G0-RS-P5 — authoritative Result Studio workflow graph (migration 002)
 --
--- This file is generated from core/shared-backend/result-workflow-graph.js.
+-- This file is generated from host/shared-backend/result-workflow-graph.js.
 -- It only adds persistent graph snapshots; Job, Artifact and Revision Truth
 -- remain in their existing canonical tables.
 

@@ -33,7 +33,7 @@ function sourceText() {
       else if (/\.(js|mjs|cjs)$/.test(e.name)) parts.push(fs.readFileSync(p, 'utf8'));
     }
   };
-  walk(path.join(ROOT, 'core'));
+  walk(path.join(ROOT, 'host'));
   walk(path.join(ROOT, 'src'));
   return parts.join('\n');
 }
@@ -54,7 +54,7 @@ export function audit() {
     runtimeZeroDeleteTables: runtimeZeroDelete,
     existingDeletionWindows: {
       task_events: 30, copilot_messages: 90, tool_jobs: 90, loop_tables: 30,
-      source: 'core/petri-server/jobs/retention-sweeper.js + agent-task-store.js（硬编码，非用户可配）',
+      source: 'host/server/jobs/retention-sweeper.js + agent-task-store.js（硬编码，非用户可配）',
     },
   };
 }

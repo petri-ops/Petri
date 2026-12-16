@@ -17,14 +17,14 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs.js'));
-const { TOOL_METADATA } = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-metadata.js'));
-const tiers = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-surface-tiers.js'));
+const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require(path.join(ROOT, 'host/server/agent-tools/tool-defs.js'));
+const { TOOL_METADATA } = require(path.join(ROOT, 'host/server/agent-tools/tool-metadata.js'));
+const tiers = require(path.join(ROOT, 'host/server/agent-tools/tool-surface-tiers.js'));
 
 const PROMPT_FILES = [
-  'core/petri-server/agent-runner.js',
-  'core/petri-server/helpers/system-prompt.js',
-  'core/petri-server/helpers/desktop-agent-prompt.js',
+  'host/server/agent-runner.js',
+  'host/server/helpers/system-prompt.js',
+  'host/server/helpers/desktop-agent-prompt.js',
 ];
 const DEV_DB = path.join(ROOT, '.petri-dev-user-data', 'data', 'petri.db');
 

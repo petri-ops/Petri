@@ -6,7 +6,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { createModel3DSharePackage } = require('../core/petri-server/helpers/model3d/model3d-share-package.js');
+const { createModel3DSharePackage } = require('../host/server/helpers/model3d/model3d-share-package.js');
 
 function setup() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'share-'));

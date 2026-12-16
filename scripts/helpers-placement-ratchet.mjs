@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * W8-07 — core/petri-server/helpers/ 平铺文件棘轮：冻结当前顶层文件数，
+ * W8-07 — host/server/helpers/ 平铺文件棘轮：冻结当前顶层文件数，
  * 新增文件必须进域子目录；既有顶层文件只减不增。
  * 与 silent-catch-ratchet 同款（基线只减不增）。
  */
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE = path.join(ROOT, 'test', 'helpers-placement-baseline.json');
-const HELPERS = path.join(ROOT, 'core', 'petri-server', 'helpers');
+const HELPERS = path.join(ROOT, 'host', 'server', 'helpers');
 
 const args = process.argv.slice(2);
 const baseline = JSON.parse(fs.readFileSync(BASELINE, 'utf8'));

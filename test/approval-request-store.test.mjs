@@ -14,7 +14,7 @@ import { bootstrapTestDb } from './helpers/bootstrap-db.mjs';
 // W3-04：后端模块在 require/加载期即打开默认库——先自举迁移临时库（no such table: projects 根修）。
 bootstrapTestDb();
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const store = require(resolve(root, 'core/petri-server/helpers/approval-request-store.js'));
+const store = require(resolve(root, 'host/server/helpers/approval-request-store.js'));
 
 const ARGS = { command: 'format C: /q' };
 

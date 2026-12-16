@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 
 test('W1 secret-scan：git grep 真实故障必须 fail-closed（不当作无命中）', () => {
   const { adjudicateGitGrepResult } = require(
-    path.join(ROOT, 'core/petri-server/agent-tools/security-boundaries.js'),
+    path.join(ROOT, 'host/server/agent-tools/security-boundaries.js'),
   );
   assert.equal(adjudicateGitGrepResult({ exitCode: 0 }).status, 'matched');
   assert.equal(adjudicateGitGrepResult({ exitCode: 1 }).status, 'no-match');
@@ -33,7 +33,7 @@ test('W1 secret-scan：脚本已消费判据（源码锚点）', () => {
 });
 
 test('W2 全局 Origin 门：有 Origin 且不可信 → 403；无 Origin → 放行（既有语义不变）', () => {
-  const { rejectUntrustedOrigin } = require(path.join(ROOT, 'core/petri-server/bootstrap.js'));
+  const { rejectUntrustedOrigin } = require(path.join(ROOT, 'host/server/bootstrap.js'));
   assert.equal(typeof rejectUntrustedOrigin, 'function');
 
   const makeRes = () => {
@@ -78,12 +78,12 @@ test('W2 全局 Origin 门：有 Origin 且不可信 → 403；无 Origin → �
 });
 
 test('W2 全局门已挂载到 bootstrap（非仅 files 路由）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/bootstrap.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'host/server/bootstrap.js'), 'utf8');
   assert.match(src, /app\.use\(rejectUntrustedOrigin\)/);
 });
 
 test('W3 DDL 迁移：预期内已存在 → 记为 suppressed，非预期失败 → 结构化 error，且不抛', () => {
-  const { applyDdlStatements } = require(path.join(ROOT, 'core/petri-server/helpers/storage/ddl-migrate.js'));
+  const { applyDdlStatements } = require(path.join(ROOT, 'host/server/helpers/storage/ddl-migrate.js'));
   assert.equal(typeof applyDdlStatements, 'function');
 
   const calls = [];
@@ -121,7 +121,7 @@ test('W3 DDL 迁移：预期内已存在 → 记为 suppressed，非预期失败
 });
 
 test('W3 ai-memory 已接入结构化 DDL（源码锚点，四处裸 catch 清零）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/routes/ai-memory.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'host/server/routes/ai-memory.js'), 'utf8');
   assert.match(src, /ddl-migrate/);
   assert.doesNotMatch(src, /try \{ sqlite\.exec\('[^']*'\); \} catch \{\}/);
 });
@@ -154,7 +154,7 @@ test('W4 成功解压不误删目录（清理只在失败分支）', () => {
 });
 
 test('W5 MCP stdio 接线：注入硬化恒生效，命令白名单按显式 env 生效（默认不改产品能力面）', () => {
-  const { adjudicateStdioConfig } = require(path.join(ROOT, 'core/petri-server/mcp/client-manager.js'));
+  const { adjudicateStdioConfig } = require(path.join(ROOT, 'host/server/mcp/client-manager.js'));
   assert.equal(typeof adjudicateStdioConfig, 'function');
 
   // ① 注入硬化：命令/参数含 shell 元字符必红（无论是否配置白名单）
@@ -180,7 +180,7 @@ test('W5 MCP stdio 接线：注入硬化恒生效，命令白名单按显式 env
 });
 
 test('W5 spawn 点已消费判据（源码锚点：真实入口是 mcp/client-manager.js 而非 routes/mcp-client.js）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/mcp/client-manager.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'host/server/mcp/client-manager.js'), 'utf8');
   assert.match(src, /adjudicateStdioConfig/);
   assert.match(src, /mcp_command_rejected/);
   const spawnIdx = src.indexOf('new StdioClientTransport');
@@ -211,7 +211,7 @@ test('W6 侦测路已消费判据（不再只依赖登记表命中）', () => {
 });
 
 test('W3 实测补充：表尚未创建（no such table）属预期，不记 error（避免启动假告警）', () => {
-  const { applyDdlStatements } = require(path.join(ROOT, 'core/petri-server/helpers/storage/ddl-migrate.js'));
+  const { applyDdlStatements } = require(path.join(ROOT, 'host/server/helpers/storage/ddl-migrate.js'));
   const exec = (sql) => {
     if (sql.includes('MISSING')) {
       const err = new Error('no such table: user_facts');
@@ -237,7 +237,7 @@ test('W3 实测补充：表尚未创建（no such table）属预期，不记 err
 });
 
 test('W7 导入源范围判据：允许根命中/越界/设备路径/NUL/相对/缺失/星号放开', () => {
-  const S = require(path.join(ROOT, 'core/petri-server/agent-tools/security-boundaries.js'));
+  const S = require(path.join(ROOT, 'host/server/agent-tools/security-boundaries.js'));
   const A = S.adjudicateDragSource;
   const roots = ['/Users/me', '/tmp'];
   assert.equal(A({ localPath: '/Users/me/a.png', realpath: '/Users/me/a.png', allowedRoots: roots }).ok, true);
@@ -252,8 +252,8 @@ test('W7 导入源范围判据：允许根命中/越界/设备路径/NUL/相对/
 });
 
 test('W7 fs/import-from 已消费源范围判据（含允许根 realpath 归一与 /tmp 纳入）', () => {
-  const route = fs.readFileSync(path.join(ROOT, 'core/petri-server/routes/files.js'), 'utf8');
-  const roots = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/ui/drag-source-roots.js'), 'utf8');
+  const route = fs.readFileSync(path.join(ROOT, 'host/server/routes/files.js'), 'utf8');
+  const roots = fs.readFileSync(path.join(ROOT, 'host/server/helpers/ui/drag-source-roots.js'), 'utf8');
   // 路由侧：调用组合判据，且在 cp 之前
   assert.match(route, /adjudicateImportSource/);
   assert.match(route, /fs\.promises\.realpath\(sourceAbsolutePath\)/);

@@ -44,11 +44,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const Database = require('better-sqlite3');
 const { createResultStudioRepository } = require(path.join(
   ROOT,
-  'core/shared-backend/result-studio-repository.js',
+  'host/shared-backend/result-studio-repository.js',
 ));
 const { getResultStudioRuntimeLease } = require(path.join(
   ROOT,
-  'core/shared-backend/result-studio-runtime-lease.js',
+  'host/shared-backend/result-studio-runtime-lease.js',
 ));
 
 const DRIVER_PATH = path.join(ROOT, 'scripts/g0-rs-p6-electron-pressure-driver.cjs');
@@ -92,16 +92,16 @@ const EXTRA_SOURCE_PATHS = Object.freeze([
   'scripts/g0-rs-p6-electron-pressure-prototype.mjs',
   'scripts/g0-rs-p6-electron-pressure-driver.cjs',
   'test/g0-rs-p6-electron-pressure-prototype.test.mjs',
-  'core/petri-server/helpers/tools-executor.js',
-  'core/petri-server/routes/result-studio.js',
-  'core/shared-backend/result-changeset-service.js',
-  'core/shared-backend/result-compare-service.js',
-  'core/shared-backend/result-studio-lifecycle.js',
-  'core/shared-backend/result-studio-repository.js',
-  'core/shared-backend/result-studio-runtime-lease.js',
-  'core/shared-backend/result-studio-resource-summary.js',
-  'core/shared-backend/result-studio-table-query.js',
-  'core/shared-backend/tool-resource-sampler.js',
+  'host/server/helpers/tools-executor.js',
+  'host/server/routes/result-studio.js',
+  'host/shared-backend/result-changeset-service.js',
+  'host/shared-backend/result-compare-service.js',
+  'host/shared-backend/result-studio-lifecycle.js',
+  'host/shared-backend/result-studio-repository.js',
+  'host/shared-backend/result-studio-runtime-lease.js',
+  'host/shared-backend/result-studio-resource-summary.js',
+  'host/shared-backend/result-studio-table-query.js',
+  'host/shared-backend/tool-resource-sampler.js',
   'src/backend-health.js',
   'frontend/src/components/result-studio/ResultStudioChangeSetPanel.tsx',
   'frontend/src/components/result-studio/ScientificInteractionViewer.tsx',

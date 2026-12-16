@@ -19,7 +19,7 @@ import { bootstrapTestDb } from './helpers/bootstrap-db.mjs';
 bootstrapTestDb();
 const ROOT = path.resolve('.');
 
-const policy = require(path.join(ROOT, 'core/petri-server/agent-tools/agent-tool-policy'));
+const policy = require(path.join(ROOT, 'host/server/agent-tools/agent-tool-policy'));
 
 const EXEC_CONTRACT = { sideEffect: 'execution', riskTier: 'R2' };
 const FULL = { accessMode: 'full' };

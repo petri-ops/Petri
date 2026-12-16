@@ -71,14 +71,14 @@ const { getRuntimeBinCandidates } = require("../platform-compat");
 // 失败时落 process.resourcesPath/core（extraResources 单源）。
 function _requireCore(rel) {
   try {
-    return require(`../../core/shared-backend/${rel}`);
+    return require(`../../host/shared-backend/${rel}`);
   } catch {
-    return require(path.join(process.resourcesPath, "core", "shared-backend", rel));
+    return require(path.join(process.resourcesPath, "host", "shared-backend", rel));
   }
 }
 const { getPythonRuntimeExecutable } = _requireCore("runtime-paths");
 
-// L1-3（L-52）：回环 origin 谓词单源在 core/shared-backend/local-request-boundary.js；
+// L1-3（L-52）：回环 origin 谓词单源在 host/shared-backend/local-request-boundary.js；
 // 本模块 re-export 给 _ipc-trust / security-hardening 等不能直连 core 的 src 消费方。
 function getIsLoopbackHttpOrigin() {
   try {
@@ -96,7 +96,7 @@ function getIsLoopbackHttpOrigin() {
     };
   }
 }
-/** @see core/shared-backend/local-request-boundary.js isLoopbackHttpOrigin */
+/** @see host/shared-backend/local-request-boundary.js isLoopbackHttpOrigin */
 function isLoopbackHttpOrigin(value) {
   return getIsLoopbackHttpOrigin()(value);
 }
@@ -194,8 +194,8 @@ function resolveRuntimeLocal(lang, userDataDir) {
 // A-009 single source of truth for backend ports.
 //
 // All port fallback values used to be scattered across:
-//   core/petri-server/server.js:130            (R_SERVER_PORT || 3003)
-//   core/petri-server/config.js:23             (R_SERVER_PORT || '3003')
+//   host/server/server.js:130            (R_SERVER_PORT || 3003)
+//   host/server/config.js:23             (R_SERVER_PORT || '3003')
 //   src/preload.js:67-68                   (R_SERVER_PORT || 3001；PY_SERVER_PORT 随 BLOCK-30 摘除)
 //   src/backend-health.js:13-16            (4 separate defaults)
 //
@@ -246,7 +246,7 @@ function getBackendPorts() {
  * 计算注入给子进程（petri-server）的 PETRI_TRUSTED_DESKTOP_ORIGINS 白名单。
  *
  * 这个集合是后端的 CORS / untrusted-origin 判据（消费方：
- * core/shared-backend/local-request-boundary.js）。CORS 按精确 origin 匹配，
+ * host/shared-backend/local-request-boundary.js）。CORS 按精确 origin 匹配，
  * 因此渲染页面实际所在 origin 必须逐字命中，否则后端返回的 200 会被浏览器
  * 按同源策略丢弃 —— 渲染进程只看到 `TypeError: Failed to fetch`，而上游
  * 代码往往把这个失败吞成"资源不存在"，最终给用户一个与真实原因无关的错误屏。

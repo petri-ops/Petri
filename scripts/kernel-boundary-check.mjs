@@ -2,8 +2,8 @@
 /**
  * scripts/kernel-boundary-check.mjs — KERNEL-SDK-S1 零宿主依赖门禁。
  *
- * 扫描 core/packages/kernel/**：仅允许 node 安全内置模块、包内相对 require、纯共享包
- * core/packages/std/**；禁止宿主模块（express/electron/db/routes/...）、process.env、
+ * 扫描 host/packages/kernel/**：仅允许 node 安全内置模块、包内相对 require、纯共享包
+ * host/packages/std/**；禁止宿主模块（express/electron/db/routes/...）、process.env、
  * 直连网络（fetch）与宿主凭证/DB 单例。
  *
  * 用法：node scripts/kernel-boundary-check.mjs [--root=<dir>] [--json]
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const rootArg = (args.find((a) => a.startsWith('--root=')) || '').slice('--root='.length);
-const scanRoot = rootArg ? path.resolve(ROOT, rootArg) : path.join(ROOT, 'core/packages/kernel');
+const scanRoot = rootArg ? path.resolve(ROOT, rootArg) : path.join(ROOT, 'host/packages/kernel');
 const jsonMode = args.includes('--json');
 
 const BUILTIN_ALLOW = new Set([
@@ -23,7 +23,7 @@ const BUILTIN_ALLOW = new Set([
   'node:crypto', 'node:path', 'node:fs', 'node:util', 'node:events', 'node:stream',
   'node:assert', 'node:buffer', 'node:url', 'node:os',
 ]);
-const ALLOWED_STD_ROOT = path.join(ROOT, 'core/packages/std');
+const ALLOWED_STD_ROOT = path.join(ROOT, 'host/packages/std');
 const FORBIDDEN_TOKENS = [
   { name: 'process.env', re: /\bprocess\.env\b/ },
   { name: 'fetch', re: /\bfetch\s*\(/ },
@@ -66,7 +66,7 @@ function isInside(target, base) {
 function scan() {
   const files = walkJs(scanRoot);
   const violations = [];
-  const inRepoKernel = isInside(scanRoot, path.join(ROOT, 'core/packages'));
+  const inRepoKernel = isInside(scanRoot, path.join(ROOT, 'host/packages'));
   let filesScanned = 0;
   for (const file of files) {
     filesScanned += 1;

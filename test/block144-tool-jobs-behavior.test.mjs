@@ -54,7 +54,7 @@ process.env.PETRI_DB_PATH = path.join(
 );
 const { runMigrations } = require('../src/migration-runner');
 await runMigrations(process.env.PETRI_DB_PATH, path.join(ROOT, 'src', 'migrations'));
-const dbMod = require('../core/petri-server/db.js');
+const dbMod = require('../host/server/db.js');
 const db = dbMod.getAsyncDatabase();
 
 const tempDir = path.dirname(process.env.PETRI_DB_PATH);
@@ -62,7 +62,7 @@ const jobsDir = path.join(tempDir, 'tool-jobs');
 const scriptsDir = path.join(tempDir, 'tool-scripts');
 
 // 执行器注册表整体钉 node 自身（block141 同形）：binPath 存在 → preflight 过。
-const executorsMod = require('../core/shared-backend/executors');
+const executorsMod = require('../host/shared-backend/executors');
 executorsMod.getExecutor = (lang) => ({
   name: lang,
   binPath: process.execPath,
@@ -143,7 +143,7 @@ const notifyStub = {
   custom() {},
 };
 
-const { createToolsExecutor } = require('../core/petri-server/helpers/tools-executor.js');
+const { createToolsExecutor } = require('../host/server/helpers/tools-executor.js');
 const executor = createToolsExecutor({
   db,
   dbMod,
@@ -164,8 +164,8 @@ const executor = createToolsExecutor({
 //（block130 同款前提）。
 await new Promise((resolve) => setTimeout(resolve, 80));
 
-const { notifyScheduler, setSchedulerPump } = require('../core/petri-server/helpers/task/tool-job-lifecycle-registry.js');
-const { activeToolJobs } = require('../core/petri-server/helpers/task/tool-job-lifecycle-registry.js');
+const { notifyScheduler, setSchedulerPump } = require('../host/server/helpers/task/tool-job-lifecycle-registry.js');
+const { activeToolJobs } = require('../host/server/helpers/task/tool-job-lifecycle-registry.js');
 
 async function submitToolRun(toolId, params = {}) {
   let response = null;

@@ -34,15 +34,15 @@ function loadDatabaseConstructor() {
 const Database = loadDatabaseConstructor();
 
 /**
- * BLOCK-360（NSO-W2-4）连接策略单源（core/shared-backend/db-connection-policy.js）。
+ * BLOCK-360（NSO-W2-4）连接策略单源（host/shared-backend/db-connection-policy.js）。
  * 本文件既被主进程 require，也作为 ELECTRON_RUN_AS_NODE 迁移子进程独立运行（无 electron），
  * 故不经 resolveCore：开发态相对路径命中仓库 core/；打包态回落 Resources/core（双态兜底）。
- * R5 只禁 src→core/petri-server/**，src→core/shared-backend/** 属合法共享层。
+ * R5 只禁 src→host/server/**，src→host/shared-backend/** 属合法共享层。
  */
 function requireDbConnectionPolicy() {
-  const candidates = [path.join(__dirname, '..', 'core', 'shared-backend', 'db-connection-policy.js')];
+  const candidates = [path.join(__dirname, '..', 'host', 'shared-backend', 'db-connection-policy.js')];
   if (process.resourcesPath) {
-    candidates.push(path.join(process.resourcesPath, 'core', 'shared-backend', 'db-connection-policy.js'));
+    candidates.push(path.join(process.resourcesPath, 'host', 'shared-backend', 'db-connection-policy.js'));
   }
   for (const candidate of candidates) {
     try {

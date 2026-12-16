@@ -21,7 +21,7 @@ const { execFile } = require('child_process');
 const { getRuntimeBinCandidates, getPythonSitePackagesDir } = require('../platform-compat');
 const { resolveCore } = require('../main/core-utils');
 // BLOCK-10-audit-closeout: getPythonRuntimeExecutable lives in
-// core/shared-backend/runtime-paths.js, NOT in src/platform-compat.js.
+// host/shared-backend/runtime-paths.js, NOT in src/platform-compat.js.
 // L21 of this file previously tried to destructure it from '../platform-compat'
 // and called the missing export as a function — this broke uninstallPlugin
 // and surfaced as "[desktop] plugin load failed: getPythonRuntimeExecutable is not a function"

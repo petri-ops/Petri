@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/system-prompt.js'), 'utf8');
+const src = fs.readFileSync(path.join(ROOT, 'host/server/helpers/system-prompt.js'), 'utf8');
 
 const at = src.indexOf('const principles = [');
 const section = src.slice(at, src.indexOf('].join(\'\');', at));

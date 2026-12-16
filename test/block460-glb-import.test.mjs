@@ -7,8 +7,8 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { importSand3dGlb } = require('../core/petri-server/helpers/model3d/scene3d-import.js');
-const scene3d = require('../core/petri-server/helpers/scene3d.js');
+const { importSand3dGlb } = require('../host/server/helpers/model3d/scene3d-import.js');
+const scene3d = require('../host/server/helpers/scene3d.js');
 
 // BLOCK-460 — sand3d GLB → SceneSpec v1(+joints) 归一器契约（HK-01 红绿先行）。
 // fixture = BLOCK-459 探针真实导出物（程序→GLB 的原生产物，非手工构造）：

@@ -26,10 +26,10 @@ for (const f of fs.readdirSync(migrationsDir).filter((x) => x.endsWith('.sql')).
 }
 boot.close();
 
-const { ModelGateway } = require(path.join(ROOT, 'core/shared-backend/llm-providers/model-gateway.js'));
-const { callModelTask, roleForTaskKind, getModelTaskCacheStats, clearModelTaskCache } = require(path.join(ROOT, 'core/petri-server/helpers/model/model-tasks.js'));
-const { resolveTaskRoute, describeTaskRoutes } = require(path.join(ROOT, 'core/petri-server/helpers/model/task-routing.js'));
-const { estimateCostCNY, recordAiUsage, summarizeTaskUsage, listRecentTaskUsage } = require(path.join(ROOT, 'core/petri-server/helpers/ai-usage.js'));
+const { ModelGateway } = require(path.join(ROOT, 'host/shared-backend/llm-providers/model-gateway.js'));
+const { callModelTask, roleForTaskKind, getModelTaskCacheStats, clearModelTaskCache } = require(path.join(ROOT, 'host/server/helpers/model/model-tasks.js'));
+const { resolveTaskRoute, describeTaskRoutes } = require(path.join(ROOT, 'host/server/helpers/model/task-routing.js'));
+const { estimateCostCNY, recordAiUsage, summarizeTaskUsage, listRecentTaskUsage } = require(path.join(ROOT, 'host/server/helpers/ai-usage.js'));
 
 after(() => {
   try { fs.rmSync(tmpRoot, { recursive: true, force: true }); } catch { /* Windows handle delay */ }

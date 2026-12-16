@@ -1,6 +1,6 @@
 -- BLOCK-264 C-43 — freehand path column for annotations (migration 020)
 --
--- This file is generated from core/shared-backend/result-annotation-schema.js.
+-- This file is generated from host/shared-backend/result-annotation-schema.js.
 -- Freehand pen annotations store a normalized point series in path_json
 -- (same 0..1 domain as rect_json); every non-freehand kind keeps it NULL.
 --

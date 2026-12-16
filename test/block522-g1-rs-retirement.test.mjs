@@ -42,9 +42,9 @@ test('remaining-work-plan G1 两行随改判销号，不冒充待办', () => {
 });
 
 test('qualificationEligible 保持 false；support-matrix result-studio-editing 保持 experimental', () => {
-  const q = read('core/shared-backend/result-studio-qualification.js');
+  const q = read('host/shared-backend/result-studio-qualification.js');
   assert.ok(!/qualificationEligible:\s*true/.test(q), '不得翻 qualificationEligible');
-  const m = JSON.parse(read('core/shared-backend/g0/support-matrix.json'));
+  const m = JSON.parse(read('host/shared-backend/g0/support-matrix.json'));
   const rs = m.productCapabilities.find((c) => c.id === 'result-studio-editing');
   assert.ok(rs, 'result-studio-editing 条目须在场');
   assert.equal(rs.status, 'experimental', '产品编辑状态不因退役改判而升级');

@@ -29,7 +29,7 @@
 
 ## §4 台账锚定（防调用不落账）
 
-解析链：脚本锚点 `PETRI_DB_PATH` → `core/petri-server/db/connection.js` 读同名 env → 都没有落散库 `core/petri-server/petri.db`（无 decision_log 表，insert 静默失败=台账丢）。显式带 env：`PETRI_DB_PATH="$PWD/.<数据面目录>/data/petri.db" npm run test:suggest -- --supply=cloud`。取数 `npm run decision:session`、报告 `npm run decision:report`。
+解析链：脚本锚点 `PETRI_DB_PATH` → `host/server/db/connection.js` 读同名 env → 都没有落散库 `host/server/petri.db`（无 decision_log 表，insert 静默失败=台账丢）。显式带 env：`PETRI_DB_PATH="$PWD/.<数据面目录>/data/petri.db" npm run test:suggest -- --supply=cloud`。取数 `npm run decision:session`、报告 `npm run decision:report`。
 
 ## §5 验证链（三步全过）
 

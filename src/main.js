@@ -252,7 +252,7 @@ desktopShell.installQuitGuard();
 // ── IPC：终端/日志面板 ───────────────────────────────────────
 
 // ── IPC：Skills 工作流页面（UI-157 PHASE 1 桥接）─────────────────
-// 委托 core/shared-backend/skills-sdk.js 的 SkillsSDK 单例，
+// 委托 host/shared-backend/skills-sdk.js 的 SkillsSDK 单例，
 // 同时维护一份 executionId → SkillRuntime 引用 + 最近一次 checkpoint
 // 快照，通过 setInterval(1000) diff 合成 skills:progress 推送。
 // （workflow-engine.js / skill-runtime.js 零 EventEmitter，
@@ -383,14 +383,14 @@ function setupSkillsIpc() {
     if (result.canceled || !result.filePaths.length) {
       return { ok: false, canceled: true };
     }
-    const { importMcpConfigFile } = require(resolveCore("petri-server", "helpers", "mcp-config-import.js"));
+    const { importMcpConfigFile } = require(resolveCore("server", "helpers", "mcp-config-import.js"));
     return importMcpConfigFile(result.filePaths[0]);
   });
 
   ipcMain.handle(CHANNELS.mcpConfig.importPath, async (event, filePath) => {
     if (!_resolveSkillsIpcWindow(() => mainWindow, event)) return { ok: false, error: "unauthorized" };
     if (!filePath || typeof filePath !== "string") return { ok: false, error: "file_path_required" };
-    const { importMcpConfigFile } = require(resolveCore("petri-server", "helpers", "mcp-config-import.js"));
+    const { importMcpConfigFile } = require(resolveCore("server", "helpers", "mcp-config-import.js"));
     return importMcpConfigFile(filePath);
   });
 
@@ -519,7 +519,7 @@ function setupSkillsIpc() {
 // 并发等待者经 onReady 立即唤醒，不必各自轮询。轮询 fallback 保留（fail-open：
 // 事件漏发/模块缺席也不会让等待方悬挂）。
 async function waitForBackendHealthy(port, timeoutMs) {
-  const readySignal = require("../core/shared-backend/ready-signal");
+  const readySignal = require("../host/shared-backend/ready-signal");
   const key = `backend:${port}`;
   if (readySignal.isReady(key)) return true;
   const base = `http://127.0.0.1:${port}`;
@@ -628,7 +628,7 @@ async function main() {
     // during module evaluation, which silently degrades IS_DEV to false and skips this branch.
 
     if (!app.isPackaged) {
-      migrationEnv.PETRI_BETTER_SQLITE3_ROOT = resolveCore("petri-server");
+      migrationEnv.PETRI_BETTER_SQLITE3_ROOT = resolveCore("server");
     } else {
       delete migrationEnv.PETRI_BETTER_SQLITE3_ROOT;
     }

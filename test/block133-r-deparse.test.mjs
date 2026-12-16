@@ -18,7 +18,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { decodeRDeparseManifest, decodeRDeparseString } = require('../core/shared-backend/r-deparse-decode.js');
+const { decodeRDeparseManifest, decodeRDeparseString } = require('../host/shared-backend/r-deparse-decode.js');
 
 test('decodes R deparse escapes in string leaves at any depth', () => {
   const decoded = decodeRDeparseManifest({
@@ -49,8 +49,8 @@ function decodeRDepareseSafe(x) { return decodeRDeparseString(x); }
 
 test('both manifest read points are wired to the decoder', () => {
   // UPG-P0-04：manifest 读取随 finalizeJobRun 迁入 job-run-finalizer.js。
-  const executor = fs.readFileSync(path.join(ROOT, 'core/packages/kernel-adapters/tools/job-run-finalizer.js'), 'utf8');
-  const mcp = fs.readFileSync(path.join(ROOT, 'core/petri-server/mcp/registry/run-plugin-script.js'), 'utf8');
+  const executor = fs.readFileSync(path.join(ROOT, 'host/packages/kernel-adapters/tools/job-run-finalizer.js'), 'utf8');
+  const mcp = fs.readFileSync(path.join(ROOT, 'host/server/mcp/registry/run-plugin-script.js'), 'utf8');
   assert.ok(executor.includes('decodeRDeparseManifest(JSON.parse'), 'tools-executor manifest read decodes');
   assert.ok(mcp.includes('decodeRDeparseManifest(JSON.parse'), 'run-plugin-script manifest read decodes');
 });

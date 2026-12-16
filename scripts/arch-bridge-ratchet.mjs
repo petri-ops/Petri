@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE = path.join(ROOT, 'test', 'arch-bridge-baseline.json');
 const SKIP = new Set(['node_modules', 'dist', 'build', '.git']);
 
-// 动态 require 到 core/petri-server（R5 实质违反，字面规则看不见）
+// 动态 require 到 host/server（R5 实质违反，字面规则看不见）
 const TO_BACKEND = [
   /require\(\s*resolveCore\(\s*['"]petri-server['"]/g,
   /require\(\s*_resolveResource\(\s*['"]petri-server['"]/g,
@@ -25,7 +25,7 @@ const TO_ENV_COORD = /require\(['"][^'"]*src\/main\/env-coordinator(?:\.js)?['"]
 export function countBridges(text, rel) {
   let n = 0;
   for (const re of TO_BACKEND) n += (String(text).match(re) || []).length;
-  if (rel.startsWith('core/')) n += (String(text).match(TO_ENV_COORD) || []).length;
+  if (rel.startsWith('host/')) n += (String(text).match(TO_ENV_COORD) || []).length;
   return n;
 }
 
@@ -41,7 +41,7 @@ function walk(dir, out = []) {
 
 export function scan() {
   const counts = {};
-  for (const root of ['src', 'core']) {
+  for (const root of ['src', 'host']) {
     for (const file of walk(path.join(ROOT, root))) {
       const rel = path.relative(ROOT, file).split(path.sep).join('/');
       const n = countBridges(fs.readFileSync(file, 'utf8'), rel);

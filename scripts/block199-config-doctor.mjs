@@ -18,19 +18,19 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
-const schema = require('../core/packages/shared-config/config-schema.js');
+const schema = require('../host/packages/shared-config/config-schema.js');
 // BLOCK-203 W4a：外观落点的**真实**回落链由 helper 给出——doctor 不得自己再猜一遍
 // （自猜就是第五份 data root 知识；这条链本身的合一属 W4b）。
-const userPrefs = require('../core/petri-server/helpers/user-prefs.js');
-const skillPrefs = require('../core/shared-backend/skill-prefs.js');
-const userRules = require('../core/petri-server/helpers/agent-user-rules.js');
-const mcpSettings = require('../core/petri-server/helpers/mcp-settings.js');
-const toolPolicy = require('../core/petri-server/helpers/mcp-tool-policy.js');
-const memoryPolicy = require('../core/petri-server/helpers/config/memory-policy.js');
-const subagentProfile = require('../core/petri-server/helpers/config/subagent-profile.js');
-const trustPolicy = require('../core/petri-server/helpers/approval/trust-policy.js');
-const retention = require('../core/petri-server/helpers/config/data-retention.js');
-const aiSettings = require('../core/petri-server/helpers/ai-settings.js');
+const userPrefs = require('../host/server/helpers/user-prefs.js');
+const skillPrefs = require('../host/shared-backend/skill-prefs.js');
+const userRules = require('../host/server/helpers/agent-user-rules.js');
+const mcpSettings = require('../host/server/helpers/mcp-settings.js');
+const toolPolicy = require('../host/server/helpers/mcp-tool-policy.js');
+const memoryPolicy = require('../host/server/helpers/config/memory-policy.js');
+const subagentProfile = require('../host/server/helpers/config/subagent-profile.js');
+const trustPolicy = require('../host/server/helpers/approval/trust-policy.js');
+const retention = require('../host/server/helpers/config/data-retention.js');
+const aiSettings = require('../host/server/helpers/ai-settings.js');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** 三族的落点文件与其在文件内的"键袋"位置（形状照现状读，不假设统一）。 */

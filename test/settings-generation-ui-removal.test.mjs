@@ -32,12 +32,12 @@ test('HK-01-3：reasoning 思考档位分区保留（owner 反馈只针对生成
 
 test('HK-01-4：自动档逻辑仍在（本地规则+三层链），env 后门与旧键兼容读取不删', () => {
   const logic = fs.readFileSync(
-    path.join(ROOT, 'core/petri-server/helpers/agent/generation-intent.js'), 'utf8',
+    path.join(ROOT, 'host/server/helpers/agent/generation-intent.js'), 'utf8',
   );
   assert.match(logic, /detectIntentPreset/);
   assert.match(logic, /resolveGenerationParams/);
   const settings = fs.readFileSync(
-    path.join(ROOT, 'core/petri-server/helpers/ai-settings.js'), 'utf8',
+    path.join(ROOT, 'host/server/helpers/ai-settings.js'), 'utf8',
   );
   assert.match(settings, /generation\.intentPreset|intentPreset/);
   // env 后门终裁移除（msg_b8392b7ee460）：LLM 温度/预算 env 变量零残留

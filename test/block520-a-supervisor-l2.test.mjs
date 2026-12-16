@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('A-L2 HK-01：豁免清单四短路——owner dev / 9223 / test-user-data / 身份不明零误杀', () => {
-  const f = path.join(ROOT, 'core/petri-server/helpers/runtime/external-supervisor-controller.js');
+  const f = path.join(ROOT, 'host/server/helpers/runtime/external-supervisor-controller.js');
   assert.ok(fs.existsSync(f), 'external-supervisor-controller.js 必须新建');
   const { classifyInstance } = require(f);
   const cases = [
@@ -34,7 +34,7 @@ test('A-L2 HK-01：豁免清单四短路——owner dev / 9223 / test-user-data 
 });
 
 test('A-L2 HK-01：显式 prod_user 且四项全过才进候选', () => {
-  const { classifyInstance } = require(path.join(ROOT, 'core/petri-server/helpers/runtime/external-supervisor-controller.js'));
+  const { classifyInstance } = require(path.join(ROOT, 'host/server/helpers/runtime/external-supervisor-controller.js'));
   const v = classifyInstance({ instanceRole: 'prod_user', dataDir: '/srv/petri/.petri-user-data', port: 4101, parentChainVerified: true });
   assert.equal(v.exempt, false);
   assert.equal(v.eligible, true);
@@ -42,7 +42,7 @@ test('A-L2 HK-01：显式 prod_user 且四项全过才进候选', () => {
 });
 
 test('A-L2 HK-01：单次超时→L2 调 resume；重启风暴→熔断转 L3 人工', async () => {
-  const { decideAction, classifyInstance } = require(path.join(ROOT, 'core/petri-server/helpers/runtime/external-supervisor-controller.js'));
+  const { decideAction, classifyInstance } = require(path.join(ROOT, 'host/server/helpers/runtime/external-supervisor-controller.js'));
   const eligible = classifyInstance({ instanceRole: 'prod_user', dataDir: '/srv/petri/.petri-user-data', port: 4101, parentChainVerified: true });
   let resumed = 0;
   const deps = { resume: async () => { resumed += 1; return { ok: true }; }, now: () => 1000 };
@@ -56,7 +56,7 @@ test('A-L2 HK-01：单次超时→L2 调 resume；重启风暴→熔断转 L3 �
 });
 
 test('A-L2 HK-01：resume 失败必回落 recovery_required（可逆，不自造状态）', async () => {
-  const { decideAction, classifyInstance } = require(path.join(ROOT, 'core/petri-server/helpers/runtime/external-supervisor-controller.js'));
+  const { decideAction, classifyInstance } = require(path.join(ROOT, 'host/server/helpers/runtime/external-supervisor-controller.js'));
   const eligible = classifyInstance({ instanceRole: 'prod_user', dataDir: '/srv/petri/.petri-user-data', port: 4101, parentChainVerified: true });
   const deps = { resume: async () => ({ ok: false, error: 'already_current' }), now: () => 1000 };
   const r = await decideAction({ instance: eligible, restartsInWindow: 1, threshold: 5, taskId: 't3' }, deps);
@@ -66,7 +66,7 @@ test('A-L2 HK-01：resume 失败必回落 recovery_required（可逆，不自造
 });
 
 test('A-L2 HK-01：L3 进程级 kill/restart 零代码（永久挂账）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'core/petri-server/helpers/runtime/external-supervisor-controller.js'), 'utf-8');
+  const src = fs.readFileSync(path.join(ROOT, 'host/server/helpers/runtime/external-supervisor-controller.js'), 'utf-8');
   assert.doesNotMatch(src, /\bkill\s*\(|process\.kill|SIGKILL|SIGTERM|\.restart\s*\(/i);
   const note = fs.readFileSync(path.join(ROOT, 'acceptance/harness-observability/A-EXTERNAL-SUPERVISOR-BOUNDARY.md'), 'utf-8');
   assert.match(note, /L3.*挂账|进程级.*挂账/);

@@ -201,7 +201,7 @@ def apply_shell(obj, kind, dimensions, wall, open_faces=None):
 
 MAX_MESH_BYTES = 64 * 1024 * 1024
 MESH_EXTENSIONS = {'.stl', '.obj', '.glb', '.gltf'}
-# BLOCK-322 P2-03 — 基础色贴图白名单与上限（与 core/petri-server/helpers/mesh-assets.js 逐值对账）。
+# BLOCK-322 P2-03 — 基础色贴图白名单与上限（与 host/server/helpers/mesh-assets.js 逐值对账）。
 MAX_TEXTURE_BYTES = 16 * 1024 * 1024
 TEXTURE_EXTENSIONS = {'.png', '.jpg', '.jpeg'}
 

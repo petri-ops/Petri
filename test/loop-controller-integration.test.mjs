@@ -18,8 +18,8 @@ const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Module-level imports (stable — Node ESM deduplicates by URL)
-import lc from '../core/shared-backend/loop-contract.js';
-import ctrl from '../core/packages/kernel/loop/loop-controller.js';
+import lc from '../host/shared-backend/loop-contract.js';
+import ctrl from '../host/packages/kernel/loop/loop-controller.js';
 
 let db;
 let tmpDir;
@@ -50,7 +50,7 @@ before(async () => {
   // db.js 模块加载即预编译 projects 语句）；否则 import db.js 即抛
   // no such table: projects，整组用例连带失败。与 loop-api-route.test.mjs 同一自举手法。
   {
-    const Database = require('../core/petri-server/node_modules/better-sqlite3');
+    const Database = require('../host/server/node_modules/better-sqlite3');
     const migrationsDir = path.resolve(__dirname, '..', 'src', 'migrations');
     const boot = new Database(process.env.PETRI_DB_PATH);
     for (const f of fs.readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')).sort()) {
@@ -59,7 +59,7 @@ before(async () => {
     boot.close();
   }
 
-  db = (await import('../core/petri-server/db.js')).default;
+  db = (await import('../host/server/db.js')).default;
 });
 
 after(() => {
@@ -129,7 +129,7 @@ test('INT-1 happy path: plan → complete (multi-node plan resolves all gaps)', 
 // ---------------------------------------------------------------------------
 test('INT-2 repeated actionKey is deduplicated via DB', async () => {
   // Use a fresh import to guarantee the current source code version
-  const ctrlFresh = (await import('../core/packages/kernel/loop/loop-controller.js')).default;
+  const ctrlFresh = (await import('../host/packages/kernel/loop/loop-controller.js')).default;
 
   const action1 = ctrlFresh.buildAction({
     actionType: 'plan', toolId: 'wf1', inputs: {}, params: { goalGapId: 'wf1' }, attempt: 1,

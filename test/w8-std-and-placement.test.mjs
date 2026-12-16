@@ -13,16 +13,16 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 test('W8-08 std isPlainObject 语义与既有实现逐字一致', () => {
-  const { isPlainObject } = require(path.join(ROOT, 'core/packages/std/is-plain-object.js'));
+  const { isPlainObject } = require(path.join(ROOT, 'host/packages/std/is-plain-object.js'));
   assert.equal(isPlainObject({}), true);
   assert.equal(isPlainObject(Object.create(null)), true);
   assert.equal(isPlainObject([]), false);
   assert.equal(isPlainObject(null), false);
   assert.equal(isPlainObject('x'), false);
   // KERNEL-SDK-S4/S9：实现迁入 kernel/agent（旧路径薄 shim）；std 单源引用在实现处校验。
-  const shim = read('core/petri-server/helpers/agent/json-schema-subset.js');
+  const shim = read('host/server/helpers/agent/json-schema-subset.js');
   assert.match(shim, /packages\/kernel\/agent\/json-schema-subset\.js/);
-  const caller = read('core/packages/kernel/agent/json-schema-subset.js');
+  const caller = read('host/packages/kernel/agent/json-schema-subset.js');
   assert.match(caller, /require\('\.\.\/\.\.\/std\/is-plain-object'\)/);
   assert.doesNotMatch(caller, /^function isPlainObject\(/m);
 });
@@ -37,7 +37,7 @@ test('W8-08 helpers + shared-backend 不再保留 isPlainObject 本地实现（2
       if (e.name.endsWith('.js') && defRe.test(read(rel))) bad.push(rel);
     }
   };
-  for (const root of ['core/petri-server/helpers', 'core/shared-backend']) walk(root);
+  for (const root of ['host/server/helpers', 'host/shared-backend']) walk(root);
   assert.deepEqual(bad, [], `仍存在本地 isPlainObject 实现（应 require std 单源）:\n  ${bad.join('\n  ')}`);
 });
 

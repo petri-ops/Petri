@@ -207,7 +207,7 @@ async function main() {
   };
 
   try {
-    backend = spawn(process.execPath, [path.join(ROOT, 'core', 'petri-server', 'server.js')], {
+    backend = spawn(process.execPath, [path.join(ROOT, 'host', 'server', 'server.js')], {
       env: { ...process.env, PETRI_DB_PATH: dbPath, PETRI_LOCAL_DATA_DIR: dataDir, R_SERVER_PORT: String(BACKEND_PORT) },
       stdio: ['ignore', 'pipe', 'pipe'],
       cwd: ROOT,

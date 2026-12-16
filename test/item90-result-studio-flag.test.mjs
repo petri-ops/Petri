@@ -27,8 +27,8 @@ delete process.env.PETRI_RESULT_STUDIO;
 const { bootstrapTestDb } = requireFrom('test/helpers/bootstrap-db.mjs');
 const dbPath = bootstrapTestDb('item90-p2-retired-');
 
-const decisionConfig = requireFrom('core/petri-server/helpers/decision-config.js');
-const registerRoutes = requireFrom('core/petri-server/routes/index.js');
+const decisionConfig = requireFrom('host/server/helpers/decision-config.js');
+const registerRoutes = requireFrom('host/server/routes/index.js');
 
 async function freshRegisteredApp() {
   const app = express();
@@ -60,7 +60,7 @@ test('HK-90-P2-1：RS flag 门控与配置登记已物理清除（不存在）',
   const all = decisionConfig.getAllPointConfigs().map((p) => p.point);
   assert.equal(all.includes('result-studio'), false, 'getAllPointConfigs 不得含 result-studio');
 
-  const schemaSource = fs.readFileSync(path.join(ROOT, 'core', 'packages', 'shared-config', 'config-schema.js'), 'utf8');
+  const schemaSource = fs.readFileSync(path.join(ROOT, 'host', 'packages', 'shared-config', 'config-schema.js'), 'utf8');
   assert.equal(schemaSource.includes('point.result-studio.enabled'), false, 'config-schema 不得含 point.result-studio.enabled');
   assert.equal(schemaSource.includes('PETRI_RESULT_STUDIO'), false, 'config-schema 不得含 PETRI_RESULT_STUDIO');
 
@@ -70,12 +70,12 @@ test('HK-90-P2-1：RS flag 门控与配置登记已物理清除（不存在）',
     'resultStudioFlag.ts 应已删除',
   );
   assert.equal(
-    fs.existsSync(path.join(ROOT, 'core', 'petri-server', 'routes', 'result-studio.js')),
+    fs.existsSync(path.join(ROOT, 'host', 'server', 'routes', 'result-studio.js')),
     false,
     'routes/result-studio.js 应已物理删除',
   );
   assert.equal(
-    fs.existsSync(path.join(ROOT, 'core', 'petri-server', 'routes', 'result-studio')),
+    fs.existsSync(path.join(ROOT, 'host', 'server', 'routes', 'result-studio')),
     false,
     'routes/result-studio/ 目录应已物理删除',
   );
@@ -108,7 +108,7 @@ test('HK-90-P2-2：RS 全域路由 404 不可达（即使 PETRI_RESULT_STUDIO=1 
 });
 
 test('HK-90-P2-3：共享批注路由 /api/annotations 独立挂载并读写 result_annotations（028 已 DROP 10 张 RS 表）', async () => {
-  const Database = requireFrom('core/petri-server/node_modules/better-sqlite3');
+  const Database = requireFrom('host/server/node_modules/better-sqlite3');
   const sqlite = new Database(dbPath);
   try {
     const tables = sqlite.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map((r) => r.name);

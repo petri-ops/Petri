@@ -51,10 +51,10 @@ const require = createRequire(import.meta.url);
 
 describe('UI-272 static contract: reasoning reaches runLoop return and message persistence', () => {
   it('loop-orchestrator aggregates reasoning_delta in the streaming callback and returns reasoningByIteration', () => {
-    const src = fssync.readFileSync(resolve('core/petri-server/loop-orchestrator.js'), 'utf8');
+    const src = fssync.readFileSync(resolve('host/server/loop-orchestrator.js'), 'utf8');
     // UPG-P0-04 拆分：流式回调（reasoning_delta 聚合 + SSE 下发）在 provider-turn.js，
     // runLoop 返回块仍在主文件——两处各扫其半，契约整体不变。
-    const turnSrc = fssync.readFileSync(resolve('core/petri-server/helpers/loop-orchestrator/provider-turn.js'), 'utf8');
+    const turnSrc = fssync.readFileSync(resolve('host/server/helpers/loop-orchestrator/provider-turn.js'), 'utf8');
     assert.ok(
       turnSrc.includes("event.type === 'reasoning_delta'"),
       'streaming callback must handle reasoning_delta events',
@@ -76,7 +76,7 @@ describe('UI-272 static contract: reasoning reaches runLoop return and message p
   });
 
   it('agent-runner destructures reasoningByIteration and forwards it to appendAssistantMessage', () => {
-    const src = fssync.readFileSync(resolve('core/petri-server/agent-runner.js'), 'utf8');
+    const src = fssync.readFileSync(resolve('host/server/agent-runner.js'), 'utf8');
     const destructureIdx = src.indexOf('await runLoop({');
     const head = src.slice(0, destructureIdx);
     assert.ok(
@@ -93,8 +93,8 @@ describe('UI-272 static contract: reasoning reaches runLoop return and message p
 
 describe('UI-272 behavior: reasoningByIteration lands in copilot_messages.meta_json', () => {
   function persistAndReadMeta(reasoningByIteration) {
-    const ca = require(resolve('core/petri-server/conversation-adapter.js'));
-    const conversations = require(resolve('core/petri-server/helpers/conversations.js'));
+    const ca = require(resolve('host/server/conversation-adapter.js'));
+    const conversations = require(resolve('host/server/helpers/conversations.js'));
     const conv = conversations.getOrCreateActiveConversation('u_ui272', { title: 'ui272-reasoning', page: 'desktop-project', projectId: 'p_ui272' });
     const conversationId = conv.id || conv.conversationId;
     assert.ok(conversationId, 'conversation must be created');

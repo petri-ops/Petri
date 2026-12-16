@@ -7,7 +7,7 @@
  *  ② 缓存读取一律"校验后采用、非法即回落默认"——手改 localStorage 不得把非法值带进渲染。
  *
  * 与真值同源的守护：`prefCache.drift.test.ts` 把这里的键名/枚举/钳位边界与
- * `core/packages/shared-config/config-schema.js` 的 `user-prefs` 族逐项对账。
+ * `host/packages/shared-config/config-schema.js` 的 `user-prefs` 族逐项对账。
  * **生产代码不允许 import `core/**`**（`quality:arch` 会拦），故漂移测是唯一跨层通道
  * （先例：`appKeymap.drift.test.ts`）。
  */

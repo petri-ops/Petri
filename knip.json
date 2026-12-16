@@ -8,10 +8,10 @@
     ".": {
       "entry": [
         "src/preload.js",
-        "core/**/*.js",
-        "core/petri-server/mcp/registry/run-plugin-script.js",
-        "core/petri-server/agent-tools/learning.js",
-        "core/petri-server/agent-tools/plugin-loader.js",
+        "host/**/*.js",
+        "host/server/mcp/registry/run-plugin-script.js",
+        "host/server/agent-tools/learning.js",
+        "host/server/agent-tools/plugin-loader.js",
         "scripts/**/*.{js,mjs,cjs}",
         "test/**/*.{mjs,cjs,js}",
         "build/**/*.js",

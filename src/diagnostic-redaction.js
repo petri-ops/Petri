@@ -7,9 +7,9 @@ function resolveDiagnosticRedactionModule({
   resourcesPath = process.resourcesPath,
 } = {}) {
   if (isPackaged && resourcesPath) {
-    return path.join(resourcesPath, "core", "shared-backend", "redaction.js");
+    return path.join(resourcesPath, "host", "shared-backend", "redaction.js");
   }
-  return path.join(__dirname, "..", "core", "shared-backend", "redaction.js");
+  return path.join(__dirname, "..", "host", "shared-backend", "redaction.js");
 }
 
 let isPackaged = false;

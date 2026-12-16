@@ -17,8 +17,8 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const { buildSystemPrompt } = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'system-prompt.js'));
-const { CHITCHAT_SYSTEM_PROMPT } = require(path.join(ROOT, 'core', 'petri-server', 'helpers', 'agent', 'chitchat-fast-path.js'));
+const { buildSystemPrompt } = require(path.join(ROOT, 'host', 'server', 'helpers', 'system-prompt.js'));
+const { CHITCHAT_SYSTEM_PROMPT } = require(path.join(ROOT, 'host', 'server', 'helpers', 'agent', 'chitchat-fast-path.js'));
 
 /** 角色名词表（工具名词表在 scripts/model-surface-baseline.mjs 的 RETIRED_TERMS）。 */
 const ROLE_TERMS = ['生物信息', '生信', '科研伙伴', 'bioinformatic', 'research partner'];

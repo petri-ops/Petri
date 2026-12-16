@@ -37,10 +37,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   });
 }
 
-const svgTools = require(path.join(ROOT, 'core/petri-server/packs/svg/svg-tools.js'));
-const registry = require(path.join(ROOT, 'core/petri-server/agent-tools/registry.js'));
-const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs.js'));
-const { getToolMetadata } = require(path.join(ROOT, 'core/petri-server/agent-tools/tool-metadata.js'));
+const svgTools = require(path.join(ROOT, 'host/server/packs/svg/svg-tools.js'));
+const registry = require(path.join(ROOT, 'host/server/agent-tools/registry.js'));
+const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require(path.join(ROOT, 'host/server/agent-tools/tool-defs.js'));
+const { getToolMetadata } = require(path.join(ROOT, 'host/server/agent-tools/tool-metadata.js'));
 
 const SVG = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="60" viewBox="0 0 100 60">

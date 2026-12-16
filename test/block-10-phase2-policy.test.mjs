@@ -23,16 +23,16 @@ bootstrapTestDb();
 const {
   effectiveOperation,
   checkAllowedDownstream,
-} = require('../core/petri-server/agent-tools/agent-tool-policy.js');
+} = require('../host/server/agent-tools/agent-tool-policy.js');
 
 const {
   bindResultStudioContextToken,
   CONTEXT_BOUND_TOOLS,
-} = require('../core/petri-server/packs/result-studio/result-context-binding.js');
+} = require('../host/server/packs/result-studio/result-context-binding.js');
 
 const {
   inferExecutionPolicy,
-} = require('../core/petri-server/helpers/agent/agent-execution-policy.js');
+} = require('../host/server/helpers/agent/agent-execution-policy.js');
 
 const readOnlyContract = { sideEffect: 'none', riskTier: 'R0', category: 'retrieval' };
 

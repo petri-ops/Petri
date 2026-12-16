@@ -15,19 +15,19 @@ import { test } from 'node:test';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const HANDLER = path.join(ROOT, 'core/petri-server/agent-tools/mcp-auth-tools.js');
-const SCHEMA = path.join(ROOT, 'core/petri-server/agent-tools/tool-defs/mcp.js');
+const HANDLER = path.join(ROOT, 'host/server/agent-tools/mcp-auth-tools.js');
+const SCHEMA = path.join(ROOT, 'host/server/agent-tools/tool-defs/mcp.js');
 const read = (p) => fs.readFileSync(p, 'utf8');
 
 test('J4 工具注册：schema/handler/metadata/registry 四处齐备', () => {
   assert.ok(fs.existsSync(SCHEMA), '须有 tool-defs/mcp.js');
   assert.ok(fs.existsSync(HANDLER), '须有 mcp-auth-tools.js');
   assert.match(read(SCHEMA), /mcp_authenticate/);
-  const registry = read(path.join(ROOT, 'core/petri-server/agent-tools/registry.js'));
+  const registry = read(path.join(ROOT, 'host/server/agent-tools/registry.js'));
   assert.match(registry, /mcp_authenticate/, 'registry HANDLERS/CONTRACTS 须登记');
-  const metadata = read(path.join(ROOT, 'core/petri-server/agent-tools/tool-metadata.js'));
+  const metadata = read(path.join(ROOT, 'host/server/agent-tools/tool-metadata.js'));
   assert.match(metadata, /mcp_authenticate/, 'metadata 须登记');
-  const defs = read(path.join(ROOT, 'core/petri-server/agent-tools/tool-defs.js'));
+  const defs = read(path.join(ROOT, 'host/server/agent-tools/tool-defs.js'));
   assert.match(defs, /tool-defs\/mcp/, 'defs facade 须汇编 mcp 域');
 });
 
@@ -72,8 +72,8 @@ test('工具数 120→123→124（generate.* 四工具注册，两处断言同�
 });
 
 test('红线：凭据存储/OAuth handler 未改', () => {
-  const store = read(path.join(ROOT, 'core/petri-server/helpers/mcp-oauth-store.js'));
-  const route = read(path.join(ROOT, 'core/petri-server/routes/mcp-client.js'));
+  const store = read(path.join(ROOT, 'host/server/helpers/mcp-oauth-store.js'));
+  const route = read(path.join(ROOT, 'host/server/routes/mcp-client.js'));
   assert.match(store, /encryptTokens/);
   assert.match(route, /beginAuthorization/);
 });

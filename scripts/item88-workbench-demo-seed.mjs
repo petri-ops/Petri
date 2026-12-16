@@ -29,7 +29,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require_ = createRequire(import.meta.url);
-const Database = require_(path.join(ROOT, 'core', 'petri-server', 'node_modules', 'better-sqlite3'));
+const Database = require_(path.join(ROOT, 'host', 'server', 'node_modules', 'better-sqlite3'));
 
 const args = process.argv.slice(2);
 const getArg = (name, fallback) => {
@@ -174,10 +174,10 @@ function seedClean(db) {
 }
 
 function seedInsert(db) {
-  const { transitionRun, appendWorkbenchEvent } = require_(path.join(ROOT, 'core', 'petri-server', 'helpers', 'workbench', 'workbench-state-machine.js'));
+  const { transitionRun, appendWorkbenchEvent } = require_(path.join(ROOT, 'host', 'server', 'helpers', 'workbench', 'workbench-state-machine.js'));
   ensureCompatSchema(db);
-  const dbStore = require_(path.join(ROOT, 'core', 'petri-server', 'db.js'));
-  const conversations = require_(path.join(ROOT, 'core', 'petri-server', 'helpers', 'conversations.js'));
+  const dbStore = require_(path.join(ROOT, 'host', 'server', 'db.js'));
+  const conversations = require_(path.join(ROOT, 'host', 'server', 'helpers', 'conversations.js'));
   // appendWorkbenchEvent/轨迹都落 task_events；该表 DDL 归 agent-task-store（模块加载期建，
   // 且其模块加载会 sweep 线上 running 任务——脚本绝不 require 它）。这里放同形防御性 DDL
   // + 唯一索引（dev 库已存在则 no-op）。

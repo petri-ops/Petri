@@ -9,7 +9,7 @@
 // 徽章文本由注册表派生，派发器读的也是注册表，二者不可能再漂移。
 //
 // 组合串语法与本文件的关系：语法的**权威实现就是这里**（只有这里需要解析
-// KeyboardEvent）；写侧边界守卫是 `core/packages/shared-config/config-schema.js`
+// KeyboardEvent）；写侧边界守卫是 `host/packages/shared-config/config-schema.js`
 // 的 `KEYMAP_COMBO_PATTERN`，两者由 `appKeymap.drift.test.ts` 对账（串行化产物必须过
 // 后端正则、后端正则放过的畸形串必须被这里拒），沿用 `src/ipc/channels.js` ↔
 // `preload.js` 字面量副本 + 双向守护测的本仓先例。

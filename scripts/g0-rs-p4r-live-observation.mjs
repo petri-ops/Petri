@@ -53,16 +53,16 @@ export const LIVE_SOURCE_FILES = Object.freeze({
   producerTest: 'test/p4r-live-observation.test.mjs',
   corpus: 'scripts/g0-rs-p4r-corpus.mjs',
   capture: 'scripts/g0-rs-p4r-capture.mjs',
-  routes: 'core/petri-server/routes/result-studio.js',
-  contextTools: 'core/petri-server/agent-tools/result-context-tools.js',
-  contextEditTools: 'core/petri-server/agent-tools/result-context-edit-tools.js',
-  editTools: 'core/petri-server/agent-tools/result-edit-tools.js',
-  changeSetService: 'core/shared-backend/result-changeset-service.js',
-  compareService: 'core/shared-backend/result-compare-service.js',
-  revisionSource: 'core/shared-backend/result-revision-source.js',
-  replayService: 'core/shared-backend/result-replay-service.js',
-  repository: 'core/shared-backend/result-studio-repository.js',
-  conversations: 'core/petri-server/helpers/conversations.js',
+  routes: 'host/server/routes/result-studio.js',
+  contextTools: 'host/server/agent-tools/result-context-tools.js',
+  contextEditTools: 'host/server/agent-tools/result-context-edit-tools.js',
+  editTools: 'host/server/agent-tools/result-edit-tools.js',
+  changeSetService: 'host/shared-backend/result-changeset-service.js',
+  compareService: 'host/shared-backend/result-compare-service.js',
+  revisionSource: 'host/shared-backend/result-revision-source.js',
+  replayService: 'host/shared-backend/result-replay-service.js',
+  repository: 'host/shared-backend/result-studio-repository.js',
+  conversations: 'host/server/helpers/conversations.js',
   packageScripts: 'package.json',
   impactMap: 'test/impact-map.json',
 });
@@ -278,7 +278,7 @@ function artifactName(outputs, preferred = 'volcano.png') {
 
 function openDatabase(dbPath, { readonly = false } = {}) {
   const Database = require(require.resolve('better-sqlite3', {
-    paths: [path.join(ROOT, 'core/petri-server'), ROOT],
+    paths: [path.join(ROOT, 'host/server'), ROOT],
   }));
   return new Database(dbPath, readonly ? { readonly: true } : undefined);
 }
@@ -464,16 +464,16 @@ async function runAgentChildMain() {
   const spec = JSON.parse(process.argv[index + 1]);
   const {
     createResultContextEditTools,
-  } = require(path.join(ROOT, 'core/petri-server/agent-tools/result-context-edit-tools.js'));
+  } = require(path.join(ROOT, 'host/server/agent-tools/result-context-edit-tools.js'));
   const {
     createResultChangeSetTools,
-  } = require(path.join(ROOT, 'core/petri-server/agent-tools/result-edit-tools.js'));
-  const mcpRegistry = require(path.join(ROOT, 'core/petri-server/mcp/registry.js'));
+  } = require(path.join(ROOT, 'host/server/agent-tools/result-edit-tools.js'));
+  const mcpRegistry = require(path.join(ROOT, 'host/server/mcp/registry.js'));
   const {
     getOrCreateActiveConversation,
     appendMessageToConversation,
-  } = require(path.join(ROOT, 'core/petri-server/helpers/conversations.js'));
-  const db = require(path.join(ROOT, 'core/petri-server/db.js'));
+  } = require(path.join(ROOT, 'host/server/helpers/conversations.js'));
+  const db = require(path.join(ROOT, 'host/server/db.js'));
   const project = db.getProject(spec.projectId);
   const ownerId = String(project?.user_id || '').trim();
   if (!project || !ownerId) throw new Error('live project owner is unavailable');

@@ -35,11 +35,11 @@ const EVIDENCE = path.join(ROOT, 'acceptance', 'block-337');
 const AUTH = { Authorization: 'Bearer desktop-local' };
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const { startWorkflowRun } = require(path.join(ROOT, 'core/petri-server/helpers/automation/workflow-runner.js'));
-const { createCloseoutHost } = require(path.join(ROOT, 'core/petri-server/helpers/closeout-host.js'));
-const { ledgerEntriesFromRows } = require(path.join(ROOT, 'core/shared-backend/governance/observation-bridge.js'));
-const { createRuleLedger } = require(path.join(ROOT, 'core/shared-backend/governance/rule-lifecycle.js'));
-const { renderGovernanceRuntimeSection } = require(path.join(ROOT, 'core/shared-backend/governance/workspace-rules.js'));
+const { startWorkflowRun } = require(path.join(ROOT, 'host/server/helpers/automation/workflow-runner.js'));
+const { createCloseoutHost } = require(path.join(ROOT, 'host/server/helpers/closeout-host.js'));
+const { ledgerEntriesFromRows } = require(path.join(ROOT, 'host/shared-backend/governance/observation-bridge.js'));
+const { createRuleLedger } = require(path.join(ROOT, 'host/shared-backend/governance/rule-lifecycle.js'));
+const { renderGovernanceRuntimeSection } = require(path.join(ROOT, 'host/shared-backend/governance/workspace-rules.js'));
 
 function killTree(pid) {
   if (!pid) return;
@@ -212,7 +212,7 @@ try {
   // ---------- 隔离后端 ----------
   const port = await findFreePort();
   apiBase = `http://127.0.0.1:${port}/api`;
-  backend = spawn(process.execPath, [path.join(ROOT, 'core', 'petri-server', 'server.js')], {
+  backend = spawn(process.execPath, [path.join(ROOT, 'host', 'server', 'server.js')], {
     env: { ...process.env, PETRI_DB_PATH: dbPath, PETRI_LOCAL_DATA_DIR: dataDir, R_SERVER_PORT: String(port), PETRI_CREDENTIAL_BACKEND: 'file' },
     stdio: ['ignore', 'pipe', 'pipe'],
     cwd: ROOT,
@@ -445,7 +445,7 @@ try {
   // 首次查询触发建表（单一 schema 真相，不在 fixture 里手抄 DDL）。
   {
     process.env.PETRI_DB_PATH = dbPath;
-    const store = require(path.join(ROOT, 'core/petri-server/helpers/approval/policy-observation-store.js'));
+    const store = require(path.join(ROOT, 'host/server/helpers/approval/policy-observation-store.js'));
     await store.unreviewedCount();
   }
   const Database = require('better-sqlite3');

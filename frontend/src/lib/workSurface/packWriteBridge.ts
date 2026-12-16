@@ -1,7 +1,7 @@
 /**
  * packWriteBridge.ts — RW-02（C-44 扩展）pack 写桥宿主侧（frontend 移植 + 代理分发）。
  *
- * 职责：校验 pack 上行写消息（与 core/shared-backend/pack-write-bridge-contract.js 同一
+ * 职责：校验 pack 上行写消息（与 host/shared-backend/pack-write-bridge-contract.js 同一
  * 词汇与 fail-closed 行为，两侧由各自测试钉住——R4 架构规则禁止前端引后端实现，故为
  * 同源移植而非 import，漂移由两侧契约测试对账）；权限判定（宿主持有声明，pack 不可自宣）；
  * requestId TTL 去重（防重放）；分发到核心既有客户端（不建第二写真相）。

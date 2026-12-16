@@ -21,7 +21,7 @@ const {
   clearJobLiveLog,
   endJobLiveLog,
   readJobLiveLogTail,
-} = require('../core/petri-server/helpers/observability/job-live-log');
+} = require('../host/server/helpers/observability/job-live-log');
 
 test('append accumulates lines with stream prefixes and read returns the tail', () => {
   clearJobLiveLog('job_lines');

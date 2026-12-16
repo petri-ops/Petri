@@ -12,7 +12,7 @@
 
 - `sample-metrics`：最小合法分析插件（plugin.json + tool-definition.json + scripts/ + demo-data/ +
   **合法 resultStudio 描述符** + golden revision）。它的 RS descriptor 通过
-  `core/shared-backend/result-studio-plugin-sdk.js` 的 fail-closed lint——契约测试可直接依赖这一点。
+  `host/shared-backend/result-studio-plugin-sdk.js` 的 fail-closed lint——契约测试可直接依赖这一点。
 - 领域语义零含量：无基因/细胞/通路词汇（受 `test/domain-neutrality.test.mjs` 棘轮约束——夹具在本目录，
   而该门禁只扫 `core/`、`frontend/src/`、`src/`，不扫 test/，但保持本目录干净是纪律）。
 

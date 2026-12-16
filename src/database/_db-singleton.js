@@ -13,7 +13,7 @@
  *   better-sqlite3's WAL mode that's tolerable for readers but compounds
  *   writer-lock contention when both modules are live in IPC handlers and
  *   MCP-server code paths (PR-012). And neither module set `journal_mode =
- *   WAL` nor `busy_timeout`, so writes from `core/petri-server/db.js` (which
+ *   WAL` nor `busy_timeout`, so writes from `host/server/db.js` (which
  *   does set them) raced the desktop handlers (E-019).
  *
  * What this module provides:

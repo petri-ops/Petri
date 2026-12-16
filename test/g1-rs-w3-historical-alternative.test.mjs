@@ -15,9 +15,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf-8');
 
 test('W3 HK-01：historical alternative = 真 restore 为新 Revision cohort（非 harness 拼装）', () => {
-  const { restoreArtifactRevision } = require(path.join(ROOT, 'core/shared-backend/result-compare-service.js'));
+  const { restoreArtifactRevision } = require(path.join(ROOT, 'host/shared-backend/result-compare-service.js'));
   assert.equal(typeof restoreArtifactRevision, 'function');
-  const src = read('core/shared-backend/result-compare-service.js');
+  const src = read('host/shared-backend/result-compare-service.js');
   assert.match(src, /restoredFromChangeSetId/);
   assert.match(src, /restoredCohortRevisionIds|cohortRevisionIds/);
   assert.match(src, /historical_changeset_cohort/);
@@ -27,16 +27,16 @@ test('W3 HK-01：historical alternative = 真 restore 为新 Revision cohort（�
 });
 
 test('W3 HK-01：historical restore 门零放宽——只能从正式 adopted cohort 恢复', () => {
-  const src = read('core/shared-backend/result-studio-repository.js');
+  const src = read('host/shared-backend/result-studio-repository.js');
   assert.match(src, /Revision cannot be restored from ChangeSet status/);
   assert.match(src, /\['adopted',\s*'reverted'\]/);
   assert.match(src, /revision_restore_never_adopted/);
-  const cmp = read('core/shared-backend/result-compare-service.js');
+  const cmp = read('host/shared-backend/result-compare-service.js');
   assert.match(cmp, /restore_cohort_family_duplicate/);
 });
 
 test('W3 HK-01：Git consent 按 UI-462 失效——不加前端 consent UI、不复活退役能力', () => {
-  const bind = read('core/shared-backend/git-repository-binding.js');
+  const bind = read('host/shared-backend/git-repository-binding.js');
   assert.match(bind, /接入用户自有仓库.*退役|只剩 managed/);
   const note = read('acceptance/g1-rs-requalification/W3-SCOPE-NOTE.md');
   assert.match(note, /UI-462/);

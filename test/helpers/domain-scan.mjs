@@ -18,7 +18,7 @@ export const DOMAIN_WORDS = [
   'single-cell', '空间组学', '单细胞', '组学',
 ];
 
-const SCAN_DIRS = ['core', 'frontend/src', 'src'];
+const SCAN_DIRS = ['host', 'frontend/src', 'src'];
 const EXTS = new Set(['.js', '.mjs', '.cjs', '.ts', '.tsx']);
 const SKIP_DIRS = ['node_modules', 'test', 'tests', '__tests__', 'migrations', 'dist', 'build'];
 const SKIP_FILE_PATTERNS = [/\.test\./, /\.spec\./, /\.d\.ts$/];

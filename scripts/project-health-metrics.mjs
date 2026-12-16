@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..');
-const CODE_ROOTS = ['src', 'core/petri-server', 'frontend/src'];
+const CODE_ROOTS = ['src', 'host/server', 'frontend/src'];
 const CODE_EXTS = new Set(['.js', '.ts', '.tsx', '.css']);
 
 function walkFiles(dir, predicate, out = []) {
@@ -212,7 +212,7 @@ export function measureProjectHealth(rootDir = REPO_ROOT, options = {}) {
       docsBytes: dirSizeBytes(rootDir, 'docs'),
       acceptanceBytes: dirSizeBytes(rootDir, 'acceptance'),
       gitBytes: dirSizeBytes(rootDir, '.git'),
-      coreBytes: dirSizeBytes(rootDir, 'core'),
+      coreBytes: dirSizeBytes(rootDir, 'host'),
       frontendSrcBytes: dirSizeBytes(rootDir, 'frontend/src'),
       srcBytes: dirSizeBytes(rootDir, 'src'),
       testBytes: dirSizeBytes(rootDir, 'test'),

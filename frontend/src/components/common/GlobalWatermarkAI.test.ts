@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 // CJS 单源注册表只在测试里跨语言对账（生产代码不 import core/**，由 quality:arch 拦）。
 // @ts-expect-error 无声明文件；vitest 走 CJS 互操作可用
-import * as rawSchema from '../../../../core/packages/shared-config/config-schema.js';
+import * as rawSchema from '../../../../host/packages/shared-config/config-schema.js';
 import {
   BUILTIN_WATERMARK_IDS,
   WATERMARK_MODE_VALUES,

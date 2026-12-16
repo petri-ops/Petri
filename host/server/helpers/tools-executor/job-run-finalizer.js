@@ -1,0 +1,22 @@
+'use strict';
+
+// KERNEL-SDK-S9：实现已迁入 host/packages/kernel-adapters/tools/job-run-finalizer.js（注入 logger/error-log/archive/artifact-truth/execution/provenance/retry/active-job/result-files）。
+const { createJobRunFinalizerFactory } = require('../../../packages/kernel-adapters/tools/job-run-finalizer.js');
+
+module.exports = createJobRunFinalizerFactory({
+    logger: require('../../../shared-backend/logger'),
+    logError: require('../../../shared-backend/error-log').logError,
+    createResultArchive: require('../../packs/result-studio/result-archive').createResultArchive,
+    decodeRDeparseManifest: require('../../../shared-backend/r-deparse-decode').decodeRDeparseManifest,
+    reconcileArtifactTruth: require('../artifact-truth').reconcileArtifactTruth,
+    createCanonicalExecutionContext: require('../../../shared-backend/execution-context').createExecutionContext,
+    attachProvenanceToResult: require('../../../shared-backend/execution-provenance').attachProvenanceToResult,
+    writeArtifactManifest: require('../../../shared-backend/artifact-manifest').writeArtifactManifest,
+    createRuntimeResourceSnapshot: require('../../../shared-backend/runtime-resource-snapshot').createRuntimeResourceSnapshot,
+    directoryBytes: require('../../../shared-backend/tool-resource-sampler').directoryBytes,
+    diskSnapshot: require('../../../shared-backend/tool-resource-sampler').diskSnapshot,
+    toolRetryPolicy: require('../task/tool-retry-policy'),
+    activeJob: require('./active-job'),
+    resolveProducedResultDirectory: require('./result-files').resolveProducedResultDirectory,
+    getPluginLoader: () => require('../../plugin-loader'),
+});

@@ -14,11 +14,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const {
   resolveKernelProtocolConfig,
   publicKernelProtocolConfig,
-} = require_(path.join(ROOT, 'core/petri-server/kernel-protocol/config.js'));
-const { createHostToolRegistry } = require_(path.join(ROOT, 'core/petri-server/kernel-protocol/host-tools.js'));
-const { createKernelProtocolService } = require_(path.join(ROOT, 'core/petri-server/kernel-protocol/service.js'));
-const { registerKernelProtocolRoutes } = require_(path.join(ROOT, 'core/petri-server/routes/kernel-protocol.js'));
-const expressPath = path.join(ROOT, 'core/petri-server/node_modules/express');
+} = require_(path.join(ROOT, 'host/server/kernel-protocol/config.js'));
+const { createHostToolRegistry } = require_(path.join(ROOT, 'host/server/kernel-protocol/host-tools.js'));
+const { createKernelProtocolService } = require_(path.join(ROOT, 'host/server/kernel-protocol/service.js'));
+const { registerKernelProtocolRoutes } = require_(path.join(ROOT, 'host/server/routes/kernel-protocol.js'));
+const expressPath = path.join(ROOT, 'host/server/node_modules/express');
 const expressActual = require_(expressPath);
 
 const CLOUD_ENV = {

@@ -1,6 +1,6 @@
 -- BLOCK-254 P5 — text anchor for annotations (migration 018)
 --
--- This file is generated from core/shared-backend/result-annotation-schema.js.
+-- This file is generated from host/shared-backend/result-annotation-schema.js.
 -- Text-selection annotations anchor on (file, line range) instead of a normalized
 -- rect; the two locators are mutually exclusive by contract, so area annotations
 -- keep anchor_json NULL and text annotations keep rect_json as '[]'.

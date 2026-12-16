@@ -1,6 +1,6 @@
 -- G0-RS-P6 - durable Git ref and SQLite transition journal (migration 003)
 --
--- This file is generated from core/shared-backend/result-ref-transaction-schema.js.
+-- This file is generated from host/shared-backend/result-ref-transaction-schema.js.
 -- It records the exact compare-and-swap ref cohort and final SQLite checkpoint
 -- so an owned-process crash can deterministically resume the transition.
 

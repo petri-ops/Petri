@@ -160,7 +160,7 @@ test('默认值写进默认：默认值审计全 pass 且来源在盘', () => {
   assert.ok(audit.defaults.length >= 6);
   for (const d of audit.defaults) {
     assert.equal(d.status, 'pass', `${d.id} 默认值审计未过`);
-    if (d.source.startsWith('frontend/') || d.source.startsWith('core/')) {
+    if (d.source.startsWith('frontend/') || d.source.startsWith('host/')) {
       const rel = d.source.split(':')[0];
       assert.ok(exists(rel), `默认值来源不在盘：${rel}`);
     }
