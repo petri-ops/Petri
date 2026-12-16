@@ -9431,7 +9431,8 @@
         "test/runtime-feed.test.mjs",
         "test/runtime-detach.test.mjs",
         "docs/runtime-hotswap-plan-2026-12-16.md",
-        "acceptance/runtime-hotswap-2026-12-16/**"
+        "acceptance/runtime-hotswap-2026-12-16/**",
+        "scripts/runtime-hotswap-packaged-drill.mjs"
       ],
       "tests": [
         "test/runtime-slots.test.mjs",

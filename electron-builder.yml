@@ -117,6 +117,16 @@ extraResources:
       - "!**/.DS_Store"
       - "!**/*.map"
       - "!**/package-lock.json"
+  # RUNTIME-HOTSWAP P7 打包真机演练前置修复：主进程 scheme.js / telemetry-funnel.js 经
+  # resolveCore('shared-packages', ...) 加载，打包态 resolveCoreRoot=Resources/host，
+  # 此前 extraResources 未复制该目录 → 主进程加载即 Cannot find module（打包态起不来）。
+  - from: ./host/shared-packages
+    to: host/shared-packages
+    filter:
+      - "**/*"
+      - "!**/.DS_Store"
+      - "!**/*.map"
+      - "!**/package-lock.json"
   # 迁出后 host/packages 为目录（每包一个符号链接）：kernel 6 包 -> ../petri-kernel/packages，
   # host 6 包 -> ../petri-host-sdk/packages；打包分别从两仓权威源复制到 Resources/host/packages
   # （保持 petri-server 的 ../../packages/* 路径）。
@@ -134,6 +144,16 @@ extraResources:
       - "!**/.DS_Store"
       - "!**/*.map"
       - "!**/package-lock.json"
+  # RUNTIME-HOTSWAP P7 打包真机演练前置修复：host/server/helpers/devtools/code-graph.js
+  # 顶层 require('typescript')（devDependency，不随 electron-builder 生产依赖进包），
+  # 缺包时 ai-legacy / ai-agent 路由注册失败 → /api/health readiness=false → 打包态
+  # 无法通过启动健康门（20s 安全模式对话框阻塞开窗）。补进 core 嵌套 node_modules。
+  - from: ./node_modules/typescript
+    to: host/server/node_modules/typescript
+    filter:
+      - "**/*"
+      - "!**/.DS_Store"
+      - "!**/*.map"
   # Vite SPA build 产物 — 主窗口加载
   - from: ./frontend/dist
     to: frontend/dist

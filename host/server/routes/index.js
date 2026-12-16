@@ -92,6 +92,7 @@ module.exports = async function registerRoutes(app) {
     ['Runtime hotswap internals', () => {
       const pathMod = require('path');
       const fsMod = require('fs');
+      const db = require('../db').getDatabase();
       app.get('/api/_internal/activity', (_req, res) => {
         try {
           const agentTasks = require('../agent-task-store');
