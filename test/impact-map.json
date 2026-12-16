@@ -9398,6 +9398,22 @@
       ],
       "tests": [],
       "classifiesScripts": false
+    },
+    {
+      "id": "runtime-hotswap",
+      "note": "RUNTIME-HOTSWAP：运行时版本槽与清单校验（src/main/runtime-slots.js）+ 定向测试；P1 范围。",
+      "patterns": [
+        "src/main/runtime-slots.js",
+        "test/runtime-slots.test.mjs",
+        "docs/runtime-hotswap-plan-2026-12-16.md"
+      ],
+      "tests": [
+        "test/runtime-slots.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": false
     }
   ]
 }

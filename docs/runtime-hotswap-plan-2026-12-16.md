@@ -1,0 +1,161 @@
+# RUNTIME-HOTSWAP：核心层热更新与不中断切换规划（2026-12-16）
+
+- **工作包**：`RUNTIME-HOTSWAP-2026-12-16`（BLOCK 形态 · 多工作面 · 跨会话 · 架构 + 数据模型）
+- **用户发令**：2026-12-16「可以的 做个详细的规划 开冲吧」（承接同日关于 kernel/host 脱离与不中断更新的讨论）
+- **状态**：`active`（P1 完成 · P2 待开工）
+- **truthDomain**：`runtime-hotswap`
+- **非目标**：Electron 壳二进制热替换、kernel/host npm 发布或远端仓、protocol v1 冻结 schema 改动、Postgres/Redis、阿里云操作、跨机器同步
+
+## 1. 目标与边界
+
+目标：**应用不退出完成核心层更新；在途 run 不丢；更新失败自动回退。**
+
+三条结论决定方案形态：
+
+1. 替换单元是**进程 + 版本槽**，不是模块文件。Node `require` 缓存不可卸载，kernel/host/server 换版本必须换进程。
+2. 运行时副本必须放在 **app 包外**（`userData/runtimes/`）。`Resources/host/packages` 处于 macOS 签名/公证封存范围，就地换文件会破坏签名。
+3. 分层能力不同：
+
+| 层 | 热更新方式 | 用户感知 |
+| --- | --- | --- |
+| kernel + host-sdk + petri-server | 蓝绿双进程 + 指针切换 + 排空 | 不退出、在途 run 跑完 |
+| 前端 SPA（frontend/dist） | 切换槽后渲染层 reload | 短暂刷新 |
+| Electron 壳（main/preload/原生依赖） | 现有 DMG/exe 安装 + attach 式重启（P6） | 更新后下次启动生效；重启时 server 不被杀 |
+
+## 2. 现状基线（2026-12-16 现读）
+
+- **三仓**：`../petri-kernel`（6 包）、`../petri-host-sdk`（6 包）独立仓，Petri 通过 `host/packages/` 12 个符号链接 + `kernel-repo.pin.json` / `host-sdk-repo.pin.json` 引用，`gate:kernel-repo` 守护。
+- **打包**：`electron-builder.yml` 把两仓 `packages/` 复制进 `Resources/host/packages`（L120-133），随 app 整体签名/发布。
+- **进程**：`src/main/backend-proc-manager.js` 以 `NODE_BIN` spawn `host/server/server.js`，env 注入 `PETRI_USER_DATA_DIR` / `PETRI_TRACE_RID` / `PETRI_LOCAL_REQUEST_TOKEN`；已有排水端点 `POST /api/_internal/shutdown`（`drainTimeoutMs: 4000`，checkpoint + close 后自退）。
+- **attach 基础**：`src/main/_backend-ports.js` 已有 `attachExisting`（同 dataDir 的 petri-server 占用 3001 时复用进程不 spawn）。
+- **更新链路**：`src/ipc/auto-update.js` + `src/macos-oss-updater.js` / `src/windows-release-updater.js` —— 下载 DMG/exe，`install()` 仅 `openPath` 打开安装器，用户手动退出重装/重启。
+- **数据**：better-sqlite3 + 单向 SQL migrations（`host/server/db`、`src/migrations`），`host/server/backups` 已有备份能力。
+- **缺口（G1–G8）**：①无 app 外运行时目录与版本槽；②packages/server/frontend 路径写死 `Resources`；③无 manifest 与逐文件校验；④无多版本共存与协议/壳版本协商；⑤迁移单向、无回滚约束；⑥无蓝绿编排、指针、排空切换；⑦无自动回滚与坏版本隔离；⑧壳退出会 drain 杀掉 server，无法 attach 式重启。
+
+## 3. 目标架构
+
+### 3.1 槽布局（app 外 · `<userData>/runtimes/`）
+
+```
+<userData>/runtimes/
+  slots/<version>/runtime.manifest.json
+  slots/<version>/host/packages/{kernel*,host-*}   # 12 包，同 Resources 布局
+  slots/<version>/host/server/**                   # 仅代码，不含 node_modules
+  slots/<version>/host/server/node_modules -> ../../../../deps/<depsDigest>/node_modules
+  slots/<version>/frontend/dist/**
+  slots/<version>/.verified.json                   # 校验通过标记（含 digest/时间）
+  deps/<depsDigest>/node_modules/**                # 内容寻址共享依赖
+  staging/<tmp>/                                   # 下载/复制中，校验通过后同卷 rename
+  snapshots/<from>-to-<to>.db                      # 切换前 SQLite 快照
+  quarantine/<version>-<ts>/                       # 坏版本隔离
+  current.json                                     # {version,digest,previous,activatedAt}
+```
+
+- 指针用**文件 + 原子 rename**（不用符号链接，避免 Windows 权限问题）。
+- 依赖按 `depsDigest` 内容寻址共享：与出厂包一致时槽内 node_modules 为指向 `deps/<digest>/node_modules` 的链接（或共享目录解析），避免每槽复制 ~数百 MB。
+
+### 3.2 运行时清单 `runtime.manifest.json`（schema v1）
+
+| 字段 | 说明 |
+| --- | --- |
+| `schemaVersion` | 固定 `1` |
+| `kind` | `petri-runtime-manifest` |
+| `runtimeVersion` | semver，槽目录名 |
+| `protocolSchemaSha256` | protocol v1 schema 冻结哈希，必须匹配壳声明或兼容列表 |
+| `minShellVersion` | 前端/服务端要求的最小壳版本 |
+| `ipcContractVersion` | preload 通道契约版本（与 `src/ipc/channels.js` 对账） |
+| `depsDigest` | 依赖集合摘要 |
+| `entrypoints` | `{server, frontendDist, packagesDir}`（相对槽根） |
+| `files[]` | `{path, sha256, size}` 全量文件清单 |
+| `builtAt` / `channel` / `commit` | 构建元数据 |
+
+- **槽 digest** = `sha256`（按 `path` 排序的 `path\0sha256\0size\n` 串）。
+- 信任链 v1：manifest 自身 sha256 由发布 feed（GitHub Releases `latest-mac/win.yml` 同源）钉住；逐文件校验对 manifest。Ed25519 签名留作 v2 加固，不阻塞本包。
+- **路径安全**：拒绝绝对路径、`..`、反斜杠逃逸、重复/大小写冲突路径、符号链接指向槽外。
+
+### 3.3 三级校验（"校验无误"的诚实定义）
+
+1. **静态**：manifest 结构、digest 与 feed 钉值一致、逐文件 sha256、路径安全、平台/架构、`minShellVersion`、`protocolSchemaSha256` 兼容。失败 → 不入槽、不切指针。
+2. **启动自检（candidate probe 模式）**：新进程以 `PETRI_RUNTIME_PROBE=1` 启动——不跑迁移、不绑业务端口；只加载 packages、列 MCP 工具、协议握手、在 **DB 副本**上做迁移 dry-run。失败 → 丢弃候选，旧槽继续。
+3. **灰度与回滚**：首启观察窗内错误率/健康检查不达标 → 自动回退指针 + 隔离坏版本；自动回滚每个版本最多 1 次，防回滚循环。
+
+### 3.4 切换编排（`runtime-slot-controller`）
+
+状态机：`idle → staged → probing → activating → active → draining(old) → retired`；任一失败 → `rolled_back` / `quarantined`。
+
+v1 切换策略（**idle 边界切换**）：
+
+1. 有在途 run → 不切；新任务照常进旧进程；队列等待上限（默认 120s）后继续旧版本并提示。
+2. 无在途 run（或用户显式「立即切换」）→ 旧进程 drain（停收新任务 → `/api/_internal/shutdown`）。
+3. 写 `current.json`（`previous` = 旧版本）→ spawn 新进程（槽路径）→ `/api/health` 通过。
+4. 渲染层 `location.reload()` 接新 SPA；观察窗通过后旧槽标记 `retired` 可 GC。
+
+**P3b（v2）**：双端口并存，新会话立刻进新进程、旧会话留在旧进程跑完，实现真正的零排队切换（要求迁移 expand-only 且渲染层支持双 origin 路由）。
+
+### 3.5 数据与迁移（P4）
+
+- **expand-contract**：同一版本只允许 expand（加列/加表/加索引）；contract（删列/改名/收紧约束）必须延后 ≥1 个 minor。
+- 切换前快照：SQLite backup API / `VACUUM INTO` → `snapshots/<from>-to-<to>.db`。
+- 回滚：expand 阶段直接回退指针（旧版本仍可读）；contract 后回滚需恢复快照（有损，UI 明示）。
+- 迁移 lint 门禁：新增迁移含破坏性语句（DROP/ALTER RENAME/收紧 NOT NULL 等）须带 `-- contract-phase` 标记并匹配 plan 允许版本，否则门禁红。
+
+### 3.6 壳层与 attach 式重启（P6）
+
+- 现有 DMG/exe 流程保留；新增：为更新退出时 **不 drain** server，改为 `detach`（server 写 `runtime-state.json`：version/port/pid/dataDir/token，忽略父进程退出）。
+- 新壳启动读 `runtime-state.json`：pid 存活 + dataDir 同源 + 版本矩阵兼容 → attach；否则 drain 旧进程再 spawn。复用 `_backend-ports.js` 的 `attachExisting` 路径。
+
+### 3.7 IPC 与前端状态面（P3）
+
+- 新通道先登记 `src/ipc/channels.js`，再在 `preload.js` 加同名包装：`runtime:status` / `runtime:stage` / `runtime:switch` / `runtime:rollback` + 事件 `runtime:progress`。
+- 设置页更新区展示：当前槽版本、候选版本、切换进度、回滚按钮。只改呈现面，观感按 UI 规范验收。
+
+## 4. 工作包拆分（P1–P7）
+
+| 阶段 | 交付 | 验收 | 状态 |
+| --- | --- | --- | --- |
+| **P1** | `src/main/runtime-slots.js`：槽布局、manifest 校验、路径安全、逐文件校验、槽安装/暂存、指针读写与原子切换、回滚指针、隔离、列举；`test/runtime-slots.test.mjs` | 定向测试全绿；0 新依赖；未设环境变量零行为变化 | 完成（10/10 PASS） |
+| **P2** | `PETRI_RUNTIME_ROOT` 加载路径：`resolveCore` / petri-server packages / frontend dist 从槽解析；缺省零变化 | 路径解析测试 + 现有回归 | pending |
+| **P3** | `runtime-slot-controller` + candidate probe 模式 + idle 边界排空切换 + IPC + 渲染层 reload | 集成测试（双版本模拟槽切换）+ 实机 dev-verify | pending |
+| **P3b** | 双端口并存零排队切换（新会话进新进程、旧会话留旧进程） | 集成测试 + 实机 | pending |
+| **P4** | 迁移 expand-contract 规则 + 切换前快照 + 回滚恢复 + 迁移 lint 门禁 | 迁移测试 + lint 正负例 | pending |
+| **P5** | 运行时 feed（GitHub Releases 资产 `runtime-manifest.json` + 包）、后台下载、静态校验接线、自动回滚与隔离 | 下载/校验/回滚集成测试 | pending |
+| **P6** | 壳 attach 式重启（detach server、runtime-state.json、版本矩阵） | 集成测试 + 实机 | pending |
+| **P7** | 实机验收与收口：打包态 vN→vN+1 热切换演练、回滚演练、证据归档 | 证据 `acceptance/runtime-hotswap-2026-12-16/`；`closeout` 全绿 | pending |
+
+## 5. 非目标（全包）
+
+- 不做 Electron 壳二进制/原生模块热替换（只能下次启动生效 + P6 attach 式重启）。
+- 不做 kernel/host 的 npm 发布、远端仓、跨机器同步。
+- 不改 `protocol.v1.schema.json` / `protocol.v1.freeze.json`；不引入 Postgres/Redis；不操作阿里云。
+- P1–P3 不改迁移语义（P4 才动）；不做 UI 大改版；观感零代签。
+
+## 6. 风险与对策
+
+| 风险 | 对策 |
+| --- | --- |
+| SQLite 单向迁移导致回滚不可读 | expand-contract + 切换前快照 + 迁移 lint |
+| app 包内文件受签名封存 | 槽放 `userData/runtimes/`，不碰 app 包 |
+| 双进程同库竞争/迁移冲突 | probe 不写业务库、只在副本 dry-run；切换前旧进程已 drain |
+| 前端/壳契约漂移 | `minShellVersion` + `ipcContractVersion` + `protocolSchemaSha256` 三重校验 |
+| 回滚循环 | 坏版本隔离 + 每版本自动回滚上限 1 次 |
+| 槽复制体积 | 依赖按 `depsDigest` 内容寻址共享 |
+| Windows rename/权限 | 指针用文件原子 rename；staging 与 slots 同卷 |
+| 用户目录可写（本地攻击面） | 全量 sha256 + 路径安全 + 校验失败 fail-closed 回退内置运行时 |
+
+## 7. 总验收门禁
+
+- 定向测试：`test/runtime-slots.test.mjs`（P1）、slot-controller/migration-lint 测试（P3/P4）、相关既有回归。
+- `npm run docs:check`、`npm run closeout` 全绿；`gate:code-size` 不超限。
+- 实机演练证据（P7）：打包态双版本槽热切换、在途 run 不丢、坏版本自动回滚。
+- 证据目录：`acceptance/runtime-hotswap-2026-12-16/`。
+
+## 8. 完成语义
+
+仅当 P1–P7 全部绿且 P7 实机演练证据齐备，才可标 `completed`；每阶段完成即回写本表状态与证据位置。当前阶段只宣称 P1 交付范围，不外推其余阶段。
+
+## 9. 进度记录
+
+- 2026-12-16：P0 规划落档（本文档）。
+- 2026-12-16：**P1 完成**——`src/main/runtime-slots.js`（槽布局/manifest schema v1 校验/路径安全/逐文件 sha256 与未声明文件拒绝/符号链接拒绝/暂存安装/指针原子切换与回滚/坏版本隔离/fail-closed `resolveActiveSlot`）；`test/runtime-slots.test.mjs` 10/10 PASS；ESLint 0 error/0 warning；`gate:code-size` PASS；`docs:check` PASS；`quality:lint:ledger` PASS；`test/impact-map.json` 新增 `runtime-hotswap` 规则。未触碰既有运行时行为（纯新增模块）。P2 待开工。
+
+G0 永久 maintained · G1 进行中（六序按令推进）。

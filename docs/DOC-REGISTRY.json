@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 247,
+    "documentCount": 248,
     "lastUpdated": "2026-12-16",
-    "managedMarkdown": 222
+    "managedMarkdown": 223
   },
   "documents": [
     {
@@ -5424,6 +5424,26 @@
         "security"
       ],
       "notes": "K6 U 类：ADMISSION 默认档 / FK 全量切换 / 统一 IPC 参数 schema / 空 catch 扫描根 / dev 双后端归属的现状·候选·风险·推荐·证据·补腿条件。未裁决前不生效，既有裁决不回退。G0 开发期常态 · 不外推 packaged/Provider/GA。"
+    },
+    {
+      "id": "RUNTIME-HOTSWAP-2026-12-16",
+      "path": "docs/runtime-hotswap-plan-2026-12-16.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "runtime-hotswap",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "lastVerifiedAt": "2026-12-16",
+      "tags": [
+        "runtime",
+        "hot-swap",
+        "update",
+        "kernel",
+        "host-sdk",
+        "work-package"
+      ],
+      "notes": "核心层（kernel + host-sdk + petri-server + 前端 SPA）蓝绿热切换与不中断更新规划：app 外版本槽、manifest 三级校验、idle 边界排空切换、expand-contract 迁移与快照回滚、attach 式壳重启；P1–P7 分阶段，逐阶段验收。G0 永久 maintained · G1 进行中（六序按令推进）。"
     }
   ],
   "lastUpdated": "2026-12-16"
