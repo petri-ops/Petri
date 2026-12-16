@@ -37,6 +37,25 @@ jobs:
       # （user-assets / version-parity / silent-catch / frontend-deps / ts-syntax / lint:ledger）
       # 自 closeout 链接入；gate:post-h9-contracts 与 test:changed 仍待 W3 清存量红后接入，
       # 两处清单的去向以 docs/repair-roadmap-2026-12-07.md §W1-03 为准。
+      # CI-KERNEL-PROVISION（2026-12-16）：远端 CI 没有本地同级 petri-kernel 仓，
+      # 从阿里云受保护的 release 镜像按 kernel-repo.pin.json 拉取完整 packages 并解压到
+      # ../petri-kernel/packages，使 host/packages 符号链接可解析；本地开发仍用本地单源。
+      - name: Provision sibling petri-kernel packages (Aliyun release mirror)
+        env:
+          KERNEL_FETCH_URL: ${{ secrets.KERNEL_FETCH_URL }}
+          KERNEL_FETCH_AUTH: ${{ secrets.KERNEL_FETCH_AUTH }}
+        run: |
+          set -euo pipefail
+          test -n "$KERNEL_FETCH_URL"
+          test -n "$KERNEL_FETCH_AUTH"
+          commit=$(node -p "require('./kernel-repo.pin.json').commit")
+          mkdir -p ../petri-kernel
+          curl -fsSL -u "$KERNEL_FETCH_AUTH" "$KERNEL_FETCH_URL/packages-${commit}.tar.gz" -o /tmp/petri-kernel-packages.tar.gz
+          tar -xzf /tmp/petri-kernel-packages.tar.gz -C ../petri-kernel
+          test -d ../petri-kernel/packages/kernel
+          test -f ../petri-kernel/packages/host-sdk/package.json
+          echo "provisioned petri-kernel packages at pin $commit"
+
       - name: Run static gates
         run: |
           npm run docs:check
