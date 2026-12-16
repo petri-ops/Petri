@@ -682,8 +682,7 @@
         "core/shared-backend/project-modality.js",
         "core/petri-server/helpers/pack-contributions.js",
         "core/petri-server/api-data.js",
-        "core/petri-server/db.js",
-        "acceptance/block-230/**"
+        "core/petri-server/db.js"
       ],
       "tests": [
         "test/block218-pack-result-surface.test.mjs"
@@ -698,8 +697,7 @@
         "core/petri-server/routes/computer-use.js",
         "core/petri-server/routes/index.js",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/ComputerUsePanel.tsx",
-        "frontend/src/components/desktop/DesktopSettingsPanel/sections/RuntimePolicyPanel.tsx",
-        "acceptance/block-229/**"
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/RuntimePolicyPanel.tsx"
       ],
       "tests": [
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/ComputerUsePanel.test.tsx",
@@ -884,7 +882,6 @@
         "frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx",
         "frontend/src/pages/project-workspace/WorkspacePdfPreview.tsx",
         "frontend/src/pages/project-workspace.module.css",
-        "acceptance/block-219/**",
         "frontend/src/pages/project-workspace.parts/**"
       ],
       "tests": [
@@ -1157,8 +1154,7 @@
         "core/shared-backend/agent-workflow.js",
         "core/shared-backend/pack-artifact-profile-actors.js",
         "core/petri-server/helpers/tools-assets.js",
-        "core/petri-server/helpers/pack/pack-demo-assets.js",
-        "test/fixtures/harness-scientific-task/**"
+        "core/petri-server/helpers/pack/pack-demo-assets.js"
       ],
       "tests": [
         "test/deseq2-multifactor-design.test.mjs",
@@ -1250,8 +1246,7 @@
       "patterns": [
         "core/shared-backend/g0-*.js",
         "core/shared-backend/g0/**",
-        "test/g0-*.test.mjs",
-        "test/fixtures/g0-**/**"
+        "test/g0-*.test.mjs"
       ],
       "tests": [
         "test/g0-qualification-packaged.test.mjs"
@@ -1490,7 +1485,6 @@
     {
       "id": "script-g0-maintained",
       "patterns": [
-        "scripts/g0-third-*",
         "scripts/g0-qualification-*",
         "scripts/g0-sdc1-*"
       ],
@@ -1796,20 +1790,8 @@
         "acceptance/ui-193/**",
         "acceptance/ui-194/**",
         "acceptance/ui-204/**",
-        "acceptance/ui-208/**",
         "acceptance/ui-210/**",
-        "acceptance/ui-212/**",
-        "acceptance/ui-213/**",
-        "acceptance/ui-214/**",
-        "acceptance/ui-215/**",
-        "acceptance/ui-216/**",
-        "acceptance/ui-217/**",
-        "acceptance/ui-218/**",
-        "acceptance/ui-219/**",
-        "acceptance/ui-220/**",
         "acceptance/ui-221/**",
-        "acceptance/ui-223/**",
-        "acceptance/ui-224/**",
         "acceptance/ui-225/**",
         "acceptance/ui-226/**",
         "acceptance/ui-227/**",
@@ -1817,9 +1799,7 @@
         "acceptance/ui-229/**",
         "acceptance/ui-230/**",
         "acceptance/ui-231/**",
-        "acceptance/ui-233/**",
         "acceptance/ui-234/**",
-        "acceptance/ui-236/**",
         "acceptance/ui-237/**",
         "acceptance/ui-238/**",
         "acceptance/ui-239/**",
@@ -1827,7 +1807,6 @@
         "acceptance/ui-242/**",
         "acceptance/ui-243/**",
         "acceptance/ui-244/**",
-        "acceptance/ui-246/**",
         "acceptance/ui-263/**",
         "acceptance/ui-264/**",
         "acceptance/ui-265/**",
@@ -1846,17 +1825,12 @@
         "acceptance/ui-278/**",
         "acceptance/block-45/**",
         "acceptance/block-46/**",
-        "acceptance/block-47/**",
         "acceptance/block-50/**",
-        "acceptance/block-51/**",
         "acceptance/block-60/**",
         "acceptance/ui-306/**",
-        "acceptance/ui-308/**",
         "acceptance/ui-309/**",
         "acceptance/ui-310/**",
-        "acceptance/ui-311/**",
-        "acceptance/ui-403/**",
-        "acceptance/ui-404/**"
+        "acceptance/ui-403/**"
       ],
       "classifiesScripts": false
     },
@@ -1996,41 +1970,25 @@
       "id": "script-block-live-drivers",
       "note": "BLOCK 实机 CDP 驱动与探针（acceptance/block-N 证据采集），一次性证据脚本按 development-smoke 分类。 BLOCK-57 实机 SSH 全链驱动（aliyun 真实节点 + in-app 分派）同分类。",
       "patterns": [
-        "scripts/ui453-*",
         "test/pl6a-*",
-        "acceptance/ui-399/**",
         "acceptance/ui-453/**",
-        "acceptance/ui-451/**",
         "acceptance/ui-392/**",
         "acceptance/ui-393/**",
         "acceptance/block-49/**",
         "acceptance/block-52/**",
         "acceptance/block-56/**",
-        "scripts/block49-*.cjs",
         "acceptance/block-57/**",
         "scripts/block57-*.cjs",
         "acceptance/block-59/**",
         "scripts/block63-*.cjs",
         "scripts/block63-*.mjs",
         "scripts/ui351-*.cjs",
-        "acceptance/ui-347/**",
-        "acceptance/ui-348/**",
-        "acceptance/ui-349/**",
-        "acceptance/ui-350/**",
-        "acceptance/ui-351/**",
-        "acceptance/ui-363/**",
-        "acceptance/ui-368/**",
         "acceptance/ui-369/**",
         "acceptance/ui-370/**",
         "acceptance/block-85/**",
-        "acceptance/block-87/**",
-        "acceptance/ui-326/**",
         "acceptance/block-67/**",
-        "acceptance/block-64/**",
         "acceptance/block-65/**",
-        "acceptance/ui-315/**",
-        "acceptance/ui-452/**",
-        "acceptance/os-dialog/**"
+        "acceptance/ui-315/**"
       ],
       "tests": [
         "test/test-affected.test.mjs"
@@ -2095,8 +2053,7 @@
       "note": "BLOCK-75 OS 级验收：原生另存为对话框 flow（EnumWindows 定位 + sidecar hwnd 直投）+ P0 抓真修的 diagnostic:export 链（相对 require 漂移）。改动即跑 ipc 相对 require 门禁 + redaction 契约。",
       "patterns": [
         "src/ipc/diagnostic.js",
-        "src/diagnostic-redaction.js",
-        "scripts/block75-*.ps1"
+        "src/diagnostic-redaction.js"
       ],
       "tests": [
         "test/diagnostic-redaction.test.mjs",
@@ -2169,8 +2126,7 @@
       "note": "BLOCK-82 思考渠道兼容：sensenova 系 reasoning 字段归一（reasoning_content 优先/reasoning 兜底，deepseek.js 流式+非流式信封、io-transcript.js 记录面）+ 真渠道实机验收脚本。",
       "patterns": [
         "core/shared-backend/llm-providers/deepseek.js",
-        "core/shared-backend/llm-providers/io-transcript.js",
-        "acceptance/block-82/**"
+        "core/shared-backend/llm-providers/io-transcript.js"
       ],
       "tests": [
         "test/block38-agent-task-resume.test.mjs"
@@ -2191,15 +2147,6 @@
       "note": "UI-341 欢迎页收敛系列实机证据目录（BLOCK-80 时期收口时漏登记 impact-map，test-affected 存量 unknown；本包顺手清债）。",
       "patterns": [
         "acceptance/ui-341/**"
-      ],
-      "tests": [],
-      "classifiesScripts": false
-    },
-    {
-      "id": "ui417-side-chat-evidence",
-      "note": "UI-417 侧边聊天悬挂化实机证据目录（4da4bb4a 收口时漏登记 impact-map，test-affected 存量 unknown；BLOCK-88 P1 会话顺手清债，对标 ui341-evidence 先例）。",
-      "patterns": [
-        "acceptance/ui-417/**"
       ],
       "tests": [],
       "classifiesScripts": false
@@ -2368,8 +2315,7 @@
         "frontend/src/components/copilot/copilotClient/types.ts",
         "frontend/src/components/copilot/copilotClient/agentTaskStream.ts",
         "frontend/src/components/copilot/conversationRunStore/**",
-        "frontend/src/components/copilot/ContextBudgetBar.tsx",
-        "acceptance/block-98/**"
+        "frontend/src/components/copilot/ContextBudgetBar.tsx"
       ],
       "tests": [
         "test/block95-b2-compaction.test.mjs",
@@ -2394,7 +2340,6 @@
         "frontend/src/components/workspace-panels/WorkspaceTodoSection.tsx",
         "frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx",
         "frontend/src/components/workspace-panels/CenterPanel.tsx",
-        "scripts/block97-*",
         "acceptance/block-97/**"
       ],
       "tests": [
@@ -2530,9 +2475,7 @@
       "id": "ui-404-408-agent-panel",
       "note": "UI-404 智能体详情面板折叠分态+父会话标注 / UI-408 子智能体终态结果内联卡（历史：组卡与独立卡已由 UI-438 收敛到时间线行内，文件移除）。",
       "patterns": [
-        "frontend/src/components/workspace-panels/AgentRunPanel.tsx",
-        "acceptance/ui-404/**",
-        "acceptance/ui-408/**"
+        "frontend/src/components/workspace-panels/AgentRunPanel.tsx"
       ],
       "tests": [
         "frontend/src/components/workspace-panels/AgentRunPanel.test.tsx"
@@ -2695,7 +2638,6 @@
         "frontend/src/components/copilot/copilotClient/agentTaskApi.ts",
         "frontend/src/components/workspace-panels/LeftPanel.tsx",
         "frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx",
-        "scripts/block88-*",
         "acceptance/block-88/**"
       ],
       "tests": [],
@@ -3181,7 +3123,6 @@
         "frontend/src/components/copilot/simple-chat.css",
         "core/petri-server/agent-tools/tool-events.js",
         "test/fixtures/tool-activity-labels.json",
-        "acceptance/ui-eval-agent/**",
         "frontend/src/components/copilot/simple-chat.parts/**"
       ],
       "tests": [],
@@ -3245,8 +3186,7 @@
         "core/petri-server/routes/events-bus.js",
         "core/petri-server/agent-task-store.js",
         "frontend/src/hooks/useInvalidationStream.ts",
-        "frontend/src/hooks/useConversationJobs.ts",
-        "acceptance/ui-442/**"
+        "frontend/src/hooks/useConversationJobs.ts"
       ],
       "tests": [],
       "frontendRelated": true,
@@ -3287,7 +3227,6 @@
         "core/petri-server/helpers/ui/conversation-export.js",
         "core/petri-server/routes/ai-conversations.js",
         "test/conversation-export.test.mjs",
-        "acceptance/ui-444/**",
         "frontend/src/components/copilot/SimpleChat.tsx",
         "frontend/src/components/copilot/SimpleChat/**"
       ],
@@ -3322,17 +3261,6 @@
       "frontendRelated": true,
       "classifiesScripts": true,
       "scriptRole": "governance"
-    },
-    {
-      "id": "ui457-ui458-live",
-      "note": "UI-457/458 实机走查证据脚本 scripts/ui457-ui458-live.cjs（CDP 驱动 T1-T5：UI-457 表单挂载与显式参数 prompt / UI-458 继续分析菜单入口与目录驱动列 / prompt 三要素捕获）与证据目录 acceptance/ui-457-458/。53062eda 提交新增脚本漏登记 impact-map，test-affected「恰好一规则」校验 exit 2；按既有 ui4xx 实机走查条目同形态补登（一次性实机证据脚本按 development-smoke 分类，对标 ui437-expanded-live / block123-p0-probes）。",
-      "patterns": [
-        "acceptance/ui-457-458/**"
-      ],
-      "tests": [],
-      "frontendRelated": false,
-      "classifiesScripts": true,
-      "scriptRole": "development-smoke"
     },
     {
       "id": "block128-acceptance-probes",
@@ -3696,8 +3624,7 @@
         "frontend/src/hooks/usePluginStore.ts",
         "frontend/src/components/desktop/PluginStorePanel.tsx",
         "test/fixtures/mcp-fixture-server.cjs",
-        "test/fixtures/tool-activity-labels.json",
-        "acceptance/ui-481/**"
+        "test/fixtures/tool-activity-labels.json"
       ],
       "tests": [
         "test/agent-tool-registry.test.mjs",
@@ -4020,8 +3947,7 @@
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/RuntimePolicyPanel.test.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
         "frontend/src/lib/settingsFamilies.ts",
-        "test/block202-*.test.mjs",
-        "acceptance/block-202/**"
+        "test/block202-*.test.mjs"
       ],
       "tests": [
         "test/block202-network-runtime.test.mjs",
@@ -4424,8 +4350,7 @@
       "patterns": [
         "core/petri-server/helpers/approval/permissions.js",
         "core/petri-server/helpers/approval/guest-permissions.js",
-        "test/block232-*.test.mjs",
-        "acceptance/block-232/**"
+        "test/block232-*.test.mjs"
       ],
       "tests": [
         "test/block232-permissions-generalization.test.mjs"
@@ -5518,7 +5443,6 @@
         "frontend/src/components/workspace-panels/Model3DResultViewer.test.tsx",
         "test/ui638-model3d-artifact-url.test.mjs",
         "acceptance/ui-638-viewer-clip/**",
-        "acceptance/ui-301-385-spawn/**",
         "core/shared-backend/llm-providers/model-profile.js",
         "core/petri-server/helpers/ai-settings.js",
         "core/petri-server/helpers/memory/embedding-dim-guard.js",
@@ -5546,24 +5470,6 @@
       "frontendRelated": true,
       "classifiesScripts": true,
       "scriptRole": "acceptance-probe"
-    },
-    {
-      "id": "rw-05-harness-evidence",
-      "note": "RW-05 存储能力协商验收证据目录（收口时漏登记）：证据只选择存储能力契约测试。",
-      "patterns": [
-        "acceptance/rw-05-harness/**"
-      ],
-      "tests": [],
-      "classifiesScripts": false
-    },
-    {
-      "id": "local-import-samples",
-      "note": "本地导入样例（用户放置在 data/model3d-samples 的 GLB/OBJ/STL，用于手动试导入）；非源码，不选测试。",
-      "patterns": [
-        "data/model3d-samples/**"
-      ],
-      "tests": [],
-      "classifiesScripts": false
     },
     {
       "id": "block322-p4-p6",
@@ -5943,8 +5849,7 @@
         "core/petri-server/packs/godot/godot-tools.js",
         "core/petri-server/packs/godot/tool-defs.js",
         "core/petri-server/packs/model3d/tool-defs.js",
-        "scripts/block341-godot-live.mjs",
-        "acceptance/block-341/**"
+        "scripts/block341-godot-live.mjs"
       ],
       "tests": [
         "test/block341-godot-bridge.test.mjs",
@@ -6169,19 +6074,6 @@
       "note": "BLOCK-353 packaged 回归：打包产物结构契约 + 全项检查（四项健康/T2 真跑/dev 对照）。改结构契约或检查脚本时跑本包测试。",
       "patterns": [
         "docs/block-353-*.md"
-      ],
-      "tests": [],
-      "commands": [
-        "docs-check"
-      ],
-      "classifiesScripts": true,
-      "scriptRole": "acceptance-probe"
-    },
-    {
-      "id": "block354-g0-exit-criteria",
-      "note": "BLOCK-354 G0→G1 出籍判据：readiness 复算脚本+负测契约。改判据表或证据路径时跑本包测试。",
-      "patterns": [
-        "docs/block-354-*.md"
       ],
       "tests": [],
       "commands": [
@@ -6474,14 +6366,6 @@
         "scripts/lib-sse-frames.mjs",
         "test/m2-*",
         "test/m6-*",
-        "docs/m-blueprint-2026-11-11*",
-        "docs/block-426-*",
-        "docs/block-428-*",
-        "docs/block-429-*",
-        "docs/block-430-*",
-        "docs/block-431-*",
-        "docs/block-432-*",
-        "docs/block-433-*",
         "acceptance/m-blueprint-2026-11-11/**",
         "core/petri-server/agent-tools/turn-machine.js",
         "core/petri-server/agent-tools/loop-boundaries.js",
@@ -6492,12 +6376,10 @@
         "core/petri-server/agent-tools/security-boundaries.js",
         "core/petri-server/helpers/storage/ddl-migrate.js",
         "core/petri-server/bootstrap.js",
-        "docs/block-434-*",
         "core/petri-server/helpers/ui/drag-source-roots.js",
         "core/petri-server/helpers/web/content-type.js",
         "src/main/subframe-navigation.js",
         "src/main/security-hardening.js",
-        "test/fixtures/external-plugins/**",
         "frontend/src/components/copilot/gen-ui/McpAppCard.tsx",
         "frontend/src/components/copilot/gen-ui/McpAppCard.test.tsx",
         "frontend/src/components/copilot/toolActivity.mcpApp.test.ts"
@@ -7195,8 +7077,7 @@
         "frontend/src/components/copilot/gen-ui/references-streaming.test.ts",
         "frontend/src/components/copilot/gen-ui/GenUiMessageContent.streaming.test.tsx",
         "frontend/src/components/copilot/SimpleChat/SimpleChatMessageRow.tsx",
-        "docs/block466-w11-p3-streaming-first-slice-plan.md",
-        "acceptance/block466-w11-p3-streaming/**"
+        "docs/block466-w11-p3-streaming-first-slice-plan.md"
       ],
       "tests": [
         "frontend/src/components/copilot/gen-ui/references-streaming.test.ts",
@@ -7630,8 +7511,7 @@
       "id": "r2-remediation-batch",
       "note": "2026-11-21 登记（R2 清偿批）：R2 项目评估（前批）+ R2 清偿批（本批）的证据与提示词面。 E-02 delegated-walk 证据目录随批登记。",
       "patterns": [
-        "acceptance/r2-remediation/**",
-        "acceptance/e02-delegated-walk/**"
+        "acceptance/r2-remediation/**"
       ],
       "tests": []
     },
@@ -7642,14 +7522,12 @@
         "acceptance/ui-711-live/**",
         "acceptance/ui-712-working-status/**",
         "acceptance/c56-user-manuscript/**",
-        "acceptance/project-evaluation-prompt-2026-11-20/**",
         "acceptance/ui-visual-upgrade-2026-11-20/**",
         "acceptance/panoramic-remediation-2026-11-24/**",
         "acceptance/block512-local-sweep-2026-11-24/**",
         "acceptance/ui-593/**",
         "acceptance/ui-693/**",
-        "acceptance/brand-icon-integration/**",
-        "acceptance/ci-item82/**"
+        "acceptance/brand-icon-integration/**"
       ],
       "tests": [
         "test/block509-video-p4.test.mjs",
@@ -8013,7 +7891,6 @@
         "frontend/src/components/copilot/ChatArtifactCard.tsx",
         "frontend/src/components/copilot/ToolActivityList.tsx",
         "frontend/src/components/copilot/ConversationTimeline.tsx",
-        "acceptance/item89-conversation-tree/**",
         "frontend/src/components/work-surface/GeneratedFilesSurface.tsx",
         "frontend/src/components/work-surface/GeneratedFilesSurface.test.tsx",
         "frontend/src/lib/workSurface/generatedFileSource.ts",
@@ -8159,9 +8036,7 @@
         "frontend/src/lib/wbOverviewClient.ts",
         "frontend/src/components/work-surface/WorkbenchOverviewSurface.tsx",
         "frontend/src/components/workspace-panels/OrchestrationGraph.tsx",
-        "frontend/src/pages/overview.tsx",
-        "acceptance/item88-workbench-demo-attempt2/**",
-        "acceptance/item90-codebuddy-diagnosis/**"
+        "frontend/src/pages/overview.tsx"
       ],
       "tests": [
         "test/item88-wave3-wb-overview.test.mjs",
@@ -8636,7 +8511,6 @@
       "id": "upg-p1-01-harness-v2",
       "note": "UPG-P1-01 Harness v2：主链 Plan→Execute→Verify（产物验证/失败重试回滚/验收投票）、分级审批、checkpoint/resume 幂等恢复、后台可观测与失败解释、Golden Task 集 v2 vs P0-05 基线对照；证据 acceptance/upgrade-2026-12-14/UPG-P1-01-*。",
       "patterns": [
-        "scripts/upg-p1-01-*.mjs",
         "scripts/lib/upg-p1-01-*.mjs",
         "test/upg-p1-01-harness-v2.test.mjs",
         "acceptance/upgrade-2026-12-14/UPG-P1-01-*",
@@ -8667,7 +8541,6 @@
       "id": "upg-p1-02-context-memory",
       "note": "UPG-P1-02 上下文与记忆：渐进式上下文微压缩（6K token 提前折叠旧工具组，Golden 长会话成本 -42.5% vs 基线）、记忆写入防污染守卫、本地词汇检索降级、记忆相关出网审计、全作用域记忆管理（查看/纠错/遗忘/清空）与既有 MemoryPanel 作用域接通。证据 acceptance/upgrade-2026-12-14/UPG-P1-02-*。",
       "patterns": [
-        "scripts/upg-p1-02-*.mjs",
         "test/upg-p1-02-*.test.mjs",
         "acceptance/upgrade-2026-12-14/UPG-P1-02-*",
         "core/petri-server/helpers/memory/**",
@@ -8695,7 +8568,6 @@
         "core/petri-server/agent-tools/tool-contract-v2.js",
         "core/petri-server/agent-tools/tool-trace-store.js",
         "core/petri-server/agent-tools/tool-execution.js",
-        "scripts/upg-p1-03-*.mjs",
         "test/upg-p1-03-*.test.mjs",
         "acceptance/upgrade-2026-12-14/UPG-P1-03-*"
       ],
@@ -8731,7 +8603,6 @@
         "core/petri-server/routes/ai-misc.js",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/UsageCostPanel.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/UsageCostPanel.test.tsx",
-        "scripts/upg-p1-04-*.mjs",
         "scripts/lib/upg-p1-04-*.mjs",
         "test/upg-p1-04-*.test.mjs",
         "acceptance/upgrade-2026-12-14/UPG-P1-04-*"
@@ -8755,7 +8626,6 @@
         "core/petri-server/routes/ai-agent/trust.js",
         "core/petri-server/routes/ai-agent/index.js",
         "scripts/evidence-bundle-verify.mjs",
-        "scripts/upg-p1-05-*.mjs",
         "test/upg-p1-05-*.test.mjs",
         "acceptance/upgrade-2026-12-14/UPG-P1-05-*",
         "frontend/src/components/work-surface/ArtifactTrustSection.tsx",
@@ -8779,7 +8649,6 @@
       "patterns": [
         "core/shared-backend/pack-sdk.js",
         "core/shared-backend/pack-registry.js",
-        "scripts/upg-p2-01-*.mjs",
         "test/upg-p2-01-*.test.mjs",
         "acceptance/upgrade-2026-12-14/UPG-P2-01-*"
       ],
@@ -8818,7 +8687,6 @@
       "patterns": [
         "core/petri-server/helpers/learning/learning-loop.js",
         "core/petri-server/routes/learning-loop.js",
-        "scripts/upg-p2-03-*.mjs",
         "test/upg-p2-03-*.test.mjs",
         "acceptance/upgrade-2026-12-14/UPG-P2-03-*"
       ],
@@ -9529,6 +9397,15 @@
         "test/agent-kernel-sdk-s10.test.mjs"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "local-import-samples",
+      "note": "本地导入样例（用户放置在 resources/model3d/samples 的 GLB/OBJ/STL，用于手动试导入）；非源码，不选测试。",
+      "patterns": [
+        "resources/model3d/samples/**"
+      ],
+      "tests": [],
+      "classifiesScripts": false
     }
   ]
 }

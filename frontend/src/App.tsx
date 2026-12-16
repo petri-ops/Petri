@@ -68,7 +68,7 @@ const SideChatWindowPage = lazy(() => import('@/pages/window/SideChatWindowPage'
 import '@/components/desktop/desktop.css';
 // BLOCK-423 — 设置页视觉语言（参照 reference/ZCode 规范，作用域挂 .petri-settings-panel）
 import '@/components/desktop/settings-redesign.css';
-// 断点6：注入平台 API 给 @petri/shared 渲染层组件（如 ActResultCard）
+// 断点6：注入平台 API 给 shared-copilot 渲染层组件（如 ActionCard）
 import { configureApi } from '../../core/shared-packages/shared-copilot/api-inject';
 import { getApiPrefix, getToken } from '@/lib/authClient';
 configureApi({ getApiPrefix: () => getApiPrefix(), getToken });

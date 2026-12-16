@@ -1,9 +1,9 @@
 // ============================================================
-// CopilotContextProvider — React Context wrapper around the
-// vendor `@petri/shared/context` singleton.
+// CopilotContextProvider — React Context wrapper around the local
+// `./copilotContext` singleton.
 //
 // Why: state-decomposition §4.2 [HIGH] — the module-scope
-// `let current` in `vendor/.../context.ts` has no contract. Pages
+// `let current` in `./copilotContext.ts` has no contract. Pages
 // publish partial patches and unmount, leaving stale fields in
 // `current`. The fix moves the source of truth into a React
 // Context provider so consumers always see the latest value via
@@ -13,7 +13,7 @@
 // new patch, so an unmounted page can never leak `page=`
 // `analysisId=` `projectId=` into the next page's context.
 //
-// The vendor singleton is still mutated on every Provider update
+// The local singleton is still mutated on every Provider update
 // so any code path that imports `getCopilotContext()` directly
 // (legacy Copilot client wiring, telemetry, custom event
 // handlers) still sees consistent state. The Provider is the new
