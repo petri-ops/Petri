@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "kind": "kernel-repo-pin",
   "repo": "../petri-kernel",
-  "commit": "a303f879683d922a43479fdb1c67b03e76381827",
-  "tag": "migration/s4-docs-2026-12-15",
+  "commit": "c1dbcf0afa2c033b851aaf2ab80bcbd0a86dde37",
+  "tag": null,
   "symlink": "core/packages",
   "packages": {
     "@petri/host-policy": "1.0.0",

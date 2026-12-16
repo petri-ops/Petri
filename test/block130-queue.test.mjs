@@ -86,18 +86,19 @@ test('queue pump drives pending rows through the async db facade (BLOCK-135 复�
 
   // 计数包装保持 async 契约（与真 facade 同构），按 SQL 精确计数观察泵的迭代进度
   //（构造期一次性 zombie 扫描也走 db，不能混入计数）。
-  const counters = { pumpSelectCalls: 0, perUserCountCalls: 0 };
+  const counters = { pumpSelectCalls: 0, groupByCountCalls: 0, perRowCountCalls: 0 };
   const countingDb = {
     prepare(sql) {
       const stmt = db.prepare(sql);
       return {
         run: (...p) => stmt.run(...p),
         get: (...p) => {
-          if (sql.includes('SELECT COUNT(*) AS n FROM tool_jobs WHERE user_id = ?')) counters.perUserCountCalls += 1;
+          if (sql.includes('SELECT COUNT(*) AS n FROM tool_jobs WHERE user_id = ?')) counters.perRowCountCalls += 1;
           return stmt.get(...p);
         },
         all: (...p) => {
           if (sql.includes('ORDER BY created_at ASC LIMIT 50')) counters.pumpSelectCalls += 1;
+          if (sql.includes('GROUP BY user_id')) counters.groupByCountCalls += 1;
           return stmt.all(...p);
         },
       };
@@ -132,16 +133,17 @@ test('queue pump drives pending rows through the async db facade (BLOCK-135 复�
   try {
     notifyScheduler(); // 工厂已注册真泵到共享 registry
     const deadline = Date.now() + 3000;
-    while (counters.perUserCountCalls < 2 && Date.now() < deadline) {
+    while ((counters.pumpSelectCalls < 1 || counters.groupByCountCalls < 1) && Date.now() < deadline) {
       await new Promise((resolve) => setTimeout(resolve, 10));
     }
     assert.equal(counters.pumpSelectCalls, 1, 'pump must run its candidate SELECT exactly once per invocation');
-    // 差异断言面：旧代码 perUserCountCalls 恒 0（for-of 在迭代前已 TypeError）
+    // OPT-B5：占用计数改为单次 GROUP BY 查询（N+1 → 1 次查询），不再逐行 COUNT。
     assert.equal(
-      counters.perUserCountCalls,
-      2,
-      'pump must iterate both non-test pending rows (test-run row stays outside the candidate SELECT)'
+      counters.groupByCountCalls,
+      1,
+      'pump must fetch per-user running counts in a single GROUP BY query'
     );
+    assert.equal(counters.perRowCountCalls, 0, 'pump must not fall back to per-row COUNT (N+1 regression)');
   } finally {
     setSchedulerPump(null); // 不把本文件注册的泵留给后续测试
     dbMod.closeDatabase();
