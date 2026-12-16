@@ -9401,14 +9401,19 @@
     },
     {
       "id": "runtime-hotswap",
-      "note": "RUNTIME-HOTSWAP：运行时版本槽与清单校验（src/main/runtime-slots.js）+ 定向测试；P1 范围。",
+      "note": "RUNTIME-HOTSWAP：运行时版本槽与清单校验（src/main/runtime-slots.js）、PETRI_RUNTIME_ROOT 加载路径（core-utils/_spa-server）与定向测试；P1–P2 范围。",
       "patterns": [
         "src/main/runtime-slots.js",
+        "src/main/core-utils.js",
+        "src/main/_spa-server.js",
         "test/runtime-slots.test.mjs",
+        "test/runtime-root-resolution.test.mjs",
         "docs/runtime-hotswap-plan-2026-12-16.md"
       ],
       "tests": [
-        "test/runtime-slots.test.mjs"
+        "test/runtime-slots.test.mjs",
+        "test/runtime-root-resolution.test.mjs",
+        "test/block409-l5-structure.test.mjs"
       ],
       "commands": [
         "docs-check"

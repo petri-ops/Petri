@@ -86,12 +86,44 @@ function _hasPackagedResourcesPath() {
   return typeof process.resourcesPath === "string" && process.resourcesPath.length > 0;
 }
 
+// RUNTIME-HOTSWAP P2 — app 外运行时槽根覆盖（`PETRI_RUNTIME_ROOT`）。
+// 槽布局见 docs/runtime-hotswap-plan-2026-12-16.md §3.1：槽内镜像 `host/` 树
+// （server/shared-backend/packages）与 `frontend/dist`，因此只要把 core 根与
+// 前端产物根切到槽根，petri-server 内部的 `../../packages`、`../shared-backend`
+// 相对 require 会自然落在槽内。未设/无效（目录不存在或不是槽布局）→ null，
+// 所有解析回落原有路径，零行为变化。
+function resolveRuntimeRoot() {
+  const raw = typeof process.env.PETRI_RUNTIME_ROOT === "string" ? process.env.PETRI_RUNTIME_ROOT.trim() : "";
+  if (!raw) return null;
+  const root = path.resolve(raw);
+  try {
+    if (!fs.statSync(path.join(root, "host")).isDirectory()) return null;
+  } catch {
+    return null;
+  }
+  return root;
+}
+
 function resolveCoreRoot() {
   _ensureElectronState();
+  const runtimeRoot = resolveRuntimeRoot();
+  if (runtimeRoot) return path.join(runtimeRoot, "host");
   if (_IS_DEV || !_hasPackagedResourcesPath()) {
     return path.join(_PROJECT_ROOT, "host");
   }
   return path.join(process.resourcesPath, "host");
+}
+
+// RUNTIME-HOTSWAP P2 — 前端 SPA 产物根：活动槽带 `frontend/dist/index.html` 时
+// 用槽内产物，否则回落打包/开发资源（壳自带的 preload 等仍走 resolveResource，
+// 不随槽切换）。
+function resolveFrontendDist() {
+  const runtimeRoot = resolveRuntimeRoot();
+  if (runtimeRoot) {
+    const dist = path.join(runtimeRoot, "frontend", "dist");
+    if (fs.existsSync(path.join(dist, "index.html"))) return dist;
+  }
+  return resolveResource("frontend", "dist");
 }
 
 function resolveResource(...parts) {
@@ -186,6 +218,7 @@ module.exports = {
   // Path helpers
   resolveCoreRoot,
   resolveResource,
+  resolveFrontendDist,
   resolveCore,
   // Node resolution
   resolveNodeBin,

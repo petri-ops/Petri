@@ -326,8 +326,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1030,
-      "bytes": 53385,
-      "sha256": "8a6debe6408c5879e1562370c813c6d8fd6249bc166dded5631c5ee4af808334"
+      "bytes": 53427,
+      "sha256": "c34e6d3912716b7f763ec59b5249c98f8413929b58f41f46ef6667012585fa33"
     },
     {
       "path": "frontend/src/components/copilot/ToolActivityList.tsx",

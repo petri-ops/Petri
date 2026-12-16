@@ -7,10 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { createRequire } from 'node:module';
-
-const require = createRequire(import.meta.url);
-const slots = require('../src/main/runtime-slots.js');
+import * as slots from '../src/main/runtime-slots.js';
 
 function sha256(content) {
   return crypto.createHash('sha256').update(content).digest('hex');

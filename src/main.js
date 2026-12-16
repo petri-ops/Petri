@@ -59,7 +59,7 @@ require("./platform-compat");
 
 // SUB-15.1 PHASE 1 imports (BLOCK-9.1 style)
 const { parseAgentWorkbenchFlags, setupAgentWorkbenchFlagsIpc } = require("./ipc/workbench-flags.js");
-const { resolveResource, resolveCore, reserveAvailablePort, isDevMode, rendererDevUrl, NODE_BIN, PROJECT_ROOT } = require("./main/core-utils.js");
+const { resolveResource, resolveFrontendDist, resolveCore, reserveAvailablePort, isDevMode, rendererDevUrl, NODE_BIN, PROJECT_ROOT } = require("./main/core-utils.js");
 const { setupCsp } = require("./main/csp-config.js");
 const { _resolveSkillsIpcWindow } = require("./ipc/skills-window.js");
 // BLOCK-223 — 退出摘要的终端会话语义（只读计数；模块加载无副作用）
@@ -854,7 +854,7 @@ async function main() {
     BrowserWindow,
     shell,
     session,
-    resolveResource,
+    resolveResource, resolveFrontendDist,
     isDevMode,
     rendererDevUrl,
     process,

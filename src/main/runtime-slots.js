@@ -531,11 +531,6 @@ function quarantineSlot(runtimeRoot, version, reason) {
 }
 
 module.exports = {
-  RUNTIME_MANIFEST_SCHEMA_VERSION,
-  RUNTIME_MANIFEST_KIND,
-  RUNTIME_MANIFEST_FILENAME,
-  RUNTIME_VERIFIED_FILENAME,
-  RUNTIME_POINTER_FILENAME,
   runtimePaths,
   isSafeRelativePath,
   isValidVersion,
@@ -545,12 +540,9 @@ module.exports = {
   verifySlotFiles,
   stageSlot,
   markVerified,
-  readVerified,
-  readCurrent,
   activateSlot,
   rollbackPointer,
   resolveActiveSlot,
   listSlots,
   quarantineSlot,
-  slotDigest,
 };

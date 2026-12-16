@@ -43,6 +43,7 @@ async function createWindow({
   BrowserWindow,
   shell,
   resolveResource,
+  resolveFrontendDist,
   isDevMode,
   rendererDevUrl,
   process,
@@ -56,6 +57,7 @@ async function createWindow({
   // ── SPA Server ───────────────────────────────────────────────
   const { spaServerUrl, spaIndexPath } = await startSpaServer({
     resolveResource,
+    resolveFrontendDist,
     isDevMode,
     rendererDevUrl,
     process,

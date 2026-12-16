@@ -2,7 +2,7 @@
 
 - **工作包**：`RUNTIME-HOTSWAP-2026-12-16`（BLOCK 形态 · 多工作面 · 跨会话 · 架构 + 数据模型）
 - **用户发令**：2026-12-16「可以的 做个详细的规划 开冲吧」（承接同日关于 kernel/host 脱离与不中断更新的讨论）
-- **状态**：`active`（P1 完成 · P2 待开工）
+- **状态**：`active`（P1–P2 完成 · P3 待开工）
 - **truthDomain**：`runtime-hotswap`
 - **非目标**：Electron 壳二进制热替换、kernel/host npm 发布或远端仓、protocol v1 冻结 schema 改动、Postgres/Redis、阿里云操作、跨机器同步
 
@@ -40,6 +40,8 @@
 <userData>/runtimes/
   slots/<version>/runtime.manifest.json
   slots/<version>/host/packages/{kernel*,host-*}   # 12 包，同 Resources 布局
+  slots/<version>/host/shared-backend/**           # server 相对 require ../shared-backend 落在槽内
+  slots/<version>/host/shared-packages/**          # main resolveCore('shared-packages/...') 落在槽内
   slots/<version>/host/server/**                   # 仅代码，不含 node_modules
   slots/<version>/host/server/node_modules -> ../../../../deps/<depsDigest>/node_modules
   slots/<version>/frontend/dist/**
@@ -114,7 +116,7 @@ v1 切换策略（**idle 边界切换**）：
 | 阶段 | 交付 | 验收 | 状态 |
 | --- | --- | --- | --- |
 | **P1** | `src/main/runtime-slots.js`：槽布局、manifest 校验、路径安全、逐文件校验、槽安装/暂存、指针读写与原子切换、回滚指针、隔离、列举；`test/runtime-slots.test.mjs` | 定向测试全绿；0 新依赖；未设环境变量零行为变化 | 完成（10/10 PASS） |
-| **P2** | `PETRI_RUNTIME_ROOT` 加载路径：`resolveCore` / petri-server packages / frontend dist 从槽解析；缺省零变化 | 路径解析测试 + 现有回归 | pending |
+| **P2** | `PETRI_RUNTIME_ROOT` 加载路径：`resolveCore` / petri-server packages / frontend dist 从槽解析；缺省零变化 | 路径解析测试 + 现有回归 | 完成（4/4 PASS） |
 | **P3** | `runtime-slot-controller` + candidate probe 模式 + idle 边界排空切换 + IPC + 渲染层 reload | 集成测试（双版本模拟槽切换）+ 实机 dev-verify | pending |
 | **P3b** | 双端口并存零排队切换（新会话进新进程、旧会话留旧进程） | 集成测试 + 实机 | pending |
 | **P4** | 迁移 expand-contract 规则 + 切换前快照 + 回滚恢复 + 迁移 lint 门禁 | 迁移测试 + lint 正负例 | pending |
@@ -156,6 +158,7 @@ v1 切换策略（**idle 边界切换**）：
 ## 9. 进度记录
 
 - 2026-12-16：P0 规划落档（本文档）。
+- 2026-12-16：**P2 完成**——`src/main/core-utils.js` 新增 `resolveRuntimeRoot()`（`PETRI_RUNTIME_ROOT` 有效槽才生效，否则 null 回落）与 `resolveFrontendDist()`（槽带 `frontend/dist/index.html` 才用槽内产物）；`resolveCoreRoot()` 命中有效槽时返回 `<slot>/host`（槽内镜像 `host/{server,shared-backend,shared-packages,packages}`，server 内部相对 require 自然落在槽内）；`_spa-server` 接收 `resolveFrontendDist` 注入，`main.js`/`_window-create.js` 透传（壳绑定资源如 preload 仍走 `resolveResource`，不随槽切换）。`test/runtime-root-resolution.test.mjs` 4/4 PASS；`block409-l5-structure` 9/9 PASS；ESLint 0 error；`gate:code-size` PASS（重打基线）；`quality:lint:ledger` PASS。P3 待开工。
 - 2026-12-16：**P1 完成**——`src/main/runtime-slots.js`（槽布局/manifest schema v1 校验/路径安全/逐文件 sha256 与未声明文件拒绝/符号链接拒绝/暂存安装/指针原子切换与回滚/坏版本隔离/fail-closed `resolveActiveSlot`）；`test/runtime-slots.test.mjs` 10/10 PASS；ESLint 0 error/0 warning；`gate:code-size` PASS；`docs:check` PASS；`quality:lint:ledger` PASS；`test/impact-map.json` 新增 `runtime-hotswap` 规则。未触碰既有运行时行为（纯新增模块）。P2 待开工。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

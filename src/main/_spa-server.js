@@ -18,9 +18,10 @@
  * @param {object}  deps.process         - Node.js process object (injected for env vars)
  * @returns {Promise<{spaServerUrl: string|null, spaIndexPath: string, isDevMode: boolean, rendererDevUrl: string}>}
  */
-async function startSpaServer({ resolveResource, isDevMode, rendererDevUrl, process }) {
-  // Vite SPA build location
-  const spaBuildDir = resolveResource("frontend", "dist");
+async function startSpaServer({ resolveResource, resolveFrontendDist, isDevMode, rendererDevUrl, process }) {
+  // Vite SPA build location（RUNTIME-HOTSWAP P2：优先活动槽产物，缺省回落 resolveResource）
+  const spaBuildDir =
+    typeof resolveFrontendDist === "function" ? resolveFrontendDist() : resolveResource("frontend", "dist");
   const spaIndexPath = path.join(spaBuildDir, "index.html");
   let spaServerUrl = isDevMode ? rendererDevUrl : null;
 
