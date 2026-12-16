@@ -1,6 +1,6 @@
 # Petri 开发模块地图
 
-最后更新：2026-07-23
+最后更新：2026-12-16
 
 这份文档是 Petri Desktop 的统一开发词典。需求、缺陷、交接、提交和测试都应使用这里的模块名，避免把“右侧栏”“结果页”“后端”“主题”等不同层级的概念混在一起。
 
@@ -43,7 +43,7 @@
 
 - 包含：消息气泡、用户/模型头像、输入框、流式回复、工具确认卡、结果卡、会话切换和项目级会话绑定。
 - 不包含：工具真实执行、artifact 真相判断、右侧结果的渲染实现。
-- 主要路径：`frontend/src/components/copilot/`、`core/r-server/routes/ai-conversations.js`、`core/r-server/helpers/conversations*.js`。
+- 主要路径：`frontend/src/components/copilot/`、`host/server/routes/ai-conversations.js`、`host/server/helpers/conversations*.js`。
 
 ### W-04 结果与报告（Results & Reports）
 
@@ -52,7 +52,7 @@
 - 包含：artifact 导航、图表/表格/图片/PDF/HTML 预览、最终报告生成/查看/导出、报告主题、结果状态条。
 - 报告是后置交付物；核心 artifacts 继续作为后续分析的交互入口。
 - 不包含：通用网页导航控件、工具执行本身、文件树的一般文件浏览。
-- 主要路径：`frontend/src/pages/project-workspace.tsx` 中结果组件、`frontend/src/pages/project-workspace.module.css`、`core/r-server/helpers/report-theme.js`、插件报告模板。
+- 主要路径：`frontend/src/pages/project-workspace.tsx` 中结果组件、`frontend/src/pages/project-workspace.module.css`、`host/server/helpers/artifact/report-theme.js`、插件报告模板。
 
 ### W-05 内置浏览器（In-app Browser）
 
@@ -104,7 +104,7 @@
 
 - 包含：任务提交、状态、参数、日志、结果清单、磁盘校验、artifact 的 valid/degraded/blocked 真相和 lineage。
 - 禁止建立第二套 executor、job 状态表或结果真相系统。
-- 主要路径：Core 的 tools/task routes、`helpers/step-tool-job.js`、`helpers/artifact-truth.js`。
+- 主要路径：Core 的 tools/task routes、`host/server/helpers/artifact-truth.js`、`host/server/agent-tools/`。
 
 ### P-03 Harness 与 Agent 工作流（Harness Workflow）
 
@@ -115,7 +115,7 @@
 - 当前增量工作包还负责：模糊科学需求的结构化 TaskSpec、用户决策门、需求/输入/Job/Artifact/交付证据的可追溯绑定。
 - Loop Engineering 属于本模块内部控制层：负责观察目标差距、选择下一动作、调用既有执行链、验证证据、诊断/修复/重规划、耐久恢复和目标终止。它不得成为与 Harness 并行的系统。
 - 不拥有执行真相；状态必须投影自 P-02。
-- 主要路径：`scripts/harness-*`、`core/shared-backend/agent-workflow.js`、Core Harness routes/helpers。
+- 主要路径：`scripts/harness-*`、`host/shared-backend/agent-workflow.js`、Core Harness routes/helpers。
 
 ### P-04 Plugin SDK 与分析能力（Plugin System）
 
@@ -124,7 +124,7 @@
 - 包含：`plugin.json`、`tool-definition.json`、输入/参数/output schema、failureModes、执行脚本、fixture、内置/安装/开发来源。
 - 分析内容最小单位是可独立验证的科学分析模块；R/Python 包属于 runtime capability，多个模块的组合属于 workflow/task pack，最终论据由 evidence/delivery pack 组织。
 - 新增分析流程原则上通过插件接入，不修改 Agent 主 prompt、核心执行器或结果 UI。
-- 主要路径：`resources/built-in-plugins/`、`src/plugin-manager.js`、Core `plugin-loader.js`、`shared-backend/plugin-sdk.js`、`scripts/scaffold-harness-tool.mjs`。
+- 主要路径：`resources/built-in-packs/`、`src/plugin-manager.js`、`host/server/plugin-loader.js`、`host/shared-backend/plugin-sdk.js`、`scripts/scaffold-harness-tool.mjs`。
 - Mac 真实执行验收：`scripts/harness-plugin-acceptance.mjs` 与 `acceptance/harness-plugins/`；必须隔离用户安装目录，并走 P-02 的真实 Job/Artifact 链。
 
 ### P-05 Runtime 与平台适配（Runtime & Adapters）
@@ -134,16 +134,16 @@
 - 桌面版**只有本地执行**：直接调内嵌 R / Python，无执行模式配置字段。docker/容器执行分支及其模式开关已于 2026-07 去除（见 `dependency-decoupling-checkpoint.md`）。
 - 包含：canonical execution context（作为稳定的跨引用路径抽象保留）、R/Python/Node runtime、路径映射、跨平台 shell 与 ABI 兼容。
 - 平台差异只能停留在 adapter 层，不能渗入业务 UI 或工作流定义；未来若需远端/容器执行，只扩 adapter，不改业务。
-- 主要路径：`core/shared-backend/execution-context.js`、`core/shared-backend/executors/`、runtime helpers、`src/platform-compat.js`。
+- 主要路径：`host/shared-backend/execution-context.js`、`host/shared-backend/executors/`、runtime helpers、`src/platform-compat.js`。
 
 ### P-06 桌面集成与交付（Desktop Integration & Delivery）
 
 负责 Electron 主进程、IPC、安全边界、服务启动、资源打包、安装更新。
 
-- 核心后端已内联为仓库内 `core/`，**不再是 git submodule**（2026-07 去 vendor 化），因此不再有 vendor 同步职责。
+- 核心后端已内联为仓库内 `host/`（2026-07 去 vendor 化时称 `core/`，2026-12-16 改名 `host/`；通用内核与 Host SDK 已迁出到 `../petri-kernel`），**不再是 git submodule**，因此不再有 vendor 同步职责。
 - 包含：main/preload、WebView 权限、后端进程管理、构建产物、macOS/Windows/Linux 打包、macOS OSS 自动更新发布。
 - 不包含：页面视觉样式和分析业务逻辑。
-- 主要路径：`src/`、`build/`、`package.json`、`.github/workflows/`、`core/`、`scripts/publish-macos-oss.mjs`。
+- 主要路径：`src/`、`build/`、`package.json`、`.github/workflows/`、`host/`。
 
 ### P-07 模型网关与 AI Provider（Model Gateway）
 
@@ -152,7 +152,7 @@
 - 包含：Model Profile、Provider 注册、Base URL、credential reference、流式响应、tool calling、vision、embedding、能力声明、角色路由、健康检查、usage 与标准化错误。
 - 业务模块不得直接硬编码 Provider Endpoint、模型名或 API Key；兼容层只能转发到统一 Gateway。
 - Provider 失败时不得静默换模型；fallback 必须由用户配置、明确允许并可审计。
-- 主要路径：`core/shared-backend/llm-providers/`、Core `helpers/llm-client.js` / `helpers/ai-settings.js` / AI routes、Desktop AI settings IPC 和模型管理 UI。
+- 主要路径：`host/shared-backend/llm-providers/`、Core `host/server/helpers/llm-client.js` / `helpers/ai-settings.js` / AI routes、Desktop AI settings IPC 和模型管理 UI。
 
 ## 4. 跨模块关注点（C）
 
@@ -190,7 +190,7 @@
 
 ### 架构去耦已完成（2026-07）
 
-- 核心后端从 `vendor/petri-core` submodule 内联为仓库内 `core/`，桌面版完全独立、无外部依赖。
+- 核心后端从 `vendor/petri-core` submodule 内联为仓库内后端目录（现为 `host/`），桌面版完全独立、无外部依赖。
 - 移除三条 web/ECS 时代双模式分支：**OSS 存储**（走本地文件存储）、**PostgreSQL**（纯 SQLite）、**docker 执行**（内嵌 R/Python 本地执行）。
 - 详见 [`dependency-decoupling-checkpoint.md`](./dependency-decoupling-checkpoint.md)。
 

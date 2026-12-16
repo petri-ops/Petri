@@ -1,6 +1,6 @@
 # G0 Living Foundation Engineering — 永久可信基础层计划
 
-最后更新：2026-11-25
+最后更新：2026-12-16
 
 状态：`qualified + maintained`（2026-11-25 口径对齐：头部与 §28 正文一致；G0 永久 maintained、G1 进行中）
 
@@ -332,8 +332,8 @@ LF1～LF9 可在 LF0 完成后按文件边界有限并行，但 LF10～LF12 必�
 
 ### 已落地
 
-- `core/shared-backend/g0/` 保存 Constitution、Baseline Manifest/Registry、Support Matrix 与固定治理词汇。
-- `core/shared-backend/g0-baseline.js` 对机器资源、现行契约版本、摘要和项目兼容性执行确定性校验。
+- `host/shared-backend/g0/` 保存 Constitution、Baseline Manifest/Registry、Support Matrix 与固定治理词汇。
+- `host/shared-backend/g0-baseline.js` 对机器资源、现行契约版本、摘要和项目兼容性执行确定性校验。
 - `project_g0_baselines` 记录项目创建/打开时的 baseline、manifest 与 bundle 身份；legacy 项目标记未知创建基线，未来主版本或同版本摘要冲突保持可读但阻断正式写入/执行。
 - `/api/data/g0-baseline` 与 `/api/data/projects/:id/g0-baseline` 提供有界公开投影，前端项目类型同步携带该身份。
 - `npm run g0:lf0` 已接入根 `npm run check`；验收证据位于 `acceptance/g0-living-foundation/`。
