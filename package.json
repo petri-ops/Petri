@@ -77,6 +77,7 @@
     "roadmap:compact": "node scripts/roadmap-compact.mjs",
     "config:doctor": "node scripts/block199-config-doctor.mjs",
     "next:prompt:report": "node scripts/next-phase-prompt.mjs --dry-run",
+    "next:suggest": "node scripts/next-work-suggest.mjs",
     "quality:surface": "node scripts/functional-surface-audit.mjs --worktree --check && node scripts/block357-capability-map.mjs --check",
     "quality:perf": "node scripts/block350-perf-gate.mjs",
     "quality:ear": "node scripts/block351-ear.mjs --gate",
