@@ -6,7 +6,7 @@
     "types",
     "files"
   ],
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "keys": [
     "exports::.agents/skills/petri-dev-infra/dev-verify/lib.cjs::DEFAULT_PORT",
     "exports::.agents/skills/petri-dev-infra/dev-verify/lib.cjs::TEST_INSTANCE_PORT",
@@ -185,7 +185,6 @@
     "files::resources/gen-ui/vendor/lucide-1.17.0.js",
     "files::resources/model3d/workflows/recipe-build.js",
     "files::resources/workflows/self-optimize.mjs",
-    "files::sidecars/img2threejs-shim/spec-gate.mjs",
     "files::sidecars/sand3d-runner/sand3d-runner.mjs",
     "files::sidecars/three-live-runner/gym.mjs",
     "files::sidecars/three-live-runner/verify.mjs",
