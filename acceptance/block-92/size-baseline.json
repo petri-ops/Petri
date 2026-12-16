@@ -562,7 +562,7 @@
       }
     },
     {
-      "path": "core/packages/shared-config/config-schema.js",
+      "path": "host/packages/shared-config/config-schema.js",
       "reason": "BLOCK-519 speech.provider_chain/local_model additive schema 条目：provider 链与本地模型配置的唯一写入守卫",
       "date": "2026-11-25",
       "from": {
@@ -575,7 +575,7 @@
       }
     },
     {
-      "path": "core/packages/shared-config/config-schema.js",
+      "path": "host/packages/shared-config/config-schema.js",
       "reason": "水印可替换能力（2026-11-25，petri-ops/watermark-swap）：user-prefs 族 additive 三键 watermarkMode/watermarkOpacity/watermarkCustomPath，与前端 prefCache 漂移测同源",
       "date": "2026-11-25",
       "from": {
@@ -588,7 +588,7 @@
       }
     },
     {
-      "path": "core/packages/shared-config/config-schema.js",
+      "path": "host/packages/shared-config/config-schema.js",
       "reason": "内置水墨六候选：watermarkMode oneOf 由 none/builtin/custom 扩为 8 值（复用既有字段，不新增 schema 键），前后端域值由 prefCache.drift 双向钉",
       "date": "2026-11-25",
       "from": {
@@ -601,7 +601,7 @@
       }
     },
     {
-      "path": "core/petri-server/helpers/tools-executor.js",
+      "path": "host/server/helpers/tools-executor.js",
       "reason": "BLOCK-520 P0 OB-001 引入结构化 logger（+1 行）",
       "date": "2026-11-25",
       "from": null,
@@ -621,7 +621,7 @@
       }
     },
     {
-      "path": "core/petri-server/agent-tools/spawn-agent-tools.js",
+      "path": "host/server/agent-tools/spawn-agent-tools.js",
       "reason": "BLOCK-520 P2 OB-008 目标证据验证器构造+透传（+5 行）",
       "date": "2026-11-25",
       "from": null,
@@ -661,7 +661,7 @@
       }
     },
     {
-      "path": "core/petri-server/agent-tools/result-selection-tools.js",
+      "path": "host/server/agent-tools/result-selection-tools.js",
       "reason": "G1 首包 W1 candidate cohort：enrichment 回执接既有 ensureChainRevisions + cohort 语义（+36 行，带 owner 裁决 msg_ac7093fe2a26）",
       "date": "2026-11-25",
       "from": null,
@@ -782,7 +782,7 @@
       }
     },
     {
-      "path": "core/packages/shared-config/config-schema.js",
+      "path": "host/packages/shared-config/config-schema.js",
       "reason": "试用反馈③深化（owner msg_b9d146535752）：注册 generation.intentPreset 意图预设字段（策展四档 oneOf），配置归属扩展、底层 provider 链零改",
       "date": "2026-11-25",
       "from": {
@@ -899,7 +899,7 @@
       }
     },
     {
-      "path": "core/petri-server/loop-orchestrator.js",
+      "path": "host/server/loop-orchestrator.js",
       "reason": "harness第二轮评估M3机械项：checkpoint写失败catch{}改logError留痕（import+catch+注释4行，零语义变更，与第一轮OB-004同向）",
       "date": "2026-11-26",
       "from": {
@@ -912,7 +912,7 @@
       }
     },
     {
-      "path": "core/petri-server/db.js",
+      "path": "host/server/db.js",
       "reason": "harness M1 ack_token并发保护：ackToolJob两分支加CAS条件+changes检查（3行，行为变化已HK-01覆盖）",
       "date": "2026-11-26",
       "from": {
@@ -964,7 +964,7 @@
       }
     },
     {
-      "path": "core/petri-server/agent-tools/workspace-tools.js",
+      "path": "host/server/agent-tools/workspace-tools.js",
       "reason": "conv_0d113948-4a2 E1 探测命令 exit1 假失败指引（probeExitHint，HK-01 7/7，真实失败不误挂既有负测守护）",
       "date": "2026-11-26",
       "from": {
@@ -990,7 +990,7 @@
       }
     },
     {
-      "path": "core/petri-server/agent-tools/tool-events.js",
+      "path": "host/server/agent-tools/tool-events.js",
       "reason": "内置创作包三工具动词+存量 mcp/notebook 补齐（fixture 恒等门）",
       "date": "2026-11-26",
       "from": {
@@ -1003,7 +1003,7 @@
       }
     },
     {
-      "path": "core/petri-server/agent-tools/agent-loop-control.js",
+      "path": "host/server/agent-tools/agent-loop-control.js",
       "reason": "conv_99208eb5-6b7 回归修复：tool call name 回填规范名（两处取 fn.name），HK-01 6/6+架构环零新增",
       "date": "2026-11-26",
       "from": {
@@ -1016,7 +1016,7 @@
       }
     },
     {
-      "path": "core/petri-server/db.js",
+      "path": "host/server/db.js",
       "reason": "item82 CI红修复：ackToolJob CAS 兼容 createToolJob 初始 pending 态（保留重入拒绝），HK-01 ack-token-guard 3/3+approval 14/14",
       "date": "2026-11-27",
       "from": {
@@ -1055,7 +1055,7 @@
       }
     },
     {
-      "path": "core/packages/shared-config/config-schema.js",
+      "path": "host/packages/shared-config/config-schema.js",
       "reason": "item88工作台flag：point.workbench.enabled默认off配置注册（HK-01节点5/5+前端1/1）",
       "date": "2026-11-27",
       "from": {
@@ -1081,7 +1081,7 @@
       }
     },
     {
-      "path": "core/petri-server/agent-tools/tool-events.js",
+      "path": "host/server/agent-tools/tool-events.js",
       "reason": "item83返工：generate.html 后端动词注册",
       "date": "2026-11-27",
       "from": {
@@ -1107,7 +1107,7 @@
       }
     },
     {
-      "path": "core/petri-server/agent-runner.js",
+      "path": "host/server/agent-runner.js",
       "reason": "item86 组合根 kernel-registry 注册接线 +4 行（A/B/C 三族循环依赖真解耦，arch-cycles 基线 13→0；行棘轮已同批重锚 1038→1042 留因）",
       "date": "2026-11-27",
       "from": {
@@ -1133,7 +1133,7 @@
       }
     },
     {
-      "path": "core/petri-server/agent-tools/tool-events.js",
+      "path": "host/server/agent-tools/tool-events.js",
       "reason": "item83第二轮：tool_result事件带失败原因原文",
       "date": "2026-11-27",
       "from": {
@@ -1172,7 +1172,7 @@
       }
     },
     {
-      "path": "core/packages/shared-config/config-schema.js",
+      "path": "host/packages/shared-config/config-schema.js",
       "reason": "item90 +point.result-studio.enabled 登记（RS 可逆下架总闸，与 workbench 同形态，+6 行）",
       "date": "2026-11-27",
       "from": {
@@ -1185,7 +1185,7 @@
       }
     },
     {
-      "path": "core/petri-server/routes/index.js",
+      "path": "host/server/routes/index.js",
       "reason": "item88-wave3 wb-overview 只读路由注册接线 +2 行",
       "date": "2026-11-27",
       "from": null,
@@ -1343,7 +1343,7 @@
       }
     },
     {
-      "path": "core/petri-server/agent-task-store.js",
+      "path": "host/server/agent-task-store.js",
       "reason": "W5-01 seq 单点分配器 appendAgentTaskEventAuto + W5-04 owner_instance 归属戳（insert 列/sweep 过滤/self-heal DDL），同批拆分归 W8-05",
       "date": "2026-12-07",
       "from": {
@@ -1369,7 +1369,7 @@
       }
     },
     {
-      "path": "core/petri-server/loop-orchestrator.js",
+      "path": "host/server/loop-orchestrator.js",
       "reason": "W5-18 静默 catch 有界计数留痕（noteSilentCatch +11 行，big-file-anchor 同批重锚同因）",
       "date": "2026-12-07",
       "from": {
@@ -1395,7 +1395,7 @@
       }
     },
     {
-      "path": "core/petri-server/agent-task-store.js",
+      "path": "host/server/agent-task-store.js",
       "reason": "W5-15 连接策略单源化（裸 pragma → openDatabase 工厂 +2 行）",
       "date": "2026-12-07",
       "from": {
@@ -1434,7 +1434,7 @@
       }
     },
     {
-      "path": "core/petri-server/helpers/methods-export.js",
+      "path": "host/server/helpers/methods-export.js",
       "reason": "W6-05 puppeteer 幽灵依赖守卫（+7 行：require try/catch + 诚实错误消息）",
       "date": "2026-12-08",
       "from": {
@@ -1447,7 +1447,7 @@
       }
     },
     {
-      "path": "core/petri-server/helpers/methods-export.js",
+      "path": "host/server/helpers/methods-export.js",
       "reason": "W7-08 出网策略预检 _assertPublicPlotUrl +18 行，PDF 图片裸 fetch 收敛到 web-fetch-policy 单源",
       "date": "2026-12-08",
       "from": {
@@ -1460,7 +1460,7 @@
       }
     },
     {
-      "path": "core/petri-server/agent-task-store.js",
+      "path": "host/server/agent-task-store.js",
       "reason": "W8-14 appendAgentTaskEventAuto 返回实际 seq（steering 去重需要）+1 行",
       "date": "2026-12-08",
       "from": {
@@ -1473,7 +1473,7 @@
       }
     },
     {
-      "path": "core/petri-server/agent-tools/spawn-agent-tools.js",
+      "path": "host/server/agent-tools/spawn-agent-tools.js",
       "reason": "W8-14 移除 nextEventSeq + 改 auto 分配 + 声明 seq 作用域，净变化",
       "date": "2026-12-08",
       "from": {
@@ -1486,7 +1486,7 @@
       }
     },
     {
-      "path": "core/petri-server/db.js",
+      "path": "host/server/db.js",
       "reason": "W8-04 显式 DDL seam（initializeRuntimeSchema/ensureLegacySchemaSelfHeal）+7 行，零行为变化",
       "date": "2026-12-08",
       "from": {
@@ -1499,7 +1499,7 @@
       }
     },
     {
-      "path": "core/petri-server/agent-task-store.js",
+      "path": "host/server/agent-task-store.js",
       "reason": "W8-05 readModel 命名空间 seam（+8 行，零行为变化）",
       "date": "2026-12-08",
       "from": {
@@ -1597,7 +1597,7 @@
       }
     },
     {
-      "path": "core/petri-server/loop-orchestrator.js",
+      "path": "host/server/loop-orchestrator.js",
       "reason": "UPG-P1-01 Harness v2 主链薄接线（LoopRun 起点/工具验证/重试门逻辑在 harness-integration.js；963→999 ≤1000 上限）",
       "date": "2026-12-15",
       "from": {
@@ -1623,7 +1623,7 @@
       }
     },
     {
-      "path": "core/petri-server/agent-tools/workspace-tools.js",
+      "path": "host/server/agent-tools/workspace-tools.js",
       "reason": "TOOL-2：协议执行类工具受控执行（环境白名单/超时取消进程树/命令超时错误码/orphaned 收敛；+58 行，新逻辑在 host-tools-exec 独立模块）",
       "date": "2026-12-15",
       "from": {

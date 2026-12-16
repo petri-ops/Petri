@@ -9,15 +9,15 @@
     "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.tsx",
     "frontend/src/components/desktop/PluginStorePanel.tsx",
     "frontend/src/pages/home.tsx",
-    "core/shared-backend/result-changeset-service.js",
-    "core/petri-server/helpers/tools-executor.js",
-    "core/petri-server/db.js",
-    "core/shared-backend/result-studio-repository.js",
-    "core/petri-server/agent-tools/workspace-tools.js",
-    "core/petri-server/mcp/registry.js",
-    "core/shared-backend/result-studio-lifecycle.js",
-    "core/shared-backend/result-replay-service.js",
-    "core/shared-backend/git-adapter.js",
+    "host/shared-backend/result-changeset-service.js",
+    "host/server/helpers/tools-executor.js",
+    "host/server/db.js",
+    "host/shared-backend/result-studio-repository.js",
+    "host/server/agent-tools/workspace-tools.js",
+    "host/server/mcp/registry.js",
+    "host/shared-backend/result-studio-lifecycle.js",
+    "host/shared-backend/result-replay-service.js",
+    "host/shared-backend/git-adapter.js",
     "src/ipc/working-tree-review.js"
   ],
   "exceptions": [
@@ -64,63 +64,63 @@
       "linesAtGrant": 753
     },
     {
-      "path": "core/shared-backend/result-changeset-service.js",
+      "path": "host/shared-backend/result-changeset-service.js",
       "reason": "BLOCK-92 遗留巨型文件，Wave 拆分进行中（P3 起带到期棘轮）",
       "expires": "2026-12-31",
       "sha256": null,
       "linesAtGrant": 769
     },
     {
-      "path": "core/petri-server/helpers/tools-executor.js",
+      "path": "host/server/helpers/tools-executor.js",
       "reason": "BLOCK-92 遗留巨型文件，Wave 拆分进行中（P3 起带到期棘轮）",
       "expires": "2026-12-31",
       "sha256": null,
       "linesAtGrant": 1858
     },
     {
-      "path": "core/petri-server/db.js",
+      "path": "host/server/db.js",
       "reason": "BLOCK-92 遗留巨型文件，Wave 拆分进行中（P3 起带到期棘轮）",
       "expires": "2026-12-31",
       "sha256": null,
       "linesAtGrant": 1476
     },
     {
-      "path": "core/shared-backend/result-studio-repository.js",
+      "path": "host/shared-backend/result-studio-repository.js",
       "reason": "BLOCK-92 遗留巨型文件，Wave 拆分进行中（P3 起带到期棘轮）",
       "expires": "2026-12-31",
       "sha256": null,
       "linesAtGrant": 1773
     },
     {
-      "path": "core/petri-server/agent-tools/workspace-tools.js",
+      "path": "host/server/agent-tools/workspace-tools.js",
       "reason": "BLOCK-92 遗留巨型文件，Wave 拆分进行中（P3 起带到期棘轮）",
       "expires": "2026-12-31",
       "sha256": null,
       "linesAtGrant": 1520
     },
     {
-      "path": "core/petri-server/mcp/registry.js",
+      "path": "host/server/mcp/registry.js",
       "reason": "BLOCK-92 遗留巨型文件，Wave 拆分进行中（P3 起带到期棘轮）",
       "expires": "2026-12-31",
       "sha256": null,
       "linesAtGrant": 965
     },
     {
-      "path": "core/shared-backend/result-studio-lifecycle.js",
+      "path": "host/shared-backend/result-studio-lifecycle.js",
       "reason": "BLOCK-92 遗留巨型文件，Wave 拆分进行中（P3 起带到期棘轮）",
       "expires": "2026-12-31",
       "sha256": null,
       "linesAtGrant": 936
     },
     {
-      "path": "core/shared-backend/result-replay-service.js",
+      "path": "host/shared-backend/result-replay-service.js",
       "reason": "BLOCK-92 遗留巨型文件，Wave 拆分进行中（P3 起带到期棘轮）",
       "expires": "2026-12-31",
       "sha256": null,
       "linesAtGrant": 708
     },
     {
-      "path": "core/shared-backend/git-adapter.js",
+      "path": "host/shared-backend/git-adapter.js",
       "reason": "BLOCK-92 遗留巨型文件，Wave 拆分进行中（P3 起带到期棘轮）",
       "expires": "2026-12-31",
       "sha256": null,
