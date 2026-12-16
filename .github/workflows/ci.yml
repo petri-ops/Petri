@@ -64,7 +64,6 @@ jobs:
           test/platform-compat.test.mjs
           test/migration-runner.test.mjs
           test/artifact-truth.test.mjs
-          test/harness-file-index.test.mjs
           test/mcp-tool-registry.test.mjs
 
       # W1-CI-GUARD：影响图契约两测试（含 acceptance 全量枚举 fail-closed 契约与

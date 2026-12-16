@@ -372,7 +372,7 @@ async function tool_result_enrichment_from_revision(args, ctx, dependencies = {}
   });
   if (!sourceVerification.ok) return sourceVerification;
 
-  const runTool = dependencies.runTool || require('./learning').tool_run_tool;
+  const runTool = dependencies.runTool || require('../../agent-tools/learning').tool_run_tool;
   const executed = await runTool({
     op: 'run',
     toolId: consumer.toolId,

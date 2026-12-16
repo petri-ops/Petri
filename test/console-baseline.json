@@ -74,7 +74,6 @@
     "src/ipc/plugin.js": 5,
     "src/ipc/window-manager.js": 3,
     "src/main/_backend-ports.js": 3,
-    "src/main/_content-sync.js": 3,
     "src/main/_plugin-loader.js": 2,
     "src/main/_skills-runtime.js": 4,
     "src/main/_spa-server.js": 1,

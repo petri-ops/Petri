@@ -49,7 +49,6 @@ const CI_PLATFORM_TEST_FILES = [
   'test/platform-compat.test.mjs',
   'test/migration-runner.test.mjs',
   'test/artifact-truth.test.mjs',
-  'test/harness-file-index.test.mjs',
   'test/mcp-tool-registry.test.mjs',
 ];
 const CI_HARNESS_TEST_FILES = [

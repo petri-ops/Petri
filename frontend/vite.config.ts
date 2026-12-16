@@ -201,26 +201,11 @@ export default defineConfig({
   // /project/:id 等深层路由直接刷新时仍从 /assets 加载资源。
   base: '/',
   resolve: {
-    // 单实例 React：core/packages/shared-copilot 位于 frontend 之外，Vite 8 按文件位置
+    // 单实例 React：core/shared-packages/shared-copilot 位于 frontend 之外，Vite 8 按文件位置
     // 解析会命中仓库根 node_modules 的 react 副本（双实例 → hooks dispatcher null）。
     dedupe: ['react', 'react-dom'],
     alias: {
       '@': path.resolve(__dirname, 'src'),
-      // docs mdx 里 import '@site/src/components/DownloadButton' 等
-      // 映射到桌面版移植的版本（去 Docusaurus 依赖）
-      '@site/src/components/DownloadButton': path.resolve(
-        __dirname,
-        'src/components/mdx/DownloadButton'
-      ),
-      '@site/src/components/TryOnline': path.resolve(__dirname, 'src/components/mdx/TryOnline'),
-      '@site/src/components/FigInline': path.resolve(__dirname, 'src/components/mdx/FigInline'),
-      // Copilot 等组件从 Web 版原样移植，import '@site/src/...' 整体映射到桌面版 src
-      '@site/src': path.resolve(__dirname, 'src'),
-      // CopilotChat 用 useBaseUrl（Docusaurus），桌面版 SPA 无 baseUrl，mock 成恒等
-      '@docusaurus/useBaseUrl': path.resolve(__dirname, 'src/lib/useBaseUrl-mock.ts'),
-      // 双前端收敛（agent-led 阶段2 Task1）：Copilot 纯逻辑层共享包
-      // 去 submodule 后：@petri/shared 内嵌在 desktop 仓根 core/packages/shared-copilot
-      '@petri/shared': path.resolve(__dirname, '..', 'core', 'packages', 'shared-copilot'),
     },
   },
   build: {

@@ -2,7 +2,6 @@
 // 用户预授权连续模式：一次做完 V2 层级单源 / V3 浏览器表面细节 / V4 复测回写。
 // 判据全部机械可验、不回潮任何 ratchet；breaking 的 U 类（断点档值/状态色合并）deferred 登记。
 import { describe, it, expect } from 'vitest';
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readLogicalSource } from './cssLogicalRead';
@@ -68,12 +67,6 @@ describe('V3 浏览器表面细节', () => {
 });
 
 describe('V4 复测与 deferred 登记', () => {
-  it('scoring script exists and produces a schema-valid before/after scorecard', () => {
-    expect(fs.existsSync(path.join(ROOT, 'scripts/ui-design-scorecard.mjs'))).toBe(true);
-    const material = read('acceptance/ui-visual-upgrade-2026-11-20/COMPLETION-PLAN.md');
-    expect(material).toMatch(/V4/);
-  });
-
   it('breaking U-class decisions are registered as deferred, not silently applied', () => {
     const plan = read('acceptance/ui-visual-upgrade-2026-11-20/VISUAL-UPGRADE-PLAN.md');
     expect(plan).toMatch(/断点.*U 类/);

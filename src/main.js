@@ -69,7 +69,6 @@ const { getActiveTerminalSessionCount } = require("./ipc/terminal");
 const { _getSkillsSDK, _publishSkillProgress, _stopSkillsProgressPollerIfIdle, _startSkillsProgressPoller } = require("./main/_skills-runtime.js");
 const { selectBackendPorts } = require("./main/_backend-ports.js");
 const { loadInstalledPlugins } = require("./main/_plugin-loader.js");
-const { startContentSync } = require("./main/_content-sync.js");
 const { publishAgentWorkbenchFlags } = require("./main/_agent-flags.js");
 const { setupWindowIpc } = require("./main/_window-ipc.js");
 const { setupAppMenu } = require("./main/_app-menu.js");
@@ -163,8 +162,6 @@ process.stderr?.on?.("error", (err) => {
 // selectBackendPorts moved to src/main/_backend-ports.js (SUB-15.1 PHASE 2)
 
 // loadInstalledPlugins moved to src/main/_plugin-loader.js (SUB-15.1 PHASE 2)
-
-// startContentSync moved to src/main/_content-sync.js (SUB-15.1 PHASE 2)
 
 // publishAgentWorkbenchFlags moved to src/main/_agent-flags.js (SUB-15.1 PHASE 2)
 
@@ -749,11 +746,6 @@ async function main() {
 
   // 2. 加载已安装插件
   await loadInstalledPlugins({ require });
-
-  // 3. 内容增量同步（后台）——测试实例跳过（减少足迹，同步职责归主实例）
-  if (!IS_TEST_INSTANCE) {
-    startContentSync({ require });
-  }
 
   // 5. 设置 IPC
   // TLS/Proxy fix: 渲染进程(Chromium)默认继承系统代理，会把 localhost 的

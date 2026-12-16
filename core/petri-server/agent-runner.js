@@ -265,7 +265,7 @@ async function runAgentLoop({
     // BLOCK-174 CP-11 — 数据面绑定：列出本会话已完成且带结果的 tool_jobs（≤5，
     // 最近优先），模型可在 Gen UI 片段里经 petri.getData(jobId) 只读引用真实数据。
     try {
-      const adbGen = require('../db').getAsyncDatabase();
+      const adbGen = require('./db').getAsyncDatabase();
       const dataJobs = await adbGen.prepare(
         `SELECT id, tool_id, name FROM tool_jobs
          WHERE conversation_id = ? AND status = 'done' AND result_json IS NOT NULL

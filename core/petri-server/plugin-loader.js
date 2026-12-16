@@ -551,7 +551,7 @@ function checkPluginPackages(pluginId) {
   const plugin = getPlugin(pluginId);
   if (!plugin) return { ready: false, missing: [], language: 'unknown', error: 'not_installed' };
 
-  const { getExecutor } = require('../../shared-backend/executors');
+  const { getExecutor } = require('../shared-backend/executors');
   const executor = getExecutor(plugin.language);
   const missing = [];
 
