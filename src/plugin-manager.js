@@ -88,7 +88,7 @@ const {
   loadAllPlugins,
 } = require('./plugin/uninstall');
 
-const pluginLoader = require(path.join(PROJECT_ROOT, 'petri-server', 'plugin-loader.js'));
+const pluginLoader = require(path.join(PROJECT_ROOT, 'server', 'plugin-loader.js'));
 
 // ════════════════════════════════════════════════════════════════
 // Install orchestrators — kept in this module because each cross-

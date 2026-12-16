@@ -13,7 +13,7 @@ function resolveRSserver() {
     return devPath;
   } catch {
     // 打包模式：petri-server 在 resources/petri-server 下
-    return path.join(process.resourcesPath || '', 'petri-server');
+    return path.join(process.resourcesPath || '', 'host', 'server');
   }
 }
 
@@ -24,7 +24,7 @@ function resolveSharedBackend() {
     require('fs').accessSync(devPath);
     return devPath;
   } catch {
-    return path.join(process.resourcesPath || '', 'shared-backend');
+    return path.join(process.resourcesPath || '', 'host', 'shared-backend');
   }
 }
 

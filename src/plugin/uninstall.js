@@ -18,7 +18,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
-const { getRuntimeBinCandidates, getPythonSitePackagesDir } = require('../platform-compat');
+const { getRuntimeBinCandidates } = require('../platform-compat');
 const { resolveCore } = require('../main/core-utils');
 // BLOCK-10-audit-closeout: getPythonRuntimeExecutable lives in
 // host/shared-backend/runtime-paths.js, NOT in src/platform-compat.js.
@@ -27,13 +27,13 @@ const { resolveCore } = require('../main/core-utils');
 // and surfaced as "[desktop] plugin load failed: getPythonRuntimeExecutable is not a function"
 // during the dev Electron boot (loadAllPlugins → uninstallPlugin → runtime check).
 // Mirror src/plugin/runtime.js L20: pull it from runtime-paths via __dirname.
-const { getPythonRuntimeExecutable } = require(resolveCore('shared-backend/runtime-paths'));
+const { getPythonRuntimeExecutable, getPythonSitePackagesDir } = require(resolveCore('shared-backend/runtime-paths'));
 const {
   PLUGINS_DIR,
   RUNTIMES_DIR,
   PROJECT_ROOT,
 } = require('./paths');
-const pluginLoader = require(path.join(PROJECT_ROOT, 'petri-server', 'plugin-loader.js'));
+const pluginLoader = require(path.join(PROJECT_ROOT, 'server', 'plugin-loader.js'));
 const {
   getInstalledPlugins,
   removeInstalledPlugin,
@@ -66,11 +66,11 @@ async function uninstallRuntime(pluginId, plug) {
 
 function removePackage(executor, language, pkgName) {
   try {
-    const cfg = require(path.join(PROJECT_ROOT, `${language}-server`, 'config'));
+    const cfg = require(path.join(PROJECT_ROOT, 'server', 'config'));
     const libDir =
       language === 'r'
         ? path.join(cfg.rHome || '', 'library')
-        : getPythonSitePackagesDir(cfg.pyHome || '');
+        : getPythonSitePackagesDir(process.env.PETRI_PY_HOME || '');
     const pkgPath = path.join(libDir, pkgName);
     if (fs.existsSync(pkgPath)) {
       fs.rmSync(pkgPath, { recursive: true, force: true });
