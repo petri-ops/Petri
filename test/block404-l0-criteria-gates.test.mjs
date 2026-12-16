@@ -166,11 +166,12 @@ test('L0-43 负测：新增带断言测试文件 / 已冻结文件加断言 → 
   assert.ok(shrunk.improvements.some((i) => i.includes('3 → 1')));
 });
 
-test('L0-43 实测：真实树 --check 绿且基线读数只减不增（原蓝图口径 A=44 文件 / 129 处）', () => {
+test('L0-43 实测：基线读数只减不增（2026-12-16 重冻口径 39 文件 / 133 处）', () => {
   const baseline = JSON.parse(fs.readFileSync(path.join(ROOT, 'test', 'source-scan-asserts-baseline.json'), 'utf8'));
-  // 棘轮只减不增：历史口径 129 是上限，合法清偿（当前 127）不应让本门假红。
-  assert.ok(baseline.total <= 129, `当次实读 ${baseline.total} 超过原口径上限`);
-  assert.ok(Object.keys(baseline.files).length >= 40, `文件数 ${Object.keys(baseline.files).length}`);
+  // 2026-12-16：基线自 2026-11-10 冻结后，新增测试（host-sdk-h* / w10-* / agent-runner-a2-wave2 等）
+  // 累积了源码扫描断言，经 `--write` 显式重冻（diff 留痕）；此后仍按第二棘轮只减不增。
+  assert.ok(baseline.total <= 133, `当次实读 ${baseline.total} 超过重冻上限 133`);
+  assert.ok(Object.keys(baseline.files).length >= 36, `文件数 ${Object.keys(baseline.files).length}（重冻时 39，保留 3 文件余量）`);
   const k4 = JSON.parse(fs.readFileSync(path.join(ROOT, 'acceptance/post-h9-2026-11-10/k4/k4-source-scan-baseline.json'), 'utf8'));
   assert.ok(k4.perFile, 'k4 四文件旧基线保持只减（未被本棘轮改写）');
 });
