@@ -32,6 +32,7 @@ const {
   PLUGINS_DIR,
   RUNTIMES_DIR,
   PROJECT_ROOT,
+  getServerConfig,
 } = require('./paths');
 const pluginLoader = require(path.join(PROJECT_ROOT, 'server', 'plugin-loader.js'));
 const {
@@ -66,7 +67,7 @@ async function uninstallRuntime(pluginId, plug) {
 
 function removePackage(executor, language, pkgName) {
   try {
-    const cfg = require(path.join(PROJECT_ROOT, 'server', 'config'));
+    const cfg = getServerConfig();
     const libDir =
       language === 'r'
         ? path.join(cfg.rHome || '', 'library')

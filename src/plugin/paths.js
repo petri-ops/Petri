@@ -83,9 +83,13 @@ try {
 
 // 注入 config 让执行器/storage 读到真 config（plugin-manager 在 Electron 主进程跑，
 // 调执行器做 runtime 校验/装包，需要正确 rHome）。
+function getServerConfig() {
+  return require(path.join(PROJECT_ROOT, 'server', 'config'));
+}
+
 try {
   require(SHARED_BACKEND_DIR).configure({
-    getConfig: () => require(path.join(PROJECT_ROOT, 'server', 'config')),
+    getConfig: getServerConfig,
   });
 } catch (e) {
   console.warn('[plugin] shared-backend configure failed:', e.message);
@@ -95,6 +99,7 @@ module.exports = {
   getFixRPathsScript,
   SHARED_BACKEND_DIR,
   PROJECT_ROOT,
+  getServerConfig,
   PLUGINS_DIR,
   RUNTIMES_DIR,
   INSTALLED_FILE,
