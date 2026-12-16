@@ -325,9 +325,9 @@
       "path": "src/main.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 1030,
-      "bytes": 53427,
-      "sha256": "c34e6d3912716b7f763ec59b5249c98f8413929b58f41f46ef6667012585fa33"
+      "lines": 1032,
+      "bytes": 53600,
+      "sha256": "322b8412dcbf08e81a76e50b0fd7d2a326e2e5e152e5e6eb3928d48743bc30b9"
     },
     {
       "path": "frontend/src/components/copilot/ToolActivityList.tsx",
@@ -546,7 +546,7 @@
       "sha256": "9ac3df46113dfa508a80a5250534a6130f41926d0cb4e467b574897b726ba77f"
     }
   ],
-  "total": 66035,
+  "total": 66037,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1633,6 +1633,19 @@
       "to": {
         "lines": 1687,
         "bytes": 71653
+      }
+    },
+    {
+      "path": "src/main.js",
+      "reason": "RUNTIME-HOTSWAP P3 热切换 IPC 单行装配（细节在 runtime-hotswap-wiring.js）",
+      "date": "2026-12-16",
+      "from": {
+        "lines": 1030,
+        "bytes": 53427
+      },
+      "to": {
+        "lines": 1032,
+        "bytes": 53600
       }
     }
   ]

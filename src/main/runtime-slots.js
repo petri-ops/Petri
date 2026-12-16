@@ -540,6 +540,7 @@ module.exports = {
   verifySlotFiles,
   stageSlot,
   markVerified,
+  readCurrent,
   activateSlot,
   rollbackPointer,
   resolveActiveSlot,

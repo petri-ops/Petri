@@ -86,6 +86,49 @@ module.exports = async function registerRoutes(app) {
         setTimeout(() => process.exit(0), 150);
       });
     }],
+    // RUNTIME-HOTSWAP P3/P4 — 主进程内部面（仅本机回环，与 shutdown 同层，只读/快照）：
+    //   GET  /api/_internal/activity → 全局在途工作计数（idle 边界切换判据）
+    //   POST /api/_internal/snapshot → SQLite 在线 backup 到指定绝对路径（切换前快照）
+    ['Runtime hotswap internals', () => {
+      const pathMod = require('path');
+      const fsMod = require('fs');
+      app.get('/api/_internal/activity', (_req, res) => {
+        try {
+          const agentTasks = require('../agent-task-store');
+          const approvalRequests = require('../helpers/approval-request-store');
+          const { countRunningBackgroundProcesses } = require('../agent-tools/workspace-tools/internals');
+          const one = (sql) => {
+            try { return Number(db.prepare(sql).get().n) || 0; } catch { return 0; }
+          };
+          const tasks = agentTasks.countRunningAgentTasks(null);
+          const counts = {
+            primaryTasks: tasks.primary,
+            subagentTasks: tasks.subagent,
+            toolJobsRunning: one("SELECT COUNT(*) AS n FROM tool_jobs WHERE is_test_run = 0 AND status = 'running'"),
+            toolJobsPending: one("SELECT COUNT(*) AS n FROM tool_jobs WHERE is_test_run = 0 AND status = 'pending'"),
+            approvalsPending: approvalRequests.countPendingApprovals(),
+            backgroundProcesses: countRunningBackgroundProcesses(),
+          };
+          const total = Object.values(counts).reduce((sum, n) => sum + (Number(n) || 0), 0);
+          res.json({ ok: true, counts, total, fetchedAt: new Date().toISOString() });
+        } catch (e) {
+          res.status(500).json({ ok: false, error: e && e.message });
+        }
+      });
+      app.post('/api/_internal/snapshot', async (req, res) => {
+        try {
+          const target = req.body && typeof req.body.targetPath === 'string' ? req.body.targetPath : '';
+          if (!target || !pathMod.isAbsolute(target)) {
+            return res.status(400).json({ ok: false, error: 'target_path_required' });
+          }
+          fsMod.mkdirSync(pathMod.dirname(target), { recursive: true });
+          await db.backup(target);
+          return res.json({ ok: true, path: target, bytes: fsMod.statSync(target).size });
+        } catch (e) {
+          return res.status(500).json({ ok: false, error: e && e.message });
+        }
+      });
+    }],
     // G0-RS-P4R baseline capture; self-disables unless PETRI_PERF_PROBE=1.
     ['Perf probe', () => require('./perf-probe')(app)],
     // BLOCK-223 — 退出摘要只读面（运行/排队 tool_jobs、pending 审批、运行中任务、后台进程）

@@ -531,6 +531,18 @@ const desktopBridgeSurface = {
     },
   },
 
+  // RUNTIME-HOTSWAP P3 — 核心层热切换（状态 / 切换 / 回滚 / 进度事件）
+  hotswap: {
+    status: () => ipcRenderer.invoke('hotswap:status'),
+    switch: (version, options) => ipcRenderer.invoke('hotswap:switch', version, options || {}),
+    rollback: (options) => ipcRenderer.invoke('hotswap:rollback', options || {}),
+    onEvent: (cb) => {
+      const handler = (_e, evt) => cb(evt);
+      ipcRenderer.on('hotswap:event', handler);
+      return () => ipcRenderer.removeListener('hotswap:event', handler);
+    },
+  },
+
   // BLOCK-67 加映（UI-326）— IP+密码 引导连接（密码只在主进程内存中用于一次性装公钥，绝不存储）
   ssh: {
     registerHost: (params) => ipcRenderer.invoke('ssh:register-host', params || {}),

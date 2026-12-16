@@ -866,6 +866,8 @@ async function main() {
     onSpaServerReady: noteSpaServerUrl,
   });
 
+  const { setupRuntimeHotswap } = require("./main/runtime-hotswap-wiring.js"); setupRuntimeHotswap({ getMainWindow });
+
   // 8. 窗口系统 IPC（BLOCK-59 P0）——必须在 createWindow 之后装配：
   //    SPA base URL 已就绪，主窗口 webContents 已存在可供多播。
   const { setupWindowManagerIpc } = require("./ipc/window-manager.js");
@@ -1002,7 +1004,7 @@ app.on("before-quit", (event) => {
   if (event && event.defaultPrevented) return; // BLOCK-511 S1.3 取消退出时不拆后端（健康检查保持 200）
   // BLOCK-9.1 PHASE 4: backend proc handles moved to src/main/backend-proc-manager.js.
   const { rServerSupervisor } = require("./main/backend-proc-manager");
-  rServerSupervisor.shutdown("app-quit");
+  if (process.env.PETRI_DETACH_SERVER_ON_QUIT !== "1") rServerSupervisor.shutdown("app-quit");
   // QODER-L5 — utility host 子进程退出收敛（不残留 fork）
   try { require("./ipc/utility-host").shutdownUtilityHosts(); } catch { /* 退出清理 best-effort */ }
 });

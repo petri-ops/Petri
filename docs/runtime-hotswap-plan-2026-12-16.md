@@ -2,7 +2,7 @@
 
 - **工作包**：`RUNTIME-HOTSWAP-2026-12-16`（BLOCK 形态 · 多工作面 · 跨会话 · 架构 + 数据模型）
 - **用户发令**：2026-12-16「可以的 做个详细的规划 开冲吧」（承接同日关于 kernel/host 脱离与不中断更新的讨论）
-- **状态**：`active`（P1–P2 完成 · P3 待开工）
+- **状态**：`active`（P1–P6 完成 · P7 dev 级端到端演练通过；打包态真机演练与 P3b 待后续发令）
 - **truthDomain**：`runtime-hotswap`
 - **非目标**：Electron 壳二进制热替换、kernel/host npm 发布或远端仓、protocol v1 冻结 schema 改动、Postgres/Redis、阿里云操作、跨机器同步
 
@@ -117,12 +117,12 @@ v1 切换策略（**idle 边界切换**）：
 | --- | --- | --- | --- |
 | **P1** | `src/main/runtime-slots.js`：槽布局、manifest 校验、路径安全、逐文件校验、槽安装/暂存、指针读写与原子切换、回滚指针、隔离、列举；`test/runtime-slots.test.mjs` | 定向测试全绿；0 新依赖；未设环境变量零行为变化 | 完成（10/10 PASS） |
 | **P2** | `PETRI_RUNTIME_ROOT` 加载路径：`resolveCore` / petri-server packages / frontend dist 从槽解析；缺省零变化 | 路径解析测试 + 现有回归 | 完成（4/4 PASS） |
-| **P3** | `runtime-slot-controller` + candidate probe 模式 + idle 边界排空切换 + IPC + 渲染层 reload | 集成测试（双版本模拟槽切换）+ 实机 dev-verify | pending |
+| **P3** | `runtime-slot-controller` + candidate probe 模式 + idle 边界排空切换 + IPC + 渲染层 reload | 集成测试（双版本模拟槽切换）+ 实机 dev-verify | 完成（控制器 9/9 + 后端桥 4/4 PASS；dev 演练见 P7；实机 dev-verify 待 G1+） |
 | **P3b** | 双端口并存零排队切换（新会话进新进程、旧会话留旧进程） | 集成测试 + 实机 | pending |
-| **P4** | 迁移 expand-contract 规则 + 切换前快照 + 回滚恢复 + 迁移 lint 门禁 | 迁移测试 + lint 正负例 | pending |
-| **P5** | 运行时 feed（GitHub Releases 资产 `runtime-manifest.json` + 包）、后台下载、静态校验接线、自动回滚与隔离 | 下载/校验/回滚集成测试 | pending |
-| **P6** | 壳 attach 式重启（detach server、runtime-state.json、版本矩阵） | 集成测试 + 实机 | pending |
-| **P7** | 实机验收与收口：打包态 vN→vN+1 热切换演练、回滚演练、证据归档 | 证据 `acceptance/runtime-hotswap-2026-12-16/`；`closeout` 全绿 | pending |
+| **P4** | 迁移 expand-contract 规则 + 切换前快照 + 回滚恢复 + 迁移 lint 门禁 | 迁移测试 + lint 正负例 | 完成（lint 4/4 + 快照 2/2 PASS；仓库 29 迁移 PASS） |
+| **P5** | 运行时 feed（GitHub Releases 资产 `runtime-manifest.json` + 包）、后台下载、静态校验接线、自动回滚与隔离 | 下载/校验/回滚集成测试 | 完成（4/4 PASS） |
+| **P6** | 壳 attach 式重启（detach server、runtime-state.json、版本矩阵） | 集成测试 + 实机 | 完成（2/2 PASS；实机 attach 重启待 G1+） |
+| **P7** | 实机验收与收口：打包态 vN→vN+1 热切换演练、回滚演练、证据归档 | 证据 `acceptance/runtime-hotswap-2026-12-16/`；`closeout` 全绿 | dev 级端到端演练通过（stub petri-server，证据 `acceptance/runtime-hotswap-2026-12-16/dev-drill.json`）；打包态真机演练属 G1+ 待发令 |
 
 ## 5. 非目标（全包）
 
@@ -158,6 +158,11 @@ v1 切换策略（**idle 边界切换**）：
 ## 9. 进度记录
 
 - 2026-12-16：P0 规划落档（本文档）。
+- 2026-12-16：**P7 dev 级演练通过**——`scripts/runtime-hotswap-drill.mjs` 以真实子进程 stub petri-server 跑通完整链路：激活 1.0.0 → 在途 busy 阻断切换 → 切 1.1.0（旧 pid 退出、快照 `1.0.0-to-1.1.0.db` 生成）→ 手动回滚 1.0.0 → 1.2.0 健康检查失败自动回滚并隔离（`quarantine/1.2.0-*`）；证据归档 `acceptance/runtime-hotswap-2026-12-16/dev-drill.json`（`ok:true`）。边界：dev 级（未打包、stub 后端），打包态真机演练与 P3b 双端口零排队切换不在本轮，工作包保持 `active` 不标 `completed`。
+- 2026-12-16：**P6 完成**——`src/main/runtime-detach.js`（`runtime-state.json` 读写、`evaluateAttach` 四判据含壳版本 ≥ `minShellVersion`）；`main.js` `before-quit` 在 `PETRI_DETACH_SERVER_ON_QUIT=1` 时跳过 shutdown；`src/ipc/auto-update.js` 的 `install()` 设置该环境变量；`test/runtime-detach.test.mjs` 2/2 PASS。
+- 2026-12-16：**P5 完成**——`src/main/runtime-feed.js`（`validateFeed` 固定 kind/schemaVersion/钉值、`installFromFeed` 下载+sha256 校验+tar 解包+`stageSlot`+`markVerified`、`evaluateRollbackPolicy` 观察窗健康判定与每版本自动回滚上限 1）；`test/runtime-feed.test.mjs` 4/4 PASS。
+- 2026-12-16：**P4 完成**——`scripts/runtime-migration-lint.mjs`（破坏性语句须 `-- contract-phase:` 标记，存量 4 个迁移白名单）`test/runtime-migration-lint.test.mjs` 4/4 PASS、仓库 29 迁移 PASS；`src/main/runtime-snapshot.js`（`snapshotPathFor`/`verifySnapshotFile`/`restoreSnapshotFile` 校验 SQLite 头并清 `-wal`/`-shm`）`test/runtime-snapshot.test.mjs` 2/2 PASS；`host/server/routes/index.js` 新增 `GET /api/_internal/activity` 与 `POST /api/_internal/snapshot`（`db.backup`）；控制器接入快照与回滚恢复。
+- 2026-12-16：**P3 完成**——`src/main/runtime-slot-controller.js`（蓝绿切换状态机 `probing→snapshot→draining→activating→switched`，在途 busy 阻断/`force` 越过，探测失败不排水，新槽不健康回滚指针并隔离）、`src/main/runtime-backend-bridge.js`（probe 子进程/spawn/排水/健康等待/活动计数/快照，token 走 `x-petri-local-request-token`）、`host/server/runtime-probe.js`（12 包 package.json + `std/atomic-file` + `kernel-sdk-ts/protocol` 自检）、`src/ipc/hotswap.js` + `channels.js`/`preload.js` 热切换 IPC、`src/main/runtime-hotswap-wiring.js` 装配与 `webContents.reload()`、`src/owned-backend-supervisor.js` 新增 `resume()`；控制器 9/9 + 后端桥 4/4 PASS。
 - 2026-12-16：**P2 完成**——`src/main/core-utils.js` 新增 `resolveRuntimeRoot()`（`PETRI_RUNTIME_ROOT` 有效槽才生效，否则 null 回落）与 `resolveFrontendDist()`（槽带 `frontend/dist/index.html` 才用槽内产物）；`resolveCoreRoot()` 命中有效槽时返回 `<slot>/host`（槽内镜像 `host/{server,shared-backend,shared-packages,packages}`，server 内部相对 require 自然落在槽内）；`_spa-server` 接收 `resolveFrontendDist` 注入，`main.js`/`_window-create.js` 透传（壳绑定资源如 preload 仍走 `resolveResource`，不随槽切换）。`test/runtime-root-resolution.test.mjs` 4/4 PASS；`block409-l5-structure` 9/9 PASS；ESLint 0 error；`gate:code-size` PASS（重打基线）；`quality:lint:ledger` PASS。P3 待开工。
 - 2026-12-16：**P1 完成**——`src/main/runtime-slots.js`（槽布局/manifest schema v1 校验/路径安全/逐文件 sha256 与未声明文件拒绝/符号链接拒绝/暂存安装/指针原子切换与回滚/坏版本隔离/fail-closed `resolveActiveSlot`）；`test/runtime-slots.test.mjs` 10/10 PASS；ESLint 0 error/0 warning；`gate:code-size` PASS；`docs:check` PASS；`quality:lint:ledger` PASS；`test/impact-map.json` 新增 `runtime-hotswap` 规则。未触碰既有运行时行为（纯新增模块）。P2 待开工。
 

@@ -188,9 +188,21 @@ function createOwnedBackendSupervisor({
     }
   }
 
+  // RUNTIME-HOTSWAP P3 — 排水关停后允许同一 supervisor 重新接管新进程（槽切换）：
+  // 清掉 shuttingDown 与崩溃窗口状态，随后 start() 以新 spawnProcess 结果启动。
+  function resume() {
+    shuttingDown = false;
+    restartAttempt = 0;
+    crashTimes = [];
+    circuitOpen = false;
+    restartTimer = clearTimer(restartTimer);
+    stableTimer = clearTimer(stableTimer);
+  }
+
   return {
     start,
     shutdown,
+    resume,
     getProcess: () => processHandle,
     getState: () => ({
       restartAttempt,

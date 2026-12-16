@@ -166,6 +166,13 @@ const CHANNELS = {
     listInstalled: 'plugin:list-installed',
     listRemote: 'plugin:list-remote',
   },
+  // RUNTIME-HOTSWAP P3 — 核心层热切换（槽状态 / 切换 / 回滚 / 进度事件）
+  hotswap: {
+    status: 'hotswap:status',
+    switch: 'hotswap:switch',
+    rollback: 'hotswap:rollback',
+    event: 'hotswap:event',
+  },
   runtime: {
     status: 'runtime:status',
   },

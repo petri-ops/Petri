@@ -122,6 +122,8 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
 
   ipcMain.handle(CHANNELS.updater.install, async () => {
     try {
+      // RUNTIME-HOTSWAP P6：壳更新退出时 detach server（不排水杀在途 run；新壳启动按 dataDir 身份 attach）
+      process.env.PETRI_DETACH_SERVER_ON_QUIT = "1";
       await updater.install();
       return { ok: true };
     } catch (e) {
