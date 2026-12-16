@@ -2,16 +2,9 @@
   "schemaVersion": 1,
   "kind": "kernel-repo-pin",
   "repo": "../petri-kernel",
-  "commit": "3e31b1eb4586e5e96c945a3b97186bbaee4904d6",
+  "commit": "5a0bd9db1393fb15703ff1c9c1566dd64c378f84",
   "tag": null,
-  "symlink": "host/packages",
   "packages": {
-    "@petri/host-policy": "1.0.0",
-    "@petri/host-protocol": "1.0.0",
-    "@petri/host-run-state": "1.0.0",
-    "@petri/host-runtime": "1.0.0",
-    "@petri/host-sdk": "1.0.0",
-    "@petri/host-tools": "1.0.0",
     "@petri/kernel": "0.2.0",
     "@petri/kernel-adapters": "0.2.0",
     "@petri/kernel-cli": "0.2.0",
@@ -21,10 +14,11 @@
   },
   "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
   "protocolFreezeSha256": "3e871391f69ae650a976d50b04b19fcbd631e7114e0524ce3a18d3db15def966",
-  "hostSdkFreezeSha256": "ff5829a78837da258f4ceb6ca76fc2726c7fe9814daf78e5a3e0f0c4b918bb75",
   "tags": [
     "migration/s1-sync-2026-12-15",
     "migration/s3-versioning-2026-12-15",
-    "migration/s4-docs-2026-12-15"
-  ]
+    "migration/s4-docs-2026-12-15",
+    "split-host-sdk-2026-12-16"
+  ],
+  "packagesDir": "host/packages"
 }

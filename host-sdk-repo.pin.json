@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "host-sdk-repo-pin",
+  "repo": "../petri-host-sdk",
+  "commit": "3116d325f1dc255485ea21f875798079f6c3263e",
+  "tag": null,
+  "packagesDir": "host/packages",
+  "packages": {
+    "@petri/host-policy": "1.0.0",
+    "@petri/host-protocol": "1.0.0",
+    "@petri/host-run-state": "1.0.0",
+    "@petri/host-runtime": "1.0.0",
+    "@petri/host-sdk": "1.0.0",
+    "@petri/host-tools": "1.0.0"
+  },
+  "protocolSchemaSha256": "ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483",
+  "hostSdkFreezeSha256": "ff5829a78837da258f4ceb6ca76fc2726c7fe9814daf78e5a3e0f0c4b918bb75",
+  "tags": []
+}

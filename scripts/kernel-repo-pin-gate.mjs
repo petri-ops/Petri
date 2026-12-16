@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * gate:kernel-repo — 校验 Petri 对本地独立内核仓 petri-kernel 的 pin 与单源挂载。
- * 约束：不建远端、不发布；本地 Git 版本控制；host/packages 为指向 petri-kernel/packages 的符号链接。
- * 校验项：pin 文件 schema、petri-kernel HEAD == pin.commit 且工作区干净、符号链接指向正确、
- * 12 包版本与 pin 一致、protocol v1 schema SHA / protocol freeze / host-sdk freeze SHA 一致。
+ * gate:kernel-repo — 校验 Petri 对本地独立仓 petri-kernel / petri-host-sdk 的 pin 与单源挂载。
+ * 约束：不建远端、不发布；本地 Git 版本控制；host/packages 为包含 12 个包级符号链接的目录
+ * （kernel 6 包 → ../petri-kernel/packages/<pkg>，host 6 包 → ../petri-host-sdk/packages/<pkg>）。
+ * 校验项：两个 pin 文件 schema、两仓 HEAD == pin.commit 且工作区干净、包级符号链接指向正确、
+ * 包版本与 pin 一致、protocol v1 schema / protocol freeze / host-sdk freeze SHA 一致。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,71 +17,122 @@ const failures = [];
 const fail = (msg) => failures.push(msg);
 const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
-let pin = null;
-try {
-  pin = JSON.parse(fs.readFileSync(path.join(ROOT, 'kernel-repo.pin.json'), 'utf8'));
-  if (pin.schemaVersion !== 1 || pin.kind !== 'kernel-repo-pin') fail('pin schemaVersion/kind 非法');
-} catch (error) {
-  fail('无法读取 kernel-repo.pin.json: ' + (error && error.message ? error.message : String(error)));
+const PINS = [
+  {
+    file: 'kernel-repo.pin.json',
+    kind: 'kernel-repo-pin',
+    label: 'kernel',
+    checks: [
+      ['packages/kernel/sdk/protocol.v1.schema.json', 'protocolSchemaSha256'],
+      ['packages/kernel/sdk/protocol.v1.freeze.json', 'protocolFreezeSha256'],
+    ],
+  },
+  {
+    file: 'host-sdk-repo.pin.json',
+    kind: 'host-sdk-repo-pin',
+    label: 'host-sdk',
+    checks: [
+      ['packages/host-sdk/host-sdk.v1.freeze.json', 'hostSdkFreezeSha256'],
+    ],
+  },
+];
+
+const loaded = [];
+const expectedLinkTargets = new Map();
+
+for (const spec of PINS) {
+  let pin = null;
+  try {
+    pin = JSON.parse(fs.readFileSync(path.join(ROOT, spec.file), 'utf8'));
+    if (pin.schemaVersion !== 1 || pin.kind !== spec.kind) fail(`${spec.file} schemaVersion/kind 非法`);
+  } catch (error) {
+    fail(`无法读取 ${spec.file}: ${error && error.message ? error.message : String(error)}`);
+    continue;
+  }
+  loaded.push({ spec, pin });
+  const repoDir = path.resolve(ROOT, pin.repo || '');
+  if (!fs.existsSync(repoDir)) {
+    fail(`${spec.label} 目录不存在: ${pin.repo}`);
+    continue;
+  }
+  try {
+    const head = execFileSync('git', ['-C', repoDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    if (head !== pin.commit) fail(`${spec.label} HEAD=${head} != pin.commit=${pin.commit}`);
+    const dirty = execFileSync('git', ['-C', repoDir, 'status', '--porcelain'], { encoding: 'utf8' }).trim();
+    if (dirty) fail(`${spec.label} 工作区不干净（存在未提交改动）`);
+  } catch (error) {
+    fail(`读取 ${spec.label} git 状态失败: ${error && error.message ? error.message : String(error)}`);
+  }
+  const actualPackages = new Map();
+  try {
+    for (const entry of fs.readdirSync(path.join(repoDir, 'packages'), { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const pj = path.join(repoDir, 'packages', entry.name, 'package.json');
+      if (!fs.existsSync(pj)) continue;
+      const j = JSON.parse(fs.readFileSync(pj, 'utf8'));
+      actualPackages.set(j.name, { version: j.version, dir: entry.name });
+      expectedLinkTargets.set(entry.name, path.join(repoDir, 'packages', entry.name));
+    }
+  } catch (error) {
+    fail(`扫描 ${spec.label} 包版本失败: ${error && error.message ? error.message : String(error)}`);
+  }
+  const expectedMap = new Map(Object.entries(pin.packages && typeof pin.packages === 'object' ? pin.packages : {}));
+  const actualNames = [...actualPackages.keys()].sort();
+  const expectedNames = [...expectedMap.keys()].sort();
+  if (JSON.stringify(actualNames) !== JSON.stringify(expectedNames)) {
+    fail(`${spec.label} package 集合不一致: actual=${actualNames.join(',')} expected=${expectedNames.join(',')}`);
+  }
+  for (const [name, expectedVersion] of expectedMap) {
+    const actual = actualPackages.get(name);
+    if (!actual) continue;
+    if (actual.version !== expectedVersion) fail(`${spec.label} ${name} version=${actual.version} != pin=${expectedVersion}`);
+  }
+  for (const [rel, shaKey] of spec.checks) {
+    const file = path.join(repoDir, rel);
+    if (!fs.existsSync(file)) { fail(`${spec.label} 缺失 ${rel}`); continue; }
+    const actual = sha256(file);
+    if (actual !== pin[shaKey]) fail(`${spec.label} ${rel} sha256=${actual} != pin=${pin[shaKey]}`);
+  }
 }
 
-if (pin) {
-  const kernelDir = path.resolve(ROOT, pin.repo || '../petri-kernel');
-  if (!fs.existsSync(kernelDir)) {
-    fail(`petri-kernel 目录不存在: ${pin.repo}`);
-  } else {
-    let head = '';
-    try {
-      head = execFileSync('git', ['-C', kernelDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-      if (head !== pin.commit) fail(`petri-kernel HEAD=${head} != pin.commit=${pin.commit}`);
-      const dirty = execFileSync('git', ['-C', kernelDir, 'status', '--porcelain'], { encoding: 'utf8' }).trim();
-      if (dirty) fail('petri-kernel 工作区不干净（存在未提交改动）');
-    } catch (error) {
-      fail('读取 petri-kernel git 状态失败: ' + (error && error.message ? error.message : String(error)));
+// 包级符号链接布局校验（host/packages 目录 + 每包一个符号链接）
+const packagesDir = path.join(ROOT, 'host', 'packages');
+try {
+  const stat = fs.lstatSync(packagesDir);
+  if (stat.isSymbolicLink() || !stat.isDirectory()) fail('host/packages 应为目录（内含包级符号链接），不再是单一符号链接');
+  const entries = fs.readdirSync(packagesDir, { withFileTypes: true });
+  const seen = new Set();
+  for (const entry of entries) {
+    const linkPath = path.join(packagesDir, entry.name);
+    if (!entry.isSymbolicLink()) { fail(`host/packages/${entry.name} 不是符号链接`); continue; }
+    seen.add(entry.name);
+    const expected = expectedLinkTargets.get(entry.name);
+    if (!expected) { fail(`host/packages/${entry.name} 未在任一 pin 中声明`); continue; }
+    const realLink = fs.realpathSync(linkPath);
+    const realExpected = fs.realpathSync(expected);
+    if (realLink !== realExpected) fail(`host/packages/${entry.name} 指向 ${realLink}，期望 ${realExpected}`);
+  }
+  for (const dir of expectedLinkTargets.keys()) {
+    if (!seen.has(dir)) fail(`host/packages 缺少包级符号链接 ${dir}`);
+  }
+} catch (error) {
+  fail(`校验 host/packages 布局失败: ${error && error.message ? error.message : String(error)}`);
+}
+
+// 跨仓一致性：host freeze 锁定的 protocol schema SHA 必须与 kernel pin 一致
+if (loaded.length === 2) {
+  const kernelPin = loaded.find((x) => x.spec.label === 'kernel').pin;
+  const hostPin = loaded.find((x) => x.spec.label === 'host-sdk').pin;
+  if (kernelPin.protocolSchemaSha256 !== hostPin.protocolSchemaSha256) {
+    fail('host-sdk-repo.pin.json protocolSchemaSha256 与 kernel-repo.pin.json 不一致');
+  }
+  try {
+    const hostFreeze = JSON.parse(fs.readFileSync(path.join(ROOT, hostPin.repo, 'packages/host-sdk/host-sdk.v1.freeze.json'), 'utf8'));
+    if (hostFreeze.protocolSchemaSha256 !== kernelPin.protocolSchemaSha256) {
+      fail('host-sdk.v1.freeze.json 锁定的 protocol schema SHA 与 kernel pin 不一致');
     }
-    const linkPath = path.join(ROOT, pin.symlink || 'host/packages');
-    try {
-      const linkStat = fs.lstatSync(linkPath);
-      if (!linkStat.isSymbolicLink()) fail('host/packages 不是符号链接');
-      else {
-        const realLink = fs.realpathSync(linkPath);
-        const realKernelPackages = fs.realpathSync(path.join(kernelDir, 'packages'));
-        if (realLink !== realKernelPackages) fail(`host/packages 指向 ${realLink}，期望 ${realKernelPackages}`);
-      }
-    } catch (error) {
-      fail('校验 host/packages 符号链接失败: ' + (error && error.message ? error.message : String(error)));
-    }
-    const actualPackages = {};
-    try {
-      for (const d of fs.readdirSync(path.join(kernelDir, 'packages'))) {
-        const pj = path.join(kernelDir, 'packages', d, 'package.json');
-        if (!fs.existsSync(pj)) continue;
-        const j = JSON.parse(fs.readFileSync(pj, 'utf8'));
-        actualPackages[j.name] = j.version;
-      }
-    } catch (error) {
-      fail('扫描 petri-kernel 包版本失败: ' + (error && error.message ? error.message : String(error)));
-    }
-    const actualMap = new Map(Object.entries(actualPackages));
-    const expectedMap = new Map(Object.entries(pin.packages && typeof pin.packages === 'object' ? pin.packages : {}));
-    const actualNames = [...actualMap.keys()].sort();
-    const expectedNames = [...expectedMap.keys()].sort();
-    if (JSON.stringify(actualNames) !== JSON.stringify(expectedNames)) fail(`package 集合不一致: actual=${actualNames.join(',')} expected=${expectedNames.join(',')}`);
-    for (const [name, expectedVersion] of expectedMap) {
-      const actualVersion = actualMap.get(name);
-      if (actualVersion !== expectedVersion) fail(`${name} version=${actualVersion} != pin=${expectedVersion}`);
-    }
-    const checks = [
-      ['packages/kernel/sdk/protocol.v1.schema.json', pin.protocolSchemaSha256],
-      ['packages/kernel/sdk/protocol.v1.freeze.json', pin.protocolFreezeSha256],
-      ['packages/host-sdk/host-sdk.v1.freeze.json', pin.hostSdkFreezeSha256],
-    ];
-    for (const [rel, expectedSha] of checks) {
-      const file = path.join(kernelDir, rel);
-      if (!fs.existsSync(file)) { fail(`缺失 ${rel}`); continue; }
-      const actual = sha256(file);
-      if (actual !== expectedSha) fail(`${rel} sha256=${actual} != pin=${expectedSha}`);
-    }
+  } catch (error) {
+    fail('读取 host-sdk.v1.freeze.json 失败: ' + (error && error.message ? error.message : String(error)));
   }
 }
 
@@ -89,5 +141,6 @@ if (failures.length) {
   for (const f of failures) console.error('  - ' + f);
   process.exitCode = 1;
 } else {
-  console.log(`[kernel-repo-pin] PASS（commit=${pin.commit.slice(0, 7)} · ${Object.keys(pin.packages).length} packages · host/packages -> ${pin.repo}/packages）`);
+  const parts = loaded.map(({ spec, pin }) => `${spec.label} commit=${pin.commit.slice(0, 7)} · ${Object.keys(pin.packages).length} packages`);
+  console.log(`[kernel-repo-pin] PASS（${parts.join('；')} · host/packages -> ../petri-kernel + ../petri-host-sdk）`);
 }

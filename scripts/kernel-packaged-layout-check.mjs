@@ -19,7 +19,7 @@ try {
   const packagesDir = path.join(resources, 'host', 'packages');
   fs.mkdirSync(packagesDir, { recursive: true });
   for (const name of ['kernel', 'std']) {
-    fs.cpSync(path.join(ROOT, 'host', 'packages', name), path.join(packagesDir, name), { recursive: true });
+    fs.cpSync(path.join(ROOT, 'host', 'packages', name), path.join(packagesDir, name), { recursive: true, dereference: true });
   }
   const hostDir = path.join(resources, 'host', 'server');
   fs.mkdirSync(hostDir, { recursive: true });

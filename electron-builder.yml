@@ -117,12 +117,20 @@ extraResources:
       - "!**/.DS_Store"
       - "!**/*.map"
       - "!**/package-lock.json"
-  # 迁出后 host/packages 为指向同级 petri-kernel/packages 的本地符号链接；打包直接
-  # 从权威源复制到 Resources/host/packages（保持 petri-server 的 ../../packages/* 路径）。
+  # 迁出后 host/packages 为目录（每包一个符号链接）：kernel 6 包 -> ../petri-kernel/packages，
+  # host 6 包 -> ../petri-host-sdk/packages；打包分别从两仓权威源复制到 Resources/host/packages
+  # （保持 petri-server 的 ../../packages/* 路径）。
   - from: ../petri-kernel/packages
     to: host/packages
     filter:
       - "**/*"
+      - "!**/.DS_Store"
+      - "!**/*.map"
+      - "!**/package-lock.json"
+  - from: ../petri-host-sdk/packages
+    to: host/packages
+    filter:
+      - "host-*/**"
       - "!**/.DS_Store"
       - "!**/*.map"
       - "!**/package-lock.json"
