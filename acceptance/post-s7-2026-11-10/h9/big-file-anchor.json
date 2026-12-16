@@ -5,7 +5,7 @@
   "policy": "行数只减不增 + 内容指纹必须同批重打；与 code-size-ledger 集合互斥",
   "files": [
     {
-      "path": "core/petri-server/loop-orchestrator.js",
+      "path": "host/server/loop-orchestrator.js",
       "lines": 962,
       "sha256": "75cec32c947ecd07d32d6cff56f218aea4ee30a506bb3a4cf345fc26ba2b3264",
       "missing": false

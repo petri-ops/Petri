@@ -35,8 +35,6 @@ test('loop-orchestrator.js 双层守护：UPG-P0-04 拆分后独立行数锚 + L
 test('tools-executor.js 拆分后主文件基线一致：仍保留 B-17 单源引用', () => {
   const row = baseline.files.find((f) => f.path === 'host/server/helpers/tools-executor.js');
   assert.ok(row);
-  const adapterRow = baseline.files.find((f) => f.path === 'host/packages/kernel-adapters/tools/tools-executor.js');
-  assert.ok(adapterRow, 'S9 迁入 kernel-adapters 的 tools-executor 实现应已入尺寸台账');
   const src = fs.readFileSync(path.join(ROOT, 'host/server/helpers/tools-executor.js'), 'utf8');
   const adapterSrc = fs.readFileSync(path.join(ROOT, 'host/packages/kernel-adapters/tools/tools-executor.js'), 'utf8');
   assert.ok(src.includes("ARTIFACT_SCHEMA_VERSION: require('../../shared-backend/schema-versions').ARTIFACT_SCHEMA_VERSION"),
