@@ -19,7 +19,9 @@ try {
   const packagesDir = path.join(resources, 'host', 'packages');
   fs.mkdirSync(packagesDir, { recursive: true });
   for (const name of ['kernel', 'std']) {
-    fs.cpSync(path.join(ROOT, 'host', 'packages', name), path.join(packagesDir, name), { recursive: true, dereference: true });
+    const dest = path.join(packagesDir, name);
+    fs.cpSync(fs.realpathSync(path.join(ROOT, 'host', 'packages', name)), dest, { recursive: true });
+    if (fs.lstatSync(dest).isSymbolicLink()) throw new Error(`copied package ${name} is still a symlink`);
   }
   const hostDir = path.join(resources, 'host', 'server');
   fs.mkdirSync(hostDir, { recursive: true });

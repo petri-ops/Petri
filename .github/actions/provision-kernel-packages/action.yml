@@ -1,0 +1,45 @@
+name: Provision pinned kernel and host-sdk packages
+description: 从阿里云受保护 release 镜像按两个 pin 拉取 packages 并解压到同级目录，供 host/packages 符号链接解析
+
+# 镜像制品命名 packages-<pin.commit>.tar.gz，内容为对应仓 git archive 出的 packages/：
+#   git -C ../petri-kernel archive --format=tar.gz -o packages-<commit>.tar.gz <commit> packages
+#   git -C ../petri-host-sdk archive --format=tar.gz -o packages-<commit>.tar.gz <commit> packages
+# 上传到阿里云 /var/www/petri-kernel/（对外经 /updates/petri-kernel/ 且 basic auth 保护；KERNEL_FETCH_URL 指向该前缀）。
+
+inputs:
+  fetch-url:
+    description: 镜像基址（KERNEL_FETCH_URL）
+    required: true
+  fetch-auth:
+    description: 镜像 Basic Auth（KERNEL_FETCH_AUTH）
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Fetch and extract pinned packages
+      shell: bash
+      env:
+        KERNEL_FETCH_URL: ${{ inputs.fetch-url }}
+        KERNEL_FETCH_AUTH: ${{ inputs.fetch-auth }}
+      run: |
+        set -euo pipefail
+        test -n "$KERNEL_FETCH_URL"
+        test -n "$KERNEL_FETCH_AUTH"
+        kernel_commit=$(node -p "require('./kernel-repo.pin.json').commit")
+        host_commit=$(node -p "require('./host-sdk-repo.pin.json').commit")
+        mkdir -p ../petri-kernel ../petri-host-sdk
+        curl -fsSL -u "$KERNEL_FETCH_AUTH" "$KERNEL_FETCH_URL/packages-${kernel_commit}.tar.gz" -o /tmp/petri-kernel-packages.tar.gz
+        tar -xzf /tmp/petri-kernel-packages.tar.gz -C ../petri-kernel
+        test -d ../petri-kernel/packages/kernel
+        test -d ../petri-kernel/packages/std
+        curl -fsSL -u "$KERNEL_FETCH_AUTH" "$KERNEL_FETCH_URL/packages-${host_commit}.tar.gz" -o /tmp/petri-host-sdk-packages.tar.gz
+        tar -xzf /tmp/petri-host-sdk-packages.tar.gz -C ../petri-host-sdk
+        test -f ../petri-host-sdk/packages/host-sdk/package.json
+        test -f ../petri-host-sdk/packages/host-protocol/package.json
+        node -e "const fs=require('fs'),path=require('path');const write=(dir,commit)=>fs.writeFileSync(path.join(dir,'.provisioned-from-mirror.json'),JSON.stringify({schemaVersion:1,commit})+'\n');write('../petri-kernel',process.argv[1]);write('../petri-host-sdk',process.argv[2]);" "$kernel_commit" "$host_commit"
+        test -e host/packages/kernel/index.js
+        test -e host/packages/std/observability.js
+        test -e host/packages/host-sdk/index.js
+        test -e host/packages/host-protocol/index.js
+        echo "provisioned petri-kernel@${kernel_commit:0:7} + petri-host-sdk@${host_commit:0:7}"

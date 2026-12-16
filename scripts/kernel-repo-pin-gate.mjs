@@ -3,10 +3,13 @@
  * gate:kernel-repo — 校验 Petri 对本地独立仓 petri-kernel / petri-host-sdk 的 pin 与单源挂载。
  * 约束：不建远端、不发布；本地 Git 版本控制；host/packages 为包含 12 个包级符号链接的目录
  * （kernel 6 包 → ../petri-kernel/packages/<pkg>，host 6 包 → ../petri-host-sdk/packages/<pkg>）。
- * 校验项：两个 pin 文件 schema、两仓 HEAD == pin.commit 且工作区干净、包级符号链接指向正确、
+ * 校验项：两个 pin 文件 schema、两仓 HEAD == pin.commit 且工作区干净（本地 checkout）、包级符号链接指向正确、
  * 包版本与 pin 一致、protocol v1 schema / protocol freeze / host-sdk freeze SHA 一致。
- * 注：petri-host-sdk 为自包含仓，packages/ 下含 vendored 的 kernel 侧快照包（versions.json.vendoredPackages），
- * 这些包不参与 host pin 包集合与 host/packages 符号链接映射（kernel 侧仍由 petri-kernel pin 单源挂载）。
+ * 远端 CI / 构建环境没有本地 Git checkout 时，由供给步骤从阿里云受保护镜像解压 packages 并写入
+ * `<repoDir>/.provisioned-from-mirror.json`（commit 必须等于 pin.commit），此时跳过 git HEAD/干净校验。
+ * 注：petri-host-sdk 为自包含仓，packages/ 下含 vendored 的 kernel 侧快照包（versions.json.vendoredPackages，
+ * 镜像供给包缺 versions.json 时回退读 packages/vendor.lock.json groups），这些包不参与 host pin 包集合与
+ * host/packages 符号链接映射（kernel 侧仍由 petri-kernel pin 单源挂载）。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,6 +44,8 @@ const PINS = [
 
 const loaded = [];
 const expectedLinkTargets = new Map();
+const provisionedLabels = new Set();
+const PROVISION_MARKER = '.provisioned-from-mirror.json';
 
 for (const spec of PINS) {
   let pin = null;
@@ -57,13 +62,28 @@ for (const spec of PINS) {
     fail(`${spec.label} 目录不存在: ${pin.repo}`);
     continue;
   }
-  try {
-    const head = execFileSync('git', ['-C', repoDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-    if (head !== pin.commit) fail(`${spec.label} HEAD=${head} != pin.commit=${pin.commit}`);
-    const dirty = execFileSync('git', ['-C', repoDir, 'status', '--porcelain'], { encoding: 'utf8' }).trim();
-    if (dirty) fail(`${spec.label} 工作区不干净（存在未提交改动）`);
-  } catch (error) {
-    fail(`读取 ${spec.label} git 状态失败: ${error && error.message ? error.message : String(error)}`);
+  if (fs.existsSync(path.join(repoDir, '.git'))) {
+    try {
+      const head = execFileSync('git', ['-C', repoDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+      if (head !== pin.commit) fail(`${spec.label} HEAD=${head} != pin.commit=${pin.commit}`);
+      const dirty = execFileSync('git', ['-C', repoDir, 'status', '--porcelain'], { encoding: 'utf8' }).trim();
+      if (dirty) fail(`${spec.label} 工作区不干净（存在未提交改动）`);
+    } catch (error) {
+      fail(`读取 ${spec.label} git 状态失败: ${error && error.message ? error.message : String(error)}`);
+    }
+  } else {
+    try {
+      const marker = JSON.parse(fs.readFileSync(path.join(repoDir, PROVISION_MARKER), 'utf8'));
+      if (marker.schemaVersion !== 1 || typeof marker.commit !== 'string' || !marker.commit) {
+        fail(`${spec.label} 镜像供给标记 ${PROVISION_MARKER} schema 非法`);
+      } else if (marker.commit !== pin.commit) {
+        fail(`${spec.label} 镜像供给 marker.commit=${marker.commit} != pin.commit=${pin.commit}`);
+      } else {
+        provisionedLabels.add(spec.label);
+      }
+    } catch (error) {
+      fail(`${spec.label} 非 git checkout 且缺少合法镜像供给标记 ${PROVISION_MARKER}: ${error && error.message ? error.message : String(error)}`);
+    }
   }
   const vendoredVersions = new Map();
   try {
@@ -72,6 +92,19 @@ for (const spec of PINS) {
       const repoVersions = JSON.parse(fs.readFileSync(versionsPath, 'utf8'));
       for (const [name, version] of Object.entries(repoVersions.vendoredPackages && typeof repoVersions.vendoredPackages === 'object' ? repoVersions.vendoredPackages : {})) {
         vendoredVersions.set(name, version);
+      }
+    } else {
+      const lockPath = path.join(repoDir, 'packages', 'vendor.lock.json');
+      if (fs.existsSync(lockPath)) {
+        const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+        for (const rel of Object.keys(lock.groups && typeof lock.groups === 'object' ? lock.groups : {})) {
+          const dir = String(rel).split('/')[1];
+          if (!dir) continue;
+          const pj = path.join(repoDir, 'packages', dir, 'package.json');
+          if (!fs.existsSync(pj)) continue;
+          const j = JSON.parse(fs.readFileSync(pj, 'utf8'));
+          vendoredVersions.set(j.name, j.version);
+        }
       }
     }
   } catch (error) {
@@ -161,6 +194,6 @@ if (failures.length) {
   for (const f of failures) console.error('  - ' + f);
   process.exitCode = 1;
 } else {
-  const parts = loaded.map(({ spec, pin }) => `${spec.label} commit=${pin.commit.slice(0, 7)} · ${Object.keys(pin.packages).length} packages`);
+  const parts = loaded.map(({ spec, pin }) => `${spec.label} commit=${pin.commit.slice(0, 7)} · ${Object.keys(pin.packages).length} packages${provisionedLabels.has(spec.label) ? ' · mirror' : ''}`);
   console.log(`[kernel-repo-pin] PASS（${parts.join('；')} · host/packages -> ../petri-kernel + ../petri-host-sdk）`);
 }

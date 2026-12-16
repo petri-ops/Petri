@@ -60,6 +60,12 @@ jobs:
           npm ci
           npm --prefix frontend ci
 
+      - name: Provision sibling petri-kernel + petri-host-sdk packages (Aliyun release mirror)
+        uses: ./.github/actions/provision-kernel-packages
+        with:
+          fetch-url: ${{ secrets.KERNEL_FETCH_URL }}
+          fetch-auth: ${{ secrets.KERNEL_FETCH_AUTH }}
+
       - name: Build Windows x64 NSIS
         # W7-OUTBOX：同 macOS release——build 阶段禁止 electron-builder 自动上传
         #（无 GH_TOKEN 会红）；发布统一交给下面 gh release upload 步骤。

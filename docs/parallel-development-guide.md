@@ -16,11 +16,11 @@ Petri Desktop 采用**多进程 + 本地后端**架构，分为以下模块：
 | **本地后端** | Node.js (CJS) | `host/server/` | 本地 HTTP 服务：路由、MCP registry、agent runner、工具执行、存储、插件与任务编排 |
 | **共享业务库** | Node.js (CJS) | `host/shared-backend/` | 后端与脚本共用的领域服务与纯逻辑：Result Studio、执行器、循环控制器、AI 任务编排、G0 基线等 |
 | **宿主共享包** | TypeScript / JS | `host/shared-packages/` | `shared-copilot`、`shared-pack-assets`、`shared-telemetry` |
-| **通用内核与 Host SDK** | Node.js | `host/packages/` → `../petri-kernel/packages`（本地符号链接） | 独立本地仓 `../petri-kernel` 提供，pin 见 `kernel-repo.pin.json`，门禁 `gate:kernel-repo` |
+| **通用内核与 Host SDK** | Node.js | `host/packages/`（12 个包级符号链接）→ kernel 6 包 `../petri-kernel/packages`、host 6 包 `../petri-host-sdk/packages` | 两个独立本地仓提供，pin 见 `kernel-repo.pin.json` / `host-sdk-repo.pin.json`，门禁 `gate:kernel-repo`；远端 CI 由 `.github/actions/provision-kernel-packages` 按 pin 从阿里云受保护镜像供给 |
 
 说明：
 - 早期文档中的 `core/r-server/`、`core/py-server/`、`core/gateway/` 已收敛为单一本地后端 `host/server/`，不再存在独立 R/Python 服务与 Gateway 进程。
-- `core/` 已于 2026-12-16 整体改名为 `host/`（内核与 Host SDK 已迁出到 `../petri-kernel`）。
+- `core/` 已于 2026-12-16 整体改名为 `host/`（内核与 Host SDK 已迁出到 `../petri-kernel` 与 `../petri-host-sdk`）。
 
 ---
 
@@ -57,7 +57,8 @@ Petri Desktop 采用**多进程 + 本地后端**架构，分为以下模块：
              ▼
 ┌──────────────────────────────────────────┐
 │   host/packages/ → ../petri-kernel       │
-│   kernel / kernel-adapters / host-sdk …  │
+│                    + ../petri-host-sdk  │
+│   kernel 6 包 / host 6 包（包级链接）    │
 └──────────────────────────────────────────┘
 ```
 
@@ -102,7 +103,7 @@ Petri Desktop 采用**多进程 + 本地后端**架构，分为以下模块：
 | desktopBridge.ts | electron.d.ts | 🔴 高 | 类型漂移风险，同一 MR 合并 |
 | shared-backend index.js | host/server plugin-loader | 🔴 高 | Barrel 导出变更，同一 MR 合并 |
 | Result Studio 跨 3 层 | - | 🔴 高 | 涉及 shared-backend + host/server + frontend |
-| Petri 宿主 | ../petri-kernel | 🔴 高 | 内核变更需内核仓提交 + 主仓更新 pin 后联动验证 |
+| Petri 宿主 | ../petri-kernel / ../petri-host-sdk | 🔴 高 | 内核/Host SDK 变更需对应仓提交 + 主仓更新 pin 后联动验证 |
 
 ---
 
@@ -213,7 +214,7 @@ feature/shared-<功能名>
 | `host/server/mcp/registry.js` | `src/mcp-server.js` | 必须同步修改 |
 | `host/shared-backend/index.js` | host/server plugin-loader | 评估影响后决定 |
 | `host/shared-backend/*.js` | host/server 调用方 | 必须适配 |
-| `kernel-repo.pin.json` | `../petri-kernel` HEAD | 门禁 `gate:kernel-repo` 校验 |
+| `kernel-repo.pin.json` / `host-sdk-repo.pin.json` | `../petri-kernel` / `../petri-host-sdk` HEAD | 门禁 `gate:kernel-repo` 校验（远端供给模式校验镜像 marker commit） |
 
 ---
 

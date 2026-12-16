@@ -510,8 +510,15 @@ exports.default = async function afterPack(context) {
     }
     const srcCore = path.join(context.packager.projectDir, 'host');
     fs.cpSync(path.join(srcCore, 'shared-backend'), path.join(staging, 'host', 'shared-backend'), { recursive: true });
-    // host/packages 迁出后为指向 petri-kernel/packages 的符号链接：按真实路径复制，避免把外部链接带进 asar
-    fs.cpSync(fs.realpathSync(path.join(srcCore, 'packages')), path.join(staging, 'host', 'packages'), { recursive: true, dereference: true });
+    // host/packages 是目录，内含包级符号链接（kernel 6 包 → ../petri-kernel，host 6 包 → ../petri-host-sdk）：
+    // 逐包按 realpath 复制真实目录内容，避免把指向宿主机路径的外部链接带进 asar（cpSync 的 dereference 对子项链接不落地）。
+    const srcPackages = path.join(srcCore, 'packages');
+    const dstPackages = path.join(staging, 'host', 'packages');
+    fs.mkdirSync(dstPackages, { recursive: true });
+    for (const entry of fs.readdirSync(srcPackages, { withFileTypes: true })) {
+      const entryPath = path.join(srcPackages, entry.name);
+      fs.cpSync(fs.realpathSync(entryPath), path.join(dstPackages, entry.name), { recursive: true });
+    }
     // crawlfs 对悬空/指向 staging 外的符号链接会 lstat 失败——node_modules/.bin
     // 全是这类 shim（require 不消费），整目录移除。
     fs.rmSync(path.join(staging, 'node_modules', '.bin'), { recursive: true, force: true });

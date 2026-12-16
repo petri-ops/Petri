@@ -34,6 +34,12 @@ jobs:
           npm ci
           npm --prefix frontend ci
 
+      - name: Provision sibling petri-kernel + petri-host-sdk packages (Aliyun release mirror)
+        uses: ./.github/actions/provision-kernel-packages
+        with:
+          fetch-url: ${{ secrets.KERNEL_FETCH_URL }}
+          fetch-auth: ${{ secrets.KERNEL_FETCH_AUTH }}
+
       # W7-OUTBOX（2026-12-08）：`npm run check` 全量链仍含 RS 退役残留
       #（g0:result-studio 读已删的 routes/result-studio.js → ENOENT），
       # 与现行 CI 门禁集不一致。改跑与 ci.yml 同款、当日已实证绿的 18 静态门，
