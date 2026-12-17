@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 261,
+    "documentCount": 262,
     "lastUpdated": "2026-12-17",
-    "managedMarkdown": 236
+    "managedMarkdown": 237
   },
   "documents": [
     {
@@ -5706,6 +5706,28 @@
       "registeredAt": "2026-12-17",
       "notes": "用户发令；UI-699 会话行长列表实机（19 行 cv auto + rAF 滚动实测）与 UI-761 打包态实机（releaseNotes 前 3 条 + 回滚到 v0.0.6）两条翻 verified；结果库行组件自 UI-657 无页面挂载如实记录；flow 2/2、HK-01 4/4、closeout 全绿。",
       "lastVerifiedAt": "2026-12-17"
+    },
+    {
+      "id": "MAIN-REPO-EXTRACT-2026-12-17",
+      "path": "docs/main-repo-extract-plan-2026-12-17.md",
+      "kind": "work-package",
+      "status": "planned",
+      "canonical": true,
+      "truthDomain": "main-repo-extract",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "PLANNED",
+      "tags": [
+        "extract",
+        "pack-sdk",
+        "electron-kit",
+        "skill-sdk",
+        "executors",
+        "copilot-ui",
+        "work-package"
+      ],
+      "registeredAt": "2026-12-17",
+      "notes": "主仓可独立件全量抽离规划（planned，未开工）：E0–E6 单包串行——E1 petri-pack-kit（@petri/pack-sdk，含 shared-pack-assets）；E2 petri-shell-kit（@petri/electron-backend + @petri/electron-security）；E3 petri-skill-kit（@petri/skill-sdk，需 D-3 归属裁决）；E4 @petri/host-executors 并入 host-sdk 新包；E5 petri-copilot-ui（@petri/copilot-ui）；E6 全仓 pin/gate/打包/closeout 收口。目标 3 仓 13 包 → 7 仓 19 包；不发布/不建远端；mobile-gateway 与产品业务留守。G0 永久 maintained · G1 进行中（六序按令推进）。"
     }
   ],
   "lastUpdated": "2026-12-17"
