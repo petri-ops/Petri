@@ -155,53 +155,8 @@ app.use((req, res, next) => {
 // 进程级错误处理器已由文件顶部的 installProcessErrorHandlers() 统一注册
 // （含 L3-5 exit(1) 受控重启语义）；此处不重复注册。
 
-// A desktop server restart interrupts any in-process analysis still marked active.
-try {
-  const dbMod = require('./db');
-  const stalled = dbMod.listStalledAnalyses();
-  const stalledToolJobs = typeof dbMod.markStalledToolJobsRecovery === 'function'
-    ? dbMod.markStalledToolJobsRecovery()
-    : [];
-  if (stalled.length > 0) {
-    logger.info('[Recovery] Marking ' + stalled.length + ' stalled tasks as failed');
-    const errMsg = '服务重启时此任务被中断，请重新提交';
-    const finishedAt = new Date().toISOString();
-    for (const a of stalled) {
-      dbMod.updateAnalysis(a.id, { status: 'failed', error: errMsg, finishedAt });
-    }
-  }
-  if (stalledToolJobs.length > 0) {
-    logger.info('[Recovery] Preserved ' + stalledToolJobs.length + ' interrupted tool jobs as recovery_required');
-  }
-  // HLE-C5: Recover running LoopRuns from previous session
-  try {
-    const runningLoopRuns = dbMod.listRunningLoopRuns();
-    if (runningLoopRuns.length > 0) {
-      logger.info('[Recovery] Found ' + runningLoopRuns.length + ' running LoopRun(s) from previous session');
-      for (const run of runningLoopRuns) {
-        // Update status to 'failed' with recovery_required since we can't safely resume mid-session
-        // The LoopRun was interrupted by server restart — log it for manual review
-        logger.info('[Recovery] LoopRun ' + run.loopRunId + ' (project=' + run.projectId + ') marked as recovery_required');
-        try {
-          const statusJson = run.loopStatusJson ? JSON.parse(run.loopStatusJson) : {};
-          dbMod.updateLoopRunStatus(run.loopRunId, {
-            loopStatus: 'failed',
-            hash: run.loopStatusHash,
-            json: JSON.stringify({ ...statusJson, recovery_required: true, recovery_reason: 'server_restart_during_active_loop' }),
-            updatedAt: new Date().toISOString(),
-          });
-          logger.info('[Recovery] LoopRun ' + run.loopRunId + ' → failed (recovery_required=true)');
-        } catch (err) {
-          logger.error('[Recovery] Failed to update LoopRun ' + run.loopRunId + ':', err.message);
-        }
-      }
-    }
-  } catch (e) {
-    logger.error('[Recovery] LoopRun recovery failed:', e.message);
-  }
-} catch (e) {
-  logger.error('[Recovery] Failed:', e.message);
-}
+// 启动恢复（服务重启时标停 stalled analysis / tool_jobs / LoopRun）— H2 抽出至 boot/startup-recovery.js。
+require('./boot/startup-recovery').runStartupRecovery({ dbMod: require('./db'), logger });
 
 // A-009: single source of truth via env-coordinator.getBackendPort('r').
 // Behaviour-equivalent: previously this site hardcoded a fallback default
@@ -224,96 +179,11 @@ const { setupBootstrap } = require('./bootstrap');
 setupBootstrap(app, { db });
 
 // ============================================================
-// Backend exit lifecycle (E-017 + PR-006 closeout for petri-server side).
-//
-// petri-server is a long-running child process spawned by Electron's
-// backend-proc-manager. When the host sends SIGINT / SIGTERM / SIGHUP, or
-// Node fires beforeExit / exit, we must:
-//   1. close the better-sqlite3 connection (releases the WAL handle so the
-//      file can be checkpointed cleanly by the next process),
-//   2. flush in-flight writes (best-effort — better-sqlite3 is synchronous
-//      so any pending transaction has already committed),
-//   3. remove our own listeners so a second signal cannot re-enter the
-//      teardown path and recurse.
-//
-// This is deliberately scoped to petri-server only. Electron's main.js and the
-// backend-proc-manager have their own lifecycle hooks; we do not touch them.
+// Backend exit lifecycle（E-017 + PR-006）— HOST-REMAINING-REFACTOR H2 抽出至 boot/exit-lifecycle.js；
+// 调用位置保持原处（在 listen 之前注册信号/退出监听；httpServer 经 getter 延迟解析）。
 // ============================================================
-let backendExitLifecycleInstalled = false;
-function installBackendExitLifecycle({ db, log = logger.info, logWarn = logger.warn } = {}) {
-  if (backendExitLifecycleInstalled) return;
-  backendExitLifecycleInstalled = true;
-
-  const teardown = (signal) => {
-    const handler = () => {
-      try {
-        if (db && typeof db.close === 'function') {
-          try {
-            db.close();
-            log(`[lifecycle] db closed on ${signal}`);
-          } catch (e) {
-            logWarn(`[lifecycle] db.close failed on ${signal}: ${e && e.message ? e.message : e}`);
-          }
-        }
-      } finally {
-        // Remove this very listener so a re-entrant signal does not loop.
-        try {
-          process.removeListener(signal, handler);
-        } catch (e) {
-          logWarn(`[lifecycle] removeListener failed on ${signal}: ${e && e.message ? e.message : e}`);
-        }
-        // BLOCK-326 — 关库之后必须真正退出：HTTP server 仍监听会让 owned-backend
-        // supervisor 的 SIGTERM 停不掉进程（2026-11-01 🟡 实机抓真：dev 栈残留孤儿持续
-        // 持有 DB/端口）。server.close 等在途请求排空，2000ms 超时兜底强退。
-        try {
-          if (typeof httpServer !== 'undefined' && httpServer && typeof httpServer.close === 'function') {
-            httpServer.close(() => process.exit(0));
-          }
-        } catch (e) {
-          logWarn(`[lifecycle] server.close failed on ${signal}: ${e && e.message ? e.message : e}`);
-        }
-        setTimeout(() => process.exit(0), 2000).unref();
-      }
-    };
-    return handler;
-  };
-
-  for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
-    try {
-      const handler = teardown(signal);
-      process.on(signal, handler);
-    } catch (e) {
-      // Some signals are not listenable on every platform; ignore silently.
-      logWarn(`[lifecycle] cannot install ${signal}: ${e && e.message ? e.message : e}`);
-    }
-  }
-
-  // beforeExit / exit run synchronously after Node decides to leave. close
-  // the db if it is still open. Note: 'exit' cannot await, so we only do
-  // the synchronous db.close().
-  const beforeExitHandler = () => {
-    try {
-      if (db && typeof db.close === 'function') {
-        try { db.close(); } catch { /* 退出路径 best-effort 收尾：失败无处置意义（silent-catch 豁免留痕） */ }
-      }
-    } finally {
-      try { process.removeListener('beforeExit', beforeExitHandler); } catch { /* 退出路径 best-effort 收尾：失败无处置意义（silent-catch 豁免留痕） */ }
-    }
-  };
-  const exitHandler = () => {
-    try {
-      if (db && typeof db.close === 'function') {
-        try { db.close(); } catch { /* 退出路径 best-effort 收尾：失败无处置意义（silent-catch 豁免留痕） */ }
-      }
-    } finally {
-      try { process.removeListener('exit', exitHandler); } catch { /* 退出路径 best-effort 收尾：失败无处置意义（silent-catch 豁免留痕） */ }
-    }
-  };
-  process.on('beforeExit', beforeExitHandler);
-  process.on('exit', exitHandler);
-}
-
-installBackendExitLifecycle({ db });
+const { installBackendExitLifecycle } = require('./boot/exit-lifecycle');
+installBackendExitLifecycle({ db, getHttpServer: () => httpServer });
 
 // ============================================================
 // Retention sweeper (PR-001 closeout). Same scheduling shape as
@@ -380,28 +250,8 @@ try { require('./agent-runner'); } catch (e) { logger.warn('[p1-01] agent-runner
 
 // /api/ai/chat — moved to routes/ai-chat.js
 
-// ── Event-loop block monitor ───────────────────────────────────────────────
-// Detect when synchronous work stalls the single-threaded event loop. The timer
-// fires after the block clears and is unref'd so it never keeps the process alive.
-(function startEventLoopMonitor() {
-  const TICK_MS = 1000;
-  const BLOCK_THRESHOLD_MS = 2000; // report blocks longer than this
-  const perfProbe = require('./helpers/devtools/perf-probe');
-  perfProbe.enableProbe();
-  let last = Date.now();
-  const t = setInterval(() => {
-    const now = Date.now();
-    const lag = now - last - TICK_MS;
-    if (lag > 0) perfProbe.observeBlock(lag);
-    if (lag > BLOCK_THRESHOLD_MS) {
-      logger.warn(
-        `[event-loop] ⚠ blocked ~${lag}ms (recovered at ${new Date(now).toISOString()})`
-      );
-    }
-    last = now;
-  }, TICK_MS);
-  if (t.unref) t.unref();
-})();
+// ── Event-loop block monitor（H2 抽出至 boot/event-loop-monitor.js）──
+require('./boot/event-loop-monitor').startEventLoopMonitor({ logger });
 
 // BLOCK-457 P2 — listen 改为收编 bootstrap 已绑定的 handle（零竞窗：port-guard
 // 持有的 socket 直接移交 HTTP server，不经历「释放→重绑」窗口期）。

@@ -10,11 +10,31 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 254,
+    "documentCount": 255,
     "lastUpdated": "2026-12-17",
-    "managedMarkdown": 229
+    "managedMarkdown": 230
   },
   "documents": [
+    {
+      "id": "HOST-REMAINING-REFACTOR-2026-12-17",
+      "path": "docs/host-remaining-refactor-plan-2026-12-17.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "host-remaining-refactor",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "COMPLETED",
+      "tags": [
+        "host",
+        "refactor",
+        "boot",
+        "work-package"
+      ],
+      "registeredAt": "2026-12-17",
+      "lastVerifiedAt": "2026-12-17",
+      "notes": "主仓未抽层重构首包（completed）：server-main 非顺序敏感装配块抽出 boot/{exit-lifecycle,startup-recovery,event-loop-monitor}（469→319 行）+ 特征化测试 5；test:changed 177/closeout 31/31 全绿；B/C/D/E/F 另包。"
+    },
     {
       "id": "TRI-REPO-RESIDUAL-2026-12-17",
       "path": "docs/tri-repo-residual-plan-2026-12-17.md",

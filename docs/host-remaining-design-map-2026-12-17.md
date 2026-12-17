@@ -149,6 +149,8 @@ server.js（薄 bootstrap：先占端口，失败 exit 77 零 DB 副作用）
 | E. 壳层 IPC 桥代码生成 | `channels.js` 与 `preload.js` 双写（185 通道）由测试守护 | 待观察 | sandbox 约束下当前模式稳定；除非通道漂移再次发生（G6）再转生成器 |
 | F. 前端工作台拆分 | `frontend/src` 1028 文件 / 16.6 万行，`project-workspace` 已有 `.parts` 拆分 | 另行评估 | 受 UI 台账、观感零代签、既有尺寸门禁约束；不与后端重构混包 |
 
+> 2026-12-17 进展：候选 A 首 slices 已由 `HOST-REMAINING-REFACTOR-2026-12-17` 落地（`server-main.js` 469→319 行，抽 `host/server/boot/{exit-lifecycle,startup-recovery,event-loop-monitor}.js`）；B/C/D/E/F 仍为候选、未开工。
+
 ### 7.3 与三仓的分工提醒
 
 - 内核/Host SDK/runtime-kit 的行为改动只落其独立仓 + pin + `gate:kernel-repo`；主仓只保留薄 adapter/binder。

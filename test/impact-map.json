@@ -9539,6 +9539,31 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "host-remaining-refactor",
+      "note": "HOST-REMAINING-REFACTOR-2026-12-17：主仓未抽层重构首包——server-main 非顺序敏感装配块抽出 boot/*（exit-lifecycle/startup-recovery/event-loop-monitor）+ 特征化测试。",
+      "patterns": [
+        "docs/host-remaining-refactor-plan-2026-12-17.md",
+        "host/server/server-main.js",
+        "host/server/boot/**",
+        "test/server-boot-modules.test.mjs",
+        "acceptance/host-remaining-refactor-2026-12-17/**"
+      ],
+      "tests": [
+        "test/server-boot-modules.test.mjs",
+        "test/block328-early-loop-guard.test.mjs",
+        "test/harness-a5-external-supervisor.test.mjs",
+        "test/item98-dead-code-cleanup.test.mjs",
+        "test/block520-p1-observability.test.mjs",
+        "test/block520-p0-observability.test.mjs",
+        "test/upg-p1-01-harness-v2.test.mjs",
+        "test/post-h9-k4-architecture.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }
