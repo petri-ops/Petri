@@ -1,0 +1,15 @@
+date=2026-12-17T16:08:03Z
+HEAD=cd326e1151fcec5dffecf7d1cb24cafde68acaa9
+--- status ---
+?? acceptance/decisions-execution-2026-12-18/
+--- git tracked/untracked count ---
+1
+--- WIP list paths (C1) ---
+GONE tmp-block342-live
+GONE tmp-review
+GONE acceptance/cultural-watermark/live-minimal
+GONE petri-logo-concepts_assets
+GONE assets/pelican-from-petri.html
+--- docs:check ---
+[docs:check] PASS (266 registered documents)
+[audit-ledger] 76KB > 50KB 保留阈——npm run audit:compact 幂等自稳（closeout 首步已自动执行）。

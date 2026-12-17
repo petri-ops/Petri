@@ -160,3 +160,16 @@ A5 SEC-1 ──▶（依赖域名/证书 + owner）
 5. **E1/E2 G2 领域包组合 + Evidence Graph v1**（P2，进入需 owner 裁决）：Pack SDK 与 3 标杆包已铺，是 G2 自然下一步。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。
+
+---
+
+## 六、执行裁决附录（2026-12-18 · DECISIONS-EXECUTION-2026-12-18）
+
+本交接文档提出的全部裁决已一次性裁定，无需再确认；逐项结论与处置见 `docs/decisions-execution-plan-2026-12-18.md` §1（29 项）与 `docs/remaining-work-plan-2026-11-23.md`「2026-12-18 裁决台账」：
+
+- **执行**：A1 v0.0.7 本地发布候选冻结（`docs/releases/v0.0.7.md` 新增冻结段；不打 tag/不上传/不对外）；D3 旧蓝图二批清理（vision §10/§11 口径修订、G1 六序剩余 3 项并入 remaining-work-plan、pending-work-backlog 降级 reference、stage-34/RS 旧计划注记、charter 指针同步）。
+- **不做并销号（外部/条件项）**：SUS 投放、签名/公证、真机六格、SEC-1 公网证书、隧道/provider 补腿、7 仓远端/npm 发布、对外发布/tag/Release；按 knownLimits 如实登记。
+- **不做并销号（工程/产品遗留）**：18 项 WIP（清单现读已失效）、工具契约 2 条删除候选、工具按需加载、docs-touch 达标宣称、依赖升级、accessMode 维度、主路径 4 入口收敛、G2/G3/E 组阶段推进；维持现状或既有裁决，不重开。
+- **红线**：不伪造证据、不代签观感、不翻 `supported` 字段；日后外部条件到位或 owner 改判，按治理重新立项。
+
+G0 永久 maintained · G1 进行中（六序按令推进）。

@@ -9902,6 +9902,24 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "decisions-execution",
+      "note": "DECISIONS-EXECUTION-2026-12-18：29 项裁决落档 + v0.0.7 本地发布候选冻结 + 旧蓝图二批清理（纯文档零产品代码）。",
+      "patterns": [
+        "docs/decisions-execution-plan-2026-12-18.md",
+        "acceptance/decisions-execution-2026-12-18/**",
+        "test/decisions-execution.test.mjs",
+        "docs/releases/v0.0.7.md",
+        "docs/scientific-intelligence-os-vision.md"
+      ],
+      "tests": [
+        "test/decisions-execution.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

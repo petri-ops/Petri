@@ -15,6 +15,13 @@ phase: G1-in-progress (G0 permanent maintained)
 
 > **2026-12-07 指针更新**：2026-12-06 全项目只读审查后的修复与优化批次序（W1–W11），以 [`repair-roadmap-2026-12-07.md`](./repair-roadmap-2026-12-07.md)（registry `REPAIR-ROADMAP-2026-12-07`）为准；本文档继续承载 B 类等裁决、C 类外部条件与 G1 六序余项的登记，两文档 truthDomain 不同、不互为副本。
 
+> **2026-12-18 裁决台账（`DECISIONS-EXECUTION-2026-12-18`；基线 `cd326e115`）**：用户发令「逐项明确裁决、不再确认；排除外部条件项后全部执行推完」。完整裁决表见 `docs/decisions-execution-plan-2026-12-18.md` §1，落点如下：
+> - **G1 六序剩余 3 项并入本表**：①SUS 真人样本投放 → **裁决不做**（问卷留库、按 knownLimits 登记，日后启动须 owner 新发令）；②签名/公证 → **不做**（非硬门，证书未到位，限制见 `docs/releases/v0.0.7.md`）；③打包六格真机 + literal OS reboot → **不做**（已有 mac arm64 重建+smoke 68 步+双 drill、x64/Windows build-only CI smoke，真机格未覆盖如实登记）。序列 4 RS 资格已于 12-04 销号，不再作为 G1 出口。
+> - **外部项销号**：SEC-1 公网证书/域名（保持内部 CA、不操作云上）、PROTO-2（等 v1 反馈，维持 wait_feedback 不动）、UI-468/UI-650 隧道与真实 provider（保持 unavailable）、A4 7 仓远端/npm 发布（G-04 保持 private）、A2 对外发布（本轮禁止，v0.0.7 仅本地候选冻结）。
+> - **工程/产品遗留裁决**：C1 18 项 WIP 清单**已失效**（现读工作区干净，`acceptance/decisions-execution-2026-12-18/p0-baseline.txt` 实证所列路径全部 GONE，零处置）；工具契约 2 条删除候选**不删**；工具按需加载扩展**不做**；docs-touch <30% 维持观察、不虚构达标；17 个大版本依赖**不升级**；W10-02 accessMode 维度**不启用**；主路径 4 入口**维持现状**；G0 视觉诚实红**维持不补拍**。
+> - **阶段推进裁决**：E1 G2 领域包组合验收 / E2 Evidence Graph v1 **不做**（G1 外部出口未完成，不跳阶段）；G3–G6 维持 LATER/RESEARCH/north-star；F 组明确不做红线不重开。
+> - **C 类旧登记对应刷新**：D-01 已随 BLOCK-522 销号；D-03/D-05 外部条件未到位，维持登记但不催；C-26/C-27 judge 预算维持 deferred；D-04 i18n 不做；C-50 等场景；C-EXT-2 deferred。
+
 > **2026-12-17 现读刷新（`BLUEPRINT-CLEANUP-2026-12-17`；基线 `9a44a65d8`）**：
 > - **A 段仍为空**：无新实现项可自推；串行槽位空。
 > - **B 段已消费**：C-56 真实稿件/英文另批已执行（11-24）、UI-706/707/709/710 已按台账翻正（11-24）、C-32 已清偿（BLOCK-211）、G0 qualified 视觉证据已按 11-24 裁决收口（5PNG/4 唯一态诚实红维持不补拍）。**仍未裁**：C-50 跨机调度（维持不做登记）、D-04 i18n（不做）、C-26/C-27 judge 预算（不批）。

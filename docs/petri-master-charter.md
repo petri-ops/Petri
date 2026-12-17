@@ -31,7 +31,7 @@ acceptance:
 ```text
 长期方向与原则：scientific-intelligence-os-vision.md（长期方向宪章）
   ↓
-产品阶段：acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md（G0 永久 maintained · G1 六序按令推进；旧 v1-productization-roadmap.md 已归档）
+产品阶段：docs/remaining-work-plan-2026-11-23.md（G0 永久 maintained · G1 外部动作/发布就绪按 2026-12-18 裁决不做并登记；历史六序见 acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md；旧 v1-productization-roadmap.md 已归档）
   ↓
 当前工作：next-steps-roadmap.md（指针）+ remaining-work-plan-2026-11-23.md（剩余项登记）+ project-workspace-handoff.md（恢复点）
   ↓
