@@ -9719,6 +9719,25 @@
         "ui-audit"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "ui-observation-batch",
+      "note": "UI-OBSERVATION-BATCH-2026-12-17：16 条观感挂账集中实机预审（4 verified / 12 unavailable 保留）。",
+      "patterns": [
+        "docs/ui-observation-batch-plan-2026-12-17.md",
+        "acceptance/ui-observation-batch-2026-12-17/**",
+        ".agents/skills/petri-dev-infra/dev-verify/flows/ui-observation-batch.cjs",
+        "frontend/src/components/desktop/settings-redesign.css"
+      ],
+      "tests": [
+        "frontend/src/components/desktop/DesktopSettingsPanel/SettingsToolbar.test.tsx",
+        "frontend/src/styles/theme-token-contract.test.ts"
+      ],
+      "commands": [
+        "docs-check",
+        "ui-audit"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

@@ -1,0 +1,94 @@
+{
+  "name": "ui-observation-batch",
+  "platform": "darwin",
+  "startedAt": "2026-12-17T12:04:49.352Z",
+  "finishedAt": "2026-12-17T12:05:11.912Z",
+  "assertions": [
+    {
+      "name": "UI-738_evidence_pass",
+      "pass": true,
+      "detail": "pass :: pass: expected=0px actual=0px | pass: expected=0px | pass: {\"cursor\":\"ew-resize\",\"width\":7.998046875} | pass: screenshot=ui-738-settings.png"
+    },
+    {
+      "name": "UI-761_evidence_unavailable",
+      "pass": true,
+      "detail": "unavailable :: 关于/版本/检查更新在场；更新说明与回滚按钮需特定更新态"
+    },
+    {
+      "name": "UI-763_evidence_pass",
+      "pass": true,
+      "detail": "pass :: pass: {\"panel\":true,\"heading\":true,\"active\":true,\"candidates\":true,\"events\":true,\"recent\":true} | pass: active=true candidates=true | pass: events=true recent=true | pass: screenshot=ui-763-about-runtime.png"
+    },
+    {
+      "name": "UI-759_evidence_pass",
+      "pass": true,
+      "detail": "pass :: 面板与任务账本均在场（后端已恢复）"
+    },
+    {
+      "name": "UI-741_evidence_unavailable",
+      "pass": true,
+      "detail": "unavailable :: 勾选控件在场；热生效 PUT 未做（避免改写测试实例配置）"
+    },
+    {
+      "name": "UI-760_evidence_unavailable",
+      "pass": true,
+      "detail": "unavailable :: 联网页面与信任边界只读块在场（后端已恢复）；产物证据包需项目 provenance 态"
+    },
+    {
+      "name": "UI-758_evidence_unavailable",
+      "pass": true,
+      "detail": "unavailable :: 记忆面板可见；当前记忆数据未呈现 [projectId] 项目作用域前缀（未取证）"
+    },
+    {
+      "name": "UI-697_evidence_unavailable",
+      "pass": true,
+      "detail": "unavailable :: unavailable: 需 binary/无匹配 viewer 产物：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证 | pass: screenshot=ui-697-...-project.png"
+    },
+    {
+      "name": "UI-699_evidence_unavailable",
+      "pass": true,
+      "detail": "unavailable :: unavailable: 需会话列表行在场：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证 | unavailable: 需结果库行在场：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证 | pass: screenshot=ui-697-...-project.png"
+    },
+    {
+      "name": "UI-734_evidence_unavailable",
+      "pass": true,
+      "detail": "unavailable :: unavailable: 组件按悬浮态挂载：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证 | unavailable: 需浮卡挂载后读取伪元素计算样式：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证 | pass: screenshot=ui-697-...-project.png"
+    },
+    {
+      "name": "UI-740_evidence_unavailable",
+      "pass": true,
+      "detail": "unavailable :: pass: aria-label=展开更多工具 | unavailable: 需打开项目工作区工具菜单 | pass: screenshot=ui-697-...-project.png"
+    },
+    {
+      "name": "UI-742_evidence_unavailable",
+      "pass": true,
+      "detail": "unavailable :: unavailable: 需项目工作区右栏：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证 | unavailable: 需打开项目工作区工具菜单 | pass: screenshot=ui-697-...-project.png"
+    },
+    {
+      "name": "UI-757_evidence_unavailable",
+      "pass": true,
+      "detail": "unavailable :: unavailable: 需结果库空态：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证 | unavailable: 需分别触发 loading/error/recovery UI 态；不做故障注入 | pass: screenshot=ui-697-...-project.png"
+    },
+    {
+      "name": "UI-726_evidence_unavailable",
+      "pass": true,
+      "detail": "unavailable :: 纯诊断面，无 UI 路由与截图面"
+    },
+    {
+      "name": "UI-746_evidence_unavailable",
+      "pass": true,
+      "detail": "unavailable :: 正常态三按钮在场可见；最大化隐藏未在离屏态取证"
+    },
+    {
+      "name": "UI-747_evidence_pass",
+      "pass": true,
+      "detail": "pass :: pass: data-testid=ssh-project-panel | pass: {\"path\":\"/?project=demo_proj_workbench\",\"triggerText\":\"演示：产品宣传素材包\",\"showsProbe\":true,\"projectLoading\":false} | pass: screenshot=ui-747-projects-ssh.png | pass: screenshot=ui-747-welcome-preselect.png"
+    },
+    {
+      "name": "cdp_9223_evidence_collection_completed",
+      "pass": true,
+      "detail": "16/16 items recorded"
+    }
+  ],
+  "allPass": true
+}

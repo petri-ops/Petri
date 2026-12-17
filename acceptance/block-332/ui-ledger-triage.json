@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-17T01:46:35.560Z",
+  "generatedAt": "2026-12-17T12:00:30.001Z",
   "ledger": "docs/ui-productization-audit.md",
   "sections": 547,
   "uniqueIds": 538,
   "counts": {
-    "blocked": 18,
-    "live-missing": 19,
-    "verified": 494,
+    "verified": 498,
+    "live-missing": 16,
+    "blocked": 17,
     "closed": 16
   },
-  "debt": 37,
+  "debt": 33,
   "liveMissing": [
     {
       "id": "UI-761",
@@ -25,11 +25,6 @@
       "id": "UI-760",
       "deps": [],
       "title": "产物来源链/证据包与信任边界只读块（UPG-P1-05；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）"
-    },
-    {
-      "id": "UI-759",
-      "deps": [],
-      "title": "用量与成本面板任务级成本账本（UPG-P1-04；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）"
     },
     {
       "id": "UI-723",
@@ -77,11 +72,6 @@
       "title": "摘要浮卡左缘灰线清理（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
     },
     {
-      "id": "UI-738",
-      "deps": [],
-      "title": "设置页边框柔化 + 左右分区可拖拽调宽（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
-    },
-    {
       "id": "UI-740",
       "deps": [],
       "title": "右栏工具菜单分组（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
@@ -100,20 +90,9 @@
       "id": "UI-746",
       "deps": [],
       "title": "方向纠正——恢复自绘顶层栏红绿灯 + 最大化隐藏（2026-11-26 **in_progress**；渲染层 HMR 即时生效）"
-    },
-    {
-      "id": "UI-747",
-      "deps": [],
-      "title": "前端交互 Bug 修复与隐藏态轮询止血（item 99 / Wave 0C；2026-12-01 **in_progress**；代码+单测完成，观感待 owner 实机过目）"
     }
   ],
   "blocked": [
-    {
-      "id": "UI-763",
-      "deps": [],
-      "external": true,
-      "title": "运行时与自进化控制面（SELF-EVOLVE-RUNTIME S5；2026-12-17 **in_progress**；代码/单测/打包态演练渲染验证完成，观感待 owner 实"
-    },
     {
       "id": "UI-758",
       "deps": [],

@@ -1,0 +1,715 @@
+{
+  "kind": "ui-observation-batch-evidence",
+  "batch": "UI-OBSERVATION-BATCH-2026-12-17",
+  "platform": "darwin",
+  "cdpPort": 9223,
+  "evidenceDir": "acceptance/ui-observation-batch-2026-12-17",
+  "summary": {
+    "pass": 4,
+    "fail": 0,
+    "unavailable": 12
+  },
+  "items": [
+    {
+      "id": "UI-738",
+      "route": "/settings?section=about",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "backBtn computed borderTopWidth = 0px",
+          "actual": "0px",
+          "detail": "expected=0px actual=0px"
+        },
+        {
+          "status": "pass",
+          "name": "searchInput computed borderTopWidth = 0px",
+          "actual": "0px",
+          "detail": "expected=0px"
+        },
+        {
+          "status": "pass",
+          "name": "resize handle cursor=ew-resize 且命中宽度约 8px",
+          "actual": {
+            "cursor": "ew-resize",
+            "width": 7.998046875
+          },
+          "detail": "{\"cursor\":\"ew-resize\",\"width\":7.998046875}"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-738-settings.webp",
+          "detail": "screenshot=ui-738-settings.webp"
+        }
+      ],
+      "status": "pass",
+      "reason": "pass: expected=0px actual=0px | pass: expected=0px | pass: {\"cursor\":\"ew-resize\",\"width\":7.998046875} | pass: screenshot=ui-738-settings.webp",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-738-settings.webp",
+        "probe": {
+          "search": {
+            "borderTopWidth": "0px",
+            "background": "color(srgb 0.929176 0.942667 0.956157)"
+          },
+          "back": {
+            "borderTopWidth": "0px",
+            "background": "color(srgb 0.934118 0.946667 0.959216)"
+          },
+          "handle": {
+            "cursor": "ew-resize",
+            "width": 7.998046875
+          }
+        }
+      }
+    },
+    {
+      "id": "UI-761",
+      "route": "/settings?section=about",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "关于分区与当前版本号在场",
+          "actual": {
+            "about": true,
+            "hasVersion": true,
+            "updateCheck": true,
+            "releaseNotes": false,
+            "rollback": false
+          },
+          "detail": "about=true hasVersion=true"
+        },
+        {
+          "status": "pass",
+          "name": "检查更新入口在场",
+          "actual": true,
+          "detail": "text includes 检查更新"
+        },
+        {
+          "status": "unavailable",
+          "name": "releaseNotes 前三要点在场",
+          "actual": null,
+          "detail": "当前无 availableVersion/releaseNotes，无法实机观察"
+        },
+        {
+          "status": "unavailable",
+          "name": "已验证旧包回滚按钮在场",
+          "actual": null,
+          "detail": "当前无 rollbackVersion，无法实机观察"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-761-about.webp",
+          "detail": "screenshot=ui-761-about.webp"
+        }
+      ],
+      "status": "unavailable",
+      "reason": "关于/版本/检查更新在场；更新说明与回滚按钮需特定更新态",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-761-about.webp",
+        "probe": {
+          "about": true,
+          "hasVersion": true,
+          "updateCheck": true,
+          "releaseNotes": false,
+          "rollback": false
+        }
+      }
+    },
+    {
+      "id": "UI-763",
+      "route": "/settings?section=about",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "运行时控制面板在场",
+          "actual": {
+            "panel": true,
+            "heading": true,
+            "active": true,
+            "candidates": true,
+            "events": true,
+            "recent": true
+          },
+          "detail": "{\"panel\":true,\"heading\":true,\"active\":true,\"candidates\":true,\"events\":true,\"recent\":true}"
+        },
+        {
+          "status": "pass",
+          "name": "当前槽与候选槽区块在场",
+          "actual": true,
+          "detail": "active=true candidates=true"
+        },
+        {
+          "status": "pass",
+          "name": "进度事件与最近自进化区块在场",
+          "actual": true,
+          "detail": "events=true recent=true"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-763-about-runtime.webp",
+          "detail": "screenshot=ui-763-about-runtime.webp"
+        }
+      ],
+      "status": "pass",
+      "reason": "pass: {\"panel\":true,\"heading\":true,\"active\":true,\"candidates\":true,\"events\":true,\"recent\":true} | pass: active=true candidates=true | pass: events=true recent=true | pass: screenshot=ui-763-about-runtime.webp",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-763-about-runtime.webp",
+        "probe": {
+          "panel": true,
+          "heading": true,
+          "active": true,
+          "candidates": true,
+          "events": true,
+          "recent": true
+        }
+      }
+    },
+    {
+      "id": "UI-759",
+      "route": "/settings?section=usage",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "用量与成本面板在场",
+          "actual": true,
+          "detail": "text includes 用量与资源/模型用量与成本"
+        },
+        {
+          "status": "pass",
+          "name": "任务级成本账本在场",
+          "actual": "任务级成本账本（最近 6 个任务）b421011e · 32 次 · completed¥0.47521.8M tok · 部分估算a91ced97 · 1 次 · completed¥0.042036.8k tok51dd3665 · 1 次 · completed¥0.028033.8k tok81682537 · 1 次 · completed¥0.005831.4k tokf0b985fe",
+          "detail": "任务级成本账本（最近 6 个任务）b421011e · 32 次 · completed¥0.47521.8M tok · 部分估算a91ced97 · 1 次 · completed¥0.042036.8k tok51dd3665 · 1 次 · completed¥0.028033.8k tok81682537 · 1 次 · completed¥0.005831.4k tokf0b985fe"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-759-usage.webp",
+          "detail": "screenshot=ui-759-usage.webp"
+        }
+      ],
+      "status": "pass",
+      "reason": "面板与任务账本均在场（后端已恢复）",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-759-usage.webp",
+        "probe": {
+          "usagePanel": true,
+          "ledger": true,
+          "ledgerText": "任务级成本账本（最近 6 个任务）b421011e · 32 次 · completed¥0.47521.8M tok · 部分估算a91ced97 · 1 次 · completed¥0.042036.8k tok51dd3665 · 1 次 · completed¥0.028033.8k tok81682537 · 1 次 · completed¥0.005831.4k tokf0b985fe",
+          "backendFailure": false
+        }
+      }
+    },
+    {
+      "id": "UI-741",
+      "route": "/settings?section=network",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "联网授权面板与勾选控件在场",
+          "actual": {
+            "panel": true,
+            "toggle": true,
+            "checked": false,
+            "label": true,
+            "saveButton": true
+          },
+          "detail": "panel=true toggle=true checked=false"
+        },
+        {
+          "status": "pass",
+          "name": "勾选标签与保存按钮文案在场",
+          "actual": true,
+          "detail": "label=true saveButton=true"
+        },
+        {
+          "status": "unavailable",
+          "name": "勾选即 PUT {enabled} 的热生效回执",
+          "actual": null,
+          "detail": "需真实切换开关并持久化配置；本 flow 不改写测试实例设置"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-741-network.webp",
+          "detail": "screenshot=ui-741-network.webp"
+        }
+      ],
+      "status": "unavailable",
+      "reason": "勾选控件在场；热生效 PUT 未做（避免改写测试实例配置）",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-741-network.webp",
+        "probe": {
+          "panel": true,
+          "toggle": true,
+          "checked": false,
+          "label": true,
+          "saveButton": true
+        }
+      }
+    },
+    {
+      "id": "UI-760",
+      "route": "/settings?section=network",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "联网与代理页面在场",
+          "actual": true,
+          "detail": "data-testid=web-access-panel"
+        },
+        {
+          "status": "pass",
+          "name": "出网记录/凭据/权限边界只读块在场",
+          "actual": "出网记录、凭据与权限边界（本机只读）出网记录：5 条联网访问 · 4 条记忆/模型调用 （只记元信息，不落正文）2026-11-24 02:59:52 · web_search · three.js showcase award winning websites 2024 2025 · web_access_disabled2026-11-24 02:59:52 · web_search · Blender to glTF three.js workflow optimiza",
+          "detail": "出网记录、凭据与权限边界（本机只读）出网记录：5 条联网访问 · 4 条记忆/模型调用 （只记元信息，不落正文）2026-11-24 02:59:52 · web_search · three.js showcase award winning websites 2024 2025 · web_access_disabled2026-11-24 02:59:52 · web_search · Blender to glTF three.js workflow optimiza"
+        },
+        {
+          "status": "unavailable",
+          "name": "产物来源链/证据包区块在场",
+          "actual": null,
+          "detail": "需项目工作区已有产物与 provenance，当前 /projects 本地分析服务未就绪"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-760-network.webp",
+          "detail": "screenshot=ui-760-network.webp"
+        }
+      ],
+      "status": "unavailable",
+      "reason": "联网页面与信任边界只读块在场（后端已恢复）；产物证据包需项目 provenance 态",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-760-network.webp",
+        "probe": {
+          "webPanel": true,
+          "trustPanel": true,
+          "trustText": "出网记录、凭据与权限边界（本机只读）出网记录：5 条联网访问 · 4 条记忆/模型调用 （只记元信息，不落正文）2026-11-24 02:59:52 · web_search · three.js showcase award winning websites 2024 2025 · web_access_disabled2026-11-24 02:59:52 · web_search · Blender to glTF three.js workflow optimiza",
+          "backendFailure": false
+        }
+      }
+    },
+    {
+      "id": "UI-758",
+      "route": "/settings?section=decisions",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "治理审计折叠与记忆变更页签在场",
+          "actual": true,
+          "detail": "summary+audit-tab-memory"
+        },
+        {
+          "status": "pass",
+          "name": "记忆治理面板在场",
+          "actual": true,
+          "detail": "panel=true heading=true facts=true"
+        },
+        {
+          "status": "unavailable",
+          "name": "项目作用域摘要 [projectId] 前缀在场",
+          "actual": null,
+          "detail": "当前记忆数据无项目前缀"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-758-memory.webp",
+          "detail": "screenshot=ui-758-memory.webp"
+        }
+      ],
+      "status": "unavailable",
+      "reason": "记忆面板可见；当前记忆数据未呈现 [projectId] 项目作用域前缀（未取证）",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-758-memory.webp",
+        "probe": {
+          "fold": true,
+          "tab": true,
+          "panel": true,
+          "heading": true,
+          "facts": true,
+          "backendFailure": false,
+          "projectPrefix": false
+        }
+      }
+    },
+    {
+      "id": "UI-697",
+      "route": "/project/demo_proj_workbench/chat",
+      "criteria": [
+        {
+          "status": "unavailable",
+          "name": "viewer 降级原因 data-testid 在场",
+          "actual": null,
+          "detail": "需 binary/无匹配 viewer 产物：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-697-699-734-740-742-757-project.webp",
+          "detail": "screenshot=ui-697-...-project.webp"
+        }
+      ],
+      "status": "unavailable",
+      "reason": "unavailable: 需 binary/无匹配 viewer 产物：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证 | pass: screenshot=ui-697-...-project.webp",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-697-699-734-740-742-757-project.webp",
+        "probe": {
+          "path": "/project/demo_proj_workbench/chat",
+          "projectMissing": false,
+          "viewerFallback": false,
+          "convRows": 0,
+          "resultRows": 0,
+          "resultsEmpty": false,
+          "floatHandle": false,
+          "toolMenuButton": true,
+          "jobsText": true,
+          "resultsText": false
+        }
+      }
+    },
+    {
+      "id": "UI-699",
+      "route": "/project/demo_proj_workbench/chat",
+      "criteria": [
+        {
+          "status": "unavailable",
+          "name": "会话行 content-visibility 可测",
+          "actual": null,
+          "detail": "需会话列表行在场：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证"
+        },
+        {
+          "status": "unavailable",
+          "name": "结果库行 content-visibility 可测",
+          "actual": null,
+          "detail": "需结果库行在场：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-697-699-734-740-742-757-project.webp",
+          "detail": "screenshot=ui-697-...-project.webp"
+        }
+      ],
+      "status": "unavailable",
+      "reason": "unavailable: 需会话列表行在场：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证 | unavailable: 需结果库行在场：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证 | pass: screenshot=ui-697-...-project.webp",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-697-699-734-740-742-757-project.webp",
+        "probe": {
+          "path": "/project/demo_proj_workbench/chat",
+          "projectMissing": false,
+          "viewerFallback": false,
+          "convRows": 0,
+          "resultRows": 0,
+          "resultsEmpty": false,
+          "floatHandle": false,
+          "toolMenuButton": true,
+          "jobsText": true,
+          "resultsText": false
+        }
+      }
+    },
+    {
+      "id": "UI-734",
+      "route": "/project/demo_proj_workbench/chat",
+      "criteria": [
+        {
+          "status": "unavailable",
+          "name": "摘要浮卡拖拽把手在场",
+          "actual": null,
+          "detail": "组件按悬浮态挂载：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证"
+        },
+        {
+          "status": "unavailable",
+          "name": "把手常态 ::after 透明computed",
+          "actual": null,
+          "detail": "需浮卡挂载后读取伪元素计算样式：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-697-699-734-740-742-757-project.webp",
+          "detail": "screenshot=ui-697-...-project.webp"
+        }
+      ],
+      "status": "unavailable",
+      "reason": "unavailable: 组件按悬浮态挂载：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证 | unavailable: 需浮卡挂载后读取伪元素计算样式：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证 | pass: screenshot=ui-697-...-project.webp",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-697-699-734-740-742-757-project.webp",
+        "probe": {
+          "path": "/project/demo_proj_workbench/chat",
+          "projectMissing": false,
+          "viewerFallback": false,
+          "convRows": 0,
+          "resultRows": 0,
+          "resultsEmpty": false,
+          "floatHandle": false,
+          "toolMenuButton": true,
+          "jobsText": true,
+          "resultsText": false
+        }
+      }
+    },
+    {
+      "id": "UI-740",
+      "route": "/project/demo_proj_workbench/chat",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "工具菜单入口在场",
+          "actual": true,
+          "detail": "aria-label=展开更多工具"
+        },
+        {
+          "status": "unavailable",
+          "name": "四组工具菜单标题在场",
+          "actual": null,
+          "detail": "需打开项目工作区工具菜单"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-697-699-734-740-742-757-project.webp",
+          "detail": "screenshot=ui-697-...-project.webp"
+        }
+      ],
+      "status": "unavailable",
+      "reason": "pass: aria-label=展开更多工具 | unavailable: 需打开项目工作区工具菜单 | pass: screenshot=ui-697-...-project.webp",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-697-699-734-740-742-757-project.webp",
+        "probe": {
+          "path": "/project/demo_proj_workbench/chat",
+          "projectMissing": false,
+          "viewerFallback": false,
+          "convRows": 0,
+          "resultRows": 0,
+          "resultsEmpty": false,
+          "floatHandle": false,
+          "toolMenuButton": true,
+          "jobsText": true,
+          "resultsText": false
+        }
+      }
+    },
+    {
+      "id": "UI-742",
+      "route": "/project/demo_proj_workbench/chat",
+      "criteria": [
+        {
+          "status": "unavailable",
+          "name": "合并后指挥中心/结果面板在场",
+          "actual": null,
+          "detail": "需项目工作区右栏：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证"
+        },
+        {
+          "status": "unavailable",
+          "name": "菜单中 workflow/evidence 独立入口移除",
+          "actual": null,
+          "detail": "需打开项目工作区工具菜单"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-697-699-734-740-742-757-project.webp",
+          "detail": "screenshot=ui-697-...-project.webp"
+        }
+      ],
+      "status": "unavailable",
+      "reason": "unavailable: 需项目工作区右栏：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证 | unavailable: 需打开项目工作区工具菜单 | pass: screenshot=ui-697-...-project.webp",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-697-699-734-740-742-757-project.webp",
+        "probe": {
+          "path": "/project/demo_proj_workbench/chat",
+          "projectMissing": false,
+          "viewerFallback": false,
+          "convRows": 0,
+          "resultRows": 0,
+          "resultsEmpty": false,
+          "floatHandle": false,
+          "toolMenuButton": true,
+          "jobsText": true,
+          "resultsText": false
+        }
+      }
+    },
+    {
+      "id": "UI-757",
+      "route": "/project/demo_proj_workbench/chat",
+      "criteria": [
+        {
+          "status": "unavailable",
+          "name": "结果库空态文案在场",
+          "actual": null,
+          "detail": "需结果库空态：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证"
+        },
+        {
+          "status": "unavailable",
+          "name": "载/错/恢复态四件套逐屏视觉",
+          "actual": null,
+          "detail": "需分别触发 loading/error/recovery UI 态；不做故障注入"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-697-699-734-740-742-757-project.webp",
+          "detail": "screenshot=ui-697-...-project.webp"
+        }
+      ],
+      "status": "unavailable",
+      "reason": "unavailable: 需结果库空态：project=demo_proj_workbench 工作区可达，但当前数据态未呈现该 UI（项目无对应产物/悬浮态/空态），不可实机取证 | unavailable: 需分别触发 loading/error/recovery UI 态；不做故障注入 | pass: screenshot=ui-697-...-project.webp",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-697-699-734-740-742-757-project.webp",
+        "probe": {
+          "path": "/project/demo_proj_workbench/chat",
+          "projectMissing": false,
+          "viewerFallback": false,
+          "convRows": 0,
+          "resultRows": 0,
+          "resultsEmpty": false,
+          "floatHandle": false,
+          "toolMenuButton": true,
+          "jobsText": true,
+          "resultsText": false
+        }
+      }
+    },
+    {
+      "id": "UI-726",
+      "route": "n/a（console.error 诊断，无呈现面）",
+      "criteria": [
+        {
+          "status": "unavailable",
+          "name": "提交失败 reasonCode 呈现在 UI",
+          "actual": null,
+          "detail": "本条只加 console.error，源码无可见呈现面/可达 route"
+        },
+        {
+          "status": "unavailable",
+          "name": "实机截图在场",
+          "actual": null,
+          "detail": "screenshot_unavailable: diagnostics-only, no surface"
+        }
+      ],
+      "status": "unavailable",
+      "reason": "纯诊断面，无 UI 路由与截图面",
+      "evidence": {
+        "screenshot": null
+      }
+    },
+    {
+      "id": "UI-746",
+      "route": "/?test=1",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "正常态自绘红绿灯三按钮可见",
+          "actual": [
+            {
+              "label": "关闭窗口",
+              "present": true,
+              "visible": true
+            },
+            {
+              "label": "最小化窗口",
+              "present": true,
+              "visible": true
+            },
+            {
+              "label": "全屏",
+              "present": true,
+              "visible": true
+            }
+          ],
+          "detail": "[{\"label\":\"关闭窗口\",\"present\":true,\"visible\":true},{\"label\":\"最小化窗口\",\"present\":true,\"visible\":true},{\"label\":\"全屏\",\"present\":true,\"visible\":true}]"
+        },
+        {
+          "status": "unavailable",
+          "name": "最大化态三按钮隐藏",
+          "actual": null,
+          "detail": "离屏窗未切最大化；需 owner 对照两图终验"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-746-welcome-traffic.webp",
+          "detail": "screenshot=ui-746-welcome-traffic.webp"
+        }
+      ],
+      "status": "unavailable",
+      "reason": "正常态三按钮在场可见；最大化隐藏未在离屏态取证",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-746-welcome-traffic.webp",
+        "probe": {
+          "buttons": [
+            {
+              "label": "关闭窗口",
+              "present": true,
+              "visible": true
+            },
+            {
+              "label": "最小化窗口",
+              "present": true,
+              "visible": true
+            },
+            {
+              "label": "全屏",
+              "present": true,
+              "visible": true
+            }
+          ],
+          "allVisible": true
+        }
+      }
+    },
+    {
+      "id": "UI-747",
+      "route": "/projects?create=ssh + /?project=demo_proj_workbench",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "SSH 创建面板展开",
+          "actual": true,
+          "detail": "data-testid=ssh-project-panel"
+        },
+        {
+          "status": "pass",
+          "name": "新建任务预选项目上下文",
+          "actual": "演示：产品宣传素材包",
+          "detail": "{\"path\":\"/?project=demo_proj_workbench\",\"triggerText\":\"演示：产品宣传素材包\",\"showsProbe\":true,\"projectLoading\":false}"
+        },
+        {
+          "status": "pass",
+          "name": "SSH 路由截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-747-projects-ssh.webp",
+          "detail": "screenshot=ui-747-projects-ssh.webp"
+        },
+        {
+          "status": "pass",
+          "name": "预选路由截图在场",
+          "actual": "acceptance/ui-observation-batch-2026-12-17/ui-747-welcome-preselect.webp",
+          "detail": "screenshot=ui-747-welcome-preselect.webp"
+        }
+      ],
+      "status": "pass",
+      "reason": "pass: data-testid=ssh-project-panel | pass: {\"path\":\"/?project=demo_proj_workbench\",\"triggerText\":\"演示：产品宣传素材包\",\"showsProbe\":true,\"projectLoading\":false} | pass: screenshot=ui-747-projects-ssh.webp | pass: screenshot=ui-747-welcome-preselect.webp",
+      "evidence": {
+        "screenshot": "acceptance/ui-observation-batch-2026-12-17/ui-747-projects-ssh.webp",
+        "screenshotPreselect": "acceptance/ui-observation-batch-2026-12-17/ui-747-welcome-preselect.webp",
+        "probe": {
+          "ssh": {
+            "path": "/projects",
+            "panel": true,
+            "backendFailure": false
+          },
+          "preselect": {
+            "path": "/?project=demo_proj_workbench",
+            "triggerText": "演示：产品宣传素材包",
+            "showsProbe": true,
+            "projectLoading": false
+          }
+        }
+      }
+    }
+  ]
+}

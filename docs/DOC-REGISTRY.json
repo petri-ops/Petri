@@ -10,11 +10,31 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 258,
+    "documentCount": 259,
     "lastUpdated": "2026-12-17",
-    "managedMarkdown": 233
+    "managedMarkdown": 234
   },
   "documents": [
+    {
+      "id": "UI-OBSERVATION-BATCH-2026-12-17",
+      "path": "docs/ui-observation-batch-plan-2026-12-17.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "ui-observation-batch",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "COMPLETED",
+      "tags": [
+        "ui",
+        "observation",
+        "preference",
+        "work-package"
+      ],
+      "registeredAt": "2026-12-17",
+      "lastVerifiedAt": "2026-12-17",
+      "notes": "观感挂账集中预审（completed）：16 条中 4 条实机判据翻 verified（738/759/747/763），12 条缺标准/特定实机态保留并出一次性裁决材料；flow 17/17 断言。"
+    },
     {
       "id": "HOST-REFACTOR-F3-2026-12-17",
       "path": "docs/host-refactor-f3-plan-2026-12-17.md",

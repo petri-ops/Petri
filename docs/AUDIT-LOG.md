@@ -1,11 +1,11 @@
+最后更新：2026-12-17（✅ **UI-OBSERVATION-BATCH-2026-12-17 收口（观感挂账集中预审）**：16 条离屏实机判据 17/17；UI-738/759/747/763 翻 verified（含 CSS 特异性根因修复），其余 12 条缺标准/特定实机态保留并出一次性裁决材料；证据 `acceptance/ui-observation-batch-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+最后更新：2026-12-17（🔵 **UI-OBSERVATION-BATCH-2026-12-17 启动（active）**：用户发令「开工这次搞定」——deferred 10 + 近期 in_progress 6 集中实机预审，按偏好预审闭环逐条判据；无偏好标准不代签，保留状态并出裁决材料。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **HOST-REFACTOR-F3-2026-12-17 收口（主仓超预算大文件清零）**：13 文件全拆至 ≤700 行（宿主/壳层 8 + 前端 5），尺寸例外 15→0；test:changed Node 1120 + 前端 322/1053、closeout 31/31 全绿；证据 `acceptance/host-refactor-f3-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（🔵 **HOST-REFACTOR-F3-2026-12-17 启动（active）**：用户发令「好的 搞完宿主的优化」——主仓剩余超预算大文件（宿主/壳层 8 + 前端 5）拆至 700 预算内，行为零变化。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **HOST-REFACTOR-F2-2026-12-17 收口（页面壳拆分完成）**：`project-workspace.tsx` 1071→619 行（8 hook + 3 展示组件，行为零变化）；新增 11 测试文件 45 tests；test:changed 52/325、build、closeout 31/31 全绿；尺寸例外移除（16→15）；证据 `acceptance/host-refactor-f2-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（🔵 **HOST-REFACTOR-F2-2026-12-17 启动（active）**：用户发令「下一步：HOST-REFACTOR-F2（Jev 不可用，按候选首位兜底）」——project-workspace.tsx 1071 行页面壳继续拆 JSX/副作用簇，行为零变化。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **HOST-REFACTOR-BF-2026-12-17 收口（B–F 完成）**：B 去单体 / C 46 薄 shim 退场 / D helpers 收编+门禁 / E preload 生成 / F 工作台拆分；test:changed 全绿 + closeout 31/31；证据 `acceptance/host-refactor-bf-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（🔵 **HOST-REFACTOR-BF-2026-12-17 启动（active）**：用户发令「可以的 那你开整吧 按照计划逐个一次性推完」——B–F 逐项推进（去单体/shim 退场/helpers 去重/IPC 生成/前端工作台拆分）。G0 永久 maintained · G1 进行中（六序按令推进）。）
-最后更新：2026-12-17（✅ **HOST-REMAINING-REFACTOR-2026-12-17 收口（H1–H4 完成）**：主仓未抽层重构首包——`server-main.js` 抽 `boot/{exit-lifecycle,startup-recovery,event-loop-monitor}` 469→319 行 + 特征化测试 5；test:changed 177/closeout 31/31 全绿；证据 `acceptance/host-remaining-refactor-2026-12-17/`；B/C/D/E/F 另包。G0 永久 maintained · G1 进行中（六序按令推进）。）
-最后更新：2026-12-17（🔵 **HOST-REMAINING-REFACTOR-2026-12-17 启动（active）**：用户发令「好的 继续」——主仓未抽层重构首包：`server-main.js` 非顺序敏感装配块抽 `host/server/boot/*` + 特征化测试；行为零变化、门禁/closeout 收口。G0 永久 maintained · G1 进行中（六序按令推进）。）
 
 
 
@@ -78,6 +78,7 @@
 
 | 状态 | 日期 | 事项 | 处置边界 |
 | --- | --- | --- | --- | --- |
+| ✅ | 2026-12-17 | **UI-OBSERVATION-BATCH-2026-12-17 已收口（观感挂账集中预审）**：用户发令「开工这次搞定」——离屏 CDP 9223 flow 17/17 断言；4 条翻 verified、12 条保留并出一次性裁决材料，UI-738 根因已修。 | plan=docs/ui-observation-batch-plan-2026-12-17.md | UI-OBSERVATION-BATCH-2026-12-17 / COMPLETED |
 | ✅ | 2026-12-17 | **HOST-REFACTOR-F3-2026-12-17 已收口（主仓剩余超预算大文件拆分）**：用户发令「好的 搞完宿主的优化」——13 文件全拆至 ≤700 行；尺寸例外 15→0 清零；test:changed Node 1120 + 前端 322/1053、closeout 31/31 全绿，行为零变化。 | plan=docs/host-refactor-f3-plan-2026-12-17.md | HOST-REFACTOR-F3-2026-12-17 / COMPLETED |
 | ✅ | 2026-12-17 | **HOST-REFACTOR-F2-2026-12-17 已收口（project-workspace 页面壳继续拆分）**：`project-workspace.tsx` 1071→619 行（−452）——抽 8 个 hook 模块（项目数据/harness 索引/右栏事件/会话种子/URL 动作/结果打开/结果选择/copilot 上下文）+ 3 个展示组件（早退屏/横幅/关闭弹层）；新增 11 测试文件 45 tests；`test:changed` 52 文件 325 tests、`npm run build`、closeout 31/31 全绿；零新依赖；700 预算内移除尺寸例外（16→15）。 | plan=docs/host-refactor-f2-plan-2026-12-17.md | HOST-REFACTOR-F2-2026-12-17 / COMPLETED |
 | ✅ | 2026-12-17 | **HOST-REFACTOR-BF-2026-12-17 已收口（B–F 完成 · 主仓未抽层重构）**：用户发令「可以的 那你开整吧 按照计划逐个一次性推完」——B 去单体（registry 984→597、plugin-loader 906→679）；C 46 薄 shim 退场（113 文件 157 处 require 迁真源；24 binder 归类宿主 adapter）；D 重复 helper 收编（5→1/8→1）+ G6 门禁；E preload 单一来源生成（channels+template→preload，--check 入 prebuild）；F 工作台拆分（ToolActivityList 1029→309、project-workspace 抽关闭守卫 hook）；test:changed/closeout 31/31 全绿；证据 `acceptance/host-refactor-bf-2026-12-17/`。 | plan=docs/host-refactor-bf-plan-2026-12-17.md | HOST-REFACTOR-BF-2026-12-17 / COMPLETED |

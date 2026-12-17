@@ -100,7 +100,9 @@
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%238b98ad' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>");
   background-repeat: no-repeat;
   background-position: 11px center;
-  border: 1px solid var(--petri-border-input);
+  /* UI-738 根因修：模块 .searchInput 的 border:0（边框柔化）此前被本条 1px 覆盖；
+     按已登记偏好统一为无描边，焦点反馈继续走模块 :focus-visible box-shadow。 */
+  border: 0;
   border-radius: var(--petri-radius-md);
   outline: none;
   transition: background-color var(--petri-duration-fast) ease, border-color var(--petri-duration-fast) ease;
@@ -376,7 +378,7 @@
 [role='dialog'][aria-label='设置'] input[type='number'],
 [role='dialog'][aria-label='设置'] input[type='password'],
 [role='dialog'][aria-label='设置'] input[type='url'],
-[role='dialog'][aria-label='设置'] input[type='search'],
+[role='dialog'][aria-label='设置'] input[type='search']:not([data-testid='settings-search-input']),
 [role='dialog'][aria-label='设置'] select,
 [role='dialog'][aria-label='设置'] textarea {
   min-height: 34px;

@@ -14,3 +14,7 @@
 <!-- audit-log-compact.mjs 追加 @ 2026-12-17T10:35:39.996Z -->
 最后更新：2026-12-17（✅ **TRI-REPO-RESIDUAL-2026-12-17 收口（R0–R5 完成）**：三仓残余收尾——kernel `2ef8a0a`（0.3.0；51 tests）+ host-sdk `cd1e645`（已 push；34 tests）+ runtime-kit 打包态双 drill PASS；pin/gate/test:changed/closeout 全绿；证据 `acceptance/tri-repo-residual-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（🔵 **TRI-REPO-RESIDUAL-2026-12-17 启动（active · R0）**：用户发令「行 TRI-REPO-RESIDUAL-2026-12-17 R0-R5 一次性搞定」——D-K1/D-K2/D-K3/D-B8 默认推荐全批；三仓 check 基线冻结落 `acceptance/tri-repo-residual-2026-12-17/`；R1 kernel → R2 host-sdk → R3 runtime-kit+打包态 → R4 pin/门禁 → R5 收口。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-17T12:01:15.955Z -->
+最后更新：2026-12-17（✅ **HOST-REMAINING-REFACTOR-2026-12-17 收口（H1–H4 完成）**：主仓未抽层重构首包——`server-main.js` 抽 `boot/{exit-lifecycle,startup-recovery,event-loop-monitor}` 469→319 行 + 特征化测试 5；test:changed 177/closeout 31/31 全绿；证据 `acceptance/host-remaining-refactor-2026-12-17/`；B/C/D/E/F 另包。G0 永久 maintained · G1 进行中（六序按令推进）。）
+最后更新：2026-12-17（🔵 **HOST-REMAINING-REFACTOR-2026-12-17 启动（active）**：用户发令「好的 继续」——主仓未抽层重构首包：`server-main.js` 非顺序敏感装配块抽 `host/server/boot/*` + 特征化测试；行为零变化、门禁/closeout 收口。G0 永久 maintained · G1 进行中（六序按令推进）。）
