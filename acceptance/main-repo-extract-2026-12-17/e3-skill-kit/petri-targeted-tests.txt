@@ -1,0 +1,100 @@
+# E3 定向测试（skill 模块消费面 + 发现/偏好/运行时/配置漂移/平台冻结回归）
+## node --test <14 files>
+✔ A2-WAVE1 低风险目标文件 console 定向清零（仅留已登记残留） (1.418833ms)
+✔ A2-WAVE1 每个目标文件引入可解析的结构化 logger 单源并实际使用 (1.214542ms)
+✔ A2-WAVE1 绝对不动面计数原样保留（桥接链 / 第二波同文件 / 注释默认值） (0.355292ms)
+✔ A2-WAVE1 console ratchet 只减不增（无新增文件/新增调用） (91.777834ms)
+✔ agent registry pairs every model-visible definition with one handler and contract (2.416375ms)
+✔ registry validation rejects duplicate definitions and definition-handler drift (0.672917ms)
+✔ registry validation rejects invalid internal contract metadata (0.161ms)
+✔ risk tier allowlist cannot be extended by registry consumers (0.190375ms)
+✔ schema-first loading does not capture partial act helper exports (426.267083ms)
+✔ Provider definitions are fresh OpenAI function projections without internal metadata (4.531583ms)
+✔ retired learning handlers remain outside the Agent registry and dispatcher (2.15325ms)
+✔ BLOCK-99 G4 knowledge-console subset filters to the knowledge whitelist and leaves other contexts untouched (10.590958ms)
+✔ Anthropic schema conversion explicitly strips internal contract metadata (1.026292ms)
+✔ OpenAI-compatible outbound JSON contains Provider schema only (17.011042ms)
+✔ P2 完备性门禁 — 每个已定义工具都有六字段元数据（新工具缺元数据即红） (6.430583ms)
+✔ P2 完备性门禁 — 元数据表无未知工具名（改名/删工具不同步即红） (2.072958ms)
+✔ P2 一致性 — destructive ⇒ 串行；readOnly ⇒ 非破坏；spawn 族永不并行（P2-5 组合语义） (0.58925ms)
+✔ BLOCK-150 ④ — metadata.readOnly ⇒ 契约 sideEffect 无写面（跨表一致性） (0.276833ms)
+✔ P2 调度行为 — 并行组真并发、串行组保序、结果按原序重组 (162.903458ms)
+✔ 注册表自洽：每个键有族、每个族有键（不留空壳族或孤儿键） (0.83425ms)
+✔ 声明 ui=settings 的族必须有真实设置面承载（防"注册表说有面，其实没有"） (3.383083ms)
+✔ 每族写路径都能拒绝非法输入（4xx），而不是静默或冒 500 (5.428709ms)
+✔ 每族都有一条"会拒绝"的写路径：HTTP 或显式登记的非 HTTP 写面（不许空转） (0.232667ms)
+✔ 非 HTTP 写面的族：确实没有 HTTP 入口 + 写面有拒绝码 + IPC 通道已接线 (16.243666ms)
+✔ RUNTIME_POINTS 与注册表接点集合双向相等（report-guard 那类隐藏开关不得复发） (0.567791ms)
+✔ 接点 envKey 两处同源（注册表别名不能与代码实际读取的变量漂移） (0.662791ms)
+✔ BLOCK-201 — 设置全景导出/导入的族集合与注册表逐族相等（漏族/未注册族都红） (63.39575ms)
+✔ 导出信封：版本化 + 族齐 + 显式排除清单（不漏族也不假装全覆盖） (14.035875ms)
+✔ 导出=覆盖层：api-settings 里的名称再像凭据也不会被带出去（D-2） (4.182333ms)
+✔ 导入往返幂等：导出 → 导入 → 再导出，覆盖层逐字节等价 (22.017708ms)
+✔ 导入拒绝未知键且零写入（fail-closed，不静默丢） (2.395583ms)
+✔ 导入拒绝未知族 / 错版本 / 非 Petri 文件 (0.249708ms)
+✔ 导入拒绝非法值（数值越界/键位语法/未知决策接点） (0.183125ms)
+✔ 按区重置：只清覆盖层回落默认，清后导出为空覆盖 (4.782791ms)
+✔ 按区重置拒绝未知族与空清单（不猜意图） (0.304417ms)
+✔ env 遮蔽在导出里点名（导入后不生效的原因必须可见） (0.593125ms)
+✔ 设置分区清单冻结：13 个分区 id（搜索索引必须逐项覆盖） (1.535833ms)
+✔ 配置注册表冻结：21 族 / 124 键（BLOCK-210 data-retention；BLOCK-223 user-prefs 2 键；BLOCK-225 autoModel；BLOCK-226 quietHours；BLOCK-227 roleRevealSeen；BLOCK-228 crashNotice；BLOCK-247 web-search 8 键；BLOCK-249 subagent-profile tools 2 键；BLOCK-258 mcp-servers headers；BLOCK-264 C-37 model-access 2 键；item90 阶段二物理删除 point.result-studio.enabled 回落 124） (0.480166ms)
+✔ 导出/导入的族集合 == 注册表族集合（漏族/未注册族都算红） (44.891708ms)
+✔ 导出永不包含凭据字段（D-2 静态面：schema 与 transfer 源码都不出现 key 明文出口） (1.049667ms)
+✔ C-33 — 插件缺失不得报 available；缺插件也不算 installable (2.60775ms)
+✔ C-33 — 不传 hasPlugin 保持既有语义（默认视为可用，不制造假红） (0.257042ms)
+✔ C-33 — preflightAll 透传 hasPlugin，逐技能给出缺失插件 (0.232208ms)
+✔ item 94 — 纯内容领域包注册表：技能不依赖内置重插件，deseq2-differential-analysis 声明 Rscript 依赖 (0.874291ms)
+✔ L2-1 红转绿：11 个内置 Skill 逐件 callTool——非可执行 Skill 必须明确 isError:true + no_execution_backend（不得「成功但零执行」） (192.030875ms)
+✔ L2-1 SkillRuntime.hasExecutionBackend：空注入 false；workflowRuntime.run 或 registry.runTool 在场 true (1.044875ms)
+✔ L2-1 负测：skill 不存在仍 isError:true（原语义保留） (4.839292ms)
+✔ L2-2 红转绿：产品入口声明 capabilities.resources 且 listIdeMcpResources 可达（同一 registry 单源） (8.679709ms)
+✔ L2-4 红转绿：tool-defs/skill.js source.enum 由 SOURCE_PRIORITY 同源派生（含 pack） (9.144416ms)
+✔ L5-3 注释更正：branch-db 路径解析注释改为「曾两套入口/现已委托单源」时态（不再误导后续审计） (1.110125ms)
+✔ L5-4 销号：L-49「warn 计数入棘轮」= L0-6 quality:lint:ledger 交付（独立于 B-31 抑制域棘轮） (0.332959ms)
+✔ L5-1 负测：core-utils 之外不得定义 resolveCore/resolveCoreRoot（植入第五份 mirror 必红） (0.785292ms)
+✔ L5-1 附带修复：terminal snapshot command 不再丢子路径（mirror 丢参 bug） (0.12925ms)
+✔ L5-2 跨表锚：CONTRACTS ⊆ TOOL_METADATA（源码键扫描——registry 有 DB 侧效应不可整模块导入） (6.868167ms)
+✔ L5-2 文档定性统一：backlog 2c 行加第五轮复核注记（职责分离+跨表锚；四轮蓝图「合一」按 registry 现状为准） (2.000083ms)
+✔ L5-6 engines：三份 package.json node>=24 对齐（机械锚） (1.003458ms)
+✔ L5-6/L-85：@docusaurus/tsconfig 零声明零消费（退役核验） (5.2135ms)
+✔ L5-5 例外台账：超预算例外已全部清偿（0 项；HOST-REFACTOR-F3 后） (0.682166ms)
+✔ item 94 退役钉①：/api/do/coaching/* 全部返回 404 (575.777ms)
+✔ item 94 退役钉②：029 迁移后 5 张 do_* 表与 append-only 触发器不存在（含先插行再升级） (37.500417ms)
+✔ item 94 退役钉③：core/ 与 frontend/src/ 无 PILOT_DOMAINS 与已拆除旁路残留，citation-verify 仍在 (88.299167ms)
+✔ item 94 闭环：零内核改动纯内容包（petri-pack-chem）装/发现/引导/贡献/卸全绿 (7.892458ms)
+✔ process.platform 分支冻结门（BLOCK-104 P4） (121.370334ms)
+✔ 发现桥检测：目录副本被报 not_a_symlink（索引 100644 漏检盲区） (4.807417ms)
+✔ 发现桥检测：真 symlink 放行，坏目标与错指向被报 (4.624083ms)
+✔ 当前仓库 .claude/.codebuddy 发现桥全部为真 symlink（无目录副本） (4.354167ms)
+✔ 工具契约 2.0：核心工具 100% 标记与全量完整性 (6.197958ms)
+✔ 统一调用协议、结构化错误与外部 MCP/skill/pack 兼容 (2.821833ms)
+✔ 调用审计与回放计划 (1.436208ms)
+✔ UPG-P1-03 Golden 契约证据门禁 (0.276667ms)
+✔ 标杆领域包内容与协议（3 包） (654.570583ms)
+✔ 装包即得能力（贡献投影 / 提示注入 / 技能发现） (5.115291ms)
+✔ UPG-P2-02 Golden 标杆证据门禁 (0.239667ms)
+ℹ tests 80
+ℹ suites 8
+ℹ pass 80
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1327.316375
+
+## node --test test/skill-kit-pin-gate.test.mjs
+✔ skill-kit-repo.pin.json 与 host/packages/skill-sdk 包级符号链接一致 (1.001709ms)
+✔ gate:skill-kit 脚本通过 (105.715459ms)
+✔ Petri 侧 adapter 为薄壳（零实现副本），宿主注入面由 skill-kit-config 集中提供 (2.4365ms)
+✔ 宿主注入生效：内置技能发现 / PETRI_USER_DATA_DIR 口径 / 偏好落点与形状表单源 (15.482042ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.831
+
+## npm run skills:check
+== 产品 Skill 校验: PASS（14 个内置 Skill：5 skill.json + 9 SKILL.md + 7 个领域包 Skill）==

@@ -106,7 +106,7 @@ const WRITE_ROUTES = {
  */
 const NON_HTTP_WRITE_FAMILIES = {
   'skills-prefs': {
-    surface: 'host/shared-backend/skill-prefs.js',
+    surface: 'host/packages/skill-sdk/src/prefs.js', // MAIN-REPO-EXTRACT E3：写面真源迁至 ../petri-skill-kit
     must: ['invalid_skill_id', 'skill_id_required'],
     // 通道字面量的唯一注册表是 src/ipc/channels.js，main.js 通过常量接线（不重复字面量）
     channelFile: 'src/ipc/channels.js',

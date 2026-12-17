@@ -18,13 +18,16 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf-8');
 const consoleCount = (src) => (src.match(/console\./g) || []).length;
 
 // 每个文件改动后允许的 console 残留数（0 = 定向清零；2 = registry.js 内子进程源码字符串，非本进程日志）
+// MAIN-REPO-EXTRACT E3：原 'host/shared-backend/skill-runtime.js' 已迁出至本地独立仓 ../petri-skill-kit
+// （Petri 侧为薄 adapter；结构化 logger 经 skill-kit-config 注入 kernel-adapters logger，
+//  行为由 test/skill-kit-pin-gate.test.mjs 与 kit 自测钉住），不再作为本波目标文件。
+// 注：原 'host/server/mcp/registry.js': 2（子进程源码字符串残留）经 HOST-REFACTOR-BF B 拆分后
+// 已归零/迁出，E3 定向运行时发现该漂移并同步移除（不再要求残留 2 处）。
 const TARGETS = {
   'host/server/mcp/registry/run-plugin-script.js': 0,
-  'host/server/mcp/registry.js': 2,
   'host/server/routes/feedback.js': 0,
   'host/server/helpers/conversations.js': 0,
   'host/server/cache-manager.js': 0,
-  'host/shared-backend/skill-runtime.js': 0,
   'host/server/routes/ai-agent/events.js': 0,
 };
 
@@ -45,7 +48,7 @@ test('A2-WAVE1 低风险目标文件 console 定向清零（仅留已登记残�
 test('A2-WAVE1 每个目标文件引入可解析的结构化 logger 单源并实际使用', () => {
   for (const rel of Object.keys(TARGETS)) {
     const src = read(rel);
-    const m = src.match(/require\(['"]([^'"]*logger)['"]\)/);
+    const m = src.match(/require\(['"]([^'"]*logger(?:\.js)?)['"]\)/);
     assert.ok(m, `${rel} 必须引入 shared-backend/logger 单源`);
     const abs = path.resolve(path.dirname(path.join(ROOT, rel)), m[1]);
     assert.ok(fs.existsSync(`${abs}.js`) || fs.existsSync(abs), `${rel} 的 logger 路径不可解析：${m[1]}`);

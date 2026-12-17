@@ -27,7 +27,8 @@ const BASELINE = new Set([
   'scripts/block101-startup-timeline-live.cjs',
   // BLOCK-176 W7 CP-21/22 — 技能依赖 preflight 面的 win32 差异（where/which、npm.cmd、
   // 平台门控展示字段）：探测原语属 OS 语义本身，收敛到 platform-compat 无收益，登记留痕。
-  'host/shared-backend/skill-preflight.js',
+  // MAIN-REPO-EXTRACT E3：真源迁至本地独立仓 ../petri-skill-kit（host/packages/skill-sdk 为符号链接，
+  // 本扫描不跟随符号链接目录）；Petri 侧 skill-preflight.js 为薄 adapter，不再含平台分支。
   'host/server/agent-tools/skill-tools.js',
   'host/server/routes/projection-data.js',
   'scripts/block176-w7-live.mjs',

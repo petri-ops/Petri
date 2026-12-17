@@ -1,0 +1,19 @@
+[verify-versions] PASS（1 package · freeze sha 961f933d06ed…；local-only/private）
+[kit-boundary] PASS（9 src files；零 electron/express/宿主字面量；exports 显式）
+✔ skill-sdk 源码零 electron/express/宿主字面量，require 仅内建或相对路径 (4.567917ms)
+✔ 入口导出面完整（index / registry / prefs / runtime / schema / preflight / sdk） (9.911291ms)
+✔ 注入面：内置技能发现 + manifest 校验 + 过滤停用 (5.417916ms)
+✔ 导入/卸载：installSkillFromDir → discover 可见 → uninstallImportedSkill 清理 (3.532125ms)
+✔ 偏好治理：停用/启用落盘 + 审计留痕 + 脏记录诊断丢弃 (2.928667ms)
+✔ 运行时：注入 workflowRuntime 走通 execute；logger 由注入提供 (2.181958ms)
+✔ preflight：依赖三态（可用 / 缺依赖 / 平台不适用） (0.134917ms)
+✔ pack skills：readInstalledPacks 注入后 loadPackSkills 可见 (1.899917ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118.298542
+[minimal-host] e2e PASS（configure → discover → install → prefs disable/enable → execute → uninstall）

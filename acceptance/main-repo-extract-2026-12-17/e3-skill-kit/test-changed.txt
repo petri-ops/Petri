@@ -1,0 +1,9 @@
+# test:changed（E3 改动面）
+[test:changed] changed=17 nodeTests=67 frontendTests=33 syntax=8
+  test test/a2-console-wave1.test.mjs
+ℹ tests 434
+ℹ pass 432
+ℹ fail 0
+ℹ skipped 2
+[docs:check] PASS (262 registered documents)
+[ui-audit] 同步检查通过；Git 历史已有 684 个带实现证据的 UI 问题编号

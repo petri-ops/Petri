@@ -9815,11 +9815,23 @@
         "src/ipc/_ipc-trust.js",
         "src/ipc/_ipc-trace.js",
         "host/server/port-guard.js",
-        "host/shared-backend/ready-signal.js"
+        "host/shared-backend/ready-signal.js",
+        "skill-kit-repo.pin.json",
+        "scripts/skill-kit-pin-gate.mjs",
+        "host/packages/skill-sdk",
+        "host/packages/skill-sdk/**",
+        "host/shared-backend/skill-kit-config.js",
+        "host/shared-backend/skill-registry.js",
+        "host/shared-backend/skill-prefs.js",
+        "host/shared-backend/skill-runtime.js",
+        "host/shared-backend/skill-schema.js",
+        "host/shared-backend/skill-preflight.js",
+        "host/shared-backend/skills-sdk.js"
       ],
       "tests": [
         "test/pack-kit-pin-gate.test.mjs",
-        "test/shell-kit-pin-gate.test.mjs"
+        "test/shell-kit-pin-gate.test.mjs",
+        "test/skill-kit-pin-gate.test.mjs"
       ],
       "commands": [
         "docs-check"

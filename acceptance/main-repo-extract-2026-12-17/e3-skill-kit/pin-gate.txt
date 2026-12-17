@@ -1,0 +1,16 @@
+# pin gates（2026-12-17 E3 收尾）
+## node scripts/skill-kit-pin-gate.mjs
+[skill-kit-pin] PASS（@petri/skill-sdk@0.1.0 commit=ef52271 · src 冻结面 sha=961f933d06ed… · host/packages/skill-sdk -> ../petri-skill-kit）
+exit=0
+## node scripts/shell-kit-pin-gate.mjs
+[shell-kit-pin] PASS（@petri/electron-backend@0.1.0 + @petri/electron-security@0.1.0 commit=fbfd979 · src 冻结面 sha=9575f096443a… · host/packages/electron-* -> ../petri-shell-kit）
+exit=0
+## node scripts/kernel-repo-pin-gate.mjs
+[kernel-repo-pin] PASS（kernel commit=2ef8a0a · 6 packages；host-sdk commit=cd1e645 · 6 packages；runtime-kit commit=9069521 · 1 packages · host/packages -> ../petri-kernel + ../petri-host-sdk + ../petri-runtime-kit）
+exit=0
+## node scripts/pack-kit-pin-gate.mjs
+[pack-kit-pin] PASS（@petri/pack-sdk@0.1.0 commit=d860f09 · src 冻结面 sha=4caf0c3f85e9… · host/packages/pack-sdk -> ../petri-pack-kit）
+exit=0
+## node scripts/runtime-kit-pin-gate.mjs
+[runtime-kit-pin] PASS（@petri/runtime-kit@0.1.1 commit=9069521 · src 冻结面 sha=f428b63fc0a8… · host/packages/runtime-kit -> ../petri-runtime-kit）
+exit=0

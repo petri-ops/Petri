@@ -2,7 +2,7 @@
 
 - **工作包**：`MAIN-REPO-EXTRACT-2026-12-17`（BLOCK 形态 · 多阶段串行 · 跨仓）
 - **用户发令**：2026-12-17「能独立的都独立 设计好合理 做好计划准备开证」→ 2026-12-17「行！ 冲」（D-1～D-6 默认推荐全批，开工）
-- **状态**：`active`（E2 完成，进入 E3 Skill Kit）
+- **状态**：`active`（E3 完成，进入 E4 Executors）
 - **truthDomain**：`main-repo-extract`
 - **前置已完成**：`KERNEL-REPO-EXTRACT-2026-12-15`、`RUNTIME-KIT-EXTRACT-2026-12-17`、`TRI-REPO-RESIDUAL-2026-12-17`、`HOST-REFACTOR-F3-2026-12-17`（主仓重构收口，尺寸例外清零）
 - **依据**：`docs/host-remaining-design-map-2026-12-17.md`（主仓四层实测与候选评估）、`docs/architecture/petri-architecture-overview-2026-12-17.md`、`docs/product-upgrade-plan-2026-12-14.md`（P2 Pack SDK / 领域包）
@@ -146,3 +146,4 @@ E0–E6 全部绿、证据齐备、canonical 回写完成后才可标 `completed
 - 2026-12-17：**E0 启动**（用户发令「行！ 冲」批准 D-1～D-6 默认推荐）；占串行槽位，冻结主仓与三仓基线，进入 E1 Pack Kit。
 - 2026-12-17：**E1 完成**——`../petri-pack-kit`（`@petri/pack-sdk@0.1.0`，commit `d860f09`，tag `v0.1.0`）迁出 pack-sdk/pack-registry/pack-semver/plugin-sdk/plugin-lifecycle-audit + shared-pack-assets；pin `pack-kit-repo.pin.json` + `gate:pack-kit` + 符号链接 + extraResources；kit check（11 tests + minimal-host e2e）与 Petri 定向 43/43 全绿；证据 `acceptance/main-repo-extract-2026-12-17/e1-pack-kit/`。
 - 2026-12-17：**E2 完成**——`../petri-shell-kit`（`@petri/electron-backend@0.1.0` + `@petri/electron-security@0.1.0`，commit `fbfd979`，tag `v0.1.0`）迁出 backend-ownership/supervisor/backend-proc-manager/backend-ports/port-guard/ready-signal + csp-config/external-url-policy/subframe-navigation/ipc-trust/ipc-trace/security-hardening；pin `shell-kit-repo.pin.json` + `gate:shell-kit` + 符号链接（16）+ extraResources；kit check（15 tests + minimal-host e2e）与 Petri 定向 112/112 + 门禁测试 4/4、`test:changed` 613+198 全绿；证据 `acceptance/main-repo-extract-2026-12-17/e2-shell-kit/`。
+- 2026-12-17：**E3 完成**——`../petri-skill-kit`（`@petri/skill-sdk@0.1.0`，commit `ef52271`，tag `v0.1.0`）迁出 skill-schema/skill-registry/skill-runtime/skills-sdk/skill-prefs/skill-preflight；注入面 `configure({ builtInSkillsDir, resolveInstalledSkillsDir, readInstalledPacks, resolveUserStateDir, prefsSchema, logger })` 集中由 `host/shared-backend/skill-kit-config.js` 提供；pin `skill-kit-repo.pin.json` + `gate:skill-kit` + 符号链接（17）+ extraResources；kit check（8 tests + minimal-host e2e）与 Petri 定向 80/80 + 门禁测试 4/4、`test:changed` 434 全绿、`skills:check` PASS；证据 `acceptance/main-repo-extract-2026-12-17/e3-skill-kit/`。

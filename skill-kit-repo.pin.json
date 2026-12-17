@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill-kit-repo-pin",
+  "repo": "../petri-skill-kit",
+  "commit": "ef52271fd666a2390a4bc513d0137d96672d288b",
+  "tag": "v0.1.0",
+  "packagesDir": "host/packages",
+  "packages": {
+    "@petri/skill-sdk": "0.1.0"
+  },
+  "skillSdkFreezeSha256": "961f933d06edd6255ed654a088ced8e78a9c6f55b5ede95acfc93f3d4aa8043d",
+  "tags": [
+    "v0.1.0",
+    "skill-sdk@0.1.0"
+  ]
+}
