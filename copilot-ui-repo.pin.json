@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "kind": "copilot-ui-repo-pin",
+  "repo": "../petri-copilot-ui",
+  "commit": "8184f446b3230e72d030e065b383749d2d52230d",
+  "tag": "v0.1.0",
+  "packagesDir": "host/packages",
+  "packages": {
+    "@petri/copilot-ui": "0.1.0"
+  },
+  "copilotUiFreezeSha256": "8f9e498b904e6438ff4a6377df372a00f72b80a496ec6af520dd7b2fd03891c5",
+  "tags": [
+    "v0.1.0",
+    "copilot-ui@0.1.0"
+  ]
+}

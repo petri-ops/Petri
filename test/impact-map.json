@@ -4401,9 +4401,6 @@
         "host/server/agent-tools/tool-defs/session.js",
         "host/shared-backend/executors/py-pool.js",
         "host/shared-backend/pack-registry.js",
-        "host/shared-packages/shared-copilot/actionBus.ts",
-        "host/shared-packages/shared-copilot/actions.ts",
-        "host/shared-packages/shared-copilot/chat-file-references.ts",
         "host/server/routes/projection-data.js",
         "src/ipc/pack.js",
         "src/ipc/file-dialog.js",
@@ -4431,7 +4428,10 @@
         "test/helpers/artifact-actors-pack-fixture.mjs",
         "test/helpers/artifact-actors-fixture-auto.mjs",
         "test/fixtures/demo-assets.json",
-        "test/fixtures/artifact-profile-actors.json"
+        "test/fixtures/artifact-profile-actors.json",
+        "host/packages/copilot-ui/src/actionBus.ts",
+        "host/packages/copilot-ui/src/actions.ts",
+        "host/packages/copilot-ui/src/chat-file-references.ts"
       ],
       "tests": [
         "frontend/src/lib/office-file-preview.test.ts",
@@ -9831,13 +9831,23 @@
         "host/packages/host-executors/**",
         "host-sdk-repo.pin.json",
         "host/shared-backend/executors/**",
-        "test/host-executors-adapter.test.mjs"
+        "test/host-executors-adapter.test.mjs",
+        "copilot-ui-repo.pin.json",
+        "scripts/copilot-ui-pin-gate.mjs",
+        "host/packages/copilot-ui",
+        "host/packages/copilot-ui/**",
+        "host/shared-packages/shared-copilot/**",
+        "frontend/src/App.tsx",
+        "frontend/src/components/copilot/copilotMarkdown.tsx",
+        "frontend/src/lib/chat-file-references.ts",
+        "test/copilot-ui-pin-gate.test.mjs"
       ],
       "tests": [
         "test/pack-kit-pin-gate.test.mjs",
         "test/shell-kit-pin-gate.test.mjs",
         "test/skill-kit-pin-gate.test.mjs",
-        "test/host-executors-adapter.test.mjs"
+        "test/host-executors-adapter.test.mjs",
+        "test/copilot-ui-pin-gate.test.mjs"
       ],
       "commands": [
         "docs-check"

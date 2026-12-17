@@ -257,9 +257,9 @@
     "types::frontend/src/lib/scene3d.ts::Scene3DRenderSettings",
     "types::frontend/src/themes/ThemeProvider.tsx::AccentId",
     "types::frontend/src/types/branch.types.ts::Message",
-    "types::host/shared-packages/shared-copilot/chat-file-references.ts::ResolveRequest",
-    "types::host/shared-packages/shared-copilot/chat-file-references.ts::ResolvedArtifact",
-    "types::host/shared-packages/shared-copilot/chat-file-references.ts::ResolvedWorkspaceFile"
+    "types::host/packages/copilot-ui/src/chat-file-references.ts::ResolveRequest",
+    "types::host/packages/copilot-ui/src/chat-file-references.ts::ResolvedArtifact",
+    "types::host/packages/copilot-ui/src/chat-file-references.ts::ResolvedWorkspaceFile"
   ],
   "growAllowances": [
     {

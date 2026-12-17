@@ -1,0 +1,18 @@
+[verify-versions] PASS（1 package · freeze sha 8f9e498b904e…；local-only/private）
+[kit-boundary] PASS（7 src files；零宿主/node 导入；仅 react peer；exports 显式）
+✔ error.ts errMsg：Error / string / 带 message 对象 / 其他 (32.915833ms)
+✔ actions.ts shortDescription：四类 action 文案 (1.792125ms)
+✔ api-inject.ts configureApi：可重复配置不抛错 (1.443542ms)
+✔ chat-file-references.ts classifyLink：外链/内链/危险协议分类 (3.64625ms)
+✔ chat-file-references.ts resolveFileReferences：注入 fetcher 解析缓存与重置 (0.380375ms)
+✔ copilot-ui 源码仅允许 react peer 导入与相对导入，零宿主/node 字面量 (3.629875ms)
+✔ copilot-ui package.json exports 7 个子路径显式、无通配、仅 react peer (0.354167ms)
+✔ copilot-ui versions.json 与 src 冻结面一致（package/private/CHANGELOG） (0.17975ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.140334

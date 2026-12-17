@@ -7350,3 +7350,9 @@ owner y9.4 状态截图（/tmp/owner-titlebar-y9.4-residual.webp，268×58）。
 > - **来源**：kernel-repo 完整迁出 S2——`core/packages` 改为指向同级 `petri-kernel/packages` 的本地符号链接（单源挂载，pin 见 `kernel-repo.pin.json`，门禁 `gate:kernel-repo`）；3 个 Petri 共享包（shared-copilot/shared-pack-assets/shared-telemetry）移至 `core/shared-packages/`。
 > - **改动**：`frontend/src/App.tsx`、`frontend/src/components/copilot/copilotMarkdown.tsx`、`frontend/src/lib/chat-file-references.ts` 仅更新 shared-copilot import 路径；零 UI/样式/文案/行为变化。
 > - **验证**：`npx tsc --noEmit -p frontend/tsconfig.json` PASS；相关前端测试通过；无可见面变化，不做观感代签。G0 永久 maintained · G1 进行中（六序按令推进）。
+
+> **UI-767 MAIN-REPO-EXTRACT E5——Copilot UI 共享包迁出至独立仓 ../petri-copilot-ui（2026-12-17；in_progress；纯路径迁移，零视觉/交互变化）**
+>
+> - **来源**：MAIN-REPO-EXTRACT-2026-12-17 E5（用户发令「能独立的都独立 设计好合理 做好计划准备开证」→「行！冲」批准 D-1～D-6 默认推荐）：`host/shared-packages/shared-copilot` 7 个 TS/TSX 源码文件迁至本地独立仓 `../petri-copilot-ui`（`@petri/copilot-ui@0.1.0`，pin `copilot-ui-repo.pin.json`，门禁 `gate:copilot-ui`，`host/packages/copilot-ui` 符号链接）。
+> - **改动**：`frontend/src/App.tsx`、`frontend/src/components/copilot/copilotMarkdown.tsx`、`frontend/src/lib/chat-file-references.ts` 仅更新 import 路径至 `host/packages/copilot-ui/src/*`；`frontend/vite.config.ts` 注释同步；零 UI/样式/文案/行为变化。
+> - **验证**：`npx tsc --noEmit`（frontend）PASS；前端定向 9 文件 54 tests 全绿；`gate:copilot-ui` / `quality:knip:check` / `quality:types` PASS。无可见面变化，不做观感代签。G0 永久 maintained · G1 进行中（六序按令推进）。

@@ -1,0 +1,11 @@
+# test:changed（E5 改动面）
+[test:changed] changed=16 nodeTests=46 frontendTests=21 syntax=1
+ℹ tests 358
+ℹ pass 358
+ℹ fail 0
+ℹ skipped 0
+[2m Test Files [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m Test Files [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m Test Files [22m [1m[32m466 passed[39m[22m[90m (466)[39m
+[docs:check] PASS (262 registered documents)
+[ui-audit] 同步检查通过；Git 历史已有 684 个带实现证据的 UI 问题编号

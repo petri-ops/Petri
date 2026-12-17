@@ -35,9 +35,11 @@ test('收尾2：core 三层结构与 packages 9 个子包 README 齐全', () => 
   assert.ok(coreReadme.includes('host/packages/'));
   assert.ok(coreReadme.includes('host/server/'));
   assert.ok(coreReadme.includes('host/shared-backend/'));
-  const packages = ['kernel','kernel-adapters','kernel-cli','kernel-sdk-ts','shared-config','shared-copilot','shared-pack-assets','shared-telemetry','std'];
-  assert.equal(packages.length, 9);
-  const shared = new Set(['shared-copilot', 'shared-pack-assets', 'shared-telemetry']);
+  // MAIN-REPO-EXTRACT E5：shared-copilot 已抽离至独立仓 ../petri-copilot-ui（host/packages/copilot-ui 符号链接）；
+  // 余下 8 个主仓包（host/packages 6 内核/host + 2 共享包）。
+  const packages = ['kernel','kernel-adapters','kernel-cli','kernel-sdk-ts','shared-config','shared-pack-assets','shared-telemetry','std'];
+  assert.equal(packages.length, 8);
+  const shared = new Set(['shared-pack-assets', 'shared-telemetry']);
   for (const name of packages) {
     const rel = shared.has(name) ? `host/shared-packages/${name}/README.md` : `host/packages/${name}/README.md`;
     assert.ok(exists(rel), `缺 ${rel}`);

@@ -1,7 +1,7 @@
 /**
  * Petri Desktop — chat file reference resolution (platform glue)
  *
- * Wires the platform-agnostic `resolveFileReferences` (in shared-copilot)
+ * Wires the platform-agnostic `resolveFileReferences` (in @petri/copilot-ui)
  * to petri-server's `POST /api/harness/file-references/resolve` endpoint and
  * re-exports the pure classify / extract helpers so application code can
  * import everything from a single entry point.
@@ -20,18 +20,18 @@ export {
   type ResolveRequest,
   type ResolveResponse,
   type FileReferenceFetcher,
-} from '../../../host/shared-packages/shared-copilot/chat-file-references';
+} from '../../../host/packages/copilot-ui/src/chat-file-references';
 
 // FileReferenceClickDetail is owned by the shared markdown renderer; re-export
 // it here so platform code can import everything from a single entry point.
-export { type FileReferenceClickDetail } from '../../../host/shared-packages/shared-copilot/copilotMarkdown';
+export { type FileReferenceClickDetail } from '../../../host/packages/copilot-ui/src/copilotMarkdown';
 
 import { getPlatformApiPrefix, getToken } from './authClient';
 import {
   setFileReferenceFetcher,
   type FileReferenceFetcher,
   type ResolveResponse,
-} from '../../../host/shared-packages/shared-copilot/chat-file-references';
+} from '../../../host/packages/copilot-ui/src/chat-file-references';
 
 const fetcher: FileReferenceFetcher = async (body) => {
   const token = getToken();

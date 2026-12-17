@@ -1,0 +1,13 @@
+[copilot-ui-pin] PASS（@petri/copilot-ui@0.1.0 commit=8184f44 · src 冻结面 sha=8f9e498b904e… · host/packages/copilot-ui -> ../petri-copilot-ui）
+✔ copilot-ui-repo.pin.json 与 host/packages/copilot-ui 包级符号链接一致 (1.134125ms)
+✔ gate:copilot-ui 脚本通过 (102.542667ms)
+✔ shared-copilot 已退场：旧目录不存在，三个前端消费点指向 host/packages/copilot-ui/src (0.665375ms)
+✔ prebuild/closeout 已接入 gate:copilot-ui；exports 7 子路径在 kit 真源可解析 (0.569958ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.19625
