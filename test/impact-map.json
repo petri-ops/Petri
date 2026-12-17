@@ -9391,6 +9391,37 @@
       "classifiesScripts": true
     },
     {
+      "id": "runtime-kit-extract",
+      "note": "RUNTIME-KIT-EXTRACT：运行时热更新/自进化引擎抽库（@petri/runtime-kit 独立仓 + host/runtime-kit 符号链接 + pin/gate + 宿主 adapter shim + 第二宿主样例）。",
+      "patterns": [
+        "scripts/runtime-kit-pin-gate.mjs",
+        "runtime-kit-repo.pin.json",
+        "host/runtime-kit",
+        "host/runtime-kit/**",
+        "src/main/runtime-kit-loader.js",
+        "test/runtime-kit-pin-gate.test.mjs",
+        "docs/runtime-kit-extract-plan-2026-12-17.md",
+        "docs/runtime-kit-host-contract-adr-2026-12-17.md",
+        "acceptance/runtime-kit-extract-2026-12-17/**"
+      ],
+      "tests": [
+        "test/runtime-kit-pin-gate.test.mjs",
+        "test/runtime-slots.test.mjs",
+        "test/runtime-slot-controller.test.mjs",
+        "test/runtime-dual-port.test.mjs",
+        "test/runtime-self-evolve.test.mjs",
+        "test/runtime-feed.test.mjs",
+        "test/runtime-trust.test.mjs",
+        "test/runtime-snapshot.test.mjs",
+        "test/runtime-detach.test.mjs",
+        "test/runtime-backend-bridge.test.mjs",
+        "test/runtime-build-slot.test.mjs",
+        "test/runtime-migration-lint.test.mjs"
+      ],
+      "commands": ["docs-check"],
+      "classifiesScripts": true
+    },
+    {
       "id": "local-import-samples",
       "note": "本地导入样例（用户放置在 resources/model3d/samples 的 GLB/OBJ/STL，用于手动试导入）；非源码，不选测试。",
       "patterns": [

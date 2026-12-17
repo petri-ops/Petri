@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import * as detach from '../src/main/runtime-detach.js';
+import detach from '../src/main/runtime-detach.js';
 
 test('runtime-state 写入/读取往返；损坏文件返回 null', () => {
   const storeRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-detach-'));

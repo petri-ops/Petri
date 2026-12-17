@@ -1,0 +1,37 @@
+  ✅ 专项门禁 npm run quality:secret（1.4s）
+  ✅ 专项门禁 npm run quality:arch（0.3s）
+  ✅ 专项门禁 npm run quality:frontend-deps（0.3s）
+  ✅ 专项门禁 npm run quality:ts-syntax（1.2s）
+  ✅ 专项门禁 npm run quality:lint（3.1s）
+  ✅ 专项门禁 npm run quality:lint:ledger（2.8s）
+  ✅ 专项门禁 npm run quality:types（2.0s）
+  ✅ 专项门禁 npm run quality:knip:check（4.1s）
+  ✅ 专项门禁 npm run gate:post-h9-contracts（1.7s）
+  ✅ 专项门禁 npm run gate:asset-weight（0.7s）
+
+== 报告级门禁（非阻塞，不改变退出码）==
+  ✅ npm run skills:check — OK
+  ✅ npm run next:prompt:report — OK
+  ⚠️  npm run quality:perf — 红（exit 2，0 条）
+  ⚠️  npm run quality:ear — 红（exit 1，0 条）
+  ✅ npm run quality:surface — OK
+  ✅ npm run deps:outdated — OK
+  ✅ npm run assets:report — OK
+
+CLOSEOUT: PASS — 门禁全绿。
+提醒：门禁通过 ≠ 收口完成。canonical 回写（work package/roadmap/handoff/AUDIT-LOG/ui-audit 台账）
+与 docs:reconcile 仍需按治理纪律完成；收口笔录使用「G0 永久 maintained · G1 进行中（六序按令推进）」一次。
+(node:12057) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+> petri-desktop@0.0.7 closeout
+> node .agents/skills/petri-dev-infra/scripts/closeout-gates.mjs --gate gate:lock-integrity --gate gate:user-assets --gate gate:version-parity --gate gate:kernel-boundaries --gate gate:kernel-repo --gate gate:runtime-kit --gate gate:silent-catch --gate gate:desktop-bridge --gate gate:checkjs --gate gate:console --gate gate:arch-bridge --gate gate:helpers-placement --gate gate:code-size --gate gate:arch-cycles --gate gate:css-modules --gate gate:tracked-consistency --gate quality:secret --gate quality:arch --gate quality:frontend-deps --gate quality:ts-syntax --gate quality:lint --gate quality:lint:ledger --gate quality:types --gate quality:knip:check --gate gate:post-h9-contracts --gate gate:asset-weight --report skills:check --report next:prompt:report --report quality:perf --report quality:ear --report quality:surface --report deps:outdated --report assets:report
+
+== 收口门禁聚合（31 项，fail-fast）==
+
+[1/31] AUDIT-LOG 自稳（audit:compact）
+[audit-compact] already compact——无淘汰行，文件未改动。
+→ PASS（0.1s）
+
+[2/31] 工作区卫生（hygiene:check）
+== 工作区卫生检查 ==

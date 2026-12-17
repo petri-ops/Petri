@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import * as bridgeMod from '../src/main/runtime-backend-bridge.js';
+import bridgeMod from '../src/main/runtime-backend-bridge.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PACKAGE_DIRS = [
   'kernel',

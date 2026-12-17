@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import * as snap from '../src/main/runtime-snapshot.js';
+import snap from '../src/main/runtime-snapshot.js';
 const SQLITE_HEADER = 'SQLite format 3\u0000';
 
 function writeFakeSqlite(file, payload) {

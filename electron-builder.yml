@@ -144,6 +144,15 @@ extraResources:
       - "!**/.DS_Store"
       - "!**/*.map"
       - "!**/package-lock.json"
+  # RUNTIME-KIT-EXTRACT K3：运行时热更新/自进化引擎源码真源在本地独立仓 ../petri-runtime-kit；
+  # 打包复制到 Resources/host/runtime-kit（主进程 runtime-kit-loader 打包态从此加载，不随活动槽）。
+  - from: ../petri-runtime-kit
+    to: host/runtime-kit
+    filter:
+      - "src/**/*"
+      - "package.json"
+      - "!**/.DS_Store"
+      - "!**/*.map"
   # RUNTIME-HOTSWAP P7 打包真机演练前置修复：host/server/helpers/devtools/code-graph.js
   # 顶层 require('typescript')（devDependency，不随 electron-builder 生产依赖进包），
   # 缺包时 ai-legacy / ai-agent 路由注册失败 → /api/health readiness=false → 打包态

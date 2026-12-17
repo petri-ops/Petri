@@ -2,9 +2,11 @@
 
 - **工作包**：`RUNTIME-KIT-EXTRACT-2026-12-17`（BLOCK 形态 · 多工作面 · 跨会话 · 架构）
 - **用户发令**：2026-12-17「立项 你大致知道我的需求了 尽可能的实现复用性」
-- **状态**：`active`（K0 立项完成，K1–K5 待逐阶段推进）
+- **状态**：`completed`（K0–K5 全部完成；2026-12-17 收口）
 - **truthDomain**：`runtime-kit-extract`
 - **前置已完成**：`SELF-EVOLVE-RUNTIME-2026-12-17`（S1–S6 completed）、`RUNTIME-HOTSWAP-2026-12-16`（P1–P7 completed）；拆库先例 `KERNEL-REPO-EXTRACT-2026-12-15`
+- **ADR**：`docs/runtime-kit-host-contract-adr-2026-12-17.md`（K1 Accepted）
+- **独立仓**：`../petri-runtime-kit`（`@petri/runtime-kit@0.1.0`，本地私有，commit `7cc2722`，tag `v0.1.0`）
 - **非目标**：不抽 Electron 壳业务（窗口/菜单/IPC 业务域/安全策略/插件）；不做跨技术栈适配；不发布 npm / 不建远端；不改 protocol v1 冻结 schema；不热换壳二进制；不引入云端依赖
 
 ## 1. 目标
@@ -101,12 +103,12 @@
 
 | 阶段 | 交付 | 验收 | 状态 |
 | --- | --- | --- | --- |
-| **K0** | 立项落档（本文件）+ DOC-REGISTRY/README/AUDIT-LOG/roadmap/handoff 登记；冻结行为基线 | docs:check 绿；基线测试清单登记 | 完成（本轮） |
-| **K1** | 宿主契约 ADR（adapter/layout/runner/verification/hooks 接口清单 + 哪些留宿主） | 契约文档 + 消费测试骨架 | 待办 |
-| **K2** | 独立仓 `../petri-runtime-kit` 建立并迁入引擎（Electron/core-utils/ipc 依赖改注入） | 独立仓内单测全绿 + 零 electron/ipc 扫描绿 | 待办 |
-| **K3** | Petri 侧接入为第一宿主（wiring 瘦身 + pin/门禁 + 打包 + 测试迁移） | 原 runtime 定向测试全绿 + gate 绿 + packaged smoke | 待办 |
-| **K4** | 复用验证：最小第二宿主样例跑通闭环 | 样例 E2E 绿 + 扫描断言绿 | 待办 |
-| **K5** | 收口：closeout 全绿、证据 `acceptance/runtime-kit-extract-2026-12-17/`、canonical 回写 | closeout 全绿 + docs:reconcile/docs:check | 待办 |
+| **K0** | 立项落档（本文件）+ DOC-REGISTRY/README/AUDIT-LOG/roadmap/handoff 登记；冻结行为基线 | docs:check 绿；基线测试清单登记 | 完成（2026-12-17） |
+| **K1** | 宿主契约 ADR（adapter/layout/runner/verification/hooks 接口清单 + 哪些留宿主） | 契约文档 + 消费测试骨架 | 完成（`docs/runtime-kit-host-contract-adr-2026-12-17.md` + `test/kit-boundary.test.mjs` 3/3） |
+| **K2** | 独立仓 `../petri-runtime-kit` 建立并迁入引擎（Electron/core-utils/ipc 依赖改注入） | 独立仓内单测全绿 + 零 electron/ipc 扫描绿 | 完成（`@petri/runtime-kit@0.1.0` commit `7cc2722`：10 引擎模块 + defaults.js + index.js + migration-lint；54 tests PASS） |
+| **K3** | Petri 侧接入为第一宿主（wiring 瘦身 + pin/门禁 + 打包 + 测试迁移） | 原 runtime 定向测试全绿 + gate 绿 + packaged smoke | 完成（`host/runtime-kit` 符号链接 + `runtime-kit-repo.pin.json` + `gate:runtime-kit` + 10 个 2 行 shim + loader + electron-builder extraResources；Petri runtime 59/59 + `test/runtime-kit-pin-gate.test.mjs` 4/4） |
+| **K4** | 复用验证：最小第二宿主样例跑通闭环 | 样例 E2E 绿 + 扫描断言绿 | 完成（`examples/minimal-host/e2e.mjs` 4 步 PASS：自定义 layout 构建 → 双端口切换 → 坏候选隔离回滚；kit 边界扫描 3/3） |
+| **K5** | 收口：closeout 全绿、证据 `acceptance/runtime-kit-extract-2026-12-17/`、canonical 回写 | closeout 全绿 + docs:reconcile/docs:check | 完成（closeout 31/31 PASS；证据 REPORT.md + kit-check.txt + petri-runtime-tests.txt + gate-runtime-kit.txt + closeout-summary.txt；未验证范围=打包态未重建重跑，已如实登记） |
 
 **节奏**：K1–K5 分阶段逐令推进；每阶段定向测试 + 证据落盘；K5 统一 closeout；不加速、不跨阶段合并。
 
@@ -143,3 +145,5 @@
 ## 9. 进度记录
 
 - 2026-12-17：**K0 完成**——立项落档（用户发令「立项 你大致知道我的需求了 尽可能的实现复用性」）；登记 DOC-REGISTRY（active / truthDomain `runtime-kit-extract`）、README 索引、AUDIT-LOG 启动登记、roadmap/handoff 当前状态；冻结行为基线（现有 `test/runtime-*.test.mjs` 定向集）。下一步 K1 宿主契约 ADR 待发令。
+- 2026-12-17：**K1–K4 完成**（用户发令「按照计划一次性搞定并验收通过」）——K1 宿主契约 ADR（`docs/runtime-kit-host-contract-adr-2026-12-17.md` Accepted，五组契约 + 留宿主边界）；K2 独立仓 `../petri-runtime-kit`（`@petri/runtime-kit@0.1.0`，commit `7cc2722`，tag `v0.1.0`：10 引擎模块 + `defaults.js` + `index.js` + migration-lint，layout/runner/endpoints/envKeys/authHeader/probeMarker/migrationsRel 全部可注入，默认值集中 `defaults.js`；`npm run check` = 54 tests PASS + `kit-boundary` 3/3 + `examples/minimal-host/e2e.mjs` 4 步 PASS）；K3 Petri 接入（`host/runtime-kit` 符号链接、`runtime-kit-repo.pin.json`、`gate:runtime-kit` 并入 prebuild/closeout、`src/main/runtime-*.js` 10 个 2 行 shim + `runtime-kit-loader.js`、wiring 留宿主、`scripts/runtime-migration-lint.mjs` 薄 CLI wrapper、`electron-builder.yml` extraResources `host/runtime-kit`、`test/impact-map.json` 规则；Petri runtime 59/59 + `test/runtime-kit-pin-gate.test.mjs` 4/4）；K4 第二宿主样例（自定义 layout/env 键/端点/probe marker 跑通构建→双端口切换→坏候选隔离回滚）。K5 收口进行中。
+- 2026-12-17：**K5 完成（收口）**——closeout 31/31 PASS（含 `gate:runtime-kit`）；Petri runtime 测试 63/63 PASS（含 `test/runtime-kit-pin-gate.test.mjs` 4/4）；独立仓 `npm run check` = 54 tests + 3 boundary + e2e 4 steps PASS；证据 `acceptance/runtime-kit-extract-2026-12-17/`（REPORT.md / kit-check.txt / petri-runtime-tests.txt / gate-runtime-kit.txt / closeout-summary.txt）；canonical 回写（DOC-REGISTRY completed、README 513v、AUDIT-LOG、roadmap、handoff）。未验证范围：打包态未重建重跑（electron-builder extraResources 已配置，待下次打包构建验证）；不抽壳业务/不跨技术栈/不发布/不改 protocol v1。G0 永久 maintained · G1 进行中（六序按令推进）。

@@ -9,9 +9,9 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { spawnSync } from 'node:child_process';
-import * as trust from '../src/main/runtime-trust.js';
-import * as feedMod from '../src/main/runtime-feed.js';
-import * as slots from '../src/main/runtime-slots.js';
+import trust from '../src/main/runtime-trust.js';
+import feedMod from '../src/main/runtime-feed.js';
+import slots from '../src/main/runtime-slots.js';
 
 function sha256(buf) {
   return crypto.createHash('sha256').update(buf).digest('hex');

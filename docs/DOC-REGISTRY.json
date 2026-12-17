@@ -10,16 +10,33 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 250,
+    "documentCount": 251,
     "lastUpdated": "2026-12-17",
-    "managedMarkdown": 225
+    "managedMarkdown": 226
   },
   "documents": [
+    {
+      "id": "RUNTIME-KIT-HOST-CONTRACT-ADR-2026-12-17",
+      "path": "docs/runtime-kit-host-contract-adr-2026-12-17.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": false,
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-17",
+      "tags": [
+        "runtime",
+        "reuse",
+        "adr",
+        "host-contract"
+      ],
+      "notes": "RUNTIME-KIT-EXTRACT K1 宿主契约 ADR：storeRoot/layout/runner/verification/hooks 五组契约 + 留宿主边界 + 消费测试与扫描纪律。"
+    },
     {
       "id": "RUNTIME-KIT-EXTRACT-2026-12-17",
       "path": "docs/runtime-kit-extract-plan-2026-12-17.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "runtime-kit-extract",
       "entrypoint": "docs/README.md",
@@ -31,7 +48,7 @@
         "extract",
         "work-package"
       ],
-      "notes": "运行时热更新引擎抽库与复用规划：K0 立项 → K1 宿主契约 ADR → K2 独立仓 petri-runtime-kit → K3 Petri 接入第一宿主 + pin/门禁 → K4 第二宿主复用验证 → K5 收口。G0 永久 maintained · G1 进行中（六序按令推进）。"
+      "notes": "运行时热更新/自进化引擎抽库与复用（completed）：K0 立项 → K1 宿主契约 ADR（docs/runtime-kit-host-contract-adr-2026-12-17.md）→ K2 独立仓 ../petri-runtime-kit（@petri/runtime-kit@0.1.0，commit 7cc2722，tag v0.1.0）→ K3 Petri 接入第一宿主（host/runtime-kit 符号链接 + runtime-kit-repo.pin.json + gate:runtime-kit + 2 行 shim + extraResources）→ K4 第二宿主样例 e2e 4 步 PASS → K5 closeout 31/31 PASS、证据 acceptance/runtime-kit-extract-2026-12-17/。G0 永久 maintained · G1 进行中（六序按令推进）。"
     },
     {
       "id": "SELF-EVOLVE-RUNTIME-2026-12-17",

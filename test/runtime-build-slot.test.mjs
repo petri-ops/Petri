@@ -7,9 +7,9 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import * as builder from '../src/main/runtime-slot-builder.js';
-import * as slots from '../src/main/runtime-slots.js';
-import * as feed from '../src/main/runtime-feed.js';
+import builder from '../src/main/runtime-slot-builder.js';
+import slots from '../src/main/runtime-slots.js';
+import feed from '../src/main/runtime-feed.js';
 
 function write(file, content) {
   fs.mkdirSync(path.dirname(file), { recursive: true });

@@ -8,8 +8,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import * as slots from '../src/main/runtime-slots.js';
-import * as evolve from '../src/main/runtime-self-evolve.js';
+import slots from '../src/main/runtime-slots.js';
+import evolve from '../src/main/runtime-self-evolve.js';
 
 const SHELL = '0.0.7';
 const IPC = 1;
