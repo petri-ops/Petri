@@ -9451,6 +9451,20 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "self-evolve-runtime",
+      "note": "SELF-EVOLVE-RUNTIME：自进化运行时（S1 槽构建器 runtime-slot-builder + CLI runtime-build-slot；后续 S2–S6）。",
+      "patterns": [
+        "src/main/runtime-slot-builder.js",
+        "scripts/runtime-build-slot.mjs",
+        "test/runtime-build-slot.test.mjs",
+        "docs/self-evolve-runtime-plan-2026-12-17.md"
+      ],
+      "tests": [
+        "test/runtime-build-slot.test.mjs"
+      ],
+      "classifiesScripts": true
     }
   ]
 }
