@@ -1,0 +1,48 @@
+== PKG-REBUILD-SMOKE-2026-12-17 P0 baseline ==
+2026-12-17T14:44:46Z
+HEAD: 818e7597be8ab81d6c246420340aad98fcc9bfeb
+ M docs/AUDIT-LOG.md
+ M docs/DOC-REGISTRY.json
+ M docs/README.md
+ M docs/next-steps-roadmap.md
+ M docs/project-workspace-handoff.md
+?? acceptance/pkg-rebuild-smoke-2026-12-17/
+?? docs/pkg-rebuild-smoke-plan-2026-12-17.md
+
+-- dist before rebuild --
+total 218280
+drwxr-xr-x  7 zhangdiandian staff       224 2026-12-17 13:30 .
+drwxr-xr-x 57 zhangdiandian staff      1824 2026-12-17 22:16 ..
+-rw-r--r--  1 zhangdiandian staff 223269144 2026-12-17 13:30 Petri-0.0.7-arm64.dmg
+-rw-r--r--  1 zhangdiandian staff    234090 2026-12-17 13:30 Petri-0.0.7-arm64.dmg.blockmap
+-rw-r--r--  1 zhangdiandian staff      1139 2026-12-17 13:30 builder-debug.yml
+-rw-r--r--  1 zhangdiandian staff       339 2026-12-17 13:30 latest-mac.yml
+drwxr-xr-x  3 zhangdiandian staff        96 2026-12-17 13:29 mac-arm64
+
+-- existing app mtime --
+Dec 17 13:29:20 2026 dist/mac-arm64/Petri.app
+
+-- build-subject before --
+{
+  "schemaVersion": 1,
+  "sourceCommit": "0825f7c68ca4bc18a17dc5f4d38901fd43898132",
+  "baseline": {
+    "baselineId": "g0-fifth-wave-establishing-0.6",
+    "baselineVersion": "0.6.0",
+    "manifestDigest": "0c6dbb71acc20e18e4952c2a62c23a9d5655a5a0326dbdb45a8549d75dfd02cf",
+    "bundleDigest": "2e3227ffdddb7b7e2884bf79eebfc4c63b76323158dc79f684fdc1f26cab13b3"
+  },
+  "platform": "darwin",
+  "architecture": "arm64",
+  "packageVersion": "0.0.7",
+  "privacy": "source_commit_baseline_digests_platform_architecture_and_package_version_only"
+}
+
+-- pin files --
+copilot-ui-repo.pin.json
+host-sdk-repo.pin.json
+kernel-repo.pin.json
+pack-kit-repo.pin.json
+runtime-kit-repo.pin.json
+shell-kit-repo.pin.json
+skill-kit-repo.pin.json
