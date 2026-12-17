@@ -1,8 +1,8 @@
 # MAIN-REPO-EXTRACT：主仓可独立件全量抽离规划（2026-12-17）
 
 - **工作包**：`MAIN-REPO-EXTRACT-2026-12-17`（BLOCK 形态 · 多阶段串行 · 跨仓）
-- **用户发令**：2026-12-17「能独立的都独立 设计好合理 做好计划准备开证」（规划落档；开工待发令）
-- **状态**：`planned`（未开工；E0 启动登记待 owner 发令）
+- **用户发令**：2026-12-17「能独立的都独立 设计好合理 做好计划准备开证」→ 2026-12-17「行！ 冲」（D-1～D-6 默认推荐全批，开工）
+- **状态**：`active`（E0 启动登记完成，进入 E1）
 - **truthDomain**：`main-repo-extract`
 - **前置已完成**：`KERNEL-REPO-EXTRACT-2026-12-15`、`RUNTIME-KIT-EXTRACT-2026-12-17`、`TRI-REPO-RESIDUAL-2026-12-17`、`HOST-REFACTOR-F3-2026-12-17`（主仓重构收口，尺寸例外清零）
 - **依据**：`docs/host-remaining-design-map-2026-12-17.md`（主仓四层实测与候选评估）、`docs/architecture/petri-architecture-overview-2026-12-17.md`、`docs/product-upgrade-plan-2026-12-14.md`（P2 Pack SDK / 领域包）
@@ -143,3 +143,4 @@ E0–E6 全部绿、证据齐备、canonical 回写完成后才可标 `completed
 ## 11. 进度记录
 
 - 2026-12-17：**planned 落档**（用户发令「能独立的都独立 设计好合理 做好计划准备开证」）；未开工，串行槽位空闲，待 owner 发令进入 E0。
+- 2026-12-17：**E0 启动**（用户发令「行！ 冲」批准 D-1～D-6 默认推荐）；占串行槽位，冻结主仓与三仓基线，进入 E1 Pack Kit。
