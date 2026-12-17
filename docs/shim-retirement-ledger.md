@@ -128,3 +128,9 @@
   - `host/server/helpers/harness/approval-tiers.js`、`artifact-verify.js`、`harness-state.js` → `host/packages/kernel/harness/*`
   - `host/server/helpers/tools-executor/tool-result-misc.js` → `host/packages/kernel/lib/tool-result-misc.js`
 - 保留项（host binder 24 项、H2 协议宿主适配 3 项、host 实现 upload-domain-validation）按台账继续观察；薄 shim 已于 HOST-REFACTOR-BF 退场。
+
+## 10. MAIN-REPO-EXTRACT-2026-12-17 E1–E5 注记（薄 adapter，不计入 §1 已退场 46 / §2 binder 24）
+
+- E1/E2/E3：pack-sdk / electron-backend+electron-security / skill-sdk 相关旧文件改薄 adapter（显式命名导出）→ 真源在 `../petri-pack-kit` / `../petri-shell-kit` / `../petri-skill-kit`；宿主注入集中在 `host/shared-backend/pack-sdk.js`、`skill-kit-config.js` 与 `src/main/*` 等 adapter。
+- E4：`host/shared-backend/executors/{index,py-executor,r-executor,py-pool}.js` 改薄 adapter → 真源 `../petri-host-sdk/packages/host-executors/lib/*`；宿主注入集中在 `host/shared-backend/executors/executors-config.js`（config/env/logger/sensitiveEnvKeys）。`host/shared-backend/child-env-sanitizer.js` / `runtime-paths.js` 仍留主仓供 PTY 等其它消费方使用。
+- E5：`host/shared-packages/shared-copilot/` 目录删除（7 个 TS/TSX 迁至 `../petri-copilot-ui/packages/copilot-ui/src/*`）；前端 3 消费点直引 `host/packages/copilot-ui/src/*`，无新增 shim 文件。

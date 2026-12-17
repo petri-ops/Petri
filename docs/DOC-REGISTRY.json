@@ -5711,7 +5711,7 @@
       "id": "MAIN-REPO-EXTRACT-2026-12-17",
       "path": "docs/main-repo-extract-plan-2026-12-17.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "main-repo-extract",
       "entrypoint": "docs/README.md",
@@ -5727,7 +5727,7 @@
         "work-package"
       ],
       "registeredAt": "2026-12-17",
-      "notes": "主仓可独立件全量抽离（active · 用户发令「行！冲」）：E0–E6 单包串行——E1 petri-pack-kit（@petri/pack-sdk，含 shared-pack-assets）；E2 petri-shell-kit（@petri/electron-backend + @petri/electron-security）；E3 petri-skill-kit（@petri/skill-sdk，需 D-3 归属裁决）；E4 @petri/host-executors 并入 host-sdk 新包；E5 petri-copilot-ui（@petri/copilot-ui）；E6 全仓 pin/gate/打包/closeout 收口。目标 3 仓 13 包 → 7 仓 19 包；不发布/不建远端；mobile-gateway 与产品业务留守。G0 永久 maintained · G1 进行中（六序按令推进）。"
+      "notes": "主仓可独立件全量抽离（completed · 用户发令「能独立的都独立」→「行！冲」批准 D-1～D-6）：E0 基线 → E1 ../petri-pack-kit（@petri/pack-sdk，含 shared-pack-assets 并入）→ E2 ../petri-shell-kit（@petri/electron-backend + @petri/electron-security）→ E3 ../petri-skill-kit（@petri/skill-sdk）→ E4 ../petri-host-sdk 新包 @petri/host-executors（0.1.0-preview.0，6 个 1.0 冻结包不动）→ E5 ../petri-copilot-ui（@petri/copilot-ui）→ E6 全仓 pin/gate/符号链接 19/closeout/build 收口。目标达成 3 仓 13 包 → 7 仓 19 包；不发布/不建远端/零新第三方依赖；shared-telemetry 与产品业务留守。G0 永久 maintained · G1 进行中（六序按令推进）。"
     }
   ],
   "lastUpdated": "2026-12-17"

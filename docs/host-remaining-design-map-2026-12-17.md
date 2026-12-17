@@ -165,3 +165,5 @@ server.js（薄 bootstrap：先占端口，失败 exit 77 零 DB 副作用）
 - 计数：`find`/`wc -l` 本机现读（排除 `node_modules`）；IPC 通道 `src/ipc/channels.js` 29 组 / 185 通道；路由注册表 `host/server/routes/index.js` 54 组；helpers 30 子目录 / 265 文件。
 - 规范与台账：`host/README.md`、`host/server/ARCHITECTURE.md`、`docs/development-module-map.md`、`docs/parallel-development-guide.md`、`docs/shim-retirement-ledger.md`、`docs/architecture/petri-architecture-overview-2026-12-17.md`。
 - 关联规划：`docs/tri-repo-residual-plan-2026-12-17.md`（三仓残余收尾，planned）。
+
+> **2026-12-17 MAIN-REPO-EXTRACT E1–E5 后续注记**（本表保留为抽离前评估记录，不改写原数据）：主仓可独立件已按 D-1～D-6 抽离——E1 `pack-sdk` + pack 资产 → `../petri-pack-kit`；E2 后端所有权/监督器/端口守卫/ready-signal + 安全基线 → `../petri-shell-kit`；E3 技能引擎核心 → `../petri-skill-kit`；E4 `executors/*`（R/Python 执行器 + PyPool + child-env/runtime-paths）→ `../petri-host-sdk` 新包 `@petri/host-executors`（0.1.0-preview.0）；E5 `shared-copilot` → `../petri-copilot-ui`。`host/shared-packages/` 现仅余 `shared-pack-assets` / `shared-telemetry`；`host/packages` 现为 19 个包级符号链接（7 独立仓 19 包），`host/shared-backend/executors/*` 为薄 adapter（注入见 `executors-config.js`）。架构总览已同步。

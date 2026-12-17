@@ -8,7 +8,7 @@
 
 Petri Desktop（格物）是跑在本机的通用 agent 内核 + 按需安装的垂直领域内容：**本地主权 · 全链可审计 · 证据自证**。
 
-- **形态**：Electron 壳（窗口/IPC/进程管理/热切换编排）+ 本地唯一业务后端 `petri-server`（Express + SQLite）+ React SPA 渲染层；通用能力沉淀在三个本地独立仓（`../petri-kernel`、`../petri-host-sdk`、`../petri-runtime-kit`），Petri 作为第一宿主。
+- **形态**：Electron 壳（窗口/IPC/进程管理/热切换编排）+ 本地唯一业务后端 `petri-server`（Express + SQLite）+ React SPA 渲染层；通用能力沉淀在七个本地独立仓（`../petri-kernel`、`../petri-host-sdk`、`../petri-runtime-kit`、`../petri-pack-kit`、`../petri-shell-kit`、`../petri-skill-kit`、`../petri-copilot-ui`），Petri 作为第一宿主。
 - **数据与运行时都在本机**：`userData/`（SQLite、版本槽 `runtimes/`、状态/证据）+ 项目 workspace；不部署 Web/云服务、不引入 Postgres/Redis、无厂商中继。
 
 ## 2. 架构原则
@@ -18,7 +18,7 @@ Petri Desktop（格物）是跑在本机的通用 agent 内核 + 按需安装的
 3. **单一真源（G5）**：任何事实只有一个 canonical 家；不造第二套 executor / Job / Artifact / Workflow / Loop / 项目状态 / UI 真值。内核/SDK/运行时引擎源码真源在独立仓，Petri 通过包级符号链接 + pin + 门禁引用，零副本。
 4. **可审计与证据自证**：审批/审计/编排血缘/产物事实链（`run_tool → registered tool → tool_job → artifact truth`）+ `acceptance/` 证据 + `docs/AUDIT-LOG.md`、`DOC-REGISTRY.json`。
 5. **治理即工程**：`closeout` 31 项聚合门禁（fail-fast）、`test:changed` 影响面 fail-closed、`docs:check`、`ui:audit:check`、`hygiene:check`；回归第二次出现即转机械门禁（G6）。
-6. **复用优先**：通用能力抽独立仓（`petri-kernel` / `petri-host-sdk` / `petri-runtime-kit`），宿主只保留 adapter；新宿主按契约接入。
+6. **复用优先**：通用能力抽独立仓（`petri-kernel` / `petri-host-sdk` / `petri-runtime-kit` / `petri-pack-kit` / `petri-shell-kit` / `petri-skill-kit` / `petri-copilot-ui`），宿主只保留 adapter；新宿主按契约接入。
 
 ## 3. 系统上下文（C4-L1）
 
@@ -34,7 +34,7 @@ Petri Desktop（格物）是跑在本机的通用 agent 内核 + 按需安装的
   （单写入方）           （版本槽/证据/状态）          （用户产物）
 ```
 
-同级本地独立仓（无远端、不发布、本地 tag 版本控制）：`../petri-kernel`（6 包）、`../petri-host-sdk`（6 包 + 自包含 kernel 快照）、`../petri-runtime-kit`（1 包）。
+同级本地独立仓（无远端、不发布、本地 tag 版本控制）：`../petri-kernel`（6 包）、`../petri-host-sdk`（7 包：6 个 1.0 冻结包 + `@petri/host-executors` preview + 自包含 kernel 快照）、`../petri-runtime-kit`（1 包）、`../petri-pack-kit`（1 包）、`../petri-shell-kit`（2 包）、`../petri-skill-kit`（1 包）、`../petri-copilot-ui`（1 包）——共 7 仓 19 包。
 
 ## 4. 分层架构（C4-L2/L3）
 
@@ -43,7 +43,8 @@ Petri Desktop（格物）是跑在本机的通用 agent 内核 + 按需安装的
 | **体验层** | `frontend/src`（React 18 + Vite + TS strict） | `pages/`（23 个路由页：welcome/home/project-workspace/settings/extensions/knowledge/window…）、`components/`、`hooks/`、`lib/`、`themes/`、`desktopBridge.ts` | 对话/工作区/审阅/设置等界面；经 preload 桥调 IPC 或经 `backendConfig.rApiBase` 直连 server（REST + SSE） |
 | **壳层** | `src/main.js` + `src/main/*`（43 文件）+ `src/ipc/*`（31 域）+ `src/preload.js` | 窗口管理、`ipc/channels.js` 唯一注册表、`backend-proc-manager`/`owned-backend-supervisor`、安全加固（CSP/权限/外链策略）、自动更新、`runtime-*` 热切换/自进化/信任链 adapter、`runtime-kit-loader` | Electron 生命周期与装配；后端进程 spawn/监管/排水；IPC 通道；热切换与自进化控制面；不挡业务请求 |
 | **服务层** | `host/server`（Express）+ `host/shared-backend` + `host/shared-packages` | `server.js`、`bootstrap.js`、`db.js`（SQLite 单写入）、`agent-runner`、`agent-task-store`、`agent-tools/`、`mcp/registry.js`、`routes/`、`helpers/`（tools-executor/artifact-truth/plans）、`packs/`、`plugin-loader`、`kernel-protocol/`、`mobile-gateway/`、`runtime-probe.js`、`migrations/` | 唯一本地业务后端：路由、Agent 循环、MCP 工具、审批与审计、工具执行、SQLite 持久化与迁移、插件/领域包加载 |
-| **内核与 SDK 层**（独立仓） | `../petri-kernel`（6 包）+ `../petri-host-sdk`（6 包 + vendored 快照）→ `host/packages/*`（12 包级链接） | kernel：`@petri/kernel`（Loop/Harness/Ports/State/Runtime）、`kernel-adapters`、`kernel-cli`、`kernel-sdk-ts`、`shared-config`、`std`；host-sdk：`host-protocol`、`host-run-state`、`host-policy`、`host-tools`、`host-runtime`、`host-sdk` | 宿主无关 Agent 内核与协议/策略/工具/运行态/持久化 SDK；协议 v1 冻结 schema |
+| **内核与 SDK 层**（独立仓） | `../petri-kernel`（6 包）+ `../petri-host-sdk`（7 包 + vendored 快照）→ `host/packages/*`（13 包级链接） | kernel：`@petri/kernel`（Loop/Harness/Ports/State/Runtime）、`kernel-adapters`、`kernel-cli`、`kernel-sdk-ts`、`shared-config`、`std`；host-sdk：`host-protocol`、`host-run-state`、`host-policy`、`host-tools`、`host-runtime`、`host-sdk`、`host-executors`（R/Python 执行器 + 进程池 + 子进程 env 剥离，0.1.0-preview.0） | 宿主无关 Agent 内核与协议/策略/工具/运行态/持久化 SDK + 语言执行器；协议 v1 冻结 schema |
+| **生态/壳层/技能/UI 共享层**（独立仓） | `../petri-pack-kit`（1 包）+ `../petri-shell-kit`（2 包）+ `../petri-skill-kit`（1 包）+ `../petri-copilot-ui`（1 包）→ `host/packages/*`（5 包级链接） | pack-kit：`@petri/pack-sdk`（pack/plugin 生命周期 + pack 资产）；shell-kit：`@petri/electron-backend`（后端所有权/监督器/端口守卫/ready-signal）、`@petri/electron-security`（CSP/外链/子框导航/IPC trust/trace/加固）；skill-kit：`@petri/skill-sdk`（技能 schema/registry/runtime/sdk/preflight/prefs）；copilot-ui：`@petri/copilot-ui`（actions/actionBus/api-inject/chat-file-references/copilotMarkdown/ActionCard/error，TS/TSX 源码包） | 领域包 SDK、Electron 壳层基建与安全基线、技能引擎核心、Copilot 共享 UI/纯逻辑；均零宿主字面量，宿主经 adapter/configure 注入 |
 | **运行时层**（独立仓） | `../petri-runtime-kit`（1 包）→ `host/packages/runtime-kit` | 10 引擎模块（slots / trust / snapshot / detach / slot-builder / feed / slot-controller / dual-port / self-evolve / backend-bridge）+ `defaults.js` + `index.js` + migration-lint | 版本槽与清单校验、Ed25519 信任链 v2、槽构建器、feed 安装、双端口零排队切换、自进化闭环、快照与 detach；宿主 adapter 注入契约（storeRoot/layout/runner/verification/hooks） |
 | **数据与产物层** | `userData/` + 项目 workspace + 仓内 `acceptance/`/`docs/` | `petri.db`（+备份/快照）、`runtimes/{slots,deps,staging,snapshots,quarantine,current.json,runtime-state.json,evolution/evidence}`、项目 `results/`、`acceptance/<pkg>/`、`docs/` 治理台账 | 状态、版本、证据与用户产物 |
 
@@ -54,10 +55,11 @@ Petri Desktop（格物）是跑在本机的通用 agent 内核 + 按需安装的
 壳层     Electron 主进程（main.js + src/main/* + src/ipc/*）
    │  spawn / supervise · 注入端口+token · 活动槽解析
    ▼
-服务层   petri-server（host/server）─ import ─▶ 内核与 SDK 层（host/packages 13 包级链接）
+服务层   petri-server（host/server）─ import ─▶ 内核与 SDK 层（host/packages 19 包级链接）
    │                                              ├─ petri-kernel 6 包
-   │                                              ├─ petri-host-sdk 6 包
-   │                                              └─ runtime-kit 1 包（壳层 adapter 注入契约）
+   │                                              ├─ petri-host-sdk 7 包（含 host-executors preview）
+   │                                              ├─ runtime-kit 1 包（壳层 adapter 注入契约）
+   │                                              ├─ pack-kit 1 包 / shell-kit 2 包 / skill-kit 1 包 / copilot-ui 1 包
    ▼
 数据层   userData/（petri.db · runtimes/ · evidence/）· 项目 workspace · acceptance/
 ```
@@ -93,10 +95,14 @@ Petri Desktop（格物）是跑在本机的通用 agent 内核 + 按需安装的
 | 独立仓（同级） | 包 | Petri 挂载 | pin / 门禁 | 打包 |
 | --- | --- | --- | --- | --- |
 | `../petri-kernel` | 6 包（kernel / kernel-adapters / kernel-cli / kernel-sdk-ts / shared-config / std） | `host/packages/<pkg>` → `../../../petri-kernel/packages/<pkg>` | `kernel-repo.pin.json` + `gate:kernel-repo` | extraResources 复制 `../petri-kernel/packages` → `host/packages` |
-| `../petri-host-sdk` | 6 包（host-protocol / host-run-state / host-policy / host-tools / host-runtime / host-sdk）+ vendored kernel 快照 | `host/packages/host-*` → `../../../petri-host-sdk/packages/<pkg>` | `host-sdk-repo.pin.json` + `gate:kernel-repo` | extraResources 复制 `../petri-host-sdk/packages`（`host-*/**`） |
+| `../petri-host-sdk` | 7 包（host-protocol / host-run-state / host-policy / host-tools / host-runtime / host-sdk + `@petri/host-executors` 0.1.0-preview.0）+ vendored kernel 快照 | `host/packages/host-*` → `../../../petri-host-sdk/packages/<pkg>` | `host-sdk-repo.pin.json` + `gate:kernel-repo` | extraResources 复制 `../petri-host-sdk/packages`（`host-*/**`） |
 | `../petri-runtime-kit` | 1 包（`@petri/runtime-kit`） | `host/packages/runtime-kit` → `../../../petri-runtime-kit/packages/runtime-kit` | `runtime-kit-repo.pin.json` + `gate:kernel-repo`（三仓统一）+ `gate:runtime-kit`（专项） | extraResources 复制 `../petri-runtime-kit/packages`（`runtime-kit/**`） |
+| `../petri-pack-kit` | 1 包（`@petri/pack-sdk`） | `host/packages/pack-sdk` → `../../../petri-pack-kit/packages/pack-sdk` | `pack-kit-repo.pin.json` + `gate:pack-kit` | extraResources 复制 `../petri-pack-kit/packages`（`pack-sdk/**`） |
+| `../petri-shell-kit` | 2 包（`@petri/electron-backend` / `@petri/electron-security`） | `host/packages/electron-*` → `../../../petri-shell-kit/packages/<pkg>` | `shell-kit-repo.pin.json` + `gate:shell-kit` | extraResources 复制 `../petri-shell-kit/packages`（`electron-*/**`） |
+| `../petri-skill-kit` | 1 包（`@petri/skill-sdk`） | `host/packages/skill-sdk` → `../../../petri-skill-kit/packages/skill-sdk` | `skill-kit-repo.pin.json` + `gate:skill-kit` | extraResources 复制 `../petri-skill-kit/packages`（`skill-sdk/**`） |
+| `../petri-copilot-ui` | 1 包（`@petri/copilot-ui`，TS/TSX 源码包） | `host/packages/copilot-ui` → `../../../petri-copilot-ui/packages/copilot-ui` | `copilot-ui-repo.pin.json` + `gate:copilot-ui` | 无 extraResources（源码经 Vite 打包进 `frontend/dist`） |
 
-**统一流程**（三仓一致）：独立仓改 → `npm run check` 绿 → 本地 commit + tag → 更新 Petri pin（commit + 冻结面 sha）→ 跑 `gate:kernel-repo` / 专项 gate。`host/packages` 现为 13 个包级符号链接目录；`gate:kernel-repo` 统一校验三仓 HEAD/干净/版本/冻结面与 13 链接布局；Windows 需 `core.symlinks true`（`hygiene:check` 兜底）；CI/镜像环境按 kernel 先例用 `.provisioned-from-mirror.json` 供给。
+**统一流程**（七仓一致）：独立仓改 → `npm run check` 绿 → 本地 commit + tag → 更新 Petri pin（commit + 冻结面 sha）→ 跑对应 pin gate（`gate:kernel-repo` 校验 kernel/host-sdk/runtime-kit 三 pin 与自身链接；`gate:runtime-kit` / `gate:pack-kit` / `gate:shell-kit` / `gate:skill-kit` / `gate:copilot-ui` 各自校验专项 pin 与链接；全部并入 `prebuild` 与 `closeout`）。`host/packages` 现为 19 个包级符号链接目录（kernel 6 + host-sdk 7 + runtime-kit 1 + pack-kit 1 + shell-kit 2 + skill-kit 1 + copilot-ui 1）；Windows 需 `core.symlinks true`（`hygiene:check` 兜底）；CI/镜像环境按 kernel 先例用 `.provisioned-from-mirror.json` 供给。
 
 **运行时宿主契约（ADR）**：`storeRoot` · `layout`（槽布局）· `runner`（进程/健康/排水/注入）· `verification`（probe/迁移门禁/观察窗）· `hooks`（notify/snapshot/restore/allocatePort 等）。留宿主：wiring、IPC 注册、窗口/菜单/业务、preload backendConfig、loader。第二宿主样例 `examples/minimal-host` 证明可脱离 Petri 业务运行。
 
