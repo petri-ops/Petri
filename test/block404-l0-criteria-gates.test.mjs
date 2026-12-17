@@ -116,9 +116,11 @@ test('L0-7 负测：L0 入册文件行数上涨 → 棘轮红；CSS 字节上涨
   assert.equal(rL0.ok, true, `L0 冻结文件不得因缺例外判红：${rL0.violations.join(' / ')}`);
 });
 
-test('L0-7 实测：发现器当次读数 ≥50 且全部已入基线（真实树一致）', () => {
+test('L0-7 实测：发现器当次读数 ≥30 且全部已入基线（真实树一致）', () => {
   const discovered = discoverOversizedFiles(ROOT);
-  assert.ok(discovered.length >= 50, `发现 ${discovered.length} 个 >${BUDGET_LINES} 行文件`);
+  // 2026-12-17 BLUEPRINT-CLEANUP：UPG-P0-04（Top5 巨型文件拆分）+ HOST-REFACTOR-F2/F3（13 超预算文件全拆 ≤700）
+  // 后合法读数降至 36（旧下限 50 为拆分前校准，已成为陈旧阈值）；下限随实测收缩为 30，仍防发现器空转。
+  assert.ok(discovered.length >= 30, `发现 ${discovered.length} 个 >${BUDGET_LINES} 行文件`);
   const baseline = JSON.parse(fs.readFileSync(path.join(ROOT, 'acceptance', 'block-92', 'size-baseline.json'), 'utf8'));
   const basePaths = new Set(baseline.files.map((f) => f.path));
   const missing = discovered.filter((d) => !basePaths.has(d.path));

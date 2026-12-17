@@ -1,0 +1,22 @@
+date=2026-12-17T15:40:47Z
+HEAD=9a44a65d8f67e20b3385497c67652104d0f41ac5
+--- status ---
+?? acceptance/blueprint-cleanup-2026-12-17/
+--- registry target statuses ---
+NEXT-WORK-BLUEPRINT-2026-11-16 | living-plan | active | true | docs/next-work-blueprint-2026-11-16.md
+NEXT-PHASE-E2E-PLAN-2026-11-17 | reference | planned | false | docs/next-phase-e2e-plan-2026-11-17.md
+NEXT-PHASE-W10-HANDOFF-2026-12-08 | roadmap | active | true | docs/next-phase-w10-handoff-2026-12-08.md
+REPAIR-ROADMAP-2026-12-07 | roadmap | active | true | docs/repair-roadmap-2026-12-07.md
+PRODUCT-UPGRADE-PLAN-2026-12-14 | living-plan | active | true | docs/product-upgrade-plan-2026-12-14.md
+AGENT-KERNEL-SDK-PLAN-2026-12-15 | living-plan | active | true | docs/agent-kernel-sdk-plan-2026-12-15.md
+HOST-SDK-POST-1.0-OPTIMIZATION-PLAN-2026-12-15 | living-plan | planned | true | docs/host-sdk-post-1.0-optimization-plan-2026-12-15.md
+QODER-ESSENCE-ABSORPTION | vision | planned | true | docs/qoder-essence-absorption-plan.md
+G0-LF | living-plan | active | true | docs/g0-living-foundation-plan.md
+REMAINING-WORK-PLAN-2026-11-23 | living-plan | active | true | docs/remaining-work-plan-2026-11-23.md
+HOST-REMAINING-DESIGN-MAP-2026-12-17 | reference | reference | true | docs/host-remaining-design-map-2026-12-17.md
+PENDING-WORK-BACKLOG | roadmap | active | true | docs/pending-work-backlog.md
+--- docs:check ---
+> node scripts/docs-governance.mjs --check
+
+[docs:check] PASS (264 registered documents)
+[audit-ledger] 76KB > 50KB 保留阈——npm run audit:compact 幂等自稳（closeout 首步已自动执行）。

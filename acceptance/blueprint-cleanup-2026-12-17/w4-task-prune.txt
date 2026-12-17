@@ -1,0 +1,25 @@
+=== BEFORE ===
+> node .agents/skills/petri-dev-infra/scripts/dev-task-runner.cjs status
+
+[task] runs dir: /Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs (9 total, 3 open/failed)
+[task] 20261124-053657-ci-s6-watch-c8xxs ci-s6-watch exit=0 /Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs/20261124-053657-ci-s6-watch-c8xxs.log
+[task] 20261124-051049-nso-w0-shard-node-long-5amyo nso-w0-shard-node-long exit=0 /Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs/20261124-051049-nso-w0-shard-node-long-5amyo.log
+[task] 20261124-051019-nso-w0-shard-frontend-g401k nso-w0-shard-frontend exit=0 /Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs/20261124-051019-nso-w0-shard-frontend-g401k.log
+[task] 20261124-050043-nso-w0-shard-node-core-03qnn nso-w0-shard-node-core exit=1 /Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs/20261124-050043-nso-w0-shard-node-core-03qnn.log
+[task] 20261124-050043-s6-test-all-sharded-hzr30 s6-test-all-sharded exit=0 /Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs/20261124-050043-s6-test-all-sharded-hzr30.log
+[task] 20261124-045140-s4-build-spa-fo6r2 s4-build-spa exit=0 /Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs/20261124-045140-s4-build-spa-fo6r2.log
+[task] 20261124-042030-ci-s2-watch2-gemd0 ci-s2-watch2 exit=0 /Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs/20261124-042030-ci-s2-watch2-gemd0.log
+[task] 20261124-035830-ci-s2-watch-kkxbo ci-s2-watch exit=1 /Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs/20261124-035830-ci-s2-watch-kkxbo.log
+[task] 20261120-091818-a4r3-backend-iqbuq a4r3-backend exit=1 signal=SIGTERM /Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs/20261120-091818-a4r3-backend-iqbuq.log
+=== PRUNE (--prune-days 14) ===
+
+> petri-desktop@0.0.7 task:status
+> node .agents/skills/petri-dev-infra/scripts/dev-task-runner.cjs status --prune-days 14
+
+[task] no runs in /Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs
+=== AFTER ===
+
+> petri-desktop@0.0.7 task:status
+> node .agents/skills/petri-dev-infra/scripts/dev-task-runner.cjs status
+
+[task] no runs in /Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/task-runs

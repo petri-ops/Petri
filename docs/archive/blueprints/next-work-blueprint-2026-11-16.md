@@ -1,11 +1,12 @@
 # 下一阶段统一工作蓝图（Next-Work Blueprint · 2026-11-16）
 
 capability: next-work-blueprint-2026-11-16
-status: active
+status: archived
 kind: living-plan
-truthDomain: next-work-blueprint-2026-11-16
-entrypoint: docs/next-steps-roadmap.md
-lastUpdated: 2026-11-17
+entrypoint: docs/README.md
+lastUpdated: 2026-12-17
+
+> **归档（2026-12-17 `BLUEPRINT-CLEANUP-2026-12-17`）**：W1–W11 全部 completed（最后 11-18/11-21），§0 锚点停在 2026-11-17；本蓝图不再代表当前方向，迁入 `docs/archive/blueprints/` 仅作历史追溯。当前蓝图与计划见 `docs/README.md`、`docs/next-steps-roadmap.md`、`docs/remaining-work-plan-2026-11-23.md`、`docs/product-upgrade-plan-2026-12-14.md`（completed）、`docs/agent-kernel-sdk-plan-2026-12-15.md`（completed）。
 
 ---
 

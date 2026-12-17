@@ -1,6 +1,6 @@
 ---
 capability: next-phase-w10-handoff-20261208
-status: active
+status: archived
 advice_only: true
 goal: W8/W9 全部收口后的下一阶段交接——W10 产品向（11 项，多项需方向裁决）。本文件是交接/建议，不自动发令开工；新 Agent 接手先读 §2 自包含提示词，任何方向裁决点停下报 owner。
 acceptance:
@@ -10,6 +10,8 @@ acceptance:
   - 与 canonical 现读一致：main e282cf342 / CI 绿 / 串行 active 空 / UI-754 in_progress
 ---
 
+> **归档（2026-12-17 `BLUEPRINT-CLEANUP-2026-12-17`）**：W10 可执行项 7/7 已于 2026-12-09 收口、方向裁决项 W10-01/02/05/06 同日收口（见 `docs/repair-roadmap-2026-12-07.md` W10 段）；本交接提示词为历史记录，迁入 `docs/archive/blueprints/` 仅作追溯。
+>
 > **执行注记（2026-12-09）**：owner 发令「开始 W10」后，本提示词 §2 执行序已跑完——
 > 可执行项 7/7 收口（W10-03/04/07/08/09/10/11，commit c39d52c14→b58f795ea，closeout 27 门全绿）；
 > 方向裁决项 W10-01/02/05/06 按 §2 纪律停等 owner（各一建议一句理由已随开工报出）；

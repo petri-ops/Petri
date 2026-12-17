@@ -7,7 +7,7 @@ acceptance:
   - 每波出口 = 定向测试 + 前端测试 + dev-verify 实机 flow + UI 台账条目 + 截图/断言证据；无实机证据不得标 verified
   - 插件架构 = B（§2.5）；联网检索/抓取 = Q2b（DeepSeek Search/Fetch 首 provider，默认关）；电脑控制 = Q9 启用项；三者独立立项验收，本文件不承载运行时证据。
 reopen: 波次启动逐波用户发令（单工作包串行不变）；Q-MATRIX 重估 = Qoder 对标样本换代 / 用户对标尺改判 / G1+ 阶段启动；DeepSeek Search/Fetch 价格/限流/字段变更需复核；插件 host API 版本变更需重估；hooks 与 i18n 仍按 stage-3-4 runlist 的 ⛔ 门处理，除非用户显式解锁
-status: planned
+status: completed
 ---
 
 # Qoder 0.4.8 精华汲取总纲（QODER-ESSENCE-ABSORPTION）

@@ -33,7 +33,7 @@ acceptance:
   ↓
 产品阶段：acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md（G0 永久 maintained · G1 六序按令推进；旧 v1-productization-roadmap.md 已归档）
   ↓
-当前工作：next-steps-roadmap.md（指针）+ next-work-blueprint-2026-11-16.md（执行 W1–W11）
+当前工作：next-steps-roadmap.md（指针）+ remaining-work-plan-2026-11-23.md（剩余项登记）+ project-workspace-handoff.md（恢复点）
   ↓
 工程恢复：project-workspace-handoff.md（active/WIP/下一包）
   ↓
@@ -78,10 +78,12 @@ acceptance:
 | 长期方向 / 愿景 | `scientific-intelligence-os-vision.md` | active vision |
 | 产品阶段路线 | `next-steps-roadmap.md` / `acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md` | active roadmap |
 | G0 永久基础 | `g0-living-foundation-plan.md` | active living-plan |
-| 行业竞争力八维 / CP 包 | `agent-competitiveness-program.md` | planned vision（CP-1~22 已闭环） |
-| Qoder 对标母纲 Q-MATRIX | `qoder-essence-absorption-plan.md` | planned vision（§6.5 清零） |
+| 行业竞争力八维 / CP 包 | `agent-competitiveness-program.md` | completed vision（CP-1~22 已闭环） |
+| Qoder 对标母纲 Q-MATRIX | `qoder-essence-absorption-plan.md` | completed vision（✅95/⛔7=102，§6.5 清零） |
 | 成果面 artifact-plane | `artifact-plane-direction.md` | reference 方向文档 |
-| 当前执行蓝图 | `next-work-blueprint-2026-11-16.md` | active living-plan（W1–W11） |
+| 剩余项登记（常驻） | `remaining-work-plan-2026-11-23.md` | active living-plan（A 段空；B/C 类待裁决/外部条件） |
+| 产品升级蓝图 | `product-upgrade-plan-2026-12-14.md` | completed（14/14 包收口） |
+| 内核 SDK 蓝图 | `agent-kernel-sdk-plan-2026-12-15.md` | completed（7 仓 19 包；对外发布待 owner） |
 | 全局待办队列 | `pending-work-backlog.md` | active roadmap（历史快照降级） |
 | 工程恢复状态 | `project-workspace-handoff.md` | active handoff |
 | 审计广播 | `docs/AUDIT-LOG.md` | active audit |
@@ -134,10 +136,10 @@ acceptance:
 
 | 面 | 文档 | 状态 |
 |---|---|---|
-| 执行蓝图 W1–W11 | `next-work-blueprint-2026-11-16.md` | active living-plan；W1–W9 收口，W10/W11 排队 |
-| 跨计划执行投影 | `acceptance/.../SUPER-BLUEPRINT.md`（C-54） | 六档排序（清账→裁决→W11→3D→W10→C-53→候选池） |
-| 端到端执行提示词 | `next-phase-e2e-prompt-2026-11-17.md` | 批量裁决版：A 自动 / B 攒批 / C 立即停，观感零代签 |
-| 端到端执行计划 | `next-phase-e2e-plan-2026-11-17.md` | 配套任务卡 + 批次单 B-1..B-10 + 集中裁决触发/验收 |
+| 执行蓝图 W1–W11（历史） | `docs/archive/blueprints/next-work-blueprint-2026-11-16.md` | archived（W1–W11 全收口，2026-12-17 归档） |
+| 跨计划执行投影 | `acceptance/.../SUPER-BLUEPRINT.md`（C-54） | 六档排序（历史投影，各档已消费） |
+| 端到端执行提示词（历史） | `next-phase-e2e-prompt-2026-11-17.md` | 历史配套（已随计划归档，见 `docs/archive/blueprints/`） |
+| 端到端执行计划（历史） | `docs/archive/blueprints/next-phase-e2e-plan-2026-11-17.md` | archived（A/B 项全消费完，2026-12-17 归档） |
 | 工程恢复 | `project-workspace-handoff.md` | active；串行 active 包=无 |
 | 审计广播 | `docs/AUDIT-LOG.md` | 无 🔴/🟢 未决 |
 

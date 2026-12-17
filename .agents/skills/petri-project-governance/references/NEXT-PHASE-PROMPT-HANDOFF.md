@@ -6,7 +6,7 @@
 ## 输入
 
 - `npm run state` + `docs/AUDIT-LOG.md` 头部（phase/active/动作清单/未决 🔴）。
-- 蓝图：`docs/petri-master-charter.md`、`docs/next-work-blueprint-2026-11-16.md`、`docs/next-steps-roadmap.md`、AUDIT-LOG 候选条目。
+- 蓝图：`docs/petri-master-charter.md`、`docs/archive/blueprints/next-work-blueprint-2026-11-16.md`（已归档）、`docs/next-steps-roadmap.md`、AUDIT-LOG 候选条目。
 - `npm run next:suggest -- --supply=cloud` 单一建议+confidence（不可用按候选首个兜底并标注）。
 - 上一批 `docs/next-phase-e2e-prompt-<date>.md` §2 未消耗的 R 项。
 

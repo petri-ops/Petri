@@ -9885,6 +9885,23 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "blueprint-cleanup",
+      "note": "BLUEPRINT-CLEANUP-2026-12-17：蓝图清理与状态归位（5 份翻正 + 3 份归档 + 保留类口径修订 + task 清账，纯文档零产品代码）。",
+      "patterns": [
+        "docs/blueprint-cleanup-plan-2026-12-17.md",
+        "acceptance/blueprint-cleanup-2026-12-17/**",
+        "test/blueprint-cleanup.test.mjs",
+        "docs/archive/blueprints/**"
+      ],
+      "tests": [
+        "test/blueprint-cleanup.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

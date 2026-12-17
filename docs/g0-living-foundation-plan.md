@@ -904,7 +904,7 @@ G1 可以在 `G0 Baseline v1` qualified 后启动；G0 同时转入 maintained�
 下一主线按依赖启动：
 
 1. 保持 G0 永久门禁优先；任何触发器变化先完成 Promotion + requalification。
-2. `G0 Result Studio` 已完成 RS-P0～P6 的开发态收口，P7 于 2026-08-03 deferred，产品资格继续暂停；`G0-SDC0` 已完成并保留，SDC-1 Data Profiler 成为下一候选但尚未启动。
+2. `G0 Result Studio` 已退役（BLOCK-522 口径：RS 产品面物理删除、产物回 core 原生 viewer，旧资格标签作废；2026-12-17 `BLUEPRINT-CLEANUP-2026-12-17` 归位修正本行旧表述）；`G0-SDC0` 已完成并保留，SDC-1 Data Profiler 成为下一候选但尚未启动。
 
 任何后续工作仍须通过六代兼容门与永久 `npm run g0:qualification`；不得把本次限定资格扩张到未验收平台、插件或科学任务。
 

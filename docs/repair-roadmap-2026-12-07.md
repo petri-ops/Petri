@@ -1,6 +1,6 @@
 # Petri 修复与优化总计划（2026-12-07）
 
-> 入库：2026-12-07 用户裁决「开整 不用问我都是行」（裁决⑤）——本文档入库为 `docs/repair-roadmap-2026-12-07.md`（registry `REPAIR-ROADMAP-2026-12-07`，kind=roadmap，status=active，truthDomain=repair-queue）；仓库内以该路径为准。审查报告同批入库为 `docs/petri-project-review-2026-12-06.md`（reference）。批次执行序以本文档 §1 为准；G1 六序与 B/C 类裁决仍以 `remaining-work-plan` / G1 EXECUTION-PLAN 为准。
+> 入库：2026-12-07 用户裁决「开整 不用问我都是行」（裁决⑤）——本文档入库为 `docs/repair-roadmap-2026-12-07.md`（registry `REPAIR-ROADMAP-2026-12-07`，kind=roadmap，truthDomain=repair-queue；**status=completed（2026-12-17 `BLUEPRINT-CLEANUP-2026-12-17` 归位：W1–W11 全部收口，含 W10-01/02/05/06 于 2026-12-09 收口；§1「等什么」列为历史登记）**）；仓库内以该路径为准。审查报告同批入库为 `docs/petri-project-review-2026-12-06.md`（reference）。批次执行序以本文档 §1 为准；G1 六序与 B/C 类裁决仍以 `remaining-work-plan` 为准。
 
 ## 0. 这份计划是什么
 

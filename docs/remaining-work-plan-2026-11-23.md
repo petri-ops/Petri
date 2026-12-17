@@ -15,6 +15,14 @@ phase: G1-in-progress (G0 permanent maintained)
 
 > **2026-12-07 指针更新**：2026-12-06 全项目只读审查后的修复与优化批次序（W1–W11），以 [`repair-roadmap-2026-12-07.md`](./repair-roadmap-2026-12-07.md)（registry `REPAIR-ROADMAP-2026-12-07`）为准；本文档继续承载 B 类等裁决、C 类外部条件与 G1 六序余项的登记，两文档 truthDomain 不同、不互为副本。
 
+> **2026-12-17 现读刷新（`BLUEPRINT-CLEANUP-2026-12-17`；基线 `9a44a65d8`）**：
+> - **A 段仍为空**：无新实现项可自推；串行槽位空。
+> - **B 段已消费**：C-56 真实稿件/英文另批已执行（11-24）、UI-706/707/709/710 已按台账翻正（11-24）、C-32 已清偿（BLOCK-211）、G0 qualified 视觉证据已按 11-24 裁决收口（5PNG/4 唯一态诚实红维持不补拍）。**仍未裁**：C-50 跨机调度（维持不做登记）、D-04 i18n（不做）、C-26/C-27 judge 预算（不批）。
+> - **C 类外部条件**：D-01 Result Studio requalification 已随 BLOCK-522 销号（RS 产品面物理删除、资格对象不存在）；D-03 Windows 签名、D-05 Q9 平台项、G1 序列3 SUS 渠道、序列5 签名/公证（可选非硬门，不阻塞 G1）仍有效；C-01/C-12/C-15 观察态、C-EXT-2 维持 deferred。
+> - **新增挂待裁决**：SEC-1 公网证书/域名（`HOST-SDK-POST-1.0-OPTIMIZATION-PLAN-2026-12-15` 归 reference 后转入，等外部条件 + owner 发令）；PROTO-2 protocol v2 wait_feedback（等 protocol v1 反馈）。
+> - **本轮已收官**：`REPAIR-ROADMAP-2026-12-07`（W1–W11 全收口，completed）、`PRODUCT-UPGRADE-PLAN-2026-12-14`（14/14 包，completed）、`AGENT-KERNEL-SDK-PLAN-2026-12-15`（S/H 全收口 + 7 仓 19 包，completed；对外发布待 owner）、`QODER-ESSENCE-ABSORPTION`（✅95/⛔7=102，completed）；3 份过时蓝图（next-work-blueprint-2026-11-16 / next-phase-e2e-plan-2026-11-17 / next-phase-w10-handoff-2026-12-08）归档至 `docs/archive/blueprints/`。
+> - **转入遗留观察项**：docs-touch 30 天占比 <30% 未达（基线 70.38%）；工具契约 2 条删除候选（`generate_methods`/`verify_state`）ownerDecision=pending；工具按需加载扩展待裁；18 项未跟踪 WIP 待 owner 处置；UI 台账 48 条 in_progress（含观察批保留 12 条；无偏好裁决不代签）。
+
 > 发令：用户「没做的可以规划一下」+「push，这个计划也 push」。本文件是**规划入口**（living-plan），非工作包、不占串行槽位；任何项开工仍需用户发令。
 > 基线（2026-12-07 现读）：串行槽位=修复总计划 W4 批次 active（W3-REM 已收口 commit 08eccba26）；AUDIT-LOG 头部最后=W3-REM 收口（30 红文件→0 红）；registry 活跃 canonical 16 条。Q-MATRIX 计数现读为准，不在本行冻结。
 > 证据源：`docs/AUDIT-LOG.md`、`docs/pending-work-backlog.md`、`docs/ui-productization-audit.md`、`docs/DOC-REGISTRY.json`、`docs/c56-paper-writing-manual-draft-2026-11-19.md`（code-explorer 现读 37 工具调用）。

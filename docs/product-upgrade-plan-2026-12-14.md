@@ -2,6 +2,7 @@
 
 > **用户裁决**：2026-12-14「行 按照你的建议列出详细的工作计划，接下来会按照这个计划推进下去。」
 > **文档定位**：`PRODUCT-UPGRADE-PLAN-2026-12-14` · canonical living-plan（不占串行工作包槽位，不自动开工；每个工作包开工仍需发令）。
+> **状态**：`completed`（2026-12-15 UPG-P0-01…UPG-P2-04 共 14 包全部收口；2026-12-17 `BLUEPRINT-CLEANUP-2026-12-17` 状态归位）。遗留观察项（docs-touch 30 天占比 <30% 未达、工具契约 2 条删除候选 `generate_methods`/`verify_state` ownerDecision=pending、按需加载扩展待裁、18 项未跟踪 WIP 待 owner 处置）已转记入本轮蓝图清理结论与 `docs/remaining-work-plan-2026-11-23.md`，不重开本计划。
 > **阶段口径**：G0 永久 maintained · G1 进行中（六序按令推进）。本计划不重启 G1 六序、不触碰 G1+ 范畴（Provider 矩阵 / 公证签名 / GA / 远程发布）。
 > **与既有计划的关系**：`docs/repair-roadmap-2026-12-07.md` W1–W11 本机可推进项已收口；本计划是下一阶段的**产品升级主线**，吸收 W4-11（规则去重）、W4-10（仓库体量）、W4-07（治理写放大）等待续项。两文档 truthDomain 不同，不互为副本。
 

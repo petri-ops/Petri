@@ -10,11 +10,31 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 264,
+    "documentCount": 265,
     "lastUpdated": "2026-12-17",
-    "managedMarkdown": 239
+    "managedMarkdown": 237
   },
   "documents": [
+    {
+      "id": "BLUEPRINT-CLEANUP-2026-12-17",
+      "path": "docs/blueprint-cleanup-plan-2026-12-17.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "blueprint-cleanup",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "COMPLETED",
+      "tags": [
+        "governance",
+        "blueprint",
+        "cleanup",
+        "work-package"
+      ],
+      "registeredAt": "2026-12-17",
+      "notes": "蓝图清理与状态归位（completed · 用户发令「所有列出的内容都需要完成修改」）：W1 翻正 5 份已完成蓝图状态（product-upgrade→completed / agent-kernel-sdk→completed / qoder→completed / repair-roadmap→completed / host-sdk-post→reference）；W2 归档 3 份过时蓝图（next-work-blueprint-2026-11-16 / next-phase-e2e-plan-2026-11-17 / next-phase-w10-handoff-2026-12-08 → docs/archive/blueprints/）；W3 修订 G0-LF §28 / remaining-work-plan 基线 / host-remaining-design-map 13→19；W4 task 清账 + 契约测试 + closeout。 收口：W1 翻正 5 份（product-upgrade/agent-kernel-sdk/qoder/repair-roadmap→completed，host-sdk-post→reference）；W2 归档 3 份至 docs/archive/blueprints/；W3 修订 G0-LF §28 / remaining-work-plan / host-remaining-design-map 13→19；W4 task 清账（9→0）+ 契约测试 5/5 + closeout 全绿；证据 acceptance/blueprint-cleanup-2026-12-17/。",
+      "lastVerifiedAt": "2026-12-17"
+    },
     {
       "id": "UI-767-PACKAGED-ACCEPTANCE-2026-12-17",
       "path": "docs/ui-767-packaged-acceptance-plan-2026-12-17.md",
@@ -223,7 +243,7 @@
         "host",
         "refactor"
       ],
-      "notes": "主仓未抽层（壳层/服务层/共享后端/前端）细化清单与设计模式梳理（只读零改动）：规模计数、模式、耦合点、重构候选评估。"
+      "notes": "主仓未抽层（壳层/服务层/共享后端/前端）细化清单与设计模式梳理（只读零改动）：规模计数、模式、耦合点、重构候选评估。 （2026-12-17 BLUEPRINT-CLEANUP-2026-12-17 修订：13→19 链接、三独立仓→七独立仓、shared-packages 4 文件/52 行（shared-copilot 已迁 petri-copilot-ui）、runtime shim 口径、HOST-REFACTOR-BF/F2/F3 后行数与 shim 现状。）"
     },
     {
       "id": "PETRI-ARCHITECTURE-OVERVIEW-2026-12-17",
@@ -361,12 +381,12 @@
       "id": "HOST-SDK-POST-1.0-OPTIMIZATION-PLAN-2026-12-15",
       "path": "docs/host-sdk-post-1.0-optimization-plan-2026-12-15.md",
       "kind": "living-plan",
-      "status": "planned",
+      "status": "reference",
       "canonical": true,
       "truthDomain": "host-sdk-post-1.0-plan",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "DRAFT-PENDING-OWNER-PRIORITY",
+      "phase": "REFERENCE",
       "tags": [
         "agent-kernel",
         "sdk",
@@ -376,7 +396,8 @@
         "plan"
       ],
       "registeredAt": "2026-12-15",
-      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。 2026-12-15 EVAL-1 已收口（代码 638902c8f）；REL-1 等后续包未启动。 2026-12-15 REL-1 已收口（代码 2640854e2）；后续包未启动。 2026-12-15 TOOL-1 已收口（代码 64390fbcd）；TOOL-2 已收口（代码 207039367）；ORCH-1 已收口（代码 e193aeebf）；ORCH-2 已收口（代码 e7eeb55d8）；PKG-1 已收口（代码 ccfc818ec + CI run 49540280098）；SEC-1/HA-1/PROTO-2 等后续包未启动。"
+      "notes": "2026-12-15 Host SDK 1.0 后续优化规划（docs-only，未实施）：P0 可观测/ eval 门禁+性能成本基线/版本 pin+灰度回滚；P1 工具开放（workspace_replace→workspace_exec/后台进程）与协议化编排接线（protocol server → Task API，含 swarm 缺口）；P2 打包（x64 DMG/Windows NSIS）与公网证书替换内部 CA；P3 多副本 HA 与 protocol v2；含优先级/依赖/验收门/风险待决。 2026-12-15 用户发令开工 P0 首包 OBS-1 并已收口（代码 9973fa964；EVAL-1/REL-1 等后续包未启动）。 2026-12-15 EVAL-1 已收口（代码 638902c8f）；REL-1 等后续包未启动。 2026-12-15 REL-1 已收口（代码 2640854e2）；后续包未启动。 2026-12-15 TOOL-1 已收口（代码 64390fbcd）；TOOL-2 已收口（代码 207039367）；ORCH-1 已收口（代码 e193aeebf）；ORCH-2 已收口（代码 e7eeb55d8）；PKG-1 已收口（代码 ccfc818ec + CI run 49540280098）；SEC-1/HA-1/PROTO-2 等后续包未启动。 （2026-12-17 BLUEPRINT-CLEANUP-2026-12-17 状态归位） 仅剩 SEC-1 hold（公网证书/域名外部条件）与 PROTO-2 wait_feedback（等 v1 反馈）未启动，挂待裁决。",
+      "lastVerifiedAt": "2026-12-17"
     },
     {
       "id": "BLOCK-491",
@@ -599,21 +620,21 @@
     },
     {
       "id": "NEXT-WORK-BLUEPRINT-2026-11-16",
-      "path": "docs/next-work-blueprint-2026-11-16.md",
+      "path": "docs/archive/blueprints/next-work-blueprint-2026-11-16.md",
       "kind": "living-plan",
-      "status": "active",
-      "canonical": true,
-      "truthDomain": "next-work-blueprint-2026-11-16",
-      "entrypoint": "docs/next-steps-roadmap.md",
+      "status": "archived",
+      "canonical": false,
+      "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
       "tags": [
         "blueprint",
         "living-plan",
         "execution-runlist",
         "block-454",
-        "settings-ia"
+        "settings-ia",
+        "archived"
       ],
-      "notes": "下一阶段统一工作蓝图（2026-11-16，用户「重整蓝图覆盖接下来所有事」）：当前唯一 active 执行蓝图（living-plan，不占单包槽位）。W1-W6=BLOCK-454 P1-P6 串行（P6 暂缓）；W7=设置页 IA v2 实施（待裁决插队）；W8=UI-703 信息密度收口（已纠正撞号）；W9=遗留治理清账（post-h9 换机红+失败后台任务）；W10=排队规划大纲。含每 item 边界/依赖/验收/产物 + 7 个用户决策点。next-steps-roadmap 为其指针。",
+      "notes": "下一阶段统一工作蓝图（2026-11-16，用户「重整蓝图覆盖接下来所有事」）：当前唯一 active 执行蓝图（living-plan，不占单包槽位）。W1-W6=BLOCK-454 P1-P6 串行（P6 暂缓）；W7=设置页 IA v2 实施（待裁决插队）；W8=UI-703 信息密度收口（已纠正撞号）；W9=遗留治理清账（post-h9 换机红+失败后台任务）；W10=排队规划大纲。含每 item 边界/依赖/验收/产物 + 7 个用户决策点。next-steps-roadmap 为其指针。 （2026-12-17 BLUEPRINT-CLEANUP-2026-12-17 归档：W1–W11 全 completed，锚点停在 2026-11-17；迁 docs/archive/blueprints/。）",
       "registeredAt": "2026-11-16",
       "lastVerifiedAt": "2026-12-07"
     },
@@ -1906,7 +1927,8 @@
       "truthDomain": "g0-living-foundation",
       "entrypoint": "docs/README.md",
       "archivePolicy": "never_archive",
-      "lastVerifiedAt": "2026-12-07"
+      "lastVerifiedAt": "2026-12-17",
+      "notes": " （2026-12-17 BLUEPRINT-CLEANUP-2026-12-17 小修：§28 Result Studio 表述改为已退役/BLOCK-522 口径，永久 maintained 不变。）"
     },
     {
       "id": "G0-RS",
@@ -3031,7 +3053,7 @@
       "capability": "qoder-essence-absorption",
       "path": "docs/qoder-essence-absorption-plan.md",
       "kind": "vision",
-      "status": "planned",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "qoder-essence-absorption",
       "entrypoint": "docs/doc-index-2026-10.md",
@@ -3049,7 +3071,8 @@
         "mcp",
         "G0"
       ],
-      "notes": "方向母纲（planned）；2026-10-21 P0 对账：Q5/P2-UI/P2b 切片/Q6 切片/P3 切片/Q8 切片/Q9 切片均已 completed。**2026-10-22 回写**：BLOCK-238/239/240/241/242/243 收口后 Q-MATRIX **✅32 / 🟡47 / 🔴16 / ⛔7 = 102**；**BLOCK-244（Q1-REM）收口后再回写为 ✅39 / 🟡42 / 🔴14 / ⛔7 = 102**（A1/A5/A7/A8/C5/C19/D3→✅，A2 仍 🟡 只剩模型意图解释）；剩余收敛到 §6.5 队列（Q2/Q2b/Q3/Q4a/Q7/Q4b/Q5-REM/Q6-REM/Q8-REM/Q9-REM/P4-REM + V-REM UI-544/545/546 实机腿）。"
+      "notes": "方向母纲（planned）；2026-10-21 P0 对账：Q5/P2-UI/P2b 切片/Q6 切片/P3 切片/Q8 切片/Q9 切片均已 completed。**2026-10-22 回写**：BLOCK-238/239/240/241/242/243 收口后 Q-MATRIX **✅32 / 🟡47 / 🔴16 / ⛔7 = 102**；**BLOCK-244（Q1-REM）收口后再回写为 ✅39 / 🟡42 / 🔴14 / ⛔7 = 102**（A1/A5/A7/A8/C5/C19/D3→✅，A2 仍 🟡 只剩模型意图解释）；剩余收敛到 §6.5 队列（Q2/Q2b/Q3/Q4a/Q7/Q4b/Q5-REM/Q6-REM/Q8-REM/Q9-REM/P4-REM + V-REM UI-544/545/546 实机腿）。 （2026-12-17 BLUEPRINT-CLEANUP-2026-12-17 状态归位） Q-MATRIX 全落点（✅95/🟡0/🔴0/⛔7=102），§6.5 清零。",
+      "lastVerifiedAt": "2026-12-17"
     },
     {
       "id": "BLOCK-273-RESIZE-AFFORDANCE-GRADIENT",
@@ -4244,9 +4267,9 @@
     {
       "id": "NEXT-PHASE-E2E-PLAN-2026-11-17",
       "capability": "next-phase-e2e",
-      "path": "docs/next-phase-e2e-plan-2026-11-17.md",
+      "path": "docs/archive/blueprints/next-phase-e2e-plan-2026-11-17.md",
       "kind": "reference",
-      "status": "planned",
+      "status": "archived",
       "canonical": false,
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
@@ -4255,10 +4278,11 @@
         "execution-plan",
         "batched-ruling",
         "decision-material",
-        "G0"
+        "G0",
+        "archived"
       ],
       "registeredAt": "2026-11-17",
-      "notes": "2026-11-17 下一阶段端到端执行计划（批量裁决优化版，配套 NEXT-PHASE-E2E-PROMPT）：§0 相对旧 E2E 优化点表；§1 自动化前置硬门；§2 三分类判定表（A 全满足自动/B 命中任一裁决/C 立即停）；§3 A 类任务卡 W-1 后台任务对账/W-2 状态与 canonical 复核/W-3 只读探针（七字段）；§4 B 类批次 B-1..B-10（U-3D-D1~D5/U-G2/G3/D8/post-h9 D5/UI-706/707 观感签字，观感不提供代签选项）+ 一次性批复模板；§5 集中裁决触发时机（A 全收口/无其它自动项/C 例外立即停）；§6 依赖图与风险；§7 验收与回退；§8 完成语义（自动段完成≠整体完成）。kind=reference status=planned，不启动工作包。G0 开发期常态 · 不外推 packaged/Provider/GA。"
+      "notes": "2026-11-17 下一阶段端到端执行计划（批量裁决优化版，配套 NEXT-PHASE-E2E-PROMPT）：§0 相对旧 E2E 优化点表；§1 自动化前置硬门；§2 三分类判定表（A 全满足自动/B 命中任一裁决/C 立即停）；§3 A 类任务卡 W-1 后台任务对账/W-2 状态与 canonical 复核/W-3 只读探针（七字段）；§4 B 类批次 B-1..B-10（U-3D-D1~D5/U-G2/G3/D8/post-h9 D5/UI-706/707 观感签字，观感不提供代签选项）+ 一次性批复模板；§5 集中裁决触发时机（A 全收口/无其它自动项/C 例外立即停）；§6 依赖图与风险；§7 验收与回退；§8 完成语义（自动段完成≠整体完成）。kind=reference status=planned，不启动工作包。G0 开发期常态 · 不外推 packaged/Provider/GA。 （2026-12-17 BLUEPRINT-CLEANUP-2026-12-17 归档：六档序列与 A/B 任务卡全部消费完，规则已被现行治理取代；迁 docs/archive/blueprints/。）"
     },
     {
       "id": "BLOCK-459",
@@ -5005,8 +5029,8 @@
         "docs/remaining-work-plan-2026-11-23.md"
       ],
       "registeredAt": "2026-11-23",
-      "notes": "2026-11-23 用户「没做的可以规划一下 / 这个计划也 push」——现读 canonical 后一次列全剩余项的四类规划入口（A可自推空/B等用户裁决8项/C等外部条件/D已done未翻状态）。living-plan 不占串行工作包槽位、不自动开工；任何项开工仍需发令。证据源 AUDIT-LOG/pending-work-backlog/ui-productization-audit/DOC-REGISTRY/manual draft。G0 开发期常态·不外推 packaged/Provider/GA.",
-      "lastVerifiedAt": "2026-12-07"
+      "notes": "2026-11-23 用户「没做的可以规划一下 / 这个计划也 push」——现读 canonical 后一次列全剩余项的四类规划入口（A可自推空/B等用户裁决8项/C等外部条件/D已done未翻状态）。living-plan 不占串行工作包槽位、不自动开工；任何项开工仍需发令。证据源 AUDIT-LOG/pending-work-backlog/ui-productization-audit/DOC-REGISTRY/manual draft。G0 开发期常态·不外推 packaged/Provider/GA. （2026-12-17 BLUEPRINT-CLEANUP-2026-12-17 刷新：基线 9a44a65d8；A 段空；B 段已消费/未裁更新；C 类 D-01 随 BLOCK-522 销号；新增 SEC-1/PROTO-2 挂待裁决；遗留观察项转入。）",
+      "lastVerifiedAt": "2026-12-17"
     },
     {
       "id": "BLOCK-511",
@@ -5274,7 +5298,7 @@
       "id": "REPAIR-ROADMAP-2026-12-07",
       "path": "docs/repair-roadmap-2026-12-07.md",
       "kind": "roadmap",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "repair-queue",
       "entrypoint": "docs/README.md",
@@ -5285,15 +5309,15 @@
         "roadmap",
         "review-followup"
       ],
-      "notes": "2026-12-06 全项目只读审查的修复与优化总计划（151 项 + 12 项已清偿，W1–W11 + G1 余项批次）；用户 2026-12-07「开整 不用问我都是行」= 8 项裁决全批。批次执行序以 §1 为准；G1 六序与 B/C 类等裁决仍以 remaining-work-plan / G1 EXECUTION-PLAN 为准。"
+      "notes": "2026-12-06 全项目只读审查的修复与优化总计划（151 项 + 12 项已清偿，W1–W11 + G1 余项批次）；用户 2026-12-07「开整 不用问我都是行」= 8 项裁决全批。批次执行序以 §1 为准；G1 六序与 B/C 类等裁决仍以 remaining-work-plan / G1 EXECUTION-PLAN 为准。 （2026-12-17 BLUEPRINT-CLEANUP-2026-12-17 状态归位） W1–W11 全部收口（含 W10-01/02/05/06 于 2026-12-09 收口）；§1 表头状态滞后已注记。",
+      "lastVerifiedAt": "2026-12-17"
     },
     {
       "id": "NEXT-PHASE-W10-HANDOFF-2026-12-08",
-      "path": "docs/next-phase-w10-handoff-2026-12-08.md",
+      "path": "docs/archive/blueprints/next-phase-w10-handoff-2026-12-08.md",
       "kind": "roadmap",
-      "status": "active",
-      "canonical": true,
-      "truthDomain": "next-phase-w10-handoff-20261208",
+      "status": "archived",
+      "canonical": false,
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
       "registeredAt": "2026-12-08",
@@ -5301,22 +5325,24 @@
         "e2e-prompt",
         "handoff",
         "w10",
-        "G0"
+        "G0",
+        "archived"
       ],
-      "notes": "W8/W9 收口后交接（advice_only）：W10 产品向 11 项盘点 + §2 自包含七要素提示词；方向裁决项不预授权，观感零代签。"
+      "notes": "W8/W9 收口后交接（advice_only）：W10 产品向 11 项盘点 + §2 自包含七要素提示词；方向裁决项不预授权，观感零代签。 （2026-12-17 BLUEPRINT-CLEANUP-2026-12-17 归档：W10 可执行项 7/7 已于 2026-12-09 收口，纯历史交接；迁 docs/archive/blueprints/。）"
     },
     {
       "id": "PRODUCT-UPGRADE-PLAN-2026-12-14",
       "path": "docs/product-upgrade-plan-2026-12-14.md",
       "kind": "living-plan",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "product-upgrade-plan",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
       "registeredAt": "2026-12-14",
-      "lastVerifiedAt": "2026-12-14",
-      "notes": "2026-12-14 用户裁决「行 按照你的建议列出详细的工作计划，接下来会按照这个计划推进下去」：产品升级蓝图三阶段（P0 减重与主线收口→P1 Agent 内核深化→P2 生态与飞轮），含工作包明细与验收指标；逐包发令、不自动开工。"
+      "lastVerifiedAt": "2026-12-17",
+      "notes": "2026-12-14 用户裁决「行 按照你的建议列出详细的工作计划，接下来会按照这个计划推进下去」：产品升级蓝图三阶段（P0 减重与主线收口→P1 Agent 内核深化→P2 生态与飞轮），含工作包明细与验收指标；逐包发令、不自动开工。 （2026-12-17 BLUEPRINT-CLEANUP-2026-12-17 状态归位） UPG-P0-01…UPG-P2-04 共 14 包全部收口（2026-12-14/15）；遗留观察项转记入 remaining-work-plan。",
+      "phase": "COMPLETED"
     },
     {
       "id": "DOC-INDEX-2026-11",
@@ -5338,14 +5364,14 @@
       "id": "AGENT-KERNEL-SDK-PLAN-2026-12-15",
       "path": "docs/agent-kernel-sdk-plan-2026-12-15.md",
       "kind": "living-plan",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "agent-kernel-sdk",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "S0-S11 DONE + G-10 smoke + closeout cleanup + local protocol loopback + Aliyun boundary review + Aliyun deployment (D1-D9 deployed/verified) + petri-server cloud cutover + kernel tools extend + kernel tools policy/approval (workspace_write approval channel + persistence, cloud release f0fab04eb verified) + in-repo SDK/gap/adapter/deep-module/packaging/versioning/external-conditions; external publish not executed + host-sdk H1-H5 completed / in-repo 1.0 frozen",
+      "phase": "COMPLETED",
       "registeredAt": "2026-12-15",
-      "lastVerifiedAt": "2026-12-15",
+      "lastVerifiedAt": "2026-12-17",
       "tags": [
         "agent-kernel",
         "sdk",
@@ -5353,7 +5379,7 @@
         "ports",
         "queue"
       ],
-      "notes": "2026-12-15 用户裁决「UPG 全部完成之后再做比较好，可以先立项，排上队」：通用 Agent 内核 SDK 边界化立项排队（planned；不占串行槽位、不自动开工）；排 UPG-P0-01…UPG-P2-04 全部收口后逐包发令（S0 边界测绘 → S1 仓内抽包 core/packages/kernel + Petri 第一宿主 → S2 第二宿主 demo → S3 对外 SDK 另行裁决）。2026-12-15 用户预授权连续推进：S0 边界测绘、S1 仓内抽包（@petri/kernel 0.1.0/7 ports/state/runtime/边界门禁）、S2 第二宿主 kernel-cli + 编排 Task API、S3 仓内 SDK 面（协议 v1/兼容矩阵/TS+Python+Java 薄 client/Quickstart）全部收口；2026-12-15 用户「继续」：S4 二批抽取（30 文件/3,022 行）、S5 缺口补强（参考 adapter/planner+--auto-plan/模拟 packaged 布局）收口；G-03/G-04/G-07/G-09/G-10 保持外部或待 owner；独立仓 / npm publish 未执行。2026-12-15 用户裁决「先做下一批宿主 adapter 迁移」：S6 迁移 env 耦合 2 文件至 kernel DI、providers/logger/ai-usage/文件存储 + db/route adapters 至 core/packages/kernel-adapters（17 文件）+ adapter 边界门禁；深层宿主组合模块 G-15 留下一批。2026-12-15 用户发令 S7-DEEP-HOST-MODULES：S7 迁移 harness-integration/post-turn/result-files/job-provenance/tool-result-misc；剩余 G-16 留下一批。2026-12-15 用户确认 S7 并同意继续推进：S8 迁移 approval 策略/权限 4 模块 + incident-log + preflight；剩余 G-17 留下一批。2026-12-15 用户确认继续并开工 KERNEL-SDK-S9-REMAINING-HOST-MODULES：S9 迁移 G-17 剩余深层宿主模块 11 模块/3,587 行（tools-executor 核心/active-job/job-support/job-run-finalizer/private-file-handlers/ssh-direct-cluster、agent-resilience、conversation-compaction、memory-vectors、funnel-log/job-events）至 kernel-adapters 工厂 + 宿主薄 binder；G-17 全部收口。2026-12-15 用户明确「可以打安装包、做好版本控制，但不需要发布」：S10 重打 macOS arm64 DMG 并实测真实 packaged `Resources/core/packages` 加载（kernel 0.2.0/contract 1/runtime completed packaged-ok、SDK 1.0.0-preview.2）；kernel/adapters/cli 0.2.0、kernel-sdk 1.0.0-preview.2 + 包级 CHANGELOG（private、未发布）；x64 下载超时/NSIS 环境限制如实登记。2026-12-15 用户完成 KERNEL-SDK-EXTERNAL-CONDITIONS 裁决并落地 S11：G-03 Java client 经 JDK17 编译+kernel-cli --protocol 实测通过；G-09 protocol v1 仓内冻结基线（in-repo-frozen-preview、不公告、schema sha256 锁定、breaking-only-major，版本保持 preview）；G-10 按裁决 C 本地 OpenAI-compatible 端点待提供（adapter/CLI 缺配置 fail-closed 已验）；G-04 确认不发布/private。2026-12-15 用户确认本地 DeepSeek 端点并落地 G-10：profile deepseek-chat/openai-compatible/https://api.deepseek.com/deepseek-flash，credential-store.get('deepseek') 内存解密（key 零落盘/零输出），单次最小 kernel-cli --provider openai-compatible smoke completed/usage 294+2/792ms/output OK；G-03/G-09/G-10 全部收口。2026-12-15 收尾整理工作包：旧 shim/binder 台账（29+27+24 保留）、core/三层+9 子包 README、canonical JSON/helper/常量/60 零引用导出收缩/本机缓存清理、边界入口统一（S6–S9 重复用例合并 + closeout gate）、归档索引（阶段证据保留原位）。2026-12-15 本地 protocol 回环验证：独立 server（127.0.0.1/Bearer/SSE/tool_call/stateFile/重连）+ petri-server 网络 client（不回落 in-process kernel）；冻结 protocol v1 schema 未改；E2E 鉴权/事件流/回调/重启恢复/重连/410 明确错误全过。2026-12-15 阿里云部署边界评审（只读/不操作云）：文档 docs/aliyun-deployment-boundary-review-2026-12-15.md（TLS/SSE、鉴权与密钥、状态/HA、资源与 Node24-systemd、验收/回滚、风险未决 D1–D9、分步方案）。G0 永久 maintained · G1 进行中（六序按令推进）。 2026-12-15 阿里云部署实施（D1–D9 all_recommended）：Node v24.24.0 + release 03cface0f + systemd 127.0.0.1:47890（petri 用户、state 600、备份 timer 保留 7）+ nginx 443 独立 SNI/内部 CA/来源白名单 + DeepSeek 服务端 600 env（无 fallback）+ D8 /healthz/SSE 心跳 + D9 tool callback 幂等/权限/超时；TLS/反代端到端验收/真实 DeepSeek smoke/重启恢复/断线重连/崩溃自启/回滚演练全过；冻结 schema 未改、0 新依赖、未发布；文档 docs/aliyun-deployment-implementation-2026-12-15.md；证据 acceptance/aliyun-deployment-2026-12-15/。 2026-12-15 petri-server 云端 protocol 接入（PETRI-SERVER-CLOUD-CUTOVER）：env 驱动 TLS/SNI/CA/token（PETRI_KERNEL_EXECUTION_BACKEND=auto|protocol|local，local 回退）+ 新增 /api/kernel-protocol/{status,describe,capabilities,state,tasks}（JSON/SSE、echo 宿主回调、state/resume）+ 复用 client.js；真实 petri-server 端到端通过 DeepSeek smoke/SSE tool_call/重启恢复/断线重连/401/回退/泄漏审计；当前出口命中白名单无需改云端；0 新依赖、冻结 schema 未改、未发布；文档 docs/petri-server-cloud-cutover-2026-12-15.md；证据 acceptance/petri-server-cloud-cutover-2026-12-15/。 2026-12-15 petri-server 内核工具扩展（PETRI-SERVER-KERNEL-TOOLS-EXTEND）：共享目录单源 echo+只读 workspace_list/find/search/read 对齐云端 server 与宿主回调；host-tools 经 executeToolCall 在 accessMode=read 真实执行（D9 权限/幂等/超时/取消/结构化错误、context.projectId 绑定）+ client 取消传播；危险写/执行工具不入目录；云端 release b783a4ea5 发布（备份/回滚 03cface0f 保留、nginx/env 未改）；真实 DeepSeek+workspace_read SSE 往返/错误/权限拒绝/危险排除/泄漏审计/本地回归 12/12 全过；0 新依赖、冻结 schema 未改、未发布；文档 docs/petri-server-kernel-tools-extend-2026-12-15.md；证据 acceptance/petri-server-kernel-tools-extend-2026-12-15/。 2026-12-15 petri-server 工具策略/审批（PETRI-SERVER-KERNEL-TOOLS-POLICY）：目录 capability/风险元数据单源，开放 workspace_write（write/R2/workspace-write/需审批）；host-policy 宿主最终门（只读 allow/写默认 approval/deny 开关）；持久化本地审批通道（approval_persistence kind=protocol_approval、指纹/幂等/一次性消费/超时/取消/防篡改/重启历史）+ /api/kernel-protocol/approvals + 路由 JSON/SSE Abort；云端 release f0fab04eb 发布（备份/回滚 b783a4ea5 保留、nginx/env 未改）；真实 DeepSeek 云端审批通过/拒绝/权限拒绝/取消/超时/重启恢复/泄漏审计与本地回归 16/16 全过；0 新依赖、冻结 schema 未改、未发布；限制：在途任务跨重启不续跑、仅 workspace_write、不支持 updatedInput、审批 TTL<云端 tool timeout、内部 CA/静态 token/单实例不变。文档 docs/petri-server-kernel-tools-policy-2026-12-15.md；证据 acceptance/petri-server-kernel-tools-policy-2026-12-15/。 2026-12-15 冗余清理：标题由 planned/queued 更新为 S0–S11 与 host-sdk H1–H5 已收口 / 仓内 1.0 冻结，准入说明同步。"
+      "notes": "2026-12-15 用户裁决「UPG 全部完成之后再做比较好，可以先立项，排上队」：通用 Agent 内核 SDK 边界化立项排队（planned；不占串行槽位、不自动开工）；排 UPG-P0-01…UPG-P2-04 全部收口后逐包发令（S0 边界测绘 → S1 仓内抽包 core/packages/kernel + Petri 第一宿主 → S2 第二宿主 demo → S3 对外 SDK 另行裁决）。2026-12-15 用户预授权连续推进：S0 边界测绘、S1 仓内抽包（@petri/kernel 0.1.0/7 ports/state/runtime/边界门禁）、S2 第二宿主 kernel-cli + 编排 Task API、S3 仓内 SDK 面（协议 v1/兼容矩阵/TS+Python+Java 薄 client/Quickstart）全部收口；2026-12-15 用户「继续」：S4 二批抽取（30 文件/3,022 行）、S5 缺口补强（参考 adapter/planner+--auto-plan/模拟 packaged 布局）收口；G-03/G-04/G-07/G-09/G-10 保持外部或待 owner；独立仓 / npm publish 未执行。2026-12-15 用户裁决「先做下一批宿主 adapter 迁移」：S6 迁移 env 耦合 2 文件至 kernel DI、providers/logger/ai-usage/文件存储 + db/route adapters 至 core/packages/kernel-adapters（17 文件）+ adapter 边界门禁；深层宿主组合模块 G-15 留下一批。2026-12-15 用户发令 S7-DEEP-HOST-MODULES：S7 迁移 harness-integration/post-turn/result-files/job-provenance/tool-result-misc；剩余 G-16 留下一批。2026-12-15 用户确认 S7 并同意继续推进：S8 迁移 approval 策略/权限 4 模块 + incident-log + preflight；剩余 G-17 留下一批。2026-12-15 用户确认继续并开工 KERNEL-SDK-S9-REMAINING-HOST-MODULES：S9 迁移 G-17 剩余深层宿主模块 11 模块/3,587 行（tools-executor 核心/active-job/job-support/job-run-finalizer/private-file-handlers/ssh-direct-cluster、agent-resilience、conversation-compaction、memory-vectors、funnel-log/job-events）至 kernel-adapters 工厂 + 宿主薄 binder；G-17 全部收口。2026-12-15 用户明确「可以打安装包、做好版本控制，但不需要发布」：S10 重打 macOS arm64 DMG 并实测真实 packaged `Resources/core/packages` 加载（kernel 0.2.0/contract 1/runtime completed packaged-ok、SDK 1.0.0-preview.2）；kernel/adapters/cli 0.2.0、kernel-sdk 1.0.0-preview.2 + 包级 CHANGELOG（private、未发布）；x64 下载超时/NSIS 环境限制如实登记。2026-12-15 用户完成 KERNEL-SDK-EXTERNAL-CONDITIONS 裁决并落地 S11：G-03 Java client 经 JDK17 编译+kernel-cli --protocol 实测通过；G-09 protocol v1 仓内冻结基线（in-repo-frozen-preview、不公告、schema sha256 锁定、breaking-only-major，版本保持 preview）；G-10 按裁决 C 本地 OpenAI-compatible 端点待提供（adapter/CLI 缺配置 fail-closed 已验）；G-04 确认不发布/private。2026-12-15 用户确认本地 DeepSeek 端点并落地 G-10：profile deepseek-chat/openai-compatible/https://api.deepseek.com/deepseek-flash，credential-store.get('deepseek') 内存解密（key 零落盘/零输出），单次最小 kernel-cli --provider openai-compatible smoke completed/usage 294+2/792ms/output OK；G-03/G-09/G-10 全部收口。2026-12-15 收尾整理工作包：旧 shim/binder 台账（29+27+24 保留）、core/三层+9 子包 README、canonical JSON/helper/常量/60 零引用导出收缩/本机缓存清理、边界入口统一（S6–S9 重复用例合并 + closeout gate）、归档索引（阶段证据保留原位）。2026-12-15 本地 protocol 回环验证：独立 server（127.0.0.1/Bearer/SSE/tool_call/stateFile/重连）+ petri-server 网络 client（不回落 in-process kernel）；冻结 protocol v1 schema 未改；E2E 鉴权/事件流/回调/重启恢复/重连/410 明确错误全过。2026-12-15 阿里云部署边界评审（只读/不操作云）：文档 docs/aliyun-deployment-boundary-review-2026-12-15.md（TLS/SSE、鉴权与密钥、状态/HA、资源与 Node24-systemd、验收/回滚、风险未决 D1–D9、分步方案）。G0 永久 maintained · G1 进行中（六序按令推进）。 2026-12-15 阿里云部署实施（D1–D9 all_recommended）：Node v24.24.0 + release 03cface0f + systemd 127.0.0.1:47890（petri 用户、state 600、备份 timer 保留 7）+ nginx 443 独立 SNI/内部 CA/来源白名单 + DeepSeek 服务端 600 env（无 fallback）+ D8 /healthz/SSE 心跳 + D9 tool callback 幂等/权限/超时；TLS/反代端到端验收/真实 DeepSeek smoke/重启恢复/断线重连/崩溃自启/回滚演练全过；冻结 schema 未改、0 新依赖、未发布；文档 docs/aliyun-deployment-implementation-2026-12-15.md；证据 acceptance/aliyun-deployment-2026-12-15/。 2026-12-15 petri-server 云端 protocol 接入（PETRI-SERVER-CLOUD-CUTOVER）：env 驱动 TLS/SNI/CA/token（PETRI_KERNEL_EXECUTION_BACKEND=auto|protocol|local，local 回退）+ 新增 /api/kernel-protocol/{status,describe,capabilities,state,tasks}（JSON/SSE、echo 宿主回调、state/resume）+ 复用 client.js；真实 petri-server 端到端通过 DeepSeek smoke/SSE tool_call/重启恢复/断线重连/401/回退/泄漏审计；当前出口命中白名单无需改云端；0 新依赖、冻结 schema 未改、未发布；文档 docs/petri-server-cloud-cutover-2026-12-15.md；证据 acceptance/petri-server-cloud-cutover-2026-12-15/。 2026-12-15 petri-server 内核工具扩展（PETRI-SERVER-KERNEL-TOOLS-EXTEND）：共享目录单源 echo+只读 workspace_list/find/search/read 对齐云端 server 与宿主回调；host-tools 经 executeToolCall 在 accessMode=read 真实执行（D9 权限/幂等/超时/取消/结构化错误、context.projectId 绑定）+ client 取消传播；危险写/执行工具不入目录；云端 release b783a4ea5 发布（备份/回滚 03cface0f 保留、nginx/env 未改）；真实 DeepSeek+workspace_read SSE 往返/错误/权限拒绝/危险排除/泄漏审计/本地回归 12/12 全过；0 新依赖、冻结 schema 未改、未发布；文档 docs/petri-server-kernel-tools-extend-2026-12-15.md；证据 acceptance/petri-server-kernel-tools-extend-2026-12-15/。 2026-12-15 petri-server 工具策略/审批（PETRI-SERVER-KERNEL-TOOLS-POLICY）：目录 capability/风险元数据单源，开放 workspace_write（write/R2/workspace-write/需审批）；host-policy 宿主最终门（只读 allow/写默认 approval/deny 开关）；持久化本地审批通道（approval_persistence kind=protocol_approval、指纹/幂等/一次性消费/超时/取消/防篡改/重启历史）+ /api/kernel-protocol/approvals + 路由 JSON/SSE Abort；云端 release f0fab04eb 发布（备份/回滚 b783a4ea5 保留、nginx/env 未改）；真实 DeepSeek 云端审批通过/拒绝/权限拒绝/取消/超时/重启恢复/泄漏审计与本地回归 16/16 全过；0 新依赖、冻结 schema 未改、未发布；限制：在途任务跨重启不续跑、仅 workspace_write、不支持 updatedInput、审批 TTL<云端 tool timeout、内部 CA/静态 token/单实例不变。文档 docs/petri-server-kernel-tools-policy-2026-12-15.md；证据 acceptance/petri-server-kernel-tools-policy-2026-12-15/。 2026-12-15 冗余清理：标题由 planned/queued 更新为 S0–S11 与 host-sdk H1–H5 已收口 / 仓内 1.0 冻结，准入说明同步。 （2026-12-17 BLUEPRINT-CLEANUP-2026-12-17 状态归位） S0–S11、H1–H5、阿里云部署全收口并已建 7 仓 19 包；唯一未执行项=对外独立仓远端/npm 发布（G-04 待 owner 发令）。"
     },
     {
       "id": "SHIM-RETIREMENT-LEDGER",

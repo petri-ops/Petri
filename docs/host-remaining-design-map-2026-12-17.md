@@ -1,15 +1,15 @@
 # 主仓未抽层：分层细化与设计模式梳理（2026-12-17）
 
-- **文档定位**：`reference`（在册 canonical · truthDomain `host-remaining-design-map`）——Petri 主仓中**未迁入三独立仓**部分的细化清单与设计模式梳理
-- **目的**：先了解其设计模式与耦合点，为后续「工程化高效开发 / 后续迭代可能需要的重构」提供依据；**本轮只读分析，零代码改动、零重构**
+- **文档定位**：`reference`（在册 canonical · truthDomain `host-remaining-design-map`）——Petri 主仓中**未迁入七独立仓**部分的细化清单与设计模式梳理
+- **目的**：先了解其设计模式与耦合点，为后续「工程化高效开发 / 后续迭代可能需要的重构」提供依据；**本轮只读分析，零代码改动、零重构**（2026-12-17 `BLUEPRINT-CLEANUP-2026-12-17` 同步 MAIN-REPO-EXTRACT 后的七仓十九包口径）
 - **依据**：2026-12-17 现读主仓代码与架构文档（`docs/architecture/petri-architecture-overview-2026-12-17.md`、`host/README.md`、`host/server/ARCHITECTURE.md`、`docs/development-module-map.md`、`docs/shim-retirement-ledger.md`、`docs/parallel-development-guide.md`）；计数为本机现读
-- **边界**：只有 `host/packages/` 13 包（kernel 6 + host-sdk 6 + runtime-kit 1）属于三独立仓；本文其余均为 Petri 宿主专属。
+- **边界**：`host/packages/` 19 包（7 独立仓：kernel 6 + host-sdk 7〔含 host-executors〕+ runtime-kit 1 + pack-sdk 1 + electron-backend/electron-security 2 + skill-sdk 1 + copilot-ui 1）属于七独立仓；本文其余均为 Petri 宿主专属。
 
 ## 0. 结论摘要
 
-1. **主仓剩下的不是「没抽完的内核」**，而是**产品宿主业务**：Electron 壳层（窗口/菜单/安全/IPC/进程/更新/运行时适配）、服务层 `petri-server`（路由/Agent 循环/MCP/工具/审批/包与插件/持久化）、共享后端（领域服务/执行器/模型网关/Result 服务/G0）、前端 SPA。内核、Host SDK、运行时引擎三块已分别在 `../petri-kernel`、`../petri-host-sdk`、`../petri-runtime-kit`。
+1. **主仓剩下的不是「没抽完的内核」**，而是**产品宿主业务**：Electron 壳层（窗口/菜单/安全/IPC/进程/更新/运行时适配）、服务层 `petri-server`（路由/Agent 循环/MCP/工具/审批/包与插件/持久化）、共享后端（领域服务/执行器/模型网关/Result 服务/G0）、前端 SPA。内核、Host SDK、运行时引擎等已迁出为七独立仓：`../petri-kernel`、`../petri-host-sdk`、`../petri-runtime-kit`、`../petri-pack-kit`、`../petri-shell-kit`、`../petri-skill-kit`、`../petri-copilot-ui`（2026-12-17 MAIN-REPO-EXTRACT E1–E6 后共 19 包）。
 2. **设计模式主线**：`薄入口 + composition root 装配`、`注册表模式`（IPC 通道表 / 路由表 / MCP 工具表 / 执行器与 pack registry）、`工厂 + 依赖注入`（`createXxx({deps})` / `createToolsExecutorModule(host)`）、`facade / adapter / shim`（旧路径兼容转发、Host SDK 薄适配）、`单写入 SQLite DAO`、`领域 helper 按子目录分组`、`单一真源契约`（tool-defs/capability catalog/SSE 事件/approval 台账）。
-3. **重构信号（先记录、不擅动）**：① 壳层 IPC 通道表与 `preload.js` 双写（sandbox 约束，已有机 Gate 守护）；② `server-main.js` 469 行 composition root + `routes/index.js` 54 组挂载 + `plugin-loader.js` 906 / `mcp/registry.js` 984 属高密度装配/注册中心；③ 71 项历史 shim/binder（25 shared-backend + 22 helpers shim + 24 kernel-adapters binder）在用不可删，处置期限 2027-06-30 / v2.0；④ `helpers/` 30 子目录 265 文件、`shared-backend/` 176 文件，靠约定与 `arch-cycles` 门禁约束；⑤ 前端 `frontend/src` 1028 文件 / 16.6 万行是最大单体面。
+3. **重构信号（先记录、不擅动；2026-12-17 HOST-REMAINING-REFACTOR / HOST-REFACTOR-BF·F2·F3 后现状）**：① 壳层 IPC 通道表与 `preload.js` 双写（sandbox 约束，已有机 Gate 守护）；② `server-main.js` 319 行 composition root（非顺序敏感块已抽 `host/server/boot/*`）+ `routes/index.js` 54 组挂载 + `plugin-loader.js` 678 / `mcp/registry.js` 596（B 去单体后）；③ 历史 shim/binder：纯 re-export 薄 shim 46 项已退场删除，保留 24 项 host binder（宿主 adapter）+ H2 宿主适配 3 + H5 已退役 client 1，处置期限 2027-06-30 / v2.0（见 `docs/shim-retirement-ledger.md`）；④ `helpers/` 30 子目录、`shared-backend/` 经 `arch-cycles` 门禁约束；⑤ 前端 `frontend/src` 是最大单体面（页面壳拆分后 `project-workspace.tsx` 619 行、13 个超预算文件全 ≤700）。
 4. **重构判据（治理 skill）**：只有出现「同处叠层修 ≥2 次」「同概念第二变体/近似重复 helper」「必须绕过既有抽象」才升级为重构；先有行为基线（拆前绿→拆后绿）再动手，扩范围需发令。
 
 ## 1. 未抽层规模实测（2026-12-17 本机现读）
@@ -17,14 +17,14 @@
 | 区域 | 路径 | 文件数 | 行数 | 角色 |
 | --- | --- | ---: | ---: | --- |
 | 壳层入口 | `src/main.js`、`src/preload.js` | 2 | 1724 | 主进程入口 / 沙箱预加载桥 |
-| 壳层主进程模块 | `src/main/`（含 `runtime-*.js` 12 个 2 行 shim 241 行、`gen-ui/`、`pack-ui/`） | 53 | 6431 | 窗口/菜单/安全/进程/运行时适配/自绘 UI 协议 |
+| 壳层主进程模块 | `src/main/`（含 `runtime-*.js` 12 个 241 行：10 个 2 行 shim + loader/wiring、`gen-ui/`、`pack-ui/`） | 53 | 6431 | 窗口/菜单/安全/进程/运行时适配/自绘 UI 协议 |
 | 壳层 IPC | `src/ipc/`（`channels.js` 注册表 + 6 个 `_` 基础设施 + 23 个域模块） | 36 | 5899 | `setupXxxIpc({deps})` 通道注册 |
 | 壳层其它 | `src/plugin/`（9 文件 963 行）、`src/database/`（317 行）、顶层更新/迁移/遥测/静态服务等 | 28 | ~4100 | 插件管理/迁移/更新/遥测 |
 | 服务层 | `host/server/`（顶层 21 文件 8845；`routes/` 87/14275；`helpers/` 265/41014（30 子目录+60 顶层文件）；`agent-tools/` 66/19098；`mcp/` 24/6454；`packs/` 25/7366；`mobile-gateway/` 8/2074；`kernel-protocol/` 6/1692；`db/` 4/1049；`jobs/` 1/368） | 507 | 102235 | 唯一本地业务后端 |
 | 共享后端 | `host/shared-backend/`（顶层 138 文件 34468；`executors/`、`llm-providers/`、`result-*-service/`、`g0/`、`governance/`、`git-adapter/`、`storage/`；含 25 个历史 shim） | 176 | 41182 | 领域服务与纯逻辑，被 server/脚本共用 |
-| 宿主共享包 | `host/shared-packages/`（shared-copilot / shared-pack-assets / shared-telemetry） | 9 | 1844 | 前端/脚本共享与单源白名单 |
+| 宿主共享包 | `host/shared-packages/`（shared-pack-assets / shared-telemetry；shared-copilot 已迁 `../petri-copilot-ui`） | 4 | 52 | 前端/脚本共享与单源白名单 |
 | 前端 SPA | `frontend/src/`（`pages/`、`components/`、`hooks/`、`lib/`、`themes/`、`desktopBridge.ts`） | 1028 | 166200 | React 18 + Vite + TS strict |
-| **三独立仓挂载** | `host/packages/` 13 个包级符号链接（kernel 6 / host-sdk 6 / runtime-kit 1） | 13 链接 | — | 非主仓代码（pin 挂载） |
+| **七独立仓挂载** | `host/packages/` 19 个包级符号链接（kernel 6 / host-sdk 7 / runtime-kit 1 / pack-sdk 1 / shell-kit 2 / skill-sdk 1 / copilot-ui 1） | 19 链接 | — | 非主仓代码（pin 挂载） |
 
 ## 2. 壳层（Electron 主进程）设计模式
 
@@ -111,7 +111,7 @@ server.js（薄 bootstrap：先占端口，失败 exit 77 零 DB 副作用）
 | **模型网关/Provider 层** | `shared-backend/llm-providers/`（多为指向 `host/packages/kernel-adapters|kernel/model` 的 shim；`model-gateway` 等） | 业务只经统一 Gateway；Provider 失败不静默换模型；凭据引用与能力声明走 config/credential-store |
 | **领域服务** | `result-changeset-service/`（7 文件 2692 行）、`result-replay-service/`、`result-studio-lifecycle/`、`result-studio-repository/`、`g0/`、`governance/`、`pack-*`/`plugin-sdk`、`execution-context/provenance`、`artifact-*`、`delivery-manifest`、`capability-*`、`federation-*`、`learning/*` | 被 server 与脚本复用；Result Studio 已退役但相关历史服务仍在库（产品语义另案） |
 | **历史 shim 兼容层** | `shared-backend/*.js` 25 项（如 `canonical-json` / `redaction` / `logger` / `loop-*` / `llm-providers/*`） | 指向 `host/packages/kernel|kernel-adapters|std` 的薄转发；台账期限 2027-06-30 / v2.0；新代码直连 packages |
-| **共享包** | `shared-packages/shared-copilot`、`shared-pack-assets`（路径安全 + MIME 单源）、`shared-telemetry`（白名单单源） | 被前端/脚本跨层相对 import；不是 npm 发布包 |
+| **共享包** | `shared-packages/shared-pack-assets`（路径安全 + MIME 单源）、`shared-telemetry`（白名单单源）；`shared-copilot` 已迁 `../petri-copilot-ui`（`@petri/copilot-ui`） | 被前端/脚本跨层相对 import；不是 npm 发布包 |
 
 ## 5. 前端 `frontend/src`（简述）
 
@@ -155,15 +155,15 @@ server.js（薄 bootstrap：先占端口，失败 exit 77 零 DB 副作用）
 >
 > 2026-12-17 F2：`HOST-REFACTOR-F2-2026-12-17` 继续拆分 `project-workspace.tsx`（1071→619 行，8 hook + 3 展示组件，行为零变化；降至 700 预算内并移除尺寸例外）。
 
-### 7.3 与三仓的分工提醒
+### 7.3 与七仓的分工提醒
 
-- 内核/Host SDK/runtime-kit 的行为改动只落其独立仓 + pin + `gate:kernel-repo`；主仓只保留薄 adapter/binder。
+- 内核/Host SDK/runtime-kit/pack-sdk/shell-kit/skill-sdk/copilot-ui 的行为改动只落其独立仓 + pin + 对应 `gate:*-repo`；主仓只保留薄 adapter/binder。
 - 主仓剩余层重构不得把业务重新塞回通用包（避免第二真源/复用倒退）。
 
 ## 8. 证据与来源（只读现读，2026-12-17）
 
 - 计数：`find`/`wc -l` 本机现读（排除 `node_modules`）；IPC 通道 `src/ipc/channels.js` 29 组 / 185 通道；路由注册表 `host/server/routes/index.js` 54 组；helpers 30 子目录 / 265 文件。
 - 规范与台账：`host/README.md`、`host/server/ARCHITECTURE.md`、`docs/development-module-map.md`、`docs/parallel-development-guide.md`、`docs/shim-retirement-ledger.md`、`docs/architecture/petri-architecture-overview-2026-12-17.md`。
-- 关联规划：`docs/tri-repo-residual-plan-2026-12-17.md`（三仓残余收尾，planned）。
+- 关联规划：`docs/tri-repo-residual-plan-2026-12-17.md`（三仓残余收尾，completed）；`docs/main-repo-extract-plan-2026-12-17.md`（主仓抽离 E0–E6，completed，7 仓 19 包）。
 
 > **2026-12-17 MAIN-REPO-EXTRACT E1–E5 后续注记**（本表保留为抽离前评估记录，不改写原数据）：主仓可独立件已按 D-1～D-6 抽离——E1 `pack-sdk` + pack 资产 → `../petri-pack-kit`；E2 后端所有权/监督器/端口守卫/ready-signal + 安全基线 → `../petri-shell-kit`；E3 技能引擎核心 → `../petri-skill-kit`；E4 `executors/*`（R/Python 执行器 + PyPool + child-env/runtime-paths）→ `../petri-host-sdk` 新包 `@petri/host-executors`（0.1.0-preview.0）；E5 `shared-copilot` → `../petri-copilot-ui`。`host/shared-packages/` 现仅余 `shared-pack-assets` / `shared-telemetry`；`host/packages` 现为 19 个包级符号链接（7 独立仓 19 包），`host/shared-backend/executors/*` 为薄 adapter（注入见 `executors-config.js`）。架构总览已同步。
