@@ -1,6 +1,4 @@
 import { useCallback, useSyncExternalStore } from 'react';
-import type { CopilotContext } from '@/lib/copilotContext';
-import type { ThinkingLevel } from './thinkingLevel';
 import { petriEvents, dispatchPetriEvent } from '@/lib/events';
 import {
   cancelAgentTask,
@@ -10,11 +8,9 @@ import {
   subscribeAgentTask,
   type AgentTaskTodoItem,
   type KnowledgeCitation,
-  type ChatMessage,
   type ToolCallEvent,
   type ToolOutputEvent,
   type ToolResultEvent,
-  type ResultEditProgressEvent,
   type StreamChatOptions,
 } from './copilotClient';
 export type { AgentTaskTodoItem, KnowledgeCitation } from './copilotClient';
@@ -23,8 +19,6 @@ import {
   mergeToolOutputActivity,
   mergeToolResultActivity,
 } from './toolActivity';
-import { formatErrorForUser } from './errorMessages';
-import { recordConversationFileChange } from './conversationChangesStore';
 import {
   clearConversationNotices,
   pushChildFinishedNotice,
@@ -62,6 +56,28 @@ import {
   settleModelSubAgent,
 } from './conversationRunStore/subAgentTasks';
 import type { ConversationRunSnapshot } from './conversationRunStore/types';
+import {
+  buildFinishedSnapshot,
+  buildPendingApproval,
+  buildStoppedSnapshot,
+  buildTaskFallbackSnapshot,
+  createInitialRunSnapshot,
+  filterValidCitations,
+  getResultEditProgressStageLabel,
+  mergeProgressUpdates,
+  mergeReasoningByIteration,
+  mergeResultEditProgress,
+  type StartConversationRunOptions,
+} from './conversationRunStore/runHelpers';
+import {
+  broadcastBackgroundProcess,
+  broadcastRunToolResult,
+  recordWorkspaceMutation,
+} from './conversationRunStore/toolResultEvents';
+export {
+  resultEditProgressForContext,
+  shouldClearReconciledConversationRun,
+} from './conversationRunStore/runHelpers';
 
 // BLOCK-92 家法：原 import 路径保留 re-export 兼容层——消费方与测试零改动。
 // 类型与子 agent 子系统的实现分别在 conversationRunStore/ 子模块中。
@@ -87,30 +103,6 @@ export {
   useSubAgentTasksForConversation,
 } from './conversationRunStore/subAgentTasks';
 export type { StartSubAgentTaskOptions } from './conversationRunStore/subAgentTasks';
-
-interface StartConversationRunOptions {
-  conversationId: string;
-  projectId: string;
-  userContent: string;
-  historyLastUserTs?: string;
-  messages: ChatMessage[];
-  context: CopilotContext;
-  modelPresetId?: string;
-  modelName?: string;
-  /**
-   * AGENT-CONCURRENCY A-5: 恢复模式。提供则跳过重新提交，直接订阅该已存在
-   * 的 task 事件流（崩溃/刷新前仍在跑的主 agent），用于 app 启动/会话重开时
-   * 避免主 run 孤儿化。userContent 退化为占位提示。
-   */
-  resumeTaskId?: string;
-  /**
-   * BLOCK-38 P2 — 被续跑的原 taskId（审计链）。续跑 run 的快照携带此字段，
-   * 供 UI 展示「续跑自 xxx」；不影响事件流订阅逻辑。
-   */
-  resumeOfTaskId?: string;
-  /** BLOCK-81 P1 — 思考档位（缺省不发参；P2 起由 composer 档位控件提供） */
-  thinkingLevel?: ThinkingLevel;
-}
 
 const runs = new Map<string, ConversationRunSnapshot>();
 const controllers = new Map<string, AbortController>();
@@ -191,20 +183,6 @@ export function isConversationRunning(conversationId: string | null | undefined)
   return getConversationRunSnapshot(conversationId)?.status === 'running';
 }
 
-export function resultEditProgressForContext(
-  snapshot: ConversationRunSnapshot | null | undefined,
-  contextToken: string | null | undefined,
-): ResultEditProgressEvent[] {
-  if (!snapshot || !contextToken || snapshot.resultContextToken !== contextToken) return [];
-  return snapshot.resultEditProgress;
-}
-
-export function shouldClearReconciledConversationRun(
-  snapshot: Pick<ConversationRunSnapshot, 'status' | 'pendingApproval'>
-): boolean {
-  return (snapshot.status === 'done' || snapshot.status === 'stopped') && !snapshot.pendingApproval;
-}
-
 export function startConversationRun(options: StartConversationRunOptions): boolean {
   const { conversationId } = options;
   if (!conversationId || isConversationRunning(conversationId)) return false;
@@ -239,30 +217,7 @@ export function startConversationRun(options: StartConversationRunOptions): bool
   // UI-272 — 当前迭代号（onIter 更新），思考段按迭代分桶
   let currentIter = 1;
 
-  runs.set(conversationId, {
-    conversationId,
-    projectId: options.projectId,
-    status: 'running',
-    userContent: options.userContent,
-    userTs: new Date(startedAt).toISOString(),
-    historyLastUserTs: options.historyLastUserTs,
-    assistantContent: '',
-    assistantTs: new Date(startedAt + 1).toISOString(),
-    assistantPending: true,
-    assistantError: false,
-    progressUpdates: [],
-    resultEditProgress: [],
-    resultContextToken: typeof options.context.activeArtifact?.contextToken === 'string'
-      ? options.context.activeArtifact.contextToken
-      : undefined,
-    toolActivities: [],
-    reasoningByIteration: {},
-    pendingApproval: null,
-    iteration: 1,
-    startedAt,
-    taskId: options.resumeTaskId ?? undefined,
-    resumeOfTaskId: options.resumeOfTaskId,
-  });
+  runs.set(conversationId, createInitialRunSnapshot(options, startedAt));
   emit(conversationId);
 
   const finish = (
@@ -282,22 +237,17 @@ export function startConversationRun(options: StartConversationRunOptions): bool
     // 保持 failed 不可变）。前端不进入 error 终态，原地切换订阅新 task 继续渲染，
     // 用户只看到一条「已降级」提示，任务无缝续跑。
     if (status === 'error' && errorInfo?.fallbackTaskId) {
+      const fallbackTaskId = errorInfo.fallbackTaskId;
+      const fallbackLabel = errorInfo.fallbackLabel;
       const previousTaskId = runs.get(conversationId)?.taskId;
-      const noticeText = errorInfo.fallbackLabel
-        ? `模型服务异常，已自动降级到「${errorInfo.fallbackLabel}」继续执行`
+      const noticeText = fallbackLabel
+        ? `模型服务异常，已自动降级到「${fallbackLabel}」继续执行`
         : '模型服务异常，已自动降级到备用模型继续执行';
       // BLOCK-56 P1 — 任务级降级：续跑任务完成、run 快照被对账清理后提示仍可见
       setFallbackNotice(conversationId, noticeText);
-      replaceRun(conversationId, (current) => ({
-        ...current,
-        taskId: errorInfo.fallbackTaskId || current.taskId,
-        resumeOfTaskId: previousTaskId || current.resumeOfTaskId,
-        modelFallbackNotice: current.modelFallbackNotice || noticeText,
-        statusMessage: errorInfo.fallbackLabel
-          ? `已降级到「${errorInfo.fallbackLabel}」继续执行`
-          : '已降级到备用模型继续执行',
-        assistantPending: true,
-      }));
+      replaceRun(conversationId, (current) =>
+        buildTaskFallbackSnapshot(current, fallbackTaskId, previousTaskId, noticeText, fallbackLabel)
+      );
       void subscribeAgentTask(
         errorInfo.fallbackTaskId,
         { messages: [], conversationId, signal: ctrl.signal, ...callbacks },
@@ -313,31 +263,9 @@ export function startConversationRun(options: StartConversationRunOptions): bool
       return;
     }
     const completedAt = Date.now();
-    const formattedError = error ? formatErrorForUser(error) : null;
-    // UI-AGENTWB-### / chat-error-rendering: persist the raw stack + error
-    // code alongside the humanised userMessage. Without this, the user only
-    // ever sees "发生未知错误" with no way to reach the underlying
-    // ModuleNotFoundError / worker exit code / harness validation failure
-    // that triggered it. ErrorBanner reads these via SimpleMessage.
-    const rawStack = error?.stack || (error ? String(error) : undefined);
-    const errorCode = formattedError?.code;
-    replaceRun(conversationId, (current) => ({
-      ...current,
-      status,
-      assistantContent: error && formattedError
-        ? formattedError.userMessage
-        : current.assistantContent,
-      assistantPending: false,
-      assistantError: status === 'error',
-      statusMessage: undefined,
-      technicalDetails: status === 'error' ? rawStack : undefined,
-      errorCode: status === 'error' ? errorCode : undefined,
-      // BLOCK-38 P2 — 仅服务中断（resumable 标记 + 已知 taskId）允许续跑
-      resumable: status === 'error' && errorInfo?.resumable === true && Boolean(current.taskId),
-      interruptedAt: status === 'error' && errorInfo?.interruptedAt ? errorInfo.interruptedAt : undefined,
-      processingDurationMs: Math.max(0, completedAt - current.startedAt),
-      completedAt,
-    }));
+    replaceRun(conversationId, (current) =>
+      buildFinishedSnapshot(current, status, error, errorInfo, completedAt)
+    );
   };
 
   const callbacks: Pick<
@@ -419,63 +347,30 @@ export function startConversationRun(options: StartConversationRunOptions): bool
     onAgentProgress: (progress) => {
       deltaBatch.flush(); // W9-01
       assistantAcc = '';
-      replaceRun(conversationId, (current) => {
-        const duplicate = current.progressUpdates.some(
-          (item) => item.iteration === progress.iteration && item.content === progress.content
-        );
-        return {
-          ...current,
-          progressUpdates: duplicate
-            ? current.progressUpdates
-            : [...current.progressUpdates, progress].slice(-50),
-          assistantContent: '',
-          assistantPending: true,
-          statusMessage: undefined,
-        };
-      });
+      replaceRun(conversationId, (current) => ({
+        ...current,
+        progressUpdates: mergeProgressUpdates(current.progressUpdates, progress),
+        assistantContent: '',
+        assistantPending: true,
+        statusMessage: undefined,
+      }));
     },
     onResultEditProgress: (progress) => {
-      const labels: Record<string, string> = {
-        change_set: '正在创建隔离修改',
-        materialize: '正在生成独立脚本与参数',
-        commit: '已保存候选版本',
-        job: '正在运行结果重绘/重算',
-        revision: '正在验证并登记结果版本',
-        preview: '候选结果已就绪',
-        cancelled: '结果修改已取消',
-        failed: '结果修改未完成',
-      };
-      replaceRun(conversationId, (current) => {
-        const withoutSameSequence = current.resultEditProgress.filter(
-          (item) => item.changeSetId !== progress.changeSetId || item.sequence !== progress.sequence
-        );
-        return {
-          ...current,
-          resultEditProgress: [...withoutSameSequence, progress]
-            .sort((a, b) => a.sequence - b.sequence)
-            .slice(-30),
-          statusMessage: labels[progress.stage] || '正在处理结果修改',
-          assistantPending: true,
-        };
-      });
+      replaceRun(conversationId, (current) => ({
+        ...current,
+        resultEditProgress: mergeResultEditProgress(current.resultEditProgress, progress),
+        statusMessage: getResultEditProgressStageLabel(progress.stage),
+        assistantPending: true,
+      }));
     },
     onDelta: (delta) => {
       deltaBatch.push(delta); // W9-01 — 一帧内多个 delta 合并为一次 emit
     },
     // UI-272 — 思考段增量按迭代累积（单迭代 24K 封顶，防 meta 膨胀）
     onReasoning: (delta) => {
-      replaceRun(conversationId, (current) => {
-        const prev = current.reasoningByIteration?.[currentIter] || '';
-        if (prev.length >= 24576) return current;
-        const merged = (prev + delta).slice(0, 24576);
-        return {
-          ...current,
-          reasoningByIteration: {
-            ...(current.reasoningByIteration || {}),
-            [currentIter]: merged,
-          },
-        };
-      });
+      replaceRun(conversationId, (current) =>
+        mergeReasoningByIteration(current, currentIter, delta)
+      );
     },
     onToolCall: (event: ToolCallEvent) => {
       // BLOCK-49 加映二 —— spawn_agent 的 task 文本按 callId 缓存（面板行标题）
@@ -528,77 +423,11 @@ export function startConversationRun(options: StartConversationRunOptions): bool
         ...current,
         toolActivities: mergeToolResultActivity(current.toolActivities, event),
         // BLOCK-345 P1 — 审批事件工具无关（控制类 computer_* 在完全访问档同样两段式 ack）
-        pendingApproval:
-          event.needApproval && event.ackToken
-            ? {
-                ackToken: event.ackToken,
-                toolJobId: event.toolJobId,
-                toolId: event.toolId,
-                message: event.message,
-                params: event.params,
-              }
-            : current.pendingApproval,
+        pendingApproval: buildPendingApproval(event, current.pendingApproval),
       }));
-      if (
-        event.toolResult?.status === 'success' &&
-        ['workspace_write', 'workspace_replace', 'workspace_exec'].includes(event.toolResult.tool || event.name)
-      ) {
-        // BLOCK-31 P2: 实时登记本会话改动文件（收尾时由权威清单对账合并）
-        const writeData = event.toolResult?.data as
-          | { path?: unknown; created?: unknown; dryRun?: unknown }
-          | undefined;
-        if (
-          (event.toolResult?.tool === 'workspace_write' || event.toolResult?.tool === 'workspace_replace') &&
-          writeData &&
-          typeof writeData.path === 'string' &&
-          writeData.dryRun !== true
-        ) {
-          recordConversationFileChange(
-            conversationId,
-            writeData.path,
-            writeData.created === true ? 'created' : 'modified',
-            // UI-273 — 执行步骤归属：tool_result 事件携带迭代号与工具名
-            {
-              iteration: typeof event.iteration === 'number' ? event.iteration : undefined,
-              tool: event.toolResult?.tool,
-            }
-          );
-        }
-        dispatchPetriEvent(petriEvents.projectWorkspaceChanged, {
-          projectId: options.projectId,
-          source: 'agent',
-        });
-      }
-      if (
-        event.name === 'run_tool' &&
-        event.toolResult?.status === 'success' &&
-        !event.needApproval &&
-        event.toolJobId
-      ) {
-        dispatchPetriEvent(petriEvents.projectOpenResult, {
-          toolJobId: event.toolJobId,
-          projectId: options.projectId,
-        });
-      }
-      // BLOCK-34 P3: 后台进程启动成功 → 通知浮窗自动弹出并轮询日志
-      if (
-        event.toolResult?.tool === 'workspace_exec_background' &&
-        event.toolResult?.status === 'success'
-      ) {
-        const bgData = event.toolResult?.data as { processId?: unknown } | undefined;
-        const processId =
-          bgData && typeof bgData.processId === 'string' ? bgData.processId : null;
-        if (processId) {
-          try {
-            dispatchPetriEvent(petriEvents.agentBackgroundProcess, {
-              processId,
-              conversationId,
-            });
-          } catch {
-            // 事件总线失败不阻塞工具结果处理
-          }
-        }
-      }
+      recordWorkspaceMutation(conversationId, options.projectId, event);
+      broadcastRunToolResult(options.projectId, event);
+      broadcastBackgroundProcess(conversationId, event);
     },
     // BLOCK-95 A4 — 话题转移检测命中 → 事件总线广播（SimpleChat 插小节分隔 +
     // refreshConversations 固化到 DB 真值）。store 不持有该状态（低频一次性信号）。
@@ -663,14 +492,7 @@ export function startConversationRun(options: StartConversationRunOptions): bool
     // BLOCK-94 / UI-402 — 知识溯源条（注入块清单；会话级存储，run 终态后仍可见）。
     // 防御：条目必须能标识文档（docName/docId 之一为字符串），否则过滤掉不炸流。
     onKnowledgeCitations: (info) => {
-      const citations = (Array.isArray(info && info.citations) ? info.citations : []).filter(
-        (c) =>
-          c &&
-          typeof c === 'object' &&
-          (typeof (c as { docName?: unknown }).docName === 'string' ||
-            typeof (c as { docId?: unknown }).docId === 'string')
-      );
-      setConversationCitations(conversationId, citations);
+      setConversationCitations(conversationId, filterValidCitations(info && info.citations));
     },
     onDone: () => finish('done'),
     onError: (error, info) => finish('error', error, info),
@@ -732,18 +554,7 @@ export function stopConversationRun(conversationId: string): void {
   const current = runs.get(conversationId);
   if (!current || current.status !== 'running') return;
   const completedAt = Date.now();
-  replaceRun(conversationId, (snapshot) => ({
-    ...snapshot,
-    status: 'stopped',
-    assistantContent: snapshot.assistantContent.trim()
-      ? snapshot.assistantContent
-      : '任务已停止，已完成的阶段结论和工具记录已保留。',
-    assistantPending: false,
-    assistantError: false,
-    statusMessage: undefined,
-    processingDurationMs: Math.max(0, completedAt - snapshot.startedAt),
-    completedAt,
-  }));
+  replaceRun(conversationId, (snapshot) => buildStoppedSnapshot(snapshot, completedAt));
   if (current.taskId) {
     void cancelAgentTask(current.taskId).catch((error) => {
       replaceRun(conversationId, (snapshot) => ({

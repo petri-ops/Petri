@@ -23,10 +23,7 @@ require('./execution-provenance');
 require('./result-workflow-graph');
 const { createResultChangeSet, sha256 } = require('./result-changeset-service');
 const { RESULT_EDIT_INTENT_VERSION } = require('./result-edit-intent');
-const {
-  ResultRevisionSourceError,
-  verifyRevisionSourceMaterial,
-} = require('./result-revision-source');
+const { verifyRevisionSourceMaterial } = require('./result-revision-source');
 const {
   buildResultRevisionReplayPackage,
   relativeInside,
@@ -53,9 +50,14 @@ const {
   verifyReplayOutputCohort,
   buildRevisionReplayProofs,
   projectReplayExecutionCohort,
-  replayCohortFingerprint,
   validateResultChangeSetReplayPackage,
 } = require('./result-replay-service/cohort-package');
+const {
+  assertPluginCompatibility,
+  replayFingerprint,
+  wrapSourceError,
+  resolveQualifiedReplayCohort,
+} = require('./result-replay-service/replay-context');
 
 async function buildSourceCohortReplayPackage({
   builder,
@@ -213,44 +215,6 @@ async function verifyReplayPackageOutputJobs({
   };
 }
 
-function assertPluginCompatibility({ sourceJob, sourceProjection, plugin }) {
-  const sourcePlugin = sourceProjection.reproduction.plugin || {};
-  const toolId = String(sourceJob?.tool_id || sourceJob?.toolId || '').trim();
-  if (!plugin || !toolId || sourcePlugin.id !== toolId || String(plugin.id || '') !== toolId) {
-    fail('replay_plugin_unavailable', 'The exact source plugin is unavailable.');
-  }
-  if (!sourcePlugin.version || !plugin.version || String(sourcePlugin.version) !== String(plugin.version)) {
-    fail('replay_plugin_version_drift', 'The installed plugin version does not match the source Revision.');
-  }
-  const sourceLanguage = String(sourceProjection.language || '').toLowerCase();
-  const pluginLanguage = String(plugin.language || '').toLowerCase();
-  if (!sourceLanguage || sourceLanguage !== pluginLanguage) {
-    fail('replay_plugin_language_drift', 'The installed plugin language does not match the source Revision.');
-  }
-  return { toolId, language: pluginLanguage };
-}
-
-function replayFingerprint({ projectId, revision, sourceProjection, sourceJob, executionParams, contextToken }) {
-  const sourceResult = parseJobResult(sourceJob);
-  const provenanceInputs = Array.isArray(sourceResult.executionProvenance?.inputs)
-    ? sourceResult.executionProvenance.inputs
-    : [];
-  return stableHash({
-    controlledReplayVersion: CONTROLLED_REPLAY_VERSION,
-    projectId,
-    revisionId: revision.revisionId,
-    sourceCommit: revision.sourceCommit,
-    sourceSha256: sourceProjection.sha256,
-    parametersHash: sourceProjection.parameters?.sha256 || null,
-    normalizedParameters: sourceProjection.parameters?.rawValues || null,
-    inputHashes: provenanceInputs.map((input) => ({ id: input.id, relativePath: input.relativePath, sha256: input.sha256 })),
-    executionParamKeys: Object.keys(executionParams).sort(),
-    toolJobId: sourceJob.id,
-    toolId: sourceJob.tool_id || sourceJob.toolId,
-    pluginVersion: sourceProjection.reproduction.plugin?.version || null,
-    contextToken: contextToken || null,
-  });
-}
 
 function createReplayIntent({ token, revision, workflowGraph = null, affectedNodeIds = [] }) {
   const workflowSubgraph = workflowGraph && affectedNodeIds.length > 1;
@@ -282,67 +246,7 @@ function createReplayIntent({ token, revision, workflowGraph = null, affectedNod
   };
 }
 
-function wrapSourceError(error) {
-  if (error instanceof ResultReplayError) throw error;
-  if (error instanceof ResultRevisionSourceError) {
-    throw new ResultReplayError(error.code, error.message, error.status, error.detail);
-  }
-  throw error;
-}
 
-function resolveQualifiedReplayCohort({ repository, projectId, revision, getToolJob } = {}) {
-  if (typeof repository?.resolveRestorableRevision !== 'function') {
-    fail('replay_source_cohort_qualification_unavailable', 'Exact ReplayPackage proof requires Repository cohort qualification.');
-  }
-  let qualified;
-  try {
-    qualified = repository.resolveRestorableRevision({ revisionId: revision.revisionId, projectId });
-  } catch (error) {
-    fail(error.code || 'replay_source_cohort_invalid', error.message || 'Adopted source cohort is incomplete.', 409, error.detail || null);
-  }
-  if (qualified.changeSet.status !== 'adopted' || !qualified.changeSet.adoptedAt) {
-    fail('replay_package_requires_adopted_revision', 'Exact ReplayPackage proof requires an adopted Revision cohort.');
-  }
-  const graphRef = qualified.changeSet.validationSummary?.workflowGraph || null;
-  if (!graphRef?.graphId || !SHA256.test(String(graphRef.sourceDigest || ''))
-      || typeof repository.getWorkflowGraph !== 'function') {
-    fail('replay_workflow_graph_missing', 'Scientific replay requires a source-bound persisted workflow graph.');
-  }
-  let workflowGraph;
-  try {
-    workflowGraph = repository.getWorkflowGraph(graphRef.graphId);
-  } catch (error) {
-    fail('replay_workflow_graph_stale', 'Persisted workflow graph failed repository integrity validation.', 409, {
-      cause: error.code || 'workflow_graph_read_failed',
-    });
-  }
-  if (!workflowGraph) {
-    fail('replay_workflow_graph_missing', 'Scientific replay workflow graph is unavailable.');
-  }
-  if (workflowGraph.graphId !== graphRef.graphId
-      || workflowGraph.projectId !== projectId
-      || workflowGraph.sourceDigest !== graphRef.sourceDigest) {
-    fail('replay_workflow_graph_drift', 'Persisted workflow graph no longer matches the adopted ChangeSet.');
-  }
-  const execution = projectReplayExecutionCohort({
-    sourceRevisions: qualified.cohort,
-    selectedRevision: revision,
-    workflowGraph,
-    getToolJob,
-  });
-  return {
-    sourceChangeSet: qualified.changeSet,
-    sourceRevisions: qualified.cohort,
-    workflowGraph,
-    execution,
-    fingerprint: replayCohortFingerprint({
-      sourceChangeSet: qualified.changeSet,
-      sourceRevisions: qualified.cohort,
-      workflowGraph,
-      execution,
-    }),
-  };
-}
 
 function createControlledReplayService(options = {}) {
   const records = options.records || new Map();

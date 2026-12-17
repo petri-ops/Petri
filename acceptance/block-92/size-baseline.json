@@ -5,9 +5,9 @@
       "path": "frontend/src/components/copilot/conversationRunStore.ts",
       "wave": "A",
       "module": "W-03",
-      "lines": 841,
-      "bytes": 34021,
-      "sha256": "34752ebaf799ba70ea03376b3088d6eca804640f37f2d329bc6eec1c38087dfb"
+      "lines": 652,
+      "bytes": 26420,
+      "sha256": "7923419412483c9414f20e9b4572592216350f24e8561b113593ecf105db5ee3"
     },
     {
       "path": "frontend/src/components/copilot/copilotClient.ts",
@@ -21,9 +21,9 @@
       "path": "frontend/src/components/copilot/SimpleChat.tsx",
       "wave": "A",
       "module": "W-03",
-      "lines": 915,
-      "bytes": 43367,
-      "sha256": "8c9a6672269f8eea58901cd46ed157b0a035a50d493ca8fe89f40837f783cb77"
+      "lines": 666,
+      "bytes": 32783,
+      "sha256": "c56364a45fe51bdc169f0e73a04b99b5e0a51278d98b19585457db67ca3bc54c"
     },
     {
       "path": "frontend/src/components/copilot/SimpleChat/hooks/useThinkingLevel.ts",
@@ -53,17 +53,17 @@
       "path": "frontend/src/components/workspace-panels/ResultArtifactShell.tsx",
       "wave": "B",
       "module": "W-04",
-      "lines": 1341,
-      "bytes": 61033,
-      "sha256": "e680a629be889821a00e9ab3af764c54ae77de4ecb04e1bb2c6d91ed1b297418"
+      "lines": 527,
+      "bytes": 20691,
+      "sha256": "0e04fd52ebc50056eabe73934615443b2ed173e6b4d307f6498e3c4b80a5177b"
     },
     {
       "path": "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.tsx",
       "wave": "B",
       "module": "W-04",
-      "lines": 1429,
-      "bytes": 68138,
-      "sha256": "0500165e153ef58fdd1732269dc1678214523ccab16076aacc6988430b0de24c"
+      "lines": 595,
+      "bytes": 25657,
+      "sha256": "38a7f385be88973d73f2a4a5d88a267039598f461c997ce64d4e2a56611cfc99"
     },
     {
       "path": "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
@@ -85,9 +85,9 @@
       "path": "frontend/src/pages/home.tsx",
       "wave": "B",
       "module": "W-02",
-      "lines": 758,
-      "bytes": 33683,
-      "sha256": "aa1ae39cb09c8b4820f880e88782d45aa9b2e345d543d50c910c25e3dacc658d"
+      "lines": 642,
+      "bytes": 27996,
+      "sha256": "2e75e21fd2e5bd11c8497f28db820b12dd6bb82cc69a072d64f7326b0039e364"
     },
     {
       "path": "frontend/src/components/desktop/WorkingTreeReview/useWorkingTreeReview.ts",
@@ -117,9 +117,9 @@
       "path": "host/shared-backend/result-changeset-service.js",
       "wave": "C",
       "module": "W-04",
-      "lines": 769,
-      "bytes": 37730,
-      "sha256": "3c99a059cc055afdd018e03414ea2a76af1083b1252321d9ea82f243c11f82e1"
+      "lines": 683,
+      "bytes": 33225,
+      "sha256": "858848af7e0af47e4abd14a3c34a0a7dbb986420a143179ccb7e6aefb7e9f289"
     },
     {
       "path": "host/server/helpers/tools-executor.js",
@@ -133,25 +133,25 @@
       "path": "host/server/db.js",
       "wave": "C",
       "module": "P-01",
-      "lines": 1537,
-      "bytes": 54376,
-      "sha256": "e349ef34f274efcac4251e2c603ee379ee6c72516b2578465aa1ee7a630e6b9a"
+      "lines": 639,
+      "bytes": 23245,
+      "sha256": "becdda51adf4a64dd9cecea5d84c168836408524d3991691e70595ef2923f2f3"
     },
     {
       "path": "host/shared-backend/result-studio-repository.js",
       "wave": "C",
       "module": "W-04",
-      "lines": 1793,
-      "bytes": 85687,
-      "sha256": "ef344a765d5a14899b5bd6d08002d5015fb6b959464a57d738e5dd6d35061201"
+      "lines": 615,
+      "bytes": 29641,
+      "sha256": "a2f384dc5188478ddfff9a0a6a3f5de3b28a0327100a8ead06f64c2b8c19b925"
     },
     {
       "path": "host/server/agent-tools/workspace-tools.js",
       "wave": "C",
       "module": "P-03",
-      "lines": 1687,
-      "bytes": 71653,
-      "sha256": "964dcb8c1cd3e921e08515789ba82d54dcc411df9e045b6b4dfd2f3a9547d2b9"
+      "lines": 389,
+      "bytes": 16924,
+      "sha256": "0d698c69023f979ee791b0c08597557ac489dad24908135a6713690f0a895842"
     },
     {
       "path": "host/server/mcp/registry.js",
@@ -165,33 +165,33 @@
       "path": "host/shared-backend/result-studio-lifecycle.js",
       "wave": "C",
       "module": "W-04",
-      "lines": 936,
-      "bytes": 43622,
-      "sha256": "4f267fd825c91db336df7284f0079888ef14eba7c8c733bc24e3a47e8b34316a"
+      "lines": 529,
+      "bytes": 22956,
+      "sha256": "02d56c7f0fcb044586fb0f7d49f40250189056d848d45aadd03e1a47f10d8cca"
     },
     {
       "path": "host/shared-backend/result-replay-service.js",
       "wave": "C",
       "module": "W-04",
-      "lines": 712,
-      "bytes": 30734,
-      "sha256": "b430217c4dc37031cec73755fe1feb49eceb5d94111f8c21fdb39a31b84cb95f"
+      "lines": 616,
+      "bytes": 26235,
+      "sha256": "33ddd542555d2a79e1eb5150c04b68970bdd699556772cd405ec05ba53c31be8"
     },
     {
       "path": "host/shared-backend/git-adapter.js",
       "wave": "C",
       "module": "P-01",
-      "lines": 1396,
-      "bytes": 66091,
-      "sha256": "ce84f61f37ca15d45b20417b97ed9d6cd3c845585b369180fbbe969abc3c1571"
+      "lines": 214,
+      "bytes": 9469,
+      "sha256": "b82a84c4b888432f12aaf68e9c45e1cde66e52860ced9adb79711641300140d3"
     },
     {
       "path": "src/ipc/working-tree-review.js",
       "wave": "D",
       "module": "P-01",
-      "lines": 776,
-      "bytes": 37951,
-      "sha256": "5917e88fcf6a18c7de127f98b30a51ad80011ad1aa83df6778c7079327b906f7"
+      "lines": 619,
+      "bytes": 29965,
+      "sha256": "c5d6b969666a90eca49143da2921ab63338cdae74e3fd0312e30d5191b34842c"
     },
     {
       "path": "frontend/src/components/desktop/desktop.css",
@@ -282,14 +282,6 @@
       "sha256": "d69a22db37b7923e9ecc6257173b5f198a71016da31d9ef1a11073beebd9b4ca"
     },
     {
-      "path": "host/shared-backend/result-changeset-service/baseline-cohort.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1110,
-      "bytes": 46495,
-      "sha256": "bdd450d8f8706bee8508106b39475b0ed9b9ed45b8503c81f8ecfde82deb523f"
-    },
-    {
       "path": "host/server/agent-tools/spawn-agent-tools.js",
       "wave": "L0",
       "module": "auto-discovered",
@@ -328,14 +320,6 @@
       "lines": 1033,
       "bytes": 48507,
       "sha256": "958dbe933f0eb9a4c746bb3d3df82866c003fb50e1cb209e90d21bbdb093814c"
-    },
-    {
-      "path": "host/shared-backend/result-replay-service/cohort-package.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1019,
-      "bytes": 43546,
-      "sha256": "18ca65a94add75b2a3a299d2398bd805225d1e1dc67172860ce1bfbbf1173f68"
     },
     {
       "path": "frontend/src/components/workspace-panels/LeftPanel.tsx",
@@ -530,7 +514,7 @@
       "sha256": "0c3f4271aa1c6661f878e5cbf54d2f10fa70496c20bdba559ffaa1a8768d44d8"
     }
   ],
-  "total": 63294,
+  "total": 53661,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

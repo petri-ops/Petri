@@ -1,11 +1,11 @@
+最后更新：2026-12-17（✅ **HOST-REFACTOR-F3-2026-12-17 收口（主仓超预算大文件清零）**：13 文件全拆至 ≤700 行（宿主/壳层 8 + 前端 5），尺寸例外 15→0；test:changed Node 1120 + 前端 322/1053、closeout 31/31 全绿；证据 `acceptance/host-refactor-f3-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+最后更新：2026-12-17（🔵 **HOST-REFACTOR-F3-2026-12-17 启动（active）**：用户发令「好的 搞完宿主的优化」——主仓剩余超预算大文件（宿主/壳层 8 + 前端 5）拆至 700 预算内，行为零变化。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **HOST-REFACTOR-F2-2026-12-17 收口（页面壳拆分完成）**：`project-workspace.tsx` 1071→619 行（8 hook + 3 展示组件，行为零变化）；新增 11 测试文件 45 tests；test:changed 52/325、build、closeout 31/31 全绿；尺寸例外移除（16→15）；证据 `acceptance/host-refactor-f2-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（🔵 **HOST-REFACTOR-F2-2026-12-17 启动（active）**：用户发令「下一步：HOST-REFACTOR-F2（Jev 不可用，按候选首位兜底）」——project-workspace.tsx 1071 行页面壳继续拆 JSX/副作用簇，行为零变化。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **HOST-REFACTOR-BF-2026-12-17 收口（B–F 完成）**：B 去单体 / C 46 薄 shim 退场 / D helpers 收编+门禁 / E preload 生成 / F 工作台拆分；test:changed 全绿 + closeout 31/31；证据 `acceptance/host-refactor-bf-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（🔵 **HOST-REFACTOR-BF-2026-12-17 启动（active）**：用户发令「可以的 那你开整吧 按照计划逐个一次性推完」——B–F 逐项推进（去单体/shim 退场/helpers 去重/IPC 生成/前端工作台拆分）。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **HOST-REMAINING-REFACTOR-2026-12-17 收口（H1–H4 完成）**：主仓未抽层重构首包——`server-main.js` 抽 `boot/{exit-lifecycle,startup-recovery,event-loop-monitor}` 469→319 行 + 特征化测试 5；test:changed 177/closeout 31/31 全绿；证据 `acceptance/host-remaining-refactor-2026-12-17/`；B/C/D/E/F 另包。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（🔵 **HOST-REMAINING-REFACTOR-2026-12-17 启动（active）**：用户发令「好的 继续」——主仓未抽层重构首包：`server-main.js` 非顺序敏感装配块抽 `host/server/boot/*` + 特征化测试；行为零变化、门禁/closeout 收口。G0 永久 maintained · G1 进行中（六序按令推进）。）
-最后更新：2026-12-17（✅ **TRI-REPO-RESIDUAL-2026-12-17 收口（R0–R5 完成）**：三仓残余收尾——kernel `2ef8a0a`（0.3.0；51 tests）+ host-sdk `cd1e645`（已 push；34 tests）+ runtime-kit 打包态双 drill PASS；pin/gate/test:changed/closeout 全绿；证据 `acceptance/tri-repo-residual-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
-最后更新：2026-12-17（🔵 **TRI-REPO-RESIDUAL-2026-12-17 启动（active · R0）**：用户发令「行 TRI-REPO-RESIDUAL-2026-12-17 R0-R5 一次性搞定」——D-K1/D-K2/D-K3/D-B8 默认推荐全批；三仓 check 基线冻结落 `acceptance/tri-repo-residual-2026-12-17/`；R1 kernel → R2 host-sdk → R3 runtime-kit+打包态 → R4 pin/门禁 → R5 收口。G0 永久 maintained · G1 进行中（六序按令推进）。）
 
 
 
@@ -78,6 +78,7 @@
 
 | 状态 | 日期 | 事项 | 处置边界 |
 | --- | --- | --- | --- | --- |
+| ✅ | 2026-12-17 | **HOST-REFACTOR-F3-2026-12-17 已收口（主仓剩余超预算大文件拆分）**：用户发令「好的 搞完宿主的优化」——13 文件全拆至 ≤700 行；尺寸例外 15→0 清零；test:changed Node 1120 + 前端 322/1053、closeout 31/31 全绿，行为零变化。 | plan=docs/host-refactor-f3-plan-2026-12-17.md | HOST-REFACTOR-F3-2026-12-17 / COMPLETED |
 | ✅ | 2026-12-17 | **HOST-REFACTOR-F2-2026-12-17 已收口（project-workspace 页面壳继续拆分）**：`project-workspace.tsx` 1071→619 行（−452）——抽 8 个 hook 模块（项目数据/harness 索引/右栏事件/会话种子/URL 动作/结果打开/结果选择/copilot 上下文）+ 3 个展示组件（早退屏/横幅/关闭弹层）；新增 11 测试文件 45 tests；`test:changed` 52 文件 325 tests、`npm run build`、closeout 31/31 全绿；零新依赖；700 预算内移除尺寸例外（16→15）。 | plan=docs/host-refactor-f2-plan-2026-12-17.md | HOST-REFACTOR-F2-2026-12-17 / COMPLETED |
 | ✅ | 2026-12-17 | **HOST-REFACTOR-BF-2026-12-17 已收口（B–F 完成 · 主仓未抽层重构）**：用户发令「可以的 那你开整吧 按照计划逐个一次性推完」——B 去单体（registry 984→597、plugin-loader 906→679）；C 46 薄 shim 退场（113 文件 157 处 require 迁真源；24 binder 归类宿主 adapter）；D 重复 helper 收编（5→1/8→1）+ G6 门禁；E preload 单一来源生成（channels+template→preload，--check 入 prebuild）；F 工作台拆分（ToolActivityList 1029→309、project-workspace 抽关闭守卫 hook）；test:changed/closeout 31/31 全绿；证据 `acceptance/host-refactor-bf-2026-12-17/`。 | plan=docs/host-refactor-bf-plan-2026-12-17.md | HOST-REFACTOR-BF-2026-12-17 / COMPLETED |
 | ✅ | 2026-12-17 | **HOST-REMAINING-REFACTOR-2026-12-17 已收口（H1–H4 完成 · 主仓未抽层重构首包）**：用户发令「好的 继续」——`server-main.js` 非顺序敏感装配块抽出 `host/server/boot/{exit-lifecycle,startup-recovery,event-loop-monitor}.js`（469→319 行 −150）；新增特征化测试 `test/server-boot-modules.test.mjs` 5；顺序敏感锚点/源码扫描门禁不放松全绿；`test:changed` 177 tests PASS、closeout 31/31 PASS；证据 `acceptance/host-remaining-refactor-2026-12-17/`；B/C/D/E/F 候选另包发令。 | plan=docs/host-remaining-refactor-plan-2026-12-17.md；map=docs/host-remaining-design-map-2026-12-17.md | HOST-REMAINING-REFACTOR-2026-12-17 / COMPLETED |

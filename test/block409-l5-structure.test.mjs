@@ -102,14 +102,14 @@ test('L5-6/L-85：@docusaurus/tsconfig 零声明零消费（退役核验）', ()
 });
 
 // ---- L5-5 / L-46：W5b 例外下降行数登记（台账读数，不判红——拆分为独立切片纪律） ----
-test('L5-5 例外台账：16 条例外的 grant→当前行数差值登记（下降=清偿进展；反涨=显式留因）', () => {
+test('L5-5 例外台账：超预算例外已全部清偿（0 项；HOST-REFACTOR-F3 后）', () => {
   const exceptions = JSON.parse(read('acceptance/block-92/size-exceptions.json'));
   const rows = (exceptions.exceptions || []).map((e) => {
     let current = null;
     try { current = read(e.path).split('\n').length; } catch { current = null; }
     return { path: e.path, linesAtGrant: e.linesAtGrant ?? null, current, delta: current != null && e.linesAtGrant != null ? current - e.linesAtGrant : null };
   });
-  assert.ok(rows.length >= 16, `例外条目 ${rows.length}`);
+  assert.equal(rows.length, 0, `例外条目 ${rows.length}`);
   // 台账登记（读数落本测试输出；补腿=每一切片独立会话拆前拆后同套绿，见 plan §7）
   const grown = rows.filter((r) => r.delta != null && r.delta > 0);
   const shrunk = rows.filter((r) => r.delta != null && r.delta < 0);

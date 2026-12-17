@@ -17,7 +17,6 @@ import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon } from '@/components/icons/Icon';
 import { RecoveryNotice } from '@/components/ui/controls/Status';
 import { useBackendStatus } from '@/components/backend/BackendStatusProvider';
-import { PluginStorePanel } from '@/components/desktop/PluginStorePanel';
 import { FolderPicker } from '@/components/desktop/FolderPicker';
 // BLOCK-86 P2 — 运行时提示领域感知门控（无包不提运行时）
 import { listPacksRequiringRuntimes } from '@/lib/domainPack';
@@ -31,6 +30,10 @@ import {
   useHomeSshProject,
   useManualPathFlow,
 } from './home/useHomeCreateFlows';
+// BLOCK-92 HOST-REFACTOR-F3 — 引导页/overlay/工作台视图外迁（./home/，纯搬运零行为变化）。
+import { SetupGate } from './home/SetupGate';
+import { RuntimeBanner, StoreOverlay } from './home/HomeOverlays';
+import { WorkbenchView } from './home/WorkbenchView';
 import { petriEvents, dispatchPetriEvent } from '@/lib/events';
 import { OnboardingChecklist } from '@/components/desktop/OnboardingChecklist';
 
@@ -278,61 +281,17 @@ export default function Home(): React.ReactElement {
     // ── BLOCK-66 P2：门内只剩「后端服务确实未就绪」场景 ──
     // R 缺失已改为非阻塞引导条（见下方 runtimeBanner），不再整页拦截。
     return (
-      <section className={styles.setupHome} aria-label="本地分析服务未启动">
-        <div className={styles.setupIcon}>
-          <Icon name="cpu" size={26} />
-        </div>
-        <h1>本地分析服务未就绪</h1>
-        <p className={styles.setupLead}>
-          本次启动中后端服务未在预期时间内连上。这与「是否安装分析运行时」无关 ——
-          未安装运行时只是分析功能受限，不影响进入应用与通用功能。
-        </p>
-
-        <div className={styles.setupChecklist}>
-          <div className={`${styles.setupCheckItem} ${backendStatus.rRuntime ? styles.setupCheckOk : ''}`}>
-            <Icon name={backendStatus.rRuntime ? 'check' : 'cpu'} size={15} />
-            <span className={styles.setupCheckName}>R 运行时</span>
-            <span className={styles.setupCheckMeta}>分析功能组件</span>
-            <span className={styles.setupCheckState}>
-              {backendStatus.rRuntime ? '已安装' : '未安装'}
-            </span>
-          </div>
-          <div className={`${styles.setupCheckItem} ${backendStatus.pyRuntime ? styles.setupCheckOk : ''}`}>
-            <Icon name={backendStatus.pyRuntime ? 'check' : 'cpu'} size={15} />
-            <span className={styles.setupCheckName}>Python 运行时</span>
-            <span className={styles.setupCheckMeta}>分析功能组件</span>
-            <span className={styles.setupCheckState}>
-              {backendStatus.pyRuntime ? '已安装' : '未安装'}
-            </span>
-          </div>
-        </div>
-
-        <div className={styles.setupActions}>
-          <button
-            type="button"
-            className={styles.setupPrimary}
-            onClick={() => {
-              setWaitedTooLong(false);
-              setLoadAttempt((value) => value + 1);
-            }}
-          >
-            <Icon name="refresh" size={15} />
-            重试连接
-          </button>
-          <button
-            type="button"
-            className={styles.setupSecondary}
-            onClick={() => void handleRelaunch()}
-            disabled={relaunching}
-          >
-            {relaunching ? '正在重启…' : '重启应用'}
-          </button>
-        </div>
-
-        {backendStatus.downReason && (
-          <p className={styles.setupReason}>{backendStatus.downReason}</p>
-        )}
-      </section>
+      <SetupGate
+        rRuntime={backendStatus.rRuntime}
+        pyRuntime={backendStatus.pyRuntime}
+        downReason={backendStatus.downReason}
+        relaunching={relaunching}
+        onRetry={() => {
+          setWaitedTooLong(false);
+          setLoadAttempt((value) => value + 1);
+        }}
+        onRelaunch={() => void handleRelaunch()}
+      />
     );
   }
 
@@ -340,39 +299,16 @@ export default function Home(): React.ReactElement {
   // 安装入口走插件商店 overlay；装完重启应用即恢复分析功能。
   // BLOCK-86 P2 — 领域感知：只有已装领域包声明运行时才提示（无包不提运行时），文案挂包名。
   const runtimeBanner = runtimeMissing && runtimeDemandPacks.length > 0 ? (
-    <div className={styles.runtimeBanner} role="status">
-      <Icon name="cpu" size={15} />
-      <span className={styles.runtimeBannerText}>
-        已安装领域包 {runtimeDemandPacks.map((n) => `「${n}」`).join('、')} 需要 R 运行时 ——
-        对话、文件等通用功能不受影响；运行 R 类分析工具需安装 R 运行时（约 657MB）。
-      </span>
-      <button
-        className="petri-btn petri-btn--ghost petri-btn--sm"
-        type="button"
-        onClick={() => setStoreOpen(true)}
-      >
-        <Icon name="puzzle" size={14} />
-        前往安装
-      </button>
-    </div>
+    <RuntimeBanner packs={runtimeDemandPacks} onOpenStore={() => setStoreOpen(true)} />
   ) : null;
 
   const storeOverlay = storeOpen ? (
-    <div className={`${styles.setupStoreShell} ${styles.setupStoreShellOverlay}`} data-petri-layer="modal">
-      <div className={styles.setupStoreFrame}>
-        <PluginStorePanel onClose={() => setStoreOpen(false)} />
-      </div>
-      {backendStatus.rRuntime && (
-        <div className={styles.setupStoreFooter}>
-          <span>
-            <Icon name="check" size={14} /> R 运行时已就绪，重启应用即可开始分析
-          </span>
-          <button className="petri-btn petri-btn--ghost petri-btn--sm" type="button" onClick={() => void handleRelaunch()} disabled={relaunching}>
-            {relaunching ? '正在重启…' : '立即重启应用'}
-          </button>
-        </div>
-      )}
-    </div>
+    <StoreOverlay
+      rRuntime={backendStatus.rRuntime}
+      relaunching={relaunching}
+      onClose={() => setStoreOpen(false)}
+      onRelaunch={() => void handleRelaunch()}
+    />
   ) : null;
 
   if (status === 'loading') {
@@ -644,67 +580,15 @@ export default function Home(): React.ReactElement {
   // BLOCK-80 — /projects「项目管理」：工作台视图常显（项目列表 + 创建入口），
   // 冷启动自动跳最近项目已拆除（落点改为 / 欢迎页）。
   if (status === 'ready' && projects.length > 0) {
-    const sorted = [...projects].sort((a, b) => {
-      const bt = new Date(b.updatedAt || b.createdAt || 0).getTime();
-      const at = new Date(a.updatedAt || a.createdAt || 0).getTime();
-      return bt - at;
-    });
     return (
-      <section className={styles.workbench} aria-label="项目工作台">
-        {runtimeBanner}
-        {storeOverlay}
-        <div className={styles.workbenchHeader}>
-          <div className={styles.workbenchIcon}><Icon name="layers" size={24} /></div>
-          <h1>项目管理</h1>
-          <p className={styles.workbenchLead}>选择项目继续，或创建新项目（BLOCK-80 起本页为管理面，新建任务请用左栏入口）。</p>
-        </div>
-        <div className={styles.workbenchBody}>
-          <div className={styles.workbenchSectionLabel}>项目 · {sorted.length}</div>
-          <div className={styles.workbenchGrid}>
-            {sorted.map((project) => (
-              <button
-                key={project.id}
-                type="button"
-                className={styles.workbenchCard}
-                onClick={() => void navigate(`/project/${project.id}`)}
-                title={project.workspaceKind === 'ssh' ? `${project.sshHost}:${project.remotePath}` : project.workspacePath || project.name}
-              >
-                <span className={styles.workbenchCardIcon}><Icon name={project.workspaceKind === 'ssh' ? 'cpu' : 'folder'} size={16} /></span>
-                <span className={styles.workbenchCardMain}>
-                  <span className={styles.workbenchCardName}>
-                    {project.name}
-                    {project.workspaceKind === 'ssh' && (
-                      <span
-                        data-testid="ssh-host-badge"
-                        title={`SSH 远程项目 · ${project.sshHost}`}
-                        style={{
-                          marginLeft: 6, fontSize: 'var(--petri-font-size-xs, 11px)', padding: '1px 6px', borderRadius: 8,
-                          border: '1px solid currentColor', opacity: 0.75, verticalAlign: 'middle',
-                        }}
-                      >
-                        SSH·{project.sshHost}
-                      </span>
-                    )}
-                  </span>
-                  <span className={styles.workbenchCardPath}>
-                    {project.workspaceKind === 'ssh'
-                      ? `${project.sshHost}:${project.remotePath}`
-                      : project.workspacePath || '未设置工作目录 · 可在项目内更改'}
-                  </span>
-                </span>
-                <span className={styles.workbenchCardDate}>
-                  {new Date(project.updatedAt || project.createdAt || 0)
-                    .toLocaleDateString('zh-CN', { month: 'numeric', day: 'numeric' })}
-                </span>
-              </button>
-            ))}
-          </div>
-          <div className={styles.workbenchSectionLabel}>新建项目</div>
-          <div className={styles.workbenchCreate}>
-            {createControls}
-          </div>
-        </div>
-      </section>
+      <WorkbenchView
+        projects={projects}
+        banner={runtimeBanner}
+        overlay={storeOverlay}
+        createControls={createControls}
+        newProjectLabel="新建项目"
+        navigate={navigate}
+      />
     );
   }
 

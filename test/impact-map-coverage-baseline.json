@@ -4,7 +4,6 @@
   "updatedAt": "2026-11-27",
   "_note_2026_11_27": "item66 批补录：28 个前批合并遗留存量孤儿测试（各 owner 批次漏挂规则，test/nso-w5-impact-coverage 棘轮在本分支长期红）。按存量债如实入册，各 owner 挂规则后同批移出；本批新增 test/afterpack-abi-probe-timing.test.mjs 挂规则不入此册。",
   "unmappedTests": [
-    "test/ack-token-guard.test.mjs",
     "test/approval-persistence.test.mjs",
     "test/ark-visible-provider.test.mjs",
     "test/block126-job-live-log.test.mjs",
@@ -33,7 +32,6 @@
     "test/harness-m-series.test.mjs",
     "test/harness-round2-mechanical.test.mjs",
     "test/harness-workflow-recovery.test.mjs",
-    "test/harness-workspace-tools.test.mjs",
     "test/icons-pack-resources.test.mjs",
     "test/ide-tools-path-allowlist.test.mjs",
     "test/ide-tools-registry-resources.test.mjs",

@@ -10,11 +10,30 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 257,
+    "documentCount": 258,
     "lastUpdated": "2026-12-17",
-    "managedMarkdown": 232
+    "managedMarkdown": 233
   },
   "documents": [
+    {
+      "id": "HOST-REFACTOR-F3-2026-12-17",
+      "path": "docs/host-refactor-f3-plan-2026-12-17.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "host-refactor-f3",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "COMPLETED",
+      "tags": [
+        "host",
+        "refactor",
+        "work-package"
+      ],
+      "registeredAt": "2026-12-17",
+      "lastVerifiedAt": "2026-12-17",
+      "notes": "主仓剩余超预算大文件拆分（completed）：宿主/壳层 8 + 前端 5 全降至 ≤700；尺寸例外 15→0；test:changed/closeout 全绿；行为零变化。"
+    },
     {
       "id": "HOST-REFACTOR-F2-2026-12-17",
       "path": "docs/host-refactor-f2-plan-2026-12-17.md",
