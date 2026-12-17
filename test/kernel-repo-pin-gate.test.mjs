@@ -22,7 +22,8 @@ test('kernel-repo pin gate：三仓 pin schema、包级符号链接与冻结哈�
   assert.equal(hostPin.kind, 'host-sdk-repo-pin');
   assert.equal(hostPin.repo, '../petri-host-sdk');
   assert.match(hostPin.commit, /^[0-9a-f]{40}$/);
-  assert.ok(hostPin.packages && Object.keys(hostPin.packages).length === 6);
+  assert.ok(hostPin.packages && Object.keys(hostPin.packages).length === 7);
+  assert.equal(hostPin.packages['@petri/host-executors'], '0.1.0-preview.0');
   const runtimeKitPin = JSON.parse(fs.readFileSync(path.join(ROOT, 'runtime-kit-repo.pin.json'), 'utf8'));
   assert.equal(runtimeKitPin.schemaVersion, 1);
   assert.equal(runtimeKitPin.kind, 'runtime-kit-repo-pin');
@@ -31,7 +32,14 @@ test('kernel-repo pin gate：三仓 pin schema、包级符号链接与冻结哈�
   assert.ok(runtimeKitPin.packages && Object.keys(runtimeKitPin.packages).length === 1);
   const linkDir = path.join(ROOT, 'host', 'packages');
   assert.equal(fs.lstatSync(linkDir).isDirectory(), true);
-  assert.equal(fs.readdirSync(linkDir).filter((name) => fs.lstatSync(path.join(linkDir, name)).isSymbolicLink()).length, 13);
+  // 包级符号链接总数 = 所有 *-repo.pin.json 声明的包数之和（kernel 6 + host-sdk 7 + runtime-kit 1
+  // + pack-kit 1 + shell-kit 2 + skill-kit 1 = 18；新独立仓建 pin 后自动计入）。
+  const pinFiles = fs.readdirSync(ROOT).filter((name) => name.endsWith('-repo.pin.json'));
+  const declared = pinFiles.reduce((sum, name) => {
+    const data = JSON.parse(fs.readFileSync(path.join(ROOT, name), 'utf8'));
+    return sum + Object.keys(data.packages || {}).length;
+  }, 0);
+  assert.equal(fs.readdirSync(linkDir).filter((name) => fs.lstatSync(path.join(linkDir, name)).isSymbolicLink()).length, declared);
   const run = spawnSync(process.execPath, [path.join(ROOT, 'scripts/kernel-repo-pin-gate.mjs')], {
     cwd: ROOT,
     encoding: 'utf8',

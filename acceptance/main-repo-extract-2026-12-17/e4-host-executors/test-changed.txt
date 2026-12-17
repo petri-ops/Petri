@@ -1,0 +1,12 @@
+# test:changed（E4 改动面）
+[test:changed] changed=16 nodeTests=31 frontendTests=5 syntax=5
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+ℹ tests 296
+ℹ pass 294
+ℹ fail 0
+ℹ skipped 2
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[docs:check] PASS (262 registered documents)

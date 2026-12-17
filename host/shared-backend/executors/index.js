@@ -1,47 +1,8 @@
-/**
- * Language Executor Registry — 执行器注册表
- *
- * 所有语言（R / Python / 未来 Java/Julia）遵守同一接口。
- * 加新语言 = 新建一个实现 + registerExecutor()，不改核心逻辑。
- *
- * 接口规范（LanguageExecutor）：
- *   name           — 语言标识 'r' | 'python' | 'java' | ...
- *   binPath        — 可执行文件绝对路径（getter）
- *   buildRunArgs(scriptPath, workDir, params) → string[]
- *   buildPoolWorker() → ChildProcess | null   （可选，进程池）
- *   checkPackageInstalled(pkgName) → boolean
- *   installPackages(pkgDir, targetDir) → void
- *   checkRuntimeVersion(requiredVersion) → boolean
- *   checkBuiltAgainst(builtAgainst) → {ok, current, required}  // major.minor ABI 兼容校验
- */
-
-const logger = require('../../packages/kernel-adapters/lib/logger.js');
-
-const _executors = new Map();
-
-function registerExecutor(executor) {
-  if (!executor || !executor.name) {
-    throw new Error('registerExecutor: executor.name is required');
-  }
-  _executors.set(executor.name, executor);
-  logger.info(`[executors] registered: ${executor.name}`);
-}
-
-function getExecutor(language) {
-  const exec = _executors.get(language);
-  if (!exec) {
-    throw new Error(`不支持的语言: ${language}（未注册执行器）`);
-  }
-  return exec;
-}
-
-function hasExecutor(language) {
-  return _executors.has(language);
-}
-
-function listExecutors() {
-  return Array.from(_executors.keys());
-}
+// MAIN-REPO-EXTRACT E4：兼容 adapter — 源码真源在本地独立仓 ../petri-host-sdk 的
+// @petri/host-executors（pin 见 host-sdk-repo.pin.json）；宿主注入见 executors-config.js。
+// 显式命名导出：保证 ESM 动态 import 可静态识别命名导出（cjs-module-lexer）。
+const kit = require('./executors-config');
+const { registerExecutor, getExecutor, hasExecutor, listExecutors } = kit;
 
 module.exports = {
   registerExecutor,

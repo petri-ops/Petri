@@ -85,8 +85,7 @@ const BASELINE = new Set([
   // 三副本收敛落点——capability-bundles.js / build-r-bundle.mjs / runtime.js 的
   // 平台映射分支均迁入此处，登记即留痕。
   'host/shared-backend/host-platform.js',
-  'host/shared-backend/executors/py-executor.js',
-  'host/shared-backend/executors/r-executor.js',
+  // MAIN-REPO-EXTRACT E4：执行器真源迁至本地独立仓 ../petri-host-sdk（host/packages/host-executors 为符号链接，本扫描不跟随）；Petri 侧薄 adapter 不含平台分支。
   'host/shared-backend/result-studio-lifecycle.js',
   'host/shared-backend/runtime-paths.js',
   'host/shared-backend/runtime-resource-probe.js',

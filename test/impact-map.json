@@ -9826,12 +9826,18 @@
         "host/shared-backend/skill-runtime.js",
         "host/shared-backend/skill-schema.js",
         "host/shared-backend/skill-preflight.js",
-        "host/shared-backend/skills-sdk.js"
+        "host/shared-backend/skills-sdk.js",
+        "host/packages/host-executors",
+        "host/packages/host-executors/**",
+        "host-sdk-repo.pin.json",
+        "host/shared-backend/executors/**",
+        "test/host-executors-adapter.test.mjs"
       ],
       "tests": [
         "test/pack-kit-pin-gate.test.mjs",
         "test/shell-kit-pin-gate.test.mjs",
-        "test/skill-kit-pin-gate.test.mjs"
+        "test/skill-kit-pin-gate.test.mjs",
+        "test/host-executors-adapter.test.mjs"
       ],
       "commands": [
         "docs-check"

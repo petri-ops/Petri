@@ -15,9 +15,10 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const { sanitizeChildEnv } = require(path.join(ROOT, 'host/shared-backend/child-env-sanitizer.js'));
 
 const EXECUTORS = [
-  'host/shared-backend/executors/py-executor.js',
-  'host/shared-backend/executors/r-executor.js',
-  'host/shared-backend/executors/py-pool.js',
+  // MAIN-REPO-EXTRACT E4：执行器真源迁至 ../petri-host-sdk @petri/host-executors（Petri 侧为薄 adapter）。
+  'host/packages/host-executors/lib/py-executor.js',
+  'host/packages/host-executors/lib/r-executor.js',
+  'host/packages/host-executors/lib/py-pool.js',
   'host/shared-backend/r-libs-resolver.js',
   'src/ipc/terminal.js',
   'src/ipc/ssh-host.js',

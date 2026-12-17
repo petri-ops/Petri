@@ -1,0 +1,13 @@
+[kernel-repo-pin] PASS（kernel commit=2ef8a0a · 6 packages；host-sdk commit=827edd9 · 7 packages；runtime-kit commit=9069521 · 1 packages · host/packages -> ../petri-kernel + ../petri-host-sdk + ../petri-runtime-kit）
+✔ E4 host-executors：Petri 侧薄 adapter 保留旧导出面 (4.740666ms)
+✔ E4 host-executors：host/packages/host-executors 符号链接 + pin 登记 preview 包 (13.856959ms)
+✔ E4 host-executors：宿主注入 config/env/sensitiveEnvKeys 经 adapter 到达 kit (1.95575ms)
+✔ kernel-repo pin gate：三仓 pin schema、包级符号链接与冻结哈希一致 (167.096708ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 255.7825

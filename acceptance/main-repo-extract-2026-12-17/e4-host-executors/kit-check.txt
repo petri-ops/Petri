@@ -1,0 +1,51 @@
+[verify-versions:host] PASS（7 host packages + 4 vendored packages · host-sdk 1.0 freeze · protocol schema SHA 一致 · vendor lock 哈希一致；self-contained/local-only/private）
+[dts-parity] PASS（6 host 包：运行时导出 = 冻结清单 = d.ts 值声明）
+[host-sdk-boundary] PASS（43 文件，0 违规）
+[silent-catch] PASS（10 文件，44 处，未超过基线 44）
+[executors] registered: demo
+✔ host-executors：注册表 register/get/has/list 与未注册语言报错 (8.615916ms)
+✔ host-executors：child-env 默认取注入环境，精确名单 + 模式剥离敏感变量 (3.949ms)
+✔ host-executors：rHome/pyHome 注入驱动 binPath，空目录回退 PATH 搜索 (4.439541ms)
+✔ host-executors：runtime-paths 平台分支与 findExecutableOnPath 显式 envPath 优先 (0.787209ms)
+✔ H1 包面与边界：0.x 包元数据、导出、README/CHANGELOG、协议核心单源与冻结 schema 未改 (3.908625ms)
+✔ host-protocol：connect 握手、tokenProvider 注入、能力缺失/版本不兼容 fail-closed、token 脱敏 (1.558167ms)
+✔ host-protocol：runTaskStream 经 dispatcher 执行工具回调、回传 tool-result，并支持 streamTaskEvents(afterSeq) (1.945709ms)
+✔ host-protocol：事件重连/seq 缺口/410 fail-closed 与 close 语义 (8.042791ms)
+✔ host-run-state：reducer 生命周期/审批/工具活动/seq 去重与本地事件 (2.817458ms)
+✔ host-run-state：eventBridge 消费 streamTaskEvents、410→snapshot_required、断流→stalled、stop 中止 (1.06125ms)
+✔ H2 包面与边界：0.x 元数据/导出/文档、冻结 schema 未改、边界门禁正负例与旧路径薄 shim (21.465959ms)
+✔ host-policy：规则引擎优先级/动作/信任天花板/能力上限/默认决策/审计回调 (9.575ms)
+✔ host-policy：审批服务创建/去重/编辑生效指纹/拒绝/过期/取消/超时/presenter/asApprovalHandler (58.349125ms)
+✔ host-tools：manifest 校验、注册表、结果规范化、外部工具保守契约与 kernel port 适配 (1.507333ms)
+✔ host-tools workspace pack：10 工具、路径/符号链接/敏感段安全、读写替换、搜索执行与后台进程 (209.025875ms)
+✔ host-tools dispatcher：校验/权限/策略/审批/编辑参数/幂等/超时/取消/截断/审计事件 (67.009625ms)
+✔ H3 包面与边界：0.x 元数据/导出/文档、冻结 schema 未改、边界门禁正负例与依赖隔离 (16.02325ms)
+✔ host-runtime：选项校验、默认迁移/幂等、生命周期 store_closed/store_unavailable (9.327ms)
+✔ host-runtime 迁移器：SQL/up 迁移、checksum、缺迁移、降级、版本冲突、失败回滚与迁移前备份 (34.13175ms)
+✔ host-runtime backup/list/restore：快照元数据、确认门、完整性/降级拒绝、安全备份与恢复后可用 (52.420625ms)
+✔ host-runtime stores：runs/toolJobs/localEvents（seq/retention/剪枝游标）/approvals 持久化/idempotency/artifacts (13.82375ms)
+✔ host-runtime audit：脱敏/链式 hash/query/export/verifyChain/篡改检测/写入失败 fail-closed (8.390875ms)
+✔ host-runtime 与 host-policy/host-tools 集成：runtime.approvals 驱动审批、runtime.idempotency/audit 驱动 dispatcher (14.080667ms)
+✔ H4 包面与边界：host-sdk 元数据/导出/兼容矩阵/API RC 快照、边界门禁正负例与独立依赖约束 (34.648834ms)
+✔ host-sdk：选项校验无 I/O、requiredFeatures 合并、start 幂等/迁移与 connect 失败回滚重试、close 幂等/错误聚合 (53.363ms)
+✔ host-sdk：tools/dispatcher/approvals/runtime 装配（workspace pack + 审批 presenter/onEvent + audit/idempotency 接线） (18.880375ms)
+✔ H4 第二宿主 smoke：独立 Web/HTTP 宿主（Fetch/SSE UI + node:sqlite）经真实 protocol v1 loopback 跑通握手/工具/审批/重连/取消/resume/410/备份/审计 (527.382375ms)
+✔ H5 API 1.0 冻结：5+1 包版本/CHANGELOG/兼容矩阵/冻结记录与 protocol v1 schema 锁定 (5.65375ms)
+✔ protocol server D4/D8/D9：provider 配置 fail-fast（仅 DeepSeek openai-compatible，无 fallback） (466.026958ms)
+✔ protocol v1 本地回环 E2E：独立 server 进程 + petri-server 网络 client（鉴权/事件/tool_call/重启/重连） (775.860917ms)
+✔ ORCH-1 Q4 规范化与能力协商 fail-closed：硬上限/默认值/权限交集/maxSteps 约束/feature 未声明拒绝 (3.546ms)
+✔ ORCH-1 回环 5 模式：payload.orchestration → Task API，事件映射/usage/traceTree/兼容回归 (383.495208ms)
+✔ ORCH-1 约束/工具/失败传播/超时/心跳/取消：硬上限、权限交集、Tool 回调、失败事件、SSE 心跳、Task API 取消 (339.831583ms)
+✔ ORCH-1 host-sdk 事件桥消费编排事件：store 终态/output/usage/lastSeq 连续 (152.667375ms)
+✔ ORCH-2 ADR/Q5 规范化与硬上限：路线 A、swarm 12/3 夹紧、角色/权限、schema 不变 (3.251208ms)
+✔ ORCH-2 swarm 核心：运行期动态 spawn/角色/权限交集/并发/汇总/冲突/审计血缘 (44.5505ms)
+✔ ORCH-2 重试/预算耗尽/深度终止/取消：失败重试、暂态恢复、硬上限预算、maxDepth、取消级联 (58.621458ms)
+✔ ORCH-2 协议回环 E2E：payload.orchestration mode=swarm 经 loopback 触发动 spawn/血缘/预算 (362.334042ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1460.139917

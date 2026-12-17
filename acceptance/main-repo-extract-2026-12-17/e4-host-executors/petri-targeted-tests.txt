@@ -1,0 +1,152 @@
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-17T14-12-44-288Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+[db] auto-backup (boot) → petri.db.auto-2026-12-17.bak
+✅ [2026-12-17T14:12:44.483Z] [mcp-registry] Job tj_mxrn2k11_5yzt cancellation confirmed by finalize (kill/durable race window)
+⚠️ [2026-12-17T14:12:44.494Z] [tools] No projectId provided, using legacy global directory
+✅ [2026-12-17T14:12:44.496Z] [tools] Job job_43c4273bfd574f40 submitted (tool=block141sleeper rid=block141-http user=block141-user test=true)
+✔ BLOCK-128-① 竞窗契约：取消击杀在途时 finalize 必须落 cancelled（分类先于 artifact/失败分支；HK-01 红转绿） (105.390625ms)
+✅ [2026-12-17T14:12:44.607Z] [tools] Job job_43c4273bfd574f40 cancellation confirmed by process exit
+✔ BLOCK-128-① 对照组：HTTP finalizeJobRun 链 in-process 取消收敛 cancelled + ③ ownership pid 落库 (125.927458ms)
+✔ BLOCK-128-① 源码契约：createJobRunFinalizer 取消分类先于 artifact 真值校验（回归守护） (0.740959ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-17T14-12-44-288Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+[db] auto-backup (boot) → petri.db.auto-2026-12-17.bak
+⚠️ [2026-12-17T14:12:44.485Z] [tools] No projectId provided, using legacy global directory
+✅ [2026-12-17T14:12:44.487Z] [tools] Job job_4450835eb1a34f08 submitted (tool=c23full rid=c23-9ra0ctufxai user=c23-user test=false)
+✅ [2026-12-17T14:12:44.603Z] [tools] Job job_4450835eb1a34f08 completed
+⚠️ [2026-12-17T14:12:44.610Z] [tools] No projectId provided, using legacy global directory
+✅ [2026-12-17T14:12:44.611Z] [tools] Job job_57631d55e6af41ec submitted (tool=c23lite rid=c23-ekjr2coixm7 user=c23-user test=false)
+✔ C23-① finalizeJobRun 正常完成：status=completed + Artifact Truth + provenance 落库（直接绿：该路径本可测） (125.5745ms)
+⚠️ [2026-12-17T14:12:44.706Z] [tools] No projectId provided, using legacy global directory
+✅ [2026-12-17T14:12:44.707Z] [tools] Job job_a2c07bd6281d41cd submitted (tool=c23lite rid=c23-5rbencu3omd user=c23-user test=false)
+✔ C23-② finalizeJobRun 失败路径：markJobFailed 分支收敛 failed + failure 真值（重试默认关，不重排；直接绿） (95.634583ms)
+✅ [2026-12-17T14:12:47.283Z] [tools] Job job_a2c07bd6281d41cd cancellation confirmed by process exit
+✅ [2026-12-17T14:12:47.300Z] [tools] Queue pump starting job c23q_a1 (user=c23-pump-a)
+✔ C23-③ finalizeJobRun 取消 durable 慢路径：行已 cancelled、flag 未置位 → 收敛 cancelled 不翻 completed（直接绿） (2593.363625ms)
+✅ [2026-12-17T14:12:48.573Z] [tools] Job c23q_a1 completed
+✅ [2026-12-17T14:12:48.573Z] [tools] Queue pump starting job c23q_a2 (user=c23-pump-a)
+✅ [2026-12-17T14:12:48.643Z] [tools] Job c23q_a2 completed
+✅ [2026-12-17T14:12:48.645Z] [tools] Queue pump starting job c23q_b1 (user=c23-pump-b)
+✅ [2026-12-17T14:12:49.918Z] [tools] Job c23q_b1 completed
+✅ [2026-12-17T14:12:49.918Z] [tools] Queue pump starting job c23q_b2 (user=c23-pump-b)
+✅ [2026-12-17T14:12:49.988Z] [tools] Job c23q_b2 completed
+✔ C23-④ 队列泵：pending 按创建序拉起、槽位释放后排空、maxConcurrent 上限（HK-01 红转绿） (2703.101542ms)
+✔ C23-⑤ 泵空转：无 pending 时只发一条候选 SELECT、零迭代、零拉起（直接绿） (234.013042ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-17T14-12-44-303Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+✔ #7 agent 路径：小数/负数 counts + 重复基因名 → 中文 fail-closed（规则名+文件名入文案，不派生进程） (18.820084ms)
+✔ #7 agent 路径：样本级规则（coldata 样本与矩阵不对齐）→ 中文 fail-closed (1.713417ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-17.bak
+✔ #7 对照：合法整数 counts + 对齐 coldata → completed（主链零影响） (76.036ms)
+⚠️ [2026-12-17T14:12:44.579Z] [tools] No projectId provided, using legacy global directory
+✔ #7 对照：非域语义文件输入（deg_table，含小数）不做域校验照常执行（不虚构 findings） (85.872375ms)
+✔ #7 HTTP 对照：坏 counts multipart 直跑仍 400 domain_validation_failed（既有行为不变） (18.971542ms)
+✔ E4 host-executors：Petri 侧薄 adapter 保留旧导出面 (10.301584ms)
+✔ E4 host-executors：host/packages/host-executors 符号链接 + pin 登记 preview 包 (44.224542ms)
+✔ E4 host-executors：宿主注入 config/env/sensitiveEnvKeys 经 adapter 到达 kit (6.550959ms)
+✔ kernel-repo pin gate：三仓 pin schema、包级符号链接与冻结哈希一致 (269.627834ms)
+[platform-freeze] 基线中 {missing.length} 个文件已无 process.platform（建议收缩基线）: host/packages/host-sdk/examples/web-host/server.js, host/packages/host-tools/lib/node-adapters.js, host/packages/std/atomic-file.js, host/server/helpers/credential-store.js, src/main/backend-proc-manager.js, test/agent-files-changed.test.mjs, test/agent-system-info.test.mjs, test/agent-task-cancellation.test.mjs, test/agent-task-subagent-recent.test.mjs, test/agent-workspace-exec-background.test.mjs, test/agent-workspace-exec-cwd-shell.test.mjs, test/agent-workspace-exec-streaming.test.mjs, test/agent-workspace-exec-yield.test.mjs, test/block330-db-require-order.test.mjs, test/block34-background-processes-route.test.mjs, test/block414-backend-port-reuse.test.mjs, test/block67-node-agent-fs.test.js, test/block67-ssh-mux.test.mjs, test/block88-project-grants.test.mjs, test/block88-task-attribution.test.mjs, test/chat-file-references.test.mjs, test/credential-store.test.mjs, test/federation.test.mjs, test/nso-w2-exec-token.test.mjs, test/nso-w6-task-runner-teardown.test.mjs, test/result-studio-lifecycle.test.mjs, test/scripts-platform-contract.test.mjs
+▶ process.platform 分支冻结门（BLOCK-104 P4）
+  ✔ 基线之外不得新增 process.platform 散落分支 (130.46525ms)
+✔ process.platform 分支冻结门（BLOCK-104 P4） (131.882792ms)
+✔ platform compat chooses runtime binary names per OS (2.961542ms)
+✔ platform compat builds shell open plans without executing them (0.258584ms)
+✔ python runtime path helpers cover Windows and Unix layouts (0.070541ms)
+✔ python runtime lookup prefers bin launcher over framework root dylib (1.828625ms)
+✔ built-in plugin root matches electron-builder extraResources layout (0.587042ms)
+✔ runtime sources never probe an extensionless Rscript literal (2.636958ms)
+✔ getRuntimeBinName keeps the two platform helpers in sync (0.381209ms)
+✔ W7-03 R/Python 执行器：env 经 childEnv 剥离，不再裸继承 process.env (1.315792ms)
+✔ W7-03 执行器封装：sanitize 后仍保留 R_HOME/PYTHONPATH/TERM 等运行必需变量 (2.017584ms)
+ℹ tests 27
+ℹ suites 1
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6100.884875

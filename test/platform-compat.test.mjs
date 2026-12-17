@@ -108,7 +108,8 @@ test('runtime sources never probe an extensionless Rscript literal', () => {
   const guardedFiles = [
     'src/plugin-manager.js',
     'src/main.js',
-    'host/shared-backend/executors/r-executor.js',
+    // MAIN-REPO-EXTRACT E4：执行器真源迁至 ../petri-host-sdk @petri/host-executors。
+    'host/packages/host-executors/lib/r-executor.js',
     'host/shared-backend/runtime-paths.js',
     'src/platform-compat.js',
   ];
