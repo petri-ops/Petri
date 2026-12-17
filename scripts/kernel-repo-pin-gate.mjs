@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
  * gate:kernel-repo — 校验 Petri 对本地独立仓 petri-kernel / petri-host-sdk 的 pin 与单源挂载。
- * 约束：不建远端、不发布；本地 Git 版本控制；host/packages 为包含 12 个包级符号链接的目录
- * （kernel 6 包 → ../petri-kernel/packages/<pkg>，host 6 包 → ../petri-host-sdk/packages/<pkg>）。
- * 校验项：两个 pin 文件 schema、两仓 HEAD == pin.commit 且工作区干净（本地 checkout）、包级符号链接指向正确、
- * 包版本与 pin 一致、protocol v1 schema / protocol freeze / host-sdk freeze SHA 一致。
+ * 约束：不建远端、不发布；本地 Git 版本控制；host/packages 为包含 13 个包级符号链接的目录
+ * （kernel 6 包 → ../petri-kernel/packages/<pkg>，host 6 包 → ../petri-host-sdk/packages/<pkg>，
+ * runtime-kit 1 包 → ../petri-runtime-kit/packages/runtime-kit）。
+ * 校验项：三个 pin 文件 schema、三仓 HEAD == pin.commit 且工作区干净（本地 checkout）、包级符号链接指向正确、
+ * 包版本与 pin 一致、protocol v1 schema / protocol freeze / host-sdk freeze SHA 一致、runtime-kit src 冻结面一致。
  * 远端 CI / 构建环境没有本地 Git checkout 时，由供给步骤从阿里云受保护镜像解压 packages 并写入
  * `<repoDir>/.provisioned-from-mirror.json`（commit 必须等于 pin.commit），此时跳过 git HEAD/干净校验。
  * 注：petri-host-sdk 为自包含仓，packages/ 下含 vendored 的 kernel 侧快照包（versions.json.vendoredPackages，
@@ -40,7 +41,32 @@ const PINS = [
       ['packages/host-sdk/host-sdk.v1.freeze.json', 'hostSdkFreezeSha256'],
     ],
   },
+  {
+    file: 'runtime-kit-repo.pin.json',
+    kind: 'runtime-kit-repo-pin',
+    label: 'runtime-kit',
+    checks: [],
+  },
 ];
+
+/** runtime-kit src 冻结面（rel\0sha256\0size\n 排序拼接的 sha256）。 */
+function computeRuntimeKitSrcDigest(repoDir) {
+  const srcDir = path.join(repoDir, 'packages', 'runtime-kit', 'src');
+  const walk = (dir, base, out = []) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const abs = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(abs, base, out);
+      else if (entry.isFile()) out.push(path.relative(base, abs).split(path.sep).join('/'));
+    }
+    return out;
+  };
+  const files = walk(srcDir, srcDir).sort();
+  const lines = files.map((rel) => {
+    const buf = fs.readFileSync(path.join(srcDir, rel));
+    return `${rel}\0${crypto.createHash('sha256').update(buf).digest('hex')}\0${buf.length}\n`;
+  });
+  return crypto.createHash('sha256').update(Buffer.from(lines.join(''), 'utf8')).digest('hex');
+}
 
 const loaded = [];
 const expectedLinkTargets = new Map();
@@ -146,6 +172,16 @@ for (const spec of PINS) {
     const actual = sha256(file);
     if (actual !== pin[shaKey]) fail(`${spec.label} ${rel} sha256=${actual} != pin=${pin[shaKey]}`);
   }
+  if (spec.label === 'runtime-kit') {
+    try {
+      const digest = computeRuntimeKitSrcDigest(repoDir);
+      if (digest !== pin.runtimeKitFreezeSha256) {
+        fail(`runtime-kit packages/runtime-kit/src 冻结面 sha256=${digest} != pin=${pin.runtimeKitFreezeSha256}`);
+      }
+    } catch (error) {
+      fail(`计算 runtime-kit 冻结面失败: ${error && error.message ? error.message : String(error)}`);
+    }
+  }
 }
 
 // 包级符号链接布局校验（host/packages 目录 + 每包一个符号链接）
@@ -173,7 +209,7 @@ try {
 }
 
 // 跨仓一致性：host freeze 锁定的 protocol schema SHA 必须与 kernel pin 一致
-if (loaded.length === 2) {
+if (loaded.some((x) => x.spec.label === 'kernel') && loaded.some((x) => x.spec.label === 'host-sdk')) {
   const kernelPin = loaded.find((x) => x.spec.label === 'kernel').pin;
   const hostPin = loaded.find((x) => x.spec.label === 'host-sdk').pin;
   if (kernelPin.protocolSchemaSha256 !== hostPin.protocolSchemaSha256) {
@@ -195,5 +231,5 @@ if (failures.length) {
   process.exitCode = 1;
 } else {
   const parts = loaded.map(({ spec, pin }) => `${spec.label} commit=${pin.commit.slice(0, 7)} · ${Object.keys(pin.packages).length} packages${provisionedLabels.has(spec.label) ? ' · mirror' : ''}`);
-  console.log(`[kernel-repo-pin] PASS（${parts.join('；')} · host/packages -> ../petri-kernel + ../petri-host-sdk）`);
+  console.log(`[kernel-repo-pin] PASS（${parts.join('；')} · host/packages -> ../petri-kernel + ../petri-host-sdk + ../petri-runtime-kit）`);
 }

@@ -9396,8 +9396,8 @@
       "patterns": [
         "scripts/runtime-kit-pin-gate.mjs",
         "runtime-kit-repo.pin.json",
-        "host/runtime-kit",
-        "host/runtime-kit/**",
+        "host/packages/runtime-kit",
+        "host/packages/runtime-kit/**",
         "src/main/runtime-kit-loader.js",
         "test/runtime-kit-pin-gate.test.mjs",
         "docs/runtime-kit-extract-plan-2026-12-17.md",

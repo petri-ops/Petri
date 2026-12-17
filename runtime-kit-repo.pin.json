@@ -2,15 +2,14 @@
   "schemaVersion": 1,
   "kind": "runtime-kit-repo-pin",
   "repo": "../petri-runtime-kit",
-  "commit": "7cc2722c13377978d7adb8f50dbd052aeac5c078",
+  "commit": "c02af076b7b9d5e44fc44289f74dd334ff7f2710",
   "tag": "v0.1.0",
-  "package": {
-    "name": "@petri/runtime-kit",
-    "version": "0.1.0"
+  "packagesDir": "host/packages",
+  "packages": {
+    "@petri/runtime-kit": "0.1.0"
   },
-  "symlink": "host/runtime-kit",
-  "entry": "src/index.js",
-  "srcFiles": 13,
-  "srcSha256": "125a2f19100d524e2954f257afb957e105c3d4ff66f571735b87ea65a36aec56",
-  "notes": "本地私有独立仓（无远端/不发布）；Petri 通过 host/runtime-kit 符号链接 + 本 pin 引用；src/ 冻结面 sha256 守护源码单源。"
+  "runtimeKitFreezeSha256": "125a2f19100d524e2954f257afb957e105c3d4ff66f571735b87ea65a36aec56",
+  "tags": [
+    "v0.1.0"
+  ]
 }

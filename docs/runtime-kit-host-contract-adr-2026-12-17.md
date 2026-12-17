@@ -1,7 +1,7 @@
 # RUNTIME-KIT HOST CONTRACT ADR：宿主适配契约与复用边界（2026-12-17）
 
 - **工作包**：`RUNTIME-KIT-EXTRACT-2026-12-17` · **阶段**：K1（宿主契约 ADR）
-- **状态**：Accepted（K1 完成；K2–K4 落地：`../petri-runtime-kit` 0.1.0 + `host/runtime-kit` 符号链接 + `gate:runtime-kit` + `examples/minimal-host`）
+- **状态**：Accepted（K1 完成；K2–K4 落地：`../petri-runtime-kit` 0.1.0 + `host/packages/runtime-kit` 符号链接 + `gate:runtime-kit` + `examples/minimal-host`）
 - **用户发令**：2026-12-17「立项 你大致知道我的需求了 尽可能的实现复用性」→「按照计划一次性搞定并验收通过」
 - **前置**：`SELF-EVOLVE-RUNTIME-2026-12-17`（completed）、`RUNTIME-HOTSWAP-2026-12-16`（completed）
 
@@ -71,7 +71,7 @@
 | `src/ipc/hotswap.js` | IPC 通道注册与 `RUNTIME_IPC_CONTRACT_VERSION` |
 | 窗口/菜单/设置页/业务 IPC 域 | 产品壳专属 |
 | `preload` 的 `backendConfig` 注入 | 渲染层端口/token 注入形状由宿主决定 |
-| `src/main/runtime-kit-loader.js` | 开发态 `host/runtime-kit` / 打包态 `Resources/host/runtime-kit` 路径解析 |
+| `src/main/runtime-kit-loader.js` | 开发态 `host/packages/runtime-kit` / 打包态 `Resources/host/packages/runtime-kit` 路径解析 |
 
 ## 4. 默认值与字面量纪律
 
@@ -87,4 +87,4 @@
 ## 6. 后果
 
 - 正向：引擎单一真源在 `../petri-runtime-kit`；Petri 侧仅剩 adapter + 2 行 shim；其他宿主实现一个 adapter 即可接入。
-- 负向/约束：`host/runtime-kit` 符号链接 + `runtime-kit-repo.pin.json` + `gate:runtime-kit` 需随独立仓改动同步（流程见 `../petri-runtime-kit/AGENTS.md`）；打包需复制 `../petri-runtime-kit` 到 `Resources/host/runtime-kit`。
+- 负向/约束：`host/packages/runtime-kit` 符号链接 + `runtime-kit-repo.pin.json` + `gate:runtime-kit` 需随独立仓改动同步（流程见 `../petri-runtime-kit/AGENTS.md`）；打包需复制 `../petri-runtime-kit` 到 `Resources/host/packages/runtime-kit`。

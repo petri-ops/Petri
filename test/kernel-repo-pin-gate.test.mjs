@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-test('kernel-repo pin gate：双仓 pin schema、包级符号链接与冻结哈希一致', () => {
+test('kernel-repo pin gate：三仓 pin schema、包级符号链接与冻结哈希一致', () => {
   const pin = JSON.parse(fs.readFileSync(path.join(ROOT, 'kernel-repo.pin.json'), 'utf8'));
   assert.equal(pin.schemaVersion, 1);
   assert.equal(pin.kind, 'kernel-repo-pin');
@@ -23,9 +23,15 @@ test('kernel-repo pin gate：双仓 pin schema、包级符号链接与冻结哈�
   assert.equal(hostPin.repo, '../petri-host-sdk');
   assert.match(hostPin.commit, /^[0-9a-f]{40}$/);
   assert.ok(hostPin.packages && Object.keys(hostPin.packages).length === 6);
+  const runtimeKitPin = JSON.parse(fs.readFileSync(path.join(ROOT, 'runtime-kit-repo.pin.json'), 'utf8'));
+  assert.equal(runtimeKitPin.schemaVersion, 1);
+  assert.equal(runtimeKitPin.kind, 'runtime-kit-repo-pin');
+  assert.equal(runtimeKitPin.repo, '../petri-runtime-kit');
+  assert.match(runtimeKitPin.commit, /^[0-9a-f]{40}$/);
+  assert.ok(runtimeKitPin.packages && Object.keys(runtimeKitPin.packages).length === 1);
   const linkDir = path.join(ROOT, 'host', 'packages');
   assert.equal(fs.lstatSync(linkDir).isDirectory(), true);
-  assert.equal(fs.readdirSync(linkDir).filter((name) => fs.lstatSync(path.join(linkDir, name)).isSymbolicLink()).length, 12);
+  assert.equal(fs.readdirSync(linkDir).filter((name) => fs.lstatSync(path.join(linkDir, name)).isSymbolicLink()).length, 13);
   const run = spawnSync(process.execPath, [path.join(ROOT, 'scripts/kernel-repo-pin-gate.mjs')], {
     cwd: ROOT,
     encoding: 'utf8',

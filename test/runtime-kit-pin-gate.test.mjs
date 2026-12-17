@@ -10,14 +10,15 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-test('runtime-kit-repo.pin.json 与 host/runtime-kit 符号链接一致', () => {
+test('runtime-kit-repo.pin.json 与 host/packages/runtime-kit 包级符号链接一致', () => {
   const pin = JSON.parse(fs.readFileSync(path.join(ROOT, 'runtime-kit-repo.pin.json'), 'utf8'));
   assert.equal(pin.schemaVersion, 1);
   assert.equal(pin.kind, 'runtime-kit-repo-pin');
-  assert.equal(pin.package.name, '@petri/runtime-kit');
-  const link = path.join(ROOT, pin.symlink);
+  assert.equal(pin.packagesDir, 'host/packages');
+  assert.equal(pin.packages['@petri/runtime-kit'], '0.1.0');
+  const link = path.join(ROOT, pin.packagesDir, 'runtime-kit');
   assert.equal(fs.lstatSync(link).isSymbolicLink(), true);
-  assert.equal(fs.realpathSync(link), fs.realpathSync(path.resolve(ROOT, pin.repo)));
+  assert.equal(fs.realpathSync(link), fs.realpathSync(path.join(ROOT, pin.repo, 'packages', 'runtime-kit')));
 });
 
 test('gate:runtime-kit 脚本通过', () => {

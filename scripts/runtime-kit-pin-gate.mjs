@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
- * gate:runtime-kit — 校验 Petri 对本地独立仓 petri-runtime-kit 的 pin 与单源挂载。
- * 约束：不建远端、不发布；本地 Git 版本控制；host/runtime-kit 为符号链接指向 ../petri-runtime-kit。
- * 校验项：pin schema、仓库 HEAD == pin.commit 且工作区干净（或镜像供给标记）、package/versions 版本一致、
- * 符号链接指向正确、src/ 冻结面 sha256 与文件数一致。
+ * gate:runtime-kit — 校验 Petri 对本地独立仓 petri-runtime-kit 的 pin 与单源挂载（专项门禁，与 gate:kernel-repo 互补）。
+ * 约束：不建远端、不发布；本地 Git 版本控制；与 kernel/host-sdk 完全一致：
+ * host/packages/runtime-kit 为包级符号链接指向 ../petri-runtime-kit/packages/runtime-kit。
+ * 校验项：pin schema、仓库 HEAD == pin.commit 且工作区干净（或镜像供给标记）、
+ * packages/runtime-kit/package.json 与 versions.json 版本一致、符号链接指向正确、
+ * packages/runtime-kit/src 冻结面 sha256 一致。
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -31,7 +33,7 @@ function listFiles(dir, base = dir, out = []) {
 }
 
 function computeSrcDigest(repoDir) {
-  const srcDir = path.join(repoDir, 'src');
+  const srcDir = path.join(repoDir, 'packages', 'runtime-kit', 'src');
   const files = listFiles(srcDir).sort();
   const lines = files.map((rel) => {
     const buf = fs.readFileSync(path.join(srcDir, rel));
@@ -75,42 +77,45 @@ if (pin) {
       }
     }
 
+    const pkgName = pin.packages && Object.keys(pin.packages)[0];
+    const pkgVersion = pin.packages && pin.packages[pkgName];
     try {
-      const pkg = JSON.parse(fs.readFileSync(path.join(repoDir, 'package.json'), 'utf8'));
-      if (!pin.package || pkg.name !== pin.package.name) fail(`package.name=${pkg.name} != pin=${pin.package && pin.package.name}`);
-      if (!pin.package || pkg.version !== pin.package.version) fail(`package.version=${pkg.version} != pin=${pin.package && pin.package.version}`);
+      const pkg = JSON.parse(fs.readFileSync(path.join(repoDir, 'packages', 'runtime-kit', 'package.json'), 'utf8'));
+      if (pkg.name !== pkgName) fail(`package.name=${pkg.name} != pin=${pkgName}`);
+      if (pkg.version !== pkgVersion) fail(`package.version=${pkg.version} != pin=${pkgVersion}`);
+      if (pkg.private !== true) fail('package.json 必须 private:true（本地不发布）');
     } catch (error) {
-      fail(`读取 runtime-kit package.json 失败: ${error && error.message ? error.message : String(error)}`);
+      fail(`读取 runtime-kit packages/runtime-kit/package.json 失败: ${error && error.message ? error.message : String(error)}`);
     }
 
     try {
       const versions = JSON.parse(fs.readFileSync(path.join(repoDir, 'versions.json'), 'utf8'));
-      const v = versions.packages && versions.packages[pin.package.name];
-      if (v !== pin.package.version) fail(`versions.json ${pin.package.name}=${v} != pin=${pin.package.version}`);
+      if (versions.localOnly !== true) fail('versions.json 必须 localOnly:true');
+      const v = versions.packages && versions.packages[pkgName];
+      if (v !== pkgVersion) fail(`versions.json ${pkgName}=${v} != pin=${pkgVersion}`);
     } catch (error) {
       fail(`读取 runtime-kit versions.json 失败: ${error && error.message ? error.message : String(error)}`);
     }
 
     try {
       const digest = computeSrcDigest(repoDir);
-      if (digest.files !== pin.srcFiles) fail(`src 文件数=${digest.files} != pin.srcFiles=${pin.srcFiles}`);
-      if (digest.sha256 !== pin.srcSha256) fail(`src 冻结面 sha256=${digest.sha256} != pin=${pin.srcSha256}`);
+      if (digest.sha256 !== pin.runtimeKitFreezeSha256) fail(`packages/runtime-kit/src 冻结面 sha256=${digest.sha256} != pin=${pin.runtimeKitFreezeSha256}`);
     } catch (error) {
       fail(`计算 runtime-kit src 冻结面失败: ${error && error.message ? error.message : String(error)}`);
     }
   }
 
-  const linkPath = path.join(ROOT, pin.symlink || 'host/runtime-kit');
+  const linkPath = path.join(ROOT, pin.packagesDir || 'host/packages', 'runtime-kit');
   try {
     const stat = fs.lstatSync(linkPath);
-    if (!stat.isSymbolicLink()) fail(`${pin.symlink} 不是符号链接`);
+    if (!stat.isSymbolicLink()) fail(`${path.relative(ROOT, linkPath)} 不是符号链接`);
     else {
       const realLink = fs.realpathSync(linkPath);
-      const realRepo = fs.realpathSync(repoDir);
-      if (realLink !== realRepo) fail(`${pin.symlink} 指向 ${realLink}，期望 ${realRepo}`);
+      const realRepo = fs.realpathSync(path.join(repoDir, 'packages', 'runtime-kit'));
+      if (realLink !== realRepo) fail(`${path.relative(ROOT, linkPath)} 指向 ${realLink}，期望 ${realRepo}`);
     }
   } catch (error) {
-    fail(`校验 ${pin.symlink} 失败: ${error && error.message ? error.message : String(error)}`);
+    fail(`校验 ${pin.packagesDir || 'host/packages'}/runtime-kit 失败: ${error && error.message ? error.message : String(error)}`);
   }
 }
 
@@ -119,7 +124,8 @@ if (failures.length) {
   for (const f of failures) console.error('  - ' + f);
   process.exitCode = 1;
 } else {
+  const pkgName = Object.keys(pin.packages)[0];
   console.log(
-    `[runtime-kit-pin] PASS（@petri/runtime-kit@${pin.package.version} commit=${pin.commit.slice(0, 7)} · src ${pin.srcFiles} files sha=${pin.srcSha256.slice(0, 12)}… · host/runtime-kit -> ${pin.repo}）`,
+    `[runtime-kit-pin] PASS（${pkgName}@${pin.packages[pkgName]} commit=${pin.commit.slice(0, 7)} · src 冻结面 sha=${pin.runtimeKitFreezeSha256.slice(0, 12)}… · ${pin.packagesDir}/runtime-kit -> ${pin.repo}）`,
   );
 }

@@ -145,12 +145,12 @@ extraResources:
       - "!**/*.map"
       - "!**/package-lock.json"
   # RUNTIME-KIT-EXTRACT K3：运行时热更新/自进化引擎源码真源在本地独立仓 ../petri-runtime-kit；
-  # 打包复制到 Resources/host/runtime-kit（主进程 runtime-kit-loader 打包态从此加载，不随活动槽）。
-  - from: ../petri-runtime-kit
-    to: host/runtime-kit
+  # 与 kernel/host-sdk 一致：从独立仓 packages 复制 runtime-kit 包到 Resources/host/packages
+  # （主进程 runtime-kit-loader 打包态从 Resources/host/packages/runtime-kit/src 加载，不随活动槽）。
+  - from: ../petri-runtime-kit/packages
+    to: host/packages
     filter:
-      - "src/**/*"
-      - "package.json"
+      - "runtime-kit/**"
       - "!**/.DS_Store"
       - "!**/*.map"
   # RUNTIME-HOTSWAP P7 打包真机演练前置修复：host/server/helpers/devtools/code-graph.js
