@@ -10,11 +10,29 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 249,
+    "documentCount": 250,
     "lastUpdated": "2026-12-17",
-    "managedMarkdown": 224
+    "managedMarkdown": 225
   },
   "documents": [
+    {
+      "id": "RUNTIME-KIT-EXTRACT-2026-12-17",
+      "path": "docs/runtime-kit-extract-plan-2026-12-17.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "runtime-kit-extract",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "lastVerifiedAt": "2026-12-17",
+      "tags": [
+        "runtime",
+        "reuse",
+        "extract",
+        "work-package"
+      ],
+      "notes": "运行时热更新引擎抽库与复用规划：K0 立项 → K1 宿主契约 ADR → K2 独立仓 petri-runtime-kit → K3 Petri 接入第一宿主 + pin/门禁 → K4 第二宿主复用验证 → K5 收口。G0 永久 maintained · G1 进行中（六序按令推进）。"
+    },
     {
       "id": "SELF-EVOLVE-RUNTIME-2026-12-17",
       "path": "docs/self-evolve-runtime-plan-2026-12-17.md",
