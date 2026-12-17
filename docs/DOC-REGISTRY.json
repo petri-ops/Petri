@@ -10,11 +10,31 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 263,
+    "documentCount": 264,
     "lastUpdated": "2026-12-17",
-    "managedMarkdown": 238
+    "managedMarkdown": 239
   },
   "documents": [
+    {
+      "id": "UI-767-PACKAGED-ACCEPTANCE-2026-12-17",
+      "path": "docs/ui-767-packaged-acceptance-plan-2026-12-17.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "ui-767-packaged-acceptance",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "P0-LAUNCH",
+      "tags": [
+        "ui",
+        "copilot-ui",
+        "packaged",
+        "acceptance",
+        "work-package"
+      ],
+      "registeredAt": "2026-12-17",
+      "notes": "UI-767 打包态实机观感验收（active · 用户发令「开干 整完」）：E5 copilot-ui 共享包迁出后，重建打包态（dist/mac-arm64/Petri.app）离屏实例 CDP 9225 实机验收 CopilotMarkdown/文件引用/ActionCard 挂载面 + 逐条判据 + 截图；台账翻 verified + ui:audit:triage；不代签/零新依赖。"
+    },
     {
       "id": "PKG-REBUILD-SMOKE-2026-12-17",
       "path": "docs/pkg-rebuild-smoke-plan-2026-12-17.md",

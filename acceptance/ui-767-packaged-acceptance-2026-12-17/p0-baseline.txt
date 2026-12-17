@@ -1,0 +1,32 @@
+== UI-767-PACKAGED-ACCEPTANCE-2026-12-17 P0 baseline ==
+2026-12-17T15:09:42Z
+HEAD: 1569a99625dedaca6f30ad80fa04409a26a1c8ea
+
+-- packaged app --
+Dec 17 22:53:46 2026 dist/mac-arm64/Petri.app/Contents/Resources/app.asar
+total 8
+drwxr-xr-x  4 zhangdiandian staff  128 2026-12-17 22:53 .
+drwxr-xr-x  3 zhangdiandian staff   96 2026-12-17 22:53 ..
+drwxr-xr-x 97 zhangdiandian staff 3104 2026-12-17 22:53 assets
+-rw-r--r--  1 zhangdiandian staff 4444 2026-12-17 22:53 index.html
+
+-- copilot-ui kit --
+{
+  "schemaVersion": 1,
+  "kind": "copilot-ui-repo-pin",
+  "repo": "../petri-copilot-ui",
+  "commit": "8184f446b3230e72d030e065b383749d2d52230d",
+  "tag": "v0.1.0",
+  "packagesDir": "host/packages",
+  "packages": {
+    "@petri/copilot-ui": "0.1.0"
+  },
+  "copilotUiFreezeSha256": "8f9e498b904e6438ff4a6377df372a00f72b80a496ec6af520dd7b2fd03891c5",
+  "tags": [
+    "v0.1.0",
+    "copilot-ui@0.1.0"
+  ]
+}
+
+-- UI-767 ledger line --
+7354:> **UI-767 MAIN-REPO-EXTRACT E5——Copilot UI 共享包迁出至独立仓 ../petri-copilot-ui（2026-12-17；in_progress；纯路径迁移，零视觉/交互变化）**
