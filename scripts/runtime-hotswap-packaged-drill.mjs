@@ -638,6 +638,8 @@ async function main() {
         PETRI_LOCAL_DATA_DIR: dataDir,
         PETRI_RUNTIME_STORE_ROOT: storeRoot,
         PETRI_RUNTIME_ROOT: slotInfo['0.0.7'].slotDir,
+        // 无头演练：关闭 safeStorage（与初始 appEnv 一致；detach/attach 壳同样需避免 Keychain 阻塞）
+        PETRI_DISABLE_SAFE_STORAGE: '1',
       };
       // 1) 壳 B 以 detach 模式启动并优雅退出：server 不被排水/杀，继续持有在途
       appB = spawnPackagedApp({

@@ -9853,6 +9853,20 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "pkg-rebuild-smoke",
+      "note": "PKG-REBUILD-SMOKE：MAIN-REPO-EXTRACT 后打包态重建 + packaged smoke（产物/DMG/18 包/runtime smoke/真实启动健康核心链路）+ 双 packaged drill 复验 + Node ABI 恢复。",
+      "patterns": [
+        "scripts/pkg-rebuild-smoke.mjs",
+        "docs/pkg-rebuild-smoke-plan-2026-12-17.md",
+        "acceptance/pkg-rebuild-smoke-2026-12-17/**"
+      ],
+      "tests": [],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

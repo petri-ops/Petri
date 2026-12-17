@@ -1,0 +1,2 @@
+rebuilt dependencies successfully
+REBUILD_EXIT=0

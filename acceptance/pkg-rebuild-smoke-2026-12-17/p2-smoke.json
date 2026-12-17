@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "kind": "pkg-rebuild-smoke",
+  "ok": true,
+  "version": "0.0.7",
+  "timestamp": "2026-12-17T14:54:52.621Z",
+  "appPath": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/dist/mac-arm64/Petri.app",
+  "steps": [
+    {
+      "step": "info_plist_version",
+      "ok": true,
+      "detail": {
+        "infoVersion": "0.0.7",
+        "expected": "0.0.7"
+      }
+    },
+    {
+      "step": "executable_arch_arm64",
+      "ok": true,
+      "detail": {
+        "archs": "arm64"
+      }
+    },
+    {
+      "step": "build_subject_platform",
+      "ok": true,
+      "detail": {
+        "platform": "darwin"
+      }
+    },
+    {
+      "step": "build_subject_arch",
+      "ok": true,
+      "detail": {
+        "architecture": "arm64"
+      }
+    },
+    {
+      "step": "build_subject_version",
+      "ok": true,
+      "detail": {
+        "packageVersion": "0.0.7"
+      }
+    },
+    {
+      "step": "build_subject_source_commit",
+      "ok": true,
+      "detail": {
+        "sourceCommit": "5137764b5787a802fae1a4947a0493812927829c",
+        "head": "5137764b5787a802fae1a4947a0493812927829c"
+      }
+    },
+    {
+      "step": "build_subject_baseline",
+      "ok": true,
+      "detail": {
+        "baselineId": "g0-fifth-wave-establishing-0.6",
+        "baselineVersion": "0.6.0"
+      }
+    },
+    {
+      "step": "dmg_exists",
+      "ok": true,
+      "detail": {
+        "dmgPath": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/dist/Petri-0.0.7-arm64.dmg"
+      }
+    },
+    {
+      "step": "manifest_exists",
+      "ok": true,
+      "detail": {
+        "manifestPath": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/dist/latest-mac.yml"
+      }
+    },
+    {
+      "step": "manifest_version",
+      "ok": true,
+      "detail": {
+        "manifestVersion": "0.0.7",
+        "expected": "0.0.7"
+      }
+    },
+    {
+      "step": "manifest_entry_present",
+      "ok": true,
+      "detail": {
+        "files": [
+          "Petri-0.0.7-arm64.dmg"
+        ]
+      }
+    },
+    {
+      "step": "manifest_size_matches",
+      "ok": true,
+      "detail": {
+        "manifestSize": 224745196,
+        "bytes": 224745196
+      }
+    },
+    {
+      "step": "manifest_sha512_matches",
+      "ok": true,
+      "detail": {
+        "manifestSha512": "6Y+PV8DjnjFQGQLKDD61BoSw9MpsddObhXtZhHDJ1wM1Phh9j6qZS2gm61SCLZEMegRUoh9Zmu38DCvjOaFmng==",
+        "sha512": "6Y+PV8DjnjFQGQLKDD61BoSw9MpsddObhXtZhHDJ1wM1Phh9j6qZS2gm61SCLZEMegRUoh9Zmu38DCvjOaFmng=="
+      }
+    },
+    {
+      "step": "dmg_attach",
+      "ok": true,
+      "detail": {
+        "status": 0,
+        "stderr": "hdiutil: WARNING: 'hdiutil attach -nobrowse -readonly -mountpoint ...' is deprecated. Please use 'diskutil image attach --mountOptions nobrowse --readOnly --mountPoint ...' instead.\n"
+      }
+    },
+    {
+      "step": "dmg_contains_app",
+      "ok": true,
+      "detail": {
+        "entries": [
+          ".DS_Store",
+          ".VolumeIcon.icns",
+          ".background.tiff",
+          "Applications",
+          "Petri.app"
+        ]
+      }
+    },
+    {
+      "step": "dmg_app_version",
+      "ok": true,
+      "detail": {
+        "dmgVersion": "0.0.7",
+        "expected": "0.0.7"
+      }
+    },
+    {
+      "step": "resource_pkg_kernel",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/kernel@0.3.0",
+        "source": "@petri/kernel@0.3.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_kernel",
+      "ok": true,
+      "detail": {
+        "name": "kernel"
+      }
+    },
+    {
+      "step": "resource_pkg_kernel-adapters",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/kernel-adapters@0.3.0",
+        "source": "@petri/kernel-adapters@0.3.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_kernel-adapters",
+      "ok": true,
+      "detail": {
+        "name": "kernel-adapters"
+      }
+    },
+    {
+      "step": "resource_pkg_kernel-cli",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/kernel-cli@0.2.0",
+        "source": "@petri/kernel-cli@0.2.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_kernel-cli",
+      "ok": true,
+      "detail": {
+        "name": "kernel-cli"
+      }
+    },
+    {
+      "step": "resource_pkg_kernel-sdk-ts",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/kernel-sdk@1.0.0-preview.2",
+        "source": "@petri/kernel-sdk@1.0.0-preview.2"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_kernel-sdk-ts",
+      "ok": true,
+      "detail": {
+        "name": "kernel-sdk-ts"
+      }
+    },
+    {
+      "step": "resource_pkg_shared-config",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/shared-config@0.2.0",
+        "source": "@petri/shared-config@0.2.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_shared-config",
+      "ok": true,
+      "detail": {
+        "name": "shared-config"
+      }
+    },
+    {
+      "step": "resource_pkg_std",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/std@0.2.0",
+        "source": "@petri/std@0.2.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_std",
+      "ok": true,
+      "detail": {
+        "name": "std"
+      }
+    },
+    {
+      "step": "resource_pkg_host-protocol",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/host-protocol@1.0.0",
+        "source": "@petri/host-protocol@1.0.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_host-protocol",
+      "ok": true,
+      "detail": {
+        "name": "host-protocol"
+      }
+    },
+    {
+      "step": "resource_pkg_host-run-state",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/host-run-state@1.0.0",
+        "source": "@petri/host-run-state@1.0.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_host-run-state",
+      "ok": true,
+      "detail": {
+        "name": "host-run-state"
+      }
+    },
+    {
+      "step": "resource_pkg_host-policy",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/host-policy@1.0.0",
+        "source": "@petri/host-policy@1.0.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_host-policy",
+      "ok": true,
+      "detail": {
+        "name": "host-policy"
+      }
+    },
+    {
+      "step": "resource_pkg_host-tools",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/host-tools@1.0.0",
+        "source": "@petri/host-tools@1.0.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_host-tools",
+      "ok": true,
+      "detail": {
+        "name": "host-tools"
+      }
+    },
+    {
+      "step": "resource_pkg_host-runtime",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/host-runtime@1.0.0",
+        "source": "@petri/host-runtime@1.0.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_host-runtime",
+      "ok": true,
+      "detail": {
+        "name": "host-runtime"
+      }
+    },
+    {
+      "step": "resource_pkg_host-sdk",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/host-sdk@1.0.0",
+        "source": "@petri/host-sdk@1.0.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_host-sdk",
+      "ok": true,
+      "detail": {
+        "name": "host-sdk"
+      }
+    },
+    {
+      "step": "resource_pkg_host-executors",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/host-executors@0.1.0-preview.0",
+        "source": "@petri/host-executors@0.1.0-preview.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_host-executors",
+      "ok": true,
+      "detail": {
+        "name": "host-executors"
+      }
+    },
+    {
+      "step": "resource_pkg_runtime-kit",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/runtime-kit@0.1.1",
+        "source": "@petri/runtime-kit@0.1.1"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_runtime-kit",
+      "ok": true,
+      "detail": {
+        "name": "runtime-kit"
+      }
+    },
+    {
+      "step": "resource_pkg_pack-sdk",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/pack-sdk@0.1.0",
+        "source": "@petri/pack-sdk@0.1.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_pack-sdk",
+      "ok": true,
+      "detail": {
+        "name": "pack-sdk"
+      }
+    },
+    {
+      "step": "resource_pkg_electron-backend",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/electron-backend@0.1.0",
+        "source": "@petri/electron-backend@0.1.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_electron-backend",
+      "ok": true,
+      "detail": {
+        "name": "electron-backend"
+      }
+    },
+    {
+      "step": "resource_pkg_electron-security",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/electron-security@0.1.0",
+        "source": "@petri/electron-security@0.1.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_electron-security",
+      "ok": true,
+      "detail": {
+        "name": "electron-security"
+      }
+    },
+    {
+      "step": "resource_pkg_skill-sdk",
+      "ok": true,
+      "detail": {
+        "packaged": "@petri/skill-sdk@0.1.0",
+        "source": "@petri/skill-sdk@0.1.0"
+      }
+    },
+    {
+      "step": "resource_pkg_changelog_skill-sdk",
+      "ok": true,
+      "detail": {
+        "name": "skill-sdk"
+      }
+    },
+    {
+      "step": "resource_shared_shared-pack-assets",
+      "ok": true,
+      "detail": {
+        "shared": "shared-pack-assets"
+      }
+    },
+    {
+      "step": "resource_shared_shared-telemetry",
+      "ok": true,
+      "detail": {
+        "shared": "shared-telemetry"
+      }
+    },
+    {
+      "step": "resource_frontend_dist",
+      "ok": true,
+      "detail": {
+        "index": true,
+        "assets": true
+      }
+    },
+    {
+      "step": "runtime_smoke_exit",
+      "ok": true,
+      "detail": {
+        "status": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "step": "runtime_smoke_old_binders",
+      "ok": true,
+      "detail": {
+        "oldBinderActiveJob": true,
+        "oldBinderFunnel": true
+      }
+    },
+    {
+      "step": "runtime_smoke_protocol_client",
+      "ok": true,
+      "detail": {
+        "handshakeProtocolVersion": 1,
+        "kernelContractVersion": 1,
+        "features": [
+          "loop",
+          "harness",
+          "ports",
+          "state",
+          "runtime",
+          "orchestration",
+          "protocol",
+          "task_events",
+          "tool_call_callbacks",
+          "task_orchestration",
+          "packaged_smoke"
+        ],
+        "runTaskStatus": "completed",
+        "runTaskOutput": "protocol-client-ok"
+      }
+    },
+    {
+      "step": "runtime_smoke_kernel",
+      "ok": true,
+      "detail": {
+        "kernelName": "@petri/kernel",
+        "kernelVersion": "0.3.0",
+        "contractVersion": 1,
+        "portsCount": 7
+      }
+    },
+    {
+      "step": "launch_health_ok",
+      "ok": true,
+      "detail": {
+        "readiness": true,
+        "status": "ok"
+      }
+    },
+    {
+      "step": "launch_health_version",
+      "ok": true,
+      "detail": {
+        "version": "1.0.0",
+        "expected": "1.0.0"
+      }
+    },
+    {
+      "step": "launch_health_datadir",
+      "ok": true,
+      "detail": {
+        "dataDir": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-pkg-rebuild-smoke-YCUbda/data"
+      }
+    },
+    {
+      "step": "launch_health_instance",
+      "ok": true,
+      "detail": {
+        "instanceId": "4268e910-09bf-45a0-8d17-f9893be24b1c",
+        "pid": 37233
+      }
+    },
+    {
+      "step": "page_preload_bridge",
+      "ok": true,
+      "detail": {
+        "petriBridge": true,
+        "bridgeKeys": 32,
+        "title": "Petri",
+        "rootChildren": 3,
+        "bodyTextLen": 146
+      }
+    },
+    {
+      "step": "page_rendered",
+      "ok": true,
+      "detail": {
+        "rootChildren": 3,
+        "bodyTextLen": 146,
+        "title": "Petri"
+      }
+    },
+    {
+      "step": "api_ai_settings",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "keys": [
+          "status",
+          "settings"
+        ]
+      }
+    },
+    {
+      "step": "api_onboarding_status",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "step": "api_ai_health",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    }
+  ],
+  "artifact": {
+    "infoVersion": "0.0.7",
+    "archs": "arm64",
+    "buildSubject": {
+      "schemaVersion": 1,
+      "sourceCommit": "5137764b5787a802fae1a4947a0493812927829c",
+      "baseline": {
+        "baselineId": "g0-fifth-wave-establishing-0.6",
+        "baselineVersion": "0.6.0",
+        "manifestDigest": "0c6dbb71acc20e18e4952c2a62c23a9d5655a5a0326dbdb45a8549d75dfd02cf",
+        "bundleDigest": "2e3227ffdddb7b7e2884bf79eebfc4c63b76323158dc79f684fdc1f26cab13b3"
+      },
+      "platform": "darwin",
+      "architecture": "arm64",
+      "packageVersion": "0.0.7",
+      "privacy": "source_commit_baseline_digests_platform_architecture_and_package_version_only"
+    }
+  },
+  "dmg": {
+    "dmg": "Petri-0.0.7-arm64.dmg",
+    "bytes": 224745196,
+    "sha512": "6Y+PV8DjnjFQGQLKDD61BoSw9MpsddObhXtZhHDJ1wM1Phh9j6qZS2gm61SCLZEMegRUoh9Zmu38DCvjOaFmng==",
+    "mountedVersion": "0.0.7"
+  },
+  "resources": {
+    "packageCount": 18,
+    "packaged": {
+      "kernel": {
+        "name": "@petri/kernel",
+        "version": "0.3.0"
+      },
+      "kernel-adapters": {
+        "name": "@petri/kernel-adapters",
+        "version": "0.3.0"
+      },
+      "kernel-cli": {
+        "name": "@petri/kernel-cli",
+        "version": "0.2.0"
+      },
+      "kernel-sdk-ts": {
+        "name": "@petri/kernel-sdk",
+        "version": "1.0.0-preview.2"
+      },
+      "shared-config": {
+        "name": "@petri/shared-config",
+        "version": "0.2.0"
+      },
+      "std": {
+        "name": "@petri/std",
+        "version": "0.2.0"
+      },
+      "host-protocol": {
+        "name": "@petri/host-protocol",
+        "version": "1.0.0"
+      },
+      "host-run-state": {
+        "name": "@petri/host-run-state",
+        "version": "1.0.0"
+      },
+      "host-policy": {
+        "name": "@petri/host-policy",
+        "version": "1.0.0"
+      },
+      "host-tools": {
+        "name": "@petri/host-tools",
+        "version": "1.0.0"
+      },
+      "host-runtime": {
+        "name": "@petri/host-runtime",
+        "version": "1.0.0"
+      },
+      "host-sdk": {
+        "name": "@petri/host-sdk",
+        "version": "1.0.0"
+      },
+      "host-executors": {
+        "name": "@petri/host-executors",
+        "version": "0.1.0-preview.0"
+      },
+      "runtime-kit": {
+        "name": "@petri/runtime-kit",
+        "version": "0.1.1"
+      },
+      "pack-sdk": {
+        "name": "@petri/pack-sdk",
+        "version": "0.1.0"
+      },
+      "electron-backend": {
+        "name": "@petri/electron-backend",
+        "version": "0.1.0"
+      },
+      "electron-security": {
+        "name": "@petri/electron-security",
+        "version": "0.1.0"
+      },
+      "skill-sdk": {
+        "name": "@petri/skill-sdk",
+        "version": "0.1.0"
+      }
+    }
+  },
+  "runtimeSmoke": {
+    "nodeVersion": "v24.21.0",
+    "arch": "arm64",
+    "kernelVersion": "0.3.0",
+    "protocolClient": {
+      "handshakeProtocolVersion": 1,
+      "kernelContractVersion": 1,
+      "features": [
+        "loop",
+        "harness",
+        "ports",
+        "state",
+        "runtime",
+        "orchestration",
+        "protocol",
+        "task_events",
+        "tool_call_callbacks",
+        "task_orchestration",
+        "packaged_smoke"
+      ],
+      "runTaskStatus": "completed",
+      "runTaskOutput": "protocol-client-ok"
+    }
+  },
+  "launch": {
+    "port": 3001,
+    "pid": 37233,
+    "instanceId": "4268e910-09bf-45a0-8d17-f9893be24b1c",
+    "version": "1.0.0",
+    "readiness": true,
+    "page": {
+      "petriBridge": true,
+      "bridgeKeys": 32,
+      "title": "Petri",
+      "rootChildren": 3,
+      "bodyTextLen": 146
+    }
+  }
+}

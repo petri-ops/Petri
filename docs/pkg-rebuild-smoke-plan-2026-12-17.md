@@ -2,7 +2,7 @@
 
 - **工作包**：`PKG-REBUILD-SMOKE-2026-12-17`（BLOCK 形态 · 阶段串行）
 - **用户发令**：2026-12-17「查看交接文档 继续干活」（承接 `docs/project-workspace-handoff.md` §6 单一建议）
-- **状态**：`active`（P0 启动登记 → P1 打包态重建 → P2 packaged smoke → P3 ABI 恢复 + 回归 → P4 收口）
+- **状态**：`completed`（P0–P4 全部完成；证据 `acceptance/pkg-rebuild-smoke-2026-12-17/`：REPORT.md、p1-build.txt、p2-smoke.json、packaged-hotswap-drill.json、packaged-self-evolve-drill.json、p3-rebuild-better-sqlite3.txt、p3-test-changed.txt）
 - **truthDomain**：`pkg-rebuild-smoke`
 - **前置已完成**：`MAIN-REPO-EXTRACT-2026-12-17`（7 独立仓 19 包；打包态未重建如实登记）、`TRI-REPO-RESIDUAL-2026-12-17`（R3 打包态重建 + 双 packaged drill PASS，基于旧构建）
 - **依据**：`docs/project-workspace-handoff.md` §5 未验证 + §6 单一建议；`docs/main-repo-extract-plan-2026-12-17.md`；`acceptance/main-repo-extract-2026-12-17/REPORT.md` §5

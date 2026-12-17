@@ -1,0 +1,159 @@
+
+> petri-desktop@0.0.7 prebuild
+> node --check src/main.js && node --check src/preload.js && node --check src/plugin-manager.js && node --check host/server/plugin-loader.js && node scripts/generate-preload.mjs --check && node scripts/kernel-repo-pin-gate.mjs && node scripts/runtime-kit-pin-gate.mjs && node scripts/pack-kit-pin-gate.mjs && node scripts/shell-kit-pin-gate.mjs && node scripts/skill-kit-pin-gate.mjs && node scripts/copilot-ui-pin-gate.mjs
+
+[generate-preload] PASS（src/preload.js 与模板+channels 一致；markers 全部解析）
+[kernel-repo-pin] PASS（kernel commit=2ef8a0a · 6 packages；host-sdk commit=827edd9 · 7 packages；runtime-kit commit=9069521 · 1 packages · host/packages -> ../petri-kernel + ../petri-host-sdk + ../petri-runtime-kit）
+[runtime-kit-pin] PASS（@petri/runtime-kit@0.1.1 commit=9069521 · src 冻结面 sha=f428b63fc0a8… · host/packages/runtime-kit -> ../petri-runtime-kit）
+[pack-kit-pin] PASS（@petri/pack-sdk@0.1.0 commit=d860f09 · src 冻结面 sha=4caf0c3f85e9… · host/packages/pack-sdk -> ../petri-pack-kit）
+[shell-kit-pin] PASS（@petri/electron-backend@0.1.0 + @petri/electron-security@0.1.0 commit=fbfd979 · src 冻结面 sha=9575f096443a… · host/packages/electron-* -> ../petri-shell-kit）
+[skill-kit-pin] PASS（@petri/skill-sdk@0.1.0 commit=ef52271 · src 冻结面 sha=961f933d06ed… · host/packages/skill-sdk -> ../petri-skill-kit）
+[copilot-ui-pin] PASS（@petri/copilot-ui@0.1.0 commit=8184f44 · src 冻结面 sha=8f9e498b904e… · host/packages/copilot-ui -> ../petri-copilot-ui）
+
+> petri-desktop@0.0.7 build:all
+> npm run build:spa && npm run build:site
+
+
+> petri-desktop@0.0.7 build:spa
+> cd frontend && npm run build
+
+
+> petri-desktop-frontend@0.0.7 build
+> vite build && node -e "const fs=require('fs'),p=require('path'),d='dist/exports';if(fs.existsSync(d))for(const e of fs.readdirSync(d))if(e!=='figcode')fs.rmSync(p.join(d,e),{recursive:true,force:true})"
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:53:36). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 1354 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                        4.44 kB │ gzip:   1.93 kB
+dist/assets/watermark-bamboo-9spTIOjC.png            783.33 kB
+dist/assets/watermark-koi-BRwkkKiE.png               806.85 kB
+dist/assets/cultural-watermark-D2zY9AeJ.png          812.60 kB
+dist/assets/watermark-pine-mc0FwYDh.png              833.21 kB
+dist/assets/watermark-lotus-iYIwN4n7.png             909.50 kB
+dist/assets/watermark-plum-dG-BYsML.png              948.70 kB
+dist/assets/pdf.worker.min-yatZIOMy.mjs            1,375.83 kB
+dist/assets/SideChatPanel-Cs6F6DFV.css                 0.61 kB │ gzip:   0.30 kB
+dist/assets/OrchestrationGraph-BAssNQp5.css            0.75 kB │ gzip:   0.35 kB
+dist/assets/WorkbenchOverviewSurface-0FuY3P0B.css      0.88 kB │ gzip:   0.36 kB
+dist/assets/SideChatWindowPage-CKbXzM2i.css            1.13 kB │ gzip:   0.47 kB
+dist/assets/global-page-uoawuVD3.css                   1.31 kB │ gzip:   0.51 kB
+dist/assets/CodeMirrorDiffView-E8lk3ZAR.css            1.50 kB │ gzip:   0.50 kB
+dist/assets/RailPage-C9-zd5yZ.css                      3.23 kB │ gzip:   1.00 kB
+dist/assets/window-shell-5dJ7PCcp.css                  3.74 kB │ gzip:   1.07 kB
+dist/assets/terminal-themes-BrP-ENHg.css               3.93 kB │ gzip:   1.01 kB
+dist/assets/CommandCenterJobsWall-D2YT3Ne-.css         8.23 kB │ gzip:   1.79 kB
+dist/assets/settings-BRMSVHnD.css                     10.26 kB │ gzip:   2.18 kB
+dist/assets/home-DLaobcYF.css                         11.43 kB │ gzip:   2.25 kB
+dist/assets/knowledge-C5nSgZN7.css                    18.96 kB │ gzip:   3.35 kB
+dist/assets/extensions-CgRLWBZP.css                   24.14 kB │ gzip:   4.24 kB
+dist/assets/ReviewMode-DI37ZyF5.css                   33.69 kB │ gzip:   5.47 kB
+dist/assets/project-workspace-C1Z9F-UK.css            75.40 kB │ gzip:  11.14 kB
+dist/assets/index-Cauwr44_.css                       480.06 kB │ gzip:  69.94 kB
+dist/assets/pdf.worker.min-Crr82RAx.js                 0.06 kB │ gzip:   0.08 kB
+dist/assets/unknownText--8S8TNd4.js                    0.13 kB │ gzip:   0.11 kB
+dist/assets/review-CPSDdGlm.js                         0.15 kB │ gzip:   0.14 kB
+dist/assets/env-pL0fEuQK.js                            0.19 kB │ gzip:   0.15 kB
+dist/assets/vendor-react-Jf9hzOx3.js                   0.19 kB │ gzip:   0.15 kB
+dist/assets/fetchWithTimeout-Cn0cbAik.js               0.21 kB │ gzip:   0.17 kB
+dist/assets/global-page.module-Cj97Lya_.js             0.23 kB │ gzip:   0.15 kB
+dist/assets/PetriOpenFileDevBridge-CxbtyU10.js         0.27 kB │ gzip:   0.22 kB
+dist/assets/domainPack-CdRw-bCK.js                     0.38 kB │ gzip:   0.26 kB
+dist/assets/apiBase-D89p4wpX.js                        0.44 kB │ gzip:   0.30 kB
+dist/assets/projectionLink-CW2OdSOB.js                 0.60 kB │ gzip:   0.32 kB
+dist/assets/properties-C357ku5U.js                     0.66 kB │ gzip:   0.34 kB
+dist/assets/window-shell.module-CIKuYIUw.js            0.66 kB │ gzip:   0.31 kB
+dist/assets/CommandCenterPage-DO53oMjb.js              0.79 kB │ gzip:   0.61 kB
+dist/assets/toml-BPTmHmyx.js                           1.04 kB │ gzip:   0.53 kB
+dist/assets/rolldown-runtime-Dd_uD5pT.js               1.10 kB │ gzip:   0.62 kB
+dist/assets/preload-helper-BZ1Pz5am.js                 1.21 kB │ gzip:   0.69 kB
+dist/assets/SideChatWindowPage-C9Pz2Glr.js             1.41 kB │ gzip:   0.72 kB
+dist/assets/events-BIESMVId.js                         1.47 kB │ gzip:   0.63 kB
+dist/assets/overview-63Uub-77.js                       1.72 kB │ gzip:   0.88 kB
+dist/assets/SideChatPanel-DScWhGZa.js                  2.09 kB │ gzip:   1.02 kB
+dist/assets/WindowShell-dY8ju_AY.js                    2.14 kB │ gzip:   1.10 kB
+dist/assets/dist-C4TaSzht.js                           2.42 kB │ gzip:   1.51 kB
+dist/assets/shell-DwuoZtxw.js                          2.43 kB │ gzip:   1.20 kB
+dist/assets/WorkbenchOverviewSurface-CBNeVi_z.js       2.53 kB │ gzip:   1.32 kB
+dist/assets/TerminalWindowPage-DvFKO05M.js             2.81 kB │ gzip:   1.64 kB
+dist/assets/OrchestrationGraph-D7ElxyOs.js             2.85 kB │ gzip:   1.32 kB
+dist/assets/r-CxDmU1I4.js                              2.92 kB │ gzip:   1.33 kB
+dist/assets/lua-DPCEkfD_.js                            3.12 kB │ gzip:   1.40 kB
+dist/assets/safeStorage-BDgxbAiJ.js                    3.46 kB │ gzip:   1.11 kB
+dist/assets/swift-DKB6_1j6.js                          3.76 kB │ gzip:   1.81 kB
+dist/assets/dockerfile-BDePf5PZ.js                     4.12 kB │ gzip:   1.64 kB
+dist/assets/RailPage-CFCcEeHp.js                       4.74 kB │ gzip:   2.16 kB
+dist/assets/ruby-ChfNwlCY.js                           5.07 kB │ gzip:   2.15 kB
+dist/assets/julia-CQfgDRfP.js                          5.26 kB │ gzip:   2.16 kB
+dist/assets/dist-Cs8FRUhK.js                           8.44 kB │ gzip:   3.59 kB
+dist/assets/desktopBridge-ByVo9Nrg.js                  8.96 kB │ gzip:   3.17 kB
+dist/assets/perl-BkSkiI9m.js                           9.73 kB │ gzip:   3.50 kB
+dist/assets/Model3DScene-kjB_ccE7.js                   9.92 kB │ gzip:   4.43 kB
+dist/assets/dist-XcEm_Q2o.js                          12.69 kB │ gzip:   5.63 kB
+dist/assets/CommandCenterJobsWall-DrybIwqi.js         12.99 kB │ gzip:   5.19 kB
+dist/assets/copilotClient-pA7hHMlZ.js                 15.69 kB │ gzip:   5.56 kB
+dist/assets/PluginStorePanel-DdKGwMRm.js              19.47 kB │ gzip:   6.40 kB
+dist/assets/clike-NNrQdEb9.js                         22.13 kB │ gzip:   7.80 kB
+dist/assets/home-BZ4Cwf66.js                          23.90 kB │ gzip:   7.66 kB
+dist/assets/dist-DV0VWHn5.js                          26.46 kB │ gzip:   8.69 kB
+dist/assets/dist-31WTOdoS.js                          26.84 kB │ gzip:  12.73 kB
+dist/assets/dist-CL48pSZ9.js                          28.45 kB │ gzip:  11.56 kB
+dist/assets/_hljsCurated-QaGiGkPy.js                  29.03 kB │ gzip:  11.57 kB
+dist/assets/dist-BDU_MPlm.js                          30.78 kB │ gzip:  12.78 kB
+dist/assets/dist-aCeU5cw5.js                          32.16 kB │ gzip:  13.02 kB
+dist/assets/knowledge-DKMsgKbe.js                     38.97 kB │ gzip:  12.82 kB
+dist/assets/dist-T5ZU147D.js                          40.25 kB │ gzip:  16.77 kB
+dist/assets/dist-CnzZ6UVL.js                          44.06 kB │ gzip:  15.17 kB
+dist/assets/dist-SZ0nWbTE.js                          44.66 kB │ gzip:  19.36 kB
+dist/assets/extensions-FoVeHbV2.js                    45.33 kB │ gzip:  13.73 kB
+dist/assets/conversationRunStore-DnNAPPoS.js          57.24 kB │ gzip:  17.46 kB
+dist/assets/ReviewMode-ZuajmaVX.js                    67.66 kB │ gzip:  17.86 kB
+dist/assets/dist-Cskngmit.js                          70.81 kB │ gzip:  26.11 kB
+dist/assets/dist-DawcYe6a.js                          86.87 kB │ gzip:  34.72 kB
+dist/assets/dist-BwpwI_MP.js                         103.91 kB │ gzip:  34.77 kB
+dist/assets/makefile-gQs61LIp.js                     126.14 kB │ gzip:  38.35 kB
+dist/assets/settings-T7PlR9W2.js                     188.81 kB │ gzip:  54.44 kB
+dist/assets/vendor-flow-CFLTLdfX.js                  317.81 kB │ gzip: 102.41 kB
+dist/assets/pdf-DmO3E3sq.js                          329.85 kB │ gzip:  97.02 kB
+dist/assets/CodeMirrorDiffView-DJQ9htx0.js           332.74 kB │ gzip: 108.63 kB
+dist/assets/terminal-themes-BcaOMxJJ.js              333.31 kB │ gzip:  83.81 kB
+dist/assets/project-workspace-Ck2BWoqc.js            642.41 kB │ gzip: 198.62 kB
+dist/assets/index-DbIA_w5q.js                        691.92 kB │ gzip: 212.18 kB
+dist/assets/vendor-three-TP6dPj0C.js                 898.06 kB │ gzip: 267.81 kB
+dist/assets/vendor-excel-D11IVER6.js                 929.56 kB │ gzip: 256.44 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 882ms
+
+> petri-desktop@0.0.7 build:site
+> echo '[build:site] no-op: desktop is a standalone repo, Vite SPA output already lands in frontend/dist/. This hook is kept as a placeholder for a future monorepo layout.'
+
+[build:site] no-op: desktop is a standalone repo, Vite SPA output already lands in frontend/dist/. This hook is kept as a placeholder for a future monorepo layout.
+  • electron-builder  version=26.18.1 os=27.2.0
+  • loaded configuration  file=/Users/zhangdiandian/Documents/1.WorkDir/Petri/electron-builder.yml
+  • executing @electron/rebuild  electronVersion=44.7.0 arch=arm64 buildFromSource=false workspaceRoot=/Users/zhangdiandian/Documents/1.WorkDir/Petri projectDir=./ appDir=./
+  • installing native dependencies  arch=arm64
+  • preparing       moduleName=better-sqlite3 arch=arm64
+  • finished        moduleName=better-sqlite3 arch=arm64
+  • preparing       moduleName=node-pty arch=arm64
+  • finished        moduleName=node-pty arch=arm64
+  • completed installing native dependencies
+  • packaging       platform=darwin arch=arm64 electron=44.7.0 appOutDir=dist/mac-arm64
+  • using custom electronDist zip file  zipFile=/Users/zhangdiandian/Library/Caches/electron/5a625dfd3df3efc3971556afe64989f9aa6ea0f4cd6e33889c1951789041498f/electron-v44.7.0-darwin-arm64.zip
+  • searching for node modules  pm=npm searchDir=/Users/zhangdiandian/Documents/1.WorkDir/Petri
+  • duplicate dependency references  dependencies=["express@5.2.1","debug@4.4.3","http-errors@2.0.1","on-finished@2.4.1","qs@6.17.1","raw-body@3.0.2","type-is@2.1.0","debug@4.4.3","debug@4.4.3","on-finished@2.4.1","get-intrinsic@1.3.0","call-bind-apply-helpers@1.0.2","call-bind-apply-helpers@1.0.2","es-object-atoms@1.1.2","call-bound@1.0.4","get-intrinsic@1.3.0","side-channel-map@1.0.1","debug@4.4.3","debug@4.4.3","http-errors@2.0.1","on-finished@2.4.1","send@1.2.1","http-errors@2.0.1","streamx@2.28.0","streamx@2.28.0","bare-path@3.0.1","readable-stream@4.7.0","readable-stream@4.7.0","readable-stream@4.7.0","once@1.4.0","once@1.4.0","once@1.4.0","pump@3.0.4","string_decoder@1.3.0","end-of-stream@1.4.5","string_decoder@1.3.0","pump@3.0.4"]
+  • skipped macOS application code signing  reason=Identity name is specified, but no valid identity with this name in the keychain identity=${CSC_NAME:-null} allIdentities=     0 identities found
+                                                Valid identities only
+     0 valid identities found
+[afterSign] skipping notarization: APPLE_ID / APP_PASSWORD / NOTARIZE_TEAM_ID not set
+  • building        target=DMG arch=arm64 file=dist/Petri-0.0.7-arm64.dmg
+  • building block map  blockMapFile=dist/Petri-0.0.7-arm64.dmg.blockmap
+BUILD_EXIT=0

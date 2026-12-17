@@ -26,3 +26,8 @@
 <!-- audit-log-compact.mjs 追加 @ 2026-12-17T13:19:58.338Z -->
 最后更新：2026-12-17（✅ **HOST-REFACTOR-F2-2026-12-17 收口（页面壳拆分完成）**：`project-workspace.tsx` 1071→619 行（8 hook + 3 展示组件，行为零变化）；新增 11 测试文件 45 tests；test:changed 52/325、build、closeout 31/31 全绿；尺寸例外移除（16→15）；证据 `acceptance/host-refactor-f2-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（🔵 **HOST-REFACTOR-F2-2026-12-17 启动（active）**：用户发令「下一步：HOST-REFACTOR-F2（Jev 不可用，按候选首位兜底）」——project-workspace.tsx 1071 行页面壳继续拆 JSX/副作用簇，行为零变化。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-17T15:00:22.596Z -->
+最后更新：2026-12-17（🔵 **RULING-ABC-DECISION-2026-12-17 启动（active）**：用户回「行」批准 UI-OBSERVATION-BATCH 一次性裁决 A1+B1+C1；12 条挂账按批准标准补实机判据，无证据不翻 verified。G0 永久 maintained · G1 进行中（六序按令推进）。）
+最后更新：2026-12-17（✅ **UI-OBSERVATION-BATCH-2026-12-17 收口（观感挂账集中预审）**：16 条离屏实机判据 17/17；UI-738/759/747/763 翻 verified（含 CSS 特异性根因修复），其余 12 条缺标准/特定实机态保留并出一次性裁决材料；证据 `acceptance/ui-observation-batch-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+最后更新：2026-12-17（🔵 **UI-OBSERVATION-BATCH-2026-12-17 启动（active）**：用户发令「开工这次搞定」——deferred 10 + 近期 in_progress 6 集中实机预审，按偏好预审闭环逐条判据；无偏好标准不代签，保留状态并出裁决材料。G0 永久 maintained · G1 进行中（六序按令推进）。）
