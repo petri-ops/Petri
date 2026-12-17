@@ -19,7 +19,7 @@ test('S4 内核二批模块表面齐备并保持既有导出', () => {
   assert.equal(typeof kernel.model.modelProfile.resolveModelContextWindow, 'function');
   assert.ok(kernel.model.protocolConversion && kernel.model.protocolUsage && kernel.model.streamAggregate && kernel.model.dsmlGuard);
   assert.ok(kernel.model.modelFallbackPolicy && kernel.model.modelTimeout && kernel.model.modelTokenRatios && kernel.model.runUsage);
-  assert.ok(kernel.policy && kernel.policy.permissionsContract && kernel.policy.commandRiskRules && kernel.policy.commandRiskSpans && kernel.policy.uploadDomainValidation);
+  assert.ok(kernel.policy && kernel.policy.permissionsContract && kernel.policy.commandRiskRules && kernel.policy.commandRiskSpans);
   assert.ok(kernel.agent && kernel.agent.agentExecutionPolicy && kernel.agent.agentPause && kernel.agent.agentReconciliation && kernel.agent.agentTaskLifecycle);
   assert.ok(kernel.agent.contextFreshness && kernel.agent.generationIntent && kernel.agent.jsonSchemaSubset && kernel.agent.providerToolNames && kernel.agent.noStreamSubscriber && kernel.agent.promptEnhanceRetry);
   assert.ok(kernel.memory && kernel.memory.memoryGuard && kernel.memory.localRetrieval && kernel.memory.embeddingDimGuard);
@@ -37,7 +37,6 @@ test('S4 旧路径薄 shim 同源且无实现标记', () => {
     ['host/shared-backend/llm-providers/stream-aggregate.js', kernel.model.streamAggregate, 'OpenAIStreamAggregator'],
     ['host/shared-backend/llm-providers/dsml-guard.js', kernel.model.dsmlGuard, 'stripLeakedToolMarkup'],
     ['host/server/helpers/approval/command-risk-rules.js', kernel.policy.commandRiskRules, 'DANGEROUS_FIRST_TOKENS'],
-    ['host/server/helpers/approval/upload-domain-validation.js', kernel.policy.uploadDomainValidation, 'validateDomainUploads'],
     ['host/server/helpers/agent/agent-execution-policy.js', kernel.agent.agentExecutionPolicy, 'inferExecutionPolicy'],
     ['host/server/helpers/agent/json-schema-subset.js', kernel.agent.jsonSchemaSubset, 'validateSubset'],
     ['host/server/helpers/agent/provider-tool-names.js', kernel.agent.providerToolNames, 'toProviderToolName'],

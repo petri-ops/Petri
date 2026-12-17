@@ -1,0 +1,143 @@
+{
+  "kind": "self-evolve-runtime-packaged-drill",
+  "at": "2026-12-17T05:37:46.731Z",
+  "appPath": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/dist/mac-arm64/Petri.app",
+  "shellVersion": "0.0.7",
+  "launchArgs": [
+    "--no-sandbox"
+  ],
+  "sandbox": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-self-evolve-drill-RQbpeM",
+  "ok": true,
+  "failure": null,
+  "steps": [
+    {
+      "step": "build_initial_slot",
+      "ok": true,
+      "version": "0.0.7",
+      "fileCount": 1194,
+      "digest": "079c508ffd611e4d8db46e2ff954cb26ab74621996af4b40448a7b19d513862d",
+      "depsDigest": "d2d47f8222a7e167a927cee6efbaf76c7fdd83c5a44c18ebc3b7a2bbb27bb2f0"
+    },
+    {
+      "step": "boot_slot_v1",
+      "ok": true,
+      "port": 3001,
+      "pid": 46721,
+      "version": "1.0.0",
+      "readiness": true
+    },
+    {
+      "step": "control_plane_initial",
+      "ok": true,
+      "activeSlot": {
+        "version": "0.0.7",
+        "digest": "079c508ffd611e4d8db46e2ff954cb26ab74621996af4b40448a7b19d513862d"
+      },
+      "evolveDir": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-self-evolve-drill-RQbpeM/runtimes/evolution/evidence"
+    },
+    {
+      "step": "self_evolve_dual_port_switch_v2",
+      "ok": true,
+      "version": "0.0.8",
+      "fromPort": 3001,
+      "toPort": 54971,
+      "oldPid": 46721,
+      "oldPidAlive": false,
+      "oldPortHealthy": false,
+      "newPid": 47069,
+      "newVersion": "0.0.8",
+      "evolveEvidencePath": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-self-evolve-drill-RQbpeM/runtimes/evolution/evidence/mxr4n7p6-00f979-0.0.8.json",
+      "evolveSteps": [
+        {
+          "name": "build",
+          "ok": true,
+          "durationMs": 807
+        },
+        {
+          "name": "migrations",
+          "ok": true,
+          "durationMs": 5
+        },
+        {
+          "name": "probe",
+          "ok": true,
+          "durationMs": 85
+        },
+        {
+          "name": "health",
+          "ok": true,
+          "durationMs": 402
+        },
+        {
+          "name": "switch",
+          "ok": true,
+          "durationMs": 711
+        },
+        {
+          "name": "observe",
+          "ok": true,
+          "durationMs": 802
+        }
+      ],
+      "runtimeState": {
+        "shellVersion": "0.0.7",
+        "version": "0.0.8",
+        "minShellVersion": "0.0.7",
+        "pid": 47069,
+        "port": 54971,
+        "dataDir": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-self-evolve-drill-RQbpeM/data",
+        "slot": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-self-evolve-drill-RQbpeM/runtimes/slots/0.0.8",
+        "updatedAt": "2026-12-17T05:36:57.598Z"
+      }
+    },
+    {
+      "step": "ui_control_plane",
+      "ok": true,
+      "activeVersionText": "v0.0.8",
+      "url": "/settings?section=about"
+    },
+    {
+      "step": "bad_candidate_isolated",
+      "ok": true,
+      "code": "health_failed",
+      "activeVersion": "0.0.8",
+      "activePort": 54971,
+      "activePidUnchanged": true,
+      "quarantine": [
+        "0.0.9-2026-12-17T05-37-46-496Z"
+      ],
+      "remainingSlots": [
+        "0.0.8",
+        "0.0.7"
+      ],
+      "evidencePath": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-self-evolve-drill-RQbpeM/runtimes/evolution/evidence/mxr4o147-645104-0.0.9.json",
+      "archivedEvidence": [
+        "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/tri-repo-residual-2026-12-17/evolution-evidence/0.0.8.json",
+        "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/tri-repo-residual-2026-12-17/evolution-evidence/0.0.9.json"
+      ],
+      "evidenceSteps": [
+        {
+          "name": "build",
+          "ok": true,
+          "durationMs": 738
+        },
+        {
+          "name": "migrations",
+          "ok": true,
+          "durationMs": 7
+        },
+        {
+          "name": "probe",
+          "ok": true,
+          "durationMs": 78
+        },
+        {
+          "name": "health",
+          "ok": false,
+          "durationMs": 12065,
+          "error": "candidate_unhealthy"
+        }
+      ]
+    }
+  ]
+}

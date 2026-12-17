@@ -1,0 +1,135 @@
+{
+  "kind": "runtime-hotswap-packaged-drill",
+  "at": "2026-12-17T05:35:44.314Z",
+  "appPath": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/dist/mac-arm64/Petri.app",
+  "shellVersion": "0.0.7",
+  "launchArgs": [
+    "--no-sandbox"
+  ],
+  "sandbox": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-packaged-drill-FZZsob",
+  "ok": true,
+  "failure": null,
+  "steps": [
+    {
+      "step": "install_slots",
+      "ok": true,
+      "slots": {
+        "0.0.7": {
+          "files": 1210,
+          "digest": "c8bec55e200f85b7a9047795aa25c90be89bf30039f577501b05fa09ca21046b"
+        },
+        "0.0.8": {
+          "files": 1210,
+          "digest": "377ad90ea6dc80856385d5c0211e3eef467bfc07d1ba841569eb1b3b63e5bd0c"
+        },
+        "0.0.9": {
+          "files": 1210,
+          "digest": "0a27e593c17d7d88fef5b822f558e9c5cd9c42af3edbe85c31c189ab6e7048d9"
+        }
+      }
+    },
+    {
+      "step": "boot_slot_v1",
+      "ok": true,
+      "port": 3001,
+      "pid": 46116,
+      "version": "0.0.7",
+      "readiness": true,
+      "dataDirMatches": true
+    },
+    {
+      "step": "ipc_status_initial",
+      "ok": true,
+      "activeSlot": {
+        "version": "0.0.7",
+        "digest": "c8bec55e200f85b7a9047795aa25c90be89bf30039f577501b05fa09ca21046b"
+      },
+      "shellVersion": "0.0.7"
+    },
+    {
+      "step": "switch_to_v2",
+      "ok": true,
+      "oldPid": 46116,
+      "oldPidAlive": false,
+      "newPid": 46130,
+      "version": "0.0.8",
+      "snapshot": "0.0.7-to-0.0.8.db",
+      "snapshotSha256": "96abd156b8cf12fdc1cf6910aa5134f51f5ea9f8aec2a2b1ddede8d31d3bc143",
+      "snapshotBytes": 954368,
+      "runtimeStateSlot": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-packaged-drill-FZZsob/runtimes/slots/0.0.8"
+    },
+    {
+      "step": "manual_rollback",
+      "ok": true,
+      "version": "0.0.7",
+      "pid": 46133,
+      "rolledBackFromPid": 46130,
+      "rolledBackFromAlive": false,
+      "pointer": {
+        "version": "0.0.7",
+        "digest": "c8bec55e200f85b7a9047795aa25c90be89bf30039f577501b05fa09ca21046b",
+        "previous": null,
+        "rolledBackFrom": "0.0.8",
+        "activatedAt": "2026-12-17T05:35:27.776Z"
+      },
+      "restoredDbExists": true
+    },
+    {
+      "step": "health_failure_auto_rollback",
+      "ok": true,
+      "version": "0.0.7",
+      "pid": 46251,
+      "pointerVersion": "0.0.7",
+      "quarantine": [
+        "0.0.9-2026-12-17T05-35-40-949Z"
+      ],
+      "lastError": {
+        "code": "health_failed",
+        "at": "2026-12-17T05:35:40.950Z",
+        "version": "0.0.9",
+        "rolledBack": true,
+        "restored": true
+      },
+      "remainingSlots": [
+        "0.0.8",
+        "0.0.7"
+      ]
+    },
+    {
+      "step": "detach_on_quit",
+      "ok": true,
+      "shellPid": 46267,
+      "shellExited": true,
+      "serverPid": 46274,
+      "serverAliveAfterShellExit": true,
+      "runtimeState": {
+        "shellVersion": "0.0.7",
+        "version": "0.0.7",
+        "minShellVersion": "0.0.7",
+        "pid": 46274,
+        "port": 3001,
+        "dataDir": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-packaged-drill-FZZsob/data",
+        "slot": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-packaged-drill-FZZsob/runtimes/slots/0.0.7",
+        "updatedAt": "2026-12-17T05:35:42.829Z"
+      }
+    },
+    {
+      "step": "attach_on_restart",
+      "ok": true,
+      "shellPid": 46284,
+      "serverPid": 46274,
+      "sameServerPid": true,
+      "attachedWithoutSpawn": true,
+      "pageUrl": "http://localhost:3002/"
+    },
+    {
+      "step": "detached_server_cleanup",
+      "ok": true,
+      "serverPid": 46274,
+      "backendStopped": true
+    }
+  ],
+  "backendStoppedAfterQuit": true,
+  "appExited": true,
+  "appExitCode": 0
+}

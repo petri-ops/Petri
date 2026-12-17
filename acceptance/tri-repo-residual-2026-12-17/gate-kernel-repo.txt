@@ -1,0 +1,5 @@
+
+> petri-desktop@0.0.7 gate:kernel-repo
+> node scripts/kernel-repo-pin-gate.mjs
+
+[kernel-repo-pin] PASS（kernel commit=2ef8a0a · 6 packages；host-sdk commit=cd1e645 · 6 packages；runtime-kit commit=9069521 · 1 packages · host/packages -> ../petri-kernel + ../petri-host-sdk + ../petri-runtime-kit）

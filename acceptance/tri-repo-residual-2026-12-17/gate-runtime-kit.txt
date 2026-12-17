@@ -1,0 +1,5 @@
+
+> petri-desktop@0.0.7 gate:runtime-kit
+> node scripts/runtime-kit-pin-gate.mjs
+
+[runtime-kit-pin] PASS（@petri/runtime-kit@0.1.1 commit=9069521 · src 冻结面 sha=f428b63fc0a8… · host/packages/runtime-kit -> ../petri-runtime-kit）

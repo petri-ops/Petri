@@ -10,11 +10,63 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 252,
+    "documentCount": 254,
     "lastUpdated": "2026-12-17",
-    "managedMarkdown": 227
+    "managedMarkdown": 229
   },
   "documents": [
+    {
+      "id": "TRI-REPO-RESIDUAL-2026-12-17",
+      "path": "docs/tri-repo-residual-plan-2026-12-17.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "tri-repo-residual",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "COMPLETED",
+      "tags": [
+        "kernel",
+        "host-sdk",
+        "runtime-kit",
+        "cleanup",
+        "work-package"
+      ],
+      "registeredAt": "2026-12-17",
+      "lastVerifiedAt": "2026-12-17",
+      "notes": "三独立仓残余收尾（completed）：R1 kernel 旧路径/域校验迁出/env 可注入/显式 exports/静默 catch/SSE 事件 hub；R2 host-sdk 快照同步+文档+静默 catch+push；R3 runtime-kit 打包态重建与双 drill PASS；R4 pin+门禁+closeout 全绿；证据 acceptance/tri-repo-residual-2026-12-17/。",
+      "touchSurface": [
+        "docs/tri-repo-residual-plan-2026-12-17.md",
+        "host/server/helpers/approval/upload-domain-validation.js",
+        "host/server/helpers/tools-executor.js",
+        "test/**",
+        "scripts/**"
+      ],
+      "sharedBaselines": [
+        "kernel-repo.pin.json",
+        "host-sdk-repo.pin.json",
+        "runtime-kit-repo.pin.json"
+      ]
+    },
+    {
+      "id": "HOST-REMAINING-DESIGN-MAP-2026-12-17",
+      "path": "docs/host-remaining-design-map-2026-12-17.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": true,
+      "truthDomain": "host-remaining-design-map",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-17",
+      "lastVerifiedAt": "2026-12-17",
+      "tags": [
+        "architecture",
+        "design-pattern",
+        "host",
+        "refactor"
+      ],
+      "notes": "主仓未抽层（壳层/服务层/共享后端/前端）细化清单与设计模式梳理（只读零改动）：规模计数、模式、耦合点、重构候选评估。"
+    },
     {
       "id": "PETRI-ARCHITECTURE-OVERVIEW-2026-12-17",
       "path": "docs/architecture/petri-architecture-overview-2026-12-17.md",

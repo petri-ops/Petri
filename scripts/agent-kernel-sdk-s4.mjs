@@ -30,7 +30,6 @@ const MOVES = [
   ['host/server/helpers/model/run-usage.js', 'host/packages/kernel/model/run-usage.js'],
   ['host/server/helpers/approval/command-risk-rules.js', 'host/packages/kernel/policy/command-risk-rules.js'],
   ['host/server/helpers/approval/command-risk-spans.js', 'host/packages/kernel/policy/command-risk-spans.js'],
-  ['host/server/helpers/approval/upload-domain-validation.js', 'host/packages/kernel/policy/upload-domain-validation.js'],
   ['host/server/helpers/agent/agent-execution-policy.js', 'host/packages/kernel/agent/agent-execution-policy.js'],
   ['host/server/helpers/agent/agent-pause.js', 'host/packages/kernel/agent/agent-pause.js'],
   ['host/server/helpers/agent/agent-reconciliation.js', 'host/packages/kernel/agent/agent-reconciliation.js'],
@@ -55,8 +54,12 @@ gate('extraction_surface_modules', Boolean(kernel.model && kernel.model.modelPro
   && kernel.model.modelFallbackPolicy && kernel.policy && kernel.policy.permissionsContract && kernel.agent
   && kernel.agent.jsonSchemaSubset && kernel.memory && kernel.memory.localRetrieval && kernel.task
   && kernel.task.toolJobLifecycleRegistry && kernel.loop.resultCards && kernel.lib.canonicalJson && kernel.lib.budgetConstants)
-  && MOVES.length === 29,
+  && MOVES.length === 28,
 `movedFiles=${MOVES.length} movedLines=${movedLines} modules=model/policy/agent/memory/task/loop/lib`);
+
+gate('domain_validation_host_owned', !fs.existsSync(path.join(ROOT, 'host/packages/kernel/policy/upload-domain-validation.js'))
+  && read('host/server/helpers/approval/upload-domain-validation.js').includes('validateDomainUploads'),
+'upload-domain-validation 归 Petri 宿主实现（kernel 零领域专属）');
 
 const shimChecks = MOVES.map(([oldRel, newRel]) => {
   const text = read(oldRel);

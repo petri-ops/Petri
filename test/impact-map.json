@@ -9418,7 +9418,9 @@
         "test/runtime-build-slot.test.mjs",
         "test/runtime-migration-lint.test.mjs"
       ],
-      "commands": ["docs-check"],
+      "commands": [
+        "docs-check"
+      ],
       "classifiesScripts": true
     },
     {
@@ -9513,6 +9515,28 @@
         "test/runtime-dual-port.test.mjs",
         "test/runtime-self-evolve.test.mjs",
         "test/runtime-trust.test.mjs"
+      ],
+      "classifiesScripts": true
+    },
+    {
+      "id": "tri-repo-residual",
+      "note": "TRI-REPO-RESIDUAL-2026-12-17：三独立仓残余收尾（kernel 0.3.0 域校验迁出/env 可注入/显式 exports/SSE hub + host-sdk 快照同步/静默 catch + runtime-kit 打包态验证 + 主仓未抽层设计模式梳理）。",
+      "patterns": [
+        "docs/tri-repo-residual-plan-2026-12-17.md",
+        "docs/host-remaining-design-map-2026-12-17.md",
+        "host-sdk-repo.pin.json",
+        "host/server/helpers/approval/upload-domain-validation.js",
+        "acceptance/tri-repo-residual-2026-12-17/**"
+      ],
+      "tests": [
+        "test/block131-domain-validation.test.mjs",
+        "test/agent-kernel-sdk-s4.test.mjs",
+        "test/agent-kernel-sdk-s10.test.mjs",
+        "test/kernel-repo-pin-gate.test.mjs",
+        "test/runtime-kit-pin-gate.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
       ],
       "classifiesScripts": true
     }

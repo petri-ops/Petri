@@ -34,4 +34,5 @@ module.exports = createToolsExecutorModule({
   getExecutor: (lang) => require('../../shared-backend/executors').getExecutor(lang),
   loadToolDependencies: () => require('./tool-dependencies'),
   loadFederationPeers: () => require('../../shared-backend/federation-peers'),
+  validateDomainUploads: require('./approval/upload-domain-validation').validateDomainUploads,
 });

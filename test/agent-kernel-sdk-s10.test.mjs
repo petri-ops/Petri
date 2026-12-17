@@ -17,8 +17,8 @@ const readJson = (rel) => JSON.parse(read(rel));
 const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
 const PACKAGES = [
-  { dir: 'host/packages/kernel', version: '0.2.0' },
-  { dir: 'host/packages/kernel-adapters', version: '0.2.0' },
+  { dir: 'host/packages/kernel', version: '0.3.0' },
+  { dir: 'host/packages/kernel-adapters', version: '0.3.0' },
   { dir: 'host/packages/kernel-cli', version: '0.2.0' },
   { dir: 'host/packages/kernel-sdk-ts', version: '1.0.0-preview.2' },
 ];
@@ -106,14 +106,14 @@ test('S10 真实打包产物（存在时）Resources/host/packages 与宿主薄 
   assert.equal(result.ok, true);
   assert.equal(result.load.electronRunAsNode, true);
   assert.equal(result.load.kernelName, '@petri/kernel');
-  assert.equal(result.load.kernelVersion, '0.2.0');
+  assert.equal(result.load.kernelVersion, '0.3.0');
   assert.equal(result.load.sdkVersion, '1.0.0-preview.2');
   assert.equal(result.load.runtimeStatus, 'completed');
   assert.equal(result.load.output, 'packaged-ok');
   assert.equal(result.load.oldBinderActiveJob, true);
   assert.equal(result.load.oldBinderFunnel, true);
-  assert.equal(result.packages.kernel.version, '0.2.0');
-  assert.equal(result.packages['kernel-adapters'].version, '0.2.0');
+  assert.equal(result.packages.kernel.version, '0.3.0');
+  assert.equal(result.packages['kernel-adapters'].version, '0.3.0');
   assert.equal(result.packages['kernel-adapters'].private, true);
   assert.equal(result.packages.kernel.hasChangelog, true);
   assert.equal(result.packages['kernel-adapters'].hasChangelog, true);

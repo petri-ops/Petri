@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "petri-self-evolve-evidence",
+  "id": "mxr4o147-645104",
+  "version": "0.0.9",
+  "shellVersion": "0.0.7",
+  "signal": {
+    "type": "command",
+    "reason": "bad-candidate"
+  },
+  "reason": "bad-candidate",
+  "startedAt": "2026-12-17T05:37:33.607Z",
+  "steps": [
+    {
+      "name": "build",
+      "ok": true,
+      "durationMs": 738
+    },
+    {
+      "name": "migrations",
+      "ok": true,
+      "durationMs": 7
+    },
+    {
+      "name": "probe",
+      "ok": true,
+      "durationMs": 78
+    },
+    {
+      "name": "health",
+      "ok": false,
+      "durationMs": 12065,
+      "error": "candidate_unhealthy"
+    }
+  ],
+  "ok": false,
+  "code": "health_failed",
+  "digest": "dc4ef6005981aabf3100bced55c692781f8fb9e0018027c2b933e3ef8f53c96d",
+  "durationMs": 12889,
+  "finishedAt": "2026-12-17T05:37:46.496Z"
+}

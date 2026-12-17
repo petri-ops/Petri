@@ -402,6 +402,8 @@ async function main() {
     PETRI_LOCAL_DATA_DIR: dataDir,
     PETRI_RUNTIME_STORE_ROOT: storeRoot,
     PETRI_RUNTIME_ROOT: slotInfo['0.0.7'].slotDir,
+    // 无头演练：关闭 safeStorage（macOS Keychain 弹窗在非交互环境会阻塞主进程启动）
+    PETRI_DISABLE_SAFE_STORAGE: '1',
   };
   delete appEnv.ELECTRON_RUN_AS_NODE;
   delete appEnv.PETRI_TEST_INSTANCE;

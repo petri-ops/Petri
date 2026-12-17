@@ -1,0 +1,1 @@
+c6544d4467a8a67bf292007e924daf658a4deb06 DOCS: 新增 Agent 工程入口 AGENTS.md，更新 VERSIONING 与 host-sdk 快照联动约定

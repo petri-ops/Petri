@@ -1,0 +1,78 @@
+
+> check
+> npm run verify:versions && npm run gate:kernel-boundaries && npm run gate:silent-catch && npm run test
+
+
+> verify:versions
+> node scripts/gates/verify-versions.mjs
+
+[verify-versions] PASS（6 packages · protocol/v1 freeze 一致；local-only/private）
+
+> gate:kernel-boundaries
+> node scripts/gates/kernel-boundary-gates.mjs
+
+[kernel-boundary-gates] PASS（kernel 79 文件 / adapters 41 文件，0 违规）
+
+> gate:silent-catch
+> node scripts/gates/check-silent-catch.mjs
+
+[silent-catch] PASS（34 文件，79 处，未超过基线 79）
+
+> test
+> node --test 'test/**/*.test.mjs'
+
+✔ 统一边界入口：kernel 74+ / adapter 38+ 文件均 0 违规 (757.72325ms)
+✔ adapter 边界负例：注入宿主 db/express require 必须 FAIL (204.940834ms)
+✔ 统一入口导出可编程调用，且与子进程结果一致 (442.586834ms)
+✔ OPT-B1 controller：observe digest / gap 计算 / 三种检测的稳定语义 (14.3095ms)
+✔ OPT-B1 controller：validateAction 校验分支 (0.321791ms)
+✔ OPT-B1 controller：decideNextAction 全分支决策 (3.457333ms)
+✔ OPT-B1 controller：buildControllerIteration / evaluateExit / reconcile / 结构化决策 (1.284834ms)
+✔ OPT-B1 validators：registry 聚合状态与 7 个内置校验器 (2.127042ms)
+✔ OPT-B1 diagnoser / repair：故障分类、修复选择与严格边界 (1.509292ms)
+✔ OPT-B1 checkpoint：冻结、稳定 ID、公开结论脱敏 (0.2905ms)
+✔ OPT-B1 model-profile：默认配置归一化（首跑注入默认档案 + 角色绑定） (3.453584ms)
+✔ OPT-B1 model-profile：normalizeModelProfile 能力/偏好消毒与推断 (0.825875ms)
+✔ OPT-B1 model-profile：parseModelBinding 与 validateModelConfig 诊断 (0.652459ms)
+✔ OPT-B5 redaction：文本规则黄金样本（PEM/JWT/URL/键值/query/token 前缀） (3.365125ms)
+✔ OPT-B5 redaction：对象/数组递归、敏感键、循环引用、内部 ID 投影 (2.995208ms)
+✔ HA-1 状态卷：单写者租约/fencing/状态抽象/审批跨实例一次消费（不重复消费） (94.306125ms)
+✔ HA-1 主备切换故障注入：SIGKILL 主实例 → 备接管；SSE 游标重放不丢事件；standby 拒写 (1345.194666ms)
+✔ HA-1 在途工具回调/幂等跨实例：重复回调不重复执行工具、running 任务有 failover 终态 (1261.564541ms)
+✔ HA-1 回滚到单实例：同一 state.json 由单实例模式接管，任务/事件保留且新任务可用 (372.530125ms)
+✔ S1 零宿主依赖门禁：默认内核包 PASS；注入 express/process.env 负例 FAIL (477.492708ms)
+✔ S1 ports 契约校验：正/负例、能力协商与权限收敛 (99.310333ms)
+✔ S1 state 导出/导入：版本化、校验和防篡改、脱敏、迁移器 (5.2645ms)
+✔ S1 kernel runtime：模型→工具→审批/策略→事件/成本/loop 记录闭环（含脱敏） (4.284709ms)
+✔ S10 包级 semver + private 边界 + kernel/SDK 运行时版本单源一致 (104.560167ms)
+✔ S10 包级 CHANGELOG（Keep a Changelog）在场且包含当前版本 (1.760959ms)
+✔ S11 G-03：JDK 可用时 javac 编译 Java client 并通过 kernel-cli --protocol 跑通 describe/run_task (1923.576833ms)
+✔ S11 G-09：protocol v1 仓内冻结基线（preview、不公告、breaking-only-major、schema 指纹锁定） (32.746875ms)
+✔ S11 G-10：参考 adapter 就绪且缺配置 fail-closed；端点未提供前不执行线上调用 (156.70925ms)
+✔ S2 编排 Task API：chain/parallel/route/evaluator-optimizer + traceTree/成本归集 (4.39225ms)
+✔ S2 编排约束：权限收敛、预算、重复 id、冲突裁决、取消、可关、可换 (1.704917ms)
+✔ S2 第二宿主 CLI：独立宿主跑通单任务/编排/状态导出，跨宿主同 Golden (1262.724958ms)
+✔ S2 第二宿主独立性：CLI 只 require 内核包 + node 内置，不碰 Petri server/Express/Electron/DB (1.078375ms)
+✔ S3 SDK 面导出版本/兼容矩阵/弃用策略并校验契约兼容 (2.735208ms)
+✔ S3 协议 v1：schema JSON 在场 + request/response 校验/版本协商/结构化错误 (2.6635ms)
+✔ S3 薄 client + protocol server 往返（in-process transport / capability 协商） (2.54675ms)
+✔ S3 CLI 协议模式 + Python 薄 client（JSON 协议跨语言） (960.370958ms)
+✔ S3 Java 薄 client：javac 编译 + 通过 CLI --protocol 跑通 describe/run_task (1377.948375ms)
+✔ S3 文档/示例/TS client：quickstart 可运行、TS 可编译、发布边界声明在场 (144.896584ms)
+✔ S4 内核二批模块表面齐备并保持既有导出 (0.828333ms)
+✔ S4 零宿主依赖边界门禁覆盖二批内核文件 (249.947542ms)
+✔ S4 行为回归：二批模块核心纯函数可正常执行 (3.307625ms)
+✔ S5 OpenAI-compatible 参考 adapter：请求映射/响应解析/错误脱敏/配置缺失 (14.17175ms)
+✔ S5 模型规划器 planner：JSON 计划解析/校验/错误处理，可驱动编排 (1.984375ms)
+✔ S5 CLI --auto-plan：mock provider 生成计划并由编排执行 (264.115708ms)
+✔ S5 模拟 packaged 布局：Resources/packages/{kernel,std} 复制后可直接 require 运行 (528.248709ms)
+✔ S5 CLI --provider=openai-compatible 缺配置时结构化报错（无网络调用） (222.2075ms)
+✔ S6 文件存储 adapter 实现 kernel Storage port 契约并可持久化 (17.841625ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3305.447708

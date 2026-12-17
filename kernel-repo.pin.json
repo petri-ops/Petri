@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "kind": "kernel-repo-pin",
   "repo": "../petri-kernel",
-  "commit": "c6544d4467a8a67bf292007e924daf658a4deb06",
+  "commit": "2ef8a0a311b56735ec001777570a4b46f0267f6d",
   "tag": null,
   "packages": {
-    "@petri/kernel": "0.2.0",
-    "@petri/kernel-adapters": "0.2.0",
+    "@petri/kernel": "0.3.0",
+    "@petri/kernel-adapters": "0.3.0",
     "@petri/kernel-cli": "0.2.0",
     "@petri/kernel-sdk": "1.0.0-preview.2",
     "@petri/shared-config": "0.2.0",
@@ -18,7 +18,9 @@
     "migration/s1-sync-2026-12-15",
     "migration/s3-versioning-2026-12-15",
     "migration/s4-docs-2026-12-15",
-    "split-host-sdk-2026-12-16"
+    "split-host-sdk-2026-12-16",
+    "kernel@0.3.0",
+    "kernel-adapters@0.3.0"
   ],
   "packagesDir": "host/packages"
 }
