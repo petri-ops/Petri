@@ -1,0 +1,65 @@
+✔ BLOCK-211 pack dirs: PETRI_PACK_DIRS 多目录（path.delimiter）全部被发现且保序 (48.151083ms)
+✔ BLOCK-211 pack dirs: 不存在/非包目录被跳过，不抛错 (43.50175ms)
+✔ BLOCK-211 pack dirs: 非法包（缺 plugins/installed.json 且无 skills/promptFragments）仍被拒——位置可配不等于判据放宽 (26.632084ms)
+✔ BLOCK-211 pack dirs: projectRoot 兄弟包 + env + extraDirs 合并去重 (103.431792ms)
+✔ BLOCK-211 pack dirs: 未设置 env 时行为与旧版一致（只认 projectRoot 兄弟包） (56.591458ms)
+✔ pack-kit-repo.pin.json 与 host/packages/pack-sdk 包级符号链接一致 (3.009708ms)
+✔ gate:pack-kit 脚本通过 (185.4095ms)
+✔ Petri 侧 shim 加载 kit 模块（零副本），kernelVersion 注入 Petri 根版本 (51.982667ms)
+✔ pack-registry adapter：PETRI_PACK_DIRS 发现面留在宿主 adapter (48.147875ms)
+✔ BLOCK-86 contract: requires.runtimes 缺省归一为空数组（负例前提） (31.977041ms)
+✔ BLOCK-86 contract: 合法声明（含可选 version）被归一保留 (26.052292ms)
+✔ BLOCK-86 contract: 非法声明逐项拒绝（非数组/缺 pluginId/空 pluginId/version 非字符串） (166.456875ms)
+✔ BLOCK-86 contract: installPack 记录随存 requiresRuntimes（卸载推导不重读包源） (59.370375ms)
+✔ BLOCK-86 removal plan: 本包声明且无共享 → 全部 removable；被其他包共享 → retained (76.899833ms)
+✔ BLOCK-86 removal plan 负例：无 requires.runtimes 的包 → removable 恒空（绝不触碰运行时） (29.816ms)
+✔ BLOCK-86 removal plan 负例：旧版记录（无 requiresRuntimes 字段）同样恒空（向后兼容） (17.253125ms)
+✔ BLOCK-86 removal plan: 未安装 → pack_not_installed (4.131625ms)
+✔ BLOCK-86 orchestration install: 记录落库 + 契约推导逐个装运行时（含进度回调透传） (36.633167ms)
+✔ BLOCK-86 orchestration install: 链外供给的运行时（无安装记录但在位）→ skip runtime_present 不重装 (23.196583ms)
+✔ BLOCK-86 orchestration install: 已装运行时 skip 不重装；运行时失败不回滚记录、如实上报 (27.811875ms)
+✔ BLOCK-86 orchestration uninstall 负例：缺省选项只删记录，运行时/包源分文不动 (46.061458ms)
+✔ BLOCK-86 orchestration uninstall: deleteRuntimes 只卸「本包声明且无共享」的运行时（契约推导） (37.771208ms)
+✔ BLOCK-86 orchestration uninstall: deleteRuntimes 对无契约包是 no-op（负例贯彻到编排层） (25.313959ms)
+✔ BLOCK-86 orchestration uninstall: deletePackSource 护栏——只删含 pack.json 的记录目录 (36.704583ms)
+✔ BLOCK-86 uninstall plan: 预览含运行时在位状态/体积与包源信息（确认弹层数据源） (26.416042ms)
+✔ BLOCK-86 contents: 只读统计插件/脚本/演示数据/技能/引导，缺目录如实计 0 (49.255459ms)
+✔ item 94 contract: 兄弟仓纯内容真包无 requires.runtimes，提供 skills 与 promptFragments (1.126875ms)
+✔ Plugin SDK discovers built-in, installed, and development sources with explicit precedence (185.053ms)
+✔ builtin-canonical blocks installed shadowing but allows explicit development override (139.560125ms)
+✔ Plugin SDK returns structured diagnostics for incomplete plugins (27.809792ms)
+✔ Plugin SDK rejects duplicate failure modes before normalization hides them (41.909ms)
+▶ Pack SDK 协议（manifest / semver / 权限 / 内核兼容）
+  ✔ semver 比较与范围（精确/>=/~ ^/预发布） (1.282709ms)
+  ✔ manifest 校验：合法通过；非法版本/未知权限/内核不兼容/缺 requires.core 拒绝 (0.322875ms)
+✔ Pack SDK 协议（manifest / semver / 权限 / 内核兼容） (2.525167ms)
+▶ 独立测试认证 + 发布 + 摘要校验
+  ✔ certifyPack 运行包内测试；releasePack 产 RELEASE.json 且可校验；篡改必红 (449.619708ms)
+  ✔ pack 测试失败时认证不通过（不放行发布） (453.946542ms)
+✔ 独立测试认证 + 发布 + 摘要校验 (903.67925ms)
+▶ 安装 → 升级 → 回滚 → 卸载（pack-registry）
+  ✔ 完整生命周期 + previous 存档 + 降级拒绝 + 无上版本拒绝 (107.126917ms)
+✔ 安装 → 升级 → 回滚 → 卸载（pack-registry） (107.219166ms)
+▶ 内核边界与 Golden 证据
+  ✔ 内核侧 pack-sdk / pack-registry 不 require 领域包实现 (0.539542ms)
+  ✔ Golden 证据 JSON：全部门禁绿且 lifecycle 走通 (3.85125ms)
+✔ 内核边界与 Golden 证据 (4.525125ms)
+▶ 标杆领域包内容与协议（3 包）
+  ✔ 全部可被发现（一键安装候选）且通过 Pack SDK 校验/认证（schema/semver/权限/内核/自测） (813.627166ms)
+  ✔ 每包齐备：模板技能 SKILL.md、领域提示片段、结果展示面 HTML、示例提示、README、黄金任务与判据 (2.014916ms)
+  ✔ 黄金任务判据与产物静态自洽（artifact 内容满足全部 criteria） (0.984208ms)
+✔ 标杆领域包内容与协议（3 包） (817.580375ms)
+▶ 装包即得能力（贡献投影 / 提示注入 / 技能发现）
+  ✔ 安装 3 包到数据目录 → 结果展示面/技能/领域提示片段全部出现；停用其一则对应贡献消失 (26.291166ms)
+✔ 装包即得能力（贡献投影 / 提示注入 / 技能发现） (26.37225ms)
+▶ UPG-P2-02 Golden 标杆证据门禁
+  ✔ 证据 JSON：7/7 门禁全绿，3 包 golden 100%，提示注入/结果面/技能/文档齐备 (0.522791ms)
+✔ UPG-P2-02 Golden 标杆证据门禁 (0.591292ms)
+ℹ tests 43
+ℹ suites 7
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1238.601959

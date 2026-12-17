@@ -184,6 +184,27 @@ for (const spec of PINS) {
   }
 }
 
+// 其它独立仓（pack-kit / shell-kit / skill-kit / copilot-ui）的链接由各自 pin gate 校验；
+// 本门禁只校验 kernel / host-sdk / runtime-kit 三 pin 声明的链接，不把其它仓的合法链接判为未声明。
+const OTHER_PIN_FILES = ['pack-kit-repo.pin.json', 'shell-kit-repo.pin.json', 'skill-kit-repo.pin.json', 'copilot-ui-repo.pin.json'];
+const otherLinkNames = new Set();
+for (const file of OTHER_PIN_FILES) {
+  try {
+    const other = JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
+    const repoDir = path.resolve(ROOT, other.repo || '');
+    const names = new Set(Object.keys(other.packages && typeof other.packages === 'object' ? other.packages : {}));
+    const pkgsDir = path.join(repoDir, 'packages');
+    if (fs.existsSync(pkgsDir)) {
+      for (const dir of fs.readdirSync(pkgsDir)) {
+        try {
+          const pj = JSON.parse(fs.readFileSync(path.join(pkgsDir, dir, 'package.json'), 'utf8'));
+          if (names.has(pj.name)) otherLinkNames.add(dir);
+        } catch { /* 非包目录 */ }
+      }
+    }
+  } catch { /* 该独立仓 pin 尚未建立 */ }
+}
+
 // 包级符号链接布局校验（host/packages 目录 + 每包一个符号链接）
 const packagesDir = path.join(ROOT, 'host', 'packages');
 try {
@@ -196,7 +217,11 @@ try {
     if (!entry.isSymbolicLink()) { fail(`host/packages/${entry.name} 不是符号链接`); continue; }
     seen.add(entry.name);
     const expected = expectedLinkTargets.get(entry.name);
-    if (!expected) { fail(`host/packages/${entry.name} 未在任一 pin 中声明`); continue; }
+    if (!expected) {
+      if (otherLinkNames.has(entry.name)) continue;
+      fail(`host/packages/${entry.name} 未在任一 pin 中声明`);
+      continue;
+    }
     const realLink = fs.realpathSync(linkPath);
     const realExpected = fs.realpathSync(expected);
     if (realLink !== realExpected) fail(`host/packages/${entry.name} 指向 ${realLink}，期望 ${realExpected}`);

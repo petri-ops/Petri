@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "kind": "pack-kit-repo-pin",
+  "repo": "../petri-pack-kit",
+  "commit": "d860f09ab3be2d6b822e336ac0b7b2e834fd3599",
+  "tag": "v0.1.0",
+  "packagesDir": "host/packages",
+  "packages": {
+    "@petri/pack-sdk": "0.1.0"
+  },
+  "packSdkFreezeSha256": "4caf0c3f85e97733a0c488ff85bcba51cde4bdcff6ed0e73c1efb69538e31ee1",
+  "tags": [
+    "v0.1.0",
+    "pack-sdk@0.1.0"
+  ]
+}

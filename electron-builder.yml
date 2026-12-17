@@ -153,6 +153,14 @@ extraResources:
       - "runtime-kit/**"
       - "!**/.DS_Store"
       - "!**/*.map"
+  # MAIN-REPO-EXTRACT E1：领域包/插件 SDK 源码真源在本地独立仓 ../petri-pack-kit；
+  # 与三仓一致：从独立仓 packages 复制 pack-sdk 包到 Resources/host/packages。
+  - from: ../petri-pack-kit/packages
+    to: host/packages
+    filter:
+      - "pack-sdk/**"
+      - "!**/.DS_Store"
+      - "!**/*.map"
   # RUNTIME-HOTSWAP P7 打包真机演练前置修复：host/server/helpers/devtools/code-graph.js
   # 顶层 require('typescript')（devDependency，不随 electron-builder 生产依赖进包），
   # 缺包时 ai-legacy / ai-agent 路由注册失败 → /api/health readiness=false → 打包态

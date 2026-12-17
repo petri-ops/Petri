@@ -1,0 +1,1 @@
+[pack-kit-pin] PASS（@petri/pack-sdk@0.1.0 commit=d860f09 · src 冻结面 sha=4caf0c3f85e9… · host/packages/pack-sdk -> ../petri-pack-kit）

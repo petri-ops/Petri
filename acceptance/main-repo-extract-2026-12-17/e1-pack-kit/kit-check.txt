@@ -1,0 +1,38 @@
+
+> check
+> npm run verify:versions && npm run gate:kit-boundary && npm run test && node examples/minimal-host/e2e.mjs
+
+
+> verify:versions
+> node scripts/gates/verify-versions.mjs
+
+[verify-versions] PASS（1 package · freeze sha 4caf0c3f85e9…；local-only/private）
+
+> gate:kit-boundary
+> node scripts/gates/kit-boundary-check.mjs
+
+[kit-boundary] PASS（8 src files；零 electron/express/宿主字面量；exports 显式）
+
+> test
+> node --test 'test/**/*.test.mjs'
+
+✔ pack-sdk 源码零 electron/express/宿主字面量，require 仅内建或相对路径 (8.476459ms)
+✔ 入口导出面完整（SDK / registry / plugin / assets） (39.90775ms)
+✔ install → upgrade → rollback → uninstall 生命周期 (88.249041ms)
+✔ discoverPacksInDirs 只使用调用方给定目录（不读环境变量） (32.717583ms)
+✔ describePackContents / computeRuntimeRemovalPlan (29.713333ms)
+✔ semver 比较与范围判定 (1.694125ms)
+✔ manifest 校验：合法 / 缺字段 / 权限未知 / 内核不兼容 / 测试目录非法 (0.463333ms)
+✔ configure 注入宿主核心版本（默认取本包版本） (0.097125ms)
+✔ certifyPack / releasePack / verifyPackRelease：全链路 + 篡改必红 (106.4725ms)
+✔ plugin SDK：发现 + 校验候选插件（normalizeManifest 注入） (40.591ms)
+✔ pack 资产安全：合法相对路径通过，越界/绝对路径/协议拒绝 (10.752333ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 285.618125
+[minimal-host] e2e PASS（certify → release → verify → install → upgrade → rollback → uninstall → discover）

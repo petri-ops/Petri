@@ -9780,6 +9780,32 @@
         "ui-audit"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "main-repo-extract",
+      "note": "MAIN-REPO-EXTRACT-2026-12-17：主仓可独立件全量抽离（pack-kit / shell-kit / skill-kit / host-executors / copilot-ui + pin/gate/符号链接/宿主 adapter）。",
+      "patterns": [
+        "docs/main-repo-extract-plan-2026-12-17.md",
+        "acceptance/main-repo-extract-2026-12-17/**",
+        "pack-kit-repo.pin.json",
+        "scripts/pack-kit-pin-gate.mjs",
+        "host/packages/pack-sdk",
+        "host/packages/pack-sdk/**",
+        "host/shared-backend/pack-sdk.js",
+        "host/shared-backend/pack-registry.js",
+        "host/shared-backend/pack-semver.js",
+        "host/shared-backend/plugin-sdk.js",
+        "host/shared-backend/plugin-lifecycle-audit.js",
+        "host/shared-packages/shared-pack-assets/index.js",
+        "test/pack-kit-pin-gate.test.mjs"
+      ],
+      "tests": [
+        "test/pack-kit-pin-gate.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

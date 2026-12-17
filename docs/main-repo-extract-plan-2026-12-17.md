@@ -144,3 +144,4 @@ E0–E6 全部绿、证据齐备、canonical 回写完成后才可标 `completed
 
 - 2026-12-17：**planned 落档**（用户发令「能独立的都独立 设计好合理 做好计划准备开证」）；未开工，串行槽位空闲，待 owner 发令进入 E0。
 - 2026-12-17：**E0 启动**（用户发令「行！ 冲」批准 D-1～D-6 默认推荐）；占串行槽位，冻结主仓与三仓基线，进入 E1 Pack Kit。
+- 2026-12-17：**E1 完成**——`../petri-pack-kit`（`@petri/pack-sdk@0.1.0`，commit `d860f09`，tag `v0.1.0`）迁出 pack-sdk/pack-registry/pack-semver/plugin-sdk/plugin-lifecycle-audit + shared-pack-assets；pin `pack-kit-repo.pin.json` + `gate:pack-kit` + 符号链接 + extraResources；kit check（11 tests + minimal-host e2e）与 Petri 定向 43/43 全绿；证据 `acceptance/main-repo-extract-2026-12-17/e1-pack-kit/`。
