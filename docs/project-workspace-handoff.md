@@ -156,3 +156,52 @@ M-14（lint errors 属在制 WIP——BLOCK-449 T1 已清账，warnings 2445 基
 
 - 12 项 untracked（第一节快照所列）——处置权在用户。
 - `npm run check` / `npm run test:all:workspace` / `test:all:sharded`——按定向优先纪律留发布前 / CI，不是缺口。
+
+## 附：完整交接提示词（MAIN-REPO-EXTRACT-2026-12-17 收口后 · 2026-12-17）
+
+> 可直接粘贴到新会话使用；与 `docs/main-repo-extract-plan-2026-12-17.md`（completed）及 `acceptance/main-repo-extract-2026-12-17/REPORT.md` 配套。
+
+```text
+# Petri 项目交接提示词（2026-12-17 · MAIN-REPO-EXTRACT 收口后）
+
+## 1. 你的角色与当前状态
+你是 Petri 桌面项目的接手工程师。当前无 active 工作包，串行槽位空，待 owner 发令。
+最近完成：MAIN-REPO-EXTRACT-2026-12-17（E0–E6 全部完成，提交 2cd0182b2..733f30f78 已 push origin/main）。
+结果：主仓可独立件全量抽离，3 独立仓 13 包 → 7 独立仓 19 包（host/packages 19 个包级符号链接）；行为/API/事件/文案/DOM/样式零变化；不发布、不建远端（新仓本地 Git + tag）、零新第三方依赖；未触碰 protocol.v1.schema.json / protocol.v1.freeze.json / host-sdk.v1.freeze.json 与 6 个 1.0 冻结包。
+
+## 2. 仓库与拓扑（工作目录 /Users/zhangdiandian/Documents/1.WorkDir/Petri）
+同级本地独立仓（均无远端、本地 tag；host-sdk 有远端已 push）：
+- ../petri-kernel（6 包，既有，commit 2ef8a0a）→ host/packages/{kernel,kernel-adapters,kernel-cli,kernel-sdk-ts,shared-config,std}
+- ../petri-host-sdk（7 包：6 个 1.0 冻结包 + @petri/host-executors@0.1.0-preview.0，commit 827edd9）→ host/packages/host-*
+- ../petri-runtime-kit（1 包，既有，9069521）→ host/packages/runtime-kit
+- ../petri-pack-kit（@petri/pack-sdk@0.1.0，d860f09，tag v0.1.0）→ host/packages/pack-sdk
+- ../petri-shell-kit（@petri/electron-backend + @petri/electron-security 0.1.0，fbfd979，tag v0.1.0）→ host/packages/electron-*
+- ../petri-skill-kit（@petri/skill-sdk@0.1.0，ef52271，tag v0.1.0）→ host/packages/skill-sdk
+- ../petri-copilot-ui（@petri/copilot-ui@0.1.0，8184f44，tag v0.1.0/copilot-ui@0.1.0，TS/TSX 源码包）→ host/packages/copilot-ui
+主仓留守：host/server 主体、host/shared-backend 其余领域服务、shared-pack-assets/shared-telemetry、mobile-gateway、src/ipc 契约、frontend/src 产品 UI。
+旧 host/shared-packages/shared-copilot 已删除；host/shared-backend/child-env-sanitizer.js 与 runtime-paths.js 保留（PTY 等消费方仍用）。
+
+## 3. 关键入口文件
+- 规划/收口：docs/main-repo-extract-plan-2026-12-17.md（completed）
+- 总报告与证据：acceptance/main-repo-extract-2026-12-17/（REPORT.md、e0 基线、e1..e6 子目录、e6-closeout.txt）
+- canonical：docs/README.md（514h）、docs/DOC-REGISTRY.json、docs/AUDIT-LOG.md、docs/next-steps-roadmap.md、docs/project-workspace-handoff.md、docs/architecture/petri-architecture-overview-2026-12-17.md、docs/shim-retirement-ledger.md §10、docs/ui-productization-audit.md（UI-767 in_progress）
+- pin/gate：*-repo.pin.json（kernel/host-sdk/runtime-kit/pack-kit/shell-kit/skill-kit/copilot-ui）+ scripts/*-pin-gate.mjs，全部并入 package.json 的 prebuild 与 closeout
+- 宿主 adapter：host/shared-backend/{pack-sdk,skill-kit-config,executors/executors-config}.js；src/main/* 等 E2 adapter；前端 3 消费点（frontend/src/App.tsx、components/copilot/copilotMarkdown.tsx、lib/chat-file-references.ts）直引 host/packages/copilot-ui/src/*
+- 打包：electron-builder.yml extraResources 从各仓权威源复制（host-sdk filter host-*/** 含 host-executors）；copilot-ui 源码由 Vite 打包进 frontend/dist，无需 extraResources
+
+## 4. 治理与工程纪律（必须遵守）
+- 单工作包串行；HK-01 红绿先行；定向测试 + 静态门禁 + closeout + 证据落 acceptance/<pkg>/；六件套回写（DOC-REGISTRY / docs/README / AUDIT-LOG / next-steps-roadmap / project-workspace-handoff / plan）；commit + push；最后给单一「下一步」建议（不做多选项代签）。
+- 新文件先 git add 再跑 gate:tracked-consistency / closeout；改前端 UI 面（frontend/src/App.tsx、components/、pages/、styles/、themes/、*.module.css）必须同步 docs/ui-productization-audit.md 且 commit 信息带 UI-###；新 flow/规则登记 test/impact-map.json，knip 新增保留面用 node scripts/knip-ratchet.mjs --update --allow-grow <key>=<reason>。
+- 新独立仓改动流程：改 → 仓内 npm run check 绿 → 本地 commit + tag → 更新 Petri pin（commit + 冻结面 sha）→ 跑对应 gate → 跑 Petri 定向/closeout。
+- 各 kit 边界：零宿主字面量/零 process.env/PETRI_*（copilot-ui 零 node 内建，仅 react peer）；源码真源只在独立仓，主仓不留副本。
+- 环境：Node 24（PATH=/opt/homebrew/opt/node@24/bin:$PATH）；测试/构建用 env -u NODE_OPTIONS；electron-builder 会重编 better-sqlite3 为 Electron ABI，打包后需 npm rebuild better-sqlite3 恢复 Node ABI；无头/打包态启动需 --no-sandbox、PETRI_DISABLE_SAFE_STORAGE=1；dev 测试实例受限环境需 ELECTRON_DISABLE_SANDBOX=1。
+- 校验命令：npm run prebuild / build:spa / test:changed / docs:check / docs:reconcile / ui:audit:check / gate:tracked-consistency / hygiene:check / skills:check / closeout。
+
+## 5. 已验证 / 未验证
+- 已验证：各新仓 npm run check 绿（pack 11 / shell 15 / skill 8 / host-sdk 38 / copilot-ui tsc strict + 8 tests）；7 条 pin gate PASS；prebuild + build:spa PASS；test:changed 全绿；closeout 全绿（报告级既有红 quality:perf / quality:ear 非阻塞如实登记）；docs:check(262)/docs:reconcile/ui:audit:check/hygiene/skills:check PASS。
+- 未验证：打包态未重建（dist/mac-arm64/Petri.app 仍是旧构建），仅做 prebuild + build:spa 与 electron-builder.yml extraResources 静态核对；打包态 smoke 留待发布前统一重建。
+- 既有挂账：UI-767（E5 纯路径迁移）为 in_progress，零视觉变化未代签观感。
+
+## 6. 建议的下一步（单一建议）
+发布前统一重建打包态（npm run build:mac-arm64）并跑 packaged smoke（启动/健康/核心链路），补齐打包态验证闭环；重建后 npm rebuild better-sqlite3 再跑测试。若 owner 另有新发令，以 owner 指令为准，先落 plan 再开工。
+```
