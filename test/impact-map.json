@@ -9797,10 +9797,29 @@
         "host/shared-backend/plugin-sdk.js",
         "host/shared-backend/plugin-lifecycle-audit.js",
         "host/shared-packages/shared-pack-assets/index.js",
-        "test/pack-kit-pin-gate.test.mjs"
+        "test/pack-kit-pin-gate.test.mjs",
+        "shell-kit-repo.pin.json",
+        "scripts/shell-kit-pin-gate.mjs",
+        "host/packages/electron-backend",
+        "host/packages/electron-backend/**",
+        "host/packages/electron-security",
+        "host/packages/electron-security/**",
+        "src/main/backend-ownership.js",
+        "src/main/backend-proc-manager.js",
+        "src/main/_backend-ports.js",
+        "src/main/csp-config.js",
+        "src/main/external-url-policy.js",
+        "src/main/security-hardening.js",
+        "src/main/subframe-navigation.js",
+        "src/owned-backend-supervisor.js",
+        "src/ipc/_ipc-trust.js",
+        "src/ipc/_ipc-trace.js",
+        "host/server/port-guard.js",
+        "host/shared-backend/ready-signal.js"
       ],
       "tests": [
-        "test/pack-kit-pin-gate.test.mjs"
+        "test/pack-kit-pin-gate.test.mjs",
+        "test/shell-kit-pin-gate.test.mjs"
       ],
       "commands": [
         "docs-check"

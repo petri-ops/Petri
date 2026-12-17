@@ -18,6 +18,8 @@ const require_ = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src/main/backend-proc-manager.js');
 const source = fs.readFileSync(SRC, 'utf8');
+const KIT_SRC = path.join(ROOT, 'host/packages/electron-backend/src/backend-proc-manager.js');
+const kitSource = fs.readFileSync(KIT_SRC, 'utf8');
 
 test('HK-98-proc-1：NODE_BIN 走 core-utils 单源，不再本地镜像 resolveNodeBin', () => {
   assert.match(source, /const \{[^\n]*\bNODE_BIN\b[^\n]*\} = require\(["']\.\/core-utils(?:\.js)?["']\)/);
@@ -26,9 +28,9 @@ test('HK-98-proc-1：NODE_BIN 走 core-utils 单源，不再本地镜像 resolve
 });
 
 test('HK-98-proc-2：重建同名 log stream 前关闭旧 stream（FD 不泄漏）', () => {
-  assert.match(source, /_logStreams\[name\]/);
+  assert.match(kitSource, /_logStreams\[name\]/);
   // 必须存在「取旧 stream → end/destroy → 覆盖」的顺序，而不是裸覆盖。
-  const createBlock = source.slice(source.indexOf('function _createLogStream'), source.indexOf('function _writeLog'));
+  const createBlock = kitSource.slice(kitSource.indexOf('function _createLogStream'), kitSource.indexOf('function _writeLog'));
   assert.match(createBlock, /previous|\bold\b/, '取旧 stream 再关闭');
   assert.match(createBlock, /\.end\(|\.destroy\(/, '旧 stream 必须被关闭');
   const closeIdx = createBlock.search(/\.end\(|\.destroy\(/);

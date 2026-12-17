@@ -1,0 +1,10 @@
+# test:changed（E2 改动面）
+[test:changed] changed=27 nodeTests=98 frontendTests=38 syntax=13
+  test test/afterpack-abi-probe-timing.test.mjs
+  test test/agent-kernel-sdk-s1.test.mjs
+ℹ tests 613
+ℹ pass 611
+ℹ fail 0
+ℹ skipped 2
+[docs:check] PASS (262 registered documents)
+[ui-audit] 同步检查通过；Git 历史已有 684 个带实现证据的 UI 问题编号

@@ -161,6 +161,13 @@ extraResources:
       - "pack-sdk/**"
       - "!**/.DS_Store"
       - "!**/*.map"
+  # MAIN-REPO-EXTRACT E2：Electron 壳层通用基建（electron-backend / electron-security）源码真源在 ../petri-shell-kit。
+  - from: ../petri-shell-kit/packages
+    to: host/packages
+    filter:
+      - "electron-*/**"
+      - "!**/.DS_Store"
+      - "!**/*.map"
   # RUNTIME-HOTSWAP P7 打包真机演练前置修复：host/server/helpers/devtools/code-graph.js
   # 顶层 require('typescript')（devDependency，不随 electron-builder 生产依赖进包），
   # 缺包时 ai-legacy / ai-agent 路由注册失败 → /api/health readiness=false → 打包态

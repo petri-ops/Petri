@@ -25,7 +25,7 @@ test('W8-17 DDL catch 收窄：只吞「已存在」类错误', () => {
 });
 
 test('W8-17 flushLogs 真 flush：等 drain + fsync fd（非空写）', () => {
-  const src = read('src/main/backend-proc-manager.js');
+  const src = read('host/packages/electron-backend/src/backend-proc-manager.js');
   assert.match(src, /async function flushLogs/);
   assert.match(src, /fsync|drain/);
   assert.doesNotMatch(src, /s\.write\(""\)/);

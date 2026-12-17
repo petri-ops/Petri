@@ -1,0 +1,32 @@
+[verify-versions] PASS（2 packages · freeze sha 9575f096443a…；local-only/private）
+[kit-boundary] PASS（electron-backend + electron-security；零 electron/express/宿主字面量；exports 显式）
+[desktop] port 3001 occupied by our backend-server (dataDir match) — attaching, no spawn
+[desktop] port 3001 occupied; backend-server will use 3101
+[desktop] test instance: backend attached at :3001 (no local spawn)
+✔ 所有权决策：同源 attach / 异源或缺失 spawn (0.691583ms)
+✔ port-guard：先占端口成功，第二实例绑定失败；退出码 77 (8.327417ms)
+✔ supervisor：exit 77 不重试；普通退出排程重启；shutdown 走排水 (0.353875ms)
+✔ selectBackendPorts：同源 attach / 异源 fallback (0.260125ms)
+✔ proc-manager 工厂：getLogDir / markBackendAttached / getProcs（无 electron 依赖） (4.561917ms)
+✔ ready-signal：onReady / signalReady / isReady (1.195875ms)
+[desktop] CSP hardened (unsafe-eval disabled)
+[ipc-guard] 拒绝未受信 sender：channel=demo reason=ipc_sender_origin_untrusted
+✔ CSP：dev 含 unsafe-inline / prod 不含；scheme 可注入 (0.886958ms)
+✔ setupCsp 注入 session/webContents，注册 headersReceived 返回 CSP (0.911209ms)
+✔ external-url-policy：仅 http(s)、无 userinfo (0.138542ms)
+✔ subframe-navigation：genui / trusted / hijack / other (0.163125ms)
+✔ ipc-trust：信任谓词 + 全局 guard 包装 (1.830416ms)
+✔ ipc-trace：包装 handle、摘取 rid 字段、记录 trace/metrics (0.451ms)
+✔ security-hardening：权限决策 / webview 中和 / trustedOriginsFromEnv 注入 (0.24625ms)
+✔ shell-kit 源码零 electron/express/宿主字面量，require 仅内建或相对路径 (3.572125ms)
+✔ 两包导出面完整 (5.128958ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.504708
+[ipc-guard] 拒绝未受信 sender：channel=ping reason=ipc_sender_origin_untrusted
+[minimal-host] e2e PASS（ownership → supervisor no-retry → IPC trust guard → CSP）
