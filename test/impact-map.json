@@ -9762,6 +9762,24 @@
         "ui-audit"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "ui-699-761-data-state-backlog",
+      "note": "UI-699-761-DATA-STATE-BACKLOG-2026-12-17：UI-699 会话行长列表 + UI-761 打包态 releaseNotes/回滚数据态补证。",
+      "patterns": [
+        "docs/ui-699-761-data-state-backlog-plan-2026-12-17.md",
+        "acceptance/ui-699-761-data-state-backlog-2026-12-17/**",
+        ".agents/skills/petri-dev-infra/dev-verify/flows/ui-699-761-data-state.cjs",
+        "test/ui-699-761-data-state-backlog.test.mjs"
+      ],
+      "tests": [
+        "test/ui-699-761-data-state-backlog.test.mjs"
+      ],
+      "commands": [
+        "docs-check",
+        "ui-audit"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

@@ -1,0 +1,154 @@
+{
+  "kind": "ui-699-761-data-state-evidence",
+  "package": "UI-699-761-DATA-STATE-BACKLOG-2026-12-17",
+  "standard": "A1+B1",
+  "platform": "darwin",
+  "cdpPorts": {
+    "ui699": 9223,
+    "ui761": 9224
+  },
+  "evidenceDir": "acceptance/ui-699-761-data-state-backlog-2026-12-17",
+  "summary": {
+    "pass": 2,
+    "fail": 0,
+    "unavailable": 0
+  },
+  "items": [
+    {
+      "id": "UI-699",
+      "route": "/project/demo_proj_workbench/chat",
+      "status": "pass",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "会话行长列表在场（真实项目会话）",
+          "actual": 19,
+          "detail": "rows=19（demo 项目展开渲染）"
+        },
+        {
+          "status": "pass",
+          "name": "会话行 content-visibility:auto 计算样式",
+          "actual": 19,
+          "detail": "cvAuto=19/19"
+        },
+        {
+          "status": "pass",
+          "name": "长列表滚动实测（rAF 帧率 / DOM 节点数）",
+          "actual": 119.8,
+          "detail": "fps=119.8 samples=8 maxFrameMs=9.2 domNodes=1455 maxScroll=25"
+        },
+        {
+          "status": "pass",
+          "name": "会话行无横向溢出（B1 列宽克制）",
+          "actual": false,
+          "detail": "rowOverflow=false"
+        },
+        {
+          "status": "pass",
+          "name": "会话长列表截图",
+          "actual": "acceptance/ui-699-761-data-state-backlog-2026-12-17/ui-699-conv-long-list.webp",
+          "detail": "screenshot=ui-699-conv-long-list.webp"
+        }
+      ],
+      "probe": {
+        "rows": 19,
+        "cvAuto": 19,
+        "cvSample": [
+          "auto",
+          "auto",
+          "auto"
+        ],
+        "domNodes": 1455,
+        "scrollerScrollH": 719,
+        "scrollerClientH": 694,
+        "maxScroll": 25,
+        "scrollFps": 119.8,
+        "scrollSamples": 8,
+        "scrollMaxFrameMs": 9.2,
+        "rowOverflow": false,
+        "resultsLibraryRows": 0,
+        "titles": [
+          "新对话1天",
+          "⤴侧边聊天12/03",
+          "⤴侧边聊天12/02"
+        ]
+      },
+      "screenshots": [
+        "acceptance/ui-699-761-data-state-backlog-2026-12-17/ui-699-conv-long-list.webp"
+      ],
+      "note": "会话行长列表实机（真实项目会话 + content-visibility:auto computed + rAF 滚动实测 + 截图）；结果库行 resultsLibraryItem 实机计数=0：组件 ResultsLibrary 自 UI-657（b5a72c455）迁出 CenterPanel 后无页面挂载（仅测试引用），实机 DOM 不可达，cv 规则保留无渲染面——不伪造 DOM 注入，如实记录。"
+    },
+    {
+      "id": "UI-761",
+      "route": "/settings?section=about",
+      "status": "pass",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "关于分区与检查更新入口在场",
+          "actual": "下载 v0.0.8",
+          "detail": "{\"hasAbout\":true,\"checkBtn\":\"\"}"
+        },
+        {
+          "status": "pass",
+          "name": "更新说明仅前 3 条要点（文字少/默认收敛）",
+          "actual": 3,
+          "detail": "更新说明：- 新增离线校验器与证据包导出 · - 修复回滚路径摘要校验 · - 优化首屏加载与设置页响应"
+        },
+        {
+          "status": "pass",
+          "name": "可用更新版本按钮在场",
+          "actual": "下载 v0.0.8",
+          "detail": "version=0.0.8"
+        },
+        {
+          "status": "pass",
+          "name": "已验证旧包回滚按钮在场",
+          "actual": "回滚到 v0.0.6",
+          "detail": "rollbackVersion=0.0.6"
+        },
+        {
+          "status": "pass",
+          "name": "打包态边界（dist/mac-arm64/Petri.app 真实 updater 链路）",
+          "actual": true,
+          "detail": "当前版本 v0.0.7"
+        },
+        {
+          "status": "pass",
+          "name": "关于页更新说明与回滚截图",
+          "actual": "acceptance/ui-699-761-data-state-backlog-2026-12-17/ui-761-release-notes-rollback.webp",
+          "detail": "screenshot=ui-761-release-notes-rollback.webp"
+        }
+      ],
+      "probe": {
+        "reachable": true,
+        "hasUpdater": true,
+        "frozen": true,
+        "ok": true,
+        "hasUpdate": true,
+        "version": "0.0.8",
+        "releaseNotes": "- 新增离线校验器与证据包导出\n- 修复回滚路径摘要校验\n- 优化首屏加载与设置页响应\n- 第四条不应在关于页展示的说明",
+        "rollback": {
+          "available": true,
+          "version": "0.0.6",
+          "path": "/Users/zhangdiandian/Downloads/Petri-0.0.6-arm64.dmg",
+          "downloadedAt": "2026-12-17T12:00:00.000Z"
+        },
+        "rollbackVersion": "0.0.6",
+        "notesText": "更新说明：- 新增离线校验器与证据包导出 · - 修复回滚路径摘要校验 · - 优化首屏加载与设置页响应",
+        "releaseNotesShown": 3,
+        "rollbackBtn": "回滚到 v0.0.6",
+        "downloadBtn": "下载 v0.0.8",
+        "checkBtn": "",
+        "hasAbout": true,
+        "versionText": "当前版本 v0.0.7",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) petri-desktop/0.0.7 Chrome/152.0.7977.130 Electron/44.7.0 Safari/537.36",
+        "packaged": true
+      },
+      "screenshots": [
+        "acceptance/ui-699-761-data-state-backlog-2026-12-17/ui-761-release-notes-rollback.webp"
+      ],
+      "note": "打包态离屏实例（dist/mac-arm64/Petri.app 0.0.7，CDP 9224）：真实 updater 链路 createMacOssUpdater；feed 由 PETRI_UPDATE_FEED_URL 测试覆盖入口指向本地 https 源（0.0.8 + releaseNotes 4 条）；旧包历史由真实 recordVerifiedDownload 写入（0.0.6 已验证旧包）。未点击下载/回滚（避免打开 dmg 副作用）。"
+    }
+  ]
+}

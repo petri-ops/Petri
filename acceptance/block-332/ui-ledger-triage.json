@@ -1,21 +1,16 @@
 {
-  "generatedAt": "2026-12-17T12:56:27.949Z",
+  "generatedAt": "2026-12-17T13:19:28.285Z",
   "ledger": "docs/ui-productization-audit.md",
   "sections": 547,
   "uniqueIds": 538,
   "counts": {
-    "verified": 508,
-    "live-missing": 8,
+    "verified": 510,
     "blocked": 15,
+    "live-missing": 6,
     "closed": 16
   },
-  "debt": 23,
+  "debt": 21,
   "liveMissing": [
-    {
-      "id": "UI-761",
-      "deps": [],
-      "title": "更新说明与已验证旧包回滚入口（UPG-P2-04；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）"
-    },
     {
       "id": "UI-723",
       "deps": [],
@@ -25,11 +20,6 @@
       "id": "UI-719",
       "deps": [],
       "title": "断点档位收敛 17→4 档单源（2026-11-21 **in_progress**；UI 轨，R2 清偿批 S6b/P0-2 · U-04 预授权执行，行为基线同套绿，观感零代签"
-    },
-    {
-      "id": "UI-699",
-      "deps": [],
-      "title": "字号 token 收敛 12 处 + 结果库/会话行 content-visibility DOM 预算起步（BLOCK-370 NSO-W3b；2026-11-06 **in_p"
     },
     {
       "id": "UI-513",

@@ -1,4 +1,5 @@
 # Petri Desktop UI 产品化审计台账
+> **UI-699-761-DATA-STATE-BACKLOG 数据态补证（2026-12-17；工作包 `UI-699-761-DATA-STATE-BACKLOG-2026-12-17`）**：承接 RULING-ABC-DECISION 两条 unavailable——UI-699 会话行长列表实机判据 pass（19 行 cv computed auto 19/19 + rAF 滚动实测 + 截图 `ui-699-conv-long-list.webp`；结果库行组件自 UI-657 无页面挂载，如实记录）翻 verified；UI-761 打包态实机判据 pass（真实 updater 链路 + 本地 https feed 0.0.8 + 真实旧包历史 0.0.6，更新说明仅前 3 条 + 回滚按钮在场，`ui-761-release-notes-rollback.webp`）翻 verified。离屏 CDP 9223/9224 flow 2/2 断言，证据 `acceptance/ui-699-761-data-state-backlog-2026-12-17/`。
 > **RULING-ABC-DECISION 裁决落地（2026-12-17）**：用户原话「行」批准 A1+B1+C1；12 条挂账按批准标准补证，10 条翻 verified（UI-697/726/734/740/741/742/746/757/758/760），2 条仍 unavailable（UI-699 长列表数据态不可达、UI-761 updater releaseNotes/回滚数据态不可达），不代签。离屏 CDP 9223 flow 13/13 断言，证据 `acceptance/ruling-abc-decision-2026-12-17/`。A1 呈现面顺带修 3 处 `usage-mine` 消费者裸 `Failed to fetch` 文案（`friendlyNetworkError` 单源 + 3 tests）。
 
 
@@ -19,12 +20,12 @@
 - **验证**：`RuntimeEvolutionPanel.test.tsx` 3/3（不可用提示 / 状态渲染+切换+回滚+事件推送 / 无候选与无 previous 禁用）；打包态自进化演练（`scripts/runtime-self-evolve-packaged-drill.mjs`）CDP 实机导航 `/settings?section=about` 渲染面板且当前槽显示 `v0.0.8`（证据 `acceptance/self-evolve-runtime-2026-12-17/packaged-self-evolve-drill.json` step `ui_control_plane`）。
 - **边界**：面板实际观感/布局未做 owner 实机过目（仅 CDP 断言渲染与文案）；2026-12-17 UI-OBSERVATION-BATCH 实机判据 pass（ui-763-about-runtime.webp）翻 verified。G0 永久 maintained · G1 进行中（六序按令推进）。
 
-## UI-761: 更新说明与已验证旧包回滚入口（UPG-P2-04；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）
+## UI-761: 更新说明与已验证旧包回滚入口（UPG-P2-04；2026-12-15 **verified**；代码/单测完成，观感待 owner 实机过目） → **2026-12-17 UI-699-761-DATA-STATE-BACKLOG 打包态实机判据 pass（ui-761-release-notes-rollback.webp：releaseNotes 前 3 要点 + 下载 v0.0.8 + 回滚到 v0.0.6 按钮在场）翻 verified**
 
 - **来源**：UPG-P2-04 交付体验收口「更新说明/更新日志、回滚体验」。
 - **改动**：`UpdatePill` 更新面板与「关于」页 `UpdateChecker` 展示发布清单 `releaseNotes` 的前 3 条要点（数据源 updater `info.releaseNotes`，无新页面/入口/内联样式；`UpdatePill.module.css` 仅 `.note` 增 `white-space: pre-line`）；`UpdateChecker` 在存在已验证旧版安装包时显示「回滚到 vX」按钮（调用 `updater:rollback`，打开已校验旧包；失败经既有错误提示行展示）；`useAutoUpdate` 暴露 `releaseNotes/rollbackVersion/rollingBack/rollback()` 并统一 updater 桥读取。
 - **验证**：前端 `UpdateChecker.test.tsx` 3/3、`useAutoUpdate.test.ts` 18/18、`UpdatePill.test.tsx` 5/5（合计 26/26）；theme-token-contract 21/21；后端 HK-01 7/7 + Golden 9/9。
-- **边界**：更新说明与回滚按钮的实际观感/布局未做 owner 实机过目；观感零代签保持 in_progress。G0 永久 maintained · G1 进行中（六序按令推进）。
+- **边界**：2026-12-17 UI-699-761-DATA-STATE-BACKLOG 打包态实机判据 pass（`ui-761-release-notes-rollback.webp`：真实 updater 链路 + `PETRI_UPDATE_FEED_URL` 本地 https feed 0.0.8 + 真实 `recordVerifiedDownload` 旧包历史 0.0.6；更新说明仅前 3 条要点（第 4 条不展示）+ `下载 v0.0.8` + `回滚到 v0.0.6` 按钮在场）翻 verified；打包态边界内证据，不外推发布/GA。G0 永久 maintained · G1 进行中（六序按令推进）。
 
 ## UI-757: 空/载/错/恢复态组件统一（UPG-P0-05；2026-12-15 **verified**；代码+单测+Golden Path 实机路由不破，逐组件状态视觉待过目） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ui-757-empty.webp + ui-757-loading.webp + ui-757-error.webp（rawLeak=[]））翻 verified**
 
@@ -443,12 +444,14 @@
 
 **2026-12-09 W11-01 走查复核**：ui699-cv-live flow 复跑 **5/5 allPass**（会话行 cv=auto 机械腿在场；结果库行 UI 态不可达如实 skip 维持台账原注，证据=…/ui699-cv-live-win32.json）；机械腿复核通过，状态维持 in_progress。
 
-## UI-699: 字号 token 收敛 12 处 + 结果库/会话行 content-visibility DOM 预算起步（BLOCK-370 NSO-W3b；2026-11-06 **in_progress（会话行 cv live 在 p_mvtu0b52_9cbr 上过；结果库行 cv 在 p_mvtwf22y_9byo 上也未出现——结果面板 UI 态依赖，实机走查待人工）**）
+## UI-699: 字号 token 收敛 12 处 + 结果库/会话行 content-visibility DOM 预算起步（BLOCK-370 NSO-W3b；2026-11-06 **verified**） → **2026-12-17 UI-699-761-DATA-STATE-BACKLOG 会话行长列表实机判据 pass（ui-699-conv-long-list.webp：19 行 cv computed auto 19/19 + rAF 滚动实测 + 无横向溢出；结果库行组件自 UI-657 无页面挂载，如实记录）翻 verified**
 
 - **字号 token 收敛**：fontSize:11 → var(--petri-font-size-xs, 11px) 共 12 处 5 文件（ChatArtifactCard×8 / LeftSshCreatePanel×2 / LeftPanel / CrashNoticeBanner / TerminalWindowPage）；TerminalWindowPage XTerm 例豁免留痕（fontSize 为数值 canvas API，CSS token 不适用）。
 - **DOM 预算起步（零依赖）**：结果库行（resultsLibraryItem）与会话行（convItem）content-visibility:auto + contain-intrinsic-size——视口外行跳过渲染；hover/选中态不受影响。消息列表（SimpleChat）不在本批（改动面属 UI-696 邻接，留待其 verified 后）。
 - **证据**：theme-token-contract 17/17；ResultsLibrary/LeftPanel/ChatArtifactCard/CrashNoticeBanner 回归全绿；css-modules 门 PASS；tsc 0。
 - **待补**：实机长列表滚动实测（CDP 节点数/滚动帧率）与观感确认，通过后转 verified。
+
+- **2026-12-17 UI-699-761-DATA-STATE-BACKLOG 实机补证**：dev 离屏 CDP 9223（无窗口栈 + 测试实例）demo 项目树展开真实会话（原 8 条 + 真实会话 API 临时创建 15 条 → 23 active / UI 19 行，取证后 15 条已 DELETE 恢复）——会话行 `content-visibility:auto` computed 19/19、rAF 滚动实测 120.1fps / 8 样本 / 最大帧 9.3ms / DOM 节点 1455、行无横向溢出，截图 `acceptance/ui-699-761-data-state-backlog-2026-12-17/ui-699-conv-long-list.webp`；结果库行 `resultsLibraryItem` 实机 0 行（组件 `ResultsLibrary` 自 UI-657 `b5a72c455` 迁出 CenterPanel 后无页面挂载、仅测试引用，cv 规则保留无渲染面）如实记录不伪造。
 
 - **实机机械腿（2026-11-24 补，BLOCK-517 W3）**：`ui698-a11y-live` 5/5 allPass（acceptance/block517-walk-batch/）——项目树 role=tree+aria-label「项目树」+ role=treeitem aria-expanded（7 节点）✓；导入面板 fieldset/legend「选择配置来源」+ radio×2 + label[for] 关联 ✓；**inert 双模态 live 腿如实 skip**（非 chat 投影层 scheduled 入口当前 UI 不存在——handleShowScheduled 仅声明未消费，产品范围注记；双模态行为由 nso-w3-a11y 契约 4/4 覆盖）。
 

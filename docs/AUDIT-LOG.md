@@ -1,11 +1,11 @@
+最后更新：2026-12-17（✅ **UI-699-761-DATA-STATE-BACKLOG-2026-12-17 收口（数据态补证）**：用户发令；UI-699 会话行长列表实机判据 pass（19 行 cv auto 19/19 + rAF 滚动实测 120.1fps + 截图；结果库行组件自 UI-657 无页面挂载如实记录）翻 verified；UI-761 打包态实机判据 pass（真实 updater 链路 + 本地 https feed 0.0.8 + 真实旧包历史 0.0.6，更新说明仅前 3 条 + 下载/回滚按钮在场）翻 verified；flow 2/2、HK-01 4/4、closeout 全绿，证据 `acceptance/ui-699-761-data-state-backlog-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+最后更新：2026-12-17（🔵 **UI-699-761-DATA-STATE-BACKLOG-2026-12-17 启动（active）**：用户发令「开始 UI-699-761-DATA-STATE-BACKLOG」——为 UI-699（会话/结果库长列表）与 UI-761（releaseNotes/回滚数据态）按 A1/B1 补实机证据；HK-01 红绿先行、离屏 CDP 9223、不伪造数据态。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **RULING-ABC-DECISION-2026-12-17 收口（A1+B1+C1 落地）**：用户原话「行」批准；12 条中 10 条按实机判据翻 verified，UI-699/761 数据态不可达保留；A1 错误文案单源修复（3 tests）；flow 13/13、closeout 31/31 全绿，证据 `acceptance/ruling-abc-decision-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（🔵 **RULING-ABC-DECISION-2026-12-17 启动（active）**：用户回「行」批准 UI-OBSERVATION-BATCH 一次性裁决 A1+B1+C1；12 条挂账按批准标准补实机判据，无证据不翻 verified。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **UI-OBSERVATION-BATCH-2026-12-17 收口（观感挂账集中预审）**：16 条离屏实机判据 17/17；UI-738/759/747/763 翻 verified（含 CSS 特异性根因修复），其余 12 条缺标准/特定实机态保留并出一次性裁决材料；证据 `acceptance/ui-observation-batch-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（🔵 **UI-OBSERVATION-BATCH-2026-12-17 启动（active）**：用户发令「开工这次搞定」——deferred 10 + 近期 in_progress 6 集中实机预审，按偏好预审闭环逐条判据；无偏好标准不代签，保留状态并出裁决材料。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **HOST-REFACTOR-F3-2026-12-17 收口（主仓超预算大文件清零）**：13 文件全拆至 ≤700 行（宿主/壳层 8 + 前端 5），尺寸例外 15→0；test:changed Node 1120 + 前端 322/1053、closeout 31/31 全绿；证据 `acceptance/host-refactor-f3-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（🔵 **HOST-REFACTOR-F3-2026-12-17 启动（active）**：用户发令「好的 搞完宿主的优化」——主仓剩余超预算大文件（宿主/壳层 8 + 前端 5）拆至 700 预算内，行为零变化。G0 永久 maintained · G1 进行中（六序按令推进）。）
-最后更新：2026-12-17（✅ **HOST-REFACTOR-F2-2026-12-17 收口（页面壳拆分完成）**：`project-workspace.tsx` 1071→619 行（8 hook + 3 展示组件，行为零变化）；新增 11 测试文件 45 tests；test:changed 52/325、build、closeout 31/31 全绿；尺寸例外移除（16→15）；证据 `acceptance/host-refactor-f2-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
-最后更新：2026-12-17（🔵 **HOST-REFACTOR-F2-2026-12-17 启动（active）**：用户发令「下一步：HOST-REFACTOR-F2（Jev 不可用，按候选首位兜底）」——project-workspace.tsx 1071 行页面壳继续拆 JSX/副作用簇，行为零变化。G0 永久 maintained · G1 进行中（六序按令推进）。）
 
 
 
@@ -78,6 +78,8 @@
 
 | 状态 | 日期 | 事项 | 处置边界 |
 | --- | --- | --- | --- | --- |
+
+| ✅ | 2026-12-17 | **UI-699-761-DATA-STATE-BACKLOG 已收口（数据态补证）**：用户发令——离屏 CDP 9223/9224 flow 2/2；UI-699 会话行长列表实机（19 行 cv auto 19/19 + rAF 滚动 120.1fps/8 样本/最大帧 9.3ms/DOM 节点 1455 + 无溢出）翻 verified（结果库行组件自 UI-657 无页面挂载，如实记录）；UI-761 打包态实机（真实 updater 链路 + 本地 https feed 0.0.8 + 真实旧包历史 0.0.6；更新说明仅前 3 条 + 下载 v0.0.8 + 回滚到 v0.0.6 按钮在场）翻 verified；HK-01 4/4；零新依赖。 | plan=docs/ui-699-761-data-state-backlog-plan-2026-12-17.md | UI-699-761-DATA-STATE-BACKLOG-2026-12-17 / COMPLETED |
 | ✅ | 2026-12-17 | **RULING-ABC-DECISION-2026-12-17 已收口（偏好裁决落地）**：用户原话「行」批准 A1+B1+C1；离屏 flow 13/13，10 条翻 verified，UI-699/761 数据态不可达保留；A1 错误文案归一单源 + 3 tests。 | plan=docs/ruling-abc-decision-plan-2026-12-17.md | RULING-ABC-DECISION-2026-12-17 / COMPLETED |
 | ✅ | 2026-12-17 | **UI-OBSERVATION-BATCH-2026-12-17 已收口（观感挂账集中预审）**：用户发令「开工这次搞定」——离屏 CDP 9223 flow 17/17 断言；4 条翻 verified、12 条保留并出一次性裁决材料，UI-738 根因已修。 | plan=docs/ui-observation-batch-plan-2026-12-17.md | UI-OBSERVATION-BATCH-2026-12-17 / COMPLETED |
 | ✅ | 2026-12-17 | **HOST-REFACTOR-F3-2026-12-17 已收口（主仓剩余超预算大文件拆分）**：用户发令「好的 搞完宿主的优化」——13 文件全拆至 ≤700 行；尺寸例外 15→0 清零；test:changed Node 1120 + 前端 322/1053、closeout 31/31 全绿，行为零变化。 | plan=docs/host-refactor-f3-plan-2026-12-17.md | HOST-REFACTOR-F3-2026-12-17 / COMPLETED |

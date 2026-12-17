@@ -22,3 +22,7 @@
 <!-- audit-log-compact.mjs 追加 @ 2026-12-17T12:57:58.764Z -->
 最后更新：2026-12-17（✅ **HOST-REFACTOR-BF-2026-12-17 收口（B–F 完成）**：B 去单体 / C 46 薄 shim 退场 / D helpers 收编+门禁 / E preload 生成 / F 工作台拆分；test:changed 全绿 + closeout 31/31；证据 `acceptance/host-refactor-bf-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（🔵 **HOST-REFACTOR-BF-2026-12-17 启动（active）**：用户发令「可以的 那你开整吧 按照计划逐个一次性推完」——B–F 逐项推进（去单体/shim 退场/helpers 去重/IPC 生成/前端工作台拆分）。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-17T13:19:58.338Z -->
+最后更新：2026-12-17（✅ **HOST-REFACTOR-F2-2026-12-17 收口（页面壳拆分完成）**：`project-workspace.tsx` 1071→619 行（8 hook + 3 展示组件，行为零变化）；新增 11 测试文件 45 tests；test:changed 52/325、build、closeout 31/31 全绿；尺寸例外移除（16→15）；证据 `acceptance/host-refactor-f2-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+最后更新：2026-12-17（🔵 **HOST-REFACTOR-F2-2026-12-17 启动（active）**：用户发令「下一步：HOST-REFACTOR-F2（Jev 不可用，按候选首位兜底）」——project-workspace.tsx 1071 行页面壳继续拆 JSX/副作用簇，行为零变化。G0 永久 maintained · G1 进行中（六序按令推进）。）

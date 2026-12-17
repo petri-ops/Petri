@@ -1,3 +1,5 @@
+最后更新：2026-12-17（✅ **UI-699-761-DATA-STATE-BACKLOG-2026-12-17 收口（当前状态）**：UI-699 会话行长列表实机 pass（19 行 cv auto + 滚动实测；结果库行组件无挂载面如实记录）、UI-761 打包态实机 pass（releaseNotes 前 3 条 + 回滚到 v0.0.6）两条翻 verified；证据 `acceptance/ui-699-761-data-state-backlog-2026-12-17/`；串行槽位空，下一步待 owner 发令。G0 永久 maintained · G1 进行中（六序按令推进）。）
+最后更新：2026-12-17（🔵 **UI-699-761-DATA-STATE-BACKLOG-2026-12-17 启动（active · 串行槽位）**：用户发令；UI-699/UI-761 数据态补证按 A1/B1 实机取证。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **RULING-ABC-DECISION-2026-12-17 收口（当前状态）**：用户回「行」批 A1+B1+C1，10 条观感挂账翻 verified，UI-699/761 数据态不可达保留；证据 `acceptance/ruling-abc-decision-2026-12-17/`；串行槽位空，下一步待 owner 发令。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **UI-OBSERVATION-BATCH-2026-12-17 收口（当前状态）**：16 条观感挂账离屏实机预审，4 条翻 verified、12 条保留并出一次性裁决材料；证据 `acceptance/ui-observation-batch-2026-12-17/`；串行槽位空，下一步待 owner 发令。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **HOST-REFACTOR-F3-2026-12-17 收口（当前状态）**：13 个超预算文件全拆至 ≤700 行（宿主/壳层 8 + 前端 5），尺寸例外 15→0 清零；test:changed/closeout 全绿；证据 `acceptance/host-refactor-f3-2026-12-17/`；串行槽位空，下一步待 owner 发令。G0 永久 maintained · G1 进行中（六序按令推进）。）

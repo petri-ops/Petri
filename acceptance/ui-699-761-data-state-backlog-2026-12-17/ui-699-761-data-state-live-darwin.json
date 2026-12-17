@@ -1,0 +1,19 @@
+{
+  "name": "ui-699-761-data-state",
+  "platform": "darwin",
+  "startedAt": "2026-12-17T13:17:30.195Z",
+  "finishedAt": "2026-12-17T13:17:35.299Z",
+  "assertions": [
+    {
+      "name": "UI-699_evidence_pass",
+      "pass": true,
+      "detail": "pass :: pass:会话行长列表在场（真实项目会话） | pass:会话行 content-visibility:auto 计算样式 | pass:长列表滚动实测（rAF 帧率 / DOM 节点数） | pass:会话行无横向溢出（B1 列宽克制） | pass:会话长列表截图"
+    },
+    {
+      "name": "UI-761_evidence_pass",
+      "pass": true,
+      "detail": "pass :: pass:关于分区与检查更新入口在场 | pass:更新说明仅前 3 条要点（文字少/默认收敛） | pass:可用更新版本按钮在场 | pass:已验证旧包回滚按钮在场 | pass:打包态边界（dist/mac-arm64/Petri.app 真实 updater 链路） | pass:关于页更新说明与回滚截图"
+    }
+  ],
+  "allPass": true
+}
