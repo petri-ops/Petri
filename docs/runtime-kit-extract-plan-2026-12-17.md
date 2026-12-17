@@ -27,6 +27,47 @@
   3. **壳装配绑定 Electron + Petri IPC**：`runtime-hotswap-wiring.js` 直接 `require('electron').app`、`src/ipc/hotswap`、`src/ipc/channels`，写 Petri 形状的 `runtime-state.json`。
   4. **校验策略绑定 Petri**：probe、健康检查、迁移 lint 面向 Petri server 与数据库。
 
+### 2.1 引擎组份与功能模块（11 模块 · 三层）
+
+| 模块 | 行数 | 功能职责 | 关键导出 | 复用分类 |
+| --- | --- | --- | --- | --- |
+| `runtime-slots.js` | 549 | 版本槽布局与清单校验：`slots/`、`deps/`、`staging/`、`snapshots/`、`quarantine/`、`current.json`；manifest schema v1 + 路径安全 + 逐文件 sha256；暂存安装、指针原子切换/回滚/隔离；`resolveActiveSlot` fail-closed | `runtimePaths` · `validateManifest` · `verifySlotFiles` · `stageSlot` · `markVerified` · `activateSlot` · `rollbackPointer` · `quarantineSlot` · `resolveActiveSlot` | 核心通用 |
+| `runtime-trust.js` | 201 | 信任链 v2：Ed25519 密钥与指纹、manifest/feed 签名与验证、公钥 pin（`runtime-trust.json`）、撤销表、fail-closed | `generateKeyPair` · `createTrustStore` · `signManifest` · `verifyManifestSignature` · `signFeed` · `verifyFeedSignature` · `revokeKey` | 核心通用 |
+| `runtime-slot-builder.js` | 365 | 槽构建器：源码树 → 标准槽（文件清单/排除/解引用/depsDigest）+ feed 包（`runtime.manifest.json` + `runtime.tar.gz` + `feed.json`） | `buildSlot` · `packageSlotFeed` | 核心（布局需可配置） |
+| `runtime-feed.js` | 140 | feed 校验/安装/自动回滚策略；接 `trustStore` 做 feed/manifest 双签校验 | `validateFeed` · `installFromFeed` · `evaluateRollbackPolicy` | 核心通用 |
+| `runtime-slot-controller.js` | 238 | 蓝绿切换状态机：`idle → probing → (snapshot) → draining → activating → active`，失败 `rolled_back / quarantined`；deps 注入 | `createSlotController` · `evaluateCompatibility` · `parseProbeOutput` | 编排（依赖注入） |
+| `runtime-dual-port.js` | 255 | 双端口零排队切换（备用端口拉起 → 健康 → 切指针/activePort → 旧端口按在途排空退役）+ 迁移 expand-only 门禁 + 空闲端口查找 | `createDualPortSwitcher` · `checkDualPortMigrations` · `findFreePort` | 编排（依赖注入） |
+| `runtime-self-evolve.js` | 260 | 自进化闭环编排：信号 → 隔离构建 → 迁移门禁 → probe → 隔离健康 → 灰度切换 → 观察窗/回滚 → evidence 落盘 | `createSelfEvolveOrchestrator` | 编排（依赖注入） |
+| `runtime-backend-bridge.js` | 281 | 真实后端桥：probe 子进程、槽进程 spawn/健康等待/排水/在途计数、双端口子进程管理 | `createProbeRunner` · `createBackendBridge` | 适配实现（当前绑定 Petri supervisor/端口/token → 抽库后改注入） |
+| `runtime-snapshot.js` | 64 | 切换前 SQLite 快照校验与恢复（在线 backup 产物） | `snapshotPathFor` · `verifySnapshotFile` · `restoreSnapshotFile` | 核心通用 |
+| `runtime-detach.js` | 59 | 壳更新 detach/attach 状态（`runtime-state.json` + `evaluateAttach` 版本矩阵） | `runtimeStatePath` · `writeRuntimeState` · `readRuntimeState` · `evaluateAttach` | 核心（状态形状需可配置） |
+| `runtime-hotswap-wiring.js` | 197 | Electron 壳装配：`app.getPath('userData')`、`backend-proc-manager`、`ipc/hotswap`、`channels`、默认 sourceRoot | `setupRuntimeHotswap` | **留宿主（Petri adapter）** |
+| `src/ipc/hotswap.js` | 70 | IPC 通道注册（`hotswap:status/switch/evolve-status/evolve-run` 等） | `setupHotSwapIpc` | **留宿主（Petri adapter）** |
+| `scripts/runtime-migration-lint.mjs` | — | 迁移契约 lint（expand-contract：破坏性操作须 `-- contract-phase:` 标记） | CLI / 模块 | 工具（随库） |
+
+**分层关系**
+
+```
+宿主装配（留宿主）：runtime-hotswap-wiring.js + src/ipc/hotswap.js
+        │ 注入 storeRoot / layout / runner / verification / hooks
+编排层（依赖注入）：self-evolve · dual-port · slot-controller · feed
+        │ 调用
+基础与执行层（纯 Node）：slots · trust · slot-builder · backend-bridge · snapshot · detach
+        │ 读写
+状态与产物：slots/<v> · deps/<digest> · current.json · runtime-state.json · evidence/
+```
+
+**模块协作主链路**
+
+1. **构建**：源码树 → `slot-builder.buildSlot` → `slots/<v>`（manifest + 逐文件 sha256 + `.verified`）；`packageSlotFeed` 产出 feed 包。
+2. **安装**：`feed.validateFeed` → `installFromFeed`（`trustStore` 双签校验）→ `stageSlot` + `markVerified`。
+3. **校验**：`slots.validateManifest` / `verifySlotFiles` → `probe`（`backend-bridge.createProbeRunner`）→ 隔离端口健康检查。
+4. **切换**：`dual-port.createDualPortSwitcher`（`checkDualPortMigrations` → 备用端口 spawn → 健康 → `activateSlot` 切指针 → 旧端口排空退役）或 `slot-controller`（idle 边界蓝绿）。
+5. **观察/回滚**：`self-evolve` 观察窗 → 失败时 `rollbackPointer` + `quarantineSlot` + `restoreSnapshotFile` → evidence 落盘。
+6. **壳重启**：`detach.writeRuntimeState` → `evaluateAttach` → attach 或重新 spawn。
+
+**复用性结论**：`slots`、`trust`、`feed`、`snapshot`、`self-evolve`、`slot-controller`、`dual-port` 已是依赖注入形态，可基本原样迁库；`slot-builder` 需把写死的 Petri 布局改成 layout 描述；`backend-bridge` 需把 supervisor/startRServer/port/token 改注入；`detach` 的状态形状参数化；`wiring` + `ipc/hotswap` 留宿主作为 adapter 示例。
+
 ## 3. 目标架构
 
 ### 3.1 独立仓（`../petri-runtime-kit`，本地私有，无远端）
