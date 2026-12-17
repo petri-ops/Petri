@@ -16,6 +16,7 @@ const { meshFormatForPath, textureFormatForPath } = require('./model3d/mesh-asse
 // BLOCK-498（P3-03 v2b 后端契约票）——特征库单源（D1 基元自动派生 + D2 引用解析）；
 // 内核哈希不作特征 id（探针定案），禁 OCCT 建模 API（D3，静态负测守护）。
 const model3dFeatures = require('./model3d/model3d-features');
+const { sha256 } = require('./runtime/sha256');
 
 const SCENE_VERSION = 'scene3d/v1';
 const UNITS = new Set(['mm']);
@@ -81,10 +82,6 @@ const LIMITS = Object.freeze({
   maxModifiers: 8,
   maxFeatures: 64,
 });
-
-function sha256(text) {
-  return crypto.createHash('sha256').update(Buffer.from(String(text), 'utf8')).digest('hex');
-}
 
 function clone(value) {
   return JSON.parse(JSON.stringify(value));

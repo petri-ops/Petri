@@ -10,15 +10,11 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const crypto = require('node:crypto');
 const scene3d = require('../scene3d');
+const { sha256 } = require('../runtime/sha256');
 
 const BOM_SCHEMA = 'model3d-bom/v1';
 const DEFAULT_DENSITY_KG_M3 = 1000;
-
-function sha256(text) {
-  return crypto.createHash('sha256').update(String(text)).digest('hex');
-}
 
 function densityFor(node, scene, fallback) {
   const nodeDensity = node && node.material ? node.material.densityKgM3 : undefined;

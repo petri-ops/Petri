@@ -26,7 +26,7 @@ const versions = require(path.join(ROOT, 'host/shared-backend/schema-versions.js
  */
 export const SCHEMA_REFERENCE_POINTS = [
   'host/server/mcp/registry/run-plugin-script.js',
-  'host/server/plugin-loader.js',
+  'host/server/plugin-loader/manifest.js',
   'host/server/helpers/tools-executor.js',
   'host/server/helpers/artifact-truth.js',
   'host/shared-backend/scientific-replay-package.js',

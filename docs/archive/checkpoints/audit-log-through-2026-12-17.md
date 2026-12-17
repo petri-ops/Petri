@@ -1,0 +1,8 @@
+# 审计广播台历史归档 · through 2026-12-17
+
+> 来源声明：本档由 scripts/audit-log-compact.mjs 自动剪切生成（BLOCK-170 自稳设计；
+> 活跃台只留「最后更新」链最近 8 条，本档=被淘汰链行原文追加，搬移不改写）。
+> 状态与完成语义以 canonical 文档（roadmap/plan/DOC-REGISTRY）为准，本档仅作广播历史追溯。
+
+最后更新：2026-12-17（✅ **RUNTIME-KIT-EXTRACT-2026-12-17 收口（K0–K5 完成 · 引擎抽为独立可复用库）**：用户发令「立项 你大致知道我的需求了 尽可能的实现复用性」→「按照计划一次性搞定并验收通过」——K1 宿主契约 ADR（`docs/runtime-kit-host-contract-adr-2026-12-17.md`：storeRoot/layout/runner/verification/hooks + 留宿主边界）；K2 独立仓 `../petri-runtime-kit`（`@petri/runtime-kit@0.1.0` commit `c02af07` tag `v0.1.0`：10 引擎模块 + defaults.js + index.js + migration-lint；`npm run check` = 54 tests + 边界 3 + minimal-host e2e 4 步 PASS）；K3 Petri 接入第一宿主（`host/packages/runtime-kit` 符号链接 + `runtime-kit-repo.pin.json` + `scripts/runtime-kit-pin-gate.mjs` `gate:runtime-kit` 并入 prebuild/closeout + `src/main/runtime-kit-loader.js` + 10 个 2 行 shim 引擎零副本 + wiring/ipc 留宿主 adapter + `electron-builder.yml` extraResources + `test/impact-map.json` 规则；Petri runtime 63/63 含 pin-gate 4/4）；K4 第二宿主复用样例（自定义 layout/env 键/端点/probe marker：构建→双端口切换→坏候选隔离回滚）；K5 closeout 31/31 PASS、证据 `acceptance/runtime-kit-extract-2026-12-17/`、docs:reconcile/docs:check PASS；未验证范围=打包态未重建重跑（已登记）；非范围=不抽壳业务/不跨技术栈/不发布/不改 protocol v1/不触碰 UI-763。G0 永久 maintained · G1 进行中（六序按令推进）。）
+最后更新：2026-12-17（🚧 **RUNTIME-KIT-EXTRACT-2026-12-17 立项（active · K0）**：用户发令「立项 你大致知道我的需求了 尽可能的实现复用性」——把 `src/main/runtime-*.js`（11 文件 2609 行）运行时热更新/自进化引擎抽成可复用独立库（本地独立仓 `../petri-runtime-kit`，无远端/不发布；Petri 为第一宿主）；K0 落档：plan=`docs/runtime-kit-extract-plan-2026-12-17.md`、DOC-REGISTRY active（truthDomain=runtime-kit-extract）、README 513v、roadmap/handoff 当前状态；阶段 K1 宿主契约 ADR → K2 抽库（去 electron/core-utils/ipc 耦合）→ K3 Petri 接入 + pin/门禁 → K4 第二宿主复用验证 → K5 收口；非范围=不抽壳业务/不跨技术栈/不发布/不改 protocol v1/不热换壳二进制；串行槽位占用中，待 owner 发令进入 K1。）

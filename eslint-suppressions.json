@@ -1,14 +1,4 @@
 {
-  "host/server/agent-runner.js": {
-    "no-unused-vars": {
-      "count": 2
-    }
-  },
-  "host/server/loop-orchestrator.js": {
-    "no-unused-vars": {
-      "count": 2
-    }
-  },
   "frontend/scripts/test-files.mjs": {
     "no-undef": {
       "count": 1
@@ -465,12 +455,6 @@
     }
   },
   "frontend/src/pages/project-workspace.tsx": {
-    "react-hooks/immutability": {
-      "count": 1
-    },
-    "react-hooks/refs": {
-      "count": 2
-    },
     "react-hooks/set-state-in-effect": {
       "count": 5
     }
@@ -531,6 +515,16 @@
   "frontend/src/pages/window/TerminalWindowPage.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "host/server/agent-runner.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "host/server/loop-orchestrator.js": {
+    "no-unused-vars": {
+      "count": 2
     }
   },
   "scripts/c53-design-baseline.mjs": {

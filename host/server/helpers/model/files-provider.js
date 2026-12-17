@@ -22,6 +22,7 @@
  */
 
 const path = require('path');
+const { defaultDeepseekKeyLookup } = require('./deepseek-key-lookup');
 
 const FILES_ENDPOINT = 'https://api.deepseek.com/files';
 const FILE_PURPOSES = Object.freeze(['text_recognition', 'rich_layout_recognition', 'user_data']);
@@ -55,16 +56,6 @@ const MIME_BY_EXT = new Map(Object.entries({
 }));
 
 /** 默认 key 查询：凭据族唯一来源（懒 require，避免轻量测试环境拖起 ai-settings）。 */
-function defaultDeepseekKeyLookup() {
-  try {
-     
-    const { getApiKey } = require('../ai-settings');
-    return getApiKey('deepseek') || '';
-  } catch {
-    return '';
-  }
-}
-
 /**
  * 上传文件拿 file_id（Files API）。
  * @param {{buffer:Buffer, filename:string, purpose:string, config?:{timeoutMs?:number}, fetchImpl?:Function, getApiKeyFn?:Function, maxUploadBytes?:number}} input

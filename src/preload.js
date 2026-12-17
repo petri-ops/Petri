@@ -1,3 +1,4 @@
+// GENERATED FILE — 真源 src/preload.template + src/ipc/channels.js；由 scripts/generate-preload.mjs 生成，请勿手改。
 /**
  * Electron Preload — 桌面版前端 ↔ 主进程 IPC 桥
  *

@@ -14,7 +14,7 @@
     "postinstall": "node scripts/install-core-deps.mjs",
     "dev": "node scripts/dev-electron.js",
     "dev:electron": "electron . --dev",
-    "prebuild": "node --check src/main.js && node --check src/preload.js && node --check src/plugin-manager.js && node --check host/server/plugin-loader.js && node scripts/kernel-repo-pin-gate.mjs && node scripts/runtime-kit-pin-gate.mjs",
+    "prebuild": "node --check src/main.js && node --check src/preload.js && node --check src/plugin-manager.js && node --check host/server/plugin-loader.js && node scripts/generate-preload.mjs --check && node scripts/kernel-repo-pin-gate.mjs && node scripts/runtime-kit-pin-gate.mjs",
     "test": "node scripts/test-affected.mjs --run",
     "test:changed": "node scripts/test-affected.mjs --run",
     "test:changed:list": "node scripts/test-affected.mjs --json",
@@ -106,7 +106,8 @@
     "check": "npm run closeout",
     "task:run": "node .agents/skills/petri-dev-infra/scripts/dev-task-runner.cjs run",
     "task:wait": "node .agents/skills/petri-dev-infra/scripts/dev-task-runner.cjs wait",
-    "task:status": "node .agents/skills/petri-dev-infra/scripts/dev-task-runner.cjs status"
+    "task:status": "node .agents/skills/petri-dev-infra/scripts/dev-task-runner.cjs status",
+    "generate:preload": "node scripts/generate-preload.mjs"
   },
   "dependencies": {
     "@fugood/whisper.node": "1.0.13",

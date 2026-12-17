@@ -1,0 +1,687 @@
+/**
+ * Electron Preload — 桌面版前端 ↔ 主进程 IPC 桥
+ *
+ * 通过 contextBridge 暴露安全的 API 给 webview 前端调用。
+ * 前端通过 window.petriDesktop 访问这些 API。
+ *
+ * 阶段 3（desktop-spa）：主窗口加载 Vite SPA，不再需要隐藏 Docusaurus
+ * navbar（SPA 没有 navbar）。body padding 由 DesktopToolbar 组件自己管理。
+ */
+
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+
+// BLOCK-520 P1（OB-002）IPC trace — 自包含字面量（sandbox preload 不能 require 本地
+// 模块）。对每次 invoke 生成 rid 并作为尾参 __petriRid 透传；主进程 _ipc-trace 全局
+// 包装器摘走该尾参后调用原 handler，故 handler 收到的参数形状零变化（向后兼容）。
+let _petriRidSeq = 0;
+function petriTraceRid() {
+  _petriRidSeq += 1;
+  return `rid-renderer-${Date.now().toString(36)}-${_petriRidSeq.toString(36)}`;
+}
+const _rawIpcInvoke = ipcRenderer.invoke.bind(ipcRenderer);
+ipcRenderer.invoke = function tracedInvoke(channel, ...args) {
+  // 只对「带对象入参」的调用附加 rid 尾参：无参/基本类型调用的 handler 入参
+  // 必须逐字节原样（window:* 控制面精确契约），它们由主进程包装器 newRid() 兜底。
+  const last = args[args.length - 1];
+  if (last && typeof last === 'object' && !Array.isArray(last)) {
+    return _rawIpcInvoke(channel, ...args, { __petriRid: petriTraceRid() });
+  }
+  return _rawIpcInvoke(channel, ...args);
+};
+
+// A-009: pull the petri-server port fallback from env-coordinator
+// instead of duplicating the per-port fallback defaults here. The
+// Electron main process sets R_SERVER_PORT on
+// process.env before preload.js runs, so the helper default
+// (3001) is only consulted in the rare standalone-render
+// fallback path.
+// A-009: getBackendPort() default was 3001 (r).
+// Electron main process's setupDesktopEnv() injects the resolved port
+// into process.env.R_SERVER_PORT *before* preload.js
+// runs (env-coordinator.js writes it in setupDesktopEnv). Reading from
+// process.env directly is therefore equivalent to calling the helper,
+// and avoids the cross-file require which is forbidden when
+// BrowserWindow is launched with sandbox: true (the require here
+// otherwise throws "module not found" and aborts the entire preload,
+// which silently strips window.petriDesktop and disables the custom
+// traffic-light buttons in the title bar).
+function _readPort(envName, defaultPort) {
+  const raw = process.env[envName];
+  if (raw == null || raw === '') return defaultPort;
+  const parsed = parseInt(raw, 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : defaultPort;
+}
+const _rPort = _readPort('R_SERVER_PORT', 3001);
+
+const AGENT_WORKBENCH_FLAG_CHANNEL = __IPC_CHANNEL__('petri','agentWorkbenchFlags')__;
+const AGENT_WORKBENCH_FLAGS = { extraRenderers: false };
+
+ipcRenderer.on(AGENT_WORKBENCH_FLAG_CHANNEL, (_event, payload) => {
+  if (!payload || typeof payload.extraRenderers !== 'boolean') return;
+  AGENT_WORKBENCH_FLAGS.extraRenderers = payload.extraRenderers;
+});
+
+contextBridge.exposeInMainWorld('petriAgentFlags', {
+  agentWorkbenchFlags: {
+    // contextBridge freezes getters on the renderer side and rebinds them
+    // to a frozen snapshot of the snapshot taken at first access — using a
+    // plain getter causes `window.petriAgentFlags.agentWorkbenchFlags.extraRenderers`
+    // to permanently read `false` even after the user flips the toggle in
+    // packaged Electron. Expose a synchronous method instead so each call
+    // returns the live value from the closure.
+    getExtraRenderers: () => AGENT_WORKBENCH_FLAGS.extraRenderers,
+    set: (value) => ipcRenderer.invoke(AGENT_WORKBENCH_FLAG_CHANNEL, value === true),
+    onChange: (callback) => {
+      if (typeof callback !== 'function') return () => {};
+      const listener = (_event, payload) => {
+        if (payload && typeof payload.extraRenderers === 'boolean') callback(payload.extraRenderers);
+      };
+      ipcRenderer.on(AGENT_WORKBENCH_FLAG_CHANNEL, listener);
+      return () => ipcRenderer.removeListener(AGENT_WORKBENCH_FLAG_CHANNEL, listener);
+    },
+  },
+});
+
+ipcRenderer.on(__IPC_CHANNEL__('app','softRefresh')__, () => {
+  try {
+    window.dispatchEvent(new CustomEvent('petri:soft-refresh'));
+  } catch {}
+});
+
+// ============================================================
+// 注入 process.env.PETRI_DESKTOP = '1' 到渲染进程
+// ============================================================
+// 前端代码通过 typeof process && process.env && process.env.PETRI_DESKTOP
+// 检测桌面版，但 contextIsolation:true + nodeIntegration:false 下
+// 渲染进程没有 process 对象。通过 contextBridge 暴露让其检测通过。
+contextBridge.exposeInMainWorld('process', {
+  env: {
+    PETRI_DESKTOP: '1',
+    NODE_ENV: 'production',
+  },
+});
+
+// BLOCK-61 品牌桥：主全局名 petri；petriDesktop 为兼容别名（同一 surface
+// 双暴露，desktopBridge 双读），过渡期后评估移除。
+const desktopBridgeSurface = {
+  // 平台标识
+  isDesktop: true,
+  platform: process.platform,
+  arch: process.arch,
+  // BLOCK-101 P0 — 启动 timeline 桥（纯观测）：渲染层四段 marks 汇总上报 +
+  // 主进程 marks 拉取（flow 用）。沙箱 preload 禁跨文件 require，通道按本文件
+  // 既有家法用字面量（与 src/ipc/channels.js startup 域保持一致）。
+  // preload 执行时刻改由主进程 did-start-loading 打点（timeOrigin 跨进程语义
+  // 不一致曾致负天文数字——渲染层自算不可靠）。
+  startup: {
+    report: (payload) => ipcRenderer.send(__IPC_CHANNEL__('startup','report')__, payload),
+    marks: () => ipcRenderer.invoke(__IPC_CHANNEL__('startup','marks')__),
+  },
+  // BLOCK-100 — 测试实例标记（主进程经 webPreferences.additionalArguments 注入
+  // --petri-test-instance=1）。严格 === true 判定：投影 shim 的 Proxy 属性访问
+  // 返回 callable proxy（truthy 但非 true），不会误亮测试徽标。
+  __testInstance: process.argv.includes('--petri-test-instance=1'),
+  // UI-421 — 测试实例管理模式快捷键透传（主进程 _window-create.js 注入实际生效
+  // 的组合键；默认 Ctrl+Alt+Shift+M，PETRI_TEST_MANAGE_SHORTCUT 可覆盖）。
+  __testManageShortcut:
+    (process.argv.find((a) => a.startsWith('--petri-test-manage-shortcut=')) || '').split('=')[1] || null,
+  backendConfig: Object.freeze({
+    rApiBase: `http://localhost:${_rPort}/api`,
+  }),
+
+  // 窗口控制（配合 frame:false 自定义标题栏）
+  window: {
+    minimize: () => ipcRenderer.send(__IPC_CHANNEL__('window','minimize')__),
+    maximize: () => ipcRenderer.send(__IPC_CHANNEL__('window','maximize')__),
+    close: () => ipcRenderer.send(__IPC_CHANNEL__('window','close')__),
+    isMaximized: () => {
+      try {
+        return Promise.resolve(ipcRenderer.invoke(__IPC_CHANNEL__('window','isMaximized')__)).then(
+          (value) => value === true,
+        );
+      } catch (error) {
+        return Promise.reject(error);
+      }
+    },
+    onMaximizeChanged: (callback) => {
+      if (typeof callback !== 'function') return () => {};
+      const listener = (_event, isMaximized) => callback(isMaximized === true);
+      ipcRenderer.on(__IPC_CHANNEL__('window','maximizeChanged')__, listener);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('window','maximizeChanged')__, listener);
+    },
+    // Mac fullscreen support
+    isFullScreen: () => {
+      try {
+        return Promise.resolve(ipcRenderer.invoke(__IPC_CHANNEL__('window','isFullScreen')__)).then(
+          (value) => value === true,
+        );
+      } catch (error) {
+        return Promise.reject(error);
+      }
+    },
+    toggleFullScreen: () => ipcRenderer.send(__IPC_CHANNEL__('window','toggleFullScreen')__),
+    onFullScreenChanged: (callback) => {
+      if (typeof callback !== 'function') return () => {};
+      const listener = (_event, isFullScreen) => callback(isFullScreen === true);
+      ipcRenderer.on(__IPC_CHANNEL__('window','fullscreenChanged')__, listener);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('window','fullscreenChanged')__, listener);
+    },
+    // BLOCK-100/UI-411 — 测试实例窗口管理（仅测试实例前端会调用）
+    setAlwaysOnTop: (flag) => ipcRenderer.invoke(__IPC_CHANNEL__('window','setAlwaysOnTop')__, flag),
+    setIgnoreMouseEvents: (flag) => ipcRenderer.invoke(__IPC_CHANNEL__('window','setIgnoreMouseEvents')__, flag),
+    onTestManageModeChanged: (callback) => {
+      const listener = (_event, manageMode) => callback(manageMode);
+      ipcRenderer.on(__IPC_CHANNEL__('window','testManageModeChanged')__, listener);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('window','testManageModeChanged')__, listener);
+    },
+    // UI-421 加映 — 一键解锁按钮：点击切换管理模式；锁定态徽标条 hover 窥视
+    // （点击穿透窗口里按钮要能被点到，hover 时主进程临时转交互，离开回锁）。
+    testManageToggle: () => ipcRenderer.send(__IPC_CHANNEL__('window','testManageToggle')__),
+    testManageHover: (active) => ipcRenderer.send(__IPC_CHANNEL__('window','testManageHover')__, active === true),
+
+    // 页面缩放（无边框窗口：菜单 Zoom 角色不可达，故显式暴露）。
+    // delta 为 zoomLevel 步长，可为小数（滚轮平滑缩放用），正数放大。
+    zoomBy: (delta) => ipcRenderer.send(__IPC_CHANNEL__('window','zoomBy')__, Number(delta) || 0),
+    zoomReset: () => ipcRenderer.send(__IPC_CHANNEL__('window','zoomReset')__),
+    getZoomLevel: () => {
+      try {
+        return Promise.resolve(ipcRenderer.invoke(__IPC_CHANNEL__('window','getZoom')__)).then((value) =>
+          typeof value === 'number' ? value : 0,
+        );
+      } catch (error) {
+        return Promise.reject(error);
+      }
+    },
+  },
+
+  // BLOCK-59 窗口系统 — 弹出窗 / 边缘轨道 / 指挥中心。
+  // × 永远是降格（minimizeToRail），销毁只有轨道显式 remove（plan §3 契约）。
+  windowManager: {
+    // UI-627 — query: 白名单键由主进程 sanitizePopOutQuery 过滤（跨窗初始状态走 URL）
+    popOut: (type, key, query) => ipcRenderer.invoke(__IPC_CHANNEL__('window','popOut')__, { type, key, query }),
+    returnToDock: (id) => ipcRenderer.invoke(__IPC_CHANNEL__('window','return')__, { id }),
+    minimizeToRail: (id) => ipcRenderer.invoke(__IPC_CHANNEL__('window','minimize')__, { id }),
+    restore: (id) => ipcRenderer.invoke(__IPC_CHANNEL__('window','restore')__, { id }),
+    remove: (id) => ipcRenderer.invoke(__IPC_CHANNEL__('window','remove')__, { id }),
+    snapshot: () => ipcRenderer.invoke(__IPC_CHANNEL__('window','snapshot')__),
+    /** 当前窗口的内容身份：主窗为 null，弹出窗为 'type:key'。 */
+    self: () => ipcRenderer.invoke(__IPC_CHANNEL__('window','self')__),
+    /** 轨道 hover 卡内容预览：降格瞬间快照（无快照返回 ok:false）。 */
+    thumbnail: (id) => ipcRenderer.invoke(__IPC_CHANNEL__('window','thumbnail')__, { id }),
+    /** 轨道容器窗专用：hover 条带/卡时切换点击穿透（仅轨道窗 sender 生效）。 */
+    setRailMouseIgnore: (ignore) => ipcRenderer.send(__IPC_CHANNEL__('window','railMouse')__, { ignore }),
+    onStateChanged: (callback) => {
+      if (typeof callback !== 'function') return () => {};
+      const listener = (_event, payload) => callback(payload);
+      ipcRenderer.on(__IPC_CHANNEL__('window','stateChanged')__, listener);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('window','stateChanged')__, listener);
+    },
+    /** UI-385 — 独立窗下钻通道：把载荷转发到主窗（右栏打开结果/智能体）。 */
+    openResultInMainWindow: (payload) => ipcRenderer.invoke(__IPC_CHANNEL__('window','openResultInMain')__, payload),
+    /** UI-385 — 主窗接收 relay（白名单类型 → DOM CustomEvent，与 lib/events 同名）。 */
+    onRelayToMain: (callback) => {
+      if (typeof callback !== 'function') return () => {};
+      const listener = (_event, payload) => callback(payload);
+      ipcRenderer.on(__IPC_CHANNEL__('window','relayToMain')__, listener);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('window','relayToMain')__, listener);
+    },
+  },
+
+  // 应用级控制 — 装完运行时后需整体重启（PETRI_R_HOME 在 main 启动时固化，
+  // 只重启 petri-server 不够，必须重新解析 runtime 路径）
+  app: {
+    relaunch: () => ipcRenderer.invoke(__IPC_CHANNEL__('app','relaunch')__),
+    // BLOCK-264（C-38）— 电脑使用画中画（转投主进程 computer-use-pip 通道）
+    openComputerUsePip: () => ipcRenderer.invoke(__IPC_CHANNEL__('computerUsePip','open')__),
+    closeComputerUsePip: () => ipcRenderer.invoke(__IPC_CHANNEL__('computerUsePip','close')__),
+    // BLOCK-223 — 桌面外壳（通知 / 托盘 / 退出摘要）
+    getActivitySummary: () => ipcRenderer.invoke(__IPC_CHANNEL__('app','getActivitySummary')__),
+    getShellStatus: () => ipcRenderer.invoke(__IPC_CHANNEL__('app','getShellStatus')__),
+    // 试用反馈⑫续：主进程剪贴板写（preload 自包含字面量、不 require 本地模块）
+    writeClipboard: (text) => ipcRenderer.invoke(__IPC_CHANNEL__('app','writeClipboard')__, text),
+    // item 83 打磨批：产物图片复制（路径签名，主进程按 fail-closed 校验后读图）。
+    copyImage: (payload) => ipcRenderer.invoke(__IPC_CHANNEL__('app','copyImage')__, payload || {}),
+    setShellPrefs: (prefs) => ipcRenderer.invoke(__IPC_CHANNEL__('app','setShellPrefs')__, prefs),
+    notify: (payload) => ipcRenderer.invoke(__IPC_CHANNEL__('app','notify')__, payload),
+    respondQuitDecision: (action) => ipcRenderer.invoke(__IPC_CHANNEL__('app','quitDecision')__, action),
+    onQuitRequested: (callback) => {
+      if (typeof callback !== 'function') return () => {};
+      const listener = (_event, payload) => callback(payload);
+      ipcRenderer.on(__IPC_CHANNEL__('app','quitRequested')__, listener);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('app','quitRequested')__, listener);
+    },
+    onNotificationClicked: (callback) => {
+      if (typeof callback !== 'function') return () => {};
+      const listener = (_event, payload) => callback(payload);
+      ipcRenderer.on(__IPC_CHANNEL__('app','notificationClicked')__, listener);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('app','notificationClicked')__, listener);
+    },
+    previewQuitSummary: () => ipcRenderer.invoke(__IPC_CHANNEL__('app','previewQuitSummary')__),
+    hideToTray: () => ipcRenderer.invoke(__IPC_CHANNEL__('app','hideToTray')__),
+    showMain: () => ipcRenderer.invoke(__IPC_CHANNEL__('app','showMain')__),
+  },
+
+  // AI 设置
+  aiSettings: {
+    get: () => ipcRenderer.invoke(__IPC_CHANNEL__('aiSettings','get')__),
+    save: (settings) => ipcRenderer.invoke(__IPC_CHANNEL__('aiSettings','save')__, settings),
+    getCredential: (credentialId) => ipcRenderer.invoke(__IPC_CHANNEL__('aiSettings','getCredential')__, credentialId),
+    test: (providerOrProfile, apiKey) => ipcRenderer.invoke(__IPC_CHANNEL__('aiSettings','test')__, providerOrProfile, apiKey),
+    listModels: (providerOrProfile, apiKey) => ipcRenderer.invoke(__IPC_CHANNEL__('aiSettings','listModels')__, providerOrProfile, apiKey),
+  },
+
+  // Harness 能力预备 — Stage 3 M1：只读，展示已自备的运行时/包 bundle
+  harnessCapabilities: {
+    list: () => ipcRenderer.invoke(__IPC_CHANNEL__('harnessCapabilities','list')__),
+  },
+
+  // 插件管理（BLOCK-158 商店面退役：仅存目录读面；安装/卸载/更新 = 领域包通道 pack:*）
+  plugins: {
+    listInstalled: () => ipcRenderer.invoke(__IPC_CHANNEL__('plugin','listInstalled')__),
+    listRemote: () => ipcRenderer.invoke(__IPC_CHANNEL__('plugin','listRemote')__),
+  },
+
+  // BLOCK-84：领域包一键装/卸桥（记录制；装/卸后需重启生效）
+  // BLOCK-86 P1：卸载走契约推导编排——uninstallPlan 给确认弹层供数据（运行时
+  // 回收体积/共享保留/包源），uninstall 的 options 三档显式勾选（缺省全保留）；
+  // onInstallProgress 订阅运行时下载进度（main → pack:install-progress）。
+  packs: {
+    listInstalled: () => ipcRenderer.invoke(__IPC_CHANNEL__('pack','listInstalled')__),
+    listAvailable: () => ipcRenderer.invoke(__IPC_CHANNEL__('pack','listAvailable')__),
+    installFromDialog: () => ipcRenderer.invoke(__IPC_CHANNEL__('pack','installFromDialog')__),
+    installPath: (packRoot) => ipcRenderer.invoke(__IPC_CHANNEL__('pack','installPath')__, packRoot),
+    uninstallPlan: (packId) => ipcRenderer.invoke(__IPC_CHANNEL__('pack','uninstallPlan')__, packId),
+    // BLOCK-158 — 运行时补装（包卡片「必需 · 缺失」补装；进度走 onInstallProgress 事件）
+    installRuntime: (pluginId) => ipcRenderer.invoke(__IPC_CHANNEL__('pack','installRuntime')__, pluginId),
+    uninstall: (packId, options) => ipcRenderer.invoke(__IPC_CHANNEL__('pack','uninstall')__, packId, options),
+    // BLOCK-157 加映（UI-481）— 整包启停（停用即不接线/启用免重装；重启后生效）
+    setEnabled: (packId, enabled) => ipcRenderer.invoke(__IPC_CHANNEL__('pack','setEnabled')__, packId, enabled),
+    onInstallProgress: (callback) => {
+      const listener = (_event, payload) => callback(payload);
+      ipcRenderer.on(__IPC_CHANNEL__('pack','installProgress')__, listener);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('pack','installProgress')__, listener);
+    },
+  },
+
+  // QODER-L5 — utility-process host（默认不装载；start 须白名单准入）。
+  utilityHost: {
+    start: (packId) => ipcRenderer.invoke(__IPC_CHANNEL__('utilityHost','start')__, packId),
+    stop: (packId) => ipcRenderer.invoke(__IPC_CHANNEL__('utilityHost','stop')__, packId),
+    status: () => ipcRenderer.invoke(__IPC_CHANNEL__('utilityHost','status')__),
+  },
+
+  // BLOCK-242 — petri-install:// 深链安装：预览只读 / 确认安装 / main→renderer 推送
+  installDeepLink: {
+    preview: (url) => ipcRenderer.invoke(__IPC_CHANNEL__('installDeepLink','preview')__, url),
+    confirm: (payload) => ipcRenderer.invoke(__IPC_CHANNEL__('installDeepLink','confirm')__, payload),
+    pending: () => ipcRenderer.invoke(__IPC_CHANNEL__('installDeepLink','pending')__),
+    onDeepLink: (callback) => {
+      if (typeof callback !== 'function') return () => {};
+      const listener = (_event, payload) => callback(payload);
+      ipcRenderer.on(__IPC_CHANNEL__('installDeepLink','deepLink')__, listener);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('installDeepLink','deepLink')__, listener);
+    },
+  },
+
+  // M2-9：content-plugin 文档桥（docs.tsx 运行时拉取已装教程插件）
+  contentPlugins: {
+    list: () => ipcRenderer.invoke(__IPC_CHANNEL__('contentPlugin','list')__),
+    listDocs: (pluginId) => ipcRenderer.invoke(__IPC_CHANNEL__('contentPlugin','listDocs')__, pluginId),
+    read: (pluginId, relativePath) =>
+      ipcRenderer.invoke(__IPC_CHANNEL__('contentPlugin','read')__, pluginId, relativePath),
+  },
+
+  // Runtime 状态（R/Python 基础运行时是否已安装）
+  runtime: {
+    status: () => ipcRenderer.invoke(__IPC_CHANNEL__('runtime','status')__),
+  },
+
+  // M1-1：后端就绪感知（聚合 runtime + health + 子进程存活）
+  backend: {
+    status: () => ipcRenderer.invoke(__IPC_CHANNEL__('backend','status')__),
+  },
+
+  // BLOCK-51 P3: py / plumber 按需启停通道已随 py-server（BLOCK-30 P1）
+  // 与 plumber 空壳（BLOCK-51 P3）摘除。
+
+  // 文件系统（有限暴露）
+  files: {
+    saveDialog: (defaultName) => ipcRenderer.invoke(__IPC_CHANNEL__('file','saveDialog')__, defaultName),
+    openDialog: (filters) => ipcRenderer.invoke(__IPC_CHANNEL__('file','openDialog')__, filters),
+    openDirectoryDialog: () => ipcRenderer.invoke(__IPC_CHANNEL__('file','openDialog')__, { openDirectory: true }),
+    validateDirectory: (targetPath) => ipcRenderer.invoke(__IPC_CHANNEL__('file','validateDirectory')__, targetPath),
+    listDirectory: (dirPath) => ipcRenderer.invoke(__IPC_CHANNEL__('file','listDirectory')__, dirPath),
+    openPath: (targetPath) => ipcRenderer.invoke(__IPC_CHANNEL__('file','openPath')__, targetPath),
+    openWorkspaceFile: (workspacePath, relativePath) =>
+      ipcRenderer.invoke(__IPC_CHANNEL__('file','openWorkspaceFile')__, workspacePath, relativePath),
+    // BLOCK-216 Q5 — 文件预览动作：在系统文件管理器中显示（同一 workspace 边界）
+    showInFolder: (workspacePath, relativePath) =>
+      ipcRenderer.invoke(__IPC_CHANNEL__('file','showInFolder')__, workspacePath, relativePath),
+    // UI-400-2 — 导出/下载：主进程保存对话框 + 受限本机来源流式写盘
+    downloadFromUrl: (url, name) =>
+      ipcRenderer.invoke(__IPC_CHANNEL__('file','downloadFromUrl')__, { url, name }),
+    // UI-453 加映二 — OS 拖出导出：dragstart 时请主进程接管为真文件拖拽
+    // （webContents.startDrag；本地直接拖源文件=复制语义，ssh 先拉临时文件）
+    startFileDrag: (payload) =>
+      ipcRenderer.invoke(__IPC_CHANNEL__('file','startFileDrag')__, payload),
+    // UI-444 加映 — 文本另存为：原生保存对话框（用户确认位置）+ 主进程写所选路径
+    saveTextFile: (defaultName, content) =>
+      ipcRenderer.invoke(__IPC_CHANNEL__('file','saveTextFile')__, { defaultName, content }),
+    // BLOCK-53 P1 — 拖拽目录直达创建：把拖入窗口的 File 对象解析为磁盘绝对路径。
+    // webUtils.getPathForFile 是 Electron 官方通道（File.path 自 32 起移除）；沙箱
+    // 环境或非文件拖入时兜底 file.path（Electron 30 仍可用），都拿不到返回 null。
+    pathForFile: (file) => {
+      try {
+        const p = webUtils.getPathForFile(file);
+        if (p) return p;
+      } catch { /* fall through */ }
+      return (file && typeof file.path === 'string' && file.path) || null;
+    },
+  },
+
+  // BLOCK-19 — workspace 文件写（仅限当前项目的 workspaceDir 边界内文本覆盖）
+  workspace: {
+    writeTextFile: (workspacePath, relativePath, content) =>
+      ipcRenderer.invoke(__IPC_CHANNEL__('workspace','writeTextFile')__, workspacePath, relativePath, content),
+  },
+
+  // 诊断日志导出
+  diagnostic: {
+    export: (targetPath) => ipcRenderer.invoke(__IPC_CHANNEL__('diagnostic','export')__, targetPath),
+    crashStatus: () => ipcRenderer.invoke(__IPC_CHANNEL__('diagnostic','crashStatus')__),
+    crashDumpSummary: (name) => ipcRenderer.invoke(__IPC_CHANNEL__('diagnostic','crashDumpSummary')__, name),
+    crashOpenDumps: () => ipcRenderer.invoke(__IPC_CHANNEL__('diagnostic','crashOpenDumps')__),
+    crashSimulate: (payload) => ipcRenderer.invoke(__IPC_CHANNEL__('diagnostic','crashSimulate')__, payload),
+  },
+
+  // M2-3：可选错误遥测（默认关闭，用户主动开启后才会上报）
+  telemetry: {
+    report: (payload) => ipcRenderer.invoke(__IPC_CHANNEL__('telemetry','report')__, payload),
+  },
+
+  // 数据目录管理（卸载数据保留）
+  data: {
+    info: () => ipcRenderer.invoke(__IPC_CHANNEL__('data','info')__),
+    openDir: () => ipcRenderer.invoke(__IPC_CHANNEL__('data','openDir')__),
+    lessonEvidence: () => ipcRenderer.invoke(__IPC_CHANNEL__('data','lessonEvidence')__),
+  },
+
+  // 右侧工具栏。BLOCK-54 P2 多 Tab：session 形通道全量 additive——
+  // 可选 sessionId 形参（不传 = 旧单会话 default tab，主进程归一兼容）；
+  // terminal:data / terminal:exit 事件 payload 为 { sessionId, ... }（渲染端按 tab 路由）。
+  terminal: {
+    snapshot: () => ipcRenderer.invoke(__IPC_CHANNEL__('terminal','snapshot')__),
+    openLogDir: () => ipcRenderer.invoke(__IPC_CHANNEL__('terminal','openLogDir')__),
+    openShell: (targetPath) => ipcRenderer.invoke(__IPC_CHANNEL__('terminal','openShell')__, targetPath),
+    startSession: (targetPath, sessionId, ssh) =>
+      ipcRenderer.invoke(
+        __IPC_CHANNEL__('terminal','sessionStart')__,
+        ssh
+          ? { sessionId, targetPath, ssh }
+          : sessionId
+            ? { sessionId, targetPath }
+            : targetPath
+      ),
+    writeSession: (input, sessionId) =>
+      ipcRenderer.invoke(
+        __IPC_CHANNEL__('terminal','sessionWrite')__,
+        sessionId ? { sessionId, text: input } : input
+      ),
+    resizeSession: (cols, rows, sessionId) =>
+      ipcRenderer.invoke(
+        __IPC_CHANNEL__('terminal','sessionResize')__,
+        sessionId ? { cols, rows, sessionId } : { cols, rows }
+      ),
+    stopSession: (sessionId) => ipcRenderer.invoke(__IPC_CHANNEL__('terminal','sessionStop')__, sessionId),
+    listSessions: () => ipcRenderer.invoke(__IPC_CHANNEL__('terminal','sessionList')__),
+    onData: (callback) => {
+      const handler = (_event, payload) => callback(payload);
+      ipcRenderer.on(__IPC_CHANNEL__('terminal','data')__, handler);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('terminal','data')__, handler);
+    },
+    onExit: (callback) => {
+      const handler = (_event, payload) => callback(payload);
+      ipcRenderer.on(__IPC_CHANNEL__('terminal','exit')__, handler);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('terminal','exit')__, handler);
+    },
+  },
+
+  // BLOCK-4: 对齐 frontend/src/lib/electron.d.ts L114-218（PHASE 1 落地后 d.ts
+  // 扩展为 ADDITIVE +2 字段 cancel + onProgress，C3 修正原注释 L114-169 偏差）
+  // 主进程 SkillsSDK 单例负责真正调用 host/shared-backend/skills-sdk.js；
+  // progress 通过 ipcRenderer.on(__IPC_CHANNEL__('skills','progress')__) 推送（替代 useSkillStore 旧 2s 轮询）
+  skills: {
+    discover: () => ipcRenderer.invoke(__IPC_CHANNEL__('skills','discover')__),
+    execute: (skillId, params) =>
+      ipcRenderer.invoke(__IPC_CHANNEL__('skills','execute')__, String(skillId ?? ''), params && typeof params === 'object' ? params : {}),
+    getExecution: (executionId) =>
+      ipcRenderer.invoke(__IPC_CHANNEL__('skills','getExecution')__, String(executionId ?? '')),
+    cancel: (executionId) =>
+      ipcRenderer.invoke(__IPC_CHANNEL__('skills','cancel')__, String(executionId ?? '')),
+    // BLOCK-156 D7 — 第三方技能本地目录导入（对话框一条龙；canceled=用户取消非错误）
+    // BLOCK-177 — 技能治理（停用/卸载/安装信息/重装；动作落 skill-prefs 审计）
+    setDisabled: (skillId, disabled, reason) => ipcRenderer.invoke(__IPC_CHANNEL__('skills','setDisabled')__, { skillId, disabled, reason }),
+    uninstall: (skillId) => ipcRenderer.invoke(__IPC_CHANNEL__('skills','uninstall')__, { skillId }),
+    getInstallInfo: (skillId) => ipcRenderer.invoke(__IPC_CHANNEL__('skills','getInstallInfo')__, { skillId }),
+    reinstall: (skillId) => ipcRenderer.invoke(__IPC_CHANNEL__('skills','reinstall')__, { skillId }),
+    importDirectory: () => ipcRenderer.invoke(__IPC_CHANNEL__('skills','importDirectory')__),
+    importPath: (dir) => ipcRenderer.invoke(__IPC_CHANNEL__('skills','importPath')__, String(dir ?? '')),
+    // BLOCK-160 W2 P5（DIST-2）— MCP 配置文件导入（对话框/直路径）
+    mcpConfigImportDialog: () => ipcRenderer.invoke(__IPC_CHANNEL__('mcpConfig','importDialog')__),
+    mcpConfigImportPath: (filePath) => ipcRenderer.invoke(__IPC_CHANNEL__('mcpConfig','importPath')__, String(filePath ?? '')),
+    onProgress: (callback) => {
+      if (typeof callback !== 'function') return () => {};
+      // BLOCK-4 B5: callback 抛错 try/catch 隔离，避免污染后续 progress 事件链
+      const handler = (_event, payload) => {
+        try {
+          callback(payload);
+        } catch (e) {
+          if (typeof console !== 'undefined' && console.error) {
+            console.error('[preload] skills:progress callback error:', e && e.message);
+          }
+        }
+      };
+      ipcRenderer.on(__IPC_CHANNEL__('skills','progress')__, handler);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('skills','progress')__, handler);
+    },
+  },
+
+  // PHASE 1: Branch Tab UI — branch namespace 1:1 镜像 electron.d.ts L319-350
+  //（不暴露 branch-handlers.js 里的 project/message 通道；d.ts 契约仅含以下 6 个）
+  branch: {
+    create: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('branch','create')__, params),
+    list: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('branch','list')__, params),
+    switch: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('branch','switch')__, params),
+    delete: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('branch','delete')__, params),
+    rename: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('branch','rename')__, params),
+    getActive: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('branch','active')__, params),
+  },
+
+  // macOS 小团队更新（OSS 清单 + DMG）
+  updater: {
+    check: () => ipcRenderer.invoke(__IPC_CHANNEL__('updater','check')__),
+    download: () => ipcRenderer.invoke(__IPC_CHANNEL__('updater','download')__),
+    install: () => ipcRenderer.invoke(__IPC_CHANNEL__('updater','install')__),
+    rollback: () => ipcRenderer.invoke(__IPC_CHANNEL__('updater','rollback')__),
+    // 事件监听（前端订阅更新通知）
+    onUpdateAvailable: (cb) => {
+      const handler = (_e, info) => cb(info);
+      ipcRenderer.on(__IPC_CHANNEL__('updater','updateAvailable')__, handler);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('updater','updateAvailable')__, handler);
+    },
+    onUpdateNotAvailable: (cb) => {
+      const handler = () => cb();
+      ipcRenderer.on(__IPC_CHANNEL__('updater','updateNotAvailable')__, handler);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('updater','updateNotAvailable')__, handler);
+    },
+    onDownloadProgress: (cb) => {
+      const handler = (_e, progress) => cb(progress);
+      ipcRenderer.on(__IPC_CHANNEL__('updater','downloadProgress')__, handler);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('updater','downloadProgress')__, handler);
+    },
+    onUpdateDownloaded: (cb) => {
+      const handler = () => cb();
+      ipcRenderer.on(__IPC_CHANNEL__('updater','updateDownloaded')__, handler);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('updater','updateDownloaded')__, handler);
+    },
+    onError: (cb) => {
+      const handler = (_e, msg) => cb(msg);
+      ipcRenderer.on(__IPC_CHANNEL__('updater','error')__, handler);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('updater','error')__, handler);
+    },
+  },
+
+  // RUNTIME-HOTSWAP P3 — 核心层热切换（状态 / 切换 / 回滚 / 进度事件）
+  hotswap: {
+    status: () => ipcRenderer.invoke(__IPC_CHANNEL__('hotswap','status')__),
+    switch: (version, options) => ipcRenderer.invoke(__IPC_CHANNEL__('hotswap','switch')__, version, options || {}),
+    rollback: (options) => ipcRenderer.invoke(__IPC_CHANNEL__('hotswap','rollback')__, options || {}),
+    evolveStatus: () => ipcRenderer.invoke(__IPC_CHANNEL__('hotswap','evolveStatus')__),
+    evolveRun: (candidate) => ipcRenderer.invoke(__IPC_CHANNEL__('hotswap','evolveRun')__, candidate || {}),
+    onEvent: (cb) => {
+      const handler = (_e, evt) => cb(evt);
+      ipcRenderer.on(__IPC_CHANNEL__('hotswap','event')__, handler);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('hotswap','event')__, handler);
+    },
+  },
+
+  // BLOCK-67 加映（UI-326）— IP+密码 引导连接（密码只在主进程内存中用于一次性装公钥，绝不存储）
+  ssh: {
+    registerHost: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('ssh','registerHost')__, params || {}),
+  },
+
+  // BLOCK-16 — Working Tree Review Mode
+  // BLOCK-20 — Code Review Panel: add listModified / fileHeadContent / splitSideDiff / revertFile / applyInverseHunk
+  // BLOCK-20 — per-hunk reject via applyInverseHunk: 前端组装正向 unified diff patch,
+  // 主进程内部 invert + apply 回退 working tree；reject 清单写入与 BLOCK-16 schema 对齐。
+  workingTreeReview: {
+    // BLOCK-32 — 全方法 params 可携带 projectId（项目级审阅隔离，additive）
+    status: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','workingTreeStatus')__, params || {}),
+    diff: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','workingTreeDiff')__, params || {}),
+    fileContent: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','workingTreeFileContent')__, params || {}),
+    applyHunk: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','hunkApply')__, params || {}),
+    rejectHunkByInverseHunk: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','hunkRejectInverse')__, params || {}),
+    revert: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','workingTreeRevert')__, params || {}),
+    onTaskDone: (cb) => {
+      const handler = (_e, info) => cb(info);
+      ipcRenderer.on(__IPC_CHANNEL__('agent','taskDone')__, handler);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('agent','taskDone')__, handler);
+    },
+    // BLOCK-20 — 新增 5 方法
+    listModified: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','listModified')__, params || {}),
+    fileHeadContent: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','fileHeadContent')__, params || {}),
+    splitSideDiff: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','splitSideDiff')__, params || {}),
+    revertFile: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','revertFile')__, params || {}),
+    applyInverseHunk: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','applyInverseHunk')__, params || {}),
+    // UI-449（C-16）— 审阅徽章 ±行数权威源
+    workingTreeShortstat: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','shortstat')__, params || {}),
+    // BLOCK-20 — Commit Review
+    commitReview: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','commitReview')__, params || {}),
+    // BLOCK-29 — 提交历史（审阅面板「历史」分区，只读）
+    commitLog: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','commitLog')__, params || {}),
+    commitDiff: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','commitDiff')__, params || {}),
+    commitFileContent: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','commitFileContent')__, params || {}),
+    // BLOCK-29.5 — 本地分支列表（历史分区选择器，只读）
+    branchList: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','branchList')__, params || {}),
+    // BLOCK-29.5 — 逐行归属（文件视图第四态，只读）
+    blame: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','blame')__, params || {}),
+    // BLOCK-29.5 — stash/标签列表（只读）
+    stashList: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','stashList')__, params || {}),
+    tagList: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','tagList')__, params || {}),
+    // BLOCK-29.2 — git 工具二期（前端确认后调用）
+    discardFile: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','discardFile')__, params || {}),
+    undoLastCommit: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','undoLastCommit')__, params || {}),
+    // BLOCK-41 — git 写操作三期（暂存两栏 / 分支切换 / push-pull）
+    stagePaths: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','stagePaths')__, params || {}),
+    unstagePaths: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','unstagePaths')__, params || {}),
+    commitIndex: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','commitIndex')__, params || {}),
+    checkoutBranch: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','checkoutBranch')__, params || {}),
+    // BLOCK-176 CP-17 — 工作树 checkpoint 安全网（创建/回滚）
+    checkpointCreate: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','checkpointCreate')__, params || {}),
+    checkpointRollback: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','checkpointRollback')__, params || {}),
+    remoteList: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','remoteList')__, params || {}),
+    remoteStatus: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','remoteStatus')__, params || {}),
+    push: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','push')__, params || {}),
+    pull: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','pull')__, params || {}),
+    // BLOCK-53 P2 — 非 git 工作区一次性引导：git init + 初始提交（幂等，已 init 时 alreadyGit）
+    initRepository: (params) => ipcRenderer.invoke(__IPC_CHANNEL__('git','initRepository')__, params || {}),
+  },
+  genUi: {
+    // BLOCK-166 — Gen UI 卡片准备：主进程做 workspace 归属/scope 包含/1MB 校验后
+    // 返回独立 origin 沙箱页 URL（petri-genui://gen-<id>/index.html）或结构化错误。
+    prepare: (payload) => ipcRenderer.invoke(__IPC_CHANNEL__('genUi','prepare')__, payload || {}),
+    // BLOCK-445 — MCP App 页面：{ serverId, uri, title? } → 沙箱页 URL
+    prepareMcpApp: (payload) => ipcRenderer.invoke(__IPC_CHANNEL__('genUi','prepareMcpApp')__, payload || {}),
+    callMcpAppTool: (payload) => ipcRenderer.invoke(__IPC_CHANNEL__('genUi','callMcpAppTool')__, payload || {}),
+    // BLOCK-166 P1 — guest 桥 RPC 中继（GenUiCard 把沙箱页 postMessage 转成这两路）：
+    // set-state = widgetState 内存落主进程（≤16KiB）；open-external = 绝对 http(s) 白名单。
+    setState: (payload) => ipcRenderer.invoke(__IPC_CHANNEL__('genUi','setState')__, payload || {}),
+    openExternal: (payload) => ipcRenderer.invoke(__IPC_CHANNEL__('genUi','openExternal')__, payload || {}),
+    // BLOCK-166 P2 — 复制图片：渲染层提交卡片可视区域，主进程校验后 capturePage→剪贴板。
+    copyImage: (payload) => ipcRenderer.invoke(__IPC_CHANNEL__('genUi','copyImage')__, payload || {}),
+    // BLOCK-174 CP-13b — fragment 导出（读会话原文交渲染层另存）。
+    exportFragment: (payload) => ipcRenderer.invoke(__IPC_CHANNEL__('genUi','export')__, payload || {}),
+    // BLOCK-174 CP-11 — artifact/job 数据面只读绑定（guest getData 中继落点）。
+    getData: (payload) => ipcRenderer.invoke(__IPC_CHANNEL__('genUi','getData')__, payload || {}),
+    // BLOCK-166-NAV-GUARD — 沙箱帧劫持侦测推送（main→renderer，不可 invoke）：
+    // 主进程侦测到 petri-genui 帧外导航即推 { frameUrl, targetUrl, at }，
+    // GenUiCard 按帧 URL 精确匹配即时重置（心跳宽限 9s → 亚秒）。
+    onSandboxHijacked: (callback) => {
+      if (typeof callback !== 'function') return () => {};
+      const listener = (_event, payload) => callback(payload);
+      ipcRenderer.on(__IPC_CHANNEL__('genUi','sandboxHijacked')__, listener);
+      return () => ipcRenderer.removeListener(__IPC_CHANNEL__('genUi','sandboxHijacked')__, listener);
+    },
+  },
+};
+
+contextBridge.exposeInMainWorld('petri', desktopBridgeSurface);
+// 兼容别名：历史全局名（desktopBridge 读新优先、旧名兜底）
+contextBridge.exposeInMainWorld('petriDesktop', desktopBridgeSurface);
+
+// ── Ctrl/Cmd + 滚轮 → 页面缩放 ────────────────────────────────
+// 无边框窗口没有菜单栏，Electron 的 zoomIn/zoomOut 菜单角色快捷键不可达，
+// 所以在 preload 里挂全局 wheel 监听：对任何加载本脚本的窗口都生效（含
+// BLOCK-59 弹出窗），且不依赖 React 路由。经 window:zoom-by 驱动主进程缩放。
+// 用 requestAnimationFrame 合并同一帧内的滚轮增量，避免高频事件打爆 IPC。
+(function setupCtrlWheelZoom() {
+  const ZOOM_PER_100PX = 0.5; // 每 100px 滚轮增量对应的 zoomLevel 步进
+  const MAX_STEP = 1;         // 单帧最大步进，防止触控板甩动导致跳变
+
+  if (typeof window === 'undefined' || typeof window.addEventListener !== 'function') {
+    return;
+  }
+
+  let pendingDelta = 0;
+  let scheduled = false;
+
+  const flush = () => {
+    scheduled = false;
+    const deltaY = pendingDelta;
+    pendingDelta = 0;
+    if (!deltaY) return;
+    const raw = (-deltaY / 100) * ZOOM_PER_100PX;
+    const step = Math.max(-MAX_STEP, Math.min(MAX_STEP, raw));
+    if (step) ipcRenderer.send(__IPC_CHANNEL__('window','zoomBy')__, step);
+  };
+
+  window.addEventListener(
+    'wheel',
+    (event) => {
+      // 仅 Ctrl/Cmd 按住时缩放；macOS 触控板双指捏合同样会带 ctrlKey。
+      if (!event.ctrlKey && !event.metaKey) return;
+      // 阻止 Chromium 自身的缩放，避免与我们的步进叠加造成双倍缩放。
+      event.preventDefault();
+      pendingDelta += typeof event.deltaY === 'number' ? event.deltaY : 0;
+      if (scheduled) return;
+      scheduled = true;
+      const raf =
+        typeof window.requestAnimationFrame === 'function'
+          ? window.requestAnimationFrame.bind(window)
+          : (fn) => setTimeout(fn, 16);
+      raf(flush);
+    },
+    // passive:false 才能 preventDefault
+    { passive: false },
+  );
+})();

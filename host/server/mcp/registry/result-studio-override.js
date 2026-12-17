@@ -39,7 +39,7 @@ function resolveResultStudioScriptOverride({ override, plugin, projectId, dbModu
     process.execPath,
     [
       '-e',
-      "try{console.log(require('fs').realpathSync(process.argv[1]))}catch(e){process.exit(1)}",
+      "try{process.stdout.write(require('fs').realpathSync(process.argv[1])+'\\n')}catch(e){process.exit(1)}",
       inputPath,
     ],
     { timeout: SAFE_REALPATH_TIMEOUT_MS, encoding: 'utf8' }
@@ -61,7 +61,7 @@ function resolveResultStudioScriptOverride({ override, plugin, projectId, dbModu
       process.execPath,
       [
         '-e',
-        "try{console.log(require('fs').realpathSync(process.argv[1]))}catch(e){process.exit(1)}",
+        "try{process.stdout.write(require('fs').realpathSync(process.argv[1])+'\\n')}catch(e){process.exit(1)}",
         allowedRoot,
       ],
       { timeout: SAFE_REALPATH_TIMEOUT_MS, encoding: 'utf8' }

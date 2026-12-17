@@ -15,21 +15,13 @@
  *  · 默认关（config.enabled=false → asr_access_disabled）。
  *  · 格式/体积/超时守卫按魔数与字节判定；WS 流式契约在册但本期不接。
  *  · 本地模型未落盘不冒充可用（local_asr_unavailable，链继续回退云）。
- */
+ */const { defaultDeepseekKeyLookup } = require('../model/deepseek-key-lookup');
+
 const ASR_ENDPOINT = 'https://api.deepseek.com/v1/tools/asr';
 const ASR_MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 const PROVIDERS = ['local', 'deepseek'];
 
 /** 默认 key 查询：凭据族唯一来源（懒 require，避免轻量测试环境拖起 ai-settings）。 */
-function defaultDeepseekKeyLookup() {
-  try {
-    const { getApiKey } = require('../ai-settings');
-    return getApiKey('deepseek') || '';
-  } catch {
-    return '';
-  }
-}
-
 /** 音频魔数判定：16bit PCM WAV（RIFF…WAVE）或 Ogg（OggS）。 */
 function detectAudioFormat(buffer) {
   if (!Buffer.isBuffer(buffer) || buffer.length < 12) return null;

@@ -13,19 +13,15 @@
  */
 
 const { spawn } = require('node:child_process');
-const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { probeGodot } = require('./godot-provider');
+const { sha256 } = require('../runtime/sha256');
 
 const RUN_DEFAULT_FRAMES = 60;
 const RUN_MAX_FRAMES = 600;
 const RUN_TIMEOUT_MS_MAX = 120_000;
 const SCENE_EXT_RE = /\.(tscn|gd|godot)$/i;
-
-function sha256(buf) {
-  return crypto.createHash('sha256').update(buf).digest('hex');
-}
 
 /** 项目目录安全校验：必须含 project.godot；不允许越出 workspaceRoot。 */
 function resolveProjectDir(workspaceRoot, projectPath) {

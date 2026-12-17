@@ -1,8 +1,8 @@
 {
   "_about": "A2 console 债务按文件冻结的存量棘轮（只减不增）：新增 console 即红，治理收敛后 --write 下调基线。口径=host/+src/ 自有代码 console.<method> 调用字面量（含子进程源码字符串），排除 node_modules/dist/build/.git/frontend。",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15",
-  "total": 292,
+  "updatedAt": "2026-12-17",
+  "total": 287,
   "files": {
     "host/server/agent-runner.js": 15,
     "host/server/agent-tools/act-tools.js": 1,
@@ -49,7 +49,6 @@
     "host/server/mcp/client-manager.js": 1,
     "host/server/mcp/ide-tools/audit-log.js": 1,
     "host/server/mcp/registry-health.js": 2,
-    "host/server/mcp/registry.js": 2,
     "host/server/mobile-gateway/index.js": 4,
     "host/server/notify-feishu.js": 2,
     "host/server/packs/computer/computer-use-host.js": 1,

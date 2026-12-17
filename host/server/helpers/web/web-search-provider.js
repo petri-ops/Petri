@@ -16,6 +16,7 @@
  *  · **有界**：条数与单条摘要长度都钳位；被钳位时 `truncated:true`。
  *  · **成本可报**：`cost.requests` / `cost.bytes` 由本层计量（不预测 money）。
  */
+const { defaultDeepseekKeyLookup } = require('../model/deepseek-key-lookup');
 
 const SEARCH_PROVIDERS = Object.freeze(['searxng', 'deepseek']);
 const SNIPPET_LIMIT = 400;
@@ -119,16 +120,6 @@ function normalizeDeepseekResults(payload, { count, allowedHosts = [], blockedHo
 }
 
 /** 默认 key 查询：凭据族唯一来源（懒 require，避免本模块被轻量测试环境拖起 ai-settings）。 */
-function defaultDeepseekKeyLookup() {
-  try {
-     
-    const { getApiKey } = require('../ai-settings');
-    return getApiKey('deepseek') || '';
-  } catch {
-    return '';
-  }
-}
-
 /**
  * 执行检索。
  * @param {{query:string, count?:number, config:object, fetchImpl?:Function, getApiKeyFn?:Function}} input

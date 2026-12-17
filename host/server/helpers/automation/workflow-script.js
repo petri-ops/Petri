@@ -3,6 +3,7 @@
 const { stableStringify } = require('../../../packages/kernel/lib/canonical-json.js');
 
 const { isPlainObject } = require('../../../packages/std/is-plain-object');
+const { sha256 } = require('../runtime/sha256');
 
 /**
  * helpers/workflow-script.js — BLOCK-262（Q4b）工作流脚本纯函数层。
@@ -12,7 +13,6 @@ const { isPlainObject } = require('../../../packages/std/is-plain-object');
  * 红线（plan §3）：fail-closed——未知键拒绝而非忽略；数值越界拒绝而非钳位。
  */
 
-const crypto = require('node:crypto');
 
 const WORKFLOW_META_DEFAULTS = Object.freeze({
   concurrency: 2,
@@ -114,10 +114,6 @@ function validateWorkflowMeta(meta) {
       concurrency,
     },
   };
-}
-
-function sha256(text) {
-  return crypto.createHash('sha256').update(Buffer.from(String(text), 'utf8')).digest('hex');
 }
 
 /** 脚本内容哈希（resume 前缀命中的第一身份维度）。 */

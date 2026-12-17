@@ -387,8 +387,7 @@ async function runPluginToolSshDirect({ sshProjectRow, jobDir, plugin, language,
         if (gwResolved.backend) {
           const envRes = await gwResolved.backend.exec('Rscript -e "writeLines(rownames(installed.packages()))"', gwResolved.root, 90);
           if (envRes.code === 0 && envRes.stdout.trim()) {
-            const crypto = require('crypto');
-            const packagesText = envRes.stdout.trim();
+                        const packagesText = envRes.stdout.trim();
             executionTarget.environment = {
               packagesCount: packagesText.split('\n').filter(Boolean).length,
               packagesSha256: crypto.createHash('sha256').update(packagesText).digest('hex'),

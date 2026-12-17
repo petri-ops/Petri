@@ -9572,7 +9572,16 @@
         "docs/host-refactor-bf-plan-2026-12-17.md",
         "host/server/mcp/registry/**",
         "host/server/plugin-loader/**",
-        "acceptance/host-refactor-bf-2026-12-17/**"
+        "acceptance/host-refactor-bf-2026-12-17/**",
+        "host/server/helpers/model/deepseek-key-lookup.js",
+        "host/server/helpers/runtime/sha256.js",
+        "test/helper-single-source.test.mjs",
+        "src/preload.template",
+        "scripts/generate-preload.mjs",
+        "src/preload.js",
+        "test/preload-generated.test.mjs",
+        "frontend/src/components/copilot/tool-activity/**",
+        "frontend/src/pages/project-workspace/useWorkspaceCloseGuards.ts"
       ],
       "tests": [
         "test/plugin-loader-refresh.test.mjs",
@@ -9587,7 +9596,15 @@
         "test/loop-orchestrator-subdomains.test.mjs",
         "test/post-s7-h9-knip-dynamic-entry.test.mjs",
         "test/block109-p2-tool-metadata.test.mjs",
-        "test/block138-f1-chain-pending-registration.test.mjs"
+        "test/block138-f1-chain-pending-registration.test.mjs",
+        "test/helper-single-source.test.mjs",
+        "test/preload-generated.test.mjs",
+        "test/clipboard-ipc.test.mjs",
+        "test/m6-engineering-debt.test.mjs",
+        "frontend/src/components/copilot/ToolActivityList.test.tsx",
+        "frontend/src/components/copilot/ChatArtifactCard.auto-trigger.test.tsx",
+        "frontend/src/components/copilot/ChatArtifactCard.generated-video.test.tsx",
+        "frontend/src/pages/project-workspace.hook-order.test.ts"
       ],
       "commands": [
         "docs-check"

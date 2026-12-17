@@ -11,19 +11,15 @@
  */
 
 const { execFileSync } = require('node:child_process');
-const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { findFfmpegBinary } = require('./ffmpeg-turntable');
+const { sha256 } = require('../runtime/sha256');
 
 const DEFAULT_MAX_FRAMES = 8;
 const HARD_CAP_FRAMES = 16;
 const VIDEO_EXT_RE = /\.(mp4|mov|webm|mkv|avi)$/i;
 const FRAME_FORMAT = 'png';
-
-function sha256(buf) {
-  return crypto.createHash('sha256').update(buf).digest('hex');
-}
 
 /** 视频扩展名判定（P2 附件面同源）。 */
 function isVideoPath(filePath) {

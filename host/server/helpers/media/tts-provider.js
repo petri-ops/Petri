@@ -12,6 +12,7 @@
  * 诚实边界（与 asr-provider 同款）：默认关（P5-a）· key 走凭据族 · voice/format
  * 白名单外诚实拒 · 成本计量 cost.requests/chars/bytes。
  */
+const { defaultDeepseekKeyLookup } = require('../model/deepseek-key-lookup');
 
 const TTS_ENDPOINT = 'https://api.deepseek.com/v1/tools/tts';
 const TTS_VOICES = Object.freeze(['stella', 'tide']);
@@ -19,16 +20,6 @@ const TTS_FORMATS = Object.freeze(['wav', 'pcm']);
 const TTS_MAX_TEXT_CHARS = 10000;
 
 /** 默认 key 查询：凭据族唯一来源（懒 require，避免轻量测试环境拖起 ai-settings）。 */
-function defaultDeepseekKeyLookup() {
-  try {
-     
-    const { getApiKey } = require('../ai-settings');
-    return getApiKey('deepseek') || '';
-  } catch {
-    return '';
-  }
-}
-
 /**
  * 语音合成（TTS，整段非流式）。
  * @param {{text:string, voiceId?:string, format?:string, config:{enabled:boolean, provider:string, filterMarkdown?:boolean, timeoutMs?:number}, fetchImpl?:Function, getApiKeyFn?:Function}} input

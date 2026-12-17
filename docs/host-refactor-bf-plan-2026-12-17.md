@@ -2,7 +2,7 @@
 
 - **工作包**：`HOST-REFACTOR-BF-2026-12-17`（BLOCK 形态 · 承接 `HOST-REMAINING-REFACTOR-2026-12-17` 首包 A 之后逐项推进 B–F）
 - **用户发令**：2026-12-17「可以的 那你开整吧 按照计划逐个一次性推完」
-- **状态**：`active`
+- **状态**：`completed`（B–F 全部完成；2026-12-17 收口）
 - **truthDomain**：`host-refactor-bf`
 - **依据**：`docs/host-remaining-design-map-2026-12-17.md` §7.2 候选 B–F
 - **非目标**：不改产品功能/API/事件/权限/启动顺序；零新依赖；不触碰三独立仓与冻结 schema；不代签 UI 观感
@@ -25,3 +25,4 @@ B–F 全绿且证据齐备、canonical 回写完成才可标 `completed`；如�
 ## 进度记录
 
 - 2026-12-17：**启动**（用户发令「可以的 那你开整吧 按照计划逐个一次性推完」）；B–C–D–E–F 逐项推进。
+- 2026-12-17：**B–F 完成（收口）**——B：`mcp/registry` 984→597、`plugin-loader` 906→679（抽 skill-tools/path-utils/result-studio-override/manifest）；C：46 纯 re-export 薄 shim 删除（113 文件 157 处 require 迁移 host/packages 真源；24 binder 归类宿主 adapter；台账/测试/影响图同步）；D：`defaultDeepseekKeyLookup` 5→1、`sha256` 8→1 + `test/helper-single-source.test.mjs` G6 门禁 + 重复扫描证据；E：`channels.js` + `preload.template` → `scripts/generate-preload.mjs` 生成 `src/preload.js`（207 占位/183 通道；`--check` 入 prebuild；`test/preload-generated.test.mjs`）；F：`ToolActivityList` 1029→309（tool-activity/shared+rows）+ `project-workspace` 抽 `useWorkspaceCloseGuards`（1110→1071）。验证：`test:changed` 全绿；`closeout` 31/31 PASS；`docs:check`/`docs:reconcile`/ui/hygiene/skills 全绿；证据 `acceptance/host-refactor-bf-2026-12-17/`。行为零变化、零新依赖。G0 永久 maintained · G1 进行中（六序按令推进）。

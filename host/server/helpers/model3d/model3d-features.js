@@ -13,7 +13,8 @@
  *   - 特征 id = sha256('feature/v1|' + kind + '|' + 量化几何参数)，跨会话可复现。
  */
 
-const { createHash } = require('node:crypto');
+
+const { sha256 } = require('../runtime/sha256');
 
 const FEATURE_KINDS = Object.freeze(['plane', 'cylinder', 'cone', 'sphere', 'other']);
 const AXIS_INDEX = { x: 0, y: 1, z: 2 };
@@ -21,10 +22,6 @@ const MATE_PLANAR_FACES_BY_TYPE = {
   box: ['+x', '-x', '+y', '-y', '+z', '-z'],
   cylinder: ['+z', '-z'],
 };
-
-function sha256(text) {
-  return createHash('sha256').update(text).digest('hex');
-}
 
 function quant2(value) {
   return Number(Number(value).toFixed(2));

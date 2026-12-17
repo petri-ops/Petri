@@ -59,6 +59,7 @@ import { useWorkspaceTitleBar } from './project-workspace/useWorkspaceTitleBar';
 import { useInvalidationStream } from '@/hooks/useInvalidationStream';
 import { ProjectionStreamBanner } from '@/components/_ProjectionStreamBanner';
 import { useWorkspaceOpenEffects } from './project-workspace/useWorkspaceOpenEffects';
+import { useWorkspaceCloseGuards } from './project-workspace/useWorkspaceCloseGuards';
 export function ProjectWorkspace(): React.ReactElement {
   const shell = useWorkspacePanelsContext();
   const appRail = useAppRail();
@@ -182,59 +183,19 @@ export function ProjectWorkspace(): React.ReactElement {
   const workSurface = useWorkSurfaceTabs(projectId);
   const { rightTab, setRightTab, openRightTabs, tabs: surfaceTabs, surfaces: workSurfaces, uiActions: workSurfaceUiActions, rightToolMenuOpen, setRightToolMenuOpen, browserUrl, setBrowserUrl } = workSurface;
   const { closeRightPanelTab: closeRightPanelTabRaw, closeOtherTabs: closeOtherSurfaceTabs, closeTabsToRight: closeSurfaceTabsToRight, closeAllTabs: closeAllSurfaceTabs, openRightPanel: openSurface, descriptorFor: descriptorForSurface } = workSurface;
-  // UI-451 加映 v2 (P1-2) / v3 (P2-7/P2-8) — 脏位图单一真相：右栏 files tab 关闭守卫、
-  // 软上限淘汰环（经 hook options）、整窗关闭守卫三处共用（RightFileTree 上抛）。
-  const workspaceFileDirtyMapRef = React.useRef<Record<string, boolean>>({});
-  const workspaceFileDirtyCount = React.useCallback(
-    () => Object.values(workspaceFileDirtyMapRef.current).filter(Boolean).length,
-    [],
-  );
-  // 弹层存「打开时的脏计数快照」（number|null）：渲染期不读 ref（react-hooks/refs）
-  const [pendingFilesPanelClose, setPendingFilesPanelClose] = React.useState<number | null>(null);
-  const handleWorkspaceFileDirtyMapChange = React.useCallback((dirtyMap: Record<string, boolean>) => {
-    workspaceFileDirtyMapRef.current = dirtyMap;
-  }, []);
-  const closeRightPanelTab = React.useCallback((tab: string) => {
-    if (tab === 'files') {
-      const dirtyCount = workspaceFileDirtyCount();
-      if (dirtyCount > 0) {
-        setPendingFilesPanelClose(dirtyCount);
-        return;
-      }
-    }
-    closeRightPanelTabRaw(tab);
-  }, [closeRightPanelTabRaw, workspaceFileDirtyCount]);
-  useEffect(() => {
-    if (pendingFilesPanelClose === null) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setPendingFilesPanelClose(null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [pendingFilesPanelClose]);
-  // UI-451 加映 v3 (P2-8) — 整窗关闭脏守卫：Electron 里 beforeunload preventDefault 可取消
-  // 关闭（含 app.quit 链）；确认后置 bypass 旗标再关避免死循环。浏览器态触发原生确认条。
-  const [pendingAppClose, setPendingAppClose] = React.useState(false);
-  const appCloseBypassRef = React.useRef(false);
-  useEffect(() => {
-    const onBeforeUnload = (event: BeforeUnloadEvent) => {
-      if (appCloseBypassRef.current) return;
-      if (workspaceFileDirtyCount() === 0) return;
-      event.preventDefault();
-      event.returnValue = '';
-      setPendingAppClose(true);
-    };
-    window.addEventListener('beforeunload', onBeforeUnload);
-    return () => window.removeEventListener('beforeunload', onBeforeUnload);
-  }, [workspaceFileDirtyCount]);
-  useEffect(() => {
-    if (!pendingAppClose) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setPendingAppClose(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [pendingAppClose]);
+  // UI-451 加映 v2 (P1-2) / v3 (P2-7/P2-8) — 脏位图/文件面板关闭/整窗关闭守卫状态簇外迁
+  // （./project-workspace/useWorkspaceCloseGuards.ts；调用点保持在组件级早退之前）。
+  const {
+    workspaceFileDirtyMapRef,
+    workspaceFileDirtyCount,
+    pendingFilesPanelClose,
+    setPendingFilesPanelClose,
+    handleWorkspaceFileDirtyMapChange,
+    closeRightPanelTab,
+    pendingAppClose,
+    setPendingAppClose,
+    appCloseBypassRef,
+  } = useWorkspaceCloseGuards({ closeRightPanelTabRaw });
 
   // BLOCK-334 D2 — rightWidth 单一宽度偏好（Result Studio 已物理退役）。
   const effectiveRightWidth = rightWidth;

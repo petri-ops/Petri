@@ -12,7 +12,6 @@
 
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
 const os = require('os');
 const logger = require('../packages/kernel-adapters/lib/logger.js');
 

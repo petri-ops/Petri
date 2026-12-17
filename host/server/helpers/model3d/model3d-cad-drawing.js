@@ -9,19 +9,15 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const crypto = require('node:crypto');
 const cadExchange = require('../cad-exchange');
 const { inspectCadAsset } = require('./mesh-assets');
 const { normalizeRenderViews } = require('./model3d-views');
+const { sha256 } = require('../runtime/sha256');
 
 const DRAWING_DIR = 'model3d/drawings';
 const DEFAULT_VIEWS = Object.freeze(['front', 'top', 'right', 'iso']);
 const MIN_SIZE = 120;
 const MAX_SIZE = 1600;
-
-function sha256(buffer) {
-  return crypto.createHash('sha256').update(buffer).digest('hex');
-}
 
 function safeStem(value) {
   const stem = path.basename(String(value || 'drawing').replace(/\\/g, '/')).replace(/\.[^.]+$/, '');

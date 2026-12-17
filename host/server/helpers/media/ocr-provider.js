@@ -18,6 +18,7 @@
  */
 
 const path = require('path');
+const { defaultDeepseekKeyLookup } = require('../model/deepseek-key-lookup');
 
 const OCR_PROVIDERS = Object.freeze(['deepseek', 'local']);
 const OCR_PURPOSES = Object.freeze(['text_recognition', 'rich_layout_recognition']);
@@ -52,16 +53,6 @@ function hasLayoutMarkers(text) {
 }
 
 /** 默认 key 查询：凭据族唯一来源（懒 require，避免轻量测试环境拖起 ai-settings）。 */
-function defaultDeepseekKeyLookup() {
-  try {
-     
-    const { getApiKey } = require('../ai-settings');
-    return getApiKey('deepseek') || '';
-  } catch {
-    return '';
-  }
-}
-
 /**
  * 执行 OCR。
  * @param {{buffer:Buffer, filename:string, config:object, fetchImpl?:Function, getApiKeyFn?:Function, maxUploadBytes?:number}} input

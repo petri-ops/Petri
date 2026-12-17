@@ -15,16 +15,12 @@
  */
 
 const { execFileSync } = require('node:child_process');
-const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const { sha256 } = require('../runtime/sha256');
 
 const ALLOWED_OPS = new Set(['inspect', 'transform', 'render']);
 const BLENDEXT_RE = /\.(blend|blend1)$/i;
-
-function sha256(buf) {
-  return crypto.createHash('sha256').update(buf).digest('hex');
-}
 
 function findBlenderBinary() {
   const candidates = [];

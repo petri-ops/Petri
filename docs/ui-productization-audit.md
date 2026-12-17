@@ -1,5 +1,6 @@
 # Petri Desktop UI 产品化审计台账
 
+> **UI-764 前端工作台纯重构——ToolActivityList / project-workspace 拆分（2026-12-17；HOST-REFACTOR-BF F；不占独立台账段：纯重构零视觉/交互变化）**：`ToolActivityList.tsx` 1029→309 行（抽出 `tool-activity/shared.tsx` 103 + `tool-activity/rows.tsx` 598）；`project-workspace.tsx` 1110→1071 行（抽出 `project-workspace/useWorkspaceCloseGuards.ts` 82）；DOM/样式/文案/交互零变化；`tsc --noEmit` 0 error + vitest（ToolActivityList 30 + auto-trigger 3 + generated-video 3 + hook-order 2）全绿；不新增 in_progress/verified 观感条目。
 > **冗余清理——UI 零行为变化（2026-12-15；不占 UI 编号）**：`PETRI-REDUNDANCY-CLEANUP-2026-12-15` 仅删除零引用导出/类型、未使用 `React` 导入（130 处）与 9 个零引用 shim；不改渲染、交互或样式，无新界面。类型检查与 lint 台账通过；不新增 `in_progress`/`verified` 观感条目。
 
 > **UPG-P0-05 产品主路径收敛 · 观感挂账处置（2026-12-15）**：22 条挂账清零/转移——**verified 9**（UI-730/732/733/735/736/737/739/754/755，偏好预审闭环：实机截图 + 逐条判据见 `acceptance/upgrade-2026-12-14/UPG-P0-05-GOLDEN-PATH.json#uiProbes` 与 `UPG-P0-05-LEDGER-DISPOSITION.json`）、**superseded 3**（UI-743/744/745 被 UI-746 方向纠正取代）、**明确 deferred 10**（UI-697/699/726/734/738/740/741/742/746/747；无逐项偏好裁决零代签，转 owner 集中过目批；UI-738 根因登记=settings-redesign.css 的 input[type=search] 边框规则覆盖 .searchInput border:0）。逐条判据/证据/未过项见 `acceptance/upgrade-2026-12-14/UPG-P0-05-LEDGER-DISPOSITION.json`。
