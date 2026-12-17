@@ -6,6 +6,13 @@
 
 > **前端契约红清零——MAIN-GREEN-FIRST-AID（2026-12-07；不占 UI 编号：无新增界面、无交互变化）**：前端全量 7 文件 16 红转 0。UI-752 / UI-753 的遗留见各自补记，另有四处——①`PluginStorePanel.tsx` 纯内容包展开行（item94，`39a405d6a`）内联样式带原始色值回退 `var(--petri-border, rgba(…))`，内联色值棘轮 8→9 破线：去掉回退（`--petri-border` 明暗两套均有定义，回退本就不生效，渲染零变化），棘轮基线不下调；②`V1UAccentSemantics.test.ts` 在 Windows 上拿 `path.relative` 的反斜杠路径去比清单里的正斜杠，47 条全不命中（假红，macOS 上为绿）：路径归一；③`ModelSelectorControls.test.tsx` 7 条断言 BLOCK-518 阶段一（`8368a41de`）已退役的思考合并下拉，自退役起即红：随退役面退场，补「默认可见 / 取消勾选写回 false」与「下拉不回潮」两钉；④`EndpointMainTable.test.ts` 断言角色绑定挂在本面板并把已发现模型传入两个绑定组件，UI-730（`8772cf0fc`）已把绑定迁出：改为断言现挂载点（知识空间）。**已知缺口（待 owner 裁决，未在本台账固化为预期）**：新挂载点 `EmbeddingRoleBindingPanel` 未传 `availableModels`，向量绑定候选只剩各渠道默认模型，连通性测试发现的模型不再可选——UI-730 自述「只做归属迁移、其余零变化」，此处与自述不符。**证据边界**：单测与静态门；未做实机腿。
 
+## UI-763: 运行时与自进化控制面（SELF-EVOLVE-RUNTIME S5；2026-12-17 **in_progress**；代码/单测/打包态演练渲染验证完成，观感待 owner 实机过目）
+
+- **来源**：SELF-EVOLVE-RUNTIME-2026-12-17 S5「控制面 IPC + 设置页状态面」——让运行中的热切换/自进化可见可控。
+- **改动**：新增 `frontend/src/components/desktop/DesktopSettingsPanel/sections/RuntimeEvolutionPanel.tsx`（复用全局 `petri-settings-*` 类，零新 CSS module/内联样式/样式 token），挂载到设置「关于」区（`DesktopSettingsPanel.tsx`）；展示当前运行时槽版本/活动端口/切换中状态/最近切换与错误、候选槽选择 +「双端口切换」+「回滚」按钮（显式操作）、实时切换进度事件列表（订阅 `hotswap:event`）、最近自进化记录与证据目录（`hotswap:evolve-status`）；无桌面桥时诚实提示不可用；`electron.d.ts` 补 `window.petri.hotswap` 类型（含 evolveStatus/evolveRun）。
+- **验证**：`RuntimeEvolutionPanel.test.tsx` 3/3（不可用提示 / 状态渲染+切换+回滚+事件推送 / 无候选与无 previous 禁用）；打包态自进化演练（`scripts/runtime-self-evolve-packaged-drill.mjs`）CDP 实机导航 `/settings?section=about` 渲染面板且当前槽显示 `v0.0.8`（证据 `acceptance/self-evolve-runtime-2026-12-17/packaged-self-evolve-drill.json` step `ui_control_plane`）。
+- **边界**：面板实际观感/布局未做 owner 实机过目（仅 CDP 断言渲染与文案）；观感零代签保持 in_progress。G0 永久 maintained · G1 进行中（六序按令推进）。
+
 ## UI-761: 更新说明与已验证旧包回滚入口（UPG-P2-04；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）
 
 - **来源**：UPG-P2-04 交付体验收口「更新说明/更新日志、回滚体验」。

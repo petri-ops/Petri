@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "petri-self-evolve-evidence",
+  "id": "mxqwcl6g-3e7e28",
+  "version": "0.0.8",
+  "shellVersion": "0.0.7",
+  "signal": {
+    "type": "command",
+    "reason": "self-evolve-drill"
+  },
+  "reason": "self-evolve-drill",
+  "startedAt": "2026-12-17T01:44:42.808Z",
+  "steps": [
+    {
+      "name": "build",
+      "ok": true,
+      "durationMs": 514
+    },
+    {
+      "name": "migrations",
+      "ok": true,
+      "durationMs": 4
+    },
+    {
+      "name": "probe",
+      "ok": true,
+      "durationMs": 62
+    },
+    {
+      "name": "health",
+      "ok": true,
+      "durationMs": 336
+    },
+    {
+      "name": "switch",
+      "ok": true,
+      "durationMs": 659
+    },
+    {
+      "name": "observe",
+      "ok": true,
+      "durationMs": 804
+    }
+  ],
+  "ok": true,
+  "code": null,
+  "digest": "a16857cc7dece33431578fda66c346e9e8f34ed9ab43404f501da894449fb57c",
+  "durationMs": 2392,
+  "finishedAt": "2026-12-17T01:44:45.200Z"
+}

@@ -10,6 +10,8 @@ const { resolveCore, NODE_BIN } = require("./core-utils");
 const { createSlotController } = require("./runtime-slot-controller");
 const { createProbeRunner, createBackendBridge } = require("./runtime-backend-bridge");
 const slots = require("./runtime-slots");
+const { createDualPortSwitcher, findFreePort } = require("./runtime-dual-port");
+const { createSelfEvolveOrchestrator } = require("./runtime-self-evolve");
 
 /** 壳侧协议契约摘要：bundled kernel-sdk-ts/protocol.js 内容 sha256。 */
 function computeProtocolDigest() {
@@ -57,13 +59,13 @@ function setupRuntimeHotswap({ getMainWindow, appInstance } = {}) {
           minShellVersion = null;
         }
       }
-      const proc = typeof rServerSupervisor.getProcess === "function" ? rServerSupervisor.getProcess() : null;
+      const activePid = typeof bridge.getActivePid === "function" ? bridge.getActivePid() : null;
       writeRuntimeState(runtimeStatePath(storeRoot), {
         shellVersion: targetApp.getVersion(),
         version: current ? current.version : null,
         minShellVersion,
-        pid: proc && Number.isInteger(proc.pid) ? proc.pid : null,
-        port,
+        pid: activePid,
+        port: typeof bridge.getActivePort === "function" ? bridge.getActivePort() : port,
         dataDir: process.env.PETRI_LOCAL_DATA_DIR || null,
         slot: process.env.PETRI_RUNTIME_ROOT || null,
         updatedAt: new Date().toISOString(),
@@ -75,12 +77,13 @@ function setupRuntimeHotswap({ getMainWindow, appInstance } = {}) {
 
   const notify = (evt) => {
     try {
-      if (evt && evt.type === "switched") writeRuntimeStateNow();
+      if (evt && (evt.type === "switched" || evt.type === "old_drained")) writeRuntimeStateNow();
       const win = typeof getMainWindow === "function" ? getMainWindow() : null;
       if (!win || !win.webContents || win.webContents.isDestroyed()) return;
       win.webContents.send(CHANNELS.hotswap.event, evt);
-      // 切换成功：渲染层重载接新版本（SPA 产物槽内热切换归 P3b；IPC 契约同版保证兼容）。
-      if (evt && evt.type === "switched") win.webContents.reload();
+      // idle 切换成功：渲染层重载接新版本；双端口模式旧窗口保持旧端口直到自然结束，
+      // 不强制 reload（新会话由新端口进程服务，旧进程在途排空后退役）。
+      if (evt && evt.type === "switched" && !evt.dualPort) win.webContents.reload();
     } catch {
       /* 通知失败不阻断切换 */
     }
@@ -94,11 +97,13 @@ function setupRuntimeHotswap({ getMainWindow, appInstance } = {}) {
     return restoreSnapshotFile({ snapshotPath, dbPath });
   };
 
+  const shellVersion = targetApp.getVersion();
+  const protocolSchemaSha256 = computeProtocolDigest();
   const controller = createSlotController({
     storeRoot,
-    shellVersion: targetApp.getVersion(),
+    shellVersion,
     ipcContractVersion: RUNTIME_IPC_CONTRACT_VERSION,
-    protocolSchemaSha256: computeProtocolDigest(),
+    protocolSchemaSha256,
     deps: {
       ...bridge,
       probeSlot,
@@ -106,7 +111,85 @@ function setupRuntimeHotswap({ getMainWindow, appInstance } = {}) {
       restoreSnapshot,
     },
   });
-  setupHotSwapIpc({ controller });
+
+  // S2 — 双端口零排队切换：候选槽在备用端口拉起并健康检查，旧主端口在途排空后退役。
+  const dualSwitcher = createDualPortSwitcher({
+    storeRoot,
+    shellVersion,
+    ipcContractVersion: RUNTIME_IPC_CONTRACT_VERSION,
+    protocolSchemaSha256,
+    deps: {
+      probeSlot,
+      snapshot: (opts) => bridge.snapshot({ ...opts, port: bridge.getActivePort() }),
+      spawnCandidate: ({ slotDir, port: candidatePort, manifest }) =>
+        bridge.spawnSlot(slotDir, manifest, { dualPort: true, port: candidatePort }),
+      waitHealthyOn: ({ port: candidatePort, timeoutMs }) => bridge.waitHealthy({ port: candidatePort, timeoutMs }),
+      getActiveWorkOn: (targetPort) => bridge.getActiveWork({ port: targetPort }),
+      drainCandidate: (targetPort) => bridge.drainPort(targetPort),
+      drainOldPrimary: (targetPort) =>
+        targetPort === port && bridge.getActivePort() !== targetPort
+          ? bridge.retirePrimary()
+          : bridge.drainPort(targetPort),
+      getActivePort: () => bridge.getActivePort(),
+      setActivePort: (nextPort) => bridge.setActivePort(nextPort),
+      allocatePort: findFreePort,
+      notify,
+    },
+  });
+  // S3 — 自进化闭环编排：隔离构建（S1 builder）→ 校验 → probe → 健康 → 灰度 → 观察窗 → 回滚。
+  const defaultSourceRoot =
+    process.env.PETRI_EVOLVE_SOURCE_ROOT ||
+    (targetApp.isPackaged ? process.resourcesPath : path.join(__dirname, "..", ".."));
+  const orchestrator = createSelfEvolveOrchestrator({
+    storeRoot,
+    shellVersion,
+    ipcContractVersion: RUNTIME_IPC_CONTRACT_VERSION,
+    protocolSchemaSha256,
+    deps: {
+      buildSlot: (input) => {
+        const { buildSlot } = require("./runtime-slot-builder");
+        return buildSlot({
+          sourceRoot: input.sourceRoot || defaultSourceRoot,
+          runtimeRoot: input.runtimeRoot,
+          version: input.version,
+          commit: input.commit || "0000000",
+        });
+      },
+      probeSlot,
+      startCandidate: ({ slotDir, port: candidatePort, manifest }) =>
+        bridge.spawnSlot(slotDir, manifest, { dualPort: true, port: candidatePort }),
+      waitHealthyOn: ({ port: candidatePort, timeoutMs }) => bridge.waitHealthy({ port: candidatePort, timeoutMs }),
+      stopCandidate: (targetPort) => bridge.drainPort(targetPort),
+      switchCandidate: (version, opts) =>
+        opts && opts.mode === "idle" ? controller.switchTo(version, opts) : dualSwitcher.switchDual(version, opts),
+      rollback: (opts) => controller.rollback(opts),
+      observe: async ({ durationMs, intervalMs }) => {
+        const targetPort = bridge.getActivePort();
+        const deadline = Date.now() + Math.max(0, Number(durationMs) || 0);
+        let samples = 0;
+        for (;;) {
+          const healthy = await bridge.waitHealthy({ port: targetPort, timeoutMs: Math.max(500, intervalMs * 3) });
+          if (!healthy) return { ok: false, error: "health_degraded", samples };
+          samples += 1;
+          if (Date.now() >= deadline) break;
+          await new Promise((resolve) => setTimeout(resolve, Math.max(1, Math.min(intervalMs, deadline - Date.now()))));
+        }
+        return { ok: true, samples };
+      },
+      notify,
+    },
+  });
+  setupHotSwapIpc({ controller, dualSwitcher, orchestrator });
+  // 双端口候选子进程不在 supervisor 名下：壳退出时兜底回收，避免孤儿后端。
+  if (typeof targetApp.on === "function") {
+    targetApp.on("before-quit", () => {
+      try {
+        if (typeof bridge.shutdownAll === "function") bridge.shutdownAll();
+      } catch {
+        /* 退出清理 best-effort */
+      }
+    });
+  }
   writeRuntimeStateNow();
   return controller;
 }

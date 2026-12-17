@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-15T04:28:39.935Z",
+  "generatedAt": "2026-12-17T01:46:35.560Z",
   "ledger": "docs/ui-productization-audit.md",
-  "sections": 546,
-  "uniqueIds": 537,
+  "sections": 547,
+  "uniqueIds": 538,
   "counts": {
+    "blocked": 18,
     "live-missing": 19,
-    "blocked": 17,
     "verified": 494,
     "closed": 16
   },
-  "debt": 36,
+  "debt": 37,
   "liveMissing": [
     {
       "id": "UI-761",
@@ -108,6 +108,12 @@
     }
   ],
   "blocked": [
+    {
+      "id": "UI-763",
+      "deps": [],
+      "external": true,
+      "title": "运行时与自进化控制面（SELF-EVOLVE-RUNTIME S5；2026-12-17 **in_progress**；代码/单测/打包态演练渲染验证完成，观感待 owner 实"
+    },
     {
       "id": "UI-758",
       "deps": [],

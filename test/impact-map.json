@@ -9454,15 +9454,34 @@
     },
     {
       "id": "self-evolve-runtime",
-      "note": "SELF-EVOLVE-RUNTIME：自进化运行时（S1 槽构建器 runtime-slot-builder + CLI runtime-build-slot；后续 S2–S6）。",
+      "note": "SELF-EVOLVE-RUNTIME：自进化运行时（S1 槽构建器 runtime-slot-builder + CLI；S2 双端口 runtime-dual-port；S3 闭环 runtime-self-evolve；S4 信任链 runtime-trust；S5 控制面 RuntimeEvolutionPanel；S6 打包态自进化演练）。",
       "patterns": [
         "src/main/runtime-slot-builder.js",
+        "src/main/runtime-dual-port.js",
+        "src/main/runtime-self-evolve.js",
+        "src/main/runtime-trust.js",
+        "src/main/runtime-feed.js",
+        "src/main/runtime-hotswap-wiring.js",
+        "src/ipc/hotswap.js",
+        "src/ipc/channels.js",
+        "src/preload.js",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/RuntimeEvolutionPanel.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/RuntimeEvolutionPanel.test.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
         "scripts/runtime-build-slot.mjs",
+        "scripts/runtime-self-evolve-packaged-drill.mjs",
         "test/runtime-build-slot.test.mjs",
-        "docs/self-evolve-runtime-plan-2026-12-17.md"
+        "test/runtime-dual-port.test.mjs",
+        "test/runtime-self-evolve.test.mjs",
+        "test/runtime-trust.test.mjs",
+        "docs/self-evolve-runtime-plan-2026-12-17.md",
+        "acceptance/self-evolve-runtime-2026-12-17/**"
       ],
       "tests": [
-        "test/runtime-build-slot.test.mjs"
+        "test/runtime-build-slot.test.mjs",
+        "test/runtime-dual-port.test.mjs",
+        "test/runtime-self-evolve.test.mjs",
+        "test/runtime-trust.test.mjs"
       ],
       "classifiesScripts": true
     }

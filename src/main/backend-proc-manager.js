@@ -118,6 +118,9 @@ function readLogTail(filePath, maxLines = 120) {
 // Mutable let variables — the .on("exit") handlers null them
 // out, same behavior as before.
 let rServerProc = null;
+// 最近一次由 supervisor 拉起的后端端口：双端口切换会改写 process.env.R_SERVER_PORT
+// 指向候选端口，排水/关停必须仍打到 supervisor 实际持有的那个进程端口。
+let rServerSpawnPort = null;
 
 function getProcs() {
   return { rServerProc };
@@ -140,7 +143,7 @@ const rServerSupervisor = createOwnedBackendSupervisor({
   // drainTimeoutMs 后仍存活才回退 kill。端点缺席（旧版后端）→ drain 失败即走 kill。
   // 无 Origin 的变更动词必须携带本机随机 token（bootstrap L1-3 契约，header 契约值）。
   drainFn: async () => {
-    const port = Number(process.env.R_SERVER_PORT) || 3001;
+    const port = rServerSpawnPort || Number(process.env.R_SERVER_PORT) || 3001;
     const headers = {};
     if (process.env.PETRI_LOCAL_REQUEST_TOKEN) {
       headers["x-petri-local-request-token"] = process.env.PETRI_LOCAL_REQUEST_TOKEN;
@@ -169,6 +172,7 @@ const rServerSupervisor = createOwnedBackendSupervisor({
     const keyBridge = require(resolveCore("shared-backend", "keychain-crypto-bridge.js"));
     const wrappedKeyHex = keyBridge.loadOrCreateWrappedKeyHex();
     if (wrappedKeyHex) process.env[keyBridge.ENV_KEY_NAME] = wrappedKeyHex;
+    rServerSpawnPort = Number(process.env.R_SERVER_PORT) || 3001;
     const child = spawn(NODE_BIN, [rServerPath], {
       // BLOCK-16 PHASE 3: 把 Electron userData 路径显式注入给 petri-server subprocess，
       // 让 system-prompt 能读 working-tree-review/rejects/（30 天 TTL 拒绝清单）。

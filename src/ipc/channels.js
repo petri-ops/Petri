@@ -172,6 +172,8 @@ const CHANNELS = {
     switch: 'hotswap:switch',
     rollback: 'hotswap:rollback',
     event: 'hotswap:event',
+    evolveStatus: 'hotswap:evolve-status',
+    evolveRun: 'hotswap:evolve-run',
   },
   runtime: {
     status: 'runtime:status',

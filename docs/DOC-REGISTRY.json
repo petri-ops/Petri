@@ -19,7 +19,7 @@
       "id": "SELF-EVOLVE-RUNTIME-2026-12-17",
       "path": "docs/self-evolve-runtime-plan-2026-12-17.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "self-evolve-runtime",
       "entrypoint": "docs/README.md",

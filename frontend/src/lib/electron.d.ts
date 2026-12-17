@@ -675,6 +675,72 @@ declare global {
         onUpdateDownloaded: (cb: () => void) => () => void;
         onError: (cb: (msg: string) => void) => () => void;
       };
+      /** SELF-EVOLVE-RUNTIME — 运行时热切换与自进化控制面 */
+      hotswap?: {
+        status: () => Promise<{
+          ok: boolean;
+          current?: { version?: string; previous?: string | null } | null;
+          activeSlot?: { version: string; digest: string } | null;
+          slots?: Array<{ version: string; verified?: boolean; digest?: string }>;
+          switching?: boolean;
+          lastSwitch?: { version?: string; previous?: string | null; at?: string; mode?: string } | null;
+          lastError?: { code?: string; at?: string } | null;
+          dualPort?: {
+            activePort?: number;
+            switching?: boolean;
+            lastSwitch?: {
+              version?: string;
+              fromPort?: number;
+              toPort?: number;
+              oldDrained?: boolean;
+              oldDrainTimedOut?: boolean;
+              at?: string;
+            } | null;
+            lastError?: { code?: string; at?: string } | null;
+          } | null;
+          error?: string;
+        }>;
+        switch: (
+          version: string,
+          options?: { mode?: 'idle' | 'dual-port'; reason?: string; force?: boolean }
+        ) => Promise<{ ok: boolean; version?: string; previous?: string | null; code?: string; error?: string }>;
+        rollback: (options?: { restoreSnapshot?: boolean }) => Promise<{
+          ok: boolean;
+          version?: string;
+          rolledBackFrom?: string;
+          code?: string;
+          error?: string;
+        }>;
+        evolveStatus?: () => Promise<{
+          ok: boolean;
+          running?: boolean;
+          lastRun?: {
+            version?: string;
+            ok?: boolean;
+            code?: string | null;
+            at?: string;
+            evidencePath?: string | null;
+            rolledBack?: boolean;
+          } | null;
+          history?: Array<{
+            version?: string;
+            ok?: boolean;
+            code?: string | null;
+            at?: string;
+            evidencePath?: string | null;
+            rolledBack?: boolean;
+          }>;
+          evidenceDir?: string;
+        }>;
+        evolveRun?: (candidate?: {
+          version?: string;
+          reason?: string;
+          sourceRoot?: string;
+          observationMs?: number;
+          mode?: 'idle' | 'dual-port';
+        }) => Promise<{ ok: boolean; version?: string; code?: string; evidencePath?: string | null; error?: string }>;
+        onEvent: (callback: (evt: Record<string, unknown>) => void) => () => void;
+      };
       /** BLOCK-67 加映（UI-326）— IP+密码 引导连接（一次性装公钥，密码不存储） */
   ssh: {
     registerHost: (params: {

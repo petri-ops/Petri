@@ -16,6 +16,7 @@ const os = require("os");
 const path = require("path");
 const { spawnSync } = require("child_process");
 const slots = require("./runtime-slots.js");
+const { verifyFeedSignature, verifyManifestSignature } = require("./runtime-trust.js");
 
 const FEED_SCHEMA_VERSION = 1;
 const FEED_KIND = "petri-runtime-feed";
@@ -49,7 +50,7 @@ async function fetchBuffer(url, fetchImpl) {
 /**
  * 从 feed 安装一个运行时槽。返回 { ok, version, digest, slotDir } 或 { ok:false, errors }。
  */
-async function installFromFeed({ storeRoot, feedUrl, fetchImpl = fetch, tarBin = "tar" } = {}) {
+async function installFromFeed({ storeRoot, feedUrl, fetchImpl = fetch, tarBin = "tar", trustStore = null } = {}) {
   try {
     const feedBuf = await fetchBuffer(feedUrl, fetchImpl);
     let feed;
@@ -60,6 +61,10 @@ async function installFromFeed({ storeRoot, feedUrl, fetchImpl = fetch, tarBin =
     }
     const feedCheck = validateFeed(feed);
     if (!feedCheck.ok) return { ok: false, errors: feedCheck.errors };
+    if (trustStore) {
+      const sig = verifyFeedSignature({ feed, trustStore });
+      if (!sig.ok) return { ok: false, errors: sig.errors.map((e) => `feed_signature_invalid:${e}`) };
+    }
 
     const manifestBuf = await fetchBuffer(feed.manifestUrl, fetchImpl);
     if (sha256Buffer(manifestBuf) !== feed.manifestSha256) {
@@ -73,6 +78,10 @@ async function installFromFeed({ storeRoot, feedUrl, fetchImpl = fetch, tarBin =
     }
     const manifestCheck = slots.validateManifest(manifest);
     if (!manifestCheck.ok) return { ok: false, errors: manifestCheck.errors };
+    if (trustStore) {
+      const sig = verifyManifestSignature({ manifest, trustStore });
+      if (!sig.ok) return { ok: false, errors: sig.errors.map((e) => `manifest_signature_invalid:${e}`) };
+    }
     if (manifest.runtimeVersion !== feed.runtimeVersion) {
       return { ok: false, errors: ["feed_version_mismatch"] };
     }

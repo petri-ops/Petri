@@ -56,6 +56,9 @@ function getSafeStorage() {
 /** 返回注入 backend 的 hex key；safeStorage 不可用时返回 null（诚实降级）。 */
 function loadOrCreateWrappedKeyHex() {
   const hex = readOrCreateRawHex();
+  // 无头/演练环境：macOS Keychain 弹窗会阻塞主进程启动，显式关闭走原文件降级路径
+  // （与 safeStorage 不可用同语义：仅保留 0600 原始 key 文件，backend 走文件降级）。
+  if (process.env.PETRI_DISABLE_SAFE_STORAGE === "1") return null;
   const ss = getSafeStorage();
   if (!ss || !ss.isEncryptionAvailable()) return null;
   try {

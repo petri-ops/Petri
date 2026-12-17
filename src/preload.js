@@ -536,6 +536,8 @@ const desktopBridgeSurface = {
     status: () => ipcRenderer.invoke('hotswap:status'),
     switch: (version, options) => ipcRenderer.invoke('hotswap:switch', version, options || {}),
     rollback: (options) => ipcRenderer.invoke('hotswap:rollback', options || {}),
+    evolveStatus: () => ipcRenderer.invoke('hotswap:evolve-status'),
+    evolveRun: (candidate) => ipcRenderer.invoke('hotswap:evolve-run', candidate || {}),
     onEvent: (cb) => {
       const handler = (_e, evt) => cb(evt);
       ipcRenderer.on('hotswap:event', handler);
