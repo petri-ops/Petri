@@ -513,7 +513,7 @@ exports.default = async function afterPack(context) {
     if (fs.existsSync(path.join(srcCore, 'shared-packages'))) {
       fs.cpSync(path.join(srcCore, 'shared-packages'), path.join(staging, 'host', 'shared-packages'), { recursive: true });
     }
-    // host/packages 是目录，内含包级符号链接（kernel 6 包 → ../petri-kernel，host 6 包 → ../petri-host-sdk）：
+    // host/packages 是目录，内含包级符号链接（kernel 6 包 → ../petri-kernel，host 6 包 → ../petri-host-sdk，runtime-kit 1 包 → ../petri-runtime-kit）：
     // 逐包按 realpath 复制真实目录内容，避免把指向宿主机路径的外部链接带进 asar（cpSync 的 dereference 对子项链接不落地）。
     const srcPackages = path.join(srcCore, 'packages');
     const dstPackages = path.join(staging, 'host', 'packages');

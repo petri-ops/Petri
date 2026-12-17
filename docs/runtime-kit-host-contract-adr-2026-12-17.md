@@ -1,7 +1,7 @@
 # RUNTIME-KIT HOST CONTRACT ADR：宿主适配契约与复用边界（2026-12-17）
 
 - **工作包**：`RUNTIME-KIT-EXTRACT-2026-12-17` · **阶段**：K1（宿主契约 ADR）
-- **状态**：Accepted（K1 完成；K2–K4 落地：`../petri-runtime-kit` 0.1.0 + `host/packages/runtime-kit` 符号链接 + `gate:runtime-kit` + `examples/minimal-host`）
+- **状态**：Accepted（K1 完成；K2–K4 落地：`../petri-runtime-kit` 0.1.1 + `host/packages/runtime-kit` 符号链接 + `gate:runtime-kit` + `examples/minimal-host`）
 - **用户发令**：2026-12-17「立项 你大致知道我的需求了 尽可能的实现复用性」→「按照计划一次性搞定并验收通过」
 - **前置**：`SELF-EVOLVE-RUNTIME-2026-12-17`（completed）、`RUNTIME-HOTSWAP-2026-12-16`（completed）
 

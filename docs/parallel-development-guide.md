@@ -16,7 +16,7 @@ Petri Desktop 采用**多进程 + 本地后端**架构，分为以下模块：
 | **本地后端** | Node.js (CJS) | `host/server/` | 本地 HTTP 服务：路由、MCP registry、agent runner、工具执行、存储、插件与任务编排 |
 | **共享业务库** | Node.js (CJS) | `host/shared-backend/` | 后端与脚本共用的领域服务与纯逻辑：Result Studio、执行器、循环控制器、AI 任务编排、G0 基线等 |
 | **宿主共享包** | TypeScript / JS | `host/shared-packages/` | `shared-copilot`、`shared-pack-assets`、`shared-telemetry` |
-| **通用内核与 Host SDK** | Node.js | `host/packages/`（12 个包级符号链接）→ kernel 6 包 `../petri-kernel/packages`、host 6 包 `../petri-host-sdk/packages` | 两个独立本地仓提供，pin 见 `kernel-repo.pin.json` / `host-sdk-repo.pin.json`，门禁 `gate:kernel-repo`；远端 CI 由 `.github/actions/provision-kernel-packages` 按 pin 从阿里云受保护镜像供给 |
+| **通用内核与 Host SDK** | Node.js | `host/packages/`（13 个包级符号链接）→ kernel 6 包 `../petri-kernel/packages`、host 6 包 `../petri-host-sdk/packages`、runtime-kit 1 包 `../petri-runtime-kit/packages/runtime-kit` | 三个独立本地仓提供，pin 见 `kernel-repo.pin.json` / `host-sdk-repo.pin.json` / `runtime-kit-repo.pin.json`，门禁 `gate:kernel-repo`；远端 CI 由 `.github/actions/provision-kernel-packages` 按 pin 从阿里云受保护镜像供给 |
 
 说明：
 - 早期文档中的 `core/r-server/`、`core/py-server/`、`core/gateway/` 已收敛为单一本地后端 `host/server/`，不再存在独立 R/Python 服务与 Gateway 进程。

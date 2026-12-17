@@ -1,6 +1,6 @@
 ---
 name: petri-project-governance
-description: Govern Petri (格物) plans, Goals, work packages, canonical documentation, handoffs, audits, validation scope, stage closeout, archival, and Git worktrees. Use when an agent creates or changes a plan, chooses tests or acceptance gates, completes a task or phase, updates roadmap or handoff state, reconciles documentation, archives or supersedes files, creates or removes a worktree, decides whether new work on existing code should be a patch or a refactor, or is about to claim that a Petri work package is complete.
+description: Govern Petri (格物) plans, Goals, work packages, canonical docs, handoffs, audits, validation scope, stage closeout, archival, and Git worktrees. Use when creating/changing a plan, choosing tests or gates, completing a task or phase, updating roadmap/handoff, reconciling docs, archiving files, adding/removing a worktree, judging patch vs refactor, or claiming a work package is complete.
 ---
 归属（2026-12-15 H5 新结构）：Petri 宿主专用
 

@@ -1,6 +1,6 @@
 ---
 name: petri-dev-infra
-description: Use Petri development infrastructure when starting or resuming a session, before claiming a work-package closeout, verifying UI work against the dev Electron stack, checking workspace hygiene, authoring or validating product Skills, or delegating tasks to subagents. Self-contained toolkit bundled in this folder scripts, templates, principles, and a PORTING guide for reuse in other repos.
+description: Use Petri dev infrastructure for session start/resume, work-package closeout, dev Electron UI verification, workspace hygiene, product Skills authoring/validation, or subagent delegation. Self-contained toolkit: scripts, templates, principles, PORTING guide.
 ---
 归属（2026-12-15 H5 新结构）：共享
 

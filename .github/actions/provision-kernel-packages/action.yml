@@ -1,10 +1,12 @@
-name: Provision pinned kernel and host-sdk packages
-description: 从阿里云受保护 release 镜像按两个 pin 拉取 packages 并解压到同级目录，供 host/packages 符号链接解析
+name: Provision pinned kernel, host-sdk and runtime-kit packages
+description: 从阿里云受保护 release 镜像按三个 pin 拉取 packages 并解压到同级目录，供 host/packages 符号链接解析
 
 # 镜像制品命名 packages-<pin.commit>.tar.gz，内容为对应仓 git archive 出的 packages/：
 #   git -C ../petri-kernel archive --format=tar.gz -o packages-<commit>.tar.gz <commit> packages
 #   git -C ../petri-host-sdk archive --format=tar.gz -o packages-<commit>.tar.gz <commit> packages
+#   git -C ../petri-runtime-kit archive --format=tar.gz -o packages-<commit>.tar.gz <commit> packages
 # 上传到阿里云 /var/www/petri-kernel/（对外经 /updates/petri-kernel/ 且 basic auth 保护；KERNEL_FETCH_URL 指向该前缀）。
+# 注：petri-runtime-kit 为本地私有仓（无远端），其 packages-<runtime-kit-commit>.tar.gz 需 owner 上传镜像后本步骤可用。
 
 inputs:
   fetch-url:
@@ -28,7 +30,8 @@ runs:
         test -n "$KERNEL_FETCH_AUTH"
         kernel_commit=$(node -p "require('./kernel-repo.pin.json').commit")
         host_commit=$(node -p "require('./host-sdk-repo.pin.json').commit")
-        mkdir -p ../petri-kernel ../petri-host-sdk
+        runtime_kit_commit=$(node -p "require('./runtime-kit-repo.pin.json').commit")
+        mkdir -p ../petri-kernel ../petri-host-sdk ../petri-runtime-kit
         curl -fsSL -u "$KERNEL_FETCH_AUTH" "$KERNEL_FETCH_URL/packages-${kernel_commit}.tar.gz" -o /tmp/petri-kernel-packages.tar.gz
         tar -xzf /tmp/petri-kernel-packages.tar.gz -C ../petri-kernel
         test -d ../petri-kernel/packages/kernel
@@ -37,9 +40,14 @@ runs:
         tar -xzf /tmp/petri-host-sdk-packages.tar.gz -C ../petri-host-sdk
         test -f ../petri-host-sdk/packages/host-sdk/package.json
         test -f ../petri-host-sdk/packages/host-protocol/package.json
-        node -e "const fs=require('fs'),path=require('path');const write=(dir,commit)=>fs.writeFileSync(path.join(dir,'.provisioned-from-mirror.json'),JSON.stringify({schemaVersion:1,commit})+'\n');write('../petri-kernel',process.argv[1]);write('../petri-host-sdk',process.argv[2]);" "$kernel_commit" "$host_commit"
+        curl -fsSL -u "$KERNEL_FETCH_AUTH" "$KERNEL_FETCH_URL/packages-${runtime_kit_commit}.tar.gz" -o /tmp/petri-runtime-kit-packages.tar.gz
+        tar -xzf /tmp/petri-runtime-kit-packages.tar.gz -C ../petri-runtime-kit
+        test -f ../petri-runtime-kit/packages/runtime-kit/package.json
+        test -f ../petri-runtime-kit/packages/runtime-kit/src/index.js
+        node -e "const fs=require('fs'),path=require('path');const write=(dir,commit)=>fs.writeFileSync(path.join(dir,'.provisioned-from-mirror.json'),JSON.stringify({schemaVersion:1,commit})+'\n');write('../petri-kernel',process.argv[1]);write('../petri-host-sdk',process.argv[2]);write('../petri-runtime-kit',process.argv[3]);" "$kernel_commit" "$host_commit" "$runtime_kit_commit"
         test -e host/packages/kernel/index.js
         test -e host/packages/std/observability.js
         test -e host/packages/host-sdk/index.js
         test -e host/packages/host-protocol/index.js
-        echo "provisioned petri-kernel@${kernel_commit:0:7} + petri-host-sdk@${host_commit:0:7}"
+        test -e host/packages/runtime-kit/src/index.js
+        echo "provisioned petri-kernel@${kernel_commit:0:7} + petri-host-sdk@${host_commit:0:7} + petri-runtime-kit@${runtime_kit_commit:0:7}"

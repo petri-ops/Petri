@@ -1,16 +1,16 @@
 # Petri Desktop（格物）项目指令
 
-Petri Desktop（格物）= Electron 桌面应用 + Vite SPA 前端 + MCP Server：跑在本机的通用 agent 内核 + 按需安装的垂直领域内容（本地主权 · 全链可审计 · 证据自证）。
+Petri Desktop（格物）= Electron + Vite SPA + MCP Server：跑在本机的通用 agent 内核 + 按需安装的垂直领域内容（本地主权 · 全链可审计 · 证据自证）。
 
-**唯一工程指令**：本文件是所有 AI Agent 共用的唯一工程指令；`CLAUDE.md` 只是兼容路由，不得各自维护第二套规范，也不得在入口/临时 prompt/聊天记录中复制状态。冲突时以 Git / SQLite / Artifact Truth / Acceptance 证据与 canonical 文档为准。文档入口 [`docs/README.md`](docs/README.md) · 治理规则 [`docs/document-governance.md`](docs/document-governance.md) · 机器目录 [`docs/DOC-REGISTRY.json`](docs/DOC-REGISTRY.json)。
+**唯一工程指令**：所有 AI Agent 共用本文件；`CLAUDE.md` 仅兼容路由，不得另立规范或复制状态。冲突以 Git/SQLite/Artifact Truth/Acceptance 与 canonical 文档为准。入口 [`docs/README.md`](docs/README.md) · 治理 [`docs/document-governance.md`](docs/document-governance.md) · 目录 [`docs/DOC-REGISTRY.json`](docs/DOC-REGISTRY.json)。
 
 ## 阶段口径（最高优先级）
 
 - **G0 永久 `maintained`**（Living Foundation：长期维护、回归最高阻断）+ **G1 进行中**（按 `acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md` 逐项发令；之后按「通用 agent 内核 + 领域包」方向）。
 - 收口笔录用语统一写 **「G0 永久 maintained · G1 进行中（六序按令推进）」**；不写旧句「G0 开发期常态 · 不外推 packaged/Provider/GA」（字面 `G0 开发期` 是 block491 机器锚点，不得删改），不列举未做项。
-- 常态事实（不是待办缺口、不是缺陷）：`qualificationEligible:false` 是 G0 常态；诚实红不伪造不补拍；历史版本标签不是 GA（以 Releases 页现读）；`Result Studio` 已退役（产物回 core 原生 viewer，旧 `implemented_unverified / experimental` 标签作废）；历史证据不冒充 G1 资格证据；观感零代签；`dev Electron 边界内 verified` / `packaged 边界内 verified` 即当前阶段最高证据等级，不需补 G1+ 的 Provider/GA。
-- 六序内的本地文档/证据工作按序推进，不需重复申请口令；**对外动作**（真人样本投放/发布/远程分发）与**外部采购**（签名证书/公证）逐项等主人发令、不催不动；签名/公证是 G1 可选**非硬门**（到位前不翻 `supported`、不伪造签名证据、未签名限制写进发布说明）；EXECUTION-PLAN 逐包发令，不由 Agent 加速。
-- 方向层变更（进 G1 之后规划方向 / 推翻已裁事项 / 北极星与人设改字）须主人显式裁决。
+- 常态事实（非待办缺口/缺陷）：`qualificationEligible:false` 是 G0 常态；诚实红不伪造不补拍；历史版本标签不是 GA；`Result Studio` 已退役（产物回 core 原生 viewer，旧标签作废）；历史证据不冒充 G1 资格证据；观感零代签；`dev Electron 边界内 verified` / `packaged 边界内 verified` 即当前阶段最高证据，不需补 G1+ 的 Provider/GA。
+- 六序内本地文档/证据按序推进，不重复申请口令；**对外动作**（真人样本投放/发布/远程分发）与**外部采购**（签名证书/公证）逐项等主人发令、不催不动；签名/公证是 G1 可选**非硬门**（到位前不翻 `supported`、不伪造签名证据、未签名限制写进发布说明）；EXECUTION-PLAN 逐包发令，Agent 不加速。
+- 方向层变更（G1 后规划方向 / 推翻已裁事项 / 北极星与人设改字）须主人显式裁决。
 
 ## 产品个性（对标不改魂 · 2026-10-12 用户裁决）
 
@@ -21,42 +21,42 @@ Petri Desktop（格物）= Electron 桌面应用 + Vite SPA 前端 + MCP Server�
 
 ## 技术栈与目录
 
-Electron 主进程 `src/main.js`（行为多落在 `src/main/` 与 `src/ipc/`）· 前端 React 18 + Vite + TS `frontend/src/` · MCP 工具真实注册在 `host/server/mcp/registry.js` + `host/server/agent-tools/`（`src/mcp-server.js` 只是 stdio 壳）· 数据 better-sqlite3（桌面 `src/database/` + `src/migrations/`，后端 `host/server/db/`）。目录：`src/{main,ipc,preload.js,migrations,database,plugin-manager.js,mcp-server.js}` · `frontend/src/{pages,components,hooks,lib/desktopBridge.ts,themes}` · `test/`（Node 测试；前端测试同目录）· `host/`（`server/`、`shared-backend/`、`shared-packages/`；`packages/` 为目录，含 12 个包级符号链接：kernel 6 包 → `../../../petri-kernel/packages/<pkg>`，host 6 包 → `../../../petri-host-sdk/packages/<pkg>`）。路由以 `frontend/src/App.tsx` 现读为准；分析能力由插件与 artifact 内核承载。规模数字一律现读，不写死。
+Electron 主进程 `src/main.js` · 前端 React 18 + Vite + TS `frontend/src/` · MCP 工具注册在 `host/server/mcp/registry.js` + `host/server/agent-tools/` · 数据 better-sqlite3（后端 `host/server/db/`）。目录：`src/{main,ipc,preload.js,migrations,database,plugin-manager.js,mcp-server.js}` · `frontend/src/{pages,components,hooks,lib/desktopBridge.ts,themes}` · `test/` · `host/`（`server/`、`shared-backend/`、`shared-packages/`、`packages/`（13 个包级符号链接 → `../../../petri-kernel/packages/<pkg>`、`../../../petri-host-sdk/packages/<pkg>`、`../../../petri-runtime-kit/packages/runtime-kit`））。路由以 `frontend/src/App.tsx` 现读为准；分析能力由插件与 artifact 内核承载；规模现读。
 
 ## 关键规范
 
 1. 前端 TypeScript strict；Electron IPC 必须经 `lib/desktopBridge.ts`，渲染进程禁直引 electron/node 内建。
-2. MCP 工具真实注册处 = `host/server/mcp/registry.js`（`listTools()`/`callTool()` 单入口）与 `host/server/agent-tools/`；`src/mcp-server.js` 不得声明工具。
-3. 状态管理 React useState + 自定义 hooks，**禁止 zustand**；路由页面在 `pages/`，非页面组件 `_` 前缀；样式 CSS Modules；组件函数式 + 命名导出；工具函数 `lib/` 按功能分组。
-4. 新增 IPC 通道先在 `src/ipc/channels.js` 登记（唯一注册表），再在 `preload.js` 加同名包装（保持自包含字面量）；漂移由 `test/ipc-channels-registry.test.mjs` 双向守护。
-5. 改行为前先读：`SimpleChat.tsx`（`conversationRunStore`）、`ReviewMode.tsx` + `pages/project-workspace.tsx`、`src/main.js` 与 `src/ipc/`；体积由 `npm run gate:code-size` 守护。
+2. MCP 工具注册处 = `host/server/mcp/registry.js`（`listTools()`/`callTool()` 单入口）与 `host/server/agent-tools/`；`src/mcp-server.js` 不得声明工具（仅 stdio 壳）。
+3. 状态 React useState + 自定义 hooks，**禁止 zustand**；路由页在 `pages/`，非页面组件 `_` 前缀；样式 CSS Modules；组件函数式 + 命名导出；工具函数 `lib/` 按功能分组。
+4. 新增 IPC 通道先在 `src/ipc/channels.js` 登记（唯一注册表），再在 `preload.js` 加同名包装（自包含字面量）；漂移由 `test/ipc-channels-registry.test.mjs` 双向守护。
+5. 改行为前先读：`SimpleChat.tsx`（`conversationRunStore`）、`ReviewMode.tsx` + `pages/project-workspace.tsx`、`src/main.js`、`src/ipc/`；体积由 `npm run gate:code-size` 守护。
 6. Lint 债务见 `eslint-suppressions.json`（**新增违规即红**，存量只缩不放；豁免须 `--suppress-all` + reason，禁止全局关规则）。
-7. 新增功能：路由页 `frontend/src/pages/` · 类型 `*.types.ts` · 测试同目录 `*.test.ts` · MCP 工具在 core registry 登记。委派契约见 `.agents/skills/petri-dev-infra/templates/delegation-contract.md`（主 Agent 终审）。
-8. 内核/Host SDK 独立仓协作：`host/packages/<pkg>` 是符号链接，**不要直接改其中文件**；源码真源在 `../petri-kernel`（6 包，pin `kernel-repo.pin.json`）与 `../petri-host-sdk`（host 5+1 包 + 自包含 kernel 侧快照，pin `host-sdk-repo.pin.json`）。改动流程：在对应独立仓提交并跑其 `npm run check` → 更新本仓对应 pin 的 `commit`（冻结面哈希变化须 owner 裁决）→ 跑 `npm run gate:kernel-repo`（`scripts/kernel-repo-pin-gate.mjs` 校验两仓 HEAD/干净工作区/12 个符号链接/版本/冻结 SHA；host 仓 `versions.json.vendoredPackages` 快照包不计入 host pin 包集合与符号链接映射）。`../petri-host-sdk` 自包含快照（`std`/`kernel-sdk-ts`/`kernel`/`kernel-cli`/`kernel-adapters/storage/file-storage.js`/ORCH-2 ADR）由 `packages/vendor.lock.json` 锁定，kernel 侧命中这些路径后需在 host 仓 `npm run vendor:sync` 重新同步，详见 `../petri-host-sdk/docs/VENDORING.md`。`electron-builder.yml` 只从 host 仓打包 `host-*/**`，不重复打包其快照。
+7. 新增功能：路由页 `frontend/src/pages/` · 类型 `*.types.ts` · 测试同目录 `*.test.ts` · MCP 工具在 core registry 登记。委派契约 `.agents/skills/petri-dev-infra/templates/delegation-contract.md`（主 Agent 终审）。
+8. 独立仓协作（kernel / host-sdk / runtime-kit）：`host/packages/<pkg>` 是符号链接，**不要直接改其中文件**；真源在 `../petri-kernel`、`../petri-host-sdk`、`../petri-runtime-kit`（pin 见 `kernel-repo.pin.json` / `host-sdk-repo.pin.json` / `runtime-kit-repo.pin.json`）。流程：独立仓提交并跑 `npm run check` → 更新 pin 的 `commit`（冻结面哈希变化须 owner 裁决）→ 跑 `npm run gate:kernel-repo`（三仓 HEAD/干净/13 链接/版本/冻结 SHA；`gate:runtime-kit` 专项；host `vendoredPackages` 不计入 pin 包集合与链接映射）。host-sdk 快照由 `packages/vendor.lock.json` 锁定（更新走 `vendor:sync`，见 `../petri-host-sdk/docs/VENDORING.md`）；`electron-builder.yml` 只从 host 仓打包 `host-*/**`。
 
 ## 开发命令（清单以 `package.json` 现读为准）
 
-- 开发：`npm run dev` / `dev:electron`；前端 `cd frontend && npm run dev|build`；构建 `build:all|build:mac|build:win`。
-- 验证：`test:changed:list` → `test:changed`（默认定向）；`test:files --prefix frontend -- <files>`；必跑门禁 `docs:check`、`ui:audit:check`、`hygiene:check`、`skills:check`（秒级）。
+- 开发：`npm run dev`/`dev:electron`；前端 `cd frontend && npm run dev|build`；构建 `build:all|build:mac|build:win`。
+- 验证：`test:changed:list` → `test:changed`（默认定向）；`test:files --prefix frontend -- <files>`；必跑 `docs:check`/`ui:audit:check`/`hygiene:check`/`skills:check`。
 - 度量与回写：`metrics:project`、`ledger:write`、`docs:touch:monitor`。
-- 收口：`npm run closeout`（fail-fast 聚合，门数现读；`closeout:full` 冷启动全量）；`verify:clean`（临时 checkout 跑 CI 等价门禁）；`verify -- <flow>`（dev-verify 实机）；全量 `npm run check` / `test:all:workspace` 默认不跑，留发布前/CI。
+- 收口：`npm run closeout`（fail-fast 聚合；`closeout:full` 全量）；`verify:clean`（临时 checkout CI 等价门禁）；`verify -- <flow>`（dev-verify 实机）；全量 `npm run check`/`test:all:workspace` 默认不跑，留发布前/CI。
 
 ## 治理、收口与验证
 
-- 会话开始先读 `docs/AUDIT-LOG.md`（先 🔴 阻塞、再 🟢 待合并），再核对 Git / 运行时 / Acceptance；非主 agent 的发现追加进该文件并提交；处理完改对应条目 ✅ 并在处理记录登记；完整恢复顺序见 `.agents/skills/petri-project-governance/SKILL.md`。
-- 计划 / Goal / 工作包 / 收口 / Handoff / 归档 / Worktree → `$petri-project-governance`；日常实践、委派、卫生、实机验收 → `$petri-dev-infra`；代码评审 → `$petri-code-review`（**七维度**评审 + P1/P2/Minor 分级，P1 修复后方可收口）；UI 设计与验收 → `$petri-ui-design`；样式/主题 → `$petri-css-theme`（写样式后必跑 theme-token-contract.test.ts）。
-- **单工作包串行**：同一时间只有一个 active 工作包，收口后才开下一个；委派只用于包内拆分。并行唯一条件：truthDomain / touchSurface / sharedBaselines 三面不相交。
-- **收口门禁（G3 canonical）**：可执行清单与顺序 → `.agents/skills/petri-project-governance/references/STAGE-CLOSEOUT-CHECKLIST.md`。`closeout` 全绿是必要非充分条件；未跑 `docs:reconcile` 并通过 `docs:check` 不得宣布 `completed / qualified / verified`；定向通过不得表述为全量通过；未知 WIP 存在时不批量搬/删/提交文档；Acceptance 证据不得被普通文档归档替代；当前状态必须回写 canonical roadmap / handoff / 工作包。
-- **定向验证（G4 canonical 见 `.agents/skills/petri-project-governance/SKILL.md`）**：默认只跑与改动面相关的测试（`test/impact-map.json` + `test:changed`）；影响未知 fail-closed 升级全量，不得静默漏测；`docs:check` / `ui:audit:check` 必跑；收口报告如实声明未验证范围。
-- **单一真源（G5 canonical）**：任何事实只有一个 canonical 家；不得造第二套 executor / Job / Artifact / Workflow / Loop / 项目状态 / UI 真值；Agent skill canonical 只在 `.agents/skills/`。
+- 会话开始按 `.agents/skills/petri-project-governance/SKILL.md` 恢复顺序执行：先读 `docs/AUDIT-LOG.md`（🔴 阻塞先、🟢 待合并），核对 Git/运行时/Acceptance；非主 agent 发现追加并提交，处理完改 ✅ 登记。
+- 计划/Goal/工作包/收口/Handoff/归档/Worktree → `$petri-project-governance`；日常/委派/卫生/实机验收 → `$petri-dev-infra`；评审 → `$petri-code-review`（**七维度** + P1/P2/Minor，P1 修复后方可收口）；UI → `$petri-ui-design`；样式/主题 → `$petri-css-theme`（写样式后必跑 theme-token-contract.test.ts）。
+- **单工作包串行**：同一时间只有一个 active 包，收口后才开下一个；委派只用于包内拆分。并行条件：truthDomain/touchSurface/sharedBaselines 三面不相交。
+- **收口门禁（G3 canonical）**：清单与顺序 → `.agents/skills/petri-project-governance/references/STAGE-CLOSEOUT-CHECKLIST.md`。`closeout` 全绿是必要非充分；未跑 `docs:reconcile` 且 `docs:check` 通过不得宣布 `completed/qualified/verified`；定向通过≠全量通过；未知 WIP 不批量搬/删/提交；Acceptance 证据不得被归档替代；状态回写 canonical roadmap/handoff/工作包。
+- **定向验证（G4 canonical 见 `.agents/skills/petri-project-governance/SKILL.md`）**：默认只跑改动面相关测试（`test/impact-map.json` + `test:changed`）；影响未知 fail-closed 升全量，不得静默漏测；`docs:check`/`ui:audit:check` 必跑；收口报告如实声明未验证范围。
+- **单一真源（G5 canonical）**：任何事实只有一个 canonical 家；不得造第二套 executor/Job/Artifact/Workflow/Loop/项目状态/UI 真值；skill canonical 只在 `.agents/skills/`。
 - **回归→门禁（G6 canonical 见 governance skill「Convert recurring defects into gates」）**：同类缺陷第二次出现必须转化为机械门禁。
-- **Agent Skill 发现桥**：`.claude/skills/` 与 `.codebuddy/skills/` 只用同名相对符号链接指向 `../../.agents/skills/<name>`，禁止第二份副本；新增/改名/删除 skill 必须同步补齐两桥。Windows 需 `git config core.symlinks true`（退化由 `hygiene:check` 检项 4 兜住）。Worktree 纪律休眠（`docs/worktree-governance.md` 重开条件不成立不得建）。
+- **Agent Skill 发现桥**：`.claude/skills/`、`.codebuddy/skills/` 仅用同名相对符号链接指向 `../../.agents/skills/<name>`，禁止第二份副本；增/改/删 skill 必须同步两桥。Windows 需 `git config core.symlinks true`（`hygiene:check` 检项 4 兜住）。Worktree 休眠（`docs/worktree-governance.md` 条件不成立不得建）。
 
 ## 决策建议器与下一步提示
 
-- **决策建议器（Jev/Laya）到点即跑**（用户裁决 2026-09-24）：时点表、命令、选型与红线 canonical → `.agents/skills/petri-dev-infra/references/DEV-DECISION-TOOLS.md`（G7）；确定性规则优先于模型；零建议/降级如实记录、不是故障。
-- **Skill 使用透明度**：交付收尾标 `〔skills: … · jev×N〕`；`jev×N` 每轮**重跑** `npm run decision:session` 取本轮增量——**复用上一轮数字即违规**；零次标 `jev×0`；只标真实使用的。
-- **下一步提示**（2026-10-25 裁决，强制）：每次任务完成/交付按 `.agents/skills/petri-project-governance/references/NEXT-STEP-BRIEF.md`（唯一 canonical，G1）输出：Jev 单一建议 + confidence + 范围 + 蓝图进展；禁止「或」式多选、禁止编造计数、不列 G1+；建议是 advice，未获发令不得开工（预授权除外）。
+- **决策建议器（Jev/Laya）到点即跑**（2026-09-24 裁决）：时点表/命令/选型/红线 → `.agents/skills/petri-dev-infra/references/DEV-DECISION-TOOLS.md`（G7）；确定性规则优先；零建议/降级如实记录。
+- **Skill 使用透明度**：交付收尾标 `〔skills: … · jev×N〕`；每轮**重跑** `npm run decision:session` 取增量（**复用上轮数字即违规**）；零次标 `jev×0`；只标真实使用的。
+- **下一步提示**（2026-10-25 裁决，强制）：每次交付按 `.agents/skills/petri-project-governance/references/NEXT-STEP-BRIEF.md`（唯一 canonical，G1）输出 Jev 单一建议 + confidence + 范围 + 蓝图进展；禁止「或」式多选、编造计数、列 G1+；建议未获发令不得开工（预授权除外）。
 
 ## 用户偏好 canonical（2026-11-20 定稿 · 详见 `docs/user-preferences-codification.md` · 本段增删须用户显式裁决）
 

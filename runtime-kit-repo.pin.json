@@ -2,14 +2,15 @@
   "schemaVersion": 1,
   "kind": "runtime-kit-repo-pin",
   "repo": "../petri-runtime-kit",
-  "commit": "c02af076b7b9d5e44fc44289f74dd334ff7f2710",
-  "tag": "v0.1.0",
+  "commit": "9069521cd6cb12806eefaca0b7d44816d0afb816",
+  "tag": "v0.1.1",
   "packagesDir": "host/packages",
   "packages": {
-    "@petri/runtime-kit": "0.1.0"
+    "@petri/runtime-kit": "0.1.1"
   },
-  "runtimeKitFreezeSha256": "125a2f19100d524e2954f257afb957e105c3d4ff66f571735b87ea65a36aec56",
+  "runtimeKitFreezeSha256": "f428b63fc0a8c92f481214ee54fc3e9865e0840b81b3913d3051156bb572c447",
   "tags": [
-    "v0.1.0"
+    "v0.1.0",
+    "v0.1.1"
   ]
 }
