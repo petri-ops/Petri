@@ -78,7 +78,7 @@
 
 | 状态 | 日期 | 事项 | 处置边界 |
 | --- | --- | --- | --- | --- |
-| 🚧 | 2026-12-16 | **RUNTIME-HOTSWAP 启动（P1 进行中）**：核心层热更新与不中断切换规划落档（P1–P7），P1 槽与清单基础模块 `src/main/runtime-slots.js` + 定向测试。 | 文档=docs/runtime-hotswap-plan-2026-12-16.md | RUNTIME-HOTSWAP-2026-12-16 / ACTIVE |
+| ✅ | 2026-12-17 | **RUNTIME-HOTSWAP 已收口（P1–P7 完成 · closeout 31/31 PASS · 证据 acceptance/runtime-hotswap-2026-12-16/）**：槽布局/manifest 校验、PETRI_RUNTIME_ROOT 加载、蓝绿编排与 idle 排空切换、快照与迁移 lint、运行时 feed、壳 detach/attach、打包态真机演练（切 0.0.7→0.0.8 快照/手动回滚/坏槽 0.0.9 自动回滚隔离/detach→attach 同 pid）；演练前置修复 shared-packages+typescript 打包缺失与 `_internal/snapshot` db 作用域；打包态演练在沙箱环境使用 --no-sandbox；P3b 双端口零排队留 v2。 | 证据=acceptance/runtime-hotswap-2026-12-16/ | RUNTIME-HOTSWAP-2026-12-16 / COMPLETED |
 | ✅ | 2026-12-15 | **KERNEL-SDK-ALIYUN-BOUNDARY-REVIEW 已收口**：阿里云部署边界评审/风险 D1–D9/分步方案与验收标准落档；只评审，未操作云、未发布。 | 文档=docs/aliyun-deployment-boundary-review-2026-12-15.md | KERNEL-SDK-ALIYUN-BOUNDARY-REVIEW / COMPLETED |
 | ✅ | 2026-12-15 | **本地 protocol 回环验证工作包 已收口**：独立 protocol v1 server + petri-server 网络 client；鉴权/事件流/tool_call 回调/状态持久化重启恢复/断线重连 E2E 通过；冻结 schema 未改。 | 证据=acceptance/protocol-loopback-2026-12-15/ | LOCAL-PROTOCOL-LOOPBACK / COMPLETED |
 | ✅ | 2026-12-15 | **收尾整理工作包 已收口**：shim/binder 台账、三层+9 README、canonical/helper/常量/导出与缓存清理、边界入口统一（S6–S9 合并）、归档索引；HK 5/5、Golden 5/5、边界 75/41 0 违规。 | 证据=acceptance/closeout-cleanup-2026-12-15/ | REPO-CLOSEOUT-CLEANUP / COMPLETED |

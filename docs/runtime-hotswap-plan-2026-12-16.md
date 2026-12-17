@@ -2,7 +2,7 @@
 
 - **工作包**：`RUNTIME-HOTSWAP-2026-12-16`（BLOCK 形态 · 多工作面 · 跨会话 · 架构 + 数据模型）
 - **用户发令**：2026-12-16「可以的 做个详细的规划 开冲吧」（承接同日关于 kernel/host 脱离与不中断更新的讨论）
-- **状态**：`active`（P1–P7 完成 · P7 打包态真机演练含热切/回滚/自动回滚/detach→attach 全绿；P3b 双端口零排队为 v2 待后续；closeout 收口待跑）
+- **状态**：`completed`（P1–P7 完成 · closeout 31/31 PASS · P7 打包态真机演练含热切/回滚/自动回滚/detach→attach 全绿；P3b 双端口零排队为 v2 后续）
 - **truthDomain**：`runtime-hotswap`
 - **非目标**：Electron 壳二进制热替换、kernel/host npm 发布或远端仓、protocol v1 冻结 schema 改动、Postgres/Redis、阿里云操作、跨机器同步
 
@@ -158,6 +158,7 @@ v1 切换策略（**idle 边界切换**）：
 ## 9. 进度记录
 
 - 2026-12-16：P0 规划落档（本文档）。
+- 2026-12-17：**收口完成**——`npm run closeout` 31/31 PASS（`gate:console` 收敛 `_backend-ports.js` console 调用至基线内）；canonical 回写 DOC-REGISTRY（status=completed）/README 513t/AUDIT-LOG；P1–P7 全部交付，证据 `acceptance/runtime-hotswap-2026-12-16/{dev-drill,packaged-drill}.json`。诚实边界：打包态演练在沙箱环境使用 `--no-sandbox`；P3b 双端口零排队为 v2 后续；未 push。
 - 2026-12-17：**P6 attach 接线 + 打包态 detach→attach 实机通过**——`runtime-hotswap-wiring.js` 写全 `runtime-state.json`（pid/version/minShellVersion/dataDir/slot/port）；`_backend-ports.selectBackendPorts` 接入 `runtime-detach.evaluateAttach`（pid 存活 + dataDir 同源 + 壳版本 ≥ minShellVersion，拒绝时回落独立端口并留日志）；`main.js` 启动读取 runtime-state 传入判据；新增 `test/runtime-attach.test.mjs` 3/3 PASS。打包演练扩展：壳 B 以 `PETRI_DETACH_SERVER_ON_QUIT=1` 启动并优雅退出 → server 存活（同 pid，runtime-state 落盘）→ 新壳 C 启动 attach 既有进程（同 pid、日志 `attaching, no spawn`）→ 显式排水清理；`packaged-drill.json` 步骤含 `detach_on_quit`/`attach_on_restart`/`detached_server_cleanup` 且 `ok:true`。
 - 2026-12-16：**P7 打包态真机演练通过**——`scripts/runtime-hotswap-packaged-drill.mjs` 以 electron-builder 产出的 `dist/mac-arm64/Petri.app`（0.0.7）+ 真实 petri-server + 真实 SQLite 跑通：槽 0.0.7 启动健康 → preload IPC `window.petri.hotswap.switch('0.0.8')` 经 CDP 驱动（旧 pid 退出、新 pid 健康、真实快照 `0.0.7-to-0.0.8.db` 954KB、runtime-state.json 指向 0.0.8）→ 手动回滚（restoreSnapshot=true，DB 恢复、健康回 0.0.7）→ 坏槽 0.0.9（server.js exit 77）健康失败自动回滚 0.0.7 并隔离（`quarantine/0.0.9-*`）；证据 `acceptance/runtime-hotswap-2026-12-16/packaged-drill.json`（`ok:true`、退出后后端停止）。演练前置修复（真实打包缺陷）：①`electron-builder.yml` 补 `host/shared-packages` extraResources 与 `node_modules/typescript`（打包态主进程 scheme.js 加载 shared-packages、后端 code-graph 加载 typescript，缺则主进程崩/health readiness=false）；②`build/afterPack.js` asar 同步注入 shared-packages；③`host/server/routes/index.js` 内部路由补 `db = require('../db').getDatabase()`（此前 `/api/_internal/snapshot` 报 `db is not defined`，由真机演练抓出）。
 - 2026-12-16：**P7 dev 级演练通过**——`scripts/runtime-hotswap-drill.mjs` 以真实子进程 stub petri-server 跑通完整链路：激活 1.0.0 → 在途 busy 阻断切换 → 切 1.1.0（旧 pid 退出、快照 `1.0.0-to-1.1.0.db` 生成）→ 手动回滚 1.0.0 → 1.2.0 健康检查失败自动回滚并隔离（`quarantine/1.2.0-*`）；证据归档 `acceptance/runtime-hotswap-2026-12-16/dev-drill.json`（`ok:true`）。边界：dev 级（未打包、stub 后端），打包态真机演练与 P3b 双端口零排队切换不在本轮，工作包保持 `active` 不标 `completed`。

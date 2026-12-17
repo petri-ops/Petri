@@ -5429,12 +5429,12 @@
       "id": "RUNTIME-HOTSWAP-2026-12-16",
       "path": "docs/runtime-hotswap-plan-2026-12-16.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "runtime-hotswap",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "lastVerifiedAt": "2026-12-16",
+      "lastVerifiedAt": "2026-12-17",
       "tags": [
         "runtime",
         "hot-swap",
@@ -5443,7 +5443,7 @@
         "host-sdk",
         "work-package"
       ],
-      "notes": "核心层（kernel + host-sdk + petri-server + 前端 SPA）蓝绿热切换与不中断更新规划：app 外版本槽、manifest 三级校验、idle 边界排空切换、expand-contract 迁移与快照回滚、attach 式壳重启；P1–P7 分阶段，逐阶段验收。G0 永久 maintained · G1 进行中（六序按令推进）。"
+      "notes": "核心层（kernel + host-sdk + petri-server + 前端 SPA）蓝绿热切换与不中断更新：app 外版本槽、manifest 三级校验、idle 边界排空切换、expand-contract 迁移与快照回滚、运行时 feed、attach 式壳重启；P1–P7 完成，closeout 31/31 PASS，证据 acceptance/runtime-hotswap-2026-12-16/（dev + 打包态真机演练含热切/回滚/自动回滚/detach→attach）；P3b 双端口零排队为 v2 后续。G0 永久 maintained · G1 进行中（六序按令推进）。"
     }
   ],
   "lastUpdated": "2026-12-16"
