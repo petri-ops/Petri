@@ -10,11 +10,31 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 251,
+    "documentCount": 252,
     "lastUpdated": "2026-12-17",
-    "managedMarkdown": 226
+    "managedMarkdown": 227
   },
   "documents": [
+    {
+      "id": "PETRI-ARCHITECTURE-OVERVIEW-2026-12-17",
+      "path": "docs/architecture/petri-architecture-overview-2026-12-17.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": true,
+      "truthDomain": "petri-architecture-overview",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-17",
+      "lastVerifiedAt": "2026-12-17",
+      "tags": [
+        "architecture",
+        "overview",
+        "layers",
+        "runtime",
+        "reuse"
+      ],
+      "notes": "Petri Desktop 架构总览（软件架构师视角）：定位/原则/分层/运行视图/独立仓与单源挂载/数据/扩展/治理/边界。"
+    },
     {
       "id": "RUNTIME-KIT-HOST-CONTRACT-ADR-2026-12-17",
       "path": "docs/runtime-kit-host-contract-adr-2026-12-17.md",
