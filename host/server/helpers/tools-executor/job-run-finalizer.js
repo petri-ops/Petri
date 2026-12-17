@@ -4,7 +4,7 @@
 const { createJobRunFinalizerFactory } = require('../../../packages/kernel-adapters/tools/job-run-finalizer.js');
 
 module.exports = createJobRunFinalizerFactory({
-    logger: require('../../../shared-backend/logger'),
+    logger: require('../../../packages/kernel-adapters/lib/logger.js'),
     logError: require('../../../shared-backend/error-log').logError,
     createResultArchive: require('../../packs/result-studio/result-archive').createResultArchive,
     decodeRDeparseManifest: require('../../../shared-backend/r-deparse-decode').decodeRDeparseManifest,

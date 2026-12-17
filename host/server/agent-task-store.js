@@ -945,7 +945,7 @@ function serializeFilesChanged(filesChanged) {
 // BLOCK-31 P1: filesChanged 为可选权威清单（agent-files-changed.js 聚合产物），
 // 传空/缺省时保留列中原值（COALESCE）。
 function markAgentTaskDone(taskId, filesChanged) {
-  try { require('./helpers/agent/agent-pause').clear(String(taskId)); } catch { /* best-effort */ }
+  try { require('../packages/kernel/agent/agent-pause.js').clear(String(taskId)); } catch { /* best-effort */ }
   stmts.updateStatus.run(
     'done',
     'completed',
@@ -962,7 +962,7 @@ function markAgentTaskDone(taskId, filesChanged) {
 }
 
 function markAgentTaskFailed(taskId, error, filesChanged) {
-  try { require('./helpers/agent/agent-pause').clear(String(taskId)); } catch { /* best-effort */ }
+  try { require('../packages/kernel/agent/agent-pause.js').clear(String(taskId)); } catch { /* best-effort */ }
   stmts.updateStatus.run(
     'failed',
     'failed',
@@ -1111,7 +1111,7 @@ function isAgentTaskCancellationRequested(taskId) {
 }
 
 function markAgentTaskCancelled(taskId, filesChanged) {
-  try { require('./helpers/agent/agent-pause').clear(String(taskId)); } catch { /* best-effort */ }
+  try { require('../packages/kernel/agent/agent-pause.js').clear(String(taskId)); } catch { /* best-effort */ }
   stmts.updateStatus.run(
     'cancelled',
     'cancelled',

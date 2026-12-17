@@ -132,8 +132,8 @@ test('删档 5：零引用导出/类型已裁剪，未确认的公共面相容�
 
 test('删档 6：过期文档描述已修正（ledger 计数、API 草案、agent-kernel plan）', () => {
   const ledger = read('docs/shim-retirement-ledger.md');
-  assert.ok(ledger.includes('## 1. shared-backend shim（25）'));
-  assert.ok(ledger.includes('## 2. petri-server/helpers 薄 shim（22）'));
+  assert.ok(ledger.includes('## 1. 已退场薄 shim（46'));
+  assert.ok(ledger.includes('## 2. 保留 host binder（24'));
   assert.equal(ledger.includes('薄 shim（28）'), false);
   assert.equal(/\| `core\/shared-backend\/loop-controller\.js` \|/.test(ledger), false);
   assert.ok(ledger.includes('PETRI-REDUNDANCY-CLEANUP-2026-12-15 删档清理'));

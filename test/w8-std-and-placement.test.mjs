@@ -19,9 +19,8 @@ test('W8-08 std isPlainObject 语义与既有实现逐字一致', () => {
   assert.equal(isPlainObject([]), false);
   assert.equal(isPlainObject(null), false);
   assert.equal(isPlainObject('x'), false);
-  // KERNEL-SDK-S4/S9：实现迁入 kernel/agent（旧路径薄 shim）；std 单源引用在实现处校验。
-  const shim = read('host/server/helpers/agent/json-schema-subset.js');
-  assert.match(shim, /packages\/kernel\/agent\/json-schema-subset\.js/);
+  // HOST-REFACTOR-BF C：旧路径薄 shim 已退场（helper 文件不存在），直接消费 kernel 真源
+  assert.equal(fs.existsSync(path.join(ROOT, 'host/server/helpers/agent/json-schema-subset.js')), false, '旧 thin shim 应已退场');
   const caller = read('host/packages/kernel/agent/json-schema-subset.js');
   assert.match(caller, /require\('\.\.\/\.\.\/std\/is-plain-object'\)/);
   assert.doesNotMatch(caller, /^function isPlainObject\(/m);

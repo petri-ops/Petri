@@ -156,8 +156,8 @@ test('every representative P6 bound runtime ancestor selects the canonical sourc
   for (const file of [
     'host/shared-backend/result-changeset-service.js',
     'host/shared-backend/result-studio-table-query.js',
-    'host/shared-backend/llm-providers/index.js',
-    'host/shared-backend/ai-usage-helper.js',
+    'host/shared-backend/execution-context.js',
+    'host/shared-backend/execution-provenance.js',
     'src/migration-runner.js',
     'src/migrations/001_result_studio.sql',
     'frontend/src/components/result-studio/ScientificInteractionViewer.module.css',

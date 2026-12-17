@@ -13,7 +13,7 @@
 
 const agentTaskStore = require('../../agent-task-store');
 const dbMod = require('../../db');
-const agentPause = require('../../helpers/agent/agent-pause');
+const agentPause = require('../../../packages/kernel/agent/agent-pause.js');
 const { buildTeamView, stopTeam } = require('../../helpers/agent/agent-team');
 
 function userIdOf(req) {

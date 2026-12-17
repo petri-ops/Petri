@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
-const { buildRunUsageEvent } = require('../host/server/helpers/model/run-usage.js');
+const { buildRunUsageEvent } = require('../host/packages/kernel/model/run-usage.js');
 
 const META = {
   conversationId: 'conv_1',

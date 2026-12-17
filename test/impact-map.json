@@ -281,8 +281,8 @@
         "host/server/server.js",
         "host/server/helpers/task/stale-running-reconciler.js",
         "host/shared-backend/execution-admission.js",
-        "host/shared-backend/budget-constants.js",
-        "host/shared-backend/llm-providers/io-transcript.js",
+        "host/packages/kernel/lib/budget-constants.js",
+        "host/packages/kernel-adapters/providers/io-transcript.js",
         "host/shared-backend/result-studio-table-query.js",
         "host/shared-backend/result-plugin-validator.js",
         "host/server/helpers/model3d/mesh-assets.js",
@@ -379,7 +379,7 @@
       "note": "BLOCK-338 流式 stall 看门狗：gateway 单点接入 + llm-client 首 token 重试 + reason 词表；两个脚本=复现证据（真 provider + mock SSE）与实机三场景，只随本包定向测试与文档门。",
       "patterns": [
         "host/shared-backend/llm-providers/stream-stall-watchdog.js",
-        "host/shared-backend/llm-providers/model-gateway.js",
+        "host/packages/kernel-adapters/providers/model-gateway.js",
         "host/server/helpers/llm-client.js",
         "host/server/helpers/decision/reason-codes.js",
         "host/server/routes/ai-chat.js",
@@ -806,7 +806,7 @@
       "id": "block224-model-selector-depth",
       "note": "BLOCK-224 Q9 D1+D2 — 模型目录状态诚实（加载/发现失败/缺密钥/隐藏）+ 每模型可见性/上下文/默认思考；菜单抽 ModelMenu、设置控件抽 ModelSelectorControls。",
       "patterns": [
-        "host/shared-backend/llm-providers/model-profile.js",
+        "host/packages/kernel/model/model-profile.js",
         "frontend/src/lib/model-catalog.ts",
         "frontend/src/hooks/useAiSettings.ts",
         "frontend/src/lib/model-provider-options.ts",
@@ -1290,7 +1290,7 @@
       "id": "diagnostic-redaction",
       "note": "Agent result and evidence redaction changes must exercise both generic diagnostic scrubbing and Agent tool-result projections.",
       "patterns": [
-        "host/shared-backend/redaction.js"
+        "host/packages/kernel/lib/redaction.js"
       ],
       "tests": [
         "test/diagnostic-redaction.test.mjs",
@@ -1856,7 +1856,7 @@
       "note": "post-S7 H2 失败态与错误语义：原因码词表扩充（四事件/执行准入/输入面）+ 静默 catch 棘轮门 + 通知历史回看 + viewer 降级 status 语义。改词表即跑 taxonomy 契约（生产面每个 reasonCode 字面量必须已注册）；改棘轮即跑其负测。",
       "patterns": [
         "host/server/helpers/decision/reason-codes.js",
-        "host/server/helpers/agent/no-stream-subscriber.js",
+        "host/packages/kernel/agent/no-stream-subscriber.js",
         "scripts/silent-catch-ratchet.mjs",
         "test/silent-catch-baseline.json",
         "frontend/src/components/common/ToastProvider.tsx",
@@ -2077,9 +2077,9 @@
         "host/server/helpers/ai-usage.js",
         "host/server/routes/ai-misc.js",
         "host/server/helpers/storage/project-storage.js",
-        "host/shared-backend/llm-providers/model-gateway.js",
-        "host/shared-backend/llm-providers/deepseek.js",
-        "host/shared-backend/llm-providers/anthropic.js",
+        "host/packages/kernel-adapters/providers/model-gateway.js",
+        "host/packages/kernel-adapters/providers/deepseek.js",
+        "host/packages/kernel-adapters/providers/anthropic.js",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/UsageResourcePanel.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/types.ts"
       ],
@@ -2092,8 +2092,8 @@
       "id": "block81-thinking-level",
       "note": "BLOCK-81 思考档位：映射内核 + 协议转换搬运 + 网关注入与去参重试（P1）。",
       "patterns": [
-        "host/shared-backend/llm-providers/thinking-level.js",
-        "host/shared-backend/llm-providers/protocol-conversion.js"
+        "host/packages/kernel-adapters/providers/thinking-level.js",
+        "host/packages/kernel/model/protocol-conversion.js"
       ],
       "tests": []
     },
@@ -2123,8 +2123,8 @@
       "id": "block82-reasoning-field-compat",
       "note": "BLOCK-82 思考渠道兼容：sensenova 系 reasoning 字段归一（reasoning_content 优先/reasoning 兜底，deepseek.js 流式+非流式信封、io-transcript.js 记录面）+ 真渠道实机验收脚本。",
       "patterns": [
-        "host/shared-backend/llm-providers/deepseek.js",
-        "host/shared-backend/llm-providers/io-transcript.js"
+        "host/packages/kernel-adapters/providers/deepseek.js",
+        "host/packages/kernel-adapters/providers/io-transcript.js"
       ],
       "tests": [
         "test/block38-agent-task-resume.test.mjs"
@@ -2154,7 +2154,7 @@
       "note": "BLOCK-83 通用底座化与生信插件化剥离：task-confirmation-hooks 注册表（D3 钩子化）/ result-studio 契约改名（D1）/ SDK 脚本模板放宽（D2）/ canonical-json 上提 + P1 出口实机验收脚本。",
       "patterns": [
         "host/shared-backend/task-confirmation-hooks.js",
-        "host/shared-backend/canonical-json.js",
+        "host/packages/kernel/lib/canonical-json.js",
         "host/shared-backend/scientific-task-confirmation.js",
         "host/shared-backend/result-studio-contracts.js",
         "host/shared-backend/result-studio-repository.js",
@@ -2172,9 +2172,9 @@
         "frontend/src/components/workspace-panels/ResultArtifactShell.tsx",
         "frontend/src/lib/project-types.ts",
         "host/shared-backend/script-host-languages.js",
-        "host/shared-backend/loop-contract.js",
-        "host/shared-backend/loop-failure-diagnoser.js",
-        "host/shared-backend/loop-repair-strategy.js",
+        "host/packages/kernel/loop/loop-contract.js",
+        "host/packages/kernel/loop/loop-failure-diagnoser.js",
+        "host/packages/kernel/loop/loop-repair-strategy.js",
         "host/server/loop-orchestrator.js",
         "test/helpers/domain-scan.mjs",
         "test/domain-neutrality-baseline.json",
@@ -2205,7 +2205,7 @@
         "test/pack-registry.test.mjs",
         "test/block84-*.test.mjs",
         "acceptance/block-86/**",
-        "host/shared-backend/atomic-file.js"
+        "host/packages/std/atomic-file.js"
       ],
       "tests": [
         "test/pack-registry.test.mjs",
@@ -2435,9 +2435,9 @@
         "host/server/routes/ai-agent/chat.js",
         "host/server/helpers/history-assembly.js",
         "test/block95-b1-history-assembly.test.mjs",
-        "host/shared-backend/llm-providers/protocol-usage.js",
-        "host/shared-backend/llm-providers/deepseek.js",
-        "host/shared-backend/llm-providers/anthropic.js",
+        "host/packages/kernel/model/protocol-usage.js",
+        "host/packages/kernel-adapters/providers/deepseek.js",
+        "host/packages/kernel-adapters/providers/anthropic.js",
         "host/server/helpers/conversation-compaction.js",
         "test/block95-b2-compaction.test.mjs",
         "test/block95-b3-cache-fields.test.mjs",
@@ -2905,8 +2905,8 @@
         "scripts/arch-cycles-gate.mjs",
         "acceptance/block-109/**",
         "host/server/helpers/automation/plan-intent.js",
-        "host/server/helpers/agent/agent-reconciliation.js",
-        "host/shared-backend/llm-providers/deepseek.js",
+        "host/packages/kernel/agent/agent-reconciliation.js",
+        "host/packages/kernel-adapters/providers/deepseek.js",
         "host/server/helpers/loop-orchestrator/**"
       ],
       "tests": [
@@ -2940,8 +2940,8 @@
       "note": "BLOCK-180 执行审批一等资源化：helpers/approval-request-store.js（requestId/TTL/指纹放行）+command-risk-spans.js（span 分析）+command-risk-rules.js（规则单源，policy 共用）；agent-tool-policy.js 本体另由 block160 规则覆盖回归。",
       "patterns": [
         "host/server/helpers/approval-request-store.js",
-        "host/server/helpers/approval/command-risk-spans.js",
-        "host/server/helpers/approval/command-risk-rules.js",
+        "host/packages/kernel/policy/command-risk-spans.js",
+        "host/packages/kernel/policy/command-risk-rules.js",
         "test/block180-*.test.mjs",
         "test/approval-request-store.test.mjs",
         "test/command-risk-spans.test.mjs"
@@ -3169,7 +3169,7 @@
       "note": "BLOCK-120-RECONCILIATION-LINKAGE（BK-03）：终态对账 v2 条目级归属。spawn_agent/followup_task 增可选 todoRefs（normalizeTodoRefs fail-closed + latestTodoIds 快照对照，未登记 id 丢弃回传）落 params.todoRefs；对账 v2=helpers/agent-reconciliation.js 按 refs 反查清单出 item_level_mismatch 条目级失真（无 linkage 回退 v1 kind）。契约=test/block49-spawn-agent-tools.test.mjs + test/block109-reporting-reconcile.test.mjs。证据 acceptance/block-120/。",
       "patterns": [
         "host/server/agent-tools/spawn-agent-tools.js",
-        "host/server/helpers/agent/agent-reconciliation.js"
+        "host/packages/kernel/agent/agent-reconciliation.js"
       ],
       "tests": [
         "test/block109-reporting-reconcile.test.mjs"
@@ -3866,7 +3866,7 @@
         "host/server/routes/keymap.js",
         "host/server/routes/ai-settings-api.js",
         "host/server/routes/ai-agent/chat.js",
-        "host/shared-backend/llm-providers/thinking-level.js",
+        "host/packages/kernel-adapters/providers/thinking-level.js",
         "test/block200-*.test.mjs",
         "frontend/src/lib/appKeymap.ts",
         "frontend/src/lib/appKeymapContext.tsx",
@@ -4037,7 +4037,7 @@
       "id": "ui523-run-stats",
       "note": "UI-523 composer 运行计量条：loop 每次调用发 additive usage 事件（helpers/run-usage 纯函数构造）、ai-usage 会话级只读聚合 + GET /api/ai/usage-conversation、前端事件管道（events/agentTaskStream）、两个 hook（useRunUsage 会话过滤 / useConversationUsage 节流+失败保留旧值）、RunStatsBar 展示（五读数、不可算显「—」、窄态降级）、预算环搬入条内、run 快照 iteration 字段。",
       "patterns": [
-        "host/server/helpers/model/run-usage.js",
+        "host/packages/kernel/model/run-usage.js",
         "host/server/loop-orchestrator.js",
         "host/server/helpers/ai-usage.js",
         "host/server/routes/ai-misc.js",
@@ -4178,7 +4178,7 @@
         "host/server/helpers/system-prompt.js",
         "host/server/helpers/prompt-assembly.js",
         "host/server/agent-runner.js",
-        "host/shared-backend/llm-providers/protocol-conversion.js"
+        "host/packages/kernel/model/protocol-conversion.js"
       ],
       "tests": [],
       "classifiesScripts": false
@@ -4721,8 +4721,8 @@
       "patterns": [
         "host/server/helpers/agent/agent-team.js",
         "host/server/helpers/agent/agent-journal.js",
-        "host/server/helpers/agent/agent-pause.js",
-        "host/server/helpers/agent/json-schema-subset.js",
+        "host/packages/kernel/agent/agent-pause.js",
+        "host/packages/kernel/agent/json-schema-subset.js",
         "host/server/helpers/tools/tool-filter.js",
         "host/server/routes/ai-agent/team.js",
         "host/server/routes/ai-agent/index.js",
@@ -4894,7 +4894,7 @@
       "note": "BLOCK-255 Q2-REM：C4 逐消息统计（loop usage 合计→meta.usage + 统计面板）+ C17 会话拖入 composer（唯一 ContextItem 通道 + 有界摘要）。",
       "classifiesScripts": true,
       "patterns": [
-        "host/server/helpers/model/run-usage.js",
+        "host/packages/kernel/model/run-usage.js",
         "host/server/loop-orchestrator.js",
         "host/server/agent-runner.js",
         "host/server/conversation-adapter.js",
@@ -5340,7 +5340,7 @@
       "classifiesScripts": true,
       "note": "BLOCK-280 C-34 复核证伪+加固：累计可缓存前缀锚测试（tools+system ≥2048）+ Anthropic 转换层 tools 断点红绿；纠正 backlog 过期判词（漏计 92 工具定义 ≈21k tokens）。",
       "patterns": [
-        "host/shared-backend/llm-providers/protocol-conversion.js"
+        "host/packages/kernel/model/protocol-conversion.js"
       ],
       "tests": []
     },
@@ -5426,7 +5426,7 @@
       "note": "UI-638 点开腿两缺陷修复：model3d artifacts 投影补工作区读面 url（/api/workspaces/:projectId/file?path=，缺 url 时结果面回落 tools/file 必 404）+ Result Studio 3D viewer 宿主 absolute-fill（canvas 不再钉死 420、面板变矮不裁切）；红绿契约 + 实机 flow。加映：纯 spawn 流 dock 空壳（自动弹出即进编排图 + 标题按内容切换）+ /api/ai/chat 上游无响应兜底超时。 加映二：UI-301/385/501 代行验收（真实 spawn flow）+ dock 空壳修复。 加映三：识图默认 DeepSeek（模型档案 vision 能力 + 默认角色绑定 + 旧配置一次性迁移）。 加映四：embedding 换绑入口（向量模型角色 + 「向量」能力位）+ 1024 维闸门 + 知识空间可用性按角色绑定判定。",
       "patterns": [
         "host/server/helpers/model3d/model3d-artifact-projection.js",
-        "host/server/helpers/model/model-timeout.js",
+        "host/packages/kernel/model/model-timeout.js",
         "host/server/routes/ai-chat.js",
         "host/server/packs/model3d/model3d-tools.js",
         "frontend/src/components/copilot/ToolActivityDock.tsx",
@@ -5439,9 +5439,9 @@
         "frontend/src/components/workspace-panels/Model3DResultViewer.test.tsx",
         "test/ui638-model3d-artifact-url.test.mjs",
         "acceptance/ui-638-viewer-clip/**",
-        "host/shared-backend/llm-providers/model-profile.js",
+        "host/packages/kernel/model/model-profile.js",
         "host/server/helpers/ai-settings.js",
-        "host/server/helpers/memory/embedding-dim-guard.js",
+        "host/packages/kernel/memory/embedding-dim-guard.js",
         "host/server/helpers/memory/embedding-availability.js",
         "host/server/helpers/memory/memory-vectors.js",
         "host/server/routes/knowledge.js",
@@ -5792,7 +5792,7 @@
         "host/server/agent-runner.js",
         "host/server/agent-tools/spawn-agent-tools.js",
         "host/server/api-data.js",
-        "host/shared-backend/loop-contract.js",
+        "host/packages/kernel/loop/loop-contract.js",
         "host/shared-backend/workspace-checkpoint.js",
         "host/server/helpers/automation/workflow-runner.js",
         "resources/workflows/**",
@@ -5996,7 +5996,7 @@
         "src/main/backend-proc-manager.js",
         "host/shared-backend/local-request-boundary.js",
         "host/server/helpers/credential-store.js",
-        "host/shared-backend/llm-providers/io-transcript.js",
+        "host/packages/kernel-adapters/providers/io-transcript.js",
         "host/server/routes/ai-agent/llm-transcripts.js",
         "host/server/routes/ai-agent/index.js",
         "host/server/server.js",
@@ -6421,7 +6421,7 @@
       "id": "block456-model-preferences",
       "note": "BLOCK-456（模型级上下文/思考默认档 + ModelMenu 悬停配置 + 设置页上下文列退役，UI-707）：后端单源 model-profile.js 的 resolveModelContextWindow/resolveModelThinkingDefault + normalize 清洗 + ai-settings-api 的 sync 桥（choice id → 模型级写）；前端薄镜像 model-preferences.ts 由跨源矩阵锁定。改任一登记源即跑本包 HK-01 契约 + 跨源矩阵 + block455 邻域（同文件能力解析不回归）。实机腿 flow 本体由 script-dev-infra 分类，不重复登记。",
       "patterns": [
-        "host/shared-backend/llm-providers/model-profile.js",
+        "host/packages/kernel/model/model-profile.js",
         "host/server/routes/ai-settings-api.js",
         "frontend/src/lib/model-preferences.ts",
         "frontend/src/lib/model-preferences.test.ts"
@@ -6578,9 +6578,9 @@
         "frontend/src/hooks/useAiSettings.ts",
         "frontend/src/lib/model-capabilities.ts",
         "frontend/src/lib/model-capabilities.test.ts",
-        "host/shared-backend/llm-providers/model-profile.js",
-        "host/shared-backend/llm-providers/thinking-level.js",
-        "host/shared-backend/llm-providers/model-gateway.js",
+        "host/packages/kernel/model/model-profile.js",
+        "host/packages/kernel-adapters/providers/thinking-level.js",
+        "host/packages/kernel-adapters/providers/model-gateway.js",
         "frontend/src/components/copilot/simple-chat.parts/**"
       ],
       "tests": [
@@ -7862,7 +7862,7 @@
       "patterns": [
         "host/server/packs/media/generate-tools.js",
         "host/server/agent-tools/agent-loop-control.js",
-        "host/server/helpers/agent/provider-tool-names.js",
+        "host/packages/kernel/agent/provider-tool-names.js",
         "host/server/packs/media/tool-defs.js",
         "host/server/agent-tools/tool-metadata.js",
         "host/server/agent-tools/tool-events.js",
@@ -8514,7 +8514,7 @@
         "host/server/helpers/loop-orchestrator/run-persistence.js",
         "host/server/helpers/web/network-retry.js",
         "host/server/loop-orchestrator.js",
-        "host/shared-backend/loop-checkpoint.js",
+        "host/packages/kernel/loop/loop-checkpoint.js",
         "host/server/agent-tools/agent-tool-policy.js",
         "host/server/agent-tools/agent-tool-interceptor.js",
         "host/server/routes/ai-agent/resume.js",
@@ -8583,11 +8583,11 @@
         "host/server/helpers/model/model-tasks.js",
         "host/server/helpers/model/task-routing.js",
         "host/server/helpers/ai-usage.js",
-        "host/shared-backend/ai-usage-helper.js",
+        "host/packages/kernel-adapters/lib/ai-usage-helper.js",
         "host/shared-backend/index.js",
-        "host/shared-backend/llm-providers/deepseek.js",
-        "host/shared-backend/llm-providers/anthropic.js",
-        "host/shared-backend/llm-providers/responses.js",
+        "host/packages/kernel-adapters/providers/deepseek.js",
+        "host/packages/kernel-adapters/providers/anthropic.js",
+        "host/packages/kernel-adapters/providers/responses.js",
         "host/packages/kernel-adapters/**",
         "host/server/server-main.js",
         "host/server/agent-runner.js",
@@ -8758,7 +8758,7 @@
         "test/agent-kernel-sdk-s1.test.mjs",
         "acceptance/agent-kernel-sdk-s1/**",
         "host/shared-backend/loop-*.js",
-        "host/shared-backend/redaction.js"
+        "host/packages/kernel/lib/redaction.js"
       ],
       "tests": [
         "test/agent-kernel-sdk-s1.test.mjs",
@@ -8867,8 +8867,8 @@
         "test/agent-kernel-sdk-s6.test.mjs",
         "acceptance/agent-kernel-sdk-s6/**",
         "host/shared-backend/llm-providers/**",
-        "host/shared-backend/logger.js",
-        "host/shared-backend/ai-usage-helper.js",
+        "host/packages/kernel-adapters/lib/logger.js",
+        "host/packages/kernel-adapters/lib/ai-usage-helper.js",
         "host/server/helpers/loop-orchestrator/run-persistence.js",
         "host/server/helpers/approval/policy-observation-store.js",
         "host/server/helpers/tools/tool-router.js",

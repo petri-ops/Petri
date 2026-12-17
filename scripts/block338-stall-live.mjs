@@ -73,8 +73,8 @@ function startUpstream(mode) {
 }
 
 function makeGateway(baseUrl) {
-  const { ModelGateway } = require(path.join(ROOT, 'host', 'shared-backend', 'llm-providers', 'model-gateway.js'));
-  const { DeepSeekProvider } = require(path.join(ROOT, 'host', 'shared-backend', 'llm-providers', 'deepseek.js'));
+  const { ModelGateway } = require(path.join(ROOT, 'host', 'packages', 'kernel-adapters', 'providers', 'model-gateway.js'));
+  const { DeepSeekProvider } = require(path.join(ROOT, 'host', 'packages', 'kernel-adapters', 'providers', 'deepseek.js'));
   const profile = { id: 'p_live', provider: 'deepseek', protocol: 'openai', model: 'stall-live', baseUrl, capabilities: {} };
   return new ModelGateway({
     getSettings: () => ({ model_role_bindings: { chat: profile.id }, model_profiles: [profile] }),

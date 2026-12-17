@@ -510,7 +510,7 @@ function getDefinitionName(definition) {
 }
 
 // provider 名投影/回填：独立 helper 承载零依赖映射表（避免 agent-loop-control→registry 架构环）。
-const providerToolNames = require('../helpers/agent/provider-tool-names');
+const providerToolNames = require('../../packages/kernel/agent/provider-tool-names.js');
 const { toProviderToolName, fromProviderToolName } = providerToolNames;
 providerToolNames.registerCanonicalToolNames(TOOL_DEFS.map((t) => t.function.name));
 

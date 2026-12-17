@@ -17,7 +17,7 @@
 'use strict';
 
 const { spawnSync } = require('node:child_process');
-const { MAX_CHILD_STDOUT_BYTES } = require('../../../shared-backend/budget-constants');
+const { MAX_CHILD_STDOUT_BYTES } = require('../../../packages/kernel/lib/budget-constants.js');
 const { resolveAllowlisted } = require('./path-allowlist');
 
 const HARD_MAX_RESULTS = 1000;

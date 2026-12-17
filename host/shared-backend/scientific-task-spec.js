@@ -1,9 +1,9 @@
 'use strict';
 
 const crypto = require('crypto');
-const { stableValue, stableStringify } = require('./canonical-json');
+const { stableValue, stableStringify } = require('../packages/kernel/lib/canonical-json.js');
 const path = require('path');
-const { redactSensitiveValue } = require('./redaction');
+const { redactSensitiveValue } = require('../packages/kernel/lib/redaction.js');
 
 const SCIENTIFIC_TASK_SPEC_VERSION = 1;
 const CONVERSATION_CONTEXT_ENVELOPE_VERSION = 1;

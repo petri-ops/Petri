@@ -17,9 +17,9 @@
  *   - 行级 WHERE status='running' 幂等，与既有 transition 同语义。
  */
 
-const { activeToolJobs, notifyScheduler } = require('./tool-job-lifecycle-registry');
+const { activeToolJobs, notifyScheduler } = require('../../../packages/kernel/task/tool-job-lifecycle-registry.js');
 const { publishJobTerminalState } = require('../observability/job-events');
-const { hasActiveAgentTaskOwner } = require('../agent/agent-task-lifecycle');
+const { hasActiveAgentTaskOwner } = require('../../../packages/kernel/agent/agent-task-lifecycle.js');
 
 const DEFAULT_STALE_AFTER_MS = 10 * 60 * 1000; // 心跳停更阈值：10min（30s 心跳间隔的 20 倍余量）
 const DEFAULT_INTERVAL_MS = 60 * 1000; // 对账周期 60s

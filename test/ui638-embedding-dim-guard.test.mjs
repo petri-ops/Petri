@@ -10,7 +10,7 @@ import { describe, it } from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { acceptedEmbeddingVectors, EMBEDDING_DIM } = require('../host/server/helpers/memory/embedding-dim-guard.js');
+const { acceptedEmbeddingVectors, EMBEDDING_DIM } = require('../host/packages/kernel/memory/embedding-dim-guard.js');
 
 const vec = (dim) => Float32Array.from({ length: dim }, (_, i) => i / dim);
 

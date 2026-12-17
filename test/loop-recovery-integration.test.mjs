@@ -31,7 +31,7 @@ const require = createRequire(import.meta.url);
 const {
   stableHash,
   generateActionKey,
-} = require(__dirname + '/../host/shared-backend/loop-contract');
+} = require(__dirname + '/../host/packages/kernel/loop/loop-contract');
 
 const {
   decideNextAction,
@@ -39,11 +39,11 @@ const {
 
 const {
   diagnoseFailure,
-} = require(__dirname + '/../host/shared-backend/loop-failure-diagnoser');
+} = require(__dirname + '/../host/packages/kernel/loop/loop-failure-diagnoser');
 
 const {
   selectRepairStrategy,
-} = require(__dirname + '/../host/shared-backend/loop-repair-strategy');
+} = require(__dirname + '/../host/packages/kernel/loop/loop-repair-strategy');
 
 // ---------------------------------------------------------------------------
 // Helpers (mirror server.js recovery logic)

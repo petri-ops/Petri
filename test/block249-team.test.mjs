@@ -22,9 +22,9 @@ const require = createRequire(import.meta.url);
   bootDb.close();
 }
 
-const jsonSchema = require('../host/server/helpers/agent/json-schema-subset');
+const jsonSchema = require('../host/packages/kernel/agent/json-schema-subset.js');
 const toolFilter = require('../host/server/helpers/tools/tool-filter');
-const agentPause = require('../host/server/helpers/agent/agent-pause');
+const agentPause = require('../host/packages/kernel/agent/agent-pause.js');
 const agentJournal = require('../host/server/helpers/agent/agent-journal');
 const agentTeam = require('../host/server/helpers/agent/agent-team');
 const conversations = require('../host/server/helpers/conversations');

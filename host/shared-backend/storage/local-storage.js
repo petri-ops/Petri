@@ -7,7 +7,7 @@
 
 const path = require('path');
 const fs = require('fs');
-const logger = require('../logger');
+const logger = require('../../packages/kernel-adapters/lib/logger.js');
 const { safeJoinUnder } = require('../path-safe');
 
 // 从 config-helper 读取配置（断点1：斩断对 petri-server/config 的反向 require）

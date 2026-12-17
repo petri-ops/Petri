@@ -20,11 +20,11 @@ const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('../../helpers/agent-task-event-
  *   模型调用的「最后状态」，供前端确认弹层展示。
  */
 
-const { noStreamSubscriber } = require('../../helpers/agent/no-stream-subscriber');
+const { noStreamSubscriber } = require('../../../packages/kernel/agent/no-stream-subscriber.js');
 const os = require('os');
 const path = require('path');
 const agentTaskStore = require('../../agent-task-store');
-const { readLastRecord } = require('../../../shared-backend/llm-providers/io-transcript');
+const { readLastRecord } = require('../../../packages/kernel-adapters/providers/io-transcript.js');
 
 const DIGEST_MAX_LINES = 40;
 const DIGEST_LINE_CHARS = 220;

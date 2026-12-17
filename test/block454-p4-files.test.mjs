@@ -243,7 +243,7 @@ test('P4-D1 — uploadKnowledgeDocumentForChat：读取 doc 原件 → 上传 �
 });
 
 test('P4-D2 — anthropic.js：body 含 file 块 → 请求带 anthropic-beta files header + document 块转换', async () => {
-  const anthropicMod = require('../host/shared-backend/llm-providers/anthropic.js');
+  const anthropicMod = require('../host/packages/kernel-adapters/providers/anthropic.js');
   const provider = new anthropicMod.AnthropicProvider();
   const sentRequests = [];
   const originalFetch = globalThis.fetch;

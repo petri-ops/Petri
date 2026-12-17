@@ -74,7 +74,7 @@ const Database = require(require.resolve('better-sqlite3', {
   paths: [path.join(ROOT, 'host/server'), ROOT],
 }));
 const aiSettings = require('../host/server/helpers/ai-settings');
-const { ModelGateway, getProvider } = require('../host/shared-backend/llm-providers');
+const { ModelGateway, getProvider } = require('../host/packages/kernel-adapters/providers/index.js');
 const {
   REQUIRED_INVARIANTS,
   REQUIRED_TRACE_STEPS,

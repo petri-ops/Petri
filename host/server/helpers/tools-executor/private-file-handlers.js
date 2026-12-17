@@ -4,7 +4,7 @@
 const { createPrivateFileHandlersFactory } = require('../../../packages/kernel-adapters/tools/private-file-handlers.js');
 
 module.exports = createPrivateFileHandlersFactory({
-    logger: require('../../../shared-backend/logger'),
+    logger: require('../../../packages/kernel-adapters/lib/logger.js'),
     artifactContentTypeHint: require('../artifact-truth').artifactContentTypeHint,
     ...require('../verified-file-snapshot'),
     ...require('../artifact/report-theme'),

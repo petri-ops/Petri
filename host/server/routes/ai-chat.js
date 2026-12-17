@@ -11,7 +11,7 @@
  */
 
 const express = require('express');
-const logger = require('../../shared-backend/logger');
+const logger = require('../../packages/kernel-adapters/lib/logger');
 const dbMod = require('../db');
 
 const { logChatAudit } = require('../helpers/memory/memory-privacy');
@@ -20,7 +20,7 @@ const { callModelTask } = require('../helpers/model/model-tasks');
 const { buildSystemPrompt } = require('../helpers/system-prompt');
 const { buildSiteSnapshotAsync, renderSiteSnapshotForPrompt } = require('../helpers/web/site-snapshot');
 const { buildFactsBlockAsync, backgroundExtractFacts } = require('../helpers/user-facts');
-const { armAbortTimeout } = require('../helpers/model/model-timeout');
+const { armAbortTimeout } = require('../../packages/kernel/model/model-timeout.js');
 const {
   getChatSummaryAsync,
   summarizeMessages,
@@ -300,7 +300,7 @@ module.exports = function registerAiChatRoute(app) {
         maxTokens: 8192,
       });
       // BLOCK-456 — 模型级覆写 > 渠道 fallback（旧档案零行为变化）
-      const { resolveModelContextWindow } = require('../../shared-backend/llm-providers/model-profile');
+      const { resolveModelContextWindow } = require('../../packages/kernel/model/model-profile.js');
       const ctxWindow = await getContextWindow(
         activeModel,
         activeProvider,

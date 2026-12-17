@@ -17,7 +17,7 @@
 
 const dbMod = require('../db');
 const { v4: uuidv4 } = require('uuid');
-const memoryGuard = require('./memory/memory-guard');
+const memoryGuard = require('../../packages/kernel/memory/memory-guard.js');
 const memoryOutbound = require('./memory/memory-outbound');
 
 // One-time table create (idempotent)

@@ -26,7 +26,7 @@ for (const f of fs.readdirSync(migrationsDir).filter((x) => x.endsWith('.sql')).
 }
 boot.close();
 
-const { ModelGateway } = require(path.join(ROOT, 'host/shared-backend/llm-providers/model-gateway.js'));
+const { ModelGateway } = require(path.join(ROOT, 'host/packages/kernel-adapters/providers/model-gateway.js'));
 const { callModelTask, roleForTaskKind, getModelTaskCacheStats, clearModelTaskCache } = require(path.join(ROOT, 'host/server/helpers/model/model-tasks.js'));
 const { resolveTaskRoute, describeTaskRoutes } = require(path.join(ROOT, 'host/server/helpers/model/task-routing.js'));
 const { estimateCostCNY, recordAiUsage, summarizeTaskUsage, listRecentTaskUsage } = require(path.join(ROOT, 'host/server/helpers/ai-usage.js'));

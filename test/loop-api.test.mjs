@@ -28,14 +28,14 @@ const require = createRequire(import.meta.url);
 const {
   stableHash,
   REASON_CODES,
-} = require(__dirname + '/../host/shared-backend/loop-contract');
+} = require(__dirname + '/../host/packages/kernel/loop/loop-contract');
 
 require(__dirname + '/../host/packages/kernel/loop/loop-controller');
 
 const {
   buildIteration,
   buildEvidence,
-} = require(__dirname + '/../host/shared-backend/loop-contract');
+} = require(__dirname + '/../host/packages/kernel/loop/loop-contract');
 
 const mapDecisionToIterationStatus = (decision) => {
   switch (decision) {
@@ -379,14 +379,14 @@ describe('HLE-C3: Loop REST API — Durable Query & Recovery', () => {
         inputs: { counts: 'file.csv' }, params: { method: 'DESeq2' },
         expectedArtifactKinds: ['counts-matrix'], attempt: 1,
       };
-      const { generateActionKey } = require(__dirname + '/../host/shared-backend/loop-contract');
+      const { generateActionKey } = require(__dirname + '/../host/packages/kernel/loop/loop-contract');
       const k1 = generateActionKey(input);
       const k2 = generateActionKey(input);
       assert.equal(k1, k2);
     });
 
     it('different params produce different actionKey', () => {
-      const { generateActionKey } = require(__dirname + '/../host/shared-backend/loop-contract');
+      const { generateActionKey } = require(__dirname + '/../host/packages/kernel/loop/loop-contract');
       const k1 = generateActionKey({ actionType: 'run_tool', toolId: 'deseq2', attempt: 1, params: { method: 'DESeq2' } });
       const k2 = generateActionKey({ actionType: 'run_tool', toolId: 'deseq2', attempt: 1, params: { method: 'edgeR' } });
       assert.notEqual(k1, k2);

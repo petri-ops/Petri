@@ -4,7 +4,7 @@
 const { createSshDirectClusterFactory } = require('../../../packages/kernel-adapters/tools/ssh-direct-cluster.js');
 
 module.exports = createSshDirectClusterFactory({
-    logger: require('../../../shared-backend/logger'),
+    logger: require('../../../packages/kernel-adapters/lib/logger.js'),
     createTargetRegistry: require('../remote-execution/target-registry').createTargetRegistry,
     createRemoteJobRunner: require('../remote-execution/remote-job-runner').createRemoteJobRunner,
     createSshDirectRunner: require('../remote-execution/ssh-direct-runner').createSshDirectRunner,

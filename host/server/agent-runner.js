@@ -61,7 +61,7 @@ const {
 const { getActivePlanForUserAsync, renderActivePlanForPrompt, PLAN_MODE_PROMPT_SECTION } = require('./helpers/plans');
 // BLOCK-109 候选落地——自动计划意图恢复 + 终态对账
 const { detectAutoPlanIntent, latestUserText } = require('./helpers/automation/plan-intent');
-const { computeReconciliationNotice } = require('./helpers/agent/agent-reconciliation');
+const { computeReconciliationNotice } = require('../packages/kernel/agent/agent-reconciliation.js');
 const convSync = require('./helpers/conversations');
 const {
   _maybeAutoTitleConversation,
@@ -117,7 +117,7 @@ const {
 } = require('./agent-tools');
 
 
-const { inferExecutionPolicy } = require('./helpers/agent/agent-execution-policy');
+const { inferExecutionPolicy } = require('../packages/kernel/agent/agent-execution-policy.js');
 const {
   _gatherAnalysisContextForMethods,
   _renderMethodsParagraph,
@@ -471,7 +471,7 @@ async function runAgentLoop({
       try {
         const settings = getAiSettings();
         const profile = (settings.model_profiles || []).find((p) => p.id === profileId);
-        return require('../shared-backend/llm-providers/model-profile').resolveModelContextWindow(profile, modelName);
+        return require('../packages/kernel/model/model-profile.js').resolveModelContextWindow(profile, modelName);
       } catch { return undefined; }
     })();
     const { getContextWindowForBudget } = require('./helpers/token-estimator');

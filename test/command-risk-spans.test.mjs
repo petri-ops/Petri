@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const { analyzeCommandRiskSpans, primaryRiskKind } = require(resolve(root, 'host/server/helpers/approval/command-risk-spans.js'));
+const { analyzeCommandRiskSpans, primaryRiskKind } = require(resolve(root, 'host/packages/kernel/policy/command-risk-spans.js'));
 
 function spanText(command, span) {
   return command.slice(span.start, span.end);

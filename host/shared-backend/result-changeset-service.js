@@ -2,9 +2,9 @@
 
 const fs = require('fs');
 const path = require('path');
-const { stableStringify } = require('./canonical-json');
+const { stableStringify } = require('../packages/kernel/lib/canonical-json.js');
 const { validateResultEditIntent } = require('./result-edit-intent');
-const { redactInternalIds } = require('./redaction');
+const { redactInternalIds } = require('../packages/kernel/lib/redaction.js');
 const { createRuntimeResourceSnapshot } = require('./runtime-resource-snapshot');
 const { evaluatePreviewResourceBudget } = require('./result-studio-lifecycle');
 const { verifyRevisionSourceMaterial } = require('./result-revision-source');

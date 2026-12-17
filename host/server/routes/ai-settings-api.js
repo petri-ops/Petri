@@ -24,7 +24,7 @@ function syncPresetContextWindow(current, incoming) {
   if (!Array.isArray(incoming.chat_model_presets) || Array.isArray(incoming.model_profiles)) return patch;
   const {
     parseModelBinding, resolveModelContextWindow, resolveModelThinkingDefault, THINKING_LEVELS,
-  } = require('../../shared-backend/llm-providers/model-profile');
+  } = require('../../packages/kernel/model/model-profile.js');
   const writes = incoming.chat_model_presets
     .filter((preset) => preset && typeof preset === 'object' && preset.id)
     .map((preset) => ({
@@ -92,7 +92,7 @@ function computeVisionConfigured(settings, getCredentialFn) {
     const bindings = settings.model_role_bindings || {};
     const profiles = settings.model_profiles || [];
     // BLOCK-455 — vision 绑定支持 渠道::模型 对，按 profileId 查档案。
-    const { parseModelBinding } = require('../../shared-backend/llm-providers/model-profile');
+    const { parseModelBinding } = require('../../packages/kernel/model/model-profile.js');
     const visionBinding = parseModelBinding(bindings.vision);
     const profile = profiles.find((p) => p.id === visionBinding.profileId)
       || profiles.find((p) => (p.roles || []).includes('vision'));
@@ -273,7 +273,7 @@ function registerAiSettingsRoutes(app) {
     try {
       const helper = require('../helpers/approval/tool-approval-policy');
       const registry = require('../agent-tools/registry');
-      const providerNames = require('../helpers/agent/provider-tool-names');
+      const providerNames = require('../../packages/kernel/agent/provider-tool-names.js');
       const store = helper.readStore();
       const tools = registry.getProviderToolDefs().map((definition) => {
         const projected = definition && definition.function ? definition.function.name : '';
@@ -296,7 +296,7 @@ function registerAiSettingsRoutes(app) {
   app.put('/api/ai/tool-approval-policy', express.json(), (req, res) => {
     try {
       const helper = require('../helpers/approval/tool-approval-policy');
-      const providerNames = require('../helpers/agent/provider-tool-names');
+      const providerNames = require('../../packages/kernel/agent/provider-tool-names.js');
       const body = req.body || {};
       // W2-01：写入键归一为规范名（兼容旧前端/遗留投影名），存量 provider 形键由
       // modeFor 的双向映射兜底读取。

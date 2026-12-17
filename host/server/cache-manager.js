@@ -26,7 +26,7 @@ const path = require('path');
 const { execFile } = require('child_process');
 
 const config = require('./config');
-const logger = require('../shared-backend/logger');
+const logger = require('../packages/kernel-adapters/lib/logger.js');
 const TEMP_DIR = config.tempDir || '/tmp/petri-tmp';
 const CACHE_DIR = path.join(TEMP_DIR, '_cache');
 

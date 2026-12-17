@@ -5,7 +5,7 @@ const { isPlainObject } = require('../packages/std/is-plain-object');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const { redactSensitiveValue } = require('./redaction');
+const { redactSensitiveValue } = require('../packages/kernel/lib/redaction.js');
 const { ARTIFACT_SCHEMA_VERSION } = require('./schema-versions');
 const {
   stableStringify,

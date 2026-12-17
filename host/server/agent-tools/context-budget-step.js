@@ -52,7 +52,7 @@ async function runContextBudgetStep({
       });
       // BLOCK-163 W3 P5（MDL-2）— 按模型校准系数修正估算（cl100k 对 CJK 重度
       // 文本系统性高估；EWMA 自愈见 helpers/model/model-token-ratios.js）
-      const { calibratedEstimate } = require('../helpers/model/model-token-ratios');
+      const { calibratedEstimate } = require('../../packages/kernel/model/model-token-ratios.js');
       const calibratedTotal = calibratedEstimate(breakdown.total, modelName);
       est_last = { calibratedTotal };
       // BLOCK-172 CP-7 — 每轮发放 token_budget（trimmed=false）：预算环全程

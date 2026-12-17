@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { armAbortTimeout } from '../host/server/helpers/model/model-timeout.js';
+import { armAbortTimeout } from '../host/packages/kernel/model/model-timeout.js';
 
 function harness(timeoutMs) {
   const calls = [];

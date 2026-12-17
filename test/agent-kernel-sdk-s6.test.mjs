@@ -69,21 +69,29 @@ test('S6 providers 全部迁入 kernel-adapters/providers + logger/ai-usage-help
   const embed = providers.getEmbedProvider();
   assert.equal(typeof embed.embed, 'function');
 
-  const shimPairs = [
-    ['host/shared-backend/llm-providers/index.js', path.join(ROOT, 'host/packages/kernel-adapters/providers/index.js')],
-    ['host/shared-backend/llm-providers/deepseek.js', path.join(ROOT, 'host/packages/kernel-adapters/providers/deepseek.js')],
-    ['host/shared-backend/llm-providers/anthropic.js', path.join(ROOT, 'host/packages/kernel-adapters/providers/anthropic.js')],
-    ['host/shared-backend/llm-providers/model-gateway.js', path.join(ROOT, 'host/packages/kernel-adapters/providers/model-gateway.js')],
-    ['host/shared-backend/llm-providers/thinking-level.js', path.join(ROOT, 'host/packages/kernel-adapters/providers/thinking-level.js')],
-    ['host/shared-backend/llm-providers/io-transcript.js', path.join(ROOT, 'host/packages/kernel-adapters/providers/io-transcript.js')],
-    ['host/shared-backend/logger.js', path.join(ROOT, 'host/packages/kernel-adapters/lib/logger.js')],
-    ['host/shared-backend/ai-usage-helper.js', path.join(ROOT, 'host/packages/kernel-adapters/lib/ai-usage-helper.js')],
-  ];
-  for (const [oldRel, newAbs] of shimPairs) {
-    const text = read(oldRel);
-    assert.ok(text.split('\n').length <= 4, `${oldRel} 应为薄 shim`);
-    assert.equal(require(path.join(ROOT, oldRel)), require(newAbs), `${oldRel} 必须与 adapter 同源`);
+  // HOST-REFACTOR-BF C：旧薄 shim 已退场，providers/logger/ai-usage-helper 直连 kernel-adapters 真源
+  for (const rel of ["host/shared-backend/ai-usage-helper.js",
+    "host/shared-backend/llm-providers/anthropic.js",
+    "host/shared-backend/llm-providers/deepseek.js",
+    "host/shared-backend/llm-providers/dsml-guard.js",
+    "host/shared-backend/llm-providers/index.js",
+    "host/shared-backend/llm-providers/io-transcript.js",
+    "host/shared-backend/llm-providers/model-gateway.js",
+    "host/shared-backend/llm-providers/model-profile.js",
+    "host/shared-backend/llm-providers/protocol-conversion.js",
+    "host/shared-backend/llm-providers/protocol-usage.js",
+    "host/shared-backend/llm-providers/provider-reliability.js",
+    "host/shared-backend/llm-providers/responses.js",
+    "host/shared-backend/llm-providers/stream-aggregate.js",
+    "host/shared-backend/llm-providers/thinking-level.js",
+    "host/shared-backend/logger.js"]) {
+    assert.equal(fs.existsSync(path.join(ROOT, rel)), false, `${rel} 薄 shim 应已退场`);
   }
+  for (const rel of [
+    'host/packages/kernel-adapters/providers/index.js',
+    'host/packages/kernel-adapters/lib/logger.js',
+    'host/packages/kernel-adapters/lib/ai-usage-helper.js',
+  ]) assert.ok(fs.existsSync(path.join(ROOT, rel)), `${rel} 真源应在`);
   const gw = providers.providerReliability;
   assert.equal(typeof gw.shouldRetry, 'function');
   assert.equal(typeof gw.CircuitBreaker, 'function');

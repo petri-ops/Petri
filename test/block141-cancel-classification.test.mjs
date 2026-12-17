@@ -125,7 +125,7 @@ executorsMod.getExecutor = (lang) => ({
   getRuntimeVersion: () => 'block141-test-node',
 });
 
-const { activeToolJobs } = require('../host/server/helpers/task/tool-job-lifecycle-registry.js');
+const { activeToolJobs } = require('../host/packages/kernel/task/tool-job-lifecycle-registry.js');
 const { requestActiveToolJobCancellation } = require('../host/server/helpers/tools-executor/active-job.js');
 
 test('BLOCK-128-① 竞窗契约：取消击杀在途时 finalize 必须落 cancelled（分类先于 artifact/失败分支；HK-01 红转绿）', async () => {

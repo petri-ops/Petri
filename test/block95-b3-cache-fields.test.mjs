@@ -18,7 +18,7 @@ const __dirname = path.dirname(__filename);
 const require = createRequire(import.meta.url);
 const resolve = (...s) => path.resolve(__dirname, '..', ...s);
 
-const { extractCacheFields, normalizeUsage } = require(resolve('host/shared-backend/llm-providers/protocol-usage.js'));
+const { extractCacheFields, normalizeUsage } = require(resolve('host/packages/kernel/model/protocol-usage.js'));
 
 test('extractCacheFields：四种 provider usage 形状', () => {
   assert.deepEqual(extractCacheFields({ prompt_tokens_details: { cached_tokens: 896 } }),

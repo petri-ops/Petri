@@ -24,9 +24,9 @@
  */
 
 const crypto = require('crypto');
-const { stableStringify } = require('../../shared-backend/canonical-json');
-const { redactSensitiveValue } = require('../../shared-backend/redaction');
-const { analyzeCommandRiskSpans } = require('./approval/command-risk-spans');
+const { stableStringify } = require('../../packages/kernel/lib/canonical-json.js');
+const { redactSensitiveValue } = require('../../packages/kernel/lib/redaction.js');
+const { analyzeCommandRiskSpans } = require('../../packages/kernel/policy/command-risk-spans.js');
 
 const DEFAULT_TTL_MS = 10 * 60 * 1000;
 const MAX_PREVIEW_CHARS = 4000;

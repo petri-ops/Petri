@@ -3,7 +3,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { ModelGateway, isRetryableProviderError } = require('../host/shared-backend/llm-providers/model-gateway.js');
+const { ModelGateway, isRetryableProviderError } = require('../host/packages/kernel-adapters/providers/model-gateway.js');
 const { parseJsonText, responseText } = require('../host/server/helpers/model/model-tasks.js');
 
 function createGateway(overrides = {}) {

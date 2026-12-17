@@ -5,7 +5,7 @@ const { StringDecoder } = require('node:string_decoder');
 const { createToolsExecutorModule } = require('../../packages/kernel-adapters/tools/tools-executor.js');
 
 module.exports = createToolsExecutorModule({
-  logger: require('../../shared-backend/logger'),
+  logger: require('../../packages/kernel-adapters/lib/logger'),
   ARTIFACT_SCHEMA_VERSION: require('../../shared-backend/schema-versions').ARTIFACT_SCHEMA_VERSION,
   uuidv4: require('uuid').v4,
   spawn: require('child_process').spawn,

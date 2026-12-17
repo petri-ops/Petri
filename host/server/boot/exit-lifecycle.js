@@ -7,7 +7,7 @@
  * beforeExit/exit 同步关库（best-effort）。支持注入 processRef/getHttpServer/exit 以便特征化测试。
  */
 
-const logger = require('../../shared-backend/logger');
+const logger = require('../../packages/kernel-adapters/lib/logger.js');
 
 const defaultState = { installed: false };
 

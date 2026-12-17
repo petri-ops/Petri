@@ -1,6 +1,6 @@
 'use strict';
 
-const { stableStringify: canonical } = require('./canonical-json');
+const { stableStringify: canonical } = require('../packages/kernel/lib/canonical-json.js');
 
 const crypto = require('crypto');
 const truthContract = require('./g0/truth-lattice.json');

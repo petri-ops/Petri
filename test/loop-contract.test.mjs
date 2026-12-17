@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import lc from '../host/shared-backend/loop-contract.js';
+import lc from '../host/packages/kernel/loop/loop-contract.js';
 
 const {
   LOOP_CONTRACT_VERSION,

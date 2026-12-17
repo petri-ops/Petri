@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import {
   extractOptimizedText,
   retryOnEmptyOutput,
-} from '../host/server/helpers/agent/prompt-enhance-retry.js';
+} from '../host/packages/kernel/agent/prompt-enhance-retry.js';
 
 test('HK-01-1：正文提取不把 reasoning 当答案（思考≠答案）', () => {
   assert.equal(extractOptimizedText({ choices: [{ message: { content: '优化后的提示词' } }] }), '优化后的提示词');

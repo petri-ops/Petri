@@ -1,6 +1,6 @@
 'use strict';
 
-const { stableStringify } = require('./canonical-json');
+const { stableStringify } = require('../packages/kernel/lib/canonical-json.js');
 
 /**
  * host/shared-backend/execution-admission.js — BLOCK-377（S2 / G-06）执行准入内核。

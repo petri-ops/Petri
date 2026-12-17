@@ -1,6 +1,6 @@
 'use strict';
 
-const { redactSensitiveValue } = require('../../shared-backend/redaction');
+const { redactSensitiveValue } = require('../../packages/kernel/lib/redaction.js');
 
 const PUBLIC_DATA_LIMIT = 1600;
 

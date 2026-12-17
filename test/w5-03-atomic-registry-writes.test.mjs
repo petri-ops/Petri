@@ -5,7 +5,7 @@
  * JSON 后，下一次读失败按「空」处理再写入——整份清单被覆盖成只剩新条目
  *（实测：3 个已装包登记表截断后再装 1 个 → 清单只剩这 1 个）。
  *
- * 契约（host/packages/std/atomic-file.js；旧路径 host/shared-backend/atomic-file.js 保留薄 re-export）：
+ * 契约（host/packages/std/atomic-file.js；旧薄 shim 已退场）：
  *  1) 写后目标文件是完整合法 JSON；临时文件零残留；
  *  2) 覆盖写：旧内容（含损坏内容）被完整新内容原子替换；
  *  3) trailingNewline 语义保持（既有文件形态不漂移）；
@@ -22,9 +22,6 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require_ = createRequire(import.meta.url);
 const { atomicWriteJson } = require_(path.join(ROOT, 'host/packages/std/atomic-file.js'));
-// UPG-P0-04 D1：旧路径保留薄 re-export 兼容（既有消费者可继续 require）
-const { atomicWriteJson: atomicWriteJsonViaShim } = require_(path.join(ROOT, 'host/shared-backend/atomic-file.js'));
-assert.equal(typeof atomicWriteJsonViaShim, 'function');
 
 function tmpFile(name) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'w5-03-atomic-'));

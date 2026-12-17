@@ -32,7 +32,7 @@ const {
 
 const {
   inferExecutionPolicy,
-} = require('../host/server/helpers/agent/agent-execution-policy.js');
+} = require('../host/packages/kernel/agent/agent-execution-policy.js');
 
 const readOnlyContract = { sideEffect: 'none', riskTier: 'R0', category: 'retrieval' };
 

@@ -1,6 +1,6 @@
 'use strict';
 
-const { stableStringify: canonicalStringify } = require('./canonical-json');
+const { stableStringify: canonicalStringify } = require('../packages/kernel/lib/canonical-json.js');
 
 /**
  * Scientific Data / Artifact Profile Registry — SDC-0.

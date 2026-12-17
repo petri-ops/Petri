@@ -4,7 +4,7 @@
 const { createJobSupportFactory } = require('../../../packages/kernel-adapters/tools/job-support.js');
 
 module.exports = createJobSupportFactory({
-    logger: require('../../../shared-backend/logger'),
+    logger: require('../../../packages/kernel-adapters/lib/logger.js'),
     processLifecycle: require('../process-lifecycle'),
     activeJob: require('./active-job'),
     preflight: require('./preflight'),

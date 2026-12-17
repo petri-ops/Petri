@@ -84,7 +84,7 @@ test('helpers 域化：顶层 ≤60、基线一致、std 单源（isPlainObject/
   assert.deepEqual(localDefs, [], `存在 isPlainObject 本地定义：${localDefs.join(', ')}`);
   assert.ok(exists('host/packages/std/is-plain-object.js'));
   assert.ok(exists('host/packages/std/atomic-file.js'));
-  assert.match(read('host/shared-backend/atomic-file.js'), /packages\/std\/atomic-file|require\(['"][^'"]*std\/atomic-file/);
+  assert.equal(exists('host/shared-backend/atomic-file.js'), false, '旧 thin shim 已退场（HOST-REFACTOR-BF C）');
   const atomicUsers = [
     'host/server/helpers/model3d/model3d-assets.js',
     'host/server/helpers/model3d/model3d-scene-store.js',

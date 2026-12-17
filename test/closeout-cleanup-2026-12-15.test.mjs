@@ -13,19 +13,21 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 
-test('收尾1：旧 shim/宿主 binder 台账在场，剩余 25 shared-backend shim 全列出且全部仍在（不擅删）', () => {
+test('收尾1：旧 shim 退场台账与保留 host binder 在场（HOST-REFACTOR-BF 更新）', () => {
   const ledgerRel = 'docs/shim-retirement-ledger.md';
   assert.ok(exists(ledgerRel));
   const ledger = read(ledgerRel);
-  assert.ok(ledger.includes('shared-backend shim（25）'));
-  assert.ok(ledger.includes('2027-03-31'));
+  assert.ok(ledger.includes('已退场薄 shim（46'));
+  assert.ok(ledger.includes('保留 host binder（24'));
   assert.ok(ledger.includes('2027-06-30'));
-  const shimPaths = [...ledger.matchAll(/\| `(host\/shared-backend\/[^`]+)` \|/g)].map((m) => m[1]);
-  assert.equal(new Set(shimPaths).size, 25, '台账必须列出剩余 25 个 shared-backend shim');
-  for (const rel of shimPaths) assert.ok(exists(rel), `shim 不得被擅删: ${rel}`);
-  const helperRows = [...ledger.matchAll(/\| `(host\/server\/helpers\/[^`]+)` \|/g)].map((m) => m[1]);
-  assert.equal(helperRows.length, 46, '台账需覆盖剩余 helpers shim(22)+binder(24)');
-  for (const rel of helperRows) assert.ok(exists(rel), `旧路径不得被擅删: ${rel}`);
+  const retiredBlock = ledger.split('## 1. 已退场薄 shim')[1].split('## 2.')[0];
+  const retiredPaths = [...retiredBlock.matchAll(/\| `(host\/[^`]+)` \|/g)].map((m) => m[1]);
+  assert.equal(new Set(retiredPaths).size, 46, '台账必须列出已退场 46 个薄 shim');
+  for (const rel of retiredPaths) assert.equal(exists(rel), false, `薄 shim 应已退场: ${rel}`);
+  const binderBlock = ledger.split('## 2. 保留 host binder')[1].split('\n---\n')[0];
+  const binderPaths = [...binderBlock.matchAll(/\| `(host\/[^`]+)` \|/g)].map((m) => m[1]);
+  assert.equal(new Set(binderPaths).size, 24, '保留 24 个 host binder');
+  for (const rel of binderPaths) assert.ok(exists(rel), `host binder 不得误删: ${rel}`);
 });
 
 test('收尾2：core 三层结构与 packages 9 个子包 README 齐全', () => {

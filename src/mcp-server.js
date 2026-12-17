@@ -45,7 +45,7 @@ async function startMcpServer() {
       const resource = await readIdeMcpResource(uri);
       return { contents: [{ uri, mimeType: resource?.mimeType || 'application/json', text: typeof resource?.text === 'string' ? resource.text : JSON.stringify(resource ?? null, null, 2) }] };
     } catch (e) {
-      const log = require(path.join(coreRoot, 'shared-backend', 'logger'));
+      const log = require(path.join(coreRoot, 'packages', 'kernel-adapters', 'lib', 'logger'));
       log.error('mcp_resource_error', { event: 'mcp_resource_error', uri, message: e?.message || String(e) });
       throw e;
     }
@@ -58,7 +58,7 @@ async function startMcpServer() {
     try {
       return await callTool(name, args);
     } catch (e) {
-      const log = require(path.join(coreRoot, 'shared-backend', 'logger'));
+      const log = require(path.join(coreRoot, 'packages', 'kernel-adapters', 'lib', 'logger'));
       const code = e?.code || 'unknown';
       const message = e?.message || String(e);
       log.error('mcp_tool_error', { event: 'mcp_tool_error', tool: name, code, message });

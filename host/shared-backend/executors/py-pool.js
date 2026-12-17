@@ -14,7 +14,7 @@
 const {spawn} = require('child_process');
 const fs = require('fs');
 const path = require('path');
-const logger = require('../logger');
+const logger = require('../../packages/kernel-adapters/lib/logger.js');
 const configHelper = require('../config-helper');
 // W7-03 — 子进程不得继承本地请求令牌等敏感 env
 const { childEnv } = require('../child-env-sanitizer');

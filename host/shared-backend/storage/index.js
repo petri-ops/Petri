@@ -13,7 +13,7 @@
  *   getUploadUrl(key) → string                 生成上传目标 URL（前端直传）
  */
 
-const logger = require('../logger');
+const logger = require('../../packages/kernel-adapters/lib/logger.js');
 
 const _storages = new Map();
 const _capabilities = new Map();

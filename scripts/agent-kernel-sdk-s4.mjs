@@ -61,14 +61,9 @@ gate('domain_validation_host_owned', !fs.existsSync(path.join(ROOT, 'host/packag
   && read('host/server/helpers/approval/upload-domain-validation.js').includes('validateDomainUploads'),
 'upload-domain-validation 归 Petri 宿主实现（kernel 零领域专属）');
 
-const shimChecks = MOVES.map(([oldRel, newRel]) => {
-  const text = read(oldRel);
-  const loaded = require(path.join(ROOT, oldRel));
-  const expected = require(path.join(ROOT, newRel));
-  return { oldRel, newRel, same: loaded === expected, thin: text.split('\n').length <= 4, reexport: /module\.exports = require\(/.test(text) };
-});
-gate('shims_single_source', shimChecks.every((s) => s.same && s.thin && s.reexport),
-  `${shimChecks.filter((s) => s.same && s.thin && s.reexport).length}/${shimChecks.length} thin shims same module`);
+const shimChecks = MOVES.map(([oldRel, newRel]) => ({ oldRel, newRel, retired: !fs.existsSync(path.join(ROOT, oldRel)), exists: fs.existsSync(path.join(ROOT, newRel)) }));
+gate('shims_retired', shimChecks.every((s) => s.retired && s.exists),
+  `${shimChecks.filter((s) => s.retired && s.exists).length}/${shimChecks.length} old shims retired`);
 
 const envExcluded = [
   ['host/shared-backend/llm-providers/stream-stall-watchdog.js', 'stream-stall-watchdog'],
@@ -112,7 +107,7 @@ const evidence = {
   moved: { files: MOVES.length, lines: movedLines, groups: ['model','policy','agent','memory','task','loop/result-cards','lib/canonical-json','lib/budget-constants'] },
   boundary: boundarySummary,
   smoke,
-  shims: shimChecks.map((s) => ({ old: s.oldRel, new: s.newRel, thin: s.thin })),
+  shims: shimChecks.map((s) => ({ old: s.oldRel, new: s.newRel, retired: s.retired })),
   gates: {
     allPass: checks.every((c) => c.ok),
     passed: checks.filter((c) => c.ok).length,

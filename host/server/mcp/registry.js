@@ -13,7 +13,7 @@ const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const crypto = require('crypto');
-const logger = require('../../shared-backend/logger');
+const logger = require('../../packages/kernel-adapters/lib/logger.js');
 // BLOCK-109-CORE-ARCH P2-4 — MCP 工具同轨执行元数据投影（消除第二套执行语义）
 const { getToolMetadata } = require('../agent-tools/tool-metadata');
 // BLOCK-57 — 会话执行目标 → 插件远程直跑（设计评审 D1-D9；同步预算 ≤300s 与本地插件语义一致）

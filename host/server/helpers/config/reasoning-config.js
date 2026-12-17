@@ -31,7 +31,7 @@ const {
   allowedTokens,
   isAllowedToken,
 } = require('../../../packages/shared-config/reasoning-defaults.js');
-const thinkingLevel = require('../../../shared-backend/llm-providers/thinking-level.js');
+const thinkingLevel = require('../../../packages/kernel-adapters/providers/thinking-level.js');
 const aiSettings = require('../ai-settings.js');
 
 const FAMILY = 'reasoning';

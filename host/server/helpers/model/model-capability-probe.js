@@ -10,7 +10,7 @@
 
 const { modelGateway } = require('../model-gateway');
 const { getAiSettings } = require('../ai-settings');
-const { isUnknownParameterError } = require('../../../shared-backend/llm-providers/thinking-level');
+const { isUnknownParameterError } = require('../../../packages/kernel-adapters/providers/thinking-level.js');
 
 const PROBE_TIMEOUT_MS = 15000;
 const PROBE_SYSTEM = '你是简洁推理探针。请认真思考，但最终只输出一个数字答案。';

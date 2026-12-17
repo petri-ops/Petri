@@ -3,7 +3,7 @@
  * scripts/lib/evals-recording.mjs — BLOCK-193 capture/replay 真实录制态（评测 v2 第五切片）。
  *
  * 设计定案（P0 实码勘察后）：**不新建录制代理、不写第二套 SSE 解析**。模型 I/O 早就有生产级
- * 记录器——host/shared-backend/llm-providers/io-transcript.js（BLOCK-37）由 model-gateway 的
+ * 记录器——host/packages/kernel-adapters/providers/io-transcript.js（BLOCK-37）由 model-gateway 的
  * chat() 在流式与非流式两条分支之后统一 _emitTranscript，落
  * <PETRI_LOCAL_DATA_DIR>/llm-transcripts/<conversationId>.jsonl。evals 隔离后端把
  * PETRI_LOCAL_DATA_DIR 指到 tmpDir，故真模型跑完时录制台账**已经在 tmpDir 里写好了**，只是随

@@ -26,7 +26,7 @@ const coreRequire = createCoreRequire(path.join(ROOT, 'host/server/package.json'
 void coreRequire;
 
 const estimator = coreRequire(path.join(ROOT, 'host/server/helpers/token-estimator.js'));
-const ratios = require(path.join(ROOT, 'host/server/helpers/model/model-token-ratios'));
+const ratios = require(path.join(ROOT, 'host/packages/kernel/model/model-token-ratios'));
 
 test('BLOCK-163 MDL-1 预算窗口：preset 优先；已知模型 resolved:true', async () => {
   const preset = await estimator.getContextWindowForBudget('any-model', 'openai', null, null, 200000);

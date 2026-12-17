@@ -41,7 +41,7 @@ const toolMetadataMod = require(path.join(root, 'host', 'server', 'agent-tools',
 const { TOOL_METADATA, METADATA_KEYS, RISK_LEVELS, getToolMetadata } = toolMetadataMod;
 // W3-06（2026-12-07）：TOOL_METADATA 投影别名已摘除，完备性门统一按规范名查表；
 // provider 投影名（generate_image）经双向映射回填规范名（generate.image）后对齐。
-const { fromProviderToolName } = require(path.join(root, 'host', 'server', 'helpers', 'agent', 'provider-tool-names.js'));
+const { fromProviderToolName } = require(path.join(root, 'host', 'packages', 'kernel', 'agent', 'provider-tool-names.js'));
 const toolDefsMod = require(path.join(root, 'host', 'server', 'agent-tools', 'tool-defs.js'));
 const { getToolRegistry, getProviderToolDefs } = require(path.join(root, 'host', 'server', 'agent-tools', 'registry.js'));
 const { runAgentToolCallBatch } = require(path.join(root, 'host', 'server', 'agent-tools', 'agent-loop-control.js'));

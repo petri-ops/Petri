@@ -23,8 +23,8 @@ process.env.PETRI_LOCAL_DATA_DIR = path.join(tmpRoot, 'data');
 const { runMigrations } = require(path.join(ROOT, 'src', 'migration-runner.js'));
 await runMigrations(process.env.PETRI_DB_PATH, path.join(ROOT, 'src', 'migrations'));
 
-const memoryGuard = require(path.join(ROOT, 'host/server/helpers/memory/memory-guard.js'));
-const localRetrieval = require(path.join(ROOT, 'host/server/helpers/memory/local-retrieval.js'));
+const memoryGuard = require(path.join(ROOT, 'host/packages/kernel/memory/memory-guard.js'));
+const localRetrieval = require(path.join(ROOT, 'host/packages/kernel/memory/local-retrieval.js'));
 const memoryOutbound = require(path.join(ROOT, 'host/server/helpers/memory/memory-outbound.js'));
 const memoryVectors = require(path.join(ROOT, 'host/server/helpers/memory/memory-vectors.js'));
 const lifecycle = require(path.join(ROOT, 'host/server/helpers/memory/memory-lifecycle.js'));

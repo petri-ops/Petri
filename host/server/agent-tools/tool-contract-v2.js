@@ -17,11 +17,11 @@
  */
 
 const crypto = require('node:crypto');
-const { redactSensitiveValue } = require('../../shared-backend/redaction');
+const { redactSensitiveValue } = require('../../packages/kernel/lib/redaction.js');
 const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require('./tool-defs');
 const metadataMod = require('./tool-metadata');
 const tiers = require('./tool-surface-tiers');
-const providerNames = require('../helpers/agent/provider-tool-names');
+const providerNames = require('../../packages/kernel/agent/provider-tool-names.js');
 
 const CONTRACT_V2_SCHEMA = 'tool-contract-v2';
 const CONTRACT_V2_VERSION = '2.0';

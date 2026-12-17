@@ -44,7 +44,7 @@ const {
   buildIteration,
   stableHash,
   REASON_CODES,
-} = require(resolve(__dirname, '../host/shared-backend/loop-contract'));
+} = require(resolve(__dirname, '../host/packages/kernel/loop/loop-contract'));
 
 const {
   deriveObservedStateDigest,

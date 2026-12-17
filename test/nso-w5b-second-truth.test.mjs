@@ -53,7 +53,7 @@ test('W5b 重试分类单源：provider-reliability.shouldRetry 委托网关判�
   const src = fs.readFileSync(reliabilityPath, 'utf8');
   assert.match(src, /isRetryableProviderError/, 'shouldRetry 必须委托网关分类器（不再自持一套阈值）');
   const { shouldRetry } = require(reliabilityPath);
-  const { isRetryableProviderError } = require(path.join(ROOT, 'host', 'shared-backend', 'llm-providers', 'model-gateway.js'));
+  const { isRetryableProviderError } = require(path.join(ROOT, 'host', 'packages', 'kernel-adapters', 'providers', 'model-gateway.js'));
   // 绝对期望值（防「两侧都恒 false」的空洞一致——首版实现即踩此坑，被 provider-protocol 抓到）
   const expected = { 0: true, 400: false, 401: false, 403: false, 408: true, 409: true, 425: true, 429: true, 500: true, 502: true, 503: true };
   for (const [status, want] of Object.entries(expected)) {

@@ -207,7 +207,7 @@ const BASELINE = new Set([
   // W5-03（2026-12-07）/ UPG-P0-04 D1：atomic-file 登记表原子写——chmod 仅在 POSIX 生效
   // （win32 stat 无 POSIX 位，W7-12 已登记该保护强度限额；writeFileSync mode 传参在
   // win32 同为最佳努力）。D1 收编后 canonical 在 host/packages/std/atomic-file.js；
-  // 旧路径 host/shared-backend/atomic-file.js 为薄 re-export（不再含 process.platform）。
+  // 旧路径 host/shared-backend/atomic-file.js 薄 shim 已于 HOST-REFACTOR-BF 退场。
   'host/packages/std/atomic-file.js',
   // HOST-SDK H2 登记：host-tools 的 Node fs/process 适配器（纯包边界）用 process.platform
   // 做 POSIX/Windows 进程终止与 platform 字段；不得依赖宿主 src/platform-compat.js，登记留痕。

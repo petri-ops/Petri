@@ -13,7 +13,7 @@
  */
 
 const configHelper = require('./config-helper');
-const aiUsageHelper = require('./ai-usage-helper');
+const aiUsageHelper = require('../packages/kernel-adapters/lib/ai-usage-helper.js');
 const init = require('./init');
 
 // configure 聚合：转发给 config-helper + ai-usage-helper + agent-workflow
@@ -39,9 +39,9 @@ module.exports = {
   configure,
   initSharedBackend: init.initSharedBackend,
   // 子模块直接导出（调用方可按需 require）
-  logger: require('./logger'),
+  logger: require('../packages/kernel-adapters/lib/logger.js'),
   errorLog: require('./error-log'),
-  redaction: require('./redaction'),
+  redaction: require('../packages/kernel/lib/redaction.js'),
   pathSafe: require('./path-safe'),
   executionContext: require('./execution-context'),
   agentWorkflow: require('./agent-workflow'),
@@ -72,7 +72,7 @@ module.exports = {
   g0ResilienceLab: require('./g0-resilience-lab'),
   executors: require('./executors'),
   storage: require('./storage'),
-  llmProviders: require('./llm-providers'),
+  llmProviders: require('../packages/kernel-adapters/providers/index.js'),
   // config-helper 也暴露（执行器/storage 内部改读它，Step 2）
   configHelper,
   aiUsageHelper,

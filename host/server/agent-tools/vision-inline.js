@@ -26,7 +26,7 @@
  *     {type:'image', source:{type:'base64', media_type, data}}
  *   - dashscope / dashscope-vision 原生协议不在集合，不内联
  */
-const { OPENAI_FAMILY_PROVIDERS } = require('../../shared-backend/llm-providers/model-gateway');
+const { OPENAI_FAMILY_PROVIDERS } = require('../../packages/kernel-adapters/providers/model-gateway.js');
 
 /** 附件行：`[附件: path]` 或 `[附件: path（50.7KB）]`（全角括号大小标签可选）。 */
 const ATTACHMENT_LINE_RE = /^\[附件: (.+?)(?:（[^）]*）)?\]$/;

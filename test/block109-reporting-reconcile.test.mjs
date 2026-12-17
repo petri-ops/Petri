@@ -25,7 +25,7 @@ const { detectAutoPlanIntent, latestUserText } = require(
   path.join(root, 'host', 'server', 'helpers', 'automation', 'plan-intent.js')
 );
 const { computeReconciliationNotice } = require(
-  path.join(root, 'host', 'server', 'helpers', 'agent', 'agent-reconciliation.js')
+  path.join(root, 'host', 'packages', 'kernel', 'agent', 'agent-reconciliation.js')
 );
 
 // ---------- 包一：汇报收敛 ----------

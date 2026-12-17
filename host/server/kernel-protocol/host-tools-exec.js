@@ -4,7 +4,7 @@
  * TOOL-2 执行类工具宿主辅助：参数/敏感段前置校验、命令/结果脱敏、host-runtime.toolJobs 记录同步。
  */
 
-const { redactSensitiveText } = require('../../shared-backend/redaction');
+const { redactSensitiveText } = require('../../packages/kernel/lib/redaction.js');
 
 function isPlainObject(value) {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);

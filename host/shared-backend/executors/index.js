@@ -15,7 +15,7 @@
  *   checkBuiltAgainst(builtAgainst) → {ok, current, required}  // major.minor ABI 兼容校验
  */
 
-const logger = require('../logger');
+const logger = require('../../packages/kernel-adapters/lib/logger.js');
 
 const _executors = new Map();
 

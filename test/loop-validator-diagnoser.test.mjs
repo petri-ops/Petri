@@ -27,19 +27,19 @@ const {
   buildEvidence,
   stableHash,
   REASON_CODES,
-} = require(__dirname + '/../host/shared-backend/loop-contract');
+} = require(__dirname + '/../host/packages/kernel/loop/loop-contract');
 
 const {
   validateArtifact,
-} = require(__dirname + '/../host/shared-backend/loop-validator-registry');
+} = require(__dirname + '/../host/packages/kernel/loop/loop-validator-registry');
 
 const {
   diagnoseFailure,
-} = require(__dirname + '/../host/shared-backend/loop-failure-diagnoser');
+} = require(__dirname + '/../host/packages/kernel/loop/loop-failure-diagnoser');
 
 const {
   selectRepairStrategy,
-} = require(__dirname + '/../host/shared-backend/loop-repair-strategy');
+} = require(__dirname + '/../host/packages/kernel/loop/loop-repair-strategy');
 
 require(__dirname + '/../host/packages/kernel/loop/loop-controller');
 

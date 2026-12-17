@@ -23,7 +23,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { stableStringify } = require('../canonical-json');
+const { stableStringify } = require('../../packages/kernel/lib/canonical-json.js');
 const {
   MAX_PARAMETERS_BYTES,
   MAX_SCRIPT_BYTES,

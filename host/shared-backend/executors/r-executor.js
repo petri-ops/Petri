@@ -9,7 +9,7 @@
 const path = require('path');
 const fs = require('fs');
 const { execFileSync, spawn } = require('child_process');
-const logger = require('../logger');
+const logger = require('../../packages/kernel-adapters/lib/logger.js');
 const { findExecutableOnPath, getRuntimeBinName } = require('../runtime-paths');
 // W7-03 — 子进程不得继承本地请求令牌等敏感 env
 const { childEnv } = require('../child-env-sanitizer');

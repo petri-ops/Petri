@@ -12,7 +12,7 @@ const express = require('express');
 const dbMod = require('../db');
 const notify = require('../notify-feishu');
 const ipGeo = require('../helpers/web/ip-geo');
-const logger = require('../../shared-backend/logger');
+const logger = require('../../packages/kernel-adapters/lib/logger.js');
 // Keep request-path feedback operations on the async database adapter.
 const _dbSync = dbMod.getDatabase(); // for CREATE TABLE (runs once at startup)
 const dbAsync = dbMod.getAsyncDatabase();

@@ -32,7 +32,7 @@ const {
   classifyDegradableError,
   resolveTaskFallbackProfile,
   buildFallbackResumeMessages,
-} = require(resolve('host/server/helpers/model/model-fallback-policy'));
+} = require(resolve('host/packages/kernel/model/model-fallback-policy'));
 const { maybeLaunchTaskLevelFallback } = require(resolve('host/server/helpers/agent-fallback'));
 const agentTaskStore = require(resolve('host/server/agent-task-store'));
 

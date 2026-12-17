@@ -23,8 +23,8 @@ const ROLE_TERMS = ['生物信息', '生信', '科研伙伴', 'bioinformatic'];
 
 const { buildSystemPrompt } = require(path.join(ROOT, 'host', 'server', 'helpers', 'system-prompt.js'));
 const { CHITCHAT_SYSTEM_PROMPT } = require(path.join(ROOT, 'host', 'server', 'helpers', 'agent', 'chitchat-fast-path.js'));
-const { ModelGateway } = require(path.join(ROOT, 'host', 'shared-backend', 'llm-providers', 'model-gateway.js'));
-const { DeepSeekProvider } = require(path.join(ROOT, 'host', 'shared-backend', 'llm-providers', 'deepseek.js'));
+const { ModelGateway } = require(path.join(ROOT, 'host', 'packages', 'kernel-adapters', 'providers', 'model-gateway.js'));
+const { DeepSeekProvider } = require(path.join(ROOT, 'host', 'packages', 'kernel-adapters', 'providers', 'deepseek.js'));
 
 const assertions = [];
 function assert(name, pass, detail) {

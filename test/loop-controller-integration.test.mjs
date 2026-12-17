@@ -18,7 +18,7 @@ const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Module-level imports (stable — Node ESM deduplicates by URL)
-import lc from '../host/shared-backend/loop-contract.js';
+import lc from '../host/packages/kernel/loop/loop-contract.js';
 import ctrl from '../host/packages/kernel/loop/loop-controller.js';
 
 let db;

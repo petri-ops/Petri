@@ -164,8 +164,8 @@ const executor = createToolsExecutor({
 //（block130 同款前提）。
 await new Promise((resolve) => setTimeout(resolve, 80));
 
-const { notifyScheduler, setSchedulerPump } = require('../host/server/helpers/task/tool-job-lifecycle-registry.js');
-const { activeToolJobs } = require('../host/server/helpers/task/tool-job-lifecycle-registry.js');
+const { notifyScheduler, setSchedulerPump } = require('../host/packages/kernel/task/tool-job-lifecycle-registry.js');
+const { activeToolJobs } = require('../host/packages/kernel/task/tool-job-lifecycle-registry.js');
 
 async function submitToolRun(toolId, params = {}) {
   let response = null;

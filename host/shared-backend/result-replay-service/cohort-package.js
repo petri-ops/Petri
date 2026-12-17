@@ -5,7 +5,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { stableStringify } = require('../canonical-json');
+const { stableStringify } = require('../../packages/kernel/lib/canonical-json.js');
 const { isPathContained } = require('../project-run-layout');
 const {
   resolveExecutionInputPath,

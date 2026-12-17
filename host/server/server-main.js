@@ -31,7 +31,7 @@ installConsoleErrorBridge();
 const { installSupervisorProcessHooks } = require('./helpers/runtime/external-supervisor');
 installSupervisorProcessHooks();
 installProcessErrorHandlers();
-const logger = require('../shared-backend/logger');
+const logger = require('../packages/kernel-adapters/lib/logger');
 
 const express = require('express');
 

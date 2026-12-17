@@ -1,6 +1,6 @@
 'use strict';
 
-const { stableStringify: canonicalStringify } = require('./canonical-json');
+const { stableStringify: canonicalStringify } = require('../packages/kernel/lib/canonical-json.js');
 
 const crypto = require('crypto');
 
@@ -71,8 +71,8 @@ function parseMajor(version) {
 function currentContractVersions() {
   const taskSpec = require('./scientific-task-spec');
   const workflow = require('./agent-workflow');
-  const loopContract = require('./loop-contract');
-  const loopCheckpoint = require('./loop-checkpoint');
+  const loopContract = require('../packages/kernel/loop/loop-contract.js');
+  const loopCheckpoint = require('../packages/kernel/loop/loop-checkpoint.js');
   const delivery = require('./delivery-manifest');
   const replay = require('./scientific-replay-package');
   const resources = require('./runtime-resource-snapshot');

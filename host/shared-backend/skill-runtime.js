@@ -22,7 +22,7 @@
 
 const crypto = require('crypto');
 const util = require('util');
-const logger = require('./logger');
+const logger = require('../packages/kernel-adapters/lib/logger.js');
 
 // ---------------------------------------------------------------------------
 // Execution States

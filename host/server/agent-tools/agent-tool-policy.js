@@ -15,7 +15,7 @@ const {
   firstTokens,
   normalizePathLike,
   matchesSensitivePath,
-} = require('../helpers/approval/command-risk-rules');
+} = require('../../packages/kernel/policy/command-risk-rules.js');
 // BLOCK-180 P0/P1 — 审批请求资源：指纹计算与指纹放行读侧（policy 保持纯函数，
 // 资源注册/决策在拦截器与路由层）。
 const {

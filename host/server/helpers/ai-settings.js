@@ -18,10 +18,10 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const { normalizeModelConfig } = require('../../shared-backend/llm-providers/model-profile');
+const { normalizeModelConfig } = require('../../packages/kernel/model/model-profile.js');
 // BLOCK-454 P1 — 迁移判据复用 model-gateway 的 OPENAI_FAMILY 归一（image_url 转换
 // 同款白名单），不新造第二份 provider 家族清单。
-const { OPENAI_FAMILY_PROVIDERS } = require('../../shared-backend/llm-providers/model-gateway');
+const { OPENAI_FAMILY_PROVIDERS } = require('../../packages/kernel-adapters/providers/model-gateway.js');
 const { createCredentialStore, normalizeProvider } = require('./credential-store');
 // BLOCK-199 P2 — 生成参数形状（类型/区间/取整）取配置 schema 单源，数值语义不在这里复制。
 const {
@@ -334,8 +334,8 @@ function saveAiSettings(settings) {
  */
 async function testApiKey(provider, apiKey) {
   try {
-    const { getProvider } = require('../../shared-backend/llm-providers');
-    const { normalizeModelProfile } = require('../../shared-backend/llm-providers/model-profile');
+    const { getProvider } = require('../../packages/kernel-adapters/providers/index.js');
+    const { normalizeModelProfile } = require('../../packages/kernel/model/model-profile.js');
     const profile = typeof provider === 'object'
       ? normalizeModelProfile(provider)
       : normalizeModelProfile({ provider, model: 'connection-test' });
@@ -365,8 +365,8 @@ async function testApiKey(provider, apiKey) {
  */
 async function listAvailableModels(provider, apiKey) {
   try {
-    const { getProvider } = require('../../shared-backend/llm-providers');
-    const { normalizeModelProfile } = require('../../shared-backend/llm-providers/model-profile');
+    const { getProvider } = require('../../packages/kernel-adapters/providers/index.js');
+    const { normalizeModelProfile } = require('../../packages/kernel/model/model-profile.js');
     const input = typeof provider === 'object'
       ? { ...provider, model: provider.model || 'model-discovery' }
       : { provider, model: 'model-discovery' };
@@ -426,7 +426,7 @@ function getGenerationDefaults(context) {
   // 试用反馈③深化（owner msg_b9d146535752）：仅在调用方带意图上下文时启用三层优先级链；
   // 无 context 的所有既有调用保持原路径零行为变化（env > generation 裸值 > 内置缺省）。
   if (context && typeof context === 'object') {
-    const { detectIntentPreset, resolveGenerationParams } = require('./agent/generation-intent');
+    const { detectIntentPreset, resolveGenerationParams } = require('../../packages/kernel/agent/generation-intent.js');
     const detected = detectIntentPreset({ userText: context.userText, taskKind: context.taskKind });
     const resolved = resolveGenerationParams({
       // env 后门已移除（msg_b8392b7ee460）：resolveGenerationParams 不再接收 env

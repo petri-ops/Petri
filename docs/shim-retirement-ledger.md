@@ -1,95 +1,95 @@
-# 旧 Shim / 宿主旧路径 处置台账（收尾整理 2026-12-15）
+# 旧 Shim / 宿主旧路径 处置台账（2026-12-15 收尾整理 · 2026-12-17 HOST-REFACTOR-BF 更新）
 
-- 范围（当前）：`host/shared-backend` 的 25 个 shim（含 `atomic-file.js` 兼容薄壳）；`host/server/helpers` 的 22 个薄 shim 与 24 个 kernel-adapters 宿主 binder（共 71 项）；2026-12-15 冗余清理按用户确认删除 9 个零引用 shim（见 §9，不擅删在用兼容层原则保持）。
-- 方法：只读扫描生产代码（core/src/frontend/src/scripts/build）与测试中的相对 require 解析；`生产/测试` 为引用文件计数。
-- 原则：**不擅删在用兼容层**；全部先登记保留，按期限复核（零引用观察项 2027-03-31 复核；在用/测试项 2027-06-30 或下一主版本 v2.0 先到者复核）；新代码应直接引用 `host/packages/kernel` / `host/packages/kernel-adapters` / `host/packages/std`。
-- 摘要：shared-backend 25（在用 25 / 零引用 0）；helpers shim 22（在用 22 / 零引用 0）；helpers binder 24（在用 24 / 零引用 0）；已删 9 个零引用 shim（§9）。
+- 范围（2026-12-17）：纯 re-export 薄 shim **46 项已全部退场删除**（引用迁移至 `host/packages/*` 真源，见 §1）；保留 **24 项 host binder**（重新归类为宿主 adapter，非 shim，见 §2）；`host/server/helpers/approval/upload-domain-validation.js` 于 TRI-REPO-RESIDUAL D-K1 迁为 Petri 宿主实现（非 shim）；HOST-SDK-H2 协议宿主适配 3 项保留（§5）；HOST-SDK-H5 已退役 client 1 项（§4/§8）；历史冗余清理已删 9 项（§9）。
+- 方法：原台账只读扫描（2026-12-15）+ 2026-12-17 引用迁移（require 157 处跨 113 文件迁至 `host/packages/*`，删除 45 个薄 shim；测试/影响图/脚本同步）。
+- 原则：新代码直接引用 `host/packages/kernel` / `host/packages/kernel-adapters` / `host/packages/std`；不再新增薄 shim；host binder 属注入式宿主 adapter，保留并在消费处显式引用。
+- 摘要：已退场薄 shim 46（0 残留）；保留 host binder 24；H2 宿主适配 3；H5 已退役 client 1；历史清理 9。
 
-## 1. shared-backend shim（25）
+## 1. 已退场薄 shim（46 · 2026-12-17 删除）
 
-| 旧路径 | 目标实现 | 生产/测试引用 | 处置 | 期限 |
-| --- | --- | ---: | --- | --- |
-| `host/shared-backend/ai-usage-helper.js` | `host/packages/kernel-adapters/lib/ai-usage-helper.js` | 1/2 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/atomic-file.js` | `host/packages/std/atomic-file.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/budget-constants.js` | `host/packages/kernel/lib/budget-constants.js` | 7/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/canonical-json.js` | `host/packages/kernel/lib/canonical-json.js` | 27/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/llm-providers/anthropic.js` | `host/packages/kernel-adapters/providers/anthropic.js` | 0/3 | 保留（测试契约引用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/llm-providers/deepseek.js` | `host/packages/kernel-adapters/providers/deepseek.js` | 0/7 | 保留（测试契约引用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/llm-providers/dsml-guard.js` | `host/packages/kernel/model/dsml-guard.js` | 0/1 | 保留（测试契约引用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/llm-providers/index.js` | `host/packages/kernel-adapters/providers/index.js` | 6/2 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/llm-providers/io-transcript.js` | `host/packages/kernel-adapters/providers/io-transcript.js` | 2/1 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/llm-providers/model-gateway.js` | `host/packages/kernel-adapters/providers/model-gateway.js` | 3/6 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/llm-providers/model-profile.js` | `host/packages/kernel/model/model-profile.js` | 6/5 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/llm-providers/protocol-conversion.js` | `host/packages/kernel/model/protocol-conversion.js` | 0/2 | 保留（测试契约引用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/llm-providers/protocol-usage.js` | `host/packages/kernel/model/protocol-usage.js` | 0/1 | 保留（测试契约引用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/llm-providers/provider-reliability.js` | `host/packages/kernel-adapters/providers/provider-reliability.js` | 0/1 | 保留（测试契约引用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/llm-providers/responses.js` | `host/packages/kernel-adapters/providers/responses.js` | 0/1 | 保留（测试契约引用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/llm-providers/stream-aggregate.js` | `host/packages/kernel/model/stream-aggregate.js` | 0/1 | 保留（测试契约引用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/llm-providers/thinking-level.js` | `host/packages/kernel-adapters/providers/thinking-level.js` | 3/4 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/logger.js` | `host/packages/kernel-adapters/lib/logger.js` | 25/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/loop-checkpoint.js` | `host/packages/kernel/loop/loop-checkpoint.js` | 1/1 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/loop-contract.js` | `host/packages/kernel/loop/loop-contract.js` | 1/2 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/loop-failure-diagnoser.js` | `host/packages/kernel/loop/loop-failure-diagnoser.js` | 0/2 | 保留（测试契约引用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/loop-repair-strategy.js` | `host/packages/kernel/loop/loop-repair-strategy.js` | 0/1 | 保留（测试契约引用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/loop-validator-registry.js` | `host/packages/kernel/loop/loop-validator-registry.js` | 0/1 | 保留（测试契约引用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/loop-validators.js` | `host/packages/kernel/loop/loop-validators.js` | 0/1 | 保留（测试契约引用） | 2027-06-30 / v2.0 先到者 |
-| `host/shared-backend/redaction.js` | `host/packages/kernel/lib/redaction.js` | 11/1 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
+| 旧路径（已删除） | 现行真源 | 处置 |
+| --- | --- | --- |
+| `host/shared-backend/atomic-file.js` | `host/packages/std/atomic-file.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/ai-usage-helper.js` | `host/packages/kernel-adapters/lib/ai-usage-helper.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/budget-constants.js` | `host/packages/kernel/lib/budget-constants.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/canonical-json.js` | `host/packages/kernel/lib/canonical-json.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/llm-providers/anthropic.js` | `host/packages/kernel-adapters/providers/anthropic.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/llm-providers/deepseek.js` | `host/packages/kernel-adapters/providers/deepseek.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/llm-providers/dsml-guard.js` | `host/packages/kernel/model/dsml-guard.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/llm-providers/index.js` | `host/packages/kernel-adapters/providers/index.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/llm-providers/io-transcript.js` | `host/packages/kernel-adapters/providers/io-transcript.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/llm-providers/model-gateway.js` | `host/packages/kernel-adapters/providers/model-gateway.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/llm-providers/model-profile.js` | `host/packages/kernel/model/model-profile.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/llm-providers/protocol-conversion.js` | `host/packages/kernel/model/protocol-conversion.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/llm-providers/protocol-usage.js` | `host/packages/kernel/model/protocol-usage.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/llm-providers/provider-reliability.js` | `host/packages/kernel-adapters/providers/provider-reliability.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/llm-providers/responses.js` | `host/packages/kernel-adapters/providers/responses.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/llm-providers/stream-aggregate.js` | `host/packages/kernel/model/stream-aggregate.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/llm-providers/thinking-level.js` | `host/packages/kernel-adapters/providers/thinking-level.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/logger.js` | `host/packages/kernel-adapters/lib/logger.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/loop-checkpoint.js` | `host/packages/kernel/loop/loop-checkpoint.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/loop-contract.js` | `host/packages/kernel/loop/loop-contract.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/loop-failure-diagnoser.js` | `host/packages/kernel/loop/loop-failure-diagnoser.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/loop-repair-strategy.js` | `host/packages/kernel/loop/loop-repair-strategy.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/loop-validator-registry.js` | `host/packages/kernel/loop/loop-validator-registry.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/loop-validators.js` | `host/packages/kernel/loop/loop-validators.js` | 已退场（2026-12-17 删除） |
+| `host/shared-backend/redaction.js` | `host/packages/kernel/lib/redaction.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/agent/agent-execution-policy.js` | `host/packages/kernel/agent/agent-execution-policy.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/agent/agent-pause.js` | `host/packages/kernel/agent/agent-pause.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/agent/agent-reconciliation.js` | `host/packages/kernel/agent/agent-reconciliation.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/agent/agent-task-lifecycle.js` | `host/packages/kernel/agent/agent-task-lifecycle.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/agent/context-freshness.js` | `host/packages/kernel/agent/context-freshness.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/agent/generation-intent.js` | `host/packages/kernel/agent/generation-intent.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/agent/json-schema-subset.js` | `host/packages/kernel/agent/json-schema-subset.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/agent/no-stream-subscriber.js` | `host/packages/kernel/agent/no-stream-subscriber.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/agent/prompt-enhance-retry.js` | `host/packages/kernel/agent/prompt-enhance-retry.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/agent/provider-tool-names.js` | `host/packages/kernel/agent/provider-tool-names.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/approval/command-risk-rules.js` | `host/packages/kernel/policy/command-risk-rules.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/approval/command-risk-spans.js` | `host/packages/kernel/policy/command-risk-spans.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/loop-orchestrator/result-cards.js` | `host/packages/kernel/loop/result-cards.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/memory/embedding-dim-guard.js` | `host/packages/kernel/memory/embedding-dim-guard.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/memory/local-retrieval.js` | `host/packages/kernel/memory/local-retrieval.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/memory/memory-guard.js` | `host/packages/kernel/memory/memory-guard.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/model/model-fallback-policy.js` | `host/packages/kernel/model/model-fallback-policy.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/model/model-timeout.js` | `host/packages/kernel/model/model-timeout.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/model/model-token-ratios.js` | `host/packages/kernel/model/model-token-ratios.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/model/run-usage.js` | `host/packages/kernel/model/run-usage.js` | 已退场（2026-12-17 删除） |
+| `host/server/helpers/task/tool-job-lifecycle-registry.js` | `host/packages/kernel/task/tool-job-lifecycle-registry.js` | 已退场（2026-12-17 删除） |
 
-## 2. petri-server/helpers 薄 shim（22）
+## 2. 保留 host binder（24 · 宿主 adapter，非 shim）
 
-| 旧路径 | 目标实现 | 生产/测试引用 | 处置 | 期限 |
-| --- | --- | ---: | --- | --- |
-| `host/server/helpers/agent/agent-execution-policy.js` | `host/packages/kernel/agent/agent-execution-policy.js` | 2/2 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/agent/agent-pause.js` | `host/packages/kernel/agent/agent-pause.js` | 4/1 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/agent/agent-reconciliation.js` | `host/packages/kernel/agent/agent-reconciliation.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/agent/agent-task-lifecycle.js` | `host/packages/kernel/agent/agent-task-lifecycle.js` | 2/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/agent/context-freshness.js` | `host/packages/kernel/agent/context-freshness.js` | 1/1 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/agent/generation-intent.js` | `host/packages/kernel/agent/generation-intent.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/agent/json-schema-subset.js` | `host/packages/kernel/agent/json-schema-subset.js` | 2/1 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/agent/no-stream-subscriber.js` | `host/packages/kernel/agent/no-stream-subscriber.js` | 3/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/agent/prompt-enhance-retry.js` | `host/packages/kernel/agent/prompt-enhance-retry.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/agent/provider-tool-names.js` | `host/packages/kernel/agent/provider-tool-names.js` | 4/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/approval/command-risk-rules.js` | `host/packages/kernel/policy/command-risk-rules.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/approval/command-risk-spans.js` | `host/packages/kernel/policy/command-risk-spans.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/approval/upload-domain-validation.js` | `host/packages/kernel/policy/upload-domain-validation.js` | 1/1 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/loop-orchestrator/result-cards.js` | `host/packages/kernel/loop/result-cards.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/memory/embedding-dim-guard.js` | `host/packages/kernel/memory/embedding-dim-guard.js` | 0/1 | 保留（测试契约引用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/memory/local-retrieval.js` | `host/packages/kernel/memory/local-retrieval.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/memory/memory-guard.js` | `host/packages/kernel/memory/memory-guard.js` | 2/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/model/model-fallback-policy.js` | `host/packages/kernel/model/model-fallback-policy.js` | 1/1 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/model/model-timeout.js` | `host/packages/kernel/model/model-timeout.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/model/model-token-ratios.js` | `host/packages/kernel/model/model-token-ratios.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/model/run-usage.js` | `host/packages/kernel/model/run-usage.js` | 1/2 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/task/tool-job-lifecycle-registry.js` | `host/packages/kernel/task/tool-job-lifecycle-registry.js` | 2/4 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
+> 这些文件是 kernel-adapters 工厂的宿主注入 binder（自包含依赖注入组装），不属可删兼容 shim；现行归类为宿主 adapter。
 
-## 3. petri-server/helpers kernel-adapters binder（24）
+| 旧路径（保留） | 目标实现 | 处置 |
+| --- | --- | --- |
+| `host/server/helpers/agent-resilience.js` | `host/packages/kernel-adapters/agent/agent-resilience.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/approval/guest-permissions.js` | `host/packages/kernel-adapters/approval/guest-permissions.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/approval/permissions.js` | `host/packages/kernel-adapters/approval/permissions.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/approval/policy-observation-store.js` | `host/packages/kernel-adapters/stores/policy-observation-store.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/approval/tool-approval-policy.js` | `host/packages/kernel-adapters/approval/tool-approval-policy.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/approval/trust-policy.js` | `host/packages/kernel-adapters/approval/trust-policy.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/conversation-compaction.js` | `host/packages/kernel-adapters/agent/conversation-compaction.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/loop-orchestrator/harness-integration.js` | `host/packages/kernel-adapters/loop/harness-integration.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/loop-orchestrator/post-turn.js` | `host/packages/kernel-adapters/loop/post-turn.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/loop-orchestrator/run-persistence.js` | `host/packages/kernel-adapters/loop/run-persistence.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/memory/memory-vectors.js` | `host/packages/kernel-adapters/memory/memory-vectors.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/observability/funnel-log.js` | `host/packages/kernel-adapters/observability/funnel-log.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/observability/incident-log.js` | `host/packages/kernel-adapters/observability/incident-log.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/observability/job-events.js` | `host/packages/kernel-adapters/observability/job-events.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/tools-executor.js` | `host/packages/kernel-adapters/tools/tools-executor.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/tools-executor/active-job.js` | `host/packages/kernel-adapters/tools/active-job.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/tools-executor/job-provenance.js` | `host/packages/kernel-adapters/tools/job-provenance.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/tools-executor/job-run-finalizer.js` | `host/packages/kernel-adapters/tools/job-run-finalizer.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/tools-executor/job-support.js` | `host/packages/kernel-adapters/tools/job-support.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/tools-executor/preflight.js` | `host/packages/kernel-adapters/tools/preflight.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/tools-executor/private-file-handlers.js` | `host/packages/kernel-adapters/tools/private-file-handlers.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/tools-executor/result-files.js` | `host/packages/kernel-adapters/tools/result-files.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/tools-executor/ssh-direct-cluster.js` | `host/packages/kernel-adapters/tools/ssh-direct-cluster.js` | 保留（宿主 adapter，非 shim） |
+| `host/server/helpers/tools/tool-router.js` | `host/packages/kernel-adapters/routing/tool-router.js` | 保留（宿主 adapter，非 shim） |
 
-| 旧路径 | 目标实现 | 生产/测试引用 | 处置 | 期限 |
-| --- | --- | ---: | --- | --- |
-| `host/server/helpers/agent-resilience.js` | `host/packages/kernel-adapters/agent/agent-resilience.js` | 5/3 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/approval/guest-permissions.js` | `host/packages/kernel-adapters/approval/guest-permissions.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/approval/permissions.js` | `host/packages/kernel-adapters/approval/permissions.js` | 2/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/approval/policy-observation-store.js` | `host/packages/kernel-adapters/stores/policy-observation-store.js` | 3/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/approval/tool-approval-policy.js` | `host/packages/kernel-adapters/approval/tool-approval-policy.js` | 2/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/approval/trust-policy.js` | `host/packages/kernel-adapters/approval/trust-policy.js` | 4/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/conversation-compaction.js` | `host/packages/kernel-adapters/agent/conversation-compaction.js` | 2/2 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/loop-orchestrator/harness-integration.js` | `host/packages/kernel-adapters/loop/harness-integration.js` | 2/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/loop-orchestrator/post-turn.js` | `host/packages/kernel-adapters/loop/post-turn.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/loop-orchestrator/run-persistence.js` | `host/packages/kernel-adapters/loop/run-persistence.js` | 2/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/memory/memory-vectors.js` | `host/packages/kernel-adapters/memory/memory-vectors.js` | 6/2 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/observability/funnel-log.js` | `host/packages/kernel-adapters/observability/funnel-log.js` | 4/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/observability/incident-log.js` | `host/packages/kernel-adapters/observability/incident-log.js` | 5/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/observability/job-events.js` | `host/packages/kernel-adapters/observability/job-events.js` | 4/1 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/tools-executor.js` | `host/packages/kernel-adapters/tools/tools-executor.js` | 1/8 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/tools-executor/active-job.js` | `host/packages/kernel-adapters/tools/active-job.js` | 5/3 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/tools-executor/job-provenance.js` | `host/packages/kernel-adapters/tools/job-provenance.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/tools-executor/job-run-finalizer.js` | `host/packages/kernel-adapters/tools/job-run-finalizer.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/tools-executor/job-support.js` | `host/packages/kernel-adapters/tools/job-support.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/tools-executor/preflight.js` | `host/packages/kernel-adapters/tools/preflight.js` | 3/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/tools-executor/private-file-handlers.js` | `host/packages/kernel-adapters/tools/private-file-handlers.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/tools-executor/result-files.js` | `host/packages/kernel-adapters/tools/result-files.js` | 5/1 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/tools-executor/ssh-direct-cluster.js` | `host/packages/kernel-adapters/tools/ssh-direct-cluster.js` | 1/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
-| `host/server/helpers/tools/tool-router.js` | `host/packages/kernel-adapters/routing/tool-router.js` | 2/0 | 保留（在用） | 2027-06-30 / v2.0 先到者 |
+- 宿主实现（非 shim）：`host/server/helpers/approval/upload-domain-validation.js`（TRI-REPO-RESIDUAL D-K1 从 kernel 迁出的领域专属校验，由 `tools-executor` 经 `host.validateDomainUploads` 注入）。
+
+---
 
 ## 4. HOST-SDK-H1 新增宿主旧路径薄 shim（1）
 
@@ -127,4 +127,4 @@
   - `host/server/helpers/approval/permissions-contract.js` → `host/packages/kernel/policy/permissions-contract.js`
   - `host/server/helpers/harness/approval-tiers.js`、`artifact-verify.js`、`harness-state.js` → `host/packages/kernel/harness/*`
   - `host/server/helpers/tools-executor/tool-result-misc.js` → `host/packages/kernel/lib/tool-result-misc.js`
-- 保留项（在用 shim/binder 71 项、host 适配）按原期限与台账继续观察；本次不删在用路径、不做合并。
+- 保留项（host binder 24 项、H2 协议宿主适配 3 项、host 实现 upload-domain-validation）按台账继续观察；薄 shim 已于 HOST-REFACTOR-BF 退场。

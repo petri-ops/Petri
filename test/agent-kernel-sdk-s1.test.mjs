@@ -18,7 +18,7 @@ function loadKernel() {
   return require(path.join(ROOT, 'host/packages/kernel/index.js'));
 }
 
-test('S1 内核包表面 + 旧路径薄 shim 同源（无第二份实现）', () => {
+test('S1 内核包表面 + 旧路径薄 shim 已退场（无第二份实现）', () => {
   const kernel = loadKernel();
   assert.equal(kernel.KERNEL_CONTRACT_VERSION, 1);
   assert.match(kernel.KERNEL_VERSION, /^\d+\.\d+\.\d+/);
@@ -35,20 +35,13 @@ test('S1 内核包表面 + 旧路径薄 shim 同源（无第二份实现）', ()
   assert.equal(typeof kernel.harness.harnessState.createHarnessRunState, 'function');
   assert.equal(typeof kernel.redaction.redactSensitiveValue, 'function');
 
-  const oldLoopContract = require(path.join(ROOT, 'host/shared-backend/loop-contract.js'));
-  assert.equal(oldLoopContract, kernel.loop.contract, '旧路径 shim 必须与内核同源（同一模块对象）');
-  const oldRedaction = require(path.join(ROOT, 'host/shared-backend/redaction.js'));
-  assert.equal(oldRedaction, kernel.redaction);
-
-  for (const [rel, implementationMarker] of [
-    ['host/shared-backend/loop-contract.js', 'LOOP_CONTRACT_VERSION'],
-    ['host/shared-backend/loop-checkpoint.js', 'buildIterationCheckpoint'],
-    ['host/shared-backend/redaction.js', 'redactSensitiveText'],
+  // HOST-REFACTOR-BF C：旧路径薄 shim 已退场（文件不存在），消费方直连 kernel 真源
+  for (const rel of [
+    'host/shared-backend/loop-contract.js',
+    'host/shared-backend/loop-checkpoint.js',
+    'host/shared-backend/redaction.js',
   ]) {
-    const text = read(rel);
-    assert.ok(text.split('\n').length <= 4, `${rel} 应为薄 shim（≤4 行）`);
-    assert.match(text, /module\.exports = require\(/);
-    assert.ok(!text.includes(implementationMarker), `${rel} 不得保留实现（${implementationMarker}）`);
+    assert.equal(require('node:fs').existsSync(path.join(ROOT, rel)), false, `${rel} 薄 shim 应已退场`);
   }
 });
 

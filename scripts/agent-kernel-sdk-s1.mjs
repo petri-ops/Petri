@@ -29,20 +29,15 @@ gate('kernel_package_surface', desc.name === '@petri/kernel' && desc.hostDepende
   && typeof kernel.harness.harnessState.createHarnessRunState === 'function',
 `name=${desc.name} version=${desc.version} contract=${desc.contractVersion} ports=${desc.ports.length}`);
 
-// 2. 旧路径薄 shim 单源
-const shimSpecs = [
-  ['host/shared-backend/loop-contract.js', kernel.loop.contract, 'LOOP_CONTRACT_VERSION'],
-  ['host/shared-backend/loop-checkpoint.js', kernel.loop.checkpoint, 'buildIterationCheckpoint'],
-  ['host/shared-backend/loop-repair-strategy.js', kernel.loop.repairStrategy, 'selectRepairStrategy'],
-  ['host/shared-backend/redaction.js', kernel.redaction, 'redactSensitiveText'],
+// 2. 旧路径薄 shim 已退场（HOST-REFACTOR-BF C）：旧路径不得存在；内核真源直接导出健在
+const retiredShims = [
+  'host/shared-backend/loop-contract.js',
+  'host/shared-backend/loop-checkpoint.js',
+  'host/shared-backend/loop-repair-strategy.js',
+  'host/shared-backend/redaction.js',
 ];
-const shimChecks = shimSpecs.map(([rel, expected, marker]) => {
-  const text = read(rel);
-  const loaded = require(path.join(ROOT, rel));
-  return { rel, same: loaded === expected, thin: text.split('\n').length <= 4, noImpl: !text.includes(marker) };
-});
-gate('shims_single_source', shimChecks.every((s) => s.same && s.thin && s.noImpl),
-  `${shimChecks.filter((s) => s.same && s.thin && s.noImpl).length}/${shimChecks.length} shims thin & same module`);
+const shimChecks = retiredShims.map((rel) => ({ rel, gone: !fs.existsSync(path.join(ROOT, rel)) }));
+gate('shims_retired', shimChecks.every((s) => s.gone), `${shimChecks.filter((s) => s.gone).length}/${shimChecks.length} old shims retired`);
 
 // 3. 边界门禁
 const boundary = spawnSync(process.execPath, [path.join(ROOT, 'scripts/kernel-boundary-check.mjs'), '--json'], { cwd: ROOT, encoding: 'utf8' });

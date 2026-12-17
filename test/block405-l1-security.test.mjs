@@ -270,7 +270,7 @@ test('L1-6 负测：transcript 文件 mode 0600；密钥样文本被脱敏为占
   const dataDir = fsMod.mkdtempSync(pathMod.join(osMod.tmpdir(), 'block405-l59-'));
   process.env.PETRI_LOCAL_DATA_DIR = dataDir;
   try {
-    const { createIoTranscriptSink } = await import('../host/shared-backend/llm-providers/io-transcript.js');
+    const { createIoTranscriptSink } = await import('../host/packages/kernel-adapters/providers/io-transcript.js');
     const sink = createIoTranscriptSink({ dataDir, now: () => new Date('2026-11-11T00:00:00Z') });
     sink.record({
       role: 'agent',

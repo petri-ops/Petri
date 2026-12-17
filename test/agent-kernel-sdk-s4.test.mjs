@@ -29,40 +29,51 @@ test('S4 内核二批模块表面齐备并保持既有导出', () => {
   assert.equal(typeof kernel.lib.budgetConstants.MAX_ASSET_BYTES, 'number');
 });
 
-test('S4 旧路径薄 shim 同源且无实现标记', () => {
-  const shims = [
-    ['host/shared-backend/llm-providers/model-profile.js', kernel.model.modelProfile, 'resolveModelContextWindow'],
-    ['host/shared-backend/llm-providers/protocol-conversion.js', kernel.model.protocolConversion, 'openAIToAnthropicRequest'],
-    ['host/shared-backend/llm-providers/protocol-usage.js', kernel.model.protocolUsage, 'normalizeUsage'],
-    ['host/shared-backend/llm-providers/stream-aggregate.js', kernel.model.streamAggregate, 'OpenAIStreamAggregator'],
-    ['host/shared-backend/llm-providers/dsml-guard.js', kernel.model.dsmlGuard, 'stripLeakedToolMarkup'],
-    ['host/server/helpers/approval/command-risk-rules.js', kernel.policy.commandRiskRules, 'DANGEROUS_FIRST_TOKENS'],
-    ['host/server/helpers/agent/agent-execution-policy.js', kernel.agent.agentExecutionPolicy, 'inferExecutionPolicy'],
-    ['host/server/helpers/agent/json-schema-subset.js', kernel.agent.jsonSchemaSubset, 'validateSubset'],
-    ['host/server/helpers/agent/provider-tool-names.js', kernel.agent.providerToolNames, 'toProviderToolName'],
-    ['host/server/helpers/memory/memory-guard.js', kernel.memory.memoryGuard, 'checkFactCandidate'],
-    ['host/server/helpers/memory/local-retrieval.js', kernel.memory.localRetrieval, 'searchLocalMemories'],
-    ['host/server/helpers/model/model-fallback-policy.js', kernel.model.modelFallbackPolicy, 'classifyDegradableError'],
-    ['host/server/helpers/model/run-usage.js', kernel.model.runUsage, 'buildRunUsageEvent'],
-    ['host/server/helpers/loop-orchestrator/result-cards.js', kernel.loop.resultCards, 'extractArtifactFiles'],
-    ['host/shared-backend/canonical-json.js', kernel.lib.canonicalJson, 'stableStringify'],
-    ['host/shared-backend/budget-constants.js', kernel.lib.budgetConstants, 'MAX_ASSET_BYTES'],
+test('S4 旧路径薄 shim 已退场（直接消费 kernel 真源，无第二份实现）', () => {
+  const retired = [
+  "host/shared-backend/llm-providers/model-profile.js",
+  "host/shared-backend/llm-providers/protocol-conversion.js",
+  "host/shared-backend/llm-providers/protocol-usage.js",
+  "host/shared-backend/llm-providers/stream-aggregate.js",
+  "host/shared-backend/llm-providers/dsml-guard.js",
+  "host/server/helpers/approval/command-risk-rules.js",
+  "host/server/helpers/approval/command-risk-spans.js",
+  "host/server/helpers/agent/agent-execution-policy.js",
+  "host/server/helpers/agent/agent-pause.js",
+  "host/server/helpers/agent/agent-reconciliation.js",
+  "host/server/helpers/agent/agent-task-lifecycle.js",
+  "host/server/helpers/agent/context-freshness.js",
+  "host/server/helpers/agent/generation-intent.js",
+  "host/server/helpers/agent/json-schema-subset.js",
+  "host/server/helpers/agent/no-stream-subscriber.js",
+  "host/server/helpers/agent/prompt-enhance-retry.js",
+  "host/server/helpers/agent/provider-tool-names.js",
+  "host/server/helpers/memory/embedding-dim-guard.js",
+  "host/server/helpers/memory/local-retrieval.js",
+  "host/server/helpers/memory/memory-guard.js",
+  "host/server/helpers/model/model-fallback-policy.js",
+  "host/server/helpers/model/model-timeout.js",
+  "host/server/helpers/model/model-token-ratios.js",
+  "host/server/helpers/model/run-usage.js",
+  "host/server/helpers/loop-orchestrator/result-cards.js",
+  "host/shared-backend/canonical-json.js",
+  "host/shared-backend/budget-constants.js",
+  "host/server/helpers/task/tool-job-lifecycle-registry.js",
+];
+  for (const rel of retired) {
+    assert.equal(fs.existsSync(path.join(ROOT, rel)), false, `${rel} 薄 shim 应已退场`);
+  }
+  const direct = [
+    [kernel.model.modelProfile, 'resolveModelContextWindow'],
+    [kernel.model.protocolConversion, 'openAIToAnthropicRequest'],
+    [kernel.policy.commandRiskRules, 'DANGEROUS_FIRST_TOKENS'],
+    [kernel.agent.jsonSchemaSubset, 'validateSubset'],
+    [kernel.memory.localRetrieval, 'searchLocalMemories'],
+    [kernel.loop.resultCards, 'extractArtifactFiles'],
+    [kernel.lib.canonicalJson, 'stableStringify'],
+    [kernel.lib.budgetConstants, 'MAX_ASSET_BYTES'],
   ];
-  for (const [rel, expected] of shims) {
-    const text = read(rel);
-    const loaded = require(path.join(ROOT, rel));
-    assert.equal(loaded, expected, `${rel} 必须与内核同源`);
-    assert.ok(text.split('\n').length <= 4, `${rel} 应为 ≤4 行薄 shim`);
-    assert.match(text, /module\.exports = require\(/);
-  }
-  // 关键旧实现标记不得留在 shim 中
-  for (const [rel, marker] of [
-    ['host/shared-backend/llm-providers/model-profile.js', 'resolveModelContextWindow'],
-    ['host/shared-backend/canonical-json.js', 'stableStringify'],
-    ['host/server/helpers/memory/local-retrieval.js', 'searchLocalMemories'],
-  ]) {
-    assert.ok(!read(rel).includes(marker), `${rel} 不得保留实现（${marker}）`);
-  }
+  for (const [mod, key] of direct) assert.ok(mod && key in mod, `kernel 真源缺 ${key}`);
 });
 
 test('S4 零宿主依赖边界门禁覆盖二批内核文件', () => {

@@ -63,16 +63,13 @@ const shimPairs = [
   ['host/shared-backend/logger.js', 'host/packages/kernel-adapters/lib/logger.js'],
   ['host/shared-backend/ai-usage-helper.js', 'host/packages/kernel-adapters/lib/ai-usage-helper.js'],
 ];
-const shimOk = shimPairs.every(([oldRel, newRel]) => {
-  const text = read(oldRel);
-  return text.split('\n').length <= 4 && require(path.join(ROOT, oldRel)) === require(path.join(ROOT, newRel));
-});
+const shimOk = shimPairs.every(([oldRel, newRel]) => !fs.existsSync(path.join(ROOT, oldRel)) && fs.existsSync(path.join(ROOT, newRel)));
 const chatProvider = adapters.providers.getChatProvider();
 gate('provider_adapters_package', requiredProviders.every((name) => providerNames.includes(name))
   && typeof chatProvider.chat === 'function' && typeof adapters.providers.getEmbedProvider().embed === 'function'
   && typeof adapters.providers.providerReliability.shouldRetry === 'function'
   && shimOk,
-`providers=${providerNames.length} shims=${shimPairs.length} ok=${shimOk}`);
+`providers=${providerNames.length} oldShimsRetired=${shimPairs.length} ok=${shimOk}`);
 
 // 3. storage adapter contract
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ksdk-s6-'));
