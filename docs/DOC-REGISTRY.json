@@ -10,11 +10,30 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 259,
+    "documentCount": 260,
     "lastUpdated": "2026-12-17",
-    "managedMarkdown": 234
+    "managedMarkdown": 235
   },
   "documents": [
+    {
+      "id": "RULING-ABC-DECISION-2026-12-17",
+      "path": "docs/ruling-abc-decision-plan-2026-12-17.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "ruling-abc-decision",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "COMPLETED",
+      "tags": [
+        "ui",
+        "preference",
+        "work-package"
+      ],
+      "registeredAt": "2026-12-17",
+      "lastVerifiedAt": "2026-12-17",
+      "notes": "用户回「行」批准 A1+B1+C1；12 条中 10 条按实机判据翻 verified，2 条数据态不可达保留；flow 13/13、closeout 全绿。"
+    },
     {
       "id": "UI-OBSERVATION-BATCH-2026-12-17",
       "path": "docs/ui-observation-batch-plan-2026-12-17.md",

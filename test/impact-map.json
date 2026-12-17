@@ -9738,6 +9738,30 @@
         "ui-audit"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "ruling-abc-decision",
+      "note": "RULING-ABC-DECISION-2026-12-17：A1+B1+C1 裁决落地（10 verified / 2 unavailable）。",
+      "patterns": [
+        "docs/ruling-abc-decision-plan-2026-12-17.md",
+        "acceptance/ruling-abc-decision-2026-12-17/**",
+        ".agents/skills/petri-dev-infra/dev-verify/flows/ruling-abc-decision.cjs",
+        "frontend/src/lib/friendlyError.ts",
+        "frontend/src/lib/friendlyError.test.ts",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/UsageCostPanel.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionUsagePanel.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/UsageResourcePanel.tsx"
+      ],
+      "tests": [
+        "frontend/src/lib/friendlyError.test.ts",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/UsageCostPanel.test.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/UsageResourcePanel.test.tsx"
+      ],
+      "commands": [
+        "docs-check",
+        "ui-audit"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

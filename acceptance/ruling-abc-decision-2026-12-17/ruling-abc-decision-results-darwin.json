@@ -1,0 +1,763 @@
+{
+  "kind": "ruling-abc-decision-evidence",
+  "batch": "RULING-ABC-DECISION-2026-12-17",
+  "standard": "A1+B1+C1",
+  "platform": "darwin",
+  "cdpPort": 9223,
+  "evidenceDir": "acceptance/ruling-abc-decision-2026-12-17",
+  "summary": {
+    "pass": 10,
+    "fail": 0,
+    "unavailable": 2
+  },
+  "cleanup": [
+    "Emulation.clearDeviceMetricsOverride",
+    "Emulation.clearDeviceMetricsOverride: done",
+    "web-access enabled restored=false",
+    "renderer window.fetch 已恢复（UI-726 fixture）",
+    "renderer window.fetch 已恢复（UI-757 fixture）",
+    "renderer window.fetch 已恢复（UI-757 loading fixture）"
+  ],
+  "items": [
+    {
+      "id": "UI-746",
+      "route": "/?test=1",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "正常态自绘红绿灯三按钮可见",
+          "actual": [
+            {
+              "label": "关闭窗口",
+              "present": true,
+              "visible": true
+            },
+            {
+              "label": "最小化窗口",
+              "present": true,
+              "visible": true
+            },
+            {
+              "label": "全屏",
+              "present": true,
+              "visible": true
+            }
+          ],
+          "detail": "[{\"label\":\"关闭窗口\",\"present\":true,\"visible\":true},{\"label\":\"最小化窗口\",\"present\":true,\"visible\":true},{\"label\":\"全屏\",\"present\":true,\"visible\":true}]"
+        },
+        {
+          "status": "pass",
+          "name": "最大化态三按钮隐藏",
+          "actual": [
+            {
+              "label": "关闭窗口",
+              "present": false,
+              "visible": false
+            },
+            {
+              "label": "最小化窗口",
+              "present": false,
+              "visible": false
+            },
+            {
+              "label": "全屏",
+              "present": false,
+              "visible": false
+            }
+          ],
+          "detail": "[{\"label\":\"关闭窗口\",\"present\":false,\"visible\":false},{\"label\":\"最小化窗口\",\"present\":false,\"visible\":false},{\"label\":\"全屏\",\"present\":false,\"visible\":false}]"
+        },
+        {
+          "status": "pass",
+          "name": "恢复态三按钮重现",
+          "actual": [
+            {
+              "label": "关闭窗口",
+              "present": true,
+              "visible": true
+            },
+            {
+              "label": "最小化窗口",
+              "present": true,
+              "visible": true
+            },
+            {
+              "label": "全屏",
+              "present": true,
+              "visible": true
+            }
+          ],
+          "detail": "[{\"label\":\"关闭窗口\",\"present\":true,\"visible\":true},{\"label\":\"最小化窗口\",\"present\":true,\"visible\":true},{\"label\":\"全屏\",\"present\":true,\"visible\":true}]"
+        },
+        {
+          "status": "pass",
+          "name": "正常态截图",
+          "actual": "acceptance/ruling-abc-decision-2026-12-17/ui-746-normal.webp",
+          "detail": "screenshot=ui-746-normal.webp"
+        },
+        {
+          "status": "pass",
+          "name": "最大化态截图",
+          "actual": "acceptance/ruling-abc-decision-2026-12-17/ui-746-maximized.webp",
+          "detail": "screenshot=ui-746-maximized.webp"
+        },
+        {
+          "status": "pass",
+          "name": "恢复态截图",
+          "actual": "acceptance/ruling-abc-decision-2026-12-17/ui-746-restored.webp",
+          "detail": "screenshot=ui-746-restored.webp"
+        }
+      ],
+      "status": "pass",
+      "reason": "CDP Browser.* 窗口方法 unavailable: cdp_command_failed:-32601；改用应用自身 window.maximize() 驱动真实最大化（onMaximizeChanged），三态截图在场",
+      "evidence": {
+        "cdpBrowserWindowMethod": "unavailable: cdp_command_failed:-32601",
+        "maximizeDriver": "window.petriDesktop.window.maximize()",
+        "screenshots": [
+          "acceptance/ruling-abc-decision-2026-12-17/ui-746-normal.webp",
+          "acceptance/ruling-abc-decision-2026-12-17/ui-746-maximized.webp",
+          "acceptance/ruling-abc-decision-2026-12-17/ui-746-restored.webp"
+        ],
+        "probe": {
+          "normal": {
+            "buttons": [
+              {
+                "label": "关闭窗口",
+                "present": true,
+                "visible": true
+              },
+              {
+                "label": "最小化窗口",
+                "present": true,
+                "visible": true
+              },
+              {
+                "label": "全屏",
+                "present": true,
+                "visible": true
+              }
+            ],
+            "allVisible": true,
+            "allHidden": false
+          },
+          "maximized": {
+            "buttons": [
+              {
+                "label": "关闭窗口",
+                "present": false,
+                "visible": false
+              },
+              {
+                "label": "最小化窗口",
+                "present": false,
+                "visible": false
+              },
+              {
+                "label": "全屏",
+                "present": false,
+                "visible": false
+              }
+            ],
+            "allVisible": false,
+            "allHidden": true
+          },
+          "restored": {
+            "buttons": [
+              {
+                "label": "关闭窗口",
+                "present": true,
+                "visible": true
+              },
+              {
+                "label": "最小化窗口",
+                "present": true,
+                "visible": true
+              },
+              {
+                "label": "全屏",
+                "present": true,
+                "visible": true
+              }
+            ],
+            "allVisible": true,
+            "allHidden": false
+          }
+        }
+      }
+    },
+    {
+      "id": "UI-740",
+      "route": "/project/demo_proj_workbench/chat",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "工具菜单四组标题在场且收敛为 4 组",
+          "actual": [
+            "主工作区",
+            "分析治理",
+            "审计证据",
+            "环境入口"
+          ],
+          "detail": "[\"主工作区\",\"分析治理\",\"审计证据\",\"环境入口\"]"
+        },
+        {
+          "status": "pass",
+          "name": "入口不丢（15 core surface 分组平铺）",
+          "actual": 15,
+          "detail": "15 items"
+        },
+        {
+          "status": "pass",
+          "name": "菜单分组截图",
+          "actual": "acceptance/ruling-abc-decision-2026-12-17/ui-740-tool-menu.webp",
+          "detail": "screenshot=ui-740-tool-menu.webp"
+        }
+      ],
+      "status": "pass",
+      "reason": "pass: [\"主工作区\",\"分析治理\",\"审计证据\",\"环境入口\"] | pass: 15 items | pass: screenshot=ui-740-tool-menu.webp",
+      "evidence": {
+        "screenshot": "acceptance/ruling-abc-decision-2026-12-17/ui-740-tool-menu.webp",
+        "probe": {
+          "open": true,
+          "groups": [
+            "主工作区",
+            "分析治理",
+            "审计证据",
+            "环境入口"
+          ],
+          "items": [
+            "项目总览",
+            "侧聊",
+            "文件",
+            "生成文件",
+            "3D 模型",
+            "浏览器",
+            "分析",
+            "审阅1",
+            "指挥中心",
+            "轨迹",
+            "模型 I/O",
+            "智能体",
+            "计划",
+            "终端",
+            "侧聊"
+          ]
+        }
+      }
+    },
+    {
+      "id": "UI-742",
+      "route": "/project/demo_proj_workbench/chat",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "菜单移除 workflow/evidence 独立入口",
+          "actual": {
+            "noStandalone": true,
+            "hasJobsEntry": true
+          },
+          "detail": "only 指挥中心 entry"
+        },
+        {
+          "status": "pass",
+          "name": "工作流并入指挥中心面板（能力不丢）",
+          "actual": {
+            "hasJobs": true,
+            "hasWorkflow": true,
+            "workflowDisabled": true,
+            "noWorkflowRuns": true
+          },
+          "detail": "{\"hasJobs\":true,\"hasWorkflow\":true,\"workflowDisabled\":true,\"noWorkflowRuns\":true}"
+        },
+        {
+          "status": "pass",
+          "name": "合并布局截图",
+          "actual": "acceptance/ruling-abc-decision-2026-12-17/ui-742-merged-jobs.webp",
+          "detail": "screenshot=ui-742-merged-jobs.webp"
+        }
+      ],
+      "status": "pass",
+      "reason": "pass: only 指挥中心 entry | pass: {\"hasJobs\":true,\"hasWorkflow\":true,\"workflowDisabled\":true,\"noWorkflowRuns\":true} | pass: screenshot=ui-742-merged-jobs.webp",
+      "evidence": {
+        "screenshot": "acceptance/ruling-abc-decision-2026-12-17/ui-742-merged-jobs.webp",
+        "probe": {
+          "menu": [
+            "项目总览",
+            "侧聊",
+            "文件",
+            "生成文件",
+            "3D 模型",
+            "浏览器",
+            "分析",
+            "审阅1",
+            "指挥中心",
+            "轨迹",
+            "模型 I/O",
+            "智能体",
+            "计划",
+            "终端",
+            "侧聊"
+          ],
+          "jobsPanel": {
+            "hasJobs": true,
+            "hasWorkflow": true,
+            "workflowDisabled": true,
+            "noWorkflowRuns": true
+          }
+        }
+      }
+    },
+    {
+      "id": "UI-734",
+      "route": "/project/demo_proj_workbench/chat",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "摘要浮卡悬浮态把手在场",
+          "actual": true,
+          "detail": "data-testid=float-card-resize-handle"
+        },
+        {
+          "status": "pass",
+          "name": "把手常态 ::after 透明（灰线已清理）",
+          "actual": {
+            "content": "\"\"",
+            "background": "rgba(0, 0, 0, 0)",
+            "width": "1.99219px"
+          },
+          "detail": "{\"content\":\"\\\"\\\"\",\"background\":\"rgba(0, 0, 0, 0)\",\"width\":\"1.99219px\"}"
+        },
+        {
+          "status": "pass",
+          "name": "hover 态 ::after 仅运行时淡显 token 线",
+          "actual": {
+            "content": "\"\"",
+            "background": "color(srgb 0.105882 0.168627 0.25098 / 0.36)",
+            "width": "1.99219px"
+          },
+          "detail": "{\"content\":\"\\\"\\\"\",\"background\":\"color(srgb 0.105882 0.168627 0.25098 / 0.36)\",\"width\":\"1.99219px\"}"
+        },
+        {
+          "status": "pass",
+          "name": "浮卡把手截图",
+          "actual": "acceptance/ruling-abc-decision-2026-12-17/ui-734-float-handle.webp",
+          "detail": "screenshot=ui-734-float-handle.webp"
+        }
+      ],
+      "status": "pass",
+      "reason": "pass: data-testid=float-card-resize-handle | pass: {\"content\":\"\\\"\\\"\",\"background\":\"rgba(0, 0, 0, 0)\",\"width\":\"1.99219px\"} | pass: {\"content\":\"\\\"\\\"\",\"background\":\"color(srgb 0.105882 0.168627 0.25098 / 0.36)\",\"width\":\"1.99219px\"} | pass: screenshot=ui-734-float-handle.webp",
+      "evidence": {
+        "screenshot": "acceptance/ruling-abc-decision-2026-12-17/ui-734-float-handle.webp",
+        "probe": {
+          "openedSummary": false,
+          "afterRest": {
+            "content": "\"\"",
+            "background": "rgba(0, 0, 0, 0)",
+            "width": "1.99219px"
+          },
+          "afterHover": {
+            "content": "\"\"",
+            "background": "color(srgb 0.105882 0.168627 0.25098 / 0.36)",
+            "width": "1.99219px"
+          }
+        }
+      }
+    },
+    {
+      "id": "UI-697",
+      "route": "/project/demo_proj_workbench/chat?file=results/tables/res_shrunk.rds",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "降级卡给出真实原因（文件类型/推荐打开方式）",
+          "actual": "R 序列化对象 (.rds)推荐用 R / RStudio 打开 · 也可以下载副本用本地工具查看。使用系统应用打开下载副本",
+          "detail": "R 序列化对象 (.rds)推荐用 R / RStudio 打开 · 也可以下载副本用本地工具查看。使用系统应用打开下载副本"
+        },
+        {
+          "status": "pass",
+          "name": "降级卡给出下一步动作（打开/下载副本）",
+          "actual": [
+            "使用系统应用打开",
+            "下载副本"
+          ],
+          "detail": "[\"使用系统应用打开\",\"下载副本\"]"
+        },
+        {
+          "status": "pass",
+          "name": "降级原因截图",
+          "actual": "acceptance/ruling-abc-decision-2026-12-17/ui-697-binary-reason.webp",
+          "detail": "screenshot=ui-697-binary-reason.webp"
+        }
+      ],
+      "status": "pass",
+      "reason": "pass: R 序列化对象 (.rds)推荐用 R / RStudio 打开 · 也可以下载副本用本地工具查看。使用系统应用打开下载副本 | pass: [\"使用系统应用打开\",\"下载副本\"] | pass: screenshot=ui-697-binary-reason.webp",
+      "evidence": {
+        "screenshot": "acceptance/ruling-abc-decision-2026-12-17/ui-697-binary-reason.webp",
+        "probe": {
+          "present": true,
+          "text": "R 序列化对象 (.rds)推荐用 R / RStudio 打开 · 也可以下载副本用本地工具查看。使用系统应用打开下载副本",
+          "buttons": [
+            "使用系统应用打开",
+            "下载副本"
+          ]
+        },
+        "note": "结果面 data-testid=viewer-fallback-reason 不可达；工作区 binary 预览卡为 BLOCK-517 裁决的现存实机降级面"
+      }
+    },
+    {
+      "id": "UI-699",
+      "route": "/project/demo_proj_workbench/chat",
+      "criteria": [
+        {
+          "status": "unavailable",
+          "name": "会话/结果库长列表行在场",
+          "actual": null,
+          "detail": "当前 demo 工作区为项目树+结果空态，未挂载 convItem/resultsLibraryItem 行（count=0）"
+        },
+        {
+          "status": "unavailable",
+          "name": "行 content-visibility:auto 计算样式在场",
+          "actual": null,
+          "detail": "无长列表行挂载，computed content-visibility:auto 计数=0；规则仅在 CSS 契约单测守护"
+        },
+        {
+          "status": "pass",
+          "name": "工作区截图",
+          "actual": "acceptance/ruling-abc-decision-2026-12-17/ui-699-workspace.webp",
+          "detail": "screenshot=ui-699-workspace.webp"
+        }
+      ],
+      "status": "unavailable",
+      "reason": "数据态不可达：demo 工作区当前未渲染会话/结果库长列表行，content-visibility 无法实机取 computed（不伪造注入 DOM）",
+      "evidence": {
+        "screenshot": "acceptance/ruling-abc-decision-2026-12-17/ui-699-workspace.webp",
+        "probe": {
+          "conv": 0,
+          "lib": 0,
+          "cvAuto": 0
+        }
+      }
+    },
+    {
+      "id": "UI-758",
+      "route": "/settings?section=decisions",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "记忆治理面板在全作用域下在场",
+          "actual": {
+            "panel": true,
+            "facts": true,
+            "scopePrefix": "[p_mwngaftt_eec2]"
+          },
+          "detail": "{\"panel\":true,\"facts\":true,\"scopePrefix\":\"[p_mwngaftt_eec2]\"}"
+        },
+        {
+          "status": "pass",
+          "name": "项目作用域摘要 [projectId] 前缀在场",
+          "actual": "[p_mwngaftt_eec2]",
+          "detail": "prefix=[p_mwngaftt_eec2]"
+        },
+        {
+          "status": "pass",
+          "name": "记忆面板截图",
+          "actual": "acceptance/ruling-abc-decision-2026-12-17/ui-758-memory-scope.webp",
+          "detail": "screenshot=ui-758-memory-scope.webp"
+        }
+      ],
+      "status": "pass",
+      "reason": "pass: {\"panel\":true,\"facts\":true,\"scopePrefix\":\"[p_mwngaftt_eec2]\"} | pass: prefix=[p_mwngaftt_eec2] | pass: screenshot=ui-758-memory-scope.webp",
+      "evidence": {
+        "screenshot": "acceptance/ruling-abc-decision-2026-12-17/ui-758-memory-scope.webp",
+        "probe": {
+          "panel": true,
+          "facts": true,
+          "scopePrefix": "[p_mwngaftt_eec2]"
+        }
+      }
+    },
+    {
+      "id": "UI-760",
+      "route": "/settings?section=network + /project/demo_proj_workbench/chat",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "信任边界只读块给出真实原因（出网/凭据/权限计数）",
+          "actual": {
+            "panel": true,
+            "outbound": "出网记录：5 条联网访问 · 4 条记忆/模型调用 （只记元信息，不落正文）",
+            "creds": "凭据：已配置 2/6 个模型渠道 （deepseek、ark）；仅展示配置状态，密钥不返回、不进入导出/证据包。",
+            "perms": "权限分级：只读自动 54 · 写入审批 61 · 破坏确认 9 个工具"
+          },
+          "detail": "出网记录：5 条联网访问 · 4 条记忆/模型调用 （只记元信息，不落正文） | 凭据：已配置 2/6 个模型渠道 （deepseek、ark）；仅展示配置状态，密钥不返回、不进入导出/证据包。 | 权限分级：只读自动 54 · 写入审批 61 · 破坏确认 9 个工具"
+        },
+        {
+          "status": "pass",
+          "name": "产物来源链 provenance 条目在场",
+          "actual": {
+            "section": true,
+            "items": 1,
+            "exportBtn": true,
+            "verifyBtn": true
+          },
+          "detail": "{\"section\":true,\"items\":1,\"exportBtn\":true,\"verifyBtn\":true}"
+        },
+        {
+          "status": "pass",
+          "name": "下一步动作在场（导出证据包 / 离线校验）",
+          "actual": {
+            "exportBtn": true,
+            "verifyBtn": true
+          },
+          "detail": "{\"section\":true,\"items\":1,\"exportBtn\":true,\"verifyBtn\":true}"
+        },
+        {
+          "status": "pass",
+          "name": "信任边界截图",
+          "actual": "acceptance/ruling-abc-decision-2026-12-17/ui-760-trust-network.webp",
+          "detail": "screenshot=ui-760-trust-network.webp"
+        },
+        {
+          "status": "pass",
+          "name": "provenance 截图",
+          "actual": "acceptance/ruling-abc-decision-2026-12-17/ui-760-provenance.webp",
+          "detail": "screenshot=ui-760-provenance.webp"
+        }
+      ],
+      "status": "pass",
+      "reason": "pass: 出网记录：5 条联网访问 · 4 条记忆/模型调用 （只记元信息，不落正文） | 凭据：已配置 2/6 个模型渠道 （deepseek、ark）；仅展示配置状态，密钥不返回、不进入导出/证据包。 | 权限分级：只读自动 54 · 写入审批 61 · 破坏确认 9 个工具 | pass: {\"section\":true,\"items\":1,\"exportBtn\":true,\"verifyBtn\":true} | pass: {\"section\":true,\"items\":1,\"exportBtn\":true,\"verifyBtn\":true} | pass: screenshot=ui-760-trust-network.webp | pass: screenshot=ui-760-provenance.webp",
+      "evidence": {
+        "screenshots": [
+          "acceptance/ruling-abc-decision-2026-12-17/ui-760-trust-network.webp",
+          "acceptance/ruling-abc-decision-2026-12-17/ui-760-provenance.webp"
+        ],
+        "probe": {
+          "trust": {
+            "panel": true,
+            "outbound": "出网记录：5 条联网访问 · 4 条记忆/模型调用 （只记元信息，不落正文）",
+            "creds": "凭据：已配置 2/6 个模型渠道 （deepseek、ark）；仅展示配置状态，密钥不返回、不进入导出/证据包。",
+            "perms": "权限分级：只读自动 54 · 写入审批 61 · 破坏确认 9 个工具"
+          },
+          "prov": {
+            "section": true,
+            "items": 1,
+            "exportBtn": true,
+            "verifyBtn": true
+          },
+          "openedGen": true
+        }
+      }
+    },
+    {
+      "id": "UI-741",
+      "route": "/settings?section=network",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "勾选即翻转控件态且后端 effective.enabled 一致（热生效）",
+          "actual": {
+            "from": false,
+            "to": true,
+            "effective": true
+          },
+          "detail": "from=false to=true effective=true"
+        },
+        {
+          "status": "pass",
+          "name": "勾选即生效且结果可见（notice 回执）",
+          "actual": "联网检索已开启并即时生效。",
+          "detail": "联网检索已开启并即时生效。"
+        },
+        {
+          "status": "pass",
+          "name": "测后恢复原值",
+          "actual": false,
+          "detail": "restored=false original=false"
+        },
+        {
+          "status": "pass",
+          "name": "开关生效截图",
+          "actual": "acceptance/ruling-abc-decision-2026-12-17/ui-741-toggle-effective.webp",
+          "detail": "screenshot=ui-741-toggle-effective.webp"
+        }
+      ],
+      "status": "pass",
+      "reason": "pass: from=false to=true effective=true | pass: 联网检索已开启并即时生效。 | pass: restored=false original=false | pass: screenshot=ui-741-toggle-effective.webp",
+      "evidence": {
+        "screenshot": "acceptance/ruling-abc-decision-2026-12-17/ui-741-toggle-effective.webp",
+        "probe": {
+          "origChecked": false,
+          "afterToggle": {
+            "checked": true,
+            "notice": "联网检索已开启并即时生效。"
+          },
+          "effective": true,
+          "restored741": false
+        },
+        "cleanup": "web-access enabled 已恢复原值"
+      }
+    },
+    {
+      "id": "UI-726",
+      "route": "n/a（console.error 诊断，无呈现面）",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "提交失败 console.error 带真实 reasonCode",
+          "actual": "[A1][reasonCode=A1_ACK_SUBMIT_FAILED] 重操作确认提交失败 Error: ruling_fixture_net_fail\n    at window.fetch (<anonymous>:5:46)\n    at Module.ackRunTool (http://localhost:3000/src/components/copilot/copilotClie",
+          "detail": "[A1][reasonCode=A1_ACK_SUBMIT_FAILED] 重操作确认提交失败 Error: ruling_fixture_net_fail\n    at window.fetch (<anonymous>:5:46)\n    at Module.ackRunTool (http://localhost:3000/src/components/copilot/copilotClie"
+        },
+        {
+          "status": "pass",
+          "name": "诊断说明真实失败语义（不静默吞错）",
+          "actual": true,
+          "detail": "重操作确认提交失败"
+        },
+        {
+          "status": "pass",
+          "name": "实机 console 证据在场（诊断面无 UI 截图面）",
+          "actual": "[A1][reasonCode=A1_ACK_SUBMIT_FAILED] 重操作确认提交失败 Error: ruling_fixture_net_fail\n    at window.fetch (<anonymous>:5:46)\n    at Module.ackRunTool (http://localhost:3000/src/components/copilot/copilotClie",
+          "detail": "CDP Runtime.consoleAPICalled 捕获；渲染进程 fetch 覆盖已在 finally 恢复"
+        }
+      ],
+      "status": "pass",
+      "reason": "纯诊断面：console.error reasonCode=A1_ACK_SUBMIT_FAILED 已在场；无 UI 呈现面，console 即实机证据",
+      "evidence": {
+        "console": [
+          {
+            "type": "error",
+            "text": "[A1][reasonCode=A1_ACK_SUBMIT_FAILED] 重操作确认提交失败 Error: ruling_fixture_net_fail\n    at window.fetch (<anonymous>:5:46)\n    at Module.ackRunTool (http://localhost:3000/src/components/copilot/copilotClient/agentTaskApi.ts:152:26)\n    at <anonymous>:6:19"
+          }
+        ],
+        "screenshot": null
+      }
+    },
+    {
+      "id": "UI-761",
+      "route": "/settings?section=about",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "关于分区与检查更新入口在场",
+          "actual": {
+            "about": true,
+            "check": true,
+            "releaseNotes": false,
+            "rollback": false
+          },
+          "detail": "{\"about\":true,\"check\":true,\"releaseNotes\":false,\"rollback\":false}"
+        },
+        {
+          "status": "unavailable",
+          "name": "releaseNotes 前三要点在场",
+          "actual": null,
+          "detail": "updater.check ok=false hasUpdate=undefined frozen=true；dev 模式 IPC 恒 disabled，桥冻结不可注入桩，禁止启停 dev 栈设 PETRI_UPDATE_DEMO"
+        },
+        {
+          "status": "unavailable",
+          "name": "已验证旧包回滚按钮在场",
+          "actual": null,
+          "detail": "无 rollbackVersion（rollback=null）；不可造更新态"
+        },
+        {
+          "status": "pass",
+          "name": "关于页截图",
+          "actual": "acceptance/ruling-abc-decision-2026-12-17/ui-761-about-updater.webp",
+          "detail": "screenshot=ui-761-about-updater.webp"
+        }
+      ],
+      "status": "unavailable",
+      "reason": "更新说明/回滚按钮需 availableVersion/releaseNotes/rollbackVersion 数据态；dev 离屏实例 updater IPC disabled 且桥冻结，禁止启停栈造态——如实 unavailable",
+      "evidence": {
+        "screenshot": "acceptance/ruling-abc-decision-2026-12-17/ui-761-about-updater.webp",
+        "probe": {
+          "updaterProbe": {
+            "hasUpdater": true,
+            "frozen": true,
+            "ok": false,
+            "releaseNotes": "",
+            "rollback": null
+          },
+          "about": {
+            "about": true,
+            "check": true,
+            "releaseNotes": false,
+            "rollback": false
+          }
+        }
+      }
+    },
+    {
+      "id": "UI-757",
+      "route": "/project/demo_proj_workbench/chat + /settings?section=usage",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "空/载/错/恢复四态单源全部在场",
+          "actual": {
+            "empty": true,
+            "loading": true,
+            "error": true,
+            "recovery": true
+          },
+          "detail": "{\"empty\":true,\"loading\":true,\"error\":true,\"recovery\":true}"
+        },
+        {
+          "status": "pass",
+          "name": "错态给中文原因+下一步且无英文原文残留（用量/供应商速率加载失败：网络或服务暂不可用，请稍后重试。）",
+          "actual": {
+            "text": "供应商速率加载失败：网络或服务暂不可用，请稍后重试。",
+            "rawLeak": []
+          },
+          "detail": "供应商速率加载失败：网络或服务暂不可用，请稍后重试。 | rawLeak=[]"
+        },
+        {
+          "status": "pass",
+          "name": "实机截图在场（空/载/错三态）",
+          "actual": [
+            "acceptance/ruling-abc-decision-2026-12-17/ui-757-empty.webp",
+            "acceptance/ruling-abc-decision-2026-12-17/ui-757-error.webp",
+            "acceptance/ruling-abc-decision-2026-12-17/ui-757-loading.webp"
+          ],
+          "detail": "acceptance/ruling-abc-decision-2026-12-17/ui-757-empty.webp, acceptance/ruling-abc-decision-2026-12-17/ui-757-error.webp, acceptance/ruling-abc-decision-2026-12-17/ui-757-loading.webp"
+        }
+      ],
+      "status": "pass",
+      "reason": "空/载/错/恢复四态实机在场且文案收敛（错/载态用临时 fetch fixture 触发并已恢复）",
+      "evidence": {
+        "screenshots": [
+          "acceptance/ruling-abc-decision-2026-12-17/ui-757-empty.webp",
+          "acceptance/ruling-abc-decision-2026-12-17/ui-757-error.webp",
+          "acceptance/ruling-abc-decision-2026-12-17/ui-757-loading.webp"
+        ],
+        "probe": {
+          "empty": {
+            "emptyResult": true,
+            "title": "工作区",
+            "desc": "Agent 会在这里看文件、改文件、跑命令，也会读取 Git 状态——选择一个面板开始。",
+            "noResults": false
+          },
+          "errorState": {
+            "friendlyText": "供应商速率加载失败：网络或服务暂不可用，请稍后重试。",
+            "hasReason": true,
+            "hasNextStep": true,
+            "rawLeak": [],
+            "alert": 0
+          },
+          "loadingState": true,
+          "recoveryState": {
+            "notice": true,
+            "action": true
+          },
+          "fourStates": {
+            "empty": true,
+            "loading": true,
+            "error": true,
+            "recovery": true
+          }
+        },
+        "fixture": "错态/载态用临时 fetch 覆盖（usage-mine 抛错 / facts+summary 挂起），取证后均已恢复"
+      }
+    }
+  ]
+}

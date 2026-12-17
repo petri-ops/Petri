@@ -12,6 +12,7 @@
 // ============================================================
 
 import React, { useEffect, useState } from 'react';
+import { friendlyNetworkError } from '@/lib/friendlyError';
 import { useRuntimeResourceSnapshot } from '@/hooks/useRuntimeResourceSnapshot';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 import { formatMetricBytes } from '../helpers';
@@ -30,7 +31,7 @@ export function UsageResourcePanel(): React.ReactElement {
       if (!response.ok || data?.status !== 'ok') throw new Error(typeof data?.error === 'string' && data.error ? data.error : '用量不可用');
       setUsage(data);
       setUsageError('');
-    }).catch((reason) => setUsageError(reason instanceof Error ? reason.message : String(reason)));
+    }).catch((reason) => setUsageError(friendlyNetworkError(reason, '供应商速率加载失败')));
   }, []);
   const resourceLabel = snapshot?.state === 'ready' ? '资源正常' : snapshot?.state === 'warning' ? '需要注意' : snapshot ? '资源不足' : '检查中';
   const providers: ProviderUsageRow[] = Array.isArray(usage?.providers) ? usage.providers : [];

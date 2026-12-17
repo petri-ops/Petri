@@ -1,30 +1,20 @@
 {
-  "generatedAt": "2026-12-17T12:00:30.001Z",
+  "generatedAt": "2026-12-17T12:56:27.949Z",
   "ledger": "docs/ui-productization-audit.md",
   "sections": 547,
   "uniqueIds": 538,
   "counts": {
-    "verified": 498,
-    "live-missing": 16,
-    "blocked": 17,
+    "verified": 508,
+    "live-missing": 8,
+    "blocked": 15,
     "closed": 16
   },
-  "debt": 33,
+  "debt": 23,
   "liveMissing": [
     {
       "id": "UI-761",
       "deps": [],
       "title": "更新说明与已验证旧包回滚入口（UPG-P2-04；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）"
-    },
-    {
-      "id": "UI-757",
-      "deps": [],
-      "title": "空/载/错/恢复态组件统一（UPG-P0-05；2026-12-15 **in_progress**；代码+单测+Golden Path 实机路由不破，逐组件状态视觉待过目）"
-    },
-    {
-      "id": "UI-760",
-      "deps": [],
-      "title": "产物来源链/证据包与信任边界只读块（UPG-P1-05；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）"
     },
     {
       "id": "UI-723",
@@ -40,11 +30,6 @@
       "id": "UI-699",
       "deps": [],
       "title": "字号 token 收敛 12 处 + 结果库/会话行 content-visibility DOM 预算起步（BLOCK-370 NSO-W3b；2026-11-06 **in_p"
-    },
-    {
-      "id": "UI-697",
-      "deps": [],
-      "title": "viewer 分派三段式 + 降级原因上抛 + prefs/实验开关失败可见（BLOCK-369 NSO-W3 F-09/F-10；2026-11-06 **in_progress"
     },
     {
       "id": "UI-513",
@@ -65,40 +50,9 @@
       "id": "UI-534",
       "deps": [],
       "title": "MCP 服务货架治理状态（**RW-02 d 档改判 2026-10-30：契约/类型完成、UI 控件未交付——改判为待交付登记，非已交付未验证**（2026-10-20 **in"
-    },
-    {
-      "id": "UI-734",
-      "deps": [],
-      "title": "摘要浮卡左缘灰线清理（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
-    },
-    {
-      "id": "UI-740",
-      "deps": [],
-      "title": "右栏工具菜单分组（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
-    },
-    {
-      "id": "UI-741",
-      "deps": [],
-      "title": "联网开关热生效 + 工具契约铁律（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
-    },
-    {
-      "id": "UI-742",
-      "deps": [],
-      "title": "右栏四裁决落地（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）"
-    },
-    {
-      "id": "UI-746",
-      "deps": [],
-      "title": "方向纠正——恢复自绘顶层栏红绿灯 + 最大化隐藏（2026-11-26 **in_progress**；渲染层 HMR 即时生效）"
     }
   ],
   "blocked": [
-    {
-      "id": "UI-758",
-      "deps": [],
-      "external": true,
-      "title": "记忆治理面板全作用域接线（UPG-P1-02；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）"
-    },
     {
       "id": "UI-725",
       "deps": [],
@@ -188,12 +142,6 @@
       "deps": [],
       "external": true,
       "title": "段落级错误兜底（2026-10-20 **verified（2026-11-05 探针 D 受控注入：段卡 workspace-preview data-segment-crash"
-    },
-    {
-      "id": "UI-726",
-      "deps": [],
-      "external": true,
-      "title": "重操作确认提交失败留痕（2026-11-26 **in_progress**；代码完成，实机未验）"
     }
   ],
   "unknown": [],

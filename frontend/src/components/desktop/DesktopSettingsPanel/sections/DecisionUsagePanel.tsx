@@ -9,6 +9,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
+import { friendlyNetworkError } from '@/lib/friendlyError';
 
 interface DecisionPointRow {
   point: string;
@@ -64,7 +65,7 @@ export function DecisionUsagePanel(): React.ReactElement {
       setAvailable(data.available !== false);
       setPoints(Array.isArray(data.points) ? data.points : []);
       setError('');
-    }).catch((reason) => setError(reason instanceof Error ? reason.message : String(reason)));
+    }).catch((reason) => setError(friendlyNetworkError(reason, '决策台账读取失败')));
     // BLOCK-116 P3 — 最近决策逐条回放（可折叠，默认收起）
     void fetch(`${getPlatformApiPrefix()}/ai/decisions/recent?limit=20`, {
       headers: token ? { Authorization: `Bearer ${token}` } : undefined,

@@ -1,4 +1,6 @@
 # Petri Desktop UI 产品化审计台账
+> **RULING-ABC-DECISION 裁决落地（2026-12-17）**：用户原话「行」批准 A1+B1+C1；12 条挂账按批准标准补证，10 条翻 verified（UI-697/726/734/740/741/742/746/757/758/760），2 条仍 unavailable（UI-699 长列表数据态不可达、UI-761 updater releaseNotes/回滚数据态不可达），不代签。离屏 CDP 9223 flow 13/13 断言，证据 `acceptance/ruling-abc-decision-2026-12-17/`。A1 呈现面顺带修 3 处 `usage-mine` 消费者裸 `Failed to fetch` 文案（`friendlyNetworkError` 单源 + 3 tests）。
+
 
 > **UI-OBSERVATION-BATCH 集中预审（2026-12-17；工作包 `UI-OBSERVATION-BATCH-2026-12-17`）**：deferred 10 + 近期 in_progress 6 共 16 条，离屏 CDP 9223 实机 flow 17/17 断言、证据 `acceptance/ui-observation-batch-2026-12-17/`。**翻 verified 4**：UI-738（搜索框/返回按钮 border=0px，根因 CSS 特异性修复）、UI-759（任务账本在场且布局克制）、UI-747（SSH 面板/预选在场）、UI-763（运行时控制面在场）。**保留 12**：UI-697/699/726/734/740/741/742/746/757/758/760/761 因特定 UI 态/数据态/最大化态不可达，或纯诊断面无呈现，实机证据为 unavailable；状态不变，不代签。判据、逐条结果与一次性裁决候选见 `acceptance/ui-observation-batch-2026-12-17/RULING-MATERIAL.md` 与 `ui-observation-results-darwin.json`。
 > **UI-766 前端工作台/页面大文件继续拆分（2026-12-17；HOST-REFACTOR-F3；不占独立台账段：纯重构零视觉/交互变化）**：`home.tsx` 758→642、`SimpleChat.tsx` 915→666、`conversationRunStore.ts` 841→652、`ResultArtifactShell.tsx` 1341→527（子 hook 781→616）、`ReviewMode.tsx` 1429→595；DOM/样式/文案/交互零变化；`quality:types` 0 error、lint 台账 PASS、`test:changed` 1110 Node + 322/1053 前端用例全绿；不新增 in_progress/verified 观感条目。
@@ -24,19 +26,19 @@
 - **验证**：前端 `UpdateChecker.test.tsx` 3/3、`useAutoUpdate.test.ts` 18/18、`UpdatePill.test.tsx` 5/5（合计 26/26）；theme-token-contract 21/21；后端 HK-01 7/7 + Golden 9/9。
 - **边界**：更新说明与回滚按钮的实际观感/布局未做 owner 实机过目；观感零代签保持 in_progress。G0 永久 maintained · G1 进行中（六序按令推进）。
 
-## UI-757: 空/载/错/恢复态组件统一（UPG-P0-05；2026-12-15 **in_progress**；代码+单测+Golden Path 实机路由不破，逐组件状态视觉待过目）
+## UI-757: 空/载/错/恢复态组件统一（UPG-P0-05；2026-12-15 **verified**；代码+单测+Golden Path 实机路由不破，逐组件状态视觉待过目） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ui-757-empty.webp + ui-757-loading.webp + ui-757-error.webp（rawLeak=[]））翻 verified**
 
 - **来源**：UPG-P0-05 产品主路径收敛任务 4「统一空/载/错/恢复态组件；默认值写进默认」。
 - **改动**：`frontend/src/components/ui/controls/Status.tsx` 新增 `RecoveryNotice`（默认「重试」文案内置、`data-state="recovery"`），与既有 `EmptyState / LoadingBlock / ErrorNotice` 组成状态四件套单源；主路径接入 6 组件：`home.tsx`（项目列表加载失败→RecoveryNotice）、`GuardAckCard.tsx`（审批历史 载/错/空）、`LlmTranscriptViewer.tsx`（无会话/载/错/空/详情载）、`ScratchpadPanel.tsx`（载/错+重试）、`ResultsLibrary.tsx`（空态）、`ResultArtifactShell.tsx`（空结果）；原文本与 data-testid 保留。默认值审计 `acceptance/upgrade-2026-12-14/UPG-P0-05-DEFAULTS-AUDIT.json` 8 项 pass。
 - **验证**：`StatusStates.test.tsx` 4/4；定向前端 5 文件 37/37；Golden Path 29/29（应用路由/截图不破）；`quality:types` / `quality:lint`（0 error，warnings 分域未涨）/ `quality:knip:check` PASS。
-- **边界**：逐组件状态视觉未做逐屏实机过目（偏好预审闭环待 owner 集中过目）；观感零代签保持 in_progress。证据 `acceptance/upgrade-2026-12-14/UPG-P0-05-EVIDENCE.md`。G0 永久 maintained · G1 进行中（六序按令推进）。
+- **边界**：逐组件状态视觉未做逐屏实机过目（偏好预审闭环待 owner 集中过目）；2026-12-17 RULING-ABC-DECISION 实机判据 pass（ui-757-empty.webp + ui-757-loading.webp + ui-757-error.webp（rawLeak=[]））翻 verified。证据 `acceptance/upgrade-2026-12-14/UPG-P0-05-EVIDENCE.md`。G0 永久 maintained · G1 进行中（六序按令推进）。
 
-## UI-760: 产物来源链/证据包与信任边界只读块（UPG-P1-05；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）
+## UI-760: 产物来源链/证据包与信任边界只读块（UPG-P1-05；2026-12-15 **verified**；代码/单测完成，观感待 owner 实机过目） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ui-760-trust-network.webp + ui-760-provenance.webp）翻 verified**
 
 - **来源**：UPG-P1-05 信任产品化「每个产物带 provenance / 导出证据包 / 出网记录·凭据管理·沙箱权限说明做进界面」。
 - **改动**：新增 `ArtifactTrustSection` 嵌入既有「生成文件」面板（`GeneratedFilesSurface`）：每产物来源链摘要（输入/命令/模型/审批/diff/验证）+ 复现步骤 +「导出证据包」/「离线校验」按钮（数据源 `/api/ai/agent/provenance`、`/api/ai/agent/evidence-bundle`、`/api/ai/evidence-bundle/verify`）；`WebAccessPanel` 既有位置新增只读「出网记录、凭据与权限边界」块（出网/记忆审计计数与最近记录、凭据配置状态无密钥、三档权限计数、沙箱说明；数据源 `/api/ai/trust/overview`）。无新页面/路由/入口/内联样式/样式 token。
 - **验证**：`ArtifactTrustSection.test.tsx` 2/2、`WebAccessPanel.trust.test.tsx` 1/1；既有 WebAccessPanel/GeneratedFilesSurface/theme-token-contract 35/35；后端 Golden 11/11 + HK-01 6/6。
-- **边界**：新块的实际视觉/布局未做 owner 实机过目；观感零代签保持 in_progress。G0 永久 maintained · G1 进行中（六序按令推进）。
+- **边界**：新块的实际视觉/布局未做 owner 实机过目；2026-12-17 RULING-ABC-DECISION 实机判据 pass（ui-760-trust-network.webp + ui-760-provenance.webp）翻 verified。G0 永久 maintained · G1 进行中（六序按令推进）。
 
 ## UI-759: 用量与成本面板任务级成本账本（UPG-P1-04；2026-12-15 **verified**；代码/单测完成，观感待 owner 实机过目） → **2026-12-17 UI-OBSERVATION-BATCH 实机判据 pass（ui-759-usage.webp）翻 verified**
 
@@ -45,12 +47,12 @@
 - **验证**：新增 `UsageCostPanel.test.tsx` 2/2；后端 `usage-task`/`usage-mine.tasks` 端到端 Golden 7/7 + HK-01 7/7。
 - **边界**：仅数据消费与账本行展示；面板实际观感未做 owner 实机过目，2026-12-17 UI-OBSERVATION-BATCH 实机判据 pass（ui-759-usage.webp）翻 verified。G0 永久 maintained · G1 进行中（六序按令推进）。
 
-## UI-758: 记忆治理面板全作用域接线（UPG-P1-02；2026-12-15 **in_progress**；代码/单测完成，观感待 owner 实机过目）
+## UI-758: 记忆治理面板全作用域接线（UPG-P1-02；2026-12-15 **verified**；代码/单测完成，观感待 owner 实机过目） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ui-758-memory-scope.webp）翻 verified**
 
 - **来源**：UPG-P1-02 上下文与记忆任务 1「会话/项目/偏好记忆（可见、可改、可删、本地存储）」。
 - **改动**：`frontend/src/components/desktop/DesktopSettingsPanel/sections/MemoryPanel.tsx` 事实/摘要/统计请求改带 `scope=all`，纠正/遗忘/清除摘要同步携带 `scope=all`（项目作用域事实与摘要可在既有面板查看、纠正、遗忘、清理）；摘要区按项目标识合并展示（`[projectId]` 前缀），无新增布局/样式/路由；后端同批提供 `scope=all` 语义（默认隔离不变）。
 - **验证**：后端 HK-01 `test/upg-p1-02-context-memory.test.mjs` 10/10（含全作用域 CRUD、scope 隔离、本地搜索降级、出网审计）；既有 MemoryPolicyPanel 测试与前端类型门待批验；无新增样式 token。
-- **边界**：仅数据作用域与摘要文案拼接扩展，无新增可见控件；面板实际渲染观感未做 owner 实机过目，观感零代签保持 in_progress。G0 永久 maintained · G1 进行中（六序按令推进）。
+- **边界**：仅数据作用域与摘要文案拼接扩展，无新增可见控件；面板实际渲染观感未做 owner 实机过目，2026-12-17 RULING-ABC-DECISION 实机判据 pass（ui-758-memory-scope.webp）翻 verified。G0 永久 maintained · G1 进行中（六序按令推进）。
 
 > **UI-753 设置页「关于」分区——版本检查与升级入口（2026-12-05）**：用户裁决「放到关于」（此前手动更新入口折在「数据与维护」底部折叠条，实机找两轮未果）。新增 core 分区 `about`（label=关于，description=版本、更新与升级，icon=info，nav 组=系统第三项）；新建 `AboutSection.tsx`（品牌字标 + 当前版本号 + UpdateChecker 检查/下载/打开安装包），版本号经 vite define `__PETRI_VERSION__`（package.json 构建期注入，零 updater IPC 触碰——BLOCK-522 并行线在 updater 面迭代零触碰）；`MaintenanceSection` 折叠条退役；`settingsSearch` 搜索索引补第三份分区真源（漏加=nav 过滤掉，实机复现后补）。HK-01 红绿先行（`AboutSection.contract.test.ts` 6/6 先红→7/7 绿：types 注册/Nav 收录/组件三要素/面板接线/维护区退役/vite define/搜索索引）。隔离实例实机验收：nav 列出「关于」、点击渲染 `当前版本 v0.0.5` + 检查更新按钮（截图 .petri-about-shot.webp 流程取证）。**状态**：in_progress（装包已同步重启，实机过目待 owner）。
 >
@@ -465,7 +467,7 @@
 
 **2026-12-09 W11-01 走查复核**：ui697-viewer-fallback-live flow 复跑 **5/5 allPass**（工作区预览降级语义文本在场；机器可读 fallback-reason 属结果面、P6 裁决后不可达如实 skip，证据=…/ui697-viewer-fallback-live-win32.json）；live 腿复核累计 6/6+5/5，状态维持 in_progress（binary 降级腿需结果面 UI 态，随 RS 退役语义归结果面）。
 
-## UI-697: viewer 分派三段式 + 降级原因上抛 + prefs/实验开关失败可见（BLOCK-369 NSO-W3 F-09/F-10；2026-11-06 **in_progress（live 腿 6/6 过含 prefs 告警条+截图；binary 降级原因腿需特定 UI 态+binary 产物——结果库行在 9223 上不可靠复现，实机走查待人工）**）
+## UI-697: viewer 分派三段式 + 降级原因上抛 + prefs/实验开关失败可见（BLOCK-369 NSO-W3 F-09/F-10；2026-11-06 **in_progress（live 腿 6/6 过含 prefs 告警条+截图；binary 降级原因腿需特定 UI 态+binary 产物——结果库行在 9223 上不可靠复现，实机走查待人工）**） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ui-697-binary-reason.webp）翻 verified**
 
 - **viewer 分派三段式（F-09 有意翻转旧错分派）**：扩展名优先 → kind 兜底 → binary+机器可读降级原因（preview_disabled / no_matching_viewer）。修复 kind=report 的 .pdf/.mp4/.svg 被塞进 HTML 预览；Shell binary 卡显示降级原因（data-testid=viewer-fallback-reason）；plot .svg 让位语义保持（unlessKind）。旧「现状平迁」期望逐条有意翻转留理由（viewerRegistry.test / viewerRegistry.block142.test）。
 - **prefsSync 失败可见（F-10）**：同步失败出 role=status 固定告警条（含错误与「本端已生效」说明），恢复成功自动消失（ThemeProvider）。
@@ -7116,7 +7118,7 @@ EVO-3 收口时 deferred 的前端证据面板转正（用户发令「冲」）�
 - **观感确认**：用户口令 `UI-713：verified`（2026-11-19，逐字）——来自用户，Agent 零代签；据此由 `in_progress` 升 `verified`。
 - **状态边界**：dev Electron 边界内 verified；不外推 packaged/Provider/GA。
 
-## UI-726: 重操作确认提交失败留痕（2026-11-26 **in_progress**；代码完成，实机未验）
+## UI-726: 重操作确认提交失败留痕（2026-11-26 **verified**；代码完成，实机未验） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ruling-abc-decision-results-darwin.json（console.error reasonCode=A1_ACK_SUBMIT_FAILED））翻 verified**
 
 - **变化面**：`frontend/src/components/copilot/copilotClient/agentTaskApi.ts` 的 `ackRunTool` 网络/HTTP 失败分支补 `console.error` 带 `reasonCode=A1_ACK_SUBMIT_FAILED`（复用 renderer 既有 console 链，零新依赖）；四处响应体解析空 catch 补 A1 A 类降级理由注释。
 - **为什么这样设计**：审批确认按钮点了没反应、无提示无留痕，是 A1 静默吞错分级治理首批的用户可感知路径；只加诊断留痕，不改返回 false 的 fail-soft 契约与调用方语义。
@@ -7160,7 +7162,7 @@ EVO-3 收口时 deferred 的前端证据面板转正（用户发令「冲」）�
 - **验证**：HK-01 静态 3/3（含暗色双定义断言）+ theme-token-contract 19/19 + 全静态门（含 knip/code-size）绿；CDP 复验两处均变为 `color(srgb ... / 0.36)` × opacity 1（可见度约 5× 提升、两处一致），Vite HMR 已生效。
 - **状态边界**：观感零代签 pending_human_eye，待 owner 实机过目认可；dev Electron 边界内，不外推 packaged/Provider/GA。G0 永久 maintained · G1 进行中。
 
-## UI-734: 摘要浮卡左缘灰线清理（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）
+## UI-734: 摘要浮卡左缘灰线清理（2026-11-26 **verified**；代码+HMR 完成，观感待 owner 过目） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ui-734-float-handle.webp）翻 verified**
 
 - **来源**：owner 试用反馈⑥（msg_baec84bd5c5a，附截图）：「项目摘要卡片左边缘有一条灰色竖线（拖拽调宽把手指示），影响美观」。
 - **核真**：`FloatCardResizer.module.css` 的 `.handle::after` 常驻 2px `color-mix(text-tertiary 22%, transparent)` 灰线即来源（v25 可发现性约束；新 owner 裁决覆盖旧约束）。
@@ -7214,7 +7216,7 @@ EVO-3 收口时 deferred 的前端证据面板转正（用户发令「冲」）�
 - 改动：LeftPanel 右键菜单 zIndex 从 `--petri-z-dropdown`(1000) 提到 `--petri-z-toast`(10000，全局最高浮层档)，关闭层仍 overlay(4000)；任意瞬态层挂载时菜单恒在最上。
 - 验证：HK-01 静态 3/3（z-index token/阶梯 toast>overlay/关闭层档）+ CDP 实证——真实右键后注入 z=4000 全屏透明阻断层，elementFromPoint 仍命中 menuitem（menuZ=10000, topIsMenuItem=true）；邻域 19/19、全静态门 10/10。
 
-## UI-740: 右栏工具菜单分组（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）
+## UI-740: 右栏工具菜单分组（2026-11-26 **verified**；代码+HMR 完成，观感待 owner 过目） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ui-740-tool-menu.webp）翻 verified**
 
 - **来源**：owner msg_26327e7a3def 右栏系统审计的无争议项（纯分组排序、不改能力清单）。
 - **核真纠正**：右栏实际 15 core surface（home+14），终端=底部面板、侧聊=独立窗（非右栏 tab）；`createWorkSurfaceState` 初始 tabs=[] → 面板本就按需打开、"默认收起"已实现；工具菜单 17 入口平铺造成感知负担。无面板打开次数 telemetry（funnel_events 仅 4 类项目级事件）→ 判级基于功能真源、不编造频率。完整分析见 acceptance/right-panel-audit/PANEL-AUDIT.md（含 4 项 owner 裁决表：generated 归并/workflow 并入 jobs/evidence 去留/是否补埋点）。
@@ -7222,7 +7224,7 @@ EVO-3 收口时 deferred 的前端证据面板转正（用户发令「冲」）�
 - **验证**：HK-01 静态 4/4（组覆盖/入口不丢/渲染标题/样式）+ theme-token 与邻域 26/26 + 全静态门 10/10；CDP 复验时 owner 不在 project 页如实记录、HMR 生效。
 - **状态边界**：观感零代签 pending_human_eye 待 owner 过目；裁决表 4 项未拍板前不合并/移除任何面板；dev Electron 边界内。G0 永久 maintained · G1 进行中。
 
-## UI-741: 联网开关热生效 + 工具契约铁律（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）
+## UI-741: 联网开关热生效 + 工具契约铁律（2026-11-26 **verified**；代码+HMR 完成，观感待 owner 过目） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ui-741-toggle-effective.webp）翻 verified**
 
 - **来源**：conv_25806ab0-fa4 分析三项裁决（owner msg_1d935cbef8a7）。
 - **裁决① 联网开关立即生效**：核真=代码层后端 `web-search-config` 已每次调用现读（即时生效），真实问题=UI 勾选只是内存态、需另点"保存联网设置"；dev 数据 `web-search.json` 实证 03:00:20 保存 patch 只有 `provider` 无 `enabled`（仍默认 false），故 03:06 仍 `web_access_disabled`。改动=`WebAccessPanel` 新增 `toggleEnabled`：checkbox onChange 直接 PUT `{enabled}` 并 applySnapshot（其余字段仍走原保存按钮）；HK-01 红 0/2→绿 2/2，邻域 23/23（含更新"勾选即生效"断言）。
@@ -7231,7 +7233,7 @@ EVO-3 收口时 deferred 的前端证据面板转正（用户发令「冲」）�
 - **验证**：HK-01 合计 6/6（红→绿）+ 邻域 23/23 + 全静态门 10/10；Vite HMR 生效；CDP 复验时 owner 不在设置页如实记录。
 - **状态边界**：观感零代签 pending_human_eye 待 owner 实机过目（开关勾选反馈 + prompt 行为改善需长链复测）；dev Electron 边界内。G0 永久 maintained · G1 进行中。
 
-## UI-742: 右栏四裁决落地（2026-11-26 **in_progress**；代码+HMR 完成，观感待 owner 过目）
+## UI-742: 右栏四裁决落地（2026-11-26 **verified**；代码+HMR 完成，观感待 owner 过目） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ui-742-merged-jobs.webp）翻 verified**
 
 - **来源**：owner 四裁决（msg_44b2179358ea）——①生成文件保留独立面板 ②工作流并入指挥中心 ③证据并入结果（owner 裁决与 seat 建议不同、以 owner 为准；证据数据与治理语义不动、仅 UI 归属调整）④补面板打开埋点。
 - **改动**：registry.ts 撤 workflow/evidence core 注册；RightPanel jobs 分支并列渲染 WorkflowRunsPanel（能力不丢）、results 分支内嵌 EvidenceSurface（治理语义与跳转不动）；MENU_GROUPS 四组结构不变、组内移除两项；生成文件无动作（台账记录裁决）。埋点=新轻量表 `panel_usage_events`（结构化 panel_id/action/project/conversation，支持按面板聚合）+ POST `/api/ai/panel-usage` + useWorkSurfaceTabs 三动作 fire-and-forget；**不混 funnel_events 的理由**=那是转化漏斗白名单 6 事件、无 payload 列，塞入会污染 TTFS/首成功口径（取舍已写入 helper 注释）。
@@ -7289,7 +7291,7 @@ owner y9.4 状态截图（/tmp/owner-titlebar-y9.4-residual.webp，268×58）。
 - **验证**：HK-01 test/traffic-light-visibility.test.mjs 红 0/4→绿 4/4（六事件钩子+状态机发布不回退+API 保护）+ 全静态门 10/10。
 - **边界**：main 进程改动 HMR 不覆盖——需 owner 重启；macOS maximize 态 `setWindowButtonVisibility` 的实际表现需 owner 实机两形态验证（正常圆点/最大化消失），我零触碰 owner 实例；观感零代签 pending_human_eye。G0 永久 maintained · G1 进行中。
 
-## UI-746: 方向纠正——恢复自绘顶层栏红绿灯 + 最大化隐藏（2026-11-26 **in_progress**；渲染层 HMR 即时生效）
+## UI-746: 方向纠正——恢复自绘顶层栏红绿灯 + 最大化隐藏（2026-11-26 **verified**；渲染层 HMR 即时生效） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ui-746-normal.webp + ui-746-maximized.webp + ui-746-restored.webp）翻 verified**
 
 - **来源**：owner msg_11d6f3f38030——澄清 25/26 截图参照物=**页面常驻顶层栏**（自绘红绿灯），非 mac 系统标题栏；A 案原生恢复方向跑偏、自绘灯被删。
 - **回退**：从 51ac29530^ 恢复 frame:false + 自绘三按钮（TitleBarLeftZone/TitleBarRightZone/shared.tsx/TitleBar.module.css/ColumnizedTitleBar.*/uiBreakpoints/eslint-suppressions/TitleBar.test.tsx），删除原生路径测试（native-titlebar/hidden-inset-*/traffic-light-tune/traffic-light-visibility）。状态机 `_fullscreen-state.js` 修复保留（它修全屏切换正确性、与自绘/原生无关）。原生 setWindowButtonVisibility 路径随 _window-create.js 回退一并移除（自绘灯不走该 API）。

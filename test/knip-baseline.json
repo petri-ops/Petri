@@ -126,6 +126,7 @@
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/block99-knowledge-multispace.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/pack-lifecycle.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/q5rem-plan-tools-live.cjs",
+    "files::.agents/skills/petri-dev-infra/dev-verify/flows/ruling-abc-decision.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui-observation-batch.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui551-approval-live.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui552-approval-tail-live.cjs",

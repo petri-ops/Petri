@@ -1,3 +1,4 @@
+最后更新：2026-12-17（✅ **RULING-ABC-DECISION-2026-12-17 收口（当前状态）**：用户回「行」批 A1+B1+C1，10 条观感挂账翻 verified，UI-699/761 数据态不可达保留；证据 `acceptance/ruling-abc-decision-2026-12-17/`；串行槽位空，下一步待 owner 发令。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **UI-OBSERVATION-BATCH-2026-12-17 收口（当前状态）**：16 条观感挂账离屏实机预审，4 条翻 verified、12 条保留并出一次性裁决材料；证据 `acceptance/ui-observation-batch-2026-12-17/`；串行槽位空，下一步待 owner 发令。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **HOST-REFACTOR-F3-2026-12-17 收口（当前状态）**：13 个超预算文件全拆至 ≤700 行（宿主/壳层 8 + 前端 5），尺寸例外 15→0 清零；test:changed/closeout 全绿；证据 `acceptance/host-refactor-f3-2026-12-17/`；串行槽位空，下一步待 owner 发令。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **HOST-REFACTOR-F2-2026-12-17 收口（页面壳拆分完成 · 当前状态）**：`project-workspace.tsx` 1071→619 行（8 hook 模块 + 3 展示组件，行为零变化）；新增 11 测试文件 45 tests；test:changed 52/325、build、closeout 31/31 全绿；700 预算内移除尺寸例外；证据 `acceptance/host-refactor-f2-2026-12-17/`；串行槽位空，下一步待 owner 发令。G0 永久 maintained · G1 进行中（六序按令推进）。）

@@ -9,6 +9,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
+import { friendlyNetworkError } from '@/lib/friendlyError';
 
 interface ModelUsageRow {
   model: string;
@@ -74,7 +75,7 @@ export function UsageCostPanel(): React.ReactElement {
       if (!response.ok || json?.status !== 'ok') throw new Error(json?.error || '用量读取失败');
       if (!cancelled) setData(json);
     }).catch((reason) => {
-      if (!cancelled) setError(reason instanceof Error ? reason.message : String(reason));
+      if (!cancelled) setError(friendlyNetworkError(reason, '用量加载失败'));
     });
     void fetch(`${getPlatformApiPrefix()}/ai/agent/cost-cap`, {
       headers: token ? { Authorization: `Bearer ${token}` } : undefined,

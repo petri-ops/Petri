@@ -18,3 +18,7 @@
 <!-- audit-log-compact.mjs 追加 @ 2026-12-17T12:01:15.955Z -->
 最后更新：2026-12-17（✅ **HOST-REMAINING-REFACTOR-2026-12-17 收口（H1–H4 完成）**：主仓未抽层重构首包——`server-main.js` 抽 `boot/{exit-lifecycle,startup-recovery,event-loop-monitor}` 469→319 行 + 特征化测试 5；test:changed 177/closeout 31/31 全绿；证据 `acceptance/host-remaining-refactor-2026-12-17/`；B/C/D/E/F 另包。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（🔵 **HOST-REMAINING-REFACTOR-2026-12-17 启动（active）**：用户发令「好的 继续」——主仓未抽层重构首包：`server-main.js` 非顺序敏感装配块抽 `host/server/boot/*` + 特征化测试；行为零变化、门禁/closeout 收口。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-17T12:57:58.764Z -->
+最后更新：2026-12-17（✅ **HOST-REFACTOR-BF-2026-12-17 收口（B–F 完成）**：B 去单体 / C 46 薄 shim 退场 / D helpers 收编+门禁 / E preload 生成 / F 工作台拆分；test:changed 全绿 + closeout 31/31；证据 `acceptance/host-refactor-bf-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+最后更新：2026-12-17（🔵 **HOST-REFACTOR-BF-2026-12-17 启动（active）**：用户发令「可以的 那你开整吧 按照计划逐个一次性推完」——B–F 逐项推进（去单体/shim 退场/helpers 去重/IPC 生成/前端工作台拆分）。G0 永久 maintained · G1 进行中（六序按令推进）。）

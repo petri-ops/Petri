@@ -1,0 +1,74 @@
+{
+  "name": "ruling-abc-decision",
+  "platform": "darwin",
+  "startedAt": "2026-12-17T12:55:36.623Z",
+  "finishedAt": "2026-12-17T12:56:01.183Z",
+  "assertions": [
+    {
+      "name": "UI-746_evidence_pass",
+      "pass": true,
+      "detail": "pass :: CDP Browser.* 窗口方法 unavailable: cdp_command_failed:-32601；改用应用自身 window.maximize() 驱动真实最大化（onMaximizeChanged），三态截图在场"
+    },
+    {
+      "name": "UI-740_evidence_pass",
+      "pass": true,
+      "detail": "pass :: pass: [\"主工作区\",\"分析治理\",\"审计证据\",\"环境入口\"] | pass: 15 items | pass: screenshot=ui-740-tool-menu.webp"
+    },
+    {
+      "name": "UI-742_evidence_pass",
+      "pass": true,
+      "detail": "pass :: pass: only 指挥中心 entry | pass: {\"hasJobs\":true,\"hasWorkflow\":true,\"workflowDisabled\":true,\"noWorkflowRuns\":true} | pass: screenshot=ui-742-merged-jobs.webp"
+    },
+    {
+      "name": "UI-734_evidence_pass",
+      "pass": true,
+      "detail": "pass :: pass: data-testid=float-card-resize-handle | pass: {\"content\":\"\\\"\\\"\",\"background\":\"rgba(0, 0, 0, 0)\",\"width\":\"1.99219px\"} | pass: {\"content\":\"\\\"\\\"\",\"background\":\"color(srgb 0.105882 0.168627 0.25098 / 0.36)\",\"width\":\"1.99219px\"} | pass: screenshot=ui-734-float-handle.webp"
+    },
+    {
+      "name": "UI-697_evidence_pass",
+      "pass": true,
+      "detail": "pass :: pass: R 序列化对象 (.rds)推荐用 R / RStudio 打开 · 也可以下载副本用本地工具查看。使用系统应用打开下载副本 | pass: [\"使用系统应用打开\",\"下载副本\"] | pass: screenshot=ui-697-binary-reason.webp"
+    },
+    {
+      "name": "UI-699_evidence_unavailable",
+      "pass": true,
+      "detail": "unavailable :: 数据态不可达：demo 工作区当前未渲染会话/结果库长列表行，content-visibility 无法实机取 computed（不伪造注入 DOM）"
+    },
+    {
+      "name": "UI-758_evidence_pass",
+      "pass": true,
+      "detail": "pass :: pass: {\"panel\":true,\"facts\":true,\"scopePrefix\":\"[p_mwngaftt_eec2]\"} | pass: prefix=[p_mwngaftt_eec2] | pass: screenshot=ui-758-memory-scope.webp"
+    },
+    {
+      "name": "UI-760_evidence_pass",
+      "pass": true,
+      "detail": "pass :: pass: 出网记录：5 条联网访问 · 4 条记忆/模型调用 （只记元信息，不落正文） | 凭据：已配置 2/6 个模型渠道 （deepseek、ark）；仅展示配置状态，密钥不返回、不进入导出/证据包。 | 权限分级：只读自动 54 · 写入审批 61 · 破坏确认 9 个工具 | pass: {\"section\":true,\"items\":1,\"exportBtn\":true,\"verifyBtn\":true} | pass: {\"section\":true,\"items\":1,\"exportBtn\":true,\"verifyBtn\":true} | pass: screenshot=ui-760-trust-network.webp | pass: screenshot=ui-760-provenance.webp"
+    },
+    {
+      "name": "UI-741_evidence_pass",
+      "pass": true,
+      "detail": "pass :: pass: from=false to=true effective=true | pass: 联网检索已开启并即时生效。 | pass: restored=false original=false | pass: screenshot=ui-741-toggle-effective.webp"
+    },
+    {
+      "name": "UI-726_evidence_pass",
+      "pass": true,
+      "detail": "pass :: 纯诊断面：console.error reasonCode=A1_ACK_SUBMIT_FAILED 已在场；无 UI 呈现面，console 即实机证据"
+    },
+    {
+      "name": "UI-761_evidence_unavailable",
+      "pass": true,
+      "detail": "unavailable :: 更新说明/回滚按钮需 availableVersion/releaseNotes/rollbackVersion 数据态；dev 离屏实例 updater IPC disabled 且桥冻结，禁止启停栈造态——如实 unavailable"
+    },
+    {
+      "name": "UI-757_evidence_pass",
+      "pass": true,
+      "detail": "pass :: 空/载/错/恢复四态实机在场且文案收敛（错/载态用临时 fetch fixture 触发并已恢复）"
+    },
+    {
+      "name": "cdp_9223_evidence_collection_completed",
+      "pass": true,
+      "detail": "12/12 items recorded"
+    }
+  ],
+  "allPass": true
+}
