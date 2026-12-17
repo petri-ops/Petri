@@ -1,0 +1,14 @@
+{
+  "name": "ui-767-copilot-ui",
+  "platform": "darwin",
+  "startedAt": "2026-12-17T15:13:31.376Z",
+  "finishedAt": "2026-12-17T15:13:33.386Z",
+  "assertions": [
+    {
+      "name": "UI-767_evidence_pass",
+      "pass": true,
+      "detail": "pass :: pass:打包态边界（localhost:3002 打包静态服务 + petri-desktop UA + window.petri 桥） | pass:CopilotMarkdown 根 .cp-md 渲染（@petri/copilot-ui 源码经 Vite 进打包 dist） | pass:markdown 结构（.cp-h 标题 / ul.cp-list li / table.cp-table / pre code） | pass:文件引用 chip a.cp-file-ref（workspace 解析） | pass:点击文件引用 → 工作区文件预览打开（projectOpenWorkspaceFile） | pass:无横向溢出（B1 列宽克制） | pass:表格收敛于 .cp-table-scroll 容器（默认收敛不占空间） | pass:ActionCa"
+    }
+  ],
+  "allPass": true
+}

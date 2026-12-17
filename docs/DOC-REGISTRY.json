@@ -19,12 +19,12 @@
       "id": "UI-767-PACKAGED-ACCEPTANCE-2026-12-17",
       "path": "docs/ui-767-packaged-acceptance-plan-2026-12-17.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "ui-767-packaged-acceptance",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "P0-LAUNCH",
+      "phase": "COMPLETED",
       "tags": [
         "ui",
         "copilot-ui",
@@ -33,7 +33,8 @@
         "work-package"
       ],
       "registeredAt": "2026-12-17",
-      "notes": "UI-767 打包态实机观感验收（active · 用户发令「开干 整完」）：E5 copilot-ui 共享包迁出后，重建打包态（dist/mac-arm64/Petri.app）离屏实例 CDP 9225 实机验收 CopilotMarkdown/文件引用/ActionCard 挂载面 + 逐条判据 + 截图；台账翻 verified + ui:audit:triage；不代签/零新依赖。"
+      "notes": "UI-767 打包态实机观感验收（completed · 用户发令「开干 整完」）：E5 copilot-ui 迁出后，重建打包态 dist/mac-arm64/Petri.app 0.0.7 离屏实例（PETRI_TEST_INSTANCE=1 + 隔离 dataDir/userData + 外部隔离后端 :3001，CDP 9225）实机验收——真实项目/会话 + copilot_messages 驱动 SimpleChat → CopilotMarkdown（@petri/copilot-ui 经 Vite 进打包 dist）；逐条判据 10/10 pass（.cp-md 根/标题 h4.cp-h-2/列表 3/表格 2 行收敛 .cp-table-scroll/代码块/文件引用 a.cp-file-ref[workspace]×2/点击打开工作区文件预览/无横向溢出/打包态边界；ActionCard 无挂载面如实记录）；截图 2 webp；flow ui-767-copilot-ui 1/1 PASS；HK-01 4/4；台账 UI-767 翻 verified + triage 重算；零产品代码改动/零新依赖。",
+      "lastVerifiedAt": "2026-12-17"
     },
     {
       "id": "PKG-REBUILD-SMOKE-2026-12-17",

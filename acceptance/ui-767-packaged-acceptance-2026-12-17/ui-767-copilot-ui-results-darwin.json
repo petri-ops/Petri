@@ -1,0 +1,137 @@
+{
+  "kind": "ui-767-packaged-acceptance-evidence",
+  "package": "UI-767-PACKAGED-ACCEPTANCE-2026-12-17",
+  "standard": "user-preferences-codification-2026-11-20（文字少/布局和谐/默认收敛不占空间/列宽克制）",
+  "platform": "darwin",
+  "cdpPort": 9225,
+  "evidenceDir": "acceptance/ui-767-packaged-acceptance-2026-12-17",
+  "summary": {
+    "pass": 1,
+    "fail": 0,
+    "unavailable": 0
+  },
+  "items": [
+    {
+      "id": "UI-767",
+      "route": "/project/<id>/chat",
+      "status": "pass",
+      "criteria": [
+        {
+          "status": "pass",
+          "name": "打包态边界（localhost:3002 打包静态服务 + petri-desktop UA + window.petri 桥）",
+          "actual": "http://localhost:3002/project/p_mxrp5mud_z9az/chat",
+          "detail": "initial=http://localhost:3002/?test=1 ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like  petriKeys=32"
+        },
+        {
+          "status": "pass",
+          "name": "CopilotMarkdown 根 .cp-md 渲染（@petri/copilot-ui 源码经 Vite 进打包 dist）",
+          "actual": true,
+          "detail": "mdWidth=564 fontSize=12.25px rows=2"
+        },
+        {
+          "status": "pass",
+          "name": "markdown 结构（.cp-h 标题 / ul.cp-list li / table.cp-table / pre code）",
+          "actual": "实现要点",
+          "detail": "headings=实现要点 tags=H4 li=3 tableRows=2 code=true"
+        },
+        {
+          "status": "pass",
+          "name": "文件引用 chip a.cp-file-ref（workspace 解析）",
+          "actual": "src/demo-pipeline.js",
+          "detail": "kind=workspace title=src/demo-pipeline.js count=2"
+        },
+        {
+          "status": "pass",
+          "name": "点击文件引用 → 工作区文件预览打开（projectOpenWorkspaceFile）",
+          "actual": true,
+          "detail": "preview content visible (before=false → after=true)"
+        },
+        {
+          "status": "pass",
+          "name": "无横向溢出（B1 列宽克制）",
+          "actual": 0,
+          "detail": "body=0 md=0 row=0 rowWidth=598"
+        },
+        {
+          "status": "pass",
+          "name": "表格收敛于 .cp-table-scroll 容器（默认收敛不占空间）",
+          "actual": "fits",
+          "detail": "tableWrapOverflow=fits"
+        },
+        {
+          "status": "pass",
+          "name": "ActionCard 挂载面如实记录（SimpleChat 未传 actions prop，无挂载面）",
+          "actual": 0,
+          "detail": "cp-action count=0；不伪造 DOM 注入"
+        },
+        {
+          "status": "pass",
+          "name": "打包态 copilot 会话渲染截图",
+          "actual": "acceptance/ui-767-packaged-acceptance-2026-12-17/ui-767-copilot-ui.webp",
+          "detail": "screenshot=ui-767-copilot-ui.webp"
+        },
+        {
+          "status": "pass",
+          "name": "文件引用点击后工作区预览截图",
+          "actual": "acceptance/ui-767-packaged-acceptance-2026-12-17/ui-767-copilot-file-ref-open.webp",
+          "detail": "screenshot=ui-767-copilot-file-ref-open.webp"
+        }
+      ],
+      "probe": {
+        "url": "http://localhost:3002/project/p_mxrp5mud_z9az/chat",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) petri-desktop/0.0.7 Chrome/152.0.7977.130 Electron/44.7.0 Safari/537.36",
+        "petriBridge": true,
+        "petriKeys": 32,
+        "mdPresent": true,
+        "headings": [
+          "实现要点"
+        ],
+        "headingTags": [
+          "H4"
+        ],
+        "lis": [
+          "读取输入数组并过滤掉 enabled === false 的条目",
+          "将 score 归一为数值后按降序排序",
+          "主逻辑位于 src/demo-pipeline.js 的 runPipeline 函数"
+        ],
+        "tableRows": 2,
+        "tableWrapOverflow": "fits",
+        "codePresent": true,
+        "codeText": "import { runPipeline } from './src/demo-pipeline.js';\nconst rows = runPipeline([",
+        "fileRefs": [
+          {
+            "text": "src/demo-pipeline.js",
+            "kind": "workspace",
+            "title": "src/demo-pipeline.js"
+          },
+          {
+            "text": "src/demo-pipeline.js",
+            "kind": "workspace",
+            "title": "src/demo-pipeline.js"
+          }
+        ],
+        "actionCards": 0,
+        "msgRows": 2,
+        "overflow": {
+          "body": 0,
+          "md": 0,
+          "row": 0
+        },
+        "mdWidth": 564,
+        "mdFontSize": "12.25px",
+        "rowWidth": 598,
+        "textSample": "实现要点\n读取输入数组并过滤掉 enabled === false 的条目\n将 score 归一为数值后按降序排序\n主逻辑位于 src/demo-pipeline.js 的 runPipeline 函数\n阶段\t行为\n过滤\t移除禁用项\n排序\t按 score 降序\njs\nimport { runPipeline } fro"
+      },
+      "clickProbe": {
+        "clicked": true,
+        "previewBefore": false,
+        "previewVisible": true
+      },
+      "screenshots": [
+        "acceptance/ui-767-packaged-acceptance-2026-12-17/ui-767-copilot-ui.webp",
+        "acceptance/ui-767-packaged-acceptance-2026-12-17/ui-767-copilot-file-ref-open.webp"
+      ],
+      "note": "打包态离屏实例（dist/mac-arm64/Petri.app 0.0.7 重建版，CDP 9225，PETRI_TEST_INSTANCE=1 + 隔离 dataDir/userData + 外部隔离后端 :3001）；真实项目/会话 + copilot_messages（user + assistant markdown：标题/列表/表格/代码块 + 文件引用 src/demo-pipeline.js）；CopilotMarkdown / 文件引用由 @petri/copilot-ui（E5 迁出）经 Vite 打进打包 Resources/frontend/dist 渲染；ActionCard：SimpleChat 路径未传 actions prop（CopilotMarkdown actions?: CopilotAction[] 未提供）→ .cp-action 无挂载面，如实记录不伪造。"
+    }
+  ]
+}

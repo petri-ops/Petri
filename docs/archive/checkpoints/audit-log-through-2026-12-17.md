@@ -31,3 +31,7 @@
 最后更新：2026-12-17（🔵 **RULING-ABC-DECISION-2026-12-17 启动（active）**：用户回「行」批准 UI-OBSERVATION-BATCH 一次性裁决 A1+B1+C1；12 条挂账按批准标准补实机判据，无证据不翻 verified。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（✅ **UI-OBSERVATION-BATCH-2026-12-17 收口（观感挂账集中预审）**：16 条离屏实机判据 17/17；UI-738/759/747/763 翻 verified（含 CSS 特异性根因修复），其余 12 条缺标准/特定实机态保留并出一次性裁决材料；证据 `acceptance/ui-observation-batch-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-17（🔵 **UI-OBSERVATION-BATCH-2026-12-17 启动（active）**：用户发令「开工这次搞定」——deferred 10 + 近期 in_progress 6 集中实机预审，按偏好预审闭环逐条判据；无偏好标准不代签，保留状态并出裁决材料。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-17T15:15:26.968Z -->
+最后更新：2026-12-17（🔵 **UI-699-761-DATA-STATE-BACKLOG-2026-12-17 启动（active）**：用户发令「开始 UI-699-761-DATA-STATE-BACKLOG」——为 UI-699（会话/结果库长列表）与 UI-761（releaseNotes/回滚数据态）按 A1/B1 补实机证据；HK-01 红绿先行、离屏 CDP 9223、不伪造数据态。G0 永久 maintained · G1 进行中（六序按令推进）。）
+最后更新：2026-12-17（✅ **RULING-ABC-DECISION-2026-12-17 收口（A1+B1+C1 落地）**：用户原话「行」批准；12 条中 10 条按实机判据翻 verified，UI-699/761 数据态不可达保留；A1 错误文案单源修复（3 tests）；flow 13/13、closeout 31/31 全绿，证据 `acceptance/ruling-abc-decision-2026-12-17/`。G0 永久 maintained · G1 进行中（六序按令推进）。）

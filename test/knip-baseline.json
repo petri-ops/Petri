@@ -128,6 +128,7 @@
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/q5rem-plan-tools-live.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/ruling-abc-decision.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui-699-761-data-state.cjs",
+    "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui-767-copilot-ui.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui-observation-batch.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui551-approval-live.cjs",
     "files::.agents/skills/petri-dev-infra/dev-verify/flows/ui552-approval-tail-live.cjs",
@@ -256,10 +257,7 @@
     "types::frontend/src/lib/scene3d.ts::Scene3DNodeType",
     "types::frontend/src/lib/scene3d.ts::Scene3DRenderSettings",
     "types::frontend/src/themes/ThemeProvider.tsx::AccentId",
-    "types::frontend/src/types/branch.types.ts::Message",
-    "types::host/packages/copilot-ui/src/chat-file-references.ts::ResolveRequest",
-    "types::host/packages/copilot-ui/src/chat-file-references.ts::ResolvedArtifact",
-    "types::host/packages/copilot-ui/src/chat-file-references.ts::ResolvedWorkspaceFile"
+    "types::frontend/src/types/branch.types.ts::Message"
   ],
   "growAllowances": [
     {

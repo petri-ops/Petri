@@ -9782,6 +9782,24 @@
       "classifiesScripts": true
     },
     {
+      "id": "ui-767-packaged-acceptance",
+      "note": "UI-767-PACKAGED-ACCEPTANCE-2026-12-17：Copilot UI 共享包迁出（E5）后打包态实机观感验收（CopilotMarkdown/文件引用/ActionCard 挂载面/无溢出）。",
+      "patterns": [
+        "docs/ui-767-packaged-acceptance-plan-2026-12-17.md",
+        "acceptance/ui-767-packaged-acceptance-2026-12-17/**",
+        ".agents/skills/petri-dev-infra/dev-verify/flows/ui-767-copilot-ui.cjs",
+        "test/ui-767-packaged-acceptance.test.mjs"
+      ],
+      "tests": [
+        "test/ui-767-packaged-acceptance.test.mjs"
+      ],
+      "commands": [
+        "docs-check",
+        "ui-audit"
+      ],
+      "classifiesScripts": true
+    },
+    {
       "id": "main-repo-extract",
       "note": "MAIN-REPO-EXTRACT-2026-12-17：主仓可独立件全量抽离（pack-kit / shell-kit / skill-kit / host-executors / copilot-ui + pin/gate/符号链接/宿主 adapter）。",
       "patterns": [

@@ -2,7 +2,7 @@
 
 - **工作包**：`UI-767-PACKAGED-ACCEPTANCE-2026-12-17`（BLOCK 形态 · 单包串行）
 - **用户发令**：2026-12-17「开干 整完」（承接上轮交付下一步建议：UI-767 打包态实机观感验收）
-- **状态**：`active`（P0 启动登记 → P1 打包态实机验收 → P2 台账回写 → P3 收口）
+- **状态**：`completed`（P0–P3 全部完成；UI-767 翻 verified 判据 10/10 pass；证据 `acceptance/ui-767-packaged-acceptance-2026-12-17/`：REPORT.md、ui-767-copilot-ui-results-darwin.json、ui-767-copilot-ui-live-darwin.json、ui-767-copilot-ui.webp、ui-767-copilot-file-ref-open.webp）
 - **truthDomain**：`ui-767-packaged-acceptance`
 - **前置已完成**：`MAIN-REPO-EXTRACT-2026-12-17`（E5 Copilot UI 迁出至 `../petri-copilot-ui`，UI-767 登记 in_progress）、`PKG-REBUILD-SMOKE-2026-12-17`（打包态重建 0.0.7 + smoke 68 步 + 双 packaged drill PASS）
 - **非目标**：不改产品功能/路由/IPC/样式/文案；不代签无判据观感项；零新依赖；不发布/不打 tag/不操作云上；不触碰三独立仓
