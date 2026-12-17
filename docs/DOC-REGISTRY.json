@@ -10,11 +10,31 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 256,
+    "documentCount": 257,
     "lastUpdated": "2026-12-17",
-    "managedMarkdown": 231
+    "managedMarkdown": 232
   },
   "documents": [
+    {
+      "id": "HOST-REFACTOR-F2-2026-12-17",
+      "path": "docs/host-refactor-f2-plan-2026-12-17.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "host-refactor-f2",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "COMPLETED",
+      "tags": [
+        "host",
+        "refactor",
+        "frontend",
+        "work-package"
+      ],
+      "registeredAt": "2026-12-17",
+      "lastVerifiedAt": "2026-12-17",
+      "notes": "project-workspace 页面壳继续拆分（completed）：1071→619 行（8 hook 模块 + 3 展示组件模块，行为零变化）；新增 11 测试文件 45 tests；test:changed 52/325、closeout 31/31 全绿；700 预算内移除尺寸例外。"
+    },
     {
       "id": "HOST-REFACTOR-BF-2026-12-17",
       "path": "docs/host-refactor-bf-plan-2026-12-17.md",

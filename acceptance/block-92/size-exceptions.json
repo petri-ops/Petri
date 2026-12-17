@@ -36,13 +36,6 @@
       "linesAtGrant": 1653
     },
     {
-      "path": "frontend/src/pages/project-workspace.tsx",
-      "reason": "BLOCK-92 遗留巨型文件，Wave 拆分进行中（P3 起带到期棘轮）",
-      "expires": "2026-12-31",
-      "sha256": null,
-      "linesAtGrant": 1052
-    },
-    {
       "path": "frontend/src/components/workspace-panels/ResultArtifactShell.tsx",
       "reason": "BLOCK-92 遗留巨型文件，Wave 拆分进行中（P3 起带到期棘轮）",
       "expires": "2026-12-31",

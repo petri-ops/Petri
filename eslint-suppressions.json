@@ -456,7 +456,7 @@
   },
   "frontend/src/pages/project-workspace.tsx": {
     "react-hooks/set-state-in-effect": {
-      "count": 5
+      "count": 1
     }
   },
   "frontend/src/pages/project-workspace/BrowserPanel.tsx": {
@@ -490,6 +490,16 @@
     }
   },
   "frontend/src/pages/project-workspace/useWorkspaceFileTabs.ts": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "frontend/src/pages/project-workspace/useWorkspaceHarnessIndex.ts": {
+    "react-hooks/set-state-in-effect": {
+      "count": 2
+    }
+  },
+  "frontend/src/pages/project-workspace/useWorkspaceProjectData.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }

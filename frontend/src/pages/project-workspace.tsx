@@ -4,46 +4,28 @@
 // Collapsible panels. Route: /project/:projectId
 // ============================================================
 import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
-import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Icon } from '@/components/icons/Icon';
-// UI-446 — 审阅 tab 圆点已读回写（激活审阅 tab 即 acknowledge 当前会话改动）
-import { acknowledgeConversationChanges } from '@/components/copilot/conversationChangesStore';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useBackendStatus } from '@/components/backend/BackendStatusProvider';
 import { BottomTerminal } from '@/components/workspace-panels/BottomTerminal';
 import { CenterPanel, type CenterPanelContext } from '@/components/workspace-panels/CenterPanel';
 import { RightPanel, type RightPanelContext } from '@/components/workspace-panels/RightPanel';
 import { ColumnHeader } from '@/components/desktop/titlebar/ColumnizedTitleBar';
 import { TitleBar } from '@/components/desktop/TitleBar';
-import { getProject, listProjectJobs, listDatasetsByProject } from '@/lib/project-store';
-import type { Project, ToolJob, Dataset } from '@/lib/project-types';
-import { getApiPrefix, getToken } from '@/lib/authClient';
-import { resolveActiveConversationId } from '@/lib/conversationSelection';
-import {
-  isConversationRunning,
-} from '@/components/copilot/conversationRunStore';
-
-import {
-  canCommitJobOpen,
-  useConversationJobs,
-} from '@/hooks/useConversationJobs';
-
+import type { Project } from '@/lib/project-types';
+import { isConversationRunning } from '@/components/copilot/conversationRunStore';
+import { useConversationJobs } from '@/hooks/useConversationJobs';
 import { deriveSummaryVisibility, useWorkspaceLayout } from '@/hooks/useWorkspaceLayout';
 import { useWorkspacePanelShortcuts } from '@/hooks/useWorkspacePanelShortcuts';
 import { useWorkSurfaceTabs } from '@/hooks/useWorkSurfaceTabs'; import { useUiActionHost } from '@/hooks/useUiActionHost'; // BLOCK-217
-import { segmentToMode, modeToSegment, type WorkspaceMode } from '@/hooks/useWorkspaceRouting';
+import { segmentToMode } from '@/hooks/useWorkspaceRouting';
 import { useHarnessWorkflowStatus } from '@/hooks/useHarnessWorkflowStatus';
-import { useSetCopilotContext } from '@/lib/copilotContextProvider';
-import { petriEvents, subscribePetriEvent, dispatchPetriEvent, type Model3DOpenDetail } from '@/lib/events';
+import { petriEvents, dispatchPetriEvent } from '@/lib/events';
 // UI-627（BLOCK-321）— 侧聊原生独立窗入口 helper
 import { openSideChatWindow } from '@/lib/sideChatWindow';
 import { sidebarResizeMax } from '@/hooks/useResponsivePanelCollapse';
 import { usePendingScroll } from '@/lib/pendingScrollContext';
 import { useWorkspacePanelsContext } from '@/components/desktop/WorkspacePanelsContext';
 import { useAppRail } from '@/components/desktop/AppRailContext';
-import {
-  fetchHarnessIndex,
-  type HarnessIndexSummary,
-} from '@/lib/harness-client';
 import styles from './project-workspace.module.css';
 // Re-export for backward compatibility — consumers still import from the page.
 export type { ActiveWorkspaceFile } from './project-workspace/types';
@@ -51,15 +33,23 @@ export type { ActiveArtifact, JobStats } from '@/components/workspace-panels/Res
 // BLOCK-92 Wave B-1 — 右栏 tab 词表/常量外迁 ./project-workspace/rightPanelTabs.ts（原路径 re-export 兼容）。
 export type { RightPanelMode } from './project-workspace/rightPanelTabs';
 // BLOCK-92 Wave B-1 — 状态/派生/事件簇外迁（纯搬运零行为变化）。
-import { toCopilotHarnessSummary } from './project-workspace/copilotHarnessSummary';
-import { retryOnThrow } from './project-workspace/coldStartRetry';
 import { useWorkspaceFileTabs } from './project-workspace/useWorkspaceFileTabs';
 import { useRuntimeDemandBanner } from './project-workspace/useRuntimeDemandBanner';
 import { useWorkspaceTitleBar } from './project-workspace/useWorkspaceTitleBar';
-import { useInvalidationStream } from '@/hooks/useInvalidationStream';
 import { ProjectionStreamBanner } from '@/components/_ProjectionStreamBanner';
 import { useWorkspaceOpenEffects } from './project-workspace/useWorkspaceOpenEffects';
 import { useWorkspaceCloseGuards } from './project-workspace/useWorkspaceCloseGuards';
+import { useWorkspaceProjectData } from './project-workspace/useWorkspaceProjectData';
+import { useWorkspaceHarnessIndex } from './project-workspace/useWorkspaceHarnessIndex';
+import { useWorkspaceSurfaceEvents } from './project-workspace/useWorkspaceSurfaceEvents';
+import { useWorkspaceConversationSeed } from './project-workspace/useWorkspaceConversationSeed';
+import { useWorkspaceUrlActions } from './project-workspace/useWorkspaceUrlActions';
+import { useWorkspaceOpenResult } from './project-workspace/useWorkspaceOpenResult';
+import { useWorkspaceJobSelection } from './project-workspace/useWorkspaceJobSelection';
+import { useWorkspaceCopilotContext } from './project-workspace/useWorkspaceCopilotContext';
+import { WorkspaceLoadingState, WorkspaceFatalErrorState } from './project-workspace/WorkspaceEarlyStates';
+import { WorkspaceBanners } from './project-workspace/WorkspaceBanners';
+import { WorkspaceCloseDialogs } from './project-workspace/WorkspaceCloseDialogs';
 export function ProjectWorkspace(): React.ReactElement {
   const shell = useWorkspacePanelsContext();
   const appRail = useAppRail();
@@ -71,11 +61,6 @@ export function ProjectWorkspace(): React.ReactElement {
   const { projectId, '*': modeSplat } = useParams<{ projectId: string; '*'?: string }>();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const [project, setProject] = useState<Project | null>(null);
-  const [jobs, setJobs] = useState<ToolJob[]>([]);
-  const [datasets, setDatasets] = useState<Dataset[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
   const [workspaceNotice, setWorkspaceNotice] = useState('');
   // T85: mode is derived from the URL sub-path (`/project/:id/<mode>`), not the
   // `?mode=` query param. This makes views deep-linkable, refresh-stable and
@@ -103,14 +88,8 @@ export function ProjectWorkspace(): React.ReactElement {
     // UI-451 加映 v3（P2-7）— 软上限淘汰环的脏位图（RightFileTree 上抛的同一真相）
     getDirtyPaths: () => workspaceFileDirtyMapRef.current,
   });
-  // G0-RS-P4/G0-RS-P3 的 Result Studio 编辑上下文状态簇
-  // （resultContextState/resultEditControls/resultEditSubmitting/resultAgentDrafts）
-  // 外迁至 ./project-workspace/useResultStudioEditContext.ts，调用点在
-  // activeConversationRun 就位之后（见下）。
   const [browserCanGoBack, setBrowserCanGoBack] = useState(false);
   const [browserCanGoForward, setBrowserCanGoForward] = useState(false);
-  const [copilotHarnessIndex, setCopilotHarnessIndex] = useState<HarnessIndexSummary | null>(null);
-  const [activeJobHarnessIndex, setActiveJobHarnessIndex] = useState<HarnessIndexSummary | null>(null);
   const [workflowRefreshKey] = useState(0);
   // Pending artifact name captured from an external trigger (chat click,
   // cross-project navigation, etc.) — applied once the manifest is loaded
@@ -202,23 +181,34 @@ export function ProjectWorkspace(): React.ReactElement {
   // BLOCK-22 P4.5: Access PendingScrollContext so we can dispatch pending scroll
   // requests (line scroll + inline-diff) to WorkspaceFilePreviewBridge.
   const { setPendingRequest } = usePendingScroll();
-  useEffect(() => {
-    if (!rightOpen) setRightToolMenuOpen(false);
-  }, [rightOpen, setRightToolMenuOpen]);
-  // T85: legacy `?mode=` deep links (and the 5 direct navigations that still
-  // build `?mode=`) are normalized to the URL sub-path form on arrival. Runs
-  // whenever `?mode=` is present, so in-place navigations are covered too.
-  useEffect(() => {
-    const legacyMode = searchParams.get('mode');
-    if (!legacyMode) return;
-    const target = segmentToMode(legacyMode);
-    const seg = modeToSegment(target);
-    const base = seg ? `/project/${projectId}/${seg}` : `/project/${projectId}`;
-    const next = new URLSearchParams(searchParams);
-    next.delete('mode');
-    const query = next.toString();
-    void navigate(query ? `${base}?${query}` : base, { replace: true });
-  }, [searchParams, projectId, navigate]);
+  // HOST-REFACTOR-F2 — URL 归一化/模式切换/结果查询同步/打开右栏簇外迁
+  // （./project-workspace/useWorkspaceUrlActions.ts）。
+  const { updateWorkspaceMode, openRightPanel, openResultInRail } = useWorkspaceUrlActions({
+    projectId,
+    navigate,
+    searchParams,
+    workspaceMode,
+    openSurface,
+    setRightOpen,
+    bindActiveJob,
+    openResultRequestSequenceRef,
+  });
+  useUiActionHost({ uiActions: workSurfaceUiActions, openRightPanel, descriptorFor: descriptorForSurface });
+  const {
+    refreshOtherConversations,
+    setCreateError,
+  } = appRail;
+  // HOST-REFACTOR-F2 — 项目数据/轮询/失效流/跨项目刷新簇外迁
+  // （./project-workspace/useWorkspaceProjectData.ts）。
+  const {
+    project, setProject, jobs, setJobs, datasets, loading, error, invalidationPhase,
+  } = useWorkspaceProjectData({
+    projectId,
+    refreshConversationJobs,
+    refreshConversations,
+    refreshOtherConversations,
+    updateWorkspaceMode,
+  });
   // Derived summary visibility (semantic + pixel dimensions).
   // UI-351 加映（用户裁决「有遮挡就应该悬浮 / 边界加宽」）：只有中栏宽裕
   // （≥1120px，卡片完全放得下）才钉住展开；一旦会话开始被挤/盖（<1120px）
@@ -238,85 +228,60 @@ export function ProjectWorkspace(): React.ReactElement {
     },
     [startBottomTerminalResize]
   );
-  // T85: mode 进 URL 子路径（`/project/:id/<mode>`）；`?job=`/`?artifact=`/`?file=` 深链保留。
-  // 旧 `?mode=` 仍由下面的归一化 effect 迁到子路径。
-  // BLOCK-334 — 中央只剩 chat / scheduled 两态；`?job=&artifact=` 不再随中央模式增删，
-  // 它们描述的是右栏结果（见 syncResultQuery），切模式只改路径段。
-  const updateWorkspaceMode = useCallback((nextMode: WorkspaceMode, replace = true) => {
-    const seg = modeToSegment(nextMode);
-    const base = seg ? `/project/${projectId}/${seg}` : `/project/${projectId}`;
-    // 读当前 URL（不是 useSearchParams 对象）：后者每轮新实例会让回调逐轮换引用（BLOCK-250 环）。
-    const nextParams = new URLSearchParams(window.location.search);
-    // mode now lives in the path segment, not the query string.
-    nextParams.delete('mode');
-    const query = nextParams.toString();
-    void navigate(query ? `${base}?${query}` : base, { replace });
-  }, [navigate, projectId]);
-  // BLOCK-334 D1 — URL 上的 `?job=&artifact=` 跟右栏结果同步：打开/切换任务写入，
-  // 清空删除；换任务时顺带清 artifact（旧产物名对新任务无意义）并推进打开序号，
-  // 让仍在飞的旧打开请求作废（与原 updateWorkspaceMode 的 job 分支语义一致）。
-  const syncResultQuery = useCallback((jobId: string | null) => {
-    const nextParams = new URLSearchParams(window.location.search);
-    if (nextParams.get('job') !== jobId) {
-      openResultRequestSequenceRef.current += 1;
-      nextParams.delete('artifact');
-    }
-    if (jobId) nextParams.set('job', jobId);
-    else nextParams.delete('job');
-    nextParams.delete('mode');
-    const seg = modeToSegment(workspaceMode);
-    const base = seg ? `/project/${projectId}/${seg}` : `/project/${projectId}`;
-    const query = nextParams.toString();
-    void navigate(query ? `${base}?${query}` : base, { replace: true });
-  }, [navigate, projectId, workspaceMode]);
-  // openRightPanel: 打开右栏 tab。UI-341 加映二（用户裁决）——不再因 compact
-  // 顺手收起左栏：侧栏只由用户主动点击改变。
-  const openRightPanel = useCallback((tab: string) => {
-    openSurface(tab);
-    setRightOpen(true);
-  }, [openSurface, setRightOpen]); useUiActionHost({ uiActions: workSurfaceUiActions, openRightPanel, descriptorFor: descriptorForSurface });
-  const openResultInRail = useCallback((jobId: string) => {
-    bindActiveJob(jobId);
-    setRightOpen(true);
-    openRightPanel('jobs');
-    syncResultQuery(jobId);
-  }, [bindActiveJob, openRightPanel, setRightOpen, syncResultQuery]);
-  // BLOCK-28.7 — 聊天区改动卡片点击：打开审阅 tab（文件选中由 useWorkingTreeReview 监听）
-  useEffect(() => {
-    return subscribePetriEvent(petriEvents.reviewOpenFile, () => {
-      openRightPanel('review');
-    });
-  }, [openRightPanel]);
-  useEffect(() => subscribePetriEvent(petriEvents.planSurfaceOpen, () => openRightPanel('plan')), [openRightPanel]);
-  // BLOCK-322 UI-653/654 — 聊天产物卡/文件预览/结果预览「在 3D 工作台打开」：
-  // 切右栏 model3d 并把来源请求交给工作面（nonce 保证重复打开同一对象也会重新载入）。
-  const [model3dOpenRequest, setModel3dOpenRequest] = useState<(Model3DOpenDetail & { nonce: number }) | null>(null);
-  useEffect(() => subscribePetriEvent(petriEvents.model3dOpen, (detail) => {
-    if (!detail?.scenePath && !detail?.meshPath) return;
-    setModel3dOpenRequest({ ...detail, nonce: Date.now() });
-    openRightPanel('model3d');
-  }), [openRightPanel]);
-  // UI-446 — 激活审阅 tab 即视为已读当前会话改动（tab 圆点熄灭；新改动重新点亮）
-  useEffect(() => {
-    if (rightTab === 'review' && activeConvId) {
-      acknowledgeConversationChanges(activeConvId);
-    }
-  }, [rightTab, activeConvId]);
-  // UI-385 — 右栏「智能体」tab：工具行内联卡 / SubAgentsBar / 续派统一派发事件，
-  // 这里切 tab 并把面板指到该 runId（详情不再弹独立窗）。
-  const [agentTabRunId, setAgentTabRunId] = useState<string | null>(null);
-  useEffect(() => {
-    return subscribePetriEvent(petriEvents.agentOpenInRail, (detail) => {
-      setAgentTabRunId(detail.runId);
-      openRightPanel('agent');
-    });
-  }, [openRightPanel]);
-  // 项目列表 / 项目树展开 / 跨项目会话 / 创建态：全部来自 AppRailContext（单一真相）
-  // BLOCK-334 — allProjects / projectConversations 原只喂给 CenterPanel 且其未消费，随中央结果块一并清理。
-  const {
-    refreshOtherConversations,
-    setCreateError,
-  } = appRail;
+  // HOST-REFACTOR-F2 — 右栏/工作面事件订阅与菜单收起簇外迁
+  // （./project-workspace/useWorkspaceSurfaceEvents.ts）。
+  const { model3dOpenRequest, agentTabRunId, setAgentTabRunId } = useWorkspaceSurfaceEvents({
+    rightOpen,
+    rightTab,
+    activeConvId,
+    openRightPanel,
+    setRightToolMenuOpen,
+  });
+  // HOST-REFACTOR-F2 — 当前结果选择/统计/空选自动绑定簇外迁
+  // （./project-workspace/useWorkspaceJobSelection.ts）。
+  const { activeJob, jobStats, liveJobsPreview } = useWorkspaceJobSelection({
+    activeJobId,
+    activeConvId,
+    conversationJobs,
+    jobs,
+    loading,
+    bindActiveJob,
+  });
+  // HOST-REFACTOR-F2 — copilot / 当前结果 harness 索引簇外迁
+  // （./project-workspace/useWorkspaceHarnessIndex.ts）。
+  const { copilotHarnessIndex, activeJobHarnessIndex } = useWorkspaceHarnessIndex({
+    projectId,
+    activeJobId: activeJob?.id,
+    activeJobStatus: activeJob?.status,
+  });
+  // HOST-REFACTOR-F2 — copilot 上下文投影簇外迁（./project-workspace/useWorkspaceCopilotContext.ts）。
+  useWorkspaceCopilotContext({
+    project,
+    projectId,
+    datasets,
+    jobs,
+    copilotHarnessIndex,
+    activeJobHarnessIndex,
+    activeJobId,
+  });
+  const showPinnedSummary = workspaceMode === 'chat' || workspaceMode === 'scheduled';
+  // UI-360 曾按 plugins/settings 模式隐藏右栏；UI-364/365 两个模式均已独立
+  // 页化退役，工作区模式全部有右栏消费 → 右栏只由路由（UI-359）与用户偏好
+  // （rightOpen）决定。
+  const rightRailVisible = rightOpen;
+  const summaryOpenWidth = sessionFrameWidth === 0
+    ? 300
+    : summaryVisibility === 'expanded'
+      ? Math.min(312, Math.max(292, Math.round(sessionFrameWidth * 0.26)))
+      : Math.min(292, Math.max(276, Math.round(sessionFrameWidth * 0.32)));
+  const summaryCardOpen = summaryVisibility !== 'hidden' && summaryOpen;
+  // UI-351 加映② — 摘要卡处于悬浮态（中栏过窄 + 卡片打开）
+  const summaryFloatActive = summaryCardOpen && summaryVisibility === 'float';
+  const { workflow: activeWorkflow } = useHarnessWorkflowStatus(
+    activeJob?.id,
+    !!activeJob && summaryCardOpen,
+    workflowRefreshKey,
+  );
   // UI-341 加映三（档 2）——壳层左栏动作的工作区副作用适配：切会话清 job/artifact、
   // 建会话/分支切回 chat、项目改名刷新本页 project 详情。工作区卸载后自动摘除，
   // 壳层动作退化为纯数据行为（单一真相在 AppRailContext）。
@@ -333,50 +298,81 @@ export function ProjectWorkspace(): React.ReactElement {
     appRail.registerWorkspaceAdapter(workspaceAdapter);
     return () => appRail.registerWorkspaceAdapter(null);
   }, [workspaceAdapter, appRail.registerWorkspaceAdapter]);
+  // HOST-REFACTOR-F2 — 会话种子/切换复位/欢迎页首问接力簇外迁
+  // （./project-workspace/useWorkspaceConversationSeed.ts）。
+  useWorkspaceConversationSeed({
+    projectId,
+    conversations,
+    activeConvId,
+    setActiveConvId,
+  });
 
-  // UI-305 P1.2 — 左栏项目树展开簇抽入 useProjectTreeState（UI-347 起搜索
-  // 状态簇已随「搜索」入口退役一并移除，本组件不再消费 treeState）。
   const workspacePath = project?.workspacePath || '';
-  // Plan 1.6 §4.3 — the SWR hook already handles initial load + cleanup on
-  // projectId change (it seeds from the shared cache and resets state when
-  // projectId is null). What it doesn't know about is the auto-select rule
-  // "if no conversation is active, pick the most recent one for this project".
-  useEffect(() => {
-    if (!projectId || conversations.length === 0) return;
-    // BLOCK-171 CP-3 / item89 — 命令面板「最近会话」预选交接（一次性；命中即消费）。
-    let preselected: string | null = null;
-    try {
-      const raw = sessionStorage.getItem('petri.conversationPreselect');
-      if (raw) {
-        sessionStorage.removeItem('petri.conversationPreselect');
-        preselected = (JSON.parse(raw) as { conversationId?: string }).conversationId || null;
-      }
-    } catch {
-      /* 交接损坏即忽略 */
+  // HOST-REFACTOR-F2 — 结果打开动作簇外迁（./project-workspace/useWorkspaceOpenResult.ts）：
+  // 跨项目 navigate、冷启动 status 退避重试（BLOCK-185 Race B）、会话归属切换（BLOCK-127 BIO-3）。
+  const { handleOpenResult } = useWorkspaceOpenResult({
+    projectId,
+    activeConvId,
+    setActiveConvId,
+    conversationJobs,
+    jobs,
+    setJobs,
+    navigate,
+    bindActiveJob,
+    openResultInRail,
+    setWorkspaceNotice,
+    openResultRequestSequenceRef,
+  });
+  // BLOCK-92 Wave B-1 — 结果/文件打开事件 effects 簇外迁
+  // （./project-workspace/useWorkspaceOpenEffects.ts：URL 请求参数自动打开、
+  // projectOpenResult/projectOpenArtifact/独立窗 relay/projectOpenWorkspaceFile）。
+  useWorkspaceOpenEffects({
+    projectId,
+    project,
+    workspacePath,
+    loading,
+    workspaceMode,
+    requestedJobId,
+    requestedArtifactName,
+    requestedFilePath,
+    searchParams,
+    activeJobId,
+    jobs,
+    activeWorkspaceFilePath: activeWorkspaceFile?.path,
+    openResultRequestSequenceRef,
+    autoOpenedJobRef,
+    appliedRequestedArtifactKeyRef,
+    pendingArtifactNameRef,
+    pendingArtifactJobIdRef,
+    setPendingArtifactName,
+    handleOpenResult,
+    handleOpenWorkspaceFile,
+    openRightPanel,
+    navigate,
+    setPendingRequest,
+  });
+  /** Dispatch a copilot-ask event so the embedded SimpleChat picks it up */
+  const handleAskAgent = useCallback((prompt: string, options?: { analysisMode?: boolean; compose?: boolean }) => {
+    if (!options?.compose && activeConvId && isConversationRunning(activeConvId)) {
+      setWorkspaceNotice('当前 Agent 仍在处理上一个请求；完成或停止后再开始新分析。');
+      return false;
     }
-    // item89：旧项目 id 若不在当前项目会话列表里，不得挡住新项目绑定。
-    const resolved = resolveActiveConversationId({ projectId, conversations, activeConvId, preselectedConversationId: preselected });
-    if (resolved.conversationId && resolved.conversationId !== activeConvId) {
-      setActiveConvId(resolved.conversationId);
+    setWorkspaceNotice('');
+    dispatchPetriEvent(petriEvents.copilotAsk, { prompt, analysisMode: options?.analysisMode, compose: options?.compose });
+    return true;
+  }, [activeConvId]);
+  const openScheduledResults = useCallback(() => {
+    const currentJob = conversationJobs.find((job) => job.id === activeJobId);
+    const nextJobId = currentJob?.id || conversationJobs[0]?.id || null;
+    if (nextJobId) {
+      openResultInRail(nextJobId);
+      return;
     }
-  }, [projectId, conversations, activeConvId]);
-  // Reset active conv when the project changes — hook re-seeds the list.
-  // UI-341 实机抓真修：只在 projectId 真正「变化」时清，mount 不清——本组件
-  // mount 上该 effect 在会话种子 effect（自动选 conversations[0]）之后执行，
-  // 无条件清会把刚选中的种子当轮抹掉；暖缓存（欢迎页首问链路正是此形态：
-  // SimpleChat 建会话即写入共享缓存再导航）下列表引用不再变化、种子 effect
-  // 不会重跑 → 工作区永远空态而 run 在服务端照跑。冷启动行为不变：缓存空
-  // → fetch 后 conversations 引用变化 → 种子 effect 重跑自行选中。
-  const prevProjectIdRef = useRef(projectId);
-  useEffect(() => {
-    if (prevProjectIdRef.current === projectId) return;
-    prevProjectIdRef.current = projectId;
-    setActiveConvId(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projectId]);
+    setRightOpen(true);
+    openRightPanel('jobs');
+  }, [activeJobId, conversationJobs, openResultInRail, openRightPanel, setRightOpen]);
+  // BLOCK-92 Wave B-1 — 试别名残留已随外层清理（仅保留既有函数）。
   // Plan 1.6 §4.3 — single source for "other project" conversation lists.
-  // Replaces the old per-project useState map that re-fetched on every
-  // expansion. Reads / writes the same shared cache as useConversations.
   // UI-365 — 设置独立页化（/settings）：设备级能力不绑项目，不再切工作区模式。
   // UI-364 — 插件商店独立页化（/plugins）：运行时缺失横幅与左栏入口都
   // 跳独立页，不再切工作区模式（设备级能力不绑项目）。
@@ -437,348 +433,6 @@ export function ProjectWorkspace(): React.ReactElement {
     bottomTerminalOpen, onToggleBottomTerminal: handleToggleBottomTerminal, onToggleSideChat: handleToggleSideChat,
     onPopOutChat: handlePopOutSideChat,
   });
-  // UI-282 — 拖拽目录直达创建：路径经校验后直接走创建链（UI-304 后无内联面板）
-  // UI-327 向导①：连通性检测（runSshOp echo $HOME，经 /api/ssh-projects/connect）
-  // UI-327 向导②：浏览远端目录（Gateway fs_list，仅目录）
-  // UI-327 密码模式①：注册主机（一次性装公钥 + 写 ~/.ssh/config 别名；密码不存储）
-  // UI-327 向导③：在选定路径创建项目并导航（validate 部署 agent + 创建）
-  // BLOCK-67 加映（UI-325）— ssh 项目「远程连接」：连通性检测（validate = agent 探测 + 路径校验），
-  // 结果 toast 诚实反馈；断线后这就是 D5 的用户侧重连入口。
-  // Load conversations for other projects when expanded.
-  // Plan 1.6 §4.3 — moved to useOtherConversations hook above; the
-  // `projectConversations` variable is now derived from the shared
-  // cache + cross-project seed map.
-  // BLOCK-102 P2 — 切项目竞态守卫：组件跨 /project/:projectId 不重挂载，15s 轮询
-  // 的在途旧响应会覆盖新项目数据。requestSequence 单调递增，只有最新一次请求
-  // （且 projectId 未变）才允许写 state。
-  const fetchSequenceRef = useRef(0);
-  const fetchData = useCallback(async () => {
-    if (!projectId) return;
-    const seq = ++fetchSequenceRef.current;
-    try {
-      const p = await getProject(projectId);
-      if (seq !== fetchSequenceRef.current) return;
-      if (!p) {
-        // 项目被删除/无权访问：清空 project，走全屏错误（致命，非瞬时）
-        setProject(null);
-        setError('项目不存在或无权访问');
-        setLoading(false);
-        return;
-      }
-      setProject(p);
-      const [jobList, dsList] = await Promise.all([
-        listProjectJobs(projectId),
-        listDatasetsByProject(projectId),
-      ]);
-      if (seq !== fetchSequenceRef.current) return;
-      setJobs(jobList);
-      setDatasets(dsList);
-      // 成功路径必须清除此前轮询留下的瞬时错误，否则错误屏永驻（P0-2）
-      setError('');
-    } catch (e) {
-      if (seq !== fetchSequenceRef.current) return;
-      // 轮询瞬时失败：保留已加载数据，错误以非阻塞横幅呈现，下一轮成功即自愈
-      setError(e instanceof Error ? e.message : '加载失败');
-    } finally {
-      if (seq === fetchSequenceRef.current) setLoading(false);
-    }
-  }, [projectId]);
-  // CK-03 — jobs 域失效通知驱动刷新（SSE 秒级感知 + 60s 兜底轮询）
-  const onInvalidate = useCallback<Parameters<typeof useInvalidationStream>[1]>(
-    (info) => { if (info.domain === 'jobs') void fetchData(); },
-    [fetchData],
-  );
-  const invalidationPhase = useInvalidationStream(Boolean(projectId), onInvalidate)?.phase ?? 'connected';
-  useEffect(() => {
-    if (!projectId) {
-      setCopilotHarnessIndex(null);
-      return;
-    }
-    let cancelled = false;
-    fetchHarnessIndex({ scope: 'project', projectId, maxFiles: 80 })
-      .then((response) => {
-        if (!cancelled) setCopilotHarnessIndex(response.index || null);
-      })
-      .catch(() => {
-        if (!cancelled) setCopilotHarnessIndex(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [projectId]);
-  useEffect(() => {
-    void fetchData();
-    const id = setInterval(() => { void fetchData(); }, 60_000); // CK-03：SSE 失效驱动为主，60s 兜底
-    return () => clearInterval(id);
-  }, [fetchData]);
-  useEffect(() => {
-    const handler = () => {
-      void fetchData();
-      void refreshConversationJobs();
-      void refreshConversations();
-      // 项目列表刷新由 AppRailProvider 的 softRefresh 订阅负责（单一职责）
-    };
-    const unsub = subscribePetriEvent(petriEvents.softRefresh, handler);
-    return unsub;
-  }, [fetchData, refreshConversationJobs, refreshConversations]);
-  // Listen for conversation fork events from SimpleChat (RightPanel or CenterPanel)
-  // to refresh the LeftPanel conversation list after a branch is created.
-  useEffect(() => {
-    const handler = (_detail: { newConversationId: string; projectId: string }) => {
-      updateWorkspaceMode('chat');
-      void Promise.all([refreshConversations(), refreshOtherConversations()]);
-    };
-    const unsub = subscribePetriEvent(petriEvents.conversationForked, handler);
-    return unsub;
-  }, [updateWorkspaceMode, refreshConversations, refreshOtherConversations]);
-  const activeJob = useMemo(() => {
-    if (!activeJobId) return null;
-    const candidate = conversationJobs.find((job) => job.id === activeJobId)
-      || jobs.find((job) => job.id === activeJobId)
-      || null;
-    if (!candidate) return null;
-    // BLOCK-127：会话归属 job 必须匹配当前会话；无会话 job（HTTP/API 直跑）
-    // 按项目结果查看放行（打开链不切会话，不存在混入）。
-    return candidate.conversationId ? (candidate.conversationId === activeConvId ? candidate : null) : candidate;
-  }, [activeConvId, activeJobId, conversationJobs, jobs]);
-  useEffect(() => {
-    if (!activeJob || activeJob.status !== 'done') {
-      setActiveJobHarnessIndex(null);
-      return;
-    }
-    let cancelled = false;
-    fetchHarnessIndex({ scope: 'artifact', jobId: activeJob.id, maxFiles: 80 })
-      .then((response) => {
-        if (!cancelled) setActiveJobHarnessIndex(response.index || null);
-      })
-      .catch(() => {
-        if (!cancelled) setActiveJobHarnessIndex(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [activeJob?.id, activeJob?.status]);
-  const jobStats = useMemo(() => {
-    let running = 0;
-    let failed = 0;
-    let done = 0;
-    let pending = 0;
-    conversationJobs.forEach((job) => {
-      if (job.status === 'running') running += 1;
-      else if (job.status === 'failed') failed += 1;
-      else if (job.status === 'done') done += 1;
-      else pending += 1;
-    });
-    return { running, failed, done, pending };
-  }, [conversationJobs]);
-  const liveJobsPreview = useMemo(
-    () =>
-      conversationJobs
-        .filter((job) => job.status === 'running' || job.status === 'pending')
-        .slice(0, 3),
-    [conversationJobs]
-  );
-  const showPinnedSummary = workspaceMode === 'chat' || workspaceMode === 'scheduled';
-  // UI-360 曾按 plugins/settings 模式隐藏右栏；UI-364/365 两个模式均已独立
-  // 页化退役，工作区模式全部有右栏消费 → 右栏只由路由（UI-359）与用户偏好
-  // （rightOpen）决定。
-  const rightRailVisible = rightOpen;
-  const summaryOpenWidth = sessionFrameWidth === 0
-    ? 300
-    : summaryVisibility === 'expanded'
-      ? Math.min(312, Math.max(292, Math.round(sessionFrameWidth * 0.26)))
-      : Math.min(292, Math.max(276, Math.round(sessionFrameWidth * 0.32)));
-  const summaryCardOpen = summaryVisibility !== 'hidden' && summaryOpen;
-  // UI-351 加映② — 摘要卡处于悬浮态（中栏过窄 + 卡片打开）
-  const summaryFloatActive = summaryCardOpen && summaryVisibility === 'float';
-  const { workflow: activeWorkflow } = useHarnessWorkflowStatus(
-    activeJob?.id,
-    !!activeJob && summaryCardOpen,
-    workflowRefreshKey,
-  );
-  useSetCopilotContext(
-    project
-      ? {
-          page: 'desktop-project',
-          pageTitle: project.name,
-          projectId,
-          projectName: project.name,
-          projectModality: project.modality,
-          projectDatasets: datasets.map((d) => ({
-            id: d.id,
-            name: d.name,
-            type: d.nCells != null ? 'expression' : undefined,
-            rows: d.nCells,
-          })),
-          projectJobs: jobs.map((j) => ({
-            id: j.id,
-            toolId: j.tool_id,
-            status: j.status,
-            name: j.name,
-            createdAt: j.created_at,
-          })),
-          projectHarnessSummary: toCopilotHarnessSummary(copilotHarnessIndex),
-          activeJobHarnessSummary: toCopilotHarnessSummary(activeJobHarnessIndex),
-          activeJobId: activeJobId ?? undefined,
-        }
-      : {}
-  );
-  // BLOCK-92 Wave B-1 — Result Studio 上下文重投影两个 effect 已随
-  // useResultStudioEditContext 外迁（activeJobId 重置 + fetchResultStudioContext）。
-  useEffect(() => {
-    if (loading) return;
-    if (activeJobId || conversationJobs.length === 0) return;
-    const firstJob = conversationJobs[0];
-    if (!firstJob) return;
-    bindActiveJob(firstJob.id);
-  }, [activeJobId, bindActiveJob, conversationJobs, loading]);
-  const normalizeToolStatus = useCallback((status: unknown): ToolJob['status'] => {
-    if (status === 'completed' || status === 'done') return 'done';
-    if (status === 'failed') return 'failed';
-    if (status === 'running') return 'running';
-    return 'pending';
-  }, []);
-  // BLOCK-334 — 打开结果不再有 preserveWorkspaceMode / workspaceMode 选项：结果永远
-  // 落右栏「结果」tab，中央保持会话；跨项目 navigate 只带 `?job=`。
-  const handleOpenResult = useCallback(async (
-    jobId: string,
-    targetProjectId?: string | null,
-  ): Promise<boolean> => {
-    const openRequestId = ++openResultRequestSequenceRef.current;
-    const currentProjectId = projectId || null;
-    const resolvedTargetProjectId = targetProjectId ?? currentProjectId;
-    if (resolvedTargetProjectId && currentProjectId && resolvedTargetProjectId !== currentProjectId) {
-      void navigate(`/project/${resolvedTargetProjectId}?job=${encodeURIComponent(jobId)}`);
-      return true;
-    }
-    let nextJob = conversationJobs.find((job) => job.id === jobId)
-      || jobs.find((job) => job.id === jobId)
-      || null;
-    let nextProjectId = resolvedTargetProjectId;
-    if (!nextJob) {
-      // BLOCK-185（冷启动深链 Race B）：冷启动窗口先于后端就绪，单发 status 查询
-      // 抛错曾致静默归零（nextJob 仍 null → 落 chat 模式）。改用退避重试原语：抛错
-      // （网络/后端未就绪）续跑，取回但 ok=false（job 真不存在/无权）即刻停不误重试，
-      // 请求序号被后续取代则中止。姿势复用 welcome.tsx:100-132（UI-373 同族复发类）。
-      const outcome = await retryOnThrow<ToolJob>(async () => {
-        const token = getToken();
-        const resp = await fetch(getApiPrefix() + '/tools/status/' + encodeURIComponent(jobId), {
-          headers: token ? { Authorization: 'Bearer ' + token } : {},
-        });
-        const data = (await resp.json()) as { ok?: unknown; id?: string; toolId?: string; status?: unknown; createdAt?: string | number; completedAt?: string | number; error?: string; projectId?: string; conversationId?: string | null };
-        if (!(data && data.ok)) return { status: 'not-found' };
-        return {
-          status: 'resolved',
-          value: {
-            id: String(data.id || jobId),
-            tool_id: String(data.toolId || ''),
-            status: normalizeToolStatus(data.status),
-            created_at: Number(data.createdAt || Date.now()),
-            completed_at: data.completedAt ? Number(data.completedAt) : undefined,
-            error: data.error ? String(data.error) : undefined,
-            name: data.toolId ? `${data.toolId} via agent` : undefined,
-            project_id: data.projectId ? String(data.projectId) : (resolvedTargetProjectId || null),
-            conversationId: data.conversationId == null ? null : String(data.conversationId),
-          },
-        };
-      }, {
-        delaysMs: [0, 1000, 2000, 4000],
-        shouldContinue: () => canCommitJobOpen(openRequestId, openResultRequestSequenceRef.current),
-      });
-      if (!canCommitJobOpen(openRequestId, openResultRequestSequenceRef.current)) return false;
-      if (outcome.status === 'resolved') {
-        nextJob = outcome.value;
-        nextProjectId = nextJob.project_id || nextProjectId;
-        if (nextProjectId && currentProjectId && nextProjectId !== currentProjectId) {
-          void navigate(`/project/${nextProjectId}?job=${encodeURIComponent(nextJob.id)}`);
-          return true;
-        }
-        setJobs((prev) => (prev.some((j) => j.id === nextJob!.id) ? prev : [nextJob!, ...prev]));
-      }
-    }
-    if (!nextJob) {
-      bindActiveJob(null);
-      setWorkspaceNotice('找不到这个结果，或当前项目无权访问它。');
-      return false;
-    }
-    // BLOCK-127（BIO-3）：无会话归属的 job（HTTP/API/联邦直跑）按「项目结果」放行
-    // 查看——不切会话、不混入对话，仅绑定结果视图；有会话归属的才切会话。
-    if (nextJob.conversationId && nextJob.conversationId !== activeConvId) {
-      setActiveConvId(nextJob.conversationId);
-    }
-    openResultInRail(nextJob.id);
-    return true;
-  }, [activeConvId, bindActiveJob, conversationJobs, jobs, navigate, normalizeToolStatus, openResultInRail, projectId]);
-  // BLOCK-92 Wave B-1 — 结果/文件打开事件 effects 簇外迁
-  // （./project-workspace/useWorkspaceOpenEffects.ts：URL 请求参数自动打开、
-  // projectOpenResult/projectOpenArtifact/独立窗 relay/projectOpenWorkspaceFile）。
-  useWorkspaceOpenEffects({
-    projectId,
-    project,
-    workspacePath,
-    loading,
-    workspaceMode,
-    requestedJobId,
-    requestedArtifactName,
-    requestedFilePath,
-    searchParams,
-    activeJobId,
-    jobs,
-    activeWorkspaceFilePath: activeWorkspaceFile?.path,
-    openResultRequestSequenceRef,
-    autoOpenedJobRef,
-    appliedRequestedArtifactKeyRef,
-    pendingArtifactNameRef,
-    pendingArtifactJobIdRef,
-    setPendingArtifactName,
-    handleOpenResult,
-    handleOpenWorkspaceFile,
-    openRightPanel,
-    navigate,
-    setPendingRequest,
-  });
-  /** Dispatch a copilot-ask event so the embedded SimpleChat picks it up */
-  const handleAskAgent = useCallback((prompt: string, options?: { analysisMode?: boolean; compose?: boolean }) => {
-    if (!options?.compose && activeConvId && isConversationRunning(activeConvId)) {
-      setWorkspaceNotice('当前 Agent 仍在处理上一个请求；完成或停止后再开始新分析。');
-      return false;
-    }
-    setWorkspaceNotice('');
-    dispatchPetriEvent(petriEvents.copilotAsk, { prompt, analysisMode: options?.analysisMode, compose: options?.compose });
-    return true;
-  }, [activeConvId]);
-  // BLOCK-80 — 欢迎页首问接力：欢迎页创建会话后经 sessionStorage 交接
-  // {conversationId, prompt}；本工作区会话种子完成（activeConvId 就位）即
-  // 派发 copilotAsk 启动首个任务，然后清除交接（一次性）。
-  useEffect(() => {
-    if (!activeConvId) return;
-    try {
-      const raw = sessionStorage.getItem('petri.welcomeLaunch');
-      if (!raw) return;
-      const launch = JSON.parse(raw) as { conversationId?: string; prompt?: string };
-      if (launch.conversationId !== activeConvId || !launch.prompt) return;
-      sessionStorage.removeItem('petri.welcomeLaunch');
-      if (isConversationRunning(activeConvId)) return;
-      dispatchPetriEvent(petriEvents.copilotAsk, { prompt: String(launch.prompt) });
-    } catch {
-      /* 交接损坏即忽略——用户可在工作区手动发送 */
-    }
-  }, [activeConvId]);
-  const openScheduledResults = useCallback(() => {
-    const currentJob = conversationJobs.find((job) => job.id === activeJobId);
-    const nextJobId = currentJob?.id || conversationJobs[0]?.id || null;
-    if (nextJobId) {
-      openResultInRail(nextJobId);
-      return;
-    }
-    setRightOpen(true);
-    openRightPanel('jobs');
-  }, [activeJobId, conversationJobs, openResultInRail, openRightPanel, setRightOpen]);
-  // backendStatus.rRuntime 可为 null（状态查询失败 = 未知）。用 `=== false`
-  // 严格判定"确认缺失"，避免偶发 IPC 异常时误弹缺失横幅。
-  // BLOCK-86 P2 — 领域感知：只有已装领域包声明运行时才提示（无包不提运行时），
-  // 文案挂包名。
-  //
   // hooks 顺序纪律（P6 渲染层实机抓真）：本块曾排在下方 `if (loading)` /
   // `if (!project)` 早退之后——首渲染（项目加载中）早退只调到前面的 hook，
   // 项目加载完成后的下一渲染才第一次走到这里 → React 抛
@@ -787,39 +441,20 @@ export function ProjectWorkspace(): React.ReactElement {
   // （BLOCK-89 P3 曾独立重发现同一回归并同法上移，分叉收编两修合一。）
   // BLOCK-92 Wave B-1 — 横幅状态簇外迁（./project-workspace/useRuntimeDemandBanner.ts，
   // 调用点保持先于一切组件级早退的纪律）。
+  // backendStatus.rRuntime 可为 null（状态查询失败 = 未知）。用 `=== false`
+  // 严格判定"确认缺失"，避免偶发 IPC 异常时误弹缺失横幅。
+  // BLOCK-86 P2 — 领域感知：只有已装领域包声明运行时才提示（无包不提运行时），
+  // 文案挂包名。
   const { showRuntimeBanner, runtimeBannerMessage } = useRuntimeDemandBanner(backendStatus);
   if (loading) {
-    return (
-      <div className={styles.earlyReturnWrap}>
-        <TitleBar />
-        <div className={styles.loadingWrap}>
-          <p>加载项目中…</p>
-        </div>
-      </div>
-    );
+    return <WorkspaceLoadingState />;
   }
   // 只有"尚未加载到项目"时错误才全屏；已加载项目的轮询瞬时错误走顶部横幅，不卸载整页
   if (error && !project) {
-    return (
-      <div className={styles.earlyReturnWrap}>
-        <TitleBar />
-        <div className={styles.errorWrap}>
-          <p>{error}</p>
-          <Link to="/" className={styles.backLink}>← 返回工作台</Link>
-        </div>
-      </div>
-    );
+    return <WorkspaceFatalErrorState message={error} />;
   }
   if (!project) {
-    return (
-      <div className={styles.earlyReturnWrap}>
-        <TitleBar />
-        <div className={styles.errorWrap}>
-          <p>项目不存在</p>
-          <Link to="/" className={styles.backLink}>← 返回工作台</Link>
-        </div>
-      </div>
-    );
+    return <WorkspaceFatalErrorState message="项目不存在" />;
   }
   // CenterPanel ctx — bundles every piece of state/handler the middle column
   // needs to render its 8 workspaceMode layouts. ProjectWorkspace remains the
@@ -908,34 +543,14 @@ export function ProjectWorkspace(): React.ReactElement {
           P2：浮层列打开时 fixed 条 grid span 与 aside 实际宽对齐 → 栏宽经 props
           同树直传（同一次 commit），不再走 updateTitleBar context 跨树推送。 */}
       {compactLayout && <TitleBar leftPanelWidth={leftWidth} rightPanelWidth={effectiveRightWidth} />}
-      {showRuntimeBanner && (
-        <div
-          className={`${styles.runtimeMissingBanner} ${compactLayout ? '' : styles.runtimeMissingBannerOverlay}`}
-          role="alert"
-        >
-          <span className={styles.runtimeMissingBannerText}>
-            <Icon name="cpu" size={15} />
-            <span>{runtimeBannerMessage}</span>
-          </span>
-          <button
-            type="button"
-            className={styles.runtimeMissingBannerBtn}
-            onClick={handleShowPlugins}
-          >
-            去插件商店安装
-          </button>
-        </div>
-      )}
-      {workspaceNotice && (
-        <div className={styles.workspaceNotice} role="status" aria-live="polite">
-          {workspaceNotice}
-        </div>
-      )}
-      {error && (
-        <div className={styles.workspaceNotice} role="alert" aria-live="assertive">
-          数据刷新暂时失败：{error}（将在下一轮自动重试）
-        </div>
-      )}
+      <WorkspaceBanners
+        showRuntimeBanner={showRuntimeBanner}
+        runtimeBannerMessage={runtimeBannerMessage}
+        compactLayout={compactLayout}
+        onShowPlugins={handleShowPlugins}
+        workspaceNotice={workspaceNotice}
+        error={error}
+      />
       <div className={styles.workspaceBody}>
         {/* UI-351 加映② — 摘要卡悬浮时不再叠加 compact 侧栏遮罩：灰底托着悬浮卡
             视觉突兀（用户裁决「背景应该取消」）。悬浮卡自身可点、顶栏 toggle 可收起。 */}
@@ -959,89 +574,22 @@ export function ProjectWorkspace(): React.ReactElement {
           workspaceMode={workspaceMode}
           onResize={startColumnResize('right', { max: sidebarResizeMax(window.innerWidth, leftOpen ? leftWidth : 0) })}
         />
-        {/* UI-451 加映 v3 (P2-8) — 整窗关闭脏守卫确认弹层（beforeunload 拦下后出现） */}
-        {pendingAppClose && (
-          <div
-            className={styles.fileTreeDialogBackdrop} data-petri-layer="modal"
-            data-testid="file-app-close-dialog"
-            onMouseDown={(event) => {
-              if (event.target === event.currentTarget) setPendingAppClose(false);
-            }}
-          >
-            <div className={styles.fileTreeDialog}>
-              <p className={styles.fileTreeDialogTitle}>关闭窗口？</p>
-              <div className={styles.fileTreeDeleteList}>
-                <p className={styles.fileTreeDialogHint}>
-                  {workspaceFileDirtyCount() > 1
-                    ? `${workspaceFileDirtyCount()} 个文件标签页有未保存的修改，关闭窗口将丢弃这些修改（自动保存已落盘的内容不受影响）。`
-                    : '当前文件标签页有未保存的修改，关闭窗口将丢弃修改（自动保存已落盘的内容不受影响）。'}
-                </p>
-              </div>
-              <div className={styles.fileTreeDialogActions}>
-                <button
-                  type="button"
-                  className={styles.fileTreeDialogButton}
-                  onClick={() => setPendingAppClose(false)}
-                >
-                  取消
-                </button>
-                <button
-                  type="button"
-                  className={`${styles.fileTreeDialogButton} ${styles.fileTreeDialogButtonDanger}`}
-                  data-testid="file-app-close-confirm"
-                  onClick={() => {
-                    setPendingAppClose(false);
-                    appCloseBypassRef.current = true;
-                    window.close();
-                  }}
-                >
-                  放弃修改并关闭
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-        {/* UI-451 加映 v2 (P1-2) — 关右栏「文件」tab 的脏确认弹层（复用 fileTreeDialog 样式族） */}
-        {pendingFilesPanelClose !== null && (
-          <div
-            className={styles.fileTreeDialogBackdrop} data-petri-layer="modal"
-            data-testid="file-panel-close-dialog"
-            onMouseDown={(event) => {
-              if (event.target === event.currentTarget) setPendingFilesPanelClose(null);
-            }}
-          >
-            <div className={styles.fileTreeDialog}>
-              <p className={styles.fileTreeDialogTitle}>关闭「文件」页？</p>
-              <div className={styles.fileTreeDeleteList}>
-                <p className={styles.fileTreeDialogHint}>
-                  {pendingFilesPanelClose > 1
-                    ? `${pendingFilesPanelClose} 个标签页有未保存的修改，关闭「文件」页将丢弃这些修改（自动保存已落盘的内容不受影响）。`
-                    : '当前标签页有未保存的修改，关闭「文件」页将丢弃修改（自动保存已落盘的内容不受影响）。'}
-                </p>
-              </div>
-              <div className={styles.fileTreeDialogActions}>
-                <button
-                  type="button"
-                  className={styles.fileTreeDialogButton}
-                  onClick={() => setPendingFilesPanelClose(null)}
-                >
-                  取消
-                </button>
-                <button
-                  type="button"
-                  className={`${styles.fileTreeDialogButton} ${styles.fileTreeDialogButtonDanger}`}
-                  data-testid="file-panel-close-confirm"
-                  onClick={() => {
-                    setPendingFilesPanelClose(null);
-                    closeRightPanelTabRaw('files');
-                  }}
-                >
-                  放弃修改并关闭
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
+        <WorkspaceCloseDialogs
+          pendingAppClose={pendingAppClose}
+          pendingFilesPanelClose={pendingFilesPanelClose}
+          workspaceFileDirtyCount={workspaceFileDirtyCount}
+          onDismissAppClose={() => setPendingAppClose(false)}
+          onConfirmAppClose={() => {
+            setPendingAppClose(false);
+            appCloseBypassRef.current = true;
+            window.close();
+          }}
+          onDismissFilesPanelClose={() => setPendingFilesPanelClose(null)}
+          onConfirmFilesPanelClose={() => {
+            setPendingFilesPanelClose(null);
+            closeRightPanelTabRaw('files');
+          }}
+        />
         <BottomTerminal
           open={bottomTerminalOpen}
           height={bottomTerminalHeight}

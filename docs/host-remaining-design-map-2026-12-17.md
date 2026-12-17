@@ -152,6 +152,8 @@ server.js（薄 bootstrap：先占端口，失败 exit 77 零 DB 副作用）
 > 2026-12-17 进展：候选 A 首 slices 已由 `HOST-REMAINING-REFACTOR-2026-12-17` 落地（`server-main.js` 469→319 行，抽 `host/server/boot/{exit-lifecycle,startup-recovery,event-loop-monitor}.js`）；B/C/D/E/F 仍为候选、未开工。
 
 > 2026-12-17 后续：`HOST-REFACTOR-BF-2026-12-17` 已完成候选 B–F（registry/plugin-loader 去单体、46 薄 shim 退场/24 binder 归类宿主 adapter、helpers 重复收编+门禁、preload 单一来源生成、ToolActivityList/project-workspace 拆分）；本表保留为评估记录。
+>
+> 2026-12-17 F2：`HOST-REFACTOR-F2-2026-12-17` 继续拆分 `project-workspace.tsx`（1071→619 行，8 hook + 3 展示组件，行为零变化；降至 700 预算内并移除尺寸例外）。
 
 ### 7.3 与三仓的分工提醒
 

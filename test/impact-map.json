@@ -9610,6 +9610,45 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "host-refactor-f2",
+      "note": "HOST-REFACTOR-F2-2026-12-17：project-workspace 页面壳继续拆 JSX/副作用簇（8 hook + 3 展示组件，行为零变化）。",
+      "patterns": [
+        "docs/host-refactor-f2-plan-2026-12-17.md",
+        "acceptance/host-refactor-f2-2026-12-17/**",
+        "frontend/src/pages/project-workspace.tsx",
+        "frontend/src/pages/project-workspace/useWorkspaceProjectData.ts",
+        "frontend/src/pages/project-workspace/useWorkspaceHarnessIndex.ts",
+        "frontend/src/pages/project-workspace/useWorkspaceSurfaceEvents.ts",
+        "frontend/src/pages/project-workspace/useWorkspaceConversationSeed.ts",
+        "frontend/src/pages/project-workspace/useWorkspaceUrlActions.ts",
+        "frontend/src/pages/project-workspace/useWorkspaceOpenResult.ts",
+        "frontend/src/pages/project-workspace/useWorkspaceJobSelection.ts",
+        "frontend/src/pages/project-workspace/useWorkspaceCopilotContext.ts",
+        "frontend/src/pages/project-workspace/WorkspaceEarlyStates.tsx",
+        "frontend/src/pages/project-workspace/WorkspaceBanners.tsx",
+        "frontend/src/pages/project-workspace/WorkspaceCloseDialogs.tsx"
+      ],
+      "tests": [
+        "frontend/src/pages/project-workspace.hook-order.test.ts",
+        "frontend/src/pages/project-workspace/useWorkspaceProjectData.test.tsx",
+        "frontend/src/pages/project-workspace/useWorkspaceHarnessIndex.test.tsx",
+        "frontend/src/pages/project-workspace/useWorkspaceSurfaceEvents.test.tsx",
+        "frontend/src/pages/project-workspace/useWorkspaceConversationSeed.test.tsx",
+        "frontend/src/pages/project-workspace/useWorkspaceUrlActions.test.tsx",
+        "frontend/src/pages/project-workspace/useWorkspaceOpenResult.test.tsx",
+        "frontend/src/pages/project-workspace/useWorkspaceJobSelection.test.tsx",
+        "frontend/src/pages/project-workspace/useWorkspaceCopilotContext.test.tsx",
+        "frontend/src/pages/project-workspace/WorkspaceEarlyStates.test.tsx",
+        "frontend/src/pages/project-workspace/WorkspaceBanners.test.tsx",
+        "frontend/src/pages/project-workspace/WorkspaceCloseDialogs.test.tsx"
+      ],
+      "commands": [
+        "docs-check",
+        "ui-audit"
+      ],
+      "classifiesScripts": true
     }
   ]
 }
