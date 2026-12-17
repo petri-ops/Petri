@@ -10,11 +10,30 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 255,
+    "documentCount": 256,
     "lastUpdated": "2026-12-17",
-    "managedMarkdown": 230
+    "managedMarkdown": 231
   },
   "documents": [
+    {
+      "id": "HOST-REFACTOR-BF-2026-12-17",
+      "path": "docs/host-refactor-bf-plan-2026-12-17.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "host-refactor-bf",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "B-F-IN-PROGRESS",
+      "tags": [
+        "host",
+        "refactor",
+        "work-package"
+      ],
+      "registeredAt": "2026-12-17",
+      "lastVerifiedAt": "2026-12-17",
+      "notes": "主仓未抽层重构 B–F（active）：B 去单体（registry/plugin-loader）、C 薄 shim 退场、D helpers 去重、E IPC 生成、F 前端工作台拆分；行为零变化。"
+    },
     {
       "id": "HOST-REMAINING-REFACTOR-2026-12-17",
       "path": "docs/host-remaining-refactor-plan-2026-12-17.md",

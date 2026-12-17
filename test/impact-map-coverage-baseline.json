@@ -8,8 +8,6 @@
     "test/approval-persistence.test.mjs",
     "test/ark-visible-provider.test.mjs",
     "test/block126-job-live-log.test.mjs",
-    "test/block133-r-deparse.test.mjs",
-    "test/block146-agent-domain-validation.test.mjs",
     "test/block199-config-drift.test.mjs",
     "test/block322-p3-03-v2b-features.test.mjs",
     "test/block454-p2-deepseek-search.test.mjs",

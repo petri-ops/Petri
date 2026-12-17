@@ -9564,6 +9564,35 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "host-refactor-bf",
+      "note": "HOST-REFACTOR-BF-2026-12-17：主仓未抽层重构 B–F（registry/plugin-loader 去单体、薄 shim 退场、helpers 去重、IPC 生成、前端工作台拆分）。",
+      "patterns": [
+        "docs/host-refactor-bf-plan-2026-12-17.md",
+        "host/server/mcp/registry/**",
+        "host/server/plugin-loader/**",
+        "acceptance/host-refactor-bf-2026-12-17/**"
+      ],
+      "tests": [
+        "test/plugin-loader-refresh.test.mjs",
+        "test/mcp-plugin-autoload.test.mjs",
+        "test/mcp-tool-registry.test.mjs",
+        "test/plugin-sdk.test.mjs",
+        "test/agent-tool-result.test.mjs",
+        "test/block133-r-deparse.test.mjs",
+        "test/block146-agent-domain-validation.test.mjs",
+        "test/capability-bundles.test.mjs",
+        "test/agent-approval.test.mjs",
+        "test/loop-orchestrator-subdomains.test.mjs",
+        "test/post-s7-h9-knip-dynamic-entry.test.mjs",
+        "test/block109-p2-tool-metadata.test.mjs",
+        "test/block138-f1-chain-pending-registration.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }
