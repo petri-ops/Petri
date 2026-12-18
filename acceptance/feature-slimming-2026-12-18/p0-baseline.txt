@@ -1,0 +1,8 @@
+date=2026-12-18T00:53:37Z
+HEAD=de18431e5f939209dc150665067eefa7d968e3c0
+--- status ---
+?? acceptance/feature-slimming-2026-12-18/
+?? scripts/feature-surface-inventory.mjs
+--- docs:check ---
+[docs:check] PASS (268 registered documents)
+[audit-ledger] 77KB > 50KB 保留阈——npm run audit:compact 幂等自稳（closeout 首步已自动执行）。

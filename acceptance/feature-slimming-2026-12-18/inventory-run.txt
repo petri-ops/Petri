@@ -1,0 +1,2 @@
+[feature-surface-inventory] /Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/feature-slimming-2026-12-18/inventory.json
+  REST 374 / knip 250 / routes 17 / deadCandidates 0

@@ -9920,6 +9920,23 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "feature-slimming-s0",
+      "note": "FEATURE-SLIMMING-S0-2026-12-18：功能面证据化盘点（REST/knip/UI/工具/规模只读盘点）。",
+      "patterns": [
+        "docs/feature-slimming-s0-plan-2026-12-18.md",
+        "acceptance/feature-slimming-2026-12-18/**",
+        "scripts/feature-surface-inventory.mjs",
+        "test/feature-surface-inventory.test.mjs"
+      ],
+      "tests": [
+        "test/feature-surface-inventory.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

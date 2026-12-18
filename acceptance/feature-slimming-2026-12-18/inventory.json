@@ -1,0 +1,167 @@
+{
+  "generatedAt": "2026-12-18T00:55:40.854Z",
+  "sourceCommit": "a996fbf4c",
+  "readOnly": true,
+  "note": "静态引用 ≠ 真实使用；分类仅用于圈定复核范围，不构成删除授权。已裁决冻结项不重开。",
+  "rest": {
+    "total": 374,
+    "classes": {
+      "no-static-reference": 292,
+      "frontend-referenced": 81,
+      "intentional-chain-candidate": 1
+    },
+    "intentionalChainCandidates": [
+      "POST /api/ai/agent/task/:taskId/resume"
+    ],
+    "noStaticReferenceSample": [
+      "GET /api/ai/admin/users-overview",
+      "GET /api/ai/admin/audit",
+      "POST /api/ai/admin/pause-user",
+      "GET /api/ai/admin/global-pause",
+      "POST /api/ai/admin/global-pause",
+      "GET /api/ai/admin/usage-stats",
+      "GET /api/ai/admin/memory-stats",
+      "GET /api/ai/agent/background-processes",
+      "GET /api/ai/agent/background-processes/:processId/log",
+      "POST /api/ai/agent/probe-model-capability",
+      "POST /api/ai/agent/task/:taskId/cancel",
+      "GET /api/ai/agent/cost-cap",
+      "PUT /api/ai/agent/cost-cap",
+      "GET /api/ai/decisions/summary",
+      "GET /api/ai/decisions/recent"
+    ]
+  },
+  "knip": {
+    "total": 250,
+    "classes": {
+      "dynamic-or-evidence": 82,
+      "static-visible": 151,
+      "retained-file": 17
+    },
+    "deadCandidatesSample": []
+  },
+  "ui": {
+    "routes": [
+      "/",
+      "/projects",
+      "/extensions",
+      "/skills",
+      "/plugins",
+      "/settings",
+      "/knowledge",
+      "/overview",
+      "/review",
+      "/project/:projectId/results",
+      "/project/:projectId/*",
+      "*",
+      "/window/terminal/:sessionId",
+      "/window/command-center",
+      "/window/side-chat",
+      "/window/rail",
+      "*"
+    ],
+    "routeRefs": [
+      {
+        "route": "/",
+        "navRefs": 4764
+      },
+      {
+        "route": "/projects",
+        "navRefs": 1
+      },
+      {
+        "route": "/extensions",
+        "navRefs": 2
+      },
+      {
+        "route": "/skills",
+        "navRefs": 0
+      },
+      {
+        "route": "/plugins",
+        "navRefs": 0
+      },
+      {
+        "route": "/settings",
+        "navRefs": 12
+      },
+      {
+        "route": "/knowledge",
+        "navRefs": 2
+      },
+      {
+        "route": "/overview",
+        "navRefs": 3
+      },
+      {
+        "route": "/review",
+        "navRefs": 3
+      },
+      {
+        "route": "/project/:projectId/results",
+        "navRefs": 0
+      },
+      {
+        "route": "/project/:projectId/*",
+        "navRefs": 0
+      },
+      {
+        "route": "*",
+        "navRefs": 0
+      },
+      {
+        "route": "/window/terminal/:sessionId",
+        "navRefs": 0
+      },
+      {
+        "route": "/window/command-center",
+        "navRefs": 0
+      },
+      {
+        "route": "/window/side-chat",
+        "navRefs": 0
+      },
+      {
+        "route": "/window/rail",
+        "navRefs": 0
+      },
+      {
+        "route": "*",
+        "navRefs": 0
+      }
+    ]
+  },
+  "tools": {
+    "total": 124,
+    "goldenCore": 53,
+    "domainPack": 69,
+    "compatLegacy": 2,
+    "deletionCandidates": [
+      "generate_methods",
+      "verify_state"
+    ]
+  },
+  "scale": {
+    "settingsSections": 17,
+    "skills": 14,
+    "packs": 4,
+    "docs": 269,
+    "docStatuses": {
+      "completed": 171,
+      "reference": 55,
+      "archived": 28,
+      "active": 15
+    },
+    "scripts": 248,
+    "codeFiles": 2680
+  },
+  "frozen": [
+    "tools-2-deletion-candidates",
+    "on-demand-tool-loading",
+    "mainpath-4-entries",
+    "wip-18-list",
+    "rs-legacy-tools",
+    "g1-external-items",
+    "g2-stage-items"
+  ]
+}

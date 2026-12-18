@@ -10,11 +10,32 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 268,
+    "documentCount": 269,
     "lastUpdated": "2026-12-18",
-    "managedMarkdown": 240
+    "managedMarkdown": 241
   },
   "documents": [
+    {
+      "id": "FEATURE-SLIMMING-S0-2026-12-18",
+      "path": "docs/feature-slimming-s0-plan-2026-12-18.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "feature-slimming-s0",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "COMPLETED",
+      "tags": [
+        "governance",
+        "feature-surface",
+        "inventory",
+        "read-only",
+        "work-package"
+      ],
+      "registeredAt": "2026-12-18",
+      "notes": "功能面证据化盘点 S0（active · 用户发令「开整还是再复核一次」→ 选择开整 S0）：只读脚本 scripts/feature-surface-inventory.mjs 产出 acceptance/feature-slimming-2026-12-18/inventory.json（REST 静态引用分类 / knip 250 键两维分类 / UI 路由达性 / 工具分层 / 规模）；HK-01 + impact-map + docs:check + closeout；不删任何文件、不重开已裁决冻结项。 收口：REST 374（81/292/1）、knip 250（82/151/17/0 真死）、UI 17 路由、工具 124/53/69/2；S2 无候选、S1 收敛 interpret 410 桩、S4 不启动；契约测试 5/5、docs:check 269、closeout 全绿；零删除零产品代码；证据 acceptance/feature-slimming-2026-12-18/。",
+      "lastVerifiedAt": "2026-12-18"
+    },
     {
       "id": "FEATURE-SURFACE-SLIMMING-AUDIT-2026-12-18",
       "path": "docs/feature-surface-slimming-audit-2026-12-18.md",
