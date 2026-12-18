@@ -5967,6 +5967,8 @@
         "test/block404-*.test.mjs",
         "test/lint-warnings-baseline.json",
         "docs/post-k7-readings-single-source.json",
+        "docs/DOC-REGISTRY.json",
+        "test/impact-map.json",
         "scripts/post-k7-readings-generate.mjs"
       ],
       "tests": [

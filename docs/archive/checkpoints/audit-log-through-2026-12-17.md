@@ -50,3 +50,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-18T01:03:52.144Z -->
 最后更新：2026-12-17（🔵 **UI-767-PACKAGED-ACCEPTANCE-2026-12-17 启动（active · 串行槽位）**：用户发令「开干 整完」——E5 copilot-ui 共享包迁出后打包态实机观感验收：打包态离屏实例（`PETRI_TEST_INSTANCE=1` + 隔离 dataDir/userData + CDP 9225）真实会话数据驱动 `CopilotMarkdown`/文件引用/ActionCard 挂载面 + 逐条偏好判据 + 截图 → UI-767 翻 verified + `ui:audit:triage` → closeout 收口；不代签/零新依赖。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-18T01:21:05.760Z -->
+最后更新：2026-12-17（🔵 **BLUEPRINT-CLEANUP-2026-12-17 启动（active · 串行槽位）**：用户发令「对列出的所有事项进行全方位规划，并按波次分阶段推进……所有列出的内容都需要完成修改」——按上轮只读核对结论分波落地：W0 登记 → W1 翻正 5 份已完成蓝图状态 → W2 归档 3 份过时蓝图 → W3 修订保留类蓝图口径（G0-LF §28 / remaining-work-plan / host-remaining-design-map 13→19）→ W4 task 清账 + 契约测试 + closeout；纯文档零产品代码、不改历史正文结论、不代签观感。G0 永久 maintained · G1 进行中（六序按令推进）。）

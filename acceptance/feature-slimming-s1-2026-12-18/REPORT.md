@@ -27,4 +27,11 @@
 - impact-map 规则 `feature-slimming-s1` 登记；`test:changed` / `docs:check` / `ui:audit:check` / `closeout` 结果见 targeted-tests.txt / closeout-summary.txt。
 - 收口回写 plan / registry / README / AUDIT-LOG → completed；按 SHA 核对 origin/main 后 commit/push。
 
+## 5. 收口对账补正（2026-12-18）
+
+- 隐藏红灯修复：S1 新增 impact-map 规则与文档后未重生成 `docs/post-k7-readings-single-source.json`，`test/block404-l0-criteria-gates.test.mjs` L0-8 红（`test:changed` 未路由）→ 重生成后 488 规则 / 270 文档 / 496 node 测试，契约测试 15/15 绿。
+- canonical handoff / roadmap 已补回写 S1 收口/启动行。
+- 审计 §3 S1 行「加命名注记」未纳入本包（owner 发令仅 410 桩与注册点）→ 记遗留候选，留待 S3 注记波或另裁。
+- impact-map `block404-l0-criteria-gates` 规则补 `docs/DOC-REGISTRY.json` + `test/impact-map.json` patterns 防再漏路由。
+
 G0 永久 maintained · G1 进行中（六序按令推进）。

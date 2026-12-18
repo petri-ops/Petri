@@ -41,4 +41,13 @@
 - HK-01 6/6（红 4/2 → 绿 6/6）；`test:changed` 全绿（node + 前端 33/33）、docs:check 270、docs:reconcile 0 候选、ui:audit:check PASS、closeout 35/35 全绿（报告级既有红 quality:perf/ear 如实登记）。
 - 零新依赖、零外部动作；按 SHA 核对 origin/main 后 commit/push。
 
+## 6. 收口对账补正（2026-12-18）
+
+- 对账发现并修复 4 处收口漏项（均为账/门禁，零产品代码）：
+  1. 隐藏红灯：S1 新增 impact-map 规则（487→488）与文档（269→270）后未重生成 `docs/post-k7-readings-single-source.json`，`test/block404-l0-criteria-gates.test.mjs` L0-8「rules 数与活源一致」红（S1 `test:changed` 未路由到该测试）→ 重生成单源（rules 488 / docs 270/242 / nodeTests 496）后 15/15 绿。
+  2. canonical 回写补漏：`docs/project-workspace-handoff.md` 与 `docs/next-steps-roadmap.md` 顶部补回写 S1 收口/启动行（S0 已做、S1 漏做）。
+  3. 计划口径注记：审计 §3 S1 行「加命名注记」（指 §2 A.2 compareVersions 命名错位）未纳入本包（owner 发令仅 410 桩与注册点、S0 收敛为唯一删除项）→ 记遗留候选，留待 S3 注记波或另裁，不静默漏项。
+  4. 机械门禁补路由：impact-map 规则 `block404-l0-criteria-gates` 的 patterns 补 `docs/DOC-REGISTRY.json` 与 `test/impact-map.json`，后续改计数活源必触发 L0-8 契约测试（G6 防再漏）。
+- 复跑：block404 15/15、`test:changed` 全绿、`docs:check` 270、`closeout` 全绿；证据 `acceptance/feature-slimming-s1-2026-12-18/reconcile.txt`。
+
 G0 永久 maintained · G1 进行中（六序按令推进）。
