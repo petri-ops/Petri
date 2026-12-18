@@ -7,7 +7,7 @@
  *                                    → 200 { ok, rating } | 400 { ok:false, error }
  * - GET    /api/message-ratings/:key → 200 { ok, rating } | 404
  *
- * 校验单源在 shared-backend/message-rating-store（路由不写第二套阈值）。
+ * 校验单源在 shared-backend/domain/message-rating-store（路由不写第二套阈值）。
  */
 
 const express = require('express');
@@ -15,7 +15,7 @@ const express = require('express');
 module.exports = function registerMessageRatings(app) {
   const getStore = () => {
     const db = require('../db').getDatabase();
-    const { createMessageRatingStore } = require('../../shared-backend/message-rating-store');
+    const { createMessageRatingStore } = require('../../shared-backend/domain/message-rating-store');
     return createMessageRatingStore(db);
   };
 

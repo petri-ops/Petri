@@ -12,7 +12,7 @@
 import { type ResultArtifactKind, type ResultArtifactRecord } from '@/lib/result-manifest';
 import type { IconName } from '@/components/icons/Icon';
 import type { JobResultFile } from './types';
-import type { ArtifactRevision } from '@/components/result-studio/resultStudioClient';
+import type { ArtifactRevision } from '@/components/artifact-core/resultStudioClient';
 
 export function toArtifactRevision(input: unknown): ArtifactRevision | null {
   if (!input || typeof input !== 'object') return null;

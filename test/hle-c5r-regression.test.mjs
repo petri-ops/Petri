@@ -40,13 +40,13 @@ const {
   validateColumnSchema,
   isProducer,
   isConsumer,
-} = (await import('../host/shared-backend/artifact-profiles.js'));
+} = (await import('../host/shared-backend/domain/artifact-profiles.js'));
 
 const {
   validateWorkflowPlanBindings,
   bindVerifiedArtifact,
   listAgentWorkflowTemplates,
-} = (await import('../host/shared-backend/agent-workflow.js'));
+} = (await import('../host/shared-backend/domain/agent-workflow.js'));
 
 const {
   diagnoseFailure,
@@ -59,7 +59,7 @@ const {
 
 const {
   planScientificTask,
-} = (await import('../host/shared-backend/scientific-task-planner.js'));
+} = (await import('../host/shared-backend/domain/scientific-task-planner.js'));
 
 // ---------------------------------------------------------------------------
 // Cleanup

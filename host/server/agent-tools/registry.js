@@ -15,9 +15,9 @@ const { listPackUiActions } = require('../helpers/pack-contributions');
 const { tool_plan } = require('./plan-ui-tools');
 const { tool_todo_write } = require('./todo-tools');
 const { tool_decision_summary, tool_decision_recent } = require('./decision-tools');
-const { tool_result_summary } = require('../packs/result-studio/result-summary-tools');
+const { tool_result_summary } = require('../packs/result/result-summary-tools');
 // BLOCK-254 A-2（Q6-REM）— 批注旁路元数据只读读取（scope 定界 / 项目隔离 fail-closed）
-const { tool_result_annotations_list } = require('../packs/result-studio/result-annotation-tools');
+const { tool_result_annotations_list } = require('../packs/result/result-annotation-tools');
 // BLOCK-264（C-40）— 浏览器连接器垂直切片（会话/白名单/审批门在 helpers/browser-connector）
 const browserTools = require('./browser-tools');
 // BLOCK-256 Q7 — 目标状态机三工具（create/get/update；用量来自 ai_usage 真账本）
@@ -69,9 +69,9 @@ const {
   tool_result_changeset_revert,
   tool_artifact_revision_list,
   tool_artifact_revision_restore,
-} = require('../packs/result-studio/result-edit-tools');
-const { tool_result_selection_run } = require('../packs/result-studio/result-selection-tools');
-const { tool_result_studio_context } = require('../packs/result-studio/result-context-tools');
+} = require('../packs/result/result-edit-tools');
+const { tool_result_selection_run } = require('../packs/result/result-selection-tools');
+const { tool_result_studio_context } = require('../packs/result/result-context-tools');
 const { tool_delegate_to_petri_node, tool_federation_list_peers } = require('./federation-tools');
 const {
   tool_result_edit_plan_in_context,
@@ -81,7 +81,7 @@ const {
   tool_result_changeset_adopt_in_context,
   tool_result_changeset_revert_in_context,
   tool_result_enrichment_from_context,
-} = require('../packs/result-studio/result-context-edit-tools');
+} = require('../packs/result/result-context-edit-tools');
 const {
   tool_workspace_list,
   tool_workspace_find,
@@ -142,7 +142,7 @@ const {
 } = require('./spawn-agent-tools');
 const { spawn_agent, list_agents, wait_agent, read_agent_journal } = require('./spawn-agent-tools');
 
-const { TOOL_CONTRACT_VERSION: CONTRACT_VERSION } = require('../../shared-backend/schema-versions');
+const { TOOL_CONTRACT_VERSION: CONTRACT_VERSION } = require('../../shared-backend/core/schema-versions');
 const RISK_TIERS = Object.freeze(['R0', 'R1', 'R2', 'R3']);
 const RISK_TIER_SET = new Set(RISK_TIERS);
 const CATEGORIES = new Set([
@@ -154,7 +154,7 @@ const CATEGORIES = new Set([
   'vision',
   'reporting',
   'verification',
-  'result-studio',
+  'result',
   'agent-management',
 ]);
 const SIDE_EFFECTS = new Set([
@@ -402,14 +402,14 @@ const CONTRACTS = {
   model3d_inspect: contract('analysis', 'none', 'R1', ['project.files'], 500),
   model3d_validate: contract('analysis', 'none', 'R1', ['project.files', 'local.process'], 3000),
   model3d_propose: contract('analysis', 'none', 'R1', ['project.files'], 1000),
-  model3d_apply: contract('result-studio', 'workspace-write', 'R2', ['project.files', 'artifacts'], 2000),
-  model3d_render: contract('result-studio', 'execution', 'R2', ['project.files', 'local.process'], 180000),
-  model3d_export: contract('result-studio', 'execution', 'R2', ['project.files', 'local.process', 'artifacts'], 180000),
+  model3d_apply: contract('result', 'workspace-write', 'R2', ['project.files', 'artifacts'], 2000),
+  model3d_render: contract('result', 'execution', 'R2', ['project.files', 'local.process'], 180000),
+  model3d_export: contract('result', 'execution', 'R2', ['project.files', 'local.process', 'artifacts'], 180000),
   model3d_visual_qa: contract('vision', 'execution', 'R2', ['project.files', 'local.process', 'llm.provider'], 180000),
-  model3d_recipe: contract('result-studio', 'execution', 'R2', ['project.files', 'local.process', 'artifacts'], 180000),
-  model3d_bom: contract('result-studio', 'execution', 'R2', ['project.files', 'local.process', 'artifacts'], 180000),
-  model3d_asset: contract('result-studio', 'workspace-write', 'R2', ['project.files', 'artifacts'], 20000),
-  model3d_share: contract('result-studio', 'workspace-write', 'R2', ['project.files', 'artifacts'], 30000),
+  model3d_recipe: contract('result', 'execution', 'R2', ['project.files', 'local.process', 'artifacts'], 180000),
+  model3d_bom: contract('result', 'execution', 'R2', ['project.files', 'local.process', 'artifacts'], 180000),
+  model3d_asset: contract('result', 'workspace-write', 'R2', ['project.files', 'artifacts'], 20000),
+  model3d_share: contract('result', 'workspace-write', 'R2', ['project.files', 'artifacts'], 30000),
   // BLOCK-97 — 任务清单：任务运行内的临时 UI 态（事件流承载，非用户数据表），
   // 与 plan 同族 state-write/R1；不设 userId 门（访客会话可用，见 todo-tools.js 头注）
   todo_write: contract('planning', 'state-write', 'R1', ['ui.session'], 200),
@@ -447,23 +447,23 @@ const CONTRACTS = {
   // BLOCK-346 T5 — 归类纠正：写 project.database（方法/引文库），不是只读出网。
   generate_methods: contract('reporting', 'state-write', 'R1', ['project.database', 'llm.provider'], 30000),
   verify_state: contract('verification', 'none', 'R0', ['project.database', 'ui.session'], 500),
-  result_edit_plan: contract('result-studio', 'none', 'R0', ['tool_jobs', 'artifacts', 'project.database'], 500),
-  result_changeset_create: contract('result-studio', 'execution', 'R2', ['tool_jobs', 'artifacts', 'project.database', 'project.files', 'local.process'], 300000),
-  result_changeset_status: contract('result-studio', 'none', 'R0', ['tool_jobs', 'artifacts', 'project.database'], 500),
-  result_changeset_compare: contract('result-studio', 'none', 'R0', ['artifacts', 'project.database', 'project.files'], 1500),
-  result_changeset_adopt: contract('result-studio', 'state-write', 'R2', ['artifacts', 'project.database', 'project.files'], 1000),
-  result_changeset_revert: contract('result-studio', 'state-write', 'R2', ['artifacts', 'project.database', 'project.files'], 1000),
-  artifact_revision_list: contract('result-studio', 'none', 'R0', ['artifacts', 'project.database'], 500),
-  artifact_revision_restore: contract('result-studio', 'state-write', 'R2', ['artifacts', 'project.database', 'project.files'], 1500),
-  result_selection_run: contract('result-studio', 'execution', 'R2', ['tool_jobs', 'artifacts', 'project.database', 'project.files', 'local.process'], 300000),
-  result_studio_context: contract('result-studio', 'none', 'R0', ['tool_jobs', 'artifacts', 'project.database'], 500),
-  result_edit_plan_in_context: contract('result-studio', 'none', 'R0', ['tool_jobs', 'artifacts', 'project.database'], 700),
-  result_changeset_create_in_context: contract('result-studio', 'execution', 'R2', ['tool_jobs', 'artifacts', 'project.database', 'project.files', 'local.process'], 300000),
-  result_enrichment_from_context: contract('result-studio', 'execution', 'R2', ['tool_jobs', 'artifacts', 'project.database', 'project.files', 'local.process'], 300000),
-  result_changeset_status_in_context: contract('result-studio', 'none', 'R0', ['tool_jobs', 'artifacts', 'project.database'], 700),
-  result_changeset_compare_in_context: contract('result-studio', 'none', 'R0', ['artifacts', 'project.database', 'project.files'], 1700),
-  result_changeset_adopt_in_context: contract('result-studio', 'state-write', 'R2', ['artifacts', 'project.database', 'project.files'], 1200),
-  result_changeset_revert_in_context: contract('result-studio', 'state-write', 'R2', ['artifacts', 'project.database', 'project.files'], 1200),
+  result_edit_plan: contract('result', 'none', 'R0', ['tool_jobs', 'artifacts', 'project.database'], 500),
+  result_changeset_create: contract('result', 'execution', 'R2', ['tool_jobs', 'artifacts', 'project.database', 'project.files', 'local.process'], 300000),
+  result_changeset_status: contract('result', 'none', 'R0', ['tool_jobs', 'artifacts', 'project.database'], 500),
+  result_changeset_compare: contract('result', 'none', 'R0', ['artifacts', 'project.database', 'project.files'], 1500),
+  result_changeset_adopt: contract('result', 'state-write', 'R2', ['artifacts', 'project.database', 'project.files'], 1000),
+  result_changeset_revert: contract('result', 'state-write', 'R2', ['artifacts', 'project.database', 'project.files'], 1000),
+  artifact_revision_list: contract('result', 'none', 'R0', ['artifacts', 'project.database'], 500),
+  artifact_revision_restore: contract('result', 'state-write', 'R2', ['artifacts', 'project.database', 'project.files'], 1500),
+  result_selection_run: contract('result', 'execution', 'R2', ['tool_jobs', 'artifacts', 'project.database', 'project.files', 'local.process'], 300000),
+  result_studio_context: contract('result', 'none', 'R0', ['tool_jobs', 'artifacts', 'project.database'], 500),
+  result_edit_plan_in_context: contract('result', 'none', 'R0', ['tool_jobs', 'artifacts', 'project.database'], 700),
+  result_changeset_create_in_context: contract('result', 'execution', 'R2', ['tool_jobs', 'artifacts', 'project.database', 'project.files', 'local.process'], 300000),
+  result_enrichment_from_context: contract('result', 'execution', 'R2', ['tool_jobs', 'artifacts', 'project.database', 'project.files', 'local.process'], 300000),
+  result_changeset_status_in_context: contract('result', 'none', 'R0', ['tool_jobs', 'artifacts', 'project.database'], 700),
+  result_changeset_compare_in_context: contract('result', 'none', 'R0', ['artifacts', 'project.database', 'project.files'], 1700),
+  result_changeset_adopt_in_context: contract('result', 'state-write', 'R2', ['artifacts', 'project.database', 'project.files'], 1200),
+  result_changeset_revert_in_context: contract('result', 'state-write', 'R2', ['artifacts', 'project.database', 'project.files'], 1200),
   // BLOCK-49 — spawn 立即返回（子 agent 时长不占工具执行预算）；wait 阻塞等待终态
   spawn_agent: contract('agent-management', 'state-write', 'R2', ['agent_tasks', 'loop_runs'], 2000),
   list_agents: contract('agent-management', 'none', 'R0', ['agent_tasks'], 500),

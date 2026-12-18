@@ -20,7 +20,7 @@
 const { askDecision } = require('../decision-api');
 const { thresholdForPoint } = require('../decision/decision-thresholds');
 const { getPointRuntime } = require('../decision-config');
-const { loadScientificProfiles } = require('../../../shared-backend/pack-scientific-profiles');
+const { loadScientificProfiles } = require('../../../shared-backend/domain/pack-scientific-profiles');
 
 /** BLOCK-234 S5 — the standard-expression analysis-type vocabulary is pack data. */
 function isStandardAnalysisType(analysisType) {

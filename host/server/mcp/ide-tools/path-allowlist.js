@@ -2,7 +2,7 @@
  * host/server/mcp/ide-tools/path-allowlist.js
  *
  * 路径白名单 — IDE MCP 工具的文件/终端操作必须在白名单内。
- * 复用 host/shared-backend/path-safe.js 的 safeJoinUnder 做路径解析，
+ * 复用 host/shared-backend/core/path-safe.js 的 safeJoinUnder 做路径解析，
  * 避免在工具层重新实现路径逃逸防御。
  *
  * 白名单策略：
@@ -18,7 +18,7 @@
 
 const path = require('node:path');
 const os = require('node:os');
-const { safeJoinUnder } = require('../../../shared-backend/path-safe');
+const { safeJoinUnder } = require('../../../shared-backend/core/path-safe');
 
 const HOME = os.homedir();
 const PETRI_LOG_DIR = path.join(HOME, '.petri', 'logs');

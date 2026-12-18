@@ -116,7 +116,7 @@ globalThis._petriPlugins.set(PLUGIN_ID, {
 
 // 执行器注册表钉 node 自身：binPath 存在 → runtime preflight 通过（BLOCK-66 门）。
 // 仓内注册表只有 R（getExecutor('python') 直接 throw），这里整体替换为测试执行器。
-const executorsMod = require('../host/shared-backend/executors');
+const executorsMod = require('../host/shared-backend/compat/executors');
 executorsMod.getExecutor = (lang) => ({
   name: lang,
   binPath: process.execPath,

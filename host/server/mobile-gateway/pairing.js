@@ -14,7 +14,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { sanitizeEngineerIdentity } = require('../../shared-backend/engineer-identity');
+const { sanitizeEngineerIdentity } = require('../../shared-backend/domain/engineer-identity');
 
 const PAIR_TOKEN_TTL_MS = 5 * 60 * 1000;
 const SESSIONS_VERSION = 1;

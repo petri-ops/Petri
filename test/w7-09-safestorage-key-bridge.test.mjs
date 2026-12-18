@@ -55,10 +55,10 @@ test('W7-09-1 loadKey 优先读 env 注入的 hex key（同步，无文件写入
 });
 
 test('W7-09-2 bridge：safeStorage 加密落 blob、解密回 hex；不可用时诚实降级', () => {
-  const bridgeSrc = read('host/shared-backend/keychain-crypto-bridge.js');
+  const bridgeSrc = read('host/shared-backend/core/keychain-crypto-bridge.js');
   assert.match(bridgeSrc, /safeStorage/);
   assert.match(bridgeSrc, /isEncryptionAvailable/);
-  const childSrc = read('host/shared-backend/child-env-sanitizer.js');
+  const childSrc = read('host/shared-backend/core/child-env-sanitizer.js');
   assert.match(childSrc, /PETRI_MCP_ENV_KEY/);
   const mainSrc = read('src/main/backend-proc-manager.js');
   assert.match(mainSrc, /keychain-crypto-bridge\.js/);

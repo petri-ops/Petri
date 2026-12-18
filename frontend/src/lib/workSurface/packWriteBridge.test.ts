@@ -1,7 +1,7 @@
 /**
  * RW-02 B 线 — pack 写桥宿主侧契约（前端移植与分发）。
  *
- * 契约：与 host/shared-backend/pack-write-bridge-contract.js 同词汇同 fail-closed 行为
+ * 契约：与 host/shared-backend/domain/pack-write-bridge-contract.js 同词汇同 fail-closed 行为
  * （R4 禁 import，同源移植漂移由两侧测试对账）；分发到核心客户端（mock 注入）。
  */
 import { describe, expect, it, vi, beforeEach } from 'vitest';
@@ -22,7 +22,7 @@ vi.mock('@/lib/annotation-client', () => ({
   createAnnotation: (...args: unknown[]) => Promise.resolve(createAnnotation(...args)),
   deleteAnnotation: (...args: unknown[]) => Promise.resolve(deleteAnnotation(...args)),
 }));
-vi.mock('@/components/result-studio/resultStudioClient', () => ({
+vi.mock('@/components/artifact-core/resultStudioClient', () => ({
   restoreArtifactRevision: (...args: unknown[]) => Promise.resolve(restoreArtifactRevision(...args)),
 }));
 vi.mock('@/lib/authToken', () => ({ getToken: () => 'test-token' }));

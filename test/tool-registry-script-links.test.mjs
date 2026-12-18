@@ -20,7 +20,7 @@ const __bioPackStale = (() => {
 })();
 const __bioSkipOpt = __bioPackStale ? 'W3-06 跨仓票：sibling petri-pack-bio 未同步停用契约' : false;
 
-const packRegistry = require('../host/shared-backend/pack-registry.js');
+const packRegistry = require('../host/shared-backend/domain/pack-registry.js');
 const toolRegistry = require('../host/server/tool-registry.js');
 
 const DESKTOP_SCRIPTS_DIR = path.join(root, 'host', 'server', 'tool-scripts');

@@ -1,7 +1,7 @@
 import { getToken } from '@/lib/authClient';
 import { buildPreviewTable } from '@/lib/file-preview/buildPreviewTable';
 import type { ResultArtifactKind } from '@/lib/result-manifest';
-import { resolveResultViewerAdapter, type ResultViewerAdapter } from '@/components/result-studio/resultSurface';
+import { resolveResultViewerAdapter, type ResultViewerAdapter } from '@/components/artifact-core/resultSurface';
 
 export interface PackResultData {
   status: 'ready' | 'unavailable' | 'error';

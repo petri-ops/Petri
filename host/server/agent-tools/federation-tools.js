@@ -48,8 +48,8 @@ const TERMINAL_AGENT_STATUSES = new Set(['completed', 'failed', 'cancelled', 'do
 // 模型据此自取 peerId/projectId，不再要求用户提供 gpeer_* ID。只读聚合（peers/grants 本地
 // 真值 + 对端 granted-projects 3s 尽力探测），无写面。
 async function tool_federation_list_peers() {
-  const federation = require('../../shared-backend/federation-peers');
-  const grantsMod = require('../../shared-backend/federation-grants');
+  const federation = require('../../shared-backend/domain/federation-peers');
+  const grantsMod = require('../../shared-backend/domain/federation-grants');
   const dataDir = resolveFederationDataDir();
   const { peers } = federation.loadPeers(dataDir);
   let myGrants = [];
@@ -140,7 +140,7 @@ async function tool_delegate_to_petri_node(args = {}) {
   if (!peerId) return { error: 'missing_peer_id', message: '缺少 peerId（协作成员 ID）——可先调用 federation_list_peers 工具查询协作成员清单及其授权项目' };
   if (!task) return { error: 'missing_task', message: '缺少 task（要委托给对方 agent 的工作描述）' };
 
-  const federation = require('../../shared-backend/federation-peers');
+  const federation = require('../../shared-backend/domain/federation-peers');
   const dataDir = resolveFederationDataDir();
   const peer = federation.getPeer(dataDir, peerId);
   if (!peer) return { error: 'unknown_peer', message: '协作成员不存在或已移除：' + peerId + '——可先调用 federation_list_peers 查询有效清单' };

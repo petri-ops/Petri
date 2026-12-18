@@ -33,7 +33,7 @@ test('W8-18 依赖报告只读：不改 package.json/lock，区分 major 与安�
 });
 
 test('W8-20 RS 唯一真缺测试已补：private-path 契约在场', () => {
-  const src = read('test/result-studio-private-path.test.mjs');
+  const src = read('test/result-private-path.test.mjs');
   assert.match(src, /ResultStudioPrivatePathError/);
   assert.match(src, /private_path_symlink/);
   assert.match(src, /createPrivateFileExclusiveSync/);

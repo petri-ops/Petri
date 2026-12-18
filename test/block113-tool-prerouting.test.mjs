@@ -77,7 +77,7 @@ test('恒等红线：⋃ DOMAIN_TOOL_DEFS 与 TOOL_DEFS 逐引用一致（工具
   // 入 DOMAIN_TOOL_DEFS 但不入 TOOL_FAMILIES 决策分类学，θ=0.80 校准契约不动，宁全勿缺。
   assert.deepEqual(Object.keys(DOMAIN_TOOL_DEFS).sort(),
     // generate=本批内置创作包；mcp/notebook 为存量已入域但白名单滞后的事实同步（QODER-J4 / QODER-E12）。
-    ['agent-orchestration', 'browser', 'computer', 'generate', 'godot', 'knowledge', 'mcp', 'model3d', 'notebook', 'remote', 'resident', 'result-studio', 'session', 'skill', 'svg', 'web', 'workflow', 'workspace', 'worktree']);
+    ['agent-orchestration', 'browser', 'computer', 'generate', 'godot', 'knowledge', 'mcp', 'model3d', 'notebook', 'remote', 'resident', 'result', 'session', 'skill', 'svg', 'web', 'workflow', 'workspace', 'worktree']);
 });
 
 test('S4 扩面：19 域+all 类目集（DOMAIN_TOOL_DEFS 全覆盖）、session 底座、θ=0.80', () => {

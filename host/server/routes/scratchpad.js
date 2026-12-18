@@ -4,7 +4,7 @@
  * BLOCK-246 C13 —— 速记板 HTTP 面（`/api/scratchpad`）。
  *
  * 只做 HTTP 翻译：参数解析、状态码、错误文案透传。上限与清洗单源在
- * `host/shared-backend/scratchpad-store.js`（normalizeScratchpadInput），
+ * `host/shared-backend/domain/scratchpad-store.js`（normalizeScratchpadInput），
  * 路由不重复实现第二套校验。
  *
  * 端点：
@@ -23,7 +23,7 @@ module.exports = function registerScratchpad(app) {
   // 惰性取库：与 routes/index.js 其他模块一致（单例连接，测试可替换 PETRI_DB_PATH）。
   const getStore = () => {
     const db = require('../db').getDatabase();
-    const { createScratchpadStore } = require('../../shared-backend/scratchpad-store');
+    const { createScratchpadStore } = require('../../shared-backend/domain/scratchpad-store');
     return createScratchpadStore(db);
   };
 

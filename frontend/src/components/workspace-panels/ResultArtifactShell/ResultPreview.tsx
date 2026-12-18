@@ -4,8 +4,8 @@ import React from 'react';
 import { Icon } from '@/components/icons/Icon';
 import styles from '@/pages/project-workspace.module.css';
 import type { ResultArtifactRecord } from '@/lib/result-manifest';
-import type { ArtifactRevision } from '@/components/result-studio/resultStudioClient';
-import type { ResultViewerAdapter } from '@/components/result-studio/resultSurface';
+import type { ArtifactRevision } from '@/components/artifact-core/resultStudioClient';
+import type { ResultViewerAdapter } from '@/components/artifact-core/resultSurface';
 import type { ArtifactInteractionManifest, ArtifactSelection } from '@/lib/artifact-selection';
 import type { ResultTableQuery } from '@/lib/result-studio-interaction-client';
 import type { EditorApi } from '@/components/editor/CodeMirror/types';
@@ -18,8 +18,8 @@ import { codeLanguageForFile } from '@/components/ui/CodeHighlight';
 import { SpreadsheetViewer } from '@/components/viewers/SpreadsheetViewer';
 import { Model3DResultViewer } from '../Model3DResultViewer';
 import { VideoResultViewer } from '../VideoResultViewer';
-import { ScientificInteractionViewer } from '@/components/result-studio/ScientificInteractionViewer';
-import { resolveResultArtifactUrl } from '@/components/result-studio/resultSurface';
+import { ScientificInteractionViewer } from '@/components/artifact-core/ScientificInteractionViewer';
+import { resolveResultArtifactUrl } from '@/components/artifact-core/resultSurface';
 import {
   AnnotatedResultPdf,
   AnnotationUnavailableNote,

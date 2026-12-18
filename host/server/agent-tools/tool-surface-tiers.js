@@ -63,7 +63,7 @@ const COMPAT_LEGACY_TOOLS = Object.freeze(['generate_methods', 'verify_state']);
 
 // 物理 pack 归属（按 tool-defs 域模块；非 pack 域落 core）。generate 域物理在 packs/media。
 const PACK_BY_DOMAIN = Object.freeze({
-  'result-studio': 'result-studio',
+  'result': 'result',
   model3d: 'model3d',
   computer: 'computer',
   generate: 'media',
@@ -71,10 +71,10 @@ const PACK_BY_DOMAIN = Object.freeze({
   godot: 'godot',
 });
 const DEFAULT_PACK = 'core';
-// 定义在 session 域、handler 实际位于 packs/result-studio 的 2 件（仅标注 handlerPack）。
+// 定义在 session 域、handler 实际位于 packs/result 的 2 件（仅标注 handlerPack）。
 const HANDLER_PACK_OVERRIDES = Object.freeze({
-  result_summary: 'result-studio',
-  result_annotations_list: 'result-studio',
+  result_summary: 'result',
+  result_annotations_list: 'result',
 });
 
 /**

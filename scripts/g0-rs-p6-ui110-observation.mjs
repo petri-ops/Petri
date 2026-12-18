@@ -51,7 +51,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const {
   resolveExecutionInputPath,
   verifyExecutionProvenance,
-} = require(path.join(ROOT, 'host/shared-backend/execution-provenance.js'));
+} = require(path.join(ROOT, 'host/shared-backend/domain/execution-provenance.js'));
 const EVIDENCE_PATH = path.join(ROOT, 'acceptance/g0-result-studio/rs-p6-ui110-electron-scientific-trace.json');
 const SCREENSHOT_DIR = path.join(ROOT, 'acceptance/g0-result-studio/rs-p6-ui110-electron');
 const DRIVER_PATH = path.join(ROOT, 'scripts/g0-rs-p6-ui110-driver.cjs');
@@ -104,9 +104,9 @@ export const P6_UI110_SOURCE_SENTINELS = Object.freeze({
   agentRunner: 'host/server/agent-runner.js',
   redaction: 'host/packages/kernel/lib/redaction.js',
   diagnosticRedactionTest: 'test/diagnostic-redaction.test.mjs',
-  capabilityProvisioning: 'host/shared-backend/capability-provisioning.js',
-  capabilityBundles: 'host/shared-backend/capability-bundles.js',
-  rLibraryResolver: 'host/shared-backend/r-libs-resolver.js',
+  capabilityProvisioning: 'host/shared-backend/domain/capability-provisioning.js',
+  capabilityBundles: 'host/shared-backend/domain/capability-bundles.js',
+  rLibraryResolver: 'host/shared-backend/domain/r-libs-resolver.js',
   projectWorkspace: 'frontend/src/pages/project-workspace.tsx',
   centerPanel: 'frontend/src/components/workspace-panels/CenterPanel.tsx',
   rightPanel: 'frontend/src/components/workspace-panels/RightPanel.tsx',

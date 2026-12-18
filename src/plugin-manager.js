@@ -36,7 +36,7 @@ const {
   getFixRPathsScript,
 } = require('./plugin/paths');
 
-const { getPythonSitePackagesDir } = require(path.join(SHARED_BACKEND_DIR, 'runtime-paths'));
+const { getPythonSitePackagesDir } = require(path.join(SHARED_BACKEND_DIR, 'core/runtime-paths'));
 
 const {
   PLATFORM_IDS,
@@ -298,7 +298,7 @@ async function installFigcodePack(pluginId, plugin, platform, onProgress) {
   const pkgDir = path.join(pluginDir, 'packages', lang);
   if (fs.existsSync(pkgDir)) {
     console.log(`[plugin] installing figcode packages from ${pkgDir}`);
-    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'executors'));
+    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'compat/executors'));
     const executor = getExecutor(lang);
     let targetDir;
     if (lang === 'r') targetDir = path.join(RUNTIMES_DIR, 'R', 'library');
@@ -310,7 +310,7 @@ async function installFigcodePack(pluginId, plugin, platform, onProgress) {
   }
 
   if (meta.packages && meta.packages[lang]) {
-    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'executors'));
+    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'compat/executors'));
     const executor = getExecutor(lang);
     const pkgList = Array.isArray(meta.packages[lang])
       ? meta.packages[lang]
@@ -430,7 +430,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
   console.log(`[plugin] read plugin.json: id=${meta.id} lang=${meta.language}`);
 
   const toolDefinitionPath = path.join(pluginDir, 'tool-definition.json');
-  const { inspectPluginSources } = require(path.join(SHARED_BACKEND_DIR, 'plugin-sdk'));
+  const { inspectPluginSources } = require(path.join(SHARED_BACKEND_DIR, 'domain/plugin-sdk'));
   const sdkReport = inspectPluginSources({
     sources: [{ type: 'development', root: PLUGINS_DIR }],
     normalizeManifest: pluginLoader.normalizePluginManifest,
@@ -445,7 +445,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
   const language = meta.language;
   if (meta.runtime && meta.runtime[language]) {
     console.log(`[plugin] checking runtime ${language} >= ${meta.runtime[language]}`);
-    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'executors'));
+    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'compat/executors'));
     const executor = getExecutor(language);
     if (!executor.checkRuntimeVersion(meta.runtime[language])) {
       throw new Error(`需要 ${language} >= ${meta.runtime[language]}，当前版本不满足`);
@@ -453,7 +453,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
   }
 
   if (meta.builtAgainst && meta.builtAgainst[language]) {
-    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'executors'));
+    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'compat/executors'));
     const executor = getExecutor(language);
     if (typeof executor.checkBuiltAgainst === 'function') {
       const req = meta.builtAgainst[language];
@@ -467,13 +467,13 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
   const pkgDir = path.join(pluginDir, 'packages', language);
   if (fs.existsSync(pkgDir)) {
     console.log(`[plugin] installing packages from ${pkgDir}`);
-    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'executors'));
+    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'compat/executors'));
     const executor = getExecutor(language);
     executor.installPackages(pkgDir);
   }
 
   if (meta.packages && meta.packages[language]) {
-    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'executors'));
+    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'compat/executors'));
     const executor = getExecutor(language);
     for (const pkgName of Object.keys(meta.packages[language])) {
       if (!executor.checkPackageInstalled(pkgName)) {

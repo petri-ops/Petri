@@ -22,7 +22,7 @@ const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8'
 const item = (id, passed, evidence, detail) => ({ id, passed: passed === true, evidence, detail });
 
 const sourceFiles = {
-  contextContract: 'host/shared-backend/result-studio-context.js',
+  contextContract: 'host/shared-backend/domain/result-context.js',
   contextTools: 'host/server/agent-tools/result-context-tools.js',
   contextEditTools: 'host/server/agent-tools/result-context-edit-tools.js',
   toolDefinitions: 'host/server/agent-tools/tool-defs.js',
@@ -35,7 +35,7 @@ const sourceFiles = {
   surfaceStyle: 'frontend/src/components/result-studio/ResultStudioSurface.module.css',
   rightPanel: 'frontend/src/components/workspace-panels/RightPanel.tsx',
   workspace: 'frontend/src/pages/project-workspace.tsx',
-  contextTest: 'test/result-studio-context.test.mjs',
+  contextTest: 'test/result-context.test.mjs',
   promptTest: 'test/system-prompt-result-context.test.mjs',
   registryTest: 'test/agent-tool-registry.test.mjs',
   intentTest: 'test/result-edit-intent.test.mjs',
@@ -100,7 +100,7 @@ function runCommands() {
   ]);
   const commands = [
     ['backend-p3', 'node', ['--test',
-      'test/result-studio-context.test.mjs',
+      'test/result-context.test.mjs',
       'test/system-prompt-result-context.test.mjs',
       'test/agent-tool-registry.test.mjs',
       'test/result-edit-intent.test.mjs',

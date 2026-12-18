@@ -5,20 +5,20 @@ import { getApiPrefix, getToken } from '@/lib/authClient';
 import { findCatalogTool, useToolCatalog } from '@/lib/tool-catalog';
 import { useTheme } from '@/themes/ThemeProvider';
 import { pickPreferredArtifact, type ResultArtifactRecord } from '@/lib/result-manifest';
-import type { ArtifactRevision } from '@/components/result-studio/resultStudioClient';
+import type { ArtifactRevision } from '@/components/artifact-core/resultStudioClient';
 import {
   canCommitResultFetch,
   nextResultBodyState,
   revisionAfterJobSelection,
   type ResultBodyState,
-} from '@/components/result-studio/resultBodyState';
-import { getResultScrollPosition } from '@/components/result-studio/resultScrollMemory';
+} from '@/components/artifact-core/resultBodyState';
+import { getResultScrollPosition } from '@/components/artifact-core/resultScrollMemory';
 import {
   chooseResultArtifactName,
   completeResultSurfaceMeasure,
   RESULT_SURFACE_PERFORMANCE_MARKS,
   shouldShowResultInteraction,
-} from '@/components/result-studio/resultSurface';
+} from '@/components/artifact-core/resultSurface';
 import { fetchCrossJobPinSnapshot } from '../crossJobPinSnapshot';
 import { useArtifactRecovery } from './useArtifactRecovery';
 import { useResultReportActions } from './useResultReportActions';

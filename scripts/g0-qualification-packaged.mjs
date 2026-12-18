@@ -20,7 +20,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const evidencePath = join(root, 'acceptance/g0-qualification/packaged-app.json');
 const require = createRequire(import.meta.url);
-const qualification = require('../host/shared-backend/g0-baseline-qualification');
+const qualification = require('../host/shared-backend/governance/g0-baseline-qualification');
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 const delay = (ms) => new Promise((resolveDelay) => setTimeout(resolveDelay, ms));
@@ -314,7 +314,7 @@ export async function runPackagedQualification({
   const requiredResources = [
     join(paths.resources, 'frontend/dist/index.html'),
     join(paths.resources, 'host/server/server.js'),
-    join(paths.resources, 'host/shared-backend/g0-baseline.js'),
+    join(paths.resources, 'host/shared-backend/governance/g0-baseline.js'),
     join(paths.resources, 'built-in-plugins/manifest.json'),
     join(paths.resources, 'built-in-plugins/deseq2/scripts/deseq2.R'),
   ];

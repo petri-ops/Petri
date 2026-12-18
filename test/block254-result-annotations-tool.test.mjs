@@ -23,7 +23,7 @@ const {
   MAX_ANNOTATIONS,
   MAX_ANNOTATIONS_HARD_CAP,
   MAX_COMMENT_CHARS,
-} = require('../host/server/packs/result-studio/result-annotation-tools.js');
+} = require('../host/server/packs/result/result-annotation-tools.js');
 
 function row(overrides = {}) {
   return {
@@ -132,7 +132,7 @@ test('BLOCK-254 A-2 — 锚点/坐标渲染：页优先、百分比四元', () =
 
 test('BLOCK-254 A-2 — 真实 store 读取：scope 隔离（同 artifact 不同 project 互不可见）', async () => {
   const Database = require('better-sqlite3');
-  const { createResultAnnotationStore } = require('../host/shared-backend/result-annotation-store.js');
+  const { createResultAnnotationStore } = require('../host/shared-backend/domain/result-annotation-store.js');
   const db = new Database(':memory:');
   const store = createResultAnnotationStore(db);
 

@@ -270,7 +270,7 @@ describe('theme token contract', () => {
       'components/desktop/FolderPicker.module.css': 1,
       'components/desktop/TestInstanceBadge.module.css': 1,
       'components/desktop/WorkingTreeReview/CodeReviewDrawer.module.css': 14,
-      'components/result-studio/ResultStudioChangeSetPanel.module.css': 1,
+      'components/artifact-core/ResultStudioChangeSetPanel.module.css': 1,
       'components/settings/ExperimentalFeaturesSection.module.css': 6,
       'components/ui/code-highlight.css': 6,
       'components/window/window-shell.module.css': 15,
@@ -390,8 +390,8 @@ describe('theme token contract', () => {
       // （合法 sm 域，对标 status.module.css 先例；UI-704 UpdateCard 形态迭代退役，
       // 其旧键 2 随文件删除出籍=更严）。
       'components/desktop/titlebar/UpdatePill.module.css': 3,
-      'components/result-studio/ScientificInteractionViewer.module.css': 15,
-      'components/result-studio/ResultStudioChangeSetPanel.module.css': 13,
+      'components/artifact-core/ScientificInteractionViewer.module.css': 15,
+      'components/artifact-core/ResultStudioChangeSetPanel.module.css': 13,
       'pages/extensions/styles.module.css': 12,
       'components/desktop/WorkingTreeReview/ReviewMode.css': 11,
       'components/workspace-panels/WorkspaceFileIcon.module.css': 9,
@@ -402,7 +402,7 @@ describe('theme token contract', () => {
       'components/desktop/DesktopSettingsPanel/sections/Federation.module.css': 4,
       'components/desktop/TitleBar.module.css': 4,
       'components/desktop/WorkingTreeReview/WorkingTreeReview.css': 4,
-      'components/result-studio/RevisionCodeView.module.css': 4,
+      'components/artifact-core/RevisionCodeView.module.css': 4,
       'pages/welcome.module.css': 4,
       'components/copilot/LlmTranscriptViewer.css': 3,
       'components/copilot/RunStatsBar.module.css': 1, // UI-523 计量条元信息读数（本次/会话/上下文=合法徽标域）
@@ -416,7 +416,7 @@ describe('theme token contract', () => {
       'components/desktop/FolderPicker.module.css': 1,
       'components/desktop/WorkingTreeReview/CodeReviewDrawer.module.css': 1,
       'components/knowledge/KnowledgeConsoleChat.module.css': 1,
-      'components/result-studio/CompactResultNavigator.module.css': 1,
+      'components/artifact-core/CompactResultNavigator.module.css': 1,
       'components/ui/Lightbox.css': 1,
       'components/ui/WorkbenchEmpty.module.css': 1,
       'components/workspace-panels/WorkspaceCitationsSection.module.css': 1,
@@ -465,12 +465,12 @@ describe('theme token contract', () => {
       // W11-02 R3（2026-12-10 owner 裁决「行」）：--petri-focus-ring 派生 token 亮暗双套定义
       // （color-mix 引 var(--petri-accent) 跟随 data-accent 级联，≥3:1 硬线），8→10 随事实上调留因。
       'styles/custom.css': 10,
-      'components/result-studio/ResultStudioChangeSetPanel.module.css': 4,
+      'components/artifact-core/ResultStudioChangeSetPanel.module.css': 4,
       'components/copilot/ToolActivityDock.module.css': 5,
-      'components/result-studio/ScientificInteractionViewer.module.css': 7,
+      'components/artifact-core/ScientificInteractionViewer.module.css': 7,
       'components/branch/BranchTabs.module.css': 5,
       'pages/extensions/extensions.module.css': 5,
-      'components/result-studio/LineageStrip.module.css': 5,
+      'components/artifact-core/LineageStrip.module.css': 5,
       // harness 队列 B4（UI-727）键盘可达性：+1 = 首屏 4 个交互类共用 :focus-visible
       // 焦点环 outline（welcome.module.css:397），宪章五类「交互态焦点环」合法语义，
       // 修的是「Tab 50 次困在左栏、主区不可达」P0。ratchet 2→3 带因上调。
@@ -479,14 +479,14 @@ describe('theme token contract', () => {
       'pages/welcome.module.css': 2,
       'components/copilot/integration/integration.module.css': 4,
       'components/desktop/WorkingTreeReview/WorkingTreeReview.css': 4,
-      'components/result-studio/CompactResultNavigator.module.css': 2,
+      'components/artifact-core/CompactResultNavigator.module.css': 2,
       'components/knowledge/KnowledgeConsoleChat.module.css': 3,
-      'components/result-studio/LineageGraph.module.css': 3,
+      'components/artifact-core/LineageGraph.module.css': 3,
       'components/window/rail-page.module.css': 3,
       'components/workspace-panels/WorkspaceTodoSection.module.css': 3,
       'components/copilot/MessageRail.module.css': 2,
       'components/knowledge/KnowledgeConsoleDock.module.css': 1,
-      'components/result-studio/LineageViewSwitch.module.css': 1,
+      'components/artifact-core/LineageViewSwitch.module.css': 1,
       'components/RouteErrorBoundary.module.css': 2,
       'components/workspace-panels/FloatCardResizer.module.css': 1, // 拖拽把手态：UI-591 跟手渐晕（同色 hover 线按用户裁决退场，常驻线本就中性）
       // BLOCK-342 切片2 — 路径节点编辑/钢笔 overlay：锚点/手柄/预览线 = 选中态编辑把手（五类合法语义，
@@ -497,7 +497,7 @@ describe('theme token contract', () => {
       'components/copilot/LlmTranscriptViewer.css': 1,
       'components/copilot/renderers/TableRenderer.module.css': 1,
       'components/copilot/ResultCard.module.css': 1,
-      'components/result-studio/RevisionCodeView.module.css': 1,
+      'components/artifact-core/RevisionCodeView.module.css': 1,
       'pages/window/command-center.module.css': 1,
       'styles/global.css': 1,
     };
@@ -548,7 +548,7 @@ describe('theme token contract', () => {
       'components/desktop/FolderPicker.module.css': 2,
       'components/desktop/TestInstanceBadge.module.css': 2,
       'components/desktop/WorkingTreeReview/CodeReviewDrawer.module.css': 2,
-      'components/result-studio/LineageViewSwitch.module.css': 2,
+      'components/artifact-core/LineageViewSwitch.module.css': 2,
       'components/window/rail-page.module.css': 2,
       'components/window/window-shell.module.css': 2,
       'components/workspace-panels/KnowledgeSpaceSwitcher.module.css': 2,
@@ -557,7 +557,7 @@ describe('theme token contract', () => {
       'components/copilot/renderers/TableRenderer.module.css': 1,
       'components/desktop/desktop.css': 1,
       'components/knowledge/KnowledgeConsoleDock.module.css': 1,
-      'components/result-studio/ResultStudioChangeSetPanel.module.css': 1,
+      'components/artifact-core/ResultStudioChangeSetPanel.module.css': 1,
       'components/ui/controls/button.module.css': 6,
       // UI-627（BLOCK-321）— 侧聊独立窗 ✕ 按钮（同 SideChatDock closeBtn 先例：窗口级关闭钮）
       'pages/window/SideChatWindowPage.module.css': 1,

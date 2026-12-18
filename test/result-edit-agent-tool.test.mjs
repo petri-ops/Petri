@@ -38,9 +38,9 @@ const {
   createResultEditPlanTool,
   createResultChangeSetTools,
   projectDirectEnrichmentSubgraph,
-} = require('../host/server/packs/result-studio/result-edit-tools');
+} = require('../host/server/packs/result/result-edit-tools');
 const { normalizePluginManifest } = require('../host/server/plugin-loader');
-const { computeExecutionProvenanceHash } = require('../host/shared-backend/execution-provenance');
+const { computeExecutionProvenanceHash } = require('../host/shared-backend/domain/execution-provenance');
 
 function makeJob(projectId = 'p_1') {
   const provenance = {

@@ -17,7 +17,7 @@ const { spawnSync } = require('child_process');
 const {
   defaultDownload,
   streamingSha256,
-} = require('../../../shared-backend/capability-provisioning.js');
+} = require('../../../shared-backend/domain/capability-provisioning.js');
 
 const DEFAULT_LOCAL_MODEL_ID = 'sensevoice-small-int8-2024-07-17';
 

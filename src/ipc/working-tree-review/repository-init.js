@@ -5,7 +5,7 @@ const fs = require('fs');
 const { execFile } = require('child_process');
 const { promisify } = require('util');
 const { resolveCore } = require('../../main/core-utils');
-const { GitAdapterError } = require(resolveCore('shared-backend/git-adapter'));
+const { GitAdapterError } = require(resolveCore('shared-backend/domain/git-adapter'));
 
 const execFileAsync = promisify(execFile);
 

@@ -151,4 +151,4 @@ module.exports = {
   WORKFLOW_STAGE_IDS,
   projectHarnessWorkflowJob,
 };
-const { buildTruthProjection } = require('../../shared-backend/g0-truth-projection');
+const { buildTruthProjection } = require('../../shared-backend/governance/g0-truth-projection');

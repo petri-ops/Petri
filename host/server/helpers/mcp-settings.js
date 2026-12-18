@@ -16,12 +16,12 @@
 const fs = require('fs');
 const path = require('path');
 const schema = require('../../packages/shared-config/config-schema.js');
-const dataPaths = require('../../shared-backend/data-paths.js');
+const dataPaths = require('../../shared-backend/core/data-paths.js');
 // BLOCK-160 W2 P4（CAP-2）— env 落盘加密（磁盘密文/内存明文；存量明文迁移）
 const envCrypto = require('./approval/mcp-env-crypto');
 
 /**
- * BLOCK-203 W4b P1 — 目录改由 `shared-backend/data-paths` 统一解析。
+ * BLOCK-203 W4b P1 — 目录改由 `shared-backend/core/data-paths` 统一解析。
  * 原实现是模块加载时冻结的第五条链（还不认 `LOCAL_DATA_DIR` / `PETRI_USER_DATA_DIR`）；
  * 改成**惰性**解析后，同一进程内 env 变化（测试/诊断）也能看到一致位置。
  * `SETTINGS_FILE` 保留为**加载时快照**（既有测试与 doctor 的引用面）；内部读写一律走 `settingsFile()`

@@ -14,7 +14,7 @@ import { TextViewer } from '@/components/viewers/TextViewer';
 import { useTheme } from '@/themes/ThemeProvider';
 import { formatPreviewText, extractProjectIdFromWorkspaceFileUrl } from '@/lib/previewFileUtils';
 // BLOCK-334 P2 Slice A — 类型分派唯一源=viewerRegistry；Markdown/表格/HTML 渲染收敛到共享 viewer
-import { resolveResultViewer } from '@/components/result-studio/viewerRegistry';
+import { resolveResultViewer } from '@/components/artifact-core/viewerRegistry';
 import { MarkdownViewer } from '@/components/viewers/MarkdownViewer';
 import { createMarkdownHostComponents } from '@/components/viewers/markdownComponents';
 import { TableViewer } from '@/components/viewers/TableViewer';

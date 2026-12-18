@@ -15,9 +15,9 @@ const ROOT = path.resolve(__dirname, '..');
 const req = createRequire(import.meta.url);
 
 const { INCIDENT_LIMITS, redactIncidentPayload, normalizeIncidentFingerprint } =
-  req(path.resolve(ROOT, 'host/shared-backend/incident-fingerprint.js'));
+  req(path.resolve(ROOT, 'host/shared-backend/domain/incident-fingerprint.js'));
 const { EVOLUTION_REDLINE, classifyEvolutionTarget, assertEvolutionTargetAllowed } =
-  req(path.resolve(ROOT, 'host/shared-backend/harness-redline.js'));
+  req(path.resolve(ROOT, 'host/shared-backend/domain/harness-redline.js'));
 
 describe('EVO-0 · incident fingerprint 归一化/脱敏', () => {
   it('① 同义输入（不同会话 id / 时间戳 / 临时路径）得到同一 fingerprint', () => {

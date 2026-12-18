@@ -35,8 +35,8 @@ import { buildPackEnv, resolveBioPackRoot } from '../scripts/g0-rs-p4r-pack.mjs'
 
 const require = createRequire(import.meta.url);
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BODY_STATE_MODULE = 'frontend/src/components/result-studio/resultBodyState.ts';
-const BODY_STATE_SPEC = 'frontend/src/components/result-studio/resultBodyState.test.ts';
+const BODY_STATE_MODULE = 'frontend/src/components/artifact-core/resultBodyState.ts';
+const BODY_STATE_SPEC = 'frontend/src/components/artifact-core/resultBodyState.test.ts';
 
 function rRuntimeBlocker() {
   try {
@@ -97,7 +97,7 @@ function currentPointers(dbPath) {
  *
  * Row COUNT cannot see this write either: saveRepositoryBinding upserts on
  * project_id (PRIMARY KEY) and stamps updated_at
- * (result-studio-repository.js:206-208).
+ * (result-repository.js:206-208).
  */
 function bindingWriteFingerprint(dbPath, projectId) {
   const rows = query(

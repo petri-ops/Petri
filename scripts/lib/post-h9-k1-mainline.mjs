@@ -28,7 +28,7 @@ export function collectMainlineTruth(root = ROOT) {
   const aiUsageSrc = read('host/server/helpers/ai-usage.js');
   const permissionsSrc = read('host/packages/kernel-adapters/approval/permissions.js');
   const ideContractsSrc = read('host/server/mcp/ide-tools/contracts.js');
-  const viewerSrc = read('frontend/src/components/result-studio/viewerRegistry.ts');
+  const viewerSrc = read('frontend/src/components/artifact-core/viewerRegistry.ts');
 
   // ① MCP 目录内所有 .js 的 require 图是否含 LLM 链路
   const mcpDir = path.join(root, 'host/server/mcp');

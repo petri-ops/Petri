@@ -6,7 +6,7 @@ const {
   reconcileArtifactTruth,
 } = require('../helpers/artifact-truth');
 const { publicRecoveryParams } = require('../helpers/automation/harness-workflow-recovery');
-const { resolveProjectRunLayout } = require('../../shared-backend/project-run-layout');
+const { resolveProjectRunLayout } = require('../../shared-backend/core/project-run-layout');
 // C-22（BLOCK-144）：项目布局契约单源——日志端点 UI-454 兜底不再手拼
 // <workspace>/results/jobs/<id>，复用导出端 C-21 同款候选链纯函数。
 const { resolveToolJobExportDirs } = require('../helpers/tools-executor/result-files');

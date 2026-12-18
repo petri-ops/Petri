@@ -25,7 +25,7 @@ const watch = kernel.model.streamStallWatchdog;
 const retry = kernel.task.toolRetryPolicy;
 const watchKernelPure = !read('host/packages/kernel/model/stream-stall-watchdog.js').includes('process.env');
 const retryKernelPure = !read('host/packages/kernel/task/tool-retry-policy.js').includes('process.env');
-const oldWatch = require(path.join(ROOT, 'host/shared-backend/llm-providers/stream-stall-watchdog.js'));
+const oldWatch = require(path.join(ROOT, 'host/shared-backend/compat/llm-providers/stream-stall-watchdog.js'));
 const oldRetry = require(path.join(ROOT, 'host/server/helpers/task/tool-retry-policy.js'));
 process.env.PETRI_STREAM_STALL_FIRST_MS = '1000';
 process.env.PETRI_STREAM_STALL_IDLE_MS = '2000';
@@ -52,14 +52,14 @@ gate('env_di_modules', watchKernelPure && retryKernelPure
 const providerNames = adapters.providers.listProviders();
 const requiredProviders = ['deepseek', 'openai', 'openai-compatible', 'ollama', 'lmstudio', 'vllm', 'anthropic', 'deepseek-responses', 'dashscope', 'dashscope-vision'];
 const shimPairs = [
-  ['host/shared-backend/llm-providers/index.js', 'host/packages/kernel-adapters/providers/index.js'],
-  ['host/shared-backend/llm-providers/deepseek.js', 'host/packages/kernel-adapters/providers/deepseek.js'],
-  ['host/shared-backend/llm-providers/anthropic.js', 'host/packages/kernel-adapters/providers/anthropic.js'],
-  ['host/shared-backend/llm-providers/responses.js', 'host/packages/kernel-adapters/providers/responses.js'],
-  ['host/shared-backend/llm-providers/model-gateway.js', 'host/packages/kernel-adapters/providers/model-gateway.js'],
-  ['host/shared-backend/llm-providers/thinking-level.js', 'host/packages/kernel-adapters/providers/thinking-level.js'],
-  ['host/shared-backend/llm-providers/io-transcript.js', 'host/packages/kernel-adapters/providers/io-transcript.js'],
-  ['host/shared-backend/llm-providers/provider-reliability.js', 'host/packages/kernel-adapters/providers/provider-reliability.js'],
+  ['host/shared-backend/compat/llm-providers/index.js', 'host/packages/kernel-adapters/providers/index.js'],
+  ['host/shared-backend/compat/llm-providers/deepseek.js', 'host/packages/kernel-adapters/providers/deepseek.js'],
+  ['host/shared-backend/compat/llm-providers/anthropic.js', 'host/packages/kernel-adapters/providers/anthropic.js'],
+  ['host/shared-backend/compat/llm-providers/responses.js', 'host/packages/kernel-adapters/providers/responses.js'],
+  ['host/shared-backend/compat/llm-providers/model-gateway.js', 'host/packages/kernel-adapters/providers/model-gateway.js'],
+  ['host/shared-backend/compat/llm-providers/thinking-level.js', 'host/packages/kernel-adapters/providers/thinking-level.js'],
+  ['host/shared-backend/compat/llm-providers/io-transcript.js', 'host/packages/kernel-adapters/providers/io-transcript.js'],
+  ['host/shared-backend/compat/llm-providers/provider-reliability.js', 'host/packages/kernel-adapters/providers/provider-reliability.js'],
   ['host/shared-backend/logger.js', 'host/packages/kernel-adapters/lib/logger.js'],
   ['host/shared-backend/ai-usage-helper.js', 'host/packages/kernel-adapters/lib/ai-usage-helper.js'],
 ];

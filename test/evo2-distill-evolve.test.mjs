@@ -16,7 +16,7 @@ const req = createRequire(import.meta.url);
 
 const {
   LESSON_LIMITS, clusterIncidents, buildLesson, distillLessons,
-} = req(path.resolve(ROOT, 'host/shared-backend/lesson-distiller.js'));
+} = req(path.resolve(ROOT, 'host/shared-backend/domain/lesson-distiller.js'));
 const {
   applyLessonDecision, upsertLesson, listActiveLessons, lessonStoreStats,
   _setLessonDb, _resetLessonStats,

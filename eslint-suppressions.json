@@ -277,27 +277,27 @@
       "count": 1
     }
   },
-  "frontend/src/components/result-studio/LineageStrip.tsx": {
+  "frontend/src/components/artifact-core/LineageStrip.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
-  "frontend/src/components/result-studio/ResultStudioChangeSetPanel.tsx": {
+  "frontend/src/components/artifact-core/ResultStudioChangeSetPanel.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 3
     }
   },
-  "frontend/src/components/result-studio/RevisionCodeView.tsx": {
+  "frontend/src/components/artifact-core/RevisionCodeView.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
-  "frontend/src/components/result-studio/ScientificInteractionViewer.test.tsx": {
+  "frontend/src/components/artifact-core/ScientificInteractionViewer.test.tsx": {
     "@typescript-eslint/no-unsafe-return": {
       "count": 1
     }
   },
-  "frontend/src/components/result-studio/ScientificInteractionViewer.tsx": {
+  "frontend/src/components/artifact-core/ScientificInteractionViewer.tsx": {
     "react-hooks/refs": {
       "count": 6
     },

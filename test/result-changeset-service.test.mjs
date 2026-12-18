@@ -17,15 +17,15 @@ const RERUN_PROFILE = {
   directChildPrimaryArtifacts: { 'go-kegg': 'go_bp_results', 'volcano-plot': 'volcano' },
 };
 const Database = require('better-sqlite3');
-const { bindProjectRepository } = require('../host/shared-backend/git-repository-binding');
-const { ensureResultStudioSchema } = require('../host/shared-backend/result-studio-schema');
-const { ensureResultRefTransactionSchema } = require('../host/shared-backend/result-ref-transaction-schema');
+const { bindProjectRepository } = require('../host/shared-backend/domain/git-repository-binding');
+const { ensureResultStudioSchema } = require('../host/shared-backend/domain/result-schema');
+const { ensureResultRefTransactionSchema } = require('../host/shared-backend/domain/result-ref-transaction-schema');
 const {
   ensureResultWorkflowGraphSchema,
   workflowGraphDigest,
-} = require('../host/shared-backend/result-workflow-graph');
-const { computeExecutionProvenanceHash } = require('../host/shared-backend/execution-provenance');
-const { createResultStudioRepository } = require('../host/shared-backend/result-studio-repository');
+} = require('../host/shared-backend/domain/result-workflow-graph');
+const { computeExecutionProvenanceHash } = require('../host/shared-backend/domain/execution-provenance');
+const { createResultStudioRepository } = require('../host/shared-backend/domain/result-repository');
 const {
   ResultChangeSetError,
   applyExactScriptPatch,
@@ -38,9 +38,9 @@ const {
   materializeResultEdit,
   sha256,
   _test: changeSetTest,
-} = require('../host/shared-backend/result-changeset-service');
-const { projectRevisionSource } = require('../host/shared-backend/result-revision-source');
-const { restoreArtifactRevision } = require('../host/shared-backend/result-compare-service');
+} = require('../host/shared-backend/domain/result-changeset-service');
+const { projectRevisionSource } = require('../host/shared-backend/domain/result-revision-source');
+const { restoreArtifactRevision } = require('../host/shared-backend/domain/result-compare-service');
 const { resolveResultStudioScriptOverride } = require('../host/server/mcp/registry')._test;
 
 function signedExecutionProvenance(payload) {

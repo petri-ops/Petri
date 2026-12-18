@@ -27,11 +27,11 @@ function resolveInstalledPluginsDir() {
 }
 // BLOCK-83 D3 过渡装配：凡装载带 Result Studio descriptor 的插件，即注册科学任务确认钩子——
 // 核心其余层只认钩子注册表（零 RS 插件 = 零注册 = 零确认直通）。P3/P4 生信包建仓后本装配随 scientific-task-* 迁出核心。
-const { registerTaskConfirmationHook } = require('../shared-backend/task-confirmation-hooks');
+const { registerTaskConfirmationHook } = require('../shared-backend/domain/task-confirmation-hooks');
 let scientificTaskConfirmationHookRegistered = false;
 function ensureScientificTaskConfirmationHookRegistered() {
   if (scientificTaskConfirmationHookRegistered) return;
-  const { createScientificTaskConfirmationHook } = require('../shared-backend/scientific-task-confirmation');
+  const { createScientificTaskConfirmationHook } = require('../shared-backend/domain/scientific-task-confirmation');
   registerTaskConfirmationHook(createScientificTaskConfirmationHook());
   scientificTaskConfirmationHookRegistered = true;
 }
@@ -323,7 +323,7 @@ function checkPluginPackages(pluginId) {
   const plugin = getPlugin(pluginId);
   if (!plugin) return { ready: false, missing: [], language: 'unknown', error: 'not_installed' };
 
-  const { getExecutor } = require('../shared-backend/executors');
+  const { getExecutor } = require('../shared-backend/compat/executors');
   const executor = getExecutor(plugin.language);
   const missing = [];
 
@@ -551,7 +551,7 @@ function ensurePluginSourcesLoaded() {
  * sources 元素：{ type: 'builtin'|'installed'|'development', root, required? }
  */
 function loadFromSourcesArray(sources) {
-  const { inspectPluginSources } = require('../shared-backend/plugin-sdk');
+  const { inspectPluginSources } = require('../shared-backend/domain/plugin-sdk');
   const result = inspectPluginSources({ sources, normalizeManifest: normalizePluginManifest });
   const map = _getPluginsMap();
   for (const [id, plugin] of map.entries()) {
@@ -603,7 +603,7 @@ function loadFromSourcesArray(sources) {
 }
 
 function loadPluginsFromSources({ builtInDir, installedDir, developmentDirs = [] } = {}) {
-  const { inspectPluginSources } = require('../shared-backend/plugin-sdk');
+  const { inspectPluginSources } = require('../shared-backend/domain/plugin-sdk');
   const sources = [];
   if (builtInDir) sources.push({ type: 'builtin', root: builtInDir });
   if (installedDir) sources.push({ type: 'installed', root: installedDir });

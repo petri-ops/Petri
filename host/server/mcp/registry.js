@@ -23,11 +23,11 @@ require('../helpers/remote-execution/ssh-transport');
 require('../helpers/remote-execution/node-agent');
 require('../helpers/artifact-truth');
 require('../agent-tools/agent-tool-policy');
-require('../packs/result-studio/result-archive');
-const { createExecutionContext } = require('../../shared-backend/execution-context');
-const { resolveProjectRunLayout } = require('../../shared-backend/project-run-layout');
-require('../../shared-backend/execution-provenance');
-require('../../shared-backend/artifact-manifest');
+require('../packs/result/result-archive');
+const { createExecutionContext } = require('../../shared-backend/domain/execution-context');
+const { resolveProjectRunLayout } = require('../../shared-backend/core/project-run-layout');
+require('../../shared-backend/domain/execution-provenance');
+require('../../shared-backend/domain/artifact-manifest');
 const { validateToolArgs, McpValidationError } = require('./_validate-tool-args');
 
 // BLOCK-360（NSO-W2-6）初始化降级汇总：账本见 ./registry-health（关键缺失=degraded，同步/可选面=warning）。
@@ -46,8 +46,8 @@ const { getSkillRegistry, getSkillRuntimeFactory, getSkillToolDefinitions, _skil
 // （纯搬运；_runPluginScript 穿入 db/plans——registry 内为动态 require 的可空绑定）。
 const { R_SERVER, SHARED_BACKEND } = require('./registry/runtime-paths');
 
-require(path.join(SHARED_BACKEND, 'r-libs-resolver.js'));
-require(path.join(SHARED_BACKEND, 'capability-bundles.js'));
+require(path.join(SHARED_BACKEND, 'domain/r-libs-resolver.js'));
+require(path.join(SHARED_BACKEND, 'domain/capability-bundles.js'));
 const pluginLoader = require(path.join(R_SERVER, 'plugin-loader.js'));
 const config = require(path.join(R_SERVER, 'config.js'));
 // callTool 跑完后通过 db.js 写入 tool_jobs 记录（方案 C，agent-led Task 1）
@@ -67,7 +67,7 @@ try {
 
 // 注册 R/Python 执行器（plugin-manager 同款，主进程子进程都要自己 init）
 try {
-  require(path.join(SHARED_BACKEND, 'init')).initSharedBackend();
+  require(path.join(SHARED_BACKEND, 'core/init')).initSharedBackend();
 } catch (e) {
   noteRegistryIssue('initSharedBackend（R/Python 执行器未注册）', e);
 }
@@ -106,7 +106,7 @@ function computePluginSources() {
   try {
     const dataDir = process.env.PETRI_LOCAL_DATA_DIR;
     if (dataDir) {
-      const packRegistry = require('../../shared-backend/pack-registry');
+      const packRegistry = require('../../shared-backend/domain/pack-registry');
       for (const installedPack of packRegistry.readInstalledPacks(dataDir)) {
         const packPluginsDir = installedPack.enabled === false ? null : path.join(installedPack.packRoot, 'plugins');
         if (packPluginsDir && fs.existsSync(path.join(packPluginsDir, 'installed.json'))) {

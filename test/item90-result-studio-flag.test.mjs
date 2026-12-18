@@ -157,9 +157,9 @@ test('HK-90-P2-4：共享组件仍在、RS 独占入口已清、影响面清单�
   for (const removedRel of [
     'frontend/src/components/work-surface/ResultsSurface.tsx',
     'frontend/src/components/work-surface/EvidenceSurface.tsx',
-    'frontend/src/components/result-studio/ResultStudioSurface.tsx',
-    'frontend/src/components/result-studio/ResultAgentComposer.tsx',
-    'frontend/src/components/result-studio/ResultEditPanel.tsx',
+    'frontend/src/components/artifact-core/ResultStudioSurface.tsx',
+    'frontend/src/components/artifact-core/ResultAgentComposer.tsx',
+    'frontend/src/components/artifact-core/ResultEditPanel.tsx',
     'frontend/src/pages/project-workspace/useResultStudioEditContext.ts',
   ]) {
     assert.equal(fs.existsSync(path.join(ROOT, removedRel)), false, `RS 独占文件应已删除：${removedRel}`);

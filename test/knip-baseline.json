@@ -6,7 +6,7 @@
     "types",
     "files"
   ],
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "keys": [
     "exports::.agents/skills/petri-dev-infra/dev-verify/lib.cjs::DEFAULT_PORT",
     "exports::.agents/skills/petri-dev-infra/dev-verify/lib.cjs::TEST_INSTANCE_PORT",
@@ -196,6 +196,9 @@
     "files::src/main/backend-ownership.js",
     "files::src/main/computer-use-pip-preload.js",
     "files::src/owned-backend-supervisor.js",
+    "types::frontend/src/components/artifact-core/ResultStudioChangeSetPanel/display.tsx::AvailableEnrichmentDirection",
+    "types::frontend/src/components/artifact-core/ResultStudioChangeSetPanel/display.tsx::EnrichmentDirectionChange",
+    "types::frontend/src/components/artifact-core/ResultStudioChangeSetPanel/display.tsx::EnrichmentDirectionEntry",
     "types::frontend/src/components/common/ToastProvider.tsx::ToastItem",
     "types::frontend/src/components/copilot/SimpleChat.tsx::AgentProgressUpdate",
     "types::frontend/src/components/copilot/SimpleChat.tsx::AttachmentFile",
@@ -230,9 +233,6 @@
     "types::frontend/src/components/editor/index.ts::WorkspaceFilePreviewBridgeProps",
     "types::frontend/src/components/editor/integration/AppLevelBridge.tsx::DispatchOpenFileFn",
     "types::frontend/src/components/editor/integration/PetriOpenFileDevBridge.tsx::DispatchOpenFileFn",
-    "types::frontend/src/components/result-studio/ResultStudioChangeSetPanel/display.tsx::AvailableEnrichmentDirection",
-    "types::frontend/src/components/result-studio/ResultStudioChangeSetPanel/display.tsx::EnrichmentDirectionChange",
-    "types::frontend/src/components/result-studio/ResultStudioChangeSetPanel/display.tsx::EnrichmentDirectionEntry",
     "types::frontend/src/hooks/useSkillStore.ts::ExecutionStatus",
     "types::frontend/src/hooks/useSkillStore.ts::OutputArtifact",
     "types::frontend/src/hooks/useSkillStore.ts::ParameterType",

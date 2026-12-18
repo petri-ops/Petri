@@ -12,9 +12,9 @@ import {
   findResultArtifactPickerOption,
   type ResultArtifactPickerGroup,
 } from '@/lib/result-artifact-display';
-import { revisionArtifactUrl, type ArtifactRevision } from '@/components/result-studio/resultStudioClient';
-import { resolveResultViewer as registryResolveResultViewer, type ResultViewerAdapter } from '@/components/result-studio/viewerRegistry';
-import { resolveResultArtifactUrl } from '@/components/result-studio/resultSurface';
+import { revisionArtifactUrl, type ArtifactRevision } from '@/components/artifact-core/resultStudioClient';
+import { resolveResultViewer as registryResolveResultViewer, type ResultViewerAdapter } from '@/components/artifact-core/viewerRegistry';
+import { resolveResultArtifactUrl } from '@/components/artifact-core/resultSurface';
 import { isTextFile, isMarkdownFile } from '@/lib/previewFileUtils';
 
 export interface SelectedArtifactProjection {

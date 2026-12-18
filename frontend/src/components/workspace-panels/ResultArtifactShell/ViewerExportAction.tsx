@@ -13,7 +13,7 @@ import React from 'react';
 import {
   viewerProfileCanExport,
   type ResultViewerAdapter,
-} from '@/components/result-studio/viewerRegistry';
+} from '@/components/artifact-core/viewerRegistry';
 import styles from './ViewerExportAction.module.css';
 
 export function ViewerExportAction({ adapter, url }: {

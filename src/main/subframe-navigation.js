@@ -6,7 +6,7 @@ const { classifySubframeNavigation: classify } = require("../../host/packages/el
 
 function trustedFrameOrigins() {
   const { resolveCore } = require('./core-utils');
-  const { trustedDesktopOrigins } = require(resolveCore('shared-backend', 'local-request-boundary'));
+  const { trustedDesktopOrigins } = require(resolveCore('shared-backend', 'core/local-request-boundary'));
   return trustedDesktopOrigins();
 }
 

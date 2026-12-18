@@ -1,6 +1,6 @@
 /**
- * W10-01 — 领域桶目录边界（packs/result-studio）+ W10-06 内核反向依赖解：
- * - RS 模块族 9 文件自 agent-tools//helpers 迁入 packs/result-studio/（领域桶第一个进驻域）
+ * W10-01 — 领域桶目录边界（packs/result）+ W10-06 内核反向依赖解：
+ * - RS 模块族 9 文件自 agent-tools//helpers 迁入 packs/result/（领域桶第一个进驻域）
  * - 内核机器层（agent-runner / loop-orchestrator）经 agent-tools barrel 消费领域符号，
  *   不再直引领域模块（R6 门禁机械化：.dependency-cruiser.cjs）
  * - 零行为变化（纯搬移 + 相对路径改 + barrel 导出新增，存量测试承索）
@@ -15,7 +15,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const PACKS = 'host/server/packs/result-studio';
+const PACKS = 'host/server/packs/result';
 
 // 统一临时 DB 自举（PETRI_DB_PATH 须在 require db.js 前生效；agent-query-result.test 同款）——
 // barrel/registry 加载链引 db，无 DB 环境模块加载即炸（基线既有现象）
@@ -46,7 +46,7 @@ const MOVED_MODULES = [
   'tool-defs.js',
 ];
 
-test('W10-01 RS 模块族 9 文件在 packs/result-studio/ 在位，旧位置清空', () => {
+test('W10-01 RS 模块族 9 文件在 packs/result/ 在位，旧位置清空', () => {
   for (const f of MOVED_MODULES) {
     assert.ok(fs.existsSync(path.join(ROOT, PACKS, f)), `领域桶缺 ${PACKS}/${f}`);
   }
@@ -92,7 +92,7 @@ test('W10-01 barrel 单入口暴露领域符号（runner/loop 消费面）', () 
 
 test('W10-01 行为锚：搬移后工具面聚合不变（tool-defs/registry 可加载、RS 域在册）', async () => {
   const defs = require(path.join(ROOT, 'host/server/agent-tools/tool-defs.js'));
-  const rsDefNames = (defs.DOMAIN_TOOL_DEFS['result-studio'] || [])
+  const rsDefNames = (defs.DOMAIN_TOOL_DEFS['result'] || [])
     .map((d) => d.function && d.function.name)
     .filter(Boolean);
   assert.ok(rsDefNames.includes('result_studio_context'), 'result_studio_context schema 在册');
@@ -100,7 +100,7 @@ test('W10-01 行为锚：搬移后工具面聚合不变（tool-defs/registry 可
   const registryPath = path.join(ROOT, 'host/server/agent-tools/registry.js');
   assert.ok(fs.existsSync(registryPath));
   const registrySrc = read('host/server/agent-tools/registry.js');
-  assert.ok(registrySrc.includes('packs/result-studio/'), 'registry 经新路径消费领域工具');
+  assert.ok(registrySrc.includes('packs/result/'), 'registry 经新路径消费领域工具');
 });
 
 // ── 逐域出核契约（每域独立 commit；对照搬移前 DOMAIN_TOOL_DEFS 计数守恒） ──

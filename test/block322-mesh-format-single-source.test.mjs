@@ -32,7 +32,7 @@ const cadBackend = read('../host/server/helpers/cad-exchange.js');
 const frontend = read('../frontend/src/lib/meshAssets.ts');
 const blender = read('../resources/model3d/blender_scene.py');
 const filesRoute = read('../host/server/routes/files.js');
-const registry = read('../frontend/src/components/result-studio/viewerRegistry.ts');
+const registry = read('../frontend/src/components/artifact-core/viewerRegistry.ts');
 const scene = read('../frontend/src/components/work-surface/Model3DScene.tsx');
 const surface = read('../frontend/src/components/work-surface/Model3DSurface.tsx');
 

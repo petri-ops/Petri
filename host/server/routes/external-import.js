@@ -18,9 +18,9 @@ const express = require('express');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const importer = require('../../shared-backend/external-agent-import');
+const importer = require('../../shared-backend/domain/external-agent-import');
 const schema = require('../../packages/shared-config/config-schema.js');
-const dataPaths = require('../../shared-backend/data-paths');
+const dataPaths = require('../../shared-backend/core/data-paths');
 
 const MAX_CONTENT_CHARS = 200_000;
 const AUDIT_MAX_BYTES = 1024 * 1024;

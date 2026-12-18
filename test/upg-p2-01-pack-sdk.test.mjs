@@ -16,8 +16,8 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-upg-p201-'));
-const packSdk = require(path.join(ROOT, 'host/shared-backend/pack-sdk.js'));
-const packRegistry = require(path.join(ROOT, 'host/shared-backend/pack-registry.js'));
+const packSdk = require(path.join(ROOT, 'host/shared-backend/compat/pack-sdk.js'));
+const packRegistry = require(path.join(ROOT, 'host/shared-backend/domain/pack-registry.js'));
 
 after(() => {
   try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows handle delay */ }
@@ -163,8 +163,8 @@ describe('安装 → 升级 → 回滚 → 卸载（pack-registry）', () => {
 
 describe('内核边界与 Golden 证据', () => {
   it('内核侧 pack-sdk / pack-registry 不 require 领域包实现', () => {
-    const sdk = fs.readFileSync(path.join(ROOT, 'host/shared-backend/pack-sdk.js'), 'utf8');
-    const reg = fs.readFileSync(path.join(ROOT, 'host/shared-backend/pack-registry.js'), 'utf8');
+    const sdk = fs.readFileSync(path.join(ROOT, 'host/shared-backend/compat/pack-sdk.js'), 'utf8');
+    const reg = fs.readFileSync(path.join(ROOT, 'host/shared-backend/domain/pack-registry.js'), 'utf8');
     const lines = `${sdk}\n${reg}`.split('\n').filter((l) => /require\s*\(/.test(l));
     assert.deepEqual(lines.filter((l) => /packs\/|petri-server\/packs|result-studio|model3d|godot/.test(l)), []);
     assert.equal(/petri-pack-(bio|create)/.test(sdk), false);

@@ -16,7 +16,7 @@ const path = require('path');
 // 事实链：Batch-2 先开 ON 跑全量回归=179 fail（测试 setup 大量不满足 FK 约束，
 // 证据 wave-3b/fk-regression-*），按预案裁决回退 OFF——但该回退提交（b4edf467）
 // W8-02 — FK 策略统一到 db-connection-policy 单源（OFF）；本文件不再本地声明。
-const { resolveDbPath, openDatabase } = require('../../shared-backend/db-connection-policy');
+const { resolveDbPath, openDatabase } = require('../../shared-backend/core/db-connection-policy');
 const DB_PATH = resolveDbPath(process.env) || path.join(__dirname, '..', 'petri.db');
 // BLOCK-379（S4 / G-17）——实例化单源：openDatabase 工厂（pragma 套装与实例化同源）
 const db = openDatabase(DB_PATH, { busyTimeoutMs: 10000, ctor: Database });
@@ -24,7 +24,7 @@ const db = openDatabase(DB_PATH, { busyTimeoutMs: 10000, ctor: Database });
 // BLOCK-520 P1 OB-003 — SQLite 写延迟观测：单点包装 prepare，仅对写语句的 run
 // 计时并交 metrics（纯内存、零依赖）。read 路径零改动，语句对象原样返回。
 try {
-  const { recordDbWrite } = require('../../shared-backend/metrics');
+  const { recordDbWrite } = require('../../shared-backend/core/metrics');
   const originalPrepare = db.prepare.bind(db);
   db.prepare = function prepareWithWriteTiming(sql, ...args) {
     const stmt = originalPrepare(sql, ...args);

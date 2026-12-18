@@ -10,11 +10,30 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 275,
+    "documentCount": 276,
     "lastUpdated": "2026-12-18",
-    "managedMarkdown": 247
+    "managedMarkdown": 248
   },
   "documents": [
+    {
+      "id": "RESULT-CORE-ORGANIZE-2026-12-18",
+      "path": "docs/result-core-organize-plan-2026-12-18.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "result-core-organize",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-18",
+      "lastVerifiedAt": "2026-12-18",
+      "tags": [
+        "result-studio",
+        "shared-backend",
+        "refactor",
+        "work-package"
+      ],
+      "notes": "整理包（先整理再抽仓第一步）：Result Studio 三处归位（前端 artifact-core / shared-backend 去 -studio 并 domain/ / pack+category→result，kernel TOOL_FAMILIES 同步+pin）+ shared-backend core/domain/compat/governance 四区切分 + barrel 39→2 收敛 + 删 2 死文件；纯改名零行为变化。HK-01 7/7、改名邻域 72/72、test:changed 2614/2606pass/7skip/1fail（UI-699 既有非本包）、ui:audit/docs:check/docs:reconcile 全绿、closeout 除 UI-699 既有红外全绿；UI-771 广播注记零代签。证据 acceptance/result-core-organize-2026-12-18/。G0 永久 maintained · G1 进行中（六序按令推进）。"
+    },
     {
       "id": "UI-LEDGER-RECONCILE-2026-12-18",
       "path": "docs/ui-ledger-reconcile-plan-2026-12-18.md",

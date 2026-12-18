@@ -37,10 +37,10 @@ import { basename, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
-// BLOCK-152 P 轨收敛：宿主→平台键推导单源（host/shared-backend/host-platform.js），
+// BLOCK-152 P 轨收敛：宿主→平台键推导单源（host/shared-backend/core/host-platform.js），
 // 本脚本历史副本 currentPlatform() 已删，构建侧与 bundle 域 / 桌面主进程同源。
 const require = createRequire(import.meta.url);
-const { deriveHostPlatform } = require('../host/shared-backend/host-platform.js');
+const { deriveHostPlatform } = require('../host/shared-backend/core/host-platform.js');
 
 const DEFAULT_PLATFORM = 'macos-arm64';
 const DEFAULT_VERSION = '1.0.0';

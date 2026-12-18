@@ -20,7 +20,7 @@
 const { spawnSync } = require('node:child_process');
 const { MAX_CHILD_STDOUT_BYTES } = require('../../../packages/kernel/lib/budget-constants.js');
 const { resolveAllowlisted } = require('./path-allowlist');
-require('../../../shared-backend/path-safe');
+require('../../../shared-backend/core/path-safe');
 const { parseUnifiedHunks, summarize } = require('./diff-helpers');
 
 const MAX_LINES_HARD_CAP = 5000;

@@ -32,7 +32,7 @@ const {
   pruneBackgroundRecords,
 } = require('./internals');
 // POST-S7 H1/B-04——执行边界消费一次性准入凭据（纯决策，不做 IO）。
-const { consumeExecutionAdmission } = require('../../../shared-backend/execution-admission');
+const { consumeExecutionAdmission } = require('../../../shared-backend/domain/execution-admission');
 
 function createCommandTools({
   withWorkspace,

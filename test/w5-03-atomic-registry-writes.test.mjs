@@ -56,7 +56,7 @@ test('W5-03 契约 3：trailingNewline 语义保持', () => {
 
 test('W5-03 契约 4：pack-registry writeInstalledPacks 走原子写（pid 唯一 tmp，无直写残留面）', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'w5-03-packs-'));
-  const { writeInstalledPacks, readInstalledPacks } = require_(path.join(ROOT, 'host/shared-backend/pack-registry.js'));
+  const { writeInstalledPacks, readInstalledPacks } = require_(path.join(ROOT, 'host/shared-backend/domain/pack-registry.js'));
   const packs = [
     { packId: 'pack-a', packRoot: '/tmp/packs/a', version: '1.0.0' },
     { packId: 'pack-b', packRoot: '/tmp/packs/b', version: '1.0.0' },

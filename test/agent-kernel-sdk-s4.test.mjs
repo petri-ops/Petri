@@ -31,11 +31,11 @@ test('S4 内核二批模块表面齐备并保持既有导出', () => {
 
 test('S4 旧路径薄 shim 已退场（直接消费 kernel 真源，无第二份实现）', () => {
   const retired = [
-  "host/shared-backend/llm-providers/model-profile.js",
-  "host/shared-backend/llm-providers/protocol-conversion.js",
-  "host/shared-backend/llm-providers/protocol-usage.js",
-  "host/shared-backend/llm-providers/stream-aggregate.js",
-  "host/shared-backend/llm-providers/dsml-guard.js",
+  "host/shared-backend/compat/llm-providers/model-profile.js",
+  "host/shared-backend/compat/llm-providers/protocol-conversion.js",
+  "host/shared-backend/compat/llm-providers/protocol-usage.js",
+  "host/shared-backend/compat/llm-providers/stream-aggregate.js",
+  "host/shared-backend/compat/llm-providers/dsml-guard.js",
   "host/server/helpers/approval/command-risk-rules.js",
   "host/server/helpers/approval/command-risk-spans.js",
   "host/server/helpers/agent/agent-execution-policy.js",

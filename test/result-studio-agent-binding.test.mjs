@@ -29,7 +29,7 @@ const {
   createResultEditProgressRecorder,
   finalizeResultEditProgress,
   projectResultStudioToolContext,
-} = require('../host/server/packs/result-studio/result-context-binding');
+} = require('../host/server/packs/result/result-context-binding');
 const { createAgentToolInterceptor } = require('../host/server/agent-tools/agent-tool-interceptor');
 
 const TOKEN = 'f'.repeat(64);
@@ -121,7 +121,7 @@ test('P4R-3 injects the bound token before required-schema validation', async ()
           },
         },
       },
-      contract: { category: 'result-studio' },
+      contract: { category: 'result' },
       handler: async (args) => ({ ok: true, args }),
     }),
     decideAgentToolCall: () => ({ decision: 'allow' }),
@@ -253,5 +253,5 @@ test('P4R-3 wires the context/progress helpers into the durable task production 
   ]) {
     assert.match(orchestratorText, pattern);
   }
-  assert.match(source('host/server/packs/result-studio/result-context-binding.js'), /已完成的阶段结论已保留/);
+  assert.match(source('host/server/packs/result/result-context-binding.js'), /已完成的阶段结论已保留/);
 });

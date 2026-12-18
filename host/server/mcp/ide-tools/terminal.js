@@ -20,7 +20,7 @@
 const pty = require('node-pty');
 const { resolveAllowlisted } = require('./path-allowlist');
 // W7-03 — IDE PTY 子进程不得继承本地请求令牌等敏感 env
-const { childEnv } = require('../../../shared-backend/child-env-sanitizer');
+const { childEnv } = require('../../../shared-backend/core/child-env-sanitizer');
 
 const SESSION_TTL_MS = 5 * 60 * 1000;
 const MAX_BUFFER_BYTES = 64 * 1024;

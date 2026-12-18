@@ -20,7 +20,7 @@ const { isPlainObject } = require('../../../packages/std/is-plain-object');
 const fs = require('node:fs');
 const path = require('node:path');
 const schema = require('../../../packages/shared-config/config-schema.js');
-const dataPaths = require('../../../shared-backend/data-paths.js');
+const dataPaths = require('../../../shared-backend/core/data-paths.js');
 
 const FAMILY = 'subagent-profile';
 const FILENAME = 'subagent-profiles.json';

@@ -10,8 +10,8 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { parseAuditLines, formatAuditEvent, projectUnifiedAudit } = require('../../shared-backend/plugin-lifecycle-audit');
-const dataPaths = require('../../shared-backend/data-paths');
+const { parseAuditLines, formatAuditEvent, projectUnifiedAudit } = require('../../shared-backend/domain/plugin-lifecycle-audit');
+const dataPaths = require('../../shared-backend/core/data-paths');
 
 const AUDIT_FILE = 'plugin-lifecycle-audit.jsonl';
 const TRUST_AUDIT_FILE = 'trust-audit.jsonl';

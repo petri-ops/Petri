@@ -31,7 +31,7 @@ const req = createRequire(path.join(coreServerRoot, 'package.json'));
 req('better-sqlite3');
 
 import { openDb, closeDb, closeAll, _reset } from '../src/database/_db-singleton.js';
-import configHelper from '../host/shared-backend/config-helper.js';
+import configHelper from '../host/shared-backend/core/config-helper.js';
 const { getBusyTimeout, setDbConfig, getDbConfig } = configHelper;
 
 function mkTmp() {

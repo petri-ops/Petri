@@ -10,7 +10,7 @@
 const fsp = require('fs/promises');
 const fs = require('fs'); // BLOCK-105 P2 — listResidentTasksLocal 用同步 fs API，原文件漏引即 ReferenceError（ESLint 首跑抓真）
 const path = require('path');
-const { assertProjectG0Compatible } = require('../../shared-backend/g0-baseline');
+const { assertProjectG0Compatible } = require('../../shared-backend/governance/g0-baseline');
 const { SENSITIVE_SEGMENTS } = require('./workspace-tools/constants');
 
 // BLOCK-92 Wave C-5 — 顶层 helpers 外迁 ./workspace-tools/internals.js（纯搬运）；

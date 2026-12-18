@@ -12,7 +12,7 @@ import { getBridge } from '@/lib/desktopBridge';
 import {
   requestedArtifactRequestKey,
   shouldApplyRequestedArtifact,
-} from '@/components/result-studio/resultSurface';
+} from '@/components/artifact-core/resultSurface';
 
 // BLOCK-92 Wave B-1 — 结果/文件打开事件 effects 簇外迁（原 ProjectWorkspace 内联，纯搬运零行为变化）。
 // 覆盖：URL 请求参数自动打开（job/artifact/file）、projectOpenResult、

@@ -16,10 +16,10 @@ const { recordFunnelEvent } = require('./helpers/observability/funnel-log');
 // 多进程互不误杀的判据依然成立。
 const INSTANCE_ID = process.env.PETRI_INSTANCE_ID || require('crypto').randomUUID();
 // BLOCK-10 PHASE 1.1 (E-019 full): busy_timeout is centralized in
-// shared-backend/config-helper so db.js + agent-task-store.js +
+// shared-backend/core/config-helper so db.js + agent-task-store.js +
 // branch-db.js + result-db.js can never drift. Defaults to 10000ms;
 // host/server boot can override via setDbConfig({ busyTimeoutMs }).
-const { getBusyTimeout } = require('../shared-backend/config-helper');
+const { getBusyTimeout } = require('../shared-backend/core/config-helper');
 
 // Retry policy configuration by error type
 const RETRY_POLICY = {
@@ -233,7 +233,7 @@ function resetRetryStats(taskId) {
 // 与 connection.js 主连接策略漂移。改走 db-connection-policy.openDatabase 单源工厂
 //（busy_timeout 注入保持 config-helper 读数），pragma 与主连接逐条一致。
 const db = (() => {
-  const { openDatabase } = require('../shared-backend/db-connection-policy');
+  const { openDatabase } = require('../shared-backend/core/db-connection-policy');
   return openDatabase(config.dbPath, { ctor: Database, busyTimeoutMs: getBusyTimeout() });
 })();
 

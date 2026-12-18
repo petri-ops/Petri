@@ -44,7 +44,7 @@ module.exports = function registerProjectionDataRoutes(app) {
   // Skills 只读清单（与 main 进程 skills:discover 同一 SDK 数据源）
   app.get('/api/skills/registry', (_req, res) => {
     try {
-      const { createDefaultSDK } = require('../../shared-backend/skills-sdk.js');
+      const { createDefaultSDK } = require('../../shared-backend/compat/skills-sdk.js');
       const sdk = createDefaultSDK();
       const skills = sdk.listSkills(); // BLOCK-177 — 行已附 disabled 旗标（管理视图）
       res.json({ ok: true, skills });
@@ -57,9 +57,9 @@ module.exports = function registerProjectionDataRoutes(app) {
   // 与 /api/skills/registry 同一注册表数据源）。Skills 页依赖三态徽章数据面。
   app.get('/api/skills/preflight', (_req, res) => {
     try {
-      const { createDefaultSDK } = require('../../shared-backend/skills-sdk.js');
+      const { createDefaultSDK } = require('../../shared-backend/compat/skills-sdk.js');
       const sdk = createDefaultSDK();
-      const preflight = require('../../shared-backend/skill-preflight.js');
+      const preflight = require('../../shared-backend/compat/skill-preflight.js');
       const loader = require('../plugin-loader');
       // BLOCK-211（W8 · C-33）：插件依赖用 plugin-loader 的单一真相做探测，
       // 与 /api/plugins/installed 同源（不在路由里另写"插件是否存在"的判断）。
@@ -114,7 +114,7 @@ module.exports = function registerProjectionDataRoutes(app) {
   app.get('/api/runtime/status', (_req, res) => {
     const status = { r: { installed: false, path: null }, python: { installed: false, path: null } };
     try {
-      const { getExecutor } = require('../../shared-backend/executors');
+      const { getExecutor } = require('../../shared-backend/compat/executors');
       for (const lang of ['r', 'python']) {
         try {
           const executor = getExecutor(lang);
@@ -142,7 +142,7 @@ module.exports = function registerProjectionDataRoutes(app) {
   // 领域包安装记录（与桌面 pack:list-installed 同一 dataDir/packs/installed.json）
   app.get('/api/packs/installed', (_req, res) => {
     try {
-      const packRegistry = require('../../shared-backend/pack-registry');
+      const packRegistry = require('../../shared-backend/domain/pack-registry');
       const packs = packRegistry.readInstalledPacks(resolveDataDir());
       res.json({
         ok: true,
@@ -173,7 +173,7 @@ module.exports = function registerProjectionDataRoutes(app) {
   // 领域包可装发现（与桌面 pack:list-available 同一 pack-registry 逻辑 + 已装标记）
   app.get('/api/packs/available', (_req, res) => {
     try {
-      const packRegistry = require('../../shared-backend/pack-registry');
+      const packRegistry = require('../../shared-backend/domain/pack-registry');
       const available = packRegistry.discoverAvailablePacks({ projectRoot: resolveRepoRoot() });
       const installedIds = new Set(packRegistry.readInstalledPacks(resolveDataDir()).map((p) => p.packId));
       res.json({

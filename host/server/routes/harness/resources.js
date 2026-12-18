@@ -24,7 +24,7 @@
 const fs = require('fs');
 const cacheManager = require('../../cache-manager');
 const db = require('../../db');
-const { createRuntimeResourceSnapshot } = require('../../../shared-backend/runtime-resource-snapshot');
+const { createRuntimeResourceSnapshot } = require('../../../shared-backend/core/runtime-resource-snapshot');
 const {
   buildRemoteSnapshot,
   createRemoteSnapshotCache,

@@ -25,8 +25,8 @@
     "host/packages/kernel/policy/permissions-contract.js::single-cell": 3,
     "host/server/agent-tools/agent-tool-policy.js::h5ad": 1,
     "host/server/db/schema.js::single-cell": 2,
-    "host/shared-backend/capability-bundles.js::wgcna": 3,
-    "host/shared-backend/project-modality.js::single-cell": 1
+    "host/shared-backend/domain/capability-bundles.js::wgcna": 3,
+    "host/shared-backend/domain/project-modality.js::single-cell": 1
   },
   "compat": [
     {
@@ -48,13 +48,13 @@
       "reason": "guest 权限 legacy 别名，存量权限 JSON 零迁移兼容读取。"
     },
     {
-      "key": "host/shared-backend/capability-bundles.js::wgcna",
+      "key": "host/shared-backend/domain/capability-bundles.js::wgcna",
       "category": "runtime-bundle-identity",
       "owner": "runtime provisioning",
       "reason": "运行时下载包 ID/URL/hash 契约；改名会使已发布运行时制品失配。"
     },
     {
-      "key": "host/shared-backend/project-modality.js::single-cell",
+      "key": "host/shared-backend/domain/project-modality.js::single-cell",
       "category": "legacy-modality-value",
       "owner": "BLOCK-230",
       "reason": "存量项目 modality 基础兼容值；未知值回落 general，存量不迁移。"

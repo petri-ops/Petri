@@ -16,9 +16,9 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const packRegistry = require('../../shared-backend/pack-registry');
-const { resolveDataDir } = require('../../shared-backend/data-paths');
-const { validateSurfaceWritesDecl } = require('../../shared-backend/pack-write-bridge-contract');
+const packRegistry = require('../../shared-backend/domain/pack-registry');
+const { resolveDataDir } = require('../../shared-backend/core/data-paths');
+const { validateSurfaceWritesDecl } = require('../../shared-backend/domain/pack-write-bridge-contract');
 const {
   resolvePackAssetPath,
   mimeForPackAsset,
@@ -26,7 +26,7 @@ const {
 const {
   MAX_EXTENSION_MODALITIES,
   normalizeModalities,
-} = require('../../shared-backend/project-modality');
+} = require('../../shared-backend/domain/project-modality');
 
 const LIMITS = Object.freeze({
   views: 50,

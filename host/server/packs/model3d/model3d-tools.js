@@ -26,8 +26,8 @@ const { buildModel3dArtifactRecords } = require('../../helpers/model3d/model3d-a
 const {
   authorizeProject,
 } = require('../../agent-tools/workspace-tools/internals');
-const { createResultStudioRepository } = require('../../../shared-backend/result-studio-repository');
-const { registerModel3DExportRevision } = require('../../../shared-backend/model3d-revision-bridge');
+const { createResultStudioRepository } = require('../../../shared-backend/domain/result-repository');
+const { registerModel3DExportRevision } = require('../../../shared-backend/domain/model3d-revision-bridge');
 
 async function projectWorkspace(ctx = {}) {
   const projectId = typeof ctx.projectId === 'string' ? ctx.projectId.trim() : '';

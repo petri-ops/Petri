@@ -4,7 +4,7 @@ import { AnnotatablePdfPane } from '@/components/annotations/AnnotatablePdfPane'
 import { dispatchPetriEvent, petriEvents, type ImageQuoteArtifact } from '@/lib/events';
 import type { AnnotationScope, AnnotationTaskTarget } from '@/lib/annotations';
 import styles from '@/pages/project-workspace.module.css';
-import type { ArtifactRevision } from '@/components/result-studio/resultStudioClient';
+import type { ArtifactRevision } from '@/components/artifact-core/resultStudioClient';
 
 /**
  * resultAnnotation.tsx — BLOCK-219 Q6 结果面批注接线（从 1329 行的 shell 抽出）。

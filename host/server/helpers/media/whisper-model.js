@@ -12,7 +12,7 @@ const path = require('path');
 const {
   defaultDownload,
   streamingSha256,
-} = require('../../../shared-backend/capability-provisioning.js');
+} = require('../../../shared-backend/domain/capability-provisioning.js');
 
 const HF_BASE = 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main';
 

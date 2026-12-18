@@ -4,8 +4,8 @@ import { unknownText } from './unknownText';
  *
  * G0-RS3 — 前端选择上下文：把用户在表格/图上的交互变成 Agent 可理解的结构化选择。
  *
- * 契约镜像自 host/shared-backend/artifact-interaction.js 与
- * host/shared-backend/result-studio-contracts.js（SelectionContext v1）。
+ * 契约镜像自 host/shared-backend/domain/artifact-interaction.js 与
+ * host/shared-backend/domain/result-contracts.js（SelectionContext v1）。
  * 两侧的字段名与枚举必须一致；后端是权威，本文件不得引入第三套词汇。
  *
  * 核心不变量：

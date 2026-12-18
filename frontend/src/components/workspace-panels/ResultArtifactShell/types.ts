@@ -1,7 +1,7 @@
 // HOST-REFACTOR-F3 — ResultArtifactShell 共享类型（原文件内联 props / 预览可用性类型原样外迁，零行为变化）。
 import type { Project, ToolJob } from '@/lib/project-types';
 import type { HarnessWorkflowJobState } from '@/lib/harness-client';
-import type { ResultSurfaceMode } from '@/components/result-studio/resultSurface';
+import type { ResultSurfaceMode } from '@/components/artifact-core/resultSurface';
 import type { ActiveArtifact } from '../ResultView/types';
 
 /** ResultArtifactShell 宿主入参（原文件内联签名原样外迁）。 */

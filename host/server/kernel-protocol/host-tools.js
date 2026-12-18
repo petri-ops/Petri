@@ -8,7 +8,7 @@
  * 旧扁平结果/错误字符串、executeToolCall 项目工作区桥接与 CATALOG 元数据。
  */
 
-const { PROTOCOL_TOOL_NAMES, getProtocolToolCatalogEntry } = require('../../shared-backend/kernel-protocol-tools.js');
+const { PROTOCOL_TOOL_NAMES, getProtocolToolCatalogEntry } = require('../../shared-backend/domain/kernel-protocol-tools.js');
 const {
   EXEC_TOOL_NAMES,
   sanitizeExecValue,

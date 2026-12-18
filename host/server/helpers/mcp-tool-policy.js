@@ -10,7 +10,7 @@ const { isPlainObject } = require('../../packages/std/is-plain-object');
  * `host/packages/shared-config/config-schema.js` 的 `mcp-tool-policy` 族。
  *
  * 三条现状纪律：
- *  ① 落点 = `<dataDir>/mcp-tool-policy.json`，目录走 `shared-backend/data-paths`（W4b 单源）；
+ *  ① 落点 = `<dataDir>/mcp-tool-policy.json`，目录走 `shared-backend/core/data-paths`（W4b 单源）；
  *  ② 读侧宽容：文件缺失/损坏/非法条目一律不抛，非法条目**只丢该条**（其余策略照常生效）；
  *  ③ 未配置的工具 = `DEFAULTS`（启用、60s、auto）——与接线前的行为逐字相同，
  *     所以"没配过任何策略"等价于零行为变化（这是本包能被安全回退的前提）。
@@ -24,7 +24,7 @@ const { isPlainObject } = require('../../packages/std/is-plain-object');
 const fs = require('node:fs');
 const path = require('node:path');
 const schema = require('../../packages/shared-config/config-schema.js');
-const dataPaths = require('../../shared-backend/data-paths.js');
+const dataPaths = require('../../shared-backend/core/data-paths.js');
 
 const FAMILY = 'mcp-tool-policy';
 const FILENAME = 'mcp-tool-policy.json';

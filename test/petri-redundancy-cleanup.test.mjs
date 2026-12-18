@@ -15,8 +15,8 @@ const readJson = (rel) => JSON.parse(read(rel));
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 
 const DELETED_SHIMS = [
-  'host/shared-backend/llm-providers/dashscope-vision.js',
-  'host/shared-backend/llm-providers/dashscope.js',
+  'host/shared-backend/compat/llm-providers/dashscope-vision.js',
+  'host/shared-backend/compat/llm-providers/dashscope.js',
   'host/shared-backend/loop-controller.js',
   'host/shared-backend/loop-stall-resume.js',
   'host/server/helpers/approval/permissions-contract.js',
@@ -110,7 +110,7 @@ test('删档 5：零引用导出/类型已裁剪，未确认的公共面相容�
     assert.match(pluginManager, new RegExp(`^  ${name},$`, 'm'), `公共导出表声明保留项未强制删除: ${name}`);
   }
 
-  const viewer = read('frontend/src/components/result-studio/viewerRegistry.ts');
+  const viewer = read('frontend/src/components/artifact-core/viewerRegistry.ts');
   assert.equal(viewer.includes('function viewerProfileCanCompare'), false, '零引用且无内部引用的未用函数已删除');
   const packData = read('frontend/src/lib/workSurface/packResultData.ts');
   assert.equal(packData.includes('usePackResultData'), false, '零引用且无内部引用的未用 hook 已删除');

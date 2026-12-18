@@ -1,0 +1,162 @@
+✔ 恒等红线：⋃ DOMAIN_TOOL_DEFS 与 TOOL_DEFS 逐引用一致（工具集零遗漏） (4.66475ms)
+✔ S4 扩面：19 域+all 类目集（DOMAIN_TOOL_DEFS 全覆盖）、session 底座、θ=0.80 (0.100542ms)
+✔ buildToolRouteDecisionRequest：state 截 600 字 + criteria 与类目集一致（校准同形） (0.148166ms)
+✔ CP-10 转正：无 env/无 stored 配置默认启用（route 尝试出站；失败回退全量） (85.581084ms)
+✔ env 杀开关仍最高：PETRI_JEV_TOOL_ROUTE=0 → guard_disabled 零出站 (0.5985ms)
+✔ guard 开 + 缺 key：no_key 回退全量 (12.516833ms)
+✔ guard 开 + 超时：timeout 回退全量 (4.063625ms)
+✔ 红线：choice 不在类目集内必拒（伪造域） (2.158375ms)
+✔ 弃权：family=all 高置信 → 不收窄（安全阀） (2.826291ms)
+✔ 低置信：workspace + conf < 0.80 → 回退全量 (12.19725ms)
+✔ 采纳：workspace + conf ≥ 0.80 → route true (10.708458ms)
+✔ 收窄器：workspace 路由 = workspace ∪ session（保序、无名 schema 保守保留） (0.652417ms)
+✔ 收窄器：未知域/缺映射 → 原样全量（保守） (0.142541ms)
+✔ S4 扩面回归钉：generate 路由保留 generate.*；未映射新域仍保守保留（宁全勿缺） (0.453459ms)
+✔ BLOCK-121 回归钉：任何域收窄下 run_tool（分析执行入口）恒在场 (0.678666ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T05-19-02-570Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+✅ [2026-12-18T05:19:03.170Z] [executors] registered: r
+✅ [2026-12-18T05:19:03.171Z] [executors] registered: python
+✅ [2026-12-18T05:19:03.172Z] [storage] registered: local
+✅ [2026-12-18T05:19:03.172Z] [storage] capabilities declared: local
+✅ [2026-12-18T05:19:03.172Z] [storage] active: local
+✔ F1 契约① plan/bind 链：bind 链形成点注册 pending revision 后，下游可跑且 saveWorkflowGraph 产生 2 节点 1 边 (756.348125ms)
+✔ F1 契约② 链形成点注册 = pending ChangeSet + preview revisions：绝不自动 adopt，is_current 语义不被触碰 (387.45875ms)
+✔ F1 契约③ 幂等：同 job 重复触发链形成点注册，Revision/ChangeSet 均不翻倍 (368.481167ms)
+✔ F1 契约④ selection→enrichment：selection 链形成点注册 pending revision 后，selection lineage 可解析并持久化为 1 边 (414.252875ms)
+✔ F1 补刃⑤ plan 链 run：下游 job manifest 输入带 lineage（经 resultStudioInputLineage 选项）且权威图 ≥1 边 (569.176042ms)
+✔ F1 补刃⑥ ensureChainRevisions 注册成功后权威图落库：graph 行存在且节点数随链增长 (564.624792ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+[L5-5] 例外行数台账：下降 0 项 / 反涨 0 项 / 无 grant 读数 0 项（拆分进度登记，见 BLOCK-409 plan §7）
+✔ L5-3 注释更正：branch-db 路径解析注释改为「曾两套入口/现已委托单源」时态（不再误导后续审计） (3.264375ms)
+✔ L5-4 销号：L-49「warn 计数入棘轮」= L0-6 quality:lint:ledger 交付（独立于 B-31 抑制域棘轮） (14.855875ms)
+✔ L5-1 负测：core-utils 之外不得定义 resolveCore/resolveCoreRoot（植入第五份 mirror 必红） (25.910042ms)
+✔ L5-1 附带修复：terminal snapshot command 不再丢子路径（mirror 丢参 bug） (6.677042ms)
+✔ L5-2 跨表锚：CONTRACTS ⊆ TOOL_METADATA（源码键扫描——registry 有 DB 侧效应不可整模块导入） (6.025083ms)
+✔ L5-2 文档定性统一：backlog 2c 行加第五轮复核注记（职责分离+跨表锚；四轮蓝图「合一」按 registry 现状为准） (1.974ms)
+✔ L5-6 engines：三份 package.json node>=24 对齐（机械锚） (2.163875ms)
+✔ L5-6/L-85：@docusaurus/tsconfig 零声明零消费（退役核验） (8.218958ms)
+✔ L5-5 例外台账：超预算例外已全部清偿（0 项；HOST-REFACTOR-F3 后） (3.207458ms)
+✔ 工作包登记：FEATURE-SLIMMING-S3-2026-12-18 与 plan 范围在场 (25.755291ms)
+✔ 发现面折叠索引：已登记、可发现、指向历史面（不删文件） (7.214208ms)
+✔ Result Studio 内核资产退役注记 + compareVersions 命名注记在场 (8.00575ms)
+✔ 零删除：三件历史证据与 S1/S2 证据仍在 (0.163416ms)
+✔ 证据契约：REPORT + 红绿/定向/基线证据 + impact-map 规则在场 (4.467333ms)
+✔ 前端目录：artifact-core 在场，result-studio 旧目录已退场 (5.34775ms)
+✔ 前端代码面无残留 components/result-studio import 路径 (1086.553833ms)
+✔ shared-backend 四区切分：根目录只剩 index.js + package.json + 四区 (1.321167ms)
+✔ barrel 导出面冻结：仅 configure + initSharedBackend (5.588166ms)
+✔ result-studio-* 模块已去 -studio 后缀并入 domain/result-* (49.532625ms)
+✔ 两个零引用死文件已删除 (0.113917ms)
+✔ pack 与工具分类：packs/result 在场，result-studio 旧名退场 (1.415917ms)
+✅ [2026-12-18T05:19:03.194Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T05:19:03.195Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T05:19:03.195Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T05:19:03.195Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T05:19:03.195Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T05:19:03.195Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T05:19:03.195Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T05:19:03.195Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T05:19:03.195Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T05:19:03.195Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T05:19:03.374Z] [executors] registered: r
+✅ [2026-12-18T05:19:03.375Z] [executors] registered: python
+✅ [2026-12-18T05:19:03.376Z] [storage] registered: local
+✅ [2026-12-18T05:19:03.377Z] [storage] capabilities declared: local
+✅ [2026-12-18T05:19:03.377Z] [storage] active: local
+⚠️ [2026-12-18T05:19:03.436Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T05:19:03.436Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T05:19:03.436Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T05:19:03.436Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T05:19:03.436Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T05:19:03.436Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✔ P4R-3 projects only the current Artifact hint and opaque token into tool context (4.293333ms)
+✔ P6 binds an advanced-drawer scientific acknowledgement outside model tool arguments (0.224ms)
+✔ P7 projects an explicit completion contract for Composer actions and read-only helpers (0.069667ms)
+✔ P4R-3 auto-binds a missing token only for context-bound Result Studio tools (0.121667ms)
+✔ P4R-3 injects the bound token before required-schema validation (2.520334ms)
+✔ P4R-3 never replaces an explicit stale token with the current one (0.076708ms)
+✔ P4R-3 replaces transport redaction with the click-time bound token (0.062792ms)
+✔ P4R-3 does not invent a token when the Composer context is absent or malformed (0.050916ms)
+✔ P4R-3 records bounded five-stage progress and preserves terminal failure (0.241125ms)
+✔ P4R-3 uses one executable finalizer for returned provider errors and normal cancellation (0.194083ms)
+✔ P4R-3 wires the context/progress helpers into the durable task production path (1.936792ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ skill-kit-repo.pin.json 与 host/packages/skill-sdk 包级符号链接一致 (2.144041ms)
+✔ gate:skill-kit 脚本通过 (263.967042ms)
+✔ Petri 侧 adapter 为薄壳（零实现副本），宿主注入面由 skill-kit-config 集中提供 (3.655166ms)
+✔ 宿主注入生效：内置技能发现 / PETRI_USER_DATA_DIR 口径 / 偏好落点与形状表单源 (94.631833ms)
+✅ [2026-12-18T05:19:03.355Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T05:19:03.355Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T05:19:03.355Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T05:19:03.355Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T05:19:03.355Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T05:19:03.355Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T05:19:03.355Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T05:19:03.355Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T05:19:03.355Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T05:19:03.355Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T05:19:03.506Z] [executors] registered: r
+✅ [2026-12-18T05:19:03.507Z] [executors] registered: python
+✅ [2026-12-18T05:19:03.508Z] [storage] registered: local
+✅ [2026-12-18T05:19:03.508Z] [storage] capabilities declared: local
+✅ [2026-12-18T05:19:03.508Z] [storage] active: local
+⚠️ [2026-12-18T05:19:03.552Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T05:19:03.552Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T05:19:03.552Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T05:19:03.552Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T05:19:03.552Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T05:19:03.552Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✔ W10-01 RS 模块族 9 文件在 packs/result/ 在位，旧位置清空 (1.173458ms)
+✔ W10-01 内核机器层零直引 packs/（源码面） (11.703708ms)
+✔ W10-01 R6 门禁规则在 dependency-cruiser 配置在位 (4.162709ms)
+✔ W10-01 barrel 单入口暴露领域符号（runner/loop 消费面） (706.056667ms)
+✔ W10-01 行为锚：搬移后工具面聚合不变（tool-defs/registry 可加载、RS 域在册） (0.464084ms)
+✔ W10-01 逐域：packs/<domain>/ 在位、旧位置清空、schema 聚合不变、消费面经新路径 (7.655125ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ W10-02 可用性注册表只登记有真实未装态的域 (1.370333ms)
+✔ W10-02 未登记域/核心域工具永不被裁 (1.016667ms)
+✔ W10-02 明确不可用域被裁（fail-closed 探测成功路径） (1.484167ms)
+✔ W10-02 fail-open：探测异常=可用（不因探测 bug 砍能力） (0.233166ms)
+✔ W10-02 PETRI_TOOL_DEFS_FULL=1 强制全量（审计开关） (0.113292ms)
+✔ W10-02 resolveToolDefsForContext 叠加域过滤且 knowledge-console 白名单优先生效 (171.304917ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ W8-09 barrel 仍导出 configure（消费者的唯一用途） (17.680625ms)
+✔ W8-09 agentWorkflow 由 configure 内部直引消费（A-003 注入不得删） (1.049625ms)
+✔ W8-09 导出面冻结（收敛后）：2 导出 configure + initSharedBackend (0.837875ms)
+ℹ tests 72
+ℹ suites 0
+ℹ pass 72
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3657.98625

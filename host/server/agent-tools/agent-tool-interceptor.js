@@ -3,7 +3,7 @@
 const { decideAgentToolCall, enrichDecisionWithTier } = require('./agent-tool-policy');
 const { getToolEntry, listBuiltinToolNames } = require('./registry');
 const { preflightWorkspaceTool } = require('./workspace-tools');
-const { bindResultStudioContextToken } = require('../packs/result-studio/result-context-binding');
+const { bindResultStudioContextToken } = require('../packs/result/result-context-binding');
 // BLOCK-243 — 编辑参数批准后的原始指纹→生效参数替换（一次性，执行前再校验）。
 const {
   callFingerprint,
@@ -450,7 +450,7 @@ function createAgentToolInterceptor(options = {}) {
     // 拨硬需先完成全调用面审计——S4 配套）。
     let executionAdmission = null;
     try {
-      const { issueExecutionToken } = require('../../shared-backend/execution-admission');
+      const { issueExecutionToken } = require('../../shared-backend/domain/execution-admission');
       const admissionTaskId = (ctx && ctx.taskId) || null;
       const admissionFingerprint = decision.guardKey || (name ? `tool:${name}` : 'tool:unknown');
       const admissionCtx = { tool: name || null, accessMode: (ctx && ctx.accessMode) || null };

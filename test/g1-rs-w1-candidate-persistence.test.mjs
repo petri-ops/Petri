@@ -18,7 +18,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sha = (v) => crypto.createHash('sha256').update(v).digest('hex');
 
 test('W1 子步2 HK-01：可证明 enrichment 产物经 ensureChainRevisions 真落 pending candidate（不自动 adopt）', () => {
-  const { ensureChainRevisions } = require(path.join(ROOT, 'host/shared-backend/result-changeset-service.js'));
+  const { ensureChainRevisions } = require(path.join(ROOT, 'host/shared-backend/domain/result-changeset-service.js'));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-w1-candidate-'));
   try {
     // 构造可证明产物：磁盘文件 + provenance.sha256 + script snapshot
@@ -80,7 +80,7 @@ test('W1 子步2 HK-01：可证明 enrichment 产物经 ensureChainRevisions 真
 });
 
 test('W1 子步2 HK-01：adopt 门不可绕过——非 adopted cohort 不得取得 replay proof', () => {
-  const repo = fs.readFileSync(path.join(ROOT, 'host/shared-backend/result-studio-repository.js'), 'utf-8');
+  const repo = fs.readFileSync(path.join(ROOT, 'host/shared-backend/domain/result-repository.js'), 'utf-8');
   assert.match(repo, /replay_proof_source_not_adopted/);
   assert.match(repo, /change_set_adoption_cohort_incoherent|exact complete adopted Revision cohort/i);
   // 未放宽：仍是 preview_ready/adopted 两态门

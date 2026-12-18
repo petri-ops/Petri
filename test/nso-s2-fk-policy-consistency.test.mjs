@@ -6,7 +6,7 @@
  * 直至 S2 按裁决落地。本门把「策略=唯一真相」钉成机械规则，防再漂移：
  *   - 后端连接（host/server/db/connection.js）：foreign_keys 必须为 OFF；
  *   - 桌面单例（src/database/_db-singleton.js openDb）：foreign_keys 必须为 ON（A-007.8）；
- *   - 策略模块（shared-backend/db-connection-policy.js）：不得再出现与两处现状矛盾的
+ *   - 策略模块（shared-backend/core/db-connection-policy.js）：不得再出现与两处现状矛盾的
  *     foreign_keys 开关声明（基础 pragma 集合刻意不含 FK，注释记录分歧现状）。
  */
 import { fileURLToPath } from 'node:url';
@@ -21,7 +21,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('S2-G08/W8-02 策略单源 foreign_keys=OFF（BLOCK-372 → W8-02 统一，源码钉）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'host/shared-backend/db-connection-policy.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'host/shared-backend/core/db-connection-policy.js'), 'utf8');
   assert.match(src, /foreign_keys = OFF/, '策略模块必须统一 foreign_keys = OFF');
   assert.doesNotMatch(src, /foreign_keys = ON/, '策略不得出现 ON pragma（ON 需独立清偿大包）');
 });

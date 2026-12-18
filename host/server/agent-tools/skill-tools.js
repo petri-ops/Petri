@@ -14,7 +14,7 @@
  *  - 不投影 skill_execute：执行面 v1 维持 Skills 页显式触发与外部 MCP 客户端
  *    通道；模型只读手册不自动执行（BLOCK-157 plan §2 裁决）。
  *
- * 数据源单源 = host/shared-backend/skill-registry.js（与 Skills 页、skills:check、
+ * 数据源单源 = host/shared-backend/compat/skill-registry.js（与 Skills 页、skills:check、
  * MCP server 侧同一注册表；懒加载单例，加载失败如实降级不抛）。
  */
 
@@ -28,7 +28,7 @@ let _skillPrefs = null;
 function getSkillPrefs() {
   if (_skillPrefs === null) {
     try {
-      _skillPrefs = require('../../shared-backend/skill-prefs.js');
+      _skillPrefs = require('../../shared-backend/compat/skill-prefs.js');
     } catch {
       _skillPrefs = false;
     }
@@ -43,7 +43,7 @@ function getRegistry() {
     return _registry;
   }
   try {
-    const { SkillRegistry } = require('../../shared-backend/skill-registry');
+    const { SkillRegistry } = require('../../shared-backend/compat/skill-registry');
     _registry = new SkillRegistry();
   } catch (e) {
     console.warn('[skill-tools] SkillRegistry require failed:', e && e.message);
@@ -182,7 +182,7 @@ async function tool_skill_preflight(args = {}) {
   }
   let preflight;
   try {
-    preflight = require('../../shared-backend/skill-preflight');
+    preflight = require('../../shared-backend/compat/skill-preflight');
   } catch (e) {
     return { ok: false, error: 'preflight_unavailable', message: e && e.message ? e.message : String(e) };
   }

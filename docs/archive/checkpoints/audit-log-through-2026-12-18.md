@@ -20,3 +20,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-18T02:46:46.772Z -->
 最后更新：2026-12-18（✅ **FEATURE-SLIMMING-S1-2026-12-18 收口对账补正**：S1 收口对账发现并补 4 处漏项（零产品代码）——①隐藏红灯 test/block404-l0-criteria-gates.test.mjs L0-8（post-k7 单源未随 S1 规则/文档增量重生成，test:changed 未路由）→ 重生成单源（rules 487→488 / docs 269→270 / managed 241→242 / nodeTests 495→496）后 15/15 绿；②docs/project-workspace-handoff.md 与 docs/next-steps-roadmap.md 补回写 S1 收口/启动行；③审计 §3 S1 行「加命名注记」未纳入本包（owner 发令仅 410 桩与注册点）→ 记遗留候选留待 S3/另裁；④impact-map block404 规则补 patterns（docs/DOC-REGISTRY.json + test/impact-map.json）防再漏路由；复跑 test:changed/docs:check/closeout 全绿后 commit/push。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-18T05:17:16.229Z -->
+最后更新：2026-12-18（🔵 **FEATURE-SLIMMING-S2-2026-12-18 启动（active · 串行槽位）**：用户发令「行的 S1-S4逐个整完」——S2 死代码逐案清理核验：knip 保留面 250 键复核 0 真死候选、零删除、基线不下调；红线=不删证据/不重开冻结项/不碰 S3-S4；HK-01 红绿先行 + 定向测试 + closeout + commit/push。G0 永久 maintained · G1 进行中（六序按令推进）。）

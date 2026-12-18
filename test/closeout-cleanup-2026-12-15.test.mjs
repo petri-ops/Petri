@@ -57,7 +57,7 @@ test('收尾3：canonical JSON/helper/常量/导出清理落地且边界不破',
   assert.ok(stableStringify(deep).includes('[object Object]'), 'depth guard 必须生效');
   for (const rel of [
     'host/packages/kernel/loop/loop-contract.js', 'host/packages/kernel/harness/harness-state.js',
-    'host/shared-backend/artifact-profiles.js', 'host/shared-backend/result-ref-transaction-schema.js',
+    'host/shared-backend/domain/artifact-profiles.js', 'host/shared-backend/domain/result-ref-transaction-schema.js',
     'host/server/helpers/automation/workflow-script.js', 'host/server/helpers/scene3d.js',
   ]) {
     const text = read(rel);

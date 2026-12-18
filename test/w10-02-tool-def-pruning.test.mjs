@@ -42,7 +42,7 @@ const names = (defs) => defs.map((d) => d.function.name);
 test('W10-02 可用性注册表只登记有真实未装态的域', () => {
   assert.deepEqual(Object.keys(AV.DOMAIN_AVAILABILITY).sort(), ['generate', 'godot', 'model3d']);
   // 内核内置域不登记（恒可用）
-  assert.ok(!('result-studio' in AV.DOMAIN_AVAILABILITY));
+  assert.ok(!('result' in AV.DOMAIN_AVAILABILITY));
   assert.ok(!('svg' in AV.DOMAIN_AVAILABILITY));
 });
 

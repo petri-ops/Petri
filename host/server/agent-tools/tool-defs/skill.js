@@ -8,7 +8,7 @@
 
 // L2-4（蓝图 L-05）：source enum 由 SOURCE_PRIORITY 同源派生（含 pack）——与 MCP 侧
 // skillSourceEnum()（mcp/registry.js）同一真相源，模型按真实来源传参不再被 schema 拒。
-const { SOURCE_PRIORITY } = require('../../../shared-backend/skill-registry');
+const { SOURCE_PRIORITY } = require('../../../shared-backend/compat/skill-registry');
 
 module.exports = [
   {

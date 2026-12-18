@@ -9,8 +9,8 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { ARTIFACT_SCHEMA_VERSION } = require('../../shared-backend/schema-versions');
-const { validateResultStudioDescriptor } = require('../../shared-backend/result-studio-plugin-sdk');
+const { ARTIFACT_SCHEMA_VERSION } = require('../../shared-backend/core/schema-versions');
+const { validateResultStudioDescriptor } = require('../../shared-backend/domain/result-plugin-sdk');
 
 function createPluginManifestModule({ ensureScientificTaskConfirmationHookRegistered }) {
   function _walkFiles(dir) {

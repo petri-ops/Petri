@@ -37,7 +37,7 @@ async function backendJson(endpoint, init) {
 
 function readInstalledPacks(dataDir) {
   try {
-    const registry = require(resolveCore('shared-backend/pack-registry'));
+    const registry = require(resolveCore('shared-backend/domain/pack-registry'));
     return registry.readInstalledPacks(dataDir) || [];
   } catch {
     return [];

@@ -33,7 +33,7 @@ process.on('exit', () => { try { fs.rmSync(tmpRoot, { recursive: true, force: tr
 
 const dbMod = require_(path.join(ROOT, 'host/server/db.js'));
 const project = dbMod.createProject({ name: 'tool2-workspace-exec', description: '', modality: 'general', workspacePath: workspaceDir });
-const catalog = require_(path.join(ROOT, 'host/shared-backend/kernel-protocol-tools.js'));
+const catalog = require_(path.join(ROOT, 'host/shared-backend/domain/kernel-protocol-tools.js'));
 const toolDefs = require_(path.join(ROOT, 'host/server/agent-tools/tool-defs.js'));
 const workspaceInternals = require_(path.join(ROOT, 'host/server/agent-tools/workspace-tools/internals.js'));
 const { createHostToolRegistry } = require_(path.join(ROOT, 'host/server/kernel-protocol/host-tools.js'));

@@ -1,7 +1,7 @@
 /**
  * annotations.ts — BLOCK-219 Q6 批注契约（前端镜像）。
  *
- * 权威在 `host/shared-backend/result-annotation-contracts.js`：枚举、上限、归一化
+ * 权威在 `host/shared-backend/domain/result-annotation-contracts.js`：枚举、上限、归一化
  * 语义都以后端为准，本文件只做三件事：
  *   1. 把同一组词汇表达成类型（越界即编译错，不靠约定）；
  *   2. 提供**纯函数**把指针拖拽变成归一化矩形（跨缩放可复现的唯一算法）；

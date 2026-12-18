@@ -8,7 +8,7 @@ const crypto = require('crypto');
 const fsp = require('fs/promises');
 const path = require('path');
 // BLOCK-511 S3.1c — 子进程 env 凭据剥离共用单源
-const { sanitizeChildEnv } = require('../../../shared-backend/child-env-sanitizer');
+const { sanitizeChildEnv } = require('../../../shared-backend/core/child-env-sanitizer');
 const { spawn } = require('child_process');
 const { StringDecoder } = require('string_decoder');
 
@@ -47,7 +47,7 @@ function errorResult(error, message, extra = {}) {
 // 假安全面），进程级 env 令牌已被红测实证可被 `printenv` 读回绕过。删除后命令判定只剩
 // 「默认放行 + 风险可见 + 严格模式开关」，默认放行裁决（2026-11-05）不变。
 // 一次性执行凭据的正路 = execution-admission 内核（拦截器策略点签发、执行边界校验消耗，
-// 见 shared-backend/execution-admission.js），不再走「令牌文本嵌命令」形态。
+// 见 shared-backend/domain/execution-admission.js），不再走「令牌文本嵌命令」形态。
 const MAX_COMMAND_BYTES = 64 * 1024;
 const EXEC_TOKEN_ENV = 'PETRI_WORKSPACE_EXEC_TOKEN'; // 已停用（检测到即告警，恒忽略）
 const STRICT_MODE_HINT = '严格模式可一键恢复硬拦：设环境变量 PETRI_EXEC_STRICT_DENYLIST=1';

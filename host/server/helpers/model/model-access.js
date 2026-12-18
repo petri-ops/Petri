@@ -14,7 +14,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const dataPaths = require('../../../shared-backend/data-paths.js');
+const dataPaths = require('../../../shared-backend/core/data-paths.js');
 
 const FAMILY = 'model-access';
 const STORE_FILENAME = 'model-access.json';

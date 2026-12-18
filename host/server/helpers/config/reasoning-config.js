@@ -3,7 +3,7 @@
 /**
  * helpers/reasoning-config.js — 推理档位配置面（BLOCK-200 P2）。
  *
- * 把此前硬编码在 `host/shared-backend/llm-providers/thinking-level.js:38/41/44/73-85`
+ * 把此前硬编码在 `host/shared-backend/compat/llm-providers/thinking-level.js:38/41/44/73-85`
  * 的三件事变成注册表声明 + 设置页可编辑：默认档位、Anthropic high 档预算、逐协议档位映射。
  *
  * 三条纪律：

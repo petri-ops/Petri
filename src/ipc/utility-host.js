@@ -14,7 +14,7 @@ const fs = require('node:fs');
 const { resolveCore } = require('../main/core-utils');
 const {
   evaluateForkAdmission, reduceHostState, auditHostEvent,
-} = require(resolveCore('shared-backend', 'utility-host-decision'));
+} = require(resolveCore('shared-backend', 'domain/utility-host-decision'));
 
 const ACTIVE = new Map(); // packId -> { child, status, startedAt, entry }
 const START_TIMEOUT_MS = 30_000;
@@ -34,7 +34,7 @@ function appendAudit(event) {
 
 function enabledPack(packId) {
   try {
-    const registry = require(resolveCore('shared-backend', 'pack-registry'));
+    const registry = require(resolveCore('shared-backend', 'domain/pack-registry'));
     const records = registry.readInstalledPacks(dataDir());
     const record = records.find((item) => item && item.packId === packId);
     return record && record.enabled !== false && record.packRoot ? record : null;

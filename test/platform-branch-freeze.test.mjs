@@ -80,22 +80,22 @@ const BASELINE = new Set([
   'host/server/mcp/ide-tools/diff.js',
   'host/server/mobile-gateway/index.js',
   'host/server/mobile-gateway/tunnel.js',
-  'host/shared-backend/capability-bundles.js',
+  'host/shared-backend/domain/capability-bundles.js',
   // BLOCK-152 P 轨：宿主→平台键推导单源（deriveHostPlatform 缺省参数读宿主），
   // 三副本收敛落点——capability-bundles.js / build-r-bundle.mjs / runtime.js 的
   // 平台映射分支均迁入此处，登记即留痕。
-  'host/shared-backend/host-platform.js',
+  'host/shared-backend/core/host-platform.js',
   // MAIN-REPO-EXTRACT E4：执行器真源迁至本地独立仓 ../petri-host-sdk（host/packages/host-executors 为符号链接，本扫描不跟随）；Petri 侧薄 adapter 不含平台分支。
-  'host/shared-backend/result-studio-lifecycle.js',
-  'host/shared-backend/runtime-paths.js',
-  'host/shared-backend/runtime-resource-probe.js',
-  'host/shared-backend/runtime-resource-snapshot.js',
-  'host/shared-backend/tool-resource-sampler.js',
+  'host/shared-backend/domain/result-lifecycle.js',
+  'host/shared-backend/core/runtime-paths.js',
+  'host/shared-backend/core/runtime-resource-probe.js',
+  'host/shared-backend/core/runtime-resource-snapshot.js',
+  'host/shared-backend/core/tool-resource-sampler.js',
   'scripts/block63-p1-live.mjs',
   'scripts/block63-p4-live.cjs',
   'scripts/block83-p1-plugin-live.cjs',
   // BLOCK-152 P 轨收缩：build-r-bundle.mjs 的 currentPlatform 副本已删（改
-  // require host/shared-backend/host-platform.js 单源），文件内已无
+  // require host/shared-backend/core/host-platform.js 单源），文件内已无
   // process.platform 读取，按基线存活纪律同步移出。
   'scripts/build-win-r-runtime-artifact.mjs',
   'scripts/build-win-runtime-artifact.mjs',
@@ -164,7 +164,7 @@ const BASELINE = new Set([
   'test/federation.test.mjs',
   'test/harness-workspace-tools.test.mjs',
   'test/remote-resource-snapshot.test.mjs',
-  'test/result-studio-lifecycle.test.mjs',
+  'test/result-lifecycle.test.mjs',
   'test/scripts-platform-contract.test.mjs',
   // BLOCK-323 — observe 实机腿在隔离栈里读 process.platform 判平台分支（mac 侧端口/截图路径差异），
   // 落地时漏登记本基线（2026-11-02 BLOCK-331 收口时抓出并补登）：dev-only 一次性 flow，不收敛。

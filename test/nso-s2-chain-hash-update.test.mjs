@@ -19,11 +19,11 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const Database = require('better-sqlite3');
-const { ensureResultStudioSchema } = require('../host/shared-backend/result-studio-schema.js');
-const { ensureResultWorkflowGraphSchema } = require('../host/shared-backend/result-workflow-graph.js');
-const { ensureResultRefTransactionSchema } = require('../host/shared-backend/result-ref-transaction-schema.js');
-const { createResultStudioRepository } = require('../host/shared-backend/result-studio-repository.js');
-const { computeRevisionChainHash } = require('../host/shared-backend/result-studio-contracts.js');
+const { ensureResultStudioSchema } = require('../host/shared-backend/domain/result-schema.js');
+const { ensureResultWorkflowGraphSchema } = require('../host/shared-backend/domain/result-workflow-graph.js');
+const { ensureResultRefTransactionSchema } = require('../host/shared-backend/domain/result-ref-transaction-schema.js');
+const { createResultStudioRepository } = require('../host/shared-backend/domain/result-repository.js');
+const { computeRevisionChainHash } = require('../host/shared-backend/domain/result-contracts.js');
 
 function buildFixture() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 's2-chain-'));
@@ -56,7 +56,7 @@ test('S2-G09 业务列 UPDATE（reproducibility_status→verified）重算链哈
   const fx = buildFixture();
   try {
     fx.insert('fam', 1, 'hash-A'); // 夹具插入即建链（与 insertRevision 同构）
-    const { _test } = require('../host/shared-backend/result-studio-repository.js');
+    const { _test } = require('../host/shared-backend/domain/result-repository.js');
     const chainOf = (r) => computeRevisionChainHash(r.prev_chain_hash, {
       revisionId: r.revision_id, revisionOrdinal: r.revision_ordinal, artifactId: r.artifact_id,
       outputHash: r.output_hash, validationStatus: r.validation_status,

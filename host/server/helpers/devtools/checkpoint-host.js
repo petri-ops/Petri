@@ -3,13 +3,13 @@
 /**
  * helpers/checkpoint-host.js — BLOCK-335 P1 checkpoint 宿主原语生产实现。
  *
- * 复用 shared-backend/workspace-checkpoint（BLOCK-176 CP-17，git 无副作用快照），
+ * 复用 shared-backend/domain/workspace-checkpoint（BLOCK-176 CP-17，git 无副作用快照），
  * 不建第二快照机制。授权镜像 recipe 原语（authorizeProject）；ssh 项目无本地工作树
  * → 诚实拒绝。ref 由调用方（workflow journal / REST 响应）持久化，跨进程回滚
  * 因进程内登记表缺席而 fail-closed（诚实边界，不伪造可回滚）。
  */
 
-const workspaceCheckpoint = require('../../../shared-backend/workspace-checkpoint');
+const workspaceCheckpoint = require('../../../shared-backend/domain/workspace-checkpoint');
 
 const CHECKPOINT_ACTIONS = Object.freeze(['create', 'rollback', 'list']);
 

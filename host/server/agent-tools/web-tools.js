@@ -26,7 +26,7 @@ const config = require('../helpers/web/web-search-config');
 const policy = require('../helpers/web-fetch-policy');
 const { searchWeb } = require('../helpers/web/web-search-provider');
 // QODER-L1/L2 — 行为合同输出投影（additive：只补 summary/authority，不改出网/正文/审计）
-const { projectSearchResults, projectFetchMetadata } = require('../../shared-backend/web-result-projection');
+const { projectSearchResults, projectFetchMetadata } = require('../../shared-backend/domain/web-result-projection');
 
 /** 抓取正文进模型上下文的上限（字符）。超限截断并如实标注。 */
 const FETCH_TEXT_LIMIT = 20000;

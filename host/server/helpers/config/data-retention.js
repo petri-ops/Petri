@@ -10,13 +10,13 @@ const { isPlainObject } = require('../../../packages/std/is-plain-object');
  *  ② **删除是显式动作**：`applyRetention` 默认 `dryRun:true`，且删除还必须显式 `allowDelete:true`；
  *  ③ **规划是纯函数**：`planRetention({entries, config, now})` 只做分类，不碰文件系统（便于离线断言）。
  *
- * 目录一律走 W4b 的 `shared-backend/data-paths`（不许在这里再写 env 回落链）。
+ * 目录一律走 W4b 的 `shared-backend/core/data-paths`（不许在这里再写 env 回落链）。
  */
 
 const fs = require('node:fs');
 const path = require('node:path');
 const schema = require('../../../packages/shared-config/config-schema.js');
-const dataPaths = require('../../../shared-backend/data-paths.js');
+const dataPaths = require('../../../shared-backend/core/data-paths.js');
 
 const FAMILY = 'data-retention';
 const FILENAME = 'data-retention.json';

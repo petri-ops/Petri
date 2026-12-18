@@ -3,7 +3,7 @@
 // KERNEL-SDK-S7：实现已迁入 host/packages/kernel-adapters/loop/harness-integration.js（注入式宿主依赖）。
 // 本文件为 Petri 宿主薄 binder（registry/agent-tool-policy/db/plans/loop-decision/schema-versions 注入）。
 const { createHarnessIntegration } = require('../../../packages/kernel-adapters/loop/harness-integration.js');
-const { TOOL_CONTRACT_VERSION } = require('../../../shared-backend/schema-versions');
+const { TOOL_CONTRACT_VERSION } = require('../../../shared-backend/core/schema-versions');
 const { MAX_VERIFY_RETRIES } = require('../decision/loop-decision');
 
 module.exports = createHarnessIntegration({

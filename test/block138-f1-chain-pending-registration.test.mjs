@@ -7,17 +7,17 @@
 //
 // 语义依据（仓内已验证事实，本文件按其构造，不重复勘探）：
 //   - insertRevision 强制 changeSetId 且写入 is_current=0
-//     （host/shared-backend/result-studio-repository.js:139-183）
+//     （host/shared-backend/domain/result-repository.js:139-183）
 //   - validateLineage 仅要求 input.lineage.sourceRevisionId 经 repository.getRevision
-//     解析到已持久化 Revision 行（host/shared-backend/result-workflow-graph.js:286-362）——
+//     解析到已持久化 Revision 行（host/shared-backend/domain/result-workflow-graph.js:286-362）——
 //     行存在即可 = pending 未 adopt 即可解锁血缘
 //   - plan/bind 链形成点 = tool_run_tool op=bind_artifact
 //     （host/server/agent-tools/learning.js:769-813）
 //   - selection 链形成点 = 裸 job artifact 的 context 解析
-//     （host/server/packs/result-studio/result-context-tools.js:150-179，无 Revision 即
+//     （host/server/packs/result/result-context-tools.js:150-179，无 Revision 即
 //     context_artifact_not_open——AUDIT-LOG 🟡 2026-10-02 blocker B1 / attempt-3 实据）
 //   - selection→enrichment 下游 lineage 形状 = tool_result_selection_run 所发
-//     resultStudioInputLineage（host/server/packs/result-studio/result-selection-tools.js:590-602，
+//     resultStudioInputLineage（host/server/packs/result/result-selection-tools.js:590-602，
 //     kind:'selection'）
 //
 // 覆盖：
@@ -73,14 +73,14 @@ const db = require(join(REPO_ROOT, 'host', 'server', 'db.js'));
 const learning = require(join(REPO_ROOT, 'host', 'server', 'agent-tools', 'learning.js'));
 const {
   resolveResultStudioContext,
-} = require(join(REPO_ROOT, 'host', 'server', 'packs', 'result-studio', 'result-context-tools.js'));
+} = require(join(REPO_ROOT, 'host', 'server', 'packs', 'result', 'result-context-tools.js'));
 const pluginLoader = require(join(REPO_ROOT, 'host', 'server', 'plugin-loader.js'));
-const { createResultStudioRepository } = require(join(REPO_ROOT, 'host', 'shared-backend', 'result-studio-repository'));
-const { buildAuthoritativeWorkflowGraph } = require(join(REPO_ROOT, 'host', 'shared-backend', 'result-workflow-graph'));
-const { bindProjectRepository } = require(join(REPO_ROOT, 'host', 'shared-backend', 'git-repository-binding'));
-const { computeExecutionProvenanceHash } = require(join(REPO_ROOT, 'host', 'shared-backend', 'execution-provenance'));
-const { validateSelectionContext } = require(join(REPO_ROOT, 'host', 'shared-backend', 'result-studio-contracts'));
-const pluginSdk = require(join(REPO_ROOT, 'host', 'shared-backend', 'result-studio-plugin-sdk'));
+const { createResultStudioRepository } = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/result-repository'));
+const { buildAuthoritativeWorkflowGraph } = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/result-workflow-graph'));
+const { bindProjectRepository } = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/git-repository-binding'));
+const { computeExecutionProvenanceHash } = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/execution-provenance'));
+const { validateSelectionContext } = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/result-contracts'));
+const pluginSdk = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/result-plugin-sdk'));
 
 function sha256(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -680,8 +680,8 @@ test('F1 契约④ selection→enrichment：selection 链形成点注册 pending
 // ---------------------------------------------------------------------------
 function installChainRunFakeExecutor(fx, context, captured) {
   const registryModule = require(join(REPO_ROOT, 'host', 'server', 'mcp', 'registry'));
-  const { collectExecutionInputs } = require(join(REPO_ROOT, 'host', 'shared-backend', 'artifact-manifest'));
-  const { createExecutionProvenance } = require(join(REPO_ROOT, 'host', 'shared-backend', 'execution-provenance'));
+  const { collectExecutionInputs } = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/artifact-manifest'));
+  const { createExecutionProvenance } = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/execution-provenance'));
   const originalCallTool = registryModule.callTool;
   registryModule.callTool = async function fakeChainRunCallTool(toolId, params, options = {}) {
     captured.calls.push({ toolId, params, options });
@@ -880,7 +880,7 @@ test('F1 补刃⑥ ensureChainRevisions 注册成功后权威图落库：graph �
   // 勘误（红侧规格修正）：rootToolJobId 的平台权威语义=拓扑根（唯一无入边上游），
   // 由 buildAuthoritativeWorkflowGraph 写死（result-workflow-graph.js:671 authoritativeRootJobId）
   // 并由 persistWorkflowGraph 的 content-addressed integrity 校验强制
-  // （result-studio-repository.js:70-82，digest 按 rootToolJobId+nodes+edges 重算——
+  // （result-repository.js:70-82，digest 按 rootToolJobId+nodes+edges 重算——
   // root=source 的行根本落不了库）。2 节点 1 边链的权威根=首步上游 job；
   // 下游在图内由 nodes/edges 断言钉死（lineage 闭包含上游=上游为根）。
   assert.equal(grown.rootToolJobId, fx.upstreamJob.id, '增长图以权威上游根为根（拓扑根=唯一无入边首步 job，下游经 lineage 闭包含入）');

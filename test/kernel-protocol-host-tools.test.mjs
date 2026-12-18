@@ -32,7 +32,7 @@ process.on('exit', () => { try { fs.rmSync(tempRoot, { recursive: true, force: t
 
 const dbMod = require_(path.join(ROOT, 'host/server/db.js'));
 const project = dbMod.createProject({ name: 'host-tools-test', description: '', modality: 'general', workspacePath: workspaceDir });
-const catalog = require_(path.join(ROOT, 'host/shared-backend/kernel-protocol-tools.js'));
+const catalog = require_(path.join(ROOT, 'host/shared-backend/domain/kernel-protocol-tools.js'));
 const { createHostToolRegistry } = require_(path.join(ROOT, 'host/server/kernel-protocol/host-tools.js'));
 const { createKernelProtocolService } = require_(path.join(ROOT, 'host/server/kernel-protocol/service.js'));
 const { createProtocolApprovalService, fingerprintFor } = require_(path.join(ROOT, 'host/server/kernel-protocol/approval.js'));

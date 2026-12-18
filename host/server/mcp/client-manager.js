@@ -16,7 +16,7 @@
 
 const crypto = require('node:crypto');
 // BLOCK-511 S3.1c — 子进程环境凭据剥离单源
-const { sanitizeChildEnv } = require('../../shared-backend/child-env-sanitizer');
+const { sanitizeChildEnv } = require('../../shared-backend/core/child-env-sanitizer');
 const settings = require('../helpers/mcp-settings');
 const oauthProvider = require('./oauth-provider');
 const oauthStore = require('../helpers/mcp-oauth-store');

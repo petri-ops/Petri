@@ -47,8 +47,8 @@ let _childEnv = null;
 function safeChildEnv() {
   if (!_childEnv) {
     let mod;
-    try { mod = require(resolveCore("shared-backend", "child-env-sanitizer.js")); }
-    catch { mod = require(path.join(path.dirname(path.dirname(__dirname)), 'host', 'shared-backend', 'child-env-sanitizer.js')); }
+    try { mod = require(resolveCore("shared-backend", "core/child-env-sanitizer.js")); }
+    catch { mod = require(path.join(path.dirname(path.dirname(__dirname)), 'host', 'shared-backend', 'core/child-env-sanitizer.js')); }
     _childEnv = mod.childEnv;
   }
   return _childEnv();

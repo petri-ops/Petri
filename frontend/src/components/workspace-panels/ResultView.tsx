@@ -8,7 +8,7 @@
 import React from 'react';
 import type { Project, ToolJob } from '@/lib/project-types';
 import { type HarnessWorkflowJobState } from '@/lib/harness-client';
-import { type ResultSurfaceMode } from '@/components/result-studio/resultSurface';
+import { type ResultSurfaceMode } from '@/components/artifact-core/resultSurface';
 
 
 // ── BLOCK-9.2 PHASE 2: types + helpers extracted to ./ResultView/{types,helpers} ──

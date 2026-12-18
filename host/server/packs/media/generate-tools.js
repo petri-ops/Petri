@@ -12,7 +12,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { buildGeneratedArtifactUrl } = require('../../routes/generated-file');
 const { buildWorkspaceArtifactUrl } = require('../../helpers/model3d/model3d-artifact-projection');
-const { resolveDataDir } = require('../../../shared-backend/data-paths');
+const { resolveDataDir } = require('../../../shared-backend/core/data-paths');
 
 const DEFAULT_PACK_DIR = path.resolve(__dirname, '..', '..', '..', '..', 'resources', 'built-in-packs', 'petri-pack-create');
 
@@ -178,7 +178,7 @@ function verifyGeneratedDescriptor(descriptor, outDir, kind, urlFor = null) {
 function resolveCredential(provider, options) {
   if (Object.prototype.hasOwnProperty.call(options, 'apiKey')) return options.apiKey;
   const { createCredentialStore } = require('../../helpers/credential-store');
-  const { resolveDataDir } = require('../../../shared-backend/data-paths');
+  const { resolveDataDir } = require('../../../shared-backend/core/data-paths');
   return createCredentialStore({ settingsDir: resolveDataDir() }).get(provider);
 }
 

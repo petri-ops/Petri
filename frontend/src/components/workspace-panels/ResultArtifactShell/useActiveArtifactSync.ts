@@ -4,8 +4,8 @@ import { useEffect } from 'react';
 import type { ToolJob } from '@/lib/project-types';
 import type { ArtifactInteractionManifest, ArtifactSelection } from '@/lib/artifact-selection';
 import type { ResultArtifactKind, ResultArtifactRecord } from '@/lib/result-manifest';
-import type { ArtifactRevision } from '@/components/result-studio/resultStudioClient';
-import { isSameActiveArtifactProjection, withHydratedArtifactIdentity } from '@/components/result-studio/activeArtifactProjection';
+import type { ArtifactRevision } from '@/components/artifact-core/resultStudioClient';
+import { isSameActiveArtifactProjection, withHydratedArtifactIdentity } from '@/components/artifact-core/activeArtifactProjection';
 import type { ActiveArtifact, JobResult } from '../ResultView/types';
 import type { PreviewAvailability } from './types';
 

@@ -72,10 +72,10 @@ test('A1 HK-01：用户可见失败路径走既有 error-log + reasonCode', () =
 });
 
 test('A1 HK-01：零新依赖——error-log 为既有单源', () => {
-  const el = read('host/shared-backend/error-log.js');
+  const el = read('host/shared-backend/core/error-log.js');
   assert.match(el, /function logError\(/);
   assert.match(el, /function getLastWriteError\(/);
-  for (const rel of ['host/shared-backend/error-log.js', ...TARGETS]) {
+  for (const rel of ['host/shared-backend/core/error-log.js', ...TARGETS]) {
     assert.doesNotMatch(read(rel), /require\(['"](winston|pino|bunyan|loglevel)['"]\)/);
   }
 });
@@ -84,7 +84,7 @@ test('A1 HK-01：reasonCode + 上下文真实落 error-log JSONL（复用 OB-004
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'a1-errorlog-'));
   const logFile = path.join(tmp, 'petri-errors.log');
   const script = `
-    const { logError, readRecentErrors } = require(${JSON.stringify(path.join(ROOT, 'host/shared-backend/error-log.js'))});
+    const { logError, readRecentErrors } = require(${JSON.stringify(path.join(ROOT, 'host/shared-backend/core/error-log.js'))});
     logError('a1.hk01.probe', new Error('probe'), { reasonCode: 'A1_HK01_PROBE', jobId: 'j_probe' });
     setTimeout(async () => {
       const rows = await readRecentErrors(10);

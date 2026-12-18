@@ -127,11 +127,11 @@ async function loadPlatformCompat() {
   return mod.default || mod;
 }
 
-// getPythonRuntimeExecutable 住在 host/shared-backend/runtime-paths.js，
+// getPythonRuntimeExecutable 住在 host/shared-backend/core/runtime-paths.js，
 // 不在 platform-compat（后者只有 getRuntimeBinCandidates）。必须导入真实模块，
 // 否则判定会退化成 undefined 而误报 Python 未命中。
 async function loadRuntimePaths() {
-  const p = path.join(REPO_ROOT, 'host', 'shared-backend', 'runtime-paths.js');
+  const p = path.join(REPO_ROOT, 'host', 'shared-backend', 'core/runtime-paths.js');
   const mod = await import(pathToFileURL(p).href);
   return mod.default || mod;
 }

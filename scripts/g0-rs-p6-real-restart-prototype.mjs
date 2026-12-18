@@ -48,10 +48,10 @@ const Database = require(require.resolve('better-sqlite3', {
   paths: [path.join(ROOT, 'host', 'server'), ROOT],
 }));
 const { createResultStudioRepository } = require(
-  path.join(ROOT, 'host/shared-backend/result-studio-repository.js')
+  path.join(ROOT, 'host/shared-backend/domain/result-repository.js')
 );
 const { RExecutor } = require(
-  path.join(ROOT, 'host/shared-backend/executors/r-executor.js')
+  path.join(ROOT, 'host/shared-backend/compat/executors/r-executor.js')
 );
 
 function invariant(condition, code, detail = null) {

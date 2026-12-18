@@ -22,7 +22,7 @@ const CANDIDATE_STATUSES = Object.freeze(['pending_approval', 'approved', 'publi
 const CANDIDATE_ID_RE = /^cand_[a-z0-9_-]{4,48}$/;
 
 function defaultDataDir() {
-  try { return require('../../../shared-backend/data-paths').resolveDataDir(); } catch {
+  try { return require('../../../shared-backend/core/data-paths').resolveDataDir(); } catch {
     return process.env.PETRI_LOCAL_DATA_DIR || process.cwd();
   }
 }
@@ -156,7 +156,7 @@ function readIncidents(sqlite, limit = 500) {
 function distillIncidentsToLessons({ sqlite, limit = 500 } = {}) {
   if (!sqlite) return { ok: false, error: 'sqlite_required', lessons: [] };
   const incidents = readIncidents(sqlite, limit);
-  const distiller = require('../../../shared-backend/lesson-distiller');
+  const distiller = require('../../../shared-backend/domain/lesson-distiller');
   const lessons = distiller.distillLessons(incidents);
   let stored = 0;
   try {

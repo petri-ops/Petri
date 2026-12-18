@@ -1,20 +1,17 @@
 /**
- * shared-backend/index.js — barrel 导出 + 注入口
+ * shared-backend/index.js — barrel 导出 + 注入口（RESULT-CORE-ORGANIZE 收敛后）
  *
- * 让 `require('shared-backend')` 真正可用（CLAUDE.md 声称的 barrel 之前不存在，
- * 断点1 补上）。同时聚合各子模块的 configure 注入点，调用方只需一次：
+ * 导出面收敛为宿主唯一消费面：`configure`（注入 getConfig/aiUsage/projectHarnessWorkflowJob）
+ * + `initSharedBackend`（R/Python 执行器 + 本地存储注册）。其余模块一律按 zone 路径直引：
+ *   core/ · domain/ · compat/ · governance/
  *
- *   require('shared-backend').configure({
- *     getConfig: () => require('./config'),
- *     recordAiUsage: require('./helpers/ai-usage').recordAiUsage,
- *   });
- *
+ * 历史：原 barrel 39 导出中 37 个外部零消费（W8-09 实测），收敛后仅保留真实消费面。
  * 斩断 shared-backend 对 petri-server 的反向 require（分仓前置；BLOCK-30 P1 起 py-server 已摘除）。
  */
 
-const configHelper = require('./config-helper');
+const configHelper = require('./core/config-helper');
 const aiUsageHelper = require('../packages/kernel-adapters/lib/ai-usage-helper.js');
-const init = require('./init');
+const init = require('./core/init');
 
 // configure 聚合：转发给 config-helper + ai-usage-helper + agent-workflow
 function configure(provider) {
@@ -28,7 +25,7 @@ function configure(provider) {
   }
   // A-003: inject projectHarnessWorkflowJob into agent-workflow (breaks shared-backend → petri-server reverse require)
   if (provider.projectHarnessWorkflowJob) {
-    const { agentWorkflow } = module.exports;
+    const agentWorkflow = require('./domain/agent-workflow');
     if (agentWorkflow && typeof agentWorkflow.configure === 'function') {
       agentWorkflow.configure({ projectHarnessWorkflowJob: provider.projectHarnessWorkflowJob });
     }
@@ -38,46 +35,4 @@ function configure(provider) {
 module.exports = {
   configure,
   initSharedBackend: init.initSharedBackend,
-  // 子模块直接导出（调用方可按需 require）
-  logger: require('../packages/kernel-adapters/lib/logger.js'),
-  errorLog: require('./error-log'),
-  redaction: require('../packages/kernel/lib/redaction.js'),
-  pathSafe: require('./path-safe'),
-  executionContext: require('./execution-context'),
-  agentWorkflow: require('./agent-workflow'),
-  capabilityProvisioning: require('./capability-provisioning'),
-  capabilityBundles: require('./capability-bundles'),
-  scientificTaskSpec: require('./scientific-task-spec'),
-  scientificTaskPlanner: require('./scientific-task-planner'),
-  scientificTaskConfirmation: require('./scientific-task-confirmation'),
-  executionProvenance: require('./execution-provenance'),
-  deliveryManifest: require('./delivery-manifest'),
-  scientificReplayPackage: require('./scientific-replay-package'),
-  runtimeResourceSnapshot: require('./runtime-resource-snapshot'),
-  artifactProfiles: require('./artifact-profiles'),
-  resultStudioPluginSdk: require('./result-studio-plugin-sdk'),
-  resultStudioLifecycle: require('./result-studio-lifecycle'),
-  resultStudioQualification: require('./result-studio-qualification'),
-  resultStudioEvidenceBundle: require('./result-studio-evidence-bundle'),
-  g0Baseline: require('./g0-baseline'),
-  g0TruthProjection: require('./g0-truth-projection'),
-  g0DurableState: require('./g0-durable-state'),
-  g0ScientificAccuracy: require('./g0-scientific-accuracy'),
-  g0ReproducibilityLab: require('./g0-reproducibility-lab'),
-  g0AdaptiveRuntime: require('./g0-adaptive-runtime'),
-  g0ModelMemoryCost: require('./g0-model-memory-cost'),
-  g0ObservableExperience: require('./g0-observable-experience'),
-  g0CapabilitySupplyChain: require('./g0-capability-supply-chain'),
-  g0SecurityPermission: require('./g0-security-permission'),
-  g0ResilienceLab: require('./g0-resilience-lab'),
-  executors: require('./executors'),
-  storage: require('./storage'),
-  llmProviders: require('../packages/kernel-adapters/providers/index.js'),
-  // config-helper 也暴露（执行器/storage 内部改读它，Step 2）
-  configHelper,
-  aiUsageHelper,
-  // BLOCK-220 — 旧 `tool-registry.js`（内联 10 个生信工具、零消费）已删除：
-  // 工具注册唯一源 = `host/server/tool-registry.js`（pack `registry/tool-registry.json` 驱动）。
-  // Phase 1: Skill Registry (Skills 层注册与发现)
-  skillRegistry: require('./skill-registry'),
 };

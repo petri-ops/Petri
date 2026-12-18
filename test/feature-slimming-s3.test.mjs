@@ -51,11 +51,11 @@ test('发现面折叠索引：已登记、可发现、指向历史面（不删�
 });
 
 test('Result Studio 内核资产退役注记 + compareVersions 命名注记在场', () => {
-  assert.ok(exists('frontend/src/components/result-studio/README.md'), 'RS 目录注记在场');
-  const rs = read('frontend/src/components/result-studio/README.md');
+  assert.ok(exists('frontend/src/components/artifact-core/README.md'), '产物内核目录注记在场');
+  const rs = read('frontend/src/components/artifact-core/README.md');
   assert.match(rs, /退役/);
   assert.match(rs, /artifact|产物内核/);
-  assert.match(rs, /不(要)?重命名|不改目录名/);
+  assert.match(rs, /artifact-core|归 core|归入 core/);
   const mac = read('src/macos-oss-updater.js');
   assert.match(mac, /windows-release-updater/, 'compareVersions 复用关系命名注记在场');
   const win = read('src/windows-release-updater.js');

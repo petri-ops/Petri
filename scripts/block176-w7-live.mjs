@@ -37,8 +37,8 @@ record('A.skills-check-dual-format', /PASS/.test(skillsCheckOut) && /9 SKILL\.md
   skillsCheckOut.trim().split('\n').filter((l) => l.includes('产品 Skill 校验')).join(' ').slice(0, 200) || skillsCheckOut.slice(-200));
 
 // B[CP-21]：preflight 真实探测（注册表=真实仓）
-const { SkillRegistry } = require(path.join(ROOT, 'host/shared-backend/skill-registry.js'));
-const { preflightAll } = require(path.join(ROOT, 'host/shared-backend/skill-preflight.js'));
+const { SkillRegistry } = require(path.join(ROOT, 'host/shared-backend/compat/skill-registry.js'));
+const { preflightAll } = require(path.join(ROOT, 'host/shared-backend/compat/skill-preflight.js'));
 const registry = new SkillRegistry();
 const all = registry.discover();
 const mdCount = all.filter((s) => s._format === 'skill-md').length;
@@ -88,7 +88,7 @@ record('B.preflight-tri-state', ['available', 'installable', 'missing_deps', 'bl
 
   // 复核：重新探测（PATH 已含本地 bin；用 preflightSkill=真实 which/where 面，
   // 不用 checkSkillDeps 纯函数缺省 hasBin=()=>true 的假阳性通道）
-  const { probeBinSync, preflightSkill } = require(path.join(ROOT, 'host/shared-backend/skill-preflight.js'));
+  const { probeBinSync, preflightSkill } = require(path.join(ROOT, 'host/shared-backend/compat/skill-preflight.js'));
   const afterBin = probeBinSync('defuddle');
   const skillDefuddle = registry.get('defuddle');
   const after = preflightSkill(skillDefuddle);

@@ -19,7 +19,7 @@ import {
 import { artifactName } from './ResultView/helpers';
 import type { JobResultFile } from './ResultView/types';
 import { formatPreviewText } from '@/lib/previewFileUtils';
-import { resolveResultViewerAdapter } from '@/components/result-studio/resultSurface';
+import { resolveResultViewerAdapter } from '@/components/artifact-core/resultSurface';
 import type { ArtifactPinSnapshot } from './ArtifactPinPane';
 
 const authHeaders = (): Record<string, string> => {

@@ -11,25 +11,25 @@ import { Lightbox } from '@/components/ui/Lightbox';
 import { petriEvents, dispatchPetriEvent } from '@/lib/events';
 import { artifactKindLabel } from '@/lib/result-manifest';
 import { findResultArtifactPickerOption } from '@/lib/result-artifact-display';
-import { ResultStudioChangeSetPanel } from '@/components/result-studio/ResultStudioChangeSetPanel';
-import { RevisionCodeView } from '@/components/result-studio/RevisionCodeView';
-import { shouldShowWorkflowBar } from '@/components/result-studio/resultFirstScreen';
-import { setResultScrollPosition } from '@/components/result-studio/resultScrollMemory';
+import { ResultStudioChangeSetPanel } from '@/components/artifact-core/ResultStudioChangeSetPanel';
+import { RevisionCodeView } from '@/components/artifact-core/RevisionCodeView';
+import { shouldShowWorkflowBar } from '@/components/artifact-core/resultFirstScreen';
+import { setResultScrollPosition } from '@/components/artifact-core/resultScrollMemory';
 import {
   describeTruthStatus,
   beginResultSurfaceMeasure,
   RESULT_SURFACE_PERFORMANCE_MARKS,
-} from '@/components/result-studio/resultSurface';
-import { viewerProfileCanSelect } from '@/components/result-studio/viewerRegistry';
-import { CompactResultNavigator } from '@/components/result-studio/CompactResultNavigator';
+} from '@/components/artifact-core/resultSurface';
+import { viewerProfileCanSelect } from '@/components/artifact-core/viewerRegistry';
+import { CompactResultNavigator } from '@/components/artifact-core/CompactResultNavigator';
 // BLOCK-138 P1 — 血缘形态切换（条带默认 + LineageGraph 画布并存，plan D1）
-import { LineageViewSwitch } from '@/components/result-studio/LineageViewSwitch';
+import { LineageViewSwitch } from '@/components/artifact-core/LineageViewSwitch';
 // BLOCK-140 P0 — 多 artifact 分屏：钉住=视图级快照（plan D1），副栏 result 模式专属
 import { ArtifactPinPane } from './ArtifactPinPane';
 // BLOCK-142 切片 E — md/xlsx/pdf 三 viewer（注册表 spreadsheet/markdown/pdf adapter 的挂载面）
 import { SegmentBoundary } from '@/components/shell/SegmentBoundary';
 import { useArtifactTextSelection } from './ResultArtifactShell/useArtifactTextSelection';
-import { resolveResultArtifactUrl } from '@/components/result-studio/resultSurface';
+import { resolveResultArtifactUrl } from '@/components/artifact-core/resultSurface';
 import { artifactKindIcon, workflowStageLabel } from './ResultView/helpers';
 import styles from '@/pages/project-workspace.module.css';
 import { useResultArtifactModel } from './ResultArtifactShell/useResultArtifactModel';

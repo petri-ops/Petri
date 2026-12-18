@@ -12,7 +12,7 @@
  */
 
 import React, { useCallback, useState } from 'react';
-import type { ResultSurfaceMode, ResultViewerAdapter } from '@/components/result-studio/resultSurface';
+import type { ResultSurfaceMode, ResultViewerAdapter } from '@/components/artifact-core/resultSurface';
 import styles from './ArtifactPinPane.module.css';
 
 /** 钉住时刻捕获的视图级快照：产物名 + renderPreview 渲染载荷（非取数句柄）。 */

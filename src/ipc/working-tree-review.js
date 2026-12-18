@@ -14,14 +14,14 @@ const CHANNELS = require('./channels');
 //   git:working-tree-revert      → git-adapter.revertPaths
 //   agent:task-done              → main→renderer 通知（webContents.send）
 //
-// 路径入参统一走 host/shared-backend/git-adapter.js 的 assertSafePathspecs。
+// 路径入参统一走 host/shared-backend/domain/git-adapter.js 的 assertSafePathspecs。
 // ============================================================
 
 const path = require('path');
 const fs = require('fs');
 const { ipcMain, app } = require('electron');
 const { resolveCore } = require('../main/core-utils');
-const { GitAdapterError } = require(resolveCore('shared-backend/git-adapter'));
+const { GitAdapterError } = require(resolveCore('shared-backend/domain/git-adapter'));
 const { createSenderGuard } = require('./_sender-guard');
 // BLOCK-92 Wave D1 — 模块级 helpers 外迁 ./working-tree-review/*（纯搬运零行为变化）：
 // context（项目工作区/adapter 装配/safeInvoke）/ repository-init（git init 引导）/
@@ -34,7 +34,7 @@ const { diffForReview, parseDiffFiles, buildReversePatchForReject } = require('.
 const { _writeRejectEntry } = require('./working-tree-review/reject-store');
 // BLOCK-152 H 轨 — commitReview hunk 级 stage 面分类已随 commitReview 操作外迁 ./working-tree-review/commit-review.js。
 // BLOCK-176 CP-17 — 工作树 checkpoint 安全网（shared-backend 共享层；R5 放行面）。
-const { createCheckpoint, rollbackToCheckpoint } = require(resolveCore('shared-backend/workspace-checkpoint'));
+const { createCheckpoint, rollbackToCheckpoint } = require(resolveCore('shared-backend/domain/workspace-checkpoint'));
 // HOST-REFACTOR-F3 — Commit Review 操作实现 + 历史只读 helper 外迁 ./working-tree-review/*（纯搬运零行为变化）。
 const { commitReview } = require('./working-tree-review/commit-review');
 const { assertSha, commitDiffParsed } = require('./working-tree-review/history-helpers');

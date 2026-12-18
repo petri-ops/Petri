@@ -22,7 +22,7 @@ test('W5-07：uncaughtException 条目同步落盘后 exit 1（真进程回归�
   const logFile = path.join(dataDir, 'petri-errors.log');
   const childScript = [
     `process.env.PETRI_ERROR_LOG_FILE = ${JSON.stringify(logFile)};`,
-    `const { installProcessErrorHandlers } = require(${JSON.stringify(path.join(ROOT, 'host/shared-backend/error-log.js'))});`,
+    `const { installProcessErrorHandlers } = require(${JSON.stringify(path.join(ROOT, 'host/shared-backend/core/error-log.js'))});`,
     'installProcessErrorHandlers({ exitOnFatal: true });',
     `console.error('setup-done');`,
     'setImmediate(() => { throw new Error("w5-07-fatal-probe"); });',

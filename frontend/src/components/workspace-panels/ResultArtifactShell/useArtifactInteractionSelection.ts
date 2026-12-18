@@ -11,8 +11,8 @@ import {
 } from '@/lib/result-studio-interaction-client';
 import type { ArtifactInteractionManifest, ArtifactSelection } from '@/lib/artifact-selection';
 import { setSelectionBusArtifact, setSelectionBusSelection } from '@/lib/selectionBus';
-import { shouldRequestArtifactInteraction, shouldSurfaceInteractionFailure, type ResultViewerAdapter } from '@/components/result-studio/resultSurface';
-import type { ArtifactRevision } from '@/components/result-studio/resultStudioClient';
+import { shouldRequestArtifactInteraction, shouldSurfaceInteractionFailure, type ResultViewerAdapter } from '@/components/artifact-core/resultSurface';
+import type { ArtifactRevision } from '@/components/artifact-core/resultStudioClient';
 import { toArtifactRevision } from '@/components/workspace-panels/ResultView/helpers';
 
 // BLOCK-92 Wave B-2 — 交互清单与选择状态簇外迁（原 ResultArtifactShell 内联，纯搬运零行为变化）。
@@ -89,7 +89,7 @@ export function useArtifactInteractionSelection(options: UseArtifactInteractionS
     // 与 effectiveJobStatus，因此 artifact 没变也会重跑；而下面的 catch 是空的，
     // 于是一次刷新失败就会永久丢掉交互视图——次级失败降级了主体能力。
     // 清空本身的理由（旧选择属于旧 artifact）依然成立，只是收窄到它真正适用的条件。
-    // 见 components/result-studio/resultBodyState.ts。
+    // 见 components/artifact-core/resultBodyState.ts。
     if (manifestArtifactRef.current !== interactionBindingKey) {
       manifestArtifactRef.current = interactionBindingKey;
       setInteractionManifest(null);

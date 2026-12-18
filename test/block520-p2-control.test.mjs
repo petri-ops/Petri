@@ -52,8 +52,8 @@ test('OB-008 接线：loop 终止判定调用 goalVerifier，默认未传零行�
 // ---- OB-009 ready 显式事件 ----------------------------------------------
 
 test('OB-009 ready 显式事件模块：广播/等待，轮询 fallback 保留', () => {
-  const READY = path.join(ROOT, 'host/shared-backend/ready-signal.js');
-  assert.ok(fs.existsSync(READY), 'host/shared-backend/ready-signal.js 必须新建');
+  const READY = path.join(ROOT, 'host/shared-backend/core/ready-signal.js');
+  assert.ok(fs.existsSync(READY), 'host/shared-backend/core/ready-signal.js 必须新建');
   const r = require(READY);
   r.resetReadySignals();
   const key = 'test-instance-1';

@@ -28,7 +28,7 @@ const {
 const {
   bindResultStudioContextToken,
   CONTEXT_BOUND_TOOLS,
-} = require('../host/server/packs/result-studio/result-context-binding.js');
+} = require('../host/server/packs/result/result-context-binding.js');
 
 const {
   inferExecutionPolicy,

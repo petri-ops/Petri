@@ -76,7 +76,7 @@ const BUILT_IN_PLUGINS_DIR = path.join(RESOURCES_PATH, 'built-in-plugins');
 // Init shared backend (was in plugin-manager.js L63-67). Idempotent; safe to
 // require at module load.
 try {
-  require(path.join(SHARED_BACKEND_DIR, 'init')).initSharedBackend();
+  require(path.join(SHARED_BACKEND_DIR, 'core/init')).initSharedBackend();
 } catch (e) {
   console.warn('[plugin] initSharedBackend failed:', e.message, '| path:', SHARED_BACKEND_DIR);
 }

@@ -103,8 +103,8 @@ export function collectSecurityTruth(root = ROOT) {
   };
 
   const admission = {
-    defaultObserve: /observe/.test(read('host/shared-backend/execution-admission.js')),
-    backendForeignKeysOff: /foreign_keys\s*=?\s*OFF/i.test(read('host/shared-backend/db-connection-policy.js')),
+    defaultObserve: /observe/.test(read('host/shared-backend/domain/execution-admission.js')),
+    backendForeignKeysOff: /foreign_keys\s*=?\s*OFF/i.test(read('host/shared-backend/core/db-connection-policy.js')),
     desktopForeignKeysOn: false, // W8-02 — 桌面侧统一 OFF，分歧已消除；保留字段形状兼容旧证据
     cascadeScanTracked: fs.existsSync(path.join(root, 'acceptance/post-s7-2026-11-10/h10/cascade-scan.json')),
     decisionMaterialExists: fs.existsSync(path.join(root, 'docs/post-s7-h1-admission-fk-decision-material.md')),

@@ -26,7 +26,7 @@ const SHARED_BACKEND = path.join(__dirname, '..', 'host', 'shared-backend');
 const R_HELPERS = path.join(__dirname, '..', 'host', 'server', 'helpers');
 
 const { resolveProjectRunLayout, isPathContained, safeJoinUnder } = require(
-  path.join(SHARED_BACKEND, 'project-run-layout.js')
+  path.join(SHARED_BACKEND, 'core/project-run-layout.js')
 );
 const { materializeFinalReport } = require(path.join(R_HELPERS, 'artifact', 'final-report.js'));
 

@@ -2,7 +2,7 @@
 import React from 'react';
 import styles from '@/pages/project-workspace.module.css';
 import type { JobResult } from '../ResultView/types';
-import type { ArtifactRevision } from '@/components/result-studio/resultStudioClient';
+import type { ArtifactRevision } from '@/components/artifact-core/resultStudioClient';
 import type { ArtifactInteractionManifest, ArtifactSelection } from '@/lib/artifact-selection';
 import type { ActiveArtifact } from '../ResultView/types';
 import type { ResultArtifactRecord } from '@/lib/result-manifest';

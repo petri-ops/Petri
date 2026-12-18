@@ -12,7 +12,7 @@ const { contentTypeFor } = require('../helpers/web/content-type');
 const {
   buildGeneratedArtifactUrl,
   resolveGeneratedArtifactPath,
-} = require('../../shared-backend/generated-artifact-path');
+} = require('../../shared-backend/domain/generated-artifact-path');
 
 function registerGeneratedFileRoutes(app) {
   app.get('/api/generated/file/:kind/:filename', (req, res) => {

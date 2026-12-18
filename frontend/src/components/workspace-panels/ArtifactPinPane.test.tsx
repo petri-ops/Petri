@@ -31,7 +31,7 @@
 
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
-import type { ResultSurfaceMode } from '@/components/result-studio/resultSurface';
+import type { ResultSurfaceMode } from '@/components/artifact-core/resultSurface';
 
 // 组件尚不存在：本 import 即红（Failed to resolve import）。实现落地后此文件转绿。
 import { ArtifactPinPane, type ArtifactPinSnapshot } from './ArtifactPinPane';
