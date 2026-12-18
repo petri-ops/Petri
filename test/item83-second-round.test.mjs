@@ -12,13 +12,13 @@ import { createRequire } from 'node:module';
 
 const require_ = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const AGENT_TOOLS = path.join(ROOT, 'host', 'server', 'agent-tools');
+const AGENT_TOOLS = path.join(ROOT, 'server', 'agent-tools');
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'i83r2-'));
 const dbPath = path.join(temp, 'petri.db');
 process.env.PETRI_DB_PATH = dbPath;
 process.env.PETRI_DECISION_CONFIG_PATH = path.join(temp, 'decision.json');
-const Database = require_(path.join(ROOT, 'host', 'server', 'node_modules', 'better-sqlite3'));
+const Database = require_(path.join(ROOT, 'server', 'node_modules', 'better-sqlite3'));
 {
   const boot = new Database(dbPath);
   const migrations = path.join(ROOT, 'src', 'migrations');
@@ -29,7 +29,7 @@ const Database = require_(path.join(ROOT, 'host', 'server', 'node_modules', 'bet
 }
 process.on('exit', () => { try { fs.rmSync(temp, { recursive: true, force: true }); } catch {} });
 
-const { createGenerateHandler, resolveArtifactTarget, verifyGeneratedDescriptor } = require_(path.join(ROOT, 'host', 'server', 'packs', 'media', 'generate-tools.js'));
+const { createGenerateHandler, resolveArtifactTarget, verifyGeneratedDescriptor } = require_(path.join(ROOT, 'server', 'packs', 'media', 'generate-tools.js'));
 
 function seedPack(root) {
   const pluginsDir = path.join(root, 'plugins', 'fake-plugin');
@@ -103,7 +103,7 @@ test('HK-01 3D local 路径不触发 Ark，产出本地近似 SceneSpec', async 
 test('HK-01 生成成功必有 ai_usage 行，费用未知如实标注', async () => {
   const packRoot = path.join(temp, 'pack-usage');
   seedPack(packRoot);
-  const { createGenerateHandler: make } = require_(path.join(ROOT, 'host', 'server', 'packs', 'media', 'generate-tools.js'));
+  const { createGenerateHandler: make } = require_(path.join(ROOT, 'server', 'packs', 'media', 'generate-tools.js'));
   const handler = make('generate.image', {
     packRoot, apiKey: 'test-key', dataDir: path.join(temp, 'data-usage'),
     fetch: async () => { throw new Error('unused'); },

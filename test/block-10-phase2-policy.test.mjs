@@ -23,12 +23,12 @@ bootstrapTestDb();
 const {
   effectiveOperation,
   checkAllowedDownstream,
-} = require('../host/server/agent-tools/agent-tool-policy.js');
+} = require('../server/agent-tools/agent-tool-policy.js');
 
 const {
   bindResultStudioContextToken,
   CONTEXT_BOUND_TOOLS,
-} = require('../host/server/packs/result/result-context-binding.js');
+} = require('../server/packs/result/result-context-binding.js');
 
 const {
   inferExecutionPolicy,

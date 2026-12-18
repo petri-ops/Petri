@@ -16,19 +16,19 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 test('W7-14-1 MCP App 工具调用：路由必须过 mcp-tool-policy 生效策略', () => {
-  const src = read('host/server/routes/mcp-client.js');
+  const src = read('server/routes/mcp-client.js');
   const block = src.slice(src.indexOf('/api/mcp/servers/:id/tools/call'), src.indexOf('/api/mcp/servers/:id/tools/call') + 1400);
   assert.match(block, /mcp-tool-policy|policyFor/);
   assert.match(block, /tool_policy_disabled|tool_not_allowed/);
 });
 
 test('W7-14-2 browser-connector：assertPublicUrl 用策略单源 parseTargetUrl + DNS 复检', async () => {
-  const src = read('host/server/helpers/browser-connector.js');
+  const src = read('server/helpers/browser-connector.js');
   assert.doesNotMatch(src, /typeof policy\.normalizeUrl/);
   assert.match(src, /parseTargetUrl/);
   assert.match(src, /resolveHostAddresses/);
   assert.match(src, /isPublicAddress/);
-  const { assertPublicUrl } = require(path.join(ROOT, 'host/server/helpers/browser-connector.js'));
+  const { assertPublicUrl } = require(path.join(ROOT, 'server/helpers/browser-connector.js'));
   for (const u of ['http://foo.localhost/x', 'http://127.0.0.1/x', 'http://169.254.169.254/x', 'file:///etc/passwd']) {
     const check = await assertPublicUrl(u);
     assert.equal(check.ok, false, `${u} 必须被拒`);
@@ -36,9 +36,9 @@ test('W7-14-2 browser-connector：assertPublicUrl 用策略单源 parseTargetUrl
 });
 
 test('W7-14-3 REST browser 面：mutating 验真门已落地（复用 agent 签发，不新增签发面）', () => {
-  const helper = read('host/server/helpers/browser-connector.js');
-  const tools = read('host/server/agent-tools/browser-tools.js');
-  const route = read('host/server/routes/browser-connector.js');
+  const helper = read('server/helpers/browser-connector.js');
+  const tools = read('server/agent-tools/browser-tools.js');
+  const route = read('server/routes/browser-connector.js');
   // helper 层 ackToken 存在性门保留（第一道）；agent 链 ensureControlConfirmation 保留；
   // REST 面新增 verifyRestAckToken 验真（只验证、不签发）。
   assert.match(helper, /mutating && !params\.ackToken/);
@@ -50,8 +50,8 @@ test('W7-14-3 REST browser 面：mutating 验真门已落地（复用 agent 签�
 
 test('W7-14-4 REST mutating：无 confirm/错 token 拒绝，agent 签发 token 验真放行', async () => {
   const ROOT2 = ROOT;
-  const dbPath = require.resolve(path.join(ROOT2, 'host/server/db.js'));
-  const toolsPath = require.resolve(path.join(ROOT2, 'host/server/agent-tools/browser-tools.js'));
+  const dbPath = require.resolve(path.join(ROOT2, 'server/db.js'));
+  const toolsPath = require.resolve(path.join(ROOT2, 'server/agent-tools/browser-tools.js'));
   const savedDb = require.cache[dbPath];
   const savedTools = require.cache[toolsPath];
   const token = 'agent-issued-ack-token';

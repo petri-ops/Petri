@@ -39,7 +39,7 @@ test('工作包登记：FEATURE-SLIMMING-S1-2026-12-18 与 plan 范围在场', (
 });
 
 test('410 桩移除：ai-legacy.js 不含 interpret 路由与 410 响应', () => {
-  const src = read('host/server/routes/ai-legacy.js');
+  const src = read('server/routes/ai-legacy.js');
   assert.doesNotMatch(src, /\/api\/ai\/interpret/, 'interpret 路由注册点已移除');
   assert.doesNotMatch(src, /interpret_retired/, '410 退役桩已移除');
   assert.doesNotMatch(src, /res\.status\(410\)/, '410 响应已移除');
@@ -47,21 +47,21 @@ test('410 桩移除：ai-legacy.js 不含 interpret 路由与 410 响应', () =>
 
 test('历史证据保留：helper / 校准脚本 / 分类测试在场', () => {
   for (const rel of [
-    'host/server/helpers/agent/interpret.js',
+    'server/helpers/agent/interpret.js',
     'scripts/block111-p0-calibrate.mjs',
     'test/block111-marker-classification.test.mjs',
   ]) {
     assert.ok(exists(rel), `历史证据保留: ${rel}`);
   }
-  assert.match(read('host/server/helpers/agent/interpret.js'), /interpret/);
+  assert.match(read('server/helpers/agent/interpret.js'), /interpret/);
   assert.match(read('test/block111-marker-classification.test.mjs'), /interpret/);
 });
 
 test('治理端点与模块挂载不变：act-ack / run-tool-ack / ai-legacy 注册在场', () => {
-  const src = read('host/server/routes/ai-legacy.js');
+  const src = read('server/routes/ai-legacy.js');
   assert.match(src, /\/api\/ai\/act-ack\/:token/);
   assert.match(src, /\/api\/ai\/run-tool-ack\/:token/);
-  assert.match(read('host/server/routes/index.js'), /require\('\.\/ai-legacy'\)\(app\)/);
+  assert.match(read('server/routes/index.js'), /require\('\.\/ai-legacy'\)\(app\)/);
 });
 
 test('红线不重开：S0 证据未改写、冻结项在场、impact-map 规则登记', () => {

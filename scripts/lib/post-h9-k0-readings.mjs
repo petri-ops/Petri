@@ -36,7 +36,7 @@ export function collectReadings(root = ROOT) {
   const fixedCount = 4 + 1; // closeout-gates.mjs: audit-compact/hygiene/docs/ui-audit + test:changed
   const perf = readJson('test/perf-baseline.json', root);
   const dom = readJson('acceptance/post-s7-2026-11-10/h8/dom-budget-live.json', root);
-  const reasonSrc = readText('host/server/helpers/decision/reason-codes.js', root);
+  const reasonSrc = readText('server/helpers/decision/reason-codes.js', root);
   const reasonBlock = reasonSrc.slice(reasonSrc.indexOf('const REASONS'), reasonSrc.indexOf('function listReasonCodes'));
   const reasonCount = (reasonBlock.match(/^\s{2}[a-z][a-z0-9_]*:/gm) || []).length;
   const catchBaseline = readJson('test/silent-catch-baseline.json', root);
@@ -81,8 +81,8 @@ export function collectReadings(root = ROOT) {
     ),
     reasonCodeCount: mk(
       { codes: reasonCount, categories: 9 },
-      'host/server/helpers/decision/reason-codes.js:31-92',
-      'node -e "const r=require(\'./host/server/helpers/decision/reason-codes.js\');console.log(r.listReasonCodes().length)"',
+      'server/helpers/decision/reason-codes.js:31-92',
+      'node -e "const r=require(\'./server/helpers/decision/reason-codes.js\');console.log(r.listReasonCodes().length)"',
     ),
     silentCatchBaseline: mk(
       { total: catchBaseline.total, fileCount: Object.keys(catchBaseline.files || {}).length, scanRoots: ['host', 'src'] },

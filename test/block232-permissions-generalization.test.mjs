@@ -18,7 +18,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const dbStub = { users: {}, siteSetting: null };
-const dbPath = require.resolve(path.join(ROOT, 'host/server/db.js'));
+const dbPath = require.resolve(path.join(ROOT, 'server/db.js'));
 require.cache[dbPath] = {
   id: dbPath,
   filename: dbPath,
@@ -29,8 +29,8 @@ require.cache[dbPath] = {
   },
 };
 
-const permissions = require(path.join(ROOT, 'host/server/helpers/approval/permissions.js'));
-const guestPath = require.resolve(path.join(ROOT, 'host/server/helpers/approval/guest-permissions.js'));
+const permissions = require(path.join(ROOT, 'server/helpers/approval/permissions.js'));
+const guestPath = require.resolve(path.join(ROOT, 'server/helpers/approval/guest-permissions.js'));
 
 function row(perms, role = 'user') {
   return { id: 'u1', role, permissions: perms == null ? null : JSON.stringify(perms) };
@@ -175,7 +175,7 @@ test('guest：存量 single-cell 授权自动获得 data（同步/异步同源�
 });
 
 test('本地身份契约：LOCAL_USER 仍是 admin（桌面零拦截的根）', () => {
-  const { LOCAL_USER } = require(path.join(ROOT, 'host/server/auth.js'));
+  const { LOCAL_USER } = require(path.join(ROOT, 'server/auth.js'));
   assert.equal(LOCAL_USER.role, 'admin');
   assert.equal(permissions.can(LOCAL_USER, 'data'), true);
 });

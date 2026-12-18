@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url);
   const pth = require('node:path');
   const urlx = require('node:url');
   const hereDir = pth.dirname(urlx.fileURLToPath(import.meta.url));
-  const Database = require(pth.resolve(hereDir, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
+  const Database = require(pth.resolve(hereDir, '..', 'server', 'node_modules', 'better-sqlite3'));
   const tempDbDir = fsx.mkdtempSync(pth.join(osx.tmpdir(), 'petri-sweep-db-'));
   const boot = new Database(pth.join(tempDbDir, 'petri.db'));
   const migrationsDir = pth.resolve(hereDir, '..', 'src', 'migrations');
@@ -39,7 +39,7 @@ const {
   createResultEditCompletionGuard,
   createAgentToolCallController,
   runAgentToolCallBatch,
-} = require('../host/server/agent-tools');
+} = require('../server/agent-tools');
 
 test('bound result edits cannot finish successfully before a real preview-ready candidate exists', () => {
   const guard = createResultEditCompletionGuard({ required: true });
@@ -128,7 +128,7 @@ test('explicit enrichment recovery forces only the sealed context enrichment too
   // 末尾再验「无声明→核心不猜领域词，走通用 required」新契约。
   const pathMod = require('node:path');
   const urlMod = require('node:url');
-  const packPath = pathMod.resolve(pathMod.dirname(urlMod.fileURLToPath(import.meta.url)), '..', 'host', 'server', 'helpers', 'pack-contributions.js');
+  const packPath = pathMod.resolve(pathMod.dirname(urlMod.fileURLToPath(import.meta.url)), '..', 'server', 'helpers', 'pack-contributions.js');
   const originalPack = require.cache[packPath];
   require.cache[packPath] = {
     id: packPath,

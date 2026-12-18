@@ -19,7 +19,7 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const { assertProjectG0Compatible } = require('../../host/server/governance/g0-baseline');
+const { assertProjectG0Compatible } = require('../../server/governance/g0-baseline');
 
 /**
  * 解析项目运行目录布局

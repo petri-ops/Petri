@@ -31,11 +31,11 @@ await runMigrations(process.env.PETRI_DB_PATH, path.join(ROOT, 'src', 'migration
 const approvalTiers = require(path.join(ROOT, 'host/packages/kernel/harness/approval-tiers.js'));
 const artifactVerify = require(path.join(ROOT, 'host/packages/kernel/harness/artifact-verify.js'));
 const harnessStateMod = require(path.join(ROOT, 'host/packages/kernel/harness/harness-state.js'));
-const networkRetry = require(path.join(ROOT, 'host/server/helpers/web/network-retry.js'));
-const policy = require(path.join(ROOT, 'host/server/agent-tools/agent-tool-policy.js'));
-const resumeRoute = require(path.join(ROOT, 'host/server/routes/ai-agent/resume.js'));
-const { runLoop } = require(path.join(ROOT, 'host/server/loop-orchestrator.js'));
-const db = require(path.join(ROOT, 'host/server/db.js'));
+const networkRetry = require(path.join(ROOT, 'server/helpers/web/network-retry.js'));
+const policy = require(path.join(ROOT, 'server/agent-tools/agent-tool-policy.js'));
+const resumeRoute = require(path.join(ROOT, 'server/routes/ai-agent/resume.js'));
+const { runLoop } = require(path.join(ROOT, 'server/loop-orchestrator.js'));
+const db = require(path.join(ROOT, 'server/db.js'));
 
 const WORKSPACE_CONTRACT = { sideEffect: 'workspace-write', riskTier: 'R1', resources: ['project.files'] };
 const READ_CONTRACT = { sideEffect: 'none', riskTier: 'R0', resources: [] };
@@ -326,7 +326,7 @@ describe('loop integration — verification gate auto-retry on real runLoop', ()
 
 describe('observability route + resume cold-path contract', () => {
   it('harness observability endpoint registered under ai-agent subdomains', () => {
-    const aiAgentIndex = require(path.join(ROOT, 'host/server/routes/ai-agent/index.js'));
+    const aiAgentIndex = require(path.join(ROOT, 'server/routes/ai-agent/index.js'));
     const routes = [];
     const fakeApp = {
       post: (url) => routes.push({ method: 'POST', url }),
@@ -339,10 +339,10 @@ describe('observability route + resume cold-path contract', () => {
   });
 
   it('cold resume path: server-main preloads agent-runner; resume uses kernel-registry (no direct require)', () => {
-    const src = fs.readFileSync(path.join(ROOT, 'host/server/routes/ai-agent/resume.js'), 'utf8');
+    const src = fs.readFileSync(path.join(ROOT, 'server/routes/ai-agent/resume.js'), 'utf8');
     assert.match(src, /kernel-registry'\)\.getAgentLoopEntry\(\)/);
     assert.doesNotMatch(src, /require\(['"][^'"]*agent-runner['"]\)/);
-    const serverMain = fs.readFileSync(path.join(ROOT, 'host/server/server-main.js'), 'utf8');
+    const serverMain = fs.readFileSync(path.join(ROOT, 'server/server-main.js'), 'utf8');
     assert.match(serverMain, /require\('\.\/agent-runner'\)/);
     assert.match(src, /harnessResume: true/);
   });

@@ -23,20 +23,20 @@
   "hits": {
     "host/packages/kernel-adapters/approval/guest-permissions.js::single-cell": 1,
     "host/packages/kernel/policy/permissions-contract.js::single-cell": 3,
-    "host/server/agent-tools/agent-tool-policy.js::h5ad": 1,
-    "host/server/db/schema.js::single-cell": 2,
+    "server/agent-tools/agent-tool-policy.js::h5ad": 1,
+    "server/db/schema.js::single-cell": 2,
     "host/shared-backend/domain/capability-bundles.js::wgcna": 3,
     "host/shared-backend/domain/project-modality.js::single-cell": 1
   },
   "compat": [
     {
-      "key": "host/server/agent-tools/agent-tool-policy.js::h5ad",
+      "key": "server/agent-tools/agent-tool-policy.js::h5ad",
       "category": "security-policy-extension",
       "owner": "SEC / tool-policy",
       "reason": "科学源扩展名白名单是安全策略边界，不随领域能力下沉；移除会改变文件策略。"
     },
     {
-      "key": "host/server/db/schema.js::single-cell",
+      "key": "server/db/schema.js::single-cell",
       "category": "schema-backfill",
       "owner": "D1 / schema",
       "reason": "存量 projects.modality 回填兼容值；schema 迁移裁决不迁移，改动需独立迁移。"

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FIT_RUBRIC, buildJudgeRequest, parseDimensionStatuses } from '../host/server/helpers/decision/judge-core.js';
+import { FIT_RUBRIC, buildJudgeRequest, parseDimensionStatuses } from '../server/helpers/decision/judge-core.js';
 
 // BLOCK-281 — C-27 清偿：judge 拒绝读数口径（量表与指令拒绝条款钉扎）。
 // 行为级红绿证据（Jev cloud probe，2026-10-28）：同一教科书级拒绝，

@@ -95,7 +95,7 @@ test('K-31：typescript 漂移真实存在且未被 dependency parity 门检出'
   // 活源自洽：读当前 package.json 三树，不再钉死 ^5.9.3/^5.5.4/^9.0.1 历史版本号
   const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const frontPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'frontend/package.json'), 'utf8'));
-  const corePkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'host/server/package.json'), 'utf8'));
+  const corePkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'server/package.json'), 'utf8'));
   // W6-05（2026-12-07）：typescript 已从 dependencies 迁到 devDependencies——读数位置随迁
   assert.equal(truth.versions.root.typescript, rootPkg.devDependencies.typescript);
   assert.equal(truth.versions.frontend.typescriptDev, frontPkg.devDependencies.typescript);
@@ -125,7 +125,7 @@ test('K-22/K-18：债读数在场（读数型+活源一致；入册/收窄/拆�
 {
   // BLOCK-511 S1：重试逻辑抽到 helpers/web/network-retry.js 后净减行；与 big-file-anchor/code-size 台账同源活源
   const anchor = JSON.parse(fs.readFileSync(path.join(ROOT, 'acceptance/post-s7-2026-11-10/h9/big-file-anchor.json'), 'utf8'));
-  assert.equal(truth.archDebt.loopOrchestratorLines, anchor.files.find((f) => f.path === 'host/server/loop-orchestrator.js').lines);
+  assert.equal(truth.archDebt.loopOrchestratorLines, anchor.files.find((f) => f.path === 'server/loop-orchestrator.js').lines);
 }
   assert.equal(typeof truth.archDebt.knipFullEntryInWorkspace, 'boolean');
   assert.deepEqual(truth.archDebt.dynamicRequirePoints, [true, true, true]);

@@ -50,7 +50,7 @@ export default tseslint.config(
   // ── 基线：所有 JS（src/ core/ scripts/ 等）──
   js.configs.recommended,
   {
-    files: ['build/**/*.js', 'src/**/*.js', 'host/**/*.js', 'host/**/*.cjs', 'libs/**/*.js', 'scripts/**/*.{js,mjs,cjs}', 'test/**/*.{mjs,cjs,js}'],
+    files: ['build/**/*.js', 'src/**/*.js', 'server/**/*.js', 'host/**/*.cjs', 'libs/**/*.js', 'scripts/**/*.{js,mjs,cjs}', 'test/**/*.{mjs,cjs,js}'],
     languageOptions: {
       globals: { ...globals.node, ...globals.browser },
     },
@@ -113,6 +113,6 @@ export default tseslint.config(
   // ── src/ core/ 的 TS 类型噪音隔离：JS 文件不做类型感知检查 ──
   {
     ...tseslint.configs.disableTypeChecked,
-    files: ['src/**/*.js', 'host/**/*.js', 'libs/**/*.js', 'scripts/**/*.{js,mjs,cjs}'],
+    files: ['src/**/*.js', 'server/**/*.js', 'libs/**/*.js', 'scripts/**/*.{js,mjs,cjs}'],
   },
 );

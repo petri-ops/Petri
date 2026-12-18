@@ -16,14 +16,14 @@ const req = createRequire(import.meta.url);
 
 const {
   LESSON_LIMITS, clusterIncidents, buildLesson, distillLessons,
-} = req(path.resolve(ROOT, 'host/server/domain/lesson-distiller.js'));
+} = req(path.resolve(ROOT, 'server/domain/lesson-distiller.js'));
 const {
   applyLessonDecision, upsertLesson, listActiveLessons, lessonStoreStats,
   _setLessonDb, _resetLessonStats,
-} = req(path.resolve(ROOT, 'host/server/helpers/learning/lesson-store.js'));
+} = req(path.resolve(ROOT, 'server/helpers/learning/lesson-store.js'));
 const {
   renderSelfEvolutionForPrompt,
-} = req(path.resolve(ROOT, 'host/server/helpers/learning/lesson-render.js'));
+} = req(path.resolve(ROOT, 'server/helpers/learning/lesson-render.js'));
 
 function incident(source, errorCode, message, conv, at) {
   return { source, error_code: errorCode, normalized: message, conversation_id: conv, created_at: at };
@@ -107,9 +107,9 @@ describe('EVO-2 · 分级写入决策（红线 fail-closed）', () => {
 
   it('9 红线内资产（harness 源码/注册表）一律 rejected，即使 lesson.scope=auto', () => {
     const forbidden = [
-      'host/server/agent-runner.js',
-      'host/server/agent-tools/registry.js',
-      'host/server/loop-orchestrator.js',
+      'server/agent-runner.js',
+      'server/agent-tools/registry.js',
+      'server/loop-orchestrator.js',
       'resources/skills/paper-writing/SKILL.md',
       '.env',
     ];
@@ -154,7 +154,7 @@ describe('EVO-2 · selfEvolution prompt 注入段', () => {
   });
 
   it('14 system-prompt 有 selfEvolution 预算键 + add 调用（源级断言）', () => {
-    const s = fs.readFileSync(path.join(ROOT, 'host/server/helpers/system-prompt.js'), 'utf8');
+    const s = fs.readFileSync(path.join(ROOT, 'server/helpers/system-prompt.js'), 'utf8');
     assert.match(s, /selfEvolution:/);
     assert.match(s, /renderSelfEvolutionForPrompt/);
     // 必须落在 body（动态段），不进 base/staticPrefix
@@ -172,7 +172,7 @@ describe('EVO-2 · selfEvolution prompt 注入段', () => {
 describe('EVO-2 · 端到端闭环（真实 SQLite：合成失败→lesson→upsert→读取→注入）', () => {
   function openTempDb() {
     const os = req('node:os');
-    const Database = req(path.resolve(ROOT, 'host/server/node_modules/better-sqlite3'));
+    const Database = req(path.resolve(ROOT, 'server/node_modules/better-sqlite3'));
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-evo2-db-'));
     const db = new Database(path.join(tempDir, 'petri.db'));
     const migrationsDir = path.join(ROOT, 'src/migrations');

@@ -15,7 +15,7 @@ process.env.PETRI_LOCAL_DATA_DIR = tempDir;
 // 指向本进程临时目录，使测试自带隔离的「空凭据」环境，判定不再依赖开发者机器状态。
 process.env.PETRI_CREDENTIAL_BACKEND = 'file';
 
-const suggestions = require('../host/server/helpers/ui/assistant-suggestions.js');
+const suggestions = require('../server/helpers/ui/assistant-suggestions.js');
 
 test('BLOCK-264 parseSuggestions — 纯 JSON 数组直取', () => {
   assert.deepEqual(suggestions.parseSuggestions('["问题一","问题二","问题三"]'), ['问题一', '问题二', '问题三']);
@@ -54,7 +54,7 @@ test('BLOCK-264 parseSuggestions — 非数组/坏 JSON=null（不编造）', ()
 test('BLOCK-264 端点 — 无凭据 503 no_credential；空 content 400', async () => {
   const express = require('express');
   const http = require('node:http');
-  const route = require('../host/server/routes/ai-agent/suggestions.js');
+  const route = require('../server/routes/ai-agent/suggestions.js');
   const app = express();
   app.use(express.json());
   app.use((req, _res, next) => { req.user = { id: 'u1' }; next(); });

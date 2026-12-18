@@ -28,15 +28,15 @@ for (const f of fs.readdirSync(migrationsDir).filter((x) => x.endsWith('.sql')).
 }
 boot.close();
 
-const db = require(path.join(ROOT, 'host/server/db.js'));
+const db = require(path.join(ROOT, 'server/db.js'));
 const sqlite = db.getDatabase();
-const store = require(path.join(ROOT, 'host/server/agent-task-store.js'));
-const { recordAiUsage } = require(path.join(ROOT, 'host/server/helpers/ai-usage.js'));
-const { logMemoryOutbound } = require(path.join(ROOT, 'host/server/helpers/memory/memory-outbound.js'));
-const { buildTaskProvenance } = require(path.join(ROOT, 'host/server/helpers/trust/artifact-provenance.js'));
-const { createEvidenceBundle, verifyEvidenceBundle, isSafeRelativeArtifactPath } = require(path.join(ROOT, 'host/server/helpers/trust/evidence-bundle.js'));
-const { buildTrustOverview } = require(path.join(ROOT, 'host/server/helpers/trust/trust-overview.js'));
-const { TOOL_DEFS } = require(path.join(ROOT, 'host/server/agent-tools/tool-defs.js'));
+const store = require(path.join(ROOT, 'server/agent-task-store.js'));
+const { recordAiUsage } = require(path.join(ROOT, 'server/helpers/ai-usage.js'));
+const { logMemoryOutbound } = require(path.join(ROOT, 'server/helpers/memory/memory-outbound.js'));
+const { buildTaskProvenance } = require(path.join(ROOT, 'server/helpers/trust/artifact-provenance.js'));
+const { createEvidenceBundle, verifyEvidenceBundle, isSafeRelativeArtifactPath } = require(path.join(ROOT, 'server/helpers/trust/evidence-bundle.js'));
+const { buildTrustOverview } = require(path.join(ROOT, 'server/helpers/trust/trust-overview.js'));
+const { TOOL_DEFS } = require(path.join(ROOT, 'server/agent-tools/tool-defs.js'));
 
 const USER = 'u-p105';
 const PROJECT = 'proj-p105';

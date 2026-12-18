@@ -17,9 +17,9 @@
     "src/plugin/uninstall.js": 1,
     "src/plugin-manager.js": 1,
     "src/telemetry.js": 1,
-    "host/server/config.js": 1,
-    "host/server/mcp/oauth-provider.js": 1,
-    "host/server/server-main.js": 1,
-    "host/server/server.js": 1
+    "server/config.js": 1,
+    "server/mcp/oauth-provider.js": 1,
+    "server/server-main.js": 1,
+    "server/server.js": 1
   }
 }

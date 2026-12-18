@@ -2,7 +2,7 @@
  * LIBS-SHARED-LAYER-2026-12-18 — Petri 自有共享库归位 libs/ 终态契约（HK-01）。
  *
  * 锁定：libs/ 只含 libcore + shared-pack-assets + shared-telemetry；
- * host/server 只留 domain/governance/compat 后端子域（无 libcore、无 host/shared-packages、
+ * server 只留 domain/governance/compat 后端子域（无 libcore、无 host/shared-packages、
  * 无 host/shared-backend）；barrel 仍在 libs/libcore/index.js；全部模块加载零断链；
  * src/host 无 shared-backend 旧 require 残留。
  */
@@ -16,7 +16,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LIBS = path.join(ROOT, 'libs');
-const SRV = path.join(ROOT, 'host/server');
+const SRV = path.join(ROOT, 'server');
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 const countJs = (dir) => {
   let n = 0;
@@ -33,12 +33,12 @@ test('libs/ 只含 Petri 自有共享库：libcore + shared-pack-assets + shared
   for (const d of ['libcore', 'shared-pack-assets', 'shared-telemetry']) {
     assert.equal(fs.lstatSync(path.join(LIBS, d)).isSymbolicLink(), false, `${d} 应为实体目录`);
   }
-  for (const rel of ['libs/packages', 'libs/shared-backend', 'host/shared-backend', 'host/shared-packages', 'host/server/libcore']) {
+  for (const rel of ['libs/packages', 'libs/shared-backend', 'host/shared-backend', 'host/shared-packages', 'server/libcore']) {
     assert.equal(exists(rel), false, `${rel} 必须不存在`);
   }
 });
 
-test('libcore 22 JS + barrel 在 libs/libcore；host/server 只留 domain/governance/compat 后端子域', () => {
+test('libcore 22 JS + barrel 在 libs/libcore；server 只留 domain/governance/compat 后端子域', () => {
   const libcore = path.join(LIBS, 'libcore');
   assert.ok(countJs('libs/libcore') >= 22, `libcore JS ${countJs('libs/libcore')} >= 22`);
   assert.ok(fs.existsSync(path.join(libcore, 'index.js')), 'barrel index.js 在场');
@@ -69,7 +69,7 @@ test('2 个零引用治理 JS 仍删除，对应 JSON 治理数据保留', () =>
 
 test('全部共享库与后端子域模块加载零断链', () => {
   let loaded = 0;
-  for (const d of ['libs/libcore', 'libs/shared-pack-assets', 'libs/shared-telemetry', 'host/server/domain', 'host/server/governance', 'host/server/compat']) {
+  for (const d of ['libs/libcore', 'libs/shared-pack-assets', 'libs/shared-telemetry', 'server/domain', 'server/governance', 'server/compat']) {
     const walk = (x) => {
       for (const e of fs.readdirSync(x, { withFileTypes: true })) {
         const a = path.join(x, e.name);
@@ -92,7 +92,7 @@ test('src/host 无 shared-backend 旧 require 残留，libs/packages 依赖已�
       const text = fs.readFileSync(p, 'utf8');
       if (/require\(['"][^'"]*shared-backend/.test(text)) hits.push(`${path.relative(ROOT, p)}:shared-backend`);
       if (/require\(['"][^'"]*libs\/packages/.test(text)) hits.push(`${path.relative(ROOT, p)}:libs/packages`);
-      if (/require\(['"][^'"]*host\/server\/libcore/.test(text)) hits.push(`${path.relative(ROOT, p)}:host/server/libcore`);
+      if (/require\(['"][^'"]*host\/server\/libcore/.test(text)) hits.push(`${path.relative(ROOT, p)}:server/libcore`);
     }
   };
   for (const d of ['src', 'host']) walk(path.join(ROOT, d));

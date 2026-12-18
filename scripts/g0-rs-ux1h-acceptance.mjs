@@ -50,7 +50,7 @@ const SOURCE_FILES = Object.freeze([
   'scripts/g0-sdc1-local-gateway.mjs',
   'scripts/g0-sdc1-electron-driver.cjs',
   'host/packages/kernel-adapters/providers/deepseek.js',
-  'host/server/routes/ai-agent.js',
+  'server/routes/ai-agent.js',
   'resources/built-in-plugins/deseq2/plugin.json',
   'resources/built-in-plugins/deseq2/scripts/deseq2.R',
   'test/g0-rs-ux1h-acceptance.test.mjs',

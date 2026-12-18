@@ -11,7 +11,7 @@ import { createRequire } from 'node:module';
 
 const require_ = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const Database = require_(path.join(ROOT, 'host/server/node_modules/better-sqlite3'));
+const Database = require_(path.join(ROOT, 'server/node_modules/better-sqlite3'));
 
 const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-host-tools-'));
 const dataDir = path.join(tempRoot, 'data');
@@ -30,17 +30,17 @@ process.env.PETRI_DB_PATH = dbPath;
 process.env.PETRI_LOCAL_DATA_DIR = dataDir;
 process.on('exit', () => { try { fs.rmSync(tempRoot, { recursive: true, force: true }); } catch { /* ignore */ } });
 
-const dbMod = require_(path.join(ROOT, 'host/server/db.js'));
+const dbMod = require_(path.join(ROOT, 'server/db.js'));
 const project = dbMod.createProject({ name: 'host-tools-test', description: '', modality: 'general', workspacePath: workspaceDir });
-const catalog = require_(path.join(ROOT, 'host/server/domain/kernel-protocol-tools.js'));
-const { createHostToolRegistry } = require_(path.join(ROOT, 'host/server/kernel-protocol/host-tools.js'));
-const { createKernelProtocolService } = require_(path.join(ROOT, 'host/server/kernel-protocol/service.js'));
-const { createProtocolApprovalService, fingerprintFor } = require_(path.join(ROOT, 'host/server/kernel-protocol/approval.js'));
-const { decideHostToolPolicy } = require_(path.join(ROOT, 'host/server/kernel-protocol/host-policy.js'));
-const { registerKernelProtocolRoutes } = require_(path.join(ROOT, 'host/server/routes/kernel-protocol.js'));
-const express = require_(path.join(ROOT, 'host/server/node_modules/express'));
-const { executeToolCall } = require_(path.join(ROOT, 'host/server/agent-tools/tool-execution.js'));
-const toolDefs = require_(path.join(ROOT, 'host/server/agent-tools/tool-defs.js'));
+const catalog = require_(path.join(ROOT, 'server/domain/kernel-protocol-tools.js'));
+const { createHostToolRegistry } = require_(path.join(ROOT, 'server/kernel-protocol/host-tools.js'));
+const { createKernelProtocolService } = require_(path.join(ROOT, 'server/kernel-protocol/service.js'));
+const { createProtocolApprovalService, fingerprintFor } = require_(path.join(ROOT, 'server/kernel-protocol/approval.js'));
+const { decideHostToolPolicy } = require_(path.join(ROOT, 'server/kernel-protocol/host-policy.js'));
+const { registerKernelProtocolRoutes } = require_(path.join(ROOT, 'server/routes/kernel-protocol.js'));
+const express = require_(path.join(ROOT, 'server/node_modules/express'));
+const { executeToolCall } = require_(path.join(ROOT, 'server/agent-tools/tool-execution.js'));
+const toolDefs = require_(path.join(ROOT, 'server/agent-tools/tool-defs.js'));
 
 const HOST_CTX = { projectId: project.id, userId: 'local-user' };
 const READ_META = { taskId: 't-host', callId: 'call_host_1', idempotencyKey: 'idem-host-1', permissions: { granted: ['read'], required: 'read' }, timeoutMs: 5000 };

@@ -28,9 +28,9 @@ const PACKAGE_DIRS = [
 
 function makeProbeFixtureSlot() {
   const slotDir = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-probe-slot-'));
-  const serverDir = path.join(slotDir, 'host', 'server');
+  const serverDir = path.join(slotDir, 'server');
   fs.mkdirSync(serverDir, { recursive: true });
-  fs.copyFileSync(path.join(ROOT, 'host/server/runtime-probe.js'), path.join(serverDir, 'runtime-probe.js'));
+  fs.copyFileSync(path.join(ROOT, 'server/runtime-probe.js'), path.join(serverDir, 'runtime-probe.js'));
   for (const dir of PACKAGE_DIRS) {
     const pkgDir = path.join(slotDir, 'host', 'packages', dir);
     fs.mkdirSync(pkgDir, { recursive: true });

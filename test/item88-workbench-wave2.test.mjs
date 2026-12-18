@@ -21,7 +21,7 @@ process.env.PETRI_DECISION_CONFIG_PATH = path.join(temp, 'decision.json');
 const { runMigrations } = require_(path.join(ROOT, 'src', 'migration-runner.js'));
 await runMigrations(dbPath, path.join(ROOT, 'src', 'migrations'));
 process.on('exit', () => { try { fs.rmSync(temp, { recursive: true, force: true }); } catch {} });
-const Database = require_(path.join(ROOT, 'host', 'server', 'node_modules', 'better-sqlite3'));
+const Database = require_(path.join(ROOT, 'server', 'node_modules', 'better-sqlite3'));
 const db = new Database(dbPath);
 // task_events 由 core schema 建（不在 src/migrations），测试自举最小同形表。
 db.exec(`CREATE TABLE IF NOT EXISTS task_events (
@@ -30,7 +30,7 @@ db.exec(`CREATE TABLE IF NOT EXISTS task_events (
 )`);
 
 test('HK-01 三档交互路由：自主/审批/咨询各走正确 store，flag-off 零事件', () => {
-  const { resolveInteractionMode, routeInteraction } = require_(path.join(ROOT, 'host', 'server', 'helpers', 'workbench', 'workbench-interaction.js'));
+  const { resolveInteractionMode, routeInteraction } = require_(path.join(ROOT, 'server', 'helpers', 'workbench', 'workbench-interaction.js'));
   assert.equal(resolveInteractionMode({ flagEnabled: false, automationMode: 'approval' }), 'autonomous');
   assert.equal(routeInteraction('autonomous').store, 'none');
   assert.equal(routeInteraction('approval').store, 'approval');
@@ -38,7 +38,7 @@ test('HK-01 三档交互路由：自主/审批/咨询各走正确 store，flag-o
 });
 
 test('HK-01 双通道回写：同一 outcome 只落一条事件，二次调用幂等', () => {
-  const { writebackOutcome } = require_(path.join(ROOT, 'host', 'server', 'helpers', 'workbench', 'workbench-writeback.js'));
+  const { writebackOutcome } = require_(path.join(ROOT, 'server', 'helpers', 'workbench', 'workbench-writeback.js'));
   const first = writebackOutcome({ db, taskId: 't1', outcome: 'accepted', channel: 'pm', eventKey: 'e1' });
   const second = writebackOutcome({ db, taskId: 't1', outcome: 'accepted', channel: 'side', eventKey: 'e1' });
   assert.equal(first.ok, true);
@@ -48,7 +48,7 @@ test('HK-01 双通道回写：同一 outcome 只落一条事件，二次调用�
 });
 
 test('HK-01 变更单 schema 缺字段红，合法入库且文档链通过', () => {
-  const { validateChangeOrder, createChangeOrder } = require_(path.join(ROOT, 'host', 'server', 'helpers', 'workbench', 'workbench-change-order.js'));
+  const { validateChangeOrder, createChangeOrder } = require_(path.join(ROOT, 'server', 'helpers', 'workbench', 'workbench-change-order.js'));
   const base = { taskRef: 't1', impact: ['budget'], decision: 'approved-by-user', effectiveVersion: 2 };
   const bad = { ...base };
   delete bad.impact;
@@ -57,7 +57,7 @@ test('HK-01 变更单 schema 缺字段红，合法入库且文档链通过', () 
   assert.ok(result.issues.some((i) => i.code === 'change_impact_required'));
   const created = createChangeOrder(db, base);
   assert.equal(created.ok, true);
-  const { verifyWorkbenchDocChain } = require_(path.join(ROOT, 'host', 'server', 'helpers', 'workbench', 'workbench-docs.js'));
+  const { verifyWorkbenchDocChain } = require_(path.join(ROOT, 'server', 'helpers', 'workbench', 'workbench-docs.js'));
   assert.equal(verifyWorkbenchDocChain([created.doc]).ok, true);
 });
 
@@ -69,7 +69,7 @@ test('HK-01 总览只读：新模块无 bridge/IPC/写事件', () => {
 });
 
 test('HK-01 队列：priority 稳定序 + 固定 rng 退避 + 超限转 failed', () => {
-  const { rankQueueTasks, computeRetryDecision } = require_(path.join(ROOT, 'host', 'server', 'helpers', 'workbench', 'workbench-queue.js'));
+  const { rankQueueTasks, computeRetryDecision } = require_(path.join(ROOT, 'server', 'helpers', 'workbench', 'workbench-queue.js'));
   const ranked = rankQueueTasks([
     { id: 'a', priority: 1, created_at: '2026-11-27T00:00:00Z' },
     { id: 'b', priority: 5, created_at: '2026-11-27T00:01:00Z' },

@@ -45,7 +45,7 @@ test('Petri 侧 adapter 为薄壳（零实现副本），kit 单源加载', () =
 
 test('兼容 shim 与 kit 真源同一模块实例（显式命名导出）', () => {
   const kitPortGuard = require(path.join(ROOT, 'host/packages/electron-backend/src/port-guard.js'));
-  const shimPortGuard = require(path.join(ROOT, 'host/server/port-guard.js'));
+  const shimPortGuard = require(path.join(ROOT, 'server/port-guard.js'));
   assert.equal(shimPortGuard.tryBindPort, kitPortGuard.tryBindPort);
   assert.equal(shimPortGuard.PORT_IN_USE_EXIT_CODE, kitPortGuard.PORT_IN_USE_EXIT_CODE);
   const kitReady = require(path.join(ROOT, 'host/packages/electron-backend/src/ready-signal.js'));

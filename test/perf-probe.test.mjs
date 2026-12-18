@@ -3,10 +3,10 @@ import { createRequire } from 'node:module';
 import test, { afterEach } from 'node:test';
 
 const require = createRequire(import.meta.url);
-const express = require('../host/server/node_modules/express');
-const perfProbe = require('../host/server/helpers/devtools/perf-probe');
-const { requestTimingMiddleware } = require('../host/server/bootstrap');
-const registerPerfProbeRoutes = require('../host/server/routes/perf-probe');
+const express = require('../server/node_modules/express');
+const perfProbe = require('../server/helpers/devtools/perf-probe');
+const { requestTimingMiddleware } = require('../server/bootstrap');
+const registerPerfProbeRoutes = require('../server/routes/perf-probe');
 
 async function withServer(configure, run) {
   const app = express();

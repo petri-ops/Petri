@@ -23,7 +23,7 @@ const {
   applyFreshnessMark,
   fingerprintOf,
 } = require('../host/packages/kernel/agent/context-freshness.js');
-const { createWorkspaceTools } = require('../host/server/agent-tools/workspace-tools.js');
+const { createWorkspaceTools } = require('../server/agent-tools/workspace-tools.js');
 
 // ---------- 纯函数：fingerprintOf ----------
 

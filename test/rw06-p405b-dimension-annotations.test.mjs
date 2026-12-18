@@ -22,7 +22,7 @@ const require = createRequire(import.meta.url);
 const {
   resolveToleranceFeatures,
   buildGdtAnnotationLayer,
-} = require('../host/server/helpers/model3d/model3d-dimensions');
+} = require('../server/helpers/model3d/model3d-dimensions');
 
 const SCENE = {
   nodes: [

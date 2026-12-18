@@ -42,7 +42,7 @@ test('S7 harness-integration adapter：工厂注入 decision/registry/db/plans +
   assert.equal(hi.initHarnessRun({ toolCtx: {}, kind: 'subagent' }), null);
   assert.equal(typeof hi.checkHarnessVerifyGate, 'function');
   assert.equal(typeof hi.applyHarnessToolGuards, 'function');
-  const old = require(path.join(ROOT, 'host/server/helpers/loop-orchestrator/harness-integration.js'));
+  const old = require(path.join(ROOT, 'server/helpers/loop-orchestrator/harness-integration.js'));
   const oldFns = [
     old.computeLiveToolTier, old.initHarnessRun, old.createReplayEnvelope, old.executeToolWithHarness,
     old.applyHarnessToolGuards, old.collectPlanGoalGaps, old.buildPostTurnFailure,
@@ -64,7 +64,7 @@ test('S7 post-turn adapter：工厂注入 db/decision/persistence/harness 依赖
   const pt = adapter.createPostTurn({});
   const noop = await pt.processPostTurn({ loopRunId: null, loopSequence: 2, loopIterations: [], loopState: null, loopPublicConclusion: null, verifyRedStreak: 0 });
   assert.deepEqual(noop, { loopSequence: 2, loopIterations: [], loopState: null, loopPublicConclusion: null, verifyRedStreak: 0 });
-  const old = require(path.join(ROOT, 'host/server/helpers/loop-orchestrator/post-turn.js'));
+  const old = require(path.join(ROOT, 'server/helpers/loop-orchestrator/post-turn.js'));
   assert.equal(typeof old.processPostTurn, 'function');
   const oldNoop = await old.processPostTurn({ loopRunId: null, loopSequence: 3, loopIterations: [], loopState: null, loopPublicConclusion: null, verifyRedStreak: 1 });
   assert.equal(oldNoop.loopSequence, 3);
@@ -87,7 +87,7 @@ test('S7 result-files adapter + tool-result-misc kernel：工厂注入宿主 hel
   });
   const names = rf.declaredResultFilenames({ files: [{ name: 'a.txt' }, { name: 'manifest.json' }, { name: '../evil' }] });
   assert.deepEqual([...names], ['a.txt']);
-  const old = require(path.join(ROOT, 'host/server/helpers/tools-executor/result-files.js'));
+  const old = require(path.join(ROOT, 'server/helpers/tools-executor/result-files.js'));
   assert.equal(typeof old.resolveToolJobExportDirs, 'function');
   assert.equal(typeof old.hydrateExecutionJob, 'function');
   // tool-result-misc 纯模块迁入 kernel/lib
@@ -131,6 +131,6 @@ test('S7 job-provenance adapter：工厂注入内部构建器/DB/plugin + 旧路
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
-  const old = require(path.join(ROOT, 'host/server/helpers/tools-executor/job-provenance.js'));
+  const old = require(path.join(ROOT, 'server/helpers/tools-executor/job-provenance.js'));
   assert.equal(typeof old.buildJobProvenance, 'function');
 });

@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const {
   normalizeDoi,
   verifyCitation,
-} = require(path.join(ROOT, 'host', 'server', 'domain/citation-verify.js'));
+} = require(path.join(ROOT, 'server', 'domain/citation-verify.js'));
 
 const LOVE_2014 = {
   doi: '10.1186/s13059-014-0550-8',

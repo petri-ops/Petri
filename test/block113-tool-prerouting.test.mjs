@@ -26,8 +26,8 @@ const {
   buildToolRouteDecisionRequest,
   narrowToolDefsByFamily,
   resolveToolRoute,
-} = require(path.join(root, 'host', 'server', 'helpers', 'tools', 'tool-router.js'));
-const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require(path.join(root, 'host', 'server', 'agent-tools', 'tool-defs.js'));
+} = require(path.join(root, 'server', 'helpers', 'tools', 'tool-router.js'));
+const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require(path.join(root, 'server', 'agent-tools', 'tool-defs.js'));
 
 const NO_SLEEP = async () => {};
 const GUARD_ON = { PETRI_JEV_TOOL_ROUTE: '1' };

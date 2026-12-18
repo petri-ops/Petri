@@ -20,10 +20,10 @@ const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
 const { runMigrations } = require('../src/migration-runner');
 await runMigrations(process.env.PETRI_DB_PATH, path.join(TEST_DIR, '../src/migrations'));
 
-const lifecycle = require('../host/server/helpers/memory/memory-lifecycle');
-const userFacts = require('../host/server/helpers/user-facts');
-const dbMod = require('../host/server/db');
-const policy = require('../host/server/agent-tools/agent-tool-policy');
+const lifecycle = require('../server/helpers/memory/memory-lifecycle');
+const userFacts = require('../server/helpers/user-facts');
+const dbMod = require('../server/db');
+const policy = require('../server/agent-tools/agent-tool-policy');
 
 const sqlite = dbMod.getDatabase();
 const USER = 'user-ml';
@@ -110,7 +110,7 @@ test('policy memory 维度：workspace_write 命中 MEMORY.md → require-ack �
 });
 
 test('policy 全链：MEMORY.md 写入 deny 信封 require-ack→ack 放行', () => {
-  const { getToolContract } = require('../host/server/agent-tools/registry');
+  const { getToolContract } = require('../server/agent-tools/registry');
   const contract = getToolContract('workspace_write');
   assert.ok(contract, 'workspace_write 契约在册');
   const guardKey = policy.evaluateDynamicGuards('workspace_write', { path: '.petri/MEMORY.md' }).guardKey;

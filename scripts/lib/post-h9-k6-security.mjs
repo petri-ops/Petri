@@ -103,7 +103,7 @@ export function collectSecurityTruth(root = ROOT) {
   };
 
   const admission = {
-    defaultObserve: /observe/.test(read('host/server/domain/execution-admission.js')),
+    defaultObserve: /observe/.test(read('server/domain/execution-admission.js')),
     backendForeignKeysOff: /foreign_keys\s*=?\s*OFF/i.test(read('libs/libcore/db-connection-policy.js')),
     desktopForeignKeysOn: false, // W8-02 — 桌面侧统一 OFF，分歧已消除；保留字段形状兼容旧证据
     cascadeScanTracked: fs.existsSync(path.join(root, 'acceptance/post-s7-2026-11-10/h10/cascade-scan.json')),

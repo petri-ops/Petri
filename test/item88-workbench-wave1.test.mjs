@@ -22,7 +22,7 @@ const { runMigrations } = require_(path.join(ROOT, 'src', 'migration-runner.js')
 await runMigrations(dbPath, path.join(ROOT, 'src', 'migrations'));
 process.on('exit', () => { try { fs.rmSync(temp, { recursive: true, force: true }); } catch {} });
 
-const Database = require_(path.join(ROOT, 'host', 'server', 'node_modules', 'better-sqlite3'));
+const Database = require_(path.join(ROOT, 'server', 'node_modules', 'better-sqlite3'));
 const db = new Database(dbPath, { readonly: true });
 
 test('HK-01 迁移025四表在册且幂等；workbench flag 默认 off', async () => {
@@ -31,12 +31,12 @@ test('HK-01 迁移025四表在册且幂等；workbench flag 默认 off', async (
   for (const table of ['wb_goals', 'wb_tasks', 'wb_documents', 'wb_changes']) {
     assert.ok(names.includes(table), `${table} 应在册`);
   }
-  const { getPointRuntime } = require_(path.join(ROOT, 'host', 'server', 'helpers', 'decision-config.js'));
+  const { getPointRuntime } = require_(path.join(ROOT, 'server', 'helpers', 'decision-config.js'));
   assert.equal(getPointRuntime('workbench').enabled, false, 'workbench.enabled 默认 off');
 });
 
 test('HK-01 状态机全轮转、任意态可取消、非法跳转拒绝', () => {
-  const { STATES, transitionRun } = require_(path.join(ROOT, 'host', 'server', 'helpers', 'workbench', 'workbench-state-machine.js'));
+  const { STATES, transitionRun } = require_(path.join(ROOT, 'server', 'helpers', 'workbench', 'workbench-state-machine.js'));
   const events = ['confirm', 'queue', 'start', 'submit_review', 'accept'];
   let state = 'draft';
   for (const event of events) {
@@ -52,7 +52,7 @@ test('HK-01 状态机全轮转、任意态可取消、非法跳转拒绝', () =>
 });
 
 test('HK-01 隔离互踩：两子任务工作区不同，同写一文件互不可见，重复 attach 被拒', () => {
-  const { deriveTaskWorktree, checkTaskWorktreeConflict } = require_(path.join(ROOT, 'host', 'server', 'helpers', 'workbench', 'workbench-isolation.js'));
+  const { deriveTaskWorktree, checkTaskWorktreeConflict } = require_(path.join(ROOT, 'server', 'helpers', 'workbench', 'workbench-isolation.js'));
   const a = deriveTaskWorktree({ dataDir: temp, taskId: 'task-a' });
   const b = deriveTaskWorktree({ dataDir: temp, taskId: 'task-b' });
   assert.notEqual(a.root, b.root);
@@ -65,7 +65,7 @@ test('HK-01 隔离互踩：两子任务工作区不同，同写一文件互不�
 });
 
 test('HK-01 任务书 schema 缺验收标准即红（requireAcceptanceCriteria）', () => {
-  const { validateScientificTaskSpec } = require_(path.join(ROOT, 'host', 'server', 'domain/scientific-task-spec.js'));
+  const { validateScientificTaskSpec } = require_(path.join(ROOT, 'server', 'domain/scientific-task-spec.js'));
   const hash = 'a'.repeat(64);
   const base = {
     schemaVersion: 1, taskId: 'wb_t1', projectId: 'p_demo', conversationId: 'c_demo',
@@ -89,7 +89,7 @@ test('HK-01 任务书 schema 缺验收标准即红（requireAcceptanceCriteria�
 });
 
 test('HK-01 文档链 append-only + 计量按 taskId 聚合', () => {
-  const { appendWorkbenchDoc, verifyWorkbenchDocChain } = require_(path.join(ROOT, 'host', 'server', 'helpers', 'workbench', 'workbench-docs.js'));
+  const { appendWorkbenchDoc, verifyWorkbenchDocChain } = require_(path.join(ROOT, 'server', 'helpers', 'workbench', 'workbench-docs.js'));
   const writer = new Database(dbPath);
   const docs = [
     appendWorkbenchDoc(writer, { id: 'doc-1', type: 'task-book', version: 1, content: { goal: 'g' } }),
@@ -98,10 +98,10 @@ test('HK-01 文档链 append-only + 计量按 taskId 聚合', () => {
   assert.equal(verifyWorkbenchDocChain(docs).ok, true);
   const tampered = docs.map((d, i) => (i === 1 ? { ...d, content: { ac: 'tampered' } } : d));
   assert.equal(verifyWorkbenchDocChain(tampered).ok, false);
-  const src = read('host/server/helpers/workbench/workbench-docs.js');
+  const src = read('server/helpers/workbench/workbench-docs.js');
   assert.doesNotMatch(src, /UPDATE\s+wb_documents|DELETE\s+FROM\s+wb_documents/);
 
-  const { recordAiUsage, summarizeTaskUsage } = require_(path.join(ROOT, 'host', 'server', 'helpers', 'ai-usage.js'));
+  const { recordAiUsage, summarizeTaskUsage } = require_(path.join(ROOT, 'server', 'helpers', 'ai-usage.js'));
   recordAiUsage({ userId: 'u1', taskId: 'task-a', kind: 'chat', model: 'deepseek-flash', promptTokens: 100, completionTokens: 50, latencyMs: 200, costCny: 0.01, costStatus: 'estimated' });
   const usage = summarizeTaskUsage({ taskId: 'task-a' });
   assert.equal(usage.calls, 1);

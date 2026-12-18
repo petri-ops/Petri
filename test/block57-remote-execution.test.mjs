@@ -17,32 +17,32 @@ const require = createRequire(import.meta.url);
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const { parseSshConfig, isValidHostAlias } = require(
-  path.join(repoRoot, 'host/server/helpers/remote-execution/ssh-config-parser.js')
+  path.join(repoRoot, 'server/helpers/remote-execution/ssh-config-parser.js')
 );
 const { classifySshFailure } = require(
-  path.join(repoRoot, 'host/server/helpers/remote-execution/error-classifier.js')
+  path.join(repoRoot, 'server/helpers/remote-execution/error-classifier.js')
 );
 const {
   PETRI_AGENT_SH,
   agentVersionHash,
   remoteAgentCommand,
 } = require(
-  path.join(repoRoot, 'host/server/helpers/remote-execution/node-agent.js')
+  path.join(repoRoot, 'server/helpers/remote-execution/node-agent.js')
 );
 const {
   buildSshArgv,
 } = require(
-  path.join(repoRoot, 'host/server/helpers/remote-execution/ssh-transport.js')
+  path.join(repoRoot, 'server/helpers/remote-execution/ssh-transport.js')
 );
 const { createTargetRegistry, newTargetId } = require(
-  path.join(repoRoot, 'host/server/helpers/remote-execution/target-registry.js')
+  path.join(repoRoot, 'server/helpers/remote-execution/target-registry.js')
 );
 const { markUnownedStaleJobs } = require(
-  path.join(repoRoot, 'host/server/helpers/process-lifecycle.js')
+  path.join(repoRoot, 'server/helpers/process-lifecycle.js')
 );
 
 function tempDb() {
-  const Database = require(path.join(repoRoot, 'host/server/node_modules/better-sqlite3'));
+  const Database = require(path.join(repoRoot, 'server/node_modules/better-sqlite3'));
   const db = new Database(':memory:');
   db.exec(`CREATE TABLE execution_targets (
     id TEXT PRIMARY KEY, alias TEXT NOT NULL, label TEXT DEFAULT '',
@@ -195,7 +195,7 @@ test('target registry registers, dedupes, fetches, and removes targets', async (
 // ── local stale-fail must exempt remote jobs (D5.3) ─────────
 
 test('markUnownedStaleJobs excludes remote-target jobs when asked', async () => {
-  const Database = require(path.join(repoRoot, 'host/server/node_modules/better-sqlite3'));
+  const Database = require(path.join(repoRoot, 'server/node_modules/better-sqlite3'));
   const db = new Database(':memory:');
   db.exec(`CREATE TABLE tool_jobs (
     id TEXT PRIMARY KEY, status TEXT, error TEXT, completed_at BIGINT, heartbeat_at BIGINT,

@@ -1,0 +1,14 @@
+✔ server/ 为实体顶层目录，server 不存在，host/ 收敛为 SDK 容器 (1.550916ms)
+✔ 后端关键入口与子域随迁 server/ 且在场 (0.153792ms)
+✔ 打包 extraResources 以 ./server → server，旧目标清零 (0.774167ms)
+✔ 活动代码/脚本无 server 字面量残留（src/libs/frontend/scripts/build/server） (298.017ms)
+✔ server 内跨出引用按文件深度回指仓根：libs / host/packages 可解析 (92.3245ms)
+✔ libs 反指 server 子域用新层级，且不残留旧前缀 (3.347709ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 516.094667

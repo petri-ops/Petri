@@ -5,12 +5,12 @@
  * （POST-S7 H4/B-17）。
  *
  * 背景：同一批「结构版本号」曾在六处各写一份字面量——
- *   `host/server/helpers/artifact-truth.js`      ARTIFACT_TRUTH_VERSION = 1
+ *   `server/helpers/artifact-truth.js`      ARTIFACT_TRUTH_VERSION = 1
  *   `host/shared-backend/result-contracts.js`   RESULT_STUDIO_CONTRACT_VERSION = 1
  *   `host/shared-backend/delivery-manifest.js`         DELIVERY_MANIFEST_VERSION = 1
- *   `host/server/agent-tools/registry.js`        CONTRACT_VERSION = '1.0.0'
- *   `host/server/agent-tools/tool-execution.js`  TOOL_RESULT_CONTRACT_VERSION = '1.0.0'
- *   `host/server/agent-tools/plugin-loader.js`   CONTRACT_VERSION = '1.0.0'
+ *   `server/agent-tools/registry.js`        CONTRACT_VERSION = '1.0.0'
+ *   `server/agent-tools/tool-execution.js`  TOOL_RESULT_CONTRACT_VERSION = '1.0.0'
+ *   `server/agent-tools/plugin-loader.js`   CONTRACT_VERSION = '1.0.0'
  * 六份独立字面量的真实代价不是「难看」，而是**单边升版**：改一处、漏五处时，产物写得进去
  * 但读方按旧形状解析，且没有任何机械断言会红。集中到本文件后，升版是一次编辑 + 一次契约测试。
  *

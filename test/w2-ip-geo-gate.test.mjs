@@ -15,7 +15,7 @@ import { resolve, dirname } from 'node:path';
 
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const ipGeo = require(resolve(root, 'host/server/helpers/web/ip-geo.js'));
+const ipGeo = require(resolve(root, 'server/helpers/web/ip-geo.js'));
 
 function withFetchStub(fn) {
   const calls = [];

@@ -26,7 +26,7 @@ const require = createRequire(import.meta.url);
 {
   const fs = require('node:fs');
   const os = require('node:os');
-  const Database = require(resolve(__dirname, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
+  const Database = require(resolve(__dirname, '..', 'server', 'node_modules', 'better-sqlite3'));
   const tempDbDir = fs.mkdtempSync(resolve(os.tmpdir(), 'petri-loop-integration-db-'));
   const boot = new Database(resolve(tempDbDir, 'petri.db'));
   const migrationsDir = resolve(__dirname, '..', 'src', 'migrations');
@@ -53,7 +53,7 @@ const {
   runAgentLoop,
   resolveAgentTaskTerminal,
   buildLoopObservationEvidence,
-} = require(resolve(__dirname, '../host/server/agent-runner'));
+} = require(resolve(__dirname, '../server/agent-runner'));
 
 function mapDecisionToIterationStatus(decision) {
   switch (decision) {
@@ -444,7 +444,7 @@ describe('HLE-C1: Loop Agent Integration', () => {
 
   describe('Repair lineage resolution', () => {
     it('treats a preflight failure as resolved by a later completed same-tool Job', async () => {
-      const { resolveFailedJobReplacements } = await import('../host/server/agent-runner.js');
+      const { resolveFailedJobReplacements } = await import('../server/agent-runner.js');
       const resolved = resolveFailedJobReplacements([
         {
           callId: 'preflight-call',
@@ -479,7 +479,7 @@ describe('HLE-C1: Loop Agent Integration', () => {
     });
 
     it('records an observed replacement even when no deterministic repair strategy matched', async () => {
-      const { buildObservedReplacementAttempt } = await import('../host/server/agent-runner.js');
+      const { buildObservedReplacementAttempt } = await import('../server/agent-runner.js');
       const attempt = buildObservedReplacementAttempt(
         { faultType: 'unknown_failure' },
         {

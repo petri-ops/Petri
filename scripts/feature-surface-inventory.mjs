@@ -34,7 +34,7 @@ function walk(dir, exts, out = []) {
 const codeExts = ['.js', '.mjs', '.cjs', '.ts', '.tsx'];
 const codeFiles = [
   ...walk(path.join(ROOT, 'src'), codeExts),
-  ...walk(path.join(ROOT, 'host/server'), codeExts),
+  ...walk(path.join(ROOT, 'server'), codeExts),
   ...walk(path.join(ROOT, 'libs'), codeExts),
   ...walk(path.join(ROOT, 'frontend/src'), codeExts),
   ...walk(path.join(ROOT, 'scripts'), codeExts),
@@ -47,7 +47,7 @@ const frontendCorpus = codeFiles.filter((f) => f.includes(`${path.sep}frontend${
 
 // 1) REST endpoints and static references
 const endpointMap = {};
-for (const f of walk(path.join(ROOT, 'host/server/routes'), ['.js'])) {
+for (const f of walk(path.join(ROOT, 'server/routes'), ['.js'])) {
   const text = fs.readFileSync(f, 'utf8');
   for (const m of text.matchAll(/app\.(get|post|put|delete|patch)\(['"]([^'"]+)['"]/g)) {
     const key = `${m[1].toUpperCase()} ${m[2]}`;

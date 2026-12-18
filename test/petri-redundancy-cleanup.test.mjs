@@ -15,15 +15,15 @@ const readJson = (rel) => JSON.parse(read(rel));
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 
 const DELETED_SHIMS = [
-  'host/server/compat/llm-providers/dashscope-vision.js',
-  'host/server/compat/llm-providers/dashscope.js',
+  'server/compat/llm-providers/dashscope-vision.js',
+  'server/compat/llm-providers/dashscope.js',
   'host/shared-backend/loop-controller.js',
   'host/shared-backend/loop-stall-resume.js',
-  'host/server/helpers/approval/permissions-contract.js',
-  'host/server/helpers/harness/approval-tiers.js',
-  'host/server/helpers/harness/artifact-verify.js',
-  'host/server/helpers/harness/harness-state.js',
-  'host/server/helpers/tools-executor/tool-result-misc.js',
+  'server/helpers/approval/permissions-contract.js',
+  'server/helpers/harness/approval-tiers.js',
+  'server/helpers/harness/artifact-verify.js',
+  'server/helpers/harness/harness-state.js',
+  'server/helpers/tools-executor/tool-result-misc.js',
 ];
 
 test('删档 1：9 个零引用 shim 已删除，真实 kernel 实现仍在且合同测试/脚本已直连', () => {
@@ -63,7 +63,7 @@ test('删档 1：9 个零引用 shim 已删除，真实 kernel 实现仍在且�
     'scripts/agent-kernel-sdk-s7.mjs',
   ]) {
     const source = read(rel);
-    for (const dead of ['host/shared-backend/loop-controller.js', 'host/server/helpers/harness/approval-tiers.js', 'host/server/helpers/tools-executor/tool-result-misc.js']) {
+    for (const dead of ['host/shared-backend/loop-controller.js', 'server/helpers/harness/approval-tiers.js', 'server/helpers/tools-executor/tool-result-misc.js']) {
       assert.equal(source.includes(dead), false, `${rel} 不应再引用已删 shim ${dead}`);
     }
   }

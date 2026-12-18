@@ -37,7 +37,7 @@ test('HK-01-4：自动档逻辑仍在（本地规则+三层链），env 后门�
   assert.match(logic, /detectIntentPreset/);
   assert.match(logic, /resolveGenerationParams/);
   const settings = fs.readFileSync(
-    path.join(ROOT, 'host/server/helpers/ai-settings.js'), 'utf8',
+    path.join(ROOT, 'server/helpers/ai-settings.js'), 'utf8',
   );
   assert.match(settings, /generation\.intentPreset|intentPreset/);
   // env 后门终裁移除（msg_b8392b7ee460）：LLM 温度/预算 env 变量零残留

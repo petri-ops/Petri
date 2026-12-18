@@ -11,8 +11,8 @@ import os from 'node:os';
 import path from 'node:path';
 
 const require = createRequire(import.meta.url);
-const { buildRemoteSnapshot, createRemoteSnapshotCache } = require('../host/server/helpers/remote-execution/remote-resource-snapshot.js');
-const { PETRI_AGENT_SH } = require('../host/server/helpers/remote-execution/node-agent.js');
+const { buildRemoteSnapshot, createRemoteSnapshotCache } = require('../server/helpers/remote-execution/remote-resource-snapshot.js');
+const { PETRI_AGENT_SH } = require('../server/helpers/remote-execution/node-agent.js');
 
 const AGENT_INFO = {
   memTotalBytes: 16 * 1024 ** 3,

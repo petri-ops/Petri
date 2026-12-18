@@ -19,7 +19,7 @@ function sha256(buf) {
 function buildArtifact(version) {
   const src = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-feed-src-'));
   const files = {
-    'host/server/server.js': `// server ${version}\n`,
+    'server/server.js': `// server ${version}\n`,
     'frontend/dist/index.html': `<html>${version}</html>`,
     'host/packages/kernel/package.json': '{"name":"@petri/kernel"}\n',
   };
@@ -38,7 +38,7 @@ function buildArtifact(version) {
     minShellVersion: '0.0.7',
     ipcContractVersion: 1,
     depsDigest: 'b'.repeat(64),
-    entrypoints: { server: 'host/server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
+    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
     channel: 'stable',
     commit: 'abcdef1',
     builtAt: '2026-12-16T00:00:00.000Z',

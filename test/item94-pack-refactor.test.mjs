@@ -28,15 +28,15 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireFrom = (rel) => require(path.join(ROOT, rel));
 
 const { bootstrapTestDb } = requireFrom('test/helpers/bootstrap-db.mjs');
-const registerRoutes = requireFrom('host/server/routes/index.js');
-const Database = requireFrom('host/server/node_modules/better-sqlite3');
+const registerRoutes = requireFrom('server/routes/index.js');
+const Database = requireFrom('server/node_modules/better-sqlite3');
 const { runMigrations } = requireFrom('src/migration-runner.js');
-const packRegistry = requireFrom('host/server/domain/pack-registry.js');
-const { SkillRegistry } = requireFrom('host/server/compat/skill-registry.js');
-const { renderPackPromptFragments } = requireFrom('host/server/helpers/pack/pack-prompt-fragments.js');
-const { loadPackContributions } = requireFrom('host/server/helpers/pack-contributions.js');
-const toolRegistry = requireFrom('host/server/tool-registry.js');
-const citationVerify = requireFrom('host/server/domain/citation-verify.js');
+const packRegistry = requireFrom('server/domain/pack-registry.js');
+const { SkillRegistry } = requireFrom('server/compat/skill-registry.js');
+const { renderPackPromptFragments } = requireFrom('server/helpers/pack/pack-prompt-fragments.js');
+const { loadPackContributions } = requireFrom('server/helpers/pack-contributions.js');
+const toolRegistry = requireFrom('server/tool-registry.js');
+const citationVerify = requireFrom('server/domain/citation-verify.js');
 
 const dbPath = bootstrapTestDb('item94-retired-');
 
@@ -182,7 +182,7 @@ test('item 94 退役钉③：core/ 与 frontend/src/ 无 PILOT_DOMAINS 与已拆
     }
   }
   assert.equal(fs.existsSync(path.join(ROOT, 'resources', 'domain-onboarding')), false, 'resources/domain-onboarding 应已删除');
-  assert.equal(fs.existsSync(path.join(ROOT, 'host', 'server', 'agent-tools', 'content-plugins.js')), false, 'content-plugins.js 应已删除');
+  assert.equal(fs.existsSync(path.join(ROOT, 'server', 'agent-tools', 'content-plugins.js')), false, 'content-plugins.js 应已删除');
   assert.equal(typeof citationVerify.verifyCitation, 'function', 'citation-verify.js 通用能力应保留');
   assert.equal(typeof citationVerify.normalizeDoi, 'function');
   assert.ok(fs.existsSync(path.join(ROOT, 'src', 'migrations', '025_domain_knowledge.sql')), '025 历史迁移必须保留');

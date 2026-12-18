@@ -194,7 +194,7 @@ async function auditMcp() {
       resolve({
         server: {
           verdict: initOk && toolCount > 0 ? 'available' : 'shell',
-          basis: `stdio JSON-RPC 真实握手 initialize=${initOk ? '成功' : '失败'}；tools/list 返回 ${toolCount} 工具（真实动作证据；registry 单源=host/server/mcp/registry.js）`,
+          basis: `stdio JSON-RPC 真实握手 initialize=${initOk ? '成功' : '失败'}；tools/list 返回 ${toolCount} 工具（真实动作证据；registry 单源=server/mcp/registry.js）`,
           toolCount,
         },
         clientShelf: {

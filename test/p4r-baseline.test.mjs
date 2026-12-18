@@ -26,7 +26,7 @@ import { captureBaseline } from '../scripts/g0-rs-p4r-baseline.mjs';
 import { resolveBioPackRoot } from '../scripts/g0-rs-p4r-pack.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const REPO_DB = path.join(REPO_ROOT, 'host', 'server', 'petri.db');
+const REPO_DB = path.join(REPO_ROOT, 'server', 'petri.db');
 const REAL_DATA_ROOT = path.join(homedir(), 'Documents', 'Petri-Local');
 
 /** Routes whose cost is the whole point of the baseline. */

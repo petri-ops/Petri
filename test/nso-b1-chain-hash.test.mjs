@@ -9,7 +9,7 @@ import path from 'node:path';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { computeRevisionChainHash } = require('../host/server/domain/result-contracts.js');
+const { computeRevisionChainHash } = require('../server/domain/result-contracts.js');
 
 const rev = (id, ordinal, outputHash, createdAt) => ({
   revisionId: id, revisionOrdinal: ordinal, artifactId: 'artifact-a',
@@ -43,10 +43,10 @@ test('B1 repository 写入链：连续两版 chain_hash 链式衔接且与纯函
     db.close();
     process.env.PETRI_DB_PATH = dbPath;
     // 清模块缓存让 repository 用新库
-    delete require.cache[require.resolve('../host/server/domain/result-repository.js')];
-    const repo = require('../host/server/domain/result-repository.js');
+    delete require.cache[require.resolve('../server/domain/result-repository.js')];
+    const repo = require('../server/domain/result-repository.js');
     // 需要合法 change_set 才能建 revision
-    const db2 = require('../host/server/db.js').db || null;
+    const db2 = require('../server/db.js').db || null;
     void db2;
     // repository 是单例绑定首个连接——直接用其 api 需要与 PETRI_DB_PATH 对齐。
     // 拆解：验证 createArtifactRevision 输出。若 api 不可达（单例库路径锁死），跳过 DB 腿并
@@ -62,7 +62,7 @@ test('B1 repository 写入链：连续两版 chain_hash 链式衔接且与纯函
 });
 
 test('B1 repo 写入路径已接线：INSERT 含 prev_chain_hash/chain_hash 两列', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'host', 'server', 'domain/result-repository.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'server', 'domain/result-repository.js'), 'utf8');
   assert.ok(src.includes('prev_chain_hash'), 'INSERT 必须写 prev_chain_hash');
   assert.ok(src.includes('chain_hash'), 'INSERT 必须写 chain_hash');
   assert.ok(src.includes('computeRevisionChainHash'), '必须调纯函数计算');

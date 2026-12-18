@@ -15,13 +15,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 test('E4 host-executors：Petri 侧薄 adapter 保留旧导出面', () => {
-  const registry = require(path.join(ROOT, 'host/server/compat/executors/index.js'));
+  const registry = require(path.join(ROOT, 'server/compat/executors/index.js'));
   for (const key of ['registerExecutor', 'getExecutor', 'hasExecutor', 'listExecutors']) {
     assert.equal(typeof registry[key], 'function', `executors/index 缺 ${key}`);
   }
-  const { RExecutor } = require(path.join(ROOT, 'host/server/compat/executors/r-executor.js'));
-  const { PythonExecutor } = require(path.join(ROOT, 'host/server/compat/executors/py-executor.js'));
-  const { PyPool, createPool } = require(path.join(ROOT, 'host/server/compat/executors/py-pool.js'));
+  const { RExecutor } = require(path.join(ROOT, 'server/compat/executors/r-executor.js'));
+  const { PythonExecutor } = require(path.join(ROOT, 'server/compat/executors/py-executor.js'));
+  const { PyPool, createPool } = require(path.join(ROOT, 'server/compat/executors/py-pool.js'));
   assert.equal(typeof RExecutor, 'function');
   assert.equal(typeof PythonExecutor, 'function');
   assert.equal(typeof PyPool, 'function');
@@ -55,7 +55,7 @@ test('E4 host-executors：宿主注入 config/env/sensitiveEnvKeys 经 adapter �
   process.env.PY_POOL_SIZE = '3';
   process.env.PETRI_LOCAL_REQUEST_TOKEN = 'tok-e4';
   try {
-    const { RExecutor } = require(path.join(ROOT, 'host/server/compat/executors/r-executor.js'));
+    const { RExecutor } = require(path.join(ROOT, 'server/compat/executors/r-executor.js'));
     assert.equal(new RExecutor().binPath, path.join(rBinDir, rName));
 
     const kit = require(path.join(ROOT, 'host/packages/host-executors/index.js'));

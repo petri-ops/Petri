@@ -42,7 +42,7 @@ const WORKER_TIMEOUT_MS = 5 * 60 * 1000;
 const SHA256_PATTERN = /^[a-f0-9]{64}$/;
 
 const Database = require(require.resolve('better-sqlite3', {
-  paths: [path.join(ROOT, 'host', 'server'), ROOT],
+  paths: [path.join(ROOT, 'server'), ROOT],
 }));
 const {
   ModelGateway,
@@ -51,7 +51,7 @@ const {
 } = require('../host/packages/kernel-adapters/providers/index.js');
 const {
   computeCheckpointHash,
-} = require('../host/server/domain/result-contracts');
+} = require('../server/domain/result-contracts');
 
 export const P6_PRODUCT_SCENARIO_CLASSIFICATION = Object.freeze({
   stage: 'G0-RS-P6',
@@ -86,16 +86,16 @@ export const P6_PRODUCT_SCENARIO_SOURCE_FILES = Object.freeze({
   providerStreamAggregate: 'host/packages/kernel/model/stream-aggregate.js',
   aiUsageHelper: 'host/packages/kernel-adapters/lib/ai-usage-helper.js',
   sharedLogger: 'host/packages/kernel-adapters/lib/logger.js',
-  rServerLogger: 'host/server/logger.js',
-  resultEditTools: 'host/server/agent-tools/result-edit-tools.js',
-  resultContextEditTools: 'host/server/agent-tools/result-context-edit-tools.js',
-  changeSetService: 'host/server/domain/result-changeset-service.js',
-  compareService: 'host/server/domain/result-compare-service.js',
-  resultStudioContracts: 'host/server/domain/result-contracts.js',
-  resultStudioSchema: 'host/server/domain/result-schema.js',
-  scientificTaskSpec: 'host/server/domain/scientific-task-spec.js',
-  lifecycle: 'host/server/domain/result-lifecycle.js',
-  routes: 'host/server/routes/result-studio.js',
+  rServerLogger: 'server/logger.js',
+  resultEditTools: 'server/agent-tools/result-edit-tools.js',
+  resultContextEditTools: 'server/agent-tools/result-context-edit-tools.js',
+  changeSetService: 'server/domain/result-changeset-service.js',
+  compareService: 'server/domain/result-compare-service.js',
+  resultStudioContracts: 'server/domain/result-contracts.js',
+  resultStudioSchema: 'server/domain/result-schema.js',
+  scientificTaskSpec: 'server/domain/scientific-task-spec.js',
+  lifecycle: 'server/domain/result-lifecycle.js',
+  routes: 'server/routes/result-studio.js',
 });
 
 function invariant(condition, code, detail = null) {
@@ -288,17 +288,17 @@ function workerSummary(result, planned) {
 async function runScenarioWorkerMain() {
   const payloadIndex = process.argv.indexOf('--scenario-worker') + 1;
   const spec = JSON.parse(Buffer.from(process.argv[payloadIndex], 'base64url').toString('utf8'));
-  const db = require(path.join(ROOT, 'host/server/db.js'));
-  const mcpRegistry = require(path.join(ROOT, 'host/server/mcp/registry.js'));
+  const db = require(path.join(ROOT, 'server/db.js'));
+  const mcpRegistry = require(path.join(ROOT, 'server/mcp/registry.js'));
   const {
     createResultChangeSetTools,
-  } = require(path.join(ROOT, 'host/server/agent-tools/result-edit-tools.js'));
+  } = require(path.join(ROOT, 'server/agent-tools/result-edit-tools.js'));
   const {
     createResultChangeSet,
-  } = require(path.join(ROOT, 'host/server/domain/result-changeset-service.js'));
+  } = require(path.join(ROOT, 'server/domain/result-changeset-service.js'));
   const {
     createResultContextEditTools,
-  } = require(path.join(ROOT, 'host/server/agent-tools/result-context-edit-tools.js'));
+  } = require(path.join(ROOT, 'server/agent-tools/result-context-edit-tools.js'));
 
   const project = db.getProject(spec.projectId);
   invariant(project?.id === spec.projectId, 'p6_product_worker_project_missing');

@@ -51,9 +51,9 @@ try {
     });
   }
   for (const rel of [
-    'host/server/server.js',
-    'host/server/helpers/tools-executor/active-job.js',
-    'host/server/helpers/observability/funnel-log.js',
+    'server/server.js',
+    'server/helpers/tools-executor/active-job.js',
+    'server/helpers/observability/funnel-log.js',
     'host/packages/kernel/index.js',
     'host/packages/kernel-adapters/index.js',
   ]) {
@@ -78,8 +78,8 @@ const path = require('path');
 const resources = process.env.PETRI_RESOURCES;
 const kernel = require(path.join(resources, 'host/packages/kernel/index.js'));
 const adapters = require(path.join(resources, 'host/packages/kernel-adapters/index.js'));
-const oldActiveJob = require(path.join(resources, 'host/server/helpers/tools-executor/active-job.js'));
-const oldFunnel = require(path.join(resources, 'host/server/helpers/observability/funnel-log.js'));
+const oldActiveJob = require(path.join(resources, 'server/helpers/tools-executor/active-job.js'));
+const oldFunnel = require(path.join(resources, 'server/helpers/observability/funnel-log.js'));
 (async () => {
   const desc = kernel.describeKernel();
   const result = await kernel.runtime.runAgentTask({

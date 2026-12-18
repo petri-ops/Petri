@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 test('W8-21 event-bus onInvalidation：订阅/退订、publish 永不 throw', () => {
-  const bus = require(path.join(ROOT, 'host/server/helpers/event-bus.js'));
+  const bus = require(path.join(ROOT, 'server/helpers/event-bus.js'));
   assert.equal(typeof bus.onInvalidation, 'function');
   const seen = [];
   const off = bus.onInvalidation((e) => seen.push(e));
@@ -32,7 +32,7 @@ test('W8-21 event-bus onInvalidation：订阅/退订、publish 永不 throw', ()
 });
 
 test('W8-21 tools-metadata SSE 事件驱动 + 10s 兜底，形状不变', () => {
-  const src = read('host/server/routes/tools-metadata.js');
+  const src = read('server/routes/tools-metadata.js');
   assert.match(src, /onInvalidation/);
   assert.match(src, /setInterval\(emitStatus, 10_000\)/);
   assert.doesNotMatch(src, /}, 1000\);/);
@@ -41,7 +41,7 @@ test('W8-21 tools-metadata SSE 事件驱动 + 10s 兜底，形状不变', () => 
 });
 
 test('W8-21 心跳/TTL/采样类 interval 未被改动（仅 1s 轮询降频）', () => {
-  const bus = read('host/server/helpers/event-bus.js');
+  const bus = read('server/helpers/event-bus.js');
   assert.match(bus, /startHeartbeat/);
-  assert.match(read('host/server/db/connection.js'), /24\s*\*\s*60|DURATION|BACKUP/);
+  assert.match(read('server/db/connection.js'), /24\s*\*\s*60|DURATION|BACKUP/);
 });

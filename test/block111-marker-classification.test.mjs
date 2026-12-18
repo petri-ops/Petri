@@ -37,7 +37,7 @@ const {
   buildMarkerDecisionRequest,
   isMarkerGuardEnabled,
   lookupCellTypeWithConfidence,
-} = require(path.join(root, 'host', 'server', 'helpers', 'agent', 'interpret.js'));
+} = require(path.join(root, 'server', 'helpers', 'agent', 'interpret.js'));
 
 const NO_SLEEP = async () => {};
 

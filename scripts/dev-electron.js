@@ -409,7 +409,7 @@ async function main() {
   // petri-server (and later Electron) both need the same DB. env-coordinator
   // pins the main-process DB to <PETRI_LOCAL_DATA_DIR>/petri.db（上面已导出为
   // electronLocalDataDir）。镜像同一路径，petri-server 与迁移子进程打开同一个
-  // 已迁移库，而不是各自回落（host/server/petri.db 或 macOS 时代的
+  // 已迁移库，而不是各自回落（server/petri.db 或 macOS 时代的
   // ~/Library/Application Support/petri-local/petri.db —— 后者在本机会把
   // 后端指到另一个空库，与主进程分裂）。
   process.env.PETRI_DB_PATH = path.join(electronLocalDataDir, 'petri.db');

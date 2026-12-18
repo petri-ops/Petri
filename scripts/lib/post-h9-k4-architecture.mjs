@@ -45,24 +45,24 @@ export function collectArchitectureTruth(root = ROOT) {
     !/src\.includes\(/.test(read('test/release-contract.test.mjs'));
 
   // ② 插件源单点
-  const registry = read('host/server/mcp/registry.js');
+  const registry = read('server/mcp/registry.js');
   // BLOCK-457 拆分后插件源解析/装配迁至 server-main.js（2026-11-18 读取目标跟随）；语义不变：解析面单源 + 装配面两处
-  const server = read('host/server/server.js') + read('host/server/server-main.js');
-  const pluginLoader = read('host/server/plugin-loader.js');
+  const server = read('server/server.js') + read('server/server-main.js');
+  const pluginLoader = read('server/plugin-loader.js');
   const pluginSources = {
     registryCallsResolver: /resolveDefaultPluginSources\(\)/.test(registry),
     serverCallsResolver: /resolveDefaultPluginSources\(\)/.test(server),
     singleSourceProvider: /function resolveDefaultPluginSources|resolveDefaultPluginSources\s*=/.test(pluginLoader),
     assemblySites: [
-      { file: 'host/server/mcp/registry.js', ownArray: /loadFromSourcesArray\(computePluginSources\(\)\)/.test(registry) },
-      { file: 'host/server/server-main.js', ownArray: /loadFromSourcesArray\(\[/.test(read('host/server/server-main.js')) },
+      { file: 'server/mcp/registry.js', ownArray: /loadFromSourcesArray\(computePluginSources\(\)\)/.test(registry) },
+      { file: 'server/server-main.js', ownArray: /loadFromSourcesArray\(\[/.test(read('server/server-main.js')) },
     ],
   };
 
   // ③ 三树版本
   const rootPkg = json('package.json');
   const frontPkg = json('frontend/package.json');
-  const corePkg = json('host/server/package.json');
+  const corePkg = json('server/package.json');
   const versions = {
     root: {
       // W6-05（2026-12-07）：typescript 已从 dependencies 迁到 devDependencies
@@ -99,8 +99,8 @@ export function collectArchitectureTruth(root = ROOT) {
     })(),
     knipFullEntryInWorkspace: /core\/\*\*\/\*\.js/.test(read('knip.json')),
     dynamicRequirePoints: [
-      /require\(handlerPath\)/.test(read('host/server/agent-tools/plugin-loader.js')),
-      /require\(registryPath\)/.test(read('host/server/agent-tools/learning.js')),
+      /require\(handlerPath\)/.test(read('server/agent-tools/plugin-loader.js')),
+      /require\(registryPath\)/.test(read('server/agent-tools/learning.js')),
       /require\(path\.join\(R_SERVER/.test(registry),
     ],
   };

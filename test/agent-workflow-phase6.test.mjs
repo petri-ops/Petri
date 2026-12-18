@@ -12,7 +12,7 @@ const workflowPack = installWorkflowPackFixture();
 process.on('exit', () => workflowPack.cleanup());
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const R_SERVER = resolve(__dirname, '..', 'host', 'server');
+const R_SERVER = resolve(__dirname, '..', 'server');
 const req = createRequire(import.meta.url);
 
 // BLOCK-49 加映清债 —— 统一临时 DB 自举（存量：单跑/全量缺 projects 表）
@@ -23,7 +23,7 @@ const req = createRequire(import.meta.url);
   const pth = req('node:path');
   const urlx = req('node:url');
   const hereDir = pth.dirname(urlx.fileURLToPath(import.meta.url));
-  const Database = req(pth.resolve(hereDir, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
+  const Database = req(pth.resolve(hereDir, '..', 'server', 'node_modules', 'better-sqlite3'));
   const tempDbDir = fsx.mkdtempSync(pth.join(osx.tmpdir(), 'petri-sweep-db-'));
   const boot = new Database(pth.join(tempDbDir, 'petri.db'));
   const migrationsDir = pth.resolve(hereDir, '..', 'src', 'migrations');
@@ -93,7 +93,7 @@ test('op=next fails gracefully with missing workflowPlan', async () => {
 
 // BLOCK-104 增量 — 本用例走真实 run_tool 领域工作流（deg-standardization 等），
 // 依赖已装领域插件（BLOCK-83/86 包生态迁移）；未装包时 skip（可见计数）。
-const { getPlugin: _getPluginPhase6 } = req('../host/server/plugin-loader');
+const { getPlugin: _getPluginPhase6 } = req('../server/plugin-loader');
 const PHASE6_DOMAIN_SKIP = _getPluginPhase6('deg-standardization')
   ? false
   : '领域工作流需已装 deg-standardization 插件（BLOCK-83/86 包生态迁移）；装包后自动恢复';

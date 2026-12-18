@@ -140,7 +140,7 @@ try {
   // ---------- 隔离后端 ----------
   const port = await findFreePort();
   apiBase = `http://127.0.0.1:${port}/api`;
-  backend = spawn(process.execPath, [path.join(ROOT, 'host', 'server', 'server.js')], {
+  backend = spawn(process.execPath, [path.join(ROOT, 'server', 'server.js')], {
     env: { ...process.env, PETRI_DB_PATH: dbPath, PETRI_LOCAL_DATA_DIR: dataDir, R_SERVER_PORT: String(port) },
     stdio: ['ignore', 'pipe', 'pipe'],
     cwd: ROOT,
@@ -177,7 +177,7 @@ try {
     `git worktree list 含副本=${worktreeList.includes(realDir) || worktreeList.includes(expectedDir)}`);
 
   // ---------- V5 跨进程 registry：工具面看得见后端建的副本 ----------
-  const tools = require(path.join(ROOT, 'host', 'server', 'agent-tools', 'worktree-tools.js'));
+  const tools = require(path.join(ROOT, 'server', 'agent-tools', 'worktree-tools.js'));
   toolCore = tools.buildCore({
     root: repo,
     projectId: child.id,
@@ -223,7 +223,7 @@ try {
     `目录已移除=${!fs.existsSync(expectedDir)} 分支保留=${branchKept}`);
 
   // ---------- V12 registry 转 removed ----------
-  const contract = require(path.join(ROOT, 'host', 'server', 'helpers', 'git', 'worktree-contract.js'));
+  const contract = require(path.join(ROOT, 'server', 'helpers', 'git', 'worktree-contract.js'));
   const registry = contract.loadRegistry(dataDir);
   const removedEntry = registry.entries.find((entry) => entry.projectId === child.id);
   assert('V12_registry_removed', removedEntry && removedEntry.status === 'removed' && Boolean(removedEntry.removedAt),

@@ -19,12 +19,12 @@ function write(file, content) {
 function makeSource() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-build-src-'));
   write(path.join(root, 'package.json'), JSON.stringify({ name: 'petri-desktop', version: '0.0.7' }));
-  write(path.join(root, 'host/server/server.js'), '// server v1\n');
-  write(path.join(root, 'host/server/package.json'), JSON.stringify({ name: 'petri-server', version: '0.0.7' }));
-  write(path.join(root, 'host/server/skip.map'), 'sourcemap');
-  write(path.join(root, 'host/server/test-helper.js'), '// excluded');
-  write(path.join(root, 'host/server/node_modules/fake-dep/package.json'), JSON.stringify({ name: 'fake-dep', version: '1.0.0' }));
-  write(path.join(root, 'host/server/node_modules/fake-dep/index.js'), 'module.exports = 1;\n');
+  write(path.join(root, 'server/server.js'), '// server v1\n');
+  write(path.join(root, 'server/package.json'), JSON.stringify({ name: 'petri-server', version: '0.0.7' }));
+  write(path.join(root, 'server/skip.map'), 'sourcemap');
+  write(path.join(root, 'server/test-helper.js'), '// excluded');
+  write(path.join(root, 'server/node_modules/fake-dep/package.json'), JSON.stringify({ name: 'fake-dep', version: '1.0.0' }));
+  write(path.join(root, 'server/node_modules/fake-dep/index.js'), 'module.exports = 1;\n');
   write(path.join(root, 'libs/libcore/index.js'), 'module.exports = {};\n');
   write(path.join(root, 'libs/shared-pack-assets/index.js'), 'module.exports = {};\n');
   write(path.join(root, 'host/packages/kernel-sdk-ts/protocol.js'), 'module.exports = { PROTOCOL_VERSION: 1 };\n');
@@ -51,13 +51,13 @@ test('buildSlot：源码树 → manifest/槽/依赖链接，可激活解析；�
   assert.equal(built.ok, true, JSON.stringify(built.errors));
   assert.equal(slots.validateManifest(built.manifest).ok, true);
   const paths = built.manifest.files.map((f) => f.path);
-  assert.equal(paths.includes('host/server/server.js'), true);
+  assert.equal(paths.includes('server/server.js'), true);
   assert.equal(paths.includes('src/main/env-coordinator.js'), true);
   assert.equal(paths.includes('frontend/dist/index.html'), true);
   assert.equal(paths.includes('host/packages/linked-pkg/package.json'), true, 'symlinked package should be dereferenced');
   assert.equal(paths.some((p) => p.endsWith('.map') || p.includes('test-helper')), false);
   assert.equal(paths.some((p) => p.includes('node_modules')), false, 'node_modules must not be listed in manifest');
-  assert.equal(fs.existsSync(path.join(built.slotDir, 'host/server/node_modules')), true);
+  assert.equal(fs.existsSync(path.join(built.slotDir, 'server/node_modules')), true);
   assert.equal(fs.existsSync(path.join(runtimeRoot, 'node_modules')), true);
   const activated = slots.activateSlot(runtimeRoot, '0.0.8', { digest: built.digest });
   assert.equal(activated.ok, true, JSON.stringify(activated.errors));
@@ -83,7 +83,7 @@ test('buildSlot：同源同 builtAt 幂等复用；源变化后同版本拒绝�
   assert.equal(second.ok, true);
   assert.equal(second.reused, true);
   assert.equal(second.digest, first.digest);
-  write(path.join(sourceRoot, 'host/server/server.js'), '// server v2\n');
+  write(path.join(sourceRoot, 'server/server.js'), '// server v2\n');
   const third = builder.buildSlot(opts);
   assert.equal(third.ok, false);
   assert.equal(third.errors.some((e) => e.includes('slot_exists_different_digest')), true, JSON.stringify(third.errors));
@@ -136,5 +136,5 @@ test('buildSlot：缺少 server 入口诚实失败', () => {
   const runtimeRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-build-store-'));
   const built = builder.buildSlot({ sourceRoot, runtimeRoot, version: '0.0.8' });
   assert.equal(built.ok, false);
-  assert.equal(built.errors.some((e) => e.includes('host/server/server.js')), true);
+  assert.equal(built.errors.some((e) => e.includes('server/server.js')), true);
 });

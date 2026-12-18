@@ -40,7 +40,7 @@ test('OB-003 metrics 缺位模块已建：纯内存计数/延迟/重启/breaker 
 });
 
 test('OB-003 /api/_internal/metrics 路由已注册（后端可读快照）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'host/server/server-main.js'), 'utf-8');
+  const src = fs.readFileSync(path.join(ROOT, 'server/server-main.js'), 'utf-8');
   assert.match(src, /\/api\/_internal\/metrics/);
 });
 
@@ -62,14 +62,14 @@ test('OB-005 health 统一 shape：四端点同构 + readiness/liveness 区分',
   // 存活端点源码均引用统一构造器（保留原字段 additive）。
   // item98：/api/health 去重后唯一注册点在 routes/index.js，server-main 旧副本已删。
   const files = [
-    'host/server/routes/index.js',
-    'host/server/mobile-gateway/index.js',
+    'server/routes/index.js',
+    'server/mobile-gateway/index.js',
   ];
   for (const rel of files) {
     const src = fs.readFileSync(path.join(ROOT, rel), 'utf-8');
     assert.match(src, /buildHealthShape|libcore\/health/, `${rel} 必须引用统一 health shape`);
   }
-  const mainSrc = fs.readFileSync(path.join(ROOT, 'host/server/server-main.js'), 'utf-8');
+  const mainSrc = fs.readFileSync(path.join(ROOT, 'server/server-main.js'), 'utf-8');
   assert.doesNotMatch(mainSrc, /app\.get\(['"]\/api\/health['"]/, 'health 不得重复注册');
 });
 

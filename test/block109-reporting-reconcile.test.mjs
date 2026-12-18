@@ -19,10 +19,10 @@ const root = path.resolve(here, '..');
 const require = createRequire(import.meta.url);
 
 const runnerSrc = require('node:fs').readFileSync(
-  path.join(root, 'host', 'server', 'agent-runner.js'), 'utf8'
+  path.join(root, 'server', 'agent-runner.js'), 'utf8'
 );
 const { detectAutoPlanIntent, latestUserText } = require(
-  path.join(root, 'host', 'server', 'helpers', 'automation', 'plan-intent.js')
+  path.join(root, 'server', 'helpers', 'automation', 'plan-intent.js')
 );
 const { computeReconciliationNotice } = require(
   path.join(root, 'host', 'packages', 'kernel', 'agent', 'agent-reconciliation.js')
@@ -31,7 +31,7 @@ const { computeReconciliationNotice } = require(
 // ---------- 包一：汇报收敛 ----------
 
 test('包一 汇报收敛 — spawn_agent 工具描述携带父侧汇报契约', () => {
-  const defs = require(path.join(root, 'host', 'server', 'agent-tools', 'tool-defs', 'agent-orchestration.js'));
+  const defs = require(path.join(root, 'server', 'agent-tools', 'tool-defs', 'agent-orchestration.js'));
   const spawn = defs.find((d) => d.function && d.function.name === 'spawn_agent');
   assert.ok(spawn, 'spawn_agent 定义在位');
   assert.match(spawn.function.description, /汇报契约/);

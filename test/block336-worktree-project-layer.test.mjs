@@ -40,8 +40,8 @@ const dataDir = process.env.PETRI_LOCAL_DATA_DIR;
   boot.close();
 }
 
-const db = require(path.join(ROOT, 'host', 'server', 'db.js'));
-const contract = require(path.join(ROOT, 'host', 'server', 'helpers', 'git', 'worktree-contract.js'));
+const db = require(path.join(ROOT, 'server', 'db.js'));
+const contract = require(path.join(ROOT, 'server', 'helpers', 'git', 'worktree-contract.js'));
 
 after(() => {
   try { rmSync(tempRoot, { recursive: true, force: true }); } catch { /* Windows 句柄延迟释放 */ }
@@ -190,8 +190,8 @@ test('BLOCK-336 P2 deleteProject：非副本项目零回归（不碰 git、不�
 test('BLOCK-336 P2 REST：POST 透传 worktreeOf / PUT 改挂 400 / DELETE 脏树 409 与确认 200', async () => {
   const express = require('express');
   // conversations 表由 helper 模块加载即建（生产路径同源）；缺它 DELETE 会 500「no such table」
-  require(path.join(ROOT, 'host', 'server', 'helpers', 'conversations.js'));
-  const router = require(path.join(ROOT, 'host', 'server', 'api-data.js'));
+  require(path.join(ROOT, 'server', 'helpers', 'conversations.js'));
+  const router = require(path.join(ROOT, 'server', 'api-data.js'));
   const app = express();
   app.use(express.json());
   app.use((req, _res, next) => { req.user = { id: 'u-test', role: 'admin' }; next(); });

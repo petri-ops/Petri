@@ -10,9 +10,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DYNAMIC_ENTRIES = [
-  'host/server/agent-tools/plugin-loader.js',
-  'host/server/agent-tools/learning.js',
-  'host/server/mcp/registry/run-plugin-script.js',
+  'server/agent-tools/plugin-loader.js',
+  'server/agent-tools/learning.js',
+  'server/mcp/registry/run-plugin-script.js',
 ];
 
 test('三处运行时动态 require 文件已登记为 knip entry（登记即留痕）', () => {

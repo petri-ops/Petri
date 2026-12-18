@@ -30,9 +30,9 @@ npm run dev     # 一条命令启动完整 dev 栈（Electron + :3001 后端 + :
 | --- | --- | --- |
 | 桌面壳 | Electron | `src/main.js` |
 | 前端 | React 18 + Vite + TypeScript | `frontend/src/` |
-| 本地后端 | Node/Express | `host/server/server.js` |
-| MCP | 工具注册单入口 | `host/server/mcp/registry.js` |
-| 数据 | better-sqlite3 + 迁移 | `src/migrations/`、`host/server/db/` |
+| 本地后端 | Node/Express | `server/server.js` |
+| MCP | 工具注册单入口 | `server/mcp/registry.js` |
+| 数据 | better-sqlite3 + 迁移 | `src/migrations/`、`server/db/` |
 
 IPC 通道唯一注册表 `src/ipc/channels.js`，渲染进程只经 `frontend/src/lib/desktopBridge.ts`。
 

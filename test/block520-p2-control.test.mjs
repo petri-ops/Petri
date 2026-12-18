@@ -16,7 +16,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // ---- OB-008 goal-verifier 接线 ------------------------------------------
 
 test('OB-008 goal-verifier 纯函数契约（no-tool 产物证据判定）', () => {
-  const { verifyGoalCompletion } = require(path.join(ROOT, 'host/server/agent-tools/goal-verifier.js'));
+  const { verifyGoalCompletion } = require(path.join(ROOT, 'server/agent-tools/goal-verifier.js'));
   const good = verifyGoalCompletion({
     goal: { status: 'active' },
     artifacts: [{ path: '/tmp/report.html', bytes: 120 }],
@@ -37,7 +37,7 @@ test('OB-008 goal-verifier 纯函数契约（no-tool 产物证据判定）', () 
 });
 
 test('OB-008 接线：loop 终止判定调用 goalVerifier，默认未传零行为变化，decisionVerifier null 不变', () => {
-  const loop = fs.readFileSync(path.join(ROOT, 'host/server/loop-orchestrator.js'), 'utf-8');
+  const loop = fs.readFileSync(path.join(ROOT, 'server/loop-orchestrator.js'), 'utf-8');
   // UPG-P0-04 拆分：终止判定/验证器调用段在 helpers/loop-orchestrator/post-turn.js，
   // goalVerifier 注入点仍由主文件 config 解构——两处各扫其半，契约整体不变。
   const postTurn = fs.readFileSync(path.join(ROOT, 'host/packages/kernel-adapters/loop/post-turn.js'), 'utf-8');
@@ -45,7 +45,7 @@ test('OB-008 接线：loop 终止判定调用 goalVerifier，默认未传零行�
   // 默认未传时不得改变判定：注入点为可选 fn（typeof check）
   assert.match(postTurn, /typeof goalVerifier === 'function'/);
   // decisionVerifier 默认值仍在 agent-runner 为 null（裁决2：不变）
-  const runner = fs.readFileSync(path.join(ROOT, 'host/server/agent-runner.js'), 'utf-8');
+  const runner = fs.readFileSync(path.join(ROOT, 'server/agent-runner.js'), 'utf-8');
   assert.match(runner, /decisionVerifier = null/);
 });
 

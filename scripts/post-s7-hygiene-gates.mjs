@@ -24,15 +24,15 @@ const OUT = path.join(ROOT, 'acceptance/post-s7-2026-11-10/h9');
 // ── B-06 ────────────────────────────────────────────────────────────────
 /** 已知生产装配点（2026-11-10 逐行核实）。新增装配点必须先登记在此并写防护说明。 */
 export const TOOL_RESULT_ASSEMBLY_POINTS = [
-  { file: 'host/server/loop-orchestrator.js', symbol: "messages.push({role:'tool', ...})", guard: 'serializeToolResultForModel' },
-  { file: 'host/server/agent-tools/tool-execution.js', symbol: 'serializeToolResultForModel', guard: 'interceptAgentToolCall 统一收口' },
-  { file: 'host/server/helpers/prompt-assembly.js', symbol: 'assembleMessages', guard: 'history→Provider messages' },
-  { file: 'host/server/helpers/history-assembly.js', symbol: 'assembleServerHistory', guard: '只取 user/assistant，不含 tool' },
-  { file: 'host/server/helpers/trajectory-events.js', symbol: 'toTrajectoryEvent / summarizeEvent', guard: 'tool_result→轨迹投影' },
-  { file: 'host/server/routes/ai-agent/resume.js', symbol: 'buildProgressDigest', guard: '恢复摘要投影' },
+  { file: 'server/loop-orchestrator.js', symbol: "messages.push({role:'tool', ...})", guard: 'serializeToolResultForModel' },
+  { file: 'server/agent-tools/tool-execution.js', symbol: 'serializeToolResultForModel', guard: 'interceptAgentToolCall 统一收口' },
+  { file: 'server/helpers/prompt-assembly.js', symbol: 'assembleMessages', guard: 'history→Provider messages' },
+  { file: 'server/helpers/history-assembly.js', symbol: 'assembleServerHistory', guard: '只取 user/assistant，不含 tool' },
+  { file: 'server/helpers/trajectory-events.js', symbol: 'toTrajectoryEvent / summarizeEvent', guard: 'tool_result→轨迹投影' },
+  { file: 'server/routes/ai-agent/resume.js', symbol: 'buildProgressDigest', guard: '恢复摘要投影' },
   // 2026-11-10 门当场发现（子代理探查漏项）：裁剪器按 role==='tool' 分层决定哪些工具结果进入上下文，
   // 属注入面而非纯文档提及，逐行核实后登记;
-  { file: 'host/server/helpers/message-trimmer.js', symbol: 'scoreMessages / trimMessages', guard: 'TIER_TOOL_RESULT 分层保留 + tool_call 链完整性' },
+  { file: 'server/helpers/message-trimmer.js', symbol: 'scoreMessages / trimMessages', guard: 'TIER_TOOL_RESULT 分层保留 + tool_call 链完整性' },
 ];
 
 const ASSEMBLY_MARKERS = [/role:\s*['"]tool['"]/, /serializeToolResultForModel\s*\(/, /tool_result/];
@@ -41,9 +41,9 @@ export function auditToolResultAssembly(readFile = (p) => fs.readFileSync(path.j
   const registered = new Set(TOOL_RESULT_ASSEMBLY_POINTS.map((p) => p.file));
   const found = [];
   const issues = [];
-  const scanRoots = ['host/server/loop-orchestrator.js', 'host/server/agent-runner.js',
-    'host/server/helpers', 'host/server/agent-tools', 'host/server/routes/ai-agent',
-    'host/server/mcp'];
+  const scanRoots = ['server/loop-orchestrator.js', 'server/agent-runner.js',
+    'server/helpers', 'server/agent-tools', 'server/routes/ai-agent',
+    'server/mcp'];
   const walk = (rel) => {
     const abs = path.join(ROOT, rel);
     let st;

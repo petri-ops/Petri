@@ -70,30 +70,30 @@ const NO_UI_FAMILIES = {
 
 /** 族 → 后端写路由（必须能把拒绝翻译成 4xx，而不是冒 500 或静默）。 */
 const WRITE_ROUTES = {
-  'feature-flags': 'host/server/routes/feature-flags.js',
-  'decision-points': 'host/server/routes/ai-agent/decisions.js',
-  generation: 'host/server/routes/ai-settings-api.js',
-  'cost-cap': 'host/server/routes/ai-settings-api.js',
-  keymap: 'host/server/routes/keymap.js',
-  reasoning: 'host/server/routes/ai-settings-api.js',
-  network: 'host/server/routes/runtime-config.js',
-  runtime: 'host/server/routes/runtime-config.js',
-  'user-prefs': 'host/server/routes/user-prefs.js',
-  'agent-rules': 'host/server/routes/ai-settings-api.js',
-  'mcp-servers': 'host/server/routes/mcp-client.js',
-  'mcp-tool-policy': 'host/server/routes/mcp-client.js',
-  'memory-policy': 'host/server/routes/ai-memory.js',
-  'subagent-profile': 'host/server/routes/subagent-profiles.js',
-  'trust-policy': 'host/server/routes/trust-policy.js',
-  'data-retention': 'host/server/routes/data-retention.js',
+  'feature-flags': 'server/routes/feature-flags.js',
+  'decision-points': 'server/routes/ai-agent/decisions.js',
+  generation: 'server/routes/ai-settings-api.js',
+  'cost-cap': 'server/routes/ai-settings-api.js',
+  keymap: 'server/routes/keymap.js',
+  reasoning: 'server/routes/ai-settings-api.js',
+  network: 'server/routes/runtime-config.js',
+  runtime: 'server/routes/runtime-config.js',
+  'user-prefs': 'server/routes/user-prefs.js',
+  'agent-rules': 'server/routes/ai-settings-api.js',
+  'mcp-servers': 'server/routes/mcp-client.js',
+  'mcp-tool-policy': 'server/routes/mcp-client.js',
+  'memory-policy': 'server/routes/ai-memory.js',
+  'subagent-profile': 'server/routes/subagent-profiles.js',
+  'trust-policy': 'server/routes/trust-policy.js',
+  'data-retention': 'server/routes/data-retention.js',
   // BLOCK-264（C-37）— PUT /api/ai/model-access（元素级字符串校验 400）
-  'model-access': 'host/server/routes/ai-settings-api.js',
+  'model-access': 'server/routes/ai-settings-api.js',
   // BLOCK-247（Q2b）：联网授权写面与 runtime-policy 同文件（同一路由装配单元），拒绝码同构（400 + diagnostics）。
-  'web-search': 'host/server/routes/runtime-config.js',
+  'web-search': 'server/routes/runtime-config.js',
   // BLOCK-454（P3）：OCR 授权写面与 web-access 同文件（同一路由装配单元），拒绝码同构（400 + diagnostics）。
-  'ocr': 'host/server/routes/runtime-config.js',
+  'ocr': 'server/routes/runtime-config.js',
   // BLOCK-454（P6）：语音授权写面与 ocr/web-access 同文件（同一路由装配单元），拒绝码同构（400 + diagnostics）。
-  'speech': 'host/server/routes/runtime-config.js',
+  'speech': 'server/routes/runtime-config.js',
 };
 
 /**
@@ -177,7 +177,7 @@ test('每族都有一条"会拒绝"的写路径：HTTP 或显式登记的非 HTT
 });
 
 test('非 HTTP 写面的族：确实没有 HTTP 入口 + 写面有拒绝码 + IPC 通道已接线', () => {
-  const routeFiles = walk(path.join(ROOT, 'host/server/routes'));
+  const routeFiles = walk(path.join(ROOT, 'server/routes'));
   for (const [family, spec] of Object.entries(NON_HTTP_WRITE_FAMILIES)) {
     const surface = read(spec.surface);
     for (const needle of spec.must) assert.ok(surface.includes(needle), `${spec.surface} 缺拒绝码 ${needle}（该族写面无法说"不"）`);
@@ -196,7 +196,7 @@ test('非 HTTP 写面的族：确实没有 HTTP 入口 + 写面有拒绝码 + IP
 });
 
 test('RUNTIME_POINTS 与注册表接点集合双向相等（report-guard 那类隐藏开关不得复发）', () => {
-  const src = read('host/server/helpers/decision-config.js');
+  const src = read('server/helpers/decision-config.js');
   const block = src.slice(src.indexOf('const RUNTIME_POINTS'), src.indexOf('};', src.indexOf('const RUNTIME_POINTS')));
   const runtimePoints = [...block.matchAll(/^\s*'([a-z0-9-]+)':\s*\{/gm)].map((m) => m[1]);
   assert.ok(runtimePoints.length >= 6, `扫到的接点数异常（${runtimePoints.length}）：正则失配还是接点被删？`);
@@ -212,7 +212,7 @@ test('RUNTIME_POINTS 与注册表接点集合双向相等（report-guard 那类�
 });
 
 test('接点 envKey 两处同源（注册表别名不能与代码实际读取的变量漂移）', () => {
-  const src = read('host/server/helpers/decision-config.js');
+  const src = read('server/helpers/decision-config.js');
   for (const entry of schema.CONFIG_KEYS.filter((e) => e.family === 'decision-points' && e.path.endsWith('.enabled'))) {
     const point = entry.path.split('.')[0];
     const line = src.split('\n').find((l) => l.includes(`'${point}':`));
@@ -223,14 +223,14 @@ test('接点 envKey 两处同源（注册表别名不能与代码实际读取的
 });
 
 test('BLOCK-201 — 设置全景导出/导入的族集合与注册表逐族相等（漏族/未注册族都红）', () => {
-  const transfer = require(path.join(ROOT, 'host/server/helpers/config-transfer.js'));
+  const transfer = require(path.join(ROOT, 'server/helpers/config-transfer.js'));
   assert.deepEqual(
     [...transfer.CONFIG_TRANSFER_FAMILIES].sort(),
     Object.keys(schema.CONFIG_FAMILIES).sort(),
     'TRANSLATE: 导出/导入覆盖面必须等于注册表族集合——新增族忘了接 transfer，用户备份就会静默漏掉它',
   );
   // 每个族都必须能找到写出口名字（WRITERS/RESETTERS 两张表都按族名分派，不得有空壳族）
-  const src = read('host/server/helpers/config-transfer.js');
+  const src = read('server/helpers/config-transfer.js');
   for (const family of transfer.CONFIG_TRANSFER_FAMILIES) {
     assert.ok(src.includes(`'${family}'`), `config-transfer 里找不到族 ${family} 的分派入口`);
   }

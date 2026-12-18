@@ -81,7 +81,7 @@ test('queue pump drives pending rows through the async db facade (BLOCK-135 复�
   // 先跑生产 migration 链再加载 db 模块。
   const { runMigrations } = require('../src/migration-runner');
   await runMigrations(process.env.PETRI_DB_PATH, path.join(ROOT, 'src', 'migrations'));
-  const dbMod = require('../host/server/db.js');
+  const dbMod = require('../server/db.js');
   const db = dbMod.getAsyncDatabase();
 
   // 计数包装保持 async 契约（与真 facade 同构），按 SQL 精确计数观察泵的迭代进度
@@ -105,7 +105,7 @@ test('queue pump drives pending rows through the async db facade (BLOCK-135 复�
     },
   };
 
-  const { createToolsExecutor } = require('../host/server/helpers/tools-executor.js');
+  const { createToolsExecutor } = require('../server/helpers/tools-executor.js');
   const jobsDir = path.join(tempDir, 'tool-jobs'); // 故意不创建：jobRoot 缺失 → 泵迭代后跳过，不真执行作业
   createToolsExecutor({
     db: countingDb,

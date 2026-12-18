@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url);
   const pth = require('node:path');
   const urlx = require('node:url');
   const hereDir = pth.dirname(urlx.fileURLToPath(import.meta.url));
-  const Database = require(pth.resolve(hereDir, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
+  const Database = require(pth.resolve(hereDir, '..', 'server', 'node_modules', 'better-sqlite3'));
   const tempDbDir = fsx.mkdtempSync(pth.join(osx.tmpdir(), 'petri-sweep-db-'));
   const boot = new Database(pth.join(tempDbDir, 'petri.db'));
   const migrationsDir = pth.resolve(hereDir, '..', 'src', 'migrations');
@@ -32,18 +32,18 @@ const {
   validateResultStudioContextEnvelope,
   authorizeContextOperation,
   summarizeContextForAgent,
-} = require('../host/server/domain/result-context');
+} = require('../server/domain/result-context');
 const {
   projectEditableParameters,
   resolveResultStudioContext,
   resolveContextChangeSet,
   createResultStudioContextTool,
   guardContextOperation,
-} = require('../host/server/packs/result/result-context-tools');
+} = require('../server/packs/result/result-context-tools');
 const {
   publicProgress,
   createResultContextEditTools,
-} = require('../host/server/packs/result/result-context-edit-tools');
+} = require('../server/packs/result/result-context-edit-tools');
 
 const SCRIPT_SHA = 'a'.repeat(64);
 

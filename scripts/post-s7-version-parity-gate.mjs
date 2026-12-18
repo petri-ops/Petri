@@ -25,11 +25,11 @@ const versions = require(path.join(ROOT, 'libs/libcore/schema-versions.js'));
  * 防止有人把引用改回硬编码（那会重新制造单边升版漏改）。
  */
 export const SCHEMA_REFERENCE_POINTS = [
-  'host/server/mcp/registry/run-plugin-script.js',
-  'host/server/plugin-loader/manifest.js',
-  'host/server/helpers/tools-executor.js',
-  'host/server/helpers/artifact-truth.js',
-  'host/server/domain/scientific-replay-package.js',
+  'server/mcp/registry/run-plugin-script.js',
+  'server/plugin-loader/manifest.js',
+  'server/helpers/tools-executor.js',
+  'server/helpers/artifact-truth.js',
+  'server/domain/scientific-replay-package.js',
 ];
 
 export const PRODUCTION_LITERAL_POINTS = [

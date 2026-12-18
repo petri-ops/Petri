@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..');
-const CODE_ROOTS = ['src', 'host/server', 'frontend/src'];
+const CODE_ROOTS = ['src', 'server', 'frontend/src'];
 const CODE_EXTS = new Set(['.js', '.ts', '.tsx', '.css']);
 
 function walkFiles(dir, predicate, out = []) {

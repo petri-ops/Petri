@@ -196,7 +196,7 @@ async function scenarioPackagedStart() {
   const resDir = path.join(appPath, 'Contents', 'Resources');
   const bin = path.join(appPath, 'Contents', 'MacOS', apps[0].replace(/\.app$/, ''));
   const samples = [];
-  // BLOCK-353 打通后的 headless 口径：打包二进制 ELECTRON_RUN_AS_NODE 跑 Resources/host/server
+  // BLOCK-353 打通后的 headless 口径：打包二进制 ELECTRON_RUN_AS_NODE 跑 Resources/server
   //（GUI app 直启在 headless 受 TCC/Gatekeeper 限——350 旧配方结论，GUI 会话归用户实机）。
   // 指标=空数据目录 + 打包迁移（21 SQL）→ 后端 health 就绪总时长。
   const { execFileSync } = await import('node:child_process');
@@ -204,9 +204,9 @@ async function scenarioPackagedStart() {
     const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), `block350-pkg-${i}-`));
     const t0 = Date.now();
     try {
-      const serverJs = path.join(resDir, 'host', 'server', 'server.js');
+      const serverJs = path.join(resDir, 'server', 'server.js');
       // 迁移（打包 Resources/src/migrations 全量 SQL，经打包 electron 运行时 + 打包 better-sqlite3）
-      const migScriptPath = path.join(resDir, 'host', 'server', 'block350-migrate.cjs');
+      const migScriptPath = path.join(resDir, 'server', 'block350-migrate.cjs');
       fs.writeFileSync(migScriptPath, `
         const Database = require('better-sqlite3');
         const fs = require('fs');
@@ -220,11 +220,11 @@ async function scenarioPackagedStart() {
         db.close();
       `);
       execFileSync(bin, [migScriptPath], {
-        cwd: path.join(resDir, 'host', 'server'),
+        cwd: path.join(resDir, 'server'),
         env: {
           HOME: process.env.HOME, PATH: process.env.PATH, TMPDIR: process.env.TMPDIR,
           ELECTRON_RUN_AS_NODE: '1',
-          NODE_PATH: [path.join(resDir, 'host', 'server', 'node_modules'), path.join(resDir, 'node_modules')].join(':'),
+          NODE_PATH: [path.join(resDir, 'server', 'node_modules'), path.join(resDir, 'node_modules')].join(':'),
         },
         encoding: 'utf8', timeout: 120000,
       });
@@ -237,7 +237,7 @@ async function scenarioPackagedStart() {
           R_SERVER_PORT: '3106',
           PETRI_LOCAL_DATA_DIR: dataDir,
           PETRI_DB_PATH: path.join(dataDir, 'petri.db'),
-          NODE_PATH: [path.join(resDir, 'host', 'server', 'node_modules'), path.join(resDir, 'node_modules')].join(':'),
+          NODE_PATH: [path.join(resDir, 'server', 'node_modules'), path.join(resDir, 'node_modules')].join(':'),
         },
         stdio: ['ignore', 'pipe', 'pipe'],
       });

@@ -1,7 +1,7 @@
 /**
  * test/capability-bundles.test.mjs
  *
- * Unit tests for host/server/domain/capability-bundles.js
+ * Unit tests for server/domain/capability-bundles.js
  *
  * Stage 3 B1/B2 — pure local, zero network. Provisioning is exercised through
  * injected mock download/hash + a temp runtimesDir. Mock descriptors isolate
@@ -18,7 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const bundles = require('../host/server/domain/capability-bundles.js');
+const bundles = require('../server/domain/capability-bundles.js');
 
 // ── helpers ─────────────────────────────────────────────────────────────────
 

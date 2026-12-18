@@ -71,7 +71,7 @@ function copyReleaseRuntime(destDir, marker) {
   fs.copyFileSync(path.join(ROOT, 'scripts', 'kernel-protocol-orchestration.mjs'), path.join(destDir, 'scripts', 'kernel-protocol-orchestration.mjs'));
   fs.copyFileSync(path.join(ROOT, 'scripts', 'kernel-protocol-ha.mjs'), path.join(destDir, 'scripts', 'kernel-protocol-ha.mjs'));
   copyDirFiltered(path.join(ROOT, 'host', 'packages'), path.join(destDir, 'host', 'packages'));
-  copyDirFiltered(path.join(ROOT, 'host', 'server'), path.join(destDir, 'host', 'server'));
+  copyDirFiltered(path.join(ROOT, 'server'), path.join(destDir, 'server'));
   copyDirFiltered(path.join(ROOT, 'libs'), path.join(destDir, 'libs'));
   writeJson(path.join(destDir, 'RELEASE-MARKER.json'), marker);
 }

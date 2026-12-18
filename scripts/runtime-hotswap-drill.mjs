@@ -109,8 +109,8 @@ function buildSlotSource(version, protocolSha) {
     fs.writeFileSync(abs, content);
     files.set(rel, Buffer.isBuffer(content) ? content : Buffer.from(content));
   };
-  put('host/server/server.js', STUB_SERVER);
-  put('host/server/runtime-probe.js', fs.readFileSync(path.join(ROOT, 'host/server/runtime-probe.js')));
+  put('server/server.js', STUB_SERVER);
+  put('server/runtime-probe.js', fs.readFileSync(path.join(ROOT, 'server/runtime-probe.js')));
   put('frontend/dist/index.html', `<html>${version}</html>`);
   for (const pkg of PACKAGE_DIRS) {
     put(`host/packages/${pkg}/package.json`, fs.readFileSync(path.join(ROOT, 'host/packages', pkg, 'package.json')));
@@ -130,7 +130,7 @@ function buildSlotSource(version, protocolSha) {
     minShellVersion: '0.0.7',
     ipcContractVersion: 1,
     depsDigest: 'b'.repeat(64),
-    entrypoints: { server: 'host/server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
+    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
     channel: 'stable',
     commit: 'abcdef1',
     builtAt: '2026-12-16T00:00:00.000Z',
@@ -191,7 +191,7 @@ async function main() {
   };
   const startRServer = () => {
     const slotDir = process.env.PETRI_RUNTIME_ROOT;
-    const child = spawn(process.execPath, [path.join(slotDir, 'host/server/server.js')], {
+    const child = spawn(process.execPath, [path.join(slotDir, 'server/server.js')], {
       env: { ...process.env, DRILL_PORT: String(port), DRILL_ACTIVITY_FILE: activityFile },
       stdio: 'ignore',
     });
@@ -265,7 +265,7 @@ async function main() {
 
     // 6. 候选 v1.2.0 健康失败 → 自动回滚到 v1.0.0 + 隔离候选
     const v12Dir = path.join(slots.runtimePaths(storeRoot).slots, '1.2.0');
-    fs.writeFileSync(path.join(v12Dir, 'host/server/health.fail'), '1');
+    fs.writeFileSync(path.join(v12Dir, 'server/health.fail'), '1');
     const failed = await controller.switchTo('1.2.0');
     assert.equal(failed.ok, false, JSON.stringify(failed));
     assert.equal(failed.code, 'health_failed');

@@ -30,8 +30,8 @@ async function main() {
   const expectVersion = String(process.env.PETRI_EXPECT_VERSION || '').trim();
   const kernel = require(path.join(resources, 'host/packages/kernel/index.js'));
   const adapters = require(path.join(resources, 'host/packages/kernel-adapters/index.js'));
-  const oldActiveJob = require(path.join(resources, 'host/server/helpers/tools-executor/active-job.js'));
-  const oldFunnel = require(path.join(resources, 'host/server/helpers/observability/funnel-log.js'));
+  const oldActiveJob = require(path.join(resources, 'server/helpers/tools-executor/active-job.js'));
+  const oldFunnel = require(path.join(resources, 'server/helpers/observability/funnel-log.js'));
   const hostProtocol = require(path.join(resources, 'host/packages/host-protocol/index.js'));
   const hostSdk = require(path.join(resources, 'host/packages/host-sdk/index.js'));
   const expectedPackages = ['kernel', 'kernel-adapters', 'kernel-cli', 'kernel-sdk-ts', 'std', 'shared-config', 'host-protocol', 'host-sdk', 'host-tools', 'host-policy', 'host-runtime', 'host-run-state'];
@@ -50,9 +50,9 @@ async function main() {
     });
   }
   for (const rel of [
-    'host/server/server.js',
-    'host/server/helpers/tools-executor/active-job.js',
-    'host/server/helpers/observability/funnel-log.js',
+    'server/server.js',
+    'server/helpers/tools-executor/active-job.js',
+    'server/helpers/observability/funnel-log.js',
     'host/packages/kernel/index.js',
     'host/packages/kernel-adapters/index.js',
     'host/packages/host-protocol/index.js',

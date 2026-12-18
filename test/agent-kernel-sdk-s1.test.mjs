@@ -246,13 +246,13 @@ test('S1 kernel runtime：模型→工具→审批/策略→事件/成本/loop �
 
 test('S1 宿主消费：Petri 生产代码直接 require 内核包（loop/harness 路径迁移）', () => {
   const anchors = [
-    ['host/server/db/loop-ledger.js', 'packages/kernel/loop/loop-contract.js'],
-    ['host/server/routes/harness/loop.js', 'packages/kernel/loop/loop-contract.js'],
+    ['server/db/loop-ledger.js', 'packages/kernel/loop/loop-contract.js'],
+    ['server/routes/harness/loop.js', 'packages/kernel/loop/loop-contract.js'],
     ['host/packages/kernel-adapters/loop/post-turn.js', 'kernel/loop/loop-contract.js'],
     ['host/packages/kernel-adapters/loop/run-persistence.js', 'kernel/loop/loop-checkpoint.js'],
-    ['host/server/helpers/loop-orchestrator/provider-turn.js', 'packages/kernel/loop/loop-stall-resume.js'],
+    ['server/helpers/loop-orchestrator/provider-turn.js', 'packages/kernel/loop/loop-stall-resume.js'],
     ['host/packages/kernel-adapters/loop/harness-integration.js', 'kernel/harness/harness-state.js'],
-    ['host/server/agent-tools/agent-tool-policy.js', 'packages/kernel/harness/approval-tiers.js'],
+    ['server/agent-tools/agent-tool-policy.js', 'packages/kernel/harness/approval-tiers.js'],
   ];
   for (const [rel, token] of anchors) {
     assert.ok(read(rel).includes(token), `${rel} 应直接消费 ${token}`);

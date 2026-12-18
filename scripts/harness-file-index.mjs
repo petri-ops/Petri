@@ -13,7 +13,7 @@ export { rankHarnessTaskPacks, selectHarnessTaskPack } from './harness-task-pack
 
 const moduleRequire = createRequire(import.meta.url);
 const { createExecutionContext: createCanonicalExecutionContext } = moduleRequire(
-  '../host/server/domain/execution-context.js',
+  '../server/domain/execution-context.js',
 );
 
 const DEFAULT_MAX_SAMPLE_BYTES = 256 * 1024;

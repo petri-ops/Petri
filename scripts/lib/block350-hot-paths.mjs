@@ -11,12 +11,12 @@ import crypto from 'node:crypto';
 
 /** perf 四场景覆盖的热路径源码（入口/DB 面/两读路径/spawn 机制）。 */
 export const HOT_PATH_FILES = Object.freeze([
-  'host/server/server.js',
-  'host/server/bootstrap.js',
-  'host/server/db/connection.js',
-  'host/server/db/schema.js',
-  'host/server/routes/ai-conversations.js',
-  'host/server/routes/files.js',
+  'server/server.js',
+  'server/bootstrap.js',
+  'server/db/connection.js',
+  'server/db/schema.js',
+  'server/routes/ai-conversations.js',
+  'server/routes/files.js',
   'scripts/lib/evals-harness.mjs',
 ]);
 

@@ -19,7 +19,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const H = require('../host/server/helpers/media/video-compose.js');
+const H = require('../server/helpers/media/video-compose.js');
 
 function baseSpec(overrides = {}) {
   return {

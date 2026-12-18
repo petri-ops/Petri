@@ -21,7 +21,7 @@ const { resolveLibs } = require('../main/core-utils');
 const { getPythonRuntimeExecutable } = require(resolveLibs('libcore/runtime-paths'));
 // BLOCK-152 P 轨收敛：宿主→平台键推导单源。静态 require（不用上方 path.join
 // 形态）让 quality:arch 真实裁决这条 src→host/shared-backend 边——R5 只拦
-// host/server，host/shared-backend 合法（2026-10-09 实测绿，见工作包留痕）。
+// server，host/shared-backend 合法（2026-10-09 实测绿，见工作包留痕）。
 const { deriveHostPlatform } = require(resolveLibs('libcore/host-platform'));
 const {
   RUNTIMES_DIR,

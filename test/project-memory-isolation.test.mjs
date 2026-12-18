@@ -12,13 +12,13 @@ process.env.PETRI_DB_PATH = join(tempRoot, 'memory.db');
 
 
 bootstrapTestDb();
-const dbMod = require('../host/server/db.js');
+const dbMod = require('../server/db.js');
 const sqlite = dbMod.getDatabase();
-const memories = require('../host/server/helpers/memory/memory-vectors.js');
-const facts = require('../host/server/helpers/user-facts.js');
-const summaries = require('../host/server/helpers/agent/chat-summary.js');
-const { buildSiteSnapshotAsync } = require('../host/server/helpers/web/site-snapshot.js');
-const { tool_query, tool_search } = require('../host/server/agent-tools/query-tools.js');
+const memories = require('../server/helpers/memory/memory-vectors.js');
+const facts = require('../server/helpers/user-facts.js');
+const summaries = require('../server/helpers/agent/chat-summary.js');
+const { buildSiteSnapshotAsync } = require('../server/helpers/web/site-snapshot.js');
+const { tool_query, tool_search } = require('../server/agent-tools/query-tools.js');
 
 const userId = 'user-memory-test';
 const projectA = 'project-memory-a';

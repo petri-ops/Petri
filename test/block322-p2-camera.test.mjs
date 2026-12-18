@@ -4,8 +4,8 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const scene3d = require('../host/server/helpers/scene3d.js');
-const views = require('../host/server/helpers/model3d/model3d-views.js');
+const scene3d = require('../server/helpers/scene3d.js');
+const views = require('../server/helpers/model3d/model3d-views.js');
 
 const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
 
@@ -100,12 +100,12 @@ test('BLOCK-322 P2-01 — 视角名唯一声明处，消费面不再各写一份
   assert.equal(views.normalizeRenderViews([]), null);
 
   const consumers = [
-    '../host/server/helpers/blender-provider.js',
-    '../host/server/packs/model3d/model3d-tools.js',
-    '../host/server/packs/model3d/tool-defs.js',
-    '../host/server/helpers/model3d/model3d-recipe-runner.js',
-    '../host/server/helpers/model3d/model3d-review.js',
-    '../host/server/routes/model3d.js',
+    '../server/helpers/blender-provider.js',
+    '../server/packs/model3d/model3d-tools.js',
+    '../server/packs/model3d/tool-defs.js',
+    '../server/helpers/model3d/model3d-recipe-runner.js',
+    '../server/helpers/model3d/model3d-review.js',
+    '../server/routes/model3d.js',
   ];
   for (const file of consumers) {
     const source = read(file);

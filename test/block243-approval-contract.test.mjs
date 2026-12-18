@@ -49,9 +49,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   });
 }
 
-const store = require(resolve(root, 'host/server/helpers/approval-request-store.js'));
-const revalidation = require(resolve(root, 'host/server/helpers/approval/approval-input-revalidation.js'));
-const policy = require(resolve(root, 'host/server/agent-tools/agent-tool-policy.js'));
+const store = require(resolve(root, 'server/helpers/approval-request-store.js'));
+const revalidation = require(resolve(root, 'server/helpers/approval/approval-input-revalidation.js'));
+const policy = require(resolve(root, 'server/agent-tools/agent-tool-policy.js'));
 
 const ARGS = { command: 'format C: /q' };
 const CTX_SNAPSHOT = { accessMode: 'full', planMode: false, allowExecution: true, projectId: 'p1', userId: 'u1' };
@@ -175,7 +175,7 @@ test('BLOCK-243 编辑参数执行替换：模型重试原调用 → 处理器�
     },
     handler: async (args) => { seen.push(args); return { ok: true }; },
   };
-  const { createAgentToolInterceptor } = require(resolve(root, 'host/server/agent-tools/agent-tool-interceptor.js'));
+  const { createAgentToolInterceptor } = require(resolve(root, 'server/agent-tools/agent-tool-interceptor.js'));
   const intercept = createAgentToolInterceptor({
     getToolEntry: () => entry,
     preflightWorkspaceTool: async () => ({ ok: true }),
@@ -430,7 +430,7 @@ test('BLOCK-243 MCP trust：ask+destructive 需审批；allow/非 destructive/ac
 });
 
 test('BLOCK-243 MCP trust：构造器从合同元数据 + 当前策略解析 trust（缺策略 fail-closed ask）', () => {
-  const interceptor = require(resolve(root, 'host/server/agent-tools/agent-tool-interceptor.js'));
+  const interceptor = require(resolve(root, 'server/agent-tools/agent-tool-interceptor.js'));
   const meta = interceptor.resolveMcpApprovalContext({
     contract: { mcpApproval: { serverId: 'demo', destructive: true } },
   });

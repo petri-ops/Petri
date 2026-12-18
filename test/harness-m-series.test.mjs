@@ -25,7 +25,7 @@ test('HK-01-M2：env 显式配置仍可覆盖默认（0 仍可关闭）', () => 
 });
 
 test('HK-01-M5：AI_PRICING 覆盖当前活跃模型集（不再 3 模型）', () => {
-  const src = read('host/server/helpers/ai-usage.js');
+  const src = read('server/helpers/ai-usage.js');
   const at = src.indexOf('const AI_PRICING');
   const block = src.slice(at, src.indexOf('};', at));
   for (const model of ['deepseek-chat', 'deepseek-flash', 'deepseek-reasoner', 'qwen-vl-max', 'text-embedding-v3']) {
@@ -37,7 +37,7 @@ test('HK-01-M5：AI_PRICING 覆盖当前活跃模型集（不再 3 模型）', (
 
 
 test('HK-01-M5：估算定价显式标 estimated（不冒充真实单价）', () => {
-  const src = read('host/server/helpers/ai-usage.js');
+  const src = read('server/helpers/ai-usage.js');
   const at = src.indexOf('const AI_PRICING');
   const block = src.slice(at, src.indexOf('};', at));
   assert.match(block, /estimated: true/);

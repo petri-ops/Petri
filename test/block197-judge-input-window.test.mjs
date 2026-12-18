@@ -53,7 +53,7 @@ test('CLI 已接线超窗告警（不告警=误导归因通道仍在）', () => 
 });
 
 test('judge-core 不再留内联裁剪魔数（防改常量不改用处的第二真相）', () => {
-  const core = fs.readFileSync(path.join(ROOT, 'host', 'server', 'helpers', 'decision', 'judge-core.js'), 'utf8');
+  const core = fs.readFileSync(path.join(ROOT, 'server', 'helpers', 'decision', 'judge-core.js'), 'utf8');
   for (const n of [800, 1200, 1500, 200]) {
     assert.equal(new RegExp(`slice\\(0, ${n}\\)`).test(core), false, `judge-core 仍有内联 slice(0, ${n})`);
   }

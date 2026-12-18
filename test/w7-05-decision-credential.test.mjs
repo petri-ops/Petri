@@ -10,7 +10,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const decisionConfig = require('../host/server/helpers/decision-config.js');
+const decisionConfig = require('../server/helpers/decision-config.js');
 
 const ENV_KEYS = ['PETRI_DECISION_CONFIG_PATH', 'PETRI_LOCAL_DATA_DIR', 'LOCAL_DATA_DIR', 'TYPESAFE_API_KEY', 'TYPESAFE_BASE_URL', 'TYPESAFE_MODEL'];
 

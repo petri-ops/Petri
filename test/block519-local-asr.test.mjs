@@ -33,10 +33,10 @@ const {
   downloadLocalAsrModel,
   deleteLocalAsrModel,
   resolveLocalAsrModel,
-} = require(path.join(ROOT, 'host/server/helpers/media/local-asr-model.js'));
-const { buildLocalRecognizeConfig, transcribeWithLocalAsr } = require(path.join(ROOT, 'host/server/helpers/media/local-asr.js'));
-const { transcribeAudio } = require(path.join(ROOT, 'host/server/helpers/media/asr-provider.js'));
-const { tool_transcribe_audio } = require(path.join(ROOT, 'host/server/packs/media/speech-tools.js'));
+} = require(path.join(ROOT, 'server/helpers/media/local-asr-model.js'));
+const { buildLocalRecognizeConfig, transcribeWithLocalAsr } = require(path.join(ROOT, 'server/helpers/media/local-asr.js'));
+const { transcribeAudio } = require(path.join(ROOT, 'server/helpers/media/asr-provider.js'));
+const { tool_transcribe_audio } = require(path.join(ROOT, 'server/packs/media/speech-tools.js'));
 
 const MODEL_ID = 'sensevoice-small-int8-2024-07-17';
 const WAV = Buffer.concat([Buffer.from('RIFF____WAVE'), Buffer.alloc(16)]);
@@ -93,7 +93,7 @@ test('BLOCK-519 speech-config additive：provider_chain/local_model 收窄，旧
   const previous = process.env.PETRI_LOCAL_DATA_DIR;
   process.env.PETRI_LOCAL_DATA_DIR = dir;
   try {
-    const { saveSpeechConfig, getSnapshot } = require(path.join(ROOT, 'host/server/helpers/media/speech-config.js'));
+    const { saveSpeechConfig, getSnapshot } = require(path.join(ROOT, 'server/helpers/media/speech-config.js'));
     const snap = saveSpeechConfig({
       provider: 'chain',
       provider_chain: ['local', 'deepseek', 'bogus', 'local'],
@@ -189,7 +189,7 @@ test('BLOCK-519 REST 面：模型列表/下载/删除三口，错误诚实 400',
   const previous = process.env.PETRI_LOCAL_DATA_DIR;
   process.env.PETRI_LOCAL_DATA_DIR = dir;
   try {
-    const mountRuntimeConfig = require(path.join(ROOT, 'host/server/routes/runtime-config.js'));
+    const mountRuntimeConfig = require(path.join(ROOT, 'server/routes/runtime-config.js'));
     const routes = {};
     const record = (method) => (route, ...handlers) => { routes[`${method} ${route}`] = handlers[handlers.length - 1]; };
     mountRuntimeConfig({

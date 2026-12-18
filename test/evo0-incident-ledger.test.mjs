@@ -15,9 +15,9 @@ const ROOT = path.resolve(__dirname, '..');
 const req = createRequire(import.meta.url);
 
 const { INCIDENT_LIMITS, redactIncidentPayload, normalizeIncidentFingerprint } =
-  req(path.resolve(ROOT, 'host/server/domain/incident-fingerprint.js'));
+  req(path.resolve(ROOT, 'server/domain/incident-fingerprint.js'));
 const { EVOLUTION_REDLINE, classifyEvolutionTarget, assertEvolutionTargetAllowed } =
-  req(path.resolve(ROOT, 'host/server/domain/harness-redline.js'));
+  req(path.resolve(ROOT, 'server/domain/harness-redline.js'));
 
 describe('EVO-0 · incident fingerprint 归一化/脱敏', () => {
   it('① 同义输入（不同会话 id / 时间戳 / 临时路径）得到同一 fingerprint', () => {
@@ -61,12 +61,12 @@ describe('EVO-0 · incident fingerprint 归一化/脱敏', () => {
 describe('EVO-0 · 不可修改红线守卫', () => {
   it('⑥ harness 自身源码 / 工具注册表 / approval 链一律拒绝', () => {
     const forbidden = [
-      'host/server/agent-runner.js',
-      'host/server/loop-orchestrator.js',
-      'host/server/agent-tools/registry.js',
-      'host/server/agent-tools/tool-defs/workspace.js',
+      'server/agent-runner.js',
+      'server/loop-orchestrator.js',
+      'server/agent-tools/registry.js',
+      'server/agent-tools/tool-defs/workspace.js',
       'host/packages/kernel/agent/agent-execution-policy.js',
-      'host/server/agent-tools/agent-tool-interceptor.js',
+      'server/agent-tools/agent-tool-interceptor.js',
       'resources/skills/paper-writing/SKILL.md',
       '.env', '.git/config', '.petri-secrets/key'
     ];
@@ -107,7 +107,7 @@ describe('EVO-0 · migration 023 建表', () => {
 
   it('⑩ 真实 SQLite 执行全部 migration 后 incidents 表可写可读（端到端建表）', () => {
     const os = req('node:os');
-    const Database = req(path.resolve(ROOT, 'host/server/node_modules/better-sqlite3'));
+    const Database = req(path.resolve(ROOT, 'server/node_modules/better-sqlite3'));
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-evo0-db-'));
     const db = new Database(path.join(tempDir, 'petri.db'));
     try {

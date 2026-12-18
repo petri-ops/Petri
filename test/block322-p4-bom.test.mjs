@@ -6,8 +6,8 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const bom = require('../host/server/helpers/model3d/model3d-bom.js');
-const scene3d = require('../host/server/helpers/scene3d.js');
+const bom = require('../server/helpers/model3d/model3d-bom.js');
+const scene3d = require('../server/helpers/scene3d.js');
 
 function scene(overrides = {}) {
   return {

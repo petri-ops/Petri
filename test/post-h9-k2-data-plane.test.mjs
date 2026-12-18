@@ -22,18 +22,18 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
-const LIMIT_MODULE_REL = 'host/server/helpers/agent-task-event-limits.js';
+const LIMIT_MODULE_REL = 'server/helpers/agent-task-event-limits.js';
 const CALLSITES = Object.freeze([
-  'host/server/routes/ai-agent/resume.js',
-  'host/server/routes/ai-agent/task-actions.js',
-  'host/server/routes/ai-agent/events.js',
+  'server/routes/ai-agent/resume.js',
+  'server/routes/ai-agent/task-actions.js',
+  'server/routes/ai-agent/events.js',
   'host/packages/kernel-adapters/agent/conversation-compaction.js',
-  'host/server/helpers/agent-fallback.js',
-  'host/server/agent-runner.js',
-  'host/server/mobile-gateway/agent-ws.js',
-  'host/server/agent-tools/agent-tool-interceptor.js',
-  'host/server/agent-tools/spawn-agent-tools.js',
-  'host/server/agent-tools/federation-tools.js',
+  'server/helpers/agent-fallback.js',
+  'server/agent-runner.js',
+  'server/mobile-gateway/agent-ws.js',
+  'server/agent-tools/agent-tool-interceptor.js',
+  'server/agent-tools/spawn-agent-tools.js',
+  'server/agent-tools/federation-tools.js',
 ]);
 
 // ① 具名上限常量
@@ -55,7 +55,7 @@ test('K-12：10 个生产文件的事件 limit 调用点不再出现裸 1000000 
 });
 
 test('K-12：拆前拆后同套绿 —— 默认 limit=500 与 SQL LIMIT ? 绑定零改动', () => {
-  const store = read('host/server/agent-task-store.js');
+  const store = read('server/agent-task-store.js');
   assert.match(store, /limit = 500/);
   assert.match(store, /ORDER BY seq ASC LIMIT \?/);
   assert.equal((store.match(/limit = 500/g) || []).length >= 3, true);
@@ -71,13 +71,13 @@ test('K-12/W8-14：常量仍被真实调用点 require（不是零消费声明�
 
 test('负测 K-12：常量值被改成 999 → 契约判定必红', () => {
   assert.notEqual(999, 1000000);
-  const store = read('host/server/agent-task-store.js');
+  const store = read('server/agent-task-store.js');
   assert.doesNotMatch(store, /AGENT_TASK_EVENTS_ALL_LIMIT\s*=\s*999/);
 });
 
 // ② additive 会话列表信封
 test('K-01/K-11：会话列表信封 additive 增加 hasMore + nextCursor', () => {
-  const src = read('host/server/routes/ai-conversations.js');
+  const src = read('server/routes/ai-conversations.js');
   assert.match(src, /hasMore/);
   assert.match(src, /nextCursor/);
   assert.match(src, /ORDER BY updated_at DESC LIMIT 101/);
@@ -86,7 +86,7 @@ test('K-01/K-11：会话列表信封 additive 增加 hasMore + nextCursor', () =
 });
 
 test('K-01/K-11：conversations 数组形状与默认 100 上限不变（向后兼容）', () => {
-  const src = read('host/server/routes/ai-conversations.js');
+  const src = read('server/routes/ai-conversations.js');
   assert.match(src, /res\.json\(\{status:'ok', conversations: /);
   assert.doesNotMatch(src, /conversations: \{/);
   const client = read('frontend/src/components/copilot/copilotConversationsClient.ts');
@@ -95,14 +95,14 @@ test('K-01/K-11：conversations 数组形状与默认 100 上限不变（向后�
 });
 
 test('负测 K-01：把默认上限改成 200 或把数组改成对象 → 判红', () => {
-  const src = read('host/server/routes/ai-conversations.js');
+  const src = read('server/routes/ai-conversations.js');
   assert.doesNotMatch(src, /LIMIT 200/);
   assert.doesNotMatch(src, /conversations: \{/);
 });
 
 // ③ 复合索引
 test('K-12：copilot_* 唯一 DDL 通道内新增幂等复合索引（ts+id 稳定游标）', () => {
-  const src = read('host/server/helpers/conversations.js');
+  const src = read('server/helpers/conversations.js');
   assert.match(src, /CREATE INDEX IF NOT EXISTS idx_msg_conv_ts_id ON copilot_messages\(conversation_id, ts ASC, id\)/);
   assert.doesNotMatch(src, /ON copilot_messages\(conversation_id, rowid\)/, 'rowid 是伪列，不可写进 CREATE INDEX（实测 SQLITE_ERROR）');
   assert.equal((src.match(/CREATE INDEX IF NOT EXISTS/g) || []).length >= 5, true);
@@ -129,14 +129,14 @@ test('负测：把 rowid 写进 CREATE INDEX 必抛 SQLITE_ERROR（防回退）'
 });
 
 test('K-12 校准：task_events(task_id, seq) 索引已由 BLOCK-106 P2 建立，不重复建且不得越通道', () => {
-  const store = read('host/server/agent-task-store.js');
+  const store = read('server/agent-task-store.js');
   assert.match(store, /CREATE INDEX IF NOT EXISTS idx_task_events_task_seq ON task_events\(task_id, seq\)/);
-  const conv = read('host/server/helpers/conversations.js');
+  const conv = read('server/helpers/conversations.js');
   assert.doesNotMatch(conv, /CREATE INDEX[^\n]*ON task_events/, 'conversations.js 不建 task_events 索引（表不在此通道）');
 });
 
 test('K-12：索引不新建第二 DDL 通道（db/schema.js 不建 copilot_* 表）', () => {
-  const schema = read('host/server/db/schema.js');
+  const schema = read('server/db/schema.js');
   assert.doesNotMatch(schema, /CREATE TABLE IF NOT EXISTS copilot_conversations/);
   const migrations = read('src/migrations/README.md');
   assert.ok(migrations.length > 0);
@@ -144,17 +144,17 @@ test('K-12：索引不新建第二 DDL 通道（db/schema.js 不建 copilot_* �
 
 // ④ 结构性挂起项 → L4 兑现翻新（BLOCK-408）：fork 事务化已交付（其余两项挂起如实保留）
 test('W5b 挂起项处置：fork 已事务化（L4-1 交付）；SSE 500ms 轮询与 LIMIT 101 单页仍挂起（不冒充已修）', () => {
-  const conv = read('host/server/routes/ai-conversations.js');
+  const conv = read('server/routes/ai-conversations.js');
   // L4-1（BLOCK-408）：fork 父行+消息+计数单事务（adb.transaction）+ INSERT...SELECT LIMIT 下推
   assert.match(conv, /adb\.transaction\(\(tx\) =>/, 'fork 事务化已交付（L4-1）');
   assert.match(conv, /INSERT INTO copilot_messages[\s\S]*?SELECT[\s\S]*?LIMIT \?/, 'INSERT...SELECT+LIMIT 下推已交付');
   assert.doesNotMatch(conv, /stmt\.run\(msgId/, '逐条 INSERT 已退役');
   // 挂起项如实保留（不冒充已修）
-  const events = read('host/server/routes/ai-agent/events.js');
+  const events = read('server/routes/ai-agent/events.js');
   assert.match(events, /setInterval\([^,]+,\s*500\)|500\)/, 'SSE 500ms 轮询仍挂起（W5b）');
   assert.match(conv, /LIMIT\s+101/, '服务端 LIMIT 101 单页仍挂起（W5b）');
 });
 
 test('负测：证据整体缺席 → fail-closed 判红', () => {
-  assert.throws(() => read('host/server/helpers/DOES_NOT_EXIST.js'));
+  assert.throws(() => read('server/helpers/DOES_NOT_EXIST.js'));
 });

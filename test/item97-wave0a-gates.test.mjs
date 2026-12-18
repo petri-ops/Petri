@@ -19,7 +19,7 @@ test('HK-01-1: post-h9-k1 行为测试用迁移过的临时 DB，PETRI_DB_PATH �
   assert.match(src, /bootstrapIsolatedDb/, '必须有隔离 DB helper');
   assert.match(src, /src\/migrations/, '隔离 DB 必须跑迁移建表，不能用空库');
   const envAt = src.indexOf('process.env.PETRI_DB_PATH');
-  const importAt = src.indexOf('host/server/mcp/registry.js');
+  const importAt = src.indexOf('server/mcp/registry.js');
   assert.ok(envAt > 0 && importAt > envAt, 'PETRI_DB_PATH 必须在 import registry 之前设置');
 });
 

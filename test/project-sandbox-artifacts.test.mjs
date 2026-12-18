@@ -23,7 +23,7 @@ const __dirname = path.dirname(__filename);
 const require = createRequire(import.meta.url);
 
 const LIBS_ROOT = path.join(__dirname, '..', 'libs');
-const R_HELPERS = path.join(__dirname, '..', 'host', 'server', 'helpers');
+const R_HELPERS = path.join(__dirname, '..', 'server', 'helpers');
 
 const { resolveProjectRunLayout, isPathContained, safeJoinUnder } = require(
   path.join(LIBS_ROOT, 'libcore/project-run-layout.js')

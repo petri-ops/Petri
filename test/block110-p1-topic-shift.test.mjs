@@ -41,8 +41,8 @@ const require = createRequire(import.meta.url);
   });
 }
 
-const DECISION_PATH = require.resolve(path.join(root, 'host', 'server', 'helpers', 'decision-api.js'));
-const MODEL_TASKS_PATH = require.resolve(path.join(root, 'host', 'server', 'helpers', 'model', 'model-tasks.js'));
+const DECISION_PATH = require.resolve(path.join(root, 'server', 'helpers', 'decision-api.js'));
+const MODEL_TASKS_PATH = require.resolve(path.join(root, 'server', 'helpers', 'model', 'model-tasks.js'));
 
 // mock 注入（在 require conversations 之前装 require.cache）
 const mocks = {
@@ -73,12 +73,12 @@ function installMocks() {
 }
 installMocks();
 
-const conv = require(path.join(root, 'host', 'server', 'helpers', 'conversations.js'));
+const conv = require(path.join(root, 'server', 'helpers', 'conversations.js'));
 
 const USER = 'u-p1';
 function seedConversation(messageCount = 10) {
   // 用**同一条连接**（后端自己那条）写种子数据：不再开第二句柄，避免跨句柄 WAL 竞态
-  const dbMod = require(path.join(root, 'host', 'server', 'db.js'));
+  const dbMod = require(path.join(root, 'server', 'db.js'));
   const db = dbMod.getDatabase();
   const convId = 'conv-p1-' + Math.random().toString(36).slice(2, 8);
   db.prepare(`INSERT INTO copilot_conversations (id, user_id, title, status, message_count, created_at, updated_at)

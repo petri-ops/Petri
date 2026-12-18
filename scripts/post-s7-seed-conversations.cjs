@@ -16,7 +16,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const Database = require(path.join(__dirname, '..', 'host/server/node_modules/better-sqlite3'));
+const Database = require(path.join(__dirname, '..', 'server/node_modules/better-sqlite3'));
 
 const ROOT = path.join(__dirname, '..');
 const MAIN_DB = path.join(ROOT, '.petri-dev-user-data/data/petri.db');

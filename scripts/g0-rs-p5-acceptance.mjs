@@ -102,44 +102,44 @@ export const P5_SOURCE_FILES = Object.freeze({
   packageScripts: 'package.json',
   frontendPackage: 'frontend/package.json',
   impactMap: 'test/impact-map.json',
-  server: 'host/server/server.js',
-  routeRegistry: 'host/server/routes/index.js',
-  dataApi: 'host/server/api-data.js',
-  routes: 'host/server/routes/result-studio.js',
-  toolsRoute: 'host/server/routes/tools.js',
-  toolsPlatformRoute: 'host/server/routes/tools-platform.js',
-  agentLearning: 'host/server/agent-tools/learning.js',
-  agentRegistry: 'host/server/agent-tools/registry.js',
-  contextBinding: 'host/server/agent-tools/result-context-binding.js',
-  contextTools: 'host/server/agent-tools/result-context-tools.js',
-  contextEditTools: 'host/server/agent-tools/result-context-edit-tools.js',
-  editTools: 'host/server/agent-tools/result-edit-tools.js',
-  selectionTools: 'host/server/agent-tools/result-selection-tools.js',
-  toolDefinitions: 'host/server/agent-tools/tool-defs.js',
-  database: 'host/server/db.js',
-  artifactTruth: 'host/server/helpers/artifact-truth.js',
-  toolExecutor: 'host/server/helpers/tools-executor.js',
-  mcpRegistry: 'host/server/mcp/registry.js',
-  toolsMetadata: 'host/server/routes/tools-metadata.js',
-  pluginLoader: 'host/server/plugin-loader.js',
-  toolRegistry: 'host/server/tool-registry.js',
-  artifactManifest: 'host/server/domain/artifact-manifest.js',
-  executionProvenance: 'host/server/domain/execution-provenance.js',
-  gitAdapter: 'host/server/domain/git-adapter.js',
-  gitRepositoryBinding: 'host/server/domain/git-repository-binding.js',
-  changeSetService: 'host/server/domain/result-changeset-service.js',
-  compareService: 'host/server/domain/result-compare-service.js',
-  editIntent: 'host/server/domain/result-edit-intent.js',
-  replayService: 'host/server/domain/result-replay-service.js',
-  replayPackage: 'host/server/domain/scientific-replay-package.js',
-  revisionSource: 'host/server/domain/result-revision-source.js',
-  resultStudioContext: 'host/server/domain/result-context.js',
-  pluginSdk: 'host/server/domain/result-plugin-sdk.js',
-  repository: 'host/server/domain/result-repository.js',
-  workflowGraph: 'host/server/domain/result-workflow-graph.js',
-  scientificRerun: 'host/server/domain/result-scientific-rerun.js',
-  scientificCompare: 'host/server/domain/result-scientific-compare.js',
-  pluginValidator: 'host/server/domain/result-plugin-validator.js',
+  server: 'server/server.js',
+  routeRegistry: 'server/routes/index.js',
+  dataApi: 'server/api-data.js',
+  routes: 'server/routes/result-studio.js',
+  toolsRoute: 'server/routes/tools.js',
+  toolsPlatformRoute: 'server/routes/tools-platform.js',
+  agentLearning: 'server/agent-tools/learning.js',
+  agentRegistry: 'server/agent-tools/registry.js',
+  contextBinding: 'server/agent-tools/result-context-binding.js',
+  contextTools: 'server/agent-tools/result-context-tools.js',
+  contextEditTools: 'server/agent-tools/result-context-edit-tools.js',
+  editTools: 'server/agent-tools/result-edit-tools.js',
+  selectionTools: 'server/agent-tools/result-selection-tools.js',
+  toolDefinitions: 'server/agent-tools/tool-defs.js',
+  database: 'server/db.js',
+  artifactTruth: 'server/helpers/artifact-truth.js',
+  toolExecutor: 'server/helpers/tools-executor.js',
+  mcpRegistry: 'server/mcp/registry.js',
+  toolsMetadata: 'server/routes/tools-metadata.js',
+  pluginLoader: 'server/plugin-loader.js',
+  toolRegistry: 'server/tool-registry.js',
+  artifactManifest: 'server/domain/artifact-manifest.js',
+  executionProvenance: 'server/domain/execution-provenance.js',
+  gitAdapter: 'server/domain/git-adapter.js',
+  gitRepositoryBinding: 'server/domain/git-repository-binding.js',
+  changeSetService: 'server/domain/result-changeset-service.js',
+  compareService: 'server/domain/result-compare-service.js',
+  editIntent: 'server/domain/result-edit-intent.js',
+  replayService: 'server/domain/result-replay-service.js',
+  replayPackage: 'server/domain/scientific-replay-package.js',
+  revisionSource: 'server/domain/result-revision-source.js',
+  resultStudioContext: 'server/domain/result-context.js',
+  pluginSdk: 'server/domain/result-plugin-sdk.js',
+  repository: 'server/domain/result-repository.js',
+  workflowGraph: 'server/domain/result-workflow-graph.js',
+  scientificRerun: 'server/domain/result-scientific-rerun.js',
+  scientificCompare: 'server/domain/result-scientific-compare.js',
+  pluginValidator: 'server/domain/result-plugin-validator.js',
   workflowMigration: 'src/migrations/002_result_workflow_graph.sql',
   changeSetPanel: 'frontend/src/components/result-studio/ResultStudioChangeSetPanel.tsx',
   changeSetPanelStyles: 'frontend/src/components/result-studio/ResultStudioChangeSetPanel.module.css',
@@ -245,7 +245,7 @@ function openP5Database(dbPath, { readonly = true } = {}) {
   const resolved = path.resolve(String(dbPath || ''));
   assert(Boolean(dbPath) && existsSync(resolved), 'p5_no_seed_database_missing');
   const Database = require(require.resolve('better-sqlite3', {
-    paths: [path.join(ROOT, 'host', 'server'), ROOT],
+    paths: [path.join(ROOT, 'server'), ROOT],
   }));
   return new Database(resolved, readonly ? { readonly: true } : undefined);
 }
@@ -255,7 +255,7 @@ function withResultRepository(dbPath, read) {
   try {
     const { createResultStudioRepository } = require(path.join(
       ROOT,
-      'host/server/domain/result-repository.js',
+      'server/domain/result-repository.js',
     ));
     return read(createResultStudioRepository(sqlite, { ensureSchema: false }));
   } finally {
@@ -298,7 +298,7 @@ export function replayCohortDatabaseProof(dbPath, {
     const workflowGraph = graphRef?.graphId ? repository.getWorkflowGraph(graphRef.graphId) : null;
     const { verifyWorkflowGraphIntegrity } = require(path.join(
       ROOT,
-      'host/server/domain/result-workflow-graph.js',
+      'server/domain/result-workflow-graph.js',
     ));
     const graphIntegrity = workflowGraph ? verifyWorkflowGraphIntegrity(workflowGraph) : { ok: false };
     const nodesByJobId = new Map((workflowGraph?.nodes || []).map((node) => [node.toolJobId, node]));
@@ -541,7 +541,7 @@ function verifiedArtifact(job, artifactId) {
   const projectId = String(job?.project_id || job?.projectId || '').trim();
   const { verifyExecutionProvenance } = require(path.join(
     ROOT,
-    'host/server/domain/execution-provenance.js',
+    'server/domain/execution-provenance.js',
   ));
   let resultRoot = null;
   let artifactPath = null;
@@ -1115,7 +1115,7 @@ function installP6AcceptanceCheckpointHold(spec, dbModule) {
   let pausedCandidateJobId = null;
   let groupHoldCommitted = false;
   const { RExecutor } = require(
-    path.join(ROOT, 'host/server/compat/executors/r-executor.js')
+    path.join(ROOT, 'server/compat/executors/r-executor.js')
   );
   const configuredRscript = new RExecutor().binPath;
   const runtimeIdentity = configuredP5RRuntimeIdentity(configuredRscript);
@@ -1363,7 +1363,7 @@ function runWorker(env, spec) {
 async function runWorkerMain() {
   const payload = process.argv[process.argv.indexOf('--worker') + 1];
   const spec = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
-  const db = require(path.join(ROOT, 'host/server/db.js'));
+  const db = require(path.join(ROOT, 'server/db.js'));
   const project = db.getProject(spec.projectId);
   if (!project) throw new Error('worker_project_not_found');
   const ownerId = String(project.user_id || 'local-user');
@@ -1371,11 +1371,11 @@ async function runWorkerMain() {
   // registered execution boundary here initializes the same validated
   // built-in/installed/development plugin sources before any Agent tool reads
   // a trusted Result Studio descriptor.
-  const mcpRegistry = require(path.join(ROOT, 'host/server/mcp/registry.js'));
+  const mcpRegistry = require(path.join(ROOT, 'server/mcp/registry.js'));
 
   if (spec.op === 'selection_enrichment') {
     const { tool_result_selection_run: runSelection } = require(
-      path.join(ROOT, 'host/server/agent-tools/result-selection-tools.js')
+      path.join(ROOT, 'server/agent-tools/result-selection-tools.js')
     );
     const result = await runSelection({
       selectionId: spec.selectionId,
@@ -1390,10 +1390,10 @@ async function runWorkerMain() {
 
   if (spec.op === 'artifact_tool_run') {
     const { tool_run_tool: runTool } = require(
-      path.join(ROOT, 'host/server/agent-tools/learning.js')
+      path.join(ROOT, 'server/agent-tools/learning.js')
     );
     const { createResultStudioRepository } = require(
-      path.join(ROOT, 'host/server/domain/result-repository.js')
+      path.join(ROOT, 'server/domain/result-repository.js')
     );
     const repository = createResultStudioRepository(db.db || db.getDatabase());
     const sourceRevision = repository.getRevision(spec.sourceRevisionId);
@@ -1437,10 +1437,10 @@ async function runWorkerMain() {
   }
 
   const { createResultContextEditTools, resolveResultStudioContext } = require(
-    path.join(ROOT, 'host/server/agent-tools/result-context-edit-tools.js')
+    path.join(ROOT, 'server/agent-tools/result-context-edit-tools.js')
   );
   const { createResultChangeSetTools } = require(
-    path.join(ROOT, 'host/server/agent-tools/result-edit-tools.js')
+    path.join(ROOT, 'server/agent-tools/result-edit-tools.js')
   );
   const ctx = {
     projectId: spec.projectId,
@@ -1620,7 +1620,7 @@ export async function createP5LiveScientificRuntime({
       });
     }
     env.PETRI_LOCAL_DATA_DIR = root;
-    const { installPack } = require('../host/server/domain/pack-registry.js');
+    const { installPack } = require('../server/domain/pack-registry.js');
     const installed = installPack(root, packRoot);
     if (!installed.ok) {
       throw Object.assign(new Error('p5_live_bio_pack_install_failed'), {
@@ -2129,7 +2129,7 @@ function exactInputHashes(before, after) {
 
 function readDatabaseTruth(dbPath, projectId) {
   const Database = require(require.resolve('better-sqlite3', {
-    paths: [path.join(ROOT, 'host/server'), ROOT],
+    paths: [path.join(ROOT, 'server'), ROOT],
   }));
   const sqlite = new Database(dbPath, { readonly: true });
   try {
@@ -2152,7 +2152,7 @@ function readDatabaseTruth(dbPath, projectId) {
     `).all(projectId);
     const { verifyWorkflowGraphIntegrity } = require(path.join(
       ROOT,
-      'host/server/domain/result-workflow-graph.js',
+      'server/domain/result-workflow-graph.js',
     ));
     const workflowGraphs = sqlite.prepare(`
       SELECT graph_id, contract_version, project_id, root_tool_job_id,

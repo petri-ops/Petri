@@ -5,9 +5,9 @@
   "policy": "行数只减不增 + 内容指纹必须同批重打；与 code-size-ledger 集合互斥",
   "files": [
     {
-      "path": "host/server/loop-orchestrator.js",
+      "path": "server/loop-orchestrator.js",
       "lines": 962,
-      "sha256": "45c4aa71dab2eb68528017358f8aa512bdb46b8870bba87a7631f139a3c30696",
+      "sha256": "d2d1e3b187057359d7644d59c442a93dccf90b98c8e4b6042c999d55ffab5069",
       "missing": false
     },
     {

@@ -23,7 +23,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 test('the active tool-job registry is a process-level singleton shared by both execution paths', () => {
   const { activeToolJobs } = require('../host/packages/kernel/task/tool-job-lifecycle-registry.js');
   const executorSrc = fs.readFileSync(path.join(ROOT, 'host/packages/kernel-adapters/tools/tools-executor.js'), 'utf8');
-  const mcpSrc = fs.readFileSync(path.join(ROOT, 'host/server/mcp/registry/run-plugin-script.js'), 'utf8');
+  const mcpSrc = fs.readFileSync(path.join(ROOT, 'server/mcp/registry/run-plugin-script.js'), 'utf8');
   assert.ok(activeToolJobs instanceof Map, 'registry exports the shared Map');
   assert.ok(executorSrc.includes('tool-job-lifecycle-registry'), 'executor must consume the shared registry');
   assert.ok(!/const activeToolJobs = new Map\(\)/.test(executorSrc), 'executor must not keep a private Map');
@@ -33,7 +33,7 @@ test('the active tool-job registry is a process-level singleton shared by both e
 });
 
 test('the mcp execFile path retires the built-in 300s cap and arms the shared hard budget', () => {
-  const mcpSrc = fs.readFileSync(path.join(ROOT, 'host/server/mcp/registry/run-plugin-script.js'), 'utf8');
+  const mcpSrc = fs.readFileSync(path.join(ROOT, 'server/mcp/registry/run-plugin-script.js'), 'utf8');
   assert.ok(!mcpSrc.includes('timeout: 300000'), '300s literal must be gone');
   assert.ok(/timeout: 0/.test(mcpSrc), 'execFile built-in timeout must be disabled (hard budget owns the ceiling)');
   assert.ok(mcpSrc.includes('resolveLifecycleDurations'), 'hard budget must come from the shared lifecycle durations');
@@ -52,14 +52,14 @@ test('the mcp path enforces the same per-user concurrency admission as the http 
   assert.equal(countActiveUserToolJobs(sqlite, 'u2'), 1);
   assert.equal(countActiveUserToolJobs(sqlite, 'nobody'), 0);
   sqlite.close();
-  const mcpSrc = fs.readFileSync(path.join(ROOT, 'host/server/mcp/registry/run-plugin-script.js'), 'utf8');
+  const mcpSrc = fs.readFileSync(path.join(ROOT, 'server/mcp/registry/run-plugin-script.js'), 'utf8');
   assert.ok(mcpSrc.includes('countActiveUserToolJobs'), 'mcp admission must use the shared counter');
   assert.ok(mcpSrc.includes('max_concurrent'), 'rejection must carry the same contract as the http path');
 });
 
 test('shared registry keeps executor behavior intact (claim/release roundtrip)', () => {
   const { activeToolJobs } = require('../host/packages/kernel/task/tool-job-lifecycle-registry.js');
-  const { claimActiveToolJob, releaseActiveToolJob } = require('../host/server/helpers/tools-executor/active-job.js');
+  const { claimActiveToolJob, releaseActiveToolJob } = require('../server/helpers/tools-executor/active-job.js');
   const owner = claimActiveToolJob(activeToolJobs, { jobId: 'block128_probe', toolId: 't' });
   assert.ok(owner, 'claim succeeds for a fresh job');
   const second = claimActiveToolJob(activeToolJobs, { jobId: 'block128_probe', toolId: 't' });

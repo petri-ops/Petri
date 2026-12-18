@@ -18,8 +18,8 @@ import { createRequire } from 'node:module';
  */
 
 const require = createRequire(import.meta.url);
-const { createCredentialStore } = require('../host/server/helpers/credential-store.js');
-const { _resetKeyCacheForTests } = require('../host/server/helpers/approval/mcp-env-crypto.js');
+const { createCredentialStore } = require('../server/helpers/credential-store.js');
+const { _resetKeyCacheForTests } = require('../server/helpers/approval/mcp-env-crypto.js');
 
 // BLOCK-439 教训：测试不得触碰真实凭据面——密钥/凭据全部隔离在临时数据根。
 function isolatedRoot() {

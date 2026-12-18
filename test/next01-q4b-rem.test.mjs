@@ -16,11 +16,11 @@ fs.mkdirSync(process.env.PETRI_LOCAL_DATA_DIR, { recursive: true });
 const { runMigrations } = require('../src/migration-runner');
 await runMigrations(process.env.PETRI_DB_PATH, path.join(ROOT, 'src', 'migrations'));
 
-const registry = require('../host/server/agent-tools/registry');
-const workflowRoute = require('../host/server/routes/ai-agent/workflow');
-const store = require('../host/server/helpers/automation-store');
-const runner = require('../host/server/helpers/automation/automation-runner');
-const sqlite = require('../host/server/db').getDatabase();
+const registry = require('../server/agent-tools/registry');
+const workflowRoute = require('../server/routes/ai-agent/workflow');
+const store = require('../server/helpers/automation-store');
+const runner = require('../server/helpers/automation/automation-runner');
+const sqlite = require('../server/db').getDatabase();
 
 const SCRIPT = `export const meta = { name: 'next01-probe', version: 1, budget: { maxAgents: 2, maxSteps: 4 }, concurrency: 1 };
 export default async function run() { return { done: true }; }`;

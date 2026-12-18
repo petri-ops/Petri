@@ -23,12 +23,12 @@ const require = createRequire(import.meta.url);
 }
 
 const jsonSchema = require('../host/packages/kernel/agent/json-schema-subset.js');
-const toolFilter = require('../host/server/helpers/tools/tool-filter');
+const toolFilter = require('../server/helpers/tools/tool-filter');
 const agentPause = require('../host/packages/kernel/agent/agent-pause.js');
-const agentJournal = require('../host/server/helpers/agent/agent-journal');
-const agentTeam = require('../host/server/helpers/agent/agent-team');
-const conversations = require('../host/server/helpers/conversations');
-const store = require('../host/server/agent-task-store');
+const agentJournal = require('../server/helpers/agent/agent-journal');
+const agentTeam = require('../server/helpers/agent/agent-team');
+const conversations = require('../server/helpers/conversations');
+const store = require('../server/agent-task-store');
 
 test.after(() => {
   try {

@@ -49,7 +49,7 @@ const COMMIT = /^[a-f0-9]{40}$/;
 const TERMINAL_JOBS = new Set(['completed', 'failed', 'cancelled', 'recovery_required']);
 
 const Database = require(require.resolve('better-sqlite3', {
-  paths: [path.join(ROOT, 'host', 'server'), ROOT],
+  paths: [path.join(ROOT, 'server'), ROOT],
 }));
 
 export const P6_RECOVERY_ELECTRON_CLASSIFICATION =
@@ -65,13 +65,13 @@ const SOURCE_PATHS = Object.freeze([
   'scripts/g0-rs-p6-real-restart-prototype.mjs',
   'scripts/g0-rs-p5-acceptance.mjs',
   'scripts/g0-rs-p4r-capture.mjs',
-  'host/server/helpers/artifact-truth.js',
-  'host/server/helpers/tools-executor.js',
-  'host/server/routes/result-studio.js',
-  'host/server/domain/result-changeset-service.js',
-  'host/server/domain/result-lifecycle.js',
-  'host/server/domain/result-repository.js',
-  'host/server/domain/result-runtime-lease.js',
+  'server/helpers/artifact-truth.js',
+  'server/helpers/tools-executor.js',
+  'server/routes/result-studio.js',
+  'server/domain/result-changeset-service.js',
+  'server/domain/result-lifecycle.js',
+  'server/domain/result-repository.js',
+  'server/domain/result-runtime-lease.js',
   'frontend/src/components/result-studio/ResultStudioChangeSetPanel.tsx',
   'frontend/src/components/result-studio/resultStudioClient.ts',
   'frontend/src/pages/project-workspace.tsx',

@@ -21,7 +21,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const git = (...args) => execFileSync('git', ['-C', ROOT, ...args], { encoding: 'utf8' });
 
-const spPath = path.join(ROOT, 'host', 'server', 'helpers', 'system-prompt.js');
+const spPath = path.join(ROOT, 'server', 'helpers', 'system-prompt.js');
 const spSrc = fs.readFileSync(spPath, 'utf8');
 
 function extractErrorI18NKeys(src) {
@@ -34,8 +34,8 @@ test('W5b ERROR_I18N 每个保留码在 core/src 都有生产者（-w 全词检�
   const keys = extractErrorI18NKeys(spSrc);
   assert.ok(keys.length > 0);
   const dead = keys.filter((code) => {
-    const hits = git('grep', '-l', '-w', code, '--', 'host', 'src').split('\n')
-      .filter((f) => f && !f.endsWith('host/server/helpers/system-prompt.js'));
+    const hits = git('grep', '-l', '-w', code, '--', 'server', 'host', 'src').split('\n')
+      .filter((f) => f && !f.endsWith('server/helpers/system-prompt.js'));
     return hits.length === 0;
   });
   assert.deepEqual(dead, [], `以下错误码在 core/src 无生产者（web 时代死码）：${dead.join(', ')}`);
@@ -66,7 +66,7 @@ test('W5b 重试分类单源：provider-reliability.shouldRetry 委托网关判�
 });
 
 test('W5b token 账本单源：trimmer 不再产出第二口径', () => {
-  const trimmerPath = path.join(ROOT, 'host', 'server', 'helpers', 'message-trimmer.js');
+  const trimmerPath = path.join(ROOT, 'server', 'helpers', 'message-trimmer.js');
   const src = fs.readFileSync(trimmerPath, 'utf8');
   for (const symbol of ['stats.categories', 'function computeCategories', 'function analyzeMessageTokens']) {
     assert.ok(!src.includes(symbol), `${symbol} 应删除（唯一口径=computeContextBreakdown）`);
@@ -78,7 +78,7 @@ test('W5b token 账本单源：trimmer 不再产出第二口径', () => {
 });
 
 test('W5b runLoop 上下文预算步骤外提为独立模块且行为一致（拆前拆后同套绿）', async () => {
-  const stepPath = path.join(ROOT, 'host', 'server', 'agent-tools', 'context-budget-step.js');
+  const stepPath = path.join(ROOT, 'server', 'agent-tools', 'context-budget-step.js');
   assert.ok(fs.existsSync(stepPath), 'context-budget-step.js 应存在');
   const { runContextBudgetStep } = require(stepPath);
   assert.equal(typeof runContextBudgetStep, 'function');

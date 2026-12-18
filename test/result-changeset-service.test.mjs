@@ -17,15 +17,15 @@ const RERUN_PROFILE = {
   directChildPrimaryArtifacts: { 'go-kegg': 'go_bp_results', 'volcano-plot': 'volcano' },
 };
 const Database = require('better-sqlite3');
-const { bindProjectRepository } = require('../host/server/domain/git-repository-binding');
-const { ensureResultStudioSchema } = require('../host/server/domain/result-schema');
-const { ensureResultRefTransactionSchema } = require('../host/server/domain/result-ref-transaction-schema');
+const { bindProjectRepository } = require('../server/domain/git-repository-binding');
+const { ensureResultStudioSchema } = require('../server/domain/result-schema');
+const { ensureResultRefTransactionSchema } = require('../server/domain/result-ref-transaction-schema');
 const {
   ensureResultWorkflowGraphSchema,
   workflowGraphDigest,
-} = require('../host/server/domain/result-workflow-graph');
-const { computeExecutionProvenanceHash } = require('../host/server/domain/execution-provenance');
-const { createResultStudioRepository } = require('../host/server/domain/result-repository');
+} = require('../server/domain/result-workflow-graph');
+const { computeExecutionProvenanceHash } = require('../server/domain/execution-provenance');
+const { createResultStudioRepository } = require('../server/domain/result-repository');
 const {
   ResultChangeSetError,
   applyExactScriptPatch,
@@ -38,10 +38,10 @@ const {
   materializeResultEdit,
   sha256,
   _test: changeSetTest,
-} = require('../host/server/domain/result-changeset-service');
-const { projectRevisionSource } = require('../host/server/domain/result-revision-source');
-const { restoreArtifactRevision } = require('../host/server/domain/result-compare-service');
-const { resolveResultStudioScriptOverride } = require('../host/server/mcp/registry')._test;
+} = require('../server/domain/result-changeset-service');
+const { projectRevisionSource } = require('../server/domain/result-revision-source');
+const { restoreArtifactRevision } = require('../server/domain/result-compare-service');
+const { resolveResultStudioScriptOverride } = require('../server/mcp/registry')._test;
 
 function signedExecutionProvenance(payload) {
   return { ...payload, provenanceHash: computeExecutionProvenanceHash(payload) };

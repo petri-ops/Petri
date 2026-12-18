@@ -18,7 +18,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const readJson = (rel) => JSON.parse(read(rel));
 const hostSdk = require(path.join(ROOT, 'host/packages/host-sdk/index.js'));
 const LOOPBACK_SERVER = path.join(ROOT, 'scripts/kernel-protocol-loopback-server.mjs');
-const SERVICE_PATH = path.join(ROOT, 'host/server/kernel-protocol/service.js');
+const SERVICE_PATH = path.join(ROOT, 'server/kernel-protocol/service.js');
 
 function sha256Hex(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -134,12 +134,12 @@ test('H5 API 1.0 冻结：5+1 包版本/CHANGELOG/兼容矩阵/冻结记录与 p
 });
 
 test('H5 Petri 纯宿主：旧 client shim 退役，kernel-protocol 适配仅使用 host 公共入口/自有同步持久化', () => {
-  assert.equal(fs.existsSync(path.join(ROOT, 'host/server/kernel-protocol/client.js')), false, '旧 client.js shim 必须已删除');
-  const files = fs.readdirSync(path.join(ROOT, 'host/server/kernel-protocol')).filter((name) => name.endsWith('.js')).sort();
+  assert.equal(fs.existsSync(path.join(ROOT, 'server/kernel-protocol/client.js')), false, '旧 client.js shim 必须已删除');
+  const files = fs.readdirSync(path.join(ROOT, 'server/kernel-protocol')).filter((name) => name.endsWith('.js')).sort();
   assert.deepEqual(files, ['approval.js', 'config.js', 'host-policy.js', 'host-tools-exec.js', 'host-tools.js', 'service.js']);
   const allowedHostRequire = /^\.\.\/\.\.\/packages\/host-(?:protocol|tools|policy|runtime|run-state|sdk)\/index\.js$/;
   for (const file of files) {
-    const source = read(`host/server/kernel-protocol/${file}`);
+    const source = read(`server/kernel-protocol/${file}`);
     assert.equal(source.includes('packages/host-') && source.includes('/lib/'), false, `${file} 不得依赖 host 包内部 lib`);
     assert.equal(/require\(\s*['"][^'"]*packages\/host-[^'"]*['"]\s*\)/.test(source) && !allowedHostRequire.test((/require\(\s*['"]([^'"]*packages\/host-[^'"]*)['"]\s*\)/.exec(source) || ['', ''])[1]), false, `${file} host 包 require 必须是公共 index.js`);
     for (const match of source.matchAll(/require\(\s*['"]([^'"]*packages\/host-[^'"]*)['"]\s*\)/g)) {
@@ -147,15 +147,15 @@ test('H5 Petri 纯宿主：旧 client shim 退役，kernel-protocol 适配仅使
     }
     assert.equal(/require\(\s*['"]\.\/client['"]\s*\)/.test(source), false, `${file} 不得引用已退役 client shim`);
   }
-  const serviceSource = read('host/server/kernel-protocol/service.js');
+  const serviceSource = read('server/kernel-protocol/service.js');
   assert.ok(serviceSource.includes("require('../../packages/host-protocol/index.js')"));
   assert.ok(serviceSource.includes('createHostProtocolClient'));
   assert.ok(serviceSource.includes('runTaskStream'));
   const ledger = read('docs/shim-retirement-ledger.md');
   assert.ok(ledger.includes('已退役（H5 删除）'));
   assert.ok(ledger.includes('HOST-SDK-H5 Petri 纯净版迁移'));
-  assert.ok(read('host/server/kernel-protocol/host-policy.js').includes("require('../../packages/host-policy/index.js')"));
-  assert.ok(read('host/server/kernel-protocol/host-tools.js').includes("require('../../packages/host-tools/index.js')"));
+  assert.ok(read('server/kernel-protocol/host-policy.js').includes("require('../../packages/host-policy/index.js')"));
+  assert.ok(read('server/kernel-protocol/host-tools.js').includes("require('../../packages/host-tools/index.js')"));
 });
 
 test('H5 Petri 纯宿主真实 loopback smoke：service 经 @petri/host-protocol 公共入口跑通 describe/capabilities/stream/tool', { timeout: 60000 }, async () => {

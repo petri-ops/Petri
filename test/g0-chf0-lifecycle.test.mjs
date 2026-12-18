@@ -17,9 +17,9 @@ const {
   resolveLifecycleDurations,
   scheduleHardTimeout,
   terminateChildProcess,
-} = require('../host/server/helpers/process-lifecycle.js');
-const { createToolsPlatformRoutes } = require('../host/server/routes/tools-platform.js');
-const { _test: toolsExecutorTest } = require('../host/server/helpers/tools-executor.js');
+} = require('../server/helpers/process-lifecycle.js');
+const { createToolsPlatformRoutes } = require('../server/routes/tools-platform.js');
+const { _test: toolsExecutorTest } = require('../server/helpers/tools-executor.js');
 
 function fakeChild(killImpl) {
   const child = new EventEmitter();

@@ -29,8 +29,8 @@ const BASELINE = new Set([
   // 平台门控展示字段）：探测原语属 OS 语义本身，收敛到 platform-compat 无收益，登记留痕。
   // MAIN-REPO-EXTRACT E3：真源迁至本地独立仓 ../petri-skill-kit（host/packages/skill-sdk 为符号链接，
   // 本扫描不跟随符号链接目录）；Petri 侧 skill-preflight.js 为薄 adapter，不再含平台分支。
-  'host/server/agent-tools/skill-tools.js',
-  'host/server/routes/projection-data.js',
+  'server/agent-tools/skill-tools.js',
+  'server/routes/projection-data.js',
   'scripts/block176-w7-live.mjs',
   // BLOCK-178 — 探针 win32 npm.cmd spawn 差异（Node spawnSync 对 .cmd 需 shell，同 W7 登记理由）
   'scripts/block178-live.mjs',
@@ -60,34 +60,34 @@ const BASELINE = new Set([
   'scripts/block340-video-live.mjs',
   // BLOCK-341 P1/P4 — Godot 桥：process.platform 仅用于二进制发现候选（win32 godot.exe）
   // 与实机证据文件名平台后缀。
-  'host/server/helpers/godot/godot-provider.js',
-  'host/server/helpers/godot/godot-tools.js',
+  'server/helpers/godot/godot-provider.js',
+  'server/helpers/godot/godot-tools.js',
   'scripts/block341-godot-live.mjs',
   // BLOCK-341 P5 — Blender 扩档：process.platform 仅用于二进制发现候选（win32 blender.exe）。
-  'host/server/helpers/model3d/model3d-blend-ops.js',
-  'host/server/agent-tools/system-info-tools.js',
-  'host/server/agent-tools/workspace-tools.js',
-  'host/server/agent-tools/workspace-tools/internals.js',
-  'host/server/federation-terminal.js',
-  'host/server/helpers/chat-file-references.js',
-  'host/server/packs/computer/computer-use-host.js',
+  'server/helpers/model3d/model3d-blend-ops.js',
+  'server/agent-tools/system-info-tools.js',
+  'server/agent-tools/workspace-tools.js',
+  'server/agent-tools/workspace-tools/internals.js',
+  'server/federation-terminal.js',
+  'server/helpers/chat-file-references.js',
+  'server/packs/computer/computer-use-host.js',
   // NEXT-04A — Blender 可执行文件发现天然是 OS 路径差异（Windows Program Files /
   // macOS .app / where|which），属外部能力探测原语；不涉及产品行为分支，登记留痕。
-  'host/server/helpers/blender-provider.js',
-  'host/server/helpers/credential-store.js',
-  'host/server/helpers/desktop-agent-prompt.js',
-  'host/server/helpers/remote-execution/ssh-multiplexer.js',
-  'host/server/mcp/ide-tools/diff.js',
-  'host/server/mobile-gateway/index.js',
-  'host/server/mobile-gateway/tunnel.js',
-  // SHARED-BACKEND-DECOMPOSE 2026-12-18：domain 真源整块归位 host/server，路径随迁、行为零变化。
-  'host/server/domain/capability-bundles.js',
+  'server/helpers/blender-provider.js',
+  'server/helpers/credential-store.js',
+  'server/helpers/desktop-agent-prompt.js',
+  'server/helpers/remote-execution/ssh-multiplexer.js',
+  'server/mcp/ide-tools/diff.js',
+  'server/mobile-gateway/index.js',
+  'server/mobile-gateway/tunnel.js',
+  // SHARED-BACKEND-DECOMPOSE 2026-12-18：domain 真源整块归位 server，路径随迁、行为零变化。
+  'server/domain/capability-bundles.js',
   // BLOCK-152 P 轨：宿主→平台键推导单源（deriveHostPlatform 缺省参数读宿主），
   // 三副本收敛落点——capability-bundles.js / build-r-bundle.mjs / runtime.js 的
   // 平台映射分支均迁入此处，登记即留痕。
   'libs/libcore/host-platform.js',
   // MAIN-REPO-EXTRACT E4：执行器真源迁至本地独立仓 ../petri-host-sdk（host/packages/host-executors 为符号链接，本扫描不跟随）；Petri 侧薄 adapter 不含平台分支。
-  'host/server/domain/result-lifecycle.js',
+  'server/domain/result-lifecycle.js',
   'libs/libcore/runtime-paths.js',
   'libs/libcore/runtime-resource-probe.js',
   'libs/libcore/runtime-resource-snapshot.js',
@@ -172,7 +172,7 @@ const BASELINE = new Set([
   'scripts/block323-observe-ui-live.mjs',
   // BLOCK-329 — ffmpeg 探测原语本身就是 OS 语义（win32 取 ffmpeg.exe / where，其余 which），
   // 与 skill-preflight 的 where/which 同型理由，收敛到 platform-compat 无收益，登记留痕。
-  'host/server/helpers/media/ffmpeg-turntable.js',
+  'server/helpers/media/ffmpeg-turntable.js',
   // BLOCK-331 — 测量脚本把 process.platform 写进证据头（跨平台证据可区分），非平台分支逻辑。
   'scripts/block331-tool-output-measure.mjs',
   // BLOCK-330/331 — 契约测以 process.platform 派生断言值（证据名平台化 / 跨平台命名），

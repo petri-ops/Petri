@@ -34,7 +34,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // ---- L2-1 / L-01：skill_execute 假成功 fail-closed ----
 test('L2-1 红转绿：11 个内置 Skill 逐件 callTool——非可执行 Skill 必须明确 isError:true + no_execution_backend（不得「成功但零执行」）', async () => {
-  const registry = await import('../host/server/mcp/registry.js');
+  const registry = await import('../server/mcp/registry.js');
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'resources', 'skills', 'manifest.json'), 'utf8'));
   const skillIds = (manifest.skills || manifest).map?.((s) => s.id ?? s.name ?? s) ?? Object.keys(manifest.skills || manifest);
   assert.ok(Array.isArray(skillIds) && skillIds.length >= 11, `内置 Skill 数 ${JSON.stringify(skillIds).slice(0, 120)}`);
@@ -50,7 +50,7 @@ test('L2-1 红转绿：11 个内置 Skill 逐件 callTool——非可执行 Skil
 });
 
 test('L2-1 SkillRuntime.hasExecutionBackend：空注入 false；workflowRuntime.run 或 registry.runTool 在场 true', async () => {
-  const { createSkillRuntime } = await import('../host/server/compat/skill-runtime.js');
+  const { createSkillRuntime } = await import('../server/compat/skill-runtime.js');
   const skill = { id: 'x', name: 'x', plugins: { required: [], optional: [] } };
   const bare = createSkillRuntime(skill, {});
   assert.equal(bare.hasExecutionBackend(), false);
@@ -64,7 +64,7 @@ test('L2-1 SkillRuntime.hasExecutionBackend：空注入 false；workflowRuntime.
 });
 
 test('L2-1 负测：skill 不存在仍 isError:true（原语义保留）', async () => {
-  const registry = await import('../host/server/mcp/registry.js');
+  const registry = await import('../server/mcp/registry.js');
   const r = await registry.callTool('skill_execute', { id: 'no-such-skill-l2' });
   assert.equal(r.isError, true);
   assert.match(r.content[0].text, /Skill not found/);
@@ -77,15 +77,15 @@ test('L2-2 红转绿：产品入口声明 capabilities.resources 且 listIdeMcpR
   assert.match(mcpServerSrc, /ListResourcesRequestSchema/, '须注册 resources/list handler');
   assert.match(mcpServerSrc, /ReadResourceRequestSchema/, '须注册 resources/read handler');
   assert.doesNotMatch(mcpServerSrc, /prompts:\s*\{\}/, '不得恒空声明 prompts capability（prompts/list 恒空=假声明）');
-  const registry = await import('../host/server/mcp/registry.js');
+  const registry = await import('../server/mcp/registry.js');
   const resources = await registry.listIdeMcpResources();
   assert.ok(Array.isArray(resources) && resources.some((r) => String(r.uri).startsWith('ide://')), 'ide:// 资源从 registry 单源可达');
 });
 
 // ---- L2-4 / L-05：agent-tools skill source enum 同源派生（含 pack）----
 test('L2-4 红转绿：tool-defs/skill.js source.enum 由 SOURCE_PRIORITY 同源派生（含 pack）', async () => {
-  const skillRegistry = await import('../host/server/compat/skill-registry.js');
-  const { TOOL_DEFS } = await import('../host/server/agent-tools/tool-defs.js');
+  const skillRegistry = await import('../server/compat/skill-registry.js');
+  const { TOOL_DEFS } = await import('../server/agent-tools/tool-defs.js');
   const def = TOOL_DEFS.find((t) => t.function?.name === 'skill_discover');
   assert.ok(def, 'skill_discover 在册');
   const schema = JSON.stringify(def.function?.parameters || def.inputSchema || {});

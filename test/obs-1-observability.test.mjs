@@ -21,9 +21,9 @@ const {
 } = require(path.join(ROOT, 'host/packages/std/observability.js'));
 const { createHostProtocolClient } = require(path.join(ROOT, 'host/packages/host-protocol/index.js'));
 const { createWebHost } = require(path.join(ROOT, 'host/packages/host-sdk/examples/web-host/server.js'));
-const { createKernelProtocolService } = require(path.join(ROOT, 'host/server/kernel-protocol/service.js'));
-const { createHostToolRegistry } = require(path.join(ROOT, 'host/server/kernel-protocol/host-tools.js'));
-const { createProtocolApprovalService } = require(path.join(ROOT, 'host/server/kernel-protocol/approval.js'));
+const { createKernelProtocolService } = require(path.join(ROOT, 'server/kernel-protocol/service.js'));
+const { createHostToolRegistry } = require(path.join(ROOT, 'server/kernel-protocol/host-tools.js'));
+const { createProtocolApprovalService } = require(path.join(ROOT, 'server/kernel-protocol/approval.js'));
 
 function makeTmp(prefix) {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));

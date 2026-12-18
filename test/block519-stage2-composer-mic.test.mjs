@@ -13,8 +13,8 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('阶段二 HK-01：麦克风转写 helper 存在，复用 asr-provider 链（注入 localFn 可测）', async () => {
-  const helper = path.join(ROOT, 'host/server/helpers/media/composer-mic-transcribe.js');
-  assert.ok(fs.existsSync(helper), 'host/server/helpers/media/composer-mic-transcribe.js 必须新建');
+  const helper = path.join(ROOT, 'server/helpers/media/composer-mic-transcribe.js');
+  assert.ok(fs.existsSync(helper), 'server/helpers/media/composer-mic-transcribe.js 必须新建');
   const { transcribeMicAudio } = require(helper);
   // 禁用态：默认关不发请求，诚实报错（P5-a 付费知情）
   const off = await transcribeMicAudio({ buffer: Buffer.from('wav'), config: { enabled: false, provider: 'none' } });
@@ -33,7 +33,7 @@ test('阶段二 HK-01：麦克风转写 helper 存在，复用 asr-provider 链�
 });
 
 test('阶段二 HK-01：REST /api/speech/transcribe 口已注册（复用 speech 路由）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'host/server/routes/runtime-config.js'), 'utf-8');
+  const src = fs.readFileSync(path.join(ROOT, 'server/routes/runtime-config.js'), 'utf-8');
   assert.match(src, /\/api\/speech\/transcribe/);
 });
 

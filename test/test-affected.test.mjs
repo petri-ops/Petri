@@ -9,7 +9,7 @@ test('impact map validates and classifies the current script inventory', () => {
   assert.ok(plan.tests.includes('test/test-affected.test.mjs'));
 });
 test('result studio backend changes select one deduplicated domain bundle', () => {
-  const plan = resolveImpact(['host/server/domain/result-edit-intent.js', 'host/server/domain/result-edit-controls.js', 'host/server/routes/result-studio.js']);
+  const plan = resolveImpact(['server/domain/result-edit-intent.js', 'server/domain/result-edit-controls.js', 'server/routes/result-studio.js']);
   assert.deepEqual(plan.unknown, []);
   assert.equal(new Set(plan.tests).size, plan.tests.length);
   for (const file of plan.tests) assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), `计划测试必须存在: ${file}`);
@@ -46,9 +46,9 @@ test('SDC1 scripts have one maintained classification and select the focused gat
 });
 test('Result Studio Agent production wiring selects binding and prompt regressions', () => {
   for (const file of [
-    'host/server/agent-runner.js',
-    'host/server/routes/ai-agent.js',
-    'host/server/helpers/system-prompt.js',
+    'server/agent-runner.js',
+    'server/routes/ai-agent.js',
+    'server/helpers/system-prompt.js',
   ]) {
     const plan = resolveImpact([file]);
     assert.deepEqual(plan.unknown, []);
@@ -56,12 +56,12 @@ test('Result Studio Agent production wiring selects binding and prompt regressio
   }
 });
 test('low-level Git and interceptor changes keep their domain-specific test scopes', () => {
-  for (const file of ['host/server/domain/git-adapter.js', 'host/server/domain/git-repository-binding.js']) {
+  for (const file of ['server/domain/git-adapter.js', 'server/domain/git-repository-binding.js']) {
     const plan = resolveImpact([file]);
     assert.deepEqual(plan.unknown, []);
     for (const testFile of plan.tests) assert.ok(existsSync(new URL(`../${testFile}`, import.meta.url)), `计划测试必须存在: ${testFile}`);
   }
-  const interceptor = resolveImpact(['host/server/agent-tools/agent-tool-interceptor.js']);
+  const interceptor = resolveImpact(['server/agent-tools/agent-tool-interceptor.js']);
   assert.deepEqual(interceptor.unknown, []);
   assert.ok(interceptor.tests.includes('test/agent-tool-policy.test.mjs'));
 });
@@ -120,8 +120,8 @@ test('P6 UI-110 producer and evidence select direct trace, transport, and redact
 });
 test('P6 runtime durability and resource paths select their direct regressions', () => {
   for (const file of [
-    'host/server/domain/result-runtime-lease.js',
-    'host/server/domain/result-resource-summary.js',
+    'server/domain/result-runtime-lease.js',
+    'server/domain/result-resource-summary.js',
     'libs/libcore/tool-resource-sampler.js',
   ]) {
     const plan = resolveImpact([file]);
@@ -154,10 +154,10 @@ test('future canonical P6 product producer and evidence fail closed into the com
 });
 test('every representative P6 bound runtime ancestor selects the canonical source verifier', () => {
   for (const file of [
-    'host/server/domain/result-changeset-service.js',
-    'host/server/domain/result-table-query.js',
-    'host/server/domain/execution-context.js',
-    'host/server/domain/execution-provenance.js',
+    'server/domain/result-changeset-service.js',
+    'server/domain/result-table-query.js',
+    'server/domain/execution-context.js',
+    'server/domain/execution-provenance.js',
     'src/migration-runner.js',
     'src/migrations/001_result_studio.sql',
     'frontend/src/components/artifact-core/ScientificInteractionViewer.module.css',
@@ -218,8 +218,8 @@ test('duplicate impact rule ids fail closed instead of silently merging', () => 
   const base = {
     schema: 'petri/test-impact-map.v1',
     rules: [
-      { id: 'probe-dup', patterns: ['host/server/helpers/system-prompt.js'], tests: [] },
-      { id: 'probe-dup', patterns: ['host/server/helpers/system-prompt.js'], tests: [] },
+      { id: 'probe-dup', patterns: ['server/helpers/system-prompt.js'], tests: [] },
+      { id: 'probe-dup', patterns: ['server/helpers/system-prompt.js'], tests: [] },
     ],
   };
   assert.throws(() => resolveImpact([], base), /duplicate impact rule id: probe-dup/);

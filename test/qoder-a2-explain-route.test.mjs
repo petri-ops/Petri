@@ -26,9 +26,9 @@ for (const file of fs.readdirSync(path.join(ROOT, 'src', 'migrations')).filter((
 }
 bootDb.close();
 
-const agentTaskStore = require(path.join(ROOT, 'host/server/agent-task-store.js'));
-const approvalRequests = require(path.join(ROOT, 'host/server/helpers/approval-request-store.js'));
-const registerTaskActions = require(path.join(ROOT, 'host/server/routes/ai-agent/task-actions.js'));
+const agentTaskStore = require(path.join(ROOT, 'server/agent-task-store.js'));
+const approvalRequests = require(path.join(ROOT, 'server/helpers/approval-request-store.js'));
+const registerTaskActions = require(path.join(ROOT, 'server/routes/ai-agent/task-actions.js'));
 
 let server;
 let base;

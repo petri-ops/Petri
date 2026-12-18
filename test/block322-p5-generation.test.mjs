@@ -6,8 +6,8 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const generation = require('../host/server/helpers/model3d/model3d-generation-provider.js');
-const assets = require('../host/server/helpers/model3d/model3d-assets.js');
+const generation = require('../server/helpers/model3d/model3d-generation-provider.js');
+const assets = require('../server/helpers/model3d/model3d-assets.js');
 
 function workspace() { return fs.mkdtempSync(path.join(os.tmpdir(), 'gen-')); }
 

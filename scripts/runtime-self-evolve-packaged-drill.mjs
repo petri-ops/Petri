@@ -56,7 +56,7 @@ function copyTree(srcDir, dstDir, { skip = [] } = {}) {
 /** 从打包 Resources 复制一棵可编辑候选源码树（不含 node_modules，依赖经符号链接复用）。 */
 function prepareCandidateSource(resources, { serverVersion, badServer = false }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), `petri-evolve-cand-${serverVersion}-`));
-  copyTree(path.join(resources, 'host', 'server'), path.join(root, 'host', 'server'), {
+  copyTree(path.join(resources, 'server'), path.join(root, 'server'), {
     skip: ['node_modules', 'runtime.manifest.json', '.verified.json'],
   });
   copyTree(path.join(resources, 'libs'), path.join(root, 'libs'));
@@ -66,17 +66,17 @@ function prepareCandidateSource(resources, { serverVersion, badServer = false })
   // 依赖树以符号链接复用打包依赖（depsDigest 仅取顶层包名+版本，内容一致）
   fs.symlinkSync(path.join(resources, 'node_modules'), path.join(root, 'node_modules'), 'dir');
   fs.symlinkSync(
-    path.join(resources, 'host', 'server', 'node_modules'),
-    path.join(root, 'host', 'server', 'node_modules'),
+    path.join(resources, 'server', 'node_modules'),
+    path.join(root, 'server', 'node_modules'),
     'dir',
   );
-  const pkgFile = path.join(root, 'host', 'server', 'package.json');
+  const pkgFile = path.join(root, 'server', 'package.json');
   const pkg = JSON.parse(fs.readFileSync(pkgFile, 'utf8'));
   pkg.version = serverVersion;
   fs.writeFileSync(pkgFile, `${JSON.stringify(pkg, null, 2)}\n`, 'utf8');
   if (badServer) {
     fs.writeFileSync(
-      path.join(root, 'host', 'server', 'server.js'),
+      path.join(root, 'server', 'server.js'),
       'process.stderr.write("intentional bad candidate (self-evolve drill)\\n");\nprocess.exit(77);\n',
       'utf8',
     );
@@ -205,10 +205,10 @@ async function main() {
   const resources = path.join(contents, 'Resources');
   for (const required of [
     executable,
-    path.join(resources, 'host', 'server', 'server.js'),
-    path.join(resources, 'host', 'server', 'runtime-probe.js'),
+    path.join(resources, 'server', 'server.js'),
+    path.join(resources, 'server', 'runtime-probe.js'),
     path.join(resources, 'host', 'packages', 'kernel-sdk-ts', 'protocol.js'),
-    path.join(resources, 'host', 'server', 'node_modules'),
+    path.join(resources, 'server', 'node_modules'),
     path.join(resources, 'frontend', 'dist', 'index.html'),
     path.join(resources, 'src', 'main', 'runtime-slot-builder.js'),
   ]) {
@@ -227,7 +227,7 @@ async function main() {
   fs.mkdirSync(storeRoot, { recursive: true });
 
   const initialServerVersion = JSON.parse(
-    fs.readFileSync(path.join(resources, 'host', 'server', 'package.json'), 'utf8'),
+    fs.readFileSync(path.join(resources, 'server', 'package.json'), 'utf8'),
   ).version;
   const steps = [];
   let ok = false;

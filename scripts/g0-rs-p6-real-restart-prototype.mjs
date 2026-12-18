@@ -45,13 +45,13 @@ const WORKER_HOLD_CONFIRMATION_GRACE_MS = 1_000;
 const JOB_TIMEOUT_MS = 180_000;
 
 const Database = require(require.resolve('better-sqlite3', {
-  paths: [path.join(ROOT, 'host', 'server'), ROOT],
+  paths: [path.join(ROOT, 'server'), ROOT],
 }));
 const { createResultStudioRepository } = require(
-  path.join(ROOT, 'host/server/domain/result-repository.js')
+  path.join(ROOT, 'server/domain/result-repository.js')
 );
 const { RExecutor } = require(
-  path.join(ROOT, 'host/server/compat/executors/r-executor.js')
+  path.join(ROOT, 'server/compat/executors/r-executor.js')
 );
 
 function invariant(condition, code, detail = null) {

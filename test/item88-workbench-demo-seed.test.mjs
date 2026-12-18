@@ -16,7 +16,7 @@ import { createRequire } from 'node:module';
 const require_ = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'scripts', 'item88-workbench-demo-seed.mjs');
-const Database = require_(path.join(ROOT, 'host', 'server', 'node_modules', 'better-sqlite3'));
+const Database = require_(path.join(ROOT, 'server', 'node_modules', 'better-sqlite3'));
 
 function makeMigratedDb() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'item88-seed-test-'));

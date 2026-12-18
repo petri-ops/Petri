@@ -114,31 +114,31 @@
       "sha256": "0abc71f5c0adf116edcf0353c4fc0893de0b770439ed8e5ac43f884547f7e985"
     },
     {
-      "path": "host/server/domain/result-changeset-service.js",
+      "path": "server/domain/result-changeset-service.js",
       "wave": "C",
       "module": "W-04",
       "lines": 683,
-      "bytes": 33237,
-      "sha256": "65bf330eee4c571f22d71893b3cc68905d67d30358a02e7b13a0b1d31175aef1"
+      "bytes": 33244,
+      "sha256": "368c6a55feeb4ff127df117834f0a13f7626874a663a301af45583c5e257bfcb"
     },
     {
-      "path": "host/server/helpers/tools-executor.js",
+      "path": "server/helpers/tools-executor.js",
       "wave": "C",
       "module": "P-03",
       "lines": 38,
-      "bytes": 2769,
-      "sha256": "03240938c52efdcf4e82a16197ada7fdd423da5dd734daf4fd2e76780b2d3e4f"
+      "bytes": 2704,
+      "sha256": "02e70ad69bfbdf0f07cfefbb7abac7e470fcf8c2cb623aab514b9c959c65b694"
     },
     {
-      "path": "host/server/db.js",
+      "path": "server/db.js",
       "wave": "C",
       "module": "P-01",
       "lines": 639,
-      "bytes": 23248,
-      "sha256": "c6ef26e3ff0e7f65a5ae86e9a902a1de81b7d091c92e0af3cb59335f84372bbd"
+      "bytes": 23229,
+      "sha256": "4e453a0098e9ffb7349b2d0a4c39529812eecd2748d1804f219dc55b51a4912d"
     },
     {
-      "path": "host/server/domain/result-repository.js",
+      "path": "server/domain/result-repository.js",
       "wave": "C",
       "module": "W-04",
       "lines": 615,
@@ -146,23 +146,23 @@
       "sha256": "22f4ff9bd04e156b6fbe606eb585d02617b5cad7c7b7cda50d2a400dc110055e"
     },
     {
-      "path": "host/server/agent-tools/workspace-tools.js",
+      "path": "server/agent-tools/workspace-tools.js",
       "wave": "C",
       "module": "P-03",
       "lines": 389,
-      "bytes": 16927,
-      "sha256": "aa818388529eb8fb19c510257d5769d4bae5a28be389caa92f4243c1cbdce196"
+      "bytes": 16917,
+      "sha256": "305fc82aaaf8dbb8c1e1bddbb988521182ee2f633693d2d741578ca1a40ebb1f"
     },
     {
-      "path": "host/server/mcp/registry.js",
+      "path": "server/mcp/registry.js",
       "wave": "C",
       "module": "P-02",
       "lines": 596,
-      "bytes": 25915,
-      "sha256": "27a20c032cb13162b75129237365586a07fdc61e105b4c7b9f7cc29b153dd2bb"
+      "bytes": 25877,
+      "sha256": "9b8c9b87a9902ab0dda2d47f92780dfc7fab84a0d29ee346babe2da818281807"
     },
     {
-      "path": "host/server/domain/result-lifecycle.js",
+      "path": "server/domain/result-lifecycle.js",
       "wave": "C",
       "module": "W-04",
       "lines": 529,
@@ -170,15 +170,15 @@
       "sha256": "0fa7a49892af0ed76882a735359c2934f99ffd5a579ef62ce5a6e364e3ea2386"
     },
     {
-      "path": "host/server/domain/result-replay-service.js",
+      "path": "server/domain/result-replay-service.js",
       "wave": "C",
       "module": "W-04",
       "lines": 616,
-      "bytes": 26258,
-      "sha256": "d25c181958a25d6dffc7eef694d7ec4a8f32610ddfe0d667a57c4c77d53fe994"
+      "bytes": 26260,
+      "sha256": "07f07c0f696e5e30e9b9894fb910bc127eaad2356b8587306bbe5a14bd70ef65"
     },
     {
-      "path": "host/server/domain/git-adapter.js",
+      "path": "server/domain/git-adapter.js",
       "wave": "C",
       "module": "P-01",
       "lines": 214,
@@ -190,8 +190,8 @@
       "wave": "D",
       "module": "P-01",
       "lines": 619,
-      "bytes": 29962,
-      "sha256": "7e879106efc4b785582bc6d57960f14a48421e54b14b0298539759de71572cc4"
+      "bytes": 29952,
+      "sha256": "6e6897c121c361f4ad57f84fe5a992d46e7450e449ad589bff0458545761a337"
     },
     {
       "path": "frontend/src/components/desktop/desktop.css",
@@ -234,28 +234,28 @@
       "sha256": "fc02f22426e3ca79c519bc3664aad3edc4259261df625a1c9a8ddb70bd8c9765"
     },
     {
-      "path": "host/server/helpers/scene3d.js",
+      "path": "server/helpers/scene3d.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1278,
-      "bytes": 64537,
-      "sha256": "d960ee9ec7b8fbeb97b29d6cd9b8f7d2f37665a67373803b0df0fe379d503f25"
+      "bytes": 64547,
+      "sha256": "7c3c643c69dea0d42e28498b001401bb5169f5cfef2291ce0d49804bc128f399"
     },
     {
-      "path": "host/server/agent-task-store.js",
+      "path": "server/agent-task-store.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1271,
-      "bytes": 52951,
-      "sha256": "7f9eb067a90f2e947d9e8d7aa2976558601999d2b9cbabf151046084b0301912"
+      "bytes": 52955,
+      "sha256": "6a6f44e5d902db6fd6b1331436871a0ef25ec2e9c4fd9a8451d9d7ade287d5ad"
     },
     {
-      "path": "host/server/agent-tools/learning.js",
+      "path": "server/agent-tools/learning.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1256,
-      "bytes": 50623,
-      "sha256": "45565da118a90da7118d96e07ff00e412504feae4b37d6f065bdd4ff6a2541ec"
+      "bytes": 50503,
+      "sha256": "9d93849f205f64fef860b223c12980d2b863b50a93d075bd2e4613d6bfe59e02"
     },
     {
       "path": "frontend/src/lib/electron.d.ts",
@@ -266,12 +266,12 @@
       "sha256": "d69a22db37b7923e9ecc6257173b5f198a71016da31d9ef1a11073beebd9b4ca"
     },
     {
-      "path": "host/server/agent-tools/spawn-agent-tools.js",
+      "path": "server/agent-tools/spawn-agent-tools.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1086,
       "bytes": 53395,
-      "sha256": "49106dd507e31474417e098557f80fa01227d7b061aff73e21ab77aafefdf992"
+      "sha256": "dd3aef88d603446d810fc00b0c0330d6cfdebd61bc0b5bb80be2a7cbe8293713"
     },
     {
       "path": "frontend/src/pages/project-workspace/RightFileTree.tsx",
@@ -282,20 +282,20 @@
       "sha256": "fc05ccd5a7727248e9514bc7c9e85a685ff7922c118e405a4f16e886d84507dd"
     },
     {
-      "path": "host/server/domain/result-compare-service.js",
+      "path": "server/domain/result-compare-service.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1072,
-      "bytes": 49101,
-      "sha256": "c583857852e063a96c0bc607746f03bda561997eef704c24856292ac2d3ad5c8"
+      "bytes": 49103,
+      "sha256": "10e670f7fd250511e4ab57f4a5652485fa33bd644d78869175fcefeeb8de2871"
     },
     {
       "path": "src/main.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1037,
-      "bytes": 54034,
-      "sha256": "8c72562b4edfd00336bf5acb1d10b4c652f939bf02cf3ebaac392c68aa4c6ad5"
+      "bytes": 54029,
+      "sha256": "760fbd0f8b3537e750498163f795798fc730ab55078fc47ff8cd75175c537894"
     },
     {
       "path": "frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx",
@@ -322,20 +322,20 @@
       "sha256": "7d90c1384a18591c5eb18c7651d768cedecdf29ba5d935d202e9f96d707ed1fd"
     },
     {
-      "path": "host/server/agent-runner.js",
+      "path": "server/agent-runner.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 972,
-      "bytes": 51250,
-      "sha256": "f60274c4501682458f63e7b62d430e2423935509c9b37256cb2d09e19055c080"
+      "bytes": 51267,
+      "sha256": "2ca28509675d788448700dd56435e19a6ea97e2bc25efcaf13b8c17d95431aea"
     },
     {
-      "path": "host/server/loop-orchestrator.js",
+      "path": "server/loop-orchestrator.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 962,
-      "bytes": 48204,
-      "sha256": "45c4aa71dab2eb68528017358f8aa512bdb46b8870bba87a7631f139a3c30696"
+      "bytes": 48224,
+      "sha256": "d2d1e3b187057359d7644d59c442a93dccf90b98c8e4b6042c999d55ffab5069"
     },
     {
       "path": "frontend/src/components/copilot/toolActivity.ts",
@@ -346,12 +346,12 @@
       "sha256": "781b67630a9183d9925c1a80d7fb472a57eec138de7d8d5393dbcd7d504c0421"
     },
     {
-      "path": "host/server/domain/scientific-replay-package.js",
+      "path": "server/domain/scientific-replay-package.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 939,
-      "bytes": 43405,
-      "sha256": "b1f0738f20e2feab0e98884b8b180dce71af187e974d4783e6191bec046fa183"
+      "bytes": 43404,
+      "sha256": "b154891dd3459329c880476f78679d607a6d65934efe22b92a977117cd7db373"
     },
     {
       "path": "frontend/src/components/work-surface/Model3DSurface.tsx",
@@ -370,15 +370,15 @@
       "sha256": "4a055907f0c6cffe3f4bdaf2e8fbc39a5b0b8b8129c6fb794cbef015c334d87f"
     },
     {
-      "path": "host/server/mcp/registry/run-plugin-script.js",
+      "path": "server/mcp/registry/run-plugin-script.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 912,
-      "bytes": 41614,
-      "sha256": "c541c950f04a566c32a266669a40713226c321b58fdb6a1a57b8e1b9b6f8eced"
+      "bytes": 41571,
+      "sha256": "2c58e6f50807d5e0ab6e330cbdca080ff8776396b4413746fcde7b588ee2da9d"
     },
     {
-      "path": "host/server/domain/result-workflow-graph.js",
+      "path": "server/domain/result-workflow-graph.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 889,
@@ -386,20 +386,20 @@
       "sha256": "9dac258a768d39baa6a0d0b614cfe6e9932e6b6b0923f87953879bd284669be8"
     },
     {
-      "path": "host/server/helpers/knowledge-space.js",
+      "path": "server/helpers/knowledge-space.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 880,
-      "bytes": 32338,
-      "sha256": "06265f773e95dbfdf49c027b7f317bfa4cea9365b6d074963653b7fd219b7d6b"
+      "bytes": 32343,
+      "sha256": "1300c8d6afb37271e1fe125d716bb81f51002ea4eefd95f43d634fa5845114a8"
     },
     {
-      "path": "host/server/agent-tools/tool-events.js",
+      "path": "server/agent-tools/tool-events.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 810,
-      "bytes": 36415,
-      "sha256": "bca4d4f3363f3cb856c37e1edd8698faa16177ece7dce6d41f2cbb6059d954e5"
+      "bytes": 36420,
+      "sha256": "aa6cf4f71d095a0515564a6e2bc4854cfafedcab34e127ec0032ba6d80290e70"
     },
     {
       "path": "frontend/src/components/icons/Icon.tsx",
@@ -410,7 +410,7 @@
       "sha256": "27dc93b49d5e0f44544b06b8bf9d0de22bca039d5b08369c5eadb5ef5d440806"
     },
     {
-      "path": "host/server/packs/svg/svg-ops.js",
+      "path": "server/packs/svg/svg-ops.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 800,
@@ -434,20 +434,20 @@
       "sha256": "8b4f78e5eedbd0448eba86316cdc5822ecf75d2a8c33f1e7875e981208197fae"
     },
     {
-      "path": "host/server/packs/result/result-selection-tools.js",
+      "path": "server/packs/result/result-selection-tools.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 742,
-      "bytes": 34503,
-      "sha256": "375dd973367c8ab491faf04177a388b8683a3e8f43ca6c294d9bdbbb52b9cd3c"
+      "bytes": 34400,
+      "sha256": "26f1d703cf2ac482405f51d67c9f29324b5a08c6145cc5d64fdb0ed49123424d"
     },
     {
-      "path": "host/server/helpers/methods-export.js",
+      "path": "server/helpers/methods-export.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 730,
-      "bytes": 27617,
-      "sha256": "1453f3d4f3a3c72cbd6837f1785ee5c4876bf7caec05c124b0bca78f9ba2d84c"
+      "bytes": 27614,
+      "sha256": "a8344e362d3d5fd1cd2eaf6d63139c31fe86901ecb195d147cb2ca4b78c8472f"
     },
     {
       "path": "frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx",
@@ -458,28 +458,28 @@
       "sha256": "c3f8c0b34da06c2efe1616ee5ce830bcbdf6252f9bf93317a860fa2298243e1d"
     },
     {
-      "path": "host/server/domain/result-contracts.js",
+      "path": "server/domain/result-contracts.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 721,
-      "bytes": 31606,
-      "sha256": "f26371096152f77119e1e1c3bf7ce69d5ba88cee6d04a9bbdd973bc234805abf"
+      "bytes": 31608,
+      "sha256": "693cb7511ecce6e16e3d4ad3c36dd1c03ae90c0e4893e86b9f477b3a14846564"
     },
     {
-      "path": "host/server/agent-tools/agent-loop-control.js",
+      "path": "server/agent-tools/agent-loop-control.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 713,
-      "bytes": 31841,
-      "sha256": "99bfc4f7781bfccdebf7d2da77ff1a2b7532c1c35fb8c0db741cb34d4059e8d6"
+      "bytes": 31851,
+      "sha256": "2341d22dbf7c89c94ba4f474773cb094ee3207b7a261d0d61af4a334f44e11fb"
     },
     {
-      "path": "host/server/domain/artifact-profiles.js",
+      "path": "server/domain/artifact-profiles.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 701,
-      "bytes": 27751,
-      "sha256": "9224856a7ed355a2a29d7f3abced6aa4c55de09d2e34d5f6081364f0267a44dd"
+      "bytes": 27756,
+      "sha256": "673eb899079b37d6669504ba181eb5618e464b70bdb3fc682bf78a8723d107f8"
     }
   ],
   "total": 49374,
@@ -537,7 +537,7 @@
       }
     },
     {
-      "path": "host/server/helpers/tools-executor.js",
+      "path": "server/helpers/tools-executor.js",
       "reason": "BLOCK-520 P0 OB-001 引入结构化 logger（+1 行）",
       "date": "2026-11-25",
       "from": null,
@@ -557,7 +557,7 @@
       }
     },
     {
-      "path": "host/server/agent-tools/spawn-agent-tools.js",
+      "path": "server/agent-tools/spawn-agent-tools.js",
       "reason": "BLOCK-520 P2 OB-008 目标证据验证器构造+透传（+5 行）",
       "date": "2026-11-25",
       "from": null,
@@ -597,7 +597,7 @@
       }
     },
     {
-      "path": "host/server/agent-tools/result-selection-tools.js",
+      "path": "server/agent-tools/result-selection-tools.js",
       "reason": "G1 首包 W1 candidate cohort：enrichment 回执接既有 ensureChainRevisions + cohort 语义（+36 行，带 owner 裁决 msg_ac7093fe2a26）",
       "date": "2026-11-25",
       "from": null,
@@ -835,7 +835,7 @@
       }
     },
     {
-      "path": "host/server/loop-orchestrator.js",
+      "path": "server/loop-orchestrator.js",
       "reason": "harness第二轮评估M3机械项：checkpoint写失败catch{}改logError留痕（import+catch+注释4行，零语义变更，与第一轮OB-004同向）",
       "date": "2026-11-26",
       "from": {
@@ -848,7 +848,7 @@
       }
     },
     {
-      "path": "host/server/db.js",
+      "path": "server/db.js",
       "reason": "harness M1 ack_token并发保护：ackToolJob两分支加CAS条件+changes检查（3行，行为变化已HK-01覆盖）",
       "date": "2026-11-26",
       "from": {
@@ -900,7 +900,7 @@
       }
     },
     {
-      "path": "host/server/agent-tools/workspace-tools.js",
+      "path": "server/agent-tools/workspace-tools.js",
       "reason": "conv_0d113948-4a2 E1 探测命令 exit1 假失败指引（probeExitHint，HK-01 7/7，真实失败不误挂既有负测守护）",
       "date": "2026-11-26",
       "from": {
@@ -926,7 +926,7 @@
       }
     },
     {
-      "path": "host/server/agent-tools/tool-events.js",
+      "path": "server/agent-tools/tool-events.js",
       "reason": "内置创作包三工具动词+存量 mcp/notebook 补齐（fixture 恒等门）",
       "date": "2026-11-26",
       "from": {
@@ -939,7 +939,7 @@
       }
     },
     {
-      "path": "host/server/agent-tools/agent-loop-control.js",
+      "path": "server/agent-tools/agent-loop-control.js",
       "reason": "conv_99208eb5-6b7 回归修复：tool call name 回填规范名（两处取 fn.name），HK-01 6/6+架构环零新增",
       "date": "2026-11-26",
       "from": {
@@ -952,7 +952,7 @@
       }
     },
     {
-      "path": "host/server/db.js",
+      "path": "server/db.js",
       "reason": "item82 CI红修复：ackToolJob CAS 兼容 createToolJob 初始 pending 态（保留重入拒绝），HK-01 ack-token-guard 3/3+approval 14/14",
       "date": "2026-11-27",
       "from": {
@@ -1017,7 +1017,7 @@
       }
     },
     {
-      "path": "host/server/agent-tools/tool-events.js",
+      "path": "server/agent-tools/tool-events.js",
       "reason": "item83返工：generate.html 后端动词注册",
       "date": "2026-11-27",
       "from": {
@@ -1043,7 +1043,7 @@
       }
     },
     {
-      "path": "host/server/agent-runner.js",
+      "path": "server/agent-runner.js",
       "reason": "item86 组合根 kernel-registry 注册接线 +4 行（A/B/C 三族循环依赖真解耦，arch-cycles 基线 13→0；行棘轮已同批重锚 1038→1042 留因）",
       "date": "2026-11-27",
       "from": {
@@ -1069,7 +1069,7 @@
       }
     },
     {
-      "path": "host/server/agent-tools/tool-events.js",
+      "path": "server/agent-tools/tool-events.js",
       "reason": "item83第二轮：tool_result事件带失败原因原文",
       "date": "2026-11-27",
       "from": {
@@ -1121,7 +1121,7 @@
       }
     },
     {
-      "path": "host/server/routes/index.js",
+      "path": "server/routes/index.js",
       "reason": "item88-wave3 wb-overview 只读路由注册接线 +2 行",
       "date": "2026-11-27",
       "from": null,
@@ -1279,7 +1279,7 @@
       }
     },
     {
-      "path": "host/server/agent-task-store.js",
+      "path": "server/agent-task-store.js",
       "reason": "W5-01 seq 单点分配器 appendAgentTaskEventAuto + W5-04 owner_instance 归属戳（insert 列/sweep 过滤/self-heal DDL），同批拆分归 W8-05",
       "date": "2026-12-07",
       "from": {
@@ -1305,7 +1305,7 @@
       }
     },
     {
-      "path": "host/server/loop-orchestrator.js",
+      "path": "server/loop-orchestrator.js",
       "reason": "W5-18 静默 catch 有界计数留痕（noteSilentCatch +11 行，big-file-anchor 同批重锚同因）",
       "date": "2026-12-07",
       "from": {
@@ -1331,7 +1331,7 @@
       }
     },
     {
-      "path": "host/server/agent-task-store.js",
+      "path": "server/agent-task-store.js",
       "reason": "W5-15 连接策略单源化（裸 pragma → openDatabase 工厂 +2 行）",
       "date": "2026-12-07",
       "from": {
@@ -1370,7 +1370,7 @@
       }
     },
     {
-      "path": "host/server/helpers/methods-export.js",
+      "path": "server/helpers/methods-export.js",
       "reason": "W6-05 puppeteer 幽灵依赖守卫（+7 行：require try/catch + 诚实错误消息）",
       "date": "2026-12-08",
       "from": {
@@ -1383,7 +1383,7 @@
       }
     },
     {
-      "path": "host/server/helpers/methods-export.js",
+      "path": "server/helpers/methods-export.js",
       "reason": "W7-08 出网策略预检 _assertPublicPlotUrl +18 行，PDF 图片裸 fetch 收敛到 web-fetch-policy 单源",
       "date": "2026-12-08",
       "from": {
@@ -1396,7 +1396,7 @@
       }
     },
     {
-      "path": "host/server/agent-task-store.js",
+      "path": "server/agent-task-store.js",
       "reason": "W8-14 appendAgentTaskEventAuto 返回实际 seq（steering 去重需要）+1 行",
       "date": "2026-12-08",
       "from": {
@@ -1409,7 +1409,7 @@
       }
     },
     {
-      "path": "host/server/agent-tools/spawn-agent-tools.js",
+      "path": "server/agent-tools/spawn-agent-tools.js",
       "reason": "W8-14 移除 nextEventSeq + 改 auto 分配 + 声明 seq 作用域，净变化",
       "date": "2026-12-08",
       "from": {
@@ -1422,7 +1422,7 @@
       }
     },
     {
-      "path": "host/server/db.js",
+      "path": "server/db.js",
       "reason": "W8-04 显式 DDL seam（initializeRuntimeSchema/ensureLegacySchemaSelfHeal）+7 行，零行为变化",
       "date": "2026-12-08",
       "from": {
@@ -1435,7 +1435,7 @@
       }
     },
     {
-      "path": "host/server/agent-task-store.js",
+      "path": "server/agent-task-store.js",
       "reason": "W8-05 readModel 命名空间 seam（+8 行，零行为变化）",
       "date": "2026-12-08",
       "from": {
@@ -1533,7 +1533,7 @@
       }
     },
     {
-      "path": "host/server/loop-orchestrator.js",
+      "path": "server/loop-orchestrator.js",
       "reason": "UPG-P1-01 Harness v2 主链薄接线（LoopRun 起点/工具验证/重试门逻辑在 harness-integration.js；963→999 ≤1000 上限）",
       "date": "2026-12-15",
       "from": {
@@ -1559,7 +1559,7 @@
       }
     },
     {
-      "path": "host/server/agent-tools/workspace-tools.js",
+      "path": "server/agent-tools/workspace-tools.js",
       "reason": "TOOL-2：协议执行类工具受控执行（环境白名单/超时取消进程树/命令超时错误码/orphaned 收敛；+58 行，新逻辑在 host-tools-exec 独立模块）",
       "date": "2026-12-15",
       "from": {
@@ -1637,7 +1637,7 @@
       }
     },
     {
-      "path": "host/server/helpers/tools-executor.js",
+      "path": "server/helpers/tools-executor.js",
       "reason": "TRI-REPO-RESIDUAL D-K1：宿主 binder 注入 validateDomainUploads（+1 行，域校验迁出 kernel 后由 Petri 宿主提供实现）",
       "date": "2026-12-17",
       "from": {

@@ -90,7 +90,7 @@ test('负数/NaN 不污染合计；null 载荷原样返回', () => {
 });
 
 test('loop 接线钉：累加发生在 usage 事件构造成功分支，未返回 usage 计入 unmeasuredCalls', () => {
-  const source = readFileSync(resolve(__dirname, '..', 'host', 'server', 'loop-orchestrator.js'), 'utf8');
+  const source = readFileSync(resolve(__dirname, '..', 'server', 'loop-orchestrator.js'), 'utf8');
   assert.match(source, /const runUsageTotals = createRunUsageTotals\(\)/);
   assert.match(source, /accumulateRunUsage\(runUsageTotals, payload\)/);
   assert.match(source, /runUsageTotals\.unmeasuredCalls \+= 1/);
@@ -98,10 +98,10 @@ test('loop 接线钉：累加发生在 usage 事件构造成功分支，未返�
 });
 
 test('落库接线钉：agent-runner 传 assistantUsage，adapter 写 meta.usage', () => {
-  const runner = readFileSync(resolve(__dirname, '..', 'host', 'server', 'agent-runner.js'), 'utf8');
+  const runner = readFileSync(resolve(__dirname, '..', 'server', 'agent-runner.js'), 'utf8');
   assert.match(runner, /usageTotals,/);
   assert.match(runner, /assistantUsage: usageTotals \|\| null/);
-  const adapter = readFileSync(resolve(__dirname, '..', 'host', 'server', 'conversation-adapter.js'), 'utf8');
+  const adapter = readFileSync(resolve(__dirname, '..', 'server', 'conversation-adapter.js'), 'utf8');
   assert.match(adapter, /assistantMeta\.usage = \{/);
   assert.match(adapter, /unmeasuredCalls: nonNegative/);
   assert.doesNotMatch(adapter, /CREATE TABLE[\s\S]{0,80}usage/i);

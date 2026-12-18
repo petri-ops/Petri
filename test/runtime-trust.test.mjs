@@ -19,7 +19,7 @@ function sha256(buf) {
 
 function sampleManifest(version = '1.2.0') {
   const files = [
-    { path: 'host/server/server.js', sha256: sha256(Buffer.from('// server\n')), size: 10 },
+    { path: 'server/server.js', sha256: sha256(Buffer.from('// server\n')), size: 10 },
     { path: 'frontend/dist/index.html', sha256: sha256(Buffer.from('<html></html>')), size: 13 },
     { path: 'host/packages/kernel/package.json', sha256: sha256(Buffer.from('{"name":"@petri/kernel"}\n')), size: 25 },
   ];
@@ -31,7 +31,7 @@ function sampleManifest(version = '1.2.0') {
     minShellVersion: '0.0.7',
     ipcContractVersion: 1,
     depsDigest: 'b'.repeat(64),
-    entrypoints: { server: 'host/server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
+    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
     channel: 'stable',
     commit: 'abcdef1',
     builtAt: '2026-12-17T00:00:00.000Z',
@@ -118,7 +118,7 @@ test('trust store 落盘读取与密钥指纹校验', () => {
 function buildArtifact(version) {
   const src = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-trust-feed-src-'));
   const files = {
-    'host/server/server.js': `// server ${version}\n`,
+    'server/server.js': `// server ${version}\n`,
     'frontend/dist/index.html': `<html>${version}</html>`,
     'host/packages/kernel/package.json': '{"name":"@petri/kernel"}\n',
   };
@@ -137,7 +137,7 @@ function buildArtifact(version) {
     minShellVersion: '0.0.7',
     ipcContractVersion: 1,
     depsDigest: 'b'.repeat(64),
-    entrypoints: { server: 'host/server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
+    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
     channel: 'stable',
     commit: 'abcdef1',
     builtAt: '2026-12-17T00:00:00.000Z',

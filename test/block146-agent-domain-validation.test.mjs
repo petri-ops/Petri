@@ -41,7 +41,7 @@ process.env.PETRI_DB_PATH = path.join(tempDir, 'petri.db');
 process.env.PETRI_LOCAL_DATA_DIR = path.join(tempDir, 'local-data');
 const { runMigrations } = require('../src/migration-runner');
 await runMigrations(process.env.PETRI_DB_PATH, path.join(ROOT, 'src', 'migrations'));
-const dbMod = require('../host/server/db.js');
+const dbMod = require('../server/db.js');
 const db = dbMod.getAsyncDatabase();
 
 function makePlugin(id, toolDefinition, scriptExt, scriptLines) {
@@ -115,7 +115,7 @@ for (const [id, meta] of [
 }
 
 // 执行器注册表钉 node 自身：binPath 存在 → runtime preflight 通过（BLOCK-66 门）。
-const executorsMod = require('../host/server/compat/executors');
+const executorsMod = require('../server/compat/executors');
 executorsMod.getExecutor = (lang) => ({
   name: lang,
   binPath: process.execPath,
@@ -142,7 +142,7 @@ function writeInput(name, content) {
 }
 
 async function runAgent(pluginId, args, userId) {
-  const { _runPluginScript } = require('../host/server/mcp/registry/run-plugin-script.js');
+  const { _runPluginScript } = require('../server/mcp/registry/run-plugin-script.js');
   const meta = globalThis._petriPlugins.get(pluginId);
   const result = await _runPluginScript(
     dbMod, null, meta, meta.scriptFile, args, userId,
@@ -250,7 +250,7 @@ test('#7 对照：非域语义文件输入（deg_table，含小数）不做域�
 // ── HTTP multipart 既有路径行为不变（B 轨只加不改）──────────────────────────
 
 test('#7 HTTP 对照：坏 counts multipart 直跑仍 400 domain_validation_failed（既有行为不变）', async () => {
-  const { createToolsExecutor } = require('../host/server/helpers/tools-executor.js');
+  const { createToolsExecutor } = require('../server/helpers/tools-executor.js');
   const jobsDir = path.join(tempDir, 'tool-jobs-http');
   fs.mkdirSync(jobsDir, { recursive: true });
   const scriptsDir = path.join(tempDir, 'tool-scripts');

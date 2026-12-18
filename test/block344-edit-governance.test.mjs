@@ -9,8 +9,8 @@ import { createRequire } from 'node:module';
 // （BLOCK-345 Inkscape 套件因此整组未注册）。统一走 createRequire。
 const require = createRequire(import.meta.url);
 
-import scene3d from '../host/server/helpers/scene3d.js';
-import sceneStore from '../host/server/helpers/model3d/model3d-scene-store.js';
+import scene3d from '../server/helpers/scene3d.js';
+import sceneStore from '../server/helpers/model3d/model3d-scene-store.js';
 
 const SCENE = {
   version: 'scene3d/v1',
@@ -116,7 +116,7 @@ describe('BLOCK-344 P1 — 3D 编辑治理对齐（逐项取舍/CAS/约束变更
   });
 
   it('model3d_apply 的 schema 暴露 expectedHash（CAS 治理对齐）', () => {
-    const defs = fs.readFileSync(path.join(process.cwd(), 'host/server/packs/model3d/tool-defs.js'), 'utf8');
+    const defs = fs.readFileSync(path.join(process.cwd(), 'server/packs/model3d/tool-defs.js'), 'utf8');
     const block = defs.slice(defs.indexOf("name: 'model3d_apply'"), defs.indexOf("name: 'model3d_apply'") + 1200);
     assert.ok(block.includes('expectedHash'), 'apply schema 缺 expectedHash（CAS 未对齐）');
     assert.ok(block.includes('scene_conflict'), 'expectedHash 描述应说明冲突语义');
@@ -205,15 +205,15 @@ describe('BLOCK-344 P2 — readRevision 只读 + actor 字段', () => {
 
 describe('BLOCK-344 桥对账（Blender/Godot 写回守卫）', () => {
   it('godot 场景编辑写盘带 before-sha 守卫（stale_propose——与 SceneSpec CAS 同构）', () => {
-    const src = fs.readFileSync(path.join(process.cwd(), 'host/server/helpers/godot/godot-tools.js'), 'utf8');
+    const src = fs.readFileSync(path.join(process.cwd(), 'server/helpers/godot/godot-tools.js'), 'utf8');
     assert.ok(src.includes('beforeSha256'), 'godot 场景编辑缺 before-sha 守卫');
     assert.ok(src.includes('stale_propose'), 'godot 守卫缺 stale 拒绝语义');
   });
 
   it('blender/godot 产物写盘均为新建运行目录（不覆盖用户源文件——无 CAS 需求的对账结论）', () => {
-    const blender = fs.readFileSync(path.join(process.cwd(), 'host/server/helpers/blender-provider.js'), 'utf8');
+    const blender = fs.readFileSync(path.join(process.cwd(), 'server/helpers/blender-provider.js'), 'utf8');
     assert.ok(blender.includes("path.join(outDir, 'scene.json')"), 'blender 场景落 runs 产物目录');
-    const godot = fs.readFileSync(path.join(process.cwd(), 'host/server/helpers/godot/godot-tools.js'), 'utf8');
+    const godot = fs.readFileSync(path.join(process.cwd(), 'server/helpers/godot/godot-tools.js'), 'utf8');
     assert.ok(godot.includes('manifest.json'), 'godot manifest 落运行目录');
     // 守卫性断言：两桥均无「对 workspace 根 SceneSpec 源文件的整体覆盖写」
     assert.equal(blender.includes('writeFileSync(workspaceRoot'), false);
@@ -222,7 +222,7 @@ describe('BLOCK-344 桥对账（Blender/Godot 写回守卫）', () => {
 });
 
 describe('BLOCK-345 Inkscape 1.4 buildArgs 形态（实机抓真钉死）', () => {
-  const { buildArgs } = require('../host/server/packs/svg/inkscape.js');
+  const { buildArgs } = require('../server/packs/svg/inkscape.js');
 
   it('布尔/文字转路径用 1.4 实名 path-* + select-all:no-groups（旧名 union 在 1.4 不存在）', () => {
     const args = buildArgs('union', '/a.svg', '/b.svg');

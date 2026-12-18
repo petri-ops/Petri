@@ -22,14 +22,14 @@ const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8'
 const item = (id, passed, evidence, detail) => ({ id, passed: passed === true, evidence, detail });
 
 const sourceFiles = {
-  contextContract: 'host/server/domain/result-context.js',
-  contextTools: 'host/server/agent-tools/result-context-tools.js',
-  contextEditTools: 'host/server/agent-tools/result-context-edit-tools.js',
-  toolDefinitions: 'host/server/agent-tools/tool-defs.js',
-  toolRegistry: 'host/server/agent-tools/registry.js',
-  systemPrompt: 'host/server/helpers/system-prompt.js',
-  routes: 'host/server/routes/result-studio.js',
-  editTools: 'host/server/agent-tools/result-edit-tools.js',
+  contextContract: 'server/domain/result-context.js',
+  contextTools: 'server/agent-tools/result-context-tools.js',
+  contextEditTools: 'server/agent-tools/result-context-edit-tools.js',
+  toolDefinitions: 'server/agent-tools/tool-defs.js',
+  toolRegistry: 'server/agent-tools/registry.js',
+  systemPrompt: 'server/helpers/system-prompt.js',
+  routes: 'server/routes/result-studio.js',
+  editTools: 'server/agent-tools/result-edit-tools.js',
   contextClient: 'frontend/src/lib/result-studio-interaction-client.ts',
   surface: 'frontend/src/components/result-studio/ResultStudioSurface.tsx',
   surfaceStyle: 'frontend/src/components/result-studio/ResultStudioSurface.module.css',
@@ -131,7 +131,7 @@ function providerDefinitions() {
   // 用显式哨兵切分：注册表加载会打印启动日志（含 `[llm-providers]` 这类方括号），
   // 直接取第一个 '[' 会切到日志上，而不是 JSON 数组。
   const probe = spawnSync(process.execPath, ['-e',
-    "process.stdout.write('<<RS_P3_DEFS>>' + JSON.stringify(require('./host/server/agent-tools/registry.js').getProviderToolDefs()))",
+    "process.stdout.write('<<RS_P3_DEFS>>' + JSON.stringify(require('./server/agent-tools/registry.js').getProviderToolDefs()))",
   ], { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
   if (probe.status !== 0) throw new Error('tool registry failed to load');
   const marker = '<<RS_P3_DEFS>>';

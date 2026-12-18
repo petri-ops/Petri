@@ -44,7 +44,7 @@ const OUT_PATH = path.resolve(
 );
 const SKIP_DMG = ARGV.includes('--skip-dmg') || process.env.PETRI_SMOKE_SKIP_DMG === '1';
 const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
-const SERVER_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'host', 'server', 'package.json'), 'utf8')).version;
+const SERVER_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'server', 'package.json'), 'utf8')).version;
 const SIDECAR = path.join(ROOT, 'scripts', 'pkg1-packaged-runtime-smoke.cjs');
 const EXECUTABLE = path.join(APP_PATH, 'Contents', 'MacOS', 'Petri');
 const RESOURCES = path.join(APP_PATH, 'Contents', 'Resources');

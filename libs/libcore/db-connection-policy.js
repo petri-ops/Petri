@@ -4,7 +4,7 @@
  * BLOCK-360（NSO-W2-4）SQLite 连接策略单源：路径 precedence + 基础 pragma + 迁移文件定序。
  *
  * 消费方（三处，此前各写一份）：
- *   - host/server/db/connection.js（后端进程单例）
+ *   - server/db/connection.js（后端进程单例）
  *   - src/database/_db-singleton.js（桌面主进程，经 resolveCore 引用——与 config-helper 同一桥）
  *   - src/migration-runner.js（启动期迁移）
  *

@@ -51,7 +51,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const {
   resolveExecutionInputPath,
   verifyExecutionProvenance,
-} = require(path.join(ROOT, 'host/server/domain/execution-provenance.js'));
+} = require(path.join(ROOT, 'server/domain/execution-provenance.js'));
 const EVIDENCE_PATH = path.join(ROOT, 'acceptance/g0-result-studio/rs-p6-ui110-electron-scientific-trace.json');
 const SCREENSHOT_DIR = path.join(ROOT, 'acceptance/g0-result-studio/rs-p6-ui110-electron');
 const DRIVER_PATH = path.join(ROOT, 'scripts/g0-rs-p6-ui110-driver.cjs');
@@ -96,17 +96,17 @@ export const P6_UI110_SOURCE_SENTINELS = Object.freeze({
   p6GatewayTest: 'test/g0-rs-p6-ui110-local-gateway.test.mjs',
   baselineRouteTest: 'test/result-studio-route-baseline.test.mjs',
   electronPreload: 'src/preload.js',
-  aiSettings: 'host/server/helpers/ai-settings.js',
+  aiSettings: 'server/helpers/ai-settings.js',
   modelProfile: 'host/packages/kernel/model/model-profile.js',
   providerTransport: 'host/packages/kernel-adapters/providers/deepseek.js',
-  modelGateway: 'host/server/helpers/model-gateway.js',
-  agentRoute: 'host/server/routes/ai-agent.js',
-  agentRunner: 'host/server/agent-runner.js',
+  modelGateway: 'server/helpers/model-gateway.js',
+  agentRoute: 'server/routes/ai-agent.js',
+  agentRunner: 'server/agent-runner.js',
   redaction: 'host/packages/kernel/lib/redaction.js',
   diagnosticRedactionTest: 'test/diagnostic-redaction.test.mjs',
-  capabilityProvisioning: 'host/server/domain/capability-provisioning.js',
-  capabilityBundles: 'host/server/domain/capability-bundles.js',
-  rLibraryResolver: 'host/server/domain/r-libs-resolver.js',
+  capabilityProvisioning: 'server/domain/capability-provisioning.js',
+  capabilityBundles: 'server/domain/capability-bundles.js',
+  rLibraryResolver: 'server/domain/r-libs-resolver.js',
   projectWorkspace: 'frontend/src/pages/project-workspace.tsx',
   centerPanel: 'frontend/src/components/workspace-panels/CenterPanel.tsx',
   rightPanel: 'frontend/src/components/workspace-panels/RightPanel.tsx',
@@ -741,7 +741,7 @@ function renderContractFromSvg(filePath) {
 
 function openReadonlyDatabase(dbPath) {
   const Database = require(require.resolve('better-sqlite3', {
-    paths: [path.join(ROOT, 'host/server'), ROOT],
+    paths: [path.join(ROOT, 'server'), ROOT],
   }));
   return new Database(dbPath, { readonly: true });
 }

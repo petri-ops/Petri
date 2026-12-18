@@ -252,7 +252,7 @@ desktopShell.installQuitGuard();
 // ── IPC：终端/日志面板 ───────────────────────────────────────
 
 // ── IPC：Skills 工作流页面（UI-157 PHASE 1 桥接）─────────────────
-// 委托 host/server/compat/skills-sdk.js 的 SkillsSDK 单例，
+// 委托 server/compat/skills-sdk.js 的 SkillsSDK 单例，
 // 同时维护一份 executionId → SkillRuntime 引用 + 最近一次 checkpoint
 // 快照，通过 setInterval(1000) diff 合成 skills:progress 推送。
 // （workflow-engine.js / skill-runtime.js 零 EventEmitter，

@@ -18,7 +18,7 @@ if (!fs.existsSync(dbPath)) {
   console.error(`[chain-backfill] db not found: ${dbPath}`);
   process.exit(2);
 }
-const Database = require(path.join(ROOT, 'host', 'server', 'node_modules', 'better-sqlite3'));
+const Database = require(path.join(ROOT, 'server', 'node_modules', 'better-sqlite3'));
 const db = new Database(dbPath);
 
 const hasColumns = db.prepare(
@@ -29,7 +29,7 @@ if (hasColumns.n < 2) {
   process.exit(2);
 }
 
-const { computeRevisionChainHash } = require(path.join(ROOT, 'host', 'server', 'domain/result-contracts.js'));
+const { computeRevisionChainHash } = require(path.join(ROOT, 'server', 'domain/result-contracts.js'));
 
 const rows = db.prepare(`
   SELECT revision_id, project_id, artifact_family_id, revision_ordinal,

@@ -26,7 +26,7 @@ test('S9 observability + active-job adapter：job-events/funnel-log 注入 event
   assert.doesNotThrow(() => jobEventsAdapter.createJobEvents({ eventBus: { publishInvalidation() { throw new Error('sse down'); } } })
     .publishJobTerminalState('tj_2', 'failed'));
   assert.ok(!read(`${AD}/observability/job-events.js`).includes("require('../event-bus'"));
-  assert.ok(read('host/server/helpers/observability/job-events.js').includes('createJobEvents'));
+  assert.ok(read('server/helpers/observability/job-events.js').includes('createJobEvents'));
 
   const Database = require('better-sqlite3');
   const sqlite = new Database(':memory:');
@@ -51,7 +51,7 @@ test('S9 observability + active-job adapter：job-events/funnel-log 注入 event
     const recent = await funnel.recentFunnelEvents({ limit: 10 });
     assert.equal(recent.length, 3);
     assert.ok(!read(`${AD}/observability/funnel-log.js`).includes("require('../../db')"));
-    assert.ok(read('host/server/helpers/observability/funnel-log.js').includes('createFunnelLog'));
+    assert.ok(read('server/helpers/observability/funnel-log.js').includes('createFunnelLog'));
   } finally {
     sqlite.close();
   }
@@ -87,7 +87,7 @@ test('S9 observability + active-job adapter：job-events/funnel-log 注入 event
   const termination = await cancelRes.termination;
   assert.equal(termination.terminated, true);
   assert.equal(cancelRes.killed, true);
-  assert.ok(read('host/server/helpers/tools-executor/active-job.js').includes('createActiveJob'));
+  assert.ok(read('server/helpers/tools-executor/active-job.js').includes('createActiveJob'));
 });
 
 test('S9 memory-vectors / agent-resilience / conversation-compaction adapter：工厂注入依赖，行为与旧 binder 一致', () => {
@@ -123,7 +123,7 @@ test('S9 memory-vectors / agent-resilience / conversation-compaction adapter：�
     assert.equal(memoryVectors.cosineSim(new Float32Array([1, 0]), new Float32Array([1, 0])), 1);
     assert.equal(memoryVectors.makeTurnText({ role: 'user', content: 'hi' }, { role: 'assistant', content: 'yo' }), '用户: hi\n\nAI: yo');
     assert.ok(!read(`${AD}/memory/memory-vectors.js`).includes("require('../../db')"));
-    assert.ok(read('host/server/helpers/memory/memory-vectors.js').includes('createMemoryVectors'));
+    assert.ok(read('server/helpers/memory/memory-vectors.js').includes('createMemoryVectors'));
   } finally {
     sqlite.close();
   }
@@ -156,7 +156,7 @@ test('S9 memory-vectors / agent-resilience / conversation-compaction adapter：�
   assert.equal(resilience.pendingInputCount('t1'), 1);
   assert.equal(resilience.drainUserInput('t1').length, 1);
   assert.ok(!read(`${AD}/agent/agent-resilience.js`).includes("require('./feature-flags')"));
-  assert.ok(read('host/server/helpers/agent-resilience.js').includes('createAgentResilience'));
+  assert.ok(read('server/helpers/agent-resilience.js').includes('createAgentResilience'));
 
   const compactionAdapter = require(path.join(ROOT, `${AD}/agent/conversation-compaction.js`));
   assert.equal(typeof compactionAdapter.createConversationCompaction, 'function');
@@ -199,7 +199,7 @@ test('S9 memory-vectors / agent-resilience / conversation-compaction adapter：�
   assert.equal(compaction.resolveCompactionMode({}, () => true).mode, 'resilience');
   assert.equal(compaction.resolveCompactionMode({}, () => false).mode, 'disabled');
   assert.ok(!read(`${AD}/agent/conversation-compaction.js`).includes("require('./feature-flags')"));
-  assert.ok(read('host/server/helpers/conversation-compaction.js').includes('createConversationCompaction'));
+  assert.ok(read('server/helpers/conversation-compaction.js').includes('createConversationCompaction'));
 });
 
 test('S9 tools-executor 子模块 adapter：job-support/job-run-finalizer/private-file-handlers/ssh-direct-cluster 工厂 + 宿主 binder', async () => {
@@ -322,14 +322,14 @@ test('S9 tools-executor 子模块 adapter：job-support/job-run-finalizer/privat
     ['private-file-handlers', (mod) => mod.createPrivateFileHandlers],
     ['ssh-direct-cluster', (mod) => mod.createSshDirectCluster],
   ]) {
-    const old = require(path.join(ROOT, `host/server/helpers/tools-executor/${rel}.js`));
+    const old = require(path.join(ROOT, `server/helpers/tools-executor/${rel}.js`));
     assert.equal(typeof pickExport(old), 'function', `${rel} 旧 binder 导出必须保持`);
-    assert.ok(read(`host/server/helpers/tools-executor/${rel}.js`).includes('kernel-adapters/tools/'));
+    assert.ok(read(`server/helpers/tools-executor/${rel}.js`).includes('kernel-adapters/tools/'));
   }
 });
 
 test('S9 tools-executor 核心 adapter：旧导出面 6 handler + _test 26 键保持，宿主薄 binder 装配', () => {
-  const { createToolsExecutor, _test } = require(path.join(ROOT, 'host/server/helpers/tools-executor.js'));
+  const { createToolsExecutor, _test } = require(path.join(ROOT, 'server/helpers/tools-executor.js'));
   assert.equal(typeof createToolsExecutor, 'function');
   assert.equal(typeof _test, 'object');
   assert.equal(Object.keys(_test).length, 26);
@@ -359,7 +359,7 @@ test('S9 tools-executor 核心 adapter：旧导出面 6 handler + _test 26 键�
   const mod = adapter.createToolsExecutorModule({ resultFiles: fakeResultFiles, preflight: fakePreflight, activeJob: fakeActiveJob });
   assert.equal(typeof mod.createToolsExecutor, 'function');
   assert.equal(Object.keys(mod._test).length, 26);
-  const binderText = read('host/server/helpers/tools-executor.js');
+  const binderText = read('server/helpers/tools-executor.js');
   assert.ok(binderText.includes('createToolsExecutorModule'));
   assert.ok(binderText.includes("require('child_process').spawn"));
   const adapterText = read(`${AD}/tools/tools-executor.js`);
@@ -379,7 +379,7 @@ test('S9 G-17 迁移面：11 个 adapter 实现在场，旧路径保持薄 binde
   ]) {
     assert.ok(fs.existsSync(path.join(ROOT, `${AD}/${rel}`)), `缺少 adapter 实现 ${rel}`);
   }
-  assert.ok(!read('host/server/helpers/tools-executor.js').includes('function executeJob('), '旧路径必须为薄 binder');
-  assert.ok(!read('host/server/helpers/agent-resilience.js').includes('function microcompactMessages('), '旧路径必须为薄 binder');
-  assert.ok(!read('host/server/helpers/conversation-compaction.js').includes('function compactConversationNow('), '旧路径必须为薄 binder');
+  assert.ok(!read('server/helpers/tools-executor.js').includes('function executeJob('), '旧路径必须为薄 binder');
+  assert.ok(!read('server/helpers/agent-resilience.js').includes('function microcompactMessages('), '旧路径必须为薄 binder');
+  assert.ok(!read('server/helpers/conversation-compaction.js').includes('function compactConversationNow('), '旧路径必须为薄 binder');
 });

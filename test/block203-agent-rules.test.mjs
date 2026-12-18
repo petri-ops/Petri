@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const schema = require(path.join(ROOT, 'host/packages/shared-config/config-schema.js'));
-const rules = require(path.join(ROOT, 'host/server/helpers/agent-user-rules.js'));
+const rules = require(path.join(ROOT, 'server/helpers/agent-user-rules.js'));
 
 function withDataDir(fn) {
   const dir = mkdtempSync(path.join(tmpdir(), 'petri-b203-rules-'));
@@ -120,7 +120,7 @@ test('BLOCK-203 P4 — 读侧宽容：脏规则只丢该条，合法规则与 fi
 }));
 
 test('BLOCK-203 P4 — 导入侧：未知条目字段进诊断（整批拒绝），重置清空规则', () => {
-  const { validateImport } = require(path.join(ROOT, 'host/server/helpers/config-transfer.js'));
+  const { validateImport } = require(path.join(ROOT, 'server/helpers/config-transfer.js'));
   const envelope = (families) => ({ format: 'petri-config', version: 1, families });
 
   assert.equal(validateImport(envelope({ 'agent-rules': { rules: [valid()] } })).ok, true);

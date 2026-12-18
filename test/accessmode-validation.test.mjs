@@ -19,7 +19,7 @@ bootstrapTestDb();
 
 // 测试策略层逻辑
 test('agent-tool-policy accessMode validation', async (t) => {
-  const { decideAgentToolCall } = require('../host/server/agent-tools/agent-tool-policy.js');
+  const { decideAgentToolCall } = require('../server/agent-tools/agent-tool-policy.js');
 
   await t.test('should allow mutating tools in full access mode', () => {
     const decision = decideAgentToolCall({
@@ -70,8 +70,8 @@ test('agent-tool-policy accessMode validation', async (t) => {
 
 // BLOCK-56 P2 — 三档矩阵：read / workspace-write / full
 test('BLOCK-56 P2 accessMode workspace-write 三档矩阵', async (t) => {
-  const { decideAgentToolCall } = require('../host/server/agent-tools/agent-tool-policy.js');
-  const { ACCESS_MODES, normalizeScientificTaskSpec } = require('../host/server/domain/scientific-task-spec.js');
+  const { decideAgentToolCall } = require('../server/agent-tools/agent-tool-policy.js');
+  const { ACCESS_MODES, normalizeScientificTaskSpec } = require('../server/domain/scientific-task-spec.js');
 
   const decide = (name, sideEffect, accessMode, args = {}, extra = {}) => decideAgentToolCall({
     name,
@@ -156,8 +156,8 @@ test('BLOCK-56 P2 accessMode workspace-write 三档矩阵', async (t) => {
 
 // UI-303 — 计划模式并入档位菜单成为第四档（read / plan / workspace-write / full）
 test('UI-303 accessMode plan 第四档矩阵', async (t) => {
-  const { decideAgentToolCall } = require('../host/server/agent-tools/agent-tool-policy.js');
-  const { ACCESS_MODES, normalizeScientificTaskSpec } = require('../host/server/domain/scientific-task-spec.js');
+  const { decideAgentToolCall } = require('../server/agent-tools/agent-tool-policy.js');
+  const { ACCESS_MODES, normalizeScientificTaskSpec } = require('../server/domain/scientific-task-spec.js');
 
   const decide = (name, sideEffect, accessMode, args = {}, extra = {}) => decideAgentToolCall({
     name,

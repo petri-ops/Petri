@@ -11,7 +11,7 @@ process.env.PETRI_LOCAL_DATA_DIR = tempDir;
 // BLOCK-375（S0）：darwin 上 credential store 默认 keychain 后端，会读到本机真实凭据
 // 使「无凭据诚实 503」腿变成真打模型（502）。钉 file 后端 → temp 目录无凭据文件=诚实缺席。
 process.env.PETRI_CREDENTIAL_BACKEND = 'file';
-const spec = require('../host/server/helpers/task/task-spec.js');
+const spec = require('../server/helpers/task/task-spec.js');
 
 test.after(() => {
   try { fs.rmSync(tempDir, { recursive: true, force: true }); } catch { /* Windows handle delay */ }
@@ -101,7 +101,7 @@ test('NEXT-03 capability snapshot — 只输出有界能力状态，不含凭据
 test('NEXT-03 端点 — prompt 必填；无凭据诚实 503，不产生草稿', async () => {
   const express = require('express');
   const http = require('node:http');
-  const route = require('../host/server/routes/ai-agent/suggestions.js');
+  const route = require('../server/routes/ai-agent/suggestions.js');
   const app = express();
   app.use(express.json());
   app.use((req, _res, next) => { req.user = { id: 'local-user' }; next(); });

@@ -14,7 +14,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const packRegistry = require('../host/server/domain/pack-registry.js');
+const packRegistry = require('../server/domain/pack-registry.js');
 
 function makeFixturePack(dir, { packId, withPluginsIndex = true } = {}) {
   fs.mkdirSync(path.join(dir, 'plugins'), { recursive: true });

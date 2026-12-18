@@ -13,13 +13,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 const SITES = [
-  'host/server/agent-tools/agent-tool-interceptor.js',
-  'host/server/agent-tools/federation-tools.js',
-  'host/server/helpers/agent-fallback.js',
+  'server/agent-tools/agent-tool-interceptor.js',
+  'server/agent-tools/federation-tools.js',
+  'server/helpers/agent-fallback.js',
   'host/packages/kernel-adapters/agent/conversation-compaction.js',
-  'host/server/routes/ai-agent/task-actions.js',
-  'host/server/routes/ai-agent/resume.js',
-  'host/server/agent-tools/spawn-agent-tools.js',
+  'server/routes/ai-agent/task-actions.js',
+  'server/routes/ai-agent/resume.js',
+  'server/agent-tools/spawn-agent-tools.js',
 ];
 
 test('W8-14 写事件路径：不再 getAgentTaskEventsSince(0, ALL_LIMIT) 只为取末 seq', () => {
@@ -38,6 +38,6 @@ test('W8-14 写事件路径统一 appendAgentTaskEventAuto', () => {
 });
 
 test('W8-14 单点分配器：MAX(seq)+1 语义在场', () => {
-  const src = read('host/server/agent-task-store.js');
+  const src = read('server/agent-task-store.js');
   assert.match(src, /COALESCE\(MAX\(seq\),0\)\+1/);
 });

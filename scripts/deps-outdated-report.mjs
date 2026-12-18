@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TREES = [ROOT, path.join(ROOT, 'frontend'), path.join(ROOT, 'host', 'server')];
+const TREES = [ROOT, path.join(ROOT, 'frontend'), path.join(ROOT, 'server')];
 
 function major(v) {
   const s = String(v || '').replace(/^[^0-9]*/, '');

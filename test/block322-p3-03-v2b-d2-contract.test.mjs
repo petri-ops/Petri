@@ -23,11 +23,11 @@ import { createRequire } from 'node:module';
 import test from 'node:test';
 
 const require = createRequire(import.meta.url);
-const scene3dSource = readFileSync(new URL('../host/server/helpers/scene3d.js', import.meta.url), 'utf8');
-const featuresSource = readFileSync(new URL('../host/server/helpers/model3d/model3d-features.js', import.meta.url), 'utf8');
+const scene3dSource = readFileSync(new URL('../server/helpers/scene3d.js', import.meta.url), 'utf8');
+const featuresSource = readFileSync(new URL('../server/helpers/model3d/model3d-features.js', import.meta.url), 'utf8');
 
-const { validateSceneSpec, resolveSceneSpec } = require('../host/server/helpers/scene3d.js');
-const { derivePrimitiveFeatures, deriveImportFeatures, featureId } = require('../host/server/helpers/model3d/model3d-features.js');
+const { validateSceneSpec, resolveSceneSpec } = require('../server/helpers/scene3d.js');
+const { derivePrimitiveFeatures, deriveImportFeatures, featureId } = require('../server/helpers/model3d/model3d-features.js');
 
 const boxNode = (id, position, dims) => ({
   id,

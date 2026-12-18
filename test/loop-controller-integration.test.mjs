@@ -50,7 +50,7 @@ before(async () => {
   // db.js 模块加载即预编译 projects 语句）；否则 import db.js 即抛
   // no such table: projects，整组用例连带失败。与 loop-api-route.test.mjs 同一自举手法。
   {
-    const Database = require('../host/server/node_modules/better-sqlite3');
+    const Database = require('../server/node_modules/better-sqlite3');
     const migrationsDir = path.resolve(__dirname, '..', 'src', 'migrations');
     const boot = new Database(process.env.PETRI_DB_PATH);
     for (const f of fs.readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')).sort()) {
@@ -59,7 +59,7 @@ before(async () => {
     boot.close();
   }
 
-  db = (await import('../host/server/db.js')).default;
+  db = (await import('../server/db.js')).default;
 });
 
 after(() => {

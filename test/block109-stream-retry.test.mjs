@@ -46,7 +46,7 @@ const require = createRequire(import.meta.url);
 }
 
 const { DeepSeekProvider } = require(path.join(root, 'host', 'packages', 'kernel-adapters', 'providers', 'deepseek.js'));
-const { callProviderWithNetworkRetry } = require(path.join(root, 'host', 'server', 'loop-orchestrator.js'));
+const { callProviderWithNetworkRetry } = require(path.join(root, 'server', 'loop-orchestrator.js'));
 const { createResumeEventFilter } = require(path.join(root, 'host', 'packages', 'kernel', 'loop', 'loop-stall-resume.js'));
 
 const sseFrame = (obj) => `data: ${JSON.stringify(obj)}\n\n`;

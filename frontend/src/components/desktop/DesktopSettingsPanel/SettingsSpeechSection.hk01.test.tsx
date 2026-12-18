@@ -53,7 +53,7 @@ describe('item 40 HK-01 语音独立成区', () => {
   });
 
   it('⑤web-access/ocr-access REST 面原样（零 UI 改动不碰后端）', () => {
-    const routes = read('host/server/routes/runtime-config.js');
+    const routes = read('server/routes/runtime-config.js');
     expect(routes).toMatch(/\/api\/web-access/);
     expect(routes).toMatch(/\/api\/ocr-access/);
   });

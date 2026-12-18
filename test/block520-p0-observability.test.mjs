@@ -28,10 +28,10 @@ function runChild(body, extraEnv = {}) {
 // ---- OB-001 静态收敛 ----------------------------------------------------
 
 const CONSOLE_TARGETS = [
-  'host/server/helpers/tools-executor.js',
-  'host/server/server-main.js',
-  'host/server/routes/ai-chat.js',
-  'host/server/server.js',
+  'server/helpers/tools-executor.js',
+  'server/server-main.js',
+  'server/routes/ai-chat.js',
+  'server/server.js',
 ];
 
 test('OB-001 选定 4 文件 console. 合计 < 10 且均引入可解析的结构化 logger', () => {

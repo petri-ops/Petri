@@ -97,7 +97,9 @@ function resolveRuntimeRoot() {
   if (!raw) return null;
   const root = path.resolve(raw);
   try {
-    if (!fs.statSync(path.join(root, "host")).isDirectory()) return null;
+    // SERVER-PROMOTE：后端已提升到槽根 server/（host/ 仅剩 packages 镜像）。
+    // 有效槽以 server/ 在场的判据为准；旧槽仅含 host/ 视为无效，回落仓库根。
+    if (!fs.statSync(path.join(root, "server")).isDirectory()) return null;
   } catch {
     return null;
   }
@@ -135,6 +137,14 @@ function resolveResource(...parts) {
 }
 
 function resolveCore(...parts) {
+  // SERVER-PROMOTE：后端 server/ 已提升到项目根一级（打包态 Resources/server、
+  // 运行槽 <slot>/server），与 host/packages（SDK 挂载）分离。首段为 server 的
+  // 解析不再拼到 host/ 下，改走仓根/Resources/槽根的 server/。
+  if (parts[0] === "server" || (typeof parts[0] === "string" && parts[0].startsWith("server/"))) {
+    const runtimeRoot = resolveRuntimeRoot();
+    if (runtimeRoot) return path.join(runtimeRoot, ...parts);
+    return resolveResource(...parts);
+  }
   return path.join(resolveCoreRoot(), ...parts);
 }
 

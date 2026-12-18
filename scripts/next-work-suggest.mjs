@@ -26,7 +26,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.env.NODE_USE_ENV_PROXY = process.env.NODE_USE_ENV_PROXY || '1';
 
 const { cloudOverrides } = await import('./lib/jev-cloud-supply.mjs');
-const decisionApi = require(path.join(ROOT, 'host/server/helpers/decision-api.js'));
+const decisionApi = require(path.join(ROOT, 'server/helpers/decision-api.js'));
 
 function parseArgs(argv) {
   const args = { context: '', candidates: [], json: false, out: null, supply: 'cloud' };

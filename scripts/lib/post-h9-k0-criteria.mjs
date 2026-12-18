@@ -40,7 +40,7 @@ export function readCriteriaEvidence(root = ROOT) {
   const hot = read('acceptance/post-s7-2026-11-10/h8/startup-five-stage.json');
   const cold = fs.existsSync(path.join(root, 'acceptance/post-s7-2026-11-10/h10/cold-start-x5.json'))
     ? read('acceptance/post-s7-2026-11-10/h10/cold-start-x5.json') : null;
-  const conversationsSource = fs.readFileSync(path.join(root, 'host/server/routes/ai-conversations.js'), 'utf8');
+  const conversationsSource = fs.readFileSync(path.join(root, 'server/routes/ai-conversations.js'), 'utf8');
   const closeoutScript = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).scripts.closeout;
   const byLabel = Object.fromEntries(dom.samples.map((s) => [s.label, s]));
   // 会话列表 handler 段内没有 limit/offset/cursor 参数；

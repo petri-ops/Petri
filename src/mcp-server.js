@@ -24,9 +24,15 @@ async function startMcpServer() {
   const coreRoot = fs.existsSync(devCorePath)
     ? devCorePath
     : path.join(process.resourcesPath || '', 'host');
+  // SERVER-PROMOTE：后端已提升到项目根 server/（打包态 Resources/server），
+  // 与 host/packages（SDK 挂载）分离；registry 根单独解析，不复用 coreRoot。
+  const devRepoRoot = path.resolve(__dirname, '..');
+  const serverRoot = fs.existsSync(path.join(devRepoRoot, 'server'))
+    ? devRepoRoot
+    : (process.resourcesPath || '');
   // L2-2（蓝图 L-02）：resources 单源 = registry（ide://projects / ide://git-status 等经
   // listIdeMcpResources/readIdeMcpResource 暴露，与 legacy stdio server 同一实现）。
-  const { listTools, callTool, listIdeMcpResources, readIdeMcpResource } = require(path.join(coreRoot, 'server', 'mcp', 'registry'));
+  const { listTools, callTool, listIdeMcpResources, readIdeMcpResource } = require(path.join(serverRoot, 'server', 'mcp', 'registry'));
 
   const server = new Server(
     { name: 'petri-mcp', version: '0.1.0' },

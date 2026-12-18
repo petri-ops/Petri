@@ -23,11 +23,11 @@ try {
     fs.cpSync(fs.realpathSync(path.join(ROOT, 'host', 'packages', name)), dest, { recursive: true });
     if (fs.lstatSync(dest).isSymbolicLink()) throw new Error(`copied package ${name} is still a symlink`);
   }
-  const hostDir = path.join(resources, 'host', 'server');
+  const hostDir = path.join(resources, 'server');
   fs.mkdirSync(hostDir, { recursive: true });
   const hostFile = path.join(hostDir, 'host-smoke.js');
   fs.writeFileSync(hostFile, `'use strict';
-const kernel = require('../packages/kernel/index.js');
+const kernel = require('../host/packages/kernel/index.js');
 (async () => {
   const desc = kernel.describeKernel();
   const result = await kernel.runtime.runAgentTask({

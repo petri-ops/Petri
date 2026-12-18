@@ -19,11 +19,11 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const Database = require('better-sqlite3');
-const { ensureResultStudioSchema } = require('../host/server/domain/result-schema.js');
-const { ensureResultWorkflowGraphSchema } = require('../host/server/domain/result-workflow-graph.js');
-const { ensureResultRefTransactionSchema } = require('../host/server/domain/result-ref-transaction-schema.js');
-const { createResultStudioRepository } = require('../host/server/domain/result-repository.js');
-const { computeRevisionChainHash } = require('../host/server/domain/result-contracts.js');
+const { ensureResultStudioSchema } = require('../server/domain/result-schema.js');
+const { ensureResultWorkflowGraphSchema } = require('../server/domain/result-workflow-graph.js');
+const { ensureResultRefTransactionSchema } = require('../server/domain/result-ref-transaction-schema.js');
+const { createResultStudioRepository } = require('../server/domain/result-repository.js');
+const { computeRevisionChainHash } = require('../server/domain/result-contracts.js');
 
 function buildFixture() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 's2-chain-'));
@@ -56,7 +56,7 @@ test('S2-G09 业务列 UPDATE（reproducibility_status→verified）重算链哈
   const fx = buildFixture();
   try {
     fx.insert('fam', 1, 'hash-A'); // 夹具插入即建链（与 insertRevision 同构）
-    const { _test } = require('../host/server/domain/result-repository.js');
+    const { _test } = require('../server/domain/result-repository.js');
     const chainOf = (r) => computeRevisionChainHash(r.prev_chain_hash, {
       revisionId: r.revision_id, revisionOrdinal: r.revision_ordinal, artifactId: r.artifact_id,
       outputHash: r.output_hash, validationStatus: r.validation_status,

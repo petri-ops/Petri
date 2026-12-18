@@ -36,7 +36,7 @@ const dbPath = path.join(tempDbDir, 'petri.db');
   });
 }
 
-const funnelLog = require(path.join(root, 'host', 'server', 'helpers', 'observability', 'funnel-log.js'));
+const funnelLog = require(path.join(root, 'server', 'helpers', 'observability', 'funnel-log.js'));
 
 function readEvents() {
   const Database = require('better-sqlite3');

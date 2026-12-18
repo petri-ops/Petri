@@ -35,10 +35,10 @@ const ROOT = path.join(__dirname, '..');
 const DEV_DB = path.join(ROOT, '.petri-dev-user-data', 'data', 'petri.db');
 process.env.PETRI_DB_PATH = DEV_DB;
 process.env.PETRI_LOCAL_DATA_DIR = path.join(ROOT, '.petri-dev-user-data', 'data');
-process.env.PETRI_BETTER_SQLITE3_ROOT = path.join(ROOT, 'host', 'server', 'node_modules');
+process.env.PETRI_BETTER_SQLITE3_ROOT = path.join(ROOT, 'server', 'node_modules');
 
-const { executeToolCall } = require(ROOT + '/host/server/agent-tools');
-const db = require(ROOT + '/host/server/db');
+const { executeToolCall } = require(ROOT + '/server/agent-tools');
+const db = require(ROOT + '/server/db');
 
 const PROJECT_ID = 'p_mtrawlau_7rly';
 const USER_ID = 'local-user';
@@ -188,7 +188,7 @@ async function main() {
   let closed = false;
   let leftToUser = false;
   try {
-    const host = require(ROOT + '/host/server/helpers/computer-use-host').getComputerUseHost();
+    const host = require(ROOT + '/server/helpers/computer-use-host').getComputerUseHost();
     await host.requestWithRecovery('close', { target: { hwnd: ourHwnd } });
     await delay(1500);
     // 判定：保存提示弹窗（frontmost 是记事本系且出现「不保存」按钮）or 已关闭

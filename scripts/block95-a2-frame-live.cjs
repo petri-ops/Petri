@@ -8,7 +8,7 @@
 const path = require('node:path');
 const http = require('node:http');
 const lib = require(path.join(__dirname, '..', '.agents', 'skills', 'petri-dev-infra', 'dev-verify', 'lib.cjs'));
-const Database = require(path.join(__dirname, '..', 'host/server/node_modules/better-sqlite3'));
+const Database = require(path.join(__dirname, '..', 'server/node_modules/better-sqlite3'));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const EVIDENCE_DIR = path.join(__dirname, '..', 'acceptance', 'block-95');
 const AUTH = { Authorization: 'Bearer desktop-local', 'Content-Type': 'application/json' };

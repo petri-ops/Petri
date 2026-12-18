@@ -4,7 +4,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const views = require('../host/server/helpers/model3d/model3d-views.js');
+const views = require('../server/helpers/model3d/model3d-views.js');
 
 const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
 
@@ -42,8 +42,8 @@ test('BLOCK-322 P2-04 — 越界请求显式拒，不静默夹到边界值', () 
 });
 
 test('BLOCK-322 P2-04 — 上下界只声明一处（schema 不抄数字）', () => {
-  const toolDefs = read('../host/server/packs/model3d/tool-defs.js');
-  const tools = read('../host/server/packs/model3d/model3d-tools.js');
+  const toolDefs = read('../server/packs/model3d/tool-defs.js');
+  const tools = read('../server/packs/model3d/model3d-tools.js');
   assert.match(toolDefs, /minimum: TURNTABLE_MIN_FRAMES, maximum: TURNTABLE_MAX_FRAMES/);
   assert.doesNotMatch(toolDefs, /frames: \{ type: 'integer', minimum: \d/, 'schema 里出现字面边界就是第二处声明');
   assert.match(tools, /normalizeTurntable\(args\.turntable\)/);
@@ -53,7 +53,7 @@ test('BLOCK-322 P2-04 — 上下界只声明一处（schema 不抄数字）', ()
 
 test('BLOCK-322 P2-04 — Blender 侧按实测实名跑两遍并按目录发现取产物', () => {
   const python = read('../resources/model3d/blender_scene.py');
-  const provider = read('../host/server/helpers/blender-provider.js');
+  const provider = read('../server/helpers/blender-provider.js');
   assert.match(python, /def render_turntable\(out_dir, frames, elevation_deg, bounds\)/);
   assert.match(python, /parser\.add_argument\('--turntable', type=int, default=0\)/);
   assert.match(python, /parser\.add_argument\('--spin-elevation', type=float, default=20\.0\)/);
@@ -82,7 +82,7 @@ test('BLOCK-322 P2-04 — Blender 侧按实测实名跑两遍并按目录发现�
 
 test('BLOCK-322 P2-04 — 出片两步解耦：movie 能力缺席不得连坐丢弃已出盘的序列帧', () => {
   const python = read('../resources/model3d/blender_scene.py');
-  const provider = read('../host/server/helpers/blender-provider.js');
+  const provider = read('../server/helpers/blender-provider.js');
 
   // ① 序列帧先记账：mp4 段异常时 stills 必须已经在返回值里（macOS Blender 5.2.3 实测
   //    file_format 拒收 'FFMPEG'，旧实现把整批转盘判失败并丢掉 8 张已出盘的帧）。
@@ -110,12 +110,12 @@ test('BLOCK-322 P2-04 — 出片两步解耦：movie 能力缺席不得连坐丢
 });
 
 test('BLOCK-322 P2-04 — mp4 进成果登记、序列帧只作可核过程产物', () => {
-  const provider = read('../host/server/helpers/blender-provider.js');
+  const provider = read('../server/helpers/blender-provider.js');
   assert.match(provider, /report\.turntable\?\.video \|\| null,/);
   assert.match(provider, /const frameAssets = \(report\.turntable\?\.stills \|\| \[\]\)\.map\(describe\)/);
   assert.match(provider, /frameAssets,/, 'frameAssets 单独回传：帧图不进 outputs，否则 24 张近似帧会淹没成果面');
-  const projection = read('../host/server/helpers/model3d/model3d-artifact-projection.js');
+  const projection = read('../server/helpers/model3d/model3d-artifact-projection.js');
   assert.match(projection, /buildWorkspaceArtifactUrl\(projectId, outputPath\)/, 'mp4 走工作区读面 URL；缺 url 时结果面回落 /api/tools/file 必 404（UI-638 教训）');
-  const routes = read('../host/server/routes/model3d.js');
+  const routes = read('../server/routes/model3d.js');
   assert.match(routes, /turntable: req\.body\?\.turntable \?\? null/);
 });

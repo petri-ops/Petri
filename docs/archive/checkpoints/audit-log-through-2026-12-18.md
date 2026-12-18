@@ -36,3 +36,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-18T08:30:57.359Z -->
 最后更新：2026-12-18（✅ **FEATURE-SLIMMING-S4-2026-12-18 收口（当前状态）**：用户发令「行的 S1-S4逐个整完」→ S4 结构性瘦身三块落地：W1 工具按需加载扩展（domain-availability manifest 驱动 + kernel tool-router TOOL_FAMILIES 19 域 + 注释修正；kernel pin eca0709）+ W2 设置分区合并 13→9（旧深链归一，UI-769 in_progress 零代签）+ W3 入口收敛（左栏快捷组只留新建任务，4 主面外入口走命令面板/深链，UI-770 in_progress 零代签）；工具 124 不删、REST 292 未碰、零新依赖；HK-01 6/6 + test:changed 全绿 + docs:check 274 + gate:kernel-repo PASS + closeout 全绿（报告级既有红如实登记）；证据 acceptance/feature-slimming-s4-2026-12-18/；S0–S4 瘦身计划全收口。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-18T14:02:31.254Z -->
+最后更新：2026-12-18（✅ **FEATURE-SLIMMING-S4-2026-12-18 实机观感验收（UI-769/UI-770 verified）**：用户发令「可以的 冲」→ 偏好预审闭环（标准原话=用户偏好 canonical 2026-11-20：文字少/布局和谐/默认收敛不占空间/列宽克制）实机离屏 CDP 9223 flow ui-769-770 **18/18 断言 PASS**（UI-769 11/11：core 7/高级折叠默认收起/展开 2 项/4 旧深链归一/无重复标题/overflow=0；UI-770 7/7：左栏快捷组仅新建任务/命令面板覆盖 4 入口 + 9 设置项/4 路由可达）；优化项 1 轮=重复「联网与代理」标题去掉（DesktopSettingsPanel 649→627，code-size 基线重打下调）→ 复验 pass；UI-769/UI-770 翻 verified（UI 分诊债 8→6/总债 23→21）；证据 acceptance/ui-769-770-2026-12-18/ + flow .agents/skills/petri-dev-infra/dev-verify/flows/ui-769-770.cjs。G0 永久 maintained · G1 进行中（六序按令推进）。）

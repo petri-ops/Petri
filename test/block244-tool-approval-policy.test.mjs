@@ -38,9 +38,9 @@ process.env.PETRI_LOCAL_DATA_DIR = dataDir;
   });
 }
 
-const approvalStore = require(resolve(root, 'host/server/helpers/approval-request-store.js'));
-const toolPolicy = require(resolve(root, 'host/server/helpers/approval/tool-approval-policy.js'));
-const policy = require(resolve(root, 'host/server/agent-tools/agent-tool-policy.js'));
+const approvalStore = require(resolve(root, 'server/helpers/approval-request-store.js'));
+const toolPolicy = require(resolve(root, 'server/helpers/approval/tool-approval-policy.js'));
+const policy = require(resolve(root, 'server/agent-tools/agent-tool-policy.js'));
 
 const EXEC_CONTRACT = { category: 'workspace', sideEffect: 'execution', riskTier: 'R2' };
 const READ_CONTRACT = { category: 'retrieval', sideEffect: 'none', riskTier: 'R1' };
@@ -153,7 +153,7 @@ test('BLOCK-244 循环防护阈值可用 env 覆盖', () => {  resetPolicy();
 });
 
 test('BLOCK-244 同参重复归属：有审批通道时交给 loop_guard，无审批通道保持硬停', () => {
-  const { createAgentToolCallController } = require(resolve(root, 'host/server', 'agent-tools', 'agent-loop-control.js'));
+  const { createAgentToolCallController } = require(resolve(root, 'server', 'agent-tools', 'agent-loop-control.js'));
   const rawCall = (id) => ({ id, type: 'function', function: { name: 'workspace_exec', arguments: '{"command":"echo hi"}' } });
 
   const unattended = createAgentToolCallController();
@@ -170,7 +170,7 @@ test('BLOCK-244 同参重复归属：有审批通道时交给 loop_guard，无�
 });
 
 test('BLOCK-244 归属交接：审批通道在位时同参重复交给 loop_guard，无人值守仍硬停', () => {
-  const { createAgentToolCallController } = require(resolve(root, 'host/server', 'agent-tools', 'agent-loop-control.js'));
+  const { createAgentToolCallController } = require(resolve(root, 'server', 'agent-tools', 'agent-loop-control.js'));
   const rawCall = (index, prefix) => ({
     id: `${prefix}_${index}`,
     type: 'function',
@@ -213,7 +213,7 @@ test('BLOCK-244 意图/侧边任务：审批信封携 intent 与 source=side-tas
     },
     handler: async () => ({ ok: true }),
   };
-  const { createAgentToolInterceptor } = require(resolve(root, 'host/server/agent-tools/agent-tool-interceptor.js'));
+  const { createAgentToolInterceptor } = require(resolve(root, 'server/agent-tools/agent-tool-interceptor.js'));
   const intercept = createAgentToolInterceptor({
     getToolEntry: () => entry,
     preflightWorkspaceTool: async () => ({ ok: true }),
@@ -233,7 +233,7 @@ test('BLOCK-244 意图/侧边任务：审批信封携 intent 与 source=side-tas
   assert.equal(denied.approvalVariant, 'warning');
   // 实机抓真：审批载荷必须经 tool_result 事件顶层 approval 透出（intent/source
   // 曾漏在 APPROVAL_FIELDS 白名单外，前端意图块恒空）。
-  const { buildToolResultEvent } = require(resolve(root, 'host/server', 'agent-tools', 'tool-events.js'));
+  const { buildToolResultEvent } = require(resolve(root, 'server', 'agent-tools', 'tool-events.js'));
   const evt = buildToolResultEvent(
     { contractVersion: '1', traceId: 't_b244', callId: 'c_b244', tool: 'workspace_exec', status: 'denied', data: denied },
     ARGS,

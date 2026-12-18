@@ -31,8 +31,8 @@ test('S8 trust-policy / tool-approval-policy adapter：注入 dataPaths，旧路
     assert.equal(trust.levelForProject('unknown'), 'trusted');
     assert.equal(trust.applyTrustCeiling('full', 'untrusted'), 'read');
     assert.equal(trust.applyTrustCeiling('read', 'untrusted'), 'read');
-    const oldTrust = require(path.join(ROOT, 'host/server/helpers/approval/trust-policy.js'));
-    assert.ok(read('host/server/helpers/approval/trust-policy.js').includes('createTrustPolicy'));
+    const oldTrust = require(path.join(ROOT, 'server/helpers/approval/trust-policy.js'));
+    assert.ok(read('server/helpers/approval/trust-policy.js').includes('createTrustPolicy'));
     assert.equal(typeof oldTrust.readStore, 'function');
     assert.equal(typeof oldTrust.applyTrustCeiling, 'function');
 
@@ -48,10 +48,10 @@ test('S8 trust-policy / tool-approval-policy adapter：注入 dataPaths，旧路
     assert.equal(tap.modeFor('workspace_exec'), 'ask');
     assert.equal(tap.modeFor('generate.image'), 'deny');
     assert.equal(tap.modeFor('unknown_tool'), 'allow');
-    const oldTap = require(path.join(ROOT, 'host/server/helpers/approval/tool-approval-policy.js'));
+    const oldTap = require(path.join(ROOT, 'server/helpers/approval/tool-approval-policy.js'));
     assert.equal(typeof oldTap.readStore, 'function');
     assert.equal(typeof oldTap.modeFor, 'function');
-    assert.ok(read('host/server/helpers/approval/tool-approval-policy.js').includes('createToolApprovalPolicy'));
+    assert.ok(read('server/helpers/approval/tool-approval-policy.js').includes('createToolApprovalPolicy'));
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
@@ -99,8 +99,8 @@ test('S8 permissions / guest-permissions adapter：注入 dbMod + 游客权限�
   assert.ok(!permText.includes("require('../../db')"));
   assert.ok(!permText.includes("require('./guest-permissions')"));
   assert.ok(permText.includes('tools_only'));
-  assert.ok(read('host/server/helpers/approval/permissions.js').includes('createPermissions'));
-  assert.ok(read('host/server/helpers/approval/guest-permissions.js').includes('createGuestPermissions'));
+  assert.ok(read('server/helpers/approval/permissions.js').includes('createPermissions'));
+  assert.ok(read('server/helpers/approval/guest-permissions.js').includes('createGuestPermissions'));
 });
 
 test('S8 incident-log adapter：注入 db/normalize/logError/env，失败计数与 DEBUG 留痕保持', () => {
@@ -134,10 +134,10 @@ test('S8 incident-log adapter：注入 db/normalize/logError/env，失败计数�
   assert.equal(logged, 1);
   log._resetIncidentStats();
   assert.equal(log.incidentWriteStats().failures, 0);
-  const old = require(path.join(ROOT, 'host/server/helpers/observability/incident-log.js'));
+  const old = require(path.join(ROOT, 'server/helpers/observability/incident-log.js'));
   assert.equal(typeof old.recordIncident, 'function');
   assert.equal(typeof old._setIncidentDb, 'function');
-  assert.ok(read('host/server/helpers/observability/incident-log.js').includes('createIncidentLog'));
+  assert.ok(read('server/helpers/observability/incident-log.js').includes('createIncidentLog'));
 });
 
 test('S8 preflight adapter：注入 script-host-languages + lifecycle，旧 binder 常量/行为一致', () => {
@@ -167,8 +167,8 @@ test('S8 preflight adapter：注入 script-host-languages + lifecycle，旧 bind
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
-  const old = require(path.join(ROOT, 'host/server/helpers/tools-executor/preflight.js'));
+  const old = require(path.join(ROOT, 'server/helpers/tools-executor/preflight.js'));
   assert.equal(typeof old.evaluateRuntimePreflight, 'function');
   assert.equal(typeof old.ZOMBIE_TIMEOUT_MS, 'number');
-  assert.ok(read('host/server/helpers/tools-executor/preflight.js').includes('createPreflight'));
+  assert.ok(read('server/helpers/tools-executor/preflight.js').includes('createPreflight'));
 });

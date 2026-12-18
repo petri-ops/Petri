@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const vision = fs.readFileSync(path.join(ROOT, 'host/server/agent-tools/vision-tools.js'), 'utf8');
+const vision = fs.readFileSync(path.join(ROOT, 'server/agent-tools/vision-tools.js'), 'utf8');
 
 test('HK-01-1：vision 超时错误给瞬态可重试 + 缩小图片/拆局部指引', () => {
   const block = vision.slice(vision.indexOf("error: 'vision_failed'"), vision.indexOf("error: 'vision_failed'") + 600);

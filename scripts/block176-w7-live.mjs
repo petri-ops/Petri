@@ -37,8 +37,8 @@ record('A.skills-check-dual-format', /PASS/.test(skillsCheckOut) && /9 SKILL\.md
   skillsCheckOut.trim().split('\n').filter((l) => l.includes('产品 Skill 校验')).join(' ').slice(0, 200) || skillsCheckOut.slice(-200));
 
 // B[CP-21]：preflight 真实探测（注册表=真实仓）
-const { SkillRegistry } = require(path.join(ROOT, 'host/server/compat/skill-registry.js'));
-const { preflightAll } = require(path.join(ROOT, 'host/server/compat/skill-preflight.js'));
+const { SkillRegistry } = require(path.join(ROOT, 'server/compat/skill-registry.js'));
+const { preflightAll } = require(path.join(ROOT, 'server/compat/skill-preflight.js'));
 const registry = new SkillRegistry();
 const all = registry.discover();
 const mdCount = all.filter((s) => s._format === 'skill-md').length;
@@ -54,8 +54,8 @@ record('B.preflight-tri-state', ['available', 'installable', 'missing_deps', 'bl
 
 // B2：审批链对齐（源码面：preflight 指引走既有 run_cmd 审批链；guard-ack 记录面在册）
 {
-  const st = fs.readFileSync(path.join(ROOT, 'host/server/agent-tools/skill-tools.js'), 'utf8');
-  const guardAckExists = fs.existsSync(path.join(ROOT, 'host/server/helpers/approval/guard-ack-store.js'));
+  const st = fs.readFileSync(path.join(ROOT, 'server/agent-tools/skill-tools.js'), 'utf8');
+  const guardAckExists = fs.existsSync(path.join(ROOT, 'server/helpers/approval/guard-ack-store.js'));
   record('B.install-governance-aligned', /审批确认/.test(st) && /未批准不执行/.test(st) && guardAckExists,
     'preflight 安装指引指向既有命令审批链（guard-ack/审批记录在册），未建第二确认通道；安装动作经用户授权会话按配方执行（defuddle/knap 已全局就位见 C 段）');
 }
@@ -88,7 +88,7 @@ record('B.preflight-tri-state', ['available', 'installable', 'missing_deps', 'bl
 
   // 复核：重新探测（PATH 已含本地 bin；用 preflightSkill=真实 which/where 面，
   // 不用 checkSkillDeps 纯函数缺省 hasBin=()=>true 的假阳性通道）
-  const { probeBinSync, preflightSkill } = require(path.join(ROOT, 'host/server/compat/skill-preflight.js'));
+  const { probeBinSync, preflightSkill } = require(path.join(ROOT, 'server/compat/skill-preflight.js'));
   const afterBin = probeBinSync('defuddle');
   const skillDefuddle = registry.get('defuddle');
   const after = preflightSkill(skillDefuddle);

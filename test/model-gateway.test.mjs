@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { ModelGateway, isRetryableProviderError } = require('../host/packages/kernel-adapters/providers/model-gateway.js');
-const { parseJsonText, responseText } = require('../host/server/helpers/model/model-tasks.js');
+const { parseJsonText, responseText } = require('../server/helpers/model/model-tasks.js');
 
 function createGateway(overrides = {}) {
   const calls = [];

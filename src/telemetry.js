@@ -37,7 +37,7 @@ function _resolveResource(...parts) {
  */
 function isTelemetryEnabled() {
   try {
-    const { getAiSettings } = require(_resolveResource('host', 'server', 'helpers', 'ai-settings.js'));
+    const { getAiSettings } = require(_resolveResource('server', 'helpers', 'ai-settings.js'));
     const s = getAiSettings();
     return !!(s && s.telemetry_enabled === true);
   } catch {

@@ -4,7 +4,7 @@
  *
  * 与 dev 级演练（scripts/runtime-hotswap-drill.mjs，stub 后端）的区别：
  *   - 壳是 electron-builder 产出的 Petri.app（Resources/host 为出厂运行时）；
- *   - 槽内容从打包产物 Resources 复制而来（host/{server,packages} + libs
+ *   - 槽内容从打包产物 Resources 复制而来（server + host/packages + libs
  *     + frontend/dist），依赖走 storeRoot/deps/<depsDigest>/node_modules 共享链接；
  *   - 后端是真实 petri-server（express + better-sqlite3），健康/活动/快照/排水全走真实路由；
  *   - 通过打包窗口的 preload IPC（window.petri.hotswap.*）经 CDP 驱动，覆盖壳→IPC→控制器→桥全链。
@@ -91,7 +91,7 @@ function buildManifest(sourceDir, { version, protocolSchemaSha256, depsDigest, c
     ipcContractVersion: 1,
     depsDigest,
     entrypoints: {
-      server: 'host/server/server.js',
+      server: 'server/server.js',
       frontendDist: 'frontend/dist',
       packagesDir: 'host/packages',
     },
@@ -104,7 +104,7 @@ function buildManifest(sourceDir, { version, protocolSchemaSha256, depsDigest, c
 
 function prepareSlotSource(resources, { version, serverVersion, badServer = false }) {
   const sourceDir = fs.mkdtempSync(path.join(os.tmpdir(), `petri-packaged-slot-${version}-`));
-  copyTree(path.join(resources, 'host', 'server'), path.join(sourceDir, 'host', 'server'), {
+  copyTree(path.join(resources, 'server'), path.join(sourceDir, 'server'), {
     skip: ['node_modules', 'runtime.manifest.json', '.verified.json'],
   });
   copyTree(path.join(resources, 'libs'), path.join(sourceDir, 'libs'));
@@ -113,13 +113,13 @@ function prepareSlotSource(resources, { version, serverVersion, badServer = fals
   // 打包态 petri-server 经 ../../src/main/env-coordinator 取端口（server.js/server-main.js/config.js），
   // 槽内必须镜像打包 Resources/src，否则槽内后端启动即 MODULE_NOT_FOUND。
   copyTree(path.join(resources, 'src'), path.join(sourceDir, 'src'));
-  const pkgFile = path.join(sourceDir, 'host', 'server', 'package.json');
+  const pkgFile = path.join(sourceDir, 'server', 'package.json');
   const pkg = JSON.parse(fs.readFileSync(pkgFile, 'utf8'));
   pkg.version = serverVersion;
   fs.writeFileSync(pkgFile, `${JSON.stringify(pkg, null, 2)}\n`, 'utf8');
   if (badServer) {
     fs.writeFileSync(
-      path.join(sourceDir, 'host', 'server', 'server.js'),
+      path.join(sourceDir, 'server', 'server.js'),
       'process.stderr.write("intentional bad runtime (packaged drill)\\n");\nprocess.exit(77);\n',
       'utf8',
     );
@@ -134,7 +134,7 @@ function installSlot({ storeRoot, resources, version, serverVersion, badServer, 
   if (!staged.ok) throw new Error(`stageSlot ${version} failed: ${JSON.stringify(staged.errors)}`);
   const verified = slots.markVerified(storeRoot, version, staged.digest);
   if (!verified.ok) throw new Error(`markVerified ${version} failed: ${JSON.stringify(verified.errors)}`);
-  const linkPath = path.join(staged.slotDir, 'host', 'server', 'node_modules');
+  const linkPath = path.join(staged.slotDir, 'server', 'node_modules');
   if (!fs.existsSync(linkPath)) {
     fs.symlinkSync(path.join('..', '..', '..', '..', 'deps', depsDigest, 'node_modules'), linkPath, 'dir');
   }
@@ -326,10 +326,10 @@ async function main() {
   const resources = path.join(contents, 'Resources');
   for (const required of [
     executable,
-    path.join(resources, 'host', 'server', 'server.js'),
-    path.join(resources, 'host', 'server', 'runtime-probe.js'),
+    path.join(resources, 'server', 'server.js'),
+    path.join(resources, 'server', 'runtime-probe.js'),
     path.join(resources, 'host', 'packages', 'kernel-sdk-ts', 'protocol.js'),
-    path.join(resources, 'host', 'server', 'node_modules'),
+    path.join(resources, 'server', 'node_modules'),
     path.join(resources, 'frontend', 'dist', 'index.html'),
   ]) {
     if (!fs.existsSync(required)) throw new Error(`packaged_app_incomplete: missing ${required}`);
@@ -347,7 +347,7 @@ async function main() {
   fs.mkdirSync(storeRoot, { recursive: true });
 
   const protocolSchemaSha256 = sha256File(path.join(resources, 'host', 'packages', 'kernel-sdk-ts', 'protocol.js'));
-  const depsDigest = sha256(`petri-deps:${shellVersion}:${fs.readFileSync(path.join(resources, 'host', 'server', 'package.json'), 'utf8')}`);
+  const depsDigest = sha256(`petri-deps:${shellVersion}:${fs.readFileSync(path.join(resources, 'server', 'package.json'), 'utf8')}`);
   const commit = process.env.PETRI_DRILL_COMMIT || '0000000';
 
   // 共享依赖：deps/<depsDigest>/node_modules（演练用逐项链接指向打包依赖树 +
@@ -355,7 +355,7 @@ async function main() {
   const depsTarget = path.join(storeRoot, 'deps', depsDigest, 'node_modules');
   fs.mkdirSync(depsTarget, { recursive: true });
   // 镜像打包态两级解析：core 嵌套树优先，缺失项回落 Resources/node_modules（生产依赖 + electron shim）
-  for (const sourceTree of [path.join(resources, 'host', 'server', 'node_modules'), path.join(resources, 'node_modules')]) {
+  for (const sourceTree of [path.join(resources, 'server', 'node_modules'), path.join(resources, 'node_modules')]) {
     if (!fs.existsSync(sourceTree)) continue;
     for (const entry of fs.readdirSync(sourceTree)) {
       if (entry.startsWith('.') || entry === '.DS_Store') continue;

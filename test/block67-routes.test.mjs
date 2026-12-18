@@ -23,7 +23,7 @@ process.env.PETRI_LOCAL_REQUEST_TOKEN = 'desktop-local';
 
 const require = createRequire(import.meta.url);
 {
-  const Database = require(resolve(__dirname, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
+  const Database = require(resolve(__dirname, '..', 'server', 'node_modules', 'better-sqlite3'));
   const boot = new Database(process.env.PETRI_DB_PATH);
   const migDir = resolve(__dirname, '..', 'src', 'migrations');
   for (const f of require('node:fs').readdirSync(migDir).filter((f) => f.endsWith('.sql')).sort()) {
@@ -32,8 +32,8 @@ const require = createRequire(import.meta.url);
   boot.close();
 }
 
-const db = require('../host/server/db');
-const gateway = require('../host/server/helpers/workspace-gateway');
+const db = require('../server/db');
+const gateway = require('../server/helpers/workspace-gateway');
 const express = require('express');
 
 let server;
@@ -53,7 +53,7 @@ const fakeSshBackend = {
 const origResolve = gateway.resolveWorkspaceBackend;
 
 before(async () => {
-  const files = require('../host/server/routes/files');
+  const files = require('../server/routes/files');
   // 注入 fake ssh 后端：只对 ssh 项目生效，local 保持真实现。
   gateway.resolveWorkspaceBackend = (project) => {
     if (project?.workspace_kind === 'ssh') {

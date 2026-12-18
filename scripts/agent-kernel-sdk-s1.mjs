@@ -135,13 +135,13 @@ gate('runtime_golden', runtimeResult.status === 'completed' && runtimeResult.out
 
 // 7. 宿主消费 + packaged 路径
 const hostAnchors = [
-  ['host/server/db.js', 'packages/kernel/loop/loop-contract.js'],
-  ['host/server/routes/harness/loop.js', 'packages/kernel/loop/loop-contract.js'],
+  ['server/db.js', 'packages/kernel/loop/loop-contract.js'],
+  ['server/routes/harness/loop.js', 'packages/kernel/loop/loop-contract.js'],
   ['host/packages/kernel-adapters/loop/post-turn.js', 'kernel/loop/loop-contract.js'],
   ['host/packages/kernel-adapters/loop/run-persistence.js', 'kernel/loop/loop-checkpoint.js'],
-  ['host/server/helpers/loop-orchestrator/provider-turn.js', 'packages/kernel/loop/loop-stall-resume.js'],
+  ['server/helpers/loop-orchestrator/provider-turn.js', 'packages/kernel/loop/loop-stall-resume.js'],
   ['host/packages/kernel-adapters/loop/harness-integration.js', 'kernel/harness/harness-state.js'],
-  ['host/server/agent-tools/agent-tool-policy.js', 'packages/kernel/harness/approval-tiers.js'],
+  ['server/agent-tools/agent-tool-policy.js', 'packages/kernel/harness/approval-tiers.js'],
 ];
 const hostMissing = hostAnchors.filter(([rel, token]) => !read(rel).includes(token));
 const builder = read('electron-builder.yml');

@@ -10,7 +10,7 @@ const path = { join };
 const require_ = createRequire(import.meta.url);
 const __dirname = dirname(fileURLToPath(import.meta.url));
 // desktop-app/test → 仓库根/petri-server
-const R_SERVER = resolve(__dirname, '..', 'host', 'server');
+const R_SERVER = resolve(__dirname, '..', 'server');
 
 // 自举临时 DB：mcp/registry.js 模块加载期会 prepare projects 表；纯 checkout 的 CI
 // 无 dataDir 迁移，须在动态 import 前建库并跑全量迁移（真修，不 skip）。
@@ -31,7 +31,7 @@ const R_SERVER = resolve(__dirname, '..', 'host', 'server');
 }
 
 const pluginLoader = await import(pathToFileURL(R_SERVER + '/plugin-loader.js').href);
-const registryModule = await import(pathToFileURL(resolve(__dirname, '..', 'host', 'server', 'mcp', 'registry.js')).href);
+const registryModule = await import(pathToFileURL(resolve(__dirname, '..', 'server', 'mcp', 'registry.js')).href);
 const { listTools, callTool } = registryModule;
 const registryTest = registryModule.default?._test || registryModule._test;
 

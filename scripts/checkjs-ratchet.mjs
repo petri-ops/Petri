@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE = path.join(ROOT, 'test', 'checkjs-baseline.json');
-const TARGETS = ['host/server/db.js', 'host/server/agent-task-store.js'];
+const TARGETS = ['server/db.js', 'server/agent-task-store.js'];
 
 const args = process.argv.slice(2);
 const baseline = JSON.parse(fs.readFileSync(BASELINE, 'utf8'));

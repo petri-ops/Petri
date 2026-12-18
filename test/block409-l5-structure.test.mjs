@@ -54,10 +54,10 @@ test('L5-1 附带修复：terminal snapshot command 不再丢子路径（mirror 
 
 // ---- L5-2 / L-39：双表跨一致性锚（单一 schema 生成两视图=补腿；锚先落） ----
 test('L5-2 跨表锚：CONTRACTS ⊆ TOOL_METADATA（源码键扫描——registry 有 DB 侧效应不可整模块导入）', async () => {
-  const { TOOL_METADATA } = await import('../host/server/agent-tools/tool-metadata.js');
+  const { TOOL_METADATA } = await import('../server/agent-tools/tool-metadata.js');
   // 源码键扫描（registry.js 装载有 DB 侧效应，整模块导入在测试环境不可行——
   // 与 k4 源码扫描同族口径；CONTRACTS 键 = '"name": "xxx"' 形态）
-  const registrySrc = read('host/server/agent-tools/registry.js');
+  const registrySrc = read('server/agent-tools/registry.js');
   // 注意 [a-z0-9_]+：model3d 系含数字——[a-z_]+ 会在 '3' 断开（历史提取口径 bug 实测锚定）
   // W3-06（2026-12-07）：键名兼容带引号形态——generate.* 四工具的键是
   // `'generate.image':`（规范名含点），裸标识符正则看不见它们 = 假 orphan。
@@ -86,7 +86,7 @@ test('L5-2 文档定性统一：backlog 2c 行加第五轮复核注记（职责�
 test('L5-6 engines：三份 package.json node>=24 对齐（机械锚）', () => {
   const rootPkg = JSON.parse(read('package.json'));
   const fePkg = JSON.parse(read('frontend/package.json'));
-  const corePkg = JSON.parse(read('host/server/package.json'));
+  const corePkg = JSON.parse(read('server/package.json'));
   for (const [name, pkg] of [['root', rootPkg], ['frontend', fePkg], ['host', corePkg]]) {
     assert.equal(pkg.engines?.node, '>=24', `${name} engines.node 缺失或不一致`);
   }

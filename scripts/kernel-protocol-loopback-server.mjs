@@ -24,7 +24,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
 const { atomicWriteJson } = require(path.join(ROOT, 'host/packages/std/atomic-file.js'));
 const { createOpenAICompatibleProvider } = require(path.join(ROOT, 'host/packages/kernel-cli/adapters/openai-compatible.js'));
-const { listProtocolToolDescriptors } = require(path.join(ROOT, 'host/server/domain/kernel-protocol-tools.js'));
+const { listProtocolToolDescriptors } = require(path.join(ROOT, 'server/domain/kernel-protocol-tools.js'));
 const { createObservability, traceIdForTask } = require(path.join(ROOT, 'host/packages/std/observability.js'));
 import { TASK_ORCHESTRATION_FEATURE, normalizeProtocolOrchestration } from './kernel-protocol-orchestration.mjs';
 import { createHaVolumeStore, HA_FEATURE } from './kernel-protocol-ha.mjs';

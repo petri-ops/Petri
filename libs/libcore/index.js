@@ -1,5 +1,5 @@
 /**
- * host/server/libcore/index.js — barrel 导出 + 注入口（SHARED-BACKEND-REMOVE 后）
+ * server/libcore/index.js — barrel 导出 + 注入口（SHARED-BACKEND-REMOVE 后）
  *
  * 导出面收敛为宿主唯一消费面：`configure`（注入 getConfig/aiUsage/projectHarnessWorkflowJob）
  * + `initSharedBackend`（R/Python 执行器 + 本地存储注册）。其余模块一律按 zone 路径直引：
@@ -24,7 +24,7 @@ function configure(provider) {
   }
   // A-003: inject projectHarnessWorkflowJob into agent-workflow (breaks libcore → petri-server reverse require)
   if (provider.projectHarnessWorkflowJob) {
-    const agentWorkflow = require('../../host/server/domain/agent-workflow');
+    const agentWorkflow = require('../../server/domain/agent-workflow');
     if (agentWorkflow && typeof agentWorkflow.configure === 'function') {
       agentWorkflow.configure({ projectHarnessWorkflowJob: provider.projectHarnessWorkflowJob });
     }

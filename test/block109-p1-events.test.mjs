@@ -37,7 +37,7 @@ const require = createRequire(import.meta.url);
   });
 }
 
-const agentTaskStore = require(path.join(root, 'host', 'server', 'agent-task-store.js'));
+const agentTaskStore = require(path.join(root, 'server', 'agent-task-store.js'));
 
 const deltaContent = (text) => ({ choices: [{ delta: { content: text } }] });
 const deltaReasoning = (text) => ({ choices: [{ delta: { reasoning_content: text } }] });
@@ -159,7 +159,7 @@ test('P1.2 — listInFlightPrimaryTasks：只列 running 主任务、子任务�
 });
 
 test('P1.4 — legacy SSE 双轨退役 + 组装单链断言（源码契约，plan §4）', () => {
-  const chatSrc = fs.readFileSync(path.join(root, 'host', 'server', 'routes', 'ai-agent', 'chat.js'), 'utf8');
+  const chatSrc = fs.readFileSync(path.join(root, 'server', 'routes', 'ai-agent', 'chat.js'), 'utf8');
   // legacy 直连 SSE handler 物理删除
   assert.ok(!chatSrc.includes('text/event-stream'), 'chat.js 不再产生 SSE 流（legacy handler 已删）');
   assert.ok(chatSrc.includes('legacy_sse_retired'), 'legacy 请求返回 410 诚实拒绝');
@@ -185,7 +185,7 @@ test('P1.4 — legacy SSE 双轨退役 + 组装单链断言（源码契约，pla
 });
 
 test('P1 E1 — agent-runner 生命周期事件与终态合并接线（源码契约）', () => {
-  const src = fs.readFileSync(path.join(root, 'host', 'server', 'agent-runner.js'), 'utf8');
+  const src = fs.readFileSync(path.join(root, 'server', 'agent-runner.js'), 'utf8');
   assert.ok(src.includes("event: 'run_started'"), 'run_started 生命周期事件在位（E1）');
   assert.ok(src.includes("event: 'run_terminal'"), 'run_terminal 生命周期事件在位（E1）');
   assert.ok(/_emit\(\{\s*event: 'run_terminal'[^}]*status: terminal\.status/.test(src.replace(/\n/g, ' ')),

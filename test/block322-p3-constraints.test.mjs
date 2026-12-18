@@ -4,7 +4,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const scene3d = require('../host/server/helpers/scene3d.js');
+const scene3d = require('../server/helpers/scene3d.js');
 
 const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
 
@@ -166,9 +166,9 @@ test('BLOCK-322 P3-02a — 非法约束逐条 fail-closed', () => {
 });
 
 test('BLOCK-322 P3-02a — 求值只在 resolveSceneSpec，构建侧自动吃到，Blender 不二次求解', () => {
-  const tools = read('../host/server/packs/model3d/model3d-tools.js');
-  const runner = read('../host/server/helpers/model3d/model3d-recipe-runner.js');
-  const routes = read('../host/server/routes/model3d.js');
+  const tools = read('../server/packs/model3d/model3d-tools.js');
+  const runner = read('../server/helpers/model3d/model3d-recipe-runner.js');
+  const routes = read('../server/routes/model3d.js');
   const python = read('../resources/model3d/blender_scene.py');
   assert.match(tools, /const resolved = scene3d\.resolveSceneSpec\(checked\.scene\);\n {2}if \(!resolved\.ok\) return resolved;/,
     'inspect 也得处理求值失败，否则过约束场景会抛 undefined');
@@ -179,7 +179,7 @@ test('BLOCK-322 P3-02a — 求值只在 resolveSceneSpec，构建侧自动吃到
 });
 
 test('BLOCK-322 P3-02a — 约束白名单跨语言逐值一致，预览端不自行求解', () => {
-  const backend = read('../host/server/helpers/scene3d.js');
+  const backend = read('../server/helpers/scene3d.js');
   const frontend = read('../frontend/src/lib/scene3d.ts');
   const grabSet = (source, name) => {
     const match = source.match(new RegExp(`${name}[^=\\n]*=\\s*new Set\\(\\[([^\\]]*)\\]`));

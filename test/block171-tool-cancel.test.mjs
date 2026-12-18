@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
   const pth = require('node:path');
   const urlx = require('node:url');
   const hereDir = pth.dirname(urlx.fileURLToPath(import.meta.url));
-  const Database = require(pth.resolve(hereDir, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
+  const Database = require(pth.resolve(hereDir, '..', 'server', 'node_modules', 'better-sqlite3'));
   const tempDbDir = fssync.mkdtempSync(path.join(os.tmpdir(), 'petri-b171-db-'));
   const boot = new Database(pth.join(tempDbDir, 'petri.db'));
   const migrationsDir = pth.resolve(hereDir, '..', 'src', 'migrations');
@@ -31,9 +31,9 @@ const {
   createToolCancellation,
   getToolCancellation,
   releaseToolCancellation,
-} = require('../host/server/helpers/tools/tool-cancel-registry.js');
-const { getToolContract } = require('../host/server/agent-tools/registry.js');
-const { createWorkspaceTools } = require('../host/server/agent-tools/workspace-tools.js');
+} = require('../server/helpers/tools/tool-cancel-registry.js');
+const { getToolContract } = require('../server/agent-tools/registry.js');
+const { createWorkspaceTools } = require('../server/agent-tools/workspace-tools.js');
 
 test('注册表：register→cancel 精确命中单 callId，未命中 callId 零误伤', () => {
   const reg = createToolCancellation('task_b171_a');
@@ -73,7 +73,7 @@ test('searchText：aborted signal 在文件检查点抛 AbortError（协作取�
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'petri-b171-ws-'));
   try {
     await fs.writeFile(path.join(root, 'a.txt'), 'hello petri\nsecond line\n', 'utf8');
-    const db = require('../host/server/db.js').getDatabase();
+    const db = require('../server/db.js').getDatabase();
     db.prepare(
       "INSERT INTO projects (id, name, status, created_at, updated_at, workspace_path) VALUES ('p_b171', 'B171 取消夹具', 'active', ?, ?, ?)"
     ).run(new Date().toISOString(), new Date().toISOString(), root);
@@ -96,7 +96,7 @@ test('searchText：未取消时行为不变（回归零破坏）', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'petri-b171-ws2-'));
   try {
     await fs.writeFile(path.join(root, 'a.txt'), 'hello petri\n', 'utf8');
-    const db = require('../host/server/db.js').getDatabase();
+    const db = require('../server/db.js').getDatabase();
     db.prepare(
       "INSERT INTO projects (id, name, status, created_at, updated_at, workspace_path) VALUES ('p_b171b', 'B171 回归夹具', 'active', ?, ?, ?)"
     ).run(new Date().toISOString(), new Date().toISOString(), root);

@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 {
-  const Database = require_(path.join(ROOT, 'host', 'server', 'node_modules', 'better-sqlite3'));
+  const Database = require_(path.join(ROOT, 'server', 'node_modules', 'better-sqlite3'));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'item83-path-db-'));
   const boot = new Database(path.join(dir, 'petri.db'));
   const migrations = path.join(ROOT, 'src', 'migrations');
@@ -26,7 +26,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
   process.on('exit', () => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} });
 }
 
-const { verifyGeneratedDescriptor } = require_(path.join(ROOT, 'host', 'server', 'packs', 'media', 'generate-tools.js'));
+const { verifyGeneratedDescriptor } = require_(path.join(ROOT, 'server', 'packs', 'media', 'generate-tools.js'));
 
 test('HK-01 描述符 url ↔ 实际文件路径强一致，默认路径一律红', () => {
   const outDir = '/data/generated/generate-image';
@@ -46,7 +46,7 @@ test('HK-01 描述符 url ↔ 实际文件路径强一致，默认路径一律�
 });
 
 test('HK-01 generate.html 落 generated/generate-html 且 UTF-8 回读一致', async () => {
-  const { createGenerateHandler } = require_(path.join(ROOT, 'host', 'server', 'packs', 'media', 'generate-tools.js'));
+  const { createGenerateHandler } = require_(path.join(ROOT, 'server', 'packs', 'media', 'generate-tools.js'));
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'item83-html-'));
   const content = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>海浪拍打礁石</title></head><body>像素风插画</body></html>';
   try {
@@ -62,8 +62,8 @@ test('HK-01 generate.html 落 generated/generate-html 且 UTF-8 回读一致', a
 });
 
 test('HK-01 HTML 读面声明 charset=utf-8', () => {
-  const route = read('host/server/routes/generated-file.js');
+  const route = read('server/routes/generated-file.js');
   assert.match(route, /charset=utf-8/);
-  const files = read('host/server/routes/files.js');
+  const files = read('server/routes/files.js');
   assert.match(files, /charset=utf-8/);
 });

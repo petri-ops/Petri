@@ -23,7 +23,7 @@ const {
   classifyToolJobFailure,
   isRetryEnabled,
   getRetryMax,
-} = require('../host/server/helpers/task/tool-retry-policy.js');
+} = require('../server/helpers/task/tool-retry-policy.js');
 
 test('failure classification table: only external SIGKILL (non-cancel) is transient', () => {
   // 瞬态：外部 SIGKILL（系统 OOM / 资源挤占）
@@ -110,7 +110,7 @@ test('tools-executor failure path consults the retry policy before markJobFailed
     path.join(ROOT, 'host/packages/kernel-adapters/tools/job-run-finalizer.js'),
     'utf8',
   );
-  assert.ok(fs.readFileSync(path.join(ROOT, 'host/server/helpers/tools-executor/job-run-finalizer.js'), 'utf8').includes("require('../task/tool-retry-policy')"), 'host binder must wire the policy module');
+  assert.ok(fs.readFileSync(path.join(ROOT, 'server/helpers/tools-executor/job-run-finalizer.js'), 'utf8').includes("require('../task/tool-retry-policy')"), 'host binder must wire the policy module');
   assert.ok(src.includes('classifyToolJobFailure('), 'failure path must consult classifyToolJobFailure');
   assert.ok(src.includes('isRetryEnabled()'), 'retry gate must check isRetryEnabled()');
   assert.ok(src.includes('getRetryMax()'), 'retry budget must read getRetryMax()');

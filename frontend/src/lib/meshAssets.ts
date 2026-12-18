@@ -1,4 +1,4 @@
-// 外部 mesh 资产入链的前端契约镜像 —— 值与 host/server/helpers/mesh-assets.js 同源，
+// 外部 mesh 资产入链的前端契约镜像 —— 值与 server/helpers/mesh-assets.js 同源，
 // 逐值对账由 test/block322-mesh-format-single-source.test.mjs 机械守护（改一侧必红）。
 // 这里只是渲染层可用的常量：写侧真值与拒绝语义始终在服务端。
 export const MESH_INPUT_FORMATS = Object.freeze(['glb', 'gltf', 'stl', 'obj'] as const);
@@ -31,7 +31,7 @@ export function meshTooLargeMessage(): string {
   return `外部 mesh 超过 ${MAX_MESH_MB}MB 入链上限；请先简化模型或拆分资产。`;
 }
 
-// BLOCK-322 P4-04 — CAD 源文件镜像：值与 host/server/helpers/cad-exchange.js 同源；
+// BLOCK-322 P4-04 — CAD 源文件镜像：值与 server/helpers/cad-exchange.js 同源；
 // 前端只做格式识别与上传前拦截，真实转换/拒绝语义在服务端。
 const CAD_INPUT_FORMATS = Object.freeze(['step', 'stp', 'iges', 'igs'] as const);
 

@@ -15,7 +15,7 @@ test('runtime-kit-repo.pin.json 与 host/packages/runtime-kit 包级符号链接
   assert.equal(pin.schemaVersion, 1);
   assert.equal(pin.kind, 'runtime-kit-repo-pin');
   assert.equal(pin.packagesDir, 'host/packages');
-  assert.equal(pin.packages['@petri/runtime-kit'], '0.1.1');
+  assert.equal(pin.packages['@petri/runtime-kit'], '0.1.2');
   const link = path.join(ROOT, pin.packagesDir, 'runtime-kit');
   assert.equal(fs.lstatSync(link).isSymbolicLink(), true);
   assert.equal(fs.realpathSync(link), fs.realpathSync(path.join(ROOT, pin.repo, 'packages', 'runtime-kit')));

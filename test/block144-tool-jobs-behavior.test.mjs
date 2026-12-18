@@ -54,7 +54,7 @@ process.env.PETRI_DB_PATH = path.join(
 );
 const { runMigrations } = require('../src/migration-runner');
 await runMigrations(process.env.PETRI_DB_PATH, path.join(ROOT, 'src', 'migrations'));
-const dbMod = require('../host/server/db.js');
+const dbMod = require('../server/db.js');
 const db = dbMod.getAsyncDatabase();
 
 const tempDir = path.dirname(process.env.PETRI_DB_PATH);
@@ -62,7 +62,7 @@ const jobsDir = path.join(tempDir, 'tool-jobs');
 const scriptsDir = path.join(tempDir, 'tool-scripts');
 
 // 执行器注册表整体钉 node 自身（block141 同形）：binPath 存在 → preflight 过。
-const executorsMod = require('../host/server/compat/executors');
+const executorsMod = require('../server/compat/executors');
 executorsMod.getExecutor = (lang) => ({
   name: lang,
   binPath: process.execPath,
@@ -143,7 +143,7 @@ const notifyStub = {
   custom() {},
 };
 
-const { createToolsExecutor } = require('../host/server/helpers/tools-executor.js');
+const { createToolsExecutor } = require('../server/helpers/tools-executor.js');
 const executor = createToolsExecutor({
   db,
   dbMod,

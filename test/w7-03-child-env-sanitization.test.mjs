@@ -19,11 +19,11 @@ const EXECUTORS = [
   'host/packages/host-executors/lib/py-executor.js',
   'host/packages/host-executors/lib/r-executor.js',
   'host/packages/host-executors/lib/py-pool.js',
-  'host/server/domain/r-libs-resolver.js',
+  'server/domain/r-libs-resolver.js',
   'src/ipc/terminal.js',
   'src/ipc/ssh-host.js',
-  'host/server/mcp/ide-tools/terminal.js',
-  'host/server/federation-terminal.js',
+  'server/mcp/ide-tools/terminal.js',
+  'server/federation-terminal.js',
 ];
 
 test('W7-03 R/Python 执行器：env 经 childEnv 剥离，不再裸继承 process.env', () => {

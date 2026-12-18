@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { composeConversationMarkdown, MAX_EXPORT_MESSAGES, formatTs } from '../host/server/helpers/ui/conversation-export.js';
+import { composeConversationMarkdown, MAX_EXPORT_MESSAGES, formatTs } from '../server/helpers/ui/conversation-export.js';
 
 /**
  * UI-444 — 会话导出 Markdown 组合器契约。

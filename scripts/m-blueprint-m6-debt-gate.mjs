@@ -27,10 +27,10 @@ export function collectM6Views(root = ROOT) {
   const channelsSrc = readText('src/ipc/channels.js', root);
   const channelCount = (channelsSrc.match(/:\s*'[^']+'/g) || []).length;
   const catchBaseline = readJson('test/silent-catch-baseline.json', root);
-  const byDomain = { host: 0, src: 0, frontend: 0, scripts: 0, test: 0, other: 0 };
+  const byDomain = { host: 0, server: 0, src: 0, frontend: 0, scripts: 0, test: 0, other: 0 };
   const domainCounts = new Map(Object.entries(byDomain));
   for (const [file, n] of Object.entries(catchBaseline.files || {})) {
-    const key = file.startsWith('host/') ? 'host' : file.startsWith('src/') ? 'src'
+    const key = file.startsWith('server/') ? 'server' : file.startsWith('host/') ? 'host' : file.startsWith('src/') ? 'src'
       : file.startsWith('frontend/') ? 'frontend' : file.startsWith('scripts/') ? 'scripts'
         : file.startsWith('test/') ? 'test' : 'other';
     domainCounts.set(key, domainCounts.get(key) + (Number(n) || 0));
@@ -44,7 +44,7 @@ export function collectM6Views(root = ROOT) {
     'frontend/src/components/copilot/SimpleChat.tsx',
     'host/packages/kernel-adapters/tools/tools-executor.js',
     'frontend/src/pages/project-workspace.tsx',
-    'host/server/helpers/scene3d.js',
+    'server/helpers/scene3d.js',
   ];
   const bigFiles = bigFileCandidates.map((rel) => ({ path: rel, lines: fs.existsSync(path.join(root, rel)) ? lines(rel, root) : 0, rewritten: false }));
 

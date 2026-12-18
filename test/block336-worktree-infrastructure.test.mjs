@@ -37,8 +37,8 @@ const require = createRequire(import.meta.url);
   });
 }
 
-const contract = require(path.join(root, 'host', 'server', 'helpers', 'git', 'worktree-contract.js'));
-const tools = require(path.join(root, 'host', 'server', 'agent-tools', 'worktree-tools.js'));
+const contract = require(path.join(root, 'server', 'helpers', 'git', 'worktree-contract.js'));
+const tools = require(path.join(root, 'server', 'agent-tools', 'worktree-tools.js'));
 
 const GIT_IDENTITY = ['-c', 'user.email=block336@example.test', '-c', 'user.name=block336'];
 

@@ -23,7 +23,7 @@ const {
   MAX_ANNOTATIONS,
   MAX_ANNOTATIONS_HARD_CAP,
   MAX_COMMENT_CHARS,
-} = require('../host/server/packs/result/result-annotation-tools.js');
+} = require('../server/packs/result/result-annotation-tools.js');
 
 function row(overrides = {}) {
   return {
@@ -132,7 +132,7 @@ test('BLOCK-254 A-2 — 锚点/坐标渲染：页优先、百分比四元', () =
 
 test('BLOCK-254 A-2 — 真实 store 读取：scope 隔离（同 artifact 不同 project 互不可见）', async () => {
   const Database = require('better-sqlite3');
-  const { createResultAnnotationStore } = require('../host/server/domain/result-annotation-store.js');
+  const { createResultAnnotationStore } = require('../server/domain/result-annotation-store.js');
   const db = new Database(':memory:');
   const store = createResultAnnotationStore(db);
 
@@ -190,7 +190,7 @@ test('BLOCK-254 A-2 — 注册面：schema / 只读元数据 / 只读执行契�
   const repoRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
   await runMigrations(process.env.PETRI_DB_PATH, path.join(repoRoot, 'src', 'migrations'));
 
-  const registry = require('../host/server/agent-tools/registry.js');
+  const registry = require('../server/agent-tools/registry.js');
   const entry = registry.getToolEntry('result_annotations_list');
   assert.ok(entry, '工具必须已注册到 registry');
   assert.equal(entry.definition.function.name, 'result_annotations_list');
@@ -200,7 +200,7 @@ test('BLOCK-254 A-2 — 注册面：schema / 只读元数据 / 只读执行契�
   assert.equal(contract.sideEffect, 'none');
   assert.equal(contract.riskTier, 'R1');
 
-  const { getToolMetadata } = require('../host/server/agent-tools/tool-metadata.js');
+  const { getToolMetadata } = require('../server/agent-tools/tool-metadata.js');
   const metadata = getToolMetadata('result_annotations_list');
   assert.ok(metadata, '必须在 TOOL_METADATA 里登记');
   assert.equal(metadata.readOnly, true);

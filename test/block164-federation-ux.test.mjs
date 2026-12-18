@@ -27,8 +27,8 @@ process.env.PETRI_DB_PATH = path.join(tmpdir(), `petri-b164-${Date.now()}.db`);
 // 全量 schema 先行（db.getDatabase 需要 projects 等表；agent-concurrency.test.mjs 同款先例）
 const { runMigrations } = require('../src/migration-runner');
 await runMigrations(process.env.PETRI_DB_PATH, path.join(ROOT, 'src', 'migrations'));
-const TOOLS_PATH = path.join(ROOT, 'host/server/agent-tools/federation-tools.js');
-const ADMIN_PATH = path.join(ROOT, 'host/server/routes/federation-admin.js');
+const TOOLS_PATH = path.join(ROOT, 'server/agent-tools/federation-tools.js');
+const ADMIN_PATH = path.join(ROOT, 'server/routes/federation-admin.js');
 
 const { tool_federation_list_peers, tool_delegate_to_petri_node } = require(TOOLS_PATH);
 
@@ -135,9 +135,9 @@ test('BLOCK-164 ④ delegate 文案指向 federation_list_peers（缺参/未知 
 // ── BLOCK-164 W2 — 委托历史聚合契约 ─────────────────────────────────────
 
 test('BLOCK-164 ⑤ 委托历史聚合：call/result 对 → 状态/对方/回复/归属；无结果=running', async () => {
-  const store = require('../host/server/agent-task-store');
+  const store = require('../server/agent-task-store');
   const { collectDelegations } = require(ADMIN_PATH);
-  const { getDatabase } = require('../host/server/db');
+  const { getDatabase } = require('../server/db');
   const db = getDatabase();
 
   store.insertAgentTask({ taskId: 'task-del-a', userId: 'local-user', params: { conversationId: 'conv-a', projectId: 'proj-a' } });

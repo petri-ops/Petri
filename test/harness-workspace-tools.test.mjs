@@ -16,7 +16,7 @@ const require = createRequire(import.meta.url);
   const pth = require('node:path');
   const urlx = require('node:url');
   const hereDir = pth.dirname(urlx.fileURLToPath(import.meta.url));
-  const Database = require(pth.resolve(hereDir, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
+  const Database = require(pth.resolve(hereDir, '..', 'server', 'node_modules', 'better-sqlite3'));
   const tempDbDir = fsx.mkdtempSync(pth.join(osx.tmpdir(), 'petri-sweep-db-'));
   const boot = new Database(pth.join(tempDbDir, 'petri.db'));
   const migrationsDir = pth.resolve(hereDir, '..', 'src', 'migrations');
@@ -27,9 +27,9 @@ const require = createRequire(import.meta.url);
   process.env.PETRI_DB_PATH = pth.join(tempDbDir, 'petri.db');
   process.on('exit', () => { try { fsx.rmSync(tempDbDir, { recursive: true, force: true }); } catch {} });
 }
-const { createWorkspaceTools } = require('../host/server/agent-tools/workspace-tools.js');
-const { getProviderToolDefs: getToolDefs } = require('../host/server/agent-tools/registry.js');
-const { dispatchTool } = require('../host/server/agent-tools/index.js');
+const { createWorkspaceTools } = require('../server/agent-tools/workspace-tools.js');
+const { getProviderToolDefs: getToolDefs } = require('../server/agent-tools/registry.js');
+const { dispatchTool } = require('../server/agent-tools/index.js');
 
 // Windows (without Developer Mode) and some CI images cannot create symlinks,
 // which breaks the escape-prevention fixture. Probe once and skip the symlink

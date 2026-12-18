@@ -5,7 +5,7 @@
 | 层 | 路径 | 职责 | 约束 |
 | --- | --- | --- | --- |
 | 共享包层 packages | `host/packages/`（目录，内含 19 个包级符号链接：kernel 6 包 → `../../../petri-kernel/packages/<pkg>`，host 7 包 → `../../../petri-host-sdk/packages/<pkg>`，runtime-kit 1 → `../../../petri-runtime-kit/packages/runtime-kit`，pack-sdk 1 → `petri-pack-kit`，skill-sdk 1 → `petri-skill-kit`，copilot-ui 1 → `petri-copilot-ui`，electron-backend/security 2 → `petri-shell-kit`） | 可被桌面主进程、后端、前端/脚本共同消费的纯模块与契约；源码真源在 7 个同级独立仓（kernel / host-sdk / runtime-kit / pack-kit / skill-kit / copilot-ui / shell-kit），各有 `*-repo.pin.json` + gate，Petri 仅挂载消费 | 不依赖 `petri-server` / Electron / Express；`kernel` 严格零宿主依赖；`kernel-adapters` 只经显式依赖注入触达宿主 |
-| 后端域层 petri-server | `host/server/`（含 `domain/` 114、`governance/` 33、`compat/` 14 后端子域；共享内核与共享包已归位项目根 `libs/`） | HTTP 路由、MCP registry、Agent runner、工具执行器、存储、插件与任务编排；旧路径保留薄 shim/binder 兼容层 | 通过 `packages/`、`libs/` 与 `host/server` 子域消费共享能力，不反向依赖 Electron/前端；边界由门禁守护 |
+| 后端域层 petri-server | `server/`（含 `domain/` 114、`governance/` 33、`compat/` 14 后端子域；共享内核与共享包已归位项目根 `libs/`） | HTTP 路由、MCP registry、Agent runner、工具执行器、存储、插件与任务编排；旧路径保留薄 shim/binder 兼容层 | 通过 `packages/`、`libs/` 与 `server` 子域消费共享能力，不反向依赖 Electron/前端；边界由门禁守护 |
 | 共享内核子域 libcore | `libs/libcore/`（22 JS 真共享内核 + `index.js` barrel；原 `shared-backend/core` 归位） | 后端、主进程与脚本共用的真共享内核（数据路径 / 存储 / 运行时探测等） | 不依赖 `petri-server`；允许 `PETRI_*` 注入 / electron 降级（**宿主耦合是允许的**，与 packages 层的宿主无关纪律不同，见下节） |
 | Petri 自有共享包 | `libs/`（`libs/shared-pack-assets/`、`libs/shared-telemetry/`；原 `host/shared-packages` 迁入） | `shared-pack-assets`（pack 资产路径安全 + MIME 单源）、`shared-telemetry`（本地漏斗事件白名单单源）两个双边共享包（`shared-copilot` 已于 MAIN-REPO-EXTRACT E5 抽离至 `../petri-copilot-ui` → `host/packages/copilot-ui`） | 留 Petri 项目根 `libs/`；与外部独立仓 `host/packages` 区分，不随内核/Host 包迁出 |
 
@@ -29,11 +29,11 @@
 
 ## shared-backend 层已彻底移除；Petri 自有共享库归位 `libs/`（LIBS-SHARED-LAYER-2026-12-18）
 
-2026-12-18 终态：shared-backend 层与 `host/shared-backend`/`libs/packages` 软链已删除；Petri 自有共享库统一归位项目根 `libs/`，`host/server` 只留后端子域：
+2026-12-18 终态：shared-backend 层与 `host/shared-backend`/`libs/packages` 软链已删除；Petri 自有共享库统一归位项目根 `libs/`，`server` 只留后端子域：
 
 - `libs/libcore/`：22 JS 真共享内核 + barrel `index.js`（`configure` + `initSharedBackend`）；主进程 `src` 与后端共同消费；
 - `libs/shared-pack-assets/`、`libs/shared-telemetry/`：原 `host/shared-packages` 的两个宿主共享包；
-- `host/server/domain/`（114 文件）、`host/server/governance/`（33 文件）、`host/server/compat/`（14 文件）保留为后端子域；
+- `server/domain/`（114 文件）、`server/governance/`（33 文件）、`server/compat/`（14 文件）保留为后端子域；
 - 2 个确认零引用治理 JS 已删（`g0-capability-supply-chain.js`、`g0-security-permission.js`），对应 JSON 治理数据保留（g0-baseline 仍消费）；
 - `host/packages/` 实体仍在原位（外部独立仓 SDK 挂载点），无 `libs/packages` 软链；
 - 历史：shared-backend 曾短暂抽到本地独立仓 `../petri-shared-backend`，同日按 owner 裁决回迁随行；当前不再被引用/维护，无 pin/gate，是否删除等 owner 单独发令；
@@ -42,7 +42,7 @@
 判定依据：
 
 - **与 `packages/` 不是一类**：`packages/` 19 包全是 `@petri/*` 命名空间的宿主无关 SDK（kernel@0.3.0、host-protocol@1.0.0…），可被第二宿主复用，受 kit-boundary 门禁约束。原 shared-backend 是 `petri-shared-backend@1.0.0 private`、**仅 Petri 本宿主**消费，允许宿主耦合（`PETRI_*` 注入 / `require('electron')` 降级 / `host/petri-server/R` 路径）。并入 `packages/` 会让"宿主无关"的层纪律失效。
-- **为何归位 `libs/`**：`libcore` 与两个 shared-* 包被主进程和后端双边消费，项目根 `libs/` 作为 Petri 自有共享库根；`domain/governance/compat` 是后端领域/治理/适配子域，留 `host/server`。`host/` 仍是"本机运行侧"容器，与 `frontend/`（渲染侧）、`src/`（壳装配侧）并列。
+- **为何归位 `libs/`**：`libcore` 与两个 shared-* 包被主进程和后端双边消费，项目根 `libs/` 作为 Petri 自有共享库根；`domain/governance/compat` 是后端领域/治理/适配子域，留 `server`。`host/` 仍是"本机运行侧"容器，与 `frontend/`（渲染侧）、`src/`（壳装配侧）并列。
 
 ## 兼容层与门禁
 

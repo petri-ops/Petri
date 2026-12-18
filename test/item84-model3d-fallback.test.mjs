@@ -18,7 +18,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 // generate-tools 经 registry 触发 DB 初始化——自举临时库（同既有 agent 测试口径）。
 {
-  const Database = require_(path.join(ROOT, 'host', 'server', 'node_modules', 'better-sqlite3'));
+  const Database = require_(path.join(ROOT, 'server', 'node_modules', 'better-sqlite3'));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'item84-db-'));
   const boot = new Database(path.join(dir, 'petri.db'));
   const migrations = path.join(ROOT, 'src', 'migrations');
@@ -30,9 +30,9 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
   process.on('exit', () => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} });
 }
 
-const generateTools = read('host/server/packs/media/generate-tools.js');
+const generateTools = read('server/packs/media/generate-tools.js');
 const plugin = read('resources/built-in-packs/petri-pack-create/plugins/generate-model3d/index.js');
-const defs = read('host/server/packs/media/tool-defs.js');
+const defs = read('server/packs/media/tool-defs.js');
 
 test('HK-01 凭据误诊：错误串与工具描述不再引导独立 Hyper3D key', () => {
   assert.match(plugin, /未开通\/不可用/);
@@ -48,7 +48,7 @@ test('HK-01 凭据误诊：错误串与工具描述不再引导独立 Hyper3D ke
 });
 
 test('HK-01 referenceArtifactId 裸 sha 解析为 data URL，解析失败 fail-closed 不退化文生', async () => {
-  const { resolveReferenceImage } = require_(path.join(ROOT, 'host/server/packs/media/generate-tools.js'));
+  const { resolveReferenceImage } = require_(path.join(ROOT, 'server/packs/media/generate-tools.js'));
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'item84-ref-'));
   const imageDir = path.join(dataDir, 'generated', 'generate-image');
   fs.mkdirSync(imageDir, { recursive: true });
@@ -70,7 +70,7 @@ test('HK-01 referenceArtifactId 裸 sha 解析为 data URL，解析失败 fail-c
 });
 
 test('HK-01 三选一降级问题带三个明确选项', () => {
-  const { buildModel3DFallbackQuestion } = require_(path.join(ROOT, 'host/server/helpers/model3d/model3d-fallback.js'));
+  const { buildModel3DFallbackQuestion } = require_(path.join(ROOT, 'server/helpers/model3d/model3d-fallback.js'));
   const question = buildModel3DFallbackQuestion();
   assert.deepEqual(question.options.map((o) => o.id), [
     'model3d-fallback-continue',
@@ -81,7 +81,7 @@ test('HK-01 三选一降级问题带三个明确选项', () => {
 });
 
 test('HK-01 本地近似产物如实标注（provider/synthetic/title/missingInfo）', () => {
-  const { buildRecipe } = require_(path.join(ROOT, 'host/server/helpers/model3d/model3d-recipes.js'));
+  const { buildRecipe } = require_(path.join(ROOT, 'server/helpers/model3d/model3d-recipes.js'));
   const built = buildRecipe('box-enclosure', {}, { annotation: true });
   assert.equal(built.ok, true);
   assert.equal(built.scene.metadata.provider, 'local');

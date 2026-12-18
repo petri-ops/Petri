@@ -38,7 +38,7 @@ function makeManifest(entries, overrides = {}) {
     minShellVersion: '0.0.7',
     ipcContractVersion: 1,
     depsDigest: 'b'.repeat(64),
-    entrypoints: { server: 'host/server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
+    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
     channel: 'stable',
     commit: 'abcdef1',
     builtAt: '2026-12-16T00:00:00.000Z',
@@ -49,7 +49,7 @@ function makeManifest(entries, overrides = {}) {
 
 function baseFiles(version = '0.0.8') {
   return {
-    'host/server/server.js': `// server ${version}\n`,
+    'server/server.js': `// server ${version}\n`,
     'frontend/dist/index.html': '<html>ok</html>',
     'host/packages/kernel/package.json': '{"name":"@petri/kernel"}\n',
   };
@@ -80,7 +80,7 @@ test('路径布局与 semver 比较', () => {
 });
 
 test('路径安全判据：拒绝绝对路径/穿越/反斜杠/盘符', () => {
-  assert.equal(slots.isSafeRelativePath('host/server/server.js'), true);
+  assert.equal(slots.isSafeRelativePath('server/server.js'), true);
   assert.equal(slots.isSafeRelativePath('../etc/passwd'), false);
   assert.equal(slots.isSafeRelativePath('/abs/path'), false);
   assert.equal(slots.isSafeRelativePath('a/../b'), false);
@@ -109,8 +109,8 @@ test('validateManifest：合法清单通过，字段/路径异常逐项拒绝', 
     [{ files: [] }, 'files_empty'],
     [{ files: [{ path: '../x.js', sha256: 'a'.repeat(64), size: 1 }] }, 'file_path_unsafe'],
     [{ files: [{ path: 'runtime.manifest.json', sha256: 'a'.repeat(64), size: 1 }] }, 'file_path_reserved'],
-    [{ files: [...entries, { path: 'HOST/server/server.js', sha256: 'a'.repeat(64), size: 1 }] }, 'file_path_duplicate'],
-    [{ files: [{ path: 'host/server/other.js', sha256: 'a'.repeat(64), size: 1 }] }, 'entrypoint_not_listed'],
+    [{ files: [...entries, { path: 'server/server.js', sha256: 'a'.repeat(64), size: 1 }] }, 'file_path_duplicate'],
+    [{ files: [{ path: 'server/other.js', sha256: 'a'.repeat(64), size: 1 }] }, 'entrypoint_not_listed'],
   ];
   for (const [patch, code] of cases) {
     const res = slots.validateManifest(makeManifest(entries, patch));
@@ -165,7 +165,7 @@ test('stageSlot：源文件被篡改/缺失/版本不符时拒绝且不残留 st
   const { dir, entries } = makeSource(baseFiles());
   const manifest = makeManifest(entries);
 
-  fs.writeFileSync(path.join(dir, 'host/server/server.js'), '// tampered 123\n');
+  fs.writeFileSync(path.join(dir, 'server/server.js'), '// tampered 123\n');
   const tampered = slots.stageSlot(runtimeRoot, { version: '0.0.8', manifest, sourceDir: dir });
   assert.equal(tampered.ok, false);
   assert.ok(tampered.errors.some((e) => e.startsWith('source_sha_mismatch:')));

@@ -27,7 +27,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const lib = require(path.join(__dirname, '..', '.agents', 'skills', 'petri-dev-infra', 'dev-verify', 'lib.cjs'));
 const { seed } = require('./post-s7-seed-conversations.cjs');
-const Database = require(path.join(__dirname, '..', 'host/server/node_modules/better-sqlite3'));
+const Database = require(path.join(__dirname, '..', 'server/node_modules/better-sqlite3'));
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'acceptance/post-s7-2026-11-10/h8/dom-budget-live.json');
@@ -143,7 +143,7 @@ async function sampleFrames(client, rounds = 3) {
     stack: { backend: ':3001 (isolated db)', vite: ':3000', cdp: ':9223 (offscreen)', isolation: ISO_DB },
     serverSideLimits: {
       conversationsApiLimit: 100,
-      conversationsApiSource: 'host/server/routes/ai-conversations.js:71 (LIMIT 100, no pagination param)',
+      conversationsApiSource: 'server/routes/ai-conversations.js:71 (LIMIT 100, no pagination param)',
       messagesFrontendDefaultLimit: 100,
       messagesFrontendSource: 'frontend/src/components/copilot/copilotConversationsClient.ts:129',
       messagesApiClamp: 500,

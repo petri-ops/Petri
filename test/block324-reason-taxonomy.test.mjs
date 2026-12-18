@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-const registry = require(resolve(root, 'host/server/helpers/decision/reason-codes.js'));
+const registry = require(resolve(root, 'server/helpers/decision/reason-codes.js'));
 
 test('BLOCK-324 注册表：封闭集/类别封闭/词表出口形状', () => {
   assert.ok(Object.isFrozen(registry.REASONS), 'REASONS 冻结（封闭集）');
@@ -65,7 +65,7 @@ test('BLOCK-324 renderReason：占位渲染/缺值保留占位/未注册诚实�
 });
 
 test('BLOCK-324 源码扫描机械锁：policy deny/allow 首参 ⊆ 注册表', () => {
-  const source = fs.readFileSync(resolve(root, 'host/server/agent-tools/agent-tool-policy.js'), 'utf8');
+  const source = fs.readFileSync(resolve(root, 'server/agent-tools/agent-tool-policy.js'), 'utf8');
   const literals = new Set();
   for (const match of source.matchAll(/\b(?:deny|allow)\(\s*'([a-z0-9_]+)'/g)) {
     literals.add(match[1]);
@@ -76,7 +76,7 @@ test('BLOCK-324 源码扫描机械锁：policy deny/allow 首参 ⊆ 注册表',
 });
 
 test('BLOCK-324 源码扫描机械锁：拦截器事件 reasonCode ∈ 注册表', () => {
-  const source = fs.readFileSync(resolve(root, 'host/server/agent-tools/agent-tool-interceptor.js'), 'utf8');
+  const source = fs.readFileSync(resolve(root, 'server/agent-tools/agent-tool-interceptor.js'), 'utf8');
   const literals = new Set();
   for (const match of source.matchAll(/reasonCode:\s*'([a-z0-9_]+)'/g)) {
     literals.add(match[1]);
@@ -110,7 +110,7 @@ function collectProductionReasonCodes(dir, out = new Set()) {
 
 test('POST-S7 H2：生产面每个 reasonCode 字面量都已在词表注册', () => {
   const codes = new Set([
-    ...collectProductionReasonCodes(resolve(root, 'host')),
+    ...collectProductionReasonCodes(resolve(root, 'server')),
     ...collectProductionReasonCodes(resolve(root, 'src')),
   ]);
   assert.ok(codes.size >= 5, `扫描面应覆盖生产字面量（当前 ${codes.size} 个）`);

@@ -13,7 +13,7 @@ const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'b-next04b-'));
 process.env.PETRI_LOCAL_DATA_DIR = tmpDir;
 process.env.PETRI_DB_PATH = path.join(tmpDir, 'petri.db');
 {
-  const Database = require(path.join(ROOT, 'host', 'server', 'node_modules', 'better-sqlite3'));
+  const Database = require(path.join(ROOT, 'server', 'node_modules', 'better-sqlite3'));
   const boot = new Database(process.env.PETRI_DB_PATH);
   const migrationsDir = path.join(ROOT, 'src', 'migrations');
   for (const file of fs.readdirSync(migrationsDir).filter((name) => name.endsWith('.sql')).sort()) {
@@ -22,10 +22,10 @@ process.env.PETRI_DB_PATH = path.join(tmpDir, 'petri.db');
   boot.close();
 }
 
-const { parseVisionReport, runModel3DReview } = require('../host/server/helpers/model3d/model3d-review.js');
-const { validateSketchImage, buildSketchPrompt, sketchToTaskSpec } = require('../host/server/helpers/model3d/model3d-sketch.js');
-const registerModel3DRoutes = require('../host/server/routes/model3d.js');
-const db = require('../host/server/db.js');
+const { parseVisionReport, runModel3DReview } = require('../server/helpers/model3d/model3d-review.js');
+const { validateSketchImage, buildSketchPrompt, sketchToTaskSpec } = require('../server/helpers/model3d/model3d-sketch.js');
+const registerModel3DRoutes = require('../server/routes/model3d.js');
+const db = require('../server/db.js');
 
 function captureRoutes() {
   const routes = new Map();

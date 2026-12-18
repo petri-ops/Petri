@@ -8,10 +8,10 @@
     ".": {
       "entry": [
         "src/preload.js",
-        "host/**/*.js",
-        "host/server/mcp/registry/run-plugin-script.js",
-        "host/server/agent-tools/learning.js",
-        "host/server/agent-tools/plugin-loader.js",
+        "server/**/*.js",
+        "server/mcp/registry/run-plugin-script.js",
+        "server/agent-tools/learning.js",
+        "server/agent-tools/plugin-loader.js",
         "scripts/**/*.{js,mjs,cjs}",
         "test/**/*.{mjs,cjs,js}",
         "build/**/*.js",

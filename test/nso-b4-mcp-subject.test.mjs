@@ -18,8 +18,8 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('B4 外部 MCP 调用不经 agent 拦截器（MCP registry 独立入口）', () => {
-  const registrySrc = fs.readFileSync(path.join(ROOT, 'host', 'server', 'mcp', 'registry.js'), 'utf8');
-  const interceptorSrc = fs.readFileSync(path.join(ROOT, 'host', 'server', 'agent-tools', 'agent-tool-interceptor.js'), 'utf8');
+  const registrySrc = fs.readFileSync(path.join(ROOT, 'server', 'mcp', 'registry.js'), 'utf8');
+  const interceptorSrc = fs.readFileSync(path.join(ROOT, 'server', 'agent-tools', 'agent-tool-interceptor.js'), 'utf8');
   // registry callTool 不 require 拦截器（两轴分离的结构保证）
   assert.ok(!/require\(['"][^']*agent-tool-interceptor['"]\)/.test(registrySrc),
     'MCP registry 不得引入 agent 拦截器——外部 MCP 主体走 MCP trust 轴');
@@ -30,9 +30,9 @@ test('B4 外部 MCP 调用不经 agent 拦截器（MCP registry 独立入口）'
 });
 
 test('B4 capability token 只存在于 agent 拦截器（capabilityEvidence 签发点唯一）', () => {
-  const interceptorSrc = fs.readFileSync(path.join(ROOT, 'host', 'server', 'agent-tools', 'agent-tool-interceptor.js'), 'utf8');
+  const interceptorSrc = fs.readFileSync(path.join(ROOT, 'server', 'agent-tools', 'agent-tool-interceptor.js'), 'utf8');
   assert.match(interceptorSrc, /capabilityEvidence/, 'agent 拦截器是 capabilityEvidence 唯一签发点');
-  const mcpDir = path.join(ROOT, 'host', 'server', 'mcp');
+  const mcpDir = path.join(ROOT, 'server', 'mcp');
   const offenders = [];
   // BLOCK-377（S2）——扫描覆盖 mcp/ 子目录（registry/run-plugin-script 等此前在扫描盲区）
   const walk = (dir) => {
@@ -50,6 +50,6 @@ test('B4 capability token 只存在于 agent 拦截器（capabilityEvidence 签�
 });
 
 test('B4 MCP trust 语义作为外部主体治理轴（既有实现锚点在案）', () => {
-  const policySrc = fs.readFileSync(path.join(ROOT, 'host', 'server', 'agent-tools', 'agent-tool-policy.js'), 'utf8');
+  const policySrc = fs.readFileSync(path.join(ROOT, 'server', 'agent-tools', 'agent-tool-policy.js'), 'utf8');
   assert.ok(policySrc.includes('mcpServerId') || policySrc.includes('mcp'), 'policy 需携带 MCP trust 语义');
 });

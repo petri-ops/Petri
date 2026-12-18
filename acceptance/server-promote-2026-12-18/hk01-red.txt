@@ -1,0 +1,307 @@
+✖ server/ 为实体顶层目录，host/server 不存在，host/ 收敛为 SDK 容器 (1.222417ms)
+✖ 后端关键入口与子域随迁 server/ 且在场 (0.124125ms)
+✖ 打包 extraResources 以 ./server → server，旧 ./host/server 目标清零 (0.586834ms)
+✖ 活动代码/脚本无 host/server 字面量残留（src/libs/frontend/scripts/build/server） (199.64875ms)
+✖ server 内部相对路径层级正确：libs/host-packages 引用不越界 (0.616834ms)
+✖ HK-01 自身之外：libs 反指 server 子域用新层级 server/domain 等 (3.986958ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 326.792625
+
+✖ failing tests:
+
+test at test/server-promote.test.mjs:33:1
+✖ server/ 为实体顶层目录，host/server 不存在，host/ 收敛为 SDK 容器 (1.222417ms)
+  AssertionError [ERR_ASSERTION]: server/ 顶层目录必须在场
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/server-promote.test.mjs:34:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/server-promote.test.mjs:41:1
+✖ 后端关键入口与子域随迁 server/ 且在场 (0.124125ms)
+  AssertionError [ERR_ASSERTION]: server/server.js 必须在场
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/server-promote.test.mjs:47:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/server-promote.test.mjs:50:1
+✖ 打包 extraResources 以 ./server → server，旧 ./host/server 目标清零 (0.586834ms)
+  AssertionError [ERR_ASSERTION]: 打包需含 from ./server → to server
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/server-promote.test.mjs:52:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '# Petri Local — Electron Builder 配置\n\nappId: com.petri.local\nproductName: Petri\ncopyright: Copyright © 2026 Petri\n\ndirectories:\n  output: dist\n  buildResources: resources\n\n# v0.0.5 起产物名带架构后缀（arm64 / x64），避免无后缀包与 arm64 配对时含义不清。\n# mac dmg 与 win nsis 同款命名：Petri-<version>-<arch>.<ext>。\nartifactName: \'${productName}-${version}-${arch}.${ext}\'\n\n# M2-11 (H4)：签名后 notarize + staple（需 CI 注入 APPLE_ID/APP_PASSWORD/NOTARIZE_TEAM_ID）\n# 顶层 afterSign 仅作为冗余保险；mac: 段下也声明了一次（electron-builder 双读）\nafterSign: build/afterSign.js\nafterPack: build/afterPack.js\n\n# 打包进 Electron app bundle 的文件\nfiles:\n  - src/**/*\n  - package.json\n  - "!**/.DS_Store"\n  # W6-12（2026-12-08 用户裁决「裁」）：whisper GPU 变体裁剪——\n  # 代码从不加载 GPU 路径（Windows 语音识别恒走 CPU），CUDA 108MB + Vulkan 34MB\n  # 纯占安装目录。CPU 变体（node-whisper-win32-x64）与 whisper.node 保留。\n  - "!node_modules/@fugood/node-whisper-win32-x64-cuda/**"\n  - "!node_modules/@fugood/node-whisper-win32-x64-vulkan/**"\n\n# W6-06（repair-roadmap-2026-12-07）asarUnpack 显式声明：此前靠 electron-builder\n# 默认收集（.node 自动解包），无显式面=审计/评审不可读。afterPack.js 的\n# `unpack: \'**/*.node\'` + ABI 选源 copy 是权威路径（此处声明为安全网——两者取并集\n# 不冲突；删此声明不改变行为，加此声明防上游默认收集策略变化时静默回归）。\nasarUnpack:\n  - "**/*.node"\n  - "node_modules/better-sqlite3/**"\n\n# macOS 特定\nmac:\n  category: public.app-category.education\n  icon: icons/icon.icns\n  hardenedRuntime: true\n  gatekeeperAssess: false\n  target:\n    - dmg\n  # M2-11 (H4)：mac 签名 + notarization\n  # 有证书时：CI 注入 CSC_LINK/CSC_KEY_PASSWORD → identity 自动匹配\n  # 无证书时：identity: null，用户需右键打开（v1 过渡）\n  identity: ${CSC_NAME:-null}\n  # 使用 build/afterSign.js hook 走 notarytool；关闭 electron-builder 内置 notarize 避免双提交\n  notarize: false\n  entitlements: build/entitlements.mac.plist\n  entitlementsInherit: build/entitlements.mac.plist\n\n# Windows 特定\nwin:\n  icon: icons/icon.ico\n  target:\n    - target: nsis\n      arch:\n        - x64\n\n# NSIS 安装器配置\nnsis:\n  oneClick: false\n  perMachine: false\n  allowToChangeInstallationDirectory: true\n  createDesktopShortcut: true\n  createStartMenuShortcut: true\n  shortcutName: Petri\n\n# 压缩\ncompression: maximum\n\n# 应用内更新源 — GitHub Releases（petri-ops/Petri）\n# 客户端从 releases/latest/download/ 读 latest-mac.yml / latest-win.yml，\n# 下载匹配架构的 DMG/x64 exe 并校验 SHA-512。清单随 release 发布，最后上传。\n# 历史 OSS（petri-uploads）与 ECS（www.biof3.com）静态源均已退役。\npublish:\n  provider: github\n  owner: petri-ops\n  repo: Petri\n\n# 额外资源：petri-server / 前端 build 产物 / 内置插件\n# petri-server 作为子进程 spawn，需要带上各自的 node_modules\n# （BLOCK-30 P1：独立 Python 后端已摘除，Python 工具由 petri-server 经执行器本地执行）\n#\n# 阶段 3（desktop-spa）：前端 build 产物改为 Vite SPA（frontend/dist）\n# Docusaurus build 仍保留（docs/blog iframe 过渡，阶段 2 后移除）\n#\n# R/Python Runtime 已移除 — 改为插件商店按需下载（~200MB 初始包）\n# 打包脚本: scripts/build-runtime-plugins.sh → 上传 OSS → manifest.json 注册\n# 用户首次启动后在插件商店下载 R/Python Runtime 到 ~/Documents/Petri-Local/runtimes/\nextraResources:\n  # 去 submodule 后：core 内嵌在 desktop 仓根 core/ 下\n  # 打包时把 core 的 petri-server 复制到 resources/core/\n  - from: ./host/server\n    to: host/server\n    filter:\n      - "**/*"\n      - "!**/.DS_Store"\n      - "!**/*.log"\n      - "!**/test*"\n      # W6-08（2026-12-07）：host/server/petri.db 是 gitignored 开发数据库，\n      # extraResources 复制时必须排除——出厂包带开发 DB = 开发数据泄漏+用户首启读到旧 schema\n      - "!**/*.db"\n      - "!**/*.db-wal"\n      - "!**/*.db-shm"\n      # UPG-P2-04：source map / lockfile 不参与运行时（与 afterPack pruner 双保险）\n      - "!**/*.map"\n      - "!**/package-lock.json"\n  # Petri 自有共享库根（libcore + shared-pack-assets + shared-telemetry）→ Resources/libs；\n  # 主进程 resolveLibs()/后端路径解析在打包态读 Resources/libs。\n  - from: ./libs\n    to: libs\n    filter:\n      - "**/*"\n      - "!**/.DS_Store"\n      - "!**/*.map"\n      - "!**/package-lock.json"\n  # 迁出后 host/packages 为目录（每包一个符号链接）：kernel 6 包 -> ../petri-kernel/packages，\n  # host 7 包（6 个 1.0 冻结包 + host-executors 0.1.0-preview.0）-> ../petri-host-sdk/packages；打包分别从两仓权威源复制到 Resources/host/packages\n  # （保持 petri-server 的 ../../packages/* 路径）。\n  - from: ../petri-kernel/packages\n    to: host/packages\n    filter:\n      - "**/*"\n      - "!**/.DS_Store"\n      - "!**/*.map"\n      - "!**/package-lock.json"\n  - from: ../petri-host-sdk/packages\n    to: host/packages\n    filter:\n      - "host-*/**"\n      - "!**/.DS_Store"\n      - "!**/*.map"\n      - "!**/package-lock.json"\n  # RUNTIME-KIT-EXTRACT K3：运行时热更新/自进化引擎源码真源在本地独立仓 ../petri-runtime-kit；\n  # 与 kernel/host-sdk 一致：从独立仓 packages 复制 runtime-kit 包到 Resources/host/packages\n  # （主进程 runtime-kit-loader 打包态从 Resources/host/packages/runtime-kit/src 加载，不随活动槽）。\n  - from: ../petri-runtime-kit/packages\n    to: host/packages\n    filter:\n      - "runtime-kit/**"\n      - "!**/.DS_Store"\n      - "!**/*.map"\n  # MAIN-REPO-EXTRACT E1：领域包/插件 SDK 源码真源在本地独立仓 ../petri-pack-kit；\n  # 与三仓一致：从独立仓 packages 复制 pack-sdk 包到 Resources/host/packages。\n  - from: ../petri-pack-kit/packages\n    to: host/packages\n    filter:\n      - "pack-sdk/**"\n      - "!**/.DS_Store"\n      - "!**/*.map"\n  # MAIN-REPO-EXTRACT E2：Electron 壳层通用基建（electron-backend / electron-security）源码真源在 ../petri-shell-kit。\n  - from: ../petri-shell-kit/packages\n    to: host/packages\n    filter:\n      - "electron-*/**"\n      - "!**/.DS_Store"\n      - "!**/*.map"\n  # MAIN-REPO-EXTRACT E3：技能引擎核心（skill-sdk）源码真源在 ../petri-skill-kit。\n  - from: ../petri-skill-kit/packages\n    to: host/packages\n    filter:\n      - "skill-sdk/**"\n      - "!**/.DS_Store"\n      - "!**/*.map"\n  # RUNTIME-HOTSWAP P7 打包真机演练前置修复：host/server/helpers/devtools/code-graph.js\n  # 顶层 require(\'typescript\')（devDependency，不随 electron-builder 生产依赖进包），\n  # 缺包时 ai-legacy / ai-agent 路由注册失败 → /api/health readiness=false → 打包态\n  # 无法通过启动健康门（20s 安全模式对话框阻塞开窗）。补进 core 嵌套 node_modules。\n  - from: ./node_modules/typescript\n    to: host/server/node_modules/typescript\n    filter:\n      - "**/*"\n      - "!**/.DS_Store"\n      - "!**/*.map"\n  # Vite SPA build 产物 — 主窗口加载\n  - from: ./frontend/dist\n    to: frontend/dist\n    filter:\n      - "**/*"\n      - "!**/.DS_Store"\n      - "!**/*.map"\n      - "!**/package-lock.json"\n  # BLOCK-163 W3 P12（DIST-4）— resources/skills 纳入 extraResources：\n  # 修打包态内置技能供给断链（BUILT_IN_SKILLS_DIR 解析 <Resources>/skills）\n  - from: ./resources/skills\n    to: skills\n    filter:\n      - "**/*"\n      - "!**/.DS_Store"\n  # owner 裁决「包应内置」：创作包运行时随主仓分发（provider 无关 generate.* 的内置实现）。\n  - from: ./resources/built-in-packs\n    to: built-in-packs\n    filter:\n      - "**/*"\n      - "!**/.DS_Store"\n  # BLOCK-163 W3 P12（DIST-4）— 原「内置插件」extraResources 退役：目录已在\n  # BLOCK-83 P4 从树中删除（electron-builder.yml 曾保留陈旧引用），此处一并清偿；\n  # 领域插件分发 = 领域包通道（pack:install-from-dialog/install-path）。\n  # fix-r-paths.mjs + shell helper — R Runtime 安装时调用（修正 dylib 路径）\n  - from: ./scripts/fix-r-paths.mjs\n    to: scripts/fix-r-paths.mjs\n  - from: ./scripts/fix-r-paths.sh\n    to: scripts/fix-r-paths.sh\n',
+    expected: /from:\s*\.\/server\s*\n\s*to:\s*server\b/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/server-promote.test.mjs:57:1
+✖ 活动代码/脚本无 host/server 字面量残留（src/libs/frontend/scripts/build/server） (199.64875ms)
+  AssertionError [ERR_ASSERTION]: host/server 残留：src/database/_db-singleton.js, src/ipc/harness-capabilities.js, src/ipc/working-tree-review.js, src/main/brand.js, src/main/env-coordinator.js, src/main.js, src/migration-runner.js, src/plugin/paths.js, src/plugin/runtime.js, libs/libcore/config-helper.js, libs/libcore/db-connection-policy.js, libs/libcore/host-platform.js, libs/libcore/index.js, libs/libcore/init.js, libs/libcore/project-run-layout.js, libs/libcore/schema-versions.js, libs/shared-telemetry/funnel-events.js, frontend/src/components/copilot/accessModeValidator.ts, frontend/src/components/desktop/DesktopSettingsPanel/SettingsSpeechSection.hk01.test.tsx, frontend/src/lib/annotation-client.ts …(+94)
+  + actual - expected
+  
+  + [
+  +   'src/database/_db-singleton.js',
+  +   'src/ipc/harness-capabilities.js',
+  +   'src/ipc/working-tree-review.js',
+  +   'src/main/brand.js',
+  +   'src/main/env-coordinator.js',
+  +   'src/main.js',
+  +   'src/migration-runner.js',
+  +   'src/plugin/paths.js',
+  +   'src/plugin/runtime.js',
+  +   'libs/libcore/config-helper.js',
+  +   'libs/libcore/db-connection-policy.js',
+  +   'libs/libcore/host-platform.js',
+  +   'libs/libcore/index.js',
+  +   'libs/libcore/init.js',
+  +   'libs/libcore/project-run-layout.js',
+  +   'libs/libcore/schema-versions.js',
+  +   'libs/shared-telemetry/funnel-events.js',
+  +   'frontend/src/components/copilot/accessModeValidator.ts',
+  +   'frontend/src/components/desktop/DesktopSettingsPanel/SettingsSpeechSection.hk01.test.tsx',
+  +   'frontend/src/lib/annotation-client.ts',
+  +   'frontend/src/lib/loop-client.ts',
+  +   'frontend/src/lib/meshAssets.ts',
+  +   'scripts/agent-kernel-sdk-g10-smoke.mjs',
+  +   'scripts/agent-kernel-sdk-s0.mjs',
+  +   'scripts/agent-kernel-sdk-s1.mjs',
+  +   'scripts/agent-kernel-sdk-s4.mjs',
+  +   'scripts/agent-kernel-sdk-s6.mjs',
+  +   'scripts/agent-kernel-sdk-s7.mjs',
+  +   'scripts/agent-kernel-sdk-s8.mjs',
+  +   'scripts/agent-kernel-sdk-s9.mjs',
+  +   'scripts/arch-bridge-ratchet.mjs',
+  +   'scripts/block110-calibrate.mjs',
+  +   'scripts/block111-p0-calibrate.mjs',
+  +   'scripts/block115-test-suggest.mjs',
+  +   'scripts/block118-doc-suggest.mjs',
+  +   'scripts/block119-output-judge-run.mjs',
+  +   'scripts/block176-w7-live.mjs',
+  +   'scripts/block199-config-doctor.mjs',
+  +   'scripts/block251-ui555-live.mjs',
+  +   'scripts/block253-q5-rem-live.mjs',
+  +   'scripts/block331-tool-output-measure.mjs',
+  +   'scripts/block335-self-optimize-live.mjs',
+  +   'scripts/block337-governance-live.mjs',
+  +   'scripts/block340-video-live.mjs',
+  +   'scripts/block341-godot-live.mjs',
+  +   'scripts/block350-perf-collect.mjs',
+  +   'scripts/block352-shelf-audit.mjs',
+  +   'scripts/block57-live.cjs',
+  +   'scripts/block63-p4-live.cjs',
+  +   'scripts/block83-p1-plugin-live.cjs',
+  +   'scripts/block95-a2-frame-live.cjs',
+  +   'scripts/check-ui-productization-audit.mjs',
+  +   'scripts/checkjs-ratchet.mjs',
+  +   'scripts/code-size-ledger.mjs',
+  +   'scripts/dev-electron.js',
+  +   'scripts/docs-governance.mjs',
+  +   'scripts/evidence-bundle-verify.mjs',
+  +   'scripts/feature-surface-inventory.mjs',
+  +   'scripts/functional-surface-audit.mjs',
+  +   'scripts/g0-qualification-packaged.mjs',
+  +   'scripts/g0-rs-p3-acceptance.mjs',
+  +   'scripts/g0-rs-p4r-acceptance.mjs',
+  +   'scripts/g0-rs-p4r-corpus.mjs',
+  +   'scripts/g0-rs-p4r-live-observation.mjs',
+  +   'scripts/g0-rs-p4r-source-observation.mjs',
+  +   'scripts/g0-rs-p4r-ui-observation.mjs',
+  +   'scripts/g0-rs-p5-acceptance.mjs',
+  +   'scripts/g0-rs-p6-electron-pressure-prototype.mjs',
+  +   'scripts/g0-rs-p6-product-acceptance.mjs',
+  +   'scripts/g0-rs-p6-product-scenarios.mjs',
+  +   'scripts/g0-rs-p6-real-restart-prototype.mjs',
+  +   'scripts/g0-rs-p6-recovery-electron-prototype.mjs',
+  +   'scripts/g0-rs-p6-ui110-observation.mjs',
+  +   'scripts/g0-rs-p7-acceptance.mjs',
+  +   'scripts/g0-rs-ux1h-acceptance.mjs',
+  +   'scripts/harness-file-index.mjs',
+  +   'scripts/harness-plugin-acceptance.mjs',
+  +   'scripts/helpers-placement-ratchet.mjs',
+  +   'scripts/install-core-deps.mjs',
+  +   'scripts/kernel-packaged-real-check.mjs',
+  +   'scripts/kernel-protocol-loopback-server.mjs',
+  +   'scripts/lib/block114-triage-core.mjs',
+  +   'scripts/lib/block350-hot-paths.mjs',
+  +   'scripts/lib/evals-harness.mjs',
+  +   'scripts/lib/evals-judge.mjs',
+  +   'scripts/lib/harness/judge-core.mjs',
+  +   'scripts/lib/post-h9-k0-criteria.mjs',
+  +   'scripts/lib/post-h9-k0-readings.mjs',
+  +   'scripts/lib/post-h9-k1-mainline.mjs',
+  +   'scripts/lib/post-h9-k4-architecture.mjs',
+  +   'scripts/lib/post-h9-k6-security.mjs',
+  +   'scripts/m-blueprint-m6-debt-gate.mjs',
+  +   'scripts/model-surface-baseline.mjs',
+  +   'scripts/next-work-suggest.mjs',
+  +   'scripts/pkg1-packaged-runtime-smoke.cjs',
+  +   'scripts/plugin-contract-lint.js',
+  +   'scripts/post-s7-big-file-ratchet.mjs',
+  +   'scripts/post-s7-dependency-parity-gate.mjs',
+  +   'scripts/post-s7-dom-budget-live.cjs',
+  +   'scripts/post-s7-hygiene-gates.mjs',
+  +   'scripts/post-s7-seed-conversations.cjs',
+  +   'scripts/post-s7-structural-gates.mjs',
+  +   'scripts/post-s7-version-parity-gate.mjs',
+  +   'scripts/project-health-metrics.mjs',
+  +   'scripts/runtime-hotswap-drill.mjs',
+  +   'scripts/runtime-hotswap-packaged-drill.mjs',
+  +   'scripts/secret-scan.mjs',
+  +   'scripts/skill-scaffold.mjs',
+  +   'scripts/symbol-graph.mjs',
+  +   'scripts/tool-contract-triage.mjs',
+  +   'scripts/upg-p2-02-benchmark-packs.mjs',
+  +   'scripts/verify-schema.js',
+  +   'scripts/w8-16-retention-audit.mjs',
+  +   'build/afterPack.js'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/server-promote.test.mjs:64:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'src/database/_db-singleton.js',                                                            'src/ipc/harness-capabilities.js',
+      'src/ipc/working-tree-review.js',                                                           'src/main/brand.js',
+      'src/main/env-coordinator.js',                                                              'src/main.js',
+      'src/migration-runner.js',                                                                  'src/plugin/paths.js',
+      'src/plugin/runtime.js',                                                                    'libs/libcore/config-helper.js',
+      'libs/libcore/db-connection-policy.js',                                                     'libs/libcore/host-platform.js',
+      'libs/libcore/index.js',                                                                    'libs/libcore/init.js',
+      'libs/libcore/project-run-layout.js',                                                       'libs/libcore/schema-versions.js',
+      'libs/shared-telemetry/funnel-events.js',                                                   'frontend/src/components/copilot/accessModeValidator.ts',
+      'frontend/src/components/desktop/DesktopSettingsPanel/SettingsSpeechSection.hk01.test.tsx', 'frontend/src/lib/annotation-client.ts',
+      'frontend/src/lib/loop-client.ts',                                                          'frontend/src/lib/meshAssets.ts',
+      'scripts/agent-kernel-sdk-g10-smoke.mjs',                                                   'scripts/agent-kernel-sdk-s0.mjs',
+      'scripts/agent-kernel-sdk-s1.mjs',                                                          'scripts/agent-kernel-sdk-s4.mjs',
+      'scripts/agent-kernel-sdk-s6.mjs',                                                          'scripts/agent-kernel-sdk-s7.mjs',
+      'scripts/agent-kernel-sdk-s8.mjs',                                                          'scripts/agent-kernel-sdk-s9.mjs',
+      'scripts/arch-bridge-ratchet.mjs',                                                          'scripts/block110-calibrate.mjs',
+      'scripts/block111-p0-calibrate.mjs',                                                        'scripts/block115-test-suggest.mjs',
+      'scripts/block118-doc-suggest.mjs',                                                         'scripts/block119-output-judge-run.mjs',
+      'scripts/block176-w7-live.mjs',                                                             'scripts/block199-config-doctor.mjs',
+      'scripts/block251-ui555-live.mjs',                                                          'scripts/block253-q5-rem-live.mjs',
+      'scripts/block331-tool-output-measure.mjs',                                                 'scripts/block335-self-optimize-live.mjs',
+      'scripts/block337-governance-live.mjs',                                                     'scripts/block340-video-live.mjs',
+      'scripts/block341-godot-live.mjs',                                                          'scripts/block350-perf-collect.mjs',
+      'scripts/block352-shelf-audit.mjs',                                                         'scripts/block57-live.cjs',
+      'scripts/block63-p4-live.cjs',                                                              'scripts/block83-p1-plugin-live.cjs',
+      'scripts/block95-a2-frame-live.cjs',                                                        'scripts/check-ui-productization-audit.mjs',
+      'scripts/checkjs-ratchet.mjs',                                                              'scripts/code-size-ledger.mjs',
+      'scripts/dev-electron.js',                                                                  'scripts/docs-governance.mjs',
+      'scripts/evidence-bundle-verify.mjs',                                                       'scripts/feature-surface-inventory.mjs',
+      'scripts/functional-surface-audit.mjs',                                                     'scripts/g0-qualification-packaged.mjs',
+      'scripts/g0-rs-p3-acceptance.mjs',                                                          'scripts/g0-rs-p4r-acceptance.mjs',
+      'scripts/g0-rs-p4r-corpus.mjs',                                                             'scripts/g0-rs-p4r-live-observation.mjs',
+      'scripts/g0-rs-p4r-source-observation.mjs',                                                 'scripts/g0-rs-p4r-ui-observation.mjs',
+      'scripts/g0-rs-p5-acceptance.mjs',                                                          'scripts/g0-rs-p6-electron-pressure-prototype.mjs',
+      'scripts/g0-rs-p6-product-acceptance.mjs',                                                  'scripts/g0-rs-p6-product-scenarios.mjs',
+      'scripts/g0-rs-p6-real-restart-prototype.mjs',                                              'scripts/g0-rs-p6-recovery-electron-prototype.mjs',
+      'scripts/g0-rs-p6-ui110-observation.mjs',                                                   'scripts/g0-rs-p7-acceptance.mjs',
+      'scripts/g0-rs-ux1h-acceptance.mjs',                                                        'scripts/harness-file-index.mjs',
+      'scripts/harness-plugin-acceptance.mjs',                                                    'scripts/helpers-placement-ratchet.mjs',
+      'scripts/install-core-deps.mjs',                                                            'scripts/kernel-packaged-real-check.mjs',
+      'scripts/kernel-protocol-loopback-server.mjs',                                              'scripts/lib/block114-triage-core.mjs',
+      'scripts/lib/block350-hot-paths.mjs',                                                       'scripts/lib/evals-harness.mjs',
+      'scripts/lib/evals-judge.mjs',                                                              'scripts/lib/harness/judge-core.mjs',
+      'scripts/lib/post-h9-k0-criteria.mjs',                                                      'scripts/lib/post-h9-k0-readings.mjs',
+      'scripts/lib/post-h9-k1-mainline.mjs',                                                      'scripts/lib/post-h9-k4-architecture.mjs',
+      'scripts/lib/post-h9-k6-security.mjs',                                                      'scripts/m-blueprint-m6-debt-gate.mjs',
+      'scripts/model-surface-baseline.mjs',                                                       'scripts/next-work-suggest.mjs',
+      'scripts/pkg1-packaged-runtime-smoke.cjs',                                                  'scripts/plugin-contract-lint.js',
+      'scripts/post-s7-big-file-ratchet.mjs',                                                     'scripts/post-s7-dependency-parity-gate.mjs',
+      'scripts/post-s7-dom-budget-live.cjs',                                                      'scripts/post-s7-hygiene-gates.mjs',
+      ... 14 more items
+    ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/server-promote.test.mjs:67:1
+✖ server 内部相对路径层级正确：libs/host-packages 引用不越界 (0.616834ms)
+  Error: ENOENT: no such file or directory, open '/Users/zhangdiandian/Documents/1.WorkDir/Petri/server/agent-runner.js'
+      at Object.readFileSync (node:fs:441:20)
+      at /Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:49
+      at callWithoutOpenInstrumentation (/Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:602:16)
+      at Object.wrappedReadFileSync [as readFileSync] (/Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:12)
+      at read (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/server-promote.test.mjs:17:26)
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/server-promote.test.mjs:68:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/Users/zhangdiandian/Documents/1.WorkDir/Petri/server/agent-runner.js'
+  }
+
+test at test/server-promote.test.mjs:77:1
+✖ HK-01 自身之外：libs 反指 server 子域用新层级 server/domain 等 (3.986958ms)
+  AssertionError [ERR_ASSERTION]: libs 旧子域路径残留：libs/libcore/index.js, libs/libcore/init.js, libs/libcore/project-run-layout.js
+  + actual - expected
+  
+  + [
+  +   'libs/libcore/index.js',
+  +   'libs/libcore/init.js',
+  +   'libs/libcore/project-run-layout.js'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/server-promote.test.mjs:82:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'libs/libcore/index.js', 'libs/libcore/init.js', 'libs/libcore/project-run-layout.js' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

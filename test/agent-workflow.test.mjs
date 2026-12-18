@@ -44,7 +44,7 @@ const {
   validateLineageEntry,
   runToolJobs,
   listAgentWorkflowTemplates,
-} = require('../host/server/domain/agent-workflow.js');
+} = require('../server/domain/agent-workflow.js');
 
 // ---------------------------------------------------------------------------
 // Helpers

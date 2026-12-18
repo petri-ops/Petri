@@ -10,9 +10,9 @@ const require = createRequire(import.meta.url);
 const TMP_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-web-'));
 process.env.PETRI_LOCAL_DATA_DIR = TMP_ROOT;
 
-const config = require('../host/server/helpers/web/web-search-config.js');
-const { tool_web_search, tool_web_fetch, readAuditTail } = require('../host/server/agent-tools/web-tools.js');
-const { buildToolResultEvent, createToolActivityRecorder } = require('../host/server/agent-tools/tool-events.js');
+const config = require('../server/helpers/web/web-search-config.js');
+const { tool_web_search, tool_web_fetch, readAuditTail } = require('../server/agent-tools/web-tools.js');
+const { buildToolResultEvent, createToolActivityRecorder } = require('../server/agent-tools/tool-events.js');
 
 function resetConfig(patch = {}) {
   fs.mkdirSync(TMP_ROOT, { recursive: true });

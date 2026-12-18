@@ -25,13 +25,13 @@ await runMigrations(process.env.PETRI_DB_PATH, path.join(ROOT, 'src', 'migration
 
 const memoryGuard = require(path.join(ROOT, 'host/packages/kernel/memory/memory-guard.js'));
 const localRetrieval = require(path.join(ROOT, 'host/packages/kernel/memory/local-retrieval.js'));
-const memoryOutbound = require(path.join(ROOT, 'host/server/helpers/memory/memory-outbound.js'));
-const memoryVectors = require(path.join(ROOT, 'host/server/helpers/memory/memory-vectors.js'));
-const lifecycle = require(path.join(ROOT, 'host/server/helpers/memory/memory-lifecycle.js'));
-const userFacts = require(path.join(ROOT, 'host/server/helpers/user-facts.js'));
-const agentResilience = require(path.join(ROOT, 'host/server/helpers/agent-resilience.js'));
-const { runLoop } = require(path.join(ROOT, 'host/server/loop-orchestrator.js'));
-const db = require(path.join(ROOT, 'host/server/db.js'));
+const memoryOutbound = require(path.join(ROOT, 'server/helpers/memory/memory-outbound.js'));
+const memoryVectors = require(path.join(ROOT, 'server/helpers/memory/memory-vectors.js'));
+const lifecycle = require(path.join(ROOT, 'server/helpers/memory/memory-lifecycle.js'));
+const userFacts = require(path.join(ROOT, 'server/helpers/user-facts.js'));
+const agentResilience = require(path.join(ROOT, 'server/helpers/agent-resilience.js'));
+const { runLoop } = require(path.join(ROOT, 'server/loop-orchestrator.js'));
+const db = require(path.join(ROOT, 'server/db.js'));
 
 const USER = 'user-hk-p102';
 const sqlite = db.getDatabase();
@@ -208,7 +208,7 @@ describe('记忆管理 API（查看/编辑/清除 + 出网可查）', () => {
     const express = require('express');
     const app = express();
     app.use((req, _res, next) => { req.user = { id: USER }; next(); });
-    require(path.join(ROOT, 'host/server/routes/ai-memory.js'))(app);
+    require(path.join(ROOT, 'server/routes/ai-memory.js'))(app);
     appServer = await new Promise((resolve) => {
       const srv = app.listen(0, '127.0.0.1', () => resolve(srv));
     });

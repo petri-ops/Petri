@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { verifyEvidenceBundle } = require(path.join(ROOT, 'host/server/helpers/trust/evidence-bundle.js'));
+const { verifyEvidenceBundle } = require(path.join(ROOT, 'server/helpers/trust/evidence-bundle.js'));
 
 const file = process.argv[2];
 if (!file) {

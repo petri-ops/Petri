@@ -28,8 +28,8 @@ try {
   const tapAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/approval/tool-approval-policy.js'));
   const tap = tapAdapter.createToolApprovalPolicy({ dataPaths: fakeDataPaths });
   const tapWrite = tap.writeStore({ version: 1, tools: { workspace_exec: 'ask', generate_image: 'deny' } });
-  const oldTrust = require(path.join(ROOT, 'host/server/helpers/approval/trust-policy.js'));
-  const oldTap = require(path.join(ROOT, 'host/server/helpers/approval/tool-approval-policy.js'));
+  const oldTrust = require(path.join(ROOT, 'server/helpers/approval/trust-policy.js'));
+  const oldTap = require(path.join(ROOT, 'server/helpers/approval/tool-approval-policy.js'));
   gate('approval_policy_adapters', typeof trustAdapter.createTrustPolicy === 'function' && trustWrite.ok === true
     && trust.levelForProject('p1') === 'untrusted' && trust.applyTrustCeiling('full', 'untrusted') === 'read'
     && typeof tapAdapter.createToolApprovalPolicy === 'function' && tapWrite.ok === true
@@ -77,7 +77,7 @@ try {
   incident.recordIncident({ source: 'tool_failure', errorCode: 'E1', message: 'raw' });
   failDb = true;
   incident.recordIncident({ source: 'reject', errorCode: 'E2', message: 'raw' });
-  const oldIncident = require(path.join(ROOT, 'host/server/helpers/observability/incident-log.js'));
+  const oldIncident = require(path.join(ROOT, 'server/helpers/observability/incident-log.js'));
   gate('incident_log_adapter', typeof incidentAdapter.createIncidentLog === 'function'
     && captured.length === 1 && captured[0][0] === 'fp:tool_failure'
     && incident.incidentWriteStats().failures === 1 && logged === 1
@@ -94,7 +94,7 @@ try {
     missingRuntimeCommandName: (lang) => `missing:${lang}`,
     resolveLifecycleDurations: () => ({ zombieTimeoutMs: 111, heartbeatIntervalMs: 222 }),
   });
-  const oldPreflight = require(path.join(ROOT, 'host/server/helpers/tools-executor/preflight.js'));
+  const oldPreflight = require(path.join(ROOT, 'server/helpers/tools-executor/preflight.js'));
   gate('preflight_adapter', typeof preflightAdapter.createPreflight === 'function'
     && preflight.ZOMBIE_TIMEOUT_MS === 111 && preflight.HEARTBEAT_INTERVAL_MS === 222
     && preflight.evaluateRuntimePreflight({ binPath: bin }, 'R').ready === true
@@ -129,9 +129,9 @@ try {
     boundary: { kernel: kernelSummary, adapters: adapterSummary },
     gates: { allPass: checks.every((c) => c.ok), passed: checks.filter((c) => c.ok).length, total: checks.length, failed: checks.filter((c) => !c.ok).map((c) => c.name), items: checks },
     remainingHostModules: [
-      'host/server/helpers/tools-executor.js（966 行）与 tools-executor/{active-job,job-support,job-run-finalizer,private-file-handlers,ssh-direct-cluster}.js',
-      'host/server/helpers/agent-resilience.js、conversation-compaction.js、memory/memory-vectors.js',
-      'host/server/helpers/tools-executor/{tool-result-misc? 已迁}/其余深层 host store；observability/{funnel-log,job-events} 等',
+      'server/helpers/tools-executor.js（966 行）与 tools-executor/{active-job,job-support,job-run-finalizer,private-file-handlers,ssh-direct-cluster}.js',
+      'server/helpers/agent-resilience.js、conversation-compaction.js、memory/memory-vectors.js',
+      'server/helpers/tools-executor/{tool-result-misc? 已迁}/其余深层 host store；observability/{funnel-log,job-events} 等',
     ],
     honestGaps: [
       'S8 迁移 approval 策略/权限、incident-log、preflight 共 6 模块；tools-executor 核心与 job-run-finalizer 等、agent-resilience/conversation-compaction/memory-vectors 等仍留宿主（下一批 G-17）。',

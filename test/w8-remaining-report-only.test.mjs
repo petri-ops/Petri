@@ -40,6 +40,6 @@ test('W8-20 RS 唯一真缺测试已补：private-path 契约在场', () => {
 });
 
 test('W8-21 事件驱动 + 心跳不动（独立契约见 w8-21-event-driven-poll）', () => {
-  assert.match(read('host/server/helpers/event-bus.js'), /onInvalidation/);
-  assert.match(read('host/server/routes/tools-metadata.js'), /setInterval\(emitStatus, 10_000\)/);
+  assert.match(read('server/helpers/event-bus.js'), /onInvalidation/);
+  assert.match(read('server/routes/tools-metadata.js'), /setInterval\(emitStatus, 10_000\)/);
 });

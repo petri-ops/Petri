@@ -31,16 +31,16 @@ test('gate:pack-kit 脚本通过', () => {
 });
 
 test('Petri 侧 shim 加载 kit 模块（零副本），kernelVersion 注入 Petri 根版本', () => {
-  const sdk = require(path.join(ROOT, 'host/server/compat/pack-sdk.js'));
+  const sdk = require(path.join(ROOT, 'server/compat/pack-sdk.js'));
   const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   assert.equal(sdk.getKernelVersion(), rootPkg.version);
-  const shim = fs.readFileSync(path.join(ROOT, 'host/server/compat/pack-sdk.js'), 'utf8');
+  const shim = fs.readFileSync(path.join(ROOT, 'server/compat/pack-sdk.js'), 'utf8');
   assert.ok(shim.length < 600, 'pack-sdk.js 应为薄 adapter 而非实现副本');
   assert.match(shim, /packages\/pack-sdk\/src\/index\.js/);
 });
 
 test('pack-registry adapter：PETRI_PACK_DIRS 发现面留在宿主 adapter', () => {
-  const registry = require(path.join(ROOT, 'host/server/domain/pack-registry.js'));
+  const registry = require(path.join(ROOT, 'server/domain/pack-registry.js'));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-pack-adapter-'));
   const prev = process.env.PETRI_PACK_DIRS;
   try {

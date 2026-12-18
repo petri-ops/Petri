@@ -24,9 +24,9 @@ process.env.PETRI_LOCAL_DATA_DIR = dataDir;
 const { runMigrations } = require(path.join(ROOT, 'src', 'migration-runner.js'));
 await runMigrations(dbPath, path.join(ROOT, 'src', 'migrations'));
 
-const loop = require(path.join(ROOT, 'host/server/helpers/learning/learning-loop.js'));
-const { recordIncident } = require(path.join(ROOT, 'host/server/helpers/observability/incident-log.js'));
-const sqlite = require(path.join(ROOT, 'host/server/db.js')).getDatabase();
+const loop = require(path.join(ROOT, 'server/helpers/learning/learning-loop.js'));
+const { recordIncident } = require(path.join(ROOT, 'server/helpers/observability/incident-log.js'));
+const sqlite = require(path.join(ROOT, 'server/db.js')).getDatabase();
 
 after(() => {
   try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* Windows handle delay */ }

@@ -33,16 +33,16 @@ test('前端代码面无残留 components/result-studio import 路径', () => {
   assert.equal(grep, '', `仍有旧路径 import：${grep}`);
 });
 
-test('Petri 自有共享库归位 libs/：libcore + shared-pack-assets + shared-telemetry；host/server 只留后端子域', () => {
+test('Petri 自有共享库归位 libs/：libcore + shared-pack-assets + shared-telemetry；server 只留后端子域', () => {
   assert.equal(exists('host/shared-backend'), false, 'host/shared-backend 旧路径软链已删除');
   assert.equal(exists('host/shared-packages'), false, 'host/shared-packages 已迁入 libs/');
-  assert.equal(exists('host/server/libcore'), false, 'libcore 已迁入 libs/libcore');
+  assert.equal(exists('server/libcore'), false, 'libcore 已迁入 libs/libcore');
   assert.deepEqual(fs.readdirSync(path.join(ROOT, 'libs')).sort(), ['libcore', 'shared-pack-assets', 'shared-telemetry']);
-  const top = fs.readdirSync(path.join(ROOT, 'host/server'));
+  const top = fs.readdirSync(path.join(ROOT, 'server'));
   for (const z of ['domain', 'compat', 'governance']) {
-    assert.ok(top.includes(z), `${z} 应为 host/server 实体子域`);
-    assert.equal(fs.lstatSync(path.join(ROOT, 'host/server', z)).isSymbolicLink(), false, `${z} 不得是软链`);
-    assert.ok(fs.readdirSync(path.join(ROOT, 'host/server', z)).length > 0, `${z} 非空`);
+    assert.ok(top.includes(z), `${z} 应为 server 实体子域`);
+    assert.equal(fs.lstatSync(path.join(ROOT, 'server', z)).isSymbolicLink(), false, `${z} 不得是软链`);
+    assert.ok(fs.readdirSync(path.join(ROOT, 'server', z)).length > 0, `${z} 非空`);
   }
 });
 
@@ -53,27 +53,27 @@ test('barrel 导出面冻结：仅 configure + initSharedBackend', () => {
 
 test('result-studio-* 模块已去 -studio 后缀并入 domain/result-*', () => {
   const leftovers = require('node:child_process').execSync(
-    "ls host/server/domain/result-studio-*.js 2>/dev/null || true",
+    "ls server/domain/result-studio-*.js 2>/dev/null || true",
     { cwd: ROOT, encoding: 'utf8' }
   ).trim();
   assert.equal(leftovers, '', `仍有 result-studio-* 模块：${leftovers}`);
   for (const n of ['context', 'contracts', 'evidence-bundle', 'lifecycle', 'plugin-sdk',
     'private-path', 'qualification', 'repository', 'resource-summary', 'runtime-lease', 'schema', 'table-query']) {
-    assert.ok(exists(`host/server/domain/result-${n}.js`), `domain/result-${n}.js 在场`);
+    assert.ok(exists(`server/domain/result-${n}.js`), `domain/result-${n}.js 在场`);
   }
 });
 
 test('两个零引用死文件已删除', () => {
-  assert.ok(!exists('host/server/domain/utility-host-contract.js'));
-  assert.ok(!exists('host/server/compat/pack-semver.js'));
+  assert.ok(!exists('server/domain/utility-host-contract.js'));
+  assert.ok(!exists('server/compat/pack-semver.js'));
 });
 
 test('pack 与工具分类：packs/result 在场，result-studio 旧名退场', () => {
-  assert.ok(exists('host/server/packs/result'), 'packs/result 在场');
-  assert.ok(!exists('host/server/packs/result-studio'), 'packs/result-studio 不存在');
-  const registry = read('host/server/agent-tools/registry.js');
+  assert.ok(exists('server/packs/result'), 'packs/result 在场');
+  assert.ok(!exists('server/packs/result-studio'), 'packs/result-studio 不存在');
+  const registry = read('server/agent-tools/registry.js');
   assert.match(registry, /'result',\n/);
   assert.doesNotMatch(registry, /'result-studio',\n/);
-  const defs = read('host/server/agent-tools/tool-defs.js');
+  const defs = read('server/agent-tools/tool-defs.js');
   assert.match(defs, /'result': require\('\.\.\/packs\/result\/tool-defs'\)/);
 });

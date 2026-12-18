@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('gen-ui 系统提示保留完整单文件 HTML 优先级', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'host', 'server', 'helpers', 'ui', 'gen-ui-prompt.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'server', 'helpers', 'ui', 'gen-ui-prompt.js'), 'utf8');
   assert.match(src, /完整的单文件 HTML/);
   assert.match(src, /以用户要求为准/);
   assert.match(src, /不要降级成 fragment/);
@@ -31,28 +31,28 @@ test('visualize 技能规范保留完整单文件 HTML 优先级', () => {
 });
 
 test('优先级条款必须先于输出目录出现（模型按顺序读）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'host', 'server', 'helpers', 'ui', 'gen-ui-prompt.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'server', 'helpers', 'ui', 'gen-ui-prompt.js'), 'utf8');
   assert.ok(src.indexOf('优先级') < src.indexOf('可视化输出目录'), '优先级必须先于目录约束');
 });
 
 test('对话风格默认值不得压过用户的完整/详尽要求', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'host', 'server', 'helpers', 'system-prompt.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'server', 'helpers', 'system-prompt.js'), 'utf8');
   assert.match(src, /用户明确要求完整/);
   assert.match(src, /以用户要求为准/);
 });
 
 test('用户明确索要文件位置时允许给真实绝对路径，但仍禁止编造', () => {
-  const sys = fs.readFileSync(path.join(ROOT, 'host', 'server', 'helpers', 'system-prompt.js'), 'utf8');
+  const sys = fs.readFileSync(path.join(ROOT, 'server', 'helpers', 'system-prompt.js'), 'utf8');
   assert.match(sys, /用户明确索要/);
   assert.match(sys, /不得猜测、编造/, '放宽的是「给真实路径」，不是「允许编造路径」');
 
-  const desktop = fs.readFileSync(path.join(ROOT, 'host', 'server', 'helpers', 'desktop-agent-prompt.js'), 'utf8');
+  const desktop = fs.readFileSync(path.join(ROOT, 'server', 'helpers', 'desktop-agent-prompt.js'), 'utf8');
   assert.match(desktop, /用户明确索要文件存放位置时/);
   assert.match(desktop, /不得猜测或编造/);
 });
 
 test('领域包提示注入必须带「用户显式要求优先」元规则', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'host', 'server', 'helpers', 'pack', 'pack-prompt-fragments.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'server', 'helpers', 'pack', 'pack-prompt-fragments.js'), 'utf8');
   assert.match(src, /与用户显式要求冲突时，以用户要求为准/);
   assert.match(src, /安全、权限、审批与数据真实性条款除外/);
 });

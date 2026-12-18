@@ -95,14 +95,14 @@ publish:
 extraResources:
   # 去 submodule 后：core 内嵌在 desktop 仓根 core/ 下
   # 打包时把 core 的 petri-server 复制到 resources/core/
-  - from: ./host/server
-    to: host/server
+  - from: ./server
+    to: server
     filter:
       - "**/*"
       - "!**/.DS_Store"
       - "!**/*.log"
       - "!**/test*"
-      # W6-08（2026-12-07）：host/server/petri.db 是 gitignored 开发数据库，
+      # W6-08（2026-12-07）：server/petri.db 是 gitignored 开发数据库，
       # extraResources 复制时必须排除——出厂包带开发 DB = 开发数据泄漏+用户首启读到旧 schema
       - "!**/*.db"
       - "!**/*.db-wal"
@@ -167,12 +167,12 @@ extraResources:
       - "skill-sdk/**"
       - "!**/.DS_Store"
       - "!**/*.map"
-  # RUNTIME-HOTSWAP P7 打包真机演练前置修复：host/server/helpers/devtools/code-graph.js
+  # RUNTIME-HOTSWAP P7 打包真机演练前置修复：server/helpers/devtools/code-graph.js
   # 顶层 require('typescript')（devDependency，不随 electron-builder 生产依赖进包），
   # 缺包时 ai-legacy / ai-agent 路由注册失败 → /api/health readiness=false → 打包态
   # 无法通过启动健康门（20s 安全模式对话框阻塞开窗）。补进 core 嵌套 node_modules。
   - from: ./node_modules/typescript
-    to: host/server/node_modules/typescript
+    to: server/node_modules/typescript
     filter:
       - "**/*"
       - "!**/.DS_Store"

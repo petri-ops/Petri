@@ -22,12 +22,12 @@ import { dirname, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const R_SERVER = resolve(__dirname, '..', 'host', 'server');
+const R_SERVER = resolve(__dirname, '..', 'server');
 const require = createRequire(import.meta.url);
 
 // ---------- A) 窄口契约（无 DB 依赖） ----------
 
-const { ocrDocument, OCR_PROVIDERS, OCR_MAX_UPLOAD_BYTES, OCR_PURPOSES } = require('../host/server/helpers/media/ocr-provider.js');
+const { ocrDocument, OCR_PROVIDERS, OCR_MAX_UPLOAD_BYTES, OCR_PURPOSES } = require('../server/helpers/media/ocr-provider.js');
 
 const OCR_ENDPOINT = 'https://api.deepseek.com/v1/tools/ocr';
 
@@ -197,8 +197,8 @@ const { runMigrations } = require('../src/migration-runner.js');
 const migrationsDir = resolve(__dirname, '..', 'src', 'migrations');
 await runMigrations(process.env.PETRI_DB_PATH, migrationsDir);
 
-const ks = require('../host/server/helpers/knowledge-space.js');
-const { createDocument, ingestDocument } = require('../host/server/helpers/knowledge-ingest.js');
+const ks = require('../server/helpers/knowledge-space.js');
+const { createDocument, ingestDocument } = require('../server/helpers/knowledge-ingest.js');
 
 /** 极简无文本层 PDF（扫描件模拟）：单空白页、精确 xref，pdfjs 提取文本为空。 */
 function buildScannedPdf() {
@@ -258,7 +258,7 @@ test('P3-B2 — 扫描件 PDF + OCR 启用（mock adapter）→ ready；OCR 文�
   assert.equal(ocrCalls[0].purpose, 'rich_layout_recognition');
   const fresh = ks.getDocument(doc.id);
   assert.equal(fresh.chunk_count > 0, true, `OCR 文本必须入块: ${JSON.stringify(fresh)}`);
-  const ftsRow = require('../host/server/db.js').getDatabase()
+  const ftsRow = require('../server/db.js').getDatabase()
     .prepare("SELECT text FROM knowledge_chunks WHERE doc_id = ? ORDER BY seq LIMIT 1").get(doc.id);
   assert.ok(ftsRow && ftsRow.text.includes('TP53'), '块文本来自 OCR 结果');
   // artifact 留痕：docDir/ocr.json（provider/pages/cost 可审计）

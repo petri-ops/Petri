@@ -12,9 +12,9 @@ import { EventEmitter } from 'node:events';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { installBackendExitLifecycle } = require('../host/server/boot/exit-lifecycle.js');
-const { runStartupRecovery } = require('../host/server/boot/startup-recovery.js');
-const { startEventLoopMonitor } = require('../host/server/boot/event-loop-monitor.js');
+const { installBackendExitLifecycle } = require('../server/boot/exit-lifecycle.js');
+const { runStartupRecovery } = require('../server/boot/startup-recovery.js');
+const { startEventLoopMonitor } = require('../server/boot/event-loop-monitor.js');
 
 test('exit-lifecycle：SIGTERM 关库→移除监听→关 httpServer→2000ms 兜底退出', () => {
   const processRef = new EventEmitter();

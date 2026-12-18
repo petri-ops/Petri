@@ -295,7 +295,7 @@ test('L1-6 负测：transcript 文件 mode 0600；密钥样文本被脱敏为占
 
 // ---- L1-6 / L-59：/record 会话归属校验（注入形态）----
 test('L1-6 负测：assertConversationOwnership 拒绝 → 403 / 404，不返回记录', async () => {
-  const route = await import('../host/server/routes/ai-agent/llm-transcripts.js');
+  const route = await import('../server/routes/ai-agent/llm-transcripts.js');
   const handlers = new Map();
   const app = { get: (p, h) => handlers.set(p, h), post: () => {}, use: () => {} };
   route.register(app, {

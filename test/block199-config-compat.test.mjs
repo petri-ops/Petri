@@ -33,8 +33,8 @@ process.env.PETRI_DECISION_CONFIG_PATH = path.join(sandbox, 'decision-config.jso
 const flagsFile = path.join(sandbox, 'feature-flags.json');
 const decisionFile = path.join(sandbox, 'decision-config.json');
 
-const flags = require(path.join(ROOT, 'host/server/helpers/feature-flags.js'));
-const costCap = require(path.join(ROOT, 'host/server/helpers/cost-cap.js'));
+const flags = require(path.join(ROOT, 'server/helpers/feature-flags.js'));
+const costCap = require(path.join(ROOT, 'server/helpers/cost-cap.js'));
 
 test.after(() => {
   try { fs.rmSync(sandbox, { recursive: true, force: true }); } catch { /* 临时目录清理失败不影响结论 */ }
@@ -85,7 +85,7 @@ test('cost-cap：env > 文件 > null，且 >0 与两位小数取整的口径不�
 });
 
 test('ai-settings generation：env 后门已移除（文件值生效）、数值域外丢键、maxTokens 取整', () => {
-  const ai = require(path.join(ROOT, 'host/server/helpers/ai-settings.js'));
+  const ai = require(path.join(ROOT, 'server/helpers/ai-settings.js'));
   const prev = { ...process.env };
   try {
     process.env.PETRI_LLM_TEMPERATURE = '0.7';
@@ -114,7 +114,7 @@ test('decision-config：env 0 杀开关最高；env 1 只作首载种子（C-32 
   fs.writeFileSync(decisionFile, JSON.stringify({ version: 1, points: { 'knowledge-guard': { enabled: false }, 'tool-route': { enabled: false } } }));
   process.env.PETRI_JEV_KNOWLEDGE_GUARD = '1';
   try {
-    const dc = require(path.join(ROOT, 'host/server/helpers/decision-config.js'));
+    const dc = require(path.join(ROOT, 'server/helpers/decision-config.js'));
     // C-32 修正：文件有值 ⇒ env=1 不再盖过设置页；这正是"我关掉了但它还开着"的根治点
     assert.equal(dc.getPointRuntime('knowledge-guard').enabled, false, 'env=1 是种子，不覆盖文件里的显式关');
     assert.equal(dc.getPointRuntime('knowledge-guard').envOverride, 'on', 'envOverride 仍如实暴露给 UI 提示');
@@ -135,7 +135,7 @@ test('decision-config：已存 threshold 赢注册表默认，defaultOn 只属�
     version: 1,
     points: { 'tool-route': { threshold: 0.11 }, 'intent-route': { enabled: true, threshold: 0.33 } },
   }));
-  const dc = require(path.join(ROOT, 'host/server/helpers/decision-config.js'));
+  const dc = require(path.join(ROOT, 'server/helpers/decision-config.js'));
   const tool = dc.getPointRuntime('tool-route');
   assert.equal(tool.threshold, 0.11, '已存阈值必须生效（注册表默认让位于用户配置）');
   assert.equal(tool.enabled, true, 'tool-route 独享 defaultOn=true');
@@ -147,13 +147,13 @@ test('decision-config：已存 threshold 赢注册表默认，defaultOn 只属�
 });
 
 test('decision-config：gates 部分覆盖只接受注册表既有键与有限数值', () => {
-  const thresholdsMod = require(path.join(ROOT, 'host/server/helpers/decision/decision-thresholds.js'));
+  const thresholdsMod = require(path.join(ROOT, 'server/helpers/decision/decision-thresholds.js'));
   const registryGates = thresholdsMod['topic-shift'] && thresholdsMod['topic-shift'].gates;
   fs.writeFileSync(decisionFile, JSON.stringify({
     version: 1,
     points: { 'topic-shift': { enabled: true, gates: { ...registryGates, yes: 0.42, ghostKey: 0.9, bad: 'x' } } },
   }));
-  const dc = require(path.join(ROOT, 'host/server/helpers/decision-config.js'));
+  const dc = require(path.join(ROOT, 'server/helpers/decision-config.js'));
   const rt = dc.getPointRuntime('topic-shift');
   assert.equal(rt.gates.yes, 0.42, '注册表既有键可覆盖');
   assert.equal(rt.gates.ghostKey, undefined, '未知 gate 键静默丢弃（现状；写侧却会 throw——同族两语义，schema 层要统一）');

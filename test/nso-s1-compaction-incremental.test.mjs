@@ -48,11 +48,11 @@ test.before(async () => {
   process.env.PETRI_AGENT_RESILIENCE = '0';
   const { runMigrations } = require(resolve('src/migration-runner.js'));
   await runMigrations(dbPath, resolve('src/migrations'));
-  const dbMod = require(resolve('host/server/db'));
-  require(resolve('host/server/helpers/conversations')); // copilot_conversations 建表（b2 同款）
+  const dbMod = require(resolve('server/db'));
+  require(resolve('server/helpers/conversations')); // copilot_conversations 建表（b2 同款）
   sqlite = dbMod.getDatabase();
-  compaction = require(resolve('host/server/helpers/conversation-compaction'));
-  agentTaskStore = require(resolve('host/server/agent-task-store'));
+  compaction = require(resolve('server/helpers/conversation-compaction'));
+  agentTaskStore = require(resolve('server/agent-task-store'));
 
   await sqlite.prepare('INSERT INTO copilot_conversations(id, user_id, title, status, created_at, updated_at) VALUES (?,?,?,?,?,?)')
     .run(CONV, USER_ID, 't', 'active', new Date().toISOString(), new Date().toISOString());
@@ -66,7 +66,7 @@ test.after(() => {
 });
 
 function withStubbedModel(fn) {
-  const modelTasks = require(resolve('host/server/helpers/model/model-tasks'));
+  const modelTasks = require(resolve('server/helpers/model/model-tasks'));
   const original = modelTasks.callModelTask;
   const captured = [];
   modelTasks.callModelTask = async ({ messages }) => {
@@ -125,7 +125,7 @@ test('S1-G04 后台压缩失败 → 会话主任务 task_events 追加 compactio
     params: { conversationId: CONV, kind: 'primary' },
   });
   const taskId = task.taskId || task.id;
-  const modelTasks = require(resolve('host/server/helpers/model/model-tasks'));
+  const modelTasks = require(resolve('server/helpers/model/model-tasks'));
   const original = modelTasks.callModelTask;
   modelTasks.callModelTask = async () => { throw new Error('S1 模拟压缩模型故障'); };
   try {

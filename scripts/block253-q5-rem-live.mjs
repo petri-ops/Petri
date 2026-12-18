@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const Database = require('better-sqlite3');
-const planLifecycle = require('../host/server/helpers/automation/plan-lifecycle.js');
+const planLifecycle = require('../server/helpers/automation/plan-lifecycle.js');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BACKEND_PORT = 3001;
@@ -149,7 +149,7 @@ async function main() {
   };
 
   try {
-    backend = spawn(process.execPath, [path.join(ROOT, 'host', 'server', 'server.js')], {
+    backend = spawn(process.execPath, [path.join(ROOT, 'server', 'server.js')], {
       env: { ...process.env, PETRI_DB_PATH: dbPath, PETRI_LOCAL_DATA_DIR: dataDir, R_SERVER_PORT: String(BACKEND_PORT) },
       stdio: ['ignore', 'pipe', 'pipe'], cwd: ROOT,
     });

@@ -65,15 +65,15 @@ const MANIFEST = [
   { path: 'frontend/src/components/desktop/WorkingTreeReview/useWorkingTreeReview.ts', wave: 'B', module: 'W-04' },
   { path: 'frontend/src/hooks/useSkillStore.ts', wave: 'B', module: 'W-02' },
   { path: 'frontend/src/components/artifact-core/ResultStudioChangeSetPanel.tsx', wave: 'B', module: 'W-04' },
-  { path: 'host/server/domain/result-changeset-service.js', wave: 'C', module: 'W-04' },
-  { path: 'host/server/helpers/tools-executor.js', wave: 'C', module: 'P-03' },
-  { path: 'host/server/db.js', wave: 'C', module: 'P-01' },
-  { path: 'host/server/domain/result-repository.js', wave: 'C', module: 'W-04' },
-  { path: 'host/server/agent-tools/workspace-tools.js', wave: 'C', module: 'P-03' },
-  { path: 'host/server/mcp/registry.js', wave: 'C', module: 'P-02' },
-  { path: 'host/server/domain/result-lifecycle.js', wave: 'C', module: 'W-04' },
-  { path: 'host/server/domain/result-replay-service.js', wave: 'C', module: 'W-04' },
-  { path: 'host/server/domain/git-adapter.js', wave: 'C', module: 'P-01' },
+  { path: 'server/domain/result-changeset-service.js', wave: 'C', module: 'W-04' },
+  { path: 'server/helpers/tools-executor.js', wave: 'C', module: 'P-03' },
+  { path: 'server/db.js', wave: 'C', module: 'P-01' },
+  { path: 'server/domain/result-repository.js', wave: 'C', module: 'W-04' },
+  { path: 'server/agent-tools/workspace-tools.js', wave: 'C', module: 'P-03' },
+  { path: 'server/mcp/registry.js', wave: 'C', module: 'P-02' },
+  { path: 'server/domain/result-lifecycle.js', wave: 'C', module: 'W-04' },
+  { path: 'server/domain/result-replay-service.js', wave: 'C', module: 'W-04' },
+  { path: 'server/domain/git-adapter.js', wave: 'C', module: 'P-01' },
   { path: 'src/ipc/working-tree-review.js', wave: 'D', module: 'P-01' },
 ];
 
@@ -89,7 +89,7 @@ function sha256(abs) {
 }
 
 // ---- L0-7（L-36）：生产树 >700 行发现器 ----
-const DISCOVERY_ROOTS = ['src', 'host', 'frontend/src'];
+const DISCOVERY_ROOTS = ['src', 'server', 'frontend/src'];
 const DISCOVERY_SKIP_DIRS = new Set(['node_modules', 'dist', 'build', '.git', 'coverage', '__pycache__']);
 const DISCOVERY_EXTS = /\.(js|mjs|cjs|ts|tsx|jsx|css)$/;
 const DISCOVERY_TEST_RE = /\.test\.(mjs|cjs|js|ts|tsx|jsx)$|(^|\/)__tests__(\/|$)/;

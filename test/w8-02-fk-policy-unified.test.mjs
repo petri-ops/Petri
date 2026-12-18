@@ -19,7 +19,7 @@ test('W8-02 策略模块统一声明 foreign_keys = OFF', () => {
 
 test('W8-02 三 opener 不再各自声明 FK（策略单源）', () => {
   for (const rel of [
-    'host/server/db/connection.js',
+    'server/db/connection.js',
     'src/database/_db-singleton.js',
     'src/migration-runner.js',
   ]) {

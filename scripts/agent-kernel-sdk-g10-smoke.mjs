@@ -41,7 +41,7 @@ async function runSmoke() {
   if (providerType !== 'openai-compatible') throw new Error(`provider_type_unsupported:${providerType}`);
   if (!baseUrl || !model) throw new Error('model_profile_incomplete');
 
-  const { createCredentialStore } = require(path.join(ROOT, 'host/server/helpers/credential-store.js'));
+  const { createCredentialStore } = require(path.join(ROOT, 'server/helpers/credential-store.js'));
   const credentialStore = createCredentialStore({ settingsDir: dataDir });
   secret = String(credentialStore.get('deepseek') || '');
   const credentialProvided = secret.length > 0;

@@ -78,10 +78,10 @@ test('元信息缺失/异常归一：iteration 0、attempt ≥1、负耗时归 0
 });
 
 test('loop 接线钉：耗时在调用外层实测，事件在调用返回后发（观测不改控制流）', () => {
-  const source = readFileSync(resolve(__dirname, '..', 'host', 'server', 'loop-orchestrator.js'), 'utf8');
+  const source = readFileSync(resolve(__dirname, '..', 'server', 'loop-orchestrator.js'), 'utf8');
   // UPG-P0-04 拆分：单轮 provider 调用（callStartedAt 实测 + _emitCallUsage 调用点）在
   // helpers/loop-orchestrator/provider-turn.js；_emitCallUsage 定义（buildRunUsageEvent 构造）仍在主文件。
-  const turnSource = readFileSync(resolve(__dirname, '..', 'host', 'server', 'helpers', 'loop-orchestrator', 'provider-turn.js'), 'utf8');
+  const turnSource = readFileSync(resolve(__dirname, '..', 'server', 'helpers', 'loop-orchestrator', 'provider-turn.js'), 'utf8');
   assert.match(turnSource, /const callStartedAt = Date\.now\(\);/);
   assert.match(turnSource, /_emitCallUsage\(upJson, \{ iteration: iter \+ 1, attempt, durationMs: Date\.now\(\) - callStartedAt \}\);/);
   assert.match(source, /buildRunUsageEvent\(upJson && upJson\.usage/);

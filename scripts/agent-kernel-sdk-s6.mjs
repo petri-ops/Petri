@@ -25,8 +25,8 @@ const watch = kernel.model.streamStallWatchdog;
 const retry = kernel.task.toolRetryPolicy;
 const watchKernelPure = !read('host/packages/kernel/model/stream-stall-watchdog.js').includes('process.env');
 const retryKernelPure = !read('host/packages/kernel/task/tool-retry-policy.js').includes('process.env');
-const oldWatch = require(path.join(ROOT, 'host/server/compat/llm-providers/stream-stall-watchdog.js'));
-const oldRetry = require(path.join(ROOT, 'host/server/helpers/task/tool-retry-policy.js'));
+const oldWatch = require(path.join(ROOT, 'server/compat/llm-providers/stream-stall-watchdog.js'));
+const oldRetry = require(path.join(ROOT, 'server/helpers/task/tool-retry-policy.js'));
 process.env.PETRI_STREAM_STALL_FIRST_MS = '1000';
 process.env.PETRI_STREAM_STALL_IDLE_MS = '2000';
 process.env.PETRI_TOOL_RETRY_MAX = '4';
@@ -52,14 +52,14 @@ gate('env_di_modules', watchKernelPure && retryKernelPure
 const providerNames = adapters.providers.listProviders();
 const requiredProviders = ['deepseek', 'openai', 'openai-compatible', 'ollama', 'lmstudio', 'vllm', 'anthropic', 'deepseek-responses', 'dashscope', 'dashscope-vision'];
 const shimPairs = [
-  ['host/server/compat/llm-providers/index.js', 'host/packages/kernel-adapters/providers/index.js'],
-  ['host/server/compat/llm-providers/deepseek.js', 'host/packages/kernel-adapters/providers/deepseek.js'],
-  ['host/server/compat/llm-providers/anthropic.js', 'host/packages/kernel-adapters/providers/anthropic.js'],
-  ['host/server/compat/llm-providers/responses.js', 'host/packages/kernel-adapters/providers/responses.js'],
-  ['host/server/compat/llm-providers/model-gateway.js', 'host/packages/kernel-adapters/providers/model-gateway.js'],
-  ['host/server/compat/llm-providers/thinking-level.js', 'host/packages/kernel-adapters/providers/thinking-level.js'],
-  ['host/server/compat/llm-providers/io-transcript.js', 'host/packages/kernel-adapters/providers/io-transcript.js'],
-  ['host/server/compat/llm-providers/provider-reliability.js', 'host/packages/kernel-adapters/providers/provider-reliability.js'],
+  ['server/compat/llm-providers/index.js', 'host/packages/kernel-adapters/providers/index.js'],
+  ['server/compat/llm-providers/deepseek.js', 'host/packages/kernel-adapters/providers/deepseek.js'],
+  ['server/compat/llm-providers/anthropic.js', 'host/packages/kernel-adapters/providers/anthropic.js'],
+  ['server/compat/llm-providers/responses.js', 'host/packages/kernel-adapters/providers/responses.js'],
+  ['server/compat/llm-providers/model-gateway.js', 'host/packages/kernel-adapters/providers/model-gateway.js'],
+  ['server/compat/llm-providers/thinking-level.js', 'host/packages/kernel-adapters/providers/thinking-level.js'],
+  ['server/compat/llm-providers/io-transcript.js', 'host/packages/kernel-adapters/providers/io-transcript.js'],
+  ['server/compat/llm-providers/provider-reliability.js', 'host/packages/kernel-adapters/providers/provider-reliability.js'],
   ['host/shared-backend/logger.js', 'host/packages/kernel-adapters/lib/logger.js'],
   ['host/shared-backend/ai-usage-helper.js', 'host/packages/kernel-adapters/lib/ai-usage-helper.js'],
 ];
@@ -105,9 +105,9 @@ const disabled = toolRouterAdapter.createToolRouterAdapter({
   env: { PETRI_JEV_TOOL_ROUTE: '0' },
 });
 const disabledRes = await disabled.resolveToolRoute('x');
-const oldPersistence = require(path.join(ROOT, 'host/server/helpers/loop-orchestrator/run-persistence.js'));
-const oldPolicyStore = require(path.join(ROOT, 'host/server/helpers/approval/policy-observation-store.js'));
-const oldRouter = require(path.join(ROOT, 'host/server/helpers/tools/tool-router.js'));
+const oldPersistence = require(path.join(ROOT, 'server/helpers/loop-orchestrator/run-persistence.js'));
+const oldPolicyStore = require(path.join(ROOT, 'server/helpers/approval/policy-observation-store.js'));
+const oldRouter = require(path.join(ROOT, 'server/helpers/tools/tool-router.js'));
 gate('db_route_adapters', typeof runPersistenceAdapter.createRunPersistence === 'function'
   && typeof policyStoreAdapter.createPolicyObservationStore === 'function' && policyThrows
   && typeof toolRouterAdapter.createToolRouterAdapter === 'function'
@@ -141,10 +141,10 @@ const evidence = {
   boundary: { kernel: kernelSummary, adapters: adapterSummary },
   gates: { allPass: checks.every((c) => c.ok), passed: checks.filter((c) => c.ok).length, total: checks.length, failed: checks.filter((c) => !c.ok).map((c) => c.name), items: checks },
   remainingHostModules: [
-    'host/server/helpers/tools-executor*.js（宿主工具执行服务：db/routes/fs/network/prompt 深度组合）',
-    'host/server/helpers/loop-orchestrator/{post-turn,harness-integration}.js（db/decision/agent-tools/plans 组合）',
-    'host/server/helpers/agent-resilience.js、conversation-compaction.js、memory/memory-vectors.js 等（host-config/db/model 组合）',
-    'host/server/helpers/approval/{permissions,guest-permissions,trust-policy,tool-approval-policy}.js 等（db/fs/config 组合）',
+    'server/helpers/tools-executor*.js（宿主工具执行服务：db/routes/fs/network/prompt 深度组合）',
+    'server/helpers/loop-orchestrator/{post-turn,harness-integration}.js（db/decision/agent-tools/plans 组合）',
+    'server/helpers/agent-resilience.js、conversation-compaction.js、memory/memory-vectors.js 等（host-config/db/model 组合）',
+    'server/helpers/approval/{permissions,guest-permissions,trust-policy,tool-approval-policy}.js 等（db/fs/config 组合）',
   ],
   honestGaps: [
     '本轮迁移 env 耦合 2 文件 + providers 10 文件/provider 支撑 2 文件/存储 1 文件 + db adapter 2 文件 + route/decision adapter 1 文件；深层宿主组合模块（见 remainingHostModules）仍留宿主，后续批次继续。',

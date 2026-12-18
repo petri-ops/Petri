@@ -17,7 +17,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const R_SERVER = path.resolve(__dirname, '..', 'host', 'server');
+const R_SERVER = path.resolve(__dirname, '..', 'server');
 
 // 全量套件防挂 watchdog：sidecar stdio 在受限环境下可能挂起，
 // 3 分钟强制退出（诚实 fail 而非拖死整个套件）

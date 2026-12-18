@@ -149,7 +149,7 @@ function getBusyTimeout() {
 //   getCoreEnv()
 //     — returns the 6 core desktop env keys (busyTimeout + 5 path /
 //       port fields) as a frozen snapshot. The keys match
-//       `host/server/config.js` consumers (config.rHome,
+//       `server/config.js` consumers (config.rHome,
 //       config.localResultsDir, config.localUploadsDir,
 //       config.tempDir, config.dbPath, config.port).
 //

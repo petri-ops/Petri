@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const require_ = createRequire(import.meta.url);
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const R_SERVER = resolve(__dirname, '..', 'host', 'server');
+const R_SERVER = resolve(__dirname, '..', 'server');
 
 // 自举临时 DB（registry 链路 require 面同款，PETRI_DB_PATH 须在 require 前生效）
 {
@@ -34,7 +34,7 @@ const R_SERVER = resolve(__dirname, '..', 'host', 'server');
   });
 }
 
-const { createWorkspaceTools } = require_('../host/server/agent-tools/workspace-tools.js');
+const { createWorkspaceTools } = require_('../server/agent-tools/workspace-tools.js');
 
 function seedProject({ scripts = { test: 'node run-tests.js', lint: 'eslint .' }, extraTestFiles = 0 } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'g04-exec-hint-fx-'));

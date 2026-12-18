@@ -34,9 +34,9 @@ const CHECK = ARGV.has('--check');
 const OUT_JSON = path.join(ROOT, 'acceptance', 'functional-audit-2026-11-04', 'surface-matrix.json');
 const OUT_MD = path.join(ROOT, 'docs', 'functional-surface-matrix-2026-11-04.md');
 
-const DEFS_FACADE = 'host/server/agent-tools/tool-defs.js';
-const REGISTRY = 'host/server/agent-tools/registry.js';
-const METADATA = 'host/server/agent-tools/tool-metadata.js';
+const DEFS_FACADE = 'server/agent-tools/tool-defs.js';
+const REGISTRY = 'server/agent-tools/registry.js';
+const METADATA = 'server/agent-tools/tool-metadata.js';
 
 // ── 基础 ──────────────────────────────────────────────────────
 
@@ -167,8 +167,8 @@ function collectToolDefs() {
   const notes = [];
   for (const domain of [...legacyDomains, ...packDomains]) {
     const candidates = [
-      `host/server/agent-tools/tool-defs/${domain}.js`,
-      `host/server/packs/${domain}/tool-defs.js`,
+      `server/agent-tools/tool-defs/${domain}.js`,
+      `server/packs/${domain}/tool-defs.js`,
     ];
     const rel = candidates.find((c) => src(c));
     const text = rel ? src(rel) : null;
@@ -257,7 +257,7 @@ function collectMetadata() {
 /** 实现函数体内读到的 args 键。 */
 function collectArgsUsage() {
   const usage = new Map();
-  for (const rel of listFiles('host/server/agent-tools', '.js')) {
+  for (const rel of listFiles('server/agent-tools', '.js')) {
     const text = src(rel);
     if (!text) continue;
     const chunks = text.split(/\n(?:async\s+)?function\s+/);
@@ -281,7 +281,7 @@ function collectArgsUsage() {
 
 function policyReachability(tools, contracts) {
   let policy = null;
-  try { policy = require(path.join(ROOT, 'host/server/agent-tools/agent-tool-policy.js')); } catch { return null; }
+  try { policy = require(path.join(ROOT, 'server/agent-tools/agent-tool-policy.js')); } catch { return null; }
   const rows = [];
   for (const tool of tools) {
     const c = contracts.get(tool.name);
@@ -366,9 +366,9 @@ function collectFrontendCorpus() {
 // ── 3. 路由面 ─────────────────────────────────────────────────
 
 function collectRoutes() {
-  const indexText = src('host/server/routes/index.js') ?? '';
+  const indexText = src('server/routes/index.js') ?? '';
   const mounted = uniq([...indexText.matchAll(/require\('\.\/([\w-]+)'\)/g)].map((m) => m[1]));
-  const files = listFiles('host/server/routes', '.js')
+  const files = listFiles('server/routes', '.js')
     .filter((f) => !f.endsWith('/index.js'))
     .map((f) => path.posix.basename(f, '.js'));
   const endpoints = [];
@@ -379,8 +379,8 @@ function collectRoutes() {
       endpoints.push({ module: moduleName, method: m[1].toUpperCase(), route: m[2], mounted: isMounted });
     }
   };
-  for (const name of files) collect(`host/server/routes/${name}.js`, name, mounted.includes(name));
-  for (const rel of listFiles('host/server/routes/harness', '.js')) {
+  for (const name of files) collect(`server/routes/${name}.js`, name, mounted.includes(name));
+  for (const rel of listFiles('server/routes/harness', '.js')) {
     collect(rel, `harness/${path.posix.basename(rel, '.js')}`, mounted.includes('harness'));
   }
   return { mounted, files, endpoints };
@@ -517,8 +517,8 @@ function build() {
   // 反向：契约声明了但工具定义没进 TOOL_DEFS
   // W10-01 — 定义来源扫描面含领域桶（packs/<domain>/tool-defs.js 随领域桶建立成为
   // 合法定义位置；扫描面与 tool-defs.js 聚合来源保持同构，防止搬移误报 dead_contract）
-  const defsDir = path.join(ROOT, 'host/server/agent-tools/tool-defs');
-  const packsDir = path.join(ROOT, 'host/server/packs');
+  const defsDir = path.join(ROOT, 'server/agent-tools/tool-defs');
+  const packsDir = path.join(ROOT, 'server/packs');
   const defsFiles = fs.existsSync(defsDir) ? fs.readdirSync(defsDir).filter((f) => f.endsWith('.js')).map((f) => path.basename(f, '.js')) : [];
   const packDefFiles = fs.existsSync(packsDir)
     ? fs.readdirSync(packsDir, { recursive: true })
@@ -529,12 +529,12 @@ function build() {
     if (toolNames.has(name)) continue;
     let owner = null;
     for (const domain of defsFiles) {
-      const t = src(`host/server/agent-tools/tool-defs/${domain}.js`) || '';
+      const t = src(`server/agent-tools/tool-defs/${domain}.js`) || '';
       if (t.includes(`"${name}"`) || t.includes(`'${name}'`)) { owner = domain; break; }
     }
     if (!owner) {
       for (const rel of packDefFiles) {
-        const t = src(`host/server/${rel}`) || '';
+        const t = src(`server/${rel}`) || '';
         if (t.includes(`"${name}"`) || t.includes(`'${name}'`)) { owner = rel; break; }
       }
     }
@@ -578,7 +578,7 @@ function build() {
   const routes = collectRoutes();
   const secondary = new Set();
   for (const f of routes.files) {
-    const t = src(`host/server/routes/${f}.js`) || '';
+    const t = src(`server/routes/${f}.js`) || '';
     for (const m of t.matchAll(/require\('\.\/(?:harness\/)?([\w-]+)'\)/g)) secondary.add(m[1]);
   }
   const unmounted = routes.files.filter((f) => !routes.mounted.includes(f) && f !== 'index' && !secondary.has(f));
@@ -619,7 +619,7 @@ function build() {
 
   // 在制面
   const dirty = [];
-  for (const dir of ['host/server', 'frontend/src', 'src']) {
+  for (const dir of ['server', 'frontend/src', 'src']) {
     try {
       const out = sh(['git', 'status', '--porcelain', '--', dir]).trim();
       if (out) dirty.push(...out.split('\n').map((l) => l.trim()));

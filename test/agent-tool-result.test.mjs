@@ -12,15 +12,15 @@ const TEST_DB_DIR = fsSync.mkdtempSync(path.join(os.tmpdir(), 'petri-agent-tool-
 process.env.PETRI_DB_PATH = path.join(TEST_DB_DIR, 'petri.db');
 
 bootstrapTestDb();
-const db = require('../host/server/db.js');
+const db = require('../server/db.js');
 // 单测绕过 server.js 启动；显式复用真实启动路径的 Plan 表初始化，确保干净工作树可运行。
-require('../host/server/ai-bridge.js');
+require('../server/ai-bridge.js');
 
 // BLOCK-104 增量 — run_tool 的工具事实源=已装插件（BLOCK-83 P4 核心树生信内容
 // 删除 + BLOCK-86 领域包封存后，deseq2 需装包才存在；ledger 在案「09-13 后即不可
 // 本机重采」）。approval 两段式测试依赖真实 run_tool 链，按装包态门控：
 // 未装包时 skip（可见计数），装包环境自动恢复运行。
-const { getPlugin } = require('../host/server/plugin-loader');
+const { getPlugin } = require('../server/plugin-loader');
 const DESEQ2_AVAILABLE = !!getPlugin('deseq2');
 const DESEQ2_SKIP = DESEQ2_AVAILABLE
   ? false
@@ -35,8 +35,8 @@ const {
   buildToolCallEvent,
   buildToolResultEvent,
   createToolActivityRecorder,
-} = require('../host/server/agent-tools');
-const { createToolTraceStore } = require('../host/server/agent-tools/tool-trace-store');
+} = require('../server/agent-tools');
+const { createToolTraceStore } = require('../server/agent-tools/tool-trace-store');
 
 after(() => {
   try {

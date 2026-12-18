@@ -519,12 +519,12 @@
       "count": 1
     }
   },
-  "host/server/agent-runner.js": {
+  "server/agent-runner.js": {
     "no-unused-vars": {
       "count": 2
     }
   },
-  "host/server/loop-orchestrator.js": {
+  "server/loop-orchestrator.js": {
     "no-unused-vars": {
       "count": 2
     }

@@ -9,7 +9,7 @@
  * 用法（在 require db.js 之前调用）：
  *   import { bootstrapTestDb } from './helpers/bootstrap-db.mjs';
  *   bootstrapTestDb(import.meta.url);
- *   const db = require('../host/server/db.js');
+ *   const db = require('../server/db.js');
  */
 
 import fs from 'node:fs';
@@ -25,7 +25,7 @@ export function bootstrapTestDb(prefix = 'petri-test-') {
   const tempDbDir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
   const dbPath = path.join(tempDbDir, 'petri.db');
   const Database = require(
-    path.resolve(__dirname, '..', '..', 'host', 'server', 'node_modules', 'better-sqlite3')
+    path.resolve(__dirname, '..', '..', 'server', 'node_modules', 'better-sqlite3')
   );
   const boot = new Database(dbPath);
   const migrationsDir = path.resolve(__dirname, '..', '..', 'src', 'migrations');

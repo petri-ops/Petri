@@ -19,7 +19,7 @@ const require = createRequire(import.meta.url);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-reasoning-'));
 process.env.PETRI_LOCAL_DATA_DIR = tmp;
 
-const reasoningConfig = require('../host/server/helpers/config/reasoning-config.js');
+const reasoningConfig = require('../server/helpers/config/reasoning-config.js');
 const thinking = require('../host/packages/kernel-adapters/providers/thinking-level.js');
 const CAPS = ['reasoning'];
 

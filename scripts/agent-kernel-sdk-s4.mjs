@@ -19,32 +19,32 @@ const checks = [];
 const gate = (name, ok, detail) => checks.push({ name, ok: Boolean(ok), detail: String(detail || '') });
 
 const MOVES = [
-  ['host/server/compat/llm-providers/model-profile.js', 'host/packages/kernel/model/model-profile.js'],
-  ['host/server/compat/llm-providers/protocol-conversion.js', 'host/packages/kernel/model/protocol-conversion.js'],
-  ['host/server/compat/llm-providers/protocol-usage.js', 'host/packages/kernel/model/protocol-usage.js'],
-  ['host/server/compat/llm-providers/stream-aggregate.js', 'host/packages/kernel/model/stream-aggregate.js'],
-  ['host/server/compat/llm-providers/dsml-guard.js', 'host/packages/kernel/model/dsml-guard.js'],
-  ['host/server/helpers/model/model-fallback-policy.js', 'host/packages/kernel/model/model-fallback-policy.js'],
-  ['host/server/helpers/model/model-timeout.js', 'host/packages/kernel/model/model-timeout.js'],
-  ['host/server/helpers/model/model-token-ratios.js', 'host/packages/kernel/model/model-token-ratios.js'],
-  ['host/server/helpers/model/run-usage.js', 'host/packages/kernel/model/run-usage.js'],
-  ['host/server/helpers/approval/command-risk-rules.js', 'host/packages/kernel/policy/command-risk-rules.js'],
-  ['host/server/helpers/approval/command-risk-spans.js', 'host/packages/kernel/policy/command-risk-spans.js'],
-  ['host/server/helpers/agent/agent-execution-policy.js', 'host/packages/kernel/agent/agent-execution-policy.js'],
-  ['host/server/helpers/agent/agent-pause.js', 'host/packages/kernel/agent/agent-pause.js'],
-  ['host/server/helpers/agent/agent-reconciliation.js', 'host/packages/kernel/agent/agent-reconciliation.js'],
-  ['host/server/helpers/agent/agent-task-lifecycle.js', 'host/packages/kernel/agent/agent-task-lifecycle.js'],
-  ['host/server/helpers/agent/context-freshness.js', 'host/packages/kernel/agent/context-freshness.js'],
-  ['host/server/helpers/agent/generation-intent.js', 'host/packages/kernel/agent/generation-intent.js'],
-  ['host/server/helpers/agent/json-schema-subset.js', 'host/packages/kernel/agent/json-schema-subset.js'],
-  ['host/server/helpers/agent/no-stream-subscriber.js', 'host/packages/kernel/agent/no-stream-subscriber.js'],
-  ['host/server/helpers/agent/prompt-enhance-retry.js', 'host/packages/kernel/agent/prompt-enhance-retry.js'],
-  ['host/server/helpers/agent/provider-tool-names.js', 'host/packages/kernel/agent/provider-tool-names.js'],
-  ['host/server/helpers/memory/memory-guard.js', 'host/packages/kernel/memory/memory-guard.js'],
-  ['host/server/helpers/memory/local-retrieval.js', 'host/packages/kernel/memory/local-retrieval.js'],
-  ['host/server/helpers/memory/embedding-dim-guard.js', 'host/packages/kernel/memory/embedding-dim-guard.js'],
-  ['host/server/helpers/loop-orchestrator/result-cards.js', 'host/packages/kernel/loop/result-cards.js'],
-  ['host/server/helpers/task/tool-job-lifecycle-registry.js', 'host/packages/kernel/task/tool-job-lifecycle-registry.js'],
+  ['server/compat/llm-providers/model-profile.js', 'host/packages/kernel/model/model-profile.js'],
+  ['server/compat/llm-providers/protocol-conversion.js', 'host/packages/kernel/model/protocol-conversion.js'],
+  ['server/compat/llm-providers/protocol-usage.js', 'host/packages/kernel/model/protocol-usage.js'],
+  ['server/compat/llm-providers/stream-aggregate.js', 'host/packages/kernel/model/stream-aggregate.js'],
+  ['server/compat/llm-providers/dsml-guard.js', 'host/packages/kernel/model/dsml-guard.js'],
+  ['server/helpers/model/model-fallback-policy.js', 'host/packages/kernel/model/model-fallback-policy.js'],
+  ['server/helpers/model/model-timeout.js', 'host/packages/kernel/model/model-timeout.js'],
+  ['server/helpers/model/model-token-ratios.js', 'host/packages/kernel/model/model-token-ratios.js'],
+  ['server/helpers/model/run-usage.js', 'host/packages/kernel/model/run-usage.js'],
+  ['server/helpers/approval/command-risk-rules.js', 'host/packages/kernel/policy/command-risk-rules.js'],
+  ['server/helpers/approval/command-risk-spans.js', 'host/packages/kernel/policy/command-risk-spans.js'],
+  ['server/helpers/agent/agent-execution-policy.js', 'host/packages/kernel/agent/agent-execution-policy.js'],
+  ['server/helpers/agent/agent-pause.js', 'host/packages/kernel/agent/agent-pause.js'],
+  ['server/helpers/agent/agent-reconciliation.js', 'host/packages/kernel/agent/agent-reconciliation.js'],
+  ['server/helpers/agent/agent-task-lifecycle.js', 'host/packages/kernel/agent/agent-task-lifecycle.js'],
+  ['server/helpers/agent/context-freshness.js', 'host/packages/kernel/agent/context-freshness.js'],
+  ['server/helpers/agent/generation-intent.js', 'host/packages/kernel/agent/generation-intent.js'],
+  ['server/helpers/agent/json-schema-subset.js', 'host/packages/kernel/agent/json-schema-subset.js'],
+  ['server/helpers/agent/no-stream-subscriber.js', 'host/packages/kernel/agent/no-stream-subscriber.js'],
+  ['server/helpers/agent/prompt-enhance-retry.js', 'host/packages/kernel/agent/prompt-enhance-retry.js'],
+  ['server/helpers/agent/provider-tool-names.js', 'host/packages/kernel/agent/provider-tool-names.js'],
+  ['server/helpers/memory/memory-guard.js', 'host/packages/kernel/memory/memory-guard.js'],
+  ['server/helpers/memory/local-retrieval.js', 'host/packages/kernel/memory/local-retrieval.js'],
+  ['server/helpers/memory/embedding-dim-guard.js', 'host/packages/kernel/memory/embedding-dim-guard.js'],
+  ['server/helpers/loop-orchestrator/result-cards.js', 'host/packages/kernel/loop/result-cards.js'],
+  ['server/helpers/task/tool-job-lifecycle-registry.js', 'host/packages/kernel/task/tool-job-lifecycle-registry.js'],
   ['host/shared-backend/canonical-json.js', 'host/packages/kernel/lib/canonical-json.js'],
   ['host/shared-backend/budget-constants.js', 'host/packages/kernel/lib/budget-constants.js'],
 ];
@@ -58,7 +58,7 @@ gate('extraction_surface_modules', Boolean(kernel.model && kernel.model.modelPro
 `movedFiles=${MOVES.length} movedLines=${movedLines} modules=model/policy/agent/memory/task/loop/lib`);
 
 gate('domain_validation_host_owned', !fs.existsSync(path.join(ROOT, 'host/packages/kernel/policy/upload-domain-validation.js'))
-  && read('host/server/helpers/approval/upload-domain-validation.js').includes('validateDomainUploads'),
+  && read('server/helpers/approval/upload-domain-validation.js').includes('validateDomainUploads'),
 'upload-domain-validation 归 Petri 宿主实现（kernel 零领域专属）');
 
 const shimChecks = MOVES.map(([oldRel, newRel]) => ({ oldRel, newRel, retired: !fs.existsSync(path.join(ROOT, oldRel)), exists: fs.existsSync(path.join(ROOT, newRel)) }));
@@ -66,8 +66,8 @@ gate('shims_retired', shimChecks.every((s) => s.retired && s.exists),
   `${shimChecks.filter((s) => s.retired && s.exists).length}/${shimChecks.length} old shims retired`);
 
 const envExcluded = [
-  ['host/server/compat/llm-providers/stream-stall-watchdog.js', 'stream-stall-watchdog'],
-  ['host/server/helpers/task/tool-retry-policy.js', 'tool-retry-policy'],
+  ['server/compat/llm-providers/stream-stall-watchdog.js', 'stream-stall-watchdog'],
+  ['server/helpers/task/tool-retry-policy.js', 'tool-retry-policy'],
 ];
 gate('env_coupled_not_in_kernel', envExcluded.every(([rel, marker]) => read(rel).includes('process.env') && read(rel).includes(marker))
   && !fs.existsSync(path.join(ROOT, 'host/packages/kernel/model/stream-stall-watchdog.js'))

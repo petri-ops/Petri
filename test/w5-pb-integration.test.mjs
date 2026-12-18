@@ -41,7 +41,7 @@ test('W5-16 打包态触发：resourcesPath 在场 + 缺 PETRI_DB_PATH → confi
       `delete process.env.PETRI_DB_PATH;`,
       `delete process.env.PETRI_LOCAL_DATA_DIR;`,
       `try {`,
-      `  require(${JSON.stringify(path.join(ROOT, 'host/server/config.js'))});`,
+      `  require(${JSON.stringify(path.join(ROOT, 'server/config.js'))});`,
       `  console.log('NO_THROW');`,
       `} catch (e) {`,
       `  console.log('THREW:' + String(e.message).slice(0, 80));`,
@@ -62,7 +62,7 @@ test('W5-12+W5-10 真后端：排水优雅退出（exit 0 + WAL 收敛）+ healt
   process.env.PETRI_LOCAL_REQUEST_TOKEN = env.token;
   // 生产契约：迁移先于后端（main.js 迁移子进程先行）——独立起 server.js 前先应用
   // src/migrations（projects 等表在此，运行时 DDL 不含它们）。
-  const Database = require_(path.join(ROOT, 'host/server/node_modules/better-sqlite3'));
+  const Database = require_(path.join(ROOT, 'server/node_modules/better-sqlite3'));
   {
     const db0 = new Database(env.dbPath);
     const migDir = path.join(ROOT, 'src', 'migrations');
@@ -71,7 +71,7 @@ test('W5-12+W5-10 真后端：排水优雅退出（exit 0 + WAL 收敛）+ healt
     }
     db0.close();
   }
-  const child = spawn(process.execPath, [path.join(ROOT, 'host/server/server.js')], {
+  const child = spawn(process.execPath, [path.join(ROOT, 'server/server.js')], {
     cwd: ROOT,
     env: {
       ...process.env,

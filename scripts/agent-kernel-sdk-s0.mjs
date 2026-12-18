@@ -16,17 +16,17 @@ const outDirArg = (args.find((a) => a.startsWith('--out=')) || '').slice('--out=
 const outDir = outDirArg ? path.resolve(ROOT, outDirArg) : path.join(ROOT, 'acceptance', 'agent-kernel-sdk-s0');
 
 const CANDIDATE_ROOTS = [
-  'host/server/compat/llm-providers',
-  'host/server/helpers/model',
-  'host/server/helpers/harness',
-  'host/server/helpers/loop-orchestrator',
-  'host/server/helpers/memory',
-  'host/server/helpers/observability',
-  'host/server/helpers/task',
-  'host/server/helpers/agent',
-  'host/server/helpers/approval',
-  'host/server/helpers/tools',
-  'host/server/helpers/tools-executor',
+  'server/compat/llm-providers',
+  'server/helpers/model',
+  'server/helpers/harness',
+  'server/helpers/loop-orchestrator',
+  'server/helpers/memory',
+  'server/helpers/observability',
+  'server/helpers/task',
+  'server/helpers/agent',
+  'server/helpers/approval',
+  'server/helpers/tools',
+  'server/helpers/tools-executor',
 ];
 const CANDIDATE_FILES = [
   'host/packages/kernel/loop/loop-contract.js',
@@ -40,13 +40,13 @@ const CANDIDATE_FILES = [
   'host/packages/kernel/lib/redaction.js',
   'host/packages/kernel/lib/canonical-json.js',
   'host/packages/kernel/lib/budget-constants.js',
-  'host/server/helpers/agent-resilience.js',
-  'host/server/helpers/agent-loop-helpers.js',
-  'host/server/helpers/conversation-compaction.js',
-  'host/server/helpers/message-trimmer.js',
-  'host/server/helpers/token-estimator.js',
-  'host/server/helpers/tools-executor.js',
-  'host/server/agent-tools/tool-contract-v2.js',
+  'server/helpers/agent-resilience.js',
+  'server/helpers/agent-loop-helpers.js',
+  'server/helpers/conversation-compaction.js',
+  'server/helpers/message-trimmer.js',
+  'server/helpers/token-estimator.js',
+  'server/helpers/tools-executor.js',
+  'server/agent-tools/tool-contract-v2.js',
 ];
 
 const S1_BATCH = [
@@ -59,9 +59,9 @@ const S1_BATCH = [
   'host/packages/kernel/loop/loop-checkpoint.js',
   'host/shared-backend/loop-stall-resume.js',
   'host/packages/kernel/lib/redaction.js',
-  'host/server/helpers/harness/approval-tiers.js',
-  'host/server/helpers/harness/artifact-verify.js',
-  'host/server/helpers/harness/harness-state.js',
+  'server/helpers/harness/approval-tiers.js',
+  'server/helpers/harness/artifact-verify.js',
+  'server/helpers/harness/harness-state.js',
 ];
 
 function walkJs(dirRel, out) {

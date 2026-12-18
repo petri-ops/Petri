@@ -27,7 +27,7 @@ process.env.PETRI_DB_PATH = path.join(tmpRoot, 'agent-tasks.db');
 const DATA_DIR = path.join(tmpRoot, 'local-data');
 process.env.PETRI_LOCAL_DATA_DIR = DATA_DIR;
 
-const store = require(resolve('host/server/agent-task-store'));
+const store = require(resolve('server/agent-task-store'));
 const { createIoTranscriptSink, readLastRecord } = require(
   resolve('host/packages/kernel-adapters/providers/io-transcript.js')
 );
@@ -78,7 +78,7 @@ function apiGet(pathname, { userId } = {}) {
 
 before(async () => {
   const express = require('express');
-  const route = require(resolve('host/server/routes/ai-agent/resume.js'));
+  const route = require(resolve('server/routes/ai-agent/resume.js'));
   const app = express();
   app.use(express.json({ limit: '256kb' }));
   app.use((req, _res, next) => {
@@ -90,7 +90,7 @@ before(async () => {
     // 测试注入：不触达真实 provider；记录调用参数并模拟正常完成
     runAgentLoop(opts) {
       stubLoopCalls.push(opts);
-      const runtime = require(resolve('host/server/helpers/runtime.js'));
+      const runtime = require(resolve('server/helpers/runtime.js'));
       try { runtime.aiTaskConcurrencyRelease(opts.userId, opts.taskId); } catch {}
       return Promise.resolve({ assistantText: 'resumed-done' });
     },

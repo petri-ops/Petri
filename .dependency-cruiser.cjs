@@ -8,7 +8,7 @@
  *   R3 后端（core/）禁止 import Electron 主进程（src/）——core 由独立 node 进程
  *      运行，反向依赖即架构破坏；
  *   R4 前端禁止 import 后端源码（core/）——前后端边界是 REST/API，不是源码共享；
- *   R5 Electron 主进程（src/）禁止 import 后端实现（host/server/**）——
+ *   R5 Electron 主进程（src/）禁止 import 后端实现（server/**）——
  *      后端生命周期由 backend-proc-manager 独立管理（单后端收敛 BLOCK-30 承诺）。
  * D4 裁决：先 report-only 一轮清误报，然后 blocked 转门禁（npm run quality:arch）。
  */
@@ -40,7 +40,7 @@ module.exports = {
     },
     {
       name: 'R4-frontend-no-backend-source',
-      comment: '前后端边界是 REST/API，前端禁止 import 后端实现（host/server）；host/packages/** 与 host/shared-packages/** 是前后端共享层，合法。',
+      comment: '前后端边界是 REST/API，前端禁止 import 后端实现（server）；host/packages/** 与 host/shared-packages/** 是前后端共享层，合法。',
       severity: 'error',
       from: { path: '^frontend/src' },
       to: { path: '^host', pathNot: ['host/packages/', 'host/shared-packages/'] },
@@ -50,14 +50,14 @@ module.exports = {
       comment: '后端生命周期归 backend-proc-manager，主进程禁止 import 后端实现',
       severity: 'error',
       from: { path: '^src' },
-      to: { path: '^host/server' },
+      to: { path: '^server' },
     },
     {
       name: 'R6-kernel-no-domain-pack-direct',
       comment: 'W10-01 领域桶边界：内核机器层（agent-runner / loop-orchestrator / helpers/system-prompt）禁直引 packs/ 领域模块——领域消费面收敛到 agent-tools barrel 与 registry 单入口（runner/loop 经 barrel 拿领域符号，W10-06 解反向依赖）。新豁免走 pathNot 登记制，逐条留因。',
       severity: 'error',
       from: {
-        path: '^host/server/(agent-runner\\.js|loop-orchestrator\\.js|helpers/system-prompt\\.js)$',
+        path: '^server/(agent-runner\\.js|loop-orchestrator\\.js|helpers/system-prompt\\.js)$',
       },
       to: { path: '/packs/' },
     },

@@ -21,7 +21,7 @@ function sha256(content) {
 function makeSlot(storeRoot, version, extraFiles = {}) {
   const src = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-dual-src-'));
   const files = {
-    'host/server/server.js': `// server ${version}\n`,
+    'server/server.js': `// server ${version}\n`,
     'frontend/dist/index.html': `<html>${version}</html>`,
     'src/migrations/001_init.sql': 'CREATE TABLE t (id INTEGER);\n',
     ...extraFiles,
@@ -41,7 +41,7 @@ function makeSlot(storeRoot, version, extraFiles = {}) {
     minShellVersion: SHELL,
     ipcContractVersion: IPC,
     depsDigest: 'a'.repeat(64),
-    entrypoints: { server: 'host/server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
+    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
     files: entries,
     builtAt: '2026-12-17T00:00:00.000Z',
     channel: 'test',

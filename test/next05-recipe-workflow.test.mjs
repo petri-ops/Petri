@@ -6,7 +6,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const runner = require('../host/server/helpers/automation/workflow-runner.js');
+const runner = require('../server/helpers/automation/workflow-runner.js');
 const SOURCE = fs.readFileSync(path.resolve('resources/model3d/workflows/recipe-build.js'), 'utf8');
 
 function root() {

@@ -10,8 +10,8 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { ModelGateway } = require('../host/packages/kernel-adapters/providers/model-gateway.js');
-const { embeddingRoleAvailable } = require('../host/server/helpers/memory/embedding-availability.js');
-const { computeVisionConfigured } = require('../host/server/routes/ai-settings-api.js');
+const { embeddingRoleAvailable } = require('../server/helpers/memory/embedding-availability.js');
+const { computeVisionConfigured } = require('../server/routes/ai-settings-api.js');
 
 function createGateway(settings) {
   const calls = [];

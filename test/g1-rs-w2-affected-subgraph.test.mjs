@@ -16,7 +16,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf-8');
 
 test('W2 HK-01：affected-subgraph 规划真实存在——workflow DAG BFS + fail-closed 缺 DAG', () => {
-  const { computeResultAffectedSubgraph } = require(path.join(ROOT, 'host/server/domain/result-edit-intent.js'));
+  const { computeResultAffectedSubgraph } = require(path.join(ROOT, 'server/domain/result-edit-intent.js'));
   const bad = computeResultAffectedSubgraph({ editClass: 'scientific_recompute', workflowPlan: null });
   assert.equal(bad.ok, false);
   assert.ok(bad.diagnostics.some((d) => /workflow_dag_missing/.test(d.code || d.message || '')));
@@ -40,18 +40,18 @@ test('W2 HK-01：affected-subgraph 规划真实存在——workflow DAG BFS + fa
 
 test('W2 HK-01：affected 契约被产品链多端消费（非 harness 拼装）', () => {
   // 规划 → 回执
-  const ctxEdit = read('host/server/packs/result/result-context-edit-tools.js');
+  const ctxEdit = read('server/packs/result/result-context-edit-tools.js');
   assert.match(ctxEdit, /affectedScope:\s*planned\.intent\?\.affectedScope/);
   // 解释/门控
-  const controls = read('host/server/domain/result-edit-controls.js');
+  const controls = read('server/domain/result-edit-controls.js');
   assert.match(controls, /explainEditImpact/);
   assert.match(controls, /current_result_only.*workflow_subgraph/);
   // replay 传播
-  const replay = read('host/server/domain/result-replay-service.js');
+  const replay = read('server/domain/result-replay-service.js');
   assert.match(replay, /createReplayIntent/);
   assert.match(replay, /affectedScope:\s*workflowSubgraph/);
   // 落 changeset validationSummary
-  const changeset = read('host/server/domain/result-changeset-service.js');
+  const changeset = read('server/domain/result-changeset-service.js');
   assert.match(changeset, /affectedScope:\s*input\.intent\.affectedScope/);
   // 前端可见（产品 UI 而非只有后端）
   const ui = read('frontend/src/components/artifact-core/ResultStudioChangeSetPanel.tsx');
@@ -59,7 +59,7 @@ test('W2 HK-01：affected 契约被产品链多端消费（非 harness 拼装）
 });
 
 test('W2 HK-01：affected scope 白名单零放宽（只允许三种诚实边界）', () => {
-  const { validateResultEditIntent } = require(path.join(ROOT, 'host/server/domain/result-edit-intent.js'));
+  const { validateResultEditIntent } = require(path.join(ROOT, 'server/domain/result-edit-intent.js'));
   const base = {
     contractVersion: '1', intentId: 'intent_w2', artifactRef: { artifactId: 'a', revisionId: 'r' },
     requestedOutcome: 'x', editClass: 'view_only', affectedNodeIds: ['a'],

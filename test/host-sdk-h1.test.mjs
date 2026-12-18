@@ -145,8 +145,8 @@ test('H1 包面与边界：0.x 包元数据、导出、README/CHANGELOG、协议
   assert.deepEqual([...hostProtocol.HOST_PROTOCOL_KINDS], schema.properties.kind.enum);
   assert.ok(read('host/packages/kernel-sdk-ts/index.ts').includes("require('./protocol.js')"), 'TS 薄 client 复用 protocol core');
   assert.ok(read('host/packages/host-protocol/lib/client.js').includes("../kernel-sdk-ts/protocol.js"), 'host-protocol 复用 protocol core');
-  assert.equal(fs.existsSync(path.join(ROOT, 'host/server/kernel-protocol/client.js')), false, 'H5：旧 client shim 已退役删除');
-  assert.ok(read('host/server/kernel-protocol/service.js').includes("packages/host-protocol/index.js"), 'Petri service 直连 @petri/host-protocol 公共入口');
+  assert.equal(fs.existsSync(path.join(ROOT, 'server/kernel-protocol/client.js')), false, 'H5：旧 client shim 已退役删除');
+  assert.ok(read('server/kernel-protocol/service.js').includes("packages/host-protocol/index.js"), 'Petri service 直连 @petri/host-protocol 公共入口');
   const hostProtocolSources = ['host/packages/host-protocol/index.js', 'host/packages/host-protocol/lib/client.js', 'host/packages/host-protocol/lib/stream.js', 'host/packages/host-protocol/lib/node-transport.js'].map(read).join('\n');
   assert.equal(/require\(['"](?:\.\.\/)*kernel\/|require\(['"]@petri\/kernel/.test(hostProtocolSources), false, 'host-protocol 不得 require kernel 运行时');
   assert.equal(/process\.env/.test(hostProtocolSources), false, 'host-protocol 不读 env');
@@ -451,8 +451,8 @@ test('host-run-state：eventBridge 消费 streamTaskEvents、410→snapshot_requ
 });
 
 test('Petri 纯宿主公共入口：旧 client shim 退役，service 直连 host-protocol 公共 API', () => {
-  assert.equal(fs.existsSync(path.join(ROOT, 'host/server/kernel-protocol/client.js')), false);
-  const serviceSource = read('host/server/kernel-protocol/service.js');
+  assert.equal(fs.existsSync(path.join(ROOT, 'server/kernel-protocol/client.js')), false);
+  const serviceSource = read('server/kernel-protocol/service.js');
   assert.ok(serviceSource.includes("packages/host-protocol/index.js"));
   assert.equal(serviceSource.includes("require('./client')"), false);
   const client = hostProtocol.createHostProtocolClient({ endpoint: { host: '127.0.0.1', port: 47890 }, token: 'fake' });

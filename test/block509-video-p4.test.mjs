@@ -9,8 +9,8 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const H = require('../host/server/helpers/media/video-brief-spec.js');
-const P0 = require('../host/server/helpers/media/video-compose.js');
+const H = require('../server/helpers/media/video-brief-spec.js');
+const P0 = require('../server/helpers/media/video-compose.js');
 
 const base = {
   topic: '为什么卫星能绕地球转',

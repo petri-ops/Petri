@@ -25,7 +25,7 @@ const __bioPackStale = (() => {
 })();
 const __bioSkipOpt = __bioPackStale ? 'W3-06 跨仓票：sibling petri-pack-bio 未同步停用契约' : false;
 
-const { loadPackContributions } = require(path.join(root, 'host/server/helpers/pack-contributions.js'));
+const { loadPackContributions } = require(path.join(root, 'server/helpers/pack-contributions.js'));
 const candidates = [
   process.env.PETRI_BIO_PACK_ROOT,
   path.resolve(root, '..', 'petri-pack-bio'),

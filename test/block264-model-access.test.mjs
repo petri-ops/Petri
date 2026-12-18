@@ -26,8 +26,8 @@ process.env.PETRI_DB_PATH = path.join(tempDir, 'x.db');
 }
 
 const express = require('express');
-const modelAccess = require('../host/server/helpers/model/model-access.js');
-const { registerAiSettingsRoutes } = require('../host/server/routes/ai-settings-api.js');
+const modelAccess = require('../server/helpers/model/model-access.js');
+const { registerAiSettingsRoutes } = require('../server/routes/ai-settings-api.js');
 
 test.after(() => {
   try { fs.rmSync(tempDir, { recursive: true, force: true }); } catch { /* best-effort */ }

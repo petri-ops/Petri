@@ -38,12 +38,12 @@ before(async () => {
   const { runMigrations } = require(resolve('src/migration-runner.js'));
   // W5-05 起含 await 点（迁移前备份）——必须 await 完成态再 require db
   await runMigrations(dbPath, resolve('src/migrations'));
-  require(resolve('host/server/helpers/conversations'));
-  adb = require(resolve('host/server/db')).getAsyncDatabase();
+  require(resolve('server/helpers/conversations'));
+  adb = require(resolve('server/db')).getAsyncDatabase();
   const express = require('express');
   const app = express();
   app.use((req, _res, next) => { req.user = { id: USER_ID }; next(); });
-  require(resolve('host/server/routes/ai-conversations.js'))(app);
+  require(resolve('server/routes/ai-conversations.js'))(app);
   await new Promise((done) => {
     server = app.listen(0, '127.0.0.1', () => {
       baseUrl = `http://127.0.0.1:${server.address().port}`;

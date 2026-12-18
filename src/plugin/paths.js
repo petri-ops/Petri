@@ -22,18 +22,18 @@ const path = require('path');
 const fs = require('fs');
 
 function resolveServerDir() {
-  // 开发模式：从 src/ 向上一级到 desktop 仓根，再进 host/server（domain/compat/governance 实体子域）
+  // 开发模式：从 src/ 向上一级到 desktop 仓根，再进 server（domain/compat/governance 实体子域）
   if (app && !app.isPackaged) {
-    const devPath = path.resolve(__dirname, '..', '..', 'host', 'server');
+    const devPath = path.resolve(__dirname, '..', '..', 'server');
     if (fs.existsSync(devPath)) return devPath;
   }
   // 打包模式：core 在 extraResources/core 下
   if (process.resourcesPath) {
-    const pkgPath = path.join(process.resourcesPath, 'host', 'server');
+    const pkgPath = path.join(process.resourcesPath, 'server');
     if (fs.existsSync(pkgPath)) return pkgPath;
   }
   // 兜底：回退到开发模式路径（即使 fs.existsSync 失败，让 require 抛错更明确）
-  return path.resolve(__dirname, '..', '..', 'host', 'server');
+  return path.resolve(__dirname, '..', '..', 'server');
 }
 
 function resolveLibsDir() {

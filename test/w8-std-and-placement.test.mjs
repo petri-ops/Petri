@@ -20,7 +20,7 @@ test('W8-08 std isPlainObject 语义与既有实现逐字一致', () => {
   assert.equal(isPlainObject(null), false);
   assert.equal(isPlainObject('x'), false);
   // HOST-REFACTOR-BF C：旧路径薄 shim 已退场（helper 文件不存在），直接消费 kernel 真源
-  assert.equal(fs.existsSync(path.join(ROOT, 'host/server/helpers/agent/json-schema-subset.js')), false, '旧 thin shim 应已退场');
+  assert.equal(fs.existsSync(path.join(ROOT, 'server/helpers/agent/json-schema-subset.js')), false, '旧 thin shim 应已退场');
   const caller = read('host/packages/kernel/agent/json-schema-subset.js');
   assert.match(caller, /require\('\.\.\/\.\.\/std\/is-plain-object'\)/);
   assert.doesNotMatch(caller, /^function isPlainObject\(/m);
@@ -36,7 +36,7 @@ test('W8-08 helpers + shared-backend 不再保留 isPlainObject 本地实现（2
       if (e.name.endsWith('.js') && defRe.test(read(rel))) bad.push(rel);
     }
   };
-  for (const root of ['host/server/helpers', 'host/server/domain', 'host/server/compat', 'host/server/governance', 'libs/libcore']) walk(root);
+  for (const root of ['server/helpers', 'server/domain', 'server/compat', 'server/governance', 'libs/libcore']) walk(root);
   assert.deepEqual(bad, [], `仍存在本地 isPlainObject 实现（应 require std 单源）:\n  ${bad.join('\n  ')}`);
 });
 

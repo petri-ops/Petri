@@ -12,7 +12,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 test('W8-15 files.js：显式 limit 经 clampInteger，保留不传=全量', () => {
-  const src = read('host/server/routes/files.js');
+  const src = read('server/routes/files.js');
   assert.match(src, /clampInteger/);
   assert.equal((src.match(/clampInteger\(/g) || []).length >= 2, true);
   assert.match(src, /req\.query\.limit === undefined \? 0 :/);
@@ -20,9 +20,9 @@ test('W8-15 files.js：显式 limit 经 clampInteger，保留不传=全量', () 
 
 test('W8-15 其余三处边界：task-actions/notices/spawn-agent-tools 均用 clampInteger', () => {
   for (const rel of [
-    'host/server/routes/ai-agent/task-actions.js',
-    'host/server/routes/harness/notices.js',
-    'host/server/agent-tools/spawn-agent-tools.js',
+    'server/routes/ai-agent/task-actions.js',
+    'server/routes/harness/notices.js',
+    'server/agent-tools/spawn-agent-tools.js',
   ]) {
     assert.match(read(rel), /clampInteger/, `${rel} 未钳制`);
   }

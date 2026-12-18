@@ -4,7 +4,7 @@
   "updatedAt": "2026-12-08",
   "total": 131,
   "targets": [
-    "host/server/db.js",
-    "host/server/agent-task-store.js"
+    "server/db.js",
+    "server/agent-task-store.js"
   ]
 }

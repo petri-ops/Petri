@@ -63,7 +63,7 @@ try {
     && terminalPublishes.join(',') === 'j1:completed,j1:failed'
     && !read(`${AD}/observability/job-events.js`).includes("require('../event-bus'")
     && !read(`${AD}/observability/funnel-log.js`).includes("require('../../db')")
-    && read('host/server/helpers/observability/funnel-log.js').includes('createFunnelLog'),
+    && read('server/helpers/observability/funnel-log.js').includes('createFunnelLog'),
   `published=${published.length} ttfs=${ttfs.ttfsMs} terminal=${terminalPublishes.join(',')}`);
 
   // 2. memory-vectors / agent-resilience / conversation-compaction
@@ -185,14 +185,14 @@ try {
     typeof support.getToolConfig === 'function' && typeof finalizer.createJobRunFinalizer === 'function'
     && reportPayload && reportPayload.ok === true && reportPayload.fileName === 'report.html'
     && dispatch.runtime.overridden === true && dispatch.runtime.runtimeBin === '/opt/custom/R'
-    && typeof require(path.join(ROOT, 'host/server/helpers/tools-executor/job-support.js')).createJobSupport === 'function'
-    && typeof require(path.join(ROOT, 'host/server/helpers/tools-executor/job-run-finalizer.js')).createJobRunFinalizer === 'function'
-    && typeof require(path.join(ROOT, 'host/server/helpers/tools-executor/private-file-handlers.js')).createPrivateFileHandlers === 'function'
-    && typeof require(path.join(ROOT, 'host/server/helpers/tools-executor/ssh-direct-cluster.js')).createSshDirectCluster === 'function',
+    && typeof require(path.join(ROOT, 'server/helpers/tools-executor/job-support.js')).createJobSupport === 'function'
+    && typeof require(path.join(ROOT, 'server/helpers/tools-executor/job-run-finalizer.js')).createJobRunFinalizer === 'function'
+    && typeof require(path.join(ROOT, 'server/helpers/tools-executor/private-file-handlers.js')).createPrivateFileHandlers === 'function'
+    && typeof require(path.join(ROOT, 'server/helpers/tools-executor/ssh-direct-cluster.js')).createSshDirectCluster === 'function',
   `report=${reportPayload && reportPayload.fileName} override=${dispatch.runtime.runtimeBin}`);
 
   // 4. tools-executor core
-  const oldCore = require(path.join(ROOT, 'host/server/helpers/tools-executor.js'));
+  const oldCore = require(path.join(ROOT, 'server/helpers/tools-executor.js'));
   const coreAdapter = require(path.join(ROOT, `${AD}/tools/tools-executor.js`));
   const noop = () => {};
   const fakeResultFiles = Object.fromEntries([
@@ -211,7 +211,7 @@ try {
     preflight: { evaluateRuntimePreflight: () => ({ ready: true }), HEARTBEAT_INTERVAL_MS: 1, TOOL_LIFECYCLE: {} },
     activeJob: fakeActiveJob,
   });
-  const binderText = read('host/server/helpers/tools-executor.js');
+  const binderText = read('server/helpers/tools-executor.js');
   const adapterText = read(`${AD}/tools/tools-executor.js`);
   gate('tools_executor_core_adapter',
     typeof oldCore.createToolsExecutor === 'function' && Object.keys(oldCore._test).length === 26

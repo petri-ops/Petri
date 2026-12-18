@@ -10,7 +10,7 @@
  */
 
 // 执行器注册表
-const { registerExecutor } = require('../../host/server/compat/executors');
+const { registerExecutor } = require('../../server/compat/executors');
 
 // 存储注册表
 const { registerStorage, setActiveStorage, declareStorageCapabilities } = require('./storage');
@@ -23,14 +23,14 @@ function initSharedBackend() {
 
   // ── 注册执行器 ──────────────────────────────────────────────
   try {
-    const { RExecutor } = require('../../host/server/compat/executors/r-executor');
+    const { RExecutor } = require('../../server/compat/executors/r-executor');
     registerExecutor(new RExecutor());
   } catch (e) {
     console.warn('[init] R executor registration failed:', e.message);
   }
 
   try {
-    const { PythonExecutor } = require('../../host/server/compat/executors/py-executor');
+    const { PythonExecutor } = require('../../server/compat/executors/py-executor');
     registerExecutor(new PythonExecutor());
   } catch (e) {
     console.warn('[init] Python executor registration failed:', e.message);

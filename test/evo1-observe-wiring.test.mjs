@@ -17,7 +17,7 @@ const req = createRequire(import.meta.url);
 const {
   INCIDENT_SOURCES, recordIncident, incidentWriteStats,
   _setIncidentDb, _resetIncidentStats
-} = req(path.resolve(ROOT, 'host/server/helpers/observability/incident-log.js'));
+} = req(path.resolve(ROOT, 'server/helpers/observability/incident-log.js'));
 
 function makeFakeDb({ throwOnRun = false } = {}) {
   const rows = [];
@@ -100,31 +100,31 @@ describe('EVO-1 · 5 类 catch 点旁路接线（源级断言）', () => {
   const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
   it('8 fatal：loop-orchestrator 在 catch 后接线，覆盖两条赋值路径且排除取消', () => {
-    const s = read('host/server/loop-orchestrator.js');
+    const s = read('server/loop-orchestrator.js');
     assert.match(s, /source:\s*'fatal',[\s\S]{0,500}context:\s*\{[^}]*cancellationObserved/);
     assert.match(s, /providerFailureReason \? 'provider_failure' : 'harness_catch'/);
   });
 
   it('9 tool_failure：tool-execution.js appendTrace 内接线', () => {
-    const s = read('host/server/agent-tools/tool-execution.js');
+    const s = read('server/agent-tools/tool-execution.js');
     assert.match(s, /function appendTrace[\s\S]{0,700}recordIncident\(\{[\s\S]{0,120}source:\s*'tool_failure'/);
   });
 
   it('10 sse_reason：events.js sseSend 内 reasonCode 窄守卫', () => {
-    const s = read('host/server/routes/ai-agent/events.js');
+    const s = read('server/routes/ai-agent/events.js');
     // sseSend 定义后用 reasonCode 守卫，守卫体内记 sse_reason（三段各自就近匹配，避免跨文件头跨度）
     assert.match(s, /const sseSend = \(obj\) => \{[\s\S]{0,600}obj\.reasonCode/);
     assert.match(s, /source:\s*'sse_reason',[\s\S]{0,300}context:\s*\{ taskId \}/);
   });
 
   it('11 stall：loop-orchestrator _emit 旁路捕获三类 stall 事件', () => {
-    const s = read('host/server/loop-orchestrator.js');
+    const s = read('server/loop-orchestrator.js');
     assert.match(s, /source:\s*'stall'/);
     assert.match(s, /provider_retry[\s\S]{0,400}stream_stall[\s\S]{0,400}stall_resume_exhausted/);
   });
 
   it('12 reject：system-prompt loadRejectEntries 接线（R5 避 src/ipc）', () => {
-    const s = read('host/server/helpers/system-prompt.js');
+    const s = read('server/helpers/system-prompt.js');
     assert.match(s, /source:\s*'reject',[\s\S]{0,400}working_tree_review/);
     assert.match(s, /_EVO_SEEN_REJECTS\.has\(rejectKey\)/);
     assert.match(s, /require\('\.\/observability\/incident-log'\)\.recordIncident/);

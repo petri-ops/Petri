@@ -15,7 +15,7 @@ process.env.PETRI_LOCAL_DATA_DIR = join(tempRoot, 'local-data');
 
 const require = createRequire(import.meta.url);
 {
-  const Database = require(resolve(__dirname, '..', 'host', 'server', 'node_modules', 'better-sqlite3'));
+  const Database = require(resolve(__dirname, '..', 'server', 'node_modules', 'better-sqlite3'));
   const boot = new Database(process.env.PETRI_DB_PATH);
   const migDir = resolve(__dirname, '..', 'src', 'migrations');
   for (const f of require('node:fs').readdirSync(migDir).filter((f) => f.endsWith('.sql')).sort()) {
@@ -23,8 +23,8 @@ const require = createRequire(import.meta.url);
   }
   boot.close();
 }
-const { createProjectNoticeStore } = require('../host/server/helpers/storage/project-notices.js');
-const db = require('../host/server/db');
+const { createProjectNoticeStore } = require('../server/helpers/storage/project-notices.js');
+const db = require('../server/db');
 
 test('project-notices：插入/未读计数/项目隔离/全部已读', () => {
   const store = createProjectNoticeStore(db.getDatabase());

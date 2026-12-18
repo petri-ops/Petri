@@ -7,7 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const R_SERVER = resolve(__dirname, '..', 'host', 'server');
+const R_SERVER = resolve(__dirname, '..', 'server');
 const require = createRequire(import.meta.url);
 
 // BLOCK-52 收口顺手修（存量基建，与 agent-vision.test.mjs 同一修法）：自举临时 DB
@@ -38,9 +38,9 @@ const {
   getProviderToolDefs,
   getToolContract,
   getToolRegistry,
-} = require('../host/server/agent-tools/registry.js');
-const { getProviderToolDefs: getToolDefs } = require('../host/server/agent-tools/registry.js');
-const { dispatchTool } = require('../host/server/agent-tools/index.js');
+} = require('../server/agent-tools/registry.js');
+const { getProviderToolDefs: getToolDefs } = require('../server/agent-tools/registry.js');
+const { dispatchTool } = require('../server/agent-tools/index.js');
 const { DeepSeekProvider } = require('../host/packages/kernel-adapters/providers/deepseek.js');
 const {
   openAIToAnthropicRequest,
@@ -110,7 +110,7 @@ test('agent registry pairs every model-visible definition with one handler and c
   // 数量同源断言：工具集随工作包增长（BLOCK-69/77/78/85…），硬编码数字已两次漂移。
   // 改为与 defs 总数对齐 + 去重断言；三表失配仍由 buildToolRegistry 的互查 throw 覆盖。
   const defCount = (() => {
-    const { TOOL_DEFS } = require('../host/server/agent-tools/tool-defs.js');
+    const { TOOL_DEFS } = require('../server/agent-tools/tool-defs.js');
     return TOOL_DEFS.length;
   })();
   assert.equal(registry.length, defCount);
@@ -177,8 +177,8 @@ test('risk tier allowlist cannot be extended by registry consumers', () => {
 test('schema-first loading does not capture partial act helper exports', () => {
   const script = `
     (async () => {
-      const { getProviderToolDefs: getToolDefs } = require('./host/server/agent-tools/registry.js');
-      const actTools = require('./host/server/agent-tools/act-tools.js');
+      const { getProviderToolDefs: getToolDefs } = require('./server/agent-tools/registry.js');
+      const actTools = require('./server/agent-tools/act-tools.js');
       // BLOCK-99 G4：空间管理会话台工具族 71 件；BLOCK-116 W2（BK-04）决策观测 +2 = 73；
       // BLOCK-121 P2（B1）result_summary +1 = 74；BLOCK-124（C-13）codegraph +2 = 76；
       // BLOCK-157 W1（KNW-1）skill_discover/skill_get +2 = 78；BLOCK-164 W1 federation_list_peers +1 = 79；
@@ -236,11 +236,11 @@ test('retired learning handlers remain outside the Agent registry and dispatcher
 
 test('BLOCK-99 G4 knowledge-console subset filters to the knowledge whitelist and leaves other contexts untouched', () => {
   const all = getToolDefs();
-  const { resolveToolDefsForContext, KNOWLEDGE_CONSOLE_TOOL_NAMES } = require('../host/server/agent-tools/knowledge-console-tools.js');
+  const { resolveToolDefsForContext, KNOWLEDGE_CONSOLE_TOOL_NAMES } = require('../server/agent-tools/knowledge-console-tools.js');
   // 未命中 toolSubset：非会话台上下文互不受 toolSubset 影响（同长度）。
   // W10-02 — 域可用性过滤叠加后，基线=全量减登记域不可用工具（fail-open：
   // 本机探测可用则等于全量；PETRI_TOOL_DEFS_FULL=1 时恒等于全量）。
-  const av = require('../host/server/packs/domain-availability.js');
+  const av = require('../server/packs/domain-availability.js');
   const baseline = av.filterToolDefsByAvailability(all).defs.length;
   assert.equal(resolveToolDefsForContext({}, all).length, baseline);
   assert.equal(resolveToolDefsForContext({ toolSubset: 'unknown-value' }, all).length, baseline);

@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const readJson = (rel) => JSON.parse(read(rel));
-const Database = require(path.join(ROOT, 'host/server/node_modules/better-sqlite3'));
+const Database = require(path.join(ROOT, 'server/node_modules/better-sqlite3'));
 const hostRuntime = require(path.join(ROOT, 'host/packages/host-runtime/index.js'));
 const hostPolicy = require(path.join(ROOT, 'host/packages/host-policy/index.js'));
 const hostTools = require(path.join(ROOT, 'host/packages/host-tools/index.js'));

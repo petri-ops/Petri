@@ -13,7 +13,7 @@
  * fails closed. The developer database and ~/Documents/Petri-Local are never
  * touched.
  *
- * WHY A CHILD PROCESS: host/server/config.js and host/server/db.js snapshot
+ * WHY A CHILD PROCESS: server/config.js and server/db.js snapshot
  * the environment at module load, and mcp/registry.js computes its jobs dir at
  * load too. A caller that already required any of them would bind the run to
  * real paths no matter what we assign afterwards. Running the tools in a fresh
@@ -125,8 +125,8 @@ async function runStepsInChild() {
   const require = createRequire(import.meta.url);
   const spec = JSON.parse(process.argv[process.argv.indexOf('--child') + 1]);
 
-  const { tool_run_tool: runTool } = require(path.join(REPO_ROOT, 'host', 'server', 'agent-tools', 'learning.js'));
-  const db = require(path.join(REPO_ROOT, 'host', 'server', 'db.js'));
+  const { tool_run_tool: runTool } = require(path.join(REPO_ROOT, 'server', 'agent-tools', 'learning.js'));
+  const db = require(path.join(REPO_ROOT, 'server', 'db.js'));
 
   // Package-aware inputs: the demo CSVs live in the bio domain pack since
   // BLOCK-83. resolveBioPackRoot() honors PETRI_BIO_PACK_ROOT, which the parent

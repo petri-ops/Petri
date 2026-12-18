@@ -24,7 +24,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'acceptance/post-s7-2026-11-10/h9/big-file-anchor.json');
 
 export const BIG_FILES = [
-  'host/server/loop-orchestrator.js',
+  'server/loop-orchestrator.js',
   'frontend/src/components/copilot/SimpleChat.tsx',
   'frontend/src/pages/project-workspace.tsx',
   'frontend/src/components/desktop/WorkingTreeReview/ReviewMode.tsx',

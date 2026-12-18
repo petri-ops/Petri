@@ -44,7 +44,7 @@ test('BLOCK-326 ① SIGTERM 后 petri-server 进程限时退出', async () => {
     boot.close();
   }
   const port = await freePort();
-  const child = spawn(process.execPath, [path.join(root, 'host', 'server', 'server.js')], {
+  const child = spawn(process.execPath, [path.join(root, 'server', 'server.js')], {
     env: { ...process.env, PETRI_DB_PATH: dbPath, PETRI_LOCAL_DATA_DIR: path.join(tempDir, 'data'), R_SERVER_PORT: String(port) },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -128,7 +128,7 @@ test('BLOCK-326 ⑤ decision-api no_key 早退也落 degraded 台账行', async 
   process.env.PETRI_DB_PATH = dbPath;
   process.env.PETRI_LOCAL_DATA_DIR = path.join(tempDir, 'data');
   try {
-    const decisionApi = require(resolve(root, 'host/server/helpers/decision-api.js'));
+    const decisionApi = require(resolve(root, 'server/helpers/decision-api.js'));
     const outcome = await decisionApi.askDecision({
       state: 'block326-no-key-probe',
       questions: { next: { type: 'choice', categories: ['a', 'b'] } },

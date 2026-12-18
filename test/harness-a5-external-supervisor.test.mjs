@@ -17,7 +17,7 @@ import { join } from 'node:path';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SUPERVISOR = path.join(ROOT, 'host/server/helpers/runtime/external-supervisor.js');
+const SUPERVISOR = path.join(ROOT, 'server/helpers/runtime/external-supervisor.js');
 
 const raw = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
@@ -151,7 +151,7 @@ test('⑥ 快照可观测：按 reasonCode 累计', () => {
 // ---- 零控制面 / 接线源级断言 -------------------------------------------
 
 test('⑦ 红线：观测模块无任何控制面动作代码', () => {
-  const s = raw('host/server/helpers/runtime/external-supervisor.js');
+  const s = raw('server/helpers/runtime/external-supervisor.js');
   for (const pattern of [
     /process\.kill/, /\.kill\(/, /child_process/, /\bspawn\s*\(/,
     /setInterval/, /setTimeout/, /process\.exit/,
@@ -175,9 +175,9 @@ test('⑧ 接线：metrics.js 增 additive supervisor 计数（不改既有字�
 });
 
 test('⑨ 接线：对账器仅在真收口时通知观测（默认 no-op / 抛错不阻断 / DB 语义不变）', () => {
-  const Database = require(path.join(ROOT, 'host/server/node_modules/better-sqlite3'));
+  const Database = require(path.join(ROOT, 'server/node_modules/better-sqlite3'));
   const { reconcileStaleRunningToolJobs, DEFAULT_STALE_AFTER_MS } = require(
-    path.join(ROOT, 'host/server/helpers/task/stale-running-reconciler.js'));
+    path.join(ROOT, 'server/helpers/task/stale-running-reconciler.js'));
   const dir = mkdtempSync(join(tmpdir(), 'a5-reconciler-'));
   const db = new Database(join(dir, 't.db'));
   db.exec('CREATE TABLE tool_jobs (id TEXT PRIMARY KEY, status TEXT, created_at INTEGER, heartbeat_at INTEGER, error TEXT, completed_at INTEGER)');
@@ -205,10 +205,10 @@ test('⑨ 接线：对账器仅在真收口时通知观测（默认 no-op / 抛�
 });
 
 test('⑩ 接线：server-main 装进程钩子 + 对账器传观测回调 + health 带 supervisor 细节', () => {
-  const s = raw('host/server/server-main.js');
+  const s = raw('server/server-main.js');
   assert.match(s, /installSupervisorProcessHooks\(\)/, '进程异常钩子须安装');
   assert.match(s, /onHeartbeatTimeout:\s*\(\{\s*sessionKey\s*\}\)?\s*=>/ , '对账器须接观测回调');
-  const routes = raw('host/server/routes/index.js');
+  const routes = raw('server/routes/index.js');
   // W3-REM（2026-12-07）重锚：item98 已把 /api/health 收口到 routes/index.js 唯一注册点
   //（server-main legacy 重复注册面按设计删除，防两处契约漂移）——supervisor 细节断言
   // 随唯一注册点走；并反向钉「legacy 面不再回归」。

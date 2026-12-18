@@ -34,7 +34,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // 单独跑，这里先给一个**隔离临时库**（绝不碰用户数据）：建库 → 应用 src/migrations → 设 env。
 const TMP_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-b331-measure-'));
 {
-  const Database = require(resolve(root, 'host', 'server', 'node_modules', 'better-sqlite3'));
+  const Database = require(resolve(root, 'server', 'node_modules', 'better-sqlite3'));
   const migrationsDir = path.join(root, 'src', 'migrations');
   const boot = new Database(path.join(TMP_DIR, 'petri.db'));
   for (const file of fs.readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')).sort()) {
@@ -46,8 +46,8 @@ const TMP_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-b331-measure-'));
   process.on('exit', () => { try { fs.rmSync(TMP_DIR, { recursive: true, force: true }); } catch { /* 清理失败不掩盖测量结果 */ } });
 }
 
-const { serializeToolResultForModel, MODEL_RESULT_LIMIT } = require(resolve(root, 'host/server/agent-tools/tool-execution.js'));
-const { countTokens, computeContextBreakdown } = require(resolve(root, 'host/server/helpers/token-estimator.js'));
+const { serializeToolResultForModel, MODEL_RESULT_LIMIT } = require(resolve(root, 'server/agent-tools/tool-execution.js'));
+const { countTokens, computeContextBreakdown } = require(resolve(root, 'server/helpers/token-estimator.js'));
 
 const HEAD_SENTINEL = 'HEAD_SENTINEL_开头就有用的事实';
 const TAIL_SENTINEL = 'TAIL_SENTINEL_最后一行才是报错原因';

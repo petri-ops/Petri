@@ -168,7 +168,7 @@ test('九组读数从权威源机械复算且无 null 子字段', () => {
   assert.equal(Object.keys(readings).length, 9);
   // L3（BLOCK-407）：词表扩面是蓝图预期方向（L2 注册 9 码 / L3 注册 4 码）——
   // 断言改活源一致（= REASONS 实际键数）+ 只增棘轮下限 42（L0 数字口径单源原则）。
-  const reasonRegistry = _require(path.join(ROOT, 'host/server/helpers/decision/reason-codes.js'));
+  const reasonRegistry = _require(path.join(ROOT, 'server/helpers/decision/reason-codes.js'));
   assert.equal(readings.reasonCodeCount.value.codes, Object.keys(reasonRegistry.REASONS).length);
   assert.ok(readings.reasonCodeCount.value.codes >= 42, `原因码棘轮只增（实际 ${readings.reasonCodeCount.value.codes}）`);
   // 门数不得写死：新增专项门（如 K7 评审抓真的 gate:post-h9-contracts）会让

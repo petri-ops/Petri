@@ -1,8 +1,9 @@
 # Petri Desktop（格物）架构总览（基线 2026-12-17 · 校准 2026-12-18）
 
 > 软件架构师视角的完整视图：定位与意图、C4 四层、关键运行视图、部署拓扑、仓-包工程架构、数据、扩展、质量属性与设计决策、治理与边界。
+> 2026-12-18 追加校准：后端由 `host/server/` 提升为项目根 `server/`，与 `src/`/`frontend/` 平级（SERVER-PROMOTE-2026-12-18）。
 > 校准基线：`main@17d18cccb`，工作区干净；本次校准吸收 2026-12-18 的 `SHARED-BACKEND-*` 四包与 `FEATURE-SLIMMING-S4`（共享层归位 `libs/`、工具按需加载）。
-> 权威源：唯一工程指令 `AGENTS.md`；服务层细节 `host/server/ARCHITECTURE.md`（其中 shared-backend 段落已过时，以本文为准）；运行时宿主契约 `docs/runtime-kit-host-contract-adr-2026-12-17.md`。
+> 权威源：唯一工程指令 `AGENTS.md`；服务层细节 `server/ARCHITECTURE.md`（其中 shared-backend 段落已过时，以本文为准）；运行时宿主契约 `docs/runtime-kit-host-contract-adr-2026-12-17.md`。
 > 阶段口径：**G0 永久 maintained · G1 进行中（六序按令推进）**。
 
 ## 1. 定位与架构意图
@@ -26,8 +27,8 @@ Petri Desktop（格物）= Electron 壳 + 本地唯一业务后端 `petri-server
 | A1 | 渲染层只经 `preload` / `desktopBridge.ts` 走 IPC 或直连 server，不直引 node/electron 内建 | 最小权限 + 可替换渲染栈 | `channels.js` 唯一注册表 + 双向守护测试 |
 | A2 | 壳层管装配与生命周期，不挡业务请求；主进程不在对话数据路径上 | 降低主进程成为瓶颈/单点 | 前端持 token 直连 server（REST + SSE），主进程只注入 `backendConfig` |
 | A3 | 单一真源：内核/SDK/运行时引擎源码在独立仓，`host/packages` 零副本挂载 | 多宿主复用 + 版本可追溯 | 包级符号链接 + `*-repo.pin.json` + pin gate；Windows 需 `core.symlinks true` |
-| A4 | `libs/`（Petri 自有共享库）与 `host/packages/`（宿主无关 SDK）分属两层 | 前者被 src 与 server 双边消费、允许 `PETRI_*`/electron 降级；后者须宿主无关 | `libs/libcore` + 2 个 `shared-*` 归项目根；`domain/governance/compat` 留 `host/server` |
-| A5 | shared-backend 层彻底移除（2026-12-18） | 横切子库方案被依赖图否决（169 模块含 103 模块巨型连通块） | 纵向归位：`host/server` 子域 + `libs/`；无 pin/gate，历史仓不引用 |
+| A4 | `libs/`（Petri 自有共享库）与 `host/packages/`（宿主无关 SDK）分属两层 | 前者被 src 与 server 双边消费、允许 `PETRI_*`/electron 降级；后者须宿主无关 | `libs/libcore` + 2 个 `shared-*` 归项目根；`domain/governance/compat` 留 `server` |
+| A5 | shared-backend 层彻底移除（2026-12-18） | 横切子库方案被依赖图否决（169 模块含 103 模块巨型连通块） | 纵向归位：`server` 子域 + `libs/`；无 pin/gate，历史仓不引用 |
 | A6 | SQLite 单写入方 + expand-contract 迁移 | 双端口切换期数据一致性 | 只允许 expand-only；`backups/` + `runtimes/snapshots/` |
 | A7 | 可判据的偏好项走预审闭环，观感零代签 | 用户偏好 canonical（2026-11-20） | `pending_human_eye` 不代签；`verified` 须实机证据 |
 
@@ -58,7 +59,7 @@ flowchart TB
     B1["main.js + src/main/*（46）· src/ipc/*（29 域 185 通道）<br/>窗口/生命周期/后端监管/安全/更新/热切换控制面"]
     B2["src/preload.js（生成式）· channels.js 唯一注册表"]
   end
-  subgraph L3["③ 服务层 host/server（Express · 唯一业务后端）"]
+  subgraph L3["③ 服务层 server（Express · 唯一业务后端）"]
     C1["routes/*（55）· mcp/registry.js（listTools/callTool 单入口）<br/>agent-tools/（50 + 14 域 tool-defs）· 内置工具 124"]
     C2["agent-runner → loop-orchestrator → agent-task-store / db.js（单写入）<br/>后端子域 domain(114) · governance(33) · compat(14)"]
   end
@@ -92,7 +93,7 @@ flowchart TB
 | --- | --- | --- | --- |
 | ① 体验 | `frontend/src` | `pages/`（welcome/home/project-workspace/settings/extensions/knowledge/overview/review/window…）、`components/`（253）、`hooks/`（29）、`lib/`、`themes/` | 界面渲染；经 preload 桥调 IPC 或 `backendConfig.rApiBase` 直连 server |
 | ② 壳 | `src/main.js` + `src/main/*` + `src/ipc/*` + `src/preload.js` | `backend-proc-manager` / `owned-backend-supervisor`、CSP/权限/外链策略、自动更新、`runtime-*` adapter、`runtime-kit-loader` | Electron 生命周期与装配；后端 spawn/监管/排水；IPC；热切换与自进化控制面 |
-| ③ 服务 | `host/server`（Express） | `server.js`、`bootstrap.js`、`db.js`、`agent-runner`、`loop-orchestrator`、`agent-task-store`、`agent-tools/`、`mcp/registry.js`、`routes/`、`packs/`、`plugin-loader`、`kernel-protocol/`、`migrations` | 唯一本地业务后端：路由、Agent 循环、MCP 工具、审批审计、SQLite 持久化、插件/领域包加载 |
+| ③ 服务 | `server`（Express） | `server.js`、`bootstrap.js`、`db.js`、`agent-runner`、`loop-orchestrator`、`agent-task-store`、`agent-tools/`、`mcp/registry.js`、`routes/`、`packs/`、`plugin-loader`、`kernel-protocol/`、`migrations` | 唯一本地业务后端：路由、Agent 循环、MCP 工具、审批审计、SQLite 持久化、插件/领域包加载 |
 | ④ 自有共享库 | `libs/` | `libcore`（22 JS + barrel）、`shared-pack-assets`、`shared-telemetry` | 被 src 与 server 双边消费的真共享内核与宿主共享包；不依赖 petri-server，允许宿主注入 |
 | ⑤ 内核与 SDK | 7 独立仓 → `host/packages/*` | kernel：`@petri/kernel`（Loop/Harness/Ports/State/Runtime）、`kernel-adapters`、`kernel-cli`、`kernel-sdk-ts`、`shared-config`、`std`；host-sdk：`host-protocol`/`host-run-state`/`host-policy`/`host-tools`/`host-runtime`/`host-sdk`/`host-executors` | 宿主无关 Agent 内核与协议/策略/工具/运行态 SDK；协议 v1 冻结 schema |
 | ⑥ 生态共享 | 4 独立仓 → `host/packages/*` | `@petri/pack-sdk`、`@petri/electron-backend`/`electron-security`、`@petri/skill-sdk`、`@petri/copilot-ui`（TS/TSX 源码包） | 领域包 SDK、壳层基建与安全基线、技能引擎核心、Copilot 共享 UI；零宿主字面量，经 adapter 注入 |
@@ -124,7 +125,7 @@ sequenceDiagram
   T-->>UI: SSE 工具结果与产物
 ```
 
-主进程**不在业务路径上**：只注入 `backendConfig`（端口/token）并监管 server 进程；`src/mcp-server.js` 仅 stdio 壳，不声明任何工具，工具统一经 `host/server/mcp/registry.js` 的 `listTools()`/`callTool()` 单入口发现与执行。
+主进程**不在业务路径上**：只注入 `backendConfig`（端口/token）并监管 server 进程；`src/mcp-server.js` 仅 stdio 壳，不声明任何工具，工具统一经 `server/mcp/registry.js` 的 `listTools()`/`callTool()` 单入口发现与执行。
 
 ### 5.2 主进程控制面
 
@@ -141,12 +142,12 @@ sequenceDiagram
 
 ### 5.4 事实链与审批
 
-`run_tool → registered tool → tool_job → artifact truth`：重操作确认在正式执行前；未知工具不得预建 `tool_job`；R/Python 执行器（`host-executors`）写同一 `tool_jobs` 表；下游只绑通过校验的 artifact。审批策略由 `host-policy` 信任天花板与一次性执行准入约束（细节见 `host/server/ARCHITECTURE.md`）。
+`run_tool → registered tool → tool_job → artifact truth`：重操作确认在正式执行前；未知工具不得预建 `tool_job`；R/Python 执行器（`host-executors`）写同一 `tool_jobs` 表；下游只绑通过校验的 artifact。审批策略由 `host-policy` 信任天花板与一次性执行准入约束（细节见 `server/ARCHITECTURE.md`）。
 
 ## 6. 部署视图
 
 - **开发**：`npm run dev`（Vite + Electron）；后端由壳 spawn，端口/token 注入；前端 HMR。
-- **打包**：`electron-builder.yml` 的 `extraResources` 复制 `./host/server`、`./libs → Resources/libs`、`../petri-*/packages → Resources/host/packages`、`./frontend/dist`、`resources/{skills,built-in-packs,runtime → Resources/}`；`build/afterPack.js` 断言 `Resources/libs/libcore/index.js` 并注入整棵 `libs`。
+- **打包**：`electron-builder.yml` 的 `extraResources` 复制 `./server`、`./libs → Resources/libs`、`../petri-*/packages → Resources/host/packages`、`./frontend/dist`、`resources/{skills,built-in-packs,runtime → Resources/}`；`build/afterPack.js` 断言 `Resources/libs/libcore/index.js` 并注入整棵 `libs`。
 - **本地运行时**：`sidecars/`（`computer-use` Swift、`computer-use-windows` C#、`sand3d-runner`、`three-live-runner`）；`occt-import-js`/`sherpa-onnx-node` 等原生依赖随包。
 - **数据落点**：`userData/`（SQLite、版本槽、状态/证据）+ 项目 workspace；单机本地部署，不提供云端运行时/多租户。
 
@@ -180,16 +181,16 @@ flowchart TB
 
 ## 8. 数据视图
 
-- **SQLite**：`petri.db` 单写入方（`host/server/db.js`）；迁移 `src/migrations/` 编号 001–029（最新 `029_drop_do_tables.sql`）+ `host/server/db/*` 子模块 + `migration-runner`（expand-contract，双端口期只允许 expand-only）；`backups/` 与切换前快照 `runtimes/snapshots/`。
+- **SQLite**：`petri.db` 单写入方（`server/db.js`）；迁移 `src/migrations/` 编号 001–029（最新 `029_drop_do_tables.sql`）+ `server/db/*` 子模块 + `migration-runner`（expand-contract，双端口期只允许 expand-only）；`backups/` 与切换前快照 `runtimes/snapshots/`。
 - **运行时状态**：`userData/runtimes/`（槽、依赖树、指针、隔离区、`runtime-state.json`、`evolution/evidence/`）。
 - **用户/项目**：项目 workspace 与 `results/`（产物沙盒布局）、导出。
 - **治理数据**：`docs/DOC-REGISTRY.json`、`docs/AUDIT-LOG.md`、`docs/next-steps-roadmap.md`、`docs/project-workspace-handoff.md`、`acceptance/<package>/`。
 
 ## 9. 扩展机制
 
-- **MCP 工具**：`host/server/mcp/registry.js`（`listTools()`/`callTool()` 单入口）+ `host/server/agent-tools/`（内置 124、`tool-defs/` 14 域）；`src/mcp-server.js` 仅 stdio 壳。S4 起工具按需加载：`domain-availability` manifest 驱动 + kernel `TOOL_FAMILIES` 19 域。
-- **插件**：`src/plugin-manager.js` + `src/plugin/*` + `host/server/plugin-loader.js`；zip = `plugin.json` + tool-definition + scripts + packages。
-- **领域包**：`host/server/packs/*`（computer/godot/media/model3d/result/svg）+ `src/pack-lifecycle.js` + `pack-sdk`；按需安装的垂直领域内容。
+- **MCP 工具**：`server/mcp/registry.js`（`listTools()`/`callTool()` 单入口）+ `server/agent-tools/`（内置 124、`tool-defs/` 14 域）；`src/mcp-server.js` 仅 stdio 壳。S4 起工具按需加载：`domain-availability` manifest 驱动 + kernel `TOOL_FAMILIES` 19 域。
+- **插件**：`src/plugin-manager.js` + `src/plugin/*` + `server/plugin-loader.js`；zip = `plugin.json` + tool-definition + scripts + packages。
+- **领域包**：`server/packs/*`（computer/godot/media/model3d/result/svg）+ `src/pack-lifecycle.js` + `pack-sdk`；按需安装的垂直领域内容。
 - **Skills**：`.agents/skills/`（canonical，7 个）+ `.claude/skills`、`.codebuddy/skills` 同名符号链接桥；`resources/skills/`（14 项）为随包技能；引擎在 `@petri/skill-sdk`。
 - **新宿主接入**：引入 `@petri/runtime-kit` + 实现 host adapter（见 ADR 与 `examples/minimal-host`）。
 
@@ -206,13 +207,13 @@ flowchart TB
 - 独立仓为同级本地 checkout 依赖：CI/镜像需 provision；Windows 符号链接需 `core.symlinks true`。
 - 既有红如实登记、不代修：报告级 `quality:perf` / `quality:ear`；台账 `in_progress` UI 项以 `docs/ui-productization-audit.md` 现读为准，观感不代签。
 - 兼容层旧 shim 按 `docs/shim-retirement-ledger.md` 复核，不擅删在用兼容层；新代码直连 `packages/` / `libs/`。
-- `host/server/ARCHITECTURE.md` 仍含 shared-backend 时代描述（最后更新 2026-09-03），服务层事实以本文为准；其校准另案。
+- `server/ARCHITECTURE.md` 仍含 shared-backend 时代描述（最后更新 2026-09-03），服务层事实以本文为准；其校准另案。
 
 ## 12. 演进索引
 
 | 主题 | 文档 |
 | --- | --- |
-| 服务层架构 | `host/server/ARCHITECTURE.md`（部分过时，见 §11） |
+| 服务层架构 | `server/ARCHITECTURE.md`（部分过时，见 §11） |
 | 内核/SDK 迁出独立仓 | `docs/agent-kernel-sdk-plan-2026-12-15.md`、`kernel-repo.pin.json`、`host-sdk-repo.pin.json` |
 | 运行时热更新 / 自进化 / 抽库 | `docs/runtime-hotswap-plan-2026-12-16.md`、`docs/self-evolve-runtime-plan-2026-12-17.md`、`docs/runtime-kit-extract-plan-2026-12-17.md` |
 | 运行时宿主契约 | `docs/runtime-kit-host-contract-adr-2026-12-17.md` |

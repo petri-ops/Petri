@@ -3,7 +3,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { compareGeometryReports } = require('../host/server/helpers/model3d/model3d-geometry-compare.js');
+const { compareGeometryReports } = require('../server/helpers/model3d/model3d-geometry-compare.js');
 
 function report(size, volume, objects, triangles = 12) {
   return {

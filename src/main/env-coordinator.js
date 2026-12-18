@@ -194,8 +194,8 @@ function resolveRuntimeLocal(lang, userDataDir) {
 // A-009 single source of truth for backend ports.
 //
 // All port fallback values used to be scattered across:
-//   host/server/server.js:130            (R_SERVER_PORT || 3003)
-//   host/server/config.js:23             (R_SERVER_PORT || '3003')
+//   server/server.js:130            (R_SERVER_PORT || 3003)
+//   server/config.js:23             (R_SERVER_PORT || '3003')
 //   src/preload.js:67-68                   (R_SERVER_PORT || 3001；PY_SERVER_PORT 随 BLOCK-30 摘除)
 //   src/backend-health.js:13-16            (4 separate defaults)
 //

@@ -21,11 +21,11 @@ test('收尾1：旧 shim 退场台账与保留 host binder 在场（HOST-REFACTO
   assert.ok(ledger.includes('保留 host binder（24'));
   assert.ok(ledger.includes('2027-06-30'));
   const retiredBlock = ledger.split('## 1. 已退场薄 shim')[1].split('## 2.')[0];
-  const retiredPaths = [...retiredBlock.matchAll(/\| `(host\/[^`]+)` \|/g)].map((m) => m[1]);
+  const retiredPaths = [...retiredBlock.matchAll(/\| `((?:host|server)\/[^`]+)` \|/g)].map((m) => m[1]);
   assert.equal(new Set(retiredPaths).size, 46, '台账必须列出已退场 46 个薄 shim');
   for (const rel of retiredPaths) assert.equal(exists(rel), false, `薄 shim 应已退场: ${rel}`);
   const binderBlock = ledger.split('## 2. 保留 host binder')[1].split('\n---\n')[0];
-  const binderPaths = [...binderBlock.matchAll(/\| `(host\/[^`]+)` \|/g)].map((m) => m[1]);
+  const binderPaths = [...binderBlock.matchAll(/\| `((?:host|server)\/[^`]+)` \|/g)].map((m) => m[1]);
   assert.equal(new Set(binderPaths).size, 24, '保留 24 个 host binder');
   for (const rel of binderPaths) assert.ok(exists(rel), `host binder 不得误删: ${rel}`);
 });
@@ -33,7 +33,7 @@ test('收尾1：旧 shim 退场台账与保留 host binder 在场（HOST-REFACTO
 test('收尾2：core 三层结构与 packages 9 个子包 README 齐全', () => {
   const coreReadme = read('host/README.md');
   assert.ok(coreReadme.includes('host/packages/'));
-  assert.ok(coreReadme.includes('host/server/'));
+  assert.ok(coreReadme.includes('server/'));
   assert.ok(coreReadme.includes('libs/libcore/'));
   // MAIN-REPO-EXTRACT E5：shared-copilot 已抽离至独立仓 ../petri-copilot-ui（host/packages/copilot-ui 符号链接）；
   // 余下 8 个主仓包（host/packages 6 内核/host + 2 共享包）。
@@ -57,8 +57,8 @@ test('收尾3：canonical JSON/helper/常量/导出清理落地且边界不破',
   assert.ok(stableStringify(deep).includes('[object Object]'), 'depth guard 必须生效');
   for (const rel of [
     'host/packages/kernel/loop/loop-contract.js', 'host/packages/kernel/harness/harness-state.js',
-    'host/server/domain/artifact-profiles.js', 'host/server/domain/result-ref-transaction-schema.js',
-    'host/server/helpers/automation/workflow-script.js', 'host/server/helpers/scene3d.js',
+    'server/domain/artifact-profiles.js', 'server/domain/result-ref-transaction-schema.js',
+    'server/helpers/automation/workflow-script.js', 'server/helpers/scene3d.js',
   ]) {
     const text = read(rel);
     assert.ok(text.includes('canonical-json'), `${rel} 应改用 kernel canonical-json 单源`);

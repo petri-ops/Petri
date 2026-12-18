@@ -36,10 +36,10 @@ const require = createRequire(import.meta.url);
   });
 }
 
-const decisionLog = require(path.join(root, 'host', 'server', 'helpers', 'decision', 'decision-log.js'));
-const decisionApi = require(path.join(root, 'host', 'server', 'helpers', 'decision-api.js'));
-const decisionConfigModule = require(path.join(root, 'host', 'server', 'helpers', 'decision-config.js'));
-const thresholds = require(path.join(root, 'host', 'server', 'helpers', 'decision', 'decision-thresholds.js'));
+const decisionLog = require(path.join(root, 'server', 'helpers', 'decision', 'decision-log.js'));
+const decisionApi = require(path.join(root, 'server', 'helpers', 'decision-api.js'));
+const decisionConfigModule = require(path.join(root, 'server', 'helpers', 'decision-config.js'));
+const thresholds = require(path.join(root, 'server', 'helpers', 'decision', 'decision-thresholds.js'));
 const { DECISION_MODEL_PIN } = decisionApi;
 
 const NO_SLEEP = async () => {};
@@ -68,9 +68,9 @@ test('阈值注册表：八接点在册 + evidence 文件在位 + 模块常量�
     assert.equal(thresholds[point].model, DECISION_MODEL_PIN, `${point} 模型 pin 一致`);
   }
   // 模块常量=注册表值（re-export 兼容）
-  const interpret = require(path.join(root, 'host', 'server', 'helpers', 'agent', 'interpret.js'));
-  const intentRouter = require(path.join(root, 'host', 'server', 'helpers', 'decision', 'intent-router.js'));
-  const toolRouter = require(path.join(root, 'host', 'server', 'helpers', 'tools', 'tool-router.js'));
+  const interpret = require(path.join(root, 'server', 'helpers', 'agent', 'interpret.js'));
+  const intentRouter = require(path.join(root, 'server', 'helpers', 'decision', 'intent-router.js'));
+  const toolRouter = require(path.join(root, 'server', 'helpers', 'tools', 'tool-router.js'));
   const triage = require(path.join(root, 'scripts', 'lib', 'block114-triage-core.mjs'));
   const suggest = require(path.join(root, 'scripts', 'block115-test-suggest.mjs'));
   assert.equal(interpret.MARKER_DECISION_THRESHOLD, thresholds['marker-celltype'].threshold);
@@ -226,7 +226,7 @@ test('P5 provider：GET 打码（apiKey 永不回传原文）', async (t) => {
 });
 
 test('70 工具恒等红线延续（W1-3 契约复验）', () => {
-  const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require(path.join(root, 'host', 'server', 'agent-tools', 'tool-defs.js'));
+  const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require(path.join(root, 'server', 'agent-tools', 'tool-defs.js'));
   const union = Object.values(DOMAIN_TOOL_DEFS).flat();
   assert.equal(union.length, TOOL_DEFS.length);
 });
@@ -234,7 +234,7 @@ test('70 工具恒等红线延续（W1-3 契约复验）', () => {
 // ---------- BLOCK-116 W2（BK-04）：agent 可见决策工具（decision_summary/decision_recent） ----------
 
 test('BK-04：decision_summary 聚合统计 + days 边界钳制 + available:false 诚实面', async () => {
-  const { tool_decision_summary } = require(path.join(root, 'host', 'server', 'agent-tools', 'decision-tools.js'));
+  const { tool_decision_summary } = require(path.join(root, 'server', 'agent-tools', 'decision-tools.js'));
   // 种子：两条可统计判定（走记账单源 logDecision）
   await decisionLog.logDecision({ point: 'intent-route', threshold: 0.7, state: 's', choice: 'task', confidence: 0.9, degraded: 0, model: 'jev-1.13.0', latencyMs: 100 });
   await decisionLog.logDecision({ point: 'report-guard', threshold: 3, state: 's2', choice: 3.2, confidence: 0.6, degraded: 1, reason: 'auth_failed', model: 'jev-1.13.0', latencyMs: 50 });
@@ -255,7 +255,7 @@ test('BK-04：decision_summary 聚合统计 + days 边界钳制 + available:fals
 });
 
 test('BK-04：decision_recent 逐条回放 + point 过滤 + limit 钳制', async () => {
-  const { tool_decision_recent } = require(path.join(root, 'host', 'server', 'agent-tools', 'decision-tools.js'));
+  const { tool_decision_recent } = require(path.join(root, 'server', 'agent-tools', 'decision-tools.js'));
   const all = await tool_decision_recent({ limit: 20 });
   assert.equal(all.ok, true);
   assert.equal(all.available, true);
@@ -275,7 +275,7 @@ test('BK-04：decision_recent 逐条回放 + point 过滤 + limit 钳制', async
 });
 
 test('BK-04：工具注册四件套在位（defs/registry handler/metadata/计数单源）', () => {
-  const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require(path.join(root, 'host', 'server', 'agent-tools', 'tool-defs.js'));
+  const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require(path.join(root, 'server', 'agent-tools', 'tool-defs.js'));
   const names = TOOL_DEFS.map((t) => t.function.name);
   assert.ok(names.includes('decision_summary') && names.includes('decision_recent'), 'defs 在位');
   // BLOCK-359 工具数基线单源化：计数只认 test/model-surface-baselines.json 的
@@ -287,7 +287,7 @@ test('BK-04：工具注册四件套在位（defs/registry handler/metadata/计�
   // 恒等：新工具经 session 域模块进入（⋃ 域 = 全集）
   const union = Object.values(DOMAIN_TOOL_DEFS).flat().map((t) => t.function.name);
   assert.ok(union.includes('decision_summary') && union.includes('decision_recent'));
-  const { TOOL_METADATA: meta } = require(path.join(root, 'host', 'server', 'agent-tools', 'tool-metadata.js'));
+  const { TOOL_METADATA: meta } = require(path.join(root, 'server', 'agent-tools', 'tool-metadata.js'));
   assert.equal(meta.decision_summary.readOnly, true, '纯读元数据');
   assert.equal(meta.decision_recent.concurrentSafe, true, '纯读可并发');
 });
@@ -345,10 +345,10 @@ test('BK-05：gates patch 校验——未知键/非有限值/[0,1] 量表越界/
 });
 
 test('BK-05：消费方迁移源码契约——本地常量第二真相退役，闸门经 getPointRuntime 解析', () => {
-  const convSrc = fs.readFileSync(path.join(root, 'host', 'server', 'helpers', 'conversations.js'), 'utf8');
+  const convSrc = fs.readFileSync(path.join(root, 'server', 'helpers', 'conversations.js'), 'utf8');
   assert.ok(!convSrc.includes('_JEV_YES') && !convSrc.includes('_JEV_NO'), 'topic-shift 本地常量退役');
   assert.match(convSrc, /getPointRuntime\('topic-shift'\)\.gates/, 'topic-shift 闸门经配置解析');
-  const ksSrc = fs.readFileSync(path.join(root, 'host', 'server', 'helpers', 'knowledge-space.js'), 'utf8');
+  const ksSrc = fs.readFileSync(path.join(root, 'server', 'helpers', 'knowledge-space.js'), 'utf8');
   assert.ok(!ksSrc.includes('_JEV_RELEVANT_NOUL') && !ksSrc.includes('_JEV_INJECTION_NOUL'), 'knowledge-guard 本地常量退役');
   assert.match(ksSrc, /getPointRuntime\('knowledge-guard'\)\.gates/, 'knowledge-guard 闸门经配置解析');
 });

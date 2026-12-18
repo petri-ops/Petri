@@ -52,10 +52,10 @@ before(async () => {
   delete process.env.PETRI_SESSION_COMPACTION;
   const { runMigrations } = require(resolve('src/migration-runner.js'));
   await runMigrations(dbPath, resolve('src/migrations'));
-  dbMod = require(resolve('host/server/db'));
-  require(resolve('host/server/helpers/conversations'));
+  dbMod = require(resolve('server/db'));
+  require(resolve('server/helpers/conversations'));
   sqlite = dbMod.getDatabase();
-  compaction = require(resolve('host/server/helpers/conversation-compaction'));
+  compaction = require(resolve('server/helpers/conversation-compaction'));
 
   await sqlite.prepare('INSERT INTO copilot_conversations(id, user_id, title, status, created_at, updated_at) VALUES (?,?,?,?,?,?)')
     .run(CONV, USER_ID, 't', 'active', new Date().toISOString(), new Date().toISOString());
@@ -64,7 +64,7 @@ before(async () => {
   }
 
   const express = require('express');
-  const mount = require(resolve('host/server/routes/ai-conversations.js'));
+  const mount = require(resolve('server/routes/ai-conversations.js'));
   const app = express();
   app.use((req, _res, next) => { req.user = { id: USER_ID }; next(); });
   mount(app);
@@ -122,7 +122,7 @@ test('applyCompactionView：covers 内替换为摘要卡、其余原样；无记
 });
 
 test('compactConversationNow：真实落库 + upsert 推进 + 原文红线不变', async () => {
-  const modelTasks = require(resolve('host/server/helpers/model/model-tasks'));
+  const modelTasks = require(resolve('server/helpers/model/model-tasks'));
   const originalCall = modelTasks.callModelTask;
   let callCount = 0;
   modelTasks.callModelTask = async () => {

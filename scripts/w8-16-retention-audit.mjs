@@ -54,7 +54,7 @@ export function audit() {
     runtimeZeroDeleteTables: runtimeZeroDelete,
     existingDeletionWindows: {
       task_events: 30, copilot_messages: 90, tool_jobs: 90, loop_tables: 30,
-      source: 'host/server/jobs/retention-sweeper.js + agent-task-store.js（硬编码，非用户可配）',
+      source: 'server/jobs/retention-sweeper.js + agent-task-store.js（硬编码，非用户可配）',
     },
   };
 }

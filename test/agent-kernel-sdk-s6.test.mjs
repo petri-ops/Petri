@@ -23,7 +23,7 @@ test('S6 env 耦合模块迁入内核并改为依赖注入；宿主旧路径薄 
   assert.equal(read('host/packages/kernel/model/stream-stall-watchdog.js').includes('process.env'), false, 'kernel 内不得读 process.env');
 
   // 旧路径 host wrapper 默认注入 process.env
-  const oldWatchPath = path.join(ROOT, 'host/server/compat/llm-providers/stream-stall-watchdog.js');
+  const oldWatchPath = path.join(ROOT, 'server/compat/llm-providers/stream-stall-watchdog.js');
   const oldWatch = require(oldWatchPath);
   process.env.PETRI_STREAM_STALL_FIRST_MS = '1000';
   process.env.PETRI_STREAM_STALL_IDLE_MS = '1000';
@@ -43,7 +43,7 @@ test('S6 env 耦合模块迁入内核并改为依赖注入；宿主旧路径薄 
   assert.equal(retry.getRetryMax({ PETRI_TOOL_RETRY_MAX: '0' }), 0);
   assert.equal(retry.isRetryEnabled({ PETRI_TOOL_RETRY_MAX: '0' }), false);
   assert.equal(read('host/packages/kernel/task/tool-retry-policy.js').includes('process.env'), false, 'kernel 内不得读 process.env');
-  const oldRetry = require(path.join(ROOT, 'host/server/helpers/task/tool-retry-policy.js'));
+  const oldRetry = require(path.join(ROOT, 'server/helpers/task/tool-retry-policy.js'));
   process.env.PETRI_TOOL_RETRY_MAX = '3';
   try {
     assert.equal(oldRetry.getRetryMax(), 3);
@@ -71,19 +71,19 @@ test('S6 providers 全部迁入 kernel-adapters/providers + logger/ai-usage-help
 
   // HOST-REFACTOR-BF C：旧薄 shim 已退场，providers/logger/ai-usage-helper 直连 kernel-adapters 真源
   for (const rel of ["host/shared-backend/ai-usage-helper.js",
-    "host/server/compat/llm-providers/anthropic.js",
-    "host/server/compat/llm-providers/deepseek.js",
-    "host/server/compat/llm-providers/dsml-guard.js",
-    "host/server/compat/llm-providers/index.js",
-    "host/server/compat/llm-providers/io-transcript.js",
-    "host/server/compat/llm-providers/model-gateway.js",
-    "host/server/compat/llm-providers/model-profile.js",
-    "host/server/compat/llm-providers/protocol-conversion.js",
-    "host/server/compat/llm-providers/protocol-usage.js",
-    "host/server/compat/llm-providers/provider-reliability.js",
-    "host/server/compat/llm-providers/responses.js",
-    "host/server/compat/llm-providers/stream-aggregate.js",
-    "host/server/compat/llm-providers/thinking-level.js",
+    "server/compat/llm-providers/anthropic.js",
+    "server/compat/llm-providers/deepseek.js",
+    "server/compat/llm-providers/dsml-guard.js",
+    "server/compat/llm-providers/index.js",
+    "server/compat/llm-providers/io-transcript.js",
+    "server/compat/llm-providers/model-gateway.js",
+    "server/compat/llm-providers/model-profile.js",
+    "server/compat/llm-providers/protocol-conversion.js",
+    "server/compat/llm-providers/protocol-usage.js",
+    "server/compat/llm-providers/provider-reliability.js",
+    "server/compat/llm-providers/responses.js",
+    "server/compat/llm-providers/stream-aggregate.js",
+    "server/compat/llm-providers/thinking-level.js",
     "host/shared-backend/logger.js"]) {
     assert.equal(fs.existsSync(path.join(ROOT, rel)), false, `${rel} 薄 shim 应已退场`);
   }
@@ -130,7 +130,7 @@ test('S6 db adapter 迁移：run-persistence / policy-observation-store 工厂�
   const runPersistenceText = read('host/packages/kernel-adapters/loop/run-persistence.js');
   assert.ok(!runPersistenceText.includes("require('../../db')"));
   assert.ok(!runPersistenceText.includes('/petri-server/'));
-  const oldRunPersistence = require(path.join(ROOT, 'host/server/helpers/loop-orchestrator/run-persistence.js'));
+  const oldRunPersistence = require(path.join(ROOT, 'server/helpers/loop-orchestrator/run-persistence.js'));
   const {
     initLoopRun: oldInitLoopRun,
     emitIterationEvent: oldEmitIterationEvent,
@@ -160,7 +160,7 @@ test('S6 db adapter 迁移：run-persistence / policy-observation-store 工厂�
   assert.equal(typeof store.recordObservation, 'function');
   assert.equal(typeof store.listUnreviewed, 'function');
   assert.equal(typeof store._setPolicyObservationDb, 'function');
-  const oldStore = require(path.join(ROOT, 'host/server/helpers/approval/policy-observation-store.js'));
+  const oldStore = require(path.join(ROOT, 'server/helpers/approval/policy-observation-store.js'));
   assert.equal(typeof oldStore.recordObservation, 'function');
   assert.equal(typeof oldStore.markReviewed, 'function');
 });
@@ -188,7 +188,7 @@ test('S6 route/decision adapter 迁移：tool-router 工厂注入 decision 依�
   assert.equal(notRouted.route, false);
   assert.equal(notRouted.reason, 'below_threshold');
   assert.equal(enabled.TOOL_ROUTE_THRESHOLD, 0.8);
-  const old = require(path.join(ROOT, 'host/server/helpers/tools/tool-router.js'));
+  const old = require(path.join(ROOT, 'server/helpers/tools/tool-router.js'));
   const {
     isToolRouteEnabled: oldIsEnabled,
     buildToolRouteDecisionRequest: oldBuildRequest,

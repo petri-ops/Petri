@@ -18,13 +18,13 @@ fs.mkdirSync(process.env.PETRI_LOCAL_DATA_DIR, { recursive: true });
 const { runMigrations } = require('../src/migration-runner');
 await runMigrations(dbPath, path.join(REPO_ROOT, 'src', 'migrations'));
 
-const dbMod = require('../host/server/db');
+const dbMod = require('../server/db');
 const sqlite = dbMod.getDatabase();
 // 让真实模块建全量 schema（不要手工建精简表：conversations.js / ai-usage.js 会补列）
-require('../host/server/helpers/conversations');
-require('../host/server/helpers/ai-usage');
-const store = require('../host/server/helpers/automation-store');
-const runner = require('../host/server/helpers/automation/automation-runner');
+require('../server/helpers/conversations');
+require('../server/helpers/ai-usage');
+const store = require('../server/helpers/automation-store');
+const runner = require('../server/helpers/automation/automation-runner');
 
 function pastIso(minutes = 5) {
   return new Date(Date.now() - minutes * 60_000).toISOString();
@@ -139,7 +139,7 @@ test('goal 预算受限/非 active 时定时提交前跳过', async () => {
 
 test('三工具注册：create_goal/get_goal/update_goal 定义/契约/元数据齐备', async () => {
   try {
-    const registry = require('../host/server/agent-tools/registry');
+    const registry = require('../server/agent-tools/registry');
     for (const name of ['create_goal', 'get_goal', 'update_goal']) {
       assert.ok(registry.getToolEntry(name), `${name} missing`);
       assert.ok(registry.getToolContract(name), `${name} contract missing`);

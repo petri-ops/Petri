@@ -32,7 +32,7 @@ try {
     getLatestContextCheckpoint: () => null,
     getActivePlanForUser: () => ({ id: 'p1', steps: [{ n: 1, status: 'open' }] }),
   });
-  const oldHi = require(path.join(ROOT, 'host/server/helpers/loop-orchestrator/harness-integration.js'));
+  const oldHi = require(path.join(ROOT, 'server/helpers/loop-orchestrator/harness-integration.js'));
   const hiText = read('host/packages/kernel-adapters/loop/harness-integration.js');
   gate('harness_integration_adapter', typeof hiAdapter.createHarnessIntegration === 'function'
     && hi.computeLiveToolTier('workspace_read', {}, {}).tier === 'read'
@@ -47,7 +47,7 @@ try {
   const ptText = read('host/packages/kernel-adapters/loop/post-turn.js');
   const pt = ptAdapter.createPostTurn({});
   const ptNoop = await pt.processPostTurn({ loopRunId: null, loopSequence: 5, loopIterations: [], loopState: null, loopPublicConclusion: null, verifyRedStreak: 2 });
-  const oldPt = require(path.join(ROOT, 'host/server/helpers/loop-orchestrator/post-turn.js'));
+  const oldPt = require(path.join(ROOT, 'server/helpers/loop-orchestrator/post-turn.js'));
   const oldPtNoop = await oldPt.processPostTurn({ loopRunId: null, loopSequence: 6, loopIterations: [], loopState: null, loopPublicConclusion: null, verifyRedStreak: 0 });
   gate('post_turn_adapter', typeof ptAdapter.createPostTurn === 'function' && ptNoop.loopSequence === 5 && ptNoop.verifyRedStreak === 2
     && oldPtNoop.loopSequence === 6 && typeof oldPt.processPostTurn === 'function'
@@ -66,7 +66,7 @@ try {
     toolAcceptsSingleColumnGeneList: () => false,
   });
   const rfNames = [...rf.declaredResultFilenames({ files: [{ name: 'a.txt' }, { name: 'manifest.json' }, { name: '../evil' }] })];
-  const oldRf = require(path.join(ROOT, 'host/server/helpers/tools-executor/result-files.js'));
+  const oldRf = require(path.join(ROOT, 'server/helpers/tools-executor/result-files.js'));
   const rfText = read('host/packages/kernel-adapters/tools/result-files.js');
   gate('result_files_and_tool_result_misc', typeof rfAdapter.createResultFiles === 'function'
     && JSON.stringify(rfNames) === JSON.stringify(['a.txt'])
@@ -100,7 +100,7 @@ try {
     startedAt: '2026-01-01T00:00:00.000Z',
     artifacts: [],
   });
-  const oldJp = require(path.join(ROOT, 'host/server/helpers/tools-executor/job-provenance.js'));
+  const oldJp = require(path.join(ROOT, 'server/helpers/tools-executor/job-provenance.js'));
   const jpText = read('host/packages/kernel-adapters/tools/job-provenance.js');
   gate('job_provenance_adapter', typeof jpAdapter.createJobProvenance === 'function'
     && fs.existsSync(path.join(jobDir, 'provenance.json'))
@@ -133,10 +133,10 @@ try {
     boundary: { kernel: kernelSummary, adapters: adapterSummary },
     gates: { allPass: checks.every((c) => c.ok), passed: checks.filter((c) => c.ok).length, total: checks.length, failed: checks.filter((c) => !c.ok).map((c) => c.name), items: checks },
     remainingDeepHostModules: [
-      'host/server/helpers/tools-executor.js（966 行宿主工具执行编排：db/routes/fs/network/prompts 深度组合）',
-      'host/server/helpers/tools-executor/{active-job,job-run-finalizer,job-support,preflight,private-file-handlers,ssh-direct-cluster}.js',
-      'host/server/helpers/agent-resilience.js、conversation-compaction.js、memory/memory-vectors.js',
-      'host/server/helpers/approval/{permissions,guest-permissions,trust-policy,tool-approval-policy}.js、observability/incident-log.js 等',
+      'server/helpers/tools-executor.js（966 行宿主工具执行编排：db/routes/fs/network/prompts 深度组合）',
+      'server/helpers/tools-executor/{active-job,job-run-finalizer,job-support,preflight,private-file-handlers,ssh-direct-cluster}.js',
+      'server/helpers/agent-resilience.js、conversation-compaction.js、memory/memory-vectors.js',
+      'server/helpers/approval/{permissions,guest-permissions,trust-policy,tool-approval-policy}.js、observability/incident-log.js 等',
     ],
     honestGaps: [
       'S7 迁移 harness-integration/post-turn（loop 组合）+ result-files/job-provenance/tool-result-misc（tools 组合）5 模块；tools-executor 核心与 job-run-finalizer 等、agent-resilience/conversation-compaction/memory-vectors/approval host stores 仍留宿主（下一批）。',

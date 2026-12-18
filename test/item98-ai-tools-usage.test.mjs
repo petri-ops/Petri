@@ -23,14 +23,14 @@ const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'item98-ai-ws-'));
 process.on('exit', () => { try { fs.rmSync(workspace, { recursive: true, force: true }); } catch {} });
 
 // 工具模块 require 时由 db.js 补齐 workspace_path 等运行期列。
-const { tool_transcribe_audio, tool_speak_text } = require_(path.join(ROOT, 'host/server/packs/media/speech-tools.js'));
-const { tool_compose_video } = require_(path.join(ROOT, 'host/server/packs/media/video-tools.js'));
-const Database = require_(path.join(ROOT, 'host', 'server', 'node_modules', 'better-sqlite3'));
+const { tool_transcribe_audio, tool_speak_text } = require_(path.join(ROOT, 'server/packs/media/speech-tools.js'));
+const { tool_compose_video } = require_(path.join(ROOT, 'server/packs/media/video-tools.js'));
+const Database = require_(path.join(ROOT, 'server', 'node_modules', 'better-sqlite3'));
 const db = new Database(dbPath);
 db.prepare('INSERT INTO projects (id, name, created_at, updated_at, workspace_path) VALUES (?,?,?,?,?)')
   .run('p_item98', 'item98 计量夹具', Date.now(), Date.now(), workspace);
 db.close();
-const { serializeToolResultForModel } = require_(path.join(ROOT, 'host/server/agent-tools/tool-execution.js'));
+const { serializeToolResultForModel } = require_(path.join(ROOT, 'server/agent-tools/tool-execution.js'));
 
 const CTX = { projectId: 'p_item98', userId: 'u98', taskId: 't98', conversationId: 'c98' };
 

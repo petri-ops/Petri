@@ -64,7 +64,7 @@ test('Result Studio 内核资产退役注记 + compareVersions 命名注记在�
 
 test('零删除：三件历史证据与 S1/S2 证据仍在', () => {
   for (const rel of [
-    'host/server/helpers/agent/interpret.js',
+    'server/helpers/agent/interpret.js',
     'scripts/block111-p0-calibrate.mjs',
     'test/block111-marker-classification.test.mjs',
     'acceptance/feature-slimming-2026-12-18/inventory.json',

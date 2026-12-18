@@ -8,7 +8,7 @@ import os from 'node:os';
 const require = createRequire(import.meta.url);
 
 // ── 被测模块（P2 实现面）────────────────────────────────────
-const runnerMod = require('../host/server/helpers/automation/workflow-runner.js');
+const runnerMod = require('../server/helpers/automation/workflow-runner.js');
 
 // workflow-runner.js 在模块加载时不依赖 db/agent-store（依赖经 deps 注入），
 // 这里用注入式 mock 驱动全链，不碰真实任务面。
