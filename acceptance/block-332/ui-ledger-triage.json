@@ -1,26 +1,16 @@
 {
-  "generatedAt": "2026-12-18T01:48:24.486Z",
+  "generatedAt": "2026-12-18T02:07:48.911Z",
   "ledger": "docs/ui-productization-audit.md",
   "sections": 549,
   "uniqueIds": 540,
   "counts": {
-    "live-missing": 8,
-    "verified": 510,
+    "verified": 512,
     "blocked": 15,
+    "live-missing": 6,
     "closed": 16
   },
-  "debt": 23,
+  "debt": 21,
   "liveMissing": [
-    {
-      "id": "UI-769",
-      "deps": [],
-      "title": "设置分区合并（FEATURE-SLIMMING-S4 W2；2026-12-18 **in_progress**；代码+单测绿，实机观感待 owner 过目）"
-    },
-    {
-      "id": "UI-770",
-      "deps": [],
-      "title": "入口收敛（FEATURE-SLIMMING-S4 W3；2026-12-18 **in_progress**；代码+单测绿，实机观感待 owner 过目）"
-    },
     {
       "id": "UI-723",
       "deps": [],

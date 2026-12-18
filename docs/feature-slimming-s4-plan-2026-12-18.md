@@ -33,8 +33,14 @@ S4 收口 = 三块落地且门禁全绿（工具面 manifest 驱动 + 19 域路�
 ## 5. 收口结果（completed）
 
 - W1：domain-availability manifest 驱动（3 域触发表、fail-open 不变）；kernel `tool-router` TOOL_FAMILIES 19 域 + 过期注释修正；kernel 仓提交 `eca0709`、`npm run check` 51/51 绿、pin 同步 `gate:kernel-repo` PASS。
-- W2：设置分区 13→9（core 7 + advanced 2）；旧深链 general/diagnostics/reasoning/keymap/experimental/network 全部归一；搜索索引与渲染归位；UI-769 in_progress（观感零代签）。
-- W3：左栏快捷组只留新建任务；4 主面外入口走命令面板（nav-overview 新增）+ 深链；页面/路由/能力不删；UI-770 in_progress（观感零代签）。
-- 门禁：HK-01 6/6；受影响前端 41/41；test:changed 全绿；docs:check 274；ui:audit:check PASS（分诊债 8/15/23 ≤ 上限）；closeout 全绿（报告级既有红如实登记）；零新依赖。
+- W2：设置分区 13→9（core 7 + advanced 2）；旧深链 general/diagnostics/reasoning/keymap/experimental/network 全部归一；搜索索引与渲染归位；UI-769 verified（实机判据 11/11）。
+- W3：左栏快捷组只留新建任务；4 主面外入口走命令面板（nav-overview 新增）+ 深链；页面/路由/能力不删；UI-770 verified（实机判据 7/7）。
+- 门禁：HK-01 6/6；受影响前端 41/41；test:changed 全绿；docs:check 274；ui:audit:check PASS（分诊债 ≤ 上限）；closeout 全绿（报告级既有红如实登记）；零新依赖。
+
+## 6. 实机观感验收（2026-12-18 · 偏好预审闭环）
+
+- flow `.agents/skills/petri-dev-infra/dev-verify/flows/ui-769-770.cjs`（dev Electron 边界内、CDP 9223 离屏、无可见窗口）**18/18 断言 PASS**：UI-769 11/11、UI-770 7/7；标准原话=用户偏好 canonical（2026-11-20：文字少、布局和谐、默认收敛不占空间、列宽克制）。
+- 优化项（1 轮）：初轮实机发现「网络与计算」页重复「联网与代理」标题（归位标题 + NetworkSection 自带 h3）→ 去掉重复标题、复用组件原 section（DesktopSettingsPanel 649→627 行；code-size 基线重打下调）→ 复验 11/11 无重复；UI-769/UI-770 翻 verified；UI 分诊债 8→6 / 总债 23→21。
+- 证据 `acceptance/ui-769-770-2026-12-18/`（`ui-769-770-criteria.json` + `ui-769-770-live-darwin.json` + 6 张 webp 截图）。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

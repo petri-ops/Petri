@@ -9993,6 +9993,8 @@
       "patterns": [
         "docs/feature-slimming-s4-plan-2026-12-18.md",
         "acceptance/feature-slimming-s4-2026-12-18/**",
+        "acceptance/ui-769-770-2026-12-18/**",
+        ".agents/skills/petri-dev-infra/dev-verify/flows/ui-769-770.cjs",
         "host/server/packs/domain-availability.js",
         "host/packages/kernel-adapters/routing/tool-router.js",
         "frontend/src/components/desktop/DesktopSettingsPanel/**",

@@ -103,10 +103,13 @@ test('W3 入口收敛：左栏快捷组只留新建任务，4 个主面外入口
   assert.match(cmds, /nav-overview/);
 });
 
-test('UI 台账：UI-769/UI-770 in_progress（观感零代签）', () => {
+test('UI 台账：UI-769/UI-770 verified（实机判据 pass，证据落盘）', () => {
   const audit = read('docs/ui-productization-audit.md');
-  assert.match(audit, /^## UI-769:[^\n]*in_progress/m);
-  assert.match(audit, /^## UI-770:[^\n]*in_progress/m);
+  assert.match(audit, /^## UI-769:[^\n]*verified/m);
+  assert.match(audit, /^## UI-770:[^\n]*verified/m);
+  assert.match(audit, /acceptance\/ui-769-770-2026-12-18\//);
+  const crit = JSON.parse(read('acceptance/ui-769-770-2026-12-18/ui-769-770-criteria.json'));
+  assert.deepEqual(crit.items.map((i) => i.status), ['pass', 'pass']);
 });
 
 test('证据契约：REPORT + 红绿/基线/定向证据 + impact-map 规则', () => {

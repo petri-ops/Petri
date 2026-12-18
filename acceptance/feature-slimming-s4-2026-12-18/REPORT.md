@@ -22,7 +22,13 @@
 
 ## 4. 边界与门禁
 
-- 红线守住：工具 124 不删、REST 292 未碰、S1–S3 产物不改写、零新依赖、零外部动作、观感零代签（UI-769/UI-770 保持 in_progress）。
-- 门禁：HK-01 `test/feature-slimming-s4.test.mjs` 6/6（红 0/6 → 绿 6/6）；`test:changed` / `docs:check` / `docs:reconcile` / `ui:audit:check`（分诊债 8/15/23 ≤ 上限 25/18/43）/ `gate:kernel-repo` / `closeout` 结果见 targeted-tests.txt / closeout-summary.txt。
+- 红线守住：工具 124 不删、REST 292 未碰、S1–S3 产物不改写、零新依赖、零外部动作；观感按偏好预审闭环实机判据验收（UI-769/UI-770 verified）。
+- 门禁：HK-01 `test/feature-slimming-s4.test.mjs` 6/6（红 0/6 → 绿 6/6）；`test:changed` / `docs:check` / `docs:reconcile` / `ui:audit:check` / `gate:kernel-repo` / `closeout` 结果见 targeted-tests.txt / closeout-summary.txt。
+
+## 5. 实机观感验收（2026-12-18 · 偏好预审闭环）
+
+- flow `.agents/skills/petri-dev-infra/dev-verify/flows/ui-769-770.cjs`（dev Electron 边界内、CDP 9223 离屏、无可见窗口）**18/18 断言 PASS**：UI-769 11/11、UI-770 7/7；标准原话=用户偏好 canonical（2026-11-20：文字少、布局和谐、默认收敛不占空间、列宽克制）。
+- 优化项（1 轮）：初轮实机发现「网络与计算」页重复「联网与代理」标题（归位标题 + NetworkSection 自带 h3）→ 去掉重复标题、复用组件原 section（DesktopSettingsPanel 649→627 行；code-size 基线重打下调）→ 复验 11/11 无重复；UI-769/UI-770 翻 verified；UI 分诊债 8→6 / 总债 23→21。
+- 证据 `acceptance/ui-769-770-2026-12-18/`（`ui-769-770-criteria.json` + `ui-769-770-live-darwin.json` + 6 张 webp 截图）。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

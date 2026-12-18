@@ -1,0 +1,187 @@
+{
+  "generatedAt": "2026-12-18T02:06:31.064Z",
+  "platform": "darwin",
+  "standard": "用户偏好 canonical（2026-11-20 定稿）：文字少、布局和谐、默认收敛不占空间、列宽克制；细节优先序「文字少」>「信息密度高」",
+  "items": [
+    {
+      "id": "UI-769",
+      "status": "pass",
+      "criteria": [
+        {
+          "name": "ui769_core_nav_7_default",
+          "status": "pass",
+          "detail": "nav=[\"模型接口\",\"语音\",\"外观\",\"通知与桌面\",\"用量与资源\",\"数据与维护\",\"关于\"]"
+        },
+        {
+          "name": "ui769_advanced_collapsed_default",
+          "status": "pass",
+          "detail": "nav=[\"模型接口\",\"语音\",\"外观\",\"通知与桌面\",\"用量与资源\",\"数据与维护\",\"关于\"]"
+        },
+        {
+          "name": "ui769_no_horizontal_overflow_default",
+          "status": "pass",
+          "detail": "overflow=0px"
+        },
+        {
+          "name": "ui769_advanced_expanded_two",
+          "status": "pass",
+          "detail": "nav=[\"模型接口\",\"语音\",\"外观\",\"通知与桌面\",\"用量与资源\",\"数据与维护\",\"关于\",\"治理与决策\",\"网络与计算\"]"
+        },
+        {
+          "name": "ui769_no_horizontal_overflow_expanded",
+          "status": "pass",
+          "detail": "overflow=0px"
+        },
+        {
+          "name": "ui769_deeplink_network_to_compute",
+          "status": "pass",
+          "detail": "active=网络与计算 h3=[\"网络与计算\",\"联网与代理\"]"
+        },
+        {
+          "name": "ui769_network_no_duplicate_heading",
+          "status": "pass",
+          "detail": "联网与代理标题数=1"
+        },
+        {
+          "name": "ui769_no_horizontal_overflow_network",
+          "status": "pass",
+          "detail": "overflow=0px"
+        },
+        {
+          "name": "ui769_deeplink_reasoning_to_models",
+          "status": "pass",
+          "detail": "active=模型接口 h3=[\"API Endpoint\",\"推理档位\"]"
+        },
+        {
+          "name": "ui769_deeplink_keymap_to_desktop",
+          "status": "pass",
+          "detail": "active=通知与桌面 快捷键标题数=1"
+        },
+        {
+          "name": "ui769_deeplink_experimental_to_maintenance",
+          "status": "pass",
+          "detail": "active=数据与维护 实验特性标题数=1"
+        }
+      ],
+      "screenshots": [
+        "acceptance/ui-769-770-2026-12-18/ui-769-settings-default.webp",
+        "acceptance/ui-769-770-2026-12-18/ui-769-settings-nav-expanded.webp",
+        "acceptance/ui-769-770-2026-12-18/ui-769-settings-network.webp",
+        "acceptance/ui-769-770-2026-12-18/ui-770-left-quick-actions.webp",
+        "acceptance/ui-769-770-2026-12-18/ui-770-command-palette.webp",
+        "acceptance/ui-769-770-2026-12-18/ui-770-route-overview.webp"
+      ]
+    },
+    {
+      "id": "UI-770",
+      "status": "pass",
+      "criteria": [
+        {
+          "name": "ui770_left_quick_actions_only_newtask",
+          "status": "pass",
+          "detail": "quick=[\"新建任务\"]"
+        },
+        {
+          "name": "ui770_command_palette_covers_main_entries",
+          "status": "pass",
+          "detail": "labels={\"open\":true,\"hasOverview\":true,\"hasProjects\":true,\"hasKnowledge\":true,\"hasExtensions\":true,\"settingsEntries\":[\"设置 · 模型接口\",\"设置 · 语音\",\"设置 · 外观\",\"设置 · 通知与桌面\",\"设置 · 用量与资源\",\"设置 · 数据与维护\",\"设置 · 关于\",\"设置 · 治理与决策\",\"设置 · 网络与计算\"]}"
+        },
+        {
+          "name": "ui770_command_palette_settings_9_merged",
+          "status": "pass",
+          "detail": "settingsEntries=[\"设置 · 模型接口\",\"设置 · 语音\",\"设置 · 外观\",\"设置 · 通知与桌面\",\"设置 · 用量与资源\",\"设置 · 数据与维护\",\"设置 · 关于\",\"设置 · 治理与决策\",\"设置 · 网络与计算\"]"
+        },
+        {
+          "name": "ui770_route_reachable_knowledge",
+          "status": "pass",
+          "detail": "{\"path\":\"/knowledge\",\"hasMarker\":true,\"overflow\":0}"
+        },
+        {
+          "name": "ui770_route_reachable_extensions",
+          "status": "pass",
+          "detail": "{\"path\":\"/extensions\",\"hasMarker\":true,\"overflow\":0}"
+        },
+        {
+          "name": "ui770_route_reachable_overview",
+          "status": "pass",
+          "detail": "{\"path\":\"/overview\",\"hasMarker\":true,\"overflow\":0}"
+        },
+        {
+          "name": "ui770_route_reachable_projects",
+          "status": "pass",
+          "detail": "{\"path\":\"/projects\",\"hasMarker\":true,\"overflow\":0}"
+        }
+      ],
+      "screenshots": [
+        "acceptance/ui-769-770-2026-12-18/ui-769-settings-default.webp",
+        "acceptance/ui-769-770-2026-12-18/ui-769-settings-nav-expanded.webp",
+        "acceptance/ui-769-770-2026-12-18/ui-769-settings-network.webp",
+        "acceptance/ui-769-770-2026-12-18/ui-770-left-quick-actions.webp",
+        "acceptance/ui-769-770-2026-12-18/ui-770-command-palette.webp",
+        "acceptance/ui-769-770-2026-12-18/ui-770-route-overview.webp"
+      ],
+      "routes": [
+        {
+          "route": "/knowledge",
+          "marker": "知识空间",
+          "path": "/knowledge",
+          "hasMarker": true,
+          "overflow": 0
+        },
+        {
+          "route": "/extensions",
+          "marker": "扩展中心",
+          "path": "/extensions",
+          "hasMarker": true,
+          "overflow": 0
+        },
+        {
+          "route": "/overview",
+          "marker": "项目总览",
+          "path": "/overview",
+          "hasMarker": true,
+          "overflow": 0
+        },
+        {
+          "route": "/projects",
+          "marker": "项目管理",
+          "path": "/projects",
+          "hasMarker": true,
+          "overflow": 0
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "ui-769-settings-default.png",
+      "path": "acceptance/ui-769-770-2026-12-18/ui-769-settings-default.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-769-settings-nav-expanded.png",
+      "path": "acceptance/ui-769-770-2026-12-18/ui-769-settings-nav-expanded.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-769-settings-network.png",
+      "path": "acceptance/ui-769-770-2026-12-18/ui-769-settings-network.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-770-left-quick-actions.png",
+      "path": "acceptance/ui-769-770-2026-12-18/ui-770-left-quick-actions.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-770-command-palette.png",
+      "path": "acceptance/ui-769-770-2026-12-18/ui-770-command-palette.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-770-route-overview.png",
+      "path": "acceptance/ui-769-770-2026-12-18/ui-770-route-overview.webp",
+      "status": "pass"
+    }
+  ]
+}

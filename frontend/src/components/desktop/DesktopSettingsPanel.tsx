@@ -511,15 +511,9 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
 
         <RemoteTargets />
 
-        <hr className="petri-section-divider" />
-        <div className="petri-settings-section__heading">
-          <h3>联网与代理</h3>
-          <p>代理、证书与检索（原「联网与代理」分区并入网络与计算）。</p>
-        </div>
-        <NetworkSection />
-
           </section>
         )}
+        {activeSection === 'compute' && <NetworkSection />}
 
         {activeSection === 'usage' && <UsageSection versionKey={settingsVersion} />}
 
@@ -557,24 +551,8 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
           </section>
         )}
 
-        {activeSection === 'desktop' && (
-          <section className="petri-settings-section">
-            <div className="petri-settings-section__heading">
-              <h3>快捷键</h3>
-              <p>命令键位与冲突（原「快捷键」分区并入通知与桌面）。</p>
-            </div>
-            <KeymapPanel key={`keymap-${settingsVersion}`} />
-          </section>
-        )}
-        {activeSection === 'models' && (
-          <section className="petri-settings-section">
-            <div className="petri-settings-section__heading">
-              <h3>推理档位</h3>
-              <p>思考档位与协议映射（原「推理档位」分区并入模型接口）。</p>
-            </div>
-            <ReasoningDefaultsPanel key={`reasoning-${settingsVersion}`} />
-          </section>
-        )}
+        {activeSection === 'desktop' && <KeymapPanel key={`keymap-${settingsVersion}`} />}
+        {activeSection === 'models' && <ReasoningDefaultsPanel key={`reasoning-${settingsVersion}`} />}
 
         {activeSection === 'about' && <AboutSection />}
         {activeSection === 'about' && <RuntimeEvolutionPanel />}

@@ -15,21 +15,23 @@
 
 > **前端契约红清零——MAIN-GREEN-FIRST-AID（2026-12-07；不占 UI 编号：无新增界面、无交互变化）**：前端全量 7 文件 16 红转 0。UI-752 / UI-753 的遗留见各自补记，另有四处——①`PluginStorePanel.tsx` 纯内容包展开行（item94，`39a405d6a`）内联样式带原始色值回退 `var(--petri-border, rgba(…))`，内联色值棘轮 8→9 破线：去掉回退（`--petri-border` 明暗两套均有定义，回退本就不生效，渲染零变化），棘轮基线不下调；②`V1UAccentSemantics.test.ts` 在 Windows 上拿 `path.relative` 的反斜杠路径去比清单里的正斜杠，47 条全不命中（假红，macOS 上为绿）：路径归一；③`ModelSelectorControls.test.tsx` 7 条断言 BLOCK-518 阶段一（`8368a41de`）已退役的思考合并下拉，自退役起即红：随退役面退场，补「默认可见 / 取消勾选写回 false」与「下拉不回潮」两钉；④`EndpointMainTable.test.ts` 断言角色绑定挂在本面板并把已发现模型传入两个绑定组件，UI-730（`8772cf0fc`）已把绑定迁出：改为断言现挂载点（知识空间）。**已知缺口（待 owner 裁决，未在本台账固化为预期）**：新挂载点 `EmbeddingRoleBindingPanel` 未传 `availableModels`，向量绑定候选只剩各渠道默认模型，连通性测试发现的模型不再可选——UI-730 自述「只做归属迁移、其余零变化」，此处与自述不符。**证据边界**：单测与静态门；未做实机腿。
 
-> **FEATURE-SLIMMING-S4 结构性瘦身（2026-12-18；UI-769/UI-770 in_progress，观感零代签）**：W2 设置分区合并（13→9：reasoning→models、keymap→desktop、experimental→maintenance、network→compute，旧深链归一）+ W3 入口收敛（左栏工作台快捷组只留「新建任务」，主面外 4 入口走命令面板/深链）；代码+单测绿，实机观感待 owner 过目。证据 `acceptance/feature-slimming-s4-2026-12-18/`。
+> **FEATURE-SLIMMING-S4 结构性瘦身 → 实机观感验收（2026-12-18；UI-769/UI-770 verified）**：W2 设置分区合并（13→9：reasoning→models、keymap→desktop、experimental→maintenance、network→compute，旧深链归一）+ W3 入口收敛（左栏工作台快捷组只留「新建任务」，主面外 4 入口走命令面板/深链）；实机离屏 CDP 9223 flow `ui-769-770` **18/18 断言 PASS**，UI-769 **11/11**、UI-770 **7/7** 翻 verified（优化项：重复「联网与代理」标题已修）；证据 `acceptance/ui-769-770-2026-12-18/`。
 
-## UI-769: 设置分区合并（FEATURE-SLIMMING-S4 W2；2026-12-18 **in_progress**；代码+单测绿，实机观感待 owner 过目）
+## UI-769: 设置分区合并（FEATURE-SLIMMING-S4 W2；2026-12-18 **verified**；实机判据 11/11 pass）
 
 - **来源**：FEATURE-SLIMMING-S4 用户发令「行的 S1-S4逐个整完」（改判旧裁决）——设置分区合并（原 13 分区 → core 7 + advanced 2）。
 - **改动**：`DesktopSettingsPanel/types.ts` SETTINGS_SECTIONS 移除 reasoning/network/keymap/experimental 独立项，compute 改「网络与计算」；`normalizeInitialSection` 旧深链归一（reasoning→models/keymap→desktop/experimental→maintenance/network→compute）；`DesktopSettingsPanel.tsx` 对应组件归位到合并后分区（ReasoningDefaultsPanel→models、KeymapPanel→desktop、ExperimentalFeaturesSection→maintenance、NetworkSection→compute）；`settingsSearch.ts` 索引同步并入关键词。
 - **验证**：`SettingsNav.test.tsx` / `settingsSearch.test.ts` / 受影响前端 41/41 绿；`quality:types` / `quality:lint` / `closeout` 见 S4 收口。
-- **状态**：in_progress（实机观感待 owner 过目，观感零代签）。
+- **实机判据（2026-12-18 FEATURE-SLIMMING-S4 实机观感验收，dev Electron 边界内，CDP 9223 离屏）**：标准原话=用户偏好 canonical（2026-11-20 定稿：文字少、布局和谐、默认收敛不占空间、列宽克制；细节优先序「文字少」>「信息密度高」）；flow `.agents/skills/petri-dev-infra/dev-verify/flows/ui-769-770.cjs` 18/18 断言 PASS；UI-769 逐条 **11/11 pass**：①默认 nav 仅 core 7（模型接口/语音/外观/通知与桌面/用量与资源/数据与维护/关于）②高级折叠默认收起 ③展开仅 2 项（治理与决策/网络与计算）④network 深链→网络与计算（active=网络与计算）⑤联网与代理标题恰 1（无重复）⑥reasoning→模型接口（推理档位 1 处）⑦keymap→通知与桌面（快捷键 1 处）⑧experimental→数据与维护（实验特性 1 处）⑨默认态 overflow=0 ⑩展开态 overflow=0 ⑪network 态 overflow=0；**优化项（1 轮）**：初轮实机发现「网络与计算」页重复标题（归位标题 + NetworkSection 自带 h3）→ 去掉重复标题并复用组件原 section（DesktopSettingsPanel 649→627 行，code-size 基线重打下调）→ 复验 11/11 pass 无重复；证据 `acceptance/ui-769-770-2026-12-18/`（`ui-769-770-criteria.json` + `ui-769-770-live-darwin.json` + `ui-769-settings-default.webp` / `ui-769-settings-nav-expanded.webp` / `ui-769-settings-network.webp`）。
+- **状态**：verified（实机判据 pass；证据如上）。
 
-## UI-770: 入口收敛（FEATURE-SLIMMING-S4 W3；2026-12-18 **in_progress**；代码+单测绿，实机观感待 owner 过目）
+## UI-770: 入口收敛（FEATURE-SLIMMING-S4 W3；2026-12-18 **verified**；实机判据 7/7 pass）
 
 - **来源**：FEATURE-SLIMMING-S4 W3 用户发令「行的 S1-S4逐个整完」——主面外 4 入口（/projects、/extensions、/knowledge、/overview）收敛：左栏「工作台」快捷组只保留「新建任务」，4 入口统一走命令面板（Cmd+K，新增 nav-overview）与既有路由深链；页面/能力/路由不删（BLOCK-156 扩展中心单入口与总览路由保留）。
 - **改动**：`LeftPanel.tsx` QuickActions 移除 overview/extensions/knowledge 三项；`useAppCommands.ts` 补 `nav-overview` 命令（/projects /knowledge /extensions 既有覆盖）；`LeftPanel.test.tsx` 同步 S4 收敛断言。
 - **验证**：`LeftPanel.test.tsx` 19/19、`useAppCommands.test.ts` 绿；`closeout` 见 S4 收口。
-- **状态**：in_progress（实机观感待 owner 过目，观感零代签）。
+- **实机判据（2026-12-18，dev Electron 边界内，CDP 9223 离屏）**：标准原话=用户偏好 canonical（2026-11-20：文字少、布局和谐、默认收敛不占空间、列宽克制）；flow `ui-769-770` 18/18 断言 PASS；UI-770 逐条 **7/7 pass**：①左栏快捷组仅「新建任务」1 项（无项目总览/知识空间按钮）②命令面板（Cmd+K）打开且含 项目总览/项目库/知识空间/扩展中心 ③面板内设置命令 9 项含「设置 · 网络与计算」「设置 · 治理与决策」（与 W2 合并一致）④/knowledge 可达（h1 知识空间）⑤/extensions 可达（h1 扩展中心）⑥/overview 可达（项目总览）⑦/projects 可达（h1 项目管理），各路由 overflow=0；证据同上（`ui-770-left-quick-actions.webp` / `ui-770-command-palette.webp` / `ui-770-route-overview.webp`）。
+- **状态**：verified（实机判据 pass；证据如上）。
 
 ## UI-763: 运行时与自进化控制面（SELF-EVOLVE-RUNTIME S5；2026-12-17 **verified**；代码/单测/打包态演练渲染验证完成，观感待 owner 实机过目） → **2026-12-17 UI-OBSERVATION-BATCH 实机判据 pass（ui-763-about-runtime.webp）翻 verified**
 

@@ -1,0 +1,99 @@
+{
+  "name": "ui-769-770",
+  "platform": "darwin",
+  "startedAt": "2026-12-18T02:06:22.586Z",
+  "finishedAt": "2026-12-18T02:06:31.065Z",
+  "assertions": [
+    {
+      "name": "ui769_core_nav_7_default",
+      "pass": true,
+      "detail": "nav=[\"模型接口\",\"语音\",\"外观\",\"通知与桌面\",\"用量与资源\",\"数据与维护\",\"关于\"]"
+    },
+    {
+      "name": "ui769_advanced_collapsed_default",
+      "pass": true,
+      "detail": "nav=[\"模型接口\",\"语音\",\"外观\",\"通知与桌面\",\"用量与资源\",\"数据与维护\",\"关于\"]"
+    },
+    {
+      "name": "ui769_no_horizontal_overflow_default",
+      "pass": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "ui769_advanced_expanded_two",
+      "pass": true,
+      "detail": "nav=[\"模型接口\",\"语音\",\"外观\",\"通知与桌面\",\"用量与资源\",\"数据与维护\",\"关于\",\"治理与决策\",\"网络与计算\"]"
+    },
+    {
+      "name": "ui769_no_horizontal_overflow_expanded",
+      "pass": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "ui769_deeplink_network_to_compute",
+      "pass": true,
+      "detail": "active=网络与计算 h3=[\"网络与计算\",\"联网与代理\"]"
+    },
+    {
+      "name": "ui769_network_no_duplicate_heading",
+      "pass": true,
+      "detail": "联网与代理标题数=1"
+    },
+    {
+      "name": "ui769_no_horizontal_overflow_network",
+      "pass": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "ui769_deeplink_reasoning_to_models",
+      "pass": true,
+      "detail": "active=模型接口 h3=[\"API Endpoint\",\"推理档位\"]"
+    },
+    {
+      "name": "ui769_deeplink_keymap_to_desktop",
+      "pass": true,
+      "detail": "active=通知与桌面 快捷键标题数=1"
+    },
+    {
+      "name": "ui769_deeplink_experimental_to_maintenance",
+      "pass": true,
+      "detail": "active=数据与维护 实验特性标题数=1"
+    },
+    {
+      "name": "ui770_left_quick_actions_only_newtask",
+      "pass": true,
+      "detail": "quick=[\"新建任务\"]"
+    },
+    {
+      "name": "ui770_command_palette_covers_main_entries",
+      "pass": true,
+      "detail": "labels={\"open\":true,\"hasOverview\":true,\"hasProjects\":true,\"hasKnowledge\":true,\"hasExtensions\":true,\"settingsEntries\":[\"设置 · 模型接口\",\"设置 · 语音\",\"设置 · 外观\",\"设置 · 通知与桌面\",\"设置 · 用量与资源\",\"设置 · 数据与维护\",\"设置 · 关于\",\"设置 · 治理与决策\",\"设置 · 网络与计算\"]}"
+    },
+    {
+      "name": "ui770_command_palette_settings_9_merged",
+      "pass": true,
+      "detail": "settingsEntries=[\"设置 · 模型接口\",\"设置 · 语音\",\"设置 · 外观\",\"设置 · 通知与桌面\",\"设置 · 用量与资源\",\"设置 · 数据与维护\",\"设置 · 关于\",\"设置 · 治理与决策\",\"设置 · 网络与计算\"]"
+    },
+    {
+      "name": "ui770_route_reachable_knowledge",
+      "pass": true,
+      "detail": "{\"path\":\"/knowledge\",\"hasMarker\":true,\"overflow\":0}"
+    },
+    {
+      "name": "ui770_route_reachable_extensions",
+      "pass": true,
+      "detail": "{\"path\":\"/extensions\",\"hasMarker\":true,\"overflow\":0}"
+    },
+    {
+      "name": "ui770_route_reachable_overview",
+      "pass": true,
+      "detail": "{\"path\":\"/overview\",\"hasMarker\":true,\"overflow\":0}"
+    },
+    {
+      "name": "ui770_route_reachable_projects",
+      "pass": true,
+      "detail": "{\"path\":\"/projects\",\"hasMarker\":true,\"overflow\":0}"
+    }
+  ],
+  "allPass": true
+}
