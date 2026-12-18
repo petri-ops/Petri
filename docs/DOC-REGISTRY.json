@@ -568,7 +568,7 @@
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
       "registeredAt": "2026-12-17",
-      "lastVerifiedAt": "2026-12-17",
+      "lastVerifiedAt": "2026-12-18",
       "tags": [
         "architecture",
         "overview",
@@ -576,7 +576,7 @@
         "runtime",
         "reuse"
       ],
-      "notes": "Petri Desktop 架构总览（软件架构师视角）：定位/原则/分层/运行视图/独立仓与单源挂载/数据/扩展/治理/边界。"
+      "notes": "Petri Desktop 架构总览（软件架构师视角）：定位与质量属性/ADR/C4 四视图（Mermaid）/运行视图/部署/独立仓与单源挂载/数据/扩展/治理/边界。2026-12-18 现码校准（main@17d18cccb）：吸收 SHARED-BACKEND-* 四包——服务层去掉已移除的 shared-backend/shared-packages，新增 libs/（libcore 22 JS + shared-pack-assets/shared-telemetry）自有共享库层与 host/server domain(114)/governance(33)/compat(14) 子域；补 S4 工具按需加载；pin 现读 kernel 6cbe9751 / host-sdk 827edd9c / runtime-kit 9069521c / pack-kit d860f09a / shell-kit fbfd9797 / skill-kit ef52271f / copilot-ui 8184f446；保留稳定路径文件名，文内标注基线+校准。零产品代码。"
     },
     {
       "id": "RUNTIME-KIT-HOST-CONTRACT-ADR-2026-12-17",
