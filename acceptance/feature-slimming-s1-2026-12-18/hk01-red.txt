@@ -1,0 +1,53 @@
+✔ 工作包登记：FEATURE-SLIMMING-S1-2026-12-18 与 plan 范围在场 (3.571875ms)
+✖ 410 桩移除：ai-legacy.js 不含 interpret 路由与 410 响应 (0.611791ms)
+✔ 历史证据保留：helper / 校准脚本 / 分类测试在场 (0.4395ms)
+✔ 治理端点与模块挂载不变：act-ack / run-tool-ack / ai-legacy 注册在场 (0.457625ms)
+✔ 红线不重开：S0 证据未改写、冻结项在场、impact-map 规则登记 (2.917792ms)
+✖ 证据契约：REPORT 落盘 + 红绿日志在场 + 边界声明 (0.4085ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.555542
+
+✖ failing tests:
+
+test at test/feature-slimming-s1.test.mjs:41:1
+✖ 410 桩移除：ai-legacy.js 不含 interpret 路由与 410 响应 (0.611791ms)
+  AssertionError [ERR_ASSERTION]: interpret 路由注册点已移除
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s1.test.mjs:43:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/**\n * routes/ai-legacy.js — small AI compatibility/support endpoints.\n *\n * These routes are platform-owned but remain mounted from the historical\n * petri-server route registry during the gradual backend structure convergence.\n */\nconst express = require(\'express\');\n\nconst {ackActToken} = require(\'../agent-tools\');\nconst dbMod = require(\'../db\');\n\nmodule.exports = function mountAiLegacy(app) {\n  // BLOCK-339 P1 — `/api/ai/interpret`（marker→细胞类型等域解读）**退役**：\n  // 全仓零活消费者（前端明确注释「不接遗留 /api/ai/interpret 模板」），域能力待领域包侧\n  // 重建（plan reopen）。此处前置 410 先命中，下方旧实现保留仅作迁移参考、不再可达；\n  // act-ack / run-tool-ack 两个治理端点不受影响。\n  app.post(\'/api/ai/interpret\', (_req, res) => {\n    res.status(410).json({\n      status: \'error\',\n      error: \'interpret_retired\',\n      message: \'该遗留解读端点已退役；结果解读请走 result_summary 或已安装领域包声明的结果面。\',\n    });\n  });\n\n\n  app.post(\'/api/ai/act-ack/:token\', express.json({limit:\'8kb\'}), (req, res) => {\n    const userId = req.user && req.user.id;\n    if (!userId) return res.status(401).json({status: \'error\', error: \'未授权\'});\n    const ok = ackActToken(req.params.token, req.body || {ok: true});\n    res.json({status: \'ok\', acknowledged: ok});\n  });\n\n  // TOOL_JOB_APPROVAL_v1（阶段2 Task3）：重操作 run_tool 强制确认 ack 路由。\n  // 前端确认卡用户点"开始/取消"后 POST 这里，后端落 ack_status=approved/rejected。\n  // agent 下次重调 run_tool(ackToken) 时读到 approved 才续跑。\n  app.post(\'/api/ai/run-tool-ack/:token\', express.json({limit:\'8kb\'}), (req, res) => {\n    const userId = req.user && (req.user.id || req.user.userId);\n    if (!userId) return res.status(401).json({status: \'error\', error: \'未授权\'});\n    const body = req.body && typeof req.body === \'object\' ? req.body : {};\n    if (!Object.prototype.hasOwnProperty.call(body, \'projectId\')\n        || !Object.prototype.hasOwnProperty.call(body, \'conversationId\')) {\n      return res.status(400).json({status: \'error\', error: \'approval_scope_required\'});\n    }\n    const approve = body.approve !== false;\n    const projectId = typeof body.projectId === \'string\' && body.projectId.trim()\n      ? body.projectId.trim()\n      : null;\n    const conversationId = typeof body.conversationId === \'string\' && body.conversationId.trim()\n      ? body.conversationId.trim()\n      : null;\n    // Request scope is an expectation only; persisted Job identity is immutable.\n    const job = dbMod.ackToolJob(req.params.token, approve, { userId, projectId, conversationId });\n    if (!job) return res.status(404).json({status: \'error\', error: \'token_not_found\'});\n    res.json({status: \'ok\', ackStatus: job.ack_status, toolJobId: job.id});\n  });\n\n};\n',
+    expected: /\/api\/ai\/interpret/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at test/feature-slimming-s1.test.mjs:76:1
+✖ 证据契约：REPORT 落盘 + 红绿日志在场 + 边界声明 (0.4085ms)
+  Error: ENOENT: no such file or directory, open '/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/feature-slimming-s1-2026-12-18/REPORT.md'
+      at Object.readFileSync (node:fs:441:20)
+      at /Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:49
+      at callWithoutOpenInstrumentation (/Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:602:16)
+      at Object.wrappedReadFileSync [as readFileSync] (/Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:12)
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s1.test.mjs:77:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/feature-slimming-s1-2026-12-18/REPORT.md'
+  }

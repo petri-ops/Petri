@@ -1,0 +1,14 @@
+✔ 工作包登记：FEATURE-SLIMMING-S1-2026-12-18 与 plan 范围在场 (3.1405ms)
+✔ 410 桩移除：ai-legacy.js 不含 interpret 路由与 410 响应 (0.535417ms)
+✔ 历史证据保留：helper / 校准脚本 / 分类测试在场 (0.842083ms)
+✔ 治理端点与模块挂载不变：act-ack / run-tool-ack / ai-legacy 注册在场 (0.563709ms)
+✔ 红线不重开：S0 证据未改写、冻结项在场、impact-map 规则登记 (4.097708ms)
+✔ 证据契约：REPORT 落盘 + 红绿日志在场 + 边界声明 (0.50475ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153.817041

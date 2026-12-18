@@ -9937,6 +9937,22 @@
         "docs-check"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "feature-slimming-s1",
+      "note": "FEATURE-SLIMMING-S1-2026-12-18：删除 ai-legacy.js 的 /api/ai/interpret 410 退役桩与注册点；helper/脚本/测试三件历史证据保留。",
+      "patterns": [
+        "docs/feature-slimming-s1-plan-2026-12-18.md",
+        "acceptance/feature-slimming-s1-2026-12-18/**",
+        "host/server/routes/ai-legacy.js",
+        "test/feature-slimming-s1.test.mjs"
+      ],
+      "tests": [
+        "test/feature-slimming-s1.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }
