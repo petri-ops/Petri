@@ -37,19 +37,20 @@
       "id": "SHARED-BACKEND-DECOMPOSE-2026-12-18",
       "path": "docs/shared-backend-decompose-plan-2026-12-18.md",
       "kind": "work-package",
-      "status": "planned",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "shared-backend-decompose",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
       "registeredAt": "2026-12-18",
+      "lastVerifiedAt": "2026-12-18",
       "tags": [
         "shared-backend",
         "decompose",
         "refactor",
         "work-package"
       ],
-      "notes": "规划包（用户发令「拆散优化就是目前要做的事情 能否规划一下立包搞定」）：基于 188 文件依赖实测（domain 内部互引 157 次、core 7 个多进程共用、3 个真零引用），W1 core 精简 / W2 domain 按内聚子域成组拆分成 libs/ 子库 / W3 compat 退役 / W4 governance 归位 / W5 引用重写+基线+收口。红线=按依赖聚类不按进程拆文件、整组搬迁。前置 RESULT-CORE-REPATRIATE 收口。"
+      "notes": "拆散归位终态（用户发令「拆散优化就是目前要做的事情 能否规划一下立包搞定」→「行」→「开整」）：按实测依赖图否决原横切 libs/ 多子库方案（169 模块含 103 模块巨型连通块、domain 内 67 模块巨型块），改纵向归位——libs/shared-backend 物理只剩 core 22 JS + 3 根文件 + domain/governance/compat 三条回指软链；host/server/domain 114 / governance 33 / compat 14 为实体子域，host/server/libcore → libs/shared-backend/core；删 2 个零引用治理 JS（g0-capability-supply-chain / g0-security-permission，JSON 治理数据保留）；内部 168 模块加载零断链、外部 609 处旧路径零改动；基线迁移 size/console/silent-catch/knip/post-k7/impact-map；HK-01 6/6、定向 33/33、4 个新基线红复验 23/23；test:changed 3562（pass 3544 / fail 6 既有红：flow env 棘轮、UI-653、C-53 读数、knip 250 键断言、HK-01-1 正则、UI-699 处置；未代修）；closeout 首个失败门禁 test:changed 同 6 条既有红；--skip=tests 复跑其余 30 项门禁全绿（audit:compact/hygiene/docs:check(279)/ui:audit 均 PASS，报告级 quality:perf/quality:ear 既有红）；docs:reconcile 0 候选/0 issues。证据 acceptance/shared-backend-decompose-2026-12-18/。G0 永久 maintained · G1 进行中（六序按令推进）。"
     },
     {
       "id": "SHARED-BACKEND-EXTRACT-2026-12-18",

@@ -10040,10 +10040,16 @@
         "host/server/packs/result/**",
         "acceptance/shared-backend-extract-2026-12-18/**",
         "acceptance/result-core-repatriate-2026-12-18/**",
-        "acceptance/shared-backend-decompose-2026-12-18/**"
+        "acceptance/shared-backend-decompose-2026-12-18/**",
+        "test/shared-backend-decompose.test.mjs",
+        "host/server/domain/**",
+        "host/server/governance/**",
+        "host/server/compat/**",
+        "libs/packages"
       ],
       "tests": [
-        "test/result-core-organize.test.mjs"
+        "test/result-core-organize.test.mjs",
+        "test/shared-backend-decompose.test.mjs"
       ],
       "commands": [
         "docs-check"

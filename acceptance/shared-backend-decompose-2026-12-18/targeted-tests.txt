@@ -1,0 +1,42 @@
+[L5-5] 例外行数台账：下降 0 项 / 反涨 0 项 / 无 grant 读数 0 项（拆分进度登记，见 BLOCK-409 plan §7）
+✔ L5-3 注释更正：branch-db 路径解析注释改为「曾两套入口/现已委托单源」时态（不再误导后续审计） (3.003333ms)
+✔ L5-4 销号：L-49「warn 计数入棘轮」= L0-6 quality:lint:ledger 交付（独立于 B-31 抑制域棘轮） (1.19175ms)
+✔ L5-1 负测：core-utils 之外不得定义 resolveCore/resolveCoreRoot（植入第五份 mirror 必红） (2.46425ms)
+✔ L5-1 附带修复：terminal snapshot command 不再丢子路径（mirror 丢参 bug） (6.092584ms)
+✔ L5-2 跨表锚：CONTRACTS ⊆ TOOL_METADATA（源码键扫描——registry 有 DB 侧效应不可整模块导入） (7.465708ms)
+✔ L5-2 文档定性统一：backlog 2c 行加第五轮复核注记（职责分离+跨表锚；四轮蓝图「合一」按 registry 现状为准） (1.9485ms)
+✔ L5-6 engines：三份 package.json node>=24 对齐（机械锚） (1.525291ms)
+✔ L5-6/L-85：@docusaurus/tsconfig 零声明零消费（退役核验） (6.201125ms)
+✔ L5-5 例外台账：超预算例外已全部清偿（0 项；HOST-REFACTOR-F3 后） (0.919583ms)
+✔ pack-kit-repo.pin.json 与 host/packages/pack-sdk 包级符号链接一致 (2.248ms)
+✔ gate:pack-kit 脚本通过 (194.881125ms)
+✔ Petri 侧 shim 加载 kit 模块（零副本），kernelVersion 注入 Petri 根版本 (7.857083ms)
+✔ pack-registry adapter：PETRI_PACK_DIRS 发现面留在宿主 adapter (19.473709ms)
+✔ 前端目录：artifact-core 在场，result-studio 旧目录已退场 (4.338542ms)
+✔ 前端代码面无残留 components/result-studio import 路径 (519.814042ms)
+✔ shared-backend 四区切分：根目录只剩 index.js + package.json + 四区 (1.220959ms)
+✔ barrel 导出面冻结：仅 configure + initSharedBackend (6.083ms)
+✔ result-studio-* 模块已去 -studio 后缀并入 domain/result-* (34.567958ms)
+✔ 两个零引用死文件已删除 (0.130958ms)
+✔ pack 与工具分类：packs/result 在场，result-studio 旧名退场 (1.359459ms)
+✔ libs/shared-backend 物理上只剩 core + 根文件 + 3 条回指软链 (1.629416ms)
+✔ domain/governance/compat 实体归位 host/server (4.840709ms)
+✔ 2 个零引用治理 JS 已删除，对应 JSON 治理数据仍在 (0.130667ms)
+✔ 全部搬迁模块加载零断链（含软链回指） (157.052041ms)
+✔ 外部旧路径经软链零改动可达 (0.277709ms)
+✔ barrel 导出面仍冻结为 configure + initSharedBackend (2.849334ms)
+✔ skill-kit-repo.pin.json 与 host/packages/skill-sdk 包级符号链接一致 (2.027625ms)
+✔ gate:skill-kit 脚本通过 (188.409125ms)
+✔ Petri 侧 adapter 为薄壳（零实现副本），宿主注入面由 skill-kit-config 集中提供 (2.972833ms)
+✔ 宿主注入生效：内置技能发现 / PETRI_USER_DATA_DIR 口径 / 偏好落点与形状表单源 (31.730583ms)
+✔ W8-09 barrel 仍导出 configure（消费者的唯一用途） (19.781833ms)
+✔ W8-09 agentWorkflow 由 configure 内部直引消费（A-003 注入不得删） (0.629042ms)
+✔ W8-09 导出面冻结（收敛后）：2 导出 configure + initSharedBackend (0.757542ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 738.318

@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
   "kind": "post-s7-big-file-anchor",
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-18",
   "policy": "行数只减不增 + 内容指纹必须同批重打；与 code-size-ledger 集合互斥",
   "files": [
     {
       "path": "host/server/loop-orchestrator.js",
       "lines": 962,
-      "sha256": "75cec32c947ecd07d32d6cff56f218aea4ee30a506bb3a4cf345fc26ba2b3264",
+      "sha256": "45c4aa71dab2eb68528017358f8aa512bdb46b8870bba87a7631f139a3c30696",
       "missing": false
     },
     {
       "path": "frontend/src/components/copilot/SimpleChat.tsx",
-      "lines": 915,
-      "sha256": "8c9a6672269f8eea58901cd46ed157b0a035a50d493ca8fe89f40837f783cb77",
+      "lines": 666,
+      "sha256": "c56364a45fe51bdc169f0e73a04b99b5e0a51278d98b19585457db67ca3bc54c",
       "missing": false
     },
     {
       "path": "frontend/src/pages/project-workspace.tsx",
-      "lines": 1110,
-      "sha256": "f8b6e04ada6bae6f92d40ad4d035bf9cd4cac4b36ea1e49b1ed027a07faf9652",
+      "lines": 619,
+      "sha256": "ce9f4af1d2c0e8566295105c714a1195fae3edf9d35d54440f7ea0a42b1d478b",
       "missing": false
     },
     {
       "path": "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.tsx",
-      "lines": 1429,
-      "sha256": "0500165e153ef58fdd1732269dc1678214523ccab16076aacc6988430b0de24c",
+      "lines": 595,
+      "sha256": "38a7f385be88973d73f2a4a5d88a267039598f461c997ce64d4e2a56611cfc99",
       "missing": false
     }
   ]

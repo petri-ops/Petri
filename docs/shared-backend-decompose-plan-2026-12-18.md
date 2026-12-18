@@ -2,7 +2,7 @@
 
 - **工作包**：`SHARED-BACKEND-DECOMPOSE-2026-12-18`（BLOCK 形态 · 单包串行）
 - **用户发令**：2026-12-18「拆散优化就是目前要做的事情 能否规划一下立包搞定」
-- **状态**：`planned`（本文件为规划；执行后回填 completed + 证据指针）
+- **状态**：`completed`（证据 `acceptance/shared-backend-decompose-2026-12-18/`；执行中按实测依赖图调整方案，见 §5）
 - **前置**：`RESULT-CORE-REPATRIATE-2026-12-18`（回迁 shared-backend 到主仓 `libs/`，先收口）
 - **依赖**：零新依赖
 
@@ -57,8 +57,15 @@
 
 shared-backend 大杂烩目录消失：core 精简为真共享内核，domain 按内聚子域拆成多个 `libs/` 子库，compat 大部分退役，governance 归位；全仓引用零残留旧路径、行为零变化、门禁全绿。
 
-## 5. 收口结果（completed 后回填）
+## 5. 收口结果（completed）— 方案按实测调整
 
-（待执行后填写）
+**关键调整**：§1 原规划"domain 按内聚子域横切成 libs/ 多子库"经依赖图实测**被否决**——169 模块只有 53 连通分量，存在 103 模块巨型连通块；domain 内部 67 模块巨型块（result↔execution 7 条、result→core 9 条、hub execution-provenance 11 入边），横切会把 internal require 变跨库 require 并引入库间循环。改为**纵向归位**：core 真共享核留 libs，domain/governance/compat 整块迁到主消费者 `host/server/`，用回指软链保持外部引用零改动。同样达成"大杂烩层级消失"，不断任何引用链。
+
+- **W1**：core 22 模块保留 `libs/shared-backend/core/`（storage 随 init 留 core，7 个多进程共用模块为真共享内核）。
+- **W2**：domain 114 文件整块迁 `host/server/domain/`，内部 require 重写（domain→core 经 `host/server/libcore` 软链 24 处）。
+- **W3/W4**：compat 14 → `host/server/compat/`；governance 35→33（删 2 个零引用治理 JS，JSON 治理数据保留）；skill-schema 复核仍被测试引用故保留。
+- **W5**：`libs/shared-backend/{domain,governance,compat}` 三回指软链 + `host/server/libcore` 软链，外部 609 处旧路径零改动可达；内部 168 模块加载零断链；基线迁移 size/console/silent-catch/knip/post-k7/impact-map。
+- **门禁**：HK-01 6/6 + 定向 33/33；test:changed / closeout 见证据目录（既有红如实登记）。
+- **终态**：libs/shared-backend 物理只剩 3 根文件 + core 22 JS + 3 软链；domain/governance/compat 成为 host/server 的实体子域。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

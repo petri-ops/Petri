@@ -80,13 +80,14 @@ const BASELINE = new Set([
   'host/server/mcp/ide-tools/diff.js',
   'host/server/mobile-gateway/index.js',
   'host/server/mobile-gateway/tunnel.js',
-  'host/shared-backend/domain/capability-bundles.js',
+  // SHARED-BACKEND-DECOMPOSE 2026-12-18：domain 真源整块归位 host/server，路径随迁、行为零变化。
+  'host/server/domain/capability-bundles.js',
   // BLOCK-152 P 轨：宿主→平台键推导单源（deriveHostPlatform 缺省参数读宿主），
   // 三副本收敛落点——capability-bundles.js / build-r-bundle.mjs / runtime.js 的
   // 平台映射分支均迁入此处，登记即留痕。
   'host/shared-backend/core/host-platform.js',
   // MAIN-REPO-EXTRACT E4：执行器真源迁至本地独立仓 ../petri-host-sdk（host/packages/host-executors 为符号链接，本扫描不跟随）；Petri 侧薄 adapter 不含平台分支。
-  'host/shared-backend/domain/result-lifecycle.js',
+  'host/server/domain/result-lifecycle.js',
   'host/shared-backend/core/runtime-paths.js',
   'host/shared-backend/core/runtime-resource-probe.js',
   'host/shared-backend/core/runtime-resource-snapshot.js',

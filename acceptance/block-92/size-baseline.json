@@ -118,8 +118,8 @@
       "wave": "C",
       "module": "W-04",
       "lines": 683,
-      "bytes": 33223,
-      "sha256": "cc780bc9332e6691aa420a399d8c87bbc3f8b68b0ac74d1a5095170b9f981758"
+      "bytes": 33226,
+      "sha256": "033946c2afd476ae3e7ca70c3c4c413da9e492d5dbeb965b58d00dce13e10ba3"
     },
     {
       "path": "host/server/helpers/tools-executor.js",
@@ -174,8 +174,8 @@
       "wave": "C",
       "module": "W-04",
       "lines": 616,
-      "bytes": 26244,
-      "sha256": "2403c7894959a0edff19e0f1ac1d5aa1df24e6d3261786f557be01397dcd25f8"
+      "bytes": 26247,
+      "sha256": "01f55bd123748d64a1f253f8e233168233b33333c75f620fe0251a453e7d8a44"
     },
     {
       "path": "host/shared-backend/domain/git-adapter.js",
@@ -282,12 +282,12 @@
       "sha256": "fc05ccd5a7727248e9514bc7c9e85a685ff7922c118e405a4f16e886d84507dd"
     },
     {
-      "path": "host/shared-backend/domain/result-compare-service.js",
+      "path": "host/server/domain/result-compare-service.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1072,
-      "bytes": 49087,
-      "sha256": "602d3625654b7faf34fb760c28dec8103fad81efb46bd2bb3bcfd34dfd68341c"
+      "bytes": 49090,
+      "sha256": "d9dbf4efa6cf5f68d45c2da3ff3a9874b31ada15d5e4deac3be29b70d68890a4"
     },
     {
       "path": "src/main.js",
@@ -346,12 +346,12 @@
       "sha256": "781b67630a9183d9925c1a80d7fb472a57eec138de7d8d5393dbcd7d504c0421"
     },
     {
-      "path": "host/shared-backend/domain/scientific-replay-package.js",
+      "path": "host/server/domain/scientific-replay-package.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 939,
-      "bytes": 43383,
-      "sha256": "23f3069ac57347ab28bae4beb88a3dda8291a2b546ff0bfcb994e84493d023f2"
+      "bytes": 43394,
+      "sha256": "d79608d910b2d7138d24ac2a72c360e958f70e9a7966850c218a52ad2d588f6a"
     },
     {
       "path": "frontend/src/components/work-surface/Model3DSurface.tsx",
@@ -378,7 +378,7 @@
       "sha256": "24bbdaedc2cff3b313c74fac6e34c54e81419feddd6f5d917def0a527e185584"
     },
     {
-      "path": "host/shared-backend/domain/result-workflow-graph.js",
+      "path": "host/server/domain/result-workflow-graph.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 889,
@@ -458,12 +458,12 @@
       "sha256": "c3f8c0b34da06c2efe1616ee5ce830bcbdf6252f9bf93317a860fa2298243e1d"
     },
     {
-      "path": "host/shared-backend/domain/result-contracts.js",
+      "path": "host/server/domain/result-contracts.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 721,
-      "bytes": 31592,
-      "sha256": "1641ae62cce5e29adbd6f2a5917f6a14c1523526aa9ff8b261a8ee5e7db0f09e"
+      "bytes": 31595,
+      "sha256": "813f16a87cd9f40609d1892cf650a156794a8effa1abae09a6de5bdc05506e70"
     },
     {
       "path": "host/server/agent-tools/agent-loop-control.js",
@@ -474,7 +474,7 @@
       "sha256": "99bfc4f7781bfccdebf7d2da77ff1a2b7532c1c35fb8c0db741cb34d4059e8d6"
     },
     {
-      "path": "host/shared-backend/domain/artifact-profiles.js",
+      "path": "host/server/domain/artifact-profiles.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 701,
