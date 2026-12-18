@@ -10,11 +10,50 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 271,
+    "documentCount": 273,
     "lastUpdated": "2026-12-18",
-    "managedMarkdown": 243
+    "managedMarkdown": 245
   },
   "documents": [
+    {
+      "id": "FEATURE-SLIMMING-S3-2026-12-18",
+      "path": "docs/feature-slimming-s3-plan-2026-12-18.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "feature-slimming-s3",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "COMPLETED",
+      "tags": [
+        "governance",
+        "feature-surface",
+        "slimming",
+        "discovery-index",
+        "work-package"
+      ],
+      "registeredAt": "2026-12-18",
+      "notes": "功能面瘦身 S3（completed · 用户发令「行的 S1-S4逐个整完」）：发现面折叠——新增 docs/legacy-discovery-index-2026-12-18.md（索引化，不删文件）+ Result Studio 内核资产退役注记（frontend/src/components/result-studio/README.md；UI-768 广播注记零代签）+ compareVersions 命名注记；零删除/不改目录名/不改行为；HK-01 5/5、test:changed 全绿、docs:check 273、closeout 全绿（报告级既有红如实登记）；证据 acceptance/feature-slimming-s3-2026-12-18/。",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "LEGACY-DISCOVERY-INDEX-2026-12-18",
+      "path": "docs/legacy-discovery-index-2026-12-18.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": false,
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "tags": [
+        "reference",
+        "discovery",
+        "index",
+        "slimming"
+      ],
+      "registeredAt": "2026-12-18",
+      "notes": "S3 发现面折叠索引（advisory）：把 completed/reference 文档、月度 doc-index、scripts 历史 block 脚本与 acceptance 证据入口折叠成导航索引；不删除/不移动任何文件，不是第二真源。",
+      "lastVerifiedAt": "2026-12-18"
+    },
     {
       "id": "FEATURE-SLIMMING-S2-2026-12-18",
       "path": "docs/feature-slimming-s2-plan-2026-12-18.md",

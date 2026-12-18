@@ -47,6 +47,9 @@ function parseLatestMacYaml(source) {
   };
 }
 
+// 命名注记（FEATURE-SLIMMING-S3）：compareVersions 为本文件导出的历史命名，
+// 同时被 src/windows-release-updater.js 复用；文件归属/命名不对应平台独占。
+// 本包只加注记，不抽公共 util、不改行为（S1 审计行遗留候选收尾）。
 function compareVersions(left, right) {
   const parse = (value) => {
     const [core, prerelease = ""] = String(value).replace(/^v/, "").split("-", 2);

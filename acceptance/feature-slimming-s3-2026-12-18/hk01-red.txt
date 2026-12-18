@@ -1,0 +1,86 @@
+✖ 工作包登记：FEATURE-SLIMMING-S3-2026-12-18 与 plan 范围在场 (3.794916ms)
+✖ 发现面折叠索引：已登记、可发现、指向历史面（不删文件） (1.618375ms)
+✖ Result Studio 内核资产退役注记 + compareVersions 命名注记在场 (0.113916ms)
+✔ 零删除：三件历史证据与 S1/S2 证据仍在 (0.130292ms)
+✖ 证据契约：REPORT + 红绿/定向/基线证据 + impact-map 规则在场 (0.209167ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.772542
+
+✖ failing tests:
+
+test at test/feature-slimming-s3.test.mjs:23:1
+✖ 工作包登记：FEATURE-SLIMMING-S3-2026-12-18 与 plan 范围在场 (3.794916ms)
+  AssertionError [ERR_ASSERTION]: registry 条目存在
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s3.test.mjs:25:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/feature-slimming-s3.test.mjs:40:1
+✖ 发现面折叠索引：已登记、可发现、指向历史面（不删文件） (1.618375ms)
+  AssertionError [ERR_ASSERTION]: 索引文档 registry 条目存在
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s3.test.mjs:42:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/feature-slimming-s3.test.mjs:53:1
+✖ Result Studio 内核资产退役注记 + compareVersions 命名注记在场 (0.113916ms)
+  AssertionError [ERR_ASSERTION]: RS 目录注记在场
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s3.test.mjs:54:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/feature-slimming-s3.test.mjs:76:1
+✖ 证据契约：REPORT + 红绿/定向/基线证据 + impact-map 规则在场 (0.209167ms)
+  Error: ENOENT: no such file or directory, open '/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/feature-slimming-s3-2026-12-18/REPORT.md'
+      at Object.readFileSync (node:fs:441:20)
+      at /Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:49
+      at callWithoutOpenInstrumentation (/Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:602:16)
+      at Object.wrappedReadFileSync [as readFileSync] (/Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:12)
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s3.test.mjs:77:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/feature-slimming-s3-2026-12-18/REPORT.md'
+  }

@@ -1,0 +1,572 @@
+
+> petri-desktop@0.0.7 test:changed
+> node scripts/test-affected.mjs --run
+
+[test:changed] changed=18 nodeTests=33 frontendTests=3 syntax=1
+  test test/agent-tool-registry.test.mjs
+  test test/block326-audit-debt-sweep.test.mjs
+  test test/block404-l0-criteria-gates.test.mjs
+  test test/block522-g1-rs-retirement.test.mjs
+  test test/block522-release-contract-alignment.test.mjs
+  test test/capability-bundles.test.mjs
+  test test/db-singleton.test.mjs
+  test test/feature-slimming-s3.test.mjs
+  test test/item90-result-studio-flag.test.mjs
+  test test/item91-release-mac.test.mjs
+  test test/mcp-server-autoload.test.mjs
+  test test/mcp-server.test.mjs
+  test test/mcp-tool-registry.test.mjs
+  test test/migration-runner.test.mjs
+  test test/next-stage-super-blueprint.test.mjs
+  test test/nso-w5-impact-coverage.test.mjs
+  test test/oss-auto-update.test.mjs
+  test test/p4r-invariants.test.mjs
+  test test/platform-branch-freeze.test.mjs
+  test test/platform-compat.test.mjs
+  test test/release-pack-core-deps.test.mjs
+  test test/result-changeset-service.test.mjs
+  test test/result-edit-agent-tool.test.mjs
+  test test/result-selection-tools.test.mjs
+  test test/result-studio-agent-binding.test.mjs
+  test test/result-studio-context.test.mjs
+  test test/test-affected.test.mjs
+  test test/ui-ledger-status-contract.test.mjs
+  test test/ui705-update-pill.test.mjs
+  test test/update-feed-github-releases.test.mjs
+  test test/upg-p2-04-delivery.test.mjs
+  test test/w5-05-migration-runner-hardening.test.mjs
+  test test/windows-release-updater.test.mjs
+  frontend-related src/components/result-studio/README.md
+  frontend-test src/components/workspace-panels/RightPanel.sidechat.test.tsx
+  frontend-test src/components/workspace-panels/RightPanel.test.tsx
+  frontend-test src/pages/project-workspace/useWorkspaceTitleBar.test.tsx
+  gates docs-check, ui-audit, frontend-check
+✅ [2026-12-18T01:41:07.331Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T01:41:07.331Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T01:41:07.331Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T01:41:07.331Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T01:41:07.331Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T01:41:07.331Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T01:41:07.331Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T01:41:07.331Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T01:41:07.331Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T01:41:07.332Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T01:41:07.661Z] [executors] registered: r
+✅ [2026-12-18T01:41:07.662Z] [executors] registered: python
+✅ [2026-12-18T01:41:07.663Z] [storage] registered: local
+✅ [2026-12-18T01:41:07.663Z] [storage] capabilities declared: local
+✅ [2026-12-18T01:41:07.663Z] [storage] active: local
+⚠️ [2026-12-18T01:41:07.749Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T01:41:07.749Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T01:41:07.749Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T01:41:07.749Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T01:41:07.749Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T01:41:07.749Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✔ agent registry pairs every model-visible definition with one handler and contract (2.045541ms)
+✔ registry validation rejects duplicate definitions and definition-handler drift (0.342041ms)
+✔ registry validation rejects invalid internal contract metadata (0.111583ms)
+✔ risk tier allowlist cannot be extended by registry consumers (0.09475ms)
+✔ schema-first loading does not capture partial act helper exports (969.952542ms)
+✔ Provider definitions are fresh OpenAI function projections without internal metadata (5.721334ms)
+✔ retired learning handlers remain outside the Agent registry and dispatcher (2.256291ms)
+✔ BLOCK-99 G4 knowledge-console subset filters to the knowledge whitelist and leaves other contexts untouched (11.121625ms)
+✔ Anthropic schema conversion explicitly strips internal contract metadata (0.307125ms)
+✔ OpenAI-compatible outbound JSON contains Provider schema only (17.56125ms)
+✔ BLOCK-326 ① SIGTERM 后 petri-server 进程限时退出 (1914.215125ms)
+✔ BLOCK-326 ② dev-verify --list 可跑且四个补导出 flow 在册 (214.677125ms)
+✔ BLOCK-326 ③ state 含 living-plan 槽位 + registry 两处翻转落地 (431.548ms)
+✔ BLOCK-326 ④ C6 夹具对齐现白名单（源码契约） (3.235042ms)
+✔ BLOCK-326 ⑤ decision-api no_key 早退也落 degraded 台账行 (203.124333ms)
+[lint:ledger] warnings production 域下降 1447 → 1304（--update 可下调基线）
+[lint:ledger] warnings test 域下降 396 → 216（--update 可下调基线）
+[lint:ledger] warnings scripts 域下降 528 → 327（--update 可下调基线）
+[lint:ledger] 实际违规 170 处 / 台账 99 文件 114 条（逐条相等 114）；warnings 1847（P1304/T216/S327）
+[lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+✔ L0 hot-paths：组合 sha 确定性 + host 描述稳定（两次调用同值） (5.344334ms)
+✔ L0 hot-paths 负测：基线缺绑定字段 / sha 失配 / host 漂移逐项报因（fail-closed 要求重采） (1.293333ms)
+✔ L0 🔵对账：真实树合规（BLOCK-404 行=registry active；BLOCK-385 行带历史广播标注） (39.814792ms)
+✔ L0 🔵对账负测：🔵 行声称未注册 BLOCK active 且无历史标注 → 报警；带「不占串行槽位」标注 → 放行 (3.453333ms)
+✔ L0-7 负测：未登记 >700 行文件（发现器）→ 必红并指向 --write 入册 (0.786792ms)
+✔ L0-7 负测：L0 入册文件行数上涨 → 棘轮红；CSS 字节上涨 → 字节棘轮红；L0 文件不再要求预算例外 (0.231167ms)
+✔ L0-7 实测：发现器当次读数 ≥30 且全部已入基线（真实树一致） (310.646166ms)
+✔ L0-43 计数器：注释里的 includes 不计；src/source 变量断言可复算；普通数组 includes 不计 (0.215416ms)
+✔ L0-43 负测：新增带断言测试文件 / 已冻结文件加断言 → 红；清零/0 命中新文件 → 放行（改进） (0.184625ms)
+✔ L0-43 实测：基线读数只减不增（2026-12-16 重冻口径 39 文件 / 133 处） (0.839542ms)
+✔ L0-6 负测：手改 count（实际>账本）→ 红；代码修复后账本滞后（实际<账本）→ 红指向 prune (0.132333ms)
+✔ L0-6 负测：warnings 任一域上涨 → 红；下降只提示；基线缺席 fail-closed (0.085709ms)
+✔ L0-6 实测：warnings 分域基线在场且三域数字 = 当次 eslint 读数 (0.270459ms)
+✔ L0-8 单源 JSON：字段齐备且与活源一致（文档引用一律以此为准） (4.19075ms)
+✔ L0-8 用户资产守卫：真实树 exit 0（保护路径零 tracked/staged 命中，台账只增） (159.536959ms)
+✔ EXECUTION-PLAN 序列 4 改判落地：退役销号，不再宣称「进 G1=启动 RS 重资格」 (1.648542ms)
+✔ G1-RS-PLAN W4/W5 标退役销号，共享底层改定位为 artifact 内核 (2.080291ms)
+✔ remaining-work-plan G1 两行随改判销号，不冒充待办 (1.020333ms)
+✔ qualificationEligible 保持 false；support-matrix result-studio-editing 保持 experimental (2.791708ms)
+✔ 契约版本与准备发布 tag 一致（0.0.7）；channel 保持 beta（不冒充 GA） (2.158791ms)
+✔ tagline 对齐 BLOCK-339 人设一句话，去生信口径 (0.204916ms)
+✔ 三平台 supported 保持 false；reason 如实登记 v0.0.5 已发布但未签名/未公证 (0.371958ms)
+✔ knownLimits 不再声称「Windows preview / 无真实 artifact」 (0.28625ms)
+✔ docs/releases/v0.0.5.md 登记真实产物、校验和入口与首次打开方式 (1.243541ms)
+✔ BUNDLE_REGISTRY contains the two real bundle entries (3.824708ms)
+✔ getBundleDescriptor: returns descriptor for a known bundle (0.164959ms)
+✔ getBundleDescriptor: returns null for an unknown bundle (0.064042ms)
+✔ getBundleDescriptor: returns null for an unsupported platform (0.064458ms)
+✔ resolveBundlesForPlugin: single published bundle → one ready entry (0.528625ms)
+✔ resolveBundlesForPlugin: multiple bundles (array) (0.116958ms)
+✔ resolveBundlesForPlugin: unknown bundle → status unknown, descriptor null (0.061917ms)
+✔ resolveBundlesForPlugin: no requiresBundle → empty array (0.187291ms)
+✔ ensureBundlesForPlugin: unpublished bundle does NOT download and returns status unpublished (3.8125ms)
+✔ ensureBundlesForPlugin: no requiresBundle → ok with empty results (0.16075ms)
+✔ ensureBundlesForPlugin: unknown bundle does not download (0.232042ms)
+✔ ensureBundlesForPlugin: published bundle with sha256 downloads and installs (82.510792ms)
+✔ ensureBundlesForPlugin: already-provisioned bundle returns alreadyReady without downloading (24.132917ms)
+✔ installTarGzBundle extracts a real bundle archive and requires its marker (549.505ms)
+✔ installTarGzBundle rejects a manifest for a different bundle (472.297042ms)
+✔ #8 deriveHostPlatform: 平台键与 plugin-schema PLATFORM_IDS / build-r-bundle currentPlatform 约定对齐 (0.113916ms)
+✔ #8 win32 宿主语境：r-enrichment 缺省解析为 null（非 ready，不造键） (0.070291ms)
+✔ #8 win32 宿主语境：ensureBundlesForPlugin 拒绝下载（零 download 调用） (0.220875ms)
+✔ #8 显式 platform 覆盖保留：win32 宿主上显式请求 macos-arm64 仍取到描述符 (0.04225ms)
+✔ #8 mac 宿主语境（对照）：缺省解析命中 macos-arm64 且描述符携带 resolved platform (0.034125ms)
+✔ #8 installTarGzBundle：manifest 平台与期望不一致拒装（bundle_platform_mismatch） (448.365375ms)
+✔ #8 installTarGzBundle：expected.platform 缺席时维持既有校验面（不新增平台断言） (489.877209ms)
+✔ #8 ensureBundlesForPlugin：resolved platform 穿入安装期望——平台不符的 archive 装失败 (705.23425ms)
+✔ ensureBundlesForPlugin uses the real tar.gz installer by default (405.402709ms)
+✔ A-007.1 openDb(branch) returns the same instance on repeated calls (9.42075ms)
+✔ A-007.2 openDb(result) returns the same instance on repeated calls (2.696166ms)
+✔ A-007.3 closeDb + reopen yields a brand new connection (2.585083ms)
+✔ A-007.4 closeAll closes every cached connection (1.8825ms)
+✔ A-007.5 busy_timeout reflects getBusyTimeout() override (1.148584ms)
+✔ A-007.6 WAL journal mode is applied at open time (0.945584ms)
+✔ A-007.7 openDb throws on unknown role (1.127542ms)
+✔ A-007.8/W8-02 foreign_keys 由策略统一为 OFF (1.040667ms)
+✔ config-helper exposes getDbConfig() with the expected shape (0.053167ms)
+✔ 工作包登记：FEATURE-SLIMMING-S3-2026-12-18 与 plan 范围在场 (5.333667ms)
+✔ 发现面折叠索引：已登记、可发现、指向历史面（不删文件） (2.552583ms)
+✔ Result Studio 内核资产退役注记 + compareVersions 命名注记在场 (1.657917ms)
+✔ 零删除：三件历史证据与 S1/S2 证据仍在 (0.328709ms)
+✔ 证据契约：REPORT + 红绿/定向/基线证据 + impact-map 规则在场 (3.292708ms)
+⚠️ [2026-12-18T01:41:07.365Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T01:41:07.366Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T01:41:07.366Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T01:41:07.366Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T01:41:07.366Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T01:41:07.366Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✅ [2026-12-18T01:41:07.920Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T01:41:07.920Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T01:41:07.920Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T01:41:07.920Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T01:41:07.920Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T01:41:07.920Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T01:41:07.920Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T01:41:07.920Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T01:41:07.920Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T01:41:07.920Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T01:41:08.146Z] [executors] registered: r
+✅ [2026-12-18T01:41:08.147Z] [executors] registered: python
+✅ [2026-12-18T01:41:08.148Z] [storage] registered: local
+✅ [2026-12-18T01:41:08.148Z] [storage] capabilities declared: local
+✅ [2026-12-18T01:41:08.148Z] [storage] active: local
+✔ HK-90-P2-1：RS flag 门控与配置登记已物理清除（不存在） (16.443625ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ HK-90-P2-2：RS 全域路由 404 不可达（即使 PETRI_RESULT_STUDIO=1 也不可恢复） (1512.566291ms)
+✔ HK-90-P2-3：共享批注路由 /api/annotations 独立挂载并读写 result_annotations（028 已 DROP 10 张 RS 表） (35.882167ms)
+✔ HK-90-P2-4：共享组件仍在、RS 独占入口已清、影响面清单结构完好 (1.631125ms)
+----- 日志尾部 40 行 -----
+[release-mac] 版本：0.0.7  时间戳：20261218-0941
+[release-mac] 开始 build:mac 全流程（完整日志：/Users/zhangdiandian/Documents/1.WorkDir/Petri/dist-release/0.0.7-20261218-0941/build.log）…
+[release-mac] FAIL：构建失败（exit 非零）——完整日志：/Users/zhangdiandian/Documents/1.WorkDir/Petri/dist-release/0.0.7-20261218-0941/build.log
+✔ HK-91-1：脚本存在且 package.json 登记 release:mac (1.304375ms)
+✔ HK-91-2（钉）：dry-run 建出 dist-release/<版本号-时间戳>/ 结构并提取版本号 (479.7245ms)
+✔ HK-91-3（跑红）：注入失败构建命令 → 失败即停 + exit 1 + 日志路径在场 (463.235125ms)
+✔ HK-91-4：真实构建不被测试触发（dry-run 输出含「已跳过」） (504.594667ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ mcp-server 子进程启动后 tools/list 含自动加载的插件 (898.601583ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ MCP server tools/list 不再返回单细胞步骤（已移除） (780.019833ms)
+✔ MCP server tools/call 对未注册工具返回 isError (761.275792ms)
+✅ [2026-12-18T01:41:09.058Z] [executors] registered: r
+✅ [2026-12-18T01:41:09.061Z] [executors] registered: python
+✅ [2026-12-18T01:41:09.063Z] [storage] registered: local
+✅ [2026-12-18T01:41:09.063Z] [storage] capabilities declared: local
+✅ [2026-12-18T01:41:09.063Z] [storage] active: local
+✅ [2026-12-18T01:41:09.119Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T01:41:09.119Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T01:41:09.119Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T01:41:09.119Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T01:41:09.119Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T01:41:09.120Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T01:41:09.120Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T01:41:09.120Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T01:41:09.120Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T01:41:09.120Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T01:41:09.173Z] [plugin-loader] loaded 1 plugin(s) from disk
+✔ _inputsToInputSchema 把 inputs[] 转 JSON Schema (3.2095ms)
+✔ MCP registry honors the same explicit built-in source root as the HTTP server (0.2915ms)
+✔ 已退役工具：callTool 视为未知工具 (0.7155ms)
+✔ listTools 只返回插件工具 (41.805ms)
+✔ callTool 对未知工具返回 isError (0.946875ms)
+﹣ callTool 跑通 sample-metrics 出 PNG（live） (0.071791ms) # SKIP
+﹣ callTool 跑通 sample-metrics 全流程出图（live） (0.06525ms) # SKIP
+✔ migration CLI uses the Core native dependency boundary and records schema version (191.289125ms)
+✔ C-54 超级总蓝图落档：索引文件存在且自称 projection/index (4.922167ms)
+✔ C-54 不是 second canonical：无 plan frontmatter / 不授权启动 (3.365375ms)
+✔ C-54 未进入 DOC-REGISTRY canonical 文档集合 (2.906166ms)
+✔ C-54 在 AUDIT-LOG（活跃台或归档）与 pending-work-backlog 有索引行 (29.203541ms)
+✔ W5a 每个测试文件都被 impact-map 引用或在存量基线（新增测试必须挂规则） (7.950709ms)
+✔ W5a 棘轮只减：基线里已被规则覆盖的条目必须移出 (0.199542ms)
+✔ W5a 基线不含已删除文件 (0.142333ms)
+✔ publish config declares GitHub Releases as the update feed (OSS/ECS retired) (1.957125ms)
+✔ macOS build scripts choose architecture without locking it in the DMG target (0.466958ms)
+[p4r-invariants] invariant coverage SKIPPED: petri-pack-bio is missing registry/tool-registry.json
+﹣ G0-RS-P4R-0 invariants (0.732709ms) # petri-pack-bio is missing registry/tool-registry.json
+✔ the P4R-0 invariant suite is not silently skipped (0.821ms)
+[platform-freeze] 基线中 {missing.length} 个文件已无 process.platform（建议收缩基线）: host/packages/host-sdk/examples/web-host/server.js, host/packages/host-tools/lib/node-adapters.js, host/packages/std/atomic-file.js, host/server/helpers/credential-store.js, src/main/backend-proc-manager.js, test/agent-files-changed.test.mjs, test/agent-system-info.test.mjs, test/agent-task-cancellation.test.mjs, test/agent-task-subagent-recent.test.mjs, test/agent-workspace-exec-background.test.mjs, test/agent-workspace-exec-cwd-shell.test.mjs, test/agent-workspace-exec-streaming.test.mjs, test/agent-workspace-exec-yield.test.mjs, test/block330-db-require-order.test.mjs, test/block34-background-processes-route.test.mjs, test/block414-backend-port-reuse.test.mjs, test/block67-node-agent-fs.test.js, test/block67-ssh-mux.test.mjs, test/block88-project-grants.test.mjs, test/block88-task-attribution.test.mjs, test/chat-file-references.test.mjs, test/credential-store.test.mjs, test/federation.test.mjs, test/nso-w2-exec-token.test.mjs, test/nso-w6-task-runner-teardown.test.mjs, test/result-studio-lifecycle.test.mjs, test/scripts-platform-contract.test.mjs
+▶ process.platform 分支冻结门（BLOCK-104 P4）
+  ✔ 基线之外不得新增 process.platform 散落分支 (1259.107583ms)
+✔ process.platform 分支冻结门（BLOCK-104 P4） (1259.730291ms)
+✔ platform compat chooses runtime binary names per OS (2.165042ms)
+✔ platform compat builds shell open plans without executing them (0.483083ms)
+✔ python runtime path helpers cover Windows and Unix layouts (0.222291ms)
+✔ python runtime lookup prefers bin launcher over framework root dylib (5.590291ms)
+✔ built-in plugin root matches electron-builder extraResources layout (0.160292ms)
+✔ runtime sources never probe an extensionless Rscript literal (4.593042ms)
+✔ getRuntimeBinName keeps the two platform helpers in sync (0.462917ms)
+✔ HK-01-R1a：win32 + npm-cli 在场 → node 直调 npm-cli.js（不依赖 .cmd spawn） (2.30575ms)
+✔ HK-01-R1b：win32 + npm-cli 缺席 → 回退 npm.cmd 且必须带 shell（EINVAL 根因面） (0.308166ms)
+✔ HK-01-R1c：posix 平台 → npm 直调无 shell（行为与修复前一致） (0.24425ms)
+✔ HK-01-R1d：真实仓库树上解析出可执行形态（execPath + 真实 npm-cli.js） (0.338333ms)
+✔ HK-01-R2a：包内依赖完整性门——core 声明的依赖全在嵌套解析点 → 通过 (33.367292ms)
+✔ HK-01-R2b：缺任一声明依赖（multer 缺席=v0.0.5 实况）→ 构建红且点名缺失 (8.8125ms)
+✔ HK-01-R2c：resources/host/server/node_modules 是唯一合法解析点（W6-01 收紧后根树不再兜底） (11.850542ms)
+✔ HK-01-R2d（W6-01 新增）：嵌套树版本不满足声明 semver → 构建红（express 5 vs ^4 实案防回归） (9.013834ms)
+✔ HK-01-R3：真实仓库树自检——host/server 声明的依赖本地全部可解析 (6.968917ms)
+✔ HK-01-R4：afterPack 默认导出链内实际调用了完整性门（源码锚，防调用点被删） (1.869458ms)
+✔ HK-01-R5：install-core-deps CI 失败不再 fail-open（CI 严格退出语义在脚本内） (0.892166ms)
+✔ W7-OUTBOX afterPack：extractAll 先于 unpacked 清理（asar 头部依赖 unpacked 文件） (0.844042ms)
+✅ [2026-12-18T01:41:10.096Z] [executors] registered: r
+✅ [2026-12-18T01:41:10.098Z] [executors] registered: python
+✅ [2026-12-18T01:41:10.099Z] [storage] registered: local
+✅ [2026-12-18T01:41:10.099Z] [storage] capabilities declared: local
+✅ [2026-12-18T01:41:10.099Z] [storage] active: local
+✅ [2026-12-18T01:41:10.133Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T01:41:10.133Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T01:41:10.133Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T01:41:10.133Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T01:41:10.133Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T01:41:10.133Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T01:41:10.133Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T01:41:10.133Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T01:41:10.133Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T01:41:10.133Z] [llm-providers] registered: dashscope-vision (vision)
+✔ RS5 registers a real Job Artifact as an idempotent current baseline (1036.633167ms)
+✔ P5 baseline registration records every formal output from one Job as one cohort (1003.758792ms)
+✔ P6 qualifies a complete persisted candidate Job cohort without relabeling it as a baseline (0.620583ms)
+✔ P6 baseline registration repairs an adopted legacy cohort without restorable validator proof (899.570459ms)
+✔ P6 baseline cohort remains source-addressable for a project nested in an existing repository (1123.292708ms)
+✔ P5 baseline registration projects a downstream Job with its authoritative ancestor lineage (662.268875ms)
+✔ P5 baseline registration never stitches formal outputs from split legacy ChangeSets (1012.992625ms)
+✔ P5 historical branch resolves every formal parent from the selected ChangeSet cohort (196.183583ms)
+✔ RS5 exact script patches reject missing and ambiguous matches (0.392625ms)
+✔ RS5 materialization is private, immutable, and refuses input rebinding (201.730666ms)
+✔ P6 private materialization anchors a symlinked workspace but rejects private directory links and files (11.357458ms)
+✔ RS5 success creates commit, Job-backed Revision and preview without adopting it (430.101042ms)
+✔ P6 caller-supplied resource estimates cannot influence the trusted preview guard (434.429834ms)
+✔ P6 unknown critical resource facts fail closed before any ChangeSet or Job write (227.867166ms)
+✔ P6 saturated atomic preview slots reject without a partial ChangeSet or checkpoint (243.981417ms)
+✔ P6 preview checkpoint failure rolls back the complete candidate cohort and preview transition (401.249541ms)
+✔ P6 primary candidate does not infer input lineage from hashes or sourceArtifactRef (402.790084ms)
+✔ P6 primary candidate inherits exact server-issued input lineage and preserves its DAG parent (437.755167ms)
+✔ P6 primary candidate rejects input lineage drift after execution (419.063167ms)
+✔ P6 primary candidate rejects lineage from tampered source execution provenance (190.553041ms)
+✔ P5 executes immutable Revision scalars instead of mutable source Job drift (393.404125ms)
+✔ P5 rejects source input hash drift before creating a ChangeSet (225.871417ms)
+✔ P5 request-body descriptors cannot enable candidate validation (406.2825ms)
+✔ P5/P6 reruns verified direct DEG → GO-BP and volcano subgraphs with candidate-only lineage (1541.973292ms)
+✔ P5 atomically registers the complete Revision cohort, graph and preview projection (195.100708ms)
+✔ P5 revert restores the exact same-family parent instead of a higher unrelated ordinal (193.914875ms)
+✔ P5 restore eligibility excludes interrupted, preview, failed, discarded and partial ChangeSets (199.810917ms)
+✔ P5 records an exact ReplayPackage proof before atomically upgrading the adopted cohort (197.835375ms)
+✔ RS5 AI and manual edits use the same ChangeSet and Revision contracts (804.967041ms)
+✔ RS5 prefixes Git paths for a project nested in an existing repository (413.862125ms)
+✔ RS5 failed and cancelled execution never changes the current Revision (790.46975ms)
+✔ P5 preserves redacted Git invocation diagnostics when candidate materialization fails (252.910125ms)
+✔ RS5 blocks cross-project sources before creating a ChangeSet (191.37725ms)
+✔ RS5 scientific edits require confirmation before any ChangeSet write (214.444917ms)
+✔ RS5 recovery reports durable materialization and never marks interrupted work adoptable (362.409333ms)
+✔ RS5 execution bridge accepts only a hashed script inside the ChangeSet root (596.305875ms)
+✅ [2026-12-18T01:41:10.100Z] [executors] registered: r
+✅ [2026-12-18T01:41:10.103Z] [executors] registered: python
+✅ [2026-12-18T01:41:10.104Z] [storage] registered: local
+✅ [2026-12-18T01:41:10.104Z] [storage] capabilities declared: local
+✅ [2026-12-18T01:41:10.104Z] [storage] active: local
+✅ [2026-12-18T01:41:10.158Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T01:41:10.158Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T01:41:10.158Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T01:41:10.158Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T01:41:10.158Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T01:41:10.158Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T01:41:10.158Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T01:41:10.158Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T01:41:10.158Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T01:41:10.158Z] [llm-providers] registered: dashscope-vision (vision)
+✔ RS4 Agent tool uses trusted plugin impact metadata and remains read-only (8.110834ms)
+✔ RS4 Agent tool does not let model arguments invent parameter impact metadata (1.0245ms)
+✔ P5 Agent plan tool rejects a model-supplied workflow graph (0.194917ms)
+✔ P5 scientific plan persists a server-projected root-only graph before it becomes executable (0.995625ms)
+✔ P5 scientific planning cannot recover authority from a caller-carried workflow graph (0.212542ms)
+✔ P6 projects exact current GO and volcano children and rejects ambiguous direct lineage (0.654584ms)
+✔ RS4 Agent tool rejects cross-project access before planning (0.104083ms)
+✔ RS4 Agent tool requires an active project and a real source job (0.072291ms)
+✔ RS4 plugin normalization rejects incomplete Result Studio metadata (0.959792ms)
+✔ RS5 Agent ChangeSet tool scopes the source and emits durable progress (6.824167ms)
+✔ RS5 ChangeSet status refuses a cross-project record (0.156542ms)
+✔ RS6 Agent review tools share project scope and the canonical services (0.366584ms)
+✔ RS6 Agent can read history while the managed repository is blocked but cannot write it (0.123625ms)
+[migration] pre-migration backup → test.db.pre-migration-2026-12-18T01-41-10-086Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+✔ RS-P2 selection action materializes an independent script then uses the formal run_tool chain (84.189ms)
+✔ RS-P2 selection action blocks stale revisions before creating downstream work (2.197458ms)
+✔ RS-P2 query selection blocks when its authoritative count or hash drifts (6.680959ms)
+✔ RS-P2 explicit selection blocks when its persisted entity hash drifts (7.142083ms)
+✔ P6 selection action binds a separate backing table to its exact Artifact Truth SHA (9.169375ms)
+✔ RS-P2 rejects an unsafe persisted selection id before materializing project files (3.998459ms)
+✔ P6 selection materialization refuses directory and target symlinks without touching outside files (29.264709ms)
+✔ P5 derives GO/KEGG from exact current DEG bytes with private artifact lineage (4.55775ms)
+✔ P5 direct enrichment refuses non-current or undeclared DEG source before execution (2.581375ms)
+✔ P5 downstream actions refuse immutable source input drift before execution (4.331833ms)
+✔ P5 selection action fails closed after execution when the authoritative DAG cannot be built (27.695125ms)
+✔ P5 direct enrichment fails closed after execution when DAG persistence fails (3.113083ms)
+✔ BLOCK-143: gsea 消费者走同一物化链并以 gsea 形状调 run_tool (38.189208ms)
+✔ BLOCK-143: 未知 action 拒绝并列出当前支持集（注册表驱动） (1.423541ms)
+✔ BLOCK-143: go_kegg 既有行为零变化（注册表化回归锚） (33.108042ms)
+✔ G1 W1 enrichment 回执带 derived-result candidate cohort（默认 pending，不自动 adopt） (5.594083ms)
+✔ G1 W1 legacyAutoAdopt=true 显式回溯旧 dev 行为（默认关，回执标 legacy） (4.405667ms)
+✅ [2026-12-18T01:41:10.995Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T01:41:10.995Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T01:41:10.995Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T01:41:10.995Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T01:41:10.995Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T01:41:10.995Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T01:41:10.995Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T01:41:10.995Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T01:41:10.995Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T01:41:10.995Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T01:41:11.245Z] [executors] registered: r
+✅ [2026-12-18T01:41:11.246Z] [executors] registered: python
+✅ [2026-12-18T01:41:11.247Z] [storage] registered: local
+✅ [2026-12-18T01:41:11.247Z] [storage] capabilities declared: local
+✅ [2026-12-18T01:41:11.247Z] [storage] active: local
+⚠️ [2026-12-18T01:41:11.354Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T01:41:11.354Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T01:41:11.354Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T01:41:11.354Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T01:41:11.354Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T01:41:11.354Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✔ P4R-3 projects only the current Artifact hint and opaque token into tool context (1.882417ms)
+✔ P6 binds an advanced-drawer scientific acknowledgement outside model tool arguments (0.407875ms)
+✔ P7 projects an explicit completion contract for Composer actions and read-only helpers (0.306959ms)
+✔ P4R-3 auto-binds a missing token only for context-bound Result Studio tools (0.332ms)
+✔ P4R-3 injects the bound token before required-schema validation (5.65125ms)
+✔ P4R-3 never replaces an explicit stale token with the current one (0.100708ms)
+✔ P4R-3 replaces transport redaction with the click-time bound token (0.137125ms)
+✔ P4R-3 does not invent a token when the Composer context is absent or malformed (0.108125ms)
+✔ P4R-3 records bounded five-stage progress and preserves terminal failure (0.383917ms)
+✔ P4R-3 uses one executable finalizer for returned provider errors and normal cancellation (0.2405ms)
+✔ P4R-3 wires the context/progress helpers into the durable task production path (3.97625ms)
+✅ [2026-12-18T01:41:10.996Z] [executors] registered: r
+✅ [2026-12-18T01:41:10.997Z] [executors] registered: python
+✅ [2026-12-18T01:41:11.000Z] [storage] registered: local
+✅ [2026-12-18T01:41:11.000Z] [storage] capabilities declared: local
+✅ [2026-12-18T01:41:11.000Z] [storage] active: local
+✅ [2026-12-18T01:41:11.048Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T01:41:11.048Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T01:41:11.049Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T01:41:11.049Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T01:41:11.049Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T01:41:11.049Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T01:41:11.049Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T01:41:11.049Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T01:41:11.049Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T01:41:11.049Z] [llm-providers] registered: dashscope-vision (vision)
+✔ RS-P3 envelope carries every engineering coordinate the model must not invent (3.4755ms)
+✔ RS-P3 blocks a context whose attribution reaches only the job (0.187125ms)
+✔ RS-P3 blocks a context without a persisted revision or with foreign job truth (0.163917ms)
+✔ RS-P3 admits only a compatible selection into the agent context (0.246291ms)
+✔ RS-P3 context token changes when the revision or selection evidence changes (3.008542ms)
+✔ P6 context token tracks workflow content but not plan-time snapshot persistence (0.561125ms)
+✔ P4R-3 context token covers column/filter/sort updates within one selection id (0.672583ms)
+✔ RS-P3 rejects a stale or absent context token on a write operation (0.440875ms)
+✔ RS-P3 rejects a hand-edited envelope whose token no longer matches its contents (0.432042ms)
+✔ RS-P3 agent view stays bounded and never leaks internal ids or paths (0.721833ms)
+✔ RS-P3 projects engineering stages onto the five public phases only (0.516375ms)
+✔ RS-P3 resolves full coordinates from an artifact hint that carries no internal ids (1.604792ms)
+✔ RS-P3 only exposes plugin parameters with a declared impact (1.2835ms)
+✔ RS-P3 refuses a cross-project revision hint and an unopened result (0.247875ms)
+✔ P4R-4 restores a historical Revision selection even when current is newer (0.173958ms)
+✔ P4R-4 never replays the current Revision selection into a historical view (0.118541ms)
+✔ RS-P3 context tool returns a bounded view and no internal ids (1.241916ms)
+✔ RS-P3 context tool reports an actionable diagnostic when no result is open (0.100125ms)
+✔ RS-P3 binds the single open change set and refuses to guess between several (0.139667ms)
+✔ RS-P3 context-bound plan fills the internal ids the model never supplied (0.42675ms)
+✔ P6 context-bound plan exposes a stable diagnostic code when workflow truth blocks planning (0.144917ms)
+✔ P6 context-bound enrichment privately binds a compatible gene SelectionContext (0.255042ms)
+✔ P6 context-bound enrichment uses the full Revision when no compatible gene selection exists (0.132875ms)
+✔ P5 binds volcano labels only from the current compatible selection (0.741833ms)
+✔ RS-P3 context-bound create rejects a stale token before any job or changeset exists (0.182458ms)
+✔ RS-P3 context-bound create refuses an intent planned against another revision (0.102666ms)
+✔ RS-P3 context-bound create delegates to the existing changeset service and reports public phases (0.252791ms)
+✔ RS-P7 create tolerates provider-copied read-only plan source without weakening the sealed intent (0.246917ms)
+✔ P6 drawer-bound scientific confirmation cannot be promoted by the model tool arguments (0.247083ms)
+✔ P4R-3 create resolves sealed intent fields and rejects any script patch (0.170791ms)
+✔ P4R-3 selection change requires a fresh plan even when the caller learned the new token (0.155459ms)
+✔ RS-P3 context-bound adopt requires a token and binds the change set automatically (0.245042ms)
+✔ RS-P3 guard blocks every context-bound write when attribution is job-only (0.121584ms)
+✔ RS-P3 token is stable across repeated projections of unchanged truth (0.122041ms)
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+✔ impact map validates and classifies the current script inventory (241.553625ms)
+✔ result studio backend changes select one deduplicated domain bundle (14.818791ms)
+✔ frontend source changes produce related frontend inputs and required gates (2.8555ms)
+✔ frontend Vitest inputs stay out of the Node impact bundle (4.676041ms)
+✔ SDC1 scripts have one maintained classification and select the focused gateway test (1.952583ms)
+✔ Result Studio Agent production wiring selects binding and prompt regressions (4.521209ms)
+✔ low-level Git and interceptor changes keep their domain-specific test scopes (2.641792ms)
+✔ documentation changes select docs governance without scientific tests (0.739292ms)
+✔ stored acceptance evidence selects its reader and never blocks on unmapped paths (21.545666ms)
+✔ every acceptance file on disk is classified — evidence dirs must be registered in the impact map (1095.051375ms)
+✔ P5 producer and source-bound evidence select the complete scientific-editing contract bundle (2.074333ms)
+✔ P6 UI-110 producer and evidence select direct trace, transport, and redaction regressions (2.836ms)
+✔ P6 runtime durability and resource paths select their direct regressions (3.491625ms)
+✔ P6 real restart and Electron prototypes select their own bounded regressions (0.862375ms)
+✔ future canonical P6 product producer and evidence fail closed into the complete component bundle (1.37575ms)
+✔ every representative P6 bound runtime ancestor selects the canonical source verifier (3.599708ms)
+✔ directly edited tests are included and unknown production paths fail closed (1.764125ms)
+✔ BLOCK-106 回归钉：启动性能规则声明的 vitest 文件不进 node --test 集合 (1.399459ms)
+✔ impact-map 声明的每一条 vitest 文件都只能走前端通道（防复发全量扫描） (203.3ms)
+✔ duplicate impact rule ids fail closed instead of silently merging (0.400667ms)
+✔ the committed impact map has no duplicate rule ids (2.213583ms)
+✔ L0-4 fail-closed：未登记生产路径 → 升级全量 Node/前端检查（≥1 项测试执行）且 exit≠0（蓝图 L-75） (2.085792ms)
+✔ BLOCK-332 — 每个 UI 段首都有合法状态词（台账缺陷即红） (1.6445ms)
+✔ BLOCK-332 — 同一 id 至多一段未闭合 (0.105125ms)
+✔ BLOCK-332 — 证据债只许下降（棘轮） (0.100667ms)
+✔ BLOCK-332 — 测量证据在册且与当前台账同构（不靠叙述） (0.809208ms)
+✔ POST-S7 H3 — 否定语境不计入状态（不标 verified 仍是 in_progress） (0.305209ms)
+✔ UpdatePill 组件在场：挂 TitleBarRightZone windowTools（铃铛旁） (1.667667ms)
+✔ UpdatePill 形态契约：available 才出现 + 点击展开 + 稍后 dismiss + 下载流转 (0.730667ms)
+✔ UpdateCard 退役：组件三件套删除 + App.tsx 无挂载（不双入口并存） (1.433458ms)
+✔ auto-update demo 档：PETRI_UPDATE_DEMO=1（仅 dev 未打包分支）注册模拟 handler (1.456667ms)
+✔ 设置内手动检查入口保留（UI-753 起位于「关于」分区，不受 pill 形态迭代影响） (1.417ms)
+✔ macOS 默认更新源指向 GitHub Releases latest/download (2.330916ms)
+✔ Windows 默认更新源指向 GitHub Releases latest/download (0.366042ms)
+✔ GitHub Releases 清单与产物相对路径在同一 origin，同源门放行 (0.103791ms)
+✔ release notes：解析 docs/releases/v0.0.5.md 并注入清单（保字段/幂等/版本不符拒绝） (5.049042ms)
+✔ updater check 返回更新说明（mac/win 解析 block scalar 并截断净化） (3.219083ms)
+✔ 回滚演练（macOS/Windows）：0.0.5→0.0.6→0.0.7 后回滚到 0.0.6 已校验旧包，篡改拒绝 (158.922333ms)
+✔ 回滚安全：越界路径忽略、历史去重、无旧包时 unavailable (14.649834ms)
+✔ 安装包瘦身：pack-prune 移除 source map/lockfile（保留 LICENSE.md），builder/afterPack 接线 (10.219875ms)
+✔ 更新日志/发布流水接线：v0.0.7 未发布说明、CHANGELOG、脚本与 workflow 注入步骤 (2.995625ms)
+✔ IPC/preload/UI 接线：updater.rollback 通道、类型与回滚/说明呈现 (6.014667ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T01-41-11-606Z.bak
+[migration] applied 001_w5_a.sql → v1
+✔ W5-05 契约 1：缺中间行补跑（applied={2}、文件 1+2 在 → v1 被补跑） (24.609875ms)
+✔ W5-05 契约 2：已应用文件被改写 → fail（checksum 不符，不继续） (12.034417ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T01-41-11-634Z.bak
+[migration] applied 001_only.sql → v1
+✔ W5-05 契约 3：库版本高于随包文件（降级）→ fail (11.035292ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T01-41-11-646Z.bak
+[migration] applied 001_w5_a.sql → v1
+✔ W5-05 契约 4：有 pending 时先落迁移前备份 (9.209375ms)
+✔ W5-05 契约 4b：无 pending 时不产生新备份（幂等 boot 零垃圾） (7.408416ms)
+✔ parses latest-win.yml and selects the x64 exe (2.501375ms)
+✔ check() returns hasUpdate only when feed version is newer (1.817167ms)
+✔ install() opens the verified exe (NSIS wizard; no silent self-replace) (70.074125ms)
+✔ W6-18 download(): HTTP 非 200 → 报错且不留半截文件 (2.948042ms)
+✔ W6-18 download(): size 不符 → 报错且清 .part (4.847ms)
+✔ W6-18 download(): sha512 不符 → 报错并拒绝安装 (4.440708ms)
+✔ W6-17 check() 不再抹掉已下载状态（downloadedPath 保持） (10.286833ms)
+ℹ tests 291
+ℹ suites 2
+ℹ pass 289
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 19971.728833
+
+> petri-desktop-frontend@0.0.7 test:related
+> vitest related --run src/components/result-studio/README.md --passWithNoTests
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:12:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.1 [39m[90m/Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend[39m
+
+No test files found, exiting with code 0
+
+[2minclude: [22m[33msrc/**/*.test.{ts,tsx}[39m
+[2mexclude:  [22m[33m**/node_modules/**[2m, [22m**/.git/**[39m
+
+
+> petri-desktop-frontend@0.0.7 test:files
+> node scripts/test-files.mjs src/components/workspace-panels/RightPanel.sidechat.test.tsx src/components/workspace-panels/RightPanel.test.tsx src/pages/project-workspace/useWorkspaceTitleBar.test.tsx
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:12:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.1 [39m[90m/Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend[39m
+
+ [32m✓[39m src/pages/project-workspace/useWorkspaceTitleBar.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/components/workspace-panels/RightPanel.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/components/workspace-panels/RightPanel.sidechat.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 09:41:30
+[2m   Duration [22m 1.97s[2m (transform 50%, import 27%, environment 21%, tests 1%)[22m
+
+
+> petri-desktop@0.0.7 docs:check
+> node scripts/docs-governance.mjs --check
+
+[docs:check] PASS (273 registered documents)
+[audit-ledger] 79KB > 50KB 保留阈——npm run audit:compact 幂等自稳（closeout 首步已自动执行）。
+
+> petri-desktop@0.0.7 ui:audit:check
+> node scripts/check-ui-productization-audit.mjs
+
+[ui-audit] 同步检查通过；Git 历史已有 685 个带实现证据的 UI 问题编号
+
+> petri-desktop-frontend@0.0.7 check
+> tsc --noEmit
+

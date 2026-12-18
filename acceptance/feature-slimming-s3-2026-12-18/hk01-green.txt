@@ -1,0 +1,13 @@
+✔ 工作包登记：FEATURE-SLIMMING-S3-2026-12-18 与 plan 范围在场 (3.20225ms)
+✔ 发现面折叠索引：已登记、可发现、指向历史面（不删文件） (2.265417ms)
+✔ Result Studio 内核资产退役注记 + compareVersions 命名注记在场 (0.600208ms)
+✔ 零删除：三件历史证据与 S1/S2 证据仍在 (0.112125ms)
+✔ 证据契约：REPORT + 红绿/定向/基线证据 + impact-map 规则在场 (2.097917ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.141916

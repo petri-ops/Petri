@@ -9970,6 +9970,22 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "feature-slimming-s3",
+      "note": "FEATURE-SLIMMING-S3-2026-12-18：发现面折叠（历史文档/脚本索引化 + Result Studio 退役注记 + compareVersions 命名注记；零删除）。",
+      "patterns": [
+        "docs/feature-slimming-s3-plan-2026-12-18.md",
+        "docs/legacy-discovery-index-2026-12-18.md",
+        "acceptance/feature-slimming-s3-2026-12-18/**",
+        "test/feature-slimming-s3.test.mjs"
+      ],
+      "tests": [
+        "test/feature-slimming-s3.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }
