@@ -80,9 +80,11 @@ test('恒等红线：⋃ DOMAIN_TOOL_DEFS 与 TOOL_DEFS 逐引用一致（工具
     ['agent-orchestration', 'browser', 'computer', 'generate', 'godot', 'knowledge', 'mcp', 'model3d', 'notebook', 'remote', 'resident', 'result-studio', 'session', 'skill', 'svg', 'web', 'workflow', 'workspace', 'worktree']);
 });
 
-test('D-1/D-3 定版契约：九域+all 类目集、session 底座、θ=0.80', () => {
+test('S4 扩面：19 域+all 类目集（DOMAIN_TOOL_DEFS 全覆盖）、session 底座、θ=0.80', () => {
+  // FEATURE-SLIMMING-S4 W1：TOOL_FAMILIES 9 域 → 19 域（补 godot/generate/mcp/notebook/model3d/skill/svg/web/workflow/worktree）
   assert.deepEqual(Object.keys(TOOL_FAMILIES).sort(),
-    ['agent-orchestration', 'all', 'browser', 'computer', 'knowledge', 'remote', 'resident', 'result-studio', 'session', 'workspace'].sort());
+    [...Object.keys(DOMAIN_TOOL_DEFS), 'all'].sort());
+  assert.equal(Object.keys(TOOL_FAMILIES).length, 20);
   assert.equal(BASELINE_DOMAIN, 'session');
   assert.equal(TOOL_ROUTE_THRESHOLD, 0.8, 'P0 校准 θ 定版（调整须先重校准）');
 });
@@ -159,7 +161,11 @@ test('低置信：workspace + conf < 0.80 → 回退全量', async (t) => {
 
 test('采纳：workspace + conf ≥ 0.80 → route true', async (t) => {
   useEnv(t, GUARD_ON);
-  const probs = { workspace: 0.9, knowledge: 0.02, 'result-studio': 0.02, browser: 0.02, computer: 0.01, 'agent-orchestration': 0.01, remote: 0.01, resident: 0.01, session: 0.0, all: 0.0 };
+  const probs = {};
+  const others = Object.keys(TOOL_FAMILIES).filter((k) => k !== 'workspace' && k !== 'all');
+  for (const k of Object.keys(TOOL_FAMILIES)) probs[k] = 0;
+  probs.workspace = 0.9;
+  probs[others[0]] = 0.1;
   const spy = okFetch({ choice: 'workspace', probabilities: probs, confidence: 0.9 });
   const r = await resolveToolRoute('帮我读一下 counts.csv', { ...API_KEY_OVERRIDE, fetchImpl: spy.impl, sleep: NO_SLEEP });
   assert.equal(r.route, true);
@@ -187,14 +193,17 @@ test('收窄器：未知域/缺映射 → 原样全量（保守）', () => {
   assert.equal(narrowToolDefsByFamily(TOOL_DEFS, 'workspace', undefined), TOOL_DEFS);
 });
 
-test('创作包内置回归钉：任何域收窄下 generate.* 恒在场（未映射域保守保留）', () => {
-  // owner 裁决包内置后，generate 域在 DOMAIN_TOOL_DEFS 但不在 TOOL_FAMILIES 九域；
-  // 路由收窄须遵守「宁全勿缺」——只剔明确属于其他域的工具，未映射域工具恒保留。
-  for (const family of Object.keys(DOMAIN_TOOL_DEFS)) {
-    const narrowed = narrowToolDefsByFamily(TOOL_DEFS, family, DOMAIN_TOOL_DEFS);
-    const names = new Set(narrowed.filter((t) => t.function && t.function.name).map((t) => t.function.name));
-    assert.ok(names.has('generate.image'), `family=${family} 收窄后 generate.image 缺席——生图能力不得被路由剔除`);
-  }
+test('S4 扩面回归钉：generate 路由保留 generate.*；未映射新域仍保守保留（宁全勿缺）', () => {
+  // FEATURE-SLIMMING-S4 W1：generate 已入 TOOL_FAMILIES 19 域 → 专属路由保留 generate.*;
+  // 跨域/模糊任务走 all（全量，安全阀）；未来新增域未入表时仍按「未映射恒保留」兜底。
+  const gen = narrowToolDefsByFamily(TOOL_DEFS, 'generate', DOMAIN_TOOL_DEFS);
+  const genNames = new Set(gen.filter((t) => t.function && t.function.name).map((t) => t.function.name));
+  assert.ok(genNames.has('generate.image'), 'generate 路由保留 generate.*');
+  const futureDef = { type: 'function', function: { name: 'future_tool' } };
+  const withFuture = { ...DOMAIN_TOOL_DEFS, future: [futureDef] };
+  const narrowed = narrowToolDefsByFamily([...TOOL_DEFS, futureDef], 'workspace', withFuture);
+  const names = new Set(narrowed.filter((t) => t.function && t.function.name).map((t) => t.function.name));
+  assert.ok(names.has('future_tool'), '未映射新域保守保留');
 });
 
 test('BLOCK-121 回归钉：任何域收窄下 run_tool（分析执行入口）恒在场', () => {

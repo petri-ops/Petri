@@ -229,7 +229,6 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
         <div className="petri-desktop-panel__body petri-settings-content">
         {activeSection === 'appearance' && <AppearanceSection />}
         {activeSection === 'desktop' && <DesktopSection />}
-        {activeSection === 'network' && <NetworkSection />}
         {activeSection === 'speech' && <ChannelPreferencePanel />}
 
         {activeSection === 'models' && (
@@ -504,13 +503,20 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
         {activeSection === 'compute' && (
           <section className="petri-settings-section">
             <div className="petri-settings-section__heading">
-              <h3>远程与计算</h3>
-              <p>只管执行目标：本机、SSH 或联邦节点。数据目录、运行时与回收站已归位到「数据与维护」。</p>
+              <h3>网络与计算</h3>
+              <p>联网代理/证书/检索与执行目标：本机、SSH 或联邦节点（原「联网与代理」并入本区）。数据目录、运行时与回收站已归位到「数据与维护」。</p>
             </div>
         {/* UI-355 — 「计算执行」遗留卡移除（PETRI_COMPUTE_MODE 零读者，BLOCK-30 解耦后即死面）；
             远程执行目标（SSH）为 BLOCK-57/67 活功能，保留 */}
 
         <RemoteTargets />
+
+        <hr className="petri-section-divider" />
+        <div className="petri-settings-section__heading">
+          <h3>联网与代理</h3>
+          <p>代理、证书与检索（原「联网与代理」分区并入网络与计算）。</p>
+        </div>
+        <NetworkSection />
 
           </section>
         )}
@@ -551,8 +557,24 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
           </section>
         )}
 
-        {activeSection === 'keymap' && <KeymapPanel key={`keymap-${settingsVersion}`} />}
-        {activeSection === 'reasoning' && <ReasoningDefaultsPanel key={`reasoning-${settingsVersion}`} />}
+        {activeSection === 'desktop' && (
+          <section className="petri-settings-section">
+            <div className="petri-settings-section__heading">
+              <h3>快捷键</h3>
+              <p>命令键位与冲突（原「快捷键」分区并入通知与桌面）。</p>
+            </div>
+            <KeymapPanel key={`keymap-${settingsVersion}`} />
+          </section>
+        )}
+        {activeSection === 'models' && (
+          <section className="petri-settings-section">
+            <div className="petri-settings-section__heading">
+              <h3>推理档位</h3>
+              <p>思考档位与协议映射（原「推理档位」分区并入模型接口）。</p>
+            </div>
+            <ReasoningDefaultsPanel key={`reasoning-${settingsVersion}`} />
+          </section>
+        )}
 
         {activeSection === 'about' && <AboutSection />}
         {activeSection === 'about' && <RuntimeEvolutionPanel />}
@@ -593,11 +615,11 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
           </>
         )}
 
-        {activeSection === 'experimental' && (
+        {activeSection === 'maintenance' && (
           <section className="petri-settings-section">
             <div className="petri-settings-section__heading">
               <h3>实验特性</h3>
-              <p>长会话与长任务开关已实机验证并默认开启（2026-09-18 裁决）；其余实验开关默认关闭，打开前请确认你的使用场景。</p>
+              <p>长会话与长任务开关已实机验证并默认开启（2026-09-18 裁决）；其余实验开关默认关闭，打开前请确认你的使用场景（原「实验特性」分区并入数据与维护）。</p>
             </div>
             <ExperimentalFeaturesSection key={`experimental-${settingsVersion}`} bridge={window.petriAgentFlags?.agentWorkbenchFlags} />
           </section>

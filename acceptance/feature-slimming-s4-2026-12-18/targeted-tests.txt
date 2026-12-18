@@ -1,0 +1,1775 @@
+
+> petri-desktop@0.0.7 test:changed
+> node scripts/test-affected.mjs --run
+
+[test:changed] changed=28 nodeTests=56 frontendTests=72 syntax=1
+  test test/accessmode-validation.test.mjs
+  test test/agent-kernel-sdk-s10.test.mjs
+  test test/agent-tool-policy.test.mjs
+  test test/agent-tool-registry.test.mjs
+  test test/approval-request-store.test.mjs
+  test test/artifact-truth.test.mjs
+  test test/block-10-phase2-policy.test.mjs
+  test test/block112-intent-routing.test.mjs
+  test test/block113-tool-prerouting.test.mjs
+  test test/block116-decision-platform.test.mjs
+  test test/block160-dynamic-guards.test.mjs
+  test test/block160-mcp-env-crypto.test.mjs
+  test test/block160-user-rules.test.mjs
+  test test/block171-guard-ack.test.mjs
+  test test/block199-config-compat.test.mjs
+  test test/block199-threshold-runtime.test.mjs
+  test test/block200-keymap-store.test.mjs
+  test test/block200-reasoning-config.test.mjs
+  test test/block201-config-transfer.test.mjs
+  test test/block201-settings-baseline.test.mjs
+  test test/block202-network-runtime.test.mjs
+  test test/block243-approval-contract.test.mjs
+  test test/block244-ask-question.test.mjs
+  test test/block244-tool-approval-policy.test.mjs
+  test test/block255-message-stats.test.mjs
+  test test/block256-automation.test.mjs
+  test test/block264-assistant-suggestions.test.mjs
+  test test/block264-model-access.test.mjs
+  test test/block326-audit-debt-sweep.test.mjs
+  test test/block404-l0-criteria-gates.test.mjs
+  test test/block70-mobile-gateway.test.mjs
+  test test/feature-slimming-s4.test.mjs
+  test test/kernel-repo-pin-gate.test.mjs
+  test test/next-stage-super-blueprint.test.mjs
+  test test/nso-w1-fallback-classification.test.mjs
+  test test/nso-w5-impact-coverage.test.mjs
+  test test/platform-branch-freeze.test.mjs
+  test test/post-s7-h10-b11-convergence.test.mjs
+  test test/project-sandbox-artifacts.test.mjs
+  test test/runtime-build-slot.test.mjs
+  test test/runtime-dual-port.test.mjs
+  test test/runtime-self-evolve.test.mjs
+  test test/runtime-trust.test.mjs
+  test test/settings-sidebar-resize.test.mjs
+  test test/test-affected.test.mjs
+  test test/ui-ledger-status-contract.test.mjs
+  test test/ui523-usage-event.test.mjs
+  test test/ui638-chat-timeout.test.mjs
+  test test/ui638-embedding-availability.test.mjs
+  test test/ui638-embedding-dim-guard.test.mjs
+  test test/ui638-model3d-artifact-url.test.mjs
+  test test/ui705-update-pill.test.mjs
+  test test/w10-01-pack-boundary.test.mjs
+  test test/w10-02-tool-def-pruning.test.mjs
+  test test/w2-ip-geo-gate.test.mjs
+  test test/w5-05-migration-runner-hardening.test.mjs
+  frontend-test src/components/copilot/RunStatsBar.test.tsx
+  frontend-test src/components/copilot/ScheduleReminderBridge.test.tsx
+  frontend-test src/components/copilot/SimpleChat.test.tsx
+  frontend-test src/components/copilot/SimpleChat/EditCheckpointDialog.test.tsx
+  frontend-test src/components/copilot/SimpleChat/FullAccessConfirmDialog.test.tsx
+  frontend-test src/components/copilot/SimpleChat/GuardAckCard.test.tsx
+  frontend-test src/components/copilot/SimpleChat/MessageStatsPanel.test.tsx
+  frontend-test src/components/copilot/SimpleChat/ModelMenu.test.tsx
+  frontend-test src/components/copilot/SimpleChat/ScheduleDialog.test.tsx
+  frontend-test src/components/copilot/SimpleChat/SimpleChatMessageRow.stats.test.tsx
+  frontend-test src/components/copilot/SimpleChat/SimpleChatMessageRow.test.tsx
+  frontend-test src/components/copilot/SimpleChat/UserQuestionCard.test.tsx
+  frontend-test src/components/copilot/SimpleChat/attachments.test.ts
+  frontend-test src/components/copilot/SimpleChat/contextSources.test.ts
+  frontend-test src/components/copilot/SimpleChat/conversationDrag.test.ts
+  frontend-test src/components/copilot/SimpleChat/hooks/useComposerDrop.test.tsx
+  frontend-test src/components/copilot/SimpleChat/hooks/useModelAccessMenus.test.tsx
+  frontend-test src/components/copilot/SimpleChat/hooks/useRunUsageTotals.test.tsx
+  frontend-test src/components/copilot/SimpleChat/messageActions.test.ts
+  frontend-test src/components/copilot/SimpleChat/messageStats.test.ts
+  frontend-test src/components/copilot/SimpleChat/slashExecute.test.ts
+  frontend-test src/components/copilot/ToolActivityDock.test.tsx
+  frontend-test src/components/copilot/thinkingLevel.drift.test.ts
+  frontend-test src/components/copilot/toolActivity.test.ts
+  frontend-related src/components/copilot/useAppCommands.ts
+  frontend-test src/components/desktop/CrashNoticeBanner.test.tsx
+  frontend-related src/components/desktop/DesktopSettingsPanel.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/AboutSection.contract.test.ts
+  frontend-test src/components/desktop/DesktopSettingsPanel/EmbeddingRoleBinding.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/EndpointMainTable.test.ts
+  frontend-test src/components/desktop/DesktopSettingsPanel/SettingsNav.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/SettingsSpeechSection.hk01.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/SettingsToolbar.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/sections/AdvancedSettingsSimplification.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/sections/AdvancedSettingsWave2.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/sections/ChannelPreferencePanel.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/sections/ConfigTransferPanel.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/sections/DecisionConfigPanel.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/sections/DesktopBehaviorPanel.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/sections/DiagnosticsRelocation.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/sections/KeymapPanel.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/sections/ModelSelectorControls.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/sections/NetworkProxyPanel.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/sections/RuntimePolicyPanel.test.tsx
+  frontend-test src/components/desktop/DesktopSettingsPanel/sections/ToolApprovalPanel.test.tsx
+  frontend-related src/components/desktop/DesktopSettingsPanel/types.ts
+  frontend-test src/components/desktop/FirstRunRoleReveal.test.tsx
+  frontend-test src/components/desktop/settings-redesign.models-exemption.test.ts
+  frontend-test src/components/desktop/titlebar/NotificationCenterBell.test.tsx
+  frontend-test src/components/shell/QuitSummaryDialog.test.tsx
+  frontend-test src/components/workspace-panels/CreateEntryRefactor.test.tsx
+  frontend-test src/components/workspace-panels/LeftPanel.test.tsx
+  frontend-related src/components/workspace-panels/LeftPanel.tsx
+  frontend-test src/components/workspace-panels/Model3DResultViewer.test.tsx
+  frontend-test src/components/workspace-panels/ResultView/helpers.test.ts
+  frontend-test src/components/workspace-panels/RightPanel.sidechat.test.tsx
+  frontend-test src/components/workspace-panels/RightPanel.test.tsx
+  frontend-test src/components/workspace-panels/ScheduledWorkspacePanel.test.tsx
+  frontend-test src/hooks/useAiSettings.test.ts
+  frontend-test src/hooks/useAutoModelPreference.test.ts
+  frontend-test src/hooks/useRoleRevealPreference.test.ts
+  frontend-test src/hooks/useWorkspacePanelShortcuts.test.tsx
+  frontend-test src/lib/appKeymap.drift.test.ts
+  frontend-test src/lib/appKeymap.test.ts
+  frontend-test src/lib/appKeymapContext.test.tsx
+  frontend-test src/lib/auto-model.test.ts
+  frontend-test src/lib/model-catalog.test.ts
+  frontend-test src/lib/notification-center.test.ts
+  frontend-test src/lib/quiet-hours.test.ts
+  frontend-test src/lib/settingsSearch.test.ts
+  frontend-related src/lib/settingsSearch.ts
+  frontend-test src/lib/turn-checkpoints.test.ts
+  frontend-test src/pages/global-pages.test.tsx
+  frontend-test src/pages/project-workspace/useWorkspaceTitleBar.test.tsx
+  frontend-test src/pages/welcome.test.tsx
+  frontend-test src/styles/EditorialRhythm.test.ts
+  frontend-test src/styles/theme-token-contract.test.ts
+  gates docs-check, ui-audit, frontend-check
+
+✅ 所有 accessMode 策略测试通过！
+
+▶ agent-tool-policy accessMode validation
+  ✔ should allow mutating tools in full access mode (3.520791ms)
+  ✔ should deny mutating tools in read-only mode (0.112667ms)
+  ✔ should deny workspace_exec in read-only mode (0.069125ms)
+  ✔ should allow read-only tools in read-only mode (0.060208ms)
+✔ agent-tool-policy accessMode validation (87.8195ms)
+▶ BLOCK-56 P2 accessMode workspace-write 三档矩阵
+  ✔ 枚举：ACCESS_MODES 为三档且 read/full 原值不变（additive） (0.798833ms)
+  ✔ 归一化：workspace-write 透传，未知值回落 read (1.528084ms)
+  ✔ workspace-write：放行项目内文件写与前台命令 (0.520917ms)
+  ✔ workspace-write：拒绝后台进程/进程停止/插件委托/系统写面 (0.191958ms)
+  ✔ workspace-write：只读工具照常放行 (0.107291ms)
+  ✔ 零回归：read 拒绝一切 mutating；full 放行一切 (0.224625ms)
+  ✔ 零回归：read 档拒绝错误码维持 access_mode_read_only (0.0495ms)
+  ✔ inferExecutionPolicy：workspace-write 允许执行且 reason 可追溯 (0.983208ms)
+✔ BLOCK-56 P2 accessMode workspace-write 三档矩阵 (6.58ms)
+▶ UI-303 accessMode plan 第四档矩阵
+  ✔ plan 档：mutating 一律 plan_mode_active（即使漏传 planMode 标志） (0.096125ms)
+  ✔ plan 档：plan 工具与只读工具放行 (0.058ms)
+  ✔ inferExecutionPolicy：plan 档不允许执行 (0.041625ms)
+  ✔ 科学任务 spec 面：plan 未知即 fail-closed 回落 read（该面不扩档） (0.165667ms)
+✔ UI-303 accessMode plan 第四档矩阵 (0.541167ms)
+✔ S10 包级 semver + private 边界 + kernel/SDK 运行时版本单源一致 (69.619875ms)
+✔ S10 包级 CHANGELOG（Keep a Changelog）在场且包含当前版本 (1.271541ms)
+✔ S10 不执行对外发布：包保持 private、无 publishConfig、构建禁用 publish (3.237792ms)
+✔ S10 模拟 packaged 布局与配置门禁：host/packages 进入 extraResources、afterPack 核心依赖断言在场 (568.973291ms)
+✔ S10 真实打包产物（存在时）Resources/host/packages 与宿主薄 binder 加载正常 (428.591375ms)
+✅ [2026-12-18T01:50:12.473Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T01:50:12.474Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T01:50:12.474Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T01:50:12.474Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T01:50:12.474Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T01:50:12.474Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T01:50:12.474Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T01:50:12.474Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T01:50:12.474Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T01:50:12.474Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T01:50:12.701Z] [executors] registered: r
+✅ [2026-12-18T01:50:12.703Z] [executors] registered: python
+✅ [2026-12-18T01:50:12.703Z] [storage] registered: local
+✅ [2026-12-18T01:50:12.703Z] [storage] capabilities declared: local
+✅ [2026-12-18T01:50:12.703Z] [storage] active: local
+✅ [2026-12-18T01:50:12.763Z] [plugin-loader] loaded 1 plugin(s) from source list
+⚠️ [2026-12-18T01:50:12.829Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T01:50:12.829Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T01:50:12.829Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T01:50:12.829Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T01:50:12.829Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T01:50:12.829Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ pure policy returns stable allow and deny decisions (95.06175ms)
+✔ operation-aware policy preserves read-only plan and run_tool operations (0.800667ms)
+✔ run_tool run delegates approval instead of inventing a policy confirmation (0.62175ms)
+✔ plan access tier enforces the Spec Gate even without an explicit planMode flag (0.185542ms)
+✔ scientific source classifier protects existing inputs but allows derived outputs (0.132375ms)
+✔ minimal schema validation reports required, type, enum, and nested errors (0.216583ms)
+✔ integer/number schema tolerates numeric-string input the handlers coerce (0.15275ms)
+✔ injectable interceptor is Provider-independent and never calls denied handlers (3.624625ms)
+✔ workspace preflight hard-denies missing scope, ownership, sensitive paths, and symlink escape (16.417208ms)
+✔ read-only policy allows validated dry-runs but still denies real workspace edits (26.158125ms)
+✔ new write executes and existing overwrite requires a matching sha256 (44.588167ms)
+✔ handler recheck rejects a target created after policy preflight (12.209292ms)
+✔ atomic create-only publish converts a final link race into content_conflict (19.695333ms)
+✔ replace without sha is denied without mutation and matching sha executes (24.115042ms)
+✔ existing scientific inputs are immutable while derived CSV remains editable (27.947792ms)
+✅ [2026-12-18T01:50:13.290Z] [plugin-loader] loaded 1 plugin(s) from source list
+⚠️ [2026-12-18T01:50:13.294Z] [plugin-loader] input value_col: 未知类型 text，按 string 处理
+⚠️ [2026-12-18T01:50:13.294Z] [plugin-loader] input group_col: 未知类型 text，按 string 处理
+⚠️ [2026-12-18T01:50:13.294Z] [plugin-loader] input label_items: 未知类型 text，按 string 处理
+⚠️ [2026-12-18T01:50:13.294Z] [plugin-loader] input color_high: 未知类型 text，按 string 处理
+⚠️ [2026-12-18T01:50:13.295Z] [plugin-loader] input color_low: 未知类型 text，按 string 处理
+⚠️ [2026-12-18T01:50:13.295Z] [plugin-loader] input color_mid: 未知类型 text，按 string 处理
+⚠️ [2026-12-18T01:50:13.295Z] [plugin-loader] input plot_title: 未知类型 text，按 string 处理
+⚠️ [2026-12-18T01:50:13.295Z] [plugin-loader] input legend_position: 未知类型 select，按 string 处理
+⚠️ [2026-12-18T01:50:13.295Z] [plugin-loader] input aggregate_mode: 未知类型 select，按 string 处理
+✔ full access permits general commands while read mode denies execution (129.309959ms)
+✔ central dispatcher auto-executes local analysis in full access without a pending approval (37.856458ms)
+✅ [2026-12-18T01:50:12.469Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T01:50:12.469Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T01:50:12.469Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T01:50:12.469Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T01:50:12.469Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T01:50:12.469Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T01:50:12.469Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T01:50:12.469Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T01:50:12.470Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T01:50:12.470Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T01:50:12.711Z] [executors] registered: r
+✅ [2026-12-18T01:50:12.712Z] [executors] registered: python
+✅ [2026-12-18T01:50:12.714Z] [storage] registered: local
+✅ [2026-12-18T01:50:12.714Z] [storage] capabilities declared: local
+✅ [2026-12-18T01:50:12.714Z] [storage] active: local
+⚠️ [2026-12-18T01:50:12.823Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T01:50:12.823Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T01:50:12.823Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T01:50:12.823Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T01:50:12.823Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T01:50:12.823Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✔ agent registry pairs every model-visible definition with one handler and contract (2.526584ms)
+✔ registry validation rejects duplicate definitions and definition-handler drift (0.841ms)
+✔ registry validation rejects invalid internal contract metadata (0.741334ms)
+✔ risk tier allowlist cannot be extended by registry consumers (0.327583ms)
+✔ schema-first loading does not capture partial act helper exports (914.696333ms)
+✔ Provider definitions are fresh OpenAI function projections without internal metadata (8.592916ms)
+✔ retired learning handlers remain outside the Agent registry and dispatcher (3.111958ms)
+✔ BLOCK-99 G4 knowledge-console subset filters to the knowledge whitelist and leaves other contexts untouched (15.376166ms)
+✔ Anthropic schema conversion explicitly strips internal contract metadata (0.598208ms)
+✔ OpenAI-compatible outbound JSON contains Provider schema only (21.910209ms)
+✔ 注册审批请求：requestId/指纹/span/过期时间齐备 (2.997875ms)
+✔ 同指纹+guardKey 重试幂等复用（requestId 不漂移） (0.72125ms)
+✔ once 决策：指纹登记（approveTaskFingerprint 共享集）→拦截层消耗后失效 (0.42125ms)
+✔ always 决策：状态 approved 且经 ackGuardKey 写维度级确认集 (0.251292ms)
+✔ deny 决策：终态 denied，重复决策拒绝 (0.209ms)
+✔ TTL 惰性过期：过期后查询转 expired、决策拒绝、重试注册新请求 (0.800042ms)
+✔ 任务内隔离与释放 (0.249458ms)
+✔ 决策入参与边界：非法 decision/缺任务/未知请求 (0.234916ms)
+✔ artifact response type hints never expose an absolute path as the MIME value (1.757917ms)
+✔ artifact response type hints produce valid HTTP MIME headers (241.087167ms)
+✔ filters optional manifest artifacts that do not exist on disk (6.145875ms)
+✔ does not expose manifest metadata as a user artifact (5.32125ms)
+✔ normalized Artifact Truth replaces plugin-supplied hashes with physical file bytes (2.314ms)
+✔ Artifact Truth hashes physical bytes with a fixed bounded buffer (0.303583ms)
+✔ Artifact Truth can hash an already-authorized descriptor without closing or advancing it (4.551708ms)
+✔ excludes exact server-staged inputs from disk and declared artifact truth (20.077083ms)
+✔ blocks a declared output that aliases a server-staged input (6.101125ms)
+✔ blocks completion when a required declared artifact is missing (1.301791ms)
+✔ matches required output ids to real files and adds unlisted disk artifacts (8.193041ms)
+✔ restores stable output contract metadata onto disk-discovered artifacts (2.208417ms)
+✔ treats empty required files as blocking (5.040083ms)
+✔ selects a populated output directory over an existing empty job root (6.623375ms)
+✔ reports a blocking type mismatch for required artifacts (1.75ms)
+✔ allows standard and MCP result directories but rejects unmanaged paths (0.319083ms)
+✔ shared tool-job reconciliation persists artifact truth before workflow projection (10.639417ms)
+✔ shared tool-job reconciliation preserves trusted staged-input exclusions (11.64425ms)
+✔ blocks a tool that mutates a server-staged input after its execution snapshot (8.405833ms)
+✔ shared reconciliation blocks exclusion reuse when the persisted result root drifts (6.115917ms)
+✔ S-001: effectiveOperation returns allowedDownstream: [] for read-only ops (1.854084ms)
+✔ S-001: run_tool op=run allows only r-runner / python-runner (no shell) (0.141416ms)
+✔ S-001: checkAllowedDownstream accepts whitelisted side effects (0.07375ms)
+✔ S-001: checkAllowedDownstream rejects shell (the documented attack path) (0.060791ms)
+✔ S-001: empty allowedDownstream blocks every downstream call (0.057333ms)
+✔ S-001: malformed operation rejects every downstream call (0.062167ms)
+✔ S-002: token-bound tool is in CONTEXT_BOUND_TOOLS (0.045375ms)
+✔ S-002: matching triple preserves the presented token (happy path) (0.152042ms)
+✔ S-002: mismatched jobId drops the presented token (fail-closed) (0.123083ms)
+✔ S-002: mismatched name drops the presented token (fail-closed) (0.103584ms)
+✔ S-002: mismatched revisionId drops the presented token (fail-closed) (0.244041ms)
+✔ S-002: when ctx has no activeArtifact, presented token is untouched (0.186416ms)
+✔ S-002: args without triple fields fall back to presented token (no false positive) (0.183667ms)
+✔ S-003: inferExecutionPolicy ignores message text and reflects ctx.accessMode=full (0.419875ms)
+✔ S-003: inferExecutionPolicy returns allowExecution=false when accessMode=read (0.160083ms)
+✔ S-003: inferExecutionPolicy returns allowExecution=true when accessMode=full (0.150041ms)
+✔ S-003: default accessMode is read (fail-closed when ctx is missing) (0.095ms)
+✔ D-1/D-3 定版契约：四类目 + θ=0.70 (1.693125ms)
+✔ buildIntentDecisionRequest：state 截 600 字 + criteria 与类目集一致（校准同形） (0.146958ms)
+✔ guard 默认关：零出站零行为变化（D-4） (1.944292ms)
+✔ guard 开 + 缺 key：no_key 回退现行 loop (89.759125ms)
+✔ guard 开 + 超时：timeout 回退现行 loop (7.369791ms)
+✔ 红线：choice 不在类目集内必拒（伪造类目） (7.235125ms)
+✔ 采纳：chitchat + conf ≥ 0.70 → fastPath true (5.646709ms)
+✔ 低置信：chitchat + conf < 0.70 → 回退现行 loop (3.270167ms)
+✔ 非 chitchat 类：task + 高置信 → 回退现行 loop (5.463166ms)
+✔ 快路径：直答成功 → run_started/delta 事件形状镜像 agent-runner + 终态 + 会话落库 (0.461667ms)
+✔ 快路径失败语义：模型 throw 发生在任何事件落库之前（调用方安全回退窗口） (0.77525ms)
+✔ 快路径：尾部历史截断 ≤8 条 (0.21775ms)
+✔ 快路径系统提示词：陪伴面 + 禁工具（D-5） (0.167542ms)
+✔ 恒等红线：⋃ DOMAIN_TOOL_DEFS 与 TOOL_DEFS 逐引用一致（工具集零遗漏） (2.033375ms)
+✔ S4 扩面：19 域+all 类目集（DOMAIN_TOOL_DEFS 全覆盖）、session 底座、θ=0.80 (0.333458ms)
+✔ buildToolRouteDecisionRequest：state 截 600 字 + criteria 与类目集一致（校准同形） (0.627333ms)
+✔ CP-10 转正：无 env/无 stored 配置默认启用（route 尝试出站；失败回退全量） (71.343292ms)
+✔ env 杀开关仍最高：PETRI_JEV_TOOL_ROUTE=0 → guard_disabled 零出站 (0.233459ms)
+✔ guard 开 + 缺 key：no_key 回退全量 (3.005958ms)
+✔ guard 开 + 超时：timeout 回退全量 (2.584334ms)
+✔ 红线：choice 不在类目集内必拒（伪造域） (2.155084ms)
+✔ 弃权：family=all 高置信 → 不收窄（安全阀） (4.258375ms)
+✔ 低置信：workspace + conf < 0.80 → 回退全量 (5.093334ms)
+✔ 采纳：workspace + conf ≥ 0.80 → route true (3.236833ms)
+✔ 收窄器：workspace 路由 = workspace ∪ session（保序、无名 schema 保守保留） (0.197458ms)
+✔ 收窄器：未知域/缺映射 → 原样全量（保守） (0.034666ms)
+✔ S4 扩面回归钉：generate 路由保留 generate.*；未映射新域仍保守保留（宁全勿缺） (0.11875ms)
+✔ BLOCK-121 回归钉：任何域收窄下 run_tool（分析执行入口）恒在场 (0.294791ms)
+✔ 阈值注册表：八接点在册 + evidence 文件在位 + 模块常量一致 (19.171208ms)
+✔ 记账：askDecision 带 meta.point → decision_log 落行（choice/confidence/model/latency） (84.754292ms)
+✔ 记账：降级也落行（degraded=1 + reason） (5.021709ms)
+✔ 无 meta：零记账零行为（校准/测试零 DB 依赖） (4.450792ms)
+✔ 记账 best-effort：store 抛错不影响决策结果 (1.946666ms)
+✔ 聚合：summarizeDecisions 按接点聚合调用量与降级率 (0.365709ms)
+✔ recentDecisions：最新在前 + point 过滤 + limit 上限 (0.274583ms)
+✔ recentDecisions：DB 不可用返回 null（诚实不可用） (0.198583ms)
+✔ P5 provider：文件供给优先于 env（file > env > 默认） (21.013708ms)
+✔ P5 provider：env 回退（文件无供给时用 env key） (19.713958ms)
+✔ P5 provider：GET 打码（apiKey 永不回传原文） (18.029291ms)
+✔ 70 工具恒等红线延续（W1-3 契约复验） (25.335208ms)
+✔ BK-04：decision_summary 聚合统计 + days 边界钳制 + available:false 诚实面 (1.601333ms)
+✔ BK-04：decision_recent 逐条回放 + point 过滤 + limit 钳制 (0.330583ms)
+✔ BK-04：工具注册四件套在位（defs/registry handler/metadata/计数单源） (1.422917ms)
+✔ BK-05：gates patch 经 setPointConfig 落盘 → getPointRuntime 合并解析（defaultGates 恒暴露校准原值） (11.50825ms)
+✔ BK-05：gates patch 校验——未知键/非有限值/[0,1] 量表越界/不变量违反 全部拒绝 (2.900417ms)
+✔ BK-05：消费方迁移源码契约——本地常量第二真相退役，闸门经 getPointRuntime 解析 (0.620833ms)
+✔ BLOCK-160 ORC-2 命令维度：系统破坏命令首 token 命中（full 档也拦） (1.971042ms)
+✔ BLOCK-160 ORC-2 命令维度：常规命令不拦（rm/del/npm/git 均放行） (0.435375ms)
+✔ BLOCK-160 ORC-2 路径维度：敏感系统/凭证目录命中；常规项目路径不拦 (0.592917ms)
+✔ BLOCK-160 ORC-2 policy 集成：命中→deny(dynamic_guard)+guardKey 回显；ack 集→放行 (4.850833ms)
+✔ BLOCK-160 ORC-2 静默面：非 mutating/未命中/plan 档既有语义零扰动 (0.359833ms)
+[mcp-env-crypto] decrypt failed (key lost/rotated?), degrading to empty: Unsupported state or unable to authenticate data
+✔ BLOCK-160 CAP-2 加密往返：enc:v1: 前缀+随机 iv+解密还原 (6.291167ms)
+✔ BLOCK-160 CAP-2 落盘零明文：save 后磁盘无 secrets 明文；读取内存侧还原 (14.372167ms)
+✔ BLOCK-160 CAP-2 迁移：存量明文文件读透传；再保存即加密 (8.749042ms)
+✔ BLOCK-160 CAP-2 诚实降级：密钥丢失=该 env 值置空+不崩 (4.437958ms)
+✔ BLOCK-160 ORC-1 helper：零文件 fail-soft=空规则；保存后带缓存读回 (17.373875ms)
+✔ BLOCK-160 ORC-1 匹配器：command-token 首 token / path-glob 大小写不敏感 (2.435042ms)
+✔ BLOCK-160 ORC-1 判定：deny → user_rule_denied；require-ack → 拦截+ack 通道放行 (1.259125ms)
+✔ BLOCK-160 ORC-1 first-match：两条命中取数组首条 (0.354125ms)
+✔ BLOCK-160 ORC-1 零规则/无 ctx：决策零扰动（fail-soft） (0.486292ms)
+✔ BLOCK-160 ORC-1 接线钉：拦截器必须注入 ctx.userRules（源码扫描守卫） (0.855916ms)
+✔ ackGuard：task 锚定 Set，ack 后 isGuardAcked 语义（has）成立 (2.349708ms)
+✔ ackGuard：空 guardKey 拒绝；无 task 时惰性建集 (0.250084ms)
+✔ releaseGuardAcks：收口释放 (0.106ms)
+✔ feature-flags：env 杀开关 > 持久化布尔 > 默认 true（三档胜负关系冻结） (9.734792ms)
+✔ feature-flags：未知键读写都拒绝（现状就是拒绝，不是静默） (0.810541ms)
+✔ feature-flags：快照形状是设置页的契约面（字段名不得漂移） (7.713709ms)
+✔ cost-cap：env > 文件 > null，且 >0 与两位小数取整的口径不变 (0.625625ms)
+✔ ai-settings generation：env 后门已移除（文件值生效）、数值域外丢键、maxTokens 取整 (37.704583ms)
+✔ decision-config：env 0 杀开关最高；env 1 只作首载种子（C-32 修正后语义） (7.264125ms)
+✔ decision-config：已存 threshold 赢注册表默认，defaultOn 只属于 tool-route (15.486625ms)
+✔ decision-config：gates 部分覆盖只接受注册表既有键与有限数值 (2.359458ms)
+✔ 注册表默认阈值仍是 0.8（校准数值未动；改了它=违反 BLOCK-113 定版） (1.190583ms)
+✔ 无 stored 覆盖：confidence 0.2 < θ0.8 → 不采纳（未配置时行为零变化） (72.019083ms)
+✔ 设置页把阈值热调到 0.11：同一条 0.2 置信必须被采纳（改配置即改判定） (5.522208ms)
+✔ 设置页把阈值调到 0.95：同一条 0.2 置信必须回到不采纳（不是单向放开） (3.395583ms)
+✔ stored 阈值改回 0.11 立即再次生效（无缓存粘滞，无需重启进程） (9.189875ms)
+✔ 文件缺失=空覆盖且不落盘（读侧不得凭空造文件） (3.205958ms)
+✔ 写入合法组合后读回一致（序列化往返） (7.996ms)
+✔ 未知命令 id 写侧拒绝并回结构化诊断（不再静默存活） (1.459708ms)
+✔ 非法组合拒：裸键／重复修饰键／乱序修饰键／非白名单主键 (0.607792ms)
+✔ null=解绑：从盘上移除该命令（前端据此回落命令源默认） (10.350625ms)
+✔ 一批补丁里有一条非法 → 整批拒（不部分落盘，避免半套键位） (0.917708ms)
+✔ 读侧宽松：盘上有未知 id 或坏值时只报告，不抛错、不炸启动 (3.025292ms)
+✔ 损坏 JSON=空选择（与 feature-flags 同族的容错语义） (2.640292ms)
+✔ 空设置=出厂值逐字不变（默认档 standard、预算 16000、映射表原样） (5.521541ms)
+✔ 出站腿①：默认档设为 high 后，未带档位的请求确实发出 reasoning_effort (12.340667ms)
+✔ 出站腿②：Anthropic 预算改动确实进 thinking.budget_tokens (12.531375ms)
+✔ 出站腿③：映射可编辑，且只在该协议允许集合内 (9.127917ms)
+✔ 把某档设为 none=该协议该档不发任何参数（诚实表达"不表态"） (14.199917ms)
+✔ 写侧拒：跨协议错配 / 未知协议 / 未知档位 / 非法默认档 / 预算越界 (4.90525ms)
+✔ null 清键：删掉覆盖后回到出厂值 (14.1315ms)
+✔ 读侧宽松：盘上已被写坏的值只报告并回落默认，不炸、不静默采纳 (12.248583ms)
+✔ 覆盖层是进程内单点：resetThinkingOverrides 后行为回到出厂（测试可复位） (9.024666ms)
+✔ 导出信封：版本化 + 族齐 + 显式排除清单（不漏族也不假装全覆盖） (21.0255ms)
+✔ 导出=覆盖层：api-settings 里的名称再像凭据也不会被带出去（D-2） (32.520833ms)
+✔ 导入往返幂等：导出 → 导入 → 再导出，覆盖层逐字节等价 (219.119084ms)
+✔ 导入拒绝未知键且零写入（fail-closed，不静默丢） (14.412583ms)
+✔ 导入拒绝未知族 / 错版本 / 非 Petri 文件 (1.575417ms)
+✔ 导入拒绝非法值（数值越界/键位语法/未知决策接点） (1.515791ms)
+✔ 按区重置：只清覆盖层回落默认，清后导出为空覆盖 (23.415416ms)
+✔ 按区重置拒绝未知族与空清单（不猜意图） (1.115625ms)
+✔ env 遮蔽在导出里点名（导入后不生效的原因必须可见） (7.286209ms)
+✔ 设置分区清单冻结：9 个分区 id（S4 合并后；搜索索引必须逐项覆盖） (4.166333ms)
+✔ 配置注册表冻结：21 族 / 124 键（BLOCK-210 data-retention；BLOCK-223 user-prefs 2 键；BLOCK-225 autoModel；BLOCK-226 quietHours；BLOCK-227 roleRevealSeen；BLOCK-228 crashNotice；BLOCK-247 web-search 8 键；BLOCK-249 subagent-profile tools 2 键；BLOCK-258 mcp-servers headers；BLOCK-264 C-37 model-access 2 键；item90 阶段二物理删除 point.result-studio.enabled 回落 124） (0.10325ms)
+✔ 导出/导入的族集合 == 注册表族集合（漏族/未注册族都算红） (68.640833ms)
+✔ 导出永不包含凭据字段（D-2 静态面：schema 与 transfer 源码都不出现 key 明文出口） (0.474083ms)
+✔ network 默认：空配置 + 回环豁免已生效 (2.775792ms)
+✔ network 写侧：非法代理串/未知键一律拒绝（不静默存活） (0.796167ms)
+✔ network 生效：代理写进 env、NO_PROXY 强制并入回环、CA 缺失不设 env 且给诊断 (18.987542ms)
+✔ network 清空代理后必须撤掉 env（不留陈旧代理） (11.292209ms)
+✔ network restartRequired：应用后再改配置即为 true（面板据此提示重启） (6.261792ms)
+✔ runtime 默认：full / 3 / 1 / 空黑名单（= 现状） (9.974583ms)
+✔ runtime 写侧：档位/并发/深度越界与未知键一律拒绝 (1.349375ms)
+✔ runtime 取值优先级：env > 文件 > 默认，且钳制沿用既有上限 (11.522166ms)
+✔ runtime 审批默认档位：仅作缺省兜底，非法已存值回落 full (11.22775ms)
+✔ runtime 工具黑名单：只摘曝光面，其余工具原样保留 (16.720375ms)
+✔ runtime env 遮蔽在快照里点名（并发/深度） (8.103167ms)
+✅ [2026-12-18T01:50:13.820Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T01:50:13.821Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T01:50:13.821Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T01:50:13.821Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T01:50:13.821Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T01:50:13.821Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T01:50:13.821Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T01:50:13.821Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T01:50:13.821Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T01:50:13.821Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T01:50:14.056Z] [executors] registered: r
+✅ [2026-12-18T01:50:14.057Z] [executors] registered: python
+✅ [2026-12-18T01:50:14.059Z] [storage] registered: local
+✅ [2026-12-18T01:50:14.059Z] [storage] capabilities declared: local
+✅ [2026-12-18T01:50:14.059Z] [storage] active: local
+⚠️ [2026-12-18T01:50:14.156Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T01:50:14.156Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T01:50:14.156Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T01:50:14.156Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T01:50:14.156Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T01:50:14.156Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✔ BLOCK-243 注册：参数预览/可编辑性/待审批计数/重复 pending 幂等 (7.359375ms)
+✔ BLOCK-243 参数预览：敏感键脱敏后不可编辑；超大有界截断 (1.166708ms)
+✔ BLOCK-243 once + updatedInput：登记一次性参数替换，不批原指纹 (2.075625ms)
+✔ BLOCK-243 编辑参数只允许 once 范围（task/always 先按原参数建立范围） (0.365ms)
+✔ BLOCK-243 编辑参数执行替换：模型重试原调用 → 处理器收到生效参数、替换一次性消费 (6.282959ms)
+✔ BLOCK-243 task：写维度级 ack；legacy mode=always 映射为 task (0.450042ms)
+✔ BLOCK-243 always：仅 MCP 请求可用；applyAlways 失败时保持 pending (0.837333ms)
+✔ BLOCK-243 审计：permission.resolved 含原始/生效哈希、范围、耗时、脱敏输入 (1.427667ms)
+✔ BLOCK-243 重校验：schema 失败拒绝，工具不可用/快照缺失 fail-closed (0.756625ms)
+✔ BLOCK-243 重校验：同一 guardKey 放行、新风险维度拒绝、preflight 失败拒绝 (0.783334ms)
+✔ BLOCK-243 MCP trust：ask+destructive 需审批；allow/非 destructive/ack/指纹放行 (0.2545ms)
+✔ BLOCK-243 MCP trust：构造器从合同元数据 + 当前策略解析 trust（缺策略 fail-closed ask） (1.383084ms)
+✔ BLOCK-244 提问 store：创建/回答唤醒/只能回答一次 (2.944708ms)
+✔ BLOCK-244 提问 store：非法回答保持 pending，修正后可回答 (0.265083ms)
+✔ BLOCK-244 提问 store：超时/释放如实降级 (1001.5845ms)
+✔ BLOCK-244 ask_user_question：返回 needQuestion + _questionPromise，回答后回传 (0.819083ms)
+✔ BLOCK-244 ask_user_question：无任务上下文/非法选项 fail-closed (0.381625ms)
+✅ [2026-12-18T01:50:14.026Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T01:50:14.026Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T01:50:14.026Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T01:50:14.026Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T01:50:14.026Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T01:50:14.026Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T01:50:14.026Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T01:50:14.026Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T01:50:14.026Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T01:50:14.026Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T01:50:14.241Z] [executors] registered: r
+✅ [2026-12-18T01:50:14.242Z] [executors] registered: python
+✅ [2026-12-18T01:50:14.244Z] [storage] registered: local
+✅ [2026-12-18T01:50:14.244Z] [storage] capabilities declared: local
+✅ [2026-12-18T01:50:14.244Z] [storage] active: local
+⚠️ [2026-12-18T01:50:14.333Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T01:50:14.333Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T01:50:14.333Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T01:50:14.333Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T01:50:14.333Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T01:50:14.333Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✔ BLOCK-244 工具策略 store：默认 allow、ask/deny 落盘、非法写拒绝 (7.0025ms)
+✔ BLOCK-244 policy：ask 走 tool:<name> 审批通道；ack/指纹放行 (3.871875ms)
+✔ BLOCK-244 policy：deny 工具直接拦截，ask 不影响其他工具 (0.178125ms)
+✔ BLOCK-244 循环防护：mutating 同参连续 3 次 → loop_guard；ack 放行；read-only 豁免；不同参数重置 (2.300417ms)
+✔ BLOCK-244 循环防护阈值可用 env 覆盖 (1.024083ms)
+✔ BLOCK-244 同参重复归属：有审批通道时交给 loop_guard，无审批通道保持硬停 (2.021208ms)
+✔ BLOCK-244 归属交接：审批通道在位时同参重复交给 loop_guard，无人值守仍硬停 (0.775375ms)
+✔ BLOCK-244 意图/侧边任务：审批信封携 intent 与 source=side-task (598.737542ms)
+✔ W2-01 审批名归一：查规范名命中存量 provider 形键（deny 生效，不再回落 allow） (3.552375ms)
+✔ W2-01 审批名归一：查投影名命中存量规范形键 + canonicalModes 展示视图规范化 (2.609417ms)
+✔ 空合计：全部归零、models 为空、unmeasured 可单列 (2.041541ms)
+✔ 累加两次调用：token/cache/duration 求和，模型去重 (1.523875ms)
+✔ 模型名有界（最多 5 个）且忽略空值 (0.177833ms)
+✔ 负数/NaN 不污染合计；null 载荷原样返回 (0.089792ms)
+✔ loop 接线钉：累加发生在 usage 事件构造成功分支，未返回 usage 计入 unmeasuredCalls (0.950834ms)
+✔ 落库接线钉：agent-runner 传 assistantUsage，adapter 写 meta.usage (1.7435ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T01-50-13-571Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+⚠️ [2026-12-18T01:50:13.718Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T01:50:13.718Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T01:50:13.718Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T01:50:13.718Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T01:50:13.718Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T01:50:13.718Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✅ [2026-12-18T01:50:13.981Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T01:50:13.981Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T01:50:13.981Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T01:50:13.981Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T01:50:13.981Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T01:50:13.981Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T01:50:13.981Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T01:50:13.981Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T01:50:13.981Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T01:50:13.981Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T01:50:14.180Z] [executors] registered: r
+✅ [2026-12-18T01:50:14.182Z] [executors] registered: python
+✅ [2026-12-18T01:50:14.183Z] [storage] registered: local
+✅ [2026-12-18T01:50:14.184Z] [storage] capabilities declared: local
+✅ [2026-12-18T01:50:14.184Z] [storage] active: local
+✔ goal 状态机：创建/暂停/恢复/完成/重开，非法迁移拒绝 (1.807417ms)
+✔ goal 用量/预算：真实 ai_usage 投影，80% usageLimited、100% budgetLimited (0.539125ms)
+✔ schedule 校验/到期/提醒/运行历史 (21.541375ms)
+✔ goal 预算受限/非 active 时定时提交前跳过 (3.06375ms)
+✔ 三工具注册：create_goal/get_goal/update_goal 定义/契约/元数据齐备 (556.709459ms)
+✅ [2026-12-18T01:50:13.689Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T01:50:13.690Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T01:50:13.690Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T01:50:13.690Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T01:50:13.690Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T01:50:13.690Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T01:50:13.690Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T01:50:13.690Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T01:50:13.690Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T01:50:13.690Z] [llm-providers] registered: dashscope-vision (vision)
+✔ BLOCK-264 parseSuggestions — 纯 JSON 数组直取 (1.936208ms)
+✔ BLOCK-264 parseSuggestions — ```json 围栏与前后杂文容错 (0.180625ms)
+✔ BLOCK-264 parseSuggestions — {question} 对象数组形态兼容 (0.089459ms)
+✔ BLOCK-264 parseSuggestions — 钳位：最多 3 条、每条 ≤160 字、空白清洗 (0.104709ms)
+✔ BLOCK-264 parseSuggestions — 非数组/坏 JSON=null（不编造） (0.066708ms)
+✔ BLOCK-264 端点 — 无凭据 503 no_credential；空 content 400 (198.910333ms)
+✔ BLOCK-264 modelAccessFor — 默认全放行（open，零行为变化） (1.631583ms)
+✔ BLOCK-264 modelAccessFor — 白名单模式：列入=允许（带账本注记）；未列入=拒绝带理由 (0.142709ms)
+✔ BLOCK-264 saveModelAccess — schema 校验 + 持久化往返；非法值整批拒绝 (2.625708ms)
+✔ BLOCK-264 GET/PUT /api/ai/model-access — 读投影与校验写 (60.936792ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ BLOCK-264 /api/ai/pricing — 缓存标记（cached:true）且形状不变 (85.255041ms)
+✔ BLOCK-326 ① SIGTERM 后 petri-server 进程限时退出 (2640.38425ms)
+✔ BLOCK-326 ② dev-verify --list 可跑且四个补导出 flow 在册 (205.077416ms)
+✔ BLOCK-326 ③ state 含 living-plan 槽位 + registry 两处翻转落地 (391.6855ms)
+✔ BLOCK-326 ④ C6 夹具对齐现白名单（源码契约） (1.653542ms)
+✔ BLOCK-326 ⑤ decision-api no_key 早退也落 degraded 台账行 (151.75325ms)
+[lint:ledger] warnings production 域下降 1447 → 1304（--update 可下调基线）
+[lint:ledger] warnings test 域下降 396 → 217（--update 可下调基线）
+[lint:ledger] warnings scripts 域下降 528 → 327（--update 可下调基线）
+[lint:ledger] 实际违规 170 处 / 台账 99 文件 114 条（逐条相等 114）；warnings 1848（P1304/T217/S327）
+[lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+✔ L0 hot-paths：组合 sha 确定性 + host 描述稳定（两次调用同值） (5.056625ms)
+✔ L0 hot-paths 负测：基线缺绑定字段 / sha 失配 / host 漂移逐项报因（fail-closed 要求重采） (1.139833ms)
+✔ L0 🔵对账：真实树合规（BLOCK-404 行=registry active；BLOCK-385 行带历史广播标注） (34.144375ms)
+✔ L0 🔵对账负测：🔵 行声称未注册 BLOCK active 且无历史标注 → 报警；带「不占串行槽位」标注 → 放行 (5.472583ms)
+✔ L0-7 负测：未登记 >700 行文件（发现器）→ 必红并指向 --write 入册 (0.274292ms)
+✔ L0-7 负测：L0 入册文件行数上涨 → 棘轮红；CSS 字节上涨 → 字节棘轮红；L0 文件不再要求预算例外 (0.138167ms)
+✔ L0-7 实测：发现器当次读数 ≥30 且全部已入基线（真实树一致） (233.751167ms)
+✔ L0-43 计数器：注释里的 includes 不计；src/source 变量断言可复算；普通数组 includes 不计 (0.212333ms)
+✔ L0-43 负测：新增带断言测试文件 / 已冻结文件加断言 → 红；清零/0 命中新文件 → 放行（改进） (0.175875ms)
+✔ L0-43 实测：基线读数只减不增（2026-12-16 重冻口径 39 文件 / 133 处） (0.75325ms)
+✔ L0-6 负测：手改 count（实际>账本）→ 红；代码修复后账本滞后（实际<账本）→ 红指向 prune (0.156334ms)
+✔ L0-6 负测：warnings 任一域上涨 → 红；下降只提示；基线缺席 fail-closed (0.0935ms)
+✔ L0-6 实测：warnings 分域基线在场且三域数字 = 当次 eslint 读数 (0.239ms)
+✔ L0-8 单源 JSON：字段齐备且与活源一致（文档引用一律以此为准） (3.910125ms)
+✔ L0-8 用户资产守卫：真实树 exit 0（保护路径零 tracked/staged 命中，台账只增） (136.637833ms)
+[mobile-gateway] desktop projection: dist=/Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/dist available=true
+[routes] Health failed: no such table: projects
+[routes] Runtime hotswap internals failed: no such table: projects
+[routes] App activity failed: no such table: projects
+[routes] AI conversations failed: no such table: projects
+[routes] AI memory failed: no such table: projects
+[routes] AI admin failed: no such table: projects
+[routes] AI plans failed: no such table: projects
+[routes] AI misc failed: no such table: projects
+[routes] AI legacy failed: no such table: projects
+[routes] AI progress failed: no such table: projects
+[routes] Data CRUD failed: no such table: projects
+[routes] Knowledge failed: no such table: projects
+[routes] AI Loop API failed: no such table: projects
+[routes] Harness failed: no such table: projects
+[routes] Tools failed: no such table: projects
+[routes] Wb overview failed: no such table: projects
+[routes] Annotations failed: no such table: projects
+[routes] Model 3D failed: no such table: projects
+[routes] SVG editor failed: no such table: projects
+[routes] Feedback failed: no such table: projects
+[routes] Automation failed: no such table: projects
+[routes] AI chat failed: no such table: projects
+[routes] AI agent failed: no such table: projects
+[routes] Gen UI widget state failed: no such table: projects
+[routes] Lesson evidence failed: no such table: projects
+[routes] Skill suggestions failed: no such table: projects
+[routes] Learning loop failed: no such table: projects
+✔ BLOCK-70 pairing token redeems exactly once and expires (4.398583ms)
+✔ BLOCK-70 sessions persist hashed tokens, authenticate and revoke (19.916167ms)
+✔ BLOCK-70 gateway config defaults to off and round-trips writes (24.136792ms)
+✔ BLOCK-70 lanAddresses returns strings and never the loopback (0.422583ms)
+[mobile-gateway] desktop projection: dist=/Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/dist available=true
+[routes] Health failed: no such table: projects
+[routes] Runtime hotswap internals failed: no such table: projects
+[routes] App activity failed: no such table: projects
+[routes] AI conversations failed: no such table: projects
+[routes] AI memory failed: no such table: projects
+[routes] AI admin failed: no such table: projects
+[routes] AI plans failed: no such table: projects
+[routes] AI misc failed: no such table: projects
+[routes] AI legacy failed: no such table: projects
+[routes] AI progress failed: no such table: projects
+[routes] Data CRUD failed: no such table: projects
+[routes] Knowledge failed: no such table: projects
+[routes] AI Loop API failed: no such table: projects
+[routes] Harness failed: no such table: projects
+[routes] Tools failed: no such table: projects
+[routes] Wb overview failed: no such table: projects
+[routes] Annotations failed: no such table: projects
+[routes] Model 3D failed: no such table: projects
+[routes] SVG editor failed: no such table: projects
+[routes] Feedback failed: no such table: projects
+[routes] Automation failed: no such table: projects
+[routes] AI chat failed: no such table: projects
+[routes] AI agent failed: no such table: projects
+[routes] Gen UI widget state failed: no such table: projects
+[routes] Lesson evidence failed: no such table: projects
+[routes] Skill suggestions failed: no such table: projects
+[routes] Learning loop failed: no such table: projects
+✔ BLOCK-70 gateway: static page, pairing, session auth, revocation, audit (582.73575ms)
+[mobile-gateway] desktop projection: dist=/Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/dist available=true
+[routes] Health failed: no such table: projects
+⚠️ [2026-12-18T01:50:15.265Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T01:50:15.265Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T01:50:15.265Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T01:50:15.265Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T01:50:15.265Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T01:50:15.265Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+⚠️ [2026-12-18T01:50:15.265Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN files_changed_json TEXT (duplicate column name: files_changed_json)
+⚠️ [2026-12-18T01:50:15.265Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN interrupted_at TEXT (duplicate column name: interrupted_at)
+⚠️ [2026-12-18T01:50:15.265Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN owner_instance TEXT (duplicate column name: owner_instance)
+[routes] Runtime hotswap internals failed: no such table: projects
+[routes] App activity failed: no such table: projects
+[routes] AI conversations failed: no such table: projects
+[routes] AI memory failed: no such table: projects
+[routes] AI admin failed: no such table: projects
+[routes] AI plans failed: no such table: projects
+[routes] AI misc failed: no such table: projects
+[routes] AI legacy failed: no such table: projects
+[routes] AI progress failed: no such table: projects
+[routes] Data CRUD failed: no such table: projects
+[routes] Knowledge failed: no such table: projects
+[routes] AI Loop API failed: no such table: projects
+[routes] Harness failed: no such table: projects
+[routes] Tools failed: no such table: projects
+[routes] Wb overview failed: no such table: projects
+[routes] Annotations failed: no such table: projects
+[routes] Model 3D failed: no such table: projects
+[routes] SVG editor failed: no such table: projects
+[routes] Feedback failed: no such table: projects
+[routes] Automation failed: no such table: projects
+[routes] AI chat failed: no such table: projects
+[routes] AI agent failed: no such table: projects
+[routes] Gen UI widget state failed: no such table: projects
+[routes] Lesson evidence failed: no such table: projects
+[routes] Skill suggestions failed: no such table: projects
+[routes] Learning loop failed: no such table: projects
+✔ BLOCK-70 gateway rate limit returns 429 and never crashes the app (88.889333ms)
+✔ BLOCK-70 startMobileGateway stays off unless enabled (additive red line) (122.415583ms)
+[mobile-gateway] desktop projection: dist=/Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/dist available=true
+[routes] Health failed: no such table: projects
+[routes] Runtime hotswap internals failed: no such table: projects
+[routes] App activity failed: no such table: projects
+[routes] AI conversations failed: no such table: projects
+[routes] AI memory failed: no such table: projects
+[routes] AI admin failed: no such table: projects
+[routes] AI plans failed: no such table: projects
+[routes] AI misc failed: no such table: projects
+[routes] AI legacy failed: no such table: projects
+[routes] AI progress failed: no such table: projects
+[routes] Data CRUD failed: no such table: projects
+[routes] Knowledge failed: no such table: projects
+[routes] AI Loop API failed: no such table: projects
+[routes] Harness failed: no such table: projects
+[routes] Tools failed: no such table: projects
+[routes] Wb overview failed: no such table: projects
+[routes] Annotations failed: no such table: projects
+[routes] Model 3D failed: no such table: projects
+[routes] SVG editor failed: no such table: projects
+[routes] Feedback failed: no such table: projects
+[routes] Automation failed: no such table: projects
+[routes] AI chat failed: no such table: projects
+[routes] AI agent failed: no such table: projects
+[routes] Gen UI widget state failed: no such table: projects
+[routes] Lesson evidence failed: no such table: projects
+[routes] Skill suggestions failed: no such table: projects
+[routes] Learning loop failed: no such table: projects
+[mobile-gateway] desktop projection: dist=/Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/dist available=true
+[routes] Health failed: no such table: projects
+[routes] Runtime hotswap internals failed: no such table: projects
+[routes] App activity failed: no such table: projects
+[routes] AI conversations failed: no such table: projects
+[routes] AI memory failed: no such table: projects
+[routes] AI admin failed: no such table: projects
+[routes] AI plans failed: no such table: projects
+[routes] AI misc failed: no such table: projects
+[routes] AI legacy failed: no such table: projects
+[routes] AI progress failed: no such table: projects
+[routes] Data CRUD failed: no such table: projects
+[routes] Knowledge failed: no such table: projects
+[routes] AI Loop API failed: no such table: projects
+[routes] Harness failed: no such table: projects
+[routes] Tools failed: no such table: projects
+[routes] Wb overview failed: no such table: projects
+[routes] Annotations failed: no such table: projects
+[routes] Model 3D failed: no such table: projects
+[routes] SVG editor failed: no such table: projects
+[routes] Feedback failed: no such table: projects
+[routes] Automation failed: no such table: projects
+[routes] AI chat failed: no such table: projects
+[routes] AI agent failed: no such table: projects
+[routes] Gen UI widget state failed: no such table: projects
+[routes] Lesson evidence failed: no such table: projects
+[routes] Skill suggestions failed: no such table: projects
+[routes] Learning loop failed: no such table: projects
+✔ BLOCK-70 admin REST and gateway share one session truth (revoke is instant) (569.921792ms)
+[mobile-gateway] desktop projection: dist=/Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/dist available=true
+[routes] Health failed: no such table: projects
+[routes] Runtime hotswap internals failed: no such table: projects
+[routes] App activity failed: no such table: projects
+[routes] AI conversations failed: no such table: projects
+[routes] AI memory failed: no such table: projects
+[routes] AI admin failed: no such table: projects
+[routes] AI plans failed: no such table: projects
+[routes] AI misc failed: no such table: projects
+[routes] AI legacy failed: no such table: projects
+[routes] AI progress failed: no such table: projects
+[routes] Data CRUD failed: no such table: projects
+[routes] Knowledge failed: no such table: projects
+[routes] AI Loop API failed: no such table: projects
+[routes] Harness failed: no such table: projects
+[routes] Tools failed: no such table: projects
+[routes] Wb overview failed: no such table: projects
+[routes] Annotations failed: no such table: projects
+[routes] Model 3D failed: no such table: projects
+[routes] SVG editor failed: no such table: projects
+[routes] Feedback failed: no such table: projects
+[routes] Automation failed: no such table: projects
+[routes] AI chat failed: no such table: projects
+[routes] AI agent failed: no such table: projects
+[routes] Gen UI widget state failed: no such table: projects
+[routes] Lesson evidence failed: no such table: projects
+[routes] Skill suggestions failed: no such table: projects
+[routes] Learning loop failed: no such table: projects
+✔ BLOCK-70 P2 approvals decide: session required, scope keys required (157.928292ms)
+[mobile-gateway] desktop projection: dist=/Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/dist available=true
+[routes] Health failed: no such table: projects
+[routes] Runtime hotswap internals failed: no such table: projects
+[routes] App activity failed: no such table: projects
+[routes] AI conversations failed: no such table: projects
+[routes] AI memory failed: no such table: projects
+[routes] AI admin failed: no such table: projects
+[routes] AI plans failed: no such table: projects
+[routes] AI misc failed: no such table: projects
+[routes] AI legacy failed: no such table: projects
+[routes] AI progress failed: no such table: projects
+[routes] Data CRUD failed: no such table: projects
+[routes] Knowledge failed: no such table: projects
+[routes] AI Loop API failed: no such table: projects
+[routes] Harness failed: no such table: projects
+[routes] Tools failed: no such table: projects
+[routes] Wb overview failed: no such table: projects
+[routes] Annotations failed: no such table: projects
+[routes] Model 3D failed: no such table: projects
+[routes] SVG editor failed: no such table: projects
+[routes] Feedback failed: no such table: projects
+[routes] Automation failed: no such table: projects
+[routes] AI chat failed: no such table: projects
+[routes] AI agent failed: no such table: projects
+[routes] Gen UI widget state failed: no such table: projects
+[routes] Lesson evidence failed: no such table: projects
+[routes] Skill suggestions failed: no such table: projects
+[routes] Learning loop failed: no such table: projects
+✔ BLOCK-70 P2 mobile page ships control face (approval/cancel/composer markers) (120.902667ms)
+✔ BLOCK-70 加映4: pair reuses a valid session instead of minting a new one (162.603333ms)
+✔ 工作包登记：FEATURE-SLIMMING-S4-2026-12-18 与 plan 范围在场 (6.529333ms)
+✔ W1 工具按需加载扩展：manifest 触发驱动 + TOOL_FAMILIES 覆盖 19 域 (59.832208ms)
+✔ W2 设置分区合并：13→9（core 7 + advanced 2）+ 旧深链归一 + 渲染归位 (3.525833ms)
+✔ W3 入口收敛：左栏快捷组只留新建任务，4 个主面外入口走命令面板/深链 (1.199583ms)
+✔ UI 台账：UI-769/UI-770 in_progress（观感零代签） (11.048583ms)
+✔ 证据契约：REPORT + 红绿/基线/定向证据 + impact-map 规则 (3.627625ms)
+✔ kernel-repo pin gate：三仓 pin schema、包级符号链接与冻结哈希一致 (365.456083ms)
+✔ C-54 超级总蓝图落档：索引文件存在且自称 projection/index (3.019833ms)
+✔ C-54 不是 second canonical：无 plan frontmatter / 不授权启动 (1.20725ms)
+✔ C-54 未进入 DOC-REGISTRY canonical 文档集合 (4.298833ms)
+✔ C-54 在 AUDIT-LOG（活跃台或归档）与 pending-work-backlog 有索引行 (16.508959ms)
+✔ W1-F16 负测：用户取消复合超时文案不可降级（不得在用户取消后自动续跑） (1.079625ms)
+✔ W1-F16 负测：鉴权/配置类即使带 api_error / 5xx 字样也不可降级（诚实暴露） (0.087917ms)
+✔ W1-F16 既有语义保持：InvalidRequest 包裹的上下文超限仍可降级；纯服务端/配额可降级 (1.128542ms)
+✔ W5a 每个测试文件都被 impact-map 引用或在存量基线（新增测试必须挂规则） (2.121ms)
+✔ W5a 棘轮只减：基线里已被规则覆盖的条目必须移出 (0.107167ms)
+✔ W5a 基线不含已删除文件 (0.070875ms)
+[platform-freeze] 基线中 {missing.length} 个文件已无 process.platform（建议收缩基线）: host/packages/host-sdk/examples/web-host/server.js, host/packages/host-tools/lib/node-adapters.js, host/packages/std/atomic-file.js, host/server/helpers/credential-store.js, src/main/backend-proc-manager.js, test/agent-files-changed.test.mjs, test/agent-system-info.test.mjs, test/agent-task-cancellation.test.mjs, test/agent-task-subagent-recent.test.mjs, test/agent-workspace-exec-background.test.mjs, test/agent-workspace-exec-cwd-shell.test.mjs, test/agent-workspace-exec-streaming.test.mjs, test/agent-workspace-exec-yield.test.mjs, test/block330-db-require-order.test.mjs, test/block34-background-processes-route.test.mjs, test/block414-backend-port-reuse.test.mjs, test/block67-node-agent-fs.test.js, test/block67-ssh-mux.test.mjs, test/block88-project-grants.test.mjs, test/block88-task-attribution.test.mjs, test/chat-file-references.test.mjs, test/credential-store.test.mjs, test/federation.test.mjs, test/nso-w2-exec-token.test.mjs, test/nso-w6-task-runner-teardown.test.mjs, test/result-studio-lifecycle.test.mjs, test/scripts-platform-contract.test.mjs
+▶ process.platform 分支冻结门（BLOCK-104 P4）
+  ✔ 基线之外不得新增 process.platform 散落分支 (2084.998958ms)
+✔ process.platform 分支冻结门（BLOCK-104 P4） (2085.965125ms)
+✔ 内层用 workspaceSessionInner，外层仍是 workspaceSessionLayout (1.989375ms)
+✔ composes 同一规则：内层无任何几何属性覆盖 (10.065541ms)
+✔ 负测：若有人把内层改成横排/竖排或删掉 composes，必须被识别 (4.698375ms)
+▶ Phase 4: 目录契约 — results/exports
+  ✔ resolver 返回 exportsDir = <workspace>/results/exports 并在 ensureDirs 时创建 (26.518292ms)
+✔ Phase 4: 目录契约 — results/exports (27.3095ms)
+▶ Phase 4: 最终报告在 output/ 生成 + 导出副本进 results/exports/
+  ✔ materializeFinalReport 在 output/ 写 final-report.html 并内嵌图片 (99.663667ms)
+  ✔ 导出副本落到 results/exports/ 且可从项目文件树路径发现 (43.512125ms)
+✔ Phase 4: 最终报告在 output/ 生成 + 导出副本进 results/exports/ (143.54225ms)
+▶ Phase 4: 路径 containment 防护
+  ✔ safeJoinUnder 拒绝 ../ 逃逸出 output/ 边界 (29.338625ms)
+✔ Phase 4: 路径 containment 防护 (29.43775ms)
+✔ buildSlot：源码树 → manifest/槽/依赖链接，可激活解析；排除 test/map (362.413917ms)
+✔ buildSlot：同源同 builtAt 幂等复用；源变化后同版本拒绝覆盖 (583.196833ms)
+✔ packageSlotFeed：产出 manifest/tar.gz/feed.json，可经 installFromFeed 安装 (734.530667ms)
+✔ buildSlot：缺少 server 入口诚实失败 (6.601542ms)
+✔ switchDual：候选备用端口健康后切指针，旧端口在途排空后退役（零排队） (243.316167ms)
+✔ switchDual：迁移非 expand-only（新增破坏性/改写存量）被门禁拒绝且指针不变 (351.414583ms)
+✔ switchDual：候选健康失败 → 隔离候选、指针/旧端口不变 (270.464667ms)
+✔ findFreePort：返回可用端口 (5.02225ms)
+✔ run：闭环成功（构建→迁移→probe→健康→灰度切换→观察窗）+ evidence 落盘 (270.600125ms)
+✔ run：构建失败 → 不探测不切换，证据记录 build_failed (115.809333ms)
+✔ run：probe 失败 → 候选槽隔离，不切换 (300.976041ms)
+✔ run：观察窗不达标 → 自动回滚 + 隔离候选 (239.087208ms)
+✔ run：新增破坏性迁移被门禁拒绝，不探测不切换 (232.808375ms)
+✔ manifest 签名：正例通过，篡改文件清单/签名值/未签名均拒绝 (4.395708ms)
+✔ 公钥 pin：未知密钥 / 撤销 / 过期 / 非法信任库 fail-closed (0.843959ms)
+✔ trust store 落盘读取与密钥指纹校验 (11.093625ms)
+✔ installFromFeed + trustStore：已签名 feed/manifest 通过；缺签名/篡改 manifest 拒绝且不落槽 (503.792542ms)
+✔ HK-01-1：返回按钮边框柔化（去硬边框或改更淡 token） (1.019875ms)
+✔ HK-01-2：搜索框边框柔化（subtle 或仅 focus 显示） (0.153167ms)
+✔ HK-01-3：设置 sidebar 宽度 state 化 + resize handle 挂载（含 min/max 约束） (0.131792ms)
+✔ HK-01-4：sidebar CSS 宽度不再写死（用内联 style/CSS 变量覆盖） (0.068ms)
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+✔ impact map validates and classifies the current script inventory (197.608375ms)
+✔ result studio backend changes select one deduplicated domain bundle (30.647334ms)
+✔ frontend source changes produce related frontend inputs and required gates (0.9015ms)
+✔ frontend Vitest inputs stay out of the Node impact bundle (4.396917ms)
+✔ SDC1 scripts have one maintained classification and select the focused gateway test (2.747084ms)
+✔ Result Studio Agent production wiring selects binding and prompt regressions (2.774292ms)
+✔ low-level Git and interceptor changes keep their domain-specific test scopes (5.456ms)
+✔ documentation changes select docs governance without scientific tests (0.905292ms)
+✔ stored acceptance evidence selects its reader and never blocks on unmapped paths (60.677292ms)
+✔ every acceptance file on disk is classified — evidence dirs must be registered in the impact map (883.940333ms)
+✔ P5 producer and source-bound evidence select the complete scientific-editing contract bundle (1.744708ms)
+✔ P6 UI-110 producer and evidence select direct trace, transport, and redaction regressions (2.60875ms)
+✔ P6 runtime durability and resource paths select their direct regressions (1.275834ms)
+✔ P6 real restart and Electron prototypes select their own bounded regressions (0.443042ms)
+✔ future canonical P6 product producer and evidence fail closed into the complete component bundle (0.940125ms)
+✔ every representative P6 bound runtime ancestor selects the canonical source verifier (4.166916ms)
+✔ directly edited tests are included and unknown production paths fail closed (0.861917ms)
+✔ BLOCK-106 回归钉：启动性能规则声明的 vitest 文件不进 node --test 集合 (0.387708ms)
+✔ impact-map 声明的每一条 vitest 文件都只能走前端通道（防复发全量扫描） (154.224667ms)
+✔ duplicate impact rule ids fail closed instead of silently merging (0.340542ms)
+✔ the committed impact map has no duplicate rule ids (1.992375ms)
+✔ L0-4 fail-closed：未登记生产路径 → 升级全量 Node/前端检查（≥1 项测试执行）且 exit≠0（蓝图 L-75） (1.609958ms)
+✔ BLOCK-332 — 每个 UI 段首都有合法状态词（台账缺陷即红） (1.839625ms)
+✔ BLOCK-332 — 同一 id 至多一段未闭合 (0.510375ms)
+✔ BLOCK-332 — 证据债只许下降（棘轮） (0.292125ms)
+✔ BLOCK-332 — 测量证据在册且与当前台账同构（不靠叙述） (1.095625ms)
+✔ POST-S7 H3 — 否定语境不计入状态（不标 verified 仍是 in_progress） (0.375ms)
+✔ OpenAI 原始形状：prompt/completion + prompt_cache_hit_tokens 进 cacheRead (2.063208ms)
+✔ Anthropic 形状：input/output_tokens + cache_read_input_tokens (0.112208ms)
+✔ stream-aggregate 归一形状：cache_read_tokens 不丢 (0.276875ms)
+✔ 诚实边界：usage 缺失 / 全 0 ⇒ null（调用方不发事件，前端显「—」） (0.184333ms)
+✔ 元信息缺失/异常归一：iteration 0、attempt ≥1、负耗时归 0、model 保留 null (0.293292ms)
+✔ loop 接线钉：耗时在调用外层实测，事件在调用返回后发（观测不改控制流） (2.695375ms)
+▶ armAbortTimeout
+  ✔ 到点只触发一次 abort + 报错（重复触发幂等） (1.568083ms)
+  ✔ clear() 释放定时器并返回 id (0.128125ms)
+  ✔ 非法/非正时长不 arm（0、负数、NaN、undefined） (0.112083ms)
+  ✔ abort 抛错不阻断 onTimeout (0.087125ms)
+✔ armAbortTimeout (3.301125ms)
+▶ embeddingRoleAvailable
+  ✔ 本地 provider 无需 key 即可用 (1.756875ms)
+  ✔ 云端 provider 需要对应凭据 (0.149417ms)
+  ✔ 未绑定 / 档案缺 embedding 能力 / 档案不存在 → 不可用 (0.0755ms)
+✔ embeddingRoleAvailable (3.391917ms)
+[embedding-dim-guard] embedding dim mismatch: got 768, expected 1024; batch rejected (fail-open)
+[embedding-dim-guard] embedding dim mismatch: got 1536, expected 1024; batch rejected (fail-open)
+[embedding-dim-guard] embedding dim mismatch: got 0, expected 1024; batch rejected (fail-open)
+▶ acceptedEmbeddingVectors（1024 维闸门）
+  ✔ 1024 维批次原样通过 (2.104708ms)
+  ✔ 非 1024 维整批拒收（不返回半批） (1.423291ms)
+  ✔ 空批次 / 非数组拒收 (0.237041ms)
+  ✔ 常量锚定 1024（换维度必须改常量并重索引） (0.102708ms)
+✔ acceptedEmbeddingVectors（1024 维闸门） (5.544834ms)
+▶ UI-638 model3d artifact url projection
+  ✔ 工作区相对路径 → /api/workspaces/<projectId>/file?path=<encoded> (1.855583ms)
+  ✔ 绝对路径 / 盘符 / 越界段 / 空路径 fail-closed（不给 url） (0.191167ms)
+  ✔ 缺 projectId → 全量无 url（旧行为保持） (0.082458ms)
+  ✔ 反斜杠路径归一后仍可投影；非数组输入返回空数组 (0.714417ms)
+  ✔ projectId 编码：特殊字符不得注入查询串 (0.133875ms)
+✔ UI-638 model3d artifact url projection (4.350041ms)
+✔ UpdatePill 组件在场：挂 TitleBarRightZone windowTools（铃铛旁） (1.935083ms)
+✔ UpdatePill 形态契约：available 才出现 + 点击展开 + 稍后 dismiss + 下载流转 (1.077667ms)
+✔ UpdateCard 退役：组件三件套删除 + App.tsx 无挂载（不双入口并存） (1.472625ms)
+✔ auto-update demo 档：PETRI_UPDATE_DEMO=1（仅 dev 未打包分支）注册模拟 handler (1.506042ms)
+✔ 设置内手动检查入口保留（UI-753 起位于「关于」分区，不受 pill 形态迭代影响） (2.021542ms)
+✅ [2026-12-18T01:50:17.480Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T01:50:17.480Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T01:50:17.480Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T01:50:17.480Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T01:50:17.480Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T01:50:17.480Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T01:50:17.480Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T01:50:17.480Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T01:50:17.480Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T01:50:17.480Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T01:50:17.566Z] [executors] registered: r
+✅ [2026-12-18T01:50:17.566Z] [executors] registered: python
+✅ [2026-12-18T01:50:17.567Z] [storage] registered: local
+✅ [2026-12-18T01:50:17.567Z] [storage] capabilities declared: local
+✅ [2026-12-18T01:50:17.567Z] [storage] active: local
+⚠️ [2026-12-18T01:50:17.610Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T01:50:17.610Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T01:50:17.610Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T01:50:17.610Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T01:50:17.610Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T01:50:17.610Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✔ W10-01 RS 模块族 9 文件在 packs/result-studio/ 在位，旧位置清空 (1.317833ms)
+✔ W10-01 内核机器层零直引 packs/（源码面） (6.408125ms)
+✔ W10-01 R6 门禁规则在 dependency-cruiser 配置在位 (0.810541ms)
+✔ W10-01 barrel 单入口暴露领域符号（runner/loop 消费面） (417.18875ms)
+✔ W10-01 行为锚：搬移后工具面聚合不变（tool-defs/registry 可加载、RS 域在册） (0.77425ms)
+✔ W10-01 逐域：packs/<domain>/ 在位、旧位置清空、schema 聚合不变、消费面经新路径 (4.207ms)
+✔ W10-02 可用性注册表只登记有真实未装态的域 (1.724667ms)
+✔ W10-02 未登记域/核心域工具永不被裁 (1.175042ms)
+✔ W10-02 明确不可用域被裁（fail-closed 探测成功路径） (0.579ms)
+✔ W10-02 fail-open：探测异常=可用（不因探测 bug 砍能力） (0.129ms)
+✔ W10-02 PETRI_TOOL_DEFS_FULL=1 强制全量（审计开关） (0.094458ms)
+✔ W10-02 resolveToolDefsForContext 叠加域过滤且 knowledge-console 白名单优先生效 (64.990833ms)
+✔ W2-02 默认关：不设 PETRI_IP_GEO 时零出网，geo 列如实未知 (1.932834ms)
+✔ W2-02 显式开启：PETRI_IP_GEO=1 才出网，仅公网 IP，命中 batch 端点 (1.883542ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T01-50-17-246Z.bak
+[migration] applied 001_w5_a.sql → v1
+✔ W5-05 契约 1：缺中间行补跑（applied={2}、文件 1+2 在 → v1 被补跑） (25.129417ms)
+✔ W5-05 契约 2：已应用文件被改写 → fail（checksum 不符，不继续） (11.549667ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T01-50-17-274Z.bak
+[migration] applied 001_only.sql → v1
+✔ W5-05 契约 3：库版本高于随包文件（降级）→ fail (9.850584ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T01-50-17-284Z.bak
+[migration] applied 001_w5_a.sql → v1
+✔ W5-05 契约 4：有 pending 时先落迁移前备份 (9.15425ms)
+✔ W5-05 契约 4b：无 pending 时不产生新备份（幂等 boot 零垃圾） (6.75875ms)
+ℹ tests 413
+ℹ suites 8
+ℹ pass 413
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7559.193708
+
+> petri-desktop-frontend@0.0.7 test:related
+> vitest related --run src/components/copilot/useAppCommands.ts src/components/desktop/DesktopSettingsPanel.tsx src/components/desktop/DesktopSettingsPanel/types.ts src/components/workspace-panels/LeftPanel.tsx src/lib/settingsSearch.ts --passWithNoTests
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:12:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.1 [39m[90m/Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend[39m
+
+ [32m✓[39m src/lib/settingsSearch.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/SettingsNav.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/sections/DiagnosticsRelocation.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m src/components/copilot/useAppCommands.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/components/workspace-panels/CreateEntryRefactor.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m src/components/desktop/AppRailContext.item89.integration.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 49[2mms[22m[39m
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+ [32m✓[39m src/components/desktop/AppRailNewTask.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m src/components/workspace-panels/LeftPanel.test.tsx [2m([22m[2m19 tests[22m[2m)[22m[33m 658[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[32m52 passed[39m[22m[90m (52)[39m
+[2m   Start at [22m 09:50:21
+[2m   Duration [22m 2.09s[2m (environment 48%, import 24%, transform 18%, tests 10%)[22m
+
+
+> petri-desktop-frontend@0.0.7 test:files
+> node scripts/test-files.mjs src/components/copilot/RunStatsBar.test.tsx src/components/copilot/ScheduleReminderBridge.test.tsx src/components/copilot/SimpleChat.test.tsx src/components/copilot/SimpleChat/EditCheckpointDialog.test.tsx src/components/copilot/SimpleChat/FullAccessConfirmDialog.test.tsx src/components/copilot/SimpleChat/GuardAckCard.test.tsx src/components/copilot/SimpleChat/MessageStatsPanel.test.tsx src/components/copilot/SimpleChat/ModelMenu.test.tsx src/components/copilot/SimpleChat/ScheduleDialog.test.tsx src/components/copilot/SimpleChat/SimpleChatMessageRow.stats.test.tsx src/components/copilot/SimpleChat/SimpleChatMessageRow.test.tsx src/components/copilot/SimpleChat/UserQuestionCard.test.tsx src/components/copilot/SimpleChat/attachments.test.ts src/components/copilot/SimpleChat/contextSources.test.ts src/components/copilot/SimpleChat/conversationDrag.test.ts src/components/copilot/SimpleChat/hooks/useComposerDrop.test.tsx src/components/copilot/SimpleChat/hooks/useModelAccessMenus.test.tsx src/components/copilot/SimpleChat/hooks/useRunUsageTotals.test.tsx src/components/copilot/SimpleChat/messageActions.test.ts src/components/copilot/SimpleChat/messageStats.test.ts src/components/copilot/SimpleChat/slashExecute.test.ts src/components/copilot/ToolActivityDock.test.tsx src/components/copilot/thinkingLevel.drift.test.ts src/components/copilot/toolActivity.test.ts src/components/desktop/CrashNoticeBanner.test.tsx src/components/desktop/DesktopSettingsPanel/AboutSection.contract.test.ts src/components/desktop/DesktopSettingsPanel/EmbeddingRoleBinding.test.tsx src/components/desktop/DesktopSettingsPanel/EndpointMainTable.test.ts src/components/desktop/DesktopSettingsPanel/SettingsNav.test.tsx src/components/desktop/DesktopSettingsPanel/SettingsSpeechSection.hk01.test.tsx src/components/desktop/DesktopSettingsPanel/SettingsToolbar.test.tsx src/components/desktop/DesktopSettingsPanel/sections/AdvancedSettingsSimplification.test.tsx src/components/desktop/DesktopSettingsPanel/sections/AdvancedSettingsWave2.test.tsx src/components/desktop/DesktopSettingsPanel/sections/ChannelPreferencePanel.test.tsx src/components/desktop/DesktopSettingsPanel/sections/ConfigTransferPanel.test.tsx src/components/desktop/DesktopSettingsPanel/sections/DecisionConfigPanel.test.tsx src/components/desktop/DesktopSettingsPanel/sections/DesktopBehaviorPanel.test.tsx src/components/desktop/DesktopSettingsPanel/sections/DiagnosticsRelocation.test.tsx src/components/desktop/DesktopSettingsPanel/sections/KeymapPanel.test.tsx src/components/desktop/DesktopSettingsPanel/sections/ModelSelectorControls.test.tsx src/components/desktop/DesktopSettingsPanel/sections/NetworkProxyPanel.test.tsx src/components/desktop/DesktopSettingsPanel/sections/RuntimePolicyPanel.test.tsx src/components/desktop/DesktopSettingsPanel/sections/ToolApprovalPanel.test.tsx src/components/desktop/FirstRunRoleReveal.test.tsx src/components/desktop/settings-redesign.models-exemption.test.ts src/components/desktop/titlebar/NotificationCenterBell.test.tsx src/components/shell/QuitSummaryDialog.test.tsx src/components/workspace-panels/CreateEntryRefactor.test.tsx src/components/workspace-panels/LeftPanel.test.tsx src/components/workspace-panels/Model3DResultViewer.test.tsx src/components/workspace-panels/ResultView/helpers.test.ts src/components/workspace-panels/RightPanel.sidechat.test.tsx src/components/workspace-panels/RightPanel.test.tsx src/components/workspace-panels/ScheduledWorkspacePanel.test.tsx src/hooks/useAiSettings.test.ts src/hooks/useAutoModelPreference.test.ts src/hooks/useRoleRevealPreference.test.ts src/hooks/useWorkspacePanelShortcuts.test.tsx src/lib/appKeymap.drift.test.ts src/lib/appKeymap.test.ts src/lib/appKeymapContext.test.tsx src/lib/auto-model.test.ts src/lib/model-catalog.test.ts src/lib/notification-center.test.ts src/lib/quiet-hours.test.ts src/lib/settingsSearch.test.ts src/lib/turn-checkpoints.test.ts src/pages/global-pages.test.tsx src/pages/project-workspace/useWorkspaceTitleBar.test.tsx src/pages/welcome.test.tsx src/styles/EditorialRhythm.test.ts src/styles/theme-token-contract.test.ts
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:12:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.1 [39m[90m/Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend[39m
+
+ [32m✓[39m src/components/workspace-panels/ScheduledWorkspacePanel.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+ [32m✓[39m src/lib/appKeymapContext.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 140[2mms[22m[39m
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+ [32m✓[39m src/pages/welcome.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[32m 173[2mms[22m[39m
+ [32m✓[39m src/components/desktop/titlebar/NotificationCenterBell.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 120[2mms[22m[39m
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+ [32m✓[39m src/components/copilot/SimpleChat/GuardAckCard.test.tsx [2m([22m[2m15 tests[22m[2m)[22m[32m 78[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/sections/DecisionConfigPanel.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+ [32m✓[39m src/components/workspace-panels/LeftPanel.test.tsx [2m([22m[2m19 tests[22m[2m)[22m[33m 775[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/sections/KeymapPanel.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 133[2mms[22m[39m
+ [32m✓[39m src/hooks/useAiSettings.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 1041[2mms[22m[39m
+ [32m✓[39m src/hooks/useRoleRevealPreference.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 123[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/ScheduleDialog.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/hooks/useComposerDrop.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 120[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/sections/RuntimePolicyPanel.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 78[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/sections/ToolApprovalPanel.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/sections/AdvancedSettingsWave2.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/sections/ConfigTransferPanel.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m src/styles/theme-token-contract.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 3691[2mms[22m[39m
+   [32m✓[39m theme token contract [2m(21)[22m
+     [33m[2m✓[22m[39m defines every Petri token referenced in frontend source[33m 601[2mms[22m[39m
+     [33m[2m✓[22m[39m holds no legacy undefined --color-* token references (零定义家族禁回潮)[33m 404[2mms[22m[39m
+     [33m[2m✓[22m[39m holds no slate-family color literals (navy 家族外禁回潮)[33m 350[2mms[22m[39m
+     [33m[2m✓[22m[39m holds no digital z-index beyond the frozen ratchet across tsx/ts/css (BLOCK-413 L-66/L-71 棘轮)[33m 598[2mms[22m[39m
+     [33m[2m✓[22m[39m holds style/!important/localStorage debt totals to frozen ratchet (W9-09/10/11)[33m 587[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/sections/AdvancedSettingsSimplification.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/MessageStatsPanel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/ModelMenu.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+ [32m✓[39m src/components/workspace-panels/Model3DResultViewer.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/sections/ChannelPreferencePanel.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m src/components/desktop/FirstRunRoleReveal.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m src/hooks/useAutoModelPreference.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/EmbeddingRoleBinding.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m src/components/copilot/ToolActivityDock.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/SimpleChatMessageRow.stats.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m src/components/copilot/ScheduleReminderBridge.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 60[2mms[22m[39m
+ [32m✓[39m src/pages/global-pages.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/components/desktop/CrashNoticeBanner.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m src/components/copilot/thinkingLevel.drift.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 332[2mms[22m[39m
+   [32m✓[39m 推理档位词表跨端对账 [2m(3)[22m
+     [33m[2m✓[22m[39m 前端不再存在第二份档位字面量 union（副本一律收敛到 thinkingLevel.ts）[33m 330[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/SettingsNav.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+ [32m✓[39m src/hooks/useWorkspacePanelShortcuts.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/SimpleChatMessageRow.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/sections/DesktopBehaviorPanel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m src/components/copilot/RunStatsBar.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/EditCheckpointDialog.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/components/shell/QuitSummaryDialog.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/sections/NetworkProxyPanel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/sections/ModelSelectorControls.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/sections/DiagnosticsRelocation.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/hooks/useModelAccessMenus.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/components/workspace-panels/CreateEntryRefactor.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 96[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/attachments.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/UserQuestionCard.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/conversationDrag.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/AboutSection.contract.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/FullAccessConfirmDialog.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/SettingsToolbar.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/components/copilot/toolActivity.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/lib/appKeymap.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/styles/EditorialRhythm.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/lib/turn-checkpoints.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/hooks/useRunUsageTotals.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/pages/project-workspace/useWorkspaceTitleBar.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/lib/notification-center.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/messageActions.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/components/workspace-panels/RightPanel.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/contextSources.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/lib/model-catalog.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/lib/appKeymap.drift.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/components/workspace-panels/RightPanel.sidechat.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m src/components/workspace-panels/ResultView/helpers.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/messageStats.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/SettingsSpeechSection.hk01.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/lib/settingsSearch.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/lib/quiet-hours.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/lib/auto-model.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/components/desktop/DesktopSettingsPanel/EndpointMainTable.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/slashExecute.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m src/components/desktop/settings-redesign.models-exemption.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m72 passed[39m[22m[90m (72)[39m
+[2m      Tests [22m [1m[32m447 passed[39m[22m[90m (447)[39m
+[2m   Start at [22m 09:50:25
+[2m   Duration [22m 13.18s[2m (environment 55%, import 22%, tests 12%, transform 11%)[22m
+
+[2mEnvironment [22m [33mhappy-dom was created 72 times[39m[2m · 40.52s total, 55% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
+
+> petri-desktop@0.0.7 docs:check
+> node scripts/docs-governance.mjs --check
+
+[docs:check] PASS (274 registered documents)
+[audit-ledger] 80KB > 50KB 保留阈——npm run audit:compact 幂等自稳（closeout 首步已自动执行）。
+
+> petri-desktop@0.0.7 ui:audit:check
+> node scripts/check-ui-productization-audit.mjs
+
+[ui-audit] 同步检查通过；Git 历史已有 686 个带实现证据的 UI 问题编号
+
+> petri-desktop-frontend@0.0.7 check
+> tsc --noEmit
+

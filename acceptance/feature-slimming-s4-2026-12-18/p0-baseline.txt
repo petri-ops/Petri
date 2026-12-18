@@ -1,0 +1,5 @@
+date=2026-12-18T01:48:49Z
+HEAD=89dce8bbc3021ac19ff861cf9b736ca1de45e966
+kernel_head=eca07098d2b25b398fa2f0c80864f7be3ef03b8c
+pre-S4: settings sections 13 (core 7 + advanced 6); TOOL_FAMILIES 9+all; QuickActions items newtask/overview/extensions/knowledge
+post-S4: settings sections 9 (core 7 + advanced 2); TOOL_FAMILIES 19+all; QuickActions items newtask only

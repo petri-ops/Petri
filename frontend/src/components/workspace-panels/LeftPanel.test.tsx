@@ -141,35 +141,35 @@ describe('UI-715 会话行右键信息菜单', () => {
 });
 
 describe('BLOCK-14 LeftPanel QuickActions a11y', () => {
-  it('UI-714 加映二 — /extensions 路由下「扩展」标 aria-current=page，其余项不标', () => {
+  it('S4 入口收敛 — /extensions 等主面外路由不在左栏快捷组出按钮（走命令面板/深链）', () => {
     const ctx = buildCtx('chat');
     render(
       <MemoryRouter initialEntries={['/extensions']}>
         <LeftPanel ctx={ctx} />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('button', { name: '扩展' }).getAttribute('aria-current')).toBe('page');
-    expect(screen.getByRole('button', { name: '知识空间' }).getAttribute('aria-current')).toBeNull();
+    expect(screen.queryByRole('button', { name: '扩展' })).toBeNull();
+    expect(screen.queryByRole('button', { name: '知识空间' })).toBeNull();
+    expect(screen.queryByRole('button', { name: '项目总览' })).toBeNull();
     expect(screen.getByRole('button', { name: '新建任务' }).getAttribute('aria-current')).toBeNull();
   });
 
-  it('UI-714 加映二 — /knowledge 下「知识空间」标 page；项目路由下全部不标（动作钮语义）', () => {
+  it('S4 入口收敛 — /knowledge 与项目路由下快捷组不标 aria-current（动作钮语义）', () => {
     const ctx = buildCtx('chat');
     const { unmount } = render(
       <MemoryRouter initialEntries={['/knowledge']}>
         <LeftPanel ctx={ctx} />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('button', { name: '知识空间' }).getAttribute('aria-current')).toBe('page');
+    expect(screen.queryByRole('button', { name: '知识空间' })).toBeNull();
     unmount();
     render(
       <MemoryRouter initialEntries={['/project/p1']}>
         <LeftPanel ctx={ctx} />
       </MemoryRouter>,
     );
-    for (const label of ['新建任务', '扩展', '知识空间']) {
-      expect(screen.getByRole('button', { name: label }).getAttribute('aria-current')).toBeNull();
-    }
+    expect(screen.getByRole('button', { name: '新建任务' }).getAttribute('aria-current')).toBeNull();
+    expect(screen.queryByRole('button', { name: '扩展' })).toBeNull();
   });
 
   it('renders workbench quick-actions without the retired search entry (UI-347)', () => {
@@ -182,8 +182,8 @@ describe('BLOCK-14 LeftPanel QuickActions a11y', () => {
     // UI-347 退役的是工作台「搜索」快捷入口（精确名）；UI-445 的新会话搜索
     // 按钮在项目树头部（title=搜索会话标题），两者名字不同不冲突。
     expect(screen.queryByRole('button', { name: '搜索' })).toBeNull();
-    // BLOCK-156 — 插件+Skills 收敛为「扩展」单入口（扩展中心四货架）
-    expect(screen.getByRole('button', { name: '扩展' })).toBeTruthy();
+    // S4 入口收敛：扩展中心入口从快捷组收敛到命令面板/深链（BLOCK-156 四货架与路由保留）
+    expect(screen.queryByRole('button', { name: '扩展' })).toBeNull();
     expect(screen.queryByRole('button', { name: '插件' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Skills' })).toBeNull();
   });
@@ -330,10 +330,12 @@ describe('UI-335 新建任务在工作台分组内', () => {
     const btn = screen.getByRole('button', { name: '新建任务' });
     fireEvent.click(btn);
     expect(ctx.handleNavigateToHome).toHaveBeenCalledTimes(1);
-    // 归组断言：工作台标签之后、扩展之前（UI-347 起搜索项已退役；BLOCK-156 插件并入扩展）
+    // 归组断言：工作台标签下仅保留「新建任务」（S4 入口收敛：扩展/知识空间/项目总览走命令面板）
     const group = btn.closest('[class*="leftQuickActions"]');
-    expect(group?.textContent.indexOf('新建任务')).toBeLessThan(group!.textContent.indexOf('扩展'));
     expect(group?.textContent).toContain('工作台');
+    expect(group?.textContent).toContain('新建任务');
+    expect(group?.textContent).not.toContain('扩展');
+    expect(group?.textContent).not.toContain('知识空间');
   });
 });
 

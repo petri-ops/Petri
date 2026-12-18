@@ -1,0 +1,199 @@
+✖ 工作包登记：FEATURE-SLIMMING-S4-2026-12-18 与 plan 范围在场 (4.309375ms)
+✖ W1 工具按需加载扩展：manifest 触发驱动 + TOOL_FAMILIES 覆盖 19 域 (0.677583ms)
+✖ W2 设置分区合并：13→9（core 7 + advanced 2）+ 旧深链归一 + 渲染归位 (1.86375ms)
+✖ W3 入口收敛：左栏快捷组只留新建任务，4 个主面外入口走命令面板/深链 (4.304417ms)
+✖ UI 台账：UI-769/UI-770 in_progress（观感零代签） (7.392042ms)
+✖ 证据契约：REPORT + 红绿/基线/定向证据 + impact-map 规则 (0.344417ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 146.159709
+
+✖ failing tests:
+
+test at test/feature-slimming-s4.test.mjs:26:1
+✖ 工作包登记：FEATURE-SLIMMING-S4-2026-12-18 与 plan 范围在场 (4.309375ms)
+  AssertionError [ERR_ASSERTION]: registry 条目存在
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s4.test.mjs:28:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/feature-slimming-s4.test.mjs:42:1
+✖ W1 工具按需加载扩展：manifest 触发驱动 + TOOL_FAMILIES 覆盖 19 域 (0.677583ms)
+  AssertionError [ERR_ASSERTION]: manifest 触发式注册表
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s4.test.mjs:44:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: "'use strict';\n\n/**\n * packs/domain-availability.js — W10-02 领域工具下发裁剪的可用性注册表（领域桶基建）。\n *\n * 背景：124 个工具契约全量下发（~70K 字符/请求）。领域域中 model3d/godot 依赖外部\n * 运行时（blender/godot 可执行文件）——未装时模型调用也必然失败，下发是纯浪费。\n * 本注册表按「明确不可用才裁」原则返回可用性（fail-open：探测异常/不确定=发）。\n *\n * 语义：\n *  - 未登记的域一律可用（核心域零感知）；\n *  - 探测惰性缓存（进程内 TTL），失败=可用（fail-open，不因探测 bug 砍能力）；\n *  - env PETRI_TOOL_DEFS_FULL=1 强制全量下发（审计/调试面，绕过一切裁剪）；\n *  - accessMode 维度：函数签名预留（_accessMode），当前所有域恒可用——accessMode\n *    在现架构是 policy 拒绝制（全量下发+审批门拦截，BLOCK-31 裁决），下发裁剪属\n *    行为变更，策略待产品数据定后在此注册，不在本批启用。\n */\n\nconst path = require('path');\nconst fs = require('fs');\n\nconst AVAILABILITY_TTL_MS = 60 * 1000;\nconst _cache = new Map(); // domain -> { value, at }\n\nfunction _isFullOverride() {\n  return process.env.PETRI_TOOL_DEFS_FULL === '1';\n}\n\nfunction _probeBlender() {\n  try {\n    const { findBlenderBinary } = require('../helpers/blender-provider');\n    return Boolean(findBlenderBinary());\n  } catch {\n    return true; // fail-open\n  }\n}\n\nfunction _probeGodot() {\n  try {\n    const { findGodotBinary } = require('../helpers/godot/godot-provider');\n    return Boolean(findGodotBinary());\n  } catch {\n    return true; // fail-open\n  }\n}\n\n/**\n * 内置包在位判定：registry 目录存在且含已装插件清单。\n */\nfunction _probeBuiltinPack() {\n  try {\n    const dir = path.join(__dirname, '..', '..', '..', 'resources', 'built-in-packs');\n    if (!fs.existsSync(dir)) return true; // fail-open（目录形态不确定时不裁）\n    const packs = fs.readdirSync(dir).filter((d) => {\n      const stat = fs.statSync(path.join(dir, d));\n      return stat.isDirectory() && fs.existsSync(path.join(dir, d, 'pack.json'));\n    });\n    return packs.length > 0;\n  } catch {\n    return true; // fail-open\n  }\n}\n\n/**\n * 域可用性表：键=DOMAIN_TOOL_DEFS 域名；值=() => boolean。\n * 只登记「有真实未装态」的域——内核内置域（result-studio/svg 等）恒可用不在此表。\n */\nconst DOMAIN_AVAILABILITY = {\n  model3d: _probeBlender,\n  godot: _probeGodot,\n  generate: _probeBuiltinPack,\n};\n\n// 动态键访问走 Map 视图（detect-object-injection 静态豁免口径外；键均为受控常量）\nconst _PROBE_MAP = new Map(Object.entries(DOMAIN_AVAILABILITY));\n\n/**\n * 查询域可用性（带 TTL 缓存）。available(domain, accessMode) → boolean。\n * probeOverrides：测试注入探针（域→boolean，绕过真实探测与缓存），生产不传。\n */\nfunction available(domain, _accessMode, probeOverrides) {\n  if (_isFullOverride()) return true;\n  const overrideMap = probeOverrides ? new Map(Object.entries(probeOverrides)) : null;\n  if (overrideMap && overrideMap.has(domain)) return overrideMap.get(domain) !== false;\n  const probe = _PROBE_MAP.get(domain);\n  if (!probe) return true;\n  const cached = _cache.get(domain);\n  const now = Date.now();\n  if (cached && now - cached.at < AVAILABILITY_TTL_MS) return cached.value;\n  let value;\n  try {\n    value = probe() !== false;\n  } catch {\n    value = true; // fail-open\n  }\n  _cache.set(domain, { value, at: now });\n  return value;\n}\n\n/**\n * 测试/审计用：清缓存。\n */\nfunction clearCache() {\n  _cache.clear();\n}\n\n/**\n * 审计明细：当前各登记域的可用性快照（供证据/日志）。\n */\nfunction snapshot() {\n  const collected = new Map();\n  for (const domain of _PROBE_MAP.keys()) {\n    collected.set(domain, available(domain));\n  }\n  return { fullOverride: _isFullOverride(), domains: Object.fromEntries(collected) };\n}\n\n/**\n * W10-02 — 按域可用性过滤工具定义（fail-open）。\n * 工具→域映射从 tool-defs 聚合（DOMAIN_TOOL_DEFS 键=域）惰性构建；未登记域/映射\n * 缺失的工具一律保留。返回 { defs, pruned }（pruned=审计明细 [{tool, domain}]）。\n * probeOverrides：测试注入探针表（域→boolean）。\n */\nfunction filterToolDefsByAvailability(allDefs, probeOverrides) {\n  if (_isFullOverride()) return { defs: allDefs, pruned: [] };\n  let domainOf = null;\n  try {\n    const { DOMAIN_TOOL_DEFS } = require('../agent-tools/tool-defs');\n    domainOf = new Map();\n    for (const [domain, arr] of Object.entries(DOMAIN_TOOL_DEFS || {})) {\n      for (const def of arr) {\n        if (def && def.function && def.function.name) domainOf.set(def.function.name, domain);\n      }\n    }\n  } catch {\n    return { defs: allDefs, pruned: [] }; // 映射不可用=全量（fail-open）\n  }\n  const pruned = [];\n  const defs = allDefs.filter((def) => {\n    const name = def && def.function && def.function.name;\n    if (!name) return true;\n    const domain = domainOf.get(name);\n    if (!domain || !_PROBE_MAP.has(domain)) return true; // 未登记域=保留\n    const ok = available(domain, undefined, probeOverrides);\n    if (!ok) pruned.push({ tool: name, domain });\n    return ok;\n  });\n  return { defs, pruned };\n}\n\nmodule.exports = { available, clearCache, snapshot, filterToolDefsByAvailability, DOMAIN_AVAILABILITY };\n",
+    expected: /DOMAIN_AVAILABILITY_MANIFEST/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/feature-slimming-s4.test.mjs:65:1
+✖ W2 设置分区合并：13→9（core 7 + advanced 2）+ 旧深链归一 + 渲染归位 (1.86375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      'models',
+      'speech',
+      'appearance',
+      'desktop',
+  ...
+      'decisions',
+  +   'reasoning',
+  +   'network',
+      'compute',
+  +   'keymap',
+  +   'experimental'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s4.test.mjs:70:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'models',       'speech',
+      'appearance',   'desktop',
+      'usage',        'maintenance',
+      'about',        'decisions',
+      'reasoning',    'network',
+      'compute',      'keymap',
+      'experimental'
+    ],
+    expected: [ 'models', 'speech', 'appearance', 'desktop', 'usage', 'maintenance', 'about', 'decisions', 'compute' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/feature-slimming-s4.test.mjs:92:1
+✖ W3 入口收敛：左栏快捷组只留新建任务，4 个主面外入口走命令面板/深链 (4.304417ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(!quick.includes("label: '项目总览'"))
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s4.test.mjs:96:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/feature-slimming-s4.test.mjs:106:1
+✖ UI 台账：UI-769/UI-770 in_progress（观感零代签） (7.392042ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^## UI-769:[^\n]*in_progress/m. Input:
+  
+  '# Petri Desktop UI 产品化审计台账\n' +
+    '> **UI-768 FEATURE-SLIMMING-S3 Result Studio 内核资产退役注记（2026-12-18；文档注记，零视觉/交互变化）**：新增 `frontend/src/components/result-studio/README.md` 退役注记（产品面已退役、目录保留为 artifact/产物内核资产、不改目录名不删文件）；仅文档注记，不新增 `##` 台账段、不改任何 `in_progress` / `verified` 状态（观感零代签）。证据 `acceptance/feature-slimming-s3-2026-12-18/`。\n' +
+    '> **UI-767-PACKAGED-ACCEPTANCE 打包态实机观感验收（2026-12-17；工作包 `UI-767-PACKAGED-ACCEPTANCE-2026-12-17`）**：E5 copilot-ui 共享包迁出后，在重建打包态 `dist/mac-arm64/Petri.app` 0.0.7 离屏实例（`PETRI_TEST_INSTANCE=1` + 隔离 dataDir/userData + 外部隔离后端 :3001，CDP 9225，初始页 `http://localhost:3002/?test=1` 打包静态服务）实机验收——真实项目/会话 + `copilot_messages`（user + assistant markdown：标题/列表/表格/代码块 + 文件引用 `src/demo-pipeline.js`）驱动 `SimpleChat` → `CopilotMarkdown`（`@petri/copilot-ui` 经 Vite 进打包 `Resources/frontend/dist`）；逐条判据 10/10 pass（标准原话=用户偏好 canonical 2026-11-20：文字少/布局和谐/默认收敛不占空间/列宽克制）：`.cp-md` 根 + 标题 `h4.cp-h-2`「实现要点」+ 列表 3 + 表格 2 行收敛 `.cp-table-scroll`（fits）+ 代码块 + 文件引用 `a.cp-file-ref[data-reference-kind=workspace]`×2 + 点击打开工作区文件预览（before=false→after=true）+ 无横向溢出（body/md/row 0）+ 打包态边界（petri-desktop UA + `window.petri` 32 keys）；ActionCard 无挂载面如实记录（SimpleChat 未传 `actions` prop，`.cp-action` count=0，不伪造）；截图 `ui-767-copilot-ui.webp` + `ui-767-copilot-file-ref-open.webp`；**UI-767 翻 verified**；flow `ui-767-copilot-ui` 1/1 断言 PASS；证据 `acceptance/ui-767-packaged-acceptance-2026-12-17/`。\n' +
+    '> **UI-699-761-DATA-STATE-BACKLOG 数据态补证（2026-12-17；工作包 `UI-699-761-DATA-STATE-BACKLOG-2026-12-17`）**：承接 RULING-ABC-DECISION 两条 unavailable——UI-699 会话行长列表实机判据 pass（19 行 cv computed auto 19/19 + rAF 滚动实测 + 截图 `ui-699-conv-long-list.webp`；结果库行组件自 UI-657 无页面挂载，如实记录）翻 verified；UI-761 打包态实机判据 pass（真实 updater 链路 + 本地 https feed 0.0.8 + 真实旧包历史 0.0.6，更新说明仅前 3 条 + 回滚按钮在场，`ui-761-release-notes-rollback.webp`）翻 verified。离屏 CDP 9223/9224 flow 2/2 断言，证据 `acceptance/ui-699-761-data-state-backlog-2026-12-17/`。\n' +
+    '> **RULING-ABC-DECISION 裁决落地（2026-12-17）**：用户原话「行」批准 A1+B1+C1；12 条挂账按批准标准补证，10 条翻 verified（UI-697/726/734/740/741/742/746/757/758/760），2 条仍 unavailable（UI-699 长列表数据态不可达、UI-761 updater releaseNotes/回滚数据态不可达），不代签。离屏 CDP 9223 flow 13/13 断言，证据 `acceptance/ruling-abc-decision-2026-12-17/`。A1 呈现面顺带修 3 处 `usage-mine` 消费者裸 `Failed to fetch` 文案（`friendlyNetworkError` 单源 + 3 tests）。\n' +
+    '\n' +
+    '\n' +
+    '> **UI-OBSERVATION-BATCH 集中预审（2026-12-17；工作包 `UI-OBSERVATION-BATCH-2026-12-17`）**：deferred 10 + 近期 in_progress 6 共 16 条，离屏 CDP 9223 实机 flow 17/17 断言、证据 `acceptance/ui-observation-batch-2026-12-17/`。**翻 verified 4**：UI-738（搜索框/返回按钮 border=0px，根因 CSS 特异性修复）、UI-759（任务账本在场且布局克制）、UI-747（SSH 面板/预选在场）、UI-763（运行时控制面在场）。**保留 12**：UI-697/699/726/734/740/741/742/746/757/758/760/761 因特定 UI 态/数据态/最大化态不可达，或纯诊断面无呈现，实机证据为 unavailable；状态不变，不代签。判据、逐条结果与一次性裁决候选见 `acceptance/ui-observation-batch-2026-12-17/RULING-MATERIAL.md` 与 `ui-observation-results-darwin.json`。\n' +
+    '> **UI-766 前端工作台/页面大文件继续拆分（2026-12-17；HOST-REFACTOR-F3；不占独立台账段：纯重构零视觉/交互变化）**：`home.tsx` 758→642、`SimpleChat.tsx` 915→666、`conversationRunStore.ts` 841→652、`ResultArtifactShell.tsx` 1341→527（子 hook 781→616）、`ReviewMode.tsx` 1429→595；DOM/样式/文案/交互零变化；`quality:types` 0 error、lint 台账 PASS、`test:changed` 1110 Node + 322/1053 前端用例全绿；不新增 in_progress/verified 观感条目。\n' +
+    '> **UI-765 前端工作台页面壳继续拆分（2026-12-17；HOST-REFACTOR-F2；不占独立台账段：纯重构零视觉/交互变化）**：`project-workspace.tsx` 1071→619 行（抽出 8 个 hook 模块 + `WorkspaceEarlyStates`/`WorkspaceBanners`/`WorkspaceCloseDialogs` 3 个展示组件）；DOM/样式/文案/交互零变化；`tsc --noEmit` 0 error、改动面 ESLint 0 error、vitest 新增 45 + 工作区目录 116 tests 全绿、`test:changed` 325 tests、生产 build PASS；不新增 in_progress/verified 观感条目。\n' +
+    '> **UI-764 前端工作台纯重构——ToolActivityList / project-workspace 拆分（2026-12-17；HOST-REFACTOR-BF F；不占独立台账段：纯重构零视觉/交互变化）**：`ToolActivityList.tsx` 1029→309 行（抽出 `tool-activity/shared.tsx` 103 + `tool-activity/rows.tsx` 598）；`project-workspace.tsx` 1110→1071 行（抽出 `project-workspace/useWorkspaceCloseGuards.ts` 82）；DOM/样式/文案/交互零变化；`tsc --noEmit` 0 error + vitest（ToolActivityList 30 + auto-trigger 3 + generated-video 3 + hook-order 2）全绿；不新增 in_progress/verified 观感条目。\n' +
+    '> **冗余清理——UI 零行为变化（2026-12-15；不占 UI 编号）**：`PETRI-REDUNDANCY-CLEANUP-2026-12-15` 仅删除零引用导出/类型、未使用 `React` 导入（130 处）与 9 个零引用 shim；不改渲染、交互或样式，无新界面。类型检查与 lint 台账通过；不新增 `in_progress`/`verified` 观感条目。\n' +
+    '\n' +
+    '> **UPG-P0-05 产品主路径收敛 · 观感挂账处置（2026-12-15）**：22 条挂账清零/转移——**verified 9**（UI-730/732/733/735/736/737/739/754/755，偏好预审闭环：实机截图 + 逐条判据见 `acceptance/upgrade-2026-12-14/UPG-P0-05-GOLDEN-PATH.json#uiProbes` 与 `UPG-P0-05-LEDGER-DISPOSITION.json`）、**superseded 3**（UI-743/744/745 被 UI-746 方向纠正取代）、**明确 deferred 10**（UI-697/699/726/734/738/740/741/742/746/747；无逐项偏好裁决零代签，转 owner 集中过目批；UI-738 根因登记=settings-redesign.css 的 input[type=search] 边框规则覆盖 .searchInput border:0）。逐条判据/证据/未过项见 `acceptance/upgrade-2026-12-14/UPG-P0-05-LEDGER-DISPOSITION.json`。\n' +
+    '\n' +
+    '> **前端契约红清零——MAIN-GREEN-FIRST-AID（2026-12-07；不占 UI 编号：无新增界面、无交互变化）**：前端全量 7 文件 16 红转 0。UI-752 / UI-753 的遗留见各自补记，另有四处——①`PluginStorePanel.tsx` 纯内容包展开行（item94，`39a405d6a`）内联样式带原始色值回退 `var(--petri-border, rgba(…))`，内联色值棘轮 8→9 破线：去掉回退（`--petri-border` 明暗两套均有定义，回退本就不生效，渲染零变化），棘轮基线不下调；②`V1UAccentSemantics.test.ts` 在 Windows 上拿 `path.relative` 的反斜杠路径去比清单里的正斜杠，47 条全不命中（假红，macOS 上为绿）：路径归一；③`ModelSelectorControls.test.tsx` 7 条断言 BLOCK-518 阶段一（`8368a41de`）已退役的思考合并下拉，自退役起即红：随退役面退场，补「默认可见 / 取消勾选写回 false」与「下拉不回潮」两钉；④`EndpointMainTable.test.ts` 断言角色绑定挂在本面板并把已发现模型传入两个绑定组件，UI-730（`8772cf0fc`）已把绑定迁出：改为断言现挂载点（知识空间）。**已知缺口（待 owner 裁决，未在本台账固化为预期）**：新挂载点 `EmbeddingRoleBindingPanel` 未传 `availableModels`，向量绑定候选只剩各渠道默认模型，连通性测试发现的模型不再可选——UI-730 自述「只做归属迁移、其余零变化」，此处与自述不符。**证据边界**：单测与静态门；未做实机腿。\n' +
+    '\n' +
+    '## UI-763: 运行时与自进化控制面（SELF-EVOLVE-RUNTIME S5；2026-12-17 **verified**；代码/单测/打包态演练渲染验证完成，观感待 owner 实机过目） → **2026-12-17 UI-OBSERVATION-BATCH 实机判据 pass（ui-763-about-runtime.webp）翻 verified**\n' +
+    '\n' +
+    '- **来源**：SELF-EVOLVE-RUNTIME-2026-12-17 S5「控制面 IPC + 设置页状态面」——让运行中的热切换/自进化可见可控。\n' +
+    '- **改动**：新增 `frontend/src/components/desktop/DesktopSettingsPanel/sections/RuntimeEvolutionPanel.tsx`（复用全局 `petri-settings-*` 类，零新 CSS module/内联样式/样式 token），挂载到设置「关于」区（`DesktopSettingsPanel.tsx`）；展示当前运行时槽版本/活动端口/切换中状态/最近切换与错误、候选槽选择 +「双端口切换」+「回滚」按钮（显式操作）、实时切换进度事件列表（订阅 `hotswap:event`）、最近自进化记录与证据目录（`hotswap:evolve-status`）；无桌面桥时诚实提示不可用；`electron.d.ts` 补 `window.petri.hotswap` 类型（含 evolveStatus/evolveRun）。\n' +
+    '- **验证**：`RuntimeEvolutionPanel.test.tsx` 3/3（不可用提示 / 状态渲染+切换+回滚+事件推送 / 无候选与无 previous 禁用）；打包态自进化演练（`scripts/runtime-self-evolve-packaged-drill.mjs`）CDP 实机导航 `/settings?section=about` 渲染面板且当前槽显示 `v0.0.8`（证据 `acceptance/self-evolve-runtime-2026-12-17/packaged-self-evolve-drill.json` step `ui_control_plane`）。\n' +
+    '- **边界**：面板实际观感/布局未做 owner 实机过目（仅 CDP 断言渲染与文案）；2026-12-17 UI-OBSERVATION-BATCH 实机判据 pass（ui-763-about-runtime.webp）翻 verified。G0 永久 maintained · G1 进行中（六序按令推进）。\n' +
+    '\n' +
+    '## UI-761: 更新说明与已验证旧包回滚入口（UPG-P2-04；2026-12-15 **verified**；代码/单测完成，观感待 owner 实机过目） → **2026-12-17 UI-699-761-DATA-STATE-BACKLOG 打包态实机判据 pass（ui-761-release-notes-rollback.webp：releaseNotes 前 3 要点 + 下载 v0.0.8 + 回滚到 v0.0.6 按钮在场）翻 verified**\n' +
+    '\n' +
+    '- **来源**：UPG-P2-04 交付体验收口「更新说明/更新日志、回滚体验」。\n' +
+    '- **改动**：`UpdatePill` 更新面板与「关于」页 `UpdateChecker` 展示发布清单 `releaseNotes` 的前 3 条要点（数据源 updater `info.releaseNotes`，无新页面/入口/内联样式；`UpdatePill.module.css` 仅 `.note` 增 `white-space: pre-line`）；`UpdateChecker` 在存在已验证旧版安装包时显示「回滚到 vX」按钮（调用 `updater:rollback`，打开已校验旧包；失败经既有错误提示行展示）；`useAutoUpdate` 暴露 `releaseNotes/rollbackVersion/rollingBack/rollback()` 并统一 updater 桥读取。\n' +
+    '- **验证**：前端 `UpdateChecker.test.tsx` 3/3、`useAutoUpdate.test.ts` 18/18、`UpdatePill.test.tsx` 5/5（合计 26/26）；theme-token-contract 21/21；后端 HK-01 7/7 + Golden 9/9。\n' +
+    '- **边界**：2026-12-17 UI-699-761-DATA-STATE-BACKLOG 打包态实机判据 pass（`ui-761-release-notes-rollback.webp`：真实 updater 链路 + `PETRI_UPDATE_FEED_URL` 本地 https feed 0.0.8 + 真实 `recordVerifiedDownload` 旧包历史 0.0.6；更新说明仅前 3 条要点（第 4 条不展示）+ `下载 v0.0.8` + `回滚到 v0.0.6` 按钮在场）翻 verified；打包态边界内证据，不外推发布/GA。G0 永久 maintained · G1 进行中（六序按令推进）。\n' +
+    '\n' +
+    '## UI-757: 空/载/错/恢复态组件统一（UPG-P0-05；2026-12-15 **verified**；代码+单测+Golden Path 实机路由不破，逐组件状态视觉待过目） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ui-757-empty.webp + ui-757-loading.webp + ui-757-error.webp（rawLeak=[]））翻 verified**\n' +
+    '\n' +
+    '- **来源**：UPG-P0-05 产品主路径收敛任务 4「统一空/载/错/恢复态组件；默认值写进默认」。\n' +
+    '- **改动**：`frontend/src/components/ui/controls/Status.tsx` 新增 `RecoveryNotice`（默认「重试」文案内置、`data-state="recovery"`），与既有 `EmptyState / LoadingBlock / ErrorNotice` 组成状态四件套单源；主路径接入 6 组件：`home.tsx`（项目列表加载失败→RecoveryNotice）、`GuardAckCard.tsx`（审批历史 载/错/空）、`LlmTranscriptViewer.tsx`（无会话/载/错/空/详情载）、`ScratchpadPanel.tsx`（载/错+重试）、`ResultsLibrary.tsx`（空态）、`ResultArtifactShell.tsx`（空结果）；原文本与 data-testid 保留。默认值审计 `acceptance/upgrade-2026-12-14/UPG-P0-05-DEFAULTS-AUDIT.json` 8 项 pass。\n' +
+    '- **验证**：`StatusStates.test.tsx` 4/4；定向前端 5 文件 37/37；Golden Path 29/29（应用路由/截图不破）；`quality:types` / `quality:lint`（0 error，warnings 分域未涨）/ `quality:knip:check` PASS。\n' +
+    '- **边界**：逐组件状态视觉未做逐屏实机过目（偏好预审闭环待 owner 集中过目）；2026-12-17 RULING-ABC-DECISION 实机判据 pass（ui-757-empty.webp + ui-757-loading.webp + ui-757-error.webp（rawLeak=[]））翻 verified。证据 `acceptance/upgrade-2026-12-14/UPG-P0-05-EVIDENCE.md`。G0 永久 maintained · G1 进行中（六序按令推进）。\n' +
+    '\n' +
+    '## UI-760: 产物来源链/证据包与信任边界只读块（UPG-P1-05；2026-12-15 **verified**；代码/单测完成，观感待 owner 实机过目） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ui-760-trust-network.webp + ui-760-provenance.webp）翻 verified**\n' +
+    '\n' +
+    '- **来源**：UPG-P1-05 信任产品化「每个产物带 provenance / 导出证据包 / 出网记录·凭据管理·沙箱权限说明做进界面」。\n' +
+    '- **改动**：新增 `ArtifactTrustSection` 嵌入既有「生成文件」面板（`GeneratedFilesSurface`）：每产物来源链摘要（输入/命令/模型/审批/diff/验证）+ 复现步骤 +「导出证据包」/「离线校验」按钮（数据源 `/api/ai/agent/provenance`、`/api/ai/agent/evidence-bundle`、`/api/ai/evidence-bundle/verify`）；`WebAccessPanel` 既有位置新增只读「出网记录、凭据与权限边界」块（出网/记忆审计计数与最近记录、凭据配置状态无密钥、三档权限计数、沙箱说明；数据源 `/api/ai/trust/overview`）。无新页面/路由/入口/内联样式/样式 token。\n' +
+    '- **验证**：`ArtifactTrustSection.test.tsx` 2/2、`WebAccessPanel.trust.test.tsx` 1/1；既有 WebAccessPanel/GeneratedFilesSurface/theme-token-contract 35/35；后端 Golden 11/11 + HK-01 6/6。\n' +
+    '- **边界**：新块的实际视觉/布局未做 owner 实机过目；2026-12-17 RULING-ABC-DECISION 实机判据 pass（ui-760-trust-network.webp + ui-760-provenance.webp）翻 verified。G0 永久 maintained · G1 进行中（六序按令推进）。\n' +
+    '\n' +
+    '## UI-759: 用量与成本面板任务级成本账本（UPG-P1-'... 1224028 more characters
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s4.test.mjs:108:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '# Petri Desktop UI 产品化审计台账\n> **UI-768 FEATURE-SLIMMING-S3 Result Studio 内核资产退役注记（2026-12-18；文档注记，零视觉/交互变化）**：新增 `frontend/src/components/result-studio/README.md` 退役注记（产品面已退役、目录保留为 artifact/产物内核资产、不改目录名不删文件）；仅文档注记，不新增 `##` 台账段、不改任何 `in_progress` / `verified` 状态（观感零代签）。证据 `acceptance/feature-slimming-s3-2026-12-18/`。\n> **UI-767-PACKAGED-ACCEPTANCE 打包态实机观感验收（2026-12-17；工作包 `UI-767-PACKAGED-ACCEPTANCE-2026-12-17`）**：E5 copilot-ui 共享包迁出后，在重建打包态 `dist/mac-arm64/Petri.app` 0.0.7 离屏实例（`PETRI_TEST_INSTANCE=1` + 隔离 dataDir/userData + 外部隔离后端 :3001，CDP 9225，初始页 `http://localhost:3002/?test=1` 打包静态服务）实机验收——真实项目/会话 + `copilot_messages`（user + assistant markdown：标题/列表/表格/代码块 + 文件引用 `src/demo-pipeline.js`）驱动 `SimpleChat` → `CopilotMarkdown`（`@petri/copilot-ui` 经 Vite 进打包 `Resources/frontend/dist`）；逐条判据 10/10 pass（标准原话=用户偏好 canonical 2026-11-20：文字少/布局和谐/默认收敛不占空间/列宽克制）：`.cp-md` 根 + 标题 `h4.cp-h-2`「实现要点」+ 列表 3 + 表格 2 行收敛 `.cp-table-scroll`（fits）+ 代码块 + 文件引用 `a.cp-file-ref[data-reference-kind=workspace]`×2 + 点击打开工作区文件预览（before=false→after=true）+ 无横向溢出（body/md/row 0）+ 打包态边界（petri-desktop UA + `window.petri` 32 keys）；ActionCard 无挂载面如实记录（SimpleChat 未传 `actions` prop，`.cp-action` count=0，不伪造）；截图 `ui-767-copilot-ui.webp` + `ui-767-copilot-file-ref-open.webp`；**UI-767 翻 verified**；flow `ui-767-copilot-ui` 1/1 断言 PASS；证据 `acceptance/ui-767-packaged-acceptance-2026-12-17/`。\n> **UI-699-761-DATA-STATE-BACKLOG 数据态补证（2026-12-17；工作包 `UI-699-761-DATA-STATE-BACKLOG-2026-12-17`）**：承接 RULING-ABC-DECISION 两条 unavailable——UI-699 会话行长列表实机判据 pass（19 行 cv computed auto 19/19 + rAF 滚动实测 + 截图 `ui-699-conv-long-list.webp`；结果库行组件自 UI-657 无页面挂载，如实记录）翻 verified；UI-761 打包态实机判据 pass（真实 updater 链路 + 本地 https feed 0.0.8 + 真实旧包历史 0.0.6，更新说明仅前 3 条 + 回滚按钮在场，`ui-761-release-notes-rollback.webp`）翻 verified。离屏 CDP 9223/9224 flow 2/2 断言，证据 `acceptance/ui-699-761-data-state-backlog-2026-12-17/`。\n> **RULING-ABC-DECISION 裁决落地（2026-12-17）**：用户原话「行」批准 A1+B1+C1；12 条挂账按批准标准补证，10 条翻 verified（UI-697/726/734/740/741/742/746/757/758/760），2 条仍 unavailable（UI-699 长列表数据态不可达、UI-761 updater releaseNotes/回滚数据态不可达），不代签。离屏 CDP 9223 flow 13/13 断言，证据 `acceptance/ruling-abc-decision-2026-12-17/`。A1 呈现面顺带修 3 处 `usage-mine` 消费者裸 `Failed to fetch` 文案（`friendlyNetworkError` 单源 + 3 tests）。\n\n\n> **UI-OBSERVATION-BATCH 集中预审（2026-12-17；工作包 `UI-OBSERVATION-BATCH-2026-12-17`）**：deferred 10 + 近期 in_progress 6 共 16 条，离屏 CDP 9223 实机 flow 17/17 断言、证据 `acceptance/ui-observation-batch-2026-12-17/`。**翻 verified 4**：UI-738（搜索框/返回按钮 border=0px，根因 CSS 特异性修复）、UI-759（任务账本在场且布局克制）、UI-747（SSH 面板/预选在场）、UI-763（运行时控制面在场）。**保留 12**：UI-697/699/726/734/740/741/742/746/757/758/760/761 因特定 UI 态/数据态/最大化态不可达，或纯诊断面无呈现，实机证据为 unavailable；状态不变，不代签。判据、逐条结果与一次性裁决候选见 `acceptance/ui-observation-batch-2026-12-17/RULING-MATERIAL.md` 与 `ui-observation-results-darwin.json`。\n> **UI-766 前端工作台/页面大文件继续拆分（2026-12-17；HOST-REFACTOR-F3；不占独立台账段：纯重构零视觉/交互变化）**：`home.tsx` 758→642、`SimpleChat.tsx` 915→666、`conversationRunStore.ts` 841→652、`ResultArtifactShell.tsx` 1341→527（子 hook 781→616）、`ReviewMode.tsx` 1429→595；DOM/样式/文案/交互零变化；`quality:types` 0 error、lint 台账 PASS、`test:changed` 1110 Node + 322/1053 前端用例全绿；不新增 in_progress/verified 观感条目。\n> **UI-765 前端工作台页面壳继续拆分（2026-12-17；HOST-REFACTOR-F2；不占独立台账段：纯重构零视觉/交互变化）**：`project-workspace.tsx` 1071→619 行（抽出 8 个 hook 模块 + `WorkspaceEarlyStates`/`WorkspaceBanners`/`WorkspaceCloseDialogs` 3 个展示组件）；DOM/样式/文案/交互零变化；`tsc --noEmit` 0 error、改动面 ESLint 0 error、vitest 新增 45 + 工作区目录 116 tests 全绿、`test:changed` 325 tests、生产 build PASS；不新增 in_progress/verified 观感条目。\n> **UI-764 前端工作台纯重构——ToolActivityList / project-workspace 拆分（2026-12-17；HOST-REFACTOR-BF F；不占独立台账段：纯重构零视觉/交互变化）**：`ToolActivityList.tsx` 1029→309 行（抽出 `tool-activity/shared.tsx` 103 + `tool-activity/rows.tsx` 598）；`project-workspace.tsx` 1110→1071 行（抽出 `project-workspace/useWorkspaceCloseGuards.ts` 82）；DOM/样式/文案/交互零变化；`tsc --noEmit` 0 error + vitest（ToolActivityList 30 + auto-trigger 3 + generated-video 3 + hook-order 2）全绿；不新增 in_progress/verified 观感条目。\n> **冗余清理——UI 零行为变化（2026-12-15；不占 UI 编号）**：`PETRI-REDUNDANCY-CLEANUP-2026-12-15` 仅删除零引用导出/类型、未使用 `React` 导入（130 处）与 9 个零引用 shim；不改渲染、交互或样式，无新界面。类型检查与 lint 台账通过；不新增 `in_progress`/`verified` 观感条目。\n\n> **UPG-P0-05 产品主路径收敛 · 观感挂账处置（2026-12-15）**：22 条挂账清零/转移——**verified 9**（UI-730/732/733/735/736/737/739/754/755，偏好预审闭环：实机截图 + 逐条判据见 `acceptance/upgrade-2026-12-14/UPG-P0-05-GOLDEN-PATH.json#uiProbes` 与 `UPG-P0-05-LEDGER-DISPOSITION.json`）、**superseded 3**（UI-743/744/745 被 UI-746 方向纠正取代）、**明确 deferred 10**（UI-697/699/726/734/738/740/741/742/746/747；无逐项偏好裁决零代签，转 owner 集中过目批；UI-738 根因登记=settings-redesign.css 的 input[type=search] 边框规则覆盖 .searchInput border:0）。逐条判据/证据/未过项见 `acceptance/upgrade-2026-12-14/UPG-P0-05-LEDGER-DISPOSITION.json`。\n\n> **前端契约红清零——MAIN-GREEN-FIRST-AID（2026-12-07；不占 UI 编号：无新增界面、无交互变化）**：前端全量 7 文件 16 红转 0。UI-752 / UI-753 的遗留见各自补记，另有四处——①`PluginStorePanel.tsx` 纯内容包展开行（item94，`39a405d6a`）内联样式带原始色值回退 `var(--petri-border, rgba(…))`，内联色值棘轮 8→9 破线：去掉回退（`--petri-border` 明暗两套均有定义，回退本就不生效，渲染零变化），棘轮基线不下调；②`V1UAccentSemantics.test.ts` 在 Windows 上拿 `path.relative` 的反斜杠路径去比清单里的正斜杠，47 条全不命中（假红，macOS 上为绿）：路径归一；③`ModelSelectorControls.test.tsx` 7 条断言 BLOCK-518 阶段一（`8368a41de`）已退役的思考合并下拉，自退役起即红：随退役面退场，补「默认可见 / 取消勾选写回 false」与「下拉不回潮」两钉；④`EndpointMainTable.test.ts` 断言角色绑定挂在本面板并把已发现模型传入两个绑定组件，UI-730（`8772cf0fc`）已把绑定迁出：改为断言现挂载点（知识空间）。**已知缺口（待 owner 裁决，未在本台账固化为预期）**：新挂载点 `EmbeddingRoleBindingPanel` 未传 `availableModels`，向量绑定候选只剩各渠道默认模型，连通性测试发现的模型不再可选——UI-730 自述「只做归属迁移、其余零变化」，此处与自述不符。**证据边界**：单测与静态门；未做实机腿。\n\n## UI-763: 运行时与自进化控制面（SELF-EVOLVE-RUNTIME S5；2026-12-17 **verified**；代码/单测/打包态演练渲染验证完成，观感待 owner 实机过目） → **2026-12-17 UI-OBSERVATION-BATCH 实机判据 pass（ui-763-about-runtime.webp）翻 verified**\n\n- **来源**：SELF-EVOLVE-RUNTIME-2026-12-17 S5「控制面 IPC + 设置页状态面」——让运行中的热切换/自进化可见可控。\n- **改动**：新增 `frontend/src/components/desktop/DesktopSettingsPanel/sections/RuntimeEvolutionPanel.tsx`（复用全局 `petri-settings-*` 类，零新 CSS module/内联样式/样式 token），挂载到设置「关于」区（`DesktopSettingsPanel.tsx`）；展示当前运行时槽版本/活动端口/切换中状态/最近切换与错误、候选槽选择 +「双端口切换」+「回滚」按钮（显式操作）、实时切换进度事件列表（订阅 `hotswap:event`）、最近自进化记录与证据目录（`hotswap:evolve-status`）；无桌面桥时诚实提示不可用；`electron.d.ts` 补 `window.petri.hotswap` 类型（含 evolveStatus/evolveRun）。\n- **验证**：`RuntimeEvolutionPanel.test.tsx` 3/3（不可用提示 / 状态渲染+切换+回滚+事件推送 / 无候选与无 previous 禁用）；打包态自进化演练（`scripts/runtime-self-evolve-packaged-drill.mjs`）CDP 实机导航 `/settings?section=about` 渲染面板且当前槽显示 `v0.0.8`（证据 `acceptance/self-evolve-runtime-2026-12-17/packaged-self-evolve-drill.json` step `ui_control_plane`）。\n- **边界**：面板实际观感/布局未做 owner 实机过目（仅 CDP 断言渲染与文案）；2026-12-17 UI-OBSERVATION-BATCH 实机判据 pass（ui-763-about-runtime.webp）翻 verified。G0 永久 maintained · G1 进行中（六序按令推进）。\n\n## UI-761: 更新说明与已验证旧包回滚入口（UPG-P2-04；2026-12-15 **verified**；代码/单测完成，观感待 owner 实机过目） → **2026-12-17 UI-699-761-DATA-STATE-BACKLOG 打包态实机判据 pass（ui-761-release-notes-rollback.webp：releaseNotes 前 3 要点 + 下载 v0.0.8 + 回滚到 v0.0.6 按钮在场）翻 verified**\n\n- **来源**：UPG-P2-04 交付体验收口「更新说明/更新日志、回滚体验」。\n- **改动**：`UpdatePill` 更新面板与「关于」页 `UpdateChecker` 展示发布清单 `releaseNotes` 的前 3 条要点（数据源 updater `info.releaseNotes`，无新页面/入口/内联样式；`UpdatePill.module.css` 仅 `.note` 增 `white-space: pre-line`）；`UpdateChecker` 在存在已验证旧版安装包时显示「回滚到 vX」按钮（调用 `updater:rollback`，打开已校验旧包；失败经既有错误提示行展示）；`useAutoUpdate` 暴露 `releaseNotes/rollbackVersion/rollingBack/rollback()` 并统一 updater 桥读取。\n- **验证**：前端 `UpdateChecker.test.tsx` 3/3、`useAutoUpdate.test.ts` 18/18、`UpdatePill.test.tsx` 5/5（合计 26/26）；theme-token-contract 21/21；后端 HK-01 7/7 + Golden 9/9。\n- **边界**：2026-12-17 UI-699-761-DATA-STATE-BACKLOG 打包态实机判据 pass（`ui-761-release-notes-rollback.webp`：真实 updater 链路 + `PETRI_UPDATE_FEED_URL` 本地 https feed 0.0.8 + 真实 `recordVerifiedDownload` 旧包历史 0.0.6；更新说明仅前 3 条要点（第 4 条不展示）+ `下载 v0.0.8` + `回滚到 v0.0.6` 按钮在场）翻 verified；打包态边界内证据，不外推发布/GA。G0 永久 maintained · G1 进行中（六序按令推进）。\n\n## UI-757: 空/载/错/恢复态组件统一（UPG-P0-05；2026-12-15 **verified**；代码+单测+Golden Path 实机路由不破，逐组件状态视觉待过目） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ui-757-empty.webp + ui-757-loading.webp + ui-757-error.webp（rawLeak=[]））翻 verified**\n\n- **来源**：UPG-P0-05 产品主路径收敛任务 4「统一空/载/错/恢复态组件；默认值写进默认」。\n- **改动**：`frontend/src/components/ui/controls/Status.tsx` 新增 `RecoveryNotice`（默认「重试」文案内置、`data-state="recovery"`），与既有 `EmptyState / LoadingBlock / ErrorNotice` 组成状态四件套单源；主路径接入 6 组件：`home.tsx`（项目列表加载失败→RecoveryNotice）、`GuardAckCard.tsx`（审批历史 载/错/空）、`LlmTranscriptViewer.tsx`（无会话/载/错/空/详情载）、`ScratchpadPanel.tsx`（载/错+重试）、`ResultsLibrary.tsx`（空态）、`ResultArtifactShell.tsx`（空结果）；原文本与 data-testid 保留。默认值审计 `acceptance/upgrade-2026-12-14/UPG-P0-05-DEFAULTS-AUDIT.json` 8 项 pass。\n- **验证**：`StatusStates.test.tsx` 4/4；定向前端 5 文件 37/37；Golden Path 29/29（应用路由/截图不破）；`quality:types` / `quality:lint`（0 error，warnings 分域未涨）/ `quality:knip:check` PASS。\n- **边界**：逐组件状态视觉未做逐屏实机过目（偏好预审闭环待 owner 集中过目）；2026-12-17 RULING-ABC-DECISION 实机判据 pass（ui-757-empty.webp + ui-757-loading.webp + ui-757-error.webp（rawLeak=[]））翻 verified。证据 `acceptance/upgrade-2026-12-14/UPG-P0-05-EVIDENCE.md`。G0 永久 maintained · G1 进行中（六序按令推进）。\n\n## UI-760: 产物来源链/证据包与信任边界只读块（UPG-P1-05；2026-12-15 **verified**；代码/单测完成，观感待 owner 实机过目） → **2026-12-17 RULING-ABC-DECISION（用户原话「行」批 A1+B1+C1）实机判据 pass（ui-760-trust-network.webp + ui-760-provenance.webp）翻 verified**\n\n- **来源**：UPG-P1-05 信任产品化「每个产物带 provenance / 导出证据包 / 出网记录·凭据管理·沙箱权限说明做进界面」。\n- **改动**：新增 `ArtifactTrustSection` 嵌入既有「生成文件」面板（`GeneratedFilesSurface`）：每产物来源链摘要（输入/命令/模型/审批/diff/验证）+ 复现步骤 +「导出证据包」/「离线校验」按钮（数据源 `/api/ai/agent/provenance`、`/api/ai/agent/evidence-bundle`、`/api/ai/evidence-bundle/verify`）；`WebAccessPanel` 既有位置新增只读「出网记录、凭据与权限边界」块（出网/记忆审计计数与最近记录、凭据配置状态无密钥、三档权限计数、沙箱说明；数据源 `/api/ai/trust/overview`）。无新页面/路由/入口/内联样式/样式 token。\n- **验证**：`ArtifactTrustSection.test.tsx` 2/2、`WebAccessPanel.trust.test.tsx` 1/1；既有 WebAccessPanel/GeneratedFilesSurface/theme-token-contract 35/35；后端 Golden 11/11 + HK-01 6/6。\n- **边界**：新块的实际视觉/布局未做 owner 实机过目；2026-12-17 RULING-ABC-DECISION 实机判据 pass（ui-760-trust-network.webp + ui-760-provenance.webp）翻 verified。G0 永久 maintained · G1 进行中（六序按令推进）。\n\n## UI-759: 用量与成本面板任务级成本账本（UPG-P1-'... 1224028 more characters,
+    expected: /^## UI-769:[^\n]*in_progress/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/feature-slimming-s4.test.mjs:112:1
+✖ 证据契约：REPORT + 红绿/基线/定向证据 + impact-map 规则 (0.344417ms)
+  Error: ENOENT: no such file or directory, open '/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/feature-slimming-s4-2026-12-18/REPORT.md'
+      at Object.readFileSync (node:fs:441:20)
+      at /Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:49
+      at callWithoutOpenInstrumentation (/Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:602:16)
+      at Object.wrappedReadFileSync [as readFileSync] (/Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:12)
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s4.test.mjs:113:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/feature-slimming-s4-2026-12-18/REPORT.md'
+  }

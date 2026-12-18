@@ -26,7 +26,7 @@ const schema = require(path.join(ROOT, 'host/packages/shared-config/config-schem
 
 const SETTINGS_TYPES = 'frontend/src/components/desktop/DesktopSettingsPanel/types.ts';
 
-test('设置分区清单冻结：13 个分区 id（搜索索引必须逐项覆盖）', () => {
+test('设置分区清单冻结：9 个分区 id（S4 合并后；搜索索引必须逐项覆盖）', () => {
   // BLOCK-424 信息架构拆分（2026-11-11 显式重打 10 → 13）：
   //  · 原「常规」把 外观 4 项 + 桌面行为 3 项 + 外部导入 挤在一个分区 → 拆出
   //    `appearance`（外观）与 `desktop`（通知与桌面），general 收窄为「配置迁移」；
@@ -47,11 +47,13 @@ test('设置分区清单冻结：13 个分区 id（搜索索引必须逐项覆�
   //  MAIN-GREEN-FIRST-AID 补登记（与 types.ts 实况逐项相等，非本包增量）。
   const src = read(SETTINGS_TYPES);
   const ids = [...src.matchAll(/\{ id: '([a-z-]+)', label:/g)].map((m) => m[1]);
+  // FEATURE-SLIMMING-S4 W2（2026-12-18 用户发令「行的 S1-S4逐个整完」改判）：13 → 9（core 7 + advanced 2）
+  // 合并：reasoning→models、keymap→desktop、experimental→maintenance、network→compute（旧深链归一）。
   assert.deepEqual(ids, [
     'models', 'speech', 'appearance', 'desktop', 'usage', 'maintenance', 'about',
-    'decisions', 'reasoning', 'network', 'compute', 'keymap', 'experimental',
+    'decisions', 'compute',
   ]);
-  assert.equal(ids.length, 13, `分区数应为 13（实得 ${ids.length}）：${ids.join(', ')}`);
+  assert.equal(ids.length, 9, `分区数应为 9（实得 ${ids.length}）：${ids.join(', ')}`);
 });
 
 test('配置注册表冻结：21 族 / 124 键（BLOCK-210 data-retention；BLOCK-223 user-prefs 2 键；BLOCK-225 autoModel；BLOCK-226 quietHours；BLOCK-227 roleRevealSeen；BLOCK-228 crashNotice；BLOCK-247 web-search 8 键；BLOCK-249 subagent-profile tools 2 键；BLOCK-258 mcp-servers headers；BLOCK-264 C-37 model-access 2 键；item90 阶段二物理删除 point.result-studio.enabled 回落 124）', () => {

@@ -13,7 +13,9 @@
  *  - env PETRI_TOOL_DEFS_FULL=1 强制全量下发（审计/调试面，绕过一切裁剪）；
  *  - accessMode 维度：函数签名预留（_accessMode），当前所有域恒可用——accessMode
  *    在现架构是 policy 拒绝制（全量下发+审批门拦截，BLOCK-31 裁决），下发裁剪属
- *    行为变更，策略待产品数据定后在此注册，不在本批启用。
+ *    行为变更，策略待产品数据定后在此注册，不在本批启用；
+ *  - FEATURE-SLIMMING-S4（2026-12-18）：注册表由硬编码 3 域改为 manifest/触发条件驱动
+ *    （DOMAIN_AVAILABILITY_MANIFEST：domain + trigger + probe）；行为与 fail-open 语义不变。
  */
 
 const path = require('path');
@@ -62,17 +64,22 @@ function _probeBuiltinPack() {
 }
 
 /**
- * 域可用性表：键=DOMAIN_TOOL_DEFS 域名；值=() => boolean。
- * 只登记「有真实未装态」的域——内核内置域（result-studio/svg 等）恒可用不在此表。
+ * manifest/触发条件驱动（S4）：只登记「有真实未装态」的域——内核内置域
+ * （result-studio/svg 等）恒可用不在此表。新增域只补 manifest 条目，不改探测逻辑。
  */
-const DOMAIN_AVAILABILITY = {
-  model3d: _probeBlender,
-  godot: _probeGodot,
-  generate: _probeBuiltinPack,
-};
+const DOMAIN_AVAILABILITY_MANIFEST = Object.freeze([
+  Object.freeze({ domain: 'model3d', trigger: 'runtime-binary:blender', probe: _probeBlender }),
+  Object.freeze({ domain: 'godot', trigger: 'runtime-binary:godot', probe: _probeGodot }),
+  Object.freeze({ domain: 'generate', trigger: 'builtin-pack:resources/built-in-packs', probe: _probeBuiltinPack }),
+]);
+
+// 域可用性表：键=DOMAIN_TOOL_DEFS 域名；值=() => boolean（由 manifest 派生，保持导出形状）。
+const DOMAIN_AVAILABILITY = Object.freeze(
+  Object.fromEntries(DOMAIN_AVAILABILITY_MANIFEST.map((entry) => [entry.domain, entry.probe])),
+);
 
 // 动态键访问走 Map 视图（detect-object-injection 静态豁免口径外；键均为受控常量）
-const _PROBE_MAP = new Map(Object.entries(DOMAIN_AVAILABILITY));
+const _PROBE_MAP = new Map(DOMAIN_AVAILABILITY_MANIFEST.map((entry) => [entry.domain, entry.probe]));
 
 /**
  * 查询域可用性（带 TTL 缓存）。available(domain, accessMode) → boolean。

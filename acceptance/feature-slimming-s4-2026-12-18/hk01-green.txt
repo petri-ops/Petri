@@ -1,0 +1,14 @@
+✔ 工作包登记：FEATURE-SLIMMING-S4-2026-12-18 与 plan 范围在场 (3.304291ms)
+✔ W1 工具按需加载扩展：manifest 触发驱动 + TOOL_FAMILIES 覆盖 19 域 (13.7415ms)
+✔ W2 设置分区合并：13→9（core 7 + advanced 2）+ 旧深链归一 + 渲染归位 (1.008625ms)
+✔ W3 入口收敛：左栏快捷组只留新建任务，4 个主面外入口走命令面板/深链 (0.824625ms)
+✔ UI 台账：UI-769/UI-770 in_progress（观感零代签） (6.956792ms)
+✔ 证据契约：REPORT + 红绿/基线/定向证据 + impact-map 规则 (2.241875ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 149.965209

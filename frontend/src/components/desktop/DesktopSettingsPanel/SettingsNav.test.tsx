@@ -25,17 +25,17 @@ describe('UI-704 + item 40 设置页 IA — 左栏 core 6 组 + 高级折叠', (
     expect(coreIds).toEqual(['models', 'speech', 'appearance', 'desktop', 'usage', 'maintenance', 'about']);
   });
 
-  it('快捷键与联网与代理不在 core（高级折叠组内，搜索可达）', () => {
+  it('S4 合并：快捷键/联网与代理/实验特性不再是独立分区（并入目标分区，搜索可达）', () => {
     renderNav('appearance');
     // UI-753：左栏直接可见的项数 = core 7 + 1 个高级折叠开关
     const navButtons = screen.getAllByRole('button').filter((b) => b.className.includes('petri-settings-nav__item'));
     expect(navButtons.length).toBe(7);
     expect(screen.queryByText('快捷键')).toBeNull();
     expect(screen.queryByText('联网与代理')).toBeNull();
-    // 搜索可达：visibleSectionIds 含全部分区时，展开高级即可见
+    // 搜索可达：visibleSectionIds 含全部分区时，展开高级即可见（剩余两个 advanced 分区）
     fireEvent.click(screen.getByRole('button', { name: /高级/ }));
-    expect(screen.getByText('快捷键')).toBeTruthy();
-    expect(screen.getByText('联网与代理')).toBeTruthy();
+    expect(screen.getByText('治理与决策')).toBeTruthy();
+    expect(screen.getByText('网络与计算')).toBeTruthy();
   });
 
   it('高级分组默认收起（UI-704：导航极少 + 搜索兜底），手动展开后可见；诊断不再占导航', () => {
@@ -44,7 +44,8 @@ describe('UI-704 + item 40 设置页 IA — 左栏 core 6 组 + 高级折叠', (
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     fireEvent.click(toggle);
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    expect(screen.getByText('实验特性')).toBeTruthy();
+    expect(screen.queryByText('实验特性')).toBeNull();
+    expect(screen.getByText('治理与决策')).toBeTruthy();
     expect(screen.queryByText('运行时与诊断')).toBeNull();
   });
 
@@ -55,10 +56,12 @@ describe('UI-704 + item 40 设置页 IA — 左栏 core 6 组 + 高级折叠', (
     expect(screen.queryByText('运行时与诊断')).toBeNull();
   });
 
-  it('深链归一：?section=general → maintenance（旧深链不失效）；其余 id 原样；非法值不产生未知分区', () => {
+  it('深链归一：旧 id 全部映射到合入后的分区（旧深链不失效）；非法值不产生未知分区', () => {
     expect(normalizeInitialSection('general')).toBe('maintenance');
-    expect(normalizeInitialSection('network')).toBe('network');
-    expect(normalizeInitialSection('keymap')).toBe('keymap');
+    expect(normalizeInitialSection('network')).toBe('compute');
+    expect(normalizeInitialSection('keymap')).toBe('desktop');
+    expect(normalizeInitialSection('reasoning')).toBe('models');
+    expect(normalizeInitialSection('experimental')).toBe('maintenance');
     expect(normalizeInitialSection('models')).toBe('models');
     expect(normalizeInitialSection('made-up-section')).toBeUndefined();
     expect(normalizeInitialSection(undefined)).toBeUndefined();

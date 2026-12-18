@@ -29,15 +29,15 @@ describe('settingsSearch', () => {
   });
 
   it('按分区名/描述/同义词命中，大小写不敏感', () => {
-    expect(filterSettingsSections('快捷键')).toEqual(['keymap']);
-    expect(filterSettingsSections('KEYMAP')).toEqual(['keymap']);
-    expect(filterSettingsSections('思考')).toEqual(['reasoning']);
+    expect(filterSettingsSections('快捷键')).toEqual(['desktop']);
+    expect(filterSettingsSections('KEYMAP')).toEqual(['desktop']);
+    expect(filterSettingsSections('思考')).toEqual(['models']);
     expect(filterSettingsSections('成本')).toEqual(['usage']);
     expect(filterSettingsSections('备份')).toEqual(['maintenance']);
   });
 
   it('多词按 AND：任一词不命中即整条不命中', () => {
-    expect(filterSettingsSections('快捷键 冲突')).toEqual(['keymap']);
+    expect(filterSettingsSections('快捷键 冲突')).toEqual(['desktop']);
     expect(filterSettingsSections('快捷键 成本')).toEqual([]);
   });
 
@@ -48,8 +48,8 @@ describe('settingsSearch', () => {
 
   it('无匹配返回空数组，匹配判定与过滤结果一致', () => {
     expect(filterSettingsSections('zzz-not-a-setting')).toEqual([]);
-    expect(isSettingsSectionMatch('keymap', '快捷键')).toBe(true);
-    expect(isSettingsSectionMatch('keymap', '成本')).toBe(false);
+    expect(isSettingsSectionMatch('desktop', '快捷键')).toBe(true);
+    expect(isSettingsSectionMatch('desktop', '成本')).toBe(false);
   });
 });
 

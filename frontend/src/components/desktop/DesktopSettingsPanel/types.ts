@@ -67,23 +67,24 @@ export const SETTINGS_SECTIONS: Array<{
   // UI-753（用户裁决「放到关于」）：版本检查与升级入口从维护区折叠条迁出，升为 core 独立分区
   { id: 'about', label: '关于', description: '版本、更新与升级', icon: 'info', tier: 'core' },
   { id: 'decisions', label: '治理与决策', description: 'Agent 规则、审批与审计', icon: 'zap', tier: 'advanced' },
-  { id: 'reasoning', label: '推理档位', description: '思考档位与协议映射', icon: 'brain', tier: 'advanced' },
-  { id: 'network', label: '联网与代理', description: '代理、证书与检索', icon: 'globe', tier: 'advanced' },
-  { id: 'compute', label: '远程与计算', description: '远程目标与 Harness 环境', icon: 'database', tier: 'advanced' },
-  { id: 'keymap', label: '快捷键', description: '命令键位与冲突', icon: 'key', tier: 'advanced' },
-  { id: 'experimental', label: '实验特性', description: '尚未定型的开关', icon: 'sparkles', tier: 'advanced' },
+  // FEATURE-SLIMMING-S4 W2 — 设置分区合并：network 并入 compute；reasoning→models、keymap→desktop、experimental→maintenance（旧深链归一）
+  { id: 'compute', label: '网络与计算', description: '代理、证书、远程目标与计算环境', icon: 'database', tier: 'advanced' },
 ];
 
 /**
  * UI-704 — 深链归一（?section= 旧值映射，不失效）：
  *  · `general`（原「配置迁移」独立分区）→ `maintenance`（两功能已并入同一分区）；
  *  · `diagnostics`（原「运行时与诊断」独立分区）→ `maintenance`（诊断面板并入维护页折叠块）；
+ *  · S4 合并：`experimental` → `maintenance`；`reasoning` → `models`；`keymap` → `desktop`；`network` → `compute`；
  *  · 其余合法 id 原样返回；非法/未知 id → undefined（调用方落默认分区）。
  * 参数收 string（URL 原始值），校验在本函数内完成——调用方无需先行断言。
  */
 export function normalizeInitialSection(section?: string): SettingsSection | undefined {
   if (!section) return undefined;
-  if (section === 'general' || section === 'diagnostics') return 'maintenance';
+  if (section === 'general' || section === 'diagnostics' || section === 'experimental') return 'maintenance';
+  if (section === 'reasoning') return 'models';
+  if (section === 'keymap') return 'desktop';
+  if (section === 'network') return 'compute';
   return SETTINGS_SECTIONS.some((item) => item.id === section) ? (section as SettingsSection) : undefined;
 }
 

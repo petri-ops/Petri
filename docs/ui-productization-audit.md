@@ -15,6 +15,22 @@
 
 > **前端契约红清零——MAIN-GREEN-FIRST-AID（2026-12-07；不占 UI 编号：无新增界面、无交互变化）**：前端全量 7 文件 16 红转 0。UI-752 / UI-753 的遗留见各自补记，另有四处——①`PluginStorePanel.tsx` 纯内容包展开行（item94，`39a405d6a`）内联样式带原始色值回退 `var(--petri-border, rgba(…))`，内联色值棘轮 8→9 破线：去掉回退（`--petri-border` 明暗两套均有定义，回退本就不生效，渲染零变化），棘轮基线不下调；②`V1UAccentSemantics.test.ts` 在 Windows 上拿 `path.relative` 的反斜杠路径去比清单里的正斜杠，47 条全不命中（假红，macOS 上为绿）：路径归一；③`ModelSelectorControls.test.tsx` 7 条断言 BLOCK-518 阶段一（`8368a41de`）已退役的思考合并下拉，自退役起即红：随退役面退场，补「默认可见 / 取消勾选写回 false」与「下拉不回潮」两钉；④`EndpointMainTable.test.ts` 断言角色绑定挂在本面板并把已发现模型传入两个绑定组件，UI-730（`8772cf0fc`）已把绑定迁出：改为断言现挂载点（知识空间）。**已知缺口（待 owner 裁决，未在本台账固化为预期）**：新挂载点 `EmbeddingRoleBindingPanel` 未传 `availableModels`，向量绑定候选只剩各渠道默认模型，连通性测试发现的模型不再可选——UI-730 自述「只做归属迁移、其余零变化」，此处与自述不符。**证据边界**：单测与静态门；未做实机腿。
 
+> **FEATURE-SLIMMING-S4 结构性瘦身（2026-12-18；UI-769/UI-770 in_progress，观感零代签）**：W2 设置分区合并（13→9：reasoning→models、keymap→desktop、experimental→maintenance、network→compute，旧深链归一）+ W3 入口收敛（左栏工作台快捷组只留「新建任务」，主面外 4 入口走命令面板/深链）；代码+单测绿，实机观感待 owner 过目。证据 `acceptance/feature-slimming-s4-2026-12-18/`。
+
+## UI-769: 设置分区合并（FEATURE-SLIMMING-S4 W2；2026-12-18 **in_progress**；代码+单测绿，实机观感待 owner 过目）
+
+- **来源**：FEATURE-SLIMMING-S4 用户发令「行的 S1-S4逐个整完」（改判旧裁决）——设置分区合并（原 13 分区 → core 7 + advanced 2）。
+- **改动**：`DesktopSettingsPanel/types.ts` SETTINGS_SECTIONS 移除 reasoning/network/keymap/experimental 独立项，compute 改「网络与计算」；`normalizeInitialSection` 旧深链归一（reasoning→models/keymap→desktop/experimental→maintenance/network→compute）；`DesktopSettingsPanel.tsx` 对应组件归位到合并后分区（ReasoningDefaultsPanel→models、KeymapPanel→desktop、ExperimentalFeaturesSection→maintenance、NetworkSection→compute）；`settingsSearch.ts` 索引同步并入关键词。
+- **验证**：`SettingsNav.test.tsx` / `settingsSearch.test.ts` / 受影响前端 41/41 绿；`quality:types` / `quality:lint` / `closeout` 见 S4 收口。
+- **状态**：in_progress（实机观感待 owner 过目，观感零代签）。
+
+## UI-770: 入口收敛（FEATURE-SLIMMING-S4 W3；2026-12-18 **in_progress**；代码+单测绿，实机观感待 owner 过目）
+
+- **来源**：FEATURE-SLIMMING-S4 W3 用户发令「行的 S1-S4逐个整完」——主面外 4 入口（/projects、/extensions、/knowledge、/overview）收敛：左栏「工作台」快捷组只保留「新建任务」，4 入口统一走命令面板（Cmd+K，新增 nav-overview）与既有路由深链；页面/能力/路由不删（BLOCK-156 扩展中心单入口与总览路由保留）。
+- **改动**：`LeftPanel.tsx` QuickActions 移除 overview/extensions/knowledge 三项；`useAppCommands.ts` 补 `nav-overview` 命令（/projects /knowledge /extensions 既有覆盖）；`LeftPanel.test.tsx` 同步 S4 收敛断言。
+- **验证**：`LeftPanel.test.tsx` 19/19、`useAppCommands.test.ts` 绿；`closeout` 见 S4 收口。
+- **状态**：in_progress（实机观感待 owner 过目，观感零代签）。
+
 ## UI-763: 运行时与自进化控制面（SELF-EVOLVE-RUNTIME S5；2026-12-17 **verified**；代码/单测/打包态演练渲染验证完成，观感待 owner 实机过目） → **2026-12-17 UI-OBSERVATION-BATCH 实机判据 pass（ui-763-about-runtime.webp）翻 verified**
 
 - **来源**：SELF-EVOLVE-RUNTIME-2026-12-17 S5「控制面 IPC + 设置页状态面」——让运行中的热切换/自进化可见可控。

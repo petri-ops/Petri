@@ -39,7 +39,7 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = Object.free
     id: 'models',
     label: '模型接口',
     description: '模型、API Key 与能力声明',
-    keywords: ['模型', '接口', 'api', 'key', 'endpoint', 'provider', 'vision', '视觉', '向量', 'embedding', '默认模型'],
+    keywords: ['模型', '接口', 'api', 'key', 'endpoint', 'provider', 'vision', '视觉', '向量', 'embedding', '默认模型', '推理', '档位', '思考', 'reasoning', 'effort', 'thinking', '预算', 'budget'],
   },  {
     id: 'speech',
     label: '语音',
@@ -54,7 +54,7 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = Object.free
     id: 'desktop',
     label: '通知与桌面',
     description: '提醒、托盘与免打扰',
-    keywords: ['通知', '托盘', '免打扰', '桌面', '关闭窗口', 'notification', 'tray', 'dock', 'dnd'],
+    keywords: ['通知', '托盘', '免打扰', '桌面', '关闭窗口', 'notification', 'tray', 'dock', 'dnd', '快捷键', '键位', '键盘', '冲突', 'keymap', 'shortcut', 'hotkey', '命令'],
   },  {
     id: 'usage',
     label: '用量与资源',
@@ -65,7 +65,7 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = Object.free
     id: 'maintenance',
     label: '数据与维护',
     description: '数据、备份与反馈',
-    keywords: ['隐私', '维护', '反馈', '更新', '备份', '导出', '导入', '迁移', '配置', '外部', 'codex', 'zcode', 'toml', 'json', 'config', 'feedback', 'update', '诊断', '日志', '运行时', '服务', '后端', '进程', 'backend', 'runtime', '数据'],
+    keywords: ['隐私', '维护', '反馈', '更新', '备份', '导出', '导入', '迁移', '配置', '外部', 'codex', 'zcode', 'toml', 'json', 'config', 'feedback', 'update', '诊断', '日志', '运行时', '服务', '后端', '进程', 'backend', 'runtime', '数据', '实验', '开关', '特性', 'flag', 'feature', '工作台', 'agent'],
   },   {
     id: 'about',
     label: '关于',
@@ -77,30 +77,12 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = Object.free
     description: 'Agent 规则、审批与审计',
     keywords: ['决策', '阈值', '接点', '审批', '编排', '治理', '规则', '审计', '记忆', 'judge', 'decision', 'threshold', '路由', '校准'],
   },  {
-    id: 'reasoning',
-    label: '推理档位',
-    description: '思考档位与协议映射',
-    keywords: ['推理', '档位', '思考', 'reasoning', 'effort', 'thinking', '预算', 'budget'],
-  },  {
-    id: 'network',
-    label: '联网与代理',
-    description: '代理、证书与检索',
-    keywords: ['联网', '网络', '代理', '证书', '检索', '抓取', '白名单', 'proxy', 'ca', 'web', 'search', 'http'],
-  },  {
+    // FEATURE-SLIMMING-S4 W2 — 设置分区合并：network 并入 compute（关键词随迁）；
+    // reasoning/keymap/experimental 分别并入 models/desktop/maintenance。
     id: 'compute',
-    label: '远程与计算',
-    description: '远程目标与 Harness 环境',
-    keywords: ['计算', '远程', 'ssh', '联邦', '回收站', 'runtime', 'python', 'r', '工具包', 'harness', '数据管理'],
-  },  {
-    id: 'keymap',
-    label: '快捷键',
-    description: '命令键位与冲突',
-    keywords: ['快捷键', '键位', '键盘', '冲突', 'keymap', 'shortcut', 'hotkey', '命令'],
-  },  {
-    id: 'experimental',
-    label: '实验特性',
-    description: '尚未定型的开关',
-    keywords: ['实验', '开关', '特性', 'flag', 'feature', '工作台', 'agent'],
+    label: '网络与计算',
+    description: '代理、证书、远程目标与计算环境',
+    keywords: ['计算', '远程', 'ssh', '联邦', '回收站', 'runtime', 'python', 'r', '工具包', 'harness', '数据管理', '联网', '网络', '代理', '证书', '检索', '抓取', '白名单', 'proxy', 'ca', 'web', 'search', 'http'],
   },]);
 
 function normalize(value: string): string {

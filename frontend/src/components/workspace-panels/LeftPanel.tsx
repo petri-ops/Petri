@@ -359,34 +359,9 @@ function QuickActions({ ctx }: { ctx: LeftPanelContext }): React.ReactElement {
       onClick: ctx.handleNavigateToHome,
       title: '新建任务：在当前项目新建会话（点即出）',
     },
-    {
-      // item 88 第三波 — 项目总览升一级导航独立入口（/overview；右栏 tab 保留短入口）
-      key: 'overview',
-      mode: null,
-      label: '项目总览',
-      icon: 'layers',
-      onClick: ctx.handleShowOverview,
-      title: '项目总览（工作台指挥面：目标树 / 协作图 / 执行轨迹）',
-    },
-    {
-      // BLOCK-156 — 插件+Skills 两入口收敛为「扩展」单入口：扩展中心四货架
-      // （领域插件/领域技能/通用技能/MCP 服务），设备级能力不绑项目。
-      key: 'extensions',
-      mode: null,
-      label: '扩展',
-      icon: 'puzzle',
-      onClick: ctx.handleShowExtensions,
-      title: '扩展中心（领域插件 / 领域技能 / 通用技能 / MCP 服务）',
-    },
-    {
-      key: 'knowledge',
-      mode: null,
-      label: '知识空间',
-      icon: 'brain',
-      onClick: ctx.handleNavigateToKnowledge,
-      title: '知识空间（全局）',
-    },
-    // UI-366 — 「后端」入口退役：诊断并入设置「运行时与诊断」分区
+    // FEATURE-SLIMMING-S4 W3 — 入口收敛：主面外 4 入口（/projects、/extensions、/knowledge、/overview）
+    // 统一走命令面板（Cmd+K，useAppCommands 全覆盖）与既有路由深链；左栏「工作台」快捷组只留「新建任务」。
+    // 页面/能力/路由不删（BLOCK-156 扩展中心单入口与总览路由保留）。
   ];
 
   return (

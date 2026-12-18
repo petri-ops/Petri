@@ -9986,6 +9986,27 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "feature-slimming-s4",
+      "note": "FEATURE-SLIMMING-S4-2026-12-18：结构性瘦身（W1 工具按需加载 manifest/19 域路由；W2 设置分区合并 13→9；W3 入口收敛；UI-769/770）。",
+      "patterns": [
+        "docs/feature-slimming-s4-plan-2026-12-18.md",
+        "acceptance/feature-slimming-s4-2026-12-18/**",
+        "host/server/packs/domain-availability.js",
+        "host/packages/kernel-adapters/routing/tool-router.js",
+        "frontend/src/components/desktop/DesktopSettingsPanel/**",
+        "frontend/src/lib/settingsSearch.ts",
+        "frontend/src/components/workspace-panels/LeftPanel.tsx",
+        "frontend/src/components/copilot/useAppCommands.ts",
+        "test/feature-slimming-s4.test.mjs"
+      ],
+      "tests": [
+        "test/feature-slimming-s4.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }
