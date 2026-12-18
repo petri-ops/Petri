@@ -1,0 +1,5 @@
+date=2026-12-18T02:20:00Z
+HEAD=3a04941c5c493115f050fc2156108b86e0650bb6
+before: triage debt=21 (verified 512 / blocked 15 / live-missing 6 / closed 16); open=UI-723,UI-719,UI-513,UI-521,UI-526,UI-534,UI-725,UI-331,UI-390,UI-389,UI-387,UI-386,UI-384,UI-383,UI-382,UI-456,UI-458,UI-459,UI-471,UI-532,UI-535
+change: 15 closed headings appended 终态标注 (12 verified / 3 cancelled); in_progress items untouched
+after: triage debt=6 (verified 524 / blocked 1 / live-missing 5 / closed 19); open=UI-723,UI-719,UI-513,UI-521,UI-534 (live-missing) + UI-725 (blocked)

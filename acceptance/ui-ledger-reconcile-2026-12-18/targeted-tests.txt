@@ -1,0 +1,340 @@
+
+> petri-desktop@0.0.7 test:changed
+> node scripts/test-affected.mjs --run
+
+[test:changed] changed=19 nodeTests=17 frontendTests=3 syntax=0
+  test test/block326-audit-debt-sweep.test.mjs
+  test test/block404-l0-criteria-gates.test.mjs
+  test test/next-stage-super-blueprint.test.mjs
+  test test/nso-w5-impact-coverage.test.mjs
+  test test/platform-branch-freeze.test.mjs
+  test test/post-h9-evidence-and-ledger.test.mjs
+  test test/post-h9-k1-mainline.test.mjs
+  test test/post-h9-k2-conversations-envelope.test.mjs
+  test test/post-h9-k2-data-plane.test.mjs
+  test test/post-h9-k3-experience.test.mjs
+  test test/post-h9-k4-architecture.test.mjs
+  test test/post-h9-k5-perf-evidence.test.mjs
+  test test/post-h9-k6-security.test.mjs
+  test test/test-affected.test.mjs
+  test test/ui-ledger-reconcile-2026-12-18.test.mjs
+  test test/ui-ledger-status-contract.test.mjs
+  test test/w5-05-migration-runner-hardening.test.mjs
+  frontend-test src/components/workspace-panels/RightPanel.sidechat.test.tsx
+  frontend-test src/components/workspace-panels/RightPanel.test.tsx
+  frontend-test src/pages/project-workspace/useWorkspaceTitleBar.test.tsx
+  gates docs-check, ui-audit
+✔ BLOCK-326 ① SIGTERM 后 petri-server 进程限时退出 (1686.195166ms)
+✔ BLOCK-326 ② dev-verify --list 可跑且四个补导出 flow 在册 (154.488833ms)
+✔ BLOCK-326 ③ state 含 living-plan 槽位 + registry 两处翻转落地 (265.258667ms)
+✔ BLOCK-326 ④ C6 夹具对齐现白名单（源码契约） (0.561458ms)
+✔ BLOCK-326 ⑤ decision-api no_key 早退也落 degraded 台账行 (124.439208ms)
+[lint:ledger] warnings production 域下降 1447 → 1304（--update 可下调基线）
+[lint:ledger] warnings test 域下降 396 → 217（--update 可下调基线）
+[lint:ledger] warnings scripts 域下降 528 → 327（--update 可下调基线）
+[lint:ledger] 实际违规 170 处 / 台账 99 文件 114 条（逐条相等 114）；warnings 1848（P1304/T217/S327）
+[lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+✔ L0 hot-paths：组合 sha 确定性 + host 描述稳定（两次调用同值） (4.758875ms)
+✔ L0 hot-paths 负测：基线缺绑定字段 / sha 失配 / host 漂移逐项报因（fail-closed 要求重采） (0.921459ms)
+✔ L0 🔵对账：真实树合规（BLOCK-404 行=registry active；BLOCK-385 行带历史广播标注） (33.476583ms)
+✔ L0 🔵对账负测：🔵 行声称未注册 BLOCK active 且无历史标注 → 报警；带「不占串行槽位」标注 → 放行 (3.025042ms)
+✔ L0-7 负测：未登记 >700 行文件（发现器）→ 必红并指向 --write 入册 (0.30175ms)
+✔ L0-7 负测：L0 入册文件行数上涨 → 棘轮红；CSS 字节上涨 → 字节棘轮红；L0 文件不再要求预算例外 (0.133584ms)
+✔ L0-7 实测：发现器当次读数 ≥30 且全部已入基线（真实树一致） (232.520208ms)
+✔ L0-43 计数器：注释里的 includes 不计；src/source 变量断言可复算；普通数组 includes 不计 (0.249958ms)
+✔ L0-43 负测：新增带断言测试文件 / 已冻结文件加断言 → 红；清零/0 命中新文件 → 放行（改进） (0.2035ms)
+✔ L0-43 实测：基线读数只减不增（2026-12-16 重冻口径 39 文件 / 133 处） (0.421458ms)
+✔ L0-6 负测：手改 count（实际>账本）→ 红；代码修复后账本滞后（实际<账本）→ 红指向 prune (0.122833ms)
+✔ L0-6 负测：warnings 任一域上涨 → 红；下降只提示；基线缺席 fail-closed (0.087292ms)
+✔ L0-6 实测：warnings 分域基线在场且三域数字 = 当次 eslint 读数 (0.177792ms)
+✔ L0-8 单源 JSON：字段齐备且与活源一致（文档引用一律以此为准） (3.404084ms)
+✔ L0-8 用户资产守卫：真实树 exit 0（保护路径零 tracked/staged 命中，台账只增） (142.113417ms)
+✔ C-54 超级总蓝图落档：索引文件存在且自称 projection/index (2.371375ms)
+✔ C-54 不是 second canonical：无 plan frontmatter / 不授权启动 (1.3125ms)
+✔ C-54 未进入 DOC-REGISTRY canonical 文档集合 (2.857458ms)
+✔ C-54 在 AUDIT-LOG（活跃台或归档）与 pending-work-backlog 有索引行 (5.263959ms)
+✔ W5a 每个测试文件都被 impact-map 引用或在存量基线（新增测试必须挂规则） (3.927875ms)
+✔ W5a 棘轮只减：基线里已被规则覆盖的条目必须移出 (0.409333ms)
+✔ W5a 基线不含已删除文件 (0.095417ms)
+[platform-freeze] 基线中 {missing.length} 个文件已无 process.platform（建议收缩基线）: host/packages/host-sdk/examples/web-host/server.js, host/packages/host-tools/lib/node-adapters.js, host/packages/std/atomic-file.js, host/server/helpers/credential-store.js, src/main/backend-proc-manager.js, test/agent-files-changed.test.mjs, test/agent-system-info.test.mjs, test/agent-task-cancellation.test.mjs, test/agent-task-subagent-recent.test.mjs, test/agent-workspace-exec-background.test.mjs, test/agent-workspace-exec-cwd-shell.test.mjs, test/agent-workspace-exec-streaming.test.mjs, test/agent-workspace-exec-yield.test.mjs, test/block330-db-require-order.test.mjs, test/block34-background-processes-route.test.mjs, test/block414-backend-port-reuse.test.mjs, test/block67-node-agent-fs.test.js, test/block67-ssh-mux.test.mjs, test/block88-project-grants.test.mjs, test/block88-task-attribution.test.mjs, test/chat-file-references.test.mjs, test/credential-store.test.mjs, test/federation.test.mjs, test/nso-w2-exec-token.test.mjs, test/nso-w6-task-runner-teardown.test.mjs, test/result-studio-lifecycle.test.mjs, test/scripts-platform-contract.test.mjs
+▶ process.platform 分支冻结门（BLOCK-104 P4）
+  ✔ 基线之外不得新增 process.platform 散落分支 (1148.619209ms)
+✔ process.platform 分支冻结门（BLOCK-104 P4） (1149.70625ms)
+✔ 证据四字段 + 五类声明齐备且 sourceCommit 为 40 位 sha (26.09275ms)
+✔ 负测：证据缺 sourceCommit 必红 (19.877167ms)
+✔ 负测：证据缺 platform 必红 (19.08425ms)
+✔ 负测：证据缺 command 必红 (19.1655ms)
+✔ 负测：证据缺 generatedAt 必红 (24.9805ms)
+✔ 负测：证据缺 evidenceClass 必红 (20.040417ms)
+✔ 负测：证据缺 verdict 必红 (20.585625ms)
+✔ 负测：证据缺 humanEyeEquivalent 必红 (25.984875ms)
+✔ 负测：证据缺 stack 必红 (22.985ms)
+✔ 负测：sourceCommit 非完整 sha 必红 (30.841959ms)
+✔ 负测：evidenceClass 不在封闭词表必红 (19.935666ms)
+✔ 负测：机械门/行为测试声明 humanEyeEquivalent=true（冒充人眼）必红 (56.891125ms)
+✔ 负测：决策材料写 PASS/verified/completed 冒充通过必红 (95.99475ms)
+✔ 32 条逐件在册，计数机械汇总，优先级 P0 10 / P1 13 / P2 9 (21.922209ms)
+✔ 负测：删掉任意一条即判「静默消失」 (0.735875ms)
+✔ 负测：重复 id 必红 (0.534542ms)
+✔ 负测：非法终态必红 (0.322625ms)
+✔ 负测：写 done 但无 evidenceRef 必红 (0.173583ms)
+✔ 负测：证据引用指向不存在文件必红 (1.417875ms)
+✔ 负测：U/E/V 边界项缺决策材料/测试路线/补腿条件必红 (0.287ms)
+✔ 负测：边界项 note 冒充 verified/completed/passed 必红 (0.239083ms)
+✔ 负测：terminalCounts 手写但与 gaps 不符必红 (0.105292ms)
+✔ 负测：requireAllClosed 对含 in_progress 的台账必红（用干净基线，与各阶段推进解耦） (0.48975ms)
+✔ emptyLedger/setTerminal 机械性：改动后计数自动重算 (0.082625ms)
+✔ 九组读数从权威源机械复算且无 null 子字段 (25.904ms)
+✔ 负测：读数缺组 / 缺 source / 缺 command / 全 null 必红 (18.95675ms)
+✔ K-07 治理对账：README 第三轮蓝图 status 与 registry 一致（防回弹） (14.7545ms)
+✔ 治理回写工具 selftest 12 项全绿 (1132.08875ms)
+✔ 联动门在干净树无 overlap；受保护资产精确豁免（关键成员在册；清单只含未跟踪资产） (0.797291ms)
+✔ 负测：植入临时 .mjs 进入 lint 扫描面必红 (0.514541ms)
+✔ 负测：清空豁免清单形成假绿 → fail-closed (0.143083ms)
+✔ 负测：临时产物判定不许把普通源码名误判，也不许漏判 (0.101875ms)
+✅ [2026-12-18T02:48:08.703Z] [executors] registered: r
+✅ [2026-12-18T02:48:08.705Z] [executors] registered: python
+✅ [2026-12-18T02:48:08.706Z] [storage] registered: local
+✅ [2026-12-18T02:48:08.707Z] [storage] capabilities declared: local
+✅ [2026-12-18T02:48:08.707Z] [storage] active: local
+✅ [2026-12-18T02:48:08.757Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T02:48:08.758Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T02:48:08.758Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T02:48:08.758Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T02:48:08.758Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T02:48:08.758Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T02:48:08.758Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T02:48:08.758Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T02:48:08.758Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T02:48:08.758Z] [llm-providers] registered: dashscope-vision (vision)
+✔ HK-01：K1 隔离 DB 由迁移建表，PETRI_DB_PATH 可恢复且临时库可清理 (113.372459ms)
+✔ K1 四条结论在真实源码下成立，默认语义零改动 (0.827708ms)
+✔ K-08：MCP 目录 24 个 .js 文件的 require 图零 LLM/计量命中 (0.093792ms)
+✔ K-08：ai_usage 是单表 token 计量，写零 token 行会污染（禁止接线） (0.462833ms)
+✔ K-10：goals 三定义在运行时 TOOL_DEFS 中（真实 require，非源码扫描） (0.142291ms)
+✔ K-10：viewer 12 档能力位已接线（10 个 true 位），非「全 false」 (0.073291ms)
+✔ K-09：tools_only 未强制、IDE accessMode 留 reopen（U 类现状） (0.053834ms)
+✔ 行为：ai-usage-helper 注入 spy 后 callTool(ide_file_exists) 不触发计量，工具结果正确 (324.437291ms)
+✔ 行为：ai-usage-helper 未注入时 no-op 不抛错（既有裁决语义保持） (3.472166ms)
+✔ 负测 K-08：MCP require 图混入 llm-providers → 判红 (0.851083ms)
+✔ 负测 K-08：ai_usage 被拆成第二张表 → 判红 (0.109ms)
+✔ 负测 K-08：删掉 registry.js:333 既有裁决注释 → 判红（禁止擅自撤销裁决） (0.061542ms)
+✔ 负测 K-08：stdio 壳被塞入 userId/conversationId 但未同步熔断链 → 判红 (0.099166ms)
+✔ 负测 K-10：goals 从 TOOL_DEFS 掉一个 → 判红（防回退） (0.059ms)
+✔ 负测 K-10：删掉 agent-orchestration 的 goals spread → 判红 (0.039875ms)
+✔ 负测 K-10：viewer 能力位被整体回退成全 false → 判红 (0.053667ms)
+✔ 负测 K-10：viewer 消费面导出被删 → 判红 (0.037417ms)
+✔ 负测 K-09：tools_only 被改成已强制但无裁决记录 → 判红 (0.04225ms)
+✔ 负测：事实整体缺席 → fail-closed 判红而非静默通过 (0.0395ms)
+[migration] pre-migration backup → k2.db.pre-migration-2026-12-18T02-48-08-537Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+✔ ≤100 条会话：hasMore=false、nextCursor=null、数组形状不变 (524.783292ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ >100 条会话：默认仍 100 条，hasMore=true 且 nextCursor 是本页最后一条的 updated_at (13.007458ms)
+✔ 负测：越权用户看不到他人会话（信封改动不改变隔离） (3.083125ms)
+✔ K-12：单一常量模块导出 1000000，且恰为具名语义 (2.013917ms)
+✔ K-12：10 个生产文件的事件 limit 调用点不再出现裸 1000000 字面量 (5.720709ms)
+✔ K-12：拆前拆后同套绿 —— 默认 limit=500 与 SQL LIMIT ? 绑定零改动 (1.203ms)
+✔ K-12/W8-14：常量仍被真实调用点 require（不是零消费声明位） (6.181583ms)
+✔ 负测 K-12：常量值被改成 999 → 契约判定必红 (0.658708ms)
+✔ K-01/K-11：会话列表信封 additive 增加 hasMore + nextCursor (0.348292ms)
+✔ K-01/K-11：conversations 数组形状与默认 100 上限不变（向后兼容） (0.623375ms)
+✔ 负测 K-01：把默认上限改成 200 或把数组改成对象 → 判红 (0.306542ms)
+✔ K-12：copilot_* 唯一 DDL 通道内新增幂等复合索引（ts+id 稳定游标） (0.511083ms)
+✔ 行为：复合索引 DDL 可执行且 EXPLAIN QUERY PLAN 命中索引 (9.767ms)
+✔ 负测：把 rowid 写进 CREATE INDEX 必抛 SQLITE_ERROR（防回退） (0.358334ms)
+✔ K-12 校准：task_events(task_id, seq) 索引已由 BLOCK-106 P2 建立，不重复建且不得越通道 (1.082125ms)
+✔ K-12：索引不新建第二 DDL 通道（db/schema.js 不建 copilot_* 表） (0.40875ms)
+✔ W5b 挂起项处置：fork 已事务化（L4-1 交付）；SSE 500ms 轮询与 LIMIT 101 单页仍挂起（不冒充已修） (0.610541ms)
+✔ 负测：证据整体缺席 → fail-closed 判红 (0.245917ms)
+✔ K3 四类不变量在真实源码下成立，E/L 边界如实标注 (2.387667ms)
+✔ 四事件四码在映射层齐全且消费链完整 (0.192792ms)
+✔ K-14 边界：Toast 历史存在但尚未接四事件（不冒充已交付） (0.075125ms)
+✔ 负测 反向契约：事件发出但 agentTaskStream 未导入映射 → 判红 (0.100041ms)
+✔ 负测 反向契约：映射层掉一个码 → 判红 (0.126583ms)
+✔ 负测 反向契约：onAgentStatus 未下发（UI 零消费）→ 判红 (0.091959ms)
+✔ 负测 反向契约：statusMessage → Banner 链断裂 → 判红 (0.070291ms)
+✔ K-16：内层 composes 同一规则，外层基础定义唯一，resize handle 单定义双挂载 (0.05775ms)
+✔ 负测 K-16：内层又挂外层同名 class → 判红 (0.080417ms)
+✔ 负测 K-16：出现第二份基础定义或第二份 handle 定义 → 判红 (0.125333ms)
+✔ K-17：内联债冻结读数与 CSS 面 354/30 基线分离，不重打 debt 上限 (0.064708ms)
+✔ K-17：门禁在干净树判绿且逐文件与基线一致 (0.056125ms)
+✔ 负测 新机械门：任一文件新增一个裸 hex → 判红 (0.089625ms)
+✔ 负测 新机械门：新增内联 zIndex → 判红 (0.052458ms)
+✔ 负测 新机械门：清空冻结清单形成假绿 → 判红 (0.03975ms)
+✔ countInlineLiterals 行为：注释里的色值不计，真实字面量计数可复算 (0.199875ms)
+✔ 负测 K-17：CSS 面基线被改写 → 判红 (0.057292ms)
+✔ K-15：debt 分桶自洽且与活源上限一致，人眼路线未签字 (0.038792ms)
+✔ 负测 E 类：伪造人眼签字 → 判红（Agent 不得代答） (0.044417ms)
+✔ 负测 K-15：把人眼桶洗小 → 判红 (0.13775ms)
+✔ 负测 K-15：抹掉台账机械分诊结论 → 判红 (0.144833ms)
+✔ 负测：事实整体缺席 → fail-closed 判红 (0.045625ms)
+✔ K4 五类不变量在真实源码下成立，W5b/U 边界如实标注 (3.015959ms)
+✔ K-20：release-contract 已结构化；3 族扫描契约仍在（不冒充已换行为断言） (0.119125ms)
+✔ K-20：门禁在干净树判绿且逐文件与冻结基线一致 (0.082291ms)
+✔ 负测 新机械门：任一文件新增 includes 断言 → 判红 (0.101542ms)
+✔ 负测 新机械门：新增行数锚 / 清空冻结清单 → 判红 (0.106833ms)
+✔ countSourceScanAsserts 行为：注释里的 includes 不计，真实断言可复算 (1.612458ms)
+✔ 负测 K-20：release-contract 校准证据被改写 → 判红 (0.139541ms)
+✔ K-19：解析面三处同源于 resolveDefaultPluginSources，装配面仍两处各自拼数组 (0.059666ms)
+✔ 负测 K-19：解析面被改回三处独立解析 → 判红 (0.401916ms)
+✔ 负测 K-19：把装配面冒充已单源 → 判红 (0.134917ms)
+✔ K-31：typescript 漂移真实存在且未被 dependency parity 门检出 (4.569291ms)
+✔ 负测 K-31：版本读数被改写 → 判红（防把漂移洗掉） (0.128417ms)
+✔ 负测 K-31：把漂移写成「门已检出」→ 判红（不得冒充已修） (0.052292ms)
+✔ K-22/K-18：债读数在场（读数型+活源一致；入册/收窄/拆分为改进方向不再判红——L0-1 解反向门禁） (0.546834ms)
+✔ 负测 K-22：存量环 / knip 保留键 / 动态 require 现状增长或被改写 → 判红（只增即红棘轮） (0.088167ms)
+✔ L0-1 解除负测：入册 / knip entry 收窄 / 环消亡三类「改进」不再判红（原反向门禁已废） (0.097541ms)
+✔ K-21：H10 8 份证据全部 tracked，120→90 已入仓，12 环归簇≠消亡 (0.124375ms)
+✔ 负测 K-21：把 H10 写成未入仓 / 未映射反弹上升 → 判红 (0.087708ms)
+✔ 负测：事实整体缺席 → fail-closed 判红 (0.065375ms)
+✔ K-32：本程序全部 JSON 元数据齐备，严格无例外 (53.221125ms)
+✔ K-32：元数据源与写入器同源（REQUIRED_META 与证据门一致） (0.665833ms)
+✔ 负测 新机械门：删任一必填字段 → 判红 (1.907083ms)
+✔ 负测 新机械门：sourceCommit 短 sha / 非人眼冒充人眼 / 决策材料写 PASS → 判红 (1.745ms)
+✔ 负测 新机械门：证据目录为空 / JSON 损坏 / 新增一份缺字段文件 → 判红 (47.683334ms)
+✔ K-32：历史证据不回填（门只扫本程序目录） (1.094625ms)
+✔ K-04：perf 证据仍 opt-in 且默认不写盘（不擅自改既有裁决） (0.098292ms)
+✔ K-04：roll-index --check 支持存在但未入 closeout（现状校准） (0.052625ms)
+✔ 负测 K-04：把 opt-in 改成默认写盘 → 判红 (0.233375ms)
+✔ 负测 K-32：把 roll-index 冒充已入链 → 判红 (0.132042ms)
+✔ K-03/23：DOM 阈值纯函数门，植入 2 万节点必红 (0.086916ms)
+✔ K-03/23：帧时读数 270 帧 P50 8.4 / P95 10.3 / 长帧 0，且非人眼证据 (1.380958ms)
+✔ 负测 帧时：P95 < P50 / 缺样本 / 缺 longFrameRatio → 判红 (0.096625ms)
+✔ 负测 K-23：把离屏读数冒充人眼 → 判红 (0.057792ms)
+✔ K-24：三矩阵非同源现状如实登记（capability 下游派生、shelf 独立源） (0.044458ms)
+✔ 负测 K-24：把 shelf 冒充已接入同源生成器 → 判红 (0.0495ms)
+✔ K-25：165 = 124 + 41 + 0，surface-matrix 与 triage 一致，零静默消失 (0.440959ms)
+✔ 负测 K-25：删一条通道 / 缩总数 → 判红 (0.086791ms)
+✔ K-26：EAR 分母只增不减（≥2013）、比值=重锚真值域、阈值 40 与公式零改动，manifest 真棘轮在场（L0-3） (0.247208ms)
+✔ 负测 K-26：缩分母凑 45% / 改阈值凑达标 / 移除真棘轮 → 判红 (0.789542ms)
+✔ K5 五类不变量在真实源码下成立 (0.086416ms)
+✔ 负测：事实整体缺席 → fail-closed 判红 (0.051208ms)
+✔ K6 三类结论在真实源码下成立，U 类边界保持未裁决 (1.770083ms)
+✔ K-27：4 个 BrowserWindow 创建点四项配置全部显式达标 (0.097625ms)
+✔ K-27：名单与实际创建点集合相等（无漏登记/无陈旧项） (0.087208ms)
+✔ 负测：删掉 PiP 的 sandbox 或 webSecurity → 安全断言必红 (5.222833ms)
+✔ 负测：名单漏登记新增 BrowserWindow 创建点 → 判红 (0.14775ms)
+✔ 负测：名单含陈旧路径 / 创建点少于 4 → 判红 (0.17975ms)
+✔ windowCreationBlocks 行为：大括号配对正确抓取完整构造块 (0.447916ms)
+✔ 负测 K-27：PiP 从名单移除或计数断言退回 3 → 判红 (0.131625ms)
+✔ K-29/W8-02：ADMISSION 默认 observe、FK 三 opener 统一 OFF，决策材料在册 (0.073084ms)
+✔ 负测 K-29：擅自把 ADMISSION 拨硬或 FK 全量切换 → 判红 (0.135916ms)
+✔ 负测 K-29：伪造用户裁决记录 → 判红（Agent 不代答） (0.063291ms)
+✔ K-28：豁免口读数在场（布尔读数不裁决）、静默 catch 412 冻结（L3-18 扩面留因在档）、dev 双后端归属在册 (2.905333ms)
+✔ L0-1 解除负测：从契约测试移除豁免口字样（L1 行为收敛前置）不再判红 (0.231542ms)
+✔ 负测 K-28：豁免口读数缺席（非布尔）/ 重打静默 catch 基线 / 扩面无留因 → 判红（L3-4 新语义：扩面+留因=绿） (0.160125ms)
+✔ 负测：事实整体缺席 → fail-closed 判红 (0.067875ms)
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+✔ impact map validates and classifies the current script inventory (271.100959ms)
+✔ result studio backend changes select one deduplicated domain bundle (17.761833ms)
+✔ frontend source changes produce related frontend inputs and required gates (2.971ms)
+✔ frontend Vitest inputs stay out of the Node impact bundle (4.727833ms)
+✔ SDC1 scripts have one maintained classification and select the focused gateway test (2.397334ms)
+✔ Result Studio Agent production wiring selects binding and prompt regressions (5.301875ms)
+✔ low-level Git and interceptor changes keep their domain-specific test scopes (6.135042ms)
+✔ documentation changes select docs governance without scientific tests (1.590958ms)
+✔ stored acceptance evidence selects its reader and never blocks on unmapped paths (21.845084ms)
+✔ every acceptance file on disk is classified — evidence dirs must be registered in the impact map (828.076709ms)
+✔ P5 producer and source-bound evidence select the complete scientific-editing contract bundle (3.34225ms)
+✔ P6 UI-110 producer and evidence select direct trace, transport, and redaction regressions (2.605917ms)
+✔ P6 runtime durability and resource paths select their direct regressions (1.371292ms)
+✔ P6 real restart and Electron prototypes select their own bounded regressions (0.45725ms)
+✔ future canonical P6 product producer and evidence fail closed into the complete component bundle (1.226333ms)
+✔ every representative P6 bound runtime ancestor selects the canonical source verifier (4.348583ms)
+✔ directly edited tests are included and unknown production paths fail closed (0.901708ms)
+✔ BLOCK-106 回归钉：启动性能规则声明的 vitest 文件不进 node --test 集合 (0.69975ms)
+✔ impact-map 声明的每一条 vitest 文件都只能走前端通道（防复发全量扫描） (170.511667ms)
+✔ duplicate impact rule ids fail closed instead of silently merging (0.353666ms)
+✔ the committed impact map has no duplicate rule ids (2.099875ms)
+✔ L0-4 fail-closed：未登记生产路径 → 升级全量 Node/前端检查（≥1 项测试执行）且 exit≠0（蓝图 L-75） (1.386667ms)
+✔ 状态词归位：15 条已闭合标题末尾追加终态标注（verified 12 / cancelled 3） (21.631042ms)
+✔ 分诊债 21→6：15 条已闭合不再计债，剩余 6 条与未代签一致 (8.717125ms)
+✔ 未代签：6 条 in_progress 残留项仍为 in_progress 且未被追加终态 (6.173917ms)
+✔ 快照与现算同构：acceptance/block-332 分诊 JSON ≤ 6 债 (0.767458ms)
+✔ 工作包登记 + 证据落盘 (3.637959ms)
+✔ BLOCK-332 — 每个 UI 段首都有合法状态词（台账缺陷即红） (1.623208ms)
+✔ BLOCK-332 — 同一 id 至多一段未闭合 (0.142792ms)
+✔ BLOCK-332 — 证据债只许下降（棘轮） (0.124167ms)
+✔ BLOCK-332 — 测量证据在册且与当前台账同构（不靠叙述） (0.726708ms)
+✔ POST-S7 H3 — 否定语境不计入状态（不标 verified 仍是 in_progress） (0.308917ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T02-48-09-609Z.bak
+[migration] applied 001_w5_a.sql → v1
+✔ W5-05 契约 1：缺中间行补跑（applied={2}、文件 1+2 在 → v1 被补跑） (21.46ms)
+✔ W5-05 契约 2：已应用文件被改写 → fail（checksum 不符，不继续） (9.862375ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T02-48-09-633Z.bak
+[migration] applied 001_only.sql → v1
+✔ W5-05 契约 3：库版本高于随包文件（降级）→ fail (9.170917ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T02-48-09-642Z.bak
+[migration] applied 001_w5_a.sql → v1
+✔ W5-05 契约 4：有 pending 时先落迁移前备份 (6.404083ms)
+✔ W5-05 契约 4b：无 pending 时不产生新备份（幂等 boot 零垃圾） (8.796333ms)
+ℹ tests 212
+ℹ suites 1
+ℹ pass 212
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4002.609292
+
+> petri-desktop-frontend@0.0.7 test:files
+> node scripts/test-files.mjs src/components/workspace-panels/RightPanel.sidechat.test.tsx src/components/workspace-panels/RightPanel.test.tsx src/pages/project-workspace/useWorkspaceTitleBar.test.tsx
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:12:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.1 [39m[90m/Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend[39m
+
+ [32m✓[39m src/pages/project-workspace/useWorkspaceTitleBar.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/components/workspace-panels/RightPanel.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/components/workspace-panels/RightPanel.sidechat.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 10:48:13
+[2m   Duration [22m 1.81s[2m (transform 53%, import 25%, environment 20%, tests 1%)[22m
+
+
+> petri-desktop@0.0.7 docs:check
+> node scripts/docs-governance.mjs --check
+
+[docs:check] PASS (275 registered documents)
+[audit-ledger] 79KB > 50KB 保留阈——npm run audit:compact 幂等自稳（closeout 首步已自动执行）。
+
+> petri-desktop@0.0.7 ui:audit:check
+> node scripts/check-ui-productization-audit.mjs
+
+[ui-audit] 同步检查通过；Git 历史已有 688 个带实现证据的 UI 问题编号

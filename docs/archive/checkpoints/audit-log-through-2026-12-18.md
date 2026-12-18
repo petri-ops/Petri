@@ -17,3 +17,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-18T02:08:31.687Z -->
 最后更新：2026-12-18（✅ **FEATURE-SLIMMING-S1-2026-12-18 收口（当前状态）**：用户发令「开始 S1 删除 interpret 410 退役桩」→ 仅移除 host/server/routes/ai-legacy.js 的 /api/ai/interpret 410 桩与注册点；helper interpret.js / block111-p0-calibrate.mjs / block111-marker-classification.test.mjs 三件历史证据保留；红线守住=REST 292 未触碰、冻结项未重开、观感零代签、BIO-D4 裁决不改写；HK-01 6/6（红4/2→绿6/6）+ test:changed 全绿（前端33/33）+ docs:check 270 + docs:reconcile 0 候选 + ui:audit:check PASS + closeout 35/35 全绿（报告级既有红 quality:perf/ear 如实登记）；零新依赖零外部动作；证据 acceptance/feature-slimming-s1-2026-12-18/；串行槽位空，下一步待 owner 发令。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-18T02:46:46.772Z -->
+最后更新：2026-12-18（✅ **FEATURE-SLIMMING-S1-2026-12-18 收口对账补正**：S1 收口对账发现并补 4 处漏项（零产品代码）——①隐藏红灯 test/block404-l0-criteria-gates.test.mjs L0-8（post-k7 单源未随 S1 规则/文档增量重生成，test:changed 未路由）→ 重生成单源（rules 487→488 / docs 269→270 / managed 241→242 / nodeTests 495→496）后 15/15 绿；②docs/project-workspace-handoff.md 与 docs/next-steps-roadmap.md 补回写 S1 收口/启动行；③审计 §3 S1 行「加命名注记」未纳入本包（owner 发令仅 410 桩与注册点）→ 记遗留候选留待 S3/另裁；④impact-map block404 规则补 patterns（docs/DOC-REGISTRY.json + test/impact-map.json）防再漏路由；复跑 test:changed/docs:check/closeout 全绿后 commit/push。G0 永久 maintained · G1 进行中（六序按令推进）。）

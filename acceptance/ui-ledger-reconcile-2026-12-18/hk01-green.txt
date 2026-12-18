@@ -1,0 +1,13 @@
+✔ 状态词归位：15 条已闭合标题末尾追加终态标注（verified 12 / cancelled 3） (17.398917ms)
+✔ 分诊债 21→6：15 条已闭合不再计债，剩余 6 条与未代签一致 (8.046375ms)
+✔ 未代签：6 条 in_progress 残留项仍为 in_progress 且未被追加终态 (6.604041ms)
+✔ 快照与现算同构：acceptance/block-332 分诊 JSON ≤ 6 债 (0.636958ms)
+✔ 工作包登记 + 证据落盘 (2.767042ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.848625

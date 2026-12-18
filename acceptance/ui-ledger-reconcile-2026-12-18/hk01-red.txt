@@ -1,0 +1,122 @@
+✖ 状态词归位：15 条已闭合标题末尾追加终态标注（verified 12 / cancelled 3） (2.164875ms)
+✖ 分诊债 21→6：15 条已闭合不再计债，剩余 6 条与未代签一致 (8.237875ms)
+✔ 未代签：6 条 in_progress 残留项仍为 in_progress 且未被追加终态 (5.8745ms)
+✖ 快照与现算同构：acceptance/block-332 分诊 JSON ≤ 6 债 (0.84625ms)
+✖ 工作包登记 + 证据落盘 (2.630542ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153.494125
+
+✖ failing tests:
+
+test at test/ui-ledger-reconcile-2026-12-18.test.mjs:29:1
+✖ 状态词归位：15 条已闭合标题末尾追加终态标注（verified 12 / cancelled 3） (2.164875ms)
+  AssertionError [ERR_ASSERTION]: UI-331 标题需以「终态 verified〕」收尾: 户参考图裁决）(**verified**：10-30 RW-02 实机 + 2026-11-16 当次 flow 复核，标题 in_progress 漂移校正)
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ui-ledger-reconcile-2026-12-18.test.mjs:32:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/ui-ledger-reconcile-2026-12-18.test.mjs:40:1
+✖ 分诊债 21→6：15 条已闭合不再计债，剩余 6 条与未代签一致 (8.237875ms)
+  AssertionError [ERR_ASSERTION]: 剩余未闭合项恰为 6 条 in_progress
+  + actual - expected
+  
+    [
+  +   'UI-331',
+  +   'UI-382',
+  +   'UI-383',
+  +   'UI-384',
+  +   'UI-386',
+  +   'UI-387',
+  +   'UI-389',
+  +   'UI-390',
+  +   'UI-456',
+  +   'UI-458',
+  +   'UI-459',
+  +   'UI-471',
+      'UI-513',
+      'UI-521',
+  +   'UI-526',
+  +   'UI-532',
+      'UI-534',
+  +   'UI-535',
+      'UI-719',
+      'UI-723',
+      'UI-725'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ui-ledger-reconcile-2026-12-18.test.mjs:43:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'UI-331', 'UI-382', 'UI-383',
+      'UI-384', 'UI-386', 'UI-387',
+      'UI-389', 'UI-390', 'UI-456',
+      'UI-458', 'UI-459', 'UI-471',
+      'UI-513', 'UI-521', 'UI-526',
+      'UI-532', 'UI-534', 'UI-535',
+      'UI-719', 'UI-723', 'UI-725'
+    ],
+    expected: [ 'UI-513', 'UI-521', 'UI-534', 'UI-719', 'UI-723', 'UI-725' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/ui-ledger-reconcile-2026-12-18.test.mjs:59:1
+✖ 快照与现算同构：acceptance/block-332 分诊 JSON ≤ 6 债 (0.84625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  21 !== 6
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ui-ledger-reconcile-2026-12-18.test.mjs:61:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 21,
+    expected: 6,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/ui-ledger-reconcile-2026-12-18.test.mjs:67:1
+✖ 工作包登记 + 证据落盘 (2.630542ms)
+  AssertionError [ERR_ASSERTION]: registry 条目存在
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ui-ledger-reconcile-2026-12-18.test.mjs:69:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
