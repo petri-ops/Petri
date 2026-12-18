@@ -7,7 +7,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { resolveDataDir } = require('../libcore/data-paths');
+const { resolveDataDir } = require('../../../libs/libcore/data-paths');
 
 const GENERATED_KINDS = new Set(['image', 'video', 'model3d', 'html']);
 const FLAT_NAME_RE = /^[^/\\:]+$/;

@@ -17,7 +17,7 @@ const { isPlainObject } = require('../../../packages/std/is-plain-object');
 const fs = require('fs');
 const path = require('path');
 const packRegistry = require('../../../server/domain/pack-registry');
-const { resolveDataDir } = require('../../../server/libcore/data-paths');
+const { resolveDataDir } = require('../../../../libs/libcore/data-paths');
 
 const MAX_FILE_BYTES = 64 * 1024;
 const MAX_ENTRIES = 200;

@@ -197,7 +197,7 @@ function createToolsPlatformRoutes({
         const pathMod = require('node:path');
         const osMod = require('node:os');
         // config-helper 导出 Proxy（字段访问直通 getConfig()，无 {config} 具名导出）
-        const config = require('../../server/libcore/config-helper');
+        const config = require('../../../libs/libcore/config-helper');
         const jobsDir = jobsDirOverride || pathMod.join(
           config.localResultsDir || pathMod.join(osMod.homedir(), 'Documents', 'Petri-Local', 'results'),
           'tool-jobs',
@@ -246,7 +246,7 @@ function createToolsPlatformRoutes({
         const pathMod = require('node:path');
         const osMod = require('node:os');
         // config-helper 导出 Proxy（字段访问直通 getConfig()，无 {config} 具名导出）
-        const config = require('../../server/libcore/config-helper');
+        const config = require('../../../libs/libcore/config-helper');
         const jobsDir = jobsDirOverride || pathMod.join(
           config.localResultsDir || pathMod.join(osMod.homedir(), 'Documents', 'Petri-Local', 'results'),
           'tool-jobs',

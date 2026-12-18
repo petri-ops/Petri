@@ -113,7 +113,7 @@ const AGENT_ROLES = [
 // 内置优先、baseRole/内置 key 不可覆盖、未知仍 fail-closed；消费端函数签名零变化。
 const fs = require('node:fs');
 const path = require('node:path');
-const { resolveDataDir } = require('../../server/libcore/data-paths');
+const { resolveDataDir } = require('../../../libs/libcore/data-paths');
 const { normalizeCustomRoles, mergeAgentRoles } = require('../../server/domain/custom-agent-roles');
 
 function loadCustomRoles(filePath) {

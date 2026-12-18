@@ -1,0 +1,293 @@
+✔ A2-WAVE1 低风险目标文件 console 定向清零（仅留已登记残留） (3.667917ms)
+✔ A2-WAVE1 每个目标文件引入可解析的结构化 logger 单源并实际使用 (1.722625ms)
+✔ A2-WAVE1 绝对不动面计数原样保留（桥接链 / 第二波同文件 / 注释默认值） (2.056834ms)
+✔ A2-WAVE1 console ratchet 只减不增（无新增文件/新增调用） (702.893125ms)
+✔ HK-01-1：探针运行时晚就绪 → 幂等重试后成功（复现两次打包误判） (67.462333ms)
+✔ HK-01-2：候选产物晚就绪 → 等复制完成再探，不再即时判未找到 (186.489666ms)
+✔ HK-01-3：首个探针二进制不可用 → 回退到下一探针二进制 (23.049708ms)
+✔ HK-01-4：fail-closed 保留——探针全程不可用且无豁免 → 构建红 (326.718917ms)
+✔ HK-01-5：真 ABI 不匹配（产物稳定）→ 仍 fail-closed 红，不长等 (42.186708ms)
+[afterPack] ABI 实测不可用且 PETRI_PACK_PROBE_FALLBACK=1（显式豁免）：采用候选 /var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/item66-probe-yVEE90/node_modules/better-sqlite3/bin/darwin-arm64-149/better-sqlite3.node
+✔ HK-01-6：豁免口保留——PETRI_PACK_PROBE_FALLBACK=1 时探针不可用采用首候选 (333.187667ms)
+✔ HK-01-7：异构探针 false+null 混合不作 mismatch——等可用探针就绪后采纳 (48.815834ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T08-30-40-474Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✅ [2026-12-18T08:30:40.811Z] [mcp-registry] Job tj_mxsqaihs_tfys cancellation confirmed by finalize (kill/durable race window)
+⚠️ [2026-12-18T08:30:40.840Z] [tools] No projectId provided, using legacy global directory
+✅ [2026-12-18T08:30:40.852Z] [tools] Job job_0c81265d327b4341 submitted (tool=block141sleeper rid=block141-http user=block141-user test=true)
+✔ BLOCK-128-① 竞窗契约：取消击杀在途时 finalize 必须落 cancelled（分类先于 artifact/失败分支；HK-01 红转绿） (172.32375ms)
+✅ [2026-12-18T08:30:41.007Z] [tools] Job job_0c81265d327b4341 cancellation confirmed by process exit
+✔ BLOCK-128-① 对照组：HTTP finalizeJobRun 链 in-process 取消收敛 cancelled + ③ ownership pid 落库 (200.24625ms)
+✔ BLOCK-128-① 源码契约：createJobRunFinalizer 取消分类先于 artifact 真值校验（回归守护） (0.978ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T08-30-40-474Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+⚠️ [2026-12-18T08:30:40.883Z] [tools] No projectId provided, using legacy global directory
+✅ [2026-12-18T08:30:40.897Z] [tools] Job job_3a214c66084840cd submitted (tool=c23full rid=c23-1h5eyux19y7 user=c23-user test=false)
+✅ [2026-12-18T08:30:41.059Z] [tools] Job job_3a214c66084840cd completed
+⚠️ [2026-12-18T08:30:41.061Z] [tools] No projectId provided, using legacy global directory
+✅ [2026-12-18T08:30:41.090Z] [tools] Job job_e40cc73038c04045 submitted (tool=c23lite rid=c23-xztqiq4xh user=c23-user test=false)
+✔ C23-① finalizeJobRun 正常完成：status=completed + Artifact Truth + provenance 落库（直接绿：该路径本可测） (177.633959ms)
+⚠️ [2026-12-18T08:30:41.238Z] [tools] No projectId provided, using legacy global directory
+✅ [2026-12-18T08:30:41.256Z] [tools] Job job_b6d7065510af4740 submitted (tool=c23lite rid=c23-6dzcje9fjza user=c23-user test=false)
+✔ C23-② finalizeJobRun 失败路径：markJobFailed 分支收敛 failed + failure 真值（重试默认关，不重排；直接绿） (177.356667ms)
+✅ [2026-12-18T08:30:43.907Z] [tools] Job job_b6d7065510af4740 cancellation confirmed by process exit
+✅ [2026-12-18T08:30:43.938Z] [tools] Queue pump starting job c23q_a1 (user=c23-pump-a)
+✔ C23-③ finalizeJobRun 取消 durable 慢路径：行已 cancelled、flag 未置位 → 收敛 cancelled 不翻 completed（直接绿） (2682.517208ms)
+✅ [2026-12-18T08:30:45.256Z] [tools] Job c23q_a1 completed
+✅ [2026-12-18T08:30:45.256Z] [tools] Queue pump starting job c23q_a2 (user=c23-pump-a)
+✅ [2026-12-18T08:30:45.377Z] [tools] Job c23q_a2 completed
+✅ [2026-12-18T08:30:45.397Z] [tools] Queue pump starting job c23q_b1 (user=c23-pump-b)
+✅ [2026-12-18T08:30:46.721Z] [tools] Job c23q_b1 completed
+✅ [2026-12-18T08:30:46.721Z] [tools] Queue pump starting job c23q_b2 (user=c23-pump-b)
+✅ [2026-12-18T08:30:46.840Z] [tools] Job c23q_b2 completed
+✔ C23-④ 队列泵：pending 按创建序拉起、槽位释放后排空、maxConcurrent 上限（HK-01 红转绿） (2922.855667ms)
+✔ C23-⑤ 泵空转：无 pending 时只发一条候选 SELECT、零迭代、零拉起（直接绿） (234.482541ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T08-30-40-481Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+✔ #7 agent 路径：小数/负数 counts + 重复基因名 → 中文 fail-closed（规则名+文件名入文案，不派生进程） (114.745542ms)
+✔ #7 agent 路径：样本级规则（coldata 样本与矩阵不对齐）→ 中文 fail-closed (30.793ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ #7 对照：合法整数 counts + 对齐 coldata → completed（主链零影响） (165.965583ms)
+⚠️ [2026-12-18T08:30:41.167Z] [tools] No projectId provided, using legacy global directory
+✔ #7 对照：非域语义文件输入（deg_table，含小数）不做域校验照常执行（不虚构 findings） (179.558459ms)
+✔ #7 HTTP 对照：坏 counts multipart 直跑仍 400 domain_validation_failed（既有行为不变） (55.14ms)
+✔ 白名单事件记账落库 (109.425583ms)
+✔ 非白名单事件静默跳过（不入库） (3.362083ms)
+✔ best-effort：DB 不可用 recordFunnelEvent 不抛错 (0.175417ms)
+✔ computeTTFS：app_started→first_job_succeeded 时间差 (2.36075ms)
+✔ computeTTFS：无 first_job_succeeded → null（不编造） (2.561834ms)
+✔ computeTTFS：无 app_started → 全 null (1.572959ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ C-33 — 插件缺失不得报 available；缺插件也不算 installable (2.351ms)
+✔ C-33 — 不传 hasPlugin 保持既有语义（默认视为可用，不制造假红） (0.111333ms)
+✔ C-33 — preflightAll 透传 hasPlugin，逐技能给出缺失插件 (0.154875ms)
+✔ item 94 — 纯内容领域包注册表：技能不依赖内置重插件，deseq2-differential-analysis 声明 Rscript 依赖 (2.743ms)
+[L5-5] 例外行数台账：下降 0 项 / 反涨 0 项 / 无 grant 读数 0 项（拆分进度登记，见 BLOCK-409 plan §7）
+✔ L5-3 注释更正：branch-db 路径解析注释改为「曾两套入口/现已委托单源」时态（不再误导后续审计） (2.599666ms)
+✔ L5-4 销号：L-49「warn 计数入棘轮」= L0-6 quality:lint:ledger 交付（独立于 B-31 抑制域棘轮） (0.8935ms)
+✔ L5-1 负测：core-utils 之外不得定义 resolveCore/resolveCoreRoot（植入第五份 mirror 必红） (10.181333ms)
+✔ L5-1 附带修复：terminal snapshot command 不再丢子路径（mirror 丢参 bug） (0.255125ms)
+✔ L5-2 跨表锚：CONTRACTS ⊆ TOOL_METADATA（源码键扫描——registry 有 DB 侧效应不可整模块导入） (3.542125ms)
+✔ L5-2 文档定性统一：backlog 2c 行加第五轮复核注记（职责分离+跨表锚；四轮蓝图「合一」按 registry 现状为准） (1.5445ms)
+✔ L5-6 engines：三份 package.json node>=24 对齐（机械锚） (7.419166ms)
+✔ L5-6/L-85：@docusaurus/tsconfig 零声明零消费（退役核验） (10.006333ms)
+✔ L5-5 例外台账：超预算例外已全部清偿（0 项；HOST-REFACTOR-F3 后） (1.348917ms)
+✔ OB-003 metrics 缺位模块已建：纯内存计数/延迟/重启/breaker 状态 (2.199625ms)
+✔ OB-003 /api/_internal/metrics 路由已注册（后端可读快照） (8.419916ms)
+✔ OB-005 health 统一 shape：四端点同构 + readiness/liveness 区分 (17.558625ms)
+✔ OB-002 IPC trace 贯穿：rid 生成器 + 全局 handle 包装 + spawn env 注入 (12.405708ms)
+✔ OB-002 全局 handle 包装：rid 尾参被摘走、handler 参数零漂移、时间轴与计数 (3.402833ms)
+✔ OB-008 goal-verifier 纯函数契约（no-tool 产物证据判定） (8.959167ms)
+✔ OB-008 接线：loop 终止判定调用 goalVerifier，默认未传零行为变化，decisionVerifier null 不变 (11.36525ms)
+✔ OB-009 ready 显式事件模块：广播/等待，轮询 fallback 保留 (2.266958ms)
+✔ OB-009 main.js waitForBackendHealthy 接 ready 事件快路径（轮询保留） (0.441834ms)
+✔ 收尾1：旧 shim 退场台账与保留 host binder 在场（HOST-REFACTOR-BF 更新） (9.245333ms)
+✔ 收尾2：core 三层结构与 packages 9 个子包 README 齐全 (23.555084ms)
+✔ 收尾3：canonical JSON/helper/常量/导出清理落地且边界不破 (48.311333ms)
+✔ 收尾4：边界门禁与测试入口统一，S6-S9 重复边界用例已合并 (451.786333ms)
+✔ 收尾5：归档索引落档且阶段证据保留原位；本机 pyc 已清理 (0.70925ms)
+✔ copilot-ui-repo.pin.json 与 host/packages/copilot-ui 包级符号链接一致 (1.2485ms)
+✔ gate:copilot-ui 脚本通过 (181.041042ms)
+✔ shared-copilot 已退场：旧目录不存在，三个前端消费点指向 host/packages/copilot-ui/src (0.758375ms)
+✔ prebuild/closeout 已接入 gate:copilot-ui；exports 7 子路径在 kit 真源可解析 (0.823916ms)
+✔ A-007.1 openDb(branch) returns the same instance on repeated calls (6.010458ms)
+✔ A-007.2 openDb(result) returns the same instance on repeated calls (1.696791ms)
+✔ A-007.3 closeDb + reopen yields a brand new connection (1.840666ms)
+✔ A-007.4 closeAll closes every cached connection (1.76925ms)
+✔ A-007.5 busy_timeout reflects getBusyTimeout() override (0.885458ms)
+✔ A-007.6 WAL journal mode is applied at open time (1.187125ms)
+✔ A-007.7 openDb throws on unknown role (1.92325ms)
+✔ A-007.8/W8-02 foreign_keys 由策略统一为 OFF (0.883875ms)
+✔ config-helper exposes getDbConfig() with the expected shape (0.068125ms)
+✔ libs/ 只含 Petri 自有共享库：libcore + shared-pack-assets + shared-telemetry (1.540834ms)
+✔ libcore 22 JS + barrel 在 libs/libcore；host/server 只留 domain/governance/compat 后端子域 (1.416291ms)
+✔ shared-pack-assets / shared-telemetry 文件与 README 在场 (0.232625ms)
+✔ 2 个零引用治理 JS 仍删除，对应 JSON 治理数据保留 (0.127458ms)
+✔ 全部共享库与后端子域模块加载零断链 (133.36575ms)
+✔ src/host 无 shared-backend 旧 require 残留，libs/packages 依赖已清零 (588.72275ms)
+✔ barrel 导出面冻结为 configure + initSharedBackend (0.181ms)
+✔ migration CLI uses the Core native dependency boundary and records schema version (162.231125ms)
+✔ pack-kit-repo.pin.json 与 host/packages/pack-sdk 包级符号链接一致 (1.744916ms)
+✔ gate:pack-kit 脚本通过 (155.995208ms)
+✔ Petri 侧 shim 加载 kit 模块（零副本），kernelVersion 注入 Petri 根版本 (5.792875ms)
+✔ pack-registry adapter：PETRI_PACK_DIRS 发现面留在宿主 adapter (14.316875ms)
+[platform-freeze] 基线中 {missing.length} 个文件已无 process.platform（建议收缩基线）: host/packages/host-sdk/examples/web-host/server.js, host/packages/host-tools/lib/node-adapters.js, host/packages/std/atomic-file.js, host/server/helpers/credential-store.js, src/main/backend-proc-manager.js, test/agent-files-changed.test.mjs, test/agent-system-info.test.mjs, test/agent-task-cancellation.test.mjs, test/agent-task-subagent-recent.test.mjs, test/agent-workspace-exec-background.test.mjs, test/agent-workspace-exec-cwd-shell.test.mjs, test/agent-workspace-exec-streaming.test.mjs, test/agent-workspace-exec-yield.test.mjs, test/block330-db-require-order.test.mjs, test/block34-background-processes-route.test.mjs, test/block414-backend-port-reuse.test.mjs, test/block67-node-agent-fs.test.js, test/block67-ssh-mux.test.mjs, test/block88-project-grants.test.mjs, test/block88-task-attribution.test.mjs, test/chat-file-references.test.mjs, test/credential-store.test.mjs, test/federation.test.mjs, test/nso-w2-exec-token.test.mjs, test/nso-w6-task-runner-teardown.test.mjs, test/result-lifecycle.test.mjs, test/scripts-platform-contract.test.mjs
+▶ process.platform 分支冻结门（BLOCK-104 P4）
+  ✔ 基线之外不得新增 process.platform 散落分支 (2011.237166ms)
+✔ process.platform 分支冻结门（BLOCK-104 P4） (2011.8115ms)
+✔ Plugin SDK discovers built-in, installed, and development sources with explicit precedence (47.349042ms)
+✔ builtin-canonical blocks installed shadowing but allows explicit development override (153.709708ms)
+✔ Plugin SDK returns structured diagnostics for incomplete plugins (25.850958ms)
+✔ Plugin SDK rejects duplicate failure modes before normalization hides them (29.895709ms)
+✔ loop-orchestrator.js 双层守护：UPG-P0-04 拆分后独立行数锚 + L0 发现入册冻结棘轮 (7.454667ms)
+✔ tools-executor.js 拆分后主文件基线一致：仍保留 B-17 单源引用 (0.756666ms)
+✔ 负测：棘轮语义不能变成「允许增长」——源码若多一行无留因应被识别 (0.337041ms)
+✔ 只减不增：总行数预算仍为 700 额外额度，未被放大 (0.085959ms)
+✔ SimpleChat.tsx 拆分后主文件基线一致：仍保留 B-14 横幅挂载 (0.82425ms)
+✔ 负测：B-14 挂载被移除后不得仍宣称 +10 行有据 (0.385ms)
+▶ Phase 4: 目录契约 — results/exports
+  ✔ resolver 返回 exportsDir = <workspace>/results/exports 并在 ensureDirs 时创建 (56.427ms)
+✔ Phase 4: 目录契约 — results/exports (56.702334ms)
+▶ Phase 4: 最终报告在 output/ 生成 + 导出副本进 results/exports/
+  ✔ materializeFinalReport 在 output/ 写 final-report.html 并内嵌图片 (189.645459ms)
+  ✔ 导出副本落到 results/exports/ 且可从项目文件树路径发现 (61.276875ms)
+✔ Phase 4: 最终报告在 output/ 生成 + 导出副本进 results/exports/ (251.039917ms)
+▶ Phase 4: 路径 containment 防护
+  ✔ safeJoinUnder 拒绝 ../ 逃逸出 output/ 边界 (46.452958ms)
+✔ Phase 4: 路径 containment 防护 (46.556584ms)
+✔ HK-01-R1a：win32 + npm-cli 在场 → node 直调 npm-cli.js（不依赖 .cmd spawn） (1.367625ms)
+✔ HK-01-R1b：win32 + npm-cli 缺席 → 回退 npm.cmd 且必须带 shell（EINVAL 根因面） (0.084ms)
+✔ HK-01-R1c：posix 平台 → npm 直调无 shell（行为与修复前一致） (0.057292ms)
+✔ HK-01-R1d：真实仓库树上解析出可执行形态（execPath + 真实 npm-cli.js） (0.10325ms)
+✔ HK-01-R2a：包内依赖完整性门——core 声明的依赖全在嵌套解析点 → 通过 (137.848583ms)
+✔ HK-01-R2b：缺任一声明依赖（multer 缺席=v0.0.5 实况）→ 构建红且点名缺失 (27.57975ms)
+✔ HK-01-R2c：resources/host/server/node_modules 是唯一合法解析点（W6-01 收紧后根树不再兜底） (40.02725ms)
+✔ HK-01-R2d（W6-01 新增）：嵌套树版本不满足声明 semver → 构建红（express 5 vs ^4 实案防回归） (22.382208ms)
+✔ HK-01-R3：真实仓库树自检——host/server 声明的依赖本地全部可解析 (3.111125ms)
+✔ HK-01-R4：afterPack 默认导出链内实际调用了完整性门（源码锚，防调用点被删） (1.032792ms)
+✔ HK-01-R5：install-core-deps CI 失败不再 fail-open（CI 严格退出语义在脚本内） (0.475ms)
+✔ W7-OUTBOX afterPack：extractAll 先于 unpacked 清理（asar 头部依赖 unpacked 文件） (0.308166ms)
+✔ 前端目录：artifact-core 在场，result-studio 旧目录已退场 (9.157667ms)
+✔ 前端代码面无残留 components/result-studio import 路径 (2157.393625ms)
+✔ Petri 自有共享库归位 libs/：libcore + shared-pack-assets + shared-telemetry；host/server 只留后端子域 (1.142375ms)
+✔ barrel 导出面冻结：仅 configure + initSharedBackend (34.041292ms)
+✔ result-studio-* 模块已去 -studio 后缀并入 domain/result-* (23.698291ms)
+✔ 两个零引用死文件已删除 (0.080291ms)
+✔ pack 与工具分类：packs/result 在场，result-studio 旧名退场 (0.582916ms)
+✔ buildSlot：源码树 → manifest/槽/依赖链接，可激活解析；排除 test/map (401.968542ms)
+✔ buildSlot：同源同 builtAt 幂等复用；源变化后同版本拒绝覆盖 (676.716583ms)
+✔ packageSlotFeed：产出 manifest/tar.gz/feed.json，可经 installFromFeed 安装 (766.812875ms)
+✔ buildSlot：缺少 server 入口诚实失败 (9.056125ms)
+✔ skill-kit-repo.pin.json 与 host/packages/skill-sdk 包级符号链接一致 (1.362667ms)
+✔ gate:skill-kit 脚本通过 (222.132459ms)
+✔ Petri 侧 adapter 为薄壳（零实现副本），宿主注入面由 skill-kit-config 集中提供 (27.724ms)
+✔ 宿主注入生效：内置技能发现 / PETRI_USER_DATA_DIR 口径 / 偏好落点与形状表单源 (115.673ms)
+✔ HK-01 指令体量：≤60,000 字符且较基线降幅 ≥50%，.md 文件数不缩水 (163.8045ms)
+✔ HK-01 七组重复规则：唯一 canonical 存在且其余承载点只留指针 (21.293125ms)
+✔ HK-01 规则保全对照表：7 组逐条映射且 canonical 路径真实存在 (0.639416ms)
+✔ HK-01 六件套回写自动化：scripts/ledger-write.mjs 可复现（两次输出一致） (3606.446792ms)
+✔ HK-01 docs-touch 占比监控：scripts/docs-touch-monitor.mjs 可运行并带目标阈值 (1730.479417ms)
+✔ HK-01 机器锚点与漂移修正：G0 开发期保留；六维/旧口径等漂移已清 (0.887208ms)
+✔ 工具契约：124 工具逐条分层/pack 标注，删除候选仅证据未代删 (352.972167ms)
+✔ 依赖过时：只读评估清单在册、未升级（60 行 / 26 同 major / 26 大版本 / 18 包） (5.8785ms)
+✔ helpers 域化：顶层 ≤60、基线一致、std 单源（isPlainObject/atomic-file） (846.106916ms)
+✔ 巨型文件：Top 5 主文件 ≤1,000 行、拆分模块 ≤700 行、CSS 桶结构在册 (39.438ms)
+✔ UPG-P0-04 证据在库（清单/评估/证据/指标） (0.130791ms)
+▶ Pack SDK 协议（manifest / semver / 权限 / 内核兼容）
+  ✔ semver 比较与范围（精确/>=/~ ^/预发布） (0.762834ms)
+  ✔ manifest 校验：合法通过；非法版本/未知权限/内核不兼容/缺 requires.core 拒绝 (0.234875ms)
+✔ Pack SDK 协议（manifest / semver / 权限 / 内核兼容） (1.60775ms)
+▶ 独立测试认证 + 发布 + 摘要校验
+  ✔ certifyPack 运行包内测试；releasePack 产 RELEASE.json 且可校验；篡改必红 (457.00825ms)
+  ✔ pack 测试失败时认证不通过（不放行发布） (599.829417ms)
+✔ 独立测试认证 + 发布 + 摘要校验 (1056.957709ms)
+▶ 安装 → 升级 → 回滚 → 卸载（pack-registry）
+  ✔ 完整生命周期 + previous 存档 + 降级拒绝 + 无上版本拒绝 (279.738917ms)
+✔ 安装 → 升级 → 回滚 → 卸载（pack-registry） (279.845125ms)
+▶ 内核边界与 Golden 证据
+  ✔ 内核侧 pack-sdk / pack-registry 不 require 领域包实现 (0.624042ms)
+  ✔ Golden 证据 JSON：全部门禁绿且 lifecycle 走通 (0.702208ms)
+✔ 内核边界与 Golden 证据 (1.440334ms)
+✔ W8-02 策略模块统一声明 foreign_keys = OFF (1.704333ms)
+✔ W8-02 三 opener 不再各自声明 FK（策略单源） (1.138ms)
+✔ W8-02 运行时：openDatabase 产出的连接 FK=OFF (14.282334ms)
+✔ W8-09 barrel 仍导出 configure（消费者的唯一用途） (7.781625ms)
+✔ W8-09 agentWorkflow 由 configure 内部直引消费（A-003 注入不得删） (0.382041ms)
+✔ W8-09 导出面冻结（收敛后）：2 导出 configure + initSharedBackend (0.681333ms)
+✔ W8-08 std isPlainObject 语义与既有实现逐字一致 (16.065209ms)
+✔ W8-08 helpers + shared-backend 不再保留 isPlainObject 本地实现（24 份收编） (236.540709ms)
+✔ W8-07 helpers 顶层文件冻结基线在场（UPG-P0-04 域化后 ≤60） (0.360958ms)
+ℹ tests 151
+ℹ suites 8
+ℹ pass 151
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7347.85725

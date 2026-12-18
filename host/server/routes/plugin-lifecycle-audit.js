@@ -11,7 +11,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { parseAuditLines, formatAuditEvent, projectUnifiedAudit } = require('../../server/domain/plugin-lifecycle-audit');
-const dataPaths = require('../../server/libcore/data-paths');
+const dataPaths = require('../../../libs/libcore/data-paths');
 
 const AUDIT_FILE = 'plugin-lifecycle-audit.jsonl';
 const TRUST_AUDIT_FILE = 'trust-audit.jsonl';

@@ -17,12 +17,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const packRegistry = require('../../server/domain/pack-registry');
-const { resolveDataDir } = require('../../server/libcore/data-paths');
+const { resolveDataDir } = require('../../../libs/libcore/data-paths');
 const { validateSurfaceWritesDecl } = require('../../server/domain/pack-write-bridge-contract');
 const {
   resolvePackAssetPath,
   mimeForPackAsset,
-} = require('../../shared-packages/shared-pack-assets');
+} = require('../../../libs/shared-pack-assets');
 const {
   MAX_EXTENSION_MODALITIES,
   normalizeModalities,

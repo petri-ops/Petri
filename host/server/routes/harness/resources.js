@@ -24,7 +24,7 @@
 const fs = require('fs');
 const cacheManager = require('../../cache-manager');
 const db = require('../../db');
-const { createRuntimeResourceSnapshot } = require('../../../server/libcore/runtime-resource-snapshot');
+const { createRuntimeResourceSnapshot } = require('../../../../libs/libcore/runtime-resource-snapshot');
 const {
   buildRemoteSnapshot,
   createRemoteSnapshotCache,

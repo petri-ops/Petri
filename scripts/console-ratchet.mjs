@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE = path.join(ROOT, 'test', 'console-baseline.json');
-const SCAN_ROOTS = ['host', 'src'];
+const SCAN_ROOTS = ['host', 'src', 'libs'];
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', '.git']);
 const CONSOLE_RE = /console\.(?:log|error|warn|info|debug|trace|dir|table|time|timeEnd|timeLog|assert|group|groupCollapsed|groupEnd|count|countReset|clear|profile|profileEnd)/g;
 

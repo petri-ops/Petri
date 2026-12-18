@@ -21,7 +21,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('S2-G08/W8-02 策略单源 foreign_keys=OFF（BLOCK-372 → W8-02 统一，源码钉）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'host/server/libcore/db-connection-policy.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'libs/libcore/db-connection-policy.js'), 'utf8');
   assert.match(src, /foreign_keys = OFF/, '策略模块必须统一 foreign_keys = OFF');
   assert.doesNotMatch(src, /foreign_keys = ON/, '策略不得出现 ON pragma（ON 需独立清偿大包）');
 });

@@ -32,11 +32,12 @@ const {
   INSTALLED_FILE,
   BUILT_IN_PLUGINS_DIR,
   SERVER_DIR,
+  LIBS_DIR,
   PROJECT_ROOT,
   getFixRPathsScript,
 } = require('./plugin/paths');
 
-const { getPythonSitePackagesDir } = require(path.join(SERVER_DIR, 'libcore/runtime-paths'));
+const { getPythonSitePackagesDir } = require(path.join(LIBS_DIR, 'libcore/runtime-paths'));
 
 const {
   PLATFORM_IDS,

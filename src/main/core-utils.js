@@ -138,6 +138,22 @@ function resolveCore(...parts) {
   return path.join(resolveCoreRoot(), ...parts);
 }
 
+// Petri 自有共享库根（libs/：libcore + shared-pack-assets + shared-telemetry）。
+// dev=仓库根/libs，packaged=Resources/libs，运行槽=槽根/libs。
+function resolveLibsRoot() {
+  _ensureElectronState();
+  const runtimeRoot = resolveRuntimeRoot();
+  if (runtimeRoot) return path.join(runtimeRoot, "libs");
+  if (_IS_DEV || !_hasPackagedResourcesPath()) {
+    return path.join(_PROJECT_ROOT, "libs");
+  }
+  return path.join(process.resourcesPath, "libs");
+}
+
+function resolveLibs(...parts) {
+  return path.join(resolveLibsRoot(), ...parts);
+}
+
 // ── Node executable resolution ─────────────────────────────────────────────
 
 function resolveNodeBin() {
@@ -220,6 +236,7 @@ module.exports = {
   resolveResource,
   resolveFrontendDist,
   resolveCore,
+  resolveLibs,
   // Node resolution
   resolveNodeBin,
   NODE_BIN,

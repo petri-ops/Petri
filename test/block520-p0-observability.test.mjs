@@ -14,7 +14,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const EL = path.join(ROOT, 'host/server/libcore/error-log.js');
+const EL = path.join(ROOT, 'libs/libcore/error-log.js');
 
 function runChild(body, extraEnv = {}) {
   const r = spawnSync(process.execPath, ['-e', body], {

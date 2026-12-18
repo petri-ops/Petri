@@ -20,7 +20,7 @@ const { isPlainObject } = require('../../../packages/std/is-plain-object');
 const fs = require('node:fs');
 const path = require('node:path');
 const schema = require('../../../packages/shared-config/config-schema.js');
-const dataPaths = require('../../../server/libcore/data-paths.js');
+const dataPaths = require('../../../../libs/libcore/data-paths.js');
 const { EMBEDDING_MODEL } = require('../../../packages/kernel/memory/embedding-dim-guard.js');
 
 const FAMILY = 'memory-policy';

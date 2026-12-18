@@ -79,7 +79,7 @@ const { runLoop } = require('./loop-orchestrator');
 // A-003: inject projectHarnessWorkflowJob into shared-backend
 // This breaks the shared-backend → petri-server reverse require chain.
 const harnessWorkflowState = require('./helpers/harness-workflow-state');
-const sharedBackend = require('../server/libcore');
+const sharedBackend = require('../../libs/libcore');
 sharedBackend.configure({ projectHarnessWorkflowJob: harnessWorkflowState.projectHarnessWorkflowJob });
 
 // Conversation adapter (message/conversation helpers)

@@ -3,7 +3,7 @@
 const { app } = require("electron");
 const { spawn } = require("child_process");
 const { resolveLocalDirName } = require("./brand");
-const { resolveCore, NODE_BIN } = require("./core-utils");
+const { resolveCore, resolveLibs, NODE_BIN } = require("./core-utils");
 const { createBackendProcManager } = require("../../host/packages/electron-backend/src/backend-proc-manager.js");
 
 const manager = createBackendProcManager({
@@ -22,8 +22,8 @@ const manager = createBackendProcManager({
     traceRid: "PETRI_TRACE_RID",
     rHome: "PETRI_R_HOME",
   },
-  loadKeychainBridge: () => require(resolveCore("server", "libcore/keychain-crypto-bridge.js")),
-  newTraceRid: () => require(resolveCore("server", "libcore/ipc-trace.js")).newRid(),
+  loadKeychainBridge: () => require(resolveLibs("libcore/keychain-crypto-bridge.js")),
+  newTraceRid: () => require(resolveLibs("libcore/ipc-trace.js")).newRid(),
 });
 
 module.exports = manager;

@@ -9,7 +9,7 @@
  */
 
 const configHelper = require('./config-helper');
-const aiUsageHelper = require('../../packages/kernel-adapters/lib/ai-usage-helper.js');
+const aiUsageHelper = require('../../host/packages/kernel-adapters/lib/ai-usage-helper.js');
 const init = require('./init');
 
 // configure 聚合：转发给 config-helper + ai-usage-helper + agent-workflow
@@ -24,7 +24,7 @@ function configure(provider) {
   }
   // A-003: inject projectHarnessWorkflowJob into agent-workflow (breaks libcore → petri-server reverse require)
   if (provider.projectHarnessWorkflowJob) {
-    const agentWorkflow = require('../domain/agent-workflow');
+    const agentWorkflow = require('../../host/server/domain/agent-workflow');
     if (agentWorkflow && typeof agentWorkflow.configure === 'function') {
       agentWorkflow.configure({ projectHarnessWorkflowJob: provider.projectHarnessWorkflowJob });
     }

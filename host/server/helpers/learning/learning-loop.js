@@ -22,7 +22,7 @@ const CANDIDATE_STATUSES = Object.freeze(['pending_approval', 'approved', 'publi
 const CANDIDATE_ID_RE = /^cand_[a-z0-9_-]{4,48}$/;
 
 function defaultDataDir() {
-  try { return require('../../../server/libcore/data-paths').resolveDataDir(); } catch {
+  try { return require('../../../../libs/libcore/data-paths').resolveDataDir(); } catch {
     return process.env.PETRI_LOCAL_DATA_DIR || process.cwd();
   }
 }

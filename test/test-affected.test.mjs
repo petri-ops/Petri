@@ -122,7 +122,7 @@ test('P6 runtime durability and resource paths select their direct regressions',
   for (const file of [
     'host/server/domain/result-runtime-lease.js',
     'host/server/domain/result-resource-summary.js',
-    'host/server/libcore/tool-resource-sampler.js',
+    'libs/libcore/tool-resource-sampler.js',
   ]) {
     const plan = resolveImpact([file]);
     assert.deepEqual(plan.unknown, []);

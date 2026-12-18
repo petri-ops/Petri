@@ -10,11 +10,30 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 280,
+    "documentCount": 281,
     "lastUpdated": "2026-12-18",
-    "managedMarkdown": 252
+    "managedMarkdown": 253
   },
   "documents": [
+    {
+      "id": "LIBS-SHARED-LAYER-2026-12-18",
+      "path": "docs/libs-shared-layer-2026-12-18.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "libs-shared-layer",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-18",
+      "lastVerifiedAt": "2026-12-18",
+      "tags": [
+        "libs",
+        "shared-layer",
+        "refactor",
+        "work-package"
+      ],
+      "notes": "Petri 自有共享库归位项目根 libs/（owner：「petri 自身的共享库应该放到项目路径的 libs 中」）：libs/ 只含 libcore（22 JS + barrel）与 shared-pack-assets/shared-telemetry（原 host/shared-packages 迁入）；host/server 只留 domain/governance/compat 后端子域；resolveLibs/ LIBS_DIR/LIBS_ROOT 路径解析重建；electron-builder ./libs→Resources/libs、afterPack 入口/注入同步；knip/eslint 重加 libs；console/silent-catch/platform-freeze SCAN_ROOTS 纳入 libs；新 HK-01 test/libs-shared-layer.test.mjs。HK-01 7/7、定向 151/151、test:changed 2459（pass 2453 / fail 0 / skip 6）、docs:reconcile 0/0、docs:check PASS(281)、ui:audit PASS、closeout 35/35 PASS（报告级 quality:perf/ear 既有红）；arch-bridge 37→27；既有红未代修。证据 acceptance/libs-shared-layer-2026-12-18/。G0 永久 maintained · G1 进行中（六序按令推进）。"
+    },
     {
       "id": "SHARED-BACKEND-REMOVE-2026-12-18",
       "path": "docs/shared-backend-remove-plan-2026-12-18.md",

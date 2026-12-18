@@ -285,7 +285,7 @@ function checkResources() {
     packaged[name] = { name: pkg.name, version: pkg.version };
   }
   for (const shared of ['shared-pack-assets', 'shared-telemetry']) {
-    record(`resource_shared_${shared}`, fs.existsSync(path.join(RESOURCES, 'host', 'shared-packages', shared)), {
+    record(`resource_shared_${shared}`, fs.existsSync(path.join(RESOURCES, 'libs', shared)), {
       shared,
     });
   }

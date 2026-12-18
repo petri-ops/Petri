@@ -18,7 +18,7 @@
 const fs = require('fs');
 const path = require('path');
 const schema = require('../../packages/shared-config/config-schema.js');
-const dataPaths = require('../../server/libcore/data-paths.js');
+const dataPaths = require('../../../libs/libcore/data-paths.js');
 
 const RULES_VERSION = 1;
 const FAMILY = 'agent-rules';

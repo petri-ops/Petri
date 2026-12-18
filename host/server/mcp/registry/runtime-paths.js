@@ -18,5 +18,7 @@ function resolveRSserver() {
 }
 
 const R_SERVER = resolveRSserver();
+// Petri 自有共享库根：dev=<repo>/libs，packaged=Resources/libs（由 R_SERVER 反推同层）。
+const LIBS_ROOT = path.resolve(R_SERVER, '..', '..', 'libs');
 
-module.exports = { R_SERVER };
+module.exports = { R_SERVER, LIBS_ROOT };

@@ -7,7 +7,7 @@
 const { execFile } = require('child_process');
 const logger = require('../../../packages/kernel-adapters/lib/logger.js');
 const { publishJobTerminalState } = require('../../helpers/observability/job-events');
-const { ARTIFACT_SCHEMA_VERSION } = require('../../../server/libcore/schema-versions');
+const { ARTIFACT_SCHEMA_VERSION } = require('../../../../libs/libcore/schema-versions');
 const { decodeRDeparseManifest } = require('../../../server/domain/r-deparse-decode');
 const {
   armActiveToolJobLifecycle,

@@ -19,7 +19,7 @@ const fs = require('fs');
 const path = require('path');
 
 const DEFAULT_PLUGIN_DIR = path.join(__dirname, 'plugins');
-const { TOOL_CONTRACT_VERSION: CONTRACT_VERSION } = require('../../server/libcore/schema-versions');
+const { TOOL_CONTRACT_VERSION: CONTRACT_VERSION } = require('../../../libs/libcore/schema-versions');
 const DEFAULT_CATEGORY = 'workspace';
 const DEFAULT_SIDE_EFFECT = 'none';
 const DEFAULT_RISK_TIER = 'R1';

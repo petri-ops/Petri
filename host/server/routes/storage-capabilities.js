@@ -14,7 +14,7 @@ function registerStorageCapabilitiesRoute(app) {
   app.get('/api/storage/capabilities', (req, res) => {
     try {
       // 惰性 require：保证存储注册（init.js）先于本路由执行
-      const storage = require('../../server/libcore/storage');
+      const storage = require('../../../libs/libcore/storage');
       const active = storage.getActiveStorageCapabilities();
       return res.json({ ok: true, active: active.name, name: active.name, capabilities: active });
     } catch (error) {

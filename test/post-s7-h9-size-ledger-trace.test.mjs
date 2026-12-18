@@ -37,7 +37,7 @@ test('tools-executor.js 拆分后主文件基线一致：仍保留 B-17 单源�
   assert.ok(row);
   const src = fs.readFileSync(path.join(ROOT, 'host/server/helpers/tools-executor.js'), 'utf8');
   const adapterSrc = fs.readFileSync(path.join(ROOT, 'host/packages/kernel-adapters/tools/tools-executor.js'), 'utf8');
-  assert.ok(src.includes("ARTIFACT_SCHEMA_VERSION: require('../../server/libcore/schema-versions').ARTIFACT_SCHEMA_VERSION"),
+  assert.ok(src.includes("ARTIFACT_SCHEMA_VERSION: require('../../../libs/libcore/schema-versions').ARTIFACT_SCHEMA_VERSION"),
     '宿主 binder 必须保留 schema-versions 单源注入');
   assert.ok(adapterSrc.includes('ARTIFACT_SCHEMA_VERSION'),
     'adapter 实现必须消费注入的 ARTIFACT_SCHEMA_VERSION');

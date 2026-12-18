@@ -29,7 +29,7 @@ const {
   detectGitRuntime,
   redactGitDiagnostic,
 } = require('./git-adapter');
-const { isPathContained } = require('../libcore/project-run-layout');
+const { isPathContained } = require('../../../libs/libcore/project-run-layout');
 
 const REPOSITORY_BINDING_VERSION = 1;
 

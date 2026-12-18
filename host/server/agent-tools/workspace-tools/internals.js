@@ -8,7 +8,7 @@ const crypto = require('crypto');
 const fsp = require('fs/promises');
 const path = require('path');
 // BLOCK-511 S3.1c — 子进程 env 凭据剥离共用单源
-const { sanitizeChildEnv } = require('../../../server/libcore/child-env-sanitizer');
+const { sanitizeChildEnv } = require('../../../../libs/libcore/child-env-sanitizer');
 const { spawn } = require('child_process');
 const { StringDecoder } = require('string_decoder');
 

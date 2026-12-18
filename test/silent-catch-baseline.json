@@ -41,7 +41,7 @@
     "host/server/helpers/user-facts.js": 4,
     "host/server/helpers/verified-file-snapshot.js": 6,
     "host/server/helpers/web/site-snapshot.js": 2,
-    "host/server/libcore/runtime-paths.js": 2,
+    "libs/libcore/runtime-paths.js": 2,
     "host/server/loop-orchestrator.js": 3,
     "host/server/mcp/registry.js": 3,
     "host/server/mcp/registry/run-plugin-script.js": 8,

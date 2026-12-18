@@ -1,1 +1,1 @@
-module.exports = require('../../server/libcore/local-request-boundary');
+module.exports = require('../../../libs/libcore/local-request-boundary');

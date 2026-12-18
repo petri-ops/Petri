@@ -34,7 +34,7 @@ const TARGETS = {
 // 绝对不动 / 注释默认值保留面：计数必须原样（防止误伤桥接链或抢走第二波同文件）
 const PRESERVED = {
   'host/server/agent-runner.js': 15,          // 第二波聚宝盆拆解同文件，本波零触碰
-  'host/server/libcore/error-log.js': 12,           // BLOCK-520 OB-004 console.error→logError 桥接与写盘兜底（12 处调用 = 11 行）
+  'libs/libcore/error-log.js': 12,           // BLOCK-520 OB-004 console.error→logError 桥接与写盘兜底（12 处调用 = 11 行）
   'host/server/jobs/retention-sweeper.js': 5, // 全是注释与 warn 默认值中的 console 字样
 };
 

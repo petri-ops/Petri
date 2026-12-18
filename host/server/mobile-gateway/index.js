@@ -210,7 +210,7 @@ function buildMobileGateway({
   }
 
   app.get('/m/api/health', (_req, res) => {
-    const { buildHealthShape } = require('../../server/libcore/health');
+    const { buildHealthShape } = require('../../../libs/libcore/health');
     res.json({ ...buildHealthShape({ service: 'petri-mobile-gateway', readiness: true }), ok: true });
   });
 
@@ -270,7 +270,7 @@ function buildMobileGateway({
         executors[lang] = Boolean(executor && executor.binPath && fs.existsSync(executor.binPath));
       }
     } catch { /* 执行器探测失败诚实报 false */ }
-    const { buildHealthShape } = require('../../server/libcore/health');
+    const { buildHealthShape } = require('../../../libs/libcore/health');
     const readiness = executors.r || executors.python;
     res.json({
       ...buildHealthShape({ service: 'petri-federation', readiness, details: { executors } }),

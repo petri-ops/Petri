@@ -6,7 +6,7 @@ const path = require('path');
 const { stableStringify } = require('../../packages/kernel/lib/canonical-json.js');
 const { buildTruthProjection } = require('../governance/g0-truth-projection');
 
-const { DELIVERY_MANIFEST_VERSION } = require('../libcore/schema-versions');
+const { DELIVERY_MANIFEST_VERSION } = require('../../../libs/libcore/schema-versions');
 const DELIVERY_STATUSES = Object.freeze(['valid', 'degraded', 'blocked']);
 
 function parseJson(value, fallback = {}) {

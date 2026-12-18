@@ -5,8 +5,8 @@
 const { classifySubframeNavigation: classify } = require("../../host/packages/electron-security/src/subframe-navigation.js");
 
 function trustedFrameOrigins() {
-  const { resolveCore } = require('./core-utils');
-  const { trustedDesktopOrigins } = require(resolveCore('server', 'libcore/local-request-boundary'));
+  const { resolveLibs } = require('./core-utils');
+  const { trustedDesktopOrigins } = require(resolveLibs('libcore/local-request-boundary'));
   return trustedDesktopOrigins();
 }
 

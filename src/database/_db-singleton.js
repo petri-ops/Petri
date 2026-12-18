@@ -43,10 +43,10 @@
  */
 
 const { loadDatabaseConstructor } = require('../migration-runner');
-const { resolveCore } = require('../main/core-utils');
-const { getBusyTimeout } = require(resolveCore('server/libcore/config-helper'));
+const { resolveLibs } = require('../main/core-utils');
+const { getBusyTimeout } = require(resolveLibs('libcore/config-helper'));
 // BLOCK-360（NSO-W2-4）路径 precedence 与基础 pragma 单源（与核心 connection.js / migration-runner 同一实现）
-const { resolveDbPath, openDatabase, registerDatabaseConstructor } = require(resolveCore('server/libcore/db-connection-policy'));
+const { resolveDbPath, openDatabase, registerDatabaseConstructor } = require(resolveLibs('libcore/db-connection-policy'));
 
 const VALID_ROLES = new Set(['branch', 'result']);
 const _connections = new Map(); // resolved file path → better-sqlite3 Database

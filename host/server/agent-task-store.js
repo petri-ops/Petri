@@ -19,7 +19,7 @@ const INSTANCE_ID = process.env.PETRI_INSTANCE_ID || require('crypto').randomUUI
 // server/libcore/config-helper so db.js + agent-task-store.js +
 // branch-db.js + result-db.js can never drift. Defaults to 10000ms;
 // host/server boot can override via setDbConfig({ busyTimeoutMs }).
-const { getBusyTimeout } = require('../server/libcore/config-helper');
+const { getBusyTimeout } = require('../../libs/libcore/config-helper');
 
 // Retry policy configuration by error type
 const RETRY_POLICY = {
@@ -233,7 +233,7 @@ function resetRetryStats(taskId) {
 // 与 connection.js 主连接策略漂移。改走 db-connection-policy.openDatabase 单源工厂
 //（busy_timeout 注入保持 config-helper 读数），pragma 与主连接逐条一致。
 const db = (() => {
-  const { openDatabase } = require('../server/libcore/db-connection-policy');
+  const { openDatabase } = require('../../libs/libcore/db-connection-policy');
   return openDatabase(config.dbPath, { ctor: Database, busyTimeoutMs: getBusyTimeout() });
 })();
 

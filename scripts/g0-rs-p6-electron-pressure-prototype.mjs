@@ -101,7 +101,7 @@ const EXTRA_SOURCE_PATHS = Object.freeze([
   'host/server/domain/result-runtime-lease.js',
   'host/server/domain/result-resource-summary.js',
   'host/server/domain/result-table-query.js',
-  'host/server/libcore/tool-resource-sampler.js',
+  'libs/libcore/tool-resource-sampler.js',
   'src/backend-health.js',
   'frontend/src/components/result-studio/ResultStudioChangeSetPanel.tsx',
   'frontend/src/components/result-studio/ScientificInteractionViewer.tsx',

@@ -3,10 +3,10 @@
 const { installGlobalIpcTrace: install } = require("../../host/packages/electron-security/src/ipc-trace.js");
 
 function installGlobalIpcTrace(ipcMain, { trace, metrics } = {}) {
-  const { resolveCore } = require("../main/core-utils");
+  const { resolveLibs } = require("../main/core-utils");
   return install(ipcMain, {
-    trace: trace || require(resolveCore("server", "libcore/ipc-trace.js")),
-    metrics: metrics || require(resolveCore("server", "libcore/metrics.js")),
+    trace: trace || require(resolveLibs("libcore/ipc-trace.js")),
+    metrics: metrics || require(resolveLibs("libcore/metrics.js")),
     ridField: "__petriRid",
   });
 }

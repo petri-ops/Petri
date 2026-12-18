@@ -55,7 +55,7 @@ module.exports = async function registerRoutes(app) {
         // BLOCK-457 P3 — 实例身份三字段：Electron main 探活据此判定 attach（同
         // dataDir）/spawn（异源或旧版缺字段）。旧版后端无这三字段 → 身份无法核实
         // → 一律不 attach（宁 spawn 不误认领）。
-        const { buildHealthShape } = require('../../server/libcore/health');
+        const { buildHealthShape } = require('../../../libs/libcore/health');
         // A5 C 先行：supervisor 观测细节只读取值（零控制面），additive 字段。
         const { supervisorHealthShape } = require('../helpers/runtime/external-supervisor');
         res.json({

@@ -66,12 +66,12 @@ function assertPackagedCoreDeps({ resourcesDir, projectDir, fsMod = fs } = {}) {
 
   // W6-09（repair-roadmap-2026-12-07）：入口可解析断言——此前只做「目录存在性」，
   // 不检查 host/server 的主入口（server.js）是否真实存在于打包产物内。
-  // 首次启动 require 入口失败=整域死。同断言 host/server/libcore 入口。
+  // 首次启动 require 入口失败=整域死。同断言 libs/libcore 入口。
   const coreEntrypoint = path.join(resourcesDir, 'host', 'server', 'server.js');
   if (!fsMod.existsSync(coreEntrypoint)) {
     throw new Error(`[afterPack] core 入口缺失（fail-closed）：${coreEntrypoint} 不存在——打包产物不完整`);
   }
-  const sbEntrypoint = path.join(resourcesDir, 'host', 'server', 'libcore', 'index.js');
+  const sbEntrypoint = path.join(resourcesDir, 'libs', 'libcore', 'index.js');
   if (!fsMod.existsSync(sbEntrypoint)) {
     throw new Error(`[afterPack] libcore 入口缺失（fail-closed）：${sbEntrypoint} 不存在`);
   }
@@ -484,7 +484,7 @@ exports.default = async function afterPack(context) {
   // 首启错误框。本轮已把静态 require 全量路由 resolveCore（dev=repo/core、
   // packaged=Resources/core）+ tripwire 防复发；注入 asar 内 core/ 是第二层兜底，
   // 让残留/新增的相对路径同样可解，不必逐处打补丁。
-  // 做法：extractAll → 注入 host/server/libcore + host/packages（纯 JS）
+  // 做法：extractAll → 注入 libs（libcore+shared-*）+ host/packages（纯 JS）
   // → createPackageWithOptions 重写 asar（保留 *.node 的 unpack 规则）。
   // 本机无有效签名身份时 builder 会整段跳过 macOS 签名（日志 "skipped macOS
   // application code signing"），此时重打包过的 asar 会留下失效的 Electron
@@ -509,10 +509,7 @@ exports.default = async function afterPack(context) {
       fs.rmSync(unpackedDir, { recursive: true, force: true });
     }
     const srcCore = path.join(context.packager.projectDir, 'host');
-    fs.cpSync(path.join(srcCore, 'server', 'libcore'), path.join(staging, 'host', 'server', 'libcore'), { recursive: true });
-    if (fs.existsSync(path.join(srcCore, 'shared-packages'))) {
-      fs.cpSync(path.join(srcCore, 'shared-packages'), path.join(staging, 'host', 'shared-packages'), { recursive: true });
-    }
+    fs.cpSync(path.join(context.packager.projectDir, 'libs'), path.join(staging, 'libs'), { recursive: true });
     // host/packages 是目录，内含包级符号链接（kernel 6 包 → ../petri-kernel，host 6 包 → ../petri-host-sdk，runtime-kit 1 包 → ../petri-runtime-kit）：
     // 逐包按 realpath 复制真实目录内容，避免把指向宿主机路径的外部链接带进 asar（cpSync 的 dereference 对子项链接不落地）。
     const srcPackages = path.join(srcCore, 'packages');

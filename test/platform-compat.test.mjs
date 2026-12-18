@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 
 const req = createRequire(import.meta.url);
 const compat = req(resolve(process.cwd(), 'src/platform-compat.js'));
-const runtimePaths = req(resolve(process.cwd(), 'host/server/libcore/runtime-paths.js'));
+const runtimePaths = req(resolve(process.cwd(), 'libs/libcore/runtime-paths.js'));
 
 test('platform compat chooses runtime binary names per OS', () => {
   assert.deepEqual(compat.getRuntimeBinCandidates('r', 'win32'), ['Rscript.exe', 'R.exe']);
@@ -110,7 +110,7 @@ test('runtime sources never probe an extensionless Rscript literal', () => {
     'src/main.js',
     // MAIN-REPO-EXTRACT E4：执行器真源迁至 ../petri-host-sdk @petri/host-executors。
     'host/packages/host-executors/lib/r-executor.js',
-    'host/server/libcore/runtime-paths.js',
+    'libs/libcore/runtime-paths.js',
     'src/platform-compat.js',
   ];
 

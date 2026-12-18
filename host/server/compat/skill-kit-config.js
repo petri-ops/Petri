@@ -35,8 +35,8 @@ function resolveBuiltInSkillsDir() {
 kit.configure({
   builtInSkillsDir: resolveBuiltInSkillsDir(),
   resolveInstalledSkillsDir: resolvePetriInstalledSkillsDir,
-  readInstalledPacks: () => require('../domain/pack-registry').readInstalledPacks(require('../libcore/data-paths').resolveDataDir()),
-  resolveUserStateDir: () => require('../libcore/data-paths').resolveUserStateDir(),
+  readInstalledPacks: () => require('../domain/pack-registry').readInstalledPacks(require('../../../libs/libcore/data-paths').resolveDataDir()),
+  resolveUserStateDir: () => require('../../../libs/libcore/data-paths').resolveUserStateDir(),
   prefsSchema: require('../../packages/shared-config/config-schema.js'),
   logger: require('../../packages/kernel-adapters/lib/logger.js'),
 });

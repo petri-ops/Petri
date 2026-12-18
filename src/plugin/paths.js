@@ -22,7 +22,7 @@ const path = require('path');
 const fs = require('fs');
 
 function resolveServerDir() {
-  // 开发模式：从 src/ 向上一级到 desktop 仓根，再进 host/server（libcore/domain/compat/governance 实体子域）
+  // 开发模式：从 src/ 向上一级到 desktop 仓根，再进 host/server（domain/compat/governance 实体子域）
   if (app && !app.isPackaged) {
     const devPath = path.resolve(__dirname, '..', '..', 'host', 'server');
     if (fs.existsSync(devPath)) return devPath;
@@ -36,6 +36,19 @@ function resolveServerDir() {
   return path.resolve(__dirname, '..', '..', 'host', 'server');
 }
 
+function resolveLibsDir() {
+  // 开发模式：从 src/ 向上到仓根再进 libs/；打包模式 Resources/libs。
+  if (app && !app.isPackaged) {
+    const devPath = path.resolve(__dirname, '..', '..', 'libs');
+    if (fs.existsSync(devPath)) return devPath;
+  }
+  if (process.resourcesPath) {
+    const pkgPath = path.join(process.resourcesPath, 'libs');
+    if (fs.existsSync(pkgPath)) return pkgPath;
+  }
+  return path.resolve(__dirname, '..', '..', 'libs');
+}
+
 function resolveProjectRoot() {
   if (app && app.isPackaged && process.resourcesPath) return path.join(process.resourcesPath, 'host');
   return path.resolve(__dirname, '..', '..', 'host');
@@ -43,6 +56,7 @@ function resolveProjectRoot() {
 
 // Constants module-level so install/teardown code reads them once.
 const SERVER_DIR = resolveServerDir();
+const LIBS_DIR = resolveLibsDir();
 const PROJECT_ROOT = resolveProjectRoot();
 
 const USER_DATA_DIR =
@@ -76,9 +90,9 @@ const BUILT_IN_PLUGINS_DIR = path.join(RESOURCES_PATH, 'built-in-plugins');
 // Init shared backend (was in plugin-manager.js L63-67). Idempotent; safe to
 // require at module load.
 try {
-  require(path.join(SERVER_DIR, 'libcore/init')).initSharedBackend();
+  require(path.join(LIBS_DIR, 'libcore/init')).initSharedBackend();
 } catch (e) {
-  console.warn('[plugin] initSharedBackend failed:', e.message, '| path:', SERVER_DIR);
+  console.warn('[plugin] initSharedBackend failed:', e.message, '| path:', LIBS_DIR);
 }
 
 // 注入 config 让执行器/storage 读到真 config（plugin-manager 在 Electron 主进程跑，
@@ -88,7 +102,7 @@ function getServerConfig() {
 }
 
 try {
-  require(path.join(SERVER_DIR, 'libcore')).configure({
+  require(path.join(LIBS_DIR, 'libcore')).configure({
     getConfig: getServerConfig,
   });
 } catch (e) {
@@ -98,6 +112,7 @@ try {
 module.exports = {
   getFixRPathsScript,
   SERVER_DIR,
+  LIBS_DIR,
   PROJECT_ROOT,
   getServerConfig,
   PLUGINS_DIR,

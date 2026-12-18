@@ -84,8 +84,8 @@ test('HK-01-R2a：包内依赖完整性门——core 声明的依赖全在嵌套
       writeNestedPkg(resourcesDir, name, ver);
     }
     fs.writeFileSync(path.join(resourcesDir, 'host', 'server', 'server.js'), '// entry stub');
-    fs.mkdirSync(path.join(resourcesDir, 'host', 'server', 'libcore'), { recursive: true });
-    fs.writeFileSync(path.join(resourcesDir, 'host', 'server', 'libcore', 'index.js'), '// entry stub');
+    fs.mkdirSync(path.join(resourcesDir, 'libs', 'libcore'), { recursive: true });
+    fs.writeFileSync(path.join(resourcesDir, 'libs', 'libcore', 'index.js'), '// entry stub');
     assert.doesNotThrow(() => assertPackagedCoreDeps({ resourcesDir, projectDir }));
   } finally {
     fs.rmSync(resourcesDir, { recursive: true, force: true });
@@ -128,8 +128,8 @@ test('HK-01-R2c：resources/host/server/node_modules 是唯一合法解析点（
     fs.mkdirSync(path.join(resourcesDir, 'host', 'server', 'node_modules', 'better-sqlite3'), { recursive: true });
     writeNestedPkg(resourcesDir, 'better-sqlite3', '12.11.1');
     fs.writeFileSync(path.join(resourcesDir, 'host', 'server', 'server.js'), '// entry stub');
-    fs.mkdirSync(path.join(resourcesDir, 'host', 'server', 'libcore'), { recursive: true });
-    fs.writeFileSync(path.join(resourcesDir, 'host', 'server', 'libcore', 'index.js'), '// entry stub');
+    fs.mkdirSync(path.join(resourcesDir, 'libs', 'libcore'), { recursive: true });
+    fs.writeFileSync(path.join(resourcesDir, 'libs', 'libcore', 'index.js'), '// entry stub');
     assert.doesNotThrow(() => assertPackagedCoreDeps({ resourcesDir, projectDir }));
   } finally {
     fs.rmSync(resourcesDir, { recursive: true, force: true });

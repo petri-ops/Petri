@@ -13,14 +13,14 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const METRICS = path.join(ROOT, 'host/server/libcore/metrics.js');
-const HEALTH = path.join(ROOT, 'host/server/libcore/health.js');
-const TRACE = path.join(ROOT, 'host/server/libcore/ipc-trace.js');
+const METRICS = path.join(ROOT, 'libs/libcore/metrics.js');
+const HEALTH = path.join(ROOT, 'libs/libcore/health.js');
+const TRACE = path.join(ROOT, 'libs/libcore/ipc-trace.js');
 
 // ---- OB-003 metrics ----------------------------------------------------
 
 test('OB-003 metrics 缺位模块已建：纯内存计数/延迟/重启/breaker 状态', () => {
-  assert.ok(fs.existsSync(METRICS), 'host/server/libcore/metrics.js 必须新建');
+  assert.ok(fs.existsSync(METRICS), 'libs/libcore/metrics.js 必须新建');
   const m = require(METRICS);
   m.resetMetrics();
   m.recordIpc({ channel: 'app:notify', durationMs: 12, ok: true });
@@ -47,7 +47,7 @@ test('OB-003 /api/_internal/metrics 路由已注册（后端可读快照）', ()
 // ---- OB-005 health -----------------------------------------------------
 
 test('OB-005 health 统一 shape：四端点同构 + readiness/liveness 区分', () => {
-  assert.ok(fs.existsSync(HEALTH), 'host/server/libcore/health.js 必须新建');
+  assert.ok(fs.existsSync(HEALTH), 'libs/libcore/health.js 必须新建');
   const h = require(HEALTH);
   const ready = h.buildHealthShape({ service: 'petri-r', readiness: true, details: { db: true } });
   const live = h.buildHealthShape({ service: 'petri-r', readiness: false, details: { db: false } });
@@ -77,7 +77,7 @@ test('OB-005 health 统一 shape：四端点同构 + readiness/liveness 区分',
 
 test('OB-002 IPC trace 贯穿：rid 生成器 + 全局 handle 包装 + spawn env 注入', () => {
   // rid 模块（纯函数，可单测）
-  assert.ok(fs.existsSync(TRACE), 'host/server/libcore/ipc-trace.js 必须新建');
+  assert.ok(fs.existsSync(TRACE), 'libs/libcore/ipc-trace.js 必须新建');
   const t = require(TRACE);
   const rid = t.newRid();
   assert.ok(typeof rid === 'string' && rid.length > 8, 'rid 须为非空串');

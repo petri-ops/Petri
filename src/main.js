@@ -59,7 +59,7 @@ require("./platform-compat");
 
 // SUB-15.1 PHASE 1 imports (BLOCK-9.1 style)
 const { parseAgentWorkbenchFlags, setupAgentWorkbenchFlagsIpc } = require("./ipc/workbench-flags.js");
-const { resolveResource, resolveFrontendDist, resolveCore, reserveAvailablePort, isDevMode, rendererDevUrl, NODE_BIN, PROJECT_ROOT } = require("./main/core-utils.js");
+const { resolveResource, resolveFrontendDist, resolveCore, resolveLibs, reserveAvailablePort, isDevMode, rendererDevUrl, NODE_BIN, PROJECT_ROOT } = require("./main/core-utils.js");
 const { setupCsp } = require("./main/csp-config.js");
 const { _resolveSkillsIpcWindow } = require("./ipc/skills-window.js");
 // BLOCK-223 — 退出摘要的终端会话语义（只读计数；模块加载无副作用）
@@ -519,7 +519,7 @@ function setupSkillsIpc() {
 // 并发等待者经 onReady 立即唤醒，不必各自轮询。轮询 fallback 保留（fail-open：
 // 事件漏发/模块缺席也不会让等待方悬挂）。
 async function waitForBackendHealthy(port, timeoutMs) {
-  const readySignal = require(resolveCore('server/libcore/ready-signal'));
+  const readySignal = require(resolveLibs('libcore/ready-signal'));
   const key = `backend:${port}`;
   if (readySignal.isReady(key)) return true;
   const base = `http://127.0.0.1:${port}`;

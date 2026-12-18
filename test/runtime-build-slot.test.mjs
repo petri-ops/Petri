@@ -25,8 +25,8 @@ function makeSource() {
   write(path.join(root, 'host/server/test-helper.js'), '// excluded');
   write(path.join(root, 'host/server/node_modules/fake-dep/package.json'), JSON.stringify({ name: 'fake-dep', version: '1.0.0' }));
   write(path.join(root, 'host/server/node_modules/fake-dep/index.js'), 'module.exports = 1;\n');
-  write(path.join(root, 'host/server/libcore/index.js'), 'module.exports = {};\n');
-  write(path.join(root, 'host/shared-packages/shared-pack-assets/index.js'), 'module.exports = {};\n');
+  write(path.join(root, 'libs/libcore/index.js'), 'module.exports = {};\n');
+  write(path.join(root, 'libs/shared-pack-assets/index.js'), 'module.exports = {};\n');
   write(path.join(root, 'host/packages/kernel-sdk-ts/protocol.js'), 'module.exports = { PROTOCOL_VERSION: 1 };\n');
   write(path.join(root, 'host/packages/kernel/index.js'), 'module.exports = {};\n');
   const realPkg = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-build-linked-'));

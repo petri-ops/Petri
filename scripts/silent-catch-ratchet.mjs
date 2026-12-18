@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE = path.join(ROOT, 'test', 'silent-catch-baseline.json');
-const SCAN_ROOTS = ['host', 'src', 'frontend/src']; // L3-4（L-18/BLOCK-407）：纳入 frontend/src（独立留因+负测见 test/block407-l3-error-semantics.test.mjs）
+const SCAN_ROOTS = ['host', 'src', 'frontend/src', 'libs']; // L3-4（L-18/BLOCK-407）：纳入 frontend/src（独立留因+负测见 test/block407-l3-error-semantics.test.mjs）
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', '.git']);
 const BARE_CATCH_RE = /catch\s*\{\s*\}/g;
 

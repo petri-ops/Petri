@@ -7,6 +7,6 @@ const { normalizeIncidentFingerprint } = require('../../../server/domain/inciden
 module.exports = createIncidentLog({
   normalizeIncidentFingerprint,
   getDatabase: () => require('../../db').getDatabase(),
-  logError: (...args) => require('../../../server/libcore/error-log.js').logError(...args),
+  logError: (...args) => require('../../../../libs/libcore/error-log.js').logError(...args),
   env: process.env,
 });

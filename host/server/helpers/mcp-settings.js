@@ -16,7 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 const schema = require('../../packages/shared-config/config-schema.js');
-const dataPaths = require('../../server/libcore/data-paths.js');
+const dataPaths = require('../../../libs/libcore/data-paths.js');
 // BLOCK-160 W2 P4（CAP-2）— env 落盘加密（磁盘密文/内存明文；存量明文迁移）
 const envCrypto = require('./approval/mcp-env-crypto');
 

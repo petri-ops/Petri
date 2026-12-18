@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 // W7-03 — R 插件子进程 env 不得继承本地请求令牌等敏感值
-const { childEnv } = require('../libcore/child-env-sanitizer');
+const { childEnv } = require('../../../libs/libcore/child-env-sanitizer');
 
 // Shared R_LIBS_USER resolver for plugin R scripts.
 //

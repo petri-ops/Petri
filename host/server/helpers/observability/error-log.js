@@ -3,4 +3,4 @@
  * Kept so existing `require('../helpers/error-log')` / `require('./helpers/error-log')`
  * consumers keep working during the Phase 4 migration.
  */
-module.exports = require('../../../server/libcore/error-log');
+module.exports = require('../../../../libs/libcore/error-log');

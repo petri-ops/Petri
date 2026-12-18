@@ -38,7 +38,7 @@ const { forwardToContentWindow } = require("./window-manager");
 // L5-1（蓝图 L-38/BLOCK-409）：resolveCore 统一单源——mirror 退役。
 // 附带修复：旧 mirror 签名 (..._parts) 丢弃参数，snapshot 的 command 字段
 // 此前只显示 core 根目录；单源后正确拼接 petri-server/server.js 子路径。
-const { resolveCore } = require("../main/core-utils");
+const { resolveCore, resolveLibs } = require("../main/core-utils");
 // W7-03 — PTY 子进程不得继承本地请求令牌等敏感 env。
 // BLOCK-353 契约：src 主图不得静态相对 require core；resolveCore 在无 Electron 的
 // IPC 定向测试里因 mock 无 app 会抛，故延迟到首次 spawn 时解析，并以动态拼接路径
@@ -47,8 +47,8 @@ let _childEnv = null;
 function safeChildEnv() {
   if (!_childEnv) {
     let mod;
-    try { mod = require(resolveCore("server", "libcore/child-env-sanitizer.js")); }
-    catch { mod = require(path.join(path.dirname(path.dirname(__dirname)), 'host', 'server', 'libcore/child-env-sanitizer.js')); }
+    try { mod = require(resolveLibs("libcore/child-env-sanitizer.js")); }
+    catch { mod = require(path.join(path.dirname(path.dirname(__dirname)), 'libs', 'libcore/child-env-sanitizer.js')); }
     _childEnv = mod.childEnv;
   }
   return _childEnv();

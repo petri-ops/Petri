@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { redactSensitiveValue } = require('../../packages/kernel/lib/redaction.js');
-const { ARTIFACT_SCHEMA_VERSION } = require('../libcore/schema-versions');
+const { ARTIFACT_SCHEMA_VERSION } = require('../../../libs/libcore/schema-versions');
 const {
   stableStringify,
   validateContextCheckpoint,

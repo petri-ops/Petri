@@ -19,7 +19,7 @@ const { isPlainObject } = require('../../../host/packages/std/is-plain-object');
 const fs = require('fs');
 const path = require('path');
 const packRegistry = require('./pack-registry');
-const { resolveDataDir } = require('../libcore/data-paths');
+const { resolveDataDir } = require('../../../libs/libcore/data-paths');
 
 const MAX_FILE_BYTES = 64 * 1024;
 const MAX_PROFILES = 100;

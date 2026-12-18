@@ -6,7 +6,7 @@ const { execFile } = require('child_process');
 // BLOCK-152 P 轨收敛：宿主→平台键推导单源（deriveHostPlatform），三副本
 // （本文件 / scripts/build-r-bundle.mjs / src/plugin/runtime.js）统一至此。
 // 下方仍经 module.exports 再导出，既有消费方与宿主 monkeypatch 测试面不变。
-const { deriveHostPlatform } = require('../libcore/host-platform');
+const { deriveHostPlatform } = require('../../../libs/libcore/host-platform');
 
 /**
  * Capability Bundle Registry — Stage 3 B1/B2 (single source of truth).

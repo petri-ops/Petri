@@ -19,10 +19,10 @@ const path = require("path");
 let _childEnv = null;
 function safeChildEnv() {
   if (!_childEnv) {
-    const { resolveCore } = require("../main/core-utils");
+    const { resolveLibs } = require("../main/core-utils");
     let mod;
-    try { mod = require(resolveCore("server", "libcore/child-env-sanitizer.js")); }
-    catch { mod = require(path.join(path.dirname(path.dirname(__dirname)), 'host', 'server', 'libcore/child-env-sanitizer.js')); }
+    try { mod = require(resolveLibs("libcore/child-env-sanitizer.js")); }
+    catch { mod = require(path.join(path.dirname(path.dirname(__dirname)), 'libs', 'libcore/child-env-sanitizer.js')); }
     _childEnv = mod.childEnv;
   }
   return _childEnv();

@@ -20,7 +20,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const importer = require('../../server/domain/external-agent-import');
 const schema = require('../../packages/shared-config/config-schema.js');
-const dataPaths = require('../../server/libcore/data-paths');
+const dataPaths = require('../../../libs/libcore/data-paths');
 
 const MAX_CONTENT_CHARS = 200_000;
 const AUDIT_MAX_BYTES = 1024 * 1024;

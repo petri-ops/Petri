@@ -12,7 +12,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BARREL = path.join(ROOT, 'host/server/libcore/index.js');
+const BARREL = path.join(ROOT, 'libs/libcore/index.js');
 
 test('W8-09 barrel 仍导出 configure（消费者的唯一用途）', () => {
   const mod = require(BARREL);
@@ -21,7 +21,7 @@ test('W8-09 barrel 仍导出 configure（消费者的唯一用途）', () => {
 
 test('W8-09 agentWorkflow 由 configure 内部直引消费（A-003 注入不得删）', () => {
   const src = fs.readFileSync(BARREL, 'utf8');
-  assert.match(src, /require\('\.\.\/domain\/agent-workflow'\)/);
+  assert.match(src, /require\('\.\.\/\.\.\/host\/server\/domain\/agent-workflow'\)/);
   assert.match(src, /agentWorkflow\.configure\(\{ projectHarnessWorkflowJob/);
 });
 

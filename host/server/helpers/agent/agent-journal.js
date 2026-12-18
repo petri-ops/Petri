@@ -13,7 +13,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const dataPaths = require('../../../server/libcore/data-paths');
+const dataPaths = require('../../../../libs/libcore/data-paths');
 
 const MAX_LINE_BYTES = 4096;
 const MAX_FILE_BYTES = 1024 * 1024;

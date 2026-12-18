@@ -4,7 +4,7 @@
  *
  * 与 dev 级演练（scripts/runtime-hotswap-drill.mjs，stub 后端）的区别：
  *   - 壳是 electron-builder 产出的 Petri.app（Resources/host 为出厂运行时）；
- *   - 槽内容从打包产物 Resources 复制而来（host/{server,shared-packages,packages}
+ *   - 槽内容从打包产物 Resources 复制而来（host/{server,packages} + libs
  *     + frontend/dist），依赖走 storeRoot/deps/<depsDigest>/node_modules 共享链接；
  *   - 后端是真实 petri-server（express + better-sqlite3），健康/活动/快照/排水全走真实路由；
  *   - 通过打包窗口的 preload IPC（window.petri.hotswap.*）经 CDP 驱动，覆盖壳→IPC→控制器→桥全链。
@@ -107,7 +107,7 @@ function prepareSlotSource(resources, { version, serverVersion, badServer = fals
   copyTree(path.join(resources, 'host', 'server'), path.join(sourceDir, 'host', 'server'), {
     skip: ['node_modules', 'runtime.manifest.json', '.verified.json'],
   });
-  copyTree(path.join(resources, 'host', 'shared-packages'), path.join(sourceDir, 'host', 'shared-packages'));
+  copyTree(path.join(resources, 'libs'), path.join(sourceDir, 'libs'));
   copyTree(path.join(resources, 'host', 'packages'), path.join(sourceDir, 'host', 'packages'));
   copyTree(path.join(resources, 'frontend', 'dist'), path.join(sourceDir, 'frontend', 'dist'));
   // 打包态 petri-server 经 ../../src/main/env-coordinator 取端口（server.js/server-main.js/config.js），

@@ -33,3 +33,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-18T07:56:11.688Z -->
 最后更新：2026-12-18（🔵 **FEATURE-SLIMMING-S4-2026-12-18 启动（active · 串行槽位）**：用户发令「行的 S1-S4逐个整完」→ S4 结构性瘦身：W1 工具按需加载扩展（manifest 驱动+19 域路由）+ W2 设置分区合并（13→9）+ W3 入口收敛（快捷组只留新建任务）；观感零代签；HK-01 红绿先行 + kernel 仓 pin 更新 + closeout + commit/push。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-18T08:30:57.359Z -->
+最后更新：2026-12-18（✅ **FEATURE-SLIMMING-S4-2026-12-18 收口（当前状态）**：用户发令「行的 S1-S4逐个整完」→ S4 结构性瘦身三块落地：W1 工具按需加载扩展（domain-availability manifest 驱动 + kernel tool-router TOOL_FAMILIES 19 域 + 注释修正；kernel pin eca0709）+ W2 设置分区合并 13→9（旧深链归一，UI-769 in_progress 零代签）+ W3 入口收敛（左栏快捷组只留新建任务，4 主面外入口走命令面板/深链，UI-770 in_progress 零代签）；工具 124 不删、REST 292 未碰、零新依赖；HK-01 6/6 + test:changed 全绿 + docs:check 274 + gate:kernel-repo PASS + closeout 全绿（报告级既有红如实登记）；证据 acceptance/feature-slimming-s4-2026-12-18/；S0–S4 瘦身计划全收口。G0 永久 maintained · G1 进行中（六序按令推进）。）

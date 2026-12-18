@@ -41,9 +41,9 @@ function opaqueKey(sessionKey) {
 function defaultDeps() {
   return {
     incidentLog: require('../observability/incident-log'),
-    metrics: require('../../../server/libcore/metrics'),
-    errorLog: require('../../../server/libcore/error-log'),
-    health: require('../../../server/libcore/health'),
+    metrics: require('../../../../libs/libcore/metrics'),
+    errorLog: require('../../../../libs/libcore/error-log'),
+    health: require('../../../../libs/libcore/health'),
     processEmitter: process,
   };
 }

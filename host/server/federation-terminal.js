@@ -11,7 +11,7 @@
 
 const os = require('node:os');
 // W7-03 — 联邦 PTY 子进程不得继承本地请求令牌等敏感 env
-const { childEnv } = require('../server/libcore/child-env-sanitizer');
+const { childEnv } = require('../../libs/libcore/child-env-sanitizer');
 
 const MAX_SESSIONS = 4;
 const RING_BUFFER_BYTES = 256 * 1024;

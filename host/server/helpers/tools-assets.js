@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const {safeJoinUnder} = require('../../server/libcore/path-safe');
+const {safeJoinUnder} = require('../../../libs/libcore/path-safe');
 // L2-5（L-06）：sendThemedHtmlFile 随 handlePublicFile 退役（唯一消费方）移除。
 const {loadPublicDemoAssets} = require('./pack/pack-demo-assets');
 

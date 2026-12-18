@@ -9,7 +9,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const dataPaths = require('../libcore/data-paths.js');
+const dataPaths = require('../../../libs/libcore/data-paths.js');
 
 const FILE = 'skill-suggestion-prefs.json';
 const FINGERPRINT_RE = /^[A-Za-z0-9_.:-]{1,120}$/;

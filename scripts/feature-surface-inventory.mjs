@@ -35,6 +35,7 @@ const codeExts = ['.js', '.mjs', '.cjs', '.ts', '.tsx'];
 const codeFiles = [
   ...walk(path.join(ROOT, 'src'), codeExts),
   ...walk(path.join(ROOT, 'host/server'), codeExts),
+  ...walk(path.join(ROOT, 'libs'), codeExts),
   ...walk(path.join(ROOT, 'frontend/src'), codeExts),
   ...walk(path.join(ROOT, 'scripts'), codeExts),
   ...walk(path.join(ROOT, 'test'), codeExts),

@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { assessCheckpointConsistency, isSafeRelativePath } = require('../result-contracts');
-const { isPathContained } = require('../../libcore/project-run-layout');
+const { isPathContained } = require('../../../../libs/libcore/project-run-layout');
 const {
   getResultStudioRuntimeLease,
   isResultStudioRuntimeLease,

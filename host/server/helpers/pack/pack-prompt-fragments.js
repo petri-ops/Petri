@@ -12,7 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const packRegistry = require('../../../server/domain/pack-registry');
-const { resolveDataDir } = require('../../../server/libcore/data-paths');
+const { resolveDataDir } = require('../../../../libs/libcore/data-paths');
 
 function readJson(filePath) {
   try {

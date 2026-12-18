@@ -31,13 +31,13 @@ test('gate:copilot-ui 脚本通过', () => {
 });
 
 test('shared-copilot 已退场：旧目录不存在，三个前端消费点指向 host/packages/copilot-ui/src', () => {
-  assert.equal(fs.existsSync(path.join(ROOT, 'host/shared-packages/shared-copilot')), false);
+  assert.equal(fs.existsSync(path.join(ROOT, 'libs/shared-copilot')), false);
   assert.match(read('frontend/src/App.tsx'), /from '\.\.\/\.\.\/host\/packages\/copilot-ui\/src\/api-inject'/);
   assert.match(read('frontend/src/components/copilot/copilotMarkdown.tsx'), /host\/packages\/copilot-ui\/src\/copilotMarkdown/);
   const lib = read('frontend/src/lib/chat-file-references.ts');
   assert.match(lib, /host\/packages\/copilot-ui\/src\/chat-file-references/);
   assert.match(lib, /host\/packages\/copilot-ui\/src\/copilotMarkdown/);
-  assert.doesNotMatch(lib, /host\/shared-packages\/shared-copilot/);
+  assert.doesNotMatch(lib, /libs\/shared-copilot/);
 });
 
 test('prebuild/closeout 已接入 gate:copilot-ui；exports 7 子路径在 kit 真源可解析', () => {

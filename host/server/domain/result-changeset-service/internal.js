@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { stableStringify } = require('../../../packages/kernel/lib/canonical-json.js');
-const { isPathContained } = require('../../libcore/project-run-layout');
+const { isPathContained } = require('../../../../libs/libcore/project-run-layout');
 const { ResultStudioPrivatePathError } = require('../result-private-path');
 
 const RESULT_CHANGESET_SERVICE_VERSION = 1;

@@ -80,7 +80,7 @@ test('helpers 域化：顶层 ≤60、基线一致、std 单源（isPlainObject/
     }
   };
   walk(path.join(ROOT, 'host/server/helpers'));
-  for (const d of ['host/server/domain', 'host/server/compat', 'host/server/governance', 'host/server/libcore']) walk(path.join(ROOT, d));
+  for (const d of ['host/server/domain', 'host/server/compat', 'host/server/governance', 'libs/libcore']) walk(path.join(ROOT, d));
   assert.deepEqual(localDefs, [], `存在 isPlainObject 本地定义：${localDefs.join(', ')}`);
   assert.ok(exists('host/packages/std/is-plain-object.js'));
   assert.ok(exists('host/packages/std/atomic-file.js'));

@@ -24,7 +24,7 @@ const { isPlainObject } = require('../../packages/std/is-plain-object');
 const fs = require('fs');
 const path = require('node:path');
 const schema = require('../../packages/shared-config/config-schema.js');
-const dataPaths = require('../../server/libcore/data-paths.js');
+const dataPaths = require('../../../libs/libcore/data-paths.js');
 const { atomicWriteJson } = require('../../packages/std/atomic-file');
 
 const FAMILY = 'user-prefs';

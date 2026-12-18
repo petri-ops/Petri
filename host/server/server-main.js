@@ -24,7 +24,7 @@ module.exports = function startPetriServer(portHandle) {
 // BLOCK-520 P0 OB-004/007：进程级错误统一落盘（console.error 桥接 +
 // unhandledRejection/uncaughtException 必触 error-log，E-019）。装在最前以覆盖
 // 模块加载期错误；server.js 端口守卫路径刻意不装（需保持 dataDir 零副作用契约）。
-const { installConsoleErrorBridge, installProcessErrorHandlers } = require('../server/libcore/error-log');
+const { installConsoleErrorBridge, installProcessErrorHandlers } = require('../../libs/libcore/error-log');
 installConsoleErrorBridge();
 // A5 C 先行：外部监督器只观测不动作。先装留痕钩子，确保异常退出在 error-log
 // 的 exit(1) 之前已写 incident + metrics + 告警；不改 error-log 退出语义。
@@ -69,7 +69,7 @@ const { getBackendPort } = require('../../src/main/env-coordinator');
 
 // 桌面版：注册执行器 + 存储适配器（必须在路由之前）
 try {
-  require('../server/libcore/init').initSharedBackend();
+  require('../../libs/libcore/init').initSharedBackend();
 } catch (e) {
   logger.error('[server] libcore init FAILED — storage/executor adapters unavailable (BLOCK-102 P1):', e.message);
 }
@@ -77,10 +77,10 @@ try {
 // 断点1：把 petri-server 自己的 config + ai-usage 实现注入 libcore barrel。
 // 这样执行器/storage 读 config-helper.getConfig() 拿到真 config（不走 env fallback），
 // llm-providers 调 aiUsageHelper.recordAiUsage() 能真正写库。
-// 注意：require('../server/libcore') 走相对路径解析到 host/server/libcore/index.js barrel。
+// 注意：require('../../libs/libcore') 走相对路径解析到 libs/libcore/index.js barrel。
 try {
   const aiUsageImpl = require('./helpers/ai-usage');
-  require('../server/libcore').configure({
+  require('../../libs/libcore').configure({
     getConfig: () => require('./config'),
     recordAiUsage: aiUsageImpl.recordAiUsage,
     estimateCostCNY: aiUsageImpl.estimateCostCNY,
@@ -218,7 +218,7 @@ try {
 
 // BLOCK-520 P1 OB-003 — 进程内 metrics 快照（零新依赖；仅 BackendPort 回环可达）
 app.get('/api/_internal/metrics', (_req, res) => {
-  const { getMetricsSnapshot } = require('../server/libcore/metrics');
+  const { getMetricsSnapshot } = require('../../libs/libcore/metrics');
   res.json(getMetricsSnapshot());
 });
 
@@ -263,7 +263,7 @@ const httpServer = app.listen(portHandle, () => {
   // 供无 Origin 的本地脚本/dev-verify 流读取（同用户可读，跨用户不可读）。
   try {
     if (process.env.PETRI_LOCAL_REQUEST_TOKEN) {
-      const { resolveDataDir } = require('../server/libcore/data-paths');
+      const { resolveDataDir } = require('../../libs/libcore/data-paths');
       const tokenFile = path.join(resolveDataDir(), 'local-request-token');
       fs.writeFileSync(tokenFile, `${process.env.PETRI_LOCAL_REQUEST_TOKEN}\n`, { mode: 0o600 });
     }

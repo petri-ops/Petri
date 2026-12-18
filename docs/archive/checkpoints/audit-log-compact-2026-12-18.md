@@ -8,3 +8,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-18T07:56:11.708Z -->
 | 🏁 **ALIYUN-DEPLOYMENT-IMPLEMENTATION 阿里云部署实施收口（D1–D9 all_recommended）**：服务器部署 Node v24.24.0 + release `03cface0f`（systemd 127.0.0.1:47890、state 600、petri 用户、备份 timer 保留 7）；nginx 443 独立 SNI + 内部 CA + 来源白名单；代码 D4 DeepSeek 服务端 env/无 fallback + D8 /healthz/SSE 心跳 + D9 tool callback 幂等/权限/超时 + client TLS；`test/kernel-protocol-loopback.test.mjs` 2/2、边界 75/41、本地/云端真实 DeepSeek smoke（37+9）、TLS 端到端/重启恢复/重连/崩溃自启/回滚演练全过；无 token/key 泄漏、冻结 schema 未改、0 新依赖、未发布；限制=内部 CA 无公网 DNS/单实例/静态单 token/在途崩溃恢复未实现/未整机 reboot。证据=`acceptance/aliyun-deployment-2026-12-15/`。 | 2026-12-15 | ALIYUN-DEPLOYMENT-IMPLEMENTATION / COMPLETED |
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-18T08:30:57.375Z -->
+| 🏁 **PETRI-SERVER-CLOUD-CUTOVER 收口**：petri-server env 驱动接入云端 protocol server（`PETRI_KERNEL_EXECUTION_BACKEND` + `KERNEL_PROTOCOL_*`，`local` 回退）；新增 `/api/kernel-protocol/{status,describe,capabilities,state,tasks}`（JSON/SSE、echo 宿主回调、state/resume）；真实 petri-server 端到端（DeepSeek smoke 37+12=49/423ms、SSE tool_call、重启恢复、401、TLS 重连、回退、泄漏审计）全过；出口命中现有白名单未改云端；HK 5/5、closeout 见提交；0 新依赖、未发布、冻结 schema 未改。证据=`acceptance/petri-server-cloud-cutover-2026-12-15/`。 | 2026-12-15 | PETRI-SERVER-CLOUD-CUTOVER / COMPLETED |

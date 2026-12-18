@@ -75,7 +75,7 @@ function currentContractVersions() {
   const loopCheckpoint = require('../../packages/kernel/loop/loop-checkpoint.js');
   const delivery = require('../domain/delivery-manifest');
   const replay = require('../domain/scientific-replay-package');
-  const resources = require('../libcore/runtime-resource-snapshot');
+  const resources = require('../../../libs/libcore/runtime-resource-snapshot');
   const artifactProfiles = require('../domain/artifact-profiles');
   const truthProjection = require('./g0-truth-projection');
   const durableState = require('./g0-durable-state');

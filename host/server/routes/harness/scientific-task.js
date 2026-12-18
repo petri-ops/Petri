@@ -39,7 +39,7 @@ const {
   selectReplayContextCheckpoint,
 } = require('../../../server/domain/scientific-replay-package');
 require('../../../server/domain/scientific-task-spec');
-const { resolveProjectRunLayout } = require('../../../server/libcore/project-run-layout');
+const { resolveProjectRunLayout } = require('../../../../libs/libcore/project-run-layout');
 const { isRealPathInsideRoot } = require('../../helpers/chat-file-references');
 const {
   userId,

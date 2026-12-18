@@ -25,7 +25,7 @@ require('../helpers/artifact-truth');
 require('../agent-tools/agent-tool-policy');
 require('../packs/result/result-archive');
 const { createExecutionContext } = require('../../server/domain/execution-context');
-const { resolveProjectRunLayout } = require('../../server/libcore/project-run-layout');
+const { resolveProjectRunLayout } = require('../../../libs/libcore/project-run-layout');
 require('../../server/domain/execution-provenance');
 require('../../server/domain/artifact-manifest');
 const { validateToolArgs, McpValidationError } = require('./_validate-tool-args');
@@ -44,7 +44,7 @@ const { getSkillRegistry, getSkillRuntimeFactory, getSkillToolDefinitions, _skil
 
 // BLOCK-92 Wave C-6 — 归一化簇/插件脚本管线/路径解析已拆入 registry/ 子模块
 // （纯搬运；_runPluginScript 穿入 db/plans——registry 内为动态 require 的可空绑定）。
-const { R_SERVER } = require('./registry/runtime-paths');
+const { R_SERVER, LIBS_ROOT } = require('./registry/runtime-paths');
 
 require(path.join(R_SERVER, 'domain/r-libs-resolver.js'));
 require(path.join(R_SERVER, 'domain/capability-bundles.js'));
@@ -67,7 +67,7 @@ try {
 
 // 注册 R/Python 执行器（plugin-manager 同款，主进程子进程都要自己 init）
 try {
-  require(path.join(R_SERVER, 'libcore/init')).initSharedBackend();
+  require(path.join(LIBS_ROOT, 'libcore/init')).initSharedBackend();
 } catch (e) {
   noteRegistryIssue('initSharedBackend（R/Python 执行器未注册）', e);
 }
@@ -76,7 +76,7 @@ try {
 // 桌面版 mcp-server 子进程跑本文件，不经 petri-server/server.js 的注入，必须自己注入。
 // ai-usage 桌面版不写库（无用户上下文），不注入（helper no-op）。
 try {
-  require(path.join(R_SERVER, 'libcore')).configure({
+  require(path.join(LIBS_ROOT, 'libcore')).configure({
     getConfig: () => config,
   });
 } catch (e) {

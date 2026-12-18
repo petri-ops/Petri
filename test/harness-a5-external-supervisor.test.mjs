@@ -162,7 +162,7 @@ test('⑦ 红线：观测模块无任何控制面动作代码', () => {
 });
 
 test('⑧ 接线：metrics.js 增 additive supervisor 计数（不改既有字段）', () => {
-  const m = require(path.join(ROOT, 'host/server/libcore/metrics.js'));
+  const m = require(path.join(ROOT, 'libs/libcore/metrics.js'));
   m.resetMetrics();
   assert.equal(typeof m.recordSupervisorObservation, 'function');
   m.recordSupervisorObservation({ reasonCode: 'session_heartbeat_timeout' });

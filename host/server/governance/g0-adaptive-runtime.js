@@ -2,7 +2,7 @@
 
 const crypto = require('crypto');
 const contract = require('./g0/adaptive-runtime.json');
-const { isResourceSnapshotFresh } = require('../libcore/runtime-resource-snapshot');
+const { isResourceSnapshotFresh } = require('../../../libs/libcore/runtime-resource-snapshot');
 
 const ADAPTIVE_RUNTIME_VERSION = 1;
 const hash = (value) => crypto.createHash('sha256').update(JSON.stringify(value, Object.keys(value || {}).sort())).digest('hex');

@@ -15,7 +15,7 @@ function contentTypeWithCharset(filePath) {
 const multer = require('multer');
 
 const config = require('../config');
-const { safeJoinUnder } = require('../../server/libcore/path-safe');
+const { safeJoinUnder } = require('../../../libs/libcore/path-safe');
 const { requireTrustedDesktopOrigin } = require('../helpers/local-request-boundary');
 const { adjudicateImportSource } = require('../helpers/ui/drag-source-roots');
 const { contentTypeFor } = require('../helpers/web/content-type');
@@ -30,7 +30,7 @@ const TEMP_DIR = config.tempDir || '/tmp/petri-tmp';
 let _storage = null;
 function getStorage() {
   if (!_storage) {
-    const { getActiveStorage } = require('../../server/libcore/storage');
+    const { getActiveStorage } = require('../../../libs/libcore/storage');
     _storage = getActiveStorage();
   }
   return _storage;

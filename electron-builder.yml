@@ -110,11 +110,10 @@ extraResources:
       # UPG-P2-04：source map / lockfile 不参与运行时（与 afterPack pruner 双保险）
       - "!**/*.map"
       - "!**/package-lock.json"
-  # RUNTIME-HOTSWAP P7 打包真机演练前置修复：主进程 scheme.js / telemetry-funnel.js 经
-  # resolveCore('shared-packages', ...) 加载，打包态 resolveCoreRoot=Resources/host，
-  # 此前 extraResources 未复制该目录 → 主进程加载即 Cannot find module（打包态起不来）。
-  - from: ./host/shared-packages
-    to: host/shared-packages
+  # Petri 自有共享库根（libcore + shared-pack-assets + shared-telemetry）→ Resources/libs；
+  # 主进程 resolveLibs()/后端路径解析在打包态读 Resources/libs。
+  - from: ./libs
+    to: libs
     filter:
       - "**/*"
       - "!**/.DS_Store"

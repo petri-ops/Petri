@@ -9,7 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { ARTIFACT_SCHEMA_VERSION } = require('../../server/libcore/schema-versions');
+const { ARTIFACT_SCHEMA_VERSION } = require('../../../libs/libcore/schema-versions');
 const { validateResultStudioDescriptor } = require('../../server/domain/result-plugin-sdk');
 
 function createPluginManifestModule({ ensureScientificTaskConfirmationHookRegistered }) {
