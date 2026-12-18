@@ -27,15 +27,15 @@
 - `shared-telemetry`：本地漏斗事件白名单唯一真相；见 [`shared-telemetry/README.md`](./shared-packages/shared-telemetry/README.md)。
 - `std`：无依赖基础原语（`atomic-file` 原子 JSON 写、`is-plain-object`）；见 [`std/README.md`](./packages/std/README.md)。
 
-## shared-backend 的层级归属判定（为什么不进 `packages/`、也不新建 `backend/`）
+## shared-backend 的层级归属判定（现读：随行 libs/，待按依赖拆散）
 
-`host/shared-backend` 已是独立仓真源（`../petri-shared-backend`），但挂载点仍留在 `host/` 下，与 `packages/` 平级而非并入。这是有意判定，不是没剥干净：
+`host/shared-backend` 是指向 `../libs/shared-backend` 的符号链接；真源是**主仓随行代码**，不是独立仓。2026-12-18 曾短暂抽到本地独立仓 `../petri-shared-backend`，同日按 owner 裁决回迁——单消费者、不发布、宿主耦合，独立仓治理成本不划算。判定依据：
 
-- **与 `packages/` 不是一类**：`packages/` 19 包全是 `@petri/*` 命名空间的宿主无关 SDK（kernel@0.3.0、host-protocol@1.0.0…），可被第二宿主复用，受 kit-boundary 门禁约束（禁 `PETRI_*` / electron / 宿主路径字面量）。shared-backend 是 `petri-shared-backend@1.0.0 private`、**仅 Petri 本宿主**消费，允许宿主耦合（`PETRI_*` 注入 / `require('electron')` 降级 / `host/petri-server/R` 路径），gate 改为 source-integrity（真源完整 + 129 模块可加载 + 8 软链可达 + barrel 冻结）。并入 `packages/` 会让"宿主无关"的层纪律失效，并迫使真源里 56 处 `../../packages/*` 引用与全仓门禁重写，零功能收益。
-- **不新建顶层 `backend/`**：shared-backend 不是 petri-server 私有后端——实测消费者跨 `host/server`(118) / 主进程 `src`(29：`_db-singleton`、`plugin/runtime`、`main.js` 技能运行时、`ipc/ssh-host`) / `scripts`(43) / `test`(95) / `frontend`(6)，是**服务层共用标准库**。本仓 `host/` 是"本机运行侧"容器（服务层 `host/server` + `host/shared-backend` + `host/shared-packages`），与 `frontend/`（渲染侧）、`src/`（壳装配侧）并列；把它挪出 `host/` 等于把服务层劈两半，层表文档全要重写，同样零收益。
-- **"独立"已达成**：独立看的是真源位置、git/tag 自主、pin + gate 单源对齐——这三点已全部满足（独立仓 `@v1.0.0`、commit `f40391fca`、pin + `gate:shared-backend` 并入 prebuild/closeout、extraResources 从新仓复制）。主仓只留 41 字节符号链接门牌，不持有代码副本。挂载点叫什么不影响独立性。
+- **与 `packages/` 不是一类**：`packages/` 19 包全是 `@petri/*` 命名空间的宿主无关 SDK（kernel@0.3.0、host-protocol@1.0.0…），可被第二宿主复用，受 kit-boundary 门禁约束。shared-backend 是 `petri-shared-backend@1.0.0 private`、**仅 Petri 本宿主**消费，允许宿主耦合（`PETRI_*` 注入 / `require('electron')` 降级 / `host/petri-server/R` 路径）。并入 `packages/` 会让"宿主无关"的层纪律失效。
+- **不新建顶层 `backend/`**：shared-backend 不是 petri-server 私有后端——实测消费者跨 `host/server` / 主进程 `src` / `scripts` / `test` / `frontend`，是**服务层共用标准库**；本仓 `host/` 是"本机运行侧"容器，与 `frontend/`（渲染侧）、`src/`（壳装配侧）并列。
+- **为何留在 `libs/` 随行**：它是 Petri 专有内部标准库，单仓随行省心（无跨仓提交 + 更 pin + 冻结哈希成本）；`host/shared-backend` 链接保留是为了不改 346 处既有引用。
 
-将来若出现**第二宿主复用 shared-backend 领域服务**的真实需求，届时再按跨宿主包规范改造（去宿主耦合 + `@petri/*` 命名 + 迁 `packages/` 层），那是有收益的重构；在此之前维持现状。
+**下一步拆散**（`SHARED-BACKEND-DECOMPOSE-2026-12-18`，已规划）：188 文件按依赖事实拆——core 7 个多进程共用模块留真共享内核；domain 114 模块内部互引 157 次（不可按进程逐个拆）按内聚子域成组迁 `libs/` 子库；compat 14 shim 逐案退役；governance 3 个真零引用删除、其余归位。详见 `docs/shared-backend-decompose-plan-2026-12-18.md`。
 
 ## 兼容层与门禁
 

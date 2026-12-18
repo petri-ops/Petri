@@ -110,10 +110,10 @@ extraResources:
       # UPG-P2-04：source map / lockfile 不参与运行时（与 afterPack pruner 双保险）
       - "!**/*.map"
       - "!**/package-lock.json"
-  # RESULT-CORE-ORGANIZE 抽仓：shared-backend 真源迁至独立仓 ../petri-shared-backend，
-  # 主仓 host/shared-backend 为符号链接；打包从新仓权威源复制到 Resources/host/shared-backend，
-  # 保持 petri-server 的 ../../packages/* 与内置路径不变（与其他独立仓同构）。
-  - from: ../petri-shared-backend/shared-backend
+  # RESULT-CORE-REPATRIATE：shared-backend 收回主仓 libs/shared-backend（项目随行，不再独立仓）；
+  # host/shared-backend 为指向 libs 的符号链接；打包从主仓真源复制到 Resources/host/shared-backend，
+  # 保持 petri-server 的 ../../packages/* 与内置路径不变。
+  - from: ./libs/shared-backend
     to: host/shared-backend
     filter:
       - "**/*"

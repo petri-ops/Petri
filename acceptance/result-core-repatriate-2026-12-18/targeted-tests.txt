@@ -1,0 +1,73 @@
+[lint:ledger] warnings production 域下降 1447 → 1304（--update 可下调基线）
+[lint:ledger] warnings test 域下降 396 → 217（--update 可下调基线）
+[lint:ledger] warnings scripts 域下降 528 → 327（--update 可下调基线）
+[lint:ledger] 实际违规 170 处 / 台账 99 文件 114 条（逐条相等 114）；warnings 1848（P1304/T217/S327）
+[lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+✔ L0 hot-paths：组合 sha 确定性 + host 描述稳定（两次调用同值） (5.528083ms)
+✔ L0 hot-paths 负测：基线缺绑定字段 / sha 失配 / host 漂移逐项报因（fail-closed 要求重采） (2.548292ms)
+✔ L0 🔵对账：真实树合规（BLOCK-404 行=registry active；BLOCK-385 行带历史广播标注） (28.142375ms)
+✔ L0 🔵对账负测：🔵 行声称未注册 BLOCK active 且无历史标注 → 报警；带「不占串行槽位」标注 → 放行 (24.61975ms)
+✔ L0-7 负测：未登记 >700 行文件（发现器）→ 必红并指向 --write 入册 (0.30275ms)
+✔ L0-7 负测：L0 入册文件行数上涨 → 棘轮红；CSS 字节上涨 → 字节棘轮红；L0 文件不再要求预算例外 (0.17275ms)
+✔ L0-7 实测：发现器当次读数 ≥30 且全部已入基线（真实树一致） (438.275208ms)
+✔ L0-43 计数器：注释里的 includes 不计；src/source 变量断言可复算；普通数组 includes 不计 (0.1965ms)
+✔ L0-43 负测：新增带断言测试文件 / 已冻结文件加断言 → 红；清零/0 命中新文件 → 放行（改进） (0.158959ms)
+✔ L0-43 实测：基线读数只减不增（2026-12-16 重冻口径 39 文件 / 133 处） (0.712209ms)
+✔ L0-6 负测：手改 count（实际>账本）→ 红；代码修复后账本滞后（实际<账本）→ 红指向 prune (0.188333ms)
+✔ L0-6 负测：warnings 任一域上涨 → 红；下降只提示；基线缺席 fail-closed (0.08475ms)
+✔ L0-6 实测：warnings 分域基线在场且三域数字 = 当次 eslint 读数 (0.2785ms)
+✔ L0-8 单源 JSON：字段齐备且与活源一致（文档引用一律以此为准） (3.885083ms)
+✔ L0-8 用户资产守卫：真实树 exit 0（保护路径零 tracked/staged 命中，台账只增） (160.841334ms)
+✔ knip 保留面棘轮：当前工作区无新增死代码（基线即真相） (5910.068833ms)
+✔ pack-kit-repo.pin.json 与 host/packages/pack-sdk 包级符号链接一致 (4.9965ms)
+✔ gate:pack-kit 脚本通过 (188.216042ms)
+✔ Petri 侧 shim 加载 kit 模块（零副本），kernelVersion 注入 Petri 根版本 (16.931916ms)
+✔ pack-registry adapter：PETRI_PACK_DIRS 发现面留在宿主 adapter (42.823042ms)
+✔ 前端目录：artifact-core 在场，result-studio 旧目录已退场 (1.874417ms)
+✔ 前端代码面无残留 components/result-studio import 路径 (1097.318667ms)
+✔ shared-backend 四区切分：根目录只剩 index.js + package.json + 四区 (1.791958ms)
+✔ barrel 导出面冻结：仅 configure + initSharedBackend (7.378084ms)
+✔ result-studio-* 模块已去 -studio 后缀并入 domain/result-* (91.548458ms)
+✔ 两个零引用死文件已删除 (0.315708ms)
+✔ pack 与工具分类：packs/result 在场，result-studio 旧名退场 (3.640625ms)
+✔ skill-kit-repo.pin.json 与 host/packages/skill-sdk 包级符号链接一致 (1.5565ms)
+✔ gate:skill-kit 脚本通过 (201.458334ms)
+✔ Petri 侧 adapter 为薄壳（零实现副本），宿主注入面由 skill-kit-config 集中提供 (5.86575ms)
+✔ 宿主注入生效：内置技能发现 / PETRI_USER_DATA_DIR 口径 / 偏好落点与形状表单源 (66.306625ms)
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+✔ impact map validates and classifies the current script inventory (253.999208ms)
+✔ result studio backend changes select one deduplicated domain bundle (13.367625ms)
+✔ frontend source changes produce related frontend inputs and required gates (0.896416ms)
+✔ frontend Vitest inputs stay out of the Node impact bundle (1.337583ms)
+✔ SDC1 scripts have one maintained classification and select the focused gateway test (1.772333ms)
+✔ Result Studio Agent production wiring selects binding and prompt regressions (4.064584ms)
+✔ low-level Git and interceptor changes keep their domain-specific test scopes (2.3715ms)
+✔ documentation changes select docs governance without scientific tests (1.085708ms)
+✔ stored acceptance evidence selects its reader and never blocks on unmapped paths (19.118292ms)
+✔ every acceptance file on disk is classified — evidence dirs must be registered in the impact map (1308.770041ms)
+✔ P5 producer and source-bound evidence select the complete scientific-editing contract bundle (2.787625ms)
+✔ P6 UI-110 producer and evidence select direct trace, transport, and redaction regressions (2.875458ms)
+✔ P6 runtime durability and resource paths select their direct regressions (1.363458ms)
+✔ P6 real restart and Electron prototypes select their own bounded regressions (0.678709ms)
+✔ future canonical P6 product producer and evidence fail closed into the complete component bundle (3.286ms)
+✔ every representative P6 bound runtime ancestor selects the canonical source verifier (9.27225ms)
+✔ directly edited tests are included and unknown production paths fail closed (1.580458ms)
+✔ BLOCK-106 回归钉：启动性能规则声明的 vitest 文件不进 node --test 集合 (0.640333ms)
+✔ impact-map 声明的每一条 vitest 文件都只能走前端通道（防复发全量扫描） (281.622ms)
+✔ duplicate impact rule ids fail closed instead of silently merging (0.317584ms)
+✔ the committed impact map has no duplicate rule ids (2.19125ms)
+✔ L0-4 fail-closed：未登记生产路径 → 升级全量 Node/前端检查（≥1 项测试执行）且 exit≠0（蓝图 L-75） (2.842792ms)
+✔ W8-09 barrel 仍导出 configure（消费者的唯一用途） (28.514834ms)
+✔ W8-09 agentWorkflow 由 configure 内部直引消费（A-003 注入不得删） (0.854625ms)
+✔ W8-09 导出面冻结（收敛后）：2 导出 configure + initSharedBackend (1.878667ms)
+ℹ tests 56
+ℹ suites 0
+ℹ pass 56
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6106.32575

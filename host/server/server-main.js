@@ -77,9 +77,9 @@ try {
 // 断点1（分仓前置）：把 petri-server 自己的 config + ai-usage 实现注入 shared-backend。
 // 这样执行器/storage 读 config-helper.getConfig() 拿到真 config（不走 env fallback），
 // llm-providers 调 aiUsageHelper.recordAiUsage() 能真正写库。
-// 注意：require('../shared-backend') 走相对路径解析到 barrel（Step 1 建的 index.js）；
-// 不能用 require('shared-backend')——package name 是 petri-shared-backend，解析不到。
-// 分仓后此处改成 require('@petri/shared-backend')。
+// 注意：require('../shared-backend') 走相对路径解析到 barrel；真源在 libs/shared-backend，
+// host/shared-backend 为指向它的符号链接。不能用 require('shared-backend')——
+// package name 是 petri-shared-backend，解析不到。
 try {
   const aiUsageImpl = require('./helpers/ai-usage');
   require('../shared-backend').configure({

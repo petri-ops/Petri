@@ -10,11 +10,47 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 277,
+    "documentCount": 279,
     "lastUpdated": "2026-12-18",
-    "managedMarkdown": 249
+    "managedMarkdown": 251
   },
   "documents": [
+    {
+      "id": "RESULT-CORE-REPATRIATE-2026-12-18",
+      "path": "docs/result-core-repatriate-plan-2026-12-18.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "result-core-repatriate",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-18",
+      "lastVerifiedAt": "2026-12-18",
+      "tags": [
+        "shared-backend",
+        "repatriate",
+        "work-package"
+      ],
+      "notes": "shared-backend 从独立仓回迁主仓 libs/（真源 188 文件），撤销 pin/gate/prebuild/closeout/extraResources 接线，基线同步（knip/eslint/post-k7/impact-map），346 处引用零改动。定向 56/56、prebuild 绿、docs/ui 绿；closeout 除 9 条既有红外全绿。证据 acceptance/result-core-repatriate-2026-12-18/。G0 永久 maintained · G1 进行中（六序按令推进）。"
+    },
+    {
+      "id": "SHARED-BACKEND-DECOMPOSE-2026-12-18",
+      "path": "docs/shared-backend-decompose-plan-2026-12-18.md",
+      "kind": "work-package",
+      "status": "planned",
+      "canonical": true,
+      "truthDomain": "shared-backend-decompose",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-18",
+      "tags": [
+        "shared-backend",
+        "decompose",
+        "refactor",
+        "work-package"
+      ],
+      "notes": "规划包（用户发令「拆散优化就是目前要做的事情 能否规划一下立包搞定」）：基于 188 文件依赖实测（domain 内部互引 157 次、core 7 个多进程共用、3 个真零引用），W1 core 精简 / W2 domain 按内聚子域成组拆分成 libs/ 子库 / W3 compat 退役 / W4 governance 归位 / W5 引用重写+基线+收口。红线=按依赖聚类不按进程拆文件、整组搬迁。前置 RESULT-CORE-REPATRIATE 收口。"
+    },
     {
       "id": "SHARED-BACKEND-EXTRACT-2026-12-18",
       "path": "docs/shared-backend-extract-plan-2026-12-18.md",

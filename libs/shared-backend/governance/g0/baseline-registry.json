@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "registryId": "petri-g0-baseline-registry",
+  "currentBaselineId": "g0-baseline-v1",
+  "baselines": [
+    {
+      "baselineId": "g0-lf0-establishing-0.1",
+      "baselineVersion": "0.1.0",
+      "lifecycleStatus": "establishing",
+      "qualificationStatus": "not_yet_qualified",
+      "manifestRef": "git:fbd36fd:host/shared-backend/g0/baseline-manifest.json",
+      "constitutionRef": "host/shared-backend/g0/constitution.json",
+      "supportMatrixRef": "git:fbd36fd:host/shared-backend/g0/support-matrix.json",
+      "introducedBy": "G0-LF0",
+      "readableProjectMajorRange": {
+        "minimum": 0,
+        "maximum": 0
+      }
+    },
+    {
+      "baselineId": "g0-first-wave-establishing-0.2",
+      "baselineVersion": "0.2.0",
+      "lifecycleStatus": "establishing",
+      "qualificationStatus": "not_yet_qualified",
+      "manifestRef": "host/shared-backend/g0/baseline-manifest.json",
+      "constitutionRef": "host/shared-backend/g0/constitution.json",
+      "supportMatrixRef": "host/shared-backend/g0/support-matrix.json",
+      "introducedBy": "G0-FIRST-WAVE",
+      "readableProjectMajorRange": {
+        "minimum": 0,
+        "maximum": 0
+      }
+    },
+    {
+      "baselineId": "g0-second-wave-establishing-0.3",
+      "baselineVersion": "0.3.0",
+      "lifecycleStatus": "establishing",
+      "qualificationStatus": "not_yet_qualified",
+      "manifestRef": "host/shared-backend/g0/baseline-manifest.json",
+      "constitutionRef": "host/shared-backend/g0/constitution.json",
+      "supportMatrixRef": "host/shared-backend/g0/support-matrix.json",
+      "introducedBy": "G0-SECOND-WAVE",
+      "readableProjectMajorRange": {
+        "minimum": 0,
+        "maximum": 0
+      }
+    },
+    {
+      "baselineId": "g0-third-wave-establishing-0.4",
+      "baselineVersion": "0.4.0",
+      "lifecycleStatus": "establishing",
+      "qualificationStatus": "not_yet_qualified",
+      "manifestRef": "host/shared-backend/g0/baseline-manifest.json",
+      "constitutionRef": "host/shared-backend/g0/constitution.json",
+      "supportMatrixRef": "host/shared-backend/g0/support-matrix.json",
+      "introducedBy": "G0-THIRD-WAVE",
+      "readableProjectMajorRange": {"minimum": 0, "maximum": 0}
+    },
+    {
+      "baselineId": "g0-fourth-wave-establishing-0.5",
+      "baselineVersion": "0.5.0",
+      "lifecycleStatus": "establishing",
+      "qualificationStatus": "not_yet_qualified",
+      "manifestRef": "host/shared-backend/g0/baseline-manifest.json",
+      "constitutionRef": "host/shared-backend/g0/constitution.json",
+      "supportMatrixRef": "host/shared-backend/g0/support-matrix.json",
+      "introducedBy": "G0-FOURTH-WAVE",
+      "readableProjectMajorRange": {"minimum": 0, "maximum": 0}
+    },
+    {
+      "baselineId": "g0-fifth-wave-establishing-0.6",
+      "baselineVersion": "0.6.0",
+      "lifecycleStatus": "establishing",
+      "qualificationStatus": "not_yet_qualified",
+      "manifestRef": "host/shared-backend/g0/baseline-manifest.json",
+      "constitutionRef": "host/shared-backend/g0/constitution.json",
+      "supportMatrixRef": "host/shared-backend/g0/support-matrix.json",
+      "introducedBy": "G0-FIFTH-WAVE",
+      "readableProjectMajorRange": {"minimum": 0, "maximum": 0}
+    },
+    {
+      "baselineId": "g0-baseline-v1",
+      "baselineVersion": "1.1.1",
+      "lifecycleStatus": "maintained",
+      "qualificationStatus": "qualified",
+      "manifestRef": "host/shared-backend/g0/baseline-manifest.json",
+      "constitutionRef": "host/shared-backend/g0/constitution.json",
+      "supportMatrixRef": "host/shared-backend/g0/support-matrix.json",
+      "qualificationDecisionRef": "acceptance/g0-qualification/qualification-decision.json",
+      "qualificationLedgerRef": "acceptance/g0-qualification/evidence-ledger.json",
+      "introducedBy": "G0-LF12 core qualification + G0-RS-P0 support-scope correction",
+      "qualifiedFromBaselineId": "g0-fifth-wave-establishing-0.6",
+      "readableProjectMajorRange": {"minimum": 0, "maximum": 1}
+    }
+  ]
+}
