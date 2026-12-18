@@ -1,0 +1,51 @@
+=== docs:reconcile ===
+
+> petri-desktop@0.0.7 docs:reconcile
+> node scripts/docs-governance.mjs --reconcile
+
+[docs:reconcile] read-only report; no files were moved or deleted
+  Registered: 285
+  Unregistered: 0
+  Archive candidates: 0
+  Retained completed references: 183
+  Manual review: 0
+  Validation issues: 0
+=== docs:check ===
+
+> petri-desktop@0.0.7 docs:check
+> node scripts/docs-governance.mjs --check
+
+[docs:check] PASS (285 registered documents)
+[audit-ledger] 86KB > 50KB 保留阈——npm run audit:compact 幂等自稳（closeout 首步已自动执行）。
+=== ui:audit:check ===
+
+> petri-desktop@0.0.7 ui:audit:check
+> node scripts/check-ui-productization-audit.mjs
+
+[ui-audit] 同步检查通过；Git 历史已有 689 个带实现证据的 UI 问题编号
+=== hygiene:check ===
+   acceptance/ci-recheck-2026-12-18/ci-run-692-raw.json
+   acceptance/ci-recheck-2026-12-18/ci-run-692.json
+   acceptance/ci-recheck-2026-12-18/ci-run-latest-raw.json
+   acceptance/ci-recheck-2026-12-18/ci-run-latest.json
+   acceptance/ci-recheck-2026-12-18/hk01-green.txt
+   acceptance/ci-recheck-2026-12-18/hk01-red.txt
+   acceptance/ci-recheck-2026-12-18/targeted-tests.txt
+   docs/ci-provision-hygiene-plan-2026-12-18.md
+   docs/ci-recheck-plan-2026-12-18.md
+   test/ci-recheck-2026-12-18.test.mjs
+
+== 卫生检查结果: PASS ==
+=== impact-map contract tests ===
+✔ impact-map 声明的每一条 vitest 文件都只能走前端通道（防复发全量扫描） (141.823125ms)
+✔ duplicate impact rule ids fail closed instead of silently merging (0.313125ms)
+✔ the committed impact map has no duplicate rule ids (2.036833ms)
+✔ L0-4 fail-closed：未登记生产路径 → 升级全量 Node/前端检查（≥1 项测试执行）且 exit≠0（蓝图 L-75） (1.574875ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 977.651625

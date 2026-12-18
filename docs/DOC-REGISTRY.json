@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 283,
+    "documentCount": 285,
     "lastUpdated": "2026-12-18",
-    "managedMarkdown": 255
+    "managedMarkdown": 257
   },
   "documents": [
     {
@@ -6149,6 +6149,44 @@
       ],
       "registeredAt": "2026-12-17",
       "notes": "主仓可独立件全量抽离（completed · 用户发令「能独立的都独立」→「行！冲」批准 D-1～D-6）：E0 基线 → E1 ../petri-pack-kit（@petri/pack-sdk，含 shared-pack-assets 并入）→ E2 ../petri-shell-kit（@petri/electron-backend + @petri/electron-security）→ E3 ../petri-skill-kit（@petri/skill-sdk）→ E4 ../petri-host-sdk 新包 @petri/host-executors（0.1.0-preview.0，6 个 1.0 冻结包不动）→ E5 ../petri-copilot-ui（@petri/copilot-ui）→ E6 全仓 pin/gate/符号链接 19/closeout/build 收口。目标达成 3 仓 13 包 → 7 仓 19 包；不发布/不建远端/零新第三方依赖；shared-telemetry 与产品业务留守。G0 永久 maintained · G1 进行中（六序按令推进）。"
+    },
+    {
+      "id": "CI-RECHECK-2026-12-18",
+      "path": "docs/ci-recheck-plan-2026-12-18.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "ci-recheck",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-19",
+      "lastVerifiedAt": "2026-12-19",
+      "tags": [
+        "ci",
+        "verification",
+        "provision",
+        "work-package"
+      ],
+      "notes": "CI 复核（验证型工作包，零产品代码）：用户发令「开始 CI-RECHECK」承接 next-phase-e2e-prompt §2 候选 A。只读核对确认镜像上传后 provision 转绿（run 692=50315048693 provision 404 failure → 上传后新 run 50333798512 provision success）；绿后披露 hygiene:check 死链新红（5 条 host/packages 软链指向 CI 未 provision 的 4 仓），按完成标准第二分支「按归属另立包」登记 CI-PROVISION-HYGIENE-2026-12-18（planned）；未 rerun/未改 provision action/未放宽 hygiene/零产品代码。HK-01 5/5（红→绿）+ 定向门 + closeout。证据 acceptance/ci-recheck-2026-12-18/。G0 永久 maintained · G1 进行中（六序按令推进）。"
+    },
+    {
+      "id": "CI-PROVISION-HYGIENE-2026-12-18",
+      "path": "docs/ci-provision-hygiene-plan-2026-12-18.md",
+      "kind": "work-package",
+      "status": "planned",
+      "canonical": true,
+      "truthDomain": "ci-provision-hygiene",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-19",
+      "tags": [
+        "ci",
+        "provision",
+        "hygiene",
+        "planned",
+        "owner-gated"
+      ],
+      "notes": "由 CI-RECHECK-2026-12-18 绿后新红另立（只落档不发令、未开工）：desktop-ci hygiene:check 在干净 checkout 报 5 条 host/packages 死链，归属 provision action 仅 3 仓 vs MAIN-REPO-EXTRACT 后 7 仓。拟议 provision 扩到 7 仓 + owner 上传 4 仓镜像（外部动作/新裁决点，需 owner 凭据与发令，Agent 不代行）。完成语义 HK-01 + CI static gates 全绿 + 证据 acceptance/ci-provision-hygiene-<date>/。"
     }
   ],
   "lastUpdated": "2026-12-18"

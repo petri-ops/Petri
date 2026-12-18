@@ -1,0 +1,11 @@
+{
+  "databaseId": 50315048693,
+  "headSha": "579d149af3bb829379ae0764f814bd6b9956baf4",
+  "displayTitle": "REFACTOR: SERVER-PROMOTE-2026-12-18",
+  "status": "completed",
+  "conclusion": "failure",
+  "provisionStep": "failure",
+  "provisionError": "curl: (22) The requested URL returned error: 404 — packages-<pin>.tar.gz 镜像未上传",
+  "downstreamSteps": "skipped (static gates / platform / impact-map / phase7 / build:spa)",
+  "note": "上传镜像前跑的 run；与交接提示词 §1 基线一致。"
+}

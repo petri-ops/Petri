@@ -1,0 +1,13 @@
+{
+  "databaseId": 50333798512,
+  "headSha": "d549b90863bdeacdb7e97dd9f830a77707812557",
+  "displayTitle": "DOC: NEXT-PHASE-PROMPT-2026-12-18 交接落档",
+  "status": "completed",
+  "conclusion": "failure",
+  "event": "push",
+  "provisionStep": "success",
+  "staticGatesStep": "failure",
+  "staticGatesFailure": "hygiene:check FAIL — 5 条 host/packages 死符号链接（CI checkout 未 provision 4 个 sibling 仓）",
+  "downstreamSteps": "skipped (platform / impact-map / phase7 / build:spa / frontend)",
+  "note": "镜像上传后由新 push 自然触发的复核 run；CI-RECHECK 的目标步骤 provision 已转绿；失败点前移到 hygiene。"
+}

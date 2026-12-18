@@ -1,0 +1,108 @@
+✖ provision 转绿证据在场（run 692 失败 / run 50333798512 provision success） (1.00175ms)
+✖ 新红归属：5 条死链 + 本地 PASS → CI-only，归属 7 仓 vs provision 3 仓 (0.234542ms)
+✖ 另立包：CI-PROVISION-HYGIENE plan 存在、status=planned、owner 门槛 + 未开工 (3.385917ms)
+✖ 六件套回写：plan/roadmap/handoff/AUDIT-LOG/DOC-REGISTRY/README 在场，UI 台账 N/A (2.118458ms)
+✖ 红线守住：未 rerun、未改 provision action（仍 3 仓）、G0 用语恰一次 (0.684375ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.458417
+
+✖ failing tests:
+
+test at test/ci-recheck-2026-12-18.test.mjs:27:1
+✖ provision 转绿证据在场（run 692 失败 / run 50333798512 provision success） (1.00175ms)
+  Error: ENOENT: no such file or directory, open '/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ci-recheck-2026-12-18/REPORT.md'
+      at Object.readFileSync (node:fs:441:20)
+      at /Applications/WorkBuddy AI.app/Contents/Resources/app.asar.unpacked/cli/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:49
+      at callWithoutOpenInstrumentation (/Applications/WorkBuddy AI.app/Contents/Resources/app.asar.unpacked/cli/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:602:16)
+      at Object.wrappedReadFileSync [as readFileSync] (/Applications/WorkBuddy AI.app/Contents/Resources/app.asar.unpacked/cli/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:12)
+      at read (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ci-recheck-2026-12-18.test.mjs:23:26)
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ci-recheck-2026-12-18.test.mjs:28:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ci-recheck-2026-12-18/REPORT.md'
+  }
+
+test at test/ci-recheck-2026-12-18.test.mjs:45:1
+✖ 新红归属：5 条死链 + 本地 PASS → CI-only，归属 7 仓 vs provision 3 仓 (0.234542ms)
+  Error: ENOENT: no such file or directory, open '/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ci-recheck-2026-12-18/REPORT.md'
+      at Object.readFileSync (node:fs:441:20)
+      at /Applications/WorkBuddy AI.app/Contents/Resources/app.asar.unpacked/cli/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:49
+      at callWithoutOpenInstrumentation (/Applications/WorkBuddy AI.app/Contents/Resources/app.asar.unpacked/cli/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:602:16)
+      at Object.wrappedReadFileSync [as readFileSync] (/Applications/WorkBuddy AI.app/Contents/Resources/app.asar.unpacked/cli/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:12)
+      at read (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ci-recheck-2026-12-18.test.mjs:23:26)
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ci-recheck-2026-12-18.test.mjs:46:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ci-recheck-2026-12-18/REPORT.md'
+  }
+
+test at test/ci-recheck-2026-12-18.test.mjs:59:1
+✖ 另立包：CI-PROVISION-HYGIENE plan 存在、status=planned、owner 门槛 + 未开工 (3.385917ms)
+  AssertionError [ERR_ASSERTION]: registry 条目存在
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ci-recheck-2026-12-18.test.mjs:61:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/ci-recheck-2026-12-18.test.mjs:73:1
+✖ 六件套回写：plan/roadmap/handoff/AUDIT-LOG/DOC-REGISTRY/README 在场，UI 台账 N/A (2.118458ms)
+  AssertionError [ERR_ASSERTION]: CI-RECHECK registry 条目存在
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ci-recheck-2026-12-18.test.mjs:75:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/ci-recheck-2026-12-18.test.mjs:91:1
+✖ 红线守住：未 rerun、未改 provision action（仍 3 仓）、G0 用语恰一次 (0.684375ms)
+  Error: ENOENT: no such file or directory, open '/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ci-recheck-2026-12-18/REPORT.md'
+      at Object.readFileSync (node:fs:441:20)
+      at /Applications/WorkBuddy AI.app/Contents/Resources/app.asar.unpacked/cli/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:49
+      at callWithoutOpenInstrumentation (/Applications/WorkBuddy AI.app/Contents/Resources/app.asar.unpacked/cli/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:602:16)
+      at Object.wrappedReadFileSync [as readFileSync] (/Applications/WorkBuddy AI.app/Contents/Resources/app.asar.unpacked/cli/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:12)
+      at read (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ci-recheck-2026-12-18.test.mjs:23:26)
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ci-recheck-2026-12-18.test.mjs:99:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ci-recheck-2026-12-18/REPORT.md'
+  }

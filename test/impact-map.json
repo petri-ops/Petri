@@ -10029,6 +10029,22 @@
       ]
     },
     {
+      "id": "ci-recheck",
+      "note": "CI-RECHECK-2026-12-18：provision 转绿核对 + 绿后 hygiene 死链新红按归属另立 CI-PROVISION-HYGIENE（planned）。",
+      "patterns": [
+        "docs/ci-recheck-plan-2026-12-18.md",
+        "docs/ci-provision-hygiene-plan-2026-12-18.md",
+        "acceptance/ci-recheck-2026-12-18/**",
+        "test/ci-recheck-2026-12-18.test.mjs"
+      ],
+      "tests": [
+        "test/ci-recheck-2026-12-18.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
       "id": "ui-ledger-reconcile",
       "note": "UI-LEDGER-RECONCILE-2026-12-18：UI 台账状态词归位（15 条已闭合标题追加终态标注；分诊债 21→6；零代签）。",
       "patterns": [

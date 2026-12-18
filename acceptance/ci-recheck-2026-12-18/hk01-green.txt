@@ -1,0 +1,13 @@
+✔ provision 转绿证据在场（run 692 失败 / run 50333798512 provision success） (1.498959ms)
+✔ 新红归属：5 条死链 + 本地 PASS → CI-only，归属 7 仓 vs provision 3 仓 (0.378125ms)
+✔ 另立包：CI-PROVISION-HYGIENE plan 存在、status=planned、owner 门槛 + 未开工 (2.477458ms)
+✔ 六件套回写：plan/roadmap/handoff/AUDIT-LOG/DOC-REGISTRY/README 在场，UI 台账 N/A (3.974375ms)
+✔ 红线守住：未 rerun、未改 provision action（仍 3 仓）、G0 用语恰一次 (0.392125ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.516208
