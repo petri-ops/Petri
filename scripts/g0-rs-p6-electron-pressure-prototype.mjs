@@ -44,11 +44,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const Database = require('better-sqlite3');
 const { createResultStudioRepository } = require(path.join(
   ROOT,
-  'host/shared-backend/domain/result-repository.js',
+  'host/server/domain/result-repository.js',
 ));
 const { getResultStudioRuntimeLease } = require(path.join(
   ROOT,
-  'host/shared-backend/domain/result-runtime-lease.js',
+  'host/server/domain/result-runtime-lease.js',
 ));
 
 const DRIVER_PATH = path.join(ROOT, 'scripts/g0-rs-p6-electron-pressure-driver.cjs');
@@ -94,14 +94,14 @@ const EXTRA_SOURCE_PATHS = Object.freeze([
   'test/g0-rs-p6-electron-pressure-prototype.test.mjs',
   'host/server/helpers/tools-executor.js',
   'host/server/routes/result-studio.js',
-  'host/shared-backend/domain/result-changeset-service.js',
-  'host/shared-backend/domain/result-compare-service.js',
-  'host/shared-backend/domain/result-lifecycle.js',
-  'host/shared-backend/domain/result-repository.js',
-  'host/shared-backend/domain/result-runtime-lease.js',
-  'host/shared-backend/domain/result-resource-summary.js',
-  'host/shared-backend/domain/result-table-query.js',
-  'host/shared-backend/core/tool-resource-sampler.js',
+  'host/server/domain/result-changeset-service.js',
+  'host/server/domain/result-compare-service.js',
+  'host/server/domain/result-lifecycle.js',
+  'host/server/domain/result-repository.js',
+  'host/server/domain/result-runtime-lease.js',
+  'host/server/domain/result-resource-summary.js',
+  'host/server/domain/result-table-query.js',
+  'host/server/libcore/tool-resource-sampler.js',
   'src/backend-health.js',
   'frontend/src/components/result-studio/ResultStudioChangeSetPanel.tsx',
   'frontend/src/components/result-studio/ScientificInteractionViewer.tsx',

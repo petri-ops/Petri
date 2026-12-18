@@ -1,6 +1,6 @@
 /**
  * W8-20 — RS 退役后仍被 7 个活模块依赖、此前唯一无直接测试的模块：
- * host/shared-backend/domain/result-private-path.js 契约测试（零生产改动）。
+ * host/server/domain/result-private-path.js 契约测试（零生产改动）。
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -18,7 +18,7 @@ const {
   inspectPrivateEntry,
   createPrivateFileExclusiveSync,
   removePrivatePathSync,
-} = require('../host/shared-backend/domain/result-private-path.js');
+} = require('../host/server/domain/result-private-path.js');
 
 function fixture(t) {
   const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'rs-private-path-'));

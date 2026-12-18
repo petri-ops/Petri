@@ -34,7 +34,7 @@ test('收尾2：core 三层结构与 packages 9 个子包 README 齐全', () => 
   const coreReadme = read('host/README.md');
   assert.ok(coreReadme.includes('host/packages/'));
   assert.ok(coreReadme.includes('host/server/'));
-  assert.ok(coreReadme.includes('host/shared-backend/'));
+  assert.ok(coreReadme.includes('host/server/libcore/'));
   // MAIN-REPO-EXTRACT E5：shared-copilot 已抽离至独立仓 ../petri-copilot-ui（host/packages/copilot-ui 符号链接）；
   // 余下 8 个主仓包（host/packages 6 内核/host + 2 共享包）。
   const packages = ['kernel','kernel-adapters','kernel-cli','kernel-sdk-ts','shared-config','shared-pack-assets','shared-telemetry','std'];
@@ -57,7 +57,7 @@ test('收尾3：canonical JSON/helper/常量/导出清理落地且边界不破',
   assert.ok(stableStringify(deep).includes('[object Object]'), 'depth guard 必须生效');
   for (const rel of [
     'host/packages/kernel/loop/loop-contract.js', 'host/packages/kernel/harness/harness-state.js',
-    'host/shared-backend/domain/artifact-profiles.js', 'host/shared-backend/domain/result-ref-transaction-schema.js',
+    'host/server/domain/artifact-profiles.js', 'host/server/domain/result-ref-transaction-schema.js',
     'host/server/helpers/automation/workflow-script.js', 'host/server/helpers/scene3d.js',
   ]) {
     const text = read(rel);

@@ -40,7 +40,7 @@ const {
   projectDirectEnrichmentSubgraph,
 } = require('../host/server/packs/result/result-edit-tools');
 const { normalizePluginManifest } = require('../host/server/plugin-loader');
-const { computeExecutionProvenanceHash } = require('../host/shared-backend/domain/execution-provenance');
+const { computeExecutionProvenanceHash } = require('../host/server/domain/execution-provenance');
 
 function makeJob(projectId = 'p_1') {
   const provenance = {

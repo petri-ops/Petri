@@ -47,8 +47,8 @@ const SOURCE_FILES = Object.freeze([
   'scripts/g0-rs-p7-cdp.cjs',
   'scripts/g0-rs-p6-ui110-driver.cjs',
   'scripts/g0-rs-p5-acceptance.mjs',
-  'host/shared-backend/domain/result-qualification.js',
-  'host/shared-backend/domain/result-evidence-bundle.js',
+  'host/server/domain/result-qualification.js',
+  'host/server/domain/result-evidence-bundle.js',
   // git-repository-consent-schema.js removed by UI-462 (existing-repository retirement)
   'src/migrations/004_git_repository_consent.sql',
   'host/server/helpers/ai-settings.js',
@@ -81,7 +81,7 @@ const {
   RESULT_STUDIO_PRODUCT_TRACE_VERSION,
   RESULT_STUDIO_QUALIFICATION_VERSION,
   evaluateResultStudioQualification,
-} = require('../host/shared-backend/domain/result-qualification');
+} = require('../host/server/domain/result-qualification');
 const { runProductTrace } = require('./g0-rs-p6-ui110-driver.cjs');
 const {
   connectToPackagedPage,

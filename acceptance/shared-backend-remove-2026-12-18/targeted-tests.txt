@@ -1,0 +1,355 @@
+[a1.hk01.probe] probe
+✔ A1 HK-01：首批四文件与 UPG-P0-04 拆分模块零裸 catch / 零空 .catch(() => {}) (8.121625ms)
+✔ A1 HK-01：fail-soft 保留且注释清晰（吞错理由可追） (3.863084ms)
+✔ A1 HK-01：用户可见失败路径走既有 error-log + reasonCode (8.797584ms)
+✔ A1 HK-01：零新依赖——error-log 为既有单源 (48.489333ms)
+✔ A1 HK-01：reasonCode + 上下文真实落 error-log JSONL（复用 OB-004 写盘链） (367.564375ms)
+✔ A2-WAVE1 低风险目标文件 console 定向清零（仅留已登记残留） (29.779625ms)
+✔ A2-WAVE1 每个目标文件引入可解析的结构化 logger 单源并实际使用 (25.91975ms)
+✔ A2-WAVE1 绝对不动面计数原样保留（桥接链 / 第二波同文件 / 注释默认值） (1.926625ms)
+✔ A2-WAVE1 console ratchet 只减不增（无新增文件/新增调用） (1443.242917ms)
+▶ A3-D1 · 注入边界 frequency_rebound 冻结
+  ✔ 1 rollback → 剔除本轮注入，冻结理由随 verdict 留痕 (5.113916ms)
+  ✔ 2 degrade（频率持平）不冻结、保持注入（D2） (0.129625ms)
+  ✔ 3 keep（频率下降 / 零复发）不冻结、保持注入 (0.075708ms)
+  ✔ 4 混合批量：只剔除 rollback，其余保序注入 (0.398625ms)
+  ✔ 5 verifier 读失败 ok:false → fail-open 注入（不误伤） (9.094458ms)
+  ✔ 6 verifier 抛错 → fail-open 且不影响主链（fail-soft） (0.220625ms)
+  ✔ 7 空 / 非数组输入 → 零注入零冻结 (0.115459ms)
+✔ A3-D1 · 注入边界 frequency_rebound 冻结 (16.238625ms)
+▶ A3-D1 · 真源判据 + 真实 SQLite 接线
+  ✔ 8 rollback 唯一来源是 judgeFrequency 的 frequency_rebound（不改判据本体） (0.121125ms)
+  ✔ 9 真实 verifyLessonFrequency：rebound 剔除 / degrade 注入 / DB status 全不变（D3） (238.159958ms)
+✔ A3-D1 · 真源判据 + 真实 SQLite 接线 (238.41275ms)
+▶ A3-D1 · D2–D5 边界 + 零新依赖 + 接线位置
+  ✔ 10 不改 DB status：guard 无 rollbackLesson / UPDATE / status 写入（D3） (0.340584ms)
+  ✔ 11 不纳入 LEARNINGS 回读、不给 MEMORY 加频率门（D4/D5） (0.166125ms)
+  ✔ 12 红线表一字不改：owner:code / FORBIDDEN / ALLOWLIST 原样在场 (0.182666ms)
+  ✔ 13 零新依赖：新增 guard 为纯模块（零 require / 零 import） (0.100709ms)
+  ✔ 14 agent-runner 注入边界：先 guard 后写 selfEvolutionLessons (0.051667ms)
+✔ A3-D1 · D2–D5 边界 + 零新依赖 + 接线位置 (1.010417ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T08-02-53-233Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+✅ [2026-12-18T08:02:54.181Z] [executors] registered: r
+✅ [2026-12-18T08:02:54.182Z] [executors] registered: python
+✅ [2026-12-18T08:02:54.184Z] [storage] registered: local
+✅ [2026-12-18T08:02:54.184Z] [storage] capabilities declared: local
+✅ [2026-12-18T08:02:54.184Z] [storage] active: local
+✔ F1 契约① plan/bind 链：bind 链形成点注册 pending revision 后，下游可跑且 saveWorkflowGraph 产生 2 节点 1 边 (1214.806875ms)
+✔ F1 契约② 链形成点注册 = pending ChangeSet + preview revisions：绝不自动 adopt，is_current 语义不被触碰 (759.87925ms)
+✔ F1 契约③ 幂等：同 job 重复触发链形成点注册，Revision/ChangeSet 均不翻倍 (619.107875ms)
+✔ F1 契约④ selection→enrichment：selection 链形成点注册 pending revision 后，selection lineage 可解析并持久化为 1 边 (539.713958ms)
+✔ F1 补刃⑤ plan 链 run：下游 job manifest 输入带 lineage（经 resultStudioInputLineage 选项）且权威图 ≥1 边 (628.728625ms)
+✔ F1 补刃⑥ ensureChainRevisions 注册成功后权威图落库：graph 行存在且节点数随链增长 (624.498209ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T08-02-53-164Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✅ [2026-12-18T08:02:53.721Z] [mcp-registry] Job tj_mxspas3v_8wgx cancellation confirmed by finalize (kill/durable race window)
+⚠️ [2026-12-18T08:02:53.859Z] [tools] No projectId provided, using legacy global directory
+✅ [2026-12-18T08:02:53.885Z] [tools] Job job_70ad9550cedd4fe1 submitted (tool=block141sleeper rid=block141-http user=block141-user test=true)
+✔ BLOCK-128-① 竞窗契约：取消击杀在途时 finalize 必须落 cancelled（分类先于 artifact/失败分支；HK-01 红转绿） (240.077792ms)
+✅ [2026-12-18T08:02:54.176Z] [tools] Job job_70ad9550cedd4fe1 cancellation confirmed by process exit
+✔ BLOCK-128-① 对照组：HTTP finalizeJobRun 链 in-process 取消收敛 cancelled + ③ ownership pid 落库 (453.427792ms)
+✔ BLOCK-128-① 源码契约：createJobRunFinalizer 取消分类先于 artifact 真值校验（回归守护） (0.973416ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T08-02-53-212Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+⚠️ [2026-12-18T08:02:53.794Z] [tools] No projectId provided, using legacy global directory
+✅ [2026-12-18T08:02:53.809Z] [tools] Job job_2dfa5cb9ac884e7e submitted (tool=c23full rid=c23-jm19mjm7d5 user=c23-user test=false)
+✅ [2026-12-18T08:02:54.101Z] [tools] Job job_2dfa5cb9ac884e7e completed
+⚠️ [2026-12-18T08:02:54.103Z] [tools] No projectId provided, using legacy global directory
+✅ [2026-12-18T08:02:54.119Z] [tools] Job job_a8b9b9fa56644905 submitted (tool=c23lite rid=c23-u87hdo2xr7j user=c23-user test=false)
+✔ C23-① finalizeJobRun 正常完成：status=completed + Artifact Truth + provenance 落库（直接绿：该路径本可测） (309.53ms)
+⚠️ [2026-12-18T08:02:54.357Z] [tools] No projectId provided, using legacy global directory
+✅ [2026-12-18T08:02:54.383Z] [tools] Job job_381a609a1e80403d submitted (tool=c23lite rid=c23-94t0ujhwzk user=c23-user test=false)
+✔ C23-② finalizeJobRun 失败路径：markJobFailed 分支收敛 failed + failure 真值（重试默认关，不重排；直接绿） (253.29075ms)
+✅ [2026-12-18T08:02:57.089Z] [tools] Job job_381a609a1e80403d cancellation confirmed by process exit
+✅ [2026-12-18T08:02:57.120Z] [tools] Queue pump starting job c23q_a1 (user=c23-pump-a)
+✔ C23-③ finalizeJobRun 取消 durable 慢路径：行已 cancelled、flag 未置位 → 收敛 cancelled 不翻 completed（直接绿） (2736.615666ms)
+✅ [2026-12-18T08:02:58.473Z] [tools] Job c23q_a1 completed
+✅ [2026-12-18T08:02:58.473Z] [tools] Queue pump starting job c23q_a2 (user=c23-pump-a)
+✅ [2026-12-18T08:02:58.626Z] [tools] Job c23q_a2 completed
+✅ [2026-12-18T08:02:58.668Z] [tools] Queue pump starting job c23q_b1 (user=c23-pump-b)
+✅ [2026-12-18T08:03:00.027Z] [tools] Job c23q_b1 completed
+✅ [2026-12-18T08:03:00.028Z] [tools] Queue pump starting job c23q_b2 (user=c23-pump-b)
+✅ [2026-12-18T08:03:00.184Z] [tools] Job c23q_b2 completed
+✔ C23-④ 队列泵：pending 按创建序拉起、槽位释放后排空、maxConcurrent 上限（HK-01 红转绿） (3099.2215ms)
+✔ C23-⑤ 泵空转：无 pending 时只发一条候选 SELECT、零迭代、零拉起（直接绿） (236.556292ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T08-02-53-214Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+✔ #7 agent 路径：小数/负数 counts + 重复基因名 → 中文 fail-closed（规则名+文件名入文案，不派生进程） (132.213542ms)
+✔ #7 agent 路径：样本级规则（coldata 样本与矩阵不对齐）→ 中文 fail-closed (91.12425ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ #7 对照：合法整数 counts + 对齐 coldata → completed（主链零影响） (317.516125ms)
+⚠️ [2026-12-18T08:02:54.476Z] [tools] No projectId provided, using legacy global directory
+✔ #7 对照：非域语义文件输入（deg_table，含小数）不做域校验照常执行（不虚构 findings） (267.027625ms)
+✔ #7 HTTP 对照：坏 counts multipart 直跑仍 400 domain_validation_failed（既有行为不变） (217.28875ms)
+✔ BLOCK-337 P2 workspacePath 从 projects 表派生并覆盖客户端传值 (1.897833ms)
+✔ BLOCK-337 P2 无 projectId / ssh 项目 / 查询失败 → 剥除客户端传值（零治理注入） (0.141333ms)
+✔ BLOCK-337 P7③ 观察行→账本键：全限定喂包规则，裸 id/工具名进 observed 命名空间 (0.982209ms)
+✔ BLOCK-337 P7③ 复盘结论：misfire 整行命中迁为误拦，confirmed 保持命中，同键合并 (0.490959ms)
+✔ BLOCK-337 P7③ statusFromEntry 与账本本体共用单一阈值实现 (0.501334ms)
+✔ BLOCK-337 P7③ 渲染侧：降级规则按观察档标注，未装账本零行为变化 (27.892875ms)
+✔ BLOCK-337 P7③ 观察存储：复盘结论落列 + 全量规则观察清单（账本桥数据源） (211.865042ms)
+✔ BLOCK-337 P5 三块草稿：槽位齐全逐字渲染，缺槽位=<待补：x> 不编造 (0.760875ms)
+✔ BLOCK-337 P4 closeout 原语：全绿→ready 入 journal；不绿→blocked；host 缺席→unavailable (194.28625ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ BLOCK-337 P4 closeout-host：子进程跑聚合器，退出码=verdict，参数透传，草稿只在全绿时渲染 (385.41075ms)
+[L5-5] 例外行数台账：下降 0 项 / 反涨 0 项 / 无 grant 读数 0 项（拆分进度登记，见 BLOCK-409 plan §7）
+✔ L5-3 注释更正：branch-db 路径解析注释改为「曾两套入口/现已委托单源」时态（不再误导后续审计） (11.868625ms)
+✔ L5-4 销号：L-49「warn 计数入棘轮」= L0-6 quality:lint:ledger 交付（独立于 B-31 抑制域棘轮） (11.513833ms)
+✔ L5-1 负测：core-utils 之外不得定义 resolveCore/resolveCoreRoot（植入第五份 mirror 必红） (16.957292ms)
+✔ L5-1 附带修复：terminal snapshot command 不再丢子路径（mirror 丢参 bug） (1.212709ms)
+✔ L5-2 跨表锚：CONTRACTS ⊆ TOOL_METADATA（源码键扫描——registry 有 DB 侧效应不可整模块导入） (31.280708ms)
+✔ L5-2 文档定性统一：backlog 2c 行加第五轮复核注记（职责分离+跨表锚；四轮蓝图「合一」按 registry 现状为准） (1.714833ms)
+✔ L5-6 engines：三份 package.json node>=24 对齐（机械锚） (12.518208ms)
+✔ L5-6/L-85：@docusaurus/tsconfig 零声明零消费（退役核验） (4.932041ms)
+✔ L5-5 例外台账：超预算例外已全部清偿（0 项；HOST-REFACTOR-F3 后） (2.190375ms)
+✔ OB-003 metrics 缺位模块已建：纯内存计数/延迟/重启/breaker 状态 (14.627459ms)
+✔ OB-003 /api/_internal/metrics 路由已注册（后端可读快照） (8.568ms)
+✔ OB-005 health 统一 shape：四端点同构 + readiness/liveness 区分 (13.407208ms)
+✔ OB-002 IPC trace 贯穿：rid 生成器 + 全局 handle 包装 + spawn env 注入 (5.179125ms)
+✔ OB-002 全局 handle 包装：rid 尾参被摘走、handler 参数零漂移、时间轴与计数 (3.591125ms)
+✔ 收尾1：旧 shim 退场台账与保留 host binder 在场（HOST-REFACTOR-BF 更新） (10.6135ms)
+✔ 收尾2：core 三层结构与 packages 9 个子包 README 齐全 (32.536083ms)
+✔ 收尾3：canonical JSON/helper/常量/导出清理落地且边界不破 (210.452125ms)
+✔ 收尾4：边界门禁与测试入口统一，S6-S9 重复边界用例已合并 (849.082041ms)
+✔ 收尾5：归档索引落档且阶段证据保留原位；本机 pyc 已清理 (0.836125ms)
+✔ A-007.1 openDb(branch) returns the same instance on repeated calls (9.300791ms)
+✔ A-007.2 openDb(result) returns the same instance on repeated calls (2.351958ms)
+✔ A-007.3 closeDb + reopen yields a brand new connection (2.70225ms)
+✔ A-007.4 closeAll closes every cached connection (3.984208ms)
+✔ A-007.5 busy_timeout reflects getBusyTimeout() override (3.654ms)
+✔ A-007.6 WAL journal mode is applied at open time (4.028ms)
+✔ A-007.7 openDb throws on unknown role (3.504708ms)
+✔ A-007.8/W8-02 foreign_keys 由策略统一为 OFF (1.806583ms)
+✔ config-helper exposes getDbConfig() with the expected shape (0.086125ms)
+▶ EVO-0 · incident fingerprint 归一化/脱敏
+  ✔ ① 同义输入（不同会话 id / 时间戳 / 临时路径）得到同一 fingerprint (1.102625ms)
+  ✔ ② 不同错误得到不同 fingerprint (0.1005ms)
+  ✔ ③ 敏感 token / 邮箱 / 会话 id 脱敏零残留 (0.10775ms)
+  ✔ ④ fingerprint 为 64 位 sha256 十六进制 (0.104333ms)
+  ✔ ⑤ 超长输入按有界上限截断（不 OOM） (14.858583ms)
+✔ EVO-0 · incident fingerprint 归一化/脱敏 (17.381291ms)
+▶ EVO-0 · 不可修改红线守卫
+  ✔ ⑥ harness 自身源码 / 工具注册表 / approval 链一律拒绝 (0.389583ms)
+  ✔ ⑦ 允许的进化写入面放行（LEARNINGS / 可写策略 / installed skill） (0.14725ms)
+  ✔ ⑧ 红线表自身 owner=code（agent 不可改） (0.062709ms)
+✔ EVO-0 · 不可修改红线守卫 (0.750625ms)
+▶ EVO-0 · migration 023 建表
+  ✔ ⑨ migration 023 创建 incidents 表且含 fingerprint 索引（源级断言） (1.227333ms)
+  ✔ ⑩ 真实 SQLite 执行全部 migration 后 incidents 表可写可读（端到端建表） (141.871083ms)
+✔ EVO-0 · migration 023 建表 (143.203ms)
+▶ EVO-2 · Distill 聚类 + lesson 生成（零模型纯函数）
+  ✔ ① 同 fingerprint 多次失败聚成 1 簇，频次/趋势/影响会话数正确 (0.914958ms)
+  ✔ ② 不同 fingerprint 分成不同簇 (0.169916ms)
+  ✔ ③ buildLesson 产出可执行 lesson（title/action/scope/confidence/evidence 齐全） (1.223792ms)
+  ✔ ④ 低置信 lesson 标 needs_human，不自动执行 (0.288292ms)
+  ✔ ⑤ distillLessons 从全是低量的样本产出零自动 lesson（防凭空生成） (0.349542ms)
+✔ EVO-2 · Distill 聚类 + lesson 生成（零模型纯函数） (4.055ms)
+▶ EVO-2 · 分级写入决策（红线 fail-closed）
+  ✔ 6 低风险 LEARNINGS.md → auto 放行 (0.256833ms)
+  ✔ 7 中风险策略文件 → ack 待裁决 (0.226459ms)
+  ✔ 8 高风险 installed skill → draft 只出草案 (0.09075ms)
+  ✔ 9 红线内资产（harness 源码/注册表）一律 rejected，即使 lesson.scope=auto (0.211875ms)
+  ✔ 10 lesson.scope 与目标白名单 tier 不一致时以红线 tier 为准（拒绝优先） (0.089709ms)
+✔ EVO-2 · 分级写入决策（红线 fail-closed） (1.024791ms)
+▶ EVO-2 · selfEvolution prompt 注入段
+  ✔ 11 空 lessons → 零注入 (0.126625ms)
+  ✔ 12 lesson 渲染成有界 prompt 段（含行为指令 + 证据） (1.648459ms)
+  ✔ 13 超量 lessons 截断到条数上限 (0.486875ms)
+  ✔ 14 system-prompt 有 selfEvolution 预算键 + add 调用（源级断言） (0.733375ms)
+  ✔ 15 migration 024 创建 lessons 表（源级断言） (4.68575ms)
+✔ EVO-2 · selfEvolution prompt 注入段 (8.097625ms)
+▶ EVO-2 · 端到端闭环（真实 SQLite：合成失败→lesson→upsert→读取→注入）
+  ✔ 16 upsert 同 fingerprint 两次→一行（ON CONFLICT 更新不重复插） (150.967875ms)
+  ✔ 17 完整链路：合成多次失败→lesson→落库→读出 active→注入 prompt 段 (149.194833ms)
+  ✔ 18 写入失败 fail-soft：upsert 抛错不阻断、计数可观测 (0.663958ms)
+✔ EVO-2 · 端到端闭环（真实 SQLite：合成失败→lesson→upsert→读取→注入） (300.994958ms)
+[platform-freeze] 基线中 {missing.length} 个文件已无 process.platform（建议收缩基线）: host/packages/host-sdk/examples/web-host/server.js, host/packages/host-tools/lib/node-adapters.js, host/packages/std/atomic-file.js, host/server/helpers/credential-store.js, src/main/backend-proc-manager.js, test/agent-files-changed.test.mjs, test/agent-system-info.test.mjs, test/agent-task-cancellation.test.mjs, test/agent-task-subagent-recent.test.mjs, test/agent-workspace-exec-background.test.mjs, test/agent-workspace-exec-cwd-shell.test.mjs, test/agent-workspace-exec-streaming.test.mjs, test/agent-workspace-exec-yield.test.mjs, test/block330-db-require-order.test.mjs, test/block34-background-processes-route.test.mjs, test/block414-backend-port-reuse.test.mjs, test/block67-node-agent-fs.test.js, test/block67-ssh-mux.test.mjs, test/block88-project-grants.test.mjs, test/block88-task-attribution.test.mjs, test/chat-file-references.test.mjs, test/credential-store.test.mjs, test/federation.test.mjs, test/nso-w2-exec-token.test.mjs, test/nso-w6-task-runner-teardown.test.mjs, test/result-lifecycle.test.mjs, test/scripts-platform-contract.test.mjs
+▶ process.platform 分支冻结门（BLOCK-104 P4）
+  ✔ 基线之外不得新增 process.platform 散落分支 (1447.4275ms)
+✔ process.platform 分支冻结门（BLOCK-104 P4） (1448.699292ms)
+✔ loop-orchestrator.js 双层守护：UPG-P0-04 拆分后独立行数锚 + L0 发现入册冻结棘轮 (9.234458ms)
+✔ tools-executor.js 拆分后主文件基线一致：仍保留 B-17 单源引用 (2.45275ms)
+✔ 负测：棘轮语义不能变成「允许增长」——源码若多一行无留因应被识别 (0.846375ms)
+✔ 只减不增：总行数预算仍为 700 额外额度，未被放大 (0.139833ms)
+✔ SimpleChat.tsx 拆分后主文件基线一致：仍保留 B-14 横幅挂载 (0.817708ms)
+✔ 负测：B-14 挂载被移除后不得仍宣称 +10 行有据 (1.229125ms)
+▶ Phase 4: 目录契约 — results/exports
+  ✔ resolver 返回 exportsDir = <workspace>/results/exports 并在 ensureDirs 时创建 (65.310167ms)
+✔ Phase 4: 目录契约 — results/exports (65.613958ms)
+▶ Phase 4: 最终报告在 output/ 生成 + 导出副本进 results/exports/
+  ✔ materializeFinalReport 在 output/ 写 final-report.html 并内嵌图片 (228.275958ms)
+  ✔ 导出副本落到 results/exports/ 且可从项目文件树路径发现 (126.87875ms)
+✔ Phase 4: 最终报告在 output/ 生成 + 导出副本进 results/exports/ (355.367084ms)
+▶ Phase 4: 路径 containment 防护
+  ✔ safeJoinUnder 拒绝 ../ 逃逸出 output/ 边界 (65.734375ms)
+✔ Phase 4: 路径 containment 防护 (65.895625ms)
+✔ HK-01-R1a：win32 + npm-cli 在场 → node 直调 npm-cli.js（不依赖 .cmd spawn） (1.592541ms)
+✔ HK-01-R1b：win32 + npm-cli 缺席 → 回退 npm.cmd 且必须带 shell（EINVAL 根因面） (0.121709ms)
+✔ HK-01-R1c：posix 平台 → npm 直调无 shell（行为与修复前一致） (0.061542ms)
+✔ HK-01-R1d：真实仓库树上解析出可执行形态（execPath + 真实 npm-cli.js） (0.126375ms)
+✔ HK-01-R2a：包内依赖完整性门——core 声明的依赖全在嵌套解析点 → 通过 (93.813ms)
+✔ HK-01-R2b：缺任一声明依赖（multer 缺席=v0.0.5 实况）→ 构建红且点名缺失 (27.741458ms)
+✔ HK-01-R2c：resources/host/server/node_modules 是唯一合法解析点（W6-01 收紧后根树不再兜底） (47.476333ms)
+✔ HK-01-R2d（W6-01 新增）：嵌套树版本不满足声明 semver → 构建红（express 5 vs ^4 实案防回归） (27.775292ms)
+✔ HK-01-R3：真实仓库树自检——host/server 声明的依赖本地全部可解析 (13.948417ms)
+✔ HK-01-R4：afterPack 默认导出链内实际调用了完整性门（源码锚，防调用点被删） (12.988917ms)
+✔ HK-01-R5：install-core-deps CI 失败不再 fail-open（CI 严格退出语义在脚本内） (11.38325ms)
+✔ W7-OUTBOX afterPack：extractAll 先于 unpacked 清理（asar 头部依赖 unpacked 文件） (11.1965ms)
+✔ 前端目录：artifact-core 在场，result-studio 旧目录已退场 (9.190209ms)
+✔ 前端代码面无残留 components/result-studio import 路径 (1283.14275ms)
+✔ shared-backend 层已彻底移除：四区归位 host/server 实体子域，libs 不再存在 (0.533542ms)
+✔ barrel 导出面冻结：仅 configure + initSharedBackend (24.716959ms)
+✔ result-studio-* 模块已去 -studio 后缀并入 domain/result-* (44.628709ms)
+✔ 两个零引用死文件已删除 (0.183666ms)
+✔ pack 与工具分类：packs/result 在场，result-studio 旧名退场 (1.220083ms)
+✔ shared-backend 层与 libs/ 彻底退场 (0.88325ms)
+✔ core 22 JS + barrel 归位 host/server/libcore 实体目录 (2.519583ms)
+✔ 2 个零引用治理 JS 仍删除，对应 JSON 治理数据保留 (0.091958ms)
+✔ 全部宿主子域模块加载零断链 (228.009084ms)
+✔ 旧路径不可达、无 shared-backend/lib  依赖残留 (399.706667ms)
+✔ barrel 导出面冻结为 configure + initSharedBackend (0.273833ms)
+✔ skill-kit-repo.pin.json 与 host/packages/skill-sdk 包级符号链接一致 (2.269166ms)
+✔ gate:skill-kit 脚本通过 (201.734791ms)
+✔ Petri 侧 adapter 为薄壳（零实现副本），宿主注入面由 skill-kit-config 集中提供 (2.985792ms)
+✔ 宿主注入生效：内置技能发现 / PETRI_USER_DATA_DIR 口径 / 偏好落点与形状表单源 (53.423209ms)
+✔ HK-01 指令体量：≤60,000 字符且较基线降幅 ≥50%，.md 文件数不缩水 (43.8565ms)
+✔ HK-01 七组重复规则：唯一 canonical 存在且其余承载点只留指针 (13.356708ms)
+✔ HK-01 规则保全对照表：7 组逐条映射且 canonical 路径真实存在 (0.895292ms)
+✔ HK-01 六件套回写自动化：scripts/ledger-write.mjs 可复现（两次输出一致） (4055.358667ms)
+✔ HK-01 docs-touch 占比监控：scripts/docs-touch-monitor.mjs 可运行并带目标阈值 (1910.809208ms)
+✔ HK-01 机器锚点与漂移修正：G0 开发期保留；六维/旧口径等漂移已清 (0.983375ms)
+✔ 工具契约：124 工具逐条分层/pack 标注，删除候选仅证据未代删 (261.818791ms)
+✔ 依赖过时：只读评估清单在册、未升级（60 行 / 26 同 major / 26 大版本 / 18 包） (0.895333ms)
+✔ helpers 域化：顶层 ≤60、基线一致、std 单源（isPlainObject/atomic-file） (303.348584ms)
+✔ 巨型文件：Top 5 主文件 ≤1,000 行、拆分模块 ≤700 行、CSS 桶结构在册 (42.42075ms)
+✔ UPG-P0-04 证据在库（清单/评估/证据/指标） (0.198833ms)
+✔ W8-09 barrel 仍导出 configure（消费者的唯一用途） (28.776583ms)
+✔ W8-09 agentWorkflow 由 configure 内部直引消费（A-003 注入不得删） (1.057041ms)
+✔ W8-09 导出面冻结（收敛后）：2 导出 configure + initSharedBackend (0.781084ms)
+✔ W8-08 std isPlainObject 语义与既有实现逐字一致 (4.528ms)
+✔ W8-08 helpers + shared-backend 不再保留 isPlainObject 本地实现（24 份收编） (160.282375ms)
+✔ W8-07 helpers 顶层文件冻结基线在场（UPG-P0-04 域化后 ≤60） (0.768625ms)
+ℹ tests 165
+ℹ suites 14
+ℹ pass 165
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8912.905375

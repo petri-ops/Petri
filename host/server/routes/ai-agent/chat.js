@@ -128,7 +128,7 @@ module.exports = {
           const fedDataDir = process.env.PETRI_LOCAL_DATA_DIR
             || process.env.LOCAL_DATA_DIR
             || path.join(process.cwd(), 'data');
-          const granted = require('../../../shared-backend/domain/federation-grants').isProjectGranted(fedDataDir, fedIdentity.displayName, fedProjectId);
+          const granted = require('../../../server/domain/federation-grants').isProjectGranted(fedDataDir, fedIdentity.displayName, fedProjectId);
           if (!granted) {
             return res.status(403).json({
               status: 'error',

@@ -12,7 +12,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 test('W8-02 策略模块统一声明 foreign_keys = OFF', () => {
-  const src = read('host/shared-backend/core/db-connection-policy.js');
+  const src = read('host/server/libcore/db-connection-policy.js');
   assert.match(src, /pragma\(['"]foreign_keys = OFF['"]\)/);
   assert.match(src, /CANONICAL_PRAGMAS[\s\S]{0,400}foreign_keys = OFF/);
 });
@@ -34,7 +34,7 @@ test('W8-02 运行时：openDatabase 产出的连接 FK=OFF', async (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'w802-fk-'));
   t.after(() => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} });
   const Database = require('better-sqlite3');
-  const { openDatabase } = require(path.join(ROOT, 'host/shared-backend/core/db-connection-policy.js'));
+  const { openDatabase } = require(path.join(ROOT, 'host/server/libcore/db-connection-policy.js'));
   const db = openDatabase(path.join(dir, 'fk.db'), { ctor: Database });
   assert.equal(db.pragma('foreign_keys', { simple: true }), 0);
   db.close();

@@ -1,7 +1,7 @@
 'use strict';
 
 const { resolveCore } = require('../../main/core-utils');
-const { GitAdapterError } = require(resolveCore('shared-backend/domain/git-adapter'));
+const { GitAdapterError } = require(resolveCore('server/domain/git-adapter'));
 const { diffForReview } = require('./diff-parse');
 const { classifyReviewStageSurface } = require('./review-stage');
 

@@ -13,14 +13,14 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const METRICS = path.join(ROOT, 'host/shared-backend/core/metrics.js');
-const HEALTH = path.join(ROOT, 'host/shared-backend/core/health.js');
-const TRACE = path.join(ROOT, 'host/shared-backend/core/ipc-trace.js');
+const METRICS = path.join(ROOT, 'host/server/libcore/metrics.js');
+const HEALTH = path.join(ROOT, 'host/server/libcore/health.js');
+const TRACE = path.join(ROOT, 'host/server/libcore/ipc-trace.js');
 
 // ---- OB-003 metrics ----------------------------------------------------
 
 test('OB-003 metrics 缺位模块已建：纯内存计数/延迟/重启/breaker 状态', () => {
-  assert.ok(fs.existsSync(METRICS), 'host/shared-backend/core/metrics.js 必须新建');
+  assert.ok(fs.existsSync(METRICS), 'host/server/libcore/metrics.js 必须新建');
   const m = require(METRICS);
   m.resetMetrics();
   m.recordIpc({ channel: 'app:notify', durationMs: 12, ok: true });
@@ -47,7 +47,7 @@ test('OB-003 /api/_internal/metrics 路由已注册（后端可读快照）', ()
 // ---- OB-005 health -----------------------------------------------------
 
 test('OB-005 health 统一 shape：四端点同构 + readiness/liveness 区分', () => {
-  assert.ok(fs.existsSync(HEALTH), 'host/shared-backend/core/health.js 必须新建');
+  assert.ok(fs.existsSync(HEALTH), 'host/server/libcore/health.js 必须新建');
   const h = require(HEALTH);
   const ready = h.buildHealthShape({ service: 'petri-r', readiness: true, details: { db: true } });
   const live = h.buildHealthShape({ service: 'petri-r', readiness: false, details: { db: false } });
@@ -67,7 +67,7 @@ test('OB-005 health 统一 shape：四端点同构 + readiness/liveness 区分',
   ];
   for (const rel of files) {
     const src = fs.readFileSync(path.join(ROOT, rel), 'utf-8');
-    assert.match(src, /buildHealthShape|shared-backend\/health/, `${rel} 必须引用统一 health shape`);
+    assert.match(src, /buildHealthShape|libcore\/health/, `${rel} 必须引用统一 health shape`);
   }
   const mainSrc = fs.readFileSync(path.join(ROOT, 'host/server/server-main.js'), 'utf-8');
   assert.doesNotMatch(mainSrc, /app\.get\(['"]\/api\/health['"]/, 'health 不得重复注册');
@@ -77,7 +77,7 @@ test('OB-005 health 统一 shape：四端点同构 + readiness/liveness 区分',
 
 test('OB-002 IPC trace 贯穿：rid 生成器 + 全局 handle 包装 + spawn env 注入', () => {
   // rid 模块（纯函数，可单测）
-  assert.ok(fs.existsSync(TRACE), 'host/shared-backend/core/ipc-trace.js 必须新建');
+  assert.ok(fs.existsSync(TRACE), 'host/server/libcore/ipc-trace.js 必须新建');
   const t = require(TRACE);
   const rid = t.newRid();
   assert.ok(typeof rid === 'string' && rid.length > 8, 'rid 须为非空串');

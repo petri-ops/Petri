@@ -9,7 +9,7 @@
  *                           prompts/system.md），随后 skills:check 会因顶层 manifest
  *                           未登记而 FAIL —— 这是故意的 fail-closed 提醒。
  *
- * 校验范围（对齐真实消费方 host/shared-backend/compat/skill-registry.js）：
+ * 校验范围（对齐真实消费方 host/server/compat/skill-registry.js）：
  *   - skill.json 存在且可解析；核心校验单源复用 skill-registry 的 validateSkillManifest，
  *     不建第二套字段校验真相
  *   - id 与目录名一致；README.md 存在；prompts 引用的文件存在
@@ -31,7 +31,7 @@ const PLUGINS_DIR = path.join(ROOT, 'resources', 'built-in-plugins');
 
 // 单源复用产品侧校验逻辑（skill-registry 同时服务 MCP skill_* 工具）
 const { validateSkillManifest, isValidSkillId, normalizeDependencies, loadSkillMdEntry } = require(
-  path.join(ROOT, 'host', 'shared-backend', 'compat/skill-registry.js'),
+  path.join(ROOT, 'host', 'server', 'compat/skill-registry.js'),
 );
 
 function readJson(file) {
@@ -47,13 +47,13 @@ function readJson(file) {
 // 见 docs/g0-bio-delivery-goal-plan.md §2.0），desktop 侧 resources/built-in-plugins/
 // 已随域内实现迁出而移除。required 存在性判据由「仅 desktop 内置目录」重锚为
 // 「desktop 内置目录（若在）∪ pack 仓 plugins* 各插件目录」，pack 发现单源复用
-// host/shared-backend/domain/pack-registry.js。pack 仓缺失时判据自然转红（fail-closed），
+// host/server/domain/pack-registry.js。pack 仓缺失时判据自然转红（fail-closed），
 // 不静默放行。
 function collectPluginRoots() {
   const roots = [];
   if (fs.existsSync(PLUGINS_DIR)) roots.push(PLUGINS_DIR);
   const { discoverAvailablePacks } = require(
-    path.join(ROOT, 'host', 'shared-backend', 'domain/pack-registry.js'),
+    path.join(ROOT, 'host', 'server', 'domain/pack-registry.js'),
   );
   for (const pack of discoverAvailablePacks({ projectRoot: ROOT })) {
     for (const entry of fs.readdirSync(pack.packRoot, { withFileTypes: true })) {
@@ -166,7 +166,7 @@ function checkAll() {
   // BLOCK-214 — 领域包 Skills：与核心同一套校验；pack 未检出则跳过（不制造假红）
   let packSkillCount = 0;
   const { discoverAvailablePacks } = require(
-    path.join(ROOT, 'host', 'shared-backend', 'domain/pack-registry.js'),
+    path.join(ROOT, 'host', 'server', 'domain/pack-registry.js'),
   );
   for (const pack of discoverAvailablePacks({ projectRoot: ROOT })) {
     const packSkillsRoot = path.join(pack.packRoot, 'skills');

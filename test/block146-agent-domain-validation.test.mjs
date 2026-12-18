@@ -115,7 +115,7 @@ for (const [id, meta] of [
 }
 
 // 执行器注册表钉 node 自身：binPath 存在 → runtime preflight 通过（BLOCK-66 门）。
-const executorsMod = require('../host/shared-backend/compat/executors');
+const executorsMod = require('../host/server/compat/executors');
 executorsMod.getExecutor = (lang) => ({
   name: lang,
   binPath: process.execPath,

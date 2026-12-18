@@ -36,7 +36,7 @@ test('W8-08 helpers + shared-backend 不再保留 isPlainObject 本地实现（2
       if (e.name.endsWith('.js') && defRe.test(read(rel))) bad.push(rel);
     }
   };
-  for (const root of ['host/server/helpers', 'host/shared-backend']) walk(root);
+  for (const root of ['host/server/helpers', 'host/server/domain', 'host/server/compat', 'host/server/governance', 'host/server/libcore']) walk(root);
   assert.deepEqual(bad, [], `仍存在本地 isPlainObject 实现（应 require std 单源）:\n  ${bad.join('\n  ')}`);
 });
 

@@ -29,7 +29,7 @@ if (hasColumns.n < 2) {
   process.exit(2);
 }
 
-const { computeRevisionChainHash } = require(path.join(ROOT, 'host', 'shared-backend', 'domain/result-contracts.js'));
+const { computeRevisionChainHash } = require(path.join(ROOT, 'host', 'server', 'domain/result-contracts.js'));
 
 const rows = db.prepare(`
   SELECT revision_id, project_id, artifact_family_id, revision_ordinal,

@@ -132,7 +132,7 @@ test('BLOCK-254 A-2 — 锚点/坐标渲染：页优先、百分比四元', () =
 
 test('BLOCK-254 A-2 — 真实 store 读取：scope 隔离（同 artifact 不同 project 互不可见）', async () => {
   const Database = require('better-sqlite3');
-  const { createResultAnnotationStore } = require('../host/shared-backend/domain/result-annotation-store.js');
+  const { createResultAnnotationStore } = require('../host/server/domain/result-annotation-store.js');
   const db = new Database(':memory:');
   const store = createResultAnnotationStore(db);
 

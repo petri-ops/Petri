@@ -8,7 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const { resolveCore } = require('../../main/core-utils');
-const { GitAdapterError } = require(resolveCore('shared-backend/domain/git-adapter'));
+const { GitAdapterError } = require(resolveCore('server/domain/git-adapter'));
 
 function resolveReviewFilePath(workTree, relativePath) {
   if (typeof relativePath !== 'string' || !relativePath ||

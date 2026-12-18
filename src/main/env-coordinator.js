@@ -71,18 +71,18 @@ const { getRuntimeBinCandidates } = require("../platform-compat");
 // 失败时落 process.resourcesPath/core（extraResources 单源）。
 function _requireCore(rel) {
   try {
-    return require(`../../host/shared-backend/${rel}`);
+    return require(`../../host/server/${rel}`);
   } catch {
-    return require(path.join(process.resourcesPath, "host", "shared-backend", rel));
+    return require(path.join(process.resourcesPath, "host", "server", rel));
   }
 }
-const { getPythonRuntimeExecutable } = _requireCore("core/runtime-paths");
+const { getPythonRuntimeExecutable } = _requireCore("libcore/runtime-paths");
 
-// L1-3（L-52）：回环 origin 谓词单源在 host/shared-backend/core/local-request-boundary.js；
+// L1-3（L-52）：回环 origin 谓词单源在 host/server/libcore/local-request-boundary.js；
 // 本模块 re-export 给 _ipc-trust / security-hardening 等不能直连 core 的 src 消费方。
 function getIsLoopbackHttpOrigin() {
   try {
-    return _requireCore("core/local-request-boundary").isLoopbackHttpOrigin;
+    return _requireCore("libcore/local-request-boundary").isLoopbackHttpOrigin;
   } catch {
     // core 库不可达（理论形态）：fail-closed——只认显式回环双变体。
     return (value) => {
@@ -96,7 +96,7 @@ function getIsLoopbackHttpOrigin() {
     };
   }
 }
-/** @see host/shared-backend/core/local-request-boundary.js isLoopbackHttpOrigin */
+/** @see host/server/libcore/local-request-boundary.js isLoopbackHttpOrigin */
 function isLoopbackHttpOrigin(value) {
   return getIsLoopbackHttpOrigin()(value);
 }
@@ -246,7 +246,7 @@ function getBackendPorts() {
  * 计算注入给子进程（petri-server）的 PETRI_TRUSTED_DESKTOP_ORIGINS 白名单。
  *
  * 这个集合是后端的 CORS / untrusted-origin 判据（消费方：
- * host/shared-backend/core/local-request-boundary.js）。CORS 按精确 origin 匹配，
+ * host/server/libcore/local-request-boundary.js）。CORS 按精确 origin 匹配，
  * 因此渲染页面实际所在 origin 必须逐字命中，否则后端返回的 200 会被浏览器
  * 按同源策略丢弃 —— 渲染进程只看到 `TypeError: Failed to fetch`，而上游
  * 代码往往把这个失败吞成"资源不存在"，最终给用户一个与真实原因无关的错误屏。

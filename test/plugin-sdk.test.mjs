@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const pluginLoader = require('../host/server/plugin-loader.js');
-const { inspectPluginSources } = require('../host/shared-backend/domain/plugin-sdk.js');
+const { inspectPluginSources } = require('../host/server/domain/plugin-sdk.js');
 
 function writePlugin(root, id, options = {}) {
   const dir = path.join(root, id);

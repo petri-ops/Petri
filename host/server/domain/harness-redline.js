@@ -21,7 +21,7 @@ const EVOLUTION_REDLINE = Object.freeze({
  */
 const FORBIDDEN = Object.freeze([
   'host/server/',
-  'host/shared-backend/',
+  'host/server/libcore/',
   'host/packages/',
   'src/ipc/',
   'src/main',

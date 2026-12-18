@@ -174,7 +174,7 @@ test('L1-3 红转绿：env 注入非回环 origin 被三道读取点全部过滤
 });
 
 test('L1-3 红转绿：boundary trustedDesktopOrigins 对全部 env 源做回环过滤；回环全通', async () => {
-  const boundary = await import('../host/shared-backend/core/local-request-boundary.js');
+  const boundary = await import('../host/server/libcore/local-request-boundary.js');
   process.env.PETRI_TRUSTED_DESKTOP_ORIGINS = 'http://10.0.0.5:8080,http://localhost:4242';
   process.env.PETRI_RENDERER_DEV_URL = 'http://evil.example:3000';
   delete process.env.PETRI_RENDERER_ORIGIN;
@@ -190,7 +190,7 @@ test('L1-3 红转绿：boundary trustedDesktopOrigins 对全部 env 源做回环
   }
 });
 
-test('L1-3 红转绿：空 Origin 变更动词需本机随机 token（env 门控；GET 不需要）', async () => {  const { requireTrustedDesktopOrigin } = await import('../host/shared-backend/core/local-request-boundary.js');
+test('L1-3 红转绿：空 Origin 变更动词需本机随机 token（env 门控；GET 不需要）', async () => {  const { requireTrustedDesktopOrigin } = await import('../host/server/libcore/local-request-boundary.js');
   process.env.PETRI_TRUSTED_DESKTOP_ORIGINS = 'http://localhost:3000';
   process.env.PETRI_LOCAL_REQUEST_TOKEN = 'tok-abc-123';
   const res = () => ({ statusCode: 0, body: null, status(code) { this.statusCode = code; return this; }, json(b) { this.body = b; return this; } });

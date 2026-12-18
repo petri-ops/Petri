@@ -33,7 +33,7 @@ process.env.PETRI_LOCAL_DATA_DIR = dataDir;
 // act-tools 依赖 agent_audit/copilot_settings；生产由 helpers/agent/act-tool 幂等建表。
 require('../host/server/helpers/agent/act-tool.js');
 
-const packRegistry = require('../host/shared-backend/domain/pack-registry.js');
+const packRegistry = require('../host/server/domain/pack-registry.js');
 const actTools = require('../host/server/agent-tools/act-tools.js');
 const browserDefs = require('../host/server/agent-tools/tool-defs/browser.js');
 const { getProviderToolDefs } = require('../host/server/agent-tools/registry.js');

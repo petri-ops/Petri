@@ -9,7 +9,7 @@
 
 const defaultManager = require('../mcp/client-manager');
 const defaultSettings = require('../helpers/mcp-settings');
-const { validateAuthRequest, publicAuthOutcome } = require('../../shared-backend/domain/mcp-agent-auth-request');
+const { validateAuthRequest, publicAuthOutcome } = require('../../server/domain/mcp-agent-auth-request');
 
 const DEFAULT_REDIRECT_BASE = 'http://127.0.0.1:3000';
 

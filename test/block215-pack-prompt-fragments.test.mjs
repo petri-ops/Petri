@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const packRegistry = require(path.join(ROOT, 'host/shared-backend/domain/pack-registry.js'));
+const packRegistry = require(path.join(ROOT, 'host/server/domain/pack-registry.js'));
 const promptFragments = require(path.join(ROOT, 'host/server/helpers/pack/pack-prompt-fragments.js'));
 
 function tempRoot() {

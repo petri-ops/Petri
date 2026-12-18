@@ -14,7 +14,7 @@ function createSkillTools({ noteRegistryIssue, clearRegistryIssue }) {
   function getSkillRegistry() {
     if (!_skillRegistry) {
       try {
-        const { SkillRegistry } = require('../../../shared-backend/compat/skill-registry');
+        const { SkillRegistry } = require('../../../server/compat/skill-registry');
         _skillRegistry = new SkillRegistry();
         clearRegistryIssue('SkillRegistry');
       } catch (e) {
@@ -27,7 +27,7 @@ function createSkillTools({ noteRegistryIssue, clearRegistryIssue }) {
   function getSkillRuntimeFactory() {
     if (!_skillRuntimeFactory) {
       try {
-        const { createSkillRuntime } = require('../../../shared-backend/compat/skill-runtime');
+        const { createSkillRuntime } = require('../../../server/compat/skill-runtime');
         _skillRuntimeFactory = createSkillRuntime;
         clearRegistryIssue('SkillRuntime');
       } catch (e) {
@@ -44,7 +44,7 @@ function createSkillTools({ noteRegistryIssue, clearRegistryIssue }) {
    * Skill 相关 MCP 工具列表
    */
   function skillSourceEnum() {
-    try { return Object.keys(require('../../../shared-backend/compat/skill-registry').SOURCE_PRIORITY); } catch { return null; }
+    try { return Object.keys(require('../../../server/compat/skill-registry').SOURCE_PRIORITY); } catch { return null; }
   }
   function getSkillToolDefinitions() {
     const sourceEnum = skillSourceEnum();

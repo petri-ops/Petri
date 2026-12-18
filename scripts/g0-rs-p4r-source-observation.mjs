@@ -24,8 +24,8 @@ const sourceFiles = Object.freeze({
   observation: 'scripts/g0-rs-p4r-source-observation.mjs',
   corpus: 'scripts/g0-rs-p4r-corpus.mjs',
   routes: 'host/server/routes/result-studio.js',
-  sourceProjection: 'host/shared-backend/domain/result-revision-source.js',
-  replayService: 'host/shared-backend/domain/result-replay-service.js',
+  sourceProjection: 'host/server/domain/result-revision-source.js',
+  replayService: 'host/server/domain/result-replay-service.js',
 });
 /** 插件定义/脚本自 BLOCK-83 起随领域包交付：按 dormant 感知定位解析为包相对路径
  * （封存态下 volcano-plot 等在 plugins.dormant/），绑定走包 commit+哈希对账。 */

@@ -17,7 +17,7 @@ const db = require('../../db');
 const {
   validateContextCheckpoint,
   validateCheckpointSupersession,
-} = require('../../../shared-backend/domain/scientific-task-spec');
+} = require('../../../server/domain/scientific-task-spec');
 const { canAccessProject } = require('../_helpers/harness-shared');
 
 module.exports = {

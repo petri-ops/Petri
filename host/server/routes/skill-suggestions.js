@@ -11,9 +11,9 @@
  */
 module.exports = function registerSkillSuggestionRoutes(app) {
   const db = require('../db').getDatabase();
-  const { projectSkillSuggestions } = require('../../shared-backend/domain/skill-suggestion-projector');
-  const { loadIgnored, ignoreSuggestion, unignoreSuggestion } = require('../../shared-backend/domain/skill-suggestion-prefs');
-  const { discoverSkills } = require('../../shared-backend/compat/skill-registry');
+  const { projectSkillSuggestions } = require('../../server/domain/skill-suggestion-projector');
+  const { loadIgnored, ignoreSuggestion, unignoreSuggestion } = require('../../server/domain/skill-suggestion-prefs');
+  const { discoverSkills } = require('../../server/compat/skill-registry');
 
   function availableSkillIds() {
     try {

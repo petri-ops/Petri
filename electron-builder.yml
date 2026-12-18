@@ -82,7 +82,7 @@ publish:
   owner: petri-ops
   repo: Petri
 
-# 额外资源：petri-server / shared-backend / 前端 build 产物 / 内置插件
+# 额外资源：petri-server / 前端 build 产物 / 内置插件
 # petri-server 作为子进程 spawn，需要带上各自的 node_modules
 # （BLOCK-30 P1：独立 Python 后端已摘除，Python 工具由 petri-server 经执行器本地执行）
 #
@@ -94,7 +94,7 @@ publish:
 # 用户首次启动后在插件商店下载 R/Python Runtime 到 ~/Documents/Petri-Local/runtimes/
 extraResources:
   # 去 submodule 后：core 内嵌在 desktop 仓根 core/ 下
-  # 打包时把 core 的 petri-server/shared-backend 复制到 resources/core/
+  # 打包时把 core 的 petri-server 复制到 resources/core/
   - from: ./host/server
     to: host/server
     filter:
@@ -108,16 +108,6 @@ extraResources:
       - "!**/*.db-wal"
       - "!**/*.db-shm"
       # UPG-P2-04：source map / lockfile 不参与运行时（与 afterPack pruner 双保险）
-      - "!**/*.map"
-      - "!**/package-lock.json"
-  # RESULT-CORE-REPATRIATE：shared-backend 收回主仓 libs/shared-backend（项目随行，不再独立仓）；
-  # host/shared-backend 为指向 libs 的符号链接；打包从主仓真源复制到 Resources/host/shared-backend，
-  # 保持 petri-server 的 ../../packages/* 与内置路径不变。
-  - from: ./libs/shared-backend
-    to: host/shared-backend
-    filter:
-      - "**/*"
-      - "!**/.DS_Store"
       - "!**/*.map"
       - "!**/package-lock.json"
   # RUNTIME-HOTSWAP P7 打包真机演练前置修复：主进程 scheme.js / telemetry-funnel.js 经

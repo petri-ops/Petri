@@ -13,7 +13,7 @@
  * - 批注是旁路元数据（result_annotations 表，015/018/019/020）：不写原始产物文件、不建第二套 artifact/truth。
  * - item 90 阶段二：Result Studio 物理删除后，PDF/图片/文本/速记板批注仍作为共享能力保留；
  *   /api/result-studio/* 全域 404，本路由独立挂载 /api/annotations。
- * - scope 判定与上限计数共用 shared-backend/domain/result-annotation-contracts.js
+ * - scope 判定与上限计数共用 server/domain/result-annotation-contracts.js
  *   （`annotationScopeOf` + `MAX_ANNOTATIONS_PER_SCOPE`），路由不复制词汇。
  * - 项目访问一律 `canAccessProject` fail-closed；未知项目 404、越权 403。
  * - 写路径超限返回 409 并**不落库**；校验失败 400 带可读 details。
@@ -28,8 +28,8 @@ const {
   annotationScopeOf,
   isSafeRelativePath,
   normalizeAnnotationInput,
-} = require('../../shared-backend/domain/result-annotation-contracts');
-const { createResultAnnotationStore } = require('../../shared-backend/domain/result-annotation-store');
+} = require('../../server/domain/result-annotation-contracts');
+const { createResultAnnotationStore } = require('../../server/domain/result-annotation-store');
 
 function readProject(req, res) {
   const projectId = String((req.query && req.query.projectId) || (req.body && req.body.projectId) || '').trim();

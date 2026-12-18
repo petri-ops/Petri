@@ -10,11 +10,30 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 279,
+    "documentCount": 280,
     "lastUpdated": "2026-12-18",
-    "managedMarkdown": 251
+    "managedMarkdown": 252
   },
   "documents": [
+    {
+      "id": "SHARED-BACKEND-REMOVE-2026-12-18",
+      "path": "docs/shared-backend-remove-plan-2026-12-18.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "shared-backend-remove",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-18",
+      "lastVerifiedAt": "2026-12-18",
+      "tags": [
+        "shared-backend",
+        "remove",
+        "refactor",
+        "work-package"
+      ],
+      "notes": "shared-backend 层彻底移除（owner：「要去掉 shared-backend 这个」）：core 22 JS + barrel 迁 host/server/libcore，domain 114/governance 33/compat 14 实体子域，删 libs/shared-backend、host/shared-backend 与 libs/packages（libs/ 全退场）；全量引用改 host/server，host/packages 原位保留；electron-builder/afterPack/knip/eslint/impact-map 与基线迁移；HK-01 test/shared-backend-remove.test.mjs。HK-01 test/shared-backend-remove.test.mjs 6/6、定向 165/165；test:changed 2670（pass 2663 / fail 0 / skip 7）；docs:reconcile 0/0、docs:check PASS(280)、ui:audit PASS；closeout 35/35 PASS（报告级 quality:perf/ear 既有红）；既有红（flow env/UI-653/C-53/HK-01-1/UI-699/knip 250 键）未代修。证据 acceptance/shared-backend-remove-2026-12-18/。G0 永久 maintained · G1 进行中（六序按令推进）。"
+    },
     {
       "id": "RESULT-CORE-REPATRIATE-2026-12-18",
       "path": "docs/result-core-repatriate-plan-2026-12-18.md",

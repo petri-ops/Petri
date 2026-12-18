@@ -81,7 +81,7 @@ function suggestSkillsForQuery(query, skills) {
   let list = Array.isArray(skills) ? skills : null;
   if (!list) {
     try {
-      const { SkillRegistry } = require('../../shared-backend/compat/skill-registry');
+      const { SkillRegistry } = require('../../server/compat/skill-registry');
       list = new SkillRegistry().discover();
     } catch {
       return [];

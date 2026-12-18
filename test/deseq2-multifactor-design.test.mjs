@@ -1,7 +1,7 @@
 // D3 多因子 design 契约测试（desktop 校验链 · item 94 移除失效的 R 插件跳过分支）
 //
 // item 94 后 petri-pack-bio 转为纯内容包，不再包含 plugins/deseq2/scripts/deseq2.R；
-// desktop 侧 host/shared-backend/domain/scientific-task-planner.js 的多因子 designFormula /
+// desktop 侧 host/server/domain/scientific-task-planner.js 的多因子 designFormula /
 // designTerms 契约保持完整覆盖，不留虚假跳过。
 
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { planScientificTask, STATUS } = require('../host/shared-backend/domain/scientific-task-planner.js');
+const { planScientificTask, STATUS } = require('../host/server/domain/scientific-task-planner.js');
 
 const PLUGINS = [
   { id: 'sample-metadata-validator', title: '样本元数据校验', category: 'bulk RNA-seq', version: '1.0.0', entryPoint: 'scripts/sample-metadata-validator.R', inputs: [{ id: 'counts' }, { id: 'metadata' }] },

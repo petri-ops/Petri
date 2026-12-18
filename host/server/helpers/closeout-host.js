@@ -12,7 +12,7 @@
 
 const { spawn } = require('node:child_process');
 const path = require('node:path');
-const { renderCloseoutLedgerDraft } = require('../../shared-backend/governance/closeout-ledger');
+const { renderCloseoutLedgerDraft } = require('../../server/governance/closeout-ledger');
 
 const CLOSEOUT_SCRIPT = path.join('.agents', 'skills', 'petri-dev-infra', 'scripts', 'closeout-gates.mjs');
 const DEFAULT_TIMEOUT_MS = 30 * 60 * 1000;

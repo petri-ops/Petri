@@ -37,9 +37,9 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const { startWorkflowRun } = require(path.join(ROOT, 'host/server/helpers/automation/workflow-runner.js'));
 const { createCloseoutHost } = require(path.join(ROOT, 'host/server/helpers/closeout-host.js'));
-const { ledgerEntriesFromRows } = require(path.join(ROOT, 'host/shared-backend/governance/observation-bridge.js'));
-const { createRuleLedger } = require(path.join(ROOT, 'host/shared-backend/governance/rule-lifecycle.js'));
-const { renderGovernanceRuntimeSection } = require(path.join(ROOT, 'host/shared-backend/governance/workspace-rules.js'));
+const { ledgerEntriesFromRows } = require(path.join(ROOT, 'host/server/governance/observation-bridge.js'));
+const { createRuleLedger } = require(path.join(ROOT, 'host/server/governance/rule-lifecycle.js'));
+const { renderGovernanceRuntimeSection } = require(path.join(ROOT, 'host/server/governance/workspace-rules.js'));
 
 function killTree(pid) {
   if (!pid) return;

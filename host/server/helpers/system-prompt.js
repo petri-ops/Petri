@@ -518,7 +518,7 @@ function buildSystemPromptSections(context, runtimeIdentity = {}) {
     // 声明 auditSource，引擎零业务词）；非受治理仓返回 ''（零变化），失败不阻断 prompt。
     if (typeof context.workspacePath === 'string' && context.workspacePath) {
       try {
-        const { renderGovernanceRuntimeSection } = require('../../shared-backend/governance/workspace-rules.js');
+        const { renderGovernanceRuntimeSection } = require('../../server/governance/workspace-rules.js');
         // BLOCK-337 P7③ — 会话侧若装了规则账本（governanceLedgerEntries），降级 observe
         // 的规则按观察档渲染；未装载时缺省 undefined = 全部 enforce（零行为变化）。
         add(renderGovernanceRuntimeSection({

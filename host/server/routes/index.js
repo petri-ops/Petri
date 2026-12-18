@@ -55,7 +55,7 @@ module.exports = async function registerRoutes(app) {
         // BLOCK-457 P3 — 实例身份三字段：Electron main 探活据此判定 attach（同
         // dataDir）/spawn（异源或旧版缺字段）。旧版后端无这三字段 → 身份无法核实
         // → 一律不 attach（宁 spawn 不误认领）。
-        const { buildHealthShape } = require('../../shared-backend/core/health');
+        const { buildHealthShape } = require('../../server/libcore/health');
         // A5 C 先行：supervisor 观测细节只读取值（零控制面），additive 字段。
         const { supervisorHealthShape } = require('../helpers/runtime/external-supervisor');
         res.json({
@@ -175,7 +175,7 @@ module.exports = async function registerRoutes(app) {
     // BLOCK-342 W1 — SVG 编辑器读写面（与 agent 的 svg_inspect/svg_edit 同一套实现）
     ['SVG editor', () => require('./svg')(app)],
     ['Feedback', () => require('./feedback')(app)],
-    // BLOCK-246 C13：速记板（用户资产旁路表；上限/清洗单源在 shared-backend/domain/scratchpad-store）
+    // BLOCK-246 C13：速记板（用户资产旁路表；上限/清洗单源在 server/domain/scratchpad-store）
     ['Scratchpad', () => require('./scratchpad')(app)],
     // BLOCK-256 Q7：目标 + 定时任务（goal 状态机/预算；schedule runner 复用 POST /api/ai/agent）
     ['Automation', () => require('./automation')(app)],

@@ -21,7 +21,7 @@ Petri Desktop（格物）= Electron + Vite SPA + MCP Server：跑在本机的通
 
 ## 技术栈与目录
 
-Electron 主进程 `src/main.js` · 前端 React 18 + Vite + TS `frontend/src/` · MCP 工具注册在 `host/server/mcp/registry.js` + `host/server/agent-tools/` · 数据 better-sqlite3（后端 `host/server/db/`）。目录：`src/{main,ipc,preload.js,migrations,database,plugin-manager.js,mcp-server.js}` · `frontend/src/{pages,components,hooks,lib/desktopBridge.ts,themes}` · `test/` · `host/`（`server/`、`shared-backend/`、`shared-packages/`、`packages/`（13 个包级符号链接 → `../../../petri-kernel/packages/<pkg>`、`../../../petri-host-sdk/packages/<pkg>`、`../../../petri-runtime-kit/packages/runtime-kit`））。路由以 `frontend/src/App.tsx` 现读为准；分析能力由插件与 artifact 内核承载；规模现读。
+Electron 主进程 `src/main.js` · 前端 React 18 + Vite + TS `frontend/src/` · MCP 工具注册在 `host/server/mcp/registry.js` + `host/server/agent-tools/` · 数据 better-sqlite3（后端 `host/server/db/`）。目录：`src/{main,ipc,preload.js,migrations,database,plugin-manager.js,mcp-server.js}` · `frontend/src/{pages,components,hooks,lib/desktopBridge.ts,themes}` · `test/` · `host/`（`server/`（domain/governance/compat/libcore）、`shared-packages/`、`packages/`（13 个包级符号链接 → `../../../petri-kernel/packages/<pkg>`、`../../../petri-host-sdk/packages/<pkg>`、`../../../petri-runtime-kit/packages/runtime-kit`））。路由以 `frontend/src/App.tsx` 现读为准；分析能力由插件与 artifact 内核承载；规模现读。
 
 ## 关键规范
 

@@ -18,7 +18,7 @@ const path = require('node:path');
 const { execFile } = require('node:child_process');
 const db = require('../db');
 const { authorizeProject } = require('./workspace-tools/internals');
-const { resolveDataDir } = require('../../shared-backend/core/data-paths');
+const { resolveDataDir } = require('../../server/libcore/data-paths');
 const contract = require('../helpers/git/worktree-contract');
 // BLOCK-336 P3 — 生命周期事件（task_events 可观测流，best-effort；治理证据仍是 audit jsonl）
 const { recordWorktreeEvent } = require('../helpers/git/worktree-events');

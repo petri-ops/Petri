@@ -2,7 +2,7 @@ import { installDataModelExtensionsPackFixture } from './data-model-extensions-p
 
 const fixture = installDataModelExtensionsPackFixture();
 try {
-  const registry = await import('../../host/shared-backend/domain/artifact-profiles.js');
+  const registry = await import('../../host/server/domain/artifact-profiles.js');
   const profile = registry.getProfile('petri.custom-table.v1');
   process.stdout.write(JSON.stringify({
     profiles: registry.listProfiles().sort(),

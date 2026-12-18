@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../../libs/packages/std/is-plain-object');
+const { isPlainObject } = require('../../../host/packages/std/is-plain-object');
 
 /**
  * shared-backend/external-agent-import.js — 外部 Agent 配置的只读解析与映射（BLOCK-209 / W7d）。

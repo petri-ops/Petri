@@ -9,7 +9,7 @@ const { summarizeToolContract } = require('./tool-contract-v2');
 // EVO-1 — Observe 工具失败自观测（fail-soft；appendTrace 旁路，零外发）
 const { recordIncident } = require('../helpers/observability/incident-log');
 
-const { TOOL_CONTRACT_VERSION: TOOL_RESULT_CONTRACT_VERSION } = require('../../shared-backend/core/schema-versions');
+const { TOOL_CONTRACT_VERSION: TOOL_RESULT_CONTRACT_VERSION } = require('../../server/libcore/schema-versions');
 const MODEL_RESULT_LIMIT = 6000;
 const MODEL_LIST_LIMIT = 40;
 const MODEL_SEARCH_LIMIT = 12;

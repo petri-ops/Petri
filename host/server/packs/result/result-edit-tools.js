@@ -3,21 +3,21 @@
 const db = require('../../db');
 const pluginLoader = require('../../plugin-loader');
 const mcpRegistry = require('../../mcp/registry');
-const { planResultEdit } = require('../../../shared-backend/domain/result-edit-intent');
-const { createResultChangeSet, inspectResultEditRecovery } = require('../../../shared-backend/domain/result-changeset-service');
+const { planResultEdit } = require('../../../server/domain/result-edit-intent');
+const { createResultChangeSet, inspectResultEditRecovery } = require('../../../server/domain/result-changeset-service');
 const {
   compareResultChangeSet,
   adoptResultChangeSet,
   revertResultChangeSet,
   restoreArtifactRevision,
-} = require('../../../shared-backend/domain/result-compare-service');
-const { createResultStudioRepository } = require('../../../shared-backend/domain/result-repository');
-const { bindProjectRepository } = require('../../../shared-backend/domain/git-repository-binding');
-const { projectRevisionSource } = require('../../../shared-backend/domain/result-revision-source');
-const { buildAuthoritativeWorkflowGraph } = require('../../../shared-backend/domain/result-workflow-graph');
+} = require('../../../server/domain/result-compare-service');
+const { createResultStudioRepository } = require('../../../server/domain/result-repository');
+const { bindProjectRepository } = require('../../../server/domain/git-repository-binding');
+const { projectRevisionSource } = require('../../../server/domain/result-revision-source');
+const { buildAuthoritativeWorkflowGraph } = require('../../../server/domain/result-workflow-graph');
 const {
   loadRerunProfile,
-} = require('../../../shared-backend/domain/result-scientific-rerun');
+} = require('../../../server/domain/result-scientific-rerun');
 
 function scientificEditClass(editClass) {
   return ['data_transform', 'scientific_recompute', 'workflow_replan'].includes(editClass);

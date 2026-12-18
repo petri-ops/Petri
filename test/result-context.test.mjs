@@ -32,7 +32,7 @@ const {
   validateResultStudioContextEnvelope,
   authorizeContextOperation,
   summarizeContextForAgent,
-} = require('../host/shared-backend/domain/result-context');
+} = require('../host/server/domain/result-context');
 const {
   projectEditableParameters,
   resolveResultStudioContext,

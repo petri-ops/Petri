@@ -43,20 +43,20 @@ const { resolveSessionWorkspacePath, applySessionWorkspacePath } = require(
   path.join(ROOT, 'host', 'server', 'helpers', 'agent', 'session-workspace.js')
 );
 const { renderGovernanceRuntimeSection } = require(
-  path.join(ROOT, 'host', 'shared-backend', 'governance', 'workspace-rules.js')
+  path.join(ROOT, 'host', 'server', 'governance', 'workspace-rules.js')
 );
 const { createRuleLedger, statusFromEntry } = require(
-  path.join(ROOT, 'host', 'shared-backend', 'governance', 'rule-lifecycle.js')
+  path.join(ROOT, 'host', 'server', 'governance', 'rule-lifecycle.js')
 );
 const { ledgerEntriesFromRows } = require(
-  path.join(ROOT, 'host', 'shared-backend', 'governance', 'observation-bridge.js')
+  path.join(ROOT, 'host', 'server', 'governance', 'observation-bridge.js')
 );
 const {
   renderNextStepBrief,
   renderAuditLogRow,
   renderHandoffResume,
   renderCloseoutLedgerDraft,
-} = require(path.join(ROOT, 'host', 'shared-backend', 'governance', 'closeout-ledger.js'));
+} = require(path.join(ROOT, 'host', 'server', 'governance', 'closeout-ledger.js'));
 const { createCloseoutHost } = require(
   path.join(ROOT, 'host', 'server', 'helpers', 'closeout-host.js')
 );

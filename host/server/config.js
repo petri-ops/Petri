@@ -17,7 +17,7 @@ const { getBackendPort } = require('../../src/main/env-coordinator');
 // process.env.X || default reads (PHASE 1.2 invariant), but a
 // single mutation point — env-coordinator → config-helper.getCoreEnv()
 // → here — replaces 6 separate process.env lookups.
-const { getCoreEnv } = require('../shared-backend/core/config-helper');
+const { getCoreEnv } = require('../server/libcore/config-helper');
 
 const _coreEnv = getCoreEnv();
 

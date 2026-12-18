@@ -10,7 +10,7 @@ module.exports = createPrivateFileHandlersFactory({
     ...require('../artifact/report-theme'),
     materializeFinalReport: require('../artifact/final-report').materializeFinalReport,
     createJobOutputReader: require('../remote-execution/job-output-reader').createJobOutputReader,
-    resolveProjectRunLayout: require('../../../shared-backend/core/project-run-layout').resolveProjectRunLayout,
+    resolveProjectRunLayout: require('../../../server/libcore/project-run-layout').resolveProjectRunLayout,
     resultFiles: require('./result-files'),
     loadWorkspaceGateway: () => require('../workspace-gateway'),
     env: process.env,

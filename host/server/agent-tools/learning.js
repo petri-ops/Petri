@@ -5,10 +5,10 @@
  */
 const dbMod = require('../db');
 const { withSessionExecutionTarget } = require('../helpers/remote-execution/session-target');
-const { runTaskConfirmationHooks } = require('../../shared-backend/domain/task-confirmation-hooks');
-const { createResultStudioRepository } = require('../../shared-backend/domain/result-repository');
-const { ensureChainRevisions } = require('../../shared-backend/domain/result-changeset-service');
-const { loadScientificProfiles } = require('../../shared-backend/domain/pack-scientific-profiles');
+const { runTaskConfirmationHooks } = require('../../server/domain/task-confirmation-hooks');
+const { createResultStudioRepository } = require('../../server/domain/result-repository');
+const { ensureChainRevisions } = require('../../server/domain/result-changeset-service');
+const { loadScientificProfiles } = require('../../server/domain/pack-scientific-profiles');
 const sqlite = dbMod.getDatabase();
 // SUGGEST_NEXT_STEPS_BRIDGE_v1 marker
 
@@ -735,7 +735,7 @@ async function tool_run_tool(args, ctx) {
   const op = args && args.op;
   if (op === 'list') {
     const tools = await _getRegistry().listTools();
-    const { listAgentWorkflowTemplates } = require('../../shared-backend/domain/agent-workflow');
+    const { listAgentWorkflowTemplates } = require('../../server/domain/agent-workflow');
     const requestedToolId = args && args.toolId;
     if (requestedToolId) {
       const tool = tools.find((item) => item.name === requestedToolId);
@@ -784,7 +784,7 @@ async function tool_run_tool(args, ctx) {
     const templateId = args && args.templateId;
     if (!templateId) return { error: 'missing_template_id', message: 'op=plan 需要 templateId' };
     const tools = await _getRegistry().listTools();
-    const { createAgentWorkflowPlan } = require('../../shared-backend/domain/agent-workflow');
+    const { createAgentWorkflowPlan } = require('../../server/domain/agent-workflow');
     try {
       return {
         ok: true,
@@ -821,7 +821,7 @@ async function tool_run_tool(args, ctx) {
     });
     if (!artifact) return { ok: false, error: 'artifact_not_found' };
     try {
-      const { bindVerifiedArtifact } = require('../../shared-backend/domain/agent-workflow');
+      const { bindVerifiedArtifact } = require('../../server/domain/agent-workflow');
       const scopedPlan = sanitizeWorkflowPlanJobRefs(plan, ctx, userId);
       const linkedPlan = {
         ...scopedPlan,
@@ -878,7 +878,7 @@ async function tool_run_tool(args, ctx) {
     // 非 plan 链恒 null → 四执行点回退既有 ctx 透传行为）。
     let planStepInputLineage = null;
     if (args && args.workflowPlan && args.stepId) {
-      const { projectWorkflowPlan, runToolJobs } = require('../../shared-backend/domain/agent-workflow');
+      const { projectWorkflowPlan, runToolJobs } = require('../../server/domain/agent-workflow');
       const scopedPlan = sanitizeWorkflowPlanJobRefs(args.workflowPlan, ctx, userId);
       const jobs = runToolJobs(scopedPlan, (id) => {
         const job = dbMod.getToolJob(id);
@@ -1091,8 +1091,8 @@ async function tool_run_tool(args, ctx) {
     const plan = args && args.workflowPlan;
     if (!plan) return { ok: false, error: 'missing_workflow_plan', message: 'op=status 需要 workflowPlan' };
     try {
-      const { projectWorkflowPlan, runToolJobs } = require('../../shared-backend/domain/agent-workflow');
-      const { summarizeWorkflow } = require('../../shared-backend/domain/orchestration-query');
+      const { projectWorkflowPlan, runToolJobs } = require('../../server/domain/agent-workflow');
+      const { summarizeWorkflow } = require('../../server/domain/orchestration-query');
       const scopedPlan = sanitizeWorkflowPlanJobRefs(plan, ctx, userId);
       const jobs = runToolJobs(scopedPlan, (id) => {
         const job = dbMod.getToolJob(id);
@@ -1128,8 +1128,8 @@ async function tool_run_tool(args, ctx) {
     const plan = args && args.workflowPlan;
     if (!plan) return { ok: false, error: 'missing_workflow_plan', message: 'op=next 需要 workflowPlan' };
     try {
-      const { projectWorkflowPlan, runToolJobs } = require('../../shared-backend/domain/agent-workflow');
-      const { summarizeWorkflow } = require('../../shared-backend/domain/orchestration-query');
+      const { projectWorkflowPlan, runToolJobs } = require('../../server/domain/agent-workflow');
+      const { summarizeWorkflow } = require('../../server/domain/orchestration-query');
       const scopedPlan = sanitizeWorkflowPlanJobRefs(plan, ctx, userId);
       const jobs = runToolJobs(scopedPlan, (id) => {
         const job = dbMod.getToolJob(id);

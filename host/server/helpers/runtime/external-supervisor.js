@@ -18,7 +18,7 @@
  */
 
 const { createHash } = require('node:crypto');
-const { normalizeIncidentFingerprint } = require('../../../shared-backend/domain/incident-fingerprint');
+const { normalizeIncidentFingerprint } = require('../../../server/domain/incident-fingerprint');
 
 /** 固定窄词表——观测原因码，零用户数据。 */
 const REASON_CODES = Object.freeze({
@@ -41,9 +41,9 @@ function opaqueKey(sessionKey) {
 function defaultDeps() {
   return {
     incidentLog: require('../observability/incident-log'),
-    metrics: require('../../../shared-backend/core/metrics'),
-    errorLog: require('../../../shared-backend/core/error-log'),
-    health: require('../../../shared-backend/core/health'),
+    metrics: require('../../../server/libcore/metrics'),
+    errorLog: require('../../../server/libcore/error-log'),
+    health: require('../../../server/libcore/health'),
     processEmitter: process,
   };
 }

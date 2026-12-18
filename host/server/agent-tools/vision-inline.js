@@ -20,7 +20,7 @@
  *     （deepseek/openai/openai-compatible/ollama/lmstudio/vllm，chat 原样
  *     JSON.stringify 透传 OpenAI 规范）
  *   - anthropic 实证纳入：其 chat/chatStream 均经
- *     host/shared-backend/compat/llm-providers/anthropic.js :150/:177 的
+ *     host/server/compat/llm-providers/anthropic.js :150/:177 的
  *     openAIToAnthropicRequest → protocol-conversion.js openAIMessageToAnthropic
  *     (:68) → openAIContentToAnthropic (:27-36)，image_url 部件被转换为
  *     {type:'image', source:{type:'base64', media_type, data}}

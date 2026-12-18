@@ -16,7 +16,7 @@ const outDirArg = (args.find((a) => a.startsWith('--out=')) || '').slice('--out=
 const outDir = outDirArg ? path.resolve(ROOT, outDirArg) : path.join(ROOT, 'acceptance', 'agent-kernel-sdk-s0');
 
 const CANDIDATE_ROOTS = [
-  'host/shared-backend/compat/llm-providers',
+  'host/server/compat/llm-providers',
   'host/server/helpers/model',
   'host/server/helpers/harness',
   'host/server/helpers/loop-orchestrator',

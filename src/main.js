@@ -252,7 +252,7 @@ desktopShell.installQuitGuard();
 // ── IPC：终端/日志面板 ───────────────────────────────────────
 
 // ── IPC：Skills 工作流页面（UI-157 PHASE 1 桥接）─────────────────
-// 委托 host/shared-backend/compat/skills-sdk.js 的 SkillsSDK 单例，
+// 委托 host/server/compat/skills-sdk.js 的 SkillsSDK 单例，
 // 同时维护一份 executionId → SkillRuntime 引用 + 最近一次 checkpoint
 // 快照，通过 setInterval(1000) diff 合成 skills:progress 推送。
 // （workflow-engine.js / skill-runtime.js 零 EventEmitter，
@@ -359,7 +359,7 @@ function setupSkillsIpc() {
     if (result.canceled || !result.filePaths.length) {
       return { ok: false, canceled: true };
     }
-    const { installSkillFromDir } = require(resolveCore("shared-backend", "compat/skill-registry.js"));
+    const { installSkillFromDir } = require(resolveCore("server", "compat/skill-registry.js"));
     return installSkillFromDir(result.filePaths[0]);
   });
 
@@ -367,7 +367,7 @@ function setupSkillsIpc() {
   ipcMain.handle(CHANNELS.skills.importPath, async (event, dir) => {
     if (!_resolveSkillsIpcWindow(() => mainWindow, event)) return { ok: false, error: "unauthorized" };
     if (!dir || typeof dir !== "string") return { ok: false, error: "dir_required" };
-    const { installSkillFromDir } = require(resolveCore("shared-backend", "compat/skill-registry.js"));
+    const { installSkillFromDir } = require(resolveCore("server", "compat/skill-registry.js"));
     return installSkillFromDir(dir);
   });
 
@@ -399,7 +399,7 @@ function setupSkillsIpc() {
     try {
       const sdk = _getSkillsSDK({ ..._skillsCtx, getMainWindow: () => mainWindow });
       if (!sdk) return { ok: false, error: "skills SDK unavailable" };
-      const runtimeMod = require(resolveCore("shared-backend", "compat/skill-runtime.js"));
+      const runtimeMod = require(resolveCore("server", "compat/skill-runtime.js"));
       const { createSkillRuntime } = runtimeMod;
       // 取得 manifest
       const skill = sdk.getSkill(skillId);
@@ -519,7 +519,7 @@ function setupSkillsIpc() {
 // 并发等待者经 onReady 立即唤醒，不必各自轮询。轮询 fallback 保留（fail-open：
 // 事件漏发/模块缺席也不会让等待方悬挂）。
 async function waitForBackendHealthy(port, timeoutMs) {
-  const readySignal = require("../host/shared-backend/core/ready-signal");
+  const readySignal = require(resolveCore('server/libcore/ready-signal'));
   const key = `backend:${port}`;
   if (readySignal.isReady(key)) return true;
   const base = `http://127.0.0.1:${port}`;

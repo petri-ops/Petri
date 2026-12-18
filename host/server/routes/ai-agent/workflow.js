@@ -16,7 +16,7 @@
  * 测试注入：register(app, { deps }) 覆盖真实 deps（此时跳过伞 task）。
  */
 
-const dataPaths = require('../../../shared-backend/core/data-paths');
+const dataPaths = require('../../../server/libcore/data-paths');
 const runnerMod = require('../../helpers/automation/workflow-runner');
 const workflowJournal = require('../../helpers/automation/workflow-journal');
 const { loadWorkflowModule } = require('../../helpers/automation/workflow-sandbox');

@@ -30,3 +30,6 @@
 <!-- audit-log-compact.mjs 追加 @ 2026-12-18T07:02:01.776Z -->
 最后更新：2026-12-18（✅ **FEATURE-SLIMMING-S3-2026-12-18 收口（当前状态）**：用户发令「行的 S1-S4逐个整完」→ S3 发现面折叠（零删除）：新增 docs/legacy-discovery-index-2026-12-18.md（历史文档/脚本/证据折叠索引，reference 登记）+ frontend/src/components/result-studio/README.md 退役注记（UI-768 广播注记，不改状态）+ src/macos-oss-updater.js compareVersions 命名注记；零删除/不改目录名/不改行为；HK-01 5/5、test:changed 全绿、docs:check 273、closeout 全绿（报告级既有红如实登记）；证据 acceptance/feature-slimming-s3-2026-12-18/；S4 结构性瘦身接续。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-18（🔵 **FEATURE-SLIMMING-S3-2026-12-18 启动（active · 串行槽位）**：用户发令「行的 S1-S4逐个整完」——S3 发现面折叠：历史文档/脚本索引化（不删文件）+ Result Studio 内核资产退役注记 + compareVersions 命名注记；零删除、观感零代签；HK-01 红绿先行 + 定向测试 + closeout + commit/push。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-18T07:56:11.688Z -->
+最后更新：2026-12-18（🔵 **FEATURE-SLIMMING-S4-2026-12-18 启动（active · 串行槽位）**：用户发令「行的 S1-S4逐个整完」→ S4 结构性瘦身：W1 工具按需加载扩展（manifest 驱动+19 域路由）+ W2 设置分区合并（13→9）+ W3 入口收敛（快捷组只留新建任务）；观感零代签；HK-01 红绿先行 + kernel 仓 pin 更新 + closeout + commit/push。G0 永久 maintained · G1 进行中（六序按令推进）。）

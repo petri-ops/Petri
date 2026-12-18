@@ -450,7 +450,7 @@ function createAgentToolInterceptor(options = {}) {
     // 拨硬需先完成全调用面审计——S4 配套）。
     let executionAdmission = null;
     try {
-      const { issueExecutionToken } = require('../../shared-backend/domain/execution-admission');
+      const { issueExecutionToken } = require('../../server/domain/execution-admission');
       const admissionTaskId = (ctx && ctx.taskId) || null;
       const admissionFingerprint = decision.guardKey || (name ? `tool:${name}` : 'tool:unknown');
       const admissionCtx = { tool: name || null, accessMode: (ctx && ctx.accessMode) || null };

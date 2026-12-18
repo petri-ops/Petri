@@ -49,7 +49,7 @@ test('兼容 shim 与 kit 真源同一模块实例（显式命名导出）', () 
   assert.equal(shimPortGuard.tryBindPort, kitPortGuard.tryBindPort);
   assert.equal(shimPortGuard.PORT_IN_USE_EXIT_CODE, kitPortGuard.PORT_IN_USE_EXIT_CODE);
   const kitReady = require(path.join(ROOT, 'host/packages/electron-backend/src/ready-signal.js'));
-  const shimReady = require(path.join(ROOT, 'host/shared-backend/core/ready-signal.js'));
+  const shimReady = require(path.join(ROOT, 'host/server/libcore/ready-signal.js'));
   assert.equal(shimReady.onReady, kitReady.onReady);
   assert.equal(shimReady.signalReady, kitReady.signalReady);
   assert.equal(shimReady.isReady, kitReady.isReady);

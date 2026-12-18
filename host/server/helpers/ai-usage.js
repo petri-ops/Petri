@@ -303,7 +303,7 @@ function summarizeTaskUsage({ taskId = null, userId = null } = {}) {
       models,
     };
   } catch (e) {
-    try { require('../../shared-backend/core/error-log').logError('ai_usage_summarize_task_failed', e, { taskId: taskId || null }); } catch { /* 日志失败不反噬 */ }
+    try { require('../../server/libcore/error-log').logError('ai_usage_summarize_task_failed', e, { taskId: taskId || null }); } catch { /* 日志失败不反噬 */ }
     return empty;
   }
 }
@@ -356,7 +356,7 @@ function listRecentTaskUsage({ userId = null, limit = 10 } = {}) {
       agentStatus: statusByTask.get(r.taskId)?.agentStatus || null,
     }));
   } catch (e) {
-    try { require('../../shared-backend/core/error-log').logError('ai_usage_list_recent_tasks_failed', e, { userId: userId || null }); } catch { /* 日志失败不反噬 */ }
+    try { require('../../server/libcore/error-log').logError('ai_usage_list_recent_tasks_failed', e, { userId: userId || null }); } catch { /* 日志失败不反噬 */ }
     return [];
   }
 }

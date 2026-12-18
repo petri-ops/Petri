@@ -123,23 +123,23 @@ export const P5_SOURCE_FILES = Object.freeze({
   toolsMetadata: 'host/server/routes/tools-metadata.js',
   pluginLoader: 'host/server/plugin-loader.js',
   toolRegistry: 'host/server/tool-registry.js',
-  artifactManifest: 'host/shared-backend/domain/artifact-manifest.js',
-  executionProvenance: 'host/shared-backend/domain/execution-provenance.js',
-  gitAdapter: 'host/shared-backend/domain/git-adapter.js',
-  gitRepositoryBinding: 'host/shared-backend/domain/git-repository-binding.js',
-  changeSetService: 'host/shared-backend/domain/result-changeset-service.js',
-  compareService: 'host/shared-backend/domain/result-compare-service.js',
-  editIntent: 'host/shared-backend/domain/result-edit-intent.js',
-  replayService: 'host/shared-backend/domain/result-replay-service.js',
-  replayPackage: 'host/shared-backend/domain/scientific-replay-package.js',
-  revisionSource: 'host/shared-backend/domain/result-revision-source.js',
-  resultStudioContext: 'host/shared-backend/domain/result-context.js',
-  pluginSdk: 'host/shared-backend/domain/result-plugin-sdk.js',
-  repository: 'host/shared-backend/domain/result-repository.js',
-  workflowGraph: 'host/shared-backend/domain/result-workflow-graph.js',
-  scientificRerun: 'host/shared-backend/domain/result-scientific-rerun.js',
-  scientificCompare: 'host/shared-backend/domain/result-scientific-compare.js',
-  pluginValidator: 'host/shared-backend/domain/result-plugin-validator.js',
+  artifactManifest: 'host/server/domain/artifact-manifest.js',
+  executionProvenance: 'host/server/domain/execution-provenance.js',
+  gitAdapter: 'host/server/domain/git-adapter.js',
+  gitRepositoryBinding: 'host/server/domain/git-repository-binding.js',
+  changeSetService: 'host/server/domain/result-changeset-service.js',
+  compareService: 'host/server/domain/result-compare-service.js',
+  editIntent: 'host/server/domain/result-edit-intent.js',
+  replayService: 'host/server/domain/result-replay-service.js',
+  replayPackage: 'host/server/domain/scientific-replay-package.js',
+  revisionSource: 'host/server/domain/result-revision-source.js',
+  resultStudioContext: 'host/server/domain/result-context.js',
+  pluginSdk: 'host/server/domain/result-plugin-sdk.js',
+  repository: 'host/server/domain/result-repository.js',
+  workflowGraph: 'host/server/domain/result-workflow-graph.js',
+  scientificRerun: 'host/server/domain/result-scientific-rerun.js',
+  scientificCompare: 'host/server/domain/result-scientific-compare.js',
+  pluginValidator: 'host/server/domain/result-plugin-validator.js',
   workflowMigration: 'src/migrations/002_result_workflow_graph.sql',
   changeSetPanel: 'frontend/src/components/result-studio/ResultStudioChangeSetPanel.tsx',
   changeSetPanelStyles: 'frontend/src/components/result-studio/ResultStudioChangeSetPanel.module.css',
@@ -255,7 +255,7 @@ function withResultRepository(dbPath, read) {
   try {
     const { createResultStudioRepository } = require(path.join(
       ROOT,
-      'host/shared-backend/domain/result-repository.js',
+      'host/server/domain/result-repository.js',
     ));
     return read(createResultStudioRepository(sqlite, { ensureSchema: false }));
   } finally {
@@ -298,7 +298,7 @@ export function replayCohortDatabaseProof(dbPath, {
     const workflowGraph = graphRef?.graphId ? repository.getWorkflowGraph(graphRef.graphId) : null;
     const { verifyWorkflowGraphIntegrity } = require(path.join(
       ROOT,
-      'host/shared-backend/domain/result-workflow-graph.js',
+      'host/server/domain/result-workflow-graph.js',
     ));
     const graphIntegrity = workflowGraph ? verifyWorkflowGraphIntegrity(workflowGraph) : { ok: false };
     const nodesByJobId = new Map((workflowGraph?.nodes || []).map((node) => [node.toolJobId, node]));
@@ -541,7 +541,7 @@ function verifiedArtifact(job, artifactId) {
   const projectId = String(job?.project_id || job?.projectId || '').trim();
   const { verifyExecutionProvenance } = require(path.join(
     ROOT,
-    'host/shared-backend/domain/execution-provenance.js',
+    'host/server/domain/execution-provenance.js',
   ));
   let resultRoot = null;
   let artifactPath = null;
@@ -1115,7 +1115,7 @@ function installP6AcceptanceCheckpointHold(spec, dbModule) {
   let pausedCandidateJobId = null;
   let groupHoldCommitted = false;
   const { RExecutor } = require(
-    path.join(ROOT, 'host/shared-backend/compat/executors/r-executor.js')
+    path.join(ROOT, 'host/server/compat/executors/r-executor.js')
   );
   const configuredRscript = new RExecutor().binPath;
   const runtimeIdentity = configuredP5RRuntimeIdentity(configuredRscript);
@@ -1393,7 +1393,7 @@ async function runWorkerMain() {
       path.join(ROOT, 'host/server/agent-tools/learning.js')
     );
     const { createResultStudioRepository } = require(
-      path.join(ROOT, 'host/shared-backend/domain/result-repository.js')
+      path.join(ROOT, 'host/server/domain/result-repository.js')
     );
     const repository = createResultStudioRepository(db.db || db.getDatabase());
     const sourceRevision = repository.getRevision(spec.sourceRevisionId);
@@ -1620,7 +1620,7 @@ export async function createP5LiveScientificRuntime({
       });
     }
     env.PETRI_LOCAL_DATA_DIR = root;
-    const { installPack } = require('../host/shared-backend/domain/pack-registry.js');
+    const { installPack } = require('../host/server/domain/pack-registry.js');
     const installed = installPack(root, packRoot);
     if (!installed.ok) {
       throw Object.assign(new Error('p5_live_bio_pack_install_failed'), {
@@ -2152,7 +2152,7 @@ function readDatabaseTruth(dbPath, projectId) {
     `).all(projectId);
     const { verifyWorkflowGraphIntegrity } = require(path.join(
       ROOT,
-      'host/shared-backend/domain/result-workflow-graph.js',
+      'host/server/domain/result-workflow-graph.js',
     ));
     const workflowGraphs = sqlite.prepare(`
       SELECT graph_id, contract_version, project_id, root_tool_job_id,

@@ -16,7 +16,7 @@ const req = createRequire(import.meta.url);
 
 const {
   LESSON_LIMITS, clusterIncidents, buildLesson, distillLessons,
-} = req(path.resolve(ROOT, 'host/shared-backend/domain/lesson-distiller.js'));
+} = req(path.resolve(ROOT, 'host/server/domain/lesson-distiller.js'));
 const {
   applyLessonDecision, upsertLesson, listActiveLessons, lessonStoreStats,
   _setLessonDb, _resetLessonStats,
@@ -109,7 +109,7 @@ describe('EVO-2 · 分级写入决策（红线 fail-closed）', () => {
     const forbidden = [
       'host/server/agent-runner.js',
       'host/server/agent-tools/registry.js',
-      'host/shared-backend/loop-orchestrator.js',
+      'host/server/loop-orchestrator.js',
       'resources/skills/paper-writing/SKILL.md',
       '.env',
     ];

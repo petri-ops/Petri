@@ -18,20 +18,20 @@
 
 const dbMod = require('../../db');
 const pluginLoader = require('../../plugin-loader');
-const { createResultStudioRepository } = require('../../../shared-backend/domain/result-repository');
-const { ensureChainRevisions } = require('../../../shared-backend/domain/result-changeset-service');
+const { createResultStudioRepository } = require('../../../server/domain/result-repository');
+const { ensureChainRevisions } = require('../../../server/domain/result-changeset-service');
 const {
   assessSelectionCompatibility,
   summarizeSelection,
-} = require('../../../shared-backend/domain/result-contracts');
+} = require('../../../server/domain/result-contracts');
 const {
   buildResultStudioContextEnvelope,
   authorizeContextOperation,
   summarizeContextForAgent,
   PUBLIC_EDIT_PHASES,
-} = require('../../../shared-backend/domain/result-context');
-const { buildEditControlSchema } = require('../../../shared-backend/domain/result-edit-controls');
-const { buildAuthoritativeWorkflowGraph } = require('../../../shared-backend/domain/result-workflow-graph');
+} = require('../../../server/domain/result-context');
+const { buildEditControlSchema } = require('../../../server/domain/result-edit-controls');
+const { buildAuthoritativeWorkflowGraph } = require('../../../server/domain/result-workflow-graph');
 
 const OPERATOR_LABELS = Object.freeze({
   eq: '=', ne: '≠', lt: '<', lte: '≤', gt: '>', gte: '≥', in: '∈', contains: '包含',

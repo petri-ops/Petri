@@ -9,7 +9,7 @@ test('impact map validates and classifies the current script inventory', () => {
   assert.ok(plan.tests.includes('test/test-affected.test.mjs'));
 });
 test('result studio backend changes select one deduplicated domain bundle', () => {
-  const plan = resolveImpact(['host/shared-backend/domain/result-edit-intent.js', 'host/shared-backend/domain/result-edit-controls.js', 'host/server/routes/result-studio.js']);
+  const plan = resolveImpact(['host/server/domain/result-edit-intent.js', 'host/server/domain/result-edit-controls.js', 'host/server/routes/result-studio.js']);
   assert.deepEqual(plan.unknown, []);
   assert.equal(new Set(plan.tests).size, plan.tests.length);
   for (const file of plan.tests) assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), `计划测试必须存在: ${file}`);
@@ -56,7 +56,7 @@ test('Result Studio Agent production wiring selects binding and prompt regressio
   }
 });
 test('low-level Git and interceptor changes keep their domain-specific test scopes', () => {
-  for (const file of ['host/shared-backend/domain/git-adapter.js', 'host/shared-backend/domain/git-repository-binding.js']) {
+  for (const file of ['host/server/domain/git-adapter.js', 'host/server/domain/git-repository-binding.js']) {
     const plan = resolveImpact([file]);
     assert.deepEqual(plan.unknown, []);
     for (const testFile of plan.tests) assert.ok(existsSync(new URL(`../${testFile}`, import.meta.url)), `计划测试必须存在: ${testFile}`);
@@ -120,9 +120,9 @@ test('P6 UI-110 producer and evidence select direct trace, transport, and redact
 });
 test('P6 runtime durability and resource paths select their direct regressions', () => {
   for (const file of [
-    'host/shared-backend/domain/result-runtime-lease.js',
-    'host/shared-backend/domain/result-resource-summary.js',
-    'host/shared-backend/core/tool-resource-sampler.js',
+    'host/server/domain/result-runtime-lease.js',
+    'host/server/domain/result-resource-summary.js',
+    'host/server/libcore/tool-resource-sampler.js',
   ]) {
     const plan = resolveImpact([file]);
     assert.deepEqual(plan.unknown, []);
@@ -154,10 +154,10 @@ test('future canonical P6 product producer and evidence fail closed into the com
 });
 test('every representative P6 bound runtime ancestor selects the canonical source verifier', () => {
   for (const file of [
-    'host/shared-backend/domain/result-changeset-service.js',
-    'host/shared-backend/domain/result-table-query.js',
-    'host/shared-backend/domain/execution-context.js',
-    'host/shared-backend/domain/execution-provenance.js',
+    'host/server/domain/result-changeset-service.js',
+    'host/server/domain/result-table-query.js',
+    'host/server/domain/execution-context.js',
+    'host/server/domain/execution-provenance.js',
     'src/migration-runner.js',
     'src/migrations/001_result_studio.sql',
     'frontend/src/components/artifact-core/ScientificInteractionViewer.module.css',

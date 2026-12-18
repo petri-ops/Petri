@@ -15,11 +15,11 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const packRegistry = require(path.join(ROOT, 'host/shared-backend/domain/pack-registry.js'));
-const packSdk = require(path.join(ROOT, 'host/shared-backend/compat/pack-sdk.js'));
+const packRegistry = require(path.join(ROOT, 'host/server/domain/pack-registry.js'));
+const packSdk = require(path.join(ROOT, 'host/server/compat/pack-sdk.js'));
 const { loadPackContributions } = require(path.join(ROOT, 'host/server/helpers/pack-contributions.js'));
 const promptFragments = require(path.join(ROOT, 'host/server/helpers/pack/pack-prompt-fragments.js'));
-const skillRegistry = require(path.join(ROOT, 'host/shared-backend/compat/skill-registry.js'));
+const skillRegistry = require(path.join(ROOT, 'host/server/compat/skill-registry.js'));
 
 const PACK_IDS = ['petri-pack-bench-bio', 'petri-pack-bench-cad3d', 'petri-pack-bench-svcdoc'];
 const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-upg-p202-'));

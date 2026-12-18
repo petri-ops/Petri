@@ -22,8 +22,8 @@ const manager = createBackendProcManager({
     traceRid: "PETRI_TRACE_RID",
     rHome: "PETRI_R_HOME",
   },
-  loadKeychainBridge: () => require(resolveCore("shared-backend", "core/keychain-crypto-bridge.js")),
-  newTraceRid: () => require(resolveCore("shared-backend", "core/ipc-trace.js")).newRid(),
+  loadKeychainBridge: () => require(resolveCore("server", "libcore/keychain-crypto-bridge.js")),
+  newTraceRid: () => require(resolveCore("server", "libcore/ipc-trace.js")).newRid(),
 });
 
 module.exports = manager;

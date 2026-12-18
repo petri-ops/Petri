@@ -5,7 +5,7 @@
  * 纯函数：lessons 数组 → 有界 prompt 段；空数组零注入；逐条预算递减；超长截断标注。
  * 段内只放可执行的行为修正（action），不含事实/数据/统计方法（照 loop-repair-strategy ALLOW 边界）。
  */
-const { LESSON_LIMITS } = require('../../../shared-backend/domain/lesson-distiller.js');
+const { LESSON_LIMITS } = require('../../../server/domain/lesson-distiller.js');
 
 const SELF_EVOLUTION_BLOCK_TAG = '=== 自进化经验（harness 从本机历史失败中学到的行为修正，仅提示非事实） ===';
 

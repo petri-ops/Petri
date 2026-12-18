@@ -16,7 +16,7 @@ const req = createRequire(import.meta.url);
 
 const {
   VERIFY_RULES, judgeFrequency,
-} = req(path.resolve(ROOT, 'host/shared-backend/domain/lesson-frequency.js'));
+} = req(path.resolve(ROOT, 'host/server/domain/lesson-frequency.js'));
 const {
   buildLessonMarkdown, upsertLessonMarkdown, removeLessonMarkdown,
 } = req(path.resolve(ROOT, 'host/server/helpers/learning/lesson-markdown-projection.js'));
@@ -24,7 +24,7 @@ const {
   verifyLessonFrequency, rollbackLesson, listLessonEvidence,
   _setLessonDb,
 } = req(path.resolve(ROOT, 'host/server/helpers/learning/lesson-store.js'));
-const { normalizeIncidentFingerprint } = req(path.resolve(ROOT, 'host/shared-backend/domain/incident-fingerprint.js'));
+const { normalizeIncidentFingerprint } = req(path.resolve(ROOT, 'host/server/domain/incident-fingerprint.js'));
 
 function openTempDb() {
   const os = req('node:os');

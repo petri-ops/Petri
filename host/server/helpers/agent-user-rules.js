@@ -18,7 +18,7 @@
 const fs = require('fs');
 const path = require('path');
 const schema = require('../../packages/shared-config/config-schema.js');
-const dataPaths = require('../../shared-backend/core/data-paths.js');
+const dataPaths = require('../../server/libcore/data-paths.js');
 
 const RULES_VERSION = 1;
 const FAMILY = 'agent-rules';
@@ -62,7 +62,7 @@ function rulesFile(dataDir) {
   return path.join(dataDir, 'agent-rules.json');
 }
 
-/** BLOCK-203 W4b P1 — 目录由 `shared-backend/core/data-paths` 统一解析（原为手写第三条链）。 */
+/** BLOCK-203 W4b P1 — 目录由 `server/libcore/data-paths` 统一解析（原为手写第三条链）。 */
 function dataDir() {
   return dataPaths.resolveDataDir();
 }

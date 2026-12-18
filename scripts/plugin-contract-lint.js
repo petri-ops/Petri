@@ -18,7 +18,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { lintResultStudioPlugin } = require('../host/shared-backend/domain/result-plugin-sdk');
+const { lintResultStudioPlugin } = require('../host/server/domain/result-plugin-sdk');
 
 const PLUGIN_DIR = path.join(__dirname, '..', 'resources', 'built-in-plugins');
 

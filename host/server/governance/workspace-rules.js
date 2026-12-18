@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * shared-backend/governance/workspace-rules.js — BLOCK-337 P0 工作区治理规则引擎。
+ * server/governance/workspace-rules.js — BLOCK-337 P0 工作区治理规则引擎。
  *
  * 职责边界（本包红线）：**引擎零业务词汇**。
  * 这里只有「谓词求值 + 包装载 + 规则投影」三类机制；「什么样的仓库算哪一类」

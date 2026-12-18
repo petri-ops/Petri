@@ -21,7 +21,7 @@ const req = createRequire(import.meta.url);
 const GUARD_PATH = path.resolve(ROOT, 'host/server/helpers/learning/lesson-injection-guard.js');
 const STORE_PATH = path.resolve(ROOT, 'host/server/helpers/learning/lesson-store.js');
 const RUNNER_PATH = path.resolve(ROOT, 'host/server/agent-runner.js');
-const REDLINE_PATH = path.resolve(ROOT, 'host/shared-backend/domain/harness-redline.js');
+const REDLINE_PATH = path.resolve(ROOT, 'host/server/domain/harness-redline.js');
 
 function loadGuard() {
   return req(GUARD_PATH).guardLessonInjection;
@@ -96,7 +96,7 @@ describe('A3-D1 · 注入边界 frequency_rebound 冻结', () => {
 
   it('5 verifier 读失败 ok:false → fail-open 注入（不误伤）', () => {
     const guard = loadGuard();
-    const { judgeFrequency } = req(path.resolve(ROOT, 'host/shared-backend/domain/lesson-frequency.js'));
+    const { judgeFrequency } = req(path.resolve(ROOT, 'host/server/domain/lesson-frequency.js'));
     const lesson = mkLesson('fp-unknown');
     const out = guard([lesson], () => ({ ok: false, before: 0, after: 0, decision: judgeFrequency(0, 0) }));
     assert.equal(out.lessons.length, 1);
@@ -120,7 +120,7 @@ describe('A3-D1 · 注入边界 frequency_rebound 冻结', () => {
 
 describe('A3-D1 · 真源判据 + 真实 SQLite 接线', () => {
   it('8 rollback 唯一来源是 judgeFrequency 的 frequency_rebound（不改判据本体）', () => {
-    const { judgeFrequency, VERIFY_RULES } = req(path.resolve(ROOT, 'host/shared-backend/domain/lesson-frequency.js'));
+    const { judgeFrequency, VERIFY_RULES } = req(path.resolve(ROOT, 'host/server/domain/lesson-frequency.js'));
     assert.equal(judgeFrequency(1, 4).decision, 'rollback');
     assert.equal(judgeFrequency(1, 4).code, 'frequency_rebound');
     assert.equal(judgeFrequency(3, 3).decision, 'degrade');

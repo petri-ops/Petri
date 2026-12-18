@@ -85,18 +85,18 @@ const BASELINE = new Set([
   // BLOCK-152 P 轨：宿主→平台键推导单源（deriveHostPlatform 缺省参数读宿主），
   // 三副本收敛落点——capability-bundles.js / build-r-bundle.mjs / runtime.js 的
   // 平台映射分支均迁入此处，登记即留痕。
-  'host/shared-backend/core/host-platform.js',
+  'host/server/libcore/host-platform.js',
   // MAIN-REPO-EXTRACT E4：执行器真源迁至本地独立仓 ../petri-host-sdk（host/packages/host-executors 为符号链接，本扫描不跟随）；Petri 侧薄 adapter 不含平台分支。
   'host/server/domain/result-lifecycle.js',
-  'host/shared-backend/core/runtime-paths.js',
-  'host/shared-backend/core/runtime-resource-probe.js',
-  'host/shared-backend/core/runtime-resource-snapshot.js',
-  'host/shared-backend/core/tool-resource-sampler.js',
+  'host/server/libcore/runtime-paths.js',
+  'host/server/libcore/runtime-resource-probe.js',
+  'host/server/libcore/runtime-resource-snapshot.js',
+  'host/server/libcore/tool-resource-sampler.js',
   'scripts/block63-p1-live.mjs',
   'scripts/block63-p4-live.cjs',
   'scripts/block83-p1-plugin-live.cjs',
   // BLOCK-152 P 轨收缩：build-r-bundle.mjs 的 currentPlatform 副本已删（改
-  // require host/shared-backend/core/host-platform.js 单源），文件内已无
+  // require host/server/libcore/host-platform.js 单源），文件内已无
   // process.platform 读取，按基线存活纪律同步移出。
   'scripts/build-win-r-runtime-artifact.mjs',
   'scripts/build-win-runtime-artifact.mjs',

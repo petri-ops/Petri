@@ -18,7 +18,7 @@ const { isPlainObject } = require('../../packages/std/is-plain-object');
 
 const fs = require('node:fs');
 const path = require('node:path');
-const dataPaths = require('../../shared-backend/core/data-paths.js');
+const dataPaths = require('../../server/libcore/data-paths.js');
 const { encryptSecret, decryptSecret } = require('./approval/mcp-env-crypto');
 
 const FILENAME = 'mcp-oauth.json';

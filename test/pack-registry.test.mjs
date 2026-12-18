@@ -4,7 +4,7 @@
 // 门禁对账（plan §5.1）：requires.runtimes 校验 + 卸载编排由契约推导，
 // 含**无 requires.runtimes 的包卸载时不触碰运行时**的负例。
 // 编排（src/pack-lifecycle.js）以依赖注入假件驱动全部分支；
-// 注册表（host/shared-backend/domain/pack-registry.js）以临时 fixture 包驱动。
+// 注册表（host/server/domain/pack-registry.js）以临时 fixture 包驱动。
 // ============================================================
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -17,7 +17,7 @@ import { packBioStaleReason } from './helpers/petri-pack-bio.mjs';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const packRegistry = require('../host/shared-backend/domain/pack-registry.js');
+const packRegistry = require('../host/server/domain/pack-registry.js');
 const { createPackLifecycle } = require('../src/pack-lifecycle.js');
 
 const SIBLING_PACK = path.resolve(root, '..', 'petri-pack-bio');

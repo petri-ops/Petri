@@ -85,7 +85,7 @@ function defaultStore() {
   const dbModule = require('../../db');
   const handle = typeof dbModule.getDatabase === 'function' ? dbModule.getDatabase() : dbModule.db;
   if (!handle) throw new Error('annotation store unavailable');
-  const { createResultAnnotationStore } = require('../../../shared-backend/domain/result-annotation-store');
+  const { createResultAnnotationStore } = require('../../../server/domain/result-annotation-store');
   return createResultAnnotationStore(handle);
 }
 
@@ -134,7 +134,7 @@ async function tool_result_annotations_list(args = {}, deps = {}) {
     if (!filePath) {
       return { ok: false, error: 'missing_filePath', message: '工作区文件批注需要 filePath（项目内相对路径）。' };
     }
-    const { isSafeRelativePath } = require('../../../shared-backend/domain/result-annotation-contracts');
+    const { isSafeRelativePath } = require('../../../server/domain/result-annotation-contracts');
     if (typeof isSafeRelativePath === 'function' && !isSafeRelativePath(filePath)) {
       return { ok: false, error: 'file_path_invalid', message: 'filePath 必须是项目内相对路径（不含盘符、协议或 .. 逃逸）。' };
     }

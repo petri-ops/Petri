@@ -32,8 +32,8 @@ const __bioSkipOpt = __bioPackStale ? 'W3-06 跨仓票：sibling petri-pack-bio 
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const preflight = require(path.join(ROOT, 'host/shared-backend/compat/skill-preflight.js'));
-const { discoverAvailablePacks } = require(path.join(ROOT, 'host/shared-backend/domain/pack-registry.js'));
+const preflight = require(path.join(ROOT, 'host/server/compat/skill-preflight.js'));
+const { discoverAvailablePacks } = require(path.join(ROOT, 'host/server/domain/pack-registry.js'));
 
 const bioPack = discoverAvailablePacks({ projectRoot: ROOT }).find((pack) => pack.packId === 'petri-pack-bio') || null;
 

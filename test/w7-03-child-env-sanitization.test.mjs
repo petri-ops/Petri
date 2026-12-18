@@ -12,14 +12,14 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const { sanitizeChildEnv } = require(path.join(ROOT, 'host/shared-backend/core/child-env-sanitizer.js'));
+const { sanitizeChildEnv } = require(path.join(ROOT, 'host/server/libcore/child-env-sanitizer.js'));
 
 const EXECUTORS = [
   // MAIN-REPO-EXTRACT E4：执行器真源迁至 ../petri-host-sdk @petri/host-executors（Petri 侧为薄 adapter）。
   'host/packages/host-executors/lib/py-executor.js',
   'host/packages/host-executors/lib/r-executor.js',
   'host/packages/host-executors/lib/py-pool.js',
-  'host/shared-backend/domain/r-libs-resolver.js',
+  'host/server/domain/r-libs-resolver.js',
   'src/ipc/terminal.js',
   'src/ipc/ssh-host.js',
   'host/server/mcp/ide-tools/terminal.js',

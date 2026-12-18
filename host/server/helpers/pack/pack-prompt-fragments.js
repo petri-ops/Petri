@@ -11,8 +11,8 @@
 
 const fs = require('fs');
 const path = require('path');
-const packRegistry = require('../../../shared-backend/domain/pack-registry');
-const { resolveDataDir } = require('../../../shared-backend/core/data-paths');
+const packRegistry = require('../../../server/domain/pack-registry');
+const { resolveDataDir } = require('../../../server/libcore/data-paths');
 
 function readJson(filePath) {
   try {

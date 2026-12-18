@@ -19,11 +19,11 @@ const checks = [];
 const gate = (name, ok, detail) => checks.push({ name, ok: Boolean(ok), detail: String(detail || '') });
 
 const MOVES = [
-  ['host/shared-backend/compat/llm-providers/model-profile.js', 'host/packages/kernel/model/model-profile.js'],
-  ['host/shared-backend/compat/llm-providers/protocol-conversion.js', 'host/packages/kernel/model/protocol-conversion.js'],
-  ['host/shared-backend/compat/llm-providers/protocol-usage.js', 'host/packages/kernel/model/protocol-usage.js'],
-  ['host/shared-backend/compat/llm-providers/stream-aggregate.js', 'host/packages/kernel/model/stream-aggregate.js'],
-  ['host/shared-backend/compat/llm-providers/dsml-guard.js', 'host/packages/kernel/model/dsml-guard.js'],
+  ['host/server/compat/llm-providers/model-profile.js', 'host/packages/kernel/model/model-profile.js'],
+  ['host/server/compat/llm-providers/protocol-conversion.js', 'host/packages/kernel/model/protocol-conversion.js'],
+  ['host/server/compat/llm-providers/protocol-usage.js', 'host/packages/kernel/model/protocol-usage.js'],
+  ['host/server/compat/llm-providers/stream-aggregate.js', 'host/packages/kernel/model/stream-aggregate.js'],
+  ['host/server/compat/llm-providers/dsml-guard.js', 'host/packages/kernel/model/dsml-guard.js'],
   ['host/server/helpers/model/model-fallback-policy.js', 'host/packages/kernel/model/model-fallback-policy.js'],
   ['host/server/helpers/model/model-timeout.js', 'host/packages/kernel/model/model-timeout.js'],
   ['host/server/helpers/model/model-token-ratios.js', 'host/packages/kernel/model/model-token-ratios.js'],
@@ -66,7 +66,7 @@ gate('shims_retired', shimChecks.every((s) => s.retired && s.exists),
   `${shimChecks.filter((s) => s.retired && s.exists).length}/${shimChecks.length} old shims retired`);
 
 const envExcluded = [
-  ['host/shared-backend/compat/llm-providers/stream-stall-watchdog.js', 'stream-stall-watchdog'],
+  ['host/server/compat/llm-providers/stream-stall-watchdog.js', 'stream-stall-watchdog'],
   ['host/server/helpers/task/tool-retry-policy.js', 'tool-retry-policy'],
 ];
 gate('env_coupled_not_in_kernel', envExcluded.every(([rel, marker]) => read(rel).includes('process.env') && read(rel).includes(marker))

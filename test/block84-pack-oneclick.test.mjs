@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const packRegistry = require('../host/shared-backend/domain/pack-registry.js');
+const packRegistry = require('../host/server/domain/pack-registry.js');
 const toolRegistry = require('../host/server/tool-registry.js');
 
 // 真包定位：pack 仓与 desktop 仓同级（AGENTS.md/ask 事实「pack 仓在 ../petri-pack-bio」）。

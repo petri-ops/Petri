@@ -62,7 +62,7 @@ const jobsDir = path.join(tempDir, 'tool-jobs');
 const scriptsDir = path.join(tempDir, 'tool-scripts');
 
 // 执行器注册表整体钉 node 自身（block141 同形）：binPath 存在 → preflight 过。
-const executorsMod = require('../host/shared-backend/compat/executors');
+const executorsMod = require('../host/server/compat/executors');
 executorsMod.getExecutor = (lang) => ({
   name: lang,
   binPath: process.execPath,

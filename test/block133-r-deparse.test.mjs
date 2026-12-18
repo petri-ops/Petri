@@ -18,7 +18,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { decodeRDeparseManifest, decodeRDeparseString } = require('../host/shared-backend/domain/r-deparse-decode.js');
+const { decodeRDeparseManifest, decodeRDeparseString } = require('../host/server/domain/r-deparse-decode.js');
 
 test('decodes R deparse escapes in string leaves at any depth', () => {
   const decoded = decodeRDeparseManifest({

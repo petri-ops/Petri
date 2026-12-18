@@ -31,8 +31,8 @@ const { _mapSkillRuntimeStatus } = require("../_mapSkillRuntimeStatus");
 function _getSkillsSDK({ resolveCore, refs }) {
   if (refs.skillsSDKRef.current) return refs.skillsSDKRef.current;
   try {
-    const sdkMod = require(resolveCore("shared-backend", "compat/skills-sdk.js"));
-    const engineMod = require(resolveCore("shared-backend", "domain/workflow-engine.js"));
+    const sdkMod = require(resolveCore("server", "compat/skills-sdk.js"));
+    const engineMod = require(resolveCore("server", "domain/workflow-engine.js"));
     // createDefaultSDK: high-level wrapper with registry defaults (verified in v1.0 PHASE 1).
     // createSkillsSDK: low-level factory — fallback only.
     const { createSkillsSDK, createDefaultSDK } = sdkMod;

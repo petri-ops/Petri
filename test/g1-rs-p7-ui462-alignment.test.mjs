@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('P7 对齐 HK-01：退役环境有显式标注，历史枚举不删（防绑定漂移）', () => {
-  const q = require(path.join(ROOT, 'host/shared-backend/domain/result-qualification.js'));
+  const q = require(path.join(ROOT, 'host/server/domain/result-qualification.js'));
   assert.ok(Array.isArray(q.RETIRED_ENVIRONMENTS), '须导出 RETIRED_ENVIRONMENTS');
   assert.deepEqual(q.RETIRED_ENVIRONMENTS, ['existing_clean_git', 'existing_dirty_git']);
   assert.ok(Array.isArray(q.ACTIVE_ENVIRONMENTS), '须导出 ACTIVE_ENVIRONMENTS');
@@ -27,20 +27,20 @@ test('P7 对齐 HK-01：退役环境有显式标注，历史枚举不删（防�
 });
 
 test('P7 对齐 HK-01：新资格判定按 ACTIVE 集——不要求已退役的 existing_*', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'host/shared-backend/domain/result-qualification.js'), 'utf-8');
+  const src = fs.readFileSync(path.join(ROOT, 'host/server/domain/result-qualification.js'), 'utf-8');
   assert.match(src, /ACTIVE_ENVIRONMENTS\.filter\(\(id\) => !environments\.has\(id\)\)/);
 });
 
 test('P7 对齐 HK-01：evidence-bundle existing 分支标退役 + 历史引用可分离', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'host/shared-backend/domain/result-evidence-bundle.js'), 'utf-8');
+  const src = fs.readFileSync(path.join(ROOT, 'host/server/domain/result-evidence-bundle.js'), 'utf-8');
   assert.match(src, /UI-462|retired|Retired|退役/);
   // 历史证据仍可被读取（不删 existing 分支），但不是新资格要求
   assert.match(src, /repository\.mode === 'existing'/);
 });
 
 test('P7 对齐 HK-01：资格语义零翻转——qualificationEligible 恒 false、门不放宽', () => {
-  const q = require(path.join(ROOT, 'host/shared-backend/domain/result-qualification.js'));
-  const src = fs.readFileSync(path.join(ROOT, 'host/shared-backend/domain/result-qualification.js'), 'utf-8');
+  const q = require(path.join(ROOT, 'host/server/domain/result-qualification.js'));
+  const src = fs.readFileSync(path.join(ROOT, 'host/server/domain/result-qualification.js'), 'utf-8');
   assert.match(src, /qualificationEligible: false/);
   assert.match(src, /REQUIRED_TASKS/); // 五任务门未删
   assert.equal(Object.isFrozen(q.ACTIVE_ENVIRONMENTS), true);

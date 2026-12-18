@@ -26,10 +26,10 @@ const args = process.argv.slice(2);
 const reportPath = (args.find((a) => a.startsWith('--report=')) || '').split('=').slice(1).join('=')
   || path.join(ROOT, 'acceptance', 'upgrade-2026-12-14', 'UPG-P2-02-BENCHMARK-PACKS.json');
 
-const packRegistry = require(path.join(ROOT, 'host/shared-backend/domain/pack-registry.js'));
-const packSdk = require(path.join(ROOT, 'host/shared-backend/compat/pack-sdk.js'));
+const packRegistry = require(path.join(ROOT, 'host/server/domain/pack-registry.js'));
+const packSdk = require(path.join(ROOT, 'host/server/compat/pack-sdk.js'));
 const { loadPackContributions } = require(path.join(ROOT, 'host/server/helpers/pack-contributions.js'));
-const skillRegistry = require(path.join(ROOT, 'host/shared-backend/compat/skill-registry.js'));
+const skillRegistry = require(path.join(ROOT, 'host/server/compat/skill-registry.js'));
 const AUTH = { 'Content-Type': 'application/json', Authorization: 'Bearer desktop-local' };
 const PACK_IDS = ['petri-pack-bench-bio', 'petri-pack-bench-cad3d', 'petri-pack-bench-svcdoc'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

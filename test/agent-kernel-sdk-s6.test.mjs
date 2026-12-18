@@ -23,7 +23,7 @@ test('S6 env 耦合模块迁入内核并改为依赖注入；宿主旧路径薄 
   assert.equal(read('host/packages/kernel/model/stream-stall-watchdog.js').includes('process.env'), false, 'kernel 内不得读 process.env');
 
   // 旧路径 host wrapper 默认注入 process.env
-  const oldWatchPath = path.join(ROOT, 'host/shared-backend/compat/llm-providers/stream-stall-watchdog.js');
+  const oldWatchPath = path.join(ROOT, 'host/server/compat/llm-providers/stream-stall-watchdog.js');
   const oldWatch = require(oldWatchPath);
   process.env.PETRI_STREAM_STALL_FIRST_MS = '1000';
   process.env.PETRI_STREAM_STALL_IDLE_MS = '1000';
@@ -71,19 +71,19 @@ test('S6 providers 全部迁入 kernel-adapters/providers + logger/ai-usage-help
 
   // HOST-REFACTOR-BF C：旧薄 shim 已退场，providers/logger/ai-usage-helper 直连 kernel-adapters 真源
   for (const rel of ["host/shared-backend/ai-usage-helper.js",
-    "host/shared-backend/compat/llm-providers/anthropic.js",
-    "host/shared-backend/compat/llm-providers/deepseek.js",
-    "host/shared-backend/compat/llm-providers/dsml-guard.js",
-    "host/shared-backend/compat/llm-providers/index.js",
-    "host/shared-backend/compat/llm-providers/io-transcript.js",
-    "host/shared-backend/compat/llm-providers/model-gateway.js",
-    "host/shared-backend/compat/llm-providers/model-profile.js",
-    "host/shared-backend/compat/llm-providers/protocol-conversion.js",
-    "host/shared-backend/compat/llm-providers/protocol-usage.js",
-    "host/shared-backend/compat/llm-providers/provider-reliability.js",
-    "host/shared-backend/compat/llm-providers/responses.js",
-    "host/shared-backend/compat/llm-providers/stream-aggregate.js",
-    "host/shared-backend/compat/llm-providers/thinking-level.js",
+    "host/server/compat/llm-providers/anthropic.js",
+    "host/server/compat/llm-providers/deepseek.js",
+    "host/server/compat/llm-providers/dsml-guard.js",
+    "host/server/compat/llm-providers/index.js",
+    "host/server/compat/llm-providers/io-transcript.js",
+    "host/server/compat/llm-providers/model-gateway.js",
+    "host/server/compat/llm-providers/model-profile.js",
+    "host/server/compat/llm-providers/protocol-conversion.js",
+    "host/server/compat/llm-providers/protocol-usage.js",
+    "host/server/compat/llm-providers/provider-reliability.js",
+    "host/server/compat/llm-providers/responses.js",
+    "host/server/compat/llm-providers/stream-aggregate.js",
+    "host/server/compat/llm-providers/thinking-level.js",
     "host/shared-backend/logger.js"]) {
     assert.equal(fs.existsSync(path.join(ROOT, rel)), false, `${rel} 薄 shim 应已退场`);
   }

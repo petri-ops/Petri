@@ -15,9 +15,9 @@ const ROOT = path.resolve(__dirname, '..');
 const req = createRequire(import.meta.url);
 
 const { INCIDENT_LIMITS, redactIncidentPayload, normalizeIncidentFingerprint } =
-  req(path.resolve(ROOT, 'host/shared-backend/domain/incident-fingerprint.js'));
+  req(path.resolve(ROOT, 'host/server/domain/incident-fingerprint.js'));
 const { EVOLUTION_REDLINE, classifyEvolutionTarget, assertEvolutionTargetAllowed } =
-  req(path.resolve(ROOT, 'host/shared-backend/domain/harness-redline.js'));
+  req(path.resolve(ROOT, 'host/server/domain/harness-redline.js'));
 
 describe('EVO-0 · incident fingerprint 归一化/脱敏', () => {
   it('① 同义输入（不同会话 id / 时间戳 / 临时路径）得到同一 fingerprint', () => {
@@ -62,7 +62,7 @@ describe('EVO-0 · 不可修改红线守卫', () => {
   it('⑥ harness 自身源码 / 工具注册表 / approval 链一律拒绝', () => {
     const forbidden = [
       'host/server/agent-runner.js',
-      'host/shared-backend/loop-orchestrator.js',
+      'host/server/loop-orchestrator.js',
       'host/server/agent-tools/registry.js',
       'host/server/agent-tools/tool-defs/workspace.js',
       'host/packages/kernel/agent/agent-execution-policy.js',

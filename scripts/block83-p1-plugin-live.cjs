@@ -29,8 +29,8 @@ function assert(name, ok, detail) {
 
 (async () => {
   const registry = require(path.join(root, 'host/server/mcp/registry.js'));
-  const hooks = require(path.join(root, 'host/shared-backend/domain/task-confirmation-hooks.js'));
-  const sdk = require(path.join(root, 'host/shared-backend/domain/result-plugin-sdk.js'));
+  const hooks = require(path.join(root, 'host/server/domain/task-confirmation-hooks.js'));
+  const sdk = require(path.join(root, 'host/server/domain/result-plugin-sdk.js'));
   require(path.join(root, 'host/server/plugin-loader.js'));
 
   const bioIds = fs.readdirSync(path.join(root, 'resources/built-in-plugins'))

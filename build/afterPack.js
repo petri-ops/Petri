@@ -66,14 +66,14 @@ function assertPackagedCoreDeps({ resourcesDir, projectDir, fsMod = fs } = {}) {
 
   // W6-09（repair-roadmap-2026-12-07）：入口可解析断言——此前只做「目录存在性」，
   // 不检查 host/server 的主入口（server.js）是否真实存在于打包产物内。
-  // 首次启动 require 入口失败=整域死。同断言 host/shared-backend 入口。
+  // 首次启动 require 入口失败=整域死。同断言 host/server/libcore 入口。
   const coreEntrypoint = path.join(resourcesDir, 'host', 'server', 'server.js');
   if (!fsMod.existsSync(coreEntrypoint)) {
     throw new Error(`[afterPack] core 入口缺失（fail-closed）：${coreEntrypoint} 不存在——打包产物不完整`);
   }
-  const sbEntrypoint = path.join(resourcesDir, 'host', 'shared-backend', 'index.js');
+  const sbEntrypoint = path.join(resourcesDir, 'host', 'server', 'libcore', 'index.js');
   if (!fsMod.existsSync(sbEntrypoint)) {
-    throw new Error(`[afterPack] shared-backend 入口缺失（fail-closed）：${sbEntrypoint} 不存在`);
+    throw new Error(`[afterPack] libcore 入口缺失（fail-closed）：${sbEntrypoint} 不存在`);
   }
 }
 
@@ -453,7 +453,7 @@ exports.default = async function afterPack(context) {
   // review. This bounded metadata contains no paths, URLs or credentials and
   // is written before signing so code-signature integrity remains valid.
   const projectDir = context.packager.projectDir;
-  const g0 = require(path.join(projectDir, 'host', 'shared-backend', 'g0-baseline.js'));
+  const g0 = require(path.join(projectDir, 'host', 'server', 'governance', 'g0-baseline.js'));
   const subject = g0.getQualificationSubjectBaseline();
   const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], {
     cwd: projectDir,
@@ -484,7 +484,7 @@ exports.default = async function afterPack(context) {
   // 首启错误框。本轮已把静态 require 全量路由 resolveCore（dev=repo/core、
   // packaged=Resources/core）+ tripwire 防复发；注入 asar 内 core/ 是第二层兜底，
   // 让残留/新增的相对路径同样可解，不必逐处打补丁。
-  // 做法：extractAll → 注入 host/shared-backend + host/packages（纯 JS 2.4M）
+  // 做法：extractAll → 注入 host/server/libcore + host/packages（纯 JS）
   // → createPackageWithOptions 重写 asar（保留 *.node 的 unpack 规则）。
   // 本机无有效签名身份时 builder 会整段跳过 macOS 签名（日志 "skipped macOS
   // application code signing"），此时重打包过的 asar 会留下失效的 Electron
@@ -509,7 +509,7 @@ exports.default = async function afterPack(context) {
       fs.rmSync(unpackedDir, { recursive: true, force: true });
     }
     const srcCore = path.join(context.packager.projectDir, 'host');
-    fs.cpSync(path.join(srcCore, 'shared-backend'), path.join(staging, 'host', 'shared-backend'), { recursive: true });
+    fs.cpSync(path.join(srcCore, 'server', 'libcore'), path.join(staging, 'host', 'server', 'libcore'), { recursive: true });
     if (fs.existsSync(path.join(srcCore, 'shared-packages'))) {
       fs.cpSync(path.join(srcCore, 'shared-packages'), path.join(staging, 'host', 'shared-packages'), { recursive: true });
     }

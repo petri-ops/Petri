@@ -554,7 +554,7 @@ async function _renderReportPdf(opts) {
     fsLocal.writeFileSync(tmpPath, pdfBuf);
     let url;
     try {
-      const { getActiveStorage } = require('../../shared-backend/core/storage');
+      const { getActiveStorage } = require('../../server/libcore/storage');
       url = await getActiveStorage().upload(tmpPath, key);
     } finally {
       try {

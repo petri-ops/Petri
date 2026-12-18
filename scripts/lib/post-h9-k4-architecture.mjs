@@ -101,7 +101,7 @@ export function collectArchitectureTruth(root = ROOT) {
     dynamicRequirePoints: [
       /require\(handlerPath\)/.test(read('host/server/agent-tools/plugin-loader.js')),
       /require\(registryPath\)/.test(read('host/server/agent-tools/learning.js')),
-      /require\(path\.join\(SHARED_BACKEND/.test(registry),
+      /require\(path\.join\(R_SERVER/.test(registry),
     ],
   };
 

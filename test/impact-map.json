@@ -280,11 +280,11 @@
         "host/server/bootstrap.js",
         "host/server/server.js",
         "host/server/helpers/task/stale-running-reconciler.js",
-        "host/shared-backend/domain/execution-admission.js",
+        "host/server/domain/execution-admission.js",
         "host/packages/kernel/lib/budget-constants.js",
         "host/packages/kernel-adapters/providers/io-transcript.js",
-        "host/shared-backend/domain/result-table-query.js",
-        "host/shared-backend/domain/result-plugin-validator.js",
+        "host/server/domain/result-table-query.js",
+        "host/server/domain/result-plugin-validator.js",
         "host/server/helpers/model3d/mesh-assets.js",
         "host/server/mcp/ide-tools/git-blame.js",
         "host/server/mcp/ide-tools/git-diff.js",
@@ -378,7 +378,7 @@
       "id": "block338-stall-watchdog",
       "note": "BLOCK-338 流式 stall 看门狗：gateway 单点接入 + llm-client 首 token 重试 + reason 词表；两个脚本=复现证据（真 provider + mock SSE）与实机三场景，只随本包定向测试与文档门。",
       "patterns": [
-        "host/shared-backend/compat/llm-providers/stream-stall-watchdog.js",
+        "host/server/compat/llm-providers/stream-stall-watchdog.js",
         "host/packages/kernel-adapters/providers/model-gateway.js",
         "host/server/helpers/llm-client.js",
         "host/server/helpers/decision/reason-codes.js",
@@ -679,7 +679,7 @@
       "id": "block230-qdomain-p4-modality",
       "note": "BLOCK-230 Q-DOMAIN P4 切片 — modality 默认 general + pack provides.modalities + 校验；不迁移存量、不改权限。",
       "patterns": [
-        "host/shared-backend/domain/project-modality.js",
+        "host/server/domain/project-modality.js",
         "host/server/helpers/pack-contributions.js",
         "host/server/api-data.js",
         "host/server/db.js"
@@ -868,9 +868,9 @@
       "id": "block219-q6-annotations",
       "note": "BLOCK-219 Q6 垂直切片 — 产物批注旁路存储（result_annotations）+ PDF 页/图像区域批注 + 加入任务；核心渲染面（结果面 PDF/图像、工作区文件预览）接线，Office/表格只给诚实原因。",
       "patterns": [
-        "host/shared-backend/domain/result-annotation-schema.js",
-        "host/shared-backend/domain/result-annotation-contracts.js",
-        "host/shared-backend/domain/result-annotation-store.js",
+        "host/server/domain/result-annotation-schema.js",
+        "host/server/domain/result-annotation-contracts.js",
+        "host/server/domain/result-annotation-store.js",
         "host/server/routes/annotations.js",
         "src/migrations/015_result_annotations.sql",
         "frontend/src/lib/annotations.ts",
@@ -1059,9 +1059,9 @@
       "id": "git-backend",
       "note": "Git backend changes run lifecycle/repository tests; the now-green P4R source/replay invariant is selected by Result Studio production paths rather than every low-level adapter edit.",
       "patterns": [
-        "host/shared-backend/domain/git-adapter.js",
+        "host/server/domain/git-adapter.js",
         "src/ipc/working-tree-review/review-stage.js",
-        "host/shared-backend/domain/git-repository-binding.js",
+        "host/server/domain/git-repository-binding.js",
         "src/migrations/004_git_repository_consent.sql"
       ],
       "tests": [
@@ -1083,7 +1083,7 @@
       "id": "result-studio",
       "note": "P4R source projection, controlled replay, background materialization and Code tests are owned by P4R; the explicit invariant gates remain listed so a route regression cannot be hidden by the default bundle.",
       "patterns": [
-        "host/shared-backend/domain/result-*.js",
+        "host/server/domain/result-*.js",
         "frontend/src/components/artifact-core/**",
         "frontend/src/lib/result-studio-*.ts",
         "frontend/src/lib/result-edit-agent-bridge.ts",
@@ -1130,7 +1130,7 @@
     {
       "id": "loop",
       "patterns": [
-        "host/shared-backend/loop-*.js",
+        "host/server/loop-*.js",
         "host/server/agent-runner.js",
         "host/server/routes/ai-loop.js"
       ],
@@ -1146,13 +1146,13 @@
     {
       "id": "scientific-task",
       "patterns": [
-        "host/shared-backend/scientific-*.js",
-        "host/shared-backend/domain/delivery-manifest.js",
-        "host/shared-backend/domain/execution-provenance.js",
-        "host/shared-backend/domain/artifact-manifest.js",
-        "host/shared-backend/domain/artifact-profiles.js",
-        "host/shared-backend/domain/agent-workflow.js",
-        "host/shared-backend/domain/pack-artifact-profile-actors.js",
+        "host/server/scientific-*.js",
+        "host/server/domain/delivery-manifest.js",
+        "host/server/domain/execution-provenance.js",
+        "host/server/domain/artifact-manifest.js",
+        "host/server/domain/artifact-profiles.js",
+        "host/server/domain/agent-workflow.js",
+        "host/server/domain/pack-artifact-profile-actors.js",
         "host/server/helpers/tools-assets.js",
         "host/server/helpers/pack/pack-demo-assets.js"
       ],
@@ -1244,8 +1244,8 @@
     {
       "id": "g0-baseline",
       "patterns": [
-        "host/shared-backend/governance/g0-*.js",
-        "host/shared-backend/governance/g0/**",
+        "host/server/governance/g0-*.js",
+        "host/server/governance/g0/**",
         "test/g0-*.test.mjs"
       ],
       "tests": [
@@ -1256,7 +1256,7 @@
     {
       "id": "provider",
       "patterns": [
-        "host/shared-backend/compat/llm-providers/**",
+        "host/server/compat/llm-providers/**",
         "host/server/agent-tools/vision-tools.js"
       ],
       "tests": [
@@ -1306,7 +1306,7 @@
         "host/server/helpers/tools-executor.js",
         "host/server/routes/files.js",
         "host/server/routes/tools-platform.js",
-        "host/shared-backend/core/local-request-boundary.js",
+        "host/server/libcore/local-request-boundary.js",
         "host/server/helpers/tools-executor/**"
       ],
       "tests": [
@@ -1354,8 +1354,8 @@
         "host/server/tool-registry.js",
         "src/plugin-manager.js",
         "src/plugin-schema.js",
-        "host/shared-backend/domain/capability-bundles.js",
-        "host/shared-backend/core/host-platform.js",
+        "host/server/domain/capability-bundles.js",
+        "host/server/libcore/host-platform.js",
         "src/plugin/runtime.js",
         "src/plugin/uninstall.js"
       ],
@@ -1395,9 +1395,9 @@
       "patterns": [
         "host/server/**",
         "host/packages/**",
-        "host/shared-backend/core/storage/**",
-        "host/shared-backend/core/path-safe.js",
-        "host/shared-backend/core/local-request-boundary.js"
+        "host/server/libcore/storage/**",
+        "host/server/libcore/path-safe.js",
+        "host/server/libcore/local-request-boundary.js"
       ],
       "tests": [
         "test/artifact-truth.test.mjs",
@@ -1640,9 +1640,9 @@
       "id": "p6-runtime-durability-resources",
       "note": "Exact P6 runtime-lease and resource-accounting paths add their direct lifecycle, persistence and aggregation regressions. Result Studio-named files may also match the shared Result Studio bundle; the standalone sampler must never rely on that broad pattern.",
       "patterns": [
-        "host/shared-backend/domain/result-runtime-lease.js",
-        "host/shared-backend/domain/result-resource-summary.js",
-        "host/shared-backend/core/tool-resource-sampler.js"
+        "host/server/domain/result-runtime-lease.js",
+        "host/server/domain/result-resource-summary.js",
+        "host/server/libcore/tool-resource-sampler.js"
       ],
       "tests": [],
       "classifiesScripts": false
@@ -1700,7 +1700,7 @@
       "note": "Every source byte eligible for the canonical P6 binding selects the fast recomputing verifier. The bounded broad prefixes are intentional: a future source-map addition inside the same runtime surfaces must fail closed until evidence is refreshed, while the expensive live matrix remains opt-in.（W5-05 2026-12-07 补挂 migration-runner 加固契约测试）",
       "patterns": [
         "host/server/**",
-        "host/shared-backend/**",
+        "host/server/**",
         "frontend/src/**",
         "frontend/vite.config.ts",
         "frontend/package.json",
@@ -1746,8 +1746,8 @@
       "patterns": [
         "scripts/g0-rs-p7-acceptance.mjs",
         "scripts/g0-rs-p7-cdp.cjs",
-        "host/shared-backend/domain/result-qualification.js",
-        "host/shared-backend/domain/result-evidence-bundle.js"
+        "host/server/domain/result-qualification.js",
+        "host/server/domain/result-evidence-bundle.js"
       ],
       "tests": [
         "test/g0-rs-p7-acceptance.test.mjs",
@@ -1836,8 +1836,8 @@
       "id": "post-s7-execution-truth",
       "note": "post-S7 H1 执行准入与数据真相：execution-admission 内核 + 拦截器签发点 + workspace_exec 执行边界消费 + zip 条目级校验 + delivery manifest 链三态 + 知识空间删空间显式掉绑。改任一处即跑两族负测（生产路径四类拒绝 / 解压四道闸）。",
       "patterns": [
-        "host/shared-backend/domain/execution-admission.js",
-        "host/shared-backend/domain/delivery-manifest.js",
+        "host/server/domain/execution-admission.js",
+        "host/server/domain/delivery-manifest.js",
         "host/server/agent-tools/agent-tool-interceptor.js",
         "host/server/agent-tools/workspace-tools.js",
         "host/server/helpers/knowledge-space.js",
@@ -1876,15 +1876,15 @@
       "id": "post-s7-single-source",
       "note": "post-S7 H4 单源收编：schema/契约版本统一登记处 + DB 路径解析单源（branch-db 委托 resolveDbPath）。改任一处即跑两族契约（版本一致/路径三态）。",
       "patterns": [
-        "host/shared-backend/core/schema-versions.js",
-        "host/shared-backend/domain/result-contracts.js",
-        "host/shared-backend/domain/delivery-manifest.js",
+        "host/server/libcore/schema-versions.js",
+        "host/server/domain/result-contracts.js",
+        "host/server/domain/delivery-manifest.js",
         "host/server/helpers/artifact-truth.js",
         "host/server/agent-tools/registry.js",
         "host/server/agent-tools/tool-execution.js",
         "host/server/agent-tools/plugin-loader.js",
         "src/database/branch-db.js",
-        "host/shared-backend/core/db-connection-policy.js"
+        "host/server/libcore/db-connection-policy.js"
       ],
       "tests": [
         "test/db-singleton.test.mjs"
@@ -2153,13 +2153,13 @@
       "id": "block83-general-agent-base",
       "note": "BLOCK-83 通用底座化与生信插件化剥离：task-confirmation-hooks 注册表（D3 钩子化）/ result-studio 契约改名（D1）/ SDK 脚本模板放宽（D2）/ canonical-json 上提 + P1 出口实机验收脚本。",
       "patterns": [
-        "host/shared-backend/domain/task-confirmation-hooks.js",
+        "host/server/domain/task-confirmation-hooks.js",
         "host/packages/kernel/lib/canonical-json.js",
-        "host/shared-backend/domain/scientific-task-confirmation.js",
-        "host/shared-backend/domain/result-contracts.js",
-        "host/shared-backend/domain/result-repository.js",
-        "host/shared-backend/domain/result-schema.js",
-        "host/shared-backend/domain/result-edit-controls.js",
+        "host/server/domain/scientific-task-confirmation.js",
+        "host/server/domain/result-contracts.js",
+        "host/server/domain/result-repository.js",
+        "host/server/domain/result-schema.js",
+        "host/server/domain/result-edit-controls.js",
         "host/server/plugin-loader.js",
         "scripts/block83-*",
         "acceptance/block-83/**",
@@ -2171,7 +2171,7 @@
         "frontend/src/components/workspace-panels/RightPanel.tsx",
         "frontend/src/components/workspace-panels/ResultArtifactShell.tsx",
         "frontend/src/lib/project-types.ts",
-        "host/shared-backend/domain/script-host-languages.js",
+        "host/server/domain/script-host-languages.js",
         "host/packages/kernel/loop/loop-contract.js",
         "host/packages/kernel/loop/loop-failure-diagnoser.js",
         "host/packages/kernel/loop/loop-repair-strategy.js",
@@ -2190,11 +2190,11 @@
       "id": "block84-domain-pack-oneclick",
       "note": "BLOCK-84 领域包产品级一键装/卸：记录制 pack-registry（installed.json）+ boot 接线（插件源追加 / 领域工具注册）+ Electron IPC（pack:* 5 handlers）+ 商店「领域包」分区 + 一键装/卸实机验收（隔离探针 + CDP UI 双态）。同时覆盖 dev 渲染器 origin 白名单（trusted origins 双变体）与本地请求边界契约。",
       "patterns": [
-        "host/shared-backend/domain/pack-registry.js",
+        "host/server/domain/pack-registry.js",
         "host/server/server.js",
         "host/server/plugin-loader.js",
         "host/server/tool-registry.js",
-        "host/shared-backend/core/local-request-boundary.js",
+        "host/server/libcore/local-request-boundary.js",
         "src/ipc/pack.js",
         "src/main/env-coordinator.js",
         "src/main/_backend-ports.js",
@@ -2618,9 +2618,9 @@
       "id": "block88-engineer-collab",
       "note": "BLOCK-88 工程师协作：P1 身份层贯通（配对握手 additive identity + peers/会话注册表扩展 + 联邦面板协作成员/署名展示）。改身份净化/配对会话/peers 注册表/联邦管理路由/联邦面板任一文件即跑本套件。",
       "patterns": [
-        "host/shared-backend/domain/engineer-identity.js",
-        "host/shared-backend/domain/federation-peers.js",
-        "host/shared-backend/domain/federation-grants.js",
+        "host/server/domain/engineer-identity.js",
+        "host/server/domain/federation-peers.js",
+        "host/server/domain/federation-grants.js",
         "host/server/agent-tools/federation-tools.js",
         "host/server/agent-tools/tool-defs.js",
         "host/server/mobile-gateway/pairing.js",
@@ -3300,8 +3300,8 @@
       "id": "block138-f1-fix",
       "note": "BLOCK-138 F1 修复批（方向 1=链形成点经既有 changeset 管线注册 pending ChangeSet+preview revisions，幂等、绝不自动 adopt）：新增 chain-preview.js 子模块 + 三处 chat 链形成点接线（learning/result-context-tools/result-selection-tools），契约测试 test/block138-f1-chain-pending-registration.test.mjs（HK-01 红绿先行），验收证据落 acceptance/block-138/。改任一登记文件即跑新契约测试。",
       "patterns": [
-        "host/shared-backend/domain/result-changeset-service.js",
-        "host/shared-backend/domain/result-changeset-service/chain-preview.js",
+        "host/server/domain/result-changeset-service.js",
+        "host/server/domain/result-changeset-service/chain-preview.js",
         "host/server/agent-tools/learning.js",
         "host/server/packs/result/result-context-tools.js",
         "host/server/packs/result/result-selection-tools.js",
@@ -3455,8 +3455,8 @@
       "patterns": [
         "host/server/mobile-gateway/tunnel.js",
         "host/server/server.js",
-        "host/shared-backend/domain/scientific-task-planner.js",
-        "host/shared-backend/compat/skill-registry.js",
+        "host/server/domain/scientific-task-planner.js",
+        "host/server/compat/skill-registry.js",
         "resources/skills/coding-playbook/skill.json",
         "resources/skills/coding-playbook/prompts/system.md",
         "scripts/skill-scaffold.mjs",
@@ -3518,7 +3518,7 @@
         "test/fixtures/mcp-fixture-server.cjs",
         "acceptance/block-156/**",
         "acceptance/ui-547/**",
-        "host/shared-backend/compat/skill-registry.js"
+        "host/server/compat/skill-registry.js"
       ],
       "tests": [
         "frontend/src/lib/extensionShelves.test.ts",
@@ -3690,7 +3690,7 @@
         "host/server/helpers/mcp-config-import.js",
         "host/server/routes/ai-settings-api.js",
         "host/server/routes/tools-catalog.js",
-        "host/shared-backend/compat/skill-registry.js",
+        "host/server/compat/skill-registry.js",
         "src/ipc/pack.js",
         "frontend/src/hooks/usePluginStore.ts",
         "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
@@ -3771,7 +3771,7 @@
       "patterns": [
         "host/server/helpers/cost-cap.js",
         "host/server/routes/ai-agent/cost-cap.js",
-        "host/shared-backend/domain/workspace-checkpoint.js",
+        "host/server/domain/workspace-checkpoint.js",
         "acceptance/block-176/**"
       ],
       "tests": [],
@@ -3781,7 +3781,7 @@
       "id": "block176-w7",
       "note": "BLOCK-176 W7 竞争力波七：CP-20 SKILL.md 双格式注册+依赖字段（skill-registry+skills:check）/CP-21 preflight 三态（skill-preflight+skill_preflight 工具+路由+Skills 页徽章）/CP-22 Obsidian 九技能（resources/skills/*/SKILL.md）。",
       "patterns": [
-        "host/shared-backend/compat/skill-preflight.js",
+        "host/server/compat/skill-preflight.js",
         "host/server/agent-tools/skill-tools.js",
         "host/server/agent-tools/tool-defs/skill.js",
         "scripts/skill-scaffold.mjs",
@@ -3799,7 +3799,7 @@
       "id": "block177-skill-governance",
       "note": "BLOCK-177 技能治理面：skill-prefs 单源（停用/来源留存/审计 jsonl）+SDK 治理方法（停用/卸载/重装）+agent 面过滤（skill-tools）+IPC 四通道+Skills 页分叉操作区/置灰。",
       "patterns": [
-        "host/shared-backend/compat/skill-prefs.js"
+        "host/server/compat/skill-prefs.js"
       ],
       "tests": [],
       "classifiesScripts": false
@@ -3964,7 +3964,7 @@
         "host/packages/shared-config/**",
         "host/server/helpers/user-prefs.js",
         "host/server/routes/user-prefs.js",
-        "host/shared-backend/compat/skill-prefs.js",
+        "host/server/compat/skill-prefs.js",
         "host/server/helpers/config-transfer.js",
         "scripts/block199-config-doctor.mjs",
         "frontend/src/themes/ThemeProvider.tsx",
@@ -3982,7 +3982,7 @@
         "frontend/src/themes/prefCache.drift.test.ts",
         "frontend/src/lib/model-endpoint-transfer.ts",
         "frontend/src/components/desktop/DesktopSettingsPanel/useEndpointProfilesEditor.ts",
-        "host/shared-backend/core/data-paths.js"
+        "host/server/libcore/data-paths.js"
       ],
       "tests": [
         "test/block201-settings-baseline.test.mjs",
@@ -4111,7 +4111,7 @@
       "id": "block209-external-agent-import",
       "note": "BLOCK-209（W7d）：外部 Agent 配置只读解析 + 映射预览（Codex TOML 子集 / ZCode JSON），输出 patch/credentialsDetected/unsupported/notes/diagnostics；零写入零网络；凭据拒绝（D-2）；patch 键与注册表对账。",
       "patterns": [
-        "host/shared-backend/domain/external-agent-import.js",
+        "host/server/domain/external-agent-import.js",
         "host/server/routes/external-import.js",
         "host/server/routes/index.js"
       ],
@@ -4143,7 +4143,7 @@
       "patterns": [
         "host/server/helpers/decision-config.js",
         "host/packages/shared-config/**",
-        "host/shared-backend/domain/pack-registry.js",
+        "host/server/domain/pack-registry.js",
         "test/block211-*.test.mjs",
         "acceptance/block-211/**"
       ],
@@ -4161,7 +4161,7 @@
       "id": "block211-skill-deps-plugins",
       "note": "BLOCK-211 W8 第六批（C-33 代码侧）：preflight 纳入 plugins.required（hasPlugin 注入，默认可用保持既有语义）；投影路由用 plugin-loader 单一真相探测；技能卡片对插件硬依赖显示徽标并列出缺失清单。",
       "patterns": [
-        "host/shared-backend/compat/skill-preflight.js",
+        "host/server/compat/skill-preflight.js",
         "host/server/routes/projection-data.js",
         "frontend/src/pages/extensions/SkillCard.tsx",
         "test/block211-skill-deps-plugins.test.mjs"
@@ -4201,8 +4201,8 @@
       "id": "block214-qdomain-pack-skills",
       "note": "BLOCK-214（Q-DOMAIN P1）：领域包 skills 贡献（pack.json provides.skills + pack skills/ + skill-registry 发现/卸载/停用）；核心 built-in 去 3 个生信 skill；skills:check 同时校验 pack skills；UI source=pack 标签。",
       "patterns": [
-        "host/shared-backend/compat/skill-registry.js",
-        "host/shared-backend/domain/pack-registry.js",
+        "host/server/compat/skill-registry.js",
+        "host/server/domain/pack-registry.js",
         "scripts/skill-scaffold.mjs",
         "resources/skills/**",
         "frontend/src/hooks/useSkillStore/**",
@@ -4373,21 +4373,21 @@
       "id": "block234-qdomain-p4c-tail",
       "note": "BLOCK-234 P4-C S2-S3 — workflow/demo/profile actors 下沉 pack；bounded loaders + 夹具；域中性 179→143。",
       "patterns": [
-        "host/shared-backend/domain/pack-workflow-templates.js",
-        "host/shared-backend/domain/agent-workflow.js",
-        "host/shared-backend/domain/artifact-profiles.js",
-        "host/shared-backend/domain/pack-artifact-profile-actors.js",
+        "host/server/domain/pack-workflow-templates.js",
+        "host/server/domain/agent-workflow.js",
+        "host/server/domain/artifact-profiles.js",
+        "host/server/domain/pack-artifact-profile-actors.js",
         "host/server/helpers/tools-assets.js",
         "host/server/helpers/pack/pack-demo-assets.js",
         "host/server/helpers/methods-export.js",
-        "host/shared-backend/domain/pack-scientific-profiles.js",
-        "host/shared-backend/domain/result-scientific-compare.js",
-        "host/shared-backend/domain/result-scientific-rerun.js",
-        "host/shared-backend/domain/result-compare-service.js",
-        "host/shared-backend/domain/result-replay-service/cohort-package.js",
-        "host/shared-backend/domain/result-qualification.js",
-        "host/shared-backend/domain/result-changeset-service/projections.js",
-        "host/shared-backend/domain/scientific-task-planner.js",
+        "host/server/domain/pack-scientific-profiles.js",
+        "host/server/domain/result-scientific-compare.js",
+        "host/server/domain/result-scientific-rerun.js",
+        "host/server/domain/result-compare-service.js",
+        "host/server/domain/result-replay-service/cohort-package.js",
+        "host/server/domain/result-qualification.js",
+        "host/server/domain/result-changeset-service/projections.js",
+        "host/server/domain/scientific-task-planner.js",
         "host/server/packs/result/result-edit-tools.js",
         "host/server/packs/result/result-selection-tools.js",
         "host/server/packs/result/result-context-edit-tools.js",
@@ -4399,8 +4399,8 @@
         "host/server/agent-tools/tool-defs/browser.js",
         "host/server/packs/result/tool-defs.js",
         "host/server/agent-tools/tool-defs/session.js",
-        "host/shared-backend/compat/executors/py-pool.js",
-        "host/shared-backend/domain/pack-registry.js",
+        "host/server/compat/executors/py-pool.js",
+        "host/server/domain/pack-registry.js",
         "host/server/routes/projection-data.js",
         "src/ipc/pack.js",
         "src/ipc/file-dialog.js",
@@ -4458,8 +4458,8 @@
       "id": "block235-qdomain-p4d-datamodel",
       "note": "BLOCK-235 P4-D — dataModelExtensions additive 扩展契约 + 导出/联邦域中性基线；canonical SDC-0 profile 不可覆盖。",
       "patterns": [
-        "host/shared-backend/domain/pack-data-model-extensions.js",
-        "host/shared-backend/domain/artifact-profiles.js",
+        "host/server/domain/pack-data-model-extensions.js",
+        "host/server/domain/artifact-profiles.js",
         "test/block235-*.test.mjs",
         "test/fixtures/data-model-extension.json",
         "test/helpers/data-model-extensions-pack-fixture.mjs",
@@ -4583,7 +4583,7 @@
       "note": "BLOCK-246 Q2 余项 — C13 速记板（迁移 016 + store/route + 面板）、C12 划词动作生产者（WorkspaceFilePreview 选区）、C4 消息动作注册表、C11 图片预览、B2 计划反馈、C16 上下文形态（文件夹/代码/快照）、C17 跨会话引用；全部挂 BLOCK-245 的单一 ComposerContextItem 通道。",
       "patterns": [
         "src/migrations/016_*.sql",
-        "host/shared-backend/scratchpad-*.js",
+        "host/server/scratchpad-*.js",
         "host/server/routes/scratchpad.js",
         "frontend/src/lib/scratchpadClient.ts",
         "frontend/src/components/copilot/SimpleChat/ScratchpadPanel.tsx",
@@ -4855,9 +4855,9 @@
       "note": "BLOCK-254 Q6-REM：批注文字/马赛克/撤销/文本锚点/速记图片/Office 段落批注（含只读 Agent 工具与实机分轮脚本）。",
       "classifiesScripts": true,
       "patterns": [
-        "host/shared-backend/domain/result-annotation-contracts.js",
-        "host/shared-backend/domain/result-annotation-store.js",
-        "host/shared-backend/domain/result-annotation-schema.js",
+        "host/server/domain/result-annotation-contracts.js",
+        "host/server/domain/result-annotation-store.js",
+        "host/server/domain/result-annotation-schema.js",
         "host/server/routes/annotations.js",
         "host/server/packs/result/result-annotation-tools.js",
         "src/migrations/018_annotation_text_anchor.sql",
@@ -5164,11 +5164,11 @@
         "host/server/agent-tools/tool-metadata.js",
         "host/server/agent-tools/tool-events.js",
         "host/server/agent-tools/registry.js",
-        "host/shared-backend/domain/result-annotation-contracts.js",
-        "host/shared-backend/domain/result-annotation-store.js",
-        "host/shared-backend/domain/result-annotation-schema.js",
+        "host/server/domain/result-annotation-contracts.js",
+        "host/server/domain/result-annotation-store.js",
+        "host/server/domain/result-annotation-schema.js",
         "src/migrations/020_annotation_path.sql",
-        "host/shared-backend/domain/pack-annotation-bridge-contract.js",
+        "host/server/domain/pack-annotation-bridge-contract.js",
         "host/packages/shared-config/**",
         "frontend/src/components/desktop/OnboardingChecklist.tsx",
         "frontend/src/components/settings/ExternalImportPanel.tsx",
@@ -5404,7 +5404,7 @@
       "id": "rw01-model3d-bridge",
       "note": "RW-01 3D 产物接入成果面：导出即登记桥、kind=model3d/viewer/selectionBus、model3d export REST、一方 validator 描述符；验收脚本只随定向测试与文档门。",
       "patterns": [
-        "host/shared-backend/domain/model3d-revision-bridge.js",
+        "host/server/domain/model3d-revision-bridge.js",
         "host/server/routes/model3d.js",
         "host/server/packs/model3d/model3d-tools.js",
         "host/server/plugin-loader.js",
@@ -5740,7 +5740,7 @@
       "id": "block337-governance-runtime",
       "note": "BLOCK-337 治理运行时化：引擎/规则包分离（workspace-rules + governance-packs）、P2 调用侧接线（session-workspace→ai-chat/agent-runner/system-prompt 动态段）、P7③ 观察桥（observation-bridge + policy-observation-store review_decision + rule-lifecycle）、P3 并行互斥（parallel-contract + docs-governance 门）、P4/P5 closeout 原语（workflow-runner + closeout-host + closeout-ledger）。改任一登记源即跑本包契约 + prompt 邻域 + 观察存储邻域 + workflow runner 契约。本规则为同名两条合并后的唯一登记（POST-S7 H0/B-21 去重，规则数 357→356）。",
       "patterns": [
-        "host/shared-backend/governance/**",
+        "host/server/governance/**",
         "resources/governance-packs/**",
         "acceptance/block-337/**",
         "host/server/helpers/agent/session-workspace.js",
@@ -5793,7 +5793,7 @@
         "host/server/agent-tools/spawn-agent-tools.js",
         "host/server/api-data.js",
         "host/packages/kernel/loop/loop-contract.js",
-        "host/shared-backend/domain/workspace-checkpoint.js",
+        "host/server/domain/workspace-checkpoint.js",
         "host/server/helpers/automation/workflow-runner.js",
         "resources/workflows/**",
         "scripts/block335-self-optimize-live.mjs",
@@ -5996,7 +5996,7 @@
         "src/ipc/window-manager.js",
         "src/ipc/_ipc-trust.js",
         "src/main/backend-proc-manager.js",
-        "host/shared-backend/core/local-request-boundary.js",
+        "host/server/libcore/local-request-boundary.js",
         "host/server/helpers/credential-store.js",
         "host/packages/kernel-adapters/providers/io-transcript.js",
         "host/server/routes/ai-agent/llm-transcripts.js",
@@ -6018,7 +6018,7 @@
       "note": "第五轮 L2 功能断链与假成功（BLOCK-406）：MCP skill_execute/双 server resources/IPC 失败形状/canCompare/source enum/零消费退役。改任一即跑 L2 契约。",
       "patterns": [
         "host/server/mcp/registry.js",
-        "host/shared-backend/compat/skill-runtime.js",
+        "host/server/compat/skill-runtime.js",
         "host/server/agent-tools/tool-defs/skill.js",
         "src/mcp-server.js",
         "host/server/routes/tools-platform.js",
@@ -6243,12 +6243,12 @@
       "note": "BLOCK-377 post-nso 蓝图 S2 执行准入与数据自证：FK 三面一致/链哈希 UPDATE 覆盖+legacy 分流/IPC file: 注册制/执行准入内核/manifest 字节自证+哈希链/execToken 删除裁决/句柄收敛/afterPack fail-closed/mcp degraded 汇入。 2026-11-27 item66：+=test/afterpack-abi-probe-timing.test.mjs（afterPack ABI 探针时机修复，属 afterPack fail-closed 面）。 2026-12-03 RELEASE-PACK-CORE-DEPS：+=test/release-pack-core-deps.test.mjs（npm spawn EINVAL 根修 + 打包后端 core 依赖完整性 fail-closed 门，install-core-deps.mjs 与 afterPack.js 双向登记）。",
       "patterns": [
         "docs/block-377-post-nso-s2-execution-admission-plan.md",
-        "host/shared-backend/domain/execution-admission.js",
-        "host/shared-backend/domain/delivery-manifest.js",
+        "host/server/domain/execution-admission.js",
+        "host/server/domain/delivery-manifest.js",
         "src/ipc/_ipc-trust.js",
         "host/server/db/connection.js",
         "src/ipc/file-dialog.js",
-        "host/shared-backend/domain/result-repository.js",
+        "host/server/domain/result-repository.js",
         "host/server/agent-tools/agent-tool-interceptor.js",
         "host/server/agent-tools/workspace-tools/internals.js",
         "build/afterPack.js",
@@ -7373,8 +7373,8 @@
       "note": "EVO-0 Harness 自进化基座：incident 本地表(migration 023)+fingerprint 归一化/脱敏纯函数+不可修改红线守卫。证据变更选本包契约测+工具调用可靠性邻域+migration 相关基线。零新依赖/纯本地零外发；与三个 MATERIAL 包文件面零相交。",
       "patterns": [
         "src/migrations/023_incidents.sql",
-        "host/shared-backend/domain/incident-fingerprint.js",
-        "host/shared-backend/domain/harness-redline.js",
+        "host/server/domain/incident-fingerprint.js",
+        "host/server/domain/harness-redline.js",
         "test/evo0-incident-ledger.test.mjs"
       ],
       "tests": [
@@ -7407,7 +7407,7 @@
       "note": "EVO-2 Distill+Evolve：lessons 表(migration 024)+lesson-distiller 纯函数(聚类→lesson)+lesson-store(upsert)+selfEvolution prompt 注入段+harness_apply_lesson 红线门工具。证据=acceptance/evo-2/**。零模型调用/纯本地零外发/分级写入先过 harness-redline。",
       "patterns": [
         "src/migrations/024_lessons.sql",
-        "host/shared-backend/domain/lesson-distiller.js",
+        "host/server/domain/lesson-distiller.js",
         "host/server/helpers/learning/lesson-store.js",
         "host/server/helpers/learning/lesson-render.js",
         "host/server/agent-tools/tool-defs.js",
@@ -7426,7 +7426,7 @@
       "id": "evo3-verify-frequency",
       "note": "EVO-3 Verify：lesson 前后频率曲线纯函数(降留/平降级/升回滚)+lesson-store verifyLessonFrequency/rollbackLesson+LEARNINGS.md 标记段投影+真实 BLOCK-510 错误闭环回放+证据 UI 只读 IPC+面板(零代签)。证据=acceptance/evo-3/**。纯本地零外发/红线 fail-closed/观感零代签。",
       "patterns": [
-        "host/shared-backend/domain/lesson-frequency.js",
+        "host/server/domain/lesson-frequency.js",
         "host/server/helpers/learning/lesson-store.js",
         "host/server/helpers/learning/lesson-markdown-projection.js",
         "src/ipc/channels.js",
@@ -7550,15 +7550,15 @@
         "host/server/agent-tools/notebook-tools.js",
         "host/server/agent-tools/tool-defs/notebook.js",
         "test/qoder-e12-notebook-edit.test.mjs",
-        "host/shared-backend/domain/skill-suggestion-projector.js",
-        "host/shared-backend/domain/skill-suggestion-prefs.js",
+        "host/server/domain/skill-suggestion-projector.js",
+        "host/server/domain/skill-suggestion-prefs.js",
         "host/server/routes/skill-suggestions.js",
         "test/qoder-j2-suggestions-route.test.mjs",
-        "host/shared-backend/domain/mcp-agent-auth-request.js",
-        "host/shared-backend/domain/custom-agent-roles.js",
-        "host/shared-backend/domain/web-result-projection.js",
-        "host/shared-backend/domain/utility-host-contract.js",
-        "host/shared-backend/domain/plugin-lifecycle-audit.js",
+        "host/server/domain/mcp-agent-auth-request.js",
+        "host/server/domain/custom-agent-roles.js",
+        "host/server/domain/web-result-projection.js",
+        "host/server/domain/utility-host-contract.js",
+        "host/server/domain/plugin-lifecycle-audit.js",
         "host/server/agent-tools/mcp-auth-tools.js",
         "host/server/agent-tools/tool-defs/mcp.js",
         "test/qoder-j4-tool-registration.test.mjs",
@@ -7641,7 +7641,7 @@
       "id": "block520-p0-observability",
       "note": "BLOCK-520 P0 让失败可见（2026-11-25）：console→logger 收敛 / error-log 静默吞+dedupe+console.error 桥接 / 进程错误处理器加固。HK-01 红绿先行，证据=acceptance/harness-observability/P0-EVIDENCE.md。（W5-pb 实机集成 2026-12-07 补挂：排水真进程/打包态触发/health 真载荷）（W6-02/03 2026-12-07 补挂：lock integrity 门自触发）",
       "patterns": [
-        "host/shared-backend/core/error-log.js",
+        "host/server/libcore/error-log.js",
         "host/server/helpers/tools-executor.js",
         "host/server/server-main.js",
         "host/server/routes/ai-chat.js",
@@ -7660,9 +7660,9 @@
       "id": "block520-p1-observability",
       "note": "BLOCK-520 P1 链路可追状态可量（2026-11-25）：OB-002 IPC trace / OB-003 metrics+内部端点 / OB-005 health 统一 shape。HK-01 红绿先行，证据=acceptance/harness-observability/P1-EVIDENCE.md。",
       "patterns": [
-        "host/shared-backend/core/metrics.js",
-        "host/shared-backend/core/health.js",
-        "host/shared-backend/core/ipc-trace.js",
+        "host/server/libcore/metrics.js",
+        "host/server/libcore/health.js",
+        "host/server/libcore/ipc-trace.js",
         "host/server/db/connection.js",
         "host/server/routes/index.js",
         "host/server/mobile-gateway/index.js",
@@ -7695,7 +7695,7 @@
       "id": "block520-p2-control",
       "note": "BLOCK-520 P2 控制闭环（2026-11-25）：OB-008 goal-verifier 接线进终止判定（可选注入、decisionVerifier null 不变）/OB-009 ready 显式事件替轮询。HK-01 红绿先行，证据=acceptance/harness-observability/P2-EVIDENCE.md。",
       "patterns": [
-        "host/shared-backend/core/ready-signal.js",
+        "host/server/libcore/ready-signal.js",
         "host/server/agent-tools/goal-verifier.js",
         "host/server/loop-orchestrator.js",
         "host/server/agent-runner.js",
@@ -7766,10 +7766,10 @@
       "id": "g1-rs-w1-candidate-cohort",
       "note": "G1 首包 W1 selection→enrichment candidate cohort（owner 裁决 msg_ac7093fe2a26）：语义契约+落库链验证+adopt 门零放宽。",
       "patterns": [
-        "host/shared-backend/domain/result-enrichment-cohort.js",
+        "host/server/domain/result-enrichment-cohort.js",
         "host/server/packs/result/result-selection-tools.js",
-        "host/shared-backend/domain/result-changeset-service/chain-preview.js",
-        "host/shared-backend/domain/result-repository.js",
+        "host/server/domain/result-changeset-service/chain-preview.js",
+        "host/server/domain/result-repository.js",
         "acceptance/g1-rs-requalification/**"
       ],
       "tests": [
@@ -7781,10 +7781,10 @@
       "id": "g1-rs-w2-affected-subgraph",
       "note": "G1 首包 W2 affected-subgraph lifecycle 产品契约核验（owner 裁决 msg_77f1c1fe2cbe）：既有设施齐备只补 HK-01，heatmap 挂账兄弟仓。",
       "patterns": [
-        "host/shared-backend/domain/result-edit-intent.js",
-        "host/shared-backend/domain/result-edit-controls.js",
-        "host/shared-backend/domain/result-replay-service.js",
-        "host/shared-backend/domain/result-changeset-service.js",
+        "host/server/domain/result-edit-intent.js",
+        "host/server/domain/result-edit-controls.js",
+        "host/server/domain/result-replay-service.js",
+        "host/server/domain/result-changeset-service.js",
         "frontend/src/components/artifact-core/ResultStudioChangeSetPanel.tsx",
         "acceptance/g1-rs-requalification/**"
       ],
@@ -7796,9 +7796,9 @@
       "id": "g1-rs-w3-historical-alternative",
       "note": "G1 首包 W3 historical alternative compare 可观测契约 + Git consent 按 UI-462 失效挂账（owner 裁决 msg_d8df1b1e636f）。",
       "patterns": [
-        "host/shared-backend/domain/result-compare-service.js",
-        "host/shared-backend/domain/result-repository.js",
-        "host/shared-backend/domain/git-repository-binding.js",
+        "host/server/domain/result-compare-service.js",
+        "host/server/domain/result-repository.js",
+        "host/server/domain/git-repository-binding.js",
         "acceptance/g1-rs-requalification/**",
         "acceptance/g1-readiness/**"
       ],
@@ -7810,8 +7810,8 @@
       "id": "g1-rs-p7-ui462-alignment",
       "note": "P7 资格契约与 UI-462 对齐（owner 裁决 msg_5bc541c8c0eb）：RETIRED/ACTIVE 环境集、历史枚举不删、新判定不要求退役项、qualificationEligible 零翻转。",
       "patterns": [
-        "host/shared-backend/domain/result-qualification.js",
-        "host/shared-backend/domain/result-evidence-bundle.js",
+        "host/server/domain/result-qualification.js",
+        "host/server/domain/result-evidence-bundle.js",
         "acceptance/g1-rs-requalification/**"
       ],
       "tests": [
@@ -7872,7 +7872,7 @@
         "resources/built-in-packs/**",
         "electron-builder.yml",
         "host/server/routes/generated-file.js",
-        "host/shared-backend/domain/generated-artifact-path.js",
+        "host/server/domain/generated-artifact-path.js",
         "src/migrations/026_workbench.sql",
         "host/server/helpers/workbench/workbench-state-machine.js",
         "host/server/helpers/workbench/workbench-isolation.js",
@@ -7960,7 +7960,7 @@
       "id": "item87-do-knowledge",
       "note": "item 87 引用验真与资产纪律校验保留面（item 94 后 do-* 运行时与旁路表已拆除，citation-verify 保留为通用能力，do-sources/citation-discipline 收敛到 scripts/pack-asset-lint.mjs）。",
       "patterns": [
-        "host/shared-backend/domain/citation-verify.js",
+        "host/server/domain/citation-verify.js",
         "src/migrations/025_domain_knowledge.sql"
       ],
       "tests": [
@@ -8061,7 +8061,7 @@
         "scripts/pack-asset-lint.mjs",
         "src/migrations/027_do_coaching.sql",
         "src/migrations/029_drop_do_tables.sql",
-        "host/shared-backend/domain/pack-registry.js",
+        "host/server/domain/pack-registry.js",
         "host/server/agent-tools/query-tools.js",
         "host/server/agent-runner.js",
         "host/server/routes/index.js",
@@ -8236,11 +8236,11 @@
       "id": "w7-03-child-env-sanitization",
       "note": "W7-03 子进程环境剥离统一：R/Python 执行器 + PTY（桌面/ssh/IDE/联邦）spawn 时敏感 env（PETRI_LOCAL_REQUEST_TOKEN/TOKEN/SECRET/API_KEY 等）必须经 sanitizeChildEnv 剥离；运行必需变量（R_HOME/PYTHONPATH/TERM/COLORTERM）保留。契约=test/w7-03-child-env-sanitization.test.mjs（源码契约 + 剥离白名单）。",
       "patterns": [
-        "host/shared-backend/core/child-env-sanitizer.js",
-        "host/shared-backend/compat/executors/py-executor.js",
-        "host/shared-backend/compat/executors/r-executor.js",
-        "host/shared-backend/compat/executors/py-pool.js",
-        "host/shared-backend/domain/r-libs-resolver.js",
+        "host/server/libcore/child-env-sanitizer.js",
+        "host/server/compat/executors/py-executor.js",
+        "host/server/compat/executors/r-executor.js",
+        "host/server/compat/executors/py-pool.js",
+        "host/server/domain/r-libs-resolver.js",
         "src/ipc/terminal.js",
         "src/ipc/ssh-host.js",
         "host/server/mcp/ide-tools/terminal.js",
@@ -8281,8 +8281,8 @@
       "id": "w7-09-safestorage-key-bridge",
       "note": "W7-09 safeStorage 主进程托管 AES key：主进程 keychain-crypto-bridge 用 safeStorage 包 key，经 PETRI_MCP_ENV_KEY env 注入 backend；loadKey 同步优先读 env（12 调用点零改动），无头降级原文件；sanitizer 精确拒该 env 防 R/Python/PTY 继承。契约=test/w7-09-safestorage-key-bridge.test.mjs。",
       "patterns": [
-        "host/shared-backend/core/keychain-crypto-bridge.js",
-        "host/shared-backend/core/child-env-sanitizer.js",
+        "host/server/libcore/keychain-crypto-bridge.js",
+        "host/server/libcore/child-env-sanitizer.js",
         "host/server/helpers/approval/mcp-env-crypto.js",
         "src/main/backend-proc-manager.js"
       ],
@@ -8306,7 +8306,7 @@
         "host/server/routes/ai-agent/resume.js",
         "host/server/routes/files.js",
         "host/server/routes/harness/notices.js",
-        "host/shared-backend/core/db-connection-policy.js",
+        "host/server/libcore/db-connection-policy.js",
         "host/server/db/connection.js",
         "src/database/_db-singleton.js",
         "host/server/helpers/memory/memory-lifecycle.js",
@@ -8586,7 +8586,7 @@
         "host/server/helpers/model/task-routing.js",
         "host/server/helpers/ai-usage.js",
         "host/packages/kernel-adapters/lib/ai-usage-helper.js",
-        "host/shared-backend/index.js",
+        "host/server/index.js",
         "host/packages/kernel-adapters/providers/deepseek.js",
         "host/packages/kernel-adapters/providers/anthropic.js",
         "host/packages/kernel-adapters/providers/responses.js",
@@ -8641,8 +8641,8 @@
       "id": "upg-p2-01-pack-sdk",
       "note": "UPG-P2-01 Pack SDK / 领域包生命周期：manifest/semver/权限/内核兼容 + 独立测试认证 + release 摘要校验 + 安装/升级/回滚/卸载（pack-registry 增量）；证据 acceptance/upgrade-2026-12-14/UPG-P2-01-*。",
       "patterns": [
-        "host/shared-backend/compat/pack-sdk.js",
-        "host/shared-backend/domain/pack-registry.js",
+        "host/server/compat/pack-sdk.js",
+        "host/server/domain/pack-registry.js",
         "test/upg-p2-01-*.test.mjs",
         "acceptance/upgrade-2026-12-14/UPG-P2-01-*"
       ],
@@ -8759,7 +8759,7 @@
         "scripts/agent-kernel-sdk-s1.mjs",
         "test/agent-kernel-sdk-s1.test.mjs",
         "acceptance/agent-kernel-sdk-s1/**",
-        "host/shared-backend/loop-*.js",
+        "host/server/loop-*.js",
         "host/packages/kernel/lib/redaction.js"
       ],
       "tests": [
@@ -8868,7 +8868,7 @@
         "scripts/agent-kernel-sdk-s6.mjs",
         "test/agent-kernel-sdk-s6.test.mjs",
         "acceptance/agent-kernel-sdk-s6/**",
-        "host/shared-backend/compat/llm-providers/**",
+        "host/server/compat/llm-providers/**",
         "host/packages/kernel-adapters/lib/logger.js",
         "host/packages/kernel-adapters/lib/ai-usage-helper.js",
         "host/server/helpers/loop-orchestrator/run-persistence.js",
@@ -9120,7 +9120,7 @@
         "host/server/routes/index.js",
         "test/kernel-protocol-cutover.test.mjs",
         "acceptance/petri-server-cloud-cutover-2026-12-15/**",
-        "host/shared-backend/domain/kernel-protocol-tools.js",
+        "host/server/domain/kernel-protocol-tools.js",
         "acceptance/petri-server-kernel-tools-extend-2026-12-15/**",
         "acceptance/petri-server-kernel-tools-policy-2026-12-15/**"
       ],
@@ -9233,7 +9233,7 @@
       "id": "tool-1-workspace-replace",
       "note": "TOOL-1：workspace_replace 协议目录开放（write/R2/approval/keyed）+ Petri 宿主 expectedSha/审批/幂等/安全/审计 + 协议 E2E（TOOL-2 已另行开放执行/后台工具）。",
       "patterns": [
-        "host/shared-backend/domain/kernel-protocol-tools.js",
+        "host/server/domain/kernel-protocol-tools.js",
         "host/server/kernel-protocol/host-tools.js",
         "scripts/kernel-protocol-loopback-server.mjs",
         "test/kernel-protocol-host-tools.test.mjs",
@@ -9254,7 +9254,7 @@
       "id": "tool-2-workspace-exec",
       "note": "TOOL-2：workspace_exec / workspace_exec_background / process_status / process_stop 协议目录开放（exec/R3/destructive/approval/execution）+ Petri 宿主前置校验/审批/幂等/取消/超时/进程树/白名单/脱敏 + host-runtime.toolJobs job 记录 + 第二宿主动作接线 + 协议 E2E；Q3 统一 R3 显式审批。",
       "patterns": [
-        "host/shared-backend/domain/kernel-protocol-tools.js",
+        "host/server/domain/kernel-protocol-tools.js",
         "host/server/kernel-protocol/host-policy.js",
         "host/server/kernel-protocol/host-tools-exec.js",
         "host/server/kernel-protocol/host-tools.js",
@@ -9662,16 +9662,16 @@
         "host/server/db/**",
         "host/server/agent-tools/workspace-tools.js",
         "host/server/agent-tools/workspace-tools/**",
-        "host/shared-backend/domain/git-adapter.js",
-        "host/shared-backend/domain/git-adapter/**",
-        "host/shared-backend/domain/result-repository.js",
-        "host/shared-backend/domain/result-repository/**",
-        "host/shared-backend/domain/result-lifecycle.js",
-        "host/shared-backend/domain/result-lifecycle/**",
-        "host/shared-backend/domain/result-changeset-service.js",
-        "host/shared-backend/domain/result-changeset-service/**",
-        "host/shared-backend/domain/result-replay-service.js",
-        "host/shared-backend/domain/result-replay-service/**",
+        "host/server/domain/git-adapter.js",
+        "host/server/domain/git-adapter/**",
+        "host/server/domain/result-repository.js",
+        "host/server/domain/result-repository/**",
+        "host/server/domain/result-lifecycle.js",
+        "host/server/domain/result-lifecycle/**",
+        "host/server/domain/result-changeset-service.js",
+        "host/server/domain/result-changeset-service/**",
+        "host/server/domain/result-replay-service.js",
+        "host/server/domain/result-replay-service/**",
         "src/ipc/working-tree-review.js",
         "src/ipc/working-tree-review/**",
         "frontend/src/components/copilot/SimpleChat.tsx",
@@ -9811,11 +9811,11 @@
         "scripts/pack-kit-pin-gate.mjs",
         "host/packages/pack-sdk",
         "host/packages/pack-sdk/**",
-        "host/shared-backend/compat/pack-sdk.js",
-        "host/shared-backend/domain/pack-registry.js",
-        "host/shared-backend/compat/pack-semver.js",
-        "host/shared-backend/domain/plugin-sdk.js",
-        "host/shared-backend/domain/plugin-lifecycle-audit.js",
+        "host/server/compat/pack-sdk.js",
+        "host/server/domain/pack-registry.js",
+        "host/server/compat/pack-semver.js",
+        "host/server/domain/plugin-sdk.js",
+        "host/server/domain/plugin-lifecycle-audit.js",
         "host/shared-packages/shared-pack-assets/index.js",
         "test/pack-kit-pin-gate.test.mjs",
         "shell-kit-repo.pin.json",
@@ -9835,22 +9835,22 @@
         "src/ipc/_ipc-trust.js",
         "src/ipc/_ipc-trace.js",
         "host/server/port-guard.js",
-        "host/shared-backend/core/ready-signal.js",
+        "host/server/libcore/ready-signal.js",
         "skill-kit-repo.pin.json",
         "scripts/skill-kit-pin-gate.mjs",
         "host/packages/skill-sdk",
         "host/packages/skill-sdk/**",
-        "host/shared-backend/compat/skill-kit-config.js",
-        "host/shared-backend/compat/skill-registry.js",
-        "host/shared-backend/compat/skill-prefs.js",
-        "host/shared-backend/compat/skill-runtime.js",
-        "host/shared-backend/compat/skill-schema.js",
-        "host/shared-backend/compat/skill-preflight.js",
-        "host/shared-backend/compat/skills-sdk.js",
+        "host/server/compat/skill-kit-config.js",
+        "host/server/compat/skill-registry.js",
+        "host/server/compat/skill-prefs.js",
+        "host/server/compat/skill-runtime.js",
+        "host/server/compat/skill-schema.js",
+        "host/server/compat/skill-preflight.js",
+        "host/server/compat/skills-sdk.js",
         "host/packages/host-executors",
         "host/packages/host-executors/**",
         "host-sdk-repo.pin.json",
-        "host/shared-backend/compat/executors/**",
+        "host/server/compat/executors/**",
         "test/host-executors-adapter.test.mjs",
         "copilot-ui-repo.pin.json",
         "scripts/copilot-ui-pin-gate.mjs",
@@ -10027,29 +10027,28 @@
     },
     {
       "id": "result-core-organize",
-      "note": "RESULT-CORE-ORGANIZE-2026-12-18：Result Studio 归位（前端 artifact-core / shared-backend 模块去 -studio / pack+category→result）+ shared-backend core/domain/compat/governance 四区切分 + barrel 收敛 + 2 死文件清理。",
+      "note": "RESULT-CORE-ORGANIZE-2026-12-18 + SHARED-BACKEND-REMOVE-2026-12-18：Result Studio 归位 + shared-backend 四区归位 host/server，最终 shared-backend 层彻底移除（libcore/domain/governance/compat 实体子域）。",
       "patterns": [
         "docs/result-core-organize-plan-2026-12-18.md",
         "acceptance/result-core-organize-2026-12-18/**",
         "test/result-core-organize.test.mjs",
         "frontend/src/components/artifact-core/**",
-        "host/shared-backend/core/**",
-        "host/shared-backend/domain/**",
-        "host/shared-backend/compat/**",
-        "host/shared-backend/governance/**",
+        "host/server/libcore/**",
+        "host/server/domain/**",
+        "host/server/compat/**",
+        "host/server/governance/**",
         "host/server/packs/result/**",
         "acceptance/shared-backend-extract-2026-12-18/**",
         "acceptance/result-core-repatriate-2026-12-18/**",
         "acceptance/shared-backend-decompose-2026-12-18/**",
-        "test/shared-backend-decompose.test.mjs",
-        "host/server/domain/**",
-        "host/server/governance/**",
-        "host/server/compat/**",
-        "libs/packages"
+        "test/shared-backend-remove.test.mjs",
+        "acceptance/shared-backend-remove-2026-12-18/**",
+        "docs/shared-backend-remove-plan-2026-12-18.md",
+        "libs/**"
       ],
       "tests": [
         "test/result-core-organize.test.mjs",
-        "test/shared-backend-decompose.test.mjs"
+        "test/shared-backend-remove.test.mjs"
       ],
       "commands": [
         "docs-check"

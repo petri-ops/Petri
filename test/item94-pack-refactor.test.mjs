@@ -31,12 +31,12 @@ const { bootstrapTestDb } = requireFrom('test/helpers/bootstrap-db.mjs');
 const registerRoutes = requireFrom('host/server/routes/index.js');
 const Database = requireFrom('host/server/node_modules/better-sqlite3');
 const { runMigrations } = requireFrom('src/migration-runner.js');
-const packRegistry = requireFrom('host/shared-backend/domain/pack-registry.js');
-const { SkillRegistry } = requireFrom('host/shared-backend/compat/skill-registry.js');
+const packRegistry = requireFrom('host/server/domain/pack-registry.js');
+const { SkillRegistry } = requireFrom('host/server/compat/skill-registry.js');
 const { renderPackPromptFragments } = requireFrom('host/server/helpers/pack/pack-prompt-fragments.js');
 const { loadPackContributions } = requireFrom('host/server/helpers/pack-contributions.js');
 const toolRegistry = requireFrom('host/server/tool-registry.js');
-const citationVerify = requireFrom('host/shared-backend/domain/citation-verify.js');
+const citationVerify = requireFrom('host/server/domain/citation-verify.js');
 
 const dbPath = bootstrapTestDb('item94-retired-');
 

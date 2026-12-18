@@ -1,7 +1,7 @@
 'use strict';
 
-// A2 WAVE2 位置变更：agent-runner.js 原为 require('../shared-backend/loop-contract')，
-// 本模块下移一层到 helpers/，故相对路径改 ../../shared-backend/loop-contract（同一模块，零逻辑变化）。
+// A2 WAVE2 位置变更：loop-contract 真源在 host/packages/kernel/loop/loop-contract.js；
+// 本模块下移一层到 helpers/，直接 require 该真源（同一模块，零逻辑变化）。
 const { buildEvidence } = require('../../packages/kernel/loop/loop-contract.js');
 
 /**

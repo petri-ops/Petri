@@ -89,7 +89,7 @@ function _hasPackagedResourcesPath() {
 // RUNTIME-HOTSWAP P2 — app 外运行时槽根覆盖（`PETRI_RUNTIME_ROOT`）。
 // 槽布局见 docs/runtime-hotswap-plan-2026-12-16.md §3.1：槽内镜像 `host/` 树
 // （server/shared-backend/packages）与 `frontend/dist`，因此只要把 core 根与
-// 前端产物根切到槽根，petri-server 内部的 `../../packages`、`../shared-backend`
+// 前端产物根切到槽根，petri-server 内部的 `../../packages`、`../server/libcore`
 // 相对 require 会自然落在槽内。未设/无效（目录不存在或不是槽布局）→ null，
 // 所有解析回落原有路径，零行为变化。
 function resolveRuntimeRoot() {

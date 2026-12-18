@@ -24,7 +24,7 @@ module.exports = function startPetriServer(portHandle) {
 // BLOCK-520 P0 OB-004/007：进程级错误统一落盘（console.error 桥接 +
 // unhandledRejection/uncaughtException 必触 error-log，E-019）。装在最前以覆盖
 // 模块加载期错误；server.js 端口守卫路径刻意不装（需保持 dataDir 零副作用契约）。
-const { installConsoleErrorBridge, installProcessErrorHandlers } = require('../shared-backend/core/error-log');
+const { installConsoleErrorBridge, installProcessErrorHandlers } = require('../server/libcore/error-log');
 installConsoleErrorBridge();
 // A5 C 先行：外部监督器只观测不动作。先装留痕钩子，确保异常退出在 error-log
 // 的 exit(1) 之前已写 incident + metrics + 告警；不改 error-log 退出语义。
@@ -69,26 +69,24 @@ const { getBackendPort } = require('../../src/main/env-coordinator');
 
 // 桌面版：注册执行器 + 存储适配器（必须在路由之前）
 try {
-  require('../shared-backend/core/init').initSharedBackend();
+  require('../server/libcore/init').initSharedBackend();
 } catch (e) {
-  logger.error('[server] shared-backend init FAILED — storage/executor adapters unavailable (BLOCK-102 P1):', e.message);
+  logger.error('[server] libcore init FAILED — storage/executor adapters unavailable (BLOCK-102 P1):', e.message);
 }
 
-// 断点1（分仓前置）：把 petri-server 自己的 config + ai-usage 实现注入 shared-backend。
+// 断点1：把 petri-server 自己的 config + ai-usage 实现注入 libcore barrel。
 // 这样执行器/storage 读 config-helper.getConfig() 拿到真 config（不走 env fallback），
 // llm-providers 调 aiUsageHelper.recordAiUsage() 能真正写库。
-// 注意：require('../shared-backend') 走相对路径解析到 barrel；真源在 libs/shared-backend，
-// host/shared-backend 为指向它的符号链接。不能用 require('shared-backend')——
-// package name 是 petri-shared-backend，解析不到。
+// 注意：require('../server/libcore') 走相对路径解析到 host/server/libcore/index.js barrel。
 try {
   const aiUsageImpl = require('./helpers/ai-usage');
-  require('../shared-backend').configure({
+  require('../server/libcore').configure({
     getConfig: () => require('./config'),
     recordAiUsage: aiUsageImpl.recordAiUsage,
     estimateCostCNY: aiUsageImpl.estimateCostCNY,
   });
 } catch (e) {
-  logger.error('[server] shared-backend configure FAILED — ai-usage/config injection broken (BLOCK-102 P1):', e.message);
+  logger.error('[server] libcore configure FAILED — ai-usage/config injection broken (BLOCK-102 P1):', e.message);
 }
 
 // petri-server 是独立子进程，不共享 Electron 主进程的插件 Map。使用与 MCP
@@ -102,7 +100,7 @@ try {
   const packSourcesFromPacks = [];
   // BLOCK-84：已装领域包接线——packs 记录的每个包追加为 installed 插件源 + 工具注册文件（零包=零行为 additive）。
   try {
-    const packRegistryModule = require(path.join(__dirname, '..', 'shared-backend', 'domain/pack-registry.js'));
+    const packRegistryModule = require(path.join(__dirname, 'domain', 'pack-registry.js'));
     const dataDir = process.env.PETRI_LOCAL_DATA_DIR;
     if (dataDir) {
       const toolRegistryModule = require('./tool-registry');
@@ -220,7 +218,7 @@ try {
 
 // BLOCK-520 P1 OB-003 — 进程内 metrics 快照（零新依赖；仅 BackendPort 回环可达）
 app.get('/api/_internal/metrics', (_req, res) => {
-  const { getMetricsSnapshot } = require('../shared-backend/core/metrics');
+  const { getMetricsSnapshot } = require('../server/libcore/metrics');
   res.json(getMetricsSnapshot());
 });
 
@@ -265,7 +263,7 @@ const httpServer = app.listen(portHandle, () => {
   // 供无 Origin 的本地脚本/dev-verify 流读取（同用户可读，跨用户不可读）。
   try {
     if (process.env.PETRI_LOCAL_REQUEST_TOKEN) {
-      const { resolveDataDir } = require('../shared-backend/core/data-paths');
+      const { resolveDataDir } = require('../server/libcore/data-paths');
       const tokenFile = path.join(resolveDataDir(), 'local-request-token');
       fs.writeFileSync(tokenFile, `${process.env.PETRI_LOCAL_REQUEST_TOKEN}\n`, { mode: 0o600 });
     }

@@ -15,8 +15,8 @@ const readJson = (rel) => JSON.parse(read(rel));
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 
 const DELETED_SHIMS = [
-  'host/shared-backend/compat/llm-providers/dashscope-vision.js',
-  'host/shared-backend/compat/llm-providers/dashscope.js',
+  'host/server/compat/llm-providers/dashscope-vision.js',
+  'host/server/compat/llm-providers/dashscope.js',
   'host/shared-backend/loop-controller.js',
   'host/shared-backend/loop-stall-resume.js',
   'host/server/helpers/approval/permissions-contract.js',

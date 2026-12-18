@@ -22,8 +22,8 @@ const {
   guardContextOperation,
 } = require('./result-context-tools');
 const { createResultEditPlanTool, createResultChangeSetTools } = require('./result-edit-tools');
-const { projectPublicEditPhase, PUBLIC_EDIT_PHASES } = require('../../../shared-backend/domain/result-context');
-const { normalizeEditSubmission, explainEditImpact } = require('../../../shared-backend/domain/result-edit-controls');
+const { projectPublicEditPhase, PUBLIC_EDIT_PHASES } = require('../../../server/domain/result-context');
+const { normalizeEditSubmission, explainEditImpact } = require('../../../server/domain/result-edit-controls');
 const {
   tool_result_enrichment_from_revision,
   tool_result_selection_run,

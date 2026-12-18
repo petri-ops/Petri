@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * shared-backend/governance/observation-bridge.js — BLOCK-337 P7③ 放权坡道观察数据 →
+ * server/governance/observation-bridge.js — BLOCK-337 P7③ 放权坡道观察数据 →
  * 规则生命周期账本桥（纯函数，零 IO、零 db 依赖）。
  *
  * 数据来源 = 观察存储的行（rule-observe / tool-observe，含复盘结论）。键规则：

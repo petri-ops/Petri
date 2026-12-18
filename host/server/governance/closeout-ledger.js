@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * shared-backend/governance/closeout-ledger.js — BLOCK-337 P5 收口自动落账（纯函数渲染）。
+ * server/governance/closeout-ledger.js — BLOCK-337 P5 收口自动落账（纯函数渲染）。
  *
  * 收口 phase 用 closeout 原语全绿后，由宿主把本模块渲染的三块**草稿**带进返回值 /
  * journal：NEXT-STEP-BRIEF 固定块 + AUDIT-LOG 处理记录行 + handoff 恢复要点。

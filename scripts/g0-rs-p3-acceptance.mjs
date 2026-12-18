@@ -22,7 +22,7 @@ const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8'
 const item = (id, passed, evidence, detail) => ({ id, passed: passed === true, evidence, detail });
 
 const sourceFiles = {
-  contextContract: 'host/shared-backend/domain/result-context.js',
+  contextContract: 'host/server/domain/result-context.js',
   contextTools: 'host/server/agent-tools/result-context-tools.js',
   contextEditTools: 'host/server/agent-tools/result-context-edit-tools.js',
   toolDefinitions: 'host/server/agent-tools/tool-defs.js',

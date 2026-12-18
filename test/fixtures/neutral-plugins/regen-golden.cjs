@@ -10,7 +10,7 @@ const path = require('path');
  * 随后立刻经完整 lint 验证自洽。
  */
 const ROOT = path.resolve(__dirname, '..', '..', '..');
-const sdk = require(path.join(ROOT, 'host/shared-backend/domain/result-plugin-sdk'));
+const sdk = require(path.join(ROOT, 'host/server/domain/result-plugin-sdk'));
 const pluginDir = path.join(__dirname, 'sample-metrics');
 
 const plugin = JSON.parse(fs.readFileSync(path.join(pluginDir, 'plugin.json'), 'utf8'));

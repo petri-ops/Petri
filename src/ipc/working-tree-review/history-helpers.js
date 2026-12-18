@@ -1,7 +1,7 @@
 'use strict';
 
 const { resolveCore } = require('../../main/core-utils');
-const { GitAdapterError } = require(resolveCore('shared-backend/domain/git-adapter'));
+const { GitAdapterError } = require(resolveCore('server/domain/git-adapter'));
 const { parseDiffFiles } = require('./diff-parse');
 
 // HOST-REFACTOR-F3 — 自 src/ipc/working-tree-review.js 纯搬运（零行为变化）：

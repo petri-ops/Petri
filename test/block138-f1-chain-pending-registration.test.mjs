@@ -7,9 +7,9 @@
 //
 // 语义依据（仓内已验证事实，本文件按其构造，不重复勘探）：
 //   - insertRevision 强制 changeSetId 且写入 is_current=0
-//     （host/shared-backend/domain/result-repository.js:139-183）
+//     （host/server/domain/result-repository.js:139-183）
 //   - validateLineage 仅要求 input.lineage.sourceRevisionId 经 repository.getRevision
-//     解析到已持久化 Revision 行（host/shared-backend/domain/result-workflow-graph.js:286-362）——
+//     解析到已持久化 Revision 行（host/server/domain/result-workflow-graph.js:286-362）——
 //     行存在即可 = pending 未 adopt 即可解锁血缘
 //   - plan/bind 链形成点 = tool_run_tool op=bind_artifact
 //     （host/server/agent-tools/learning.js:769-813）
@@ -75,12 +75,12 @@ const {
   resolveResultStudioContext,
 } = require(join(REPO_ROOT, 'host', 'server', 'packs', 'result', 'result-context-tools.js'));
 const pluginLoader = require(join(REPO_ROOT, 'host', 'server', 'plugin-loader.js'));
-const { createResultStudioRepository } = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/result-repository'));
-const { buildAuthoritativeWorkflowGraph } = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/result-workflow-graph'));
-const { bindProjectRepository } = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/git-repository-binding'));
-const { computeExecutionProvenanceHash } = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/execution-provenance'));
-const { validateSelectionContext } = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/result-contracts'));
-const pluginSdk = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/result-plugin-sdk'));
+const { createResultStudioRepository } = require(join(REPO_ROOT, 'host', 'server', 'domain/result-repository'));
+const { buildAuthoritativeWorkflowGraph } = require(join(REPO_ROOT, 'host', 'server', 'domain/result-workflow-graph'));
+const { bindProjectRepository } = require(join(REPO_ROOT, 'host', 'server', 'domain/git-repository-binding'));
+const { computeExecutionProvenanceHash } = require(join(REPO_ROOT, 'host', 'server', 'domain/execution-provenance'));
+const { validateSelectionContext } = require(join(REPO_ROOT, 'host', 'server', 'domain/result-contracts'));
+const pluginSdk = require(join(REPO_ROOT, 'host', 'server', 'domain/result-plugin-sdk'));
 
 function sha256(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -680,8 +680,8 @@ test('F1 契约④ selection→enrichment：selection 链形成点注册 pending
 // ---------------------------------------------------------------------------
 function installChainRunFakeExecutor(fx, context, captured) {
   const registryModule = require(join(REPO_ROOT, 'host', 'server', 'mcp', 'registry'));
-  const { collectExecutionInputs } = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/artifact-manifest'));
-  const { createExecutionProvenance } = require(join(REPO_ROOT, 'host', 'shared-backend', 'domain/execution-provenance'));
+  const { collectExecutionInputs } = require(join(REPO_ROOT, 'host', 'server', 'domain/artifact-manifest'));
+  const { createExecutionProvenance } = require(join(REPO_ROOT, 'host', 'server', 'domain/execution-provenance'));
   const originalCallTool = registryModule.callTool;
   registryModule.callTool = async function fakeChainRunCallTool(toolId, params, options = {}) {
     captured.calls.push({ toolId, params, options });

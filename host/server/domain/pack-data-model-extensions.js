@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../../libs/packages/std/is-plain-object');
+const { isPlainObject } = require('../../../host/packages/std/is-plain-object');
 
 /**
  * BLOCK-235 — installed domain packs' data model extensions.

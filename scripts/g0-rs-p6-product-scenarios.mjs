@@ -51,7 +51,7 @@ const {
 } = require('../host/packages/kernel-adapters/providers/index.js');
 const {
   computeCheckpointHash,
-} = require('../host/shared-backend/domain/result-contracts');
+} = require('../host/server/domain/result-contracts');
 
 export const P6_PRODUCT_SCENARIO_CLASSIFICATION = Object.freeze({
   stage: 'G0-RS-P6',
@@ -89,12 +89,12 @@ export const P6_PRODUCT_SCENARIO_SOURCE_FILES = Object.freeze({
   rServerLogger: 'host/server/logger.js',
   resultEditTools: 'host/server/agent-tools/result-edit-tools.js',
   resultContextEditTools: 'host/server/agent-tools/result-context-edit-tools.js',
-  changeSetService: 'host/shared-backend/domain/result-changeset-service.js',
-  compareService: 'host/shared-backend/domain/result-compare-service.js',
-  resultStudioContracts: 'host/shared-backend/domain/result-contracts.js',
-  resultStudioSchema: 'host/shared-backend/domain/result-schema.js',
-  scientificTaskSpec: 'host/shared-backend/domain/scientific-task-spec.js',
-  lifecycle: 'host/shared-backend/domain/result-lifecycle.js',
+  changeSetService: 'host/server/domain/result-changeset-service.js',
+  compareService: 'host/server/domain/result-compare-service.js',
+  resultStudioContracts: 'host/server/domain/result-contracts.js',
+  resultStudioSchema: 'host/server/domain/result-schema.js',
+  scientificTaskSpec: 'host/server/domain/scientific-task-spec.js',
+  lifecycle: 'host/server/domain/result-lifecycle.js',
   routes: 'host/server/routes/result-studio.js',
 });
 
@@ -295,7 +295,7 @@ async function runScenarioWorkerMain() {
   } = require(path.join(ROOT, 'host/server/agent-tools/result-edit-tools.js'));
   const {
     createResultChangeSet,
-  } = require(path.join(ROOT, 'host/shared-backend/domain/result-changeset-service.js'));
+  } = require(path.join(ROOT, 'host/server/domain/result-changeset-service.js'));
   const {
     createResultContextEditTools,
   } = require(path.join(ROOT, 'host/server/agent-tools/result-context-edit-tools.js'));

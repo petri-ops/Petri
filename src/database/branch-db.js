@@ -38,7 +38,7 @@ function getDatabasePath() {
   // （require resolveDbPath，下方代码即单源消费），缺陷已闭合。
   // 两者都未设置时保持 fail-fast 语义（抛错，不静默落盘到别处）。
   const { resolveCore } = require('../main/core-utils');
-  const { resolveDbPath } = require(resolveCore('shared-backend', 'core/db-connection-policy'));
+  const { resolveDbPath } = require(resolveCore('server', 'libcore/db-connection-policy'));
   const resolved = resolveDbPath(process.env);
   if (!resolved) {
     throw new Error('PETRI_LOCAL_DATA_DIR environment variable is not set');

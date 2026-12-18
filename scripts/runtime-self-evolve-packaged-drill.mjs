@@ -59,7 +59,6 @@ function prepareCandidateSource(resources, { serverVersion, badServer = false })
   copyTree(path.join(resources, 'host', 'server'), path.join(root, 'host', 'server'), {
     skip: ['node_modules', 'runtime.manifest.json', '.verified.json'],
   });
-  copyTree(path.join(resources, 'host', 'shared-backend'), path.join(root, 'host', 'shared-backend'));
   copyTree(path.join(resources, 'host', 'shared-packages'), path.join(root, 'host', 'shared-packages'));
   copyTree(path.join(resources, 'host', 'packages'), path.join(root, 'host', 'packages'));
   copyTree(path.join(resources, 'src'), path.join(root, 'src'));

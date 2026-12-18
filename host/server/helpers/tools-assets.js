@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const {safeJoinUnder} = require('../../shared-backend/core/path-safe');
+const {safeJoinUnder} = require('../../server/libcore/path-safe');
 // L2-5（L-06）：sendThemedHtmlFile 随 handlePublicFile 退役（唯一消费方）移除。
 const {loadPublicDemoAssets} = require('./pack/pack-demo-assets');
 
@@ -11,7 +11,7 @@ const {loadPublicDemoAssets} = require('./pack/pack-demo-assets');
 const PUBLIC_DEMO_ASSETS = Object.freeze(loadPublicDemoAssets().assets);
 const PUBLIC_DEMO_JOB_IDS = new Set(Object.values(PUBLIC_DEMO_ASSETS));
 
-// safeJoinUnder is imported from shared-backend/core/path-safe above.
+// safeJoinUnder is imported from server/libcore/path-safe above.
 
 function detectOutputType(name) {
   if (/\.(png|jpg|jpeg|gif|svg)$/i.test(name)) return 'plot';

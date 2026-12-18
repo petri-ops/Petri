@@ -27,19 +27,19 @@ const path = require('path');
 const { createHash } = require('crypto');
 const express = require('express');
 const db = require('../../db');
-const { planScientificTaskFromIndex } = require('../../../shared-backend/domain/scientific-task-planner');
+const { planScientificTaskFromIndex } = require('../../../server/domain/scientific-task-planner');
 const {
   createScientificTaskConfirmationPreview,
   confirmScientificTask,
-} = require('../../../shared-backend/domain/scientific-task-confirmation');
-const { createDeliveryManifest, writeDeliveryManifest } = require('../../../shared-backend/domain/delivery-manifest');
+} = require('../../../server/domain/scientific-task-confirmation');
+const { createDeliveryManifest, writeDeliveryManifest } = require('../../../server/domain/delivery-manifest');
 const {
   buildScientificReplayPackage,
   relativeInside,
   selectReplayContextCheckpoint,
-} = require('../../../shared-backend/domain/scientific-replay-package');
-require('../../../shared-backend/domain/scientific-task-spec');
-const { resolveProjectRunLayout } = require('../../../shared-backend/core/project-run-layout');
+} = require('../../../server/domain/scientific-replay-package');
+require('../../../server/domain/scientific-task-spec');
+const { resolveProjectRunLayout } = require('../../../server/libcore/project-run-layout');
 const { isRealPathInsideRoot } = require('../../helpers/chat-file-references');
 const {
   userId,

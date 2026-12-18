@@ -14,7 +14,7 @@
  * BLOCK-9.2 PHASE 3: 1457 → ~360 lines. The 4 install* orchestrators
  * + loadAllPlugins stays in this file（BLOCK-158：checkUpdates/uninstallPlugin 随商店面移除）
  * (they cross-reference each other + onProgress callbacks + multiple
- * SHARED_BACKEND_DIR requires that would create a fragile dependency
+ * SERVER_DIR requires that would create a fragile dependency
  * graph if every helper were its own module). The plumbing helpers
  * (paths / installed / io / zip / manifest-source / content-plugin /
  * registry / runtime / uninstall) move to ./plugin/. The 21 public
@@ -31,12 +31,12 @@ const {
   RUNTIMES_DIR,
   INSTALLED_FILE,
   BUILT_IN_PLUGINS_DIR,
-  SHARED_BACKEND_DIR,
+  SERVER_DIR,
   PROJECT_ROOT,
   getFixRPathsScript,
 } = require('./plugin/paths');
 
-const { getPythonSitePackagesDir } = require(path.join(SHARED_BACKEND_DIR, 'core/runtime-paths'));
+const { getPythonSitePackagesDir } = require(path.join(SERVER_DIR, 'libcore/runtime-paths'));
 
 const {
   PLATFORM_IDS,
@@ -298,7 +298,7 @@ async function installFigcodePack(pluginId, plugin, platform, onProgress) {
   const pkgDir = path.join(pluginDir, 'packages', lang);
   if (fs.existsSync(pkgDir)) {
     console.log(`[plugin] installing figcode packages from ${pkgDir}`);
-    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'compat/executors'));
+    const { getExecutor } = require(path.join(SERVER_DIR, 'compat/executors'));
     const executor = getExecutor(lang);
     let targetDir;
     if (lang === 'r') targetDir = path.join(RUNTIMES_DIR, 'R', 'library');
@@ -310,7 +310,7 @@ async function installFigcodePack(pluginId, plugin, platform, onProgress) {
   }
 
   if (meta.packages && meta.packages[lang]) {
-    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'compat/executors'));
+    const { getExecutor } = require(path.join(SERVER_DIR, 'compat/executors'));
     const executor = getExecutor(lang);
     const pkgList = Array.isArray(meta.packages[lang])
       ? meta.packages[lang]
@@ -430,7 +430,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
   console.log(`[plugin] read plugin.json: id=${meta.id} lang=${meta.language}`);
 
   const toolDefinitionPath = path.join(pluginDir, 'tool-definition.json');
-  const { inspectPluginSources } = require(path.join(SHARED_BACKEND_DIR, 'domain/plugin-sdk'));
+  const { inspectPluginSources } = require(path.join(SERVER_DIR, 'domain/plugin-sdk'));
   const sdkReport = inspectPluginSources({
     sources: [{ type: 'development', root: PLUGINS_DIR }],
     normalizeManifest: pluginLoader.normalizePluginManifest,
@@ -445,7 +445,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
   const language = meta.language;
   if (meta.runtime && meta.runtime[language]) {
     console.log(`[plugin] checking runtime ${language} >= ${meta.runtime[language]}`);
-    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'compat/executors'));
+    const { getExecutor } = require(path.join(SERVER_DIR, 'compat/executors'));
     const executor = getExecutor(language);
     if (!executor.checkRuntimeVersion(meta.runtime[language])) {
       throw new Error(`需要 ${language} >= ${meta.runtime[language]}，当前版本不满足`);
@@ -453,7 +453,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
   }
 
   if (meta.builtAgainst && meta.builtAgainst[language]) {
-    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'compat/executors'));
+    const { getExecutor } = require(path.join(SERVER_DIR, 'compat/executors'));
     const executor = getExecutor(language);
     if (typeof executor.checkBuiltAgainst === 'function') {
       const req = meta.builtAgainst[language];
@@ -467,13 +467,13 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
   const pkgDir = path.join(pluginDir, 'packages', language);
   if (fs.existsSync(pkgDir)) {
     console.log(`[plugin] installing packages from ${pkgDir}`);
-    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'compat/executors'));
+    const { getExecutor } = require(path.join(SERVER_DIR, 'compat/executors'));
     const executor = getExecutor(language);
     executor.installPackages(pkgDir);
   }
 
   if (meta.packages && meta.packages[language]) {
-    const { getExecutor } = require(path.join(SHARED_BACKEND_DIR, 'compat/executors'));
+    const { getExecutor } = require(path.join(SERVER_DIR, 'compat/executors'));
     const executor = getExecutor(language);
     for (const pkgName of Object.keys(meta.packages[language])) {
       if (!executor.checkPackageInstalled(pkgName)) {
@@ -546,7 +546,6 @@ module.exports = {
   downloadFile,
   copyDirSync,
   getFixRPathsScript,
-  SHARED_BACKEND_DIR,
   PROJECT_ROOT,
   INSTALLED_FILE,
   BUILT_IN_PLUGINS_DIR,

@@ -17,9 +17,9 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { composeConversationMarkdown } = require(path.join(ROOT, 'host/server/helpers/ui/conversation-export.js'));
-const { writeArtifactManifest } = require(path.join(ROOT, 'host/shared-backend/domain/artifact-manifest.js'));
-const { createDeliveryManifest } = require(path.join(ROOT, 'host/shared-backend/domain/delivery-manifest.js'));
-const grants = require(path.join(ROOT, 'host/shared-backend/domain/federation-grants.js'));
+const { writeArtifactManifest } = require(path.join(ROOT, 'host/server/domain/artifact-manifest.js'));
+const { createDeliveryManifest } = require(path.join(ROOT, 'host/server/domain/delivery-manifest.js'));
+const grants = require(path.join(ROOT, 'host/server/domain/federation-grants.js'));
 
 const tempDirs = [];
 after(() => {

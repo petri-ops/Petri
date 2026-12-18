@@ -41,7 +41,7 @@ function registerPackIpc() {
   }
 
   ipcMain.handle(CHANNELS.pack.listInstalled, async () => {
-    const packRegistry = require(resolveCore('shared-backend/domain/pack-registry'));
+    const packRegistry = require(resolveCore('server/domain/pack-registry'));
     const packs = packRegistry.readInstalledPacks(getDataDir());
     // 记录含 packRoot——即使包源稍后被删，卸载前也能展示模块清单
     return {
@@ -55,7 +55,7 @@ function registerPackIpc() {
   });
 
   ipcMain.handle(CHANNELS.pack.listAvailable, async () => {
-    const packRegistry = require(resolveCore('shared-backend/domain/pack-registry'));
+    const packRegistry = require(resolveCore('server/domain/pack-registry'));
     const available = packRegistry.discoverAvailablePacks({ projectRoot: process.env.PETRI_PROJECT_ROOT || path.resolve(__dirname, '..', '..') });
     const installed = packRegistry.readInstalledPacks(getDataDir());
     const installedIds = new Set(installed.map((p) => p.packId));
@@ -110,7 +110,7 @@ function registerPackIpc() {
   // BLOCK-157 加映（UI-481）— 整包启停（停用即不接线/启用免重装；重启后生效）
   ipcMain.handle(CHANNELS.pack.setEnabled, async (_event, packId, enabled) => {
     if (!packId || typeof packId !== 'string') return { ok: false, error: 'pack_id_required' };
-    const packRegistry = require(resolveCore('shared-backend/domain/pack-registry'));
+    const packRegistry = require(resolveCore('server/domain/pack-registry'));
     return packRegistry.setPackEnabled(getDataDir(), packId, enabled);
   });
 

@@ -24,7 +24,7 @@ const { isPlainObject } = require('../../packages/std/is-plain-object');
 const fs = require('fs');
 const path = require('node:path');
 const schema = require('../../packages/shared-config/config-schema.js');
-const dataPaths = require('../../shared-backend/core/data-paths.js');
+const dataPaths = require('../../server/libcore/data-paths.js');
 const { atomicWriteJson } = require('../../packages/std/atomic-file');
 
 const FAMILY = 'user-prefs';
@@ -45,7 +45,7 @@ function prefsFile(dataDir) {
 }
 
 /**
- * 落点目录：BLOCK-203 W4b P1 起由 `shared-backend/core/data-paths` 统一解析
+ * 落点目录：BLOCK-203 W4b P1 起由 `server/libcore/data-paths` 统一解析
  * （此前是本模块手写的第四条链，两个 env 都没设时会落到 `cwd/data`）。
  * 行为变更只有这一处，且用 `legacyDirs()` 做只读兼容：旧文件照读、不迁、不删。
  */

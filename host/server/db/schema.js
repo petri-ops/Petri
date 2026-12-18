@@ -5,7 +5,7 @@
 // 先 require 本模块的调用方会在环内拿到半成品导出，BLOCK-328 把入口前置挂载后崩点只是后移到
 // getCurrentG0Baseline 的 TDZ。现在依赖是单向的 connection → schema（DDL 只在连上后在 pragma
 // 之后执行），本模块可被独立 require（测试/工具/迁移脚本），导出只在文件末尾一次性合并。
-const { getCurrentG0Baseline } = require('../../shared-backend/governance/g0-baseline');
+const { getCurrentG0Baseline } = require('../../server/governance/g0-baseline');
 
 // BLOCK-92 Wave C-3 — DDL 与迁移外迁（原 db.js，纯搬运零行为变化）。
 // initSchema(db) 由 connection.js 在连接建立、pragma 设置后立即调用，

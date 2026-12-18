@@ -20,7 +20,7 @@ const path = require('node:path');
 const zlib = require('node:zlib');
 
 const { getStores } = require('./pairing');
-const { sanitizeEngineerIdentity } = require('../../shared-backend/domain/engineer-identity');
+const { sanitizeEngineerIdentity } = require('../../server/domain/engineer-identity');
 const { readConfig, resolveEnabled, resolvePort, lanAddresses } = require('./config');
 const { createGzipResponseMiddleware, mountGzipStaticAssets } = require('./compress');
 const crypto = require('node:crypto');
@@ -210,7 +210,7 @@ function buildMobileGateway({
   }
 
   app.get('/m/api/health', (_req, res) => {
-    const { buildHealthShape } = require('../../shared-backend/core/health');
+    const { buildHealthShape } = require('../../server/libcore/health');
     res.json({ ...buildHealthShape({ service: 'petri-mobile-gateway', readiness: true }), ok: true });
   });
 
@@ -264,13 +264,13 @@ function buildMobileGateway({
   app.get('/federation/api/health', (req, res) => {
     let executors = { r: false, python: false };
     try {
-      const { getExecutor } = require('../../shared-backend/compat/executors');
+      const { getExecutor } = require('../../server/compat/executors');
       for (const lang of ['r', 'python']) {
         const executor = getExecutor(lang);
         executors[lang] = Boolean(executor && executor.binPath && fs.existsSync(executor.binPath));
       }
     } catch { /* 执行器探测失败诚实报 false */ }
-    const { buildHealthShape } = require('../../shared-backend/core/health');
+    const { buildHealthShape } = require('../../server/libcore/health');
     const readiness = executors.r || executors.python;
     res.json({
       ...buildHealthShape({ service: 'petri-federation', readiness, details: { executors } }),
@@ -293,7 +293,7 @@ function buildMobileGateway({
 
   // ── BLOCK-88 P3（D4）：访客列自己的被授权项目（「A 能看到 B 的哪些项目」）──
   // 会话门内；身份键=本会话 P1 落档的工程师声明署名；附项目名供 delegate 选参。
-  const grantsMod = require('../../shared-backend/domain/federation-grants');
+  const grantsMod = require('../../server/domain/federation-grants');
   app.get('/federation/api/granted-projects', (req, res) => {
     const identity = req.mobileSession?.identity;
     if (!identity || !identity.displayName) {

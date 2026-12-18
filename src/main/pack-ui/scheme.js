@@ -18,7 +18,7 @@ const path = require('node:path');
 // 本文件由主进程从 app.asar 加载，asar 内无 core/（core 走 extraResources 到 Resources/core），
 // 相对路径 ../../../core 在打包态落在 asar 内部 → Cannot find module → 主进程加载即崩。
 const { resolveCore } = require('../core-utils');
-const { resolveDataDir } = require(resolveCore('shared-backend', 'core/data-paths'));
+const { resolveDataDir } = require(resolveCore('server', 'libcore/data-paths'));
 const { resolvePackAssetPath, mimeForPackAsset } = require(resolveCore('shared-packages', 'shared-pack-assets'));
 const { buildPackCsp } = require('./csp');
 
@@ -41,7 +41,7 @@ function registerPackSchemePrivileges() {
 function installedPackRoot(packId) {
   if (typeof packId !== 'string' || !packId) return null;
   try {
-    const packRegistry = require(resolveCore('shared-backend', 'domain/pack-registry'));
+    const packRegistry = require(resolveCore('server', 'domain/pack-registry'));
     const record = packRegistry.readInstalledPacks(resolveDataDir())
       .find((pack) => pack && pack.packId === packId);
     if (!record || record.enabled === false || !record.packRoot) return null;

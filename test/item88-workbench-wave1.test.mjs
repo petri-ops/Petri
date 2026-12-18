@@ -65,7 +65,7 @@ test('HK-01 隔离互踩：两子任务工作区不同，同写一文件互不�
 });
 
 test('HK-01 任务书 schema 缺验收标准即红（requireAcceptanceCriteria）', () => {
-  const { validateScientificTaskSpec } = require_(path.join(ROOT, 'host', 'shared-backend', 'domain/scientific-task-spec.js'));
+  const { validateScientificTaskSpec } = require_(path.join(ROOT, 'host', 'server', 'domain/scientific-task-spec.js'));
   const hash = 'a'.repeat(64);
   const base = {
     schemaVersion: 1, taskId: 'wb_t1', projectId: 'p_demo', conversationId: 'c_demo',

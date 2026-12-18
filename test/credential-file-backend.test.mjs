@@ -40,7 +40,7 @@ test('W7-12：Windows 0600 限额必须如实指向文档（不得称文件权�
 
 test('W7-09：safeStorage 主进程托管 + env 注入已落地；at-rest 边界如实登记', () => {
   const crypto = fs.readFileSync(path.join(ROOT, 'host/server/helpers/approval/mcp-env-crypto.js'), 'utf8');
-  const bridge = fs.readFileSync(path.join(ROOT, 'host/shared-backend/core/keychain-crypto-bridge.js'), 'utf8');
+  const bridge = fs.readFileSync(path.join(ROOT, 'host/server/libcore/keychain-crypto-bridge.js'), 'utf8');
   const doc = fs.readFileSync(path.join(ROOT, 'docs/block-446-credential-file-encryption-plan.md'), 'utf8');
   assert.match(crypto, /PETRI_MCP_ENV_KEY/);
   assert.match(bridge, /safeStorage\.isEncryptionAvailable/);

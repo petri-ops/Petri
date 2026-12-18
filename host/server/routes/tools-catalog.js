@@ -61,7 +61,7 @@ function createToolsCatalogRoutes() {
     // available 按当前已装插件集合判定，与 run_tool op=list 同源同口径）
     app.get('/api/tools/workflow-templates', (req, res) => {
       try {
-        const { listAgentWorkflowTemplates } = require('../../shared-backend/domain/agent-workflow');
+        const { listAgentWorkflowTemplates } = require('../../server/domain/agent-workflow');
         const toolIds = pluginLoader.getAllPluginManifests().map((m) => m.id);
         res.json({ status: 'ok', templates: listAgentWorkflowTemplates(toolIds) });
       } catch (error) {

@@ -7,8 +7,8 @@
 const { execFile } = require('child_process');
 const logger = require('../../../packages/kernel-adapters/lib/logger.js');
 const { publishJobTerminalState } = require('../../helpers/observability/job-events');
-const { ARTIFACT_SCHEMA_VERSION } = require('../../../shared-backend/core/schema-versions');
-const { decodeRDeparseManifest } = require('../../../shared-backend/domain/r-deparse-decode');
+const { ARTIFACT_SCHEMA_VERSION } = require('../../../server/libcore/schema-versions');
+const { decodeRDeparseManifest } = require('../../../server/domain/r-deparse-decode');
 const {
   armActiveToolJobLifecycle,
   claimActiveToolJob,
@@ -32,11 +32,11 @@ const { checkAllowedDownstream } = require('../../agent-tools/agent-tool-policy'
 const { createResultArchive } = require('../../packs/result/result-archive');
 const { validateDomainUploads } = require('../../helpers/approval/upload-domain-validation');
 
-const { createExecutionProvenance, attachProvenanceToResult } = require('../../../shared-backend/domain/execution-provenance');
-const { collectExecutionInputs, writeArtifactManifest } = require('../../../shared-backend/domain/artifact-manifest');
-const { resolveRLibsForPlugin } = require('../../../shared-backend/domain/r-libs-resolver');
-const { ensureBundlesForPlugin, formatRequiredBundleFailure } = require('../../../shared-backend/domain/capability-bundles');
-const { R_SERVER, SHARED_BACKEND } = require('./runtime-paths');
+const { createExecutionProvenance, attachProvenanceToResult } = require('../../../server/domain/execution-provenance');
+const { collectExecutionInputs, writeArtifactManifest } = require('../../../server/domain/artifact-manifest');
+const { resolveRLibsForPlugin } = require('../../../server/domain/r-libs-resolver');
+const { ensureBundlesForPlugin, formatRequiredBundleFailure } = require('../../../server/domain/capability-bundles');
+const { R_SERVER } = require('./runtime-paths');
 const { _normalizeArtifacts, _resolveStagedInputPath } = require('./artifact-normalize');
 const pluginLoader = require(path.join(R_SERVER, 'plugin-loader.js'));
 
@@ -362,7 +362,7 @@ async function _runPluginScript(
     }
 
     // 3. 构造执行命令（local 模式）
-    const { getExecutor } = require(path.join(SHARED_BACKEND, 'compat/executors'));
+    const { getExecutor } = require(path.join(R_SERVER, 'compat/executors'));
     const executor = getExecutor(plugin.language);
     const runtimeReady =
       executor && executor.binPath
@@ -454,7 +454,7 @@ async function _runPluginScript(
     if (plugin.language === 'r') {
       runCmd = [executor.binPath, runScript, jobDir];
       // 插件包注入 R_LIBS_USER（provisioned bundle → pluginDir/packages/r → R home）。
-      // 三段式组装逻辑抽到 shared-backend/domain/r-libs-resolver.js（与 tools-executor.js 共用）。
+      // 三段式组装逻辑抽到 server/domain/r-libs-resolver.js（与 tools-executor.js 共用）。
       const resolvedEnv = resolveRLibsForPlugin(plugin);
       if (resolvedEnv) runEnv = resolvedEnv;
     } else {

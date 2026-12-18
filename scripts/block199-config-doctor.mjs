@@ -22,7 +22,7 @@ const schema = require('../host/packages/shared-config/config-schema.js');
 // BLOCK-203 W4a：外观落点的**真实**回落链由 helper 给出——doctor 不得自己再猜一遍
 // （自猜就是第五份 data root 知识；这条链本身的合一属 W4b）。
 const userPrefs = require('../host/server/helpers/user-prefs.js');
-const skillPrefs = require('../host/shared-backend/compat/skill-prefs.js');
+const skillPrefs = require('../host/server/compat/skill-prefs.js');
 const userRules = require('../host/server/helpers/agent-user-rules.js');
 const mcpSettings = require('../host/server/helpers/mcp-settings.js');
 const toolPolicy = require('../host/server/helpers/mcp-tool-policy.js');

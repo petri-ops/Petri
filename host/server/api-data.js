@@ -5,8 +5,8 @@
 
 const express = require('express');
 const db = require('./db');
-const { getPublicG0BaselineSummary } = require('../shared-backend/governance/g0-baseline');
-const { resolveProjectModality } = require('../shared-backend/domain/project-modality');
+const { getPublicG0BaselineSummary } = require('../server/governance/g0-baseline');
+const { resolveProjectModality } = require('../server/domain/project-modality');
 const { recordFunnelEvent } = require('./helpers/observability/funnel-log');
 
 const router = express.Router();
@@ -251,7 +251,7 @@ router.post('/projects/:id/checkpoints', async (req, res) => {
   if (!checkOwnership(req, res, req.params.id)) return;
   const project = db.getProject(req.params.id);
   if (!project || !project.workspace_path) return res.status(400).json({ status: 'error', error: 'workspace_required' });
-  const created = await require('../shared-backend/domain/workspace-checkpoint').createCheckpoint(project.workspace_path);
+  const created = await require('../server/domain/workspace-checkpoint').createCheckpoint(project.workspace_path);
   if (!created.ok) return res.status(400).json({ status: 'error', error: created.code || 'checkpoint_failed', message: created.message });
   res.json({ status: 'ok', created: created.created === true, ref: created.ref || null });
 });
@@ -260,7 +260,7 @@ router.get('/projects/:id/checkpoints', (req, res) => {
   if (!checkOwnership(req, res, req.params.id)) return;
   const project = db.getProject(req.params.id);
   if (!project || !project.workspace_path) return res.status(400).json({ status: 'error', error: 'workspace_required' });
-  res.json({ status: 'ok', checkpoints: require('../shared-backend/domain/workspace-checkpoint').listCheckpoints(project.workspace_path) });
+  res.json({ status: 'ok', checkpoints: require('../server/domain/workspace-checkpoint').listCheckpoints(project.workspace_path) });
 });
 
 router.post('/projects/:id/checkpoints/rollback', async (req, res) => {
@@ -269,7 +269,7 @@ router.post('/projects/:id/checkpoints/rollback', async (req, res) => {
   if (!ref) return res.status(400).json({ status: 'error', error: 'ref_required', message: '回滚必须显式携带 checkpoint ref' });
   const project = db.getProject(req.params.id);
   if (!project || !project.workspace_path) return res.status(400).json({ status: 'error', error: 'workspace_required' });
-  const rolled = await require('../shared-backend/domain/workspace-checkpoint').rollbackToCheckpoint(project.workspace_path, ref);
+  const rolled = await require('../server/domain/workspace-checkpoint').rollbackToCheckpoint(project.workspace_path, ref);
   if (!rolled.ok) return res.status(400).json({ status: 'error', error: rolled.code || 'rollback_failed', message: rolled.message });
   res.json({ status: 'ok', ref: rolled.ref || ref });
 });

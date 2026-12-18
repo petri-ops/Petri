@@ -14,9 +14,9 @@
 const {
   classifyEvolutionTarget,
   assertEvolutionTargetAllowed,
-} = require('../../../shared-backend/domain/harness-redline.js');
+} = require('../../../server/domain/harness-redline.js');
 // EVO-3 — Verify 频率判据纯函数
-const { judgeFrequency } = require('../../../shared-backend/domain/lesson-frequency.js');
+const { judgeFrequency } = require('../../../server/domain/lesson-frequency.js');
 
 let _cachedDb = null;
 let _writeFailures = 0;

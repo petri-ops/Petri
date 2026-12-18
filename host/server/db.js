@@ -14,11 +14,11 @@ const {
   PROJECT_BASELINE_RECORD_VERSION,
   getCurrentG0Baseline,
   evaluateProjectBaselineCompatibility,
-} = require('../shared-backend/governance/g0-baseline');
-const { runTaskConfirmationHooks } = require('../shared-backend/domain/task-confirmation-hooks');
+} = require('../server/governance/g0-baseline');
+const { runTaskConfirmationHooks } = require('../server/domain/task-confirmation-hooks');
 // BLOCK-336 P2：项目层 worktreeOf 副本（git 调用与登记纪律在 helpers/git/project-worktree）
 const projectWorktree = require('./helpers/git/project-worktree');
-const { resolveDataDir } = require('../shared-backend/core/data-paths');
+const { resolveDataDir } = require('../server/libcore/data-paths');
 
 // BLOCK-92 Wave C-3 — 连接/DDL/用户与设置/子集与标签已拆入 db/ 子模块
 // （纯搬运零行为变化）；本文件保留 stmts 预编译注册表与其余主 DAO 群，

@@ -10,7 +10,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const BUILT_IN_DIR = process.env.PETRI_HARNESS_MANIFEST_DIR || path.join(REPO_ROOT, 'resources', 'built-in-plugins');
 const require = createRequire(import.meta.url);
 const pluginLoader = require(path.join(REPO_ROOT, 'host', 'server', 'plugin-loader.js'));
-const { inspectPluginSources } = require(path.join(REPO_ROOT, 'host', 'shared-backend', 'domain/plugin-sdk.js'));
+const { inspectPluginSources } = require(path.join(REPO_ROOT, 'host', 'server', 'domain/plugin-sdk.js'));
 
 function defaultSources({ root, installedRoot, developmentRoots = [] } = {}) {
   // BLOCK-158 裁决：插件分发唯一通道=领域包，核心仓零内置插件（目录 BLOCK-83 P4 起不在树）。

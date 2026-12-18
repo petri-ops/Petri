@@ -164,7 +164,7 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
       // EVO-1 重锚 1647→1674（+27）：Observe 自观测 3 处 additive 接线——
       // ① incident-log require（+2）② _emit 旁路捕获 provider_retry/stream_stall/stall_resume_exhausted
       // 三类 stall 事件（+13）③ 顶层 fatal 在 catch 后记录（覆盖 providerFailure/catch 两路径，
-      // +12）。纯写入在独立模块 incident-log.js + shared-backend/domain/incident-fingerprint.js
+      // +12）。纯写入在独立模块 incident-log.js + server/domain/incident-fingerprint.js
       //（本文件只薄接线一行调用）；fail-soft 不阻断主链、零外发。按本测试纪律显式重锚留因，
       // 只减不增继续生效，真正拆分回收仍走蓝图 S4.1。
       // W5-18 重锚 1674→1685（+11）：事件/状态路径静默 catch 有界计数留痕——

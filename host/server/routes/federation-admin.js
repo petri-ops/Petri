@@ -24,9 +24,9 @@ const {
   getPeer,
   getPeerToken,
   loadPeers,
-} = require('../../shared-backend/domain/federation-peers');
+} = require('../../server/domain/federation-peers');
 const { getStores } = require('../mobile-gateway/pairing');
-const grants = require('../../shared-backend/domain/federation-grants');
+const grants = require('../../server/domain/federation-grants');
 
 const JOB_FORWARD_TIMEOUT_MS = 120_000;      // 作业提交（含文件上传）
 const STATUS_FORWARD_TIMEOUT_MS = 15_000;    // 状态查询

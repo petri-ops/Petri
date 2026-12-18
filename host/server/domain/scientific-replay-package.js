@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../../libs/packages/std/is-plain-object');
+const { isPlainObject } = require('../../../host/packages/std/is-plain-object');
 
 const crypto = require('crypto');
 const fs = require('fs');

@@ -10,7 +10,7 @@
 
 const CHANNELS = require('./channels');
 const { resolveCore } = require('../main/core-utils');
-const { resolveGeneratedArtifactPath } = require(resolveCore('shared-backend/domain/generated-artifact-path'));
+const { resolveGeneratedArtifactPath } = require(resolveCore('server/domain/generated-artifact-path'));
 
 function setupDesktopShellIpc({ desktopShell, isTestInstance = false }) {
   const { ipcMain, clipboard, nativeImage } = require('electron');

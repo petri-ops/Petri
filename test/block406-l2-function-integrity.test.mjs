@@ -50,7 +50,7 @@ test('L2-1 红转绿：11 个内置 Skill 逐件 callTool——非可执行 Skil
 });
 
 test('L2-1 SkillRuntime.hasExecutionBackend：空注入 false；workflowRuntime.run 或 registry.runTool 在场 true', async () => {
-  const { createSkillRuntime } = await import('../host/shared-backend/compat/skill-runtime.js');
+  const { createSkillRuntime } = await import('../host/server/compat/skill-runtime.js');
   const skill = { id: 'x', name: 'x', plugins: { required: [], optional: [] } };
   const bare = createSkillRuntime(skill, {});
   assert.equal(bare.hasExecutionBackend(), false);
@@ -84,7 +84,7 @@ test('L2-2 红转绿：产品入口声明 capabilities.resources 且 listIdeMcpR
 
 // ---- L2-4 / L-05：agent-tools skill source enum 同源派生（含 pack）----
 test('L2-4 红转绿：tool-defs/skill.js source.enum 由 SOURCE_PRIORITY 同源派生（含 pack）', async () => {
-  const skillRegistry = await import('../host/shared-backend/compat/skill-registry.js');
+  const skillRegistry = await import('../host/server/compat/skill-registry.js');
   const { TOOL_DEFS } = await import('../host/server/agent-tools/tool-defs.js');
   const def = TOOL_DEFS.find((t) => t.function?.name === 'skill_discover');
   assert.ok(def, 'skill_discover 在册');

@@ -14,7 +14,7 @@ const dbMod = require('../db');
 const loop = require('../helpers/learning/learning-loop');
 
 function dataDir() {
-  try { return require('../../shared-backend/core/data-paths').resolveDataDir(); } catch {
+  try { return require('../../server/libcore/data-paths').resolveDataDir(); } catch {
     return process.env.PETRI_LOCAL_DATA_DIR || process.cwd();
   }
 }

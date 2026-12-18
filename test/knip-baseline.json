@@ -82,7 +82,6 @@
     "exports::src/plugin-manager.js::PLUGINS_DIR",
     "exports::src/plugin-manager.js::PROJECT_ROOT",
     "exports::src/plugin-manager.js::RUNTIMES_DIR",
-    "exports::src/plugin-manager.js::SHARED_BACKEND_DIR",
     "exports::src/plugin-manager.js::addInstalledPlugin",
     "exports::src/plugin-manager.js::assertAllowedUrl",
     "exports::src/plugin-manager.js::assertArtifactChecksumDeclared",
