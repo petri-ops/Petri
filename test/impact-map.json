@@ -9955,6 +9955,21 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "feature-slimming-s2",
+      "note": "FEATURE-SLIMMING-S2-2026-12-18：死代码逐案清理核验（knip 250 键 0 真死候选，零删除、基线不下调）。",
+      "patterns": [
+        "docs/feature-slimming-s2-plan-2026-12-18.md",
+        "acceptance/feature-slimming-s2-2026-12-18/**",
+        "test/feature-slimming-s2.test.mjs"
+      ],
+      "tests": [
+        "test/feature-slimming-s2.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

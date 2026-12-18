@@ -1,0 +1,70 @@
+✖ 工作包登记：FEATURE-SLIMMING-S2-2026-12-18 与 plan 范围在场 (4.693417ms)
+✔ knip 保留面 250 键冻结未变 + S0 0 真死候选 (1.484208ms)
+✖ S2 结论：0 候选 / 0 删除 / 基线不下调（证据 REPORT 在场） (0.197875ms)
+✖ 证据契约：红绿日志与定向/收口证据在场 (5.394542ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.671958
+
+✖ failing tests:
+
+test at test/feature-slimming-s2.test.mjs:22:1
+✖ 工作包登记：FEATURE-SLIMMING-S2-2026-12-18 与 plan 范围在场 (4.693417ms)
+  AssertionError [ERR_ASSERTION]: registry 条目存在
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s2.test.mjs:24:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/feature-slimming-s2.test.mjs:49:1
+✖ S2 结论：0 候选 / 0 删除 / 基线不下调（证据 REPORT 在场） (0.197875ms)
+  Error: ENOENT: no such file or directory, open '/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/feature-slimming-s2-2026-12-18/REPORT.md'
+      at Object.readFileSync (node:fs:441:20)
+      at /Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:49
+      at callWithoutOpenInstrumentation (/Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:602:16)
+      at Object.wrappedReadFileSync [as readFileSync] (/Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:12)
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s2.test.mjs:50:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/feature-slimming-s2-2026-12-18/REPORT.md'
+  }
+
+test at test/feature-slimming-s2.test.mjs:57:1
+✖ 证据契约：红绿日志与定向/收口证据在场 (5.394542ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(fs.existsSync(path.join(EVIDENCE, 'hk01-green.txt')))
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/feature-slimming-s2.test.mjs:59:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,12 @@
+✔ 工作包登记：FEATURE-SLIMMING-S2-2026-12-18 与 plan 范围在场 (3.190167ms)
+✔ knip 保留面 250 键冻结未变 + S0 0 真死候选 (1.281625ms)
+✔ S2 结论：0 候选 / 0 删除 / 基线不下调（证据 REPORT 在场） (0.31125ms)
+✔ 证据契约：红绿日志与定向/收口证据在场 (1.974667ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.627791

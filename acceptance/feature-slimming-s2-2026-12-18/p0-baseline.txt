@@ -1,0 +1,8 @@
+date=2026-12-18T01:35:36Z
+HEAD=673b2c7ae5077d550457ff43e664f2bec6f57802
+knip-ratchet:
+[knip-ratchet] PASS（保留面 250 键冻结，无新增）
+baseline:
+keys=250 updatedAt=2026-12-17
+S0 inventory:
+{"total":250,"classes":{"dynamic-or-evidence":82,"static-visible":151,"retained-file":17},"deadCandidatesSample":[]}

@@ -1,0 +1,8 @@
+# 审计广播台历史归档 · through 2026-12-18
+
+> 来源声明：本档由 scripts/audit-log-compact.mjs 自动剪切生成（BLOCK-170 自稳设计；
+> 活跃台只留「最后更新」链最近 8 条，本档=被淘汰链行原文追加，搬移不改写）。
+> 状态与完成语义以 canonical 文档（roadmap/plan/DOC-REGISTRY）为准，本档仅作广播历史追溯。
+
+最后更新：2026-12-18（🔵 **DECISIONS-EXECUTION-2026-12-18 启动（active · 串行槽位）**：用户发令「列出所有需裁决事项并逐项按你的建议明确裁决、不再确认；排除外部条件项后全部执行推完」——按 29 项裁决执行 W1 v0.0.7 本地发布候选冻结（不打 tag/不上传）+ W2 旧蓝图二批清理（vision §10/§11 口径修订、G1 六序剩余 3 项并入 remaining-work-plan、pending-work-backlog 降级、stage-34/RS 注记、charter 指针同步）+ W3 裁决台账回写；外部项按 knownLimits 销号；零产品代码。G0 永久 maintained · G1 进行中（六序按令推进）。）
+最后更新：2026-12-17（✅ **BLUEPRINT-CLEANUP-2026-12-17 收口（当前状态）**：用户发令「对列出的所有事项进行全方位规划……所有列出的内容都需要完成修改」——按上轮只读核对结论分波落地：W1 翻正 5 份已完成蓝图（PRODUCT-UPGRADE-PLAN-2026-12-14 / AGENT-KERNEL-SDK-PLAN-2026-12-15 / QODER-ESSENCE-ABSORPTION / REPAIR-ROADMAP-2026-12-07 → completed；HOST-SDK-POST-1.0-OPTIMIZATION-PLAN-2026-12-15 → reference）；W2 归档 3 份过时蓝图至 `docs/archive/blueprints/`（NEXT-WORK-BLUEPRINT-2026-11-16 / NEXT-PHASE-E2E-PLAN-2026-11-17 / NEXT-PHASE-W10-HANDOFF-2026-12-08；registry archived/canonical:false/去 truthDomain，入站引用 README/charter/roadmap/skill/archive README 更新）；W3 保留类修订（G0-LF §28 Result Studio 已退役；remaining-work-plan-2026-11-23 新增 2026-12-17 现读刷新；host-remaining-design-map-2026-12-17 七独立仓 19 链接 / shared-packages 4 文件 52 行 / 重构后行数与 shim 现状）；W4 清账（task:status --prune-days 14：9 total/3 open-failed→0 runs）+ 契约测试 `test/blueprint-cleanup.test.mjs` 5/5 + impact-map 规则 `blueprint-cleanup` + docs:reconcile 0 候选/0 issues + docs:check 265 + ui:audit:check PASS + closeout 全绿（报告级既有红 quality:perf/ear 如实登记）；纯文档零产品代码/零新依赖；证据 `acceptance/blueprint-cleanup-2026-12-17/`；串行槽位空，下一步待 owner 发令。G0 永久 maintained · G1 进行中（六序按令推进）。）
