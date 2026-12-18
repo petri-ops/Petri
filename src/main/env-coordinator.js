@@ -327,6 +327,9 @@ function loadKernelProtocolEnvFile(userDataDir) {
 
 function setupDesktopEnv(backendPorts) {
   process.env.PETRI_DESKTOP = "1";
+  // RESULT-CORE-ORGANIZE 抽仓：shared-backend 真源在独立仓，其宿主路径假设（resources/skills、
+  // host/petri-server/R、governance-packs、主仓 version）改由宿主根注入；开发=主仓根，打包=resources。
+  process.env.PETRI_HOST_ROOT = getProjectRootLocal();
   process.env.PETRI_SITE_DIR = resolveResource("build");
 
   // 用户数据目录（先确定，resolveRuntime 要用）

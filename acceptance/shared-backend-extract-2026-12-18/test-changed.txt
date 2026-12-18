@@ -1,0 +1,1075 @@
+[test:changed] changed=9 nodeTests=54 frontendTests=27 syntax=2
+  test test/agent-tool-registry.test.mjs
+  test test/block109-p2-tool-metadata.test.mjs
+  test test/block113-tool-prerouting.test.mjs
+  test test/block116-decision-platform.test.mjs
+  test test/block328-early-loop-guard.test.mjs
+  test test/block404-l0-criteria-gates.test.mjs
+  test test/block405-l1-security.test.mjs
+  test test/block446-credential-file-encryption.test.mjs
+  test test/block482-video-compose.test.mjs
+  test test/block519-stage2-whisper.test.mjs
+  test test/block520-p1-observability.test.mjs
+  test test/block522-release-contract-alignment.test.mjs
+  test test/block84-pack-oneclick.test.mjs
+  test test/clipboard-ipc.test.mjs
+  test test/copilot-ui-pin-gate.test.mjs
+  test test/db-singleton.test.mjs
+  test test/generate-builtin-tools.test.mjs
+  test test/generated-file-route.test.mjs
+  test test/host-executors-adapter.test.mjs
+  test test/item83-artifact-path.test.mjs
+  test test/item83-second-round.test.mjs
+  test test/item84-model3d-fallback.test.mjs
+  test test/item88-wave3-wb-overview.test.mjs
+  test test/item88-workbench-wave1.test.mjs
+  test test/item88-workbench-wave2.test.mjs
+  test test/item91-release-mac.test.mjs
+  test test/item98-ai-tools-usage.test.mjs
+  test test/item98-backend-proc-manager.test.mjs
+  test test/item98-dead-code-cleanup.test.mjs
+  test test/item98-generate-reference-image.test.mjs
+  test test/mcp-server-autoload.test.mjs
+  test test/mcp-server.test.mjs
+  test test/mcp-tool-registry.test.mjs
+  test test/migration-runner.test.mjs
+  test test/nso-w5-impact-coverage.test.mjs
+  test test/oss-auto-update.test.mjs
+  test test/pack-kit-pin-gate.test.mjs
+  test test/pack-registry.test.mjs
+  test test/platform-branch-freeze.test.mjs
+  test test/platform-compat.test.mjs
+  test test/plugin-sdk.test.mjs
+  test test/qoder-j4-tool-registration.test.mjs
+  test test/release-pack-core-deps.test.mjs
+  test test/result-core-organize.test.mjs
+  test test/shell-kit-pin-gate.test.mjs
+  test test/skill-kit-pin-gate.test.mjs
+  test test/test-affected.test.mjs
+  test test/ui705-update-pill.test.mjs
+  test test/update-feed-github-releases.test.mjs
+  test test/upg-p2-04-delivery.test.mjs
+  test test/user-asset-guard.test.mjs
+  test test/w5-03-atomic-registry-writes.test.mjs
+  test test/w5-05-migration-runner-hardening.test.mjs
+  test test/windows-release-updater.test.mjs
+  frontend-test src/components/copilot/ChatArtifactCard.auto-trigger.test.tsx
+  frontend-test src/components/copilot/ChatArtifactCard.generate.test.tsx
+  frontend-test src/components/copilot/ChatArtifactCard.generated-video.test.tsx
+  frontend-test src/components/copilot/ChatArtifactCard.lightweight.test.tsx
+  frontend-test src/components/copilot/ChatArtifactCard.model3d-real.test.tsx
+  frontend-test src/components/copilot/ChatArtifactCard.test.tsx
+  frontend-test src/components/copilot/ChatArtifactCard.toolbar.test.tsx
+  frontend-test src/components/copilot/ChatArtifactCard.ux.test.tsx
+  frontend-test src/components/copilot/ChatArtifactCard.video.test.tsx
+  frontend-test src/components/copilot/ChatArtifactGridCard.test.tsx
+  frontend-test src/components/copilot/SimpleChat/Model3DFallbackDialog.test.tsx
+  frontend-test src/components/copilot/item83-failure-reason.test.ts
+  frontend-test src/components/copilot/toolActivity.test.ts
+  frontend-test src/components/desktop/AppRailContext.item89.integration.test.tsx
+  frontend-test src/components/desktop/AppRailContext.item89.test.ts
+  frontend-test src/components/viewers/HtmlViewer.test.tsx
+  frontend-test src/components/work-surface/GeneratedFilesSurface.item83.integration.test.tsx
+  frontend-test src/components/work-surface/GeneratedFilesSurface.test.tsx
+  frontend-test src/components/work-surface/WorkbenchMetricsCard.test.tsx
+  frontend-test src/components/workspace-panels/AgentRunPanel.flag-off.test.tsx
+  frontend-test src/components/workspace-panels/VideoResultViewer.test.tsx
+  frontend-test src/components/workspace-panels/WorkbenchApprovalCard.test.tsx
+  frontend-test src/lib/conversationSelection.test.ts
+  frontend-test src/lib/workSurface/generatedArtifactPanel.test.ts
+  frontend-test src/lib/workSurface/generatedFileSource.test.ts
+  frontend-test src/lib/workSurface/item83-real-flow.test.tsx
+  frontend-test src/pages/project-workspace/WorkspaceFilePreview.model3d.test.tsx
+  gates docs-check, ui-audit, frontend-check
+✅ [2026-12-18T05:29:02.480Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T05:29:02.481Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T05:29:02.481Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T05:29:02.481Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T05:29:02.481Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T05:29:02.481Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T05:29:02.481Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T05:29:02.481Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T05:29:02.481Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T05:29:02.481Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T05:29:02.821Z] [executors] registered: r
+✅ [2026-12-18T05:29:02.822Z] [executors] registered: python
+✅ [2026-12-18T05:29:02.824Z] [storage] registered: local
+✅ [2026-12-18T05:29:02.824Z] [storage] capabilities declared: local
+✅ [2026-12-18T05:29:02.824Z] [storage] active: local
+⚠️ [2026-12-18T05:29:02.929Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T05:29:02.929Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T05:29:02.929Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T05:29:02.929Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T05:29:02.929Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T05:29:02.929Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✔ agent registry pairs every model-visible definition with one handler and contract (4.400209ms)
+✔ registry validation rejects duplicate definitions and definition-handler drift (0.3295ms)
+✔ registry validation rejects invalid internal contract metadata (0.081042ms)
+✔ risk tier allowlist cannot be extended by registry consumers (0.095917ms)
+✔ schema-first loading does not capture partial act helper exports (1176.091792ms)
+✔ Provider definitions are fresh OpenAI function projections without internal metadata (21.497541ms)
+✔ retired learning handlers remain outside the Agent registry and dispatcher (16.656666ms)
+✔ BLOCK-99 G4 knowledge-console subset filters to the knowledge whitelist and leaves other contexts untouched (24.979625ms)
+✔ Anthropic schema conversion explicitly strips internal contract metadata (0.314791ms)
+✔ OpenAI-compatible outbound JSON contains Provider schema only (28.351167ms)
+✅ [2026-12-18T05:29:02.376Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T05:29:02.376Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T05:29:02.376Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T05:29:02.376Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T05:29:02.376Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T05:29:02.376Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T05:29:02.376Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T05:29:02.376Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T05:29:02.376Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T05:29:02.376Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T05:29:02.752Z] [executors] registered: r
+✅ [2026-12-18T05:29:02.753Z] [executors] registered: python
+✅ [2026-12-18T05:29:02.756Z] [storage] registered: local
+✅ [2026-12-18T05:29:02.756Z] [storage] capabilities declared: local
+✅ [2026-12-18T05:29:02.756Z] [storage] active: local
+⚠️ [2026-12-18T05:29:02.874Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T05:29:02.874Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T05:29:02.875Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T05:29:02.875Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T05:29:02.875Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T05:29:02.875Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✔ P2 完备性门禁 — 每个已定义工具都有六字段元数据（新工具缺元数据即红） (5.928166ms)
+✔ P2 完备性门禁 — 元数据表无未知工具名（改名/删工具不同步即红） (7.089417ms)
+✔ P2 一致性 — destructive ⇒ 串行；readOnly ⇒ 非破坏；spawn 族永不并行（P2-5 组合语义） (0.344625ms)
+✔ BLOCK-150 ④ — metadata.readOnly ⇒ 契约 sideEffect 无写面（跨表一致性） (0.21825ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ P2 调度行为 — 并行组真并发、串行组保序、结果按原序重组 (169.724708ms)
+✔ 恒等红线：⋃ DOMAIN_TOOL_DEFS 与 TOOL_DEFS 逐引用一致（工具集零遗漏） (3.460458ms)
+✔ S4 扩面：19 域+all 类目集（DOMAIN_TOOL_DEFS 全覆盖）、session 底座、θ=0.80 (0.257125ms)
+✔ buildToolRouteDecisionRequest：state 截 600 字 + criteria 与类目集一致（校准同形） (0.449625ms)
+✔ CP-10 转正：无 env/无 stored 配置默认启用（route 尝试出站；失败回退全量） (81.756916ms)
+✔ env 杀开关仍最高：PETRI_JEV_TOOL_ROUTE=0 → guard_disabled 零出站 (0.389666ms)
+✔ guard 开 + 缺 key：no_key 回退全量 (8.938875ms)
+✔ guard 开 + 超时：timeout 回退全量 (3.093167ms)
+✔ 红线：choice 不在类目集内必拒（伪造域） (2.48975ms)
+✔ 弃权：family=all 高置信 → 不收窄（安全阀） (3.0825ms)
+✔ 低置信：workspace + conf < 0.80 → 回退全量 (2.899583ms)
+✔ 采纳：workspace + conf ≥ 0.80 → route true (3.618ms)
+✔ 收窄器：workspace 路由 = workspace ∪ session（保序、无名 schema 保守保留） (0.193667ms)
+✔ 收窄器：未知域/缺映射 → 原样全量（保守） (0.03525ms)
+✔ S4 扩面回归钉：generate 路由保留 generate.*；未映射新域仍保守保留（宁全勿缺） (0.11975ms)
+✔ BLOCK-121 回归钉：任何域收窄下 run_tool（分析执行入口）恒在场 (0.304875ms)
+✔ 阈值注册表：八接点在册 + evidence 文件在位 + 模块常量一致 (23.661209ms)
+✔ 记账：askDecision 带 meta.point → decision_log 落行（choice/confidence/model/latency） (117.789375ms)
+✔ 记账：降级也落行（degraded=1 + reason） (9.303833ms)
+✔ 无 meta：零记账零行为（校准/测试零 DB 依赖） (4.892833ms)
+✔ 记账 best-effort：store 抛错不影响决策结果 (2.4685ms)
+✔ 聚合：summarizeDecisions 按接点聚合调用量与降级率 (0.507291ms)
+✔ recentDecisions：最新在前 + point 过滤 + limit 上限 (0.395083ms)
+✔ recentDecisions：DB 不可用返回 null（诚实不可用） (0.517042ms)
+✔ P5 provider：文件供给优先于 env（file > env > 默认） (26.1685ms)
+✔ P5 provider：env 回退（文件无供给时用 env key） (18.361209ms)
+✔ P5 provider：GET 打码（apiKey 永不回传原文） (27.5675ms)
+✔ 70 工具恒等红线延续（W1-3 契约复验） (56.139167ms)
+✔ BK-04：decision_summary 聚合统计 + days 边界钳制 + available:false 诚实面 (2.738875ms)
+✔ BK-04：decision_recent 逐条回放 + point 过滤 + limit 钳制 (0.786583ms)
+✔ BK-04：工具注册四件套在位（defs/registry handler/metadata/计数单源） (3.496208ms)
+✔ BK-05：gates patch 经 setPointConfig 落盘 → getPointRuntime 合并解析（defaultGates 恒暴露校准原值） (12.823625ms)
+✔ BK-05：gates patch 校验——未知键/非有限值/[0,1] 量表越界/不变量违反 全部拒绝 (10.685667ms)
+✔ BK-05：消费方迁移源码契约——本地常量第二真相退役，闸门经 getPointRuntime 解析 (3.438542ms)
+✔ BLOCK-328 防线①：early-loop-guard 阈值/告警/测试注入语义 (1.429667ms)
+✔ BLOCK-328 防线①：server.js 源码契约（守卫先于 db require，报告随后） (0.374458ms)
+✔ BLOCK-328 防线②：SQLITE_BUSY 按退避表重试（单元：注入失败序列） (265.324541ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ BLOCK-328 防线②：真进程持写锁 2.5s 启动——busy_timeout 吸收等待后 healthy（重试仅在 >10s 介入） (4345.242375ms)
+✔ BLOCK-328 防线②：connection.js 走 retry 包装（源码契约） (2.465375ms)
+[lint:ledger] warnings production 域下降 1447 → 1082（--update 可下调基线）
+[lint:ledger] warnings test 域下降 396 → 217（--update 可下调基线）
+[lint:ledger] warnings scripts 域下降 528 → 327（--update 可下调基线）
+[lint:ledger] 实际违规 170 处 / 台账 99 文件 114 条（逐条相等 114）；warnings 1626（P1082/T217/S327）
+[lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+✔ L0 hot-paths：组合 sha 确定性 + host 描述稳定（两次调用同值） (6.998916ms)
+✔ L0 hot-paths 负测：基线缺绑定字段 / sha 失配 / host 漂移逐项报因（fail-closed 要求重采） (1.622958ms)
+✔ L0 🔵对账：真实树合规（BLOCK-404 行=registry active；BLOCK-385 行带历史广播标注） (26.415666ms)
+✔ L0 🔵对账负测：🔵 行声称未注册 BLOCK active 且无历史标注 → 报警；带「不占串行槽位」标注 → 放行 (5.435625ms)
+✔ L0-7 负测：未登记 >700 行文件（发现器）→ 必红并指向 --write 入册 (0.29875ms)
+✔ L0-7 负测：L0 入册文件行数上涨 → 棘轮红；CSS 字节上涨 → 字节棘轮红；L0 文件不再要求预算例外 (0.147167ms)
+✔ L0-7 实测：发现器当次读数 ≥30 且全部已入基线（真实树一致） (336.254ms)
+✔ L0-43 计数器：注释里的 includes 不计；src/source 变量断言可复算；普通数组 includes 不计 (0.216791ms)
+✔ L0-43 负测：新增带断言测试文件 / 已冻结文件加断言 → 红；清零/0 命中新文件 → 放行（改进） (0.173834ms)
+✔ L0-43 实测：基线读数只减不增（2026-12-16 重冻口径 39 文件 / 133 处） (0.650625ms)
+✔ L0-6 负测：手改 count（实际>账本）→ 红；代码修复后账本滞后（实际<账本）→ 红指向 prune (0.251333ms)
+✔ L0-6 负测：warnings 任一域上涨 → 红；下降只提示；基线缺席 fail-closed (0.099542ms)
+✔ L0-6 实测：warnings 分域基线在场且三域数字 = 当次 eslint 读数 (0.413ms)
+✔ L0-8 单源 JSON：字段齐备且与活源一致（文档引用一律以此为准） (4.064375ms)
+✔ L0-8 用户资产守卫：真实树 exit 0（保护路径零 tracked/staged 命中，台账只增） (129.050083ms)
+✔ L1-1 红转绿：getOpenShellPlan darwin 参数化——payload 只作独立 argv，绝不内插进 AppleScript 源码 (18.025917ms)
+✔ L1-1 红转绿：getOpenShellPlan win32 不再拼 cd /d 字符串——cwd 走 spawn 选项 (1.811083ms)
+✔ L1-1 负测：控制字符/空 cwd 直接拒绝（cwd_invalid） (0.3825ms)
+✔ L1-1 红转绿：open-shell 目标解析——realpath 必须命中登记根或显式兜底；列举失败 fail-closed (5.983667ms)
+✔ L1-2 红转绿：八组恶意深链 MCP stdio 全部拒绝（command 白名单 + args 禁求值开关） (11.049667ms)
+✔ L1-2 合法形态放行：node/npx/uvx/python3 + 普通脚本参数；路径分隔符与 .. 拒绝 (0.276333ms)
+✔ L1-2 红转绿：confirmInstall mcp 分支 expected 快照对账——缺快照/快照漂移即拒 (4.656542ms)
+✔ L1-3 红转绿：env 注入非回环 origin 被三道读取点全部过滤（env-coordinator/_ipc-trust/security-hardening/boundary） (18.1155ms)
+✔ L1-3 红转绿：boundary trustedDesktopOrigins 对全部 env 源做回环过滤；回环全通 (2.039208ms)
+✔ L1-3 红转绿：空 Origin 变更动词需本机随机 token（env 门控；GET 不需要） (1.159917ms)
+✔ L1-5 负测：CSP dev/prod 均不得含本机端口通配（任意本机端口放大面移除） (13.257375ms)
+✔ L1-5 负测：openExternal 准入——http(s) 放行；file:/自定义协议/userinfo/空主机全拒 (5.678292ms)
+✔ L1-6 负测：transcript 文件 mode 0600；密钥样文本被脱敏为占位 (19.408792ms)
+✔ L1-6 负测：assertConversationOwnership 拒绝 → 403 / 404，不返回记录 (3.052792ms)
+[credential-store] 凭据文件损坏，按未配置处理（fail-open 读取 / fail-closed 写入）: /var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-block446-J1JTCM/ai-credentials.json
+[credential-store] 凭据文件不可读，按未配置处理（fail-open 读取 / fail-closed 写入）: /var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-block446-RIWtWe/ai-credentials.json
+[mcp-env-crypto] decrypt failed (key lost/rotated?), degrading to empty: Invalid authentication tag length: 1
+[mcp-env-crypto] decrypt failed (key lost/rotated?), degrading to empty: Invalid authentication tag length: 1
+[credential-store] 凭据文件损坏，跳过删除（文件零触碰）: /var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-block446-fMmXDr/ai-credentials.json
+✔ file 后端 set() 落盘零明文：raw 文件无明文子串、值形态 enc:v1、get() 往返明文 (23.722375ms)
+✔ 存量明文透传可读，get 命中后整组急切迁移（迁移后 raw 零明文且值不变） (22.037875ms)
+✔ 多 provider 并存：各自加密、互不覆盖、整组保留 (19.838708ms)
+✔ 损坏文件 fail-closed：set() 抛错拒覆写、文件字节不变；get() 诚实空串不崩；status()=corrupt (10.945792ms)
+✔ 不可读文件 fail-closed：set() 抛错、get() 空串、status()=unreadable（Unix 权限语义） (29.846292ms)
+✔ status() 三态：缺失=ok/fileExists:false；正常=ok；损坏=corrupt (14.305584ms)
+✔ 值不可解：密文坏值诚实空串且保留在盘；他条目写时原样保留、明文邻居同时迁移 (31.638542ms)
+✔ remove() 在损坏文件上零触碰、不崩；正常路径 remove 后条目消失且他条目保留 (27.337375ms)
+✔ keychain 后端不受影响：往返语义不变、status() 结构字段齐全 (0.17375ms)
+✔ A0 — 常量契约：schemaVersion=1 / 默认 16:9 720p / 中文字体候选在场 (1.562875ms)
+✔ A1 — 合法 spec 规范化通过；缺省 render/audio 填默认；presetCompliant 判定真实 (0.730458ms)
+✔ A2 — 篡改负测：画幅翻 9:16 → 拒（P0 固定 16:9） (0.221083ms)
+✔ A3 — 篡改负测：claim 引用不存在来源 → unknown_source（fail-closed） (0.152417ms)
+✔ A4 — 外部素材无 provenance → 拒；带 license/sourceId 的 image 素材通过 (0.286959ms)
+✔ A5 — 空旁白/镜头数为 0 → 拒，不臆造画面 (0.347166ms)
+✔ B0 — timeline 由真实音频时长决定，单调递增无重叠 (1.674375ms)
+✔ B1 — caption 越界被钳制在镜头区间内，不溢出总时长 (0.332541ms)
+✔ B2 — 音频时长缺失/非正 → 拒（不虚构时长冒充镜头） (0.220459ms)
+✔ C0 — SRT 序号/时基/空行格式正确 (1.159334ms)
+✔ D0 — ffmpeg 缺席 → capability_unavailable，零产物 (0.669375ms)
+✔ D1 — TTS 失败 → tts_failed 结构化，不写 video.mp4 (3.488292ms)
+✔ D2 — ffmpeg 超时/失败 → ffmpeg_failed，不声称成功 (9.940416ms)
+✔ D3 — 成功路径：产物清单齐 + manifest sha256 + QA 结构化（注入假 exec 不触碰真 ffmpeg） (72.8155ms)
+✔ whisper HK-01：依赖精确钉扎 1.0.13（无 ^/rc） (9.764125ms)
+✔ whisper HK-01：独立模型管理模块 catalog（small/turbo-q5_0，单 .bin，官方 SHA） (27.980625ms)
+✔ whisper HK-01：本地 ASR 链按 engine 分派，默认 sensevoice 零变化 (0.870625ms)
+✔ whisper HK-01：worker 隔离 + native addon 懒加载（不污染 owner 进程） (0.575417ms)
+✔ whisper HK-01：asr-provider 回退链零变化（PROVIDERS 与 local 默认不变） (2.149292ms)
+✔ whisper HK-01：worker 传 filePath 双键（1.0.13 native 实读字段）+ 解包 transcribeFile.promise (2.022875ms)
+✔ OB-003 metrics 缺位模块已建：纯内存计数/延迟/重启/breaker 状态 (7.15475ms)
+✔ OB-003 /api/_internal/metrics 路由已注册（后端可读快照） (1.460208ms)
+✔ OB-005 health 统一 shape：四端点同构 + readiness/liveness 区分 (7.011709ms)
+✔ OB-002 IPC trace 贯穿：rid 生成器 + 全局 handle 包装 + spawn env 注入 (17.398625ms)
+✔ OB-002 全局 handle 包装：rid 尾参被摘走、handler 参数零漂移、时间轴与计数 (9.347084ms)
+✔ 契约版本与准备发布 tag 一致（0.0.7）；channel 保持 beta（不冒充 GA） (2.198875ms)
+✔ tagline 对齐 BLOCK-339 人设一句话，去生信口径 (0.351584ms)
+✔ 三平台 supported 保持 false；reason 如实登记 v0.0.5 已发布但未签名/未公证 (0.196459ms)
+✔ knownLimits 不再声称「Windows preview / 无真实 artifact」 (0.108834ms)
+✔ docs/releases/v0.0.5.md 登记真实产物、校验和入口与首次打开方式 (2.040042ms)
+✔ BLOCK-84 pack validation: pack.json contract and loadability hard evidence (11.019416ms)
+✔ BLOCK-84 install is an idempotent upsert; uninstall removes the record only (19.148291ms)
+✔ BLOCK-84 discovery finds the sibling pack automatically (7.162834ms)
+✔ BLOCK-84 tool-registry supports additive domain registration (dev env + pack boot share one mechanism) (21.0775ms)
+✔ BLOCK-84 zero-pack boot wiring stays honest: record absent = no wiring (2.446667ms)
+✔ HK-01-1：剪贴板写通道在唯一注册表登记 (1.064167ms)
+✔ HK-01-2：preload 暴露 writeClipboard 包装（invoke 同名通道） (0.111792ms)
+✔ HK-01-3：copyText 优先走 IPC bridge，execCommand 退为 web 兜底 (0.108542ms)
+✔ HK-01-4：Electron 侧 IPC handler 用主进程 clipboard.writeText (4.487291ms)
+✔ HK-01-5：app.copyImage 通道登记且 preload 暴露同名包装 (0.169ms)
+✔ HK-01-6：copyImage handler 主进程写图，路径经 fail-closed 校验 (0.918416ms)
+✔ copilot-ui-repo.pin.json 与 host/packages/copilot-ui 包级符号链接一致 (4.477292ms)
+✔ gate:copilot-ui 脚本通过 (292.009875ms)
+✔ shared-copilot 已退场：旧目录不存在，三个前端消费点指向 host/packages/copilot-ui/src (4.865792ms)
+✔ prebuild/closeout 已接入 gate:copilot-ui；exports 7 子路径在 kit 真源可解析 (2.81ms)
+✔ A-007.1 openDb(branch) returns the same instance on repeated calls (11.854666ms)
+✔ A-007.2 openDb(result) returns the same instance on repeated calls (1.031208ms)
+✔ A-007.3 closeDb + reopen yields a brand new connection (2.662375ms)
+✔ A-007.4 closeAll closes every cached connection (2.604584ms)
+✔ A-007.5 busy_timeout reflects getBusyTimeout() override (1.614333ms)
+✔ A-007.6 WAL journal mode is applied at open time (0.98775ms)
+✔ A-007.7 openDb throws on unknown role (2.228ms)
+✔ A-007.8/W8-02 foreign_keys 由策略统一为 OFF (1.433416ms)
+✔ config-helper exposes getDbConfig() with the expected shape (0.062958ms)
+✅ [2026-12-18T05:29:03.414Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T05:29:03.415Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T05:29:03.415Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T05:29:03.415Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T05:29:03.415Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T05:29:03.415Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T05:29:03.415Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T05:29:03.415Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T05:29:03.415Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T05:29:03.415Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T05:29:03.696Z] [executors] registered: r
+✅ [2026-12-18T05:29:03.698Z] [executors] registered: python
+✅ [2026-12-18T05:29:03.705Z] [storage] registered: local
+✅ [2026-12-18T05:29:03.705Z] [storage] capabilities declared: local
+✅ [2026-12-18T05:29:03.705Z] [storage] active: local
+⚠️ [2026-12-18T05:29:03.788Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T05:29:03.788Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T05:29:03.788Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T05:29:03.788Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T05:29:03.788Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T05:29:03.788Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✔ HK-01-1：三工具注册齐备（defs/handler/contract），且 ⋃域 === TOOL_DEFS (911.362916ms)
+✔ HK-01-2：内核 generate 接线零 provider 领域硬编码 (2.610958ms)
+✔ HK-01-3：通用 handler 动态派发——产出 artifact 描述符，outDir 在 dataDir 下 (29.308542ms)
+✔ HK-01-4：entry 路径越界被拒（内置包边界 fail-closed） (12.522959ms)
+✔ HK-01-1：四类产物的 URL 单一真值 (1.225209ms)
+✔ HK-01-2：合法扁平文件名解析到 generate-* 根下真实文件 (7.857917ms)
+✔ HK-01-3：越界与未知 kind 一律拒绝（fail-closed） (1.191375ms)
+✔ E4 host-executors：Petri 侧薄 adapter 保留旧导出面 (11.285334ms)
+✔ E4 host-executors：host/packages/host-executors 符号链接 + pin 登记 preview 包 (27.950084ms)
+✔ E4 host-executors：宿主注入 config/env/sensitiveEnvKeys 经 adapter 到达 kit (8.05775ms)
+✔ HK-01 描述符 url ↔ 实际文件路径强一致，默认路径一律红 (2.576667ms)
+✔ HK-01 generate.html 落 generated/generate-html 且 UTF-8 回读一致 (99.413916ms)
+✔ HK-01 HTML 读面声明 charset=utf-8 (1.347666ms)
+✅ [2026-12-18T05:29:03.562Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T05:29:03.562Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T05:29:03.562Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T05:29:03.562Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T05:29:03.562Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T05:29:03.562Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T05:29:03.562Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T05:29:03.562Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T05:29:03.562Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T05:29:03.562Z] [llm-providers] registered: dashscope-vision (vision)
+✔ HK-01 产物落当前项目工作区且跨项目隔离 (106.094208ms)
+✔ HK-01 3D local 路径不触发 Ark，产出本地近似 SceneSpec (0.405791ms)
+✔ HK-01 生成成功必有 ai_usage 行，费用未知如实标注 (289.119458ms)
+✔ HK-01 Ark 失败有稳定 code，错误 message 进事件摘要 (7.287167ms)
+✔ HK-01 凭据误诊：错误串与工具描述不再引导独立 Hyper3D key (2.273042ms)
+✔ HK-01 referenceArtifactId 裸 sha 解析为 data URL，解析失败 fail-closed 不退化文生 (116.798166ms)
+✔ HK-01 三选一降级问题带三个明确选项 (2.396625ms)
+✔ HK-01 本地近似产物如实标注（provider/synthetic/title/missingInfo） (11.512292ms)
+✔ HK-88w-1：真 HTTP 集成——五态任务经 /api/wb/overview 精确投影 (91.067625ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ HK-88w-2：无 wb 数据的项目诚实空投影 (11.986958ms)
+✔ HK-88w-3：缺 projectId → 400（fail-closed） (2.468667ms)
+✔ HK-98-wb-1：私有项目非归属者 403，归属者 200，不存在项目 404（canAccessProject 门控） (15.24975ms)
+✔ HK-88w-4（钉）：OrchestrationGraph 状态色含五态（§4.4） (2.489ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T05-29-03-824Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+✔ HK-01 迁移025四表在册且幂等；workbench flag 默认 off (31.459625ms)
+✔ HK-01 状态机全轮转、任意态可取消、非法跳转拒绝 (2.477875ms)
+✔ HK-01 隔离互踩：两子任务工作区不同，同写一文件互不可见，重复 attach 被拒 (5.279125ms)
+✔ HK-01 任务书 schema 缺验收标准即红（requireAcceptanceCriteria） (16.203167ms)
+✔ HK-01 文档链 append-only + 计量按 taskId 聚合 (102.415875ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T05-29-04-062Z.bak
+[migration] applied 001_result_studio.sql → v1
+[migration] applied 002_result_workflow_graph.sql → v2
+[migration] applied 003_result_ref_transactions.sql → v3
+[migration] applied 004_git_repository_consent.sql → v4
+[migration] applied 005_branch_conversation.sql → v5
+[migration] applied 006_result_studio.sql → v6
+[migration] applied 007_result_conversation_export_type.sql → v7
+[migration] applied 008_add_projects_description.sql → v8
+[migration] applied 009_knowledge_space.sql → v9
+[migration] applied 010_knowledge_space_bindings.sql → v10
+[migration] applied 011_decision_log.sql → v11
+[migration] applied 012_decision_log_tokens.sql → v12
+[migration] applied 013_memory_lifecycle.sql → v13
+[migration] applied 014_funnel_events.sql → v14
+[migration] applied 015_result_annotations.sql → v15
+[migration] applied 016_scratchpad.sql → v16
+[migration] applied 017_message_ratings.sql → v17
+[migration] applied 018_annotation_text_anchor.sql → v18
+[migration] applied 019_annotation_entry_owner.sql → v19
+[migration] applied 020_annotation_path.sql → v20
+[migration] applied 021_project_worktree_of.sql → v21
+[migration] applied 022_artifact_chain_hash.sql → v22
+[migration] applied 023_incidents.sql → v23
+[migration] applied 024_lessons.sql → v24
+[migration] applied 025_domain_knowledge.sql → v25
+[migration] applied 026_workbench.sql → v26
+[migration] applied 027_do_coaching.sql → v27
+[migration] applied 028_drop_result_studio_tables.sql → v28
+[migration] applied 029_drop_do_tables.sql → v29
+⚠️ [2026-12-18T05:29:04.224Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T05:29:04.224Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T05:29:04.224Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T05:29:04.224Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T05:29:04.224Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T05:29:04.224Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✔ HK-01 三档交互路由：自主/审批/咨询各走正确 store，flag-off 零事件 (7.47075ms)
+✔ HK-01 双通道回写：同一 outcome 只落一条事件，二次调用幂等 (3.424959ms)
+✔ HK-01 变更单 schema 缺字段红，合法入库且文档链通过 (7.145209ms)
+✔ HK-01 总览只读：新模块无 bridge/IPC/写事件 (1.237ms)
+✔ HK-01 队列：priority 稳定序 + 固定 rng 退避 + 超限转 failed (43.183167ms)
+----- 日志尾部 40 行 -----
+[release-mac] 版本：0.0.7  时间戳：20261218-1329
+[release-mac] 开始 build:mac 全流程（完整日志：/Users/zhangdiandian/Documents/1.WorkDir/Petri/dist-release/0.0.7-20261218-1329/build.log）…
+[release-mac] FAIL：构建失败（exit 非零）——完整日志：/Users/zhangdiandian/Documents/1.WorkDir/Petri/dist-release/0.0.7-20261218-1329/build.log
+✔ HK-91-1：脚本存在且 package.json 登记 release:mac (3.71625ms)
+✔ HK-91-2（钉）：dry-run 建出 dist-release/<版本号-时间戳>/ 结构并提取版本号 (566.252208ms)
+✔ HK-91-3（跑红）：注入失败构建命令 → 失败即停 + exit 1 + 日志路径在场 (448.589334ms)
+✔ HK-91-4：真实构建不被测试触发（dry-run 输出含「已跳过」） (494.954917ms)
+✅ [2026-12-18T05:29:04.927Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-18T05:29:04.927Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-18T05:29:04.927Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-18T05:29:04.927Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-18T05:29:04.927Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-18T05:29:04.927Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-18T05:29:04.927Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-18T05:29:04.927Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-18T05:29:04.927Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-18T05:29:04.927Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-18T05:29:05.269Z] [executors] registered: r
+✅ [2026-12-18T05:29:05.271Z] [executors] registered: python
+✅ [2026-12-18T05:29:05.274Z] [storage] registered: local
+✅ [2026-12-18T05:29:05.274Z] [storage] capabilities declared: local
+✅ [2026-12-18T05:29:05.274Z] [storage] active: local
+⚠️ [2026-12-18T05:29:05.400Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-18T05:29:05.400Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-18T05:29:05.400Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-18T05:29:05.400Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-18T05:29:05.400Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-18T05:29:05.400Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✔ HK-98-use-1：ASR 成功/失败均写 ai_usage（kind/provider/errorCode 不丢） (7.568ms)
+✔ HK-98-use-2：TTS 成功/失败均写 ai_usage，错误码投影 error (15.900541ms)
+✔ HK-98-use-3：视频成片成功/失败均写 ai_usage，compose_failed 投影 error (1.935042ms)
+✔ HK-98-use-4：commonData 投影保留 error、剥掉 code（模型面可见失败原因） (2.592916ms)
+[desktop] petri-server exited with code=77 (no-retry exit code) — won't restart; likely a permanent condition (e.g. port already in use by another instance)
+[desktop] petri-server draining before stop (teardown)
+✔ HK-98-proc-1：NODE_BIN 走 core-utils 单源，不再本地镜像 resolveNodeBin (1.136459ms)
+✔ HK-98-proc-2：重建同名 log stream 前关闭旧 stream（FD 不泄漏） (0.198584ms)
+✔ HK-98-proc-3：行为验证——两次 spawn 触发两次建流，旧 stream 被 end (100.662625ms)
+✔ HK-98-clean-1：routes/_helpers 5 个无引用死文件已删除，存活 helper 保留 (2.006709ms)
+✔ HK-98-clean-2：RS background/lineage 残留（含专属测试）已删除 (0.188958ms)
+✔ HK-98-clean-3：/api/health 只在 modular registry 注册一次，权限门字段不丢 (2.051167ms)
+✔ HK-98-clean-4：删除文件在源码/测试/脚本/package.json 中无残留引用 (2154.048291ms)
+✔ HK-98-ref-1：工作区 URL 形式的 referenceImage 解析为本地 data URL（旧实现原样透传内部 URL） (116.203542ms)
+✔ HK-98-ref-2：裸 sha 的 referenceArtifactId 命中工作区产物（旧实现只扫 dataDir 旧目录） (12.326958ms)
+✔ HK-98-ref-3：跨工作区 URL 不借错项目的根目录，路径越界 fail-closed (10.096167ms)
+✔ HK-98-ref-4：data:/httpurl 透传与裸 sha 解析失败仍 fail-closed（回归） (13.186417ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ mcp-server 子进程启动后 tools/list 含自动加载的插件 (1175.808042ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-18.bak
+✔ MCP server tools/list 不再返回单细胞步骤（已移除） (1230.2545ms)
+✔ MCP server tools/call 对未注册工具返回 isError (1144.883625ms)
+✅ [2026-12-18T05:29:05.954Z] [executors] registered: r
+✅ [2026-12-18T05:29:05.956Z] [executors] registered: python
+✅ [2026-12-18T05:29:05.958Z] [storage] registered: local
+✅ [2026-12-18T05:29:05.958Z] [storage] capabilities declared: local
+✅ [2026-12-18T05:29:05.958Z] [storage] active: local
+✅ [2026-12-18T05:29:06.035Z] [plugin-loader] loaded 1 plugin(s) from disk
+✔ _inputsToInputSchema 把 inputs[] 转 JSON Schema (3.217792ms)
+✔ MCP registry honors the same explicit built-in source root as the HTTP server (0.131916ms)
+✔ 已退役工具：callTool 视为未知工具 (0.672ms)
+✔ listTools 只返回插件工具 (103.273375ms)
+✔ callTool 对未知工具返回 isError (2.183375ms)
+﹣ callTool 跑通 sample-metrics 出 PNG（live） (0.068958ms) # SKIP
+﹣ callTool 跑通 sample-metrics 全流程出图（live） (0.064458ms) # SKIP
+✔ migration CLI uses the Core native dependency boundary and records schema version (212.453708ms)
+✔ W5a 每个测试文件都被 impact-map 引用或在存量基线（新增测试必须挂规则） (6.231958ms)
+✔ W5a 棘轮只减：基线里已被规则覆盖的条目必须移出 (0.435ms)
+✔ W5a 基线不含已删除文件 (0.189ms)
+✔ publish config declares GitHub Releases as the update feed (OSS/ECS retired) (1.445584ms)
+✔ macOS build scripts choose architecture without locking it in the DMG target (0.345458ms)
+✔ pack-kit-repo.pin.json 与 host/packages/pack-sdk 包级符号链接一致 (3.824792ms)
+✔ gate:pack-kit 脚本通过 (192.328125ms)
+✔ Petri 侧 shim 加载 kit 模块（零副本），kernelVersion 注入 Petri 根版本 (19.091583ms)
+✔ pack-registry adapter：PETRI_PACK_DIRS 发现面留在宿主 adapter (9.899167ms)
+✔ BLOCK-86 contract: requires.runtimes 缺省归一为空数组（负例前提） (20.701709ms)
+✔ BLOCK-86 contract: 合法声明（含可选 version）被归一保留 (11.015916ms)
+✔ BLOCK-86 contract: 非法声明逐项拒绝（非数组/缺 pluginId/空 pluginId/version 非字符串） (59.8175ms)
+✔ BLOCK-86 contract: installPack 记录随存 requiresRuntimes（卸载推导不重读包源） (11.906042ms)
+✔ BLOCK-86 removal plan: 本包声明且无共享 → 全部 removable；被其他包共享 → retained (33.568042ms)
+✔ BLOCK-86 removal plan 负例：无 requires.runtimes 的包 → removable 恒空（绝不触碰运行时） (21.45025ms)
+✔ BLOCK-86 removal plan 负例：旧版记录（无 requiresRuntimes 字段）同样恒空（向后兼容） (6.551709ms)
+✔ BLOCK-86 removal plan: 未安装 → pack_not_installed (1.518875ms)
+✔ BLOCK-86 orchestration install: 记录落库 + 契约推导逐个装运行时（含进度回调透传） (27.136292ms)
+✔ BLOCK-86 orchestration install: 链外供给的运行时（无安装记录但在位）→ skip runtime_present 不重装 (19.210584ms)
+✔ BLOCK-86 orchestration install: 已装运行时 skip 不重装；运行时失败不回滚记录、如实上报 (23.060125ms)
+✔ BLOCK-86 orchestration uninstall 负例：缺省选项只删记录，运行时/包源分文不动 (32.494916ms)
+✔ BLOCK-86 orchestration uninstall: deleteRuntimes 只卸「本包声明且无共享」的运行时（契约推导） (54.600667ms)
+✔ BLOCK-86 orchestration uninstall: deleteRuntimes 对无契约包是 no-op（负例贯彻到编排层） (24.85725ms)
+✔ BLOCK-86 orchestration uninstall: deletePackSource 护栏——只删含 pack.json 的记录目录 (41.434125ms)
+✔ BLOCK-86 uninstall plan: 预览含运行时在位状态/体积与包源信息（确认弹层数据源） (23.052542ms)
+✔ BLOCK-86 contents: 只读统计插件/脚本/演示数据/技能/引导，缺目录如实计 0 (48.07725ms)
+✔ item 94 contract: 兄弟仓纯内容真包无 requires.runtimes，提供 skills 与 promptFragments (7.233209ms)
+[platform-freeze] 基线中 {missing.length} 个文件已无 process.platform（建议收缩基线）: host/packages/host-sdk/examples/web-host/server.js, host/packages/host-tools/lib/node-adapters.js, host/packages/std/atomic-file.js, host/server/helpers/credential-store.js, host/shared-backend/core/host-platform.js, host/shared-backend/core/runtime-paths.js, host/shared-backend/core/runtime-resource-probe.js, host/shared-backend/core/runtime-resource-snapshot.js, host/shared-backend/core/tool-resource-sampler.js, host/shared-backend/domain/capability-bundles.js, host/shared-backend/domain/result-lifecycle.js, src/main/backend-proc-manager.js, test/agent-files-changed.test.mjs, test/agent-system-info.test.mjs, test/agent-task-cancellation.test.mjs, test/agent-task-subagent-recent.test.mjs, test/agent-workspace-exec-background.test.mjs, test/agent-workspace-exec-cwd-shell.test.mjs, test/agent-workspace-exec-streaming.test.mjs, test/agent-workspace-exec-yield.test.mjs, test/block330-db-require-order.test.mjs, test/block34-background-processes-route.test.mjs, test/block414-backend-port-reuse.test.mjs, test/block67-node-agent-fs.test.js, test/block67-ssh-mux.test.mjs, test/block88-project-grants.test.mjs, test/block88-task-attribution.test.mjs, test/chat-file-references.test.mjs, test/credential-store.test.mjs, test/federation.test.mjs, test/nso-w2-exec-token.test.mjs, test/nso-w6-task-runner-teardown.test.mjs, test/result-lifecycle.test.mjs, test/scripts-platform-contract.test.mjs
+▶ process.platform 分支冻结门（BLOCK-104 P4）
+  ✔ 基线之外不得新增 process.platform 散落分支 (1982.092875ms)
+✔ process.platform 分支冻结门（BLOCK-104 P4） (1983.25875ms)
+✔ platform compat chooses runtime binary names per OS (2.274875ms)
+✔ platform compat builds shell open plans without executing them (0.211625ms)
+✔ python runtime path helpers cover Windows and Unix layouts (0.078875ms)
+✔ python runtime lookup prefers bin launcher over framework root dylib (8.481584ms)
+✔ built-in plugin root matches electron-builder extraResources layout (0.199ms)
+✔ runtime sources never probe an extensionless Rscript literal (15.697708ms)
+✔ getRuntimeBinName keeps the two platform helpers in sync (0.23525ms)
+✔ Plugin SDK discovers built-in, installed, and development sources with explicit precedence (69.295208ms)
+✔ builtin-canonical blocks installed shadowing but allows explicit development override (90.79675ms)
+✔ Plugin SDK returns structured diagnostics for incomplete plugins (26.40875ms)
+✔ Plugin SDK rejects duplicate failure modes before normalization hides them (35.074ms)
+✔ J4 工具注册：schema/handler/metadata/registry 四处齐备 (7.110292ms)
+✔ handler 委托既有 beginAuthorization + P1 校验 + 不泄漏 URL/token (29.697375ms)
+✔ handler 拒绝：stdio / 未配置服务 / 非法 redirectBase 不触发 beginAuthorization (0.179333ms)
+✔ 工具数 120→123→124（generate.* 四工具注册，两处断言同步） (1.186125ms)
+✔ 红线：凭据存储/OAuth handler 未改 (2.543167ms)
+✔ HK-01-R1a：win32 + npm-cli 在场 → node 直调 npm-cli.js（不依赖 .cmd spawn） (3.185708ms)
+✔ HK-01-R1b：win32 + npm-cli 缺席 → 回退 npm.cmd 且必须带 shell（EINVAL 根因面） (0.371791ms)
+✔ HK-01-R1c：posix 平台 → npm 直调无 shell（行为与修复前一致） (0.214583ms)
+✔ HK-01-R1d：真实仓库树上解析出可执行形态（execPath + 真实 npm-cli.js） (0.204791ms)
+✔ HK-01-R2a：包内依赖完整性门——core 声明的依赖全在嵌套解析点 → 通过 (46.29775ms)
+✔ HK-01-R2b：缺任一声明依赖（multer 缺席=v0.0.5 实况）→ 构建红且点名缺失 (19.540958ms)
+✔ HK-01-R2c：resources/host/server/node_modules 是唯一合法解析点（W6-01 收紧后根树不再兜底） (34.331917ms)
+✔ HK-01-R2d（W6-01 新增）：嵌套树版本不满足声明 semver → 构建红（express 5 vs ^4 实案防回归） (15.799333ms)
+✔ HK-01-R3：真实仓库树自检——host/server 声明的依赖本地全部可解析 (16.93925ms)
+✔ HK-01-R4：afterPack 默认导出链内实际调用了完整性门（源码锚，防调用点被删） (2.472875ms)
+✔ HK-01-R5：install-core-deps CI 失败不再 fail-open（CI 严格退出语义在脚本内） (1.656667ms)
+✔ W7-OUTBOX afterPack：extractAll 先于 unpacked 清理（asar 头部依赖 unpacked 文件） (1.0565ms)
+✔ 前端目录：artifact-core 在场，result-studio 旧目录已退场 (3.48075ms)
+✔ 前端代码面无残留 components/result-studio import 路径 (1749.497625ms)
+✔ shared-backend 四区切分：根目录只剩 index.js + package.json + 四区 (1.562208ms)
+✔ barrel 导出面冻结：仅 configure + initSharedBackend (9.961083ms)
+✔ result-studio-* 模块已去 -studio 后缀并入 domain/result-* (46.320083ms)
+✔ 两个零引用死文件已删除 (0.142834ms)
+✔ pack 与工具分类：packs/result 在场，result-studio 旧名退场 (1.067625ms)
+✔ shell-kit-repo.pin.json 与 host/packages/electron-* 包级符号链接一致 (2.790459ms)
+✔ gate:shell-kit 脚本通过 (203.6405ms)
+✔ Petri 侧 adapter 为薄壳（零实现副本），kit 单源加载 (40.454375ms)
+✔ 兼容 shim 与 kit 真源同一模块实例（显式命名导出） (12.93975ms)
+✔ skill-kit-repo.pin.json 与 host/packages/skill-sdk 包级符号链接一致 (4.290708ms)
+✔ gate:skill-kit 脚本通过 (184.76325ms)
+✔ Petri 侧 adapter 为薄壳（零实现副本），宿主注入面由 skill-kit-config 集中提供 (13.511292ms)
+✔ 宿主注入生效：内置技能发现 / PETRI_USER_DATA_DIR 口径 / 偏好落点与形状表单源 (95.732292ms)
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+✔ impact map validates and classifies the current script inventory (184.31525ms)
+✔ result studio backend changes select one deduplicated domain bundle (14.23ms)
+✔ frontend source changes produce related frontend inputs and required gates (2.456084ms)
+✔ frontend Vitest inputs stay out of the Node impact bundle (4.231125ms)
+✔ SDC1 scripts have one maintained classification and select the focused gateway test (3.44375ms)
+✔ Result Studio Agent production wiring selects binding and prompt regressions (8.869417ms)
+✔ low-level Git and interceptor changes keep their domain-specific test scopes (5.562292ms)
+✔ documentation changes select docs governance without scientific tests (0.850167ms)
+✔ stored acceptance evidence selects its reader and never blocks on unmapped paths (45.828083ms)
+✔ every acceptance file on disk is classified — evidence dirs must be registered in the impact map (1152.540209ms)
+✔ P5 producer and source-bound evidence select the complete scientific-editing contract bundle (1.71875ms)
+✔ P6 UI-110 producer and evidence select direct trace, transport, and redaction regressions (2.137875ms)
+✔ P6 runtime durability and resource paths select their direct regressions (1.151375ms)
+✔ P6 real restart and Electron prototypes select their own bounded regressions (0.417875ms)
+✔ future canonical P6 product producer and evidence fail closed into the complete component bundle (1.202541ms)
+✔ every representative P6 bound runtime ancestor selects the canonical source verifier (3.371375ms)
+✔ directly edited tests are included and unknown production paths fail closed (0.904875ms)
+✔ BLOCK-106 回归钉：启动性能规则声明的 vitest 文件不进 node --test 集合 (0.505041ms)
+✔ impact-map 声明的每一条 vitest 文件都只能走前端通道（防复发全量扫描） (214.482375ms)
+✔ duplicate impact rule ids fail closed instead of silently merging (0.34625ms)
+✔ the committed impact map has no duplicate rule ids (2.562667ms)
+✔ L0-4 fail-closed：未登记生产路径 → 升级全量 Node/前端检查（≥1 项测试执行）且 exit≠0（蓝图 L-75） (2.478959ms)
+✔ UpdatePill 组件在场：挂 TitleBarRightZone windowTools（铃铛旁） (2.433ms)
+✔ UpdatePill 形态契约：available 才出现 + 点击展开 + 稍后 dismiss + 下载流转 (1.246875ms)
+✔ UpdateCard 退役：组件三件套删除 + App.tsx 无挂载（不双入口并存） (2.396834ms)
+✔ auto-update demo 档：PETRI_UPDATE_DEMO=1（仅 dev 未打包分支）注册模拟 handler (1.553417ms)
+✔ 设置内手动检查入口保留（UI-753 起位于「关于」分区，不受 pill 形态迭代影响） (3.298292ms)
+✔ macOS 默认更新源指向 GitHub Releases latest/download (2.364541ms)
+✔ Windows 默认更新源指向 GitHub Releases latest/download (0.343333ms)
+✔ GitHub Releases 清单与产物相对路径在同一 origin，同源门放行 (0.135042ms)
+✔ release notes：解析 docs/releases/v0.0.5.md 并注入清单（保字段/幂等/版本不符拒绝） (9.430792ms)
+✔ updater check 返回更新说明（mac/win 解析 block scalar 并截断净化） (38.300458ms)
+✔ 回滚演练（macOS/Windows）：0.0.5→0.0.6→0.0.7 后回滚到 0.0.6 已校验旧包，篡改拒绝 (159.637041ms)
+✔ 回滚安全：越界路径忽略、历史去重、无旧包时 unavailable (44.92375ms)
+✔ 安装包瘦身：pack-prune 移除 source map/lockfile（保留 LICENSE.md），builder/afterPack 接线 (28.076083ms)
+✔ 更新日志/发布流水接线：v0.0.7 未发布说明、CHANGELOG、脚本与 workflow 注入步骤 (7.185375ms)
+✔ IPC/preload/UI 接线：updater.rollback 通道、类型与回滚/说明呈现 (8.696375ms)
+✔ 路径匹配：精确文件与目录前缀 (0.990167ms)
+✔ 负测：已入库 / 已暂存任一侧命中即红 (0.213292ms)
+✔ 现场：当前仓库索引里没有任何受保护路径 (73.258292ms)
+✔ 清单自洽：无重复、无绝对路径、事故台账在册且无重复 commit (0.241084ms)
+✔ W5-03 契约 1：写后目标完整合法 JSON，临时文件零残留 (14.23325ms)
+✔ W5-03 契约 2：覆盖写替换损坏旧内容（截断→完整，单次 rename 原子） (9.2155ms)
+✔ W5-03 契约 3：trailingNewline 语义保持 (22.108209ms)
+✔ W5-03 契约 4：pack-registry writeInstalledPacks 走原子写（pid 唯一 tmp，无直写残留面） (10.806292ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T05-29-08-069Z.bak
+[migration] applied 001_w5_a.sql → v1
+✔ W5-05 契约 1：缺中间行补跑（applied={2}、文件 1+2 在 → v1 被补跑） (43.844375ms)
+✔ W5-05 契约 2：已应用文件被改写 → fail（checksum 不符，不继续） (15.978167ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T05-29-08-118Z.bak
+[migration] applied 001_only.sql → v1
+✔ W5-05 契约 3：库版本高于随包文件（降级）→ fail (23.5525ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-18T05-29-08-131Z.bak
+[migration] applied 001_w5_a.sql → v1
+✔ W5-05 契约 4：有 pending 时先落迁移前备份 (18.4015ms)
+✔ W5-05 契约 4b：无 pending 时不产生新备份（幂等 boot 零垃圾） (6.552166ms)
+✔ parses latest-win.yml and selects the x64 exe (2.5325ms)
+✔ check() returns hasUpdate only when feed version is newer (2.994333ms)
+✔ install() opens the verified exe (NSIS wizard; no silent self-replace) (59.044041ms)
+✔ W6-18 download(): HTTP 非 200 → 报错且不留半截文件 (9.808167ms)
+✔ W6-18 download(): size 不符 → 报错且清 .part (8.603958ms)
+✔ W6-18 download(): sha512 不符 → 报错并拒绝安装 (5.081583ms)
+✔ W6-17 check() 不再抹掉已下载状态（downloadedPath 保持） (10.846417ms)
+ℹ tests 339
+ℹ suites 1
+ℹ pass 337
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 8998.9305
+
+> petri-desktop-frontend@0.0.7 test:files
+> node scripts/test-files.mjs src/components/copilot/ChatArtifactCard.auto-trigger.test.tsx src/components/copilot/ChatArtifactCard.generate.test.tsx src/components/copilot/ChatArtifactCard.generated-video.test.tsx src/components/copilot/ChatArtifactCard.lightweight.test.tsx src/components/copilot/ChatArtifactCard.model3d-real.test.tsx src/components/copilot/ChatArtifactCard.test.tsx src/components/copilot/ChatArtifactCard.toolbar.test.tsx src/components/copilot/ChatArtifactCard.ux.test.tsx src/components/copilot/ChatArtifactCard.video.test.tsx src/components/copilot/ChatArtifactGridCard.test.tsx src/components/copilot/SimpleChat/Model3DFallbackDialog.test.tsx src/components/copilot/item83-failure-reason.test.ts src/components/copilot/toolActivity.test.ts src/components/desktop/AppRailContext.item89.integration.test.tsx src/components/desktop/AppRailContext.item89.test.ts src/components/viewers/HtmlViewer.test.tsx src/components/work-surface/GeneratedFilesSurface.item83.integration.test.tsx src/components/work-surface/GeneratedFilesSurface.test.tsx src/components/work-surface/WorkbenchMetricsCard.test.tsx src/components/workspace-panels/AgentRunPanel.flag-off.test.tsx src/components/workspace-panels/VideoResultViewer.test.tsx src/components/workspace-panels/WorkbenchApprovalCard.test.tsx src/lib/conversationSelection.test.ts src/lib/workSurface/generatedArtifactPanel.test.ts src/lib/workSurface/generatedFileSource.test.ts src/lib/workSurface/item83-real-flow.test.tsx src/pages/project-workspace/WorkspaceFilePreview.model3d.test.tsx
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vitest.config.ts:12:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.1 [39m[90m/Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend[39m
+
+ [32m✓[39m src/components/copilot/ChatArtifactCard.toolbar.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+DOMException [AbortError]: The operation was aborted.
+    at Fetch.onAsyncTaskManagerAbort (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:546:23)
+    at Object.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:416:101)
+    at AsyncTaskManager.abortAll (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:292:30)
+    at AsyncTaskManager.destroy (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:64:21)
+    at file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:43:22
+    at new Promise (<anonymous>)
+    at BrowserFrameFactory.destroyFrame (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:30:16)
+    at HTMLIFrameElement.#unloadPage (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:363:33)
+    at HTMLIFrameElement.[disconnectedFromDocument] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:238:25)
+    at HTMLIFrameElement.[connectedToNode] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:804:58)
+DOMException [NetworkError]: Failed to execute "fetch()" on "Window" with URL "http://localhost:3001/api/generated/file/html/page.html": The operation was aborted.
+    at Fetch.onError (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:540:21)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:109:11)
+    at Socket.socketErrorListener (node:_http_client:593:5)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+ [32m✓[39m src/components/copilot/ChatArtifactCard.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 95[2mms[22m[39m
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+ [32m✓[39m src/components/work-surface/GeneratedFilesSurface.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 133[2mms[22m[39m
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+ [32m✓[39m src/components/copilot/ChatArtifactCard.ux.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 124[2mms[22m[39m
+DOMException [AbortError]: The operation was aborted.
+    at Fetch.onAsyncTaskManagerAbort (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:546:23)
+    at Object.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:416:101)
+    at AsyncTaskManager.abortAll (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:292:30)
+    at AsyncTaskManager.destroy (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:64:21)
+    at file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:43:22
+    at new Promise (<anonymous>)
+    at BrowserFrameFactory.destroyFrame (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:30:16)
+    at HTMLIFrameElement.#unloadPage (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:363:33)
+    at HTMLIFrameElement.[disconnectedFromDocument] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:238:25)
+    at HTMLIFrameElement.[connectedToNode] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:804:58)
+DOMException [NetworkError]: Failed to execute "fetch()" on "Window" with URL "http://localhost:3001/api/generated/file/html/page.html": The operation was aborted.
+    at Fetch.onError (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:540:21)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:109:11)
+    at Socket.socketErrorListener (node:_http_client:593:5)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+    at runNextTicks (node:internal/process/task_queues:69:3)
+    at processTimers (node:internal/timers:538:9)
+DOMException [AbortError]: The operation was aborted.
+    at Fetch.onAsyncTaskManagerAbort (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:546:23)
+    at Object.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:416:101)
+    at AsyncTaskManager.abortAll (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:292:30)
+    at AsyncTaskManager.destroy (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:64:21)
+    at file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:43:22
+    at new Promise (<anonymous>)
+    at BrowserFrameFactory.destroyFrame (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:30:16)
+    at HTMLIFrameElement.#unloadPage (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:363:33)
+    at HTMLIFrameElement.[disconnectedFromDocument] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:238:25)
+    at HTMLIFrameElement.[connectedToNode] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:804:58)
+DOMException [NetworkError]: Failed to execute "fetch()" on "Window" with URL "http://localhost:3001/api/generated/file/html/page.html": The operation was aborted.
+    at Fetch.onError (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:540:21)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:109:11)
+    at Socket.socketErrorListener (node:_http_client:593:5)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+DOMException [AbortError]: The operation was aborted.
+    at Fetch.onAsyncTaskManagerAbort (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:546:23)
+    at Object.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:416:101)
+    at AsyncTaskManager.abortAll (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:292:30)
+    at AsyncTaskManager.destroy (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:64:21)
+    at file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:43:22
+    at new Promise (<anonymous>)
+    at BrowserFrameFactory.destroyFrame (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:30:16)
+    at HTMLIFrameElement.#unloadPage (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:363:33)
+    at HTMLIFrameElement.[disconnectedFromDocument] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:238:25)
+    at HTMLIFrameElement.[connectedToNode] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:804:58)
+DOMException [NetworkError]: Failed to execute "fetch()" on "Window" with URL "http://localhost:3001/api/generated/file/html/page.html": The operation was aborted.
+    at Fetch.onError (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:540:21)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:109:11)
+    at Socket.socketErrorListener (node:_http_client:593:5)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+DOMException [AbortError]: The operation was aborted.
+    at Fetch.onAsyncTaskManagerAbort (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:546:23)
+    at Object.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:416:101)
+    at AsyncTaskManager.abortAll (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:292:30)
+    at AsyncTaskManager.destroy (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:64:21)
+    at file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:43:22
+    at new Promise (<anonymous>)
+    at BrowserFrameFactory.destroyFrame (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:30:16)
+    at HTMLIFrameElement.#unloadPage (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:363:33)
+    at HTMLIFrameElement.[disconnectedFromDocument] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:238:25)
+    at HTMLIFrameElement.[connectedToNode] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:804:58)
+DOMException [NetworkError]: Failed to execute "fetch()" on "Window" with URL "http://localhost:3001/api/generated/file/html/page.html": The operation was aborted.
+    at Fetch.onError (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:540:21)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:109:11)
+    at Socket.socketErrorListener (node:_http_client:593:5)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+ [32m✓[39m src/components/copilot/ChatArtifactCard.generate.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 280[2mms[22m[39m
+ [32m✓[39m src/components/copilot/ChatArtifactGridCard.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+ [32m✓[39m src/components/copilot/ChatArtifactCard.lightweight.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 54[2mms[22m[39m
+ [32m✓[39m src/components/copilot/ChatArtifactCard.video.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m src/components/copilot/ChatArtifactCard.auto-trigger.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m src/components/workspace-panels/WorkbenchApprovalCard.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 133[2mms[22m[39m
+ [32m✓[39m src/components/copilot/ChatArtifactCard.model3d-real.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+DOMException [AbortError]: The operation was aborted.
+    at Fetch.onAsyncTaskManagerAbort (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:546:23)
+    at Object.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:416:101)
+    at AsyncTaskManager.abortAll (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:292:30)
+    at AsyncTaskManager.destroy (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:64:21)
+    at file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:43:22
+    at new Promise (<anonymous>)
+    at BrowserFrameFactory.destroyFrame (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:30:16)
+    at HTMLIFrameElement.#unloadPage (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:363:33)
+    at HTMLIFrameElement.[disconnectedFromDocument] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:238:25)
+    at HTMLIFrameElement.[connectedToNode] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:804:58)
+DOMException [NetworkError]: Failed to execute "fetch()" on "Window" with URL "http://localhost:3001/api/workspaces/p_x/file?path=demos%2F3d-demo.html&workspaceRevision=0&theme=light": The operation was aborted.
+    at Fetch.onError (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:540:21)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:109:11)
+    at Socket.socketErrorListener (node:_http_client:593:5)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+ [32m✓[39m src/pages/project-workspace/WorkspaceFilePreview.model3d.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 100[2mms[22m[39m
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+ [32m✓[39m src/components/workspace-panels/VideoResultViewer.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+DOMException [AbortError]: The operation was aborted.
+    at Fetch.onAsyncTaskManagerAbort (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:546:23)
+    at Object.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:416:101)
+    at AsyncTaskManager.abortAll (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:292:30)
+    at AsyncTaskManager.destroy (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:64:21)
+    at file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:43:22
+    at new Promise (<anonymous>)
+    at BrowserFrameFactory.destroyFrame (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:30:16)
+    at HTMLIFrameElement.#unloadPage (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:363:33)
+    at HTMLIFrameElement.[disconnectedFromDocument] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:238:25)
+    at HTMLIFrameElement.[disconnectedFromNode] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:829:58)
+DOMException [AbortError]: The operation was aborted.
+    at Fetch.onAsyncTaskManagerAbort (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:546:23)
+    at Object.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:416:101)
+    at AsyncTaskManager.abortAll (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:292:30)
+    at AsyncTaskManager.destroy (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/async-task-manager/AsyncTaskManager.js:64:21)
+    at file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:43:22
+    at new Promise (<anonymous>)
+    at BrowserFrameFactory.destroyFrame (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/browser/utilities/BrowserFrameFactory.js:30:16)
+    at HTMLIFrameElement.#unloadPage (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:363:33)
+    at HTMLIFrameElement.[disconnectedFromDocument] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/html-iframe-element/HTMLIFrameElement.js:238:25)
+    at HTMLIFrameElement.[disconnectedFromNode] (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/nodes/node/Node.js:829:58)
+DOMException [NetworkError]: Failed to execute "fetch()" on "Window" with URL "http://mock/report.html": The operation was aborted.
+    at Fetch.onError (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:540:21)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:109:11)
+    at _destroy (node:_http_client:993:9)
+    at onSocketNT (node:_http_client:1014:5)
+    at processTicksAndRejections (node:internal/process/task_queues:91:21)
+DOMException [NetworkError]: Failed to execute "fetch()" on "Window" with URL "http://mock/page.html?theme=dark": The operation was aborted.
+    at Fetch.onError (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/frontend/node_modules/happy-dom/lib/fetch/Fetch.js:540:21)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:109:11)
+    at _destroy (node:_http_client:993:9)
+    at onSocketNT (node:_http_client:1014:5)
+    at processTicksAndRejections (node:internal/process/task_queues:91:21)
+ [32m✓[39m src/components/viewers/HtmlViewer.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m src/components/work-surface/WorkbenchMetricsCard.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 33[2mms[22m[39m
+AggregateError: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7) {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED 127.0.0.1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3001
+    },
+    Error: connect ECONNREFUSED ::1:3001
+        at createConnectionError (node:net:1746:14)
+        at afterConnectMultiple (node:net:1776:16) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3001
+    }
+  ]
+}
+ [32m✓[39m src/components/work-surface/GeneratedFilesSurface.item83.integration.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m src/components/copilot/ChatArtifactCard.generated-video.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 90[2mms[22m[39m
+ [32m✓[39m src/components/copilot/toolActivity.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/components/copilot/SimpleChat/Model3DFallbackDialog.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m src/components/desktop/AppRailContext.item89.integration.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m src/lib/workSurface/generatedFileSource.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/components/desktop/AppRailContext.item89.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/components/copilot/item83-failure-reason.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/components/workspace-panels/AgentRunPanel.flag-off.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/lib/workSurface/generatedArtifactPanel.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/lib/conversationSelection.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m src/lib/workSurface/item83-real-flow.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m27 passed[39m[22m[90m (27)[39m
+[2m      Tests [22m [1m[32m100 passed[39m[22m[90m (100)[39m
+[2m   Start at [22m 13:29:11
+[2m   Duration [22m 7.53s[2m (environment 60%, import 25%, transform 11%, tests 4%)[22m
+
+[2mEnvironment [22m [33mhappy-dom was created 27 times[39m[2m · 25.95s total, 60% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
+
+> petri-desktop@0.0.7 docs:check
+> node scripts/docs-governance.mjs --check
+
+[docs:check] PASS (276 registered documents)
+[audit-ledger] 80KB > 50KB 保留阈——npm run audit:compact 幂等自稳（closeout 首步已自动执行）。
+
+> petri-desktop@0.0.7 ui:audit:check
+> node scripts/check-ui-productization-audit.mjs
+
+[ui-audit] 同步检查通过；Git 历史已有 689 个带实现证据的 UI 问题编号
+
+> petri-desktop-frontend@0.0.7 check
+> tsc --noEmit
+

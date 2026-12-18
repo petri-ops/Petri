@@ -36,7 +36,7 @@ test('前端代码面无残留 components/result-studio import 路径', () => {
 test('shared-backend 四区切分：根目录只剩 index.js + package.json + 四区', () => {
   const top = fs.readdirSync(path.join(ROOT, 'host/shared-backend'))
     .filter((n) => !n.startsWith('.'));
-  assert.deepEqual(top.sort(), ['compat', 'core', 'domain', 'governance', 'index.js', 'package.json']);
+  assert.deepEqual(top.sort(), ['CHANGELOG.md', 'compat', 'core', 'domain', 'governance', 'index.js', 'package.json']);
   for (const z of ['core', 'domain', 'compat', 'governance']) {
     assert.ok(exists(`host/shared-backend/${z}`), `${z} 区在场`);
     assert.ok(fs.readdirSync(path.join(ROOT, 'host/shared-backend', z)).length > 0, `${z} 非空`);

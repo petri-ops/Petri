@@ -10,11 +10,29 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 276,
+    "documentCount": 277,
     "lastUpdated": "2026-12-18",
-    "managedMarkdown": 248
+    "managedMarkdown": 249
   },
   "documents": [
+    {
+      "id": "SHARED-BACKEND-EXTRACT-2026-12-18",
+      "path": "docs/shared-backend-extract-plan-2026-12-18.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "shared-backend-extract",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-18",
+      "lastVerifiedAt": "2026-12-18",
+      "tags": [
+        "shared-backend",
+        "extract",
+        "work-package"
+      ],
+      "notes": "抽仓包（先整理再抽仓第二步）：shared-backend 真源迁至独立仓 ../petri-shared-backend@v1.0.0（commit f40391fca），主仓 host/shared-backend 符号链接单源挂载 + pin/gate + extraResources；346 处引用零改动；4 处宿主路径改 PETRI_HOST_ROOT 注入。独立仓 check 绿（129 模块/8 软链/4 tests）、pin gate PASS、test:changed 339/339、closeout PASS；零新依赖/未发布/无远端。证据 acceptance/shared-backend-extract-2026-12-18/。G0 永久 maintained · G1 进行中（六序按令推进）。"
+    },
     {
       "id": "RESULT-CORE-ORGANIZE-2026-12-18",
       "path": "docs/result-core-organize-plan-2026-12-18.md",

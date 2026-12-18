@@ -1,0 +1,30 @@
+
+> check
+> npm run verify:versions && npm run gate:source-integrity && npm run test
+
+
+> verify:versions
+> node scripts/gates/verify-versions.mjs
+
+[verify-versions] PASS（petri-shared-backend@1.0.0；local-only/private）
+
+> gate:source-integrity
+> node scripts/gates/source-integrity.mjs
+
+[source-integrity] PASS（129 模块加载 OK · 8 跨仓软链可达 · barrel 2 导出 · freeze 22631d268808…）
+
+> test
+> node --test 'test/**/*.test.mjs'
+
+✔ 四区目录在场且非空 (1.100459ms)
+✔ 跨仓软链全部可达 (0.268375ms)
+✔ barrel 导出面冻结为 configure + initSharedBackend (4.9985ms)
+✔ 全部 JS 模块加载零断链 (73.983667ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 184.93925

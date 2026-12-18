@@ -9860,7 +9860,8 @@
         "frontend/src/App.tsx",
         "frontend/src/components/copilot/copilotMarkdown.tsx",
         "frontend/src/lib/chat-file-references.ts",
-        "test/copilot-ui-pin-gate.test.mjs"
+        "test/copilot-ui-pin-gate.test.mjs",
+        "scripts/shared-backend-pin-gate.mjs"
       ],
       "tests": [
         "test/pack-kit-pin-gate.test.mjs",
@@ -10038,6 +10039,22 @@
         "host/shared-backend/compat/**",
         "host/shared-backend/governance/**",
         "host/server/packs/result/**"
+      ],
+      "tests": [
+        "test/result-core-organize.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
+      "id": "shared-backend-repo",
+      "note": "PETRI-SHARED-BACKEND-EXTRACT-2026-12-18：shared-backend 抽仓（主仓符号链接 + pin/gate + extraResources 指向新仓）。",
+      "patterns": [
+        "petri-shared-backend.pin.json",
+        "test/result-core-organize.test.mjs",
+        "electron-builder.yml",
+        "package.json"
       ],
       "tests": [
         "test/result-core-organize.test.mjs"

@@ -14,7 +14,7 @@
     "postinstall": "node scripts/install-core-deps.mjs",
     "dev": "node scripts/dev-electron.js",
     "dev:electron": "electron . --dev",
-    "prebuild": "node --check src/main.js && node --check src/preload.js && node --check src/plugin-manager.js && node --check host/server/plugin-loader.js && node scripts/generate-preload.mjs --check && node scripts/kernel-repo-pin-gate.mjs && node scripts/runtime-kit-pin-gate.mjs && node scripts/pack-kit-pin-gate.mjs && node scripts/shell-kit-pin-gate.mjs && node scripts/skill-kit-pin-gate.mjs && node scripts/copilot-ui-pin-gate.mjs",
+    "prebuild": "node --check src/main.js && node --check src/preload.js && node --check src/plugin-manager.js && node --check host/server/plugin-loader.js && node scripts/generate-preload.mjs --check && node scripts/kernel-repo-pin-gate.mjs && node scripts/runtime-kit-pin-gate.mjs && node scripts/pack-kit-pin-gate.mjs && node scripts/shell-kit-pin-gate.mjs && node scripts/skill-kit-pin-gate.mjs && node scripts/copilot-ui-pin-gate.mjs && node scripts/shared-backend-pin-gate.mjs",
     "test": "node scripts/test-affected.mjs --run",
     "test:changed": "node scripts/test-affected.mjs --run",
     "test:changed:list": "node scripts/test-affected.mjs --json",
@@ -57,7 +57,7 @@
     "gate:arch-cycles": "node scripts/arch-cycles-gate.mjs --check",
     "gate:css-modules": "node scripts/css-modules-ratchet.mjs --check",
     "gate:tracked-consistency": "node scripts/gate-tracked-consistency.mjs",
-    "closeout": "node .agents/skills/petri-dev-infra/scripts/closeout-gates.mjs --gate gate:lock-integrity --gate gate:user-assets --gate gate:version-parity --gate gate:kernel-boundaries --gate gate:kernel-repo --gate gate:runtime-kit --gate gate:pack-kit --gate gate:shell-kit --gate gate:skill-kit --gate gate:copilot-ui --gate gate:silent-catch --gate gate:desktop-bridge --gate gate:checkjs --gate gate:console --gate gate:arch-bridge --gate gate:helpers-placement --gate gate:code-size --gate gate:arch-cycles --gate gate:css-modules --gate gate:tracked-consistency --gate quality:secret --gate quality:arch --gate quality:frontend-deps --gate quality:ts-syntax --gate quality:lint --gate quality:lint:ledger --gate quality:types --gate quality:knip:check --gate gate:post-h9-contracts --gate gate:asset-weight --report skills:check --report next:prompt:report --report quality:perf --report quality:ear --report quality:surface --report deps:outdated --report assets:report",
+    "closeout": "node .agents/skills/petri-dev-infra/scripts/closeout-gates.mjs --gate gate:lock-integrity --gate gate:user-assets --gate gate:version-parity --gate gate:kernel-boundaries --gate gate:kernel-repo --gate gate:runtime-kit --gate gate:pack-kit --gate gate:shell-kit --gate gate:skill-kit --gate gate:copilot-ui --gate gate:shared-backend --gate gate:silent-catch --gate gate:desktop-bridge --gate gate:checkjs --gate gate:console --gate gate:arch-bridge --gate gate:helpers-placement --gate gate:code-size --gate gate:arch-cycles --gate gate:css-modules --gate gate:tracked-consistency --gate quality:secret --gate quality:arch --gate quality:frontend-deps --gate quality:ts-syntax --gate quality:lint --gate quality:lint:ledger --gate quality:types --gate quality:knip:check --gate gate:post-h9-contracts --gate gate:asset-weight --report skills:check --report next:prompt:report --report quality:perf --report quality:ear --report quality:surface --report deps:outdated --report assets:report",
     "closeout:full": "npm run closeout -- --force-full",
     "verify": "node .agents/skills/petri-dev-infra/dev-verify/run.cjs",
     "verify:clean": "node scripts/verify-clean.mjs",
@@ -111,7 +111,8 @@
     "task:status": "node .agents/skills/petri-dev-infra/scripts/dev-task-runner.cjs status",
     "generate:preload": "node scripts/generate-preload.mjs",
     "gate:skill-kit": "node scripts/skill-kit-pin-gate.mjs",
-    "gate:copilot-ui": "node scripts/copilot-ui-pin-gate.mjs"
+    "gate:copilot-ui": "node scripts/copilot-ui-pin-gate.mjs",
+    "gate:shared-backend": "node scripts/shared-backend-pin-gate.mjs"
   },
   "dependencies": {
     "@fugood/whisper.node": "1.0.13",

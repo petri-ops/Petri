@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "kind": "petri-shared-backend-repo-pin",
+  "repo": "../petri-shared-backend",
+  "commit": "f40391fca568a8a625f0a446cbb0928f629773e1",
+  "tag": "v1.0.0",
+  "sourceRoot": "host/shared-backend",
+  "sourceFreezeSha256": "22631d26880801995101d2a525ad481c9bfeead031a00d5a87a04d836c28e324",
+  "tags": [
+    "v1.0.0",
+    "petri-shared-backend@1.0.0"
+  ]
+}

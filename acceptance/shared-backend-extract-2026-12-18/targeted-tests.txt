@@ -1,0 +1,26 @@
+✔ pack-kit-repo.pin.json 与 host/packages/pack-sdk 包级符号链接一致 (2.14525ms)
+✔ gate:pack-kit 脚本通过 (139.393541ms)
+✔ Petri 侧 shim 加载 kit 模块（零副本），kernelVersion 注入 Petri 根版本 (11.092625ms)
+✔ pack-registry adapter：PETRI_PACK_DIRS 发现面留在宿主 adapter (9.7905ms)
+✔ 前端目录：artifact-core 在场，result-studio 旧目录已退场 (1.543125ms)
+✔ 前端代码面无残留 components/result-studio import 路径 (462.075833ms)
+✔ shared-backend 四区切分：根目录只剩 index.js + package.json + 四区 (1.181125ms)
+✔ barrel 导出面冻结：仅 configure + initSharedBackend (4.95425ms)
+✔ result-studio-* 模块已去 -studio 后缀并入 domain/result-* (35.009208ms)
+✔ 两个零引用死文件已删除 (0.125125ms)
+✔ pack 与工具分类：packs/result 在场，result-studio 旧名退场 (0.604ms)
+✔ skill-kit-repo.pin.json 与 host/packages/skill-sdk 包级符号链接一致 (2.809708ms)
+✔ gate:skill-kit 脚本通过 (140.587167ms)
+✔ Petri 侧 adapter 为薄壳（零实现副本），宿主注入面由 skill-kit-config 集中提供 (2.295916ms)
+✔ 宿主注入生效：内置技能发现 / PETRI_USER_DATA_DIR 口径 / 偏好落点与形状表单源 (22.618875ms)
+✔ W8-09 barrel 仍导出 configure（消费者的唯一用途） (7.596833ms)
+✔ W8-09 agentWorkflow 由 configure 内部直引消费（A-003 注入不得删） (0.948083ms)
+✔ W8-09 导出面冻结（收敛后）：2 导出 configure + initSharedBackend (0.811917ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 623.428625
