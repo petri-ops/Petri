@@ -1,0 +1,13 @@
+# S-04 checkJs 扩面探针（2026-12-20 00:13）
+## 1. 校验模式：新增 7 个根模块后覆盖面扩大，旧基线立即判红
+[checkjs-ratchet] FAIL：checkJs 错误 131 → 1663（新增 1532）
+exit=1
+## 2. 无留因上调被拒
+[checkjs-ratchet] --write 拒绝上调：131 → 1663（新增模块入册须 --write --expand "<留因>"）
+exit=1
+## 3. 带留因扩面（既有 2 模块闭包在新口径下 99→92 未涨 → 放行入册）
+[checkjs-ratchet] 基线已写入（total=1663，305 文件；扩面入册 7 模块）
+exit=0
+## 4. 写入后校验
+[checkjs-ratchet] PASS（1663/1663 存量错误，只减不增）
+exit=0

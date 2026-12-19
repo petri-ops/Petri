@@ -137,3 +137,41 @@ test('S-02 closeout 门与 CI 差集：缺席 CI 的门必须在白名单内并�
   const ghost = Object.keys(CI_GATE_ALLOWLIST).filter((g) => !gates.includes(g));
   assert.deepEqual(ghost, [], `白名单引用了不存在的门：${ghost.join(', ')}`);
 });
+
+// ---------------------------------------------------------------------------
+// S-04 checkJs 扩面：计数口径（本仓文件）+ 扩面留因通道 + 高变更率模块入册
+// ---------------------------------------------------------------------------
+const { collectErrors: collectCheckJsErrors, decideWrite: decideCheckJsWrite } = await import(
+  pathToFileURL(path.join(ROOT, 'scripts/checkjs-ratchet.mjs')).href
+);
+
+test('S-04 checkJs 棘轮：计数只含本仓文件（collectErrors）', () => {
+  const out = [
+    'server/db.js(10,5): error TS2345: x',
+    'host/packages/kernel/loop/loop-contract.js(1,1): error TS7006: y',
+    'server/db.js(20,9): error TS2322: z',
+    'not an error line',
+  ].join('\n');
+  assert.deepEqual(collectCheckJsErrors(out), { total: 2, files: { 'server/db.js': 2 } });
+});
+
+test('S-04 checkJs 棘轮：上调须「新增模块 + 留因 + 既有模块闭包未涨」（decideWrite）', () => {
+  const baseline = { total: 92, targets: ['a.js'] };
+  const current = { total: 300, files: {} };
+  assert.equal(decideCheckJsWrite({ baseline, current, previousTargetsCurrent: current, targets: ['a.js', 'b.js'], reason: '' }).ok, false, '无留因拒绝上调');
+  assert.equal(decideCheckJsWrite({ baseline, current, previousTargetsCurrent: current, targets: ['a.js'], reason: '扩面' }).ok, false, '无新增模块拒绝上调');
+  assert.equal(decideCheckJsWrite({ baseline, current, previousTargetsCurrent: { total: 95 }, targets: ['a.js', 'b.js'], reason: '扩面' }).ok, false, '既有模块闭包上涨不豁免');
+  assert.deepEqual(decideCheckJsWrite({ baseline, current, previousTargetsCurrent: { total: 92 }, targets: ['a.js', 'b.js'], reason: '扩面' }), { ok: true, added: ['b.js'] });
+  assert.deepEqual(decideCheckJsWrite({ baseline, current: { total: 10 }, previousTargetsCurrent: { total: 10 }, targets: ['a.js'], reason: '' }), { ok: true, added: [] }, '下调恒可');
+});
+
+test('S-04 checkJs 扩面：高变更率模块入册，基线按文件留痕且合计一致', () => {
+  const b = JSON.parse(read('test/checkjs-baseline.json'));
+  for (const t of ['server/mcp/registry.js', 'server/agent-runner.js', 'server/loop-orchestrator.js', 'server/db/connection.js']) {
+    assert.ok(b.targets.includes(t), `checkJs 棘轮 TARGETS 须含 ${t}`);
+  }
+  assert.equal(Object.values(b.files).reduce((a, n) => a + n, 0), b.total, '按文件读数合计须等于 total');
+  assert.ok(Array.isArray(b.expansions) && b.expansions.some((e) => e.added.includes('server/agent-runner.js') && e.reason), '扩面须留因');
+  const res = runNode(['scripts/checkjs-ratchet.mjs']);
+  assert.equal(res.status, 0, `${res.stdout}\n${res.stderr}`);
+});
