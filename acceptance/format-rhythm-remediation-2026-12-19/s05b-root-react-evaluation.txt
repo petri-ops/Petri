@@ -1,0 +1,19 @@
+# S-05b root React 依赖评估（结论：保留——非冗余）（2026-12-20 00:29）
+评估依据：npm explain react / react-dom / @types/react —— 仅 root 项目自身引用，无其他依赖方；仓内 frontend/ 与 host/ 之外零 React 引用。
+lockfile diff：纯删除 89 行（@types/prop-types、@types/react、@types/react-dom、csstype、loose-envify、react、react-dom、scheduler 8 个包退出 root 树）。
+
+quality:lint             exit=0 2s | ✖ 1861 problems (0 errors, 1861 warnings)
+quality:lint:ledger      exit=0 1s | [lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+quality:types            exit=2 10s | host/packages/copilot-ui/src/copilotMarkdown.tsx(851,32): error TS7006: Parameter 'j' implicitly has an 'any' 
+quality:knip:check       exit=0 4s | [knip-ratchet] PASS（保留面 247 键冻结，无新增）
+gate:lock-integrity      exit=0 0s |   [report] env-paths: 3.0.0 / 2.2.1
+gate:dep-parity          exit=0 0s | [dependency-parity] PASS — 三树齐，5 个同名依赖零漂移（dependencies / devDependencies 同名才比）
+quality:frontend-deps    exit=0 0s | [quality:frontend-deps] PASS frontend/node_modules 存在且含 typescript
+frontend check           exit=2 9s | ../host/packages/copilot-ui/src/copilotMarkdown.tsx(851,32): error TS7006: Parameter 'j' implicitly has an 'an
+
+== 结论 ==
+评估假设（root 的 react / react-dom / @types/react / @types/react 无人使用）被证伪：移除后 quality:types 与 frontend check 即红——
+host/packages/copilot-ui/src/copilotMarkdown.tsx(851,32): error TS7006（Parameter j implicitly has an any type）。
+原因：frontend 程序经符号链接把 petri-copilot-ui 源码一并编译，其 React 类型解析回退到 Petri root 的 @types/react。
+处置：已原路恢复（package.json / package-lock.json 回到 HEAD，npm install 还原 8 个包，quality:types 复绿）。
+遗留候选（不在本包范围，host/packages 与独立仓零触碰）：petri-copilot-ui 仓自带 React 类型依赖，消除对 Petri root 的跨仓隐性类型依赖。
