@@ -17,3 +17,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-19T14:11:45.662Z -->
 最后更新：2026-12-19（✅ **CROSS-LAYER-STABILITY-2026-12-19 S-09 收口（启动时 plugin load failed 修复 · 当前状态）**：用户发令「记 S-09 并开始」→ `src/plugin/paths.js` `resolveProjectRoot()` 不再返回 `host`，改返回仓根（dev `path.resolve(__dirname,'..','..')` / packaged `process.resourcesPath`，与 `core-utils.js` `_PROJECT_ROOT` 同语义）；4 处下游 `path.join(PROJECT_ROOT,'server',…)`（plugin-manager/installed/uninstall 的 plugin-loader.js + paths.js 的 server/config）恢复解析，`[desktop] plugin load failed: Cannot find module host/server/plugin-loader.js` 消除；HK-01 `test/cross-layer-stability-2026-12-19.test.mjs` 9/9（红→绿）+ 定向门 + closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`；动态包 status 仍 planned（S-02~S-08 待裁决）。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-19T14:45:28.109Z -->
+最后更新：2026-12-19（✅ **CROSS-LAYER-STABILITY-2026-12-19 S-02 收口（shell-kit 边界复核 · 当前状态）**：用户发令「可以的 直接搞完 S02-08」→ S-02 评估结论：`../petri-shell-kit` **维持独立仓**（不并入 `src/`；Electron 域单消费者；回并=重开 7 仓结构+失 `gate:kit-boundary`/`gate:shell-kit` 守护）；**冻结新增**（包集合 2 包 0.1.0、exports 显式，仅缺陷/安全修复，新增须 owner 裁决）；架构总览 §7 增维护边界段；HK-01 `test/cross-layer-stability-2026-12-19.test.mjs` 10/10（红→绿）+ 定向门 + closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`；动态包 status 仍 planned（S-03~S-08 进行中）。G0 永久 maintained · G1 进行中（六序按令推进）。）

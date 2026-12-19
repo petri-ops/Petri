@@ -209,7 +209,7 @@ flowchart TB
 
 - 阶段常态：G0 永久 maintained；`qualificationEligible:false` 是 G0 常态；历史版本标签不是 GA；`Result Studio` 已退役（产物回 core 原生 viewer）；不把 G1+ 事项写成待办/阻塞。
 - 独立仓为同级本地 checkout 依赖：CI/镜像需 provision；Windows 符号链接需 `core.symlinks true`。
-- 既有红如实登记、不代修：报告级 `quality:perf` / `quality:ear`；台账 `in_progress` UI 项以 `docs/ui-productization-audit.md` 现读为准，观感不代签。
+- 既有红清零（KNOWN-RED-CLEANUP-2026-12-19）：`quality:perf`（coreSha 重锚 `73efa42a445ece55`，跨主机 skipped-not-judged 退出 0）/ `quality:ear`（manifest builder 重锚 884/2013=43.9%，K-26 保持）/ `test/host-sdk-h5.test.mjs` / `test/upg-p0-05-product-convergence.test.mjs` stale 归位 / knip 保留面 247；台账 `in_progress` UI 项以 `docs/ui-productization-audit.md` 现读为准，观感不代签。
 - 兼容层旧 shim 按 `docs/shim-retirement-ledger.md` 复核，不擅删在用兼容层；新代码直连 `packages/` / `libs/`。
 - `server/ARCHITECTURE.md` 仍含 shared-backend 时代描述（最后更新 2026-09-03），服务层事实以本文为准；其校准另案。
 

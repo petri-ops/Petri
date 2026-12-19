@@ -137,7 +137,7 @@ test('H5 Petri 纯宿主：旧 client shim 退役，kernel-protocol 适配仅使
   assert.equal(fs.existsSync(path.join(ROOT, 'server/kernel-protocol/client.js')), false, '旧 client.js shim 必须已删除');
   const files = fs.readdirSync(path.join(ROOT, 'server/kernel-protocol')).filter((name) => name.endsWith('.js')).sort();
   assert.deepEqual(files, ['approval.js', 'config.js', 'host-policy.js', 'host-tools-exec.js', 'host-tools.js', 'service.js']);
-  const allowedHostRequire = /^\.\.\/\.\.\/packages\/host-(?:protocol|tools|policy|runtime|run-state|sdk)\/index\.js$/;
+  const allowedHostRequire = /^\.\.\/\.\.\/host\/packages\/host-(?:protocol|tools|policy|runtime|run-state|sdk)\/index\.js$/;
   for (const file of files) {
     const source = read(`server/kernel-protocol/${file}`);
     assert.equal(source.includes('packages/host-') && source.includes('/lib/'), false, `${file} 不得依赖 host 包内部 lib`);
@@ -148,14 +148,14 @@ test('H5 Petri 纯宿主：旧 client shim 退役，kernel-protocol 适配仅使
     assert.equal(/require\(\s*['"]\.\/client['"]\s*\)/.test(source), false, `${file} 不得引用已退役 client shim`);
   }
   const serviceSource = read('server/kernel-protocol/service.js');
-  assert.ok(serviceSource.includes("require('../../packages/host-protocol/index.js')"));
+  assert.ok(serviceSource.includes("require('../../host/packages/host-protocol/index.js')"));
   assert.ok(serviceSource.includes('createHostProtocolClient'));
   assert.ok(serviceSource.includes('runTaskStream'));
   const ledger = read('docs/shim-retirement-ledger.md');
   assert.ok(ledger.includes('已退役（H5 删除）'));
   assert.ok(ledger.includes('HOST-SDK-H5 Petri 纯净版迁移'));
-  assert.ok(read('server/kernel-protocol/host-policy.js').includes("require('../../packages/host-policy/index.js')"));
-  assert.ok(read('server/kernel-protocol/host-tools.js').includes("require('../../packages/host-tools/index.js')"));
+  assert.ok(read('server/kernel-protocol/host-policy.js').includes("require('../../host/packages/host-policy/index.js')"));
+  assert.ok(read('server/kernel-protocol/host-tools.js').includes("require('../../host/packages/host-tools/index.js')"));
 });
 
 test('H5 Petri 纯宿主真实 loopback smoke：service 经 @petri/host-protocol 公共入口跑通 describe/capabilities/stream/tool', { timeout: 60000 }, async () => {

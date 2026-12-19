@@ -6,7 +6,7 @@
     "memoryGB": 32,
     "node": "v24.20.0"
   },
-  "coreSha": "e403de4fd0e1fd1b",
+  "coreSha": "73efa42a445ece55",
   "scenarios": {
     "packaged_start": {
       "metric": "打包态 app 启动（CDP 页面就绪 + 自 spawn 后端 health）",
@@ -74,5 +74,5 @@
     "evidence": "acceptance/post-s7-2026-11-10/h10/cold-start-x5.json",
     "note": "真冷启动五段腿（stageCoverage 口径）独立于本门四场景；本门不冒充冷启动读数"
   },
-  "coreShaNote": "BLOCK-439 端到端核对：evals-harness.mjs 凭据隔离改造（热路径清单）后重打内容指纹；阈值 493ms / 容差 30/60/25% / 场景与中位数全部零改动"
+  "coreShaNote": "BLOCK-439 端到端核对：evals-harness.mjs 凭据隔离改造（热路径清单）后重打内容指纹；阈值 493ms / 容差 30/60/25% / 场景与中位数全部零改动；KNOWN-RED-CLEANUP-2026-12-19 重锚：SERVER-PROMOTE（server 提升，热路径 6 文件 require/相对路径重算）+ S-07 server/routes/files.js 收编后重打内容指纹 73efa42a445ece55；阈值/容差/场景/中位数零改动；win32 采集机真重测未执行（当前跨主机按 skipped-not-judged，需真重测时在 win32-x64 跑 block350-perf-collect.mjs）"
 }

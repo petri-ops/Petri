@@ -63,13 +63,33 @@ test('UI 台账处置：22 条挂账逐条落地（verified 9 / superseded 3 / d
     const statuses = [...h.matchAll(/\b(verified|in_progress|cancelled|superseded)\b/g)].map((m) => m[1]);
     assert.equal(statuses.at(-1), 'superseded', `${item.id} 段首末状态应为 superseded`);
   }
+  // 2026-12-17 三个实机补证批（RULING-ABC-DECISION / UI-OBSERVATION-BATCH / UI-699-761-DATA-STATE-BACKLOG）
+  // 把 deferred 10 项逐一翻 verified（历史 disposition 不改写）；仅当段首末状态=verified 且台账有
+  // 「翻 verified」记录 + 对应实机证据在盘时放行，保持零代签（KNOWN-RED-CLEANUP-2026-12-19）。
+  const laterVerifiedEvidence = {
+    'UI-697': 'acceptance/ruling-abc-decision-2026-12-17',
+    'UI-699': 'acceptance/ui-699-761-data-state-backlog-2026-12-17/ui-699-conv-long-list.webp',
+    'UI-726': 'acceptance/ruling-abc-decision-2026-12-17',
+    'UI-734': 'acceptance/ruling-abc-decision-2026-12-17',
+    'UI-738': 'acceptance/ui-observation-batch-2026-12-17',
+    'UI-740': 'acceptance/ruling-abc-decision-2026-12-17',
+    'UI-741': 'acceptance/ruling-abc-decision-2026-12-17',
+    'UI-742': 'acceptance/ruling-abc-decision-2026-12-17',
+    'UI-746': 'acceptance/ruling-abc-decision-2026-12-17',
+    'UI-747': 'acceptance/ui-observation-batch-2026-12-17',
+  };
   for (const item of disp.deferred) {
     const h = headingOf(item.id);
     assert.ok(h, `${item.id} heading missing`);
-    assert.match(h, /in_progress/, `${item.id} 明确 deferred 但台账任务状态被改写：${h.slice(0, 120)}`);
+    const statuses = [...h.matchAll(/\b(verified|in_progress|cancelled|superseded)\b/g)].map((m) => m[1]);
+    const evidence = laterVerifiedEvidence[item.id];
+    const laterVerified = statuses.at(-1) === 'verified' && Boolean(evidence) && exists(evidence) && /翻 verified/.test(h);
+    if (!laterVerified) {
+      assert.match(h, /in_progress/, `${item.id} 明确 deferred 但台账任务状态被改写：${h.slice(0, 120)}`);
+    }
     assert.ok(item.reason && item.reason.length > 4, `${item.id} deferred 需写明原因`);
   }
-  // 零代签：deferred 项不得出现 verified 末状态；verified 项必须有证据字段
+  // 零代签：deferred 项不得无证据翻 verified（仅登记过的后续实机补证可翻）；verified 项必须有证据字段
   for (const item of disp.verified) {
     assert.ok(item.criteria?.length, `${item.id} 缺逐条判据`);
     assert.ok(item.evidence, `${item.id} 缺证据指针`);

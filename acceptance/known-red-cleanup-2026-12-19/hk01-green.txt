@@ -1,0 +1,13 @@
+✔ KR-01 stale 测试归位：host-sdk-h5（server 提升后路径）与 upg-p0-05（UI-699 后续翻 verified） (727.446167ms)
+✔ KR-02 knip 保留面下调至真相（249→247，无待下调条目） (4072.146041ms)
+✔ KR-03 quality:perf：热路径指纹重锚到当前源码（阈值/场景/中位数不动） (110.089833ms)
+✔ KR-04 quality:ear：manifest builder 重锚 + EAR ≥40%（K-26 口径保持） (2689.671583ms)
+✔ KR-05 台账回写 + 证据落盘 (2.550166ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7722.768625

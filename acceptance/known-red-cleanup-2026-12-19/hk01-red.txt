@@ -1,0 +1,173 @@
+✖ KR-01 stale 测试归位：host-sdk-h5（server 提升后路径）与 upg-p0-05（UI-699 后续翻 verified） (473.942125ms)
+✖ KR-02 knip 保留面下调至真相（249→247，无待下调条目） (0.7535ms)
+✖ KR-03 quality:perf：热路径指纹重锚到当前源码（阈值/场景/中位数不动） (3.264209ms)
+✖ KR-04 quality:ear：manifest builder 重锚 + EAR ≥40%（K-26 口径保持） (1849.235083ms)
+✖ KR-05 台账回写 + 证据落盘 (0.42375ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2451.053
+
+✖ failing tests:
+
+test at test/known-red-cleanup-2026-12-19.test.mjs:25:1
+✖ KR-01 stale 测试归位：host-sdk-h5（server 提升后路径）与 upg-p0-05（UI-699 后续翻 verified） (473.942125ms)
+  AssertionError [ERR_ASSERTION]: ✔ H5 API 1.0 冻结：5+1 包版本/CHANGELOG/兼容矩阵/冻结记录与 protocol v1 schema 锁定 (6.244542ms)
+  ✖ H5 Petri 纯宿主：旧 client shim 退役，kernel-protocol 适配仅使用 host 公共入口/自有同步持久化 (1.784375ms)
+  ✔ H5 Petri 纯宿主真实 loopback smoke：service 经 @petri/host-protocol 公共入口跑通 describe/capabilities/stream/tool (216.774667ms)
+  ✔ H5 skills 归属盘点与过期文档清理：三分类标注 + 7 project skills + 技能文档状态 (6.644042ms)
+  ℹ tests 4
+  ℹ suites 0
+  ℹ pass 3
+  ℹ fail 1
+  ℹ cancelled 0
+  ℹ skipped 0
+  ℹ todo 0
+  ℹ duration_ms 369.349875
+  
+  ✖ failing tests:
+  
+  test at test/host-sdk-h5.test.mjs:136:1
+  ✖ H5 Petri 纯宿主：旧 client shim 退役，kernel-protocol 适配仅使用 host 公共入口/自有同步持久化 (1.784375ms)
+    AssertionError [ERR_ASSERTION]: host-policy.js host 包 require 必须是公共 index.js
+    
+    true !== false
+    
+        at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/host-sdk-h5.test.mjs:144:12)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1306:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+        at Test.postRun (node:internal/test_runner/test:1447:19)
+        at Test.run (node:internal/test_runner/test:1372:12)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: true,
+      expected: false,
+      operator: 'strictEqual',
+      diff: 'simple'
+    }
+  
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/known-red-cleanup-2026-12-19.test.mjs:27:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/known-red-cleanup-2026-12-19.test.mjs:36:1
+✖ KR-02 knip 保留面下调至真相（249→247，无待下调条目） (0.7535ms)
+  AssertionError [ERR_ASSERTION]: resolveCoreRoot 已清理并移出基线
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/known-red-cleanup-2026-12-19.test.mjs:38:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/known-red-cleanup-2026-12-19.test.mjs:46:1
+✖ KR-03 quality:perf：热路径指纹重锚到当前源码（阈值/场景/中位数不动） (3.264209ms)
+  AssertionError [ERR_ASSERTION]: 基线 coreSha = 当前热路径源码组合 sha
+  + actual - expected
+  
+  + 'e403de4fd0e1fd1b'
+  - '73efa42a445ece55'
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/known-red-cleanup-2026-12-19.test.mjs:49:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'e403de4fd0e1fd1b',
+    expected: '73efa42a445ece55',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/known-red-cleanup-2026-12-19.test.mjs:55:1
+✖ KR-04 quality:ear：manifest builder 重锚 + EAR ≥40%（K-26 口径保持） (1849.235083ms)
+  AssertionError [ERR_ASSERTION]: [block351] EAR = 637/2008 = 31.7%（阈值 40%）
+  [quality:ear] EAR 现在=31.7%（分子 637 / 分母 2008）/ manifest 记录=43.7% → FAIL
+  
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/baseline-20260920/audit-frontend.json
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/baseline-20260920/audit-root.json
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/baseline-20260920/jscpd-console.txt
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/baseline-20260920/jscpd/jscpd-report.json
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/baseline-20260920/knip-stderr.txt
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/baseline-20260920/knip.json
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/baseline-20260920/secret-scan.txt
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/baseline-20260925/audit-frontend.json
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/baseline-20260925/audit-root.json
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/baseline-20260925/jscpd-console.txt
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/baseline-20260925/jscpd/jscpd-report.json
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/baseline-20260925/knip-stderr.txt
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/baseline-20260925/knip.json
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/baseline-20260925/secret-scan.txt
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/p0-baseline/SUMMARY.md
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/p0-baseline/audit-frontend.json
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/p0-baseline/audit-root.json
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/p0-baseline/jscpd-console.txt
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/p0-baseline/jscpd/jscpd-report.json
+  [quality:ear] ✖ entry 漂移（不再是 assetized）：acceptance/block-105/p0-baseline/knip-stderr.txt
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/known-red-cleanup-2026-12-19.test.mjs:61:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/known-red-cleanup-2026-12-19.test.mjs:67:1
+✖ KR-05 台账回写 + 证据落盘 (0.42375ms)
+  Error: ENOENT: no such file or directory, open '/Users/zhangdiandian/Documents/1.WorkDir/Petri/docs/known-red-cleanup-plan-2026-12-19.md'
+      at Object.readFileSync (node:fs:441:20)
+      at /Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:49
+      at callWithoutOpenInstrumentation (/Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:602:16)
+      at Object.wrappedReadFileSync [as readFileSync] (/Applications/CodeBuddy CN.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/node-brokered-fs-shim.cjs:645:12)
+      at read (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/known-red-cleanup-2026-12-19.test.mjs:19:26)
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/known-red-cleanup-2026-12-19.test.mjs:68:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/Users/zhangdiandian/Documents/1.WorkDir/Petri/docs/known-red-cleanup-plan-2026-12-19.md'
+  }

@@ -1,0 +1,41 @@
+KNOWN-RED-CLEANUP-2026-12-19 — reanchor notes
+================================================
+
+[perf]
+  baseline host         = win32-x64 / 28 cpus / node v24.20.0 (collection host retained)
+  old coreSha           = e403de4fd0e1fd1b
+  new coreSha           = 73efa42a445ece55  (= computeHotPathSha(ROOT) verified on darwin-arm64)
+  cause                 = SERVER-PROMOTE path uplift (hot-path 6 files require/relative paths recomputed)
+                          + S-07 server/routes/files.js consolidation; no algo/dependency change
+  changes               = coreSha re-anchored + coreShaNote appended; thresholds/tolerances/scenarios/medians untouched
+  local gate            = node scripts/block350-perf-gate.mjs -> exit 0 (cross-host skipped-not-judged; sha not drifted)
+  caveat                = true win32-x64 re-measure not executed here (run block350-perf-collect.mjs on win32-x64 when available)
+
+[ear]
+  old manifest          = 1456 entries / 3334 files / 43.7% (frozenAt 2026-12-07); 651 entries assertedBy deleted test/block351-assetization.test.mjs,
+                          371 entries referenced files removed by cleanup commit 1143e794c
+  live before fix       = 635 / 2008 = 31.6% (below 40% threshold)
+  tracked acceptance    = 2008 + 5 new evidence files (this dir) = 2013 (>= frozen floor 2013; no denominator shrink game)
+  assetization restore  = test/acceptance-assetization-restore-2026-12-19.test.mjs:
+                          acceptance/next-05-3d-process (109)
+                          acceptance/ui-design-assessment-2026-11-11 (52)
+                          acceptance/w11 (45)
+                          = 206 files with integrity assertions (non-empty / JSON parse / JSONL lines / WebP magic / min counts)
+  rebuilt manifest      = node scripts/block351-build-manifest.mjs -> 884 / 2013 = 43.9% (machine-generated, not hand-edited)
+  snapshot              = node scripts/block351-ear.mjs -> acceptance/block-351/ear-snapshot.json (earPct 43.9, assetized 884, total 2013)
+  gate                  = node scripts/block351-ear.mjs --gate -> PASS (EAR now 43.9% / manifest 43.9%)
+  K-26 invariant        = denominator 2013 >= 2013, assetized 884 >= 871, frozenRatio 43.9 in [40,45]; post-h9-k5-perf-evidence.test.mjs 22/22
+
+[know-gate]
+  knip baseline         = 249 -> 247 keys via node scripts/knip-ratchet.mjs --update (removed resolveCoreRoot export + deleted shim file key)
+  stale tests           = test/host-sdk-h5.test.mjs (../../host/packages path) ; test/upg-p0-05-product-convergence.test.mjs (deferred 10 later verified 2026-12-17, evidence checked)
+
+[s10 packaged legacy artifact]
+  selection             = test/knip-baseline.json change pulls petri-redundancy-cleanup tests incl agent-kernel-sdk-s10
+  stale local app       = dist/mac-arm64/Petri.app (built 2026-12-17 pre-SERVER-PROMOTE; has Resources/host/server, lacks Resources/server/server.js)
+  rebuild attempt       = env -u ELECTRON_RUN_AS_NODE CSC_IDENTITY_AUTO_DISCOVERY=false npm run build:mac-arm64
+                          -> vite build ok, electron-builder failed: "Client network socket disconnected before secure TLS connection was established" (external network)
+  disposition           = moved stale app to dist/mac-arm64/Petri.app.pre-server-promote.bak (reversible; dist gitignored)
+                          S10 existence-gated test now skips (same as fresh checkout/CI; skipped=1; not claimed as packaged PASS)
+  follow-up             = run npm run build:mac-arm64 when network available to restore real packaged S10 leg
+
