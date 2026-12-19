@@ -10167,6 +10167,18 @@
         "test/cross-layer-stability-2026-12-19.test.mjs"
       ],
       "classifiesScripts": true
+    },
+    {
+      "id": "ts-lint-debt-pin-2026-12-19",
+      "note": "TS-LINT-DEBT 版本钉定（owner 裁决「钉」）：typescript-eslint ^8.70.0 → 8.75.0（package.json + package-lock.json root 同步；证据 acceptance/ts-lint-debt-2026-12-19/）。",
+      "patterns": [
+        "acceptance/ts-lint-debt-2026-12-19/**",
+        "package.json",
+        "package-lock.json"
+      ],
+      "tests": [
+        "test/test-affected.test.mjs"
+      ]
     }
   ]
 }
