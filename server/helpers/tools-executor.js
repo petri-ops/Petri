@@ -13,7 +13,7 @@ module.exports = createToolsExecutorModule({
   publishJobTerminalState: require('./observability/job-events').publishJobTerminalState,
   ...require('./observability/job-live-log'),
   captureStagedInputSnapshots: require('./artifact-truth').captureStagedInputSnapshots,
-  resolveProjectRunLayout: require('../../libs/libcore/project-run-layout').resolveProjectRunLayout,
+  resolveProjectRunLayout: require('../domain/project-run-layout').resolveProjectRunLayout,
   resolveRLibsForPlugin: require('../domain/r-libs-resolver').resolveRLibsForPlugin,
   scriptExtensionFor: require('../domain/script-host-languages').scriptExtensionFor,
   ensureBundlesForPlugin: require('../domain/capability-bundles').ensureBundlesForPlugin,

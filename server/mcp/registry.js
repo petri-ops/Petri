@@ -25,7 +25,7 @@ require('../helpers/artifact-truth');
 require('../agent-tools/agent-tool-policy');
 require('../packs/result/result-archive');
 const { createExecutionContext } = require('../domain/execution-context');
-const { resolveProjectRunLayout } = require('../../libs/libcore/project-run-layout');
+const { resolveProjectRunLayout } = require('../domain/project-run-layout');
 require('../domain/execution-provenance');
 require('../domain/artifact-manifest');
 const { validateToolArgs, McpValidationError } = require('./_validate-tool-args');
@@ -67,7 +67,7 @@ try {
 
 // 注册 R/Python 执行器（plugin-manager 同款，主进程子进程都要自己 init）
 try {
-  require(path.join(LIBS_ROOT, 'libcore/init')).initSharedBackend();
+  require(path.join(R_SERVER, 'boot', 'init-shared-backend')).initSharedBackend();
 } catch (e) {
   noteRegistryIssue('initSharedBackend（R/Python 执行器未注册）', e);
 }

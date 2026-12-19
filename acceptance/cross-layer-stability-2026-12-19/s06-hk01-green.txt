@@ -1,0 +1,25 @@
+✔ 壳层 src/ 对 kernel 包 0 引用 (35.59075ms)
+✔ diagnostic-redaction 直引 @petri/std/redaction（dev + packaged） (1.882208ms)
+✔ mcp-server 错误日志走壳层本地 logger（不引 kernel-adapters） (0.291958ms)
+✔ runtime-hotswap-wiring 协议摘要取自 runtime-kit layout.protocolFile (1.072916ms)
+✔ 六件套回写 + 证据落盘 (4.273ms)
+✔ S-09 plugin 路径：dev PROJECT_ROOT = 仓根，server 装配文件可解析 (89.070833ms)
+✔ S-09 plugin 路径：packaged PROJECT_ROOT = process.resourcesPath（无 host 后缀） (83.552209ms)
+✔ S-09 plugin 路径：plugin-manager 顶层 require 不再断链（MODULE_NOT_FOUND 消除） (114.501666ms)
+✔ S-09 台账回写 + 证据落盘 (0.568458ms)
+✔ S-02 shell-kit 边界：维持独立 + 冻结新增落档（2 包 0.1.0） (1.80775ms)
+✔ S-05 frontend 无环（@/ 别名解析 + Tarjan SCC） (186.592417ms)
+✔ S-05 pages/project-workspace 不再被当公共 barrel (88.620041ms)
+✔ S-05 台账回写 + 证据落盘 (0.376375ms)
+✔ S-04 架构门禁：cruise 覆盖 server、R3/R4 指向 server、@/ 可解析（0 违规 0 环） (3150.071875ms)
+✔ S-04 台账回写 + 证据落盘 (0.55725ms)
+✔ S-06 libs 纯共享层：零 server 反向依赖（方向门禁） (6.65625ms)
+✔ S-06 台账回写 + 证据落盘 (0.280375ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3904.925958

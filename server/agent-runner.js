@@ -76,11 +76,11 @@ const { aiTaskConcurrencyRelease } = require('./helpers/runtime');
 // Loop orchestrator (pure state machine)
 const { runLoop } = require('./loop-orchestrator');
 
-// A-003: inject projectHarnessWorkflowJob into shared-backend
-// This breaks the shared-backend → petri-server reverse require chain.
+// S-06（2026-12-19）：projectHarnessWorkflowJob 注入改由 server 直调 agent-workflow
+// （libs 纯共享层不再反向 require server/domain/agent-workflow）。
 const harnessWorkflowState = require('./helpers/harness-workflow-state');
-const sharedBackend = require('../libs/libcore');
-sharedBackend.configure({ projectHarnessWorkflowJob: harnessWorkflowState.projectHarnessWorkflowJob });
+const agentWorkflow = require('./domain/agent-workflow');
+agentWorkflow.configure({ projectHarnessWorkflowJob: harnessWorkflowState.projectHarnessWorkflowJob });
 
 // Conversation adapter (message/conversation helpers)
 const {

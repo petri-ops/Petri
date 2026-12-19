@@ -1,6 +1,6 @@
 # 跨层耦合稳定性优化（动态包）— CROSS-LAYER-STABILITY-2026-12-19
 
-> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01、S-09 已收口**（S-01「可以的 开整吧」；S-09「记 S-09 并开始」）；用户「可以的 直接搞完 S02-08」→ S-02、S-04、S-05 已收口（S-03、S-06、S-07、S-08 进行中）。
+> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01、S-09 已收口**（S-01「可以的 开整吧」；S-09「记 S-09 并开始」）；用户「可以的 直接搞完 S02-08」→ S-02、S-04、S-05、S-06 已收口（S-03、S-07、S-08 进行中）。
 
 - **工作包**：`CROSS-LAYER-STABILITY-2026-12-19`（planned · 动态包 · 跨层相互影响的稳定性问题）
 - **用户发令**：2026-12-19「行后面我是要逐步的解决这些相互影响的稳定性问题，所以你可以先立一个动态包，这个包就是在通过聊天的过程加入优化建议，但是在我不确定开始的情况下 不要动手修复，立包就可以了」
@@ -26,7 +26,7 @@
 | S-03 | 2026-12-19 | 「七仓 19 包真实消费矩阵」固化为机械核对（文档或测试），防止后续再凭印象误判（如 kernel → 壳层） | 2026-12-19 结构梳理 | 待裁决（未开工） |
 | S-04 | 2026-12-19 | 架构门禁修复：`CRUISE_TARGETS` 加 `server`；R3/R4 `^host`→`^server`；depcruise 配 tsconfig paths 解 `@/`（1341 未解析）；修正口径试跑 0 违规 0 环 | 模块边界审计 §3-A | 已收口（2026-12-19，见 §6） |
 | S-05 | 2026-12-19 | frontend `@/` 3 个环 + `pages/project-workspace` 公共 barrel 归位（21 文件 import pages，18 css-only） | 模块边界审计 §3-B | 已收口（2026-12-19，见 §6） |
-| S-06 | 2026-12-19 | `libs → server` 5 条反向依赖收编（`libcore/init.js` 归 server、`agent-workflow`/`g0-baseline` 反向 require 处理）+ 方向门禁 | 模块边界审计 §3-C | 待裁决（未开工） |
+| S-06 | 2026-12-19 | `libs → server` 5 条反向依赖收编（`libcore/init.js` 归 server、`agent-workflow`/`g0-baseline` 反向 require 处理）+ 方向门禁 | 模块边界审计 §3-C | 已收口（2026-12-19，见 §6） |
 | S-07 | 2026-12-19 | server 子域双向边收编（helpers↔routes、packs↔routes、packs↔mcp 等）+ 死代码 `branch-context`/断链 shim `owned-backend-supervisor` 清理 + `port-guard` 引 electron-backend 1 处 | 模块边界审计 §3-D | 待裁决（未开工） |
 | S-08 | 2026-12-19 | 7 独立仓隔离门禁 `gate:repo-isolation`（零跨仓依赖）+ host-sdk vendored kernel 快照（115 文件）裁决与同步规则（原则：同层平级、互不依赖影响） | 模块边界审计 §4 | 待裁决（未开工） |
 | S-09 | 2026-12-19 | 启动时 plugin load failed：`src/plugin/paths.js` `resolveProjectRoot()` 仍返回 `host`（SERVER-PROMOTE 遗留），4 处下游 `path.join(PROJECT_ROOT,'server',…)` 指向不存在的 `host/server/*`；改为返回仓根（dev）/`process.resourcesPath`（packaged）恢复插件加载 | 2026-12-19 会话核实 | 已收口（2026-12-19，见 §6） |
@@ -105,3 +105,15 @@
 - **契约测试**：`test/cross-layer-stability-2026-12-19.test.mjs` 追加 2 断言（配置断言 + `runSharedCruise()` 实测 R1-R6 0 违规 / 0 环 / totalCruised≥2000；台账+证据）。
 - **验证**：HK-01 15/15（红→绿）；定向门 + closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`（S04-REPORT.md + s04-*.txt）。
 - **影响面**：仅门禁配置/脚本 + 测试 + 文档/证据；零产品代码；零新依赖；未动 server / 独立仓 / pin。
+
+### S-06 libs→server 5 条反向依赖收编 + 方向门禁（已收口 · 2026-12-19）
+
+- **用户发令**：2026-12-19「可以的 直接搞完 S02-08」。
+- **收编（3 文件 5 条反向 require → 0）**：
+  - `libs/libcore/init.js` → `server/boot/init-shared-backend.js`（注册 R/Python 执行器 + 本地存储；require 改 `../compat/executors` + `../../libs/libcore/storage`）；调用方同步：`server/server-main.js`（`./boot/init-shared-backend`）、`server/mcp/registry.js`（`R_SERVER/boot/init-shared-backend`）、`src/plugin/paths.js`（`SERVER_DIR/boot/init-shared-backend`）。
+  - `libs/libcore/index.js`：删 `projectHarnessWorkflowJob` 分支（lazy require `server/domain/agent-workflow`）与 `initSharedBackend` 导出 → barrel 只导出 `configure`；注入改由 `server/agent-runner.js` 直调 `require('./domain/agent-workflow').configure({ projectHarnessWorkflowJob })`。
+  - `libs/libcore/project-run-layout.js` → `server/domain/project-run-layout.js`（内部 require 改 `../governance/g0-baseline`）；15 个 server 文件 + `test/project-sandbox-artifacts.test.mjs` + `scripts/g0-rs-p6-product-acceptance.mjs` 路径同步。
+- **方向门禁**：`test/libs-shared-layer.test.mjs` 增「libs 纯共享层方向门禁：零 server 反向依赖」（扫 `libs/**/*.js` 禁 `require(...server/...)` / `path.join(..., 'server', ...)`）；HK-01 同断言。
+- **契约测试同步**：`test/libs-shared-layer.test.mjs`（barrel `['configure']`；libcore JS ≥21）、`test/result-core-organize.test.mjs`（barrel）、`test/w8-09-barrel-surface.test.mjs`（barrel 不 require server；agent-runner 直调 agent-workflow）。
+- **验证**：HK-01 17/17（红→绿）；相关契约 22/22；`test:changed` 全绿（顺带清理昨日残留 `os.tmpdir()/petri-verify-clean-HUm25x` 临时 checkout——非本包代码问题）；closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`（S06-REPORT.md + s06-*.txt）。
+- **影响面**：libs 2 文件（删 1 移 1）+ server 20 文件（1 新 + 1 移 + 路径/注入）+ 壳层 1 行 + 测试/脚本/文档；行为不变（init 幂等语义/注入同函数）；零新依赖；未动独立仓/pin。

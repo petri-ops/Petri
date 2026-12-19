@@ -1,18 +1,18 @@
 /**
- * server/libcore/index.js — barrel 导出 + 注入口（SHARED-BACKEND-REMOVE 后）
+ * libs/libcore/index.js — barrel 导出 + 注入口（SHARED-BACKEND-REMOVE 后）
  *
- * 导出面收敛为宿主唯一消费面：`configure`（注入 getConfig/aiUsage/projectHarnessWorkflowJob）
- * + `initSharedBackend`（R/Python 执行器 + 本地存储注册）。其余模块一律按 zone 路径直引：
- *   libcore/ · domain/ · compat/ · governance/
+ * 导出面：`configure`（注入 getConfig / aiUsage）。
  *
- * 历史：原 barrel 39 导出中 37 个外部零消费（W8-09 实测），收敛后仅保留真实消费面。
+ * S-06（2026-12-19）：libs 收敛为纯共享层（不得 require server/）——
+ *   - `initSharedBackend` 迁 server/boot/init-shared-backend.js（libs 不再 require server/compat/executors）；
+ *   - `projectHarnessWorkflowJob` 注入改由 server/agent-runner.js 直调 server/domain/agent-workflow。
+ * 方向门禁：test/libs-shared-layer.test.mjs + test/cross-layer-stability-2026-12-19.test.mjs。
  */
 
 const configHelper = require('./config-helper');
 const aiUsageHelper = require('../../host/packages/kernel-adapters/lib/ai-usage-helper.js');
-const init = require('./init');
 
-// configure 聚合：转发给 config-helper + ai-usage-helper + agent-workflow
+// configure 聚合：转发给 config-helper + ai-usage-helper
 function configure(provider) {
   if (!provider) return;
   if (provider.getConfig) configHelper.configure({ getConfig: provider.getConfig });
@@ -22,16 +22,8 @@ function configure(provider) {
       ...(provider.estimateCostCNY ? { estimateCostCNY: provider.estimateCostCNY } : {}),
     });
   }
-  // A-003: inject projectHarnessWorkflowJob into agent-workflow (breaks libcore → petri-server reverse require)
-  if (provider.projectHarnessWorkflowJob) {
-    const agentWorkflow = require('../../server/domain/agent-workflow');
-    if (agentWorkflow && typeof agentWorkflow.configure === 'function') {
-      agentWorkflow.configure({ projectHarnessWorkflowJob: provider.projectHarnessWorkflowJob });
-    }
-  }
 }
 
 module.exports = {
   configure,
-  initSharedBackend: init.initSharedBackend,
 };

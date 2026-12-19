@@ -38,9 +38,10 @@ test('libs/ 只含 Petri 自有共享库：libcore + shared-pack-assets + shared
   }
 });
 
-test('libcore 22 JS + barrel 在 libs/libcore；server 只留 domain/governance/compat 后端子域', () => {
+test('libcore 21 JS + barrel 在 libs/libcore；server 只留 domain/governance/compat 后端子域', () => {
   const libcore = path.join(LIBS, 'libcore');
-  assert.ok(countJs('libs/libcore') >= 22, `libcore JS ${countJs('libs/libcore')} >= 22`);
+  // S-06（2026-12-19）：init.js 迁 server/boot、project-run-layout.js 迁 server/domain（libs 纯共享层）→ 23-2=21 JS
+  assert.ok(countJs('libs/libcore') >= 21, `libcore JS ${countJs('libs/libcore')} >= 21`);
   assert.ok(fs.existsSync(path.join(libcore, 'index.js')), 'barrel index.js 在场');
   for (const z of ['domain', 'governance', 'compat']) {
     const p = path.join(SRV, z);
@@ -99,7 +100,24 @@ test('src/host 无 shared-backend 旧 require 残留，libs/packages 依赖已�
   assert.deepEqual(hits, [], `旧依赖残留：${hits.join(', ')}`);
 });
 
-test('barrel 导出面冻结为 configure + initSharedBackend', () => {
+test('barrel 导出面冻结为 configure（S-06 后 initSharedBackend 迁 server/boot）', () => {
   const keys = Object.keys(require(path.join(LIBS, 'libcore/index.js'))).sort();
-  assert.deepEqual(keys, ['configure', 'initSharedBackend']);
+  assert.deepEqual(keys, ['configure']);
+});
+
+test('libs 纯共享层方向门禁：零 server 反向依赖', () => {
+  const offenders = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { walk(p); continue; }
+      if (!e.name.endsWith('.js')) continue;
+      const text = fs.readFileSync(p, 'utf8');
+      if (/require\(\s*['"][^'"]*server\//.test(text) || /require\(\s*path\.join\([^)]*['"]server['"]/.test(text)) {
+        offenders.push(path.relative(ROOT, p).split(path.sep).join('/'));
+      }
+    }
+  };
+  walk(LIBS);
+  assert.deepEqual(offenders, [], `libs 不得 require server/：${offenders.join(', ')}`);
 });

@@ -3,7 +3,7 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { isPathContained } = require('../../libs/libcore/project-run-layout');
+const { isPathContained } = require('./project-run-layout');
 const { isSafeRelativePath } = require('./result-contracts');
 require('../../host/packages/kernel/lib/canonical-json.js');
 const { resolveExecutionInputPath } = require('./execution-provenance');

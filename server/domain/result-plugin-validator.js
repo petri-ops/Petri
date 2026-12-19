@@ -9,7 +9,7 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { isPathContained } = require('../../libs/libcore/project-run-layout');
+const { isPathContained } = require('./project-run-layout');
 const { resolveExecutionInputPath } = require('./execution-provenance');
 
 const RESULT_PLUGIN_VALIDATOR_VERSION = 1;

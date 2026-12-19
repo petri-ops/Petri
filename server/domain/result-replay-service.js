@@ -18,7 +18,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 require('../../host/packages/kernel/lib/canonical-json.js');
-require('../../libs/libcore/project-run-layout');
+require('./project-run-layout');
 require('./execution-provenance');
 require('./result-workflow-graph');
 const { createResultChangeSet, sha256 } = require('./result-changeset-service');

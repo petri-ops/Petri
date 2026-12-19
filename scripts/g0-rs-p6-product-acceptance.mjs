@@ -150,7 +150,7 @@ const EXTRA_SOURCE_FILES = Object.freeze([
   'server/helpers/verified-file-snapshot.js',
   'server/routes/tools-platform.js',
   'server/domain/artifact-interaction.js',
-  'libs/libcore/project-run-layout.js',
+  'server/domain/project-run-layout.js',
   'server/domain/git-adapter.js',
   'server/domain/result-edit-controls.js',
   'server/domain/result-ref-transaction-schema.js',

@@ -3,7 +3,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const { isPathContained } = require('../../libs/libcore/project-run-layout');
+const { isPathContained } = require('./project-run-layout');
 const { stableStringify } = require('../../host/packages/kernel/lib/canonical-json.js');
 const { buildResultEditCheckpoint } = require('./result-changeset-service');
 const { compareScientificTables } = require('./result-scientific-compare');

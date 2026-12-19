@@ -320,3 +320,37 @@ test('S-04 台账回写 + 证据落盘', () => {
     assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
   }
 });
+
+// ── S-06 libs→server 5 条反向依赖收编 + 方向门禁 ──
+
+test('S-06 libs 纯共享层：零 server 反向依赖（方向门禁）', () => {
+  const libsRoot = path.join(ROOT, 'libs');
+  const offenders = [];
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(full); continue; }
+      if (!e.name.endsWith('.js')) continue;
+      const text = fs.readFileSync(full, 'utf8');
+      const rel = path.relative(ROOT, full).split(path.sep).join('/');
+      if (/require\(\s*['"][^'"]*server\//.test(text) || /require\(\s*path\.join\([^)]*['"]server['"]/.test(text)) offenders.push(rel);
+    }
+  };
+  walk(libsRoot);
+  assert.deepEqual(offenders, [], `libs 仍反向依赖 server：${offenders.join(', ')}`);
+  assert.ok(fs.existsSync(path.join(ROOT, 'server/boot/init-shared-backend.js')), 'init 迁入 server/boot');
+  assert.ok(fs.existsSync(path.join(ROOT, 'server/domain/project-run-layout.js')), 'project-run-layout 迁入 server/domain');
+  assert.ok(!fs.existsSync(path.join(ROOT, 'libs/libcore/init.js')), 'libs/libcore/init.js 已移除');
+  assert.ok(!fs.existsSync(path.join(ROOT, 'libs/libcore/project-run-layout.js')), 'libs/libcore/project-run-layout.js 已移除');
+  const barrel = require(path.join(ROOT, 'libs/libcore/index.js'));
+  assert.deepEqual(Object.keys(barrel).sort(), ['configure'], 'barrel 仅导出 configure');
+  assert.match(read('server/agent-runner.js'), /require\('\.\/domain\/agent-workflow'\)/, 'agent-workflow 注入改由 server 直调');
+});
+
+test('S-06 台账回写 + 证据落盘', () => {
+  const plan = read('docs/cross-layer-stability-plan-2026-12-19.md');
+  assert.match(plan, /S-06[^\n]*已收口/, 'plan 台账 S-06 已收口');
+  for (const f of ['S06-REPORT.md', 's06-hk01-red.txt', 's06-hk01-green.txt', 's06-closeout.txt']) {
+    assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
+  }
+});

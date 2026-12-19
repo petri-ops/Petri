@@ -133,7 +133,7 @@ function runRetentionSweep({ db, warn = console.warn, jobsDir: jobsDirParam } = 
     const fsMod = require('node:fs');
     const pathMod = require('node:path');
     const osMod = require('node:os');
-    const { resolveProjectRunLayout } = require('../../libs/libcore/project-run-layout');
+    const { resolveProjectRunLayout } = require('../domain/project-run-layout');
     // config-helper 导出 Proxy（字段访问直通 getConfig()，无 {config} 具名导出）
     const config = require('../../libs/libcore/config-helper');
     const { PUBLIC_DEMO_JOB_IDS } = require('../helpers/tools-assets');

@@ -22,11 +22,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const require = createRequire(import.meta.url);
 
-const LIBS_ROOT = path.join(__dirname, '..', 'libs');
 const R_HELPERS = path.join(__dirname, '..', 'server', 'helpers');
 
 const { resolveProjectRunLayout, isPathContained, safeJoinUnder } = require(
-  path.join(LIBS_ROOT, 'libcore/project-run-layout.js')
+  path.join(__dirname, '..', 'server', 'domain', 'project-run-layout.js')
 );
 const { materializeFinalReport } = require(path.join(R_HELPERS, 'artifact', 'final-report.js'));
 

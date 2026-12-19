@@ -46,9 +46,9 @@ test('Petri 自有共享库归位 libs/：libcore + shared-pack-assets + shared-
   }
 });
 
-test('barrel 导出面冻结：仅 configure + initSharedBackend', () => {
+test('barrel 导出面冻结：仅 configure（S-06 后 initSharedBackend 迁 server/boot）', () => {
   const mod = require(path.join(ROOT, 'libs/libcore/index.js'));
-  assert.deepEqual(Object.keys(mod).sort(), ['configure', 'initSharedBackend']);
+  assert.deepEqual(Object.keys(mod).sort(), ['configure']);
 });
 
 test('result-studio-* 模块已去 -studio 后缀并入 domain/result-*', () => {

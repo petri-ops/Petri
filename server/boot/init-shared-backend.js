@@ -1,19 +1,21 @@
 /**
- * shared-backend/init.js — 桌面版启动时注册所有执行器和存储适配器
+ * server/boot/init-shared-backend.js — 桌面版启动时注册所有执行器和存储适配器
  *
- * petri-server 启动时 require 本模块，自动注册：
- *   - R 执行器（RExecutor）
- *   - Python 执行器（PyExecutor）
- *   - 本地存储适配器（LocalFileStorage）
+ * S-06（2026-12-19）：由 libs/libcore/init.js 迁入 server/boot——libs 为纯共享层，
+ * 不得反向依赖 server/；本模块注册 server/compat/executors 的 R/Python 执行器 +
+ * libs/libcore/storage 的本地存储适配器。
  *
- * 桌面版只用本地文件存储。
+ * 调用方（幂等）：
+ *   - server/server-main.js（后端进程启动）
+ *   - server/mcp/registry.js（MCP stdio 子进程）
+ *   - src/plugin/paths.js（Electron 主进程装包/校验运行时）
  */
 
 // 执行器注册表
-const { registerExecutor } = require('../../server/compat/executors');
+const { registerExecutor } = require('../compat/executors');
 
-// 存储注册表
-const { registerStorage, setActiveStorage, declareStorageCapabilities } = require('./storage');
+// 存储注册表（libs 共享层）
+const { registerStorage, setActiveStorage, declareStorageCapabilities } = require('../../libs/libcore/storage');
 
 let _initialized = false;
 
@@ -23,14 +25,14 @@ function initSharedBackend() {
 
   // ── 注册执行器 ──────────────────────────────────────────────
   try {
-    const { RExecutor } = require('../../server/compat/executors/r-executor');
+    const { RExecutor } = require('../compat/executors/r-executor');
     registerExecutor(new RExecutor());
   } catch (e) {
     console.warn('[init] R executor registration failed:', e.message);
   }
 
   try {
-    const { PythonExecutor } = require('../../server/compat/executors/py-executor');
+    const { PythonExecutor } = require('../compat/executors/py-executor');
     registerExecutor(new PythonExecutor());
   } catch (e) {
     console.warn('[init] Python executor registration failed:', e.message);
@@ -38,7 +40,7 @@ function initSharedBackend() {
 
   // ── 注册并激活本地存储适配器 ────────────────────────────────
   try {
-    const { LocalFileStorage, LocalFileStorageCapabilities } = require('./storage/local-storage');
+    const { LocalFileStorage, LocalFileStorageCapabilities } = require('../../libs/libcore/storage/local-storage');
     registerStorage('local', new LocalFileStorage());
     declareStorageCapabilities('local', LocalFileStorageCapabilities);
     setActiveStorage('local');

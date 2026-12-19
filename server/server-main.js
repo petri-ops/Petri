@@ -69,7 +69,7 @@ const { getBackendPort } = require('../src/main/env-coordinator');
 
 // 桌面版：注册执行器 + 存储适配器（必须在路由之前）
 try {
-  require('../libs/libcore/init').initSharedBackend();
+  require('./boot/init-shared-backend').initSharedBackend();
 } catch (e) {
   logger.error('[server] libcore init FAILED — storage/executor adapters unavailable (BLOCK-102 P1):', e.message);
 }
