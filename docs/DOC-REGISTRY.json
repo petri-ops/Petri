@@ -6207,7 +6207,7 @@
         "work-package"
       ],
       "registeredAt": "2026-12-19",
-      "notes": "跨层耦合稳定性优化（动态包 · planned · 逐条发令）：用户 2026-12-19「先立一个动态包，通过聊天过程加入优化建议，不确定开始的情况下不要动手修复」。§2 建议台账只增（S-01~S-09）；S-01 已收口（用户「可以的 开整吧」）：壳层对 kernel 包 0 引用——diagnostic-redaction 直引 @petri/std/redaction；mcp-server 本地 logError；runtime-hotswap-wiring computeProtocolDigest 走 runtime-kit layout.protocolFile；S-09 已收口（用户「记 S-09 并开始」）：启动时 plugin load failed 修复——src/plugin/paths.js resolveProjectRoot() 返回仓根（dev 仓根 / packaged process.resourcesPath），4 处 PROJECT_ROOT/server/* 断链恢复；HK-01 test/cross-layer-stability-2026-12-19.test.mjs 9/9（红→绿）；证据 acceptance/cross-layer-stability-2026-12-19/。S-02~S-08 待裁决未开工；不占串行槽位。G0 永久 maintained · G1 进行中（六序按令推进）。",
+      "notes": "跨层耦合稳定性优化（动态包 · planned · 逐条发令）：用户 2026-12-19「先立一个动态包，通过聊天过程加入优化建议，不确定开始的情况下不要动手修复」。§2 建议台账只增（S-01~S-09）；S-01 已收口（壳层对 kernel 包 0 引用）；S-09 已收口（启动时 plugin load failed 修复：src/plugin/paths.js resolveProjectRoot 返回仓根）；S-02 已收口（shell-kit 边界复核：维持独立 + 冻结新增 2 包 0.1.0）；HK-01 test/cross-layer-stability-2026-12-19.test.mjs 10/10（红→绿）；证据 acceptance/cross-layer-stability-2026-12-19/。S-03~S-08 进行中；不占串行槽位。G0 永久 maintained · G1 进行中（六序按令推进）。",
       "lastVerifiedAt": "2026-12-19"
     },
     {

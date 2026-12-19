@@ -179,6 +179,7 @@ flowchart TB
 | `../petri-copilot-ui` | 1 | `host/packages/copilot-ui` | `copilot-ui-repo.pin.json` @ `8184f446`（v0.1.0）+ `gate:copilot-ui` |
 
 **统一流程**：独立仓改 → `npm run check` 绿 → 本地 commit + tag → 更新 Petri pin（commit + 冻结面 sha）→ 跑对应 pin gate；全部并入 `prebuild` 与 `closeout`。`host/packages` 为 19 个包级符号链接目录；CI/镜像按 kernel 先例用 `.provisioned-from-mirror.json` 供给。
+**维护边界（2026-12-19，S-02 复核）**：`../petri-shell-kit` 维持独立仓（Electron 域、单消费者——仅壳层 `src/` 消费；不并入 `src/`）；**冻结新增**——包集合固定 2 包（`@petri/electron-backend` / `@petri/electron-security` @ 0.1.0）、exports 显式无通配，仅接受缺陷修复与安全修复；任何新增包 / 新增 exports 入口 / 新增能力须 owner 显式裁决，并走「独立仓改 → check → commit/tag → 更新 pin → pin gate」流程。机械守护：`gate:kit-boundary` + `gate:shell-kit` + HK-01 冻结包集断言（`test/cross-layer-stability-2026-12-19.test.mjs`）。
 **运行时宿主契约（ADR）**：`storeRoot` · `layout` · `runner` · `verification` · `hooks`；留宿主：wiring、IPC 注册、窗口/菜单/业务、preload `backendConfig`、loader。第二宿主样例 `examples/minimal-host` 证明可脱离 Petri 业务运行。
 
 ## 8. 数据视图

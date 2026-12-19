@@ -1,6 +1,6 @@
 # 跨层耦合稳定性优化（动态包）— CROSS-LAYER-STABILITY-2026-12-19
 
-> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01、S-09 已收口**（S-01「可以的 开整吧」；S-09「记 S-09 并开始」），S-02~S-08 仍待裁决（未开工）。
+> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01、S-09 已收口**（S-01「可以的 开整吧」；S-09「记 S-09 并开始」）；用户「可以的 直接搞完 S02-08」→ S-02 已收口（S-03~S-08 进行中）。
 
 - **工作包**：`CROSS-LAYER-STABILITY-2026-12-19`（planned · 动态包 · 跨层相互影响的稳定性问题）
 - **用户发令**：2026-12-19「行后面我是要逐步的解决这些相互影响的稳定性问题，所以你可以先立一个动态包，这个包就是在通过聊天的过程加入优化建议，但是在我不确定开始的情况下 不要动手修复，立包就可以了」
@@ -22,7 +22,7 @@
 | 编号 | 日期 | 建议 | 来源 | 状态 |
 | --- | --- | --- | --- | --- |
 | S-01 | 2026-12-19 | 壳层对 kernel 的 3 处边角引用收口：`diagnostic-redaction` 直引 `@petri/std/redaction`；`logger` 与 protocol 摘要评估改引 `@petri/std` 或就近壳层工具；目标壳层对 kernel 包 0 引用 | 2026-12-19 结构梳理 | 已收口（2026-12-19，见 §6） |
-| S-02 | 2026-12-19 | `petri-shell-kit` 独立仓边界复核：Electron 域、单消费者（壳层 10 文件 + server 1 处 port-guard）；评估维持独立 / 回并 `src/`，以及是否停止新增 | 2026-12-19 结构梳理 | 待裁决（未开工） |
+| S-02 | 2026-12-19 | `petri-shell-kit` 独立仓边界复核：Electron 域、单消费者（壳层 10 文件 + server 1 处 port-guard）；评估维持独立 / 回并 `src/`，以及是否停止新增 | 2026-12-19 结构梳理 | 已收口（2026-12-19，见 §6） |
 | S-03 | 2026-12-19 | 「七仓 19 包真实消费矩阵」固化为机械核对（文档或测试），防止后续再凭印象误判（如 kernel → 壳层） | 2026-12-19 结构梳理 | 待裁决（未开工） |
 | S-04 | 2026-12-19 | 架构门禁修复：`CRUISE_TARGETS` 加 `server`；R3/R4 `^host`→`^server`；depcruise 配 tsconfig paths 解 `@/`（1341 未解析）；修正口径试跑 0 违规 0 环 | 模块边界审计 §3-A | 待裁决（未开工） |
 | S-05 | 2026-12-19 | frontend `@/` 3 个环 + `pages/project-workspace` 公共 barrel 归位（21 文件 import pages，18 css-only） | 模块边界审计 §3-B | 待裁决（未开工） |
@@ -71,3 +71,13 @@
 - **契约测试**：`test/cross-layer-stability-2026-12-19.test.mjs` 追加 4 断言（dev PROJECT_ROOT=仓根且 `server/plugin-loader.js`/`server/config.js` 可解析；packaged PROJECT_ROOT=`resourcesPath` 无 host 后缀；`plugin-manager` 顶层 require 不再 `MODULE_NOT_FOUND`；台账回写+证据落盘）。
 - **验证**：HK-01 红→绿（S-01 5 断言 + S-09 4 断言）；定向测试 + `docs:check` / `docs:reconcile` / `ui:audit:check` / `hygiene:check` / closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`（S09-REPORT.md + s09-*.txt）。
 - **影响面**：仅 `src/plugin/paths.js` 1 函数 + 契约测试 + 映射/文档/证据；插件加载恢复（行为修复）；零新依赖；未动 server / 独立仓 / pin。
+
+### S-02 shell-kit 独立仓边界复核（已收口 · 2026-12-19）
+
+- **用户发令**：2026-12-19「可以的 直接搞完 S02-08」（逐条预授权）。
+- **评估对象**：`../petri-shell-kit`——2 包（`@petri/electron-backend` / `@petri/electron-security` @ 0.1.0，`localOnly`）；`gate:kit-boundary`（宿主无关：零 electron/express/DB/`PETRI_` 字面量、require 仅 node 内建或相对路径、exports 显式无通配）+ `npm run check` + `gate:shell-kit`（pin @ `fbfd9797` / 冻结面 sha / 链接）+ CI provision。
+- **消费面（现读）**：壳层 `src/` 10 文件（8 main + 2 ipc + 断链 shim `owned-backend-supervisor`，S-07 清理后 9）+ `server/port-guard.js` 1 处（S-07 收编后 0）；实现 0 electron require（adapter 注入）。
+- **维持独立 vs 回并 `src/`**：**维持独立仓**。理由：① 本动态包 §4 非范围明示「不重开 7 仓 19 包结构；不新增/删除独立仓」；② 2026-12-19 owner 裁决「7 独立仓同层平级、互不依赖」——回并等于重开 MAIN-REPO-EXTRACT E2；③ 独立仓已有 `gate:kit-boundary`（宿主无关）+ `gate:shell-kit`（pin/冻结面/链接）+ 独立 `npm run check` + CI provision，回并会失去这些边界守护；④ 回并仅省一个仓，收益不足以抵消上述代价。
+- **是否停止新增**：**冻结新增**（维护边界）——包集合冻结 2 包、版本 0.1.0、exports 显式（`verify:versions` 拒通配）；仅接受缺陷修复与安全修复；任何新增包 / 新增 exports 入口 / 新增能力须 owner 显式裁决并走「独立仓改 → check → commit/tag → 更新 pin → pin gate」流程。
+- **机械守护**：HK-01 断言 pin 包集合冻结（2 包 0.1.0）+ 决策落档（架构总览 §7 维护边界段 + 本台账）；`gate:kit-boundary` / `gate:shell-kit` 继续在 closeout/prebuild 守护。
+- **改动**：零产品代码；`docs/architecture/petri-architecture-overview-2026-12-17.md` §7 增维护边界段；本台账 + 测试 + 证据 `acceptance/cross-layer-stability-2026-12-19/`（S02-REPORT.md + s02-*.txt）。

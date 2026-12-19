@@ -163,3 +163,19 @@ test('S-09 台账回写 + 证据落盘', () => {
     assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
   }
 });
+
+// ── S-02 shell-kit 边界复核：维持独立仓 + 冻结新增（2 包 0.1.0）──
+
+test('S-02 shell-kit 边界：维持独立 + 冻结新增落档（2 包 0.1.0）', () => {
+  const plan = read('docs/cross-layer-stability-plan-2026-12-19.md');
+  assert.match(plan, /S-02[^\n]*已收口/, 'plan 台账 S-02 已收口');
+  const overview = read('docs/architecture/petri-architecture-overview-2026-12-17.md');
+  assert.match(overview, /维护边界（2026-12-19，S-02 复核）/, '架构总览 §7 维护边界段');
+  assert.match(overview, /冻结新增/, '维护边界=冻结新增');
+  const pin = JSON.parse(read('shell-kit-repo.pin.json'));
+  assert.deepEqual(Object.keys(pin.packages).sort(), ['@petri/electron-backend', '@petri/electron-security'], 'shell-kit 包集合冻结 2 包');
+  assert.ok(Object.values(pin.packages).every((v) => v === '0.1.0'), 'shell-kit 版本冻结 0.1.0');
+  for (const f of ['S02-REPORT.md', 's02-hk01-red.txt', 's02-hk01-green.txt', 's02-closeout.txt']) {
+    assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
+  }
+});

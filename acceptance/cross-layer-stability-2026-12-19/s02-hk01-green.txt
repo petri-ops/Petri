@@ -1,0 +1,18 @@
+✔ 壳层 src/ 对 kernel 包 0 引用 (33.908542ms)
+✔ diagnostic-redaction 直引 @petri/std/redaction（dev + packaged） (2.894042ms)
+✔ mcp-server 错误日志走壳层本地 logger（不引 kernel-adapters） (0.409083ms)
+✔ runtime-hotswap-wiring 协议摘要取自 runtime-kit layout.protocolFile (1.250875ms)
+✔ 六件套回写 + 证据落盘 (4.466666ms)
+✔ S-09 plugin 路径：dev PROJECT_ROOT = 仓根，server 装配文件可解析 (88.378333ms)
+✔ S-09 plugin 路径：packaged PROJECT_ROOT = process.resourcesPath（无 host 后缀） (82.434125ms)
+✔ S-09 plugin 路径：plugin-manager 顶层 require 不再断链（MODULE_NOT_FOUND 消除） (128.313083ms)
+✔ S-09 台账回写 + 证据落盘 (1.047834ms)
+✔ S-02 shell-kit 边界：维持独立 + 冻结新增落档（2 包 0.1.0） (1.022333ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 458.575208
