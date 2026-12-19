@@ -1308,7 +1308,8 @@
       "id": "diagnostic-redaction",
       "note": "Agent result and evidence redaction changes must exercise both generic diagnostic scrubbing and Agent tool-result projections.",
       "patterns": [
-        "host/packages/kernel/lib/redaction.js"
+        "host/packages/kernel/lib/redaction.js",
+        "host/packages/std/redaction.js"
       ],
       "tests": [
         "test/diagnostic-redaction.test.mjs",
@@ -10101,6 +10102,24 @@
       "tests": [
         "test/result-core-organize.test.mjs",
         "test/libs-shared-layer.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
+      "id": "cross-layer-stability",
+      "note": "CROSS-LAYER-STABILITY-2026-12-19 S-01：壳层对 kernel 边角引用收口（diagnostic-redaction → @petri/std/redaction；mcp-server 本地 logger；wiring 协议摘要走 runtime-kit layout.protocolFile；壳层 src/ 对 kernel 包 0 引用）。",
+      "patterns": [
+        "docs/cross-layer-stability-plan-2026-12-19.md",
+        "acceptance/cross-layer-stability-2026-12-19/**",
+        "test/cross-layer-stability-2026-12-19.test.mjs",
+        "src/diagnostic-redaction.js",
+        "src/mcp-server.js",
+        "src/main/runtime-hotswap-wiring.js"
+      ],
+      "tests": [
+        "test/cross-layer-stability-2026-12-19.test.mjs"
       ],
       "commands": [
         "docs-check"

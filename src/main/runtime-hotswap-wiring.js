@@ -6,17 +6,22 @@
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
-const { resolveCore, NODE_BIN } = require("./core-utils");
+const { resolveCoreRoot, NODE_BIN } = require("./core-utils");
+const { loadRuntimeKitModule } = require("./runtime-kit-loader");
 const { createSlotController } = require("./runtime-slot-controller");
 const { createProbeRunner, createBackendBridge } = require("./runtime-backend-bridge");
 const slots = require("./runtime-slots");
 const { createDualPortSwitcher, findFreePort } = require("./runtime-dual-port");
 const { createSelfEvolveOrchestrator } = require("./runtime-self-evolve");
 
-/** 壳侧协议契约摘要：bundled kernel-sdk-ts/protocol.js 内容 sha256。 */
+/** 壳侧协议契约摘要：按 runtime-kit 宿主契约 layout.protocolFile 读协议契约文件算 sha256。 */
 function computeProtocolDigest() {
   try {
-    const file = resolveCore("packages", "kernel-sdk-ts", "protocol.js");
+    const { DEFAULT_LAYOUT } = loadRuntimeKitModule("defaults.js");
+    const protocolFile = DEFAULT_LAYOUT && DEFAULT_LAYOUT.protocolFile;
+    if (!protocolFile) return null;
+    const root = path.dirname(resolveCoreRoot());
+    const file = path.join(root, protocolFile);
     return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
   } catch {
     return null;
@@ -194,4 +199,4 @@ function setupRuntimeHotswap({ getMainWindow, appInstance } = {}) {
   return controller;
 }
 
-module.exports = { setupRuntimeHotswap };
+module.exports = { setupRuntimeHotswap, computeProtocolDigest };

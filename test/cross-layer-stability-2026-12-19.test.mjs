@@ -1,0 +1,95 @@
+/**
+ * CROSS-LAYER-STABILITY-2026-12-19 — S-01 壳层对 kernel 边角引用收口契约（HK-01）。
+ *
+ * 契约：
+ *  1) 壳层 src/ 对 kernel 包 0 引用（kernel / kernel-adapters / kernel-sdk-ts / kernel-cli）；
+ *  2) diagnostic-redaction 直引 @petri/std/redaction（dev + packaged 路径）；
+ *  3) mcp-server 错误日志走壳层本地 logger（不 require kernel-adapters/lib/logger）；
+ *  4) runtime-hotswap-wiring 协议摘要取自 runtime-kit layout.protocolFile（不硬编码 kernel-sdk-ts）；
+ *  5) 六件套回写 + 证据落盘。
+ */
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { computeProtocolDigest } from '../src/main/runtime-hotswap-wiring.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const require = createRequire(import.meta.url);
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
+const reg = (id) => JSON.parse(read('docs/DOC-REGISTRY.json')).documents.find((d) => d.id === id);
+
+function walkJs(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkJs(full, out);
+    else if (entry.name.endsWith('.js')) out.push(full);
+  }
+  return out;
+}
+
+const KERNEL_REF_RE = /packages['"]?\s*,\s*['"]kernel|host\/packages\/kernel|kernel-adapters|kernel-sdk-ts|kernel-cli|@petri\/kernel/;
+
+test('壳层 src/ 对 kernel 包 0 引用', () => {
+  const offenders = [];
+  for (const file of walkJs(path.join(ROOT, 'src'))) {
+    const text = fs.readFileSync(file, 'utf8');
+    if (KERNEL_REF_RE.test(text)) offenders.push(path.relative(ROOT, file));
+  }
+  assert.deepEqual(offenders, [], `壳层残留 kernel 引用: ${offenders.join(', ')}`);
+});
+
+test('diagnostic-redaction 直引 @petri/std/redaction（dev + packaged）', () => {
+  const { resolveDiagnosticRedactionModule, redactSensitiveText } = require(path.join(ROOT, 'src/diagnostic-redaction.js'));
+  const resourcesPath = '/Applications/Petri.app/Contents/Resources';
+  assert.equal(
+    resolveDiagnosticRedactionModule({ isPackaged: true, resourcesPath }),
+    path.join(resourcesPath, 'host', 'packages', 'std', 'redaction.js'),
+  );
+  const devPath = resolveDiagnosticRedactionModule({ isPackaged: false });
+  assert.equal(devPath, path.join(ROOT, 'host', 'packages', 'std', 'redaction.js'));
+  assert.ok(fs.existsSync(devPath), 'std/redaction.js 存在');
+  assert.ok(redactSensitiveText('Authorization: Bearer top-secret').includes('[REDACTED]'), '脱敏行为保持');
+});
+
+test('mcp-server 错误日志走壳层本地 logger（不引 kernel-adapters）', () => {
+  const text = read('src/mcp-server.js');
+  assert.ok(!/kernel-adapters/.test(text), 'mcp-server 不得引用 kernel-adapters');
+  assert.match(text, /process\.stderr\.write/, '本地 logger 写 stderr');
+  assert.match(text, /mcp_tool_error/, '工具错误事件保留');
+  assert.match(text, /mcp_resource_error/, '资源错误事件保留');
+});
+
+test('runtime-hotswap-wiring 协议摘要取自 runtime-kit layout.protocolFile', () => {
+  const text = read('src/main/runtime-hotswap-wiring.js');
+  assert.ok(!/kernel-sdk-ts/.test(text), 'wiring 不得硬编码 kernel-sdk-ts');
+  assert.match(text, /protocolFile/, '从 layout.protocolFile 取协议契约文件');
+  assert.equal(typeof computeProtocolDigest, 'function', 'computeProtocolDigest 可测');
+  const expected = crypto
+    .createHash('sha256')
+    .update(fs.readFileSync(path.join(ROOT, 'host', 'packages', 'kernel-sdk-ts', 'protocol.js')))
+    .digest('hex');
+  assert.equal(computeProtocolDigest(), expected, '摘要值与协议文件 sha256 一致');
+});
+
+test('六件套回写 + 证据落盘', () => {
+  const d = reg('CROSS-LAYER-STABILITY-2026-12-19');
+  assert.ok(d, 'registry 条目存在');
+  assert.equal(d.kind, 'work-package');
+  assert.equal(d.path, 'docs/cross-layer-stability-plan-2026-12-19.md');
+  assert.equal(d.truthDomain, 'cross-layer-stability');
+  const plan = read(d.path);
+  assert.match(plan, /S-01[^\n]*已收口/, 'plan 台账 S-01 已收口');
+  assert.match(read('docs/README.md'), /cross-layer-stability-plan-2026-12-19\.md/);
+  assert.match(read('docs/AUDIT-LOG.md'), /CROSS-LAYER-STABILITY-2026-12-19/);
+  assert.match(read('docs/next-steps-roadmap.md'), /CROSS-LAYER-STABILITY-2026-12-19/);
+  assert.match(read('docs/project-workspace-handoff.md'), /CROSS-LAYER-STABILITY-2026-12-19/);
+  for (const f of ['REPORT.md', 'hk01-red.txt', 'hk01-green.txt', 'targeted-tests.txt']) {
+    assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
+  }
+});

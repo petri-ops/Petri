@@ -9,23 +9,27 @@
  * 故用动态 import() 加载。
  */
 
+// 壳层本地结构化错误日志（error 级；只写 stderr，不污染 stdio 协议通道）。
+function logError(msg, meta) {
+  const isDev = process.env.NODE_ENV !== 'production';
+  const line = isDev
+    ? `❌ [${new Date().toISOString()}] ${msg}${meta ? ` ${JSON.stringify(meta)}` : ''}`
+    : JSON.stringify({ ts: new Date().toISOString(), level: 'error', msg, ...meta });
+  process.stderr.write(`${line}\n`);
+}
+
 async function startMcpServer() {
   const { Server } = await import('@modelcontextprotocol/sdk/server/index.js');
   await import('@modelcontextprotocol/sdk/server/stdio.js');
   const { ListToolsRequestSchema, CallToolRequestSchema, ListResourcesRequestSchema, ReadResourceRequestSchema } =
     await import('@modelcontextprotocol/sdk/types.js');
-  // 去 submodule 后：core 内嵌在 desktop 仓根 core/ 下。
   // mcp-server 是 stdio 子进程（被 petri-mcp bin spawn），不经 Electron 主进程，
-  // 自己解析 core 路径：dev = ../core（从 src/ 出发），pack = process.resourcesPath/core
+  // 自己解析后端根：dev = 仓根（从 src/ 出发），pack = process.resourcesPath
   // 注意：本文件是 CJS（有 require/module.exports），用 __dirname 全局，不用 ESM 的 import.meta.url
   const path = require('node:path');
   const fs = require('node:fs');
-  const devCorePath = path.resolve(__dirname, '..', 'host');
-  const coreRoot = fs.existsSync(devCorePath)
-    ? devCorePath
-    : path.join(process.resourcesPath || '', 'host');
   // SERVER-PROMOTE：后端已提升到项目根 server/（打包态 Resources/server），
-  // 与 host/packages（SDK 挂载）分离；registry 根单独解析，不复用 coreRoot。
+  // 与 host/packages（SDK 挂载）分离；registry 根按 serverRoot 解析。
   const devRepoRoot = path.resolve(__dirname, '..');
   const serverRoot = fs.existsSync(path.join(devRepoRoot, 'server'))
     ? devRepoRoot
@@ -51,8 +55,7 @@ async function startMcpServer() {
       const resource = await readIdeMcpResource(uri);
       return { contents: [{ uri, mimeType: resource?.mimeType || 'application/json', text: typeof resource?.text === 'string' ? resource.text : JSON.stringify(resource ?? null, null, 2) }] };
     } catch (e) {
-      const log = require(path.join(coreRoot, 'packages', 'kernel-adapters', 'lib', 'logger'));
-      log.error('mcp_resource_error', { event: 'mcp_resource_error', uri, message: e?.message || String(e) });
+      logError('mcp_resource_error', { event: 'mcp_resource_error', uri, message: e?.message || String(e) });
       throw e;
     }
   });
@@ -64,10 +67,9 @@ async function startMcpServer() {
     try {
       return await callTool(name, args);
     } catch (e) {
-      const log = require(path.join(coreRoot, 'packages', 'kernel-adapters', 'lib', 'logger'));
       const code = e?.code || 'unknown';
       const message = e?.message || String(e);
-      log.error('mcp_tool_error', { event: 'mcp_tool_error', tool: name, code, message });
+      logError('mcp_tool_error', { event: 'mcp_tool_error', tool: name, code, message });
       // MCP 约定：工具错误返回 isError 内容，而非抛异常
       return {
         content: [{ type: 'text', text: `Error: ${message}` }],

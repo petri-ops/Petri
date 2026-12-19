@@ -1,0 +1,271 @@
+
+> petri-desktop@0.0.7 test:changed
+> node scripts/test-affected.mjs --run
+
+[test:changed] changed=17 nodeTests=31 frontendTests=0 syntax=3
+  test test/block404-l0-criteria-gates.test.mjs
+  test test/block406-l2-function-integrity.test.mjs
+  test test/block409-l5-structure.test.mjs
+  test test/cross-layer-stability-2026-12-19.test.mjs
+  test test/db-singleton.test.mjs
+  test test/dev-verify.test.mjs
+  test test/diagnostic-redaction.test.mjs
+  test test/mcp-server-autoload.test.mjs
+  test test/mcp-server.test.mjs
+  test test/mcp-tool-registry.test.mjs
+  test test/migration-runner.test.mjs
+  test test/next-stage-super-blueprint.test.mjs
+  test test/nso-w5-impact-coverage.test.mjs
+  test test/platform-branch-freeze.test.mjs
+  test test/platform-compat.test.mjs
+  test test/runtime-attach.test.mjs
+  test test/runtime-backend-bridge.test.mjs
+  test test/runtime-build-slot.test.mjs
+  test test/runtime-detach.test.mjs
+  test test/runtime-dual-port.test.mjs
+  test test/runtime-feed.test.mjs
+  test test/runtime-migration-lint.test.mjs
+  test test/runtime-root-resolution.test.mjs
+  test test/runtime-self-evolve.test.mjs
+  test test/runtime-slot-controller.test.mjs
+  test test/runtime-slots.test.mjs
+  test test/runtime-snapshot.test.mjs
+  test test/runtime-trust.test.mjs
+  test test/server-promote.test.mjs
+  test test/test-affected.test.mjs
+  test test/w5-05-migration-runner-hardening.test.mjs
+  gates docs-check
+[lint:ledger] warnings production 域下降 1447 → 1299（--update 可下调基线）
+[lint:ledger] warnings test 域下降 396 → 217（--update 可下调基线）
+[lint:ledger] warnings scripts 域下降 528 → 327（--update 可下调基线）
+[lint:ledger] 实际违规 170 处 / 台账 99 文件 114 条（逐条相等 114）；warnings 1843（P1299/T217/S327）
+[lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+✔ L0 hot-paths：组合 sha 确定性 + host 描述稳定（两次调用同值） (6.192459ms)
+✔ L0 hot-paths 负测：基线缺绑定字段 / sha 失配 / host 漂移逐项报因（fail-closed 要求重采） (1.909958ms)
+✔ L0 🔵对账：真实树合规（BLOCK-404 行=registry active；BLOCK-385 行带历史广播标注） (22.657875ms)
+✔ L0 🔵对账负测：🔵 行声称未注册 BLOCK active 且无历史标注 → 报警；带「不占串行槽位」标注 → 放行 (5.946125ms)
+✔ L0-7 负测：未登记 >700 行文件（发现器）→ 必红并指向 --write 入册 (0.273958ms)
+✔ L0-7 负测：L0 入册文件行数上涨 → 棘轮红；CSS 字节上涨 → 字节棘轮红；L0 文件不再要求预算例外 (0.130625ms)
+✔ L0-7 实测：发现器当次读数 ≥30 且全部已入基线（真实树一致） (351.979292ms)
+✔ L0-43 计数器：注释里的 includes 不计；src/source 变量断言可复算；普通数组 includes 不计 (0.236875ms)
+✔ L0-43 负测：新增带断言测试文件 / 已冻结文件加断言 → 红；清零/0 命中新文件 → 放行（改进） (0.176958ms)
+✔ L0-43 实测：基线读数只减不增（2026-12-16 重冻口径 39 文件 / 133 处） (0.576292ms)
+✔ L0-6 负测：手改 count（实际>账本）→ 红；代码修复后账本滞后（实际<账本）→ 红指向 prune (0.136459ms)
+✔ L0-6 负测：warnings 任一域上涨 → 红；下降只提示；基线缺席 fail-closed (0.090125ms)
+✔ L0-6 实测：warnings 分域基线在场且三域数字 = 当次 eslint 读数 (0.251584ms)
+✔ L0-8 单源 JSON：字段齐备且与活源一致（文档引用一律以此为准） (3.806959ms)
+✔ L0-8 用户资产守卫：真实树 exit 0（保护路径零 tracked/staged 命中，台账只增） (115.702792ms)
+✅ [2026-12-19T06:29:11.140Z] [executors] registered: r
+✅ [2026-12-19T06:29:11.141Z] [executors] registered: python
+✅ [2026-12-19T06:29:11.142Z] [storage] registered: local
+✅ [2026-12-19T06:29:11.142Z] [storage] capabilities declared: local
+✅ [2026-12-19T06:29:11.143Z] [storage] active: local
+✔ L2-1 红转绿：11 个内置 Skill 逐件 callTool——非可执行 Skill 必须明确 isError:true + no_execution_backend（不得「成功但零执行」） (420.712ms)
+✔ L2-1 SkillRuntime.hasExecutionBackend：空注入 false；workflowRuntime.run 或 registry.runTool 在场 true (1.294167ms)
+✔ L2-1 负测：skill 不存在仍 isError:true（原语义保留） (18.491084ms)
+✔ L2-2 红转绿：产品入口声明 capabilities.resources 且 listIdeMcpResources 可达（同一 registry 单源） (20.059375ms)
+✔ L2-4 红转绿：tool-defs/skill.js source.enum 由 SOURCE_PRIORITY 同源派生（含 pack） (25.495292ms)
+[L5-5] 例外行数台账：下降 0 项 / 反涨 0 项 / 无 grant 读数 0 项（拆分进度登记，见 BLOCK-409 plan §7）
+✔ L5-3 注释更正：branch-db 路径解析注释改为「曾两套入口/现已委托单源」时态（不再误导后续审计） (3.20525ms)
+✔ L5-4 销号：L-49「warn 计数入棘轮」= L0-6 quality:lint:ledger 交付（独立于 B-31 抑制域棘轮） (1.150042ms)
+✔ L5-1 负测：core-utils 之外不得定义 resolveCore/resolveCoreRoot（植入第五份 mirror 必红） (2.343292ms)
+✔ L5-1 附带修复：terminal snapshot command 不再丢子路径（mirror 丢参 bug） (0.507625ms)
+✔ L5-2 跨表锚：CONTRACTS ⊆ TOOL_METADATA（源码键扫描——registry 有 DB 侧效应不可整模块导入） (4.530417ms)
+✔ L5-2 文档定性统一：backlog 2c 行加第五轮复核注记（职责分离+跨表锚；四轮蓝图「合一」按 registry 现状为准） (2.650291ms)
+✔ L5-6 engines：三份 package.json node>=24 对齐（机械锚） (1.783ms)
+✔ L5-6/L-85：@docusaurus/tsconfig 零声明零消费（退役核验） (4.35525ms)
+✔ L5-5 例外台账：超预算例外已全部清偿（0 项；HOST-REFACTOR-F3 后） (4.162875ms)
+✔ 壳层 src/ 对 kernel 包 0 引用 (54.164875ms)
+✔ diagnostic-redaction 直引 @petri/std/redaction（dev + packaged） (6.655334ms)
+✔ mcp-server 错误日志走壳层本地 logger（不引 kernel-adapters） (0.57625ms)
+✔ runtime-hotswap-wiring 协议摘要取自 runtime-kit layout.protocolFile (17.711291ms)
+✔ 六件套回写 + 证据落盘 (5.89325ms)
+✔ A-007.1 openDb(branch) returns the same instance on repeated calls (13.118084ms)
+✔ A-007.2 openDb(result) returns the same instance on repeated calls (1.293084ms)
+✔ A-007.3 closeDb + reopen yields a brand new connection (2.1605ms)
+✔ A-007.4 closeAll closes every cached connection (1.88775ms)
+✔ A-007.5 busy_timeout reflects getBusyTimeout() override (0.973125ms)
+✔ A-007.6 WAL journal mode is applied at open time (1.193708ms)
+✔ A-007.7 openDb throws on unknown role (1.003ms)
+✔ A-007.8/W8-02 foreign_keys 由策略统一为 OFF (1.016084ms)
+✔ config-helper exposes getDbConfig() with the expected shape (0.050208ms)
+[dev-verify] PASS a_pass :: ok
+[dev-verify] FAIL a_fail :: bad
+[dev-verify] evidence: /var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/dev-verify-test-j0Ta7h/my-flow-1-live-darwin.json
+[dev-verify] run "My Flow_1": 1/2 assertions, allPass=false
+[dev-verify] PASS b_pass
+[dev-verify] evidence: /var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/dev-verify-test-j0Ta7h/clean-live-darwin.json
+[dev-verify] run "clean": 1/1 assertions, allPass=true
+[dev-verify] run "empty": 0/0 assertions, allPass=false
+▶ dev-verify lib.cjs 纯逻辑
+  ✔ filterPageTargets 只保留命中 URL 正则的 page 目标 (0.749125ms)
+  ✔ selectPageTarget 探测优先选中真主窗，全部不中回退首个候选 (0.209334ms)
+  ✔ createRun 断言记录 + finish 证据落盘（契约与 block*-live 同构 + 平台标签） (7.084709ms)
+  ✔ createRun 空断言集合不判 allPass（诚实空态） (0.133583ms)
+✔ dev-verify lib.cjs 纯逻辑 (8.98125ms)
+▶ dev-verify flow 注册表
+  ✔ 能发现内置 app-health flow 且元数据完整 (50.93925ms)
+✔ dev-verify flow 注册表 (51.018875ms)
+✔ diagnostic redaction resolves the packaged core resource path (1.477709ms)
+✔ diagnostic redaction removes credential-bearing headers and fields (1.610833ms)
+✔ diagnostic redaction does not mistake task identifiers for provider keys (0.125459ms)
+✔ W7-06 驼峰复合键名（对象键）脱敏 (1.677084ms)
+✔ W7-06 PEM / JWT / URL 口令形态脱敏 (0.354ms)
+✔ W7-06 驼峰复合键名（自由文本）脱敏 (0.096625ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-19.bak
+✔ mcp-server 子进程启动后 tools/list 含自动加载的插件 (1050.271ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-19.bak
+✔ MCP server tools/list 不再返回单细胞步骤（已移除） (1015.277417ms)
+✔ MCP server tools/call 对未注册工具返回 isError (1269.025291ms)
+✅ [2026-12-19T06:29:11.295Z] [executors] registered: r
+✅ [2026-12-19T06:29:11.297Z] [executors] registered: python
+✅ [2026-12-19T06:29:11.299Z] [storage] registered: local
+✅ [2026-12-19T06:29:11.299Z] [storage] capabilities declared: local
+✅ [2026-12-19T06:29:11.299Z] [storage] active: local
+✅ [2026-12-19T06:29:11.338Z] [plugin-loader] loaded 1 plugin(s) from disk
+✔ _inputsToInputSchema 把 inputs[] 转 JSON Schema (1.888042ms)
+✔ MCP registry honors the same explicit built-in source root as the HTTP server (0.230459ms)
+✔ 已退役工具：callTool 视为未知工具 (0.58575ms)
+✔ listTools 只返回插件工具 (63.703959ms)
+✔ callTool 对未知工具返回 isError (0.259584ms)
+﹣ callTool 跑通 sample-metrics 出 PNG（live） (0.325792ms) # SKIP
+﹣ callTool 跑通 sample-metrics 全流程出图（live） (0.2055ms) # SKIP
+✔ migration CLI uses the Core native dependency boundary and records schema version (177.1435ms)
+✔ C-54 超级总蓝图落档：索引文件存在且自称 projection/index (2.478417ms)
+✔ C-54 不是 second canonical：无 plan frontmatter / 不授权启动 (0.709ms)
+✔ C-54 未进入 DOC-REGISTRY canonical 文档集合 (2.68975ms)
+✔ C-54 在 AUDIT-LOG（活跃台或归档）与 pending-work-backlog 有索引行 (8.601667ms)
+✔ W5a 每个测试文件都被 impact-map 引用或在存量基线（新增测试必须挂规则） (2.09275ms)
+✔ W5a 棘轮只减：基线里已被规则覆盖的条目必须移出 (0.093125ms)
+✔ W5a 基线不含已删除文件 (0.070583ms)
+[platform-freeze] 基线中 {missing.length} 个文件已无 process.platform（建议收缩基线）: host/packages/host-sdk/examples/web-host/server.js, host/packages/host-tools/lib/node-adapters.js, host/packages/std/atomic-file.js, server/agent-tools/skill-tools.js, server/agent-tools/system-info-tools.js, server/agent-tools/workspace-tools.js, server/agent-tools/workspace-tools/internals.js, server/domain/capability-bundles.js, server/domain/result-lifecycle.js, server/federation-terminal.js, server/helpers/blender-provider.js, server/helpers/chat-file-references.js, server/helpers/credential-store.js, server/helpers/desktop-agent-prompt.js, server/helpers/godot/godot-provider.js, server/helpers/godot/godot-tools.js, server/helpers/media/ffmpeg-turntable.js, server/helpers/model3d/model3d-blend-ops.js, server/helpers/remote-execution/ssh-multiplexer.js, server/mcp/ide-tools/diff.js, server/mobile-gateway/index.js, server/mobile-gateway/tunnel.js, server/packs/computer/computer-use-host.js, server/routes/projection-data.js, src/main/backend-proc-manager.js, test/agent-files-changed.test.mjs, test/agent-system-info.test.mjs, test/agent-task-cancellation.test.mjs, test/agent-task-subagent-recent.test.mjs, test/agent-workspace-exec-background.test.mjs, test/agent-workspace-exec-cwd-shell.test.mjs, test/agent-workspace-exec-streaming.test.mjs, test/agent-workspace-exec-yield.test.mjs, test/block330-db-require-order.test.mjs, test/block34-background-processes-route.test.mjs, test/block414-backend-port-reuse.test.mjs, test/block67-node-agent-fs.test.js, test/block67-ssh-mux.test.mjs, test/block88-project-grants.test.mjs, test/block88-task-attribution.test.mjs, test/chat-file-references.test.mjs, test/credential-store.test.mjs, test/federation.test.mjs, test/nso-w2-exec-token.test.mjs, test/nso-w6-task-runner-teardown.test.mjs, test/result-lifecycle.test.mjs, test/scripts-platform-contract.test.mjs
+▶ process.platform 分支冻结门（BLOCK-104 P4）
+  ✔ 基线之外不得新增 process.platform 散落分支 (1070.015083ms)
+✔ process.platform 分支冻结门（BLOCK-104 P4） (1070.641916ms)
+✔ platform compat chooses runtime binary names per OS (1.923708ms)
+✔ platform compat builds shell open plans without executing them (0.215958ms)
+✔ python runtime path helpers cover Windows and Unix layouts (0.074584ms)
+✔ python runtime lookup prefers bin launcher over framework root dylib (7.519584ms)
+✔ built-in plugin root matches electron-builder extraResources layout (0.11525ms)
+✔ runtime sources never probe an extensionless Rscript literal (4.200208ms)
+✔ getRuntimeBinName keeps the two platform helpers in sync (0.273792ms)
+[desktop] port 3001 occupied by our petri-server (dataDir match) — attaching, no spawn
+[desktop] port 3001 occupied by our petri-server but attach refused (shell_too_old); petri-server will use 3002
+[desktop] port 3001 occupied by our petri-server but attach refused (pid_dead); petri-server will use 3002
+[desktop] port 3001 occupied by our petri-server (dataDir match) — attaching, no spawn
+✔ selectBackendPorts：同源 dataDir + runtime-state 版本满足 → attachExisting (1.776584ms)
+✔ selectBackendPorts：壳版本低于 minShellVersion 或进程已死 → 拒绝 attach 并回落独立端口 (0.629375ms)
+✔ selectBackendPorts：无 runtime-state（旧壳升级路径）保持 dataDir 同源判据 (0.38525ms)
+✔ probe 真实执行：完整槽通过，缺包/缺脚本 fail-closed (246.984458ms)
+✔ probe 超时与 spawn 错误：不悬挂 (120.33125ms)
+✔ backend bridge：spawn/排水/健康/活动/快照 (85.107333ms)
+✔ backend bridge：活动端点不可用/非 2xx 时抛错（idle 判据 fail-closed） (8.729916ms)
+✔ buildSlot：源码树 → manifest/槽/依赖链接，可激活解析；排除 test/map (241.109167ms)
+✔ buildSlot：同源同 builtAt 幂等复用；源变化后同版本拒绝覆盖 (325.091042ms)
+✔ packageSlotFeed：产出 manifest/tar.gz/feed.json，可经 installFromFeed 安装 (519.740791ms)
+✔ buildSlot：缺少 server 入口诚实失败 (7.256958ms)
+✔ runtime-state 写入/读取往返；损坏文件返回 null (18.814ms)
+✔ evaluateAttach：状态/进程/dataDir/壳版本四项判据 (0.463041ms)
+✔ switchDual：候选备用端口健康后切指针，旧端口在途排空后退役（零排队） (184.326084ms)
+✔ switchDual：迁移非 expand-only（新增破坏性/改写存量）被门禁拒绝且指针不变 (248.057291ms)
+✔ switchDual：候选健康失败 → 隔离候选、指针/旧端口不变 (182.630292ms)
+✔ findFreePort：返回可用端口 (7.049666ms)
+✔ installFromFeed：钉值校验通过后解包入槽并标记 verified (268.320667ms)
+✔ installFromFeed：manifest/artifact 钉值不符与版本不符均拒绝且不落槽 (138.468875ms)
+✔ validateFeed：结构校验 (0.21075ms)
+✔ evaluateRollbackPolicy：健康保留 / 异常回滚并隔离 / 预算耗尽升级 (0.101875ms)
+✔ 仓库现有 src/migrations 全部通过（存量破坏性迁移在白名单） (46.542ms)
+✔ expand 迁移通过；破坏性迁移无 contract-phase 标记判红 (0.79575ms)
+✔ 带 -- contract-phase 标记放行；存量白名单文件名放行 (0.064167ms)
+✔ lintMigrationsDir：临时目录正负样本 (20.914958ms)
+✔ 未设 PETRI_RUNTIME_ROOT：全部回落原有路径 (2.148042ms)
+✔ 有效槽：resolveCore 与前端产物根切到槽内（host/ 镜像树 + frontend/dist） (14.938ms)
+✔ 无效槽（目录不存在/缺 host/缺前端产物）：fail-closed 回落 (16.3045ms)
+✔ _spa-server：注入 resolveFrontendDist 时用槽内产物，缺省回落 resolveResource (14.604875ms)
+✔ run：闭环成功（构建→迁移→probe→健康→灰度切换→观察窗）+ evidence 落盘 (256.964959ms)
+✔ run：构建失败 → 不探测不切换，证据记录 build_failed (149.621041ms)
+✔ run：probe 失败 → 候选槽隔离，不切换 (316.505625ms)
+✔ run：观察窗不达标 → 自动回滚 + 隔离候选 (294.500375ms)
+✔ run：新增破坏性迁移被门禁拒绝，不探测不切换 (300.516708ms)
+✔ evaluateCompatibility：壳版本/IPC 契约/协议摘要三项判定 (1.93225ms)
+✔ parseProbeOutput：解析标记行，缺失/损坏拒绝 (0.236ms)
+✔ 首次激活：事件顺序 probing → activeWork → snapshot → drain → spawn → waitHealthy → switched (138.941084ms)
+✔ idle 边界：有在途工作返回 busy 不切；force 可越过；同版本 noop (312.935791ms)
+✔ 兼容性/未校验/探测失败/快照失败：不切指针、候选隔离、不 drain (530.757209ms)
+✔ 新槽不健康：自动回退指针 + 重启旧槽 + 候选隔离 + 事件 rolled_back (259.977667ms)
+✔ 手动 rollback：指针回到 previous 并重启旧槽；无 previous 拒绝 (128.334875ms)
+✔ 并发保护：切换进行中再次调用返回 switch_in_progress (128.120041ms)
+✔ rollback restoreSnapshot：按 <prev>-to-<cur>.db 调用恢复；失败中止且指针不变 (132.078ms)
+✔ 路径布局与 semver 比较 (2.536917ms)
+✔ 路径安全判据：拒绝绝对路径/穿越/反斜杠/盘符 (0.330166ms)
+✔ validateManifest：合法清单通过，字段/路径异常逐项拒绝 (31.054666ms)
+✔ computeManifestDigest：与顺序无关、随内容变化 (23.153041ms)
+✔ stageSlot：复制并逐文件校验入槽，未校验前 listSlots.verified=false (110.973833ms)
+✔ stageSlot：源文件被篡改/缺失/版本不符时拒绝且不残留 staging (33.494792ms)
+✔ verifySlotFiles：检出篡改、缺失、未声明文件与符号链接 (135.871125ms)
+✔ 指针：activate 需 verified；resolveActiveSlot 成功；rollback 回到 previous (373.843166ms)
+✔ resolveActiveSlot fail-closed：指针缺失/槽未校验/摘要漂移/清单被改 (147.2885ms)
+✔ quarantineSlot：隔离非活动槽并记录原因，拒绝隔离活动槽 (292.018708ms)
+✔ snapshotPathFor 命名与 verifySnapshotFile 校验 (14.40425ms)
+✔ restoreSnapshotFile：替换目标库并清理 -wal/-shm 侧车；坏快照不触碰目标 (56.110959ms)
+✔ manifest 签名：正例通过，篡改文件清单/签名值/未签名均拒绝 (4.99475ms)
+✔ 公钥 pin：未知密钥 / 撤销 / 过期 / 非法信任库 fail-closed (0.707917ms)
+✔ trust store 落盘读取与密钥指纹校验 (10.745083ms)
+✔ installFromFeed + trustStore：已签名 feed/manifest 通过；缺签名/篡改 manifest 拒绝且不落槽 (281.514584ms)
+✔ server/ 为实体顶层目录，server 不存在，host/ 收敛为 SDK 容器 (1.802042ms)
+✔ 后端关键入口与子域随迁 server/ 且在场 (0.2545ms)
+✔ 打包 extraResources 以 ./server → server，旧目标清零 (1.675833ms)
+✔ 活动代码/脚本无 server 字面量残留（src/libs/frontend/scripts/build/server） (1738.812541ms)
+✔ server 内跨出引用按文件深度回指仓根：libs / host/packages 可解析 (196.716959ms)
+✔ libs 反指 server 子域用新层级，且不残留旧前缀 (8.665916ms)
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+✔ impact map validates and classifies the current script inventory (150.186541ms)
+✔ result studio backend changes select one deduplicated domain bundle (13.424916ms)
+✔ frontend source changes produce related frontend inputs and required gates (1.627667ms)
+✔ frontend Vitest inputs stay out of the Node impact bundle (1.252958ms)
+✔ SDC1 scripts have one maintained classification and select the focused gateway test (2.326333ms)
+✔ Result Studio Agent production wiring selects binding and prompt regressions (4.773375ms)
+✔ low-level Git and interceptor changes keep their domain-specific test scopes (2.444792ms)
+✔ documentation changes select docs governance without scientific tests (0.703ms)
+✔ stored acceptance evidence selects its reader and never blocks on unmapped paths (15.819709ms)
+✔ every acceptance file on disk is classified — evidence dirs must be registered in the impact map (692.288583ms)
+✔ P5 producer and source-bound evidence select the complete scientific-editing contract bundle (1.84475ms)
+✔ P6 UI-110 producer and evidence select direct trace, transport, and redaction regressions (2.362334ms)
+✔ P6 runtime durability and resource paths select their direct regressions (1.891292ms)
+✔ P6 real restart and Electron prototypes select their own bounded regressions (0.396542ms)
+✔ future canonical P6 product producer and evidence fail closed into the complete component bundle (0.743458ms)
+✔ every representative P6 bound runtime ancestor selects the canonical source verifier (2.925334ms)
+✔ directly edited tests are included and unknown production paths fail closed (1.3095ms)
+✔ BLOCK-106 回归钉：启动性能规则声明的 vitest 文件不进 node --test 集合 (1.119875ms)
+✔ impact-map 声明的每一条 vitest 文件都只能走前端通道（防复发全量扫描） (176.863167ms)
+✔ duplicate impact rule ids fail closed instead of silently merging (0.304708ms)
+✔ the committed impact map has no duplicate rule ids (3.035ms)
+✔ L0-4 fail-closed：未登记生产路径 → 升级全量 Node/前端检查（≥1 项测试执行）且 exit≠0（蓝图 L-75） (1.628083ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-19T06-29-13-937Z.bak
+[migration] applied 001_w5_a.sql → v1
+✔ W5-05 契约 1：缺中间行补跑（applied={2}、文件 1+2 在 → v1 被补跑） (39.562167ms)
+✔ W5-05 契约 2：已应用文件被改写 → fail（checksum 不符，不继续） (25.398084ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-19T06-29-13-982Z.bak
+[migration] applied 001_only.sql → v1
+✔ W5-05 契约 3：库版本高于随包文件（降级）→ fail (13.015625ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-19T06-29-13-991Z.bak
+[migration] applied 001_w5_a.sql → v1
+✔ W5-05 契约 4：有 pending 时先落迁移前备份 (6.621125ms)
+✔ W5-05 契约 4b：无 pending 时不产生新备份（幂等 boot 零垃圾） (8.181125ms)
+ℹ tests 172
+ℹ suites 3
+ℹ pass 170
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 6182.62675
+
+> petri-desktop@0.0.7 docs:check
+> node scripts/docs-governance.mjs --check
+
+[docs:check] PASS (287 registered documents)
+[audit-ledger] 79KB > 50KB 保留阈——npm run audit:compact 幂等自稳（closeout 首步已自动执行）。

@@ -1,6 +1,6 @@
 # 跨层耦合稳定性优化（动态包）— CROSS-LAYER-STABILITY-2026-12-19
 
-> 状态：`planned`（未开工 · 待 owner 发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。本文件只落档、不发令、不启动。
+> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01 已收口**（用户发令「可以的 开整吧」），S-02~S-08 仍待裁决（未开工）。
 
 - **工作包**：`CROSS-LAYER-STABILITY-2026-12-19`（planned · 动态包 · 跨层相互影响的稳定性问题）
 - **用户发令**：2026-12-19「行后面我是要逐步的解决这些相互影响的稳定性问题，所以你可以先立一个动态包，这个包就是在通过聊天的过程加入优化建议，但是在我不确定开始的情况下 不要动手修复，立包就可以了」
@@ -21,7 +21,7 @@
 
 | 编号 | 日期 | 建议 | 来源 | 状态 |
 | --- | --- | --- | --- | --- |
-| S-01 | 2026-12-19 | 壳层对 kernel 的 3 处边角引用收口：`diagnostic-redaction` 直引 `@petri/std/redaction`；`logger` 与 protocol 摘要评估改引 `@petri/std` 或就近壳层工具；目标壳层对 kernel 包 0 引用 | 2026-12-19 结构梳理 | 待裁决（未开工） |
+| S-01 | 2026-12-19 | 壳层对 kernel 的 3 处边角引用收口：`diagnostic-redaction` 直引 `@petri/std/redaction`；`logger` 与 protocol 摘要评估改引 `@petri/std` 或就近壳层工具；目标壳层对 kernel 包 0 引用 | 2026-12-19 结构梳理 | 已收口（2026-12-19，见 §6） |
 | S-02 | 2026-12-19 | `petri-shell-kit` 独立仓边界复核：Electron 域、单消费者（壳层 10 文件 + server 1 处 port-guard）；评估维持独立 / 回并 `src/`，以及是否停止新增 | 2026-12-19 结构梳理 | 待裁决（未开工） |
 | S-03 | 2026-12-19 | 「七仓 19 包真实消费矩阵」固化为机械核对（文档或测试），防止后续再凭印象误判（如 kernel → 壳层） | 2026-12-19 结构梳理 | 待裁决（未开工） |
 | S-04 | 2026-12-19 | 架构门禁修复：`CRUISE_TARGETS` 加 `server`；R3/R4 `^host`→`^server`；depcruise 配 tsconfig paths 解 `@/`（1341 未解析）；修正口径试跑 0 违规 0 环 | 模块边界审计 §3-A | 待裁决（未开工） |
@@ -48,3 +48,16 @@
 ## 5. 完成语义（逐条发令后）
 
 每条 S-xx 独立验收；台账全部清账（完成或 owner 裁决不做）后本包方可 `completed`。G0 永久 maintained · G1 进行中（六序按令推进）。
+
+## 6. 执行记录
+
+### S-01 壳层对 kernel 包 0 引用（已收口 · 2026-12-19）
+
+- **用户发令**：2026-12-19「可以的 开整吧」。
+- **改动（3 处边角引用收口）**：
+  - `src/diagnostic-redaction.js`：resolver 从 `host/packages/kernel/lib/redaction.js`（实为 `@petri/std` re-export）改为直引 `host/packages/std/redaction.js`（dev + packaged）。
+  - `src/mcp-server.js`：删除 `kernel-adapters/lib/logger` require，改壳层本地 `logError`（error 级，写 stderr，不污染 stdio 通道）；`mcp_tool_error` / `mcp_resource_error` 事件名保留。
+  - `src/main/runtime-hotswap-wiring.js`：`computeProtocolDigest` 不再硬编码 `resolveCore("packages","kernel-sdk-ts","protocol.js")`，改按 runtime-kit 宿主契约 `DEFAULT_LAYOUT.protocolFile` 解析（同一文件、同一 sha256）；导出 `computeProtocolDigest` 供测试。
+- **契约测试**：`test/cross-layer-stability-2026-12-19.test.mjs` 5 断言（壳层 src/ kernel 包 0 引用 / diagnostic-redaction 直引 std / mcp-server 本地 logger / wiring protocolFile 摘要 / 六件套回写）；`test/diagnostic-redaction.test.mjs` 路径断言同步 std。
+- **验证**：HK-01 红→绿；`test:changed` 定向 + `docs:check` / `docs:reconcile` / `ui:audit:check` / `hygiene:check` / closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`。
+- **影响面**：仅壳层 3 文件 + 测试；行为不变（脱敏原语同源、错误日志同 stderr、协议摘要同值）；零新依赖；未动 server / 独立仓 / pin。
