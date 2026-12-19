@@ -1,0 +1,12 @@
+✔ S-01 源码树零已跟踪运行产物（*.db / -wal / -shm / *.log / *.bak） (15.8905ms)
+✔ S-01 后端默认库及其旁文件被仓内 .gitignore 覆盖（server/petri.db*） (35.23825ms)
+✔ S-01 AGENTS.md 目录图与独立仓协作条目同现读一致 (1.02275ms)
+✔ S-01 过期配置注释归位（eslint / electron-builder / ci） (0.268458ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 151.92375

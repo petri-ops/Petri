@@ -21,7 +21,7 @@ Petri Desktop（格物）= Electron + Vite SPA + MCP Server：跑在本机的通
 
 ## 技术栈与目录
 
-Electron 主进程 `src/main.js` · 前端 React 18 + Vite + TS `frontend/src/` · MCP 工具注册在 `server/mcp/registry.js` + `server/agent-tools/` · 数据 better-sqlite3（后端 `server/db/`）。目录：`src/{main,ipc,preload.js,migrations,database,plugin-manager.js,mcp-server.js}` · `frontend/src/{pages,components,hooks,lib/desktopBridge.ts,themes}` · `test/` · `host/`（`server/`（domain/governance/compat）、`packages/`（13 个包级符号链接 → `../../../petri-kernel/packages/<pkg>`、`../../../petri-host-sdk/packages/<pkg>`、`../../../petri-runtime-kit/packages/runtime-kit`））· `libs/`（Petri 共享库）。路由以 `frontend/src/App.tsx` 现读为准；分析能力由插件与 artifact 内核承载；规模现读。
+Electron 主进程 `src/main.js` · 前端 React 18 + Vite + TS `frontend/src/` · 后端 Node `server/`（MCP 工具注册在 `server/mcp/registry.js` + `server/agent-tools/`，数据 better-sqlite3 `server/db/`）。目录：`src/{main,ipc,preload.js,migrations,database,plugin-manager.js,mcp-server.js}` · `frontend/src/{pages,components,hooks,lib/desktopBridge.ts,themes}` · `server/`（子域分目录）· `test/` · `libs/`（Petri 共享库）· `host/packages/`（19 个包级符号链接 → 7 个同级独立仓，见规范 8）。路由以 `frontend/src/App.tsx` 现读为准；分析能力由插件与 artifact 内核承载；规模现读。
 
 ## 关键规范
 
@@ -32,7 +32,7 @@ Electron 主进程 `src/main.js` · 前端 React 18 + Vite + TS `frontend/src/` 
 5. 改行为前先读：`SimpleChat.tsx`（`conversationRunStore`）、`ReviewMode.tsx` + `pages/project-workspace.tsx`、`src/main.js`、`src/ipc/`；体积由 `npm run gate:code-size` 守护。
 6. Lint 债务见 `eslint-suppressions.json`（**新增违规即红**，存量只缩不放；豁免须 `--suppress-all` + reason，禁止全局关规则）。
 7. 新增功能：路由页 `frontend/src/pages/` · 类型 `*.types.ts` · 测试同目录 `*.test.ts` · MCP 工具在 core registry 登记。委派契约 `.agents/skills/petri-dev-infra/templates/delegation-contract.md`（主 Agent 终审）。
-8. 独立仓协作（kernel / host-sdk / runtime-kit）：`host/packages/<pkg>` 是符号链接，**不要直接改其中文件**；真源在 `../petri-kernel`、`../petri-host-sdk`、`../petri-runtime-kit`（pin 见 `kernel-repo.pin.json` / `host-sdk-repo.pin.json` / `runtime-kit-repo.pin.json`）。流程：独立仓提交并跑 `npm run check` → 更新 pin 的 `commit`（冻结面哈希变化须 owner 裁决）→ 跑 `npm run gate:kernel-repo`（三仓 HEAD/干净/13 链接/版本/冻结 SHA；`gate:runtime-kit` 专项；host `vendoredPackages` 不计入 pin 包集合与链接映射）。host-sdk 快照由 `packages/vendor.lock.json` 锁定（更新走 `vendor:sync`，见 `../petri-host-sdk/docs/VENDORING.md`）；`electron-builder.yml` 只从 host 仓打包 `host-*/**`。
+8. 独立仓协作（7 仓 19 包：kernel / host-sdk / runtime-kit / pack-kit / shell-kit / skill-kit / copilot-ui，均为同级 `../petri-<name>` 仓）：`host/packages/<pkg>` 是符号链接，**不要直接改其中文件**；真源在各仓（pin 见仓根 7 份 `*-repo.pin.json`，对应 `npm run gate:<仓名>`，host-sdk 并入 `gate:kernel-repo`）。流程：独立仓提交并跑 `npm run check` → 更新对应 pin 的 `commit`（冻结面哈希变化须 owner 裁决）→ 跑对应 pin 门与 `gate:repo-isolation`（零跨仓依赖；host `vendoredPackages` 不计入 pin 包集合与链接映射）。host-sdk 快照由 `packages/vendor.lock.json` 锁定（更新走 `vendor:sync`，见 `../petri-host-sdk/docs/VENDORING.md`）；`electron-builder.yml` 从各独立仓 `packages/` 复制打包。
 
 ## 开发命令（清单以 `package.json` 现读为准）
 

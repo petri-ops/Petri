@@ -93,8 +93,8 @@ publish:
 # 打包脚本: scripts/build-runtime-plugins.sh → 上传 OSS → manifest.json 注册
 # 用户首次启动后在插件商店下载 R/Python Runtime 到 ~/Documents/Petri-Local/runtimes/
 extraResources:
-  # 去 submodule 后：core 内嵌在 desktop 仓根 core/ 下
-  # 打包时把 core 的 petri-server 复制到 resources/core/
+  # petri-server 后端内嵌在 desktop 仓根 server/（2026-12-18 自 host/server 提升）
+  # 打包时复制到 resources/server/
   - from: ./server
     to: server
     filter:
@@ -102,7 +102,7 @@ extraResources:
       - "!**/.DS_Store"
       - "!**/*.log"
       - "!**/test*"
-      # W6-08（2026-12-07）：server/petri.db 是 gitignored 开发数据库，
+      # W6-08（2026-12-07）：server/petri.db 是本机 dev 数据库（.gitignore 规则 server/petri.db*，已跟踪运行产物门守护），
       # extraResources 复制时必须排除——出厂包带开发 DB = 开发数据泄漏+用户首启读到旧 schema
       - "!**/*.db"
       - "!**/*.db-wal"

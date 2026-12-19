@@ -1,0 +1,38 @@
+[lint:ledger] warnings production 域下降 1447 → 1299（--update 可下调基线）
+[lint:ledger] warnings test 域下降 396 → 235（--update 可下调基线）
+[lint:ledger] warnings scripts 域下降 528 → 327（--update 可下调基线）
+[lint:ledger] 实际违规 170 处 / 台账 99 文件 114 条（逐条相等 114）；warnings 1861（P1299/T235/S327）
+[lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+✔ L0 hot-paths：组合 sha 确定性 + host 描述稳定（两次调用同值） (2.692ms)
+✔ L0 hot-paths 负测：基线缺绑定字段 / sha 失配 / host 漂移逐项报因（fail-closed 要求重采） (1.213875ms)
+✔ L0 🔵对账：真实树合规（BLOCK-404 行=registry active；BLOCK-385 行带历史广播标注） (6.09675ms)
+✔ L0 🔵对账负测：🔵 行声称未注册 BLOCK active 且无历史标注 → 报警；带「不占串行槽位」标注 → 放行 (1.578708ms)
+✔ L0-7 负测：未登记 >700 行文件（发现器）→ 必红并指向 --write 入册 (0.279666ms)
+✔ L0-7 负测：L0 入册文件行数上涨 → 棘轮红；CSS 字节上涨 → 字节棘轮红；L0 文件不再要求预算例外 (0.130834ms)
+✔ L0-7 实测：发现器当次读数 ≥30 且全部已入基线（真实树一致） (109.880417ms)
+✔ L0-43 计数器：注释里的 includes 不计；src/source 变量断言可复算；普通数组 includes 不计 (0.177542ms)
+✔ L0-43 负测：新增带断言测试文件 / 已冻结文件加断言 → 红；清零/0 命中新文件 → 放行（改进） (0.166666ms)
+✔ L0-43 实测：基线读数只减不增（2026-12-16 重冻口径 39 文件 / 133 处） (0.477792ms)
+✔ L0-6 负测：手改 count（实际>账本）→ 红；代码修复后账本滞后（实际<账本）→ 红指向 prune (0.113875ms)
+✔ L0-6 负测：warnings 任一域上涨 → 红；下降只提示；基线缺席 fail-closed (0.083709ms)
+✔ L0-6 实测：warnings 分域基线在场且三域数字 = 当次 eslint 读数 (0.092625ms)
+✔ L0-8 单源 JSON：字段齐备且与活源一致（文档引用一律以此为准） (3.481042ms)
+✔ L0-8 用户资产守卫：真实树 exit 0（保护路径零 tracked/staged 命中，台账只增） (108.853875ms)
+✔ S-01 源码树零已跟踪运行产物（*.db / -wal / -shm / *.log / *.bak） (17.688375ms)
+✔ S-01 后端默认库及其旁文件被仓内 .gitignore 覆盖（server/petri.db*） (39.239917ms)
+✔ S-01 AGENTS.md 目录图与独立仓协作条目同现读一致 (2.286042ms)
+✔ S-01 过期配置注释归位（eslint / electron-builder / ci） (0.445ms)
+✔ HK-01 指令体量：≤60,000 字符且较基线降幅 ≥50%，.md 文件数不缩水 (11.202417ms)
+✔ HK-01 七组重复规则：唯一 canonical 存在且其余承载点只留指针 (1.223875ms)
+✔ HK-01 规则保全对照表：7 组逐条映射且 canonical 路径真实存在 (0.410625ms)
+✔ HK-01 六件套回写自动化：scripts/ledger-write.mjs 可复现（两次输出一致） (3971.112333ms)
+✔ HK-01 docs-touch 占比监控：scripts/docs-touch-monitor.mjs 可运行并带目标阈值 (1794.40425ms)
+✔ HK-01 机器锚点与漂移修正：G0 开发期保留；六维/旧口径等漂移已清 (0.511375ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5879.548625

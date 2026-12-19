@@ -1,0 +1,97 @@
+✖ S-01 源码树零已跟踪运行产物（*.db / -wal / -shm / *.log / *.bak） (17.519083ms)
+✖ S-01 后端默认库及其旁文件被仓内 .gitignore 覆盖（server/petri.db*） (13.007125ms)
+✖ S-01 AGENTS.md 目录图与独立仓协作条目同现读一致 (2.38675ms)
+✖ S-01 过期配置注释归位（eslint / electron-builder / ci） (0.621375ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.145625
+
+✖ failing tests:
+
+test at test/format-rhythm-remediation-2026-12-19.test.mjs:30:1
+✖ S-01 源码树零已跟踪运行产物（*.db / -wal / -shm / *.log / *.bak） (17.519083ms)
+  AssertionError [ERR_ASSERTION]: 运行产物不得入库：server/petri.db
+  + actual - expected
+  
+  + [
+  +   'server/petri.db'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/format-rhythm-remediation-2026-12-19.test.mjs:34:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'server/petri.db' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/format-rhythm-remediation-2026-12-19.test.mjs:37:1
+✖ S-01 后端默认库及其旁文件被仓内 .gitignore 覆盖（server/petri.db*） (13.007125ms)
+  AssertionError [ERR_ASSERTION]: server/petri.db 未被 .gitignore 覆盖（目录迁移后旧规则 host/server/petri.db* 失配）
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/format-rhythm-remediation-2026-12-19.test.mjs:40:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/format-rhythm-remediation-2026-12-19.test.mjs:45:1
+✖ S-01 AGENTS.md 目录图与独立仓协作条目同现读一致 (2.38675ms)
+  AssertionError [ERR_ASSERTION]: AGENTS.md 须写明 host/packages 现读链接数（19）
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/format-rhythm-remediation-2026-12-19.test.mjs:53:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/format-rhythm-remediation-2026-12-19.test.mjs:65:1
+✖ S-01 过期配置注释归位（eslint / electron-builder / ci） (0.621375ms)
+  AssertionError [ERR_ASSERTION]: eslint.config.mjs 注释不得再引用已删除的 core/ 目录
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/format-rhythm-remediation-2026-12-19.test.mjs:70:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -10202,6 +10202,26 @@
         "test/known-red-cleanup-2026-12-19.test.mjs",
         "test/acceptance-assetization-restore-2026-12-19.test.mjs"
       ]
+    },
+    {
+      "id": "format-rhythm-remediation-2026-12-19",
+      "note": "FORMAT-RHYTHM-REMEDIATION-2026-12-19：项目格式与开发节奏整改（承接 2026-12-19 只读全景审查 12 项发现）。S-01 仓库漂移修复（取消跟踪 server/petri.db + .gitignore server/petri.db* + AGENTS.md 目录图/pin 流程 + 过期配置注释）；契约=test/format-rhythm-remediation-2026-12-19.test.mjs；证据 acceptance/format-rhythm-remediation-2026-12-19/。",
+      "patterns": [
+        "docs/format-rhythm-remediation-plan-2026-12-19.md",
+        "acceptance/format-rhythm-remediation-2026-12-19/**",
+        "test/format-rhythm-remediation-2026-12-19.test.mjs",
+        "AGENTS.md",
+        ".gitignore",
+        "eslint.config.mjs",
+        "electron-builder.yml",
+        ".github/workflows/ci.yml"
+      ],
+      "tests": [
+        "test/format-rhythm-remediation-2026-12-19.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

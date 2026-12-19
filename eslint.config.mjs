@@ -1,4 +1,4 @@
-// eslint.config.mjs — BLOCK-105 P1 根目录 flat config（单配置跨覆盖 src/ core/ scripts/ frontend/src/）
+// eslint.config.mjs — BLOCK-105 P1 根目录 flat config（单配置跨覆盖 src/ server/ libs/ scripts/ test/ frontend/src/）
 //
 // 装载决策（D1/D2 预置裁决通过）：typescript-eslint + react-hooks + security 全部
 // 装根 devDependencies，不碰 frontend/package.json + lockfile（P6 源绑定红线）。
@@ -6,7 +6,7 @@
 //   - frontend/src/**/*.{ts,tsx}：typescript-eslint recommendedTypeChecked（借
 //     frontend/tsconfig.json 的 projectService）+ react-hooks + security；
 //     strictTypeChecked 留 P2 棘轮逐步收紧（先拿 recommended 层噪音基线）。
-//   - src/ core/ scripts/ 的 JS：js recommended + security（无类型信息，纯语法/反模式层）。
+//   - src/ server/ libs/ scripts/ test/ 的 JS：js recommended + security（无类型信息，纯语法/反模式层）。
 //   - 排除：node_modules / dist / acceptance / .petri-* / vendor（codex/sdk 不属本项目代码面）。
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
@@ -47,7 +47,7 @@ export default tseslint.config(
     ],
   },
 
-  // ── 基线：所有 JS（src/ core/ scripts/ 等）──
+  // ── 基线：所有 JS（src/ server/ libs/ scripts/ test/ 等）──
   js.configs.recommended,
   {
     files: ['build/**/*.js', 'src/**/*.js', 'server/**/*.js', 'host/**/*.cjs', 'libs/**/*.js', 'scripts/**/*.{js,mjs,cjs}', 'test/**/*.{mjs,cjs,js}'],
@@ -110,7 +110,7 @@ export default tseslint.config(
     },
   },
 
-  // ── src/ core/ 的 TS 类型噪音隔离：JS 文件不做类型感知检查 ──
+  // ── src/ server/ libs/ scripts/ 的 TS 类型噪音隔离：JS 文件不做类型感知检查 ──
   {
     ...tseslint.configs.disableTypeChecked,
     files: ['src/**/*.js', 'server/**/*.js', 'libs/**/*.js', 'scripts/**/*.{js,mjs,cjs}'],

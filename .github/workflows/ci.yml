@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   stability:
-    # Petri Desktop releases are macOS-only from v0.0.1-rc.2 onward.
+    # 主平台 macOS；Windows 包由 release-windows.yml 手动产出（未签名），Windows CI 腿待与 W3 假红治理同批补。
     runs-on: macos-latest
     timeout-minutes: 45
     steps:

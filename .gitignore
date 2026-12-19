@@ -58,10 +58,11 @@ eval-reports/
 # W5-19：petri.db 自动备份（boot/每日，运行时产物不入库）
 backups/
 
-# host-specific dev databases, caches, backups, and large demo datasets.
+# 后端 dev 数据库、缓存、备份与大体积演示数据（2026-12-18 host/server 提升为根级 server/）。
 # BLOCK-109 P0 卫生清偿（2026-09-21）：运行时数据库整体退库（含 -shm/-wal），
-# 此前仅 shm/wal 被忽略、主库文件曾被误跟踪入库
-host/server/petri.db*
+# 此前仅 shm/wal 被忽略、主库文件曾被误跟踪入库；FORMAT-RHYTHM-REMEDIATION（2026-12-19）：
+# 目录迁移后旧规则 host/server/petri.db* 失配、主库曾被扫入提交 579d149af，规则随迁。
+server/petri.db*
 host/**/__pycache__/
 resources/**/__pycache__/
 host/**/*.pyc
@@ -79,7 +80,7 @@ resources/built-in-packs/**/*.pyc
 # Trae IDE 本地文档/会话产物（机器本地，非项目源码）
 .trae/
 
-# 根级 dev SQLite（后端主库在 host/server/petri.db，见上方 host 条目）
+# 根级 dev SQLite（后端主库在 server/petri.db，见上方 server 条目）
 /host/petri.db*
 
 # 实机验收探针截图等本地图形草稿（正式证据在 acceptance/ 下）
