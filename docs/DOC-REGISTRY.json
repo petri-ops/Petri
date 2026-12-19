@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 288,
+    "documentCount": 289,
     "lastUpdated": "2026-12-19",
-    "managedMarkdown": 260
+    "managedMarkdown": 261
   },
   "documents": [
     {
@@ -6247,6 +6247,26 @@
       ],
       "registeredAt": "2026-12-19",
       "notes": "既有红清零（completed · 用户发令「那就搞完吧」）：KR-01 stale 测试归位（host-sdk-h5 路径 ../../host/packages/...；upg-p0-05 deferred 10 项于 2026-12-17 实机批翻 verified，测试按白名单+证据在盘放行，零代签守门不放宽）；KR-02 knip 保留面 249→247（--update 移除 resolveCoreRoot 与已删 shim 键）；KR-03 quality:perf coreSha 重锚 73efa42a445ece55（阈值/容差/场景/中位数零改动；跨主机 skipped-not-judged）；KR-04 quality:ear manifest builder 重锚 884/2013=43.9%（新增 acceptance-assetization-restore 测试资产化 3 批 206 文件 + 新证据 5 文件使分母回 ≥2013；K-26 保持；block351-ear --gate PASS）；HK-01 test/known-red-cleanup-2026-12-19.test.mjs 5/5（红→绿）+ closeout 全绿；证据 acceptance/known-red-cleanup-2026-12-19/。G0 永久 maintained · G1 进行中（六序按令推进）。",
+      "lastVerifiedAt": "2026-12-19"
+    },
+    {
+      "id": "FORMAT-RHYTHM-REMEDIATION-2026-12-19",
+      "path": "docs/format-rhythm-remediation-plan-2026-12-19.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "format-rhythm-remediation",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "phase": "S0-LAUNCH",
+      "tags": [
+        "governance",
+        "hygiene",
+        "gates",
+        "work-package"
+      ],
+      "registeredAt": "2026-12-19",
+      "notes": "项目格式与开发节奏整改（多切片包 · active · 十切片串行一次推完）：用户 2026-12-19「行 你设计一下 直接把所有待做的任务一次性推完 中间不要暂停」，承接同日只读全景审查 12 项发现（P1×2 / P2×4 / Minor×6）。S-01 仓库漂移修复（取消跟踪 server/petri.db + ignore + AGENTS.md 目录图/pin 流程）→ S-02 门禁补位 → S-03 棘轮收敛 → S-04 checkJs 扩面 → S-05 依赖卫生 → S-06 台账归位与收缩 → S-07 协作规范回写 → S-08 副产物治理 → S-09 发现面 → S-10 收口。非范围：不改写历史 / 不加 Windows CI 腿 / test:changed 入 CI 归 W3 / 不批量归档 / 零新依赖 / 零产品行为与 UI 变化。",
       "lastVerifiedAt": "2026-12-19"
     }
   ],
