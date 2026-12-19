@@ -457,3 +457,167 @@ test('S-07 台账回写 + 证据落盘', () => {
     assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
   }
 });
+
+// ── S-03 七仓 19 包真实消费矩阵机械核对 ─────────────────────────────────────
+// 七仓 = 平级独立仓；host/packages 挂载 19 个包级软链（6+7+1+1+2+1+1）。
+// 生产层口径：frontend/src / src / server / libs（不含 test/ 与 scripts/）。
+const REPO_PACKAGES = {
+  'petri-kernel': ['kernel', 'kernel-adapters', 'kernel-cli', 'kernel-sdk-ts', 'shared-config', 'std'],
+  'petri-host-sdk': ['host-executors', 'host-policy', 'host-protocol', 'host-run-state', 'host-runtime', 'host-sdk', 'host-tools'],
+  'petri-runtime-kit': ['runtime-kit'],
+  'petri-pack-kit': ['pack-sdk'],
+  'petri-shell-kit': ['electron-backend', 'electron-security'],
+  'petri-skill-kit': ['skill-sdk'],
+  'petri-copilot-ui': ['copilot-ui'],
+};
+const ALL_PACKAGES = Object.values(REPO_PACKAGES).flat().sort();
+const CONSUMPTION_LAYERS = ['frontend/src', 'src', 'server', 'libs'];
+// 冻结矩阵（每个包在哪些生产层有多少个消费文件）；消费面变化必须同批更新本表。
+// server 列含 server/runtime-probe.js 探针清单（12 包）对应消费。
+const EXPECTED_CONSUMPTION = {
+  'copilot-ui': { 'frontend/src': 3 },
+  'electron-backend': { src: 3, libs: 1 },
+  'electron-security': { src: 6 },
+  'host-executors': { server: 4 },
+  'host-policy': { server: 2 },
+  'host-protocol': { server: 2 },
+  'host-run-state': { server: 1 },
+  'host-runtime': { server: 1 },
+  'host-sdk': { server: 1 },
+  'host-tools': { server: 2 },
+  kernel: { 'frontend/src': 2, server: 79 },
+  'kernel-adapters': { server: 48, libs: 3 },
+  'kernel-cli': { server: 1 },
+  'kernel-sdk-ts': { server: 1 },
+  'pack-sdk': { server: 4, libs: 1 },
+  'runtime-kit': { src: 1 },
+  'shared-config': { 'frontend/src': 5, server: 22 },
+  'skill-sdk': { server: 1 },
+  std: { src: 1, server: 33 },
+};
+// 七仓→消费层归属（由上面逐包矩阵归并；防「kernel → 壳层」类凭印象误判）。
+const EXPECTED_REPO_LAYERS = {
+  'petri-kernel': ['frontend/src', 'src', 'server', 'libs'],
+  'petri-host-sdk': ['server'],
+  'petri-runtime-kit': ['src'],
+  'petri-pack-kit': ['server', 'libs'],
+  'petri-shell-kit': ['src', 'libs'],
+  'petri-skill-kit': ['server'],
+  'petri-copilot-ui': ['frontend/src'],
+};
+const CODE_EXTS = /\.(js|mjs|cjs|ts|tsx)$/;
+function walkCode(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === 'node_modules' || entry.name === 'dist') continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkCode(full, out);
+    else if (CODE_EXTS.test(entry.name)) out.push(full);
+  }
+  return out;
+}
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function runtimeProbePackages() {
+  const probe = read('server/runtime-probe.js');
+  const m = probe.match(/PACKAGE_DIRS\s*=\s*\[([\s\S]*?)\]/);
+  return m ? [...m[1].matchAll(/['"]([A-Za-z0-9_-]+)['"]/g)].map((x) => x[1]) : [];
+}
+function packageMatchers(pkg, pkgName) {
+  const e = escapeRe(pkg);
+  return [
+    new RegExp(`(?:require\\(\\s*|from\\s+|import\\(\\s*|require\\.resolve\\(\\s*)['"][^'"]*host/packages/${e}(?![A-Za-z0-9_-])`),
+    new RegExp(`require\\([^\\n;]*host/packages/${e}(?![A-Za-z0-9_-])`),
+    new RegExp(`['"]host['"]\\s*,\\s*['"]packages['"]\\s*,\\s*['"]${e}['"]`),
+    new RegExp(`['"]packages['"]\\s*,\\s*['"]${e}['"]`),
+    new RegExp(`['"]\\.\\.?[^'"]*host/packages/${e}(?![A-Za-z0-9_-])`),
+    new RegExp(`(?:require\\(\\s*|from\\s+|import\\(\\s*|require\\.resolve\\(\\s*)['"]${escapeRe(pkgName)}(?:/[^'"]*)?['"]`),
+  ];
+}
+function collectConsumption() {
+  const probeList = runtimeProbePackages();
+  const packageNames = Object.fromEntries(ALL_PACKAGES.map((pkg) => [pkg, JSON.parse(read(`host/packages/${pkg}/package.json`)).name]));
+  const matchers = Object.fromEntries(ALL_PACKAGES.map((pkg) => [pkg, packageMatchers(pkg, packageNames[pkg])]));
+  const consumers = Object.fromEntries(ALL_PACKAGES.map((pkg) => [pkg, Object.fromEntries(CONSUMPTION_LAYERS.map((layer) => [layer, []]))]));
+  for (const layer of CONSUMPTION_LAYERS) {
+    for (const file of walkCode(path.join(ROOT, layer))) {
+      const rel = path.relative(ROOT, file).split(path.sep).join('/');
+      const text = fs.readFileSync(file, 'utf8');
+      const maybe = /host\/packages\/|['"]packages['"]|['"]host['"]|@petri\//.test(text);
+      const isProbe = layer === 'server' && rel === 'server/runtime-probe.js';
+      if (!maybe && !isProbe) continue;
+      for (const pkg of ALL_PACKAGES) {
+        let hit = maybe && matchers[pkg].some((re) => re.test(text));
+        if (!hit && isProbe && probeList.includes(pkg)) hit = true;
+        if (hit) consumers[pkg][layer].push(rel);
+      }
+    }
+  }
+  const matrix = {};
+  for (const pkg of ALL_PACKAGES) {
+    matrix[pkg] = {};
+    for (const layer of CONSUMPTION_LAYERS) {
+      if (consumers[pkg][layer].length) matrix[pkg][layer] = consumers[pkg][layer].length;
+    }
+  }
+  return { matrix, consumers, probeList };
+}
+
+test('S-03 七仓 19 包挂载矩阵：7 仓 19 链接与 pin 版本一致', () => {
+  const mounts = fs.readdirSync(path.join(ROOT, 'host/packages')).sort();
+  assert.equal(ALL_PACKAGES.length, 19, '七仓 19 包');
+  assert.deepEqual(mounts, ALL_PACKAGES, 'host/packages 挂载集合 = 七仓 19 包');
+  const counts = {};
+  for (const [repo, packages] of Object.entries(REPO_PACKAGES)) {
+    counts[repo] = packages.length;
+    const pin = JSON.parse(read(`${repo.replace(/^petri-/, '')}-repo.pin.json`));
+    assert.equal(pin.repo, `../${repo}`, `${repo} pin 指向`);
+    const names = [];
+    for (const pkg of packages) {
+      const link = path.join(ROOT, 'host/packages', pkg);
+      assert.ok(fs.lstatSync(link).isSymbolicLink(), `${pkg} 应为包级软链`);
+      assert.equal(fs.readlinkSync(link), `../../../${repo}/packages/${pkg}`, `${pkg} 软链目标`);
+      const pj = JSON.parse(read(`host/packages/${pkg}/package.json`));
+      names.push(pj.name);
+      assert.equal(pin.packages[pj.name], pj.version, `${pj.name} 版本与 ${repo} pin 一致`);
+    }
+    assert.deepEqual(Object.keys(pin.packages).sort(), names.sort(), `${repo} pin 包集合 = 挂载包集合`);
+  }
+  assert.deepEqual(counts, {
+    'petri-kernel': 6,
+    'petri-host-sdk': 7,
+    'petri-runtime-kit': 1,
+    'petri-pack-kit': 1,
+    'petri-shell-kit': 2,
+    'petri-skill-kit': 1,
+    'petri-copilot-ui': 1,
+  }, '七仓包数 6/7/1/1/2/1/1');
+});
+
+test('S-03 消费矩阵：四生产层 × 19 包冻结（实际 = 台账）', () => {
+  const { matrix, consumers, probeList } = collectConsumption();
+  assert.deepEqual(matrix, EXPECTED_CONSUMPTION, `消费矩阵漂移（需同批更新 EXPECTED_CONSUMPTION）：\n实际=${JSON.stringify(matrix, null, 2)}`);
+  assert.deepEqual(probeList, ['kernel', 'kernel-adapters', 'kernel-cli', 'kernel-sdk-ts', 'shared-config', 'std', 'host-policy', 'host-protocol', 'host-run-state', 'host-runtime', 'host-sdk', 'host-tools'], 'runtime-probe 12 包探针清单');
+  for (const [repo, layers] of Object.entries(EXPECTED_REPO_LAYERS)) {
+    const derived = [...new Set(REPO_PACKAGES[repo].flatMap((pkg) => Object.keys(matrix[pkg] || {})))].sort();
+    assert.deepEqual(derived, [...layers].sort(), `${repo} 消费层归属`);
+  }
+  for (const pkg of ['kernel', 'kernel-adapters', 'kernel-cli', 'kernel-sdk-ts']) {
+    assert.equal(matrix[pkg].src, undefined, `${pkg} 不被壳层 src 消费`);
+    assert.equal(consumers[pkg]['frontend/src'].filter((f) => !f.endsWith('.test.ts')).length, 0, `${pkg} 前端仅允许 drift 测试`);
+  }
+  assert.ok(consumers.kernel['frontend/src'].every((f) => f.endsWith('.test.ts')), 'kernel 前端消费者仅 drift 测试');
+  assert.equal(matrix['runtime-kit'].server, undefined, 'runtime-kit 只被壳层消费（server 0）');
+  assert.equal(matrix['electron-backend'].server, undefined, 'electron-backend 不被 server 消费');
+  assert.equal(matrix['electron-security'].server, undefined, 'electron-security 不被 server 消费');
+  assert.deepEqual(Object.keys(matrix['copilot-ui']), ['frontend/src'], 'copilot-ui 只被前端消费');
+  assert.deepEqual(Object.keys(matrix['skill-sdk']), ['server'], 'skill-sdk 只被后端消费');
+  assert.deepEqual(Object.keys(matrix['runtime-kit']), ['src'], 'runtime-kit 只被壳层消费');
+});
+
+test('S-03 台账回写 + 证据落盘', () => {
+  const plan = read('docs/cross-layer-stability-plan-2026-12-19.md');
+  assert.match(plan, /S-03[^\n]*已收口/, 'plan 台账 S-03 已收口');
+  assert.match(plan, /S-03 七仓 19 包消费矩阵/, 'plan §6 S-03 执行记录含消费矩阵');
+  for (const f of ['S03-REPORT.md', 's03-hk01-red.txt', 's03-hk01-green.txt', 's03-closeout.txt']) {
+    assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
+  }
+});

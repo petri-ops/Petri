@@ -1,6 +1,6 @@
 # 跨层耦合稳定性优化（动态包）— CROSS-LAYER-STABILITY-2026-12-19
 
-> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01、S-09 已收口**（S-01「可以的 开整吧」；S-09「记 S-09 并开始」）；用户「可以的 直接搞完 S02-08」→ S-02、S-04、S-05、S-06、S-07 已收口（S-03、S-08 进行中）。
+> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01、S-09 已收口**（S-01「可以的 开整吧」；S-09「记 S-09 并开始」）；用户「可以的 直接搞完 S02-08」→ S-02、S-04、S-05、S-06、S-07 已收口；用户「开始 S-03」→ S-03 已收口（S-08 待裁决）。
 
 - **工作包**：`CROSS-LAYER-STABILITY-2026-12-19`（planned · 动态包 · 跨层相互影响的稳定性问题）
 - **用户发令**：2026-12-19「行后面我是要逐步的解决这些相互影响的稳定性问题，所以你可以先立一个动态包，这个包就是在通过聊天的过程加入优化建议，但是在我不确定开始的情况下 不要动手修复，立包就可以了」
@@ -23,7 +23,7 @@
 | --- | --- | --- | --- | --- |
 | S-01 | 2026-12-19 | 壳层对 kernel 的 3 处边角引用收口：`diagnostic-redaction` 直引 `@petri/std/redaction`；`logger` 与 protocol 摘要评估改引 `@petri/std` 或就近壳层工具；目标壳层对 kernel 包 0 引用 | 2026-12-19 结构梳理 | 已收口（2026-12-19，见 §6） |
 | S-02 | 2026-12-19 | `petri-shell-kit` 独立仓边界复核：Electron 域、单消费者（壳层 10 文件 + server 1 处 port-guard）；评估维持独立 / 回并 `src/`，以及是否停止新增 | 2026-12-19 结构梳理 | 已收口（2026-12-19，见 §6） |
-| S-03 | 2026-12-19 | 「七仓 19 包真实消费矩阵」固化为机械核对（文档或测试），防止后续再凭印象误判（如 kernel → 壳层） | 2026-12-19 结构梳理 | 待裁决（未开工） |
+| S-03 | 2026-12-19 | 「七仓 19 包真实消费矩阵」固化为机械核对（文档或测试），防止后续再凭印象误判（如 kernel → 壳层） | 2026-12-19 结构梳理 | 已收口（2026-12-19，见 §6） |
 | S-04 | 2026-12-19 | 架构门禁修复：`CRUISE_TARGETS` 加 `server`；R3/R4 `^host`→`^server`；depcruise 配 tsconfig paths 解 `@/`（1341 未解析）；修正口径试跑 0 违规 0 环 | 模块边界审计 §3-A | 已收口（2026-12-19，见 §6） |
 | S-05 | 2026-12-19 | frontend `@/` 3 个环 + `pages/project-workspace` 公共 barrel 归位（21 文件 import pages，18 css-only） | 模块边界审计 §3-B | 已收口（2026-12-19，见 §6） |
 | S-06 | 2026-12-19 | `libs → server` 5 条反向依赖收编（`libcore/init.js` 归 server、`agent-workflow`/`g0-baseline` 反向 require 处理）+ 方向门禁 | 模块边界审计 §3-C | 已收口（2026-12-19，见 §6） |
@@ -133,7 +133,19 @@
   - 唯一登记留存：`helpers ↔ packs`（`helpers/tools-executor/job-run-finalizer.js` → `packs/result/result-archive` 1 条，result-archive 归 packs/result 属 W10-01 领域桶契约，不可回迁）。
 - **死代码/断链 shim 清理**：删 `server/mcp/branch-context.js`（旧布局动态 require 零引用）；删 `src/owned-backend-supervisor.js`（断链 shim 零引用）；`test/knip-baseline.json` 移除对应保留面条目。
 - **port-guard 本地化**：`server/port-guard.js` 不再 require `host/packages/electron-backend/src/port-guard.js`，本地实现同语义 `tryBindPort` / `PORT_IN_USE_EXIT_CODE = 77`（零依赖仅 node:net）；后端对壳层包引用归零。
-- **基线/脚本同步**：`acceptance/block-92/size-baseline.json` 重打；`test/helpers-placement-baseline.json` 顶层 60→59（trajectory-events 下沉）；`test/knip-baseline.json` 减 owned-backend-supervisor；`scripts/*` 路径同步；受影响测试路径/断言同步。
+- **基线/脚本同步**：`acceptance/block-92/size-baseline.json` 重打；`test/helpers-placement-baseline.json` 顶层 60→59（trajectory-events 下沉）；`test/knip-baseline.json` 保持 HEAD 未动（保留面 249 未下调，既有红如实登记；改动会经 impact-map 选中 host-sdk-h5 既有 stale 断言）；`scripts/*` 路径同步；受影响测试路径/断言同步。
 - **契约测试**：`test/cross-layer-stability-2026-12-19.test.mjs` 追加 3 断言（server 子域无新增双向边 + 8 方向归零 + helpers→packs 仅 1 条；死代码/断链 shim 清理 + port-guard 本地化 + 收编落位 + 版本号收编；台账+证据）；红态 `s07-hk01-red.txt`（17 pass / 3 fail）。
 - **验证**：HK-01 20/20（红→绿）；改动测试 24 文件 208 断言（207 pass，唯一失败=待回写台账）；`test:changed` 全绿；`docs:check` / `docs:reconcile` / `ui:audit:check` / `hygiene:check` / closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`（S07-REPORT.md + s07-*.txt）。
 - **影响面**：server 子域搬迁/收编 + 壳层 1 删 + libs 版本号登记；行为不变（注入同函数、port-guard 同语义、re-export 兼容）；零新依赖；未动独立仓/pin。
+
+### S-03 七仓 19 包消费矩阵机械核对（已收口 · 2026-12-19）
+
+- **用户发令**：2026-12-19「开始 S-03」。
+- **机械核对**：`test/cross-layer-stability-2026-12-19.test.mjs` 追加 3 断言（HK-01 20→23）：
+  - 挂载矩阵：`host/packages` 19 条包级软链 = 七仓 6/7/1/1/2/1/1（`petri-kernel` 6 / `petri-host-sdk` 7 / `petri-runtime-kit` 1 / `petri-pack-kit` 1 / `petri-shell-kit` 2 / `petri-skill-kit` 1 / `petri-copilot-ui` 1）；每条软链目标 = `../../../<repo>/packages/<pkg>`；7 个 `*-repo.pin.json` 包集合/版本与挂载包 `package.json` 一致。
+  - 消费矩阵：四生产层（`frontend/src` / `src` / `server` / `libs`，不含 `test/`、`scripts/`）× 19 包按「唯一消费文件数」冻结 `EXPECTED_CONSUMPTION`；扫描器覆盖 require/import/`path.join` token/`['packages','<pkg>']`/`@petri/*` 包名（注释不计）；`server/runtime-probe.js` 的 `PACKAGE_DIRS` 探针清单 12 包计入 server（含 `kernel-cli` / `kernel-sdk-ts` / `host-run-state` / `host-runtime` / `host-sdk` 等仅探针消费的包）。
+  - 关键归属（机械断言）：`petri-host-sdk` 7 包仅后端；`runtime-kit` 仅壳层（server 0）；`skill-sdk` 仅后端；`copilot-ui` 仅前端；`shell-kit`（`electron-backend`/`electron-security`）server 0；kernel 核心 4 包（`kernel` / `kernel-adapters` / `kernel-cli` / `kernel-sdk-ts`）壳层 src 0、前端仅 2 个 drift 测试；`std` 由 `src/diagnostic-redaction.js` 消费；`shared-config` 前端 5 drift 测试 + 后端 22 文件。
+  - 冻结实测矩阵（层:消费文件数）与逐包明细见 `acceptance/cross-layer-stability-2026-12-19/S03-REPORT.md`。
+- **契约测试**：红态 `s03-hk01-red.txt`（22 pass / 1 fail = 台账/证据未落）→ 绿态 `s03-hk01-green.txt`（23/23）。
+- **验证**：HK-01 23/23（红→绿）；`test:changed` 全绿；`docs:check` / `docs:reconcile` / `ui:audit:check` / `hygiene:check` / closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`（S03-REPORT.md + s03-*.txt）。
+- **影响面**：仅测试 + `test/impact-map.json`（note 同步）+ 文档/证据；零产品代码；零新依赖；未动 pin/独立仓。

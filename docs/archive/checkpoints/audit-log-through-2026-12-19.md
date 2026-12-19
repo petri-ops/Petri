@@ -8,3 +8,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-19T12:19:40.728Z -->
 最后更新：2026-12-19（✅ **CI-PROVISION-HYGIENE-2026-12-18 收口（当前状态）**：用户发令「行 开整」→ CI provision 从 3 仓扩到 7 仓（+copilot-ui/shell-kit/pack-kit/skill-kit：4 pin 拉取 packages-<commit>.tar.gz + 解压断言 + marker 写 7 仓 + 5 条 host/packages 新链 test -e 解析断言）；4 workflow step 名同步 7 仓 + ci.yml 注释 7 仓/19 链接；hygiene 门禁未放宽；HK-01 4/4（红→绿）+ 定向门 + closeout 全绿；零产品代码；4 仓镜像上传经 owner 授权（ssh aliyun）完成（sha256 对账一致）→ CI run 50449817379 attempt 2 success 全绿（desktop-ci 最新笔 success）；证据 acceptance/ci-provision-hygiene-2026-12-18/。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-19T13:03:56.673Z -->
+最后更新：2026-12-19（📋 **CROSS-LAYER-STABILITY-2026-12-19 planned 落档（动态包 · 未开工 · 当前状态）**：用户「先立一个动态包，通过聊天过程加入优化建议，不确定开始的情况下不要动手修复」→ 跨层耦合稳定性优化建议台账（§2 只增）：S-01 壳层 3 处 kernel 边角引用收口 / S-02 shell-kit 独立仓边界复核 / S-03 七仓消费矩阵固化；未开工、不占串行槽位、零产品代码；任何一条开工需 owner 逐条发令。G0 永久 maintained · G1 进行中（六序按令推进）。）
