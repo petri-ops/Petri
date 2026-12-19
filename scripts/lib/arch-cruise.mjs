@@ -2,7 +2,7 @@
  * scripts/lib/arch-cruise.mjs — dependency-cruiser 共享单轮 cruise（BLOCK-272）
  *
  * 一次收口内 gate:arch-cycles 与 quality:arch 共享同一份 cruise JSON，消除
- * 「同三棵树 cruise 两遍」：合并配置 = .dependency-cruiser.cjs 的 R1-R5 +
+ * 「同三棵树 cruise 两遍」：合并配置 = .dependency-cruiser.cjs 的 R1-R6 +
  * P3-no-cycles（arch-cycles 的环规则，配置逐字段同 arch-cycles-gate 原实现），
  * 输出 JSON 由各门自行过滤本门规则（extractCycleSignatures / evaluateArchRules）。
  *
@@ -20,7 +20,10 @@ import { fileURLToPath } from 'node:url';
 
 const SELF = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(SELF, '..', '..');
-const CRUISE_TARGETS = ['src', 'host', 'frontend/src'];
+// S-04（2026-12-19）：SERVER-PROMOTE 后 server/ 与 src/、frontend/ 平级——补 `server`
+// （此前 647 个后端 js / 869 模块漏扫，R3/R4/R6/无环对后端全盲）；`host` 移除
+// （只剩外部 SDK 包级软链，由各独立仓自有边界门禁守护）。
+const CRUISE_TARGETS = ['src', 'server', 'frontend/src'];
 // 与 arch-cycles-gate.mjs 原 cruiseCycles() 的环规则逐字段一致。
 const CYCLE_RULE = {
   name: 'P3-no-cycles',
@@ -46,7 +49,13 @@ export function runSharedCruise({ root = REPO_ROOT, runId = process.env.PETRI_CL
     try {
       const cached = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
       if (cached.runId === runId && cached.head === head && Array.isArray(cached.violations)) {
-        return { violations: cached.violations, cached: true, cachePath };
+        return {
+          violations: cached.violations,
+          totalCruised: cached.totalCruised || 0,
+          totalDependencies: cached.totalDependencies || 0,
+          cached: true,
+          cachePath,
+        };
       }
     } catch {
       // 缓存损坏即重 cruise（fail-open）
@@ -69,12 +78,18 @@ export function runSharedCruise({ root = REPO_ROOT, runId = process.env.PETRI_CL
       [cruiserBin, ...CRUISE_TARGETS, '--config', configFile, '--output-type', 'json'],
       { cwd: root, maxBuffer: 256 * 1024 * 1024, encoding: 'utf8' },
     );
-    const violations = JSON.parse(out).summary?.violations || [];
+    const parsed = JSON.parse(out);
+    const violations = parsed.summary?.violations || [];
+    const totalCruised = parsed.summary?.totalCruised || 0;
+    const totalDependencies = parsed.summary?.totalDependenciesCruised || 0;
     if (cachePath) {
       fs.mkdirSync(cacheDir, { recursive: true });
-      fs.writeFileSync(cachePath, JSON.stringify({ runId, head, cachedAt: new Date().toISOString(), violations }) + '\n');
+      fs.writeFileSync(
+        cachePath,
+        JSON.stringify({ runId, head, cachedAt: new Date().toISOString(), totalCruised, totalDependencies, violations }) + '\n',
+      );
     }
-    return { violations, cached: false, cachePath };
+    return { violations, totalCruised, totalDependencies, cached: false, cachePath };
   } finally {
     try { fs.unlinkSync(configFile); } catch { /* 清理失败不阻塞 */ }
   }

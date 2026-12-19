@@ -1,6 +1,6 @@
 # 跨层耦合稳定性优化（动态包）— CROSS-LAYER-STABILITY-2026-12-19
 
-> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01、S-09 已收口**（S-01「可以的 开整吧」；S-09「记 S-09 并开始」）；用户「可以的 直接搞完 S02-08」→ S-02、S-05 已收口（S-03、S-04、S-06、S-07、S-08 进行中）。
+> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01、S-09 已收口**（S-01「可以的 开整吧」；S-09「记 S-09 并开始」）；用户「可以的 直接搞完 S02-08」→ S-02、S-04、S-05 已收口（S-03、S-06、S-07、S-08 进行中）。
 
 - **工作包**：`CROSS-LAYER-STABILITY-2026-12-19`（planned · 动态包 · 跨层相互影响的稳定性问题）
 - **用户发令**：2026-12-19「行后面我是要逐步的解决这些相互影响的稳定性问题，所以你可以先立一个动态包，这个包就是在通过聊天的过程加入优化建议，但是在我不确定开始的情况下 不要动手修复，立包就可以了」
@@ -24,7 +24,7 @@
 | S-01 | 2026-12-19 | 壳层对 kernel 的 3 处边角引用收口：`diagnostic-redaction` 直引 `@petri/std/redaction`；`logger` 与 protocol 摘要评估改引 `@petri/std` 或就近壳层工具；目标壳层对 kernel 包 0 引用 | 2026-12-19 结构梳理 | 已收口（2026-12-19，见 §6） |
 | S-02 | 2026-12-19 | `petri-shell-kit` 独立仓边界复核：Electron 域、单消费者（壳层 10 文件 + server 1 处 port-guard）；评估维持独立 / 回并 `src/`，以及是否停止新增 | 2026-12-19 结构梳理 | 已收口（2026-12-19，见 §6） |
 | S-03 | 2026-12-19 | 「七仓 19 包真实消费矩阵」固化为机械核对（文档或测试），防止后续再凭印象误判（如 kernel → 壳层） | 2026-12-19 结构梳理 | 待裁决（未开工） |
-| S-04 | 2026-12-19 | 架构门禁修复：`CRUISE_TARGETS` 加 `server`；R3/R4 `^host`→`^server`；depcruise 配 tsconfig paths 解 `@/`（1341 未解析）；修正口径试跑 0 违规 0 环 | 模块边界审计 §3-A | 待裁决（未开工） |
+| S-04 | 2026-12-19 | 架构门禁修复：`CRUISE_TARGETS` 加 `server`；R3/R4 `^host`→`^server`；depcruise 配 tsconfig paths 解 `@/`（1341 未解析）；修正口径试跑 0 违规 0 环 | 模块边界审计 §3-A | 已收口（2026-12-19，见 §6） |
 | S-05 | 2026-12-19 | frontend `@/` 3 个环 + `pages/project-workspace` 公共 barrel 归位（21 文件 import pages，18 css-only） | 模块边界审计 §3-B | 已收口（2026-12-19，见 §6） |
 | S-06 | 2026-12-19 | `libs → server` 5 条反向依赖收编（`libcore/init.js` 归 server、`agent-workflow`/`g0-baseline` 反向 require 处理）+ 方向门禁 | 模块边界审计 §3-C | 待裁决（未开工） |
 | S-07 | 2026-12-19 | server 子域双向边收编（helpers↔routes、packs↔routes、packs↔mcp 等）+ 死代码 `branch-context`/断链 shim `owned-backend-supervisor` 清理 + `port-guard` 引 electron-backend 1 处 | 模块边界审计 §3-D | 待裁决（未开工） |
@@ -93,3 +93,15 @@
 - **契约测试**：`test/cross-layer-stability-2026-12-19.test.mjs` 追加 3 断言（前端 `@/` 解析 + Tarjan SCC 0 环；页面 barrel 无消费者 + 页面无 `export {` + events/model-catalog 无反向类型依赖；台账+证据）。
 - **验证**：HK-01 13/13（红→绿：红态 3 环实测命中）；前端 `tsc --noEmit` PASS；定向 vitest 10 文件 68/68 + DesktopSettingsPanel 40 文件 164/164；定向门 + closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`（S05-REPORT.md + s05-*.txt）。
 - **影响面**：仅前端 8 文件（含 1 新类型模块）+ 3 测试；行为不变（类型外迁 re-export 兼容、组件直引同一实现）；零新依赖；未动 server / 独立仓 / pin。
+
+### S-04 架构门禁修复（CRUISE_TARGETS + R3/R4 + @/ 解析）（已收口 · 2026-12-19）
+
+- **用户发令**：2026-12-19「可以的 直接搞完 S02-08」。
+- **修复（3 处）**：
+  - `scripts/lib/arch-cruise.mjs`：`CRUISE_TARGETS = ['src', 'server', 'frontend/src']`（补 `server`——此前 647 个后端 js 漏扫、R3/R4/R6/无环对后端全盲；移除 `host`——只剩外部 SDK 软链，由各独立仓自有门禁守护）；`runSharedCruise` 返回值补 `totalCruised`/`totalDependencies`（缓存同步）。
+  - `.dependency-cruiser.cjs`：R3 `from: ^host`→`^server`（to `^src`，env-coordinator 登记桥 pathNot 保留）；R4 `to: ^host pathNot host/packages`→`^server`；`options.tsConfig = { fileName: path.join(path.dirname(module.filename),'frontend','tsconfig.json') }`（绝对路径——depcruise 把 fileName 原样传给 TS `parseJsonConfigFileContent`，相对路径会让 `include:["src"]` 相对 cwd 解析而 TS18003；绝对路径后 `@/` 别名可解析，未解析 1341→14，余 14 为动态 require / 外部依赖 / 断链 shim）。
+  - 文案同步：`quality-arch.mjs`（R1-R6）、`arch-cycles-gate.mjs`（src/server/frontend/src）、`arch-cruise.mjs` 注释。
+- **试跑（修正口径实测）**：`src server frontend/src` 2316 模块 / 7592 依赖 / **0 违规 0 环**；`quality:arch` PASS（R1-R6 无违规）；`arch-cycles-gate --check` PASS（0 存量环在册，无新环）。
+- **契约测试**：`test/cross-layer-stability-2026-12-19.test.mjs` 追加 2 断言（配置断言 + `runSharedCruise()` 实测 R1-R6 0 违规 / 0 环 / totalCruised≥2000；台账+证据）。
+- **验证**：HK-01 15/15（红→绿）；定向门 + closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`（S04-REPORT.md + s04-*.txt）。
+- **影响面**：仅门禁配置/脚本 + 测试 + 文档/证据；零产品代码；零新依赖；未动 server / 独立仓 / pin。

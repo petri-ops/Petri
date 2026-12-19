@@ -10109,7 +10109,7 @@
     },
     {
       "id": "cross-layer-stability",
-      "note": "CROSS-LAYER-STABILITY-2026-12-19：S-01 壳层对 kernel 边角引用收口；S-09 启动时 plugin load failed 修复（src/plugin/paths.js resolveProjectRoot 返回仓根）；S-05 frontend 3 环消除 + pages/project-workspace 公共 barrel 归位（selection-bus-types / model-catalog 类型外迁；RightPanel/DesktopSettingsPanel 直引子模块）。",
+      "note": "CROSS-LAYER-STABILITY-2026-12-19：S-01 壳层对 kernel 边角引用收口；S-09 启动时 plugin load failed 修复（src/plugin/paths.js resolveProjectRoot 返回仓根）；S-05 frontend 3 环消除 + pages/project-workspace 公共 barrel 归位；S-04 架构门禁修复（CRUISE_TARGETS 补 server + R3/R4 ^server + tsConfig @/ 解析）。",
       "patterns": [
         "docs/cross-layer-stability-plan-2026-12-19.md",
         "acceptance/cross-layer-stability-2026-12-19/**",
@@ -10125,7 +10125,11 @@
         "frontend/src/hooks/useAiSettings.ts",
         "frontend/src/components/workspace-panels/RightPanel.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
-        "frontend/src/pages/project-workspace.tsx"
+        "frontend/src/pages/project-workspace.tsx",
+        ".dependency-cruiser.cjs",
+        "scripts/lib/arch-cruise.mjs",
+        "scripts/quality-arch.mjs",
+        "scripts/arch-cycles-gate.mjs"
       ],
       "tests": [
         "test/cross-layer-stability-2026-12-19.test.mjs"

@@ -5,7 +5,7 @@
  * scripts/arch-cycles-gate.mjs — 循环依赖硬门禁（BLOCK-109-CORE-ARCH P3-2）
  *
  * forbidCycles（dependency-cruiser circular 规则）+ 存量环基线：
- *   - 规则：src/core/frontend/src 全量 cruise，circular 即违规；
+ *   - 规则：src/server/frontend/src 全量 cruise，circular 即违规；
  *   - 基线：acceptance/block-109/arch-cycles-baseline.json 逐环签名入册
  *     （环链按字典序旋转规范化，同环不同起点同签名）；基线外的**新环即红**；
  *   - --write 重打基线（=存量环确认，须随提交登记理由）。

@@ -286,3 +286,37 @@ test('S-05 台账回写 + 证据落盘', () => {
     assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
   }
 });
+
+// ── S-04 架构门禁修复：CRUISE_TARGETS 补 server + R3/R4 ^server + @/ 解析 ──
+
+test('S-04 架构门禁：cruise 覆盖 server、R3/R4 指向 server、@/ 可解析（0 违规 0 环）', async () => {
+  const cruiseSrc = read('scripts/lib/arch-cruise.mjs');
+  assert.match(cruiseSrc, /CRUISE_TARGETS = \['src', 'server', 'frontend\/src'\]/, 'CRUISE_TARGETS 含 server（不含 host）');
+  const dc = read('.dependency-cruiser.cjs');
+  assert.match(dc, /from: \{ path: '\^server' \}/, 'R3 from ^server');
+  assert.match(dc, /to: \{ path: '\^server' \}/, 'R4 to ^server');
+  assert.match(
+    dc,
+    /tsConfig: \{ fileName: path\.join\(path\.dirname\(module\.filename\), 'frontend', 'tsconfig\.json'\) \}/,
+    'tsConfig 指向前端 tsconfig（@/ 别名可解析）',
+  );
+  const { runSharedCruise } = await import('../scripts/lib/arch-cruise.mjs');
+  const { violations, totalCruised } = runSharedCruise();
+  const rHits = violations.filter((v) => /^R\d-/.test(v.rule?.name || ''));
+  const cycles = violations.filter((v) => /cycle/i.test(v.rule?.name || ''));
+  assert.deepEqual(rHits.map((v) => `${v.rule.name}:${v.from?.name}->${v.to?.name}`), [], 'R1-R6 0 违规');
+  assert.deepEqual(
+    cycles.map((v) => (v.cycle || []).map((m) => (typeof m === 'string' ? m : m.name)).join(' -> ')),
+    [],
+    '0 环',
+  );
+  assert.ok(totalCruised >= 2000, `cruise 模块数应覆盖 server+src+frontend/src（实测 ${totalCruised}）`);
+});
+
+test('S-04 台账回写 + 证据落盘', () => {
+  const plan = read('docs/cross-layer-stability-plan-2026-12-19.md');
+  assert.match(plan, /S-04[^\n]*已收口/, 'plan 台账 S-04 已收口');
+  for (const f of ['S04-REPORT.md', 's04-hk01-red.txt', 's04-hk01-green.txt', 's04-closeout.txt']) {
+    assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
+  }
+});
