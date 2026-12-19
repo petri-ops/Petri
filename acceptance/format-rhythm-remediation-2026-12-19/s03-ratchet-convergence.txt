@@ -1,0 +1,22 @@
+# S-03 棘轮收敛（2026-12-20 00:10 · 仅改基线文件；阈值、扫描面、产品代码零改动）
+
+== BEFORE（写入前实测，取自本次收敛前的门禁输出）==
+[gate:silent-catch] PASS（18 文件 / 60 处；基线 279）可下调 56 处
+[gate:console] PASS（25 文件 / 139 处；基线 269）可下调 59 处
+[quality:lint:ledger] warnings production 1447 / test 396 / scripts 528（三域均可下调）
+
+== WRITE ==
+$ node scripts/silent-catch-ratchet.mjs --write
+  [silent-catch] 基线已写入：18 文件 / 60 处
+$ node scripts/console-ratchet.mjs --write
+  [console-ratchet] 基线已写入：25 文件 / 139 处
+$ node scripts/lint-ledger-verify.mjs --update
+  [lint:ledger] 实际违规 170 处 / 台账 99 文件 114 条（逐条相等 114）；warnings 1861（P1299/T235/S327）
+  [lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+
+注：checkJs 基线（131→99，旧口径）随后被 S-04 扩面重写（口径改为只计本仓文件、9 根模块 1,663 处冻结，留因见 test/checkjs-baseline.json expansions），故不入本切片提交。
+
+== AFTER ==
+[gate:silent-catch] [silent-catch] PASS（18 文件 / 60 处；基线 60）
+[gate:console] [console-ratchet] PASS（25 文件 / 139 处；基线 139）
+[quality:lint:ledger] [lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
