@@ -172,7 +172,7 @@ flowchart TB
 | --- | --- | --- | --- |
 | `../petri-kernel` | 6 | `host/packages/<pkg>` → `../../../petri-kernel/packages/<pkg>` | `kernel-repo.pin.json` @ `6cbe9751` + `gate:kernel-repo` |
 | `../petri-host-sdk` | 7 | `host/packages/host-*` → `../../../petri-host-sdk/packages/<pkg>` | `host-sdk-repo.pin.json` @ `827edd9c` + `gate:kernel-repo` |
-| `../petri-runtime-kit` | 1 | `host/packages/runtime-kit` | `runtime-kit-repo.pin.json` @ `9069521c`（v0.1.1）+ `gate:runtime-kit` |
+| `../petri-runtime-kit` | 1 | `host/packages/runtime-kit` | `runtime-kit-repo.pin.json` @ `672ada59`（v0.1.2）+ `gate:runtime-kit` |
 | `../petri-pack-kit` | 1 | `host/packages/pack-sdk` | `pack-kit-repo.pin.json` @ `d860f09a`（v0.1.0）+ `gate:pack-kit` |
 | `../petri-shell-kit` | 2 | `host/packages/electron-*` | `shell-kit-repo.pin.json` @ `fbfd9797`（v0.1.0）+ `gate:shell-kit` |
 | `../petri-skill-kit` | 1 | `host/packages/skill-sdk` | `skill-kit-repo.pin.json` @ `ef52271f`（v0.1.0）+ `gate:skill-kit` |
@@ -180,6 +180,7 @@ flowchart TB
 
 **统一流程**：独立仓改 → `npm run check` 绿 → 本地 commit + tag → 更新 Petri pin（commit + 冻结面 sha）→ 跑对应 pin gate；全部并入 `prebuild` 与 `closeout`。`host/packages` 为 19 个包级符号链接目录；CI/镜像按 kernel 先例用 `.provisioned-from-mirror.json` 供给。
 **维护边界（2026-12-19，S-02 复核）**：`../petri-shell-kit` 维持独立仓（Electron 域、单消费者——仅壳层 `src/` 消费；不并入 `src/`）；**冻结新增**——包集合固定 2 包（`@petri/electron-backend` / `@petri/electron-security` @ 0.1.0）、exports 显式无通配，仅接受缺陷修复与安全修复；任何新增包 / 新增 exports 入口 / 新增能力须 owner 显式裁决，并走「独立仓改 → check → commit/tag → 更新 pin → pin gate」流程。机械守护：`gate:kit-boundary` + `gate:shell-kit` + HK-01 冻结包集断言（`test/cross-layer-stability-2026-12-19.test.mjs`）。
+**独立仓隔离与快照规则（2026-12-19，S-08）**：7 仓同层平级、零跨仓依赖，由 `gate:repo-isolation`（`scripts/repo-isolation-gate.mjs`，并入 closeout）机械守护——扫描 7 仓 `package.json` 与源码，禁跨仓 `@petri/*` 依赖/import 与 sibling 仓路径引用。host-sdk 的 vendored kernel 快照裁决（**R1 选 c**）：维持 self-contained 快照（`packages/vendor.lock.json` 声明 115 文件；白名单只认该范围，源码 sibling 引用唯一例外 `scripts/vendor-sync.mjs` 同步工具），**仅快照范围文件变更才需同步**——门禁逐文件比较 host-sdk 快照与 kernel pin 内容（local `git show <pin>:<rel>` / CI 供给态读 pin 产出的 `packages/`），快照范围外 kernel 变更（如 `kernel-adapters/routing/tool-router.js`）不要求重同步；同步流程：kernel 提交 → host-sdk `npm run vendor:sync` → `npm run check` → commit → 更新 `host-sdk-repo.pin.json`。
 **运行时宿主契约（ADR）**：`storeRoot` · `layout` · `runner` · `verification` · `hooks`；留宿主：wiring、IPC 注册、窗口/菜单/业务、preload `backendConfig`、loader。第二宿主样例 `examples/minimal-host` 证明可脱离 Petri 业务运行。
 
 ## 8. 数据视图
@@ -199,7 +200,7 @@ flowchart TB
 
 ## 10. 治理与质量门禁
 
-- `npm run closeout`：33 项聚合门禁（fail-fast；含 `gate:kernel-boundaries`、`gate:kernel-repo`、`gate:runtime-kit`、`quality:lint`、`knip`、`code-size`、`arch-cycles`、`tracked-consistency`、`post-h9-contracts` 等；`skills:check` 等为报告级，`quality:perf`/`quality:ear` 报告级非阻塞）。
+- `npm run closeout`：36 项聚合门禁（fail-fast；含 `gate:kernel-boundaries`、`gate:kernel-repo`、`gate:repo-isolation`、`gate:runtime-kit`、`quality:lint`、`knip`、`code-size`、`arch-cycles`、`tracked-consistency`、`post-h9-contracts` 等；`skills:check` 等为报告级，`quality:perf`/`quality:ear` 报告级非阻塞）。
 - `npm run test:changed`：`test/impact-map.json` 影响面定向；未知路径 fail-closed 升全量。
 - `docs:check` / `docs:reconcile` / `ui:audit:check` / `hygiene:check` / `skills:check`；观感零代签（`pending_human_eye` 不代签）；收口需证据 + canonical 回写 + `docs:reconcile`。
 - 回归第二次出现即转机械门禁（G6）；单工作包串行，同一时间只有一个 active 包。

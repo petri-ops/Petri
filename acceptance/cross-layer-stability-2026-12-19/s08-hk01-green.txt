@@ -1,0 +1,34 @@
+✔ 壳层 src/ 对 kernel 包 0 引用 (30.3835ms)
+✔ diagnostic-redaction 直引 @petri/std/redaction（dev + packaged） (1.429583ms)
+✔ mcp-server 错误日志走壳层本地 logger（不引 kernel-adapters） (0.212792ms)
+✔ runtime-hotswap-wiring 协议摘要取自 runtime-kit layout.protocolFile (0.869125ms)
+✔ 六件套回写 + 证据落盘 (4.678416ms)
+✔ S-09 plugin 路径：dev PROJECT_ROOT = 仓根，server 装配文件可解析 (107.377083ms)
+✔ S-09 plugin 路径：packaged PROJECT_ROOT = process.resourcesPath（无 host 后缀） (107.587666ms)
+✔ S-09 plugin 路径：plugin-manager 顶层 require 不再断链（MODULE_NOT_FOUND 消除） (119.3ms)
+✔ S-09 台账回写 + 证据落盘 (0.438083ms)
+✔ S-02 shell-kit 边界：维持独立 + 冻结新增落档（2 包 0.1.0） (1.27475ms)
+✔ S-05 frontend 无环（@/ 别名解析 + Tarjan SCC） (91.526125ms)
+✔ S-05 pages/project-workspace 不再被当公共 barrel (78.315208ms)
+✔ S-05 台账回写 + 证据落盘 (0.399792ms)
+✔ S-04 架构门禁：cruise 覆盖 server、R3/R4 指向 server、@/ 可解析（0 违规 0 环） (2715.100125ms)
+✔ S-04 台账回写 + 证据落盘 (0.544333ms)
+✔ S-06 libs 纯共享层：零 server 反向依赖（方向门禁） (4.448417ms)
+✔ S-06 台账回写 + 证据落盘 (0.263208ms)
+✔ S-07 server 子域：无新增双向边（唯一登记留存 helpers→packs） (81.638375ms)
+✔ S-07 死代码/断链 shim 清理 + port-guard 本地化 + 迁移落位 (0.829ms)
+✔ S-07 台账回写 + 证据落盘 (0.325375ms)
+✔ S-03 七仓 19 包挂载矩阵：7 仓 19 链接与 pin 版本一致 (6.136459ms)
+✔ S-03 消费矩阵：四生产层 × 19 包冻结（实际 = 台账） (402.7515ms)
+✔ S-03 台账回写 + 证据落盘 (0.4275ms)
+✔ S-08 七仓隔离门禁：7 仓零跨仓依赖 + host-sdk vendor.lock 白名单（gate:repo-isolation） (1354.512625ms)
+✔ S-08 host-sdk vendor 快照裁决（R1 选 c）+ 同步规则落档 (1322.339708ms)
+✔ S-08 台账回写 + 证据落盘 (2.009625ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6571.746625

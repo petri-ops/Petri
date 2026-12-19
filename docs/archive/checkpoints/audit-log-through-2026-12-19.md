@@ -11,3 +11,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-19T13:03:56.673Z -->
 最后更新：2026-12-19（📋 **CROSS-LAYER-STABILITY-2026-12-19 planned 落档（动态包 · 未开工 · 当前状态）**：用户「先立一个动态包，通过聊天过程加入优化建议，不确定开始的情况下不要动手修复」→ 跨层耦合稳定性优化建议台账（§2 只增）：S-01 壳层 3 处 kernel 边角引用收口 / S-02 shell-kit 独立仓边界复核 / S-03 七仓消费矩阵固化；未开工、不占串行槽位、零产品代码；任何一条开工需 owner 逐条发令。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-19T13:56:34.688Z -->
+最后更新：2026-12-19（✅ **CROSS-LAYER-STABILITY-2026-12-19 S-01 收口（壳层对 kernel 包 0 引用 · 当前状态）**：用户发令「可以的 开整吧」→ 壳层对 kernel 3 处边角引用收口：`diagnostic-redaction` 直引 `@petri/std/redaction`（dev+packaged）；`mcp-server` 删 kernel-adapters logger 改壳层本地 `logError`（stderr）；`runtime-hotswap-wiring` 的 `computeProtocolDigest` 改按 runtime-kit `DEFAULT_LAYOUT.protocolFile` 解析（同文件同 sha256）；HK-01 `test/cross-layer-stability-2026-12-19.test.mjs` 5/5（红→绿）+ `test/diagnostic-redaction.test.mjs` 路径同步 + 定向门 + closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`；动态包 status 仍 planned（S-02~S-08 待裁决）。G0 永久 maintained · G1 进行中（六序按令推进）。）

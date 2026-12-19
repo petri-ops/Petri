@@ -1,6 +1,6 @@
 # 跨层耦合稳定性优化（动态包）— CROSS-LAYER-STABILITY-2026-12-19
 
-> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01、S-09 已收口**（S-01「可以的 开整吧」；S-09「记 S-09 并开始」）；用户「可以的 直接搞完 S02-08」→ S-02、S-04、S-05、S-06、S-07 已收口；用户「开始 S-03」→ S-03 已收口（S-08 待裁决）。
+> 状态：`completed`（动态包 · 逐条发令 · 台账全部清账）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增）。**2026-12-19：S-01~S-09 全部已收口**——S-01「可以的 开整吧」；S-09「记 S-09 并开始」；「可以的 直接搞完 S02-08」→ S-02、S-04、S-05、S-06、S-07；「开始 S-03」→ S-03；「你直接都推下去 没做的搞定就好了」→ S-08（R1 选 c）；本包 `completed`。
 
 - **工作包**：`CROSS-LAYER-STABILITY-2026-12-19`（planned · 动态包 · 跨层相互影响的稳定性问题）
 - **用户发令**：2026-12-19「行后面我是要逐步的解决这些相互影响的稳定性问题，所以你可以先立一个动态包，这个包就是在通过聊天的过程加入优化建议，但是在我不确定开始的情况下 不要动手修复，立包就可以了」
@@ -28,7 +28,7 @@
 | S-05 | 2026-12-19 | frontend `@/` 3 个环 + `pages/project-workspace` 公共 barrel 归位（21 文件 import pages，18 css-only） | 模块边界审计 §3-B | 已收口（2026-12-19，见 §6） |
 | S-06 | 2026-12-19 | `libs → server` 5 条反向依赖收编（`libcore/init.js` 归 server、`agent-workflow`/`g0-baseline` 反向 require 处理）+ 方向门禁 | 模块边界审计 §3-C | 已收口（2026-12-19，见 §6） |
 | S-07 | 2026-12-19 | server 子域双向边收编（helpers↔routes、packs↔routes、packs↔mcp 等）+ 死代码 `branch-context`/断链 shim `owned-backend-supervisor` 清理 + `port-guard` 引 electron-backend 1 处 | 模块边界审计 §3-D | 已收口（2026-12-19，见 §6） |
-| S-08 | 2026-12-19 | 7 独立仓隔离门禁 `gate:repo-isolation`（零跨仓依赖）+ host-sdk vendored kernel 快照（115 文件）裁决与同步规则（原则：同层平级、互不依赖影响） | 模块边界审计 §4 | 待裁决（未开工） |
+| S-08 | 2026-12-19 | 7 独立仓隔离门禁 `gate:repo-isolation`（零跨仓依赖）+ host-sdk vendored kernel 快照（115 文件）裁决与同步规则（原则：同层平级、互不依赖影响） | 模块边界审计 §4 | 已收口（2026-12-19，见 §6） |
 | S-09 | 2026-12-19 | 启动时 plugin load failed：`src/plugin/paths.js` `resolveProjectRoot()` 仍返回 `host`（SERVER-PROMOTE 遗留），4 处下游 `path.join(PROJECT_ROOT,'server',…)` 指向不存在的 `host/server/*`；改为返回仓根（dev）/`process.resourcesPath`（packaged）恢复插件加载 | 2026-12-19 会话核实 | 已收口（2026-12-19，见 §6） |
 
 > 详细证据与复算方法见 `docs/architecture/petri-module-boundary-audit-2026-12-19.md`（2026-12-19 模块边界与独立仓独立性审计）。
@@ -149,3 +149,14 @@
 - **契约测试**：红态 `s03-hk01-red.txt`（22 pass / 1 fail = 台账/证据未落）→ 绿态 `s03-hk01-green.txt`（23/23）。
 - **验证**：HK-01 23/23（红→绿）；`test:changed` 全绿；`docs:check` / `docs:reconcile` / `ui:audit:check` / `hygiene:check` / closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`（S03-REPORT.md + s03-*.txt）。
 - **影响面**：仅测试 + `test/impact-map.json`（note 同步）+ 文档/证据；零产品代码；零新依赖；未动 pin/独立仓。
+
+### S-08 七仓隔离门禁 + host-sdk vendor 快照裁决（R1 选 c）（已收口 · 2026-12-19）
+
+- **用户发令**：2026-12-19「你直接都推下去 没做的搞定就好了」（授权完成剩余 S-08，采纳推荐 R1 选 c）。
+- **R1 裁决（选 c）**：维持 `petri-host-sdk` self-contained vendored kernel 快照（`packages/vendor.lock.json` 声明 115 文件：std 9 / kernel-sdk-ts 6 / kernel 85 / kernel-cli 13 / kernel-adapters/storage/file-storage.js 1 / docs/orch-2 ADR 1）；规则「**仅快照范围文件变更才需同步**」——kernel pin `2ef8a0a → 6cbe975` 两笔只改 `kernel-adapters/routing/tool-router.js`（快照范围外）不要求重同步；快照范围任一文件相对 kernel pin 内容变化即门禁 FAIL，走 kernel 提交 → host-sdk `vendor:sync` → `check` → commit → 更新 pin。实测 115 文件与 kernel pin 内容 sha256 全一致。
+- **gate:repo-isolation**：新增 `scripts/repo-isolation-gate.mjs`（`package.json` 注册并并入 `closeout` 35→36 项）：扫描 7 仓 `package.json`（禁跨仓 `@petri/*` 依赖 / file:/link:/workspace: 外指 / 跨仓包名副本）+ 源码（注释剥离后禁 sibling 仓名/路径引用与跨仓 `@petri/*` import）；白名单 = host-sdk `vendor.lock.json` 115 文件声明范围（+ `scripts/vendor-sync.mjs` 同步工具唯一源码例外）；快照逐文件与 kernel pin 对齐（CI 供给态 packages/ 对齐、docs ADR 计不可比）。
+- **实测**：`ok:true` / 7 仓 / 345 文件 / 0 违规；`vendorLockFiles=115` / `verifiedSnapshotFiles=115`；负测拦截 `../petri-kernel` 与 `@petri/host-sdk` import，注释与自有仓名放行。
+- **契约测试**：HK-01 `test/cross-layer-stability-2026-12-19.test.mjs` 追加 3 断言（23→26），红态 `s08-hk01-red.txt`（23 pass / 3 fail）→ 绿态 `s08-hk01-green.txt`（26/26）。
+- **文档**：架构总览 §7 增「独立仓隔离与快照规则（S-08）」+ §10 closeout 门禁数更新；DOC-REGISTRY 本包 `completed` + phase COMPLETED。
+- **验证**：HK-01 26/26；`test:changed` 全绿；`docs:check` / `docs:reconcile` / `ui:audit:check` / `hygiene:check` / closeout 全绿（含 `gate:repo-isolation`）；证据 `acceptance/cross-layer-stability-2026-12-19/`（S08-REPORT.md + s08-*.txt）。
+- **影响面**：新增 1 门禁脚本 + `package.json` 注册/closeout 接线 + 测试 + `test/impact-map.json` + 文档/证据；零产品代码；零新依赖；未动独立仓/pin。动态包 S-01~S-09 全部清账 → `completed`。

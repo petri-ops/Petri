@@ -621,3 +621,46 @@ test('S-03 台账回写 + 证据落盘', () => {
     assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
   }
 });
+
+// ── S-08 七仓隔离门禁 + host-sdk vendor 快照裁决（R1 选 c） ─────────────────
+test('S-08 七仓隔离门禁：7 仓零跨仓依赖 + host-sdk vendor.lock 白名单（gate:repo-isolation）', async () => {
+  const { scanRepoIsolation, findSourceViolations } = await import('../scripts/repo-isolation-gate.mjs');
+  const result = scanRepoIsolation();
+  assert.equal(result.ok, true, `隔离门禁违规：\n${result.violations.join('\n')}`);
+  assert.deepEqual(result.violations, []);
+  assert.equal(result.reposScanned.length, 7, '扫描 7 独立仓');
+  assert.equal(result.vendorLockFiles, 115, 'host-sdk vendor.lock 声明 115 文件');
+  assert.equal(result.verifiedSnapshotFiles + result.uncomparableSnapshotFiles, 115, '快照 115 文件逐文件与 kernel pin 对齐');
+  assert.deepEqual(result.whitelistedSiblingRefFiles, ['petri-host-sdk/scripts/vendor-sync.mjs'], '源码 sibling 引用唯一例外=vendor-sync 同步工具');
+  const own = new Set(['@petri/runtime-kit']);
+  assert.ok(findSourceViolations('petri-runtime-kit', 'x.js', "require('../petri-kernel/index.js')", own).length > 0, 'sibling 路径被拦截');
+  assert.ok(findSourceViolations('petri-runtime-kit', 'x.js', "import { x } from '@petri/host-sdk';", own).length > 0, '跨仓 @petri import 被拦截');
+  assert.equal(findSourceViolations('petri-runtime-kit', 'x.js', "// ../petri-kernel 注释\nconst t = 'petri-runtime-kit-tmp';\nmodule.exports = t;", own).length, 0, '注释与自有仓名放行');
+  const pkg = JSON.parse(read('package.json'));
+  assert.equal(pkg.scripts['gate:repo-isolation'], 'node scripts/repo-isolation-gate.mjs');
+  assert.match(pkg.scripts.closeout, /--gate gate:repo-isolation/, 'closeout 纳入 gate:repo-isolation');
+});
+
+test('S-08 host-sdk vendor 快照裁决（R1 选 c）+ 同步规则落档', async () => {
+  const arch = read('docs/architecture/petri-architecture-overview-2026-12-17.md');
+  assert.match(arch, /仅快照范围文件变更才需同步/, '架构总览记录 R1-c 同步规则');
+  assert.match(arch, /gate:repo-isolation/, '架构总览记录隔离门禁');
+  const plan = read('docs/cross-layer-stability-plan-2026-12-19.md');
+  assert.match(plan, /R1 选 c/, 'plan 记录 R1 裁决选 c');
+  assert.match(plan, /仅快照范围文件变更才需同步/, 'plan 记录同步规则');
+  const { scanRepoIsolation } = await import('../scripts/repo-isolation-gate.mjs');
+  const result = scanRepoIsolation();
+  assert.equal(result.ok, true, '隔离门禁通过（含快照 vs kernel pin 内容一致）');
+  assert.equal(result.vendorLockFiles, 115);
+});
+
+test('S-08 台账回写 + 证据落盘', () => {
+  const plan = read('docs/cross-layer-stability-plan-2026-12-19.md');
+  assert.match(plan, /S-08[^\n]*已收口/, 'plan 台账 S-08 已收口');
+  assert.match(plan, /状态：`completed`/, '动态包全部清账 → completed');
+  for (const f of ['S08-REPORT.md', 's08-hk01-red.txt', 's08-hk01-green.txt', 's08-closeout.txt']) {
+    assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
+  }
+  const doc = JSON.parse(read('docs/DOC-REGISTRY.json')).documents.find((d) => d.path === 'docs/cross-layer-stability-plan-2026-12-19.md');
+  assert.equal(doc.status, 'completed', 'DOC-REGISTRY 动态包 completed');
+});

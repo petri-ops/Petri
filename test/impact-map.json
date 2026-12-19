@@ -10106,11 +10106,12 @@
     },
     {
       "id": "cross-layer-stability",
-      "note": "CROSS-LAYER-STABILITY-2026-12-19：S-01 壳层对 kernel 边角引用收口；S-09 启动时 plugin load failed 修复（resolveProjectRoot 返回仓根）；S-05 frontend 3 环消除 + pages barrel 归位；S-04 架构门禁修复（CRUISE_TARGETS 补 server + R3/R4 ^server + tsConfig @/ 解析）；S-06 libs→server 反向依赖收编（init→server/boot、project-run-layout→server/domain、agent-workflow 注入 server 直调）+ 方向门禁；S-07 server 子域双向边收编（8 对归零、helpers↔packs 唯一登记留存）+ 死代码/断链 shim 清理 + port-guard 本地化；S-03 七仓 19 包真实消费矩阵机械核对（挂载矩阵 + 四生产层×19 包冻结 + runtime-probe 探针清单）。",
+      "note": "CROSS-LAYER-STABILITY-2026-12-19：S-01 壳层对 kernel 边角引用收口；S-09 启动时 plugin load failed 修复（resolveProjectRoot 返回仓根）；S-05 frontend 3 环消除 + pages barrel 归位；S-04 架构门禁修复（CRUISE_TARGETS 补 server + R3/R4 ^server + tsConfig @/ 解析）；S-06 libs→server 反向依赖收编（init→server/boot、project-run-layout→server/domain、agent-workflow 注入 server 直调）+ 方向门禁；S-07 server 子域双向边收编（8 对归零、helpers↔packs 唯一登记留存）+ 死代码/断链 shim 清理 + port-guard 本地化；S-03 七仓 19 包真实消费矩阵机械核对（挂载矩阵 + 四生产层×19 包冻结 + runtime-probe 探针清单）；S-08 七仓隔离门禁 gate:repo-isolation（零跨仓依赖 + host-sdk vendor.lock 115 文件快照与 kernel pin 逐文件对齐；R1 选 c 仅快照范围文件变更才需同步）。",
       "patterns": [
         "docs/cross-layer-stability-plan-2026-12-19.md",
         "acceptance/cross-layer-stability-2026-12-19/**",
         "test/cross-layer-stability-2026-12-19.test.mjs",
+        "scripts/repo-isolation-gate.mjs",
         "src/diagnostic-redaction.js",
         "src/mcp-server.js",
         "src/main/runtime-hotswap-wiring.js",
@@ -10155,6 +10156,17 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "cross-layer-stability-repo-isolation",
+      "note": "CROSS-LAYER-STABILITY-2026-12-19 S-08：scripts/repo-isolation-gate.mjs 脚本分类（恰好一规则）；契约=test/cross-layer-stability-2026-12-19.test.mjs。",
+      "patterns": [
+        "scripts/repo-isolation-gate.mjs"
+      ],
+      "tests": [
+        "test/cross-layer-stability-2026-12-19.test.mjs"
+      ],
+      "classifiesScripts": true
     }
   ]
 }

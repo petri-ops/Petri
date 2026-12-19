@@ -6193,21 +6193,20 @@
       "id": "CROSS-LAYER-STABILITY-2026-12-19",
       "path": "docs/cross-layer-stability-plan-2026-12-19.md",
       "kind": "work-package",
-      "status": "planned",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "cross-layer-stability",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
+      "phase": "COMPLETED",
       "tags": [
         "stability",
         "cross-layer",
         "dynamic-package",
-        "planned",
-        "owner-gated",
         "work-package"
       ],
       "registeredAt": "2026-12-19",
-      "notes": "跨层耦合稳定性优化（动态包 · planned · 逐条发令）：用户 2026-12-19「先立一个动态包，通过聊天过程加入优化建议，不确定开始的情况下不要动手修复」。§2 建议台账只增（S-01~S-09）；已收口：S-01（壳层对 kernel 包 0 引用）、S-09（plugin load failed 修复）、S-02（shell-kit 边界复核：维持独立 + 冻结新增）、S-05（frontend 3 环消除 + pages barrel 归位）、S-04（架构门禁修复：CRUISE_TARGETS 补 server + @/ 解析，0 违规 0 环）、S-06（libs→server 反向依赖收编 + 方向门禁：init→server/boot、project-run-layout→server/domain、agent-workflow 注入 server 直调、barrel 仅 configure）、S-07（server 子域双向边收编：8 对归零、helpers↔packs 唯一登记留存；死代码 branch-context / 断链 shim owned-backend-supervisor 清理；port-guard 本地化；版本号收编 schema-versions）、S-03（七仓 19 包消费矩阵机械核对：挂载矩阵 7 仓 19 链接 6/7/1/1/2/1/1 + 四生产层×19 包冻结 + runtime-probe 12 包探针）；HK-01 test/cross-layer-stability-2026-12-19.test.mjs 23/23（红→绿）；证据 acceptance/cross-layer-stability-2026-12-19/。S-08 待裁决；不占串行槽位。G0 永久 maintained · G1 进行中（六序按令推进）。",
+      "notes": "跨层耦合稳定性优化（动态包 · completed · S-01~S-09 全部清账）：用户 2026-12-19「先立一个动态包，通过聊天过程加入优化建议，不确定开始的情况下不要动手修复」。§2 建议台账只增（S-01~S-09）；已收口：S-01（壳层对 kernel 包 0 引用）、S-09（plugin load failed 修复）、S-02（shell-kit 边界复核：维持独立 + 冻结新增）、S-05（frontend 3 环消除 + pages barrel 归位）、S-04（架构门禁修复：CRUISE_TARGETS 补 server + @/ 解析，0 违规 0 环）、S-06（libs→server 反向依赖收编 + 方向门禁）、S-07（server 子域双向边收编：8 对归零、helpers↔packs 唯一登记留存；死代码/断链 shim 清理；port-guard 本地化；版本号收编 schema-versions）、S-03（七仓 19 包消费矩阵机械核对：挂载矩阵 + 四生产层×19 包冻结 + runtime-probe 12 包探针）、S-08（七仓隔离门禁 gate:repo-isolation：7 仓零跨仓依赖 + host-sdk vendor.lock 115 文件白名单/快照与 kernel pin 逐文件对齐；R1 选 c：仅快照范围文件变更才需同步）；HK-01 test/cross-layer-stability-2026-12-19.test.mjs 26/26（红→绿）；证据 acceptance/cross-layer-stability-2026-12-19/。不占串行槽位。G0 永久 maintained · G1 进行中（六序按令推进）。",
       "lastVerifiedAt": "2026-12-19"
     },
     {
