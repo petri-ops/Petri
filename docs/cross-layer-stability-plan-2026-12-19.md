@@ -24,6 +24,13 @@
 | S-01 | 2026-12-19 | 壳层对 kernel 的 3 处边角引用收口：`diagnostic-redaction` 直引 `@petri/std/redaction`；`logger` 与 protocol 摘要评估改引 `@petri/std` 或就近壳层工具；目标壳层对 kernel 包 0 引用 | 2026-12-19 结构梳理 | 待裁决（未开工） |
 | S-02 | 2026-12-19 | `petri-shell-kit` 独立仓边界复核：Electron 域、单消费者（壳层 10 文件 + server 1 处 port-guard）；评估维持独立 / 回并 `src/`，以及是否停止新增 | 2026-12-19 结构梳理 | 待裁决（未开工） |
 | S-03 | 2026-12-19 | 「七仓 19 包真实消费矩阵」固化为机械核对（文档或测试），防止后续再凭印象误判（如 kernel → 壳层） | 2026-12-19 结构梳理 | 待裁决（未开工） |
+| S-04 | 2026-12-19 | 架构门禁修复：`CRUISE_TARGETS` 加 `server`；R3/R4 `^host`→`^server`；depcruise 配 tsconfig paths 解 `@/`（1341 未解析）；修正口径试跑 0 违规 0 环 | 模块边界审计 §3-A | 待裁决（未开工） |
+| S-05 | 2026-12-19 | frontend `@/` 3 个环 + `pages/project-workspace` 公共 barrel 归位（21 文件 import pages，18 css-only） | 模块边界审计 §3-B | 待裁决（未开工） |
+| S-06 | 2026-12-19 | `libs → server` 5 条反向依赖收编（`libcore/init.js` 归 server、`agent-workflow`/`g0-baseline` 反向 require 处理）+ 方向门禁 | 模块边界审计 §3-C | 待裁决（未开工） |
+| S-07 | 2026-12-19 | server 子域双向边收编（helpers↔routes、packs↔routes、packs↔mcp 等）+ 死代码 `branch-context`/断链 shim `owned-backend-supervisor` 清理 + `port-guard` 引 electron-backend 1 处 | 模块边界审计 §3-D | 待裁决（未开工） |
+| S-08 | 2026-12-19 | 7 独立仓隔离门禁 `gate:repo-isolation`（零跨仓依赖）+ host-sdk vendored kernel 快照（115 文件）裁决与同步规则（原则：同层平级、互不依赖影响） | 模块边界审计 §4 | 待裁决（未开工） |
+
+> 详细证据与复算方法见 `docs/architecture/petri-module-boundary-audit-2026-12-19.md`（2026-12-19 模块边界与独立仓独立性审计）。
 
 ## 3. 动态包规则
 

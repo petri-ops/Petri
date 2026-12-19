@@ -102,6 +102,8 @@ flowchart TB
 
 依赖方向：**上层可依赖下层，反向禁止**；`kernel` 严格零宿主依赖，`kernel-adapters` 只经显式依赖注入触达宿主；边界由 `gate:kernel-boundaries` 守护。
 
+**7 独立仓同层原则（2026-12-19 owner 裁决）**：7 个独立仓（kernel / host-sdk / runtime-kit / pack-kit / shell-kit / skill-kit / copilot-ui）在架构层面同属 SDK 层、互为平级 peer，**互不依赖、互不影响**；宿主（Petri）是唯一组合点。§4/§7 的 ⑤⑥⑦ 为用途分组而非依赖层级。审计见 `docs/architecture/petri-module-boundary-audit-2026-12-19.md`。
+
 ## 5. 关键运行视图（C4-L3 / 动态）
 
 ### 5.1 一次对话（业务请求链）

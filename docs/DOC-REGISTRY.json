@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 286,
+    "documentCount": 287,
     "lastUpdated": "2026-12-19",
-    "managedMarkdown": 258
+    "managedMarkdown": 259
   },
   "documents": [
     {
@@ -6208,6 +6208,26 @@
       ],
       "registeredAt": "2026-12-19",
       "notes": "跨层耦合稳定性优化（动态包 · planned 未开工 · 只登记建议不动手）：用户 2026-12-19「先立一个动态包，通过聊天过程加入优化建议，不确定开始的情况下不要动手修复」。§2 建议台账只增（聊天追加）；初始 S-01 壳层 3 处 kernel 边角引用收口 / S-02 shell-kit 独立仓边界复核 / S-03 七仓消费矩阵固化。不占串行槽位；任何一条开工需 owner 逐条发令；零产品代码。G0 永久 maintained · G1 进行中（六序按令推进）。"
+    },
+    {
+      "id": "PETRI-MODULE-BOUNDARY-AUDIT-2026-12-19",
+      "path": "docs/architecture/petri-module-boundary-audit-2026-12-19.md",
+      "kind": "audit",
+      "status": "reference",
+      "canonical": true,
+      "truthDomain": "petri-module-boundary-audit",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-19",
+      "lastVerifiedAt": "2026-12-19",
+      "tags": [
+        "architecture",
+        "audit",
+        "module-boundary",
+        "repo-isolation",
+        "advisory"
+      ],
+      "notes": "2026-12-19 模块边界与独立仓独立性审计（advisory 只读，基线 c141fb702）：① 大分层干净（frontend↔server 零源码互引；server→src 仅 4 条 env-coordinator 登记桥）；② 4 类「混在一起」问题——A 架构门禁失真（arch-cruise CRUISE_TARGETS 无 server → 647 文件/869 模块漏扫，R3/R4 ^host 空转；修正口径试跑 0 违规 0 环）、B frontend @/ 别名 1341 条未解析 → 3 个环 + pages/project-workspace 被当公共 barrel（21 文件 import pages）、C libs→server 5 条反向依赖（3 文件）、D server 子域双向穿插 + 死代码 branch-context/断链 shim owned-backend-supervisor + 迁移双写（有门禁）；③ 7 独立仓独立性实测：跨仓源码依赖 0、跨仓 @petri 依赖 0、各仓独立 check + 边界门禁 PASS；唯一混入点 = host-sdk vendored kernel 快照 115 文件（vendor.lock 锁定，sourceCommit 2ef8a0a 落后 kernel pin 6cbe975 2 提交但改动不在快照范围）；④ 原则（用户 2026-12-19）：独立仓要独立、同层平级、不相互依赖影响；候选包 ARCH-GATE-REPAIR / ARCH-BOUNDARY-CLEANUP / REPO-ISOLATION-GATE 待发令。零产品代码。"
     }
   ],
   "lastUpdated": "2026-12-19"
