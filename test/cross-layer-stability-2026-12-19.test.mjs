@@ -13,6 +13,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { computeProtocolDigest } from '../src/main/runtime-hotswap-wiring.js';
@@ -90,6 +91,75 @@ test('六件套回写 + 证据落盘', () => {
   assert.match(read('docs/next-steps-roadmap.md'), /CROSS-LAYER-STABILITY-2026-12-19/);
   assert.match(read('docs/project-workspace-handoff.md'), /CROSS-LAYER-STABILITY-2026-12-19/);
   for (const f of ['REPORT.md', 'hk01-red.txt', 'hk01-green.txt', 'targeted-tests.txt']) {
+    assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
+  }
+});
+
+// ── S-09 启动时 plugin load failed：src/plugin/paths.js resolveProjectRoot 仍指向 host/（SERVER-PROMOTE 遗留）──
+
+test('S-09 plugin 路径：dev PROJECT_ROOT = 仓根，server 装配文件可解析', () => {
+  const script = [
+    "const path = require('path');",
+    "const p = require('./src/plugin/paths.js');",
+    "process.stdout.write('S09_JSON:' + JSON.stringify({",
+    "  projectRoot: p.PROJECT_ROOT,",
+    "  pluginLoader: path.join(p.PROJECT_ROOT, 'server', 'plugin-loader.js'),",
+    "  config: path.join(p.PROJECT_ROOT, 'server', 'config.js'),",
+    "}) + '\\n');",
+  ].join('\n');
+  const r = spawnSync(process.execPath, ['-e', script], {
+    cwd: ROOT,
+    env: { ...process.env, PETRI_LOCAL_DATA_DIR: '/tmp/petri-s09-test' },
+    encoding: 'utf8',
+  });
+  assert.equal(r.status, 0, r.stderr);
+  const line = r.stdout.split('\n').find((l) => l.startsWith('S09_JSON:'));
+  assert.ok(line, '子进程输出 S09_JSON');
+  const out = JSON.parse(line.slice('S09_JSON:'.length));
+  assert.equal(out.projectRoot, ROOT, 'dev PROJECT_ROOT 应为仓根（不再指向 host/）');
+  assert.ok(fs.existsSync(out.pluginLoader), 'server/plugin-loader.js 可解析');
+  assert.ok(fs.existsSync(out.config), 'server/config.js 可解析');
+});
+
+test('S-09 plugin 路径：packaged PROJECT_ROOT = process.resourcesPath（无 host 后缀）', () => {
+  const script = [
+    "const electronId = require.resolve('electron');",
+    "require.cache[electronId] = { id: electronId, filename: electronId, loaded: true, exports: { app: { isPackaged: true, getPath: () => '/tmp' } } };",
+    "process.resourcesPath = '/Applications/Petri.app/Contents/Resources';",
+    "const p = require('./src/plugin/paths.js');",
+    "process.stdout.write('S09_JSON:' + JSON.stringify({ projectRoot: p.PROJECT_ROOT }) + '\\n');",
+  ].join('\n');
+  const r = spawnSync(process.execPath, ['-e', script], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const line = r.stdout.split('\n').find((l) => l.startsWith('S09_JSON:'));
+  assert.ok(line, '子进程输出 S09_JSON');
+  assert.equal(
+    JSON.parse(line.slice('S09_JSON:'.length)).projectRoot,
+    '/Applications/Petri.app/Contents/Resources',
+    'packaged PROJECT_ROOT 应为 resourcesPath（server/ 在 Resources/server）',
+  );
+});
+
+test('S-09 plugin 路径：plugin-manager 顶层 require 不再断链（MODULE_NOT_FOUND 消除）', () => {
+  const script = [
+    "const p = require('./src/plugin-manager.js');",
+    "process.stdout.write('S09_JSON:' + JSON.stringify({ loadAllPlugins: typeof p.loadAllPlugins }) + '\\n');",
+  ].join('\n');
+  const r = spawnSync(process.execPath, ['-e', script], {
+    cwd: ROOT,
+    env: { ...process.env, PETRI_LOCAL_DATA_DIR: '/tmp/petri-s09-test' },
+    encoding: 'utf8',
+  });
+  assert.equal(r.status, 0, r.stderr);
+  const line = r.stdout.split('\n').find((l) => l.startsWith('S09_JSON:'));
+  assert.ok(line, '子进程输出 S09_JSON');
+  assert.equal(JSON.parse(line.slice('S09_JSON:'.length)).loadAllPlugins, 'function', 'plugin-manager 导出 loadAllPlugins');
+});
+
+test('S-09 台账回写 + 证据落盘', () => {
+  const plan = read('docs/cross-layer-stability-plan-2026-12-19.md');
+  assert.match(plan, /S-09[^\n]*已收口/, 'plan 台账 S-09 已收口');
+  for (const f of ['S09-REPORT.md', 's09-hk01-red.txt', 's09-hk01-green.txt', 's09-targeted-tests.txt']) {
     assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
   }
 });

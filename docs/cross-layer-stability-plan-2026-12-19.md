@@ -1,6 +1,6 @@
 # 跨层耦合稳定性优化（动态包）— CROSS-LAYER-STABILITY-2026-12-19
 
-> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01 已收口**（用户发令「可以的 开整吧」），S-02~S-08 仍待裁决（未开工）。
+> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01、S-09 已收口**（S-01「可以的 开整吧」；S-09「记 S-09 并开始」），S-02~S-08 仍待裁决（未开工）。
 
 - **工作包**：`CROSS-LAYER-STABILITY-2026-12-19`（planned · 动态包 · 跨层相互影响的稳定性问题）
 - **用户发令**：2026-12-19「行后面我是要逐步的解决这些相互影响的稳定性问题，所以你可以先立一个动态包，这个包就是在通过聊天的过程加入优化建议，但是在我不确定开始的情况下 不要动手修复，立包就可以了」
@@ -29,6 +29,7 @@
 | S-06 | 2026-12-19 | `libs → server` 5 条反向依赖收编（`libcore/init.js` 归 server、`agent-workflow`/`g0-baseline` 反向 require 处理）+ 方向门禁 | 模块边界审计 §3-C | 待裁决（未开工） |
 | S-07 | 2026-12-19 | server 子域双向边收编（helpers↔routes、packs↔routes、packs↔mcp 等）+ 死代码 `branch-context`/断链 shim `owned-backend-supervisor` 清理 + `port-guard` 引 electron-backend 1 处 | 模块边界审计 §3-D | 待裁决（未开工） |
 | S-08 | 2026-12-19 | 7 独立仓隔离门禁 `gate:repo-isolation`（零跨仓依赖）+ host-sdk vendored kernel 快照（115 文件）裁决与同步规则（原则：同层平级、互不依赖影响） | 模块边界审计 §4 | 待裁决（未开工） |
+| S-09 | 2026-12-19 | 启动时 plugin load failed：`src/plugin/paths.js` `resolveProjectRoot()` 仍返回 `host`（SERVER-PROMOTE 遗留），4 处下游 `path.join(PROJECT_ROOT,'server',…)` 指向不存在的 `host/server/*`；改为返回仓根（dev）/`process.resourcesPath`（packaged）恢复插件加载 | 2026-12-19 会话核实 | 已收口（2026-12-19，见 §6） |
 
 > 详细证据与复算方法见 `docs/architecture/petri-module-boundary-audit-2026-12-19.md`（2026-12-19 模块边界与独立仓独立性审计）。
 
@@ -61,3 +62,12 @@
 - **契约测试**：`test/cross-layer-stability-2026-12-19.test.mjs` 5 断言（壳层 src/ kernel 包 0 引用 / diagnostic-redaction 直引 std / mcp-server 本地 logger / wiring protocolFile 摘要 / 六件套回写）；`test/diagnostic-redaction.test.mjs` 路径断言同步 std。
 - **验证**：HK-01 红→绿；`test:changed` 定向 + `docs:check` / `docs:reconcile` / `ui:audit:check` / `hygiene:check` / closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`。
 - **影响面**：仅壳层 3 文件 + 测试；行为不变（脱敏原语同源、错误日志同 stderr、协议摘要同值）；零新依赖；未动 server / 独立仓 / pin。
+
+### S-09 启动时 plugin load failed（resolveProjectRoot 指向 host/ 断链）（已收口 · 2026-12-19）
+
+- **用户发令**：2026-12-19「记 S-09 并开始」。
+- **根因**：`src/plugin/paths.js` `resolveProjectRoot()` 仍返回 `host`（dev `path.resolve(__dirname,'..','..','host')`；packaged `path.join(process.resourcesPath,'host')`）。SERVER-PROMOTE 后 `host/` 只剩 README.md + packages，`server/` 在仓根（打包态 `Resources/server`）；下游 4 处 `path.join(PROJECT_ROOT,'server',…)`（`plugin-manager.js:92` / `installed.js:20` / `uninstall.js:37` 的 `plugin-loader.js`；`paths.js:101` 的 `server/config`）全部断链 → `src/main/_plugin-loader.js` 捕获并打印 `[desktop] plugin load failed: Cannot find module '.../host/server/plugin-loader.js'`。
+- **改动**：`resolveProjectRoot()` 改为返回仓根——dev `path.resolve(__dirname,'..','..')`、packaged `process.resourcesPath`（与 `src/main/core-utils.js` 的 `_PROJECT_ROOT` 同语义）；4 处下游调用无需改动。
+- **契约测试**：`test/cross-layer-stability-2026-12-19.test.mjs` 追加 4 断言（dev PROJECT_ROOT=仓根且 `server/plugin-loader.js`/`server/config.js` 可解析；packaged PROJECT_ROOT=`resourcesPath` 无 host 后缀；`plugin-manager` 顶层 require 不再 `MODULE_NOT_FOUND`；台账回写+证据落盘）。
+- **验证**：HK-01 红→绿（S-01 5 断言 + S-09 4 断言）；定向测试 + `docs:check` / `docs:reconcile` / `ui:audit:check` / `hygiene:check` / closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`（S09-REPORT.md + s09-*.txt）。
+- **影响面**：仅 `src/plugin/paths.js` 1 函数 + 契约测试 + 映射/文档/证据；插件加载恢复（行为修复）；零新依赖；未动 server / 独立仓 / pin。

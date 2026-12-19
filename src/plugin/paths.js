@@ -50,8 +50,11 @@ function resolveLibsDir() {
 }
 
 function resolveProjectRoot() {
-  if (app && app.isPackaged && process.resourcesPath) return path.join(process.resourcesPath, 'host');
-  return path.resolve(__dirname, '..', '..', 'host');
+  // 仓根：server/ 自 SERVER-PROMOTE（2026-12-18）起与 src/、frontend/ 平级；
+  // 下游只用 PROJECT_ROOT 拼 server/*（plugin-loader.js / config.js），
+  // 语义与 src/main/core-utils.js 的 _PROJECT_ROOT 一致（dev=仓根，packaged=Resources）。
+  if (app && app.isPackaged && process.resourcesPath) return process.resourcesPath;
+  return path.resolve(__dirname, '..', '..');
 }
 
 // Constants module-level so install/teardown code reads them once.
