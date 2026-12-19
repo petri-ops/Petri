@@ -20,7 +20,7 @@ const { requireTrustedDesktopOrigin } = require('../helpers/local-request-bounda
 const { adjudicateImportSource } = require('../helpers/ui/drag-source-roots');
 const { contentTypeFor } = require('../helpers/web/content-type');
 const workspaceGateway = require('../helpers/workspace-gateway');
-const { clampInteger } = require('../agent-tools/workspace-tools/internals'); // W8-15
+const { clampInteger } = require('../helpers/agent/workspace-tools-internals'); // W8-15
 const TEMP_DIR = config.tempDir || '/tmp/petri-tmp';
 
 

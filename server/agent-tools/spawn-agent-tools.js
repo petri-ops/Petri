@@ -1,6 +1,6 @@
 'use strict';
 const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('../helpers/agent-task-event-limits'); // post-H9 K2/K-12: 全量回放上限具名单源
-const { clampInteger } = require('./workspace-tools/internals'); // W8-15
+const { clampInteger } = require('../helpers/agent/workspace-tools-internals'); // W8-15
 
 /**
  * BLOCK-49 — 多 Agent 派生工具面（spawn_agent / list_agents / wait_agent）
@@ -347,7 +347,7 @@ async function spawn_agent(args, ctx) {
     try {
       // 已知工具名取 tool-metadata（与 defs 四件套由完备性门禁对齐）——
       // 不 require tool-defs：会把 registry → spawn-agent-tools → tool-defs 连成新环。
-      const knownNames = Object.keys(require('./tool-metadata').TOOL_METADATA);
+      const knownNames = Object.keys(require('../helpers/agent/tool-metadata').TOOL_METADATA);
       toolPolicyDiagnostics = toolFilter.policyDiagnostics(toolPolicy, knownNames);
     } catch {
       toolPolicyDiagnostics = [];

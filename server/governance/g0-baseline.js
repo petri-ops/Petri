@@ -69,14 +69,20 @@ function parseMajor(version) {
 }
 
 function currentContractVersions() {
-  const taskSpec = require('../domain/scientific-task-spec');
-  const workflow = require('../domain/agent-workflow');
+  // S-07（2026-12-19）：域契约版本号统一取自 libs/libcore/schema-versions 单一登记处
+  // （governance 不再 require domain，消除 governance→domain 反向边）。
+  const {
+    SCIENTIFIC_TASK_SPEC_VERSION,
+    CONVERSATION_CONTEXT_ENVELOPE_VERSION,
+    CONTEXT_CHECKPOINT_VERSION,
+    AGENT_WORKFLOW_TEMPLATE_VERSION,
+    DELIVERY_MANIFEST_VERSION,
+    REPLAY_PACKAGE_VERSION,
+    ARTIFACT_PROFILE_SCHEMA_VERSION,
+  } = require('../../libs/libcore/schema-versions');
   const loopContract = require('../../host/packages/kernel/loop/loop-contract.js');
   const loopCheckpoint = require('../../host/packages/kernel/loop/loop-checkpoint.js');
-  const delivery = require('../domain/delivery-manifest');
-  const replay = require('../domain/scientific-replay-package');
   const resources = require('../../libs/libcore/runtime-resource-snapshot');
-  const artifactProfiles = require('../domain/artifact-profiles');
   const truthProjection = require('./g0-truth-projection');
   const durableState = require('./g0-durable-state');
   const scientificAccuracyModule = require('./g0-scientific-accuracy');
@@ -86,24 +92,18 @@ function currentContractVersions() {
   const observableExperienceModule = require('./g0-observable-experience');
   const resilienceLabModule = require('./g0-resilience-lab');
   const evolutionPipelineModule = require('./g0-evolution-pipeline');
-  const artifactProfileVersions = Object.values(artifactProfiles.ARTIFACT_PROFILES || {})
-    .map((profile) => Number(profile.schemaVersion))
-    .filter(Number.isInteger);
-
   return {
-    scientificTaskSpec: taskSpec.SCIENTIFIC_TASK_SPEC_VERSION,
-    conversationContextEnvelope: taskSpec.CONVERSATION_CONTEXT_ENVELOPE_VERSION,
-    contextCheckpoint: taskSpec.CONTEXT_CHECKPOINT_VERSION,
-    agentWorkflowTemplate: workflow.AGENT_WORKFLOW_TEMPLATE_VERSION,
+    scientificTaskSpec: SCIENTIFIC_TASK_SPEC_VERSION,
+    conversationContextEnvelope: CONVERSATION_CONTEXT_ENVELOPE_VERSION,
+    contextCheckpoint: CONTEXT_CHECKPOINT_VERSION,
+    agentWorkflowTemplate: AGENT_WORKFLOW_TEMPLATE_VERSION,
     loopContract: loopContract.LOOP_CONTRACT_VERSION,
     loopCheckpoint: loopCheckpoint.CHECKPOINT_VERSION,
     loopContextEnvelope: loopCheckpoint.ENVELOPE_VERSION,
-    deliveryManifest: delivery.DELIVERY_MANIFEST_VERSION,
-    replayPackage: replay.REPLAY_PACKAGE_VERSION,
+    deliveryManifest: DELIVERY_MANIFEST_VERSION,
+    replayPackage: REPLAY_PACKAGE_VERSION,
     runtimeResourceSnapshot: resources.SNAPSHOT_VERSION,
-    artifactProfile: artifactProfileVersions.length > 0
-      ? Math.max(...artifactProfileVersions)
-      : null,
+    artifactProfile: ARTIFACT_PROFILE_SCHEMA_VERSION,
     pluginManifest: 1,
     projectBaselineRecord: PROJECT_BASELINE_RECORD_VERSION,
     truthProjection: truthProjection.TRUTH_PROJECTION_VERSION,

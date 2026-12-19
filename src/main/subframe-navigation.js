@@ -12,7 +12,7 @@ function trustedFrameOrigins() {
 
 function classifySubframeNavigation(urlText) {
   const { resolveCore } = require('./core-utils');
-  const { adjudicateFrameNavigation } = require(resolveCore('server', 'agent-tools', 'security-boundaries'));
+  const { adjudicateFrameNavigation } = require(resolveCore('server', 'helpers', 'agent', 'security-boundaries'));
   return classify(urlText, {
     genUiScheme: 'petri-genui',
     trustedOrigins: [...trustedFrameOrigins()],

@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { redactSensitiveValue } = require('../../host/packages/kernel/lib/redaction.js');
-const { ARTIFACT_SCHEMA_VERSION } = require('../../libs/libcore/schema-versions');
+const { ARTIFACT_SCHEMA_VERSION, REPLAY_PACKAGE_VERSION } = require('../../libs/libcore/schema-versions');
 const {
   stableStringify,
   validateContextCheckpoint,
@@ -17,7 +17,6 @@ const { createDeliveryManifest } = require('./delivery-manifest');
 // The v1 manifest already carries these fields. Its verifier now binds every
 // field (apart from its own digest) and the exact on-disk inventory, so an
 // edited manifest cannot silently redefine the package it describes.
-const REPLAY_PACKAGE_VERSION = 1;
 const REPLAY_DRIFT_KINDS = Object.freeze([
   'input_drift',
   'environment_drift',

@@ -53,7 +53,7 @@ const SOURCE_FILES = Object.freeze([
   'src/migrations/004_git_repository_consent.sql',
   'server/helpers/ai-settings.js',
   'server/agent-runner.js',
-  'server/agent-tools/agent-loop-control.js',
+  'server/helpers/agent/agent-loop-control.js',
   'server/packs/result/result-context-binding.js',
   'server/routes/ai-agent.js',
   'frontend/src/pages/project-workspace.tsx',

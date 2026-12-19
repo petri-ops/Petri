@@ -153,7 +153,7 @@ test('BLOCK-244 循环防护阈值可用 env 覆盖', () => {  resetPolicy();
 });
 
 test('BLOCK-244 同参重复归属：有审批通道时交给 loop_guard，无审批通道保持硬停', () => {
-  const { createAgentToolCallController } = require(resolve(root, 'server', 'agent-tools', 'agent-loop-control.js'));
+  const { createAgentToolCallController } = require(resolve(root, 'server', 'helpers', 'agent', 'agent-loop-control.js'));
   const rawCall = (id) => ({ id, type: 'function', function: { name: 'workspace_exec', arguments: '{"command":"echo hi"}' } });
 
   const unattended = createAgentToolCallController();
@@ -170,7 +170,7 @@ test('BLOCK-244 同参重复归属：有审批通道时交给 loop_guard，无�
 });
 
 test('BLOCK-244 归属交接：审批通道在位时同参重复交给 loop_guard，无人值守仍硬停', () => {
-  const { createAgentToolCallController } = require(resolve(root, 'server', 'agent-tools', 'agent-loop-control.js'));
+  const { createAgentToolCallController } = require(resolve(root, 'server', 'helpers', 'agent', 'agent-loop-control.js'));
   const rawCall = (index, prefix) => ({
     id: `${prefix}_${index}`,
     type: 'function',

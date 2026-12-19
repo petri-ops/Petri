@@ -14,7 +14,7 @@ const { bindProjectRepository } = require('../../domain/git-repository-binding')
 const { verifyRevisionSourceMaterial } = require('../../domain/result-revision-source');
 const { ensureChainRevisions } = require('../../domain/result-changeset-service');
 const { loadScientificProfiles } = require('../../domain/pack-scientific-profiles');
-
+const { getRunTool } = require('../../helpers/agent/run-tool-slot');
 const MAX_DOWNSTREAM_ENTITY_IDS = 20_000;
 const SAFE_SELECTION_ID = /^sel_[A-Za-z0-9_-]{1,160}$/;
 const SHA256_PATTERN = /^[a-f0-9]{64}$/;
@@ -372,7 +372,7 @@ async function tool_result_enrichment_from_revision(args, ctx, dependencies = {}
   });
   if (!sourceVerification.ok) return sourceVerification;
 
-  const runTool = dependencies.runTool || require('../../agent-tools/learning').tool_run_tool;
+  const runTool = dependencies.runTool || getRunTool();
   const executed = await runTool({
     op: 'run',
     toolId: consumer.toolId,
@@ -681,7 +681,7 @@ async function tool_result_selection_run(args, ctx, dependencies = {}) {
     );
   }
 
-  const runTool = dependencies.runTool || require('../../agent-tools/learning').tool_run_tool;
+  const runTool = dependencies.runTool || getRunTool();
   const resultStudioInputLineage = {
     deg_table: {
       lineageVersion: 1,

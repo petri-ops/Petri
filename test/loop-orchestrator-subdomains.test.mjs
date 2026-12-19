@@ -179,7 +179,10 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
       // LoopRun 起点建立、工具调用经 executeToolWithHarness/applyHarnessToolGuards
       // （逻辑全部在独立 harness-integration.js + helpers/harness/*），以及验证红
       // 自动重试时的系统提示注入；无 harness 上下文（裸驱动/子 agent）零事件零变化。
-      { file: 'server/loop-orchestrator.js', anchor: 962 },
+      // S-07（2026-12-19）重锚 962→959（−3）：harness-integration 的 agent-tools 依赖（registry /
+      // agent-tool-policy）改由本文件经 createHarnessIntegrationWithAgentTools 注入，require 解构并一行
+      //（薄接线仍在，行数只减不增继续生效）；同步 post-s7-big-file-ratchet --write 锚 959。
+      { file: 'server/loop-orchestrator.js', anchor: 959 },
       { file: 'server/helpers/loop-orchestrator/vision-cache.js', anchor: 43 },
       // UPG-P1-01 重锚 352→391（+39）：新增 checkpoint 透传字段 + 从 loop-orchestrator 迁入
       // _loopPersistPhase 实现（原 963 行巨型文件净零保持；纯搬运行为不变）。
@@ -189,7 +192,7 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
       // 委托 harness-integration，主文件仅新增薄调用与 checkpoint 透传；旧路径零变化。
       { file: 'server/helpers/loop-orchestrator/post-turn.js', anchor: 22 },
       // UPG-P1-01 新增薄接线模块纳入棘轮（逻辑在 helpers/harness/*，本文件只做接线）。
-      { file: 'server/helpers/loop-orchestrator/harness-integration.js', anchor: 21 },
+      { file: 'server/helpers/loop-orchestrator/harness-integration.js', anchor: 29 },
       { file: 'server/conversation-adapter.js', anchor: 465 },
     ];
     // 行数口径与 `wc -l` 一致（末行换行不额外计 1）。此前 readLines 用 split('\n').length，

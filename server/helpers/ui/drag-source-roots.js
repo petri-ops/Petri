@@ -10,7 +10,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { adjudicateDragSource } = require('../../agent-tools/security-boundaries');
+const { adjudicateDragSource } = require('../agent/security-boundaries');
 
 /**
  * 默认允许根 = 家目录 + os.tmpdir() + /tmp + /Volumes（+ 项目工作区）。

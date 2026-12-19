@@ -1,5 +1,5 @@
 'use strict';
-const { clampInteger } = require('../../agent-tools/workspace-tools/internals'); // W8-15
+const { clampInteger } = require('../../helpers/agent/workspace-tools-internals'); // W8-15
 
 const resilienceMod = require('../../helpers/agent-resilience');
 
@@ -28,7 +28,7 @@ const {
   getApprovalRequest,
   buildPermissionResolvedEvent,
 } = require('../../helpers/approval-request-store');
-const { revalidateUpdatedInput } = require('../../helpers/approval/approval-input-revalidation');
+const { revalidateUpdatedInput } = require('../../agent-tools/approval-input-revalidation');
 // QODER-A2 P2 — 按需模型解释（零新依赖，fail-soft 不阻断审批）。
 const { resolveModelExplanation } = require('../../helpers/approval/approval-explanation');
 const mcpServerPolicy = require('../../helpers/mcp-server-policy');

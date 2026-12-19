@@ -13,7 +13,7 @@
  * 不反向 require loop-orchestrator.js。
  */
 
-const { readWorkspaceImageDataUrl } = require('../../agent-tools/vision-image-io');
+const { readWorkspaceImageDataUrl } = require('../agent/vision-image-io');
 
 /**
  * @param {{projectId?: string|null, userId?: string|null}} scope 读图上下文（一次 run 固定）

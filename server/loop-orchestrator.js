@@ -117,13 +117,10 @@ const { createVisionImageCache } = require('./helpers/loop-orchestrator/vision-c
 const { initLoopRun, persistProgressIteration, persistLoopPhase } = require('./helpers/loop-orchestrator/run-persistence');
 const { runProviderTurn } = require('./helpers/loop-orchestrator/provider-turn');
 const { processPostTurn } = require('./helpers/loop-orchestrator/post-turn');
-const {
-  initHarnessRun,
-  makeHarnessDecisionVerifier,
-  executeToolWithHarness,
-  applyHarnessToolGuards,
-  checkHarnessVerifyGate,
-} = require('./helpers/loop-orchestrator/harness-integration');
+const { initHarnessRun, makeHarnessDecisionVerifier, executeToolWithHarness, applyHarnessToolGuards, checkHarnessVerifyGate } = require('./helpers/loop-orchestrator/harness-integration').createHarnessIntegrationWithAgentTools({
+  getToolContract: (name) => require('./agent-tools/registry').getToolContract(name),
+  policy: { effectiveOperation: (...a) => require('./agent-tools/agent-tool-policy').effectiveOperation(...a), evaluateDynamicGuards: (...a) => require('./agent-tools/agent-tool-policy').evaluateDynamicGuards(...a), evaluateUserRules: (...a) => require('./agent-tools/agent-tool-policy').evaluateUserRules(...a) },
+});
 
 /**
  * Run the agent loop state machine.

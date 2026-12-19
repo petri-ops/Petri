@@ -36,7 +36,7 @@ const OUT_MD = path.join(ROOT, 'docs', 'functional-surface-matrix-2026-11-04.md'
 
 const DEFS_FACADE = 'server/agent-tools/tool-defs.js';
 const REGISTRY = 'server/agent-tools/registry.js';
-const METADATA = 'server/agent-tools/tool-metadata.js';
+const METADATA = 'server/helpers/agent/tool-metadata.js';
 
 // ── 基础 ──────────────────────────────────────────────────────
 

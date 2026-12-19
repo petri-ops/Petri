@@ -10,7 +10,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { buildGeneratedArtifactUrl } = require('../../routes/generated-file');
+const { buildGeneratedArtifactUrl } = require('../../domain/generated-artifact-path');
 const { buildWorkspaceArtifactUrl } = require('../../helpers/model3d/model3d-artifact-projection');
 const { resolveDataDir } = require('../../../libs/libcore/data-paths');
 
@@ -59,7 +59,7 @@ function workspaceFileFromReference(ref, options) {
 }
 
 function encodeLocalImage(filePath) {
-  const { imageDataUrlFromBuffer } = require('../../agent-tools/vision-image-io');
+  const { imageDataUrlFromBuffer } = require('../../helpers/agent/vision-image-io');
   const encoded = imageDataUrlFromBuffer(fs.readFileSync(filePath), filePath, path.basename(filePath));
   if (encoded.error) throw new Error(`reference_artifact_unresolved: ${encoded.error}`);
   return encoded.dataUrl;

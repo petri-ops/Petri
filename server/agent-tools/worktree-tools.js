@@ -17,7 +17,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFile } = require('node:child_process');
 const db = require('../db');
-const { authorizeProject } = require('./workspace-tools/internals');
+const { authorizeProject } = require('../helpers/agent/workspace-tools-internals');
 const { resolveDataDir } = require('../../libs/libcore/data-paths');
 const contract = require('../helpers/git/worktree-contract');
 // BLOCK-336 P3 — 生命周期事件（task_events 可观测流，best-effort；治理证据仍是 audit jsonl）

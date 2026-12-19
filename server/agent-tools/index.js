@@ -45,7 +45,7 @@ const {
   createResultEditCompletionGuard,
   createAgentToolCallController,
   runAgentToolCallBatch,
-} = require('./agent-loop-control');
+} = require('../helpers/agent/agent-loop-control');
 const {
   buildToolCallEvent,
   buildToolOutputEvent,
@@ -118,9 +118,9 @@ module.exports.createResultEditProgressRecorder = createResultEditProgressRecord
 module.exports.finalizeResultEditProgress = finalizeResultEditProgress;
 
 module.exports.DOMAIN_TOOL_DEFS = require('./tool-defs').DOMAIN_TOOL_DEFS;
-module.exports.TOOL_METADATA = require('./tool-metadata').TOOL_METADATA;
-module.exports.getToolMetadata = require('./tool-metadata').getToolMetadata;
-module.exports.getExecutionMetadataByName = require('./tool-metadata').getToolMetadata;
-module.exports.METADATA_KEYS = require('./tool-metadata').METADATA_KEYS;
+module.exports.TOOL_METADATA = require('../helpers/agent/tool-metadata').TOOL_METADATA;
+module.exports.getToolMetadata = require('../helpers/agent/tool-metadata').getToolMetadata;
+module.exports.getExecutionMetadataByName = require('../helpers/agent/tool-metadata').getToolMetadata;
+module.exports.METADATA_KEYS = require('../helpers/agent/tool-metadata').METADATA_KEYS;
 module.exports.ackActToken = _ackActToken;
 module.exports.pendingActAcks = _pendingActAcks;

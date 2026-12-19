@@ -196,8 +196,20 @@ function atomicWritePlan({ target = '' } = {}) {
   return Object.freeze({ tmp: `${t}.${process.pid}.tmp`, rename: t, strategy: 'tmp+rename' });
 }
 
+/**
+ * S-07（2026-12-19）：由 agent-tools/agent-tool-policy 迁入（纯函数，helpers 层单源）。
+ * 判定 operation.allowedDownstream 是否允许给定 downstream token（shell / r-runner / python-runner）。
+ */
+function checkAllowedDownstream(operation, downstream) {
+  if (!operation || typeof operation !== 'object') return false;
+  const allowed = Array.isArray(operation.allowedDownstream) ? operation.allowedDownstream : [];
+  if (allowed.length === 0) return false;
+  return allowed.includes(downstream);
+}
+
 module.exports = {
   MAX_DRAG_BYTES,
+  checkAllowedDownstream,
   PAGE_LIMIT_MAX,
   DEPRECATED_BEARERS,
   createBootToken,

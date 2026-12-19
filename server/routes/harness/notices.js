@@ -13,7 +13,7 @@
  */
 
 const { getProjectNoticeStore } = require('../../helpers/storage/project-notice-store');
-const { clampInteger } = require('../../agent-tools/workspace-tools/internals'); // W8-15
+const { clampInteger } = require('../../helpers/agent/workspace-tools-internals'); // W8-15
 
 module.exports = {
   register(app) {

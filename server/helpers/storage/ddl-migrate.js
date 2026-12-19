@@ -14,7 +14,7 @@
  * 判据语义不在此复制：分类与 code 全部来自 agent-tools/security-boundaries.js。
  */
 
-const { ddlOutcome, redactLog } = require('../../agent-tools/security-boundaries');
+const { ddlOutcome, redactLog } = require('../agent/security-boundaries');
 
 /**
  * 预期内的「已迁移」错误：列/表/索引已存在。

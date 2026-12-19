@@ -15,7 +15,7 @@ const {
   SKIP_DIRECTORIES,
   SENSITIVE_SEGMENTS,
 } = require('./constants');
-const { clampInteger, errorResult, resolveWorkspaceTarget, sha256 } = require('./internals');
+const { clampInteger, errorResult, resolveWorkspaceTarget, sha256 } = require('../../helpers/agent/workspace-tools-internals');
 const { buildChangeSummary, buildChangeDiff } = require('./change-diff');
 
 function createFileTools({ withWorkspace, withTargetLock }) {

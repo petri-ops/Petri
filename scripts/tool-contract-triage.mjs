@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require(path.join(ROOT, 'server/agent-tools/tool-defs.js'));
-const { TOOL_METADATA } = require(path.join(ROOT, 'server/agent-tools/tool-metadata.js'));
+const { TOOL_METADATA } = require(path.join(ROOT, 'server/helpers/agent/tool-metadata.js'));
 const tiers = require(path.join(ROOT, 'server/agent-tools/tool-surface-tiers.js'));
 
 const PROMPT_FILES = [

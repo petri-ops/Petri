@@ -1,7 +1,6 @@
 'use strict';
 
 const { stableStringify: canonicalStringify } = require('../../host/packages/kernel/lib/canonical-json.js');
-
 /**
  * Scientific Data / Artifact Profile Registry — SDC-0.
  *
@@ -15,6 +14,7 @@ const crypto = require('crypto');
 const { loadArtifactProfileActors } = require('./pack-artifact-profile-actors');
 const { loadDataModelExtensions } = require('./pack-data-model-extensions');
 
+const { ARTIFACT_PROFILE_SCHEMA_VERSION } = require('../../libs/libcore/schema-versions');
 const ARTIFACT_PROFILE_REGISTRY_VERSION = 1;
 const PROFILE_KINDS = Object.freeze(['data', 'artifact', 'display']);
 const PROFILE_LIFECYCLE_STATUSES = Object.freeze(['active', 'deprecated']);
@@ -72,7 +72,7 @@ function defineProfile(definition) {
   return {
     registryContractVersion: ARTIFACT_PROFILE_REGISTRY_VERSION,
     version: 'v1',
-    schemaVersion: 1,
+    schemaVersion: ARTIFACT_PROFILE_SCHEMA_VERSION,
     lifecycle: { ...DEFAULT_LIFECYCLE },
     compatibilityPolicy: { ...DEFAULT_COMPATIBILITY_POLICY },
     provenance: { ...DEFAULT_PROVENANCE },

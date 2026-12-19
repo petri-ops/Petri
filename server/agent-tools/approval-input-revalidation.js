@@ -11,14 +11,14 @@
  * 依赖注入与 agent-tool-interceptor 同款，便于测试钉住接线而不拉真实项目上下文。
  */
 
-const { getToolEntry: defaultGetToolEntry } = require('../../agent-tools/registry');
+const { getToolEntry: defaultGetToolEntry } = require('./registry');
 const {
   validateToolArguments: defaultValidate,
   resolveMcpApprovalContext: defaultResolveMcp,
-} = require('../../agent-tools/agent-tool-interceptor');
-const { preflightWorkspaceTool: defaultPreflight } = require('../../agent-tools/workspace-tools');
-const { decideAgentToolCall: defaultDecide } = require('../../agent-tools/agent-tool-policy');
-const { loadUserRules: defaultLoadUserRules } = require('../agent-user-rules');
+} = require('./agent-tool-interceptor');
+const { preflightWorkspaceTool: defaultPreflight } = require('./workspace-tools');
+const { decideAgentToolCall: defaultDecide } = require('./agent-tool-policy');
+const { loadUserRules: defaultLoadUserRules } = require('../helpers/agent-user-rules');
 
 function createApprovalInputRevalidator(options = {}) {
   const getToolEntry = options.getToolEntry || defaultGetToolEntry;

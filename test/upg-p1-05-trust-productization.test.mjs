@@ -35,7 +35,7 @@ const { recordAiUsage } = require(path.join(ROOT, 'server/helpers/ai-usage.js'))
 const { logMemoryOutbound } = require(path.join(ROOT, 'server/helpers/memory/memory-outbound.js'));
 const { buildTaskProvenance } = require(path.join(ROOT, 'server/helpers/trust/artifact-provenance.js'));
 const { createEvidenceBundle, verifyEvidenceBundle, isSafeRelativeArtifactPath } = require(path.join(ROOT, 'server/helpers/trust/evidence-bundle.js'));
-const { buildTrustOverview } = require(path.join(ROOT, 'server/helpers/trust/trust-overview.js'));
+const { buildTrustOverview } = require(path.join(ROOT, 'server/agent-tools/trust-overview.js'));
 const { TOOL_DEFS } = require(path.join(ROOT, 'server/agent-tools/tool-defs.js'));
 
 const USER = 'u-p105';

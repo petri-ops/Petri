@@ -176,12 +176,8 @@ function effectiveOperation(name, args, contract) {
  * @param {string} downstream - canonical side-effect token, e.g. 'shell' / 'r-runner' / 'python-runner'
  * @returns {boolean} true when the downstream call is permitted
  */
-function checkAllowedDownstream(operation, downstream) {
-  if (!operation || typeof operation !== 'object') return false;
-  const allowed = Array.isArray(operation.allowedDownstream) ? operation.allowedDownstream : [];
-  if (allowed.length === 0) return false;
-  return allowed.includes(downstream);
-}
+// S-07（2026-12-19）：实现迁 helpers/security-boundaries（helpers 层单源），此处保留导出兼容。
+const { checkAllowedDownstream } = require('../helpers/agent/security-boundaries');
 
 function preflightDenial(preflight) {
   const error = preflight.error || 'policy_denied';

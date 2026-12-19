@@ -17,7 +17,7 @@
  */
 
 const agentTaskStore = require('../agent-task-store');
-const { buildProgressDigest } = require('../routes/ai-agent/resume');
+const { buildProgressDigest } = require('./agent/agent-progress-digest');
 const {
   classifyDegradableError,
   resolveTaskFallbackProfile,

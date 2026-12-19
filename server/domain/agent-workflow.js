@@ -1,4 +1,5 @@
-const AGENT_WORKFLOW_TEMPLATE_VERSION = 1;
+// S-07：契约版本号单一登记在 libs/libcore/schema-versions（本模块仍原样导出）。
+const { AGENT_WORKFLOW_TEMPLATE_VERSION } = require('../../libs/libcore/schema-versions');
 const { isRegisteredProfile } = require('./artifact-profiles');
 const { loadAgentWorkflowTemplates } = require('./pack-workflow-templates');
 

@@ -19,7 +19,7 @@ import { createRequire } from 'node:module';
 // BLOCK-434 W1：git grep 的「无命中(exit 1)」与「真实故障(ENOENT/128/…)」必须区分。
 // 判据单一源在 core 侧（M5 已落地）；scripts 经 createRequire 复用，不复制第二份语义。
 const require = createRequire(import.meta.url);
-const { adjudicateGitGrepResult } = require('../server/agent-tools/security-boundaries.js');
+const { adjudicateGitGrepResult } = require('../server/helpers/agent/security-boundaries.js');
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 

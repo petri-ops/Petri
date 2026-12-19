@@ -11,7 +11,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { ZipArchive } = require('archiver');
-const { resolveWorkspaceTarget } = require('../../agent-tools/workspace-tools/internals');
+const { resolveWorkspaceTarget } = require('../agent/workspace-tools-internals');
 
 function sha256File(filePath) {
   return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');

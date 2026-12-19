@@ -44,10 +44,12 @@ test('Petri 侧 adapter 为薄壳（零实现副本），kit 单源加载', () =
 });
 
 test('兼容 shim 与 kit 真源同一模块实例（显式命名导出）', () => {
+  // S-07（2026-12-19）：server/port-guard.js 已本地化（后端不再 require 壳层包）——不再要求与 kit 同一实例；
+  // 语义对齐（退出码 77 + tryBindPort 函数）由 cross-layer-stability HK-01 守护。
   const kitPortGuard = require(path.join(ROOT, 'host/packages/electron-backend/src/port-guard.js'));
-  const shimPortGuard = require(path.join(ROOT, 'server/port-guard.js'));
-  assert.equal(shimPortGuard.tryBindPort, kitPortGuard.tryBindPort);
-  assert.equal(shimPortGuard.PORT_IN_USE_EXIT_CODE, kitPortGuard.PORT_IN_USE_EXIT_CODE);
+  const localPortGuard = require(path.join(ROOT, 'server/port-guard.js'));
+  assert.equal(typeof localPortGuard.tryBindPort, 'function');
+  assert.equal(localPortGuard.PORT_IN_USE_EXIT_CODE, kitPortGuard.PORT_IN_USE_EXIT_CODE);
   const kitReady = require(path.join(ROOT, 'host/packages/electron-backend/src/ready-signal.js'));
   const shimReady = require(path.join(ROOT, 'libs/libcore/ready-signal.js'));
   assert.equal(shimReady.onReady, kitReady.onReady);

@@ -4,11 +4,11 @@
 // 纯搬运零行为变化）：哈希/整数收敛/错误结果/子进程封装/路径规范与敏感段/
 // 包含判定/最近存在祖先/工作区目标解析/项目授权/后台进程与日志尾读。
 
-const crypto = require('crypto');
 const fsp = require('fs/promises');
 const path = require('path');
 // BLOCK-511 S3.1c — 子进程 env 凭据剥离共用单源
 const { sanitizeChildEnv } = require('../../../libs/libcore/child-env-sanitizer');
+const { sha256 } = require('../runtime/sha256');
 const { spawn } = require('child_process');
 const { StringDecoder } = require('string_decoder');
 
@@ -26,10 +26,6 @@ const SENSITIVE_SEGMENTS = new Set([
   'id_ed25519',
   'keychain',
 ]);
-
-function sha256(content) {
-  return crypto.createHash('sha256').update(content).digest('hex');
-}
 
 function clampInteger(value, fallback, min, max) {
   const n = Number(value);

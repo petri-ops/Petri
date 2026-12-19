@@ -5,9 +5,12 @@ const { stableValue, stableStringify } = require('../../host/packages/kernel/lib
 const path = require('path');
 const { redactSensitiveValue } = require('../../host/packages/kernel/lib/redaction.js');
 
-const SCIENTIFIC_TASK_SPEC_VERSION = 1;
-const CONVERSATION_CONTEXT_ENVELOPE_VERSION = 1;
-const CONTEXT_CHECKPOINT_VERSION = 1;
+// S-07：契约版本号单一登记在 libs/libcore/schema-versions（本模块仍原样导出）。
+const {
+  SCIENTIFIC_TASK_SPEC_VERSION,
+  CONVERSATION_CONTEXT_ENVELOPE_VERSION,
+  CONTEXT_CHECKPOINT_VERSION,
+} = require('../../libs/libcore/schema-versions');
 
 const TASK_STATUSES = Object.freeze([
   'draft',

@@ -14,7 +14,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { atomicWriteJson } = require('../../../host/packages/std/atomic-file');
 const scene3d = require('../scene3d');
-const { resolveWorkspaceTarget } = require('../../agent-tools/workspace-tools/internals');
+const { resolveWorkspaceTarget } = require('../agent/workspace-tools-internals');
 
 const HISTORY_SCHEMA = 'model3d-scene-history/v1';
 const MAX_REVISIONS = 50;

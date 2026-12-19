@@ -150,16 +150,16 @@
       "wave": "C",
       "module": "P-03",
       "lines": 389,
-      "bytes": 16917,
-      "sha256": "305fc82aaaf8dbb8c1e1bddbb988521182ee2f633693d2d741578ca1a40ebb1f"
+      "bytes": 16932,
+      "sha256": "67371ac7520d26683b09877d2d45382bcf04f7feb0a19acc525adf88edfedb09"
     },
     {
       "path": "server/mcp/registry.js",
       "wave": "C",
       "module": "P-02",
-      "lines": 596,
-      "bytes": 25882,
-      "sha256": "a6f698bc396cebec4fd2f04bce22ef78d3b3ac8ebc479aab4a91059056d313af"
+      "lines": 595,
+      "bytes": 25839,
+      "sha256": "99888117ea8bc35151c0b2dc24341a06262a7abd16b6ed17863652f492e65df2"
     },
     {
       "path": "server/domain/result-lifecycle.js",
@@ -270,8 +270,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1086,
-      "bytes": 53395,
-      "sha256": "dd3aef88d603446d810fc00b0c0330d6cfdebd61bc0b5bb80be2a7cbe8293713"
+      "bytes": 53425,
+      "sha256": "5bec02d711cd8d9d20942a511847605ba3a883e0b4043a8830a0986b3cb0438d"
     },
     {
       "path": "frontend/src/pages/project-workspace/RightFileTree.tsx",
@@ -333,9 +333,9 @@
       "path": "server/loop-orchestrator.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 962,
-      "bytes": 48224,
-      "sha256": "d2d1e3b187057359d7644d59c442a93dccf90b98c8e4b6042c999d55ffab5069"
+      "lines": 959,
+      "bytes": 48658,
+      "sha256": "593efc8774a57760172c043439cc1ee9d3335b3a0c7ca6512b77846af5dbe2c2"
     },
     {
       "path": "frontend/src/components/copilot/toolActivity.ts",
@@ -349,9 +349,9 @@
       "path": "server/domain/scientific-replay-package.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 939,
-      "bytes": 43404,
-      "sha256": "b154891dd3459329c880476f78679d607a6d65934efe22b92a977117cd7db373"
+      "lines": 938,
+      "bytes": 43394,
+      "sha256": "4bba89b89a29e62017646c8342706c175b8d80d5f8eb7d93977d69bf464c1e30"
     },
     {
       "path": "frontend/src/components/work-surface/Model3DSurface.tsx",
@@ -374,8 +374,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 912,
-      "bytes": 41571,
-      "sha256": "2c58e6f50807d5e0ab6e330cbdca080ff8776396b4413746fcde7b588ee2da9d"
+      "bytes": 41575,
+      "sha256": "d7ee5d6ac646c2fb00fa8b57bd25ef0110d0f797b66416e3c90874599981b088"
     },
     {
       "path": "server/domain/result-workflow-graph.js",
@@ -438,8 +438,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 742,
-      "bytes": 34391,
-      "sha256": "02dc6f1f5f1159fb4d28067999c08556bf1a5f91c457cca498a7dcff8c898369"
+      "bytes": 34381,
+      "sha256": "5febdef6d0ef7ee8e994ef1627b2918aecd56b439ce2fad9dbcc407e9d3c5f9e"
     },
     {
       "path": "server/helpers/methods-export.js",
@@ -466,23 +466,31 @@
       "sha256": "693cb7511ecce6e16e3d4ad3c36dd1c03ae90c0e4893e86b9f477b3a14846564"
     },
     {
-      "path": "server/agent-tools/agent-loop-control.js",
+      "path": "server/helpers/agent/agent-loop-control.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 713,
-      "bytes": 31851,
-      "sha256": "2341d22dbf7c89c94ba4f474773cb094ee3207b7a261d0d61af4a334f44e11fb"
+      "bytes": 31849,
+      "sha256": "27e1383513ee79887413eca1cfdb9f6e024fb0660497784a75434a972b9b2176"
+    },
+    {
+      "path": "server/agent-tools/registry.js",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 703,
+      "bytes": 39256,
+      "sha256": "a78c6e57afcb1d303bf15f28eb7e30ab91cbce58fb534bb6f0a742afd12aa109"
     },
     {
       "path": "server/domain/artifact-profiles.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 701,
-      "bytes": 27756,
-      "sha256": "673eb899079b37d6669504ba181eb5618e464b70bdb3fc682bf78a8723d107f8"
+      "bytes": 27876,
+      "sha256": "b4ec767dd9109dec554ee9ee7e319350fe3936ee56e1d4093d73cb74b4e36746"
     }
   ],
-  "total": 49367,
+  "total": 50065,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

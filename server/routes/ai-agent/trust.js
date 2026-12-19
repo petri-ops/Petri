@@ -15,7 +15,7 @@ const express = require('express');
 const agentTaskStore = require('../../agent-task-store');
 const { buildTaskProvenance } = require('../../helpers/trust/artifact-provenance');
 const { createEvidenceBundle, verifyEvidenceBundle } = require('../../helpers/trust/evidence-bundle');
-const { buildTrustOverview } = require('../../helpers/trust/trust-overview');
+const { buildTrustOverview } = require('../../agent-tools/trust-overview');
 
 function resolveTask(req, userId) {
   const taskId = String((req.params && req.params.taskId) || (req.query && req.query.taskId) || '').trim();

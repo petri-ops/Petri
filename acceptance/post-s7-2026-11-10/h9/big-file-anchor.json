@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "kind": "post-s7-big-file-anchor",
-  "generatedAt": "2026-12-18",
+  "generatedAt": "2026-12-19",
   "policy": "行数只减不增 + 内容指纹必须同批重打；与 code-size-ledger 集合互斥",
   "files": [
     {
       "path": "server/loop-orchestrator.js",
-      "lines": 962,
-      "sha256": "d2d1e3b187057359d7644d59c442a93dccf90b98c8e4b6042c999d55ffab5069",
+      "lines": 959,
+      "sha256": "593efc8774a57760172c043439cc1ee9d3335b3a0c7ca6512b77846af5dbe2c2",
       "missing": false
     },
     {
@@ -18,8 +18,8 @@
     },
     {
       "path": "frontend/src/pages/project-workspace.tsx",
-      "lines": 619,
-      "sha256": "ce9f4af1d2c0e8566295105c714a1195fae3edf9d35d54440f7ea0a42b1d478b",
+      "lines": 612,
+      "sha256": "ce180f95dec8b245f53758fbd2489d97b9cad418d3a41421e655a26f613848ff",
       "missing": false
     },
     {

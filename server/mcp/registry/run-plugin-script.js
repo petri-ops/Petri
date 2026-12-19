@@ -28,7 +28,7 @@ const {
   captureStagedInputSnapshots,
   reconcileArtifactTruth,
 } = require('../../helpers/artifact-truth');
-const { checkAllowedDownstream } = require('../../agent-tools/agent-tool-policy');
+const { checkAllowedDownstream } = require('../../helpers/agent/security-boundaries');
 const { createResultArchive } = require('../../packs/result/result-archive');
 const { validateDomainUploads } = require('../../helpers/approval/upload-domain-validation');
 

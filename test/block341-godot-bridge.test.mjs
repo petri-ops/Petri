@@ -173,7 +173,7 @@ test('BLOCK-341 P2 registry：godot_run / godot_scene_apply 注册且 contract �
     assert.ok(entry, `${name} 应注册`);
     const contract = registry.getToolContract(name);
     assert.equal(contract.category, 'workspace', `${name} contract.category=${contract && contract.category}`);
-    const { getToolMetadata } = require(path.join(ROOT, 'server/agent-tools/tool-metadata.js'));
+    const { getToolMetadata } = require(path.join(ROOT, 'server/helpers/agent/tool-metadata.js'));
     assert.equal(getToolMetadata(name).known, true);
   }
 });

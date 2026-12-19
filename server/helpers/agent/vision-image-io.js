@@ -11,8 +11,8 @@
  */
 const fs = require('fs');
 const path = require('path');
-const dbMod = require('../db');
-const workspaceGateway = require('../helpers/workspace-gateway');
+const dbMod = require('../../db');
+const workspaceGateway = require('../workspace-gateway');
 
 const IMAGE_EXT_RE = /\.(png|jpg|jpeg|svg)$/i;
 const IMAGE_MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml' };

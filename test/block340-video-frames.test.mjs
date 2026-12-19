@@ -108,7 +108,7 @@ test('BLOCK-340 P1 registry：read_video 注册且 readOnly', () => {
   assert.equal(typeof entry.handler, 'function', 'read_video handler 应为函数');
   const contract = registry.getToolContract('read_video');
   assert.ok(contract, 'read_video contract 应在场');
-  const { getToolMetadata } = require(path.join(ROOT, 'server/agent-tools/tool-metadata.js'));
+  const { getToolMetadata } = require(path.join(ROOT, 'server/helpers/agent/tool-metadata.js'));
   const meta = getToolMetadata('read_video');
   assert.equal(meta.known, true, 'read_video 元数据应已知（注册在 TOOL_METADATA）');
   assert.equal(meta.readOnly, true, 'read_video 应为 readOnly');

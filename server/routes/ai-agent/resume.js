@@ -26,29 +26,9 @@ const path = require('path');
 const agentTaskStore = require('../../agent-task-store');
 const { readLastRecord } = require('../../../host/packages/kernel-adapters/providers/io-transcript.js');
 
-const DIGEST_MAX_LINES = 40;
-const DIGEST_LINE_CHARS = 220;
-
-function clip(text, max = DIGEST_LINE_CHARS) {
-  const raw = String(text || '').replace(/\s+/g, ' ').trim();
-  return raw.length > max ? `${raw.slice(0, max)}…` : raw;
-}
-
-/** 从 task_events 重建中断前执行进度摘要（工具调用 + 结果，保尾部）。 */
-function buildProgressDigest(events) {
-  const lines = [];
-  for (const ev of events || []) {
-    const p = (ev && ev.payload) || {};
-    if (ev.eventType === 'tool_call') {
-      lines.push(`· 第${p.iteration || '?'}轮 调用 ${p.name}(${clip(JSON.stringify(p.args || {}))})`);
-    } else if (ev.eventType === 'tool_result') {
-      lines.push(`· 第${p.iteration || '?'}轮 结果 ${p.name}: ${clip(p.summary || 'ok')}`);
-    } else if (ev.eventType === 'agent_progress' && p.content) {
-      lines.push(`· 进度: ${clip(p.content)}`);
-    }
-  }
-  return lines.slice(-DIGEST_MAX_LINES).join('\n');
-}
+// S-07（2026-12-19）：buildProgressDigest 抽到 helpers/agent-progress-digest.js（helpers 不反向 require routes）；
+// 本模块原样 re-export 保持旧导出面。
+const { buildProgressDigest } = require('../../helpers/agent/agent-progress-digest');
 
 /** 中断前最后一次模型调用摘要（取证层，诚实空态）。 */
 function buildLastModelCallSummary(conversationId) {

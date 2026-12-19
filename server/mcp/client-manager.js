@@ -470,7 +470,7 @@ function _resetForTests() {
  *      （默认拒绝会改变产品能力面，属 U 类待裁决项，不在本包静默收窄）。
  */
 function adjudicateStdioConfig({ command, args, allowlistEnv } = {}) {
-  const { adjudicateMcpCommand } = require('../agent-tools/security-boundaries');
+  const { adjudicateMcpCommand } = require('../helpers/agent/security-boundaries');
   const explicit = String(allowlistEnv || '').split(',').map((s) => s.trim()).filter(Boolean);
   const commandText = String(command || '');
   const allowlisted = explicit.length > 0

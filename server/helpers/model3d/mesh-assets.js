@@ -59,7 +59,7 @@ async function inspectAssetFile({ workspaceRoot, relativePath, formats, extensio
   const format = formatForPath(text, formats);
   if (!format) return { ok: false, error: codes.formatUnsupported, extensions };
   // 懒 require：本文件被纯函数层 scene3d.js 依赖，路径解析器仅在预检时载入。
-  const { resolveWorkspaceTarget } = require('../../agent-tools/workspace-tools/internals');
+  const { resolveWorkspaceTarget } = require('../agent/workspace-tools-internals');
   let target;
   try {
     target = await resolveWorkspaceTarget(workspaceRoot, text, { createRoot: false });

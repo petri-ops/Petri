@@ -20,7 +20,7 @@ const {
   resolveTrajectoryQuery,
   DEFAULT_LIMIT,
   MAX_LIMIT,
-} = require('../../helpers/trajectory-events');
+} = require('../../agent-tools/trajectory-events');
 
 module.exports = {
   register(app) {

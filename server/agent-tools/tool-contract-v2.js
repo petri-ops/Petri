@@ -19,7 +19,7 @@
 const crypto = require('node:crypto');
 const { redactSensitiveValue } = require('../../host/packages/kernel/lib/redaction.js');
 const { TOOL_DEFS, DOMAIN_TOOL_DEFS } = require('./tool-defs');
-const metadataMod = require('./tool-metadata');
+const metadataMod = require('../helpers/agent/tool-metadata');
 const tiers = require('./tool-surface-tiers');
 const providerNames = require('../../host/packages/kernel/agent/provider-tool-names.js');
 

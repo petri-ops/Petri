@@ -67,7 +67,7 @@ const BASELINE = new Set([
   'server/helpers/model3d/model3d-blend-ops.js',
   'server/agent-tools/system-info-tools.js',
   'server/agent-tools/workspace-tools.js',
-  'server/agent-tools/workspace-tools/internals.js',
+  'server/helpers/agent/workspace-tools-internals.js',
   'server/federation-terminal.js',
   'server/helpers/chat-file-references.js',
   'server/packs/computer/computer-use-host.js',

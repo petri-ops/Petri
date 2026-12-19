@@ -25,7 +25,7 @@ const { createModel3DSharePackage } = require('../../helpers/model3d/model3d-sha
 const { buildModel3dArtifactRecords } = require('../../helpers/model3d/model3d-artifact-projection');
 const {
   authorizeProject,
-} = require('../../agent-tools/workspace-tools/internals');
+} = require('../../helpers/agent/workspace-tools-internals');
 const { createResultStudioRepository } = require('../../domain/result-repository');
 const { registerModel3DExportRevision } = require('../../domain/model3d-revision-bridge');
 

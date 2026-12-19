@@ -287,7 +287,7 @@ test('BK-04：工具注册四件套在位（defs/registry handler/metadata/计�
   // 恒等：新工具经 session 域模块进入（⋃ 域 = 全集）
   const union = Object.values(DOMAIN_TOOL_DEFS).flat().map((t) => t.function.name);
   assert.ok(union.includes('decision_summary') && union.includes('decision_recent'));
-  const { TOOL_METADATA: meta } = require(path.join(root, 'server', 'agent-tools', 'tool-metadata.js'));
+  const { TOOL_METADATA: meta } = require(path.join(root, 'server', 'helpers', 'agent', 'tool-metadata.js'));
   assert.equal(meta.decision_summary.readOnly, true, '纯读元数据');
   assert.equal(meta.decision_recent.concurrentSafe, true, '纯读可并发');
 });

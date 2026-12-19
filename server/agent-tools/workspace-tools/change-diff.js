@@ -2,7 +2,7 @@
 
 // HOST-REFACTOR-F3 — 改动摘要与逐行 diff（自 workspace-tools.js 原样外迁，零行为变化）。
 
-const { sha256 } = require('./internals');
+const { sha256 } = require('../../helpers/agent/workspace-tools-internals');
 
 function contentMetadata(content) {
   if (content == null) return { sha256: null, sizeBytes: 0, lineCount: 0 };

@@ -13,7 +13,7 @@ const scene3d = require('../scene3d');
 const blender = require('../blender-provider');
 const { DEFAULT_RENDER_VIEWS } = require('./model3d-views');
 const { callVision } = require('../llm-client');
-const { imageDataUrlFromBuffer } = require('../../agent-tools/vision-image-io');
+const { imageDataUrlFromBuffer } = require('../agent/vision-image-io');
 
 const VIEW_LABELS = { front: '前视图', top: '顶视图', side: '侧视图', iso: '等轴视图' };
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;

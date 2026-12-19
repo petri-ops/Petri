@@ -54,7 +54,7 @@ test('L5-1 附带修复：terminal snapshot command 不再丢子路径（mirror 
 
 // ---- L5-2 / L-39：双表跨一致性锚（单一 schema 生成两视图=补腿；锚先落） ----
 test('L5-2 跨表锚：CONTRACTS ⊆ TOOL_METADATA（源码键扫描——registry 有 DB 侧效应不可整模块导入）', async () => {
-  const { TOOL_METADATA } = await import('../server/agent-tools/tool-metadata.js');
+  const { TOOL_METADATA } = await import('../server/helpers/agent/tool-metadata.js');
   // 源码键扫描（registry.js 装载有 DB 侧效应，整模块导入在测试环境不可行——
   // 与 k4 源码扫描同族口径；CONTRACTS 键 = '"name": "xxx"' 形态）
   const registrySrc = read('server/agent-tools/registry.js');

@@ -12,7 +12,7 @@
  */
 
 const db = require('../db');
-const { authorizeProject } = require('../agent-tools/workspace-tools/internals');
+const { authorizeProject } = require('../helpers/agent/workspace-tools-internals');
 const { tool_svg_inspect, tool_svg_edit, tool_svg_revisions, tool_svg_revision, tool_svg_inkscape } = require('../packs/svg/svg-tools');
 const inkscape = require('../packs/svg/inkscape');
 

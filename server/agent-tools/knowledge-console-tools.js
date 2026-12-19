@@ -346,7 +346,7 @@ function resolveToolDefsForContext(context, allDefs) {
     defs = defs.filter((def) => def && def.function && KNOWLEDGE_CONSOLE_TOOL_NAMES.has(def.function.name));
   }
   try {
-    const { filterToolDefsByAvailability } = require('../packs/domain-availability');
+    const { filterToolDefsByAvailability } = require('./domain-availability');
     const { defs: filtered, pruned } = filterToolDefsByAvailability(defs);
     if (pruned.length > 0) {
       // W10-02 — 裁剪明细走 logger 单源（console 棘轮口径外，W8-10）

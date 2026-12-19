@@ -1,6 +1,6 @@
 # 跨层耦合稳定性优化（动态包）— CROSS-LAYER-STABILITY-2026-12-19
 
-> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01、S-09 已收口**（S-01「可以的 开整吧」；S-09「记 S-09 并开始」）；用户「可以的 直接搞完 S02-08」→ S-02、S-04、S-05、S-06 已收口（S-03、S-07、S-08 进行中）。
+> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01、S-09 已收口**（S-01「可以的 开整吧」；S-09「记 S-09 并开始」）；用户「可以的 直接搞完 S02-08」→ S-02、S-04、S-05、S-06、S-07 已收口（S-03、S-08 进行中）。
 
 - **工作包**：`CROSS-LAYER-STABILITY-2026-12-19`（planned · 动态包 · 跨层相互影响的稳定性问题）
 - **用户发令**：2026-12-19「行后面我是要逐步的解决这些相互影响的稳定性问题，所以你可以先立一个动态包，这个包就是在通过聊天的过程加入优化建议，但是在我不确定开始的情况下 不要动手修复，立包就可以了」
@@ -27,7 +27,7 @@
 | S-04 | 2026-12-19 | 架构门禁修复：`CRUISE_TARGETS` 加 `server`；R3/R4 `^host`→`^server`；depcruise 配 tsconfig paths 解 `@/`（1341 未解析）；修正口径试跑 0 违规 0 环 | 模块边界审计 §3-A | 已收口（2026-12-19，见 §6） |
 | S-05 | 2026-12-19 | frontend `@/` 3 个环 + `pages/project-workspace` 公共 barrel 归位（21 文件 import pages，18 css-only） | 模块边界审计 §3-B | 已收口（2026-12-19，见 §6） |
 | S-06 | 2026-12-19 | `libs → server` 5 条反向依赖收编（`libcore/init.js` 归 server、`agent-workflow`/`g0-baseline` 反向 require 处理）+ 方向门禁 | 模块边界审计 §3-C | 已收口（2026-12-19，见 §6） |
-| S-07 | 2026-12-19 | server 子域双向边收编（helpers↔routes、packs↔routes、packs↔mcp 等）+ 死代码 `branch-context`/断链 shim `owned-backend-supervisor` 清理 + `port-guard` 引 electron-backend 1 处 | 模块边界审计 §3-D | 待裁决（未开工） |
+| S-07 | 2026-12-19 | server 子域双向边收编（helpers↔routes、packs↔routes、packs↔mcp 等）+ 死代码 `branch-context`/断链 shim `owned-backend-supervisor` 清理 + `port-guard` 引 electron-backend 1 处 | 模块边界审计 §3-D | 已收口（2026-12-19，见 §6） |
 | S-08 | 2026-12-19 | 7 独立仓隔离门禁 `gate:repo-isolation`（零跨仓依赖）+ host-sdk vendored kernel 快照（115 文件）裁决与同步规则（原则：同层平级、互不依赖影响） | 模块边界审计 §4 | 待裁决（未开工） |
 | S-09 | 2026-12-19 | 启动时 plugin load failed：`src/plugin/paths.js` `resolveProjectRoot()` 仍返回 `host`（SERVER-PROMOTE 遗留），4 处下游 `path.join(PROJECT_ROOT,'server',…)` 指向不存在的 `host/server/*`；改为返回仓根（dev）/`process.resourcesPath`（packaged）恢复插件加载 | 2026-12-19 会话核实 | 已收口（2026-12-19，见 §6） |
 
@@ -117,3 +117,23 @@
 - **契约测试同步**：`test/libs-shared-layer.test.mjs`（barrel `['configure']`；libcore JS ≥21）、`test/result-core-organize.test.mjs`（barrel）、`test/w8-09-barrel-surface.test.mjs`（barrel 不 require server；agent-runner 直调 agent-workflow）。
 - **验证**：HK-01 17/17（红→绿）；相关契约 22/22；`test:changed` 全绿（顺带清理昨日残留 `os.tmpdir()/petri-verify-clean-HUm25x` 临时 checkout——非本包代码问题）；closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`（S06-REPORT.md + s06-*.txt）。
 - **影响面**：libs 2 文件（删 1 移 1）+ server 20 文件（1 新 + 1 移 + 路径/注入）+ 壳层 1 行 + 测试/脚本/文档；行为不变（init 幂等语义/注入同函数）；零新依赖；未动独立仓/pin。
+
+### S-07 server 子域双向边收编 + 死代码/断链 shim 清理 + port-guard 本地化（已收口 · 2026-12-19）
+
+- **用户发令**：2026-12-19「可以的 直接搞完 S02-08」（S-07 续接：「行 你确定好了之后 把工作接上」）。
+- **双向边收编（8 对归零 → 仅登记留存 helpers ↔ packs）**：
+  - `agent-tools ↔ helpers`：`agent-loop-control` / `security-boundaries` / `tool-metadata` / `vision-image-io` / `workspace-tools/internals` 迁 `server/helpers/agent/`（`workspace-tools-internals.js`）；`helpers/trajectory-events` → `agent-tools/trajectory-events.js`；`helpers/trust/trust-overview` → `agent-tools/trust-overview.js`；`helpers/approval/approval-input-revalidation` → `agent-tools/approval-input-revalidation.js`；`harness-integration` 的 agent-tools 依赖（registry / agent-tool-policy）改由 `server/loop-orchestrator.js` 经 `createHarnessIntegrationWithAgentTools` 注入（`post-turn` 等纯消费面走 base）；新增 `helpers/agent/run-tool-slot.js` 注入槽。
+  - `agent-tools ↔ packs`：`packs/domain-availability.js` → `agent-tools/domain-availability.js`；`result-selection-tools` 经 `run-tool-slot` 取 `runTool`（`agent-tools/registry.js` 组合根注入 `configureRunTool`）；packs 不再 require agent-tools。
+  - `agent-tools ↔ mcp`：`mcp/registry` 改引 `helpers/agent/tool-metadata`，`mcp/registry/run-plugin-script` 改引 `helpers/agent/security-boundaries`（`checkAllowedDownstream` 单源迁 security-boundaries，agent-tool-policy 保留兼容导出）；mcp 不再 require agent-tools。
+  - `domain ↔ governance`：域契约版本号（`SCIENTIFIC_TASK_SPEC_VERSION` 等 6 个）收编 `libs/libcore/schema-versions.js` 单一登记处；`governance/g0-baseline` 与 `domain/*` 都从该处取版本（governance 不再 require domain；domain→governance 仅余 `project-run-layout → g0-baseline` 单向）。
+  - `helpers ↔ routes`：`buildProgressDigest` / `clip` 抽到 `helpers/agent/agent-progress-digest.js`（`routes/ai-agent/resume` 原样 re-export 兼容；`helpers/agent-fallback` 直引新模块）。
+  - `mobile-gateway ↔ routes`：`mobile-gateway` 不再 require `../routes`，全量路由注册改由 `server/server-main.js` 注入 `mountFullRoutes`。
+  - `packs ↔ routes`：`packs/media/generate-tools` 改引 `domain/generated-artifact-path`（`buildGeneratedArtifactUrl` 单源），不再 require `routes/generated-file`。
+  - `packs ↔ mcp`：`packs/result/result-edit-tools` 的 `callTool` 改由 `agent-tools/registry.js` 注入 `configureCallTool`（不再 require `mcp/registry`）。
+  - 唯一登记留存：`helpers ↔ packs`（`helpers/tools-executor/job-run-finalizer.js` → `packs/result/result-archive` 1 条，result-archive 归 packs/result 属 W10-01 领域桶契约，不可回迁）。
+- **死代码/断链 shim 清理**：删 `server/mcp/branch-context.js`（旧布局动态 require 零引用）；删 `src/owned-backend-supervisor.js`（断链 shim 零引用）；`test/knip-baseline.json` 移除对应保留面条目。
+- **port-guard 本地化**：`server/port-guard.js` 不再 require `host/packages/electron-backend/src/port-guard.js`，本地实现同语义 `tryBindPort` / `PORT_IN_USE_EXIT_CODE = 77`（零依赖仅 node:net）；后端对壳层包引用归零。
+- **基线/脚本同步**：`acceptance/block-92/size-baseline.json` 重打；`test/helpers-placement-baseline.json` 顶层 60→59（trajectory-events 下沉）；`test/knip-baseline.json` 减 owned-backend-supervisor；`scripts/*` 路径同步；受影响测试路径/断言同步。
+- **契约测试**：`test/cross-layer-stability-2026-12-19.test.mjs` 追加 3 断言（server 子域无新增双向边 + 8 方向归零 + helpers→packs 仅 1 条；死代码/断链 shim 清理 + port-guard 本地化 + 收编落位 + 版本号收编；台账+证据）；红态 `s07-hk01-red.txt`（17 pass / 3 fail）。
+- **验证**：HK-01 20/20（红→绿）；改动测试 24 文件 208 断言（207 pass，唯一失败=待回写台账）；`test:changed` 全绿；`docs:check` / `docs:reconcile` / `ui:audit:check` / `hygiene:check` / closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`（S07-REPORT.md + s07-*.txt）。
+- **影响面**：server 子域搬迁/收编 + 壳层 1 删 + libs 版本号登记；行为不变（注入同函数、port-guard 同语义、re-export 兼容）；零新依赖；未动独立仓/pin。

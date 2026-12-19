@@ -82,6 +82,9 @@ const {
   tool_result_changeset_revert_in_context,
   tool_result_enrichment_from_context,
 } = require('../packs/result/result-context-edit-tools');
+// S-07（2026-12-19）：packs 不反向 require agent-tools/mcp——runTool / callTool 由本组合根注入。
+require('../helpers/agent/run-tool-slot').configureRunTool(tool_run_tool);
+require('../packs/result/result-edit-tools').configureCallTool(require('../mcp/registry').callTool);
 const {
   tool_workspace_list,
   tool_workspace_find,

@@ -13,7 +13,7 @@ test('P7 producer is packaged-only, source-bound, and never imports historical R
   assert.match(source, /kCGWindowLayer/);
   for (const completionSource of [
     'server/agent-runner.js',
-    'server/agent-tools/agent-loop-control.js',
+    'server/helpers/agent/agent-loop-control.js',
     'server/packs/result/result-context-binding.js',
     'frontend/src/lib/result-edit-agent-bridge.ts',
   ]) assert.match(source, new RegExp(completionSource.replaceAll('/', '\\/').replaceAll('.', '\\.')));

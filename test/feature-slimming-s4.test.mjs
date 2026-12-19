@@ -40,10 +40,10 @@ test('工作包登记：FEATURE-SLIMMING-S4-2026-12-18 与 plan 范围在场', (
 });
 
 test('W1 工具按需加载扩展：manifest 触发驱动 + TOOL_FAMILIES 覆盖 19 域', () => {
-  const avSrc = read('server/packs/domain-availability.js');
+  const avSrc = read('server/agent-tools/domain-availability.js');
   assert.match(avSrc, /DOMAIN_AVAILABILITY_MANIFEST/, 'manifest 触发式注册表');
   assert.match(avSrc, /trigger:/, '触发条件字段');
-  const AV = require(path.join(ROOT, 'server/packs/domain-availability.js'));
+  const AV = require(path.join(ROOT, 'server/agent-tools/domain-availability.js'));
   assert.deepEqual(Object.keys(AV.DOMAIN_AVAILABILITY).sort(), ['generate', 'godot', 'model3d']);
   const { createToolRouterAdapter } = require(path.join(ROOT, 'host/packages/kernel-adapters/routing/tool-router.js'));
   const adapter = createToolRouterAdapter({

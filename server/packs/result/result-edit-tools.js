@@ -2,7 +2,18 @@
 
 const db = require('../../db');
 const pluginLoader = require('../../plugin-loader');
-const mcpRegistry = require('../../mcp/registry');
+// S-07（2026-12-19）：callTool 由 agent-tools/registry 注入（packs 不反向 require mcp/registry）。
+let _defaultCallTool = null;
+function configureCallTool(fn) { _defaultCallTool = fn; }
+function resolveCallTool(options) {
+  if (typeof options.callTool === 'function') return options.callTool;
+  return (...args) => {
+    if (typeof _defaultCallTool !== 'function') {
+      throw new Error('result-edit-tools: callTool 未注入（需 agent-tools/registry 加载或传 options.callTool）');
+    }
+    return _defaultCallTool(...args);
+  };
+}
 const { planResultEdit } = require('../../domain/result-edit-intent');
 const { createResultChangeSet, inspectResultEditRecovery } = require('../../domain/result-changeset-service');
 const {
@@ -318,7 +329,7 @@ function createResultChangeSetTools(options = {}) {
     const manifest = pluginLoader.getPluginManifest(toolId);
     return manifest && manifest.resultStudio ? manifest.resultStudio : null;
   });
-  const callTool = options.callTool || mcpRegistry.callTool;
+  const callTool = resolveCallTool(options);
   const bindRepository = options.bindProjectRepository || bindProjectRepository;
   const makeRepository = options.createResultStudioRepository || createResultStudioRepository;
   const runChangeSet = options.createResultChangeSet || createResultChangeSet;
@@ -612,6 +623,7 @@ const tool_artifact_revision_list = resultChangeSetTools.listRevisions;
 const tool_artifact_revision_restore = resultChangeSetTools.restore;
 
 module.exports = {
+  configureCallTool,
   createResultEditPlanTool,
   createResultChangeSetTools,
   projectDirectEnrichmentSubgraph,

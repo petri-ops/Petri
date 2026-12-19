@@ -6207,7 +6207,7 @@
         "work-package"
       ],
       "registeredAt": "2026-12-19",
-      "notes": "跨层耦合稳定性优化（动态包 · planned · 逐条发令）：用户 2026-12-19「先立一个动态包，通过聊天过程加入优化建议，不确定开始的情况下不要动手修复」。§2 建议台账只增（S-01~S-09）；已收口：S-01（壳层对 kernel 包 0 引用）、S-09（plugin load failed 修复）、S-02（shell-kit 边界复核：维持独立 + 冻结新增）、S-05（frontend 3 环消除 + pages barrel 归位）、S-04（架构门禁修复：CRUISE_TARGETS 补 server + @/ 解析，0 违规 0 环）、S-06（libs→server 反向依赖收编 + 方向门禁：init→server/boot、project-run-layout→server/domain、agent-workflow 注入 server 直调、barrel 仅 configure）；HK-01 test/cross-layer-stability-2026-12-19.test.mjs 17/17（红→绿）；证据 acceptance/cross-layer-stability-2026-12-19/。S-03、S-07、S-08 进行中；不占串行槽位。G0 永久 maintained · G1 进行中（六序按令推进）。",
+      "notes": "跨层耦合稳定性优化（动态包 · planned · 逐条发令）：用户 2026-12-19「先立一个动态包，通过聊天过程加入优化建议，不确定开始的情况下不要动手修复」。§2 建议台账只增（S-01~S-09）；已收口：S-01（壳层对 kernel 包 0 引用）、S-09（plugin load failed 修复）、S-02（shell-kit 边界复核：维持独立 + 冻结新增）、S-05（frontend 3 环消除 + pages barrel 归位）、S-04（架构门禁修复：CRUISE_TARGETS 补 server + @/ 解析，0 违规 0 环）、S-06（libs→server 反向依赖收编 + 方向门禁：init→server/boot、project-run-layout→server/domain、agent-workflow 注入 server 直调、barrel 仅 configure）、S-07（server 子域双向边收编：8 对归零、helpers↔packs 唯一登记留存；死代码 branch-context / 断链 shim owned-backend-supervisor 清理；port-guard 本地化；版本号收编 schema-versions）；HK-01 test/cross-layer-stability-2026-12-19.test.mjs 20/20（红→绿）；证据 acceptance/cross-layer-stability-2026-12-19/。S-03、S-08 进行中；不占串行槽位。G0 永久 maintained · G1 进行中（六序按令推进）。",
       "lastVerifiedAt": "2026-12-19"
     },
     {

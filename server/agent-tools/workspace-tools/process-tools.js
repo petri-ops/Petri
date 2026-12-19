@@ -25,7 +25,7 @@ const {
   pruneBackgroundRecords,
   commandVerdict,
   withRiskVisibility,
-} = require('./internals');
+} = require('../../helpers/agent/workspace-tools-internals');
 
 function createProcessTools({ withWorkspace, platform, shellInvocation }) {
   // BLOCK-33 P4 — 后台启动长任务：黑名单/accessMode/沙箱与 workspace_exec 相同，

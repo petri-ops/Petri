@@ -33,7 +33,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   process.on('exit', () => { try { fs.rmSync(tempDbDir, { recursive: true, force: true }); } catch {} });
 }
 
-const AV = require(path.join(ROOT, 'server/packs/domain-availability.js'));
+const AV = require(path.join(ROOT, 'server/agent-tools/domain-availability.js'));
 const { DOMAIN_TOOL_DEFS } = require(path.join(ROOT, 'server/agent-tools/tool-defs.js'));
 
 const ALL_DEFS = Object.values(DOMAIN_TOOL_DEFS).flat();

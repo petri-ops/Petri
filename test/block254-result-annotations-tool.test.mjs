@@ -200,7 +200,7 @@ test('BLOCK-254 A-2 — 注册面：schema / 只读元数据 / 只读执行契�
   assert.equal(contract.sideEffect, 'none');
   assert.equal(contract.riskTier, 'R1');
 
-  const { getToolMetadata } = require('../server/agent-tools/tool-metadata.js');
+  const { getToolMetadata } = require('../server/helpers/agent/tool-metadata.js');
   const metadata = getToolMetadata('result_annotations_list');
   assert.ok(metadata, '必须在 TOOL_METADATA 里登记');
   assert.equal(metadata.readOnly, true);

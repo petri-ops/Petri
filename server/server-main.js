@@ -293,7 +293,12 @@ try {
       require('./routes/ai-agent')(mobileApp);
       require('./routes/tools')(mobileApp);
     };
-    const gateway = startMobileGateway({ dataDir: mobileDataDir, mountRoutes: gatewayRoutes });
+    const gateway = startMobileGateway({
+      dataDir: mobileDataDir,
+      mountRoutes: gatewayRoutes,
+      // S-07：全量路由注册表由组合根注入（mobile-gateway 不反向 require routes）
+      mountFullRoutes: (mobileApp) => require('./routes')(mobileApp),
+    });
     if (!gateway.started) logger.info('[mobile-gateway] disabled (default off)');
     // BLOCK-145 D1（BK-08 根因修复）：隧道引导移出冷启动关键路径——listen 注册后的
     // 下一轮 event loop 异步触发（管理器内部清场链亦已异步化）。引导失败只如实记

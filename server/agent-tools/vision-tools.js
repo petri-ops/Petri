@@ -20,7 +20,7 @@ const {
   IMAGE_EXT_RE,
   imageDataUrlFromBuffer,
   resolveWorkspaceImagePath,
-} = require('./vision-image-io');
+} = require('../helpers/agent/vision-image-io');
 
 /**
  * tool_read_image — 读图（结果图 / 工作区静态图），用 vision 角色模型解读图内容。

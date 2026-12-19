@@ -17,7 +17,7 @@
 const approvalRequests = require('../helpers/approval-request-store');
 const {
   countRunningBackgroundProcesses,
-} = require('../agent-tools/workspace-tools/internals');
+} = require('../helpers/agent/workspace-tools-internals');
 const agentTasks = require('../agent-task-store');
 
 /**

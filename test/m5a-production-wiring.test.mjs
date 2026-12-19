@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 
 test('W1 secret-scan：git grep 真实故障必须 fail-closed（不当作无命中）', () => {
   const { adjudicateGitGrepResult } = require(
-    path.join(ROOT, 'server/agent-tools/security-boundaries.js'),
+    path.join(ROOT, 'server/helpers/agent/security-boundaries.js'),
   );
   assert.equal(adjudicateGitGrepResult({ exitCode: 0 }).status, 'matched');
   assert.equal(adjudicateGitGrepResult({ exitCode: 1 }).status, 'no-match');
@@ -237,7 +237,7 @@ test('W3 实测补充：表尚未创建（no such table）属预期，不记 err
 });
 
 test('W7 导入源范围判据：允许根命中/越界/设备路径/NUL/相对/缺失/星号放开', () => {
-  const S = require(path.join(ROOT, 'server/agent-tools/security-boundaries.js'));
+  const S = require(path.join(ROOT, 'server/helpers/agent/security-boundaries.js'));
   const A = S.adjudicateDragSource;
   const roots = ['/Users/me', '/tmp'];
   assert.equal(A({ localPath: '/Users/me/a.png', realpath: '/Users/me/a.png', allowedRoots: roots }).ok, true);

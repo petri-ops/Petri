@@ -22,7 +22,7 @@ const {
   commandVerdict,
   isContained,
   sha256,
-} = require('./workspace-tools/internals');
+} = require('../helpers/agent/workspace-tools-internals');
 
 // HOST-REFACTOR-F3 — 内聚子逻辑外迁 ./workspace-tools/*，本文件只保留工厂组装与闭包边界。
 const { createFileTools } = require('./workspace-tools/file-tools');

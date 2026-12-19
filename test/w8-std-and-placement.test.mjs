@@ -42,8 +42,9 @@ test('W8-08 helpers + shared-backend 不再保留 isPlainObject 本地实现（2
 
 test('W8-07 helpers 顶层文件冻结基线在场（UPG-P0-04 域化后 ≤60）', () => {
   const b = JSON.parse(read('test/helpers-placement-baseline.json'));
-  assert.ok(b.total <= 60);
-  assert.equal(b.total, 60, 'UPG-P0-04 目标：顶层恰 60 入口');
+  assert.ok(b.total <= 60, 'UPG-P0-04 上限：顶层 ≤60 入口');
+  // S-07（2026-12-19）：helpers/trajectory-events.js 迁 agent-tools（helpers 不反向 require agent-tools）→ 顶层 60→59（只减不增）。
+  assert.equal(b.total, 59, 'helpers 顶层冻结基线 59（S-07 只减不增）');
   assert.equal(b.files.length, b.total);
   assert.match(read('scripts/helpers-placement-ratchet.mjs'), /新增顶层文件/);
 });

@@ -97,7 +97,7 @@ module.exports = async function registerRoutes(app) {
         try {
           const agentTasks = require('../agent-task-store');
           const approvalRequests = require('../helpers/approval-request-store');
-          const { countRunningBackgroundProcesses } = require('../agent-tools/workspace-tools/internals');
+          const { countRunningBackgroundProcesses } = require('../helpers/agent/workspace-tools-internals');
           const one = (sql) => {
             try { return Number(db.prepare(sql).get().n) || 0; } catch { return 0; }
           };

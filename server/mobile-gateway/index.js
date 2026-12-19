@@ -104,6 +104,7 @@ function createRateLimiter({ windowMs = RATE_LIMIT_WINDOW_MS, max = RATE_LIMIT_M
 function buildMobileGateway({
   dataDir,
   mountRoutes,
+  mountFullRoutes,
   auditPath = path.join(dataDir, 'mobile', 'audit.log'),
   rateLimit,
 } = {}) {
@@ -401,7 +402,11 @@ function buildMobileGateway({
   // 桌面投影：全量路由注册表（异步注册，落在 sessionAuth 之后=会话门内）
   // + SPA 静态服务 + 客户端路由 fallback + 身份/后端垫片注入。
   if (desktopAvailable()) {
-    try { require('../routes')(app); } catch (e) {
+    // S-07（2026-12-19）：全量路由注册表由调用方注入（server-main 的 mountFullRoutes），
+    // mobile-gateway 不反向 require routes（消除 routes↔mobile-gateway 双向边）。
+    try {
+      if (typeof mountFullRoutes === 'function') mountFullRoutes(app);
+    } catch (e) {
       console.warn('[mobile-gateway] full route registry failed:', e && e.message);
     }
     const shimArr = [
@@ -509,13 +514,13 @@ function buildMobileGateway({
 /**
  * 按配置/env 启动。默认关闭 → 返回 { started:false }（additive 红线）。
  */
-function startMobileGateway({ dataDir, mountRoutes, env = process.env } = {}) {
+function startMobileGateway({ dataDir, mountRoutes, mountFullRoutes, env = process.env } = {}) {
   if (!resolveEnabled({ dataDir, env })) {
     return { started: false, reason: 'disabled' };
   }
   const port = resolvePort({ dataDir, env });
   const config = readConfig(dataDir);
-  const { app, stores } = buildMobileGateway({ dataDir, mountRoutes });
+  const { app, stores } = buildMobileGateway({ dataDir, mountRoutes, mountFullRoutes });
   const server = app.listen(port, config.bind, () => {
     console.log(`📱 [mobile-gateway] listening on ${config.bind}:${port} (LAN: ${(lanAddresses()).join(', ') || 'N/A'})`);
   });

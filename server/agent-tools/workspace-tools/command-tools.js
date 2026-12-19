@@ -30,7 +30,7 @@ const {
   commandVerdict,
   withRiskVisibility,
   pruneBackgroundRecords,
-} = require('./internals');
+} = require('../../helpers/agent/workspace-tools-internals');
 // POST-S7 H1/B-04——执行边界消费一次性准入凭据（纯决策，不做 IO）。
 const { consumeExecutionAdmission } = require('../../domain/execution-admission');
 

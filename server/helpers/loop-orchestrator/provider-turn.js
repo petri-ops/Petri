@@ -23,7 +23,7 @@ const {
   assessFinalizationResult,
   buildFinalizationRetryRequest,
   finalizationFallbackReason,
-} = require('../../agent-tools');
+} = require('../agent/agent-loop-control');
 const {
   shouldResumeOnStall: shouldResumeStall508,
   createResumeEventFilter: createResumeFilter508,

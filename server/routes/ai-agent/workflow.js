@@ -41,7 +41,7 @@ function buildRealDeps({ parentTaskId, userId }) {
   const spawnTools = require('../../agent-tools/spawn-agent-tools');
   const agentTaskStore = require('../../agent-task-store');
   const dbMod = require('../../db');
-  const { authorizeProject } = require('../../agent-tools/workspace-tools/internals');
+  const { authorizeProject } = require('../../helpers/agent/workspace-tools-internals');
   const { runModel3DRecipe } = require('../../helpers/model3d/model3d-recipe-runner');
   // BLOCK-337 P4 — closeout 原语生产实现：子进程跑同一 closeout-gates.mjs（同一真相）
   const { createCloseoutHost } = require('../../helpers/closeout-host');

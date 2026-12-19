@@ -15,7 +15,7 @@ const { inspectMeshAsset, inspectCadAsset } = require('./mesh-assets');
 const cadExchange = require('../cad-exchange');
 const scene3d = require('../scene3d');
 const generation = require('./model3d-generation-provider');
-const { resolveWorkspaceTarget } = require('../../agent-tools/workspace-tools/internals');
+const { resolveWorkspaceTarget } = require('../agent/workspace-tools-internals');
 
 const ASSET_ROOT = 'model3d/assets';
 const INDEX_SCHEMA = 'model3d-assets/v1';

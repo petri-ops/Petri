@@ -9,11 +9,11 @@
  *   ③ 权限/沙箱说明：工具契约 2.0 分级计数（只读自动/写入审批/破坏确认）+ 边界说明。
  */
 
-const { listMemoryOutbound } = require('../memory/memory-outbound');
+const { listMemoryOutbound } = require('../helpers/memory/memory-outbound');
 
 function readWebAudit(limit = 50) {
   try {
-    const { readAuditTail } = require('../../agent-tools/web-tools');
+    const { readAuditTail } = require('./web-tools');
     return typeof readAuditTail === 'function' ? readAuditTail(limit) : [];
   } catch {
     return [];
@@ -22,7 +22,7 @@ function readWebAudit(limit = 50) {
 
 function readCredentialsSummary() {
   try {
-    const aiSettings = require('../ai-settings');
+    const aiSettings = require('../helpers/ai-settings');
     const settings = aiSettings.getAiSettings() || {};
     const status = settings.credential_status && typeof settings.credential_status === 'object'
       ? settings.credential_status
@@ -60,8 +60,8 @@ function readPermissionsSummary() {
   const tiers = { readAuto: 0, writeApproval: 0, destructiveConfirm: 0 };
   let total = 0;
   try {
-    const contractV2 = require('../../agent-tools/tool-contract-v2');
-    const { TOOL_DEFS } = require('../../agent-tools/tool-defs');
+    const contractV2 = require('./tool-contract-v2');
+    const { TOOL_DEFS } = require('./tool-defs');
     for (const def of TOOL_DEFS) {
       const name = def && def.function && def.function.name;
       if (!name) continue;
@@ -83,7 +83,7 @@ function readPermissionsSummary() {
 function buildTrustOverview({ userId = null, sqlite = null } = {}) {
   let dbSqlite = sqlite;
   if (!dbSqlite) {
-    try { dbSqlite = require('../../db').getDatabase(); } catch { dbSqlite = null; }
+    try { dbSqlite = require('../db').getDatabase(); } catch { dbSqlite = null; }
   }
   const webAudit = readWebAudit(50);
   const memoryAudit = userId ? listMemoryOutbound(dbSqlite, userId, 50) : [];

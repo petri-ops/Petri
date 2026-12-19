@@ -8,7 +8,7 @@
 'use strict';
 
 const fsp = require('node:fs/promises');
-const { resolveWorkspaceTarget, sha256 } = require('./workspace-tools/internals');
+const { resolveWorkspaceTarget, sha256 } = require('../helpers/agent/workspace-tools-internals');
 const { parseNotebook, serializeNotebook, applyCellOp, buildCellExecution } = require('../helpers/tools/notebook-edit');
 
 function errorResult(code, message) {

@@ -25,7 +25,7 @@ test('J4 工具注册：schema/handler/metadata/registry 四处齐备', () => {
   assert.match(read(SCHEMA), /mcp_authenticate/);
   const registry = read(path.join(ROOT, 'server/agent-tools/registry.js'));
   assert.match(registry, /mcp_authenticate/, 'registry HANDLERS/CONTRACTS 须登记');
-  const metadata = read(path.join(ROOT, 'server/agent-tools/tool-metadata.js'));
+  const metadata = read(path.join(ROOT, 'server/helpers/agent/tool-metadata.js'));
   assert.match(metadata, /mcp_authenticate/, 'metadata 须登记');
   const defs = read(path.join(ROOT, 'server/agent-tools/tool-defs.js'));
   assert.match(defs, /tool-defs\/mcp/, 'defs facade 须汇编 mcp 域');

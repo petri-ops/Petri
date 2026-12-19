@@ -52,7 +52,7 @@ test('HK-01-2：内核 generate 接线零 provider 领域硬编码', () => {
     path.join(AGENT_TOOLS, 'registry.js'),
     path.join(AGENT_TOOLS, 'tool-defs.js'),
     path.join(ROOT, 'server', 'packs', 'media', 'tool-defs.js'),
-    path.join(AGENT_TOOLS, 'tool-metadata.js'),
+    path.join(ROOT, 'server', 'helpers', 'agent', 'tool-metadata.js'),
   ];
   let all = '';
   for (const f of files) all += fs.readFileSync(f, 'utf8');

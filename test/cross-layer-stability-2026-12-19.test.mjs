@@ -354,3 +354,106 @@ test('S-06 台账回写 + 证据落盘', () => {
     assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
   }
 });
+
+// ── S-07 server 子域双向边收编 + 死代码/断链 shim 清理 + port-guard 本地化 ──
+
+const SERVER_SUBDOMAINS = ['routes', 'helpers', 'agent-tools', 'packs', 'mcp', 'domain', 'governance', 'compat', 'db', 'boot', 'jobs', 'mobile-gateway'];
+// 唯一登记留存的双向对：helpers ↔ packs（helpers/tools-executor/job-run-finalizer.js 注入
+// packs/result/result-archive；result-archive 归 packs/result 是 W10-01 领域桶契约，不可回迁）。
+const ALLOWED_BIDIR_PAIRS = new Set(['helpers <> packs']);
+
+function collectServerSubdomainEdges() {
+  const srv = path.join(ROOT, 'server');
+  const subOf = (rel) => {
+    const p = rel.split('/');
+    return SERVER_SUBDOMAINS.includes(p[1]) ? p[1] : null;
+  };
+  const files = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const full = path.join(d, e.name);
+      if (e.isDirectory()) { if (e.name !== 'node_modules') walk(full); }
+      else if (e.name.endsWith('.js')) files.push(full);
+    }
+  };
+  walk(srv);
+  const edges = new Map();
+  for (const f of files) {
+    const rel = path.relative(ROOT, f).split(path.sep).join('/');
+    const from = subOf(rel);
+    if (!from) continue;
+    const text = fs.readFileSync(f, 'utf8');
+    const re = /require\(\s*['"]([^'"]+)['"]/g;
+    let m;
+    while ((m = re.exec(text))) {
+      const spec = m[1];
+      if (!spec.startsWith('.')) continue;
+      const target = path.normalize(path.join(path.dirname(rel), spec)).split(path.sep).join('/');
+      if (!target.startsWith('server/')) continue;
+      const to = subOf(target);
+      if (!to || to === from) continue;
+      const key = `${from} -> ${to}`;
+      if (!edges.has(key)) edges.set(key, new Set());
+      edges.get(key).add(`${rel} => ${target}`);
+    }
+  }
+  return edges;
+}
+
+test('S-07 server 子域：无新增双向边（唯一登记留存 helpers→packs）', () => {
+  const edges = collectServerSubdomainEdges();
+  const dirsByPair = new Map();
+  for (const [key, files] of edges) {
+    const [a, b] = key.split(' -> ');
+    const pk = [a, b].sort().join(' <> ');
+    const dir = dirsByPair.get(pk) || {};
+    dir[key] = files.size;
+    dirsByPair.set(pk, dir);
+  }
+  const offenders = [];
+  for (const [pk, dir] of dirsByPair) {
+    if (Object.keys(dir).length > 1 && !ALLOWED_BIDIR_PAIRS.has(pk)) {
+      for (const k of Object.keys(dir)) offenders.push(`${k} (${dir[k]})`);
+    }
+  }
+  assert.deepEqual(offenders, [], `出现未登记的双向边：${offenders.join(', ')}`);
+  // 已收编方向归零（逐对断言，防回退）
+  for (const key of ['helpers -> agent-tools', 'packs -> agent-tools', 'mcp -> agent-tools', 'governance -> domain', 'mobile-gateway -> routes', 'packs -> routes', 'packs -> mcp', 'helpers -> routes']) {
+    assert.equal(edges.has(key) ? edges.get(key).size : 0, 0, `${key} 应已归零`);
+  }
+  const allowed = edges.get('helpers -> packs');
+  assert.equal(allowed ? allowed.size : 0, 1, 'helpers→packs 仅余 job-run-finalizer 1 条登记边');
+});
+
+test('S-07 死代码/断链 shim 清理 + port-guard 本地化 + 迁移落位', () => {
+  assert.ok(!exists('server/mcp/branch-context.js'), '死代码 branch-context.js 已删除');
+  assert.ok(!exists('src/owned-backend-supervisor.js'), '断链 shim owned-backend-supervisor.js 已删除');
+  const pg = read('server/port-guard.js');
+  assert.ok(!/require\([^)]*electron-backend/.test(pg), 'server/port-guard 不再 require 壳层包');
+  assert.match(pg, /PORT_IN_USE_EXIT_CODE = 77/, 'port-guard 本地实现保留退出码 77');
+  for (const f of [
+    'server/helpers/agent/vision-image-io.js',
+    'server/helpers/agent/workspace-tools-internals.js',
+    'server/helpers/agent/security-boundaries.js',
+    'server/helpers/agent/tool-metadata.js',
+    'server/helpers/agent/agent-loop-control.js',
+    'server/helpers/agent/agent-progress-digest.js',
+    'server/agent-tools/domain-availability.js',
+    'server/agent-tools/approval-input-revalidation.js',
+    'server/agent-tools/trust-overview.js',
+    'server/agent-tools/trajectory-events.js',
+  ]) {
+    assert.ok(exists(f), `收编落位 ${f} 在场`);
+  }
+  const sv = read('libs/libcore/schema-versions.js');
+  assert.match(sv, /SCIENTIFIC_TASK_SPEC_VERSION/, '域契约版本号收编 schema-versions');
+  assert.match(read('server/governance/g0-baseline.js'), /libs\/libcore\/schema-versions/, 'g0-baseline 版本取自 schema-versions（governance 不 require domain）');
+});
+
+test('S-07 台账回写 + 证据落盘', () => {
+  const plan = read('docs/cross-layer-stability-plan-2026-12-19.md');
+  assert.match(plan, /S-07[^\n]*已收口/, 'plan 台账 S-07 已收口');
+  for (const f of ['S07-REPORT.md', 's07-hk01-red.txt', 's07-hk01-green.txt', 's07-closeout.txt']) {
+    assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
+  }
+});

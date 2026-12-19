@@ -240,7 +240,7 @@ test('BLOCK-99 G4 knowledge-console subset filters to the knowledge whitelist an
   // 未命中 toolSubset：非会话台上下文互不受 toolSubset 影响（同长度）。
   // W10-02 — 域可用性过滤叠加后，基线=全量减登记域不可用工具（fail-open：
   // 本机探测可用则等于全量；PETRI_TOOL_DEFS_FULL=1 时恒等于全量）。
-  const av = require('../server/packs/domain-availability.js');
+  const av = require('../server/agent-tools/domain-availability.js');
   const baseline = av.filterToolDefsByAvailability(all).defs.length;
   assert.equal(resolveToolDefsForContext({}, all).length, baseline);
   assert.equal(resolveToolDefsForContext({ toolSubset: 'unknown-value' }, all).length, baseline);
