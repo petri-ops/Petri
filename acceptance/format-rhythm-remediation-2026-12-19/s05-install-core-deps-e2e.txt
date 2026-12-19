@@ -1,0 +1,11 @@
+# S-05 install-core-deps lock 戳端到端验证（2026-12-20 00:29）
+## 运行 1（既有安装无戳 → 应重装并写戳）
+[install-core-deps] server: npm ci --ignore-scripts (dependency manifest changed since last install) …
+added 167 packages in 864ms
+[install-core-deps] server: rebuilding native modules for Node ABI 137 …
+rebuilt dependencies successfully
+exit=0
+戳文件：server/node_modules/.petri-lock-stamp -> {"schemaVersion":1,"lockSha256":"cb3f8f66813709c45c6799d5455ddfdcf6410
+## 运行 2（指纹一致 → 应跳过安装）
+[install-core-deps] server: native modules OK for Node ABI 137, skip rebuild
+## 指纹自检：sha256(server/package-lock.json) = cb3f8f66813709c4…

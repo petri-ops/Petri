@@ -73,6 +73,7 @@ jobs:
           npm run gate:lock-integrity
           npm run gate:kernel-boundaries
           npm run gate:repo-isolation
+          npm run gate:dep-parity
           npm run gate:desktop-bridge
           npm run gate:checkjs
           npm run gate:console

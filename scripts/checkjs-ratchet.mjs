@@ -39,13 +39,13 @@ const ERROR_LINE = /^([^\s(]+)\(\d+,\d+\): error TS\d+:/;
 
 /** tsc 输出 → { total, files }：只计本仓文件。 */
 export function collectErrors(output) {
-  const files = {};
+  const counts = new Map();
   for (const line of String(output || '').split(/\r?\n/)) {
     const m = ERROR_LINE.exec(line);
     if (!m || NOT_OWN.test(m[1])) continue;
-    files[m[1]] = (files[m[1]] || 0) + 1;
+    counts.set(m[1], (counts.get(m[1]) || 0) + 1);
   }
-  return { total: Object.values(files).reduce((a, b) => a + b, 0), files };
+  return { total: [...counts.values()].reduce((a, b) => a + b, 0), files: Object.fromEntries(counts) };
 }
 
 /** 写入决策（纯函数）：下调恒可；上调仅限「新增模块 + 留因 + 既有模块闭包未涨」。 */

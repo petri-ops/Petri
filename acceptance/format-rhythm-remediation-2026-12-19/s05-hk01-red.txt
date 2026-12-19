@@ -1,0 +1,99 @@
+✔ S-01 源码树零已跟踪运行产物（*.db / -wal / -shm / *.log / *.bak） (16.824083ms)
+✔ S-01 后端默认库及其旁文件被仓内 .gitignore 覆盖（server/petri.db*） (34.531125ms)
+✔ S-01 AGENTS.md 目录图与独立仓协作条目同现读一致 (1.1885ms)
+✔ S-01 过期配置注释归位（eslint / electron-builder / ci） (1.528667ms)
+✔ S-02 tracked-consistency：源码树内已跟踪运行产物即违规（analyze 夹具） (0.437333ms)
+✔ S-02 tracked-consistency：AGENTS.md 路径锚与挂载计数（analyze 夹具） (0.85575ms)
+✔ S-02 真实树：gate:tracked-consistency 绿（运行产物 0 · AGENTS.md 锚全部可解析 · 挂载计数一致） (94.729625ms)
+✔ S-02 closeout 门与 CI 差集：缺席 CI 的门必须在白名单内并写明理由（白名单项不得同时已在 CI） (0.612375ms)
+✔ S-04 checkJs 棘轮：计数只含本仓文件（collectErrors） (0.209166ms)
+✔ S-04 checkJs 棘轮：上调须「新增模块 + 留因 + 既有模块闭包未涨」（decideWrite） (0.173291ms)
+✔ S-04 checkJs 扩面：高变更率模块入册，基线按文件留痕且合计一致 (4648.379583ms)
+✖ S-05 依赖对账门：同名 dependencies 与 devDependencies 逐值对账，单树声明不比（夹具） (1.225083ms)
+✖ S-05 gate:dep-parity 真实树绿且三树 typescript 范围一致 (0.934959ms)
+✖ S-05 knip.json schema 指向已安装的 knip 主版本 (1.623333ms)
+✖ S-05 install-core-deps：lock 指纹戳决定是否重装（纯函数） (0.086541ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 11
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4897.744834
+
+✖ failing tests:
+
+test at test/format-rhythm-remediation-2026-12-19.test.mjs:187:1
+✖ S-05 依赖对账门：同名 dependencies 与 devDependencies 逐值对账，单树声明不比（夹具） (1.225083ms)
+  AssertionError [ERR_ASSERTION]: 同名 devDependencies 漂移必须判红
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/format-rhythm-remediation-2026-12-19.test.mjs:201:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/format-rhythm-remediation-2026-12-19.test.mjs:205:1
+✖ S-05 gate:dep-parity 真实树绿且三树 typescript 范围一致 (0.934959ms)
+  AssertionError [ERR_ASSERTION]: package.json 须登记 gate:dep-parity
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/format-rhythm-remediation-2026-12-19.test.mjs:207:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/format-rhythm-remediation-2026-12-19.test.mjs:219:1
+✖ S-05 knip.json schema 指向已安装的 knip 主版本 (1.623333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'https://unpkg.com/knip@5/schema.json'
+  - 'https://unpkg.com/knip@6/schema.json'
+                            ^
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/format-rhythm-remediation-2026-12-19.test.mjs:222:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'https://unpkg.com/knip@5/schema.json',
+    expected: 'https://unpkg.com/knip@6/schema.json',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/format-rhythm-remediation-2026-12-19.test.mjs:225:1
+✖ S-05 install-core-deps：lock 指纹戳决定是否重装（纯函数） (0.086541ms)
+  TypeError: lockStamp is not a function
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/format-rhythm-remediation-2026-12-19.test.mjs:226:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)

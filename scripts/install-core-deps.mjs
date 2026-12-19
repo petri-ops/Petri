@@ -8,7 +8,13 @@
  *
  * These directories have their own package.json but their node_modules are
  * gitignored, so a fresh clone needs them installed. We only install when
- * node_modules is missing (fresh clone) to keep repeat `npm install` fast.
+ * needed to keep repeat `npm install` fast: missing node_modules, or the
+ * dependency manifest changed since the last install.
+ *
+ * ── Lock stamp（FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-05）─────────────────
+ * 此前只在 node_modules 缺失时安装：server/package-lock.json 变更后既有安装不会失效，
+ * 本机会一直跑旧依赖。现把安装时的依赖清单指纹写进 <dir>/node_modules/.petri-lock-stamp，
+ * 指纹不一致（含首次升级到本机制时的「无戳」）即重装；有 lock 走 `npm ci` 保证可复现。
  *
  * ── Native module ABI (dev vs packaged) ────────────────────────────────────
  * In DEV the r/py servers run under the *system* Node (see src/main.js
@@ -37,10 +43,41 @@
  * ②fail-closed：CI=true（或 PETRI_CORE_DEPS_STRICT=1）下安装失败退出非零，
  *   不再打警告继续出包；本地 dev 保持警告语义（afterPack 完整性门兜发布面）。
  */
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const LOCK_STAMP = '.petri-lock-stamp';
+
+/** 依赖清单指纹：sha256(lockfile 原文；无 lock 时取 package.json 原文)。 */
+export function lockStamp(manifestSource) {
+  return createHash('sha256').update(String(manifestSource ?? '')).digest('hex');
+}
+
+/** 是否需要（重）装：缺 node_modules / 强制 / 指纹与安装时留下的戳不一致（含无戳）。 */
+export function needsCoreInstall({ hasNodeModules, force, stampMatches }) {
+  return !hasNodeModules || Boolean(force) || !stampMatches;
+}
+
+function readStamp(dir) {
+  const file = join(dir, 'node_modules', LOCK_STAMP);
+  if (!existsSync(file)) return null;
+  try {
+    return JSON.parse(readFileSync(file, 'utf8')).lockSha256 || null;
+  } catch {
+    return null;
+  }
+}
+
+function writeStamp(dir, sha256) {
+  try {
+    writeFileSync(join(dir, 'node_modules', LOCK_STAMP), `${JSON.stringify({ schemaVersion: 1, lockSha256: sha256 }, null, 2)}\n`);
+  } catch {
+    // node_modules 不可写：戳写不进去，下一次 postinstall 仍会按「无戳」重装。
+  }
+}
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CORE_SERVERS = ['server']; // BLOCK-30 P1: 独立 Python 后端已摘除
@@ -152,12 +189,21 @@ function main() {
     }
 
     const hasNodeModules = existsSync(join(dir, 'node_modules'));
+    const lockFile = join(dir, 'package-lock.json');
+    const manifestFile = existsSync(lockFile) ? lockFile : join(dir, 'package.json');
+    const stamp = lockStamp(readFileSync(manifestFile));
+    const stampMatches = hasNodeModules && readStamp(dir) === stamp;
 
-    if (!hasNodeModules) {
-      // Fresh clone: install (skip lifecycle scripts; we rebuild native after).
-      const useCi = existsSync(join(dir, 'package-lock.json'));
-      const args = useCi ? ['ci', '--ignore-scripts'] : ['install', '--ignore-scripts'];
-      console.log(`[install-core-deps] ${rel}: npm ${args.join(' ')} …`);
+    if (needsCoreInstall({ hasNodeModules, force, stampMatches })) {
+      // 首装或依赖清单变更：有 lock 走 ci（干净、可复现），否则 install；跳过 lifecycle
+      // 脚本（native 随后统一重建）。强制重装维持 npm install 语义。
+      const args = !force && existsSync(lockFile) ? ['ci', '--ignore-scripts'] : ['install', '--ignore-scripts'];
+      const why = !hasNodeModules
+        ? 'fresh clone'
+        : force
+          ? 'PETRI_FORCE_CORE_INSTALL=1'
+          : 'dependency manifest changed since last install';
+      console.log(`[install-core-deps] ${rel}: npm ${args.join(' ')} (${why}) …`);
       const res = runNpm(args, { cwd: dir, stdio: 'inherit' });
       if (res.status !== 0) {
         const message =
@@ -173,13 +219,9 @@ function main() {
           process.exit(1);
         }
         console.warn(message);
-        continue; // nothing to rebuild yet
-      }
-    } else if (force) {
-      console.log(`[install-core-deps] ${rel}: force reinstall (PETRI_FORCE_CORE_INSTALL=1)`);
-      const res = runNpm(['install', '--ignore-scripts'], { cwd: dir, stdio: 'inherit' });
-      if (res.status !== 0) {
-        console.warn(`[install-core-deps] ${rel}: npm install exited ${res.status}.`);
+        if (!existsSync(join(dir, 'node_modules'))) continue; // nothing to rebuild yet
+      } else {
+        writeStamp(dir, stamp);
       }
     }
 

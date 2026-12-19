@@ -25,7 +25,7 @@ test('K4 五类不变量在真实源码下成立，W5b/U 边界如实标注', ()
   assert.deepEqual(v.conclusions, {
     'K-20': 'ratchet-frozen',
     'K-19': 'resolution-single-source-assembly-still-split',
-    'K-31': 'drift-reported-pending-ruling',
+    'K-31': 'aligned-and-gated',
     'K-22/K-18': 'debt-readings-recorded-improvement-allowed',
     'K-21': 'h10-committed-90-remaining',
   });
@@ -90,29 +90,30 @@ test('负测 K-19：把装配面冒充已单源 → 判红', () => {
   mustRed(tamper({ pluginSources: { ...truth.pluginSources, assemblySites: sites } }), 'K-19');
 });
 
-// ---- K-31 版本漂移（只读对账，不改版本） ----
-test('K-31：typescript 漂移真实存在且未被 dependency parity 门检出', () => {
-  // 活源自洽：读当前 package.json 三树，不再钉死 ^5.9.3/^5.5.4/^9.0.1 历史版本号
+// ---- K-31 版本范围对齐 + 对账门守护（2026-12-20 收口，原「漂移只读检出、待裁决」） ----
+test('K-31：typescript 两树范围一致，对账门覆盖同名 devDependencies 且能检出漂移', () => {
+  // 活源自洽：读当前 package.json 三树，不钉死版本号
   const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const frontPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'frontend/package.json'), 'utf8'));
   const corePkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'server/package.json'), 'utf8'));
   // W6-05（2026-12-07）：typescript 已从 dependencies 迁到 devDependencies——读数位置随迁
   assert.equal(truth.versions.root.typescript, rootPkg.devDependencies.typescript);
   assert.equal(truth.versions.frontend.typescriptDev, frontPkg.devDependencies.typescript);
-  assert.notEqual(truth.versions.root.typescript, truth.versions.frontend.typescriptDev, '漂移必须真实存在');
+  assert.equal(truth.versions.root.typescript, truth.versions.frontend.typescriptDev, '范围漂移再现即红');
   assert.equal(truth.versions.root.uuid, (rootPkg.dependencies || {}).uuid);
   assert.equal(truth.versions.core.uuid, (corePkg.dependencies || {}).uuid);
   assert.equal(truth.versions.root['better-sqlite3'], truth.versions.core['better-sqlite3']);
-  assert.equal(truth.depParityOnlyDependencies, true);
-  assert.equal(truth.tsDriftDetectedByGate, false);
+  assert.equal(truth.depParityOnlyDependencies, false);
+  assert.equal(truth.tsDriftDetectedByGate, true);
 });
 
-test('负测 K-31：版本读数被改写 → 判红（防把漂移洗掉）', () => {
-  mustRed(tamper({ versions: { ...truth.versions, frontend: { typescriptDev: truth.versions.root.typescript } } }), 'K-31');
+test('负测 K-31：typescript 范围漂移再现 → 判红', () => {
+  mustRed(tamper({ versions: { ...truth.versions, frontend: { typescriptDev: '^0.0.0-drift' } } }), 'K-31');
 });
 
-test('负测 K-31：把漂移写成「门已检出」→ 判红（不得冒充已修）', () => {
-  mustRed(tamper({ tsDriftDetectedByGate: true }), 'K-31');
+test('负测 K-31：对账门退回「只比运行时依赖」或检不出漂移 → 判红（不得冒充已守护）', () => {
+  mustRed(tamper({ depParityOnlyDependencies: true }), 'K-31');
+  mustRed(tamper({ tsDriftDetectedByGate: false }), 'K-31');
 });
 
 // ---- K-22 / K-18 债现状（L0-1：读数型记录 + 只增即红棘轮） ----

@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { evaluateDependencyParity } from '../post-s7-dependency-parity-gate.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -23,6 +24,19 @@ export const H10_FILES = Object.freeze([
   'color-baseline.json', 'cycle-clusters.json', 'debt-adjudication.json',
   'deferred-triage.json', 'unmapped-decay-batch2.json',
 ]);
+
+/** 活源实测对账门能否检出 typescript 漂移：植入 frontend devDependencies.typescript 异值，门必须判红。 */
+export function probeTsDriftDetection(root = ROOT) {
+  const readFile = (rel) => {
+    const pkg = JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
+    if (rel === 'frontend/package.json') {
+      pkg.devDependencies = { ...(pkg.devDependencies || {}), typescript: '^0.0.0-k31-probe' };
+    }
+    return pkg;
+  };
+  const r = evaluateDependencyParity(readFile);
+  return r.ok === false && r.drift.some((d) => d.name === 'typescript');
+}
 
 /** 单个测试文件里的「源码扫描式」断言计数：includes / match(源码串) / 行数锚。 */
 export function countSourceScanAsserts(text) {
@@ -66,7 +80,7 @@ export function collectArchitectureTruth(root = ROOT) {
   const versions = {
     root: {
       // W6-05（2026-12-07）：typescript 已从 dependencies 迁到 devDependencies
-      //（构建工具非运行时）。读数位置随迁，漂移对账继续有效（^5.9.3 vs ^5.5.4）。
+      //（构建工具非运行时）。读数位置随迁，漂移对账继续有效。
       typescript: (rootPkg.dependencies || {}).typescript || (rootPkg.devDependencies || {}).typescript || null,
       uuid: (rootPkg.dependencies || {}).uuid || null,
       'better-sqlite3': (rootPkg.dependencies || {})['better-sqlite3'] || null,
@@ -79,8 +93,10 @@ export function collectArchitectureTruth(root = ROOT) {
       typescriptDev: (frontPkg.devDependencies || {}).typescript || null,
     },
   };
+  // K-31（FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-05 收口）：对账门已扩到同名 devDependencies
+  // 并接入 closeout / CI。旧表达式 `pkg.dependencies || {}`（只比运行时依赖）在场即视为未扩面。
   const depParityOnlyDependencies = /pkg\.dependencies \|\| \{\}/.test(read('scripts/post-s7-dependency-parity-gate.mjs'));
-  const tsDriftDetectedByGate = false; // devDependencies 不在该门比较范围（实测）
+  const tsDriftDetectedByGate = probeTsDriftDetection(root);
 
   // ④ 环/键/巨型文件
   const cycles = json('acceptance/block-109/arch-cycles-baseline.json');
@@ -179,18 +195,22 @@ export function adjudicateArchitecture(input) {
   if (ownArrays !== 2) issues.push('K-19: 装配面两处各自拼数组的现状被改写（不得冒充已单源）');
   conclusions['K-19'] = issues.length === n ? 'resolution-single-source-assembly-still-split' : 'drift';
 
-  // K-31：typescript 漂移只读检出，不判红、不改版本
+  // K-31：typescript 范围已对齐，漂移由 gate:dep-parity 守护（同名 dependencies / devDependencies 逐值对账）。
+  // 2026-12-19 用户发令「行 你设计一下 直接把所有待做的任务一次性推完 中间不要暂停」→ 收口
+  // 原 pending_user_ruling（docs/post-h9-2026-11-10-final-report.md K-31）。
   n = issues.length;
   const v = t.versions;
-  // 活源自洽：漂移存在性由当前 package.json 派生，不钉死 ^5.9.3/^5.5.4 等历史版本号。
-  if (!(v.root && v.frontend && v.root.typescript && v.frontend.typescriptDev && v.root.typescript !== v.frontend.typescriptDev)) {
-    issues.push('K-31: typescript 漂移读数被改写（对账依据失效）');
+  // 活源自洽：范围由当前 package.json 派生，不钉死版本号；两树都须声明且一致。
+  if (!(v.root && v.frontend && v.root.typescript && v.frontend.typescriptDev)) {
+    issues.push('K-31: 三树版本读数缺失（对账依据失效）');
+  } else if (v.root.typescript !== v.frontend.typescriptDev) {
+    issues.push(`K-31: typescript 范围漂移再现（root=${v.root.typescript} / frontend=${v.frontend.typescriptDev}）`);
   }
   if (!(v.root && v.core && v.root.uuid && v.root.uuid === v.core.uuid)) issues.push('K-31: uuid 同版的事实被改写');
   if (!(v.root && v.core && v.root['better-sqlite3'] && v.root['better-sqlite3'] === v.core['better-sqlite3'])) issues.push('K-31: better-sqlite3 同版的事实被改写');
-  if (t.depParityOnlyDependencies !== true) issues.push('K-31: 依赖对账门范围被改写');
-  if (t.tsDriftDetectedByGate !== false) issues.push('K-31: typescript 漂移检出状态被改写');
-  conclusions['K-31'] = issues.length === n ? 'drift-reported-pending-ruling' : 'drift';
+  if (t.depParityOnlyDependencies !== false) issues.push('K-31: 依赖对账门须覆盖 devDependencies（同名才比）');
+  if (t.tsDriftDetectedByGate !== true) issues.push('K-31: 对账门未能检出 typescript 漂移');
+  conclusions['K-31'] = issues.length === n ? 'aligned-and-gated' : 'drift';
 
   // K-22 / K-18：环与键与巨型文件现状。
   // L0-1（蓝图 L-37/L-44）：原「入册/固定行数/全量 entry 即判红」反向门禁已废——

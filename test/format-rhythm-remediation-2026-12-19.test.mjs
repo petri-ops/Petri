@@ -175,3 +175,62 @@ test('S-04 checkJs 扩面：高变更率模块入册，基线按文件留痕且�
   const res = runNode(['scripts/checkjs-ratchet.mjs']);
   assert.equal(res.status, 0, `${res.stdout}\n${res.stderr}`);
 });
+
+// ---------------------------------------------------------------------------
+// S-05 依赖卫生：三树同名依赖逐值对账门接入 closeout 与 CI · knip schema · 安装钩子 lock 戳
+// ---------------------------------------------------------------------------
+const { evaluateDependencyParity } = await import(
+  pathToFileURL(path.join(ROOT, 'scripts/post-s7-dependency-parity-gate.mjs')).href
+);
+const { lockStamp, needsCoreInstall } = await import(pathToFileURL(path.join(ROOT, 'scripts/install-core-deps.mjs')).href);
+
+test('S-05 依赖对账门：同名 dependencies 与 devDependencies 逐值对账，单树声明不比（夹具）', () => {
+  const pkg = (deps, dev) => ({ dependencies: deps, devDependencies: dev });
+  const readFile = (files) => {
+    const byPath = new Map(Object.entries(files));
+    return (p) => byPath.get(p);
+  };
+  const ok = evaluateDependencyParity(readFile({
+    'package.json': pkg({ 'better-sqlite3': '^12.11.1' }, { typescript: '^5.9.3', eslint: '^9.39.5' }),
+    'server/package.json': pkg({ 'better-sqlite3': '^12.11.1' }, {}),
+    'frontend/package.json': pkg({}, { typescript: '^5.9.3', vitest: '^5.0.1' }),
+  }));
+  assert.equal(ok.ok, true, ok.issues.join(' / '), '同名同范围 + 各树独有构建工具 = 绿');
+  const drifted = evaluateDependencyParity(readFile({
+    'package.json': pkg({ 'better-sqlite3': '^12.11.1' }, { typescript: '^5.9.3' }),
+    'server/package.json': pkg({ 'better-sqlite3': '^12.11.1' }, {}),
+    'frontend/package.json': pkg({}, { typescript: '^5.5.4' }),
+  }));
+  assert.equal(drifted.ok, false, '同名 devDependencies 漂移必须判红');
+  assert.deepEqual(drifted.drift.map((d) => d.name), ['typescript']);
+});
+
+test('S-05 gate:dep-parity 真实树绿且三树 typescript 范围一致', () => {
+  const pkg = JSON.parse(read('package.json'));
+  assert.ok(pkg.scripts['gate:dep-parity'], 'package.json 须登记 gate:dep-parity');
+  const root = read('package.json');
+  const front = read('frontend/package.json');
+  const pick = (src) => {
+    const p = JSON.parse(src);
+    return (p.dependencies || {}).typescript || (p.devDependencies || {}).typescript || null;
+  };
+  assert.equal(pick(root), pick(front), 'root 与 frontend 的 typescript 范围须一致');
+  const res = runNode(['scripts/post-s7-dependency-parity-gate.mjs']);
+  assert.equal(res.status, 0, `${res.stdout}\n${res.stderr}`);
+});
+
+test('S-05 knip.json schema 指向已安装的 knip 主版本', () => {
+  const schema = JSON.parse(read('knip.json')).$schema;
+  const installed = JSON.parse(read('node_modules/knip/package.json')).version;
+  assert.equal(schema, `https://unpkg.com/knip@${installed.split('.')[0]}/schema.json`);
+});
+
+test('S-05 install-core-deps：lock 指纹戳决定是否重装（纯函数）', () => {
+  const a = lockStamp('{"name":"x"}');
+  assert.match(a, /^[0-9a-f]{64}$/);
+  assert.notEqual(a, lockStamp('{"name":"y"}'), 'lock 内容变化 → 指纹变化');
+  assert.equal(needsCoreInstall({ hasNodeModules: false, force: false, stampMatches: false }), true, '缺 node_modules 必装');
+  assert.equal(needsCoreInstall({ hasNodeModules: true, force: false, stampMatches: true }), false, '指纹一致跳过');
+  assert.equal(needsCoreInstall({ hasNodeModules: true, force: false, stampMatches: false }), true, 'lock 变更或无戳 → 重装');
+  assert.equal(needsCoreInstall({ hasNodeModules: true, force: true, stampMatches: true }), true, '强制重装');
+});
