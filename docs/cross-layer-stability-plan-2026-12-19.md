@@ -1,0 +1,43 @@
+# 跨层耦合稳定性优化（动态包）— CROSS-LAYER-STABILITY-2026-12-19
+
+> 状态：`planned`（未开工 · 待 owner 发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。本文件只落档、不发令、不启动。
+
+- **工作包**：`CROSS-LAYER-STABILITY-2026-12-19`（planned · 动态包 · 跨层相互影响的稳定性问题）
+- **用户发令**：2026-12-19「行后面我是要逐步的解决这些相互影响的稳定性问题，所以你可以先立一个动态包，这个包就是在通过聊天的过程加入优化建议，但是在我不确定开始的情况下 不要动手修复，立包就可以了」
+- **形态**：动态包 = planned work-package + 建议台账（聊天追加、只增不改）；不占串行槽位；任何一条开工需 owner 逐条发令
+- **truthDomain**：`cross-layer-stability`
+- **来源**：2026-12-19 架构结构梳理对话（壳层 / 后端 / 7 个外部独立仓消费关系核对，只读）
+
+## 1. 背景（2026-12-19 只读核对事实）
+
+- 壳层 `src/` 实际消费：`petri-shell-kit`（electron-backend ×4 文件、electron-security ×6 文件）+ `petri-runtime-kit`（runtime-kit-loader + 10 个 shim）；kernel 核心 0 引用。
+- 壳层对 kernel 仅 3 处边角工具引用：`src/diagnostic-redaction.js` → `kernel/lib/redaction.js`（实为 `@petri/std/redaction.js` 兼容 re-export）；`src/main/runtime-hotswap-wiring.js` → 读 `kernel-sdk-ts/protocol.js` 算 sha256 作协议契约摘要；`src/mcp-server.js`（stdio 子进程）→ `kernel-adapters/lib/logger`。
+- 后端 `server/` 是 kernel 核心唯一消费者（78 文件引用 `host/packages/kernel/`）；`petri-host-sdk` 7 包只在后端（kernel-protocol/、compat/executors/、runtime-probe.js）。
+- `petri-runtime-kit` 只被壳层消费（server 0 引用）；`petri-shell-kit` 壳层 10 文件 + server 1 处 `port-guard`。
+- `petri-pack-kit` / `petri-skill-kit` 在后端；`petri-copilot-ui` 在前端（3 处）。
+- `petri-runtime-kit` 宿主无关（0 electron require、minimal-host e2e 可跑）；`petri-shell-kit` 领域为 Electron 专属、实现 0 electron require（adapter 注入）。
+
+## 2. 建议台账（聊天中追加 · 只增）
+
+| 编号 | 日期 | 建议 | 来源 | 状态 |
+| --- | --- | --- | --- | --- |
+| S-01 | 2026-12-19 | 壳层对 kernel 的 3 处边角引用收口：`diagnostic-redaction` 直引 `@petri/std/redaction`；`logger` 与 protocol 摘要评估改引 `@petri/std` 或就近壳层工具；目标壳层对 kernel 包 0 引用 | 2026-12-19 结构梳理 | 待裁决（未开工） |
+| S-02 | 2026-12-19 | `petri-shell-kit` 独立仓边界复核：Electron 域、单消费者（壳层 10 文件 + server 1 处 port-guard）；评估维持独立 / 回并 `src/`，以及是否停止新增 | 2026-12-19 结构梳理 | 待裁决（未开工） |
+| S-03 | 2026-12-19 | 「七仓 19 包真实消费矩阵」固化为机械核对（文档或测试），防止后续再凭印象误判（如 kernel → 壳层） | 2026-12-19 结构梳理 | 待裁决（未开工） |
+
+## 3. 动态包规则
+
+- **只登记建议**：聊天中产生的优化建议追加进 §2 台账（编号 S-xx），不改代码、不自动开工。
+- **不动手**：未获 owner 逐条发令（「开始 S-xx」）前不修复、不重构。
+- **逐条验收**：单条发令后 → HK-01 红绿先行 + 定向测试 + closeout 全绿 + 证据 `acceptance/cross-layer-stability-<date>/` + 六件套回写。
+- **不占串行槽位**（planned）；不设自动开工。
+
+## 4. 非范围
+
+- 未发令前零产品代码、零测试、零门禁改动。
+- 不重开 7 仓 19 包结构；不新增/删除独立仓；不动 pin/gate。
+- 不代签观感项；不新增依赖。
+
+## 5. 完成语义（逐条发令后）
+
+每条 S-xx 独立验收；台账全部清账（完成或 owner 裁决不做）后本包方可 `completed`。G0 永久 maintained · G1 进行中（六序按令推进）。
