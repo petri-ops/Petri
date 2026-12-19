@@ -1,0 +1,3 @@
+LEGACY analyze（HEAD d87565a81 版本）对同一夹具的读数 —— 即 HK 红：
+运行产物夹具 violations = [] （应为 2 条，实得 0 → 红）
+路径锚/挂载夹具 violations = [] （应为 3 条，实得 0 → 红）

@@ -1,0 +1,52 @@
+✔ S-01 源码树零已跟踪运行产物（*.db / -wal / -shm / *.log / *.bak） (21.886959ms)
+✔ S-01 后端默认库及其旁文件被仓内 .gitignore 覆盖（server/petri.db*） (40.197625ms)
+✔ S-01 AGENTS.md 目录图与独立仓协作条目同现读一致 (1.286125ms)
+✔ S-01 过期配置注释归位（eslint / electron-builder / ci） (0.682125ms)
+✔ S-02 tracked-consistency：源码树内已跟踪运行产物即违规（analyze 夹具） (0.344083ms)
+✔ S-02 tracked-consistency：AGENTS.md 路径锚与挂载计数（analyze 夹具） (0.38475ms)
+✔ S-02 真实树：gate:tracked-consistency 绿（运行产物 0 · AGENTS.md 锚全部可解析 · 挂载计数一致） (99.713542ms)
+✖ S-02 closeout 门与 CI 差集：缺席 CI 的门必须在白名单内并写明理由（白名单项不得同时已在 CI） (1.784208ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 270.276833
+
+✖ failing tests:
+
+test at test/format-rhythm-remediation-2026-12-19.test.mjs:128:1
+✖ S-02 closeout 门与 CI 差集：缺席 CI 的门必须在白名单内并写明理由（白名单项不得同时已在 CI） (1.784208ms)
+  AssertionError [ERR_ASSERTION]: 以下 closeout 门未进 CI 且无白名单理由：gate:lock-integrity, gate:kernel-boundaries, gate:repo-isolation, gate:desktop-bridge, gate:checkjs, gate:console, gate:arch-bridge, gate:helpers-placement, gate:post-h9-contracts, gate:asset-weight
+  + actual - expected
+  
+  + [
+  +   'gate:lock-integrity',
+  +   'gate:kernel-boundaries',
+  +   'gate:repo-isolation',
+  +   'gate:desktop-bridge',
+  +   'gate:checkjs',
+  +   'gate:console',
+  +   'gate:arch-bridge',
+  +   'gate:helpers-placement',
+  +   'gate:post-h9-contracts',
+  +   'gate:asset-weight'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/format-rhythm-remediation-2026-12-19.test.mjs:134:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'gate:lock-integrity', 'gate:kernel-boundaries', 'gate:repo-isolation', 'gate:desktop-bridge', 'gate:checkjs', 'gate:console', 'gate:arch-bridge', 'gate:helpers-placement', 'gate:post-h9-contracts', 'gate:asset-weight' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

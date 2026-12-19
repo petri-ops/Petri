@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -20,6 +20,9 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const cleanEnv = { ...process.env };
 delete cleanEnv.NODE_TEST_CONTEXT;
 const git = (args) => spawnSync('git', args, { cwd: ROOT, encoding: 'utf8', env: cleanEnv });
+const spawnNode = (cmd, args, opts = {}) =>
+  spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', timeout: 180000, maxBuffer: 64 * 1024 * 1024, env: cleanEnv, ...opts });
+const runNode = (args, opts) => spawnNode(process.execPath, args, opts);
 
 const SOURCE_ROOTS = ['src', 'server', 'libs', 'frontend/src', 'host', 'build', 'resources'];
 const RUNTIME_ARTIFACT = /\.(db|db-wal|db-shm|log|bak)$/;
@@ -67,4 +70,70 @@ test('S-01 过期配置注释归位（eslint / electron-builder / ci）', () => 
   assert.equal(/(^|[^a-z-])core\//.test(eslintComments), false, 'eslint.config.mjs 注释不得再引用已删除的 core/ 目录');
   assert.equal(read('electron-builder.yml').includes('是 gitignored 开发数据库'), false, 'electron-builder.yml 不得再称 server/petri.db 是 gitignored（须与 ignore 规则同真）');
   assert.equal(read('.github/workflows/ci.yml').includes('releases are macOS-only'), false, 'ci.yml 的 macOS-only 注释已过期（存在 release-windows.yml）');
+});
+
+// ---------------------------------------------------------------------------
+// S-02 门禁补位：gate:tracked-consistency 扩面 + CI 与 closeout 门对齐
+// ---------------------------------------------------------------------------
+const { analyze, instructionAnchors } = await import(pathToFileURL(path.join(ROOT, 'scripts/gate-tracked-consistency.mjs')).href);
+const EMPTY = { map: { rules: [] }, pkg: { scripts: {} }, exemptions: { items: [] } };
+
+test('S-02 tracked-consistency：源码树内已跟踪运行产物即违规（analyze 夹具）', () => {
+  const r = analyze({ ...EMPTY, tracked: ['server/petri.db', 'src/main.js', 'server/petri.db-wal', 'docs/x.md', 'acceptance/evidence.db'] });
+  assert.deepEqual(r.violations.map((v) => v.path).sort(), ['server/petri.db', 'server/petri.db-wal']);
+  assert.ok(r.violations.every((v) => v.reason === 'runtime artifact tracked'));
+});
+
+test('S-02 tracked-consistency：AGENTS.md 路径锚与挂载计数（analyze 夹具）', () => {
+  const tracked = ['src/ipc/channels.js', 'docs/README.md', 'host/packages/kernel', 'server/mcp/registry.js'];
+  const links = [{ name: 'kernel', repo: 'kernel' }, { name: 'host-sdk', repo: 'host-sdk' }];
+  const ok = analyze({
+    ...EMPTY,
+    tracked,
+    agents: '见 `src/ipc/channels.js`、`docs/`、`server/mcp/registry.js`；`host/packages/<pkg>`（2 个包级符号链接：kernel、host-sdk）',
+    mountLinks: links,
+  });
+  assert.deepEqual(ok.violations, []);
+  const stale = analyze({
+    ...EMPTY,
+    tracked,
+    agents: '漂移由 `test/ipc-channels-registry.test.mjs` 守护；`host/server/x.js`；`host/packages/`（13 个包级符号链接：kernel、host-sdk）',
+    mountLinks: links,
+  });
+  assert.deepEqual(
+    stale.violations.map((v) => v.path).sort(),
+    ['host/packages/', 'host/server/x.js', 'test/ipc-channels-registry.test.mjs'],
+  );
+  const repoMissing = analyze({ ...EMPTY, tracked, agents: '`host/packages/`（2 个包级符号链接：kernel）', mountLinks: links });
+  assert.deepEqual(repoMissing.violations, [{ source: 'AGENTS.md', path: 'host/packages/', reason: 'repo host-sdk not listed' }]);
+  assert.deepEqual(instructionAnchors('`src/{a,b}.js` `host/packages/<pkg>` `npm run x` `docs/README.md` `*.pin.json`'), ['docs/README.md']);
+});
+
+test('S-02 真实树：gate:tracked-consistency 绿（运行产物 0 · AGENTS.md 锚全部可解析 · 挂载计数一致）', () => {
+  const res = runNode(['scripts/gate-tracked-consistency.mjs']);
+  assert.equal(res.status, 0, `${res.stdout}\n${res.stderr}`);
+  assert.match(res.stdout, /AGENTS\.md 锚 \d+ 个全部可解析；挂载计数一致/);
+});
+
+// CI 以镜像供给 7 仓 packages、无兄弟仓 git 元数据，pin 门在 CI 不可判；逐条写明理由，CI 可行后移出。
+const CI_GATE_ALLOWLIST = {
+  'gate:kernel-repo': 'pin 门：需兄弟仓 HEAD/干净度（CI 仅镜像供给 packages）',
+  'gate:runtime-kit': 'pin 门：需兄弟仓 git 元数据',
+  'gate:pack-kit': 'pin 门：需兄弟仓 git 元数据',
+  'gate:shell-kit': 'pin 门：需兄弟仓 git 元数据',
+  'gate:skill-kit': 'pin 门：需兄弟仓 git 元数据',
+  'gate:copilot-ui': 'pin 门：需兄弟仓 git 元数据',
+};
+
+test('S-02 closeout 门与 CI 差集：缺席 CI 的门必须在白名单内并写明理由（白名单项不得同时已在 CI）', () => {
+  const gates = [...JSON.parse(read('package.json')).scripts.closeout.matchAll(/--gate (\S+)/g)].map((m) => m[1]);
+  assert.ok(gates.length >= 30, `closeout 门数异常：${gates.length}`);
+  const ciLines = new Set(read('.github/workflows/ci.yml').split(/\r?\n/).map((l) => l.trim()));
+  const missing = gates.filter((g) => !ciLines.has(`npm run ${g}`));
+  const unjustified = missing.filter((g) => !(g in CI_GATE_ALLOWLIST));
+  assert.deepEqual(unjustified, [], `以下 closeout 门未进 CI 且无白名单理由：${unjustified.join(', ')}`);
+  const staleAllow = Object.keys(CI_GATE_ALLOWLIST).filter((g) => ciLines.has(`npm run ${g}`));
+  assert.deepEqual(staleAllow, [], `以下门已进 CI，应移出白名单：${staleAllow.join(', ')}`);
+  const ghost = Object.keys(CI_GATE_ALLOWLIST).filter((g) => !gates.includes(g));
+  assert.deepEqual(ghost, [], `白名单引用了不存在的门：${ghost.join(', ')}`);
 });

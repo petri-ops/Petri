@@ -28,7 +28,7 @@ Electron 主进程 `src/main.js` · 前端 React 18 + Vite + TS `frontend/src/` 
 1. 前端 TypeScript strict；Electron IPC 必须经 `lib/desktopBridge.ts`，渲染进程禁直引 electron/node 内建。
 2. MCP 工具注册处 = `server/mcp/registry.js`（`listTools()`/`callTool()` 单入口）与 `server/agent-tools/`；`src/mcp-server.js` 不得声明工具（仅 stdio 壳）。
 3. 状态 React useState + 自定义 hooks，**禁止 zustand**；路由页在 `pages/`，非页面组件 `_` 前缀；样式 CSS Modules；组件函数式 + 命名导出；工具函数 `lib/` 按功能分组。
-4. 新增 IPC 通道先在 `src/ipc/channels.js` 登记（唯一注册表），再在 `preload.js` 加同名包装（自包含字面量）；漂移由 `test/ipc-channels-registry.test.mjs` 双向守护。
+4. 新增 IPC 通道先在 `src/ipc/channels.js` 登记（唯一注册表），再在 `src/preload.template` 用 `__IPC_CHANNEL__` 引用并重生成 `preload.js`（`npm run generate:preload`）；漂移由 `test/preload-generated.test.mjs` 守护。
 5. 改行为前先读：`SimpleChat.tsx`（`conversationRunStore`）、`ReviewMode.tsx` + `pages/project-workspace.tsx`、`src/main.js`、`src/ipc/`；体积由 `npm run gate:code-size` 守护。
 6. Lint 债务见 `eslint-suppressions.json`（**新增违规即红**，存量只缩不放；豁免须 `--suppress-all` + reason，禁止全局关规则）。
 7. 新增功能：路由页 `frontend/src/pages/` · 类型 `*.types.ts` · 测试同目录 `*.test.ts` · MCP 工具在 core registry 登记。委派契约 `.agents/skills/petri-dev-infra/templates/delegation-contract.md`（主 Agent 终审）。
