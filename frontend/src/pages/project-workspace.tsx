@@ -27,11 +27,8 @@ import { usePendingScroll } from '@/lib/pendingScrollContext';
 import { useWorkspacePanelsContext } from '@/components/desktop/WorkspacePanelsContext';
 import { useAppRail } from '@/components/desktop/AppRailContext';
 import styles from './project-workspace.module.css';
-// Re-export for backward compatibility — consumers still import from the page.
-export type { ActiveWorkspaceFile } from './project-workspace/types';
-export type { ActiveArtifact, JobStats } from '@/components/workspace-panels/ResultView';
-// BLOCK-92 Wave B-1 — 右栏 tab 词表/常量外迁 ./project-workspace/rightPanelTabs.ts（原路径 re-export 兼容）。
-export type { RightPanelMode } from './project-workspace/rightPanelTabs';
+// BLOCK-92 Wave B-1 — 右栏 tab 词表/常量外迁 ./project-workspace/rightPanelTabs.ts。
+// S-05（2026-12-19）：页面不再充当公共 barrel——类型/组件 re-export 全部移除，消费者直引子模块。
 // BLOCK-92 Wave B-1 — 状态/派生/事件簇外迁（纯搬运零行为变化）。
 import { useWorkspaceFileTabs } from './project-workspace/useWorkspaceFileTabs';
 import { useRuntimeDemandBanner } from './project-workspace/useRuntimeDemandBanner';
@@ -612,8 +609,4 @@ export function ProjectWorkspace(): React.ReactElement {
 // ── UI-305 P1 — 尾部 11 个内联组件外迁 ./project-workspace/ 子目录（零行为变化）──
 // FileTreeList / FileTreeItem / RightFileTree / WorkspaceFilePreview / BinaryPreviewCard /
 // OfficePreviewPane / PreviewAssets / TextBlock / TerminalPanel / BrowserPanel / EmptyResult。
-// 导出类组件按既有惯例在此再导出，'@/pages/project-workspace' 导入路径零破坏。
-export { RightFileTree } from './project-workspace/RightFileTree';
-export { TerminalPanel } from './project-workspace/TerminalPanel';
-export { BrowserPanel } from './project-workspace/BrowserPanel';
-export { EmptyResult, readLastPanel, writeLastPanel } from './project-workspace/EmptyResult';
+// S-05（2026-12-19）：页面不再 re-export 子组件（公共 barrel 归位）；消费者直引子模块路径。

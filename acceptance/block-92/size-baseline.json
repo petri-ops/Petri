@@ -45,9 +45,9 @@
       "path": "frontend/src/pages/project-workspace.tsx",
       "wave": "B",
       "module": "W-02",
-      "lines": 619,
-      "bytes": 30131,
-      "sha256": "ce9f4af1d2c0e8566295105c714a1195fae3edf9d35d54440f7ea0a42b1d478b"
+      "lines": 612,
+      "bytes": 29637,
+      "sha256": "ce180f95dec8b245f53758fbd2489d97b9cad418d3a41421e655a26f613848ff"
     },
     {
       "path": "frontend/src/components/workspace-panels/ResultArtifactShell.tsx",
@@ -70,8 +70,8 @@
       "wave": "B",
       "module": "W-01",
       "lines": 627,
-      "bytes": 32655,
-      "sha256": "6cfde3c93fa1b95b7a739fa4300f4f24a3d643fecfde67c4ed96b715f7bf9658"
+      "bytes": 32669,
+      "sha256": "8b9a2594b973388d4df9e9c82a66b36726aa8e12cf834587c03e78a661ca58cb"
     },
     {
       "path": "frontend/src/components/desktop/PluginStorePanel.tsx",
@@ -482,7 +482,7 @@
       "sha256": "673eb899079b37d6669504ba181eb5618e464b70bdb3fc682bf78a8723d107f8"
     }
   ],
-  "total": 49374,
+  "total": 49367,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

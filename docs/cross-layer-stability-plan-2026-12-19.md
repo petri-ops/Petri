@@ -1,6 +1,6 @@
 # 跨层耦合稳定性优化（动态包）— CROSS-LAYER-STABILITY-2026-12-19
 
-> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01、S-09 已收口**（S-01「可以的 开整吧」；S-09「记 S-09 并开始」）；用户「可以的 直接搞完 S02-08」→ S-02 已收口（S-03~S-08 进行中）。
+> 状态：`planned`（动态包 · 逐条发令）。**动态包**：通过聊天过程追加优化建议（§2 建议台账只增），未获 owner 发令不动手修复。**2026-12-19：S-01、S-09 已收口**（S-01「可以的 开整吧」；S-09「记 S-09 并开始」）；用户「可以的 直接搞完 S02-08」→ S-02、S-05 已收口（S-03、S-04、S-06、S-07、S-08 进行中）。
 
 - **工作包**：`CROSS-LAYER-STABILITY-2026-12-19`（planned · 动态包 · 跨层相互影响的稳定性问题）
 - **用户发令**：2026-12-19「行后面我是要逐步的解决这些相互影响的稳定性问题，所以你可以先立一个动态包，这个包就是在通过聊天的过程加入优化建议，但是在我不确定开始的情况下 不要动手修复，立包就可以了」
@@ -25,7 +25,7 @@
 | S-02 | 2026-12-19 | `petri-shell-kit` 独立仓边界复核：Electron 域、单消费者（壳层 10 文件 + server 1 处 port-guard）；评估维持独立 / 回并 `src/`，以及是否停止新增 | 2026-12-19 结构梳理 | 已收口（2026-12-19，见 §6） |
 | S-03 | 2026-12-19 | 「七仓 19 包真实消费矩阵」固化为机械核对（文档或测试），防止后续再凭印象误判（如 kernel → 壳层） | 2026-12-19 结构梳理 | 待裁决（未开工） |
 | S-04 | 2026-12-19 | 架构门禁修复：`CRUISE_TARGETS` 加 `server`；R3/R4 `^host`→`^server`；depcruise 配 tsconfig paths 解 `@/`（1341 未解析）；修正口径试跑 0 违规 0 环 | 模块边界审计 §3-A | 待裁决（未开工） |
-| S-05 | 2026-12-19 | frontend `@/` 3 个环 + `pages/project-workspace` 公共 barrel 归位（21 文件 import pages，18 css-only） | 模块边界审计 §3-B | 待裁决（未开工） |
+| S-05 | 2026-12-19 | frontend `@/` 3 个环 + `pages/project-workspace` 公共 barrel 归位（21 文件 import pages，18 css-only） | 模块边界审计 §3-B | 已收口（2026-12-19，见 §6） |
 | S-06 | 2026-12-19 | `libs → server` 5 条反向依赖收编（`libcore/init.js` 归 server、`agent-workflow`/`g0-baseline` 反向 require 处理）+ 方向门禁 | 模块边界审计 §3-C | 待裁决（未开工） |
 | S-07 | 2026-12-19 | server 子域双向边收编（helpers↔routes、packs↔routes、packs↔mcp 等）+ 死代码 `branch-context`/断链 shim `owned-backend-supervisor` 清理 + `port-guard` 引 electron-backend 1 处 | 模块边界审计 §3-D | 待裁决（未开工） |
 | S-08 | 2026-12-19 | 7 独立仓隔离门禁 `gate:repo-isolation`（零跨仓依赖）+ host-sdk vendored kernel 快照（115 文件）裁决与同步规则（原则：同层平级、互不依赖影响） | 模块边界审计 §4 | 待裁决（未开工） |
@@ -81,3 +81,15 @@
 - **是否停止新增**：**冻结新增**（维护边界）——包集合冻结 2 包、版本 0.1.0、exports 显式（`verify:versions` 拒通配）；仅接受缺陷修复与安全修复；任何新增包 / 新增 exports 入口 / 新增能力须 owner 显式裁决并走「独立仓改 → check → commit/tag → 更新 pin → pin gate」流程。
 - **机械守护**：HK-01 断言 pin 包集合冻结（2 包 0.1.0）+ 决策落档（架构总览 §7 维护边界段 + 本台账）；`gate:kit-boundary` / `gate:shell-kit` 继续在 closeout/prebuild 守护。
 - **改动**：零产品代码；`docs/architecture/petri-architecture-overview-2026-12-17.md` §7 增维护边界段；本台账 + 测试 + 证据 `acceptance/cross-layer-stability-2026-12-19/`（S02-REPORT.md + s02-*.txt）。
+
+### S-05 frontend 3 环 + pages/project-workspace 公共 barrel 归位（已收口 · 2026-12-19）
+
+- **用户发令**：2026-12-19「可以的 直接搞完 S02-08」。
+- **3 个真实环（Tarjan SCC 实测，`@/` 别名解析）与修复**：
+  1. `lib/events.ts ↔ lib/selectionBus.ts`（类型边）：`SelectionBusState` 接口外迁新类型模块 `lib/selection-bus-types.ts`；`events.ts` 改引类型模块，`selectionBus.ts` re-export 类型兼容。
+  2. `lib/model-catalog.ts ↔ hooks/useAiSettings.ts`（类型边）：`ChatModelPreset` 接口外迁 `lib/model-catalog.ts`（纯类型/纯决策层）；`useAiSettings.ts` re-export 类型兼容（`DEFAULT_CHAT_MODEL_PRESETS`/`preferredModelPreset` 留在 hook）。
+  3. `components/workspace-panels/RightPanel.tsx ↔ pages/project-workspace.tsx`（值边 + barrel 混用）：`RightPanel` 改直引子模块（`project-workspace/types`、`/EmptyResult`、`/RightFileTree`、`/BrowserPanel`），不再从页面 barrel 取符号；`project-workspace.tsx` 删除全部组件/类型 re-export（页面只导出 `ProjectWorkspace`）；`DesktopSettingsPanel.tsx` 的 `TerminalPanel` 改直引 `project-workspace/TerminalPanel`。
+- **测试同步**：3 个 RightPanel 测试的 `vi.mock('@/pages/project-workspace')` 拆为子模块 mock（`EmptyResult` / `RightFileTree` / `BrowserPanel`）。
+- **契约测试**：`test/cross-layer-stability-2026-12-19.test.mjs` 追加 3 断言（前端 `@/` 解析 + Tarjan SCC 0 环；页面 barrel 无消费者 + 页面无 `export {` + events/model-catalog 无反向类型依赖；台账+证据）。
+- **验证**：HK-01 13/13（红→绿：红态 3 环实测命中）；前端 `tsc --noEmit` PASS；定向 vitest 10 文件 68/68 + DesktopSettingsPanel 40 文件 164/164；定向门 + closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`（S05-REPORT.md + s05-*.txt）。
+- **影响面**：仅前端 8 文件（含 1 新类型模块）+ 3 测试；行为不变（类型外迁 re-export 兼容、组件直引同一实现）；零新依赖；未动 server / 独立仓 / pin。

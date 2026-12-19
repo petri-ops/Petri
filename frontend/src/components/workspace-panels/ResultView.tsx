@@ -14,9 +14,11 @@ import { type ResultSurfaceMode } from '@/components/artifact-core/resultSurface
 // ── BLOCK-9.2 PHASE 2: types + helpers extracted to ./ResultView/{types,helpers} ──
 import type { ActiveArtifact } from './ResultView/types';
 
-// Re-export compatibility: CenterPanel.tsx + project-workspace.tsx + 多 consumer
-// continue to import { ActiveArtifact, JobStats } from "@/components/workspace-panels/ResultView".
-export type { ActiveArtifact, JobStats } from './ResultView/types';
+// Re-export compatibility: CenterPanel.tsx + useWorkspaceJobSelection.ts continue to
+// import { JobStats } from "@/components/workspace-panels/ResultView".
+// S-05（2026-12-19）：ActiveArtifact 的 barrel re-export 已移除（页面不再当 barrel；
+// 消费者直引 ./ResultView/types），此处不再重导出避免死导出保留面。
+export type { JobStats } from './ResultView/types';
 export function ResultView({
   project,
   conversationId,

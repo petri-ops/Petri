@@ -179,3 +179,110 @@ test('S-02 shell-kit 边界：维持独立 + 冻结新增落档（2 包 0.1.0）
     assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
   }
 });
+
+// ── S-05 frontend 3 环 + pages/project-workspace 公共 barrel 归位 ──
+
+function listFrontendTs(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) listFrontendTs(full, out);
+    else if (/\.(ts|tsx)$/.test(entry.name) && !/\.test\.(ts|tsx)$/.test(entry.name)) out.push(full);
+  }
+  return out;
+}
+
+function buildFrontendGraph() {
+  const srcRoot = path.join(ROOT, 'frontend', 'src');
+  const files = listFrontendTs(srcRoot);
+  const relSet = new Set(files.map((f) => path.relative(srcRoot, f).split(path.sep).join('/')));
+  const resolveSpec = (fromRel, spec) => {
+    if (!spec.startsWith('./') && !spec.startsWith('../') && !spec.startsWith('@/')) return null;
+    const base = spec.startsWith('@/')
+      ? spec.slice(2)
+      : path.posix.normalize(path.posix.join(path.posix.dirname(fromRel), spec));
+    if (/\.(css|json|svg|png|jpg|jpeg|webp|woff2?)$/.test(base)) return null;
+    for (const cand of [base, `${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`]) {
+      if (relSet.has(cand)) return cand;
+    }
+    return null;
+  };
+  const graph = new Map();
+  const importRe = /(?:from\s+|import\s*\(\s*)['"]([^'"]+)['"]/g;
+  for (const file of files) {
+    const rel = path.relative(srcRoot, file).split(path.sep).join('/');
+    const text = fs.readFileSync(file, 'utf8');
+    const deps = new Set();
+    let m;
+    while ((m = importRe.exec(text))) {
+      const target = resolveSpec(rel, m[1]);
+      if (target && target !== rel) deps.add(target);
+    }
+    graph.set(rel, [...deps]);
+  }
+  return graph;
+}
+
+function tarjanCycles(graph) {
+  let index = 0;
+  const idx = new Map();
+  const low = new Map();
+  const onStack = new Set();
+  const stack = [];
+  const cycles = [];
+  const strong = (v) => {
+    idx.set(v, index);
+    low.set(v, index);
+    index += 1;
+    stack.push(v);
+    onStack.add(v);
+    for (const w of graph.get(v) || []) {
+      if (!idx.has(w)) {
+        strong(w);
+        low.set(v, Math.min(low.get(v), low.get(w)));
+      } else if (onStack.has(w)) {
+        low.set(v, Math.min(low.get(v), idx.get(w)));
+      }
+    }
+    if (low.get(v) === idx.get(v)) {
+      const comp = [];
+      let w;
+      do {
+        w = stack.pop();
+        onStack.delete(w);
+        comp.push(w);
+      } while (w !== v);
+      if (comp.length > 1) cycles.push(comp.sort().join(' | '));
+    }
+  };
+  for (const v of graph.keys()) if (!idx.has(v)) strong(v);
+  return cycles.sort();
+}
+
+test('S-05 frontend 无环（@/ 别名解析 + Tarjan SCC）', () => {
+  const cycles = tarjanCycles(buildFrontendGraph());
+  assert.deepEqual(cycles, [], `前端存在环：\n${cycles.join('\n')}`);
+});
+
+test('S-05 pages/project-workspace 不再被当公共 barrel', () => {
+  const srcRoot = path.join(ROOT, 'frontend', 'src');
+  const offenders = [];
+  for (const file of listFrontendTs(srcRoot)) {
+    const rel = path.relative(srcRoot, file).split(path.sep).join('/');
+    if (rel === 'App.tsx' || rel.startsWith('pages/project-workspace')) continue;
+    const text = fs.readFileSync(file, 'utf8');
+    if (/from ['"]@\/pages\/project-workspace['"]/.test(text)) offenders.push(rel);
+  }
+  assert.deepEqual(offenders, [], `仍从页面 barrel 导入：${offenders.join(', ')}`);
+  const page = read('frontend/src/pages/project-workspace.tsx');
+  assert.ok(!/^export \{/m.test(page), '页面不再 re-export 子组件');
+  assert.ok(!/from '@\/lib\/selectionBus'/.test(read('frontend/src/lib/events.ts')), 'events 不 import selectionBus');
+  assert.ok(!/from '@\/hooks\/useAiSettings'/.test(read('frontend/src/lib/model-catalog.ts')), 'model-catalog 不 import useAiSettings');
+});
+
+test('S-05 台账回写 + 证据落盘', () => {
+  const plan = read('docs/cross-layer-stability-plan-2026-12-19.md');
+  assert.match(plan, /S-05[^\n]*已收口/, 'plan 台账 S-05 已收口');
+  for (const f of ['S05-REPORT.md', 's05-hk01-red.txt', 's05-hk01-green.txt', 's05-closeout.txt']) {
+    assert.ok(exists(`acceptance/cross-layer-stability-2026-12-19/${f}`), `证据 ${f} 在场`);
+  }
+});

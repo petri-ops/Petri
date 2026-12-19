@@ -32,12 +32,15 @@ vi.mock('@/components/copilot/SimpleChat', () => ({
     />
   ),
 }));
-vi.mock('@/pages/project-workspace', () => ({
+vi.mock('@/pages/project-workspace/EmptyResult', () => ({
   EmptyResult: () => <div>empty</div>,
   readLastPanel: () => null,
   writeLastPanel: () => undefined,
+}));
+vi.mock('@/pages/project-workspace/RightFileTree', () => ({
   RightFileTree: () => <div>files</div>,
-  TerminalPanel: () => <div>terminal</div>,
+}));
+vi.mock('@/pages/project-workspace/BrowserPanel', () => ({
   BrowserPanel: () => <div>browser</div>,
 }));
 vi.mock('@/components/desktop/WorkspacePanelsContext', () => ({

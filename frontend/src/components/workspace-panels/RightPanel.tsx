@@ -4,14 +4,10 @@ import type { Model3DOpenDetail } from '@/lib/events';
 import type { BackendStatus } from '@/lib/electron';
 import type { WorkspaceMode } from '@/hooks/useWorkspaceRouting';
 import { trackResizeGlow } from '@/lib/resize-glow';
-import {
-  type ActiveWorkspaceFile,
-  EmptyResult,
-  readLastPanel,
-  writeLastPanel,
-  RightFileTree,
-  BrowserPanel,
-} from '@/pages/project-workspace';
+import type { ActiveWorkspaceFile } from '@/pages/project-workspace/types';
+import { EmptyResult, readLastPanel, writeLastPanel } from '@/pages/project-workspace/EmptyResult';
+import { RightFileTree } from '@/pages/project-workspace/RightFileTree';
+import { BrowserPanel } from '@/pages/project-workspace/BrowserPanel';
 import { useToolCatalog } from '@/lib/tool-catalog';
 import { AnalysisLaunchPanel } from '@/components/workspace-panels/AnalysisLaunchPanel';
 // UI-446 加映 v3 — 空态磁贴的审阅未读圆点数据源

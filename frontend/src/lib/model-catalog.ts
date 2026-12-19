@@ -9,7 +9,45 @@
  */
 
 import { modelProviderRequiresCredential } from '@/lib/model-provider-options';
-import type { ChatModelPreset } from '@/hooks/useAiSettings';
+
+// ChatModelPreset type — 从 hooks/useAiSettings 外迁至此（纯类型/纯决策层），
+// 打破 model-catalog ↔ useAiSettings 环；useAiSettings 继续 re-export 兼容旧导入。
+// Plan 1.6 §4.5 [HIGH] — type dedup.
+//
+// Credentials are referenced by id and never enter renderer snapshots.
+export interface ChatModelPreset {
+  id: string;
+  label: string;
+  provider: string;
+  model: string;
+  /** Configured supplier default used when no prior selection exists. */
+  defaultModel?: string;
+  /** Persisted most-recent model for the backing Endpoint profile. */
+  lastSelectedModel?: string;
+  baseUrl?: string;
+  credentialRef?: string;
+  protocol?: string;
+  capabilities?: string[];
+  /** BLOCK-455 — 模型级能力覆写（显式条目优先于渠道 capabilities；发现时推断预填）。 */
+  modelCapabilities?: Record<string, string[]>;
+  /** BLOCK-456 — 模型级上下文/思考默认档覆写（显式条目优先于渠道 fallback）。 */
+  modelPreferences?: Record<string, { contextWindow?: number; thinkingLevel?: 'off' | 'standard' | 'high' }>;
+  roles?: string[];
+  parameters?: Record<string, unknown>;
+  /**
+   * User-configured context window override (in tokens). When set and > 0,
+   * it takes priority over the hard-coded model list / OpenRouter lookup.
+   */
+  contextWindow?: number;
+  /** BLOCK-224 — 是否出现在聊天模型选择器（缺省 true；false=仅保留配置/绑定）。 */
+  visible?: boolean;
+  /** BLOCK-224 — 切到该模型时带入的默认思考档（缺省=不覆盖当前档位）。 */
+  defaultThinkingLevel?: 'off' | 'standard' | 'high';
+  /** Persisted Endpoint profile backing a transient provider/model choice. */
+  endpointProfileId?: string;
+  /** item106 — 内置厂商预设引用。老 profile 无此字段，读/写语义零变化。 */
+  presetId?: string;
+}
 
 export type ModelAvailability = 'ready' | 'missing_credential' | 'discovery_failed';
 

@@ -14,15 +14,18 @@ type ProbeProps = Record<string, Record<string, unknown>>;
 const seen = vi.hoisted<{ props: ProbeProps }>(() => ({ props: {} }));
 
 vi.mock('@/components/copilot/SimpleChat', () => ({ SimpleChat: () => <div>chat</div> }));
-vi.mock('@/pages/project-workspace', () => ({
+vi.mock('@/pages/project-workspace/EmptyResult', () => ({
   EmptyResult: () => <div>empty</div>,
   readLastPanel: () => null,
   writeLastPanel: () => undefined,
+}));
+vi.mock('@/pages/project-workspace/RightFileTree', () => ({
   RightFileTree: (p: Record<string, unknown>) => {
     seen.props['files'] = p;
     return <div data-testid="probe-files">files</div>;
   },
-  TerminalPanel: () => <div>terminal</div>,
+}));
+vi.mock('@/pages/project-workspace/BrowserPanel', () => ({
   BrowserPanel: (p: Record<string, unknown>) => {
     seen.props['browser'] = p;
     return <div data-testid="probe-browser">browser</div>;

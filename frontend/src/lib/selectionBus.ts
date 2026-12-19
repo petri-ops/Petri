@@ -1,10 +1,13 @@
 import { useSyncExternalStore } from 'react';
 import {
   summarizeSelectionForAgent,
-  type AgentSelectionSummary,
   type ArtifactSelection,
 } from '@/lib/artifact-selection';
 import { dispatchPetriEvent, petriEvents } from '@/lib/events';
+import type { SelectionBusState } from '@/lib/selection-bus-types';
+
+// 兼容 re-export：SelectionBusState 类型外迁 selection-bus-types.ts（打破 events ↔ selectionBus 环）。
+export type { SelectionBusState };
 
 /**
  * selectionBus.ts — BLOCK-139 P0-1 选择总线（plan=docs/block-139-selection-loop-plan.md §5 D1）
@@ -23,21 +26,6 @@ import { dispatchPetriEvent, petriEvents } from '@/lib/events';
  * 每次状态写入后经 window 事件广播最新快照；React 消费面走
  * `useSelectionBus()`（useSyncExternalStore 订阅内部监听器，不依赖 window 事件时序）。
  */
-
-/** 总线快照。`artifactId: ''` 表示尚未绑定活跃 artifact。 */
-export interface SelectionBusState {
-  artifactId: string;
-  revisionId: string | null;
-  selection: ArtifactSelection | null;
-  /** 恒等 summarizeSelectionForAgent(selection)；selection 为 null 时亦为 null。 */
-  agentProjection: AgentSelectionSummary | null;
-  /**
-   * BLOCK-139 P1 mark-to-entity：当前标记的实体 ID 源列（manifest.idField 词汇）。
-   * 随选择写入（写入时经 context 携带）；entityType 不在此重复——沿用
-   * selection.entityType 单一词汇。无选择 / 未带上下文的写入 / 换上下文时为 null。
-   */
-  idField: string | null;
-}
 
 let busState: SelectionBusState = {
   artifactId: '',

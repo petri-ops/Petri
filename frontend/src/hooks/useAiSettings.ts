@@ -35,7 +35,7 @@ import {
   modelSupplierName,
   normalizeLegacyUserModelProfile,
 } from '@/lib/model-provider-options';
-import { EMPTY_MODEL_CATALOG, type ModelCatalogState } from '@/lib/model-catalog';
+import { EMPTY_MODEL_CATALOG, type ModelCatalogState, type ChatModelPreset } from '@/lib/model-catalog';
 import {
   prefillModelCapabilities,
   resolveModelCapabilities,
@@ -43,44 +43,9 @@ import {
 import { resolveModelContextWindow, resolveModelThinkingDefault } from '@/lib/model-preferences';
 import { resolvePresetProfile } from '@/lib/model-provider-presets';
 
-// ChatModelPreset type — extracted here so SimpleChat and
-// DesktopSettingsPanel no longer each carry their own copy.
-// Plan 1.6 §4.5 [HIGH] — type dedup.
-//
-// Credentials are referenced by id and never enter renderer snapshots.
-export interface ChatModelPreset {
-  id: string;
-  label: string;
-  provider: string;
-  model: string;
-  /** Configured supplier default used when no prior selection exists. */
-  defaultModel?: string;
-  /** Persisted most-recent model for the backing Endpoint profile. */
-  lastSelectedModel?: string;
-  baseUrl?: string;
-  credentialRef?: string;
-  protocol?: string;
-  capabilities?: string[];
-  /** BLOCK-455 — 模型级能力覆写（显式条目优先于渠道 capabilities；发现时推断预填）。 */
-  modelCapabilities?: Record<string, string[]>;
-  /** BLOCK-456 — 模型级上下文/思考默认档覆写（显式条目优先于渠道 fallback）。 */
-  modelPreferences?: Record<string, { contextWindow?: number; thinkingLevel?: 'off' | 'standard' | 'high' }>;
-  roles?: string[];
-  parameters?: Record<string, unknown>;
-  /**
-   * User-configured context window override (in tokens). When set and > 0,
-   * it takes priority over the hard-coded model list / OpenRouter lookup.
-   */
-  contextWindow?: number;
-  /** BLOCK-224 — 是否出现在聊天模型选择器（缺省 true；false=仅保留配置/绑定）。 */
-  visible?: boolean;
-  /** BLOCK-224 — 切到该模型时带入的默认思考档（缺省=不覆盖当前档位）。 */
-  defaultThinkingLevel?: 'off' | 'standard' | 'high';
-  /** Persisted Endpoint profile backing a transient provider/model choice. */
-  endpointProfileId?: string;
-  /** item106 — 内置厂商预设引用。老 profile 无此字段，读/写语义零变化。 */
-  presetId?: string;
-}
+// ChatModelPreset 类型已外迁 lib/model-catalog.ts（纯类型/纯决策层，打破
+// model-catalog ↔ useAiSettings 环）；此处 re-export 保持既有导入路径兼容。
+export type { ChatModelPreset };
 
 // 注意：id 必须与后端 model_profiles / model_role_bindings 的权威 id
 // ('deepseek-chat'，见 host/packages/kernel/model/model-profile.js)

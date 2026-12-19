@@ -8,7 +8,7 @@
 */
 
 import type { CopilotContext } from '@/lib/copilotContext';
-import type { SelectionBusState } from '@/lib/selectionBus';
+import type { SelectionBusState } from '@/lib/selection-bus-types';
 
 export const petriEvents = {
   /** Fired by main.js preload on Cmd+R; listened by project-workspace to refetch state */

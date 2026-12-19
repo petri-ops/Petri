@@ -56,3 +56,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-19T07:08:52.444Z -->
 最后更新：2026-12-18（✅ **LIBS-SHARED-LAYER-2026-12-18 收口（当前状态）**：用户发令「petri 自身的共享库应该放到项目路径的 libs 中 包括上一步 share-backend 的现在移动到 host/server 中的内容」→「行」→ 重建项目根 `libs/` 为 Petri 自有共享库根：`libs/libcore/`（22 JS + barrel）、`libs/shared-pack-assets/`、`libs/shared-telemetry/`（原 `host/shared-packages` 迁入）；`host/server` 只留 `domain/governance/compat` 后端子域；`resolveLibs`/`LIBS_DIR`/`LIBS_ROOT` 解析、electron-builder `./libs→Resources/libs`、afterPack 入口/注入、knip/eslint、drills 与 console/silent-catch/platform-freeze/code-size/arch-bridge 基线同步；新 HK-01 `test/libs-shared-layer.test.mjs` 7/7 + 定向 151/151 + test:changed 2459（pass 2453/fail 0/skip 6）+ closeout 35/35 PASS（报告级 perf/ear 既有红）；既有红未代修；证据 `acceptance/libs-shared-layer-2026-12-18/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-19T07:15:16.868Z -->
+最后更新：2026-12-18（✅ **SERVER-PROMOTE-2026-12-18 收口（当前状态）**：用户发令「把 host 中的 server 抽出来 和 src frontend 一个层级」→ 认知核实 + 方案 →「行」；host/server→server/ 与 src/frontend 平级，host 收敛为 SDK 挂载容器；484 字面量+295 分段+474 require 重算 + 打包/基线/runtime-kit 独立仓（672ada5 v0.1.2）同步；HK-01 6 断言红→绿 + closeout(除 tests) 34/34 + gate PASS + build:spa PASS；既有红 flow env/UI-653/H5/S10 如实登记；范围守住 host/packages/libs/6 独立仓/行为 API DB、零新依赖；证据 acceptance/server-promote-2026-12-18/。G0 永久 maintained · G1 进行中（六序按令推进）。）

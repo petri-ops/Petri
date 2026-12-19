@@ -63,7 +63,7 @@ import { TrashManagement } from './DesktopSettingsPanel/sections/TrashManagement
 import { HarnessEnvironment } from './DesktopSettingsPanel/sections/HarnessEnvironment';
 // UI-366 — 原全局「后端」页诊断面板并入「运行时与诊断」分区
 import { useBackendStatus } from '@/components/backend/BackendStatusProvider';
-import { TerminalPanel } from '@/pages/project-workspace';
+import { TerminalPanel } from '@/pages/project-workspace/TerminalPanel';
 import { credentialId } from './DesktopSettingsPanel/model-types';
 export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosticsOpen = false }: Props): React.ReactElement {
   // BLOCK-171 CP-3 — 深链初始节（?section= 经设置页透传）。
