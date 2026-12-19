@@ -10045,6 +10045,22 @@
       ]
     },
     {
+      "id": "ci-provision-hygiene",
+      "note": "CI-PROVISION-HYGIENE-2026-12-18：CI provision 从 3 仓扩到 7 仓（+copilot-ui/shell-kit/pack-kit/skill-kit）+ hygiene 死链消除。",
+      "patterns": [
+        "docs/ci-provision-hygiene-plan-2026-12-18.md",
+        "acceptance/ci-provision-hygiene-2026-12-18/**",
+        "test/ci-provision-hygiene-2026-12-18.test.mjs",
+        ".github/actions/provision-kernel-packages/**"
+      ],
+      "tests": [
+        "test/ci-provision-hygiene-2026-12-18.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
       "id": "ui-ledger-reconcile",
       "note": "UI-LEDGER-RECONCILE-2026-12-18：UI 台账状态词归位（15 条已闭合标题追加终态标注；分诊债 21→6；零代签）。",
       "patterns": [

@@ -1,0 +1,12 @@
+✔ provision action 覆盖 7 仓：7 pin 读取 + 7 解压 + 7 marker + 5 新链断言 (1.157667ms)
+✔ 4 个 workflow 的 provision step 名同步 7 仓且仍引用复合 action (0.717667ms)
+✔ hygiene 门禁未被放宽：死符号链接检查仍在 (0.250292ms)
+✔ 六件套回写 + 证据落盘 (4.605209ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.739083

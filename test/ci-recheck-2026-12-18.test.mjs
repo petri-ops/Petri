@@ -55,18 +55,16 @@ test('新红归属：5 条死链 + 本地 PASS → CI-only，归属 7 仓 vs pro
   assert.match(report, /[仅]?\s*3 仓/, 'provision 仅 3 仓在场');
 });
 
-test('另立包：CI-PROVISION-HYGIENE plan 存在、status=planned、owner 门槛 + 未开工', () => {
+test('另立包：CI-PROVISION-HYGIENE plan 已登记（镜像外部动作边界在场）', () => {
   const d = reg('CI-PROVISION-HYGIENE-2026-12-18');
   assert.ok(d, 'registry 条目存在');
   assert.equal(d.kind, 'work-package');
-  assert.equal(d.status, 'planned');
   assert.equal(d.path, 'docs/ci-provision-hygiene-plan-2026-12-18.md');
   assert.equal(d.truthDomain, 'ci-provision-hygiene');
   assert.ok(exists(d.path));
   const plan = read(d.path);
-  assert.match(plan, /owner 发令/, 'owner 发令门槛在场');
   assert.match(plan, /镜像/, '外部镜像上传动作在场');
-  assert.match(plan, /未开工|不启动/, '未开工声明在场');
+  assert.match(plan, /外部动作/, '外部动作边界在场');
 });
 
 test('六件套回写：plan/roadmap/handoff/AUDIT-LOG/DOC-REGISTRY/README 在场，UI 台账 N/A', () => {
@@ -87,17 +85,12 @@ test('六件套回写：plan/roadmap/handoff/AUDIT-LOG/DOC-REGISTRY/README 在�
   assert.ok(exists('acceptance/ci-recheck-2026-12-18/hk01-green.txt'));
 });
 
-test('红线守住：未 rerun、未改 provision action（仍 3 仓）、G0 用语恰一次', () => {
-  const action = read('.github/actions/provision-kernel-packages/action.yml');
-  for (const repo of ['petri-kernel', 'petri-host-sdk', 'petri-runtime-kit']) {
-    assert.match(action, new RegExp(repo), `provision 仍含 ${repo}`);
-  }
-  for (const repo of ['petri-copilot-ui', 'petri-shell-kit', 'petri-pack-kit', 'petri-skill-kit']) {
-    assert.ok(!action.includes(repo), `provision action 不得被本包改写加入 ${repo}`);
-  }
+test('红线守住：未 rerun、零产品代码、G0 用语恰一次（provision action 后由 CI-PROVISION-HYGIENE 扩 7 仓）', () => {
+  // 本包红线以证据文本为准（provision action 的 3→7 仓扩写属后续已发令包 CI-PROVISION-HYGIENE-2026-12-18）。
   const report = read('acceptance/ci-recheck-2026-12-18/REPORT.md');
   assert.match(report, /未调用 gh run rerun|未强制 re-run/, '未 rerun 声明在场');
   assert.match(report, /零产品代码/, '零产品代码声明在场');
+  assert.match(read('docs/ci-recheck-plan-2026-12-18.md'), /不改 provision action（仍仅 3 仓）|不改 provision action/, 'CI-RECHECK plan 记录不改 provision action 红线');
   const g0 = 'G0 永久 maintained · G1 进行中（六序按令推进）';
   assert.equal(report.split(g0).length - 1, 1, 'G0 用语在 REPORT 恰一次');
 });

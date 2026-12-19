@@ -60,7 +60,7 @@ jobs:
           npm ci
           npm --prefix frontend ci
 
-      - name: Provision sibling petri-kernel + petri-host-sdk + petri-runtime-kit packages (Aliyun release mirror)
+      - name: Provision sibling repo packages (7 pins, Aliyun release mirror)
         uses: ./.github/actions/provision-kernel-packages
         with:
           fetch-url: ${{ secrets.KERNEL_FETCH_URL }}

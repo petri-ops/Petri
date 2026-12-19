@@ -1,0 +1,71 @@
+✖ provision action 覆盖 7 仓：7 pin 读取 + 7 解压 + 7 marker + 5 新链断言 (1.513042ms)
+✖ 4 个 workflow 的 provision step 名同步 7 仓且仍引用复合 action (0.507292ms)
+✔ hygiene 门禁未被放宽：死符号链接检查仍在 (0.595125ms)
+✖ 六件套回写 + 证据落盘 (3.71425ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.133833
+
+✖ failing tests:
+
+test at test/ci-provision-hygiene-2026-12-18.test.mjs:51:1
+✖ provision action 覆盖 7 仓：7 pin 读取 + 7 解压 + 7 marker + 5 新链断言 (1.513042ms)
+  AssertionError [ERR_ASSERTION]: action 需读取 copilot-ui-repo.pin.json
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ci-provision-hygiene-2026-12-18.test.mjs:54:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/ci-provision-hygiene-2026-12-18.test.mjs:70:1
+✖ 4 个 workflow 的 provision step 名同步 7 仓且仍引用复合 action (0.507292ms)
+  AssertionError [ERR_ASSERTION]: .github/workflows/ci.yml 需同步新 step 名
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ci-provision-hygiene-2026-12-18.test.mjs:75:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/ci-provision-hygiene-2026-12-18.test.mjs:86:1
+✖ 六件套回写 + 证据落盘 (3.71425ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'planned'
+  - 'completed'
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/ci-provision-hygiene-2026-12-18.test.mjs:90:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'planned',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

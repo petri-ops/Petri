@@ -1,0 +1,67 @@
+=== docs:reconcile ===
+
+> petri-desktop@0.0.7 docs:reconcile
+> node scripts/docs-governance.mjs --reconcile
+
+[docs:reconcile] read-only report; no files were moved or deleted
+  Registered: 285
+  Unregistered: 0
+  Archive candidates: 0
+  Retained completed references: 184
+  Manual review: 0
+  Validation issues: 0
+=== docs:check ===
+> node scripts/docs-governance.mjs --check
+
+[docs:check] PASS (285 registered documents)
+[audit-ledger] 85KB > 50KB 保留阈——npm run audit:compact 幂等自稳（closeout 首步已自动执行）。
+=== ui:audit:check ===
+> node scripts/check-ui-productization-audit.mjs
+
+[ui-audit] 同步检查通过；Git 历史已有 689 个带实现证据的 UI 问题编号
+=== hygiene:check ===
+✅ 符号链接检出形态：全部为真 symlink
+✅ skill 发现桥形态：全部为真 symlink 且指向 canonical
+✅ 文本源码控制字节：无（转义写法未被吞成真实字符）
+
+ℹ️  其余 untracked（可能是 active 工作包 WIP，仅列出，不判失败）: 5 项
+   acceptance/ci-provision-hygiene-2026-12-18/REPORT.md
+   acceptance/ci-provision-hygiene-2026-12-18/hk01-green.txt
+   acceptance/ci-provision-hygiene-2026-12-18/hk01-red.txt
+   acceptance/ci-provision-hygiene-2026-12-18/targeted-tests.txt
+   test/ci-provision-hygiene-2026-12-18.test.mjs
+
+== 卫生检查结果: PASS ==
+=== impact-map contract tests ===
+✔ the committed impact map has no duplicate rule ids (2.637209ms)
+✔ L0-4 fail-closed：未登记生产路径 → 升级全量 Node/前端检查（≥1 项测试执行）且 exit≠0（蓝图 L-75） (1.718958ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1008.155208
+=== HK-01 ci-provision-hygiene ===
+✔ hygiene 门禁未被放宽：死符号链接检查仍在 (0.22875ms)
+✔ 六件套回写 + 证据落盘 (4.986541ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.941
+=== HK-01 ci-recheck ===
+✔ 六件套回写：plan/roadmap/handoff/AUDIT-LOG/DOC-REGISTRY/README 在场，UI 台账 N/A (4.353834ms)
+✔ 红线守住：未 rerun、零产品代码、G0 用语恰一次（provision action 后由 CI-PROVISION-HYGIENE 扩 7 仓） (0.405666ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.577375
