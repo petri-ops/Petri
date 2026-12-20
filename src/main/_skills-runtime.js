@@ -13,12 +13,12 @@
 // as module-level variables. The 4 helper functions below receive
 // refs to those variables via dependency injection.
 //
-// _mapSkillRuntimeStatus is loaded from src/_mapSkillRuntimeStatus.js
+// mapSkillRuntimeStatus is loaded from src/_skill-runtime-status.js
 // (plain Node module, safe for node --check in non-Electron context).
 // ============================================================
 const CHANNELS = require('../ipc/channels');
 
-const { _mapSkillRuntimeStatus } = require("../_mapSkillRuntimeStatus");
+const { mapSkillRuntimeStatus } = require("../_skill-runtime-status");
 
 /**
  * Lazy-init the Skills SDK singleton.
@@ -111,7 +111,7 @@ function _startSkillsProgressPoller({ getMainWindow, refs }) {
         if (checkpoints.length !== lastCount) {
           lastCheckpointCountRef.current.set(executionId, checkpoints.length);
           _publishSkillProgress({ getMainWindow }, executionId, {
-            status: _mapSkillRuntimeStatus(execCtx.status),
+            status: mapSkillRuntimeStatus(execCtx.status),
             checkpoints: checkpoints.slice(),
           });
         }

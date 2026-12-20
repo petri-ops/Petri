@@ -9,7 +9,7 @@ description: Govern Petri (格物) plans, Goals, work packages, canonical docs, 
 
 Keep one recoverable project truth while preserving code, evidence, user work, and active Agent work.
 
-References（细节本文件夹）：`WORK-PACKAGE-LAUNCH-CHECKLIST.md`（立项逐项过，未勾且无豁免即未就绪）· `STAGE-CLOSEOUT-CHECKLIST.md`（**G3 canonical**：收口按序）· `NEXT-STEP-BRIEF.md`（**G1 canonical**：下一步提示）· `NEXT-PHASE-PROMPT-HANDOFF.md`（收口后落草案，不自动发令）· `AUDIT-LOG-ENTRY-TEMPLATE.md` · `POSTMORTEM-TEMPLATE.md` · `DEPENDENCY-CHANGE-CHECKLIST.md`（默认「不加」）· `TASK-FORM-TAXONOMY.md`（先定形态）。
+References（细节本文件夹）：`WORK-PACKAGE-LAUNCH-CHECKLIST.md`（立项逐项过，未勾且无豁免即未就绪）· `STAGE-CLOSEOUT-CHECKLIST.md`（**G3 canonical**：收口按序）· `NEXT-STEP-BRIEF.md`（**G1 canonical**：下一步提示）· `NEXT-PHASE-PROMPT-HANDOFF.md`（收口后落草案，不自动发令）· `AUDIT-LOG-ENTRY-TEMPLATE.md` · `POSTMORTEM-TEMPLATE.md` · `DEPENDENCY-CHANGE-CHECKLIST.md`（默认「不加」）· `TASK-FORM-TAXONOMY.md`（先定形态）· 仓内 `docs/format-rhythm-review-prompt.md`（格式与节奏审查，季度复跑）。
 
 ## Load context（恢复顺序 · canonical）
 

@@ -1,9 +1,9 @@
 {
-  "frozenAt": "2026-12-20T01:09:24.595Z",
+  "frozenAt": "2026-12-20T01:15:22.939Z",
   "definition": "docs/block-351-ear-definition.md",
   "totals": {
-    "acceptanceFiles": 2044,
-    "assetized": 915,
+    "acceptanceFiles": 2047,
+    "assetized": 918,
     "earPct": 44.8
   },
   "entries": [
@@ -3824,6 +3824,33 @@
     },
     {
       "file": "acceptance/format-rhythm-remediation-2026-12-19/s08-targeted-tests.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s09-gates.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s09-hk01-green.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s09-hk01-red.txt",
       "assertedBy": [
         "test/repo-format-rhythm.test.mjs"
       ],

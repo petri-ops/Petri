@@ -409,7 +409,7 @@ test('S-08 读数生成器 hermetic：读数不变则不改写已落盘文件（
 // 红=确有失败且失败的是本切片契约；绿=零失败。防「只留绿不留红」或空壳证据。
 // 最新切片的绿证据正是由本次运行产出，故允许恰缺 1 片（取绿时输出先落盘外再移入）。
 const EVIDENCE_DIR = 'acceptance/format-rhythm-remediation-2026-12-19';
-const HK_SLICES = ['01', '02', '04', '05', '06', '07', '08'];
+const HK_SLICES = ['01', '02', '04', '05', '06', '07', '08', '09'];
 
 test('S-08 证据资产化：本包证据目录完整（每切片红绿成对 · 红有失败 · 绿零失败 · 无空文件）', () => {
   const dir = path.join(ROOT, EVIDENCE_DIR);
@@ -430,4 +430,36 @@ test('S-08 证据资产化：本包证据目录完整（每切片红绿成对 ·
     assert.match(green, new RegExp(`^✔ .*S-${s}`, 'm'), `S-${s} 绿证据须含本切片契约`);
   }
   assert.ok(greenMissing.length <= 1, `绿证据缺席的切片过多：${greenMissing.join(', ')}`);
+});
+
+// ---------------------------------------------------------------------------
+// S-09 发现面：审查提示词入 docs 参考（注册 + 入口，不往 skills 加 .md）· 状态映射模块按能力归位
+// ---------------------------------------------------------------------------
+const PROMPT_DOC = 'docs/format-rhythm-review-prompt.md';
+// 旧模块名拆开写，免得本文件自身被「旧名零引用」断言命中。
+const OLD_MODULE_NAME = ['_map', 'SkillRuntimeStatus'].join('');
+
+test('S-09 审查提示词落 docs 参考：在册、有入口、覆盖全部审查维度与输出要素，不往 skills 里加 .md', () => {
+  const doc = read(PROMPT_DOC);
+  for (const dim of ['代码结构', '目录组织', '命名规范', '文件与模块划分', '代码风格一致性', '依赖与配置', '文档完整性', '测试与构建流程', '可维护性', '开发节奏']) {
+    assert.ok(doc.includes(dim), `审查提示词缺维度：${dim}`);
+  }
+  for (const s of ['检查项', '判断标准', '优先级', '问题类型', '影响范围', '严重程度', '短期修复重点', '中期优化顺序', '长期维护安排']) {
+    assert.ok(doc.includes(s), `审查提示词缺要素：${s}`);
+  }
+  const entry = JSON.parse(read('docs/DOC-REGISTRY.json')).documents.find((d) => d.path === PROMPT_DOC);
+  assert.ok(entry, '审查提示词须在 DOC-REGISTRY 登记');
+  assert.equal(entry.kind, 'reference');
+  assert.ok(read('docs/README.md').includes('format-rhythm-review-prompt.md'), '审查提示词须有 docs/README.md 入口');
+  assert.equal(fs.existsSync(path.join(ROOT, '.agents/skills/format-rhythm-review-prompt.md')), false, '提示词是文档参考，不是 skill');
+});
+
+test('S-09 状态映射模块按能力归位：旧名零引用，调用方全部改用新导出，影响图覆盖新路径', () => {
+  assert.equal(fs.existsSync(path.join(ROOT, 'src', `${OLD_MODULE_NAME}.js`)), false, '旧模块文件应已归位');
+  assert.equal(fs.existsSync(path.join(ROOT, 'src/_skill-runtime-status.js')), true);
+  const stale = git(['grep', '-n', OLD_MODULE_NAME, '--', 'src', 'test', 'server', 'libs', 'frontend/src']).stdout;
+  assert.equal(stale, '', `旧名仍被引用：\n${stale}`);
+  for (const f of ['src/main.js', 'src/main/_skills-runtime.js']) assert.ok(read(f).includes('mapSkillRuntimeStatus('), `${f} 应改用 mapSkillRuntimeStatus`);
+  const rules = JSON.parse(read('test/impact-map.json')).rules;
+  assert.ok(rules.some((r) => (r.patterns || []).includes('src/_skill-runtime-status.js')), '影响图须覆盖归位后的模块路径');
 });

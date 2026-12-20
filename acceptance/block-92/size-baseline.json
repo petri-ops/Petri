@@ -294,8 +294,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1037,
-      "bytes": 54029,
-      "sha256": "760fbd0f8b3537e750498163f795798fc730ab55078fc47ff8cd75175c537894"
+      "bytes": 54025,
+      "sha256": "5cc6857420d537394ebb39697cbe8aaa349c1fd50f4dc74c0b707db1588134aa"
     },
     {
       "path": "frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx",

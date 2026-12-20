@@ -12,7 +12,7 @@
  * 6. 外部链接走系统浏览器
  */
 const CHANNELS = require('./ipc/channels');
-const { _mapSkillRuntimeStatus } = require('./_mapSkillRuntimeStatus'); // BLOCK-511 S1.5 模块级一次加载（原 handler 内 ../ 路径错误）
+const { mapSkillRuntimeStatus } = require('./_skill-runtime-status'); // BLOCK-511 S1.5 模块级一次加载（原 handler 内 ../ 路径错误）
 // BLOCK-264（C-38）— 电脑使用画中画 IPC（窗口/截帧；主窗 preload 不暴露）
 const computerUsePip = require('./main/computer-use-pip');
 // BLOCK-101 P0 — 启动 timeline：进程起点锚点必须在主进程模块加载期冻结（main()
@@ -258,7 +258,7 @@ desktopShell.installQuitGuard();
 // （workflow-engine.js / skill-runtime.js 零 EventEmitter，
 //   合成 progress 必须在 main 进程侧做。）
 // BLOCK-4 H3：SkillRuntime 9 状态 → UI 4 状态（pending/running/completed/failed）
-//   状态映射表见 src/_mapSkillRuntimeStatus.js（独立模块，便于 plain Node 单测）；
+//   状态映射表见 src/_skill-runtime-status.js（独立模块，便于 plain Node 单测）；
 //   cancelled 简化为 failed（4 状态枚举硬约束）；UI 区分"取消"vs"失败"由
 //   下游组件按 status + cancelledFlag 渲染。
 
@@ -478,7 +478,7 @@ function setupSkillsIpc() {
         execution: {
           executionId: execCtx.executionId,
           skillId: execCtx.skillId,
-          status: _mapSkillRuntimeStatus(execCtx.status),
+          status: mapSkillRuntimeStatus(execCtx.status),
           startedAt: execCtx.startedAt,
           completedAt: execCtx.completedAt,
           result: execCtx.result,

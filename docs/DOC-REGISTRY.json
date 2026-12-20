@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 289,
+    "documentCount": 290,
     "lastUpdated": "2026-12-20",
-    "managedMarkdown": 261
+    "managedMarkdown": 262
   },
   "documents": [
     {
@@ -6269,6 +6269,25 @@
       "registeredAt": "2026-12-19",
       "notes": "项目格式与开发节奏整改（多切片包 · active · 十切片串行一次推完）：用户 2026-12-19「行 你设计一下 直接把所有待做的任务一次性推完 中间不要暂停」，承接同日只读全景审查 12 项发现（P1×2 / P2×4 / Minor×6）。S-01 仓库漂移修复（取消跟踪 server/petri.db + ignore + AGENTS.md 目录图/pin 流程）→ S-02 门禁补位 → S-03 棘轮收敛 → S-04 checkJs 扩面 → S-05 依赖卫生 → S-06 台账归位与收缩 → S-07 协作规范回写 → S-08 副产物治理 → S-09 发现面 → S-10 收口。非范围：不改写历史 / 不加 Windows CI 腿 / test:changed 入 CI 归 W3 / 不批量归档 / 零新依赖 / 零产品行为与 UI 变化。",
       "lastVerifiedAt": "2026-12-19"
+    },
+    {
+      "id": "FORMAT-RHYTHM-REVIEW-PROMPT",
+      "path": "docs/format-rhythm-review-prompt.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": false,
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-20",
+      "lastVerifiedAt": "2026-12-20",
+      "tags": [
+        "reference",
+        "review",
+        "format",
+        "rhythm",
+        "prompt"
+      ],
+      "notes": "项目格式与开发节奏审查提示词（只读可复跑）：十维清单 + 逐维检查项/判断标准/取证命令 + 问题登记格式 + 整改建议结构；2026-12-19 首次审查所用提示词经 FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-09 固化。§6 列上轮整改沉淀的机械门（复跑先看门是否仍绿）。是文档参考不是 skill，不占串行槽位。"
     }
   ],
   "lastUpdated": "2026-12-20"

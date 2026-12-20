@@ -1,0 +1,94 @@
+### test/repo-format-rhythm.test.mjs（--test-name-pattern=S-09）
+✖ S-09 审查提示词落 docs 参考：在册、有入口、覆盖全部审查维度与输出要素，不往 skills 里加 .md (0.363584ms)
+✖ S-09 状态映射模块按能力归位：旧名零引用，调用方全部改用新导出，影响图覆盖新路径 (0.572459ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89.329625
+
+✖ failing tests:
+
+test at test/repo-format-rhythm.test.mjs:442:1
+✖ S-09 审查提示词落 docs 参考：在册、有入口、覆盖全部审查维度与输出要素，不往 skills 里加 .md (0.363584ms)
+  Error: ENOENT: no such file or directory, open '/Users/zhangdiandian/Documents/1.WorkDir/Petri/docs/format-rhythm-review-prompt.md'
+      at Object.readFileSync (node:fs:441:20)
+      at read (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/repo-format-rhythm.test.mjs:20:26)
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/repo-format-rhythm.test.mjs:443:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+      at run (node:internal/test_runner/harness:396:12)
+      at test (node:internal/test_runner/harness:405:12)
+      at file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/repo-format-rhythm.test.mjs:442:1 {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/Users/zhangdiandian/Documents/1.WorkDir/Petri/docs/format-rhythm-review-prompt.md'
+  }
+
+test at test/repo-format-rhythm.test.mjs:457:1
+✖ S-09 状态映射模块按能力归位：旧名零引用，调用方全部改用新导出，影响图覆盖新路径 (0.572459ms)
+  AssertionError [ERR_ASSERTION]: 旧模块文件应已归位
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/repo-format-rhythm.test.mjs:458:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+### test/skill-runtime-status.test.mjs
+node:internal/modules/cjs/loader:1500
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module '/Users/zhangdiandian/Documents/1.WorkDir/Petri/src/_skill-runtime-status.js'
+Require stack:
+- /Users/zhangdiandian/Documents/1.WorkDir/Petri/test/skill-runtime-status.test.mjs
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+    at Module._load (node:internal/modules/cjs/loader:1285:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1600:12)
+    at require (node:internal/modules/helpers:153:16)
+    at file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/skill-runtime-status.test.mjs:17:13
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/Users/zhangdiandian/Documents/1.WorkDir/Petri/test/skill-runtime-status.test.mjs'
+  ]
+}
+
+Node.js v24.16.0
+✖ test/skill-runtime-status.test.mjs (69.183875ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.00375
+
+✖ failing tests:
+
+test at test/skill-runtime-status.test.mjs:1:1
+✖ test/skill-runtime-status.test.mjs (69.183875ms)
+  'test failed'

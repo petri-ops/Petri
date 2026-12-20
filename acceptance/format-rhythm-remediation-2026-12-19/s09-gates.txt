@@ -1,0 +1,29 @@
+### node --test HK + compact triage + skill-runtime-status（取绿输出先落 /tmp 再移入）
+ℹ tests 32 ℹ pass 32 ℹ fail 0 
+### npm run test:changed（src/main.js 改动波及前端 22 文件）
+[test:changed] changed=13 nodeTests=65 frontendTests=22 syntax=3
+ℹ tests 530 ℹ pass 525 ℹ fail 0 ℹ skipped 5 
+### 指令体量（AGENTS.md + .agents/skills/**/*.md，预算 60,000）
+chars 59941 headroom 59 skills md 39
+### docs:reconcile（只列候选，不搬移）
+[docs:reconcile] read-only report; no files were moved or deleted
+  Registered: 290
+  Unregistered: 0
+  Archive candidates: 0
+  Retained completed references: 187
+  Manual review: 0
+  Validation issues: 0
+quality:lint:ledger: [lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+gate:checkjs: [checkjs-ratchet] PASS（1663/1663 存量错误，只减不增）
+gate:code-size: [code-size-ledger] PASS v2 门禁（台账 61 文件 = MANIFEST 24 + L0 发现入册 37，总行数 50065，基线 50065，生效例外 0，预算 700 行）
+quality:knip:check: [knip-ratchet] PASS（保留面 247 键冻结，无新增）
+gate:console: [console-ratchet] PASS（25 文件 / 139 处；基线 139）
+gate:silent-catch: [silent-catch] PASS（18 文件 / 60 处；基线 60）
+skills:check: == 产品 Skill 校验: PASS（14 个内置 Skill：5 skill.json + 9 SKILL.md + 7 个领域包 Skill）==
+hygiene:check: == 卫生检查结果: PASS ==
+docs:check: [docs:check] PASS (290 registered documents)
+ui:audit:check: [ui-audit] 同步检查通过；Git 历史已有 690 个带实现证据的 UI 问题编号
+gate:tracked-consistency: [tracked-consistency] PASS — 3904 处引用全部存在且已跟踪；运行产物 0；AGENTS.md 锚 33 个全部可解析；挂载计数一致
+### 读数生成器（规则 501→502 / 文档 289→290，读数变 → 重写一次后再跑不改写）
+[post-k7-readings] 读数未变，不改写 docs/post-k7-readings-single-source.json（generatedAt 2026-12-20T01:13:19.355Z）
+[post-k7-readings] 读数未变，不改写 docs/post-k7-readings-single-source.json（generatedAt 2026-12-20T01:13:19.355Z）

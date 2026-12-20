@@ -10228,7 +10228,8 @@
         "scripts/audit-log-compact.mjs",
         ".agents/skills/petri-dev-infra/scripts/workspace-state.mjs",
         "docs/pending-work-backlog.md",
-        "docs/COLLABORATION.md"
+        "docs/COLLABORATION.md",
+        "docs/format-rhythm-review-prompt.md"
       ],
       "tests": [
         "test/repo-format-rhythm.test.mjs",
@@ -10237,6 +10238,19 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "skill-runtime-status",
+      "note": "SkillRuntime 9 状态 → 前端 4 状态映射契约：src/_skill-runtime-status.js（原下划线前缀文件名，FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-09 归位）及其两个调用方；映射此前无测试守护（旧测试已在历史清理中出库）。",
+      "patterns": [
+        "src/_skill-runtime-status.js",
+        "src/main/_skills-runtime.js",
+        "test/skill-runtime-status.test.mjs"
+      ],
+      "tests": [
+        "test/skill-runtime-status.test.mjs"
+      ],
+      "commands": []
     }
   ]
 }
