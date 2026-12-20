@@ -1,0 +1,68 @@
+✖ S-08 验证链零写盘：audit:compact 预演与 closeout 的 audit-compact 门都不写盘，显式写步在 closeout 脚本首步 (0.6995ms)
+✖ S-08 读数生成器 hermetic：读数不变则不改写已落盘文件（generatedAt / sourceCommit 不漂） (82.967708ms)
+✖ S-08 证据资产化：本包证据目录完整（每切片红绿成对 · 红有失败 · 绿零失败 · 无空文件） (3.622125ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 171.901458
+
+✖ failing tests:
+
+test at test/repo-format-rhythm.test.mjs:373:1
+✖ S-08 验证链零写盘：audit:compact 预演与 closeout 的 audit-compact 门都不写盘，显式写步在 closeout 脚本首步 (0.6995ms)
+  AssertionError [ERR_ASSERTION]: closeout 的 audit-compact 门必须只预演（--dry-run）
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/repo-format-rhythm.test.mjs:375:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+      at run (node:internal/test_runner/harness:396:12)
+      at test (node:internal/test_runner/harness:405:12)
+      at file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/repo-format-rhythm.test.mjs:373:1 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '#!/usr/bin/env node\n/**\n * .agents/skills/petri-dev-infra/scripts/closeout-gates.mjs — `npm run closeout`：收口门禁聚合器（BLOCK-71）\n *\n * canonical 家在 petri-dev-infra skill 内；位置无关：向上查找 package.json 定位仓库根。\n * hygiene 门禁随包自带；docs / ui-audit / tests 三个门禁按格物仓库约定路径探测，\n * 目标仓库缺失时如实标 SKIP-with-reason（不算 PASS），见 PORTING.md。\n *\n * 把治理纪律要求收口必跑的门禁按序执行、fail-fast、最后输出证据清单摘要：\n *   0. audit-compact  AUDIT-LOG 自稳（BLOCK-170；修剪自动化=搬移不改写，属自稳步非门禁语义，\n *      目标仓库无该脚本时自动 SKIP-with-reason）\n *   1. hygiene   工作区卫生（未知 WIP / 死链 / 临时残留 fail-closed）\n *   2. docs      docs:check（文档注册 / canonical 唯一 / 入口 / AUDIT-LOG 台账健康）\n *   3. ui-audit  ui:audit:check（UI 台账契约）\n *   4. tests     test:changed（impact-map 影响范围定向测试）\n *\n * 额外门禁（当前工作包专项门禁等）：`--gate <npm-script>` 可重复，追加在固定门禁之后\n *\n * **报告级门禁**：`--report <npm-script>` 可重复——所有阻塞门禁跑完后执行，**不改变退出码**，\n * 只把结果（退出码 + 失败行数）打印进摘要。用途=「红着走」的存量门禁（如 skills:check 的\n * 5 红插件依赖）至少每次收口都被看见，而不是长期没人知道它红了。\n * 经 `npm run <name>` 执行。`--no-tests` 可跳过 test:changed（仅限纯文档改动等场景，\n * 跳过后摘要中如实标注 skipped，不算 PASS）。\n *\n * **定向语义（BLOCK-272）**：带域元数据的门禁（arch 两门 + knip）在「验证锚点以来改动与\n * 门禁域不相交且配置/基线 digest 未变」时 SKIP-with-reason（摘要如实标注，不算 PASS）。\n * 判定 fail-open：状态缺失/损坏/锚点不可达一律全量；SKIP 不刷新锚点，只有实际全量跑过\n * 且 PASS 才记录。判定实现在 host 仓库 `scripts/lib/gate-skip-state.mjs`（缺失时本特性\n * 自动关闭、门禁照常全量，同 docs/ui-audit 按约定路径探测先例）。\n * `--force-full` 旁路一切跳过与共享 cruise 缓存（发布/CI：`npm run closeout:full`）。\n *\n * 注意：本命令通过 ≠ 收口完成。canonical 回写（work package / roadmap / handoff /\n * AUDIT-LOG / ui-audit 台账）与 docs:reconcile 仍按治理纪律单独执行。\n * 退出码：0 = 全部 PASS；1 = 有 FAIL；2 = 参数错误。\n */\nimport { spawnSync } from \'node:child_process\';\nimport fs from \'node:fs\';\nimport path from \'node:path\';\nimport { fileURLToPath, pathToFileURL } from \'node:url\';\n\nconst SELF_DIR = path.dirname(fileURLToPath(import.meta.url));\nconst ROOT = (() => {\n  let dir = SELF_DIR;\n  for (let i = 0; i < 10; i++) {\n    if (fs.existsSync(path.join(dir, \'package.json\'))) return dir;\n    dir = path.dirname(dir);\n  }\n  console.error(\'[closeout] 找不到仓库根（向上无 package.json）\');\n  process.exit(2);\n})();\nconst NPM = process.platform === \'win32\' ? \'npm.cmd\' : \'npm\';\n\nfunction parseArgs(argv) {\n  const gates = [];\n  const reports = [];\n  const skips = new Set();\n  let noTests = false;\n  let forceFull = false;\n  for (let i = 0; i < argv.length; i += 1) {\n    const arg = argv[i];\n    if (arg === \'--no_tests\') noTests = true;\n    else if (arg === \'--force-full\') forceFull = true;\n    else if (arg.startsWith(\'--skip=\')) arg.slice(7).split(\',\').forEach((s) => skips.add(s.trim()));\n    else if (arg === \'--gate\' || arg === \'--report\') {\n      const name = argv[i + 1];\n      if (!name || name.startsWith(\'--\')) { console.error(`${arg} 后必须跟 npm 脚本名`); process.exit(2); }\n      (arg === \'--gate\' ? gates : reports).push(name);\n      i += 1;\n    } else {\n      console.error(`未知参数: ${arg}`);\n      process.exit(2);\n    }\n  }\n  return { gates, reports, skips, noTests, forceFull };\n}\n\nfunction repoGate(id, title, relScript, args) {\n  const abs = path.join(ROOT, relScript);\n  if (!fs.existsSync(abs)) {\n    return { id, title, skipped: true, reason: `repo gate script missing: ${relScript}` };\n  }\n  return { id, title, cmd: process.execPath, args: [abs, ...args] };\n}\n\n// BLOCK-272 — 门禁域元数据（host 仓库约定路径，同 repoGate 的 docs/ui-audit 探测先例；\n// 目标仓库无对应文件时 computeConfigDigest 按 <missing> 计入，域跳过自动退化为全量）。\n// matchFile：改动文件命中即"域内"（→ 全量）；configPaths：配置/基线漂移同样 → 全量。\n// **门禁自身实现脚本属于其域**——改门禁代码必须重跑该门禁，不得域跳过（BLOCK-272 自纠）。\nconst GATE_DOMAINS = {\n  \'gate:arch-cycles\': {\n    label: \'源码域(src/host/frontend/src)\',\n    matchFile: (f) =>\n      f.startsWith(\'src/\') || f.startsWith(\'host/\') || f.startsWith(\'frontend/src/\') ||\n      f === \'scripts/arch-cycles-gate.mjs\' || f === \'scripts/lib/arch-cruise.mjs\',\n    configPaths: [\'.dependency-cruiser.cjs\', \'acceptance/block-109/arch-cycles-baseline.json\'],\n  },\n  \'quality:arch\': {\n    label: \'源码域(src/host/frontend/src)\',\n    matchFile: (f) =>\n      f.startsWith(\'src/\') || f.startsWith(\'host/\') || f.startsWith(\'frontend/src/\') ||\n      f === \'scripts/quality-arch.mjs\' || f === \'scripts/lib/arch-cruise.mjs\',\n    configPaths: [\'.dependency-cruiser.cjs\'],\n  },\n  \'quality:knip:check\': {\n    label: \'JS/TS 源全域\',\n    matchFile: (f) => /\\.(?:mjs|cjs|js|ts|tsx|jsx)$/.test(f),\n    configPaths: [\'test/knip-baseline.json\', \'knip.json\', \'package.json\', \'frontend/package.json\'],\n  },\n};\n\nfunction plan(skips, noTests, extraGates) {\n  const fixed = [\n    // BLOCK-170 自稳先行：AUDIT-LOG 修剪自动化（搬移不改写），脚本缺失时 repoGate 自动 SKIP-with-reason。\n    repoGate(\'audit-compact\', \'AUDIT-LOG 自稳（audit:compact）\', path.join(\'scripts\', \'audit-log-compact.mjs\'), []),\n    { id: \'hygiene\', title: \'工作区卫生（hygiene:check）\', cmd: process.execPath, args: [path.join(SELF_DIR, \'hygiene-check.mjs\')] },\n    repoGate(\'docs\', \'文档治理（docs:check）\', path.join(\'scripts\', \'docs-governance.mjs\'), [\'--check\']),\n    repoGate(\'ui-audit\', \'UI 台账（ui:audit:check）\', path.join(\'scripts\', \'check-ui-productization-audit.mjs\'), []),\n  ];\n  const tests = noTests\n    ? [{ id: \'tests\', title: \'影响范围测试（test:changed）\', skipped: true }]\n    : [repoGate(\'tests\', \'影响范围测试（test:changed）\', path.join(\'scripts\', \'test-affected.mjs\'), [\'--run\'])];\n  const extras = extraGates.map((name) => {\n    const g = { id: name, title: `专项门禁 npm run ${name}`, cmd: NPM, args: [\'run\', name] };\n    if (GATE_DOMAINS[name]) g.domain = GATE_DOMAINS[name];\n    return g;\n  });\n  return [...fixed, ...tests, ...extras].filter((g) => !skips.has(g.id));\n}\n\n// BLOCK-272 — host 仓库域跳过判定模块（缺失 → null，特性关闭，门禁照常全量）。\nlet skipStateModule; // undefined=未加载；null=host 无该 lib；否则为模块命名空间\nasync function loadSkipStateModule() {\n  if (skipStateModule !== undefined) return skipStateModule;\n  const abs = path.join(ROOT, \'scripts\', \'lib\', \'gate-skip-state.mjs\');\n  skipStateModule = fs.existsSync(abs) ? await import(pathToFileURL(abs).href) : null;\n  return skipStateModule;\n}\n\nasync function main() {\n  const { gates: extraGates, reports, skips, noTests, forceFull } = parseArgs(process.argv.slice(2));\n  const list = plan(skips, noTests, extraGates);\n  const skipMod = await loadSkipStateModule();\n  // BLOCK-272：本轮收口运行 ID——arch 共享 cruise 缓存的同轮新鲜度键（子进程经 env 继承）。\n  process.env.PETRI_CLOSEOUT_RUN_ID = `closeout-${process.pid}-${Date.now().toString(36)}`;\n\n  console.log(`== 收口门禁聚合（${list.length} 项，fail-fast${forceFull ? \'，force-full 全量\' : \'\'}）==`);\n  const results = [];\n  let failed = false;\n  for (let i = 0; i < list.length; i++) {\n    const g = list[i];\n    if (g.skipped) {\n      results.push({ ...g, status: \'SKIPPED\' });\n      console.log(`\\n[${i + 1}/${list.length}] ${g.title} — SKIPPED（${g.reason || \'--no-tests\'}，如实标注，不算 PASS）`);\n      continue;\n    }\n    if (g.domain && !forceFull && skipMod) {\n      const d = skipMod.decideSkip({ gateId: g.id, domain: g.domain, forceFull });\n      if (d.skip) {\n        results.push({ ...g, status: \'SKIPPED\', dur: \'0.0\', skipReason: d.reason });\n        console.log(`\\n[${i + 1}/${list.length}] ${g.title} — SKIPPED（${d.reason}；如实标注，不算 PASS）`);\n        continue;\n      }\n      console.log(`（域跳过未命中：${d.reason}——全量执行）`);\n    }\n    console.log(`\\n[${i + 1}/${list.length}] ${g.title}`);\n    const t0 = Date.now();\n    // npm.cmd（win32）属 .cmd 批处理：新版 Node 禁止无 shell 直接 spawn（EINVAL），\n    // 专项门禁经 npm 转发时必须带 shell；固定门禁走 process.execPath 不受影响。\n    const r = spawnSync(g.cmd, g.args, { cwd: ROOT, stdio: \'inherit\', shell: g.cmd === NPM });\n    const dur = ((Date.now() - t0) / 1000).toFixed(1);\n    const status = r.status === 0 ? \'PASS\' : `FAIL(exit ${r.status ?? \'signal\'})`;\n    results.push({ ...g, status, dur });\n    console.log(`→ ${status}（${dur}s）`);\n    // 域门禁只有实际全量跑过且 PASS 才记录锚点（SKIP/FAIL 均不记录，防漂移累积）。\n    if (r.status === 0 && g.domain && skipMod) {\n      skipMod.recordPass({ gateId: g.id, domain: g.domain });\n    }\n    if (r.status !== 0) {\n      failed = true;\n      break;\n    }\n  }\n\n  console.log(\'\\n== 收口门禁摘要 ==\');\n  for (const r of results) {\n    console.log(`  ${r.status === \'PASS\' ? \'✅\' : r.status === \'SKIPPED\' ? \'⏭️ \' : \'❌\'} ${r.title}${r.dur ? `（${r.dur}s）` : \'\'}`);\n  }\n  if (failed) {\n    const failedGate = results[results.length - 1];\n    console.log(`\\nCLOSEOUT: FAIL — 首个失败门禁：${failedGate.title}`);\n    console.log(\'修复或如实登记例外后再收口；不得把未跑/失败的门禁表述为通过。\');\n    process.exit(1);\n  }\n  // 报告级门禁（BLOCK-211 W8）：红着走的存量门禁每次收口都必须被看见，但不阻塞。\n  if (reports.length > 0) {\n    console.log(\'\\n== 报告级门禁（非阻塞，不改变退出码）==\');\n    for (const name of reports) {\n      const rr = spawnSync(NPM, [\'run\', name], { cwd: ROOT, encoding: \'utf8\', shell: NPM === \'npm.cmd\' });\n      const text = `${rr.stdout || \'\'}\\n${rr.stderr || \'\'}`;\n      const reds = (text.match(/❌/g) || []).length;\n      const status = rr.status === 0 ? \'OK\' : `红（exit ${rr.status ?? \'signal\'}，${reds} 条）`;\n      console.log(`  ${rr.status === 0 ? \'✅\' : \'⚠️ \'} npm run ${name} — ${status}`);\n    }\n  }\n\n  const notRun = list.length - results.length;\n  if (notRun > 0) {\n    console.log(`\\n（fail-fast：${notRun} 项后续门禁未执行，如实留痕）`);\n  }\n  console.log(\'\\nCLOSEOUT: PASS — 门禁全绿。\');\n  console.log(\'提醒：门禁通过 ≠ 收口完成。canonical 回写（work package/roadmap/handoff/AUDIT-LOG/ui-audit 台账）\');\n  console.log(\'与 docs:reconcile 仍需按治理纪律完成；收口笔录使用「G0 永久 maintained · G1 进行中（六序按令推进）」一次。\');\n}\n\nmain().catch((e) => {\n  console.error(\'[closeout] 聚合器内部错误（fail-closed，按 FAIL 处理）：\', e && e.message ? e.message : e);\n  process.exit(1);\n});\n',
+    expected: /repoGate\('audit-compact',[^\n]*\['--dry-run'\]\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/repo-format-rhythm.test.mjs:386:1
+✖ S-08 读数生成器 hermetic：读数不变则不改写已落盘文件（generatedAt / sourceCommit 不漂） (82.967708ms)
+  AssertionError [ERR_ASSERTION]: --out 指向的落盘文件应存在
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/repo-format-rhythm.test.mjs:390:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/repo-format-rhythm.test.mjs:407:1
+✖ S-08 证据资产化：本包证据目录完整（每切片红绿成对 · 红有失败 · 绿零失败 · 无空文件） (3.622125ms)
+  AssertionError [ERR_ASSERTION]: 证据空文件：s08-hk01-red.txt
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/repo-format-rhythm.test.mjs:412:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

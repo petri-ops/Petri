@@ -1,0 +1,254 @@
+[test:changed] changed=11 nodeTests=26 frontendTests=0 syntax=2
+  test test/acceptance-assetization-restore-2026-12-19.test.mjs
+  test test/agent-kernel-sdk-s10.test.mjs
+  test test/agent-kernel-sdk-s11.test.mjs
+  test test/agent-kernel-sdk-s3.test.mjs
+  test test/audit-log-compact-triage.test.mjs
+  test test/block404-l0-criteria-gates.test.mjs
+  test test/block519-stage2-whisper.test.mjs
+  test test/closeout-cleanup-2026-12-15.test.mjs
+  test test/dev-verify.test.mjs
+  test test/host-sdk-h1.test.mjs
+  test test/host-sdk-h2.test.mjs
+  test test/host-sdk-h3.test.mjs
+  test test/host-sdk-h4.test.mjs
+  test test/host-sdk-h5.test.mjs
+  test test/kernel-boundary-gates.test.mjs
+  test test/kernel-protocol-cutover.test.mjs
+  test test/kernel-protocol-host-tools.test.mjs
+  test test/kernel-protocol-loopback.test.mjs
+  test test/known-red-cleanup-2026-12-19.test.mjs
+  test test/platform-branch-freeze.test.mjs
+  test test/repo-format-rhythm.test.mjs
+  test test/test-affected.test.mjs
+  test test/upg-p0-01-skill-bridge-hygiene.test.mjs
+  test test/upg-p0-02-instruction-slimming.test.mjs
+  test test/user-asset-guard.test.mjs
+  test test/w5-05-migration-runner-hardening.test.mjs
+  gates docs-check
+✔ 证据资产化恢复：3 批目录证据完整性 + 文件数下限 (44.279125ms)
+✔ S10 包级 semver + private 边界 + kernel/SDK 运行时版本单源一致 (31.227625ms)
+✔ S10 包级 CHANGELOG（Keep a Changelog）在场且包含当前版本 (1.028042ms)
+✔ S10 不执行对外发布：包保持 private、无 publishConfig、构建禁用 publish (1.048833ms)
+✔ S10 模拟 packaged 布局与配置门禁：host/packages 进入 extraResources、afterPack 核心依赖断言在场 (227.13225ms)
+﹣ S10 真实打包产物（存在时）Resources/host/packages 与宿主薄 binder 加载正常 (0.538542ms) # dist/mac-arm64/Petri.app 不存在（当前 checkout 未构建安装包）
+✔ S11 G-03：JDK 可用时 javac 编译 Java client 并通过 kernel-cli --protocol 跑通 describe/run_task (1427.310125ms)
+✔ S11 G-09：protocol v1 仓内冻结基线（preview、不公告、breaking-only-major、schema 指纹锁定） (19.475584ms)
+✔ S11 G-10：参考 adapter 就绪且缺配置 fail-closed；端点未提供前不执行线上调用 (113.62775ms)
+✔ S11 G-04：确认不发布——包 private、无 publishConfig、package scripts 无对外发布命令 (0.633667ms)
+✔ S3 SDK 面导出版本/兼容矩阵/弃用策略并校验契约兼容 (2.765709ms)
+✔ S3 协议 v1：schema JSON 在场 + request/response 校验/版本协商/结构化错误 (1.782959ms)
+✔ S3 薄 client + protocol server 往返（in-process transport / capability 协商） (2.678291ms)
+✔ S3 CLI 协议模式 + Python 薄 client（JSON 协议跨语言） (423.273917ms)
+✔ S3 Java 薄 client：javac 编译 + 通过 CLI --protocol 跑通 describe/run_task (1393.334458ms)
+✔ S3 文档/示例/TS client：quickstart 可运行、TS 可编译、发布边界声明在场 (765.479ms)
+✔ 默认语义：pendingKeepDays 缺省=7 天——旧 ✅ 行剪切，新鲜 ✅ 行与未决行保留 (2.503ms)
+✔ 分诊：过期 ✅ 行整行剪切进归档，🔴/🟡/🟢 未决行与新鲜 ✅ 行保留 (0.304292ms)
+✔ 分诊：无日期的 ✅ 行保守保留（fail-closed，不猜日期不误剪） (0.224333ms)
+✔ 分诊：🔴 阻塞行再旧也永不剪切（活跃广播语义优先） (0.159167ms)
+[lint:ledger] 实际违规 170 处 / 台账 99 文件 114 条（逐条相等 114）；warnings 1861（P1299/T235/S327）
+[lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+✔ L0 hot-paths：组合 sha 确定性 + host 描述稳定（两次调用同值） (3.140583ms)
+✔ L0 hot-paths 负测：基线缺绑定字段 / sha 失配 / host 漂移逐项报因（fail-closed 要求重采） (0.775292ms)
+✔ L0 🔵对账：真实树合规（BLOCK-404 行=registry active；BLOCK-385 行带历史广播标注） (4.082208ms)
+✔ L0 🔵对账负测：🔵 行声称未注册 BLOCK active 且无历史标注 → 报警；带「不占串行槽位」标注 → 放行 (1.62575ms)
+✔ L0-7 负测：未登记 >700 行文件（发现器）→ 必红并指向 --write 入册 (0.658917ms)
+✔ L0-7 负测：L0 入册文件行数上涨 → 棘轮红；CSS 字节上涨 → 字节棘轮红；L0 文件不再要求预算例外 (0.312334ms)
+✔ L0-7 实测：发现器当次读数 ≥30 且全部已入基线（真实树一致） (157.6885ms)
+✔ L0-43 计数器：注释里的 includes 不计；src/source 变量断言可复算；普通数组 includes 不计 (0.178417ms)
+✔ L0-43 负测：新增带断言测试文件 / 已冻结文件加断言 → 红；清零/0 命中新文件 → 放行（改进） (0.163208ms)
+✔ L0-43 实测：基线读数只减不增（2026-12-16 重冻口径 39 文件 / 133 处） (6.016958ms)
+✔ L0-6 负测：手改 count（实际>账本）→ 红；代码修复后账本滞后（实际<账本）→ 红指向 prune (0.334625ms)
+✔ L0-6 负测：warnings 任一域上涨 → 红；下降只提示；基线缺席 fail-closed (0.169209ms)
+✔ L0-6 实测：warnings 分域基线在场且三域数字 = 当次 eslint 读数 (0.328625ms)
+✔ L0-8 单源 JSON：字段齐备且与活源一致（文档引用一律以此为准） (3.820708ms)
+✔ L0-8 用户资产守卫：真实树 exit 0（保护路径零 tracked/staged 命中，台账只增） (239.788084ms)
+✔ whisper HK-01：依赖精确钉扎 1.0.13（无 ^/rc） (5.454708ms)
+✔ whisper HK-01：独立模型管理模块 catalog（small/turbo-q5_0，单 .bin，官方 SHA） (11.695334ms)
+✔ whisper HK-01：本地 ASR 链按 engine 分派，默认 sensevoice 零变化 (0.167125ms)
+✔ whisper HK-01：worker 隔离 + native addon 懒加载（不污染 owner 进程） (0.13725ms)
+✔ whisper HK-01：asr-provider 回退链零变化（PROVIDERS 与 local 默认不变） (0.15075ms)
+✔ whisper HK-01：worker 传 filePath 双键（1.0.13 native 实读字段）+ 解包 transcribeFile.promise (0.232167ms)
+✔ 收尾1：旧 shim 退场台账与保留 host binder 在场（HOST-REFACTOR-BF 更新） (3.041209ms)
+✔ 收尾2：core 三层结构与 packages 9 个子包 README 齐全 (3.867458ms)
+✔ 收尾3：canonical JSON/helper/常量/导出清理落地且边界不破 (32.49475ms)
+✔ 收尾4：边界门禁与测试入口统一，S6-S9 重复边界用例已合并 (295.054834ms)
+✔ 收尾5：归档索引落档且阶段证据保留原位；本机 pyc 已清理 (0.365209ms)
+[dev-verify] PASS a_pass :: ok
+[dev-verify] FAIL a_fail :: bad
+[dev-verify] evidence: /var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/dev-verify-test-gX3YzO/my-flow-1-live-darwin.json
+[dev-verify] run "My Flow_1": 1/2 assertions, allPass=false
+[dev-verify] PASS b_pass
+[dev-verify] evidence: /var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/dev-verify-test-gX3YzO/clean-live-darwin.json
+[dev-verify] run "clean": 1/1 assertions, allPass=true
+[dev-verify] run "empty": 0/0 assertions, allPass=false
+▶ dev-verify lib.cjs 纯逻辑
+  ✔ filterPageTargets 只保留命中 URL 正则的 page 目标 (0.95825ms)
+  ✔ selectPageTarget 探测优先选中真主窗，全部不中回退首个候选 (0.25725ms)
+  ✔ createRun 断言记录 + finish 证据落盘（契约与 block*-live 同构 + 平台标签） (2.658417ms)
+  ✔ createRun 空断言集合不判 allPass（诚实空态） (0.106542ms)
+✔ dev-verify lib.cjs 纯逻辑 (5.466125ms)
+▶ dev-verify flow 注册表
+  ✔ 能发现内置 app-health flow 且元数据完整 (28.858583ms)
+✔ dev-verify flow 注册表 (28.9415ms)
+✔ H1 包面与边界：0.x 包元数据、导出、README/CHANGELOG、协议核心单源与冻结 schema 未改 (5.143792ms)
+✔ host-protocol：connect 握手、tokenProvider 注入、能力缺失/版本不兼容 fail-closed、token 脱敏 (2.172375ms)
+✔ host-protocol：runTaskStream 经 dispatcher 执行工具回调、回传 tool-result，并支持 streamTaskEvents(afterSeq) (1.134416ms)
+✔ host-protocol：事件重连/seq 缺口/410 fail-closed 与 close 语义 (4.479958ms)
+✔ host-run-state：reducer 生命周期/审批/工具活动/seq 去重与本地事件 (1.50625ms)
+✔ host-run-state：eventBridge 消费 streamTaskEvents、410→snapshot_required、断流→stalled、stop 中止 (0.507041ms)
+✔ Petri 纯宿主公共入口：旧 client shim 退役，service 直连 host-protocol 公共 API (0.218959ms)
+✔ H2 包面与边界：0.x 元数据/导出/文档、冻结 schema 未改、边界门禁正负例与旧路径薄 shim (14.494708ms)
+✔ host-policy：规则引擎优先级/动作/信任天花板/能力上限/默认决策/审计回调 (5.926458ms)
+✔ host-policy：审批服务创建/去重/编辑生效指纹/拒绝/过期/取消/超时/presenter/asApprovalHandler (49.160833ms)
+✔ host-tools：manifest 校验、注册表、结果规范化、外部工具保守契约与 kernel port 适配 (1.80225ms)
+✔ host-tools workspace pack：10 工具、路径/符号链接/敏感段安全、读写替换、搜索执行与后台进程 (179.567875ms)
+✔ host-tools dispatcher：校验/权限/策略/审批/编辑参数/幂等/超时/取消/截断/审计事件 (66.384208ms)
+✔ H3 包面与边界：0.x 元数据/导出/文档、冻结 schema 未改、边界门禁正负例与依赖隔离 (12.680458ms)
+✔ host-runtime：选项校验、默认迁移/幂等、生命周期 store_closed/store_unavailable (10.875666ms)
+✔ host-runtime 迁移器：SQL/up 迁移、checksum、缺迁移、降级、版本冲突、失败回滚与迁移前备份 (22.98475ms)
+✔ host-runtime backup/list/restore：快照元数据、确认门、完整性/降级拒绝、安全备份与恢复后可用 (26.257916ms)
+✔ host-runtime stores：runs/toolJobs/localEvents（seq/retention/剪枝游标）/approvals 持久化/idempotency/artifacts (6.925375ms)
+✔ host-runtime audit：脱敏/链式 hash/query/export/verifyChain/篡改检测/写入失败 fail-closed (5.834334ms)
+✔ host-runtime 与 host-policy/host-tools 集成：runtime.approvals 驱动审批、runtime.idempotency/audit 驱动 dispatcher (10.820542ms)
+✔ H4 包面与边界：host-sdk 元数据/导出/兼容矩阵/API RC 快照、边界门禁正负例与独立依赖约束 (10.005541ms)
+✔ host-sdk：选项校验无 I/O、requiredFeatures 合并、start 幂等/迁移与 connect 失败回滚重试、close 幂等/错误聚合 (47.057417ms)
+✔ host-sdk：tools/dispatcher/approvals/runtime 装配（workspace pack + 审批 presenter/onEvent + audit/idempotency 接线） (17.10775ms)
+✔ H4 第二宿主 smoke：独立 Web/HTTP 宿主（Fetch/SSE UI + node:sqlite）经真实 protocol v1 loopback 跑通握手/工具/审批/重连/取消/resume/410/备份/审计 (575.324667ms)
+✔ H5 API 1.0 冻结：5+1 包版本/CHANGELOG/兼容矩阵/冻结记录与 protocol v1 schema 锁定 (4.107791ms)
+✔ H5 Petri 纯宿主：旧 client shim 退役，kernel-protocol 适配仅使用 host 公共入口/自有同步持久化 (1.021458ms)
+✔ H5 Petri 纯宿主真实 loopback smoke：service 经 @petri/host-protocol 公共入口跑通 describe/capabilities/stream/tool (291.606166ms)
+✔ H5 skills 归属盘点与过期文档清理：三分类标注 + 7 project skills + 技能文档状态 (7.484292ms)
+✔ 统一边界入口：kernel 74+ / adapter 38+ / host SDK 34+ 文件均 0 违规 (417.869959ms)
+✔ adapter 边界负例：注入宿主 db/express require 必须 FAIL (115.244375ms)
+✔ 统一入口导出可编程调用，且与子进程结果一致 (260.843792ms)
+✔ cutover-config：auto/protocol/local 解析、fail-closed 与公开配置脱敏 (2.91625ms)
+✔ cutover-service：run_task 回调 echo、透传 resume/context 与状态/探测 (19.352375ms)
+✔ cutover-service：本地回退、配置非法与 CA 读取失败结构化报错 (0.605708ms)
+✔ cutover-routes：status/describe/capabilities/state/tasks JSON+SSE 与错误映射 (118.781875ms)
+✔ cutover-routes：401/503 映射、token 错误脱敏与 local 回退路由 (10.266667ms)
+✅ [2026-12-20T01:06:27.583Z] [llm-providers] registered: deepseek (chat)
+✅ [2026-12-20T01:06:27.583Z] [llm-providers] registered: openai (chat)
+✅ [2026-12-20T01:06:27.583Z] [llm-providers] registered: openai-compatible (chat)
+✅ [2026-12-20T01:06:27.583Z] [llm-providers] registered: ollama (chat)
+✅ [2026-12-20T01:06:27.583Z] [llm-providers] registered: lmstudio (chat)
+✅ [2026-12-20T01:06:27.583Z] [llm-providers] registered: vllm (chat)
+✅ [2026-12-20T01:06:27.583Z] [llm-providers] registered: anthropic (chat)
+✅ [2026-12-20T01:06:27.583Z] [llm-providers] registered: deepseek-responses (chat)
+✅ [2026-12-20T01:06:27.583Z] [llm-providers] registered: dashscope (embedding)
+✅ [2026-12-20T01:06:27.583Z] [llm-providers] registered: dashscope-vision (vision)
+✅ [2026-12-20T01:06:27.687Z] [executors] registered: r
+✅ [2026-12-20T01:06:27.690Z] [executors] registered: python
+✅ [2026-12-20T01:06:27.690Z] [storage] registered: local
+✅ [2026-12-20T01:06:27.690Z] [storage] capabilities declared: local
+✅ [2026-12-20T01:06:27.693Z] [storage] active: local
+⚠️ [2026-12-20T01:06:27.725Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN user_id TEXT (duplicate column name: user_id)
+⚠️ [2026-12-20T01:06:27.725Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN agent_status TEXT (duplicate column name: agent_status)
+⚠️ [2026-12-20T01:06:27.725Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_count INTEGER DEFAULT 0 (duplicate column name: retry_count)
+⚠️ [2026-12-20T01:06:27.725Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN retry_error_type TEXT (duplicate column name: retry_error_type)
+⚠️ [2026-12-20T01:06:27.725Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN next_retry_at TEXT (duplicate column name: next_retry_at)
+⚠️ [2026-12-20T01:06:27.725Z] [agent-task-store] schema step skipped: ALTER TABLE tasks ADD COLUMN max_retries INTEGER DEFAULT 0 (duplicate column name: max_retries)
+✔ tools-catalog：云端目录与 petri-server 工具 schema 对齐，capability/风险元数据单源，危险工具不在暴露清单 (3.194ms)
+[db] auto-backup (boot) → petri.db.auto-2026-12-20.bak
+✔ tools-host：真实 workspace_list/find/search/read 经宿主回调执行（只读） (40.208709ms)
+✔ tools-host：结构化错误（文件缺失/项目缺失/权限拒绝/异常） (4.94825ms)
+✔ tools-host：幂等键缓存不重复执行、超时与取消结构化返回 (66.524916ms)
+✔ tools-service：service.runTask 把 context.projectId 绑定到宿主回调并回传结构化错误 (10.093ms)
+✔ tools-policy：只读 allow / 写与执行请求 approval / capability 上限 / deny 开关 / R3 显式审批 (0.266291ms)
+✔ tools-approval-service：指纹/去重/决定/重启恢复/超时/取消/防篡改/一次性消费 (189.359166ms)
+✔ tools-write-approval：workspace_write 审批通过/幂等/拒绝/超时/取消/策略关闭 (312.172667ms)
+✔ tools-approval-routes：本地审批通道 list/get/decide 与错误映射 (85.405125ms)
+✔ protocol server D4/D8/D9：provider 配置 fail-fast（仅 DeepSeek openai-compatible，无 fallback） (449.046542ms)
+✔ protocol v1 本地回环 E2E：独立 server 进程 + petri-server 网络 client（鉴权/事件/tool_call/重启/重连） (869.058958ms)
+✔ KR-01 stale 测试归位：host-sdk-h5（server 提升后路径）与 upg-p0-05（UI-699 后续翻 verified） (666.527375ms)
+✔ KR-02 knip 保留面下调至真相（249→247，无待下调条目） (3703.133542ms)
+✔ KR-03 quality:perf：热路径指纹重锚到当前源码（阈值/场景/中位数不动） (74.581042ms)
+✔ KR-04 quality:ear：manifest builder 重锚 + EAR ≥40%（K-26 口径保持） (2438.187292ms)
+✔ KR-05 台账回写 + 证据落盘 (1.976166ms)
+[platform-freeze] 基线中 {missing.length} 个文件已无 process.platform（建议收缩基线）: host/packages/host-sdk/examples/web-host/server.js, host/packages/host-tools/lib/node-adapters.js, host/packages/std/atomic-file.js, server/agent-tools/skill-tools.js, server/agent-tools/system-info-tools.js, server/agent-tools/workspace-tools.js, server/domain/capability-bundles.js, server/domain/result-lifecycle.js, server/federation-terminal.js, server/helpers/agent/workspace-tools-internals.js, server/helpers/blender-provider.js, server/helpers/chat-file-references.js, server/helpers/credential-store.js, server/helpers/desktop-agent-prompt.js, server/helpers/godot/godot-provider.js, server/helpers/godot/godot-tools.js, server/helpers/media/ffmpeg-turntable.js, server/helpers/model3d/model3d-blend-ops.js, server/helpers/remote-execution/ssh-multiplexer.js, server/mcp/ide-tools/diff.js, server/mobile-gateway/index.js, server/mobile-gateway/tunnel.js, server/packs/computer/computer-use-host.js, server/routes/projection-data.js, src/main/backend-proc-manager.js, test/agent-files-changed.test.mjs, test/agent-system-info.test.mjs, test/agent-task-cancellation.test.mjs, test/agent-task-subagent-recent.test.mjs, test/agent-workspace-exec-background.test.mjs, test/agent-workspace-exec-cwd-shell.test.mjs, test/agent-workspace-exec-streaming.test.mjs, test/agent-workspace-exec-yield.test.mjs, test/block330-db-require-order.test.mjs, test/block34-background-processes-route.test.mjs, test/block414-backend-port-reuse.test.mjs, test/block67-node-agent-fs.test.js, test/block67-ssh-mux.test.mjs, test/block88-project-grants.test.mjs, test/block88-task-attribution.test.mjs, test/chat-file-references.test.mjs, test/credential-store.test.mjs, test/federation.test.mjs, test/nso-w2-exec-token.test.mjs, test/nso-w6-task-runner-teardown.test.mjs, test/result-lifecycle.test.mjs, test/scripts-platform-contract.test.mjs
+▶ process.platform 分支冻结门（BLOCK-104 P4）
+  ✔ 基线之外不得新增 process.platform 散落分支 (114.100208ms)
+✔ process.platform 分支冻结门（BLOCK-104 P4） (114.68475ms)
+✔ S-01 源码树零已跟踪运行产物（*.db / -wal / -shm / *.log / *.bak） (24.108459ms)
+✔ S-01 后端默认库及其旁文件被仓内 .gitignore 覆盖（server/petri.db*） (84.567333ms)
+✔ S-01 AGENTS.md 目录图与独立仓协作条目同现读一致 (2.03075ms)
+✔ S-01 过期配置注释归位（eslint / electron-builder / ci） (0.949875ms)
+✔ S-02 tracked-consistency：源码树内已跟踪运行产物即违规（analyze 夹具） (0.380334ms)
+✔ S-02 tracked-consistency：AGENTS.md 路径锚与挂载计数（analyze 夹具） (4.498542ms)
+✔ S-02 真实树：gate:tracked-consistency 绿（运行产物 0 · AGENTS.md 锚全部可解析 · 挂载计数一致） (113.989917ms)
+✔ S-02 closeout 门与 CI 差集：缺席 CI 的门必须在白名单内并写明理由（白名单项不得同时已在 CI） (2.840333ms)
+✔ S-04 checkJs 棘轮：计数只含本仓文件（collectErrors） (0.586ms)
+✔ S-04 checkJs 棘轮：上调须「新增模块 + 留因 + 既有模块闭包未涨」（decideWrite） (1.239958ms)
+✔ S-04 checkJs 扩面：高变更率模块入册，基线按文件留痕且合计一致 (4175.182333ms)
+✔ S-05 依赖对账门：同名 dependencies 与 devDependencies 逐值对账，单树声明不比（夹具） (0.7725ms)
+✔ S-05 gate:dep-parity 真实树绿且三树 typescript 范围一致 (63.644125ms)
+✔ S-05 knip.json schema 指向已安装的 knip 主版本 (0.406542ms)
+✔ S-05 install-core-deps：lock 指纹戳决定是否重装（纯函数） (0.473ms)
+✔ S-06 audit:compact：非 ✅ 终态行分诊（自述完成 / 引用 plan 在注册表已终态），未决行与在办行保留，未登记引用只提示 (0.993375ms)
+✔ S-06 workspace-state：未解决项只看状态格，正文里的「无 🔴」不算阻塞 (0.251167ms)
+✔ S-06 backlog「推进队列」只留未决行：终态行（completed / verified / superseded）整行搬入已完成区 (2.247458ms)
+✔ S-06 真实台账自稳：audit:compact 预演零淘汰行，state 无未解决项，已消费的交接提示词不再是 active (236.484541ms)
+✔ S-07 COLLABORATION.md 与现读一致：过期条款清零，现行做法与命令在册，文内相对链接可解析 (0.911542ms)
+✔ S-07 文件命名棘轮：scripts/ 与 test/ 中带工作包代号的文件数只降不升 (24.193542ms)
+✔ S-08 验证链零写盘：audit:compact 预演与 closeout 的 audit-compact 门都不写盘，显式写步在 closeout 脚本首步 (267.788916ms)
+✔ S-08 读数生成器 hermetic：读数不变则不改写已落盘文件（generatedAt / sourceCommit 不漂） (166.971791ms)
+✔ S-08 证据资产化：本包证据目录完整（每切片红绿成对 · 红有失败 · 绿零失败 · 无空文件） (6.69825ms)
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+✔ impact map validates and classifies the current script inventory (134.852292ms)
+✔ result studio backend changes select one deduplicated domain bundle (13.273167ms)
+✔ frontend source changes produce related frontend inputs and required gates (0.697417ms)
+✔ frontend Vitest inputs stay out of the Node impact bundle (0.887791ms)
+✔ SDC1 scripts have one maintained classification and select the focused gateway test (0.806792ms)
+✔ Result Studio Agent production wiring selects binding and prompt regressions (1.813166ms)
+✔ low-level Git and interceptor changes keep their domain-specific test scopes (1.405042ms)
+✔ documentation changes select docs governance without scientific tests (0.419625ms)
+✔ stored acceptance evidence selects its reader and never blocks on unmapped paths (11.66475ms)
+✔ every acceptance file on disk is classified — evidence dirs must be registered in the impact map (989.390958ms)
+✔ P5 producer and source-bound evidence select the complete scientific-editing contract bundle (2.233416ms)
+✔ P6 UI-110 producer and evidence select direct trace, transport, and redaction regressions (1.949417ms)
+✔ P6 runtime durability and resource paths select their direct regressions (1.291166ms)
+✔ P6 real restart and Electron prototypes select their own bounded regressions (0.59525ms)
+✔ future canonical P6 product producer and evidence fail closed into the complete component bundle (0.7925ms)
+✔ every representative P6 bound runtime ancestor selects the canonical source verifier (2.931375ms)
+✔ directly edited tests are included and unknown production paths fail closed (0.748333ms)
+✔ BLOCK-106 回归钉：启动性能规则声明的 vitest 文件不进 node --test 集合 (0.394ms)
+✔ impact-map 声明的每一条 vitest 文件都只能走前端通道（防复发全量扫描） (170.105417ms)
+✔ duplicate impact rule ids fail closed instead of silently merging (0.599541ms)
+✔ the committed impact map has no duplicate rule ids (2.240042ms)
+✔ L0-4 fail-closed：未登记生产路径 → 升级全量 Node/前端检查（≥1 项测试执行）且 exit≠0（蓝图 L-75） (1.6575ms)
+✔ 发现桥检测：目录副本被报 not_a_symlink（索引 100644 漏检盲区） (7.331667ms)
+✔ 发现桥检测：真 symlink 放行，坏目标与错指向被报 (2.523333ms)
+✔ 当前仓库 .claude/.codebuddy 发现桥全部为真 symlink（无目录副本） (2.965333ms)
+✔ HK-01 指令体量：≤60,000 字符且较基线降幅 ≥50%，.md 文件数不缩水 (9.723583ms)
+✔ HK-01 七组重复规则：唯一 canonical 存在且其余承载点只留指针 (1.260583ms)
+✔ HK-01 规则保全对照表：7 组逐条映射且 canonical 路径真实存在 (0.446209ms)
+✔ HK-01 六件套回写自动化：scripts/ledger-write.mjs 可复现（两次输出一致） (4178.801375ms)
+✔ HK-01 docs-touch 占比监控：scripts/docs-touch-monitor.mjs 可运行并带目标阈值 (1668.357458ms)
+✔ HK-01 机器锚点与漂移修正：G0 开发期保留；六维/旧口径等漂移已清 (0.445042ms)
+✔ 路径匹配：精确文件与目录前缀 (0.901417ms)
+✔ 负测：已入库 / 已暂存任一侧命中即红 (0.191041ms)
+✔ 现场：当前仓库索引里没有任何受保护路径 (65.00325ms)
+✔ 清单自洽：无重复、无绝对路径、事故台账在册且无重复 commit (0.108167ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-20T01-06-28-859Z.bak
+[migration] applied 001_w5_a.sql → v1
+✔ W5-05 契约 1：缺中间行补跑（applied={2}、文件 1+2 在 → v1 被补跑） (17.338792ms)
+✔ W5-05 契约 2：已应用文件被改写 → fail（checksum 不符，不继续） (2.917792ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-20T01-06-28-871Z.bak
+[migration] applied 001_only.sql → v1
+✔ W5-05 契约 3：库版本高于随包文件（降级）→ fail (4.097583ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-20T01-06-28-876Z.bak
+[migration] applied 001_w5_a.sql → v1
+✔ W5-05 契约 4：有 pending 时先落迁移前备份 (5.918ms)
+✔ W5-05 契约 4b：无 pending 时不产生新备份（幂等 boot 零垃圾） (2.860583ms)
+ℹ tests 168
+ℹ suites 3
+ℹ pass 167
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 8449.368292
+[docs:check] PASS (289 registered documents)

@@ -9,6 +9,7 @@
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { spawnSync } from 'node:child_process';
@@ -360,4 +361,73 @@ test('S-07 文件命名棘轮：scripts/ 与 test/ 中带工作包代号的文�
     const hit = codeNamedFiles(dir);
     assert.ok(hit.length <= max, `${dir}/ 带工作包代号的文件 ${hit.length} 个 > 基线 ${max}（新增文件按能力命名，见 docs/COLLABORATION.md §8）`);
   }
+});
+
+// ---------------------------------------------------------------------------
+// S-08 副产物治理：验证链零写盘（closeout 的 audit-compact 门只预演）· 读数生成器 hermetic 写入 ·
+// 本包证据资产化（证据目录由测试校验 → 进 EAR 分子；教训=S-06 取红时真跑了一次 compact）
+// ---------------------------------------------------------------------------
+const treeState = () => `${git(['status', '--porcelain']).stdout}|${fs.statSync(path.join(ROOT, 'docs', 'AUDIT-LOG.md')).mtimeMs}`;
+const CLOSEOUT_RUNNER = '.agents/skills/petri-dev-infra/scripts/closeout-gates.mjs';
+
+test('S-08 验证链零写盘：audit:compact 预演与 closeout 的 audit-compact 门都不写盘，显式写步在 closeout 脚本首步', () => {
+  const runner = read(CLOSEOUT_RUNNER);
+  assert.match(runner, /repoGate\('audit-compact',[^\n]*\['--dry-run'\]\)/, 'closeout 的 audit-compact 门必须只预演（--dry-run）');
+  assert.match(read('package.json'), /"closeout": "npm run audit:compact && node /, '显式写步（audit:compact）应在 closeout 脚本首步，门禁链内不再夹写操作');
+  const before = treeState();
+  const dry = runNode(['scripts/audit-log-compact.mjs', '--dry-run']);
+  assert.equal(dry.status, 0, `${dry.stdout}\n${dry.stderr}`);
+  const only = runNode([CLOSEOUT_RUNNER, '--no_tests', '--skip=hygiene', '--skip=docs', '--skip=ui-audit']);
+  assert.equal(only.status, 0, `${only.stdout}\n${only.stderr}`);
+  assert.match(only.stdout, /audit-compact/);
+  assert.equal(treeState(), before, '预演与门禁链跑完后工作树 / 台账 mtime 不得变化');
+});
+
+const { decideReadingsWrite } = await import(pathToFileURL(path.join(ROOT, 'scripts/post-k7-readings-generate.mjs')).href);
+
+test('S-08 读数生成器 hermetic：读数不变则不改写已落盘文件（generatedAt / sourceCommit 不漂）', () => {
+  const base = { rules: 501, generatedAt: 't1', sourceCommit: 'c1' };
+  assert.deepEqual(decideReadingsWrite({ existing: null, next: base }), { write: true, readings: base }, '无已落盘文件 → 写');
+  assert.equal(decideReadingsWrite({ existing: base, next: { rules: 501, generatedAt: 't2', sourceCommit: 'c2' } }).write, false, '仅易漂字段变 → 不写');
+  assert.equal(decideReadingsWrite({ existing: base, next: { rules: 502, generatedAt: 't2', sourceCommit: 'c2' } }).write, true, '读数变 → 写');
+  const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'fr-readings-')), 'readings.json');
+  const first = runNode(['scripts/post-k7-readings-generate.mjs', '--out', out]);
+  assert.equal(first.status, 0, `${first.stdout}\n${first.stderr}`);
+  assert.ok(fs.existsSync(out), '--out 指向的落盘文件应存在');
+  const bytes1 = fs.readFileSync(out, 'utf8');
+  const mtime1 = fs.statSync(out).mtimeMs;
+  const parsed = JSON.parse(bytes1);
+  assert.ok(parsed.generatedAt && /^[0-9a-f]{40}$/.test(parsed.sourceCommit), '读数文件带 generatedAt 与 sourceCommit');
+  const second = runNode(['scripts/post-k7-readings-generate.mjs', '--out', out]);
+  assert.equal(second.status, 0, `${second.stdout}\n${second.stderr}`);
+  assert.equal(fs.readFileSync(out, 'utf8'), bytes1, '读数未变时第二次生成不得改写文件');
+  assert.equal(fs.statSync(out).mtimeMs, mtime1, '读数未变时不得重写（mtime 不变）');
+  assert.match(second.stdout, /读数未变/);
+});
+
+// 证据目录完整性 = 资产化（BLOCK-351 口径：证据被测试引用并校验）。每个带 HK 契约的切片红绿成对：
+// 红=确有失败且失败的是本切片契约；绿=零失败。防「只留绿不留红」或空壳证据。
+// 最新切片的绿证据正是由本次运行产出，故允许恰缺 1 片（取绿时输出先落盘外再移入）。
+const EVIDENCE_DIR = 'acceptance/format-rhythm-remediation-2026-12-19';
+const HK_SLICES = ['01', '02', '04', '05', '06', '07', '08'];
+
+test('S-08 证据资产化：本包证据目录完整（每切片红绿成对 · 红有失败 · 绿零失败 · 无空文件）', () => {
+  const dir = path.join(ROOT, EVIDENCE_DIR);
+  const files = fs.readdirSync(dir);
+  assert.ok(files.length >= 20, `证据目录文件数异常：${files.length}`);
+  for (const f of files) {
+    assert.ok(fs.statSync(path.join(dir, f)).size > 0, `证据空文件：${f}`);
+    assert.doesNotThrow(() => new TextDecoder('utf-8', { fatal: true }).decode(fs.readFileSync(path.join(dir, f))), `证据非 UTF-8：${f}`);
+  }
+  const greenMissing = [];
+  for (const s of HK_SLICES) {
+    const red = read(`${EVIDENCE_DIR}/s${s}-hk01-red.txt`);
+    assert.match(red, /^ℹ fail [1-9]\d*$/m, `S-${s} 红证据须含失败`);
+    assert.match(red, new RegExp(`^✖ .*S-${s}`, 'm'), `S-${s} 红证据失败的须是本切片契约`);
+    if (!fs.existsSync(path.join(ROOT, EVIDENCE_DIR, `s${s}-hk01-green.txt`))) { greenMissing.push(s); continue; }
+    const green = read(`${EVIDENCE_DIR}/s${s}-hk01-green.txt`);
+    assert.match(green, /^ℹ fail 0$/m, `S-${s} 绿证据须零失败`);
+    assert.match(green, new RegExp(`^✔ .*S-${s}`, 'm'), `S-${s} 绿证据须含本切片契约`);
+  }
+  assert.ok(greenMissing.length <= 1, `绿证据缺席的切片过多：${greenMissing.join(', ')}`);
 });

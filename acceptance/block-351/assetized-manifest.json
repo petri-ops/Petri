@@ -1,10 +1,10 @@
 {
-  "frozenAt": "2026-12-19T14:44:21.884Z",
+  "frozenAt": "2026-12-20T01:09:24.595Z",
   "definition": "docs/block-351-ear-definition.md",
   "totals": {
-    "acceptanceFiles": 2013,
-    "assetized": 884,
-    "earPct": 43.9
+    "acceptanceFiles": 2044,
+    "assetized": 915,
+    "earPct": 44.8
   },
   "entries": [
     {
@@ -3550,6 +3550,285 @@
       ],
       "impactRule": [
         "feature-slimming-s4"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s01-hk01-green.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s01-hk01-red.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s01-targeted-tests-rerun.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s01-targeted-tests.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s02-hk01-green.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s02-hk01-red-legacy-analyze.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s02-hk01-red.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s03-ratchet-convergence.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s04-expand-probes.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s04-hk01-green.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s04-hk01-red.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s05-hk01-green.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s05-hk01-red.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s05-install-core-deps-e2e.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s05b-root-react-evaluation.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s06-gates.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s06-hk01-green.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s06-hk01-red.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s06-ledger-reconcile.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s06-targeted-tests.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s07-gates.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s07-hk01-green.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s07-hk01-red-ratchet.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s07-hk01-red.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s07-targeted-tests.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s08-ear-green.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s08-ear-red.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s08-gates.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s08-hk01-green.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s08-hk01-red.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
+      ]
+    },
+    {
+      "file": "acceptance/format-rhythm-remediation-2026-12-19/s08-targeted-tests.txt",
+      "assertedBy": [
+        "test/repo-format-rhythm.test.mjs"
+      ],
+      "impactRule": [
+        "format-rhythm-remediation-2026-12-19"
       ]
     },
     {

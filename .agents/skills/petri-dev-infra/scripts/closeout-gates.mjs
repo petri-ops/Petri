@@ -7,8 +7,10 @@
  * 目标仓库缺失时如实标 SKIP-with-reason（不算 PASS），见 PORTING.md。
  *
  * 把治理纪律要求收口必跑的门禁按序执行、fail-fast、最后输出证据清单摘要：
- *   0. audit-compact  AUDIT-LOG 自稳（BLOCK-170；修剪自动化=搬移不改写，属自稳步非门禁语义，
- *      目标仓库无该脚本时自动 SKIP-with-reason）
+ *   0. audit-compact  AUDIT-LOG 自稳校验（BLOCK-170）——`--dry-run` 只读预演：有待淘汰行即红并提示
+ *      先跑 `npm run audit:compact`；目标仓库无该脚本时自动 SKIP-with-reason。
+ *      FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-08：修剪（写盘）是显式步骤，已前移到
+ *      `npm run closeout` 脚本首步；门禁链本身零写盘（验证命令不得弄脏工作树 / 不得夹带改台账）。
  *   1. hygiene   工作区卫生（未知 WIP / 死链 / 临时残留 fail-closed）
  *   2. docs      docs:check（文档注册 / canonical 唯一 / 入口 / AUDIT-LOG 台账健康）
  *   3. ui-audit  ui:audit:check（UI 台账契约）
@@ -110,8 +112,8 @@ const GATE_DOMAINS = {
 
 function plan(skips, noTests, extraGates) {
   const fixed = [
-    // BLOCK-170 自稳先行：AUDIT-LOG 修剪自动化（搬移不改写），脚本缺失时 repoGate 自动 SKIP-with-reason。
-    repoGate('audit-compact', 'AUDIT-LOG 自稳（audit:compact）', path.join('scripts', 'audit-log-compact.mjs'), []),
+    // BLOCK-170 自稳：只读预演（--dry-run）——有待淘汰行即红；修剪本身是 `npm run closeout` 首步的显式写步。
+    repoGate('audit-compact', 'AUDIT-LOG 自稳校验（audit:compact --dry-run 零淘汰行）', path.join('scripts', 'audit-log-compact.mjs'), ['--dry-run']),
     { id: 'hygiene', title: '工作区卫生（hygiene:check）', cmd: process.execPath, args: [path.join(SELF_DIR, 'hygiene-check.mjs')] },
     repoGate('docs', '文档治理（docs:check）', path.join('scripts', 'docs-governance.mjs'), ['--check']),
     repoGate('ui-audit', 'UI 台账（ui:audit:check）', path.join('scripts', 'check-ui-productization-audit.mjs'), []),

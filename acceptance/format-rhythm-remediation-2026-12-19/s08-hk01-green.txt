@@ -1,0 +1,36 @@
+✔ 默认语义：pendingKeepDays 缺省=7 天——旧 ✅ 行剪切，新鲜 ✅ 行与未决行保留 (1.616708ms)
+✔ 分诊：过期 ✅ 行整行剪切进归档，🔴/🟡/🟢 未决行与新鲜 ✅ 行保留 (0.171667ms)
+✔ 分诊：无日期的 ✅ 行保守保留（fail-closed，不猜日期不误剪） (0.094625ms)
+✔ 分诊：🔴 阻塞行再旧也永不剪切（活跃广播语义优先） (0.062542ms)
+✔ S-01 源码树零已跟踪运行产物（*.db / -wal / -shm / *.log / *.bak） (14.900667ms)
+✔ S-01 后端默认库及其旁文件被仓内 .gitignore 覆盖（server/petri.db*） (31.77075ms)
+✔ S-01 AGENTS.md 目录图与独立仓协作条目同现读一致 (1.577083ms)
+✔ S-01 过期配置注释归位（eslint / electron-builder / ci） (0.754083ms)
+✔ S-02 tracked-consistency：源码树内已跟踪运行产物即违规（analyze 夹具） (0.343792ms)
+✔ S-02 tracked-consistency：AGENTS.md 路径锚与挂载计数（analyze 夹具） (4.636416ms)
+✔ S-02 真实树：gate:tracked-consistency 绿（运行产物 0 · AGENTS.md 锚全部可解析 · 挂载计数一致） (82.210125ms)
+✔ S-02 closeout 门与 CI 差集：缺席 CI 的门必须在白名单内并写明理由（白名单项不得同时已在 CI） (1.304083ms)
+✔ S-04 checkJs 棘轮：计数只含本仓文件（collectErrors） (0.250542ms)
+✔ S-04 checkJs 棘轮：上调须「新增模块 + 留因 + 既有模块闭包未涨」（decideWrite） (0.502875ms)
+✔ S-04 checkJs 扩面：高变更率模块入册，基线按文件留痕且合计一致 (3469.235333ms)
+✔ S-05 依赖对账门：同名 dependencies 与 devDependencies 逐值对账，单树声明不比（夹具） (0.721667ms)
+✔ S-05 gate:dep-parity 真实树绿且三树 typescript 范围一致 (60.868417ms)
+✔ S-05 knip.json schema 指向已安装的 knip 主版本 (0.574709ms)
+✔ S-05 install-core-deps：lock 指纹戳决定是否重装（纯函数） (0.410167ms)
+✔ S-06 audit:compact：非 ✅ 终态行分诊（自述完成 / 引用 plan 在注册表已终态），未决行与在办行保留，未登记引用只提示 (0.557292ms)
+✔ S-06 workspace-state：未解决项只看状态格，正文里的「无 🔴」不算阻塞 (0.143542ms)
+✔ S-06 backlog「推进队列」只留未决行：终态行（completed / verified / superseded）整行搬入已完成区 (1.685416ms)
+✔ S-06 真实台账自稳：audit:compact 预演零淘汰行，state 无未解决项，已消费的交接提示词不再是 active (231.761041ms)
+✔ S-07 COLLABORATION.md 与现读一致：过期条款清零，现行做法与命令在册，文内相对链接可解析 (0.391708ms)
+✔ S-07 文件命名棘轮：scripts/ 与 test/ 中带工作包代号的文件数只降不升 (22.003708ms)
+✔ S-08 验证链零写盘：audit:compact 预演与 closeout 的 audit-compact 门都不写盘，显式写步在 closeout 脚本首步 (255.544791ms)
+✔ S-08 读数生成器 hermetic：读数不变则不改写已落盘文件（generatedAt / sourceCommit 不漂） (161.347208ms)
+✔ S-08 证据资产化：本包证据目录完整（每切片红绿成对 · 红有失败 · 绿零失败 · 无空文件） (6.766334ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4433.248959

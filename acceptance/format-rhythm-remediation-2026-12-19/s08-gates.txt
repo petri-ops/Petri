@@ -1,0 +1,85 @@
+### node --test HK + compact triage（取绿输出先落 /tmp 再移入，避免自引用空文件）
+ℹ tests 28 ℹ pass 28 ℹ fail 0 
+### npm run test:changed
+[test:changed] changed=11 nodeTests=26 frontendTests=0 syntax=2
+ℹ tests 168 ℹ pass 167 ℹ fail 0 ℹ skipped 1 
+### quality:lint:ledger
+[lint:ledger] 实际违规 170 处 / 台账 99 文件 114 条（逐条相等 114）；warnings 1861（P1299/T235/S327）
+[lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+### quality:ear（S-08 前：本包证据只进分母 → 跌破棘轮）
+[block351] EAR = 909/2038 = 44.6%（阈值 40%）
+[quality:ear] EAR 现在=44.6%（分子 909 / 分母 2038）/ manifest 记录=43.9% → PASS
+### quality:ear（证据目录由测试校验 → 进分子；manifest 重锚）
+[block351] EAR = 909/2038 = 44.6%（阈值 40%）
+[quality:ear] EAR 现在=44.6%（分子 909 / 分母 2038）/ manifest 记录=43.9% → PASS
+[block351] manifest：913/2042 = 44.7% → acceptance/block-351/assetized-manifest.json
+[quality:ear] EAR 现在=44.7%（分子 913 / 分母 2042）/ manifest 记录=44.7% → PASS
+### 读数生成器 hermetic（真实文件连跑两次）
+[post-k7-readings] 读数未变，不改写 docs/post-k7-readings-single-source.json（generatedAt 2026-12-20T01:05:53.913Z）
+[post-k7-readings] 读数未变，不改写 docs/post-k7-readings-single-source.json（generatedAt 2026-12-20T01:05:53.913Z）
+### npm run closeout（closeout 首步显式 audit:compact + 门禁链 audit-compact 改 --dry-run）
+[audit-compact] already compact——无淘汰行，文件未改动。
+== 收口门禁聚合（37 项，fail-fast）==
+[audit-compact] dry-run：链淘汰 0 行 + 记录表淘汰 0 行 + 待处理项分诊 0 行（台账 47447 字节）；登记滞后提示 5 条
+== 工作区卫生检查 ==
+== 卫生检查结果: PASS ==
+== 收口门禁摘要 ==
+  ✅ AUDIT-LOG 自稳校验（audit:compact --dry-run 零淘汰行）（0.1s）
+  ✅ 工作区卫生（hygiene:check）（1.3s）
+  ✅ 文档治理（docs:check）（0.1s）
+  ✅ UI 台账（ui:audit:check）（2.1s）
+  ✅ 影响范围测试（test:changed）（8.5s）
+  ✅ 专项门禁 npm run gate:lock-integrity（0.2s）
+  ✅ 专项门禁 npm run gate:user-assets（0.2s）
+  ✅ 专项门禁 npm run gate:version-parity（0.2s）
+  ✅ 专项门禁 npm run gate:kernel-boundaries（0.4s）
+  ✅ 专项门禁 npm run gate:kernel-repo（0.3s）
+  ✅ 专项门禁 npm run gate:runtime-kit（0.2s）
+  ✅ 专项门禁 npm run gate:pack-kit（0.2s）
+  ✅ 专项门禁 npm run gate:shell-kit（0.2s）
+  ✅ 专项门禁 npm run gate:skill-kit（0.2s）
+  ✅ 专项门禁 npm run gate:copilot-ui（0.2s）
+  ✅ 专项门禁 npm run gate:repo-isolation（1.6s）
+  ✅ 专项门禁 npm run gate:dep-parity（0.2s）
+  ✅ 专项门禁 npm run gate:silent-catch（0.2s）
+  ✅ 专项门禁 npm run gate:desktop-bridge（0.2s）
+  ✅ 专项门禁 npm run gate:checkjs（3.5s）
+  ✅ 专项门禁 npm run gate:console（0.2s）
+  ✅ 专项门禁 npm run gate:arch-bridge（0.2s）
+  ✅ 专项门禁 npm run gate:helpers-placement（0.2s）
+  ✅ 专项门禁 npm run gate:code-size（0.2s）
+  ⏭️  专项门禁 npm run gate:arch-cycles（0.0s）
+  ✅ 专项门禁 npm run gate:css-modules（0.2s）
+  ✅ 专项门禁 npm run gate:tracked-consistency（0.2s）
+  ✅ 专项门禁 npm run quality:secret（1.4s）
+  ⏭️  专项门禁 npm run quality:arch（0.0s）
+  ✅ 专项门禁 npm run quality:frontend-deps（0.2s）
+  ✅ 专项门禁 npm run quality:ts-syntax（0.9s）
+  ✅ 专项门禁 npm run quality:lint（1.1s）
+  ✅ 专项门禁 npm run quality:lint:ledger（1.1s）
+  ✅ 专项门禁 npm run quality:types（1.6s）
+  ✅ 专项门禁 npm run quality:knip:check（2.9s）
+  ✅ 专项门禁 npm run gate:post-h9-contracts（1.1s）
+  ✅ 专项门禁 npm run gate:asset-weight（0.5s）
+== 报告级门禁（非阻塞，不改变退出码）==
+  ✅ npm run skills:check — OK
+  ✅ npm run next:prompt:report — OK
+  ✅ npm run quality:perf — OK
+  ✅ npm run quality:ear — OK
+  ✅ npm run quality:surface — OK
+  ✅ npm run deps:outdated — OK
+  ✅ npm run assets:report — OK
+CLOSEOUT: PASS — 门禁全绿。
+### closeout 跑完工作树（只含本切片意图内改动，零副产物）
+ M .agents/skills/petri-dev-infra/scripts/closeout-gates.mjs
+ M acceptance/block-351/assetized-manifest.json
+A  acceptance/format-rhythm-remediation-2026-12-19/s08-ear-green.txt
+A  acceptance/format-rhythm-remediation-2026-12-19/s08-ear-red.txt
+A  acceptance/format-rhythm-remediation-2026-12-19/s08-hk01-green.txt
+A  acceptance/format-rhythm-remediation-2026-12-19/s08-hk01-red.txt
+ M docs/post-k7-readings-single-source.json
+ M package.json
+ M scripts/post-k7-readings-generate.mjs
+ M test/repo-format-rhythm.test.mjs
+?? acceptance/format-rhythm-remediation-2026-12-19/s08-gates.txt
+?? acceptance/format-rhythm-remediation-2026-12-19/s08-targeted-tests.txt

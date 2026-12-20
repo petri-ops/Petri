@@ -7,7 +7,11 @@
  * 生成，并登记「已作废的历史读数」（第四轮蓝图原件为未跟踪用户资产零触碰，旧读数在此
  * 作废而非回写）。文档引用一律指向本 JSON，不再手抄数字。
  *
- * 用法：node scripts/post-k7-readings-generate.mjs   # 生成 + 打印摘要（幂等，仅写 JSON）
+ * 用法：node scripts/post-k7-readings-generate.mjs [--out <file>]   # 生成 + 打印摘要
+ *
+ * FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-08（hermetic 写入）：读数（剔除 generatedAt / sourceCommit
+ * 两个易漂字段）与已落盘文件逐值相等时不改写——此前每跑一次都刷新时间戳与 HEAD，门禁跑完工作树就脏。
+ * `--out` 供契约测试落盘到临时文件（不碰受跟踪的正式读数）。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'docs', 'post-k7-readings-single-source.json');
+const VOLATILE_FIELDS = ['generatedAt', 'sourceCommit'];
 
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const countFiles = (dir, re) => {
@@ -30,7 +35,17 @@ const countFiles = (dir, re) => {
   return n;
 };
 
-function main() {
+/**
+ * 纯函数：读数未变则不写（沿用已落盘文件的 generatedAt / sourceCommit）。
+ * 无已落盘文件或不可解析 → 写；剔除易漂字段后逐值相等 → 不写。
+ */
+export function decideReadingsWrite({ existing, next }) {
+  if (!existing || typeof existing !== 'object' || Array.isArray(existing)) return { write: true, readings: next };
+  const stable = (r) => JSON.stringify(Object.fromEntries(Object.entries(r).filter(([k]) => !VOLATILE_FIELDS.includes(k))));
+  return stable(existing) === stable(next) ? { write: false, readings: existing } : { write: true, readings: next };
+}
+
+function collectReadings() {
   const impactMap = readJson('test/impact-map.json');
   const coverage = readJson('test/impact-map-coverage-baseline.json');
   const registry = readJson('docs/DOC-REGISTRY.json');
@@ -42,8 +57,8 @@ function main() {
   let head = '';
   try { head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim(); } catch { /* 非 git */ }
 
-  const readings = {
-    _about: '第五轮 L0-8 数字口径单源（蓝图 L-45/L-76/L-81/L-84）：文档引用读数一律以本 JSON 为准；由 scripts/post-k7-readings-generate.mjs 当场实测生成，禁止手抄/手改。',
+  return {
+    _about: '第五轮 L0-8 数字口径单源（蓝图 L-45/L-76/L-81/L-84）：文档引用读数一律以本 JSON 为准；由 scripts/post-k7-readings-generate.mjs 当场实测生成，禁止手抄/手改。generatedAt / sourceCommit 记读数最后一次变化的时间与提交（读数未变不重写）。',
     schemaVersion: 1,
     generatedAt: new Date().toISOString(),
     sourceCommit: head,
@@ -101,10 +116,25 @@ function main() {
       { claim: 'K-07「audit:compact 压回 50KB」', source: 'docs/post-h9-2026-11-10-final-report.md', status: 'recorded-as-partial', note: 'L-77：如未压回阈内，K-07 终态如实标注未完成（不抬阈值不改历史）' },
     ],
   };
+}
 
-  fs.writeFileSync(OUT, JSON.stringify(readings, null, 2) + '\n');
-  console.log(`[post-k7-readings] 单源 JSON 已生成 ${path.relative(ROOT, OUT)}`);
+function main(argv) {
+  const outIdx = argv.indexOf('--out');
+  const out = outIdx >= 0 && argv[outIdx + 1] ? path.resolve(argv[outIdx + 1]) : OUT;
+  const next = collectReadings();
+  let existing = null;
+  try { existing = JSON.parse(fs.readFileSync(out, 'utf8')); } catch { /* 首次生成或不可解析 → 重写 */ }
+  const { write, readings } = decideReadingsWrite({ existing, next });
+  const label = out === OUT ? path.relative(ROOT, out) : out;
+  if (write) {
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, JSON.stringify(readings, null, 2) + '\n');
+    console.log(`[post-k7-readings] 单源 JSON 已生成 ${label}`);
+  } else {
+    console.log(`[post-k7-readings] 读数未变，不改写 ${label}（generatedAt ${existing.generatedAt}）`);
+  }
   console.log(`  impact-map ${readings.impactMap.rules} 规则 / ${readings.impactMap.unmappedTests} 未映射；registry ${readings.docRegistry.documentCount}/${readings.docRegistry.managedMarkdown}；tests node=${readings.tests.nodePhysicalTestFiles} fe=${readings.tests.frontendTestFiles}；evidence ${readings.evidenceMetadataGate.fileCount} 份/${readings.evidenceMetadataGate.negativeTests} 负测；用户资产 ${readings.userAssets.protectedPaths} 项`);
 }
 
-main();
+// 副作用守卫：仅直接执行时跑主流程；被测试 import 时只暴露纯函数。
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
