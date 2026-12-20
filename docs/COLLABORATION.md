@@ -1,6 +1,6 @@
 # 协作约定（Collaboration Convention）
 
-> 本仓库为**私有库、GitHub Free 计划**，无法用分支保护（branch protection）做技术强制。
+> 本仓库为**私有库、GitHub Free 计划**；`main` 上虽有必需状态检查规则「stability」，但直推账号有绕过权限——2026-12-20 推送时远端提示「Bypassed rule violations: Required status check "stability" is expected」，等于没有技术强制。
 > 因此以下约定靠**团队自觉 + 工具门禁**兜底，所有参与者（含 AI 辅助生成）必须遵守。
 > 本文件只写**现行做法**：与仓库现读不一致时以 Git 历史 + `AGENTS.md` + 门禁为准，并回改本文件（守护=`test/repo-format-rhythm.test.mjs`）。
 
@@ -8,7 +8,7 @@
 - 默认：**单工作包串行，直接在 `main` 上提交**——owner 发令 → 同一时间只有一个 active 包 → 每切片一个原子提交 → 收口后才开下一个。旧条款「所有工作开短命分支、禁止直提 main」与长期实际做法不符（近 500 次提交约 400 次为 `main` 直提），自 2026-12-20 起撤销；如需恢复分支强制，由 owner 裁决后回退本条。
 - 并行条件成立时才开短命分支 / Worktree：稳定包 ID + 明确范围与验收 + 文件所有权不重叠 + 运行环境可物理隔离。适用标准与一一对应契约见 [`worktree-governance.md`](./worktree-governance.md)，并行规划见 [`parallel-development-guide.md`](./parallel-development-guide.md)。
 - 分支命名：`feat/<主题>` 新功能 / `fix/<主题>` 缺陷修复 / `chore/<主题>` 构建依赖杂务；AI（Codex 等）生成的分支用 `codex/<工作包>-<范围>`，合入前必须人工复核；完成后合回 `main` 即删。
-- 无论直提还是合并，推送前必过第 2 条门禁。
+- 无论直提还是合并，推送前必过第 2 条门禁：直推会绕过 `main` 的必需状态检查「stability」，远端不会替你拦。
 
 ## 2. 推送前必须过门禁（本地先跑）
 ```bash

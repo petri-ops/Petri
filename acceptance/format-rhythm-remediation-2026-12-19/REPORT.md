@@ -58,6 +58,7 @@
 4. K-26 的 EAR 45% 上限与「分子只增」语义冲突。
 5. root `react` 依赖的归属在 `petri-copilot-ui` 仓，须在独立仓改。
 6. 台账 5 条历史行引用未登记文档（BLOCK-505 / 503 / 500 / 496 / 492），只提示不动。
+7. `main` 存在必需状态检查规则「stability」，而直推账号有绕过权限（2026-12-20 推送实测「Bypassed rule violations」）：规则保留还是收紧须 owner 裁决（本机 `gh` 未登录，无法查 ruleset）。
 
 未验证：CI 结论（本机 `gh` 未登录）；`verify:clean` 未跑（留 CI）；packaged / dev 实机未验证（无改动面）；Windows 路径未验证。
 
