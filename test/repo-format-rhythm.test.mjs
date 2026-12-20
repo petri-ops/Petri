@@ -313,3 +313,51 @@ test('S-06 真实台账自稳：audit:compact 预演零淘汰行，state 无未�
   const prompt = JSON.parse(read('docs/DOC-REGISTRY.json')).documents.find((d) => d.id === 'NEXT-PHASE-PROMPT-2026-12-18');
   assert.notEqual(prompt.status, 'active', '两候选均已收口的交接提示词不应仍为 active');
 });
+
+// ---------------------------------------------------------------------------
+// S-07 协作规范回写：COLLABORATION.md 与现读一致 · 文件命名按能力不按工作包代号（棘轮）
+// ---------------------------------------------------------------------------
+test('S-07 COLLABORATION.md 与现读一致：过期条款清零，现行做法与命令在册，文内相对链接可解析', () => {
+  const doc = read('docs/COLLABORATION.md');
+  const stale = [
+    '禁止在 `main` 上直接提交', // 近 500 次提交约 400 次为 main 直提；现行=单工作包串行直提
+    '当前 43 篇', '当前 102 个编号', // 规模数字必腐，改指向命令现读
+    'Electron 仍是 30', 'Node 24 已声明未落地', // 已随 Electron 44 落地
+    'core/r-server', 'core/py-server', // 目录早已不存在
+    '`parallel-dev-coordination` 技能', // 该 skill 不存在
+  ];
+  for (const s of stale) assert.equal(doc.includes(s), false, `COLLABORATION.md 仍含过期表述：${s}`);
+  for (const s of ['单工作包串行', 'TYPE: 工作包代号 — 摘要', '按能力，不按工作包代号', 'in_progress', 'verified']) {
+    assert.ok(doc.includes(s), `COLLABORATION.md 缺现行约定：${s}`);
+  }
+  for (const cmd of ['test:changed:list', 'test:changed', 'docs:check', 'ui:audit:check', 'hygiene:check', 'skills:check', 'closeout']) {
+    assert.ok(doc.includes(`npm run ${cmd}`), `COLLABORATION.md 门禁清单缺 npm run ${cmd}`);
+  }
+  for (const m of doc.matchAll(/\]\(\.\/([^)#\s]+)\)/g)) {
+    assert.ok(fs.existsSync(path.join(ROOT, 'docs', m[1])), `COLLABORATION.md 相对链接失效：${m[1]}`);
+  }
+});
+
+// 工作包代号：文件名按 - _ . 分段后命中「block123 / item88 / evo0 / pkg1 / ui452 / upg」或
+// 「单字母 + ≤2 位数字」（s7 / h9 / k4 / w9 / g0 …），以及文件名带完整日期的批次名。
+// 技术缩写（e2e / i18n / a11y / p2p / b2b）不算。只升不降：存量不改名，新增不得再带代号。
+const CODE_SEGMENT = /^(?:block|item|evo|pkg)\d+[a-z]?$|^ui\d{3,}$|^upg$|^[a-z]\d{1,2}[a-z]?$/;
+const TECH_TOKEN = new Set(['e2e', 'i18n', 'a11y', 'p2p', 'b2b']);
+const isCodeNamed = (file) => {
+  const base = path.basename(file).replace(/\.[^.]+$/, '');
+  if (/20\d\d-\d\d-\d\d/.test(base)) return true;
+  return base.toLowerCase().split(/[-_.]/).some((s) => CODE_SEGMENT.test(s) && !TECH_TOKEN.has(s));
+};
+const codeNamedFiles = (dir) =>
+  (git(['ls-files', dir]).stdout || '').split('\n').filter(Boolean).filter((f) => !/\/fixtures\/|__fixtures__/.test(f)).filter(isCodeNamed);
+
+test('S-07 文件命名棘轮：scripts/ 与 test/ 中带工作包代号的文件数只降不升', () => {
+  assert.deepEqual(isCodeNamed('scripts/post-s7-dependency-parity-gate.mjs'), true);
+  assert.deepEqual(isCodeNamed('test/repo-format-rhythm.test.mjs'), false);
+  assert.deepEqual(isCodeNamed('test/e2e-smoke.mjs'), false);
+  const CODE_NAMED_BASELINE = { scripts: 127, test: 332 };
+  for (const [dir, max] of Object.entries(CODE_NAMED_BASELINE)) {
+    const hit = codeNamedFiles(dir);
+    assert.ok(hit.length <= max, `${dir}/ 带工作包代号的文件 ${hit.length} 个 > 基线 ${max}（新增文件按能力命名，见 docs/COLLABORATION.md §8）`);
+  }
+});

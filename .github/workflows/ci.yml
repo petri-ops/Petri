@@ -39,7 +39,7 @@ jobs:
       # 去向以 docs/repair-roadmap-2026-12-07.md §W1-03 为准。
       # FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-02：其余 10 项静态/契约门与 skills:check 接入，
       # 缺席项收敛为 6 项 pin 门（需兄弟仓 git 元数据，CI 仅镜像供给 packages）；
-      # 差集由 test/format-rhythm-remediation-2026-12-19.test.mjs 守护（缺席须白名单 + 理由）。
+      # 差集由 test/repo-format-rhythm.test.mjs 守护（缺席须白名单 + 理由）。
       # CI-KERNEL-PROVISION（2026-12-16）：远端 CI 没有本地同级 sibling 仓（MAIN-REPO-EXTRACT 后 7 仓），
       # 由复合 action 从阿里云受保护 release 镜像按 7 个 pin 拉取 packages 并解压到 ../petri-kernel、../petri-host-sdk、
       # ../petri-runtime-kit、../petri-copilot-ui、../petri-shell-kit、../petri-pack-kit、../petri-skill-kit，

@@ -1,0 +1,46 @@
+✖ S-07 COLLABORATION.md 与现读一致：过期条款清零，现行做法与命令在册，文内相对链接可解析 (0.886125ms)
+✖ S-07 文件命名棘轮：scripts/ 与 test/ 中带工作包代号的文件数只降不升 (12.553542ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.256333
+
+✖ failing tests:
+
+test at test/repo-format-rhythm.test.mjs:320:1
+✖ S-07 COLLABORATION.md 与现读一致：过期条款清零，现行做法与命令在册，文内相对链接可解析 (0.886125ms)
+  AssertionError [ERR_ASSERTION]: COLLABORATION.md 仍含过期表述：禁止在 `main` 上直接提交
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/repo-format-rhythm.test.mjs:329:33)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+      at run (node:internal/test_runner/harness:396:12)
+      at test (node:internal/test_runner/harness:405:12)
+      at file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/repo-format-rhythm.test.mjs:320:1 {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/repo-format-rhythm.test.mjs:354:1
+✖ S-07 文件命名棘轮：scripts/ 与 test/ 中带工作包代号的文件数只降不升 (12.553542ms)
+  TypeError: git(...).split is not a function
+      at codeNamedFiles (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/repo-format-rhythm.test.mjs:352:26)
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/repo-format-rhythm.test.mjs:360:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

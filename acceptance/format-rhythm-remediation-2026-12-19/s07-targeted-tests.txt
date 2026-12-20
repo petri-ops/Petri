@@ -1,0 +1,104 @@
+[test:changed] changed=9 nodeTests=7 frontendTests=0 syntax=0
+  test test/audit-log-compact-triage.test.mjs
+  test test/block404-l0-criteria-gates.test.mjs
+  test test/nso-w5-impact-coverage.test.mjs
+  test test/platform-branch-freeze.test.mjs
+  test test/repo-format-rhythm.test.mjs
+  test test/test-affected.test.mjs
+  test test/w5-05-migration-runner-hardening.test.mjs
+  gates docs-check
+✔ 默认语义：pendingKeepDays 缺省=7 天——旧 ✅ 行剪切，新鲜 ✅ 行与未决行保留 (1.812042ms)
+✔ 分诊：过期 ✅ 行整行剪切进归档，🔴/🟡/🟢 未决行与新鲜 ✅ 行保留 (0.181583ms)
+✔ 分诊：无日期的 ✅ 行保守保留（fail-closed，不猜日期不误剪） (0.338959ms)
+✔ 分诊：🔴 阻塞行再旧也永不剪切（活跃广播语义优先） (0.156166ms)
+[lint:ledger] 实际违规 170 处 / 台账 99 文件 114 条（逐条相等 114）；warnings 1861（P1299/T235/S327）
+[lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+✔ L0 hot-paths：组合 sha 确定性 + host 描述稳定（两次调用同值） (2.722291ms)
+✔ L0 hot-paths 负测：基线缺绑定字段 / sha 失配 / host 漂移逐项报因（fail-closed 要求重采） (0.373ms)
+✔ L0 🔵对账：真实树合规（BLOCK-404 行=registry active；BLOCK-385 行带历史广播标注） (3.939125ms)
+✔ L0 🔵对账负测：🔵 行声称未注册 BLOCK active 且无历史标注 → 报警；带「不占串行槽位」标注 → 放行 (0.947583ms)
+✔ L0-7 负测：未登记 >700 行文件（发现器）→ 必红并指向 --write 入册 (0.2555ms)
+✔ L0-7 负测：L0 入册文件行数上涨 → 棘轮红；CSS 字节上涨 → 字节棘轮红；L0 文件不再要求预算例外 (0.131833ms)
+✔ L0-7 实测：发现器当次读数 ≥30 且全部已入基线（真实树一致） (89.728625ms)
+✔ L0-43 计数器：注释里的 includes 不计；src/source 变量断言可复算；普通数组 includes 不计 (0.175125ms)
+✔ L0-43 负测：新增带断言测试文件 / 已冻结文件加断言 → 红；清零/0 命中新文件 → 放行（改进） (0.165375ms)
+✔ L0-43 实测：基线读数只减不增（2026-12-16 重冻口径 39 文件 / 133 处） (0.557916ms)
+✔ L0-6 负测：手改 count（实际>账本）→ 红；代码修复后账本滞后（实际<账本）→ 红指向 prune (0.144208ms)
+✔ L0-6 负测：warnings 任一域上涨 → 红；下降只提示；基线缺席 fail-closed (0.089125ms)
+✔ L0-6 实测：warnings 分域基线在场且三域数字 = 当次 eslint 读数 (0.104792ms)
+✔ L0-8 单源 JSON：字段齐备且与活源一致（文档引用一律以此为准） (3.393333ms)
+✔ L0-8 用户资产守卫：真实树 exit 0（保护路径零 tracked/staged 命中，台账只增） (106.185833ms)
+✔ W5a 每个测试文件都被 impact-map 引用或在存量基线（新增测试必须挂规则） (1.469292ms)
+✔ W5a 棘轮只减：基线里已被规则覆盖的条目必须移出 (0.080542ms)
+✔ W5a 基线不含已删除文件 (0.067208ms)
+[platform-freeze] 基线中 {missing.length} 个文件已无 process.platform（建议收缩基线）: host/packages/host-sdk/examples/web-host/server.js, host/packages/host-tools/lib/node-adapters.js, host/packages/std/atomic-file.js, server/agent-tools/skill-tools.js, server/agent-tools/system-info-tools.js, server/agent-tools/workspace-tools.js, server/domain/capability-bundles.js, server/domain/result-lifecycle.js, server/federation-terminal.js, server/helpers/agent/workspace-tools-internals.js, server/helpers/blender-provider.js, server/helpers/chat-file-references.js, server/helpers/credential-store.js, server/helpers/desktop-agent-prompt.js, server/helpers/godot/godot-provider.js, server/helpers/godot/godot-tools.js, server/helpers/media/ffmpeg-turntable.js, server/helpers/model3d/model3d-blend-ops.js, server/helpers/remote-execution/ssh-multiplexer.js, server/mcp/ide-tools/diff.js, server/mobile-gateway/index.js, server/mobile-gateway/tunnel.js, server/packs/computer/computer-use-host.js, server/routes/projection-data.js, src/main/backend-proc-manager.js, test/agent-files-changed.test.mjs, test/agent-system-info.test.mjs, test/agent-task-cancellation.test.mjs, test/agent-task-subagent-recent.test.mjs, test/agent-workspace-exec-background.test.mjs, test/agent-workspace-exec-cwd-shell.test.mjs, test/agent-workspace-exec-streaming.test.mjs, test/agent-workspace-exec-yield.test.mjs, test/block330-db-require-order.test.mjs, test/block34-background-processes-route.test.mjs, test/block414-backend-port-reuse.test.mjs, test/block67-node-agent-fs.test.js, test/block67-ssh-mux.test.mjs, test/block88-project-grants.test.mjs, test/block88-task-attribution.test.mjs, test/chat-file-references.test.mjs, test/credential-store.test.mjs, test/federation.test.mjs, test/nso-w2-exec-token.test.mjs, test/nso-w6-task-runner-teardown.test.mjs, test/result-lifecycle.test.mjs, test/scripts-platform-contract.test.mjs
+▶ process.platform 分支冻结门（BLOCK-104 P4）
+  ✔ 基线之外不得新增 process.platform 散落分支 (46.662958ms)
+✔ process.platform 分支冻结门（BLOCK-104 P4） (47.495042ms)
+✔ S-01 源码树零已跟踪运行产物（*.db / -wal / -shm / *.log / *.bak） (24.851542ms)
+✔ S-01 后端默认库及其旁文件被仓内 .gitignore 覆盖（server/petri.db*） (45.21325ms)
+✔ S-01 AGENTS.md 目录图与独立仓协作条目同现读一致 (0.932291ms)
+✔ S-01 过期配置注释归位（eslint / electron-builder / ci） (0.623542ms)
+✔ S-02 tracked-consistency：源码树内已跟踪运行产物即违规（analyze 夹具） (0.3785ms)
+✔ S-02 tracked-consistency：AGENTS.md 路径锚与挂载计数（analyze 夹具） (4.364833ms)
+✔ S-02 真实树：gate:tracked-consistency 绿（运行产物 0 · AGENTS.md 锚全部可解析 · 挂载计数一致） (88.108333ms)
+✔ S-02 closeout 门与 CI 差集：缺席 CI 的门必须在白名单内并写明理由（白名单项不得同时已在 CI） (1.604083ms)
+✔ S-04 checkJs 棘轮：计数只含本仓文件（collectErrors） (0.290375ms)
+✔ S-04 checkJs 棘轮：上调须「新增模块 + 留因 + 既有模块闭包未涨」（decideWrite） (0.529209ms)
+✔ S-04 checkJs 扩面：高变更率模块入册，基线按文件留痕且合计一致 (3482.4915ms)
+✔ S-05 依赖对账门：同名 dependencies 与 devDependencies 逐值对账，单树声明不比（夹具） (0.373625ms)
+✔ S-05 gate:dep-parity 真实树绿且三树 typescript 范围一致 (61.228875ms)
+✔ S-05 knip.json schema 指向已安装的 knip 主版本 (0.206959ms)
+✔ S-05 install-core-deps：lock 指纹戳决定是否重装（纯函数） (0.345083ms)
+✔ S-06 audit:compact：非 ✅ 终态行分诊（自述完成 / 引用 plan 在注册表已终态），未决行与在办行保留，未登记引用只提示 (0.556542ms)
+✔ S-06 workspace-state：未解决项只看状态格，正文里的「无 🔴」不算阻塞 (0.15075ms)
+✔ S-06 backlog「推进队列」只留未决行：终态行（completed / verified / superseded）整行搬入已完成区 (1.056333ms)
+✔ S-06 真实台账自稳：audit:compact 预演零淘汰行，state 无未解决项，已消费的交接提示词不再是 active (239.1125ms)
+✔ S-07 COLLABORATION.md 与现读一致：过期条款清零，现行做法与命令在册，文内相对链接可解析 (0.21675ms)
+✔ S-07 文件命名棘轮：scripts/ 与 test/ 中带工作包代号的文件数只降不升 (25.176334ms)
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+✔ impact map validates and classifies the current script inventory (116.922292ms)
+✔ result studio backend changes select one deduplicated domain bundle (9.393667ms)
+✔ frontend source changes produce related frontend inputs and required gates (0.579292ms)
+✔ frontend Vitest inputs stay out of the Node impact bundle (0.921625ms)
+✔ SDC1 scripts have one maintained classification and select the focused gateway test (0.915333ms)
+✔ Result Studio Agent production wiring selects binding and prompt regressions (3.646458ms)
+✔ low-level Git and interceptor changes keep their domain-specific test scopes (1.357875ms)
+✔ documentation changes select docs governance without scientific tests (0.407708ms)
+✔ stored acceptance evidence selects its reader and never blocks on unmapped paths (9.882958ms)
+✔ every acceptance file on disk is classified — evidence dirs must be registered in the impact map (625.413625ms)
+✔ P5 producer and source-bound evidence select the complete scientific-editing contract bundle (1.360209ms)
+✔ P6 UI-110 producer and evidence select direct trace, transport, and redaction regressions (1.854083ms)
+✔ P6 runtime durability and resource paths select their direct regressions (1.060541ms)
+✔ P6 real restart and Electron prototypes select their own bounded regressions (0.382334ms)
+✔ future canonical P6 product producer and evidence fail closed into the complete component bundle (0.685584ms)
+✔ every representative P6 bound runtime ancestor selects the canonical source verifier (2.57275ms)
+✔ directly edited tests are included and unknown production paths fail closed (0.758834ms)
+✔ BLOCK-106 回归钉：启动性能规则声明的 vitest 文件不进 node --test 集合 (0.413666ms)
+✔ impact-map 声明的每一条 vitest 文件都只能走前端通道（防复发全量扫描） (159.863667ms)
+✔ duplicate impact rule ids fail closed instead of silently merging (0.312166ms)
+✔ the committed impact map has no duplicate rule ids (1.825875ms)
+✔ L0-4 fail-closed：未登记生产路径 → 升级全量 Node/前端检查（≥1 项测试执行）且 exit≠0（蓝图 L-75） (1.041292ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-20T00-57-15-590Z.bak
+[migration] applied 001_w5_a.sql → v1
+✔ W5-05 契约 1：缺中间行补跑（applied={2}、文件 1+2 在 → v1 被补跑） (15.399167ms)
+✔ W5-05 契约 2：已应用文件被改写 → fail（checksum 不符，不继续） (2.693375ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-20T00-57-15-600Z.bak
+[migration] applied 001_only.sql → v1
+✔ W5-05 契约 3：库版本高于随包文件（降级）→ fail (3.735875ms)
+[migration] pre-migration backup → petri.db.pre-migration-2026-12-20T00-57-15-603Z.bak
+[migration] applied 001_w5_a.sql → v1
+✔ W5-05 契约 4：有 pending 时先落迁移前备份 (3.431583ms)
+✔ W5-05 契约 4b：无 pending 时不产生新备份（幂等 boot 零垃圾） (2.127292ms)
+ℹ tests 71
+ℹ suites 1
+ℹ pass 71
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4079.523583
+[docs:check] PASS (289 registered documents)

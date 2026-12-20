@@ -1,0 +1,22 @@
+### node --test HK + compact triage
+ℹ tests 25 ℹ pass 25 ℹ fail 0 
+### npm run test:changed
+[test:changed] changed=9 nodeTests=7 frontendTests=0 syntax=0
+ℹ tests 71 ℹ pass 71 ℹ fail 0 ℹ skipped 0 
+### quality:lint:ledger
+[lint:ledger] 实际违规 170 处 / 台账 99 文件 114 条（逐条相等 114）；warnings 1861（P1299/T235/S327）
+[lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+### docs:coverage
+[docs:coverage] documentCount=289 managedMarkdown=261
+### post-k7-readings-generate
+  impact-map 501 规则 / 52 未映射；registry 289/261；tests node=509 fe=466；evidence 34 份/11 负测；用户资产 5 项
+### docs:check
+[docs:check] PASS (289 registered documents)
+### ui:audit:check
+[ui-audit] 同步检查通过；Git 历史已有 690 个带实现证据的 UI 问题编号
+### gate:tracked-consistency
+[tracked-consistency] PASS — 3899 处引用全部存在且已跟踪；运行产物 0；AGENTS.md 锚 33 个全部可解析；挂载计数一致
+### hygiene:check
+== 卫生检查结果: PASS ==
+### skills:check
+== 产品 Skill 校验: PASS（14 个内置 Skill：5 skill.json + 9 SKILL.md + 7 个领域包 Skill）==
