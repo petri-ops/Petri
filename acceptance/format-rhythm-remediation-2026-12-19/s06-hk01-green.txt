@@ -1,0 +1,31 @@
+✔ 默认语义：pendingKeepDays 缺省=7 天——旧 ✅ 行剪切，新鲜 ✅ 行与未决行保留 (1.632917ms)
+✔ 分诊：过期 ✅ 行整行剪切进归档，🔴/🟡/🟢 未决行与新鲜 ✅ 行保留 (0.167209ms)
+✔ 分诊：无日期的 ✅ 行保守保留（fail-closed，不猜日期不误剪） (0.090958ms)
+✔ 分诊：🔴 阻塞行再旧也永不剪切（活跃广播语义优先） (0.060875ms)
+✔ S-01 源码树零已跟踪运行产物（*.db / -wal / -shm / *.log / *.bak） (14.993125ms)
+✔ S-01 后端默认库及其旁文件被仓内 .gitignore 覆盖（server/petri.db*） (33.474292ms)
+✔ S-01 AGENTS.md 目录图与独立仓协作条目同现读一致 (0.858791ms)
+✔ S-01 过期配置注释归位（eslint / electron-builder / ci） (0.981792ms)
+✔ S-02 tracked-consistency：源码树内已跟踪运行产物即违规（analyze 夹具） (0.365ms)
+✔ S-02 tracked-consistency：AGENTS.md 路径锚与挂载计数（analyze 夹具） (4.565458ms)
+✔ S-02 真实树：gate:tracked-consistency 绿（运行产物 0 · AGENTS.md 锚全部可解析 · 挂载计数一致） (83.6935ms)
+✔ S-02 closeout 门与 CI 差集：缺席 CI 的门必须在白名单内并写明理由（白名单项不得同时已在 CI） (1.296042ms)
+✔ S-04 checkJs 棘轮：计数只含本仓文件（collectErrors） (0.249292ms)
+✔ S-04 checkJs 棘轮：上调须「新增模块 + 留因 + 既有模块闭包未涨」（decideWrite） (1.167875ms)
+✔ S-04 checkJs 扩面：高变更率模块入册，基线按文件留痕且合计一致 (3558.850167ms)
+✔ S-05 依赖对账门：同名 dependencies 与 devDependencies 逐值对账，单树声明不比（夹具） (0.379792ms)
+✔ S-05 gate:dep-parity 真实树绿且三树 typescript 范围一致 (63.2435ms)
+✔ S-05 knip.json schema 指向已安装的 knip 主版本 (0.443208ms)
+✔ S-05 install-core-deps：lock 指纹戳决定是否重装（纯函数） (0.466709ms)
+✔ S-06 audit:compact：非 ✅ 终态行分诊（自述完成 / 引用 plan 在注册表已终态），未决行与在办行保留，未登记引用只提示 (0.562875ms)
+✔ S-06 workspace-state：未解决项只看状态格，正文里的「无 🔴」不算阻塞 (0.147625ms)
+✔ S-06 backlog「推进队列」只留未决行：终态行（completed / verified / superseded）整行搬入已完成区 (1.691667ms)
+✔ S-06 真实台账自稳：audit:compact 预演零淘汰行，state 无未解决项，已消费的交接提示词不再是 active (246.615833ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4096.124625

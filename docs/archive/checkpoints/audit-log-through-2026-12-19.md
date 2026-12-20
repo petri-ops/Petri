@@ -20,3 +20,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-19T14:45:28.109Z -->
 最后更新：2026-12-19（✅ **CROSS-LAYER-STABILITY-2026-12-19 S-02 收口（shell-kit 边界复核 · 当前状态）**：用户发令「可以的 直接搞完 S02-08」→ S-02 评估结论：`../petri-shell-kit` **维持独立仓**（不并入 `src/`；Electron 域单消费者；回并=重开 7 仓结构+失 `gate:kit-boundary`/`gate:shell-kit` 守护）；**冻结新增**（包集合 2 包 0.1.0、exports 显式，仅缺陷/安全修复，新增须 owner 裁决）；架构总览 §7 增维护边界段；HK-01 `test/cross-layer-stability-2026-12-19.test.mjs` 10/10（红→绿）+ 定向门 + closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`；动态包 status 仍 planned（S-03~S-08 进行中）。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-20T00:42:00.123Z -->
+最后更新：2026-12-19（✅ **CROSS-LAYER-STABILITY-2026-12-19 S-05 收口（frontend 3 环 + pages barrel 归位 · 当前状态）**：用户发令「可以的 直接搞完 S02-08」→ 3 环消除（`selection-bus-types` 类型外迁破 events↔selectionBus；`ChatModelPreset` 外迁 model-catalog 破 model-catalog↔useAiSettings；RightPanel 直引子模块 + 页面删全部 re-export 破 RightPanel↔project-workspace 并归位 barrel；DesktopSettingsPanel TerminalPanel 直引）；HK-01 `test/cross-layer-stability-2026-12-19.test.mjs` 13/13（红→绿）+ 前端 tsc + 定向 vitest 68/68 + 164/164 + closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`；动态包 status 仍 planned（S-03、S-04、S-06、S-07、S-08 进行中）。G0 永久 maintained · G1 进行中（六序按令推进）。）

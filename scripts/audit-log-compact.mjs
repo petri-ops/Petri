@@ -9,12 +9,17 @@
  * 搬进归档，永不被工具截断或改写；超长行的收敛责任在写入方，由 docs:check 建议级提示）：
  *   保留（活跃台）：
  *     - 头部（含入口直链行，永不剪切）+ 「最后更新」链最近 CHAIN_KEEP 条
- *     - 「当前待处理项」全量（🔴/🟡/🟢 是活跃广播）
+ *     - 「当前待处理项」未决行全量（🔴/🟡/🟢 是活跃广播）；终态行按日分诊归档
  *     - 「最近处理记录」表最新 ROWS_KEEP 条（表结构行与段内说明原样保留）
  *     - 「广播规则」全量
  *   剪切（归档台，原文追加）：
  *     - 链淘汰行 → archive/checkpoints/audit-log-through-<被剪行最新日期>.md
  *     - 表淘汰行 → archive/checkpoints/audit-log-compact-<运行日>.md（v1 约定延续）
+ *   待处理项分诊：W4-01（2026-12-07）✅/🏁 完成行超 AUDIT_LOG_PENDING_KEEP_DAYS 天归档；
+ *   FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-06 扩到非 ✅ 终态行——🔵/🚀 等行若自述完成，或其
+ *   引用格内的 plan/prompt 文档在 DOC-REGISTRY 已是 completed/superseded/archived，同样整行
+ *   搬移归档；引用了未登记文档的行只列入 pendingAdvisory 提示，不动。
+ *   `--dry-run` 只预演不写文件：有淘汰行则退出码 1（供契约断言「台账已自稳」）。
  *   幂等：无淘汰行输出「already compact」且不改文件。
  *   接线：npm run closeout 首步自动执行；docs:check 对 >50KB 出建议级提示、
  *   >120KB（单读工具安全阈）硬红（AUDIT_LOG_OVERSIZE）。
@@ -39,6 +44,12 @@ const PENDING_HEAD = '## 当前待处理项';
 const RECORDS_HEAD = '## 最近处理记录';
 const RULES_HEAD = '## 广播规则';
 const CHAIN_ENTRY = /^(?:此前 )?最后更新：/;
+const PENDING_DATA_ROW = /^\|\s*[^|]+\|\s*\d{4}-\d{2}-\d{2}\s/;
+const PENDING_DONE_ROW = /^\| (?:✅|🏁) \|/;
+const PENDING_UNRESOLVED_ROW = /^\| *(?:🔴|🟢|🟡)/;
+const PENDING_SELF_DONE = /已完成|已收口|COMPLETED|RECONCILED|LANDED/;
+const TERMINAL_DOC_STATUS = new Set(['completed', 'superseded', 'archived']);
+const DOC_REF = /docs\/[^\s|；;）)`]+\.md/g;
 
 /** 从一条台账行提取 YYYY-MM-DD 日期（无则 null）。 */
 function entryDate(line) {
@@ -50,7 +61,7 @@ function entryDate(line) {
  * 纯函数核心：给定台账行数组，返回保留/剪切划分。不触碰文件系统，便于契约直测。
  * 结构不变量（fail-closed）：三段标题必须存在且按 链→待处理项→记录表→规则 排列。
  */
-export function compactLedgerLines(lines, { chainKeep = CHAIN_KEEP, rowsKeep = ROWS_KEEP, pendingKeepDays = null, today = null } = {}) {
+export function compactLedgerLines(lines, { chainKeep = CHAIN_KEEP, rowsKeep = ROWS_KEEP, pendingKeepDays = null, today = null, registryStatus = null } = {}) {
   const idxPending = lines.findIndex((l) => l.trim() === PENDING_HEAD);
   const idxRecords = lines.findIndex((l) => l.trim() === RECORDS_HEAD);
   const idxRules = lines.findIndex((l) => l.trim() === RULES_HEAD);
@@ -100,17 +111,39 @@ export function compactLedgerLines(lines, { chainKeep = CHAIN_KEEP, rowsKeep = R
   // ②pendingKeepDays 缺省从 null 改 7（旧 ✅/🏁 行 7 天后自动归档——未决行永不剪），
   // 消除「41 行已完成清不掉」的堆积（审查角度 9 实测）。 AUDIT_LOG_PENDING_KEEP 环境变量可覆写。
   const pendingCutIdx = new Set();
+  const pendingAdvisory = [];
   const pendingKeep = pendingKeepDays ?? Number(process.env.AUDIT_LOG_PENDING_KEEP ?? 7);
   if (Number.isFinite(Number(pendingKeep)) && pendingKeep >= 0) {
     const nowMs = Date.parse(`${today || new Date().toISOString().slice(0, 10)}T00:00:00Z`);
     const cutoffMs = nowMs - Number(pendingKeep) * 86_400_000;
     for (let i = idxPending + 1; i < idxRecords; i += 1) {
  // eslint-disable-next-line security/detect-object-injection -- 键来自 DRIFT_KEYS 封闭词表/本地常量 Map，可信读数面；R2 清偿批清退票依 BLOCK-493 先例行级豁免
-      if (!/^\| (?:✅|🏁) \|/.test(lines[i])) continue; // 只分诊完成行（✅/🏁），未决行（🚀/🟡/🔴 等）永不剪
+      if (!PENDING_DONE_ROW.test(lines[i])) continue; // 只分诊完成行（✅/🏁），未决行（🚀/🟡/🔴 等）永不剪
  // eslint-disable-next-line security/detect-object-injection -- 键来自 DRIFT_KEYS 封闭词表/本地常量 Map，可信读数面；R2 清偿批清退票依 BLOCK-493 先例行级豁免
       const d = entryDate(lines[i]);
       if (!d) continue; // 无日期保守保留
       if (Date.parse(`${d}T00:00:00Z`) < cutoffMs) pendingCutIdx.add(i);
+    }
+
+    // 非 ✅ 终态行分诊（FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-06）：W4-01 只管 ✅/🏁 行，
+    // 🔵 启动登记等行在其包收口后无收缩机制（实测 41 行 🔵 引用的 plan 在注册表已 completed）。
+    //   T2 自述完成：行文含「已完成 / 已收口 / COMPLETED / RECONCILED / LANDED」；
+    //   T3 台账终态：引用格（第 4 格）内的全部 docs/*.md 在 DOC-REGISTRY 为终态。
+    // 未决行（🔴/🟢/🟡）永不剪；引用了未登记文档且未命中的行只进 pendingAdvisory（提示，不动）。
+    for (const [i, line] of lines.entries()) {
+      if (i <= idxPending || i >= idxRecords) continue;
+      if (!PENDING_DATA_ROW.test(line) || PENDING_UNRESOLVED_ROW.test(line) || pendingCutIdx.has(i)) continue;
+      const refs = [...(line.split('|')[4] || '').matchAll(DOC_REF)].map((m) => m[0]);
+      const statuses = refs.map((p) => (registryStatus instanceof Map ? registryStatus.get(p) : undefined));
+      const refTerminal = refs.length > 0 && statuses.every((s) => TERMINAL_DOC_STATUS.has(s));
+      if (!PENDING_SELF_DONE.test(line) && !refTerminal) {
+        if (registryStatus instanceof Map && statuses.some((s) => s === undefined)) {
+          pendingAdvisory.push({ line, title: (line.match(/\*\*(.+?)\*\*/) || [])[1] || line.slice(0, 60), reason: '引用的 plan/prompt 文档未在 DOC-REGISTRY 登记' });
+        }
+        continue;
+      }
+      const d = entryDate(line);
+      if (d && Date.parse(`${d}T00:00:00Z`) < cutoffMs) pendingCutIdx.add(i);
     }
   }
 
@@ -122,7 +155,7 @@ export function compactLedgerLines(lines, { chainKeep = CHAIN_KEEP, rowsKeep = R
  // eslint-disable-next-line security/detect-object-injection -- 键来自 DRIFT_KEYS 封闭词表/本地常量 Map，可信读数面；R2 清偿批清退票依 BLOCK-493 先例行级豁免
   const pendingCutLines = [...pendingCutIdx].map((i) => lines[i]);
   const dates = chainCutLines.map(entryDate).filter(Boolean).sort();
-  return { outLines, chainCutLines, rowsCutLines, pendingCutLines, throughDate: dates[dates.length - 1] ?? null };
+  return { outLines, chainCutLines, rowsCutLines, pendingCutLines, pendingAdvisory, throughDate: dates[dates.length - 1] ?? null };
 }
 
 /**
@@ -167,7 +200,21 @@ function resolveArchiveTarget(baseName) {
 function main() {
   const lines = fs.readFileSync(LEDGER, 'utf8').split('\n');
   const pendingKeepDays = Number(process.env.AUDIT_LOG_PENDING_KEEP_DAYS ?? 1);
-  const result = compactLedgerLines(lines, { pendingKeepDays, today: new Date().toISOString().slice(0, 10) });
+  const registryStatus = new Map(
+    JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'DOC-REGISTRY.json'), 'utf8')).documents.map((d) => [d.path, d.status])
+  );
+  const result = compactLedgerLines(lines, { pendingKeepDays, today: new Date().toISOString().slice(0, 10), registryStatus });
+
+  if (process.argv.includes('--dry-run')) {
+    const total = result.chainCutLines.length + result.rowsCutLines.length + result.pendingCutLines.length;
+    console.log(
+      `[audit-compact] dry-run：链淘汰 ${result.chainCutLines.length} 行 + 记录表淘汰 ${result.rowsCutLines.length} 行 + 待处理项分诊 ${result.pendingCutLines.length} 行` +
+        `（台账 ${fs.statSync(LEDGER).size} 字节）；登记滞后提示 ${result.pendingAdvisory.length} 条`
+    );
+    for (const a of result.pendingAdvisory.slice(0, 20)) console.log(`  - ${a.title}：${a.reason}`);
+    process.exitCode = total > 0 ? 1 : 0;
+    return;
+  }
   if (result.chainCutLines.length === 0 && result.rowsCutLines.length === 0 && result.pendingCutLines.length === 0) {
     console.log('[audit-compact] already compact——无淘汰行，文件未改动。');
     return;
@@ -229,8 +276,9 @@ function main() {
           `# AUDIT-LOG 自动精简归档 · ${stamp}（audit-log-compact.mjs）`,
           '',
           `> 来源声明：本档由 scripts/audit-log-compact.mjs 自动剪切生成。内容=「当前待处理项」过期`,
-          `> ✅ 完成行（分诊阈值 AUDIT_LOG_PENDING_KEEP_DAYS=1 天）原文整行搬移，搬移不改写；`,
-          `> 未决行（🔴/🟡/🟢/📋）与无日期行保守保留。canonical 状态以 roadmap/plan/DOC-REGISTRY 为准。`,
+          `> 终态行原文整行搬移，搬移不改写（✅/🏁 完成行超 AUDIT_LOG_PENDING_KEEP_DAYS 天；以及自述完成、`,
+          `> 或引用的 plan/prompt 文档在 DOC-REGISTRY 已终态的非未决行）；未决行（🔴/🟢/🟡）与无日期行保守保留。`,
+          `> canonical 状态以 roadmap/plan/DOC-REGISTRY 为准。`,
           '',
           '',
         ].join('\n');
@@ -239,8 +287,9 @@ function main() {
 
   fs.writeFileSync(LEDGER, `${result.outLines.join('\n')}`, 'utf8');
   console.log(
-    `[audit-compact] 链淘汰 ${result.chainCutLines.length} 行 + 记录表淘汰 ${result.rowsCutLines.length} 行 + 待处理项 ✅ 分诊 ${result.pendingCutLines.length} 行 → ${path.relative(ROOT, ARCHIVE_DIR)}/`,
+    `[audit-compact] 链淘汰 ${result.chainCutLines.length} 行 + 记录表淘汰 ${result.rowsCutLines.length} 行 + 待处理项终态分诊 ${result.pendingCutLines.length} 行 → ${path.relative(ROOT, ARCHIVE_DIR)}/`,
   );
+  for (const a of result.pendingAdvisory.slice(0, 20)) console.log(`[audit-compact] 登记滞后提示：${a.title}——${a.reason}`);
   console.log(`[audit-compact] 活跃台现在 ${fs.statSync(LEDGER).size} 字节。请跑 npm run docs:check 验证直链完整性。`);
 }
 

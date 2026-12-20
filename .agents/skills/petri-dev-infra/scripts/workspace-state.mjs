@@ -94,23 +94,7 @@ function auditLogState() {
   if (summary) console.log(`${summary.slice(0, 600)}${summary.length > 600 ? ' …' : ''}`);
 
   const lines = text.split('\n');
-  const headingIdx = lines.findIndex((l) => /^#{1,6}\s.*当前待处理项/.test(l));
-  if (headingIdx === -1) {
-    console.log('（未找到「当前待处理项」区块）');
-    return;
-  }
-  const unresolved = [];
-  for (const line of lines.slice(headingIdx + 1)) {
-    if (line.startsWith('## ')) break;
-    if (line.trimStart().startsWith('>')) continue; // 区段纪律等 blockquote 说明行不是条目
-    if (line.includes('✅')) continue;
-    if (line.includes('无 🔴 阻塞项')) continue; // 总结行「当前无 🔴 阻塞项…」不是条目
-    if (/(🔴|🟢)/.test(line)) {
-      const dateMatch = line.match(/\d{4}-\d{2}-\d{2}/);
-      const title = (line.match(/\*\*(.+?)\*\*/) || [])[1] || line.slice(0, 80);
-      unresolved.push({ marker: line.includes('🔴') ? '🔴' : '🟢', date: dateMatch ? dateMatch[0] : '????-??-??', title });
-    }
-  }
+  const unresolved = collectUnresolved(lines);
   if (!unresolved.length) {
     console.log('当前待处理项：无未解决（🔴/🟢）条目');
     return;
@@ -120,6 +104,34 @@ function auditLogState() {
     console.log(`  ${u.marker} [${u.date}] ${u.title.slice(0, 110)}`);
   }
   if (unresolved.length > 10) console.log(`  …另外 ${unresolved.length - 10} 条`);
+}
+
+/**
+ * 「当前待处理项」未解决条目（纯函数）。
+ * FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-06：表格行只看状态格——旧逻辑整行找 🔴/🟢，
+ * 正文里的「无 🔴」被当成阻塞项（2026-12-18 落档行实抓）。非表格行（总结句等）沿用旧规则。
+ */
+export function collectUnresolved(lines) {
+  const headingIdx = lines.findIndex((l) => /^#{1,6}\s.*当前待处理项/.test(l));
+  if (headingIdx === -1) return [];
+  const unresolved = [];
+  for (const line of lines.slice(headingIdx + 1)) {
+    if (line.startsWith('## ')) break;
+    if (line.trimStart().startsWith('>')) continue; // 区段纪律等 blockquote 说明行不是条目
+    let marker = null;
+    if (/^\|/.test(line)) {
+      const statusCell = line.split('|')[1] || '';
+      if (statusCell.includes('🔴')) marker = '🔴';
+      else if (statusCell.includes('🟢')) marker = '🟢';
+    } else if (!line.includes('✅') && !line.includes('无 🔴 阻塞项') && /(🔴|🟢)/.test(line)) {
+      marker = line.includes('🔴') ? '🔴' : '🟢';
+    }
+    if (!marker) continue;
+    const dateMatch = line.match(/\d{4}-\d{2}-\d{2}/);
+    const title = (line.match(/\*\*(.+?)\*\*/) || [])[1] || line.slice(0, 80);
+    unresolved.push({ marker, date: dateMatch ? dateMatch[0] : '????-??-??', title });
+  }
+  return unresolved;
 }
 
 function registryState() {
@@ -227,4 +239,5 @@ function main() {
   console.log('常用：npm run closeout（收口门禁）· npm run hygiene:check（卫生检查）· npm run test:changed:list（影响范围预览）');
 }
 
-main();
+// 副作用守卫：仅直接执行时跑主流程；被测试 import 时只暴露纯函数（不打印、不扫描）。
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

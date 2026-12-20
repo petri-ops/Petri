@@ -1,0 +1,30 @@
+# S-06 台账归位与收缩（2026-12-20 08:44）
+归位前人工动作：迁移幂等行 🟡 待裁决 → ✅ CLEARED-BY-BLOCK-497（正文 2026-11-19 已记清偿）；NEXT-PHASE-PROMPT-2026-12-18 注册状态 active → completed（两候选 2026-12-19 均收口）；
+
+== BEFORE ==
+bytes=82022 pendingRows=99 byMarker={"状态":1,"---":1,"🔵":42,"✅":14,"📋":3,"🚧":2,"🚀":5,"🟡":3,"🧹":1,"⚖️":2,"🧱":1,"📦":1,"🖼":1,"🖊":1,"🖌":2,"🎨":1,"🔧":1,"🗃":10,"🟡待环境":1,"🟡建议":2,"🟡延期":3,"🟡待评估":1}
+state 未解决项（修复前实测）：🔴 NEXT-PHASE-PROMPT-2026-12-18 落档 —— 正文含「无 🔴」被整行匹配误判；修复后：当前待处理项：无未解决（🔴/🟢）条目
+
+== npm run audit:compact ==
+
+
+[audit-compact] 标准归档 audit-log-compact-2026-12-20.md 带未提交改动（或 git 不可读）→ 改写 audit-log-compact-2026-12-20.r20261220T004433Z.md
+[audit-compact] 链淘汰 0 行 + 记录表淘汰 0 行 + 待处理项终态分诊 56 行 → docs/archive/checkpoints/
+[audit-compact] 登记滞后提示：BLOCK-505-REVIEW-PROMPTS 交付（用户发令「每个核对点给提示词，产出后我再核对」；BLOCK-503 清单执行层配套；MATERIAL）——引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+[audit-compact] 登记滞后提示：BLOCK-503-HUMAN-EYE-REVIEW-CHECKLIST 交付（用户发令「立一个包 梳理出来我一个个判断」；MATERIAL 零状态写面）——引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+[audit-compact] 登记滞后提示：BLOCK-500-C56-MANUAL-DRAFT 交付（用户 A 组 #4 发令；DRAFT-FOR-REVIEW 零注册面）——引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+[audit-compact] 登记滞后提示：BLOCK-496-RULING-REGISTRATION-REALIGN 启动登记（唯一串行槽位；用户 2026-11-19 结构化裁决：A 组四项全开工/#1 MIGRATION+#2 v2b+#3 P4-05 完整链+#4 C-56 手册稿，B 组按推荐→B7 对齐授权，C 组维持，C-47 方向 A）——引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+[audit-compact] 登记滞后提示：BLOCK-492-FULL-WORK-EXECUTION 落档（规划治理批 / reference·active，不占串行槽位；用户发令「全面核对…生成提示词交由其他 agent 全量执行」）——引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+[audit-compact] 活跃台现在 47447 字节。请跑 npm run docs:check 验证直链完整性。
+
+== AFTER ==
+bytes=47447 pendingRows=43 byMarker={"状态":1,"---":1,"🔵":4,"✅":13,"📋":2,"🚀":1,"🟡":3,"🔧":1,"🗃":10,"🟡待环境":1,"🟡建议":2,"🟡延期":3,"🟡待评估":1}
+
+== dry-run（应零淘汰）==
+[audit-compact] dry-run：链淘汰 0 行 + 记录表淘汰 0 行 + 待处理项分诊 0 行（台账 47447 字节）；登记滞后提示 5 条
+  - BLOCK-505-REVIEW-PROMPTS 交付（用户发令「每个核对点给提示词，产出后我再核对」；BLOCK-503 清单执行层配套；MATERIAL）：引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+  - BLOCK-503-HUMAN-EYE-REVIEW-CHECKLIST 交付（用户发令「立一个包 梳理出来我一个个判断」；MATERIAL 零状态写面）：引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+  - BLOCK-500-C56-MANUAL-DRAFT 交付（用户 A 组 #4 发令；DRAFT-FOR-REVIEW 零注册面）：引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+  - BLOCK-496-RULING-REGISTRATION-REALIGN 启动登记（唯一串行槽位；用户 2026-11-19 结构化裁决：A 组四项全开工/#1 MIGRATION+#2 v2b+#3 P4-05 完整链+#4 C-56 手册稿，B 组按推荐→B7 对齐授权，C 组维持，C-47 方向 A）：引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+  - BLOCK-492-FULL-WORK-EXECUTION 落档（规划治理批 / reference·active，不占串行槽位；用户发令「全面核对…生成提示词交由其他 agent 全量执行」）：引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+exit=0

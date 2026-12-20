@@ -1,0 +1,62 @@
+### node --test HK + compact triage
+ℹ tests 23 ℹ pass 23 ℹ fail 0 
+### npm run test:changed
+[test:changed] changed=18 nodeTests=29 frontendTests=0 syntax=2
+ℹ tests 203 ℹ pass 202 ℹ fail 0 ℹ skipped 1 
+### quality:lint:ledger
+[lint:ledger] 实际违规 170 处 / 台账 99 文件 114 条（逐条相等 114）；warnings 1861（P1299/T235/S327）
+[lint:ledger] PASS（台账=eslint 机械投影；warnings 分域未上涨）
+### docs:coverage
+[docs:coverage] documentCount=289 managedMarkdown=261
+### docs:check
+[docs:check] PASS (289 registered documents)
+### ui:audit:check
+[ui-audit] 同步检查通过；Git 历史已有 690 个带实现证据的 UI 问题编号
+### gate:tracked-consistency
+[tracked-consistency] PASS — 3898 处引用全部存在且已跟踪；运行产物 0；AGENTS.md 锚 33 个全部可解析；挂载计数一致
+### hygiene:check
+   docs/archive/checkpoints/audit-log-compact-2026-12-20.r20261220T004433Z.md
+
+== 卫生检查结果: PASS ==
+### skills:check
+== 产品 Skill 校验: PASS（14 个内置 Skill：5 skill.json + 9 SKILL.md + 7 个领域包 Skill）==
+### audit:compact --dry-run
+  - BLOCK-503-HUMAN-EYE-REVIEW-CHECKLIST 交付（用户发令「立一个包 梳理出来我一个个判断」；MATERIAL 零状态写面）：引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+  - BLOCK-500-C56-MANUAL-DRAFT 交付（用户 A 组 #4 发令；DRAFT-FOR-REVIEW 零注册面）：引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+  - BLOCK-496-RULING-REGISTRATION-REALIGN 启动登记（唯一串行槽位；用户 2026-11-19 结构化裁决：A 组四项全开工/#1 MIGRATION+#2 v2b+#3 P4-05 完整链+#4 C-56 手册稿，B 组按推荐→B7 对齐授权，C 组维持，C-47 方向 A）：引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+  - BLOCK-492-FULL-WORK-EXECUTION 落档（规划治理批 / reference·active，不占串行槽位；用户发令「全面核对…生成提示词交由其他 agent 全量执行」）：引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+exit=0
+### npm run state (AUDIT-LOG block)
+   M docs/AUDIT-LOG.md
+   M docs/DOC-REGISTRY.json
+   M docs/README.md
+   M docs/archive/checkpoints/audit-log-through-2026-12-19.md
+   M docs/pending-work-backlog.md
+   M docs/post-k7-readings-single-source.json
+   M scripts/audit-log-compact.mjs
+   M test/format-rhythm-remediation-2026-12-19.test.mjs
+   M test/impact-map.json
+untracked 8 项:
+  ?? acceptance/format-rhythm-remediation-2026-12-19/s06-changed-list.txt
+  ?? acceptance/format-rhythm-remediation-2026-12-19/s06-gates.txt
+  ?? acceptance/format-rhythm-remediation-2026-12-19/s06-hk01-green.txt
+  ?? acceptance/format-rhythm-remediation-2026-12-19/s06-hk01-red.txt
+  ?? acceptance/format-rhythm-remediation-2026-12-19/s06-ledger-reconcile.txt
+  ?? acceptance/format-rhythm-remediation-2026-12-19/s06-targeted-tests.txt
+  ?? docs/archive/checkpoints/audit-log-compact-2026-12-20.md
+  ?? docs/archive/checkpoints/audit-log-compact-2026-12-20.r20261220T004433Z.md
+
+── AUDIT-LOG（活跃广播） ────────────────────────────
+最后更新：2026-12-19（🔵 **FORMAT-RHYTHM-REMEDIATION-2026-12-19 启动（active · 串行槽位）**：用户发令「行 你设计一下 直接把所有待做的任务一次性推完 中间不要暂停」→ 承接同日只读「项目格式与开发节奏全景审查」12 项发现；十切片串行一次推完（S-01 仓库漂移修复 → S-02 门禁补位 → S-03 棘轮收敛 → S-04 chec
+当前待处理项：无未解决（🔴/🟢）条目
+
+── Active 工作包（DOC-REGISTRY canonical 真相 · 两层语义） ───
+其他 active canonical 文档: AUDIT-LOG, COLLABORATION, DOC-INDEX, GOV-DOC-1, GOV-WT-1, MODULE-MAP, PARALLEL-DEVELOPMENT, ROADMAP-NEXT, UI-PRODUCTIZATION-AUDIT, VISION-SCIENTIFIC-OS, WORKSPACE-HANDOFF, DOC-
+  注：AUDIT-LOG 的 🔵 行是「阶段广播」，与本区块不是同一层——恢复者须两处都读，不得二选一。
+
+── 后台任务（dev-task-runner） ────────────────
+无任务记录。
+
+── 下一步提示 ────────────────────────────────────────────────
+治理顺序：🔴/🟢 未决项先处理 → 核对 active 包与手头任务一致 → 开工。
+常用：npm run closeout（收口门禁）· npm run hygiene:check（卫生检查）· npm run test:changed:list（影响范围预览）

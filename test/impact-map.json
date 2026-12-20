@@ -10203,7 +10203,7 @@
     },
     {
       "id": "format-rhythm-remediation-2026-12-19",
-      "note": "FORMAT-RHYTHM-REMEDIATION-2026-12-19：项目格式与开发节奏整改（承接 2026-12-19 只读全景审查 12 项发现）。S-01 仓库漂移修复（取消跟踪 server/petri.db + .gitignore server/petri.db* + AGENTS.md 目录图/pin 流程 + 过期配置注释）；S-02 门禁补位（gate:tracked-consistency 扩面：已跟踪运行产物 / AGENTS.md 路径锚 / 挂载计数 + 影响图 11 个失效源码路径归位 + closeout 与 CI 门差集守护）；S-03 棘轮收敛；S-04 checkJs 扩面（9 根模块、只计本仓文件、扩面留因）。契约=test/format-rhythm-remediation-2026-12-19.test.mjs；证据 acceptance/format-rhythm-remediation-2026-12-19/。 S-05 依赖卫生（gate:dep-parity 接入 closeout 与 CI、K-31 收口、knip schema、install-core-deps lock 戳）。",
+      "note": "FORMAT-RHYTHM-REMEDIATION-2026-12-19：项目格式与开发节奏整改（承接 2026-12-19 只读全景审查 12 项发现）。S-01 仓库漂移修复（取消跟踪 server/petri.db + .gitignore server/petri.db* + AGENTS.md 目录图/pin 流程 + 过期配置注释）；S-02 门禁补位（gate:tracked-consistency 扩面：已跟踪运行产物 / AGENTS.md 路径锚 / 挂载计数 + 影响图 11 个失效源码路径归位 + closeout 与 CI 门差集守护）；S-03 棘轮收敛；S-04 checkJs 扩面（9 根模块、只计本仓文件、扩面留因）。契约=test/format-rhythm-remediation-2026-12-19.test.mjs；证据 acceptance/format-rhythm-remediation-2026-12-19/。 S-05 依赖卫生（gate:dep-parity 接入 closeout 与 CI、K-31 收口、knip schema、install-core-deps lock 戳）。 S-06 台账归位与收缩（audit:compact 非 ✅ 终态行分诊 + --dry-run、workspace-state 只看状态格、backlog 推进队列只留未决行）。",
       "patterns": [
         "docs/format-rhythm-remediation-plan-2026-12-19.md",
         "acceptance/format-rhythm-remediation-2026-12-19/**",
@@ -10224,10 +10224,14 @@
         "scripts/install-core-deps.mjs",
         "knip.json",
         "frontend/package.json",
-        "frontend/package-lock.json"
+        "frontend/package-lock.json",
+        "scripts/audit-log-compact.mjs",
+        ".agents/skills/petri-dev-infra/scripts/workspace-state.mjs",
+        "docs/pending-work-backlog.md"
       ],
       "tests": [
-        "test/format-rhythm-remediation-2026-12-19.test.mjs"
+        "test/format-rhythm-remediation-2026-12-19.test.mjs",
+        "test/audit-log-compact-triage.test.mjs"
       ],
       "commands": [
         "docs-check"

@@ -234,3 +234,82 @@ test('S-05 install-core-deps：lock 指纹戳决定是否重装（纯函数）',
   assert.equal(needsCoreInstall({ hasNodeModules: true, force: false, stampMatches: false }), true, 'lock 变更或无戳 → 重装');
   assert.equal(needsCoreInstall({ hasNodeModules: true, force: true, stampMatches: true }), true, '强制重装');
 });
+
+// ---------------------------------------------------------------------------
+// S-06 台账归位与收缩：audit:compact 非 ✅ 终态行分诊 · workspace-state 只看状态格 ·
+// backlog 推进队列只留未决行 · 真实台账自稳
+// ---------------------------------------------------------------------------
+const { compactLedgerLines } = await import(pathToFileURL(path.join(ROOT, 'scripts/audit-log-compact.mjs')).href);
+const { collectUnresolved } = await import(
+  pathToFileURL(path.join(ROOT, '.agents/skills/petri-dev-infra/scripts/workspace-state.mjs')).href
+);
+const LEDGER_ROW = (mark, date, title, ref, status) => `| ${mark} | ${date} | **${title}**：正文 | ${ref} | ${status} |`;
+const REGISTRY_FIXTURE = new Map([['docs/done-plan.md', 'completed'], ['docs/live-plan.md', 'active']]);
+
+test('S-06 audit:compact：非 ✅ 终态行分诊（自述完成 / 引用 plan 在注册表已终态），未决行与在办行保留，未登记引用只提示', () => {
+  const rows = [
+    LEDGER_ROW('🔵', '2026-12-10', '旧包启动登记', 'plan=docs/done-plan.md', 'X / ACTIVE'),
+    LEDGER_ROW('🚀', '2026-12-10', '已完成转入记录', '证据=acceptance/x/', 'Y / DONE'),
+    LEDGER_ROW('🔵', '2026-12-18', '落档提示词', 'prompt=docs/done-plan.md', 'Z / LANDED'),
+    LEDGER_ROW('🔵', '2026-12-19', '在办包启动', 'plan=docs/live-plan.md', 'W / ACTIVE'),
+    LEDGER_ROW('🔴', '2026-12-10', '阻塞行', 'plan=docs/done-plan.md', 'B / OPEN'),
+    LEDGER_ROW('🟡', '2026-12-10', '待评估行', '', 'S / OPEN'),
+    LEDGER_ROW('🗃', '2026-12-10', '未登记引用', 'plan=docs/ghost-plan.md', 'U / PENDING'),
+    LEDGER_ROW('🔵', '2026-12-20', '今日新鲜启动', 'plan=docs/done-plan.md', 'F / ACTIVE'),
+  ];
+  const r = compactLedgerLines(['最后更新：2026-12-20（x）', '', '## 当前待处理项', ...rows, '', '## 最近处理记录', '', '## 广播规则', '', '> 规则'], {
+    pendingKeepDays: 1,
+    today: '2026-12-20',
+    registryStatus: REGISTRY_FIXTURE,
+  });
+  assert.deepEqual(r.pendingCutLines, [rows[0], rows[1], rows[2]]);
+  for (const kept of [rows[3], rows[4], rows[5], rows[6], rows[7]]) assert.ok(r.outLines.includes(kept), `应保留：${kept}`);
+  assert.deepEqual(r.pendingAdvisory.map((a) => a.title), ['未登记引用']);
+});
+
+test('S-06 workspace-state：未解决项只看状态格，正文里的「无 🔴」不算阻塞', () => {
+  const lines = [
+    '## 当前待处理项',
+    '',
+    '| 状态 | 日期 | 事项 | 处置边界 |',
+    '| --- | --- | --- | --- |',
+    '| 🔵 | 2026-12-18 | **落档（只落档不发令）**：§1 现读槽位空/无 🔴、Jev 超时 | p | X / LANDED |',
+    '| 🔴 | 2026-12-19 | **真阻塞**：正文 | p | B |',
+    '| 🟢 | 2026-12-19 | **可合并**：正文 | p | M |',
+    '',
+    '## 最近处理记录',
+    '| 🔴 | 2026-12-19 | **表外行不算** | p | B |',
+  ];
+  assert.deepEqual(collectUnresolved(lines).map((u) => u.title), ['真阻塞', '可合并']);
+});
+
+// 终态 = 状态格以终态词起头；正文提到 completed 不算（QODER-REM 行状态 planned 却含 completed 字样）。
+const isBacklogRow = (l) => /^\|/.test(l) && !/^\| *-{3,}/.test(l) && !/^\| 序 \|/.test(l);
+const isTerminalBacklogRow = (row) => {
+  const status = (row.split('|')[5] || '').replace(/^[\s*]+/, '');
+  return /^(completed|completed-closable|verified|superseded)(?![a-z])/.test(status);
+};
+
+test('S-06 backlog「推进队列」只留未决行：终态行（completed / verified / superseded）整行搬入已完成区', () => {
+  const lines = read('docs/pending-work-backlog.md').split('\n');
+  const start = lines.findIndex((l) => l.startsWith('## 推进队列'));
+  const end = lines.findIndex((l) => l.startsWith('## 已完成'));
+  const userItems = lines.findIndex((l) => l.startsWith('## 👤 用户事项'));
+  const queue = lines.slice(start + 1, end).filter(isBacklogRow);
+  const terminal = queue.filter(isTerminalBacklogRow);
+  assert.deepEqual(terminal, [], `推进队列滞留终态行 ${terminal.length} 行——应整行搬入「已完成」区`);
+  assert.ok(queue.length >= 5 && queue.length <= 20, `推进队列应只剩未决行（现 ${queue.length} 行）`);
+  const done = lines.slice(end, userItems);
+  assert.match(done.join('\n'), /### [0-9-]+ 队列归位/, '搬入的终态行应在「已完成」区可发现');
+  assert.ok(done.filter(isBacklogRow).filter(isTerminalBacklogRow).length >= 60, '已搬入的终态行应仍在册（整行搬移，不删行）');
+});
+
+test('S-06 真实台账自稳：audit:compact 预演零淘汰行，state 无未解决项，已消费的交接提示词不再是 active', () => {
+  const dry = runNode(['scripts/audit-log-compact.mjs', '--dry-run']);
+  assert.equal(dry.status, 0, `${dry.stdout}\n${dry.stderr}`);
+  const state = runNode(['.agents/skills/petri-dev-infra/scripts/workspace-state.mjs']);
+  assert.equal(state.status, 0, state.stderr);
+  assert.equal(/\n未解决条目 [1-9]/.test(state.stdout), false, `state 不应报未解决项：\n${state.stdout}`);
+  const prompt = JSON.parse(read('docs/DOC-REGISTRY.json')).documents.find((d) => d.id === 'NEXT-PHASE-PROMPT-2026-12-18');
+  assert.notEqual(prompt.status, 'active', '两候选均已收口的交接提示词不应仍为 active');
+});

@@ -11,7 +11,7 @@
     ],
     "requireRegistration": true,
     "documentCount": 289,
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-20",
     "managedMarkdown": 261
   },
   "documents": [
@@ -19,19 +19,20 @@
       "id": "NEXT-PHASE-PROMPT-2026-12-18",
       "path": "docs/next-phase-e2e-prompt-2026-12-18.md",
       "kind": "handoff",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "next-phase-prompt-2026-12-18",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
       "registeredAt": "2026-12-18",
-      "lastVerifiedAt": "2026-12-18",
+      "lastVerifiedAt": "2026-12-20",
       "tags": [
         "handoff",
         "next-phase-prompt",
         "advice-only"
       ],
-      "notes": "SERVER-PROMOTE 收口后的下一阶段交接提示词（只落档不发令）：§1 现读盘点（main=579d149af、串行槽位空、无 🔴、Jev cloud 超时按候选首个兜底 CI-RECHECK）+ §2 自包含正文（候选 A CI-RECHECK 外部动作 Agent 不代行、候选 B TS-LINT-DEBT 可自推代码包）+ §3 说明。七要素+两红线+G0 用语一次；未消耗 R 项无；零产品代码。"
+      "notes": "SERVER-PROMOTE 收口后的下一阶段交接提示词（只落档不发令）：§1 现读盘点（main=579d149af、串行槽位空、无 🔴、Jev cloud 超时按候选首个兜底 CI-RECHECK）+ §2 自包含正文（候选 A CI-RECHECK 外部动作 Agent 不代行、候选 B TS-LINT-DEBT 可自推代码包）+ §3 说明。七要素+两红线+G0 用语一次；未消耗 R 项无；零产品代码。｜2026-12-20 状态归位（FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-06）：两候选 CI-RECHECK（run 50449817379 success）与 TS-LINT-DEBT（typescript-eslint 钉 8.75.0）均已于 2026-12-19 收口，提示词已消费完毕，active → completed。",
+      "phase": "COMPLETED"
     },
     {
       "id": "SERVER-PROMOTE-2026-12-18",
@@ -6270,5 +6271,5 @@
       "lastVerifiedAt": "2026-12-19"
     }
   ],
-  "lastUpdated": "2026-12-19"
+  "lastUpdated": "2026-12-20"
 }
