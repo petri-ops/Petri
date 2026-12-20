@@ -1,0 +1,77 @@
+### npm run closeout（收口终跑 · 2026-12-20T01:26:02Z · HEAD 提交前工作树）
+[audit-compact] 链淘汰 1 行 + 记录表淘汰 1 行 + 待处理项终态分诊 0 行 → docs/archive/checkpoints/
+[audit-compact] 登记滞后提示：BLOCK-505-REVIEW-PROMPTS 交付（用户发令「每个核对点给提示词，产出后我再核对」；BLOCK-503 清单执行层配套；MATERIAL）——引用的 plan/prompt 文档未在 DOC-R
+[audit-compact] 登记滞后提示：BLOCK-503-HUMAN-EYE-REVIEW-CHECKLIST 交付（用户发令「立一个包 梳理出来我一个个判断」；MATERIAL 零状态写面）——引用的 plan/prompt 文档未在 DOC-REG
+[audit-compact] 登记滞后提示：BLOCK-500-C56-MANUAL-DRAFT 交付（用户 A 组 #4 发令；DRAFT-FOR-REVIEW 零注册面）——引用的 plan/prompt 文档未在 DOC-REGISTRY 登记
+[audit-compact] 登记滞后提示：BLOCK-496-RULING-REGISTRATION-REALIGN 启动登记（唯一串行槽位；用户 2026-11-19 结构化裁决：A 组四项全开工/#1 MIGRATION+#2 v2b+#3 P4-05
+[audit-compact] 登记滞后提示：BLOCK-492-FULL-WORK-EXECUTION 落档（规划治理批 / reference·active，不占串行槽位；用户发令「全面核对…生成提示词交由其他 agent 全量执行」）——引用的 plan
+[audit-compact] 活跃台现在 48948 字节。请跑 npm run docs:check 验证直链完整性。
+== 收口门禁聚合（37 项，fail-fast）==
+[audit-compact] dry-run：链淘汰 0 行 + 记录表淘汰 0 行 + 待处理项分诊 0 行（台账 48948 字节）；登记滞后提示 5 条
+== 工作区卫生检查 ==
+== 卫生检查结果: PASS ==
+== 收口门禁摘要 ==
+  ✅ AUDIT-LOG 自稳校验（audit:compact --dry-run 零淘汰行）（0.1s）
+  ✅ 工作区卫生（hygiene:check）（0.8s）
+  ✅ 文档治理（docs:check）（0.1s）
+  ✅ UI 台账（ui:audit:check）（2.0s）
+  ✅ 影响范围测试（test:changed）（5.0s）
+  ✅ 专项门禁 npm run gate:lock-integrity（0.2s）
+  ✅ 专项门禁 npm run gate:user-assets（0.2s）
+  ✅ 专项门禁 npm run gate:version-parity（0.2s）
+  ✅ 专项门禁 npm run gate:kernel-boundaries（0.4s）
+  ✅ 专项门禁 npm run gate:kernel-repo（0.3s）
+  ✅ 专项门禁 npm run gate:runtime-kit（0.2s）
+  ✅ 专项门禁 npm run gate:pack-kit（0.2s）
+  ✅ 专项门禁 npm run gate:shell-kit（0.2s）
+  ✅ 专项门禁 npm run gate:skill-kit（0.2s）
+  ✅ 专项门禁 npm run gate:copilot-ui（0.2s）
+  ✅ 专项门禁 npm run gate:repo-isolation（1.6s）
+  ✅ 专项门禁 npm run gate:dep-parity（0.2s）
+  ✅ 专项门禁 npm run gate:silent-catch（0.2s）
+  ✅ 专项门禁 npm run gate:desktop-bridge（0.2s）
+  ✅ 专项门禁 npm run gate:checkjs（3.5s）
+  ✅ 专项门禁 npm run gate:console（0.2s）
+  ✅ 专项门禁 npm run gate:arch-bridge（0.2s）
+  ✅ 专项门禁 npm run gate:helpers-placement（0.2s）
+  ✅ 专项门禁 npm run gate:code-size（0.2s）
+  ⏭️  专项门禁 npm run gate:arch-cycles（0.0s）
+  ✅ 专项门禁 npm run gate:css-modules（0.2s）
+  ✅ 专项门禁 npm run gate:tracked-consistency（0.2s）
+  ✅ 专项门禁 npm run quality:secret（1.4s）
+  ⏭️  专项门禁 npm run quality:arch（0.0s）
+  ✅ 专项门禁 npm run quality:frontend-deps（0.2s）
+  ✅ 专项门禁 npm run quality:ts-syntax（0.8s）
+  ✅ 专项门禁 npm run quality:lint（1.0s）
+  ✅ 专项门禁 npm run quality:lint:ledger（1.1s）
+  ✅ 专项门禁 npm run quality:types（1.5s）
+  ⏭️  专项门禁 npm run quality:knip:check（0.0s）
+  ✅ 专项门禁 npm run gate:post-h9-contracts（1.1s）
+  ✅ 专项门禁 npm run gate:asset-weight（0.4s）
+== 报告级门禁（非阻塞，不改变退出码）==
+  ✅ npm run skills:check — OK
+  ✅ npm run next:prompt:report — OK
+  ✅ npm run quality:perf — OK
+  ✅ npm run quality:ear — OK
+  ✅ npm run quality:surface — OK
+  ✅ npm run deps:outdated — OK
+  ✅ npm run assets:report — OK
+CLOSEOUT: PASS — 门禁全绿。
+
+### test:changed 批次读数
+[test:changed] changed=11 nodeTests=4 frontendTests=0 syntax=0 ℹ tests 49 ℹ pass 49 ℹ fail 0 ℹ cancelled 0 ℹ skipped 0 
+### lint / types
+✖ 1861 problems (0 errors, 1861 warnings)
+### 跑完工作树（证据文件落盘前）
+A  acceptance/format-rhythm-remediation-2026-12-19/REPORT.md
+MM docs/AUDIT-LOG.md
+M  docs/DOC-REGISTRY.json
+M  docs/README.md
+ M docs/archive/checkpoints/audit-log-compact-2026-12-20.md
+ M docs/archive/checkpoints/audit-log-through-2026-12-19.md
+M  docs/format-rhythm-remediation-plan-2026-12-19.md
+A  docs/next-phase-e2e-prompt-2026-12-20.md
+M  docs/next-steps-roadmap.md
+M  docs/post-k7-readings-single-source.json
+M  docs/project-workspace-handoff.md
+?? acceptance/format-rhythm-remediation-2026-12-19/s10-closeout.txt

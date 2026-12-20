@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 290,
+    "documentCount": 291,
     "lastUpdated": "2026-12-20",
-    "managedMarkdown": 262
+    "managedMarkdown": 263
   },
   "documents": [
     {
@@ -6254,12 +6254,12 @@
       "id": "FORMAT-RHYTHM-REMEDIATION-2026-12-19",
       "path": "docs/format-rhythm-remediation-plan-2026-12-19.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "format-rhythm-remediation",
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
-      "phase": "S0-LAUNCH",
+      "phase": "CLOSED",
       "tags": [
         "governance",
         "hygiene",
@@ -6267,8 +6267,8 @@
         "work-package"
       ],
       "registeredAt": "2026-12-19",
-      "notes": "项目格式与开发节奏整改（多切片包 · active · 十切片串行一次推完）：用户 2026-12-19「行 你设计一下 直接把所有待做的任务一次性推完 中间不要暂停」，承接同日只读全景审查 12 项发现（P1×2 / P2×4 / Minor×6）。S-01 仓库漂移修复（取消跟踪 server/petri.db + ignore + AGENTS.md 目录图/pin 流程）→ S-02 门禁补位 → S-03 棘轮收敛 → S-04 checkJs 扩面 → S-05 依赖卫生 → S-06 台账归位与收缩 → S-07 协作规范回写 → S-08 副产物治理 → S-09 发现面 → S-10 收口。非范围：不改写历史 / 不加 Windows CI 腿 / test:changed 入 CI 归 W3 / 不批量归档 / 零新依赖 / 零产品行为与 UI 变化。",
-      "lastVerifiedAt": "2026-12-19"
+      "notes": "项目格式与开发节奏整改（多切片包 · active · 十切片串行一次推完）：用户 2026-12-19「行 你设计一下 直接把所有待做的任务一次性推完 中间不要暂停」，承接同日只读全景审查 12 项发现（P1×2 / P2×4 / Minor×6）。S-01 仓库漂移修复（取消跟踪 server/petri.db + ignore + AGENTS.md 目录图/pin 流程）→ S-02 门禁补位 → S-03 棘轮收敛 → S-04 checkJs 扩面 → S-05 依赖卫生 → S-06 台账归位与收缩 → S-07 协作规范回写 → S-08 副产物治理 → S-09 发现面 → S-10 收口。非范围：不改写历史 / 不加 Windows CI 腿 / test:changed 入 CI 归 W3 / 不批量归档 / 零新依赖 / 零产品行为与 UI 变化。｜2026-12-20 收口：十切片全 completed（S-01 d87565a81 / S-02 90f675825 / S-03 6374e6ff2 / S-04 cafa68b6b / S-05 dfd15b41f / S-05b 3e9953e21 / S-06 29cc35668 / S-07 20893c8bb / S-08 728b011eb / S-09 b45a9312a / S-10 收口提交）；HK 契约 test/repo-format-rhythm.test.mjs 26 断言 + test/skill-runtime-status.test.mjs 2 断言；closeout 全链全绿；证据 acceptance/format-rhythm-remediation-2026-12-19/REPORT.md。遗留候选见 plan §6.3（均需 owner 裁决，不占槽）。",
+      "lastVerifiedAt": "2026-12-20"
     },
     {
       "id": "FORMAT-RHYTHM-REVIEW-PROMPT",
@@ -6288,6 +6288,25 @@
         "prompt"
       ],
       "notes": "项目格式与开发节奏审查提示词（只读可复跑）：十维清单 + 逐维检查项/判断标准/取证命令 + 问题登记格式 + 整改建议结构；2026-12-19 首次审查所用提示词经 FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-09 固化。§6 列上轮整改沉淀的机械门（复跑先看门是否仍绿）。是文档参考不是 skill，不占串行槽位。"
+    },
+    {
+      "id": "NEXT-PHASE-PROMPT-2026-12-20",
+      "path": "docs/next-phase-e2e-prompt-2026-12-20.md",
+      "kind": "handoff",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "next-phase-prompt-2026-12-20",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-20",
+      "lastVerifiedAt": "2026-12-20",
+      "tags": [
+        "handoff",
+        "next-phase-prompt",
+        "advice-only"
+      ],
+      "notes": "FORMAT-RHYTHM-REMEDIATION-2026-12-19 收口后的下一阶段交接提示词（只落档不发令）：§1 现读盘点（串行槽位空、无 🔴、Jev cloud http_error 按候选首个兜底）+ §2 自包含正文（候选 D 类机械归位：living plan §D 与 backlog 候选池状态词对齐 canonical 真相，纯文档 S）+ §3 说明。七要素 + 两红线 + G0 用语一次；未消耗 R 项无；零产品代码。",
+      "phase": "ADVICE-ONLY"
     }
   ],
   "lastUpdated": "2026-12-20"

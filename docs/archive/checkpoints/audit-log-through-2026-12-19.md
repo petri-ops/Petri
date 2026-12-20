@@ -23,3 +23,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-20T00:42:00.123Z -->
 最后更新：2026-12-19（✅ **CROSS-LAYER-STABILITY-2026-12-19 S-05 收口（frontend 3 环 + pages barrel 归位 · 当前状态）**：用户发令「可以的 直接搞完 S02-08」→ 3 环消除（`selection-bus-types` 类型外迁破 events↔selectionBus；`ChatModelPreset` 外迁 model-catalog 破 model-catalog↔useAiSettings；RightPanel 直引子模块 + 页面删全部 re-export 破 RightPanel↔project-workspace 并归位 barrel；DesktopSettingsPanel TerminalPanel 直引）；HK-01 `test/cross-layer-stability-2026-12-19.test.mjs` 13/13（红→绿）+ 前端 tsc + 定向 vitest 68/68 + 164/164 + closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`；动态包 status 仍 planned（S-03、S-04、S-06、S-07、S-08 进行中）。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-20T01:24:05.517Z -->
+最后更新：2026-12-19（✅ **CROSS-LAYER-STABILITY-2026-12-19 S-04 收口（架构门禁修复 · 当前状态）**：用户发令「可以的 直接搞完 S02-08」→ `CRUISE_TARGETS` 补 `server`（`['src','server','frontend/src']`，移 host 外部 SDK 噪音）；R3/R4 `^host`→`^server`；`.dependency-cruiser.cjs` 配 `tsConfig` 绝对路径解 `@/` 别名（未解析 1341→14）；实测 2316 模块 / 7592 依赖 / **0 违规 0 环**；`quality:arch` PASS + `arch-cycles-gate --check` PASS；HK-01 `test/cross-layer-stability-2026-12-19.test.mjs` 15/15（红→绿）+ closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`；动态包 status 仍 planned（S-03、S-06、S-07、S-08 进行中）。G0 永久 maintained · G1 进行中（六序按令推进）。）
