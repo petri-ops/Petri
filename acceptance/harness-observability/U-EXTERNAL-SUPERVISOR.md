@@ -1,4 +1,4 @@
-# U 类裁决材料 · 会话级外部监督器（2026-11-25 · pending_user_ruling）
+# U 类裁决材料 · 会话级外部监督器（2026-11-25 · 2026-12-21 ruled：owner 选 C；C 已落，A-L2 已落，L3 永久不做）
 
 > 来源：兴奋 2026-11-25 harness 评估整改清单第 9 项；归属 BLOCK-520 §2 P2 单列，**不开工**。
 > 现状核码：`loop-orchestrator.js` 1658 行是进程内状态机（checkpoint/stall-resume/退避重试/成本熔断/finalization retry）；进程死或会话断后只剩 DB 级 `recovery_required` + `stale-running-reconciler.js` 60s 兜底对账——**无心跳/超时重启/异常升级的外部监督层**。这是「能完成任务但体感不稳」的结构性缺位。
@@ -21,4 +21,4 @@
 - 若裁 A/B，必须先定义进程身份/豁免清单（owner 实例/9223 不得误杀），并按 `DEV-DECISION`/日志审计留痕。
 - 裁决口令：「外部监督器 C 先行」= 只做告警观测；「做 A」/「做 B」= 立项独立工作包并先出权限边界材料；「暂不做」= 维持现状。
 
-status: pending_user_ruling（等主人拍板，Agent 不代答、不开工）
+status: ruled（2026-12-21 owner「选 C」：C 形态已落并在主线（`server/helpers/runtime/external-supervisor.js`，队列4 `450483bc3`）；后续 2026-11-25 owner 裁决「做 A-会话级」直达 L2 亦已落（`external-supervisor-controller.js` + `A-L2-EVIDENCE.md`）；L3 进程级 kill/restart 终裁永久不做）

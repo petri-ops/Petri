@@ -42,7 +42,7 @@ phase: G1-in-progress (G0 permanent maintained)
 
 | 项 | 排期 | 体量 | 证据 |
 |---|---|---|---|
-| BLOCK-520 OB-001/004/007 → OB-002/003/005 → OB-008/009 | P0 让失败可见 → P1 链路可追/状态可量 → P2 控制闭环；逐波发令、单工作包串行，第 9 项外部监督器单列 U 类待裁 | P0 S~M / P1 M / P2 M+待裁 | `docs/block520-harness-observability-plan.md`（含 §1 核码纠偏）；`acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md`（pending_user_ruling） |
+| BLOCK-520 OB-001/004/007 → OB-002/003/005 → OB-008/009 | P0 让失败可见 → P1 链路可追/状态可量 → P2 控制闭环；逐波发令、单工作包串行，第 9 项外部监督器 C 已落 + A-会话级 L2 已落（2026-11-25）、L3 永久不做 | P0 S~M / P1 M / P2 M+待裁 | `docs/block520-harness-observability-plan.md`（含 §1 核码纠偏）；`acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md`（pending_user_ruling） |
 | 通用 Agent 内核 SDK 边界化（AGENT-KERNEL-SDK） | **UPG 全部收口后**（用户 2026-12-15 裁决「UPG 全部完成之后再做比较好，可以先立项，排上队」；UPG-P0-01…UPG-P2-04 未全部收口前不开工） | L（S0 边界测绘 S → S1 仓内抽包 `core/packages/kernel` + Petri 第一宿主 M/L → S2 第二宿主 demo M → S3 对外 SDK 另行裁决） | `docs/agent-kernel-sdk-plan-2026-12-15.md`（registry `AGENT-KERNEL-SDK-PLAN-2026-12-15`，planned） |
 
 > 2026-12-21 对账（D-CLASS）：AGENT-KERNEL-SDK 行已收口（`docs/agent-kernel-sdk-plan-2026-12-15.md` 已 completed，7 仓 19 包抽离完成）；本表只登记不改判。
@@ -118,7 +118,7 @@ E-01 树测试、E-02 IA v2 delegated-walk、UI-720 pack sandbox B1、UI-721 审
 | A5 外部监督器 C 先行 → A-会话级 L2 | ✅ C 形态已集成入主线（队列4 `450483bc3`）；**主人 2026-11-25 裁决「做 A-会话级」直达 L2**（口令 msg_7cf0a3957a41），本包落地豁免清单+L2 resume 续跑 | **L3 进程级 kill/restart 已终裁撤销、永久不做**（item46 e426 选 B：L2 即终态；本地 92d2366f3 搁置不 push、材料 status=已撤包）；L2 阈值上线后用 C 形态 metrics/incidents 校准 | M | `acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md` + `A-EXTERNAL-SUPERVISOR-BOUNDARY.md`；集成链 fc738bb20 |
 | B4 focus + B5 死代码 | ✅ 已集成入主线（队列2 `6a3fa87ff`，UI-727 in_progress） | 观感过目（pending_human_eye 零代签） | S | harness 文档 §5 队列2；集成链 008f57e3a |
 | B1 z-index 语义 token | ✅ 已集成入主线（队列3 `6120456e6`，UI-728 in_progress） | 观感过目（pending_human_eye 零代签） | S | harness 文档 §5 队列3；集成链 4c266fb1b |
-| A5 外部监督器 U 类 | 待 owner 裁决 | 主人判 C 先行之外是否升级（U 材料 pending_user_ruling） | M | `acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md` |
+| A5 外部监督器 U 类 | ✅ 2026-12-21 收口（owner「选 C」：C 形态已落主线 + A-会话级 L2 已落 2026-11-25；L3 永久不做） | 无（已收口；U 材料翻 ruled） | M | `acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md` |
 | B2 间距 token 收尾 | 观察·收尾项 | 触发条件/发令（大部分已修） | S | harness 文档 §1 B2（裸 px 1055、token 1645） |
 | B3 长列表虚拟化 | 观察态·未触发 | 会话≥400 或节点>10k（C-01 重开条件） | M | harness 文档 §1 B3 |
 | 视觉逐屏改版（Orca item 24） | 规划外·未开工 | 主人发令 | L | Orca item 24 |

@@ -10319,6 +10319,20 @@
         "test/silent-catch-expansion.test.mjs"
       ],
       "commands": []
+    },
+    {
+      "id": "a5-supervisor-ruling-2026-12-21",
+      "note": "A5 外部监督器裁决落档（owner 2026-12-21「选 C」）：C 形态 + A-会话级 L2 已在主线，L3 永久不做；U 材料翻 ruled；台账归位；契约=test/external-supervisor-ruling.test.mjs。",
+      "patterns": [
+        "test/external-supervisor-ruling.test.mjs",
+        "acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md"
+      ],
+      "tests": [
+        "test/external-supervisor-ruling.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }
