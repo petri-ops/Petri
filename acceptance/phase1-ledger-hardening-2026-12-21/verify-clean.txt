@@ -1,0 +1,41 @@
+# P1-4 verify:clean 记录（2026-12-21，HEAD 4a2442cd0）
+
+## 1) 纯 verify:clean（临时 clone，无兄弟仓供给）→ exit 1
+失败门：quality:lint（117 errors / 1861 warnings）
+根因：host/packages/* 是相对符号链接（../../petri-*/packages/*）；纯 clone 位于 /tmp 无兄弟仓 → @petri/copilot-ui 源码类型解析失败 → frontend 引用它的 10 文件报 @typescript-eslint/no-unsafe-*（type error）。非代码债/非回归。
+其余门：docs:check / ui:audit:check / quality:secret / quality:arch 先跑全 PASS。
+
+## 2) 按 CI 同口径（provision 7 兄弟仓后）在全新 checkout 重跑 CI 静态门 30 项
+（symlink 7 兄弟仓 → 清 lint cache → 逐门执行；结果：30/30 exit 0）
+
+# verify:clean 等价（纯 clone + 7 兄弟仓按 CI provision 同口径 symlink 供给）
+0 docs:check
+0 ui:audit:check
+0 hygiene:check
+0 quality:secret
+0 quality:arch
+0 quality:lint
+0 quality:types
+0 gate:code-size
+0 gate:css-modules
+0 gate:arch-cycles
+0 quality:knip:check
+0 gate:tracked-consistency
+0 gate:user-assets
+0 gate:version-parity
+0 gate:silent-catch
+0 quality:frontend-deps
+0 quality:ts-syntax
+0 quality:lint:ledger
+0 gate:lock-integrity
+0 gate:kernel-boundaries
+0 gate:repo-isolation
+0 gate:dep-parity
+0 gate:desktop-bridge
+0 gate:checkjs
+0 gate:console
+0 gate:arch-bridge
+0 gate:helpers-placement
+0 gate:post-h9-contracts
+0 gate:asset-weight
+0 skills:check

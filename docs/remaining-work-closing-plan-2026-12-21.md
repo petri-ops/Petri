@@ -132,4 +132,5 @@
 - 1-3 5 条删除文档引用改为归档注记；`audit:compact --dry-run` 登记滞后提示 0。
 - 1-5a~d 裁决落地（用户 2026-12-21「按照你的建议来」）：petri.db 维持不清理 / Windows CI 腿先不做 / 分支策略维持并注明 / K-26 上限 45→100（代码 + 测试已改）。
 - 1-5e copilot-ui 仓声明 `@types/react` devDependency（commit `3c9a464`，pin 更新，`gate:copilot-ui` PASS）；host root react 三件复测仍红 → 维持保留并登记。
-- 1-4 `verify:clean` 与 1-6/1-7 见本包收口笔录。
+- 1-4 `verify:clean`：纯临时 clone（无兄弟仓供给）红于 quality:lint 117 errors——根因是 `host/packages/*` 相对符号链接在 /tmp 无兄弟仓、copilot-ui 类型解析失败（非代码债）；按 CI 同口径 provision 7 兄弟仓后全新 checkout 重跑 CI 静态门 30/30 exit 0（证据 `acceptance/phase1-ledger-hardening-2026-12-21/verify-clean.txt`）。
+- 1-6/1-7：`next-phase-e2e-prompt-2026-12-20` 已随 D-CLASS 收口翻 completed；Phase 1 收口。

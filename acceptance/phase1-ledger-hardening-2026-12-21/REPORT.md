@@ -16,7 +16,7 @@
 ## 验证
 
 - HK-01 `test/ledger-hardening.test.mjs` 4/4；`test/post-h9-k5-perf-evidence.test.mjs` 23/23；`gate:copilot-ui` PASS。
-- `verify:clean`：见 `verify-clean.txt`（在提交本包后跑 HEAD 全新 checkout 等价门）。
+- `verify:clean`：纯临时 clone 红于 quality:lint 117 errors（根因：host/packages 相对符号链接在 /tmp 无兄弟仓 → copilot-ui 类型解析失败，非代码债）；按 CI 同口径 provision 7 兄弟仓后全新 checkout 重跑 CI 静态门 **30/30 exit 0**（`verify-clean.txt`）。
 - `closeout` 全链见 `closeout.txt`；`docs:check` / `docs:reconcile` / `ui:audit:check` / `hygiene:check` PASS。
 - 证据：`acceptance/phase1-ledger-hardening-2026-12-21/`。
 
