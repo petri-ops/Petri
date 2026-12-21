@@ -22,22 +22,22 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | P0-1 | D-CLASS-MECHANICAL-REALIGN-2026-12-20（active 轻量包） | 复核：仅立项 `e7794162f`；`docs/pending-work-backlog.md:319` 仍写「票保持 open」；`remaining-work-plan` §D:87 未归位；HK-01 与 acceptance 目录未建 → **真未做** | 文档对账 | S | Agent（已发令，active） | 直接收口：backlog C-47 行、§D 四项、§A2/§B 滞后词、HK-01、acceptance、提交 |
 | P0-2 | CI 红 `gate:repo-isolation` | 复核（`gh run list` 现读）：origin/main run `50565086021` 仍 failure：`host-sdk 快照缺失 docs/orch-2-swarm-adr-2026-12-15.md`。根因：S-02 把 10 门接入 CI 后首次在 provision 环境执行；CI 只解压各仓 `packages/`，host-sdk 的 `docs/` 不在包内；`scripts/repo-isolation-gate.mjs:153` 对 host-sdk 侧文件硬要求存在，只有 kernel 侧（:165）有 CI 不可比分支 | 门禁回归（真红） | S | Agent（需发令） | 修门禁：CI 供给态下 host-sdk 的 `docs/` 快照文件走不可比（与 kernel 同语义），补 HK-01 回归；备选 provision 带 docs（改 action + 重传镜像，重） |
-| P0-3 | 工作树 / 推送收尾 | 复核：工作树已干净（2026-12-21 `349ce9f1e` 已带上 2 个 compact 轮转文件）；**仅剩 push**（本地领先 origin 2 提交） | 仓库卫生 | S | Agent | P0-2 修完后随 Phase 0 一起 push，确认 CI 绿 |
+| P0-3 | 工作树 / 推送收尾 | 复核：工作树已干净（2026-12-21 `349ce9f1e` 已带上 2 个 compact 轮转文件）；**仅剩 push**（本地领先 origin 2 提交） | 仓库卫生 | S | Agent | 已执行（2026-12-21）：随 Phase 0-B 推送；CI 结果见 §6 |
 
 ### 2.2 Phase 1 · 台账与门禁欠账
 
 | 编号 | 项 | 现状（复核后） | 类型 | 体量 | 归属 | 建议 |
 | --- | --- | --- | --- | --- | --- | --- |
-| P1-1 | AUDIT-LOG「当前待处理项」陈旧行 | 复核：BLOCK-499（registry completed）、BLOCK-496（`5ca134b7b` 收口 commit）、BLOCK-492（规划批，文档已在 `01d4d0327` 清理删除）、W3-NODE-DEBT（REPAIR-ROADMAP completed，W3-REM 30 红已清）均已在表仍显示 🔵/🚀；另有 2026-10~11 的 🟡/📃/🗃 历史行。`audit:compact --dry-run` 预演可自动分诊 15 行（下次 closeout 首步自动执行） | 台账漂移 | S | Agent | 跑 `audit:compact` 自动分诊 + 人工复核归档结果；不删历史 |
-| P1-2 | backlog 推进队列 11 行逐行定性 | 复核结论（逐行）：**stale（实际已完成）**=QODER-REM（qoder 母纲 §6.5 串行队列清零，Q4b/Q9-REM/P4-REM 均收口）、BIO-3/UI-456（UI-456 **verified 2026-10-08**）、BIO-5/UI-457（UI-457 **verified 2026-10-16**）、UI 过目清偿 BLOCK-184（`d31a60114` completed）、设置 B/C 主体（BLOCK-206/207/209/210 completed 2026-10-18）、PL/BIO 池主体（G0-BIO / G0-PLATFORM 均 completed，PL-3/4/5/6 已交付、BIO-6 形态 b 交付）；**半真**=设置 B（B1b 仍余 10 处落点未收编，真缺口）、harness 地基三件（④ 存储能力协商 `supports_*` 已在 `libs/libcore/storage` + `server/routes/storage-capabilities.js` RW-05 交付；③ 并行调度已在 kernel task-api；仅 turnId 细粒度可选增量）；**真未做**=蓝图 W3 候选（ORC-3/4、CAP-3、MDL-1/2、KNW-5、DIST-3 等，maturity blueprint 均标候选）、BIO-7/PL-7 候选池（逐项裁决）；**观察**=CK-08、BK-02 | 历史快照定性 | S | Agent + owner 裁决 | 按复核结论逐行归位/销号；B1b、蓝图 W3、候选池另立候选 |
-| P1-3 | 5 条历史台账行引用未登记文档 | 复核：BLOCK-505 / 503 / 500 / 496 / 492 引用的 5 份文档均已被 `01d4d0327`「收敛旧文档与转换证据」删除（不在盘，不可补登记） | 文档治理 | S | Agent | 改指针为归档注记 / 标 deleted；不删历史 |
+| P1-1 | AUDIT-LOG「当前待处理项」陈旧行 | 复核：BLOCK-499（registry completed）、BLOCK-496（`5ca134b7b` 收口 commit）、BLOCK-492（规划批，文档已在 `01d4d0327` 清理删除）、W3-NODE-DEBT（REPAIR-ROADMAP completed，W3-REM 30 红已清）均已在表仍显示 🔵/🚀；另有 2026-10~11 的 🟡/📃/🗃 历史行。`audit:compact --dry-run` 预演可自动分诊 15 行（下次 closeout 首步自动执行） | 台账漂移 | S | Agent | 已执行（2026-12-21）：`audit:compact` 自动分诊 15 行归档（`audit-log-compact-2026-12-21.md`）+ 人工复核；不删历史 |
+| P1-2 | backlog 推进队列 11 行逐行定性 | 复核结论（逐行）：**stale（实际已完成）**=QODER-REM（qoder 母纲 §6.5 串行队列清零，Q4b/Q9-REM/P4-REM 均收口）、BIO-3/UI-456（UI-456 **verified 2026-10-08**）、BIO-5/UI-457（UI-457 **verified 2026-10-16**）、UI 过目清偿 BLOCK-184（`d31a60114` completed）、设置 B/C 主体（BLOCK-206/207/209/210 completed 2026-10-18）、PL/BIO 池主体（G0-BIO / G0-PLATFORM 均 completed，PL-3/4/5/6 已交付、BIO-6 形态 b 交付）；**半真**=设置 B（B1b 仍余 10 处落点未收编，真缺口）、harness 地基三件（④ 存储能力协商 `supports_*` 已在 `libs/libcore/storage` + `server/routes/storage-capabilities.js` RW-05 交付；③ 并行调度已在 kernel task-api；仅 turnId 细粒度可选增量）；**真未做**=蓝图 W3 候选（ORC-3/4、CAP-3、MDL-1/2、KNW-5、DIST-3 等，maturity blueprint 均标候选）、BIO-7/PL-7 候选池（逐项裁决）；**观察**=CK-08、BK-02 | 历史快照定性 | S | Agent + owner 裁决 | 已执行（2026-12-21）：5 行 stale 搬入「2026-12-21 队列归位」；2c/2d/蓝图 W2/7+ 状态格更新为复核结论；B1b、蓝图 W3、候选池留候选 |
+| P1-3 | 5 条历史台账行引用未登记文档 | 复核：BLOCK-505 / 503 / 500 / 496 / 492 引用的 5 份文档均已被 `01d4d0327`「收敛旧文档与转换证据」删除（不在盘，不可补登记） | 文档治理 | S | Agent | 已执行（2026-12-21）：5 行引用改为归档注记（原 docs 文档已于 `01d4d0327` 删除）；`audit:compact` 登记滞后提示归零 |
 | P1-4 | `verify:clean` 未跑 + Windows 未验 | 复核：TS-LINT-DEBT 仅跑了本地 lint + closeout；无 `verify:clean` 重跑证据；`ci.yml` 无 Windows leg | 验证缺口 | S–M | Agent / owner | Phase 1 收口时跑一次 `verify:clean`；Windows 腿按 P1-5b 裁决 |
-| P1-5a | `server/petri.db` 历史空库对象 | 复核：`d87565a81` 已取消跟踪（`git ls-files` = 0），但历史对象仍在 Git 历史中 | 裁决 | S | owner | 建议：维持不清理（已入库历史不动） |
-| P1-5b | Windows CI 腿 + `test:changed` 入 CI | 复核：`ci.yml` 注释明写「Windows CI 腿待与 W3 假红治理同批补」「test:changed 仍待 W3 清存量红后接入」；W3 已清，条件已具备 | 裁决 | M | owner | 建议：先不做，维持登记（CI 成本与 provision 的 Windows 路径未验证） |
-| P1-5c | 分支策略与保护规则 | 复核（`gh api .../branches/main/protection`）：经典保护规则存在，必需检查 `stability`；直推账号可绕过；`COLLABORATION.md` 已注明「规则在而无强制」 | 裁决 | S | owner | 建议：维持现状并注明 |
-| P1-5d | K-26 EAR 上限冲突 | 复核：`scripts/lib/post-h9-k5-perf-matrix.mjs:150,153` 钉 `frozenRatio 40–45` 与 `targetPct===45`；当前 manifest `earPct=44.9%`，再资产化即越界判红 | 裁决 | S | owner | 建议：上调上限或改口径 |
-| P1-5e | root `react` / `@types/react` 归属 | 复核：`petri-copilot-ui` 的 `package.json` 已有 `react`/`react-dom`（peerDependencies），**缺 `@types/react`**；root `devDependencies` 有 `react`/`react-dom`/`@types/react`；`frontend/package.json` 自带一套。S-05b 结论=移除 root 即 `quality:types` 红（copilot-ui 源码类型解析回退 root） | 依赖治理 | S | Agent（独立仓） | copilot-ui 仓补 `@types/react` → check → commit → 更新 pin；host 再评估移除 root 的 react 三件 |
-| P1-6 | 交接文档收尾 | 复核：`next-phase-e2e-prompt-2026-12-20` registry 仍 active（D-CLASS 消费后应 completed / 归档） | 文档治理 | S | Agent | D-CLASS 收口时同步翻 completed |
+| P1-5a | `server/petri.db` 历史空库对象 | 复核：`d87565a81` 已取消跟踪（`git ls-files` = 0），但历史对象仍在 Git 历史中 | 裁决 | S | owner | **裁决（2026-12-21 用户「按照你的建议来」）：维持不清理**（已入库历史不动） |
+| P1-5b | Windows CI 腿 + `test:changed` 入 CI | 复核：`ci.yml` 注释明写「Windows CI 腿待与 W3 假红治理同批补」「test:changed 仍待 W3 清存量红后接入」；W3 已清，条件已具备 | 裁决 | M | owner | **裁决（2026-12-21）：先不做，维持登记**（CI 成本与 provision 的 Windows 路径未验证） |
+| P1-5c | 分支策略与保护规则 | 复核（`gh api .../branches/main/protection`）：经典保护规则存在，必需检查 `stability`；直推账号可绕过；`COLLABORATION.md` 已注明「规则在而无强制」 | 裁决 | S | owner | **裁决（2026-12-21）：维持现状并注明**（`COLLABORATION.md` 已注明「规则在而无强制」） |
+| P1-5d | K-26 EAR 上限冲突 | 复核：`scripts/lib/post-h9-k5-perf-matrix.mjs:150,153` 钉 `frozenRatio 40–45` 与 `targetPct===45`；当前 manifest `earPct=44.9%`，再资产化即越界判红 | 裁决 | S | owner | **裁决（2026-12-21）：上限 45→100**（只保物理边界；下限 40 / 阈值 40 / 45% 目标 / 真棘轮不变）；已改 `post-h9-k5-perf-matrix.mjs` + 测试 |
+| P1-5e | root `react` / `@types/react` 归属 | 复核：`petri-copilot-ui` 的 `package.json` 已有 `react`/`react-dom`（peerDependencies），**缺 `@types/react`**；root `devDependencies` 有 `react`/`react-dom`/`@types/react`；`frontend/package.json` 自带一套。S-05b 结论=移除 root 即 `quality:types` 红（copilot-ui 源码类型解析回退 root） | 依赖治理 | S | Agent（独立仓） | 已执行（2026-12-21）：copilot-ui 仓声明 `@types/react` devDependency（`3c9a464`）→ check 8/8 → 更新 pin → `gate:copilot-ui` PASS；host 移除 root 三件复测仍红（TS 经符号链接路径解析）→ 维持保留并登记 |
+| P1-6 | 交接文档收尾 | 复核：`next-phase-e2e-prompt-2026-12-20` registry 仍 active（D-CLASS 消费后应 completed / 归档） | 文档治理 | S | Agent | 已执行（2026-12-21，随 D-CLASS 收口）：`next-phase-e2e-prompt-2026-12-20` 翻 completed |
 
 ### 2.3 Phase 2 · UI 台账 6 条（triage：verified 524 / closed 19 / blocked 1 / live-missing 5，债=6）
 
@@ -116,3 +116,20 @@
 - 逐阶段：「开始 Phase 0」「开始 Phase 1」…
 - 整段预授权：「按 CLOSING-PLAN 顺序全部推进，遇到裁决点停下」。
 - 单项：「开始 P3-1」…
+
+## 6. 执行记录（2026-12-21）
+
+### Phase 0 · 止血与清账（已完成）
+
+- **0-A D-CLASS-MECHANICAL-REALIGN-2026-12-20 收口**（`977560124`）：backlog C-47/C-56 行状态归位；living plan §D 四项标已归位 + 执行建议第 1 条销号；§A2/§B 滞后词只登记不改判；HK-01 `test/backlog-status-alignment.test.mjs` 5/5（红→绿）；`next-phase-e2e-prompt-2026-12-20` 翻 completed；closeout PASS。证据 `acceptance/d-class-mechanical-realign-2026-12-20/`。
+- **0-B CI-FIX**（`b62122e2d`）：`scripts/repo-isolation-gate.mjs` host-sdk 侧快照缺失补 CI 不可比分支（完整检出仍硬判缺失）；HK-01 `test/repo-isolation-ci-provision.test.mjs` 2/2（红→绿）；`test/cross-layer-stability-2026-12-19.test.mjs` 台账断言改为活跃台+归档台合查；closeout PASS。证据 `acceptance/ci-repo-isolation-fix-2026-12-21/`。
+- push `origin/main` → `b62122e2d`；CI run `50738733467` 结果见收口笔录。
+
+### Phase 1 · 台账与门禁硬化（进行中）
+
+- 1-1 台账自稳：`audit:compact` 自动分诊 15 行归档（`docs/archive/checkpoints/audit-log-compact-2026-12-21.md`）。
+- 1-2 backlog 队列归位：5 行 stale 终态行搬入「2026-12-21 队列归位」；2c/2d/蓝图 W2/7+ 状态格更新为复核结论；队列留 6 行（部分清偿/候选/观察）。
+- 1-3 5 条删除文档引用改为归档注记；`audit:compact --dry-run` 登记滞后提示 0。
+- 1-5a~d 裁决落地（用户 2026-12-21「按照你的建议来」）：petri.db 维持不清理 / Windows CI 腿先不做 / 分支策略维持并注明 / K-26 上限 45→100（代码 + 测试已改）。
+- 1-5e copilot-ui 仓声明 `@types/react` devDependency（commit `3c9a464`，pin 更新，`gate:copilot-ui` PASS）；host root react 三件复测仍红 → 维持保留并登记。
+- 1-4 `verify:clean` 与 1-6/1-7 见本包收口笔录。

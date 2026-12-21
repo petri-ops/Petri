@@ -10270,6 +10270,25 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "phase1-ledger-hardening-2026-12-21",
+      "note": "PHASE1-LEDGER-HARDENING-2026-12-21：Phase 1 台账与门禁硬化（backlog 队列 stale 归位 + AUDIT-LOG 删除文档引用归档注记 + K-26 EAR 上限 45→100 + copilot-ui @types/react 声明/pin）；契约=test/ledger-hardening.test.mjs；证据 acceptance/phase1-ledger-hardening-2026-12-21/。",
+      "patterns": [
+        "test/ledger-hardening.test.mjs",
+        "acceptance/phase1-ledger-hardening-2026-12-21/**",
+        "docs/pending-work-backlog.md",
+        "scripts/lib/post-h9-k5-perf-matrix.mjs",
+        "test/post-h9-k5-perf-evidence.test.mjs",
+        "copilot-ui-repo.pin.json"
+      ],
+      "tests": [
+        "test/ledger-hardening.test.mjs",
+        "test/post-h9-k5-perf-evidence.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

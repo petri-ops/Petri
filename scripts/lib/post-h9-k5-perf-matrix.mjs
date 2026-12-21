@@ -147,7 +147,10 @@ export function adjudicatePerfMatrix(input) {
   // K-26 演进（R2 清偿批 S8，2026-11-21）：冻结语义=「禁缩分母 + 比值随 sanctioned 重锚演进」。
   // 11-04 冻结值 871/2013/43.3 → 2026-11-21 sanctioned build-manifest 重锚 1317/3078/42.8
   // （分母只增=合规方向；缩分母仍判红；阈值 40 / 45% 目标 / 真棘轮不变——不放宽判据）。
-  if (!(e.denominator >= 2013 && e.frozenRatio >= 40 && e.frozenRatio <= 45)) issues.push('K-26: EAR 分母缩水或比值越界（禁缩分母；比值=重锚真值 42.8）');
+  // 2026-12-21 裁决（CLOSING-PLAN P1-5d · 用户「按照你的建议来」）：原 frozenRatio<=45 上限与
+  // 「分子随资产化只增」语义冲突（真实资产化越过 45% 会被判越界）→ 上限改为 100（只保物理边界），
+  // 下限 40 / 阈值 40 / 45% 目标 / 真棘轮均不变。
+  if (!(e.denominator >= 2013 && e.frozenRatio >= 40 && e.frozenRatio <= 100)) issues.push('K-26: EAR 分母缩水或比值越界（禁缩分母；比值=重锚真值）');
   if (!(e.threshold === 40 && e.formulaUnchanged)) issues.push('K-26: 阈值或公式被改写（不得改数字凑达标）');
   if (e.ratchetManifest !== true) issues.push('K-26: EAR 对 manifest 记录值的真棘轮被移除（L0-3）');
   if (e.targetPct !== 45) issues.push('K-26: 45% 目标被改写');

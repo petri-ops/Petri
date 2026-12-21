@@ -157,12 +157,23 @@ test('负测 K-25：删一条通道 / 缩总数 → 判红', () => {
 // ---- K-26 EAR ----
 test('K-26：EAR 分母只增不减（≥2013）、比值=重锚真值域、阈值 40 与公式零改动，manifest 真棘轮在场（L0-3）', () => {
   assert.ok(truth.ear.denominator >= 2013, `分母 ${truth.ear.denominator} 不得低于冻结 2013（禁缩分母）`);
-  assert.ok(truth.ear.frozenRatio >= 40 && truth.ear.frozenRatio <= 45, `比值 ${truth.ear.frozenRatio}`);
+  // 2026-12-21 裁决（CLOSING-PLAN P1-5d）：上限 45→100（资产化只增不再越界）；下限 40 不变。
+  assert.ok(truth.ear.frozenRatio >= 40 && truth.ear.frozenRatio <= 100, `比值 ${truth.ear.frozenRatio}`);
   assert.ok(truth.ear.assetized >= 871, '分子随资产化只增');
   assert.equal(truth.ear.threshold, 40);
   assert.equal(truth.ear.formulaUnchanged, true);
   assert.equal(truth.ear.ratchetManifest, true);
   assert.equal(truth.ear.targetPct, 45);
+});
+
+test('K-26 演进（2026-12-21）：资产化越过 45% 不判越界；缩分母 / <40 / 改阈值 / 移除棘轮仍红', () => {
+  const grown = tamper({ ear: { ...truth.ear, frozenRatio: 45.2, assetized: truth.ear.assetized + 10 } });
+  assert.equal(grown.ok, true, `EAR 越过 45% 不应判越界：${grown.issues.join(' / ')}`);
+  mustRed(tamper({ ear: { ...truth.ear, frozenRatio: 39.9 } }), 'K-26');
+  mustRed(tamper({ ear: { ...truth.ear, frozenRatio: 100.1 } }), 'K-26');
+  mustRed(tamper({ ear: { ...truth.ear, denominator: 1900 } }), 'K-26');
+  mustRed(tamper({ ear: { ...truth.ear, threshold: 43 } }), 'K-26');
+  mustRed(tamper({ ear: { ...truth.ear, ratchetManifest: false } }), 'K-26');
 });
 
 test('负测 K-26：缩分母凑 45% / 改阈值凑达标 / 移除真棘轮 → 判红', () => {

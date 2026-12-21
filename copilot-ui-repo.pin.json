@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "copilot-ui-repo-pin",
   "repo": "../petri-copilot-ui",
-  "commit": "8184f446b3230e72d030e065b383749d2d52230d",
+  "commit": "3c9a464c4453064b1a2f9445f18e673c939edced",
   "tag": "v0.1.0",
   "packagesDir": "host/packages",
   "packages": {
