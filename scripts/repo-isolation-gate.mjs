@@ -150,7 +150,15 @@ function verifySnapshotAgainstKernel({ hostDir, lockInfo, kernelDir, kernelPinCo
   for (const [groupName, groupFiles] of Object.entries(lock.groups || {})) {
     for (const [rel, expected] of Object.entries(groupFiles || {})) {
       const abs = path.join(hostDir, rel);
-      if (!fs.existsSync(abs)) { violations.push(`host-sdk 快照缺失 ${rel}`); continue; }
+      if (!fs.existsSync(abs)) {
+        // CI 供给态仅含 packages/：host-sdk 的 docs/ 快照文件（如 ORCH-2 ADR）不在包 tarball 内，
+        // 且 kernel 侧同路径也不在（无 .git 且文件缺失）→ 与 kernel 侧同语义走不可比；
+        // 完整检出（kernel 有 .git 或 kernel 侧文件在场）仍硬校验缺失。
+        const kernelHas = fs.existsSync(path.join(kernelDir, rel));
+        if (!kernelGit && !kernelHas) { uncomparable += 1; continue; }
+        violations.push(`host-sdk 快照缺失 ${rel}`);
+        continue;
+      }
       if (sha256(fs.readFileSync(abs)) !== expected) { violations.push(`host-sdk 快照被修改 ${rel}（sha256 != vendor.lock）`); continue; }
       let kernelBuf = null;
       if (kernelGit) {

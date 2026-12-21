@@ -87,7 +87,14 @@ test('六件套回写 + 证据落盘', () => {
   const plan = read(d.path);
   assert.match(plan, /S-01[^\n]*已收口/, 'plan 台账 S-01 已收口');
   assert.match(read('docs/README.md'), /cross-layer-stability-plan-2026-12-19\.md/);
-  assert.match(read('docs/AUDIT-LOG.md'), /CROSS-LAYER-STABILITY-2026-12-19/);
+  // audit:compact 会把旧链行轮转进 archive/checkpoints：活跃台 + 归档台合起来查（轮转不改写历史）。
+  const auditCorpus = [
+    read('docs/AUDIT-LOG.md'),
+    ...fs.readdirSync(path.join(ROOT, 'docs', 'archive', 'checkpoints'))
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => read(`docs/archive/checkpoints/${f}`)),
+  ].join('\n');
+  assert.match(auditCorpus, /CROSS-LAYER-STABILITY-2026-12-19/, 'AUDIT-LOG（活跃或归档）记录 CROSS-LAYER-STABILITY');
   assert.match(read('docs/next-steps-roadmap.md'), /CROSS-LAYER-STABILITY-2026-12-19/);
   assert.match(read('docs/project-workspace-handoff.md'), /CROSS-LAYER-STABILITY-2026-12-19/);
   for (const f of ['REPORT.md', 'hk01-red.txt', 'hk01-green.txt', 'targeted-tests.txt']) {
