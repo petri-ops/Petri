@@ -134,3 +134,10 @@
 - 1-5e copilot-ui 仓声明 `@types/react` devDependency（commit `3c9a464`，pin 更新，`gate:copilot-ui` PASS）；host root react 三件复测仍红 → 维持保留并登记。
 - 1-4 `verify:clean`：纯临时 clone（无兄弟仓供给）红于 quality:lint 117 errors——根因是 `host/packages/*` 相对符号链接在 /tmp 无兄弟仓、copilot-ui 类型解析失败（非代码债）；按 CI 同口径 provision 7 兄弟仓后全新 checkout 重跑 CI 静态门 30/30 exit 0（证据 `acceptance/phase1-ledger-hardening-2026-12-21/verify-clean.txt`）。
 - 1-6/1-7：`next-phase-e2e-prompt-2026-12-20` 已随 D-CLASS 收口翻 completed；Phase 1 收口。
+
+### Phase 2 · UI 债清零（已完成）
+
+- 复核发现 UI-513（L6-2 横幅）、UI-534（McpPolicyEditor 已接线）、UI-725（代码已合入）为台账滞后，非未交付。
+- UI-521 判据审定 verified（非可见 UI 面）；UI-723/719/725/513 实机 flow `ui-debt-live` 判据 PASS（11/11）；UI-534 判据审定 + 实机空态（带 server policy 控件实机腿不可达如实登记）。
+- `npm run ui:audit:triage`：verified 530 / closed 19 / **债 0**；证据 `acceptance/ui-debt-clearance-2026-12-21/`。
+- 下一步 Phase 3（产品候选：A1 扩面 / B2 间距 token / 视觉逐屏改版 / A5 U 类 / 设置 B1b / BIO-7·PL-7 池）。

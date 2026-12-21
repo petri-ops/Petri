@@ -32,8 +32,8 @@ export const INLINE_DEBT_FILES = Object.freeze([
 // 不再让本门假红，篡改 triage 读数仍会与本活源上限不一致而判红。
 const TRIAGE = JSON.parse(fs.readFileSync(path.join(ROOT, 'acceptance/block-332/ui-ledger-triage.json'), 'utf8'));
 export const DEBT_CEILING = Object.freeze({
-  liveMissing: TRIAGE.counts['live-missing'],
-  blocked: TRIAGE.counts.blocked,
+  liveMissing: TRIAGE.counts['live-missing'] ?? 0,
+  blocked: TRIAGE.counts.blocked ?? 0,
   total: TRIAGE.debt,
 });
 

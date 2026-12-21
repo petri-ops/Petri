@@ -1,50 +1,17 @@
 {
-  "generatedAt": "2026-12-18T02:45:54.485Z",
+  "generatedAt": "2026-12-21T06:52:56.462Z",
   "ledger": "docs/ui-productization-audit.md",
   "sections": 549,
   "uniqueIds": 540,
   "counts": {
-    "verified": 524,
-    "blocked": 1,
-    "live-missing": 5,
-    "closed": 19
+    "verified": 530,
+    "closed": 19,
+    "live-missing": 0,
+    "blocked": 0
   },
-  "debt": 6,
-  "liveMissing": [
-    {
-      "id": "UI-723",
-      "deps": [],
-      "title": "全景修复 S4 首屏重依赖懒加载与 CSP 端口（2026-11-24 **in_progress**；BLOCK-511 S4；行为/性能面，零可见观感变化）"
-    },
-    {
-      "id": "UI-719",
-      "deps": [],
-      "title": "断点档位收敛 17→4 档单源（2026-11-21 **in_progress**；UI 轨，R2 清偿批 S6b/P0-2 · U-04 预授权执行，行为基线同套绿，观感零代签"
-    },
-    {
-      "id": "UI-513",
-      "deps": [],
-      "title": "跨端偏好同步失败可见化（**RW-02 d 档改判 2026-10-30：UI 面尚未交付（设置面消费属下一批待办）——改判为待交付登记，非已交付未验证**（2026-10-17 "
-    },
-    {
-      "id": "UI-521",
-      "deps": [],
-      "title": "外观偏好缓存单源（**RW-02 d 档改判 2026-10-30：非可见 UI 面（台账自认零交互变化）——drift 单测即证据，移出 UI 实机腿验收域**（2026-10-"
-    },
-    {
-      "id": "UI-534",
-      "deps": [],
-      "title": "MCP 服务货架治理状态（**RW-02 d 档改判 2026-10-30：契约/类型完成、UI 控件未交付——改判为待交付登记，非已交付未验证**（2026-10-20 **in"
-    }
-  ],
-  "blocked": [
-    {
-      "id": "UI-725",
-      "deps": [],
-      "external": true,
-      "title": "背景水印可替换设置（2026-11-25 **in_progress**；独立 worktree `petri-ops/watermark-swap`）"
-    }
-  ],
+  "debt": 0,
+  "liveMissing": [],
+  "blocked": [],
   "unknown": [],
   "duplicateOpenIds": []
 }

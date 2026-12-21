@@ -87,6 +87,12 @@ export function triageLedger(text) {
   }
 
   const counts = rows.reduce((acc, r) => ((acc[r.bucket] = (acc[r.bucket] || 0) + 1), acc), {});
+  // 2026-12-21 PHASE2-UI-DEBT：债清零后 live-missing/blocked 桶缺席会让下游读数取到 undefined→NaN；
+  // 四桶键恒在场（0 也显式输出），消费方不必猜键是否存在。
+  if (counts.verified === undefined) counts.verified = 0;
+  if (counts.closed === undefined) counts.closed = 0;
+  if (counts['live-missing'] === undefined) counts['live-missing'] = 0;
+  if (counts.blocked === undefined) counts.blocked = 0;
   const ids = new Map();
   for (const row of rows) {
     const list = ids.get(row.id) ?? [];

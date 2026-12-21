@@ -39,3 +39,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-21T05:59:32.120Z -->
 最后更新：2026-12-19（✅ **TS-LINT-DEBT 版本钉定（owner 裁决「钉」）**：`typescript-eslint` 由 `^8.70.0` 钉为 `8.75.0`（= package-lock 已解析版本；其直接依赖 @typescript-eslint/eslint-plugin / parser / typescript-estree / utils 均本身 exact 8.75.0，meta 钉定即全套冻结）；`package.json` + `package-lock.json` root 同步；本地 `eslint frontend/src --no-cache --quiet` 0 errors、`quality:lint` PASS；`closeout` 全绿；证据 `acceptance/ts-lint-debt-2026-12-19/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-21T06:49:25.159Z -->
+最后更新：2026-12-19（✅ **KNOWN-RED-CLEANUP-2026-12-19 收口（既有红清零 · 当前状态）**：用户发令「那就搞完吧」→ KR-01 `test/host-sdk-h5.test.mjs` 路径断言（`../../host/packages/...`）+ `test/upg-p0-05-product-convergence.test.mjs` deferred 10 项（2026-12-17 实机翻 verified，证据白名单校验）stale 归位；KR-02 `knip-ratchet --update` 249→247 键；KR-03 `test/perf-baseline.json` coreSha 重锚 `73efa42a445ece55`（阈值/容差/场景/中位数零改动；跨主机 skipped-not-judged）；KR-04 `block351-build-manifest` 重锚 884/2013=43.9%（3 批历史证据资产化 + 新证据 5 文件分母回 ≥2013；K-26 保持；`block351-ear --gate` PASS）；HK-01 `test/known-red-cleanup-2026-12-19.test.mjs` 5/5（红→绿）+ 定向测试 + closeout 全绿（报告级 perf/ear 转绿）；证据 `acceptance/known-red-cleanup-2026-12-19/`。G0 永久 maintained · G1 进行中（六序按令推进）。）

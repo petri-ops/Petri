@@ -18,6 +18,7 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui-d2-geometry-live.cjs",
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui-d4-a11y-live.cjs",
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui-769-770.cjs",
+        ".agents/skills/petri-dev-infra/dev-verify/flows/ui-debt-live.cjs",
         "acceptance/block-449/evidence/verify-deliverables.mjs",
         "libs/**/*.js"
       ]

@@ -10289,6 +10289,23 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "phase2-ui-debt-2026-12-21",
+      "note": "PHASE2-UI-DEBT：Phase 2 UI 债 6 条清零（UI-521/723/719/725/513/534 → verified；triage 债 6→0）；flow ui-debt-live（CDP 9223 实机 11/11）；证据 acceptance/ui-debt-clearance-2026-12-21/。",
+      "patterns": [
+        ".agents/skills/petri-dev-infra/dev-verify/flows/ui-debt-live.cjs",
+        "acceptance/ui-debt-clearance-2026-12-21/**",
+        "docs/ui-productization-audit.md",
+        "acceptance/block-332/ui-ledger-triage.json",
+        "test/ui-debt-clearance.test.mjs"
+      ],
+      "tests": [
+        "test/ui-debt-clearance.test.mjs"
+      ],
+      "commands": [
+        "ui-audit"
+      ]
     }
   ]
 }

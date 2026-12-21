@@ -19,7 +19,7 @@
 ## 验证
 
 - HK-01：红态 4 fail / 1 pass（`hk01-red.txt`）→ 绿态 5/5（`hk01-green.txt`）。
-- `docs:check` PASS（292）；`docs:reconcile` 0 候选；`test:changed` 0 fail；`ui:audit:check` PASS；`hygiene:check` PASS；`closeout` 见 `closeout.txt`。
+- `docs:check` PASS（292）；`docs:reconcile` 0 候选；`test:changed` 0 fail；`ui:audit:check` PASS；`hygiene:check` PASS；`closeout` 见 `closeout.txt.gz`。
 - 证据：`acceptance/d-class-mechanical-realign-2026-12-20/`（REPORT.md / hk01-red.txt / hk01-green.txt / closeout.txt）。
 
 G0 永久 maintained · G1 进行中（六序按令推进）。

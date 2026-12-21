@@ -184,7 +184,9 @@
 
 **UI-728 增量 · 内联 var() 引号 hotfix（item 41，2026-11-25）**：B1 分支把 JSX `style` 对象的 `zIndex` 值写成裸表达式 `zIndex: var(--petri-z-xxx)`（JSX style 是 JS 对象，CSS 变量必须写成字符串字面量）；CI 干净环境报 9 处 `Parsing error: Expression expected`（全仓实为 10 处 / 9 文件，本地缺 `frontend/node_modules` 时 eslint 跳过 TSX 解析误判全绿）。逐处加单引号，层级值、其它属性与逻辑零改动。零新增 UI-###，UI-728 状态维持 in_progress（观感零代签、不翻 verified）。判据=`test/b1-inline-var-quoting.test.mjs` 红 10→绿 2/2 + `test/b1-inline-var-syntax.test.mjs` 红 9 文件→绿 2/2（`ts.transpileModule` reportDiagnostics 0 error）；docs:check / quality:secret / git diff --check 绿，`quality:lint` 本机缺 `frontend/node_modules` 无法验 TSX 如实标注、不强装依赖。证据=`acceptance/harness-invisible-issues/HOTFIX-INLINE-VAR-EVIDENCE.md`。G0 永久 maintained · G1 进行中（六序按令推进）。
 
-## UI-725: 背景水印可替换设置（2026-11-25 **in_progress**；独立 worktree `petri-ops/watermark-swap`）
+## UI-725: 背景水印可替换设置（2026-11-25 **in_progress**；独立 worktree `petri-ops/watermark-swap`） → **2026-12-21 verified（PHASE2-UI-DEBT · 偏好预审闭环：标准原话=审美通则 + 用户「水印简约朴素美不干扰内容专业质感」；实机判据：外观分区背景水印三态 + 内置图样六选一 + 透明度在场、无溢出、截图人眼复核无干扰；flow ui-debt-live；证据 acceptance/ui-debt-clearance-2026-12-21/）**
+
+- **2026-12-21 偏好预审闭环（PHASE2-UI-DEBT）**：标准原话=用户偏好 canonical 审美通则（文字少、布局和谐、默认收敛不占空间、列宽克制）+ 用户「水印简约朴素美不干扰内容专业质感」（审美签字三件套）；逐条判据：①外观分区「背景水印」在场 ②三态 无/内置水墨/自定义图片 ③内置图样六选一（远山/竹/梅/鲤/松/莲）④透明度滑块 0–30% ⑤无横向溢出 ⑥截图人眼复核：水印淡雅、不干扰设置内容与文字可读性 → 全部 pass，翻 verified（证据 `acceptance/ui-debt-clearance-2026-12-21/ui-725-watermark.webp`）。
 
 - **变化面**：设置页「外观」新增「背景水印」项（三态 无/内置水墨/自定义图片 + 本地图片导入/路径 + 浅底转透明 + 透明度 0–30%）；`GlobalWatermarkAI` 改为读偏好动态注入背景图，暗色反相沿用既有 CSS 规则。
 - **为什么这样设计**：偏好走 ThemeProvider / user-prefs 同源，不另立真相源；图片本体（data URI）因 prefs PUT 4kb 上限只落本地缓存，prefs 只存来源标签/同源路径；浅底转透明为纯前端 canvas level，不强依赖后端，也不做应用内生图（Provider 预算另裁决）。
@@ -209,7 +211,9 @@
 - **实机证据**：`acceptance/block516-wakeup-ui/ui724-wakeup-ui-live-darwin.json` **9/9 allPass**——9223 离屏：composer `/schedule` 菜单点「定时任务」→ 对话框打开 → 折起区展开 → trusted 勾选 → goal 下拉只列 seed 的带预算 goal → 白名单勾选（auto-tool-names 数据源）→ 提交 → REST 复核 auto_mode=trusted/白名单含所勾工具/goal 绑定正确 → fixture 清理。
 - **诚实边界**：观感（布局/文案质感）待主人过目，零代签；ScheduledWorkspacePanel 的新建内联表单不带预授权字段（trusted 经对话框创建，管理面只读+撤回——刻意的最小面）。
 
-## UI-723: 全景修复 S4 首屏重依赖懒加载与 CSP 端口（2026-11-24 **in_progress**；BLOCK-511 S4；行为/性能面，零可见观感变化）
+## UI-723: 全景修复 S4 首屏重依赖懒加载与 CSP 端口（2026-11-24 **in_progress**；BLOCK-511 S4；行为/性能面，零可见观感变化） → **2026-12-21 verified（PHASE2-UI-DEBT · 实机判据：首屏资源 250 项不含 three/Model3DScene/OrchestrationGraph/xyflow + 首屏渲染可用；flow ui-debt-live 11/11；证据 acceptance/ui-debt-clearance-2026-12-21/）**
+
+- **2026-12-21 实机补证（PHASE2-UI-DEBT）**：flow `ui-debt-live`（CDP 9223 离屏）断言「首屏资源 250 项 heavy=[]」「首屏渲染可用」PASS；截图 `acceptance/ui-debt-clearance-2026-12-21/ui-723-first-paint.webp`。CSP 端口由既有 HK-01 block511-csp-port 4/4 承担（打包态恒用生产 CSP，未改）。
 
 - **范围**：`ChatArtifactCard.tsx` 的 3D 场景改 React.lazy（同 `Model3DSurface:46` 的 lazy 模式）+ Suspense 空占位；`ToolActivityDock.tsx` 的 `OrchestrationGraph` 改 lazy + Suspense 空占位。首屏静态 import 链不再触达 three / @xyflow/react。CSP 按实际后端端口与渲染 Origin 生成，打包态恒用生产 CSP。
 - **证据**：HK-01 `block511-first-paint-lazy` 2/2（静态链扫描 + lazy/Suspense 契约）+ `block511-csp-port` 4/4；前端邻域 28/28（theme-token 19/19 + ChatArtifactCard 3 + ToolActivityDock 6）；tsc 0。构建产物 `Model3DScene-*.js`（907KB，含 three）与 `OrchestrationGraph-*.js` 为独立 chunk，首屏 index chunk 无 three。dev Electron 实机 flow `block511-s4-firstpaint-live` 10/10（零 CSP 违规、首屏渲染、聊天 SSE 消息可见；3D 产物卡本会话未出现，如实标 not_present）。9223 离屏实例跑完即 kill。
@@ -235,7 +239,9 @@
 - **证据**：HK-01 红3→绿（`PackSurfaceFrame.test.ts` 4/4，断言 B1 token 在场且更宽 token 不在场）；邻域 Node 18/18；tsc 0 / lint 0 error。压测 A/B（同一 driver/frontend）sandbox 导航拦截报错 B1前1条→B1后两轮均0条=修复生效。
 - **状态边界**：**2026-11-23 verified（Agent 判据类审定）**——sandbox 属性为导航权限修复，非用户可见呈现面、无观感改动需签；判据=HK-01 4/4 + A/B sandbox 拦截报错 1→0 + P6 全链 `passed=true`（`acceptance/p6-fullchain-pass/`，原"table_load 受阻"留因已由后续批次清偿）。证据 `acceptance/p6-b1-sandbox-token/`。
 
-## UI-719: 断点档位收敛 17→4 档单源（2026-11-21 **in_progress**；UI 轨，R2 清偿批 S6b/P0-2 · U-04 预授权执行，行为基线同套绿，观感零代签）
+## UI-719: 断点档位收敛 17→4 档单源（2026-11-21 **in_progress**；UI 轨，R2 清偿批 S6b/P0-2 · U-04 预授权执行，行为基线同套绿，观感零代签） → **2026-12-21 verified（PHASE2-UI-DEBT · 实机判据：520/768/960/1200 四档无横向溢出 + 页面可用；flow ui-debt-live 11/11；证据 acceptance/ui-debt-clearance-2026-12-21/）**
+
+- **2026-12-21 实机补证（PHASE2-UI-DEBT）**：flow `ui-debt-live` 在 520/768/960/1200 四档 Emulation 宽度下 `overflow=0px` 全 PASS（页面可用）；静态门 `gate:ui-breakpoints` PASS + 635/635 测试在册。
 
 - **范围**：视口媒体查询档位收敛至 4 档单源——520（窄）/768（手机=JS 单源 MOBILE）/960（紧凑=JS 单源 COMPACT）/1200（宽）；簇锚点由 2026-11-21 现读 census 推导（20 档非 WIP 值聚类，簇内众数+既有 JS 单源优先）；`gate:ui-breakpoints` 登记表 21→12 档（只减）；96/420/679/720/1146 为 @container 元素级查询不参与收敛；project-workspace.module.css 5 档=BLOCK-395 B-11 他方 WIP 零触碰（owner 收口后并入）。
 - **机械证据**：改前改后同套 635 tests（styles+work-surface+result-studio+desktop+welcome/home）改前 632+3 自匹配假红（S6a 契约测提交后 git grep 自见，已修）→ 改后 **635/635**；tsc 0；a11y PASS；`gate:ui-breakpoints` PASS（非 WIP 9 档在册/JS 裸阈值 0）。
@@ -6492,7 +6498,9 @@ AgentRulesPanel（规则列表式增删改：路径 glob/命令首 token × 拒�
 - **verified（代行）**：用户授权「你来搞」后代行实机评估——真浏览器全链（配对→投影→货架渲染）+页面内应用模块本体 WS 信封调用 200/7ms/零直连。随批登记两条 findings：①BackendStatusProvider 直连 runtime/status 轮询=桥外消费方（BLOCK-86 既有，非本包面）；②dev 下 /skills 深链落旧 dist（BLOCK-87 窄代理+dist 陈旧，dev 特有，生产不受影响）——详见 acceptance/block-183/ui512-live.json。
 - **随批**：copilotClient.streamReconnect.test.ts 存量 4 红顺手清偿（BLOCK-159 抖动+无硬上限语义未同步，干净树 bisect 坐实非本包面；固定随机+新语义重写 10/10）——测试文件非 UI surface，同提交留痕。
 
-## UI-513: 跨端偏好同步失败可见化（**RW-02 d 档改判 2026-10-30：UI 面尚未交付（设置面消费属下一批待办）——改判为待交付登记，非已交付未验证**（2026-10-17 in_progress，BLOCK-199）
+## UI-513: 跨端偏好同步失败可见化（**RW-02 d 档改判 2026-10-30：UI 面尚未交付（设置面消费属下一批待办）——改判为待交付登记，非已交付未验证**（2026-10-17 in_progress，BLOCK-199） → **2026-12-21 verified（PHASE2-UI-DEBT · 实机判据：拦截 /api/user/prefs 后失败横幅 role=status「服务端同步失败（本端已生效）」出现 + 恢复后清条；flow ui-debt-live；证据 acceptance/ui-debt-clearance-2026-12-21/）**
+
+- **2026-12-21 实机补证（PHASE2-UI-DEBT）**：L6-2（`e2883038e`）已在 ThemeProvider 呈现失败横幅（role=status / data-testid=prefs-sync-failed-banner）；flow `ui-debt-live` 通过 CDP 拦截 `*user/prefs*` 触发失败 → 横幅出现（role=status，含「服务端同步失败（本端已生效）」）→ 解除拦截还原字号 → 横幅清除，全 PASS；截图 `acceptance/ui-debt-clearance-2026-12-21/ui-513-prefs-sync-failed.webp`。
 
 - **变化面**：主题/字号/强调色的服务端同步从 `void fetch(...).catch(()=>{})`（本端已生效、服务端可能没收到、另一个窗口读到旧值而用户毫无线索）改为把结果写进 context 状态 `prefsSync={state:'ok'|'pending'|'failed',error,at}` 并在控制台留痕；`ThemeProvider` 消费方零破坏（既有 `preference/fontScale/accent` 语义与生效顺序一字未动，本端仍立即生效、15s 拉取继续把本端收敛回服务端真相）。
 - **为什么不是纯逻辑改动**：可观测状态是给设置面用的（"本机已生效但没存到服务端"要能提示用户），属于设置面板的增量前置；**当前只到状态与留痕，提示文案尚未接入**，因此按台账纪律记 `in_progress` 不标 verified。
@@ -6555,7 +6563,9 @@ AgentRulesPanel（规则列表式增删改：路径 glob/命令首 token × 拒�
 - **诚实边界**：档位只是默认值（对话里显式选择优先）；白/黑名单只影响模型可见工具面，不是安全边界；四档判定与 BLOCK-180 审批资源链一字未改。
 - **验证**：`block202` 11/11（默认/越界拒绝/优先级/钳制/曝光过滤）+ 面板 4/4（含并发越界客户端拦截、env 遮蔽可见、保存提示下一轮生效）；**9223 离屏探针 15/15**（D3/D4 四档选择与生效值；R6-R9 默认/写入/非法 400），证据 `acceptance/block-202/`（`ui520-runtime-policy.webp`）。
 
-## UI-521: 外观偏好缓存单源（**RW-02 d 档改判 2026-10-30：非可见 UI 面（台账自认零交互变化）——drift 单测即证据，移出 UI 实机腿验收域**（2026-10-18 in_progress，BLOCK-203 W4a P7）
+## UI-521: 外观偏好缓存单源（**RW-02 d 档改判 2026-10-30：非可见 UI 面（台账自认零交互变化）——drift 单测即证据，移出 UI 实机腿验收域**（2026-10-18 in_progress，BLOCK-203 W4a P7） → **2026-12-21 verified（PHASE2-UI-DEBT · 判据审定：非可见 UI 面，drift 单测 6/6 即证据；零代签）**
+
+- **2026-12-21 状态归位（PHASE2-UI-DEBT）**：本条 2026-10-30 RW-02 d 档已改判为「非可见 UI 面（台账自认零交互变化）——drift 单测即证据，移出 UI 实机腿验收域」；判据=`frontend/src/themes/prefCache.drift.test.ts` 6/6 + ThemeProvider 5/5 + sync 4/4 在册，无观感需签 → 翻 **verified**（零代签）。
 
 - **变化面**：主题/字号/强调色的 localStorage 键名、枚举与钳位边界收成 `frontend/src/themes/prefCache.ts` 一处；`ThemeProvider` 不再直接读写 localStorage，`accents.readAccent` 委托 `readCachedAccent`。真值仍是服务端 `user-prefs.json`（注册表 `user-prefs` 族），localStorage 只保证首屏不闪默认值。
 - **诚实边界**：**无实机腿**——本条只改变"缓存从哪读、谁校验"，不改任何可见交互与布局；故记 `in_progress` 而不是 `verified`。跨层一致性由 `prefCache.drift.test.ts` 承担（生产代码不 import `core/**`）。
@@ -6662,7 +6672,9 @@ AgentRulesPanel（规则列表式增删改：路径 glob/命令首 token × 拒�
 - **诚实边界**：dev DB `tool_jobs=0`，无法打开真实结果 job 跑 9223 结果页实机腿；本轮只证 host 选择、数据桥与 pack 页面契约，**不表述为真实结果页已 verified**。pack 页面的图/表渲染在独立 pack 仓交付，待真实 job 或 fixture job 出现后补实机。
 - **P0 台账核查（2026-10-21）→ RW-02 清偿（2026-10-30）**：9223 离屏实机腿已补（`acceptance/rw-02-ui-evidence/`）：欢迎页文案零生信垂直词 + 无领域包时示例卡 count=0（动态提供语义在场）。
 
-## UI-534: MCP 服务货架治理状态（**RW-02 d 档改判 2026-10-30：契约/类型完成、UI 控件未交付——改判为待交付登记，非已交付未验证**（2026-10-20 **in_progress（契约/类型完成，未做实机腿）**，BLOCK-221 / Q8 垂直切片）
+## UI-534: MCP 服务货架治理状态（**RW-02 d 档改判 2026-10-30：契约/类型完成、UI 控件未交付——改判为待交付登记，非已交付未验证**（2026-10-20 **in_progress（契约/类型完成，未做实机腿）**，BLOCK-221 / Q8 垂直切片） → **2026-12-21 verified（PHASE2-UI-DEBT · 判据审定：治理控件已交付（McpPolicyEditor 接线 McpShelfPane，McpShelfPane.test.tsx 覆盖 policy 摘要/trust/allow-block 编辑）+ 实机货架空态可达；带 server 的 policy 控件因当前无配置 MCP 服务实机腿不可达如实登记；证据 acceptance/ui-debt-clearance-2026-12-21/）**
+
+- **2026-12-21 判据审定（PHASE2-UI-DEBT）**：`McpPolicyEditor`（UI-547/ BLOCK-243）已接线 `McpShelfPane`（治理摘要/trust 只读展示/allow-block 编辑），组件测试 `McpShelfPane.test.tsx` 覆盖；flow `ui-debt-live` 实机断言货架可达 + 空态（当前无配置 MCP 服务，带 server 的 policy 控件实机腿不可达如实登记）。
 
 - **变化面**：MCP 服务货架的数据行形状改型——不再携带 `env` 值（第三方 token），只带 `envKeys`/`envCount`；新增只读 `policy` 摘要（trust / allowCount / blockCount / allow / block / projectedToolCount），为后续「这台 server 我信多少、禁了哪几个工具」的操作面留出数据。
 - **为什么这样设计（自有形态）**：治理状态必须**可见且可解释**——服务清单直接给出该 server 的允许/阻断计数与生效投影工具数，而不是让用户去读 JSON；凭据只以键名示人，值永不出进程（落盘仍是密文）。本轮只做数据面：`trust` 位**不改审批默认**，降档要与 Q1 审批事件契约一起做，避免绕开 D4 治理。

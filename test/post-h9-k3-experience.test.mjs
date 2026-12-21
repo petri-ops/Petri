@@ -145,9 +145,9 @@ test('负测 E 类：伪造人眼签字 → 判红（Agent 不得代答）', () 
   mustRed(tamper({ humanEyeRouteSigned: true }), 'K-15');
 });
 
-test('负测 K-15：把人眼桶洗小 → 判红', () => {
-  // 2026-12-18 UI-LEDGER-RECONCILE：canonical blocked 桶已由 15 清到 1；负测改为把 blocked 再洗小 1 并同步洗小 debt。
-  const blocked = Math.max(0, DEBT_CEILING.blocked - 1);
+test('负测 K-15：人眼桶非零 / 分桶不自洽 → 判红', () => {
+  // 2026-12-21 PHASE2-UI-DEBT：canonical debt 已清零（0/0/0）；负测改为 blocked 桶非零（与 ceiling 不一致即红）。
+  const blocked = DEBT_CEILING.blocked + 1;
   mustRed(tamper({ triage: { ...truth.triage, counts: { ...truth.triage.counts, blocked }, debt: DEBT_CEILING.liveMissing + blocked } }), 'K-15');
 });
 
