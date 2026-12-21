@@ -4,7 +4,7 @@
  * 契约（CI-RECHECK §2 完成标准第二分支：provision 转绿 + 绿后披露新红按归属另立包）：
  *  1) provision 转绿证据在场：run 692(579d149af) provision 失败 404；
  *     run 50333798512(d549b9086, 上传后新 push) provision success；
- *  2) 新红归属：hygiene:check 5 条 host/packages 死链（指向 CI 未 provision 的 4 个 sibling 仓），
+ *  2) 新红归属：hygiene:check 5 条 vendor 死链（指向 CI 未 provision 的 4 个 sibling 仓），
  *     本地 hygiene:check PASS → CI-only，归属 MAIN-REPO-EXTRACT 后 7 仓 vs provision 仅 3 仓；
  *  3) 另立包：docs/ci-provision-hygiene-plan-2026-12-18.md 存在且 status=planned、
  *     明确 owner 发令门槛 + 外部镜像上传、未开工；
@@ -44,7 +44,7 @@ test('provision 转绿证据在场（run 692 失败 / run 50333798512 provision 
 test('新红归属：5 条死链 + 本地 PASS → CI-only，归属 7 仓 vs provision 3 仓', () => {
   const report = read('acceptance/ci-recheck-2026-12-18/REPORT.md');
   for (const link of ['copilot-ui', 'electron-backend', 'electron-security', 'pack-sdk', 'skill-sdk']) {
-    assert.match(report, new RegExp(`host/packages/${link}`), `死链 ${link} 在场`);
+    assert.match(report, new RegExp(`(?:host[\\/]packages|vendor)/${link}`), `死链 ${link} 在场`);
   }
   assert.match(report, /petri-copilot-ui/, '未 provision 仓 copilot-ui 在场');
   assert.match(report, /petri-shell-kit/, '未 provision 仓 shell-kit 在场');
@@ -78,7 +78,8 @@ test('六件套回写：plan/roadmap/handoff/AUDIT-LOG/DOC-REGISTRY/README 在�
   assert.match(read('docs/README.md'), /ci-provision-hygiene-plan-2026-12-18\.md/);
   assert.match(read('docs/next-steps-roadmap.md'), /CI-RECHECK-2026-12-18/);
   assert.match(read('docs/project-workspace-handoff.md'), /CI-RECHECK-2026-12-18/);
-  assert.match(read('docs/AUDIT-LOG.md'), /CI-RECHECK-2026-12-18/);
+  const auditCorpus = [read('docs/AUDIT-LOG.md'), ...fs.readdirSync(path.join(ROOT, 'docs/archive/checkpoints')).filter((f) => f.endsWith('.md')).map((f) => read(`docs/archive/checkpoints/${f}`))].join('\n');
+  assert.match(auditCorpus, /CI-RECHECK-2026-12-18/);
   const report = read('acceptance/ci-recheck-2026-12-18/REPORT.md');
   assert.match(report, /UI 台账 N\/A|UI 台账不涉及/, 'UI 台账 N/A 声明在场');
   assert.ok(exists('acceptance/ci-recheck-2026-12-18/hk01-red.txt'));

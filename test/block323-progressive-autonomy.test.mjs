@@ -43,7 +43,7 @@ process.env.PETRI_LOCAL_DATA_DIR = dataDir;
 
 const userRules = require(resolve(root, 'server/helpers/agent-user-rules.js'));
 const policy = require(resolve(root, 'server/agent-tools/agent-tool-policy.js'));
-const riskRules = require(resolve(root, 'host/packages/kernel/policy/command-risk-rules.js'));
+const riskRules = require(resolve(root, 'vendor/kernel/policy/command-risk-rules.js'));
 const interceptorMod = require(resolve(root, 'server/agent-tools/agent-tool-interceptor.js'));
 
 const EXEC_CONTRACT = { category: 'workspace', sideEffect: 'execution', riskTier: 'R2' };

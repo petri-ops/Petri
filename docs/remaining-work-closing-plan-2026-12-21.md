@@ -133,7 +133,7 @@
 - 1-5a~d 裁决落地（用户 2026-12-21「按照你的建议来」）：petri.db 维持不清理 / Windows CI 腿先不做 / 分支策略维持并注明 / K-26 上限 45→100（代码 + 测试已改）。
 - 1-5e copilot-ui 仓声明 `@types/react` devDependency（commit `3c9a464`，pin 更新，`gate:copilot-ui` PASS）；host root react 三件复测仍红 → 维持保留并登记。
 - CI 镜像：pin 更新后 provision 404 → 已构建并上传 `packages-3c9a464….tar.gz` 至阿里云 `/var/www/petri-kernel/`（sha256 对账一致 162df470…），后续 CI 供给恢复。
-- 1-4 `verify:clean`（已执行）：纯临时 clone（无兄弟仓供给）红于 quality:lint 117 errors——根因是 `host/packages/*` 相对符号链接在 /tmp 无兄弟仓、copilot-ui 类型解析失败（非代码债）；按 CI 同口径 provision 7 兄弟仓后全新 checkout 重跑 CI 静态门 30/30 exit 0（证据 `acceptance/phase1-ledger-hardening-2026-12-21/verify-clean.txt`）。
+- 1-4 `verify:clean`（已执行）：纯临时 clone（无兄弟仓供给）红于 quality:lint 117 errors——根因是 `vendor/*` 相对符号链接在 /tmp 无兄弟仓、copilot-ui 类型解析失败（非代码债）；按 CI 同口径 provision 7 兄弟仓后全新 checkout 重跑 CI 静态门 30/30 exit 0（证据 `acceptance/phase1-ledger-hardening-2026-12-21/verify-clean.txt`）。
 - 1-6/1-7：`next-phase-e2e-prompt-2026-12-20` 已随 D-CLASS 收口翻 completed；Phase 1 收口。
 
 ### Phase 2 · UI 债清零（已完成）

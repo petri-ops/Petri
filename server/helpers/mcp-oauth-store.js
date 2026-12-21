@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../host/packages/std/is-plain-object');
+const { isPlainObject } = require('../../vendor/std/is-plain-object');
 
 /**
  * helpers/mcp-oauth-store.js — BLOCK-239 MCP OAuth 凭据存储。
@@ -129,7 +129,7 @@ function writeEntry(serverId, entry) {
     const file = oauthFilePath();
     fs.mkdirSync(path.dirname(file), { recursive: true });
     // W5-03：登记表原子写单源（atomic-file，tmp+rename）
-    require('../../host/packages/std/atomic-file').atomicWriteJson(file, { version: VERSION, servers: store.servers });
+    require('../../vendor/std/atomic-file').atomicWriteJson(file, { version: VERSION, servers: store.servers });
     return { ok: true, entry: readEntry(id) };
   } catch (error) {
     return { ok: false, error: 'write_failed', message: String(error && error.message) };
@@ -169,7 +169,7 @@ function removeServer(serverId) {
     const file = oauthFilePath();
     fs.mkdirSync(path.dirname(file), { recursive: true });
     // W5-03：登记表原子写单源（atomic-file，tmp+rename）
-    require('../../host/packages/std/atomic-file').atomicWriteJson(file, { version: VERSION, servers: store.servers });
+    require('../../vendor/std/atomic-file').atomicWriteJson(file, { version: VERSION, servers: store.servers });
     return { ok: true, removed: true };
   } catch (error) {
     return { ok: false, error: 'write_failed', message: String(error && error.message) };

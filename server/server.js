@@ -16,7 +16,7 @@
  */
 
 const crypto = require('crypto');
-const logger = require('../host/packages/kernel-adapters/lib/logger');
+const logger = require('../vendor/kernel-adapters/lib/logger');
 const { getBackendPort } = require('../src/main/env-coordinator');
 const { tryBindPort, PORT_IN_USE_EXIT_CODE } = require('./port-guard');
 

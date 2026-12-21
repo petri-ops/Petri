@@ -201,7 +201,7 @@ test('W6 子框导航分级：genui/trusted/hijack/other 四类，userinfo 必�
 });
 
 test('W6 侦测路已消费判据（不再只依赖登记表命中）', () => {
-  const hook = fs.readFileSync(path.join(ROOT, 'host/packages/electron-security/src/security-hardening.js'), 'utf8');
+  const hook = fs.readFileSync(path.join(ROOT, 'vendor/electron-security/src/security-hardening.js'), 'utf8');
   assert.match(hook, /classifySubframeNavigation\(urlText\)/);
   assert.match(hook, /verdict\.kind === 'hijack' && !hit/);
   const judge = fs.readFileSync(path.join(ROOT, 'src/main/subframe-navigation.js'), 'utf8');
@@ -268,7 +268,7 @@ test('W7 fs/import-from 已消费源范围判据（含允许根 realpath 归一�
 });
 
 test('W6 CSP 拦截路：未登记进程也不再静默（did-fail-load 消费分级）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'host/packages/electron-security/src/security-hardening.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'vendor/electron-security/src/security-hardening.js'), 'utf8');
   assert.match(src, /did-fail-load/);
   // 未登记分支必须做分级判定，且 hijack 才告警（trusted/other 保持安静）
   const idx = src.indexOf('CSP 拦截、未登记进程');

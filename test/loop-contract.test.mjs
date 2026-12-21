@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import lc from '../host/packages/kernel/loop/loop-contract.js';
+import lc from '../vendor/kernel/loop/loop-contract.js';
 
 const {
   LOOP_CONTRACT_VERSION,
@@ -108,7 +108,7 @@ describe('LC schema and enums', () => {
   it('LC-48 loop-contract has no DB, fs, or network dependencies', () => {
     const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
     const moduleSource = fs.readFileSync(
-      path.join(repoRoot, 'host/packages/kernel/loop/loop-contract.js'),
+      path.join(repoRoot, 'vendor/kernel/loop/loop-contract.js'),
       'utf8',
     );
     assert.ok(!/require\((['"])better-sqlite3\1\)/.test(moduleSource));

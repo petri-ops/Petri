@@ -14,7 +14,7 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { redactSensitiveValue } = require('../../../host/packages/kernel/lib/redaction.js');
+const { redactSensitiveValue } = require('../../../vendor/kernel/lib/redaction.js');
 
 const LEARNING_LOOP_VERSION = 1;
 const DEFAULT_PRIVACY = Object.freeze({ captureOptIn: false, localOnly: true, redactSecrets: true });

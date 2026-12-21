@@ -3,7 +3,7 @@
 // kit 只提供 discoverPacksInDirs 纯函数（不读环境变量、不猜宿主目录约定）。
 const fs = require('fs');
 const path = require('path');
-const kit = require('../../host/packages/pack-sdk/src/registry.js');
+const kit = require('../../vendor/pack-sdk/src/registry.js');
 
 function resolveDiscoveryDirs({ projectRoot, extraDirs = [] } = {}) {
   const candidates = [];

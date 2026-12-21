@@ -22,10 +22,10 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ksdk-s8-'));
 try {
   const fakeDataPaths = { dataFile: (name) => path.join(tmp, name), resolveDataDir: () => tmp };
   // 1. trust-policy / tool-approval-policy
-  const trustAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/approval/trust-policy.js'));
+  const trustAdapter = require(path.join(ROOT, 'vendor/kernel-adapters/approval/trust-policy.js'));
   const trust = trustAdapter.createTrustPolicy({ dataPaths: fakeDataPaths });
   const trustWrite = trust.writeStore({ defaultLevel: 'trusted', projects: [{ project: 'p1', level: 'untrusted' }] });
-  const tapAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/approval/tool-approval-policy.js'));
+  const tapAdapter = require(path.join(ROOT, 'vendor/kernel-adapters/approval/tool-approval-policy.js'));
   const tap = tapAdapter.createToolApprovalPolicy({ dataPaths: fakeDataPaths });
   const tapWrite = tap.writeStore({ version: 1, tools: { workspace_exec: 'ask', generate_image: 'deny' } });
   const oldTrust = require(path.join(ROOT, 'server/helpers/approval/trust-policy.js'));
@@ -35,8 +35,8 @@ try {
     && typeof tapAdapter.createToolApprovalPolicy === 'function' && tapWrite.ok === true
     && tap.modeFor('workspace_exec') === 'ask' && tap.modeFor('generate.image') === 'deny'
     && typeof oldTrust.readStore === 'function' && typeof oldTap.modeFor === 'function'
-    && !read('host/packages/kernel-adapters/approval/trust-policy.js').includes('shared-backend')
-    && !read('host/packages/kernel-adapters/approval/tool-approval-policy.js').includes('shared-backend'),
+    && !read('vendor/kernel-adapters/approval/trust-policy.js').includes('shared-backend')
+    && !read('vendor/kernel-adapters/approval/tool-approval-policy.js').includes('shared-backend'),
   `trustWrite=${trustWrite.ok} p1=${trust.levelForProject('p1')} tapWrite=${tapWrite.ok} mode=${tap.modeFor('workspace_exec')}`);
 
   // 2. permissions / guest-permissions
@@ -46,9 +46,9 @@ try {
     setSiteSetting(key, value) { site.set(key, value); },
     getUserById(id) { return id === 'u-data' ? { id, role: 'user', permissions: JSON.stringify({ data: true }) } : null; },
   };
-  const guestAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/approval/guest-permissions.js'));
+  const guestAdapter = require(path.join(ROOT, 'vendor/kernel-adapters/approval/guest-permissions.js'));
   const guest = guestAdapter.createGuestPermissions({ dbMod: fakeDb });
-  const permAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/approval/permissions.js'));
+  const permAdapter = require(path.join(ROOT, 'vendor/kernel-adapters/approval/permissions.js'));
   const perms = permAdapter.createPermissions({ dbMod: fakeDb, getGuestPermissions: () => guest });
   let nextCalls = 0;
   let status = 0;
@@ -59,12 +59,12 @@ try {
   gate('permissions_guest_adapters', typeof guestAdapter.createGuestPermissions === 'function'
     && typeof permAdapter.createPermissions === 'function' && guest.canGuest('docs') === true && guest.canGuest('copilot') === false
     && guestDeny && userAllow && perms.routeRequiresModuleGate({ path: '/api/ai/health', method: 'GET' }) === false
-    && !read('host/packages/kernel-adapters/approval/permissions.js').includes("require('../../db')")
-    && !read('host/packages/kernel-adapters/approval/guest-permissions.js').includes("require('../../db')"),
+    && !read('vendor/kernel-adapters/approval/permissions.js').includes("require('../../db')")
+    && !read('vendor/kernel-adapters/approval/guest-permissions.js').includes("require('../../db')"),
   `guestDeny=${guestDeny} userAllow=${userAllow} docs=${guest.canGuest('docs')}`);
 
   // 3. incident-log
-  const incidentAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/observability/incident-log.js'));
+  const incidentAdapter = require(path.join(ROOT, 'vendor/kernel-adapters/observability/incident-log.js'));
   const captured = [];
   let logged = 0;
   let failDb = false;
@@ -82,11 +82,11 @@ try {
     && captured.length === 1 && captured[0][0] === 'fp:tool_failure'
     && incident.incidentWriteStats().failures === 1 && logged === 1
     && typeof oldIncident.recordIncident === 'function'
-    && !read('host/packages/kernel-adapters/observability/incident-log.js').includes("require('../../../shared-backend"),
+    && !read('vendor/kernel-adapters/observability/incident-log.js').includes("require('../../../shared-backend"),
   `captured=${captured.length} failures=${incident.incidentWriteStats().failures} logged=${logged}`);
 
   // 4. preflight
-  const preflightAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/tools/preflight.js'));
+  const preflightAdapter = require(path.join(ROOT, 'vendor/kernel-adapters/tools/preflight.js'));
   const bin = path.join(tmp, 'Rscript');
   fs.writeFileSync(bin, '#!/bin/sh\n');
   const preflight = preflightAdapter.createPreflight({
@@ -100,8 +100,8 @@ try {
     && preflight.evaluateRuntimePreflight({ binPath: bin }, 'R').ready === true
     && preflight.evaluateRuntimePreflight({}, 'R').ready === false
     && typeof oldPreflight.evaluateRuntimePreflight === 'function'
-    && !read('host/packages/kernel-adapters/tools/preflight.js').includes('shared-backend')
-    && !read('host/packages/kernel-adapters/tools/preflight.js').includes('process-lifecycle'),
+    && !read('vendor/kernel-adapters/tools/preflight.js').includes('shared-backend')
+    && !read('vendor/kernel-adapters/tools/preflight.js').includes('process-lifecycle'),
   `zombie=${preflight.ZOMBIE_TIMEOUT_MS} binReady=${preflight.evaluateRuntimePreflight({ binPath: bin }, 'R').ready}`);
 
   // 5. boundaries
@@ -119,12 +119,12 @@ try {
     kind: 'kernel-sdk-s8-evidence',
     generatedAt: new Date().toISOString(),
     migrated: {
-      trustPolicy: 'host/packages/kernel-adapters/approval/trust-policy.js',
-      toolApprovalPolicy: 'host/packages/kernel-adapters/approval/tool-approval-policy.js',
-      permissions: 'host/packages/kernel-adapters/approval/permissions.js',
-      guestPermissions: 'host/packages/kernel-adapters/approval/guest-permissions.js',
-      incidentLog: 'host/packages/kernel-adapters/observability/incident-log.js',
-      preflight: 'host/packages/kernel-adapters/tools/preflight.js',
+      trustPolicy: 'vendor/kernel-adapters/approval/trust-policy.js',
+      toolApprovalPolicy: 'vendor/kernel-adapters/approval/tool-approval-policy.js',
+      permissions: 'vendor/kernel-adapters/approval/permissions.js',
+      guestPermissions: 'vendor/kernel-adapters/approval/guest-permissions.js',
+      incidentLog: 'vendor/kernel-adapters/observability/incident-log.js',
+      preflight: 'vendor/kernel-adapters/tools/preflight.js',
     },
     boundary: { kernel: kernelSummary, adapters: adapterSummary },
     gates: { allPass: checks.every((c) => c.ok), passed: checks.filter((c) => c.ok).length, total: checks.length, failed: checks.filter((c) => !c.ok).map((c) => c.name), items: checks },

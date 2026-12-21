@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 test('W8-08 std isPlainObject 语义与既有实现逐字一致', () => {
-  const { isPlainObject } = require(path.join(ROOT, 'host/packages/std/is-plain-object.js'));
+  const { isPlainObject } = require(path.join(ROOT, 'vendor/std/is-plain-object.js'));
   assert.equal(isPlainObject({}), true);
   assert.equal(isPlainObject(Object.create(null)), true);
   assert.equal(isPlainObject([]), false);
@@ -21,7 +21,7 @@ test('W8-08 std isPlainObject 语义与既有实现逐字一致', () => {
   assert.equal(isPlainObject('x'), false);
   // HOST-REFACTOR-BF C：旧路径薄 shim 已退场（helper 文件不存在），直接消费 kernel 真源
   assert.equal(fs.existsSync(path.join(ROOT, 'server/helpers/agent/json-schema-subset.js')), false, '旧 thin shim 应已退场');
-  const caller = read('host/packages/kernel/agent/json-schema-subset.js');
+  const caller = read('vendor/kernel/agent/json-schema-subset.js');
   assert.match(caller, /require\('\.\.\/\.\.\/std\/is-plain-object'\)/);
   assert.doesNotMatch(caller, /^function isPlainObject\(/m);
 });

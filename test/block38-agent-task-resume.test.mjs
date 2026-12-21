@@ -29,7 +29,7 @@ process.env.PETRI_LOCAL_DATA_DIR = DATA_DIR;
 
 const store = require(resolve('server/agent-task-store'));
 const { createIoTranscriptSink, readLastRecord } = require(
-  resolve('host/packages/kernel-adapters/providers/io-transcript.js')
+  resolve('vendor/kernel-adapters/providers/io-transcript.js')
 );
 
 const USER_ID = 'u_b38';

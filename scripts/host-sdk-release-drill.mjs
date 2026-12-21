@@ -66,11 +66,11 @@ function copyDirFiltered(src, dest) {
 
 function copyReleaseRuntime(destDir, marker) {
   fs.mkdirSync(path.join(destDir, 'scripts'), { recursive: true });
-  fs.mkdirSync(path.join(destDir, 'host'), { recursive: true });
+  fs.mkdirSync(path.join(destDir, 'vendor'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'scripts', 'kernel-protocol-loopback-server.mjs'), path.join(destDir, 'scripts', 'kernel-protocol-loopback-server.mjs'));
   fs.copyFileSync(path.join(ROOT, 'scripts', 'kernel-protocol-orchestration.mjs'), path.join(destDir, 'scripts', 'kernel-protocol-orchestration.mjs'));
   fs.copyFileSync(path.join(ROOT, 'scripts', 'kernel-protocol-ha.mjs'), path.join(destDir, 'scripts', 'kernel-protocol-ha.mjs'));
-  copyDirFiltered(path.join(ROOT, 'host', 'packages'), path.join(destDir, 'host', 'packages'));
+  copyDirFiltered(path.join(ROOT, 'vendor'), path.join(destDir, 'vendor'));
   copyDirFiltered(path.join(ROOT, 'server'), path.join(destDir, 'server'));
   copyDirFiltered(path.join(ROOT, 'libs'), path.join(destDir, 'libs'));
   writeJson(path.join(destDir, 'RELEASE-MARKER.json'), marker);
@@ -199,7 +199,7 @@ function createCanaryGateway({ targetPort, policy }) {
 }
 
 function loadReleaseClientFactory(releaseDir) {
-  const mod = require(path.join(releaseDir, 'host', 'packages', 'host-protocol', 'index.js'));
+  const mod = require(path.join(releaseDir, 'vendor', 'host-protocol', 'index.js'));
   return mod.createHostProtocolClient;
 }
 
@@ -371,7 +371,7 @@ export async function runReleaseDrill({ outDir } = {}) {
       clientRollbackTaskStatus: rollbackTask.status,
     };
     if (!result.serviceRollback.ok) throw new Error('service rollback drill failed');
-    result.clientRollback = { ok: true, clientPackage: 'host/packages/host-protocol/index.js', release: path.basename(realRollback) };
+    result.clientRollback = { ok: true, clientPackage: 'vendor/host-protocol/index.js', release: path.basename(realRollback) };
     result.stages.push({ name: 'service_and_client_rollback', ok: true });
 
     await stopChild(server.child);

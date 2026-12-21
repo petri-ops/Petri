@@ -57,7 +57,7 @@ const { resolveCostCapCny, isCostCapExceeded } = require('./helpers/cost-cap');
 const { getAiSettings } = require('./helpers/ai-settings');
 const { summarizeAiUsage } = require('./helpers/ai-usage');
 // UI-523 — 每次模型调用的实测用量事件（composer 计量条数据源；纯函数构造）
-const { buildRunUsageEvent, createRunUsageTotals, accumulateRunUsage } = require('../host/packages/kernel/model/run-usage.js');
+const { buildRunUsageEvent, createRunUsageTotals, accumulateRunUsage } = require('../vendor/kernel/model/run-usage.js');
 // BLOCK-179 — 正文工具块修复提升（扫描+fail-closed 决策；keep 零行为变化）
 const { scanPlainTextToolCalls } = require('./helpers/tools/tool-call-repair');
 // EVO-1 — Observe 自观测写入咽喉（fail-soft；5 类 catch 点旁路落本地 incidents 表，零外发）
@@ -99,7 +99,7 @@ const { localizeToolResult } = require('./helpers/system-prompt');
 // BLOCK-51 P2 — 上下文熔断：预算估算 + 超窗修剪
 const { runContextBudgetStep } = require('./agent-tools/context-budget-step');
 const { countTokens } = require('./helpers/token-estimator');
-const { createFreshnessTracker, applyFreshnessMark } = require('../host/packages/kernel/agent/context-freshness.js');
+const { createFreshnessTracker, applyFreshnessMark } = require('../vendor/kernel/agent/context-freshness.js');
 // BLOCK-155 — 真·单通道 vision：用户图片附件行在请求体侧内联为 image_url 部件
 //（纯变换，messages 本体不突变）；读图与 read_image 工具同源（vision-image-io）。
 const { inlineVisionImagesForRequest, lastUserAttachmentImagePaths } = require('./agent-tools/vision-inline');
@@ -112,7 +112,7 @@ const {
 } = require('./helpers/web/network-retry');
 // UPG-P0-04 — runLoop 拆分出的 5 个职责模块（helpers/loop-orchestrator/，均不反向 require 本文件）：
 // 结果卡纯函数 / vision 读缓存 / 运行持久化 / 单轮 provider 调用 / 轮后收口。
-const { pushUniqueResultCard, buildResultCardFromRunTool } = require('../host/packages/kernel/loop/result-cards.js');
+const { pushUniqueResultCard, buildResultCardFromRunTool } = require('../vendor/kernel/loop/result-cards.js');
 const { createVisionImageCache } = require('./helpers/loop-orchestrator/vision-cache');
 const { initLoopRun, persistProgressIteration, persistLoopPhase } = require('./helpers/loop-orchestrator/run-persistence');
 const { runProviderTurn } = require('./helpers/loop-orchestrator/provider-turn');
@@ -391,7 +391,7 @@ async function runLoop({
       // BLOCK-249（Q4a）— 暂停门：只在**迭代边界**生效（进行中的工具不冻结）。
       // 取消优先：暂停等待里一旦 shouldAbort 为真立即返回，由循环正常收口。
       if (toolCtx && toolCtx.taskId) {
-        const agentPause = require('../host/packages/kernel/agent/agent-pause.js');
+        const agentPause = require('../vendor/kernel/agent/agent-pause.js');
         if (agentPause.isPaused(toolCtx.taskId)) {
           await agentPause.waitWhilePaused(toolCtx.taskId, aborted);
           if (aborted()) break;

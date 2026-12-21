@@ -40,7 +40,7 @@ test('OB-008 接线：loop 终止判定调用 goalVerifier，默认未传零行�
   const loop = fs.readFileSync(path.join(ROOT, 'server/loop-orchestrator.js'), 'utf-8');
   // UPG-P0-04 拆分：终止判定/验证器调用段在 helpers/loop-orchestrator/post-turn.js，
   // goalVerifier 注入点仍由主文件 config 解构——两处各扫其半，契约整体不变。
-  const postTurn = fs.readFileSync(path.join(ROOT, 'host/packages/kernel-adapters/loop/post-turn.js'), 'utf-8');
+  const postTurn = fs.readFileSync(path.join(ROOT, 'vendor/kernel-adapters/loop/post-turn.js'), 'utf-8');
   assert.match(loop, /goalVerifier/, 'loop 终止判定须识别可选 goalVerifier 注入');
   // 默认未传时不得改变判定：注入点为可选 fn（typeof check）
   assert.match(postTurn, /typeof goalVerifier === 'function'/);

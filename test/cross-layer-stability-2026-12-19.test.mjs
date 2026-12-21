@@ -50,10 +50,10 @@ test('diagnostic-redaction 直引 @petri/std/redaction（dev + packaged）', () 
   const resourcesPath = '/Applications/Petri.app/Contents/Resources';
   assert.equal(
     resolveDiagnosticRedactionModule({ isPackaged: true, resourcesPath }),
-    path.join(resourcesPath, 'host', 'packages', 'std', 'redaction.js'),
+    path.join(resourcesPath, 'vendor', 'std', 'redaction.js'),
   );
   const devPath = resolveDiagnosticRedactionModule({ isPackaged: false });
-  assert.equal(devPath, path.join(ROOT, 'host', 'packages', 'std', 'redaction.js'));
+  assert.equal(devPath, path.join(ROOT, 'vendor', 'std', 'redaction.js'));
   assert.ok(fs.existsSync(devPath), 'std/redaction.js 存在');
   assert.ok(redactSensitiveText('Authorization: Bearer top-secret').includes('[REDACTED]'), '脱敏行为保持');
 });
@@ -73,7 +73,7 @@ test('runtime-hotswap-wiring 协议摘要取自 runtime-kit layout.protocolFile'
   assert.equal(typeof computeProtocolDigest, 'function', 'computeProtocolDigest 可测');
   const expected = crypto
     .createHash('sha256')
-    .update(fs.readFileSync(path.join(ROOT, 'host', 'packages', 'kernel-sdk-ts', 'protocol.js')))
+    .update(fs.readFileSync(path.join(ROOT, 'vendor', 'kernel-sdk-ts', 'protocol.js')))
     .digest('hex');
   assert.equal(computeProtocolDigest(), expected, '摘要值与协议文件 sha256 一致');
 });
@@ -466,7 +466,7 @@ test('S-07 台账回写 + 证据落盘', () => {
 });
 
 // ── S-03 七仓 19 包真实消费矩阵机械核对 ─────────────────────────────────────
-// 七仓 = 平级独立仓；host/packages 挂载 19 个包级软链（6+7+1+1+2+1+1）。
+// 七仓 = 平级独立仓；vendor 挂载 19 个包级软链（6+7+1+1+2+1+1）。
 // 生产层口径：frontend/src / src / server / libs（不含 test/ 与 scripts/）。
 const REPO_PACKAGES = {
   'petri-kernel': ['kernel', 'kernel-adapters', 'kernel-cli', 'kernel-sdk-ts', 'shared-config', 'std'],
@@ -531,24 +531,25 @@ function runtimeProbePackages() {
 function packageMatchers(pkg, pkgName) {
   const e = escapeRe(pkg);
   return [
-    new RegExp(`(?:require\\(\\s*|from\\s+|import\\(\\s*|require\\.resolve\\(\\s*)['"][^'"]*host/packages/${e}(?![A-Za-z0-9_-])`),
-    new RegExp(`require\\([^\\n;]*host/packages/${e}(?![A-Za-z0-9_-])`),
+    new RegExp(`(?:require\\(\\s*|from\\s+|import\\(\\s*|require\\.resolve\\(\\s*)['"][^'"]*vendor/${e}(?![A-Za-z0-9_-])`),
+    new RegExp(`require\\([^\\n;]*vendor/${e}(?![A-Za-z0-9_-])`),
     new RegExp(`['"]host['"]\\s*,\\s*['"]packages['"]\\s*,\\s*['"]${e}['"]`),
+    new RegExp(`['"]vendor['"]\\s*,\\s*['"]${e}['"]`),
     new RegExp(`['"]packages['"]\\s*,\\s*['"]${e}['"]`),
-    new RegExp(`['"]\\.\\.?[^'"]*host/packages/${e}(?![A-Za-z0-9_-])`),
+    new RegExp(`['"]\\.\\.?[^'"]*vendor/${e}(?![A-Za-z0-9_-])`),
     new RegExp(`(?:require\\(\\s*|from\\s+|import\\(\\s*|require\\.resolve\\(\\s*)['"]${escapeRe(pkgName)}(?:/[^'"]*)?['"]`),
   ];
 }
 function collectConsumption() {
   const probeList = runtimeProbePackages();
-  const packageNames = Object.fromEntries(ALL_PACKAGES.map((pkg) => [pkg, JSON.parse(read(`host/packages/${pkg}/package.json`)).name]));
+  const packageNames = Object.fromEntries(ALL_PACKAGES.map((pkg) => [pkg, JSON.parse(read(`vendor/${pkg}/package.json`)).name]));
   const matchers = Object.fromEntries(ALL_PACKAGES.map((pkg) => [pkg, packageMatchers(pkg, packageNames[pkg])]));
   const consumers = Object.fromEntries(ALL_PACKAGES.map((pkg) => [pkg, Object.fromEntries(CONSUMPTION_LAYERS.map((layer) => [layer, []]))]));
   for (const layer of CONSUMPTION_LAYERS) {
     for (const file of walkCode(path.join(ROOT, layer))) {
       const rel = path.relative(ROOT, file).split(path.sep).join('/');
       const text = fs.readFileSync(file, 'utf8');
-      const maybe = /host\/packages\/|['"]packages['"]|['"]host['"]|@petri\//.test(text);
+      const maybe = /vendor\/|['"]vendor['"]|['"]packages['"]|['"]host['"]|@petri\//.test(text);
       const isProbe = layer === 'server' && rel === 'server/runtime-probe.js';
       if (!maybe && !isProbe) continue;
       for (const pkg of ALL_PACKAGES) {
@@ -569,9 +570,9 @@ function collectConsumption() {
 }
 
 test('S-03 七仓 19 包挂载矩阵：7 仓 19 链接与 pin 版本一致', () => {
-  const mounts = fs.readdirSync(path.join(ROOT, 'host/packages')).sort();
+  const mounts = fs.readdirSync(path.join(ROOT, 'vendor'), { withFileTypes: true }).filter((e) => e.isSymbolicLink()).map((e) => e.name).sort();
   assert.equal(ALL_PACKAGES.length, 19, '七仓 19 包');
-  assert.deepEqual(mounts, ALL_PACKAGES, 'host/packages 挂载集合 = 七仓 19 包');
+  assert.deepEqual(mounts, ALL_PACKAGES, 'vendor 挂载集合 = 七仓 19 包');
   const counts = {};
   for (const [repo, packages] of Object.entries(REPO_PACKAGES)) {
     counts[repo] = packages.length;
@@ -579,10 +580,10 @@ test('S-03 七仓 19 包挂载矩阵：7 仓 19 链接与 pin 版本一致', () 
     assert.equal(pin.repo, `../${repo}`, `${repo} pin 指向`);
     const names = [];
     for (const pkg of packages) {
-      const link = path.join(ROOT, 'host/packages', pkg);
+      const link = path.join(ROOT, 'vendor', pkg);
       assert.ok(fs.lstatSync(link).isSymbolicLink(), `${pkg} 应为包级软链`);
-      assert.equal(fs.readlinkSync(link), `../../../${repo}/packages/${pkg}`, `${pkg} 软链目标`);
-      const pj = JSON.parse(read(`host/packages/${pkg}/package.json`));
+      assert.equal(fs.readlinkSync(link), `../../${repo}/packages/${pkg}`, `${pkg} 软链目标`);
+      const pj = JSON.parse(read(`vendor/${pkg}/package.json`));
       names.push(pj.name);
       assert.equal(pin.packages[pj.name], pj.version, `${pj.name} 版本与 ${repo} pin 一致`);
     }

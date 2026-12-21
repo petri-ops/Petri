@@ -57,7 +57,7 @@ test('HK-98-clean-4：删除文件在源码/测试/脚本/package.json 中无残
   ];
   const pkg = read('package.json');
   for (const rel of exactPaths) assert.doesNotMatch(pkg, new RegExp(escaped(rel)), `package.json 仍引用 ${rel}`);
-  for (const root of ['host', 'src', 'scripts', 'test']) {
+  for (const root of ['vendor', 'src', 'scripts', 'test']) {
     const walk = (current) => {
       for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
         if (entry.name === 'node_modules' || entry.name === '.git') continue;

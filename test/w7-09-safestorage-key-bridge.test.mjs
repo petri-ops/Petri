@@ -62,6 +62,6 @@ test('W7-09-2 bridge：safeStorage 加密落 blob、解密回 hex；不可用时
   assert.match(childSrc, /PETRI_MCP_ENV_KEY/);
   const mainSrc = read('src/main/backend-proc-manager.js');
   assert.match(mainSrc, /keychain-crypto-bridge\.js/);
-  const kitSrc = read('host/packages/electron-backend/src/backend-proc-manager.js');
+  const kitSrc = read('vendor/electron-backend/src/backend-proc-manager.js');
   assert.match(kitSrc, /ENV_KEY_NAME/);
 });

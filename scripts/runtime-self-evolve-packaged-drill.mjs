@@ -60,7 +60,7 @@ function prepareCandidateSource(resources, { serverVersion, badServer = false })
     skip: ['node_modules', 'runtime.manifest.json', '.verified.json'],
   });
   copyTree(path.join(resources, 'libs'), path.join(root, 'libs'));
-  copyTree(path.join(resources, 'host', 'packages'), path.join(root, 'host', 'packages'));
+  copyTree(path.join(resources, 'vendor'), path.join(root, 'vendor'));
   copyTree(path.join(resources, 'src'), path.join(root, 'src'));
   copyTree(path.join(resources, 'frontend', 'dist'), path.join(root, 'frontend', 'dist'));
   // 依赖树以符号链接复用打包依赖（depsDigest 仅取顶层包名+版本，内容一致）
@@ -207,7 +207,7 @@ async function main() {
     executable,
     path.join(resources, 'server', 'server.js'),
     path.join(resources, 'server', 'runtime-probe.js'),
-    path.join(resources, 'host', 'packages', 'kernel-sdk-ts', 'protocol.js'),
+    path.join(resources, 'vendor', 'kernel-sdk-ts', 'protocol.js'),
     path.join(resources, 'server', 'node_modules'),
     path.join(resources, 'frontend', 'dist', 'index.html'),
     path.join(resources, 'src', 'main', 'runtime-slot-builder.js'),

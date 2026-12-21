@@ -18,7 +18,7 @@
 'use strict';
 
 const { spawnSync } = require('node:child_process');
-const { MAX_CHILD_STDOUT_BYTES } = require('../../../host/packages/kernel/lib/budget-constants.js');
+const { MAX_CHILD_STDOUT_BYTES } = require('../../../vendor/kernel/lib/budget-constants.js');
 const { resolveAllowlisted } = require('./path-allowlist');
 require('../../../libs/libcore/path-safe');
 const { parseUnifiedHunks, summarize } = require('./diff-helpers');

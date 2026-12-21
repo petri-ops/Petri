@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * gate:kernel-repo — 校验 Petri 对本地独立仓 petri-kernel / petri-host-sdk 的 pin 与单源挂载。
- * 约束：不建远端、不发布；本地 Git 版本控制；host/packages 为包含 13 个包级符号链接的目录
+ * 约束：不建远端、不发布；本地 Git 版本控制；vendor 为包含 13 个包级符号链接的目录
  * （kernel 6 包 → ../petri-kernel/packages/<pkg>，host 6 包 → ../petri-host-sdk/packages/<pkg>，
  * runtime-kit 1 包 → ../petri-runtime-kit/packages/runtime-kit）。
  * 校验项：三个 pin 文件 schema、三仓 HEAD == pin.commit 且工作区干净（本地 checkout）、包级符号链接指向正确、
@@ -10,7 +10,7 @@
  * `<repoDir>/.provisioned-from-mirror.json`（commit 必须等于 pin.commit），此时跳过 git HEAD/干净校验。
  * 注：petri-host-sdk 为自包含仓，packages/ 下含 vendored 的 kernel 侧快照包（versions.json.vendoredPackages，
  * 镜像供给包缺 versions.json 时回退读 packages/vendor.lock.json groups），这些包不参与 host pin 包集合与
- * host/packages 符号链接映射（kernel 侧仍由 petri-kernel pin 单源挂载）。
+ * vendor 符号链接映射（kernel 侧仍由 petri-kernel pin 单源挂载）。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -205,32 +205,34 @@ for (const file of OTHER_PIN_FILES) {
   } catch { /* 该独立仓 pin 尚未建立 */ }
 }
 
-// 包级符号链接布局校验（host/packages 目录 + 每包一个符号链接）
-const packagesDir = path.join(ROOT, 'host', 'packages');
+// 包级符号链接布局校验（vendor 目录 + 每包一个符号链接）
+const packagesDir = path.join(ROOT, 'vendor');
 try {
   const stat = fs.lstatSync(packagesDir);
-  if (stat.isSymbolicLink() || !stat.isDirectory()) fail('host/packages 应为目录（内含包级符号链接），不再是单一符号链接');
+  if (stat.isSymbolicLink() || !stat.isDirectory()) fail('vendor 应为目录（内含包级符号链接），不再是单一符号链接');
   const entries = fs.readdirSync(packagesDir, { withFileTypes: true });
   const seen = new Set();
+  // vendor/ 根允许 provenance 元数据文件（README.md / VENDORED.lock.json）；其余条目必须是包级符号链接。
+  const VENDOR_META_FILES = new Set(['README.md', 'VENDORED.lock.json']);
   for (const entry of entries) {
     const linkPath = path.join(packagesDir, entry.name);
-    if (!entry.isSymbolicLink()) { fail(`host/packages/${entry.name} 不是符号链接`); continue; }
+    if (!entry.isSymbolicLink()) { if (VENDOR_META_FILES.has(entry.name)) continue; fail(`vendor/${entry.name} 不是符号链接`); continue; }
     seen.add(entry.name);
     const expected = expectedLinkTargets.get(entry.name);
     if (!expected) {
       if (otherLinkNames.has(entry.name)) continue;
-      fail(`host/packages/${entry.name} 未在任一 pin 中声明`);
+      fail(`vendor/${entry.name} 未在任一 pin 中声明`);
       continue;
     }
     const realLink = fs.realpathSync(linkPath);
     const realExpected = fs.realpathSync(expected);
-    if (realLink !== realExpected) fail(`host/packages/${entry.name} 指向 ${realLink}，期望 ${realExpected}`);
+    if (realLink !== realExpected) fail(`vendor/${entry.name} 指向 ${realLink}，期望 ${realExpected}`);
   }
   for (const dir of expectedLinkTargets.keys()) {
-    if (!seen.has(dir)) fail(`host/packages 缺少包级符号链接 ${dir}`);
+    if (!seen.has(dir)) fail(`vendor 缺少包级符号链接 ${dir}`);
   }
 } catch (error) {
-  fail(`校验 host/packages 布局失败: ${error && error.message ? error.message : String(error)}`);
+  fail(`校验 vendor 布局失败: ${error && error.message ? error.message : String(error)}`);
 }
 
 // 跨仓一致性：host freeze 锁定的 protocol schema SHA 必须与 kernel pin 一致
@@ -256,5 +258,5 @@ if (failures.length) {
   process.exitCode = 1;
 } else {
   const parts = loaded.map(({ spec, pin }) => `${spec.label} commit=${pin.commit.slice(0, 7)} · ${Object.keys(pin.packages).length} packages${provisionedLabels.has(spec.label) ? ' · mirror' : ''}`);
-  console.log(`[kernel-repo-pin] PASS（${parts.join('；')} · host/packages -> ../petri-kernel + ../petri-host-sdk + ../petri-runtime-kit）`);
+  console.log(`[kernel-repo-pin] PASS（${parts.join('；')} · vendor -> ../petri-kernel + ../petri-host-sdk + ../petri-runtime-kit）`);
 }

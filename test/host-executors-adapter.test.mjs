@@ -30,10 +30,10 @@ test('E4 host-executors：Petri 侧薄 adapter 保留旧导出面', () => {
   assert.equal(new PythonExecutor().name, 'python');
 });
 
-test('E4 host-executors：host/packages/host-executors 符号链接 + pin 登记 preview 包', () => {
-  const linkPath = path.join(ROOT, 'host/packages/host-executors');
+test('E4 host-executors：vendor/host-executors 符号链接 + pin 登记 preview 包', () => {
+  const linkPath = path.join(ROOT, 'vendor/host-executors');
   assert.equal(fs.lstatSync(linkPath).isSymbolicLink(), true);
-  const pkg = readJson('host/packages/host-executors/package.json');
+  const pkg = readJson('vendor/host-executors/package.json');
   assert.equal(pkg.name, '@petri/host-executors');
   assert.equal(pkg.private, true);
   const pin = readJson('host-sdk-repo.pin.json');
@@ -45,7 +45,7 @@ test('E4 host-executors：宿主注入 config/env/sensitiveEnvKeys 经 adapter �
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-e4-rhome-'));
   const rBinDir = path.join(tmp, 'bin');
   fs.mkdirSync(rBinDir, { recursive: true });
-  const rName = require(path.join(ROOT, 'host/packages/host-executors/lib/runtime-paths.js')).getRuntimeBinName('r');
+  const rName = require(path.join(ROOT, 'vendor/host-executors/lib/runtime-paths.js')).getRuntimeBinName('r');
   fs.writeFileSync(path.join(rBinDir, rName), '#!/bin/sh\n', { mode: 0o755 });
 
   const prevRHome = process.env.PETRI_R_HOME;
@@ -58,11 +58,11 @@ test('E4 host-executors：宿主注入 config/env/sensitiveEnvKeys 经 adapter �
     const { RExecutor } = require(path.join(ROOT, 'server/compat/executors/r-executor.js'));
     assert.equal(new RExecutor().binPath, path.join(rBinDir, rName));
 
-    const kit = require(path.join(ROOT, 'host/packages/host-executors/index.js'));
+    const kit = require(path.join(ROOT, 'vendor/host-executors/index.js'));
     assert.equal(String(kit.getConfig().poolSize), '3');
     assert.equal(kit.getConfig().runTimeoutMs, '30000');
 
-    const { sanitizeChildEnv } = require(path.join(ROOT, 'host/packages/host-executors/lib/child-env.js'));
+    const { sanitizeChildEnv } = require(path.join(ROOT, 'vendor/host-executors/lib/child-env.js'));
     const { env, stripped } = sanitizeChildEnv();
     assert.equal(Object.prototype.hasOwnProperty.call(env, 'PETRI_LOCAL_REQUEST_TOKEN'), false);
     assert.ok(stripped.includes('PETRI_LOCAL_REQUEST_TOKEN'));

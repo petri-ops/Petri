@@ -29,17 +29,17 @@ const CANDIDATE_ROOTS = [
   'server/helpers/tools-executor',
 ];
 const CANDIDATE_FILES = [
-  'host/packages/kernel/loop/loop-contract.js',
+  'vendor/kernel/loop/loop-contract.js',
   'host/shared-backend/loop-controller.js',
-  'host/packages/kernel/loop/loop-validators.js',
-  'host/packages/kernel/loop/loop-validator-registry.js',
-  'host/packages/kernel/loop/loop-failure-diagnoser.js',
-  'host/packages/kernel/loop/loop-repair-strategy.js',
-  'host/packages/kernel/loop/loop-checkpoint.js',
+  'vendor/kernel/loop/loop-validators.js',
+  'vendor/kernel/loop/loop-validator-registry.js',
+  'vendor/kernel/loop/loop-failure-diagnoser.js',
+  'vendor/kernel/loop/loop-repair-strategy.js',
+  'vendor/kernel/loop/loop-checkpoint.js',
   'host/shared-backend/loop-stall-resume.js',
-  'host/packages/kernel/lib/redaction.js',
-  'host/packages/kernel/lib/canonical-json.js',
-  'host/packages/kernel/lib/budget-constants.js',
+  'vendor/kernel/lib/redaction.js',
+  'vendor/kernel/lib/canonical-json.js',
+  'vendor/kernel/lib/budget-constants.js',
   'server/helpers/agent-resilience.js',
   'server/helpers/agent-loop-helpers.js',
   'server/helpers/conversation-compaction.js',
@@ -50,15 +50,15 @@ const CANDIDATE_FILES = [
 ];
 
 const S1_BATCH = [
-  'host/packages/kernel/loop/loop-contract.js',
+  'vendor/kernel/loop/loop-contract.js',
   'host/shared-backend/loop-controller.js',
-  'host/packages/kernel/loop/loop-validators.js',
-  'host/packages/kernel/loop/loop-validator-registry.js',
-  'host/packages/kernel/loop/loop-failure-diagnoser.js',
-  'host/packages/kernel/loop/loop-repair-strategy.js',
-  'host/packages/kernel/loop/loop-checkpoint.js',
+  'vendor/kernel/loop/loop-validators.js',
+  'vendor/kernel/loop/loop-validator-registry.js',
+  'vendor/kernel/loop/loop-failure-diagnoser.js',
+  'vendor/kernel/loop/loop-repair-strategy.js',
+  'vendor/kernel/loop/loop-checkpoint.js',
   'host/shared-backend/loop-stall-resume.js',
-  'host/packages/kernel/lib/redaction.js',
+  'vendor/kernel/lib/redaction.js',
   'server/helpers/harness/approval-tiers.js',
   'server/helpers/harness/artifact-verify.js',
   'server/helpers/harness/harness-state.js',
@@ -115,7 +115,7 @@ function countLines(src) {
 }
 
 function scanProductionLines() {
-  const roots = ['src', 'host', 'frontend/src'];
+  const roots = ['src', 'vendor', 'frontend/src'];
   const skip = new Set(['node_modules', 'dist', 'build', '.git', 'coverage', '__pycache__']);
   let files = 0;
   let lines = 0;
@@ -201,9 +201,9 @@ function main() {
       lines: entry ? entry.lines : 0,
       recommendation: entry ? entry.recommendation : 'missing',
       coupling: entry ? entry.coupling : [],
-      target: rel.startsWith('host/shared-backend/loop-') ? `host/packages/kernel/loop/${path.basename(rel)}`
-        : rel.endsWith('/redaction.js') ? 'host/packages/kernel/lib/redaction.js'
-        : `host/packages/kernel/harness/${path.basename(rel)}`,
+      target: rel.startsWith('host/shared-backend/loop-') ? `vendor/kernel/loop/${path.basename(rel)}`
+        : rel.endsWith('/redaction.js') ? 'vendor/kernel/lib/redaction.js'
+        : `vendor/kernel/harness/${path.basename(rel)}`,
     };
   });
   const s1BatchTotals = { files: s1Batch.length, lines: s1Batch.reduce((sum, f) => sum + f.lines, 0) };
@@ -248,16 +248,16 @@ function main() {
       evalGateMetrics: ['golden_success_rate', 'cost_per_task', 'p95_latency_ms', 'false_positive_rate'],
     },
     gateDesign: {
-      zeroHostDependencyLint: '扫描 host/packages/kernel/**：仅允许 node:*、包内相对路径、纯共享包（host/packages/std）',
+      zeroHostDependencyLint: '扫描 vendor/kernel/**：仅允许 node:*、包内相对路径、纯共享包（vendor/std）',
       adapterContractTests: 'test/agent-kernel-sdk-s0/... 或 S1 单测模板，每个 port 正/负例',
       goldenRegressionGate: '既有 Golden Task 集（6/6）+ 内核 runtime golden 作为跨宿主回归门禁',
-      packagePathRegression: 'packaged extraResources host/packages/kernel 与 std 可解析（afterPack 覆盖）',
+      packagePathRegression: 'packaged extraResources vendor/kernel 与 std 可解析（afterPack 覆盖）',
     },
     risks: [
       { id: 'R1', risk: '隐式宿主耦合导致抽包行为漂移', mitigation: 'S0 耦合清单 + 零宿主依赖 lint + 同套 Golden 回归 + 旧路径薄 shim 过渡' },
       { id: 'R2', risk: 'state schema 漂移/迁移失败', mitigation: 'schemaVersion + 迁移表 + 导出导入往返测试' },
       { id: 'R3', risk: '私有提示词/凭据/审批边界泄漏', mitigation: '参数化进宿主 adapter；内核禁止引用宿主 prompts/credential/store' },
-      { id: 'R4', risk: '打包路径解析断裂', mitigation: 'host/packages 已随 extraResources + asar 注入；S1 增加路径回归测试' },
+      { id: 'R4', risk: '打包路径解析断裂', mitigation: 'vendor 已随 extraResources + asar 注入；S1 增加路径回归测试' },
       { id: 'R5', risk: '真实 Provider 验证依赖外部凭据/网络', mitigation: 'S2 默认 mock golden，真实 Provider 条件到位再测并如实登记' },
       { id: 'R6', risk: 'S3 对外发布范围膨胀', mitigation: '独立仓/npm 发布保持待 owner 发令' },
     ],

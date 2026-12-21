@@ -21,8 +21,8 @@
     "组学"
   ],
   "hits": {
-    "host/packages/kernel-adapters/approval/guest-permissions.js::single-cell": 1,
-    "host/packages/kernel/policy/permissions-contract.js::single-cell": 3,
+    "vendor/kernel-adapters/approval/guest-permissions.js::single-cell": 1,
+    "vendor/kernel/policy/permissions-contract.js::single-cell": 3,
     "server/agent-tools/agent-tool-policy.js::h5ad": 1,
     "server/db/schema.js::single-cell": 2,
     "host/shared-backend/domain/capability-bundles.js::wgcna": 3,
@@ -42,7 +42,7 @@
       "reason": "存量 projects.modality 回填兼容值；schema 迁移裁决不迁移，改动需独立迁移。"
     },
     {
-      "key": "host/packages/kernel-adapters/approval/guest-permissions.js::single-cell",
+      "key": "vendor/kernel-adapters/approval/guest-permissions.js::single-cell",
       "category": "legacy-permission-alias",
       "owner": "BLOCK-232",
       "reason": "guest 权限 legacy 别名，存量权限 JSON 零迁移兼容读取。"
@@ -60,10 +60,10 @@
       "reason": "存量项目 modality 基础兼容值；未知值回落 general，存量不迁移。"
     },
     {
-      "key": "host/packages/kernel/policy/permissions-contract.js::single-cell",
+      "key": "vendor/kernel/policy/permissions-contract.js::single-cell",
       "category": "schema-backfill",
       "owner": "item86 / permissions-contract",
-      "reason": "纯面抽取自 permissions.js 的 legacy 权限键别名（single-cell/spatial → data 兼容映射），零领域能力下沉；与 db/schema.js::single-cell 同族同因。KERNEL-SDK-S4 迁入 host/packages/kernel/policy（原路径薄 shim），同键兼容白名单随迁。"
+      "reason": "纯面抽取自 permissions.js 的 legacy 权限键别名（single-cell/spatial → data 兼容映射），零领域能力下沉；与 db/schema.js::single-cell 同族同因。KERNEL-SDK-S4 迁入 vendor/kernel/policy（原路径薄 shim），同键兼容白名单随迁。"
     }
   ],
   "updatedAt": "2026-12-15"

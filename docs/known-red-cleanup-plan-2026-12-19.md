@@ -11,7 +11,7 @@
 ## 处置
 
 - **KR-01 stale 测试归位**：
-  - `test/host-sdk-h5.test.mjs`：SERVER-PROMOTE 后 `server/kernel-protocol/*` → `host/packages` 路径由 `../../packages/...` 变为 `../../host/packages/...`；允许正则与 3 处显式 require 断言同步（纯路径 stale 修正，零行为变化）。
+  - `test/host-sdk-h5.test.mjs`：SERVER-PROMOTE 后 `server/kernel-protocol/*` → `vendor` 路径由 `../../packages/...` 变为 `../../vendor/...`；允许正则与 3 处显式 require 断言同步（纯路径 stale 修正，零行为变化）。
   - `test/upg-p0-05-product-convergence.test.mjs`：UPG-P0-05 disposition 历史证据不改写；UI-699 等 10 项 deferred 于 2026-12-17 三个实机补证批（RULING-ABC-DECISION / UI-OBSERVATION-BATCH / UI-699-761-DATA-STATE-BACKLOG）逐一翻 verified；测试改为「deferred 必须 in_progress，或段首末=verified 且有『翻 verified』记录 + 对应实机证据在盘（按 id 白名单）」——零代签守门不放宽。
 - **KR-02 knip 保留面下调**：`node scripts/knip-ratchet.mjs --update` 收敛 249→247（移除 `exports::src/main/core-utils.js::resolveCoreRoot`、`files::src/owned-backend-supervisor.js`）；`knip-ratchet` PASS 无待下调条目。
 - **KR-03 quality:perf**：SERVER-PROMOTE（热路径 6 文件 require/相对路径重算）+ S-07 `server/routes/files.js` 收编后热路径组合 sha 由 `e403de4fd0e1fd1b` → `73efa42a445ece55`；`test/perf-baseline.json` 重打 coreSha 并追加 coreShaNote 留因；阈值/容差/场景/中位数零改动；win32 采集机真重测未执行（跨主机按 skipped-not-judged，退出 0）。

@@ -23,7 +23,7 @@ function scanRuntimeOnlyTables() {
       else if (/\.(js|cjs|mjs)$/.test(e.name)) files.push({ p, r });
     }
   };
-  walk(path.join(__dirname, '..', 'host'), 'host');
+  walk(path.join(__dirname, '..', 'vendor'), 'vendor');
   walk(path.join(__dirname, '..', 'src'), 'src');
   const names = new Set();
   for (const { p, r } of files) {

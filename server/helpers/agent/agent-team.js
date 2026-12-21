@@ -10,7 +10,7 @@
 
 const journal = require('./agent-journal');
 const { getAssistantMessageByTaskId } = require('../conversations');
-const { parseJsonFromText, validateSubset } = require('../../../host/packages/kernel/agent/json-schema-subset.js');
+const { parseJsonFromText, validateSubset } = require('../../../vendor/kernel/agent/json-schema-subset.js');
 
 const TERMINAL_STATUSES = new Set(['completed', 'failed', 'cancelled']);
 
@@ -115,7 +115,7 @@ function stopTeam({ store, dbMod, leaderTaskId, userId }) {
   }
   // 暂停中的成员必须先解冻，否则取消要等到下一次轮询才被看见。
   try {
-    const agentPause = require('../../../host/packages/kernel/agent/agent-pause.js');
+    const agentPause = require('../../../vendor/kernel/agent/agent-pause.js');
     for (const id of cancelledTaskIds) agentPause.resumeTask(id);
   } catch { /* 暂停登记不可用不影响取消 */ }
   const after = buildTeamView({ store, leaderTaskId, userId });

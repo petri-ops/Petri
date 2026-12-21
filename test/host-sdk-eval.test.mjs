@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'scripts', 'host-sdk-eval.mjs');
 const BASELINE = path.join(ROOT, 'test', 'host-sdk-eval-baseline.json');
-const SCHEMA = path.join(ROOT, 'host', 'packages', 'kernel', 'sdk', 'protocol.v1.schema.json');
+const SCHEMA = path.join(ROOT, 'vendor', 'kernel', 'sdk', 'protocol.v1.schema.json');
 const evalMod = await import(pathToFileURL(SCRIPT).href);
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const clone = (value) => JSON.parse(JSON.stringify(value));

@@ -1,6 +1,6 @@
 'use strict';
 
-const { stableStringify: canonicalStringify } = require('../../host/packages/kernel/lib/canonical-json.js');
+const { stableStringify: canonicalStringify } = require('../../vendor/kernel/lib/canonical-json.js');
 
 const crypto = require('crypto');
 
@@ -80,8 +80,8 @@ function currentContractVersions() {
     REPLAY_PACKAGE_VERSION,
     ARTIFACT_PROFILE_SCHEMA_VERSION,
   } = require('../../libs/libcore/schema-versions');
-  const loopContract = require('../../host/packages/kernel/loop/loop-contract.js');
-  const loopCheckpoint = require('../../host/packages/kernel/loop/loop-checkpoint.js');
+  const loopContract = require('../../vendor/kernel/loop/loop-contract.js');
+  const loopCheckpoint = require('../../vendor/kernel/loop/loop-checkpoint.js');
   const resources = require('../../libs/libcore/runtime-resource-snapshot');
   const truthProjection = require('./g0-truth-projection');
   const durableState = require('./g0-durable-state');

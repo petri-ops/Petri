@@ -12,7 +12,7 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { stableStringify } = require('../../../host/packages/kernel/lib/canonical-json.js');
+const { stableStringify } = require('../../../vendor/kernel/lib/canonical-json.js');
 
 const BUNDLE_SCHEMA_VERSION = 1;
 const BUNDLE_KIND = 'petri-evidence-bundle';

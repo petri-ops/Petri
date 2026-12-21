@@ -1,11 +1,11 @@
 'use strict';
 
-// KERNEL-SDK-S9：实现已迁入 host/packages/kernel-adapters/tools/tools-executor.js（注入宿主依赖 + 子模块工厂/绑定）。
+// KERNEL-SDK-S9：实现已迁入 vendor/kernel-adapters/tools/tools-executor.js（注入宿主依赖 + 子模块工厂/绑定）。
 const { StringDecoder } = require('node:string_decoder');
-const { createToolsExecutorModule } = require('../../host/packages/kernel-adapters/tools/tools-executor.js');
+const { createToolsExecutorModule } = require('../../vendor/kernel-adapters/tools/tools-executor.js');
 
 module.exports = createToolsExecutorModule({
-  logger: require('../../host/packages/kernel-adapters/lib/logger'),
+  logger: require('../../vendor/kernel-adapters/lib/logger'),
   ARTIFACT_SCHEMA_VERSION: require('../../libs/libcore/schema-versions').ARTIFACT_SCHEMA_VERSION,
   uuidv4: require('uuid').v4,
   spawn: require('child_process').spawn,

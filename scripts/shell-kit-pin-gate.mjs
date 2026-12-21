@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * gate:shell-kit — 校验 Petri 对本地独立仓 petri-shell-kit 的 pin 与单源挂载（MAIN-REPO-EXTRACT E2）。
- * 约束：不建远端、不发布；本地 Git 版本控制；与三仓一致：host/packages/<pkg> 为包级符号链接
+ * 约束：不建远端、不发布；本地 Git 版本控制；与三仓一致：vendor/<pkg> 为包级符号链接
  * 指向 ../petri-shell-kit/packages/<pkg>。校验 pin schema / HEAD / 干净 / 版本 / 链接 / 冻结面 sha256。
  */
 import crypto from 'node:crypto';
@@ -120,7 +120,7 @@ if (pin) {
     for (const [name] of expected) {
       const row = actual.get(name);
       if (!row) continue;
-      const linkPath = path.join(ROOT, pin.packagesDir || 'host/packages', row.dir);
+      const linkPath = path.join(ROOT, pin.packagesDir || 'vendor', row.dir);
       try {
         const stat = fs.lstatSync(linkPath);
         if (!stat.isSymbolicLink()) fail(`${path.relative(ROOT, linkPath)} 不是符号链接`);
@@ -130,7 +130,7 @@ if (pin) {
           if (realLink !== realRepo) fail(`${path.relative(ROOT, linkPath)} 指向 ${realLink}，期望 ${realRepo}`);
         }
       } catch (error) {
-        fail(`校验 ${pin.packagesDir || 'host/packages'}/${row.dir} 失败: ${error && error.message ? error.message : String(error)}`);
+        fail(`校验 ${pin.packagesDir || 'vendor'}/${row.dir} 失败: ${error && error.message ? error.message : String(error)}`);
       }
     }
   }

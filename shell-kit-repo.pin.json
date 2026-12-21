@@ -4,7 +4,7 @@
   "repo": "../petri-shell-kit",
   "commit": "fbfd9797a89caf3b0cec2b4a5d82ea62653478d7",
   "tag": "v0.1.0",
-  "packagesDir": "host/packages",
+  "packagesDir": "vendor",
   "packages": {
     "@petri/electron-backend": "0.1.0",
     "@petri/electron-security": "0.1.0"

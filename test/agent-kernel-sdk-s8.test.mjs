@@ -17,9 +17,9 @@ test('S8 trust-policy / tool-approval-policy adapter：注入 dataPaths，旧路
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ksdk-s8-policy-'));
   try {
     const fakeDataPaths = { dataFile: (name) => path.join(tmp, name), resolveDataDir: () => tmp };
-    const trustAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/approval/trust-policy.js'));
+    const trustAdapter = require(path.join(ROOT, 'vendor/kernel-adapters/approval/trust-policy.js'));
     assert.equal(typeof trustAdapter.createTrustPolicy, 'function');
-    const trustText = read('host/packages/kernel-adapters/approval/trust-policy.js');
+    const trustText = read('vendor/kernel-adapters/approval/trust-policy.js');
     assert.ok(!trustText.includes('shared-backend'));
     assert.ok(!trustText.includes("require('../../../packages/"));
     const trust = trustAdapter.createTrustPolicy({ dataPaths: fakeDataPaths });
@@ -36,9 +36,9 @@ test('S8 trust-policy / tool-approval-policy adapter：注入 dataPaths，旧路
     assert.equal(typeof oldTrust.readStore, 'function');
     assert.equal(typeof oldTrust.applyTrustCeiling, 'function');
 
-    const tapAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/approval/tool-approval-policy.js'));
+    const tapAdapter = require(path.join(ROOT, 'vendor/kernel-adapters/approval/tool-approval-policy.js'));
     assert.equal(typeof tapAdapter.createToolApprovalPolicy, 'function');
-    const tapText = read('host/packages/kernel-adapters/approval/tool-approval-policy.js');
+    const tapText = read('vendor/kernel-adapters/approval/tool-approval-policy.js');
     assert.ok(!tapText.includes('shared-backend'));
     assert.ok(!tapText.includes("require('../agent/"));
     const tap = tapAdapter.createToolApprovalPolicy({ dataPaths: fakeDataPaths });
@@ -68,7 +68,7 @@ test('S8 permissions / guest-permissions adapter：注入 dbMod + 游客权限�
       return null;
     },
   };
-  const guestAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/approval/guest-permissions.js'));
+  const guestAdapter = require(path.join(ROOT, 'vendor/kernel-adapters/approval/guest-permissions.js'));
   assert.equal(typeof guestAdapter.createGuestPermissions, 'function');
   const guest = guestAdapter.createGuestPermissions({ dbMod: fakeDb });
   assert.equal(guest.canGuest('docs'), true);
@@ -77,11 +77,11 @@ test('S8 permissions / guest-permissions adapter：注入 dbMod + 游客权限�
   assert.equal(guest.canGuest('copilot'), true);
   guest.setGuestPermissions({});
   assert.equal(guest.canGuest('copilot'), false);
-  const guestText = read('host/packages/kernel-adapters/approval/guest-permissions.js');
+  const guestText = read('vendor/kernel-adapters/approval/guest-permissions.js');
   assert.ok(!guestText.includes("require('../../db')"));
   assert.ok(!guestText.includes('shared-backend'));
 
-  const permAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/approval/permissions.js'));
+  const permAdapter = require(path.join(ROOT, 'vendor/kernel-adapters/approval/permissions.js'));
   assert.equal(typeof permAdapter.createPermissions, 'function');
   const perms = permAdapter.createPermissions({ dbMod: fakeDb, getGuestPermissions: () => guest });
   assert.equal(typeof perms.effectivePermissions({ id: 'u-data', role: 'user', permissions: JSON.stringify({ data: true }) }).data, 'boolean');
@@ -95,7 +95,7 @@ test('S8 permissions / guest-permissions adapter：注入 dbMod + 游客权限�
   assert.equal(statusCode, 403);
   perms.moduleGate({ path: '/api/ai/chat', method: 'POST', user: { id: 'u-data', role: 'user' } }, res, () => { nextCalled += 1; });
   assert.equal(nextCalled, 1);
-  const permText = read('host/packages/kernel-adapters/approval/permissions.js');
+  const permText = read('vendor/kernel-adapters/approval/permissions.js');
   assert.ok(!permText.includes("require('../../db')"));
   assert.ok(!permText.includes("require('./guest-permissions')"));
   assert.ok(permText.includes('tools_only'));
@@ -104,9 +104,9 @@ test('S8 permissions / guest-permissions adapter：注入 dbMod + 游客权限�
 });
 
 test('S8 incident-log adapter：注入 db/normalize/logError/env，失败计数与 DEBUG 留痕保持', () => {
-  const adapter = require(path.join(ROOT, 'host/packages/kernel-adapters/observability/incident-log.js'));
+  const adapter = require(path.join(ROOT, 'vendor/kernel-adapters/observability/incident-log.js'));
   assert.equal(typeof adapter.createIncidentLog, 'function');
-  const text = read('host/packages/kernel-adapters/observability/incident-log.js');
+  const text = read('vendor/kernel-adapters/observability/incident-log.js');
   assert.ok(!text.includes("require('../../../shared-backend"));
   assert.ok(!text.includes('process.env'));
   const captured = [];
@@ -141,9 +141,9 @@ test('S8 incident-log adapter：注入 db/normalize/logError/env，失败计数�
 });
 
 test('S8 preflight adapter：注入 script-host-languages + lifecycle，旧 binder 常量/行为一致', () => {
-  const adapter = require(path.join(ROOT, 'host/packages/kernel-adapters/tools/preflight.js'));
+  const adapter = require(path.join(ROOT, 'vendor/kernel-adapters/tools/preflight.js'));
   assert.equal(typeof adapter.createPreflight, 'function');
-  const text = read('host/packages/kernel-adapters/tools/preflight.js');
+  const text = read('vendor/kernel-adapters/tools/preflight.js');
   assert.ok(!text.includes('shared-backend'));
   assert.ok(!text.includes('process-lifecycle'));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ksdk-s8-preflight-'));

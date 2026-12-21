@@ -1,8 +1,8 @@
 'use strict';
 
-const { stableStringify } = require('../../host/packages/kernel/lib/canonical-json.js');
+const { stableStringify } = require('../../vendor/kernel/lib/canonical-json.js');
 
-const { isPlainObject } = require('../../host/packages/std/is-plain-object');
+const { isPlainObject } = require('../../vendor/std/is-plain-object');
 
 /**
  * helpers/scene3d.js — NEXT-04A SceneSpec v1 纯函数层。

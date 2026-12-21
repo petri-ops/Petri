@@ -65,7 +65,7 @@ describe('EVO-0 · 不可修改红线守卫', () => {
       'server/loop-orchestrator.js',
       'server/agent-tools/registry.js',
       'server/agent-tools/tool-defs/workspace.js',
-      'host/packages/kernel/agent/agent-execution-policy.js',
+      'vendor/kernel/agent/agent-execution-policy.js',
       'server/agent-tools/agent-tool-interceptor.js',
       'resources/skills/paper-writing/SKILL.md',
       '.env', '.git/config', '.petri-secrets/key'

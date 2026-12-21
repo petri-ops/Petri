@@ -9,7 +9,7 @@
 
 ## 1. 目标
 
-UI-767（E5 纯路径迁移：`host/shared-packages/shared-copilot` 7 文件迁至独立仓 `../petri-copilot-ui`，3 个消费点直引 `host/packages/copilot-ui/src/*`）在打包态（重建后的 `dist/mac-arm64/Petri.app`，`frontend/dist` 含新 copilot-ui 源码构建产物）做实机观感验收，按用户偏好标准（`docs/user-preferences-codification.md` 2026-11-20 定稿：文字少、布局和谐、默认收敛不占空间、列宽克制；细节优先序「文字少」高于「信息密度高」）逐条判据：
+UI-767（E5 纯路径迁移：`host/shared-packages/shared-copilot` 7 文件迁至独立仓 `../petri-copilot-ui`，3 个消费点直引 `vendor/copilot-ui/src/*`）在打包态（重建后的 `dist/mac-arm64/Petri.app`，`frontend/dist` 含新 copilot-ui 源码构建产物）做实机观感验收，按用户偏好标准（`docs/user-preferences-codification.md` 2026-11-20 定稿：文字少、布局和谐、默认收敛不占空间、列宽克制；细节优先序「文字少」高于「信息密度高」）逐条判据：
 
 1. 打包态离屏实例（`PETRI_TEST_INSTANCE=1` + 隔离 dataDir/userData + CDP 9225）加载真实打包前端产物（非 dev 源码）；
 2. 真实会话数据（API 创建项目/会话 + 真实表写 `copilot_messages`：user + assistant markdown 消息）驱动 `SimpleChat` → `CopilotMarkdown`（`@petri/copilot-ui`）渲染；

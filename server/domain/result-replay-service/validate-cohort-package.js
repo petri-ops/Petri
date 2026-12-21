@@ -4,7 +4,7 @@
 // 常量与纯 helper 由 cohort-package.js 单源注入。
 const fs = require('node:fs');
 const path = require('node:path');
-const { stableStringify } = require('../../../host/packages/kernel/lib/canonical-json.js');
+const { stableStringify } = require('../../../vendor/kernel/lib/canonical-json.js');
 const { workflowGraphDigest } = require('../result-workflow-graph');
 const { validateScientificReplayPackage } = require('../scientific-replay-package');
 

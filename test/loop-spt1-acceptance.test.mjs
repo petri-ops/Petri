@@ -39,23 +39,23 @@ const {
   stableHash,
   buildIteration,
   buildEvidence,
-} = require(__dirname + '/../host/packages/kernel/loop/loop-contract');
+} = require(__dirname + '/../vendor/kernel/loop/loop-contract');
 
 const {
   decideNextAction,
-} = require(__dirname + '/../host/packages/kernel/loop/loop-controller');
+} = require(__dirname + '/../vendor/kernel/loop/loop-controller');
 
 const {
   diagnoseFailure,
-} = require(__dirname + '/../host/packages/kernel/loop/loop-failure-diagnoser');
+} = require(__dirname + '/../vendor/kernel/loop/loop-failure-diagnoser');
 
 const {
   selectRepairStrategy,
-} = require(__dirname + '/../host/packages/kernel/loop/loop-repair-strategy');
+} = require(__dirname + '/../vendor/kernel/loop/loop-repair-strategy');
 
 const {
   validateArtifact,
-} = require(__dirname + '/../host/packages/kernel/loop/loop-validator-registry');
+} = require(__dirname + '/../vendor/kernel/loop/loop-validator-registry');
 
 const mapDecisionToStatus = (decision) => {
   switch (decision) {

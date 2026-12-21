@@ -10,7 +10,7 @@ import { join } from 'node:path';
 
 const nodeRequire = createRequire(import.meta.url);
 const Database = nodeRequire('../server/node_modules/better-sqlite3');
-const registry = nodeRequire('../host/packages/kernel/task/tool-job-lifecycle-registry');
+const registry = nodeRequire('../vendor/kernel/task/tool-job-lifecycle-registry');
 const {
   reconcileStaleRunningToolJobs,
   DEFAULT_STALE_AFTER_MS,

@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../../host/packages/std/is-plain-object');
+const { isPlainObject } = require('../../../vendor/std/is-plain-object');
 
 /**
  * helpers/data-retention.js — 历史留存与归档（BLOCK-210 / runlist W7e）。
@@ -15,7 +15,7 @@ const { isPlainObject } = require('../../../host/packages/std/is-plain-object');
 
 const fs = require('node:fs');
 const path = require('node:path');
-const schema = require('../../../host/packages/shared-config/config-schema.js');
+const schema = require('../../../vendor/shared-config/config-schema.js');
 const dataPaths = require('../../../libs/libcore/data-paths.js');
 
 const FAMILY = 'data-retention';
@@ -82,7 +82,7 @@ function writeStore(patch, options = {}) {
     next[key] = schema.validateValue(entryFor(key), raw).normalized;
   }
   // W5-03：登记表原子写单源（atomic-file，tmp+rename）
-  require("../../../host/packages/std/atomic-file").atomicWriteJson(configFilePath(), next, { trailingNewline: true });
+  require("../../../vendor/std/atomic-file").atomicWriteJson(configFilePath(), next, { trailingNewline: true });
   appendAudit([{ what: 'config', patch, actor: options.actor || 'user' }]);
   return { ok: true, diagnostics: [], store: next };
 }

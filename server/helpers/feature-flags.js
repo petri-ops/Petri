@@ -19,7 +19,7 @@ const os = require('os');
 const path = require('path');
 // BLOCK-199 P2 — 优先级与 env 三态解析接配置 schema 单源（默认值与标签仍留在本模块：
 // 它们是行为数值与本族元数据，不是形状；形状由 shared-config 声明，两处由契约测对账防漂移）。
-const { resolve: resolveConfigLayers, resolveEnvEntry } = require('../../host/packages/shared-config/config-schema.js');
+const { resolve: resolveConfigLayers, resolveEnvEntry } = require('../../vendor/shared-config/config-schema.js');
 
 const FLAG_FAMILY = 'feature-flags';
 

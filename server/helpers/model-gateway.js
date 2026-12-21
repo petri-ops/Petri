@@ -5,9 +5,9 @@
  * credential resolution, and the built-in provider registry.
  */
 
-const providers = require('../../host/packages/kernel-adapters/providers/index.js');
-const logger = require('../../host/packages/kernel-adapters/lib/logger.js');
-const { createIoTranscriptSink } = require('../../host/packages/kernel-adapters/providers/io-transcript.js');
+const providers = require('../../vendor/kernel-adapters/providers/index.js');
+const logger = require('../../vendor/kernel-adapters/lib/logger.js');
+const { createIoTranscriptSink } = require('../../vendor/kernel-adapters/providers/io-transcript.js');
 const aiSettings = require('./ai-settings');
 
 function getCredential(credentialRef, profile) {

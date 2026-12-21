@@ -12,7 +12,7 @@
  */
 
 const agentTaskStore = require('../../agent-task-store');
-const { redactSensitiveValue } = require('../../../host/packages/kernel/lib/redaction.js');
+const { redactSensitiveValue } = require('../../../vendor/kernel/lib/redaction.js');
 
 const MAX_STRING = 800;
 const MAX_COMMANDS = 40;

@@ -12,8 +12,8 @@
  */
 
 const crypto = require('crypto');
-const { stableStringify } = require('../../host/packages/kernel/lib/canonical-json.js');
-const { redactSensitiveValue, redactSensitiveText } = require('../../host/packages/kernel/lib/redaction.js');
+const { stableStringify } = require('../../vendor/kernel/lib/canonical-json.js');
+const { redactSensitiveValue, redactSensitiveText } = require('../../vendor/kernel/lib/redaction.js');
 
 const PERSISTENCE_KIND = 'protocol_approval';
 const DEFAULT_TTL_MS = 45000;

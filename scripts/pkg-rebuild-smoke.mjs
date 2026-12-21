@@ -186,11 +186,11 @@ function record(step, ok, detail) {
 }
 
 function repoPackageMeta(name) {
-  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'host', 'packages', name, 'package.json'), 'utf8'));
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'vendor', name, 'package.json'), 'utf8'));
   return {
     name: pkg.name,
     version: pkg.version,
-    hasChangelog: fs.existsSync(path.join(ROOT, 'host', 'packages', name, 'CHANGELOG.md')),
+    hasChangelog: fs.existsSync(path.join(ROOT, 'vendor', name, 'CHANGELOG.md')),
   };
 }
 
@@ -268,11 +268,11 @@ async function checkDmg() {
 }
 
 function checkResources() {
-  const pkgDir = path.join(RESOURCES, 'host', 'packages');
+  const pkgDir = path.join(RESOURCES, 'vendor');
   const packaged = {};
   for (const name of EXPECTED_PACKAGES) {
     const dir = path.join(pkgDir, name);
-    if (!fs.existsSync(dir)) throw new Error(`missing packaged package: host/packages/${name}`);
+    if (!fs.existsSync(dir)) throw new Error(`missing packaged package: vendor/${name}`);
     const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
     const source = repoPackageMeta(name);
     record(`resource_pkg_${name}`, pkg.name === source.name && pkg.version === source.version, {

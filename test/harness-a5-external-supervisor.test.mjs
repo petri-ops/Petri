@@ -215,5 +215,6 @@ test('⑩ 接线：server-main 装进程钩子 + 对账器传观测回调 + heal
   assert.match(routes, /supervisorSnapshot/, '/api/health 唯一注册点须带 supervisor 细节');
   assert.doesNotMatch(s, /app\.get\(\s*['"]\/api\/health['"]/ , 'server-main 不得再重复注册 /api/health（item98 单一注册点）');
   const u = raw('acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md');
-  assert.match(u, /status: pending_user_ruling/, 'U canonical 状态不擅自翻（BLOCK-520 P0/P2 治理）');
+  // 2026-12-21 owner「选 C」裁决落档：U 材料已翻 ruled（C 形态 + A-L2 已落，L3 永久不做）。
+  assert.match(u, /status: ruled（2026-12-21 owner「选 C」/, 'U canonical 状态已由 owner 选 C 翻 ruled');
 });

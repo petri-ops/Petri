@@ -18,7 +18,7 @@
  */
 
 const crypto = require('crypto');
-const { stableStringify } = require('../../host/packages/kernel/lib/canonical-json.js');
+const { stableStringify } = require('../../vendor/kernel/lib/canonical-json.js');
 
 const RESULT_STUDIO_CONTEXT_VERSION = 1;
 

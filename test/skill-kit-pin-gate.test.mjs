@@ -12,11 +12,11 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 
-test('skill-kit-repo.pin.json 与 host/packages/skill-sdk 包级符号链接一致', () => {
+test('skill-kit-repo.pin.json 与 vendor/skill-sdk 包级符号链接一致', () => {
   const pin = JSON.parse(fs.readFileSync(path.join(ROOT, 'skill-kit-repo.pin.json'), 'utf8'));
   assert.equal(pin.schemaVersion, 1);
   assert.equal(pin.kind, 'skill-kit-repo-pin');
-  assert.equal(pin.packagesDir, 'host/packages');
+  assert.equal(pin.packagesDir, 'vendor');
   assert.equal(pin.packages['@petri/skill-sdk'], '0.1.0');
   const link = path.join(ROOT, pin.packagesDir, 'skill-sdk');
   assert.equal(fs.lstatSync(link).isSymbolicLink(), true);
@@ -31,7 +31,7 @@ test('gate:skill-kit 脚本通过', () => {
 
 test('Petri 侧 adapter 为薄壳（零实现副本），宿主注入面由 skill-kit-config 集中提供', () => {
   const config = fs.readFileSync(path.join(ROOT, 'server/compat/skill-kit-config.js'), 'utf8');
-  assert.match(config, /packages\/skill-sdk\/src\/index\.js/);
+  assert.match(config, /vendor\/skill-sdk\/src\/index\.js/);
   assert.match(config, /builtInSkillsDir/);
   assert.match(config, /resolveInstalledSkillsDir/);
   assert.match(config, /readInstalledPacks/);
@@ -63,7 +63,7 @@ test('宿主注入生效：内置技能发现 / PETRI_USER_DATA_DIR 口径 / 偏
   }
 
   const kit = require(path.join(ROOT, 'server/compat/skill-kit-config.js'));
-  const sharedConfig = require(path.join(ROOT, 'host/packages/shared-config/config-schema.js'));
+  const sharedConfig = require(path.join(ROOT, 'vendor/shared-config/config-schema.js'));
   assert.equal(kit.getConfig().prefsSchema, sharedConfig, 'skills-prefs 形状真相保持 shared-config 单源');
   const runtime = require(path.join(ROOT, 'server/compat/skill-runtime.js'));
   assert.equal(typeof runtime.createSkillRuntime, 'function');

@@ -12,7 +12,7 @@
 
 - 壳层 `src/` 实际消费：`petri-shell-kit`（electron-backend ×4 文件、electron-security ×6 文件）+ `petri-runtime-kit`（runtime-kit-loader + 10 个 shim）；kernel 核心 0 引用。
 - 壳层对 kernel 仅 3 处边角工具引用：`src/diagnostic-redaction.js` → `kernel/lib/redaction.js`（实为 `@petri/std/redaction.js` 兼容 re-export）；`src/main/runtime-hotswap-wiring.js` → 读 `kernel-sdk-ts/protocol.js` 算 sha256 作协议契约摘要；`src/mcp-server.js`（stdio 子进程）→ `kernel-adapters/lib/logger`。
-- 后端 `server/` 是 kernel 核心唯一消费者（78 文件引用 `host/packages/kernel/`）；`petri-host-sdk` 7 包只在后端（kernel-protocol/、compat/executors/、runtime-probe.js）。
+- 后端 `server/` 是 kernel 核心唯一消费者（78 文件引用 `vendor/kernel/`）；`petri-host-sdk` 7 包只在后端（kernel-protocol/、compat/executors/、runtime-probe.js）。
 - `petri-runtime-kit` 只被壳层消费（server 0 引用）；`petri-shell-kit` 壳层 10 文件 + server 1 处 `port-guard`。
 - `petri-pack-kit` / `petri-skill-kit` 在后端；`petri-copilot-ui` 在前端（3 处）。
 - `petri-runtime-kit` 宿主无关（0 electron require、minimal-host e2e 可跑）；`petri-shell-kit` 领域为 Electron 专属、实现 0 electron require（adapter 注入）。
@@ -56,7 +56,7 @@
 
 - **用户发令**：2026-12-19「可以的 开整吧」。
 - **改动（3 处边角引用收口）**：
-  - `src/diagnostic-redaction.js`：resolver 从 `host/packages/kernel/lib/redaction.js`（实为 `@petri/std` re-export）改为直引 `host/packages/std/redaction.js`（dev + packaged）。
+  - `src/diagnostic-redaction.js`：resolver 从 `vendor/kernel/lib/redaction.js`（实为 `@petri/std` re-export）改为直引 `vendor/std/redaction.js`（dev + packaged）。
   - `src/mcp-server.js`：删除 `kernel-adapters/lib/logger` require，改壳层本地 `logError`（error 级，写 stderr，不污染 stdio 通道）；`mcp_tool_error` / `mcp_resource_error` 事件名保留。
   - `src/main/runtime-hotswap-wiring.js`：`computeProtocolDigest` 不再硬编码 `resolveCore("packages","kernel-sdk-ts","protocol.js")`，改按 runtime-kit 宿主契约 `DEFAULT_LAYOUT.protocolFile` 解析（同一文件、同一 sha256）；导出 `computeProtocolDigest` 供测试。
 - **契约测试**：`test/cross-layer-stability-2026-12-19.test.mjs` 5 断言（壳层 src/ kernel 包 0 引用 / diagnostic-redaction 直引 std / mcp-server 本地 logger / wiring protocolFile 摘要 / 六件套回写）；`test/diagnostic-redaction.test.mjs` 路径断言同步 std。
@@ -99,7 +99,7 @@
 - **用户发令**：2026-12-19「可以的 直接搞完 S02-08」。
 - **修复（3 处）**：
   - `scripts/lib/arch-cruise.mjs`：`CRUISE_TARGETS = ['src', 'server', 'frontend/src']`（补 `server`——此前 647 个后端 js 漏扫、R3/R4/R6/无环对后端全盲；移除 `host`——只剩外部 SDK 软链，由各独立仓自有门禁守护）；`runSharedCruise` 返回值补 `totalCruised`/`totalDependencies`（缓存同步）。
-  - `.dependency-cruiser.cjs`：R3 `from: ^host`→`^server`（to `^src`，env-coordinator 登记桥 pathNot 保留）；R4 `to: ^host pathNot host/packages`→`^server`；`options.tsConfig = { fileName: path.join(path.dirname(module.filename),'frontend','tsconfig.json') }`（绝对路径——depcruise 把 fileName 原样传给 TS `parseJsonConfigFileContent`，相对路径会让 `include:["src"]` 相对 cwd 解析而 TS18003；绝对路径后 `@/` 别名可解析，未解析 1341→14，余 14 为动态 require / 外部依赖 / 断链 shim）。
+  - `.dependency-cruiser.cjs`：R3 `from: ^host`→`^server`（to `^src`，env-coordinator 登记桥 pathNot 保留）；R4 `to: ^host pathNot vendor`→`^server`；`options.tsConfig = { fileName: path.join(path.dirname(module.filename),'frontend','tsconfig.json') }`（绝对路径——depcruise 把 fileName 原样传给 TS `parseJsonConfigFileContent`，相对路径会让 `include:["src"]` 相对 cwd 解析而 TS18003；绝对路径后 `@/` 别名可解析，未解析 1341→14，余 14 为动态 require / 外部依赖 / 断链 shim）。
   - 文案同步：`quality-arch.mjs`（R1-R6）、`arch-cycles-gate.mjs`（src/server/frontend/src）、`arch-cruise.mjs` 注释。
 - **试跑（修正口径实测）**：`src server frontend/src` 2316 模块 / 7592 依赖 / **0 违规 0 环**；`quality:arch` PASS（R1-R6 无违规）；`arch-cycles-gate --check` PASS（0 存量环在册，无新环）。
 - **契约测试**：`test/cross-layer-stability-2026-12-19.test.mjs` 追加 2 断言（配置断言 + `runSharedCruise()` 实测 R1-R6 0 违规 / 0 环 / totalCruised≥2000；台账+证据）。
@@ -132,7 +132,7 @@
   - `packs ↔ mcp`：`packs/result/result-edit-tools` 的 `callTool` 改由 `agent-tools/registry.js` 注入 `configureCallTool`（不再 require `mcp/registry`）。
   - 唯一登记留存：`helpers ↔ packs`（`helpers/tools-executor/job-run-finalizer.js` → `packs/result/result-archive` 1 条，result-archive 归 packs/result 属 W10-01 领域桶契约，不可回迁）。
 - **死代码/断链 shim 清理**：删 `server/mcp/branch-context.js`（旧布局动态 require 零引用）；删 `src/owned-backend-supervisor.js`（断链 shim 零引用）；`test/knip-baseline.json` 移除对应保留面条目。
-- **port-guard 本地化**：`server/port-guard.js` 不再 require `host/packages/electron-backend/src/port-guard.js`，本地实现同语义 `tryBindPort` / `PORT_IN_USE_EXIT_CODE = 77`（零依赖仅 node:net）；后端对壳层包引用归零。
+- **port-guard 本地化**：`server/port-guard.js` 不再 require `vendor/electron-backend/src/port-guard.js`，本地实现同语义 `tryBindPort` / `PORT_IN_USE_EXIT_CODE = 77`（零依赖仅 node:net）；后端对壳层包引用归零。
 - **基线/脚本同步**：`acceptance/block-92/size-baseline.json` 重打；`test/helpers-placement-baseline.json` 顶层 60→59（trajectory-events 下沉）；`test/knip-baseline.json` 保持 HEAD 未动（保留面 249 未下调，既有红如实登记；改动会经 impact-map 选中 host-sdk-h5 既有 stale 断言）；`scripts/*` 路径同步；受影响测试路径/断言同步。
 - **契约测试**：`test/cross-layer-stability-2026-12-19.test.mjs` 追加 3 断言（server 子域无新增双向边 + 8 方向归零 + helpers→packs 仅 1 条；死代码/断链 shim 清理 + port-guard 本地化 + 收编落位 + 版本号收编；台账+证据）；红态 `s07-hk01-red.txt`（17 pass / 3 fail）。
 - **验证**：HK-01 20/20（红→绿）；改动测试 24 文件 208 断言（207 pass，唯一失败=待回写台账）；`test:changed` 全绿；`docs:check` / `docs:reconcile` / `ui:audit:check` / `hygiene:check` / closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`（S07-REPORT.md + s07-*.txt）。
@@ -142,7 +142,7 @@
 
 - **用户发令**：2026-12-19「开始 S-03」。
 - **机械核对**：`test/cross-layer-stability-2026-12-19.test.mjs` 追加 3 断言（HK-01 20→23）：
-  - 挂载矩阵：`host/packages` 19 条包级软链 = 七仓 6/7/1/1/2/1/1（`petri-kernel` 6 / `petri-host-sdk` 7 / `petri-runtime-kit` 1 / `petri-pack-kit` 1 / `petri-shell-kit` 2 / `petri-skill-kit` 1 / `petri-copilot-ui` 1）；每条软链目标 = `../../../<repo>/packages/<pkg>`；7 个 `*-repo.pin.json` 包集合/版本与挂载包 `package.json` 一致。
+  - 挂载矩阵：`vendor` 19 条包级软链 = 七仓 6/7/1/1/2/1/1（`petri-kernel` 6 / `petri-host-sdk` 7 / `petri-runtime-kit` 1 / `petri-pack-kit` 1 / `petri-shell-kit` 2 / `petri-skill-kit` 1 / `petri-copilot-ui` 1）；每条软链目标 = `../../../<repo>/packages/<pkg>`；7 个 `*-repo.pin.json` 包集合/版本与挂载包 `package.json` 一致。
   - 消费矩阵：四生产层（`frontend/src` / `src` / `server` / `libs`，不含 `test/`、`scripts/`）× 19 包按「唯一消费文件数」冻结 `EXPECTED_CONSUMPTION`；扫描器覆盖 require/import/`path.join` token/`['packages','<pkg>']`/`@petri/*` 包名（注释不计）；`server/runtime-probe.js` 的 `PACKAGE_DIRS` 探针清单 12 包计入 server（含 `kernel-cli` / `kernel-sdk-ts` / `host-run-state` / `host-runtime` / `host-sdk` 等仅探针消费的包）。
   - 关键归属（机械断言）：`petri-host-sdk` 7 包仅后端；`runtime-kit` 仅壳层（server 0）；`skill-sdk` 仅后端；`copilot-ui` 仅前端；`shell-kit`（`electron-backend`/`electron-security`）server 0；kernel 核心 4 包（`kernel` / `kernel-adapters` / `kernel-cli` / `kernel-sdk-ts`）壳层 src 0、前端仅 2 个 drift 测试；`std` 由 `src/diagnostic-redaction.js` 消费；`shared-config` 前端 5 drift 测试 + 后端 22 文件。
   - 冻结实测矩阵（层:消费文件数）与逐包明细见 `acceptance/cross-layer-stability-2026-12-19/S03-REPORT.md`。

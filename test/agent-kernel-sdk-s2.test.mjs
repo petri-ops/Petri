@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
+const kernel = require(path.join(ROOT, 'vendor/kernel/index.js'));
 
 function makeRunner() {
   const calls = [];
@@ -199,7 +199,7 @@ test('S2 编排约束：权限收敛、预算、重复 id、冲突裁决、取�
 });
 
 function runCli(args, env = {}) {
-  return spawnSync(process.execPath, [path.join(ROOT, 'host/packages/kernel-cli/cli.js'), ...args], {
+  return spawnSync(process.execPath, [path.join(ROOT, 'vendor/kernel-cli/cli.js'), ...args], {
     cwd: ROOT,
     encoding: 'utf8',
     env: { ...process.env, ...env },
@@ -268,9 +268,9 @@ test('S2 第二宿主 CLI：独立宿主跑通单任务/编排/状态导出，�
 });
 
 test('S2 第二宿主独立性：CLI 只 require 内核包 + node 内置，不碰 Petri server/Express/Electron/DB', () => {
-  const cli = read('host/packages/kernel-cli/cli.js');
+  const cli = read('vendor/kernel-cli/cli.js');
   assert.ok(!/require\([^)]*(petri-server|shared-backend|express|electron|better-sqlite3)/.test(cli));
   assert.ok(cli.includes('../kernel/index.js') || cli.includes('../kernel'));
-  assert.ok(fs.existsSync(path.join(ROOT, 'host/packages/kernel-cli/package.json')));
-  assert.ok(fs.existsSync(path.join(ROOT, 'host/packages/kernel/orchestration/task-api.js')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'vendor/kernel-cli/package.json')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'vendor/kernel/orchestration/task-api.js')));
 });

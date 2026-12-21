@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CLIENT_PATH = path.join(ROOT, 'host/packages/host-protocol/index.js');
+const CLIENT_PATH = path.join(ROOT, 'vendor/host-protocol/index.js');
 const SERVER_SCRIPT = path.join(ROOT, 'scripts/kernel-protocol-loopback-server.mjs');
 const { createHostProtocolClient } = require(CLIENT_PATH);
 
@@ -285,7 +285,7 @@ test('protocol server D4/D8/D9：provider 配置 fail-fast（仅 DeepSeek openai
 test('protocol v1 本地回环 E2E：独立 server 进程 + petri-server 网络 client（鉴权/事件/tool_call/重启/重连）', { timeout: 60000 }, async () => {
   const clientSource = fs.readFileSync(CLIENT_PATH, 'utf8');
   assert.equal(clientSource.includes('packages/kernel'), false, 'host-protocol 不得回落 require kernel');
-  assert.equal(Object.keys(require.cache).some((key) => key.includes('/host/packages/kernel/')), false, 'client 进程不得加载 kernel');
+  assert.equal(Object.keys(require.cache).some((key) => key.includes('/vendor/kernel/')), false, 'client 进程不得加载 kernel');
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-protocol-loopback-'));
   const stateFile = path.join(tmp, 'state.json');

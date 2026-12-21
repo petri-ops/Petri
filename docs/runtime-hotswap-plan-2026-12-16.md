@@ -13,7 +13,7 @@
 三条结论决定方案形态：
 
 1. 替换单元是**进程 + 版本槽**，不是模块文件。Node `require` 缓存不可卸载，kernel/host/server 换版本必须换进程。
-2. 运行时副本必须放在 **app 包外**（`userData/runtimes/`）。`Resources/host/packages` 处于 macOS 签名/公证封存范围，就地换文件会破坏签名。
+2. 运行时副本必须放在 **app 包外**（`userData/runtimes/`）。`Resources/vendor` 处于 macOS 签名/公证封存范围，就地换文件会破坏签名。
 3. 分层能力不同：
 
 | 层 | 热更新方式 | 用户感知 |
@@ -24,8 +24,8 @@
 
 ## 2. 现状基线（2026-12-16 现读）
 
-- **三仓**：`../petri-kernel`（6 包）、`../petri-host-sdk`（6 包）独立仓，Petri 通过 `host/packages/` 12 个符号链接 + `kernel-repo.pin.json` / `host-sdk-repo.pin.json` 引用，`gate:kernel-repo` 守护。
-- **打包**：`electron-builder.yml` 把两仓 `packages/` 复制进 `Resources/host/packages`（L120-133），随 app 整体签名/发布。
+- **三仓**：`../petri-kernel`（6 包）、`../petri-host-sdk`（6 包）独立仓，Petri 通过 `vendor/` 12 个符号链接 + `kernel-repo.pin.json` / `host-sdk-repo.pin.json` 引用，`gate:kernel-repo` 守护。
+- **打包**：`electron-builder.yml` 把两仓 `packages/` 复制进 `Resources/vendor`（L120-133），随 app 整体签名/发布。
 - **进程**：`src/main/backend-proc-manager.js` 以 `NODE_BIN` spawn `host/server/server.js`，env 注入 `PETRI_USER_DATA_DIR` / `PETRI_TRACE_RID` / `PETRI_LOCAL_REQUEST_TOKEN`；已有排水端点 `POST /api/_internal/shutdown`（`drainTimeoutMs: 4000`，checkpoint + close 后自退）。
 - **attach 基础**：`src/main/_backend-ports.js` 已有 `attachExisting`（同 dataDir 的 petri-server 占用 3001 时复用进程不 spawn）。
 - **更新链路**：`src/ipc/auto-update.js` + `src/macos-oss-updater.js` / `src/windows-release-updater.js` —— 下载 DMG/exe，`install()` 仅 `openPath` 打开安装器，用户手动退出重装/重启。
@@ -39,7 +39,7 @@
 ```
 <userData>/runtimes/
   slots/<version>/runtime.manifest.json
-  slots/<version>/host/packages/{kernel*,host-*}   # 12 包，同 Resources 布局
+  slots/<version>/vendor/{kernel*,host-*}   # 12 包，同 Resources 布局
   slots/<version>/host/shared-backend/**           # server 相对 require ../shared-backend 落在槽内
   slots/<version>/host/shared-packages/**          # main resolveCore('shared-packages/...') 落在槽内
   slots/<version>/host/server/**                   # 仅代码，不含 node_modules

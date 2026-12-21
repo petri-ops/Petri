@@ -18,8 +18,8 @@ const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Module-level imports (stable — Node ESM deduplicates by URL)
-import lc from '../host/packages/kernel/loop/loop-contract.js';
-import ctrl from '../host/packages/kernel/loop/loop-controller.js';
+import lc from '../vendor/kernel/loop/loop-contract.js';
+import ctrl from '../vendor/kernel/loop/loop-controller.js';
 
 let db;
 let tmpDir;
@@ -129,7 +129,7 @@ test('INT-1 happy path: plan → complete (multi-node plan resolves all gaps)', 
 // ---------------------------------------------------------------------------
 test('INT-2 repeated actionKey is deduplicated via DB', async () => {
   // Use a fresh import to guarantee the current source code version
-  const ctrlFresh = (await import('../host/packages/kernel/loop/loop-controller.js')).default;
+  const ctrlFresh = (await import('../vendor/kernel/loop/loop-controller.js')).default;
 
   const action1 = ctrlFresh.buildAction({
     actionType: 'plan', toolId: 'wf1', inputs: {}, params: { goalGapId: 'wf1' }, attempt: 1,

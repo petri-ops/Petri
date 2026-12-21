@@ -20,18 +20,18 @@ export {
   type ResolveRequest,
   type ResolveResponse,
   type FileReferenceFetcher,
-} from '../../../host/packages/copilot-ui/src/chat-file-references';
+} from '../../../vendor/copilot-ui/src/chat-file-references';
 
 // FileReferenceClickDetail is owned by the shared markdown renderer; re-export
 // it here so platform code can import everything from a single entry point.
-export { type FileReferenceClickDetail } from '../../../host/packages/copilot-ui/src/copilotMarkdown';
+export { type FileReferenceClickDetail } from '../../../vendor/copilot-ui/src/copilotMarkdown';
 
 import { getPlatformApiPrefix, getToken } from './authClient';
 import {
   setFileReferenceFetcher,
   type FileReferenceFetcher,
   type ResolveResponse,
-} from '../../../host/packages/copilot-ui/src/chat-file-references';
+} from '../../../vendor/copilot-ui/src/chat-file-references';
 
 const fetcher: FileReferenceFetcher = async (body) => {
   const token = getToken();

@@ -49,7 +49,7 @@ function makeSlot({ withHost = true, withFrontend = true } = {}) {
 
 test('未设 PETRI_RUNTIME_ROOT：全部回落原有路径', () => {
   withRuntimeRoot(undefined, () => {
-    assert.equal(coreUtils.resolveCoreRoot(), path.join(ROOT, 'host'));
+    assert.equal(coreUtils.resolveCoreRoot(), path.join(ROOT, 'vendor'));
     assert.equal(coreUtils.resolveCore('server', 'server.js'), path.join(ROOT, 'server', 'server.js'));
     assert.equal(coreUtils.resolveFrontendDist(), path.join(ROOT, 'frontend', 'dist'));
   });
@@ -60,12 +60,12 @@ test('未设 PETRI_RUNTIME_ROOT：全部回落原有路径', () => {
 test('有效槽：resolveCore 与前端产物根切到槽内（host/ 镜像树 + frontend/dist）', () => {
   const slot = makeSlot();
   withRuntimeRoot(slot, () => {
-    assert.equal(coreUtils.resolveCoreRoot(), path.join(path.resolve(slot), 'host'));
+    assert.equal(coreUtils.resolveCoreRoot(), path.join(path.resolve(slot), 'vendor'));
     assert.equal(
       coreUtils.resolveCore('server', 'server.js'),
       path.join(path.resolve(slot), 'server', 'server.js'),
     );
-    assert.equal(coreUtils.resolveCore('packages', 'kernel', 'package.json'), path.join(path.resolve(slot), 'host', 'packages', 'kernel', 'package.json'));
+    assert.equal(coreUtils.resolveCore('kernel', 'package.json'), path.join(path.resolve(slot), 'vendor', 'kernel', 'package.json'));
     assert.equal(coreUtils.resolveFrontendDist(), path.join(path.resolve(slot), 'frontend', 'dist'));
   });
 });
@@ -73,18 +73,18 @@ test('有效槽：resolveCore 与前端产物根切到槽内（host/ 镜像树 +
 test('无效槽（目录不存在/缺 host/缺前端产物）：fail-closed 回落', () => {
   const missing = path.join(os.tmpdir(), 'petri-runtime-root-not-exist-xyz');
   withRuntimeRoot(missing, () => {
-    assert.equal(coreUtils.resolveCoreRoot(), path.join(ROOT, 'host'));
+    assert.equal(coreUtils.resolveCoreRoot(), path.join(ROOT, 'vendor'));
     assert.equal(coreUtils.resolveFrontendDist(), path.join(ROOT, 'frontend', 'dist'));
   });
 
   const noHost = makeSlot({ withHost: false });
   withRuntimeRoot(noHost, () => {
-    assert.equal(coreUtils.resolveCoreRoot(), path.join(ROOT, 'host'));
+    assert.equal(coreUtils.resolveCoreRoot(), path.join(ROOT, 'vendor'));
   });
 
   const noFrontend = makeSlot({ withFrontend: false });
   withRuntimeRoot(noFrontend, () => {
-    assert.equal(coreUtils.resolveCoreRoot(), path.join(path.resolve(noFrontend), 'host'));
+    assert.equal(coreUtils.resolveCoreRoot(), path.join(path.resolve(noFrontend), 'vendor'));
     assert.equal(coreUtils.resolveFrontendDist(), path.join(ROOT, 'frontend', 'dist'));
   });
 });

@@ -23,7 +23,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'b206-subagent-profile-'));
 process.env.PETRI_LOCAL_DATA_DIR = dir;
 
-const schema = require(path.join(ROOT, 'host/packages/shared-config/config-schema.js'));
+const schema = require(path.join(ROOT, 'vendor/shared-config/config-schema.js'));
 const profiles = require(path.join(ROOT, 'server/helpers/config/subagent-profile.js'));
 const { effectiveSpawnConcurrency } = profiles;
 

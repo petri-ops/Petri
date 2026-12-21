@@ -28,8 +28,8 @@ test('HK-01-3：file backend 写 ai-credentials.json 0600', () => {
 });
 
 test('W7-12：Windows 0600 限额必须如实指向文档（不得称文件权限保护）', () => {
-  // UPG-P0-04 D1：canonical 实现迁至 host/packages/std/atomic-file.js（旧路径保留薄 re-export）
-  const atomic = fs.readFileSync(path.join(ROOT, 'host/packages/std/atomic-file.js'), 'utf8');
+  // UPG-P0-04 D1：canonical 实现迁至 vendor/std/atomic-file.js（旧路径保留薄 re-export）
+  const atomic = fs.readFileSync(path.join(ROOT, 'vendor/std/atomic-file.js'), 'utf8');
   const doc = fs.readFileSync(path.join(ROOT, 'docs/block-446-credential-file-encryption-plan.md'), 'utf8');
   assert.match(atomic, /Windows 上无 0600 语义/);
   assert.match(atomic, /W7-12/);

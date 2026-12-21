@@ -1,8 +1,8 @@
 'use strict';
 
-// A2 WAVE2 位置变更：loop-contract 真源在 host/packages/kernel/loop/loop-contract.js；
+// A2 WAVE2 位置变更：loop-contract 真源在 vendor/kernel/loop/loop-contract.js；
 // 本模块下移一层到 helpers/，直接 require 该真源（同一模块，零逻辑变化）。
-const { buildEvidence } = require('../../host/packages/kernel/loop/loop-contract.js');
+const { buildEvidence } = require('../../vendor/kernel/loop/loop-contract.js');
 
 /**
  * agent-loop-helpers.js — A2 WAVE2 纯函数聚宝盆拆解（纯搬运，行为零变化）

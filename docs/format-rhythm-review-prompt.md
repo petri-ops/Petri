@@ -38,7 +38,7 @@
 ### D1 代码结构
 
 - 检查项：分层边界、依赖方向、环、重复实现。
-- 判断标准：`gate:arch-cycles`、`quality:arch`、`gate:kernel-boundaries`、`gate:repo-isolation` 全绿；`host/packages/*` 只经符号链接挂载、无直接改动。
+- 判断标准：`gate:arch-cycles`、`quality:arch`、`gate:kernel-boundaries`、`gate:repo-isolation` 全绿；`vendor/*` 只经符号链接挂载、无直接改动。
 - 取证：上述四门 + `node scripts/symbol-graph.mjs who-imports <symbol>`（第二实现排查）。
 
 ### D2 目录组织

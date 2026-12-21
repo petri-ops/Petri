@@ -27,12 +27,12 @@ function makeSource() {
   write(path.join(root, 'server/node_modules/fake-dep/index.js'), 'module.exports = 1;\n');
   write(path.join(root, 'libs/libcore/index.js'), 'module.exports = {};\n');
   write(path.join(root, 'libs/shared-pack-assets/index.js'), 'module.exports = {};\n');
-  write(path.join(root, 'host/packages/kernel-sdk-ts/protocol.js'), 'module.exports = { PROTOCOL_VERSION: 1 };\n');
-  write(path.join(root, 'host/packages/kernel/index.js'), 'module.exports = {};\n');
+  write(path.join(root, 'vendor/kernel-sdk-ts/protocol.js'), 'module.exports = { PROTOCOL_VERSION: 1 };\n');
+  write(path.join(root, 'vendor/kernel/index.js'), 'module.exports = {};\n');
   const realPkg = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-build-linked-'));
   write(path.join(realPkg, 'package.json'), JSON.stringify({ name: 'linked-pkg', version: '0.1.0' }));
   write(path.join(realPkg, 'index.js'), 'module.exports = "linked";\n');
-  fs.symlinkSync(realPkg, path.join(root, 'host/packages/linked-pkg'), 'dir');
+  fs.symlinkSync(realPkg, path.join(root, 'vendor/linked-pkg'), 'dir');
   write(path.join(root, 'src/main/env-coordinator.js'), 'module.exports = {};\n');
   write(path.join(root, 'frontend/dist/index.html'), '<html>spa</html>');
   return root;
@@ -54,7 +54,7 @@ test('buildSlot：源码树 → manifest/槽/依赖链接，可激活解析；�
   assert.equal(paths.includes('server/server.js'), true);
   assert.equal(paths.includes('src/main/env-coordinator.js'), true);
   assert.equal(paths.includes('frontend/dist/index.html'), true);
-  assert.equal(paths.includes('host/packages/linked-pkg/package.json'), true, 'symlinked package should be dereferenced');
+  assert.equal(paths.includes('vendor/linked-pkg/package.json'), true, 'symlinked package should be dereferenced');
   assert.equal(paths.some((p) => p.endsWith('.map') || p.includes('test-helper')), false);
   assert.equal(paths.some((p) => p.includes('node_modules')), false, 'node_modules must not be listed in manifest');
   assert.equal(fs.existsSync(path.join(built.slotDir, 'server/node_modules')), true);

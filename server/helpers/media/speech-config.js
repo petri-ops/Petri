@@ -19,7 +19,7 @@ const path = require('path');
 const {
   commitGuard,
   findEntryByPath,
-} = require('../../../host/packages/shared-config/config-schema.js');
+} = require('../../../vendor/shared-config/config-schema.js');
 const { DEFAULT_LOCAL_MODEL_ID } = require('./local-asr-model');
 
 const FAMILY = 'speech';

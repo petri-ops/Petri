@@ -13,7 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const logger = require('../host/packages/kernel-adapters/lib/logger.js');
+const logger = require('../vendor/kernel-adapters/lib/logger.js');
 
 // BLOCK-157 DIST-1 — installed 插件目录单源解析（BLOCK-125 拓扑脑裂家族修复）：
 // 主进程装插件写 $PETRI_LOCAL_DATA_DIR/plugins（src/plugin/paths.js），core 后端

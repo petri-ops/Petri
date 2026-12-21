@@ -14,7 +14,7 @@ const {
   buildRunUsageEvent,
   createRunUsageTotals,
   accumulateRunUsage,
-} = require('../host/packages/kernel/model/run-usage.js');
+} = require('../vendor/kernel/model/run-usage.js');
 
 const META = {
   conversationId: 'conv_1',

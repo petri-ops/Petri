@@ -212,7 +212,7 @@ export function measureProjectHealth(rootDir = REPO_ROOT, options = {}) {
       docsBytes: dirSizeBytes(rootDir, 'docs'),
       acceptanceBytes: dirSizeBytes(rootDir, 'acceptance'),
       gitBytes: dirSizeBytes(rootDir, '.git'),
-      coreBytes: dirSizeBytes(rootDir, 'host'),
+      coreBytes: dirSizeBytes(rootDir, 'vendor'),
       frontendSrcBytes: dirSizeBytes(rootDir, 'frontend/src'),
       srcBytes: dirSizeBytes(rootDir, 'src'),
       testBytes: dirSizeBytes(rootDir, 'test'),

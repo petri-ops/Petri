@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../host/packages/std/is-plain-object');
+const { isPlainObject } = require('../../vendor/std/is-plain-object');
 
 /**
  * helpers/mcp-server-policy.js — 服务级 MCP 治理策略（BLOCK-221 / Q8 垂直切片）。

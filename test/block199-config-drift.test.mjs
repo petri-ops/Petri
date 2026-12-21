@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const schema = require(path.join(ROOT, 'host/packages/shared-config/config-schema.js'));
+const schema = require(path.join(ROOT, 'vendor/shared-config/config-schema.js'));
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 /** 族 → 设置侧承载文件与其必须出现的关键字（路径写法照各面板实际 fetch 的端点）。 */
@@ -106,7 +106,7 @@ const WRITE_ROUTES = {
  */
 const NON_HTTP_WRITE_FAMILIES = {
   'skills-prefs': {
-    surface: 'host/packages/skill-sdk/src/prefs.js', // MAIN-REPO-EXTRACT E3：写面真源迁至 ../petri-skill-kit
+    surface: 'vendor/skill-sdk/src/prefs.js', // MAIN-REPO-EXTRACT E3：写面真源迁至 ../petri-skill-kit
     must: ['invalid_skill_id', 'skill_id_required'],
     // 通道字面量的唯一注册表是 src/ipc/channels.js，main.js 通过常量接线（不重复字面量）
     channelFile: 'src/ipc/channels.js',

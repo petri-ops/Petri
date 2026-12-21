@@ -15,7 +15,7 @@
  * S-04（2026-12-19）：SERVER-PROMOTE 后 server/ 与 src/、frontend/ 平级——R3/R4 的
  * `^host` 改 `^server`；options.tsConfig 指向前端 tsconfig 让 `@/` 别名可解析
  * （此前 1341 条 `@/` 未解析 → 环与跨层边全盲）；CRUISE_TARGETS 由 arch-cruise.mjs
- * 统一为 `src` + `server` + `frontend/src`（host/packages 为外部独立仓，由其自有门禁守护）。
+ * 统一为 `src` + `server` + `frontend/src`（vendor 为外部独立仓，由其自有门禁守护）。
  * D4 裁决：先 report-only 一轮清误报，然后 blocked 转门禁（npm run quality:arch）。
  */
 const path = require('path');
@@ -48,7 +48,7 @@ module.exports = {
     },
     {
       name: 'R4-frontend-no-backend-source',
-      comment: '前后端边界是 REST/API，前端禁止 import 后端实现（server）；host/packages/** 是前后端共享 SDK 层，合法。',
+      comment: '前后端边界是 REST/API，前端禁止 import 后端实现（server）；vendor/** 是前后端共享 SDK 层，合法。',
       severity: 'error',
       from: { path: '^frontend/src' },
       to: { path: '^server' },

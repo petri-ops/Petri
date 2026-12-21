@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "kind": "vendored-sdks-lock",
+  "vendoredAt": "2026-12-21",
+  "layout": "vendor/<pkg> 包级符号链接 → 7 个同级独立仓 packages/<pkg>（零副本单源）",
+  "packageCount": 19,
+  "repos": [
+    {
+      "name": "kernel",
+      "pin": "kernel-repo.pin.json",
+      "repo": "../petri-kernel",
+      "commit": "6cbe97512bc3f0c7854fb851ae6da5309f6ccf81",
+      "tag": null,
+      "packages": {
+        "@petri/kernel": "0.3.0",
+        "@petri/kernel-adapters": "0.3.0",
+        "@petri/kernel-cli": "0.2.0",
+        "@petri/kernel-sdk": "1.0.0-preview.2",
+        "@petri/shared-config": "0.2.0",
+        "@petri/std": "0.2.0"
+      }
+    },
+    {
+      "name": "host-sdk",
+      "pin": "host-sdk-repo.pin.json",
+      "repo": "../petri-host-sdk",
+      "commit": "827edd9c83feab8448e588999595ca481324444d",
+      "tag": null,
+      "packages": {
+        "@petri/host-policy": "1.0.0",
+        "@petri/host-protocol": "1.0.0",
+        "@petri/host-run-state": "1.0.0",
+        "@petri/host-runtime": "1.0.0",
+        "@petri/host-sdk": "1.0.0",
+        "@petri/host-tools": "1.0.0",
+        "@petri/host-executors": "0.1.0-preview.0"
+      }
+    },
+    {
+      "name": "runtime-kit",
+      "pin": "runtime-kit-repo.pin.json",
+      "repo": "../petri-runtime-kit",
+      "commit": "ae7a5fc57ec3aaf1c0e1a70cfa730db759a73a18",
+      "tag": "v0.1.2",
+      "packages": {
+        "@petri/runtime-kit": "0.1.2"
+      }
+    },
+    {
+      "name": "pack-kit",
+      "pin": "pack-kit-repo.pin.json",
+      "repo": "../petri-pack-kit",
+      "commit": "d860f09ab3be2d6b822e336ac0b7b2e834fd3599",
+      "tag": "v0.1.0",
+      "packages": {
+        "@petri/pack-sdk": "0.1.0"
+      }
+    },
+    {
+      "name": "shell-kit",
+      "pin": "shell-kit-repo.pin.json",
+      "repo": "../petri-shell-kit",
+      "commit": "fbfd9797a89caf3b0cec2b4a5d82ea62653478d7",
+      "tag": "v0.1.0",
+      "packages": {
+        "@petri/electron-backend": "0.1.0",
+        "@petri/electron-security": "0.1.0"
+      }
+    },
+    {
+      "name": "skill-kit",
+      "pin": "skill-kit-repo.pin.json",
+      "repo": "../petri-skill-kit",
+      "commit": "ef52271fd666a2390a4bc513d0137d96672d288b",
+      "tag": "v0.1.0",
+      "packages": {
+        "@petri/skill-sdk": "0.1.0"
+      }
+    },
+    {
+      "name": "copilot-ui",
+      "pin": "copilot-ui-repo.pin.json",
+      "repo": "../petri-copilot-ui",
+      "commit": "3c9a464c4453064b1a2f9445f18e673c939edced",
+      "tag": "v0.1.0",
+      "packages": {
+        "@petri/copilot-ui": "0.1.0"
+      }
+    }
+  ],
+  "note": "owner 2026-12-21 裁决：后面是独立运行的包，暂时先按照 vendor 处理；7 个包的真实依赖情况以后逐个核对再拆解（待逐个核对真实依赖后拆解）。本 lock 只记 provenance（pin/commit/包清单），不是 npm lockfile。",
+  "sourceOfTruth": "各 *-repo.pin.json（commit 为准）+ 独立仓 Git 历史"
+}

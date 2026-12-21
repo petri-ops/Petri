@@ -15,7 +15,7 @@ const {
   firstTokens,
   normalizePathLike,
   matchesSensitivePath,
-} = require('../../host/packages/kernel/policy/command-risk-rules.js');
+} = require('../../vendor/kernel/policy/command-risk-rules.js');
 // BLOCK-180 P0/P1 — 审批请求资源：指纹计算与指纹放行读侧（policy 保持纯函数，
 // 资源注册/决策在拦截器与路由层）。
 const {
@@ -25,7 +25,7 @@ const {
 const {
   classifyApprovalTier,
   tierFields,
-} = require('../../host/packages/kernel/harness/approval-tiers.js');
+} = require('../../vendor/kernel/harness/approval-tiers.js');
 const SCIENTIFIC_SOURCE_EXTENSIONS = new Set([
   '.csv', '.tsv', '.h5ad', '.h5', '.loom', '.rds', '.rdata', '.mtx',
   '.vcf', '.bam', '.sam', '.fastq', '.fq', '.bed', '.gff', '.gtf',

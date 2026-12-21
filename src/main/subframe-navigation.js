@@ -2,7 +2,7 @@
 // 宿主注入：可信帧 origin（local-request-boundary 单源）+ 帧导航裁决（security-boundaries 单源）+ genui scheme。
 // 事实约束（BLOCK-168 P1-A 全参位实测）：`preventDefault` 对子框导航无效，所以这里**不假装能拦**——
 // 只把 M5 判据 `adjudicateFrameNavigation` 接成「分级 + 告警」，供 security-hardening 三路侦测消费。
-const { classifySubframeNavigation: classify } = require("../../host/packages/electron-security/src/subframe-navigation.js");
+const { classifySubframeNavigation: classify } = require("../../vendor/electron-security/src/subframe-navigation.js");
 
 function trustedFrameOrigins() {
   const { resolveLibs } = require('./core-utils');

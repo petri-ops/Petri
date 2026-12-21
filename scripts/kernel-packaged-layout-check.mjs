@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * scripts/kernel-packaged-layout-check.mjs — KERNEL-SDK-S5 模拟 packaged 布局加载测试。
- * 复制 host/packages/{kernel,std} 到临时 Resources/host/packages/，在模拟 petri-server 宿主中
+ * 复制 vendor/{kernel,std} 到临时 Resources/vendor/，在模拟 petri-server 宿主中
  * 以相对 require 加载并跑一次最小 runtime，验证打包后路径可解析（不重打安装包）。
  */
 import fs from 'node:fs';
@@ -16,18 +16,18 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-kernel-packaged-'));
 let result = { ok: false, filesCopied: 0, kernelName: null, runtimeStatus: null };
 try {
   const resources = path.join(tmp, 'Resources');
-  const packagesDir = path.join(resources, 'host', 'packages');
+  const packagesDir = path.join(resources, 'vendor');
   fs.mkdirSync(packagesDir, { recursive: true });
   for (const name of ['kernel', 'std']) {
     const dest = path.join(packagesDir, name);
-    fs.cpSync(fs.realpathSync(path.join(ROOT, 'host', 'packages', name)), dest, { recursive: true });
+    fs.cpSync(fs.realpathSync(path.join(ROOT, 'vendor', name)), dest, { recursive: true });
     if (fs.lstatSync(dest).isSymbolicLink()) throw new Error(`copied package ${name} is still a symlink`);
   }
   const hostDir = path.join(resources, 'server');
   fs.mkdirSync(hostDir, { recursive: true });
   const hostFile = path.join(hostDir, 'host-smoke.js');
   fs.writeFileSync(hostFile, `'use strict';
-const kernel = require('../host/packages/kernel/index.js');
+const kernel = require('../vendor/kernel/index.js');
 (async () => {
   const desc = kernel.describeKernel();
   const result = await kernel.runtime.runAgentTask({

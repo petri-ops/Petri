@@ -2,7 +2,7 @@
 /**
  * gate:runtime-kit — 校验 Petri 对本地独立仓 petri-runtime-kit 的 pin 与单源挂载（专项门禁，与 gate:kernel-repo 互补）。
  * 约束：不建远端、不发布；本地 Git 版本控制；与 kernel/host-sdk 完全一致：
- * host/packages/runtime-kit 为包级符号链接指向 ../petri-runtime-kit/packages/runtime-kit。
+ * vendor/runtime-kit 为包级符号链接指向 ../petri-runtime-kit/packages/runtime-kit。
  * 校验项：pin schema、仓库 HEAD == pin.commit 且工作区干净（或镜像供给标记）、
  * packages/runtime-kit/package.json 与 versions.json 版本一致、符号链接指向正确、
  * packages/runtime-kit/src 冻结面 sha256 一致。
@@ -105,7 +105,7 @@ if (pin) {
     }
   }
 
-  const linkPath = path.join(ROOT, pin.packagesDir || 'host/packages', 'runtime-kit');
+  const linkPath = path.join(ROOT, pin.packagesDir || 'vendor', 'runtime-kit');
   try {
     const stat = fs.lstatSync(linkPath);
     if (!stat.isSymbolicLink()) fail(`${path.relative(ROOT, linkPath)} 不是符号链接`);
@@ -115,7 +115,7 @@ if (pin) {
       if (realLink !== realRepo) fail(`${path.relative(ROOT, linkPath)} 指向 ${realLink}，期望 ${realRepo}`);
     }
   } catch (error) {
-    fail(`校验 ${pin.packagesDir || 'host/packages'}/runtime-kit 失败: ${error && error.message ? error.message : String(error)}`);
+    fail(`校验 ${pin.packagesDir || 'vendor'}/runtime-kit 失败: ${error && error.message ? error.message : String(error)}`);
   }
 }
 

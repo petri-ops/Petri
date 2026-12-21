@@ -7,7 +7,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { normalizeModelProfile, normalizeModelConfig } = require('../host/packages/kernel/model/model-profile.js');
+const { normalizeModelProfile, normalizeModelConfig } = require('../vendor/kernel/model/model-profile.js');
 
 test('带 presetId 的 profile 归一化后保留模板引用', () => {
   const profile = normalizeModelProfile({

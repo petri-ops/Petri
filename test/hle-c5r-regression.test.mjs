@@ -50,12 +50,12 @@ const {
 
 const {
   diagnoseFailure,
-} = (await import('../host/packages/kernel/loop/loop-failure-diagnoser.js'));
+} = (await import('../vendor/kernel/loop/loop-failure-diagnoser.js'));
 
 const {
   selectRepairStrategy,
   repairBoundaryCheck,
-} = (await import('../host/packages/kernel/loop/loop-repair-strategy.js'));
+} = (await import('../vendor/kernel/loop/loop-repair-strategy.js'));
 
 const {
   planScientificTask,

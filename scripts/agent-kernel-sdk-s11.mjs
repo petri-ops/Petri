@@ -19,7 +19,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const readJson = (rel) => JSON.parse(read(rel));
 const checks = [];
 const gate = (name, ok, detail) => checks.push({ name, ok: Boolean(ok), detail: String(detail || '') });
-const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
+const kernel = require(path.join(ROOT, 'vendor/kernel/index.js'));
 
 function resolveJdk() {
   const dirs = [];
@@ -59,13 +59,13 @@ let javaRun = { ok: false, skipped: !jdk };
 if (jdk) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ksdk-s11-java-'));
   try {
-    const javaFile = path.join(ROOT, 'host/packages/kernel/sdk/clients/java/PetriKernelClient.java');
+    const javaFile = path.join(ROOT, 'vendor/kernel/sdk/clients/java/PetriKernelClient.java');
     const compiled = spawnSync(jdk.javac, ['-d', tmp, javaFile], { cwd: ROOT, encoding: 'utf8', timeout: 60000 });
     const store = path.join(tmp, 'store.json');
     const main = `import java.util.*;
 public class Main {
   public static void main(String[] args) throws Exception {
-    PetriKernelClient client = new PetriKernelClient("node", ${JSON.stringify(path.join(ROOT, 'host/packages/kernel-cli/cli.js'))}, Arrays.asList("--auto-approve", "--store", ${JSON.stringify(store)}));
+    PetriKernelClient client = new PetriKernelClient("node", ${JSON.stringify(path.join(ROOT, 'vendor/kernel-cli/cli.js'))}, Arrays.asList("--auto-approve", "--store", ${JSON.stringify(store)}));
     System.out.println(client.describe());
     char q = '"';
     String taskJson = "{" + q + "id" + q + ":" + q + "java-s11" + q + "," + q + "goal" + q + ":" + q + "echo java s11" + q + "," + q + "tools" + q + ":[" + q + "echo" + q + "]," + q + "permissions" + q + ":[" + q + "read" + q + "," + q + "write" + q + "]}";
@@ -99,9 +99,9 @@ gate('java_runtime_and_client', javaRun.ok === true,
   `${jdk ? `${jdk.javacVersion} | describe=${javaRun.describeOk} run_task=${javaRun.runTaskOk}` : 'JDK unavailable'}`);
 
 // 2. G-09 protocol v1 in-repo freeze
-const freeze = readJson('host/packages/kernel/sdk/protocol.v1.freeze.json');
+const freeze = readJson('vendor/kernel/sdk/protocol.v1.freeze.json');
 const schemaSha = crypto.createHash('sha256')
-  .update(fs.readFileSync(path.join(ROOT, 'host/packages/kernel/sdk/protocol.v1.schema.json')))
+  .update(fs.readFileSync(path.join(ROOT, 'vendor/kernel/sdk/protocol.v1.schema.json')))
   .digest('hex');
 const freezeOk = freeze.status === 'in-repo-frozen-preview'
   && freeze.announced === false
@@ -116,12 +116,12 @@ const freezeOk = freeze.status === 'in-repo-frozen-preview'
   && /^1\.0\.0-preview\.\d+$/.test(kernel.sdk.SDK_VERSION)
   && kernel.sdk.PROTOCOL_V1_FREEZE.status === 'in-repo-frozen-preview'
   && kernel.sdk.DEPRECATION_POLICY.breakingRequiresMajor === true
-  && read('host/packages/kernel/README.md').includes('in-repo-frozen-preview');
+  && read('vendor/kernel/README.md').includes('in-repo-frozen-preview');
 gate('protocol_v1_in_repo_freeze', freezeOk,
   `status=${freeze.status} announced=${freeze.announced} protocol=${freeze.protocolVersion} sdk=${kernel.sdk.SDK_VERSION} sha=${schemaSha.slice(0, 16)}`);
 
 // 3. G-10 local OpenAI-compatible endpoint readiness (endpoint pending, no network)
-const adapterPath = path.join(ROOT, 'host/packages/kernel-cli/adapters/openai-compatible.js');
+const adapterPath = path.join(ROOT, 'vendor/kernel-cli/adapters/openai-compatible.js');
 const { createOpenAICompatibleProvider } = require(adapterPath);
 let configError = null;
 try { createOpenAICompatibleProvider({}); } catch (error) { configError = error && error.code; }
@@ -130,7 +130,7 @@ delete env.KERNEL_CLI_API_KEY;
 delete env.KERNEL_CLI_BASE_URL;
 delete env.KERNEL_CLI_MODEL;
 const cli = spawnSync(process.execPath, [
-  path.join(ROOT, 'host/packages/kernel-cli/cli.js'),
+  path.join(ROOT, 'vendor/kernel-cli/cli.js'),
   '--provider', 'openai-compatible', '--goal', 'local-smoke-pending-endpoint', '--json',
 ], { cwd: ROOT, encoding: 'utf8', env, timeout: 30000 });
 const endpointProvided = Boolean(process.env.KERNEL_CLI_API_KEY && process.env.KERNEL_CLI_BASE_URL && process.env.KERNEL_CLI_MODEL);
@@ -141,7 +141,7 @@ gate('provider_local_smoke_readiness',
   `adapter=ready configError=${configError} cliStatus=${cli.status} endpointProvided=${endpointProvided} networkExecuted=false`);
 
 // 4. G-04 no publish boundary
-const packageDirs = ['host/packages/kernel', 'host/packages/kernel-adapters', 'host/packages/kernel-cli', 'host/packages/kernel-sdk-ts'];
+const packageDirs = ['vendor/kernel', 'vendor/kernel-adapters', 'vendor/kernel-cli', 'vendor/kernel-sdk-ts'];
 const packageChecks = packageDirs.map((dir) => {
   const pkg = readJson(`${dir}/package.json`);
   return pkg.private === true && pkg.publishConfig === undefined;

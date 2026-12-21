@@ -77,7 +77,7 @@ jobs:
           shasum -a 256 "$DMG" > dist/SHA256SUMS-mac-x64.txt
           node scripts/release-manifest-assert.mjs --dmg "$DMG" --manifest dist/latest-mac.yml
 
-      - name: Packaged smoke (DMG mount + Resources/host/packages + protocol client)
+      - name: Packaged smoke (DMG mount + Resources/vendor + protocol client)
         run: |
           VERSION=$(node -p "require('./package.json').version")
           DMG="dist/Petri-${VERSION}-x64.dmg"

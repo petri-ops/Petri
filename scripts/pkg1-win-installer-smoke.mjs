@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * PKG-1 Windows NSIS 安装/覆盖重装/卸载 smoke（Windows CI 执行，不发布）。
- * 静默安装安装包 → 对已安装目录执行 packaged-smoke（Resources/host/packages + protocol client）
+ * 静默安装安装包 → 对已安装目录执行 packaged-smoke（Resources/vendor + protocol client）
  * → 同版本覆盖重装 → 静默卸载并检查 Exe 移除。全部步骤与退出码写入 JSON 报告。
  */
 import crypto from 'node:crypto';

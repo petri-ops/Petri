@@ -1,8 +1,8 @@
 'use strict';
 
-// KERNEL-SDK-S7：实现已迁入 host/packages/kernel-adapters/loop/post-turn.js（注入式宿主依赖）；
+// KERNEL-SDK-S7：实现已迁入 vendor/kernel-adapters/loop/post-turn.js（注入式宿主依赖）；
 // 本文件为 Petri 宿主薄 binder。
-const { createPostTurn } = require('../../../host/packages/kernel-adapters/loop/post-turn.js');
+const { createPostTurn } = require('../../../vendor/kernel-adapters/loop/post-turn.js');
 const { isUserInputRequiredError } = require('../../domain/task-confirmation-hooks');
 const { decideIterationOutcome } = require('../decision/loop-decision');
 const { saveLoopCheckpoint, emitIterationEvent } = require('./run-persistence');

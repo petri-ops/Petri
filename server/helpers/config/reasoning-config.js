@@ -20,7 +20,7 @@ const {
   findEntryByPath,
   validateValue,
   commitGuard,
-} = require('../../../host/packages/shared-config/config-schema.js');
+} = require('../../../vendor/shared-config/config-schema.js');
 const {
   THINKING_LEVELS,
   DEFAULT_THINKING_LEVEL,
@@ -30,8 +30,8 @@ const {
   isKnownProtocol,
   allowedTokens,
   isAllowedToken,
-} = require('../../../host/packages/shared-config/reasoning-defaults.js');
-const thinkingLevel = require('../../../host/packages/kernel-adapters/providers/thinking-level.js');
+} = require('../../../vendor/shared-config/reasoning-defaults.js');
+const thinkingLevel = require('../../../vendor/kernel-adapters/providers/thinking-level.js');
 const aiSettings = require('../ai-settings.js');
 
 const FAMILY = 'reasoning';

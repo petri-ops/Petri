@@ -395,7 +395,7 @@ function serializeBackgroundRecord(record) {
 
 function persistBackgroundRecords() {
   try {
-    const { atomicWriteJson } = require('../../../host/packages/std/atomic-file.js');
+    const { atomicWriteJson } = require('../../../vendor/std/atomic-file.js');
     const rows = [];
     for (const record of backgroundProcesses.values()) {
       if (!record || !Number.isFinite(record.pid)) continue;

@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const AD = 'host/packages/kernel-adapters';
+const AD = 'vendor/kernel-adapters';
 
 test('S9 observability + active-job adapter：job-events/funnel-log 注入 eventBus/isFunnelEvent/db；active-job 注入 lifecycle + publish', async () => {
   const jobEventsAdapter = require(path.join(ROOT, `${AD}/observability/job-events.js`));

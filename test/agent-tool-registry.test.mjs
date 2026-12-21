@@ -41,10 +41,10 @@ const {
 } = require('../server/agent-tools/registry.js');
 const { getProviderToolDefs: getToolDefs } = require('../server/agent-tools/registry.js');
 const { dispatchTool } = require('../server/agent-tools/index.js');
-const { DeepSeekProvider } = require('../host/packages/kernel-adapters/providers/deepseek.js');
+const { DeepSeekProvider } = require('../vendor/kernel-adapters/providers/deepseek.js');
 const {
   openAIToAnthropicRequest,
-} = require('../host/packages/kernel/model/protocol-conversion.js');
+} = require('../vendor/kernel/model/protocol-conversion.js');
 
 const INTERNAL_CONTRACT_KEYS = new Set([
   'contractVersion',

@@ -1,10 +1,10 @@
 'use strict';
 
-// KERNEL-SDK-S9：实现已迁入 host/packages/kernel-adapters/tools/job-run-finalizer.js（注入 logger/error-log/archive/artifact-truth/execution/provenance/retry/active-job/result-files）。
-const { createJobRunFinalizerFactory } = require('../../../host/packages/kernel-adapters/tools/job-run-finalizer.js');
+// KERNEL-SDK-S9：实现已迁入 vendor/kernel-adapters/tools/job-run-finalizer.js（注入 logger/error-log/archive/artifact-truth/execution/provenance/retry/active-job/result-files）。
+const { createJobRunFinalizerFactory } = require('../../../vendor/kernel-adapters/tools/job-run-finalizer.js');
 
 module.exports = createJobRunFinalizerFactory({
-    logger: require('../../../host/packages/kernel-adapters/lib/logger.js'),
+    logger: require('../../../vendor/kernel-adapters/lib/logger.js'),
     logError: require('../../../libs/libcore/error-log').logError,
     createResultArchive: require('../../packs/result/result-archive').createResultArchive,
     decodeRDeparseManifest: require('../../domain/r-deparse-decode').decodeRDeparseManifest,

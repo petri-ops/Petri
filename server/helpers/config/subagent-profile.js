@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../../host/packages/std/is-plain-object');
+const { isPlainObject } = require('../../../vendor/std/is-plain-object');
 
 /**
  * helpers/subagent-profile.js — 子智能体 profile 落点（BLOCK-206 / runlist W7a）。
@@ -19,7 +19,7 @@ const { isPlainObject } = require('../../../host/packages/std/is-plain-object');
 
 const fs = require('node:fs');
 const path = require('node:path');
-const schema = require('../../../host/packages/shared-config/config-schema.js');
+const schema = require('../../../vendor/shared-config/config-schema.js');
 const dataPaths = require('../../../libs/libcore/data-paths.js');
 
 const FAMILY = 'subagent-profile';

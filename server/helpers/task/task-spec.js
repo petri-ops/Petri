@@ -7,7 +7,7 @@
  * 模型调用复用当前 chat provider（与 assistant-suggestions 同源）。
  */
 
-const { extractOptimizedText, retryOnEmptyOutput } = require('../../../host/packages/kernel/agent/prompt-enhance-retry.js');
+const { extractOptimizedText, retryOnEmptyOutput } = require('../../../vendor/kernel/agent/prompt-enhance-retry.js');
 const { modelGateway, getCredential } = require('../model-gateway');
 const { getAiSettings, getChatProviderName } = require('../ai-settings');
 

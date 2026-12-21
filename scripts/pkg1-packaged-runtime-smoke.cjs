@@ -3,7 +3,7 @@
 /**
  * PKG-1 packaged runtime smoke（由打包后的 Electron 以 ELECTRON_RUN_AS_NODE=1 执行）。
  * 输入 env：PETRI_RESOURCES=<Resources 或 win-unpacked/resources>。
- * 验证：Resources/host/packages 加载、kernel runtime、宿主薄 binder、host-protocol 客户端
+ * 验证：Resources/vendor 加载、kernel runtime、宿主薄 binder、host-protocol 客户端
  * 与 packaged kernel SDK protocol server 的 describe/capabilities/runTask smoke。
  */
 
@@ -28,17 +28,17 @@ async function main() {
   const resources = String(process.env.PETRI_RESOURCES || '').trim();
   if (!resources || !fs.existsSync(resources)) throw new Error('PETRI_RESOURCES missing');
   const expectVersion = String(process.env.PETRI_EXPECT_VERSION || '').trim();
-  const kernel = require(path.join(resources, 'host/packages/kernel/index.js'));
-  const adapters = require(path.join(resources, 'host/packages/kernel-adapters/index.js'));
+  const kernel = require(path.join(resources, 'vendor/kernel/index.js'));
+  const adapters = require(path.join(resources, 'vendor/kernel-adapters/index.js'));
   const oldActiveJob = require(path.join(resources, 'server/helpers/tools-executor/active-job.js'));
   const oldFunnel = require(path.join(resources, 'server/helpers/observability/funnel-log.js'));
-  const hostProtocol = require(path.join(resources, 'host/packages/host-protocol/index.js'));
-  const hostSdk = require(path.join(resources, 'host/packages/host-sdk/index.js'));
+  const hostProtocol = require(path.join(resources, 'vendor/host-protocol/index.js'));
+  const hostSdk = require(path.join(resources, 'vendor/host-sdk/index.js'));
   const expectedPackages = ['kernel', 'kernel-adapters', 'kernel-cli', 'kernel-sdk-ts', 'std', 'shared-config', 'host-protocol', 'host-sdk', 'host-tools', 'host-policy', 'host-runtime', 'host-run-state'];
   const packages = new Map();
   for (const name of expectedPackages) {
-    const dir = path.join(resources, 'host', 'packages', name);
-    if (!fs.existsSync(dir)) throw new Error(`missing packaged package: host/packages/${name}`);
+    const dir = path.join(resources, 'vendor', name);
+    if (!fs.existsSync(dir)) throw new Error(`missing packaged package: vendor/${name}`);
     const pkgPath = path.join(dir, 'package.json');
     const pkg = fs.existsSync(pkgPath) ? readJson(pkgPath) : null;
     packages.set(name, {
@@ -53,10 +53,10 @@ async function main() {
     'server/server.js',
     'server/helpers/tools-executor/active-job.js',
     'server/helpers/observability/funnel-log.js',
-    'host/packages/kernel/index.js',
-    'host/packages/kernel-adapters/index.js',
-    'host/packages/host-protocol/index.js',
-    'host/packages/host-sdk/index.js',
+    'vendor/kernel/index.js',
+    'vendor/kernel-adapters/index.js',
+    'vendor/host-protocol/index.js',
+    'vendor/host-sdk/index.js',
   ]) {
     if (!fs.existsSync(path.join(resources, rel))) throw new Error(`missing packaged resource: ${rel}`);
   }

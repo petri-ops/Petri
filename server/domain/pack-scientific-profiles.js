@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../host/packages/std/is-plain-object');
+const { isPlainObject } = require('../../vendor/std/is-plain-object');
 
 /**
  * BLOCK-234 S5 — installed domain packs' scientific profiles.

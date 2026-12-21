@@ -2,7 +2,7 @@
 
 // BLOCK-109-CORE-ARCH P2 — 工具执行元数据（调度分组地基）
 const { getToolMetadata } = require('./tool-metadata');
-const { fromProviderToolName } = require('../../../host/packages/kernel/agent/provider-tool-names.js');
+const { fromProviderToolName } = require('../../../vendor/kernel/agent/provider-tool-names.js');
 
 // Scientific work is goal-terminated, not round-terminated. These compatibility
 // exports remain infinite so existing callers cannot accidentally reintroduce a
@@ -192,7 +192,7 @@ function assessFinalizationResult(result, streamedText = '') {
   }
 
   if (result && result.error) {
-    const { isRetryableProviderError } = require('../../../host/packages/kernel-adapters/providers/model-gateway.js');
+    const { isRetryableProviderError } = require('../../../vendor/kernel-adapters/providers/model-gateway.js');
     const error = typeof result.error === 'string'
       ? result.error
       : String(result.error.code || result.error.type || 'provider_failure');

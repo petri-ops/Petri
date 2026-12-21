@@ -42,7 +42,7 @@ function makeSlot(storeRoot, version, extraFiles = {}) {
     minShellVersion: SHELL,
     ipcContractVersion: IPC,
     depsDigest: 'a'.repeat(64),
-    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
+    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'vendor' },
     files: entries,
     builtAt: '2026-12-17T00:00:00.000Z',
     channel: 'test',

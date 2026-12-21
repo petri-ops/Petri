@@ -17,7 +17,7 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-require('../../host/packages/kernel/lib/canonical-json.js');
+require('../../vendor/kernel/lib/canonical-json.js');
 require('./project-run-layout');
 require('./execution-provenance');
 require('./result-workflow-graph');

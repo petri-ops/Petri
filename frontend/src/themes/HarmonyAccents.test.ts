@@ -15,7 +15,7 @@ import { ACCENT_VALUES, isAccentId, type AccentId } from './prefCache';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const CSS = path.join(ROOT, 'frontend', 'src', 'styles', 'custom.css');
 const FRONTEND_PKG = path.join(ROOT, 'frontend', 'package.json');
-const SCHEMA = path.join(ROOT, 'host', 'packages', 'shared-config', 'config-schema.js');
+const SCHEMA = path.join(ROOT, 'vendor', 'shared-config', 'config-schema.js');
 const PKG = FRONTEND_PKG;
 
 const HARMONY = [

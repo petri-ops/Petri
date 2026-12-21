@@ -1,7 +1,7 @@
 'use strict';
 
 const fs = require('fs');
-const { stableStringify } = require('../../../host/packages/kernel/lib/canonical-json.js');
+const { stableStringify } = require('../../../vendor/kernel/lib/canonical-json.js');
 const { verifyRevisionSourceMaterial } = require('../result-revision-source');
 const { validateResultStudioCandidate } = require('../result-plugin-validator');
 const { loadRerunProfile } = require('../result-scientific-rerun');

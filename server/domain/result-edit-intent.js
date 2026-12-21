@@ -1,6 +1,6 @@
 'use strict';
 
-const { stableValue } = require('../../host/packages/kernel/lib/canonical-json.js');
+const { stableValue } = require('../../vendor/kernel/lib/canonical-json.js');
 
 const crypto = require('node:crypto');
 const { isAuthoritativeWorkflowPlan } = require('./result-workflow-graph');

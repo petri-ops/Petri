@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
+const kernel = require(path.join(ROOT, 'vendor/kernel/index.js'));
 
 test('S4 内核二批模块表面齐备并保持既有导出', () => {
   assert.ok(kernel.model && typeof kernel.model.modelProfile === 'object');
@@ -97,5 +97,5 @@ test('S4 行为回归：二批模块核心纯函数可正常执行', () => {
 
 test('S4 源码锚点同步：budget-constants 单源测试读取内核路径', () => {
   const anchor = read('test/block322-mesh-format-single-source.test.mjs');
-  assert.ok(anchor.includes('host/packages/kernel/lib/budget-constants.js'));
+  assert.ok(anchor.includes('vendor/kernel/lib/budget-constants.js'));
 });

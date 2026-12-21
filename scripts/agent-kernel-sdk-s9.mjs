@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const AD = 'host/packages/kernel-adapters';
+const AD = 'vendor/kernel-adapters';
 const args = process.argv.slice(2);
 const reportPath = (args.find((a) => a.startsWith('--report=')) || '').split('=').slice(1).join('=')
   || path.join(ROOT, 'acceptance', 'agent-kernel-sdk-s9', 'KERNEL-SDK-S9.json');

@@ -25,7 +25,7 @@ const {
   createToolRegistry,
   createProtocolToolDispatcher,
   TOOL_ERROR_CODES,
-} = require('../../host/packages/host-tools/index.js');
+} = require('../../vendor/host-tools/index.js');
 
 const ERROR_CODE_MAP = new Map([
   ['ENOENT', { error: 'file_not_found', message: '文件或目录不存在' }],

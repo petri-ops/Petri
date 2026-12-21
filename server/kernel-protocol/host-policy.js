@@ -8,7 +8,7 @@
  * 开关映射，行为与原实现一致。
  */
 
-const { createPolicyEngine } = require('../../host/packages/host-policy/index.js');
+const { createPolicyEngine } = require('../../vendor/host-policy/index.js');
 
 function riskOf(entry) {
   return {

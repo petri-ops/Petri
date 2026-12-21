@@ -21,7 +21,7 @@ function buildArtifact(version) {
   const files = {
     'server/server.js': `// server ${version}\n`,
     'frontend/dist/index.html': `<html>${version}</html>`,
-    'host/packages/kernel/package.json': '{"name":"@petri/kernel"}\n',
+    'vendor/kernel/package.json': '{"name":"@petri/kernel"}\n',
   };
   const entries = [];
   for (const [rel, content] of Object.entries(files)) {
@@ -38,7 +38,7 @@ function buildArtifact(version) {
     minShellVersion: '0.0.7',
     ipcContractVersion: 1,
     depsDigest: 'b'.repeat(64),
-    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
+    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'vendor' },
     channel: 'stable',
     commit: 'abcdef1',
     builtAt: '2026-12-16T00:00:00.000Z',

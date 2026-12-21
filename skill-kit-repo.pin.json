@@ -4,7 +4,7 @@
   "repo": "../petri-skill-kit",
   "commit": "ef52271fd666a2390a4bc513d0137d96672d288b",
   "tag": "v0.1.0",
-  "packagesDir": "host/packages",
+  "packagesDir": "vendor",
   "packages": {
     "@petri/skill-sdk": "0.1.0"
   },

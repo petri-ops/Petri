@@ -1,5 +1,5 @@
 'use strict';
-const mod = require('../../../host/packages/kernel/model/stream-stall-watchdog.js');
+const mod = require('../../../vendor/kernel/model/stream-stall-watchdog.js');
 module.exports = {
   ...mod,
   resolveStallThresholds: (env = process.env) => mod.resolveStallThresholds(env),

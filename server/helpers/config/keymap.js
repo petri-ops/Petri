@@ -22,7 +22,7 @@ const {
   findEntryByPath,
   diagnoseObject,
   commitGuard,
-} = require('../../../host/packages/shared-config/config-schema.js');
+} = require('../../../vendor/shared-config/config-schema.js');
 
 const STORE_FILENAME = 'keymap.json';
 const FAMILY = 'keymap';

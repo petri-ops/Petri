@@ -16,7 +16,7 @@ const SITES = [
   'server/agent-tools/agent-tool-interceptor.js',
   'server/agent-tools/federation-tools.js',
   'server/helpers/agent-fallback.js',
-  'host/packages/kernel-adapters/agent/conversation-compaction.js',
+  'vendor/kernel-adapters/agent/conversation-compaction.js',
   'server/routes/ai-agent/task-actions.js',
   'server/routes/ai-agent/resume.js',
   'server/agent-tools/spawn-agent-tools.js',

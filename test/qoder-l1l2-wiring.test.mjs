@@ -34,7 +34,7 @@ test('接线 additive：保留原 snippet/source/text，不替换字段', () => 
 
 test('红线：出网硬边界与配置族未改', () => {
   const policy = read('server/helpers/web-fetch-policy.js');
-  const schema = read('host/packages/shared-config/config-schema.js');
+  const schema = read('vendor/shared-config/config-schema.js');
   const provider = read('server/helpers/web/web-search-provider.js');
   assert.match(policy, /guardedFetch/, '唯一出网口仍在');
   assert.match(schema, /web-search/, '配置族仍在');

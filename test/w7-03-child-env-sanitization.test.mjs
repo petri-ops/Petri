@@ -16,9 +16,9 @@ const { sanitizeChildEnv } = require(path.join(ROOT, 'libs/libcore/child-env-san
 
 const EXECUTORS = [
   // MAIN-REPO-EXTRACT E4：执行器真源迁至 ../petri-host-sdk @petri/host-executors（Petri 侧为薄 adapter）。
-  'host/packages/host-executors/lib/py-executor.js',
-  'host/packages/host-executors/lib/r-executor.js',
-  'host/packages/host-executors/lib/py-pool.js',
+  'vendor/host-executors/lib/py-executor.js',
+  'vendor/host-executors/lib/r-executor.js',
+  'vendor/host-executors/lib/py-pool.js',
   'server/domain/r-libs-resolver.js',
   'src/ipc/terminal.js',
   'src/ipc/ssh-host.js',

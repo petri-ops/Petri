@@ -120,7 +120,7 @@ test('K-09：tools_only 未强制、IDE accessMode 留 reopen（U 类现状）',
 // ---- 真实行为断言：注入计量 spy 后 MCP 工具调用仍零计量且结果不变 ----
 test('行为：ai-usage-helper 注入 spy 后 callTool(ide_file_exists) 不触发计量，工具结果正确', async () => {
   const restoreDb = bootstrapIsolatedDb();
-  const helper = require(path.join(ROOT, 'host/packages/kernel-adapters/lib/ai-usage-helper.js'));
+  const helper = require(path.join(ROOT, 'vendor/kernel-adapters/lib/ai-usage-helper.js'));
   const calls = [];
   helper.configure({ recordAiUsage: (args) => { calls.push(args); } });
   try {
@@ -138,7 +138,7 @@ test('行为：ai-usage-helper 注入 spy 后 callTool(ide_file_exists) 不触�
 });
 
 test('行为：ai-usage-helper 未注入时 no-op 不抛错（既有裁决语义保持）', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'host/packages/kernel-adapters/lib/ai-usage-helper.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'vendor/kernel-adapters/lib/ai-usage-helper.js'), 'utf8');
   assert.match(src, /未注入：no-op/);
   assert.match(src, /if \(_recordAiUsage\) return _recordAiUsage\(args\)/);
 });

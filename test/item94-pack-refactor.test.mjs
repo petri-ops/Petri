@@ -163,7 +163,7 @@ test('item 94 退役钉②：029 迁移后 5 张 do_* 表与 append-only 触发�
 
 test('item 94 退役钉③：core/ 与 frontend/src/ 无 PILOT_DOMAINS 与已拆除旁路残留，citation-verify 仍在', () => {
   const files = [
-    ...walkCodeFiles(path.join(ROOT, 'host')),
+    ...walkCodeFiles(path.join(ROOT, 'vendor')),
     ...walkCodeFiles(path.join(ROOT, 'frontend', 'src')),
   ];
   const forbidden = [

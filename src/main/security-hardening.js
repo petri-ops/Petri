@@ -2,7 +2,7 @@
 // 宿主注入：CHANNELS / 子框分级 / env 键名 / 回环谓词 / webview 分区白名单 / genui scheme。
 const CHANNELS = require("../ipc/channels");
 const { classifySubframeNavigation } = require("./subframe-navigation");
-const kit = require("../../host/packages/electron-security/src/security-hardening.js");
+const kit = require("../../vendor/electron-security/src/security-hardening.js");
 
 const WEBVIEW_PARTITION_ALLOWLIST = Object.freeze(['persist:petri-browser']);
 const ENV_KEY_TRUSTED_ORIGINS = 'PETRI_TRUSTED_DESKTOP_ORIGINS';

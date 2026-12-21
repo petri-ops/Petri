@@ -69,7 +69,7 @@ import '@/components/desktop/desktop.css';
 // BLOCK-423 — 设置页视觉语言（参照 reference/ZCode 规范，作用域挂 .petri-settings-panel）
 import '@/components/desktop/settings-redesign.css';
 // 断点6：注入平台 API 给 @petri/copilot-ui 渲染层组件（如 ActionCard；真源 ../petri-copilot-ui）
-import { configureApi } from '../../host/packages/copilot-ui/src/api-inject';
+import { configureApi } from '../../vendor/copilot-ui/src/api-inject';
 import { getApiPrefix, getToken } from '@/lib/authClient';
 configureApi({ getApiPrefix: () => getApiPrefix(), getToken });
 

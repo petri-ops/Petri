@@ -67,7 +67,7 @@ test('L1-1 负测：控制字符/空 cwd 直接拒绝（cwd_invalid）', async (
 
 test('L1-1 红转绿：open-shell 目标解析——realpath 必须命中登记根或显式兜底；列举失败 fail-closed', async () => {
   const { resolveOpenShellTarget } = await import('../src/ipc/_workspace-roots.js');
-  const registered = [path.join(ROOT, 'host'), path.join(ROOT, 'frontend')];
+  const registered = [path.join(ROOT, 'vendor'), path.join(ROOT, 'frontend')];
   const listRoots = () => registered;
   // 未登记路径（含全部注入 payload）→ 拒绝
   for (const payload of INJECTION_PAYLOADS) {
@@ -76,16 +76,16 @@ test('L1-1 红转绿：open-shell 目标解析——realpath 必须命中登记�
     assert.match(r.error, /workspace_not_registered|workspace_roots_unavailable/);
   }
   // 登记根（含 symlink/.. 归一形态）→ 放行并返回 realpath
-  const viaParent = path.join(ROOT, 'host', '..', 'host');
+  const viaParent = path.join(ROOT, 'vendor', '..', 'vendor');
   const ok = resolveOpenShellTarget(viaParent, { listRoots, fallbacks: [] });
   assert.equal(ok.ok, true);
-  assert.equal(ok.path, path.join(ROOT, 'host'));
+  assert.equal(ok.path, path.join(ROOT, 'vendor'));
   // 列举失败 → fail-closed
-  const boom = resolveOpenShellTarget(path.join(ROOT, 'host'), { listRoots: () => { throw new Error('db down'); }, fallbacks: [] });
+  const boom = resolveOpenShellTarget(path.join(ROOT, 'vendor'), { listRoots: () => { throw new Error('db down'); }, fallbacks: [] });
   assert.equal(boom.ok, false);
   assert.match(boom.error, /workspace_roots_unavailable/);
   // 兜底（PETRI_LOCAL_DATA_DIR 形态）只对真实存在的目录生效
-  const okFallback = resolveOpenShellTarget(null, { listRoots, fallbacks: [path.join(ROOT, 'host')] });
+  const okFallback = resolveOpenShellTarget(null, { listRoots, fallbacks: [path.join(ROOT, 'vendor')] });
   assert.equal(okFallback.ok, true);
   const badFallback = resolveOpenShellTarget(null, { listRoots, fallbacks: ['/tmp/definitely-not-root-l50'] });
   assert.equal(badFallback.ok, false);
@@ -270,7 +270,7 @@ test('L1-6 负测：transcript 文件 mode 0600；密钥样文本被脱敏为占
   const dataDir = fsMod.mkdtempSync(pathMod.join(osMod.tmpdir(), 'block405-l59-'));
   process.env.PETRI_LOCAL_DATA_DIR = dataDir;
   try {
-    const { createIoTranscriptSink } = await import('../host/packages/kernel-adapters/providers/io-transcript.js');
+    const { createIoTranscriptSink } = await import('../vendor/kernel-adapters/providers/io-transcript.js');
     const sink = createIoTranscriptSink({ dataDir, now: () => new Date('2026-11-11T00:00:00Z') });
     sink.record({
       role: 'agent',

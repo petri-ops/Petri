@@ -3,7 +3,7 @@
 const { session, webContents } = require("electron");
 const { SCHEME: GEN_UI_SCHEME } = require("./gen-ui/scheme");
 const { SCHEME: PACK_UI_SCHEME } = require("./pack-ui/scheme");
-const kit = require("../../host/packages/electron-security/src/csp-config.js");
+const kit = require("../../vendor/electron-security/src/csp-config.js");
 
 const SCHEMES = Object.freeze({ genUi: GEN_UI_SCHEME, packUi: PACK_UI_SCHEME });
 

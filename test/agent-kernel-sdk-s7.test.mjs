@@ -12,12 +12,12 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
+const kernel = require(path.join(ROOT, 'vendor/kernel/index.js'));
 
 test('S7 harness-integration adapter：工厂注入 decision/registry/db/plans + 旧路径薄 binder', () => {
-  const adapter = require(path.join(ROOT, 'host/packages/kernel-adapters/loop/harness-integration.js'));
+  const adapter = require(path.join(ROOT, 'vendor/kernel-adapters/loop/harness-integration.js'));
   assert.equal(typeof adapter.createHarnessIntegration, 'function');
-  const text = read('host/packages/kernel-adapters/loop/harness-integration.js');
+  const text = read('vendor/kernel-adapters/loop/harness-integration.js');
   assert.ok(!text.includes("require('../../db')"));
   assert.ok(!text.includes("require('../../agent-tools/"));
   assert.ok(!text.includes("require('../plans')"));
@@ -53,9 +53,9 @@ test('S7 harness-integration adapter：工厂注入 decision/registry/db/plans +
 });
 
 test('S7 post-turn adapter：工厂注入 db/decision/persistence/harness 依赖 + 旧路径薄 binder', async () => {
-  const adapter = require(path.join(ROOT, 'host/packages/kernel-adapters/loop/post-turn.js'));
+  const adapter = require(path.join(ROOT, 'vendor/kernel-adapters/loop/post-turn.js'));
   assert.equal(typeof adapter.createPostTurn, 'function');
-  const text = read('host/packages/kernel-adapters/loop/post-turn.js');
+  const text = read('vendor/kernel-adapters/loop/post-turn.js');
   assert.ok(!text.includes("require('../../db')"));
   assert.ok(!text.includes("require('../decision/loop-decision')"));
   assert.ok(!text.includes("require('./run-persistence')"));
@@ -71,9 +71,9 @@ test('S7 post-turn adapter：工厂注入 db/decision/persistence/harness 依赖
 });
 
 test('S7 result-files adapter + tool-result-misc kernel：工厂注入宿主 helper + 旧 binder/shim 同源', () => {
-  const adapter = require(path.join(ROOT, 'host/packages/kernel-adapters/tools/result-files.js'));
+  const adapter = require(path.join(ROOT, 'vendor/kernel-adapters/tools/result-files.js'));
   assert.equal(typeof adapter.createResultFiles, 'function');
-  const text = read('host/packages/kernel-adapters/tools/result-files.js');
+  const text = read('vendor/kernel-adapters/tools/result-files.js');
   assert.ok(!text.includes("require('../artifact-truth')"));
   assert.ok(!text.includes("require('../verified-file-snapshot')"));
   assert.ok(!text.includes("require('../../tool-registry')"));
@@ -92,13 +92,13 @@ test('S7 result-files adapter + tool-result-misc kernel：工厂注入宿主 hel
   assert.equal(typeof old.hydrateExecutionJob, 'function');
   // tool-result-misc 纯模块迁入 kernel/lib
   assert.equal(kernel.lib.toolResultMisc.parseStoredToolResult({ result_json: '{"ok":true}' }).ok, true);
-  assert.ok(!read('host/packages/kernel/lib/tool-result-misc.js').includes('/petri-server/'));
+  assert.ok(!read('vendor/kernel/lib/tool-result-misc.js').includes('/petri-server/'));
 });
 
 test('S7 job-provenance adapter：工厂注入内部构建器/DB/plugin + 旧路径薄 binder', () => {
-  const adapter = require(path.join(ROOT, 'host/packages/kernel-adapters/tools/job-provenance.js'));
+  const adapter = require(path.join(ROOT, 'vendor/kernel-adapters/tools/job-provenance.js'));
   assert.equal(typeof adapter.createJobProvenance, 'function');
-  const text = read('host/packages/kernel-adapters/tools/job-provenance.js');
+  const text = read('vendor/kernel-adapters/tools/job-provenance.js');
   assert.ok(!text.includes('shared-backend'));
   assert.ok(!text.includes("require('../../db')"));
   assert.ok(!text.includes("require('../../plugin-loader')"));

@@ -14,7 +14,7 @@ MAIN-REPO-EXTRACT 收口时打包态未重建（`dist/mac-arm64/Petri.app` 为�
 
 1. **重建**：`npm run build:mac-arm64`（prebuild 含 6 条 pin gate + preload 检查 → build:spa → electron-builder --mac --arm64）产出 `dist/mac-arm64/Petri.app` + `dist/Petri-0.0.7-arm64.dmg` + `dist/latest-mac.yml`。
 2. **产物对账**：Info.plist 版本 0.0.7 / arm64 架构（Mach-O）/ `g0-build-subject.json`（platform darwin、architecture arm64、packageVersion 0.0.7、sourceCommit=HEAD）/ DMG sha512+size 与 `latest-mac.yml` 一致。
-3. **打包内容对账**：`Resources/host/packages` 18 包在场且 package.json name/version 与真源一致（kernel 6 + host-sdk 7 含 `host-executors` + `runtime-kit` 1 + `pack-sdk` 1 + `electron-backend`/`electron-security` 2 + `skill-sdk` 1）+ `shared-packages` 2 目录；`copilot-ui` 源码经 Vite 打包进 `frontend/dist`（不进 Resources）。
+3. **打包内容对账**：`Resources/vendor` 18 包在场且 package.json name/version 与真源一致（kernel 6 + host-sdk 7 含 `host-executors` + `runtime-kit` 1 + `pack-sdk` 1 + `electron-backend`/`electron-security` 2 + `skill-sdk` 1）+ `shared-packages` 2 目录；`copilot-ui` 源码经 Vite 打包进 `frontend/dist`（不进 Resources）。
 4. **packaged runtime smoke**：`ELECTRON_RUN_AS_NODE=1` 加载 Resources 内 kernel/adapters/host-protocol client smoke + 新包 `require` 可用（pack-sdk / electron-backend / electron-security / skill-sdk / runtime-kit / host-executors）。
 5. **真实启动 smoke（启动/健康/核心链路）**：真实 `Petri.app` 离屏启动（`--no-sandbox` / `PETRI_DISABLE_SAFE_STORAGE=1` / 隔离 user-data 与 data dir）→ 日志抓端口 → `GET /api/health`（`status:ok` / `db_ok:true` / `version:0.0.7`）→ CDP 页面加载（`window.petri` preload 桥在场 + 页面渲染非空）→ 核心 API（`/api/projects` 等）响应 → 干净退出。
 6. **打包态热更新/自进化链路复验**：重建后重跑 `scripts/runtime-hotswap-packaged-drill.mjs` 与 `scripts/runtime-self-evolve-packaged-drill.mjs`（TRI-REPO-RESIDUAL 时基于旧构建，重建后需复验）。

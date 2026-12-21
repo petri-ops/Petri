@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../../host/packages/std/is-plain-object');
+const { isPlainObject } = require('../../../vendor/std/is-plain-object');
 
 /**
  * helpers/memory-policy.js — 记忆与压缩策略落点（BLOCK-205 / runlist W6）。
@@ -19,9 +19,9 @@ const { isPlainObject } = require('../../../host/packages/std/is-plain-object');
 
 const fs = require('node:fs');
 const path = require('node:path');
-const schema = require('../../../host/packages/shared-config/config-schema.js');
+const schema = require('../../../vendor/shared-config/config-schema.js');
 const dataPaths = require('../../../libs/libcore/data-paths.js');
-const { EMBEDDING_MODEL } = require('../../../host/packages/kernel/memory/embedding-dim-guard.js');
+const { EMBEDDING_MODEL } = require('../../../vendor/kernel/memory/embedding-dim-guard.js');
 
 const FAMILY = 'memory-policy';
 const FILENAME = 'memory-policy.json';

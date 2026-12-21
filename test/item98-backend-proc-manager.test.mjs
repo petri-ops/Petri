@@ -18,7 +18,7 @@ const require_ = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src/main/backend-proc-manager.js');
 const source = fs.readFileSync(SRC, 'utf8');
-const KIT_SRC = path.join(ROOT, 'host/packages/electron-backend/src/backend-proc-manager.js');
+const KIT_SRC = path.join(ROOT, 'vendor/electron-backend/src/backend-proc-manager.js');
 const kitSource = fs.readFileSync(KIT_SRC, 'utf8');
 
 test('HK-98-proc-1：NODE_BIN 走 core-utils 单源，不再本地镜像 resolveNodeBin', () => {

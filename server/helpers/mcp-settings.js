@@ -15,7 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const schema = require('../../host/packages/shared-config/config-schema.js');
+const schema = require('../../vendor/shared-config/config-schema.js');
 const dataPaths = require('../../libs/libcore/data-paths.js');
 // BLOCK-160 W2 P4（CAP-2）— env 落盘加密（磁盘密文/内存明文；存量明文迁移）
 const envCrypto = require('./approval/mcp-env-crypto');
@@ -239,7 +239,7 @@ function saveMcpServers(servers) {
   }));
   const payload = { version: 1, savedAt: new Date().toISOString(), servers: persisted };
   // W5-03：登记表原子写单源（atomic-file，tmp+rename）
-  require('../../host/packages/std/atomic-file').atomicWriteJson(settingsFile(), payload, { trailingNewline: true });
+  require('../../vendor/std/atomic-file').atomicWriteJson(settingsFile(), payload, { trailingNewline: true });
   return { servers: normalized };
 }
 

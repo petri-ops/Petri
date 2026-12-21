@@ -10,10 +10,10 @@
  *
  * FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-02 扩面（两类漂移各已出现 ≥2 次 → 转门禁）：
  *  ③ 源码树内已跟踪的运行产物（*.db / -wal / -shm / *.log / *.bak）= 0
- *     （先例：server/petri.db 在 host/server → server 目录迁移提交 579d149af 中被 git add 扫入）；
+ *     （先例：server/petri.db 在 host 时代的 server 目录迁移提交 579d149af 中被 git add 扫入）；
  *  ④ AGENTS.md 反引号内的仓库路径锚必须已跟踪（先例：规范 4 指向已删除的
- *     test/ipc-channels-registry.test.mjs；目录图指向已迁移的 host/server）；
- *  ⑤ AGENTS.md 写明的 host/packages 链接数与独立仓名必须与现读一致。
+ *     test/ipc-channels-registry.test.mjs；目录图指向已迁移的 host 时代 server 路径）；
+ *  ⑤ AGENTS.md 写明的 vendor 链接数与独立仓名必须与现读一致。
  *
  * 用法：node scripts/gate-tracked-consistency.mjs [--json]
  */
@@ -27,7 +27,7 @@ const EXEMPTIONS = path.join(ROOT, 'acceptance/panoramic-remediation-2026-11-24/
 const MAP = path.join(ROOT, 'test/impact-map.json');
 const PKG = path.join(ROOT, 'package.json');
 const AGENTS = path.join(ROOT, 'AGENTS.md');
-const MOUNT_DIR = path.join(ROOT, 'host/packages');
+const MOUNT_DIR = path.join(ROOT, 'vendor');
 const SRC_ROOTS = /^(test|src|server|libs|frontend|scripts|docs)\//;
 const RUNTIME_ROOTS = /^(src|server|libs|frontend\/src|host|build|resources)\//;
 const RUNTIME_ARTIFACT = /\.(db|db-wal|db-shm|log|bak)$/;
@@ -99,12 +99,12 @@ export function analyze({ tracked, map, pkg, exemptions, agents, mountLinks } = 
     if (Array.isArray(mountLinks)) {
       const declared = agents.match(/(\d+) 个包级符号链接/);
       if (!declared) {
-        violations.push({ source: 'AGENTS.md', path: 'host/packages/', reason: 'mount count not declared' });
+        violations.push({ source: 'AGENTS.md', path: 'vendor/', reason: 'mount count not declared' });
       } else if (Number(declared[1]) !== mountLinks.length) {
-        violations.push({ source: 'AGENTS.md', path: 'host/packages/', reason: `mount count ${declared[1]} != actual ${mountLinks.length}` });
+        violations.push({ source: 'AGENTS.md', path: 'vendor/', reason: `mount count ${declared[1]} != actual ${mountLinks.length}` });
       }
       for (const repo of new Set(mountLinks.map((l) => l.repo).filter(Boolean))) {
-        if (!agents.includes(repo)) violations.push({ source: 'AGENTS.md', path: 'host/packages/', reason: `repo ${repo} not listed` });
+        if (!agents.includes(repo)) violations.push({ source: 'AGENTS.md', path: 'vendor/', reason: `repo ${repo} not listed` });
       }
     }
   }

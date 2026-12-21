@@ -21,7 +21,7 @@ function sampleManifest(version = '1.2.0') {
   const files = [
     { path: 'server/server.js', sha256: sha256(Buffer.from('// server\n')), size: 10 },
     { path: 'frontend/dist/index.html', sha256: sha256(Buffer.from('<html></html>')), size: 13 },
-    { path: 'host/packages/kernel/package.json', sha256: sha256(Buffer.from('{"name":"@petri/kernel"}\n')), size: 25 },
+    { path: 'vendor/kernel/package.json', sha256: sha256(Buffer.from('{"name":"@petri/kernel"}\n')), size: 25 },
   ];
   return {
     schemaVersion: 1,
@@ -31,7 +31,7 @@ function sampleManifest(version = '1.2.0') {
     minShellVersion: '0.0.7',
     ipcContractVersion: 1,
     depsDigest: 'b'.repeat(64),
-    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
+    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'vendor' },
     channel: 'stable',
     commit: 'abcdef1',
     builtAt: '2026-12-17T00:00:00.000Z',
@@ -120,7 +120,7 @@ function buildArtifact(version) {
   const files = {
     'server/server.js': `// server ${version}\n`,
     'frontend/dist/index.html': `<html>${version}</html>`,
-    'host/packages/kernel/package.json': '{"name":"@petri/kernel"}\n',
+    'vendor/kernel/package.json': '{"name":"@petri/kernel"}\n',
   };
   const entries = [];
   for (const [rel, content] of Object.entries(files)) {
@@ -137,7 +137,7 @@ function buildArtifact(version) {
     minShellVersion: '0.0.7',
     ipcContractVersion: 1,
     depsDigest: 'b'.repeat(64),
-    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
+    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'vendor' },
     channel: 'stable',
     commit: 'abcdef1',
     builtAt: '2026-12-17T00:00:00.000Z',

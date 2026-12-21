@@ -9,7 +9,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { ModelGateway } = require('../host/packages/kernel-adapters/providers/model-gateway.js');
+const { ModelGateway } = require('../vendor/kernel-adapters/providers/model-gateway.js');
 const { embeddingRoleAvailable } = require('../server/helpers/memory/embedding-availability.js');
 const { computeVisionConfigured } = require('../server/routes/ai-settings-api.js');
 

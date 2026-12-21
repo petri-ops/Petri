@@ -15,7 +15,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { atomicWriteJson } = require('../../../host/packages/std/atomic-file');
+const { atomicWriteJson } = require('../../../vendor/std/atomic-file');
 
 const MAX_LINE_BYTES = 4096;
 const MAX_FILE_BYTES = 1024 * 1024;

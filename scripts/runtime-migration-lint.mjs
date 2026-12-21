@@ -15,7 +15,7 @@ import {
   LEGACY_CONTRACT_MIGRATIONS,
   lintMigrationSql,
   lintMigrationsDir,
-} from '../host/packages/runtime-kit/src/runtime-migration-lint.mjs';
+} from '../vendor/runtime-kit/src/runtime-migration-lint.mjs';
 
 export { CONTRACT_MARKER_RE, DESTRUCTIVE_PATTERNS, LEGACY_CONTRACT_MIGRATIONS, lintMigrationSql, lintMigrationsDir };
 

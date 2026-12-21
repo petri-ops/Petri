@@ -32,17 +32,17 @@ function makeProbeFixtureSlot() {
   fs.mkdirSync(serverDir, { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'server/runtime-probe.js'), path.join(serverDir, 'runtime-probe.js'));
   for (const dir of PACKAGE_DIRS) {
-    const pkgDir = path.join(slotDir, 'host', 'packages', dir);
+    const pkgDir = path.join(slotDir, 'vendor', dir);
     fs.mkdirSync(pkgDir, { recursive: true });
-    fs.copyFileSync(path.join(ROOT, 'host/packages', dir, 'package.json'), path.join(pkgDir, 'package.json'));
+    fs.copyFileSync(path.join(ROOT, 'vendor', dir, 'package.json'), path.join(pkgDir, 'package.json'));
   }
   fs.copyFileSync(
-    path.join(ROOT, 'host/packages/std/atomic-file.js'),
-    path.join(slotDir, 'host/packages/std/atomic-file.js'),
+    path.join(ROOT, 'vendor/std/atomic-file.js'),
+    path.join(slotDir, 'vendor/std/atomic-file.js'),
   );
   fs.copyFileSync(
-    path.join(ROOT, 'host/packages/kernel-sdk-ts/protocol.js'),
-    path.join(slotDir, 'host/packages/kernel-sdk-ts/protocol.js'),
+    path.join(ROOT, 'vendor/kernel-sdk-ts/protocol.js'),
+    path.join(slotDir, 'vendor/kernel-sdk-ts/protocol.js'),
   );
   return slotDir;
 }
@@ -56,7 +56,7 @@ test('probe 真实执行：完整槽通过，缺包/缺脚本 fail-closed', asyn
   assert.equal(ok.protocolVersion, 1);
   assert.equal(ok.packages.std.name, '@petri/std');
 
-  fs.rmSync(path.join(slotDir, 'host/packages/kernel/package.json'));
+  fs.rmSync(path.join(slotDir, 'vendor/kernel/package.json'));
   const broken = await probe(slotDir);
   assert.equal(broken.ok, false);
   assert.equal(broken.error, 'package_json_unreadable');

@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const SCAN_ROOTS = ['src', 'host', 'libs', 'scripts', 'test'];
+const SCAN_ROOTS = ['src', 'vendor', 'libs', 'scripts', 'test'];
 const BASELINE = new Set([
   // POST-S7 H5/B-22 登记：scripts/block350-perf-gate.mjs 内 process.platform 仅用于性能证据头的
   // platform 字段（sourceCommit/platform/command 三元组），无平台分支逻辑；证据元数据必须能
@@ -27,7 +27,7 @@ const BASELINE = new Set([
   'scripts/block101-startup-timeline-live.cjs',
   // BLOCK-176 W7 CP-21/22 — 技能依赖 preflight 面的 win32 差异（where/which、npm.cmd、
   // 平台门控展示字段）：探测原语属 OS 语义本身，收敛到 platform-compat 无收益，登记留痕。
-  // MAIN-REPO-EXTRACT E3：真源迁至本地独立仓 ../petri-skill-kit（host/packages/skill-sdk 为符号链接，
+  // MAIN-REPO-EXTRACT E3：真源迁至本地独立仓 ../petri-skill-kit（vendor/skill-sdk 为符号链接，
   // 本扫描不跟随符号链接目录）；Petri 侧 skill-preflight.js 为薄 adapter，不再含平台分支。
   'server/agent-tools/skill-tools.js',
   'server/routes/projection-data.js',
@@ -86,7 +86,7 @@ const BASELINE = new Set([
   // 三副本收敛落点——capability-bundles.js / build-r-bundle.mjs / runtime.js 的
   // 平台映射分支均迁入此处，登记即留痕。
   'libs/libcore/host-platform.js',
-  // MAIN-REPO-EXTRACT E4：执行器真源迁至本地独立仓 ../petri-host-sdk（host/packages/host-executors 为符号链接，本扫描不跟随）；Petri 侧薄 adapter 不含平台分支。
+  // MAIN-REPO-EXTRACT E4：执行器真源迁至本地独立仓 ../petri-host-sdk（vendor/host-executors 为符号链接，本扫描不跟随）；Petri 侧薄 adapter 不含平台分支。
   'server/domain/result-lifecycle.js',
   'libs/libcore/runtime-paths.js',
   'libs/libcore/runtime-resource-probe.js',
@@ -207,14 +207,14 @@ const BASELINE = new Set([
   'test/workspace-exec-error-hint.test.mjs',
   // W5-03（2026-12-07）/ UPG-P0-04 D1：atomic-file 登记表原子写——chmod 仅在 POSIX 生效
   // （win32 stat 无 POSIX 位，W7-12 已登记该保护强度限额；writeFileSync mode 传参在
-  // win32 同为最佳努力）。D1 收编后 canonical 在 host/packages/std/atomic-file.js；
+  // win32 同为最佳努力）。D1 收编后 canonical 在 vendor/std/atomic-file.js；
   // 旧路径 host/shared-backend/atomic-file.js 薄 shim 已于 HOST-REFACTOR-BF 退场。
-  'host/packages/std/atomic-file.js',
+  'vendor/std/atomic-file.js',
   // HOST-SDK H2 登记：host-tools 的 Node fs/process 适配器（纯包边界）用 process.platform
   // 做 POSIX/Windows 进程终止与 platform 字段；不得依赖宿主 src/platform-compat.js，登记留痕。
-  'host/packages/host-tools/lib/node-adapters.js',
+  'vendor/host-tools/lib/node-adapters.js',
   // HOST-SDK H4 登记：第二宿主示例 server.js 仅把 process.platform 写入 host 元数据字段，无分支逻辑。
-  'host/packages/host-sdk/examples/web-host/server.js',
+  'vendor/host-sdk/examples/web-host/server.js',
   // PKG-1（2026-12-15）补登：packaged runtime smoke 仅把 process.platform 写入 build-subject 元数据字段；
   // win-installer smoke 用 process.platform 做 Windows 执行平台门（非 Windows 直接报错退出）。
   // 均为打包 smoke 脚本，OS 语义本身，收敛到 platform-compat 无收益，登记留痕。

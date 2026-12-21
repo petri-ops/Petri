@@ -109,7 +109,7 @@ test('runtime sources never probe an extensionless Rscript literal', () => {
     'src/plugin-manager.js',
     'src/main.js',
     // MAIN-REPO-EXTRACT E4：执行器真源迁至 ../petri-host-sdk @petri/host-executors。
-    'host/packages/host-executors/lib/r-executor.js',
+    'vendor/host-executors/lib/r-executor.js',
     'libs/libcore/runtime-paths.js',
     'src/platform-compat.js',
   ];

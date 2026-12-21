@@ -22,11 +22,11 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 const TARGETS = [
   'frontend/src/components/copilot/copilotClient/agentTaskApi.ts',
-  'host/packages/kernel-adapters/tools/tools-executor.js',
-  'host/packages/kernel-adapters/tools/private-file-handlers.js',
-  'host/packages/kernel-adapters/tools/job-run-finalizer.js',
-  'host/packages/kernel-adapters/tools/ssh-direct-cluster.js',
-  'host/packages/kernel-adapters/tools/job-support.js',
+  'vendor/kernel-adapters/tools/tools-executor.js',
+  'vendor/kernel-adapters/tools/private-file-handlers.js',
+  'vendor/kernel-adapters/tools/job-run-finalizer.js',
+  'vendor/kernel-adapters/tools/ssh-direct-cluster.js',
+  'vendor/kernel-adapters/tools/job-support.js',
   'server/agent-runner.js',
   'server/conversation-adapter.js',
 ];
@@ -45,7 +45,7 @@ test('A1 HK-01：fail-soft 保留且注释清晰（吞错理由可追）', () =>
   // 每处 catch 体内必须有注释或语句——裸 catch 清零即机械证明「每处都写了理由」。
   // 抽样核对代表性 fail-soft 段：清理/通知降级/后台任务/事件回调兜底。
   // UPG-P0-04：final-report SSH 分支清理随 handleGenerateFinalReport 迁入 private-file-handlers.js。
-  assert.match(read('host/packages/kernel-adapters/tools/private-file-handlers.js'), /A1 A 类[\s\S]{0,120}rmSync\(tmp/);
+  assert.match(read('vendor/kernel-adapters/tools/private-file-handlers.js'), /A1 A 类[\s\S]{0,120}rmSync\(tmp/);
   assert.match(read('server/agent-runner.js'), /coalesceTaskDeltas[\s\S]{0,120}A1 A 类/);
   assert.match(read('server/conversation-adapter.js'), /saveMemoryVector[\s\S]{0,400}A1 A 类/);
   assert.match(read('frontend/src/components/copilot/copilotClient/agentTaskApi.ts'), /A1 A 类/);
@@ -53,7 +53,7 @@ test('A1 HK-01：fail-soft 保留且注释清晰（吞错理由可追）', () =>
 
 test('A1 HK-01：用户可见失败路径走既有 error-log + reasonCode', () => {
   // UPG-P0-04：run.log / manifest 两处用户可见失败留痕随 finalizeJobRun 迁入 job-run-finalizer.js。
-  const finalizer = read('host/packages/kernel-adapters/tools/job-run-finalizer.js');
+  const finalizer = read('vendor/kernel-adapters/tools/job-run-finalizer.js');
   assert.match(read('server/helpers/tools-executor/job-run-finalizer.js'), /require\(['"][^'"]*error-log['"]\)/);
   assert.match(finalizer, /logError\([^;]*reasonCode:\s*'A1_TOOL_RESULT_MANIFEST_PARSE_FAILED'/s);
   assert.match(finalizer, /logError\([^;]*reasonCode:\s*'A1_TOOL_RUN_LOG_WRITE_FAILED'/s);

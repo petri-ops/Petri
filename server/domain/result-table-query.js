@@ -1,11 +1,11 @@
 'use strict';
 
-const { stableValue } = require('../../host/packages/kernel/lib/canonical-json.js');
+const { stableValue } = require('../../vendor/kernel/lib/canonical-json.js');
 
 const crypto = require('crypto');
 const fs = require('fs');
 
-const { MAX_ASSET_BYTES } = require("../../host/packages/kernel/lib/budget-constants.js");
+const { MAX_ASSET_BYTES } = require("../../vendor/kernel/lib/budget-constants.js");
 const MAX_QUERY_BYTES = MAX_ASSET_BYTES; // L3-6（L-23）：单源收编
 const MAX_QUERY_ROWS = 250_000;
 const MAX_QUERY_PAGE_ROWS = 250;

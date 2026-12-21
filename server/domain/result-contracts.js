@@ -28,7 +28,7 @@
 
 const crypto = require('crypto');
 const path = require('path');
-const { stableStringify } = require('../../host/packages/kernel/lib/canonical-json.js');
+const { stableStringify } = require('../../vendor/kernel/lib/canonical-json.js');
 
 const { RESULT_STUDIO_CONTRACT_VERSION } = require('../../libs/libcore/schema-versions');
 

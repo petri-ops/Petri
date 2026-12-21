@@ -14,39 +14,39 @@ const args = process.argv.slice(2);
 const reportPath = (args.find((a) => a.startsWith('--report=')) || '').split('=').slice(1).join('=')
   || path.join(ROOT, 'acceptance', 'agent-kernel-sdk-s4', 'KERNEL-SDK-S4.json');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
+const kernel = require(path.join(ROOT, 'vendor/kernel/index.js'));
 const checks = [];
 const gate = (name, ok, detail) => checks.push({ name, ok: Boolean(ok), detail: String(detail || '') });
 
 const MOVES = [
-  ['server/compat/llm-providers/model-profile.js', 'host/packages/kernel/model/model-profile.js'],
-  ['server/compat/llm-providers/protocol-conversion.js', 'host/packages/kernel/model/protocol-conversion.js'],
-  ['server/compat/llm-providers/protocol-usage.js', 'host/packages/kernel/model/protocol-usage.js'],
-  ['server/compat/llm-providers/stream-aggregate.js', 'host/packages/kernel/model/stream-aggregate.js'],
-  ['server/compat/llm-providers/dsml-guard.js', 'host/packages/kernel/model/dsml-guard.js'],
-  ['server/helpers/model/model-fallback-policy.js', 'host/packages/kernel/model/model-fallback-policy.js'],
-  ['server/helpers/model/model-timeout.js', 'host/packages/kernel/model/model-timeout.js'],
-  ['server/helpers/model/model-token-ratios.js', 'host/packages/kernel/model/model-token-ratios.js'],
-  ['server/helpers/model/run-usage.js', 'host/packages/kernel/model/run-usage.js'],
-  ['server/helpers/approval/command-risk-rules.js', 'host/packages/kernel/policy/command-risk-rules.js'],
-  ['server/helpers/approval/command-risk-spans.js', 'host/packages/kernel/policy/command-risk-spans.js'],
-  ['server/helpers/agent/agent-execution-policy.js', 'host/packages/kernel/agent/agent-execution-policy.js'],
-  ['server/helpers/agent/agent-pause.js', 'host/packages/kernel/agent/agent-pause.js'],
-  ['server/helpers/agent/agent-reconciliation.js', 'host/packages/kernel/agent/agent-reconciliation.js'],
-  ['server/helpers/agent/agent-task-lifecycle.js', 'host/packages/kernel/agent/agent-task-lifecycle.js'],
-  ['server/helpers/agent/context-freshness.js', 'host/packages/kernel/agent/context-freshness.js'],
-  ['server/helpers/agent/generation-intent.js', 'host/packages/kernel/agent/generation-intent.js'],
-  ['server/helpers/agent/json-schema-subset.js', 'host/packages/kernel/agent/json-schema-subset.js'],
-  ['server/helpers/agent/no-stream-subscriber.js', 'host/packages/kernel/agent/no-stream-subscriber.js'],
-  ['server/helpers/agent/prompt-enhance-retry.js', 'host/packages/kernel/agent/prompt-enhance-retry.js'],
-  ['server/helpers/agent/provider-tool-names.js', 'host/packages/kernel/agent/provider-tool-names.js'],
-  ['server/helpers/memory/memory-guard.js', 'host/packages/kernel/memory/memory-guard.js'],
-  ['server/helpers/memory/local-retrieval.js', 'host/packages/kernel/memory/local-retrieval.js'],
-  ['server/helpers/memory/embedding-dim-guard.js', 'host/packages/kernel/memory/embedding-dim-guard.js'],
-  ['server/helpers/loop-orchestrator/result-cards.js', 'host/packages/kernel/loop/result-cards.js'],
-  ['server/helpers/task/tool-job-lifecycle-registry.js', 'host/packages/kernel/task/tool-job-lifecycle-registry.js'],
-  ['host/shared-backend/canonical-json.js', 'host/packages/kernel/lib/canonical-json.js'],
-  ['host/shared-backend/budget-constants.js', 'host/packages/kernel/lib/budget-constants.js'],
+  ['server/compat/llm-providers/model-profile.js', 'vendor/kernel/model/model-profile.js'],
+  ['server/compat/llm-providers/protocol-conversion.js', 'vendor/kernel/model/protocol-conversion.js'],
+  ['server/compat/llm-providers/protocol-usage.js', 'vendor/kernel/model/protocol-usage.js'],
+  ['server/compat/llm-providers/stream-aggregate.js', 'vendor/kernel/model/stream-aggregate.js'],
+  ['server/compat/llm-providers/dsml-guard.js', 'vendor/kernel/model/dsml-guard.js'],
+  ['server/helpers/model/model-fallback-policy.js', 'vendor/kernel/model/model-fallback-policy.js'],
+  ['server/helpers/model/model-timeout.js', 'vendor/kernel/model/model-timeout.js'],
+  ['server/helpers/model/model-token-ratios.js', 'vendor/kernel/model/model-token-ratios.js'],
+  ['server/helpers/model/run-usage.js', 'vendor/kernel/model/run-usage.js'],
+  ['server/helpers/approval/command-risk-rules.js', 'vendor/kernel/policy/command-risk-rules.js'],
+  ['server/helpers/approval/command-risk-spans.js', 'vendor/kernel/policy/command-risk-spans.js'],
+  ['server/helpers/agent/agent-execution-policy.js', 'vendor/kernel/agent/agent-execution-policy.js'],
+  ['server/helpers/agent/agent-pause.js', 'vendor/kernel/agent/agent-pause.js'],
+  ['server/helpers/agent/agent-reconciliation.js', 'vendor/kernel/agent/agent-reconciliation.js'],
+  ['server/helpers/agent/agent-task-lifecycle.js', 'vendor/kernel/agent/agent-task-lifecycle.js'],
+  ['server/helpers/agent/context-freshness.js', 'vendor/kernel/agent/context-freshness.js'],
+  ['server/helpers/agent/generation-intent.js', 'vendor/kernel/agent/generation-intent.js'],
+  ['server/helpers/agent/json-schema-subset.js', 'vendor/kernel/agent/json-schema-subset.js'],
+  ['server/helpers/agent/no-stream-subscriber.js', 'vendor/kernel/agent/no-stream-subscriber.js'],
+  ['server/helpers/agent/prompt-enhance-retry.js', 'vendor/kernel/agent/prompt-enhance-retry.js'],
+  ['server/helpers/agent/provider-tool-names.js', 'vendor/kernel/agent/provider-tool-names.js'],
+  ['server/helpers/memory/memory-guard.js', 'vendor/kernel/memory/memory-guard.js'],
+  ['server/helpers/memory/local-retrieval.js', 'vendor/kernel/memory/local-retrieval.js'],
+  ['server/helpers/memory/embedding-dim-guard.js', 'vendor/kernel/memory/embedding-dim-guard.js'],
+  ['server/helpers/loop-orchestrator/result-cards.js', 'vendor/kernel/loop/result-cards.js'],
+  ['server/helpers/task/tool-job-lifecycle-registry.js', 'vendor/kernel/task/tool-job-lifecycle-registry.js'],
+  ['host/shared-backend/canonical-json.js', 'vendor/kernel/lib/canonical-json.js'],
+  ['host/shared-backend/budget-constants.js', 'vendor/kernel/lib/budget-constants.js'],
 ];
 
 const movedLines = MOVES.reduce((sum, [, nw]) => sum + read(nw).split('\n').length, 0);
@@ -57,7 +57,7 @@ gate('extraction_surface_modules', Boolean(kernel.model && kernel.model.modelPro
   && MOVES.length === 28,
 `movedFiles=${MOVES.length} movedLines=${movedLines} modules=model/policy/agent/memory/task/loop/lib`);
 
-gate('domain_validation_host_owned', !fs.existsSync(path.join(ROOT, 'host/packages/kernel/policy/upload-domain-validation.js'))
+gate('domain_validation_host_owned', !fs.existsSync(path.join(ROOT, 'vendor/kernel/policy/upload-domain-validation.js'))
   && read('server/helpers/approval/upload-domain-validation.js').includes('validateDomainUploads'),
 'upload-domain-validation 归 Petri 宿主实现（kernel 零领域专属）');
 
@@ -70,8 +70,8 @@ const envExcluded = [
   ['server/helpers/task/tool-retry-policy.js', 'tool-retry-policy'],
 ];
 gate('env_coupled_not_in_kernel', envExcluded.every(([rel, marker]) => read(rel).includes('process.env') && read(rel).includes(marker))
-  && !fs.existsSync(path.join(ROOT, 'host/packages/kernel/model/stream-stall-watchdog.js'))
-  && !fs.existsSync(path.join(ROOT, 'host/packages/kernel/task/tool-retry-policy.js')),
+  && !fs.existsSync(path.join(ROOT, 'vendor/kernel/model/stream-stall-watchdog.js'))
+  && !fs.existsSync(path.join(ROOT, 'vendor/kernel/task/tool-retry-policy.js')),
 'env-coupled stream-stall-watchdog/tool-retry-policy 保持宿主侧（未进内核）');
 
 const smoke = {
@@ -97,7 +97,7 @@ gate('boundary_gate', boundary.status === 0 && boundarySummary.ok === true && bo
   `files=${boundarySummary.filesScanned} violations=${boundarySummary.violations ? boundarySummary.violations.length : '?'}`);
 
 const anchor = read('test/block322-mesh-format-single-source.test.mjs');
-gate('source_anchor_updated', anchor.includes('host/packages/kernel/lib/budget-constants.js'),
+gate('source_anchor_updated', anchor.includes('vendor/kernel/lib/budget-constants.js'),
 'budget-constants 单源测试指向内核路径');
 
 const evidence = {

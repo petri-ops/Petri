@@ -15,7 +15,7 @@
 
 const os = require('os');
 const path = require('path');
-const kit = require('../../host/packages/skill-sdk/src/index.js');
+const kit = require('../../vendor/skill-sdk/src/index.js');
 
 function resolvePetriInstalledSkillsDir() {
   const envPath = process.env.PETRI_USER_DATA_DIR;
@@ -37,8 +37,8 @@ kit.configure({
   resolveInstalledSkillsDir: resolvePetriInstalledSkillsDir,
   readInstalledPacks: () => require('../domain/pack-registry').readInstalledPacks(require('../../libs/libcore/data-paths').resolveDataDir()),
   resolveUserStateDir: () => require('../../libs/libcore/data-paths').resolveUserStateDir(),
-  prefsSchema: require('../../host/packages/shared-config/config-schema.js'),
-  logger: require('../../host/packages/kernel-adapters/lib/logger.js'),
+  prefsSchema: require('../../vendor/shared-config/config-schema.js'),
+  logger: require('../../vendor/kernel-adapters/lib/logger.js'),
 });
 
 module.exports = kit;

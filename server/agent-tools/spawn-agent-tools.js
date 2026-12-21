@@ -19,7 +19,7 @@ const { clampInteger } = require('../helpers/agent/workspace-tools-internals'); 
  * - 终态摘要受 token 预算截断（P2 回传协议），优先返回结构化关键字段。
  */
 
-const { noStreamSubscriber } = require('../../host/packages/kernel/agent/no-stream-subscriber.js');
+const { noStreamSubscriber } = require('../../vendor/kernel/agent/no-stream-subscriber.js');
 const agentTaskStore = require('../agent-task-store');
 const agentRoles = require('./agent-roles');
 const subagentProfiles = require('../helpers/config/subagent-profile');
@@ -32,7 +32,7 @@ const {
 const { aiTaskConcurrencyAcquire, aiTaskConcurrencyRelease } = require('../helpers/runtime');
 const { getOrCreateActiveConversation, getAssistantMessageByTaskId } = require('../helpers/conversations');
 // BLOCK-249（Q4a）— 结构化输出 / 团队 journal / 工具约束
-const jsonSchemaSubset = require('../../host/packages/kernel/agent/json-schema-subset.js');
+const jsonSchemaSubset = require('../../vendor/kernel/agent/json-schema-subset.js');
 const agentTeam = require('../helpers/agent/agent-team');
 const agentJournal = require('../helpers/agent/agent-journal');
 const toolFilter = require('../helpers/tools/tool-filter');

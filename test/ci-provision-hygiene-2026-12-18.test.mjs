@@ -58,7 +58,7 @@ test('provision action 覆盖 7 仓：7 pin 读取 + 7 解压 + 7 marker + 5 新
   }
   assert.ok((action.match(/curl -fsSL -u/g) || []).length >= 7, '7 个仓各一条 curl 拉取');
   for (const link of NEW_LINKS) {
-    assert.ok(action.includes(`test -e host/packages/${link}`), `需 test -e host/packages/${link}`);
+    assert.ok(action.includes(`test -e vendor/${link}`), `需 test -e vendor/${link}`);
   }
   for (const pkg of NEW_PKGS) {
     assert.ok(action.includes(`test -f ${pkg}`), `需 test -f ${pkg}`);
@@ -94,7 +94,8 @@ test('六件套回写 + 证据落盘', () => {
   assert.match(plan, /completed/, 'plan 状态 completed');
   assert.match(read('docs/README.md'), /ci-provision-hygiene-plan-2026-12-18\.md/);
   assert.match(read('docs/README.md'), /CI-PROVISION-HYGIENE-2026-12-18[^\n]*completed|completed[^\n]*CI-PROVISION-HYGIENE-2026-12-18/);
-  assert.match(read('docs/AUDIT-LOG.md'), /CI-PROVISION-HYGIENE-2026-12-18/);
+  const auditCorpus = [read('docs/AUDIT-LOG.md'), ...fs.readdirSync(path.join(ROOT, 'docs/archive/checkpoints')).filter((f) => f.endsWith('.md')).map((f) => read(`docs/archive/checkpoints/${f}`))].join('\n');
+  assert.match(auditCorpus, /CI-PROVISION-HYGIENE-2026-12-18/);
   assert.match(read('docs/next-steps-roadmap.md'), /CI-PROVISION-HYGIENE-2026-12-18/);
   assert.match(read('docs/project-workspace-handoff.md'), /CI-PROVISION-HYGIENE-2026-12-18/);
   for (const f of ['REPORT.md', 'hk01-red.txt', 'hk01-green.txt', 'targeted-tests.txt']) {

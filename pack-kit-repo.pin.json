@@ -4,7 +4,7 @@
   "repo": "../petri-pack-kit",
   "commit": "d860f09ab3be2d6b822e336ac0b7b2e834fd3599",
   "tag": "v0.1.0",
-  "packagesDir": "host/packages",
+  "packagesDir": "vendor",
   "packages": {
     "@petri/pack-sdk": "0.1.0"
   },

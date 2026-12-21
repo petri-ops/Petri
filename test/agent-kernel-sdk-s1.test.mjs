@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 function loadKernel() {
-  return require(path.join(ROOT, 'host/packages/kernel/index.js'));
+  return require(path.join(ROOT, 'vendor/kernel/index.js'));
 }
 
 test('S1 内核包表面 + 旧路径薄 shim 已退场（无第二份实现）', () => {
@@ -246,16 +246,16 @@ test('S1 kernel runtime：模型→工具→审批/策略→事件/成本/loop �
 
 test('S1 宿主消费：Petri 生产代码直接 require 内核包（loop/harness 路径迁移）', () => {
   const anchors = [
-    ['server/db/loop-ledger.js', 'packages/kernel/loop/loop-contract.js'],
-    ['server/routes/harness/loop.js', 'packages/kernel/loop/loop-contract.js'],
-    ['host/packages/kernel-adapters/loop/post-turn.js', 'kernel/loop/loop-contract.js'],
-    ['host/packages/kernel-adapters/loop/run-persistence.js', 'kernel/loop/loop-checkpoint.js'],
-    ['server/helpers/loop-orchestrator/provider-turn.js', 'packages/kernel/loop/loop-stall-resume.js'],
-    ['host/packages/kernel-adapters/loop/harness-integration.js', 'kernel/harness/harness-state.js'],
-    ['server/agent-tools/agent-tool-policy.js', 'packages/kernel/harness/approval-tiers.js'],
+    ['server/db/loop-ledger.js', 'vendor/kernel/loop/loop-contract.js'],
+    ['server/routes/harness/loop.js', 'vendor/kernel/loop/loop-contract.js'],
+    ['vendor/kernel-adapters/loop/post-turn.js', 'kernel/loop/loop-contract.js'],
+    ['vendor/kernel-adapters/loop/run-persistence.js', 'kernel/loop/loop-checkpoint.js'],
+    ['server/helpers/loop-orchestrator/provider-turn.js', 'vendor/kernel/loop/loop-stall-resume.js'],
+    ['vendor/kernel-adapters/loop/harness-integration.js', 'kernel/harness/harness-state.js'],
+    ['server/agent-tools/agent-tool-policy.js', 'vendor/kernel/harness/approval-tiers.js'],
   ];
   for (const [rel, token] of anchors) {
     assert.ok(read(rel).includes(token), `${rel} 应直接消费 ${token}`);
   }
-  assert.match(read('electron-builder.yml'), /host\/packages/);
+  assert.match(read('electron-builder.yml'), /to:\s*vendor/);
 });

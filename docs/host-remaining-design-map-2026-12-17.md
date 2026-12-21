@@ -3,7 +3,7 @@
 - **文档定位**：`reference`（在册 canonical · truthDomain `host-remaining-design-map`）——Petri 主仓中**未迁入七独立仓**部分的细化清单与设计模式梳理
 - **目的**：先了解其设计模式与耦合点，为后续「工程化高效开发 / 后续迭代可能需要的重构」提供依据；**本轮只读分析，零代码改动、零重构**（2026-12-17 `BLUEPRINT-CLEANUP-2026-12-17` 同步 MAIN-REPO-EXTRACT 后的七仓十九包口径）
 - **依据**：2026-12-17 现读主仓代码与架构文档（`docs/architecture/petri-architecture-overview-2026-12-17.md`、`host/README.md`、`host/server/ARCHITECTURE.md`、`docs/development-module-map.md`、`docs/shim-retirement-ledger.md`、`docs/parallel-development-guide.md`）；计数为本机现读
-- **边界**：`host/packages/` 19 包（7 独立仓：kernel 6 + host-sdk 7〔含 host-executors〕+ runtime-kit 1 + pack-sdk 1 + electron-backend/electron-security 2 + skill-sdk 1 + copilot-ui 1）属于七独立仓；本文其余均为 Petri 宿主专属。
+- **边界**：`vendor/` 19 包（7 独立仓：kernel 6 + host-sdk 7〔含 host-executors〕+ runtime-kit 1 + pack-sdk 1 + electron-backend/electron-security 2 + skill-sdk 1 + copilot-ui 1）属于七独立仓；本文其余均为 Petri 宿主专属。
 
 ## 0. 结论摘要
 
@@ -24,7 +24,7 @@
 | 共享后端 | `host/shared-backend/`（顶层 138 文件 34468；`executors/`、`llm-providers/`、`result-*-service/`、`g0/`、`governance/`、`git-adapter/`、`storage/`；含 25 个历史 shim） | 176 | 41182 | 领域服务与纯逻辑，被 server/脚本共用 |
 | 宿主共享包 | `host/shared-packages/`（shared-pack-assets / shared-telemetry；shared-copilot 已迁 `../petri-copilot-ui`） | 4 | 52 | 前端/脚本共享与单源白名单 |
 | 前端 SPA | `frontend/src/`（`pages/`、`components/`、`hooks/`、`lib/`、`themes/`、`desktopBridge.ts`） | 1028 | 166200 | React 18 + Vite + TS strict |
-| **七独立仓挂载** | `host/packages/` 19 个包级符号链接（kernel 6 / host-sdk 7 / runtime-kit 1 / pack-sdk 1 / shell-kit 2 / skill-sdk 1 / copilot-ui 1） | 19 链接 | — | 非主仓代码（pin 挂载） |
+| **七独立仓挂载** | `vendor/` 19 个包级符号链接（kernel 6 / host-sdk 7 / runtime-kit 1 / pack-sdk 1 / shell-kit 2 / skill-sdk 1 / copilot-ui 1） | 19 链接 | — | 非主仓代码（pin 挂载） |
 
 ## 2. 壳层（Electron 主进程）设计模式
 
@@ -88,8 +88,8 @@ server.js（薄 bootstrap：先占端口，失败 exit 77 零 DB 副作用）
 | **路由模块工厂** | `routes/automation.js` 等 | `module.exports = function registerXxxRoutes(app)`；内部 user-scoped、调用 `helpers/*` 业务模块；重 IO 路由走独立子模块（`tools-platform.js` / `tools-metadata.js`） |
 | **Facade + 委托** | `agent-runner.js`（972 行）、`loop-orchestrator.js`（962 行）、`conversation-adapter.js`（459 行）、`helpers/agent-loop-helpers.js` | `agent-runner` 维护对外签名（`runAgentLoop`）并聚合 prompt 构建；状态机在 `loop-orchestrator`；会话持久化在 `conversation-adapter`；纯函数聚宝盆在 helper（顶层改名/迁位零行为变化） |
 | **单一工具真相链** | `mcp/registry.js`（984 行）`listTools()/callTool()` + `agent-tools/`（tool-defs、registry、tool-contract-v2、tool-capability、agent-tool-policy、agent-tool-interceptor、execution、tool-events、tool-metadata） | 所有执行统一 `run_tool → tool_job → artifact truth`；能力/风险元数据单源；未知工具不得预建 `tool_job`；MCP 分支 `mcp/registry/` 子目录（`run-plugin-script` 等） |
-| **Host SDK 薄适配** | `host/server/kernel-protocol/{service,config,host-policy,host-tools,host-tools-exec,approval}.js` | 只保留 Petri 旧输出形状/环境开关映射/项目工作区桥接；策略/工具/审批/协议客户端委托 `host/packages/host-policy|host-tools|host-protocol`；审批持久化复用 `approval_persistence` 表 |
-| **兼容 shim / binder** | `host/server/helpers/` 22 个薄 shim + 24 个 kernel-adapters binder；`host/shared-backend/` 25 个 shim | 旧 require 路径零破坏，转发到 `host/packages/*`；台账 `docs/shim-retirement-ledger.md` 登记引用数与处置期限；新代码必须直连 packages |
+| **Host SDK 薄适配** | `host/server/kernel-protocol/{service,config,host-policy,host-tools,host-tools-exec,approval}.js` | 只保留 Petri 旧输出形状/环境开关映射/项目工作区桥接；策略/工具/审批/协议客户端委托 `vendor/host-policy|host-tools|host-protocol`；审批持久化复用 `approval_persistence` 表 |
+| **兼容 shim / binder** | `host/server/helpers/` 22 个薄 shim + 24 个 kernel-adapters binder；`host/shared-backend/` 25 个 shim | 旧 require 路径零破坏，转发到 `vendor/*`；台账 `docs/shim-retirement-ledger.md` 登记引用数与处置期限；新代码必须直连 packages |
 | **单写入 DAO 门面** | `host/server/db.js` + `db/{connection,users,...}` | `db.js` 保持 `module.exports` 符号面逐符号不变，拆出的子模块统一 re-export；`better-sqlite3` 唯一库，不做存储模式选择 |
 | **中间件与本地边界** | `host/server/bootstrap.js`、`helpers/local-request-boundary.js` | 本地单管理员身份（无 Web 登录/JWT）；Origin 白名单门（无 Origin 放行、可信桌面 Origin 放行、其它 403）；`CORS` 仅本机回环；requestId 贯穿 |
 | **领域 helper 分组** | `host/server/helpers/` 30 个子目录 | agent / approval / artifact / automation / config / decision / devtools / git / godot / harness / knowledge / learning / loop-orchestrator / media / memory / model / model3d / observability / pack / remote-execution / runtime / storage / task / tools / tools-executor / trust / ui / web / workbench + 60 顶层 helper |
@@ -108,9 +108,9 @@ server.js（薄 bootstrap：先占端口，失败 exit 77 零 DB 副作用）
 | --- | --- | --- |
 | **配置/依赖注入初始化** | `shared-backend/init.js`、`index.js`（barrel） | `initSharedBackend()` 注册执行器与存储适配器；`configure({ getConfig, recordAiUsage })` 由 server-main 注入真实 config/ai-usage，避免 env 兜底 |
 | **执行器注册表** | `shared-backend/executors/`（`LanguageExecutor` 接口、R/Python 池、`buildPoolWorker` 钩子） | 新增语言只扩 executor；`tools-executor` 运行时经 `getExecutor` 取实现 |
-| **模型网关/Provider 层** | `shared-backend/llm-providers/`（多为指向 `host/packages/kernel-adapters|kernel/model` 的 shim；`model-gateway` 等） | 业务只经统一 Gateway；Provider 失败不静默换模型；凭据引用与能力声明走 config/credential-store |
+| **模型网关/Provider 层** | `shared-backend/llm-providers/`（多为指向 `vendor/kernel-adapters|kernel/model` 的 shim；`model-gateway` 等） | 业务只经统一 Gateway；Provider 失败不静默换模型；凭据引用与能力声明走 config/credential-store |
 | **领域服务** | `result-changeset-service/`（7 文件 2692 行）、`result-replay-service/`、`result-studio-lifecycle/`、`result-studio-repository/`、`g0/`、`governance/`、`pack-*`/`plugin-sdk`、`execution-context/provenance`、`artifact-*`、`delivery-manifest`、`capability-*`、`federation-*`、`learning/*` | 被 server 与脚本复用；Result Studio 已退役但相关历史服务仍在库（产品语义另案） |
-| **历史 shim 兼容层** | `shared-backend/*.js` 25 项（如 `canonical-json` / `redaction` / `logger` / `loop-*` / `llm-providers/*`） | 指向 `host/packages/kernel|kernel-adapters|std` 的薄转发；台账期限 2027-06-30 / v2.0；新代码直连 packages |
+| **历史 shim 兼容层** | `shared-backend/*.js` 25 项（如 `canonical-json` / `redaction` / `logger` / `loop-*` / `llm-providers/*`） | 指向 `vendor/kernel|kernel-adapters|std` 的薄转发；台账期限 2027-06-30 / v2.0；新代码直连 packages |
 | **共享包** | `shared-packages/shared-pack-assets`（路径安全 + MIME 单源）、`shared-telemetry`（白名单单源）；`shared-copilot` 已迁 `../petri-copilot-ui`（`@petri/copilot-ui`） | 被前端/脚本跨层相对 import；不是 npm 发布包 |
 
 ## 5. 前端 `frontend/src`（简述）
@@ -166,4 +166,4 @@ server.js（薄 bootstrap：先占端口，失败 exit 77 零 DB 副作用）
 - 规范与台账：`host/README.md`、`host/server/ARCHITECTURE.md`、`docs/development-module-map.md`、`docs/parallel-development-guide.md`、`docs/shim-retirement-ledger.md`、`docs/architecture/petri-architecture-overview-2026-12-17.md`。
 - 关联规划：`docs/tri-repo-residual-plan-2026-12-17.md`（三仓残余收尾，completed）；`docs/main-repo-extract-plan-2026-12-17.md`（主仓抽离 E0–E6，completed，7 仓 19 包）。
 
-> **2026-12-17 MAIN-REPO-EXTRACT E1–E5 后续注记**（本表保留为抽离前评估记录，不改写原数据）：主仓可独立件已按 D-1～D-6 抽离——E1 `pack-sdk` + pack 资产 → `../petri-pack-kit`；E2 后端所有权/监督器/端口守卫/ready-signal + 安全基线 → `../petri-shell-kit`；E3 技能引擎核心 → `../petri-skill-kit`；E4 `executors/*`（R/Python 执行器 + PyPool + child-env/runtime-paths）→ `../petri-host-sdk` 新包 `@petri/host-executors`（0.1.0-preview.0）；E5 `shared-copilot` → `../petri-copilot-ui`。`host/shared-packages/` 现仅余 `shared-pack-assets` / `shared-telemetry`；`host/packages` 现为 19 个包级符号链接（7 独立仓 19 包），`host/shared-backend/executors/*` 为薄 adapter（注入见 `executors-config.js`）。架构总览已同步。
+> **2026-12-17 MAIN-REPO-EXTRACT E1–E5 后续注记**（本表保留为抽离前评估记录，不改写原数据）：主仓可独立件已按 D-1～D-6 抽离——E1 `pack-sdk` + pack 资产 → `../petri-pack-kit`；E2 后端所有权/监督器/端口守卫/ready-signal + 安全基线 → `../petri-shell-kit`；E3 技能引擎核心 → `../petri-skill-kit`；E4 `executors/*`（R/Python 执行器 + PyPool + child-env/runtime-paths）→ `../petri-host-sdk` 新包 `@petri/host-executors`（0.1.0-preview.0）；E5 `shared-copilot` → `../petri-copilot-ui`。`host/shared-packages/` 现仅余 `shared-pack-assets` / `shared-telemetry`；`vendor` 现为 19 个包级符号链接（7 独立仓 19 包），`host/shared-backend/executors/*` 为薄 adapter（注入见 `executors-config.js`）。架构总览已同步。

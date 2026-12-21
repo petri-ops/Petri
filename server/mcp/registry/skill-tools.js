@@ -5,7 +5,7 @@
  * 行为不变：SkillRegistry/SkillRuntime 延迟加载，registry-health 记账函数由 registry 注入。
  */
 
-const logger = require('../../../host/packages/kernel-adapters/lib/logger.js');
+const logger = require('../../../vendor/kernel-adapters/lib/logger.js');
 
 function createSkillTools({ noteRegistryIssue, clearRegistryIssue }) {
   // Skill Registry & Runtime 导入（延迟加载避免循环依赖）

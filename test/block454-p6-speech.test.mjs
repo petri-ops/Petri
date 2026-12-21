@@ -205,7 +205,7 @@ test('P6-B2 — 诚实拒绝：voice/format 白名单外、text 空缺、超 100
 
 // ---------- C) speech config 族（治理面） ----------
 
-const { CONFIG_FAMILIES } = require('../host/packages/shared-config/config-schema.js');
+const { CONFIG_FAMILIES } = require('../vendor/shared-config/config-schema.js');
 
 test('P6-C1 — config 族 speech 注册：默认关 + 五键 + 守卫拒绝非法 voice/format/provider', async () => {
   assert.ok(CONFIG_FAMILIES.speech, 'speech 族必须在注册表');

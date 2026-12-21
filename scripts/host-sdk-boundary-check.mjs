@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * scripts/host-sdk-boundary-check.mjs — Host SDK 边界门禁（H1/H2/H3/H4）。
- * 扫描 host/packages/host-protocol、host-run-state、host-policy、host-tools、host-runtime、host-sdk（含第二宿主示例）：
+ * 扫描 vendor/host-protocol、host-run-state、host-policy、host-tools、host-runtime、host-sdk（含第二宿主示例）：
  * - 仅允许 Node 内置、包内相对 require、std，以及明确白名单的共享纯原语
  *   （host-protocol -> kernel-sdk-ts/protocol.js；canonical-json/redaction 等基础原语统一经 std）；
  * - 禁止 @petri/kernel 运行时 / petri-server / shared-backend / express / electron / DB / PETRI_* env；
@@ -14,35 +14,35 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOST_PACKAGES = [
   {
-    rel: 'host/packages/host-protocol',
-    allowedFiles: ['host/packages/kernel-sdk-ts/protocol.js'],
+    rel: 'vendor/host-protocol',
+    allowedFiles: ['vendor/kernel-sdk-ts/protocol.js'],
     allowProcessEnv: [],
   },
   {
-    rel: 'host/packages/host-run-state',
+    rel: 'vendor/host-run-state',
     allowedFiles: [],
     allowProcessEnv: [],
   },
   {
-    rel: 'host/packages/host-policy',
+    rel: 'vendor/host-policy',
     allowProcessEnv: [],
   },
   {
-    rel: 'host/packages/host-tools',
-    allowProcessEnv: ['host/packages/host-tools/lib/node-adapters.js'],
+    rel: 'vendor/host-tools',
+    allowProcessEnv: ['vendor/host-tools/lib/node-adapters.js'],
   },
   {
-    rel: 'host/packages/host-runtime',
+    rel: 'vendor/host-runtime',
     allowProcessEnv: [],
   },
   {
-    rel: 'host/packages/host-sdk',
+    rel: 'vendor/host-sdk',
     allowedFiles: [
-      'host/packages/host-protocol/index.js',
-      'host/packages/host-tools/index.js',
-      'host/packages/host-policy/index.js',
-      'host/packages/host-runtime/index.js',
-      'host/packages/host-run-state/index.js',
+      'vendor/host-protocol/index.js',
+      'vendor/host-tools/index.js',
+      'vendor/host-policy/index.js',
+      'vendor/host-runtime/index.js',
+      'vendor/host-run-state/index.js',
     ],
     allowProcessEnv: [],
   },
@@ -92,7 +92,7 @@ function isInside(target, base) {
 export function scanHostSdkBoundary(rootDir = ROOT) {
   const violations = [];
   let filesScanned = 0;
-  const stdRoot = path.join(rootDir, 'host/packages/std');
+  const stdRoot = path.join(rootDir, 'vendor/std');
   for (const pkg of HOST_PACKAGES) {
     const scanRoot = path.join(rootDir, pkg.rel);
     const allowedFiles = (pkg.allowedFiles || []).map((rel) => path.join(rootDir, rel));

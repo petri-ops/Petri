@@ -1,5 +1,5 @@
 name: Provision pinned sibling repo packages (7 repos)
-description: 从阿里云受保护 release 镜像按 7 个 pin 拉取 packages 并解压到同级目录，供 host/packages 符号链接解析
+description: 从阿里云受保护 release 镜像按 7 个 pin 拉取 packages 并解压到同级目录，供 vendor 符号链接解析
 
 # 镜像制品命名 packages-<pin.commit>.tar.gz，内容为对应仓 git archive 出的 packages/：
 #   git -C ../petri-kernel archive --format=tar.gz -o packages-<commit>.tar.gz <commit> packages
@@ -66,14 +66,14 @@ runs:
         tar -xzf /tmp/petri-skill-kit-packages.tar.gz -C ../petri-skill-kit
         test -f ../petri-skill-kit/packages/skill-sdk/package.json
         node -e "const fs=require('fs'),path=require('path');const write=(dir,commit)=>fs.writeFileSync(path.join(dir,'.provisioned-from-mirror.json'),JSON.stringify({schemaVersion:1,commit})+'\n');write('../petri-kernel',process.argv[1]);write('../petri-host-sdk',process.argv[2]);write('../petri-runtime-kit',process.argv[3]);write('../petri-copilot-ui',process.argv[4]);write('../petri-shell-kit',process.argv[5]);write('../petri-pack-kit',process.argv[6]);write('../petri-skill-kit',process.argv[7]);" "$kernel_commit" "$host_commit" "$runtime_kit_commit" "$copilot_ui_commit" "$shell_kit_commit" "$pack_kit_commit" "$skill_kit_commit"
-        test -e host/packages/kernel/index.js
-        test -e host/packages/std/observability.js
-        test -e host/packages/host-sdk/index.js
-        test -e host/packages/host-protocol/index.js
-        test -e host/packages/runtime-kit/src/index.js
-        test -e host/packages/copilot-ui/package.json
-        test -e host/packages/electron-backend/package.json
-        test -e host/packages/electron-security/package.json
-        test -e host/packages/pack-sdk/package.json
-        test -e host/packages/skill-sdk/package.json
+        test -e vendor/kernel/index.js
+        test -e vendor/std/observability.js
+        test -e vendor/host-sdk/index.js
+        test -e vendor/host-protocol/index.js
+        test -e vendor/runtime-kit/src/index.js
+        test -e vendor/copilot-ui/package.json
+        test -e vendor/electron-backend/package.json
+        test -e vendor/electron-security/package.json
+        test -e vendor/pack-sdk/package.json
+        test -e vendor/skill-sdk/package.json
         echo "provisioned 7 sibling repos: kernel@${kernel_commit:0:7} + host-sdk@${host_commit:0:7} + runtime-kit@${runtime_kit_commit:0:7} + copilot-ui@${copilot_ui_commit:0:7} + shell-kit@${shell_kit_commit:0:7} + pack-kit@${pack_kit_commit:0:7} + skill-kit@${skill_kit_commit:0:7}"

@@ -11,7 +11,7 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // UPG-P0-04 拆分：checkpoint 持久化闭包迁至 helpers/loop-orchestrator/run-persistence.js，锚随实现走。
 const src = fs.readFileSync(path.join(ROOT, 'server/helpers/loop-orchestrator/run-persistence.js'), 'utf8');
-const impl = fs.readFileSync(path.join(ROOT, 'host/packages/kernel-adapters/loop/run-persistence.js'), 'utf8');
+const impl = fs.readFileSync(path.join(ROOT, 'vendor/kernel-adapters/loop/run-persistence.js'), 'utf8');
 
 test('HK-01-1：loop-orchestrator 持久化模块引入 logError（不新增依赖、复用 shared-backend）', () => {
   assert.match(src, /const \{ logError \} = require\(['"](?:\.\.\/)+libs\/libcore\/error-log['"]\)/);

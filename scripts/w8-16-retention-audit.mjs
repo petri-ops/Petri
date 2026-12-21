@@ -33,7 +33,7 @@ function sourceText() {
       else if (/\.(js|mjs|cjs)$/.test(e.name)) parts.push(fs.readFileSync(p, 'utf8'));
     }
   };
-  walk(path.join(ROOT, 'host'));
+  walk(path.join(ROOT, 'vendor'));
   walk(path.join(ROOT, 'src'));
   return parts.join('\n');
 }

@@ -1,7 +1,7 @@
 'use strict';
 
 const { randomUUID } = require('node:crypto');
-const { redactSensitiveValue } = require('../../host/packages/kernel/lib/redaction.js');
+const { redactSensitiveValue } = require('../../vendor/kernel/lib/redaction.js');
 const { interceptAgentToolCall } = require('./agent-tool-interceptor');
 const { getToolContract } = require('./registry');
 const { toolTraceStore } = require('./tool-trace-store');

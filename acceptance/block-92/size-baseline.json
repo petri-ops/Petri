@@ -118,16 +118,16 @@
       "wave": "C",
       "module": "W-04",
       "lines": 683,
-      "bytes": 33244,
-      "sha256": "368c6a55feeb4ff127df117834f0a13f7626874a663a301af45583c5e257bfcb"
+      "bytes": 33230,
+      "sha256": "0fb985d886883052b67d621e155482e5dc0874aea7552d610b194fdd21ca5f8e"
     },
     {
       "path": "server/helpers/tools-executor.js",
       "wave": "C",
       "module": "P-03",
       "lines": 38,
-      "bytes": 2695,
-      "sha256": "dd7bc50bad703ea2b97d203a65adf9ff8ee45af2db1c69550b225f59b2a269c2"
+      "bytes": 2674,
+      "sha256": "242bc2776a3bd38e54015116564bf71eb57529a1d2048d3bfd3e0014e1978194"
     },
     {
       "path": "server/db.js",
@@ -158,8 +158,8 @@
       "wave": "C",
       "module": "P-02",
       "lines": 595,
-      "bytes": 25839,
-      "sha256": "99888117ea8bc35151c0b2dc24341a06262a7abd16b6ed17863652f492e65df2"
+      "bytes": 25832,
+      "sha256": "c036355d0bdfe9ecdcda907da4b1fba8959a2254e716bca7240cf3f30d336243"
     },
     {
       "path": "server/domain/result-lifecycle.js",
@@ -174,8 +174,8 @@
       "wave": "C",
       "module": "W-04",
       "lines": 616,
-      "bytes": 26243,
-      "sha256": "da3b14bc9813ae314f54df834cb263d973b98fcea351ac9586554708a5b30a91"
+      "bytes": 26236,
+      "sha256": "eb61b9ed90833d3f92bff8950da21d76bbddd5393ddeef789acb28c2df55f968"
     },
     {
       "path": "server/domain/git-adapter.js",
@@ -238,16 +238,16 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1278,
-      "bytes": 64547,
-      "sha256": "7c3c643c69dea0d42e28498b001401bb5169f5cfef2291ce0d49804bc128f399"
+      "bytes": 64533,
+      "sha256": "f342d1bdf18fc02ab8c7c327b05011ab00e1a4fb2f19eb39adcbff13e3c4b8c3"
     },
     {
       "path": "server/agent-task-store.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1271,
-      "bytes": 52955,
-      "sha256": "6a6f44e5d902db6fd6b1331436871a0ef25ec2e9c4fd9a8451d9d7ade287d5ad"
+      "bytes": 52934,
+      "sha256": "2c9e571f27f616cfffdd9da615037d64bc6683ab152329d988348be8d21919c7"
     },
     {
       "path": "server/agent-tools/learning.js",
@@ -270,8 +270,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1086,
-      "bytes": 53425,
-      "sha256": "5bec02d711cd8d9d20942a511847605ba3a883e0b4043a8830a0986b3cb0438d"
+      "bytes": 53411,
+      "sha256": "132b86d26a29ae984d5ef9ff885d6cc32b68d2aeb65b77f94fba7619f015196a"
     },
     {
       "path": "frontend/src/pages/project-workspace/RightFileTree.tsx",
@@ -286,8 +286,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1072,
-      "bytes": 49086,
-      "sha256": "063a5d6e1a88f1e5f3ea0733b3874eaae7afbfe03cf7659f5334d834badbcfbf"
+      "bytes": 49079,
+      "sha256": "3e35be241537317be28b44ef3c97b4fe7d4d857fcacda390e6237ba1edf69472"
     },
     {
       "path": "src/main.js",
@@ -326,16 +326,16 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 972,
-      "bytes": 51311,
-      "sha256": "40cb14a2e8dbad60e5d9432a531aa312eab3d90d2e7e5354728b32322145a2ee"
+      "bytes": 51283,
+      "sha256": "68f80a06dcca22a903187cfd2c61e0cb17556214a27d4679edf2617186163c8d"
     },
     {
       "path": "server/loop-orchestrator.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 959,
-      "bytes": 48658,
-      "sha256": "593efc8774a57760172c043439cc1ee9d3335b3a0c7ca6512b77846af5dbe2c2"
+      "bytes": 48630,
+      "sha256": "48e5dc666824e909aa9afb2b208263f3f5f983d75ce840c1f1a5d85b4bd37804"
     },
     {
       "path": "frontend/src/components/copilot/toolActivity.ts",
@@ -350,8 +350,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 938,
-      "bytes": 43394,
-      "sha256": "4bba89b89a29e62017646c8342706c175b8d80d5f8eb7d93977d69bf464c1e30"
+      "bytes": 43380,
+      "sha256": "a01bce06f348406f89d0fd29290a92421521bdae109de4db9031ca0d06526043"
     },
     {
       "path": "frontend/src/components/work-surface/Model3DSurface.tsx",
@@ -374,8 +374,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 912,
-      "bytes": 41575,
-      "sha256": "d7ee5d6ac646c2fb00fa8b57bd25ef0110d0f797b66416e3c90874599981b088"
+      "bytes": 41561,
+      "sha256": "0b65ee624488fefb039fd14eea3ffb2804c872a292eab5eb7f59c9e4b8f230fc"
     },
     {
       "path": "server/domain/result-workflow-graph.js",
@@ -390,16 +390,16 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 880,
-      "bytes": 32343,
-      "sha256": "1300c8d6afb37271e1fe125d716bb81f51002ea4eefd95f43d634fa5845114a8"
+      "bytes": 32336,
+      "sha256": "67c1dda3fa29e36b35d446982f6a7271819524f1f1985fe9a5f899d7b5864f62"
     },
     {
       "path": "server/agent-tools/tool-events.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 810,
-      "bytes": 36420,
-      "sha256": "aa6cf4f71d095a0515564a6e2bc4854cfafedcab34e127ec0032ba6d80290e70"
+      "bytes": 36413,
+      "sha256": "adce0e4f8c99d010f7f2dcd344eb18062d48589c33b9cf0d21d0db3f69973e9e"
     },
     {
       "path": "frontend/src/components/icons/Icon.tsx",
@@ -462,32 +462,32 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 721,
-      "bytes": 31608,
-      "sha256": "693cb7511ecce6e16e3d4ad3c36dd1c03ae90c0e4893e86b9f477b3a14846564"
+      "bytes": 31601,
+      "sha256": "d21be59e392c7f292c142491a1deb3b63f498f4e39173a8f19c24cd7db4e00f5"
     },
     {
       "path": "server/helpers/agent/agent-loop-control.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 713,
-      "bytes": 31849,
-      "sha256": "27e1383513ee79887413eca1cfdb9f6e024fb0660497784a75434a972b9b2176"
+      "bytes": 31835,
+      "sha256": "965d9369bfb6d2053f969f7731524c1313d417be44a05cf029438fc0e8e6a88d"
     },
     {
       "path": "server/agent-tools/registry.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 703,
-      "bytes": 39256,
-      "sha256": "a78c6e57afcb1d303bf15f28eb7e30ab91cbce58fb534bb6f0a742afd12aa109"
+      "bytes": 39249,
+      "sha256": "44c6d1ffbe995af39fe7cc2ea583dbb90d25e263b01293b81034e4baf6d1d832"
     },
     {
       "path": "server/domain/artifact-profiles.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 701,
-      "bytes": 27876,
-      "sha256": "b4ec767dd9109dec554ee9ee7e319350fe3936ee56e1d4093d73cb74b4e36746"
+      "bytes": 27869,
+      "sha256": "4dd46ec713f83be052bfbc71f300c2372bf6af25bf2b3d2164e1dae1d850b193"
     }
   ],
   "total": 50065,

@@ -8,20 +8,20 @@
 
 ## 1. 问题归属
 
-desktop-ci 干净 checkout 中 `hygiene:check` FAIL——5 条 `host/packages/` 包级软链目标不存在：
+desktop-ci 干净 checkout 中 `hygiene:check` FAIL——5 条 `vendor/` 包级软链目标不存在：
 
-- `host/packages/copilot-ui` → `../petri-copilot-ui/packages/copilot-ui`
-- `host/packages/electron-backend` → `../petri-shell-kit/packages/electron-backend`
-- `host/packages/electron-security` → `../petri-shell-kit/packages/electron-security`
-- `host/packages/pack-sdk` → `../petri-pack-kit/packages/pack-sdk`
-- `host/packages/skill-sdk` → `../petri-skill-kit/packages/skill-sdk`
+- `vendor/copilot-ui` → `../petri-copilot-ui/packages/copilot-ui`
+- `vendor/electron-backend` → `../petri-shell-kit/packages/electron-backend`
+- `vendor/electron-security` → `../petri-shell-kit/packages/electron-security`
+- `vendor/pack-sdk` → `../petri-pack-kit/packages/pack-sdk`
+- `vendor/skill-sdk` → `../petri-skill-kit/packages/skill-sdk`
 
 根因：`.github/actions/provision-kernel-packages/action.yml` 仅按 3 个 pin 拉取 petri-kernel / petri-host-sdk / petri-runtime-kit；MAIN-REPO-EXTRACT-2026-12-17 把可独立件从 3 仓扩到 7 仓后，新增 4 仓未被 CI provision。本地 7 仓齐备故 `hygiene:check` PASS——CI-only 环境缺口，非产品代码回归。
 
 ## 2. 交付（W1–W4）
 
 - **W1 红测先行**：新增 HK-01 `test/ci-provision-hygiene-2026-12-18.test.mjs` 4 断言（7 仓 pin/解压/marker/5 新链断言、4 workflow step 名同步、hygiene 门禁未放宽、六件套回写）；先红（3/4 fail，`hk01-red.txt`）。
-- **W2 provision action 扩 7 仓**：`.github/actions/provision-kernel-packages/action.yml` 读 7 个 pin 文件（+copilot-ui/shell-kit/pack-kit/skill-kit），各拉 `packages-<commit>.tar.gz` 解压到对应 sibling 目录，补 5 个新包文件 `test -f` 断言 + 5 条 `test -e host/packages/<link>` 解析断言，marker `.provisioned-from-mirror.json` 写 7 仓（供 4 仓 pin gate 镜像模式校验）；4 个 workflow（ci/release/release-windows/pkg-1-build-only ×2）step 名同步「Provision sibling repo packages (7 pins, Aliyun release mirror)」；ci.yml 注释同步 7 仓/19 链接。
+- **W2 provision action 扩 7 仓**：`.github/actions/provision-kernel-packages/action.yml` 读 7 个 pin 文件（+copilot-ui/shell-kit/pack-kit/skill-kit），各拉 `packages-<commit>.tar.gz` 解压到对应 sibling 目录，补 5 个新包文件 `test -f` 断言 + 5 条 `test -e vendor/<link>` 解析断言，marker `.provisioned-from-mirror.json` 写 7 仓（供 4 仓 pin gate 镜像模式校验）；4 个 workflow（ci/release/release-windows/pkg-1-build-only ×2）step 名同步「Provision sibling repo packages (7 pins, Aliyun release mirror)」；ci.yml 注释同步 7 仓/19 链接。
 - **W3 外部动作边界**：4 个新仓镜像 tarball（`packages-<commit>.tar.gz`）上传阿里云 `/var/www/petri-kernel/` 属 owner 外部动作，Agent 不代行；本包只改 CI 配置，镜像到位后 CI provision 7 仓即可通过。
 - **W4 回写与门禁**：六件套回写（plan/roadmap/handoff/AUDIT-LOG/DOC-REGISTRY/README；UI 台账 N/A）；HK-01 转绿、`docs:reconcile`/`docs:check`/`ui:audit:check`/`hygiene:check`/impact-map 契约 + closeout 定向门；证据 `acceptance/ci-provision-hygiene-2026-12-18/`。
 

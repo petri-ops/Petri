@@ -16,7 +16,7 @@ import {
   createResumeEventFilter,
   buildGenerationCheckpoint,
   STALL_RESUME_LIMITS,
-} from '../host/packages/kernel/loop/loop-stall-resume.js';
+} from '../vendor/kernel/loop/loop-stall-resume.js';
 
 describe('BLOCK-508 · HK-01 stall-resume 判据（含已出字痛点）', () => {
   const base = {
@@ -119,7 +119,7 @@ describe('BLOCK-508 · orchestrator 接线合同（结构断言）', () => {
   const loopSrc = fs.readFileSync(path.join(ROOT, 'server/loop-orchestrator.js'), 'utf8');
 
   it('① 引入 508 纯函数模块并用于决策', () => {
-    assert.match(src, /require\(['"](?:\.\.\/)+host\/packages\/kernel\/loop\/loop-stall-resume\.js['"]\)/);
+    assert.match(src, /require\(['"](?:\.\.\/)+vendor\/kernel\/loop\/loop-stall-resume\.js['"]\)/);
     assert.match(src, /shouldResumeStall508\(\{/);
   });
 

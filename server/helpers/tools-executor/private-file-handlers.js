@@ -1,10 +1,10 @@
 'use strict';
 
-// KERNEL-SDK-S9：实现已迁入 host/packages/kernel-adapters/tools/private-file-handlers.js（注入 logger/artifact/verified-snapshot/report/remote-reader/layout/result-files/workspace-gateway/env）。
-const { createPrivateFileHandlersFactory } = require('../../../host/packages/kernel-adapters/tools/private-file-handlers.js');
+// KERNEL-SDK-S9：实现已迁入 vendor/kernel-adapters/tools/private-file-handlers.js（注入 logger/artifact/verified-snapshot/report/remote-reader/layout/result-files/workspace-gateway/env）。
+const { createPrivateFileHandlersFactory } = require('../../../vendor/kernel-adapters/tools/private-file-handlers.js');
 
 module.exports = createPrivateFileHandlersFactory({
-    logger: require('../../../host/packages/kernel-adapters/lib/logger.js'),
+    logger: require('../../../vendor/kernel-adapters/lib/logger.js'),
     artifactContentTypeHint: require('../artifact-truth').artifactContentTypeHint,
     ...require('../verified-file-snapshot'),
     ...require('../artifact/report-theme'),

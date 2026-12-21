@@ -1,6 +1,6 @@
 'use strict';
 
-const { redactSensitiveValue } = require('../../host/packages/kernel/lib/redaction.js');
+const { redactSensitiveValue } = require('../../vendor/kernel/lib/redaction.js');
 
 const DEFAULT_MAX_ENTRIES = 200;
 const DEFAULT_TTL_MS = 15 * 60 * 1000;

@@ -19,7 +19,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { atomicWriteJson } = require('../../../host/packages/std/atomic-file');
+const { atomicWriteJson } = require('../../../vendor/std/atomic-file');
 
 function defaultStorePath() {
   const root = process.env.PETRI_LOCAL_DATA_DIR || path.join(require('os').homedir(), 'Documents', 'Petri-Local');

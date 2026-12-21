@@ -29,23 +29,23 @@ const DELETED_SHIMS = [
 test('删档 1：9 个零引用 shim 已删除，真实 kernel 实现仍在且合同测试/脚本已直连', () => {
   for (const rel of DELETED_SHIMS) assert.equal(exists(rel), false, `零引用 shim 应已删除: ${rel}`);
   for (const rel of [
-    'host/packages/kernel-adapters/providers/dashscope-vision.js',
-    'host/packages/kernel-adapters/providers/dashscope.js',
-    'host/packages/kernel/loop/loop-controller.js',
-    'host/packages/kernel/loop/loop-stall-resume.js',
-    'host/packages/kernel/policy/permissions-contract.js',
-    'host/packages/kernel/harness/approval-tiers.js',
-    'host/packages/kernel/harness/artifact-verify.js',
-    'host/packages/kernel/harness/harness-state.js',
-    'host/packages/kernel/lib/tool-result-misc.js',
+    'vendor/kernel-adapters/providers/dashscope-vision.js',
+    'vendor/kernel-adapters/providers/dashscope.js',
+    'vendor/kernel/loop/loop-controller.js',
+    'vendor/kernel/loop/loop-stall-resume.js',
+    'vendor/kernel/policy/permissions-contract.js',
+    'vendor/kernel/harness/approval-tiers.js',
+    'vendor/kernel/harness/artifact-verify.js',
+    'vendor/kernel/harness/harness-state.js',
+    'vendor/kernel/lib/tool-result-misc.js',
   ]) {
     assert.ok(exists(rel), `真实实现不得缺失: ${rel}`);
   }
-  const loopController = require(path.join(ROOT, 'host/packages/kernel/loop/loop-controller.js'));
+  const loopController = require(path.join(ROOT, 'vendor/kernel/loop/loop-controller.js'));
   assert.equal(typeof loopController.deriveObservedStateDigest, 'function');
-  const harnessState = require(path.join(ROOT, 'host/packages/kernel/harness/harness-state.js'));
+  const harnessState = require(path.join(ROOT, 'vendor/kernel/harness/harness-state.js'));
   assert.equal(typeof harnessState.createHarnessRunState, 'function');
-  const toolResultMisc = require(path.join(ROOT, 'host/packages/kernel/lib/tool-result-misc.js'));
+  const toolResultMisc = require(path.join(ROOT, 'vendor/kernel/lib/tool-result-misc.js'));
   assert.equal(toolResultMisc.parseStoredToolResult({ result_json: '{"ok":true}' }).ok, true);
 
   for (const rel of [

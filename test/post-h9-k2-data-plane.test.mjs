@@ -27,7 +27,7 @@ const CALLSITES = Object.freeze([
   'server/routes/ai-agent/resume.js',
   'server/routes/ai-agent/task-actions.js',
   'server/routes/ai-agent/events.js',
-  'host/packages/kernel-adapters/agent/conversation-compaction.js',
+  'vendor/kernel-adapters/agent/conversation-compaction.js',
   'server/helpers/agent-fallback.js',
   'server/agent-runner.js',
   'server/mobile-gateway/agent-ws.js',

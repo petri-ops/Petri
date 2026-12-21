@@ -3,8 +3,8 @@
   "id": "petri-human-eye-closeout",
   "kind": "model-readable-human-eye-closeout",
   "generatedBy": "node scripts/c53-human-eye-closeout.mjs",
-  "sourceCommit": "76c2046accdb761a720f8991726844b76f434f07",
-  "generatedAt": "2026-12-16T07:51:25.999Z",
+  "sourceCommit": "b1d63d8fcfdd7ff24293c0741305f473faa9d48c",
+  "generatedAt": "2026-12-21T08:48:05.937Z",
   "derivedFrom": [
     "docs/ui-productization-audit.md（UI-706/707/709/710 in_progress + pending_human_eye）",
     "docs/e-class-human-eye-guide-2026-11-16.md + acceptance/block-332/ui-ledger-triage.json（22 条分层）",
@@ -44,8 +44,8 @@
     "inProgress": 9,
     "worthReviewing": 3,
     "total": 22,
-    "triageBlockedCurrent": 17,
-    "triageLiveMissingCurrent": 19,
+    "triageBlockedCurrent": 0,
+    "triageLiveMissingCurrent": 0,
     "driftDisclosed": true,
     "layersConsistent": true
   },

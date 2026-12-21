@@ -16,8 +16,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const readJson = (rel) => JSON.parse(read(rel));
 
-const hostPolicy = require(path.join(ROOT, 'host/packages/host-policy/index.js'));
-const hostTools = require(path.join(ROOT, 'host/packages/host-tools/index.js'));
+const hostPolicy = require(path.join(ROOT, 'vendor/host-policy/index.js'));
+const hostTools = require(path.join(ROOT, 'vendor/host-tools/index.js'));
 
 function sha256Hex(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -71,8 +71,8 @@ function manifestFor(name, overrides = {}) {
 
 test('H2 包面与边界：0.x 元数据/导出/文档、冻结 schema 未改、边界门禁正负例与旧路径薄 shim', async () => {
   for (const [rel, name, description] of [
-    ['host/packages/host-policy', '@petri/host-policy', '规则引擎/审批/准入'],
-    ['host/packages/host-tools', '@petri/host-tools', 'manifest/registry/workspace pack/dispatcher'],
+    ['vendor/host-policy', '@petri/host-policy', '规则引擎/审批/准入'],
+    ['vendor/host-tools', '@petri/host-tools', 'manifest/registry/workspace pack/dispatcher'],
   ]) {
     const pkg = readJson(`${rel}/package.json`);
     assert.equal(pkg.name, name);
@@ -107,25 +107,25 @@ test('H2 包面与边界：0.x 元数据/导出/文档、冻结 schema 未改、
   assert.equal(hostTools.TOOL_CONTRACT_VERSION, '2.0');
   assert.deepEqual([...hostTools.TOOL_ERROR_CODES], ['invalid_arguments', 'unknown_tool', 'permission_denied', 'approval_required', 'tool_cancelled', 'tool_failed', 'timeout', 'external_error']);
 
-  const freeze = readJson('host/packages/kernel/sdk/protocol.v1.freeze.json');
-  const schemaSha = sha256Hex(fs.readFileSync(path.join(ROOT, 'host/packages/kernel/sdk/protocol.v1.schema.json')));
+  const freeze = readJson('vendor/kernel/sdk/protocol.v1.freeze.json');
+  const schemaSha = sha256Hex(fs.readFileSync(path.join(ROOT, 'vendor/kernel/sdk/protocol.v1.schema.json')));
   assert.equal(schemaSha, freeze.schemaSha256, 'protocol v1 schema 冻结 sha 不得变化');
   assert.equal(schemaSha, 'ffcb842c7b50a29ae5671f3ed1c7543fa5068a225c7c657b93963923e179e483');
 
   const policyShim = read('server/kernel-protocol/host-policy.js');
-  assert.ok(policyShim.includes('packages/host-policy'), 'Petri host-policy 旧路径为 thin shim');
-  assert.equal(read('server/kernel-protocol/approval.js').includes('packages/host-policy/lib/'), false, 'Petri 宿主适配不得依赖 host-policy 内部实现');
+  assert.ok(policyShim.includes('vendor/host-policy'), 'Petri host-policy 旧路径为 thin shim');
+  assert.equal(read('server/kernel-protocol/approval.js').includes('vendor/host-policy/lib/'), false, 'Petri 宿主适配不得依赖 host-policy 内部实现');
   const toolsShim = read('server/kernel-protocol/host-tools.js');
-  assert.ok(toolsShim.includes('packages/host-tools'), 'Petri host-tools 旧路径为 thin shim');
+  assert.ok(toolsShim.includes('vendor/host-tools'), 'Petri host-tools 旧路径为 thin shim');
   assert.equal(/function\s+wrapHandler/.test(toolsShim), false, '旧 host-tools 不再保留旧 wrapHandler 实现');
   const packagesSources = [
-    'host/packages/host-policy/index.js',
-    'host/packages/host-policy/lib/policy.js',
-    'host/packages/host-policy/lib/approval.js',
-    'host/packages/host-policy/lib/admission.js',
-    'host/packages/host-tools/index.js',
-    'host/packages/host-tools/lib/dispatcher.js',
-    'host/packages/host-tools/lib/workspace-pack.js',
+    'vendor/host-policy/index.js',
+    'vendor/host-policy/lib/policy.js',
+    'vendor/host-policy/lib/approval.js',
+    'vendor/host-policy/lib/admission.js',
+    'vendor/host-tools/index.js',
+    'vendor/host-tools/lib/dispatcher.js',
+    'vendor/host-tools/lib/workspace-pack.js',
   ].map(read).join('\n');
   assert.equal(/require\(['"][^'"]*(?:petri-server|shared-backend|express|better-sqlite3)[^'"]*['"]\)/.test(packagesSources), false, '新包不得依赖 Petri 服务端/DB/Express');
   assert.equal(/process\.env/.test(packagesSources), false, '新包除受控 node-adapters 外不读 process.env');
@@ -138,8 +138,8 @@ test('H2 包面与边界：0.x 元数据/导出/文档、冻结 schema 未改、
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-h2-boundary-'));
   try {
-    const badDir = path.join(tmp, 'host/packages/host-policy');
-    const adapterDir = path.join(tmp, 'host/packages/host-tools/lib');
+    const badDir = path.join(tmp, 'vendor/host-policy');
+    const adapterDir = path.join(tmp, 'vendor/host-tools/lib');
     fs.mkdirSync(badDir, { recursive: true });
     fs.mkdirSync(adapterDir, { recursive: true });
     fs.writeFileSync(path.join(badDir, 'bad.js'), "const db = require('../../petri-server/db');\nconst secret = process.env.PETRI_SECRET;\n");

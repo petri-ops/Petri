@@ -4,7 +4,7 @@
  *
  * 与 dev 级演练（scripts/runtime-hotswap-drill.mjs，stub 后端）的区别：
  *   - 壳是 electron-builder 产出的 Petri.app（Resources/host 为出厂运行时）；
- *   - 槽内容从打包产物 Resources 复制而来（server + host/packages + libs
+ *   - 槽内容从打包产物 Resources 复制而来（server + vendor + libs
  *     + frontend/dist），依赖走 storeRoot/deps/<depsDigest>/node_modules 共享链接；
  *   - 后端是真实 petri-server（express + better-sqlite3），健康/活动/快照/排水全走真实路由；
  *   - 通过打包窗口的 preload IPC（window.petri.hotswap.*）经 CDP 驱动，覆盖壳→IPC→控制器→桥全链。
@@ -93,7 +93,7 @@ function buildManifest(sourceDir, { version, protocolSchemaSha256, depsDigest, c
     entrypoints: {
       server: 'server/server.js',
       frontendDist: 'frontend/dist',
-      packagesDir: 'host/packages',
+      packagesDir: 'vendor',
     },
     files,
     builtAt: new Date().toISOString(),
@@ -108,7 +108,7 @@ function prepareSlotSource(resources, { version, serverVersion, badServer = fals
     skip: ['node_modules', 'runtime.manifest.json', '.verified.json'],
   });
   copyTree(path.join(resources, 'libs'), path.join(sourceDir, 'libs'));
-  copyTree(path.join(resources, 'host', 'packages'), path.join(sourceDir, 'host', 'packages'));
+  copyTree(path.join(resources, 'vendor'), path.join(sourceDir, 'vendor'));
   copyTree(path.join(resources, 'frontend', 'dist'), path.join(sourceDir, 'frontend', 'dist'));
   // 打包态 petri-server 经 ../../src/main/env-coordinator 取端口（server.js/server-main.js/config.js），
   // 槽内必须镜像打包 Resources/src，否则槽内后端启动即 MODULE_NOT_FOUND。
@@ -328,7 +328,7 @@ async function main() {
     executable,
     path.join(resources, 'server', 'server.js'),
     path.join(resources, 'server', 'runtime-probe.js'),
-    path.join(resources, 'host', 'packages', 'kernel-sdk-ts', 'protocol.js'),
+    path.join(resources, 'vendor', 'kernel-sdk-ts', 'protocol.js'),
     path.join(resources, 'server', 'node_modules'),
     path.join(resources, 'frontend', 'dist', 'index.html'),
   ]) {
@@ -346,7 +346,7 @@ async function main() {
   fs.mkdirSync(electronDataDir, { recursive: true });
   fs.mkdirSync(storeRoot, { recursive: true });
 
-  const protocolSchemaSha256 = sha256File(path.join(resources, 'host', 'packages', 'kernel-sdk-ts', 'protocol.js'));
+  const protocolSchemaSha256 = sha256File(path.join(resources, 'vendor', 'kernel-sdk-ts', 'protocol.js'));
   const depsDigest = sha256(`petri-deps:${shellVersion}:${fs.readFileSync(path.join(resources, 'server', 'package.json'), 'utf8')}`);
   const commit = process.env.PETRI_DRILL_COMMIT || '0000000';
 

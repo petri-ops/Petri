@@ -4,7 +4,7 @@
   "repo": "../petri-host-sdk",
   "commit": "827edd9c83feab8448e588999595ca481324444d",
   "tag": null,
-  "packagesDir": "host/packages",
+  "packagesDir": "vendor",
   "packages": {
     "@petri/host-policy": "1.0.0",
     "@petri/host-protocol": "1.0.0",

@@ -60,7 +60,7 @@ test('HK-90-P2-1：RS flag 门控与配置登记已物理清除（不存在）',
   const all = decisionConfig.getAllPointConfigs().map((p) => p.point);
   assert.equal(all.includes('result-studio'), false, 'getAllPointConfigs 不得含 result-studio');
 
-  const schemaSource = fs.readFileSync(path.join(ROOT, 'host', 'packages', 'shared-config', 'config-schema.js'), 'utf8');
+  const schemaSource = fs.readFileSync(path.join(ROOT, 'vendor', 'shared-config', 'config-schema.js'), 'utf8');
   assert.equal(schemaSource.includes('point.result-studio.enabled'), false, 'config-schema 不得含 point.result-studio.enabled');
   assert.equal(schemaSource.includes('PETRI_RESULT_STUDIO'), false, 'config-schema 不得含 PETRI_RESULT_STUDIO');
 

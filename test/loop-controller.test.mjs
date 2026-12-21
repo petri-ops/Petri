@@ -11,8 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import lc from '../host/packages/kernel/loop/loop-contract.js';
-import ctrl from '../host/packages/kernel/loop/loop-controller.js';
+import lc from '../vendor/kernel/loop/loop-contract.js';
+import ctrl from '../vendor/kernel/loop/loop-controller.js';
 
 const {
   deriveObservedStateDigest,
@@ -626,7 +626,7 @@ describe('CTRL-12 no I/O dependencies', () => {
   it('loop-controller has no better-sqlite3, express, or fetch', () => {
     const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
     const src = fs.readFileSync(
-      path.join(repoRoot, 'host/packages/kernel/loop/loop-controller.js'),
+      path.join(repoRoot, 'vendor/kernel/loop/loop-controller.js'),
       'utf8',
     );
     assert.ok(!/require\(['"]better-sqlite3\1\)/.test(src));

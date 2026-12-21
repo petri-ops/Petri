@@ -218,14 +218,14 @@ test('markUnownedStaleJobs excludes remote-target jobs when asked', async () => 
 
 test('tools-executor keeps local path untouched and remote branch additive', () => {
   const src = fs.readFileSync(
-    path.join(repoRoot, 'host/packages/kernel-adapters/tools/tools-executor.js'), 'utf8'
+    path.join(repoRoot, 'vendor/kernel-adapters/tools/tools-executor.js'), 'utf8'
   );
   // UPG-P0-04/KERNEL-SDK-S9：zombie 恢复迁入 job-support adapter；收尾工厂实现迁入 job-run-finalizer adapter。
   const supportSrc = fs.readFileSync(
-    path.join(repoRoot, 'host/packages/kernel-adapters/tools/job-support.js'), 'utf8'
+    path.join(repoRoot, 'vendor/kernel-adapters/tools/job-support.js'), 'utf8'
   );
   const finalizerSrc = fs.readFileSync(
-    path.join(repoRoot, 'host/packages/kernel-adapters/tools/job-run-finalizer.js'), 'utf8'
+    path.join(repoRoot, 'vendor/kernel-adapters/tools/job-run-finalizer.js'), 'utf8'
   );
   // 本地运行时块仅在无远程目标时进入
   assert.match(src, /if \(!remoteDispatch\) \{\s*\n\s*const executor = getExecutor\(/);
@@ -244,7 +244,7 @@ test('tools-executor keeps local path untouched and remote branch additive', () 
 
 test('handleToolRun unknown execution target fails closed before job creation', () => {
   const src = fs.readFileSync(
-    path.join(repoRoot, 'host/packages/kernel-adapters/tools/tools-executor.js'), 'utf8'
+    path.join(repoRoot, 'vendor/kernel-adapters/tools/tools-executor.js'), 'utf8'
   );
   const gate = src.indexOf("error: 'unknown_execution_target'");
   const insert = src.indexOf('INSERT INTO tool_jobs');

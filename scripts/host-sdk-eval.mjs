@@ -20,12 +20,12 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LOOPBACK_SERVER = path.join(ROOT, 'scripts', 'kernel-protocol-loopback-server.mjs');
-const PROTOCOL_SCHEMA_PATH = path.join(ROOT, 'host', 'packages', 'kernel', 'sdk', 'protocol.v1.schema.json');
+const PROTOCOL_SCHEMA_PATH = path.join(ROOT, 'vendor', 'kernel', 'sdk', 'protocol.v1.schema.json');
 const {
   createObservability, traceIdForTask, normalizeUsage,
-} = require(path.join(ROOT, 'host', 'packages', 'std', 'observability.js'));
-const { createHostProtocolClient } = require(path.join(ROOT, 'host', 'packages', 'host-protocol', 'index.js'));
-const { createWebHost } = require(path.join(ROOT, 'host', 'packages', 'host-sdk', 'examples', 'web-host', 'server.js'));
+} = require(path.join(ROOT, 'vendor', 'std', 'observability.js'));
+const { createHostProtocolClient } = require(path.join(ROOT, 'vendor', 'host-protocol', 'index.js'));
+const { createWebHost } = require(path.join(ROOT, 'vendor', 'host-sdk', 'examples', 'web-host', 'server.js'));
 
 export const EVAL_SCHEMA_VERSION = 1;
 export const EVAL_BASELINE_KIND = 'host-sdk-eval-baseline';

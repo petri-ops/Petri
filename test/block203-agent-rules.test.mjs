@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const schema = require(path.join(ROOT, 'host/packages/shared-config/config-schema.js'));
+const schema = require(path.join(ROOT, 'vendor/shared-config/config-schema.js'));
 const rules = require(path.join(ROOT, 'server/helpers/agent-user-rules.js'));
 
 function withDataDir(fn) {

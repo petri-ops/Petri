@@ -57,7 +57,7 @@ test('shared-pack-assets / shared-telemetry 文件与 README 在场', () => {
     'libs/shared-pack-assets/index.js',
     'libs/shared-telemetry/README.md',
     'libs/shared-telemetry/funnel-events.js',
-    'host/packages/std/is-plain-object.js',
+    'vendor/std/is-plain-object.js',
   ]) assert.ok(exists(rel), `${rel} 在场`);
 });
 
@@ -96,7 +96,7 @@ test('src/host 无 shared-backend 旧 require 残留，libs/packages 依赖已�
       if (/require\(['"][^'"]*host\/server\/libcore/.test(text)) hits.push(`${path.relative(ROOT, p)}:server/libcore`);
     }
   };
-  for (const d of ['src', 'host']) walk(path.join(ROOT, d));
+  for (const d of ['src', 'vendor']) walk(path.join(ROOT, d));
   assert.deepEqual(hits, [], `旧依赖残留：${hits.join(', ')}`);
 });
 

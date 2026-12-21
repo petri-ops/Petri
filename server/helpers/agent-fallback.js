@@ -22,7 +22,7 @@ const {
   classifyDegradableError,
   resolveTaskFallbackProfile,
   buildFallbackResumeMessages,
-} = require('../../host/packages/kernel/model/model-fallback-policy.js');
+} = require('../../vendor/kernel/model/model-fallback-policy.js');
 
 /** 从 ModelProfile 推导凭据（对齐 resolveChatModelCredential 的 refId 优先级）。 */
 function resolveProfileApiKey(profile) {

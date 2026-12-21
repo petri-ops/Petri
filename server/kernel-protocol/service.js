@@ -7,12 +7,12 @@
  */
 
 const fs = require('fs');
-const { createHostProtocolClient } = require('../../host/packages/host-protocol/index.js');
+const { createHostProtocolClient } = require('../../vendor/host-protocol/index.js');
 const { resolveKernelProtocolConfig, publicKernelProtocolConfig } = require('./config');
 const { createHostToolRegistry } = require('./host-tools');
 const { createProtocolApprovalService } = require('./approval');
 const { LOCAL_USER } = require('../auth');
-const { createObservability, traceIdForTask } = require('../../host/packages/std/observability.js');
+const { createObservability, traceIdForTask } = require('../../vendor/std/observability.js');
 
 function serviceError(code, message, details) {
   const error = new Error(message || code);

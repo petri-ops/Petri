@@ -15,9 +15,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const readJson = (rel) => JSON.parse(read(rel));
 
-const hostProtocol = require(path.join(ROOT, 'host/packages/host-protocol/index.js'));
-const hostRunState = require(path.join(ROOT, 'host/packages/host-run-state/index.js'));
-const protocolCore = require(path.join(ROOT, 'host/packages/kernel-sdk-ts/protocol.js'));
+const hostProtocol = require(path.join(ROOT, 'vendor/host-protocol/index.js'));
+const hostRunState = require(path.join(ROOT, 'vendor/host-run-state/index.js'));
+const protocolCore = require(path.join(ROOT, 'vendor/kernel-sdk-ts/protocol.js'));
 
 function envelopeOk(id, result) {
   return JSON.stringify({ protocolVersion: 1, requestId: id, ok: true, result });
@@ -108,21 +108,21 @@ const ECHO_EVENTS = [
 ];
 
 test('H1 包面与边界：0.x 包元数据、导出、README/CHANGELOG、协议核心单源与冻结 schema 未改', () => {
-  const pkg = readJson('host/packages/host-protocol/package.json');
+  const pkg = readJson('vendor/host-protocol/package.json');
   assert.equal(pkg.name, '@petri/host-protocol');
   assert.equal(pkg.version, '1.0.0');
   assert.equal(pkg.private, true);
   assert.equal(pkg.main, 'index.js');
   assert.equal(pkg.types, 'index.d.ts');
   assert.equal(pkg.exports['.'].default, './index.js');
-  const runPkg = readJson('host/packages/host-run-state/package.json');
+  const runPkg = readJson('vendor/host-run-state/package.json');
   assert.equal(runPkg.name, '@petri/host-run-state');
   assert.equal(runPkg.version, '1.0.0');
   assert.equal(runPkg.private, true);
   assert.equal(runPkg.types, 'index.d.ts');
   for (const rel of [
-    'host/packages/host-protocol/README.md', 'host/packages/host-protocol/CHANGELOG.md',
-    'host/packages/host-run-state/README.md', 'host/packages/host-run-state/CHANGELOG.md',
+    'vendor/host-protocol/README.md', 'vendor/host-protocol/CHANGELOG.md',
+    'vendor/host-run-state/README.md', 'vendor/host-run-state/CHANGELOG.md',
   ]) assert.ok(read(rel).trim().length > 80, `${rel} must be documented`);
 
   assert.equal(typeof hostProtocol.createHostProtocolClient, 'function');
@@ -137,17 +137,17 @@ test('H1 包面与边界：0.x 包元数据、导出、README/CHANGELOG、协议
   assert.ok(hostRunState.RUN_STATUSES.includes('stalled'));
   assert.deepEqual([...hostRunState.TERMINAL_RUN_STATUSES], ['completed', 'failed', 'cancelled']);
 
-  const schema = readJson('host/packages/kernel/sdk/protocol.v1.schema.json');
-  const freeze = readJson('host/packages/kernel/sdk/protocol.v1.freeze.json');
-  const schemaSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'host/packages/kernel/sdk/protocol.v1.schema.json'))).digest('hex');
+  const schema = readJson('vendor/kernel/sdk/protocol.v1.schema.json');
+  const freeze = readJson('vendor/kernel/sdk/protocol.v1.freeze.json');
+  const schemaSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'vendor/kernel/sdk/protocol.v1.schema.json'))).digest('hex');
   assert.equal(schemaSha, freeze.schemaSha256, 'protocol v1 schema 冻结 sha 不得变化');
   assert.deepEqual(schema.properties.kind.enum, [...protocolCore.PROTOCOL_KINDS], 'protocol core kinds 必须与冻结 schema 一致');
   assert.deepEqual([...hostProtocol.HOST_PROTOCOL_KINDS], schema.properties.kind.enum);
-  assert.ok(read('host/packages/kernel-sdk-ts/index.ts').includes("require('./protocol.js')"), 'TS 薄 client 复用 protocol core');
-  assert.ok(read('host/packages/host-protocol/lib/client.js').includes("../kernel-sdk-ts/protocol.js"), 'host-protocol 复用 protocol core');
+  assert.ok(read('vendor/kernel-sdk-ts/index.ts').includes("require('./protocol.js')"), 'TS 薄 client 复用 protocol core');
+  assert.ok(read('vendor/host-protocol/lib/client.js').includes("../kernel-sdk-ts/protocol.js"), 'host-protocol 复用 protocol core');
   assert.equal(fs.existsSync(path.join(ROOT, 'server/kernel-protocol/client.js')), false, 'H5：旧 client shim 已退役删除');
-  assert.ok(read('server/kernel-protocol/service.js').includes("packages/host-protocol/index.js"), 'Petri service 直连 @petri/host-protocol 公共入口');
-  const hostProtocolSources = ['host/packages/host-protocol/index.js', 'host/packages/host-protocol/lib/client.js', 'host/packages/host-protocol/lib/stream.js', 'host/packages/host-protocol/lib/node-transport.js'].map(read).join('\n');
+  assert.ok(read('server/kernel-protocol/service.js').includes("vendor/host-protocol/index.js"), 'Petri service 直连 @petri/host-protocol 公共入口');
+  const hostProtocolSources = ['vendor/host-protocol/index.js', 'vendor/host-protocol/lib/client.js', 'vendor/host-protocol/lib/stream.js', 'vendor/host-protocol/lib/node-transport.js'].map(read).join('\n');
   assert.equal(/require\(['"](?:\.\.\/)*kernel\/|require\(['"]@petri\/kernel/.test(hostProtocolSources), false, 'host-protocol 不得 require kernel 运行时');
   assert.equal(/process\.env/.test(hostProtocolSources), false, 'host-protocol 不读 env');
 });
@@ -453,7 +453,7 @@ test('host-run-state：eventBridge 消费 streamTaskEvents、410→snapshot_requ
 test('Petri 纯宿主公共入口：旧 client shim 退役，service 直连 host-protocol 公共 API', () => {
   assert.equal(fs.existsSync(path.join(ROOT, 'server/kernel-protocol/client.js')), false);
   const serviceSource = read('server/kernel-protocol/service.js');
-  assert.ok(serviceSource.includes("packages/host-protocol/index.js"));
+  assert.ok(serviceSource.includes("vendor/host-protocol/index.js"));
   assert.equal(serviceSource.includes("require('./client')"), false);
   const client = hostProtocol.createHostProtocolClient({ endpoint: { host: '127.0.0.1', port: 47890 }, token: 'fake' });
   for (const [method, fn] of Object.entries({

@@ -12,14 +12,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 test('HK-01-M2：未设 env 时工具重试默认 1（原为 0=重试关闭）', () => {
-  const src = read('host/packages/kernel/task/tool-retry-policy.js');
+  const src = read('vendor/kernel/task/tool-retry-policy.js');
   const at = src.indexOf('function getRetryMax(');
   const fn = src.slice(at, src.indexOf('\n}', at));
   assert.match(fn, /if \(raw === undefined \|\| raw === ''\) return 1;/);
 });
 
 test('HK-01-M2：env 显式配置仍可覆盖默认（0 仍可关闭）', () => {
-  const src = read('host/packages/kernel/task/tool-retry-policy.js');
+  const src = read('vendor/kernel/task/tool-retry-policy.js');
   assert.match(src, /Number\.parseInt\(raw, 10\)/);
   assert.match(src, /parsed < 0\) return 0/);
 });

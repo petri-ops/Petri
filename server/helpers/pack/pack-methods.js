@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../../host/packages/std/is-plain-object');
+const { isPlainObject } = require('../../../vendor/std/is-plain-object');
 
 /**
  * BLOCK-220 — 已安装领域包贡献的 methods 数据面。

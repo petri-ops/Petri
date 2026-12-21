@@ -10,7 +10,7 @@
  */
 
 const configHelper = require('./config-helper');
-const aiUsageHelper = require('../../host/packages/kernel-adapters/lib/ai-usage-helper.js');
+const aiUsageHelper = require('../../vendor/kernel-adapters/lib/ai-usage-helper.js');
 
 // configure 聚合：转发给 config-helper + ai-usage-helper
 function configure(provider) {

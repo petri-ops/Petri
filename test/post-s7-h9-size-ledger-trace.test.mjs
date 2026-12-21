@@ -36,7 +36,7 @@ test('tools-executor.js 拆分后主文件基线一致：仍保留 B-17 单源�
   const row = baseline.files.find((f) => f.path === 'server/helpers/tools-executor.js');
   assert.ok(row);
   const src = fs.readFileSync(path.join(ROOT, 'server/helpers/tools-executor.js'), 'utf8');
-  const adapterSrc = fs.readFileSync(path.join(ROOT, 'host/packages/kernel-adapters/tools/tools-executor.js'), 'utf8');
+  const adapterSrc = fs.readFileSync(path.join(ROOT, 'vendor/kernel-adapters/tools/tools-executor.js'), 'utf8');
   assert.ok(src.includes("ARTIFACT_SCHEMA_VERSION: require('../../libs/libcore/schema-versions').ARTIFACT_SCHEMA_VERSION"),
     '宿主 binder 必须保留 schema-versions 单源注入');
   assert.ok(adapterSrc.includes('ARTIFACT_SCHEMA_VERSION'),

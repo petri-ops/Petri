@@ -13,7 +13,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { atomicWriteJson } = require('../../../host/packages/std/atomic-file');
+const { atomicWriteJson } = require('../../../vendor/std/atomic-file');
 
 const REGISTRY_VERSION = 1;
 const WORKTREES_DIRNAME = 'worktrees';

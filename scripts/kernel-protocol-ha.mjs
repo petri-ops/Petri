@@ -15,7 +15,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { atomicWriteJson } from '../host/packages/std/atomic-file.js';
+import { atomicWriteJson } from '../vendor/std/atomic-file.js';
 
 export const HA_FEATURE = 'ha_active_passive';
 export const HA_STATE_FILE = 'state.json';

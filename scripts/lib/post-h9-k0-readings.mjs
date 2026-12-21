@@ -85,7 +85,7 @@ export function collectReadings(root = ROOT) {
       'node -e "const r=require(\'./server/helpers/decision/reason-codes.js\');console.log(r.listReasonCodes().length)"',
     ),
     silentCatchBaseline: mk(
-      { total: catchBaseline.total, fileCount: Object.keys(catchBaseline.files || {}).length, scanRoots: ['host', 'src'] },
+      { total: catchBaseline.total, fileCount: Object.keys(catchBaseline.files || {}).length, scanRoots: ['vendor', 'src'] },
       'test/silent-catch-baseline.json / scripts/silent-catch-ratchet.mjs:29',
       'npm run gate:silent-catch',
     ),

@@ -3,4 +3,4 @@
  * Kept so existing `require('./logger')` consumers inside petri-server keep
  * working during the Phase 4 migration.
  */
-module.exports = require('../host/packages/kernel-adapters/lib/logger.js');
+module.exports = require('../vendor/kernel-adapters/lib/logger.js');

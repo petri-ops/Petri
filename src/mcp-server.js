@@ -29,7 +29,7 @@ async function startMcpServer() {
   const path = require('node:path');
   const fs = require('node:fs');
   // SERVER-PROMOTE：后端已提升到项目根 server/（打包态 Resources/server），
-  // 与 host/packages（SDK 挂载）分离；registry 根按 serverRoot 解析。
+  // 与 vendor（SDK 挂载）分离；registry 根按 serverRoot 解析。
   const devRepoRoot = path.resolve(__dirname, '..');
   const serverRoot = fs.existsSync(path.join(devRepoRoot, 'server'))
     ? devRepoRoot

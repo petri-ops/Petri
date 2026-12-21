@@ -44,7 +44,7 @@ function walk(dir, out = []) {
 
 export function scan() {
   const counts = {};
-  for (const root of ['src', 'server', 'host']) {
+  for (const root of ['src', 'server', 'vendor']) {
     for (const file of walk(path.join(ROOT, root))) {
       const rel = path.relative(ROOT, file).split(path.sep).join('/');
       const n = countBridges(fs.readFileSync(file, 'utf8'), rel);

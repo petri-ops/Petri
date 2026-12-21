@@ -1,7 +1,7 @@
 'use strict';
 
-// KERNEL-SDK-S9：实现已迁入 host/packages/kernel-adapters/agent/conversation-compaction.js（注入 memory-policy/feature-flags/token-estimator/resilience/model-tasks/outbound/ai-settings/task-store）。
-const { createConversationCompaction } = require('../../host/packages/kernel-adapters/agent/conversation-compaction.js');
+// KERNEL-SDK-S9：实现已迁入 vendor/kernel-adapters/agent/conversation-compaction.js（注入 memory-policy/feature-flags/token-estimator/resilience/model-tasks/outbound/ai-settings/task-store）。
+const { createConversationCompaction } = require('../../vendor/kernel-adapters/agent/conversation-compaction.js');
 
 module.exports = createConversationCompaction({
   memoryPolicy: require('./config/memory-policy'),

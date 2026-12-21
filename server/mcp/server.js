@@ -31,7 +31,7 @@
 
 'use strict';
 
-const { truncate } = require('../../host/packages/kernel/lib/truncate');
+const { truncate } = require('../../vendor/kernel/lib/truncate');
 
 const path = require('path');
 const fs = require('fs');

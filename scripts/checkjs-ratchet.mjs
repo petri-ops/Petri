@@ -5,7 +5,7 @@
  * 与 silent-catch-ratchet / desktop-bridge-ratchet 同款纪律。
  *
  * FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-04 扩面与口径留因：
- *  - 计数 = TARGETS 导入闭包内**本仓文件**的错误。排除 host/ 兄弟仓代码：不在本仓修复面，
+ *  - 计数 = TARGETS 导入闭包内**本仓文件**的错误。排除 vendor/ 兄弟仓代码：不在本仓修复面，
  *    且随 pin 变动，计入会把兄弟仓变更变成本仓红（原口径含闭包内全部文件）。
  *  - 扩面：`--write --expand "<留因>"` 才允许上调，且仅限 TARGETS 新增模块；既有模块闭包的
  *    错误数不得借扩面上涨。每次扩面写入 baseline.expansions（日期/新增模块/留因/读数）。
@@ -33,8 +33,8 @@ const TARGETS = [
   'server/loop-orchestrator.js',
 ];
 const ABOUT = 'W8-11 后端关键模块 checkJs 错误数棘轮：TARGETS 导入闭包内本仓文件的错误合计；存量冻结、新增即红、修复后 --write 下调；新增模块入册须 --write --expand "<留因>"。';
-const COUNTING = 'own-repo files in TARGETS import closure (host/ excluded)';
-const NOT_OWN = /^host\//;
+const COUNTING = 'own-repo files in TARGETS import closure (vendor/ excluded)';
+const NOT_OWN = /^(?:host|vendor)\//; // VENDOR-LAYOUT：外部 SDK 挂载点归位 vendor/，兄弟仓代码仍不计入本仓棘轮
 const ERROR_LINE = /^([^\s(]+)\(\d+,\d+\): error TS\d+:/;
 
 /** tsc 输出 → { total, files }：只计本仓文件。 */

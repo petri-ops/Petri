@@ -20,7 +20,7 @@
 | `src/` | 121 个 js | Electron 壳（main / preload / ipc 29 域 185 通道） |
 | `server/` | 647 个 js（cruise 含依赖 869 模块） | 唯一业务后端：routes 87 / agent-tools 72 / helpers 30 子目录 / domain 114 / governance 16 / compat 14 / mcp 27 / packs 25 / boot 3 |
 | `libs/` | 25 个 js（libcore 22 + shared-pack-assets + shared-telemetry） | Petri 自有共享库（src+server 双边消费） |
-| `host/packages/` | 19 个包级软链 → 7 独立仓（cruise 扫到 240 模块） | 宿主无关 SDK 挂载点 |
+| `vendor/` | 19 个包级软链 → 7 独立仓（cruise 扫到 240 模块） | 宿主无关 SDK 挂载点 |
 
 ## 2. 跨顶层模块引用矩阵（静态 import + require 实测）
 
@@ -41,7 +41,7 @@ server -> frontend: 0 ✓    src -> server: 0 ✓
 ### A. 架构门禁在 SERVER-PROMOTE 后失真（P0 · 纯盲区，当前 0 违规）
 
 - `scripts/lib/arch-cruise.mjs:23` `CRUISE_TARGETS = ['src','host','frontend/src']` 不含 `server` → 实测 full cruise `total modules 2168` 中 **`server modules: 0`**（647 个后端 js / 869 模块 / 2842 依赖全部漏扫）。该常量自 `8c74040e2`（core→host 迁移）起未再更新；SERVER-PROMOTE 只改了 `.dependency-cruiser.cjs` 的 R5/R6。
-- `.dependency-cruiser.cjs`：R3 `from: ^host`、R4 `to: ^host pathNot host/packages/` 现在都是空转（`host` 只剩 SDK 软链）；`host` 目标反而把外部 SDK 240 模块纳入 cruise。
+- `.dependency-cruiser.cjs`：R3 `from: ^host`、R4 `to: ^host pathNot vendor/` 现在都是空转（`host` 只剩 SDK 软链）；`host` 目标反而把外部 SDK 240 模块纳入 cruise。
 - 后果：R3（后端禁引主进程）、R4（前端禁引后端源码）、R6（内核层禁直引 packs）、P3-no-cycles 对 `server` 全部失效。
 - 实测修正口径（R3 `from: ^server`、R4 `to: ^server`、circular）跑 `server + frontend/src`（2455 模块）：**0 违规 0 环**；单独 cruise `server`（869 模块 / 2842 deps）：R6 0 违规、0 环。→ 是门禁盲区，不是现存违规；后续新增不会被拦。
 - 旁证：`server/mcp/branch-context.js` 用 `path.resolve(__dirname,'..','..','..','desktop')` 拼旧布局动态 require `src/database/branch-db.js` + `src/migration-runner`（路径失效→catch→null），全仓零引用（死代码），`arch-bridge` 棘轮（`test/arch-bridge-baseline.json` 27 文件）未登记它（正则只认 `env-coordinator` / `server` 桥）。
@@ -66,23 +66,23 @@ server -> frontend: 0 ✓    src -> server: 0 ✓
 ### D. server 内部子域双向穿插（P1 · 无文件级环）+ 杂项
 
 - 双向边（A→B 与 B→A 同时存在）：`helpers ↔ agent-tools`（18/56）、`helpers ↔ routes`（1/166，`helpers/agent-fallback.js` → `routes/ai-agent/resume`）、`helpers ↔ packs`（1/27）、`agent-tools ↔ packs`（24/4）、`domain ↔ governance`（2/5）、`packs ↔ routes`（1/4，`packs/media/generate-tools.js` → `routes/generated-file`）、`packs ↔ mcp`（1/2，`packs/result/result-edit-tools.js` → `mcp/registry`）、`helpers ↔ compat`（2）。
-- 其他单向但跨层的：`server/db/schema.js` → `governance/g0-baseline`；`server/compat/skill-kit-config.js` → `domain/pack-registry`；`server/port-guard.js` → `host/packages/electron-backend/src/port-guard.js`（后端引壳层包 1 处）。
+- 其他单向但跨层的：`server/db/schema.js` → `governance/g0-baseline`；`server/compat/skill-kit-config.js` → `domain/pack-registry`；`server/port-guard.js` → `vendor/electron-backend/src/port-guard.js`（后端引壳层包 1 处）。
 - 死代码 / 断链 shim：
   - `server/mcp/branch-context.js`（旧布局 `../../../desktop` 动态 require，失效→null，零引用）；
-  - `src/owned-backend-supervisor.js`（MAIN-REPO-EXTRACT E2 兼容 shim，`require('../../host/packages/electron-backend/src/supervisor.js')` 解析到仓外 → `LOAD FAIL: Cannot find module`；零引用，但仍在 `test/knip-baseline.json` 的 `files::` 保留面内）。
+  - `src/owned-backend-supervisor.js`（MAIN-REPO-EXTRACT E2 兼容 shim，`require('../../vendor/electron-backend/src/supervisor.js')` 解析到仓外 → `LOAD FAIL: Cannot find module`；零引用，但仍在 `test/knip-baseline.json` 的 `files::` 保留面内）。
 - 迁移资产双写（有意 + 有门禁）：`src/migrations/*.sql`（壳层目录，`src/main.js` 启动时 spawn `src/migration-runner.js` 执行）与 `server/domain/*-schema.js` 的 `buildMigrationSql()` 逐字节一致，由 `test/result-studio-migration.test.mjs` 强制。
 
 ## 4. 7 个独立仓独立性评估
 
 ### 4.1 目标原则（用户 2026-12-19 裁决）
 
-- **独立仓要独立**；**架构层面 7 个独立仓都属于同一个层**（`host/packages` 挂载的 SDK 层，平级 peer）；**不应相互依赖、相互影响**。
+- **独立仓要独立**；**架构层面 7 个独立仓都属于同一个层**（`vendor` 挂载的 SDK 层，平级 peer）；**不应相互依赖、相互影响**。
 - 可检验判据（本审计采用）：
   1. 仓间零源码依赖：无 import/require、无相对路径指向 sibling 仓源码；
   2. 仓间零 `package.json` 依赖：无跨仓 `@petri/*` 依赖、无 `file:`/workspace 依赖；
   3. 仓间零「代码副本」：不 vendor / 不拷贝别仓源码（唯一例外需显式裁决 + 锁）；
   4. 各仓可独立 `npm run check`（不依赖同级目录存在）；
-  5. 宿主（Petri）是唯一组合点：仅经 `host/packages` 挂载 + `*-repo.pin.json` + pin gate。
+  5. 宿主（Petri）是唯一组合点：仅经 `vendor` 挂载 + `*-repo.pin.json` + pin gate。
 
 ### 4.2 实测结果（7 仓 19 包）
 

@@ -38,7 +38,7 @@ function makeManifest(entries, overrides = {}) {
     minShellVersion: '0.0.7',
     ipcContractVersion: 1,
     depsDigest: 'b'.repeat(64),
-    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
+    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'vendor' },
     channel: 'stable',
     commit: 'abcdef1',
     builtAt: '2026-12-16T00:00:00.000Z',
@@ -51,7 +51,7 @@ function baseFiles(version = '0.0.8') {
   return {
     'server/server.js': `// server ${version}\n`,
     'frontend/dist/index.html': '<html>ok</html>',
-    'host/packages/kernel/package.json': '{"name":"@petri/kernel"}\n',
+    'vendor/kernel/package.json': '{"name":"@petri/kernel"}\n',
   };
 }
 
@@ -105,7 +105,7 @@ test('validateManifest：合法清单通过，字段/路径异常逐项拒绝', 
     [{ depsDigest: 'short' }, 'deps_digest_invalid'],
     [{ commit: 'ZZZ' }, 'commit_invalid'],
     [{ builtAt: 'not-a-date' }, 'built_at_invalid'],
-    [{ entrypoints: { server: '../escape.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' } }, 'entrypoint_path_unsafe'],
+    [{ entrypoints: { server: '../escape.js', frontendDist: 'frontend/dist', packagesDir: 'vendor' } }, 'entrypoint_path_unsafe'],
     [{ files: [] }, 'files_empty'],
     [{ files: [{ path: '../x.js', sha256: 'a'.repeat(64), size: 1 }] }, 'file_path_unsafe'],
     [{ files: [{ path: 'runtime.manifest.json', sha256: 'a'.repeat(64), size: 1 }] }, 'file_path_reserved'],
@@ -204,14 +204,14 @@ test('verifySlotFiles：检出篡改、缺失、未声明文件与符号链接',
   assert.ok(res.errors.some((e) => e.startsWith('undeclared_file:')));
 
   fs.rmSync(path.join(slotDir, 'frontend/dist/extra.js'));
-  fs.rmSync(path.join(slotDir, 'host/packages/kernel/package.json'));
+  fs.rmSync(path.join(slotDir, 'vendor/kernel/package.json'));
   res = slots.verifySlotFiles(slotDir, manifest);
   assert.equal(res.ok, false);
   assert.ok(res.errors.some((e) => e.startsWith('file_missing:')));
 
   const outside = path.join(runtimeRoot, 'outside.json');
   fs.writeFileSync(outside, '{"name":"@petri/kernel"}\n');
-  fs.symlinkSync(outside, path.join(slotDir, 'host/packages/kernel/package.json'));
+  fs.symlinkSync(outside, path.join(slotDir, 'vendor/kernel/package.json'));
   res = slots.verifySlotFiles(slotDir, manifest);
   assert.equal(res.ok, false);
   assert.ok(res.errors.some((e) => e.startsWith('file_not_regular:')));

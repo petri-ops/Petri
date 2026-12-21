@@ -19,9 +19,9 @@ export const PIN_SCHEMA_VERSION = 1;
 export const PIN_MANIFEST_KIND = 'host-sdk-release-pin';
 export const PIN_RECORD_KIND = 'host-sdk-release-pin-record';
 export const PIN_MANIFEST_PATH = path.join(ROOT, 'test', 'host-sdk-release-pin.json');
-const PROTOCOL_SCHEMA_REL = 'host/packages/kernel/sdk/protocol.v1.schema.json';
-const PROTOCOL_FREEZE_REL = 'host/packages/kernel/sdk/protocol.v1.freeze.json';
-const HOST_SDK_FREEZE_REL = 'host/packages/host-sdk/host-sdk.v1.freeze.json';
+const PROTOCOL_SCHEMA_REL = 'vendor/kernel/sdk/protocol.v1.schema.json';
+const PROTOCOL_FREEZE_REL = 'vendor/kernel/sdk/protocol.v1.freeze.json';
+const HOST_SDK_FREEZE_REL = 'vendor/host-sdk/host-sdk.v1.freeze.json';
 const HOST_SDK_PACKAGES = ['host-protocol', 'host-tools', 'host-policy', 'host-runtime', 'host-run-state', 'host-sdk'];
 const EVAL_GATE_KIND = 'host-sdk-eval-gate-result';
 const EVAL_REPORT_KIND = 'host-sdk-eval-report';
@@ -156,7 +156,7 @@ export function validatePinManifest(manifestPath = PIN_MANIFEST_PATH, options = 
       for (const item of hostSdkFreeze.packages) {
         if (!item || typeof item.path !== 'string') { addFailure('host_sdk_freeze_package_invalid', 'missing path'); continue; }
         try {
-          const pkgRel = item.path.replace(/^core\/packages\//, 'host/packages/');
+          const pkgRel = item.path.replace(/^core\/packages\//, 'vendor/');
           const pkg = readJson(path.join(ROOT, pkgRel, 'package.json'));
           if (pkg.name !== item.name || pkg.version !== item.version || pkg.private !== true) {
             addFailure('host_sdk_package_mismatch', `${item.name} pkg=${pkg.version} frozen=${item.version}`);

@@ -53,7 +53,7 @@ async function runSmoke() {
   const startedAt = Date.now();
   let run;
   try {
-    const cliPath = path.join(ROOT, 'host/packages/kernel-cli/cli.js');
+    const cliPath = path.join(ROOT, 'vendor/kernel-cli/cli.js');
     const env = {
       ...process.env,
       KERNEL_CLI_API_KEY: secret,
@@ -114,7 +114,7 @@ async function runSmoke() {
       persisted: false,
     },
     command: {
-      kernelCli: 'host/packages/kernel-cli/cli.js',
+      kernelCli: 'vendor/kernel-cli/cli.js',
       args: ['--provider', 'openai-compatible', '--goal', goal, '--json', '--no-orchestrator', '--max-steps', '2', '--store', '<tmp>'],
       apiKeyTransport: 'child_process env KERNEL_CLI_API_KEY (memory only)',
     },

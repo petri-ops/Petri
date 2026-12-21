@@ -32,7 +32,7 @@
 - **不删不改名 `g0-rs-*` 退役验收驱动**：维持 FEATURE-SLIMMING-S3「索引不删」裁决。
 - **零新依赖**；root `react` 依赖仅在洁净 checkout 验证通过后才移除。
 - **零产品行为变化、零 UI 变化**（UI 台账零触碰）。
-- **不动 `host/packages/*` 与 7 个独立仓**。
+- **不动 `vendor/*` 与 7 个独立仓**。
 
 ## 3. 依赖与顺序
 
@@ -75,7 +75,7 @@ S-01 → S-02（运行产物门须在取消跟踪后才能转绿）→ S-03 … 
 
 - **门禁总账**：HK 契约 `test/repo-format-rhythm.test.mjs` 26/26 + 映射契约 `test/skill-runtime-status.test.mjs` 2/2（每切片红→绿证据成对在册）；`npm run closeout` 首跑 37/37 全量执行 + 收口终跑 34 PASS / 3 域跳过（`gate:arch-cycles` / `quality:arch` / `quality:knip:check`：自首跑后源码域无改动，锚点命中，不算 PASS）+ 报告级 7/7；定向 49 项 0 红；lint 0 errors；`docs:check` 291 注册文档 PASS；`ui:audit:check` PASS。
 - **实机断言**：无（零产品行为、零 UI 变化，无实机面）。
-- **范围守住**：零新依赖；`host/packages/*` 与 7 个独立仓零改动；UI 台账零触碰；`docs:reconcile` 零候选零待审（不搬移）。
+- **范围守住**：零新依赖；`vendor/*` 与 7 个独立仓零改动；UI 台账零触碰；`docs:reconcile` 零候选零待审（不搬移）。
 - **遗留候选**：见 §6.3，均需 owner 裁决，不占串行槽。
 - **红旗归属**：`gh` 未登录，CI 结论未核对（如实登记，非本包失败）。
 - **提交**：立项 `cf0246bb5` + 十切片（§6.1）+ 收口提交；审查基线 `2434fe951`。

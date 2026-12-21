@@ -34,7 +34,7 @@ function finish(payload, code) {
 }
 
 (function main() {
-  const packagesDir = path.join(__dirname, '..', 'host', 'packages');
+  const packagesDir = path.join(__dirname, '..', 'vendor');
   const entries = [];
   for (const dir of PACKAGE_DIRS) {
     let pkg;

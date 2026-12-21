@@ -22,7 +22,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
-const schema = require(path.join(ROOT, 'host/packages/shared-config/config-schema.js'));
+const schema = require(path.join(ROOT, 'vendor/shared-config/config-schema.js'));
 
 const SETTINGS_TYPES = 'frontend/src/components/desktop/DesktopSettingsPanel/types.ts';
 

@@ -20,11 +20,11 @@ const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('../../helpers/agent-task-event-
  *   模型调用的「最后状态」，供前端确认弹层展示。
  */
 
-const { noStreamSubscriber } = require('../../../host/packages/kernel/agent/no-stream-subscriber.js');
+const { noStreamSubscriber } = require('../../../vendor/kernel/agent/no-stream-subscriber.js');
 const os = require('os');
 const path = require('path');
 const agentTaskStore = require('../../agent-task-store');
-const { readLastRecord } = require('../../../host/packages/kernel-adapters/providers/io-transcript.js');
+const { readLastRecord } = require('../../../vendor/kernel-adapters/providers/io-transcript.js');
 
 // S-07（2026-12-19）：buildProgressDigest 抽到 helpers/agent-progress-digest.js（helpers 不反向 require routes）；
 // 本模块原样 re-export 保持旧导出面。

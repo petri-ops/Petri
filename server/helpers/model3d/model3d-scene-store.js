@@ -12,7 +12,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { atomicWriteJson } = require('../../../host/packages/std/atomic-file');
+const { atomicWriteJson } = require('../../../vendor/std/atomic-file');
 const scene3d = require('../scene3d');
 const { resolveWorkspaceTarget } = require('../agent/workspace-tools-internals');
 

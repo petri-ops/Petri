@@ -45,7 +45,7 @@ test('W1 工具按需加载扩展：manifest 触发驱动 + TOOL_FAMILIES 覆盖
   assert.match(avSrc, /trigger:/, '触发条件字段');
   const AV = require(path.join(ROOT, 'server/agent-tools/domain-availability.js'));
   assert.deepEqual(Object.keys(AV.DOMAIN_AVAILABILITY).sort(), ['generate', 'godot', 'model3d']);
-  const { createToolRouterAdapter } = require(path.join(ROOT, 'host/packages/kernel-adapters/routing/tool-router.js'));
+  const { createToolRouterAdapter } = require(path.join(ROOT, 'vendor/kernel-adapters/routing/tool-router.js'));
   const adapter = createToolRouterAdapter({
     askDecision: async () => ({ ok: false, reason: 'stub' }),
     thresholdForPoint: () => 0.8,
@@ -58,7 +58,7 @@ test('W1 工具按需加载扩展：manifest 触发驱动 + TOOL_FAMILIES 覆盖
   assert.ok(Object.prototype.hasOwnProperty.call(adapter.TOOL_FAMILIES, 'all'));
   const req = adapter.buildToolRouteDecisionRequest('测试消息');
   for (const d of domains) assert.ok(Object.prototype.hasOwnProperty.call(req.questions.family.criteria, d), `criteria 覆盖域 ${d}`);
-  const routerSrc = read('host/packages/kernel-adapters/routing/tool-router.js');
+  const routerSrc = read('vendor/kernel-adapters/routing/tool-router.js');
   assert.doesNotMatch(routerSrc, /默认关 \+ 显式开（D-4/, '过期「默认关」注释已修正');
 });
 

@@ -14,7 +14,7 @@
 const dbMod = require('../db');
 const sqlite = dbMod.getDatabase();
 const {v4: uuidv4} = require('uuid');
-const logger = require('../../host/packages/kernel-adapters/lib/logger.js');
+const logger = require('../../vendor/kernel-adapters/lib/logger.js');
 
 // One-time table create + migrations (idempotent)
 sqlite.exec(`

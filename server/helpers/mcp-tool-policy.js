@@ -1,13 +1,13 @@
 'use strict';
 
-const { isPlainObject } = require('../../host/packages/std/is-plain-object');
+const { isPlainObject } = require('../../vendor/std/is-plain-object');
 
 /**
  * helpers/mcp-tool-policy.js — MCP 逐工具策略落点（BLOCK-204 / runlist W5）。
  *
  * 与 `mcp-settings`（连哪些 server）分开：本模块管"连上之后，每个投影工具怎么对待"——
  * 启用与否、调用超时、合同模式（只读/改写/自动）。形状真相在
- * `host/packages/shared-config/config-schema.js` 的 `mcp-tool-policy` 族。
+ * `vendor/shared-config/config-schema.js` 的 `mcp-tool-policy` 族。
  *
  * 三条现状纪律：
  *  ① 落点 = `<dataDir>/mcp-tool-policy.json`，目录走 `server/libcore/data-paths`（W4b 单源）；
@@ -23,7 +23,7 @@ const { isPlainObject } = require('../../host/packages/std/is-plain-object');
 
 const fs = require('node:fs');
 const path = require('node:path');
-const schema = require('../../host/packages/shared-config/config-schema.js');
+const schema = require('../../vendor/shared-config/config-schema.js');
 const dataPaths = require('../../libs/libcore/data-paths.js');
 
 const FAMILY = 'mcp-tool-policy';

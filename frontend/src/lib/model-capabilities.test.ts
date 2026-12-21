@@ -1,6 +1,6 @@
 /**
  * BLOCK-455 — 前端镜像与后端单源的一致性契约（跨源矩阵）。
- * 后端 = host/packages/kernel/model/model-profile.js（CJS，createRequire 加载）。
+ * 后端 = vendor/kernel/model/model-profile.js（CJS，createRequire 加载）。
  * 任何一侧改规则而另一侧未同步 → 本矩阵红。
  */
 import { createRequire } from 'node:module';
@@ -15,7 +15,7 @@ import {
 } from './model-capabilities';
 
 const require = createRequire(import.meta.url);
-const backend = require(resolve(__dirname, '../../../host/packages/kernel/model/model-profile.js')) as {
+const backend = require(resolve(__dirname, '../../../vendor/kernel/model/model-profile.js')) as {
   inferModelCapabilities: (modelName: string | undefined) => string[];
   resolveModelCapabilities: (profile: ModelCapabilityProfileLike, model?: string) => string[];
   parseModelBinding: (value: string | undefined | null) => { profileId: string; model?: string };

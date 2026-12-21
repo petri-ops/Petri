@@ -25,7 +25,7 @@ const spawnNode = (cmd, args, opts = {}) =>
   spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', timeout: 180000, maxBuffer: 64 * 1024 * 1024, env: cleanEnv, ...opts });
 const runNode = (args, opts) => spawnNode(process.execPath, args, opts);
 
-const SOURCE_ROOTS = ['src', 'server', 'libs', 'frontend/src', 'host', 'build', 'resources'];
+const SOURCE_ROOTS = ['src', 'server', 'libs', 'frontend/src', 'vendor', 'build', 'resources'];
 const RUNTIME_ARTIFACT = /\.(db|db-wal|db-shm|log|bak)$/;
 
 test('S-01 源码树零已跟踪运行产物（*.db / -wal / -shm / *.log / *.bak）', () => {
@@ -49,9 +49,9 @@ test('S-01 AGENTS.md 目录图与独立仓协作条目同现读一致', () => {
   assert.ok(agents.includes('`server/`'), 'AGENTS.md 目录图须列出后端 server/');
   assert.ok(agents.includes('`libs/`'), 'AGENTS.md 目录图须列出 libs/');
 
-  const mountDir = path.join(ROOT, 'host/packages');
+  const mountDir = path.join(ROOT, 'vendor');
   const links = fs.readdirSync(mountDir).filter((n) => fs.lstatSync(path.join(mountDir, n)).isSymbolicLink());
-  assert.ok(agents.includes(`${links.length} 个包级符号链接`), `AGENTS.md 须写明 host/packages 现读链接数（${links.length}）`);
+  assert.ok(agents.includes(`${links.length} 个包级符号链接`), `AGENTS.md 须写明 vendor 现读链接数（${links.length}）`);
   const repos = new Set(links.map((n) => path.basename(fs.readlinkSync(path.join(mountDir, n)).split('/packages/')[0])));
   assert.equal(repos.size, 7, `现读应为 7 个独立仓（${[...repos].join(', ')}）`);
   for (const repo of repos) {
@@ -86,28 +86,28 @@ test('S-02 tracked-consistency：源码树内已跟踪运行产物即违规（an
 });
 
 test('S-02 tracked-consistency：AGENTS.md 路径锚与挂载计数（analyze 夹具）', () => {
-  const tracked = ['src/ipc/channels.js', 'docs/README.md', 'host/packages/kernel', 'server/mcp/registry.js'];
+  const tracked = ['src/ipc/channels.js', 'docs/README.md', 'vendor/kernel', 'server/mcp/registry.js'];
   const links = [{ name: 'kernel', repo: 'kernel' }, { name: 'host-sdk', repo: 'host-sdk' }];
   const ok = analyze({
     ...EMPTY,
     tracked,
-    agents: '见 `src/ipc/channels.js`、`docs/`、`server/mcp/registry.js`；`host/packages/<pkg>`（2 个包级符号链接：kernel、host-sdk）',
+    agents: '见 `src/ipc/channels.js`、`docs/`、`server/mcp/registry.js`；`vendor/<pkg>`（2 个包级符号链接：kernel、host-sdk）',
     mountLinks: links,
   });
   assert.deepEqual(ok.violations, []);
   const stale = analyze({
     ...EMPTY,
     tracked,
-    agents: '漂移由 `test/ipc-channels-registry.test.mjs` 守护；`host/server/x.js`；`host/packages/`（13 个包级符号链接：kernel、host-sdk）',
+    agents: '漂移由 `test/ipc-channels-registry.test.mjs` 守护；`host/server/x.js`；`vendor/`（13 个包级符号链接：kernel、host-sdk）',
     mountLinks: links,
   });
   assert.deepEqual(
     stale.violations.map((v) => v.path).sort(),
-    ['host/packages/', 'host/server/x.js', 'test/ipc-channels-registry.test.mjs'],
+    ['host/server/x.js', 'test/ipc-channels-registry.test.mjs', 'vendor/'],
   );
-  const repoMissing = analyze({ ...EMPTY, tracked, agents: '`host/packages/`（2 个包级符号链接：kernel）', mountLinks: links });
-  assert.deepEqual(repoMissing.violations, [{ source: 'AGENTS.md', path: 'host/packages/', reason: 'repo host-sdk not listed' }]);
-  assert.deepEqual(instructionAnchors('`src/{a,b}.js` `host/packages/<pkg>` `npm run x` `docs/README.md` `*.pin.json`'), ['docs/README.md']);
+  const repoMissing = analyze({ ...EMPTY, tracked, agents: '`vendor/`（2 个包级符号链接：kernel）', mountLinks: links });
+  assert.deepEqual(repoMissing.violations, [{ source: 'AGENTS.md', path: 'vendor/', reason: 'repo host-sdk not listed' }]);
+  assert.deepEqual(instructionAnchors('`src/{a,b}.js` `vendor/<pkg>` `npm run x` `docs/README.md` `*.pin.json`'), ['docs/README.md']);
 });
 
 test('S-02 真实树：gate:tracked-consistency 绿（运行产物 0 · AGENTS.md 锚全部可解析 · 挂载计数一致）', () => {
@@ -149,7 +149,7 @@ const { collectErrors: collectCheckJsErrors, decideWrite: decideCheckJsWrite } =
 test('S-04 checkJs 棘轮：计数只含本仓文件（collectErrors）', () => {
   const out = [
     'server/db.js(10,5): error TS2345: x',
-    'host/packages/kernel/loop/loop-contract.js(1,1): error TS7006: y',
+    'vendor/kernel/loop/loop-contract.js(1,1): error TS7006: y',
     'server/db.js(20,9): error TS2322: z',
     'not an error line',
   ].join('\n');

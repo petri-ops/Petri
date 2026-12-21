@@ -19,7 +19,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const importer = require('../domain/external-agent-import');
-const schema = require('../../host/packages/shared-config/config-schema.js');
+const schema = require('../../vendor/shared-config/config-schema.js');
 const dataPaths = require('../../libs/libcore/data-paths');
 
 const MAX_CONTENT_CHARS = 200_000;

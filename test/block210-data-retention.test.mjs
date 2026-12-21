@@ -23,7 +23,7 @@ process.env.PETRI_LOCAL_DATA_DIR = dir;
 
 const retention = require(path.join(ROOT, 'server/helpers/config/data-retention.js'));
 const migration = require(path.join(ROOT, 'server/helpers/storage/data-dir-migration.js'));
-const schema = require(path.join(ROOT, 'host/packages/shared-config/config-schema.js'));
+const schema = require(path.join(ROOT, 'vendor/shared-config/config-schema.js'));
 
 const DAY = 24 * 60 * 60 * 1000;
 const entry = (name, daysOld, size = 100) => ({ path: `/d/${name}`, size, mtimeMs: Date.now() - daysOld * DAY });

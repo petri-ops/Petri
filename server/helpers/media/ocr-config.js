@@ -21,7 +21,7 @@ const path = require('path');
 const {
   commitGuard,
   findEntryByPath,
-} = require('../../../host/packages/shared-config/config-schema.js');
+} = require('../../../vendor/shared-config/config-schema.js');
 
 const FAMILY = 'ocr';
 const STORE_FILENAME = 'ocr-config.json';

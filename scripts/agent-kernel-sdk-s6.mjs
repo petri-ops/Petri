@@ -15,16 +15,16 @@ const args = process.argv.slice(2);
 const reportPath = (args.find((a) => a.startsWith('--report=')) || '').split('=').slice(1).join('=')
   || path.join(ROOT, 'acceptance', 'agent-kernel-sdk-s6', 'KERNEL-SDK-S6.json');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
-const adapters = require(path.join(ROOT, 'host/packages/kernel-adapters/index.js'));
+const kernel = require(path.join(ROOT, 'vendor/kernel/index.js'));
+const adapters = require(path.join(ROOT, 'vendor/kernel-adapters/index.js'));
 const checks = [];
 const gate = (name, ok, detail) => checks.push({ name, ok: Boolean(ok), detail: String(detail || '') });
 
 // 1. env 耦合 modules -> kernel DI + host wrappers
 const watch = kernel.model.streamStallWatchdog;
 const retry = kernel.task.toolRetryPolicy;
-const watchKernelPure = !read('host/packages/kernel/model/stream-stall-watchdog.js').includes('process.env');
-const retryKernelPure = !read('host/packages/kernel/task/tool-retry-policy.js').includes('process.env');
+const watchKernelPure = !read('vendor/kernel/model/stream-stall-watchdog.js').includes('process.env');
+const retryKernelPure = !read('vendor/kernel/task/tool-retry-policy.js').includes('process.env');
 const oldWatch = require(path.join(ROOT, 'server/compat/llm-providers/stream-stall-watchdog.js'));
 const oldRetry = require(path.join(ROOT, 'server/helpers/task/tool-retry-policy.js'));
 process.env.PETRI_STREAM_STALL_FIRST_MS = '1000';
@@ -52,16 +52,16 @@ gate('env_di_modules', watchKernelPure && retryKernelPure
 const providerNames = adapters.providers.listProviders();
 const requiredProviders = ['deepseek', 'openai', 'openai-compatible', 'ollama', 'lmstudio', 'vllm', 'anthropic', 'deepseek-responses', 'dashscope', 'dashscope-vision'];
 const shimPairs = [
-  ['server/compat/llm-providers/index.js', 'host/packages/kernel-adapters/providers/index.js'],
-  ['server/compat/llm-providers/deepseek.js', 'host/packages/kernel-adapters/providers/deepseek.js'],
-  ['server/compat/llm-providers/anthropic.js', 'host/packages/kernel-adapters/providers/anthropic.js'],
-  ['server/compat/llm-providers/responses.js', 'host/packages/kernel-adapters/providers/responses.js'],
-  ['server/compat/llm-providers/model-gateway.js', 'host/packages/kernel-adapters/providers/model-gateway.js'],
-  ['server/compat/llm-providers/thinking-level.js', 'host/packages/kernel-adapters/providers/thinking-level.js'],
-  ['server/compat/llm-providers/io-transcript.js', 'host/packages/kernel-adapters/providers/io-transcript.js'],
-  ['server/compat/llm-providers/provider-reliability.js', 'host/packages/kernel-adapters/providers/provider-reliability.js'],
-  ['host/shared-backend/logger.js', 'host/packages/kernel-adapters/lib/logger.js'],
-  ['host/shared-backend/ai-usage-helper.js', 'host/packages/kernel-adapters/lib/ai-usage-helper.js'],
+  ['server/compat/llm-providers/index.js', 'vendor/kernel-adapters/providers/index.js'],
+  ['server/compat/llm-providers/deepseek.js', 'vendor/kernel-adapters/providers/deepseek.js'],
+  ['server/compat/llm-providers/anthropic.js', 'vendor/kernel-adapters/providers/anthropic.js'],
+  ['server/compat/llm-providers/responses.js', 'vendor/kernel-adapters/providers/responses.js'],
+  ['server/compat/llm-providers/model-gateway.js', 'vendor/kernel-adapters/providers/model-gateway.js'],
+  ['server/compat/llm-providers/thinking-level.js', 'vendor/kernel-adapters/providers/thinking-level.js'],
+  ['server/compat/llm-providers/io-transcript.js', 'vendor/kernel-adapters/providers/io-transcript.js'],
+  ['server/compat/llm-providers/provider-reliability.js', 'vendor/kernel-adapters/providers/provider-reliability.js'],
+  ['host/shared-backend/logger.js', 'vendor/kernel-adapters/lib/logger.js'],
+  ['host/shared-backend/ai-usage-helper.js', 'vendor/kernel-adapters/lib/ai-usage-helper.js'],
 ];
 const shimOk = shimPairs.every(([oldRel, newRel]) => !fs.existsSync(path.join(ROOT, oldRel)) && fs.existsSync(path.join(ROOT, newRel)));
 const chatProvider = adapters.providers.getChatProvider();
@@ -86,9 +86,9 @@ try {
 gate('storage_adapter_contract', storageOk, 'file-storage implements kernel Storage port + roundtrip');
 
 // 4. db/route adapters factories + host binders
-const runPersistenceAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/loop/run-persistence.js'));
-const policyStoreAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/stores/policy-observation-store.js'));
-const toolRouterAdapter = require(path.join(ROOT, 'host/packages/kernel-adapters/routing/tool-router.js'));
+const runPersistenceAdapter = require(path.join(ROOT, 'vendor/kernel-adapters/loop/run-persistence.js'));
+const policyStoreAdapter = require(path.join(ROOT, 'vendor/kernel-adapters/stores/policy-observation-store.js'));
+const toolRouterAdapter = require(path.join(ROOT, 'vendor/kernel-adapters/routing/tool-router.js'));
 let policyThrows = false;
 try { policyStoreAdapter.createPolicyObservationStore({}); } catch (error) { policyThrows = /getDatabase/.test(error.message); }
 const router = toolRouterAdapter.createToolRouterAdapter({
@@ -114,9 +114,9 @@ gate('db_route_adapters', typeof runPersistenceAdapter.createRunPersistence === 
   && routed.route === true && routed.family === 'workspace' && disabledRes.reason === 'guard_disabled'
   && typeof oldPersistence.initLoopRun === 'function' && typeof oldPolicyStore.recordObservation === 'function'
   && typeof oldRouter.resolveToolRoute === 'function'
-  && !read('host/packages/kernel-adapters/loop/run-persistence.js').includes("require('../../db')")
-  && !read('host/packages/kernel-adapters/stores/policy-observation-store.js').includes("require('../../db')")
-  && !read('host/packages/kernel-adapters/routing/tool-router.js').includes('process.env'),
+  && !read('vendor/kernel-adapters/loop/run-persistence.js').includes("require('../../db')")
+  && !read('vendor/kernel-adapters/stores/policy-observation-store.js').includes("require('../../db')")
+  && !read('vendor/kernel-adapters/routing/tool-router.js').includes('process.env'),
 `persistence=${typeof runPersistenceAdapter.createRunPersistence} policy=${typeof policyStoreAdapter.createPolicyObservationStore} router=${routed.route}/${disabledRes.reason}`);
 
 // 5. boundaries
@@ -133,8 +133,8 @@ const evidence = {
   schemaVersion: 1,
   kind: 'kernel-sdk-s6-evidence',
   generatedAt: new Date().toISOString(),
-  envMigration: { streamStallWatchdog: 'host/packages/kernel/model/stream-stall-watchdog.js', toolRetryPolicy: 'host/packages/kernel/task/tool-retry-policy.js', hostWrappersInjectProcessEnv: true, kernelNoProcessEnv: watchKernelPure && retryKernelPure },
-  adaptersPackage: { path: 'host/packages/kernel-adapters', files: adapterSummary.filesScanned, providers: providerNames, shims: shimPairs.map(([old, nw]) => ({ old, new: nw })) },
+  envMigration: { streamStallWatchdog: 'vendor/kernel/model/stream-stall-watchdog.js', toolRetryPolicy: 'vendor/kernel/task/tool-retry-policy.js', hostWrappersInjectProcessEnv: true, kernelNoProcessEnv: watchKernelPure && retryKernelPure },
+  adaptersPackage: { path: 'vendor/kernel-adapters', files: adapterSummary.filesScanned, providers: providerNames, shims: shimPairs.map(([old, nw]) => ({ old, new: nw })) },
   dbAdapters: { runPersistence: 'kernel-adapters/loop/run-persistence.js', policyObservationStore: 'kernel-adapters/stores/policy-observation-store.js' },
   routeAdapter: { toolRouter: 'kernel-adapters/routing/tool-router.js', routed: { route: routed.route, family: routed.family }, disabledReason: disabledRes.reason },
   storageAdapter: { fileStorage: 'kernel-adapters/storage/file-storage.js', contractPass: storageOk },

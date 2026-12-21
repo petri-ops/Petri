@@ -35,7 +35,9 @@ test('server/ 为实体顶层目录，server 不存在，host/ 收敛为 SDK 容
   assert.equal(exists('server'), true, 'server/ 顶层目录必须在场');
   assert.equal(fs.lstatSync(path.join(ROOT, 'server')).isSymbolicLink(), false, 'server/ 必须是实体目录');
   assert.equal(exists(OLD), false, `${OLD} 必须不存在`);
-  assert.deepEqual(fs.readdirSync(path.join(ROOT, 'host')).sort(), ['README.md', 'packages'], 'host/ 仅剩 packages + README');
+  // VENDOR-LAYOUT-2026-12-21：host/ 已归位 vendor/（外部 SDK 挂载点）
+  assert.equal(fs.existsSync(path.join(ROOT, 'host')), false, 'host/ 已移除（归位 vendor/）');
+  assert.ok(fs.existsSync(path.join(ROOT, 'vendor', 'README.md')) && fs.existsSync(path.join(ROOT, 'vendor', 'VENDORED.lock.json')), 'vendor/ 有 README + VENDORED.lock');
 });
 
 test('后端关键入口与子域随迁 server/ 且在场', () => {
@@ -65,7 +67,7 @@ test('活动代码/脚本无 server 字面量残留（src/libs/frontend/scripts/
   assert.deepEqual(hits, [], `旧字面量残留：${hits.slice(0, 20).join(', ')}${hits.length > 20 ? ` …(+${hits.length - 20})` : ''}`);
 });
 
-test('server 内跨出引用按文件深度回指仓根：libs / host/packages 可解析', () => {
+test('server 内跨出引用按文件深度回指仓根：libs / vendor 可解析', () => {
   const SERVER = path.join(ROOT, 'server');
   const bad = [];
   const check = (rel) => {

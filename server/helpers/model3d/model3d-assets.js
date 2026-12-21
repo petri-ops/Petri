@@ -10,7 +10,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { atomicWriteJson } = require('../../../host/packages/std/atomic-file');
+const { atomicWriteJson } = require('../../../vendor/std/atomic-file');
 const { inspectMeshAsset, inspectCadAsset } = require('./mesh-assets');
 const cadExchange = require('../cad-exchange');
 const scene3d = require('../scene3d');

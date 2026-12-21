@@ -37,31 +37,30 @@ test('状态词归位：15 条已闭合标题末尾追加终态标注（verified
   }
 });
 
-test('分诊债 21→6：15 条已闭合不再计债，剩余 6 条与未代签一致', () => {
+test('分诊债 21→0：15 条已闭合不再计债，PHASE2-UI-DEBT 后 6 条清零（2026-12-21）', () => {
   const report = triageLedger(LEDGER);
   const open = [...report.liveMissing, ...report.blocked].map((x) => x.id).sort();
-  assert.deepEqual(open, [...REMAINING_OPEN].sort(), '剩余未闭合项恰为 6 条 in_progress');
-  assert.equal(report.debt, 6);
-  assert.deepEqual(report.liveMissing.map((x) => x.id).sort(), ['UI-513', 'UI-521', 'UI-534', 'UI-719', 'UI-723']);
-  assert.deepEqual(report.blocked.map((x) => x.id).sort(), ['UI-725']);
+  // 2026-12-21 PHASE2-UI-DEBT：UI-513/521/534/719/723/725 全部翻 verified → 债 0。
+  assert.deepEqual(open, [], '无剩余未闭合项（债 0）');
+  assert.equal(report.debt, 0);
+  assert.deepEqual(report.liveMissing.map((x) => x.id).sort(), []);
+  assert.deepEqual(report.blocked.map((x) => x.id).sort(), []);
   assert.deepEqual(report.unknown, []);
   assert.deepEqual(report.duplicateOpenIds, []);
 });
 
-test('未代签：6 条 in_progress 残留项仍为 in_progress 且未被追加终态', () => {
+test('6 条残留项已由 PHASE2-UI-DEBT 实机/判据审定翻 verified（2026-12-21，非代签）', () => {
   for (const id of REMAINING_OPEN) {
     const h = headingOf(id);
-    assert.match(h, /in_progress/, `${id} 应保持 in_progress`);
-    assert.ok(!/终态 (verified|cancelled)〕\s*$/.test(h), `${id} 不得被代签翻状态`);
+    assert.match(h, /2026-12-21 verified（PHASE2-UI-DEBT/, `${id} 应带 2026-12-21 verified（PHASE2-UI-DEBT）`);
   }
 });
 
-test('快照与现算同构：acceptance/block-332 分诊 JSON ≤ 6 债', () => {
+test('快照与现算同构：acceptance/block-332 分诊 JSON 债 0', () => {
   const snap = JSON.parse(read('acceptance/block-332/ui-ledger-triage.json'));
-  assert.equal(snap.debt, 6);
-  assert.equal(snap.liveMissing.length, 5);
-  assert.equal(snap.blocked.length, 1);
-  assert.deepEqual([...snap.liveMissing, ...snap.blocked].map((x) => x.id).sort(), [...REMAINING_OPEN].sort());
+  assert.equal(snap.debt, 0);
+  assert.equal(snap.liveMissing.length, 0);
+  assert.equal(snap.blocked.length, 0);
 });
 
 test('工作包登记 + 证据落盘', () => {

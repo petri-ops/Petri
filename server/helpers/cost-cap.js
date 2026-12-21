@@ -16,7 +16,7 @@
  */
 
 // BLOCK-199 P2 — 形状与优先级接配置 schema 单源（金额数值语义不变：>0、两位小数）。
-const { findKeyEntry, validateValue, resolve: resolveConfigLayers } = require('../../host/packages/shared-config/config-schema.js');
+const { findKeyEntry, validateValue, resolve: resolveConfigLayers } = require('../../vendor/shared-config/config-schema.js');
 
 const CAP_ENTRY = findKeyEntry('cost.capCny');
 const CAP_FAMILY = 'cost-cap';

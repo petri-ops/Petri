@@ -44,11 +44,11 @@ const {
   buildIteration,
   stableHash,
   REASON_CODES,
-} = require(resolve(__dirname, '../host/packages/kernel/loop/loop-contract'));
+} = require(resolve(__dirname, '../vendor/kernel/loop/loop-contract'));
 
 const {
   deriveObservedStateDigest,
-} = require(resolve(__dirname, '../host/packages/kernel/loop/loop-controller'));
+} = require(resolve(__dirname, '../vendor/kernel/loop/loop-controller'));
 const {
   runAgentLoop,
   resolveAgentTaskTerminal,

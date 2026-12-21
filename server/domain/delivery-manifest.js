@@ -3,7 +3,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const { stableStringify } = require('../../host/packages/kernel/lib/canonical-json.js');
+const { stableStringify } = require('../../vendor/kernel/lib/canonical-json.js');
 const { buildTruthProjection } = require('../governance/g0-truth-projection');
 
 const { DELIVERY_MANIFEST_VERSION } = require('../../libs/libcore/schema-versions');

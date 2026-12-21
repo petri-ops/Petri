@@ -12,7 +12,7 @@
 
 把主仓中「当前能独立」的通用基建件全部抽离主仓，落到独立仓/独立包；主仓只保留产品宿主业务 + 薄 adapter/shim：
 
-1. **独立**：能独立的全独立（3 独立仓 → 7 独立仓；`host/packages` 链接 13 → 19）。
+1. **独立**：能独立的全独立（3 独立仓 → 7 独立仓；`vendor` 链接 13 → 19）。
 2. **合理**：按领域归属落位（生态面独立仓 / 壳层基建独立仓 / 技能引擎独立仓 / UI 共享独立仓 / 执行器并入 host-sdk 新包），不为「独立」硬拆产品模块。
 3. **零回归**：行为、API、事件、打包、门禁不回归；每个阶段独立可回退。
 4. **单源**：抽离后源码真源只在独立仓，主仓经符号链接 + pin + 门禁引用，不留副本。
@@ -45,9 +45,9 @@
 | `../petri-shell-kit`（新） | `@petri/electron-backend` + `@petri/electron-security` | 新仓 2 包 |
 | `../petri-skill-kit`（新） | `@petri/skill-sdk` | 新仓 1 包 |
 | `../petri-copilot-ui`（新） | `@petri/copilot-ui` | 新仓 1 包 |
-| **合计** | 3 仓 13 包 → **7 仓 19 包** | `host/packages` 13 → 19 链接 |
+| **合计** | 3 仓 13 包 → **7 仓 19 包** | `vendor` 13 → 19 链接 |
 
-每个新仓沿用三仓同一套流程与纪律：本地 Git 仓（无远端/不发布）+ 本地 tag；`npm run check`（tests + 边界扫描 + 版本校验 + 静默 catch 基线）；`<name>-repo.pin.json`（commit/tag/packages/冻结面 sha）；`scripts/<name>-pin-gate.mjs` + `gate:<name>` 并入 `prebuild` 与 `closeout`；`host/packages/<pkg>` 包级符号链接；`electron-builder.yml` extraResources 增补对应包目录；CI/镜像 `.provisioned-from-mirror.json` 供给兼容；Windows 符号链接 `core.symlinks true`（`hygiene:check` 兜底）。
+每个新仓沿用三仓同一套流程与纪律：本地 Git 仓（无远端/不发布）+ 本地 tag；`npm run check`（tests + 边界扫描 + 版本校验 + 静默 catch 基线）；`<name>-repo.pin.json`（commit/tag/packages/冻结面 sha）；`scripts/<name>-pin-gate.mjs` + `gate:<name>` 并入 `prebuild` 与 `closeout`；`vendor/<pkg>` 包级符号链接；`electron-builder.yml` extraResources 增补对应包目录；CI/镜像 `.provisioned-from-mirror.json` 供给兼容；Windows 符号链接 `core.symlinks true`（`hygiene:check` 兜底）。
 
 ## 4. 阶段拆分（E0–E6，单包串行，每阶段可独立收口/回退）
 
@@ -70,17 +70,17 @@
 - **插件面**（`./plugin`）：`plugin-sdk.js` + `plugin-lifecycle-audit.js`（candidate discover/validate/inspect sources + 生命周期审计）。
 - **资产面**（`./assets`）：`shared-pack-assets/index.js`（路径安全 + MIME 单源）并入。
 - **破环**：`pack-sdk` 现 require `pack-registry` 的 `normalizePermissions`/`validatePackDir` → kit 内抽 `manifest-permissions.js` 共享模块，解除循环依赖。
-- **Petri 侧**：`host/shared-backend/{pack-sdk,pack-registry,pack-semver,plugin-sdk,plugin-lifecycle-audit}.js` 改 2 行 shim 或薄 adapter（注入发现面/`kernelVersion`）；`skill-registry` 等消费点随真源 require 迁移；`electron-builder.yml` extraResources 增 `../petri-pack-kit/packages` → `host/packages` filter `pack-sdk/**`。
+- **Petri 侧**：`host/shared-backend/{pack-sdk,pack-registry,pack-semver,plugin-sdk,plugin-lifecycle-audit}.js` 改 2 行 shim 或薄 adapter（注入发现面/`kernelVersion`）；`skill-registry` 等消费点随真源 require 迁移；`electron-builder.yml` extraResources 增 `../petri-pack-kit/packages` → `vendor` filter `pack-sdk/**`。
 - **第二宿主样例**：`examples/minimal-host`（临时目录）认证→发布→校验→安装→升级→回滚→卸载全链路。
 
 ### 5.2 E2 Shell Kit（`../petri-shell-kit`：`@petri/electron-backend` + `@petri/electron-security`）
 - **契约 ADR**：`docs/shell-kit-host-contract-adr-2026-12-17.md`（随阶段落档）冻结注入面。
 - **`@petri/electron-backend`**：
-  - `./port-guard` 子路径零依赖（仅 `node:net`、零副作用），供 `host/server/server.js` 在加载业务模块前 require（打包态需在 `host/packages` 可见）；
+  - `./port-guard` 子路径零依赖（仅 `node:net`、零副作用），供 `host/server/server.js` 在加载业务模块前 require（打包态需在 `vendor` 可见）；
   - `probeBackendIdentity`/`decideBackendOwnership`/`selectBackendPorts`/supervisor/`backend-proc-manager` 注入 `{ app, env, brand, resolveDataDir, resolveNodeBin, envPrefix, keychainBridge, newRid, logger, spawn }`；Petri adapter 保留 `PETRI_*` 默认值与现有退出码/排水端点/健康形状（`instanceId/pid/dataDir`）。
 - **`@petri/electron-security`**：`security-hardening`/`csp-config`/`external-url-policy`/`subframe-navigation`/`ipc-trust`/`ipc-trace` 注入 `{ schemes, channels, isLoopbackOrigin, adjudicateFrameNavigation, trustedDesktopOrigins, recordIpc, trace, session, webContents }`；Petri adapter 保留 `src/ipc/_ipc-trust.js`/`_ipc-trace.js` 的 `installGlobalIpcSenderGuard(ipcMain)`/`installGlobalIpcTrace(ipcMain)` 同名接口与安装顺序。
 - **测试**：迁移纯单元测试到 kit；Petri 保留消费侧契约测试（`block457`/`electron-security-assertions`/`block405-l1-security`/`post-h9-k6-security` 等按影响面核对）；fake-app 第二宿主样例验证 attach/spawn/exit 77/trust 门。
-- **打包**：`electron-builder.yml` extraResources 增 `../petri-shell-kit/packages` → `host/packages` filter `electron-*/**`。
+- **打包**：`electron-builder.yml` extraResources 增 `../petri-shell-kit/packages` → `vendor` filter `electron-*/**`。
 
 ### 5.3 E3 Skill Kit（`../petri-skill-kit` / `@petri/skill-sdk`）
 - **归属裁决 D-3**：把「技能引擎核心（schema/registry/runtime/sdk/preflight/prefs）」抽出为通用包；Petri 专属保留：`.agents/skills` 发现桥、`resources/skills` 内置产品技能、`src/main/_skills-runtime.js`、IPC、`skill-suggestion-*`（产品推荐偏好）。
@@ -95,8 +95,8 @@
 
 ### 5.5 E5 Copilot UI（`../petri-copilot-ui` / `@petri/copilot-ui`）
 - 源码 TS/TSX 包（exports 7 个子路径同现状；`peerDependencies: react/react-dom`；`private: true`）；`npm run check`：`tsc --noEmit`（strict）+ 纯逻辑 node 测试（actions/actionBus/chat-file-references/error）。
-- Petri 前端 3 消费点改引 `host/packages/copilot-ui/...`（或 `@petri/copilot-ui/...` alias）；`frontend/vite.config.ts` 的 `resolve.dedupe` React 单实例配置与 `server.fs.allow` 核对；`tsconfig`/knip/impact-map 同步；Vite 打包进 `frontend/dist`，无需 extraResources（打包态验证在 E6）。
-- `copilot-ui-repo.pin.json` + `gate:copilot-ui` + `host/packages/copilot-ui` 符号链接；`host/shared-packages/shared-copilot` 目录删除（源真源迁走）；`shared-telemetry` 留主仓。
+- Petri 前端 3 消费点改引 `vendor/copilot-ui/...`（或 `@petri/copilot-ui/...` alias）；`frontend/vite.config.ts` 的 `resolve.dedupe` React 单实例配置与 `server.fs.allow` 核对；`tsconfig`/knip/impact-map 同步；Vite 打包进 `frontend/dist`，无需 extraResources（打包态验证在 E6）。
+- `copilot-ui-repo.pin.json` + `gate:copilot-ui` + `vendor/copilot-ui` 符号链接；`host/shared-packages/shared-copilot` 目录删除（源真源迁走）；`shared-telemetry` 留主仓。
 
 ## 6. 裁决点（默认按推荐执行；owner 可一次改批）
 
@@ -107,7 +107,7 @@
 | D-3 | Skills 归属（覆盖 H5「技能实现留 Petri 宿主」） | **抽出引擎核心**（schema/registry/runtime/sdk/preflight/prefs）；Petri 保留发现桥/内置技能/`_skills-runtime.js`/IPC/suggestion 宿主侧 | 维持 H5 归属，Skill Kit 本包不做（挂账） |
 | D-4 | Executors 归宿 | **并入 host-sdk 新包**（0.1.0-preview.0，冻结 6 包不动） | 新建独立仓 `petri-executor-kit`（多一仓） |
 | D-5 | Copilot UI 形态 | **新独立仓源码包**（TS/TSX，无构建） | 仅转 workspace 包留主仓（不独立） |
-| D-6 | 门禁组织 | 每新仓独立 `*-pin-gate.mjs` + `gate:<name>` 并入 `prebuild`/`closeout`；`gate:kernel-repo` 只校验自身 pin 的链接（兼容新链接）；最终 `host/packages` 19 链接全量校验 | 合并为单一 `gate:repos` 总门（改动大、风险高） |
+| D-6 | 门禁组织 | 每新仓独立 `*-pin-gate.mjs` + `gate:<name>` 并入 `prebuild`/`closeout`；`gate:kernel-repo` 只校验自身 pin 的链接（兼容新链接）；最终 `vendor` 19 链接全量校验 | 合并为单一 `gate:repos` 总门（改动大、风险高） |
 
 ## 7. 非范围（exclusions）
 
@@ -147,6 +147,6 @@ E0–E6 全部绿、证据齐备、canonical 回写完成后才可标 `completed
 - 2026-12-17：**E1 完成**——`../petri-pack-kit`（`@petri/pack-sdk@0.1.0`，commit `d860f09`，tag `v0.1.0`）迁出 pack-sdk/pack-registry/pack-semver/plugin-sdk/plugin-lifecycle-audit + shared-pack-assets；pin `pack-kit-repo.pin.json` + `gate:pack-kit` + 符号链接 + extraResources；kit check（11 tests + minimal-host e2e）与 Petri 定向 43/43 全绿；证据 `acceptance/main-repo-extract-2026-12-17/e1-pack-kit/`。
 - 2026-12-17：**E2 完成**——`../petri-shell-kit`（`@petri/electron-backend@0.1.0` + `@petri/electron-security@0.1.0`，commit `fbfd979`，tag `v0.1.0`）迁出 backend-ownership/supervisor/backend-proc-manager/backend-ports/port-guard/ready-signal + csp-config/external-url-policy/subframe-navigation/ipc-trust/ipc-trace/security-hardening；pin `shell-kit-repo.pin.json` + `gate:shell-kit` + 符号链接（16）+ extraResources；kit check（15 tests + minimal-host e2e）与 Petri 定向 112/112 + 门禁测试 4/4、`test:changed` 613+198 全绿；证据 `acceptance/main-repo-extract-2026-12-17/e2-shell-kit/`。
 - 2026-12-17：**E3 完成**——`../petri-skill-kit`（`@petri/skill-sdk@0.1.0`，commit `ef52271`，tag `v0.1.0`）迁出 skill-schema/skill-registry/skill-runtime/skills-sdk/skill-prefs/skill-preflight；注入面 `configure({ builtInSkillsDir, resolveInstalledSkillsDir, readInstalledPacks, resolveUserStateDir, prefsSchema, logger })` 集中由 `host/shared-backend/skill-kit-config.js` 提供；pin `skill-kit-repo.pin.json` + `gate:skill-kit` + 符号链接（17）+ extraResources；kit check（8 tests + minimal-host e2e）与 Petri 定向 80/80 + 门禁测试 4/4、`test:changed` 434 全绿、`skills:check` PASS；证据 `acceptance/main-repo-extract-2026-12-17/e3-skill-kit/`。
-- 2026-12-17：**E4 完成**——`../petri-host-sdk` 新增 `@petri/host-executors@0.1.0-preview.0`（commit `827edd9`，不改 6 个 1.0 冻结包与 `host-sdk.v1.freeze.json`；`versions.json`/`verify:versions` 兼容 preview 包、边界门禁增包 + 4 tests）；迁出 `host/shared-backend/executors/*`（index/py-executor/r-executor/py-pool 738 行 + 包内聚 config/logger/child-env/runtime-paths，`configure({ getConfig, env, logger, sensitiveEnvKeys })` 注入）；Petri 侧薄 adapter（`executors-config.js` 保留 `PETRI_R_HOME/PETRI_PY_HOME/PETRI_LOCAL_DATA_DIR/PY_POOL_SIZE/PY_RUN_TIMEOUT_MS`/rHome 兜底与 W7-03 精确名单）+ `host/packages/host-executors` 符号链接（18）+ `host-sdk-repo.pin.json`（7 包）；kit check 38 tests、`gate:kernel-repo` PASS（host-sdk 7 packages）、Petri 定向 27/27 + `test:changed` 296（294 pass/2 skipped）+ 前端 5 文件全绿；证据 `acceptance/main-repo-extract-2026-12-17/e4-host-executors/`。
-- 2026-12-17：**E5 完成**——新独立仓 `../petri-copilot-ui`（`@petri/copilot-ui@0.1.0`，commit `8184f44`，tag `v0.1.0`/`copilot-ui@0.1.0`，src 冻结面 `8f9e498b904e…`）：`host/shared-packages/shared-copilot` 7 个 TS/TSX 文件迁入（exports 7 子路径显式、react/react-dom peer、零运行时 deps；`npm run check` = verify:versions + kit-boundary + typecheck + 8 tests）；Petri 侧 3 消费点改引 `host/packages/copilot-ui/src/*`、旧目录删除、`copilot-ui-repo.pin.json` + `gate:copilot-ui`（并入 prebuild/closeout）+ 符号链接（19）；UI 台账 `UI-767`（in_progress，纯路径迁移）；前端 tsc PASS + 定向 9 文件 54 tests + `test:changed` Node 358 全绿；证据 `acceptance/main-repo-extract-2026-12-17/e5-copilot-ui/`。
-- 2026-12-17：**E6 完成 / 工作包收口**——7 独立仓 19 包对账（kernel 6 / host-sdk 7 / runtime-kit 1 / pack-kit 1 / shell-kit 2 / skill-kit 1 / copilot-ui 1；`host/packages` 19 链接）；`prebuild`（7 条 pin gate + preload 检查）PASS；`build:spa` 构建 PASS；`docs:reconcile` + `docs:check` PASS；`test:changed` 全绿；`closeout` 全绿（报告级既有红 `quality:perf` / `quality:ear` 如实登记）；canonical 回写（plan/DOC-REGISTRY/README/AUDIT-LOG/next-steps-roadmap/handoff/架构总览/host-remaining-design-map/shim-retirement-ledger/UI-767）；证据 `acceptance/main-repo-extract-2026-12-17/`（含 `REPORT.md` 与 `e6-closeout.txt`）。
+- 2026-12-17：**E4 完成**——`../petri-host-sdk` 新增 `@petri/host-executors@0.1.0-preview.0`（commit `827edd9`，不改 6 个 1.0 冻结包与 `host-sdk.v1.freeze.json`；`versions.json`/`verify:versions` 兼容 preview 包、边界门禁增包 + 4 tests）；迁出 `host/shared-backend/executors/*`（index/py-executor/r-executor/py-pool 738 行 + 包内聚 config/logger/child-env/runtime-paths，`configure({ getConfig, env, logger, sensitiveEnvKeys })` 注入）；Petri 侧薄 adapter（`executors-config.js` 保留 `PETRI_R_HOME/PETRI_PY_HOME/PETRI_LOCAL_DATA_DIR/PY_POOL_SIZE/PY_RUN_TIMEOUT_MS`/rHome 兜底与 W7-03 精确名单）+ `vendor/host-executors` 符号链接（18）+ `host-sdk-repo.pin.json`（7 包）；kit check 38 tests、`gate:kernel-repo` PASS（host-sdk 7 packages）、Petri 定向 27/27 + `test:changed` 296（294 pass/2 skipped）+ 前端 5 文件全绿；证据 `acceptance/main-repo-extract-2026-12-17/e4-host-executors/`。
+- 2026-12-17：**E5 完成**——新独立仓 `../petri-copilot-ui`（`@petri/copilot-ui@0.1.0`，commit `8184f44`，tag `v0.1.0`/`copilot-ui@0.1.0`，src 冻结面 `8f9e498b904e…`）：`host/shared-packages/shared-copilot` 7 个 TS/TSX 文件迁入（exports 7 子路径显式、react/react-dom peer、零运行时 deps；`npm run check` = verify:versions + kit-boundary + typecheck + 8 tests）；Petri 侧 3 消费点改引 `vendor/copilot-ui/src/*`、旧目录删除、`copilot-ui-repo.pin.json` + `gate:copilot-ui`（并入 prebuild/closeout）+ 符号链接（19）；UI 台账 `UI-767`（in_progress，纯路径迁移）；前端 tsc PASS + 定向 9 文件 54 tests + `test:changed` Node 358 全绿；证据 `acceptance/main-repo-extract-2026-12-17/e5-copilot-ui/`。
+- 2026-12-17：**E6 完成 / 工作包收口**——7 独立仓 19 包对账（kernel 6 / host-sdk 7 / runtime-kit 1 / pack-kit 1 / shell-kit 2 / skill-kit 1 / copilot-ui 1；`vendor` 19 链接）；`prebuild`（7 条 pin gate + preload 检查）PASS；`build:spa` 构建 PASS；`docs:reconcile` + `docs:check` PASS；`test:changed` 全绿；`closeout` 全绿（报告级既有红 `quality:perf` / `quality:ear` 如实登记）；canonical 回写（plan/DOC-REGISTRY/README/AUDIT-LOG/next-steps-roadmap/handoff/架构总览/host-remaining-design-map/shim-retirement-ledger/UI-767）；证据 `acceptance/main-repo-extract-2026-12-17/`（含 `REPORT.md` 与 `e6-closeout.txt`）。

@@ -4,7 +4,7 @@ const { app } = require("electron");
 const { spawn } = require("child_process");
 const { resolveLocalDirName } = require("./brand");
 const { resolveCore, resolveLibs, NODE_BIN } = require("./core-utils");
-const { createBackendProcManager } = require("../../host/packages/electron-backend/src/backend-proc-manager.js");
+const { createBackendProcManager } = require("../../vendor/electron-backend/src/backend-proc-manager.js");
 
 const manager = createBackendProcManager({
   app,

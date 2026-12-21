@@ -1,7 +1,7 @@
 /**
  * BLOCK-456 — 模型级上下文/思考默认档解析（前端镜像）。
  *
- * 后端单源 = host/packages/kernel/model/model-profile.js；本文件是同规则
+ * 后端单源 = vendor/kernel/model/model-profile.js；本文件是同规则
  * 薄镜像（渲染进程不能 require 后端模块），一致性由 model-preferences.test.ts
  * 的跨源矩阵契约锁定。改规则必须两侧同改。
  *

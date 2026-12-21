@@ -34,7 +34,7 @@ test('W5b ERROR_I18N 每个保留码在 core/src 都有生产者（-w 全词检�
   const keys = extractErrorI18NKeys(spSrc);
   assert.ok(keys.length > 0);
   const dead = keys.filter((code) => {
-    const hits = git('grep', '-l', '-w', code, '--', 'server', 'host', 'src').split('\n')
+    const hits = git('grep', '-l', '-w', code, '--', 'server', 'vendor', 'src').split('\n')
       .filter((f) => f && !f.endsWith('server/helpers/system-prompt.js'));
     return hits.length === 0;
   });
@@ -49,11 +49,11 @@ test('W5b 已删除的死码不得回潮（此前逐码实证零生产者）', (
 });
 
 test('W5b 重试分类单源：provider-reliability.shouldRetry 委托网关判定，矩阵一致', () => {
-  const reliabilityPath = path.join(ROOT, 'host', 'packages', 'kernel-adapters', 'providers', 'provider-reliability.js');
+  const reliabilityPath = path.join(ROOT, 'vendor', 'kernel-adapters', 'providers', 'provider-reliability.js');
   const src = fs.readFileSync(reliabilityPath, 'utf8');
   assert.match(src, /isRetryableProviderError/, 'shouldRetry 必须委托网关分类器（不再自持一套阈值）');
   const { shouldRetry } = require(reliabilityPath);
-  const { isRetryableProviderError } = require(path.join(ROOT, 'host', 'packages', 'kernel-adapters', 'providers', 'model-gateway.js'));
+  const { isRetryableProviderError } = require(path.join(ROOT, 'vendor', 'kernel-adapters', 'providers', 'model-gateway.js'));
   // 绝对期望值（防「两侧都恒 false」的空洞一致——首版实现即踩此坑，被 provider-protocol 抓到）
   const expected = { 0: true, 400: false, 401: false, 403: false, 408: true, 409: true, 425: true, 429: true, 500: true, 502: true, 503: true };
   for (const [status, want] of Object.entries(expected)) {

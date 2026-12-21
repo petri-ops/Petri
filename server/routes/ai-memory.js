@@ -9,8 +9,8 @@ const memoryPolicy = require('../helpers/config/memory-policy');
 const dbMod = require('../db');
 const adb = dbMod.getAsyncDatabase();
 const sqlite = dbMod.getDatabase();
-const memoryGuard = require('../../host/packages/kernel/memory/memory-guard.js');
-const localRetrieval = require('../../host/packages/kernel/memory/local-retrieval.js');
+const memoryGuard = require('../../vendor/kernel/memory/memory-guard.js');
+const localRetrieval = require('../../vendor/kernel/memory/local-retrieval.js');
 const memoryOutbound = require('../helpers/memory/memory-outbound');
 const ALLOWED_FACT_CATEGORIES = ['research_focus', 'preference', 'entity', 'task_state', 'note', 'learning_state'];
 

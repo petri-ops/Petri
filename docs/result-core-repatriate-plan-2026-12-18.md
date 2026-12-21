@@ -8,7 +8,7 @@
 
 ## 1. 范围（独立仓 → 主仓随行）
 
-- **真源回迁**：`../petri-shared-backend/shared-backend`（188 文件）→ 主仓 `libs/shared-backend/`（实体目录）；`libs/packages -> ../host/packages` 软链供真源内 56 处 `../../packages/*` 解析；`host/shared-backend` 符号链接改指 `../libs/shared-backend`（346 处引用零改动）。
+- **真源回迁**：`../petri-shared-backend/shared-backend`（188 文件）→ 主仓 `libs/shared-backend/`（实体目录）；`libs/packages -> ../vendor` 软链供真源内 56 处 `../../packages/*` 解析；`host/shared-backend` 符号链接改指 `../libs/shared-backend`（346 处引用零改动）。
 - **撤销独立仓接线**：删 `petri-shared-backend.pin.json` + `scripts/shared-backend-pin-gate.mjs`；package.json prebuild/closeout/gate 脚本撤销；impact-map `shared-backend-repo` 规则删 + gate 脚本归 `main-repo-extract` 移除；electron-builder extraResources 改回 `./libs/shared-backend`。
 - **宿主路径注入保留**：4 处 `PETRI_HOST_ROOT` 注入（skill-kit-config / pack-sdk / executors-config / workspace-rules）在 libs 布局下实测仍正确（开发 cwd=主仓根、打包 resources），不动。
 - **基线同步**：knip.json entry 加 `libs/**/*.js` + knip 基线重打（250 键不变）；eslint.config.mjs globals + disableTypeChecked 两处加 `libs/**/*.js`（否则 no-undef 536 处失配）；post-k7 readings 重生成；影响图登记 extract/decompose acceptance 目录。

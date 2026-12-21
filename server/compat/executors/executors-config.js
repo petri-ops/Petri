@@ -15,9 +15,9 @@
  */
 
 const path = require('path');
-const kit = require('../../../host/packages/host-executors/index.js');
+const kit = require('../../../vendor/host-executors/index.js');
 const configHelper = require('../../../libs/libcore/config-helper');
-const logger = require('../../../host/packages/kernel-adapters/lib/logger.js');
+const logger = require('../../../vendor/kernel-adapters/lib/logger.js');
 
 function resolveExecutorConfig() {
   const cfg = configHelper.getConfig() || {};

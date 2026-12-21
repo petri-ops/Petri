@@ -1,7 +1,7 @@
 'use strict';
 
-// KERNEL-SDK-S9：实现已迁入 host/packages/kernel-adapters/memory/memory-vectors.js（注入 dbMod/uuid/memory-policy/outbound/model-gateway）。
-const { createMemoryVectors } = require('../../../host/packages/kernel-adapters/memory/memory-vectors.js');
+// KERNEL-SDK-S9：实现已迁入 vendor/kernel-adapters/memory/memory-vectors.js（注入 dbMod/uuid/memory-policy/outbound/model-gateway）。
+const { createMemoryVectors } = require('../../../vendor/kernel-adapters/memory/memory-vectors.js');
 const dbMod = require('../../db');
 
 module.exports = createMemoryVectors({

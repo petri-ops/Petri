@@ -113,10 +113,10 @@ function buildSlotSource(version, protocolSha) {
   put('server/runtime-probe.js', fs.readFileSync(path.join(ROOT, 'server/runtime-probe.js')));
   put('frontend/dist/index.html', `<html>${version}</html>`);
   for (const pkg of PACKAGE_DIRS) {
-    put(`host/packages/${pkg}/package.json`, fs.readFileSync(path.join(ROOT, 'host/packages', pkg, 'package.json')));
+    put(`vendor/${pkg}/package.json`, fs.readFileSync(path.join(ROOT, 'vendor', pkg, 'package.json')));
   }
-  put('host/packages/std/atomic-file.js', fs.readFileSync(path.join(ROOT, 'host/packages/std/atomic-file.js')));
-  put('host/packages/kernel-sdk-ts/protocol.js', fs.readFileSync(path.join(ROOT, 'host/packages/kernel-sdk-ts/protocol.js')));
+  put('vendor/std/atomic-file.js', fs.readFileSync(path.join(ROOT, 'vendor/std/atomic-file.js')));
+  put('vendor/kernel-sdk-ts/protocol.js', fs.readFileSync(path.join(ROOT, 'vendor/kernel-sdk-ts/protocol.js')));
   // 槽版本标识（stub 读取）
   put('package.json', JSON.stringify({ name: 'drill-slot', version }, null, 2));
   const entries = [...files.entries()]
@@ -130,7 +130,7 @@ function buildSlotSource(version, protocolSha) {
     minShellVersion: '0.0.7',
     ipcContractVersion: 1,
     depsDigest: 'b'.repeat(64),
-    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'host/packages' },
+    entrypoints: { server: 'server/server.js', frontendDist: 'frontend/dist', packagesDir: 'vendor' },
     channel: 'stable',
     commit: 'abcdef1',
     builtAt: '2026-12-16T00:00:00.000Z',
@@ -158,7 +158,7 @@ async function waitUntil(fn, timeoutMs = 5000, intervalMs = 50) {
 }
 
 async function main() {
-  const protocolFile = path.join(ROOT, 'host/packages/kernel-sdk-ts/protocol.js');
+  const protocolFile = path.join(ROOT, 'vendor/kernel-sdk-ts/protocol.js');
   const protocolSha = sha256(fs.readFileSync(protocolFile));
   const storeRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-drill-store-'));
   const port = await freePort();

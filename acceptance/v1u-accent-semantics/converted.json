@@ -92,7 +92,7 @@
       "addedBg": false
     },
     {
-      "file": "components/result-studio/CompactResultNavigator.module.css",
+      "file": "components/artifact-core/CompactResultNavigator.module.css",
       "sel": ".secondaryActions button:hover",
       "addedBg": false
     },

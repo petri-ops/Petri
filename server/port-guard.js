@@ -1,6 +1,6 @@
 'use strict';
 
-// S-07（2026-12-19）：port-guard 本地化——后端不再 require 壳层包（host/packages/electron-backend）。
+// S-07（2026-12-19）：port-guard 本地化——后端不再 require 壳层包（vendor/electron-backend）。
 // 与 @petri/electron-backend/port-guard 同语义（bind-first fail-fast 的可测内核；零依赖仅 node:net、零副作用）。
 // bootstrap（server.js）在 require 任何业务模块之前先 tryBindPort：绑定成功 → 把持有的 net.Server
 // 作为 handle 交给 HTTP server（零竞窗）；绑定失败 → 调用方单行日志后 process.exit(PORT_IN_USE_EXIT_CODE)。

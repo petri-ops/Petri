@@ -1,9 +1,9 @@
 'use strict';
 
 const crypto = require('crypto');
-const { stableValue, stableStringify } = require('../../host/packages/kernel/lib/canonical-json.js');
+const { stableValue, stableStringify } = require('../../vendor/kernel/lib/canonical-json.js');
 const path = require('path');
-const { redactSensitiveValue } = require('../../host/packages/kernel/lib/redaction.js');
+const { redactSensitiveValue } = require('../../vendor/kernel/lib/redaction.js');
 
 // S-07：契约版本号单一登记在 libs/libcore/schema-versions（本模块仍原样导出）。
 const {

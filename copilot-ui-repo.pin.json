@@ -4,7 +4,7 @@
   "repo": "../petri-copilot-ui",
   "commit": "3c9a464c4453064b1a2f9445f18e673c939edced",
   "tag": "v0.1.0",
-  "packagesDir": "host/packages",
+  "packagesDir": "vendor",
   "packages": {
     "@petri/copilot-ui": "0.1.0"
   },

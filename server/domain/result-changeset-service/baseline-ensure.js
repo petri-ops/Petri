@@ -2,7 +2,7 @@
 'use strict';
 
 const path = require('path');
-const { stableStringify } = require('../../../host/packages/kernel/lib/canonical-json.js');
+const { stableStringify } = require('../../../vendor/kernel/lib/canonical-json.js');
 const {buildAuthoritativeWorkflowGraph} = require('../result-workflow-graph');
 const { validateResultStudioCandidate } = require('../result-plugin-validator');
 

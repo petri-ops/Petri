@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const reportPath = (args.find((a) => a.startsWith('--report=')) || '').split('=').slice(1).join('=')
   || path.join(ROOT, 'acceptance', 'agent-kernel-sdk-s1', 'KERNEL-SDK-S1.json');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
+const kernel = require(path.join(ROOT, 'vendor/kernel/index.js'));
 
 const checks = [];
 const gate = (name, ok, detail) => checks.push({ name, ok: Boolean(ok), detail: String(detail || '') });
@@ -137,17 +137,17 @@ gate('runtime_golden', runtimeResult.status === 'completed' && runtimeResult.out
 const hostAnchors = [
   ['server/db.js', 'packages/kernel/loop/loop-contract.js'],
   ['server/routes/harness/loop.js', 'packages/kernel/loop/loop-contract.js'],
-  ['host/packages/kernel-adapters/loop/post-turn.js', 'kernel/loop/loop-contract.js'],
-  ['host/packages/kernel-adapters/loop/run-persistence.js', 'kernel/loop/loop-checkpoint.js'],
+  ['vendor/kernel-adapters/loop/post-turn.js', 'kernel/loop/loop-contract.js'],
+  ['vendor/kernel-adapters/loop/run-persistence.js', 'kernel/loop/loop-checkpoint.js'],
   ['server/helpers/loop-orchestrator/provider-turn.js', 'packages/kernel/loop/loop-stall-resume.js'],
-  ['host/packages/kernel-adapters/loop/harness-integration.js', 'kernel/harness/harness-state.js'],
+  ['vendor/kernel-adapters/loop/harness-integration.js', 'kernel/harness/harness-state.js'],
   ['server/agent-tools/agent-tool-policy.js', 'packages/kernel/harness/approval-tiers.js'],
 ];
 const hostMissing = hostAnchors.filter(([rel, token]) => !read(rel).includes(token));
 const builder = read('electron-builder.yml');
 const afterPack = read('build/afterPack.js');
 gate('host_consumer_and_packaged_path', hostMissing.length === 0
-  && builder.includes('host/packages') && afterPack.includes('packages') && afterPack.includes('host'),
+  && builder.includes('vendor') && afterPack.includes('vendor'),
   `hostAnchors=${hostAnchors.length - hostMissing.length}/${hostAnchors.length} packagedCorePackages=true`);
 
 // 8. 内核文件清单
@@ -160,8 +160,8 @@ const walk = (dir) => {
     else if (full.endsWith('.js')) kernelFiles.push(path.relative(ROOT, full).split(path.sep).join('/'));
   }
 };
-walk(path.join(ROOT, 'host/packages/kernel'));
-gate('kernel_files_concentrated', kernelFiles.length >= 20 && kernelFiles.every((f) => f.startsWith('host/packages/kernel/')),
+walk(path.join(ROOT, 'vendor/kernel'));
+gate('kernel_files_concentrated', kernelFiles.length >= 20 && kernelFiles.every((f) => f.startsWith('vendor/kernel/')),
   `files=${kernelFiles.length}`);
 
 const evidence = {

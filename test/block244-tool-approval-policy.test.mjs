@@ -250,7 +250,7 @@ test('BLOCK-244 意图/侧边任务：审批信封携 intent 与 source=side-tas
 // 查，modeFor 错配即回落 allow=逐工具审批静默失效。HK-01：本段在旧实现
 // （store.tools[name] 单键直查）下必红。
 {
-  const providerNames = require(resolve(root, 'host/packages/kernel/agent/provider-tool-names.js'));
+  const providerNames = require(resolve(root, 'vendor/kernel/agent/provider-tool-names.js'));
   providerNames.registerCanonicalToolNames(['generate.image', 'workspace_exec']);
 }
 

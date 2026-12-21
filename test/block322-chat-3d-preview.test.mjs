@@ -70,7 +70,8 @@ test('UI-653 产物落地动作：结果面复用既有事件，3D 工作台走�
   assert.ok(card.includes('petriEvents.projectOpenArtifact'), '打开链唯一入口不变');
 
   const workspace = read('frontend/src/pages/project-workspace.tsx');
-  assert.ok(workspace.includes('petriEvents.model3dOpen'), '宿主必须订阅工作台打开事件');
+  const surfaceHook = read('frontend/src/pages/project-workspace/useWorkspaceSurfaceEvents.ts');
+  assert.ok(surfaceHook.includes('petriEvents.model3dOpen'), '宿主必须订阅工作台打开事件');
   assert.ok(workspace.includes('model3dOpenRequest'), '宿主必须把打开请求交给右栏');
 
   const openEffects = read('frontend/src/pages/project-workspace/useWorkspaceOpenEffects.ts');

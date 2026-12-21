@@ -30,7 +30,7 @@ test('kernel-repo pin gate：三仓 pin schema、包级符号链接与冻结哈�
   assert.equal(runtimeKitPin.repo, '../petri-runtime-kit');
   assert.match(runtimeKitPin.commit, /^[0-9a-f]{40}$/);
   assert.ok(runtimeKitPin.packages && Object.keys(runtimeKitPin.packages).length === 1);
-  const linkDir = path.join(ROOT, 'host', 'packages');
+  const linkDir = path.join(ROOT, 'vendor');
   assert.equal(fs.lstatSync(linkDir).isDirectory(), true);
   // 包级符号链接总数 = 所有 *-repo.pin.json 声明的包数之和（kernel 6 + host-sdk 7 + runtime-kit 1
   // + pack-kit 1 + shell-kit 2 + skill-kit 1 = 18；新独立仓建 pin 后自动计入）。

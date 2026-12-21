@@ -1,0 +1,12 @@
+✔ vendor/ 挂载点：19 个包级符号链接直挂，host/packages 不再存在 (1.936125ms)
+✔ pin 的 packagesDir 全部指向 vendor (2.155792ms)
+✔ 代码/配置/测试/CI/打包无 host/packages 残留（acceptance 历史证据除外） (497.368625ms)
+✔ vendor 布局下关键门禁通过（kernel-repo / copilot-ui / repo-isolation） (2267.767625ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2870.990417

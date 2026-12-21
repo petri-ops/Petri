@@ -9,7 +9,7 @@
  * localStorage 保留为快速启动缓存（服务端值优先）。
  *
  * BLOCK-203 W4a P2（runlist W4a）：校验与落点读写收归
- * `helpers/user-prefs.js`（形状真相在 `host/packages/shared-config/config-schema.js`
+ * `helpers/user-prefs.js`（形状真相在 `vendor/shared-config/config-schema.js`
  * 的 `user-prefs` 族），本文件只做 HTTP 翻译——此前这里自写 `sanitize` 是全仓第 N 份
  * 同构校验，也是"写了不存在的键不会被发现"的一条通道。
  */

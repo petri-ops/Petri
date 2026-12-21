@@ -26,8 +26,8 @@ Petri Desktop（格物）= Electron 壳 + 本地唯一业务后端 `petri-server
 | --- | --- | --- | --- |
 | A1 | 渲染层只经 `preload` / `desktopBridge.ts` 走 IPC 或直连 server，不直引 node/electron 内建 | 最小权限 + 可替换渲染栈 | `channels.js` 唯一注册表 + 双向守护测试 |
 | A2 | 壳层管装配与生命周期，不挡业务请求；主进程不在对话数据路径上 | 降低主进程成为瓶颈/单点 | 前端持 token 直连 server（REST + SSE），主进程只注入 `backendConfig` |
-| A3 | 单一真源：内核/SDK/运行时引擎源码在独立仓，`host/packages` 零副本挂载 | 多宿主复用 + 版本可追溯 | 包级符号链接 + `*-repo.pin.json` + pin gate；Windows 需 `core.symlinks true` |
-| A4 | `libs/`（Petri 自有共享库）与 `host/packages/`（宿主无关 SDK）分属两层 | 前者被 src 与 server 双边消费、允许 `PETRI_*`/electron 降级；后者须宿主无关 | `libs/libcore` + 2 个 `shared-*` 归项目根；`domain/governance/compat` 留 `server` |
+| A3 | 单一真源：内核/SDK/运行时引擎源码在独立仓，`vendor` 零副本挂载 | 多宿主复用 + 版本可追溯 | 包级符号链接 + `*-repo.pin.json` + pin gate；Windows 需 `core.symlinks true` |
+| A4 | `libs/`（Petri 自有共享库）与 `vendor/`（宿主无关 SDK）分属两层 | 前者被 src 与 server 双边消费、允许 `PETRI_*`/electron 降级；后者须宿主无关 | `libs/libcore` + 2 个 `shared-*` 归项目根；`domain/governance/compat` 留 `server` |
 | A5 | shared-backend 层彻底移除（2026-12-18） | 横切子库方案被依赖图否决（169 模块含 103 模块巨型连通块） | 纵向归位：`server` 子域 + `libs/`；无 pin/gate，历史仓不引用 |
 | A6 | SQLite 单写入方 + expand-contract 迁移 | 双端口切换期数据一致性 | 只允许 expand-only；`backups/` + `runtimes/snapshots/` |
 | A7 | 可判据的偏好项走预审闭环，观感零代签 | 用户偏好 canonical（2026-11-20） | `pending_human_eye` 不代签；`verified` 须实机证据 |
@@ -66,7 +66,7 @@ flowchart TB
   subgraph L3b["④ Petri 自有共享库 libs/（双边消费，允许宿主耦合）"]
     D1["libcore（22 JS + barrel）· shared-pack-assets · shared-telemetry"]
   end
-  subgraph L4["⑤ 内核与 SDK 层 host/packages/（19 包级符号链接 → 7 独立仓）"]
+  subgraph L4["⑤ 内核与 SDK 层 vendor/（19 包级符号链接 → 7 独立仓）"]
     E1["kernel 6 · host-sdk 7 · runtime-kit 1 · pack-kit 1 · shell-kit 2 · skill-kit 1 · copilot-ui 1"]
   end
   subgraph L5["⑥ 运行时层 @petri/runtime-kit"]
@@ -95,9 +95,9 @@ flowchart TB
 | ② 壳 | `src/main.js` + `src/main/*` + `src/ipc/*` + `src/preload.js` | `backend-proc-manager` / `owned-backend-supervisor`、CSP/权限/外链策略、自动更新、`runtime-*` adapter、`runtime-kit-loader` | Electron 生命周期与装配；后端 spawn/监管/排水；IPC；热切换与自进化控制面 |
 | ③ 服务 | `server`（Express） | `server.js`、`bootstrap.js`、`db.js`、`agent-runner`、`loop-orchestrator`、`agent-task-store`、`agent-tools/`、`mcp/registry.js`、`routes/`、`packs/`、`plugin-loader`、`kernel-protocol/`、`migrations` | 唯一本地业务后端：路由、Agent 循环、MCP 工具、审批审计、SQLite 持久化、插件/领域包加载 |
 | ④ 自有共享库 | `libs/` | `libcore`（22 JS + barrel）、`shared-pack-assets`、`shared-telemetry` | 被 src 与 server 双边消费的真共享内核与宿主共享包；不依赖 petri-server，允许宿主注入 |
-| ⑤ 内核与 SDK | 7 独立仓 → `host/packages/*` | kernel：`@petri/kernel`（Loop/Harness/Ports/State/Runtime）、`kernel-adapters`、`kernel-cli`、`kernel-sdk-ts`、`shared-config`、`std`；host-sdk：`host-protocol`/`host-run-state`/`host-policy`/`host-tools`/`host-runtime`/`host-sdk`/`host-executors` | 宿主无关 Agent 内核与协议/策略/工具/运行态 SDK；协议 v1 冻结 schema |
-| ⑥ 生态共享 | 4 独立仓 → `host/packages/*` | `@petri/pack-sdk`、`@petri/electron-backend`/`electron-security`、`@petri/skill-sdk`、`@petri/copilot-ui`（TS/TSX 源码包） | 领域包 SDK、壳层基建与安全基线、技能引擎核心、Copilot 共享 UI；零宿主字面量，经 adapter 注入 |
-| ⑦ 运行时 | `../petri-runtime-kit` → `host/packages/runtime-kit` | 10 引擎模块 + `defaults.js` + `index.js` + migration-lint | 版本槽、Ed25519 信任链 v2、槽构建器、feed 安装、双端口切换、自进化闭环；宿主 adapter 注入契约 |
+| ⑤ 内核与 SDK | 7 独立仓 → `vendor/*` | kernel：`@petri/kernel`（Loop/Harness/Ports/State/Runtime）、`kernel-adapters`、`kernel-cli`、`kernel-sdk-ts`、`shared-config`、`std`；host-sdk：`host-protocol`/`host-run-state`/`host-policy`/`host-tools`/`host-runtime`/`host-sdk`/`host-executors` | 宿主无关 Agent 内核与协议/策略/工具/运行态 SDK；协议 v1 冻结 schema |
+| ⑥ 生态共享 | 4 独立仓 → `vendor/*` | `@petri/pack-sdk`、`@petri/electron-backend`/`electron-security`、`@petri/skill-sdk`、`@petri/copilot-ui`（TS/TSX 源码包） | 领域包 SDK、壳层基建与安全基线、技能引擎核心、Copilot 共享 UI；零宿主字面量，经 adapter 注入 |
+| ⑦ 运行时 | `../petri-runtime-kit` → `vendor/runtime-kit` | 10 引擎模块 + `defaults.js` + `index.js` + migration-lint | 版本槽、Ed25519 信任链 v2、槽构建器、feed 安装、双端口切换、自进化闭环；宿主 adapter 注入契约 |
 | ⑧ 数据产物 | `userData/` + 项目 workspace + `acceptance/`/`docs/` | `petri.db`、`runtimes/`、`results/`、`acceptance/<pkg>/`、治理台账 | 状态、版本、证据与用户产物 |
 
 依赖方向：**上层可依赖下层，反向禁止**；`kernel` 严格零宿主依赖，`kernel-adapters` 只经显式依赖注入触达宿主；边界由 `gate:kernel-boundaries` 守护。
@@ -137,7 +137,7 @@ sequenceDiagram
 
 ### 5.3 运行时热更新与自进化
 
-- **版本槽**：`userData/runtimes/{slots/<version>, deps/<digest>, staging, snapshots, quarantine, current.json, runtime-state.json}`；壳与 server 都从活动槽解析代码与前端 `dist`（`PETRI_RUNTIME_ROOT`），打包态 loader 从 `Resources/host/packages/runtime-kit` 加载。
+- **版本槽**：`userData/runtimes/{slots/<version>, deps/<digest>, staging, snapshots, quarantine, current.json, runtime-state.json}`；壳与 server 都从活动槽解析代码与前端 `dist`（`PETRI_RUNTIME_ROOT`），打包态 loader 从 `Resources/vendor/runtime-kit` 加载。
 - **闭环**：信号（incident/lesson/指令）→ 隔离构建（`slot-builder` 产槽 + feed 签名）→ 校验（manifest 逐文件 sha256、迁移 expand-only 门禁、probe、隔离端口健康）→ 双端口切换（备用端口上线 → 切指针 → 旧进程按在途排空退役）→ 观察窗（达标保留；异常自动回滚 + 坏槽隔离）→ evidence 落盘。
 - **信任链 v2**：manifest/feed Ed25519 签名 + 公钥 pin + 撤销表；验签失败 fail-closed。
 - **复用边界**：引擎在 `@petri/runtime-kit`；Petri 仅保留 `runtime-hotswap-wiring.js`（adapter）、`src/ipc/hotswap.js`、`runtime-kit-loader.js` 与 10 个 2 行 shim。
@@ -149,7 +149,7 @@ sequenceDiagram
 ## 6. 部署视图
 
 - **开发**：`npm run dev`（Vite + Electron）；后端由壳 spawn，端口/token 注入；前端 HMR。
-- **打包**：`electron-builder.yml` 的 `extraResources` 复制 `./server`、`./libs → Resources/libs`、`../petri-*/packages → Resources/host/packages`、`./frontend/dist`、`resources/{skills,built-in-packs,runtime → Resources/}`；`build/afterPack.js` 断言 `Resources/libs/libcore/index.js` 并注入整棵 `libs`。
+- **打包**：`electron-builder.yml` 的 `extraResources` 复制 `./server`、`./libs → Resources/libs`、`../petri-*/packages → Resources/vendor`、`./frontend/dist`、`resources/{skills,built-in-packs,runtime → Resources/}`；`build/afterPack.js` 断言 `Resources/libs/libcore/index.js` 并注入整棵 `libs`。
 - **本地运行时**：`sidecars/`（`computer-use` Swift、`computer-use-windows` C#、`sand3d-runner`、`three-live-runner`）；`occt-import-js`/`sherpa-onnx-node` 等原生依赖随包。
 - **数据落点**：`userData/`（SQLite、版本槽、状态/证据）+ 项目 workspace；单机本地部署，不提供云端运行时/多租户。
 
@@ -158,7 +158,7 @@ sequenceDiagram
 ```mermaid
 flowchart TB
   ROOT[Petri 主仓 · 第一宿主]
-  ROOT -->|host/packages 包级符号链接| K["../petri-kernel · 6 包"]
+  ROOT -->|vendor 包级符号链接| K["../petri-kernel · 6 包"]
   ROOT --> HS["../petri-host-sdk · 7 包"]
   ROOT --> RT["../petri-runtime-kit · 1 包"]
   ROOT --> PK["../petri-pack-kit · 1 包"]
@@ -170,15 +170,15 @@ flowchart TB
 
 | 独立仓 | 包数 | Petri 挂载 | pin / 门禁（现读） |
 | --- | --- | --- | --- |
-| `../petri-kernel` | 6 | `host/packages/<pkg>` → `../../../petri-kernel/packages/<pkg>` | `kernel-repo.pin.json` @ `6cbe9751` + `gate:kernel-repo` |
-| `../petri-host-sdk` | 7 | `host/packages/host-*` → `../../../petri-host-sdk/packages/<pkg>` | `host-sdk-repo.pin.json` @ `827edd9c` + `gate:kernel-repo` |
-| `../petri-runtime-kit` | 1 | `host/packages/runtime-kit` | `runtime-kit-repo.pin.json` @ `672ada59`（v0.1.2）+ `gate:runtime-kit` |
-| `../petri-pack-kit` | 1 | `host/packages/pack-sdk` | `pack-kit-repo.pin.json` @ `d860f09a`（v0.1.0）+ `gate:pack-kit` |
-| `../petri-shell-kit` | 2 | `host/packages/electron-*` | `shell-kit-repo.pin.json` @ `fbfd9797`（v0.1.0）+ `gate:shell-kit` |
-| `../petri-skill-kit` | 1 | `host/packages/skill-sdk` | `skill-kit-repo.pin.json` @ `ef52271f`（v0.1.0）+ `gate:skill-kit` |
-| `../petri-copilot-ui` | 1 | `host/packages/copilot-ui` | `copilot-ui-repo.pin.json` @ `8184f446`（v0.1.0）+ `gate:copilot-ui` |
+| `../petri-kernel` | 6 | `vendor/<pkg>` → `../../../petri-kernel/packages/<pkg>` | `kernel-repo.pin.json` @ `6cbe9751` + `gate:kernel-repo` |
+| `../petri-host-sdk` | 7 | `vendor/host-*` → `../../../petri-host-sdk/packages/<pkg>` | `host-sdk-repo.pin.json` @ `827edd9c` + `gate:kernel-repo` |
+| `../petri-runtime-kit` | 1 | `vendor/runtime-kit` | `runtime-kit-repo.pin.json` @ `672ada59`（v0.1.2）+ `gate:runtime-kit` |
+| `../petri-pack-kit` | 1 | `vendor/pack-sdk` | `pack-kit-repo.pin.json` @ `d860f09a`（v0.1.0）+ `gate:pack-kit` |
+| `../petri-shell-kit` | 2 | `vendor/electron-*` | `shell-kit-repo.pin.json` @ `fbfd9797`（v0.1.0）+ `gate:shell-kit` |
+| `../petri-skill-kit` | 1 | `vendor/skill-sdk` | `skill-kit-repo.pin.json` @ `ef52271f`（v0.1.0）+ `gate:skill-kit` |
+| `../petri-copilot-ui` | 1 | `vendor/copilot-ui` | `copilot-ui-repo.pin.json` @ `8184f446`（v0.1.0）+ `gate:copilot-ui` |
 
-**统一流程**：独立仓改 → `npm run check` 绿 → 本地 commit + tag → 更新 Petri pin（commit + 冻结面 sha）→ 跑对应 pin gate；全部并入 `prebuild` 与 `closeout`。`host/packages` 为 19 个包级符号链接目录；CI/镜像按 kernel 先例用 `.provisioned-from-mirror.json` 供给。
+**统一流程**：独立仓改 → `npm run check` 绿 → 本地 commit + tag → 更新 Petri pin（commit + 冻结面 sha）→ 跑对应 pin gate；全部并入 `prebuild` 与 `closeout`。`vendor` 为 19 个包级符号链接目录；CI/镜像按 kernel 先例用 `.provisioned-from-mirror.json` 供给。
 **维护边界（2026-12-19，S-02 复核）**：`../petri-shell-kit` 维持独立仓（Electron 域、单消费者——仅壳层 `src/` 消费；不并入 `src/`）；**冻结新增**——包集合固定 2 包（`@petri/electron-backend` / `@petri/electron-security` @ 0.1.0）、exports 显式无通配，仅接受缺陷修复与安全修复；任何新增包 / 新增 exports 入口 / 新增能力须 owner 显式裁决，并走「独立仓改 → check → commit/tag → 更新 pin → pin gate」流程。机械守护：`gate:kit-boundary` + `gate:shell-kit` + HK-01 冻结包集断言（`test/cross-layer-stability-2026-12-19.test.mjs`）。
 **独立仓隔离与快照规则（2026-12-19，S-08）**：7 仓同层平级、零跨仓依赖，由 `gate:repo-isolation`（`scripts/repo-isolation-gate.mjs`，并入 closeout）机械守护——扫描 7 仓 `package.json` 与源码，禁跨仓 `@petri/*` 依赖/import 与 sibling 仓路径引用。host-sdk 的 vendored kernel 快照裁决（**R1 选 c**）：维持 self-contained 快照（`packages/vendor.lock.json` 声明 115 文件；白名单只认该范围，源码 sibling 引用唯一例外 `scripts/vendor-sync.mjs` 同步工具），**仅快照范围文件变更才需同步**——门禁逐文件比较 host-sdk 快照与 kernel pin 内容（local `git show <pin>:<rel>` / CI 供给态读 pin 产出的 `packages/`），快照范围外 kernel 变更（如 `kernel-adapters/routing/tool-router.js`）不要求重同步；同步流程：kernel 提交 → host-sdk `npm run vendor:sync` → `npm run check` → commit → 更新 `host-sdk-repo.pin.json`。
 **运行时宿主契约（ADR）**：`storeRoot` · `layout` · `runner` · `verification` · `hooks`；留宿主：wiring、IPC 注册、窗口/菜单/业务、preload `backendConfig`、loader。第二宿主样例 `examples/minimal-host` 证明可脱离 Petri 业务运行。

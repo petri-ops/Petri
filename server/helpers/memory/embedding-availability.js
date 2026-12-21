@@ -10,7 +10,7 @@
 
 const CREDENTIAL_REQUIRED_PROVIDERS = new Set(['deepseek', 'openai', 'anthropic', 'dashscope', 'dashscope-vision']);
 
-const { parseModelBinding, resolveModelCapabilities } = require('../../../host/packages/kernel/model/model-profile.js');
+const { parseModelBinding, resolveModelCapabilities } = require('../../../vendor/kernel/model/model-profile.js');
 
 function embeddingRoleAvailable(settings) {
   if (!settings || typeof settings !== 'object') return false;

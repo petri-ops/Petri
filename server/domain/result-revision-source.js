@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { isPathContained } = require('./project-run-layout');
 const { isSafeRelativePath } = require('./result-contracts');
-require('../../host/packages/kernel/lib/canonical-json.js');
+require('../../vendor/kernel/lib/canonical-json.js');
 const { resolveExecutionInputPath } = require('./execution-provenance');
 
 const MAX_SOURCE_BYTES = 2 * 1024 * 1024;

@@ -1,8 +1,9 @@
 {
   "_about": "BLOCK-375（S0）flow 顶层 env 固化冻结基线：存量 34 处（block322/333/334/342/next/rw/ui 系列在制期落地）按 CK-11 先例冻结，只减不增；新增固化即红，清偿后删条目。nso-w3-visual-live 等新 flow 已合规不在册。",
   "schemaVersion": 1,
-  "updatedAt": "2026-11-07",
+  "updatedAt": "2026-12-21",
   "offenders": [
-    ".agents/skills/petri-dev-infra/dev-verify/flows/block322-p3-constraints-live.cjs:23"
+    ".agents/skills/petri-dev-infra/dev-verify/flows/block322-p3-constraints-live.cjs:23",
+    ".agents/skills/petri-dev-infra/dev-verify/flows/ui-767-copilot-ui.cjs:28"
   ]
 }

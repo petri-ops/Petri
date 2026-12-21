@@ -482,7 +482,7 @@ exports.default = async function afterPack(context) {
   // 首启错误框。本轮已把静态 require 全量路由 resolveCore（dev=repo/core、
   // packaged=Resources/core）+ tripwire 防复发；注入 asar 内 core/ 是第二层兜底，
   // 让残留/新增的相对路径同样可解，不必逐处打补丁。
-  // 做法：extractAll → 注入 libs（libcore+shared-*）+ host/packages（纯 JS）
+  // 做法：extractAll → 注入 libs（libcore+shared-*）+ vendor（纯 JS）
   // → createPackageWithOptions 重写 asar（保留 *.node 的 unpack 规则）。
   // 本机无有效签名身份时 builder 会整段跳过 macOS 签名（日志 "skipped macOS
   // application code signing"），此时重打包过的 asar 会留下失效的 Electron
@@ -506,12 +506,12 @@ exports.default = async function afterPack(context) {
     if (fs.existsSync(unpackedDir)) {
       fs.rmSync(unpackedDir, { recursive: true, force: true });
     }
-    const srcCore = path.join(context.packager.projectDir, 'host');
+    const srcCore = path.join(context.packager.projectDir, 'vendor');
     fs.cpSync(path.join(context.packager.projectDir, 'libs'), path.join(staging, 'libs'), { recursive: true });
-    // host/packages 是目录，内含包级符号链接（kernel 6 包 → ../petri-kernel，host 6 包 → ../petri-host-sdk，runtime-kit 1 包 → ../petri-runtime-kit）：
+    // vendor 是目录，内含包级符号链接（kernel 6 包 → ../petri-kernel，host 6 包 → ../petri-host-sdk，runtime-kit 1 包 → ../petri-runtime-kit）：
     // 逐包按 realpath 复制真实目录内容，避免把指向宿主机路径的外部链接带进 asar（cpSync 的 dereference 对子项链接不落地）。
-    const srcPackages = path.join(srcCore, 'packages');
-    const dstPackages = path.join(staging, 'host', 'packages');
+    const srcPackages = srcCore;
+    const dstPackages = path.join(staging, 'vendor');
     fs.mkdirSync(dstPackages, { recursive: true });
     for (const entry of fs.readdirSync(srcPackages, { withFileTypes: true })) {
       const entryPath = path.join(srcPackages, entry.name);
@@ -568,7 +568,7 @@ exports.default = async function afterPack(context) {
   }
 
   // UPG-P2-04 包体瘦身：core 嵌套树去掉 source map / lockfile
-  prunePayloadTree(path.join(resourcesDir, 'host'));
+  prunePayloadTree(path.join(resourcesDir, 'vendor'));
 
   // RELEASE-PACK-CORE-DEPS / HK-01-R2 — 合并后完整性断言（fail-closed）：
   // postinstall 即使静默失败（v0.0.5 Windows CI 实况），此处也必红拦截坏包出厂。

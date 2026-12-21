@@ -40,7 +40,7 @@ process.on('exit', () => {
 
 const { decideIterationOutcome, MAX_VERIFY_RETRIES, VERIFY_VERDICTS } = require(
   path.join(ROOT, 'server/helpers/decision/loop-decision.js'));
-const { REASON_CODES } = require(path.join(ROOT, 'host/packages/kernel/loop/loop-contract.js'));
+const { REASON_CODES } = require(path.join(ROOT, 'vendor/kernel/loop/loop-contract.js'));
 const { createVerifyHost, createDecisionVerifier, detectRestartRequired, VERIFY_KINDS } = require(
   path.join(ROOT, 'server/helpers/devtools/verify-host.js'));
 const { createCheckpointHost } = require(

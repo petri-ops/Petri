@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../host/packages/std/is-plain-object');
+const { isPlainObject } = require('../../vendor/std/is-plain-object');
 
 /**
  * helpers/user-prefs.js — 多端用户偏好（主题/字号/强调色）落点单源（BLOCK-203 W4a P2）。
@@ -18,14 +18,14 @@ const { isPlainObject } = require('../../host/packages/std/is-plain-object');
  *
  * 新增的只有一件事：**未知键 fail-closed**。此前 `sanitize` 静默丢掉未注册键，写侧于是永远
  * 发现不了"你在写一个不存在的键"——这正是 BLOCK-199 §0.2 那族缺陷的共同形状。
- * 形状真相在 `host/packages/shared-config/config-schema.js` 的 `user-prefs` 族，本模块不复制域值。
+ * 形状真相在 `vendor/shared-config/config-schema.js` 的 `user-prefs` 族，本模块不复制域值。
  */
 
 const fs = require('fs');
 const path = require('node:path');
-const schema = require('../../host/packages/shared-config/config-schema.js');
+const schema = require('../../vendor/shared-config/config-schema.js');
 const dataPaths = require('../../libs/libcore/data-paths.js');
-const { atomicWriteJson } = require('../../host/packages/std/atomic-file');
+const { atomicWriteJson } = require('../../vendor/std/atomic-file');
 
 const FAMILY = 'user-prefs';
 const FILENAME = 'user-prefs.json';

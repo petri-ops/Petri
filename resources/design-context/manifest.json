@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generator": "node scripts/c53-design-baseline.mjs",
   "sourceCommit": "28497895b21ca2b38bca5bc6db616efa546b2548",
-  "generatedAt": "2026-12-16T07:51:26.004Z",
+  "generatedAt": "2026-12-21T08:48:05.941Z",
   "note": "模型可读设计上下文包；由 collector 从 canonical 真源派生，被 test/c53-design-context-pack.test.mjs 锚定。files=自有 design-context.json + 各外部条目（合并保留，不整写）。",
   "files": [
     {
@@ -31,7 +31,7 @@
     },
     {
       "path": "human-eye-closeout.json",
-      "sha256": "f7558287f51ff9d411d1682503397cbac007bc596bb5c8e325a90364051f94cf"
+      "sha256": "b9c412017d6acf8ed490259414e5f469012f86786a08a8b3f8dacc1405240b66"
     },
     {
       "path": "assistant-ui-pattern.json",

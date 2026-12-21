@@ -13,14 +13,14 @@
  * llm-client 等拼装件）。
  */
 
-const { noStreamSubscriber } = require('../../../host/packages/kernel/agent/no-stream-subscriber.js');
-const agentTaskLifecycle = require('../../../host/packages/kernel/agent/agent-task-lifecycle.js');
+const { noStreamSubscriber } = require('../../../vendor/kernel/agent/no-stream-subscriber.js');
+const agentTaskLifecycle = require('../../../vendor/kernel/agent/agent-task-lifecycle.js');
 const path = require('node:path');
 
 const express = require('express');
 
 // BLOCK-81 P1 — 思考档位归一（中性档位词表与映射内核同源）
-const { normalizeThinkingLevel } = require('../../../host/packages/kernel-adapters/providers/thinking-level.js');
+const { normalizeThinkingLevel } = require('../../../vendor/kernel-adapters/providers/thinking-level.js');
 const reasoningConfig = require('../../helpers/config/reasoning-config');
 const dbMod = require('../../db');
 const convSync = require('../../helpers/conversations');

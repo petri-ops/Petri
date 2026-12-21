@@ -2,7 +2,7 @@
 /**
  * gate:copilot-ui — 校验 Petri 对本地独立仓 petri-copilot-ui 的 pin 与单源挂载（MAIN-REPO-EXTRACT E5）。
  * 约束：不建远端、不发布；本地 Git 版本控制；与 kernel/host-sdk/runtime-kit/pack-kit/shell-kit/skill-kit 一致：
- * host/packages/copilot-ui 为包级符号链接指向 ../petri-copilot-ui/packages/copilot-ui。
+ * vendor/copilot-ui 为包级符号链接指向 ../petri-copilot-ui/packages/copilot-ui。
  * 校验项：pin schema、仓库 HEAD == pin.commit 且工作区干净（或镜像供给标记）、
  * packages/copilot-ui/package.json 与 versions.json 版本一致、符号链接指向正确、
  * packages/copilot-ui/src 冻结面 sha256 一致。
@@ -107,7 +107,7 @@ if (pin) {
     }
   }
 
-  const linkPath = path.join(ROOT, pin.packagesDir || 'host/packages', 'copilot-ui');
+  const linkPath = path.join(ROOT, pin.packagesDir || 'vendor', 'copilot-ui');
   try {
     const stat = fs.lstatSync(linkPath);
     if (!stat.isSymbolicLink()) fail(`${path.relative(ROOT, linkPath)} 不是符号链接`);
@@ -117,7 +117,7 @@ if (pin) {
       if (realLink !== realRepo) fail(`${path.relative(ROOT, linkPath)} 指向 ${realLink}，期望 ${realRepo}`);
     }
   } catch (error) {
-    fail(`校验 ${pin.packagesDir || 'host/packages'}/copilot-ui 失败: ${error && error.message ? error.message : String(error)}`);
+    fail(`校验 ${pin.packagesDir || 'vendor'}/copilot-ui 失败: ${error && error.message ? error.message : String(error)}`);
   }
 }
 

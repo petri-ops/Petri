@@ -4,7 +4,7 @@
  * FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-09：模块归位为 src/_skill-runtime-status.js
  * （导出 mapSkillRuntimeStatus，文件名随 src/main/ 同批 kebab-case）后补回单测——
  * 旧的同名下划线测试文件已在历史清理中出库，映射一度无测试守护。
- * 9 状态来源：host/packages/skill-sdk/src/runtime.js EXECUTION_STATES（只读对照，不改挂载包）。
+ * 9 状态来源：vendor/skill-sdk/src/runtime.js EXECUTION_STATES（只读对照，不改挂载包）。
  */
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';

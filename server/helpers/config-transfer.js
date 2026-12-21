@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../host/packages/std/is-plain-object');
+const { isPlainObject } = require('../../vendor/std/is-plain-object');
 
 /**
  * helpers/config-transfer.js — 设置全景导出 / 导入 / 按区重置（BLOCK-201 W2）。
@@ -21,7 +21,7 @@ const { isPlainObject } = require('../../host/packages/std/is-plain-object');
 
 const fs = require('fs');
 
-const schema = require('../../host/packages/shared-config/config-schema.js');
+const schema = require('../../vendor/shared-config/config-schema.js');
 const flags = require('./feature-flags');
 const decisions = require('./decision-config');
 const aiSettings = require('./ai-settings');

@@ -43,7 +43,7 @@
 
 输入：`sourceRoot`（仓库根或打包 `Resources` 等价树）、`runtimeRoot`（storeRoot）、`version`、可选 `outDir`。
 产物：
-- 槽内容镜像打包态运行时树：`host/server`（排除 node_modules/test/db/map/log）、`host/shared-backend`、`host/shared-packages`、`host/packages`（解引用真实包目录）、`src`（后端相对 require `../../src/main/env-coordinator` 所需）、`frontend/dist`。
+- 槽内容镜像打包态运行时树：`host/server`（排除 node_modules/test/db/map/log）、`host/shared-backend`、`host/shared-packages`、`vendor`（解引用真实包目录）、`src`（后端相对 require `../../src/main/env-coordinator` 所需）、`frontend/dist`。
 - manifest schema v1（自动计算 `protocolSchemaSha256`、`depsDigest`、`files[]`），`stageSlot` + `markVerified`。
 - 依赖树：`deps/<depsDigest>/node_modules`（逐项链接合并 core 嵌套树 + 根生产依赖），槽内 `host/server/node_modules` 与 `runtimeRoot/node_modules` 指向它。
 - 可选 feed 包：`<outDir>/<version>/{runtime.manifest.json, runtime.tar.gz, feed.json}`，可直接由 P5 `installFromFeed` 安装。

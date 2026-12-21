@@ -5,7 +5,7 @@
 // 经接缝参数传入（调用点同步穿参），函数体逐字未动。
 
 const { execFile } = require('child_process');
-const logger = require('../../../host/packages/kernel-adapters/lib/logger.js');
+const logger = require('../../../vendor/kernel-adapters/lib/logger.js');
 const { publishJobTerminalState } = require('../../helpers/observability/job-events');
 const { ARTIFACT_SCHEMA_VERSION } = require('../../../libs/libcore/schema-versions');
 const { decodeRDeparseManifest } = require('../../domain/r-deparse-decode');
@@ -16,7 +16,7 @@ const {
   releaseActiveToolJob,
 } = require('../../helpers/tools-executor/active-job');
 const { resolveLifecycleDurations } = require('../../helpers/process-lifecycle');
-const { activeToolJobs, countActiveUserToolJobs, notifyScheduler } = require('../../../host/packages/kernel/task/tool-job-lifecycle-registry.js');
+const { activeToolJobs, countActiveUserToolJobs, notifyScheduler } = require('../../../vendor/kernel/task/tool-job-lifecycle-registry.js');
 // 装置层（心跳/硬超时）直接走 better-sqlite3 原句柄；db 参数是高层模块。
 let lifecycleDb = null;
 try {

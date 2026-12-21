@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../../host/packages/std/is-plain-object');
+const { isPlainObject } = require('../../../vendor/std/is-plain-object');
 
 // BLOCK-179 — 正文工具块修复提升：候选扫描 + fail-closed 提升决策。
 //

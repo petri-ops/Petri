@@ -1,11 +1,11 @@
 'use strict';
 
-const { isPlainObject } = require('../../host/packages/std/is-plain-object');
+const { isPlainObject } = require('../../vendor/std/is-plain-object');
 
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const { redactSensitiveValue } = require('../../host/packages/kernel/lib/redaction.js');
+const { redactSensitiveValue } = require('../../vendor/kernel/lib/redaction.js');
 const { ARTIFACT_SCHEMA_VERSION, REPLAY_PACKAGE_VERSION } = require('../../libs/libcore/schema-versions');
 const {
   stableStringify,

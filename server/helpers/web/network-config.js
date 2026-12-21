@@ -20,7 +20,7 @@ const path = require('path');
 const {
   commitGuard,
   findEntryByPath,
-} = require('../../../host/packages/shared-config/config-schema.js');
+} = require('../../../vendor/shared-config/config-schema.js');
 
 const FAMILY = 'network';
 const STORE_FILENAME = 'network.json';

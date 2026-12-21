@@ -17,14 +17,14 @@ const readJson = (rel) => JSON.parse(read(rel));
 const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
 const PACKAGES = [
-  { dir: 'host/packages/kernel', version: '0.3.0' },
-  { dir: 'host/packages/kernel-adapters', version: '0.3.0' },
-  { dir: 'host/packages/kernel-cli', version: '0.2.0' },
-  { dir: 'host/packages/kernel-sdk-ts', version: '1.0.0-preview.2' },
+  { dir: 'vendor/kernel', version: '0.3.0' },
+  { dir: 'vendor/kernel-adapters', version: '0.3.0' },
+  { dir: 'vendor/kernel-cli', version: '0.2.0' },
+  { dir: 'vendor/kernel-sdk-ts', version: '1.0.0-preview.2' },
 ];
 
 test('S10 包级 semver + private 边界 + kernel/SDK 运行时版本单源一致', () => {
-  const kernel = require(path.join(ROOT, 'host/packages/kernel/index.js'));
+  const kernel = require(path.join(ROOT, 'vendor/kernel/index.js'));
   for (const entry of PACKAGES) {
     const pkg = readJson(`${entry.dir}/package.json`);
     assert.match(pkg.version, SEMVER, `${entry.dir} version 必须 semver`);
@@ -33,12 +33,12 @@ test('S10 包级 semver + private 边界 + kernel/SDK 运行时版本单源一�
     assert.equal(pkg.license, 'MIT');
     assert.equal(pkg.author, 'Petri');
   }
-  const kernelPkg = readJson('host/packages/kernel/package.json');
+  const kernelPkg = readJson('vendor/kernel/package.json');
   assert.equal(kernel.KERNEL_VERSION, kernelPkg.version, 'KERNEL_VERSION 必须从 package.json 单源读取');
   assert.equal(kernel.KERNEL_CONTRACT_VERSION, 1);
-  const sdkPkg = readJson('host/packages/kernel-sdk-ts/package.json');
+  const sdkPkg = readJson('vendor/kernel-sdk-ts/package.json');
   assert.equal(kernel.sdk.SDK_VERSION, sdkPkg.version, 'SDK_VERSION 必须与 @petri/kernel-sdk package.json 一致');
-  assert.ok(read('host/packages/kernel/README.md').includes(`SDK \`${sdkPkg.version}\``));
+  assert.ok(read('vendor/kernel/README.md').includes(`SDK \`${sdkPkg.version}\``));
 });
 
 test('S10 包级 CHANGELOG（Keep a Changelog）在场且包含当前版本', () => {
@@ -65,14 +65,14 @@ test('S10 不执行对外发布：包保持 private、无 publishConfig、构建
   }
   const builder = read('electron-builder.yml');
   assert.match(builder, /from:\s*\.\.\/petri-kernel\/packages/);
-  assert.match(builder, /to:\s*host\/packages/);
+  assert.match(builder, /to:\s*vendor/);
   for (const entry of PACKAGES) {
     const pkg = readJson(`${entry.dir}/package.json`);
     assert.ok(pkg.private === true, '所有 kernel 生态包必须保持 private');
   }
 });
 
-test('S10 模拟 packaged 布局与配置门禁：host/packages 进入 extraResources、afterPack 核心依赖断言在场', () => {
+test('S10 模拟 packaged 布局与配置门禁：vendor 进入 extraResources、afterPack 核心依赖断言在场', () => {
   const run = spawnSync(process.execPath, [path.join(ROOT, 'scripts/kernel-packaged-layout-check.mjs'), '--json'], {
     cwd: ROOT,
     encoding: 'utf8',
@@ -90,7 +90,7 @@ test('S10 模拟 packaged 布局与配置门禁：host/packages 进入 extraReso
   assert.ok(afterPack.includes('coreEntrypoint'));
 });
 
-test('S10 真实打包产物（存在时）Resources/host/packages 与宿主薄 binder 加载正常', (t) => {
+test('S10 真实打包产物（存在时）Resources/vendor 与宿主薄 binder 加载正常', (t) => {
   const appPath = path.join(ROOT, 'dist', 'mac-arm64', 'Petri.app');
   if (!fs.existsSync(appPath)) {
     t.skip('dist/mac-arm64/Petri.app 不存在（当前 checkout 未构建安装包）');
