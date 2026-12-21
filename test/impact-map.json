@@ -10306,6 +10306,19 @@
       "commands": [
         "ui-audit"
       ]
+    },
+    {
+      "id": "phase3-a1-silent-catch-2026-12-21",
+      "note": "PHASE3-A1-SILENT-CATCH：A1 静默吞错扩面全量清零（剩余 60 处/18 文件 A 类 fail-soft 注释留因；基线 60→0）；契约=test/silent-catch-expansion.test.mjs；证据 acceptance/a1-silent-catch-expansion-2026-12-21/。",
+      "patterns": [
+        "test/silent-catch-expansion.test.mjs",
+        "acceptance/a1-silent-catch-expansion-2026-12-21/**",
+        "test/silent-catch-baseline.json"
+      ],
+      "tests": [
+        "test/silent-catch-expansion.test.mjs"
+      ],
+      "commands": []
     }
   ]
 }

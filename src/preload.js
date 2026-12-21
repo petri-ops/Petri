@@ -86,7 +86,7 @@ contextBridge.exposeInMainWorld('petriAgentFlags', {
 ipcRenderer.on('app:soft-refresh', () => {
   try {
     window.dispatchEvent(new CustomEvent('petri:soft-refresh'));
-  } catch {}
+  } catch { /* fail-soft: soft-refresh 事件派发尽力而为 */ }
 });
 
 // ============================================================

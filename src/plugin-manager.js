@@ -126,13 +126,13 @@ async function installContentPlugin(pluginId, plugin, platform, onProgress) {
       const actualHash = await streamingSha256(zipPath);
       const expected = String(artifact.sha256).replace(/^sha256:/i, '').trim().toLowerCase();
       if (actualHash !== expected) {
-        try { fs.unlinkSync(zipPath); } catch {}
+        try { fs.unlinkSync(zipPath); } catch { /* fail-soft: 校验失败后清理临时 zip 尽力而为 */ }
         throw new Error(`SHA-256 mismatch for content-plugin ${pluginId}`);
       }
     }
     if (fs.existsSync(pluginDir)) fs.rmSync(pluginDir, { recursive: true, force: true });
     await extractZipFile(zipPath, pluginDir);
-    try { fs.unlinkSync(zipPath); } catch {}
+    try { fs.unlinkSync(zipPath); } catch { /* fail-soft: 解压后清理临时 zip 尽力而为 */ }
     const entries = fs.readdirSync(pluginDir);
     if (entries.length === 1 && fs.statSync(path.join(pluginDir, entries[0])).isDirectory() && !fs.existsSync(path.join(pluginDir, 'plugin.json'))) {
       const nested = path.join(pluginDir, entries[0]);
@@ -186,7 +186,7 @@ async function installRuntime(pluginId, plugin, platform, onProgress) {
   if (typeof artifact.sizeBytes === 'number' && artifact.sizeBytes > 0) {
     const actualSize = fs.statSync(zipPath).size;
     if (actualSize !== artifact.sizeBytes) {
-      try { fs.unlinkSync(zipPath); } catch {}
+      try { fs.unlinkSync(zipPath); } catch { /* fail-soft: 尺寸不符清理临时 zip 尽力而为 */ }
       throw new Error(`Size mismatch for runtime ${pluginId}: expected ${artifact.sizeBytes}, actual ${actualSize}`);
     }
   }
@@ -195,14 +195,14 @@ async function installRuntime(pluginId, plugin, platform, onProgress) {
     const actualHash = await streamingSha256(zipPath);
     const expected = String(artifact.sha256).replace(/^sha256:/i, '').trim().toLowerCase();
     if (actualHash !== expected) {
-      try { fs.unlinkSync(zipPath); } catch {}
+      try { fs.unlinkSync(zipPath); } catch { /* fail-soft: 校验失败清理临时 zip 尽力而为 */ }
       throw new Error(`SHA-256 mismatch for runtime ${pluginId} on ${platform}`);
     }
   }
 
   if (fs.existsSync(runtimeDir)) fs.rmSync(runtimeDir, { recursive: true, force: true });
   await extractZipFile(zipPath, runtimeDir);
-  try { fs.unlinkSync(zipPath); } catch {}
+  try { fs.unlinkSync(zipPath); } catch { /* fail-soft: 解压后清理临时 zip 尽力而为 */ }
 
   const entries = fs.readdirSync(runtimeDir);
   if (entries.length === 1 && fs.statSync(path.join(runtimeDir, entries[0])).isDirectory() && !fs.existsSync(path.join(runtimeDir, 'bin'))) {
@@ -274,14 +274,14 @@ async function installFigcodePack(pluginId, plugin, platform, onProgress) {
     const actualHash = await streamingSha256(zipPath);
     const expected = String(artifact.sha256).replace(/^sha256:/i, '').trim().toLowerCase();
     if (actualHash !== expected) {
-      try { fs.unlinkSync(zipPath); } catch {}
+      try { fs.unlinkSync(zipPath); } catch { /* fail-soft: 校验失败清理临时 zip 尽力而为 */ }
       throw new Error(`SHA-256 mismatch for figcode-pack ${pluginId}`);
     }
   }
 
   if (fs.existsSync(pluginDir)) fs.rmSync(pluginDir, { recursive: true, force: true });
   await extractZipFile(zipPath, pluginDir);
-  try { fs.unlinkSync(zipPath); } catch {}
+  try { fs.unlinkSync(zipPath); } catch { /* fail-soft: 解压后清理临时 zip 尽力而为 */ }
 
   const entries = fs.readdirSync(pluginDir);
   if (entries.length === 1 && fs.statSync(path.join(pluginDir, entries[0])).isDirectory() && !fs.existsSync(path.join(pluginDir, 'plugin.json'))) {
@@ -395,7 +395,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
       const actualHash = await streamingSha256(zipPath);
       const expected = String(artifact.sha256).replace(/^sha256:/i, '').trim().toLowerCase();
       if (actualHash !== expected) {
-        try { fs.unlinkSync(zipPath); } catch {}
+        try { fs.unlinkSync(zipPath); } catch { /* fail-soft: 校验失败清理临时 zip 尽力而为 */ }
         const e = new Error(`SHA-256 mismatch for ${pluginId}`);
         e.code = 'CHECKSUM_MISMATCH';
         e.expected = expected;
@@ -406,7 +406,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
 
     if (fs.existsSync(pluginDir)) fs.rmSync(pluginDir, { recursive: true, force: true });
     await extractZipFile(zipPath, pluginDir);
-    try { fs.unlinkSync(zipPath); } catch {}
+    try { fs.unlinkSync(zipPath); } catch { /* fail-soft: 解压后清理临时 zip 尽力而为 */ }
 
     const entries = fs.readdirSync(pluginDir);
     if (entries.length === 1 && fs.statSync(path.join(pluginDir, entries[0])).isDirectory() && !fs.existsSync(path.join(pluginDir, 'plugin.json'))) {

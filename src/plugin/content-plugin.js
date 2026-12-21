@@ -61,7 +61,7 @@ function listContentPluginDocs(pluginId) {
           let raw = '';
           try {
             raw = fs.readFileSync(fullPath, 'utf8');
-          } catch {}
+          } catch { /* fail-soft: 插件资源读取失败跳过 */ }
           items.push({
             id: `${pluginId}/${docId}`,
             title: extractMdTitle(raw) || docId,

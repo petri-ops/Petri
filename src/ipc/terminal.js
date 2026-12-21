@@ -96,7 +96,7 @@ function setupTerminalIpc({ mainWindow, getProcs, getLogDir, readLogTail } = {})
     sessions.delete(sessionId);
     try {
       session.proc.kill();
-    } catch {}
+    } catch { /* fail-soft: 会话关闭时尽力 kill 子进程 */ }
     session.disposeData?.dispose();
     session.disposeExit?.dispose();
     return true;
@@ -380,7 +380,7 @@ function setupTerminalIpc({ mainWindow, getProcs, getLogDir, readLogTail } = {})
     if (event && event.defaultPrevented) return;
     try {
       killAllSessions();
-    } catch {}
+    } catch { /* fail-soft: 退出时尽力回收全部会话 */ }
   });
 }
 

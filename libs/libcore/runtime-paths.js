@@ -45,7 +45,7 @@ function findExecutableOnPath(names, envPath = process.env.PATH || '') {
       try {
         fs.accessSync(full, fs.constants.X_OK);
         return full;
-      } catch {}
+      } catch { /* fail-soft: 可执行探测失败继续下一候选 */ }
     }
   }
   return null;
@@ -63,7 +63,7 @@ function getPythonSitePackagesDir(runtimeHome) {
           candidates.push(path.join(libDir, entry.name, 'site-packages'));
         }
       }
-    } catch {}
+    } catch { /* fail-soft: 路径枚举失败忽略 */ }
   }
 
   for (const candidate of candidates) {

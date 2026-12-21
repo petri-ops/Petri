@@ -46,7 +46,7 @@ function resolveLocalDirName(app, fs) {
   try {
     const legacy = require("path").join(app.getPath("documents"), BRAND.LEGACY_LOCAL_DIR_NAME);
     if (fsMod.existsSync(legacy)) return BRAND.LEGACY_LOCAL_DIR_NAME;
-  } catch {}
+  } catch { /* fail-soft: 旧数据目录探测失败回落默认 */ }
   return BRAND.LOCAL_DIR_NAME;
 }
 

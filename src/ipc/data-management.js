@@ -43,10 +43,10 @@ function setupDataManagementIpc() {
           else if (entry.isFile()) {
             try {
               total += fs.statSync(full).size;
-            } catch {}
+            } catch { /* fail-soft: 统计单文件体积失败按 0 计 */ }
           }
         }
-      } catch {}
+      } catch { /* fail-soft: 目录遍历失败跳过不可读项 */ }
     };
     walk(dir);
     return total;
@@ -75,14 +75,14 @@ function setupDataManagementIpc() {
       if (fs.existsSync(dbPath)) {
         try {
           breakdown["petri.db"] = fs.statSync(dbPath).size;
-        } catch {}
+        } catch { /* fail-soft: db 体积探测失败忽略 */ }
       }
       // ai-settings.json 等
       const aiPath = path.join(dataDir, "ai-settings.json");
       if (fs.existsSync(aiPath)) {
         try {
           breakdown["ai-settings.json"] = fs.statSync(aiPath).size;
-        } catch {}
+        } catch { /* fail-soft: ai-settings 体积探测失败忽略 */ }
       }
       const total = Object.values(breakdown).reduce((a, b) => a + b, 0);
       const labels = {};

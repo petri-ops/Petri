@@ -77,7 +77,7 @@ function createDesktopShell({
           if (resolved && require('node:fs').existsSync(resolved)) return resolved;
         }
       }
-    } catch {}
+    } catch { /* fail-soft: 外壳初始化清理尽力而为 */ }
     for (const name of candidates) {
       const candidate = path.join(__dirname, '..', '..', 'icons', name);
       if (require('node:fs').existsSync(candidate)) return candidate;
@@ -113,7 +113,7 @@ function createDesktopShell({
 
   function destroyTray() {
     if (!tray) return;
-    try { tray.destroy(); } catch {}
+    try { tray.destroy(); } catch { /* fail-soft: 托盘销毁尽力而为 */ }
     tray = null;
   }
 
@@ -212,7 +212,7 @@ function createDesktopShell({
               kind: payload && payload.kind,
               conversationId: (payload && payload.conversationId) || null,
             });
-          } catch {}
+          } catch { /* fail-soft: 通知发送尽力而为 */ }
         }
       });
       notification.show();
@@ -241,7 +241,7 @@ function createDesktopShell({
   function approveAndQuit() {
     allowQuit = true;
     clearQuitFlow();
-    try { app.quit(); } catch {}
+    try { app.quit(); } catch { /* fail-soft: 退出流程尽力而为 */ }
   }
 
   function nativeQuitFallback(summary) {

@@ -141,3 +141,12 @@
 - UI-521 判据审定 verified（非可见 UI 面）；UI-723/719/725/513 实机 flow `ui-debt-live` 判据 PASS（11/11）；UI-534 判据审定 + 实机空态（带 server policy 控件实机腿不可达如实登记）。
 - `npm run ui:audit:triage`：verified 530 / closed 19 / **债 0**；证据 `acceptance/ui-debt-clearance-2026-12-21/`。
 - 下一步 Phase 3（产品候选：A1 扩面 / B2 间距 token / 视觉逐屏改版 / A5 U 类 / 设置 B1b / BIO-7·PL-7 池）。
+
+### Phase 3 · 产品与能力候选（部分完成；余项待 owner 方向/裁决）
+
+- P3-1 A1 静默吞错扩面：**已完成**（60 处/18 文件全量清零，基线 60→0，gate:silent-catch PASS；证据 `acceptance/a1-silent-catch-expansion-2026-12-21/`）。
+- P3-2 B2 间距 token 收尾：维持观察（repair-roadmap W11-05 2026-12-09 已裁「观察维持」；无新触发条件）。
+- P3-3 视觉逐屏改版（L）：需 owner 设计方向/标准，未开工。
+- P3-4 A5 外部监督器 U 类：`acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md` 仍 pending_user_ruling（待 owner 裁做/不做）。
+- P3-5 设置 B1b（10 处落点收编）：需 owner 裁决是否立项（跨 user-prefs/mcp-settings/skill-prefs/窗口态/localStorage/site_settings 收编，回归面大）。
+- P3-6 BIO-7 / PL-7 候选池：需 owner 方向裁决。

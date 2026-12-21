@@ -22,7 +22,7 @@ function downloadFile(url, destPath, onProgress) {
         file.close();
         try {
           fs.unlinkSync(destPath);
-        } catch {}
+        } catch { /* fail-soft: 临时文件清理尽力而为 */ }
         return reject(new Error(`下载失败: HTTP ${res.statusCode}`));
       }
       const total = parseInt(res.headers['content-length'] || '0', 10);
@@ -42,7 +42,7 @@ function downloadFile(url, destPath, onProgress) {
       file.close();
       try {
         fs.unlinkSync(destPath);
-      } catch {}
+      } catch { /* fail-soft: 临时文件清理尽力而为 */ }
       reject(e);
     });
     req.on('timeout', () => {
@@ -115,7 +115,7 @@ function dirSize(dir) {
       try {
         if (e.isDirectory()) walk(p);
         else if (e.isFile()) total += fs.statSync(p).size;
-      } catch {}
+      } catch { /* fail-soft: 目录体积统计跳过不可读项 */ }
     }
   };
   walk(dir);

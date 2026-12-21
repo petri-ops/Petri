@@ -60,7 +60,7 @@ let forwardToContentWindowRef = null;
 function forwardToContentWindow(contentId, channel, payload) {
   try {
     forwardToContentWindowRef?.(contentId, channel, payload);
-  } catch {}
+  } catch { /* fail-soft: 内容窗事件转发尽力而为 */ }
 }
 
 function setupWindowManagerIpc({
@@ -85,7 +85,7 @@ function setupWindowManagerIpc({
       try {
         await fs.promises.mkdir(path.dirname(statePath()), { recursive: true });
         await fs.promises.writeFile(statePath(), JSON.stringify(serialized));
-      } catch {}
+      } catch { /* fail-soft: 窗口状态落盘尽力而为（下次启动重建） */ }
     });
   };
 
@@ -181,7 +181,7 @@ function setupWindowManagerIpc({
         h: bounds.height,
         displayId: displayIdForBounds(bounds),
       });
-    } catch {}
+    } catch { /* fail-soft: displayId 探测失败不影响窗口创建 */ }
   };
 
   const scheduleGeometryRecord = (rec) => {
@@ -203,7 +203,7 @@ function setupWindowManagerIpc({
         ? image.resize({ width: THUMBNAIL_WIDTH })
         : image;
       thumbnails.set(rec.id, scaled.toDataURL());
-    } catch {}
+    } catch { /* fail-soft: 缩略图采集失败跳过该窗 */ }
   };
 
   // ── Window factory ────────────────────────────────────────────
@@ -218,7 +218,7 @@ function setupWindowManagerIpc({
     for (const win of targets) {
       try {
         win.webContents.send(CHANNELS.window.stateChanged, payload);
-      } catch {}
+      } catch { /* fail-soft: stateChanged 广播尽力而为 */ }
     }
   };
 
@@ -267,7 +267,7 @@ function setupWindowManagerIpc({
       win.setAlwaysOnTop(true, "floating");
       win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: false });
       win.setIgnoreMouseEvents(true, { forward: true });
-    } catch {}
+    } catch { /* fail-soft: 全工作区/鼠标穿透设置尽力而为 */ }
     rec = { id: RAIL_CONTENT_ID, win, expectingClose: false, geometryTimer: null };
     windows.set(RAIL_CONTENT_ID, rec);
     // 轨道无 ×（plan §4.1）；任何 close 请求一律隐藏，不销毁
@@ -294,14 +294,14 @@ function setupWindowManagerIpc({
       if (rec && !rec.win.isDestroyed()) {
         try {
           rec.win.showInactive();
-        } catch {}
+        } catch { /* fail-soft: showInactive 尽力而为 */ }
       }
     } else {
       const rec = windows.get(RAIL_CONTENT_ID);
       if (rec && !rec.win.isDestroyed()) {
         try {
           rec.win.hide();
-        } catch {}
+        } catch { /* fail-soft: hide 尽力而为 */ }
       }
     }
   };
@@ -312,7 +312,7 @@ function setupWindowManagerIpc({
     if (!rec || rec.win.isDestroyed() || event.sender !== rec.win.webContents) return;
     try {
       rec.win.setIgnoreMouseEvents(payload?.ignore !== false, { forward: true });
-    } catch {}
+    } catch { /* fail-soft: 鼠标穿透切换尽力而为 */ }
   });
 
   const showAndFocus = (rec) => {
@@ -321,7 +321,7 @@ function setupWindowManagerIpc({
       if (rec.win.isMinimized()) rec.win.restore();
       rec.win.show();
       rec.win.focus();
-    } catch {}
+    } catch { /* fail-soft: 窗口聚焦尽力而为 */ }
   };
 
   const createContentWindow = (id, spec, bounds, query) => {
@@ -506,7 +506,7 @@ function setupWindowManagerIpc({
             width: bounds.bounds.w,
             height: bounds.bounds.h,
           });
-        } catch {}
+        } catch { /* fail-soft: 几何探测失败跳过 */ }
       }
       return ensurePoppedWindow(id, spec, result, sanitizePopOutQuery(payload?.query));
     }
@@ -643,12 +643,12 @@ function setupWindowManagerIpc({
       try {
         if (rec.geometryTimer) clearTimeout(rec.geometryTimer);
         if (!rec.win.isDestroyed()) rec.win.destroy();
-      } catch {}
+      } catch { /* fail-soft: 销毁窗口尽力而为 */ }
     }
     windows.clear();
     try {
       fs.writeFileSync(statePath(), JSON.stringify(core.serialize()));
-    } catch {}
+    } catch { /* fail-soft: 状态文件同步写尽力而为 */ }
   });
 
   forwardToContentWindowRef = (contentId, channel, payload) => {
@@ -656,7 +656,7 @@ function setupWindowManagerIpc({
     if (!rec || rec.win.isDestroyed()) return;
     try {
       rec.win.webContents.send(channel, payload);
-    } catch {}
+    } catch { /* fail-soft: 窗口事件发送尽力而为 */ }
   };
 }
 

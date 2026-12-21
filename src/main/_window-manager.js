@@ -168,7 +168,7 @@ function createWindowManagerCore({ maxPopped = MAX_POPPED_WINDOWS, now = Date.no
     for (const fn of subscribers) {
       try {
         fn(event);
-      } catch {}
+      } catch { /* fail-soft: 监听器回调异常不反噬主流程 */ }
     }
   };
 
@@ -181,7 +181,7 @@ function createWindowManagerCore({ maxPopped = MAX_POPPED_WINDOWS, now = Date.no
     if (typeof saveState !== "function") return;
     try {
       saveState(serialize());
-    } catch {}
+    } catch { /* fail-soft: 窗口状态落盘尽力而为 */ }
   };
 
   const ensureEntry = (id, type, key) => {
@@ -244,7 +244,7 @@ function createWindowManagerCore({ maxPopped = MAX_POPPED_WINDOWS, now = Date.no
           }
         }
       }
-    } catch {}
+    } catch { /* fail-soft: 窗口关闭清理尽力而为 */ }
   }
 
   function serialize() {

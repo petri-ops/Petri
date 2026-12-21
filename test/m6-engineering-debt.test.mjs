@@ -51,7 +51,8 @@ test('M6-C 静默 catch 分域下降表：基线只读，总数可复算且与�
   assert.equal(v.silentCatch.baselineTotal, baselineSum);
   assert.equal(v.silentCatch.computedTotal, v.silentCatch.baselineTotal);
   assert.equal(v.silentCatch.rewritten, false);
-  assert.ok(v.silentCatch.byDomain.host + v.silentCatch.byDomain.server > 0);
+  // 2026-12-21 PHASE3-A1：静默 catch 存量已清零（基线 0）→ 分域合计应等于基线总数（而非恒 >0）。
+  assert.equal(v.silentCatch.byDomain.host + v.silentCatch.byDomain.server, v.silentCatch.baselineTotal);
 });
 
 test('M6-D W 类零触碰 + E 类人眼路线（Agent 不代答）', () => {

@@ -179,7 +179,7 @@ function setupSshHostIpc() {
         const timer = setTimeout(() => {
           if (!settled) {
             settled = true;
-            try { proc.kill(); } catch {}
+            try { proc.kill(); } catch { /* fail-soft: 超时后尽力 kill 子进程 */ }
             // 超时带输出现场（脱敏：密码字段抹除），便于定位卡在哪个提示
             const tail = buf.split(params.password).join("***").slice(-260);
             resolve({ ok: false, error: `连接超时（检查 IP/端口/网络）；输出尾：${tail}` });
@@ -197,7 +197,7 @@ function setupSshHostIpc() {
             if (passwordSent > 3) {
               settled = true;
               clearTimeout(timer);
-              try { proc.kill(); } catch {}
+              try { proc.kill(); } catch { /* fail-soft: 取消后尽力 kill 子进程 */ }
               resolve({ ok: false, error: "密码认证失败（多次提示后仍被拒绝）" });
               return;
             }
@@ -205,7 +205,7 @@ function setupSshHostIpc() {
           } else if (action.action === "fail") {
             settled = true;
             clearTimeout(timer);
-            try { proc.kill(); } catch {}
+            try { proc.kill(); } catch { /* fail-soft: 终止后尽力 kill 子进程 */ }
             resolve({ ok: false, error: "密码认证失败（Permission denied）" });
           }
         });

@@ -1,26 +1,7 @@
 {
   "_about": "生产路径静默 catch（裸 catch {}，无语句无注释）按文件冻结的存量棘轮；新增即红，修复后 --write 下调（只减不增）。L3-18/BLOCK-407 扩面留因：SCAN_ROOTS 纳入 frontend/src（扩面负测见 test/block407-l3-error-semantics.test.mjs；k6 门要求扩面必须伴随本留因）。",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19",
-  "total": 60,
-  "files": {
-    "src/ipc/data-management.js": 4,
-    "src/ipc/diagnostic.js": 2,
-    "src/ipc/ssh-host.js": 3,
-    "src/ipc/terminal.js": 2,
-    "src/ipc/window-manager.js": 14,
-    "src/main/_skills-runtime.js": 1,
-    "src/main/_window-manager.js": 3,
-    "src/main/brand.js": 1,
-    "src/main/crash-guard.js": 1,
-    "src/main/desktop-shell.js": 4,
-    "src/main/env-coordinator.js": 7,
-    "src/plugin/content-plugin.js": 1,
-    "src/plugin/installed.js": 1,
-    "src/plugin/io.js": 3,
-    "src/plugin-manager.js": 9,
-    "src/preload.js": 1,
-    "src/telemetry.js": 1,
-    "libs/libcore/runtime-paths.js": 2
-  }
+  "updatedAt": "2026-12-21",
+  "total": 0,
+  "files": {}
 }

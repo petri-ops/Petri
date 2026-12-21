@@ -54,7 +54,7 @@ function getInstalledPlugins() {
         if (fs.existsSync(toolDefPath)) {
           try {
             toolDefinition = JSON.parse(fs.readFileSync(toolDefPath, 'utf8'));
-          } catch {}
+          } catch { /* fail-soft: tool-definition 解析失败按缺省处理 */ }
         }
         const currentFingerprint = pluginLoader.computePluginFingerprint(
           { ...meta, pluginDir, scriptPath: path.join(pluginDir, 'scripts') },

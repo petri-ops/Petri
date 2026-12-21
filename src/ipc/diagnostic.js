@@ -104,7 +104,7 @@ function setupDiagnosticIpc({ mainWindow, getLogDir, flushLogs, crashGuard } = {
           archive.append(JSON.stringify(getInstalledPlugins(), null, 2), {
             name: "installed-plugins.json",
           });
-        } catch {}
+        } catch { /* fail-soft: 诊断收集缺文件即跳过 */ }
 
         archive.append(
           "This diagnostic package excludes databases, settings, conversations, results, and credential files.\n",
@@ -138,7 +138,7 @@ function setupDiagnosticIpc({ mainWindow, getLogDir, flushLogs, crashGuard } = {
           const { getInstalledPlugins } = require("../plugin-manager");
           lines.push("\n=== installed-plugins.json ===");
           lines.push(JSON.stringify(getInstalledPlugins(), null, 2));
-        } catch {}
+        } catch { /* fail-soft: 诊断收集 installed-plugins 读取失败即省略该段 */ }
         lines.push("\n=== privacy ===");
         lines.push("诊断包不包含数据库、设置、对话、结果或凭据文件。");
         fs.writeFileSync(outPath, lines.join("\n"));

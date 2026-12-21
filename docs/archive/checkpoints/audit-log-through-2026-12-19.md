@@ -42,3 +42,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-21T06:49:25.159Z -->
 最后更新：2026-12-19（✅ **KNOWN-RED-CLEANUP-2026-12-19 收口（既有红清零 · 当前状态）**：用户发令「那就搞完吧」→ KR-01 `test/host-sdk-h5.test.mjs` 路径断言（`../../host/packages/...`）+ `test/upg-p0-05-product-convergence.test.mjs` deferred 10 项（2026-12-17 实机翻 verified，证据白名单校验）stale 归位；KR-02 `knip-ratchet --update` 249→247 键；KR-03 `test/perf-baseline.json` coreSha 重锚 `73efa42a445ece55`（阈值/容差/场景/中位数零改动；跨主机 skipped-not-judged）；KR-04 `block351-build-manifest` 重锚 884/2013=43.9%（3 批历史证据资产化 + 新证据 5 文件分母回 ≥2013；K-26 保持；`block351-ear --gate` PASS）；HK-01 `test/known-red-cleanup-2026-12-19.test.mjs` 5/5（红→绿）+ 定向测试 + closeout 全绿（报告级 perf/ear 转绿）；证据 `acceptance/known-red-cleanup-2026-12-19/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-21T06:57:09.365Z -->
+最后更新：2026-12-19（🔵 **FORMAT-RHYTHM-REMEDIATION-2026-12-19 启动（active · 串行槽位）**：用户发令「行 你设计一下 直接把所有待做的任务一次性推完 中间不要暂停」→ 承接同日只读「项目格式与开发节奏全景审查」12 项发现；十切片串行一次推完（S-01 仓库漂移修复 → S-02 门禁补位 → S-03 棘轮收敛 → S-04 checkJs 扩面 → S-05 依赖卫生 → S-06 台账归位与收缩机制 → S-07 协作规范回写 → S-08 副产物治理 → S-09 发现面 → S-10 收口）；非范围见 plan §2；零新依赖、零产品行为与 UI 变化。）

@@ -97,7 +97,7 @@ function _getAppVersion() {
     if (app && typeof app.getVersion === 'function') {
       return app.getVersion();
     }
-  } catch {}
+  } catch { /* fail-soft: 版本号探测失败返回空 */ }
   try {
     const pkg = require(path.join(__dirname, '..', 'package.json'));
     return (pkg && pkg.version) || 'unknown';

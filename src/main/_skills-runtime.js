@@ -120,7 +120,7 @@ function _startSkillsProgressPoller({ getMainWindow, refs }) {
           activeRuntimesRef.current.delete(executionId);
           lastCheckpointCountRef.current.delete(executionId);
         }
-      } catch {}
+      } catch { /* fail-soft: 清理已结束执行的 checkpoint 引用 */ }
     }
     // BLOCK-3 P2 A2: check idle stop on every tick
     _stopSkillsProgressPollerIfIdle({ refs });

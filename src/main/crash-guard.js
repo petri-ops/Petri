@@ -114,7 +114,7 @@ function createCrashGuard({ app, crashReporter, isTestInstance = false }) {
         productName: 'Petri',
         companyName: 'Petri',
       });
-    } catch {}
+    } catch { /* fail-soft: 崩溃上报尽力而为 */ }
     pruneDumps();
     status = {
       ...evaluateSessionHealth(readPrevious(), listDumps()),

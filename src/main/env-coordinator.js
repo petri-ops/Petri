@@ -112,9 +112,9 @@ function _detectSystemRLocal() {
           timeout: 5000,
         }).trim();
         if (rHome && fs.existsSync(rHome)) return rHome;
-      } catch {}
+      } catch { /* fail-soft: R 运行时路径探测失败继续下一候选 */ }
     }
-  } catch {}
+  } catch { /* fail-soft: R 运行时目录枚举失败忽略 */ }
   const commonPaths =
     process.platform === "win32"
       ? ["C:\\Program Files\\R", "C:\\Program Files (x86)\\R"]
@@ -133,7 +133,7 @@ function _detectSystemRLocal() {
           const candidate = path.join(p, entry.name);
           if (fs.existsSync(path.join(candidate, "bin", binName))) return candidate;
         }
-      } catch {}
+      } catch { /* fail-soft: 运行时 bin 探测失败继续下一候选 */ }
     }
   }
   return null;
@@ -155,9 +155,9 @@ function _detectSystemPythonLocal() {
         ).trim();
         if (pyHome && getPythonRuntimeExecutable(pyHome, process.platform))
           return pyHome;
-      } catch {}
+      } catch { /* fail-soft: Python 运行时探测失败继续下一候选 */ }
     }
-  } catch {}
+  } catch { /* fail-soft: Python 运行时目录枚举失败忽略 */ }
   return null;
 }
 
@@ -281,7 +281,7 @@ function computeTrustedRendererOrigins({ existing, isDev, rendererDevUrl, render
       for (const host of ['localhost', '127.0.0.1']) {
         trusted.add(`http://${host}:${port}`);
       }
-    } catch {}
+    } catch { /* fail-soft: 受信 origin 探测尽力而为 */ }
   }
   if (rendererPort) {
     trusted.add(`http://localhost:${rendererPort}`);
@@ -355,7 +355,7 @@ function setupDesktopEnv(backendPorts) {
   ]) {
     try {
       fs.mkdirSync(dir, { recursive: true });
-    } catch {}
+    } catch { /* fail-soft: 数据目录预建尽力而为 */ }
   }
 
   // R/Python Runtime 解析（三级优先）
