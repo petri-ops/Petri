@@ -6293,7 +6293,7 @@
       "id": "NEXT-PHASE-PROMPT-2026-12-20",
       "path": "docs/next-phase-e2e-prompt-2026-12-20.md",
       "kind": "handoff",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "next-phase-prompt-2026-12-20",
       "entrypoint": "docs/README.md",
@@ -6305,8 +6305,8 @@
         "next-phase-prompt",
         "advice-only"
       ],
-      "notes": "FORMAT-RHYTHM-REMEDIATION-2026-12-19 收口后的下一阶段交接提示词（只落档不发令）：§1 现读盘点（串行槽位空、无 🔴、Jev cloud http_error 按候选首个兜底）+ §2 自包含正文（候选 D 类机械归位：living plan §D 与 backlog 候选池状态词对齐 canonical 真相，纯文档 S）+ §3 说明。七要素 + 两红线 + G0 用语一次；未消耗 R 项无；零产品代码。",
-      "phase": "ADVICE-ONLY"
+      "notes": "FORMAT-RHYTHM-REMEDIATION-2026-12-19 收口后的下一阶段交接提示词（只落档不发令）：§1 现读盘点（串行槽位空、无 🔴、Jev cloud http_error 按候选首个兜底）+ §2 自包含正文（候选 D 类机械归位：living plan §D 与 backlog 候选池状态词对齐 canonical 真相，纯文档 S）+ §3 说明。七要素 + 两红线 + G0 用语一次；未消耗 R 项无；零产品代码。｜2026-12-21 状态归位（D-CLASS-MECHANICAL-REALIGN-2026-12-20）：候选 D 类机械归位已收口（backlog C-47 / living plan §D 已归位），提示词消费完毕，active → completed。",
+      "phase": "COMPLETED"
     },
     {
       "id": "CLOSING-PLAN-2026-12-21",

@@ -10251,6 +10251,22 @@
         "test/skill-runtime-status.test.mjs"
       ],
       "commands": []
+    },
+    {
+      "id": "backlog-status-alignment",
+      "note": "D-CLASS-MECHANICAL-REALIGN-2026-12-20：D 类机械归位（backlog C-47/C-56 行状态词归位 + living plan §D 四项已归位 + 执行建议第 1 条销号 + §A2/§B 滞后词只登记不改判）；契约=test/backlog-status-alignment.test.mjs；证据 acceptance/d-class-mechanical-realign-2026-12-20/。",
+      "patterns": [
+        "test/backlog-status-alignment.test.mjs",
+        "acceptance/d-class-mechanical-realign-2026-12-20/**",
+        "docs/pending-work-backlog.md",
+        "docs/remaining-work-plan-2026-11-23.md"
+      ],
+      "tests": [
+        "test/backlog-status-alignment.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

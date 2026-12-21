@@ -1,0 +1,13 @@
+✔ HK-01 backlog C-47 行状态归位（BLOCK-502 交付、票关闭，不再含「票保持 open」） (1.975292ms)
+✔ HK-01 backlog C-56 行表头残留滞后词归位 (1.061667ms)
+✔ HK-01 living plan §D 四项逐条标「已归位」（日期 + 指针） (0.354542ms)
+✔ HK-01 执行建议第 1 条销号 + §A2/§B 滞后词只登记不改判 (0.478875ms)
+✔ HK-01 台账回写 + 证据落盘 (2.138834ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.794166

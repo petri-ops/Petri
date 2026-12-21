@@ -1,0 +1,109 @@
+✖ HK-01 backlog C-47 行状态归位（BLOCK-502 交付、票关闭，不再含「票保持 open」） (2.469833ms)
+✖ HK-01 backlog C-56 行表头残留滞后词归位 (1.239958ms)
+✖ HK-01 living plan §D 四项逐条标「已归位」（日期 + 指针） (0.377625ms)
+✖ HK-01 执行建议第 1 条销号 + §A2/§B 滞后词只登记不改判 (0.410958ms)
+✖ HK-01 台账回写 + 证据落盘 (0.473375ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.913417
+
+✖ failing tests:
+
+test at test/backlog-status-alignment.test.mjs:32:1
+✖ HK-01 backlog C-47 行状态归位（BLOCK-502 交付、票关闭，不再含「票保持 open」） (2.469833ms)
+  AssertionError [ERR_ASSERTION]: C-47 行仍含旧状态词：| C-47 | **文件树连翻页第二次点击惰性/回弹（已归因；修复待发令，票保持 open）**：首击游标增长正常（200→400），其后单击不增长且轮询收敛可把根列表重置回第 1 页。BLOCK-477 已机械归因——根因=本地项目 2
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/backlog-status-alignment.test.mjs:35:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/backlog-status-alignment.test.mjs:41:1
+✖ HK-01 backlog C-56 行表头残留滞后词归位 (1.239958ms)
+  AssertionError [ERR_ASSERTION]: C-56 行仍含「待用户提供路径」滞后词
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/backlog-status-alignment.test.mjs:44:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/backlog-status-alignment.test.mjs:48:1
+✖ HK-01 living plan §D 四项逐条标「已归位」（日期 + 指针） (0.377625ms)
+  AssertionError [ERR_ASSERTION]: §D C-47 行标已归位（2026-12-21）
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/backlog-status-alignment.test.mjs:53:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '- C-47：BLOCK-502 已 completed 票已关，backlog 行仍 open（registry:13561-13584 vs backlog:308）。',
+    expected: /已归位（2026-12-21/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/backlog-status-alignment.test.mjs:57:1
+✖ HK-01 执行建议第 1 条销号 + §A2/§B 滞后词只登记不改判 (0.410958ms)
+  AssertionError [ERR_ASSERTION]: 执行建议第 1 条已销号
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/backlog-status-alignment.test.mjs:62:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '1. **先做 D 类机械归位**（纯文档、零代码风险、S）——需用户一句发令；',
+    expected: /已销号|已收口/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/backlog-status-alignment.test.mjs:68:1
+✖ HK-01 台账回写 + 证据落盘 (0.473375ms)
+  AssertionError [ERR_ASSERTION]: AUDIT-LOG 收口行在场
+      at TestContext.<anonymous> (file:///Users/zhangdiandian/Documents/1.WorkDir/Petri/test/backlog-status-alignment.test.mjs:70:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '最后更新：2026-12-21（📋 **CLOSING-PLAN-2026-12-21 落档（剩余工作分阶段收尾计划 · advice-only · 不占串行槽位）**：用户发令「列个计划把所有未做的事情 系统性评估 分阶段整完」→ 全量未决盘点 + 评估 + 四阶段：Phase 0 止血（D-CLASS 收口 + CI gate:repo-isolation 修复 + 推送收尾）→ Phase 1 台账与门禁硬化（AUDIT-LOG 陈旧行 / backlog 11 行定性 / 5 条未登记文档 / verify:clean / 4 个裁决点 / root react 归属）→ Phase 2 UI 债 6 条 → Phase 3 产品候选（A1/B2/视觉逐屏改版/A5/设置 B-C/BIO-PL 池/旧裁决销号）→ Phase 4 按裁决不做/等外部条件不排期；条目真源仍为 remaining-work-plan / backlog / UI 台账 / DOC-REGISTRY / FORMAT-RHYTHM §6.3；零产品代码；逐阶段发令。G0 永久 maintained · G1 进行中（六序按令推进）。）\n最后更新：2026-12-20（🔵 **D-CLASS-MECHANICAL-REALIGN-2026-12-20 启动（active · 串行槽位）**：用户发令「行 整完 下一步的内容」→ 承接 `docs/next-phase-e2e-prompt-2026-12-20.md` §2：living plan §D 与 backlog 候选池状态词对齐 canonical 真相（只读对账 → C-47 行归位 → §D 对账表 → §A2/§B 滞后词登记）；轻量包 plan=本条目；HK-01 红绿先行；零产品代码、零新依赖、UI 台账零触碰。）\n最后更新：2026-12-20（🏁 **FORMAT-RHYTHM-REMEDIATION-2026-12-19 收口（项目格式与开发节奏整改 · 十切片全收口 · 当前状态）**：用户发令「行 你设计一下 直接把所有待做的任务一次性推完 中间不要暂停」→ 十切片串行全收口（S-01…S-10，提交见最近处理记录）；closeout 全链 PASS（37 项：首跑全量、终跑 3 域跳过；报告 7/7）；串行槽位空出；下一阶段提示词已落档 `docs/next-phase-e2e-prompt-2026-12-20.md`（只落档不发令，候选 D 类机械归位）。G0 永久 maintained · G1 进行中（六序按令推进）。）\n最后更新：2026-12-19（🔵 **FORMAT-RHYTHM-REMEDIATION-2026-12-19 启动（active · 串行槽位）**：用户发令「行 你设计一下 直接把所有待做的任务一次性推完 中间不要暂停」→ 承接同日只读「项目格式与开发节奏全景审查」12 项发现；十切片串行一次推完（S-01 仓库漂移修复 → S-02 门禁补位 → S-03 棘轮收敛 → S-04 checkJs 扩面 → S-05 依赖卫生 → S-06 台账归位与收缩机制 → S-07 协作规范回写 → S-08 副产物治理 → S-09 发现面 → S-10 收口）；非范围见 plan §2；零新依赖、零产品行为与 UI 变化。）\n最后更新：2026-12-19（✅ **KNOWN-RED-CLEANUP-2026-12-19 收口（既有红清零 · 当前状态）**：用户发令「那就搞完吧」→ KR-01 `test/host-sdk-h5.test.mjs` 路径断言（`../../host/packages/...`）+ `test/upg-p0-05-product-convergence.test.mjs` deferred 10 项（2026-12-17 实机翻 verified，证据白名单校验）stale 归位；KR-02 `knip-ratchet --update` 249→247 键；KR-03 `test/perf-baseline.json` coreSha 重锚 `73efa42a445ece55`（阈值/容差/场景/中位数零改动；跨主机 skipped-not-judged）；KR-04 `block351-build-manifest` 重锚 884/2013=43.9%（3 批历史证据资产化 + 新证据 5 文件分母回 ≥2013；K-26 保持；`block351-ear --gate` PASS）；HK-01 `test/known-red-cleanup-2026-12-19.test.mjs` 5/5（红→绿）+ 定向测试 + closeout 全绿（报告级 perf/ear 转绿）；证据 `acceptance/known-red-cleanup-2026-12-19/`。G0 永久 maintained · G1 进行中（六序按令推进）。）\n最后更新：2026-12-19（✅ **TS-LINT-DEBT 版本钉定（owner 裁决「钉」）**：`typescript-eslint` 由 `^8.70.0` 钉为 `8.75.0`（= package-lock 已解析版本；其直接依赖 @typescript-eslint/eslint-plugin / parser / typescript-estree / utils 均本身 exact 8.75.0，meta 钉定即全套冻结）；`package.json` + `package-lock.json` root 同步；本地 `eslint frontend/src --no-cache --quiet` 0 errors、`quality:lint` PASS；`closeout` 全绿；证据 `acceptance/ts-lint-debt-2026-12-19/`。G0 永久 maintained · G1 进行中（六序按令推进）。）\n最后更新：2026-12-19（✅ **CROSS-LAYER-STABILITY-2026-12-19 S-08 收口（7 独立仓隔离门禁 + host-sdk vendor 快照裁决 · 动态包 completed）**：用户发令「你直接都推下去 没做的搞定就好了」→ 新增 `gate:repo-isolation`（`scripts/repo-isolation-gate.mjs`，并入 closeout 36 项）：扫描 7 仓 package.json/源码禁跨仓 `@petri/*` 依赖/import 与 sibling 仓引用；白名单 = host-sdk `packages/vendor.lock.json` 115 文件声明范围（+ `scripts/vendor-sync.mjs` 同步工具唯一源码例外）；快照 115 文件逐文件哈希与 kernel pin 内容对齐；R1 选 c：维持 self-contained 快照 + 仅快照范围文件变更才需同步（范围外 kernel 改动不要求重同步）；HK-01 `test/cross-layer-stability-2026-12-19.test.mjs` 26/26（红→绿）+ test:changed + closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`；动态包 S-01~S-09 全部清账 → completed。G0 永久 maintained · G1 进行中（六序按令推进）。）\n最后更新：2026-12-19（✅ **CROSS-LAYER-STABILITY-2026-12-19 S-03 收口（七仓 19 包消费矩阵机械核对 · 当前状态）**：用户发令「开始 S-03」→ HK-01 追加 3 断言：挂载矩阵（`host/packages` 7 仓 19 链接 6/7/1/1/2/1/1 + 7 个 pin 包集合/版本一致）；消费矩阵（四生产层 `frontend/src`/`src`/`server`/`libs` × 19 包冻结 `EXPECTED_CONSUMPTION`，扫描 require/import/path token/@petri 包名，`server/runtime-probe.js` 12 包探针计入 server）；关键归属（host-sdk 仅后端、runtime-kit 仅壳层、skill-sdk 仅后端、copilot-ui 仅前端、shell-kit server 0、kernel 核心 4 包 src 0 前端仅 drift 测试）；HK-01 `test/cross-layer-stability-2026-12-19.test.mjs` 23/23（红→绿）+ test:changed + closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`；动态包 status 仍 planned（S-08 待裁决）。G0 永久 maintained · G1 进行中（六序按令推进）。）\n最后更新：2026-12-19（✅ **CROSS-LAYER-STABILITY-2026-12-19 S-07 收口（server 子域双向边收编 + 死代码/断链 shim 清理 + port-guard 本地化 · 当前状态）**：用户发令「可以的 直接搞完 S02-08」→ 8 对子域双向边收编（agent-tools↔helpers / agent-tools↔packs / agent-tools↔mcp / domain↔governance / helpers↔routes / mobile-gateway↔routes / packs↔routes / packs↔mcp），唯一登记留存 helpers↔packs；死代码 `server/mcp/branch-context.js` + 断链 shim `src/owned-backend-supervisor.js` 清理；`server/port-guard.js` 本地化（后端对壳层包 0 引用）；域契约版本号收编 `libs/libcore/schema-versions.js`；HK-01 `test/cross-layer-stability-2026-12-19.test.mjs` 20/20（红→绿）+ 改动测试 24 文件 208 断言 + test:changed 全绿 + closeout 全绿；证据 `acceptance/cross-layer-stability-2026-12-19/`；动态包 status 仍 planned（S-03、S-08 进行中）。G0 永久 maintained · G1 进行中（六序按令推进）。）\n\n\n\n\n\n\n\n\n# 审计广播台 (AUDIT-LOG)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n> 本文件只保存需要主 Agent 看见的活跃广播与最近处理记录。\n> 每次会话先读本文件；只有追溯问题来源时才读取[完整历史归档](./archive/checkpoints/audit-log-through-2026-10-11.md) · [through-2026-09-19](./archive/checkpoints/audit-log-through-2026-09-19.md) · [through-2026-09-17](./archive/checkpoints/audit-log-through-2026-09-17.md) · [through-2026-09-16](./archive/checkpoints/audit-log-through-2026-09-16.md) · 上一档：[through-2026-09-13](./archive/checkpoints/audit-log-through-2026-09-13.md) · [through-2026-09-12](./archive/checkpoints/audit-log-through-2026-09-12.md)（更早前史：[through-2026-07-26](./archive/checkpoints/audit-log-through-2026-07-26.md)、[2026-08-pre18](./archive/audit-log-2026-08-pre18.md)）。\n> 非主 Agent 发现阻塞、可安全合并或需评估事项时追加到“当前待处理项”，不要把长篇完成历史重新堆回本文件。\n> 入口直链（registry `entrypoint` 指向本台的 canonical 文档，归档轮转不得切断发现路径）：[block-14-left-panel-qa-fix-closeout](./archive/work-packages/block-14-left-panel-qa-fix-closeout.md) · [block-15-architecture-perf-plan](./block-15-architecture-perf-plan.md) · [block-22-codemirror-inline-diff-plan](./block-22-codemirror-inline-diff-plan.md)\n\n\n## 当前待处理项\n\n| 状态 | 日期 | 事项 | 处置边界 |\n| --- | --- | --- | --- | --- |\n\n| 📋 | 2026-12-21 | **CLOSING-PLAN-2026-12-21 落档（剩余工作分阶段收尾计划 · advice-only · 不占串行槽位）**：用户发令「列个计划把所有未做的事情 系统性评估 分阶段整完」——全量盘点：Phase 0 止血（D-CLASS 收口 / CI gate:repo-isolation 修复 / 推送收尾）→ Phase 1 台账与门禁硬化（AUDIT-LOG 陈旧行 / backlog 11 行定性 / 5 条未登记文档 / verify:clean / 4 个裁决点 / root react 归属 / 交接文档收尾）→ Phase 2 UI 债 6 条 → Phase 3 产品候选（A1/B2/视觉逐屏改版/A5/设置 B-C/BIO-PL 池/旧裁决销号）→ Phase 4 按裁决不做与外部条件不排期；条目真源仍为 remaining-work-plan / backlog / UI 台账 / DOC-REGISTRY / FORMAT-RHYTHM §6.3；本文只做阶段编排与验收，不改判不翻状态；零产品代码。 | plan=docs/remaining-work-closing-plan-2026-12-21.md | CLOSING-PLAN-2026-12-21 / ADVICE-ONLY |\n\n| 🔵 | 2026-12-20 | **D-CLASS-MECHANICAL-REALIGN-2026-12-20 启动（active · 串行槽位）**：用户发令「行 整完 下一步的内容」（同一句的「行」按上轮两项建议执行：分支策略回写维持 / `main`「stability」规则保留不动——此为 Agent 对口令的理解，如有误可推翻）→ 承接 `docs/next-phase-e2e-prompt-2026-12-20.md` §2。范围=只读对账 `docs/remaining-work-plan-2026-11-23.md` §D 七条 → backlog 候选池 C-47 行状态归位 → C-56 表头与行的残留滞后词 → §D 归位对账表 + 执行建议第 1 条销号 → §A2 / §B 滞后词处理。非范围=不翻任何工作包 registry 状态 / 不批量归档文档 / 不改写台账历史 / 不改判（🟡 延期项原样）/ 零产品代码 / 零新依赖 / UI 台账零触碰。plan=本条目（轻量包，对标 TEST-INFRA-DEBT）；HK-01 红绿先行（`test/backlog-status-alignment.test.mjs`）；证据 `acceptance/d-class-mechanical-realign-2026-12-20/`；并行包=无（槽位空）。 | plan=本条目 | D-CLASS-MECHANICAL-REALIGN-2026-12-20 / ACTIVE |\n\n| 🏁 | 2026-12-19 | **FORMAT-RHYTHM-REMEDIATION-2026-12-19 启动登记（已于 2026-12-20 收口，见最近处理记录）**：用户发令「行 你设计一下 直接把所有待做的任务一次性推完 中间不要暂停」——承接同日只读「项目格式与开发节奏全景审查」12 项发现（P1×2 / P2×4 / Minor×6）；范围=S-01 仓库漂移修复（取消跟踪 `server/petri.db` + ignore 规则 + `AGENTS.md` 目录图与 pin 流程 + 过期注释）→ S-02 门禁补位（已跟踪运行产物门 + `AGENTS.md` 路径锚 + CI 与 closeout 对齐）→ S-03 棘轮收敛 → S-04 checkJs 扩面 → S-05 依赖卫生 → S-06 台账归位与收缩机制 → S-07 协作规范回写 → S-08 副产物治理 → S-09 发现面 → S-10 收口；非范围=不改写历史 / 不加 Windows CI 腿 / `test:changed` 入 CI 归 W3 / 不批量归档文档 / 不删退役验收驱动 / 零新依赖 / 零产品行为与 UI 变化；环境纪律=每切片 HK-01 红绿先行 + 单提交原子、全包 closeout 全链一次、证据 `acceptance/format-rhythm-remediation-2026-12-19/`；并行包=无（槽位空）。 | plan=docs/format-rhythm-remediation-plan-2026-12-19.md | FORMAT-RHYTHM-REMEDIATION-2026-12-19 / CLOSED |\n\n| ✅ | 2026-12-19 | **KNOWN-RED-CLEANUP-2026-12-19 收口（既有红清零）**：用户发令「那就搞完吧」——KR-01 host-sdk-h5/upg-p0-05 stale 归位（零代签白名单）；KR-02 knip 保留面 249→247；KR-03 perf coreSha 重锚（阈值/场景/中位数不动，跨主机 skipped-not-judged）；KR-04 EAR manifest builder 重锚 884/2013=43.9%（3 批历史证据资产化 + 新证据 5 文件分母回 ≥2013，K-26 保持）；HK-01 5/5（红→绿）+ closeout 全绿。 | plan=docs/known-red-cleanup-plan-2026-12-19.md | KNOWN-RED-CLEANUP-2026-12-19 / COMPLETED |\n| ✅ | 2026-12-19 | **TS-LINT-DEBT 版本钉定（owner 裁决「钉」）**：`typescript-eslint` `^8.70.0` → `8.75.0`（package.json + package-lock root 同步；其 @typescript-eslint/* 子依赖本身 exact 8.75.0，meta 钉定即全套冻结）；本地 no-cache lint 0 errors；closeout 全绿；证据 acceptance/ts-lint-debt-2026-12-19/。 | prompt=docs/next-phase-e2e-prompt-2026-12-18.md（候选 B） | TS-LINT-DEBT / PINNED |\n| ✅ | 2026-12-19 | **CROSS-LAYER-STABILITY-2026-12-19 S-08 收口（7 独立仓隔离门禁 + host-sdk vendor 快照裁决 · 动态包 completed）**：用户发令「你直接都推下去 没做的搞定就好了」——新增 `gate:repo-isolation`（7 仓零跨仓依赖 + host-sdk vendor.lock 115 文件白名单/快照与 kernel pin 逐文件对齐 + vendor-sync 唯一源码例外）；R1 选 c：仅快照范围文件变更才需同步；并入 closeout（36 项）；HK-01 26/26（红→绿）；动态包 S-01~S-09 全部清账 → completed。 | plan=docs/cross-layer-stability-plan-2026-12-19.md | CROSS-LAYER-STABILITY-2026-12-19 / S-08 DONE |\n| ✅ | 2026-12-19 | **CROSS-LAYER-STABILITY-2026-12-19 S-03 收口（七仓 19 包消费矩阵机械核对）**：用户发令「开始 S-03」——HK-01 追加 3 断言：挂载矩阵（7 仓 19 链接 6/7/1/1/2/1/1 + pin 包集合/版本一致）；消费矩阵（四生产层×19 包冻结 + runtime-probe 12 包探针）；关键归属（host-sdk 仅后端 / runtime-kit 仅壳层 / skill-sdk 仅后端 / copilot-ui 仅前端 / shell-kit server 0 / kernel 核心 src 0）；HK-01 23/23（红→绿）；零产品代码。 | plan=docs/cross-layer-stability-plan-2026-12-19.md | CROSS-LAYER-STABILITY-2026-12-19 / S-03 DONE |\n| ✅ | 2026-12-19 | **CROSS-LAYER-STABILITY-2026-12-19 S-07 收口（server 子域双向边收编 + 死代码/断链 shim 清理 + port-guard 本地化）**：用户发令「可以的 直接搞完 S02-08」——8 对双向边归零（helpers↔packs 唯一登记留存）；删 branch-context / owned-backend-supervisor；port-guard 本地实现 77 退出码（后端对壳层包 0 引用）；版本号收编 schema-versions；HK-01 20/20（红→绿）；行为不变零新依赖。 | plan=docs/cross-layer-stability-plan-2026-12-19.md | CROSS-LAYER-STABILITY-2026-12-19 / S-07 DONE |\n| ✅ | 2026-12-19 | **CROSS-LAYER-STABILITY-2026-12-19 S-06 收口（libs→server 5 条反向依赖收编 + 方向门禁）**：用户发令「可以的 直接搞完 S02-08」——init→server/boot/init-shared-backend.js；'... 23263 more characters,
+    expected: /\| ✅ \| 2026-12-21 \| \*\*D-CLASS-MECHANICAL-REALIGN-2026-12-20 收口/,
+    operator: 'match',
+    diff: 'simple'
+  }

@@ -45,7 +45,11 @@ phase: G1-in-progress (G0 permanent maintained)
 | BLOCK-520 OB-001/004/007 → OB-002/003/005 → OB-008/009 | P0 让失败可见 → P1 链路可追/状态可量 → P2 控制闭环；逐波发令、单工作包串行，第 9 项外部监督器单列 U 类待裁 | P0 S~M / P1 M / P2 M+待裁 | `docs/block520-harness-observability-plan.md`（含 §1 核码纠偏）；`acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md`（pending_user_ruling） |
 | 通用 Agent 内核 SDK 边界化（AGENT-KERNEL-SDK） | **UPG 全部收口后**（用户 2026-12-15 裁决「UPG 全部完成之后再做比较好，可以先立项，排上队」；UPG-P0-01…UPG-P2-04 未全部收口前不开工） | L（S0 边界测绘 S → S1 仓内抽包 `core/packages/kernel` + Petri 第一宿主 M/L → S2 第二宿主 demo M → S3 对外 SDK 另行裁决） | `docs/agent-kernel-sdk-plan-2026-12-15.md`（registry `AGENT-KERNEL-SDK-PLAN-2026-12-15`，planned） |
 
+> 2026-12-21 对账（D-CLASS）：AGENT-KERNEL-SDK 行已收口（`docs/agent-kernel-sdk-plan-2026-12-15.md` 已 completed，7 仓 19 包抽离完成）；本表只登记不改判。
+
 ## B. 等用户单一裁决（8 项）
+
+> 2026-12-21 对账（D-CLASS）：C-50 / D-04 / C-26-C27 已由 `DECISIONS-EXECUTION-2026-12-18` 裁维持不做（F 组 / A7）；本表保留原登记，只登记不改判。
 
 | 项 | 等什么 | 体量 | 证据 |
 |---|---|---|---|
@@ -84,10 +88,10 @@ phase: G1-in-progress (G0 permanent maintained)
 
 ## D. 已 done 未翻状态（机械归位，不重开工作包，S；2026-12-07 W4-03/04 批量清偿=registry 45 条翻位+4 WP 翻 completed，本段剩余项随 touched 逐项归位）
 
-- C-47：BLOCK-502 已 completed 票已关，backlog 行仍 open（registry:13561-13584 vs backlog:308）。
-- C-53：八期全交付，backlog 行仍 planned（AUDIT-LOG:22 / backlog:3/300）。
-- C-55：P0–P4 交付声明，backlog 行仍 planned、P3 未启动表述冲突（backlog:3/297）。
-- C-56 登记行：合成+网络素材改写均 completed，行仍「仅登记不开工」（backlog:296）。
+- C-47：已归位（2026-12-21，D-CLASS）——BLOCK-502 已 completed（`docs/block502-c47-filetree-poll-fix-plan.md`），backlog 行已改记「修复已由 BLOCK-502 交付（2026-11-19，方向 A），票关闭」。
+- C-53：已归位（2026-12-21，D-CLASS）——backlog 行已有 ✅ 归位注记（2026-11-24，八期全交付 completed）。
+- C-55：已归位（2026-12-21，D-CLASS）——backlog 行已有 ✅ 归位注记（2026-11-24，P0–P4 全链交付 completed）。
+- C-56 登记行：已归位（2026-12-21，D-CLASS）——backlog 行表头已改为「Skill 链路、合成/arXiv 稿件改写与真实用户稿件改写均 completed」（真实稿件改写 2026-11-24 交付，`acceptance/c56-user-manuscript/`）。
 - P6 AWAIT_RULING 5 行残留（AUDIT-LOG:214-218 vs 全链 passed 行 210）。
 - MIGRATION-IDEMPOTENT / C-34 / BLOCK-128 / capability-provisioning / BLOCK-365 等历史 🟡/🟢 标记（AUDIT-LOG:157/179/185/188/177）。
 - UI 台账 line 61「E-01/E-03 保持 pending_human_eye」残留：E-01 已 2026-11-23 verified，E-03 仍真实 pending。
@@ -131,7 +135,7 @@ E-01 树测试、E-02 IA v2 delegated-walk、UI-720 pack sandbox B1、UI-721 审
 
 > 2026-12-21：剩余工作的分阶段收尾编排见 `docs/remaining-work-closing-plan-2026-12-21.md`（`CLOSING-PLAN-2026-12-21`，advice-only）；条目真源仍以本文为准，该文档只做盘点、评估与阶段编排。
 
-1. **先做 D 类机械归位**（纯文档、零代码风险、S）——需用户一句发令；
+1. ~~**先做 D 类机械归位**（纯文档、零代码风险、S）——需用户一句发令~~ **已销号（2026-12-21，D-CLASS-MECHANICAL-REALIGN-2026-12-20 收口）**；
 2. B 类按优先级：C-56 真实稿件路径最轻（给路径即跑）、C-50 场景裁决最重（需先答权限边界）；
 3. C 类按外部到位节奏，不主动催。
 

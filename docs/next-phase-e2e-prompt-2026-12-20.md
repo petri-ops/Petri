@@ -1,10 +1,12 @@
 ---
 kind: handoff
-status: active
+status: completed
 truthDomain: next-phase-prompt-2026-12-20
 entrypoint: docs/README.md
 registeredAt: 2026-12-20
 ---
+
+> 2026-12-21 状态归位：候选 D 类机械归位已由 `D-CLASS-MECHANICAL-REALIGN-2026-12-20` 收口（backlog C-47 行 + living plan §D 已归位），本提示词已消费完毕，status=completed。
 
 # 下一阶段交接提示词（2026-12-20）
 
