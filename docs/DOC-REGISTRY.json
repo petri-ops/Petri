@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 291,
-    "lastUpdated": "2026-12-20",
-    "managedMarkdown": 263
+    "documentCount": 292,
+    "lastUpdated": "2026-12-21",
+    "managedMarkdown": 264
   },
   "documents": [
     {
@@ -6307,7 +6307,27 @@
       ],
       "notes": "FORMAT-RHYTHM-REMEDIATION-2026-12-19 收口后的下一阶段交接提示词（只落档不发令）：§1 现读盘点（串行槽位空、无 🔴、Jev cloud http_error 按候选首个兜底）+ §2 自包含正文（候选 D 类机械归位：living plan §D 与 backlog 候选池状态词对齐 canonical 真相，纯文档 S）+ §3 说明。七要素 + 两红线 + G0 用语一次；未消耗 R 项无；零产品代码。",
       "phase": "ADVICE-ONLY"
+    },
+    {
+      "id": "CLOSING-PLAN-2026-12-21",
+      "path": "docs/remaining-work-closing-plan-2026-12-21.md",
+      "kind": "roadmap",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "closing-plan",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-21",
+      "lastVerifiedAt": "2026-12-21",
+      "tags": [
+        "roadmap",
+        "closing-plan",
+        "remaining-work",
+        "advice-only"
+      ],
+      "notes": "剩余工作分阶段收尾计划（advice-only · 不占串行槽位）：用户 2026-12-21「列个计划把所有未做的事情 系统性评估 分阶段整完」。全量未决盘点 + 评估（类型/体量/归属/建议）+ 四阶段：Phase 0 止血（D-CLASS 收口 + CI gate:repo-isolation 修复 + 推送收尾）→ Phase 1 台账与门禁硬化（AUDIT-LOG 陈旧行 / backlog 11 行定性 / 5 条未登记文档 / verify:clean / 4 个裁决点 / root react 归属）→ Phase 2 UI 债 6 条 → Phase 3 产品候选（A1/B2/视觉逐屏改版/A5/设置 B-C/BIO-PL 池/旧裁决销号）→ Phase 4 按裁决不做/等外部条件不排期。条目真源仍为 remaining-work-plan / backlog / UI 台账 / DOC-REGISTRY / FORMAT-RHYTHM §6.3；本文只做阶段编排与验收。基线 e7794162f（未 push，CI 红 run 50565086021）。",
+      "phase": "ADVICE-ONLY"
     }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-21"
 }
