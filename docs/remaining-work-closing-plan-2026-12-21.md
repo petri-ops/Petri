@@ -55,11 +55,11 @@
 | 编号 | 项 | 现状（复核后） | 类型 | 体量 | 归属 | 建议 |
 | --- | --- | --- | --- | --- | --- | --- |
 | P3-1 | A1 静默吞错扩面 | 复核：本体已合入；W4-17 已扩一批（`helpers/conversations.js` 13 处 + `agent-fallback.js` 4 处，棘轮 359→342）；现 `test/silent-catch-baseline.json` total=60（S-03 下调到现值）；**剩余存量扩面未开** | 工程债 | S | Agent | 发令即做（按文件族逐批） |
-| P3-2 | B2 间距 token 收尾 | 复核：未动（无相关提交）；观察·收尾项 | UI 债 | S | Agent | 触发条件 / 发令 |
-| P3-3 | 视觉逐屏改版（Orca item 24） | 复核：无相关提交，**真未开工** | 产品 | L | owner 裁决 | 需设计标准 / 方向，单独立项 |
+| P3-2 | B2 间距 token 收尾 | 复核：未动（无相关提交）；观察·收尾项 | UI 债 | S | Agent | **owner 2026-12-21 确认按建议：维持观察，不立项** |
+| P3-3 | 视觉逐屏改版（Orca item 24） | 复核：无相关提交，**真未开工** | 产品 | L | owner 裁决 | **owner 2026-12-21 确认按建议：先给设计方向/标准再立项，否则不做** |
 | P3-4 | A5 外部监督器 U 类 | 已收口（2026-12-21 owner「选 C」）：复核发现 C 形态 `server/helpers/runtime/external-supervisor.js` 已在主线（队列4 `450483bc3`）+ A-会话级 L2 已落（2026-11-25 owner 裁决；`block520-a-supervisor-l2.test.mjs` 5/5、`harness-a5-external-supervisor.test.mjs`）；L3 永久不做；U 材料翻 ruled | 裁决 | M | owner | 已按 owner「选 C」记录裁决，无需新代码 |
-| P3-5 | 设置 B/C 剩余 | 复核：主体已交付（BLOCK-206/207/209/210 completed 2026-10-18）；**仅余 B1b schema 落点（10 处未收编）** 与 reduced-motion 部分交付 | 产品 | S–M | owner 裁决 | 只把 B1b 作为候选；其余销号 |
-| P3-6 | BIO / PL 领域池 | 复核：G0-BIO / G0-PLATFORM 均 completed；PL-3/4/5/6、BIO-3/5/6 已交付；**仅余 BIO-7 / PL-7 候选池（逐项裁决）** | 领域包 | L | owner 方向裁决 | 非当前主线，等方向 |
+| P3-5 | 设置 B/C 剩余 | 复核：主体已交付（BLOCK-206/207/209/210 completed 2026-10-18）；**仅余 B1b schema 落点（10 处未收编）** 与 reduced-motion 部分交付 | 产品 | S–M | owner 裁决 | **owner 2026-12-21 确认按建议：暂不立项，维持登记（B1b 留候选）** |
+| P3-6 | BIO / PL 领域池 | 复核：G0-BIO / G0-PLATFORM 均 completed；PL-3/4/5/6、BIO-3/5/6 已交付；**仅余 BIO-7 / PL-7 候选池（逐项裁决）** | 领域包 | L | owner 方向裁决 | **owner 2026-12-21 确认按建议：维持候选池，等方向** |
 | P3-7 | ~~C-50 / D-04 / C-26-27~~ | 复核：`DECISIONS-EXECUTION-2026-12-18` 已裁——C-50 维持不做、D-04 i18n 不做、C-26/C-27 judge 预算不做（F 组/A7）；**已处置，非未决** | — | — | — | 移出 Phase 3，归入 Phase 4 |
 
 ### 2.5 Phase 4 · 按裁决不做 / 等外部条件（不排期、不催）
@@ -146,8 +146,9 @@
 ### Phase 3 · 产品与能力候选（部分完成；余项待 owner 方向/裁决）
 
 - P3-1 A1 静默吞错扩面：**已完成**（60 处/18 文件全量清零，基线 60→0，gate:silent-catch PASS；证据 `acceptance/a1-silent-catch-expansion-2026-12-21/`）。
-- P3-2 B2 间距 token 收尾：维持观察（repair-roadmap W11-05 2026-12-09 已裁「观察维持」；无新触发条件）。
-- P3-3 视觉逐屏改版（L）：需 owner 设计方向/标准，未开工。
+- P3-2 B2 间距 token 收尾：维持观察（repair-roadmap W11-05 2026-12-09 已裁「观察维持」；owner 2026-12-21 确认按建议维持）。
+- P3-3 视觉逐屏改版（L）：未开工；owner 2026-12-21 确认按建议「先给设计方向/标准再立项，否则不做」。
 - P3-4 A5 外部监督器 U 类：**已收口**（2026-12-21 owner「选 C」；C 形态 + A-会话级 L2 均已在主线，L3 永久不做；U 材料翻 ruled；现有监督器测试 15/15）。
-- P3-5 设置 B1b（10 处落点收编）：需 owner 裁决是否立项（跨 user-prefs/mcp-settings/skill-prefs/窗口态/localStorage/site_settings 收编，回归面大）。
-- P3-6 BIO-7 / PL-7 候选池：需 owner 方向裁决。
+- P3-5 设置 B1b（10 处落点收编）：owner 2026-12-21 确认按建议暂不立项，维持登记（B1b 留候选）。
+- P3-6 BIO-7 / PL-7 候选池：owner 2026-12-21 确认按建议维持候选池，等方向。
+- **Phase 3 全部处置完毕（2026-12-21 owner 确认按建议）**；此后无 active 待办，Phase 4 不排期。

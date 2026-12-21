@@ -119,9 +119,9 @@ E-01 树测试、E-02 IA v2 delegated-walk、UI-720 pack sandbox B1、UI-721 审
 | B4 focus + B5 死代码 | ✅ 已集成入主线（队列2 `6a3fa87ff`，UI-727 in_progress） | 观感过目（pending_human_eye 零代签） | S | harness 文档 §5 队列2；集成链 008f57e3a |
 | B1 z-index 语义 token | ✅ 已集成入主线（队列3 `6120456e6`，UI-728 in_progress） | 观感过目（pending_human_eye 零代签） | S | harness 文档 §5 队列3；集成链 4c266fb1b |
 | A5 外部监督器 U 类 | ✅ 2026-12-21 收口（owner「选 C」：C 形态已落主线 + A-会话级 L2 已落 2026-11-25；L3 永久不做） | 无（已收口；U 材料翻 ruled） | M | `acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md` |
-| B2 间距 token 收尾 | 观察·收尾项 | 触发条件/发令（大部分已修） | S | harness 文档 §1 B2（裸 px 1055、token 1645） |
+| B2 间距 token 收尾 | 观察·收尾项（owner 2026-12-21 确认按建议维持观察，不立项） | 触发条件/发令（大部分已修） | S | harness 文档 §1 B2（裸 px 1055、token 1645） |
 | B3 长列表虚拟化 | 观察态·未触发 | 会话≥400 或节点>10k（C-01 重开条件） | M | harness 文档 §1 B3 |
-| 视觉逐屏改版（Orca item 24） | 规划外·未开工 | 主人发令 | L | Orca item 24 |
+| 视觉逐屏改版（Orca item 24） | 规划外·未开工（owner 2026-12-21 确认按建议：先给设计方向/标准再立项，否则不做） | 主人发令 | L | Orca item 24 |
 | G0 视觉资格门诚实红（J） | ✅ 已裁决收口 | 无——11-24 B 类裁决已批补 distinctStates + 接受 5PNG/4唯一诚实红、不补拍不伪造；本表纠正 B 段「等处置」滞后登记 | — | `acceptance/g0-distinct-states-ruling/` + AUDIT-LOG 2026-11-24 B-CLASS 行 |
 
 ### H 条裁决材料（两项，单一建议 + 一句理由，随 item 39 回报递主人）

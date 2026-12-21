@@ -1,3 +1,4 @@
+最后更新：2026-12-21（✅ **CLOSING-PLAN Phase 3 余项处置确认（owner 按建议）**：B2 间距 token 维持观察 / 视觉逐屏改版 先给方向再立项否则不做 / 设置 B1b 暂不立项维持登记 / BIO-7·PL-7 维持候选池等方向；Phase 3 全部处置完毕，无 active 待办；零代码改动。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-21（✅ **A5 外部监督器裁决落档（owner「选 C」· 轻量包）**：复核发现 C 形态已落主线（`server/helpers/runtime/external-supervisor.js`，队列4 `450483bc3`）+ A-会话级 L2 已落（2026-11-25 owner 裁决，`external-supervisor-controller.js` + `A-L2-EVIDENCE.md`）；L3 进程级 kill/restart 永久不做；U 材料翻 ruled；existing 监督器测试 15/15；零新代码（仅台账归位）。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-21（✅ **PHASE3-A1-SILENT-CATCH 收口（Phase 3 · P3-1 A1 静默吞错扩面 · 轻量包）**：剩余 60 处裸 catch（18 文件：src/ipc、src/main、src/plugin、src/plugin-manager、src/preload、src/telemetry、libs/libcore/runtime-paths）逐处分级——A 类 fail-soft 补注释留因（零行为变化）；`test/silent-catch-baseline.json` 60→0；`gate:silent-catch` PASS（0 文件/0 处）；HK-01 `test/silent-catch-expansion.test.mjs` 3/3；证据 `acceptance/a1-silent-catch-expansion-2026-12-21/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-21（✅ **PHASE2-UI-DEBT 收口（Phase 2 · UI 债 6 条清零 · 轻量包）**：UI-521 判据审定（非可见 UI 面 drift 单测 6/6）；UI-723 首屏资源 heavy=[] 实机 PASS；UI-719 四档断点无溢出 PASS；UI-725 偏好预审闭环（水印三态+六图样+透明度，截图复核）翻 verified；UI-513 拦截 user/prefs 触发失败横幅 role=status + 恢复清条 PASS；UI-534 判据审定（McpPolicyEditor 已接线 + 实机空态，带 server 实机腿不可达如实登记）；flow `ui-debt-live` 11/11；`ui:audit:triage` verified 530/closed 19/**债 0**；证据 `acceptance/ui-debt-clearance-2026-12-21/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
@@ -80,6 +81,8 @@
 | --- | --- | --- | --- | --- |
 
 | 📋 | 2026-12-21 | **CLOSING-PLAN-2026-12-21 落档（剩余工作分阶段收尾计划 · advice-only · 不占串行槽位）**：用户发令「列个计划把所有未做的事情 系统性评估 分阶段整完」——全量盘点：Phase 0 止血（D-CLASS 收口 / CI gate:repo-isolation 修复 / 推送收尾）→ Phase 1 台账与门禁硬化（AUDIT-LOG 陈旧行 / backlog 11 行定性 / 5 条未登记文档 / verify:clean / 4 个裁决点 / root react 归属 / 交接文档收尾）→ Phase 2 UI 债 6 条 → Phase 3 产品候选（A1/B2/视觉逐屏改版/A5/设置 B-C/BIO-PL 池/旧裁决销号）→ Phase 4 按裁决不做与外部条件不排期；条目真源仍为 remaining-work-plan / backlog / UI 台账 / DOC-REGISTRY / FORMAT-RHYTHM §6.3；本文只做阶段编排与验收，不改判不翻状态；零产品代码。 | plan=docs/remaining-work-closing-plan-2026-12-21.md | CLOSING-PLAN-2026-12-21 / ADVICE-ONLY |
+
+| ✅ | 2026-12-21 | **CLOSING-PLAN Phase 3 余项处置确认（owner 按建议）**：B2 维持观察 / 视觉逐屏改版 先给方向否则不做 / 设置 B1b 暂不立项 / BIO-7·PL-7 维持候选池；living plan 两行 + CLOSING-PLAN P3-2/3/5/6 状态归位；零代码改动。 | plan=CLOSING-PLAN §3 Phase 3 | CLOSING-PLAN-P3 / CLOSED |
 
 | ✅ | 2026-12-21 | **A5 外部监督器裁决落档（owner「选 C」）**：C 形态（只观测不动作）已落主线 + A-会话级 L2 已落（2026-11-25）；L3 永久不做；U 材料 pending_user_ruling → ruled；living plan / CLOSING-PLAN P3-4 / backlog 状态归位；测试 15/15；零新代码。 | plan=CLOSING-PLAN §3 Phase 3 P3-4 | A5-SUPERVISOR-RULING / COMPLETED |
 
