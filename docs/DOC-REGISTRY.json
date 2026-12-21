@@ -6325,7 +6325,7 @@
         "remaining-work",
         "advice-only"
       ],
-      "notes": "剩余工作分阶段收尾计划（advice-only · 不占串行槽位）：用户 2026-12-21「列个计划把所有未做的事情 系统性评估 分阶段整完」。全量未决盘点 + 评估（类型/体量/归属/建议）+ 四阶段：Phase 0 止血（D-CLASS 收口 + CI gate:repo-isolation 修复 + 推送收尾）→ Phase 1 台账与门禁硬化（AUDIT-LOG 陈旧行 / backlog 11 行定性 / 5 条未登记文档 / verify:clean / 4 个裁决点 / root react 归属）→ Phase 2 UI 债 6 条 → Phase 3 产品候选（A1/B2/视觉逐屏改版/A5/设置 B-C/BIO-PL 池/旧裁决销号）→ Phase 4 按裁决不做/等外部条件不排期。条目真源仍为 remaining-work-plan / backlog / UI 台账 / DOC-REGISTRY / FORMAT-RHYTHM §6.3；本文只做阶段编排与验收。基线 e7794162f（未 push，CI 红 run 50565086021）。",
+      "notes": "剩余工作分阶段收尾计划（advice-only · 不占串行槽位）：用户 2026-12-21「列个计划把所有未做的事情 系统性评估 分阶段整完」。全量未决盘点 + 评估（类型/体量/归属/建议）+ 四阶段：Phase 0 止血（D-CLASS 收口 + CI gate:repo-isolation 修复 + 推送收尾）→ Phase 1 台账与门禁硬化（AUDIT-LOG 陈旧行 / backlog 11 行定性 / 5 条未登记文档 / verify:clean / 4 个裁决点 / root react 归属）→ Phase 2 UI 债 6 条 → Phase 3 产品候选（A1/B2/视觉逐屏改版/A5/设置 B-C/BIO-PL 池/旧裁决销号）→ Phase 4 按裁决不做/等外部条件不排期。条目真源仍为 remaining-work-plan / backlog / UI 台账 / DOC-REGISTRY / FORMAT-RHYTHM §6.3；本文只做阶段编排与验收。基线 349ce9f1e（未 push，CI 红 run 50565086021）；2026-12-21 复核修订（逐项对 Git/registry/UI 台账/代码/gh 现读，剔除已完成的假未决标记：UI-456/457、BLOCK-184、QODER-REM、设置 B-C 主体、BLOCK-499/496、W3-NODE-DEBT、C-50/D-04/C-26-27 已裁不做；UI-725 改为代码已合入待观感）。",
       "phase": "ADVICE-ONLY"
     }
   ],

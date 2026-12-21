@@ -2,67 +2,69 @@
 
 > 状态：`active`（advice-only · 只排期不自动开工 · 不占串行槽位）。用户 2026-12-21 发令「列个计划把所有未做的事情 系统性评估 分阶段整完」。
 > 性质：阶段编排 roadmap（truthDomain `closing-plan`）。条目真源不在此处：状态词与条目正文以 `docs/remaining-work-plan-2026-11-23.md`（living-plan）、`docs/pending-work-backlog.md`（reference 快照）、`docs/ui-productization-audit.md`（UI 台账）、`docs/DOC-REGISTRY.json`、`docs/format-rhythm-remediation-plan-2026-12-19.md` §6.3 为准；本文只做盘点、评估、分期与验收编排，不复制全文、不改判、不翻任何状态。
-> 基线（2026-12-21 现读）：本地 main `e7794162f`（D-CLASS 立项，未 push；工作树 2 个 compact 轮转文件未提交）；origin/main `ea58d4b81`；CI run `50565086021` 红于 `gate:repo-isolation`。
+> 基线（2026-12-21 复核后现读）：本地 main `349ce9f1e`（本计划落档；其前 `e7794162f` D-CLASS 立项），两笔均未 push；工作树干净；origin/main `ea58d4b81`；CI run `50565086021` 红于 `gate:repo-isolation`。
 > 阶段口径：G0 永久 maintained · G1 进行中（六序按令推进）。
 
 ## 1. 结论（先看）
 
-- 真正需要动手的欠账集中在 4 个阶段：**Phase 0 止血（2 个轻量包）→ Phase 1 台账与门禁硬化（1 个多切片包 + 4 个裁决点）→ Phase 2 UI 债清零（1–2 个包）→ Phase 3 产品/能力候选（逐项发令）**。
+- 真正需要动手的欠账集中在 4 个阶段：**Phase 0 止血（2 个轻量包）→ Phase 1 台账与门禁硬化（1 个多切片包 + 4 个裁决点）→ Phase 2 UI 债 6 条（其中 1 条只差台账归位）→ Phase 3 产品/能力候选（逐项发令）**。
 - 按裁决不做 / 等外部条件的项单列 **Phase 4**，不排期、不催。
-- 旧 backlog 推进队列 11 行是历史快照（reference），先定性再决定是否转工作（Phase 1 切片 1-2），不直接开工。
+- 旧 backlog 推进队列 11 行是历史快照（reference），已逐行预核（见 §2.2）：多数为 stale（实际已完成），真剩余只有 B1b schema 落点、蓝图 W3 候选、BIO-7/PL-7 候选池与观察项。
 - 建议执行序：Phase 0 → 1 → 2 → 3，逐阶段一个串行包，每阶段收口后再发下一阶段口令。
 
-## 2. 全量未决盘点与评估
+## 2. 全量未决盘点与评估（2026-12-21 复核）
+
+> **复核口径**：逐项对 Git 提交、DOC-REGISTRY、UI 台账正文、代码现读与 `gh` 现读，防止把「已完成但台账滞后」误当未做。复核结论已并入下表；「现状」列写明真实完成度。
 
 ### 2.1 Phase 0 · 立即处理（当前阻塞 / 半成品）
 
 | 编号 | 项 | 现状（证据） | 类型 | 体量 | 归属 | 建议 |
 | --- | --- | --- | --- | --- | --- | --- |
-| P0-1 | D-CLASS-MECHANICAL-REALIGN-2026-12-20（active 轻量包） | 仅立项 `e7794162f`；`docs/pending-work-backlog.md:319` 仍写「票保持 open」；`remaining-work-plan` §D:87 未归位；HK-01 与 acceptance 目录未建 | 文档对账 | S | Agent（已发令，active） | 直接收口：backlog C-47 行、§D 四项、§A2/§B 滞后词、HK-01、acceptance、提交；同批带上 2 个 compact 轮转文件 |
-| P0-2 | CI 红 `gate:repo-isolation` | origin/main run `50565086021`：`host-sdk 快照缺失 docs/orch-2-swarm-adr-2026-12-15.md`。根因：S-02 把 10 门接入 CI 后首次在 provision 环境执行；CI 只解压各仓 `packages/`，host-sdk 的 `docs/` 不在包内；`scripts/repo-isolation-gate.mjs:153` 对 host-sdk 侧文件硬要求存在，只有 kernel 侧（:165）有 CI 不可比分支 | 门禁回归（真红） | S | Agent（需发令） | 修门禁：CI 供给态下 host-sdk 的 `docs/` 快照文件走不可比（与 kernel 同语义），补 HK-01 回归；备选 provision 带 docs（改 action + 重传镜像，重） |
-| P0-3 | 工作树 / 推送收尾 | main 领先 origin 1 提交；`docs/AUDIT-LOG.md` −1 行 + `docs/archive/checkpoints/audit-log-through-2026-12-19.md` +3 行（`audit:compact` 轮转产物，2026-12-20T03:50Z） | 仓库卫生 | S | Agent | 随 P0-1 提交并 push；push 前先完成 P0-2，避免 CI 再红一轮 |
+| P0-1 | D-CLASS-MECHANICAL-REALIGN-2026-12-20（active 轻量包） | 复核：仅立项 `e7794162f`；`docs/pending-work-backlog.md:319` 仍写「票保持 open」；`remaining-work-plan` §D:87 未归位；HK-01 与 acceptance 目录未建 → **真未做** | 文档对账 | S | Agent（已发令，active） | 直接收口：backlog C-47 行、§D 四项、§A2/§B 滞后词、HK-01、acceptance、提交 |
+| P0-2 | CI 红 `gate:repo-isolation` | 复核（`gh run list` 现读）：origin/main run `50565086021` 仍 failure：`host-sdk 快照缺失 docs/orch-2-swarm-adr-2026-12-15.md`。根因：S-02 把 10 门接入 CI 后首次在 provision 环境执行；CI 只解压各仓 `packages/`，host-sdk 的 `docs/` 不在包内；`scripts/repo-isolation-gate.mjs:153` 对 host-sdk 侧文件硬要求存在，只有 kernel 侧（:165）有 CI 不可比分支 | 门禁回归（真红） | S | Agent（需发令） | 修门禁：CI 供给态下 host-sdk 的 `docs/` 快照文件走不可比（与 kernel 同语义），补 HK-01 回归；备选 provision 带 docs（改 action + 重传镜像，重） |
+| P0-3 | 工作树 / 推送收尾 | 复核：工作树已干净（2026-12-21 `349ce9f1e` 已带上 2 个 compact 轮转文件）；**仅剩 push**（本地领先 origin 2 提交） | 仓库卫生 | S | Agent | P0-2 修完后随 Phase 0 一起 push，确认 CI 绿 |
 
 ### 2.2 Phase 1 · 台账与门禁欠账
 
-| 编号 | 项 | 现状（证据） | 类型 | 体量 | 归属 | 建议 |
+| 编号 | 项 | 现状（复核后） | 类型 | 体量 | 归属 | 建议 |
 | --- | --- | --- | --- | --- | --- | --- |
-| P1-1 | AUDIT-LOG「当前待处理项」陈旧行 | 🔵 BLOCK-499 / BLOCK-496 / BLOCK-492 已 completed 仍在表；🚀 W3-NODE-DEBT（2026-12-07）实际已完成（W3-REM 已清、REPAIR-ROADMAP completed）仍在表；另有 2026-10~11 的 🟡/📃/🗃 历史行 | 台账漂移 | S | Agent | 按 `audit:compact` 分诊规则归位 / 归档，不删历史 |
-| P1-2 | backlog 推进队列 11 行逐行定性 | QODER-REM、BIO-3/UI-456、BIO-5/UI-457、BLOCK-184、harness 地基三件、设置 B/C、蓝图 W3 汇总行、PL/BIO 池、CK-08、BK-02 | 历史快照定性 | S | Agent + owner 裁决 | 逐行标 stale / real / 待裁；stale 行归位，真缺口另立候选 |
-| P1-3 | 5 条历史台账行引用未登记文档 | BLOCK-505 / 503 / 500 / 496 / 492 | 文档治理 | S | Agent | 补登记或改指针，二选一；不删历史 |
-| P1-4 | `verify:clean` 未跑 + Windows 未验 | FORMAT-RHYTHM 未验证范围如实登记；Windows 路径 / CI 腿未验证 | 验证缺口 | S–M | Agent / owner | Phase 1 收口时跑一次 `verify:clean`；Windows 腿按 P1-5b 裁决 |
-| P1-5a | `server/petri.db` 历史空库对象 | 库内 26 表全空、无凭据；清理涉 force-push 与三身份共享主干 | 裁决 | S | owner | 建议：维持不清理（已入库历史不动） |
-| P1-5b | Windows CI 腿 + `test:changed` 入 CI | 依赖 W3 清存量红（已清）；CI 成本与 provision 的 Windows 路径未验证 | 裁决 | M | owner | 建议：先不做，维持登记 |
-| P1-5c | 分支策略与保护规则 | `COLLABORATION.md` §1 已按实际撤销「禁止直提 main」；`main` 有必需状态检查「stability」但直推账号可绕过 | 裁决 | S | owner | 建议：维持现状并在协作规范注明「规则在而无强制」 |
-| P1-5d | K-26 EAR 45% 上限冲突 | 静态矩阵给 EAR 设 45% 上限，与「分子随资产化只增」语义冲突（现 44.8%） | 裁决 | S | owner | 建议：上调上限或改口径，消除越界即红 |
-| P1-5e | root `react` / `@types/react` 归属 | `petri-copilot-ui` 源码类型解析回退到 root；移除即 `quality:types` 红 | 依赖治理 | S | Agent（独立仓） | 在 copilot-ui 仓声明依赖 → check → commit → 更新 pin；host 移除 root 依赖 |
-| P1-6 | 交接文档收尾 | `next-phase-e2e-prompt-2026-12-20` active（D-CLASS 消费后应 completed / 归档） | 文档治理 | S | Agent | D-CLASS 收口时同步翻 completed |
+| P1-1 | AUDIT-LOG「当前待处理项」陈旧行 | 复核：BLOCK-499（registry completed）、BLOCK-496（`5ca134b7b` 收口 commit）、BLOCK-492（规划批，文档已在 `01d4d0327` 清理删除）、W3-NODE-DEBT（REPAIR-ROADMAP completed，W3-REM 30 红已清）均已在表仍显示 🔵/🚀；另有 2026-10~11 的 🟡/📃/🗃 历史行。`audit:compact --dry-run` 预演可自动分诊 15 行（下次 closeout 首步自动执行） | 台账漂移 | S | Agent | 跑 `audit:compact` 自动分诊 + 人工复核归档结果；不删历史 |
+| P1-2 | backlog 推进队列 11 行逐行定性 | 复核结论（逐行）：**stale（实际已完成）**=QODER-REM（qoder 母纲 §6.5 串行队列清零，Q4b/Q9-REM/P4-REM 均收口）、BIO-3/UI-456（UI-456 **verified 2026-10-08**）、BIO-5/UI-457（UI-457 **verified 2026-10-16**）、UI 过目清偿 BLOCK-184（`d31a60114` completed）、设置 B/C 主体（BLOCK-206/207/209/210 completed 2026-10-18）、PL/BIO 池主体（G0-BIO / G0-PLATFORM 均 completed，PL-3/4/5/6 已交付、BIO-6 形态 b 交付）；**半真**=设置 B（B1b 仍余 10 处落点未收编，真缺口）、harness 地基三件（④ 存储能力协商 `supports_*` 已在 `libs/libcore/storage` + `server/routes/storage-capabilities.js` RW-05 交付；③ 并行调度已在 kernel task-api；仅 turnId 细粒度可选增量）；**真未做**=蓝图 W3 候选（ORC-3/4、CAP-3、MDL-1/2、KNW-5、DIST-3 等，maturity blueprint 均标候选）、BIO-7/PL-7 候选池（逐项裁决）；**观察**=CK-08、BK-02 | 历史快照定性 | S | Agent + owner 裁决 | 按复核结论逐行归位/销号；B1b、蓝图 W3、候选池另立候选 |
+| P1-3 | 5 条历史台账行引用未登记文档 | 复核：BLOCK-505 / 503 / 500 / 496 / 492 引用的 5 份文档均已被 `01d4d0327`「收敛旧文档与转换证据」删除（不在盘，不可补登记） | 文档治理 | S | Agent | 改指针为归档注记 / 标 deleted；不删历史 |
+| P1-4 | `verify:clean` 未跑 + Windows 未验 | 复核：TS-LINT-DEBT 仅跑了本地 lint + closeout；无 `verify:clean` 重跑证据；`ci.yml` 无 Windows leg | 验证缺口 | S–M | Agent / owner | Phase 1 收口时跑一次 `verify:clean`；Windows 腿按 P1-5b 裁决 |
+| P1-5a | `server/petri.db` 历史空库对象 | 复核：`d87565a81` 已取消跟踪（`git ls-files` = 0），但历史对象仍在 Git 历史中 | 裁决 | S | owner | 建议：维持不清理（已入库历史不动） |
+| P1-5b | Windows CI 腿 + `test:changed` 入 CI | 复核：`ci.yml` 注释明写「Windows CI 腿待与 W3 假红治理同批补」「test:changed 仍待 W3 清存量红后接入」；W3 已清，条件已具备 | 裁决 | M | owner | 建议：先不做，维持登记（CI 成本与 provision 的 Windows 路径未验证） |
+| P1-5c | 分支策略与保护规则 | 复核（`gh api .../branches/main/protection`）：经典保护规则存在，必需检查 `stability`；直推账号可绕过；`COLLABORATION.md` 已注明「规则在而无强制」 | 裁决 | S | owner | 建议：维持现状并注明 |
+| P1-5d | K-26 EAR 上限冲突 | 复核：`scripts/lib/post-h9-k5-perf-matrix.mjs:150,153` 钉 `frozenRatio 40–45` 与 `targetPct===45`；当前 manifest `earPct=44.9%`，再资产化即越界判红 | 裁决 | S | owner | 建议：上调上限或改口径 |
+| P1-5e | root `react` / `@types/react` 归属 | 复核：`petri-copilot-ui` 的 `package.json` 已有 `react`/`react-dom`（peerDependencies），**缺 `@types/react`**；root `devDependencies` 有 `react`/`react-dom`/`@types/react`；`frontend/package.json` 自带一套。S-05b 结论=移除 root 即 `quality:types` 红（copilot-ui 源码类型解析回退 root） | 依赖治理 | S | Agent（独立仓） | copilot-ui 仓补 `@types/react` → check → commit → 更新 pin；host 再评估移除 root 的 react 三件 |
+| P1-6 | 交接文档收尾 | 复核：`next-phase-e2e-prompt-2026-12-20` registry 仍 active（D-CLASS 消费后应 completed / 归档） | 文档治理 | S | Agent | D-CLASS 收口时同步翻 completed |
 
 ### 2.3 Phase 2 · UI 台账 6 条（triage：verified 524 / closed 19 / blocked 1 / live-missing 5，债=6）
 
-| 编号 | 项 | 现状 | 类型 | 体量 | 归属 | 建议 |
+| 编号 | 项 | 现状（复核后） | 类型 | 体量 | 归属 | 建议 |
 | --- | --- | --- | --- | --- | --- | --- |
-| P2-1 | UI-723 首屏重依赖懒加载与 CSP 端口 | in_progress；可补实机腿 | UI 验证 | S | Agent | dev Electron CDP 9223 实机判据 → 翻 verified |
-| P2-2 | UI-719 断点档位 17→4 档单源 | in_progress；可补实机腿 | UI 验证 | S | Agent | 同上 |
-| P2-3 | UI-521 外观偏好缓存单源 | 非可见 UI（drift 单测即证据） | 台账归位 | S | Agent | 按既有判据翻正 / 归位 |
-| P2-4 | UI-513 跨端偏好同步失败可见化 | 设置面消费未交付 | UI 功能 | M | Agent | 补设置面消费 + 实机 |
-| P2-5 | UI-534 MCP 服务货架治理状态 | 契约 / 类型完成，UI 控件未交付 | UI 功能 | M | Agent | 补控件 + 实机 |
-| P2-6 | UI-725 背景水印可替换设置 | blocked（external=true；独立 worktree `petri-ops/watermark-swap`） | UI 功能 | M | owner 裁决 | 决定恢复 worktree 或维持 blocked |
+| P2-1 | UI-723 首屏重依赖懒加载与 CSP 端口 | 复核：代码已完成（React.lazy + CSP 端口生成；HK-01 2/2 + 4/4）；**只差实机判据**（3D artifact 会话可证） | UI 验证 | S | Agent | dev Electron CDP 9223 实机判据 → 翻 verified |
+| P2-2 | UI-719 断点档位 17→4 档单源 | 复核：代码已完成（635/635 测试、gate:ui-breakpoints PASS）；**只差观感实机判据** | UI 验证 | S | Agent | 同上 |
+| P2-3 | UI-521 外观偏好缓存单源 | 复核：代码已完成（`prefCache.drift.test.ts` 6/6）；台账自认「非可见 UI 面，移出实机腿验收域」；**只差台账状态归位** | 台账归位 | S | Agent | 按既有判据翻正 / 归位 |
+| P2-4 | UI-513 跨端偏好同步失败可见化 | 复核：`prefsSync` 状态与 ThemeProvider 单测 4/4 已有；**差设置面消费（失败提示）** | UI 功能 | M | Agent | 补设置面消费 + 实机 |
+| P2-5 | UI-534 MCP 服务货架治理状态 | 复核：契约/数据面完成（policy 摘要 9/9）；**差货架 UI 控件**（信任/阻断操作入口） | UI 功能 | M | Agent | 补控件 + 实机 |
+| P2-6 | UI-725 背景水印可替换设置 | 复核：代码已完成并合入 main（`fef1a07d3` 三态/自定义图/透明度；`236f4b34d` 内置图样六选一）；`git worktree list` 仅 main，独立 worktree 已不在；**差 owner 观感过目**（证据目录已在 `8f1c8b1d1` 清理中删除） | 观感验收 | S | owner / Agent | 走偏好预审闭环实机截图或 owner 一次过目后翻 verified；不再按「blocked worktree」处理 |
 
 ### 2.4 Phase 3 · 产品 / 能力候选（逐项发令）
 
-| 编号 | 项 | 现状 | 类型 | 体量 | 归属 | 建议 |
+| 编号 | 项 | 现状（复核后） | 类型 | 体量 | 归属 | 建议 |
 | --- | --- | --- | --- | --- | --- | --- |
-| P3-1 | A1 静默吞错扩面 | 本体已合入，扩面未开 | 工程债 | S | Agent | 发令即做 |
-| P3-2 | B2 间距 token 收尾 | 观察·收尾项（裸 px 1055 / token 1645） | UI 债 | S | Agent | 触发条件 / 发令 |
-| P3-3 | 视觉逐屏改版（Orca item 24） | 未开工 | 产品 | L | owner 裁决 | 需设计标准 / 方向，单独立项 |
-| P3-4 | A5 外部监督器 U 类 | pending_user_ruling（材料已备） | 裁决 | M | owner | 先裁做 / 不做 |
-| P3-5 | 设置序列 B/C 剩余 | B：schema B1b 落点；C：两项待核清偿 | 产品 | S–M | owner 裁决 | 并入 P1-2 定性后再定 |
-| P3-6 | BIO / PL 领域池 | PL-3 / BIO-5 / BIO-6 / PL-4~6 / BIO-7 池；planned | 领域包 | L | owner 方向裁决 | 非当前主线，等方向 |
-| P3-7 | C-50 / D-04 / C-26-27 | 建议不做 / 不批，未正式销号 | 裁决 | S | owner 一句话 | 销号或维持登记 |
+| P3-1 | A1 静默吞错扩面 | 复核：本体已合入；W4-17 已扩一批（`helpers/conversations.js` 13 处 + `agent-fallback.js` 4 处，棘轮 359→342）；现 `test/silent-catch-baseline.json` total=60（S-03 下调到现值）；**剩余存量扩面未开** | 工程债 | S | Agent | 发令即做（按文件族逐批） |
+| P3-2 | B2 间距 token 收尾 | 复核：未动（无相关提交）；观察·收尾项 | UI 债 | S | Agent | 触发条件 / 发令 |
+| P3-3 | 视觉逐屏改版（Orca item 24） | 复核：无相关提交，**真未开工** | 产品 | L | owner 裁决 | 需设计标准 / 方向，单独立项 |
+| P3-4 | A5 外部监督器 U 类 | 复核：`acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md` 仍 pending_user_ruling（2026-11-25，未开工） | 裁决 | M | owner | 先裁做 / 不做 |
+| P3-5 | 设置 B/C 剩余 | 复核：主体已交付（BLOCK-206/207/209/210 completed 2026-10-18）；**仅余 B1b schema 落点（10 处未收编）** 与 reduced-motion 部分交付 | 产品 | S–M | owner 裁决 | 只把 B1b 作为候选；其余销号 |
+| P3-6 | BIO / PL 领域池 | 复核：G0-BIO / G0-PLATFORM 均 completed；PL-3/4/5/6、BIO-3/5/6 已交付；**仅余 BIO-7 / PL-7 候选池（逐项裁决）** | 领域包 | L | owner 方向裁决 | 非当前主线，等方向 |
+| P3-7 | ~~C-50 / D-04 / C-26-27~~ | 复核：`DECISIONS-EXECUTION-2026-12-18` 已裁——C-50 维持不做、D-04 i18n 不做、C-26/C-27 judge 预算不做（F 组/A7）；**已处置，非未决** | — | — | — | 移出 Phase 3，归入 Phase 4 |
 
 ### 2.5 Phase 4 · 按裁决不做 / 等外部条件（不排期、不催）
 
-- G1 六序：SUS 真人样本投放不做；签名 / 公证不做（可选非硬门）；真机六格 + literal OS reboot 不做（已有 mac arm64 重建 + smoke 68 步 + 双 drill + x64 / Windows build-only CI smoke；真机格未覆盖如实登记）。
+- 已裁不做：G1 六序的 SUS 真人样本投放、签名 / 公证（可选非硬门）、真机六格 + literal OS reboot（已有 mac arm64 重建 + smoke 68 步 + 双 drill + x64 / Windows build-only CI smoke）；C-50 跨机调度、D-04 i18n、C-26/C-27 judge 预算；工具契约 2 条删除候选、工具按需加载扩展（DECISIONS-EXECUTION-2026-12-18）。
 - 对外动作：7 仓无远端 / 不发布；v0.0.7 仅本地候选冻结（不打 tag / 不上传）；SEC-1 保持内部 CA；PROTO-2 wait_feedback；marketplace（C-EXT-2）deferred。
 - 观察态：B3 长列表虚拟化（未触发）、CK-08（观察待证据）、BK-02（持续观察）。
 - G0 视觉资格诚实红（5 PNG 4 唯一态）维持不补拍；`qualificationEligible:false` 是 G0 常态。
@@ -71,7 +73,7 @@
 
 ### Phase 0 · 止血与清账（S · 2 个轻量包）
 
-- **0-A 收口 D-CLASS（已 active）**：HK-01 `test/backlog-status-alignment.test.mjs` 红→绿；改 backlog C-47 行、living plan §D 四项、§A2/§B 滞后词；证据 `acceptance/d-class-mechanical-realign-2026-12-20/`；六件套回写；提交（含 2 个 compact 轮转文件）。
+- **0-A 收口 D-CLASS（已 active）**：HK-01 `test/backlog-status-alignment.test.mjs` 红→绿；改 backlog C-47 行、living plan §D 四项、§A2/§B 滞后词；证据 `acceptance/d-class-mechanical-realign-2026-12-20/`；六件套回写；提交。
 - **0-B CI-FIX**：`scripts/repo-isolation-gate.mjs` 对 host-sdk 的 `docs/` 快照文件在 CI 供给态走不可比 + HK-01 回归；提交。
 - push 两笔；确认 origin/main CI 最新 run success。
 - 验收：CI 绿、串行槽位空、工作树干净、D-CLASS completed、`next-phase-e2e-prompt-2026-12-20` 收口。
@@ -79,7 +81,7 @@
 
 ### Phase 1 · 台账与门禁硬化（S–M · 1 个多切片包 + 4 个裁决点）
 
-- 切片：1-1 AUDIT-LOG 陈旧行归位；1-2 backlog 11 行定性；1-3 5 条未登记文档引用；1-4 跑 `verify:clean` + 记录未验范围；1-5 按 owner 裁决落地（P1-5a~d）；1-6 root react 归属 copilot-ui 仓；1-7 交接文档收尾。
+- 切片：1-1 跑 `audit:compact` + 人工复核 AUDIT-LOG 归档结果；1-2 按 §2.2 复核结论把 backlog stale 行归位、真剩余转候选；1-3 5 条删除文档引用改指针；1-4 跑 `verify:clean` + 记录未验范围；1-5 按 owner 裁决落地（P1-5a~d）；1-6 copilot-ui 补 `@types/react` + 评估 host 移除 root react 三件；1-7 交接文档收尾。
 - 裁决点（开工前 owner 一句话）：P1-5a~d，建议分别为「维持不清理 / 先不做 / 维持并注明 / 上调上限」。
 - 验收：台账零 stale；`docs:reconcile` 零候选；`verify:clean` PASS（或如实登记）；裁决项全部有结论并回写。
 - 启动口令：「开始 Phase 1」+ 四句裁决。
@@ -87,14 +89,14 @@
 ### Phase 2 · UI 债清零（S–M · 1–2 个包）
 
 - **2-A 实机腿 2 条**（UI-723、UI-719）：dev Electron CDP 9223 flow，判据 pass 才翻 verified。
-- **2-B 交付 / 归位 3 条**（UI-521、UI-513、UI-534）：按体量拆包；观感零代签，有偏好裁决走预审闭环。
-- **2-C UI-725**：owner 裁决恢复 worktree 或维持 blocked。
-- 验收：UI 台账债 6→0（或只剩 owner 明确保留项）；`ui:audit:check` PASS。
+- **2-B 归位 / 交付 3 条**：UI-521 只做台账归位；UI-513 补设置面消费 + 实机；UI-534 补货架 UI 控件 + 实机。
+- **2-C UI-725**：代码已合入 main，走偏好预审闭环实机截图或 owner 过目后翻 verified（不再按 blocked worktree 处理）。
+- 验收：UI 台账债 6→0；`ui:audit:check` PASS。
 - 启动口令：「开始 Phase 2」。
 
 ### Phase 3 · 产品与能力候选（逐项发令）
 
-- 序：3-1 A1 静默吞错扩面（S）→ 3-2 B2 间距 token 收尾（S）→ 3-3 视觉逐屏改版（L，需方向）→ 3-4 A5 U 类（先裁）→ 3-5 设置 B/C → 3-6 BIO/PL 池（等方向）→ 3-7 三个旧裁决项销号。
+- 序：3-1 A1 静默吞错扩面（S）→ 3-2 B2 间距 token 收尾（S）→ 3-3 视觉逐屏改版（L，需方向）→ 3-4 A5 U 类（先裁）→ 3-5 设置 B1b（S–M）→ 3-6 BIO-7 / PL-7 候选池（等方向）。
 - 每项独立发令 / 立项，不打包捆绑。
 - 启动口令：「开始 P3-1」等。
 
