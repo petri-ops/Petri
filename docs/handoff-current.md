@@ -1,7 +1,7 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改）；深度说明见 [`handoff-2026-12-22.md`](./handoff-2026-12-22.md)。
-> 生成时间：2026-12-22 · HEAD：`5457eaf0e` · 分支：`main` · 工作树：有 14 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-22 · HEAD：`b8b908601` · 分支：`main` · 工作树：有 1 个未提交改动（closeout 后提交）
 
 ## 最近完成（来自 AUDIT-LOG）
 - **2026-12-22 · LARGE-FILE-OPT-W2-CLOSEOUT-2026-12-22** — LARGE-FILE-OPT W2 收尾止损（wave-2 收尾 · C 类 4 止损接受）：余 4 个 C 类单巨型函数（src/main.js 1037 / agent-runner.js 972 / loop-orchestrator.js 959 / run-plugin-script.js 912）止损接受不拆；台账 128 = 26 拆分 + …
@@ -45,7 +45,7 @@
 其他 active 文档（无自动提取项，按需阅读）：`docs/g0-living-foundation-plan.md`、`docs/next-steps-roadmap.md`
 
 ## 最近提交
+- b8b908601 CHORE: LARGE-FILE-OPT W2 收尾止损 — wave-2 收尾（C 类 4 单巨型函数止损接受）
 - 5457eaf0e CHORE: .agents/skills 断链清理、Jev opt-in、治理分级与引用完整性守护
 - 76d517172 DOC: HANDOFF-2026-12-22 — 更新 wave-2c 进度（B 类 2/2 清零 · 余 C 类 4 单巨型函数）
 - 95c81605d REFACTOR: LARGE-FILE-OPT W2C-2 — 大文件拆分 wave-2c（RightFileTree 1079→444）
-- e5894f5a3 REFACTOR: LARGE-FILE-OPT W2C-1 — 大文件拆分 wave-2c（SvgEditorViewer 1727→642）
