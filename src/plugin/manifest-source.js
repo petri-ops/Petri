@@ -16,6 +16,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const logger = require('../main/shell-logger');
 const {
   BUILT_IN_PLUGINS_DIR,
 } = require('./paths');
@@ -32,7 +33,7 @@ function getBuiltInManifest() {
       const v = validateManifest(parsed);
       if (!v.valid) {
         const msg = `built-in manifest schema validation failed: ${v.issues.join('; ')}`;
-        console.error('[plugin]', msg);
+        logger.error(`[plugin] ${msg}`);
         throw new Error(msg);
       }
       return parsed;
@@ -40,11 +41,11 @@ function getBuiltInManifest() {
   } catch (e) {
     if (e instanceof SyntaxError) {
       const msg = `built-in manifest is not valid JSON: ${e.message}`;
-      console.error('[plugin]', msg);
+      logger.error(`[plugin] ${msg}`);
       throw new Error(msg);
     }
     if (e.message && e.message.startsWith('built-in manifest')) throw e;
-    console.warn('[plugin] built-in manifest read failed:', e.message);
+    logger.warn('[plugin] built-in manifest read failed', { error: e.message });
   }
   return { plugins: {}, version: '0.0.0' };
 }

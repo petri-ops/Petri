@@ -17,6 +17,7 @@ const { BRAND } = require("./brand");
 const { zoomBy, zoomReset } = require("./_zoom.js");
 const { extractRestorableRoute, loadLastRoute, saveLastRoute, computeStartupLoadUrl } = require("./_main-window-state.js");
 const { openSanitizedExternal } = require("./external-url-policy");
+const logger = require("./shell-logger");
 
 /**
  * Create the main BrowserWindow with all event handlers attached.
@@ -345,14 +346,14 @@ async function createWindow({
     if (!isReloadKey) return;
     event.preventDefault();
     if (input.shift) {
-      console.log("[desktop] hard reload requested");
+      logger.info("[desktop] hard reload requested");
       const win = getMainWindow();
       if (win && !win.isDestroyed()) {
         win.webContents.reloadIgnoringCache();
       }
       return;
     }
-    console.log("[desktop] soft refresh requested");
+    logger.info("[desktop] soft refresh requested");
     const win = getMainWindow();
     if (win && !win.isDestroyed()) {
       win.webContents.send(CHANNELS.app.softRefresh);
@@ -369,7 +370,7 @@ async function createWindow({
     "console-message",
     (event, level, message, _line, _sourceId) => {
       const tag = ["LOG", "WARN", "ERROR"][level] || "LOG";
-      console.log(`[renderer:${tag}] ${message}`);
+      logger.info(`[renderer:${tag}] ${message}`);
     },
   );
 
@@ -377,7 +378,7 @@ async function createWindow({
   mainWindow.webContents.on(
     "did-fail-load",
     (event, errorCode, errorDescription, validatedURL) => {
-      console.error(
+      logger.error(
         `[renderer] load failed: ${errorCode} ${errorDescription} url=${validatedURL}`,
       );
     },
@@ -385,7 +386,7 @@ async function createWindow({
 
   // ── Page Load Complete ─────────────────────────────────────────
   mainWindow.webContents.on("did-finish-load", () => {
-    console.log("[renderer] page loaded");
+    logger.info("[renderer] page loaded");
     publishAgentWorkbenchFlags({
       getMainWindow,
       getAgentWorkbenchFlags,
@@ -400,14 +401,13 @@ async function createWindow({
     windowForFocusDiagnostics.webContents.once("did-finish-load", () => {
       setTimeout(() => {
         if (!windowForFocusDiagnostics.isDestroyed()) {
-          console.log(
-            "[focus] isKeyWindow after load:",
-            typeof windowForFocusDiagnostics.isKeyWindow === "function"
-              ? windowForFocusDiagnostics.isKeyWindow()
-              : "n/a",
-            "isFocused:",
-            windowForFocusDiagnostics.isFocused(),
-          );
+          logger.debug("[focus] window state after load", {
+            isKeyWindow:
+              typeof windowForFocusDiagnostics.isKeyWindow === "function"
+                ? windowForFocusDiagnostics.isKeyWindow()
+                : "n/a",
+            isFocused: windowForFocusDiagnostics.isFocused(),
+          });
         }
       }, 500);
     });

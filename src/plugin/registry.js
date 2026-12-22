@@ -10,6 +10,7 @@
 // ============================================================
 
 const path = require('path');
+const logger = require('../main/shell-logger');
 
 function registerPluginInServer(pluginDir, meta) {
   try {
@@ -20,9 +21,9 @@ function registerPluginInServer(pluginDir, meta) {
       pluginDir,
       scriptPath: path.join(pluginDir, 'scripts'),
     });
-    console.log(`[plugin] registered in server: ${meta.id}`);
+    logger.info(`[plugin] registered in server: ${meta.id}`);
   } catch (e) {
-    console.warn(`[plugin] register failed: ${e.message}`);
+    logger.warn(`[plugin] register failed: ${e.message}`);
   }
 }
 

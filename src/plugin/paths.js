@@ -20,6 +20,7 @@
 const { app } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const logger = require('../main/shell-logger');
 
 function resolveServerDir() {
   // 开发模式：从 src/ 向上一级到 desktop 仓根，再进 server（domain/compat/governance 实体子域）
@@ -95,7 +96,7 @@ const BUILT_IN_PLUGINS_DIR = path.join(RESOURCES_PATH, 'built-in-plugins');
 try {
   require(path.join(SERVER_DIR, 'boot', 'init-shared-backend')).initSharedBackend();
 } catch (e) {
-  console.warn('[plugin] initSharedBackend failed:', e.message, '| path:', LIBS_DIR);
+  logger.warn('[plugin] initSharedBackend failed', { error: e.message, path: LIBS_DIR });
 }
 
 // 注入 config 让执行器/storage 读到真 config（plugin-manager 在 Electron 主进程跑，
@@ -109,7 +110,7 @@ try {
     getConfig: getServerConfig,
   });
 } catch (e) {
-  console.warn('[plugin] libcore configure failed:', e.message);
+  logger.warn('[plugin] libcore configure failed', { error: e.message });
 }
 
 module.exports = {

@@ -13,6 +13,7 @@
 const http = require('http');
 const path = require('path');
 const fs = require('fs');
+const logger = require('./main/shell-logger');
 
 // 活跃服务器实例（按端口索引）
 const servers = {};
@@ -63,7 +64,7 @@ async function startStaticServer(buildDir, opts = {}) {
 
   if (servers[port]) return servers[port];
   if (!fs.existsSync(buildDir)) {
-    console.warn(`[${label}] build dir not found:`, buildDir);
+    logger.warn(`[${label}] build dir not found`, { buildDir });
     return null;
   }
 
@@ -175,14 +176,14 @@ async function startStaticServer(buildDir, opts = {}) {
     await listen(port);
   } catch (err) {
     if (!fallbackToRandomPort || err?.code !== 'EADDRINUSE') {
-      console.error(`[${label}] server failed:`, err);
+      logger.error(`[${label}] server failed`, { error: err && err.message ? err.message : String(err) });
       return null;
     }
-    console.warn(`[${label}] port ${port} is occupied; selecting an available port`);
+    logger.warn(`[${label}] port ${port} is occupied; selecting an available port`);
     try {
       await listen(0);
     } catch (fallbackError) {
-      console.error(`[${label}] fallback server failed:`, fallbackError);
+      logger.error(`[${label}] fallback server failed`, { error: fallbackError && fallbackError.message ? fallbackError.message : String(fallbackError) });
       return null;
     }
   }
@@ -191,9 +192,9 @@ async function startStaticServer(buildDir, opts = {}) {
   const actualPort = typeof address === 'object' && address ? address.port : port;
   servers[actualPort] = server;
   server.on('error', (err) => {
-    console.error(`[${label}] server error:`, err);
+    logger.error(`[${label}] server error`, { error: err && err.message ? err.message : String(err) });
   });
-  console.log(`[${label}] serving ${buildDir} on http://127.0.0.1:${actualPort}`);
+  logger.info(`[${label}] serving ${buildDir} on http://127.0.0.1:${actualPort}`);
   return server;
 }
 

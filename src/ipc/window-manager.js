@@ -18,6 +18,7 @@ const CHANNELS = require('./channels');
 // ============================================================
 
 const fs = require("fs");
+const logger = require("../main/shell-logger");
 const path = require("path");
 const { app, BrowserWindow, ipcMain, screen } = require("electron");
 const {
@@ -280,7 +281,7 @@ function setupWindowManagerIpc({
       windows.delete(RAIL_CONTENT_ID);
     });
     win.loadURL(new URL("/window/rail", spaBase).toString()).catch((e) => {
-      console.error("[window-manager] rail loadURL failed:", e.message);
+      logger.error("[window-manager] rail loadURL failed", { error: e.message });
     });
     return rec;
   };
@@ -386,7 +387,7 @@ function setupWindowManagerIpc({
       return { action: "deny" };
     });
     win.webContents.on("did-fail-load", (_event, code, desc, validated) => {
-      console.error(`[window-manager] load failed (${id}): ${code} ${desc} ${validated}`);
+      logger.error(`[window-manager] load failed (${id}): ${code} ${desc} ${validated}`);
     });
 
     win.once("ready-to-show", () => {
@@ -427,7 +428,7 @@ function setupWindowManagerIpc({
     });
 
     win.loadURL(url.toString()).catch((e) => {
-      console.error(`[window-manager] loadURL failed (${id}):`, e.message);
+      logger.error(`[window-manager] loadURL failed (${id})`, { error: e.message });
     });
 
     return { ok: true, id };

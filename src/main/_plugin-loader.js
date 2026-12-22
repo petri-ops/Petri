@@ -14,13 +14,15 @@
  * @param {object} deps
  * @param {function} deps.require — Node require (injected for testability)
  */
+const logger = require("./shell-logger");
+
 async function loadInstalledPlugins({ require } = require) {
   try {
     const { loadAllPlugins } = require("./plugin-manager");
     await loadAllPlugins();
-    console.log("[desktop] plugins loaded");
+    logger.info("[desktop] plugins loaded");
   } catch (e) {
-    console.warn("[desktop] plugin load failed:", e.message);
+    logger.warn("[desktop] plugin load failed", { error: e.message });
   }
 }
 

@@ -15,6 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const logger = require('../main/shell-logger');
 
 function registerContentPlugin(pluginDir, meta) {
   try {
@@ -29,9 +30,9 @@ function registerContentPlugin(pluginDir, meta) {
       pluginDir,
       docsDir,
     });
-    console.log(`[plugin] content-plugin registered: ${meta.id} → ${docsDir}`);
+    logger.info(`[plugin] content-plugin registered: ${meta.id} → ${docsDir}`);
   } catch (e) {
-    console.warn(`[plugin] content-plugin register failed: ${e.message}`);
+    logger.warn(`[plugin] content-plugin register failed: ${e.message}`);
   }
 }
 
@@ -75,7 +76,7 @@ function listContentPluginDocs(pluginId) {
     walk(entry.docsDir, '');
     items.sort((a, b) => a.position - b.position);
   } catch (e) {
-    console.warn(`[plugin] listContentPluginDocs ${pluginId} failed: ${e.message}`);
+    logger.warn(`[plugin] listContentPluginDocs ${pluginId} failed: ${e.message}`);
   }
   return items;
 }

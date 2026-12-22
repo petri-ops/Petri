@@ -17,6 +17,7 @@
 // (plain Node module, safe for node --check in non-Electron context).
 // ============================================================
 const CHANNELS = require('../ipc/channels');
+const logger = require('./shell-logger');
 
 const { mapSkillRuntimeStatus } = require("../_skill-runtime-status");
 
@@ -41,10 +42,10 @@ function _getSkillsSDK({ resolveCore, refs }) {
     const sdk = base;
     sdk.workflowEngine = createWorkflowEngine({ sdk: base });
     refs.skillsSDKRef.current = sdk;
-    console.log("[desktop] skills SDK initialized");
+    logger.info("[desktop] skills SDK initialized");
     return refs.skillsSDKRef.current;
   } catch (e) {
-    console.warn("[desktop] skills SDK init failed:", e.message);
+    logger.warn("[desktop] skills SDK init failed", { error: e.message });
     return null;
   }
 }
@@ -64,9 +65,7 @@ function _publishSkillProgress({ getMainWindow }, executionId, payload) {
     mainWindow.webContents.send(CHANNELS.skills.progress, { executionId, ...payload });
   } catch (e) {
     // webContents.send errors (e.g. main window closing) must not bubble to poller tick
-    if (typeof console !== "undefined" && console.warn) {
-      console.warn(`[desktop] skills progress publish failed for ${executionId}:`, e && e.message);
-    }
+    logger.warn(`[desktop] skills progress publish failed for ${executionId}`, { error: e && e.message });
   }
 }
 

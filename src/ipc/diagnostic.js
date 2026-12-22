@@ -17,6 +17,7 @@ const CHANNELS = require('./channels');
 // ============================================================
 
 const fs = require("fs");
+const logger = require("../main/shell-logger");
 const path = require("path");
 const { ipcMain, app, dialog } = require("electron");
 
@@ -146,7 +147,7 @@ function setupDiagnosticIpc({ mainWindow, getLogDir, flushLogs, crashGuard } = {
 
       return { ok: true, path: outPath };
     } catch (e) {
-      console.error("[diagnostic] export failed:", e.message);
+      logger.error("[diagnostic] export failed", { error: e.message });
       return { ok: false, error: e.message };
     }
   });

@@ -27,6 +27,7 @@
 // ============================================================
 
 const path = require("path");
+const logger = require("./shell-logger");
 const fs = require("fs");
 const { app } = require("electron");
 const { resolveLocalDirName } = require("./brand");
@@ -375,25 +376,25 @@ function setupDesktopEnv(backendPorts) {
   const rHome = resolveRuntimeLocal("r", userDataDir);
   if (rHome) {
     process.env.PETRI_R_HOME = rHome;
-    console.log("[desktop] R runtime:", rHome);
+    logger.info("[desktop] R runtime", { rHome });
   } else if (packRequiresRuntimes) {
-    console.warn(
+    logger.warn(
       '[desktop] R runtime not installed — install "R 运行时" from plugin store',
     );
   } else {
-    console.log("[desktop] R runtime not present (no installed domain pack requires it)");
+    logger.info("[desktop] R runtime not present (no installed domain pack requires it)");
   }
 
   const pyHome = resolveRuntimeLocal("python", userDataDir);
   if (pyHome) {
     process.env.PETRI_PY_HOME = pyHome;
-    console.log("[desktop] Python runtime:", pyHome);
+    logger.info("[desktop] Python runtime", { pyHome });
   } else if (packRequiresRuntimes) {
-    console.warn(
+    logger.warn(
       '[desktop] Python runtime not installed — install "Python 运行时" from plugin store',
     );
   } else {
-    console.log("[desktop] Python runtime not present (no installed domain pack requires it)");
+    logger.info("[desktop] Python runtime not present (no installed domain pack requires it)");
   }
 
   process.env.R_SERVER_PORT = String(backendPorts.r);

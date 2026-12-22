@@ -18,6 +18,7 @@
 
 const CHANNELS = require('../ipc/channels');
 const path = require('node:path');
+const logger = require('./shell-logger');
 const {
   DEFAULT_PREFS,
   parseShellPrefs,
@@ -106,7 +107,7 @@ function createDesktopShell({
       return true;
     } catch (error) {
       tray = null;
-      console.warn('[desktop-shell] tray unavailable:', (error && error.message) || error);
+      logger.warn('[desktop-shell] tray unavailable', { error: (error && error.message) || String(error) });
       return false;
     }
   }

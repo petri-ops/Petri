@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { createRequire } = require('module');
+const logger = require('./main/shell-logger');
 
 /** W5-05：迁移文件 checksum（改写检测落账）。 */
 function sha256Of(text) {
@@ -127,7 +128,7 @@ async function runMigrations(dbPath, migrationsDir) {
       const stamp = new Date().toISOString().replace(/[:.]/g, '-');
       const backupPath = `${dbPath}.pre-migration-${stamp}.bak`;
       await db.backup(backupPath);
-      console.log(`[migration] pre-migration backup → ${path.basename(backupPath)}`);
+      logger.info(`[migration] pre-migration backup → ${path.basename(backupPath)}`);
     }
 
     let lastVersion = applied;
@@ -142,9 +143,9 @@ async function runMigrations(dbPath, migrationsDir) {
       try {
         tx();
         lastVersion = ver;
-        console.log(`[migration] applied ${f} → v${ver}`);
+        logger.info(`[migration] applied ${f} → v${ver}`);
       } catch (e) {
-        console.error(`[migration] FAILED ${f}: ${e.message}`);
+        logger.error(`[migration] FAILED ${f}: ${e.message}`);
         throw new Error(`Migration ${f} failed: ${e.message}`);
       }
     }
@@ -171,15 +172,15 @@ if (require.main === module) {
   const dbPath = process.argv[2];
   const migrationsDir = process.argv[3];
   if (!dbPath || !migrationsDir) {
-    console.error('Usage: node migration-runner.js <db-path> <migrations-dir>');
+    logger.error('Usage: node migration-runner.js <db-path> <migrations-dir>');
     process.exitCode = 2;
   } else {
     runMigrations(dbPath, migrationsDir)
       .then((version) => {
-        console.log(`[desktop] migrations applied, version = ${version}`);
+        logger.info(`[desktop] migrations applied, version = ${version}`);
       })
       .catch((error) => {
-        console.error(`[desktop] migration failed: ${error.message}`);
+        logger.error(`[desktop] migration failed: ${error.message}`);
         process.exitCode = 1;
       });
   }

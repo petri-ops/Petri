@@ -9,6 +9,7 @@
 // has no top-level Electron dependency.
 // ============================================================
 const CHANNELS = require('../ipc/channels');
+const logger = require('./shell-logger');
 
 const { zoomBy, zoomReset } = require("./_zoom.js");
 const { isEffectivelyFullScreen, nextFullScreenAction, applyFullScreenAction } = require("./_fullscreen-state.js");
@@ -63,9 +64,9 @@ function registerTestManageModeToggle({ globalShortcut, getMainWindow, ipcMain }
     setPeek(active === true);
   });
   if (ok) {
-    console.log(`[test-manage] 管理模式快捷键已注册: ${MANAGE_SHORTCUT}`);
+    logger.info(`[test-manage] 管理模式快捷键已注册: ${MANAGE_SHORTCUT}`);
   } else {
-    console.warn(
+    logger.warn(
       `[test-manage] globalShortcut.register ${MANAGE_SHORTCUT} 失败——组合键被其他程序占用，管理模式不可用；可用环境变量 PETRI_TEST_MANAGE_SHORTCUT 换键后重启测试实例`
     );
   }

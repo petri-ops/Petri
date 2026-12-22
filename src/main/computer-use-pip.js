@@ -14,6 +14,7 @@
 const { BrowserWindow } = require('electron');
 const path = require('path');
 const CHANNELS = require('../ipc/channels');
+const logger = require('./shell-logger');
 
 const FRAME_INTERVAL_MS = 1500;
 let pipWindow = null;
@@ -81,7 +82,7 @@ function createPipWindow() {
   try {
     require('../ipc/_ipc-trust').registerTrustedFileSenderHost(pipWindow.webContents);
   } catch (e) {
-    console.warn('[computer-use-pip] file sender registration failed:', e && e.message);
+    logger.warn('[computer-use-pip] file sender registration failed', { error: e && e.message });
   }
   pipWindow.on('closed', () => { pipWindow = null; });
   return pipWindow;

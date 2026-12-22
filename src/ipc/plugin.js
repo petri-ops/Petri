@@ -2,6 +2,7 @@ const CHANNELS = require('./channels');
 // L2-3（蓝图 L-20）：IPC 失败形状单源（{ok:false,code,message,retryable,degraded}）——
 // 降级默认保留形状兼容，但附带 failure 字段使「失败降级」与「真空」可区分。
 const { ipcFailure } = require("./_ipc-failure");
+const logger = require("../main/shell-logger");
 // ============================================================
 // IPC handlers: plugin:* (8 handlers), content-plugin:* (3 handlers)
 //
@@ -33,7 +34,7 @@ function setupPluginIpc(options = {}) {
       const { getInstalledPlugins } = require("../plugin-manager");
       return getInstalledPlugins();
     } catch (e) {
-      console.warn("[desktop] plugin:list-installed failed:", e.message);
+      logger.warn("[desktop] plugin:list-installed failed", { error: e.message });
       return ipcFailure('plugin_list_failed', e.message, { retryable: true, degraded: [] });
     }
   });
@@ -44,7 +45,7 @@ function setupPluginIpc(options = {}) {
       const { getRemoteManifest } = require("../plugin-manager");
       return await getRemoteManifest();
     } catch (e) {
-      console.warn("[desktop] plugin:list-remote failed:", e.message);
+      logger.warn("[desktop] plugin:list-remote failed", { error: e.message });
       return ipcFailure('plugin_list_remote_failed', e.message, { retryable: true, degraded: { plugins: {} } });
     }
   });
@@ -57,7 +58,7 @@ function setupPluginIpc(options = {}) {
       const { listAllContentPlugins } = require("../plugin-manager");
       return listAllContentPlugins();
     } catch (e) {
-      console.warn("[desktop] content-plugin:list failed:", e.message);
+      logger.warn("[desktop] content-plugin:list failed", { error: e.message });
       return ipcFailure('content_plugin_list_failed', e.message, { retryable: true, degraded: [] });
     }
   });
@@ -68,7 +69,7 @@ function setupPluginIpc(options = {}) {
       const { listContentPluginDocs } = require("../plugin-manager");
       return listContentPluginDocs(pluginId);
     } catch (e) {
-      console.warn("[desktop] content-plugin:list-docs failed:", e.message);
+      logger.warn("[desktop] content-plugin:list-docs failed", { error: e.message });
       return ipcFailure('content_plugin_docs_failed', e.message, { retryable: true, degraded: [] });
     }
   });
@@ -84,7 +85,7 @@ function setupPluginIpc(options = {}) {
           content: readContentPluginDoc(pluginId, relativePath),
         };
       } catch (e) {
-        console.warn("[desktop] content-plugin:read failed:", e.message);
+        logger.warn("[desktop] content-plugin:read failed", { error: e.message });
         return { ok: false, error: e.message };
       }
     },

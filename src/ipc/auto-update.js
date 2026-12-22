@@ -16,6 +16,7 @@ const CHANNELS = require('./channels');
 const { ipcMain, app, shell, net } = require("electron");
 const { createMacOssUpdater } = require("../macos-oss-updater");
 const { createWindowsReleaseUpdater } = require("../windows-release-updater");
+const logger = require("../main/shell-logger");
 
 // BLOCK-453：主进程常驻轮询（架构修正）——渲染层 hook 只在设置页挂载，
 // 用户不开设置页就永不检查；轮询/通知必须由主进程持有（天然常驻、与 UI 无关）。
@@ -103,7 +104,7 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
       const rollback = typeof updater.rollbackInfo === "function" ? updater.rollbackInfo() : { available: false };
       return { ok: true, hasUpdate: result.hasUpdate, info: _updateInfo, rollback };
     } catch (e) {
-      console.error("[updater] check failed:", e.message);
+      logger.error("[updater] check failed", { error: e.message });
       return { ok: false, error: e.message };
     }
   });
@@ -114,7 +115,7 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
       if (mainWindow) mainWindow.webContents.send(CHANNELS.updater.updateDownloaded);
       return { ok: true };
     } catch (e) {
-      console.error("[updater] download failed:", e.message);
+      logger.error("[updater] download failed", { error: e.message });
       if (mainWindow) mainWindow.webContents.send(CHANNELS.updater.error, e.message);
       return { ok: false, error: e.message };
     }
@@ -127,7 +128,7 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
       await updater.install();
       return { ok: true };
     } catch (e) {
-      console.error("[updater] open installer failed:", e.message);
+      logger.error("[updater] open installer failed", { error: e.message });
       if (mainWindow) mainWindow.webContents.send(CHANNELS.updater.error, e.message);
       return { ok: false, error: e.message };
     }
@@ -191,12 +192,12 @@ function setupAutoUpdateIpc({ mainWindow, desktopShell } = {}) {
         try {
           desktopShell.notify({ kind: "update_available", label: version, dedupeKey: version });
         } catch (e) {
-          console.error("[updater] notify failed:", e && e.message);
+          logger.error("[updater] notify failed", { error: e && e.message });
         }
       }
     } catch (e) {
       // 后台检查失败静默（网络抖动不该打扰用户）；手动检查仍会展示错误
-      console.error("[updater] background check failed:", e && e.message);
+      logger.error("[updater] background check failed", { error: e && e.message });
     } finally {
       _checking = false;
     }

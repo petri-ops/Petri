@@ -8,6 +8,8 @@
 // Development mode relies on the Vite dev server at rendererDevUrl.
 // ============================================================
 
+const logger = require("./shell-logger");
+
 /**
  * Start the SPA static server and return the server URL.
  *
@@ -40,7 +42,7 @@ async function startSpaServer({ resolveResource, resolveFrontendDist, isDevMode,
         spaServerUrl = `http://localhost:${address.port}/`;
       }
     } catch (e) {
-      console.warn("[desktop] SPA static server failed:", e.message);
+      logger.warn("[desktop] SPA static server failed", { error: e.message });
     }
   }
 
