@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const SCAN_ROOTS = ['src', 'vendor', 'libs', 'scripts', 'test'];
+const SCAN_ROOTS = ['src', 'server', 'vendor', 'libs', 'scripts', 'test'];
 const BASELINE = new Set([
   // POST-S7 H5/B-22 登记：scripts/block350-perf-gate.mjs 内 process.platform 仅用于性能证据头的
   // platform 字段（sourceCommit/platform/command 三元组），无平台分支逻辑；证据元数据必须能
@@ -74,7 +74,6 @@ const BASELINE = new Set([
   // NEXT-04A — Blender 可执行文件发现天然是 OS 路径差异（Windows Program Files /
   // macOS .app / where|which），属外部能力探测原语；不涉及产品行为分支，登记留痕。
   'server/helpers/blender-provider.js',
-  'server/helpers/credential-store.js',
   'server/helpers/desktop-agent-prompt.js',
   'server/helpers/remote-execution/ssh-multiplexer.js',
   'server/mcp/ide-tools/diff.js',
@@ -128,45 +127,18 @@ const BASELINE = new Set([
   'src/main/_app-menu.js',
   'src/main/_window-create.js',
   'src/main/_window-ipc.js',
-  'src/main/backend-proc-manager.js',
   'src/main/core-utils.js',
   'src/main/env-coordinator.js',
   'src/platform-compat.js',
   'src/plugin/runtime.js',
   'src/plugin/uninstall.js',
   'src/preload.js',
-  'test/agent-files-changed.test.mjs',
-  'test/agent-system-info.test.mjs',
-  'test/agent-task-cancellation.test.mjs',
-  'test/agent-task-subagent-recent.test.mjs',
   'test/agent-tool-policy.test.mjs',
-  'test/agent-workspace-exec-background.test.mjs',
-  'test/agent-workspace-exec-cwd-shell.test.mjs',
-  'test/agent-workspace-exec-streaming.test.mjs',
-  'test/agent-workspace-exec-yield.test.mjs',
-  // BLOCK-360（NSO-W2-3）exec 令牌契约：POSIX shell 语义（printenv / rm -f / `;` 串联）在
-  // Windows 下 skip——与上方 agent-workspace-exec-* 族同理由，收敛到 platform-compat 无收益，登记留痕。
-  'test/nso-w2-exec-token.test.mjs',
-  // BLOCK-363（NSO-W6a）runner 进程组 teardown 真实进程回归：POSIX 进程组语义（Windows 树终止另批），登记留痕。
-  'test/nso-w6-task-runner-teardown.test.mjs',
-  'test/block34-background-processes-route.test.mjs',
   'test/block48-computer-tools.test.mjs',
   'test/block63-computer-host.test.mjs',
-  'test/block67-node-agent-fs.test.js',
-  'test/block67-ssh-mux.test.mjs',
-  'test/block88-project-grants.test.mjs',
-  'test/block88-task-attribution.test.mjs',
-  'test/chat-file-references.test.mjs',
-  'test/credential-store.test.mjs',
-  // BLOCK-446 — 新测试内 process.platform 仅用于 win32 跳过 chmod 000 不可读文件用例
-  //（Windows 无 Unix 权限语义，与 credential-store.test.mjs 同模式）；纯测试侧平台护栏，
-  // 收敛到 platform-compat 无收益，登记留痕。
   'test/block446-credential-file-encryption.test.mjs',
-  'test/federation.test.mjs',
   'test/harness-workspace-tools.test.mjs',
   'test/remote-resource-snapshot.test.mjs',
-  'test/result-lifecycle.test.mjs',
-  'test/scripts-platform-contract.test.mjs',
   // BLOCK-323 — observe 实机腿在隔离栈里读 process.platform 判平台分支（mac 侧端口/截图路径差异），
   // 落地时漏登记本基线（2026-11-02 BLOCK-331 收口时抓出并补登）：dev-only 一次性 flow，不收敛。
   'scripts/block323-observe-ui-live.mjs',
@@ -177,7 +149,6 @@ const BASELINE = new Set([
   'scripts/block331-tool-output-measure.mjs',
   // BLOCK-330/331 — 契约测以 process.platform 派生断言值（证据名平台化 / 跨平台命名），
   // 测试据平台取值是断言语义本身，不是产品面平台分支。
-  'test/block330-db-require-order.test.mjs',
   'test/dev-verify.test.mjs',
   // W3-06（MAIN-GREEN 系 2026-12-07 补登）：更新链契约测以 process.platform 派生断言值
   // （Windows updater 语义 = win32 分支的存在性证明本身；macOS updater 同型），非产品面
@@ -186,9 +157,6 @@ const BASELINE = new Set([
   'test/windows-release-updater.test.mjs',
   'test/block63-sidecar-contract.test.mjs', // BLOCK-375 S0：win32 sidecar 套件平台门（skip 可见带指引）
   'test/block63-sidecar-tools.test.mjs', // BLOCK-375 S0：同上
-  // BLOCK-457 — keychain 事故门（BLOCK-414 沿袭）的平台护栏：process.platform 仅用于
-  // macOS 专用探针（/usr/bin/security）缺席时的显式 skip 理由，非产品面平台分支。
-  'test/block414-backend-port-reuse.test.mjs',
   // BLOCK-512 P2 — bash 测试显式解析 helper：process.platform 仅用于 win32 WSL launcher
   // 形态识别（本 helper 的功能本体=平台检测，检测器可注入单测钉住）；test-only，
   // 收敛到 platform-compat 无收益，登记即留痕。
@@ -253,7 +221,7 @@ describe('process.platform 分支冻结门（BLOCK-104 P4）', () => {
     // 基线存活校验：登记文件被删除/改名后同步收缩基线，防止名单僵化。
     const missing = [...BASELINE].filter((f) => !found.has(f)).sort();
     if (missing.length > 0) {
-      console.log(`[platform-freeze] 基线中 {missing.length} 个文件已无 process.platform（建议收缩基线）: ${missing.join(', ')}`);
+      console.log(`[platform-freeze] 基线中 ${missing.length} 个文件已无 process.platform（建议收缩基线）: ${missing.join(', ')}`);
     }
   });
 });
