@@ -26,15 +26,12 @@ export function WindowShell({
   children: React.ReactNode;
 }): React.ReactElement {
   const [contentId, setContentId] = useState<string | null>(null);
-  const [bridgeMissing, setBridgeMissing] = useState(false);
+  const [bridgeMissing, setBridgeMissing] = useState(() => !getBridge('windowManager'));
   const [actionError, setActionError] = useState('');
 
   useEffect(() => {
     const bridge = getBridge('windowManager');
-    if (!bridge) {
-      setBridgeMissing(true);
-      return;
-    }
+    if (!bridge) return;
     let cancelled = false;
     bridge
       .self()

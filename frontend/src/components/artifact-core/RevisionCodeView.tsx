@@ -43,6 +43,12 @@ export function RevisionCodeView({
   const [replayBusy, setReplayBusy] = React.useState(false);
   const requestEpoch = React.useRef(0);
   const requestKey = `${projectId}:${revisionId || ''}`;
+  const [prevRequestKey, setPrevRequestKey] = React.useState(requestKey);
+  if (prevRequestKey !== requestKey) {
+    setPrevRequestKey(requestKey);
+    setReplayPreflight(null);
+    setActionMessage('');
+  }
 
   const load = React.useCallback((signal?: AbortSignal) => {
     if (!revisionId) {
@@ -69,8 +75,6 @@ export function RevisionCodeView({
   }, [projectId, revisionId]);
 
   React.useEffect(() => {
-    setReplayPreflight(null);
-    setActionMessage('');
     const controller = new AbortController();
     void load(controller.signal);
     return () => { controller.abort(); requestEpoch.current += 1; };

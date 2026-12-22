@@ -19,19 +19,28 @@ export function LineageStrip({ projectId, jobId, onPinArtifact }: {
   /** BLOCK-140 P1 — 「钉住」次级动作（悬停小钮）：把该节点 job 的产物钉入副栏对比。 */
   onPinArtifact?: (request: { projectId: string | null; toolJobId: string }) => void;
 }): React.ReactElement | null {
-  const [lineage, setLineage] = React.useState<ResultLineage | null>(null);
-  const [failed, setFailed] = React.useState(false);
+  const requestKey = `${projectId ?? ''}::${jobId}`;
+  const [lineageState, setLineageState] = React.useState<{
+    key: string;
+    lineage: ResultLineage | null;
+    failed: boolean;
+  } | null>(null);
   const { tools: catalogTools } = useToolCatalog();
 
   React.useEffect(() => {
     let cancelled = false;
-    setLineage(null);
-    setFailed(false);
     fetchResultLineage(jobId, projectId)
-      .then((response) => { if (!cancelled && response.lineage) setLineage(response.lineage); })
-      .catch(() => { if (!cancelled) setFailed(true); });
+      .then((response) => {
+        if (!cancelled) setLineageState({ key: requestKey, lineage: response.lineage || null, failed: false });
+      })
+      .catch(() => {
+        if (!cancelled) setLineageState({ key: requestKey, lineage: null, failed: true });
+      });
     return () => { cancelled = true; };
-  }, [jobId, projectId]);
+  }, [jobId, projectId, requestKey]);
+
+  const lineage = lineageState?.key === requestKey ? lineageState.lineage : null;
+  const failed = lineageState?.key === requestKey ? lineageState.failed : false;
 
   if (failed) return null;
   if (!lineage || lineage.chain.length <= 1) return null;

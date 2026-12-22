@@ -76,7 +76,18 @@ export function useArtifactInteractionSelection(options: UseArtifactInteractionS
   const committedSelectionRef = useRef<ArtifactSelection | null>(null);
 
   const interactionBindingKey = `${viewedRevision?.revisionId || 'current'}::${viewedRevision?.toolJobId || job?.id || ''}::${selectedArtifactName}`;
-  const interactionIsBound = manifestArtifactRef.current === interactionBindingKey;
+  const [renderedBindingKey, setRenderedBindingKey] = useState(interactionBindingKey);
+  const isStaleBinding = renderedBindingKey !== interactionBindingKey;
+  if (isStaleBinding) {
+    setRenderedBindingKey(interactionBindingKey);
+    setInteractionManifest(null);
+    setInteractionRevision(null);
+    setInteractionBackingTable(null);
+    setInteractionError('');
+    setArtifactSelection(null);
+    setSelectionError('');
+  }
+  const interactionIsBound = !isStaleBinding;
   const boundInteractionManifest = interactionIsBound ? interactionManifest : null;
   const boundInteractionRevision = interactionIsBound ? interactionRevision : null;
   const boundInteractionBackingTable = interactionIsBound ? interactionBackingTable : null;

@@ -1,9 +1,4 @@
 {
-  "frontend/src/components/artifact-core/LineageStrip.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "frontend/src/components/artifact-core/ResultStudioChangeSetPanel.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 3
@@ -25,11 +20,6 @@
   "frontend/src/components/copilot/CommandPalette.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 2
-    }
-  },
-  "frontend/src/components/copilot/ContextBudgetBar.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
     }
   },
   "frontend/src/components/copilot/LlmTranscriptViewer.tsx": {
@@ -67,11 +57,6 @@
       "count": 1
     }
   },
-  "frontend/src/components/copilot/SimpleChat/hooks/useThinkingLevel.ts": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "frontend/src/components/copilot/conversationRunStore/subAgentTasks.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
@@ -88,11 +73,6 @@
     }
   },
   "frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionConfigPanel.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/desktop/DesktopSettingsPanel/sections/HarnessEnvironment.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
@@ -173,19 +153,11 @@
     }
   },
   "frontend/src/components/svg-editor/SvgEditorCanvas.tsx": {
-    "react-hooks/refs": {
-      "count": 1
-    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
   "frontend/src/components/svg-editor/useSvgEditorDocument.ts": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/window/WindowShell.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
@@ -212,11 +184,6 @@
   },
   "frontend/src/components/workspace-panels/LeftPanelConversationItem.tsx": {
     "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/workspace-panels/ResultArtifactShell/useArtifactInteractionSelection.ts": {
-    "react-hooks/refs": {
       "count": 1
     }
   },

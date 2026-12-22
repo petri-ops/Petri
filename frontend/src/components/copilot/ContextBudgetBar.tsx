@@ -87,12 +87,10 @@ export function ContextBudgetButton({ budget, activeContextWindow }: ContextBudg
   const [lastBudget, setLastBudget] = useState<TokenBudget | null>(null);
   const ref = useRef<HTMLDivElement>(null);
 
-  // 缓存最近一次 budget，待机时显示
-  useEffect(() => {
-    if (budget) {
-      setLastBudget(budget);
-    }
-  }, [budget]);
+  // 缓存最近一次 budget，待机时显示（渲染期派生调整，避免 effect 内同步 setState）
+  if (budget && budget !== lastBudget) {
+    setLastBudget(budget);
+  }
 
   useEffect(() => {
     if (!open) return;

@@ -452,7 +452,11 @@ export function SvgEditorCanvas({ markup, scale, selected, hostRef, onSelectionC
         return;
       }
       penPointsRef.current = [...cur, end];
-      setPenPoints(penPointsRef.current);
+      setPenPoints(
+        penPointsRef.current
+          .map((p) => userToHost(p.x, p.y))
+          .filter((p): p is PathPoint => !!p),
+      );
       return;
     }
     if (drawStartRef.current) {
@@ -626,21 +630,17 @@ export function SvgEditorCanvas({ markup, scale, selected, hostRef, onSelectionC
             该 path 的 d 含不支持的命令（仅支持 M/L/H/V/C/Z 绝对坐标），节点编辑不可用
           </div>
         ) : null}
-        {tool === 'pen' && penPoints.length > 0 ? (() => {
-          const pts = penPoints.map((p) => userToHost(p.x, p.y)).filter((p): p is PathPoint => !!p);
-          if (pts.length === 0) return null;
-          return (
-            <svg className={styles.nodeOverlaySvg} data-testid="svg-editor-pen-preview">
-              <path
-                className={styles.penPreviewPath}
-                d={pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ')}
-              />
-              {pts.map((p, i) => (
-                <circle key={i} className={styles.penPreviewDot} cx={p.x} cy={p.y} r={3} />
-              ))}
-            </svg>
-          );
-        })() : null}
+        {tool === 'pen' && penPoints.length > 0 ? (
+          <svg className={styles.nodeOverlaySvg} data-testid="svg-editor-pen-preview">
+            <path
+              className={styles.penPreviewPath}
+              d={penPoints.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ')}
+            />
+            {penPoints.map((p, i) => (
+              <circle key={i} className={styles.penPreviewDot} cx={p.x} cy={p.y} r={3} />
+            ))}
+          </svg>
+        ) : null}
       </div>
     </div>
   );

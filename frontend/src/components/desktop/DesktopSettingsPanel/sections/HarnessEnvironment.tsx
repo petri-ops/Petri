@@ -19,7 +19,7 @@ export function HarnessEnvironment(): React.ReactElement | null {
     installedAt: number;
     size: number | null;
   }>>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(bridge));
 
   // BLOCK-346 T4 — 面板原为纯只读（连刷新都没有）：装坏/缺包时用户无从处置。
   // 至少给「重新检测」把 list 重拉一次（不新增 IPC，复用既有只读面）。
@@ -33,7 +33,7 @@ export function HarnessEnvironment(): React.ReactElement | null {
   }, [bridge]);
 
   useEffect(() => {
-    if (!bridge) { setLoading(false); return; }
+    if (!bridge) return;
     bridge.list()
       .then((result) => { setCapabilities((result.capabilities ?? [])); })
       .catch(() => {})
