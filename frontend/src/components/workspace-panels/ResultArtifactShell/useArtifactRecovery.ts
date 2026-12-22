@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { ToolJob } from '@/lib/project-types';
 import { runHarnessWorkflowAction, type HarnessWorkflowJobState } from '@/lib/harness-client';
 import { isDirectRecoveryAction } from '@/hooks/useHarnessWorkflowStatus';
@@ -32,10 +32,12 @@ export function useArtifactRecovery(options: UseArtifactRecoveryOptions): {
   const [recoveryBusy, setRecoveryBusy] = useState(false);
   const [recoveryError, setRecoveryError] = useState('');
 
-  useEffect(() => {
+  const [prevJobId, setPrevJobId] = useState(job?.id);
+  if (prevJobId !== job?.id) {
+    setPrevJobId(job?.id);
     setPendingRecovery(null);
     setRecoveryError('');
-  }, [job?.id]);
+  }
 
   const recoveryAction = workflow?.nextActions?.[0] || null;
   const actionRunsDirectly = isDirectRecoveryAction(recoveryAction?.id);

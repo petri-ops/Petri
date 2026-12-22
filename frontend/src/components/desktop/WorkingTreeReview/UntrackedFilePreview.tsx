@@ -9,30 +9,36 @@ import { CodeMirrorEditor } from '@/components/editor';
 import { FULLTEXT_LANGUAGE_BY_EXT } from './reviewModeHelpers';
 
 export function UntrackedFilePreview({ path }: { path: string }) {
-  const [content, setContent] = useState<string | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [previewState, setPreviewState] = useState<{
+    path: string;
+    content: string | null;
+    failed: boolean;
+  } | null>(null);
   // BLOCK-32 — 项目级审阅隔离
   const { projectId } = useParams<{ projectId?: string }>();
   useEffect(() => {
     const bridge = getBridge('workingTreeReview');
     if (!bridge) return;
     let cancelled = false;
-    setContent(null);
-    setFailed(false);
     bridge.fileContent({ path, ref: 'WORKTREE', projectId })
       .then((res) => {
         if (cancelled) return;
         if (res.ok && res.data) {
           // BLOCK-50 — 文件已从工作区/仓库消失（历史残留条目）：占位而非报错
-          if (res.data.missing || res.data.deleted) setContent('');
-          else setContent(res.data.content);
-        } else setFailed(true);
+          setPreviewState({
+            path,
+            content: res.data.missing || res.data.deleted ? '' : res.data.content,
+            failed: false,
+          });
+        } else setPreviewState({ path, content: null, failed: true });
       })
       .catch(() => {
-        if (!cancelled) setFailed(true);
+        if (!cancelled) setPreviewState({ path, content: null, failed: true });
       });
     return () => { cancelled = true; };
   }, [path]);
+  const content = previewState?.path === path ? previewState.content : null;
+  const failed = previewState?.path === path ? previewState.failed : false;
   if (failed) return <div className="wt-empty">未跟踪文件 — 内容读取失败。</div>;
   if (content === null) return <div className="wt-empty">未跟踪文件 — 内容加载中…</div>;
   if (content === '') return <div className="wt-empty">未跟踪文件 — 空文件或已不存在。</div>;

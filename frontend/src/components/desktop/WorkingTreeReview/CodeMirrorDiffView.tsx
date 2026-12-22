@@ -65,28 +65,35 @@ export function CodeMirrorDiffView({
   const routeParams = useParams<{ projectId?: string }>();
   const projectId = routeParams.projectId;
 
-  useEffect(() => {
+  const diffKey = revisionOverride ? 'override' : (!filePath || isBinary ? 'none' : `${projectId ?? ''}::${filePath}`);
+  const [prevDiffKey, setPrevDiffKey] = useState<string | null>(null);
+  const [prevOverride, setPrevOverride] = useState(revisionOverride);
+  if (prevDiffKey !== diffKey || prevOverride !== revisionOverride) {
+    setPrevDiffKey(diffKey);
+    setPrevOverride(revisionOverride);
     if (revisionOverride) {
       setRevision(revisionOverride);
       setError(null);
       setLoading(false);
-      return;
-    }
-    if (!filePath || isBinary) {
+    } else if (!filePath || isBinary) {
       setRevision(null);
       setError(null);
-      return;
+    } else {
+      setLoading(Boolean(getBridge('workingTreeReview')));
+      setError(null);
+      setWorktreeDeleted(false);
+      setWorktreeMissing(false);
+      setRevision(null);
     }
+  }
+
+  useEffect(() => {
+    if (revisionOverride || !filePath || isBinary) return;
 
     const bridge = getBridge('workingTreeReview');
     if (!bridge) return;
 
     let cancelled = false;
-    setLoading(true);
-    setError(null);
-    setWorktreeDeleted(false);
-    setWorktreeMissing(false);
-    setRevision(null);
 
     const load = async (): Promise<void> => {
       const headResult = (await bridge.fileContent({

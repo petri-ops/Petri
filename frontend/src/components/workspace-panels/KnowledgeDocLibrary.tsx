@@ -70,14 +70,16 @@ export function KnowledgeDocLibrary({
     };
   }, [confirmClear]);
 
-  // 切空间后清交互局部状态（选择集/预览/报告不复用上一个空间的上下文）
-  useEffect(() => {
+  // 切空间后清交互局部状态（渲染期同步调整，避免 effect 内同步 setState）
+  const [prevSpaceId, setPrevSpaceId] = useState(spaceId);
+  if (prevSpaceId !== spaceId) {
+    setPrevSpaceId(spaceId);
     setSelected(new Set());
     setPreviewId(null);
     setPreview(null);
     setUploadReport(null);
     setActionError(null);
-  }, [spaceId]);
+  }
 
   const handleUpload = useCallback(async (files: FileList | File[] | null) => {
     const list = files ? Array.from(files) : [];

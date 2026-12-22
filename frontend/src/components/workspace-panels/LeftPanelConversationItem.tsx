@@ -64,7 +64,11 @@ export function ConversationItem({
   const isRunning = conversationRun?.status === 'running';
   const hasBranch = Boolean(conversation.parent_id);
 
-  React.useEffect(() => setTitle(conversation.title), [conversation.title]);
+  const [prevPropTitle, setPrevPropTitle] = React.useState(conversation.title);
+  if (prevPropTitle !== conversation.title) {
+    setPrevPropTitle(conversation.title);
+    setTitle(conversation.title);
+  }
 
   const finishRename = async () => {
     const nextTitle = title.trim();

@@ -25,14 +25,18 @@ export function ExpandedCommitDetail({ commit, onSummary }: { commit: CommitInfo
   // BLOCK-32 — 项目级审阅隔离
   const { projectId } = useParams<{ projectId?: string }>();
   const commitGroups = useMemo(() => groupFilesByDirectory(diff?.files ?? []), [diff]);
-  useEffect(() => {
-    const bridge = getBridge('workingTreeReview');
-    if (!bridge) return;
-    let cancelled = false;
+  const [prevSha, setPrevSha] = useState(commit.sha);
+  if (prevSha !== commit.sha) {
+    setPrevSha(commit.sha);
     setLoading(true);
     setError(null);
     setDiff(null);
     setFilePath(null);
+  }
+  useEffect(() => {
+    const bridge = getBridge('workingTreeReview');
+    if (!bridge) return;
+    let cancelled = false;
     bridge.commitDiff({ hash: commit.sha, projectId })
       .then((res) => {
         if (cancelled) return;

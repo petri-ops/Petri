@@ -102,32 +102,12 @@
       "count": 1
     }
   },
-  "frontend/src/components/desktop/WorkingTreeReview/CodeMirrorDiffView.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/desktop/WorkingTreeReview/CodeReviewDrawer.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "frontend/src/components/desktop/WorkingTreeReview/CommitDiffFileView.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 2
     }
   },
-  "frontend/src/components/desktop/WorkingTreeReview/ExpandedCommitDetail.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/desktop/WorkingTreeReview/UntrackedFilePreview.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
@@ -162,11 +142,6 @@
       "count": 1
     }
   },
-  "frontend/src/components/workspace-panels/KnowledgeDocLibrary.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "frontend/src/components/workspace-panels/KnowledgeSpacePanel.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
@@ -178,16 +153,6 @@
     }
   },
   "frontend/src/components/workspace-panels/LeftPanel.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/workspace-panels/LeftPanelConversationItem.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/workspace-panels/ResultArtifactShell/useArtifactRecovery.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }

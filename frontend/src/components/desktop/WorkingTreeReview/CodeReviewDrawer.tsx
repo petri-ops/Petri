@@ -34,21 +34,26 @@ export function CodeReviewDrawer({ isOpen, onClose, filePath, workspacePath }: C
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   // Load both HEAD and working tree content when drawer opens or file changes
-  useEffect(() => {
-    if (!isOpen || !filePath) {
+  const drawerKey = !isOpen || !filePath ? '' : filePath;
+  const [prevDrawerKey, setPrevDrawerKey] = useState<string | null>(null);
+  if (prevDrawerKey !== drawerKey) {
+    setPrevDrawerKey(drawerKey);
+    if (!drawerKey) {
       setContents(null);
       setEditedContent('');
       setError(null);
       setIsBinary(false);
-      return;
+    } else if (getBridge('workingTreeReview')) {
+      setLoading(true);
+      setError(null);
+      setIsBinary(false);
     }
+  }
+  useEffect(() => {
+    if (!isOpen || !filePath) return;
 
     const bridge = getBridge('workingTreeReview');
     if (!bridge) return;
-
-    setLoading(true);
-    setError(null);
-    setIsBinary(false);
 
     const loadBoth = async () => {
       try {
