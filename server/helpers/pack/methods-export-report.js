@@ -17,7 +17,8 @@ async function _assertPublicPlotUrl(rawUrl) {
   } catch {
     return false;
   }
-  return addrs.length > 0 && addrs.every((a) => policy.isPublicAddress(a));
+  return Boolean(addrs && addrs.ok === true && Array.isArray(addrs.addresses)
+    && addrs.addresses.length > 0 && addrs.addresses.every((a) => policy.isPublicAddress(a)));
 }
 
 // Lazy accessors for server.js-scoped objects

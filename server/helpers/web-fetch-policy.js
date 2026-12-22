@@ -80,6 +80,37 @@ function inIpv4Block(ip, cidr) {
   return ((ipInt & mask) >>> 0) === ((baseInt & mask) >>> 0);
 }
 
+/** 将合法 IPv6 字符串展开为 16 字节数组（支持 :: 压缩与末尾点分十进制）；非法返回 null。 */
+function ipv6ToBytes(ip) {
+  let text = String(ip || '').toLowerCase();
+  const tailMatch = text.match(/^(.*:)(\d{1,3}(?:\.\d{1,3}){3})$/);
+  let tailBytes = null;
+  if (tailMatch) {
+    const v4 = ipv4ToInt(tailMatch[2]);
+    if (v4 == null) return null;
+    tailBytes = [(v4 >>> 24) & 0xff, (v4 >>> 16) & 0xff, (v4 >>> 8) & 0xff, v4 & 0xff];
+    text = `${tailMatch[1]}0:0`;
+  }
+  const halves = text.split('::');
+  if (halves.length > 2) return null;
+  const left = halves[0] ? halves[0].split(':') : [];
+  const right = halves.length === 2 && halves[1] ? halves[1].split(':') : [];
+  const missing = 8 - left.length - right.length;
+  if (halves.length === 1 ? missing !== 0 : missing < 1) return null;
+  const groups = halves.length === 2 ? [...left, ...Array(missing).fill('0'), ...right] : left;
+  if (groups.length !== 8) return null;
+  const bytes = [];
+  for (const group of groups) {
+    if (!/^[0-9a-f]{1,4}$/.test(group)) return null;
+    const val = Number.parseInt(group, 16);
+    bytes.push((val >>> 8) & 0xff, val & 0xff);
+  }
+  if (tailBytes) {
+    bytes.splice(12, 4, ...tailBytes);
+  }
+  return bytes;
+}
+
 /** 特殊用途地址（元数据/私网/回环…）→ label；公网 → 'public'。 */
 function classifyAddress(address) {
   const raw = String(address || '').trim();
@@ -94,15 +125,32 @@ function classifyAddress(address) {
     return 'public';
   }
   if (version === 6) {
-    const lower = raw.toLowerCase();
-    if (lower === '::1') return 'loopback';
-    if (lower === '::') return 'unspecified';
-    // IPv4-mapped（::ffff:127.0.0.1）按 v4 判定，别让映射形态绕过私网检查
-    const mapped = lower.match(/^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/);
-    if (mapped) return classifyAddress(mapped[1]);
-    if (/^f[cd][0-9a-f]{2}:/.test(lower)) return 'unique-local';
-    if (/^fe[89ab][0-9a-f]:/.test(lower)) return 'link-local';
-    if (/^ff[0-9a-f]{2}:/.test(lower)) return 'multicast';
+    const b = ipv6ToBytes(raw);
+    if (!b) return 'invalid';
+    const isZero = (end) => b.slice(0, end).every((x) => x === 0);
+    if (isZero(16)) return 'unspecified';
+    if (isZero(15) && b[15] === 1) return 'loopback';
+    // IPv4-mapped（::ffff:0:0/96，含十六进制 ::ffff:7f00:1 与展开形态）统一按 IPv4 判定
+    if (isZero(10) && b[10] === 0xff && b[11] === 0xff) {
+      return classifyAddress(`${b[12]}.${b[13]}.${b[14]}.${b[15]}`);
+    }
+    // 已废弃 IPv4-compatible（::/96，除 :: 与 ::1）一律拒
+    if (isZero(12)) return 'ipv4-compatible';
+    // NAT64（64:ff9b::/96 与 64:ff9b:1::/48）、discard（100::/64）
+    if (b[0] === 0x00 && b[1] === 0x64 && b[2] === 0xff && b[3] === 0x9b) {
+      if ((b[4] === 0 && b[5] === 0 && b[6] === 0 && b[7] === 0 && b[8] === 0 && b[9] === 0 && b[10] === 0 && b[11] === 0)
+        || (b[4] === 0 && b[5] === 1)) {
+        return 'nat64';
+      }
+    }
+    if (b[0] === 0x01 && b[1] === 0x00 && b.slice(2, 8).every((x) => x === 0)) return 'discard';
+    // Teredo（2001::/32）、documentation（2001:db8::/32）、6to4（2002::/16）
+    if (b[0] === 0x20 && b[1] === 0x01 && b[2] === 0x00 && b[3] === 0x00) return 'teredo';
+    if (b[0] === 0x20 && b[1] === 0x01 && b[2] === 0x0d && b[3] === 0xb8) return 'documentation';
+    if (b[0] === 0x20 && b[1] === 0x02) return '6to4';
+    if ((b[0] & 0xfe) === 0xfc) return 'unique-local';
+    if (b[0] === 0xfe && (b[1] & 0xc0) === 0x80) return 'link-local';
+    if (b[0] === 0xff) return 'multicast';
     return 'public';
   }
   return 'invalid';
@@ -131,16 +179,20 @@ function parseTargetUrl(raw) {
   if (url.username || url.password) {
     return { ok: false, code: 'web_url_userinfo', message: '不在 URL 里传凭据（user:pass@host）。' };
   }
-  const host = url.hostname.toLowerCase();
+  const rawHost = url.hostname.toLowerCase();
+  // WHATWG URL 对 IPv6 字面量保留方括号（如 [::1]）；剥离后再走 net.isIP / classifyAddress
+  const host = rawHost.startsWith('[') && rawHost.endsWith(']') ? rawHost.slice(1, -1) : rawHost;
   if (!host) return { ok: false, code: 'web_url_host_missing', message: 'URL 缺少主机名。' };
-  // 主机名形态的私网/回环直接拒（IP 字面量还需解析后二次判定，见 resolveHostAddresses）
-  if (host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.internal') || host.endsWith('.local')) {
-    return { ok: false, code: 'web_url_private_host', message: `拒绝访问本机/内网主机名：${host}` };
+  const checkHost = host.replace(/\.+$/, '');
+  if (!checkHost) return { ok: false, code: 'web_url_host_missing', message: 'URL 缺少主机名。' };
+  // 主机名形态的私网/回环直接拒（含尾点 FQDN，如 localhost. / foo.internal.）
+  if (checkHost === 'localhost' || checkHost.endsWith('.localhost') || checkHost.endsWith('.internal') || checkHost.endsWith('.local')) {
+    return { ok: false, code: 'web_url_private_host', message: `拒绝访问本机/内网主机名：${checkHost}` };
   }
-  if (net.isIP(host)) {
-    const label = classifyAddress(host);
+  if (net.isIP(checkHost)) {
+    const label = classifyAddress(checkHost);
     if (label !== 'public') {
-      return { ok: false, code: 'web_url_private_host', message: `拒绝访问非公网地址（${label}）：${host}` };
+      return { ok: false, code: 'web_url_private_host', message: `拒绝访问非公网地址（${label}）：${checkHost}` };
     }
   }
   if (url.port && Number(url.port) === 0) {
@@ -204,10 +256,10 @@ function isTextContentType(contentType) {
 }
 
 /** 实体解码（只解常见的几个；全量 HTML 实体表不值得为此引依赖）。 */
-const ENTITIES = {
-  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…',
-  mdash: '—', ndash: '–', ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’',
-};
+const ENTITIES = new Map([
+  ['amp', '&'], ['lt', '<'], ['gt', '>'], ['quot', '"'], ['apos', "'"], ['nbsp', ' '], ['hellip', '…'],
+  ['mdash', '—'], ['ndash', '–'], ['ldquo', '“'], ['rdquo', '”'], ['lsquo', '‘'], ['rsquo', '’'],
+]);
 
 function decodeEntities(text) {
   return String(text || '').replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (whole, body) => {
@@ -219,7 +271,7 @@ function decodeEntities(text) {
       const code = Number.parseInt(body.slice(1), 10);
       return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
     }
-    const mapped = ENTITIES[body.toLowerCase()];
+    const mapped = ENTITIES.get(body.toLowerCase());
     return mapped === undefined ? whole : mapped;
   });
 }
@@ -300,13 +352,17 @@ function pinnedLookupFor(records) {
     .filter((row) => row.address && net.isIP(row.address));
   return function pinnedLookup(_hostname, options, callback) {
     const cb = typeof options === 'function' ? options : callback;
-    if (list.length === 0) {
-      const err = new Error('no pinned address');
-      err.code = 'ECONNREFUSED';
+    const reqFamily = options && typeof options === 'object' && (options.family === 4 || options.family === 6)
+      ? options.family
+      : 0;
+    const matched = reqFamily ? list.filter((row) => row.family === reqFamily) : list;
+    if (matched.length === 0) {
+      const err = new Error(list.length === 0 ? 'no pinned address' : `no pinned IPv${reqFamily} address`);
+      err.code = list.length === 0 ? 'ECONNREFUSED' : 'ENOTFOUND';
       return cb(err);
     }
-    if (options && typeof options === 'object' && options.all) return cb(null, list);
-    return cb(null, list[0].address, list[0].family);
+    if (options && typeof options === 'object' && options.all) return cb(null, matched);
+    return cb(null, matched[0].address, matched[0].family);
   };
 }
 
@@ -322,8 +378,10 @@ function defaultTransport({ url, host, addresses, timeoutMs = 10000, headers = {
     const mod = isHttps ? https : http;
     const req = mod.request(url, {
       method: 'GET',
+      agent: false,
       headers: { ...REQUEST_HEADERS, ...headers },
-      servername: isHttps ? host : undefined,
+      // RFC 6066：SNI 只用于域名，不得传 IP 字面量（含剥括号后的 IPv6）
+      servername: isHttps && !net.isIP(host) ? host : undefined,
       lookup: pinnedLookupFor(addresses),
     }, (res) => {
       resolve({

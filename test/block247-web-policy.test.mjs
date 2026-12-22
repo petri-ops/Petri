@@ -24,6 +24,20 @@ test('classifyAddress：私网与保留地址分类正确', () => {
   assert.equal(policy.classifyAddress('fe80::1'), 'link-local');
   assert.equal(policy.classifyAddress('fd00::1'), 'unique-local');
   assert.equal(policy.classifyAddress('::ffff:127.0.0.1'), 'loopback');
+  assert.equal(policy.classifyAddress('::ffff:7f00:1'), 'loopback');
+  assert.equal(policy.classifyAddress('::ffff:a9fe:a9fe'), 'metadata');
+  assert.equal(policy.classifyAddress('::ffff:0a00:0001'), 'private');
+  assert.equal(policy.classifyAddress('::ffff:93.184.216.34'), 'public');
+  assert.equal(policy.classifyAddress('0:0:0:0:0:0:0:1'), 'loopback');
+  assert.equal(policy.classifyAddress('0:0:0:0:0:0:0:0'), 'unspecified');
+  assert.equal(policy.classifyAddress('0:0:0:0:0:ffff:7f00:1'), 'loopback');
+  assert.equal(policy.classifyAddress('::7f00:1'), 'ipv4-compatible');
+  assert.equal(policy.classifyAddress('64:ff9b::7f00:1'), 'nat64');
+  assert.equal(policy.classifyAddress('64:ff9b:1::1'), 'nat64');
+  assert.equal(policy.classifyAddress('100::1'), 'discard');
+  assert.equal(policy.classifyAddress('2001:db8::1'), 'documentation');
+  assert.equal(policy.classifyAddress('2001::1'), 'teredo');
+  assert.equal(policy.classifyAddress('2002:7f00:1::'), '6to4');
   assert.equal(policy.classifyAddress('2606:4700::1111'), 'public');
 });
 
@@ -40,6 +54,15 @@ test('parseTargetUrl：只收 http(s)、不收凭据、拒本机主机名', () =
   assert.equal(policy.parseTargetUrl('http://foo.internal/').code, 'web_url_private_host');
   assert.equal(policy.parseTargetUrl('http://127.0.0.1/').code, 'web_url_private_host');
   assert.equal(policy.parseTargetUrl('http://169.254.169.254/').code, 'web_url_private_host');
+  assert.equal(policy.parseTargetUrl('http://[::1]:8080/').code, 'web_url_private_host');
+  assert.equal(policy.parseTargetUrl('http://[::ffff:127.0.0.1]/').code, 'web_url_private_host');
+  assert.equal(policy.parseTargetUrl('http://[fe80::1]/').code, 'web_url_private_host');
+  assert.equal(policy.parseTargetUrl('http://localhost./').code, 'web_url_private_host');
+  assert.equal(policy.parseTargetUrl('http://foo.internal./').code, 'web_url_private_host');
+  assert.equal(policy.parseTargetUrl('http://127.0.0.1./').code, 'web_url_private_host');
+  const v6Ok = policy.parseTargetUrl('https://[2606:4700::1111]/doc');
+  assert.equal(v6Ok.ok, true);
+  assert.equal(v6Ok.host, '2606:4700::1111');
   assert.equal(policy.parseTargetUrl('').code, 'web_url_missing');
   assert.equal(policy.parseTargetUrl('not a url').code, 'web_url_invalid');
 });
@@ -90,6 +113,10 @@ test('stripHtml：去脚本样式、留正文、抽标题', () => {
   assert.ok(text.includes('第一段'));
   assert.ok(text.includes('第二段'));
   assert.equal(policy.extractTitle(html), '格物 & 上下文');
+  // 原型链键不得泄漏为函数字符串
+  assert.equal(policy.decodeEntities('&constructor;'), '&constructor;');
+  assert.equal(policy.decodeEntities('&__proto__;'), '&__proto__;');
+  assert.equal(policy.decodeEntities('&toString;'), '&toString;');
 });
 
 // ── 7. 受控抓取：重定向逐跳复检 + 体积上限 + 超时 ─────────────────────
@@ -251,4 +278,124 @@ test('normalizeSearxngResults：按域名白/黑名单过滤并保留条数上�
   const capped = normalizeSearxngResults(payload, { count: 1 });
   assert.equal(capped.results.length, 1);
   assert.equal(capped.truncated, true);
+});
+
+// ── 9. pin-IP 回归守护（恢复并扩充原 BLOCK-512 契约） ──────────────────
+test('pinnedLookupFor：忽略域名只回已校验地址，支持 all / family / 空列表拒绝', async () => {
+  const lookup = policy.pinnedLookupFor(['93.184.216.34', '2606:4700::1111']);
+  const single = await new Promise((resolve, reject) => {
+    lookup('evil-rebind.test', {}, (err, addr, family) => (err ? reject(err) : resolve({ addr, family })));
+  });
+  assert.deepEqual(single, { addr: '93.184.216.34', family: 4 });
+
+  const all = await new Promise((resolve, reject) => {
+    lookup('evil-rebind.test', { all: true }, (err, list) => (err ? reject(err) : resolve(list)));
+  });
+  assert.deepEqual(all, [
+    { address: '93.184.216.34', family: 4 },
+    { address: '2606:4700::1111', family: 6 },
+  ]);
+
+  const v6Only = await new Promise((resolve, reject) => {
+    lookup('evil-rebind.test', { family: 6 }, (err, addr, family) => (err ? reject(err) : resolve({ addr, family })));
+  });
+  assert.deepEqual(v6Only, { addr: '2606:4700::1111', family: 6 });
+
+  const v4OnlyLookup = policy.pinnedLookupFor(['93.184.216.34']);
+  await assert.rejects(() => new Promise((resolve, reject) => {
+    v4OnlyLookup('evil.test', { family: 6 }, (err, addr) => (err ? reject(err) : resolve(addr)));
+  }), (err) => err && err.code === 'ENOTFOUND');
+
+  const emptyLookup = policy.pinnedLookupFor([]);
+  await assert.rejects(() => new Promise((resolve, reject) => {
+    emptyLookup('evil.test', {}, (err, addr) => (err ? reject(err) : resolve(addr)));
+  }), (err) => err && err.code === 'ECONNREFUSED');
+});
+
+test('guardedFetch + transportImpl：逐跳重新解析并重新 pin，早退关流且流式截断', async () => {
+  const { Readable } = await import('node:stream');
+  const seen = [];
+  const destroyed = [];
+  const makeStream = (chunks, tag) => {
+    const s = Readable.from(chunks);
+    const origDestroy = s.destroy.bind(s);
+    s.destroy = (...args) => { destroyed.push(tag); return origDestroy(...args); };
+    return s;
+  };
+  const lookupMap = new Map([
+    ['hop1.test', [{ address: '93.184.216.34' }]],
+    ['hop2.test', [{ address: '1.1.1.1' }]],
+    ['rebind.test', [{ address: '127.0.0.1' }]],
+  ]);
+  const lookup = async (host) => lookupMap.get(host) || [];
+
+  const okRes = await policy.guardedFetch('http://hop1.test/start', {
+    lookup,
+    maxBytes: 1024,
+    transportImpl: async (req) => {
+      seen.push({ host: req.host, addresses: req.addresses });
+      if (req.host === 'hop1.test') {
+        return {
+          status: 302,
+          headers: { get: (k) => (k.toLowerCase() === 'location' ? 'http://hop2.test/final' : null) },
+          stream: makeStream(['ignored'], 'hop1'),
+        };
+      }
+      return {
+        status: 200,
+        headers: { get: (k) => (k.toLowerCase() === 'content-type' ? 'text/plain' : null) },
+        stream: makeStream([Buffer.alloc(700, 'a'), Buffer.alloc(700, 'b')], 'hop2'),
+      };
+    },
+  });
+  assert.equal(okRes.ok, true);
+  assert.equal(okRes.finalUrl, 'http://hop2.test/final');
+  assert.equal(okRes.truncated, true);
+  assert.equal(okRes.bytes, 1024);
+  assert.deepEqual(seen, [
+    { host: 'hop1.test', addresses: ['93.184.216.34'] },
+    { host: 'hop2.test', addresses: ['1.1.1.1'] },
+  ]);
+  assert.ok(destroyed.includes('hop1'), '重定向早退须销毁底层流');
+  assert.ok(destroyed.includes('hop2'), '超限截断须销毁底层流');
+
+  const blockedHop2 = await policy.guardedFetch('http://hop1.test/bad', {
+    lookup,
+    transportImpl: async () => ({
+      status: 302,
+      headers: { get: (k) => (k.toLowerCase() === 'location' ? 'http://rebind.test/secret' : null) },
+      stream: makeStream([], 'bad-hop1'),
+    }),
+  });
+  assert.equal(blockedHop2.ok, false);
+  assert.equal(blockedHop2.code, 'web_url_private_address');
+  assert.equal(blockedHop2.redirects.length, 1);
+});
+
+test('defaultTransport：实连 pin 住地址（不走 DNS）且超时报 TimeoutError', async () => {
+  const { server, port } = await startServer((req, res) => {
+    if (req.url === '/slow') return; // 挂起触发超时
+    res.writeHead(200, { 'content-type': 'text/plain' });
+    res.end(`pinned-ok:${req.headers.host}`);
+  });
+  try {
+    const res = await policy.defaultTransport({
+      url: new URL(`http://nonexistent-rebind.invalid:${port}/pin`),
+      host: 'nonexistent-rebind.invalid',
+      addresses: ['127.0.0.1'],
+      timeoutMs: 3000,
+    });
+    assert.equal(res.status, 200);
+    const body = await policy.readStreamBounded(res.stream, 1024);
+    assert.equal(body.text, `pinned-ok:nonexistent-rebind.invalid:${port}`);
+
+    await assert.rejects(() => policy.defaultTransport({
+      url: new URL(`http://nonexistent-rebind.invalid:${port}/slow`),
+      host: 'nonexistent-rebind.invalid',
+      addresses: ['127.0.0.1'],
+      timeoutMs: 1000,
+    }), (err) => err && err.name === 'TimeoutError');
+  } finally {
+    server.close();
+  }
 });
