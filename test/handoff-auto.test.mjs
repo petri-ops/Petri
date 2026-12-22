@@ -111,3 +111,13 @@ test('接入契约：closeout 末尾自动运行 handoff:auto，文档已登记�
   assert.ok(read('.agents/skills/petri-project-governance/SKILL.md').includes('handoff:auto'), 'skill 应记录自动交接');
   assert.ok(read('.agents/skills/petri-project-governance/references/STAGE-CLOSEOUT-CHECKLIST.md').includes('handoff:auto'), 'checklist 应记录自动交接');
 });
+
+test('模块 import 零副作用：不改写 docs/handoff-current.md', () => {
+  const target = path.join(ROOT, 'docs', 'handoff-current.md');
+  const before = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : null;
+  const script = "import('./scripts/handoff-auto.mjs').then((m) => { console.log(typeof m.parseCompletedRows); });";
+  const out = execFileSync(process.execPath, ['-e', script], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(out.trim(), 'function');
+  const after = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : null;
+  assert.equal(after, before, 'import handoff-auto.mjs 不得产生写盘副作用');
+});

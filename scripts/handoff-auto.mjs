@@ -149,20 +149,23 @@ function build(nowDate) {
   });
 }
 
-const args = process.argv.slice(2);
-const outIdx = args.indexOf('--out');
-const out = outIdx >= 0 && args[outIdx + 1] ? path.resolve(ROOT, args[outIdx + 1]) : DEFAULT_OUT;
-const dateIdx = args.indexOf('--date');
-const date = dateIdx >= 0 && args[dateIdx + 1] ? args[dateIdx + 1] : new Date().toISOString().slice(0, 10);
-const next = build(date);
-if (args.includes('--dry-run')) {
-  process.stdout.write(next);
-  process.exit(0);
+const isDirectRun = Boolean(process.argv[1]) && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectRun) {
+  const args = process.argv.slice(2);
+  const outIdx = args.indexOf('--out');
+  const out = outIdx >= 0 && args[outIdx + 1] ? path.resolve(ROOT, args[outIdx + 1]) : DEFAULT_OUT;
+  const dateIdx = args.indexOf('--date');
+  const date = dateIdx >= 0 && args[dateIdx + 1] ? args[dateIdx + 1] : new Date().toISOString().slice(0, 10);
+  const next = build(date);
+  if (args.includes('--dry-run')) {
+    process.stdout.write(next);
+    process.exit(0);
+  }
+  const prev = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
+  if (prev === next) {
+    console.log('[handoff:auto] 内容未变，不改写 docs/handoff-current.md');
+    process.exit(0);
+  }
+  fs.writeFileSync(out, next);
+  console.log(`[handoff:auto] 已更新 ${path.relative(ROOT, out)}（${next.split('\n').length} 行）`);
 }
-const prev = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
-if (prev === next) {
-  console.log('[handoff:auto] 内容未变，不改写 docs/handoff-current.md');
-  process.exit(0);
-}
-fs.writeFileSync(out, next);
-console.log(`[handoff:auto] 已更新 ${path.relative(ROOT, out)}（${next.split('\n').length} 行）`);
