@@ -57,6 +57,9 @@ test('feature-flags：未知键读写都拒绝（现状就是拒绝，不是静�
   assert.throws(() => flags.resolveFlag('nope_flag', {}), /feature_flag_unknown/);
   assert.throws(() => flags.setFlag('nope_flag', true), /feature_flag_unknown/);
   assert.throws(() => flags.setFlag('server_history_assembly', 'true'), /feature_flag_value_invalid/, '布尔之外的类型一律拒');
+  // W4：Map/自有键守卫——原型链键名同样按未知键拒绝（不再依赖 `in`）
+  assert.throws(() => flags.resolveFlag('__proto__', {}), /feature_flag_unknown/);
+  assert.throws(() => flags.setFlag('constructor', true), /feature_flag_unknown/);
 });
 
 test('feature-flags：快照形状是设置页的契约面（字段名不得漂移）', () => {

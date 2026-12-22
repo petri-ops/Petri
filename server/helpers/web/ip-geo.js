@@ -53,6 +53,11 @@ function rowFromApi(item) {
   return geo;
 }
 
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
+}
+
 function getCached(ip) {
   const hit = cache.get(ip);
   if (!hit) return null;
@@ -85,13 +90,14 @@ async function fetchBatch(ips) {
   });
   if (!res.ok) throw new Error(`ip-api HTTP ${res.status}`);
   const data = await res.json();
-  const out = {};
-  if (!Array.isArray(data)) return out;
-  for (let i = 0; i < ips.length; i++) {
-    out[ips[i]] = rowFromApi(data[i]);
-    setCache(ips[i], out[ips[i]]);
+  const out = new Map();
+  if (!Array.isArray(data)) return Object.fromEntries(out);
+  for (const [i, ip] of ips.entries()) {
+    const geo = rowFromApi(data.slice(i, i + 1)[0]);
+    out.set(ip, geo);
+    setCache(ip, geo);
   }
-  return out;
+  return Object.fromEntries(out);
 }
 
 /**
@@ -100,13 +106,13 @@ async function fetchBatch(ips) {
  */
 async function lookupIps(ips) {
   const unique = [...new Set(ips.filter((ip) => ip && !isPrivateOrLocal(ip)))];
-  const result = {};
+  const result = new Map();
 
   for (const ip of ips) {
     if (!ip) continue;
     if (isPrivateOrLocal(ip)) {
       const geo = { country: null, region: null, city: null, isp: null, location: '内网' };
-      result[ip] = geo;
+      result.set(ip, geo);
       setCache(ip, geo);
     }
   }
@@ -114,7 +120,7 @@ async function lookupIps(ips) {
   const needLookup = unique.filter((ip) => {
     const c = getCached(ip);
     if (c) {
-      result[ip] = c;
+      result.set(ip, c);
       return false;
     }
     return true;
@@ -124,11 +130,11 @@ async function lookupIps(ips) {
     const chunk = needLookup.slice(i, i + BATCH_SIZE);
     try {
       const batch = await fetchBatch(chunk);
-      Object.assign(result, batch);
+      for (const [ip, geo] of Object.entries(batch)) result.set(ip, geo);
     } catch (e) {
       logger.warn('[ip-geo] batch lookup failed', { error: e.message });
       for (const ip of chunk) {
-        result[ip] = { country: null, region: null, city: null, isp: null, location: '解析失败' };
+        result.set(ip, { country: null, region: null, city: null, isp: null, location: '解析失败' });
       }
     }
     if (i + BATCH_SIZE < needLookup.length) {
@@ -136,7 +142,7 @@ async function lookupIps(ips) {
     }
   }
 
-  return result;
+  return Object.fromEntries(result);
 }
 
 /**
@@ -146,11 +152,11 @@ async function lookupIps(ips) {
  * @returns {Promise<(T & { geo: object, location: string })[]>}
  */
 async function attachGeoToRows(rows, ipKey = 'ip') {
-  const ips = rows.map((r) => r[ipKey]).filter(Boolean);
+  const ips = rows.map((r) => ownValue(r, ipKey)).filter(Boolean);
   const map = await lookupIps(ips);
   return rows.map((r) => {
-    const ip = r[ipKey];
-    const geo = map[ip] || { location: '-' };
+    const ip = ownValue(r, ipKey);
+    const geo = ownValue(map, ip) || { location: '-' };
     return {
       ...r,
       geo,

@@ -52,6 +52,11 @@ function clip(text, limit = MAX_TEXT_CHARS) {
   return str.length > limit ? str.slice(0, limit) : str;
 }
 
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
+}
+
 function readBoundedJson(filePath, packRoot, packId, warnings, label) {
   const resolved = path.resolve(filePath);
   const root = path.resolve(packRoot);
@@ -120,16 +125,17 @@ function sanitizeReasons(raw, packId, warnings) {
     warnings.push({ packId, code: 'comparison_reasons_invalid' });
     return null;
   }
-  const out = {};
+  const entries = [];
   for (const key of ['thresholdsUnavailable', 'schemaInvalid', 'noDirectionColumn', 'directionUnavailable']) {
-    if (raw[key] === undefined) continue;
-    if (typeof raw[key] !== 'string' || !raw[key].trim()) {
+    const value = ownValue(raw, key);
+    if (value === undefined) continue;
+    if (typeof value !== 'string' || !value.trim()) {
       warnings.push({ packId, code: 'comparison_reason_invalid', reason: key });
       return null;
     }
-    out[key] = clip(raw[key].trim(), MAX_REASON_CHARS);
+    entries.push([key, clip(value.trim(), MAX_REASON_CHARS)]);
   }
-  return out;
+  return Object.fromEntries(entries);
 }
 
 function sanitizeComparison(raw, packId, warnings) {
@@ -170,15 +176,16 @@ function sanitizeComparison(raw, packId, warnings) {
       if (!isPlainObject(raw.statuses)) warnings.push({ packId, code: 'comparison_statuses_invalid' });
       return null;
     }
-    const statuses = {};
+    const statusEntries = [];
     for (const key of ['positive', 'negative', 'neutral']) {
-      if (typeof raw.statuses[key] !== 'string' || !raw.statuses[key].trim()) {
+      const value = ownValue(raw.statuses, key);
+      if (typeof value !== 'string' || !value.trim()) {
         warnings.push({ packId, code: 'comparison_status_value_invalid', status: key });
         return null;
       }
-      statuses[key] = clip(raw.statuses[key].trim());
+      statusEntries.push([key, clip(value.trim())]);
     }
-    profile.statuses = statuses;
+    profile.statuses = Object.fromEntries(statusEntries);
   } else {
     profile.rankColumns = stringList(raw.rankColumns, packId, 'comparison_rank_columns_invalid', warnings);
     profile.directionColumns = optionalStringList(raw.directionColumns, packId, 'comparison_direction_columns_invalid', warnings);
@@ -227,13 +234,13 @@ function sanitizeCohort(raw, packId, warnings) {
     return null;
   }
   const fields = ['rootArtifactId', 'rootToolId', 'childToolId', 'childArtifactId', 'childInputId'];
-  const out = {};
+  const entries = [];
   for (const field of fields) {
-    const value = requiredString(raw[field], packId, `cohort_${field}_invalid`, warnings);
+    const value = requiredString(ownValue(raw, field), packId, `cohort_${field}_invalid`, warnings);
     if (!value) return null;
-    out[field] = value;
+    entries.push([field, value]);
   }
-  return out;
+  return Object.fromEntries(entries);
 }
 
 function sanitizePrimitiveParams(raw, packId, code, warnings) {
@@ -242,15 +249,15 @@ function sanitizePrimitiveParams(raw, packId, code, warnings) {
     warnings.push({ packId, code });
     return null;
   }
-  const out = {};
+  const entries = [];
   for (const [key, value] of Object.entries(raw)) {
     if (!key.trim() || !['string', 'number', 'boolean'].includes(typeof value)) {
       warnings.push({ packId, code });
       return null;
     }
-    out[clip(key.trim())] = typeof value === 'string' ? clip(value) : value;
+    entries.push([clip(key.trim()), typeof value === 'string' ? clip(value) : value]);
   }
-  return out;
+  return Object.fromEntries(entries);
 }
 
 function sanitizeSelectionConsumer(raw, packId, warnings) {
@@ -317,14 +324,17 @@ function sanitizeCondition(raw, packId, code, warnings, { allowAny = false, allo
     warnings.push({ packId, code: `${code}_unknown`, keys: unknown });
     return null;
   }
-  const out = {};
+  const entries = [];
   let specified = 0;
   for (const key of ['rolesAll', 'questionTypes', 'methodCategories']) {
-    if (raw[key] === undefined) continue;
-    out[key] = stringList(raw[key], packId, `${code}_${key}_invalid`, warnings);
-    if (!out[key]) return null;
+    const value = ownValue(raw, key);
+    if (value === undefined) continue;
+    const list = stringList(value, packId, `${code}_${key}_invalid`, warnings);
+    if (!list) return null;
+    entries.push([key, list]);
     specified += 1;
   }
+  const out = Object.fromEntries(entries);
   if (raw.originalRequest !== undefined) {
     if (typeof raw.originalRequest !== 'boolean') {
       warnings.push({ packId, code: `${code}_original_request_invalid` });
@@ -438,6 +448,8 @@ function loadScientificProfiles() {
   }
   const result = emptyProfiles();
   const warnings = result.warnings;
+  const comparisons = new Map();
+  const selectionConsumers = new Map();
   const ordered = packs
     .filter((pack) => pack && pack.enabled !== false && pack.packRoot)
     .sort((a, b) => String(a.packId).localeCompare(String(b.packId)));
@@ -477,10 +489,10 @@ function loadScientificProfiles() {
           const profile = sanitizeComparison(raw, packId, warnings);
           if (!profile) continue;
           for (const artifactId of profile.artifactIds) {
-            if (result.comparisons[artifactId]) {
+            if (comparisons.has(artifactId)) {
               warnings.push({ packId, code: 'comparison_overridden', artifactId });
             }
-            result.comparisons[artifactId] = profile;
+            comparisons.set(artifactId, profile);
           }
         }
       }
@@ -518,10 +530,10 @@ function loadScientificProfiles() {
           const consumer = sanitizeSelectionConsumer(rawConsumer, packId, warnings);
           if (!consumer) continue;
           const key = clip(actionId.trim());
-          if (result.selectionConsumers[key]) {
+          if (selectionConsumers.has(key)) {
             warnings.push({ packId, code: 'selection_consumer_overridden', actionId: key });
           }
-          result.selectionConsumers[key] = consumer;
+          selectionConsumers.set(key, consumer);
         }
       }
     }
@@ -557,6 +569,8 @@ function loadScientificProfiles() {
       }
     }
   }
+  result.comparisons = Object.fromEntries(comparisons);
+  result.selectionConsumers = Object.fromEntries(selectionConsumers);
   return result;
 }
 

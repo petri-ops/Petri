@@ -37,6 +37,11 @@ const aiSettings = require('../ai-settings.js');
 const FAMILY = 'reasoning';
 const SCALAR_KEYS = ['defaultLevel', 'anthropicHighBudgetTokens'];
 
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
+}
+
 function lookup(family, storagePath) {
   return findEntryByPath(family, storagePath);
 }
@@ -74,16 +79,21 @@ function getReasoningRuntime() {
 /** 设置面投影：生效值 + 出厂值 + 每协议允许令牌（UI 据此只能选合法项，不猜参数名）。 */
 function getReasoningSnapshot() {
   const effective = getReasoningRuntime();
-  const protocols = {};
+  const effectiveMapping = new Map(Object.entries(effective.mapping || {}));
+  const defaultMapping = new Map(Object.entries(DEFAULT_MAPPING));
+  const protocolEntries = [];
   for (const protocol of Object.keys(DEFAULT_MAPPING)) {
-    protocols[protocol] = {
+    const effectiveTiers = new Map(Object.entries(effectiveMapping.get(protocol) || {}));
+    const defaultTiers = new Map(Object.entries(defaultMapping.get(protocol) || {}));
+    protocolEntries.push([protocol, {
       allowed: allowedTokens(protocol).slice(),
       tiers: Object.fromEntries(THINKING_LEVELS.map((tier) => [tier, {
-        effective: effective.mapping[protocol][tier],
-        default: DEFAULT_MAPPING[protocol][tier],
+        effective: effectiveTiers.get(tier),
+        default: defaultTiers.get(tier),
       }])),
-    };
+    }]);
   }
+  const protocols = Object.fromEntries(protocolEntries);
   return {
     levels: THINKING_LEVELS.slice(),
     effective: {
@@ -137,21 +147,21 @@ function guardProtocolTokens(patch) {
  * BLOCK-201 从 `saveReasoning` 抽出，供导入校验复用（**同一份摊平逻辑，不建第二套**）。
  */
 function flattenReasoningPatch(patch) {
-  const flat = {};
+  const flat = new Map();
   // 顶层键**全量交给注册表判**（不是只挑已知键）：只挑已知键就等于把未知键静默丢掉，
   // 那正是 BLOCK-199 立项要消灭的行为。`mapping` 是容器，摊成逐协议/逐档位路径后再判。
   for (const [key, value] of Object.entries(patch)) {
     if (key === 'mapping') {
       if (value && (typeof value !== 'object' || Array.isArray(value))) {
-        flat['mapping'] = value; // 容器形状不对，交给注册表按未知键拒（不猜意图）
+        flat.set('mapping', value); // 容器形状不对，交给注册表按未知键拒（不猜意图）
         continue;
       }
-      Object.assign(flat, flattenMappingPatch(value));
+      for (const [path, token] of Object.entries(flattenMappingPatch(value))) flat.set(path, token);
       continue;
     }
-    flat[key] = value;
+    flat.set(key, value);
   }
-  return flat;
+  return Object.fromEntries(flat);
 }
 
 /**
@@ -189,21 +199,23 @@ function saveReasoning(patch) {
     throw err;
   }
 
-  const section = { ...storedReasoning() };
+  const sectionMap = new Map(Object.entries(storedReasoning()));
   for (const key of SCALAR_KEYS) {
     if (!Object.prototype.hasOwnProperty.call(flat, key)) continue;
-    if (flat[key] === null) delete section[key];
-    else section[key] = guard.normalized[key];
+    if (ownValue(flat, key) === null) sectionMap.delete(key);
+    else sectionMap.set(key, ownValue(guard.normalized, key));
   }
+  const section = Object.fromEntries(sectionMap);
   if (Object.keys(patch.mapping || {}).length > 0) {
-    const mapping = { ...(section.mapping && typeof section.mapping === 'object' ? section.mapping : {}) };
+    const mappingMap = new Map(Object.entries(section.mapping && typeof section.mapping === 'object' ? section.mapping : {}));
     for (const [path, value] of Object.entries(flattenMappingPatch(patch.mapping))) {
       const [, protocol, tier] = path.split('.');
-      mapping[protocol] = { ...(mapping[protocol] || {}) };
-      if (value === null) delete mapping[protocol][tier];
-      else mapping[protocol][tier] = value;
+      const tiers = new Map(Object.entries(mappingMap.get(protocol) || {}));
+      if (value === null) tiers.delete(tier);
+      else tiers.set(tier, value);
+      mappingMap.set(protocol, Object.fromEntries(tiers));
     }
-    section.mapping = mapping;
+    section.mapping = Object.fromEntries(mappingMap);
   }
   aiSettings.saveReasoningSection(section);
   return getReasoningSnapshot();

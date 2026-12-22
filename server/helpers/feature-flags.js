@@ -31,6 +31,9 @@ const FLAG_DEFAULTS = Object.freeze({
   agent_resilience: true,
 });
 
+const FLAG_KEYS = Object.freeze(Object.keys(FLAG_DEFAULTS));
+const FLAG_DEFAULTS_MAP = new Map(Object.entries(FLAG_DEFAULTS));
+
 const FLAG_META = Object.freeze({
   server_history_assembly: {
     env: 'PETRI_SERVER_HISTORY_ASSEMBLY',
@@ -49,6 +52,13 @@ const FLAG_META = Object.freeze({
   },
 });
 
+const FLAG_META_MAP = new Map(Object.entries(FLAG_META));
+
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
+}
+
 function flagStorePath() {
   const root = process.env.PETRI_LOCAL_DATA_DIR || path.join(os.homedir(), 'Documents', 'Petri-Local');
   return path.join(root, STORE_FILENAME);
@@ -66,10 +76,13 @@ function readStore() {
 }
 
 function writeStore(flags) {
-  const clean = {};
-  for (const key of Object.keys(FLAG_DEFAULTS)) {
-    if (typeof flags[key] === 'boolean') clean[key] = flags[key];
+  const incoming = new Map(Object.entries(flags && typeof flags === 'object' ? flags : {}));
+  const entries = [];
+  for (const key of FLAG_KEYS) {
+    const value = incoming.get(key);
+    if (typeof value === 'boolean') entries.push([key, value]);
   }
+  const clean = Object.fromEntries(entries);
   const dir = path.dirname(flagStorePath());
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(flagStorePath(), JSON.stringify({ flags: clean, updatedAt: new Date().toISOString() }, null, 2) + '\n');
@@ -82,14 +95,14 @@ function writeStore(flags) {
  * @param {object|undefined} env 可注入供测试（缺省 process.env）
  */
 function resolveFlag(key, env = process.env) {
-  const meta = FLAG_META[key];
+  const meta = FLAG_META_MAP.get(key);
   if (!meta) throw new Error(`feature_flag_unknown:${key}`);
-  const envHit = resolveEnvEntry(FLAG_FAMILY, env && env[meta.env]);
-  const stored = readStore()[key];
+  const envHit = resolveEnvEntry(FLAG_FAMILY, ownValue(env, meta.env));
+  const stored = ownValue(readStore(), key);
   const picked = resolveConfigLayers(FLAG_FAMILY, {
     env: envHit ? envHit.value : null,
     file: typeof stored === 'boolean' ? stored : null,
-    defaults: FLAG_DEFAULTS[key],
+    defaults: FLAG_DEFAULTS_MAP.get(key),
   });
   return picked.value;
 }
@@ -97,33 +110,35 @@ function resolveFlag(key, env = process.env) {
 /** 全量快照（设置页投影用）：key → { enabled, envOverride, default } */
 function getFlagsSnapshot(env = process.env) {
   const store = readStore();
-  const flags = {};
-  for (const key of Object.keys(FLAG_DEFAULTS)) {
-    const meta = FLAG_META[key];
-    const envHit = resolveEnvEntry(FLAG_FAMILY, env && env[meta.env]);
+  const entries = [];
+  for (const key of FLAG_KEYS) {
+    const meta = FLAG_META_MAP.get(key);
+    const envHit = resolveEnvEntry(FLAG_FAMILY, ownValue(env, meta.env));
     const envOverride = envHit ? envHit.value : null;
-    const stored = typeof store[key] === 'boolean' ? store[key] : null;
-    const enabled = envOverride != null ? envOverride : stored != null ? stored : FLAG_DEFAULTS[key];
-    flags[key] = {
+    const storedRaw = ownValue(store, key);
+    const stored = typeof storedRaw === 'boolean' ? storedRaw : null;
+    const defaultValue = FLAG_DEFAULTS_MAP.get(key);
+    const enabled = envOverride != null ? envOverride : stored != null ? stored : defaultValue;
+    entries.push([key, {
       enabled,
       envOverride,
       stored,
-      default: FLAG_DEFAULTS[key],
+      default: defaultValue,
       env: meta.env,
       label: meta.label,
       description: meta.description,
-    };
+    }]);
   }
-  return flags;
+  return Object.fromEntries(entries);
 }
 
 /** 设置页写入：仅接受三把已知开关；写持久化选择（env 强制覆盖时 UI 诚实标注不可写）。 */
 function setFlag(key, enabled) {
-  if (!(key in FLAG_DEFAULTS)) throw new Error(`feature_flag_unknown:${key}`);
+  if (!FLAG_DEFAULTS_MAP.has(key)) throw new Error(`feature_flag_unknown:${key}`);
   if (typeof enabled !== 'boolean') throw new Error('feature_flag_value_invalid');
-  const store = readStore();
-  store[key] = enabled;
-  return writeStore(store);
+  const next = new Map(Object.entries(readStore()));
+  next.set(key, enabled);
+  return writeStore(Object.fromEntries(next));
 }
 
 module.exports = {

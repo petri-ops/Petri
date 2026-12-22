@@ -199,6 +199,11 @@ const AI_SETTINGS_TOP_LEVEL_KEYS = new Set([
   ...AI_SETTINGS_LEGACY_TOP_LEVEL_KEYS,
 ]);
 
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
+}
+
 function _extractCredentialUpdates(input) {
   const settings = input && typeof input === 'object' ? { ...input } : {};
   const credentials = {};
@@ -211,9 +216,9 @@ function _extractCredentialUpdates(input) {
   delete settings.credential_updates;
   for (const key of Object.keys(settings)) {
     if (!key.endsWith('_api_key')) continue;
-    const secret = settings[key];
+    const secret = ownValue(settings, key);
     if (secret) credentials[normalizeProvider(key.slice(0, -'_api_key'.length))] = String(secret).trim();
-    delete settings[key];
+    Reflect.deleteProperty(settings, key);
   }
   if (Array.isArray(settings.chat_model_presets)) {
     settings.chat_model_presets = settings.chat_model_presets.map((preset) => {
@@ -310,7 +315,7 @@ function saveAiSettings(settings) {
   for (const key of Object.keys(merged)) {
     if (AI_SETTINGS_TOP_LEVEL_KEYS.has(key)) continue;
     droppedTopLevel.add(key);
-    delete merged[key];
+    Reflect.deleteProperty(merged, key);
   }
   // The Stage 1 UI still writes chat_model_presets. When it does not also send
   // model_profiles, rebuild profiles from those presets instead of retaining a
@@ -448,10 +453,13 @@ function saveGenerationDefaults(partial) {
   // BLOCK-199 P3 — 写侧统一守卫：只校验**提交来的值**（不再把 env 混进写路径的裁剪），
   // 非法/未知键一律拒绝并带结构化诊断；`null` 仍是清键语义。
   // 这是本包里唯一有意改变的既有行为：原先非法值被静默丢键（用户以为保存了），现在改 400。
-  const patch = {};
+  const patchEntries = [];
   for (const key of ['temperature', 'maxTokens', 'intentPreset']) {
-    if (partial && typeof partial === 'object' && Object.prototype.hasOwnProperty.call(partial, key)) patch[key] = partial[key];
+    if (partial && typeof partial === 'object' && Object.prototype.hasOwnProperty.call(partial, key)) {
+      patchEntries.push([key, ownValue(partial, key)]);
+    }
   }
+  const patch = Object.fromEntries(patchEntries);
   const guard = commitGuardGeneration(patch);
   if (!guard.ok) {
     const err = new Error(`config_value_rejected: ${guard.diagnostics.map((d) => `${d.path}：${d.message}`).join('；')}`);
@@ -460,11 +468,17 @@ function saveGenerationDefaults(partial) {
     throw err;
   }
   const stored = getAiSettings() || {};
-  const generation = { ...(stored.generation || {}) };
+  const generationMap = new Map(Object.entries(stored.generation || {}));
   for (const key of Object.keys(patch)) {
-    if (patch[key] === null) delete generation[key];
-    else if (guard.normalized[key] !== undefined) generation[key] = guard.normalized[key];
+    const patchValue = ownValue(patch, key);
+    if (patchValue === null) {
+      generationMap.delete(key);
+    } else {
+      const normalizedValue = ownValue(guard.normalized, key);
+      if (normalizedValue !== undefined) generationMap.set(key, normalizedValue);
+    }
   }
+  const generation = Object.fromEntries(generationMap);
   const next = { ...stored, generation };
   _ensureDir();
   _ensureDir();

@@ -55,12 +55,12 @@ function readStore() {
   try {
     const raw = JSON.parse(fs.readFileSync(policyFilePath(), 'utf8'));
     if (!isPlainObject(raw) || !isPlainObject(raw.servers)) return { version: VERSION, servers: {} };
-    const servers = {};
+    const serverEntries = [];
     for (const [id, entry] of Object.entries(raw.servers)) {
       if (!isPlainObject(entry)) continue;
-      servers[String(id)] = normalizePolicy(entry);
+      serverEntries.push([String(id), normalizePolicy(entry)]);
     }
-    return { version: VERSION, servers };
+    return { version: VERSION, servers: Object.fromEntries(serverEntries) };
   } catch {
     return { version: VERSION, servers: {} };
   }
@@ -118,30 +118,33 @@ function validatePatch(serverId, patch, ctx = {}) {
   }
   const store = readStore();
   const current = policyForServer(id, store);
-  const next = { ...current };
+  const next = new Map(Object.entries(current));
+  const patchByKey = new Map(Object.entries(patch));
 
-  if (patch.trust !== undefined) {
-    if (!TRUST_VALUES.has(patch.trust)) {
-      diagnostics.push({ code: 'trust_invalid', value: String(patch.trust) });
+  if (patchByKey.has('trust')) {
+    const trust = patchByKey.get('trust');
+    if (!TRUST_VALUES.has(trust)) {
+      diagnostics.push({ code: 'trust_invalid', value: String(trust) });
     } else {
-      next.trust = patch.trust;
+      next.set('trust', trust);
     }
   }
 
   const connected = Array.isArray(ctx.connectedTools) ? new Set(ctx.connectedTools) : null;
   for (const field of ['allow', 'block']) {
-    if (patch[field] === undefined) continue;
-    if (!Array.isArray(patch[field])) {
+    if (!patchByKey.has(field)) continue;
+    const rawList = patchByKey.get(field);
+    if (!Array.isArray(rawList)) {
       diagnostics.push({ code: `${field}_not_array` });
       continue;
     }
-    if (patch[field].length > MAX_LIST) {
-      diagnostics.push({ code: `${field}_too_many`, limit: MAX_LIST, got: patch[field].length });
+    if (rawList.length > MAX_LIST) {
+      diagnostics.push({ code: `${field}_too_many`, limit: MAX_LIST, got: rawList.length });
       continue;
     }
     const seen = new Set();
     const list = [];
-    for (const raw of patch[field]) {
+    for (const raw of rawList) {
       if (typeof raw !== 'string' || !TOOL_NAME_RE.test(raw)) {
         diagnostics.push({ code: `${field}_invalid_name`, value: String(raw).slice(0, 64) });
         continue;
@@ -154,14 +157,17 @@ function validatePatch(serverId, patch, ctx = {}) {
       }
       list.push(raw);
     }
-    next[field] = list;
+    next.set(field, list);
   }
 
   if (diagnostics.some((d) => /_not_array|_too_many|_invalid_name|trust_invalid|body_not_object/.test(d.code))) {
     return { ok: false, error: 'policy_rejected', diagnostics };
   }
-  store.servers[id] = next;
-  return { ok: true, nextStore: store, policy: next, diagnostics };
+  const nextPolicy = Object.fromEntries(next);
+  const nextServers = new Map(Object.entries(store.servers || {}));
+  nextServers.set(id, nextPolicy);
+  const nextStore = { ...store, servers: Object.fromEntries(nextServers) };
+  return { ok: true, nextStore, policy: nextPolicy, diagnostics };
 }
 
 /** 供清单面用的摘要（不泄漏工具名以外的配置）。 */

@@ -1,5 +1,10 @@
 'use strict';
 
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
+}
+
 /**
  * helpers/model3d-scene-store.js — NEXT-05 SceneSpec 编辑、修订与语义 diff。
  *
@@ -152,14 +157,10 @@ function diffScenes(before, after) {
     // BLOCK-344 P1 — source 不列入 diff 字段：update_node 白名单不含 source（外部引用变更
     // 属独立语义），显示侧过滤以保持「diff 列得出 = op 改得了」的对齐契约。
     const fields = ['type', 'transform', 'dimensions', 'material', 'label', 'modifiers']
-      .filter((field) => JSON.stringify(prev[field] ?? null) !== JSON.stringify(next[field] ?? null));
+      .filter((field) => JSON.stringify(ownValue(prev, field) ?? null) !== JSON.stringify(ownValue(next, field) ?? null));
     if (fields.length > 0) {
-      const changesBefore = {};
-      const changesAfter = {};
-      for (const field of fields) {
-        changesBefore[field] = prev[field] ?? null;
-        changesAfter[field] = next[field] ?? null;
-      }
+      const changesBefore = Object.fromEntries(fields.map((field) => [field, ownValue(prev, field) ?? null]));
+      const changesAfter = Object.fromEntries(fields.map((field) => [field, ownValue(next, field) ?? null]));
       nodeChanges.push({ id, status: 'changed', fields, changesBefore, changesAfter });
     }
   }
@@ -232,15 +233,17 @@ function afterNodesOf(scene) {
 
 /** 逐字段拆 after 相对 before 的变更（浅层；数组/对象整体替换）。 */
 function diffPlain(after, before) {
-  const changes = {};
+  const changes = new Map();
   const keys = new Set([...Object.keys(after || {}), ...Object.keys(before || {})]);
   for (const key of keys) {
     if (key === 'id') continue;
-    if (JSON.stringify((after || {})[key] ?? null) !== JSON.stringify((before || {})[key] ?? null)) {
-      changes[key] = (after || {})[key] ?? null;
+    const afterValue = ownValue(after, key) ?? null;
+    const beforeValue = ownValue(before, key) ?? null;
+    if (JSON.stringify(afterValue) !== JSON.stringify(beforeValue)) {
+      changes.set(key, afterValue);
     }
   }
-  return changes;
+  return Object.fromEntries(changes);
 }
 
 async function applyOperations({ workspaceRoot, relativePath, operations, scene: baseScene = null, expectedHash = null, reason = 'edit' } = {}) {

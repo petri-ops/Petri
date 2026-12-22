@@ -41,13 +41,18 @@ function legacyErrorFor(diagnostics) {
 }
 
 /** 单条规则消毒 + 必填检查（读侧只用 item，写侧看 diagnostics）。 */
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
+}
+
 function normalizeRule(raw) {
   const { item, diagnostics } = schema.sanitizeItem(FAMILY, raw);
   if (!item) {
     return { item: null, diagnostics: diagnostics.length ? diagnostics : [{ code: 'type-mismatch', path: '', family: FAMILY, message: '规则必须是对象' }] };
   }
   for (const field of REQUIRED_FIELDS) {
-    const value = field.split('.').reduce((acc, key) => (acc && typeof acc === 'object' ? acc[key] : undefined), item);
+    const value = field.split('.').reduce((acc, key) => ownValue(acc, key), item);
     if (value === undefined) {
       diagnostics.push({ code: schema.DIAGNOSTIC_CODES.TYPE_MISMATCH, path: field, family: FAMILY, message: `缺少必填字段 ${field}` });
     }
@@ -153,9 +158,9 @@ function globToRegExp(pattern) {
   const normalized = pattern.replaceAll('\\', '/');
   let re = '';
   for (let i = 0; i < normalized.length; i++) {
-    const ch = normalized[i];
+    const ch = normalized.charAt(i);
     if (ch === '*') {
-      if (normalized[i + 1] === '*') {
+      if (normalized.charAt(i + 1) === '*') {
         re += '.*';
         i++;
       } else {
@@ -183,17 +188,19 @@ const PATH_ARG_FIELDS = {
   workspace_exec: ['cwd'],
   workspace_exec_background: ['cwd'],
 };
+const PATH_ARG_FIELDS_MAP = new Map(Object.entries(PATH_ARG_FIELDS));
 
 function extractTargets(name, args = {}) {
   const targets = [];
   if (name === 'workspace_exec' || name === 'workspace_exec_background') {
     targets.push({ kind: 'command', value: String(args.command || '') });
   }
-  const fields = PATH_ARG_FIELDS[name];
+  const fields = PATH_ARG_FIELDS_MAP.get(name);
   if (fields) {
     for (const field of fields) {
-      if (typeof args[field] === 'string' && args[field]) {
-        targets.push({ kind: 'path', value: args[field] });
+      const value = ownValue(args, field);
+      if (typeof value === 'string' && value) {
+        targets.push({ kind: 'path', value });
       }
     }
   }

@@ -30,6 +30,11 @@ const PROFILE_COMPATIBILITY_STATUSES = Object.freeze([
 const PROFILE_CHANGE_CLASSES = Object.freeze(['compatible', 'migration', 'breaking']);
 const PROFILE_ID_RE = /^(petri\.[a-z0-9]+(?:-[a-z0-9]+)*)\.v([1-9]\d*)$/;
 
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
+}
+
 function sha256(value) {
   return crypto.createHash('sha256').update(
     typeof value === 'string' ? value : canonicalStringify(value)
@@ -79,7 +84,7 @@ function applyDataModelExtensions({ profiles = ARTIFACT_PROFILES, extensions = [
       });
       continue;
     }
-    profiles[profileId] = profile;
+    Reflect.set(profiles, profileId, profile);
     added.push(profileId);
   }
   return { added, warnings };
@@ -102,10 +107,11 @@ try {
 try {
   const { actors } = loadArtifactProfileActors();
   for (const [profileId, actorSet] of Object.entries(actors)) {
-    const profile = ARTIFACT_PROFILES[profileId];
+    const profile = ownValue(ARTIFACT_PROFILES, profileId);
     if (!profile) continue;
     for (const field of ['producers', 'directProducers', 'consumers']) {
-      if (Array.isArray(actorSet[field])) profile[field] = actorSet[field].slice();
+      const actors = ownValue(actorSet, field);
+      if (Array.isArray(actors)) Reflect.set(profile, field, actors.slice());
     }
   }
 } catch {
@@ -158,7 +164,8 @@ function validateProfileDefinition(profile) {
   if (profile.registryContractVersion !== ARTIFACT_PROFILE_REGISTRY_VERSION) errors.push('registry_contract_version_mismatch');
   if (!PROFILE_KINDS.includes(profile.profileKind)) errors.push('profile_kind_invalid');
   for (const field of ['description', 'scientificMeaning', 'granularity', 'orientation']) {
-    if (typeof profile[field] !== 'string' || !profile[field].trim()) errors.push(`${field}_required`);
+    const fieldValue = ownValue(profile, field);
+    if (typeof fieldValue !== 'string' || !fieldValue.trim()) errors.push(`${field}_required`);
   }
 
   validateColumns(profile.requiredColumns, 'required_columns', errors);
@@ -197,10 +204,10 @@ function validateProfileDefinition(profile) {
     errors.push('compatibility_policy_fail_closed_required');
   }
   for (const key of ['requiresParentJob', 'requiresInputHash', 'requiresScriptHash', 'requiresParamsHash']) {
-    if (typeof profile.provenance?.[key] !== 'boolean') errors.push(`provenance_${key}_required`);
+    if (typeof ownValue(profile.provenance, key) !== 'boolean') errors.push(`provenance_${key}_required`);
   }
   for (const field of ['producers', 'directProducers', 'consumers']) {
-    if (!Array.isArray(profile[field])) errors.push(`${field}_must_be_array`);
+    if (!Array.isArray(ownValue(profile, field))) errors.push(`${field}_must_be_array`);
   }
 
   return { valid: errors.length === 0, errors };
@@ -241,7 +248,7 @@ function validateProfileRegistry(profiles = ARTIFACT_PROFILES) {
 }
 
 function getProfile(profileId) {
-  return ARTIFACT_PROFILES[profileId] || null;
+  return ownValue(ARTIFACT_PROFILES, profileId) || null;
 }
 
 function listProfiles() {
@@ -269,8 +276,8 @@ function sameColumnContract(left, right) {
 }
 
 function arrayContainsContracts(nextEntries, previousEntries, key) {
-  const nextByKey = new Map(nextEntries.map((entry) => [entry[key], entry]));
-  return previousEntries.every((entry) => sameColumnContract(nextByKey.get(entry[key]), entry));
+  const nextByKey = new Map(nextEntries.map((entry) => [ownValue(entry, key), entry]));
+  return previousEntries.every((entry) => sameColumnContract(nextByKey.get(ownValue(entry, key)), entry));
 }
 
 function classifyProfileChange(previousProfile, nextProfile) {
@@ -300,7 +307,7 @@ function classifyProfileChange(previousProfile, nextProfile) {
   }
 
   for (const field of ['profileKind', 'scientificMeaning', 'granularity', 'orientation']) {
-    if (previousProfile[field] !== nextProfile[field]) {
+    if (ownValue(previousProfile, field) !== ownValue(nextProfile, field)) {
       return { ...base, changeClass: 'breaking', reason: `scientific_contract_changed:${field}` };
     }
   }
@@ -317,7 +324,7 @@ function classifyProfileChange(previousProfile, nextProfile) {
     return { ...base, changeClass: 'migration', reason: 'validation_contract_changed' };
   }
   for (const [alias, target] of Object.entries(previousProfile.knownColumnAliases)) {
-    if (nextProfile.knownColumnAliases[alias] !== target) {
+    if (ownValue(nextProfile.knownColumnAliases, alias) !== target) {
       return { ...base, changeClass: 'migration', reason: 'column_alias_removed_or_changed' };
     }
   }
@@ -376,7 +383,7 @@ function isConsumer(profileId, pluginId) {
 function resolveCanonicalColumn(profileId, columnName) {
   const profile = getProfile(profileId);
   if (!profile) return columnName;
-  return profile.knownColumnAliases[columnName] || columnName;
+  return ownValue(profile.knownColumnAliases, columnName) || columnName;
 }
 
 function validateColumnSchema(profileId, columnNames) {
@@ -401,7 +408,7 @@ function validateColumnSchema(profileId, columnNames) {
 
 let registryValidation = validateProfileRegistry();
 if (!registryValidation.valid && EXTENSION_PROFILE_IDS.length > 0) {
-  for (const profileId of EXTENSION_PROFILE_IDS) delete ARTIFACT_PROFILES[profileId];
+  for (const profileId of EXTENSION_PROFILE_IDS) Reflect.deleteProperty(ARTIFACT_PROFILES, profileId);
   EXTENSION_PROFILE_IDS.length = 0;
   ARTIFACT_PROFILE_EXTENSION_WARNINGS.push({
     code: 'artifact_profile_extension_registry_rejected',

@@ -39,6 +39,11 @@ const RUNTIME_POINTS = {
   'workbench': { label: '项目工作台（第一波地基）', enabledDefault: false, envKey: 'PETRI_WORKBENCH' },
 };
 
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
+}
+
 function configPath() {
   const base = process.env.PETRI_DECISION_CONFIG_PATH
     || path.join(process.env.PETRI_LOCAL_DATA_DIR || process.env.LOCAL_DATA_DIR || path.join(process.cwd(), '.petri-dev-user-data', 'data'), 'decision-config.json');
@@ -59,7 +64,7 @@ function persistDoc(doc) {
 }
 
 function envValue(envKey) {
-  const v = process.env[envKey];
+  const v = ownValue(process.env, envKey);
   if (v === '0') return 'off';
   if (v === '1') return 'on';
   return undefined;
@@ -67,15 +72,16 @@ function envValue(envKey) {
 
 /** 内存种子（env='1' 沿用现状；否则校准默认）。读路径不落盘。 */
 function seedDoc() {
-  const points = {};
+  const entries = [];
   for (const [point, meta] of Object.entries(RUNTIME_POINTS)) {
-    points[point] = {
+    const registry = ownValue(thresholds, point);
+    entries.push([point, {
       // BLOCK-173 CP-10 — seedDoc 同样尊重 defaultOn（内存种子与解析口径一致）
       enabled: envValue(meta.envKey) === 'on' ? true : (meta.defaultOn === true || meta.enabledDefault === true),
-      ...(thresholds[point]?.threshold != null ? { threshold: thresholds[point].threshold } : {}),
-    };
+      ...(registry?.threshold != null ? { threshold: registry.threshold } : {}),
+    }]);
   }
-  return { version: 1, points };
+  return { version: 1, points: Object.fromEntries(entries) };
 }
 
 function readDoc() {
@@ -89,15 +95,15 @@ function readDoc() {
 /** gates 部分覆盖合并：只接受注册表既有键、有限数值；registry 缺失/输入非法=原样返回默认。 */
 function mergeGates(registryGates, storedGates) {
   if (!registryGates) return null;
-  const merged = { ...registryGates };
+  const merged = new Map(Object.entries(registryGates));
   if (storedGates && typeof storedGates === 'object' && !Array.isArray(storedGates)) {
     for (const [key, value] of Object.entries(storedGates)) {
-      if (key in registryGates && typeof value === 'number' && Number.isFinite(value)) {
-        merged[key] = value;
+      if (Object.prototype.hasOwnProperty.call(registryGates, key) && typeof value === 'number' && Number.isFinite(value)) {
+        merged.set(key, value);
       }
     }
   }
-  return merged;
+  return Object.fromEntries(merged);
 }
 
 /**
@@ -131,18 +137,18 @@ function resolvePointEnabled(meta, stored, envRaw) {
 
 /** 生效配置（env='0' 强制关最高；env='1' 在 envOverride 如实暴露但不强制——以配置文件为准）。 */
 function getPointRuntime(point) {
-  const meta = RUNTIME_POINTS[point];
+  const meta = ownValue(RUNTIME_POINTS, point);
   if (!meta) return null;
   const doc = readDoc();
-  const stored = doc.points[point] || {};
+  const stored = ownValue(doc.points, point) || {};
   const env = envValue(meta.envKey);
-  const registry = thresholds[point] || {};
+  const registry = ownValue(thresholds, point) || {};
   return {
     point,
     label: meta.label,
     // BLOCK-173 CP-10 — defaultOn 接点（tool-route）无 stored/env 配置时默认启用；
     // 其余接点维持「显式存储才启用」不变。BLOCK-199 起该三态判定由 resolvePointEnabled 单源解析。
-    enabled: resolvePointEnabled(meta, stored, process.env[meta.envKey]),
+    enabled: resolvePointEnabled(meta, stored, ownValue(process.env, meta.envKey)),
     envOverride: env || null,
     threshold: typeof stored.threshold === 'number' ? stored.threshold : registry.threshold,
     defaultThreshold: registry.threshold ?? null,
@@ -155,12 +161,12 @@ function getPointRuntime(point) {
 }
 
 function getAllPointConfigs() {
-  return Object.keys(RUNTIME_POINTS).map((point) => {
+  return Object.entries(RUNTIME_POINTS).map(([point, meta]) => {
     const runtime = getPointRuntime(point);
     return {
       ...runtime,
-      enabledDefault: RUNTIME_POINTS[point].enabledDefault,
-      envKey: RUNTIME_POINTS[point].envKey,
+      enabledDefault: meta.enabledDefault,
+      envKey: meta.envKey,
     };
   });
 }
@@ -177,7 +183,7 @@ const GATES_INVARIANTS = {
 
 /** 更新接点配置（落盘）。非法接点 null；非法值 TypeError 由端点转 400。 */
 function setPointConfig(point, patch) {
-  if (!RUNTIME_POINTS[point]) return null;
+  if (!ownValue(RUNTIME_POINTS, point)) return null;
   if (!patch || typeof patch !== 'object') throw new TypeError('patch 必须是对象');
   if (patch.enabled !== undefined && typeof patch.enabled !== 'boolean') {
     throw new TypeError('enabled 必须是布尔');
@@ -188,36 +194,41 @@ function setPointConfig(point, patch) {
     }
   }
   const doc = readDoc();
-  doc.points[point] = { ...(doc.points[point] || {}) };
-  if (patch.enabled !== undefined) doc.points[point].enabled = patch.enabled;
-  if (patch.threshold !== undefined) doc.points[point].threshold = patch.threshold;
+  const existingPoint = ownValue(doc.points, point);
+  const pointEntry = { ...(existingPoint && typeof existingPoint === 'object' ? existingPoint : {}) };
+  if (patch.enabled !== undefined) pointEntry.enabled = patch.enabled;
+  if (patch.threshold !== undefined) pointEntry.threshold = patch.threshold;
   // BK-05 — gates 热调（键级 patch）：键必须存在于注册表 gates；量表键（注册表值 ∈ (0,1]）
   // 限 [0,1]；写入前做接点级不变量校验（见 GATES_INVARIANTS），违反即 TypeError。
   if (patch.gates !== undefined) {
     if (!patch.gates || typeof patch.gates !== 'object' || Array.isArray(patch.gates)) {
       throw new TypeError('gates 必须是对象（键=注册表 gate 名）');
     }
-    const registryGates = (thresholds[point] && thresholds[point].gates) || {};
+    const registry = ownValue(thresholds, point) || {};
+    const registryGates = registry.gates || {};
     for (const [key, value] of Object.entries(patch.gates)) {
-      if (!(key in registryGates)) {
+      if (!Object.prototype.hasOwnProperty.call(registryGates, key)) {
         throw new TypeError(`gates 键 "${key}" 不在注册表（合法键：${Object.keys(registryGates).join(', ')}）`);
       }
       if (typeof value !== 'number' || !Number.isFinite(value)) {
         throw new TypeError(`gates.${key} 必须是有限数值`);
       }
-      const regValue = registryGates[key];
+      const regValue = ownValue(registryGates, key);
       if (regValue > 0 && regValue <= 1 && (value < 0 || value > 1)) {
         throw new TypeError(`gates.${key} 为 [0,1] 量表键（注册表校准值 ${regValue}），新值必须在 [0,1] 内`);
       }
     }
-    const merged = mergeGates(registryGates, { ...(doc.points[point].gates || {}), ...patch.gates });
-    for (const rule of GATES_INVARIANTS[point] || []) {
+    const merged = mergeGates(registryGates, { ...(pointEntry.gates || {}), ...patch.gates });
+    for (const rule of ownValue(GATES_INVARIANTS, point) || []) {
       if (!rule.ok(merged)) {
         throw new TypeError(`gates 不变量违反：${rule.describe}`);
       }
     }
-    doc.points[point].gates = { ...(doc.points[point].gates || {}), ...patch.gates };
+    pointEntry.gates = { ...(pointEntry.gates || {}), ...patch.gates };
   }
+  const pointsMap = new Map(Object.entries(doc.points || {}));
+  pointsMap.set(point, pointEntry);
+  doc.points = Object.fromEntries(pointsMap);
   fs.mkdirSync(path.dirname(configPath()), { recursive: true });
   require('../../vendor/std/atomic-file').atomicWriteJson(configPath(), doc, { trailingNewline: true }); // W5-03 原子写单源
   return getPointRuntime(point);

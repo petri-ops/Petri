@@ -40,7 +40,7 @@ function findClosingBrace(content: string, openBraceIndex: number): number {
   // 内层 `}` 提前截断。引号/转义跟踪原样。
   let depth = 0;
   for (let index = openBraceIndex + 1; index < content.length; index += 1) {
-    const character = content[index];
+    const character = content.charAt(index);
     if (quote !== null) {
       if (escaped) escaped = false;
       else if (character === '\\') escaped = true;
@@ -60,13 +60,13 @@ function findClosingBrace(content: string, openBraceIndex: number): number {
 function parseQuotedValue(source: string, start: number, quote: QuoteState): { nextIndex: number; value: string } | null {
   let value = '';
   for (let index = start + 1; index < source.length; index += 1) {
-    const character = source[index];
+    const character = source.charAt(index);
     if (character === quote.close) return { nextIndex: index + 1, value };
     if (character !== '\\' || index + 1 >= source.length) {
       value += character;
       continue;
     }
-    const escapedCharacter = source[index + 1];
+    const escapedCharacter = source.charAt(index + 1);
     if (escapedCharacter === quote.open || escapedCharacter === quote.close || escapedCharacter === '\\') {
       value += escapedCharacter;
     } else {
@@ -79,23 +79,23 @@ function parseQuotedValue(source: string, start: number, quote: QuoteState): { n
 }
 
 function parseParameters(source: string): Record<string, string> | null {
-  const parameters: Record<string, string> = {};
+  const parameters = new Map<string, string>();
   let index = 0;
   while (index < source.length) {
-    while (index < source.length && /[\s,]/.test(source[index] ?? '')) index += 1;
-    if (index >= source.length) return parameters;
+    while (index < source.length && /[\s,]/.test(source.charAt(index))) index += 1;
+    if (index >= source.length) return Object.fromEntries(parameters);
     const nameMatch = /^[a-zA-Z_][a-zA-Z\d_-]*/.exec(source.slice(index));
     if (!nameMatch) return null;
     const name = nameMatch[0];
     index += name.length;
-    while (index < source.length && /\s/.test(source[index] ?? '')) index += 1;
-    if (source[index] !== '=') return null;
+    while (index < source.length && /\s/.test(source.charAt(index))) index += 1;
+    if (source.charAt(index) !== '=') return null;
     index += 1;
-    while (index < source.length && /\s/.test(source[index] ?? '')) index += 1;
+    while (index < source.length && /\s/.test(source.charAt(index))) index += 1;
     if (index >= source.length) return null;
 
     let value: string;
-    const character = source[index];
+    const character = source.charAt(index);
     if (character === '"' || character === "'") {
       const quote = { open: character, close: character };
       const parsed = parseQuotedValue(source, index, quote);
@@ -104,14 +104,14 @@ function parseParameters(source: string): Record<string, string> | null {
       index = parsed.nextIndex;
     } else {
       const valueStart = index;
-      while (index < source.length && !/[\s,]/.test(source[index] ?? '')) index += 1;
+      while (index < source.length && !/[\s,]/.test(source.charAt(index))) index += 1;
       value = source.slice(valueStart, index);
       if (!value) return null;
     }
-    if (index < source.length && !/[\s,]/.test(source[index] ?? '')) return null;
-    parameters[name] = value;
+    if (index < source.length && !/[\s,]/.test(source.charAt(index))) return null;
+    parameters.set(name, value);
   }
-  return parameters;
+  return Object.fromEntries(parameters);
 }
 
 /** 提取全文中所有已闭合的 `::<name>{...}` 指令（key=value 参数）。 */
@@ -181,9 +181,9 @@ export function findMarkdownCodeRanges(content: string): AssistantTextRange[] {
 
   const isFenced = (index: number) => fencedRanges.some(([start, end]) => index >= start && index < end);
   for (let index = 0; index < content.length; index += 1) {
-    if (content[index] !== '`' || isFenced(index)) continue;
+    if (content.charAt(index) !== '`' || isFenced(index)) continue;
     let markerLength = 1;
-    while (content[index + markerLength] === '`') markerLength += 1;
+    while (content.charAt(index + markerLength) === '`') markerLength += 1;
     const marker = '`'.repeat(markerLength);
     const closingIndex = content.indexOf(marker, index + markerLength);
     if (closingIndex < 0 || isFenced(closingIndex)) {
@@ -247,8 +247,8 @@ export function findAssistantDirectivePrefixStart(
   protectedRanges: readonly AssistantTextRange[] = [],
 ): number | null {
   for (let index = content.length - 1; index >= 0; index -= 1) {
-    if (content[index] !== ':') continue;
-    if (content[index - 1] === ':') continue;
+    if (content.charAt(index) !== ':') continue;
+    if (content.charAt(index - 1) === ':') continue;
     if (overlaps(index, index + 1, protectedRanges)) continue;
     const suffix = content.slice(index);
     const isPrefix = directiveNames.some((directiveName) => {

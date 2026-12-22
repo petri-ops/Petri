@@ -42,6 +42,7 @@ const DEFAULTS = Object.freeze({
 });
 
 const FIELD_ORDER = Object.keys(DEFAULTS);
+const DEFAULTS_MAP = new Map(Object.entries(DEFAULTS));
 
 function storePath() {
   const root = process.env.PETRI_LOCAL_DATA_DIR || path.join(os.homedir(), 'Documents', 'Petri-Local');
@@ -56,18 +57,20 @@ function readStore() {
   try {
     const parsed = JSON.parse(fs.readFileSync(storePath(), 'utf8'));
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
-    const out = {};
+    const parsedByKey = new Map(Object.entries(parsed));
+    const entries = [];
     for (const key of FIELD_ORDER) {
-      const value = parsed[key];
-      if (typeof DEFAULTS[key] === 'boolean') {
-        if (typeof value === 'boolean') out[key] = value;
-      } else if (typeof DEFAULTS[key] === 'number') {
-        if (typeof value === 'number' && Number.isFinite(value)) out[key] = value;
+      const value = parsedByKey.get(key);
+      const defaultValue = DEFAULTS_MAP.get(key);
+      if (typeof defaultValue === 'boolean') {
+        if (typeof value === 'boolean') entries.push([key, value]);
+      } else if (typeof defaultValue === 'number') {
+        if (typeof value === 'number' && Number.isFinite(value)) entries.push([key, value]);
       } else if (typeof value === 'string') {
-        out[key] = value;
+        entries.push([key, value]);
       }
     }
-    return out;
+    return Object.fromEntries(entries);
   } catch {
     return {};
   }

@@ -1,11 +1,11 @@
 {
   "_about": "第五轮 L0-8 数字口径单源（蓝图 L-45/L-76/L-81/L-84）：文档引用读数一律以本 JSON 为准；由 scripts/post-k7-readings-generate.mjs 当场实测生成，禁止手抄/手改。generatedAt / sourceCommit 记读数最后一次变化的时间与提交（读数未变不重写）。",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T10:27:02.994Z",
-  "sourceCommit": "deab71a0d40fea167843bc8069a8497508edd01f",
+  "generatedAt": "2026-12-22T10:54:02.551Z",
+  "sourceCommit": "4fcb443501f6917bc3d2517c968d8f4e83919e84",
   "generator": "node scripts/post-k7-readings-generate.mjs",
   "impactMap": {
-    "rules": 528,
+    "rules": 529,
     "unmappedTests": 0,
     "coverageBaselineUpdatedAt": "2026-12-22",
     "source": [

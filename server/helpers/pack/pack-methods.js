@@ -68,13 +68,13 @@ function sanitizeCitations(raw, packId, warnings) {
     warnings.push({ packId, code: 'citations_not_object' });
     return {};
   }
-  const out = {};
-  const types = Object.keys(raw).slice(0, MAX_TYPES);
-  if (Object.keys(raw).length > MAX_TYPES) {
-    warnings.push({ packId, code: 'citations_types_truncated', kept: types.length });
+  const allEntries = Object.entries(raw);
+  const entries = allEntries.slice(0, MAX_TYPES);
+  if (allEntries.length > MAX_TYPES) {
+    warnings.push({ packId, code: 'citations_types_truncated', kept: entries.length });
   }
-  for (const type of types) {
-    const list = raw[type];
+  const outEntries = [];
+  for (const [type, list] of entries) {
     if (!Array.isArray(list)) {
       warnings.push({ packId, code: 'citations_entry_not_array', type });
       continue;
@@ -86,9 +86,9 @@ function sanitizeCitations(raw, packId, warnings) {
     if (list.length > MAX_ENTRIES_PER_TYPE) {
       warnings.push({ packId, code: 'citations_entries_truncated', type, kept: items.length });
     }
-    if (items.length > 0) out[type] = items;
+    if (items.length > 0) outEntries.push([type, items]);
   }
-  return out;
+  return Object.fromEntries(outEntries);
 }
 
 function sanitizePythonEquivalents(raw, packId, warnings) {
@@ -96,13 +96,13 @@ function sanitizePythonEquivalents(raw, packId, warnings) {
     warnings.push({ packId, code: 'python_equivalents_not_object' });
     return {};
   }
-  const out = {};
-  const types = Object.keys(raw).slice(0, MAX_TYPES);
-  if (Object.keys(raw).length > MAX_TYPES) {
-    warnings.push({ packId, code: 'python_equivalents_types_truncated', kept: types.length });
+  const allEntries = Object.entries(raw);
+  const entries = allEntries.slice(0, MAX_TYPES);
+  if (allEntries.length > MAX_TYPES) {
+    warnings.push({ packId, code: 'python_equivalents_types_truncated', kept: entries.length });
   }
-  for (const type of types) {
-    const lines = raw[type];
+  const outEntries = [];
+  for (const [type, lines] of entries) {
     if (!Array.isArray(lines)) {
       warnings.push({ packId, code: 'python_equivalent_not_array', type });
       continue;
@@ -114,9 +114,9 @@ function sanitizePythonEquivalents(raw, packId, warnings) {
     if (lines.length > MAX_TEMPLATE_LINES) {
       warnings.push({ packId, code: 'python_equivalent_truncated', type, kept: clean.length });
     }
-    if (clean.length > 0) out[type] = clean;
+    if (clean.length > 0) outEntries.push([type, clean]);
   }
-  return out;
+  return Object.fromEntries(outEntries);
 }
 
 function sanitizeReportCitations(raw, packId, warnings) {
@@ -139,20 +139,20 @@ function sanitizeToolLabels(raw, packId, warnings) {
     warnings.push({ packId, code: 'tool_labels_not_object' });
     return {};
   }
-  const out = {};
-  const types = Object.keys(raw).slice(0, MAX_TYPES);
-  if (Object.keys(raw).length > MAX_TYPES) {
-    warnings.push({ packId, code: 'tool_labels_types_truncated', kept: types.length });
+  const allEntries = Object.entries(raw);
+  const entries = allEntries.slice(0, MAX_TYPES);
+  if (allEntries.length > MAX_TYPES) {
+    warnings.push({ packId, code: 'tool_labels_types_truncated', kept: entries.length });
   }
-  for (const type of types) {
-    const label = raw[type];
+  const outEntries = [];
+  for (const [type, label] of entries) {
     if (typeof label !== 'string' || !label.trim()) {
       warnings.push({ packId, code: 'tool_label_not_string', type });
       continue;
     }
-    out[type] = clip(label.trim(), MAX_ENTRY_CHARS);
+    outEntries.push([type, clip(label.trim(), MAX_ENTRY_CHARS)]);
   }
-  return out;
+  return Object.fromEntries(outEntries);
 }
 
 /**
@@ -169,9 +169,9 @@ function loadPackMethods() {
     return { citations: {}, toolLabels: {}, packs: [], warnings: [] };
   }
   const warnings = [];
-  const citations = {};
-  const toolLabels = {};
-  const pythonEquivalents = {};
+  const citations = new Map();
+  const toolLabels = new Map();
+  const pythonEquivalents = new Map();
   let reportCitations = [];
   const contributions = [];
   const ordered = packs
@@ -214,43 +214,55 @@ function loadPackMethods() {
       reportCitations: packReportCitations,
     });
     for (const [type, list] of Object.entries(packCitations)) {
-      if (citations[type]) warnings.push({ packId, code: 'citations_overridden', type });
-      citations[type] = list;
+      if (citations.has(type)) warnings.push({ packId, code: 'citations_overridden', type });
+      citations.set(type, list);
     }
     for (const [type, label] of Object.entries(packLabels)) {
-      if (toolLabels[type]) warnings.push({ packId, code: 'tool_label_overridden', type });
-      toolLabels[type] = label;
+      if (toolLabels.has(type)) warnings.push({ packId, code: 'tool_label_overridden', type });
+      toolLabels.set(type, label);
     }
     for (const [type, lines] of Object.entries(packTemplates)) {
-      if (pythonEquivalents[type]) warnings.push({ packId, code: 'python_equivalent_overridden', type });
-      pythonEquivalents[type] = lines;
+      if (pythonEquivalents.has(type)) warnings.push({ packId, code: 'python_equivalent_overridden', type });
+      pythonEquivalents.set(type, lines);
     }
     if (packReportCitations.length > 0) {
       if (reportCitations.length > 0) warnings.push({ packId, code: 'report_citations_overridden' });
       reportCitations = packReportCitations;
     }
   }
-  return { citations, toolLabels, pythonEquivalents, reportCitations, packs: contributions, warnings };
+  return {
+    citations: Object.fromEntries(citations),
+    toolLabels: Object.fromEntries(toolLabels),
+    pythonEquivalents: Object.fromEntries(pythonEquivalents),
+    reportCitations,
+    packs: contributions,
+    warnings,
+  };
+}
+
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
 }
 
 function getCitations(type, bundle) {
   if (typeof type !== 'string' || !type) return [];
   const source = bundle && bundle.citations ? bundle : loadPackMethods();
-  const list = source.citations[type];
+  const list = ownValue(source.citations, type);
   return Array.isArray(list) ? list.slice() : [];
 }
 
 function getToolLabel(type, bundle) {
   if (typeof type !== 'string' || !type) return null;
   const source = bundle && bundle.toolLabels ? bundle : loadPackMethods();
-  const label = source.toolLabels[type];
+  const label = ownValue(source.toolLabels, type);
   return typeof label === 'string' && label ? label : null;
 }
 
 function getPythonEquivalent(type, bundle) {
   if (typeof type !== 'string' || !type) return null;
   const source = bundle && bundle.pythonEquivalents ? bundle : loadPackMethods();
-  const lines = source.pythonEquivalents[type];
+  const lines = ownValue(source.pythonEquivalents, type);
   return Array.isArray(lines) ? lines.slice() : null;
 }
 

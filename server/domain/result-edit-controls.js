@@ -1,5 +1,10 @@
 'use strict';
 
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
+}
+
 /**
  * G0-RS-P4 — Schema 驱动的编辑控件投影与统一 Patch 归一化。
  *
@@ -102,14 +107,14 @@ function buildEditControlSchema(descriptor) {
 
   const controls = [];
   for (const name of Object.keys(parameters).sort()) {
-    const parameter = parameters[name];
-    const impact = trimmed(impacts[name]);
+    const parameter = ownValue(parameters, name);
+    const impact = trimmed(ownValue(impacts, name));
     if (!impact) {
       // 缺 impact 不是"默认安全"，而是不可编辑。
       diagnostics.push(diagnostic('control_impact_undeclared', `参数 ${name} 没有声明影响级别，因此不提供控件。`, { parameter: name }));
       continue;
     }
-    const group = CONTROL_GROUPS[impact];
+    const group = ownValue(CONTROL_GROUPS, impact);
     if (!group) {
       diagnostics.push(diagnostic('control_impact_unknown', `参数 ${name} 的影响级别无法识别。`, { parameter: name, impact }));
       continue;
@@ -150,7 +155,7 @@ function buildEditControlSchema(descriptor) {
     .filter((group) => controls.some((control) => control.group === group))
     .map((group) => ({
       group,
-      label: GROUP_LABELS[group],
+      label: ownValue(GROUP_LABELS, group),
       parameterNames: controls.filter((control) => control.group === group).map((control) => control.name),
     }));
 
@@ -249,7 +254,7 @@ function normalizeEditSubmission({
   const schema = buildEditControlSchema(descriptor);
   const byName = new Map(schema.controls.map((control) => [control.name, control]));
   const diagnostics = [];
-  const patch = {};
+  const patchEntries = [];
   const changed = [];
   const unchanged = [];
   const rejected = [];
@@ -270,20 +275,21 @@ function normalizeEditSubmission({
       ));
       continue;
     }
-    const validated = validateControlValue(control, values[name]);
+    const validated = validateControlValue(control, ownValue(values, name));
     if (!validated.ok) {
       rejected.push(name);
       diagnostics.push(...validated.diagnostics);
       continue;
     }
-    const currentValue = Object.prototype.hasOwnProperty.call(currentValues, name) ? currentValues[name] : undefined;
+    const currentValue = Object.prototype.hasOwnProperty.call(currentValues, name) ? ownValue(currentValues, name) : undefined;
     if (currentValue !== undefined && currentValue === validated.value) {
       unchanged.push(name);
       continue;
     }
-    patch[name] = validated.value;
+    patchEntries.push([name, validated.value]);
     changed.push(name);
   }
+  const patch = Object.fromEntries(patchEntries);
 
   // 分级永远由受信 descriptor 决定；调用方不能声明自己的 editClass。
   const classification = Object.keys(patch).length > 0

@@ -270,10 +270,10 @@ function summarizeArgsDetail(args: Record<string, unknown> = {}): string {
   }
   return parts.join(' · ');
 }
-
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+const ownValue = <T>(obj: Readonly<Record<string, T>>, key: string): T | undefined => Object.entries(obj).find(([k]) => k === key)?.[1];
 import { TOOL_ACTIVITY_VERBS } from './toolActivityMaps';
 export { TOOL_ACTIVITY_ICONS } from './toolActivityMaps';
-
 
 export function summarizeToolCall(
   name: string,
@@ -281,7 +281,7 @@ export function summarizeToolCall(
 ): { actionLabel: string; actionDetail?: string } {
   const result = summarizeToolCallSwitch(name, args);
   // UI-437 v5.18 — 标签唯一真源 = TOOL_ACTIVITY_VERBS（与后端注册表同构）
-  const verb = TOOL_ACTIVITY_VERBS[name];
+  const verb = ownValue(TOOL_ACTIVITY_VERBS, name);
   return verb ? { ...result, actionLabel: verb } : result;
 }
 
@@ -331,7 +331,7 @@ function summarizeToolCallSwitch(
       return { actionLabel: TOOL_ACTIVITY_VERBS.send_message, actionDetail: compactDetail(args.agentId) || '子智能体' };
     case 'wait_agent':
     case 'interrupt_agent':
-      return { actionLabel: TOOL_ACTIVITY_VERBS[name], actionDetail: compactDetail(args.agentId) || '子智能体' };
+      return { actionLabel: ownValue(TOOL_ACTIVITY_VERBS, name) || '', actionDetail: compactDetail(args.agentId) || '子智能体' };
     case 'list_agents':
       return { actionLabel: TOOL_ACTIVITY_VERBS.list_agents, actionDetail: '子智能体' };
     case 'resident_task_create':
@@ -378,7 +378,7 @@ function summarizeToolCallSwitch(
       // UI-437 v5.18 — 已登记工具：动词取注册表、detail 用参数摘要（无工具名
       // 前缀，与登记工具同构）；未登记（MCP/插件动态工具）保持
       // 「已调用 name（参数摘要）」兜底。
-      const verb = TOOL_ACTIVITY_VERBS[name];
+      const verb = ownValue(TOOL_ACTIVITY_VERBS, name);
       const detail = summarizeArgsDetail(args);
       if (verb) return { actionLabel: verb, actionDetail: detail || name };
       return { actionLabel: '已调用', actionDetail: detail ? `${name}（${detail}）` : name };
@@ -403,20 +403,21 @@ export function mergeToolCallActivity(
 ): ToolActivityItem[] {
   const baseKey = callKey(event);
   const index = current.findIndex((item) => item.key === baseKey);
-  if (index >= 0) {
+  const currentItem = index >= 0 ? current.at(index) : undefined;
+  if (currentItem) {
     // Structured task-mode SSE can replay a call after its result. Never
     // downgrade a terminal item back to running when that happens.
-    if (event.callId && current[index].status !== 'running') return current;
-    if (current[index].status === 'running') {
+    if (event.callId && currentItem.status !== 'running') return current;
+    if (currentItem.status === 'running') {
       const next = current.slice();
-      next[index] = {
-        ...current[index],
-        callId: event.callId || current[index].callId,
-        traceId: event.traceId || current[index].traceId,
+      next.splice(index, 1, {
+        ...currentItem,
+        callId: event.callId || currentItem.callId,
+        traceId: event.traceId || currentItem.traceId,
         name: event.name,
-        command: execCommand(event.name, event.args) || current[index].command,
+        command: execCommand(event.name, event.args) || currentItem.command,
         ...summarizeToolCall(event.name, event.args),
-      };
+      });
       return next;
     }
   }
@@ -458,30 +459,31 @@ export function mergeToolOutputActivity(
   let index = current.findIndex((item) => item.key === baseKey);
   if (index < 0) {
     for (let i = current.length - 1; i >= 0; i -= 1) {
-      if (current[i].name === event.name && current[i].status === 'running') {
+      const candidate = current.at(i);
+      if (candidate && candidate.name === event.name && candidate.status === 'running') {
         index = i;
         break;
       }
     }
   }
   if (index < 0) return current;
-  const existing = current[index];
+  const existing = current.at(index);
+  if (!existing) return current;
   const previous = existing.output?.tail || '';
   let tail = previous + event.text;
   if (tail.length > OUTPUT_TAIL_CHARS) {
     tail = `…${tail.slice(-(OUTPUT_TAIL_CHARS - 1))}`;
   }
   const next = current.slice();
-  next[index] = {
+  next.splice(index, 1, {
     ...existing,
     output: {
       tail,
       truncated: Boolean(existing.output?.truncated) || event.truncated === true,
     },
-  };
+  });
   return next;
 }
-
 // BLOCK-342 切片6 交接 — svg_edit propose 实时结果 → 编辑器提案幽灵（petri:svg-proposal）。
 // 仅实时 merge 路径派发（历史恢复走 restoreToolActivities 不经过此处——历史提案不自动弹 ghost）；
 // callId 去重 FIFO 防重复派发/防膨胀。
@@ -555,7 +557,8 @@ export function mergeToolResultActivity(
   // of the same tool instead of creating duplicate rows.
   if (!result?.callId && index < 0) {
     for (let i = current.length - 1; i >= 0; i -= 1) {
-      if (current[i].name === name && current[i].status === 'running') {
+      const candidate = current.at(i);
+      if (candidate && candidate.name === name && candidate.status === 'running') {
         index = i;
         break;
       }
@@ -585,13 +588,14 @@ export function mergeToolResultActivity(
     typeof resultData.agentId === 'string'
       ? resultData.agentId
       : undefined;
+  const existingItem = index >= 0 ? current.at(index) : undefined;
   const item: ToolActivityItem = {
-    key: index >= 0 ? current[index].key : key,
-    toolJobId: event.toolJobId || (index >= 0 ? current[index].toolJobId : undefined),
-    toolId: event.toolId || (index >= 0 ? current[index].toolId : undefined),
-    callId: result?.callId || (index >= 0 ? current[index].callId : undefined),
-    traceId: result?.traceId || (index >= 0 ? current[index].traceId : undefined),
-    iteration: event.iteration || (index >= 0 ? current[index].iteration : undefined),
+    key: existingItem ? existingItem.key : key,
+    toolJobId: event.toolJobId || existingItem?.toolJobId,
+    toolId: event.toolId || existingItem?.toolId,
+    callId: result?.callId || existingItem?.callId,
+    traceId: result?.traceId || existingItem?.traceId,
+    iteration: event.iteration || existingItem?.iteration,
     name,
     status: result?.terminationReason === 'approval_required'
       ? 'awaiting_confirmation'
@@ -606,33 +610,32 @@ export function mergeToolResultActivity(
     summary: event.summary,
     message: typeof event.message === 'string' ? event.message : undefined,
     // BLOCK-33 P3 — tool_result 合并时保留运行期累积的流式输出尾部
-    output: index >= 0 ? current[index].output : undefined,
+    output: existingItem?.output,
     // UI-315 优化 — exec 终端块：完整命令 + shell 标签（result 事件 data.shell 派生）
-    command: index >= 0 ? current[index].command : undefined,
-    shellLabel: (result && result.shellLabel) || resultShellLabel || (index >= 0 ? current[index].shellLabel : undefined),
+    command: existingItem?.command,
+    shellLabel: (result && result.shellLabel) || resultShellLabel || existingItem?.shellLabel,
     // BLOCK-247（Q2b）— 联网来源标签：后端顶层下发（结果多时被 publicData 换 preview 也不丢）
     sourceLabel: (result && typeof result.sourceLabel === 'string' ? result.sourceLabel : undefined)
       || deriveSourceLabel(name, result?.data)
-      || (index >= 0 ? current[index].sourceLabel : undefined),
-    actionLabel: index >= 0 ? current[index].actionLabel : fallbackAction.actionLabel,
-    actionDetail: index >= 0 ? current[index].actionDetail : fallbackAction.actionDetail,
-    agentRunId: resultAgentRunId || (index >= 0 ? current[index].agentRunId : undefined),
+      || existingItem?.sourceLabel,
+    actionLabel: existingItem ? existingItem.actionLabel : fallbackAction.actionLabel,
+    actionDetail: existingItem ? existingItem.actionDetail : fallbackAction.actionDetail,
+    agentRunId: resultAgentRunId || existingItem?.agentRunId,
     // UI-437 v5.6 — 结果数据本体（后端 publicData 已界定的 bounded 版本），供展开详情
     // UI-437 v5.6 修复 — resultData 是本次结果新到的数据，不能走「保留旧值」分支
     resultData: result?.data,
     mcpApp: parseMcpAppFromResult(result),
     // BLOCK-243 — 审批卡载荷（顶层，独立于 data 截断）；旧事件无该字段时保留既有值
-    approval: parseToolApproval(result?.approval) ?? (index >= 0 ? current[index].approval : undefined),
+    approval: parseToolApproval(result?.approval) ?? existingItem?.approval,
     // BLOCK-244 — 结构化提问载荷（回答事件会用同一 callId 覆盖）
-    question: parseUserQuestion(result?.question) ?? (index >= 0 ? current[index].question : undefined),
+    question: parseUserQuestion(result?.question) ?? existingItem?.question,
   };
 
-  if (index < 0) return [...current, item];
+  if (!existingItem) return [...current, item];
   const next = current.slice();
-  next[index] = { ...current[index], ...item };
+  next.splice(index, 1, { ...existingItem, ...item });
   return next;
 }
-
 export function formatToolDuration(durationMs?: number): string | null {
   if (typeof durationMs !== 'number' || !Number.isFinite(durationMs) || durationMs < 0) return null;
   if (durationMs < 1000) return `${Math.round(durationMs)} ms`;

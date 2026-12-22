@@ -93,6 +93,11 @@ const CONFIG_TRANSFER_EXCLUDES = Object.freeze([
 
 const lookup = (family, storagePath) => schema.findEntryByPath(family, storagePath);
 
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
+}
+
 function readDecisionOverrides() {
   try {
     const doc = JSON.parse(fs.readFileSync(decisions.configPath(), 'utf8'));
@@ -122,7 +127,8 @@ function flattenDecisionPoints(points) {
   for (const [point, cfg] of Object.entries(points || {})) {
     if (!isPlainObject(cfg)) continue;
     for (const field of ['enabled', 'threshold']) {
-      if (cfg[field] !== undefined) flat[`${point}.${field}`] = cfg[field];
+      const value = ownValue(cfg, field);
+      if (value !== undefined) flat[`${point}.${field}`] = value;
     }
   }
   return flat;
@@ -215,7 +221,7 @@ function validateFamily(family, body) {
     const diagnostics = [];
     const flat = {};
     for (const [point, cfg] of Object.entries(body.points)) {
-      if (!decisions.RUNTIME_POINTS[point]) {
+      if (!ownValue(decisions.RUNTIME_POINTS, point)) {
         diagnostics.push(diagnostic(family, point, 'unknown-key', `未知决策接点 ${point}（写侧拒绝）`));
         continue;
       }
@@ -370,7 +376,7 @@ function validateImport(envelope) {
   if (!isPlainObject(envelope.families)) {
     return { ok: false, families: {}, diagnostics: [diagnostic('', 'families', 'type-mismatch', 'families 必须是对象')] };
   }
-  const families = {};
+  const familyEntries = [];
   for (const [family, body] of Object.entries(envelope.families)) {
     if (!CONFIG_TRANSFER_FAMILIES.includes(family)) {
       diagnostics.push(diagnostic(family, '', 'unknown-family', `未登记的配置族 ${family}`));
@@ -378,9 +384,9 @@ function validateImport(envelope) {
     }
     const familyDiagnostics = validateFamily(family, body);
     if (familyDiagnostics.length > 0) diagnostics.push(...familyDiagnostics);
-    else families[family] = body;
+    else familyEntries.push([family, body]);
   }
-  return { ok: diagnostics.length === 0, families, diagnostics };
+  return { ok: diagnostics.length === 0, families: Object.fromEntries(familyEntries), diagnostics };
 }
 
 const WRITERS = {
@@ -526,6 +532,8 @@ const WRITERS = {
  * 导入：先全量校验，通过后逐族应用。任一校验错误 → 零写入。
  * @returns {{ok:boolean, applied:string[], diagnostics:Array}}
  */
+const WRITER_MAP = new Map(Object.entries(WRITERS));
+
 function importConfig(envelope) {
   const validation = validateImport(envelope);
   if (!validation.ok) return { ok: false, applied: [], diagnostics: validation.diagnostics };
@@ -533,7 +541,8 @@ function importConfig(envelope) {
   try {
     for (const family of CONFIG_TRANSFER_FAMILIES) {
       if (!Object.prototype.hasOwnProperty.call(validation.families, family)) continue;
-      WRITERS[family](validation.families[family]);
+      const writeFamily = WRITER_MAP.get(family);
+      writeFamily(ownValue(validation.families, family));
       applied.push(family);
     }
     return { ok: true, applied, diagnostics: [] };
@@ -580,6 +589,8 @@ const RESETTERS = {
  * 语义=「恢复默认」，不删除任何用户数据（对话/项目/结果/凭据一概不碰）。
  * @returns {{ok:boolean, reset:string[], diagnostics:Array}}
  */
+const RESETTER_MAP = new Map(Object.entries(RESETTERS));
+
 function resetConfigFamilies(families) {
   const list = Array.isArray(families) ? families : [];
   if (list.length === 0) {
@@ -596,7 +607,7 @@ function resetConfigFamilies(families) {
   const reset = [];
   try {
     for (const family of list) {
-      RESETTERS[family]();
+      RESETTER_MAP.get(family)();
       reset.push(family);
     }
     return { ok: true, reset, diagnostics: [] };

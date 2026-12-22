@@ -10737,6 +10737,16 @@
         "test/tool-error-retry-guidance.test.mjs",
         "test/web-access-hot-toggle.test.mjs"
       ]
+    },
+    {
+      "id": "lint-oi-triage-2026-12-22",
+      "classifiesScripts": false,
+      "note": "W4 production detect-object-injection 分诊：证据目录 acceptance/lint-oi-triage-2026-12-22/；修复面覆盖既有规则，本规则仅登记证据目录避免 test-affected unknown fail-closed。",
+      "patterns": [
+        "acceptance/lint-oi-triage-2026-12-22/**"
+      ],
+      "tests": [],
+      "commands": []
     }
   ]
 }

@@ -26,6 +26,11 @@ const MAX_CONTENT_CHARS = 200_000;
 const AUDIT_MAX_BYTES = 1024 * 1024;
 
 /** 单键写面白名单：族 → 读/写整个覆盖层 store（合并单键后整写）。 */
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
+}
+
 function buildKeyWriters() {
   const runtimePolicy = require('../helpers/runtime-policy');
   return {
@@ -114,7 +119,8 @@ function registerExternalImportRoutes(app) {
       return res.json({ status: 'ok', appliedKeys: [], applyId: null, note: '没有可应用的键（可映射键为空或未选中）' });
     }
 
-    const writers = buildKeyWriters();
+    const writerMap = new Map(Object.entries(buildKeyWriters()));
+    const patchMap = new Map(Object.entries(mapped.patch || {}));
     // 逐键校验 + 前值快照（全部通过才写——先校验后落盘）
     const plan = [];
     const storeCache = new Map();
@@ -122,7 +128,7 @@ function registerExternalImportRoutes(app) {
       const sep = key.indexOf('::');
       const family = sep > 0 ? key.slice(0, sep) : '';
       const configPath = sep > 0 ? key.slice(sep + 2) : '';
-      const writer = writers[family];
+      const writer = writerMap.get(family);
       if (!writer || !configPath) {
         return res.status(400).json({ status: 'error', error: 'family_not_writable', key, message: `族 ${family || '(空)'} 不在可写白名单` });
       }
@@ -130,13 +136,13 @@ function registerExternalImportRoutes(app) {
       if (!entry) {
         return res.status(400).json({ status: 'error', error: 'unknown_key', key });
       }
-      const checked = schema.validateValue(entry, mapped.patch[key]);
+      const checked = schema.validateValue(entry, patchMap.get(key));
       if (!checked || checked.ok !== true) {
         return res.status(400).json({ status: 'error', error: 'value_invalid', key, diagnostics: [{ code: (checked && checked.code) || 'invalid', path: key, message: (checked && checked.message) || '' }] });
       }
       if (!storeCache.has(family)) storeCache.set(family, writer.read());
       const store = storeCache.get(family);
-      plan.push({ key, family, configPath, normalized: checked.normalized, previous: Object.prototype.hasOwnProperty.call(store, configPath) ? store[configPath] : null });
+      plan.push({ key, family, configPath, normalized: checked.normalized, previous: ownValue(store, configPath) ?? null });
     }
 
     // 落盘（同批逐键合并写；中途失败如实回传已写键）
@@ -144,11 +150,13 @@ function registerExternalImportRoutes(app) {
     try {
       const byFamily = new Map();
       for (const item of plan) {
-        if (!byFamily.has(item.family)) byFamily.set(item.family, writers[item.family].read());
-        byFamily.get(item.family)[item.configPath] = item.normalized;
+        if (!byFamily.has(item.family)) byFamily.set(item.family, writerMap.get(item.family).read());
+        const nextStore = new Map(Object.entries(byFamily.get(item.family) || {}));
+        nextStore.set(item.configPath, item.normalized);
+        byFamily.set(item.family, Object.fromEntries(nextStore));
         applied.push(item.key);
       }
-      for (const [family, store] of byFamily) writers[family].write(store);
+      for (const [family, store] of byFamily) writerMap.get(family).write(store);
     } catch (error) {
       return res.status(500).json({ status: 'error', error: 'apply_write_failed', appliedKeys: applied, message: String(error && error.message || error) });
     }
@@ -176,7 +184,7 @@ function registerExternalImportRoutes(app) {
       const exists = entries.some((e) => e.applyId === applyId);
       return res.status(exists ? 409 : 404).json({ status: 'error', error: exists ? 'already_rolled_back' : 'apply_not_found' });
     }
-    const writers = buildKeyWriters();
+    const writerMap = new Map(Object.entries(buildKeyWriters()));
     const restored = [];
     try {
       const byFamily = new Map();
@@ -184,22 +192,23 @@ function registerExternalImportRoutes(app) {
         const sep = item.key.indexOf('::');
         const family = sep > 0 ? item.key.slice(0, sep) : '';
         const configPath = sep > 0 ? item.key.slice(sep + 2) : '';
-        const writer = writers[family];
+        const writer = writerMap.get(family);
         if (!writer) continue;
         const entry = schema.findEntryByPath(family, configPath);
         if (!entry) continue;
+        if (!byFamily.has(family)) byFamily.set(family, writer.read());
+        const nextStore = new Map(Object.entries(byFamily.get(family) || {}));
         if (item.value === null) {
-          if (!byFamily.has(family)) byFamily.set(family, writer.read());
-          delete byFamily.get(family)[configPath];
+          nextStore.delete(configPath);
         } else {
           const checked = schema.validateValue(entry, item.value);
           if (!checked || checked.ok !== true) continue; // 前值已不合法（schema 演进）→ 跳过该键如实登记
-          if (!byFamily.has(family)) byFamily.set(family, writer.read());
-          byFamily.get(family)[configPath] = checked.normalized;
+          nextStore.set(configPath, checked.normalized);
         }
+        byFamily.set(family, Object.fromEntries(nextStore));
         restored.push(item.key);
       }
-      for (const [family, store] of byFamily) writers[family].write(store);
+      for (const [family, store] of byFamily) writerMap.get(family).write(store);
     } catch (error) {
       return res.status(500).json({ status: 'error', error: 'rollback_write_failed', restoredKeys: restored, message: String(error && error.message || error) });
     }

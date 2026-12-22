@@ -42,6 +42,11 @@ const MESSAGE_KIND_BY_TYPE = Object.freeze({
   'petri:annotation-delete': 'annotation-delete',
 });
 
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
+}
+
 function hasNonEmptyString(value) {
   return typeof value === 'string' && value.length > 0;
 }
@@ -77,11 +82,11 @@ function validatePackWriteMessage(raw) {
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
       return { ok: false, code: 'payload_invalid', message: 'payload 必须是对象' };
     }
-  } else if (MESSAGE_KIND_BY_TYPE[type]) {
+  } else if (ownValue(MESSAGE_KIND_BY_TYPE, type)) {
     // v1 专用消息别名：复用 v1 校验后归一
     const legacy = v1.validateBridgeMessage(raw);
     if (!legacy.ok) return legacy;
-    kind = MESSAGE_KIND_BY_TYPE[type];
+    kind = ownValue(MESSAGE_KIND_BY_TYPE, type);
     const m = legacy.message;
     payload = kind === 'annotation-delete'
       ? { annotationId: m.annotationId }
@@ -135,11 +140,11 @@ function validateSurfaceWritesDecl(decl) {
   for (const key of Object.keys(decl)) {
     if (!allowedTop.has(key)) return { ok: false, code: 'writes_key_unknown' };
     if (key === 'bridgeVersion') continue;
-    const section = decl[key];
+    const section = ownValue(decl, key);
     if (!section || typeof section !== 'object' || Array.isArray(section)) return { ok: false, code: 'writes_section_invalid' };
     for (const flag of Object.keys(section)) {
-      if (!allowedFlags[key].includes(flag)) return { ok: false, code: 'writes_flag_unknown' };
-      if (section[flag] !== true) return { ok: false, code: 'writes_flag_not_boolean_true' };
+      if (!(ownValue(allowedFlags, key) || []).includes(flag)) return { ok: false, code: 'writes_flag_unknown' };
+      if (ownValue(section, flag) !== true) return { ok: false, code: 'writes_flag_not_boolean_true' };
     }
     declared += 1;
   }
@@ -162,7 +167,7 @@ function evaluateWriteGrant(surfaceDecl, kind) {
       'revision-replay': Boolean(surfaceDecl.revisions && surfaceDecl.revisions.replay === true),
       'export-run': Boolean(surfaceDecl.export && surfaceDecl.export.run === true),
     };
-    if (grantedByKind[kind]) return { granted: true };
+    if (ownValue(grantedByKind, kind)) return { granted: true };
     // 未授予时沿用 v1 的批注拒绝语义（同因同码）
     return kind.startsWith('annotation')
       ? { granted: false, reason: 'annotation_write_not_granted' }

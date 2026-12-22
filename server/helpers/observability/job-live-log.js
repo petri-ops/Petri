@@ -27,8 +27,11 @@ function trackerFor(jobId) {
       lines: [],
       bytes: 0,
       dropped: 0,
-      pending: { stdout: '', stderr: '' },
-      decoders: { stdout: new StringDecoder('utf8'), stderr: new StringDecoder('utf8') },
+      pending: new Map([['stdout', ''], ['stderr', '']]),
+      decoders: new Map([
+        ['stdout', new StringDecoder('utf8')],
+        ['stderr', new StringDecoder('utf8')],
+      ]),
     };
     trackers.set(jobId, tracker);
   }
@@ -51,9 +54,9 @@ function appendJobLiveLog(jobId, stream, chunk) {
   if (!jobId || !chunk || !chunk.length) return;
   const tracker = trackerFor(jobId);
   const key = stream === 'stderr' ? 'stderr' : 'stdout';
-  tracker.pending[key] += tracker.decoders[key].write(chunk);
-  const parts = tracker.pending[key].split('\n');
-  tracker.pending[key] = parts.pop() || '';
+  const pending = (tracker.pending.get(key) || '') + tracker.decoders.get(key).write(chunk);
+  const parts = pending.split('\n');
+  tracker.pending.set(key, parts.pop() || '');
   for (const line of parts) pushLine(tracker, key, line);
 }
 
@@ -62,8 +65,8 @@ function endJobLiveLog(jobId) {
   const tracker = trackers.get(jobId);
   if (!tracker) return;
   for (const key of ['stdout', 'stderr']) {
-    const rest = tracker.decoders[key].end() + (tracker.pending[key] || '');
-    tracker.pending[key] = '';
+    const rest = tracker.decoders.get(key).end() + (tracker.pending.get(key) || '');
+    tracker.pending.set(key, '');
     if (rest) pushLine(tracker, key, rest);
   }
 }
@@ -79,9 +82,10 @@ function readJobLiveLogTail(jobId, maxBytes = 32 * 1024) {
   let used = 0;
   let truncated = false;
   for (let i = tracker.lines.length - 1; i >= 0; i -= 1) {
-    const need = tracker.lines[i].length + 1;
+    const line = tracker.lines.slice(i, i + 1)[0];
+    const need = line.length + 1;
     if (used + need > maxBytes && out.length > 0) { truncated = true; break; }
-    out.unshift(tracker.lines[i]);
+    out.unshift(line);
     used += need;
   }
   return {

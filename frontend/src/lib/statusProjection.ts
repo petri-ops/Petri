@@ -136,6 +136,11 @@ const CAPABILITY_TONE: Record<CapabilityStatus, StatusTone> = {
   unknown: 'neutral',
 };
 
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue<T>(obj: Record<string, T>, key: string): T | undefined {
+  return Object.entries(obj).find(([k]) => k === key)?.[1];
+}
+
 function normalizeRaw(raw: string | null | undefined): string {
   return String(raw ?? '').trim().toLowerCase();
 }
@@ -143,12 +148,12 @@ function normalizeRaw(raw: string | null | undefined): string {
 export function projectExecutionAxis(rawStatus: string | null | undefined): AxisProjection<ExecutionStatus> | null {
   const raw = normalizeRaw(rawStatus);
   if (!raw) return null;
-  const status = EXECUTION_BY_RAW[raw] ?? 'unknown';
+  const status = ownValue(EXECUTION_BY_RAW, raw) ?? 'unknown';
   return {
     axis: 'execution',
     status,
-    label: EXECUTION_RAW_LABEL[raw] || EXECUTION_LABEL[status],
-    tone: EXECUTION_TONE[status],
+    label: ownValue(EXECUTION_RAW_LABEL, raw) || ownValue(EXECUTION_LABEL, status) || '未知状态',
+    tone: ownValue(EXECUTION_TONE, status) ?? 'neutral',
     detail: status === 'unknown' ? `未识别的执行状态：${rawStatus}` : undefined,
     raw,
   };
@@ -190,13 +195,13 @@ export function projectEvidenceAxis(input: {
     };
   }
 
-  const status = EVIDENCE_BY_RAW[raw] ?? 'unknown';
+  const status = ownValue(EVIDENCE_BY_RAW, raw) ?? 'unknown';
   if (raw === 'valid' || raw === 'verified') {
     return {
       axis: 'evidence',
       status,
       label: '已核验（未篡改）',
-      tone: EVIDENCE_TONE[status],
+      tone: ownValue(EVIDENCE_TONE, status) ?? 'neutral',
       detail: '核验范围=产物的完整性与来源一致性（artifact-truth）；不代表科学结论正确，也不代表 Result Studio 整体已验证（当前仍为实验性 / 未整体验证）。',
       raw,
     };
@@ -206,7 +211,7 @@ export function projectEvidenceAxis(input: {
       axis: 'evidence',
       status,
       label: '需要复核',
-      tone: EVIDENCE_TONE[status],
+      tone: ownValue(EVIDENCE_TONE, status) ?? 'neutral',
       detail: '产物核验未通过或有降级项：请对照来源与证据人工复核。',
       raw,
     };
@@ -234,8 +239,8 @@ export function projectEvidenceAxis(input: {
   return {
     axis: 'evidence',
     status,
-    label: EVIDENCE_LABEL[status],
-    tone: EVIDENCE_TONE[status],
+    label: ownValue(EVIDENCE_LABEL, status) ?? '证据状态未知',
+    tone: ownValue(EVIDENCE_TONE, status) ?? 'neutral',
     detail: status === 'unknown' ? `未识别的证据状态：${raw}` : undefined,
     raw,
   };
@@ -246,12 +251,12 @@ export function projectCapabilityAxis(
 ): AxisProjection<CapabilityStatus> | null {
   const raw = normalizeRaw(rawStatus);
   if (!raw) return null;
-  const status = CAPABILITY_BY_RAW[raw] ?? 'unknown';
+  const status = ownValue(CAPABILITY_BY_RAW, raw) ?? 'unknown';
   return {
     axis: 'capability',
     status,
-    label: CAPABILITY_LABEL[status],
-    tone: CAPABILITY_TONE[status],
+    label: ownValue(CAPABILITY_LABEL, status) ?? '状态未知',
+    tone: ownValue(CAPABILITY_TONE, status) ?? 'neutral',
     detail: status === 'unknown' ? `未识别能力状态：${raw}` : undefined,
     raw,
   };

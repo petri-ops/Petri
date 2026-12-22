@@ -24,6 +24,11 @@
 
 const path = require('path');
 const fs = require('fs');
+
+/** 仅取自有可枚举键（外部输入键名不触发原型链读取）。 */
+function ownValue(obj, key) {
+  return Object.entries(obj && typeof obj === 'object' ? obj : {}).find(([k]) => k === key)?.[1];
+}
 const { execFile } = require('child_process');
 
 const {
@@ -311,12 +316,13 @@ async function installFigcodePack(pluginId, plugin, platform, onProgress) {
     logger.info(`[plugin] no packages dir at ${pkgDir}, skipping`);
   }
 
-  if (meta.packages && meta.packages[lang]) {
+  const langPackages = ownValue(meta.packages, lang);
+  if (langPackages) {
     const { getExecutor } = require(path.join(SERVER_DIR, 'compat/executors'));
     const executor = getExecutor(lang);
-    const pkgList = Array.isArray(meta.packages[lang])
-      ? meta.packages[lang]
-      : Object.keys(meta.packages[lang]);
+    const pkgList = Array.isArray(langPackages)
+      ? langPackages
+      : Object.keys(langPackages);
     for (const pkgName of pkgList) {
       if (!executor.checkPackageInstalled(pkgName)) {
         logger.warn(`[plugin] 包 ${pkgName} 安装后检查失败（可能需要重启）`);
@@ -342,7 +348,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
   let pluginSpec;
   if (typeof pluginIdOrSpec === 'string') {
     const manifest = await getRemoteManifest();
-    const plugin = manifest.plugins && manifest.plugins[pluginIdOrSpec];
+    const plugin = ownValue(manifest.plugins, pluginIdOrSpec);
     if (!plugin) throw new Error(`插件 ${pluginIdOrSpec} 不存在`);
     pluginSpec = { id: pluginIdOrSpec, manifest: plugin, platform };
   } else if (pluginIdOrSpec && typeof pluginIdOrSpec === 'object') {
@@ -445,20 +451,22 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
   }
 
   const language = meta.language;
-  if (meta.runtime && meta.runtime[language]) {
-    logger.info(`[plugin] checking runtime ${language} >= ${meta.runtime[language]}`);
+  const runtimeRequirement = ownValue(meta.runtime, language);
+  if (runtimeRequirement) {
+    logger.info(`[plugin] checking runtime ${language} >= ${runtimeRequirement}`);
     const { getExecutor } = require(path.join(SERVER_DIR, 'compat/executors'));
     const executor = getExecutor(language);
-    if (!executor.checkRuntimeVersion(meta.runtime[language])) {
-      throw new Error(`需要 ${language} >= ${meta.runtime[language]}，当前版本不满足`);
+    if (!executor.checkRuntimeVersion(runtimeRequirement)) {
+      throw new Error(`需要 ${language} >= ${runtimeRequirement}，当前版本不满足`);
     }
   }
 
-  if (meta.builtAgainst && meta.builtAgainst[language]) {
+  const builtAgainstRequirement = ownValue(meta.builtAgainst, language);
+  if (builtAgainstRequirement) {
     const { getExecutor } = require(path.join(SERVER_DIR, 'compat/executors'));
     const executor = getExecutor(language);
     if (typeof executor.checkBuiltAgainst === 'function') {
-      const req = meta.builtAgainst[language];
+      const req = builtAgainstRequirement;
       const result = executor.checkBuiltAgainst(req);
       if (!result.ok) {
         throw new Error(`插件需要 ${language} ${req} 编译的包，当前是 ${result.current}`);
@@ -474,10 +482,11 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
     executor.installPackages(pkgDir);
   }
 
-  if (meta.packages && meta.packages[language]) {
+  const installedPackages = ownValue(meta.packages, language);
+  if (installedPackages) {
     const { getExecutor } = require(path.join(SERVER_DIR, 'compat/executors'));
     const executor = getExecutor(language);
-    for (const pkgName of Object.keys(meta.packages[language])) {
+    for (const pkgName of Object.keys(installedPackages)) {
       if (!executor.checkPackageInstalled(pkgName)) {
         logger.warn(`[plugin] 包 ${pkgName} 安装后检查失败（可能需要重启）`);
       }

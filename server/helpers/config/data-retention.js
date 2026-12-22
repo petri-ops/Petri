@@ -24,6 +24,7 @@ const FILENAME = 'data-retention.json';
 const AUDIT_FILENAME = 'retention-audit.jsonl';
 const DEFAULTS = Object.freeze({ historyDays: 0, archiveDir: '', maxBytesPerDir: 0 });
 const KEYS = Object.freeze(Object.keys(DEFAULTS));
+const DEFAULTS_MAP = new Map(Object.entries(DEFAULTS));
 
 const diagnostic = (code, keyPath, message) => ({ code, family: FAMILY, path: keyPath, message });
 
@@ -48,13 +49,15 @@ function readStore() {
     return { ...DEFAULTS };
   }
   if (!isPlainObject(parsed)) return { ...DEFAULTS };
-  const out = { ...DEFAULTS };
+  const parsedByKey = new Map(Object.entries(parsed));
+  const out = new Map(KEYS.map((key) => [key, DEFAULTS_MAP.get(key)]));
   for (const key of KEYS) {
-    if (parsed[key] === undefined) continue;
-    const check = schema.validateValue(entryFor(key), parsed[key]);
-    if (check.ok) out[key] = check.normalized;
+    const raw = parsedByKey.get(key);
+    if (raw === undefined) continue;
+    const check = schema.validateValue(entryFor(key), raw);
+    if (check.ok) out.set(key, check.normalized);
   }
-  return out;
+  return Object.fromEntries(out);
 }
 
 /** 纯校验（写面与 transfer 共用）。 */
@@ -77,15 +80,16 @@ function validatePatch(patch) {
 function writeStore(patch, options = {}) {
   const diagnostics = validatePatch(patch);
   if (diagnostics.length > 0) return { ok: false, diagnostics };
-  const next = { ...readStore() };
+  const next = new Map(Object.entries(readStore()));
   for (const [key, raw] of Object.entries(patch)) {
-    if (raw === null) { next[key] = DEFAULTS[key]; continue; }
-    next[key] = schema.validateValue(entryFor(key), raw).normalized;
+    if (raw === null) { next.set(key, DEFAULTS_MAP.get(key)); continue; }
+    next.set(key, schema.validateValue(entryFor(key), raw).normalized);
   }
+  const nextStore = Object.fromEntries(next);
   // W5-03：登记表原子写单源（atomic-file，tmp+rename）
-  require("../../../vendor/std/atomic-file").atomicWriteJson(configFilePath(), next, { trailingNewline: true });
+  require("../../../vendor/std/atomic-file").atomicWriteJson(configFilePath(), nextStore, { trailingNewline: true });
   appendAudit([{ what: 'config', patch, actor: options.actor || 'user' }]);
-  return { ok: true, diagnostics: [], store: next };
+  return { ok: true, diagnostics: [], store: nextStore };
 }
 
 function appendAudit(entries) {
