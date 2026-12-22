@@ -147,7 +147,7 @@ module.exports = {
             return res.status(400).json({ status: 'error', error: 'subagent 缺少 parentTaskId' });
           }
           let parentTask = null;
-          try { parentTask = agentTaskStore.getAgentTask(parentTaskId); } catch {}
+          try { parentTask = agentTaskStore.getAgentTask(parentTaskId); } catch { /* fail-soft: best-effort optional lookup/cleanup/log on chat path */ }
           if (!parentTask) {
             return res.status(404).json({ status: 'error', error: 'parentTask 不存在' });
           }
@@ -202,7 +202,7 @@ module.exports = {
             };
             _activeConv = getOrCreateActiveConversation(userId, hint);
           }
-        } catch {}
+        } catch { /* fail-soft: best-effort optional lookup/cleanup/log on chat path */ }
 
         try {
           if (_activeConv) {
@@ -218,7 +218,7 @@ module.exports = {
               appendMessageToConversation(_activeConv.id, 'user', cleanContent, meta);
             }
           }
-        } catch {}
+        } catch { /* fail-soft: best-effort optional lookup/cleanup/log on chat path */ }
 
         // BLOCK-95 B1 — 历史拼装权收归后端（开关灰度，默认关；实现与契约见
         // helpers/history-assembly.js）。开关开时 effectiveMessages 为 DB 拼装版，
@@ -273,7 +273,7 @@ module.exports = {
                   : (Number.isFinite(presetMaxOutput) ? presetMaxOutput : undefined),
               });
             } catch (e) {
-              try { logger.warn('[block95-b2] compaction view skipped', { error: e && e.message }); } catch {}
+              try { logger.warn('[block95-b2] compaction view skipped', { error: e && e.message }); } catch { /* fail-soft: best-effort optional lookup/cleanup/log on chat path */ }
             }
           }
         }
@@ -351,12 +351,12 @@ module.exports = {
                     effectiveMessages,
                     _activeConv,
                   });
-                  try { aiTaskConcurrencyRelease(userId, taskId); } catch {}
+                  try { aiTaskConcurrencyRelease(userId, taskId); } catch { /* fail-soft: best-effort optional lookup/cleanup/log on chat path */ }
                   return;
                 }
               }
             } catch (e) {
-              try { logger.warn('[block112] chitchat fast path failed, falling back to agent loop', { error: e && e.message }); } catch {}
+              try { logger.warn('[block112] chitchat fast path failed, falling back to agent loop', { error: e && e.message }); } catch { /* fail-soft: best-effort optional lookup/cleanup/log on chat path */ }
             }
             const loopPromise = runAgentLoop({
               // B1 — 开关开时为后端 DB 拼装版；关时与旧链路逐字同源
@@ -398,9 +398,9 @@ module.exports = {
                   logger.error(`[w5-02] task ${taskId} 终态落库两次失败（保持 running，交由对账器收口）`, { secondError: secondErr && secondErr.message, firstError: firstErr && firstErr.message });
                 }
               }
-              try { aiTaskConcurrencyRelease(userId, taskId); } catch {}
+              try { aiTaskConcurrencyRelease(userId, taskId); } catch { /* fail-soft: best-effort optional lookup/cleanup/log on chat path */ }
             }).finally(() => {
-              try { agentTaskLifecycle.unregisterAgentTaskOwner(taskId); } catch {}
+              try { agentTaskLifecycle.unregisterAgentTaskOwner(taskId); } catch { /* fail-soft: best-effort optional lookup/cleanup/log on chat path */ }
             });
             return loopPromise;
           })();

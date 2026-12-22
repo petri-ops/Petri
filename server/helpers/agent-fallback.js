@@ -73,7 +73,7 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
 
   // 闸 2：本任务自身已是降级/手动续跑任务 → 不连环
   let task = null;
-  try { task = agentTaskStore.getAgentTask(taskId); } catch {}
+  try { task = agentTaskStore.getAgentTask(taskId); } catch { /* fail-soft: best-effort fallback preview/notify/release */ }
   const params = (task && task.params && typeof task.params === 'object') ? task.params : {};
   if (params.fallbackOfTaskId || params.resumeOfTaskId) { outcome.reason = 'already_resumed'; return outcome; }
 
@@ -95,7 +95,7 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
 
   // 执行进度摘要（task_events）→ 合成恢复指令（与 BLOCK-38 resume 同构）
   let digest = '';
-  try { digest = buildProgressDigest(agentTaskStore.getAgentTaskEventsSince(taskId, 0, 5000)); } catch {} // BLOCK-102 P4 cap（SSE 回读上限）
+  try { digest = buildProgressDigest(agentTaskStore.getAgentTaskEventsSince(taskId, 0, 5000)); } catch { /* fail-soft: best-effort fallback preview/notify/release */ } // BLOCK-102 P4 cap（SSE 回读上限）
   const toProfileLabel = String(profile.label || profile.model || profile.provider || '备用模型');
   const reasonText = String(error && error.message ? error.message : error || '').slice(0, 200);
   const resumeMessages = buildFallbackResumeMessages(originalMessages, digest, { reason: reasonText, label: toProfileLabel });
@@ -157,7 +157,7 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
     try { agentTaskStore.markAgentTaskFailed(newTaskId, '降级续跑因并发限制未能启动'); } catch (e) { logger.error('[agent-fallback] 降级任务终态落库失败（W5-02 同族，留痕交对账器收口）', { error: e && e.message }); }
     try {
       emit({ event: 'agent_status', phase: 'model_fallback_failed', message: '备用模型续跑因并发限制未能启动，请手动重试' });
-    } catch {}
+    } catch { /* fail-soft: best-effort fallback preview/notify/release */ }
     outcome.launched = false;
     outcome.reason = 'concurrency_limit';
     return outcome;
@@ -174,7 +174,7 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
         titleHint: '降级续跑任务',
       });
     }
-  } catch {}
+  } catch { /* fail-soft: best-effort fallback preview/notify/release */ }
 
   // item 86 环解耦：默认分支改走组合根 locator（deps 注入优先语义不变）
   const runAgentLoop = typeof deps.runAgentLoop === 'function'
@@ -218,8 +218,8 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
       },
       shouldAbort: () => agentTaskStore.isAgentTaskCancellationRequested(newTaskId),
     }).catch((e) => {
-      try { agentTaskStore.markAgentTaskFailed(newTaskId, e && e.message ? e.message : String(e)); } catch {}
-      try { aiTaskConcurrencyRelease(task.user_id || params.userId, newTaskId); } catch {}
+      try { agentTaskStore.markAgentTaskFailed(newTaskId, e && e.message ? e.message : String(e)); } catch (markErr) { logger.error('[agent-fallback] 降级任务终态落库失败（交对账器收口）', { taskId: newTaskId, error: markErr && markErr.message }); }
+      try { aiTaskConcurrencyRelease(task.user_id || params.userId, newTaskId); } catch { /* fail-soft: best-effort fallback preview/notify/release */ }
     });
   });
 

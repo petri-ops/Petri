@@ -39,7 +39,7 @@ function createToolsAssetHandlers({
     let result = null;
     const manifestPath = path.join(outputDir, 'manifest.json');
     if (fs.existsSync(manifestPath)) {
-      try { result = JSON.parse(fs.readFileSync(manifestPath, 'utf8')); } catch {}
+      try { result = JSON.parse(fs.readFileSync(manifestPath, 'utf8')); } catch { /* fail-soft: best-effort optional manifest/asset scan */ }
     }
     if (!result || !Array.isArray(result.files)) {
       const files = fs.readdirSync(outputDir).filter((name) => name !== 'manifest.json');
@@ -65,7 +65,7 @@ function createToolsAssetHandlers({
         const filePath = safeJoinUnder(pluginDemoDir, req.params.filename);
         if (filePath && fs.existsSync(filePath)) return res.sendFile(filePath);
       }
-    } catch {}
+    } catch { /* fail-soft: best-effort optional manifest/asset scan */ }
     return res.status(404).json({error: 'not_found'});
   }
 
@@ -83,7 +83,7 @@ function createToolsAssetHandlers({
         const filePath = safeJoinUnder(pluginDemoDir, req.params.filename);
         if (filePath && fs.existsSync(filePath)) return res.sendFile(filePath);
       }
-    } catch {}
+    } catch { /* fail-soft: best-effort optional manifest/asset scan */ }
     return res.status(404).json({error: 'not_found'});
   }
 
@@ -111,7 +111,7 @@ function createToolsAssetHandlers({
         }));
         return res.json({ok: true, toolId: req.params.toolId, files, source: 'plugin'});
       }
-    } catch {}
+    } catch { /* fail-soft: best-effort optional manifest/asset scan */ }
     return res.json({ok: true, toolId: req.params.toolId, files: [], source: 'none'});
   }
 

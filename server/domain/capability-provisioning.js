@@ -196,7 +196,7 @@ function defaultDownload(url, destPath, onProgress) {
     const req = https.get(url, { timeout: 30000 }, (res) => {
       if (res.statusCode !== 200) {
         file.close();
-        try { fs.unlinkSync(destPath); } catch {}
+        try { fs.unlinkSync(destPath); } catch { /* fail-soft: best-effort temp file/dir cleanup */ }
         reject(new Error(`download failed: HTTP ${res.statusCode}`));
         return;
       }
@@ -211,7 +211,7 @@ function defaultDownload(url, destPath, onProgress) {
     });
     req.on('error', (error) => {
       file.close();
-      try { fs.unlinkSync(destPath); } catch {}
+      try { fs.unlinkSync(destPath); } catch { /* fail-soft: best-effort temp file/dir cleanup */ }
       reject(error);
     });
     req.on('timeout', () => {
@@ -262,7 +262,7 @@ async function _provisionOnce(capability, options) {
   if (capability.sha256) {
     const actual = await (options.hash || streamingSha256)(tmpFile);
     if (!_sha256Matches(actual, capability.sha256)) {
-      try { fs.unlinkSync(tmpFile); } catch {}
+      try { fs.unlinkSync(tmpFile); } catch { /* fail-soft: best-effort temp file/dir cleanup */ }
       const error = new Error('sha256_mismatch');
       error.code = 'sha256_mismatch';
       throw error;
@@ -273,14 +273,14 @@ async function _provisionOnce(capability, options) {
   // an `install` function; the default treats the download as the payload
   // itself and atomically renames it into the install directory.
   _ensureDir(path.dirname(installDir));
-  try { fs.rmSync(installDir, { recursive: true, force: true }); } catch {}
+  try { fs.rmSync(installDir, { recursive: true, force: true }); } catch { /* fail-soft: best-effort temp file/dir cleanup */ }
   if (typeof options.install === 'function') {
     await options.install(tmpFile, installDir);
   } else {
     _ensureDir(installDir);
     fs.renameSync(tmpFile, path.join(installDir, path.basename(tmpFile)));
   }
-  try { fs.unlinkSync(tmpFile); } catch {}
+  try { fs.unlinkSync(tmpFile); } catch { /* fail-soft: best-effort temp file/dir cleanup */ }
 
   return installDir;
 }

@@ -1,5 +1,6 @@
 'use strict';
 const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('../../helpers/agent-task-event-limits'); // post-H9 K2/K-12: 全量回放上限具名单源
+const logger = require('../../logger');
 
 /**
  * routes/ai-agent/resume.js — BLOCK-38 P1：Agent 任务中断续跑。
@@ -150,7 +151,7 @@ module.exports = {
       let digest = '';
       try {
         digest = buildProgressDigest(agentTaskStore.getAgentTaskEventsSince(taskId, 0, AGENT_TASK_EVENTS_ALL_LIMIT));
-      } catch {}
+      } catch { /* fail-soft: best-effort optional resume preview/event emit/release */ }
       return res.json({
         resumable: true,
         interruptedAt: task.interruptedAt,
@@ -191,7 +192,7 @@ module.exports = {
       let digest = '';
       try {
         digest = buildProgressDigest(agentTaskStore.getAgentTaskEventsSince(taskId, 0, AGENT_TASK_EVENTS_ALL_LIMIT));
-      } catch {}
+      } catch { /* fail-soft: best-effort optional resume preview/event emit/release */ }
       const harnessSummary = buildHarnessResumeSummary(readHarnessResumeState(task));
       const resumeInstruction = [
         '=== 任务恢复（系统注入，非用户输入） ===',
@@ -207,7 +208,7 @@ module.exports = {
       let selectedPreset = null;
       try {
         selectedPreset = getChatModelPreset(req.body && req.body.modelPresetId);
-      } catch {}
+      } catch { /* fail-soft: best-effort optional resume preview/event emit/release */ }
       const providerName = (selectedPreset && selectedPreset.provider) || 'deepseek';
       const providerLabel = (selectedPreset && selectedPreset.label) || providerName;
       const modelName = (selectedPreset && selectedPreset.model) || originalParams.modelName;
@@ -245,7 +246,7 @@ module.exports = {
           newTaskId,
           resumedAt: new Date().toISOString(),
         });
-      } catch {}
+      } catch { /* fail-soft: best-effort optional resume preview/event emit/release */ }
 
       const { aiTaskConcurrencyAcquire, aiTaskConcurrencyRelease } = require('../../helpers/runtime');
       // BLOCK-51 M1 — resume 恢复的是用户主动发起的对话，恒为 primary（预留槽语义）
@@ -266,7 +267,7 @@ module.exports = {
           projectId: context && context.projectId,
           titleHint: '恢复任务',
         });
-      } catch {}
+      } catch { /* fail-soft: best-effort optional resume preview/event emit/release */ }
 
       // item 86 环解耦：默认分支改走组合根 locator（注入优先语义不变）。
       // 服务重启冷启动由 server-main 预加载 agent-runner 组合根保证 registry 已注册。
@@ -291,8 +292,8 @@ module.exports = {
           onEvent: noStreamSubscriber,
           shouldAbort: () => agentTaskStore.isAgentTaskCancellationRequested(newTaskId),
         }).catch((e) => {
-          try { agentTaskStore.markAgentTaskFailed(newTaskId, e && e.message ? e.message : String(e)); } catch {}
-          try { aiTaskConcurrencyRelease(userId, newTaskId); } catch {}
+          try { agentTaskStore.markAgentTaskFailed(newTaskId, e && e.message ? e.message : String(e)); } catch (markErr) { logger.error('[resume] 续跑任务终态落库失败（交对账器收口）', { taskId: newTaskId, error: markErr && markErr.message }); }
+          try { aiTaskConcurrencyRelease(userId, newTaskId); } catch { /* fail-soft: best-effort optional resume preview/event emit/release */ }
         });
       });
 

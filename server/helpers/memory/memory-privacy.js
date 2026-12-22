@@ -11,6 +11,7 @@
  */
 
 const dbMod = require('../../db');
+const logger = require('../../logger');
 const sqlite = dbMod.getDatabase();
 
 // One-time table create (idempotent)
@@ -82,16 +83,32 @@ function wipeAllMemory(userId) {
   let removed = 0;
   try {
     removed += sqlite.prepare('DELETE FROM user_facts WHERE user_id = ?').run(userId).changes;
-  } catch {}
+  } catch (e) {
+    if (!/no such table/i.test(e && e.message ? e.message : '')) {
+      logger.warn('[memory-privacy] wipe user_facts failed', { userId, error: e && e.message });
+    }
+  }
   try {
     removed += sqlite.prepare('DELETE FROM chat_summaries WHERE user_id = ?').run(userId).changes;
-  } catch {}
+  } catch (e) {
+    if (!/no such table/i.test(e && e.message ? e.message : '')) {
+      logger.warn('[memory-privacy] wipe chat_summaries failed', { userId, error: e && e.message });
+    }
+  }
   try {
     removed += sqlite.prepare('DELETE FROM project_chat_summaries WHERE user_id = ?').run(userId).changes;
-  } catch {}
+  } catch (e) {
+    if (!/no such table/i.test(e && e.message ? e.message : '')) {
+      logger.warn('[memory-privacy] wipe project_chat_summaries failed', { userId, error: e && e.message });
+    }
+  }
   try {
     removed += sqlite.prepare('DELETE FROM memory_vectors WHERE user_id = ?').run(userId).changes;
-  } catch {}
+  } catch (e) {
+    if (!/no such table/i.test(e && e.message ? e.message : '')) {
+      logger.warn('[memory-privacy] wipe memory_vectors failed', { userId, error: e && e.message });
+    }
+  }
   return removed;
 }
 

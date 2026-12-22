@@ -124,12 +124,12 @@ function executeDurableRefTransaction(input = {}, dependencies = {}) {
         }
       }
       if (refsApplied && classification.status === 'all_new') {
-        try { adapter.updateRefsCas({ updates: reverseUpdates(current.refUpdates) }); } catch {}
+        try { adapter.updateRefsCas({ updates: reverseUpdates(current.refUpdates) }); } catch { /* fail-soft: best-effort rollback/classify/abort during transaction recovery */ }
       }
       let afterRollback = null;
-      try { afterRollback = classifyRefTransaction(current, adapter); } catch {}
+      try { afterRollback = classifyRefTransaction(current, adapter); } catch { /* fail-soft: best-effort rollback/classify/abort during transaction recovery */ }
       if (afterRollback?.status === 'all_old') {
-        try { repository.abortRefTransaction(intent.operationId, error.code || 'ref_transition_failed'); } catch {}
+        try { repository.abortRefTransaction(intent.operationId, error.code || 'ref_transition_failed'); } catch { /* fail-soft: best-effort rollback/classify/abort during transaction recovery */ }
       }
     }
     throw error;
@@ -166,7 +166,7 @@ function recoverActiveRefTransactions({
         );
       }
       if (classification.status === 'all_old') {
-        try { adapter.updateRefsCas({ updates: intent.refUpdates }); } catch {}
+        try { adapter.updateRefsCas({ updates: intent.refUpdates }); } catch { /* fail-soft: best-effort rollback/classify/abort during transaction recovery */ }
         classification = classifyRefTransaction(intent, adapter);
         if (classification.status !== 'all_new') {
           throw new ResultRefTransactionError(

@@ -1,5 +1,7 @@
 'use strict';
 
+const logger = require('../logger');
+
 /**
  * BLOCK-49 — 多 Agent 派生工具面（spawn_agent / list_agents / wait_agent）
  *
@@ -269,7 +271,7 @@ function launchSubAgent({ parentTaskId, userId, parentParams, parentContext, use
       page: parentContext.page,
       projectId: parentContext.projectId,
     });
-  } catch {}
+  } catch { /* fail-soft: best-effort event emit/loop lookup/release */ }
 
   let taskId;
   try {
@@ -309,7 +311,7 @@ function launchSubAgent({ parentTaskId, userId, parentParams, parentContext, use
   // 并发槽（与 chat.js 同序：先建任务再 acquire；失败即标 failed 并如实回传）
   const acquired = aiTaskConcurrencyAcquire(userId, taskId, { isPrimary: false });
   if (!acquired || acquired.ok === false) {
-    try { agentTaskStore.markAgentTaskFailed(taskId, '并发限制'); } catch {}
+    try { agentTaskStore.markAgentTaskFailed(taskId, '并发限制'); } catch (markErr) { logger.error('[spawn-agent] 并发拒绝终态落库失败（交对账器收口）', { taskId, error: markErr && markErr.message }); }
     return fail(
       'subagent_concurrency_limit',
       '子 agent 并发槽已满，请等待现有子 agent 完成后再派生（可用 list_agents 查看在跑子 agent）。',
@@ -325,7 +327,7 @@ function launchSubAgent({ parentTaskId, userId, parentParams, parentContext, use
   try {
     const parentLoop = dbMod.getLoopRunByTaskId(parentTaskId);
     parentLoopRunId = (parentLoop && parentLoop.loopRunId) || null;
-  } catch {}
+  } catch { /* fail-soft: best-effort event emit/loop lookup/release */ }
 
   setImmediate(() => {
     runAgentLoop({
@@ -357,8 +359,8 @@ function launchSubAgent({ parentTaskId, userId, parentParams, parentContext, use
       // BLOCK-56 P1 单级不连环：子 agent 内禁用请求级 fallback
       disableProviderFallback: true,
     }).catch((e) => {
-      try { agentTaskStore.markAgentTaskFailed(taskId, e && e.message ? e.message : String(e)); } catch {}
-      try { aiTaskConcurrencyRelease(userId, taskId); } catch {}
+      try { agentTaskStore.markAgentTaskFailed(taskId, e && e.message ? e.message : String(e)); } catch (markErr) { logger.error('[spawn-agent] 子任务终态落库失败（交对账器收口）', { taskId, error: markErr && markErr.message }); }
+      try { aiTaskConcurrencyRelease(userId, taskId); } catch { /* fail-soft: best-effort event emit/loop lookup/release */ }
     }).then(() => {
       // ORC-3 — 派生链 settle 后广播终态（wait_agent 订阅即醒；幂等安全）
       notifyChildTerminal(taskId);

@@ -198,7 +198,7 @@ async function readVerifiedFileSnapshot(snapshot, { encoding = null } = {}) {
     const bytes = Buffer.concat(chunks, verification.size);
     return encoding ? bytes.toString(encoding) : bytes;
   } finally {
-    try { await closeVerifiedFileSnapshot(snapshot); } catch {}
+    try { await closeVerifiedFileSnapshot(snapshot); } catch { /* fail-soft: best-effort fd/temp-file cleanup */ }
   }
 }
 
@@ -329,7 +329,7 @@ async function createVerifiedFileSnapshot(sourceFd, {
   }
   const normalizedExpectedSha256 = expectedSha256 == null ? null : String(expectedSha256);
   if (normalizedExpectedSha256 != null && !/^[a-f0-9]{64}$/.test(normalizedExpectedSha256)) {
-    try { await closeDescriptor(sourceFd); } catch {}
+    try { await closeDescriptor(sourceFd); } catch { /* fail-soft: best-effort fd/temp-file cleanup */ }
     throw snapshotError('verified_snapshot_hash_invalid', 'Verified snapshot hash is invalid.');
   }
 
@@ -420,16 +420,16 @@ async function createVerifiedFileSnapshot(sourceFd, {
     return { fd: snapshotFd, stat: snapshotStat, sha256: actualSha256, verification };
   } catch (error) {
     if (!sourceClosed) {
-      try { await closeDescriptor(sourceFd); } catch {}
+      try { await closeDescriptor(sourceFd); } catch { /* fail-soft: best-effort fd/temp-file cleanup */ }
     }
     if (snapshotFd !== null) {
-      try { await closeDescriptor(snapshotFd); } catch {}
+      try { await closeDescriptor(snapshotFd); } catch { /* fail-soft: best-effort fd/temp-file cleanup */ }
     }
     if (snapshotPath) {
-      try { await fs.promises.unlink(snapshotPath); } catch {}
+      try { await fs.promises.unlink(snapshotPath); } catch { /* fail-soft: best-effort fd/temp-file cleanup */ }
     }
     if (snapshotDir) {
-      try { await fs.promises.rmdir(snapshotDir); } catch {}
+      try { await fs.promises.rmdir(snapshotDir); } catch { /* fail-soft: best-effort fd/temp-file cleanup */ }
     }
     throw error;
   }

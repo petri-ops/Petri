@@ -104,7 +104,7 @@ function getUserStorageUsage(userId) {
                 } // ~500KB estimate
               }
             }
-          } catch {}
+          } catch { /* fail-soft: best-effort optional legacy table/owner lookup */ }
         }
       }
     }
@@ -223,7 +223,7 @@ router.post('/projects', (req, res) => {
     try {
       db.setProjectUserId(p.id, ownerId);
       p.user_id = ownerId;
-    } catch {}
+    } catch { /* fail-soft: best-effort optional legacy table/owner lookup */ }
   }
   // BLOCK-186：项目创建成功落本地漏斗台账（best-effort，不影响响应）。
   recordFunnelEvent('project_created', { userId: ownerId });
@@ -299,9 +299,9 @@ router.delete('/projects/:id', async (req, res) => {
   try {
     const adb = db.getAsyncDatabase();
     const conversations = await adb.prepare('SELECT id FROM copilot_conversations WHERE project_id=?').all(req.params.id);
-    try { await adb.prepare('DELETE FROM memory_vectors WHERE project_id=?').run(req.params.id); } catch {}
-    try { await adb.prepare('DELETE FROM user_facts WHERE project_id=?').run(req.params.id); } catch {}
-    try { await adb.prepare('DELETE FROM project_chat_summaries WHERE project_id=?').run(req.params.id); } catch {}
+    try { await adb.prepare('DELETE FROM memory_vectors WHERE project_id=?').run(req.params.id); } catch { /* fail-soft: best-effort optional legacy table/owner lookup */ }
+    try { await adb.prepare('DELETE FROM user_facts WHERE project_id=?').run(req.params.id); } catch { /* fail-soft: best-effort optional legacy table/owner lookup */ }
+    try { await adb.prepare('DELETE FROM project_chat_summaries WHERE project_id=?').run(req.params.id); } catch { /* fail-soft: best-effort optional legacy table/owner lookup */ }
     for (const conversation of conversations) {
       await adb.prepare('DELETE FROM copilot_messages WHERE conversation_id=?').run(conversation.id);
     }

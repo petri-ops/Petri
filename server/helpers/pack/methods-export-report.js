@@ -123,7 +123,7 @@ function _serializeAnalysisForMethods(a) {
   let params = {};
   try {
     params = JSON.parse(a.params || '{}');
-  } catch {}
+  } catch { /* fail-soft: best-effort optional plot/json parse or browser/temp cleanup */ }
   return {
     id: a.id,
     type: a.type,
@@ -483,10 +483,10 @@ async function _embedPlotsAsDataUrls(analyses) {
               });
             }
           }
-        } catch {}
+        } catch { /* fail-soft: best-effort optional plot/json parse or browser/temp cleanup */ }
       }
       out[a.id] = plots;
-    } catch {}
+    } catch { /* fail-soft: best-effort optional plot/json parse or browser/temp cleanup */ }
   }
   return out;
 }
@@ -544,7 +544,7 @@ async function _renderReportPdf(opts) {
     } finally {
       try {
         fsLocal.unlinkSync(tmpPath);
-      } catch {}
+      } catch { /* fail-soft: best-effort optional plot/json parse or browser/temp cleanup */ }
     }
     return {
       ok: true,
@@ -560,7 +560,7 @@ async function _renderReportPdf(opts) {
   } catch (e) {
     try {
       await page.close();
-    } catch {}
+    } catch { /* fail-soft: best-effort optional plot/json parse or browser/temp cleanup */ }
     return { error: 'render_failed', message: (e && e.message) || String(e) };
   }
 }

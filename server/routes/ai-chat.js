@@ -111,7 +111,7 @@ module.exports = function registerAiChatRoute(app) {
     let boundedResult = '{}';
     try {
       boundedResult = JSON.stringify(toolSummaryEvidence(job.result || {})).slice(0, 18_000);
-    } catch {}
+    } catch { /* fail-soft: best-effort SSE write/end/abort/evidence serialization */ }
 
     try {
       // This task endpoint intentionally has no tool definitions. Retrying a
@@ -333,11 +333,11 @@ module.exports = function registerAiChatRoute(app) {
       if (ended) return;
       try {
         res.write('data: ' + JSON.stringify({ error: msg }) + '\n\n');
-      } catch {}
+      } catch { /* fail-soft: best-effort SSE write/end/abort/evidence serialization */ }
       try {
         res.end();
         ended = true;
-      } catch {}
+      } catch { /* fail-soft: best-effort SSE write/end/abort/evidence serialization */ }
     };
 
     let assistantAcc = '';
@@ -451,7 +451,7 @@ module.exports = function registerAiChatRoute(app) {
               JSON.stringify({ choices: [{ delta: { content: event.content } }] }) +
               '\n\n'
           );
-        } catch {}
+        } catch { /* fail-soft: best-effort SSE write/end/abort/evidence serialization */ }
       },
     }).then((result) => {
       clearChatTimeout();
@@ -464,7 +464,7 @@ module.exports = function registerAiChatRoute(app) {
         res.write('data: [DONE]\n\n');
         res.end();
         ended = true;
-      } catch {}
+      } catch { /* fail-soft: best-effort SSE write/end/abort/evidence serialization */ }
       finalizeAssistant();
     }).catch((error) => {
       clearChatTimeout();
@@ -477,7 +477,7 @@ module.exports = function registerAiChatRoute(app) {
         ended = true;
         try {
           abortController.abort();
-        } catch {}
+        } catch { /* fail-soft: best-effort SSE write/end/abort/evidence serialization */ }
       }
     });
     res.on('close', () => {
@@ -486,7 +486,7 @@ module.exports = function registerAiChatRoute(app) {
         ended = true;
         try {
           abortController.abort();
-        } catch {}
+        } catch { /* fail-soft: best-effort SSE write/end/abort/evidence serialization */ }
       }
     });
   });
