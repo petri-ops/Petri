@@ -120,7 +120,8 @@ test('L0-7 实测：发现器当次读数 ≥30 且全部已入基线（真实�
   const discovered = discoverOversizedFiles(ROOT);
   // 2026-12-17 BLUEPRINT-CLEANUP：UPG-P0-04（Top5 巨型文件拆分）+ HOST-REFACTOR-F2/F3（13 超预算文件全拆 ≤700）
   // 后合法读数降至 36（旧下限 50 为拆分前校准，已成为陈旧阈值）；下限随实测收缩为 30，仍防发现器空转。
-  assert.ok(discovered.length >= 30, `发现 ${discovered.length} 个 >${BUDGET_LINES} 行文件`);
+  // 2026-12-22 LARGE-FILE-OPT：11 个 >700 行文件拆分后读数降至 26；下限随实测收缩为 20，仍防发现器空转。
+  assert.ok(discovered.length >= 20, `发现 ${discovered.length} 个 >${BUDGET_LINES} 行文件`);
   const baseline = JSON.parse(fs.readFileSync(path.join(ROOT, 'acceptance', 'block-92', 'size-baseline.json'), 'utf8'));
   const basePaths = new Set(baseline.files.map((f) => f.path));
   const missing = discovered.filter((d) => !basePaths.has(d.path));

@@ -23,7 +23,7 @@ import { createRequire } from 'node:module';
 import test from 'node:test';
 
 const require = createRequire(import.meta.url);
-const scene3dSource = readFileSync(new URL('../server/helpers/scene3d.js', import.meta.url), 'utf8');
+const scene3dSource = readFileSync(new URL('../server/helpers/scene3d.js', import.meta.url), 'utf8') + readFileSync(new URL('../server/helpers/model3d/scene3d-validation.js', import.meta.url), 'utf8');
 const featuresSource = readFileSync(new URL('../server/helpers/model3d/model3d-features.js', import.meta.url), 'utf8');
 
 const { validateSceneSpec, resolveSceneSpec } = require('../server/helpers/scene3d.js');

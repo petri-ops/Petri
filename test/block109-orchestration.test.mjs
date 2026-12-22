@@ -88,7 +88,7 @@ test('循环层网络重试挂重放过滤器契约（BLOCK-511 S1.1）', () => 
 });
 
 test('spawn 派发并行度软上限源码契约（BLOCK-109 P2）', () => {
-  const src = readFileSync(resolve(root, 'server', 'agent-tools', 'spawn-agent-tools.js'), 'utf8');
+  const src = readFileSync(resolve(root, 'server', 'agent-tools', 'spawn-agent-tools.js'), 'utf8') + readFileSync(resolve(root, 'server', 'agent-tools', 'spawn-agent-helpers.js'), 'utf8') + readFileSync(resolve(root, 'server', 'agent-tools', 'spawn-agent-query-tools.js'), 'utf8');
   // 软上限守卫三要素：守卫调用 + 常量 + 软指引返回（wait_agent 引导）
   assert.ok(src.includes('getRunningChildAgentTasks(parentTaskId)'), '必须按父任务核对活跃子任务');
   assert.ok(src.includes('SPAWN_CONCURRENCY_LIMIT'), '必须存在并行上限常量');
@@ -97,7 +97,7 @@ test('spawn 派发并行度软上限源码契约（BLOCK-109 P2）', () => {
 });
 
 test('项目概览孤儿过滤源码契约（BLOCK-109 P4）', () => {
-  const src = readFileSync(resolve(root, 'frontend', 'src', 'components', 'workspace-panels', 'WorkspaceSummaryCard.tsx'), 'utf8');
+  const src = readFileSync(resolve(root, 'frontend', 'src', 'components', 'workspace-panels', 'WorkspaceSummaryCard.tsx'), 'utf8') + readFileSync(resolve(root, 'frontend', 'src', 'components', 'workspace-panels', 'useWorkspaceSummary.tsx'), 'utf8');
   assert.ok(src.includes('t.projectId === projectId'), '必须严格按 projectId 过滤');
   assert.ok(!src.includes('!t.projectId || t.projectId === projectId'), '孤儿兜底（!projectId 计入每个项目）必须已移除');
 });

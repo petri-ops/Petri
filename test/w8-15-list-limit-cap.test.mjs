@@ -22,7 +22,7 @@ test('W8-15 其余三处边界：task-actions/notices/spawn-agent-tools 均用 c
   for (const rel of [
     'server/routes/ai-agent/task-actions.js',
     'server/routes/harness/notices.js',
-    'server/agent-tools/spawn-agent-tools.js',
+    'server/agent-tools/spawn-agent-query-tools.js',
   ]) {
     assert.match(read(rel), /clampInteger/, `${rel} 未钳制`);
   }

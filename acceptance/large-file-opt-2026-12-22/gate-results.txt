@@ -1,0 +1,15 @@
+=== docs:check ===
+> node scripts/docs-governance.mjs --check
+
+[docs:check] PASS (292 registered documents)
+=== docs:reconcile ===
+  Archive candidates: 0
+  Retained completed references: 189
+  Manual review: 0
+  Validation issues: 0
+=== ui ===
+- 当前工作区包含 UI 改动，但没有同步 docs/ui-productization-audit.md
+[ui-audit] UI 状态只能在实机验证后标记 verified；代码完成请先记录为 in_progress。
+=== hygiene ===
+
+== 卫生检查结果: PASS ==

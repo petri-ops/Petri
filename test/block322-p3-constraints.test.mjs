@@ -179,7 +179,7 @@ test('BLOCK-322 P3-02a — 求值只在 resolveSceneSpec，构建侧自动吃到
 });
 
 test('BLOCK-322 P3-02a — 约束白名单跨语言逐值一致，预览端不自行求解', () => {
-  const backend = read('../server/helpers/scene3d.js');
+  const backend = read('../server/helpers/scene3d.js') + read('../server/helpers/model3d/scene3d-validation.js');
   const frontend = read('../frontend/src/lib/scene3d.ts');
   const grabSet = (source, name) => {
     const match = source.match(new RegExp(`${name}[^=\\n]*=\\s*new Set\\(\\[([^\\]]*)\\]`));

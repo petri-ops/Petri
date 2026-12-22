@@ -33,6 +33,7 @@ const CALLSITES = Object.freeze([
   'server/mobile-gateway/agent-ws.js',
   'server/agent-tools/agent-tool-interceptor.js',
   'server/agent-tools/spawn-agent-tools.js',
+  'server/agent-tools/spawn-agent-helpers.js',
   'server/agent-tools/federation-tools.js',
 ]);
 

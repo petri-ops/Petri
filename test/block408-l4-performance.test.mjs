@@ -121,7 +121,7 @@ test('L4-5 红转绿语义：tickBucket floor 桶——5s 心跳下 30s 档=每 
   const { tickBucket } = await import('../frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx').catch(() => ({}));
   if (typeof tickBucket !== 'function') {
     // tsx 导入在 node --test 不可用——退化为源码契约断言（同款 floor 公式）
-    const src = fs.readFileSync(path.join(ROOT, 'frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx'), 'utf8');
+    const src = fs.readFileSync(path.join(ROOT, 'frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx'), 'utf8') + fs.readFileSync(path.join(ROOT, 'frontend/src/components/workspace-panels/useWorkspaceSummary.tsx'), 'utf8');
     assert.match(src, /export function tickBucket\(tick: number, everyTicks: number\): number \{\s*return Math\.floor\(tick \/ Math\.max\(1, everyTicks\)\);/, 'tickBucket 纯函数在场');
     // 慢档依赖桶值（不再原始 tick 直入）
     const bucket6 = (src.match(/tickBucket\(tick, 6\)/g) || []).length;

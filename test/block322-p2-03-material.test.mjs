@@ -151,7 +151,7 @@ test('BLOCK-322 P2-03 — 贴图格式/上限跨 JS/TS/Python 逐值一致', () 
   assert.match(frontend, /const MAX_MESH_BYTES = 64 \* 1024 \* 1024/);
 
   const materialFields = ['baseColorTexture', 'color', 'densityKgM3', 'emissive', 'metallic', 'roughness'];
-  const backendScene = read('../server/helpers/scene3d.js');
+  const backendScene = read('../server/helpers/scene3d.js') + read('../server/helpers/model3d/scene3d-validation.js');
   const frontendScene = read('../frontend/src/lib/scene3d.ts');
   assert.deepEqual(
     /MATERIAL_FIELDS = \[([^\]]*)\]/.exec(backendScene)[1].split(',').map((item) => item.trim().replace(/['"]/g, '')).sort(),

@@ -13,6 +13,11 @@ const read = (rel: string) => readLogicalSource(path.join(ROOT, rel));
 const CUSTOM = 'frontend/src/styles/custom.css';
 const CONTRACT = 'frontend/src/styles/theme-token-contract.test.ts';
 const ICON = 'frontend/src/components/icons/Icon.tsx';
+const ICON_PARTS = [
+  'frontend/src/components/icons/icon-types.ts',
+  'frontend/src/components/icons/icon-paths-a.tsx',
+  'frontend/src/components/icons/icon-paths-b.tsx',
+];
 
 describe('形态语义层级（form grammar）', () => {
   it('defines three semantic radius tiers with ascending squircle values', () => {
@@ -59,7 +64,7 @@ describe('形态语义层级（form grammar）', () => {
   });
 
   it('Icon single-source has a seal-square atom (方印点睛) reusing round stroke family', () => {
-    const icon = read(ICON);
+    const icon = [ICON, ...ICON_PARTS].map(read).join('\n');
     expect(icon).toMatch(/'seal-square'/);
     const block = icon.match(/'seal-square':\s*\(([\s\S]*?)^\s{2}\),/m)?.[1] ?? '';
     expect(block).not.toBe('');

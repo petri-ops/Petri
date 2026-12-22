@@ -492,7 +492,7 @@ const EXPECTED_CONSUMPTION = {
   'host-runtime': { server: 1 },
   'host-sdk': { server: 1 },
   'host-tools': { server: 2 },
-  kernel: { 'frontend/src': 2, server: 79 },
+  kernel: { 'frontend/src': 2, server: 80 },
   'kernel-adapters': { server: 48, libs: 3 },
   'kernel-cli': { server: 1 },
   'kernel-sdk-ts': { server: 1 },
@@ -500,7 +500,7 @@ const EXPECTED_CONSUMPTION = {
   'runtime-kit': { src: 1 },
   'shared-config': { 'frontend/src': 5, server: 22 },
   'skill-sdk': { server: 1 },
-  std: { src: 1, server: 33 },
+  std: { src: 1, server: 36 },
 };
 // 七仓→消费层归属（由上面逐包矩阵归并；防「kernel → 壳层」类凭印象误判）。
 const EXPECTED_REPO_LAYERS = {

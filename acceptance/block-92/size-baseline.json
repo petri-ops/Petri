@@ -234,22 +234,6 @@
       "sha256": "fc02f22426e3ca79c519bc3664aad3edc4259261df625a1c9a8ddb70bd8c9765"
     },
     {
-      "path": "server/helpers/scene3d.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1278,
-      "bytes": 64533,
-      "sha256": "f342d1bdf18fc02ab8c7c327b05011ab00e1a4fb2f19eb39adcbff13e3c4b8c3"
-    },
-    {
-      "path": "server/agent-task-store.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1271,
-      "bytes": 52934,
-      "sha256": "2c9e571f27f616cfffdd9da615037d64bc6683ab152329d988348be8d21919c7"
-    },
-    {
       "path": "server/agent-tools/learning.js",
       "wave": "L0",
       "module": "auto-discovered",
@@ -266,14 +250,6 @@
       "sha256": "d69a22db37b7923e9ecc6257173b5f198a71016da31d9ef1a11073beebd9b4ca"
     },
     {
-      "path": "server/agent-tools/spawn-agent-tools.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1086,
-      "bytes": 53411,
-      "sha256": "132b86d26a29ae984d5ef9ff885d6cc32b68d2aeb65b77f94fba7619f015196a"
-    },
-    {
       "path": "frontend/src/pages/project-workspace/RightFileTree.tsx",
       "wave": "L0",
       "module": "auto-discovered",
@@ -282,28 +258,12 @@
       "sha256": "fc05ccd5a7727248e9514bc7c9e85a685ff7922c118e405a4f16e886d84507dd"
     },
     {
-      "path": "server/domain/result-compare-service.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1072,
-      "bytes": 49079,
-      "sha256": "3e35be241537317be28b44ef3c97b4fe7d4d857fcacda390e6237ba1edf69472"
-    },
-    {
       "path": "src/main.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1037,
       "bytes": 54025,
       "sha256": "5cc6857420d537394ebb39697cbe8aaa349c1fd50f4dc74c0b707db1588134aa"
-    },
-    {
-      "path": "frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1033,
-      "bytes": 48507,
-      "sha256": "958dbe933f0eb9a4c746bb3d3df82866c003fb50e1cb209e90d21bbdb093814c"
     },
     {
       "path": "frontend/src/components/desktop/TitleBar.module.css",
@@ -338,22 +298,6 @@
       "sha256": "48e5dc666824e909aa9afb2b208263f3f5f983d75ce840c1f1a5d85b4bd37804"
     },
     {
-      "path": "frontend/src/components/copilot/toolActivity.ts",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 954,
-      "bytes": 40518,
-      "sha256": "781b67630a9183d9925c1a80d7fb472a57eec138de7d8d5393dbcd7d504c0421"
-    },
-    {
-      "path": "server/domain/scientific-replay-package.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 938,
-      "bytes": 43380,
-      "sha256": "a01bce06f348406f89d0fd29290a92421521bdae109de4db9031ca0d06526043"
-    },
-    {
       "path": "frontend/src/components/work-surface/Model3DSurface.tsx",
       "wave": "L0",
       "module": "auto-discovered",
@@ -378,14 +322,6 @@
       "sha256": "0b65ee624488fefb039fd14eea3ffb2804c872a292eab5eb7f59c9e4b8f230fc"
     },
     {
-      "path": "server/domain/result-workflow-graph.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 889,
-      "bytes": 37866,
-      "sha256": "9dac258a768d39baa6a0d0b614cfe6e9932e6b6b0923f87953879bd284669be8"
-    },
-    {
       "path": "server/helpers/knowledge-space.js",
       "wave": "L0",
       "module": "auto-discovered",
@@ -394,36 +330,12 @@
       "sha256": "67c1dda3fa29e36b35d446982f6a7271819524f1f1985fe9a5f899d7b5864f62"
     },
     {
-      "path": "server/agent-tools/tool-events.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 810,
-      "bytes": 36413,
-      "sha256": "adce0e4f8c99d010f7f2dcd344eb18062d48589c33b9cf0d21d0db3f69973e9e"
-    },
-    {
-      "path": "frontend/src/components/icons/Icon.tsx",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 801,
-      "bytes": 23690,
-      "sha256": "27dc93b49d5e0f44544b06b8bf9d0de22bca039d5b08369c5eadb5ef5d440806"
-    },
-    {
       "path": "server/packs/svg/svg-ops.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 800,
       "bytes": 34305,
       "sha256": "56216492f9d75c56cd575d307aef2f285bd3ab1fc05a9c2aa5873c5ba2b1c995"
-    },
-    {
-      "path": "frontend/src/components/annotations/AnnotationOverlay.tsx",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 786,
-      "bytes": 32898,
-      "sha256": "1282d1ce146060b24f87bf63ad8a4356981359d6b799eebd2d07bac73de4de58"
     },
     {
       "path": "frontend/src/components/svg-editor/SvgEditorCanvas.tsx",
@@ -490,7 +402,7 @@
       "sha256": "4dd46ec713f83be052bfbc71f300c2372bf6af25bf2b3d2164e1dae1d850b193"
     }
   ],
-  "total": 50065,
+  "total": 39147,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

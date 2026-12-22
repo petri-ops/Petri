@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ICON = path.join(HERE, 'Icon.tsx');
+const ICON_PATHS_FILES = [path.join(HERE, 'icon-paths-a.tsx'), path.join(HERE, 'icon-paths-b.tsx'), path.join(HERE, 'icon-types.ts')];
 const EXT = path.join(HERE, '..', '..', 'pages', 'extensions', 'index.tsx');
 const EMPTY = path.join(HERE, '..', '..', 'pages', 'extensions', 'McpShelfPane.tsx');
 const PKG = path.join(HERE, '..', '..', '..', 'package.json');
@@ -20,7 +21,7 @@ const ATOMS = ['open-ring', 'offset-grid', 'hairline'] as const;
 
 describe('A2 identity icon atoms (single source)', () => {
   it('defines all three atoms in IconName + paths (single source)', () => {
-    const icon = read(ICON);
+    const icon = read(ICON) + '\n' + ICON_PATHS_FILES.map(read).join('\n');
     for (const name of ATOMS) {
       expect(icon, `IconName missing ${name}`).toMatch(new RegExp(`'${name}'`));
       expect(icon, `paths missing ${name}`).toMatch(new RegExp(`^\\s{2}(?:'${name}'|${name}):`, 'm'));
@@ -28,7 +29,7 @@ describe('A2 identity icon atoms (single source)', () => {
   });
 
   it('keeps one stroke family: 24×24 viewBox, stroke=currentColor, no fill', () => {
-    const icon = read(ICON);
+    const icon = read(ICON) + '\n' + ICON_PATHS_FILES.map(read).join('\n');
     expect(icon).toMatch(/viewBox="0 0 24 24"/);
     expect(icon).toMatch(/stroke="currentColor"/);
     expect(icon).toMatch(/fill="none"/);

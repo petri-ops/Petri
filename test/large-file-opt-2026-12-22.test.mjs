@@ -1,0 +1,100 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const lines = (rel) => {
+  const s = read(rel);
+  if (!s) return 0;
+  const a = s.split('\n');
+  if (a[a.length - 1] === '') a.pop();
+  return a.length;
+};
+const PKG = 'acceptance/large-file-opt-2026-12-22';
+const SPLIT = {
+  'server/helpers/scene3d.js': ['server/helpers/model3d/scene3d-validation.js', 'server/helpers/model3d/scene3d-constraints.js'],
+  'server/agent-task-store.js': ['server/agent-task-retry.js', 'server/agent-task-read-model.js', 'server/agent-task-maintenance.js', 'server/agent-task-lifecycle.js'],
+  'server/agent-tools/spawn-agent-tools.js': ['server/agent-tools/spawn-agent-helpers.js', 'server/agent-tools/spawn-agent-query-tools.js'],
+  'server/domain/result-compare-service.js': ['server/domain/result-compare-utils.js', 'server/domain/result-compare-adopt.js', 'server/domain/result-compare-restore.js'],
+  'server/domain/result-workflow-graph.js': ['server/domain/result-workflow-graph-integrity.js'],
+  'server/domain/scientific-replay-package.js': ['server/domain/scientific-replay-package-utils.js'],
+  'server/agent-tools/tool-events.js': ['server/agent-tools/tool-events-verbs.js'],
+  'frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx': ['frontend/src/components/workspace-panels/useWorkspaceSummary.tsx', 'frontend/src/components/workspace-panels/workspaceSummaryTypes.ts'],
+  'frontend/src/components/copilot/toolActivity.ts': ['frontend/src/components/copilot/toolActivityMaps.ts'],
+  'frontend/src/components/icons/Icon.tsx': ['frontend/src/components/icons/icon-types.ts', 'frontend/src/components/icons/icon-paths.tsx', 'frontend/src/components/icons/icon-paths-a.tsx', 'frontend/src/components/icons/icon-paths-b.tsx'],
+  'frontend/src/components/annotations/AnnotationOverlay.tsx': ['frontend/src/components/annotations/annotationGeometry.tsx'],
+};
+
+test('11 个拆分原文件全部降到 700 行以内，新增模块均 <700 行', () => {
+  for (const [orig, mods] of Object.entries(SPLIT)) {
+    assert.ok(lines(orig) > 0, `${orig} 应在场`);
+    assert.ok(lines(orig) < 700, `${orig} 当前 ${lines(orig)} 行，应 <700`);
+    for (const m of mods) {
+      assert.ok(lines(m) > 0, `新模块 ${m} 应在场`);
+      assert.ok(lines(m) < 700, `新模块 ${m} 当前 ${lines(m)} 行，应 <700`);
+    }
+  }
+});
+
+test('台账 LEDGER.json 计数一致且无新 >700 文件', () => {
+  const ledger = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, `${PKG}/LEDGER.json.gz`))).toString('utf8'));
+  assert.equal(ledger.baselineBigFiles, 128);
+  assert.equal(ledger.splitDone, 11);
+  assert.equal(ledger.remaining, 19);
+  assert.equal(ledger.cssKept, 23);
+  assert.equal(ledger.observed, 75);
+  assert.equal(ledger.rows.filter((r) => r.status === 'split-done').length, 11);
+  for (const r of ledger.rows.filter((x) => x.status === 'split-done')) {
+    assert.ok(r.after < 700, `${r.path} 台账 after=${r.after}`);
+  }
+  assert.ok(ledger.newModules.every((m) => m.lines < 700), '新模块应全部 <700');
+  assert.ok(ledger.newModules.length === 22, `新模块数应为 22，实际 ${ledger.newModules.length}`);
+});
+
+test('后端拆分模块保持原导出面（源码契约）', () => {
+  const scene = read('server/helpers/scene3d.js') + read('server/helpers/model3d/scene3d-validation.js') + read('server/helpers/model3d/scene3d-constraints.js');
+  for (const k of ['validateSceneSpec', 'resolveSceneSpec', 'applySceneOperations', 'validateJoints', 'hashSceneSpec']) assert.ok(scene.includes(k), `scene3d 缺 ${k}`);
+  const store = read('server/agent-task-store.js') + read('server/agent-task-retry.js') + read('server/agent-task-read-model.js') + read('server/agent-task-maintenance.js') + read('server/agent-task-lifecycle.js');
+  for (const k of ['getAgentTask', 'cancelAgentTaskCascade', 'sweepInterruptedRunningTasks', 'getRetryStats', 'getAgentTaskTrajectoryStats', 'listConversationChanges']) assert.ok(store.includes(k), `agent-task-store 缺 ${k}`);
+  const spawn = read('server/agent-tools/spawn-agent-tools.js') + read('server/agent-tools/spawn-agent-helpers.js') + read('server/agent-tools/spawn-agent-query-tools.js');
+  for (const k of ['spawn_agent', 'launchSubAgent', 'list_agents', 'wait_agent', 'resolveSpawnConcurrencyLimit', 'clampWaitTimeoutMs']) assert.ok(spawn.includes(k), `spawn-agent-tools 缺 ${k}`);
+  const cmp = read('server/domain/result-compare-service.js') + read('server/domain/result-compare-utils.js') + read('server/domain/result-compare-adopt.js') + read('server/domain/result-compare-restore.js');
+  for (const k of ['restoreArtifactRevision', 'adoptResultChangeSet', 'compareResultChangeSet', 'countPatch']) assert.ok(cmp.includes(k), `result-compare 缺 ${k}`);
+  const graph = read('server/domain/result-workflow-graph.js') + read('server/domain/result-workflow-graph-integrity.js');
+  for (const k of ['verifyWorkflowGraphIntegrity', 'buildAuthoritativeWorkflowGraph', 'workflowGraphDigest']) assert.ok(graph.includes(k), `result-workflow-graph 缺 ${k}`);
+  const replay = read('server/domain/scientific-replay-package.js') + read('server/domain/scientific-replay-package-utils.js');
+  for (const k of ['buildResultRevisionReplayPackage', 'validateScientificReplayPackage', 'sanitizeParams']) assert.ok(replay.includes(k), `scientific-replay-package 缺 ${k}`);
+  const events = read('server/agent-tools/tool-events.js') + read('server/agent-tools/tool-events-verbs.js');
+  for (const k of ['buildToolCallEvent', 'buildToolResultEvent', 'TOOL_ACTIVITY_VERBS', 'createToolActivityRecorder']) assert.ok(events.includes(k), `tool-events 缺 ${k}`);
+});
+
+test('前端拆分保留原导出面与图标/工具映射单源', () => {
+  const icon = read('frontend/src/components/icons/Icon.tsx');
+  assert.ok(icon.includes("from './icon-paths'") && icon.includes('ICON_PATHS[name]'));
+  assert.ok(icon.includes("export type { IconName } from './icon-types'"));
+  const paths = read('frontend/src/components/icons/icon-paths.tsx') + read('frontend/src/components/icons/icon-paths-a.tsx') + read('frontend/src/components/icons/icon-paths-b.tsx');
+  for (const atom of ["'open-ring'", "'offset-grid'", 'hairline']) assert.ok(paths.includes(atom), `icon-paths 缺 ${atom}`);
+  const ta = read('frontend/src/components/copilot/toolActivity.ts');
+  assert.ok(ta.includes("export { TOOL_ACTIVITY_ICONS } from './toolActivityMaps'"));
+  const maps = read('frontend/src/components/copilot/toolActivityMaps.ts');
+  assert.ok(maps.includes('export const TOOL_ACTIVITY_VERBS') && maps.includes('export const TOOL_ACTIVITY_ICONS'));
+  const wsc = read('frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx');
+  assert.ok(wsc.includes("from './useWorkspaceSummary'") && wsc.includes("export type { WorkspaceSummaryCardProps } from './workspaceSummaryTypes'"));
+  const hook = read('frontend/src/components/workspace-panels/useWorkspaceSummary.tsx');
+  for (const k of ['tickBucket', 'useTerminalSessions', 'markNoticesSeen']) assert.ok(hook.includes(k), `useWorkspaceSummary 缺 ${k}`);
+  const ao = read('frontend/src/components/annotations/AnnotationOverlay.tsx');
+  assert.ok(ao.includes("from './annotationGeometry'") && ao.includes('ArrowGlyph'));
+});
+
+test('影响图登记本包规则，台账与报告落盘', () => {
+  const map = JSON.parse(read('test/impact-map.json'));
+  const rule = map.rules.find((r) => r.id === 'large-file-opt-2026-12-22');
+  assert.ok(rule, '缺 large-file-opt-2026-12-22 规则');
+  assert.ok(rule.tests.includes('test/large-file-opt-2026-12-22.test.mjs'));
+  assert.ok(fs.existsSync(path.join(ROOT, PKG, 'LEDGER.md')));
+  assert.ok(fs.existsSync(path.join(ROOT, PKG, 'LEDGER.json.gz')));
+});

@@ -8,3 +8,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-22T03:02:51.106Z -->
 最后更新：2026-12-21（✅ **D-CLASS-MECHANICAL-REALIGN-2026-12-20 收口（D 类机械归位 · 轻量包 · 串行槽位空出）**：用户发令「行 整完 下一步的内容」→ backlog C-47 行改记「修复已由 BLOCK-502 交付（2026-11-19，方向 A），票关闭」；C-56 行表头滞后词归位；living plan §D 四项标已归位 + 执行建议第 1 条销号；§A2/§B 滞后词只登记不改判；HK-01 `test/backlog-status-alignment.test.mjs` 5/5（红→绿）+ closeout 全绿；证据 `acceptance/d-class-mechanical-realign-2026-12-20/`；零产品代码。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-22T05:17:25.875Z -->
+最后更新：2026-12-21（✅ **CI-FIX · gate:repo-isolation CI 供给态修复（轻量包 · Phase 0-B）**：origin/main run `50565086021` 红因 host-sdk 快照 `docs/orch-2-swarm-adr-2026-12-15.md` 不在 CI `packages/` tarball 内；`scripts/repo-isolation-gate.mjs` host-sdk 侧缺失文件补 CI 不可比分支（kernel 侧同语义；完整检出仍硬判缺失）；HK-01 `test/repo-isolation-ci-provision.test.mjs` 2/2（红→绿）+ closeout 全绿；证据 `acceptance/ci-repo-isolation-fix-2026-12-21/`；零产品代码、零新依赖。G0 永久 maintained · G1 进行中（六序按令推进）。）

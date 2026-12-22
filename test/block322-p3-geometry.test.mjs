@@ -112,7 +112,7 @@ test('BLOCK-322 P3-01 — 语义 diff 能看见几何操作变化', () => {
 });
 
 test('BLOCK-322 P3-01 — modifier 白名单跨语言逐值一致', () => {
-  const backend = read('../server/helpers/scene3d.js');
+  const backend = read('../server/helpers/scene3d.js') + read('../server/helpers/model3d/scene3d-validation.js');
   const frontend = read('../frontend/src/lib/scene3d.ts');
   const python = read('../resources/model3d/blender_scene.py');
   const grabSet = (source, name) => {

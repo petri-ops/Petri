@@ -10359,6 +10359,36 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "large-file-opt-2026-12-22",
+      "note": "LARGE-FILE-OPT-2026-12-22：大文件拆分 wave-1（11 个 >700 行 JS/TS 文件拆到 <700 行，新增 22 个模块全部 <700；全量台账 acceptance/large-file-opt-2026-12-22/LEDGER.md）；契约=test/large-file-opt-2026-12-22.test.mjs。",
+      "patterns": [
+        "test/large-file-opt-2026-12-22.test.mjs",
+        "acceptance/large-file-opt-2026-12-22/**",
+        "server/helpers/scene3d*.js",
+        "server/helpers/model3d/scene3d*.js",
+        "server/agent-task-*.js",
+        "server/agent-tools/spawn-agent-*.js",
+        "server/agent-tools/tool-events*.js",
+        "server/domain/result-compare-*.js",
+        "server/domain/result-workflow-graph*.js",
+        "server/domain/scientific-replay-package*.js",
+        "frontend/src/components/icons/Icon.tsx",
+        "frontend/src/components/icons/icon-*.ts*",
+        "frontend/src/components/annotations/AnnotationOverlay.tsx",
+        "frontend/src/components/annotations/annotationGeometry.tsx",
+        "frontend/src/components/copilot/toolActivity*.ts",
+        "frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx",
+        "frontend/src/components/workspace-panels/useWorkspaceSummary.tsx",
+        "frontend/src/components/workspace-panels/workspaceSummaryTypes.ts"
+      ],
+      "tests": [
+        "test/large-file-opt-2026-12-22.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

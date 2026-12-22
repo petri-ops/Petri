@@ -22,6 +22,7 @@
         "acceptance/block-449/evidence/verify-deliverables.mjs",
         "acceptance/code-volume-audit-2026-12-22/audit.mjs",
         "acceptance/code-volume-phase1-2026-12-22/audit.mjs",
+        "acceptance/large-file-opt-2026-12-22/scan.mjs",
         "libs/**/*.js"
       ]
     },

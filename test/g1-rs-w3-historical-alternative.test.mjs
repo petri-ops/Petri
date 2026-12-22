@@ -17,7 +17,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf-8');
 test('W3 HK-01：historical alternative = 真 restore 为新 Revision cohort（非 harness 拼装）', () => {
   const { restoreArtifactRevision } = require(path.join(ROOT, 'server/domain/result-compare-service.js'));
   assert.equal(typeof restoreArtifactRevision, 'function');
-  const src = read('server/domain/result-compare-service.js');
+  const src = ['server/domain/result-compare-service.js','server/domain/result-compare-restore.js','server/domain/result-compare-adopt.js','server/domain/result-compare-utils.js'].map(read).join('\n');
   assert.match(src, /restoredFromChangeSetId/);
   assert.match(src, /restoredCohortRevisionIds|cohortRevisionIds/);
   assert.match(src, /historical_changeset_cohort/);
@@ -28,7 +28,7 @@ test('W3 HK-01：historical restore 门零放宽——只能从正式 adopted co
   assert.match(src, /Revision cannot be restored from ChangeSet status/);
   assert.match(src, /\['adopted',\s*'reverted'\]/);
   assert.match(src, /revision_restore_never_adopted/);
-  const cmp = read('server/domain/result-compare-service.js');
+  const cmp = ['server/domain/result-compare-service.js','server/domain/result-compare-restore.js','server/domain/result-compare-adopt.js','server/domain/result-compare-utils.js'].map(read).join('\n');
   assert.match(cmp, /restore_cohort_family_duplicate/);
 });
 

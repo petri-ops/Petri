@@ -10,6 +10,8 @@ const eventBus = require('./helpers/event-bus');
 const Database = require('better-sqlite3');
 const config = require('./config');
 const logger = require('./logger');
+const { createAgentTaskMaintenance } = require('./agent-task-maintenance');
+const { createAgentTaskLifecycle } = require('./agent-task-lifecycle');
 const { recordFunnelEvent } = require('./helpers/observability/funnel-log');
 // W5-04（repair-roadmap-2026-12-07）— 进程归属身份：boot 清扫只处理「他实例」遗留行，
 // 本实例行由进程内循环负责终态。PETRI_INSTANCE_ID 缺席（测试/裸加载）时每进程随机，
@@ -20,213 +22,18 @@ const INSTANCE_ID = process.env.PETRI_INSTANCE_ID || require('crypto').randomUUI
 // branch-db.js + result-db.js can never drift. Defaults to 10000ms;
 // server boot can override via setDbConfig({ busyTimeoutMs }).
 const { getBusyTimeout } = require('../libs/libcore/config-helper');
-
-// Retry policy configuration by error type
-const RETRY_POLICY = {
-  network_timeout: { maxRetries: 3, backoff: 'exponential', baseDelay: 1000 },
-  rate_limit: { maxRetries: 5, backoff: 'linear', delay: 5000 },
-  model_overloaded: { maxRetries: 3, backoff: 'exponential', baseDelay: 2000 },
-  internal_error: { maxRetries: 2, backoff: 'constant', delay: 1000 },
-};
-
-// Retry statistics — per-task isolation (BLOCK-10 S-006).
-// Previously a module-level singleton that mixed every concurrent task's
-// retry counters; now keyed by task_id so each agent loop carries its own
-// counters and `resetRetryStats(taskId)` can scope the reset.
-const retryStats = new Map();
-
-function _ensureRetryStatsOrphaned(taskId) {
-  let entry = retryStats.get(taskId);
-  if (!entry) {
-    entry = {
-      totalRetries: 0,
-      successfulRetries: 0,
-      failedRetries: 0,
-      byErrorType: {
-        network_timeout: { attempts: 0, successes: 0 },
-        rate_limit: { attempts: 0, successes: 0 },
-        model_overloaded: { attempts: 0, successes: 0 },
-        internal_error: { attempts: 0, successes: 0 },
-      },
-    };
-    retryStats.set(taskId, entry);
-  }
-  return entry;
-}
-
-/**
- * Detect error type from error message
- * @param {string|Error} error
- * @returns {string|null}
- */
-function detectErrorType(error) {
-  const message = String(error?.message || error || '').toLowerCase();
-  if (message.includes('timeout') || message.includes('timed out') || message.includes('network')) {
-    return 'network_timeout';
-  }
-  if (message.includes('rate limit') || message.includes('rate_limit') || message.includes('too many requests')) {
-    return 'rate_limit';
-  }
-  if (message.includes('overloaded') || message.includes('model busy') || message.includes('server busy')) {
-    return 'model_overloaded';
-  }
-  if (message.includes('internal') || message.includes('500') || message.includes('server error')) {
-    return 'internal_error';
-  }
-  return null;
-}
-
-/**
- * Calculate delay with exponential backoff and jitter
- * @param {number} attempt - Current attempt number (0-indexed)
- * @param {object} policy - Retry policy for this error type
- * @returns {number} Delay in milliseconds
- */
-function calculateBackoffDelay(attempt, policy) {
-  let baseDelay;
-
-  if (policy.backoff === 'exponential') {
-    baseDelay = policy.baseDelay * Math.pow(2, attempt);
-  } else if (policy.backoff === 'linear') {
-    baseDelay = policy.delay;
-  } else {
-    baseDelay = policy.delay || policy.baseDelay || 1000;
-  }
-
-  // Add jitter (±25%) to prevent thundering herd
-  const jitter = baseDelay * 0.25 * (Math.random() * 2 - 1);
-  return Math.floor(baseDelay + jitter);
-}
-
-/**
- * Check if an error is retryable
- * @param {string|Error} error
- * @returns {boolean}
- */
-function isRetryableError(error) {
-  return detectErrorType(error) !== null;
-}
-
-/**
- * Get retry policy for an error
- * @param {string|Error} error
- * @returns {object|null}
- */
-function getRetryPolicy(error) {
-  const errorType = detectErrorType(error);
-  return errorType ? RETRY_POLICY[errorType] : null;
-}
-
-/**
- * Check if more retries are allowed for an error
- * @param {number} currentRetryCount
- * @param {string|Error} error
- * @returns {boolean}
- */
-function canRetry(currentRetryCount, error) {
-  const policy = getRetryPolicy(error);
-  return policy !== null && currentRetryCount < policy.maxRetries;
-}
-
-/**
- * Get next retry delay in milliseconds
- * @param {number} currentRetryCount
- * @param {string|Error} error
- * @returns {number}
- */
-function getNextRetryDelay(currentRetryCount, error) {
-  const policy = getRetryPolicy(error);
-  if (!policy) return 0;
-  return calculateBackoffDelay(currentRetryCount, policy);
-}
-
-/**
- * Calculate next retry timestamp
- * @param {number} currentRetryCount
- * @param {string|Error} error
- * @returns {Date}
- */
-function getNextRetryTime(currentRetryCount, error) {
-  const delay = getNextRetryDelay(currentRetryCount, error);
-  return new Date(Date.now() + delay);
-}
-
-// W5-08（2026-12-07）：recordRetryAttempt 随 scheduleAgentTaskRetry 死入口移除（唯一调用方）；
-// 读取面 getRetryStats 保留（导出消费面不回退）。
-
-/**
- * Get retry statistics for a specific task. If taskId is omitted, returns
- * aggregated stats across all known tasks (back-compat for any external
- * caller that had been relying on the pre-S-006 singleton).
- * @param {string} [taskId]
- * @returns {object}
- */
-function getRetryStats(taskId) {
-  if (taskId) {
-    const stats = retryStats.get(taskId);
-    if (!stats) {
-      return {
-        totalRetries: 0,
-        successfulRetries: 0,
-        failedRetries: 0,
-        byErrorType: {
-          network_timeout: { attempts: 0, successes: 0 },
-          rate_limit: { attempts: 0, successes: 0 },
-          model_overloaded: { attempts: 0, successes: 0 },
-          internal_error: { attempts: 0, successes: 0 },
-        },
-        retrySuccessRate: 0,
-      };
-    }
-    return {
-      ...stats,
-      retrySuccessRate:
-        stats.totalRetries > 0
-          ? (stats.successfulRetries / stats.totalRetries) * 100
-          : 0,
-    };
-  }
-  // aggregate over all known tasks
-  const agg = {
-    totalRetries: 0,
-    successfulRetries: 0,
-    failedRetries: 0,
-    byErrorType: {
-      network_timeout: { attempts: 0, successes: 0 },
-      rate_limit: { attempts: 0, successes: 0 },
-      model_overloaded: { attempts: 0, successes: 0 },
-      internal_error: { attempts: 0, successes: 0 },
-    },
-  };
-  for (const stats of retryStats.values()) {
-    agg.totalRetries += stats.totalRetries;
-    agg.successfulRetries += stats.successfulRetries;
-    agg.failedRetries += stats.failedRetries;
-    for (const errorType of Object.keys(stats.byErrorType)) {
-      agg.byErrorType[errorType].attempts += stats.byErrorType[errorType].attempts;
-      agg.byErrorType[errorType].successes += stats.byErrorType[errorType].successes;
-    }
-  }
-  return {
-    ...agg,
-    retrySuccessRate:
-      agg.totalRetries > 0
-        ? (agg.successfulRetries / agg.totalRetries) * 100
-        : 0,
-  };
-}
-
-/**
- * Reset retry statistics for a specific task (or all tasks if taskId is omitted).
- * @param {string} [taskId]
- */
-function resetRetryStats(taskId) {
-  if (taskId) {
-    retryStats.delete(taskId);
-    return;
-  }
-  retryStats.clear();
-}
+const {
+  RETRY_POLICY,
+  detectErrorType,
+  isRetryableError,
+  getRetryPolicy,
+  canRetry,
+  getNextRetryDelay,
+  getNextRetryTime,
+  getRetryStats,
+  resetRetryStats
+} = require('./agent-task-retry');
+const { createAgentTaskReadModel } = require('./agent-task-read-model');
 
 // W5-15（repair-roadmap-2026-12-07）：第二条连接不再绕过连接策略单源——此前
 // 裸 new Database + 两条手写 pragma（缺 mmap_size/wal_autocheckpoint/synchronous），
@@ -380,64 +187,14 @@ try {
 // ≤24h，不会早删——2026-09-20 实测该表 236,087 行全为 ISO 形态，无混合行）。
 // 现改为 JS 侧算好 ISO cutoff 作参数传入：同一格式比较，语义精确，且可直接走
 // idx_task_events_created 范围扫描。
-const TASK_EVENTS_RETENTION_DAYS = 30;
-const DAY_MS = 24 * 60 * 60 * 1000;
-function sweepOldTaskEvents(dbMod = db, { now = () => new Date() } = {}) {
-  try {
-    const cutoff = new Date(now().getTime() - TASK_EVENTS_RETENTION_DAYS * DAY_MS).toISOString();
-    const result = dbMod
-      .prepare('DELETE FROM task_events WHERE created_at < ?')
-      .run(cutoff);
-    if (result.changes > 0) {
-      logger.warn(`[agent-task-store] retention: pruned ${result.changes} task_events older than ${TASK_EVENTS_RETENTION_DAYS}d (cutoff ${cutoff})`);
-    }
-    return result.changes;
-  } catch (err) {
-    logger.warn(`[agent-task-store] task_events retention sweep failed: ${err && err.message}`);
-    return 0;
-  }
-}
-let taskEventsSweepScheduled = false;
-function scheduleTaskEventsRetention(dbMod = db) {
-  if (taskEventsSweepScheduled) return;
-  taskEventsSweepScheduled = true;
-  sweepOldTaskEvents(dbMod);
-  const timer = setTimeout(function reschedule() {
-    sweepOldTaskEvents(dbMod);
-    setTimeout(reschedule, 24 * 60 * 60 * 1000).unref();
-  }, 24 * 60 * 60 * 1000);
-  timer.unref();
-}
-
-// BLOCK-38 P1: 服务重启清扫（dbMod 可注入以便测试，缺省用单例 db——测试必须复用
-// 同一连接，另开第二个 better-sqlite3 连接会触发 SQLITE_IOERR_SHORT_READ）。
-// 把仍在 running 的 agent_loop 任务标记为 failed 并写入显式 interrupted_at 时间戳
-// ——这是 resume 端点判定「可续跑」的唯一依据。模块加载时对单例 db 执行一次。
-function sweepInterruptedRunningTasks(dbMod = db, { now = () => new Date().toISOString() } = {}) {
-  try {
-    // W5-04（2026-12-07）归属过滤：只清「他实例」的 running 遗留行——本实例的活任务
-    // 由进程内循环负责终态，此前无差别清扫会让同库第二进程杀掉第一进程的运行中任务
-    //（审查实测）。NULL（迁移前存量行）保守不扫，真滞留由 stale-running 对账器收口。
-    const interrupted = dbMod
-      .prepare(
-        `UPDATE tasks
-         SET status = 'failed', agent_status = 'failed', error = '服务重启，Agent 任务中断', finished_at = ?, interrupted_at = ?
-         WHERE type = 'agent_loop' AND status = 'running'
-           AND owner_instance IS NOT NULL AND owner_instance != ?`
-      )
-      .run(now(), now(), INSTANCE_ID);
-    if (interrupted.changes > 0) {
-      logger.warn(`Marked ${interrupted.changes} interrupted Agent task(s) as failed on startup (other-instance only)`);
-    }
-    return interrupted.changes;
-  } catch (err) {
-    // 迁移未含 owner_instance 列（旧库直挂）时退回保守不扫——不因列缺失误杀全量。
-    logger.warn(`[agent-task-store] interrupted task sweep failed: ${err && err.message}`);
-    return 0;
-  }
-}
-
+const {
+  TASK_EVENTS_RETENTION_DAYS,
+  sweepOldTaskEvents,
+  scheduleTaskEventsRetention,
+  sweepInterruptedRunningTasks,
+} = createAgentTaskMaintenance({ db, logger, INSTANCE_ID });
 sweepInterruptedRunningTasks(db);
+scheduleTaskEventsRetention(db);
 scheduleTaskEventsRetention(db);
 
 const stmts = {
@@ -752,187 +509,6 @@ function appendSyntheticAgentEvent(taskId, eventType, payload = {}) {
 
 // BLOCK-248（Q3）— 轨迹默认锚点：该会话最近的一条主任务（子代理任务不在列）。
 // 畸形 params 行无法归属会话，按"不可证明即不选"跳过（不猜）。
-function getLatestPrimaryTaskForConversation(userId, conversationId) {
-  if (!userId || !conversationId) return null;
-  let row = null;
-  try {
-    row = stmts.latestPrimaryByConversation.get(userId, String(conversationId));
-  } catch {
-    return null;
-  }
-  return row ? getAgentTask(row.id) : null;
-}
-
-// BLOCK-248（Q3）— run 级统计（只读聚合）。token 只来自 `usage` 事件（每次模型调用一条），
-// 工具失败 = tool_result 的 status 非 success（denied/timeout/cancelled 一并计入）；
-// 耗时不由任务墙钟推算（未上报就是 null，前端显示"—"）。
-function getAgentTaskTrajectoryStats(taskId) {
-  if (!taskId) return null;
-  const counts = {};
-  let events = 0;
-  try {
-    for (const row of stmts.eventTypeCounts.all(taskId)) {
-      const n = Number(row.n) || 0;
-      counts[row.event_type] = n;
-      events += n;
-    }
-  } catch {
-    return null;
-  }
-  let promptTokens = 0;
-  let completionTokens = 0;
-  let cacheReadTokens = 0;
-  let cacheCreationTokens = 0;
-  const models = [];
-  try {
-    for (const row of stmts.eventPayloads.all(taskId, 'usage')) {
-      const payload = tryParse(row.payload) || {};
-      const prompt = Number(payload.promptTokens);
-      const completion = Number(payload.completionTokens);
-      const cacheRead = Number(payload.cacheReadTokens);
-      const cacheCreation = Number(payload.cacheCreationTokens);
-      if (Number.isFinite(prompt) && prompt >= 0) promptTokens += prompt;
-      if (Number.isFinite(completion) && completion >= 0) completionTokens += completion;
-      if (Number.isFinite(cacheRead) && cacheRead >= 0) cacheReadTokens += cacheRead;
-      if (Number.isFinite(cacheCreation) && cacheCreation >= 0) cacheCreationTokens += cacheCreation;
-      if (payload.model && !models.includes(String(payload.model))) models.push(String(payload.model));
-    }
-  } catch {
-    /* 统计失败不阻塞轨迹读取：返回已聚合部分 */
-  }
-  let toolFailures = 0;
-  try {
-    for (const row of stmts.eventPayloads.all(taskId, 'tool_result')) {
-      const payload = tryParse(row.payload) || {};
-      const status = payload.toolResult && payload.toolResult.status;
-      if (typeof status === 'string' && status && status !== 'success' && status !== 'awaiting_confirmation') {
-        toolFailures += 1;
-      }
-    }
-  } catch {
-    /* 同上 */
-  }
-  return {
-    events,
-    toolCalls: counts.tool_call || 0,
-    toolFailures,
-    errors: counts.error || 0,
-    compactions: counts.context_compacted || 0,
-    promptTokens,
-    completionTokens,
-    cacheReadTokens,
-    cacheCreationTokens,
-    models,
-  };
-}
-
-// BLOCK-109-CORE-ARCH P1.2（附录 A E2/E5）— 在途主任务清单（恢复的单一后端源）。
-// 取代前端 localStorage petri_agent_task_* 扫描双轨：tasks.status='running' 即权威
-// 在途真相（后端重启由 sweepInterruptedRunningTasks 清扫陈旧行），无 TTL 猜测。
-// 子任务不在列（kind 过滤）；畸形 params 行按 json_valid 防御视为 primary
-// （同 listRecentSubAgentTasks 的防御先例）。
-function listInFlightPrimaryTasks(userId, conversationId) {
-  const rows = db.prepare(`
-    SELECT id AS taskId, status, created_at AS createdAt, params
-    FROM tasks
-    WHERE user_id = ? AND status = 'running'
-      AND (json_valid(params) = 0
-           OR COALESCE(json_extract(params, '$.kind'), 'primary') <> 'subagent')
-    ORDER BY created_at DESC
-  `).all(userId);
-  const mapped = rows.map((row) => {
-    let rowConversationId = null;
-    try { rowConversationId = (JSON.parse(row.params) || {}).conversationId || null; } catch {}
-    return {
-      taskId: row.taskId,
-      status: row.status,
-      createdAt: row.createdAt,
-      conversationId: rowConversationId,
-    };
-  });
-  if (!conversationId) return mapped;
-  return mapped.filter((t) => t.conversationId === conversationId);
-}
-
-// BLOCK-109-CORE-ARCH P1（附录 A E3 裁决）— 终态 delta 合并（透明快照，非裸删）。
-// 依据：①裸 delta 占 task_events 写入量 ~98.5%（BLOCK-106 实测）；②面板回放
-// （subscribeAgentTask afterSeq=0 全量重放）依赖 delta 行承载流式正文/思考——
-// 直接删除会丢失败运行的半截文本（P1.0 实测结论，plan 附录 A.3 补记）。
-// 做法：按 iter 事件重建迭代边界，逐（迭代×类型）把 content/reasoning delta
-// 合并为单条快照行（event_type 仍 'delta'、payload 形状不变 → 对回放器透明，
-// 回放文本恒等），事务内删除被合并的原始行；结构 delta（tool_calls/未知形状）
-// 与全部非 delta 事件原样保留。行数缩减 ≈ delta 行数 − 快照行数。
-const DELTA_COALESCE_MIN_ROWS = 10;
-function coalesceTaskDeltas(taskId) {
-  const rows = db.prepare(
-    'SELECT seq, event_type, payload FROM task_events WHERE task_id = ? ORDER BY seq'
-  ).all(taskId);
-  let deltaCount = 0;
-  for (const r of rows) if (r.event_type === 'delta') deltaCount += 1;
-  if (deltaCount < DELTA_COALESCE_MIN_ROWS) return { coalesced: 0, snapshots: 0 };
-
-  const merged = new Map();
-  const keepSeqs = new Set();
-  let iteration = 0;
-  for (const r of rows) {
-    if (r.event_type === 'iter') { iteration += 1; continue; }
-    if (r.event_type !== 'delta') continue;
-    let kind = null;
-    let text = '';
-    try {
-      const parsed = JSON.parse(r.payload);
-      const delta = parsed && parsed.choices && parsed.choices[0] && parsed.choices[0].delta;
-      if (!delta) { keepSeqs.add(r.seq); continue; }
-      if (typeof delta.content === 'string' && delta.content.length > 0) {
-        kind = 'content'; text = delta.content;
-      } else if (typeof delta.reasoning_content === 'string' && delta.reasoning_content.length > 0) {
-        kind = 'reasoning'; text = delta.reasoning_content;
-      } else {
-        keepSeqs.add(r.seq); // tool_calls 等结构 delta 与空 delta 原样保留
-        continue;
-      }
-    } catch {
-      keepSeqs.add(r.seq);
-      continue;
-    }
-    const key = iteration + ':' + kind;
-    merged.set(key, (merged.get(key) || '') + text);
-  }
-  if (merged.size === 0) return { coalesced: 0, snapshots: 0 };
-
-  const maxSeqRow = db.prepare('SELECT MAX(seq) AS m FROM task_events WHERE task_id = ?').get(taskId);
-  let nextSeq = (maxSeqRow && maxSeqRow.m ? maxSeqRow.m : 0) + 1;
-  const insertSnapshot = db.prepare(
-    "INSERT INTO task_events (task_id, seq, event_type, payload, created_at) VALUES (?, ?, 'delta', ?, ?)"
-  );
-  const deleteCoalesced = db.prepare(
-    'DELETE FROM task_events WHERE task_id = ? AND event_type = \'delta\' AND seq = ?'
-  );
-  const run = db.transaction(() => {
-    const keys = [...merged.keys()].sort((a, b) => {
-      const [ai, ak] = a.split(':');
-      const [bi, bk] = b.split(':');
-      return (Number(ai) - Number(bi)) || (ak === bk ? 0 : ak === 'reasoning' ? -1 : 1);
-    });
-    for (const key of keys) {
-      const [, kind] = key.split(':');
-      const payload = kind === 'content'
-        ? { choices: [{ delta: { content: merged.get(key) } }] }
-        : { choices: [{ delta: { reasoning_content: merged.get(key) } }] };
-      insertSnapshot.run(taskId, nextSeq, JSON.stringify(payload), new Date().toISOString());
-      nextSeq += 1;
-    }
-    let coalesced = 0;
-    for (const r of rows) {
-      if (r.event_type !== 'delta' || keepSeqs.has(r.seq)) continue;
-      deleteCoalesced.run(taskId, r.seq);
-      coalesced += 1;
-    }
-    return { coalesced, snapshots: keys.length };
-  });
-  return run();
-}
-
 function serializeFilesChanged(filesChanged) {
   if (!Array.isArray(filesChanged) || filesChanged.length === 0) return null;
   try {
@@ -1001,182 +577,25 @@ function getRunningChildAgentTasks(parentTaskId) {
 // BLOCK-223 — 退出摘要只读面：运行中的主任务与子代理计数。
 // 主/子分流按 params.kind（与 listInFlightPrimaryTasks 的 JSON 语义一致；
 // 解析失败按 primary 计，避免坏 params 静默漏计）。
-function countRunningAgentTasks(userId) {
-  const rows = stmts.listRunning.all();
-  let primary = 0;
-  let subagent = 0;
-  for (const row of rows) {
-    if (userId && row.user_id && row.user_id !== userId) continue;
-    let kind = 'primary';
-    try {
-      const params = JSON.parse(row.params || '{}');
-      if (params && params.kind === 'subagent') kind = 'subagent';
-    } catch {}
-    if (kind === 'subagent') subagent += 1;
-    else primary += 1;
-  }
-  return { primary, subagent };
-}
+const {
+  getLatestPrimaryTaskForConversation,
+  getAgentTaskTrajectoryStats,
+  listInFlightPrimaryTasks,
+  coalesceTaskDeltas,
+  countRunningAgentTasks,
+  listChildAgentTasks,
+  listRecentSubAgentTasks
+} = createAgentTaskReadModel({ db, stmts, getAgentTask, tryParse });
+const {
+  cancelAgentTaskCascade,
+  isAgentTaskCancellationRequested,
+  markAgentTaskCancelled,
+  getRetryableTasks,
+  resetTaskForRetry,
+  shouldRetryTask,
+  listConversationChanges,
+} = createAgentTaskLifecycle({ stmts, getAgentTask, requestAgentTaskCancel, getRunningChildAgentTasks, serializeFilesChanged, tryParse, RETRY_POLICY, eventBus });
 
-// BLOCK-49: list_agents 数据源——当前任务派生的全部子 agent（含终态，按派生序）
-function listChildAgentTasks(parentTaskId) {
-  if (!parentTaskId) return [];
-  return stmts.listAll.all().map((row) => ({
-    taskId: row.id,
-    params: tryParse(row.params),
-    status: row.status,
-    createdAt: row.created_at,
-    finishedAt: row.finished_at,
-    error: row.error,
-    userId: row.user_id || null,
-    agentStatus: row.agent_status || null,
-    filesChanged: tryParse(row.files_changed_json) || [],
-  })).filter((task) => task.params?.kind === 'subagent' && task.params?.parentTaskId === parentTaskId);
-}
-
-// BLOCK-65 P2-c：agent 俯瞰面板数据源——该用户最近 N 个子 agent 任务
-// （跨会话；只读投影 tasks 表，零第二真相）。
-// UI-405 实机抓真修正：kind 过滤必须下推 SQL——曾整表 LIMIT 后再 JS 过滤
-// subagent，主任务占满最近窗口时子 agent 任务被挤出俯瞰面板（🟡清偿）。
-// json_valid 防御畸形 params 行（json_extract 对非法 JSON 会抛错）。
-function listRecentSubAgentTasks(userId, limit = 50) {
-  if (!userId) return [];
-  const rows = db.prepare(
-    `SELECT * FROM tasks
-     WHERE user_id = ? AND json_valid(params) = 1 AND json_extract(params, '$.kind') = 'subagent'
-     ORDER BY created_at DESC LIMIT ?`
-  ).all(userId, Math.max(1, Math.min(200, limit)));
-  return rows.map((row) => ({
-    taskId: row.id,
-    params: tryParse(row.params),
-    status: row.status,
-    createdAt: row.created_at,
-    finishedAt: row.finished_at,
-    error: row.error,
-    userId: row.user_id || null,
-    agentStatus: row.agent_status || null,
-    filesChanged: tryParse(row.files_changed_json) || [],
-  }));
-}
-
-/**
- * AGENT-CONCURRENCY: cancel a primary agent loop and cascade the cancel to all
- * of its child sub-agent loops (enumerated by parent_loop_run_id). Cancelling a
- * sub-agent never cascades upward to its parent or sideways to siblings.
- *
- * The cascade reads LoopRun rows from the shared `db` module (injected as
- * `dbMod`) but flips agent task status through this store's own connection, so
- * a primary cancel reaches every still-running child task in a single call.
- *
- * @param {string} taskId  the task to cancel (primary or sub-agent)
- * @param {{ dbMod: object }} deps  shared db module exposing
- *   getLoopRunByTaskId / getLoopRunsByParentLoopRunId
- * @returns {{ cancelledTaskIds: string[] }} ids whose agent_status was flipped
- *   to cancel_requested by this call
- */
-function cancelAgentTaskCascade(taskId, { dbMod }) {
-  const cancelledTaskIds = [];
-  const requestedTask = getAgentTask(taskId);
-  // Always request cancel on the requested task itself.
-  if (requestAgentTaskCancel(taskId)) cancelledTaskIds.push(taskId);
-
-  // Agent task identity exists before the first tool call creates a LoopRun.
-  // Use the durable task parent relation first so cancellation works during
-  // ordinary model thinking and context-assist phases as well.
-  if ((requestedTask?.params?.kind || 'primary') === 'primary') {
-    for (const child of getRunningChildAgentTasks(taskId)) {
-      if (requestAgentTaskCancel(child.taskId)) cancelledTaskIds.push(child.taskId);
-    }
-  }
-
-  // Compatibility fallback for tasks written before parentTaskId was stored.
-  try {
-    const loop = dbMod.getLoopRunByTaskId(taskId);
-    if (loop && loop.kind === 'primary') {
-      const children = dbMod.getLoopRunsByParentLoopRunId(loop.loopRunId);
-      for (const child of children) {
-        if (child.taskId && requestAgentTaskCancel(child.taskId)) {
-          cancelledTaskIds.push(child.taskId);
-        }
-      }
-    }
-  } catch {}
-
-  return { cancelledTaskIds };
-}
-
-function isAgentTaskCancellationRequested(taskId) {
-  const task = getAgentTask(taskId);
-  return task?.agentStatus === 'cancel_requested' || task?.agentStatus === 'cancelled';
-}
-
-function markAgentTaskCancelled(taskId, filesChanged) {
-  try { require('../vendor/kernel/agent/agent-pause.js').clear(String(taskId)); } catch { /* best-effort */ }
-  stmts.updateStatus.run(
-    'cancelled',
-    'cancelled',
-    null,
-    new Date().toISOString(),
-    serializeFilesChanged(filesChanged),
-    taskId
-  );
-  // W5-08：落库成功后再通知——此前通知先于落库，订阅者读后看到 stale 'running'。
-  try { eventBus.publishInvalidation('jobs', { taskId, state: 'cancelled' }); } catch { /* 通知失败不阻塞落库 */ }
-}
-
-// W5-08（2026-12-07）：scheduleAgentTaskRetry 零调用死入口已移除——自动重试属产品方向
-// 裁决，未经发令不擅自接线（resume.js 409 语义同步如实化）。retry 策略常量 RETRY_POLICY
-// 与既有 helpers 原样保留（workbench-queue.js 活消费）；W8-05 store 拆分时统一定性。
-
-/**
- * Get tasks that are ready for retry
- * @returns {Array}
- */
-function getRetryableTasks() {
-  const now = new Date().toISOString();
-  return stmts.listRetryPending.all(now).map((row) => ({
-    taskId: row.id,
-    params: tryParse(row.params),
-    status: row.status,
-    createdAt: row.created_at,
-    finishedAt: row.finished_at,
-    error: row.error,
-    userId: row.user_id || null,
-    agentStatus: row.agent_status || null,
-    retryCount: row.retry_count || 0,
-    retryErrorType: row.retry_error_type || null,
-    nextRetryAt: row.next_retry_at || null,
-    maxRetries: row.max_retries || 0,
-  }));
-}
-
-/**
- * Reset task for retry execution
- * @param {string} taskId
- */
-function resetTaskForRetry(taskId) {
-  stmts.clearRetryInfo.run(taskId);
-  // 重试重新运行前清除上一轮的终态文件清单
-  stmts.setFilesChanged.run(null, taskId);
-  stmts.updateStatus.run('running', 'running', null, null, null, taskId);
-}
-
-/**
- * Check if a task should be retried
- * @param {string} taskId
- * @returns {boolean}
- */
-function shouldRetryTask(taskId) {
-  const task = getAgentTask(taskId);
-  if (!task) return false;
-  if (task.status !== 'retry_pending') return false;
-
-  const errorType = task.retryErrorType;
-  const policy = errorType ? RETRY_POLICY[errorType] : null;
-
-  if (!policy) return false;
-  return task.retryCount < policy.maxRetries;
-}
 
 function tryParse(value) {
   if (!value) return null;
@@ -1185,32 +604,6 @@ function tryParse(value) {
   } catch {
     return value;
   }
-}
-
-// BLOCK-40 P1: 会话改动权威清单水合源——跨任务按 path 合并（行序 =
-// COALESCE(finished_at, created_at) 升序，后写覆盖先写），返回
-// [{path,status,iteration,tool,lastChangedAt}]；lastChangedAt 用任务
-// finishedAt/createdAt 兜底（files_changed_json 本身不存逐文件时间戳）。
-function listConversationChanges(conversationId) {
-  if (!conversationId) return [];
-  const rows = stmts.listByConversation.all(conversationId);
-  const byPath = new Map();
-  for (const row of rows) {
-    const items = tryParse(row.files_changed_json);
-    if (!Array.isArray(items)) continue;
-    const ts = row.finished_at || row.created_at;
-    for (const item of items) {
-      if (!item || typeof item.path !== 'string' || !item.path) continue;
-      byPath.set(item.path, {
-        path: item.path,
-        status: item.status === 'created' ? 'created' : 'modified',
-        iteration: typeof item.iteration === 'number' ? item.iteration : undefined,
-        tool: typeof item.tool === 'string' ? item.tool : undefined,
-        lastChangedAt: ts,
-      });
-    }
-  }
-  return Array.from(byPath.values());
 }
 
 module.exports = {

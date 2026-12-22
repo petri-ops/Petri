@@ -1,0 +1,84 @@
+# 大文件拆分台账（2026-12-22 · LARGE-FILE-OPT-2026-12-22）
+
+> 只读扫描 + 本轮拆分对账；全量数据见 `LEDGER.json.gz`（gzip 归档；`scan.mjs` 重跑生成未压缩 `LEDGER.json`）（`node acceptance/large-file-opt-2026-12-22/scan.mjs` 可复跑）。
+> 口径：生产代码（frontend/src 非测试 ts/tsx/css · server · src · libs），排除 `.d.ts`；基线 = `HEAD@12cf2ab39` 中 >500 行文件。
+
+## 总览
+
+- 基线 >500 行文件：**128**（非 CSS 105 / CSS 23）
+- 本轮已拆分：**11** 个（全部降到 <700 行；新增 22 个模块，最大 521 行，无新 >700 文件）
+- 待后续波次（wave-2，非 CSS 且仍 >700）：**19** 个
+- 保留不拆（CSS，级联/视觉风险 + 不减行）：**23** 个
+- 观察（500–700 行，未超阈值）：**75** 个
+
+## 已拆分（11）
+
+| 原文件 | 拆分前 | 拆分后 | 新增模块（行数） |
+| --- | ---: | ---: | --- |
+| `server/helpers/scene3d.js` | 1278 | 598 | `model3d/scene3d-validation.js` (521) · `model3d/scene3d-constraints.js` (270) |
+| `server/agent-task-store.js` | 1271 | 682 | `agent-task-retry.js` (225) · `agent-task-read-model.js` (249) · `agent-task-maintenance.js` (65) · `agent-task-lifecycle.js` (136) |
+| `server/agent-tools/spawn-agent-tools.js` | 1086 | 669 | `spawn-agent-helpers.js` (273) · `spawn-agent-query-tools.js` (245) |
+| `server/domain/result-compare-service.js` | 1072 | 282 | `result-compare-utils.js` (306) · `result-compare-adopt.js` (240) · `result-compare-restore.js` (358) |
+| `frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx` | 1033 | 663 | `useWorkspaceSummary.tsx` (366) · `workspaceSummaryTypes.ts` (37) |
+| `frontend/src/components/copilot/toolActivity.ts` | 954 | 696 | `toolActivityMaps.ts` (265) |
+| `server/domain/scientific-replay-package.js` | 938 | 690 | `scientific-replay-package-utils.js` (320) |
+| `server/domain/result-workflow-graph.js` | 889 | 658 | `result-workflow-graph-integrity.js` (276) |
+| `server/agent-tools/tool-events.js` | 810 | 678 | `tool-events-verbs.js` (138) |
+| `frontend/src/components/icons/Icon.tsx` | 801 | 49 | `icon-types.ts` (93) · `icon-paths.tsx` (10) · `icon-paths-a.tsx` (340) · `icon-paths-b.tsx` (319) |
+| `frontend/src/components/annotations/AnnotationOverlay.tsx` | 786 | 697 | `annotationGeometry.tsx` (115) |
+
+## Wave-2（19 个仍 >700 行，待后续包逐批拆分）
+
+| 行数 | 文件 | 建议缝隙 |
+| ---: | --- | --- |
+| 1727 | `frontend/src/components/svg-editor/SvgEditorViewer.tsx` | helper 段 105–240 + 子组件（SelectedSummary 等） |
+| 1256 | `server/agent-tools/learning.js` | tool_run_tool/_executeRunTool 与 suggest/review 工具分组 |
+| 1079 | `frontend/src/pages/project-workspace/RightFileTree.tsx` | 树节点子组件 + 文件操作 hook |
+| 1037 | `src/main.js` | bootstrap 步骤拆 src/main/*（高风险，单独包） |
+| 977 | `frontend/src/components/workspace-panels/LeftPanel.tsx` | 子组件拆 LeftPanelParts（类型先外迁） |
+| 972 | `server/agent-runner.js` | 单巨型 runAgentLoop，需先定阶段边界 |
+| 959 | `server/loop-orchestrator.js` | 单巨型 runLoop，需先定阶段边界 |
+| 922 | `frontend/src/components/work-surface/Model3DSurface.tsx` | storage helpers + 子组件 |
+| 912 | `server/mcp/registry/run-plugin-script.js` | 单函数，按步骤抽 helper |
+| 880 | `server/helpers/knowledge-space.js` | chunk/embed/search 段 |
+| 800 | `server/packs/svg/svg-ops.js` | parse/escape 与 ops 两段 |
+| 747 | `frontend/src/components/svg-editor/SvgEditorCanvas.tsx` | 渲染/事件 hook |
+| 742 | `server/packs/result/result-selection-tools.js` | selection 工具分组 |
+| 730 | `server/helpers/methods-export.js` | 导出 helper 分组 |
+| 727 | `frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx` | 预览子组件 |
+| 721 | `server/domain/result-contracts.js` | 契约常量与校验函数 |
+| 713 | `server/helpers/agent/agent-loop-control.js` | 控制 helper |
+| 703 | `server/agent-tools/registry.js` | 工具注册分组 |
+| 701 | `server/domain/artifact-profiles.js` | profile 常量与校验 |
+
+## CSS 保留（23 个 >500 行，不拆）
+
+理由：CSS 拆分不减总行数，且存在级联顺序/主题契约/观感回归风险；项目已有 `*.parts/part-XX.css` 机械拆分先例用于历史超长样式，剩余为域主题表，维持现状。
+
+- 2215 行 · `frontend/src/components/desktop/desktop.css`
+- 1996 行 · `frontend/src/components/svg-editor/SvgEditorViewer.module.css`
+- 1406 行 · `frontend/src/styles/custom.css`
+- 1301 行 · `frontend/src/components/desktop/WorkingTreeReview/ReviewMode.css`
+- 994 行 · `frontend/src/components/desktop/TitleBar.module.css`
+- 917 行 · `frontend/src/pages/extensions/styles.module.css`
+- 685 行 · `frontend/src/pages/project-workspace.parts/part-07.module.css`
+- 672 行 · `frontend/src/components/desktop/settings-redesign.css`
+- 668 行 · `frontend/src/components/copilot/simple-chat.parts/part-07.css`
+- 667 行 · `frontend/src/components/copilot/simple-chat.parts/part-04.css`
+- 667 行 · `frontend/src/components/workspace-panels/KnowledgeSpacePanel.module.css`
+- 652 行 · `frontend/src/components/copilot/simple-chat.parts/part-10.css`
+- 642 行 · `frontend/src/pages/project-workspace.parts/part-04.module.css`
+- 636 行 · `frontend/src/pages/project-workspace.parts/part-09.module.css`
+- 616 行 · `frontend/src/pages/project-workspace.parts/part-10.module.css`
+- 610 行 · `frontend/src/components/copilot/simple-chat.parts/part-11.css`
+- 606 行 · `frontend/src/pages/home.module.css`
+- 602 行 · `frontend/src/pages/project-workspace.parts/part-02.module.css`
+- 586 行 · `frontend/src/pages/project-workspace.parts/part-05.module.css`
+- 582 行 · `frontend/src/pages/project-workspace.parts/part-01.module.css`
+- 567 行 · `frontend/src/pages/project-workspace.parts/part-08.module.css`
+- 519 行 · `frontend/src/components/copilot/simple-chat.parts/part-05.css`
+- 510 行 · `frontend/src/pages/project-workspace.parts/part-06.module.css`
+
+## 观察名单（500–700 行，75 个）
+
+未超 700 行阈值，本轮不改；完整清单见 `LEDGER.json.gz` 的 `rows`（status=observed）。
