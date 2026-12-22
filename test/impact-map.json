@@ -600,7 +600,9 @@
         "test/block264-assistant-suggestions.test.mjs",
         "frontend/src/components/copilot/SimpleChat/PromptEnhanceDialog.test.tsx",
         "frontend/src/components/copilot/SimpleChat.test.tsx",
-        "frontend/src/lib/statusProjection.test.ts"
+        "frontend/src/lib/statusProjection.test.ts",
+        "test/prompt-enhance-empty-output.test.mjs",
+        "test/prompt-enhance-retry.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -637,7 +639,9 @@
         "frontend/src/components/work-surface/WorkflowRunsPanel.test.tsx",
         "frontend/src/lib/workSurface/registry.test.ts",
         "frontend/src/components/workspace-panels/RightPanel.test.tsx",
-        "frontend/src/components/copilot/ToolActivityList.test.tsx"
+        "frontend/src/components/copilot/ToolActivityList.test.tsx",
+        "test/block514-cron-schedule.test.mjs",
+        "test/block515-wakeup-trusted.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -719,7 +723,9 @@
       ],
       "tests": [
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/ComputerUsePanel.test.tsx",
-        "test/block63-computer-host.test.mjs"
+        "test/block63-computer-host.test.mjs",
+        "test/block48-computer-tools.test.mjs",
+        "test/block63-sidecar-tools.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -1157,7 +1163,10 @@
         "test/loop-controller.test.mjs",
         "test/loop-controller-integration.test.mjs",
         "test/loop-agent-integration.test.mjs",
-        "test/loop-recovery-integration.test.mjs"
+        "test/loop-recovery-integration.test.mjs",
+        "test/loop-api.test.mjs",
+        "test/loop-validator-diagnoser.test.mjs",
+        "test/harness-round2-mechanical.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -1386,7 +1395,8 @@
         "test/mcp-builtin-discovery.test.mjs",
         "test/mcp-tool-registry.test.mjs",
         "test/harness-manifest.test.mjs",
-        "test/harness-tool-template.test.mjs"
+        "test/harness-tool-template.test.mjs",
+        "test/ide-tools-path-allowlist.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -1405,7 +1415,9 @@
         "test/mcp-tool-registry.test.mjs",
         "test/platform-compat.test.mjs",
         "test/migration-runner.test.mjs",
-        "test/db-singleton.test.mjs"
+        "test/db-singleton.test.mjs",
+        "test/fullscreen-toggle.test.mjs",
+        "test/nso-w2-ipc-trust.test.mjs"
       ],
       "classifiesScripts": false
     },
@@ -1457,7 +1469,8 @@
         "test/block522-g1-rs-retirement.test.mjs",
         "test/update-feed-github-releases.test.mjs",
         "test/windows-release-updater.test.mjs",
-        "test/ui705-update-pill.test.mjs"
+        "test/ui705-update-pill.test.mjs",
+        "test/release-contract.test.mjs"
       ],
       "classifiesScripts": true,
       "scriptRole": "release-runtime"
@@ -10514,6 +10527,215 @@
       ],
       "commands": [
         "docs-check"
+      ]
+    },
+    {
+      "id": "w3a-approval-persistence",
+      "classifiesScripts": false,
+      "note": "W3-A: 审批持久化测试精确映射",
+      "patterns": [
+        "server/helpers/approval/approval-persistence.js",
+        "server/helpers/approval/guard-ack-store.js",
+        "server/helpers/approval-request-store.js"
+      ],
+      "tests": [
+        "test/approval-persistence.test.mjs"
+      ]
+    },
+    {
+      "id": "w3a-model-provider-options",
+      "classifiesScripts": false,
+      "note": "W3-A: 模型渠道可见性与配置漂移测试精确映射",
+      "patterns": [
+        "frontend/src/lib/model-provider-options.ts",
+        "frontend/src/components/settings/ExperimentalFeaturesSection.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionConfigPanel.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/ReasoningDefaultsPanel.tsx"
+      ],
+      "tests": [
+        "test/ark-visible-provider.test.mjs",
+        "test/block199-config-drift.test.mjs",
+        "test/settings-generation-ui-removal.test.mjs"
+      ]
+    },
+    {
+      "id": "w3a-job-live-log-reconciler",
+      "classifiesScripts": false,
+      "note": "W3-A: 作业实时日志与失活对账器测试精确映射",
+      "patterns": [
+        "server/helpers/observability/job-live-log.js",
+        "server/helpers/task/stale-running-reconciler.js"
+      ],
+      "tests": [
+        "test/block126-job-live-log.test.mjs",
+        "test/pl6a-stale-running-reconciler.test.mjs"
+      ]
+    },
+    {
+      "id": "w3a-model3d-features-dims",
+      "classifiesScripts": false,
+      "note": "W3-A: 3D 特征与标注测试精确映射",
+      "patterns": [
+        "server/helpers/model3d/model3d-features.js",
+        "server/helpers/model3d/model3d-dimensions.js"
+      ],
+      "tests": [
+        "test/block322-p3-03-v2b-features.test.mjs",
+        "test/rw06-p405b-dimension-annotations.test.mjs",
+        "test/rw06-p405b-dimension-lines.test.mjs"
+      ]
+    },
+    {
+      "id": "w3a-block454-providers",
+      "classifiesScripts": false,
+      "note": "W3-A: 联网搜索/OCR/文件/语音渠道测试精确映射",
+      "patterns": [
+        "server/helpers/web/web-search-provider.js",
+        "server/helpers/media/ocr-provider.js",
+        "server/helpers/model/files-provider.js",
+        "server/helpers/model/files-registry.js",
+        "server/helpers/media/asr-provider.js",
+        "server/helpers/media/tts-provider.js",
+        "server/helpers/media/speech-config.js"
+      ],
+      "tests": [
+        "test/block454-p2-deepseek-search.test.mjs",
+        "test/block454-p3-ocr.test.mjs",
+        "test/block454-p4-files.test.mjs",
+        "test/block454-p6-speech.test.mjs"
+      ]
+    },
+    {
+      "id": "w3a-workspace-visual-css",
+      "classifiesScripts": false,
+      "note": "W3-A: 工作区视觉/分栏/缩放/浮卡样式测试精确映射",
+      "patterns": [
+        "frontend/src/pages/project-workspace.module.css",
+        "frontend/src/components/workspace-panels/FloatCardResizer.module.css",
+        "frontend/src/components/copilot/SimpleChat/ComposerMicButton.tsx",
+        "frontend/src/components/desktop/titlebar/TitleBarLeftZone.tsx",
+        "frontend/src/components/desktop/titlebar/TitleBarRightZone.tsx",
+        "frontend/src/components/workspace-panels/RightPanel.tsx"
+      ],
+      "tests": [
+        "test/column-divider-visibility.test.mjs",
+        "test/composer-mic-position.test.mjs",
+        "test/dual-visual-ruling.test.mjs",
+        "test/float-card-resizer-line.test.mjs",
+        "test/right-panel-menu-groups.test.mjs",
+        "test/right-panel-rulings.test.mjs",
+        "test/self-drawn-traffic-visibility.test.mjs"
+      ]
+    },
+    {
+      "id": "w3a-conversation-context",
+      "classifiesScripts": false,
+      "note": "W3-A: 会话右键菜单与上下文动作测试精确映射",
+      "patterns": [
+        "frontend/src/components/workspace-panels/LeftPanelConversationItem.tsx",
+        "frontend/src/lib/conversationActions.ts"
+      ],
+      "tests": [
+        "test/context-menu-zindex.test.mjs",
+        "test/conversation-context-actions.test.mjs"
+      ]
+    },
+    {
+      "id": "w3a-electron-security",
+      "classifiesScripts": false,
+      "note": "W3-A: Electron 安全基线断言映射",
+      "patterns": [
+        "src/preload.js",
+        "src/main/_window-create.js",
+        "src/ipc/window-manager.js",
+        "src/main/computer-use-pip.js"
+      ],
+      "tests": [
+        "test/electron-security-assertions.test.mjs"
+      ]
+    },
+    {
+      "id": "w3a-artifact-reports",
+      "classifiesScripts": false,
+      "note": "W3-A: 终态报告/主题/归档/摘要测试精确映射",
+      "patterns": [
+        "server/helpers/artifact/final-report.js",
+        "server/helpers/artifact/report-theme.js",
+        "server/packs/result/result-archive.js",
+        "server/packs/result/result-summary-tools.js"
+      ],
+      "tests": [
+        "test/final-report.test.mjs",
+        "test/report-theme.test.mjs",
+        "test/result-archive.test.mjs",
+        "test/result-summary-tool.test.mjs"
+      ]
+    },
+    {
+      "id": "w3a-gen-ui-media-surface",
+      "classifiesScripts": false,
+      "note": "W3-A: Gen UI 优先级与媒体生成面测试精确映射",
+      "patterns": [
+        "server/helpers/gen-ui/**",
+        "server/packs/media/tool-defs.js",
+        "vendor/kernel/agent/generation-intent.js"
+      ],
+      "tests": [
+        "test/gen-ui-full-html-priority.test.mjs",
+        "test/generate-surface.test.mjs",
+        "test/generation-intent.test.mjs"
+      ]
+    },
+    {
+      "id": "w3a-harness-workflow",
+      "classifiesScripts": false,
+      "note": "W3-A: Harness 用量/工作流恢复/系统提示词映射",
+      "patterns": [
+        "server/helpers/ai-usage.js",
+        "server/helpers/automation/harness-workflow-recovery.js",
+        "server/helpers/system-prompt.js"
+      ],
+      "tests": [
+        "test/harness-m-series.test.mjs",
+        "test/harness-workflow-recovery.test.mjs",
+        "test/nso-w5b-second-truth.test.mjs"
+      ]
+    },
+    {
+      "id": "w3a-ide-tools-mcp",
+      "classifiesScripts": false,
+      "note": "W3-A: IDE MCP 工具与资源注册表测试映射",
+      "patterns": [
+        "server/mcp/registry.js",
+        "server/mcp/ide-tools/**"
+      ],
+      "tests": [
+        "test/ide-tools-registry-resources.test.mjs",
+        "test/ide-tools-registry.test.mjs"
+      ]
+    },
+    {
+      "id": "w3a-project-memory",
+      "classifiesScripts": false,
+      "note": "W3-A: 项目记忆迁移测试精确映射",
+      "patterns": [
+        "server/helpers/memory/memory-vectors.js"
+      ],
+      "tests": [
+        "test/project-memory-migration.test.mjs"
+      ]
+    },
+    {
+      "id": "w3a-web-tools-toggle",
+      "classifiesScripts": false,
+      "note": "W3-A: 联网工具重试引导与热开关测试映射",
+      "patterns": [
+        "server/agent-tools/web-tools.js",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/WebAccessPanel.tsx"
+      ],
+      "tests": [
+        "test/tool-error-retry-guidance.test.mjs",
+        "test/web-access-hot-toggle.test.mjs"
       ]
     }
   ]
