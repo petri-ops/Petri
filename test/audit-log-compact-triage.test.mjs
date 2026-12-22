@@ -66,3 +66,19 @@ test('分诊：🔴 阻塞行再旧也永不剪切（活跃广播语义优先）
   assert.equal(r.pendingCutLines.length, 0);
   assert.ok(r.outLines.join('\n').includes('**很旧的阻塞行**'));
 });
+
+test('分诊：正文含竖线或 plan= 位于事项格内时仍识别已终态 plan 引用', () => {
+  const rows = [
+    '| 🔵 | 2026-11-01 | **含竖线行**：|偏差|≤1e-6 | plan=docs/done-a.md | X / ACTIVE |',
+    '| 🚀 | 2026-11-02 | **事项格引用行 · plan=`docs/done-b.md`** | 证据=acceptance/x/ | Y / ACTIVE |',
+    '| 🔵 | 2026-11-02 | **仍在办**：|偏差|≤1e-6 | plan=docs/live-c.md | Z / ACTIVE |',
+  ];
+  const registryStatus = new Map([
+    ['docs/done-a.md', 'completed'],
+    ['docs/done-b.md', 'completed'],
+    ['docs/live-c.md', 'active'],
+  ]);
+  const r = compactLedgerLines(ledger(...rows), { pendingKeepDays: 1, today: '2026-11-21', registryStatus });
+  assert.deepEqual(r.pendingCutLines, [rows[0], rows[1]]);
+  assert.ok(r.outLines.includes(rows[2]));
+});

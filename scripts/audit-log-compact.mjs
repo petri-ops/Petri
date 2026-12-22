@@ -50,6 +50,7 @@ const PENDING_UNRESOLVED_ROW = /^\| *(?:🔴|🟢|🟡)/;
 const PENDING_SELF_DONE = /已完成|已收口|COMPLETED|RECONCILED|LANDED/;
 const TERMINAL_DOC_STATUS = new Set(['completed', 'superseded', 'archived']);
 const DOC_REF = /docs\/[^\s|；;）)`]+\.md/g;
+const PLAN_OR_PROMPT_REF = /(?:plan|prompt)=`?(docs\/[^\s|；;）)`]+\.md)`?/g;
 
 /** 从一条台账行提取 YYYY-MM-DD 日期（无则 null）。 */
 function entryDate(line) {
@@ -133,7 +134,12 @@ export function compactLedgerLines(lines, { chainKeep = CHAIN_KEEP, rowsKeep = R
     for (const [i, line] of lines.entries()) {
       if (i <= idxPending || i >= idxRecords) continue;
       if (!PENDING_DATA_ROW.test(line) || PENDING_UNRESOLVED_ROW.test(line) || pendingCutIdx.has(i)) continue;
-      const refs = [...(line.split('|')[4] || '').matchAll(DOC_REF)].map((m) => m[0]);
+      const cols = line.split('|');
+      const refCell = cols.length >= 6 ? cols[cols.length - 3] : (cols[4] || '');
+      const refCellDocs = [...refCell.matchAll(DOC_REF)].map((m) => m[0]);
+      const refs = refCellDocs.length > 0
+        ? refCellDocs
+        : [...line.matchAll(PLAN_OR_PROMPT_REF)].map((m) => m[1]);
       const statuses = refs.map((p) => (registryStatus instanceof Map ? registryStatus.get(p) : undefined));
       const refTerminal = refs.length > 0 && statuses.every((s) => TERMINAL_DOC_STATUS.has(s));
       if (!PENDING_SELF_DONE.test(line) && !refTerminal) {
