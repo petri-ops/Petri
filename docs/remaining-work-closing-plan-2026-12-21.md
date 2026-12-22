@@ -1,6 +1,6 @@
 # 剩余工作分阶段收尾计划（2026-12-21）— CLOSING-PLAN-2026-12-21
 
-> 状态：`active`（advice-only · 只排期不自动开工 · 不占串行槽位）。用户 2026-12-21 发令「列个计划把所有未做的事情 系统性评估 分阶段整完」。
+> 状态：`completed`（2026-12-21 Phase 0–3 全部处置完毕，无 active 待办，Phase 4 不排期；2026-12-22 翻正状态避免 `handoff-auto` 误报）。用户 2026-12-21 发令「列个计划把所有未做的事情 系统性评估 分阶段整完」。
 > 性质：阶段编排 roadmap（truthDomain `closing-plan`）。条目真源不在此处：状态词与条目正文以 `docs/remaining-work-plan-2026-11-23.md`（living-plan）、`docs/pending-work-backlog.md`（reference 快照）、`docs/ui-productization-audit.md`（UI 台账）、`docs/DOC-REGISTRY.json`、`docs/format-rhythm-remediation-plan-2026-12-19.md` §6.3 为准；本文只做盘点、评估、分期与验收编排，不复制全文、不改判、不翻任何状态。
 > 基线（2026-12-21 复核后现读）：本地 main `349ce9f1e`（本计划落档；其前 `e7794162f` D-CLASS 立项），两笔均未 push；工作树干净；origin/main `ea58d4b81`；CI run `50565086021` 红于 `gate:repo-isolation`。
 > 阶段口径：G0 永久 maintained · G1 进行中（六序按令推进）。

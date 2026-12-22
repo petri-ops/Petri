@@ -44,6 +44,30 @@ test('提取活跃计划未完成项（未完成段 + 未勾选 checkbox）', as
   assert.ok(!items.some((x) => x.includes('做完 A')));
 });
 
+test('提取活跃计划未完成项跳过已处置/维持/不做/已完成终态行', async () => {
+  const { extractOpenItems } = await import('../scripts/handoff-auto.mjs');
+  const md = [
+    '## 剩余工作',
+    '| 编号 | 项 | 建议 |',
+    '| --- | --- | --- |',
+    '| P1-5a | petri.db 历史对象 | 裁决（2026-12-21）：维持不清理 |',
+    '| P1-5b | Windows CI 腿 | 裁决（2026-12-21）：先不做，维持登记 |',
+    '| P3-5 | 设置 B1b | 暂不立项，维持登记 |',
+    '| P3-6 | BIO-7 候选池 | 维持候选池，等方向 |',
+    '| P9-1 | 真正未做的事项 | 待开工 |',
+    '- C-50 跨机调度 · 不做（维持候选登记）',
+    '- D-04 i18n · 维持 deferred',
+    '- C-26 judge 预算 · 不批（维持 deferred）',
+    '- 真未决 · 等待实现',
+  ].join('\n');
+  const items = extractOpenItems(md, 12);
+  assert.ok(items.some((x) => x.includes('P9-1')), '真未做表行应保留');
+  assert.ok(items.some((x) => x.includes('真未决')), '真未决列表行应保留');
+  for (const dropped of ['P1-5a', 'P1-5b', 'P3-5', 'P3-6', 'C-50', 'D-04', 'C-26']) {
+    assert.ok(!items.some((x) => x.includes(dropped)), `已处置/维持/不做项不应进入未完成列表: ${dropped}`);
+  }
+});
+
 test('渲染交接文档包含最近完成/活跃计划/剩余项/最近提交', async () => {
   const { renderHandoff } = await import('../scripts/handoff-auto.mjs');
   const out = renderHandoff({

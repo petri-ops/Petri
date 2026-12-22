@@ -1,7 +1,7 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改）；深度说明见 [`handoff-2026-12-22.md`](./handoff-2026-12-22.md)。
-> 生成时间：2026-12-22 · HEAD：`b8b908601` · 分支：`main` · 工作树：有 1 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-22 · HEAD：`f2847ecc6` · 分支：`main` · 工作树：有 14 个未提交改动（closeout 后提交）
 
 ## 最近完成（来自 AUDIT-LOG）
 - **2026-12-22 · LARGE-FILE-OPT-W2-CLOSEOUT-2026-12-22** — LARGE-FILE-OPT W2 收尾止损（wave-2 收尾 · C 类 4 止损接受）：余 4 个 C 类单巨型函数（src/main.js 1037 / agent-runner.js 972 / loop-orchestrator.js 959 / run-plugin-script.js 912）止损接受不拆；台账 128 = 26 拆分 + …
@@ -20,32 +20,18 @@
 - C-50 跨机 7×24 中心调度 · 场景裁决（共享工作区/常驻节点/Web 入口）+ 先答「中心权限边界到哪、本地主权从哪开始」，才立项 BLOCK · L · backlog:303
 - D-04 i18n 资源抽离 · 是否国际化/哪些语言/react-i18next 还是自研 · L · AUDIT-LOG:190 / backlog:351
 - C-26/C-27 judge 读数 · 是否批一次真实 Provider 预算做成对实验 · M · backlog:364-365
-- C-50 跨机调度 · 不做（维持候选登记） · 本地主权是产品魂，中心权限边界未裁决前开工必然越权，且无团队/常驻节点场景输入无法定范围。
 - C-56 英文另批 · 维持未裁决（本批只按通用保内核出建议、F 类 N/A） · 英文 F 类判据是中文现象的外推，需先定判据再谈覆盖，不先造标准。
 - D-04 i18n · 不做 · 当前 G0 无多语言用户场景，引入框架属产品级新依赖，需明确语种与维护边界。
 - G0 qualified 视觉证据 · 批准补 distinctStates 唯一性断言（接受 G0 门先红） · 5 张 PNG 仅 4 唯一态属事实缺口，补断言是诚实修复；先红比假绿更符证据自证。
 - C-32 env='1' · 按独立 M 包在漂移门就绪后做 → 执行纠正（2026-11-24）：不立项 · 核码发现已由 BLOCK-211 清偿（8a0731672，2026-10-18，真相表 12/12 绿）；原建议基于未核码的过期台账。
-- UI-706/707/709/710 · 以台账标题 verified 为准翻正 BLOCK 登记行（仅口径同步、不翻任何 pending_human_eye） · 证据已在库且台账已 verified，登记行滞后属机械漂移；观感签字项一律不动。
-- C-26/C-27 judge 预算 · 不批（维持 deferred） · G0 纪律下真实 Provider 预算属外部成本，无明确收益判据前不花。
-
-### [CLOSING-PLAN-2026-12-21](./remaining-work-closing-plan-2026-12-21.md)
-- 真正需要动手的欠账集中在 4 个阶段：Phase 0 止血（2 个轻量包）→ Phase 1 台账与门禁硬化（1 个多切片包 + 4 个裁决点）→ Phase 2 UI 债 6 条（其中 1 条只差台账归位）→ Phase 3 产品/能力候选（逐项发令）。
-- 按裁决不做 / 等外部条件的项单列 Phase 4，不排期、不催。
-- 建议执行序：Phase 0 → 1 → 2 → 3，逐阶段一个串行包，每阶段收口后再发下一阶段口令。
-- P0-1 · D-CLASS-MECHANICAL-REALIGN-2026-12-20（active 轻量包） · 复核：仅立项 e7794162f；docs/pending-work-backlog.md:319 仍写「票保持 open」；remaining-work-plan §D:87 未归位；HK-01 与 acceptance 目录未建 → 真未做 · 文档对账 · S · Agent（已发令，active） · 直接收口：backlog C-47 行、§D 四项、§A2/§B 滞后词、HK-01、acceptance、提交
-- P0-2 · CI 红 gate:repo-isolation · 复核（gh run list 现读）：origin/main run 50565086021 仍 failure：host-sdk 快照缺失 docs/orch-2-swarm-adr-2026-12-15.md。根因：S-02 把 10 门接入 CI 后首次在 provision 环境执行；CI 只解压各仓 packages/，host-sdk 的 docs/ 不在包内；scripts/repo-isolation-gate.mjs:153 对 host-sdk 侧文件硬要求存在，只有 kernel 侧（:165）有 CI 不可比分支 · 门禁回归（真红） · S · Agent（需发令） · 修门禁：CI 供给态下 host-sdk 的 docs/ 快照文件走不可比（与 kernel 同语义），补 HK-01 回归；备选 provision 带 docs（改 action + 重传镜像，重）
-- P1-4 · verify:clean 未跑 + Windows 未验 · 复核：TS-LINT-DEBT 仅跑了本地 lint + closeout；无 verify:clean 重跑证据；ci.yml 无 Windows leg · 验证缺口 · S–M · Agent / owner · Phase 1 收口时跑一次 verify:clean；Windows 腿按 P1-5b 裁决
-- P1-5a · server/petri.db 历史空库对象 · 复核：d87565a81 已取消跟踪（git ls-files = 0），但历史对象仍在 Git 历史中 · 裁决 · S · owner · 裁决（2026-12-21 用户「按照你的建议来」）：维持不清理（已入库历史不动）
-- P1-5b · Windows CI 腿 + test:changed 入 CI · 复核：ci.yml 注释明写「Windows CI 腿待与 W3 假红治理同批补」「test:changed 仍待 W3 清存量红后接入」；W3 已清，条件已具备 · 裁决 · M · owner · 裁决（2026-12-21）：先不做，维持登记（CI 成本与 provision 的 Windows 路径未验证）
-- P1-5c · 分支策略与保护规则 · 复核（gh api .../branches/main/protection）：经典保护规则存在，必需检查 stability；直推账号可绕过；COLLABORATION.md 已注明「规则在而无强制」 · 裁决 · S · owner · 裁决（2026-12-21）：维持现状并注明（COLLABORATION.md 已注明「规则在而无强制」）
-- P1-5d · K-26 EAR 上限冲突 · 复核：scripts/lib/post-h9-k5-perf-matrix.mjs:150,153 钉 frozenRatio 40–45 与 targetPct===45；当前 manifest earPct=44.9%，再资产化即越界判红 · 裁决 · S · owner · 裁决（2026-12-21）：上限 45→100（只保物理边界；下限 40 / 阈值 40 / 45% 目标 / 真棘轮不变）；已改 post-h9-k5-perf-matrix.mjs + 测试
-- P2-4 · UI-513 跨端偏好同步失败可见化 · 复核：prefsSync 状态与 ThemeProvider 单测 4/4 已有；差设置面消费（失败提示） · UI 功能 · M · Agent · 补设置面消费 + 实机
-- P2-5 · UI-534 MCP 服务货架治理状态 · 复核：契约/数据面完成（policy 摘要 9/9）；差货架 UI 控件（信任/阻断操作入口） · UI 功能 · M · Agent · 补控件 + 实机
+- D-01 Result Studio requalification：G1+ + 七项前置，发布/资格声明前必须处理（L）。
+- D-03 Windows 代码签名：等 EV/标准证书，到位前不翻 windows-x64.supported（M）。
+- D-05 Q9 平台项：E7 macOS 构建、L4 sidecar、K4 OS 通知历史、D1 低峰计价——等 Mac 硬件/provider 电价真值/OS 数据源（L）。
 
 其他 active 文档（无自动提取项，按需阅读）：`docs/g0-living-foundation-plan.md`、`docs/next-steps-roadmap.md`
 
 ## 最近提交
+- f2847ecc6 DOC: HANDOFF-2026-12-22 — 补 wave-2 收尾止损提交号 b8b908601 并刷新 handoff-current
 - b8b908601 CHORE: LARGE-FILE-OPT W2 收尾止损 — wave-2 收尾（C 类 4 单巨型函数止损接受）
 - 5457eaf0e CHORE: .agents/skills 断链清理、Jev opt-in、治理分级与引用完整性守护
 - 76d517172 DOC: HANDOFF-2026-12-22 — 更新 wave-2c 进度（B 类 2/2 清零 · 余 C 类 4 单巨型函数）
-- 95c81605d REFACTOR: LARGE-FILE-OPT W2C-2 — 大文件拆分 wave-2c（RightFileTree 1079→444）

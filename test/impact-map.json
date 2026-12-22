@@ -10499,6 +10499,22 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "evidence-graph-schema",
+      "classifiesScripts": false,
+      "note": "REAL-TASK-BASELINE Phase 0：Evidence Graph v1 轻量纯函数 schema/校验器（3 原语 + 1 类型化边，零 SQLite 迁移）与 3 任务验证准备包（仅模板与合成夹具，非真实运行证据）。",
+      "patterns": [
+        "server/domain/evidence-graph-schema.js",
+        "test/evidence-graph-schema.test.mjs",
+        "acceptance/real-task-baseline-2026-12-22/**"
+      ],
+      "tests": [
+        "test/evidence-graph-schema.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

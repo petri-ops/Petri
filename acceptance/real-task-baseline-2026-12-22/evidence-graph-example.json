@@ -1,0 +1,51 @@
+{
+  "syntheticFixture": true,
+  "note": "仅用于 schema 校验器烟测，不代表任何真实任务或 Provider 执行证据。",
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "q-example",
+      "projectId": "fixture-project",
+      "statement": "示例问题：修改后是否消除越界异常？",
+      "status": "answered"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-supported",
+      "questionId": "q-example",
+      "statement": "示例断言：回归测试已覆盖边界输入",
+      "strength": "descriptive",
+      "status": "supported",
+      "origin": { "taskId": "fixture-task" }
+    },
+    {
+      "id": "c-unverified",
+      "questionId": "q-example",
+      "statement": "示例断言：跨平台 Windows 表现尚未验证",
+      "strength": "tentative",
+      "status": "draft",
+      "origin": { "taskId": "fixture-task" }
+    }
+  ],
+  "limitations": [
+    {
+      "id": "l-unverified",
+      "scope": "claim",
+      "targetId": "c-unverified",
+      "kind": "unverified_source",
+      "statement": "缺少 Windows 实跑证据",
+      "severity": "info"
+    }
+  ],
+  "links": [
+    {
+      "fromType": "claim",
+      "fromId": "c-supported",
+      "relation": "supports",
+      "toType": "loop_evidence",
+      "toId": "fixture-ev-1",
+      "locator": "stdout:12"
+    }
+  ]
+}

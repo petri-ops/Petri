@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "status": "awaiting_owner_real_run",
+  "note": "空模板：仅在真实 Provider + 真实任务执行完成后填写；不得用 mock 或 syntheticFixture 填充。",
+  "tasks": [
+    {
+      "id": "task-1-engineering-fix",
+      "type": "engineering_fix",
+      "description": null,
+      "provider": null,
+      "model": null,
+      "metrics": {
+        "firstPassSuccess": null,
+        "recoveredSuccess": null,
+        "humanInterventions": null,
+        "invalidLoops": null,
+        "totalTokens": null,
+        "durationMs": null,
+        "timeToFirstEvidenceMs": null
+      },
+      "evidencePainPoints": []
+    },
+    {
+      "id": "task-2-domain-analysis",
+      "type": "domain_analysis",
+      "description": null,
+      "provider": null,
+      "model": null,
+      "metrics": {
+        "firstPassSuccess": null,
+        "recoveredSuccess": null,
+        "humanInterventions": null,
+        "invalidLoops": null,
+        "totalTokens": null,
+        "durationMs": null,
+        "timeToFirstEvidenceMs": null
+      },
+      "evidencePainPoints": []
+    },
+    {
+      "id": "task-3-paper-writing",
+      "type": "paper_writing",
+      "description": null,
+      "provider": null,
+      "model": null,
+      "metrics": {
+        "firstPassSuccess": null,
+        "recoveredSuccess": null,
+        "humanInterventions": null,
+        "invalidLoops": null,
+        "totalTokens": null,
+        "durationMs": null,
+        "timeToFirstEvidenceMs": null
+      },
+      "evidencePainPoints": []
+    }
+  ]
+}

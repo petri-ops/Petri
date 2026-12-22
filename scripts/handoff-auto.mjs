@@ -49,7 +49,7 @@ export function extractOpenItems(mdText, limit = 12) {
   const push = (text) => {
     const t = stripMd(text);
     if (!t || t.length < 4) return;
-    if (/~~|已执行|已清偿|已收口|已归位|已完成/.test(t)) return;
+    if (/~~|已执行|已清偿|已收口|已归位|已完成|已处置|已裁决|维持不清理|维持登记|维持观察|维持候选池|维持 deferred|先不做|暂不立项|不做（|不批（|\bcompleted\b|\bverified\b|\bruled\b|\bclosed\b|\bdeferred\b/i.test(t)) return;
     if (!out.includes(t)) out.push(t);
   };
   let inOpen = false;

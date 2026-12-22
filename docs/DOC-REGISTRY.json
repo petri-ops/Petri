@@ -6312,7 +6312,7 @@
       "id": "CLOSING-PLAN-2026-12-21",
       "path": "docs/remaining-work-closing-plan-2026-12-21.md",
       "kind": "roadmap",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "closing-plan",
       "entrypoint": "docs/README.md",

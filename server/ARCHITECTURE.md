@@ -1,32 +1,24 @@
-# Petri Desktop Core 架构
+# Petri Desktop 服务层架构（`server/`）
 
-> 最后更新：2026-09-03（BLOCK-51 P3：plumber 空壳路由摘除，R 单轨拓扑与现实对齐）
+> 最后校准：2026-12-22（基线 `main@f2847ecc6`；系统级六层架构总览见 [`../docs/architecture/petri-architecture-overview-2026-12-17.md`](../docs/architecture/petri-architecture-overview-2026-12-17.md)）。
+> G0 永久 `maintained` · G1 进行中（六序按令推进）。
 
-`server` 是 Petri Desktop 唯一的本地 Node 业务后端。它不部署到
-Web/ECS，不连接 PostgreSQL、OSS 或容器运行时；R/Python 分析由它经
-shared-backend 执行器注册表直接 spawn 内嵌解释器执行。
+`server/` 是 Petri Desktop 唯一的本地 Node (Express) 业务后端。它不部署到 Web/ECS，不连接 PostgreSQL、OSS 或容器运行时；R/Python 分析经 `@petri/host-executors` 与本地运行时子进程执行。
 
 ## 运行拓扑
 
 ```text
-Electron main
-├── Vite/React renderer
-└── server/server.js (local HTTP, 唯一业务后端)
-    ├── SQLite (petri.db，单写入方)
-    ├── local filesystem
-    ├── embedded/system R        （spawn Rscript）
-    ├── embedded/system Python   （spawn python，经执行器注册表）
-    └── AI agent + MCP registry
+Electron main (src/)
+├── Vite/React SPA (frontend/src/)    直连 REST + SSE（Bearer 本地 token）
+└── server/server.js                  唯一本地业务后端
+    ├── SQLite (petri.db，单写入方；迁移 src/migrations/ 001–029)
+    ├── 本地文件系统（项目 workspace / results / userData）
+    ├── AI agent 循环 + MCP registry（listTools/callTool 单入口）
+    ├── 内置工具与领域包（server/agent-tools · server/packs）
+    └── 共享库 libs/ 与宿主无关 SDK vendor/（19 条包级符号链接 → 7 个独立仓）
 ```
 
-Electron 主进程分配本机端口并注入本地数据、结果和运行时路径。petri-server 只在
-桌面生命周期内运行，文件落在用户的 Petri 本地目录或项目 workspace。
-（BLOCK-30 P1/P2：原 core/py-server 与 core/gateway 已摘除——前端此前对
-py-server 为 0 直连、裸执行入口恒 410、`tool_jobs` 双写入方收敛为单写入方；
-gateway 仅剩健康探活消费者。BLOCK-51 P3：原 `/api/replot/*` plumber 代理路由
-已摘除——replot.R 从未存在于 git 历史，plumber 进程从未启动；R 事实上单轨 =
-tools-executor 每任务独立 Rscript 子进程，交互式重绘由 Result Studio 版本化
-编辑取代。）
+Electron 主进程负责端口分配、本地 token 注入、生命周期监管与热更新控制面（`@petri/runtime-kit`），不在对话数据路径上。
 
 ## 唯一分析事实链
 
@@ -34,66 +26,40 @@ tools-executor 每任务独立 Rscript 子进程，交互式重绘由 Result Stu
 run_tool → registered tool → tool_job → artifact truth
 ```
 
-- `server/mcp/registry.js` 只暴露当前插件注册表中的工具。
-- 重操作的确认发生在正式执行前；未知工具不得预建 `tool_job`。
-- R/Python 执行器写入同一 `tool_jobs` SQLite 表。
-- 下游步骤只能绑定真实 job 中通过校验的 artifact。
-- 不允许新增并行任务库、第二套 workflow DB 或绕过 artifact truth 的结果链。
+- `server/mcp/registry.js` 为 MCP 工具发现与执行唯一入口（`listTools()`/`callTool()`）；`src/mcp-server.js` 仅 stdio 壳，不得声明工具。
+- 重操作确认发生在正式执行前；未知工具不得预建 `tool_job`。
+- R/Python 执行器写入同一 `tool_jobs` 表；下游步骤只能绑定校验通过的 artifact。
+- 不得新增并行任务库、第二套 workflow DB 或绕过 artifact truth 的结果链。
 
-## 主要模块
+## 目录职责
 
 ```text
 server/
-├── server.js                 Express 服务装配与生命周期
-├── bootstrap.js              本地中间件、request id、权限装配
-├── db.js                     SQLite 唯一数据库入口
-├── agent-runner.js           Agent 对话与工具循环
-├── agent-task-store.js       Agent 后台对话任务持久化
-├── agent-tools/              Agent 工具定义与 dispatch
-├── mcp/registry.js           插件工具发现与统一执行入口
-├── routes/
-│   ├── tools.js              工具 job、状态与结果路由装配
-│   ├── tools-platform.js     桌面公开工具 API
-│   ├── tools-internal.js     同进程内部辅助路由
-│   ├── tools-metadata.js     tool_job 元数据 API
-│   ├── harness.js            Harness 状态与诊断
-│   └── ai-*.js               Copilot/Agent 本地 API
-├── helpers/
-│   ├── tools-executor.js     本地 R/Python 工具执行
-│   ├── artifact-truth.js     结果事实校验
-│   ├── plans.js              Plan 与 tool_job 状态同步
-│   └── project-run-layout.js 项目结果沙盒布局
-├── tool-registry.js          内置分析工具元数据
-└── tool-scripts/             R/Python 脚本与报告模板
+├── server.js / server-main.js   Express 装配与进程入口
+├── boot/                        启动恢复、退出生命周期、事件循环监控
+├── bootstrap.js                 本地中间件、request id、权限装配
+├── db.js / db/                  SQLite 唯一入口与子模块（含 loop-ledger / schema）
+├── agent-runner.js              Agent 对话与工具循环（C 类止损维持）
+├── loop-orchestrator.js         Harness 循环编排（C 类止损维持）
+├── agent-task-store.js          后台任务存储（+ lifecycle/maintenance/read-model/retry）
+├── agent-tools/                 内置 Agent 工具与 tool-defs
+├── mcp/                         MCP 注册表与插件脚本执行
+├── routes/                      HTTP/SSE 路由（含 harness / scientific-task）
+├── domain/                      纯领域逻辑（delivery-manifest、execution-provenance、
+│                                evidence-graph-schema、citation-verify、result-* 等）
+├── governance/                  治理与真相投影
+├── compat/                      兼容与技能注册（skill-registry 等）
+├── packs/                       领域包后端（computer/godot/media/model3d/result/svg）
+├── helpers/                     内部辅助（新文件入子目录，受 gate:helpers-placement 约束）
+├── kernel-protocol/             kernel-protocol v1 宿主适配
+├── jobs/ / mobile-gateway/      后台任务与可选移动网关
+└── plugin-loader.js / plugin-loader/  插件发现与加载
 ```
 
-`host/shared-backend` 提供本地存储适配器、执行器注册表（R/Python/未来语言共用
-同一 `LanguageExecutor` 接口与 `buildPoolWorker` 池钩子）、execution context、
-项目运行目录等纯逻辑，被 petri-server 与 Electron 主进程共同复用。
-（BLOCK-30 P1：原 `core/py-server` 已摘除，其 `py-pool.js` 常驻 Python worker
-池抢救至 `shared-backend/executors/`，接线见 BLOCK-30 P3。）
+注：原 `shared-backend` 层已于 2026-12-18 彻底移除并纵向归位至 `server/{domain,governance,compat}` 与根级 `libs/`；原 `host/packages` 已于 2026-12-21 扁平迁至根级 `vendor/`（详见 `AGENTS.md` §8 与 `vendor/README.md`）。
 
-## 存储与路径
+## 存储与验证
 
-- 数据库：`better-sqlite3`，不接受数据库后端模式选择。
-- 文件：`LocalFileStorage`，不接受存储后端模式选择。
-- 执行：直接 spawn 本地内嵌或开发机运行时，不接受执行模式选择。
-- 稳定引用：artifact metadata 使用 canonical path；真正读写仍落本机路径。
-
-历史字段名如数据库列 `oss_url` 只可作为旧数据/API 兼容层存在，不代表 OSS
-能力，也不得据此恢复远程存储分支。
-
-## 开发与验证
-
-从 Desktop 仓库根执行：
-
-```bash
-npm run check
-npm --prefix frontend run check
-npm run build:spa
-node --test test/*.test.mjs
-npm run harness:agent-evaluate
-```
-
-本地启动使用 `npm run dev`。核心修改直接提交 `core/`，不存在 submodule 同步或
-远程服务器发布步骤。
+- 数据库：`better-sqlite3`（单写入方；`028_drop_result_studio_tables.sql` 已移除 10 张 RS 旧表，`029_drop_do_tables.sql` 已移除 5 张 `do_*` 表，`result_annotations` 与 `loop_evidence` 等表保留）。
+- 默认 dev 数据目录：`.petri-dev-user-data/data/`（不跟踪 `server/petri.db`）。
+- 常用验证：`npm run test:changed`、`npm run docs:check`、`npm run hygiene:check`、`npm run gate:repo-isolation`、`npm run closeout`。
