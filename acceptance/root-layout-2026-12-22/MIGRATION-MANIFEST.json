@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "root-layout-migration",
+  "generatedAt": "2026-12-22T05:48:53.374Z",
+  "baseCommit": "356ee3ad587b90129f15bbe02933bd97cd36f317",
+  "restore": "git checkout 356ee3ad5 -- <from>",
+  "files": [
+    {
+      "from": "model3d/abs-enclosure-120x80x30.scene3d.json",
+      "to": "resources/model3d/samples/abs-enclosure-120x80x30.scene3d.json",
+      "action": "moved",
+      "sha256": "05f969733575bd0a9c669915074fdc4e31cfed0d4bc0325a26acb99ce8dc4653"
+    },
+    {
+      "from": "model3d/enclosure-120x80x30-wall2p5.scene3d.json",
+      "to": "resources/model3d/samples/enclosure-120x80x30-wall2p5.scene3d.json",
+      "action": "moved",
+      "sha256": "b8cc8605700bb316d0e7929a4c795fc4684e0298771ff042a2645841619ab18d"
+    },
+    {
+      "from": "data/decision-config.json",
+      "to": "acceptance/root-layout-2026-12-22/archive/decision-config.json",
+      "action": "archived+removed",
+      "sha256": "0a0ba42c01290ba1c38803f203059b141ae66beda591c43e87e5cfbb70f17f38"
+    },
+    {
+      "from": "icons/",
+      "to": "build/icons/",
+      "action": "moved",
+      "fileCount": 14,
+      "sha256": null
+    }
+  ]
+}

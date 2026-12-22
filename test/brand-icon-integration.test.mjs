@@ -17,7 +17,7 @@ test('HK-01-1：新图标全套就位（含 icns/ico/tray/template/iconset）', 
   for (const f of ['icon-16.png', 'icon-32.png', 'icon-64.png', 'icon-128.png', 'icon-256.png',
     'icon-512.png', 'icon-1024.png', 'icon.png', 'icon.icns', 'icon.ico', 'icon-tray.png',
     'icon-tray-template.png', 'iconset.iconset', 'icon.iconset']) {
-    assert.ok(exists(`icons/${f}`), `缺 icons/${f}`);
+    assert.ok(exists(`build/icons/${f}`), `缺 icons/${f}`);
   }
 });
 
@@ -27,11 +27,11 @@ test('HK-01-2：旧图标备份已出库归档（仓库内不再保留，2026-12
 
 test('HK-01-3：builder/窗口/tray 引用路径不变且文件已替换', () => {
   const builder = read('electron-builder.yml');
-  assert.match(builder, /icon:\s*icons\/icon\.icns/);
-  assert.match(builder, /icon:\s*icons\/icon\.ico/);
+  assert.match(builder, /icon:\s*build\/icons\/icon\.icns/);
+  assert.match(builder, /icon:\s*build\/icons\/icon\.ico/);
   assert.match(read('src/main/_window-create.js'), /icons.*icon\.png/);
-  assert.ok(size('icons/icon.icns') > 100_000);
-  assert.ok(size('icons/icon.png') > 100_000);
+  assert.ok(size('build/icons/icon.icns') > 100_000);
+  assert.ok(size('build/icons/icon.png') > 100_000);
 });
 
 test('HK-01-4：tray 优先单色 template + setTemplateImage（macOS 菜单栏规范）', () => {

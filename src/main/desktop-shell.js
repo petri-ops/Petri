@@ -79,10 +79,10 @@ function createDesktopShell({
       }
     } catch { /* fail-soft: 外壳初始化清理尽力而为 */ }
     for (const name of candidates) {
-      const candidate = path.join(__dirname, '..', '..', 'icons', name);
+      const candidate = path.join(__dirname, '..', '..', 'build', 'icons', name);
       if (require('node:fs').existsSync(candidate)) return candidate;
     }
-    return path.join(__dirname, '..', '..', 'icons', 'icon.png');
+    return path.join(__dirname, '..', '..', 'build', 'icons', 'icon.png');
   }
 
   function ensureTray() {

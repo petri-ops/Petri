@@ -14,14 +14,14 @@ const afterPack = fs.readFileSync(path.join(ROOT, 'build/afterPack.js'), 'utf8')
 const shell = fs.readFileSync(path.join(ROOT, 'src/main/desktop-shell.js'), 'utf8');
 
 test('HK-01-1：afterPack 复制 icons/ 到 Resources/icons（全套随包）', () => {
-  assert.match(afterPack, /path\.join\(__dirname, ['"]\.\.['"], ['"]icons['"]\)/);
+  assert.match(afterPack, /path\.join\(__dirname, ['"]icons['"]\)/);
   assert.match(afterPack, /path\.join\(resourcesDir, ['"]icons['"]\)/);
   assert.match(afterPack, /cpSync\([^)]*iconsSrc[^)]*iconsDst/);
 });
 
 test('HK-01-2：tray 三候选文件在源目录就位（template 优先）', () => {
   for (const name of ['icon-tray-template.png', 'icon-tray.png', 'icon.png']) {
-    assert.ok(fs.existsSync(path.join(ROOT, 'icons', name)), `缺 icons/${name}`);
+    assert.ok(fs.existsSync(path.join(ROOT, 'build', 'icons', name)), `缺 icons/${name}`);
   }
   const at = shell.indexOf('const candidates');
   assert.ok(shell.slice(at, at + 140).indexOf('icon-tray-template.png') < shell.slice(at, at + 140).indexOf("'icon-tray.png'"));

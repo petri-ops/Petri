@@ -1,0 +1,53 @@
+== 收口门禁摘要 ==
+  ✅ AUDIT-LOG 自稳校验（audit:compact --dry-run 零淘汰行）（0.1s）
+  ✅ 工作区卫生（hygiene:check）（1.3s）
+  ✅ 文档治理（docs:check）（0.2s）
+  ✅ UI 台账（ui:audit:check）（2.2s）
+  ✅ 影响范围测试（test:changed）（29.5s）
+  ✅ 专项门禁 npm run gate:lock-integrity（0.2s）
+  ✅ 专项门禁 npm run gate:user-assets（0.3s）
+  ✅ 专项门禁 npm run gate:version-parity（0.2s）
+  ✅ 专项门禁 npm run gate:kernel-boundaries（0.5s）
+  ✅ 专项门禁 npm run gate:kernel-repo（0.3s）
+  ✅ 专项门禁 npm run gate:runtime-kit（0.2s）
+  ✅ 专项门禁 npm run gate:pack-kit（0.3s）
+  ✅ 专项门禁 npm run gate:shell-kit（0.2s）
+  ✅ 专项门禁 npm run gate:skill-kit（0.2s）
+  ✅ 专项门禁 npm run gate:copilot-ui（0.2s）
+  ✅ 专项门禁 npm run gate:repo-isolation（2.2s）
+  ✅ 专项门禁 npm run gate:dep-parity（0.2s）
+  ✅ 专项门禁 npm run gate:silent-catch（0.3s）
+  ✅ 专项门禁 npm run gate:desktop-bridge（0.2s）
+  ✅ 专项门禁 npm run gate:checkjs（4.3s）
+  ✅ 专项门禁 npm run gate:console（0.2s）
+  ✅ 专项门禁 npm run gate:arch-bridge（0.2s）
+  ✅ 专项门禁 npm run gate:helpers-placement（0.2s）
+  ✅ 专项门禁 npm run gate:code-size（0.3s）
+  ✅ 专项门禁 npm run gate:arch-cycles（2.5s）
+  ✅ 专项门禁 npm run gate:css-modules（0.2s）
+  ✅ 专项门禁 npm run gate:tracked-consistency（0.2s）
+  ✅ 专项门禁 npm run quality:secret（1.7s）
+  ✅ 专项门禁 npm run quality:arch（0.2s）
+  ✅ 专项门禁 npm run quality:frontend-deps（0.2s）
+  ✅ 专项门禁 npm run quality:ts-syntax（1.0s）
+  ✅ 专项门禁 npm run quality:lint（1.4s）
+  ✅ 专项门禁 npm run quality:lint:ledger（1.2s）
+  ✅ 专项门禁 npm run quality:types（1.7s）
+  ✅ 专项门禁 npm run quality:knip:check（3.3s）
+  ✅ 专项门禁 npm run gate:post-h9-contracts（1.4s）
+  ✅ 专项门禁 npm run gate:asset-weight（0.6s）
+
+== 报告级门禁（非阻塞，不改变退出码）==
+  ✅ npm run skills:check — OK
+  ✅ npm run next:prompt:report — OK
+  ✅ npm run quality:perf — OK
+  ✅ npm run quality:ear — OK
+  ✅ npm run quality:surface — OK
+  ✅ npm run deps:outdated — OK
+  ✅ npm run assets:report — OK
+
+CLOSEOUT: PASS — 门禁全绿。
+提醒：门禁通过 ≠ 收口完成。canonical 回写（work package/roadmap/handoff/AUDIT-LOG/ui-audit 台账）
+与 docs:reconcile 仍需按治理纪律完成；收口笔录使用「G0 永久 maintained · G1 进行中（六序按令推进）」一次。
+(node:14366) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)

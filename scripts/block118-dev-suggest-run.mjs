@@ -8,7 +8,7 @@
  *                                                                  # 文档回写建议（block118 内核）
  *
  * 供给（BLOCK-118 用户裁决「两者都支持」）：
- *   - file（默认）：跟随 data/decision-config.json（与设置页「决策模型接口」同源，
+ *   - file（默认）：跟随 .petri-dev-user-data/data/decision-config.json（与设置页「决策模型接口」同源，
  *     当前可为本机 Laya 或 Jev 云）。
  *   - cloud：从 .petri-dev-user-data/jev.env.bak-by-user-request 读 TYPESAFE_API_KEY
  *     直连 Jev 云（gitignored 只读，不回显不入仓——quality:secret 红线）。
@@ -68,7 +68,6 @@ function anchorDecisionConfigPath() {
   if (process.env.PETRI_DECISION_CONFIG_PATH) return;
   const candidates = [
     path.join(root, '.petri-dev-user-data', 'data', 'decision-config.json'),
-    path.join(root, 'data', 'decision-config.json'),
   ];
   for (const p of candidates) {
     if (fs.existsSync(p)) {

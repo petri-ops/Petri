@@ -11,3 +11,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-22T05:17:25.875Z -->
 最后更新：2026-12-21（✅ **CI-FIX · gate:repo-isolation CI 供给态修复（轻量包 · Phase 0-B）**：origin/main run `50565086021` 红因 host-sdk 快照 `docs/orch-2-swarm-adr-2026-12-15.md` 不在 CI `packages/` tarball 内；`scripts/repo-isolation-gate.mjs` host-sdk 侧缺失文件补 CI 不可比分支（kernel 侧同语义；完整检出仍硬判缺失）；HK-01 `test/repo-isolation-ci-provision.test.mjs` 2/2（红→绿）+ closeout 全绿；证据 `acceptance/ci-repo-isolation-fix-2026-12-21/`；零产品代码、零新依赖。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-22T05:49:06.047Z -->
+最后更新：2026-12-21（✅ **PHASE1-LEDGER-HARDENING-2026-12-21 收口（Phase 1 · 台账与门禁硬化 · 轻量多切片包）**：用户「行 按照你的建议来 逐个推完」→ 1-1 audit:compact 自动分诊 15 行 + BLOCK-496 归位；1-2 backlog 5 行 stale 搬入「2026-12-21 队列归位」+ 2c/2d/W2/7+ 复核状态；1-3 5 条删除文档引用改归档注记（advisory 0）；1-5a~c 裁决登记（petri.db 维持不清理 / Windows CI 腿先不做 / 分支策略维持并注明）；1-5d K-26 上限 45→100（下限 40/阈值 40/45% 目标/真棘轮不变）；1-5e copilot-ui 声明 @types/react（3c9a464 + pin 更新，gate PASS；host root 三件复测仍红 → 维持保留）；HK-01 4/4 + closeout 全绿；证据 `acceptance/phase1-ledger-hardening-2026-12-21/`。G0 永久 maintained · G1 进行中（六序按令推进）。）

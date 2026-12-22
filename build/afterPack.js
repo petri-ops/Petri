@@ -334,8 +334,8 @@ exports.default = async function afterPack(context) {
 
   // 品牌图标全套集成（owner msg_22bba0ea1f99）：packaged 模式 resolveResource('icons',...)
   // 指向 process.resourcesPath/icons/（env-coordinator.js:47-52）；不复制则 tray 只走兜底
-  // 且文件不存在。把 icons/ 全套随包复制（4.2MB，含 tray template/icns/ico/iconset）。
-  const iconsSrc = path.join(__dirname, '..', 'icons');
+  // 且文件不存在。把 build/icons/ 全套随包复制（4.2MB，含 tray template/icns/ico/iconset）。
+  const iconsSrc = path.join(__dirname, 'icons');
   const iconsDst = path.join(resourcesDir, 'icons');
   if (fs.existsSync(iconsSrc)) fs.cpSync(iconsSrc, iconsDst, { recursive: true, force: true });
 

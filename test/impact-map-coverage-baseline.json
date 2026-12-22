@@ -32,7 +32,6 @@
     "test/harness-m-series.test.mjs",
     "test/harness-round2-mechanical.test.mjs",
     "test/harness-workflow-recovery.test.mjs",
-    "test/icons-pack-resources.test.mjs",
     "test/ide-tools-path-allowlist.test.mjs",
     "test/ide-tools-registry-resources.test.mjs",
     "test/ide-tools-registry.test.mjs",

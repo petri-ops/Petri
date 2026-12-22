@@ -88,7 +88,7 @@ if [ -f "$UD/.petri-secrets" ]; then
   set +a
   echo "deploy secrets: .petri-secrets sourced"
 fi
-# BLOCK-116 P5 — 决策模型供给（端点/Key/模型）已迁移至 data/decision-config.json
+# BLOCK-116 P5 — 决策模型供给（端点/Key/模型）已迁移至 .petri-dev-user-data/data/decision-config.json
 # （设置页「决策原语→模型接口」可视管理；用户裁决取消 env 依赖）。
 # 如需应急回退：恢复 .petri-dev-user-data/jev.env.bak-by-user-request 并取消下方注释。
 # if [ -f "$UD/jev.env" ]; then

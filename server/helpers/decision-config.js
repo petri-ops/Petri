@@ -12,7 +12,7 @@ const POINT_FAMILY = 'decision-points';
 const DECISION_CREDENTIAL_PROVIDER = normalizeProvider('decision');
 
 /**
- * helpers/decision-config.js — BLOCK-116 P4 决策配置中心（运行时真相，持久化 data 目录）。
+ * helpers/decision-config.js — BLOCK-116 P4 决策配置中心（运行时真相，持久化 dev data 目录 .petri-dev-user-data/data；2026-12-22 ROOT-LAYOUT 移除根 data/）。
  *
  * 契约（plan §P4）：
  *  - 五个运行时接点：enabled/threshold 可经配置文件调整；校准默认来自 decision-thresholds。
@@ -41,7 +41,7 @@ const RUNTIME_POINTS = {
 
 function configPath() {
   const base = process.env.PETRI_DECISION_CONFIG_PATH
-    || path.join(process.env.PETRI_LOCAL_DATA_DIR || process.env.LOCAL_DATA_DIR || path.join(process.cwd(), 'data'), 'decision-config.json');
+    || path.join(process.env.PETRI_LOCAL_DATA_DIR || process.env.LOCAL_DATA_DIR || path.join(process.cwd(), '.petri-dev-user-data', 'data'), 'decision-config.json');
   return base;
 }
 

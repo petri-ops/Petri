@@ -39,7 +39,7 @@ asarUnpack:
 # macOS 特定
 mac:
   category: public.app-category.education
-  icon: icons/icon.icns
+  icon: build/icons/icon.icns
   hardenedRuntime: true
   gatekeeperAssess: false
   target:
@@ -55,7 +55,7 @@ mac:
 
 # Windows 特定
 win:
-  icon: icons/icon.ico
+  icon: build/icons/icon.ico
   target:
     - target: nsis
       arch:
