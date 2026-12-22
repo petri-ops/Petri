@@ -1,9 +1,10 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改）；深度说明见 [`handoff-2026-12-22.md`](./handoff-2026-12-22.md)。
-> 生成时间：2026-12-22 · HEAD：`6d9fd7a9c` · 分支：`main` · 工作树：有 60 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-22 · HEAD：`3e34244c2` · 分支：`main` · 工作树：有 44 个未提交改动（closeout 后提交）
 
 ## 最近完成（来自 AUDIT-LOG）
+- **2026-12-22 · LARGE-FILE-OPT-W2C-1** — LARGE-FILE-OPT W2C-1（wave-2c · SvgEditorViewer 1727→642）：helpers/useSvgEditorDocument/useSvgEditorRevisions/useSvgEditorGradient/useSvgEditorExport/useSvgEditorSelectionActions + …
 - **2026-12-22 · LARGE-FILE-OPT-W2B-2026-12-22** — LARGE-FILE-OPT W2B 续波（大文件拆分 wave-2b · A 类 11 文件）：后端 7（artifact-profiles 701→441 / result-contracts 721→524 / result-selection-tools 742→617 / agent-loop-control 713→586 / registry…
 - **2026-12-22 · HANDOFF-AUTO-2026-12-22** — HANDOFF-AUTO-2026-12-22 收口（收口自动交接）：scripts/handoff-auto.mjs 挂 npm run closeout 末尾自动重写 docs/handoff-current.md（最近完成/活跃计划未完成项/最近提交；幂等）；skill/checklist 补 handoff:auto；HK-01 5/5 + clo…
 - **2026-12-22 · HANDOFF-2026-12-22** — HANDOFF-2026-12-22 交接文档落档：docs/handoff-2026-12-22.md（registry active + README 入口）；覆盖现状、wave-2 剩余 17 文件分类、每批收口流程、命令/踩坑、最小启动提示词。
@@ -11,7 +12,6 @@
 - **2026-12-22 · ROOT-LAYOUT-2026-12-22** — ROOT-LAYOUT-2026-12-22 收口（根目录归类 P0+P1）：P0 根 model3d/→resources/model3d/samples/、根 data/decision-config.json 归档移除（dev 默认落 .petri-dev-user-data/data）；P1 icons/→build/icons/ 并同步全部引用；…
 - **2026-12-22 · LARGE-FILE-OPT-2026-12-22** — LARGE-FILE-OPT-2026-12-22 收口（大文件拆分 wave-1）：全量 128 个 >500 行盘点；11 个 >700 行文件拆到 <700（新增 22 模块最大 521）；19 wave-2 / 23 CSS 保留 / 75 观察；HK-01 5/5 + 前端 106/106 + checkjs 1650/1663 + code-s…
 - **2026-12-22 · CODE-VOLUME-PHASE2-2026-12-22** — CODE-VOLUME-PHASE2-2026-12-22 收口（历史资产清理 9 文件 · 轻量包）：owner 选 C → 先归档（tar.gz 41,008 B + manifest 9 条 sha256/git blob/恢复命令，基线 12cf2ab39）→ 删除 9 个非活跃文件（3,347 行）；impact-map 同步 3 规则 + 新增…
-- **2026-12-21 · VENDOR-LAYOUT-2026-12-21** — VENDOR-LAYOUT-2026-12-21 收口（host/packages → vendor/）：owner 2026-12-21 裁决按 vendor 处理（7 包真实依赖以后逐个核对再拆解）→ vendor/ 19 包级符号链接 + README + VENDORED.lock.json；7 pin packagesDir→vendor；436…
 
 ## 活跃计划与未完成项（来自 DOC-REGISTRY active 计划）
 ### [HANDOFF-2026-12-22](./handoff-2026-12-22.md)
@@ -56,7 +56,7 @@
 其他 active 文档（无自动提取项，按需阅读）：`docs/g0-living-foundation-plan.md`、`docs/next-steps-roadmap.md`
 
 ## 最近提交
+- 3e34244c2 REFACTOR: LARGE-FILE-OPT W2B — 大文件拆分 wave-2b（A 类 11 文件全部清零）
 - 6d9fd7a9c FEAT: HANDOFF-AUTO-2026-12-22 — 收口自动交接（closeout 末尾自动重写 handoff-current）
 - 02eb47cc1 DOC: HANDOFF-2026-12-22 — 交接文档落档（自包含续接 / wave-2 剩余 17 文件）
 - 5bdfda87a REFACTOR: LARGE-FILE-OPT W2A — 大文件拆分 wave-2a（svg-ops / methods-export 2/19）
-- e22669741 CHORE: ROOT-LAYOUT-2026-12-22 — 根目录架构归类 P0+P1（model3d/data 清理 + icons→build/icons）

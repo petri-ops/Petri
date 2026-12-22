@@ -8617,6 +8617,15 @@
         "sha256": "a19ee049aaa4cc28a2bbd651f6df608a2ab5d42c62d7cb398315999a2968d67b",
         "bytes": 2958316,
         "method": "gzip -9"
+      },
+      {
+        "from": "acceptance/result-core-repatriate-2026-12-18/closeout-summary.txt",
+        "to": "acceptance/result-core-repatriate-2026-12-18/closeout-summary.txt.xz",
+        "originalSha256": "80dda8a0aaf82bd941ab9e346b68a14e42ec4568bad66f0bc9f7e4f723020dfd",
+        "originalBytes": 822539,
+        "sha256": "3dd4ebff4885daba0ae377c39be497a514109f509450a229a566306f46e3ec42",
+        "bytes": 146636,
+        "method": "xz -9e"
       }
     ]
   }

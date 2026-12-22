@@ -26,3 +26,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-22T06:43:57.781Z -->
 最后更新：2026-12-21（✅ **CLOSING-PLAN Phase 3 余项处置确认（owner 按建议）**：B2 间距 token 维持观察 / 视觉逐屏改版 先给方向再立项否则不做 / 设置 B1b 暂不立项维持登记 / BIO-7·PL-7 维持候选池等方向；Phase 3 全部处置完毕，无 active 待办；零代码改动。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-22T07:27:44.499Z -->
+最后更新：2026-12-21（✅ **VENDOR-LAYOUT-2026-12-21 收口（外部 SDK 挂载点 host/packages → 根 vendor/ · 轻量包）**：owner 裁决「独立运行的包 暂时先按照 vendor处理；7 包真实依赖以后逐个核对再拆解」→ 19 包级符号链接直挂 `vendor/`（去 packages 层，深度 ../../../→../../）+ `vendor/README.md` + `vendor/VENDORED.lock.json`（7 仓 provenance/19 包/待核对拆解注记）；7 pin packagesDir→vendor；代码/配置/测试/CI/打包引用同步（~436 文件）；runtime-kit 独立仓 defaults 布局→vendor（ae7a5fc，pin+镜像 sha256 对账）；HK-01 `test/vendor-layout.test.mjs` 4/4（红→绿）+ closeout 全绿；证据 `acceptance/vendor-layout-2026-12-21/`。G0 永久 maintained · G1 进行中（六序按令推进）。）

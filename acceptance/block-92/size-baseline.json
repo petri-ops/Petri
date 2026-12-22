@@ -210,14 +210,6 @@
       "sha256": "dd07af6a5fc2b32648d27bc349bdb9e5496cc6dc8f7408e6c04a0b3446992fd3"
     },
     {
-      "path": "frontend/src/components/svg-editor/SvgEditorViewer.tsx",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1727,
-      "bytes": 86421,
-      "sha256": "c74889345dffe4cae632926cfe7cf4942d55e97acdb824c8f7ad4e76906bfdd8"
-    },
-    {
       "path": "frontend/src/styles/custom.css",
       "wave": "L0",
       "module": "auto-discovered",
@@ -298,7 +290,7 @@
       "sha256": "0b65ee624488fefb039fd14eea3ffb2804c872a292eab5eb7f59c9e4b8f230fc"
     }
   ],
-  "total": 28528,
+  "total": 26801,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

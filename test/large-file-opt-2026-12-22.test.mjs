@@ -41,9 +41,10 @@ const SPLIT = {
   'frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx': ['frontend/src/pages/project-workspace/useWorkspaceFileSave.ts', 'frontend/src/pages/project-workspace/WorkspaceMarkdownToc.tsx'],
   'frontend/src/components/workspace-panels/LeftPanel.tsx': ['frontend/src/components/workspace-panels/leftPanelTypes.ts', 'frontend/src/components/workspace-panels/LeftPanelFooter.tsx', 'frontend/src/components/workspace-panels/LeftPanelConversationItem.tsx'],
   'frontend/src/components/work-surface/Model3DSurface.tsx': ['frontend/src/components/work-surface/model3DSurfaceStorage.ts', 'frontend/src/components/work-surface/useModel3DCompare.ts', 'frontend/src/components/work-surface/Model3DSurfaceControls.tsx', 'frontend/src/components/work-surface/Model3DInfoAside.tsx', 'frontend/src/components/work-surface/Model3DComparePanel.tsx'],
+  'frontend/src/components/svg-editor/SvgEditorViewer.tsx': ['frontend/src/components/svg-editor/svgEditorViewerHelpers.ts', 'frontend/src/components/svg-editor/useSvgEditorDocument.ts', 'frontend/src/components/svg-editor/useSvgEditorRevisions.ts', 'frontend/src/components/svg-editor/useSvgEditorGradient.ts', 'frontend/src/components/svg-editor/useSvgEditorExport.ts', 'frontend/src/components/svg-editor/useSvgEditorSelectionActions.ts', 'frontend/src/components/svg-editor/SvgEditorStageBars.tsx', 'frontend/src/components/svg-editor/SvgEditorToolbar.tsx', 'frontend/src/components/svg-editor/SvgEditorLayersPanel.tsx', 'frontend/src/components/svg-editor/SvgEditorInspectorPanel.tsx'],
 };
 
-test('24 个拆分原文件全部降到 700 行以内，新增模块均 <700 行', () => {
+test('25 个拆分原文件全部降到 700 行以内，新增模块均 <700 行', () => {
   for (const [orig, mods] of Object.entries(SPLIT)) {
     assert.ok(lines(orig) > 0, `${orig} 应在场`);
     assert.ok(lines(orig) < 700, `${orig} 当前 ${lines(orig)} 行，应 <700`);
@@ -57,16 +58,16 @@ test('24 个拆分原文件全部降到 700 行以内，新增模块均 <700 行
 test('台账 LEDGER.json 计数一致且无新 >700 文件', () => {
   const ledger = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, `${PKG}/LEDGER.json.gz`))).toString('utf8'));
   assert.equal(ledger.baselineBigFiles, 128);
-  assert.equal(ledger.splitDone, 24);
-  assert.equal(ledger.remaining, 6);
+  assert.equal(ledger.splitDone, 25);
+  assert.equal(ledger.remaining, 5);
   assert.equal(ledger.cssKept, 23);
   assert.equal(ledger.observed, 75);
-  assert.equal(ledger.rows.filter((r) => r.status === 'split-done').length, 24);
+  assert.equal(ledger.rows.filter((r) => r.status === 'split-done').length, 25);
   for (const r of ledger.rows.filter((x) => x.status === 'split-done')) {
     assert.ok(r.after < 700, `${r.path} 台账 after=${r.after}`);
   }
   assert.ok(ledger.newModules.every((m) => m.lines < 700), '新模块应全部 <700');
-  assert.ok(ledger.newModules.length === 47, `新模块数应为 47，实际 ${ledger.newModules.length}`);
+  assert.ok(ledger.newModules.length === 57, `新模块数应为 57，实际 ${ledger.newModules.length}`);
 });
 
 test('后端拆分模块保持原导出面（源码契约）', () => {
@@ -134,6 +135,14 @@ test('前端拆分保留原导出面与图标/工具映射单源', () => {
   assert.ok(m3dAside.includes('model3d-scene-source') && m3dAside.includes('SceneConstraintEditor'));
   const m3dStorage = read('frontend/src/components/work-surface/model3DSurfaceStorage.ts');
   assert.ok(m3dStorage.includes('discoverLatestScene') && m3dStorage.includes('ASSET_NOTICE_PREFIXES'));
+  const svgViewer = read('frontend/src/components/svg-editor/SvgEditorViewer.tsx');
+  assert.ok(svgViewer.includes("from './useSvgEditorDocument'") && svgViewer.includes("from './SvgEditorInspectorPanel'") && svgViewer.includes("from './useSvgEditorSelectionActions'"));
+  const svgDoc = read('frontend/src/components/svg-editor/useSvgEditorDocument.ts');
+  assert.ok(svgDoc.includes('useSvgEditorDocument') && svgDoc.includes('svg_hash_mismatch'));
+  const svgInspector = read('frontend/src/components/svg-editor/SvgEditorInspectorPanel.tsx');
+  assert.ok(svgInspector.includes('svg-editor-doc-palette') && svgInspector.includes('SelectedSummary'));
+  const svgHelpers = read('frontend/src/components/svg-editor/svgEditorViewerHelpers.ts');
+  assert.ok(svgHelpers.includes('fetchSvgDocument') && svgHelpers.includes('applyOpsToDom'));
 });
 
 test('影响图登记本包规则，台账与报告落盘', () => {

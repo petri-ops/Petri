@@ -10362,7 +10362,7 @@
     },
     {
       "id": "large-file-opt-2026-12-22",
-      "note": "LARGE-FILE-OPT-2026-12-22：大文件拆分 wave-1（11 文件）+ wave-2a（2 文件）+ wave-2b（A 类 11 文件）共 24 个 >700 行 JS/TS 文件拆到 <700 行，新增 47 个模块全部 <700；全量台账 acceptance/large-file-opt-2026-12-22/LEDGER.md；契约=test/large-file-opt-2026-12-22.test.mjs。",
+      "note": "LARGE-FILE-OPT-2026-12-22：大文件拆分 wave-1（11 文件）+ wave-2a（2 文件）+ wave-2b（A 类 11 文件）+ wave-2c（B/C 类逐文件）共 25 个 >700 行 JS/TS 文件拆到 <700 行，新增 57 个模块全部 <700；全量台账 acceptance/large-file-opt-2026-12-22/LEDGER.md；契约=test/large-file-opt-2026-12-22.test.mjs。",
       "patterns": [
         "test/large-file-opt-2026-12-22.test.mjs",
         "acceptance/large-file-opt-2026-12-22/**",
@@ -10415,7 +10415,17 @@
         "frontend/src/components/work-surface/useModel3DCompare.ts",
         "frontend/src/components/work-surface/Model3DSurfaceControls.tsx",
         "frontend/src/components/work-surface/Model3DInfoAside.tsx",
-        "frontend/src/components/work-surface/Model3DComparePanel.tsx"
+        "frontend/src/components/work-surface/Model3DComparePanel.tsx",
+        "frontend/src/components/svg-editor/svgEditorViewerHelpers.ts",
+        "frontend/src/components/svg-editor/useSvgEditorDocument.ts",
+        "frontend/src/components/svg-editor/useSvgEditorRevisions.ts",
+        "frontend/src/components/svg-editor/useSvgEditorGradient.ts",
+        "frontend/src/components/svg-editor/useSvgEditorExport.ts",
+        "frontend/src/components/svg-editor/useSvgEditorSelectionActions.ts",
+        "frontend/src/components/svg-editor/SvgEditorStageBars.tsx",
+        "frontend/src/components/svg-editor/SvgEditorToolbar.tsx",
+        "frontend/src/components/svg-editor/SvgEditorLayersPanel.tsx",
+        "frontend/src/components/svg-editor/SvgEditorInspectorPanel.tsx"
       ],
       "tests": [
         "test/large-file-opt-2026-12-22.test.mjs"

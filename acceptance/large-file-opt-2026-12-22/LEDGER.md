@@ -6,12 +6,12 @@
 ## 总览
 
 - 基线 >500 行文件：**128**（非 CSS 105 / CSS 23）
-- 本轮已拆分：**24** 个（全部降到 <700 行；新增 47 个模块，最大 681 行，无新 >700 文件）
-- 待后续波次（wave-2，非 CSS 且仍 >700）：**6** 个（B 类巨型组件 2 + C 类单巨型函数 4）
+- 本轮已拆分：**25** 个（全部降到 <700 行；新增 57 个模块，最大 681 行，无新 >700 文件）
+- 待后续波次（wave-2，非 CSS 且仍 >700）：**5** 个（B 类巨型组件 1 + C 类单巨型函数 4）
 - 保留不拆（CSS，级联/视觉风险 + 不减行）：**23** 个
 - 观察（500–700 行，未超阈值）：**75** 个
 
-## 已拆分（24）
+## 已拆分（25）
 
 | 原文件 | 拆分前 | 拆分后 | 新增模块（行数） |
 | --- | ---: | ---: | --- |
@@ -40,11 +40,11 @@
 | `frontend/src/components/workspace-panels/LeftPanel.tsx` | 977 | 525 | `leftPanelTypes.ts` (97) · `LeftPanelFooter.tsx` (105) · `LeftPanelConversationItem.tsx` (278) |
 | `frontend/src/components/work-surface/Model3DSurface.tsx` | 922 | 676 | `model3DSurfaceStorage.ts` (74) · `useModel3DCompare.ts` (68) · `Model3DSurfaceControls.tsx` (141) · `Model3DInfoAside.tsx` (183) · `Model3DComparePanel.tsx` (67) |
 
-## Wave-2 剩余（6 个仍 >700 行：B 类 2 + C 类 4，待后续包逐批拆分）
+| `frontend/src/components/svg-editor/SvgEditorViewer.tsx` | 1727 | 642 | `svgEditorViewerHelpers.ts` (224) · `useSvgEditorDocument.ts` (220) · `useSvgEditorRevisions.ts` (69) · `useSvgEditorGradient.ts` (106) · `useSvgEditorExport.ts` (75) · `useSvgEditorSelectionActions.ts` (333) · `SvgEditorStageBars.tsx` (102) · `SvgEditorToolbar.tsx` (170) · `SvgEditorLayersPanel.tsx` (163) · `SvgEditorInspectorPanel.tsx` (389) |
+## Wave-2 剩余（5 个仍 >700 行：B 类巨型组件 1 + C 类单巨型函数 4，待后续包逐批拆分）
 
 | 行数 | 文件 | 建议缝隙 |
 | ---: | --- | --- |
-| 1727 | `frontend/src/components/svg-editor/SvgEditorViewer.tsx` | helper 段 105–240 + 子组件（SelectedSummary 等） |
 | 1079 | `frontend/src/pages/project-workspace/RightFileTree.tsx` | 树节点子组件 + 文件操作 hook |
 | 1037 | `src/main.js` | bootstrap 步骤拆 src/main/*（高风险，单独包） |
 | 972 | `server/agent-runner.js` | 单巨型 runAgentLoop，需先定阶段边界 |
