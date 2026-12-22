@@ -234,14 +234,6 @@
       "sha256": "fc02f22426e3ca79c519bc3664aad3edc4259261df625a1c9a8ddb70bd8c9765"
     },
     {
-      "path": "server/agent-tools/learning.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1256,
-      "bytes": 50503,
-      "sha256": "9d93849f205f64fef860b223c12980d2b863b50a93d075bd2e4613d6bfe59e02"
-    },
-    {
       "path": "frontend/src/lib/electron.d.ts",
       "wave": "L0",
       "module": "auto-discovered",
@@ -274,14 +266,6 @@
       "sha256": "a26ce0c08b135e4497dc31586c7ce442bdacb25f360d290afcb94b74b4cc0a48"
     },
     {
-      "path": "frontend/src/components/workspace-panels/LeftPanel.tsx",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 977,
-      "bytes": 39994,
-      "sha256": "7d90c1384a18591c5eb18c7651d768cedecdf29ba5d935d202e9f96d707ed1fd"
-    },
-    {
       "path": "server/agent-runner.js",
       "wave": "L0",
       "module": "auto-discovered",
@@ -298,14 +282,6 @@
       "sha256": "48e5dc666824e909aa9afb2b208263f3f5f983d75ce840c1f1a5d85b4bd37804"
     },
     {
-      "path": "frontend/src/components/work-surface/Model3DSurface.tsx",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 922,
-      "bytes": 45128,
-      "sha256": "869e908a28059f870186a2f5e65178b495b5baa0e79db2200952a18580d84c4d"
-    },
-    {
       "path": "frontend/src/pages/extensions/styles.module.css",
       "wave": "L0",
       "module": "auto-discovered",
@@ -320,73 +296,9 @@
       "lines": 912,
       "bytes": 41561,
       "sha256": "0b65ee624488fefb039fd14eea3ffb2804c872a292eab5eb7f59c9e4b8f230fc"
-    },
-    {
-      "path": "server/helpers/knowledge-space.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 880,
-      "bytes": 32336,
-      "sha256": "67c1dda3fa29e36b35d446982f6a7271819524f1f1985fe9a5f899d7b5864f62"
-    },
-    {
-      "path": "frontend/src/components/svg-editor/SvgEditorCanvas.tsx",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 747,
-      "bytes": 31682,
-      "sha256": "8b4f78e5eedbd0448eba86316cdc5822ecf75d2a8c33f1e7875e981208197fae"
-    },
-    {
-      "path": "server/packs/result/result-selection-tools.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 742,
-      "bytes": 34381,
-      "sha256": "5febdef6d0ef7ee8e994ef1627b2918aecd56b439ce2fad9dbcc407e9d3c5f9e"
-    },
-    {
-      "path": "frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 727,
-      "bytes": 34868,
-      "sha256": "c3f8c0b34da06c2efe1616ee5ce830bcbdf6252f9bf93317a860fa2298243e1d"
-    },
-    {
-      "path": "server/domain/result-contracts.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 721,
-      "bytes": 31601,
-      "sha256": "d21be59e392c7f292c142491a1deb3b63f498f4e39173a8f19c24cd7db4e00f5"
-    },
-    {
-      "path": "server/helpers/agent/agent-loop-control.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 713,
-      "bytes": 31835,
-      "sha256": "965d9369bfb6d2053f969f7731524c1313d417be44a05cf029438fc0e8e6a88d"
-    },
-    {
-      "path": "server/agent-tools/registry.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 703,
-      "bytes": 39249,
-      "sha256": "44c6d1ffbe995af39fe7cc2ea583dbb90d25e263b01293b81034e4baf6d1d832"
-    },
-    {
-      "path": "server/domain/artifact-profiles.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 701,
-      "bytes": 27869,
-      "sha256": "4dd46ec713f83be052bfbc71f300c2372bf6af25bf2b3d2164e1dae1d850b193"
     }
   ],
-  "total": 37617,
+  "total": 28528,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

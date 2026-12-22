@@ -139,6 +139,8 @@ test('BLOCK-322 P2-01 — 前端镜像与后端同判据（展示侧不消费后
   assert.match(frontend, /camera 视线退化/);
   const panel = read('../frontend/src/components/work-surface/Model3DReviewPanel.tsx');
   assert.match(panel, /'iso', 'camera'/, 'QA 面板视角序须含声明机位');
-  const surface = read('../frontend/src/components/work-surface/Model3DSurface.tsx');
+  // LARGE-FILE-OPT W2B：视角切换拆至 Model3DSurfaceControls.tsx，扫描面拼接不弱化。
+  const surface = read('../frontend/src/components/work-surface/Model3DSurface.tsx')
+    + read('../frontend/src/components/work-surface/Model3DSurfaceControls.tsx');
   assert.match(surface, /view\?\.scene\.camera \? \[\.\.\.VIEWS, DECLARED_CAMERA_VIEW\] : VIEWS/, '机位按钮只在声明后出现');
 });

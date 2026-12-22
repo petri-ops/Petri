@@ -4,6 +4,34 @@
       "count": 1
     }
   },
+  "frontend/src/components/artifact-core/LineageStrip.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/artifact-core/ResultStudioChangeSetPanel.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 3
+    }
+  },
+  "frontend/src/components/artifact-core/RevisionCodeView.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/artifact-core/ScientificInteractionViewer.test.tsx": {
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "frontend/src/components/artifact-core/ScientificInteractionViewer.tsx": {
+    "react-hooks/refs": {
+      "count": 6
+    },
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
   "frontend/src/components/copilot/ChatArtifactCard.video.test.tsx": {
     "@typescript-eslint/no-unnecessary-type-assertion": {
       "count": 1
@@ -277,34 +305,6 @@
       "count": 1
     }
   },
-  "frontend/src/components/artifact-core/LineageStrip.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/artifact-core/ResultStudioChangeSetPanel.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 3
-    }
-  },
-  "frontend/src/components/artifact-core/RevisionCodeView.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/artifact-core/ScientificInteractionViewer.test.tsx": {
-    "@typescript-eslint/no-unsafe-return": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/artifact-core/ScientificInteractionViewer.tsx": {
-    "react-hooks/refs": {
-      "count": 6
-    },
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "frontend/src/components/settings/ExperimentalFeaturesSection.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
@@ -312,7 +312,7 @@
   },
   "frontend/src/components/svg-editor/SvgEditorCanvas.tsx": {
     "react-hooks/refs": {
-      "count": 2
+      "count": 1
     },
     "react-hooks/set-state-in-effect": {
       "count": 1
@@ -345,7 +345,12 @@
   },
   "frontend/src/components/workspace-panels/LeftPanel.tsx": {
     "react-hooks/set-state-in-effect": {
-      "count": 2
+      "count": 1
+    }
+  },
+  "frontend/src/components/workspace-panels/LeftPanelConversationItem.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
     }
   },
   "frontend/src/components/workspace-panels/ResultArtifactShell/useArtifactInteractionSelection.ts": {
@@ -519,6 +524,11 @@
       "count": 1
     }
   },
+  "scripts/c53-design-baseline.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
   "server/agent-runner.js": {
     "no-unused-vars": {
       "count": 2
@@ -527,11 +537,6 @@
   "server/loop-orchestrator.js": {
     "no-unused-vars": {
       "count": 2
-    }
-  },
-  "scripts/c53-design-baseline.mjs": {
-    "no-unused-vars": {
-      "count": 1
     }
   },
   "test/block405-l1-security.test.mjs": {

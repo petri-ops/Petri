@@ -10,7 +10,9 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const left = read('frontend/src/components/workspace-panels/LeftPanel.tsx');
+// LARGE-FILE-OPT W2B：会话行（右键菜单/复制/导出）拆至 LeftPanelConversationItem.tsx，扫描面拼接不弱化。
+const left = read('frontend/src/components/workspace-panels/LeftPanel.tsx')
+  + read('frontend/src/components/workspace-panels/LeftPanelConversationItem.tsx');
 const chat = read('frontend/src/components/copilot/SimpleChat.tsx');
 const helper = read('frontend/src/lib/conversationActions.ts');
 

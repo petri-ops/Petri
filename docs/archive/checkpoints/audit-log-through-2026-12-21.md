@@ -23,3 +23,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-22T06:16:53.389Z -->
 最后更新：2026-12-21（✅ **A5 外部监督器裁决落档（owner「选 C」· 轻量包）**：复核发现 C 形态已落主线（`server/helpers/runtime/external-supervisor.js`，队列4 `450483bc3`）+ A-会话级 L2 已落（2026-11-25 owner 裁决，`external-supervisor-controller.js` + `A-L2-EVIDENCE.md`）；L3 进程级 kill/restart 永久不做；U 材料翻 ruled；existing 监督器测试 15/15；零新代码（仅台账归位）。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-22T06:43:57.781Z -->
+最后更新：2026-12-21（✅ **CLOSING-PLAN Phase 3 余项处置确认（owner 按建议）**：B2 间距 token 维持观察 / 视觉逐屏改版 先给方向再立项否则不做 / 设置 B1b 暂不立项维持登记 / BIO-7·PL-7 维持候选池等方向；Phase 3 全部处置完毕，无 active 待办；零代码改动。G0 永久 maintained · G1 进行中（六序按令推进）。）

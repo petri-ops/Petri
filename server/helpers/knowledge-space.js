@@ -27,26 +27,32 @@ const sqlite = dbMod.getDatabase();
 
 const { EMBEDDING_DIM, EMBEDDING_MODEL } = require('../../vendor/kernel/memory/embedding-dim-guard.js');
 
-const SPACE_ID = 'ks_default';
-// D4 轻按需：向量通道沿用 memory-vectors 0.55 阈值先例；注入上限 ≤3 块
-const VECTOR_THRESHOLD = 0.55;
-const VECTOR_TOPK = 6;
-const FTS_TOPK = 6;
-const INJECT_TOPK = 3;
-const INJECT_MAX_CHARS = 1800;
-// RRF 融合常数（标准 k=60）
-const RRF_K = 60;
-// D3 分块：结构感知 + 尺寸上限（~800 token ≈ 1600 字符混合中英），少量重叠
-const CHUNK_MAX_CHARS = 1600;
-const CHUNK_OVERLAP_CHARS = 120;
-const CHUNK_MIN_CHARS = 40;
-// 短于该长度的查询不做检索（省一次无效 embedding）
-const QUERY_MIN_CHARS = 2;
-// BLOCK-94 F6 规模化：向量通道为暴力全表扫描（JS cosine），chunk 数观测警戒阈值。
-// 超阈值只告警不阻断（诚实观测）；sqlite-vec/ANN 引入与否属依赖裁决（plan §8 评估报告）。
-const SCAN_WARN_THRESHOLD = 50000;
-
-const DOC_STATUS = ['uploaded', 'parsing', 'chunking', 'embedding', 'ready', 'failed'];
+const {
+  SPACE_ID,
+  VECTOR_THRESHOLD,
+  VECTOR_TOPK,
+  FTS_TOPK,
+  INJECT_TOPK,
+  INJECT_MAX_CHARS,
+  RRF_K,
+  CHUNK_MAX_CHARS,
+  CHUNK_OVERLAP_CHARS,
+  CHUNK_MIN_CHARS,
+  QUERY_MIN_CHARS,
+  SCAN_WARN_THRESHOLD,
+  DOC_STATUS,
+} = require('./knowledge/knowledge-space-constants');
+const { chunkText } = require('./knowledge/knowledge-chunking');
+const {
+  vecFromBuf,
+  cosineSim,
+  splitQueryTokens,
+  ftsSearchRaw,
+  ftsSearch,
+  fuseRank,
+  scaleStats,
+  staleEmbeddingStats,
+} = require('./knowledge/knowledge-space-search');
 
 function knowledgeRoot() {
   const root =
@@ -116,79 +122,6 @@ function setDocumentStatus(id, status, extra = {}) {
   return getDocument(id);
 }
 
-// ---- D3 分块：结构感知（标题/段落边界）+ 尺寸上限 + 少量重叠 ----
-
-const HEADING_RE = /^#{1,6}\s+\S|^=+\s\S.*=+\s*$/;
-
-function chunkText(text) {
-  const normalized = String(text || '').replace(/\r\n/g, '\n').replace(/\t/g, '  ');
-  if (!normalized.trim()) return [];
-
-  // 先按空行切段落，标题行独立成段；超限段落再按句子/行边界硬切
-  const paragraphs = [];
-  let current = [];
-  for (const line of normalized.split('\n')) {
-    if (HEADING_RE.test(line.trim()) && current.length) {
-      paragraphs.push(current.join('\n'));
-      current = line === '' ? [] : [line];
-    } else {
-      current.push(line);
-    }
-    if (line === '' && current.length && current[0] === '') {
-      current = [];
-    }
-  }
-  if (current.length) paragraphs.push(current.join('\n'));
-
-  const units = [];
-  for (const para of paragraphs) {
-    if (!para.trim()) continue;
-    if (para.length <= CHUNK_MAX_CHARS) {
-      units.push(para);
-      continue;
-    }
-    // 超限段落：优先句号/问叹号/换行切句，仍超限再按字符硬切
-    const sentences = para.split(/(?<=[。！？!?\n])/);
-    let buf = '';
-    for (const sentence of sentences) {
-      if (buf.length + sentence.length > CHUNK_MAX_CHARS && buf.trim()) {
-        units.push(buf);
-        buf = sentence;
-      } else {
-        buf += sentence;
-      }
-      while (buf.length > CHUNK_MAX_CHARS) {
-        units.push(buf.slice(0, CHUNK_MAX_CHARS));
-        buf = buf.slice(CHUNK_MAX_CHARS - CHUNK_OVERLAP_CHARS);
-      }
-    }
-    if (buf.trim()) units.push(buf);
-  }
-
-  // 相邻小块合并到预算内（碎块 <MIN 并入前块）；标题起始的块永不并入前块，
-  // 保证「节」边界在结构感知分块下不被打包步吞掉
-  const packed = [];
-  for (const unit of units) {
-    const last = packed[packed.length - 1];
-    const startsWithHeading = HEADING_RE.test(unit.split('\n', 1)[0].trim());
-    if (
-      last &&
-      !startsWithHeading &&
-      last.length + unit.length + 1 <= CHUNK_MAX_CHARS &&
-      (unit.length < CHUNK_MIN_CHARS || last.length < CHUNK_MIN_CHARS)
-    ) {
-      packed[packed.length - 1] = `${last}\n${unit}`;
-    } else {
-      packed.push(unit);
-    }
-  }
-
-  return packed
-    .map((t) => t.trim())
-    .filter(Boolean)
-    .map((text, seq) => ({ seq, text }));
-}
-
 // ---- 向量编码（沿用 memory-vectors 通道；可注入 embed 供测试）----
 
 async function embedTexts(texts, telemetry) {
@@ -196,165 +129,7 @@ async function embedTexts(texts, telemetry) {
   return dashscopeEmbed(texts, telemetry);
 }
 
-function vecFromBuf(buf) {
-  return new Float32Array(buf.buffer, buf.byteOffset, buf.byteLength / 4);
-}
-
-function cosineSim(a, b) {
-  let dot = 0;
-  let na = 0;
-  let nb = 0;
-  const n = Math.min(a.length, b.length);
-  for (let i = 0; i < n; i++) {
-    dot += a[i] * b[i];
-    na += a[i] * a[i];
-    nb += b[i] * b[i];
-  }
-  if (na === 0 || nb === 0) return 0;
-  return dot / Math.sqrt(na * nb);
-}
-
-// ---- FTS 通道 ----
-
-function ftsQueryFromTokens(tokens) {
-  return tokens
-    .map((t) => `"${t.replace(/"/g, '""')}"`)
-    .join(' OR ');
-}
-
-function isShortToken(token) {
-  // trigram 下限：含 CJK 的 <3 字 token 无法命中；纯 ASCII <3 亦无法命中
-  return [...token].length < 3;
-}
-
-function splitQueryTokens(query) {
-  return String(query || '')
-    .trim()
-    .split(/[\s,，。;；!？?·、\n]+/)
-    .map((t) => t.trim())
-    .filter(Boolean);
-}
-
-function ftsSearchRaw(query, limit) {
-  const tokens = splitQueryTokens(query);
-  const ftsTokens = tokens.filter((t) => !isShortToken(t));
-  const shortTokens = tokens.filter(isShortToken);
-  const hits = [];
-  const seen = new Set();
-  let matchFailed = false;
-  const pushRows = (rows) => {
-    for (const row of rows) {
-      if (seen.has(row.chunk_id)) continue;
-      seen.add(row.chunk_id);
-      hits.push({ chunkId: row.chunk_id, text: row.fts_text, channels: { fts: hits.length + 1 } });
-    }
-  };
-  if (ftsTokens.length) {
-    try {
-      const rows = sqlite
-        .prepare(
-          `SELECT chunk_id, text AS fts_text, bm25(knowledge_chunks_fts) AS rank
-           FROM knowledge_chunks_fts WHERE knowledge_chunks_fts MATCH ?
-           ORDER BY rank LIMIT ?`
-        )
-        .all(ftsQueryFromTokens(ftsTokens), limit);
-      pushRows(rows);
-    } catch {
-      // MATCH 语法不可解析（纯符号等）→ 降级 LIKE；BLOCK-94 F5 起诚实标注不再静默
-      matchFailed = true;
-    }
-  }
-  if (shortTokens.length) {
-    // <3 字短词 trigram 无法索引 → LIKE 子串兜底（D8：万级 chunk 内暴力扫描可接受）
-    for (const token of shortTokens) {
-      const like = `%${token.replace(/[%_]/g, '')}%`;
-      const rows = sqlite
-        .prepare(
-          `SELECT f.chunk_id AS chunk_id, f.text AS fts_text
-           FROM knowledge_chunks_fts f
-           WHERE f.text LIKE ?
-           LIMIT ?`
-        )
-        .all(like, limit);
-      pushRows(rows);
-      if (hits.length >= limit) break;
-    }
-  }
-  return { hits: hits.slice(0, limit), matchFailed };
-}
-
-function ftsSearch(query, limit) {
-  return ftsSearchRaw(query, limit).hits;
-}
-
-// ---- RRF 融合 ----
-
-function fuseRank(vectorHits, ftsHits, topK) {
-  const scores = new Map();
-  const bump = (key, delta, patch) => {
-    const entry = scores.get(key) || { score: 0, channels: {}, entry: patch.entry };
-    entry.score += delta;
-    Object.assign(entry.channels, patch.channels);
-    scores.set(key, entry);
-  };
-  vectorHits.forEach((hit, idx) => {
-    bump(hit.chunkId, 1 / (RRF_K + idx + 1), {
-      entry: hit,
-      channels: { vector: hit.sim },
-    });
-  });
-  ftsHits.forEach((hit, idx) => {
-    bump(hit.chunkId, 1 / (RRF_K + idx + 1), {
-      entry: hit,
-      channels: { fts: hit.channels ? hit.channels.fts : idx + 1 },
-    });
-  });
-  return [...scores.values()]
-    .sort((a, b) => b.score - a.score)
-    .slice(0, topK)
-    .map(({ score, channels, entry }) => ({
-      chunkId: entry.chunkId,
-      docId: entry.docId,
-      docName: entry.docName,
-      seq: entry.seq,
-      text: entry.text,
-      score,
-      channels,
-    }));
-}
-
-// BLOCK-94 F6 规模化：规模观测指标（ready chunk 数 + 扫描警戒阈值判定）
-function scaleStats(spaceId = SPACE_ID) {
-  const row = sqlite
-    .prepare(
-      `SELECT COUNT(*) AS c FROM knowledge_chunks k
-       JOIN knowledge_documents d ON d.id = k.doc_id
-       WHERE k.space_id = ? AND d.status = 'ready'`
-    )
-    .get(spaceId);
-  const readyChunks = row ? row.c : 0;
-  return {
-    readyChunks,
-    scanWarnThreshold: SCAN_WARN_THRESHOLD,
-    scanWarning: readyChunks > SCAN_WARN_THRESHOLD,
-  };
-}
-
 // ---- 检索入口 ----
-
-// BLOCK-94 F1 嵌入模型一致性：向量 chunk 记录产出模型；换嵌入模型后旧向量隔离并计数暴露（提示重建）
-function staleEmbeddingStats(spaceId = SPACE_ID) {
-  const row = sqlite
-    .prepare(
-      `SELECT COUNT(*) AS chunks, COUNT(DISTINCT k.doc_id) AS docs
-       FROM knowledge_chunks k
-       JOIN knowledge_documents d ON d.id = k.doc_id
-       WHERE k.space_id = ? AND d.status = 'ready' AND k.embedding IS NOT NULL
-         AND (k.model IS NULL OR k.model != ?)`
-    )
-    .get(spaceId, EMBEDDING_MODEL);
-  return { staleChunks: row ? row.chunks : 0, staleDocs: row ? row.docs : 0 };
-}
 
 async function searchKnowledge({ query, topK = INJECT_TOPK, embed, docId, spaceId = SPACE_ID } = {}) {
   const q = String(query || '').trim();

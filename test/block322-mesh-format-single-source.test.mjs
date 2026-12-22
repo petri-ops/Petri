@@ -34,7 +34,9 @@ const blender = read('../resources/model3d/blender_scene.py');
 const filesRoute = read('../server/routes/files.js');
 const registry = read('../frontend/src/components/artifact-core/viewerRegistry.ts');
 const scene = read('../frontend/src/components/work-surface/Model3DScene.tsx');
-const surface = read('../frontend/src/components/work-surface/Model3DSurface.tsx');
+// LARGE-FILE-OPT W2B：隐藏文件输入拆至 Model3DSurfaceControls.tsx，扫描面拼接不弱化。
+const surface = read('../frontend/src/components/work-surface/Model3DSurface.tsx')
+  + read('../frontend/src/components/work-surface/Model3DSurfaceControls.tsx');
 
 const canonical = ['glb', 'gltf', 'obj', 'stl'];
 const canonicalCad = ['iges', 'igs', 'step', 'stp'];

@@ -9,7 +9,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const left = fs.readFileSync(path.join(ROOT, 'frontend/src/components/workspace-panels/LeftPanel.tsx'), 'utf8');
+// LARGE-FILE-OPT W2B：会话行右键菜单拆至 LeftPanelConversationItem.tsx，扫描面拼接不弱化。
+const left = fs.readFileSync(path.join(ROOT, 'frontend/src/components/workspace-panels/LeftPanel.tsx'), 'utf8')
+  + fs.readFileSync(path.join(ROOT, 'frontend/src/components/workspace-panels/LeftPanelConversationItem.tsx'), 'utf8');
 
 function menuStyle() {
   const at = left.indexOf("role=\"menu\"");

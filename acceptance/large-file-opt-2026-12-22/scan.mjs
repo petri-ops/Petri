@@ -24,6 +24,18 @@ const DONE = {
   'frontend/src/components/annotations/AnnotationOverlay.tsx': ['frontend/src/components/annotations/annotationGeometry.tsx'],
   'server/packs/svg/svg-ops.js': ['server/packs/svg/svg-parse.js'],
   'server/helpers/methods-export.js': ['server/helpers/pack/methods-export-report.js'],
+  // wave-2b（2026-12-22）：A 类 11 个 >700 行文件拆到 <700
+  'server/domain/artifact-profiles.js': ['server/domain/artifact-profile-definitions.js'],
+  'server/domain/result-contracts.js': ['server/domain/result-contracts-selection.js', 'server/domain/result-contracts-shared.js'],
+  'server/packs/result/result-selection-tools.js': ['server/packs/result/result-selection-materialize.js'],
+  'server/helpers/agent/agent-loop-control.js': ['server/helpers/agent/agent-finalization.js'],
+  'server/agent-tools/registry.js': ['server/agent-tools/tool-registry-builder.js'],
+  'server/agent-tools/learning.js': ['server/agent-tools/learning-tools.js'],
+  'server/helpers/knowledge-space.js': ['server/helpers/knowledge/knowledge-space-constants.js', 'server/helpers/knowledge/knowledge-chunking.js', 'server/helpers/knowledge/knowledge-space-search.js'],
+  'frontend/src/components/svg-editor/SvgEditorCanvas.tsx': ['frontend/src/components/svg-editor/svgEditorCanvasTypes.ts', 'frontend/src/components/svg-editor/SvgCanvasSelectionActions.tsx', 'frontend/src/components/svg-editor/SvgCanvasNodeOverlay.tsx'],
+  'frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx': ['frontend/src/pages/project-workspace/useWorkspaceFileSave.ts', 'frontend/src/pages/project-workspace/WorkspaceMarkdownToc.tsx'],
+  'frontend/src/components/workspace-panels/LeftPanel.tsx': ['frontend/src/components/workspace-panels/leftPanelTypes.ts', 'frontend/src/components/workspace-panels/LeftPanelFooter.tsx', 'frontend/src/components/workspace-panels/LeftPanelConversationItem.tsx'],
+  'frontend/src/components/work-surface/Model3DSurface.tsx': ['frontend/src/components/work-surface/model3DSurfaceStorage.ts', 'frontend/src/components/work-surface/useModel3DCompare.ts', 'frontend/src/components/work-surface/Model3DSurfaceControls.tsx', 'frontend/src/components/work-surface/Model3DInfoAside.tsx', 'frontend/src/components/work-surface/Model3DComparePanel.tsx'],
 };
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

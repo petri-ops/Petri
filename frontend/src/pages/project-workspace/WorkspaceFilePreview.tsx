@@ -4,7 +4,7 @@
 // ============================================================
 import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { Icon } from '@/components/icons/Icon';
-import { getApiPrefix, getToken } from '@/lib/authClient';
+import { getToken } from '@/lib/authClient';
 import { buildPreviewTable } from '@/lib/file-preview/buildPreviewTable';
 import { Lightbox } from '@/components/ui/Lightbox';
 import { SegmentBoundary } from '@/components/shell/SegmentBoundary';
@@ -22,7 +22,6 @@ import { HtmlViewer } from '@/components/viewers/HtmlViewer';
 import { SpreadsheetViewer } from '@/components/viewers/SpreadsheetViewer';
 import { meshFormatForPath } from '@/lib/meshAssets';
 import { Model3DScene } from '@/components/work-surface/Model3DScene';
-import { getBridge } from '@/lib/desktopBridge';
 import {
   loadOfficePreview,
   revokeOfficePreviewBlobs,
@@ -44,6 +43,8 @@ import type { AnnotationScope, AnnotationTaskTarget } from '@/lib/annotations';
 // BLOCK-246 C12 — 划词动作（selectionQuote 的第一个生产者）+ 动作条
 import { SelectionActionBar } from '@/components/copilot/SimpleChat/SelectionActionBar';
 import { usePreviewSelection } from './usePreviewSelection';
+import { useWorkspaceFileSave } from './useWorkspaceFileSave';
+import { WorkspaceMarkdownToc } from './WorkspaceMarkdownToc';
 // BLOCK-342 W1 — 受治理 SVG 编辑器（viewerRegistry 的 svg-editor 适配器宿主）
 import { SvgEditorViewer } from '@/components/svg-editor/SvgEditorViewer';
 
@@ -79,8 +80,6 @@ export function WorkspaceFilePreview({
   const [textSaved, setTextSaved] = useState<string>('');
   // BLOCK-67 — ssh 远程保存的诚实错误面（409 冲突 / 断线 502）
   const [saveError, setSaveError] = useState<string>('');
-  // BLOCK-67 D3 — 远程 mtime 基线（打开时来自树条目，保存成功后滚动为最新）
-  const savedMtimeRef = useRef<number | null>(null);
   // BLOCK-21 — Markdown view toggle: 'edit' | 'preview'; resets on file switch
   const [mdView, setMdView] = useState<'edit' | 'preview'>('preview');
   // UI-400-6 — MD 预览左侧悬浮目录开关（默认展开，点击隐藏/再展开）
@@ -88,6 +87,13 @@ export function WorkspaceFilePreview({
   // BLOCK-42 — pending-scroll 消费侧挂载（跳转/pulse 联动）
   const editorApiRef = useRef<EditorApi | null>(null);
   const previewBodyRef = useRef<HTMLDivElement | null>(null);
+  const { savedMtimeRef, handleSaveCurrent } = useWorkspaceFileSave({
+    file,
+    projectId,
+    text,
+    setSaveError,
+    setTextSaved,
+  });
 
   // BLOCK-334 P2 — 唯一分派源=viewerRegistry（office docx/pptx/odt/odp 不在其域，detectOfficeKind 先行）。
   // 例外：.scene3d.json 在注册表命中 model3d（SceneSpec 源真相），文件宿主按 json 文本预览（顶部已有「在 3D 模型打开」）。
@@ -219,7 +225,7 @@ export function WorkspaceFilePreview({
     setMdView('preview');
     savedMtimeRef.current = null;
     setMdTocOpen(true);
-  }, [file?.path]);
+  }, [file?.path, savedMtimeRef]);
 
   // UI-400-6 补——目录条目仍由源码解析（上）；跳转改经 mdPreviewRef 直接查 h1-h3。
   // 原实现按字面量类名 `.workspaceMarkdownPreview` 查 DOM，CSS Modules 会把类名哈希成
@@ -234,51 +240,6 @@ export function WorkspaceFilePreview({
     const nodes = mdPreviewRef.current?.querySelectorAll('h1, h2, h3');
     nodes?.[index]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
-
-  const handleSaveCurrent = useCallback(async () => {
-    if (!file) return;
-    try {
-      // BLOCK-67：ssh 项目无本地 workspaceDir —— 保存走 REST PUT 直写远程（write-through，
-      // 冲突/断线诚实呈现，不本地暂存）；local 项目沿用既有 IPC 通道（零回归）。
-      // D3 冲突检测：expectedMtimeMs = 打开时的树基线（file.modifiedAt），保存成功后
-      // 滚动为服务端返回的最新 mtime（后续连续保存不再误判自身写入）。
-      if (file.workspaceKind === 'ssh') {
-        if (!projectId) return;
-        const baseline = savedMtimeRef.current ?? file.modifiedAt;
-        const resp = await fetch(
-          `${getApiPrefix()}/workspaces/${projectId}/file?path=${encodeURIComponent(file.path)}`,
-          {
-            method: 'PUT',
-            headers: { 'content-type': 'application/json', ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}) },
-            body: JSON.stringify({
-              content: text,
-              ...(typeof baseline === 'number' ? { expectedMtimeMs: baseline } : {}),
-            }),
-          }
-        );
-        if (!resp.ok) {
-          const data = (await resp.json().catch(() => null)) as { error?: unknown } | null;
-          setSaveError(typeof data?.error === 'string' && data.error ? data.error : `保存失败（HTTP ${resp.status}）`);
-          return;
-        }
-        const data = (await resp.json().catch(() => null)) as { stat?: { mtimeMs?: number } } | null;
-        savedMtimeRef.current = data?.stat?.mtimeMs ?? null;
-        setSaveError('');
-        setTextSaved(text);
-        return;
-      }
-      if (file.workspaceDir) {
-        const wbridge = getBridge('workspace');
-        if (!wbridge) return;
-        const resp = await wbridge.writeTextFile(file.workspaceDir, file.path, text);
-        if (!resp.ok) return;
-      }
-      setSaveError('');
-      setTextSaved(text);
-    } catch {
-      setSaveError('保存失败：远程连接异常');
-    }
-  }, [file, projectId, text]);
 
   // BLOCK-74 修复（UI-323 回归）：自动保存 effect 与 Ctrl+S 回调必须在 `if (!file)` 提前返回
   // 之前注册——否则无文件 → 打开文件的首次渲染 Hook 数从 N 变 N+2，React 抛
@@ -682,35 +643,12 @@ export function WorkspaceFilePreview({
       {/* UI-400-6 补——目录开关贴左上角与所控面板同列（用户裁决）；正文经 TocGutter 预留左侧
           空间 + 顶部 46px 安全带，浮层与钮带均不遮挡正文 */}
       {isMarkdown && status === 'ready' && mdView === 'preview' && mdTocItems.length > 0 && (
-        <>
-          <button
-            type="button"
-            className={styles.workspaceMdTocToggle}
-            onClick={() => setMdTocOpen((v) => !v)}
-            aria-pressed={mdTocOpen}
-            aria-label="文档目录"
-            title={mdTocOpen ? '隐藏目录' : '展开目录'}
-            data-testid="md-toc-toggle"
-          >
-            <Icon name="panel-left" size={14} />
-          </button>
-          {mdTocOpen && (
-            <nav className={styles.workspaceMdTocPanel} aria-label="文档目录">
-              {mdTocItems.map((item, index) => (
-                <button
-                  key={`${item.text}-${index}`}
-                  type="button"
-                  className={styles.workspaceMdTocItem}
-                  data-level={item.level}
-                  title={item.text}
-                  onClick={() => jumpToMdHeading(index)}
-                >
-                  {item.text}
-                </button>
-              ))}
-            </nav>
-          )}
-        </>
+        <WorkspaceMarkdownToc
+          open={mdTocOpen}
+          items={mdTocItems}
+          onToggle={() => setMdTocOpen((v) => !v)}
+          onJump={jumpToMdHeading}
+        />
       )}
       {previewSelection.selection && (
         <SelectionActionBar

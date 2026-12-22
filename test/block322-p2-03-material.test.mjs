@@ -200,7 +200,9 @@ test('BLOCK-322 P2-03 — 预检端点共用状态映射（不复制第二份 40
 
 test('BLOCK-322 P2-03 — 预览端消费贴图但不自解材质（无第二实现）', () => {
   const preview = read('../frontend/src/components/work-surface/Model3DScene.tsx');
-  const surface = read('../frontend/src/components/work-surface/Model3DSurface.tsx');
+  // LARGE-FILE-OPT W2B：告警前缀常量拆至 model3DSurfaceStorage.ts，扫描面拼接不弱化。
+  const surface = read('../frontend/src/components/work-surface/Model3DSurface.tsx')
+    + read('../frontend/src/components/work-surface/model3DSurfaceStorage.ts');
   assert.match(preview, /metalness: node\.material\?\.metallic \?\? 0\.05/, '未声明时保持存量观感');
   assert.match(preview, /material\.emissive = new THREE\.Color/);
   assert.match(preview, /texture_reference_load_failed/, '贴图加载失败要按节点显式报，不静默留白');

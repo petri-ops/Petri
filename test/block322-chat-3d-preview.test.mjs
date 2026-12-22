@@ -81,7 +81,10 @@ test('UI-653 产物落地动作：结果面复用既有事件，3D 工作台走�
   const rightPanel = read('frontend/src/components/workspace-panels/RightPanel.tsx');
   assert.ok(rightPanel.includes('initialOpen={ctx.model3dOpenRequest'), '右栏必须把打开请求透传给工作面');
 
-  const surface = read('frontend/src/components/work-surface/Model3DSurface.tsx');
+  // LARGE-FILE-OPT W2B：存储/信息栏拆至 model3DSurfaceStorage.ts + Model3DInfoAside.tsx，扫描面拼接不弱化。
+  const surface = read('frontend/src/components/work-surface/Model3DSurface.tsx')
+    + read('frontend/src/components/work-surface/model3DSurfaceStorage.ts')
+    + read('frontend/src/components/work-surface/Model3DInfoAside.tsx');
   assert.ok(surface.includes('loadSceneFromWorkspace'), '工作面必须能按路径读取场景/快照');
   assert.ok(surface.includes('loadMeshFromWorkspace'), '工作面必须支持工作区网格预览');
   assert.ok(surface.includes('data-testid="model3d-scene-source"'), '载入来源必须可见（场景源）');

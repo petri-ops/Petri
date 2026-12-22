@@ -14,7 +14,9 @@ describe('item89 跨项目会话点击链', () => {
   });
 
   it('HK-01 LeftPanel 三处跨项目点击改走 switchConversationInProject，不再先设旧 activeConvId', () => {
-    const left = read('../workspace-panels/LeftPanel.tsx');
+    // LARGE-FILE-OPT W2B：会话行拆至 LeftPanelConversationItem.tsx，扫描面拼接不弱化。
+    const left = read('../workspace-panels/LeftPanel.tsx')
+      + read('../workspace-panels/LeftPanelConversationItem.tsx');
     const occurrences = left.match(/switchConversationInProject\(/g) || [];
     expect(occurrences.length).toBeGreaterThanOrEqual(3);
   });

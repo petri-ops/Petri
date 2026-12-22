@@ -10,13 +10,13 @@
 ## 1. 全量盘点（128 个 >500 行生产文件，不含 .d.ts）
 
 - 基线：**128** 个 >500 行文件（非 CSS 105 / CSS 23）。
-- 本轮拆分：**13** 个（全部降到 <700 行）；新增 **24** 个模块，最大 **681** 行，无新 >700 文件。
-- 待后续波次（wave-2，仍 >700 行）：**17** 个。
+- 本轮拆分：**24** 个（全部降到 <700 行）；新增 **47** 个模块，最大 **681** 行，无新 >700 文件。
+- 待后续波次（wave-2，仍 >700 行）：**6** 个（B 类巨型组件 2 + C 类单巨型函数 4）。
 - CSS 保留不拆：**23** 个（级联/视觉风险 + 不减总行数；已有 `*.parts` 拆分先例）。
 - 观察（500–700 行）：**75** 个（未超阈值）。
 - 全量台账：`acceptance/large-file-opt-2026-12-22/LEDGER.md` + `LEDGER.json`（`scan.mjs` 可复跑）。
 
-## 2. 已拆分 11 文件
+## 2. 已拆分 24 文件
 
 | 原文件 | 拆分前 | 拆分后 | 新增模块（行数） |
 | --- | ---: | ---: | --- |
@@ -33,6 +33,17 @@
 | `frontend/src/components/annotations/AnnotationOverlay.tsx` | 786 | 697 | `annotationGeometry.tsx` (115) |
 | `server/packs/svg/svg-ops.js` | 800 | 461 | `svg-parse.js` (383) |
 | `server/helpers/methods-export.js` | 730 | 71 | `pack/methods-export-report.js` (681) |
+| `server/domain/artifact-profiles.js` | 701 | 441 | `artifact-profile-definitions.js` (283) |
+| `server/domain/result-contracts.js` | 721 | 524 | `result-contracts-selection.js` (196) · `result-contracts-shared.js` (60) |
+| `server/packs/result/result-selection-tools.js` | 742 | 617 | `result-selection-materialize.js` (151) |
+| `server/helpers/agent/agent-loop-control.js` | 713 | 586 | `agent-finalization.js` (144) |
+| `server/agent-tools/registry.js` | 703 | 583 | `tool-registry-builder.js` (137) |
+| `server/agent-tools/learning.js` | 1256 | 676 | `learning-tools.js` (603) |
+| `server/helpers/knowledge-space.js` | 880 | 655 | `knowledge/knowledge-space-constants.js` (42) · `knowledge/knowledge-chunking.js` (87) · `knowledge/knowledge-space-search.js` (180) |
+| `frontend/src/components/svg-editor/SvgEditorCanvas.tsx` | 747 | 649 | `svgEditorCanvasTypes.ts` (35) · `SvgCanvasSelectionActions.tsx` (34) · `SvgCanvasNodeOverlay.tsx` (97) |
+| `frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx` | 727 | 665 | `useWorkspaceFileSave.ts` (72) · `WorkspaceMarkdownToc.tsx` (49) |
+| `frontend/src/components/workspace-panels/LeftPanel.tsx` | 977 | 525 | `leftPanelTypes.ts` (97) · `LeftPanelFooter.tsx` (105) · `LeftPanelConversationItem.tsx` (278) |
+| `frontend/src/components/work-surface/Model3DSurface.tsx` | 922 | 676 | `model3DSurfaceStorage.ts` (74) · `useModel3DCompare.ts` (68) · `Model3DSurfaceControls.tsx` (141) · `Model3DInfoAside.tsx` (183) · `Model3DComparePanel.tsx` (67) |
 
 拆分方式：按顶层函数/子组件/数据表纯搬运抽取，原文件保留导出面（必要时 re-export）；行为零改动。
 
@@ -62,5 +73,6 @@
 
 ## 6. 剩余与下一波
 
-- wave-2 余 **17** 个 >700 行非 CSS 文件见 `LEDGER.md`（Top：`SvgEditorViewer.tsx` 1727、`learning.js` 1256、`RightFileTree.tsx` 1079、`src/main.js` 1037、`LeftPanel.tsx` 977、`agent-runner.js` 972、`loop-orchestrator.js` 959、`Model3DSurface.tsx` 922、`run-plugin-script.js` 912、`knowledge-space.js` 880 等）。
-- 说明：本轮为 wave-1；如需继续清零剩余 19 个，按 `LEDGER.md` 建议缝隙逐批立包（单巨型函数/组件需先定阶段边界，风险高于本轮纯 helper 抽取）。
+- wave-2 余 **6** 个 >700 行非 CSS 文件见 `LEDGER.md`（B 类巨型组件：`SvgEditorViewer.tsx` 1727、`RightFileTree.tsx` 1079；C 类单巨型函数：`src/main.js` 1037、`agent-runner.js` 972、`loop-orchestrator.js` 959、`run-plugin-script.js` 912）。
+- 说明：wave-1（11）+ wave-2a（2）+ wave-2b（11，A 类清零）；余 6 个需先定阶段边界再单独切片。
+- wave-2b 验证：HK-01 5/5；后端定向 + 前端 vitest（svg-editor 72 / WorkspaceFilePreview 16 / LeftPanel 24 / Model3DSurface 6）+ `quality:types` PASS；源码扫描测试同步 8 处；零新依赖、零行为改动。

@@ -29,9 +29,21 @@ const SPLIT = {
   'frontend/src/components/annotations/AnnotationOverlay.tsx': ['frontend/src/components/annotations/annotationGeometry.tsx'],
   'server/packs/svg/svg-ops.js': ['server/packs/svg/svg-parse.js'],
   'server/helpers/methods-export.js': ['server/helpers/pack/methods-export-report.js'],
+  // wave-2b（2026-12-22）：A 类 11 个 >700 行文件拆到 <700
+  'server/domain/artifact-profiles.js': ['server/domain/artifact-profile-definitions.js'],
+  'server/domain/result-contracts.js': ['server/domain/result-contracts-selection.js', 'server/domain/result-contracts-shared.js'],
+  'server/packs/result/result-selection-tools.js': ['server/packs/result/result-selection-materialize.js'],
+  'server/helpers/agent/agent-loop-control.js': ['server/helpers/agent/agent-finalization.js'],
+  'server/agent-tools/registry.js': ['server/agent-tools/tool-registry-builder.js'],
+  'server/agent-tools/learning.js': ['server/agent-tools/learning-tools.js'],
+  'server/helpers/knowledge-space.js': ['server/helpers/knowledge/knowledge-space-constants.js', 'server/helpers/knowledge/knowledge-chunking.js', 'server/helpers/knowledge/knowledge-space-search.js'],
+  'frontend/src/components/svg-editor/SvgEditorCanvas.tsx': ['frontend/src/components/svg-editor/svgEditorCanvasTypes.ts', 'frontend/src/components/svg-editor/SvgCanvasSelectionActions.tsx', 'frontend/src/components/svg-editor/SvgCanvasNodeOverlay.tsx'],
+  'frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx': ['frontend/src/pages/project-workspace/useWorkspaceFileSave.ts', 'frontend/src/pages/project-workspace/WorkspaceMarkdownToc.tsx'],
+  'frontend/src/components/workspace-panels/LeftPanel.tsx': ['frontend/src/components/workspace-panels/leftPanelTypes.ts', 'frontend/src/components/workspace-panels/LeftPanelFooter.tsx', 'frontend/src/components/workspace-panels/LeftPanelConversationItem.tsx'],
+  'frontend/src/components/work-surface/Model3DSurface.tsx': ['frontend/src/components/work-surface/model3DSurfaceStorage.ts', 'frontend/src/components/work-surface/useModel3DCompare.ts', 'frontend/src/components/work-surface/Model3DSurfaceControls.tsx', 'frontend/src/components/work-surface/Model3DInfoAside.tsx', 'frontend/src/components/work-surface/Model3DComparePanel.tsx'],
 };
 
-test('11 个拆分原文件全部降到 700 行以内，新增模块均 <700 行', () => {
+test('24 个拆分原文件全部降到 700 行以内，新增模块均 <700 行', () => {
   for (const [orig, mods] of Object.entries(SPLIT)) {
     assert.ok(lines(orig) > 0, `${orig} 应在场`);
     assert.ok(lines(orig) < 700, `${orig} 当前 ${lines(orig)} 行，应 <700`);
@@ -45,16 +57,16 @@ test('11 个拆分原文件全部降到 700 行以内，新增模块均 <700 行
 test('台账 LEDGER.json 计数一致且无新 >700 文件', () => {
   const ledger = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, `${PKG}/LEDGER.json.gz`))).toString('utf8'));
   assert.equal(ledger.baselineBigFiles, 128);
-  assert.equal(ledger.splitDone, 13);
-  assert.equal(ledger.remaining, 17);
+  assert.equal(ledger.splitDone, 24);
+  assert.equal(ledger.remaining, 6);
   assert.equal(ledger.cssKept, 23);
   assert.equal(ledger.observed, 75);
-  assert.equal(ledger.rows.filter((r) => r.status === 'split-done').length, 13);
+  assert.equal(ledger.rows.filter((r) => r.status === 'split-done').length, 24);
   for (const r of ledger.rows.filter((x) => x.status === 'split-done')) {
     assert.ok(r.after < 700, `${r.path} 台账 after=${r.after}`);
   }
   assert.ok(ledger.newModules.every((m) => m.lines < 700), '新模块应全部 <700');
-  assert.ok(ledger.newModules.length === 24, `新模块数应为 24，实际 ${ledger.newModules.length}`);
+  assert.ok(ledger.newModules.length === 47, `新模块数应为 47，实际 ${ledger.newModules.length}`);
 });
 
 test('后端拆分模块保持原导出面（源码契约）', () => {
@@ -72,6 +84,20 @@ test('后端拆分模块保持原导出面（源码契约）', () => {
   for (const k of ['buildResultRevisionReplayPackage', 'validateScientificReplayPackage', 'sanitizeParams']) assert.ok(replay.includes(k), `scientific-replay-package 缺 ${k}`);
   const events = read('server/agent-tools/tool-events.js') + read('server/agent-tools/tool-events-verbs.js');
   for (const k of ['buildToolCallEvent', 'buildToolResultEvent', 'TOOL_ACTIVITY_VERBS', 'createToolActivityRecorder']) assert.ok(events.includes(k), `tool-events 缺 ${k}`);
+  const ap = read('server/domain/artifact-profiles.js') + read('server/domain/artifact-profile-definitions.js');
+  for (const k of ['validateProfileDefinition', 'applyDataModelExtensions', 'petri.counts-matrix.v1']) assert.ok(ap.includes(k), `artifact-profiles 缺 ${k}`);
+  const rc = read('server/domain/result-contracts.js') + read('server/domain/result-contracts-selection.js') + read('server/domain/result-contracts-shared.js');
+  for (const k of ['validateSelectionContext', 'computeCheckpointHash', 'isSafeRelativePath']) assert.ok(rc.includes(k), `result-contracts 缺 ${k}`);
+  const rst = read('server/packs/result/result-selection-tools.js') + read('server/packs/result/result-selection-materialize.js');
+  for (const k of ['tool_result_selection_run', 'atomicWriteSelectionFile', 'ensureSelectionMaterializationDirectory']) assert.ok(rst.includes(k), `result-selection-tools 缺 ${k}`);
+  const alc = read('server/helpers/agent/agent-loop-control.js') + read('server/helpers/agent/agent-finalization.js');
+  for (const k of ['assessFinalizationResult', 'buildFinalizationFallbackMessage', 'runAgentToolCallBatch']) assert.ok(alc.includes(k), `agent-loop-control 缺 ${k}`);
+  const reg = read('server/agent-tools/registry.js') + read('server/agent-tools/tool-registry-builder.js');
+  for (const k of ['buildToolRegistry', 'CATEGORIES', 'TOOL_REGISTRY']) assert.ok(reg.includes(k), `registry 缺 ${k}`);
+  const lrn = read('server/agent-tools/learning.js') + read('server/agent-tools/learning-tools.js');
+  for (const k of ['tool_run_tool', 'tool_suggest_next_steps', 'tool_record_learning_signal']) assert.ok(lrn.includes(k), `learning 缺 ${k}`);
+  const ks = read('server/helpers/knowledge-space.js') + read('server/helpers/knowledge/knowledge-space-constants.js') + read('server/helpers/knowledge/knowledge-chunking.js') + read('server/helpers/knowledge/knowledge-space-search.js');
+  for (const k of ['searchKnowledge', 'chunkText', 'fuseRank', 'SPACE_ID']) assert.ok(ks.includes(k), `knowledge-space 缺 ${k}`);
 });
 
 test('前端拆分保留原导出面与图标/工具映射单源', () => {
@@ -90,6 +116,24 @@ test('前端拆分保留原导出面与图标/工具映射单源', () => {
   for (const k of ['tickBucket', 'useTerminalSessions', 'markNoticesSeen']) assert.ok(hook.includes(k), `useWorkspaceSummary 缺 ${k}`);
   const ao = read('frontend/src/components/annotations/AnnotationOverlay.tsx');
   assert.ok(ao.includes("from './annotationGeometry'") && ao.includes('ArrowGlyph'));
+  const svgCanvas = read('frontend/src/components/svg-editor/SvgEditorCanvas.tsx');
+  assert.ok(svgCanvas.includes("from './SvgCanvasNodeOverlay'") && svgCanvas.includes("from './SvgCanvasSelectionActions'"));
+  const svgOverlay = read('frontend/src/components/svg-editor/SvgCanvasNodeOverlay.tsx');
+  assert.ok(svgOverlay.includes('svg-editor-node-overlay') && svgOverlay.includes('svg-editor-node-anchor'));
+  const wfp = read('frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx');
+  assert.ok(wfp.includes("from './useWorkspaceFileSave'") && wfp.includes("from './WorkspaceMarkdownToc'"));
+  const wfpSave = read('frontend/src/pages/project-workspace/useWorkspaceFileSave.ts');
+  assert.ok(wfpSave.includes('handleSaveCurrent') && wfpSave.includes('expectedMtimeMs'));
+  const lp = read('frontend/src/components/workspace-panels/LeftPanel.tsx');
+  assert.ok(lp.includes("from './LeftPanelConversationItem'") && lp.includes("from './LeftPanelFooter'") && lp.includes("from './leftPanelTypes'"));
+  const lpConv = read('frontend/src/components/workspace-panels/LeftPanelConversationItem.tsx');
+  assert.ok(lpConv.includes('role="menu"') && lpConv.includes('exportConversation'));
+  const m3d = read('frontend/src/components/work-surface/Model3DSurface.tsx');
+  assert.ok(m3d.includes("from './Model3DSurfaceControls'") && m3d.includes("from './Model3DInfoAside'") && m3d.includes("from './useModel3DCompare'"));
+  const m3dAside = read('frontend/src/components/work-surface/Model3DInfoAside.tsx');
+  assert.ok(m3dAside.includes('model3d-scene-source') && m3dAside.includes('SceneConstraintEditor'));
+  const m3dStorage = read('frontend/src/components/work-surface/model3DSurfaceStorage.ts');
+  assert.ok(m3dStorage.includes('discoverLatestScene') && m3dStorage.includes('ASSET_NOTICE_PREFIXES'));
 });
 
 test('影响图登记本包规则，台账与报告落盘', () => {

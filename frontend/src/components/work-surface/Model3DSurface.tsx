@@ -4,115 +4,52 @@ import { dispatchPetriEvent, petriEvents, subscribePetriEvent } from '@/lib/even
 import { StatusBadge } from '@/components/ui/controls/Status';
 import { projectCapabilityAxis } from '@/lib/statusProjection';
 import { fetchModel3DCapability, resolveModel3DScene } from '@/lib/model3dClient';
-import { getApiPrefix, getToken } from '@/lib/authClient';
 import { workspaceFileUrlFor } from '@/lib/previewFileUtils';
 import {
   normalizeScene3DForView,
   sampleScene3D,
   SCENE3D_CONSTRAINT_NOTE_PREFIX,
-  type Scene3DConstraintKind,
   type Scene3DView,
 } from '@/lib/scene3d';
 import {
-  CAD_INPUT_ACCEPT_ATTR,
   MAX_CAD_BYTES,
   MAX_MESH_BYTES,
   cadFormatForPath,
   cadTooLargeMessage,
   meshFormatForPath,
   meshTooLargeMessage,
-  MESH_INPUT_ACCEPT_ATTR,
   type MeshInputFormat,
 } from '@/lib/meshAssets';
 import { importCadAssetAsNode, importMeshAssetAsNode } from '@/lib/model3dAssetImport';
 import type { Model3DCameraApi, Model3DPoint } from './Model3DScene';
 import { Model3DReviewPanel } from './Model3DReviewPanel';
-import { SceneConstraintEditor } from './SceneConstraintEditor';
 import { SketchSpecDialog } from './SketchSpecDialog';
 import { Model3DEditPanel } from './Model3DEditPanel';
 import { Model3DGenerateDialog } from './Model3DGenerateDialog';
 import {
-  compareSceneGeometry,
-  diffSceneSpecs,
   generateCadDrawing,
   readSceneFile,
   type CadDrawingResult,
-  type GeometryCompareResult,
-  type SceneDiff,
 } from '@/lib/sceneEditClient';
 import button from '@/components/ui/controls/button.module.css';
 import styles from './Model3DSurface.module.css';
 import { readStorage, writeStorage } from '@/lib/safeStorage'; // W9-11
+import {
+  ASSET_NOTICE_PREFIXES,
+  discoverLatestScene,
+  readLastOpen,
+  saveLastOpen,
+  type Model3DInitialOpen,
+  type ViewAngle,
+} from './model3DSurfaceStorage';
+import { Model3DSurfaceControls, Model3DSurfaceFileInputs } from './Model3DSurfaceControls';
+import { Model3DInfoAside } from './Model3DInfoAside';
+import { Model3DComparePanel } from './Model3DComparePanel';
+import { useModel3DCompare } from './useModel3DCompare';
 
 const Model3DScene = React.lazy(() =>
   import('./Model3DScene').then((module) => ({ default: module.Model3DScene }))
 );
-
-type ViewAngle = 'iso' | 'front' | 'top' | 'side' | 'camera';
-const VIEWS: Array<{ id: ViewAngle; label: string }> = [
-  { id: 'iso', label: '等轴' },
-  { id: 'front', label: '前' },
-  { id: 'top', label: '顶' },
-  { id: 'side', label: '侧' },
-];
-// 仅当场景声明了 camera 才出现「机位」按钮（未声明时不提供假机位选项）。
-const DECLARED_CAMERA_VIEW = { id: 'camera' as const, label: '机位' };
-const CONSTRAINT_KIND_LABEL: Record<Scene3DConstraintKind, string> = { align: '对齐', distance: '间距', angle: '转角', mate: '贴合' };
-// 逐节点资产观察（外部 mesh / 基础色贴图）走告警区而非错误条；前缀集中一处，新增资产类别不再漏配。
-const ASSET_NOTICE_PREFIXES = ['mesh_reference_', 'texture_reference_'];
-
-interface Model3DInitialOpen {
-  scenePath?: string;
-  meshPath?: string;
-  jobId?: string;
-  label?: string;
-  nonce: number;
-}
-
-const LAST_OPEN_KEY_PREFIX = 'petri.model3d.lastOpen.';
-
-function lastOpenKey(projectId: string): string {
-  return `${LAST_OPEN_KEY_PREFIX}${projectId}`;
-}
-
-function readLastOpen(projectId: string): { scenePath?: string; meshPath?: string } | null {
-  try {
-    const raw = readStorage(lastOpenKey(projectId));
-    if (!raw) return null;
-    const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return null;
-    const record = parsed as { scenePath?: unknown; meshPath?: unknown };
-    const scenePath = typeof record.scenePath === 'string' && record.scenePath ? record.scenePath : undefined;
-    const meshPath = typeof record.meshPath === 'string' && record.meshPath ? record.meshPath : undefined;
-    return scenePath || meshPath ? { scenePath, meshPath } : null;
-  } catch {
-    return null;
-  }
-}
-
-function saveLastOpen(projectId: string, value: { scenePath?: string; meshPath?: string }): void {
-  try { writeStorage(lastOpenKey(projectId), JSON.stringify(value)); } catch { /* storage unavailable */ }
-}
-
-/** 项目 model3d/ 下最新的 SceneSpec（只读发现；找不到就保持空态，不猜别处）。 */
-async function discoverLatestScene(projectId: string): Promise<string | null> {
-  try {
-    const token = getToken();
-    const resp = await fetch(`${getApiPrefix()}/workspaces/${encodeURIComponent(projectId)}/tree?prefix=model3d%2F`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-    });
-    const data: unknown = await resp.json();
-    const record = data && typeof data === 'object' ? data as Record<string, unknown> : {};
-    const entries = Array.isArray(record.entries) ? record.entries as Array<Record<string, unknown>> : [];
-    const scenes = entries.filter((entry) => entry && entry.type === 'file'
-      && typeof entry.name === 'string' && entry.name.toLowerCase().endsWith('.scene3d.json'));
-    scenes.sort((a, b) => Number(b.modifiedAt || 0) - Number(a.modifiedAt || 0));
-    const newest = scenes[0];
-    return newest ? `model3d/${String(newest.name)}` : null;
-  } catch {
-    return null;
-  }
-}
 
 export function Model3DSurface({ projectId = null, initialOpen = null, active = true }: {
   projectId?: string | null;
@@ -123,6 +60,16 @@ export function Model3DSurface({ projectId = null, initialOpen = null, active = 
 }): React.ReactElement {
   const [view, setView] = React.useState<Scene3DView | null>(null);
   const [viewAngle, setViewAngle] = React.useState<ViewAngle>('iso');
+  const {
+    compareError,
+    compareScene,
+    compareDiff,
+    geometryDiff,
+    geometryError,
+    onCompareFile,
+    compareGeometry,
+    closeCompare,
+  } = useModel3DCompare(view);
   const [error, setError] = React.useState<string | null>(null);
   const [warnings, setWarnings] = React.useState<string[]>([]);
   const [capability, setCapability] = React.useState<Awaited<ReturnType<typeof fetchModel3DCapability>> | null>(null);
@@ -181,11 +128,6 @@ export function Model3DSurface({ projectId = null, initialOpen = null, active = 
       return [];
     }
   });
-  const [compareScene, setCompareScene] = React.useState<Scene3DView['scene'] | null>(null);
-  const [compareDiff, setCompareDiff] = React.useState<SceneDiff | null>(null);
-  const [geometryDiff, setGeometryDiff] = React.useState<GeometryCompareResult | null>(null);
-  const [geometryError, setGeometryError] = React.useState<string | null>(null);
-  const [compareError, setCompareError] = React.useState<string | null>(null);
   const cameraApiRef = React.useRef<Model3DCameraApi | null>(null);
   const compareFileRef = React.useRef<HTMLInputElement | null>(null);
   const fileRef = React.useRef<HTMLInputElement | null>(null);
@@ -494,26 +436,24 @@ export function Model3DSurface({ projectId = null, initialOpen = null, active = 
     }
   };
 
-  const onCompareFile = async (file: File | undefined) => {
-    if (!file) return;
-    setCompareError(null);
-    if (!view) {
-      setCompareError('请先加载一个基准 SceneSpec，再选择对比模型。');
-      return;
-    }
-    try {
-      const normalized = normalizeScene3DForView(JSON.parse(await file.text()));
-      if (!normalized.ok) {
-        setCompareError(normalized.errors.join('；'));
-        return;
-      }
-      setCompareScene(normalized.view.scene);
-      setGeometryDiff(null);
-      setGeometryError(null);
-      setCompareDiff(await diffSceneSpecs(view.scene, normalized.view.scene));
-    } catch (caught) {
-      setCompareError(caught instanceof Error ? caught.message : 'compare_failed');
-    }
+  const onRenderCheck = () => {
+    const capture = snapshotApiRef.current?.capture;
+    const png = capture ? capture() : null;
+    if (!png) { setError('渲染回验失败：快照不可用（画布污染或未就绪）'); return; }
+    const spec = view?.scene as { parameters?: Record<string, unknown>; nodes?: Array<{ id?: string }> } | undefined;
+    const params = spec?.parameters ? Object.entries(spec.parameters).map(([k, v]) => `${k}=${String(v)}`).join(', ') : '';
+    const nodes = spec?.nodes ? spec.nodes.map((n) => `#${n.id ?? '?'}`).join(' ') : '';
+    dispatchPetriEvent(petriEvents.composerAttachImage, { dataUrl: png, name: `model3d-render-check-${Date.now()}.png` });
+    dispatchPetriEvent(petriEvents.copilotAsk, {
+      prompt: [
+        `3D 渲染回验请求（SceneSpec ${sceneSourcePath || 'model3d/scene.scene3d.json'}，快照见图片附件）：`,
+        `当前参数：${params || '（无）'}；节点：${nodes || '（无）'}。`,
+        '请用 model3d_inspect 读取该场景文件结构，对照渲染意图逐条核对（几何/材质/约束求解是否自洽）；',
+        '发现可疑处先用 model3d_propose 说方案，我确认后再 apply。',
+      ].join('\n'),
+    });
+    setError(null);
+    setAssetNotice?.('已把渲染回验快照与判据放进会话输入框');
   };
 
   return (
@@ -596,28 +536,13 @@ export function Model3DSurface({ projectId = null, initialOpen = null, active = 
         <button type="button" className={button.ghost} disabled={!view} onClick={() => compareFileRef.current?.click()}>
           对比 SceneSpec
         </button>
-        <input
-          ref={compareFileRef}
-          type="file"
-          accept=".json,.scene3d.json"
-          hidden
-          onChange={(event) => { void onCompareFile(event.target.files?.[0]); event.target.value = ''; }}
-        />
-        <input
-          ref={fileRef}
-          type="file"
-          data-testid="model3d-file-input"
-          accept={`.json,.scene3d.json,${MESH_INPUT_ACCEPT_ATTR}`}
-          hidden
-          onChange={(event) => { void onFile(event.target.files?.[0]); event.target.value = ''; }}
-        />
-        <input
-          ref={assetFileRef}
-          type="file"
-          data-testid="model3d-asset-input"
-          accept={`${MESH_INPUT_ACCEPT_ATTR},${CAD_INPUT_ACCEPT_ATTR}`}
-          hidden
-          onChange={(event) => { void onAssetFile(event.target.files?.[0]); event.target.value = ''; }}
+        <Model3DSurfaceFileInputs
+          compareFileRef={compareFileRef}
+          fileRef={fileRef}
+          assetFileRef={assetFileRef}
+          onCompareFile={onCompareFile}
+          onFile={onFile}
+          onAssetFile={onAssetFile}
         />
       </header>
 
@@ -654,193 +579,45 @@ export function Model3DSurface({ projectId = null, initialOpen = null, active = 
               />
             </React.Suspense>
           )}
-          <div className={styles.tools} role="group" aria-label="3D 测量与视角">
-            <button
-              type="button"
-              className={button.ghost}
-              data-action="model3d-render-check"
-              disabled={!view}
-              title="渲染回验：当前视口渲染成 PNG 快照 + 判据放进会话（图片附件 + prompt）"
-              onClick={() => {
-                const capture = snapshotApiRef.current?.capture;
-                const png = capture ? capture() : null;
-                if (!png) { setError('渲染回验失败：快照不可用（画布污染或未就绪）'); return; }
-                const spec = view?.scene as { parameters?: Record<string, unknown>; nodes?: Array<{ id?: string }> } | undefined;
-                const params = spec?.parameters ? Object.entries(spec.parameters).map(([k, v]) => `${k}=${String(v)}`).join(', ') : '';
-                const nodes = spec?.nodes ? spec.nodes.map((n) => `#${n.id ?? '?'}`).join(' ') : '';
-                dispatchPetriEvent(petriEvents.composerAttachImage, { dataUrl: png, name: `model3d-render-check-${Date.now()}.png` });
-                dispatchPetriEvent(petriEvents.copilotAsk, {
-                  prompt: [
-                    `3D 渲染回验请求（SceneSpec ${sceneSourcePath || 'model3d/scene.scene3d.json'}，快照见图片附件）：`,
-                    `当前参数：${params || '（无）'}；节点：${nodes || '（无）'}。`,
-                    '请用 model3d_inspect 读取该场景文件结构，对照渲染意图逐条核对（几何/材质/约束求解是否自洽）；',
-                    '发现可疑处先用 model3d_propose 说方案，我确认后再 apply。',
-                  ].join('\n'),
-                });
-                setError(null);
-                setAssetNotice?.('已把渲染回验快照与判据放进会话输入框');
-              }}
-            >
-              回验
-            </button>
-            <button
-              type="button"
-              className={`${button.ghost}${measureMode ? ` ${styles.viewActive}` : ''}`}
-              aria-pressed={measureMode}
-              disabled={!view && !modelUrl}
-              onClick={() => { setMeasureMode((active) => !active); setMeasurePoints([]); }}
-            >
-              测量
-            </button>
-            {measurePoints.length > 0 ? (
-              <button type="button" className={button.ghost} onClick={() => setMeasurePoints([])}>清除测量</button>
-            ) : null}
-            <button type="button" className={button.ghost} disabled={!view && !modelUrl} onClick={saveBookmark}>保存视角</button>
-            <button type="button" className={button.ghost} disabled={!view && !modelUrl} onClick={captureScreenshot}>截图</button>
-          </div>
-          <div className={styles.viewSwitch} role="group" aria-label="3D 视角">
-            {(view?.scene.camera ? [...VIEWS, DECLARED_CAMERA_VIEW] : VIEWS).map((entry) => (
-              <button
-                key={entry.id}
-                type="button"
-                className={`${button.ghost}${viewAngle === entry.id ? ` ${styles.viewActive}` : ''}`}
-                aria-pressed={viewAngle === entry.id}
-                disabled={!view && !modelUrl}
-                onClick={() => setViewAngle(entry.id)}
-              >
-                {entry.label}
-              </button>
-            ))}
-          </div>
-          <span className={styles.unit}>
-            单位 mm · Z-up
-            {measureMode ? ' · 依次点选两个表面点' : ''}
-            {distance !== null ? ` · 测量 ${distance.toFixed(2)} mm` : ''}
-            {selectedNodeId ? ` · 已选 ${selectedNodeId}` : ' · 点选模型选择节点'}
-          </span>
+          <Model3DSurfaceControls
+            view={view}
+            modelUrl={modelUrl}
+            viewAngle={viewAngle}
+            onViewAngleChange={setViewAngle}
+            measureMode={measureMode}
+            measurePoints={measurePoints}
+            distance={distance}
+            selectedNodeId={selectedNodeId}
+            onRenderCheck={onRenderCheck}
+            onToggleMeasure={() => { setMeasureMode((active) => !active); setMeasurePoints([]); }}
+            onClearMeasure={() => setMeasurePoints([])}
+            onSaveBookmark={saveBookmark}
+            onCaptureScreenshot={captureScreenshot}
+          />
         </div>
 
-        <aside className={styles.info}>
-          {error ? <div className={styles.error} role="alert">{error}</div> : null}
-          {warnings.map((warning) => <div key={warning} className={styles.warning}>{warning}</div>)}
-          {assetNotice ? (
-            <div className={styles.notice}>
-              <span>{assetNotice}</span>
-              {cadSource ? (
-                <button type="button" className={button.ghost} disabled={drawingBusy} onClick={() => { void onGenerateDrawing(); }}>
-                  {drawingBusy ? '生成中…' : '生成工程图'}
-                </button>
-              ) : null}
-              {drawingResult?.svgUrl ? (
-                <a className={styles.meta} href={drawingResult.svgUrl} target="_blank" rel="noreferrer">打开工程图</a>
-              ) : null}
-            </div>
-          ) : null}
-          {/* UI-654 — 网格预览没有 SceneSpec 视图，来源独立于场景字段显示 */}
-          {meshSourcePath ? (
-            <p className={styles.meta} data-testid="model3d-mesh-source">
-              {meshSourcePath}（工作区网格 · 仅几何预览）
-            </p>
-          ) : null}
-          {drawingError ? <div className={styles.error} role="alert">{drawingError}</div> : null}
-          {drawingResult ? (
-            <p className={styles.meta}>
-              线框工程图：{drawingResult.svgPath}（{drawingResult.bytes} 字节 · sha256 {drawingResult.svgSha256.slice(0, 12)}…）· 隐藏线已画 / 尺寸链与 GD&T 未包含
-            </p>
-          ) : null}
-          {view ? (
-            <>
-              <section>
-                <h4>场景</h4>
-                <dl className={styles.fields}>
-                  <dt>节点</dt><dd>{view.stats.nodes}</dd>
-                  <dt>参数</dt><dd>{view.stats.parameters}</dd>
-                  <dt>约束</dt><dd>{view.stats.constraints}</dd>
-                  <dt>渲染对象</dt><dd>{canvasInfo?.objects ?? '—'}</dd>
-                  <dt>包围盒 mm</dt><dd>{canvasInfo ? canvasInfo.bounds.map((value) => Math.round(value)).join(' × ') : '—'}</dd>
-                  {/* UI-653 — 从聊天产物卡载入时标出来源：编辑写回的是这份导出快照 */}
-                  {sceneSourcePath ? (
-                    <>
-                      <dt>场景源</dt>
-                      <dd data-testid="model3d-scene-source">
-                        {sceneSourcePath}
-                        {sceneSourcePath.toLowerCase().endsWith('.scene3d.json')
-                          ? '（项目场景）'
-                          : '（本次导出快照 · 只读；参数/约束编辑写入项目 SceneSpec）'}
-                      </dd>
-                    </>
-                  ) : null}
-                </dl>
-              </section>
-              <section>
-                <h4>节点</h4>
-                <div className={styles.nodeList}>
-                  {view.nodes.map((node) => (
-                    <button
-                      key={node.id}
-                      type="button"
-                      className={`${styles.nodeRow}${selectedNodeId === node.id ? ` ${styles.nodeRowSelected}` : ''}`}
-                      aria-pressed={selectedNodeId === node.id}
-                      onClick={() => setSelectedNodeId(selectedNodeId === node.id ? null : node.id)}
-                    >
-                      <span className={styles.nodeName}>{node.id}</span>
-                      <span className={styles.meta}>{node.type}</span>
-                      <span className={styles.nodeDims}>
-                        {node.dimensions
-                          ? Object.entries(node.dimensions).map(([key, value]) => `${key} ${value}`).join(' · ')
-                          : node.source?.path || '—'}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </section>
-              <section>
-                <h4>约束</h4>
-                {view.scene.constraints && view.scene.constraints.length > 0 ? (
-                  <p className={styles.meta}>
-                    {view.scene.constraints.map((constraint) => (constraint.kind === 'mate'
-                      ? `贴合 ${constraint.a}${constraint.aFace || '?'} → ${constraint.b}${constraint.bFace || '?'}${constraint.offset === undefined ? '' : `（offset ${constraint.offset}mm）`}`
-                      : `${CONSTRAINT_KIND_LABEL[constraint.kind]} ${constraint.a}→${constraint.b}（${constraint.axis || '?'}${constraint.value === undefined ? '' : ` ${constraint.value}${constraint.kind === 'angle' ? '°' : 'mm'}`}）`)).join('；')}
-                  </p>
-                ) : (
-                  <p className={styles.meta}>暂无约束。</p>
-                )}
-                {/* P3-03 v2b 第二票 — 约束编辑器：feature 下拉引用特征表，add/remove_constraint 走 scene/apply */}
-                {projectId && (
-                  <SceneConstraintEditor
-                    projectId={projectId}
-                    scene={view.scene}
-                    scenePath={(!snapshotSourceReadOnly && sceneSourcePath)
-                      || view.scene.nodes.find((n) => n.source?.path)?.source?.path
-                      || 'model3d/scene.scene3d.json'}
-                    expectedHash={null}
-                    onSceneUpdated={(updated) => { if (updated) loadStructured(updated); }}
-                  />
-                )}
-              </section>
-              <section>
-                <h4>视角书签</h4>
-                {bookmarks.length === 0 ? <p className={styles.meta}>保存当前相机视角后，可一键恢复。</p> : (
-                  <div className={styles.bookmarks}>
-                    {bookmarks.map((bookmark, index) => (
-                      <button
-                        key={bookmark.id}
-                        type="button"
-                        className={button.ghost}
-                        onClick={() => cameraApiRef.current?.setView(bookmark.position, bookmark.target)}
-                      >
-                        视角 {index + 1}
-                      </button>
-                    ))}
-                    <button type="button" className={button.ghost} onClick={() => persistBookmarks([])}>清除书签</button>
-                  </div>
-                )}
-              </section>
-            </>
-          ) : (
-            <p className={styles.meta}>导入外部 GLB/GLTF/STL/OBJ 后仅显示几何预览（STL/OBJ 单位按文件原值）；STEP/IGES 经 CAD 内核转换为派生网格资产；参数与约束以 SceneSpec 为准。</p>
-          )}
-        </aside>
+        <Model3DInfoAside
+          error={error}
+          warnings={warnings}
+          assetNotice={assetNotice}
+          cadSource={cadSource}
+          drawingBusy={drawingBusy}
+          onGenerateDrawing={() => { void onGenerateDrawing(); }}
+          drawingResult={drawingResult}
+          meshSourcePath={meshSourcePath}
+          drawingError={drawingError}
+          view={view}
+          canvasInfo={canvasInfo}
+          sceneSourcePath={sceneSourcePath}
+          selectedNodeId={selectedNodeId}
+          onSelectNodeId={setSelectedNodeId}
+          projectId={projectId}
+          snapshotSourceReadOnly={snapshotSourceReadOnly}
+          loadStructured={loadStructured}
+          bookmarks={bookmarks}
+          cameraApiRef={cameraApiRef}
+          persistBookmarks={persistBookmarks}
+        />
       </div>
       {reviewOpen && view ? (
         <Model3DReviewPanel
@@ -867,38 +644,15 @@ export function Model3DSurface({ projectId = null, initialOpen = null, active = 
         />
       ) : null}
 
-      {compareError ? <div className={styles.error} role="alert">{compareError}</div> : null}
-      {compareScene && compareDiff ? (
-        <section className={styles.compare} data-testid="model3d-compare-panel">
-          <header className={styles.compareHead}>
-            <strong>SceneSpec 对比</strong>
-            <span className={styles.meta}>{compareDiff.beforeHash.slice(0, 12)} → {compareDiff.afterHash.slice(0, 12)}</span>
-            <button type="button" className={button.ghost} disabled={!projectId} onClick={() => { void compareSceneGeometry({ projectId: projectId || '', before: view?.scene, after: compareScene }).then(setGeometryDiff).catch((caught) => setGeometryError(caught instanceof Error ? caught.message : 'geometry_compare_failed')); }}>几何差异</button>
-            <button type="button" className={button.ghost} onClick={() => { setCompareScene(null); setCompareDiff(null); setGeometryDiff(null); setGeometryError(null); }}>关闭</button>
-          </header>
-          {compareDiff.changed ? (
-            <div className={styles.compareRows}>
-              {compareDiff.parameters.map((item) => (
-                <span key={`param-${item.name}`}>参数 {item.name}：{item.before ?? '∅'} → {item.after ?? '∅'}</span>
-              ))}
-              {compareDiff.nodes.map((item) => (
-                <span key={`node-${item.id}`}>节点 {item.id}：{item.status}{item.fields.length ? `（${item.fields.join('、')}）` : ''}</span>
-              ))}
-              {compareDiff.constraints.added.length > 0 ? <span>新增约束 {compareDiff.constraints.added.length}</span> : null}
-              {compareDiff.constraints.removed.length > 0 ? <span>移除约束 {compareDiff.constraints.removed.length}</span> : null}
-            </div>
-          ) : <p className={styles.meta}>两个 SceneSpec 的语义一致。</p>}
-          {geometryError ? <p className={styles.error} role="alert">{geometryError}</p> : null}
-          {geometryDiff ? (
-            <div className={styles.compareRows} data-testid="model3d-geometry-diff">
-              <span>对象 {geometryDiff.before.objects} → {geometryDiff.after.objects}（Δ {geometryDiff.deltas.objects ?? '—'}）</span>
-              <span>三角面 {geometryDiff.before.triangles} → {geometryDiff.after.triangles}（Δ {geometryDiff.deltas.triangles ?? '—'}）</span>
-              <span>体积 mm³ {geometryDiff.before.totalVolumeMm3 ?? '—'} → {geometryDiff.after.totalVolumeMm3 ?? '—'}（Δ {geometryDiff.deltas.totalVolumeMm3 ?? '—'}）</span>
-              <span>包围盒 {geometryDiff.before.boundsMm ? `${geometryDiff.before.boundsMm.x}×${geometryDiff.before.boundsMm.y}×${geometryDiff.before.boundsMm.z}` : '—'} → {geometryDiff.after.boundsMm ? `${geometryDiff.after.boundsMm.x}×${geometryDiff.after.boundsMm.y}×${geometryDiff.after.boundsMm.z}` : '—'}（Δ {geometryDiff.deltas.boundsMm ? `${geometryDiff.deltas.boundsMm.x ?? '—'}×${geometryDiff.deltas.boundsMm.y ?? '—'}×${geometryDiff.deltas.boundsMm.z ?? '—'}` : '—'}）</span>
-            </div>
-          ) : null}
-        </section>
-      ) : null}
+      <Model3DComparePanel
+        compareError={compareError}
+        compareScene={compareScene}
+        compareDiff={compareDiff}
+        geometryDiff={geometryDiff}
+        geometryError={geometryError}
+        onCompareGeometry={() => compareGeometry(projectId)}
+        onClose={closeCompare}
+      />
       {sketchOpen ? <SketchSpecDialog onClose={() => setSketchOpen(false)} /> : null}
       {generateOpen && view && projectId ? (
         <Model3DGenerateDialog

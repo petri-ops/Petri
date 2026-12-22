@@ -492,7 +492,8 @@ const EXPECTED_CONSUMPTION = {
   'host-runtime': { server: 1 },
   'host-sdk': { server: 1 },
   'host-tools': { server: 2 },
-  kernel: { 'frontend/src': 2, server: 80 },
+  // LARGE-FILE-OPT W2B（2026-12-22）：result-contracts-selection.js（canonical-json）+ knowledge-space-search.js（embedding-dim-guard）拆出后各 +1 消费文件 → kernel server 80→82。
+  kernel: { 'frontend/src': 2, server: 82 },
   'kernel-adapters': { server: 48, libs: 3 },
   'kernel-cli': { server: 1 },
   'kernel-sdk-ts': { server: 1 },

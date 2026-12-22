@@ -1,9 +1,10 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改）；深度说明见 [`handoff-2026-12-22.md`](./handoff-2026-12-22.md)。
-> 生成时间：2026-12-22 · HEAD：`02eb47cc1` · 分支：`main` · 工作树：有 18 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-22 · HEAD：`6d9fd7a9c` · 分支：`main` · 工作树：有 60 个未提交改动（closeout 后提交）
 
 ## 最近完成（来自 AUDIT-LOG）
+- **2026-12-22 · LARGE-FILE-OPT-W2B-2026-12-22** — LARGE-FILE-OPT W2B 续波（大文件拆分 wave-2b · A 类 11 文件）：后端 7（artifact-profiles 701→441 / result-contracts 721→524 / result-selection-tools 742→617 / agent-loop-control 713→586 / registry…
 - **2026-12-22 · HANDOFF-AUTO-2026-12-22** — HANDOFF-AUTO-2026-12-22 收口（收口自动交接）：scripts/handoff-auto.mjs 挂 npm run closeout 末尾自动重写 docs/handoff-current.md（最近完成/活跃计划未完成项/最近提交；幂等）；skill/checklist 补 handoff:auto；HK-01 5/5 + clo…
 - **2026-12-22 · HANDOFF-2026-12-22** — HANDOFF-2026-12-22 交接文档落档：docs/handoff-2026-12-22.md（registry active + README 入口）；覆盖现状、wave-2 剩余 17 文件分类、每批收口流程、命令/踩坑、最小启动提示词。
 - **2026-12-22 · LARGE-FILE-OPT-W2A-2026-12-22** — LARGE-FILE-OPT W2A 续波（wave-2a · 2/19）：svg-ops.js 800→461（+svg-parse 383）；methods-export.js 730→71（+pack/methods-export-report 681）；台账 13 拆分 / 17 余 wave-2；HK-01 5/5 + 定向 47/47 + cl…
@@ -11,22 +12,18 @@
 - **2026-12-22 · LARGE-FILE-OPT-2026-12-22** — LARGE-FILE-OPT-2026-12-22 收口（大文件拆分 wave-1）：全量 128 个 >500 行盘点；11 个 >700 行文件拆到 <700（新增 22 模块最大 521）；19 wave-2 / 23 CSS 保留 / 75 观察；HK-01 5/5 + 前端 106/106 + checkjs 1650/1663 + code-s…
 - **2026-12-22 · CODE-VOLUME-PHASE2-2026-12-22** — CODE-VOLUME-PHASE2-2026-12-22 收口（历史资产清理 9 文件 · 轻量包）：owner 选 C → 先归档（tar.gz 41,008 B + manifest 9 条 sha256/git blob/恢复命令，基线 12cf2ab39）→ 删除 9 个非活跃文件（3,347 行）；impact-map 同步 3 规则 + 新增…
 - **2026-12-21 · VENDOR-LAYOUT-2026-12-21** — VENDOR-LAYOUT-2026-12-21 收口（host/packages → vendor/）：owner 2026-12-21 裁决按 vendor 处理（7 包真实依赖以后逐个核对再拆解）→ vendor/ 19 包级符号链接 + README + VENDORED.lock.json；7 pin packagesDir→vendor；436…
-- **2026-12-21 · CLOSING-PLAN-P3** — CLOSING-PLAN Phase 3 余项处置确认（owner 按建议）：B2 维持观察 / 视觉逐屏改版 先给方向否则不做 / 设置 B1b 暂不立项 / BIO-7·PL-7 维持候选池；living plan 两行 + CLOSING-PLAN P3-2/3/5/6 状态归位；零代码改动。
 
 ## 活跃计划与未完成项（来自 DOC-REGISTRY active 计划）
 ### [HANDOFF-2026-12-22](./handoff-2026-12-22.md)
-- 1256 · server/agent-tools/learning.js · tool_run_tool / _executeRunTool 与 suggest/review 工具分组（共享 helper 先外迁避免环）
-- 977 · frontend/src/components/workspace-panels/LeftPanel.tsx · 子组件拆 LeftPanelParts.tsx（类型先外迁，避免环）
-- 922 · frontend/src/components/work-surface/Model3DSurface.tsx · storage helpers + 子组件
-- 880 · server/helpers/knowledge-space.js · chunk/embed/search 段外迁（注意 db/sqlite 依赖注入）
-- 747 · frontend/src/components/svg-editor/SvgEditorCanvas.tsx · 渲染/事件 hook
-- 742 · server/packs/result/result-selection-tools.js · selection 工具 helper 分组
-- 727 · frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx · 预览子组件
-- 721 · server/domain/result-contracts.js · 契约常量/校验函数
-- 713 · server/helpers/agent/agent-loop-control.js · 控制 helper
-- 703 · server/agent-tools/registry.js · 工具注册/契约分组
-- 701 · server/domain/artifact-profiles.js · profile 常量/校验
 - frontend/src/components/svg-editor/SvgEditorViewer.tsx 1727（helper 段 + SelectedSummary + 主组件 JSX 分区）
+- frontend/src/pages/project-workspace/RightFileTree.tsx 1079（树节点子组件 + 文件操作 hook）
+- src/main.js 1037（Electron 启动 bootstrap，main() 巨型）
+- server/agent-runner.js 972（runAgentLoop 单函数）
+- server/loop-orchestrator.js 959（runLoop 单函数）
+- server/mcp/registry/run-plugin-script.js 912（_runPluginScript 单函数）
+- 23 个 CSS >500（级联/视觉风险 + 不减行，保留）
+- 75 个 500–700 行文件（未超阈值，观察）
+- .d.ts（生成声明）
 
 ### [REMAINING-WORK-PLAN-2026-11-23](./remaining-work-plan-2026-11-23.md)
 - BLOCK-520 OB-001/004/007 → OB-002/003/005 → OB-008/009 · P0 让失败可见 → P1 链路可追/状态可量 → P2 控制闭环；逐波发令、单工作包串行，第 9 项外部监督器 C 已落 + A-会话级 L2 已落（2026-11-25）、L3 永久不做 · P0 S~M / P1 M / P2 M+待裁 · docs/block520-harness-observability-plan.md（含 §1 核码纠偏）；acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md（pending_user_ruling）
@@ -59,7 +56,7 @@
 其他 active 文档（无自动提取项，按需阅读）：`docs/g0-living-foundation-plan.md`、`docs/next-steps-roadmap.md`
 
 ## 最近提交
+- 6d9fd7a9c FEAT: HANDOFF-AUTO-2026-12-22 — 收口自动交接（closeout 末尾自动重写 handoff-current）
 - 02eb47cc1 DOC: HANDOFF-2026-12-22 — 交接文档落档（自包含续接 / wave-2 剩余 17 文件）
 - 5bdfda87a REFACTOR: LARGE-FILE-OPT W2A — 大文件拆分 wave-2a（svg-ops / methods-export 2/19）
 - e22669741 CHORE: ROOT-LAYOUT-2026-12-22 — 根目录架构归类 P0+P1（model3d/data 清理 + icons→build/icons）
-- 356ee3ad5 REFACTOR: LARGE-FILE-OPT-2026-12-22 — 大文件拆分 wave-1（11 文件拆到 <700 行 · 全量 128 文件台账）

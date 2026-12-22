@@ -31,40 +31,11 @@ import {
   smoothAnchor,
 } from './svgPathNodes';
 import styles from './SvgEditorViewer.module.css';
-import button from '../ui/controls/button.module.css';
-import type { DrawTool } from './svgEditorInspector';
+import { SvgCanvasSelectionActions } from './SvgCanvasSelectionActions';
+import { SvgCanvasNodeOverlay } from './SvgCanvasNodeOverlay';
+import { DRAG_THRESHOLD, CanvasProps, OverlayBox } from './svgEditorCanvasTypes';
 
-export interface CanvasProps {
-  markup: string;
-  scale: number;
-  selected: Set<string>;
-  /** 宿主共享的画布容器引用（宿主需要用同一 DOM 读回序列化视图 / 做结构命令）。 */
-  hostRef: React.MutableRefObject<HTMLDivElement | null>;
-  onSelectionChange: (next: Set<string>) => void;
-  onOpsCommitted: (ops: SvgOp[], opts?: { keepSelection?: boolean }) => void;
-  /** W3 绘制工具：非 select 时指针拖拽产生新元素（SVG 用户坐标）。 */
-  tool: DrawTool;
-  onDrawBox: (box: Box) => void;
-  /** 切片2 基础钢笔：点列落定 → insert op（宿主负责 commit + 回选择工具）。 */
-  onPenCommit: (op: SvgOp) => void;
-  /** 诚实拒绝/提示通道（M 锚不可删、d 含不支持命令等）。 */
-  onNotice?: (msg: string) => void;
-  /** 切片3 图片嵌入：拖图进画布（宿主校验+嵌入）。 */
-  onEmbedImage?: (file: File) => void;
-  /** 切片6 提案幽灵：agent propose 的 previewMarkup（半透明叠加，与画布同 scale 对齐）。 */
-  proposalMarkup?: string | null;
-  /** P1.1 选区浮动工具条：选择工具且有选区时渲染；动作语义由宿主分发（与属性面板动作行同源）。 */
-  onSelectionAction?: (action: 'delete' | 'duplicate' | 'ask' | 'text') => void;
-  /** P2.1 版本对比：修订版 markup 洋葱皮叠加（透明度由宿主滑杆控制）。 */
-  compareMarkup?: string | null;
-  compareOpacity?: number;
-}
-
-interface OverlayBox extends Box {
-  key: string;
-}
-
-const DRAG_THRESHOLD = 3;
+export type { CanvasProps } from './svgEditorCanvasTypes';
 
 export function SvgEditorCanvas({ markup, scale, selected, hostRef, onSelectionChange, onOpsCommitted, tool, onDrawBox, onPenCommit, onNotice, onEmbedImage, proposalMarkup, onSelectionAction, compareMarkup, compareOpacity }: CanvasProps) {
   const [boxes, setBoxes] = React.useState<OverlayBox[]>([]);
@@ -632,93 +603,24 @@ export function SvgEditorCanvas({ markup, scale, selected, hostRef, onSelectionC
             style={{ left: hoverBox.x, top: hoverBox.y, width: hoverBox.width, height: hoverBox.height }}
           />
         ) : null}
-        {tool === 'select' && boxes.length > 0 && onSelectionAction ? (() => {
-          const left = Math.min(...boxes.map((b) => b.x));
-          const right = Math.max(...boxes.map((b) => b.x + b.width));
-          const top = Math.min(...boxes.map((b) => b.y));
-          const bottom = Math.max(...boxes.map((b) => b.y + b.height));
-          const flip = top < 34; // 贴顶时翻到选区下方
-          return (
-            <div
-              className={styles.selectionActions}
-              data-testid="svg-editor-selection-actions"
-              style={{ left: (left + right) / 2, top: flip ? bottom + 8 : top - 32 }}
-            >
-              <button type="button" className={button.ghost} data-action="sel-copy" onPointerDown={(e) => e.stopPropagation()} onClick={() => onSelectionAction('duplicate')}>复制</button>
-              <button type="button" className={button.ghost} data-action="sel-text" onPointerDown={(e) => e.stopPropagation()} onClick={() => onSelectionAction('text')}>文字</button>
-              <button type="button" className={button.ghost} data-action="sel-ask" onPointerDown={(e) => e.stopPropagation()} onClick={() => onSelectionAction('ask')}>问 agent</button>
-              <button type="button" className={button.ghost} data-action="sel-delete" onPointerDown={(e) => e.stopPropagation()} onClick={() => onSelectionAction('delete')}>删除</button>
-            </div>
-          );
-        })() : null}
+        {tool === 'select' && boxes.length > 0 && onSelectionAction ? (
+          <SvgCanvasSelectionActions boxes={boxes} onSelectionAction={onSelectionAction} />
+        ) : null}
         {rubber ? (
           <div className={styles.rubber} style={{ left: rubber.x, top: rubber.y, width: rubber.width, height: rubber.height }} />
         ) : null}
-        {tool === 'node' && nodeTarget && nodeSegs && !nodeUnsupported ? (() => {
-          const anchors = anchorsOf(nodeSegs);
-          const displaySegs = nodePreviewD ? (parsePathD(nodePreviewD) || nodeSegs) : nodeSegs;
-          const toHost = (p: PathPoint) => userToHost(p.x, p.y);
-          const actionsAnchor = anchors.find((a) => a.index === activeAnchor) || anchors[0] || null;
-          const at = actionsAnchor ? toHost(actionsAnchor.pos) : null;
-          return (
-            <>
-              <svg className={styles.nodeOverlaySvg} data-testid="svg-editor-node-overlay">
-                {displaySegs.map((seg, i) => {
-                  if (seg.cmd !== 'C') return null;
-                  const p0 = i > 0 && displaySegs[i - 1].cmd !== 'Z'
-                    ? displaySegs[i - 1].pts[displaySegs[i - 1].pts.length - 1]
-                    : { x: 0, y: 0 };
-                  const h1 = toHost(seg.pts[0]); const h2 = toHost(seg.pts[1]);
-                  const e0 = toHost(p0); const e1 = toHost(seg.pts[2]);
-                  if (!h1 || !h2 || !e0 || !e1) return null;
-                  return (
-                    <g key={`h${i}`}>
-                      <line className={styles.handleLine} x1={e0.x} y1={e0.y} x2={h1.x} y2={h1.y} />
-                      <line className={styles.handleLine} x1={e1.x} y1={e1.y} x2={h2.x} y2={h2.y} />
-                      <circle
-                        className={styles.nodeHandle} data-testid="svg-editor-node-handle"
-                        cx={h1.x} cy={h1.y} r={4}
-                        onPointerDown={(e) => beginNodeDrag(e, { kind: 'handle', segIndex: i, which: 1 })}
-                        onPointerMove={nodeDragMove}
-                        onPointerUp={nodeDragEnd}
-                      />
-                      <circle
-                        className={styles.nodeHandle} data-testid="svg-editor-node-handle"
-                        cx={h2.x} cy={h2.y} r={4}
-                        onPointerDown={(e) => beginNodeDrag(e, { kind: 'handle', segIndex: i, which: 2 })}
-                        onPointerMove={nodeDragMove}
-                        onPointerUp={nodeDragEnd}
-                      />
-                    </g>
-                  );
-                })}
-                {anchors.map((a) => {
-                  const pos = toHost(a.pos);
-                  if (!pos) return null;
-                  return (
-                    <circle
-                      key={`a${a.index}`}
-                      className={a.index === activeAnchor ? styles.nodeAnchorActive : styles.nodeAnchor}
-                      data-testid="svg-editor-node-anchor"
-                      cx={pos.x} cy={pos.y} r={5}
-                      onPointerDown={(e) => beginNodeDrag(e, { kind: 'anchor', anchorIndex: a.index })}
-                      onPointerMove={nodeDragMove}
-                      onPointerUp={nodeDragEnd}
-                    />
-                  );
-                })}
-              </svg>
-              <div
-                className={styles.nodeActions}
-                style={at ? { left: at.x + 12, top: at.y - 16 } : undefined}
-              >
-                <button type="button" className={button.ghost} data-action="node-insert" onPointerDown={(e) => e.stopPropagation()} onClick={() => nodeAction('insert')}>加点</button>
-                <button type="button" className={button.ghost} data-action="node-delete" onPointerDown={(e) => e.stopPropagation()} onClick={() => nodeAction('delete')}>删点</button>
-                <button type="button" className={button.ghost} data-action="node-smooth" onPointerDown={(e) => e.stopPropagation()} onClick={() => nodeAction('smooth')}>平滑</button>
-              </div>
-            </>
-          );
-        })() : null}
+        {tool === 'node' && nodeTarget && nodeSegs && !nodeUnsupported ? (
+          <SvgCanvasNodeOverlay
+            nodeSegs={nodeSegs}
+            nodePreviewD={nodePreviewD}
+            activeAnchor={activeAnchor}
+            toHost={(p) => userToHost(p.x, p.y)}
+            onNodeAction={nodeAction}
+            onBeginNodeDrag={beginNodeDrag}
+            onNodeDragMove={nodeDragMove}
+            onNodeDragEnd={nodeDragEnd}
+          />
+        ) : null}
         {tool === 'node' && nodeUnsupported ? (
           <div className={styles.nodeUnsupported} data-testid="svg-editor-node-unsupported">
             该 path 的 d 含不支持的命令（仅支持 M/L/H/V/C/Z 绝对坐标），节点编辑不可用

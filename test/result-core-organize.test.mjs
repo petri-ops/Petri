@@ -71,7 +71,8 @@ test('两个零引用死文件已删除', () => {
 test('pack 与工具分类：packs/result 在场，result-studio 旧名退场', () => {
   assert.ok(exists('server/packs/result'), 'packs/result 在场');
   assert.ok(!exists('server/packs/result-studio'), 'packs/result-studio 不存在');
-  const registry = read('server/agent-tools/registry.js');
+  // registry 拆分（LARGE-FILE-OPT W2B）：分类/契约校验原语在 tool-registry-builder.js，扫描面拼接不弱化。
+  const registry = read('server/agent-tools/registry.js') + read('server/agent-tools/tool-registry-builder.js');
   assert.match(registry, /'result',\n/);
   assert.doesNotMatch(registry, /'result-studio',\n/);
   const defs = read('server/agent-tools/tool-defs.js');
