@@ -11,6 +11,7 @@
  */
 
 const dbMod = require('../../db');
+const logger = require('../../logger');
 const db = dbMod.getDatabase();
 const adb = dbMod.getAsyncDatabase ? dbMod.getAsyncDatabase() : null;
 
@@ -53,7 +54,7 @@ function setAgentGlobalPause(paused, byAdminId) {
               ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at`)
     .run(paused ? '1' : '0', now);
   pauseCache = {value: !!paused, ts: Date.now()};
-  console.log('[admin] agent_global_pause=' + (paused ? 'on' : 'off') + ' by ' + (byAdminId || 'unknown'));
+  logger.info('[admin] agent_global_pause=' + (paused ? 'on' : 'off') + ' by ' + (byAdminId || 'unknown'));
 }
 
 async function setAgentGlobalPauseAsync(paused, byAdminId) {
@@ -63,7 +64,7 @@ async function setAgentGlobalPauseAsync(paused, byAdminId) {
               ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at`)
     .run(paused ? '1' : '0', now);
   pauseCache = {value: !!paused, ts: Date.now()};
-  console.log('[admin] agent_global_pause=' + (paused ? 'on' : 'off') + ' by ' + (byAdminId || 'unknown'));
+  logger.info('[admin] agent_global_pause=' + (paused ? 'on' : 'off') + ' by ' + (byAdminId || 'unknown'));
 }
 
 module.exports = {

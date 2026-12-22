@@ -10,6 +10,7 @@
 const fsp = require('fs/promises');
 const fs = require('fs'); // BLOCK-105 P2 — listResidentTasksLocal 用同步 fs API，原文件漏引即 ReferenceError（ESLint 首跑抓真）
 const path = require('path');
+const logger = require('../logger');
 const { assertProjectG0Compatible } = require('../governance/g0-baseline');
 const { SENSITIVE_SEGMENTS } = require('./workspace-tools/constants');
 
@@ -238,11 +239,11 @@ function createWorkspaceTools(options = {}) {
         ? d.getDatabase().prepare('SELECT workspace_kind FROM projects WHERE id = ?').get(projectId)
         : d.getProject(projectId);
       if (process.env.PETRI_BLOCK67_DEBUG) {
-        console.warn('[block67] projectIsSsh projectId=', projectId, 'row=', JSON.stringify(row));
+        logger.warn('[block67] projectIsSsh', { projectId, row });
       }
       return row ? row.workspace_kind === 'ssh' : false;
     } catch (e) {
-      if (process.env.PETRI_BLOCK67_DEBUG) console.warn('[block67] projectIsSsh error:', e.message);
+      if (process.env.PETRI_BLOCK67_DEBUG) logger.warn('[block67] projectIsSsh error', { error: e.message });
       return false;
     }
   }

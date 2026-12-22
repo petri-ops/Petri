@@ -21,6 +21,7 @@
 const fs = require('fs');
 const path = require('path');
 const childProcess = require('child_process');
+const logger = require('../logger');
 const { atomicWriteJson } = require('../../vendor/std/atomic-file');
 const { encryptSecret, decryptSecret } = require('./approval/mcp-env-crypto');
 
@@ -90,7 +91,7 @@ function createCredentialStore(options = {}) {
     try {
       writeFileStore(encryptAll(state.values));
     } catch (e) {
-      console.warn('[credential-store] legacy credential migration failed (fail-open, values remain usable):', e.message);
+      logger.warn('[credential-store] legacy credential migration failed (fail-open, values remain usable)', { error: e.message });
     }
   }
 
@@ -107,7 +108,7 @@ function createCredentialStore(options = {}) {
     }
     const state = readStoreState();
     if (state.error) {
-      console.warn(`[credential-store] 凭据文件${state.error === 'corrupt' ? '损坏' : '不可读'}，按未配置处理（fail-open 读取 / fail-closed 写入）: ${filePath}`);
+      logger.warn(`[credential-store] 凭据文件${state.error === 'corrupt' ? '损坏' : '不可读'}，按未配置处理（fail-open 读取 / fail-closed 写入）: ${filePath}`);
       return '';
     }
     const raw = state.values[id];
@@ -158,7 +159,7 @@ function createCredentialStore(options = {}) {
     }
     const state = readStoreState();
     if (state.error) {
-      console.warn(`[credential-store] 凭据文件${state.error === 'corrupt' ? '损坏' : '不可读'}，跳过删除（文件零触碰）: ${filePath}`);
+      logger.warn(`[credential-store] 凭据文件${state.error === 'corrupt' ? '损坏' : '不可读'}，跳过删除（文件零触碰）: ${filePath}`);
       return;
     }
     if (!Object.prototype.hasOwnProperty.call(state.values, id)) return;

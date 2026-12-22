@@ -18,6 +18,7 @@ const fs = require('node:fs');
 const { readFileSync } = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
+const logger = require('../logger');
 
 const { getStores } = require('./pairing');
 const { sanitizeEngineerIdentity } = require('../domain/engineer-identity');
@@ -224,7 +225,7 @@ function buildMobileGateway({
   const desktopDist = path.join(__dirname, '..', '..', 'frontend', 'dist');
   const desktopIndex = path.join(desktopDist, 'index.html');
   const desktopAvailable = () => fs.existsSync(desktopIndex);
-  console.log(`[mobile-gateway] desktop projection: dist=${desktopDist} available=${desktopAvailable()}`);
+  logger.info(`[mobile-gateway] desktop projection: dist=${desktopDist} available=${desktopAvailable()}`);
 
   app.get('/pair', (req, res) => {
     if (!desktopAvailable()) {
@@ -407,7 +408,7 @@ function buildMobileGateway({
     try {
       if (typeof mountFullRoutes === 'function') mountFullRoutes(app);
     } catch (e) {
-      console.warn('[mobile-gateway] full route registry failed:', e && e.message);
+      logger.warn('[mobile-gateway] full route registry failed', { error: e && e.message });
     }
     const shimArr = [
       '<script>window.__errs=[];window.addEventListener("error",function(e){window.__errs.push(String(e&&e.message||e))});</script>',
@@ -522,12 +523,12 @@ function startMobileGateway({ dataDir, mountRoutes, mountFullRoutes, env = proce
   const config = readConfig(dataDir);
   const { app, stores } = buildMobileGateway({ dataDir, mountRoutes, mountFullRoutes });
   const server = app.listen(port, config.bind, () => {
-    console.log(`📱 [mobile-gateway] listening on ${config.bind}:${port} (LAN: ${(lanAddresses()).join(', ') || 'N/A'})`);
+    logger.info(`[mobile-gateway] listening on ${config.bind}:${port} (LAN: ${(lanAddresses()).join(', ') || 'N/A'})`);
   });
   // BLOCK-162 P2 — agent 任务流 WS 端点（单连接 + 进程内即时推送，/m/api/ws）。
   require('./agent-ws').attachAgentWs(server, { stores });
   server.on('error', (error) => {
-    console.warn(`[mobile-gateway] listen failed on :${port}:`, error.message);
+    logger.warn(`[mobile-gateway] listen failed on :${port}`, { error: error.message });
   });
   return {
     started: true,

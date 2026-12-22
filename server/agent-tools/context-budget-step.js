@@ -11,6 +11,7 @@
  */
 const { estimateRequestTokens, computeContextBreakdown } = require('../helpers/token-estimator');
 const { trimMessagesToBudget } = require('../helpers/message-trimmer');
+const logger = require('../logger');
 
 async function runContextBudgetStep({
   messages,
@@ -200,7 +201,7 @@ ${compactSummaryText}`,
             summaryHead: compactSummaryText ? compactSummaryText.slice(0, 300) : null,
             at: new Date().toISOString(),
           });
-          console.log(`[context-breaker] iter ${iter + 1} trimmed ${result.stats.messagesDropped} messages${compactSummaryText ? ' +summary(CP-5)' : ''}: ${est.total} → ${result.stats.messagesTokensUsed} tokens (ctx ${loopContextWindow})`);
+          logger.info(`[context-breaker] iter ${iter + 1} trimmed ${result.stats.messagesDropped} messages${compactSummaryText ? ' +summary(CP-5)' : ''}: ${est.total} → ${result.stats.messagesTokensUsed} tokens (ctx ${loopContextWindow})`);
         }
       }
     } catch (e) {
@@ -209,7 +210,7 @@ ${compactSummaryText}`,
       try {
         emit({ event: 'trim_skipped', reason: `context_breaker_error: ${e && e.message}`, at: new Date().toISOString() });
       } catch { /* 观测面故障不阻塞主流程 */ }
-      console.log('[context-breaker-error]', e && e.message);
+      logger.warn('[context-breaker-error]', { error: e && e.message });
     }
   }
   return { contextBudgetTrims, contextBudgetHysteresisUntil };

@@ -15,6 +15,7 @@
  */
 
 const dbMod = require('../../db');
+const logger = require('../../logger');
 
 // One-time table create (idempotent — safe to re-run on every server boot)
 let _tableChecked = false;
@@ -122,9 +123,9 @@ async function summarizeMessages(userId, projectId, oldMessages, existingSummary
       result.text,
       oldMessages.length + (existingSummary ? -1 : 0)
     );
-    console.log('[chat-summary] saved for scope', _scopeKey(projectId) || 'global', 'len=', result.text.length);
+    logger.info('[chat-summary] saved', { scope: _scopeKey(projectId) || 'global', len: result.text.length });
   } catch (e) {
-    console.log('[chat-summary-err]', e && e.message);
+    logger.warn('[chat-summary-err]', { error: e && e.message });
   }
 }
 

@@ -17,6 +17,7 @@
  */
 
 const agentTaskStore = require('../agent-task-store');
+const logger = require('../logger');
 const { buildProgressDigest } = require('./agent/agent-progress-digest');
 const {
   classifyDegradableError,
@@ -86,7 +87,7 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
     const { modelGateway } = require('./llm-client');
     const config = typeof deps.gatewayConfig === 'function' ? deps.gatewayConfig() : (deps.gatewayConfig || modelGateway.getConfig());
     profile = resolveTaskFallbackProfile(config, previousProfileId, 'agent');
-  } catch (e) { console.warn('[agent-fallback] 备用 profile 解析失败（按无可用降级处理）:', e && e.message); }
+  } catch (e) { logger.warn('[agent-fallback] 备用 profile 解析失败（按无可用降级处理）', { error: e && e.message }); }
   if (!profile) { outcome.reason = 'no_fallback_profile'; return outcome; }
 
   const originalMessages = Array.isArray(params.messages) ? params.messages : [];
@@ -147,13 +148,13 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
       newTaskId,
       message: `已降级到「${toProfileLabel}」继续执行`,
     });
-  } catch (e) { console.warn('[agent-fallback] 降级通知发送失败（续跑本身不受影响）:', e && e.message); }
+  } catch (e) { logger.warn('[agent-fallback] 降级通知发送失败（续跑本身不受影响）', { error: e && e.message }); }
 
   // 并发槽 + loop 拉起（对齐 resume.js：primary 槽语义）
   const { aiTaskConcurrencyAcquire, aiTaskConcurrencyRelease } = require('./runtime');
   const acquired = aiTaskConcurrencyAcquire(task.user_id || params.userId, newTaskId, { isPrimary: true });
   if (!acquired || acquired.ok === false) {
-    try { agentTaskStore.markAgentTaskFailed(newTaskId, '降级续跑因并发限制未能启动'); } catch (e) { console.error('[agent-fallback] 降级任务终态落库失败（W5-02 同族，留痕交对账器收口）:', e && e.message); }
+    try { agentTaskStore.markAgentTaskFailed(newTaskId, '降级续跑因并发限制未能启动'); } catch (e) { logger.error('[agent-fallback] 降级任务终态落库失败（W5-02 同族，留痕交对账器收口）', { error: e && e.message }); }
     try {
       emit({ event: 'agent_status', phase: 'model_fallback_failed', message: '备用模型续跑因并发限制未能启动，请手动重试' });
     } catch {}

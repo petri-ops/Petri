@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const logger = require('../logger');
 // W7-03 — R 插件子进程 env 不得继承本地请求令牌等敏感值
 const { childEnv } = require('../../libs/libcore/child-env-sanitizer');
 
@@ -41,7 +42,7 @@ function resolveProvisionedBundleLibs(pluginCfg) {
   } catch (e) {
     if (!_warnedProvisioningUnavailable) {
       _warnedProvisioningUnavailable = true;
-      console.warn('[harness] capability provisioning unavailable:', e.message);
+      logger.warn('[harness] capability provisioning unavailable', { error: e.message });
     }
     return [];
   }
@@ -55,7 +56,7 @@ function resolveProvisionedBundleLibs(pluginCfg) {
       const ready = cp.checkCapabilityReady({ capabilityId: bundleId, version });
       if (ready.ready && ready.installDir) dirs.push(ready.installDir);
     } catch (e) {
-      console.warn(`[harness] capability readiness check failed for ${bundleId}:`, e.message);
+      logger.warn(`[harness] capability readiness check failed for ${bundleId}`, { error: e.message });
     }
   }
   return dirs;

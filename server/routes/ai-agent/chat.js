@@ -18,6 +18,7 @@ const agentTaskLifecycle = require('../../../vendor/kernel/agent/agent-task-life
 const path = require('node:path');
 
 const express = require('express');
+const logger = require('../../logger');
 
 // BLOCK-81 P1 — 思考档位归一（中性档位词表与映射内核同源）
 const { normalizeThinkingLevel } = require('../../../vendor/kernel-adapters/providers/thinking-level.js');
@@ -100,7 +101,7 @@ module.exports = {
             }
           } catch (e) {
             // fail-closed 回旧 read_image 路径；留一行诊断便于「勾了视觉却不直发」排查
-            console.warn('[block155] vision inline profile resolve failed:', e && e.message);
+            logger.warn('[block155] vision inline profile resolve failed', { error: e && e.message });
           }
         }
         const { runAgentLoop } = require('../../agent-runner');
@@ -272,7 +273,7 @@ module.exports = {
                   : (Number.isFinite(presetMaxOutput) ? presetMaxOutput : undefined),
               });
             } catch (e) {
-              try { console.warn('[block95-b2] compaction view skipped:', e && e.message); } catch {}
+              try { logger.warn('[block95-b2] compaction view skipped', { error: e && e.message }); } catch {}
             }
           }
         }
@@ -355,7 +356,7 @@ module.exports = {
                 }
               }
             } catch (e) {
-              try { console.warn('[block112] chitchat fast path failed, falling back to agent loop:', e && e.message); } catch {}
+              try { logger.warn('[block112] chitchat fast path failed, falling back to agent loop', { error: e && e.message }); } catch {}
             }
             const loopPromise = runAgentLoop({
               // B1 — 开关开时为后端 DB 拼装版；关时与旧链路逐字同源
@@ -394,7 +395,7 @@ module.exports = {
                 try {
                   agentTaskStore.markAgentTaskFailed(taskId, message);
                 } catch (secondErr) {
-                  console.error(`[w5-02] task ${taskId} 终态落库两次失败（保持 running，交由对账器收口）:`, secondErr && secondErr.message, '| 首错:', firstErr && firstErr.message);
+                  logger.error(`[w5-02] task ${taskId} 终态落库两次失败（保持 running，交由对账器收口）`, { secondError: secondErr && secondErr.message, firstError: firstErr && firstErr.message });
                 }
               }
               try { aiTaskConcurrencyRelease(userId, taskId); } catch {}

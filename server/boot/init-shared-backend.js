@@ -13,6 +13,7 @@
 
 // 执行器注册表
 const { registerExecutor } = require('../compat/executors');
+const logger = require('../logger');
 
 // 存储注册表（libs 共享层）
 const { registerStorage, setActiveStorage, declareStorageCapabilities } = require('../../libs/libcore/storage');
@@ -28,14 +29,14 @@ function initSharedBackend() {
     const { RExecutor } = require('../compat/executors/r-executor');
     registerExecutor(new RExecutor());
   } catch (e) {
-    console.warn('[init] R executor registration failed:', e.message);
+    logger.warn('[init] R executor registration failed', { error: e.message });
   }
 
   try {
     const { PythonExecutor } = require('../compat/executors/py-executor');
     registerExecutor(new PythonExecutor());
   } catch (e) {
-    console.warn('[init] Python executor registration failed:', e.message);
+    logger.warn('[init] Python executor registration failed', { error: e.message });
   }
 
   // ── 注册并激活本地存储适配器 ────────────────────────────────
@@ -45,7 +46,7 @@ function initSharedBackend() {
     declareStorageCapabilities('local', LocalFileStorageCapabilities);
     setActiveStorage('local');
   } catch (e) {
-    console.warn('[init] Local storage registration failed:', e.message);
+    logger.warn('[init] Local storage registration failed', { error: e.message });
   }
 }
 

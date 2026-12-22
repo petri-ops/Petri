@@ -17,6 +17,7 @@ const {
 } = require('../../domain/harness-redline.js');
 // EVO-3 — Verify 频率判据纯函数
 const { judgeFrequency } = require('../../domain/lesson-frequency.js');
+const logger = require('../../logger');
 
 let _cachedDb = null;
 let _writeFailures = 0;
@@ -105,7 +106,7 @@ function upsertLesson(lesson = {}) {
   } catch (err) {
     _writeFailures += 1;
     if (process.env.EVO_DEBUG) {
-      try { console.error('[evo] upsertLesson failed:', err && err.message); } catch { /* 二次抛错豁免 */ }
+      try { logger.error('[evo] upsertLesson failed', { error: err && err.message }); } catch { /* 二次抛错豁免 */ }
     }
     return { ok: false };
   }
@@ -158,7 +159,7 @@ function verifyLessonFrequency(fingerprint = '') {
     return { before, after, decision: judgeFrequency(before, after), ok: true };
   } catch (err) {
     _writeFailures += 1;
-    if (process.env.EVO_DEBUG) { try { console.error('[evo] verifyLessonFrequency failed:', err && err.message); } catch { /* 调试日志自身失败不追加抛错：外层 catch 已计 _writeFailures，失败可见 */ } }
+    if (process.env.EVO_DEBUG) { try { logger.error('[evo] verifyLessonFrequency failed', { error: err && err.message }); } catch { /* 调试日志自身失败不追加抛错：外层 catch 已计 _writeFailures，失败可见 */ } }
     return { before: 0, after: 0, decision: judgeFrequency(0, 0), ok: false };
   }
 }
@@ -180,7 +181,7 @@ function rollbackLesson(fingerprint = '', reasonCode = 'rollback') {
     return { ok: true, changed: info.changes, fingerprint, reason: String(reasonCode) };
   } catch (err) {
     _writeFailures += 1;
-    if (process.env.EVO_DEBUG) { try { console.error('[evo] rollbackLesson failed:', err && err.message); } catch { /* 调试日志自身失败不追加抛错：外层 catch 已计 _writeFailures，失败可见 */ } }
+    if (process.env.EVO_DEBUG) { try { logger.error('[evo] rollbackLesson failed', { error: err && err.message }); } catch { /* 调试日志自身失败不追加抛错：外层 catch 已计 _writeFailures，失败可见 */ } }
     return { ok: false };
   }
 }

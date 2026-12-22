@@ -2,6 +2,7 @@
 
 // A1 静默吞错分级治理：用户可见失败走既有 error-log（BLOCK-520 OB-004 单源），零新依赖。
 const { logError } = require('./helpers/observability/error-log');
+const logger = require('./logger');
 
 /**
  * conversation-adapter.js
@@ -227,8 +228,9 @@ function appendAssistantMessage({
     // but BLOCK-102 P1: silent history loss was undiscoverable. Make it LOUD:
     // structured error log + persist-failed event (frontend may surface
     // "本轮未保存"), and persisted stays false for the caller.
-    console.error('[conversation-adapter] assistant persist failed:',
-      e && e.message ? e.message : e);
+    logger.error('[conversation-adapter] assistant persist failed', {
+      error: e && e.message ? e.message : String(e),
+    });
     persisted = false;
     try {
       if (typeof emitFn === 'function') {
@@ -267,8 +269,9 @@ function appendUserMessage({
     appendMessageToConversation(conversationId, 'user', content, meta, taskId);
   } catch (e) {
     // BLOCK-102 P1 — silent user-message loss was undiscoverable
-    console.error('[conversation-adapter] user persist failed:',
-      e && e.message ? e.message : e);
+    logger.error('[conversation-adapter] user persist failed', {
+      error: e && e.message ? e.message : String(e),
+    });
   }
 }
 
