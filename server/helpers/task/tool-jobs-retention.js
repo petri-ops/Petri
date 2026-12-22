@@ -1,5 +1,7 @@
 'use strict';
 
+const logger = require('../../logger');
+
 /**
  * tool-jobs-retention.js — BLOCK-136（G0-PLATFORM PL-4 机制先行·tool_jobs 保留清扫）。
  *
@@ -86,7 +88,7 @@ function retentionSweep({ db, now = Date.now(), retentionDays, jobsDir = null, p
         // force:true 对不存在的目录静默跳过，无需先 existsSync。
         fs.rmSync(path.join(jobsDir, id), { recursive: true, force: true });
       } catch (e) {
-        console.warn(`tool-jobs-retention: dir cleanup failed id=${id} reason=${e && e.message}`);
+        logger.warn(`tool-jobs-retention: dir cleanup failed id=${id}`, { error: e && e.message });
       }
     }
   }

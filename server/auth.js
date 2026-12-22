@@ -5,6 +5,8 @@
  * and every request runs as the single local administrator.
  */
 
+const logger = require('./logger');
+
 const LOCAL_USER = Object.freeze({
   id: 'local-user',
   username: 'Local User',
@@ -33,7 +35,7 @@ function setupAuthRoutes(app, _db) {
       if (row) permissions = effectivePermissions(row);
       res.json({ status: 'ok', user: { ...LOCAL_USER, permissions } });
     } catch (error) {
-      console.error('[auth/me]', error && error.message);
+      logger.error('[auth/me]', { error: error && error.message });
       res.status(500).json({ status: 'error', error: '获取用户信息失败' });
     }
   });

@@ -1,3 +1,5 @@
+const logger = require('../logger');
+
 const DEFAULT_TERM_GRACE_MS = 5000;
 const DEFAULT_KILL_CONFIRM_MS = 2000;
 const DEFAULT_HARD_TIMEOUT_MS = 30 * 60 * 1000;
@@ -188,7 +190,7 @@ function scheduleHardTimeout({
   db,
   hardTimeoutMs,
   setTimeoutFn = setTimeout,
-  onError = (error) => console.warn('[tools] hard-timeout terminal update failed:', error.message),
+  onError = (error) => logger.warn('[tools] hard-timeout terminal update failed', { error: error.message }),
 }) {
   const timer = setTimeoutFn(() => {
     void enforceHardTimeout({ active, jobId, db, hardTimeoutMs }).catch(onError);

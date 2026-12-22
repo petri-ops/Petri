@@ -6,6 +6,7 @@
  * can keep a consistent async control flow.
  */
 const express = require('express');
+const logger = require('../logger');
 const dbMod = require('../db');
 const adb = dbMod.getAsyncDatabase();
 const {
@@ -145,7 +146,7 @@ module.exports = function mountAdmin(app) {
       await adb.prepare(`INSERT INTO copilot_settings(user_id, agent_paused, updated_at) VALUES (?, ?, ?)
                   ON CONFLICT(user_id) DO UPDATE SET agent_paused=excluded.agent_paused, updated_at=excluded.updated_at`)
         .run(userId, pausedVal, now);
-      console.log('[admin] user-pause user=' + userId + ' paused=' + paused + ' by=' + (req.user && req.user.id));
+      logger.info('[admin] user-pause', { userId, paused, by: req.user && req.user.id });
       res.json({status:'ok'});
     } catch (e) { res.status(500).json({status:'error', error: e.message}); }
   });

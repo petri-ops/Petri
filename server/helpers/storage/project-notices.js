@@ -14,6 +14,8 @@
  * 容量治理：read 通知保留最近 200 条（写入时顺带修剪）；unread 不修剪。
  */
 
+const logger = require('../../logger');
+
 const TTL_PRUNE_KEEP_READ = 200;
 
 function ensureTable(sqlite) {
@@ -45,7 +47,7 @@ function createProjectNoticeStore(sqlite) {
       pruneRead();
       return Number(info.lastInsertRowid) || null;
     } catch (e) {
-      console.warn('[project-notices] insert failed:', e && e.message);
+      logger.warn('[project-notices] insert failed', { error: e && e.message });
       return null;
     }
   }

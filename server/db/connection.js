@@ -7,6 +7,7 @@
 
 const Database = require('better-sqlite3');
 const path = require('path');
+const logger = require('../logger');
 
 // BLOCK-360（NSO-W2-4）路径 precedence 与基础 pragma 单源（与桌面 _db-singleton /
 // migration-runner 同一实现）：PETRI_DB_PATH > PETRI_LOCAL_DATA_DIR/petri.db > 包内旧默认。
@@ -102,7 +103,7 @@ function scheduleAutoBackup(dbHandle, { keep = 7, intervalMs = 24 * 60 * 60 * 10
         try { fs.unlinkSync(path.join(backupDir, oldest)); } catch { /* 清理失败不阻断 */ }
       }
     } catch (e) {
-      console.warn(`[db] auto-backup failed (${trigger}):`, (e && e.message) || e);
+      logger.warn(`[db] auto-backup failed (${trigger})`, { error: (e && e.message) || String(e) });
     }
   };
   void runBackup('boot');

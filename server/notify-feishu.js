@@ -16,6 +16,7 @@
 
 const https = require('https');
 const http = require('http');
+const logger = require('./logger');
 
 // ---- Config (read at first use, refresh per env change is not needed in pm2) ----
 const WEBHOOK_URL = process.env.ALERT_WEBHOOK || '';
@@ -67,12 +68,12 @@ function _send(payload) {
       try {
         const j = JSON.parse(buf);
         if (j.code && j.code !== 0) {
-          console.warn('[notify-feishu] webhook non-success:', j.code, j.msg, '— payload title:', payload.card?.header?.title?.content || '<no card>');
+          logger.warn('[notify-feishu] webhook non-success', { code: j.code, msg: j.msg, title: payload.card?.header?.title?.content || '<no card>' });
         }
       } catch {}
     });
   });
-  req.on('error', (e) => { console.warn('[notify-feishu] send error:', e.message); });
+  req.on('error', (e) => { logger.warn('[notify-feishu] send error', { error: e.message }); });
   req.on('timeout', () => { try { req.destroy(); } catch {} });
   req.write(body);
   req.end();

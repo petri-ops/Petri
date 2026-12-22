@@ -11,6 +11,7 @@
  */
 
 const store = require('../automation-store');
+const logger = require('../../logger');
 
 const DEFAULT_INTERVAL_MS = 10_000;
 const AUTH_TOKEN = process.env.PETRI_LOCAL_REQUEST_TOKEN || ""; // W7-01 每 boot 随机 token
@@ -266,7 +267,7 @@ function startScheduleRunner({ intervalMs = DEFAULT_INTERVAL_MS, baseUrl } = {})
   const tick = () => {
     if (stopped) return;
     void runDueSchedulesOnce({ baseUrl }).catch((error) => {
-      console.warn('[automation-runner] tick failed:', error && error.message ? error.message : error);
+      logger.warn('[automation-runner] tick failed', { error: error && error.message ? error.message : String(error) });
     });
   };
   const timer = setInterval(tick, Math.max(2000, Number(intervalMs) || DEFAULT_INTERVAL_MS));

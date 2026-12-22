@@ -15,6 +15,7 @@
  */
 
 const { ddlOutcome, redactLog } = require('../agent/security-boundaries');
+const logger = require('../../logger');
 
 /**
  * 预期内的「已迁移」错误：列/表/索引已存在。
@@ -71,7 +72,7 @@ function applyDdlStatements({ exec, statements = [], quiet = false } = {}) {
         const message = redactLog(String((error && error.message) || 'ddl failed')).slice(0, 200);
         issues.push({ operation, code: verdict.code, severity: 'error', message });
         if (!quiet) {
-          console.error(`[ddl-migrate] FAILED ${operation} — ${verdict.code}: ${message}`);
+          logger.error(`[ddl-migrate] FAILED ${operation} — ${verdict.code}: ${message}`);
         }
       }
     }

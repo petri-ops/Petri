@@ -16,6 +16,7 @@
  */
 
 const path = require('path');
+const logger = require('../../logger');
 const { pathToFileURL } = require('url');
 const config = require('../../config');
 const pluginLoader = require('../../plugin-loader');
@@ -70,7 +71,7 @@ function availableHarnessManifests() {
     pluginLoader.loadPluginsFromDisk();
     pluginLoader.loadBuiltInPlugins(path.join(desktopRootFromHere(), 'resources', 'built-in-plugins'));
   } catch (error) {
-    console.warn('[harness] refresh plugin manifests failed:', error.message);
+    logger.warn('[harness] refresh plugin manifests failed', { error: error.message });
   }
   return pluginLoader.getAllPluginManifests();
 }

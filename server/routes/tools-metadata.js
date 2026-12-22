@@ -1,4 +1,5 @@
 const express = require('express');
+const logger = require('../logger');
 const fs = require('fs');
 const path = require('path');
 const {
@@ -167,7 +168,7 @@ async function reconcileToolJobArtifacts({ job, db, jobsDir = '' }) {
           .run(nextStatus, nextError || null, JSON.stringify(truth.result), job.id);
       }
     } catch (error) {
-      console.warn('[tools-metadata] artifact truth self-heal failed:', error.message);
+      logger.warn('[tools-metadata] artifact truth self-heal failed', { error: error.message });
     }
   }
   return { result: truth.result, status: nextStatus, error: nextError };

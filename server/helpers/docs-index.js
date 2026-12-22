@@ -7,6 +7,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const logger = require('../logger');
 
 let _docsIndexCache = null;
 let _docsIndexFetchedAt = 0;
@@ -39,7 +40,7 @@ function _readLocalIndex() {
       if (fs.existsSync(p)) {
         const data = JSON.parse(fs.readFileSync(p, 'utf8'));
         if (data && (Array.isArray(data.docs) || Array.isArray(data.blog) || Array.isArray(data.figcode))) {
-          console.log('[docs-index] loaded local from', p);
+          logger.info('[docs-index] loaded local', { path: p });
           return data;
         }
       }
@@ -77,7 +78,7 @@ function fetchDocsIndex() {
         ) {
           _docsIndexCache = data;
           _docsIndexFetchedAt = Date.now();
-          console.log('[docs-index] fetched from', url, 'docs=', data.counts && data.counts.docs);
+          logger.info('[docs-index] fetched', { url, docs: data.counts && data.counts.docs });
           return data;
         }
       } catch {

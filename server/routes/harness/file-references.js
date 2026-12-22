@@ -22,6 +22,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const logger = require('../../logger');
 const express = require('express');
 const db = require('../../db');
 const {
@@ -201,7 +202,7 @@ module.exports = {
             if (matches.length === 0 || matches.length > 1) ambiguousWorkspaceNames.add(name);
           }
           if (workspaceBareFilenameNames.size > 0) {
-            console.log(
+            logger.info(
               `[file-references] project=${projectId} scanned=${workspaceIndexStats.visited} skipped=${workspaceIndexStats.skipped} maxEntries=${workspaceIndexStats.maxEntries} hits=${[...workspaceBareFilenameNames].filter((name) => (workspaceFileNameIndex.get(name) || []).length === 1).length} missingOrAmbiguous=${[...ambiguousWorkspaceNames].join(',')}`,
             );
           }

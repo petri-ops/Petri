@@ -17,6 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const logger = require('../logger');
 
 const DEFAULT_PLUGIN_DIR = path.join(__dirname, 'plugins');
 const { TOOL_CONTRACT_VERSION: CONTRACT_VERSION } = require('../../libs/libcore/schema-versions');
@@ -535,7 +536,7 @@ class ToolPluginLoader {
       });
     } catch (error) {
       // 监听失败不影响主功能
-      console.warn(`[ToolPluginLoader] Failed to watch plugin directory: ${error.message}`);
+      logger.warn(`[ToolPluginLoader] Failed to watch plugin directory: ${error.message}`);
       return;
     }
 

@@ -15,6 +15,7 @@
 
 const crypto = require('node:crypto');
 const fs = require('fs');
+const logger = require('../../logger');
 const os = require('os');
 const path = require('path');
 
@@ -77,7 +78,7 @@ function decryptSecret(value) {
     const dec = Buffer.concat([decipher.update(Buffer.from(dataHex, 'hex')), decipher.final()]);
     return dec.toString('utf8');
   } catch (e) {
-    console.warn('[mcp-env-crypto] decrypt failed (key lost/rotated?), degrading to empty:', e.message);
+    logger.warn('[mcp-env-crypto] decrypt failed (key lost/rotated?), degrading to empty', { error: e.message });
     return '';
   }
 }

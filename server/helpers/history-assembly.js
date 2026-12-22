@@ -14,6 +14,8 @@
  * 这是服务端 compaction（B2）/ cache 感知（B3）的架构前提。
  */
 
+const logger = require('../logger');
+
 const SERVER_HISTORY_ASSEMBLY_ENV = 'PETRI_SERVER_HISTORY_ASSEMBLY';
 
 function isServerHistoryAssemblyEnabled(env) {
@@ -56,7 +58,7 @@ async function assembleServerHistory({ conversationId, incomingMessages, adb }) 
     }
     return assembled;
   } catch (e) {
-    try { console.warn('[block95-b1] server history assembly failed, fallback to client messages:', e && e.message); } catch { /* BLOCK-394 B-08 豁免：降级告警输出失败仍走 fallback 返回值 */ }
+    try { logger.warn('[block95-b1] server history assembly failed, fallback to client messages', { error: e && e.message }); } catch { /* BLOCK-394 B-08 豁免：降级告警输出失败仍走 fallback 返回值 */ }
     return incomingMessages;
   }
 }

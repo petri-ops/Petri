@@ -21,6 +21,7 @@
 
 const { randomUUID } = require('crypto');
 const express = require('express');
+const logger = require('../../logger');
 const db = require('../../db');
 const { projectHarnessWorkflowJob } = require('../../helpers/harness-workflow-state');
 const {
@@ -130,7 +131,7 @@ module.exports = {
           conversationId: job.conversation_id || job.conversationId || null,
           toolJobId: job.id,
         }).catch((error) => {
-          console.warn('[harness] workflow retry failed:', error.message);
+          logger.warn('[harness] workflow retry failed', { error: error.message });
         });
         const runningJob = await db.getToolJob(job.id);
         return res.json({

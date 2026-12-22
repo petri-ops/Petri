@@ -14,6 +14,7 @@ const { isPlainObject } = require('../../../vendor/std/is-plain-object');
  */
 
 const fs = require('node:fs');
+const logger = require('../../logger');
 const path = require('node:path');
 const schema = require('../../../vendor/shared-config/config-schema.js');
 const dataPaths = require('../../../libs/libcore/data-paths.js');
@@ -94,7 +95,7 @@ function appendAudit(entries) {
     const at = new Date().toISOString();
     fs.appendFileSync(auditFilePath(), `${entries.map((e) => JSON.stringify({ at, ...e })).join('\n')}\n`, 'utf8');
   } catch (error) {
-    console.warn('[data-retention] 审计写入失败：', error && error.message ? error.message : error);
+    logger.warn('[data-retention] 审计写入失败', { error: error && error.message ? error.message : String(error) });
   }
 }
 

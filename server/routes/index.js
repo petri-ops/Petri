@@ -7,6 +7,7 @@
  * W5-10（repair-roadmap-2026-12-07）：加载失败不再只 warn——记入 routeLoadFailures
  * （/api/health 暴露 count+清单，readiness=false），主进程探活可据此判定真就绪。
  */
+const logger = require('../logger');
 const routeLoadFailures = [];
 
 module.exports = async function registerRoutes(app) {
@@ -224,7 +225,7 @@ module.exports = async function registerRoutes(app) {
     try {
       await fn();
     } catch (e) {
-      console.warn(`[routes] ${name} failed: ${e && e.message}`);
+      logger.warn(`[routes] ${name} failed`, { error: e && e.message });
       // W5-10：失败不再只 warn——进 routeLoadFailures，/api/health 暴露并把
       // readiness 翻 false（主进程探活据 payload.readiness 判真就绪，见 waitForBackendHealthy）。
       routeLoadFailures.push({ name, message: String((e && e.message) || e) });

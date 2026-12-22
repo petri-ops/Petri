@@ -7,6 +7,7 @@
  * 交给前端 host 分发到 pack iframe。pack 缺失/停用 → unknown_ui_action（fail-closed）。
  */
 const dbMod = require('../db');
+const logger = require('../logger');
 const sqlite = dbMod.getDatabase();
 const { v4: uuidv4 } = require('uuid');
 const { listPackUiActions } = require('../helpers/pack-contributions');
@@ -24,7 +25,7 @@ const UI_ACTION_PAYLOAD_MAX_BYTES = 8 * 1024;
 
 function _log(line) {
   try {
-    console.log('[act-tool]', line);
+    logger.info(`[act-tool] ${line}`);
   } catch {}
 }
 

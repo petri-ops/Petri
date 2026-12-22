@@ -22,6 +22,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const logger = require('../../logger');
 const { PETRI_LOG_DIR } = require('./path-allowlist');
 
 const LOG_PATH = path.join(PETRI_LOG_DIR, 'ide-tools.log');
@@ -57,7 +58,7 @@ function record({ tool, args, ok, durationMs, error = null }) {
   } catch (e) {
     // 审计日志失败不应阻塞主流程；只在 stderr 打印
      
-    console.error('[ide-tools audit] failed to write audit log:', e.message);
+    logger.error('[ide-tools audit] failed to write audit log', { error: e.message });
   }
 }
 

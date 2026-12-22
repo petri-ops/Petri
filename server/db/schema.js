@@ -57,7 +57,7 @@ function initSchemaWithBusyRetry(db) {
       const isBusy = e && (e.code === 'SQLITE_BUSY' || /database is locked/i.test(String(e.message)));
       if (!isBusy || attempt === delays.length) break;
       const delay = delays[attempt];
-      console.warn(`[schema] initSchema hit SQLITE_BUSY (attempt ${attempt + 1}); retrying in ${delay}ms`);
+      logger.warn(`[schema] initSchema hit SQLITE_BUSY (attempt ${attempt + 1}); retrying in ${delay}ms`);
       sleepSync(delay);
     }
   }

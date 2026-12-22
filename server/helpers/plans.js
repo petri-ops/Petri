@@ -15,6 +15,7 @@
  */
 
 const dbMod = require('../db');
+const logger = require('../logger');
 
 // Local sqlite reference for sync methods
 let _sqlite = null;
@@ -162,7 +163,7 @@ async function getActivePlanForUserAsync(userId, conversationId) {
       .all(plan.id);
     return { ...plan, steps };
   } catch (e) {
-    console.log('[plans] getActivePlanForUserAsync err:', e.message);
+    logger.warn('[plans] getActivePlanForUserAsync err', { error: e.message });
     return null;
   }
 }

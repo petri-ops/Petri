@@ -13,6 +13,7 @@
 
 const { safeRemoteJoin, resolveWorkspaceBackend } = require('../workspace-gateway');
 const { withTransportRetry, isRetryableError } = require('./ssh-direct-runner');
+const logger = require('../../logger');
 
 const DEFAULT_MAX_READ_BYTES = 16 * 1024 * 1024;
 
@@ -75,7 +76,7 @@ function createJobOutputReader({ job, project, maxReadBytes = DEFAULT_MAX_READ_B
         const s = await backend.stat(p);
         return { size: Number(s.size || 0), mtimeMs: s.mtimeMs ?? null };
       } catch (e) {
-        if (process.env.PETRI_B76_DEBUG) console.error('[b76-reader] stat failed:', e.message, 'classified:', JSON.stringify(e.classified || null));
+        if (process.env.PETRI_B76_DEBUG) logger.error('[b76-reader] stat failed', { error: e.message, classified: e.classified || null });
         return null;
       }
     },

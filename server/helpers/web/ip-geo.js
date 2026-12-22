@@ -3,6 +3,8 @@
  * 使用 ip-api.com 免费接口，带内存缓存；内网/本地 IP 不请求外网。
  */
 
+const logger = require('../../logger');
+
 const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const BATCH_SIZE = 100;
 const FIELDS = 'status,message,country,regionName,city,isp,query';
@@ -124,7 +126,7 @@ async function lookupIps(ips) {
       const batch = await fetchBatch(chunk);
       Object.assign(result, batch);
     } catch (e) {
-      console.warn('[ip-geo] batch lookup failed:', e.message);
+      logger.warn('[ip-geo] batch lookup failed', { error: e.message });
       for (const ip of chunk) {
         result[ip] = { country: null, region: null, city: null, isp: null, location: '解析失败' };
       }

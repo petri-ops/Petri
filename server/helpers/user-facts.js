@@ -16,6 +16,7 @@
  */
 
 const dbMod = require('../db');
+const logger = require('../logger');
 const { v4: uuidv4 } = require('uuid');
 const memoryGuard = require('../../vendor/kernel/memory/memory-guard.js');
 const memoryOutbound = require('./memory/memory-outbound');
@@ -438,9 +439,9 @@ async function backgroundExtractFacts(userId, messages, projectId = null) {
         saved++;
       }
     }
-    if (saved > 0 || merged > 0) console.log('[user-facts] saved', saved, 'new /', merged, 'confirmed facts for user', userId);
+    if (saved > 0 || merged > 0) logger.info('[user-facts] facts extracted', { saved, merged, userId });
   } catch (e) {
-    console.log('[user-facts] extraction error:', e.message);
+    logger.warn('[user-facts] extraction error', { error: e.message });
   }
 }
 

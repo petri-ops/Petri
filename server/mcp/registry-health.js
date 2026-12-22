@@ -1,5 +1,7 @@
 'use strict';
 
+const logger = require('../logger');
+
 /**
  * BLOCK-360（NSO-W2-6）MCP registry 初始化降级账本（从 registry.js 拆出以守尺寸棘轮）。
  * 此前各初始化点 try/catch 仅 console.warn，listTools/callTool 照常宣称完整可用。
@@ -15,7 +17,7 @@ function createRegistryHealth() {
     const message = error && error.message ? error.message : String(error);
     const detail = `${component}: ${message}`;
     (critical ? issues.critical : issues.warnings).set(component, detail);
-    console.warn(`[mcp-registry] ${critical ? '降级' : '警告'} ${detail}`);
+    logger.warn(`[mcp-registry] ${critical ? '降级' : '警告'} ${detail}`);
   }
 
   function clearRegistryIssue(component) {

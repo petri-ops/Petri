@@ -12,6 +12,7 @@
 
 const { spawn } = require('child_process');
 const fs = require('fs');
+const logger = require('../../logger');
 const path = require('path');
 const readline = require('readline');
 
@@ -78,7 +79,7 @@ class ComputerUseHost {
     this.proc = spawn(this.binaryPath, [], { stdio: ['pipe', 'pipe', 'pipe'] });
     this.proc.stderr.on('data', (d) => {
       const text = String(d).trim();
-      if (text) console.error(`[computer-use:stderr] ${text}`);
+      if (text) logger.error(`[computer-use:stderr] ${text}`);
     });
     readline
       .createInterface({ input: this.proc.stdout })

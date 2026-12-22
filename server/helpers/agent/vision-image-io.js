@@ -11,6 +11,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const logger = require('../../logger');
 const dbMod = require('../../db');
 const workspaceGateway = require('../workspace-gateway');
 
@@ -148,7 +149,7 @@ async function readWorkspaceImageDataUrl(ctx, relativePath) {
     return out.dataUrl || null;
   } catch (e) {
     // fail-soft 返 null 由调用方跳过；留一行诊断（与 chat.js 侧失败可见度纪律一致）
-    console.warn('[block155] readWorkspaceImageDataUrl failed:', relativePath, e && e.message);
+    logger.warn('[block155] readWorkspaceImageDataUrl failed', { relativePath, error: e && e.message });
     return null;
   }
 }

@@ -15,6 +15,7 @@
  */
 
 const fs = require('fs');
+const logger = require('./logger');
 
 const REGISTRY_FILE = process.env.PETRI_DOMAIN_TOOL_REGISTRY || '';
 
@@ -28,8 +29,8 @@ function _loadDomainEntries() {
       TOOLS: parsed.TOOLS && typeof parsed.TOOLS === 'object' ? parsed.TOOLS : {},
       TOOL_ALIASES: parsed.TOOL_ALIASES && typeof parsed.TOOL_ALIASES === 'object' ? parsed.TOOL_ALIASES : {},
     };
-  } catch {
-    console.warn();
+  } catch (e) {
+    logger.warn('[tool-registry] failed to load domain entries', { file: REGISTRY_FILE, error: e && e.message });
     return { TOOLS: {}, TOOL_ALIASES: {} };
   }
 }

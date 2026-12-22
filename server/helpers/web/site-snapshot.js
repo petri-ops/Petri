@@ -10,6 +10,7 @@
  * Async helpers use the Promise facade over desktop SQLite.
  */
 const dbMod = require('../../db');
+const logger = require('../../logger');
 
 async function buildSiteSnapshotAsync(userId, opts) {
   if (!userId) return null;
@@ -120,7 +121,7 @@ async function buildSiteSnapshotAsync(userId, opts) {
       scopeProjectId: projectId,
     };
   } catch (e) {
-    console.log('[site-snapshot] err:', e.message);
+    logger.warn('[site-snapshot] err', { error: e.message });
     return null;
   }
 }
@@ -289,7 +290,7 @@ function buildSiteSnapshot(userId, opts) {
       scopeProjectId: projectId,
     };
   } catch (e) {
-    console.log('[site-snapshot:sync] err:', e.message);
+    logger.warn('[site-snapshot:sync] err', { error: e.message });
     return null;
   }
 }
