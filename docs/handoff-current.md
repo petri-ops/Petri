@@ -1,7 +1,7 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改）；深度说明见 [`handoff-2026-12-22.md`](./handoff-2026-12-22.md)。
-> 生成时间：2026-12-22 · HEAD：`e5894f5a3` · 分支：`main` · 工作树：有 37 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-22 · HEAD：`95c81605d` · 分支：`main` · 工作树：有 19 个未提交改动（closeout 后提交）
 
 ## 最近完成（来自 AUDIT-LOG）
 - **2026-12-22 · LARGE-FILE-OPT-W2C-2** — LARGE-FILE-OPT W2C-2（wave-2c · RightFileTree 1079→444）：三面 hooks（data 247 / ops 284 / tabs 221）+ 顶栏/关闭确认弹层 2 子组件；台账 26 拆分 / 4 余 wave-2（C 类 4）/ 62 新模块；HK-01 5/5 + vitest 150/150 + c…
@@ -15,8 +15,6 @@
 
 ## 活跃计划与未完成项（来自 DOC-REGISTRY active 计划）
 ### [HANDOFF-2026-12-22](./handoff-2026-12-22.md)
-- frontend/src/components/svg-editor/SvgEditorViewer.tsx 1727（helper 段 + SelectedSummary + 主组件 JSX 分区）
-- frontend/src/pages/project-workspace/RightFileTree.tsx 1079（树节点子组件 + 文件操作 hook）
 - src/main.js 1037（Electron 启动 bootstrap，main() 巨型）
 - server/agent-runner.js 972（runAgentLoop 单函数）
 - server/loop-orchestrator.js 959（runLoop 单函数）
@@ -56,7 +54,7 @@
 其他 active 文档（无自动提取项，按需阅读）：`docs/g0-living-foundation-plan.md`、`docs/next-steps-roadmap.md`
 
 ## 最近提交
+- 95c81605d REFACTOR: LARGE-FILE-OPT W2C-2 — 大文件拆分 wave-2c（RightFileTree 1079→444）
 - e5894f5a3 REFACTOR: LARGE-FILE-OPT W2C-1 — 大文件拆分 wave-2c（SvgEditorViewer 1727→642）
 - 3e34244c2 REFACTOR: LARGE-FILE-OPT W2B — 大文件拆分 wave-2b（A 类 11 文件全部清零）
 - 6d9fd7a9c FEAT: HANDOFF-AUTO-2026-12-22 — 收口自动交接（closeout 末尾自动重写 handoff-current）
-- 02eb47cc1 DOC: HANDOFF-2026-12-22 — 交接文档落档（自包含续接 / wave-2 剩余 17 文件）
