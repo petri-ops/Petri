@@ -1,7 +1,7 @@
-# LARGE-FILE-OPT-2026-12-22 · 大文件拆分 wave-1（全方位盘点 + 11 文件拆分）
+# LARGE-FILE-OPT-2026-12-22 · 大文件拆分（全方位盘点 + 26 文件拆分 + wave-2 收尾止损）
 
 - **工作包**：`LARGE-FILE-OPT-2026-12-22`（轻量包 · 单包串行）
-- **owner 发令**：2026-12-22「Phase 4 大文件拆分 这个我希望你 不仅仅做top3 应该全方位检查 都做优化」
+- **owner 发令**：2026-12-22「Phase 4 大文件拆分 这个我希望你 不仅仅做top3 应该全方位检查 都做优化」；2026-12-22「Wave-2 收尾止损 开整」
 - **状态**：`completed`
 - **truthDomain**：`large-file-opt`
 - **基线**：`main@2942b1ad2`（前置 CODE-VOLUME-PHASE2 收口）
@@ -11,10 +11,12 @@
 
 - 基线：**128** 个 >500 行文件（非 CSS 105 / CSS 23）。
 - 本轮拆分：**26** 个（全部降到 <700 行）；新增 **62** 个模块，最大 **681** 行，无新 >700 文件。
-- 待后续波次（wave-2，仍 >700 行）：**4** 个（C 类单巨型函数 4）。
+- 止损接受（wave-2 收尾，C 类单巨型函数 4，不拆）：**4** 个（仍 >700 行；见 `STOP-LOSS.md`）。
+- 待后续波次：**0**（wave-2 已收尾止损）。
 - CSS 保留不拆：**23** 个（级联/视觉风险 + 不减总行数；已有 `*.parts` 拆分先例）。
 - 观察（500–700 行）：**75** 个（未超阈值）。
-- 全量台账：`acceptance/large-file-opt-2026-12-22/LEDGER.md` + `LEDGER.json`（`scan.mjs` 可复跑）。
+- 终态对账：128 = 26 拆分 + 4 止损接受 + 23 CSS 保留 + 75 观察。
+- 全量台账：`acceptance/large-file-opt-2026-12-22/LEDGER.md` + `LEDGER.json.gz`（`scan.mjs` 可复跑）。
 
 ## 2. 已拆分 26 文件
 
@@ -44,11 +46,11 @@
 | `frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx` | 727 | 665 | `useWorkspaceFileSave.ts` (72) · `WorkspaceMarkdownToc.tsx` (49) |
 | `frontend/src/components/workspace-panels/LeftPanel.tsx` | 977 | 525 | `leftPanelTypes.ts` (97) · `LeftPanelFooter.tsx` (105) · `LeftPanelConversationItem.tsx` (278) |
 | `frontend/src/components/work-surface/Model3DSurface.tsx` | 922 | 676 | `model3DSurfaceStorage.ts` (74) · `useModel3DCompare.ts` (68) · `Model3DSurfaceControls.tsx` (141) · `Model3DInfoAside.tsx` (183) · `Model3DComparePanel.tsx` (67) |
+| `frontend/src/components/svg-editor/SvgEditorViewer.tsx` | 1727 | 642 | `svgEditorViewerHelpers.ts` (224) · `useSvgEditorDocument.ts` (220) · `useSvgEditorRevisions.ts` (69) · `useSvgEditorGradient.ts` (106) · `useSvgEditorExport.ts` (75) · `useSvgEditorSelectionActions.ts` (333) · `SvgEditorStageBars.tsx` (102) · `SvgEditorToolbar.tsx` (170) · `SvgEditorLayersPanel.tsx` (163) · `SvgEditorInspectorPanel.tsx` (389) |
+| `frontend/src/pages/project-workspace/RightFileTree.tsx` | 1079 | 444 | `useRightFileTreeData.ts` (247) · `useRightFileTreeOps.ts` (284) · `useRightFileTreeTabs.ts` (221) · `RightFileTreeToolbar.tsx` (162) · `RightFileTreeCloseDialog.tsx` (61) |
 
 拆分方式：按顶层函数/子组件/数据表纯搬运抽取，原文件保留导出面（必要时 re-export）；行为零改动。
 
-| `frontend/src/components/svg-editor/SvgEditorViewer.tsx` | 1727 | 642 | `svgEditorViewerHelpers.ts` (224) · `useSvgEditorDocument.ts` (220) · `useSvgEditorRevisions.ts` (69) · `useSvgEditorGradient.ts` (106) · `useSvgEditorExport.ts` (75) · `useSvgEditorSelectionActions.ts` (333) · `SvgEditorStageBars.tsx` (102) · `SvgEditorToolbar.tsx` (170) · `SvgEditorLayersPanel.tsx` (163) · `SvgEditorInspectorPanel.tsx` (389) |
-| `frontend/src/pages/project-workspace/RightFileTree.tsx` | 1079 | 444 | `useRightFileTreeData.ts` (247) · `useRightFileTreeOps.ts` (284) · `useRightFileTreeTabs.ts` (221) · `RightFileTreeToolbar.tsx` (162) · `RightFileTreeCloseDialog.tsx` (61) |
 ## 3. 契约测试同步（静态源码扫描面）
 
 拆分导致部分「读源码字符串」契约测试的扫描面变化，已同步为读取原文件 + 新模块（断言不弱化）：
@@ -66,6 +68,7 @@
 - 后端定向：scene3d 53/53；agent-task/result/spawn 批次 115/115 + 89/89；tool-events 25/25；eslint 0 error。
 - 棘轮：`gate:checkjs` PASS（1650/1663，只减不增）；`quality:lint:ledger` PASS（warnings 分域未上涨，test/scripts 域下降）；`gate:code-size` PASS（基线 50 文件 39,147 行，较拆分前 61 文件 50,065 行下降；已 `--write` 重打）。
 - `knip.json` root entry 登记 `acceptance/large-file-opt-2026-12-22/scan.mjs`；`docs/post-k7-readings-single-source.json` 重生成（impact-map 510 规则 / node tests 519）。
+- 收尾止损（2026-12-22）：零产品代码；HK-01 `test/large-file-opt-2026-12-22.test.mjs` 5/5（台账 26 拆分 / 4 止损接受 / 0 待续）；`docs:check` / `docs:reconcile` / `ui:audit:check` / `hygiene:check` / `closeout` 全绿。
 - 全链 `npm run closeout`：见 `closeout.txt.xz`（结果回填见 §5）。
 
 ## 5. 收口结果
@@ -73,8 +76,9 @@
 - `npm run closeout` **PASS — 门禁全绿**（37 项聚合 + 7 报告；`gate:arch-cycles` / `quality:arch` 域未命中跳过；完整输出见 `closeout.txt.xz`）。
 - 过程修复：① `gate:helpers-placement` 要求新模块进子域 → `scene3d-validation.js` / `scene3d-constraints.js` 移入 `server/helpers/model3d/` 并同步引用；② `gate:arch-cycles` 消除 spawn 循环依赖（`wait_agent`/`waitForAgentTerminal` 归主文件，`interrupt_agent`/`send_message`/`findOwnChildOrFail` 归 query-tools）；③ `knip` 3 个新导出键清理（`isSvgElement` 去导出、`TOOL_ACTIVITY_VERBS` 不再重导出、`tickBucket` 由主文件重导出）；④ 静态源码扫描测试同步 11 处；⑤ 证据压缩（`LEDGER.json.gz` + `closeout.txt.xz`）保持 `gate:asset-weight` ≤50MiB；⑥ 历史测试阈值/消费矩阵随实测更新（L0-7 下限 30→20、S-03 kernel 79→80 / std 33→36、W8-15/K-12 扫描面同步）。
 
-## 6. 剩余与下一波
+## 6. Wave-2 收尾止损（终态）
 
-- wave-2 余 **6** 个 >700 行非 CSS 文件见 `LEDGER.md`（B 类巨型组件：`SvgEditorViewer.tsx` 1727、`RightFileTree.tsx` 1079；C 类单巨型函数：`src/main.js` 1037、`agent-runner.js` 972、`loop-orchestrator.js` 959、`run-plugin-script.js` 912）。
-- 说明：wave-1（11）+ wave-2a（2）+ wave-2b（11，A 类清零）；余 6 个需先定阶段边界再单独切片。
+- owner 2026-12-22「Wave-2 收尾止损 开整」：wave-2 收尾，余 **4** 个 C 类单巨型函数止损接受、不再单独开波——`src/main.js` 1037、`server/agent-runner.js` 972、`server/loop-orchestrator.js` 959、`server/mcp/registry/run-plugin-script.js` 912（详见 `STOP-LOSS.md`）。
+- 理由：4 个均为单巨型函数（启动 bootstrap / runAgentLoop / runLoop / _runPluginScript），行为与闭包集中、无自然模块缝；拆分需先补行为测试与阶段边界，成本/风险高、收益仅维护性；A/B 类机械可拆已清零（wave-1 11 + wave-2a 2 + wave-2b 11 + wave-2c 2 = 26）。
+- 复访条件：后续功能改动触及这 4 个文件核心流程时，随包按需抽取；不自动续波。
 - wave-2b 验证：HK-01 5/5；后端定向 + 前端 vitest（svg-editor 72 / WorkspaceFilePreview 16 / LeftPanel 24 / Model3DSurface 6）+ `quality:types` PASS；源码扫描测试同步 8 处；零新依赖、零行为改动。

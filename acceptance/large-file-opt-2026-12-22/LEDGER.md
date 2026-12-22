@@ -7,9 +7,11 @@
 
 - 基线 >500 行文件：**128**（非 CSS 105 / CSS 23）
 - 本轮已拆分：**26** 个（全部降到 <700 行；新增 62 个模块，最大 681 行，无新 >700 文件）
-- 待后续波次（wave-2，非 CSS 且仍 >700）：**4** 个（C 类单巨型函数 4）
+- 止损接受（wave-2 收尾，C 类单巨型函数 4，不拆）：**4** 个（仍 >700 行；见 `STOP-LOSS.md`）
+- 待后续波次：**0**（wave-2 已收尾止损）
 - 保留不拆（CSS，级联/视觉风险 + 不减行）：**23** 个
 - 观察（500–700 行，未超阈值）：**75** 个
+- 终态对账：128 = 26 拆分 + 4 止损接受 + 23 CSS 保留 + 75 观察
 
 ## 已拆分（26）
 
@@ -39,17 +41,19 @@
 | `frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx` | 727 | 665 | `useWorkspaceFileSave.ts` (72) · `WorkspaceMarkdownToc.tsx` (49) |
 | `frontend/src/components/workspace-panels/LeftPanel.tsx` | 977 | 525 | `leftPanelTypes.ts` (97) · `LeftPanelFooter.tsx` (105) · `LeftPanelConversationItem.tsx` (278) |
 | `frontend/src/components/work-surface/Model3DSurface.tsx` | 922 | 676 | `model3DSurfaceStorage.ts` (74) · `useModel3DCompare.ts` (68) · `Model3DSurfaceControls.tsx` (141) · `Model3DInfoAside.tsx` (183) · `Model3DComparePanel.tsx` (67) |
-
 | `frontend/src/components/svg-editor/SvgEditorViewer.tsx` | 1727 | 642 | `svgEditorViewerHelpers.ts` (224) · `useSvgEditorDocument.ts` (220) · `useSvgEditorRevisions.ts` (69) · `useSvgEditorGradient.ts` (106) · `useSvgEditorExport.ts` (75) · `useSvgEditorSelectionActions.ts` (333) · `SvgEditorStageBars.tsx` (102) · `SvgEditorToolbar.tsx` (170) · `SvgEditorLayersPanel.tsx` (163) · `SvgEditorInspectorPanel.tsx` (389) |
 | `frontend/src/pages/project-workspace/RightFileTree.tsx` | 1079 | 444 | `useRightFileTreeData.ts` (247) · `useRightFileTreeOps.ts` (284) · `useRightFileTreeTabs.ts` (221) · `RightFileTreeToolbar.tsx` (162) · `RightFileTreeCloseDialog.tsx` (61) |
-## Wave-2 剩余（4 个仍 >700 行：C 类单巨型函数 4，待后续包逐批拆分）
 
-| 行数 | 文件 | 建议缝隙 |
+## 止损接受（4 个仍 >700 行：C 类单巨型函数 4，wave-2 收尾不拆）
+
+> owner 2026-12-22「Wave-2 收尾止损 开整」：A/B 类机械可拆已清零，余 4 个单巨型函数止损接受、不再单独开波；理由与复访条件见 `STOP-LOSS.md`。
+
+| 行数 | 文件 | 止损理由 |
 | ---: | --- | --- |
-| 1037 | `src/main.js` | bootstrap 步骤拆 src/main/*（高风险，单独包） |
-| 972 | `server/agent-runner.js` | 单巨型 runAgentLoop，需先定阶段边界 |
-| 959 | `server/loop-orchestrator.js` | 单巨型 runLoop，需先定阶段边界 |
-| 912 | `server/mcp/registry/run-plugin-script.js` | 单函数，按步骤抽 helper |
+| 1037 | `src/main.js` | Electron 启动 bootstrap，`main()` 单巨型函数；启动时序/生命周期耦合，拆分需先建行为测试与阶段边界 |
+| 972 | `server/agent-runner.js` | `runAgentLoop` 单巨型函数；循环状态/闭包集中，无自然模块缝，机械抽取风险高 |
+| 959 | `server/loop-orchestrator.js` | `runLoop` 单巨型函数；同上 |
+| 912 | `server/mcp/registry/run-plugin-script.js` | `_runPluginScript` 单巨型函数；步骤强耦合，抽取需先定阶段边界 |
 
 ## CSS 保留（23 个 >500 行，不拆）
 

@@ -15,6 +15,7 @@ const lines = (rel) => {
   return a.length;
 };
 const PKG = 'acceptance/large-file-opt-2026-12-22';
+const STOP_LOSS_FILES = ['src/main.js', 'server/agent-runner.js', 'server/loop-orchestrator.js', 'server/mcp/registry/run-plugin-script.js'];
 const SPLIT = {
   'server/helpers/scene3d.js': ['server/helpers/model3d/scene3d-validation.js', 'server/helpers/model3d/scene3d-constraints.js'],
   'server/agent-task-store.js': ['server/agent-task-retry.js', 'server/agent-task-read-model.js', 'server/agent-task-maintenance.js', 'server/agent-task-lifecycle.js'],
@@ -56,17 +57,22 @@ test('26 个拆分原文件全部降到 700 行以内，新增模块均 <700 行
   }
 });
 
-test('台账 LEDGER.json 计数一致且无新 >700 文件', () => {
+test('台账 LEDGER.json 计数一致（26 拆分 / 4 止损）且无新 >700 文件', () => {
   const ledger = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, `${PKG}/LEDGER.json.gz`))).toString('utf8'));
   assert.equal(ledger.baselineBigFiles, 128);
   assert.equal(ledger.splitDone, 26);
-  assert.equal(ledger.remaining, 4);
+  assert.equal(ledger.stopLoss, 4);
+  assert.equal(ledger.remaining, 0);
   assert.equal(ledger.cssKept, 23);
   assert.equal(ledger.observed, 75);
+  assert.equal(ledger.splitDone + ledger.stopLoss + ledger.cssKept + ledger.observed, ledger.baselineBigFiles, '四类之和应等于基线 128');
   assert.equal(ledger.rows.filter((r) => r.status === 'split-done').length, 26);
   for (const r of ledger.rows.filter((x) => x.status === 'split-done')) {
     assert.ok(r.after < 700, `${r.path} 台账 after=${r.after}`);
   }
+  const stopLoss = ledger.rows.filter((r) => r.status === 'stop-loss');
+  assert.deepEqual(stopLoss.map((r) => r.path).sort(), STOP_LOSS_FILES.slice().sort(), '止损接受清单应为 C 类 4 文件');
+  for (const r of stopLoss) assert.ok(r.after > 700, `${r.path} 应保持 >700（止损接受）`);
   assert.ok(ledger.newModules.every((m) => m.lines < 700), '新模块应全部 <700');
   assert.ok(ledger.newModules.length === 62, `新模块数应为 62，实际 ${ledger.newModules.length}`);
 });
@@ -161,4 +167,8 @@ test('影响图登记本包规则，台账与报告落盘', () => {
   assert.ok(rule.tests.includes('test/large-file-opt-2026-12-22.test.mjs'));
   assert.ok(fs.existsSync(path.join(ROOT, PKG, 'LEDGER.md')));
   assert.ok(fs.existsSync(path.join(ROOT, PKG, 'LEDGER.json.gz')));
+  const stopLossDoc = read(`${PKG}/STOP-LOSS.md`);
+  for (const f of STOP_LOSS_FILES) assert.ok(stopLossDoc.includes(f), `STOP-LOSS.md 缺 ${f}`);
+  assert.ok(stopLossDoc.includes('不再单独开波') && stopLossDoc.includes('复访条件'));
+  for (const f of STOP_LOSS_FILES) assert.ok(lines(f) > 700, `${f} 当前 ${lines(f)} 行（止损接受应保持 >700）`);
 });

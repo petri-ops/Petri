@@ -1,9 +1,10 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改）；深度说明见 [`handoff-2026-12-22.md`](./handoff-2026-12-22.md)。
-> 生成时间：2026-12-22 · HEAD：`95c81605d` · 分支：`main` · 工作树：有 19 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-22 · HEAD：`5457eaf0e` · 分支：`main` · 工作树：有 14 个未提交改动（closeout 后提交）
 
 ## 最近完成（来自 AUDIT-LOG）
+- **2026-12-22 · LARGE-FILE-OPT-W2-CLOSEOUT-2026-12-22** — LARGE-FILE-OPT W2 收尾止损（wave-2 收尾 · C 类 4 止损接受）：余 4 个 C 类单巨型函数（src/main.js 1037 / agent-runner.js 972 / loop-orchestrator.js 959 / run-plugin-script.js 912）止损接受不拆；台账 128 = 26 拆分 + …
 - **2026-12-22 · LARGE-FILE-OPT-W2C-2** — LARGE-FILE-OPT W2C-2（wave-2c · RightFileTree 1079→444）：三面 hooks（data 247 / ops 284 / tabs 221）+ 顶栏/关闭确认弹层 2 子组件；台账 26 拆分 / 4 余 wave-2（C 类 4）/ 62 新模块；HK-01 5/5 + vitest 150/150 + c…
 - **2026-12-22 · LARGE-FILE-OPT-W2C-1** — LARGE-FILE-OPT W2C-1（wave-2c · SvgEditorViewer 1727→642）：helpers/useSvgEditorDocument/useSvgEditorRevisions/useSvgEditorGradient/useSvgEditorExport/useSvgEditorSelectionActions + …
 - **2026-12-22 · LARGE-FILE-OPT-W2B-2026-12-22** — LARGE-FILE-OPT W2B 续波（大文件拆分 wave-2b · A 类 11 文件）：后端 7（artifact-profiles 701→441 / result-contracts 721→524 / result-selection-tools 742→617 / agent-loop-control 713→586 / registry…
@@ -11,18 +12,8 @@
 - **2026-12-22 · HANDOFF-2026-12-22** — HANDOFF-2026-12-22 交接文档落档：docs/handoff-2026-12-22.md（registry active + README 入口）；覆盖现状、wave-2 剩余 17 文件分类、每批收口流程、命令/踩坑、最小启动提示词。
 - **2026-12-22 · LARGE-FILE-OPT-W2A-2026-12-22** — LARGE-FILE-OPT W2A 续波（wave-2a · 2/19）：svg-ops.js 800→461（+svg-parse 383）；methods-export.js 730→71（+pack/methods-export-report 681）；台账 13 拆分 / 17 余 wave-2；HK-01 5/5 + 定向 47/47 + cl…
 - **2026-12-22 · ROOT-LAYOUT-2026-12-22** — ROOT-LAYOUT-2026-12-22 收口（根目录归类 P0+P1）：P0 根 model3d/→resources/model3d/samples/、根 data/decision-config.json 归档移除（dev 默认落 .petri-dev-user-data/data）；P1 icons/→build/icons/ 并同步全部引用；…
-- **2026-12-22 · LARGE-FILE-OPT-2026-12-22** — LARGE-FILE-OPT-2026-12-22 收口（大文件拆分 wave-1）：全量 128 个 >500 行盘点；11 个 >700 行文件拆到 <700（新增 22 模块最大 521）；19 wave-2 / 23 CSS 保留 / 75 观察；HK-01 5/5 + 前端 106/106 + checkjs 1650/1663 + code-s…
 
 ## 活跃计划与未完成项（来自 DOC-REGISTRY active 计划）
-### [HANDOFF-2026-12-22](./handoff-2026-12-22.md)
-- src/main.js 1037（Electron 启动 bootstrap，main() 巨型）
-- server/agent-runner.js 972（runAgentLoop 单函数）
-- server/loop-orchestrator.js 959（runLoop 单函数）
-- server/mcp/registry/run-plugin-script.js 912（_runPluginScript 单函数）
-- 23 个 CSS >500（级联/视觉风险 + 不减行，保留）
-- 75 个 500–700 行文件（未超阈值，观察）
-- .d.ts（生成声明）
-
 ### [REMAINING-WORK-PLAN-2026-11-23](./remaining-work-plan-2026-11-23.md)
 - BLOCK-520 OB-001/004/007 → OB-002/003/005 → OB-008/009 · P0 让失败可见 → P1 链路可追/状态可量 → P2 控制闭环；逐波发令、单工作包串行，第 9 项外部监督器 C 已落 + A-会话级 L2 已落（2026-11-25）、L3 永久不做 · P0 S~M / P1 M / P2 M+待裁 · docs/block520-harness-observability-plan.md（含 §1 核码纠偏）；acceptance/harness-observability/U-EXTERNAL-SUPERVISOR.md（pending_user_ruling）
 - 通用 Agent 内核 SDK 边界化（AGENT-KERNEL-SDK） · UPG 全部收口后（用户 2026-12-15 裁决「UPG 全部完成之后再做比较好，可以先立项，排上队」；UPG-P0-01…UPG-P2-04 未全部收口前不开工） · L（S0 边界测绘 S → S1 仓内抽包 core/packages/kernel + Petri 第一宿主 M/L → S2 第二宿主 demo M → S3 对外 SDK 另行裁决） · docs/agent-kernel-sdk-plan-2026-12-15.md（registry AGENT-KERNEL-SDK-PLAN-2026-12-15，planned）
@@ -54,7 +45,7 @@
 其他 active 文档（无自动提取项，按需阅读）：`docs/g0-living-foundation-plan.md`、`docs/next-steps-roadmap.md`
 
 ## 最近提交
+- 5457eaf0e CHORE: .agents/skills 断链清理、Jev opt-in、治理分级与引用完整性守护
+- 76d517172 DOC: HANDOFF-2026-12-22 — 更新 wave-2c 进度（B 类 2/2 清零 · 余 C 类 4 单巨型函数）
 - 95c81605d REFACTOR: LARGE-FILE-OPT W2C-2 — 大文件拆分 wave-2c（RightFileTree 1079→444）
 - e5894f5a3 REFACTOR: LARGE-FILE-OPT W2C-1 — 大文件拆分 wave-2c（SvgEditorViewer 1727→642）
-- 3e34244c2 REFACTOR: LARGE-FILE-OPT W2B — 大文件拆分 wave-2b（A 类 11 文件全部清零）
-- 6d9fd7a9c FEAT: HANDOFF-AUTO-2026-12-22 — 收口自动交接（closeout 末尾自动重写 handoff-current）

@@ -6332,7 +6332,7 @@
       "id": "HANDOFF-2026-12-22",
       "path": "docs/handoff-2026-12-22.md",
       "kind": "handoff",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "handoff-2026-12-22",
       "entrypoint": "docs/README.md",
@@ -6345,8 +6345,8 @@
         "large-file-opt",
         "root-layout"
       ],
-      "notes": "2026-12-22 交接文档（面向下一个 Agent 自包含）：现状/最近提交/未完成 LARGE-FILE-OPT wave-2 剩余 17 文件（A 机械 11 / B 巨型组件 2 / C 单巨型函数 4）/每批收口流程/命令与踩坑/最小启动提示词。替代翻聊天记录；状态 active 直到 wave-2 清零后归档。",
-      "phase": "ACTIVE"
+      "notes": "2026-12-22 交接文档（面向下一个 Agent 自包含）：代码体积治理收口 + LARGE-FILE-OPT wave-2 收尾止损（26 拆分 + 4 C 类单巨型函数止损接受，待续 0）/每批收口流程/命令与踩坑/最小启动提示词。替代翻聊天记录；wave-2 已收尾止损，状态 completed（保留稳定路径供追溯）。",
+      "phase": "COMPLETED"
     },
     {
       "id": "HANDOFF-CURRENT",

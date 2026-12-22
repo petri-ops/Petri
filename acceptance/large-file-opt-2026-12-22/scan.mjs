@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 大文件拆分盘点（2026-12-22 · LARGE-FILE-OPT-2026-12-22）
 // 只读扫描：输出当前 >500 行生产文件 + 本轮拆分前后对账 → LEDGER.json
+// wave-2 已收尾止损（2026-12-22）：余 4 个 C 类单巨型函数不拆（status=stop-loss），见 STOP-LOSS.md
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -39,6 +40,13 @@ const DONE = {
   'frontend/src/components/svg-editor/SvgEditorViewer.tsx': ['frontend/src/components/svg-editor/svgEditorViewerHelpers.ts', 'frontend/src/components/svg-editor/useSvgEditorDocument.ts', 'frontend/src/components/svg-editor/useSvgEditorRevisions.ts', 'frontend/src/components/svg-editor/useSvgEditorGradient.ts', 'frontend/src/components/svg-editor/useSvgEditorExport.ts', 'frontend/src/components/svg-editor/useSvgEditorSelectionActions.ts', 'frontend/src/components/svg-editor/SvgEditorStageBars.tsx', 'frontend/src/components/svg-editor/SvgEditorToolbar.tsx', 'frontend/src/components/svg-editor/SvgEditorLayersPanel.tsx', 'frontend/src/components/svg-editor/SvgEditorInspectorPanel.tsx'],
   'frontend/src/pages/project-workspace/RightFileTree.tsx': ['frontend/src/pages/project-workspace/useRightFileTreeData.ts', 'frontend/src/pages/project-workspace/useRightFileTreeOps.ts', 'frontend/src/pages/project-workspace/useRightFileTreeTabs.ts', 'frontend/src/pages/project-workspace/RightFileTreeToolbar.tsx', 'frontend/src/pages/project-workspace/RightFileTreeCloseDialog.tsx'],
 };
+// wave-2 收尾止损（2026-12-22）：C 类单巨型函数 4 个不拆，接受为存量例外
+const STOP_LOSS = new Set([
+  'src/main.js',
+  'server/agent-runner.js',
+  'server/loop-orchestrator.js',
+  'server/mcp/registry/run-plugin-script.js',
+]);
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (SKIP.has(e.name)) continue;
@@ -64,6 +72,7 @@ const rows = headSizes.map((f) => {
   const isCss = f.path.endsWith('.css');
   let status = 'wave-2';
   if (DONE[f.path]) status = 'split-done';
+  else if (STOP_LOSS.has(f.path)) status = 'stop-loss';
   else if (isCss) status = 'keep-css';
   else if (after <= 700) status = 'observed';
   return { path: f.path, before: f.before, after, status, newModules: DONE[f.path] || [] };
@@ -75,6 +84,7 @@ const out = {
   head: execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim(),
   baselineBigFiles: rows.length,
   splitDone: rows.filter((r) => r.status === 'split-done').length,
+  stopLoss: rows.filter((r) => r.status === 'stop-loss').length,
   remaining: rows.filter((r) => r.status === 'wave-2').length,
   cssKept: rows.filter((r) => r.status === 'keep-css').length,
   observed: rows.filter((r) => r.status === 'observed').length,
@@ -83,4 +93,4 @@ const out = {
   currentOver700: [...currentMap.entries()].filter(([p, l]) => l > 700).map(([p, l]) => ({ path: p, lines: l })).sort((a, b) => b.lines - a.lines),
 };
 fs.writeFileSync(path.join(HERE, 'LEDGER.json'), JSON.stringify(out, null, 2) + '\n'); // 入库证据以 LEDGER.json.gz 归档
-console.log(JSON.stringify({ baselineBigFiles: out.baselineBigFiles, splitDone: out.splitDone, remaining: out.remaining, cssKept: out.cssKept, observed: out.observed, currentOver700: out.currentOver700.length, topOver700: out.currentOver700.slice(0, 15), newModulesMax: Math.max(...newModules.map((m) => m.lines)) }, null, 2));
+console.log(JSON.stringify({ baselineBigFiles: out.baselineBigFiles, splitDone: out.splitDone, stopLoss: out.stopLoss, remaining: out.remaining, cssKept: out.cssKept, observed: out.observed, currentOver700: out.currentOver700.length, topOver700: out.currentOver700.slice(0, 15), newModulesMax: Math.max(...newModules.map((m) => m.lines)) }, null, 2));

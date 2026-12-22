@@ -180,7 +180,7 @@
 1. [`AUDIT-LOG.md`](./AUDIT-LOG.md) — 活跃阻塞、待合并和当前进行中阶段。
 2. [`next-steps-roadmap.md`](./next-steps-roadmap.md) — 当前立即任务。
 3. [`project-workspace-handoff.md`](./project-workspace-handoff.md) — 当前可恢复 Git/工程检查点。
-   - 当前专项交接（2026-12-22）：[`handoff-2026-12-22.md`](./handoff-2026-12-22.md) — 代码体积治理收口 / 大文件拆分 wave-2 续接（剩余 17 文件、流程、命令、踩坑、最小提示词）。
+   - 当前专项交接（2026-12-22）：[`handoff-2026-12-22.md`](./handoff-2026-12-22.md) — 代码体积治理收口 / 大文件拆分 wave-2 收尾止损（26 拆分 + 4 止损接受、无待续；流程、命令、踩坑）。
    - 收口自动交接：[`handoff-current.md`](./handoff-current.md) — 每次 `npm run closeout` 末尾由 `scripts/handoff-auto.mjs` 自动重写（最近完成 / 活跃计划未完成项 / 最近提交；勿手改）。
    只有任务实际涉及阶段顺序、UI 或模块边界时，才读取 `acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md`（G1 六序）、[`ui-productization-audit.md`](./ui-productization-audit.md) 或 [`development-module-map.md`](./development-module-map.md)。旧 `v1-productization-roadmap.md` 已归档到 `docs/archive/productization-retired/`，仅在追溯 Stage 1→4 历史决策时读取。其他 G0 资格、插件、发布和历史材料从上方核心指引、下方专项规范或 `DOC-REGISTRY.json` 按需定位；已完成工作包和 Acceptance 不属于默认启动上下文。
 
