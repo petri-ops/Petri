@@ -14,6 +14,7 @@
 
 - [ ] plan §状态头（active → completed）+ canonical roadmap 顺位更新
 - [ ] `docs/project-workspace-handoff.md`、`docs/ui-productization-audit.md`（UI 增量 in_progress → verified 需实机证据）
+- [ ] `handoff:auto`→`handoff-current.md`
 - [ ] `docs/DOC-REGISTRY.json`：status → `completed`/`reference`/`superseded`
 - [ ] `npm run docs:reconcile` 逐条审阅；本轮至少处理一条归档/孤岛候选或声明"零候选"
 - [ ] `npm run docs:check` 绿才可宣称收口

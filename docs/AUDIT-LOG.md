@@ -1,3 +1,4 @@
+最后更新：2026-12-22（✅ **HANDOFF-AUTO-2026-12-22 收口（收口自动交接 · 轻量包）**：`scripts/handoff-auto.mjs` 挂 `npm run closeout` 末尾自动重写 `docs/handoff-current.md`（AUDIT-LOG 最近完成 + DOC-REGISTRY active 计划未完成项 + 最近提交/HEAD/工作树；幂等）；skill/checklist 补自动交接约定；HK-01 `test/handoff-auto.test.mjs` 5/5 + docs:check/closeout 全绿；证据 `acceptance/handoff-auto-2026-12-22/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-22（📌 **HANDOFF-2026-12-22 交接文档落档（active）**：面向下一 Agent 自包含交接 `docs/handoff-2026-12-22.md`（已登记 DOC-REGISTRY + docs/README 入口）——现状/最近提交/未完成 LARGE-FILE-OPT wave-2 剩余 17 文件（A 机械 11 / B 巨型组件 2 / C 单巨型函数 4）/收口流程/命令踩坑/最小提示词；无 active 工作包。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-22（✅ **LARGE-FILE-OPT W2A 续波（大文件拆分 wave-2a · 2 文件）**：`svg-ops.js` 800→461（+svg-parse 383）；`methods-export.js` 730→71（+pack/methods-export-report 681）；台账 128 基线 / 13 拆分 / 17 余 wave-2；HK-01 5/5 + 相关测试 47/47 + checkjs 1650/1663 + code-size 基线 48 文件 37,617 行 + closeout 全绿；证据 `acceptance/large-file-opt-2026-12-22/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-22（✅ **ROOT-LAYOUT-2026-12-22 收口（根目录架构归类 P0+P1 · 轻量包）**：P0 根 `model3d/` 2 样本 → `resources/model3d/samples/`；根 `data/decision-config.json` 归档至 `acceptance/root-layout-2026-12-22/archive/` 后移除，`decision-config.js` 默认落 `.petri-dev-user-data/data`；P1 `icons/` → `build/icons/`（打包目标仍 `Resources/icons/`）并同步 electron-builder/afterPack/desktop-shell/_window-create/测试/影响图（`icons/**`→`build/icons/**`）；`test/`/`evals/`/`sidecars/`/`resources/` 保留；HK-01 `test/root-layout.test.mjs` 4/4 + 回归 100/100 + closeout 全绿；证据 `acceptance/root-layout-2026-12-22/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
@@ -5,7 +6,6 @@
 最后更新：2026-12-22（✅ **CODE-VOLUME-PHASE2-2026-12-22 收口（Phase 2 · 历史资产清理 9 文件归档后删除 · 轻量包）**：owner 2026-12-22「C 清文件，先归档、git 可恢复则彻底清理」→ 先归档 `acceptance/code-volume-phase2-2026-12-22/archive/code-volume-phase2-archived-9-files.tar.gz`（41,008 B，sha256 `f7c5010f…`；manifest 逐文件 sha256/git blob/恢复命令；基线 `12cf2ab39`）→ `git rm` 9 个非活跃文件（3,347 行：g0-rs-p4r 4 观察驱动 2,651 / block57-live 475 / block162-ws-client 148 / block321c ps1 ×2 56 / block235-registry-probe 17）；impact-map 移除 9 路径引用（p4r-capture / block321c-center-priority / block235-qdomain-p4d-datamodel）+ 新增 `code-volume-phase2-2026-12-22` 规则（509 规则）；`test/block57` 注释改归档指针；历史台账行不改写；HK-01 `test/code-volume-phase2-2026-12-22.test.mjs` 5/5（红 3 fail→绿 5/5）+ 定向 61 tests 60 pass/1 skip/0 fail + closeout 全绿；证据 `acceptance/code-volume-phase2-2026-12-22/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-21（✅ **VENDOR-LAYOUT-2026-12-21 收口（外部 SDK 挂载点 host/packages → 根 vendor/ · 轻量包）**：owner 裁决「独立运行的包 暂时先按照 vendor处理；7 包真实依赖以后逐个核对再拆解」→ 19 包级符号链接直挂 `vendor/`（去 packages 层，深度 ../../../→../../）+ `vendor/README.md` + `vendor/VENDORED.lock.json`（7 仓 provenance/19 包/待核对拆解注记）；7 pin packagesDir→vendor；代码/配置/测试/CI/打包引用同步（~436 文件）；runtime-kit 独立仓 defaults 布局→vendor（ae7a5fc，pin+镜像 sha256 对账）；HK-01 `test/vendor-layout.test.mjs` 4/4（红→绿）+ closeout 全绿；证据 `acceptance/vendor-layout-2026-12-21/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-21（✅ **CLOSING-PLAN Phase 3 余项处置确认（owner 按建议）**：B2 间距 token 维持观察 / 视觉逐屏改版 先给方向再立项否则不做 / 设置 B1b 暂不立项维持登记 / BIO-7·PL-7 维持候选池等方向；Phase 3 全部处置完毕，无 active 待办；零代码改动。G0 永久 maintained · G1 进行中（六序按令推进）。）
-最后更新：2026-12-21（✅ **A5 外部监督器裁决落档（owner「选 C」· 轻量包）**：复核发现 C 形态已落主线（`server/helpers/runtime/external-supervisor.js`，队列4 `450483bc3`）+ A-会话级 L2 已落（2026-11-25 owner 裁决，`external-supervisor-controller.js` + `A-L2-EVIDENCE.md`）；L3 进程级 kill/restart 永久不做；U 材料翻 ruled；existing 监督器测试 15/15；零新代码（仅台账归位）。G0 永久 maintained · G1 进行中（六序按令推进）。）
 
 
 
@@ -78,6 +78,8 @@
 
 | 状态 | 日期 | 事项 | 处置边界 |
 | --- | --- | --- | --- | --- |
+
+| ✅ | 2026-12-22 | **HANDOFF-AUTO-2026-12-22 收口（收口自动交接）**：`scripts/handoff-auto.mjs` 挂 `npm run closeout` 末尾自动重写 `docs/handoff-current.md`（最近完成/活跃计划未完成项/最近提交；幂等）；skill/checklist 补 `handoff:auto`；HK-01 5/5 + closeout 全绿；证据 `acceptance/handoff-auto-2026-12-22/`。 | plan=本条目 | HANDOFF-AUTO-2026-12-22 / COMPLETED |
 
 | 📌 | 2026-12-22 | **HANDOFF-2026-12-22 交接文档落档**：`docs/handoff-2026-12-22.md`（registry active + README 入口）；覆盖现状、wave-2 剩余 17 文件分类、每批收口流程、命令/踩坑、最小启动提示词。 | plan=本条目 | HANDOFF-2026-12-22 / ACTIVE |
 

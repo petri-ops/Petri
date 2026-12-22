@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 293,
+    "documentCount": 294,
     "lastUpdated": "2026-12-22",
-    "managedMarkdown": 265
+    "managedMarkdown": 266
   },
   "documents": [
     {
@@ -6346,6 +6346,25 @@
         "root-layout"
       ],
       "notes": "2026-12-22 交接文档（面向下一个 Agent 自包含）：现状/最近提交/未完成 LARGE-FILE-OPT wave-2 剩余 17 文件（A 机械 11 / B 巨型组件 2 / C 单巨型函数 4）/每批收口流程/命令与踩坑/最小启动提示词。替代翻聊天记录；状态 active 直到 wave-2 清零后归档。",
+      "phase": "ACTIVE"
+    },
+    {
+      "id": "HANDOFF-CURRENT",
+      "path": "docs/handoff-current.md",
+      "kind": "handoff",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "handoff-current",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-22",
+      "lastVerifiedAt": "2026-12-22",
+      "tags": [
+        "handoff",
+        "auto-generated",
+        "current-state"
+      ],
+      "notes": "收口自动交接（HANDOFF-AUTO-2026-12-22）：由 scripts/handoff-auto.mjs 在 npm run closeout 末尾自动重写（勿手改）；聚合 AUDIT-LOG 最近完成 + DOC-REGISTRY active 计划未完成项 + 最近提交/HEAD/工作树；幂等。深度说明仍见 docs/handoff-2026-12-22.md。",
       "phase": "ACTIVE"
     }
   ],

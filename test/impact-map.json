@@ -10418,6 +10418,26 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "handoff-auto-2026-12-22",
+      "classifiesScripts": true,
+      "note": "HANDOFF-AUTO-2026-12-22：收口自动交接——scripts/handoff-auto.mjs 挂 npm run closeout 末尾，自动重写 docs/handoff-current.md（AUDIT-LOG 最近完成 + active 计划未完成项 + 最近提交；幂等）；契约=test/handoff-auto.test.mjs。",
+      "patterns": [
+        "test/handoff-auto.test.mjs",
+        "scripts/handoff-auto.mjs",
+        "acceptance/handoff-auto-2026-12-22/**",
+        "docs/handoff-current.md",
+        "docs/handoff-2026-12-22.md",
+        ".agents/skills/petri-project-governance/SKILL.md",
+        ".agents/skills/petri-project-governance/references/STAGE-CLOSEOUT-CHECKLIST.md"
+      ],
+      "tests": [
+        "test/handoff-auto.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

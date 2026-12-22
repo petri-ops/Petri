@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const css = readCssLogical(path.join(ROOT, 'frontend/src/pages/project-workspace.module.css'));
 const row = read('frontend/src/components/copilot/SimpleChat/SimpleChatMessageRow.tsx');
-const icon = read('frontend/src/components/icons/Icon.tsx');
+const icon = read('frontend/src/components/icons/Icon.tsx') + read('frontend/src/components/icons/icon-types.ts') + read('frontend/src/components/icons/icon-paths-a.tsx') + read('frontend/src/components/icons/icon-paths-b.tsx');
 
 function rule(selector) {
   const at = css.indexOf(selector);

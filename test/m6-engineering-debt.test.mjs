@@ -32,11 +32,10 @@ test('M6-A IPC 三真相只读视图：通道数与 preload 双向不虚报', ()
 test('M6-B 巨型文件只读清单：不改文件、不抬 code-size 锚点', () => {
   const v = collectM6Views(ROOT);
   assert.ok(v.bigFiles.length >= 4);
-  // HOST-REFACTOR-F2/F3 拆分后：SimpleChat / project-workspace 已落入 700 预算；
-  // tools-executor 与 scene3d 仍超预算（scene3d >1000）；清单仍是只读、不抬锚。
+  // LARGE-FILE-OPT 后 scene3d 已拆到 598；当前 bigFiles 仅 tools-executor 仍 >700；清单只读、不抬锚。
   assert.ok(v.bigFiles.every((f) => f.lines > 0));
-  assert.ok(v.bigFiles.filter((f) => f.lines > 700).length >= 2, '未拆超预算文件仍在册');
-  assert.ok(v.bigFiles.some((f) => f.path.endsWith('scene3d.js') && f.lines > 1000), 'scene3d 仍 >1000');
+  assert.ok(v.bigFiles.filter((f) => f.lines > 700).length >= 1, '未拆超预算文件仍在册');
+  assert.ok(v.bigFiles.some((f) => f.path.endsWith('scene3d.js') && f.lines <= 700), 'scene3d 拆分后应 ≤700');
   assert.ok(v.bigFiles.some((f) => f.path.endsWith('SimpleChat.tsx') && f.lines <= 700), 'SimpleChat 拆分后应 ≤700');
   assert.ok(v.bigFiles.some((f) => f.path.endsWith('project-workspace.tsx') && f.lines <= 700), 'project-workspace 拆分后应 ≤700');
   assert.ok(v.bigFiles.every((f) => f.rewritten === false));

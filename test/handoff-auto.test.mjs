@@ -1,0 +1,89 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+
+test('解析 AUDIT-LOG 最近完成行（✅/📌 → 日期/标题/工作包 ID）', async () => {
+  const { parseCompletedRows } = await import('../scripts/handoff-auto.mjs');
+  const sample = [
+    '| 状态 | 日期 | 事项 | 处置边界 |',
+    '| --- | --- | --- | --- |',
+    '| ✅ | 2026-12-22 | **LARGE-FILE-OPT W2A 续波**：svg-ops 800→461；methods-export 730→71 | plan=本条目 | LARGE-FILE-OPT-W2A-2026-12-22 / COMPLETED |',
+    '| 📌 | 2026-12-22 | **HANDOFF-2026-12-22 交接文档落档**：说明 | plan=本条目 | HANDOFF-2026-12-22 / ACTIVE |',
+  ].join('\n');
+  const rows = parseCompletedRows(sample, 5);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].date, '2026-12-22');
+  assert.equal(rows[0].id, 'LARGE-FILE-OPT-W2A-2026-12-22');
+  assert.match(rows[0].title, /LARGE-FILE-OPT W2A/);
+  assert.equal(rows[1].id, 'HANDOFF-2026-12-22');
+});
+
+test('提取活跃计划未完成项（未完成段 + 未勾选 checkbox）', async () => {
+  const { extractOpenItems } = await import('../scripts/handoff-auto.mjs');
+  const md = [
+    '# 计划',
+    '## 已完成',
+    '- 做完 A',
+    '## 未完成：剩余 2 个',
+    '- 剩余文件 a.js 1000 行',
+    '- 剩余文件 b.js 800 行',
+    '## 其他',
+    '- [ ] 待办 C',
+  ].join('\n');
+  const items = extractOpenItems(md, 10);
+  assert.ok(items.some((x) => x.includes('a.js')));
+  assert.ok(items.some((x) => x.includes('b.js')));
+  assert.ok(items.some((x) => x.includes('待办 C')));
+  assert.ok(!items.some((x) => x.includes('做完 A')));
+});
+
+test('渲染交接文档包含最近完成/活跃计划/剩余项/最近提交', async () => {
+  const { renderHandoff } = await import('../scripts/handoff-auto.mjs');
+  const out = renderHandoff({
+    generatedAt: '2026-12-22T14:30:00.000Z',
+    head: 'abc1234',
+    branch: 'main',
+    dirtyCount: 2,
+    commits: ['abc1234 FIX: X'],
+    completed: [{ date: '2026-12-22', id: 'PKG-1', title: 'PKG-1 收口' }],
+    activePlans: [{ id: 'PLAN-1', path: 'docs/plan.md', items: ['剩余 a.js'] }],
+  });
+  assert.match(out, /当前交接/);
+  assert.match(out, /PKG-1/);
+  assert.match(out, /PLAN-1/);
+  assert.match(out, /剩余 a\.js/);
+  assert.match(out, /abc1234 FIX: X/);
+  assert.match(out, /自动生成/);
+});
+
+test('CLI 幂等：--out 两次运行第二次不改写（mtime/bytes 不变）', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'handoff-auto-'));
+  const out = path.join(dir, 'handoff-current.md');
+  const run = () => execFileSync(process.execPath, ['scripts/handoff-auto.mjs', '--out', out], { cwd: ROOT, encoding: 'utf8' });
+  run();
+  const b1 = fs.readFileSync(out, 'utf8');
+  const m1 = fs.statSync(out).mtimeMs;
+  run();
+  assert.equal(fs.readFileSync(out, 'utf8'), b1, '第二次内容一致');
+  assert.equal(fs.statSync(out).mtimeMs, m1, '第二次不重写');
+});
+
+test('接入契约：closeout 末尾自动运行 handoff:auto，文档已登记且有入口', () => {
+  const pkg = JSON.parse(read('package.json'));
+  assert.equal(pkg.scripts['handoff:auto'], 'node scripts/handoff-auto.mjs');
+  assert.match(pkg.scripts.closeout, /&& npm run handoff:auto$/);
+  const reg = JSON.parse(read('docs/DOC-REGISTRY.json'));
+  const doc = reg.documents.find((d) => d.path === 'docs/handoff-current.md');
+  assert.ok(doc, 'handoff-current.md 应登记 DOC-REGISTRY');
+  assert.equal(doc.status, 'active');
+  assert.ok(read('docs/README.md').includes('handoff-current.md'), 'README 应有入口');
+  assert.ok(read('.agents/skills/petri-project-governance/SKILL.md').includes('handoff:auto'), 'skill 应记录自动交接');
+  assert.ok(read('.agents/skills/petri-project-governance/references/STAGE-CLOSEOUT-CHECKLIST.md').includes('handoff:auto'), 'checklist 应记录自动交接');
+});
