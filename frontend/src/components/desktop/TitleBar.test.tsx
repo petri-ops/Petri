@@ -233,7 +233,7 @@ describe('TitleBar desktop window controls', () => {
     expect(isProjectionMobile()).toBe(false);
     document.documentElement.setAttribute('data-projection', '1');
     try {
-      const original = window.matchMedia;
+      const original = window.matchMedia.bind(window);
       window.matchMedia = (query: string) => ({ matches: query.includes(String(MOBILE_BREAKPOINT_PX)), media: query, onchange: null, addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn(), dispatchEvent: vi.fn() });
       expect(isProjectionMobile()).toBe(true);
       window.matchMedia = (query: string) => ({ matches: false, media: query, onchange: null, addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn(), dispatchEvent: vi.fn() });

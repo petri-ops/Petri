@@ -65,14 +65,14 @@ const harness = (frames: FrameSpec[]) => (
   </WorkspacePanelsProvider>
 );
 
-let originalRect: typeof Element.prototype.getBoundingClientRect;
+let originalRectDescriptor: PropertyDescriptor | undefined;
 let originalResizeObserver: unknown;
 
 beforeEach(() => {
   FakeResizeObserver.instances = [];
   originalResizeObserver = (globalThis as { ResizeObserver?: unknown }).ResizeObserver;
   (globalThis as { ResizeObserver?: unknown }).ResizeObserver = FakeResizeObserver;
-  originalRect = Element.prototype.getBoundingClientRect;
+  originalRectDescriptor = Object.getOwnPropertyDescriptor(Element.prototype, 'getBoundingClientRect');
   // happy-dom 的布局全为 0：按 data-w/data-h 返回尺寸，让「测量」可断言。
   Element.prototype.getBoundingClientRect = function (this: HTMLElement): DOMRect {
     const width = Number(this.dataset?.w ?? 0);
@@ -89,7 +89,9 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  Element.prototype.getBoundingClientRect = originalRect;
+  if (originalRectDescriptor) {
+    Object.defineProperty(Element.prototype, 'getBoundingClientRect', originalRectDescriptor);
+  }
   (globalThis as { ResizeObserver?: unknown }).ResizeObserver = originalResizeObserver;
   cleanup();
 });

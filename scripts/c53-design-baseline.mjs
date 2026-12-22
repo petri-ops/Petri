@@ -50,7 +50,6 @@ export function collectDesignBaseline(root = ROOT) {
   const charter = readText('docs/design-charter.md', root);
   const tokenTest = readText('frontend/src/styles/theme-token-contract.test.ts', root);
   const triage = readJson('acceptance/block-332/ui-ledger-triage.json', root);
-  const debtCeilingSrc = readText('scripts/lib/post-h9-k3-experience.mjs', root);
   const registry = readJson('docs/DOC-REGISTRY.json', root);
   const audit = readText('docs/AUDIT-LOG.md', root);
   const controlsDir = path.join(root, 'frontend/src/components/ui/controls');

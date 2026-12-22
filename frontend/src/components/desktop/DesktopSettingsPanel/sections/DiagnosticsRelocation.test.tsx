@@ -33,11 +33,11 @@ describe('UI-704 加映五 — 诊断归位维护', () => {
     const { unmount } = render(
       <DiagnosticsFold><div data-testid="diag-child">服务状态</div></DiagnosticsFold>
     );
-    const fold = screen.getByTestId('diagnostics-fold') as HTMLDetailsElement;
+    const fold = screen.getByTestId<HTMLDetailsElement>('diagnostics-fold');
     expect(fold.open).toBe(false);
     expect(fold.contains(screen.getByTestId('diag-child'))).toBe(true);
     unmount();
     render(<DiagnosticsFold open><div data-testid="diag-child">服务状态</div></DiagnosticsFold>);
-    expect((screen.getByTestId('diagnostics-fold') as HTMLDetailsElement).open).toBe(true);
+    expect(screen.getByTestId<HTMLDetailsElement>('diagnostics-fold').open).toBe(true);
   });
 });

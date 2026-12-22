@@ -16,7 +16,7 @@
  *
  * 其余参数原样透传；行为只是路径归一化，不改变 vitest 的选择与执行语义。
  */
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, URL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
 

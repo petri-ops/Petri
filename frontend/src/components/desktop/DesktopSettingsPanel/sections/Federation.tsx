@@ -78,8 +78,8 @@ function deviceLabel(): string {
   return navigator.platform || '';
 }
 
-function relTime(iso: string): string {
-  const delta = Date.now() - new Date(iso).getTime();
+function relTime(iso: string, nowMs: number = Date.now()): string {
+  const delta = nowMs - new Date(iso).getTime();
   if (!Number.isFinite(delta) || delta < 0) return '刚刚';
   const minutes = Math.floor(delta / 60_000);
   if (minutes < 1) return '刚刚';
@@ -129,6 +129,7 @@ export function FederationPanel(): React.ReactElement {
   const [invite, setInvite] = useState<{ token: string; primaryUrl: string } | null>(null);
   const [inviteBusy, setInviteBusy] = useState(false);
   const [inviteCopied, setInviteCopied] = useState(false);
+  const [nowMs, setNowMs] = useState(() => Date.now());
   const [myName, setMyName] = useState(() => {
     try { return localStorage.getItem(ENGINEER_NAME_KEY) || ''; } catch { return ''; }
   });
@@ -162,7 +163,10 @@ export function FederationPanel(): React.ReactElement {
     try {
       const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/federation/members`, { timeoutMs: 15_000, headers: authHeaders() });
       const data = (await response.json()) as FederationEnvelope;
-      if (data.ok) setMembers(data.members as FederationMember[] | null);
+      if (data.ok) {
+        setMembers(data.members as FederationMember[] | null);
+        setNowMs(Date.now());
+      }
     } catch {
       /* 成员列表读取失败静默（下次轮询/操作后再试） */
     }
@@ -459,14 +463,14 @@ export function FederationPanel(): React.ReactElement {
         {members && members.length > 0 && (
           <ul className={styles.peerList}>
             {members.map((member) => {
-              const online = Date.now() - new Date(member.lastSeenAt).getTime() < MEMBER_ONLINE_WINDOW_MS;
+              const online = nowMs - new Date(member.lastSeenAt).getTime() < MEMBER_ONLINE_WINDOW_MS;
               return (
                 <li key={member.id} className={styles.peerCard} data-testid="federation-member-row">
                   <span className={`${styles.peerDot} ${online ? styles.peerDotOn : ''}`} />
                   <div className={styles.peerMain}>
                     <span className={styles.peerName}>{member.identity.displayName || member.name}</span>
                     <span className={styles.peerMeta}>
-                      {[member.identity.device, online ? '在线' : `活跃于 ${relTime(member.lastSeenAt)}`]
+                      {[member.identity.device, online ? '在线' : `活跃于 ${relTime(member.lastSeenAt, nowMs)}`]
                         .filter(Boolean).join(' · ')}
                     </span>
                   </div>

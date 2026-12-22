@@ -1,9 +1,4 @@
 {
-  "frontend/scripts/test-files.mjs": {
-    "no-undef": {
-      "count": 1
-    }
-  },
   "frontend/src/components/artifact-core/LineageStrip.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
@@ -32,11 +27,6 @@
       "count": 1
     }
   },
-  "frontend/src/components/copilot/ChatArtifactCard.video.test.tsx": {
-    "@typescript-eslint/no-unnecessary-type-assertion": {
-      "count": 1
-    }
-  },
   "frontend/src/components/copilot/CommandPalette.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 2
@@ -52,11 +42,6 @@
       "count": 1
     }
   },
-  "frontend/src/components/copilot/ResultCardRenderer.tsx": {
-    "react-hooks/static-components": {
-      "count": 1
-    }
-  },
   "frontend/src/components/copilot/SimpleChat.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 2
@@ -65,11 +50,6 @@
   "frontend/src/components/copilot/SimpleChat/hooks/useApprovalFlow.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 2
-    }
-  },
-  "frontend/src/components/copilot/SimpleChat/hooks/useChatStream.test.ts": {
-    "@typescript-eslint/require-await": {
-      "count": 1
     }
   },
   "frontend/src/components/copilot/SimpleChat/hooks/useChatStream.ts": {
@@ -124,11 +104,6 @@
       "count": 2
     }
   },
-  "frontend/src/components/copilot/renderers/TableRenderer.test.tsx": {
-    "@typescript-eslint/unbound-method": {
-      "count": 2
-    }
-  },
   "frontend/src/components/copilot/toolActivity.test.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 1
@@ -151,16 +126,6 @@
   },
   "frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionConfigPanel.tsx": {
     "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/desktop/DesktopSettingsPanel/sections/DiagnosticsRelocation.test.tsx": {
-    "@typescript-eslint/no-unnecessary-type-assertion": {
-      "count": 2
-    }
-  },
-  "frontend/src/components/desktop/DesktopSettingsPanel/sections/Federation.tsx": {
-    "react-hooks/purity": {
       "count": 1
     }
   },
@@ -202,18 +167,8 @@
       "count": 2
     }
   },
-  "frontend/src/components/desktop/PluginStorePanel.tsx": {
-    "@typescript-eslint/no-misused-promises": {
-      "count": 2
-    }
-  },
   "frontend/src/components/desktop/PluginStorePanel/useDomainPacks.ts": {
     "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/desktop/TitleBar.test.tsx": {
-    "@typescript-eslint/unbound-method": {
       "count": 1
     }
   },
@@ -272,11 +227,6 @@
       "count": 2
     }
   },
-  "frontend/src/components/editor/CodeMirror/__tests__/CodeMirrorEditor.test.tsx": {
-    "react-hooks/globals": {
-      "count": 1
-    }
-  },
   "frontend/src/components/editor/CodeMirror/useCodeMirrorEditor.ts": {
     "react-hooks/refs": {
       "count": 2
@@ -285,14 +235,6 @@
   "frontend/src/components/editor/integration/WorkspaceFilePreviewBridge.tsx": {
     "react-hooks/refs": {
       "count": 3
-    }
-  },
-  "frontend/src/components/editor/integration/__tests__/P4.2-improvements.test.tsx": {
-    "@typescript-eslint/require-await": {
-      "count": 1
-    },
-    "react-hooks/immutability": {
-      "count": 2
     }
   },
   "frontend/src/components/editor/integration/__tests__/WorkspaceFilePreviewBridge.test.tsx": {
@@ -378,11 +320,6 @@
       "count": 1
     }
   },
-  "frontend/src/hooks/useAutoUpdate.test.ts": {
-    "@typescript-eslint/require-await": {
-      "count": 1
-    }
-  },
   "frontend/src/hooks/useBranchStore.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
@@ -425,19 +362,6 @@
   },
   "frontend/src/hooks/useSkillStore.ts": {
     "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/hooks/useWorkspaceLayout.test.tsx": {
-    "@typescript-eslint/unbound-method": {
-      "count": 1
-    }
-  },
-  "frontend/src/lib/__tests__/pendingScrollContext.test.tsx": {
-    "react-hooks/globals": {
-      "count": 1
-    },
-    "react-hooks/immutability": {
       "count": 1
     }
   },
@@ -529,11 +453,6 @@
       "count": 1
     }
   },
-  "scripts/c53-design-baseline.mjs": {
-    "no-unused-vars": {
-      "count": 1
-    }
-  },
   "server/agent-runner.js": {
     "no-unused-vars": {
       "count": 2
@@ -542,11 +461,6 @@
   "server/loop-orchestrator.js": {
     "no-unused-vars": {
       "count": 2
-    }
-  },
-  "test/block405-l1-security.test.mjs": {
-    "no-unused-vars": {
-      "count": 1
     }
   }
 }

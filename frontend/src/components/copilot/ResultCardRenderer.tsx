@@ -12,7 +12,7 @@
 // container always renders something meaningful.
 // ============================================================
 
-import type { ReactNode } from 'react';
+import { createElement, type ReactNode } from 'react';
 import { ResultCard } from './ResultCard';
 import { TextRenderer } from './renderers/TextRenderer';
 import type { ResultNode, ResultRendererComponent } from './types';
@@ -39,7 +39,7 @@ export function listRegisteredRendererTypes(): string[] {
 }
 
 export function ResultCardRenderer({ node }: { node: ResultNode }): ReactNode {
-  const Renderer = registry.get(node.type) ?? TextRenderer;
+  const renderer = registry.get(node.type) ?? TextRenderer;
 
   return (
     <ResultCard
@@ -48,7 +48,7 @@ export function ResultCardRenderer({ node }: { node: ResultNode }): ReactNode {
       variant={node.variant}
       meta={node.meta}
     >
-      <Renderer node={node} />
+      {createElement(renderer, { node })}
     </ResultCard>
   );
 }

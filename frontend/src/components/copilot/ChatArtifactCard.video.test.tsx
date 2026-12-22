@@ -32,7 +32,7 @@ describe('BLOCK-509 视频产物卡', () => {
     expect(screen.queryByTestId('chat-artifact-video')).toBeNull();
 
     fireEvent.click(screen.getByTestId('chat-artifact-open-detail'));
-    const video = await screen.findByTestId('chat-artifact-video') as HTMLVideoElement;
+    const video = await screen.findByTestId<HTMLVideoElement>('chat-artifact-video');
     expect(video.tagName).toBe('VIDEO');
     expect(video.controls).toBe(true);
     expect(video.getAttribute('preload')).toBe('metadata');

@@ -19,7 +19,7 @@
  * "Should not already be working" 嵌套 act 错误，因此每个测试独立 setup。
  */
 
-import React, { createRef } from 'react';
+import React, { createRef, useEffect } from 'react';
 import { cleanup, render, act, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -385,7 +385,9 @@ describe('CodeMirrorEditor (EditorApiContext)', () => {
     let captured: EditorApi | null = null;
     function Consumer(): React.ReactElement | null {
       const api = useEditorApiForTest();
-      captured = api;
+      useEffect(() => {
+        captured = api;
+      }, [api]);
       return null;
     }
     render(

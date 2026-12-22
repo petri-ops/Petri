@@ -63,8 +63,8 @@ function captureDownload(node: ResultNode, testId: string): CapturedDownload {
     anchor: undefined as unknown as HTMLAnchorElement,
   };
 
-  const originalCreate = URL.createObjectURL;
-  const originalRevoke = URL.revokeObjectURL;
+  const originalCreate = URL.createObjectURL.bind(URL);
+  const originalRevoke = URL.revokeObjectURL.bind(URL);
   // Track the revocations so we can assert them on the spy.
   const revoked: string[] = [];
   const urlSpy = vi.fn((blob: Blob) => {

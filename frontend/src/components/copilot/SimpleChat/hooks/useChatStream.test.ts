@@ -214,7 +214,7 @@ describe('useChatStream 发送档生效序（BLOCK-456 三态契约）', () => {
 describe('useChatStream 发送守卫（UI-373 欢迎页未选项目拦截）', () => {
   it('sendGuard 返回非空时拦截：不建会话不启动 run，文本退回输入框保留', async () => {
     const guard = vi.fn(() => 'no-project');
-    const createConversationForRun = vi.fn(async () => ({ id: 'conv_new' }));
+    const createConversationForRun = vi.fn(() => Promise.resolve({ id: 'conv_new' }));
     const setInput = vi.fn();
     const { result } = renderHook((props: UseChatStreamArgs) => useChatStream(props), {
       initialProps: makeArgs({ conversationId: null, sendGuard: guard, createConversationForRun, setInput }),

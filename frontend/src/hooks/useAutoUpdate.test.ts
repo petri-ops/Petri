@@ -185,7 +185,7 @@ describe('useAutoUpdate', () => {
   });
 
   // no-updater guard
-  it('returns safe defaults when updater is absent', async () => {
+  it('returns safe defaults when updater is absent', () => {
     clearMock();
     const { result } = renderHook(() => useAutoUpdate());
     expect(result.current.available).toBe(false);

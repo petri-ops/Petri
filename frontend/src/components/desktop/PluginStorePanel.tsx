@@ -193,20 +193,22 @@ export function PluginStorePanel({ onClose, backLabel = '返回', embedded = fal
                     className="petri-btn petri-btn--primary"
                     style={{ marginBottom: 8 }}
                     disabled={packBusy !== null}
-                    onClick={async () => {
-                      setPackBusy('__dialog__');
-                      setPackNotice(null);
-                      setPackRuntimeProgress({});
-                      try {
-                        const result = await packBridge.installFromDialog();
-                        if (result?.canceled) return;
-                        if (result?.ok) setPackNotice('已安装——重启应用后生效');
-                        else if (result?.error) setPackNotice(`安装失败：${result.error}`);
-                        await refreshPacks();
-                      } finally {
-                        setPackBusy(null);
+                    onClick={() => {
+                      void (async () => {
+                        setPackBusy('__dialog__');
+                        setPackNotice(null);
                         setPackRuntimeProgress({});
-                      }
+                        try {
+                          const result = await packBridge.installFromDialog();
+                          if (result?.canceled) return;
+                          if (result?.ok) setPackNotice('已安装——重启应用后生效');
+                          else if (result?.error) setPackNotice(`安装失败：${result.error}`);
+                          await refreshPacks();
+                        } finally {
+                          setPackBusy(null);
+                          setPackRuntimeProgress({});
+                        }
+                      })();
                     }}
                   >
                     从目录安装领域包…
@@ -469,12 +471,12 @@ export function PluginStorePanel({ onClose, backLabel = '返回', embedded = fal
                     className="petri-btn petri-btn--danger-ghost"
                     disabled={packBusy !== null}
                     data-testid="pack-uninstall-confirm-execute"
-                    onClick={async () => {
+                    onClick={() => {
                       const pack = confirmPack;
                       const options = { deleteRuntimes: confirmDeleteRuntimes, deletePackSource: confirmDeletePackSource };
                       setConfirmPack(null);
                       setConfirmPlan(null);
-                      if (pack) await handlePackUninstall(pack, options);
+                      if (pack) void handlePackUninstall(pack, options);
                     }}
                   >
                     确认卸载

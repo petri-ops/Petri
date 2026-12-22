@@ -14,7 +14,7 @@
  * - 通过 capture 模式把 Provider 内的 ctx 暴露给断言
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -33,8 +33,15 @@ interface Capture {
   ctx: PendingScrollContextValue | null;
 }
 
-function CaptureConsumer({ capture }: { capture: Capture }): React.ReactElement {
-  capture.ctx = usePendingScroll();
+function CaptureConsumer({
+  onCapture,
+}: {
+  onCapture: (ctx: PendingScrollContextValue) => void;
+}): React.ReactElement {
+  const ctx = usePendingScroll();
+  useEffect(() => {
+    onCapture(ctx);
+  }, [onCapture, ctx]);
   return <span data-testid="capture-consumer" />;
 }
 
@@ -43,7 +50,7 @@ describe('pendingScrollContext (P3 smoke)', () => {
     const capture: Capture = { ctx: null };
     render(
       <PendingScrollProvider>
-        <CaptureConsumer capture={capture} />
+        <CaptureConsumer onCapture={(ctx) => { capture.ctx = ctx; }} />
       </PendingScrollProvider>,
     );
     expect(capture.ctx).not.toBeNull();
@@ -55,7 +62,7 @@ describe('pendingScrollContext (P3 smoke)', () => {
     const capture: Capture = { ctx: null };
     render(
       <PendingScrollProvider>
-        <CaptureConsumer capture={capture} />
+        <CaptureConsumer onCapture={(ctx) => { capture.ctx = ctx; }} />
       </PendingScrollProvider>,
     );
     expect(capture.ctx).not.toBeNull();
@@ -81,7 +88,7 @@ describe('pendingScrollContext (P3 smoke)', () => {
     const capture: Capture = { ctx: null };
     render(
       <PendingScrollProvider>
-        <CaptureConsumer capture={capture} />
+        <CaptureConsumer onCapture={(ctx) => { capture.ctx = ctx; }} />
       </PendingScrollProvider>,
     );
     expect(() => capture.ctx!.setPendingRequest(null)).not.toThrow();
@@ -91,7 +98,9 @@ describe('pendingScrollContext (P3 smoke)', () => {
     let captured: PendingScrollContextValue | null = null;
     function Probe(): React.ReactElement {
       const ctx: PendingScrollContextValue = usePendingScroll();
-      captured = ctx;
+      useEffect(() => {
+        captured = ctx;
+      }, [ctx]);
       return <span data-testid="probe" />;
     }
     expect(() => render(<Probe />)).not.toThrow();
@@ -125,7 +134,7 @@ describe('pendingScrollContext (P3 smoke)', () => {
     const captureA: Capture = { ctx: null };
     const { unmount: unmountA } = render(
       <PendingScrollProvider>
-        <CaptureConsumer capture={captureA} />
+        <CaptureConsumer onCapture={(ctx) => { captureA.ctx = ctx; }} />
       </PendingScrollProvider>,
     );
     const ctxA = captureA.ctx;
@@ -135,7 +144,7 @@ describe('pendingScrollContext (P3 smoke)', () => {
     const captureB: Capture = { ctx: null };
     render(
       <PendingScrollProvider>
-        <CaptureConsumer capture={captureB} />
+        <CaptureConsumer onCapture={(ctx) => { captureB.ctx = ctx; }} />
       </PendingScrollProvider>,
     );
     const ctxB = captureB.ctx;

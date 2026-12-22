@@ -12,7 +12,7 @@
  * - 验证 double wrap 场景：BridgeRoot 检测外部 Provider 后不再 wrap
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { cleanup, render, act, waitFor, fireEvent } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -66,15 +66,14 @@ interface PendingCapture {
 }
 
 function PendingCaptureConsumer({
-  capture,
+  onCapture,
 }: {
-  capture: PendingCapture | null;
+  onCapture: (ctx: ReturnType<typeof usePendingScroll>) => void;
 }): React.ReactElement | null {
   const ctx = usePendingScroll();
-  if (capture) {
-    capture.setPendingRequest = ctx.setPendingRequest;
-    capture.pendingRequest = ctx.pendingRequest;
-  }
+  useEffect(() => {
+    onCapture(ctx);
+  }, [onCapture, ctx]);
   return <span data-testid="pending-capture" />;
 }
 
@@ -101,7 +100,7 @@ describe('P4.2 WorkspaceFilePreviewBridge — BridgeRoot auto-wrap', () => {
     expect(getByTestId('mock-codemirror')).toBeTruthy(); // no crash from double Provider
   });
 
-  it('does NOT double wrap when outer Provider is present', async () => {
+  it('does NOT double wrap when outer Provider is present', () => {
     // BLOCK-42 P4：消费改为 rAF 延迟一帧（同文件重开滚动丢失修复），
     // 故 one-shot 断言需等 rAF 回调执行。
     vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
@@ -112,10 +111,14 @@ describe('P4.2 WorkspaceFilePreviewBridge — BridgeRoot auto-wrap', () => {
       setPendingRequest: () => undefined,
       pendingRequest: null,
     };
+    const bindCapture = (ctx: ReturnType<typeof usePendingScroll>) => {
+      capture.setPendingRequest = ctx.setPendingRequest;
+      capture.pendingRequest = ctx.pendingRequest;
+    };
     // Outer Provider wraps Bridge — BridgeRoot should detect and not wrap again
     const { getByTestId } = render(
       <PendingScrollProvider>
-        <PendingCaptureConsumer capture={capture} />
+        <PendingCaptureConsumer onCapture={bindCapture} />
         <WorkspaceFilePreviewBridge
           filePath="/workspace/outer.py"
           value="test"
@@ -179,7 +182,12 @@ describe('P4.2 ChatCardLink — out-of-the-box component', () => {
     };
     const { container } = render(
       <PendingScrollProvider>
-        <PendingCaptureConsumer capture={capture} />
+        <PendingCaptureConsumer
+          onCapture={(ctx) => {
+            capture.setPendingRequest = ctx.setPendingRequest;
+            capture.pendingRequest = ctx.pendingRequest;
+          }}
+        />
         <ChatCardLink filePath="/workspace/default.py" line={7} />
       </PendingScrollProvider>,
     );
@@ -197,7 +205,12 @@ describe('P4.2 ChatCardLink — out-of-the-box component', () => {
     };
     const { container } = render(
       <PendingScrollProvider>
-        <PendingCaptureConsumer capture={capture} />
+        <PendingCaptureConsumer
+          onCapture={(ctx) => {
+            capture.setPendingRequest = ctx.setPendingRequest;
+            capture.pendingRequest = ctx.pendingRequest;
+          }}
+        />
         <ChatCardLink filePath="/workspace/custom.py" line={3}>
           Jump to line 3
         </ChatCardLink>
@@ -215,7 +228,12 @@ describe('P4.2 ChatCardLink — out-of-the-box component', () => {
     };
     const { container } = render(
       <PendingScrollProvider>
-        <PendingCaptureConsumer capture={capture} />
+        <PendingCaptureConsumer
+          onCapture={(ctx) => {
+            capture.setPendingRequest = ctx.setPendingRequest;
+            capture.pendingRequest = ctx.pendingRequest;
+          }}
+        />
         <ChatCardLink
           filePath="/workspace/click.py"
           line={12}
@@ -242,7 +260,12 @@ describe('P4.2 ChatCardLink — out-of-the-box component', () => {
     };
     const { container } = render(
       <PendingScrollProvider>
-        <PendingCaptureConsumer capture={capture} />
+        <PendingCaptureConsumer
+          onCapture={(ctx) => {
+            capture.setPendingRequest = ctx.setPendingRequest;
+            capture.pendingRequest = ctx.pendingRequest;
+          }}
+        />
         <ChatCardLink filePath="/workspace/float.py" line={1} variant="floating" />
       </PendingScrollProvider>,
     );
@@ -258,7 +281,12 @@ describe('P4.2 ChatCardLink — out-of-the-box component', () => {
     };
     const { container } = render(
       <PendingScrollProvider>
-        <PendingCaptureConsumer capture={capture} />
+        <PendingCaptureConsumer
+          onCapture={(ctx) => {
+            capture.setPendingRequest = ctx.setPendingRequest;
+            capture.pendingRequest = ctx.pendingRequest;
+          }}
+        />
         <ChatCardLink filePath="/workspace/inline.py" line={1} />
       </PendingScrollProvider>,
     );
@@ -279,7 +307,12 @@ describe('P4.2 ChatCardLink — out-of-the-box component', () => {
     };
     const { container } = render(
       <PendingScrollProvider>
-        <PendingCaptureConsumer capture={capture} />
+        <PendingCaptureConsumer
+          onCapture={(ctx) => {
+            capture.setPendingRequest = ctx.setPendingRequest;
+            capture.pendingRequest = ctx.pendingRequest;
+          }}
+        />
         <ChatCardLink filePath="/workspace/diff.py" line={1} diffRevision={rev} />
       </PendingScrollProvider>,
     );
@@ -316,7 +349,12 @@ describe('P4.2 PetriOpenFileDevBridge rename + alias', () => {
 
     const { unmount } = render(
       <PendingScrollProvider>
-        <PendingCaptureConsumer capture={capture} />
+        <PendingCaptureConsumer
+          onCapture={(ctx) => {
+            capture.setPendingRequest = ctx.setPendingRequest;
+            capture.pendingRequest = ctx.pendingRequest;
+          }}
+        />
         <PetriOpenFileDevBridge />
       </PendingScrollProvider>,
     );
