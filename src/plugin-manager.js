@@ -38,6 +38,7 @@ const {
 } = require('./plugin/paths');
 
 const { getPythonSitePackagesDir } = require(path.join(LIBS_DIR, 'libcore/runtime-paths'));
+const logger = require('./main/shell-logger');
 
 const {
   PLATFORM_IDS,
@@ -112,7 +113,7 @@ async function installContentPlugin(pluginId, plugin, platform, onProgress) {
   if (isBuiltIn) {
     const srcDir = path.join(BUILT_IN_PLUGINS_DIR, pluginId);
     if (!fs.existsSync(srcDir)) throw new Error(`内置插件源目录不存在: ${srcDir}`);
-    console.log(`[plugin] copying built-in ${pluginId} from ${srcDir}`);
+    logger.info(`[plugin] copying built-in ${pluginId} from ${srcDir}`);
     if (fs.existsSync(pluginDir)) fs.rmSync(pluginDir, { recursive: true, force: true });
     copyDirSync(srcDir, pluginDir);
   } else {
@@ -120,7 +121,7 @@ async function installContentPlugin(pluginId, plugin, platform, onProgress) {
     assertAllowedUrl(artifact.url);
     assertArtifactChecksumDeclared('content-plugin', pluginId, platform, artifact);
     const zipPath = path.join(PLUGINS_DIR, `${pluginId}-${plugin.version}.zip`);
-    console.log(`[plugin] downloading content-plugin ${pluginId}`);
+    logger.info(`[plugin] downloading content-plugin ${pluginId}`);
     await downloadFile(artifact.url, zipPath, onProgress);
     if (artifact.sha256) {
       const actualHash = await streamingSha256(zipPath);
@@ -162,7 +163,7 @@ async function installContentPlugin(pluginId, plugin, platform, onProgress) {
     type: 'content-plugin',
   });
 
-  console.log(`[plugin] content-plugin installed: ${pluginId} v${plugin.version}`);
+  logger.info(`[plugin] content-plugin installed: ${pluginId} v${plugin.version}`);
 }
 
 // ── 安装 Runtime ───────────────────────────────────────────────
@@ -180,7 +181,7 @@ async function installRuntime(pluginId, plugin, platform, onProgress) {
 
   const zipPath = path.join(PLUGINS_DIR, `${pluginId}-${plugin.version}.zip`);
   fs.mkdirSync(PLUGINS_DIR, { recursive: true });
-  console.log(`[plugin] downloading runtime ${pluginId} from ${artifact.url} (platform=${platform})`);
+  logger.info(`[plugin] downloading runtime ${pluginId} from ${artifact.url} (platform=${platform})`);
   await downloadFile(artifact.url, zipPath, onProgress);
 
   if (typeof artifact.sizeBytes === 'number' && artifact.sizeBytes > 0) {
@@ -216,9 +217,9 @@ async function installRuntime(pluginId, plugin, platform, onProgress) {
   if (lang === 'r') {
     const fixScript = getFixRPathsScript();
     if (!fs.existsSync(fixScript)) {
-      console.warn('[plugin] fix-r-paths.mjs not found, R may not start:', fixScript);
+      logger.warn('[plugin] fix-r-paths.mjs not found, R may not start', { fixScript });
     } else {
-      console.log('[plugin] running fix-r-paths.mjs for R runtime...');
+      logger.info('[plugin] running fix-r-paths.mjs for R runtime...');
       await new Promise((resolve, reject) => {
         execFile(
           process.execPath,
@@ -229,8 +230,8 @@ async function installRuntime(pluginId, plugin, platform, onProgress) {
             maxBuffer: 8 * 1024 * 1024,
           },
           (err, stdout, stderr) => {
-            if (stdout) console.log(stdout.trim());
-            if (stderr) console.error(stderr.trim());
+            if (stdout) logger.info(stdout.trim());
+            if (stderr) logger.error(stderr.trim());
             if (err) reject(new Error('R 路径修正失败: ' + err.message));
             else resolve();
           },
@@ -251,8 +252,8 @@ async function installRuntime(pluginId, plugin, platform, onProgress) {
     type: 'runtime',
   });
 
-  console.log(`[plugin] runtime installed: ${pluginId} v${plugin.version} → ${runtimeDir}`);
-  console.log('[plugin] ⚠️  restart app to activate new runtime');
+  logger.info(`[plugin] runtime installed: ${pluginId} v${plugin.version} → ${runtimeDir}`);
+  logger.info('[plugin] restart app to activate new runtime');
 }
 
 // ── 安装 FigCode 卡片/数据包插件 ──────────────────────────────
@@ -267,7 +268,7 @@ async function installFigcodePack(pluginId, plugin, platform, onProgress) {
   assertAllowedUrl(artifact.url);
   assertArtifactChecksumDeclared('figcode-pack', pluginId, platform, artifact);
   const zipPath = path.join(PLUGINS_DIR, `${pluginId}-${plugin.version}.zip`);
-  console.log(`[plugin] downloading figcode-pack ${pluginId}`);
+  logger.info(`[plugin] downloading figcode-pack ${pluginId}`);
   await downloadFile(artifact.url, zipPath, onProgress);
 
   if (artifact.sha256) {
@@ -298,16 +299,16 @@ async function installFigcodePack(pluginId, plugin, platform, onProgress) {
 
   const pkgDir = path.join(pluginDir, 'packages', lang);
   if (fs.existsSync(pkgDir)) {
-    console.log(`[plugin] installing figcode packages from ${pkgDir}`);
+    logger.info(`[plugin] installing figcode packages from ${pkgDir}`);
     const { getExecutor } = require(path.join(SERVER_DIR, 'compat/executors'));
     const executor = getExecutor(lang);
     let targetDir;
     if (lang === 'r') targetDir = path.join(RUNTIMES_DIR, 'R', 'library');
     else targetDir = getPythonSitePackagesDir(path.join(RUNTIMES_DIR, 'Python'));
     executor.installPackages(pkgDir, targetDir);
-    console.log(`[plugin] figcode packages installed → ${targetDir}`);
+    logger.info(`[plugin] figcode packages installed → ${targetDir}`);
   } else {
-    console.log(`[plugin] no packages dir at ${pkgDir}, skipping`);
+    logger.info(`[plugin] no packages dir at ${pkgDir}, skipping`);
   }
 
   if (meta.packages && meta.packages[lang]) {
@@ -318,7 +319,7 @@ async function installFigcodePack(pluginId, plugin, platform, onProgress) {
       : Object.keys(meta.packages[lang]);
     for (const pkgName of pkgList) {
       if (!executor.checkPackageInstalled(pkgName)) {
-        console.warn(`[plugin] 包 ${pkgName} 安装后检查失败（可能需要重启）`);
+        logger.warn(`[plugin] 包 ${pkgName} 安装后检查失败（可能需要重启）`);
       }
     }
   }
@@ -332,7 +333,7 @@ async function installFigcodePack(pluginId, plugin, platform, onProgress) {
     type: 'figcode-pack',
   });
 
-  console.log(`[plugin] figcode-pack installed: ${pluginId} v${plugin.version}`);
+  logger.info(`[plugin] figcode-pack installed: ${pluginId} v${plugin.version}`);
 }
 
 // ── 安装普通工具插件 ────────────────────────────────────────────
@@ -379,7 +380,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
   if (isBuiltIn) {
     const srcDir = path.join(BUILT_IN_PLUGINS_DIR, pluginId);
     if (!fs.existsSync(srcDir)) throw new Error(`内置插件源目录不存在: ${srcDir}`);
-    console.log(`[plugin] copying built-in ${pluginId} from ${srcDir}`);
+    logger.info(`[plugin] copying built-in ${pluginId} from ${srcDir}`);
     if (fs.existsSync(pluginDir)) fs.rmSync(pluginDir, { recursive: true, force: true });
     copyDirSync(srcDir, pluginDir);
   } else {
@@ -388,7 +389,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
     assertArtifactChecksumDeclared('plugin', pluginId, pluginSpec.platform, artifact);
 
     const zipPath = path.join(PLUGINS_DIR, `${pluginId}-${plugin.version}.zip`);
-    console.log(`[plugin] downloading ${pluginId} from ${artifact.url}`);
+    logger.info(`[plugin] downloading ${pluginId} from ${artifact.url}`);
     await downloadFile(artifact.url, zipPath, onProgress);
 
     if (artifact.sha256) {
@@ -420,7 +421,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
     if (typeof artifact.sizeBytes === 'number' && artifact.sizeBytes > 0) {
       const actualSize = dirSize(pluginDir);
       if (actualSize > 0 && Math.abs(actualSize - artifact.sizeBytes) > artifact.sizeBytes * 0.1) {
-        console.warn(`[plugin] ${pluginId} unpacked size ${actualSize} differs from artifact.sizeBytes ${artifact.sizeBytes}`);
+        logger.warn(`[plugin] ${pluginId} unpacked size ${actualSize} differs from artifact.sizeBytes ${artifact.sizeBytes}`);
       }
     }
   }
@@ -428,7 +429,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
   const metaPath = path.join(pluginDir, 'plugin.json');
   if (!fs.existsSync(metaPath)) throw new Error('plugin.json 不存在: ' + metaPath);
   const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
-  console.log(`[plugin] read plugin.json: id=${meta.id} lang=${meta.language}`);
+  logger.info(`[plugin] read plugin.json: id=${meta.id} lang=${meta.language}`);
 
   const toolDefinitionPath = path.join(pluginDir, 'tool-definition.json');
   const { inspectPluginSources } = require(path.join(SERVER_DIR, 'domain/plugin-sdk'));
@@ -445,7 +446,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
 
   const language = meta.language;
   if (meta.runtime && meta.runtime[language]) {
-    console.log(`[plugin] checking runtime ${language} >= ${meta.runtime[language]}`);
+    logger.info(`[plugin] checking runtime ${language} >= ${meta.runtime[language]}`);
     const { getExecutor } = require(path.join(SERVER_DIR, 'compat/executors'));
     const executor = getExecutor(language);
     if (!executor.checkRuntimeVersion(meta.runtime[language])) {
@@ -467,7 +468,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
 
   const pkgDir = path.join(pluginDir, 'packages', language);
   if (fs.existsSync(pkgDir)) {
-    console.log(`[plugin] installing packages from ${pkgDir}`);
+    logger.info(`[plugin] installing packages from ${pkgDir}`);
     const { getExecutor } = require(path.join(SERVER_DIR, 'compat/executors'));
     const executor = getExecutor(language);
     executor.installPackages(pkgDir);
@@ -478,7 +479,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
     const executor = getExecutor(language);
     for (const pkgName of Object.keys(meta.packages[language])) {
       if (!executor.checkPackageInstalled(pkgName)) {
-        console.warn(`[plugin] 包 ${pkgName} 安装后检查失败（可能需要重启）`);
+        logger.warn(`[plugin] 包 ${pkgName} 安装后检查失败（可能需要重启）`);
       }
     }
   }
@@ -501,7 +502,7 @@ async function installPlugin(pluginIdOrSpec, onProgress) {
     scriptFingerprint,
   });
 
-  console.log(`[plugin] installed: ${pluginId} v${plugin.version}${isBuiltIn ? ' (built-in)' : ''}`);
+  logger.info(`[plugin] installed: ${pluginId} v${plugin.version}${isBuiltIn ? ' (built-in)' : ''}`);
 }
 
 // ════════════════════════════════════════════════════════════════

@@ -19,6 +19,7 @@ const os = require("os");
 const path = require("path");
 const { app, ipcMain, dialog, net, shell, nativeImage } = require("electron");
 const { isRegisteredWorkspaceRoot, listRegisteredWorkspaceRoots } = require("./_workspace-roots");
+const logger = require("../main/shell-logger");
 
 /**
  * File-type whitelist for the file:open-path IPC channel (SEC-002).
@@ -73,7 +74,7 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
       });
       return canceled ? null : filePath;
     } catch (e) {
-      console.error("[desktop] save dialog failed:", e.message);
+      logger.error("[desktop] save dialog failed:", { error: e.message });
       return null;
     }
   });
@@ -114,7 +115,7 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
       fs.writeFileSync(filePath, content, "utf8");
       return { ok: true, path: filePath };
     } catch (e) {
-      console.error("[desktop] save text file failed:", e.message);
+      logger.error("[desktop] save text file failed:", { error: e.message });
       return { ok: false, error: e.message };
     }
   });
@@ -144,7 +145,7 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
       const { canceled, filePaths } = await dialog.showOpenDialog(parent, showOpts);
       return canceled ? null : filePaths[0];
     } catch (e) {
-      console.error("[desktop] open dialog failed:", e.message);
+      logger.error("[desktop] open dialog failed:", { error: e.message });
       return null;
     }
   });
@@ -231,7 +232,7 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
       const error = await shell.openPath(targetPath);
       return error ? { ok: false, error } : { ok: true };
     } catch (e) {
-      console.error("[desktop] open path failed:", e.message);
+      logger.error("[desktop] open path failed:", { error: e.message });
       return { ok: false, error: e.message };
     }
   });
@@ -263,7 +264,7 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
       ) {
         return { ok: false, error: "url origin not allowed" };
       }
-      console.log("[desktop] download-from-url invoked:", name);
+      logger.debug("[desktop] download-from-url invoked", { name });
       // UI-453 — 原生保存对话框：选路径确认后流式落盘（覆盖确认由对话框自身处理）；
       // 取消静默返回 canceled（前端不显示错误）。
       // Windows 保存框完整形态：defaultPath 绝对路径（裸文件名实测不预填）+ 按扩展名
@@ -281,22 +282,22 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
           : [{ name: "所有文件", extensions: ["*"] }],
       };
       const hasParent = Boolean(mainWindow && !mainWindow.isDestroyed());
-      console.log("[desktop] save-dialog options:", JSON.stringify({
+      logger.debug("[desktop] save-dialog options", {
         title: dialogOptions.title,
         defaultPath: dialogOptions.defaultPath,
         filters: dialogOptions.filters,
         hasParent,
-      }));
+      });
       // UI-453 加映三（实机抓真）— 【不传 parent】：传 BrowserWindow 时本机 Windows
       // 弹的是通用「另存为」外壳（title/filters/文件名预填全失效，地址落桌面），
       // 不传 parent 时同一 options 完整生效（最小脚本 A/B 对照实验双证）。
       const picked = await dialog.showSaveDialog(dialogOptions);
       if (picked.canceled || !picked.filePath) {
-        console.log("[desktop] download-from-url canceled by user");
+        logger.debug("[desktop] download-from-url canceled by user");
         return { ok: false, canceled: true };
       }
       const filePath = picked.filePath;
-      console.log("[desktop] download-from-url picked:", filePath);
+      logger.debug("[desktop] download-from-url picked", { filePath });
 
       await new Promise((resolve, reject) => {
         const request = net.request(url);
@@ -318,10 +319,10 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
       });
       // 成功反馈：在系统文件管理器中定位并高亮该文件（失败不阻塞成功语义）
       try { shell.showItemInFolder(filePath); } catch { /* ignore */ }
-      console.log("[desktop] download-from-url saved:", filePath);
+      logger.debug("[desktop] download-from-url saved", { filePath });
       return { ok: true, path: filePath };
     } catch (e) {
-      console.error("[desktop] download from url failed:", e.message);
+      logger.error("[desktop] download from url failed:", { error: e.message });
       return { ok: false, error: e.message };
     }
   });
@@ -389,7 +390,7 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
       event.sender.startDrag({ file: filePath, icon });
       return { ok: true };
     } catch (e) {
-      console.error("[desktop] start-drag failed:", e.message);
+      logger.error("[desktop] start-drag failed:", { error: e.message });
       return { ok: false, error: e.message };
     }
   });
@@ -431,7 +432,7 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
       const error = await shell.openPath(resolved.realTarget);
       return error ? { ok: false, error } : { ok: true };
     } catch (e) {
-      console.error("[desktop] open workspace file failed:", e.message);
+      logger.error("[desktop] open workspace file failed:", { error: e.message });
       return { ok: false, error: e.message };
     }
   });
@@ -450,7 +451,7 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
       shell.showItemInFolder(resolved.realTarget);
       return { ok: true };
     } catch (e) {
-      console.error("[desktop] show workspace file in folder failed:", e.message);
+      logger.error("[desktop] show workspace file in folder failed:", { error: e.message });
       return { ok: false, error: e.message };
     }
   });
@@ -486,7 +487,7 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
       fs.writeFileSync(resolved.realTarget, content, "utf-8");
       return { ok: true, data: { savedAt: new Date().toISOString() } };
     } catch (e) {
-      console.error("[desktop] write workspace file failed:", e.message);
+      logger.error("[desktop] write workspace file failed:", { error: e.message });
       return { ok: false, error: e.message };
     }
   });

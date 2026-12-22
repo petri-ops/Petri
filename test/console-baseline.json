@@ -1,12 +1,11 @@
 {
   "_about": "A2 console 债务按文件冻结的存量棘轮（只减不增）：新增 console 即红，治理收敛后 --write 下调基线。口径=host/+src/ 自有代码 console.<method> 调用字面量（含子进程源码字符串），排除 node_modules/dist/build/.git/frontend。",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19",
-  "total": 139,
+  "updatedAt": "2026-12-22",
+  "total": 91,
   "files": {
     "src/ipc/auto-update.js": 5,
     "src/ipc/diagnostic.js": 1,
-    "src/ipc/file-dialog.js": 14,
     "src/ipc/plugin.js": 5,
     "src/ipc/window-manager.js": 3,
     "src/main/_plugin-loader.js": 2,
@@ -24,8 +23,6 @@
     "src/plugin/manifest-source.js": 3,
     "src/plugin/paths.js": 2,
     "src/plugin/registry.js": 2,
-    "src/plugin/uninstall.js": 10,
-    "src/plugin-manager.js": 24,
     "src/preload.js": 2,
     "src/static-server.js": 6,
     "libs/libcore/error-log.js": 12

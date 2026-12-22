@@ -20,6 +20,7 @@ const path = require('path');
 const { execFile } = require('child_process');
 const { getRuntimeBinCandidates } = require('../platform-compat');
 const { resolveLibs } = require('../main/core-utils');
+const logger = require('../main/shell-logger');
 // BLOCK-10-audit-closeout: getPythonRuntimeExecutable lives in
 // libs/libcore/runtime-paths.js, NOT in src/platform-compat.js.
 // L21 of this file previously tried to destructure it from '../platform-compat'
@@ -51,7 +52,7 @@ async function uninstallRuntime(pluginId, plug) {
 
   if (fs.existsSync(runtimeDir)) {
     fs.rmSync(runtimeDir, { recursive: true, force: true });
-    console.log(`[plugin] removed runtime dir: ${runtimeDir}`);
+    logger.info(`[plugin] removed runtime dir: ${runtimeDir}`);
   }
 
   // 清环境变量（回退到打包内嵌或 null）
@@ -62,7 +63,7 @@ async function uninstallRuntime(pluginId, plug) {
   }
 
   removeInstalledPlugin(pluginId);
-  console.log(`[plugin] runtime uninstalled: ${pluginId}`);
+  logger.info(`[plugin] runtime uninstalled: ${pluginId}`);
 }
 
 function removePackage(executor, language, pkgName) {
@@ -75,10 +76,10 @@ function removePackage(executor, language, pkgName) {
     const pkgPath = path.join(libDir, pkgName);
     if (fs.existsSync(pkgPath)) {
       fs.rmSync(pkgPath, { recursive: true, force: true });
-      console.log(`[plugin] removed package: ${pkgName}`);
+      logger.info(`[plugin] removed package: ${pkgName}`);
     }
   } catch (e) {
-    console.warn(`[plugin] remove package ${pkgName} failed: ${e.message}`);
+    logger.warn(`[plugin] remove package ${pkgName} failed: ${e.message}`);
   }
 }
 
@@ -105,9 +106,9 @@ async function loadAllPlugins() {
       if (fs.existsSync(runtimeDir) && platformMatch && binExists) {
         if (plug.language === 'r') process.env.PETRI_R_HOME = runtimeDir;
         else process.env.PETRI_PY_HOME = runtimeDir;
-        console.log(`[plugin] runtime loaded: ${plug.id} → ${runtimeDir}`);
+        logger.info(`[plugin] runtime loaded: ${plug.id} → ${runtimeDir}`);
       } else {
-        console.warn(
+        logger.warn(
           `[plugin] runtime ${plug.id} incompatible with ${detectPlatform()} or missing executable, skipping`,
         );
       }
@@ -118,7 +119,7 @@ async function loadAllPlugins() {
     if (plug.type === 'content-plugin') {
       const pluginDir = path.join(PLUGINS_DIR, plug.id);
       if (!fs.existsSync(pluginDir)) {
-        console.warn(`[plugin] content-plugin ${plug.id} directory missing, skipping`);
+        logger.warn(`[plugin] content-plugin ${plug.id} directory missing, skipping`);
         continue;
       }
       const metaPath = path.join(pluginDir, 'plugin.json');
@@ -126,7 +127,7 @@ async function loadAllPlugins() {
         const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
         registerContentPlugin(pluginDir, meta);
       } catch (e) {
-        console.warn(`[plugin] content-plugin ${plug.id} load failed: ${e.message}`);
+        logger.warn(`[plugin] content-plugin ${plug.id} load failed: ${e.message}`);
       }
       continue;
     }
@@ -134,7 +135,7 @@ async function loadAllPlugins() {
     // 普通工具插件
     const pluginDir = path.join(PLUGINS_DIR, plug.id);
     if (!fs.existsSync(pluginDir)) {
-      console.warn(`[plugin] ${plug.id} directory missing, skipping`);
+      logger.warn(`[plugin] ${plug.id} directory missing, skipping`);
       continue;
     }
     const metaPath = path.join(pluginDir, 'plugin.json');
@@ -153,7 +154,7 @@ async function loadAllPlugins() {
       }
       registerPluginInServer(pluginDir, meta);
     } catch (e) {
-      console.warn(`[plugin] load ${plug.id} failed: ${e.message}`);
+      logger.warn(`[plugin] load ${plug.id} failed: ${e.message}`);
     }
   }
 }
