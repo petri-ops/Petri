@@ -18,4 +18,4 @@ Choosing or defending a visual world (color, form, icon, composition, motion); a
 3. 用 `08-ui-translation.md` 把原则翻成可检规则。
 4. 身份级改动前跑 `09-identity-test.md`；实机元素截图复验——静态数值不证明质量。
 
-Host design system wins: never override token contracts, accessibility floors, or governance rulings. On Petri Desktop read `docs/design-charter.md`, `petri-css-theme`, `petri-logo-concepts_assets/` first; identity changes are user-ruling items.
+Host design system wins: never override token contracts, accessibility floors, or governance rulings. On Petri Desktop read `docs/design-charter.md` and `petri-css-theme` first; identity changes are user-ruling items.

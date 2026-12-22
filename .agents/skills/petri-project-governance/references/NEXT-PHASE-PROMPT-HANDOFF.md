@@ -1,14 +1,14 @@
-# 下一阶段提示词自动落档（Next-Phase Prompt Handoff）
+# 下一阶段提示词落档（Next-Phase Prompt Handoff）
 
-> 触发：阶段性包收口（commit + push）后，与 `NEXT-STEP-BRIEF.md` 同层紧随其后。
+> 触发：**仅限阶段性/跨会话大包收口**后，与 `NEXT-STEP-BRIEF.md` 同层紧随其后（轻量改动/纯重构/文档纠偏豁免，见 `STAGE-CLOSEOUT-CHECKLIST.md` §0）。
 > 边界：只落档不发令；R 项仅继承上一批授权或用户发令，超范围红线 2 停。
 
 ## 输入
 
 - `npm run state` + `docs/AUDIT-LOG.md` 头部（phase/active/动作清单/未决 🔴）。
-- 蓝图：`docs/petri-master-charter.md`、`docs/archive/blueprints/next-work-blueprint-2026-11-16.md`（已归档）、`docs/next-steps-roadmap.md`、AUDIT-LOG 候选条目。
-- `npm run next:suggest -- --supply=cloud` 单一建议+confidence（不可用按候选首个兜底并标注）。
-- 上一批 `docs/next-phase-e2e-prompt-<date>.md` §2 未消耗的 R 项。
+- 现行真源：`docs/handoff-current.md`、`docs/remaining-work-plan-2026-11-23.md`、`docs/remaining-work-closing-plan-2026-12-21.md`、`docs/next-steps-roadmap.md`、AUDIT-LOG 候选条目。
+- （可选 opt-in）`npm run next:suggest -- --supply=cloud` 单一建议+confidence；未调用或不可用时按当前队列事实确定性写出并如实标注。
+- 上一批未消耗的 R 项（若有）。
 
 ## 输出物
 

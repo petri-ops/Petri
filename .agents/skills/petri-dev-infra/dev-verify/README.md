@@ -15,6 +15,6 @@
 - **Agent 的 flow / live 脚本一律不得设置 `PETRI_TEST_ONSCREEN`**（含直接 `spawn` Electron 时写进 env）。测试实例默认 `show:false` 离屏渲染（`backgroundThrottling:false` 保证 rAF 与 CDP 照常）。
 - 人要看测试过程只能手动跑 `bash scripts/start-test-instance.sh --onscreen`（唯一合法入口）；UI 腿用 `bash scripts/start-test-instance.sh`（CDP 9223、离屏），探针跑完立即 `kill`。
 - 隐藏窗下 `Page.captureScreenshot` 可能等不到合成帧——截图必须有界超时，失败如实记 `screenshot_unavailable`，**不得靠开窗换证据**；DOM/`elementFromPoint` 断言优先。
-- 机械门禁：`test/live-window-policy.test.mjs`（扫 `scripts/` 与 `dev-verify/flows/`，命中 `PETRI_TEST_ONSCREEN` 即红）。
+- 政策守卫：评审与脚本自查扫 `scripts/` 与 `dev-verify/flows/`，命中 `PETRI_TEST_ONSCREEN` 即驳回。
 
 纪律：本底座只连接既有 dev 栈，不启动/重启 Electron（后端代码变更后必须重启 dev Electron）；CDP 客户端按仓库根懒解析宿主脚本（单源复用，不建第二套连接层）；跨仓库复用见 `../PORTING.md`。

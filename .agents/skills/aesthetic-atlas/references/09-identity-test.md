@@ -8,4 +8,4 @@
 
 **Scoring**: 5/5→结构成立，实机复验 · 3–4→先修失败项 · ≤2→只是一层皮，回产品真值重来。
 
-**Petri Desktop**: honor `docs/design-charter.md`, `petri-css-theme`（navy、hover/selected 分离、无裸色）, `petri-logo-concepts_assets/`；身份改动=`pending_user_ruling`。
+**Petri Desktop**: honor `docs/design-charter.md`, `petri-css-theme`（navy、hover/selected 分离、无裸色）；身份改动=`pending_user_ruling`。

@@ -23,13 +23,15 @@
 - 持久层：规则写进订阅扩展件（`profiles/<uid>.yaml` 的 `prepend:`，如 `- DOMAIN-SUFFIX,typesafe.ai,<组名>`）；只改运行时 `config.yaml` 会被订阅更新/重启覆盖。组改名是脆弱点。
 - URLTest 边界：「gstatic 健康、typesafe 路径劣化」不会及时轮换——间歇 timeout 先重试几分钟（API 自带退避）；持续坏再用 `/group/<组>/delay` 全组测速或 global 钉已知健康节点（探完还原 rule）。degraded=零建议 fail-open 放行，过后补跑。
 
+> 说明：本文件记录可选云端供给（`--supply=cloud`）的换机排障方法；其中代理端口/节点示例取决于个人本机环境，不构成跨机契约。
+
 ## §3 环境变量（Node fetch 吃代理开关）
 
-`NODE_USE_ENV_PROXY=1`（Node ≥24 默认不吃代理 env）· `HTTPS_PROXY`/`HTTP_PROXY=http://127.0.0.1:<mixed-port>`（Verge 默认 7897）· `NO_PROXY=localhost,127.0.0.1,::1`。Windows 用户级 `setx <名> <值>`，回滚 `reg delete "HKCU\Environment" /v <名> /f`。反向隧道主机走 DIRECT（47.110.228.168 已登记），开 TUN 前先复核该规则仍在。
+`NODE_USE_ENV_PROXY=1`（Node ≥24 默认不吃代理 env）· `HTTPS_PROXY`/`HTTP_PROXY=http://127.0.0.1:<mixed-port>` · `NO_PROXY=localhost,127.0.0.1,::1`。Windows 用户级 `setx <名> <值>`，回滚 `reg delete "HKCU\Environment" /v <名> /f`。若使用 TUN 代理，先确认反向隧道主机走 DIRECT。
 
 ## §4 台账锚定（防调用不落账）
 
-解析链：脚本锚点 `PETRI_DB_PATH` → `host/server/db/connection.js` 读同名 env → 都没有落散库 `host/server/petri.db`（无 decision_log 表，insert 静默失败=台账丢）。显式带 env：`PETRI_DB_PATH="$PWD/.<数据面目录>/data/petri.db" npm run test:suggest -- --supply=cloud`。取数 `npm run decision:session`、报告 `npm run decision:report`。
+解析链：脚本锚点 `PETRI_DB_PATH` → `server/db/connection.js` 读同名 env → 缺省应落 `.petri-dev-user-data/data/petri.db`（勿写仓根 `server/petri.db`）。显式带 env：`PETRI_DB_PATH="$PWD/.petri-dev-user-data/data/petri.db" npm run test:suggest -- --supply=cloud`。取数：`npm run decision:session`。
 
 ## §5 验证链（三步全过）
 

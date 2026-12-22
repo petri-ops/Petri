@@ -13,7 +13,7 @@ References（细节本文件夹）：`WORK-PACKAGE-LAUNCH-CHECKLIST.md`（立项
 
 ## Load context（恢复顺序 · canonical）
 
-① 读 `docs/AUDIT-LOG.md`（🔴 先处理、🟢 评估）；② `git status --short --branch` + 近期提交 + `git worktree list`（不覆盖未知 WIP）；③ `docs/document-governance.md` + `docs/DOC-REGISTRY.json`；④ 建/用/合并/删 worktree 前读 `docs/worktree-governance.md`；⑤ 按需读 roadmap/handoff/审计/工作包；`docs/archive/` 不定当前状态。
+① 读 `docs/AUDIT-LOG.md`（🔴 先处理、🟢 评估）及 `docs/handoff-current.md`（`HANDOFF-AUTO` 自动摘要）；② `git status --short --branch` + 近期提交 + `git worktree list`（不覆盖未知 WIP）；③ `docs/document-governance.md` + `docs/DOC-REGISTRY.json`；④ 建/用/合并/删 worktree 前读 `docs/worktree-governance.md`；⑤ 按需读 roadmap/handoff/审计/工作包；`docs/archive/` 不定当前状态。
 
 ## Route the work
 
@@ -25,13 +25,13 @@ References（细节本文件夹）：`WORK-PACKAGE-LAUNCH-CHECKLIST.md`（立项
 
 **Convert recurring defects into gates（G6 canonical）** — 同一类缺陷**第二次出现**（commit 修复/评审发现/实机抓获）必须转化为机械门禁（定向测试 / harness 检查 / `dev-verify` flow），映射写进门禁自身；三判据数值阈值见 `PRODUCT-PRINCIPLES.md` §2。先例：非主窗 chrome-controls 回归 → 窗口系统 live 检查；临时残留与死符号链接 → `npm run hygiene:check`。一次性事故与当前状态事实**不得固化**——门禁只编码流程与判据，状态只活在 canonical 文档。任何事故按 `POSTMORTEM-TEMPLATE.md` 复盘且教训必须落地（环境纪律/清单项/门禁），「只记录」不算结果。
 
-**Close a Goal or stage** — 按 `STAGE-CLOSEOUT-CHECKLIST.md` 顺序执行，台账按 `AUDIT-LOG-ENTRY-TEMPLATE.md`，然后：①逐条核对验收门禁与当前证据；②更新工作包、canonical roadmap、handoff、审计台账、UI 台账；③registry 状态改 `completed`/`reference`/`superseded`（绝不凭文档年龄或最后一句聊天回复推断完成）；④`npm run docs:reconcile` 逐条审候选；⑤`npm run docs:check`，红即不得宣称完成（`handoff:auto`）；⑥报告证据、遗留例外、延迟归档与被保留的 WIP；⑦按 `NEXT-PHASE-PROMPT-HANDOFF.md` 落档下一阶段提示词（在 NEXT-STEP-BRIEF 之后；草案用当前蓝图真值 + `npm run next:suggest -- --supply=cloud`；不自动授权，新裁决点进用户行动清单，`pending_human_eye` 维持 `in_progress`；prompt + registry + README + AUDIT-LOG 同一次提交）。
+**Close a Goal or stage** — 按 `STAGE-CLOSEOUT-CHECKLIST.md` 分级执行（轻量改动/纯重构走 §0 精简链；契约/用户面/跨模块工作包/阶段收口走完整 §1–§3），台账按 `AUDIT-LOG-ENTRY-TEMPLATE.md`。完整包须逐条核对验收门禁与当前证据 → 回写工作包/roadmap/handoff/AUDIT-LOG/UI 台账 → `npm run handoff:auto`（更新 `docs/handoff-current.md`）→ registry 状态改 `completed`/`reference`/`superseded` → `npm run docs:reconcile` 逐条审候选 → `npm run docs:check`（红即不得宣称完成）→ 报告证据、遗留例外与被保留 WIP → 仅阶段性大包收口后按 `NEXT-PHASE-PROMPT-HANDOFF.md` 落档下一阶段提示词。
 
-**Archive or supersede documentation** — 只归档显式点名的文档或 Plan ID，先查入站引用与验收依赖；不把 acceptance 证据当普通文档搬移/删除；保留 Git 历史；有未知 WIP 时不批量归档；替代者标 `supersedes` 并更新所有 canonical 入口，旧文档以 `superseded` 保持可发现；`docs:reconcile` 只是建议，从不授权自动删除或移动。README 编号条目按月滚动：`docs/README.md` 只承载当月条目，跨月经 `npm run docs:roll-index` 迁入 `docs/doc-index-YYYY-MM.md`（搬移不改写零删除）。
+**Archive or supersede documentation** — 只归档显式点名的文档或 Plan ID，先查入站引用与验收依赖；不把 acceptance 证据当普通文档搬移/删除；保留 Git 历史；有未知 WIP 时不批量归档；替代者标 `supersedes` 并更新所有 canonical 入口，旧文档以 `superseded` 保持可发现；`docs:reconcile` 只是建议，从不授权自动删除或移动。README 编号条目按月滚动：`docs/README.md` 只承载当月条目，跨月经 `npm run docs:roll-index` 迁入对应月度索引（如 `docs/doc-index-2026-11.md`，搬移不改写零删除）。
 
 **Use worktrees** — 遵守 `docs/worktree-governance.md` 的屏障与就绪门；一 worktree = 一分支 = 一 Agent = 一有界工作包；隔离端口/userData/SQLite/results/临时文件/日志；经 Git 提交或评审 patch 合并，绝不复制目录合并；文件所有权重叠或 canonical 契约被改动时停止并行；只在提交/快照、合并或明确保留、状态干净、Artifact/ChangeSet 校验通过后才移除。
 
-> `petri-kernel` 本地独立仓不适用本 registry/单包治理：版本靠本地 tag + `kernel-repo.pin.json`，无远端/不发布。
+> 7 个同级本地独立仓（`kernel` / `host-sdk` / `runtime-kit` / `pack-kit` / `shell-kit` / `skill-kit` / `copilot-ui`）不适用本仓单包 registry 治理：版本靠本地 tag + 对应 `*-repo.pin.json`，无远端/不发布。
 
 ## Run the deterministic controls
 
@@ -59,11 +59,11 @@ References（细节本文件夹）：`WORK-PACKAGE-LAUNCH-CHECKLIST.md`（立项
 
 说明改了哪些 Plan ID 与 registry 条目、跑了什么命令、验收结果、未决候选、worktree/分支归属与被有意保留的 WIP。
 
-**下一步建议唯一化**（2026-10-24 裁决）：收口/交接给「下一个工作包」**必须先跑一次 Jev 且只给一个建议**：
+**下一步建议唯一化**：收口/交接给「下一个工作包」时只给**一个**建议（不列多选菜单）；默认依据当前队列与 `docs/handoff-current.md` 确定性得出。如需语义排序参考，可按需运行（opt-in）：
 
 ```
-npm run next:suggest -- --context "<本包收口摘要 + 当前队列/未收口缺口>" \
-  --candidates "Q7|Q4b|Q5-REM|Q6-REM|Q8-REM|Q9-REM|P4-REM"
+npm run next:suggest -- --supply=cloud --context "<本包收口摘要 + 当前队列/未收口缺口>" \
+  --candidates "<候选1>|<候选2>"
 ```
 
-取脚本返回的**单个** `suggestion` + confidence；Jev 不可用（`jev_unavailable:*`）按候选**首个**兜底并如实标注；候选来自母纲 §6.5 / backlog 真实可开工项。advice-only：不改「新包开工需用户发令」，不设门禁、不写阈值。输出形态按 `NEXT-STEP-BRIEF.md`（3 行定位 + 1 个可复制启动代码块 + 必要时 1 行补充）；计数现读、不留占位符、不得只写代号、不得多选、不得列 G1+；纯问答至少一行「队列未变」。
+若未调用或 Jev 不可用（`jev_unavailable:*`），按当前队列事实给出单一建议并如实标注。advice-only：不改「新包开工需用户发令」。输出形态按 `NEXT-STEP-BRIEF.md`；计数现读、不留占位符、不得列 G1+；纯问答至少一行「下一步：队列未变（<原因>）」。

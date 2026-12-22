@@ -16,20 +16,20 @@ description: Use Petri dev infrastructure for session start/resume, work-package
 ## 开始或恢复会话
 
 - 先跑 `npm run state`（分支/WIP、AUDIT-LOG 未决 🔴 先处理 🟢 评估、active 工作包）；与 canonical 冲突以 canonical 为准——本命令是聚合呈现，不是第二真相源。
-- 内核/Host SDK 在本地独立仓 `../petri-kernel`（无远端/不发布）；改内核包先在该仓提交+tag，再更新 `kernel-repo.pin.json` 并跑 `gate:kernel-repo`（本地 `build:*` 已强制）。
+- 内核与复用 SDK 分布在同级 **7 个独立仓 / 19 包**（经根 `vendor/` 符号链接挂载，`*-repo.pin.json` + `gate:repo-isolation` 守护；完整清单与流程见 `AGENTS.md` §8）。
 - **预授权连续工作**：用户预授权时跳过「汇报后等裁决」，启动三步后直接开工；遇新依赖/破坏性操作/范围变更/质量红线才停。无预授权先等裁决；两模式 closeout 与回写纪律相同。
 
 ## 宣称收口之前
 
 - 跑 `npm run closeout`（聚合门链，门数以 `package.json` 的 closeout 脚本现读；本包专项门 `--gate <npm-script>`）。可执行清单 → `.agents/skills/petri-project-governance/references/STAGE-CLOSEOUT-CHECKLIST.md`（**G3 canonical**）。
 - **定向语义**（BLOCK-272 · 2026-10-27 用户裁决）：默认 closeout 只校验改动相关面——arch/knip 域可 SKIP（fail-open：状态缺失/损坏/锚点不可达即全量；SKIP 不算 PASS）；**`closeout:full`（--force-full）是冷启动全量转义**（发布前/CI/锚点存疑）。`--report <npm-script>` 在阻塞门后执行，只进摘要不改退出码。
-- 门禁全绿是**必要非充分**条件：canonical 回写（工作包 / roadmap / handoff / AUDIT-LOG / ui-audit 台账）仍单独完成；其他线红旗如实登记归属。
-- 收口提交后打进度快照标签 `git tag -a snapshot-YYYYMMDD`（同日第二个加 `-2`）；`v0.0.1-rc.*` 只在更替候选版时动。
+- 门禁全绿是**必要非充分**条件：按 `STAGE-CLOSEOUT-CHECKLIST.md` 分级执行（完整包需完成 canonical 回写、`handoff:auto` → `docs/handoff-current.md` 与 `docs:reconcile`/`docs:check`；轻量改动/纯重构免六件套全量回写）。其他线红旗如实登记归属。
+- `v0.0.1-rc.*` 等发布标签只在更替候选版时动（旧 `snapshot-YYYYMMDD` tag 纪律已停用）。
 - 产品验收证据重打期间仓库必须完全静默：HEAD 前进即 source binding 失效；期间只做只读核对与仓库外写入。
 
 ## dev 栈上验证 UI 工作
 
-- **无可见窗口纪律**（canonical → `dev-verify/README.md`）：验证不靠 `npm run dev` 主窗；无窗口栈 = `host/server` :3001 + vite :3000；UI 腿只用 `bash scripts/start-test-instance.sh`（离屏、禁 `--onscreen`），跑完立即 kill；**Agent 脚本一律不得设置 `PETRI_TEST_ONSCREEN`**（门禁 `test/live-window-policy.test.mjs`）；截图失败如实记 `screenshot_unavailable`，不得靠开窗换证据；经 CDP 触发会 `main.show()` 的操作后立即终止测试实例；后端改动后必须重启 backend。
+- **无可见窗口纪律**（canonical → `dev-verify/README.md`）：验证不靠 `npm run dev` 主窗；无窗口栈 = `server/` :3001 + vite :3000；UI 腿只用 `bash scripts/start-test-instance.sh`（离屏、禁 `--onscreen`），跑完立即 kill；**Agent 脚本一律不得设置 `PETRI_TEST_ONSCREEN`**；截图失败如实记 `screenshot_unavailable`，不得靠开窗换证据；经 CDP 触发会 `main.show()` 的操作后立即终止测试实例；后端改动后必须重启 backend。
 - **dev 栈就绪三面齐**：vite :3000 + 后端 :3001 + CDP 页面；只打后端 API 不构成 UI 在场证据。起栈须认 `[dev-electron]` 日志指纹（cwd 陷阱）；黑屏恢复=`cd frontend && npm run dev` 等 :3000 后主窗 `location.href` 重导航。细节见 `scripts/restart-dev-stack.sh` 头注释与 `dev-verify/README.md`。
 - 建 flow 从 `dev-verify/flows/_template.cjs` 拷贝，用 `dev-verify/lib.cjs` 原语；`npm run verify -- <flow>`；证据 JSON/PNG 落 `acceptance/`，断言不可编造。
 - **无人化验收阶梯**（2026-09-10 裁决）：①CDP 够得着 → dev-verify flow；②够不着 + 影响低 → 诚实分级、维持 `in_progress`，不补拍形式截图；③够不着 + 影响高（原生对话框/OS 权限）→ OS 级自动化，人工只兜底；④人测兜底 → Agent 先自动产出测试路线（步骤/输入/预期/证据点），人实测确认；证据 = 路线原文 + 人的确认记录。
@@ -48,10 +48,6 @@ description: Use Petri dev infrastructure for session start/resume, work-package
 
 `npm run hygiene:check` 报告：死符号链接、临时残留、换行漂移、**符号链接检出退化**（索引 120000 但工作区普通文件）、文本源码控制字节；只报告不代删。桥退化修法：`git config core.symlinks true` + `git rm -r --cached <桥目录> && git checkout -- <桥目录>`。未跟踪的他包 WIP 只列出，绝不清理、绝不误入本包提交。
 
-## 远程库自动同步（双端托管）
-
-**拉自动、推不自动**：`scripts/auto-sync-remote.sh` 仅 fetch + 纯落后 ff-only；双方分叉只登记 `.petri-dev-user-data/auto-sync-events.log` 待裁决，绝不自动 rebase/push/stash；脚本禁写 AUDIT-LOG；会话启动对账 events。Windows=计划任务 `Petri-AutoSync`，Mac=`scripts/auto-sync-mac-setup.sh`；细则见脚本头注释。
-
 ## 编写产品 Skill
 
 `npm run skills:scaffold -- --scaffold <id> --name "<名称>"` → `resources/skills/manifest.json` 登记 → `npm run skills:check` 全绿。两轨不混：产品 Skill（`skill.json`）住 `resources/skills/`；Agent 实践资产（`SKILL.md`）住 `.agents/skills/`。
@@ -65,23 +61,23 @@ description: Use Petri dev infrastructure for session start/resume, work-package
 - 测试红/构建炸：按 `references/DEBUGGING-ATTRIBUTION-DISCIPLINE.md`；「回归→门禁」canonical 见 `petri-project-governance/SKILL.md`。
 - **先落失败测试再写实现**（红→绿证据随收口笔录留痕）；豁免四类：纯重构 / 纯类型与纯治理文档批 / 探索性 PoC / 无法单测的实机面；不加新机械门禁（评审中第二次缺失才评估机械化）。
 
-## 开发时决策建议（Jev/Laya）
+## 开发时决策建议（Jev/Laya · 按需可选）
 
-- **到点即跑**（2026-09-23 裁决）：时点表、命令、`--supply=cloud` 与红线 → `references/DEV-DECISION-TOOLS.md`（**G7 canonical**）；零建议/降级如实记录不是故障；建议只附加；cloud 配不出来按 `references/JEV-CLOUD-PROVISIONING.md` 诊断。
-- **下一步提示**：每次任务完成按 `.agents/skills/petri-project-governance/references/NEXT-STEP-BRIEF.md`（**G1 canonical**）；阶段收口后下一阶段提示落档见 `NEXT-PHASE-PROMPT-HANDOFF.md`（只落档不自动发令）。
+- **按需可选（opt-in）**：日常改动依赖确定性门禁与主模型自身推理，不强制每步调用；推荐场景、`--supply=cloud` 与红线 → `references/DEV-DECISION-TOOLS.md`（**G7 canonical**）；零建议/降级如实记录。
+- **下一步提示**：按 `.agents/skills/petri-project-governance/references/NEXT-STEP-BRIEF.md`（**G1 canonical**）；阶段大包收口后按需落档 `NEXT-PHASE-PROMPT-HANDOFF.md`（只落档不自动发令）。
 - **透明标签**：收尾标 `〔skills: … · jev×N〕`，N 取 `npm run decision:session` 本轮重跑值——**复用上一轮数字即违规**。
 
 ## 后台任务等待纪律（2026-09-20 裁决）
 
 禁 sleep 盲等：后台任务由通知/退出码驱动；长任务 `npm run task:run` + `task:wait --timeout-ms`（exit 124=超时、125=状态未知非成功），exit.json 才是真相；**关键门禁（closeout / test:changed）一律前台跑**；每个等待有 deadline，超时 = 未知/未完成。
 
-## AUDIT-LOG 自动精简（2026-09-20 裁决）
+## AUDIT-LOG 自动精简（v2 · `closeout` 首步自动跑）
 
-`npm run audit:compact` 幂等：处理记录每包只留最新一条 + 最新 5 条兜底，淘汰行原文追加 `docs/archive/checkpoints/`，待处理项全量保留；50KB 硬阈或跨月触发须先跑再开主线；跑完 `npm run docs:check`。
+`npm run audit:compact` 幂等：「最后更新」链留最近 8 条、处理记录表留最新 10 条（淘汰行原文入 `docs/archive/checkpoints/`），未决项（🔴/🟢/🟡）全量保留；50KB 建议级提示、120KB 硬红（`docs:check`）；以 `docs/AUDIT-LOG.md`「广播规则」为唯一真源。
 
-## 代码质量门禁纪律（BLOCK-105）
+## 代码质量门禁纪律
 
-quality:secret fail-closed（fixture 走 `scripts/secret-scan.mjs` 白名单，禁静默放宽）；quality:arch R1–R5（细则见 `docs/block-105-code-quality-governance-plan.md`，新跨层桥登记 pathNot 留痕）；quality:lint 抑制基线棘轮（**新增违规即红**，存量只缩不放；新违规三分类=真缺陷修/化石删/误报豁免，豁免 `--suppress-all` + reason，**禁止全局关规则**）；quality:types 全量 tsc fail-closed（禁用 any/@ts-expect-error/关配置）；`quality:knip:check` 按 `test/knip-baseline.json` 逐键棘轮（exports/types/files 新增即红；清理后 `--update` 下调），`quality:knip`/`quality:baseline` 只读报告。
+quality:secret fail-closed（fixture 走 `scripts/secret-scan.mjs` 白名单，禁静默放宽）；quality:arch R1–R5（细则见 `docs/archive/work-packages/block-105-code-quality-governance-plan.md`，新跨层桥登记 pathNot 留痕）；quality:lint 抑制基线棘轮（**新增违规即红**，存量只缩不放；豁免 `--suppress-all` + reason，**禁止全局关规则**）；quality:types 全量 tsc fail-closed（禁用 any/@ts-expect-error/关配置）；`quality:knip:check` 按 `test/knip-baseline.json` 逐键棘轮（清理后 `--update` 下调），`quality:knip`/`quality:baseline` 只读报告。
 
 ## 复用到其他仓库
 

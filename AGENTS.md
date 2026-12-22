@@ -46,7 +46,7 @@ Electron 主进程 `src/main.js` · 前端 React 18 + Vite + TS `frontend/src/` 
 - 会话开始按 `.agents/skills/petri-project-governance/SKILL.md` 恢复顺序执行：先读 `docs/AUDIT-LOG.md`（🔴 阻塞先、🟢 待合并），核对 Git/运行时/Acceptance；非主 agent 发现追加并提交，处理完改 ✅ 登记。
 - 计划/Goal/工作包/收口/Handoff/归档/Worktree → `$petri-project-governance`；日常/委派/卫生/实机验收 → `$petri-dev-infra`；评审 → `$petri-code-review`（**七维度** + P1/P2/Minor，P1 修复后方可收口）；UI → `$petri-ui-design`；样式/主题 → `$petri-css-theme`（写样式后必跑 theme-token-contract.test.ts）。
 - **单工作包串行**：同一时间只有一个 active 包，收口后才开下一个；委派只用于包内拆分。并行条件：truthDomain/touchSurface/sharedBaselines 三面不相交。
-- **收口门禁（G3 canonical）**：清单与顺序 → `.agents/skills/petri-project-governance/references/STAGE-CLOSEOUT-CHECKLIST.md`。`closeout` 全绿是必要非充分；未跑 `docs:reconcile` 且 `docs:check` 通过不得宣布 `completed/qualified/verified`；定向通过≠全量通过；未知 WIP 不批量搬/删/提交；Acceptance 证据不得被归档替代；状态回写 canonical roadmap/handoff/工作包。
+- **收口门禁（G3 canonical）**：清单与分级 → `.agents/skills/petri-project-governance/references/STAGE-CLOSEOUT-CHECKLIST.md`（§0 轻量改动/纯重构免六件套全量回写，仅跑定向测试+必要门禁+清晰提交信息；完整包须 `closeout` + `handoff:auto` + `docs:reconcile` + `docs:check` + canonical 回写）。定向通过≠全量通过；未知 WIP 不批量搬/删/提交；Acceptance 证据不得被归档替代。
 - **定向验证（G4 canonical 见 `.agents/skills/petri-project-governance/SKILL.md`）**：默认只跑改动面相关测试（`test/impact-map.json` + `test:changed`）；影响未知 fail-closed 升全量，不得静默漏测；`docs:check`/`ui:audit:check` 必跑；收口报告如实声明未验证范围。
 - **单一真源（G5 canonical）**：任何事实只有一个 canonical 家；不得造第二套 executor/Job/Artifact/Workflow/Loop/项目状态/UI 真值；skill canonical 只在 `.agents/skills/`。
 - **回归→门禁（G6 canonical 见 governance skill「Convert recurring defects into gates」）**：同类缺陷第二次出现必须转化为机械门禁。
@@ -54,9 +54,9 @@ Electron 主进程 `src/main.js` · 前端 React 18 + Vite + TS `frontend/src/` 
 
 ## 决策建议器与下一步提示
 
-- **决策建议器（Jev/Laya）到点即跑**（2026-09-24 裁决）：时点表/命令/选型/红线 → `.agents/skills/petri-dev-infra/references/DEV-DECISION-TOOLS.md`（G7）；确定性规则优先；零建议/降级如实记录。
+- **决策建议器（Jev/Laya · opt-in）**（2026-12-22 调整为按需可选）：选型/命令/红线 → `.agents/skills/petri-dev-infra/references/DEV-DECISION-TOOLS.md`（G7）；默认依赖确定性门禁与主模型自身推理，仅在语义残差/离线评测或 owner 要求时调用；零建议/降级如实记录。
 - **Skill 使用透明度**：交付收尾标 `〔skills: … · jev×N〕`；每轮**重跑** `npm run decision:session` 取增量（**复用上轮数字即违规**）；零次标 `jev×0`；只标真实使用的。
-- **下一步提示**（2026-10-25 裁决，强制）：每次交付按 `.agents/skills/petri-project-governance/references/NEXT-STEP-BRIEF.md`（唯一 canonical，G1）输出 Jev 单一建议 + confidence + 范围 + 蓝图进展；禁止「或」式多选、编造计数、列 G1+；建议未获发令不得开工（预授权除外）。
+- **下一步提示**：按 `.agents/skills/petri-project-governance/references/NEXT-STEP-BRIEF.md`（唯一 canonical，G1）给出单一建议（默认队列确定性，Jev 可选）或「队列未变（原因）」；禁止「或」式多选、编造计数、列 G1+；建议未获发令不得开工（预授权除外）。
 
 ## 用户偏好 canonical（2026-11-20 定稿 · 详见 `docs/user-preferences-codification.md` · 本段增删须用户显式裁决）
 

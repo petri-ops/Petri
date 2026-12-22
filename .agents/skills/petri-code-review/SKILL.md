@@ -19,11 +19,11 @@ description: Use when reviewing code diffs/commits: contract drift, second truth
 6. **死代码残留**——重构删干净没有、空壳预留、临时文件；**补丁堆积**触发「补丁 vs 重构」判断：给吸收进单一结构的 scoped 重构方案或登记重构候选，不批准无判断再垫一层。
 7. **最小化（YAGNI 五问）**——不做行不行？既有实现/导出可复用吗？标准库或既有依赖可达吗？新依赖必要吗（走 `DEPENDENCY-CHANGE-CHECKLIST`，默认不增）？行数可更少吗？有问答「是」即按严重度给发现。
 
-内核/Host 改动加查：边界门禁、freeze SHA、`kernel-repo.pin.json` 双仓一致。
+内核/Host/独立仓改动加查：边界门禁、`gate:repo-isolation`、freeze SHA、对应 `*-repo.pin.json` 一致。
 
 ## 顺序与批准标准
 
-- 先读意图 → **先看测试再看得实现** → 按七维度读实现。
+- 先读意图 → **先看测试再看实现** → 按七维度读实现。
 - 批准标准：净改善代码健康即批准，不以「不是我会这么写」阻塞；驳回附可执行修法。不橡皮图章、不软化、能量化就量化、自评与评审同标准。
 
 ## 严重度分级
@@ -36,7 +36,7 @@ description: Use when reviewing code diffs/commits: contract drift, second truth
 
 ## 回归→门禁转化
 
-同类缺陷第二次出现（commit/评审/验收）必须转化为机械门禁（定向测试 / harness 检查 / dev-verify flow）并写明映射。判据：重复 ≥2 次 + 后果隐性滞后 + 可机械化。按 petri-project-governance/SKILL.md『Convert recurring defects into gates』执行。
+同类缺陷第二次出现须转化为机械门禁；细则见 `petri-project-governance/SKILL.md`「Convert recurring defects into gates」。
 
 ## 产出与时机
 

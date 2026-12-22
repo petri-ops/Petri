@@ -10483,6 +10483,22 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "skill-refs-integrity",
+      "classifiesScripts": false,
+      "note": "技能引用完整性与治理契约守护（G6 门禁）：校验 .agents/skills/**/*.md 中 npm run 脚本与反引号仓库路径真实存在、无已迁移/退役旧路径、双发现桥符号链接一致、Jev opt-in 与收口分级契约。",
+      "patterns": [
+        "test/skill-refs-integrity.test.mjs",
+        ".agents/skills/**/*.md",
+        "AGENTS.md"
+      ],
+      "tests": [
+        "test/skill-refs-integrity.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }
