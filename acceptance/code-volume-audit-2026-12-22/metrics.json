@@ -1,0 +1,2105 @@
+{
+  "generatedAt": "2026-12-22T02:10:06.852Z",
+  "repo": "/Users/zhangdiandian/Documents/1.WorkDir/Petri",
+  "git": {
+    "head": "12cf2ab39",
+    "trackedFiles": 5677,
+    "status": "?? acceptance/code-volume-audit-2026-12-22/"
+  },
+  "layers": {
+    "frontend": {
+      "label": "前端生产",
+      "files": 757,
+      "lines": 147016,
+      "nonBlank": 135688,
+      "bytes": 5410335
+    },
+    "frontendTest": {
+      "label": "前端测试",
+      "files": 466,
+      "lines": 58816,
+      "nonBlank": 52920,
+      "bytes": 2533043
+    },
+    "server": {
+      "label": "服务层",
+      "files": 650,
+      "lines": 135882,
+      "nonBlank": 126996,
+      "bytes": 5767270
+    },
+    "shell": {
+      "label": "Electron壳层",
+      "files": 118,
+      "lines": 16746,
+      "nonBlank": 15465,
+      "bytes": 714245
+    },
+    "data": {
+      "label": "数据层(SQL+database)",
+      "files": 31,
+      "lines": 1238,
+      "nonBlank": 1116,
+      "bytes": 49936
+    },
+    "libs": {
+      "label": "共享库",
+      "files": 23,
+      "lines": 1930,
+      "nonBlank": 1745,
+      "bytes": 72465
+    },
+    "scripts": {
+      "label": "工程脚本",
+      "files": 249,
+      "lines": 71659,
+      "nonBlank": 67180,
+      "bytes": 3340068
+    },
+    "test": {
+      "label": "Node测试",
+      "files": 537,
+      "lines": 88685,
+      "nonBlank": 81099,
+      "bytes": 4326054
+    },
+    "sidecars": {
+      "label": "sidecars",
+      "files": 14,
+      "lines": 2438,
+      "nonBlank": 2202,
+      "bytes": 102683
+    },
+    "evals": {
+      "label": "evals",
+      "files": 0,
+      "lines": 0,
+      "nonBlank": 0,
+      "bytes": 0
+    }
+  },
+  "totals": {
+    "prod": 302812,
+    "prodNonBlank": 281010,
+    "prodMain": 305250,
+    "test": 147501,
+    "scripts": 71659,
+    "mainRepoTotal": 524410,
+    "independentRepoTotal": 47140,
+    "independentRepoDedup": 47140,
+    "independentRepoWithSnapshot": 62074,
+    "grandTotalDedup": 571550,
+    "grandTotalWithSnapshot": 586484,
+    "testToProdPct": 48.7,
+    "testScriptToMainPct": 41.8
+  },
+  "sizeDist": {
+    "count": 1579,
+    "avg": 192,
+    "median": 125,
+    "p90": 454,
+    "p99": 973,
+    "max": 2215,
+    "gt300": 304,
+    "gt300Lines": 161033,
+    "gt500": 129,
+    "gt500Lines": 93240,
+    "gt700": 37,
+    "gt700Lines": 38179,
+    "gt1000": 14,
+    "gt1000Lines": 18884,
+    "lt40": 241,
+    "lt40Lines": 5180,
+    "lt80": 558,
+    "lt80Lines": 23585,
+    "dtsFiles": [
+      {
+        "path": "frontend/src/lib/electron.d.ts",
+        "lines": 1127
+      },
+      {
+        "path": "frontend/src/vite-env.d.ts",
+        "lines": 21
+      },
+      {
+        "path": "frontend/src/lib/highlight-js-core.d.ts",
+        "lines": 12
+      },
+      {
+        "path": "frontend/src/global.d.ts",
+        "lines": 6
+      }
+    ]
+  },
+  "tinyByLayer": {
+    "frontend": {
+      "lt40": 91,
+      "lt40Lines": 2238,
+      "lt80": 260,
+      "lt80Lines": 12039
+    },
+    "server": {
+      "lt40": 85,
+      "lt40Lines": 1763,
+      "lt80": 201,
+      "lt80Lines": 8448
+    },
+    "shell": {
+      "lt40": 36,
+      "lt40Lines": 607,
+      "lt80": 56,
+      "lt80Lines": 1802
+    },
+    "data": {
+      "lt40": 22,
+      "lt40Lines": 426,
+      "lt80": 28,
+      "lt80Lines": 781
+    },
+    "libs": {
+      "lt40": 7,
+      "lt40Lines": 146,
+      "lt80": 13,
+      "lt80Lines": 515
+    },
+    "sidecars": {
+      "lt40": 2,
+      "lt40Lines": 53,
+      "lt80": 5,
+      "lt80Lines": 236
+    }
+  },
+  "hotspots": {
+    "overall": [
+      {
+        "path": "frontend/src/components/desktop/desktop.css",
+        "lines": 2215,
+        "nonBlank": 1920
+      },
+      {
+        "path": "frontend/src/components/svg-editor/SvgEditorViewer.module.css",
+        "lines": 1996,
+        "nonBlank": 1685
+      },
+      {
+        "path": "frontend/src/components/svg-editor/SvgEditorViewer.tsx",
+        "lines": 1727,
+        "nonBlank": 1642
+      },
+      {
+        "path": "frontend/src/styles/custom.css",
+        "lines": 1406,
+        "nonBlank": 1253
+      },
+      {
+        "path": "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.css",
+        "lines": 1301,
+        "nonBlank": 1123
+      },
+      {
+        "path": "server/helpers/scene3d.js",
+        "lines": 1278,
+        "nonBlank": 1221
+      },
+      {
+        "path": "server/agent-task-store.js",
+        "lines": 1271,
+        "nonBlank": 1200
+      },
+      {
+        "path": "server/agent-tools/learning.js",
+        "lines": 1256,
+        "nonBlank": 1186
+      },
+      {
+        "path": "server/agent-tools/spawn-agent-tools.js",
+        "lines": 1086,
+        "nonBlank": 1015
+      },
+      {
+        "path": "frontend/src/pages/project-workspace/RightFileTree.tsx",
+        "lines": 1079,
+        "nonBlank": 1028
+      },
+      {
+        "path": "server/domain/result-compare-service.js",
+        "lines": 1072,
+        "nonBlank": 1040
+      },
+      {
+        "path": "src/main.js",
+        "lines": 1037,
+        "nonBlank": 951
+      },
+      {
+        "path": "frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx",
+        "lines": 1033,
+        "nonBlank": 990
+      },
+      {
+        "path": "frontend/src/components/desktop/TitleBar.module.css",
+        "lines": 994,
+        "nonBlank": 873
+      },
+      {
+        "path": "frontend/src/components/workspace-panels/LeftPanel.tsx",
+        "lines": 977,
+        "nonBlank": 942
+      },
+      {
+        "path": "server/agent-runner.js",
+        "lines": 972,
+        "nonBlank": 919
+      },
+      {
+        "path": "server/loop-orchestrator.js",
+        "lines": 959,
+        "nonBlank": 916
+      },
+      {
+        "path": "frontend/src/components/copilot/toolActivity.ts",
+        "lines": 954,
+        "nonBlank": 909
+      },
+      {
+        "path": "server/domain/scientific-replay-package.js",
+        "lines": 938,
+        "nonBlank": 898
+      },
+      {
+        "path": "frontend/src/components/work-surface/Model3DSurface.tsx",
+        "lines": 922,
+        "nonBlank": 887
+      },
+      {
+        "path": "frontend/src/pages/extensions/styles.module.css",
+        "lines": 917,
+        "nonBlank": 791
+      },
+      {
+        "path": "server/mcp/registry/run-plugin-script.js",
+        "lines": 912,
+        "nonBlank": 894
+      },
+      {
+        "path": "server/domain/result-workflow-graph.js",
+        "lines": 889,
+        "nonBlank": 852
+      },
+      {
+        "path": "server/helpers/knowledge-space.js",
+        "lines": 880,
+        "nonBlank": 812
+      },
+      {
+        "path": "server/agent-tools/tool-events.js",
+        "lines": 810,
+        "nonBlank": 765
+      },
+      {
+        "path": "frontend/src/components/icons/Icon.tsx",
+        "lines": 801,
+        "nonBlank": 795
+      },
+      {
+        "path": "server/packs/svg/svg-ops.js",
+        "lines": 800,
+        "nonBlank": 744
+      },
+      {
+        "path": "frontend/src/components/annotations/AnnotationOverlay.tsx",
+        "lines": 786,
+        "nonBlank": 753
+      },
+      {
+        "path": "frontend/src/components/svg-editor/SvgEditorCanvas.tsx",
+        "lines": 747,
+        "nonBlank": 714
+      },
+      {
+        "path": "server/packs/result/result-selection-tools.js",
+        "lines": 742,
+        "nonBlank": 706
+      }
+    ],
+    "css": [
+      {
+        "path": "frontend/src/components/desktop/desktop.css",
+        "lines": 2215
+      },
+      {
+        "path": "frontend/src/components/svg-editor/SvgEditorViewer.module.css",
+        "lines": 1996
+      },
+      {
+        "path": "frontend/src/styles/custom.css",
+        "lines": 1406
+      },
+      {
+        "path": "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.css",
+        "lines": 1301
+      },
+      {
+        "path": "frontend/src/components/desktop/TitleBar.module.css",
+        "lines": 994
+      },
+      {
+        "path": "frontend/src/pages/extensions/styles.module.css",
+        "lines": 917
+      },
+      {
+        "path": "frontend/src/pages/project-workspace.parts/part-07.module.css",
+        "lines": 685
+      },
+      {
+        "path": "frontend/src/components/desktop/settings-redesign.css",
+        "lines": 672
+      },
+      {
+        "path": "frontend/src/components/copilot/simple-chat.parts/part-07.css",
+        "lines": 668
+      },
+      {
+        "path": "frontend/src/components/workspace-panels/KnowledgeSpacePanel.module.css",
+        "lines": 667
+      },
+      {
+        "path": "frontend/src/components/copilot/simple-chat.parts/part-04.css",
+        "lines": 667
+      },
+      {
+        "path": "frontend/src/components/copilot/simple-chat.parts/part-10.css",
+        "lines": 652
+      },
+      {
+        "path": "frontend/src/pages/project-workspace.parts/part-04.module.css",
+        "lines": 642
+      },
+      {
+        "path": "frontend/src/pages/project-workspace.parts/part-09.module.css",
+        "lines": 636
+      },
+      {
+        "path": "frontend/src/pages/project-workspace.parts/part-10.module.css",
+        "lines": 616
+      }
+    ],
+    "server": [
+      {
+        "path": "server/helpers/scene3d.js",
+        "lines": 1278
+      },
+      {
+        "path": "server/agent-task-store.js",
+        "lines": 1271
+      },
+      {
+        "path": "server/agent-tools/learning.js",
+        "lines": 1256
+      },
+      {
+        "path": "server/agent-tools/spawn-agent-tools.js",
+        "lines": 1086
+      },
+      {
+        "path": "server/domain/result-compare-service.js",
+        "lines": 1072
+      },
+      {
+        "path": "server/agent-runner.js",
+        "lines": 972
+      },
+      {
+        "path": "server/loop-orchestrator.js",
+        "lines": 959
+      },
+      {
+        "path": "server/domain/scientific-replay-package.js",
+        "lines": 938
+      },
+      {
+        "path": "server/mcp/registry/run-plugin-script.js",
+        "lines": 912
+      },
+      {
+        "path": "server/domain/result-workflow-graph.js",
+        "lines": 889
+      },
+      {
+        "path": "server/helpers/knowledge-space.js",
+        "lines": 880
+      },
+      {
+        "path": "server/agent-tools/tool-events.js",
+        "lines": 810
+      },
+      {
+        "path": "server/packs/svg/svg-ops.js",
+        "lines": 800
+      },
+      {
+        "path": "server/packs/result/result-selection-tools.js",
+        "lines": 742
+      },
+      {
+        "path": "server/helpers/methods-export.js",
+        "lines": 730
+      }
+    ],
+    "frontend": [
+      {
+        "path": "frontend/src/components/svg-editor/SvgEditorViewer.tsx",
+        "lines": 1727
+      },
+      {
+        "path": "frontend/src/pages/project-workspace/RightFileTree.tsx",
+        "lines": 1079
+      },
+      {
+        "path": "frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx",
+        "lines": 1033
+      },
+      {
+        "path": "frontend/src/components/workspace-panels/LeftPanel.tsx",
+        "lines": 977
+      },
+      {
+        "path": "frontend/src/components/copilot/toolActivity.ts",
+        "lines": 954
+      },
+      {
+        "path": "frontend/src/components/work-surface/Model3DSurface.tsx",
+        "lines": 922
+      },
+      {
+        "path": "frontend/src/components/icons/Icon.tsx",
+        "lines": 801
+      },
+      {
+        "path": "frontend/src/components/annotations/AnnotationOverlay.tsx",
+        "lines": 786
+      },
+      {
+        "path": "frontend/src/components/svg-editor/SvgEditorCanvas.tsx",
+        "lines": 747
+      },
+      {
+        "path": "frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx",
+        "lines": 727
+      },
+      {
+        "path": "frontend/src/components/copilot/renderers/ChartRenderer.tsx",
+        "lines": 700
+      },
+      {
+        "path": "frontend/src/components/copilot/SimpleChat/hooks/useChatStream.ts",
+        "lines": 694
+      },
+      {
+        "path": "frontend/src/components/copilot/copilotClient/agentTaskStream.ts",
+        "lines": 690
+      },
+      {
+        "path": "frontend/src/pages/welcome.tsx",
+        "lines": 687
+      },
+      {
+        "path": "frontend/src/components/desktop/DesktopSettingsPanel/sections/Federation.tsx",
+        "lines": 677
+      }
+    ],
+    "shell": [
+      {
+        "path": "src/main.js",
+        "lines": 1037
+      },
+      {
+        "path": "src/preload.js",
+        "lines": 688
+      },
+      {
+        "path": "src/ipc/window-manager.js",
+        "lines": 663
+      },
+      {
+        "path": "src/ipc/working-tree-review.js",
+        "lines": 619
+      },
+      {
+        "path": "src/main/install-deep-link-core.js",
+        "lines": 590
+      },
+      {
+        "path": "src/plugin-manager.js",
+        "lines": 556
+      },
+      {
+        "path": "src/ipc/file-dialog.js",
+        "lines": 495
+      },
+      {
+        "path": "src/main/_window-manager.js",
+        "lines": 460
+      },
+      {
+        "path": "src/main/_window-create.js",
+        "lines": 455
+      },
+      {
+        "path": "src/main/env-coordinator.js",
+        "lines": 428
+      }
+    ]
+  },
+  "dirs": {
+    "server": [
+      {
+        "dir": "server/helpers",
+        "files": 250,
+        "lines": 42435
+      },
+      {
+        "dir": "server/domain",
+        "files": 115,
+        "lines": 31070
+      },
+      {
+        "dir": "server/agent-tools",
+        "files": 71,
+        "lines": 18148
+      },
+      {
+        "dir": "server/routes",
+        "files": 87,
+        "lines": 14242
+      },
+      {
+        "dir": "server/packs",
+        "files": 24,
+        "lines": 7227
+      },
+      {
+        "dir": "server/mcp",
+        "files": 26,
+        "lines": 6248
+      },
+      {
+        "dir": "server/db",
+        "files": 6,
+        "lines": 2102
+      },
+      {
+        "dir": "server/mobile-gateway",
+        "files": 8,
+        "lines": 2079
+      },
+      {
+        "dir": "server/governance",
+        "files": 16,
+        "lines": 2016
+      },
+      {
+        "dir": "server/kernel-protocol",
+        "files": 6,
+        "lines": 1692
+      },
+      {
+        "dir": "server/jobs",
+        "files": 1,
+        "lines": 369
+      },
+      {
+        "dir": "server/plugin-loader",
+        "files": 1,
+        "lines": 247
+      },
+      {
+        "dir": "server/boot",
+        "files": 4,
+        "lines": 244
+      },
+      {
+        "dir": "server/compat",
+        "files": 14,
+        "lines": 196
+      },
+      {
+        "dir": "server/backups",
+        "files": 0,
+        "lines": 0
+      }
+    ],
+    "frontend": [
+      {
+        "dir": "frontend/src/components",
+        "files": 525,
+        "lines": 100701
+      },
+      {
+        "dir": "frontend/src/pages",
+        "files": 86,
+        "lines": 21959
+      },
+      {
+        "dir": "frontend/src/lib",
+        "files": 103,
+        "lines": 15837
+      },
+      {
+        "dir": "frontend/src/hooks",
+        "files": 29,
+        "lines": 5510
+      },
+      {
+        "dir": "frontend/src/styles",
+        "files": 4,
+        "lines": 1779
+      },
+      {
+        "dir": "frontend/src/themes",
+        "files": 5,
+        "lines": 824
+      },
+      {
+        "dir": "frontend/src/types",
+        "files": 1,
+        "lines": 27
+      },
+      {
+        "dir": "frontend/src/assets",
+        "files": 0,
+        "lines": 0
+      }
+    ],
+    "components": [
+      {
+        "dir": "frontend/src/components/copilot",
+        "files": 209,
+        "lines": 36303
+      },
+      {
+        "dir": "frontend/src/components/desktop",
+        "files": 120,
+        "lines": 24782
+      },
+      {
+        "dir": "frontend/src/components/workspace-panels",
+        "files": 64,
+        "lines": 11950
+      },
+      {
+        "dir": "frontend/src/components/work-surface",
+        "files": 26,
+        "lines": 6107
+      },
+      {
+        "dir": "frontend/src/components/svg-editor",
+        "files": 12,
+        "lines": 5996
+      },
+      {
+        "dir": "frontend/src/components/artifact-core",
+        "files": 26,
+        "lines": 4409
+      },
+      {
+        "dir": "frontend/src/components/annotations",
+        "files": 9,
+        "lines": 2537
+      },
+      {
+        "dir": "frontend/src/components/editor",
+        "files": 12,
+        "lines": 1764
+      },
+      {
+        "dir": "frontend/src/components/knowledge",
+        "files": 5,
+        "lines": 932
+      },
+      {
+        "dir": "frontend/src/components/viewers",
+        "files": 8,
+        "lines": 880
+      },
+      {
+        "dir": "frontend/src/components/ui",
+        "files": 9,
+        "lines": 873
+      },
+      {
+        "dir": "frontend/src/components/window",
+        "files": 5,
+        "lines": 806
+      },
+      {
+        "dir": "frontend/src/components/icons",
+        "files": 1,
+        "lines": 801
+      },
+      {
+        "dir": "frontend/src/components/shell",
+        "files": 5,
+        "lines": 655
+      },
+      {
+        "dir": "frontend/src/components/settings",
+        "files": 3,
+        "lines": 620
+      },
+      {
+        "dir": "frontend/src/components/branch",
+        "files": 3,
+        "lines": 530
+      },
+      {
+        "dir": "frontend/src/components/common",
+        "files": 3,
+        "lines": 414
+      },
+      {
+        "dir": "frontend/src/components/backend",
+        "files": 1,
+        "lines": 158
+      }
+    ],
+    "helpers": [
+      {
+        "dir": "server/helpers/model3d",
+        "files": 19,
+        "lines": 3486
+      },
+      {
+        "dir": "server/helpers/media",
+        "files": 19,
+        "lines": 3436
+      },
+      {
+        "dir": "server/helpers/agent",
+        "files": 16,
+        "lines": 3237
+      },
+      {
+        "dir": "server/helpers/remote-execution",
+        "files": 12,
+        "lines": 1900
+      },
+      {
+        "dir": "server/helpers/automation",
+        "files": 9,
+        "lines": 1731
+      },
+      {
+        "dir": "server/helpers/web",
+        "files": 7,
+        "lines": 1323
+      },
+      {
+        "dir": "server/helpers/model",
+        "files": 8,
+        "lines": 994
+      },
+      {
+        "dir": "server/helpers/devtools",
+        "files": 4,
+        "lines": 974
+      },
+      {
+        "dir": "server/helpers/config",
+        "files": 5,
+        "lines": 900
+      },
+      {
+        "dir": "server/helpers/decision",
+        "files": 6,
+        "lines": 857
+      },
+      {
+        "dir": "server/helpers/learning",
+        "files": 5,
+        "lines": 781
+      },
+      {
+        "dir": "server/helpers/task",
+        "files": 4,
+        "lines": 577
+      },
+      {
+        "dir": "server/helpers/approval",
+        "files": 11,
+        "lines": 555
+      },
+      {
+        "dir": "server/helpers/trust",
+        "files": 2,
+        "lines": 552
+      },
+      {
+        "dir": "server/helpers/git",
+        "files": 3,
+        "lines": 511
+      },
+      {
+        "dir": "server/helpers/pack",
+        "files": 4,
+        "lines": 475
+      },
+      {
+        "dir": "server/helpers/tools",
+        "files": 5,
+        "lines": 470
+      },
+      {
+        "dir": "server/helpers/loop-orchestrator",
+        "files": 5,
+        "lines": 413
+      },
+      {
+        "dir": "server/helpers/runtime",
+        "files": 5,
+        "lines": 400
+      },
+      {
+        "dir": "server/helpers/ui",
+        "files": 5,
+        "lines": 398
+      },
+      {
+        "dir": "server/helpers/memory",
+        "files": 5,
+        "lines": 393
+      },
+      {
+        "dir": "server/helpers/godot",
+        "files": 2,
+        "lines": 368
+      },
+      {
+        "dir": "server/helpers/storage",
+        "files": 5,
+        "lines": 354
+      },
+      {
+        "dir": "server/helpers/workbench",
+        "files": 7,
+        "lines": 264
+      },
+      {
+        "dir": "server/helpers/knowledge",
+        "files": 2,
+        "lines": 254
+      },
+      {
+        "dir": "server/helpers/harness",
+        "files": 1,
+        "lines": 206
+      },
+      {
+        "dir": "server/helpers/artifact",
+        "files": 2,
+        "lines": 135
+      },
+      {
+        "dir": "server/helpers/observability",
+        "files": 5,
+        "lines": 134
+      },
+      {
+        "dir": "server/helpers/tools-executor",
+        "files": 8,
+        "lines": 126
+      }
+    ],
+    "pages": [
+      {
+        "dir": "frontend/src/pages/project-workspace.parts",
+        "files": 15,
+        "lines": 7757
+      },
+      {
+        "dir": "frontend/src/pages/project-workspace",
+        "files": 39,
+        "lines": 6094
+      },
+      {
+        "dir": "frontend/src/pages/extensions",
+        "files": 8,
+        "lines": 2846
+      },
+      {
+        "dir": "frontend/src/pages/window",
+        "files": 7,
+        "lines": 1370
+      },
+      {
+        "dir": "frontend/src/pages/home",
+        "files": 5,
+        "lines": 568
+      },
+      {
+        "dir": "frontend/src/pages/settings",
+        "files": 2,
+        "lines": 63
+      },
+      {
+        "dir": "frontend/src/pages/knowledge",
+        "files": 1,
+        "lines": 58
+      }
+    ],
+    "src": [
+      {
+        "dir": "src/ipc",
+        "files": 38,
+        "lines": 5770
+      },
+      {
+        "dir": "src/main",
+        "files": 53,
+        "lines": 5660
+      },
+      {
+        "dir": "src/plugin",
+        "files": 9,
+        "lines": 981
+      },
+      {
+        "dir": "src/database",
+        "files": 0,
+        "lines": 0
+      },
+      {
+        "dir": "src/migrations",
+        "files": 0,
+        "lines": 0
+      }
+    ]
+  },
+  "cssDup": {
+    "files": 133,
+    "lines": 36762,
+    "selectorOccurrences": 4755,
+    "uniqueSelectors": 3993,
+    "duplicatedSelectorsAcrossFiles": 168,
+    "duplicatedSelectorOccurrences": 713,
+    "duplicatedSelectorPct": 15,
+    "topDuplicatedSelectors": [
+      {
+        "selector": ".actions",
+        "files": 23,
+        "count": 23
+      },
+      {
+        "selector": ".title",
+        "files": 21,
+        "count": 21
+      },
+      {
+        "selector": ".error",
+        "files": 19,
+        "count": 21
+      },
+      {
+        "selector": ".header",
+        "files": 18,
+        "count": 18
+      },
+      {
+        "selector": ".body",
+        "files": 13,
+        "count": 24
+      },
+      {
+        "selector": "to",
+        "files": 13,
+        "count": 13
+      },
+      {
+        "selector": ".empty",
+        "files": 11,
+        "count": 11
+      },
+      {
+        "selector": ".hint",
+        "files": 10,
+        "count": 14
+      },
+      {
+        "selector": ".meta",
+        "files": 10,
+        "count": 11
+      },
+      {
+        "selector": "from",
+        "files": 10,
+        "count": 10
+      },
+      {
+        "selector": ".badge",
+        "files": 10,
+        "count": 10
+      },
+      {
+        "selector": ".field",
+        "files": 9,
+        "count": 15
+      },
+      {
+        "selector": ".overlay",
+        "files": 9,
+        "count": 10
+      },
+      {
+        "selector": ".panel",
+        "files": 9,
+        "count": 9
+      },
+      {
+        "selector": ".note",
+        "files": 8,
+        "count": 8
+      }
+    ],
+    "lineOccurrences": 18323,
+    "uniqueLines": 3774,
+    "duplicatedLineOccurrences": 14549,
+    "duplicatedLinePct": 79.4,
+    "topDuplicatedLines": [
+      {
+        "line": "display: flex;",
+        "files": 116,
+        "count": 974
+      },
+      {
+        "line": "align-items: center;",
+        "files": 107,
+        "count": 710
+      },
+      {
+        "line": "color: var(--petri-text);",
+        "files": 98,
+        "count": 498
+      },
+      {
+        "line": "color: var(--petri-text-secondary);",
+        "files": 99,
+        "count": 437
+      },
+      {
+        "line": "border: 1px solid var(--petri-border-card);",
+        "files": 97,
+        "count": 388
+      },
+      {
+        "line": "flex-direction: column;",
+        "files": 90,
+        "count": 358
+      },
+      {
+        "line": "cursor: pointer;",
+        "files": 90,
+        "count": 353
+      },
+      {
+        "line": "color: var(--petri-text-tertiary);",
+        "files": 69,
+        "count": 317
+      },
+      {
+        "line": "background: transparent;",
+        "files": 82,
+        "count": 314
+      },
+      {
+        "line": "overflow: hidden;",
+        "files": 77,
+        "count": 286
+      },
+      {
+        "line": "gap: var(--petri-space-2);",
+        "files": 81,
+        "count": 267
+      },
+      {
+        "line": "flex-shrink: 0;",
+        "files": 52,
+        "count": 252
+      },
+      {
+        "line": "font-size: var(--petri-font-size-body);",
+        "files": 64,
+        "count": 247
+      },
+      {
+        "line": "border-radius: var(--petri-radius-lg);",
+        "files": 66,
+        "count": 244
+      },
+      {
+        "line": "display: inline-flex;",
+        "files": 74,
+        "count": 232
+      }
+    ],
+    "windowTotal": 30016,
+    "duplicateWindowOccurrences": 169,
+    "duplicateWindowPct": 0.6,
+    "topClonePairs": [
+      {
+        "pair": "frontend/src/components/work-surface/Model3DGenerateDialog.module.css || frontend/src/components/work-surface/SketchSpecDialog.module.css",
+        "sharedWindows": 20,
+        "approxLines": 160,
+        "sample": "align-items: center; | gap: var(--petri-space-2); | }"
+      },
+      {
+        "pair": "frontend/src/components/copilot/SimpleChat/ScheduleDialog.module.css || frontend/src/components/workspace-panels/ScheduledWorkspacePanel.module.css",
+        "sharedWindows": 14,
+        "approxLines": 112,
+        "sample": "} | .field { | display: flex;"
+      },
+      {
+        "pair": "frontend/src/components/workspace-panels/Model3DResultViewer.module.css || frontend/src/components/workspace-panels/VideoResultViewer.module.css",
+        "sharedWindows": 13,
+        "approxLines": 104,
+        "sample": "display: flex; | flex-direction: column; | align-items: center;"
+      },
+      {
+        "pair": "frontend/src/components/copilot/renderers/ChartRenderer.module.css || frontend/src/components/copilot/renderers/TableRenderer.module.css",
+        "sharedWindows": 12,
+        "approxLines": 96,
+        "sample": "} | .fallback { | margin: 0;"
+      },
+      {
+        "pair": "frontend/src/components/copilot/renderers/ChartRenderer.module.css || frontend/src/components/copilot/renderers/ImageRenderer.module.css",
+        "sharedWindows": 12,
+        "approxLines": 96,
+        "sample": "} | .fallback { | margin: 0;"
+      },
+      {
+        "pair": "frontend/src/components/copilot/renderers/ImageRenderer.module.css || frontend/src/components/copilot/renderers/TableRenderer.module.css",
+        "sharedWindows": 12,
+        "approxLines": 96,
+        "sample": "} | .fallback { | margin: 0;"
+      },
+      {
+        "pair": "frontend/src/components/copilot/SideChatPanel.module.css || frontend/src/pages/window/SideChatWindowPage.module.css",
+        "sharedWindows": 12,
+        "approxLines": 96,
+        "sample": "} | .body { | flex: 1;"
+      },
+      {
+        "pair": "frontend/src/components/desktop/TitleBar.module.css || frontend/src/components/desktop/titlebar/ColumnizedTitleBar.module.css",
+        "sharedWindows": 10,
+        "approxLines": 80,
+        "sample": "--titlebar-height: var(--petri-titlebar-height); | --titlebar-bg: color-mix(in srgb, var(--petri-bg-surface) 98%, var(--petri-bg-canvas) 2%); | --titlebar-left-bg: var(--titlebar-bg);"
+      },
+      {
+        "pair": "frontend/src/components/copilot/simple-chat.parts/part-10.css || frontend/src/components/desktop/WorkingTreeReview/ReviewMode.css",
+        "sharedWindows": 8,
+        "approxLines": 64,
+        "sample": "position: fixed; | z-index: var(--petri-z-dropdown); | width: 420px;"
+      },
+      {
+        "pair": "frontend/src/components/work-surface/Model3DEditPanel.module.css || frontend/src/components/work-surface/Model3DReviewPanel.module.css",
+        "sharedWindows": 8,
+        "approxLines": 64,
+        "sample": ".root { | display: flex; | flex-direction: column;"
+      },
+      {
+        "pair": "frontend/src/pages/project-workspace.parts/part-01.module.css || frontend/src/pages/project-workspace.parts/part-02.module.css",
+        "sharedWindows": 7,
+        "approxLines": 56,
+        "sample": "min-width: 0; | flex: 1; | border: none;"
+      },
+      {
+        "pair": "frontend/src/components/artifact-core/CompactResultNavigator.module.css || frontend/src/components/artifact-core/ContinueAnalysisMenu.module.css",
+        "sharedWindows": 7,
+        "approxLines": 56,
+        "sample": "min-height: 28px; | padding: 0 var(--petri-space-3); | border: 0;"
+      },
+      {
+        "pair": "frontend/src/components/work-surface/Model3DReviewPanel.module.css || frontend/src/components/work-surface/SketchSpecDialog.module.css",
+        "sharedWindows": 7,
+        "approxLines": 56,
+        "sample": "align-items: center; | gap: var(--petri-space-2); | }"
+      },
+      {
+        "pair": "frontend/src/components/copilot/SimpleChat/MessageStatsPanel.module.css || frontend/src/components/copilot/SimpleChat/ScheduleDialog.module.css",
+        "sharedWindows": 7,
+        "approxLines": 56,
+        "sample": "display: inline-flex; | align-items: center; | justify-content: center;"
+      },
+      {
+        "pair": "frontend/src/components/work-surface/Model3DGenerateDialog.module.css || frontend/src/components/work-surface/Model3DReviewPanel.module.css",
+        "sharedWindows": 6,
+        "approxLines": 48,
+        "sample": "align-items: center; | gap: var(--petri-space-2); | }"
+      }
+    ]
+  },
+  "codeDup": {
+    "files": 1413,
+    "lines": 263964,
+    "windowsTotal": 140467,
+    "uniqueWindows": 138982,
+    "duplicateWindows": 781,
+    "duplicateWindowPct": 0.6,
+    "topClonePairs": [
+      {
+        "pair": "frontend/src/components/copilot/toolActivity.ts || server/agent-tools/tool-events.js",
+        "sharedWindows": 83,
+        "approxLines": 498,
+        "sample": "\"codegraph_who_imports\": \"已查引用\", | \"codegraph_classify_edges\": \"已盘点依赖\","
+      },
+      {
+        "pair": "src/macos-oss-updater.js || src/windows-release-updater.js",
+        "sharedWindows": 55,
+        "approxLines": 330,
+        "sample": "function parseScalar(value) { | const trimmed = String(value || \"\").trim();"
+      },
+      {
+        "pair": "frontend/src/components/workspace-panels/ResultArtifactShell.tsx || frontend/src/components/workspace-panels/ResultArtifactShell/useResultArtifactModel.ts",
+        "sharedWindows": 38,
+        "approxLines": 228,
+        "sample": "reportGenerating, | finalReportUrl,"
+      },
+      {
+        "pair": "server/db.js || server/db/dataset-analyses.js",
+        "sharedWindows": 27,
+        "approxLines": 162,
+        "sample": "listDatasets, | createDataset,"
+      },
+      {
+        "pair": "server/agent-tools/workspace-tools/command-tools.js || server/agent-tools/workspace-tools/process-tools.js",
+        "sharedWindows": 26,
+        "approxLines": 156,
+        "sample": "let cwdRoot = root; | let cwdLabel = '.';"
+      },
+      {
+        "pair": "server/mcp/ide-tools/git-diff.js || server/mcp/ide-tools/git-show.js",
+        "sharedWindows": 25,
+        "approxLines": 150,
+        "sample": "let totalLines = 0; | let truncated = false;"
+      },
+      {
+        "pair": "server/db.js || server/db/loop-ledger.js",
+        "sharedWindows": 22,
+        "approxLines": 132,
+        "sample": "saveContextCheckpoint, | getContextCheckpoint,"
+      },
+      {
+        "pair": "frontend/src/lib/office-file-preview.ts || frontend/src/pages/project-workspace/helpers.ts",
+        "sharedWindows": 19,
+        "approxLines": 114,
+        "sample": "switch (ext) { | case 'docx':"
+      },
+      {
+        "pair": "server/domain/pack-scientific-profiles.js || server/domain/pack-workflow-templates.js",
+        "sharedWindows": 18,
+        "approxLines": 108,
+        "sample": "function clip(text, limit = MAX_TEXT_CHARS) { | const str = String(text);"
+      },
+      {
+        "pair": "frontend/src/components/artifact-core/activeArtifactProjection.ts || frontend/src/components/workspace-panels/ResultView/types.ts",
+        "sharedWindows": 17,
+        "approxLines": 102,
+        "sample": "jobId: string; | toolId: string;"
+      },
+      {
+        "pair": "server/domain/pack-artifact-profile-actors.js || server/domain/pack-scientific-profiles.js",
+        "sharedWindows": 16,
+        "approxLines": 96,
+        "sample": "function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);"
+      },
+      {
+        "pair": "server/domain/pack-data-model-extensions.js || server/domain/pack-scientific-profiles.js",
+        "sharedWindows": 16,
+        "approxLines": 96,
+        "sample": "function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);"
+      },
+      {
+        "pair": "server/domain/pack-scientific-profiles.js || server/helpers/pack/pack-demo-assets.js",
+        "sharedWindows": 16,
+        "approxLines": 96,
+        "sample": "function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);"
+      },
+      {
+        "pair": "server/domain/pack-artifact-profile-actors.js || server/domain/pack-data-model-extensions.js",
+        "sharedWindows": 16,
+        "approxLines": 96,
+        "sample": "function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);"
+      },
+      {
+        "pair": "server/domain/pack-artifact-profile-actors.js || server/helpers/pack/pack-demo-assets.js",
+        "sharedWindows": 16,
+        "approxLines": 96,
+        "sample": "function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);"
+      },
+      {
+        "pair": "server/domain/pack-data-model-extensions.js || server/helpers/pack/pack-demo-assets.js",
+        "sharedWindows": 16,
+        "approxLines": 96,
+        "sample": "function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);"
+      },
+      {
+        "pair": "frontend/src/hooks/useWorkspacePanels.ts || frontend/src/pages/project-workspace/useWorkspaceTitleBar.ts",
+        "sharedWindows": 16,
+        "approxLines": 96,
+        "sample": "title: 'Petri', | activeTabId: null,"
+      },
+      {
+        "pair": "server/domain/pack-artifact-profile-actors.js || server/domain/pack-workflow-templates.js",
+        "sharedWindows": 15,
+        "approxLines": 90,
+        "sample": "function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);"
+      },
+      {
+        "pair": "server/domain/pack-data-model-extensions.js || server/domain/pack-workflow-templates.js",
+        "sharedWindows": 15,
+        "approxLines": 90,
+        "sample": "function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);"
+      },
+      {
+        "pair": "server/domain/pack-workflow-templates.js || server/helpers/pack/pack-demo-assets.js",
+        "sharedWindows": 15,
+        "approxLines": 90,
+        "sample": "function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);"
+      }
+    ],
+    "exactDuplicateFileGroups": []
+  },
+  "scripts": {
+    "files": 249,
+    "lines": 71659,
+    "groups": [
+      {
+        "key": "g0-* 资格/验收",
+        "files": 27,
+        "lines": 23298
+      },
+      {
+        "key": "其他",
+        "files": 98,
+        "lines": 21641
+      },
+      {
+        "key": "block-* 历史工作包驱动",
+        "files": 41,
+        "lines": 8425
+      },
+      {
+        "key": "kit/仓相关",
+        "files": 24,
+        "lines": 7072
+      },
+      {
+        "key": "gate/verify/quality",
+        "files": 15,
+        "lines": 4058
+      },
+      {
+        "key": "post-* 收口/契约",
+        "files": 26,
+        "lines": 3506
+      },
+      {
+        "key": "build/release/供给",
+        "files": 13,
+        "lines": 2853
+      },
+      {
+        "key": "ui-* 实机/走查",
+        "files": 5,
+        "lines": 806
+      }
+    ],
+    "topLargest": [
+      {
+        "path": "scripts/g0-rs-p5-acceptance.mjs",
+        "lines": 3168
+      },
+      {
+        "path": "scripts/g0-rs-p6-real-restart-prototype.mjs",
+        "lines": 2212
+      },
+      {
+        "path": "scripts/harness-file-index.mjs",
+        "lines": 1902
+      },
+      {
+        "path": "scripts/g0-rs-p6-electron-pressure-driver.cjs",
+        "lines": 1664
+      },
+      {
+        "path": "scripts/g0-rs-p6-ui110-driver.cjs",
+        "lines": 1524
+      },
+      {
+        "path": "scripts/g0-rs-p6-ui110-observation.mjs",
+        "lines": 1431
+      },
+      {
+        "path": "scripts/check-ui-productization-audit.mjs",
+        "lines": 1416
+      },
+      {
+        "path": "scripts/g0-rs-p6-recovery-electron-prototype.mjs",
+        "lines": 1403
+      },
+      {
+        "path": "scripts/g0-rs-p6-electron-pressure-prototype.mjs",
+        "lines": 1328
+      },
+      {
+        "path": "scripts/kernel-protocol-loopback-server.mjs",
+        "lines": 1217
+      },
+      {
+        "path": "scripts/g0-rs-p6-product-scenarios.mjs",
+        "lines": 1182
+      },
+      {
+        "path": "scripts/g0-rs-p4r-ui-driver.cjs",
+        "lines": 1099
+      },
+      {
+        "path": "scripts/g0-rs-p7-acceptance.mjs",
+        "lines": 1064
+      },
+      {
+        "path": "scripts/docs-governance.mjs",
+        "lines": 1000
+      },
+      {
+        "path": "scripts/g0-rs-p4r-live-observation.mjs",
+        "lines": 945
+      }
+    ],
+    "unreferencedCount": 3,
+    "unreferencedLines": 2412,
+    "unreferencedTop": [
+      {
+        "path": "scripts/harness-file-index.mjs",
+        "lines": 1902,
+        "refs": 0
+      },
+      {
+        "path": "scripts/upg-p2-02-benchmark-packs.mjs",
+        "lines": 360,
+        "refs": 0
+      },
+      {
+        "path": "scripts/ui-design-breakpoints.mjs",
+        "lines": 150,
+        "refs": 0
+      }
+    ]
+  },
+  "tests": {
+    "files": 1003,
+    "lines": 147501,
+    "nodeFiles": 537,
+    "nodeLines": 88685,
+    "frontendFiles": 466,
+    "frontendLines": 58816,
+    "groups": [
+      {
+        "key": "其他",
+        "files": 274,
+        "lines": 49321
+      },
+      {
+        "key": "block-* 历史工作包",
+        "files": 172,
+        "lines": 28860
+      },
+      {
+        "key": "阶段计划(upg/nso/harness/qoder/w*)",
+        "files": 68,
+        "lines": 7330
+      },
+      {
+        "key": "post-*",
+        "files": 13,
+        "lines": 1692
+      },
+      {
+        "key": "g0-*",
+        "files": 3,
+        "lines": 929
+      },
+      {
+        "key": "ui-*",
+        "files": 7,
+        "lines": 553
+      }
+    ],
+    "breakdown": {
+      "totalMjs": 537,
+      "testNamed": 517,
+      "helperNamed": 20,
+      "blockNamed": 172,
+      "blockLines": 28860
+    },
+    "topLargest": [
+      {
+        "path": "test/result-changeset-service.test.mjs",
+        "lines": 2270
+      },
+      {
+        "path": "test/knowledge-space.test.mjs",
+        "lines": 1236
+      },
+      {
+        "path": "frontend/src/components/copilot/conversationRunStore.test.ts",
+        "lines": 1166
+      },
+      {
+        "path": "test/host-sdk-h2.test.mjs",
+        "lines": 1078
+      },
+      {
+        "path": "test/result-context.test.mjs",
+        "lines": 984
+      },
+      {
+        "path": "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.test.tsx",
+        "lines": 927
+      },
+      {
+        "path": "test/block138-f1-chain-pending-registration.test.mjs",
+        "lines": 896
+      },
+      {
+        "path": "test/host-sdk-h4.test.mjs",
+        "lines": 836
+      },
+      {
+        "path": "test/g0-chf0-lifecycle.test.mjs",
+        "lines": 797
+      },
+      {
+        "path": "test/host-sdk-h3.test.mjs",
+        "lines": 759
+      },
+      {
+        "path": "frontend/src/styles/theme-token-contract.test.ts",
+        "lines": 741
+      },
+      {
+        "path": "test/tool-2-workspace-exec.test.mjs",
+        "lines": 682
+      },
+      {
+        "path": "frontend/src/components/annotations/AnnotationOverlay.test.tsx",
+        "lines": 681
+      },
+      {
+        "path": "test/cross-layer-stability-2026-12-19.test.mjs",
+        "lines": 674
+      },
+      {
+        "path": "frontend/src/components/copilot/ToolActivityList.test.tsx",
+        "lines": 659
+      }
+    ]
+  },
+  "packages": {
+    "entries": [
+      {
+        "dir": "kernel",
+        "name": "@petri/kernel",
+        "version": "0.3.0",
+        "repo": "petri-kernel",
+        "files": 78,
+        "lines": 11370,
+        "runtimeConsumerFiles": 125,
+        "testScriptConsumerFiles": 125,
+        "occurrences": 685,
+        "consumerLayers": {
+          "frontend": 3,
+          "server": 119,
+          "libs": 3,
+          "scripts": 27,
+          "test": 96,
+          "frontendTest": 2
+        },
+        "runtimeConsumers": [
+          "frontend/src/lib/model-capabilities.ts",
+          "frontend/src/lib/model-preferences.ts",
+          "frontend/src/hooks/useAiSettings.ts",
+          "server/agent-runner.js",
+          "server/agent-task-store.js",
+          "server/cache-manager.js",
+          "server/logger.js",
+          "server/loop-orchestrator.js"
+        ]
+      },
+      {
+        "dir": "kernel-adapters",
+        "name": "@petri/kernel-adapters",
+        "version": "0.3.0",
+        "repo": "petri-kernel",
+        "files": 41,
+        "lines": 9733,
+        "runtimeConsumerFiles": 50,
+        "testScriptConsumerFiles": 54,
+        "occurrences": 250,
+        "consumerLayers": {
+          "server": 47,
+          "libs": 3,
+          "scripts": 17,
+          "test": 37
+        },
+        "runtimeConsumers": [
+          "server/cache-manager.js",
+          "server/logger.js",
+          "server/plugin-loader.js",
+          "server/server-main.js",
+          "server/server.js",
+          "server/routes/ai-chat.js",
+          "server/routes/feedback.js",
+          "server/routes/ai-agent/chat.js"
+        ]
+      },
+      {
+        "dir": "skill-sdk",
+        "name": "@petri/skill-sdk",
+        "version": "0.1.0",
+        "repo": "petri-skill-kit",
+        "files": 9,
+        "lines": 4481,
+        "runtimeConsumerFiles": 1,
+        "testScriptConsumerFiles": 5,
+        "occurrences": 8,
+        "consumerLayers": {
+          "server": 1,
+          "scripts": 1,
+          "test": 4
+        },
+        "runtimeConsumers": [
+          "server/compat/skill-kit-config.js"
+        ]
+      },
+      {
+        "dir": "runtime-kit",
+        "name": "@petri/runtime-kit",
+        "version": "0.1.2",
+        "repo": "petri-runtime-kit",
+        "files": 13,
+        "lines": 2624,
+        "runtimeConsumerFiles": 1,
+        "testScriptConsumerFiles": 5,
+        "occurrences": 8,
+        "consumerLayers": {
+          "shell": 1,
+          "scripts": 2,
+          "test": 2,
+          "config": 1
+        },
+        "runtimeConsumers": [
+          "src/main/runtime-kit-loader.js"
+        ]
+      },
+      {
+        "dir": "kernel-cli",
+        "name": "@petri/kernel-cli",
+        "version": "0.2.0",
+        "repo": "petri-kernel",
+        "files": 10,
+        "lines": 2378,
+        "runtimeConsumerFiles": 0,
+        "testScriptConsumerFiles": 9,
+        "occurrences": 22,
+        "consumerLayers": {
+          "scripts": 4,
+          "test": 5
+        },
+        "runtimeConsumers": []
+      },
+      {
+        "dir": "host-tools",
+        "name": "@petri/host-tools",
+        "version": "1.0.0",
+        "repo": "petri-host-sdk",
+        "files": 8,
+        "lines": 2016,
+        "runtimeConsumerFiles": 1,
+        "testScriptConsumerFiles": 5,
+        "occurrences": 17,
+        "consumerLayers": {
+          "server": 1,
+          "scripts": 1,
+          "test": 4
+        },
+        "runtimeConsumers": [
+          "server/kernel-protocol/host-tools.js"
+        ]
+      },
+      {
+        "dir": "host-runtime",
+        "name": "@petri/host-runtime",
+        "version": "1.0.0",
+        "repo": "petri-host-sdk",
+        "files": 12,
+        "lines": 1815,
+        "runtimeConsumerFiles": 0,
+        "testScriptConsumerFiles": 3,
+        "occurrences": 20,
+        "consumerLayers": {
+          "scripts": 1,
+          "test": 2
+        },
+        "runtimeConsumers": []
+      },
+      {
+        "dir": "copilot-ui",
+        "name": "@petri/copilot-ui",
+        "version": "0.1.0",
+        "repo": "petri-copilot-ui",
+        "files": 7,
+        "lines": 1723,
+        "runtimeConsumerFiles": 3,
+        "testScriptConsumerFiles": 3,
+        "occurrences": 15,
+        "consumerLayers": {
+          "frontend": 3,
+          "scripts": 1,
+          "test": 2
+        },
+        "runtimeConsumers": [
+          "frontend/src/App.tsx",
+          "frontend/src/lib/chat-file-references.ts",
+          "frontend/src/components/copilot/copilotMarkdown.tsx"
+        ]
+      },
+      {
+        "dir": "host-sdk",
+        "name": "@petri/host-sdk",
+        "version": "1.0.0",
+        "repo": "petri-host-sdk",
+        "files": 6,
+        "lines": 1468,
+        "runtimeConsumerFiles": 0,
+        "testScriptConsumerFiles": 12,
+        "occurrences": 29,
+        "consumerLayers": {
+          "scripts": 4,
+          "test": 8
+        },
+        "runtimeConsumers": []
+      },
+      {
+        "dir": "host-policy",
+        "name": "@petri/host-policy",
+        "version": "1.0.0",
+        "repo": "petri-host-sdk",
+        "files": 8,
+        "lines": 1442,
+        "runtimeConsumerFiles": 2,
+        "testScriptConsumerFiles": 4,
+        "occurrences": 18,
+        "consumerLayers": {
+          "server": 2,
+          "scripts": 1,
+          "test": 3
+        },
+        "runtimeConsumers": [
+          "server/kernel-protocol/host-policy.js",
+          "server/kernel-protocol/host-tools.js"
+        ]
+      },
+      {
+        "dir": "pack-sdk",
+        "name": "@petri/pack-sdk",
+        "version": "0.1.0",
+        "repo": "petri-pack-kit",
+        "files": 8,
+        "lines": 1389,
+        "runtimeConsumerFiles": 5,
+        "testScriptConsumerFiles": 2,
+        "occurrences": 8,
+        "consumerLayers": {
+          "server": 4,
+          "libs": 1,
+          "scripts": 1,
+          "test": 1
+        },
+        "runtimeConsumers": [
+          "server/domain/pack-registry.js",
+          "server/domain/plugin-lifecycle-audit.js",
+          "server/domain/plugin-sdk.js",
+          "server/compat/pack-sdk.js",
+          "libs/shared-pack-assets/index.js"
+        ]
+      },
+      {
+        "dir": "shared-config",
+        "name": "@petri/shared-config",
+        "version": "0.2.0",
+        "repo": "petri-kernel",
+        "files": 2,
+        "lines": 1311,
+        "runtimeConsumerFiles": 24,
+        "testScriptConsumerFiles": 14,
+        "occurrences": 42,
+        "consumerLayers": {
+          "frontend": 2,
+          "server": 22,
+          "scripts": 2,
+          "test": 8,
+          "frontendTest": 4
+        },
+        "runtimeConsumers": [
+          "frontend/src/themes/prefCache.ts",
+          "frontend/src/lib/appKeymap.ts",
+          "server/routes/external-import.js",
+          "server/routes/user-prefs.js",
+          "server/helpers/agent-user-rules.js",
+          "server/helpers/ai-settings.js",
+          "server/helpers/config-transfer.js",
+          "server/helpers/cost-cap.js"
+        ]
+      },
+      {
+        "dir": "host-protocol",
+        "name": "@petri/host-protocol",
+        "version": "1.0.0",
+        "repo": "petri-host-sdk",
+        "files": 5,
+        "lines": 1151,
+        "runtimeConsumerFiles": 1,
+        "testScriptConsumerFiles": 11,
+        "occurrences": 29,
+        "consumerLayers": {
+          "server": 1,
+          "scripts": 4,
+          "test": 7
+        },
+        "runtimeConsumers": [
+          "server/kernel-protocol/service.js"
+        ]
+      },
+      {
+        "dir": "host-executors",
+        "name": "@petri/host-executors",
+        "version": "0.1.0-preview.0",
+        "repo": "petri-host-sdk",
+        "files": 8,
+        "lines": 972,
+        "runtimeConsumerFiles": 5,
+        "testScriptConsumerFiles": 5,
+        "occurrences": 26,
+        "consumerLayers": {
+          "server": 5,
+          "test": 5
+        },
+        "runtimeConsumers": [
+          "server/compat/executors/executors-config.js",
+          "server/compat/executors/index.js",
+          "server/compat/executors/py-executor.js",
+          "server/compat/executors/py-pool.js",
+          "server/compat/executors/r-executor.js"
+        ]
+      },
+      {
+        "dir": "std",
+        "name": "@petri/std",
+        "version": "0.2.0",
+        "repo": "petri-kernel",
+        "files": 6,
+        "lines": 792,
+        "runtimeConsumerFiles": 32,
+        "testScriptConsumerFiles": 20,
+        "occurrences": 72,
+        "consumerLayers": {
+          "server": 32,
+          "scripts": 8,
+          "test": 12
+        },
+        "runtimeConsumers": [
+          "server/kernel-protocol/service.js",
+          "server/helpers/agent-user-rules.js",
+          "server/helpers/ai-settings.js",
+          "server/helpers/config-transfer.js",
+          "server/helpers/credential-store.js",
+          "server/helpers/decision-config.js",
+          "server/helpers/mcp-oauth-store.js",
+          "server/helpers/mcp-server-policy.js"
+        ]
+      },
+      {
+        "dir": "electron-security",
+        "name": "@petri/electron-security",
+        "version": "0.1.0",
+        "repo": "petri-shell-kit",
+        "files": 7,
+        "lines": 787,
+        "runtimeConsumerFiles": 6,
+        "testScriptConsumerFiles": 3,
+        "occurrences": 10,
+        "consumerLayers": {
+          "shell": 6,
+          "test": 3
+        },
+        "runtimeConsumers": [
+          "src/main/csp-config.js",
+          "src/main/external-url-policy.js",
+          "src/main/security-hardening.js",
+          "src/main/subframe-navigation.js",
+          "src/ipc/_ipc-trace.js",
+          "src/ipc/_ipc-trust.js"
+        ]
+      },
+      {
+        "dir": "electron-backend",
+        "name": "@petri/electron-backend",
+        "version": "0.1.0",
+        "repo": "petri-shell-kit",
+        "files": 7,
+        "lines": 698,
+        "runtimeConsumerFiles": 5,
+        "testScriptConsumerFiles": 5,
+        "occurrences": 13,
+        "consumerLayers": {
+          "server": 1,
+          "shell": 3,
+          "libs": 1,
+          "test": 5
+        },
+        "runtimeConsumers": [
+          "server/port-guard.js",
+          "src/main/_backend-ports.js",
+          "src/main/backend-ownership.js",
+          "src/main/backend-proc-manager.js",
+          "libs/libcore/ready-signal.js"
+        ]
+      },
+      {
+        "dir": "host-run-state",
+        "name": "@petri/host-run-state",
+        "version": "1.0.0",
+        "repo": "petri-host-sdk",
+        "files": 2,
+        "lines": 648,
+        "runtimeConsumerFiles": 0,
+        "testScriptConsumerFiles": 2,
+        "occurrences": 8,
+        "consumerLayers": {
+          "scripts": 1,
+          "test": 1
+        },
+        "runtimeConsumers": []
+      },
+      {
+        "dir": "kernel-sdk-ts",
+        "name": "@petri/kernel-sdk",
+        "version": "1.0.0-preview.2",
+        "repo": "petri-kernel",
+        "files": 3,
+        "lines": 342,
+        "runtimeConsumerFiles": 0,
+        "testScriptConsumerFiles": 11,
+        "occurrences": 19,
+        "consumerLayers": {
+          "scripts": 4,
+          "test": 7
+        },
+        "runtimeConsumers": []
+      }
+    ],
+    "repos": [
+      {
+        "repo": "petri-kernel",
+        "packages": 6,
+        "files": 140,
+        "lines": 25926
+      },
+      {
+        "repo": "petri-host-sdk",
+        "packages": 7,
+        "files": 49,
+        "lines": 9512
+      },
+      {
+        "repo": "petri-skill-kit",
+        "packages": 1,
+        "files": 9,
+        "lines": 4481
+      },
+      {
+        "repo": "petri-runtime-kit",
+        "packages": 1,
+        "files": 13,
+        "lines": 2624
+      },
+      {
+        "repo": "petri-copilot-ui",
+        "packages": 1,
+        "files": 7,
+        "lines": 1723
+      },
+      {
+        "repo": "petri-shell-kit",
+        "packages": 2,
+        "files": 14,
+        "lines": 1485
+      },
+      {
+        "repo": "petri-pack-kit",
+        "packages": 1,
+        "files": 8,
+        "lines": 1389
+      }
+    ],
+    "repoTotal": 47140,
+    "snapshot": {
+      "files": 115,
+      "lines": 14934,
+      "allLines": 15681
+    },
+    "repoDedupTotal": 47140,
+    "repoWithSnapshot": 62074,
+    "repoEdges": [
+      {
+        "from": "petri-kernel/@petri/kernel-cli",
+        "to": "@petri/kernel"
+      },
+      {
+        "from": "petri-kernel/@petri/kernel-cli",
+        "to": "@petri/std"
+      },
+      {
+        "from": "petri-host-sdk/@petri/kernel-cli",
+        "to": "@petri/kernel"
+      },
+      {
+        "from": "petri-host-sdk/@petri/kernel-cli",
+        "to": "@petri/std"
+      }
+    ]
+  },
+  "docs": {
+    "mdFiles": 310,
+    "mdLines": 49255,
+    "registry": {
+      "total": 292,
+      "completed": 190,
+      "reference": 58,
+      "archived": 28,
+      "active": 16
+    }
+  },
+  "acceptance": {
+    "dirs": 307,
+    "files": 2099,
+    "bytes": 52482282,
+    "codeFiles": 47,
+    "codeLines": 5194
+  },
+  "codeSizeBaseline": {
+    "files": 61,
+    "lines": 50065,
+    "max": 2215
+  }
+}

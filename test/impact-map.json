@@ -1604,10 +1604,6 @@
         "scripts/g0-rs-p4r-corpus.mjs",
         "scripts/g0-rs-p4r-baseline.mjs",
         "scripts/g0-rs-p4r-acceptance.mjs",
-        "scripts/g0-rs-p4r-source-observation.mjs",
-        "scripts/g0-rs-p4r-live-observation.mjs",
-        "scripts/g0-rs-p4r-ui-observation.mjs",
-        "scripts/g0-rs-p4r-ui-driver.cjs",
         "scripts/g0-rs-p4r-pack.mjs"
       ],
       "tests": [
@@ -4481,8 +4477,7 @@
         "server/domain/artifact-profiles.js",
         "test/block235-*.test.mjs",
         "test/fixtures/data-model-extension.json",
-        "test/helpers/data-model-extensions-pack-fixture.mjs",
-        "test/helpers/block235-registry-probe.mjs"
+        "test/helpers/data-model-extensions-pack-fixture.mjs"
       ],
       "tests": [
         "test/block235-export-federation-baseline.test.mjs",
@@ -5391,8 +5386,6 @@
       "classifiesScripts": true,
       "note": "BLOCK-321c UI-629 中栏优先宽度模型：保底 560→760（迟滞 840）+gap40 计入+非哨兵侧先收让位（哨兵不再放任中栏被挤穿）+左右把手拖宽钳制（clamp.max 消费）；纯函数 16/16+静态契约 3/3+实机 3/3。 2026-10-30 修订：用户裁决中栏保底 760→420（手机宽度），证据 acceptance/ui-629-center-width/。",
       "patterns": [
-        "scripts/block321c-resize-window.ps1",
-        "scripts/block321c-enum-windows-rect.ps1",
         "frontend/src/hooks/useResponsivePanelCollapse.ts",
         "frontend/src/hooks/useResizableColumns.ts",
         "frontend/src/hooks/useWorkspaceLayout.ts",
@@ -10345,6 +10338,23 @@
       ],
       "tests": [
         "test/vendor-layout.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
+      "id": "code-volume-phase2-2026-12-22",
+      "note": "CODE-VOLUME-PHASE2-2026-12-22：历史资产清理（9 个非活跃文件先归档后删除：g0-rs-p4r 4 观察驱动 / block57-live / block162-ws-client / block321c ps1 ×2 / block235-registry-probe；共 3,347 行）；契约=test/code-volume-phase2-2026-12-22.test.mjs；证据 acceptance/code-volume-phase2-2026-12-22/。",
+      "patterns": [
+        "test/code-volume-phase2-2026-12-22.test.mjs",
+        "acceptance/code-volume-phase2-2026-12-22/**",
+        "acceptance/code-volume-audit-2026-12-22/**",
+        "acceptance/code-volume-phase1-2026-12-22/**",
+        "test/impact-map.json"
+      ],
+      "tests": [
+        "test/code-volume-phase2-2026-12-22.test.mjs"
       ],
       "commands": [
         "docs-check"

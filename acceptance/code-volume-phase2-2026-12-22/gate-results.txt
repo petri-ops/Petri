@@ -1,0 +1,35 @@
+
+> petri-desktop@0.0.7 docs:check
+> node scripts/docs-governance.mjs --check
+
+[docs:check] PASS (292 registered documents)
+
+> petri-desktop@0.0.7 docs:reconcile
+> node scripts/docs-governance.mjs --reconcile
+
+[docs:reconcile] read-only report; no files were moved or deleted
+  Registered: 292
+  Unregistered: 0
+  Archive candidates: 0
+  Retained completed references: 189
+  Manual review: 0
+  Validation issues: 0
+
+> petri-desktop@0.0.7 ui:audit:check
+> node scripts/check-ui-productization-audit.mjs
+
+[ui-audit] 同步检查通过；Git 历史已有 690 个带实现证据的 UI 问题编号
+
+> petri-desktop@0.0.7 hygiene:check
+> node .agents/skills/petri-dev-infra/scripts/hygiene-check.mjs
+
+== 工作区卫生检查 ==
+
+✅ 死符号链接：无
+✅ 疑似残留临时文件：无
+✅ 工作区换行漂移：无
+✅ 符号链接检出形态：全部为真 symlink
+✅ skill 发现桥形态：全部为真 symlink 且指向 canonical
+✅ 文本源码控制字节：无（转义写法未被吞成真实字符）
+
+== 卫生检查结果: PASS ==

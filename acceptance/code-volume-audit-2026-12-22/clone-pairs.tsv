@@ -1,0 +1,36 @@
+kind	shared_windows	approx_lines	pair	sample
+code	83	498	frontend/src/components/copilot/toolActivity.ts || server/agent-tools/tool-events.js	"codegraph_who_imports": "已查引用", | "codegraph_classify_edges": "已盘点依赖",
+code	55	330	src/macos-oss-updater.js || src/windows-release-updater.js	function parseScalar(value) { | const trimmed = String(value || "").trim();
+code	38	228	frontend/src/components/workspace-panels/ResultArtifactShell.tsx || frontend/src/components/workspace-panels/ResultArtifactShell/useResultArtifactModel.ts	reportGenerating, | finalReportUrl,
+code	27	162	server/db.js || server/db/dataset-analyses.js	listDatasets, | createDataset,
+code	26	156	server/agent-tools/workspace-tools/command-tools.js || server/agent-tools/workspace-tools/process-tools.js	let cwdRoot = root; | let cwdLabel = '.';
+code	25	150	server/mcp/ide-tools/git-diff.js || server/mcp/ide-tools/git-show.js	let totalLines = 0; | let truncated = false;
+code	22	132	server/db.js || server/db/loop-ledger.js	saveContextCheckpoint, | getContextCheckpoint,
+code	19	114	frontend/src/lib/office-file-preview.ts || frontend/src/pages/project-workspace/helpers.ts	switch (ext) { | case 'docx':
+code	18	108	server/domain/pack-scientific-profiles.js || server/domain/pack-workflow-templates.js	function clip(text, limit = MAX_TEXT_CHARS) { | const str = String(text);
+code	17	102	frontend/src/components/artifact-core/activeArtifactProjection.ts || frontend/src/components/workspace-panels/ResultView/types.ts	jobId: string; | toolId: string;
+code	16	96	server/domain/pack-artifact-profile-actors.js || server/domain/pack-scientific-profiles.js	function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);
+code	16	96	server/domain/pack-data-model-extensions.js || server/domain/pack-scientific-profiles.js	function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);
+code	16	96	server/domain/pack-scientific-profiles.js || server/helpers/pack/pack-demo-assets.js	function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);
+code	16	96	server/domain/pack-artifact-profile-actors.js || server/domain/pack-data-model-extensions.js	function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);
+code	16	96	server/domain/pack-artifact-profile-actors.js || server/helpers/pack/pack-demo-assets.js	function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);
+code	16	96	server/domain/pack-data-model-extensions.js || server/helpers/pack/pack-demo-assets.js	function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);
+code	16	96	frontend/src/hooks/useWorkspacePanels.ts || frontend/src/pages/project-workspace/useWorkspaceTitleBar.ts	title: 'Petri', | activeTabId: null,
+code	15	90	server/domain/pack-artifact-profile-actors.js || server/domain/pack-workflow-templates.js	function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);
+code	15	90	server/domain/pack-data-model-extensions.js || server/domain/pack-workflow-templates.js	function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);
+code	15	90	server/domain/pack-workflow-templates.js || server/helpers/pack/pack-demo-assets.js	function readBoundedJson(filePath, packRoot, packId, warnings, label) { | const resolved = path.resolve(filePath);
+css	20	160	frontend/src/components/work-surface/Model3DGenerateDialog.module.css || frontend/src/components/work-surface/SketchSpecDialog.module.css	align-items: center; | gap: var(--petri-space-2); | }
+css	14	112	frontend/src/components/copilot/SimpleChat/ScheduleDialog.module.css || frontend/src/components/workspace-panels/ScheduledWorkspacePanel.module.css	} | .field { | display: flex;
+css	13	104	frontend/src/components/workspace-panels/Model3DResultViewer.module.css || frontend/src/components/workspace-panels/VideoResultViewer.module.css	display: flex; | flex-direction: column; | align-items: center;
+css	12	96	frontend/src/components/copilot/renderers/ChartRenderer.module.css || frontend/src/components/copilot/renderers/TableRenderer.module.css	} | .fallback { | margin: 0;
+css	12	96	frontend/src/components/copilot/renderers/ChartRenderer.module.css || frontend/src/components/copilot/renderers/ImageRenderer.module.css	} | .fallback { | margin: 0;
+css	12	96	frontend/src/components/copilot/renderers/ImageRenderer.module.css || frontend/src/components/copilot/renderers/TableRenderer.module.css	} | .fallback { | margin: 0;
+css	12	96	frontend/src/components/copilot/SideChatPanel.module.css || frontend/src/pages/window/SideChatWindowPage.module.css	} | .body { | flex: 1;
+css	10	80	frontend/src/components/desktop/TitleBar.module.css || frontend/src/components/desktop/titlebar/ColumnizedTitleBar.module.css	--titlebar-height: var(--petri-titlebar-height); | --titlebar-bg: color-mix(in srgb, var(--petri-bg-surface) 98%, var(--petri-bg-canvas) 2%); | --titlebar-left-bg: var(--titlebar-bg);
+css	8	64	frontend/src/components/copilot/simple-chat.parts/part-10.css || frontend/src/components/desktop/WorkingTreeReview/ReviewMode.css	position: fixed; | z-index: var(--petri-z-dropdown); | width: 420px;
+css	8	64	frontend/src/components/work-surface/Model3DEditPanel.module.css || frontend/src/components/work-surface/Model3DReviewPanel.module.css	.root { | display: flex; | flex-direction: column;
+css	7	56	frontend/src/pages/project-workspace.parts/part-01.module.css || frontend/src/pages/project-workspace.parts/part-02.module.css	min-width: 0; | flex: 1; | border: none;
+css	7	56	frontend/src/components/artifact-core/CompactResultNavigator.module.css || frontend/src/components/artifact-core/ContinueAnalysisMenu.module.css	min-height: 28px; | padding: 0 var(--petri-space-3); | border: 0;
+css	7	56	frontend/src/components/work-surface/Model3DReviewPanel.module.css || frontend/src/components/work-surface/SketchSpecDialog.module.css	align-items: center; | gap: var(--petri-space-2); | }
+css	7	56	frontend/src/components/copilot/SimpleChat/MessageStatsPanel.module.css || frontend/src/components/copilot/SimpleChat/ScheduleDialog.module.css	display: inline-flex; | align-items: center; | justify-content: center;
+css	6	48	frontend/src/components/work-surface/Model3DGenerateDialog.module.css || frontend/src/components/work-surface/Model3DReviewPanel.module.css	align-items: center; | gap: var(--petri-space-2); | }

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "kind": "code-volume-phase2-archive",
+  "archivedAt": "2026-12-22T03:01:05.015Z",
+  "baseCommit": "12cf2ab39e19014dbb8a0796f1219da6747b2cb7",
+  "archiveFile": "acceptance/code-volume-phase2-2026-12-22/archive/code-volume-phase2-archived-9-files.tar.gz",
+  "archiveSha256": "f7c5010f535d0d0781b8fae034866c691ceb7e912ff619ed78b61aaaf2d179dc",
+  "archiveBytes": 41008,
+  "totalFiles": 9,
+  "totalLines": 3347,
+  "restore": {
+    "git": "git checkout 12cf2ab39 -- <path>（完整 SHA：12cf2ab39e19014dbb8a0796f1219da6747b2cb7）",
+    "tar": "tar -xzf acceptance/code-volume-phase2-2026-12-22/archive/code-volume-phase2-archived-9-files.tar.gz <path>"
+  },
+  "files": [
+    {
+      "path": "scripts/g0-rs-p4r-ui-driver.cjs",
+      "lines": 1099,
+      "bytes": 46393,
+      "sha256": "f4f80cb5d26c989d8e1c4948ab71d932e8e983e70d95f6ec9f51f19ebbafae87",
+      "gitBlob": "968f2935830e3df93d551b46976d699e904ec039"
+    },
+    {
+      "path": "scripts/g0-rs-p4r-live-observation.mjs",
+      "lines": 945,
+      "bytes": 37508,
+      "sha256": "6a6ddbf1ff066e8d16e5797b0ac94c522f4aedbd36a34e3c3379729331724eac",
+      "gitBlob": "1dc37eba744e2894e2da74b5dd4b230fa54d85a1"
+    },
+    {
+      "path": "scripts/g0-rs-p4r-ui-observation.mjs",
+      "lines": 414,
+      "bytes": 17803,
+      "sha256": "456a08160fe172a23b61e776b4efca7727c19ec82c89482bceb2bb03da152a73",
+      "gitBlob": "64b0345e300461f644ee3324b030ad24ae716e84"
+    },
+    {
+      "path": "scripts/g0-rs-p4r-source-observation.mjs",
+      "lines": 193,
+      "bytes": 9096,
+      "sha256": "eddd03eef6913da0eec72e42af6eebbd9a9ed1a330e97e15cc5b2da17778b5fb",
+      "gitBlob": "32193b59e767bfc38d6dafb60e70c9f62aa6f9bb"
+    },
+    {
+      "path": "scripts/block57-live.cjs",
+      "lines": 475,
+      "bytes": 22107,
+      "sha256": "a37225abea064a5808fa30ccba6e486ba80f1d01bbe9fec796354a9c46b84ad3",
+      "gitBlob": "5be6170f0e2c0be34c5e432a8a22aeb475dafaee"
+    },
+    {
+      "path": "test/block162-ws-client.mjs",
+      "lines": 148,
+      "bytes": 4800,
+      "sha256": "3d337c239311c567b680e99ece006dca9c418a39d167d610e478ba0bd5cab8f6",
+      "gitBlob": "c5f9d7e70189cd4ab5e6ff8c158fced47955c10e"
+    },
+    {
+      "path": "scripts/block321c-enum-windows-rect.ps1",
+      "lines": 41,
+      "bytes": 1849,
+      "sha256": "267f3a4189bb1537656f29c5b6b48198c623270b4d5e731af98ae39b95fe7683",
+      "gitBlob": "acce55da3476630fd9ccc9d67f017521cef85a16"
+    },
+    {
+      "path": "scripts/block321c-resize-window.ps1",
+      "lines": 15,
+      "bytes": 727,
+      "sha256": "8291334f5dc16132ae0bcef5e1c4f46bb0330393572c8814f185911932d740b7",
+      "gitBlob": "e7c049029832eb48df8fc7920430401b30206039"
+    },
+    {
+      "path": "test/helpers/block235-registry-probe.mjs",
+      "lines": 17,
+      "bytes": 787,
+      "sha256": "e075cd4247c65340e0fbd99445926a9910347600dcad93c7595dc3158fc0af99",
+      "gitBlob": "49a2d17ab507bf9b13f418bc2fc0781bb620a5e8"
+    }
+  ]
+}

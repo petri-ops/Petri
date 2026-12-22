@@ -20,6 +20,8 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui-769-770.cjs",
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui-debt-live.cjs",
         "acceptance/block-449/evidence/verify-deliverables.mjs",
+        "acceptance/code-volume-audit-2026-12-22/audit.mjs",
+        "acceptance/code-volume-phase1-2026-12-22/audit.mjs",
         "libs/**/*.js"
       ]
     },

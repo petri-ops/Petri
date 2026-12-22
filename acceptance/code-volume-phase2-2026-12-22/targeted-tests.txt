@@ -1,0 +1,77 @@
+✔ general project conversation export preserves content and adds no domain fields (3.99825ms)
+✔ artifact manifest carries a pack-extension artifact type without canonical profile lookup (1.141833ms)
+✔ delivery manifest carries a pack-extension artifact type for a general project (12.962041ms)
+✔ federation grants are project-id based and independent of modality/permissions (6.09975ms)
+✔ UI-629 阈值单一源：保底 420 / 迟滞 500 / gap 40 / 钳制 helper 导出 (1.875333ms)
+✔ UI-629 拖宽把手钳制：左右把手调用点都传 clamp.max（sidebarResizeMax 现算） (3.654125ms)
+✔ UI-629 布局 gap 锚：CSS gap 走 --ws-layout-gap 单源，默认 20px 与 CENTER_GAP_TOTAL=40 同源语义 (8.874667ms)
+✔ ssh-config parser extracts literal hosts and skips wildcard blocks (5.162084ms)
+✔ ssh-config parser tolerates comments, blank lines, and garbage (0.16375ms)
+✔ host alias validation enforces command-safe charset (0.185458ms)
+✔ classifier maps network failures to retryable transport errors (0.194375ms)
+✔ classifier maps auth and host-key failures to non-retryable config errors (0.715833ms)
+✔ classifier never misreads remote command failure as transport failure (0.289083ms)
+✔ classifier treats unknown 255 stderr as conservatively retryable (0.478625ms)
+✔ agent script version hash is stable and non-empty (0.780958ms)
+✔ remote agent command quotes fixed verbs and rejects unsafe args (0.242333ms)
+✔ transport builds argv-array ssh commands with BatchMode and alias last (0.19775ms)
+✔ target registry registers, dedupes, fetches, and removes targets (26.481291ms)
+✔ markUnownedStaleJobs excludes remote-target jobs when asked (1.229292ms)
+✔ tools-executor keeps local path untouched and remote branch additive (1.554709ms)
+✔ handleToolRun unknown execution target fails closed before job creation (0.178334ms)
+✔ 9 个非活跃历史文件已从工作树删除 (2.196167ms)
+✔ 归档包与清单完整（可恢复） (0.505166ms)
+✔ impact-map 不再引用已删除路径，且新规则已登记 (12.252834ms)
+✔ block57 测试注释不再指向已删除脚本 (0.468292ms)
+✔ 历史台账行不改写（归档说明保留原指针） (13.684ms)
+✔ W5a 每个测试文件都被 impact-map 引用或在存量基线（新增测试必须挂规则） (3.367167ms)
+✔ W5a 棘轮只减：基线里已被规则覆盖的条目必须移出 (0.138083ms)
+✔ W5a 基线不含已删除文件 (0.323458ms)
+[p4r-baseline] real-path coverage SKIPPED: petri-pack-bio is missing registry/tool-registry.json
+﹣ the baseline measures the real path, not argument validation (0.837083ms) # petri-pack-bio is missing registry/tool-registry.json
+✔ the R-backed baseline test is not silently skipped (0.504916ms)
+✔ probe stays off and costs nothing unless PETRI_PERF_PROBE=1 (3.284ms)
+✔ route templates never carry job, project, revision or file identity (0.756209ms)
+✔ an unsampled histogram reports nothing instead of its sentinel values (0.199375ms)
+✔ snapshot reports event-loop percentiles, per-route timings and discrete blocks (62.105291ms)
+✔ probe endpoints are absent by default and live once the flag is set (107.793041ms)
+✔ the timing middleware records a real served request as a route template (7.086125ms)
+✔ reset clears samples without tearing the probe down (0.751291ms)
+[platform-freeze] 基线中 {missing.length} 个文件已无 process.platform（建议收缩基线）: server/agent-tools/skill-tools.js, server/agent-tools/system-info-tools.js, server/agent-tools/workspace-tools.js, server/domain/capability-bundles.js, server/domain/result-lifecycle.js, server/federation-terminal.js, server/helpers/agent/workspace-tools-internals.js, server/helpers/blender-provider.js, server/helpers/chat-file-references.js, server/helpers/credential-store.js, server/helpers/desktop-agent-prompt.js, server/helpers/godot/godot-provider.js, server/helpers/godot/godot-tools.js, server/helpers/media/ffmpeg-turntable.js, server/helpers/model3d/model3d-blend-ops.js, server/helpers/remote-execution/ssh-multiplexer.js, server/mcp/ide-tools/diff.js, server/mobile-gateway/index.js, server/mobile-gateway/tunnel.js, server/packs/computer/computer-use-host.js, server/routes/projection-data.js, src/main/backend-proc-manager.js, test/agent-files-changed.test.mjs, test/agent-system-info.test.mjs, test/agent-task-cancellation.test.mjs, test/agent-task-subagent-recent.test.mjs, test/agent-workspace-exec-background.test.mjs, test/agent-workspace-exec-cwd-shell.test.mjs, test/agent-workspace-exec-streaming.test.mjs, test/agent-workspace-exec-yield.test.mjs, test/block330-db-require-order.test.mjs, test/block34-background-processes-route.test.mjs, test/block414-backend-port-reuse.test.mjs, test/block67-node-agent-fs.test.js, test/block67-ssh-mux.test.mjs, test/block88-project-grants.test.mjs, test/block88-task-attribution.test.mjs, test/chat-file-references.test.mjs, test/credential-store.test.mjs, test/federation.test.mjs, test/nso-w2-exec-token.test.mjs, test/nso-w6-task-runner-teardown.test.mjs, test/result-lifecycle.test.mjs, test/scripts-platform-contract.test.mjs, vendor/host-sdk/examples/web-host/server.js, vendor/host-tools/lib/node-adapters.js, vendor/std/atomic-file.js
+▶ process.platform 分支冻结门（BLOCK-104 P4）
+  ✔ 基线之外不得新增 process.platform 散落分支 (233.367334ms)
+✔ process.platform 分支冻结门（BLOCK-104 P4） (234.059916ms)
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+[test:changed] FAIL_CLOSED：1 个改动文件未被 test/impact-map.json 任一规则覆盖：new-production-area/engine.js
+[test:changed] 按治理纪律升级为全量 Node/前端检查（不得静默漏测）；exit 2 = 覆盖缺口，补 rule 后重跑。
+✔ impact map validates and classifies the current script inventory (208.066959ms)
+✔ result studio backend changes select one deduplicated domain bundle (16.385958ms)
+✔ frontend source changes produce related frontend inputs and required gates (1.263792ms)
+✔ frontend Vitest inputs stay out of the Node impact bundle (1.503167ms)
+✔ SDC1 scripts have one maintained classification and select the focused gateway test (3.356042ms)
+✔ Result Studio Agent production wiring selects binding and prompt regressions (3.234292ms)
+✔ low-level Git and interceptor changes keep their domain-specific test scopes (2.214709ms)
+✔ documentation changes select docs governance without scientific tests (1.7875ms)
+✔ stored acceptance evidence selects its reader and never blocks on unmapped paths (16.947125ms)
+✔ every acceptance file on disk is classified — evidence dirs must be registered in the impact map (823.679291ms)
+✔ P5 producer and source-bound evidence select the complete scientific-editing contract bundle (1.901875ms)
+✔ P6 UI-110 producer and evidence select direct trace, transport, and redaction regressions (1.784ms)
+✔ P6 runtime durability and resource paths select their direct regressions (1.769625ms)
+✔ P6 real restart and Electron prototypes select their own bounded regressions (0.599166ms)
+✔ future canonical P6 product producer and evidence fail closed into the complete component bundle (0.789792ms)
+✔ every representative P6 bound runtime ancestor selects the canonical source verifier (3.837834ms)
+✔ directly edited tests are included and unknown production paths fail closed (0.85375ms)
+✔ BLOCK-106 回归钉：启动性能规则声明的 vitest 文件不进 node --test 集合 (0.467084ms)
+✔ impact-map 声明的每一条 vitest 文件都只能走前端通道（防复发全量扫描） (197.423458ms)
+✔ duplicate impact rule ids fail closed instead of silently merging (0.326375ms)
+✔ the committed impact map has no duplicate rule ids (2.006334ms)
+✔ L0-4 fail-closed：未登记生产路径 → 升级全量 Node/前端检查（≥1 项测试执行）且 exit≠0（蓝图 L-75） (1.607375ms)
+ℹ tests 61
+ℹ suites 1
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 3608.474042

@@ -3,7 +3,7 @@
  *
  * 覆盖：ssh-config 解析 / 错误分类 / agent 命令面与版本钉扎 / 传输 argv 构建 /
  * 目标注册表 CRUD / 本地 stale-fail 的远程豁免 / zero-regression 静态守卫。
- * 不发起任何真实网络连接；SSH 全链路见 scripts/block57-live.cjs。
+ * 不发起任何真实网络连接；SSH 全链路实机驱动已归档（原 block57-live 脚本，见 acceptance/code-volume-phase2-2026-12-22/archive/）。
  */
 
 import { test } from 'node:test';
