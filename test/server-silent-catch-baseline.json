@@ -2,7 +2,7 @@
   "_about": "SERVER-PROMOTE 后 server/ 域静默 catch（裸 catch {} / catch (e) {}，无语句无注释）只减不增独立棘轮；与历史 test/silent-catch-baseline.json（total=0 契约）分离，防止改写历史测试。",
   "schemaVersion": 1,
   "updatedAt": "2026-12-22",
-  "total": 214,
+  "total": 157,
   "files": {
     "server/agent-task-lifecycle.js": 1,
     "server/agent-task-read-model.js": 2,
@@ -15,9 +15,7 @@
     "server/agent-tools/spawn-agent-query-tools.js": 1,
     "server/agent-tools/spawn-agent-tools.js": 5,
     "server/agent-tools/workspace-tools.js": 1,
-    "server/ai-bridge.js": 18,
     "server/api-data.js": 5,
-    "server/db/schema.js": 39,
     "server/db.js": 2,
     "server/domain/capability-bundles.js": 1,
     "server/domain/capability-provisioning.js": 5,

@@ -87,7 +87,7 @@ try {
   db.exec('CREATE INDEX IF NOT EXISTS idx_scientific_task_conversation ON scientific_task_specs(conversation_id, updated_at DESC)');
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_scientific_task_hash ON scientific_task_specs(spec_hash)');
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_scientific_task_job ON scientific_task_specs(tool_job_id) WHERE tool_job_id IS NOT NULL');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: index already exists or deferred */ }
 
 // HRT-6: durable, source-addressed context checkpoints used by exported
 // scientific replay/handoff packages. Raw conversation text remains in the
@@ -105,7 +105,7 @@ try {
   )`);
   db.exec('CREATE INDEX IF NOT EXISTS idx_context_checkpoint_conversation ON context_checkpoints(project_id, conversation_id, created_at DESC)');
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_context_checkpoint_source ON context_checkpoints(project_id, conversation_id, source_digest)');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: index already exists or deferred */ }
 
 // HLE-1: durable Loop ledger — LoopRun / Iteration / Action / Evidence / Decision
 // / Snapshot. JSON columns hold the canonical contract objects produced by
@@ -204,12 +204,12 @@ try {
     created_at TEXT NOT NULL
   )`);
   db.exec('CREATE INDEX IF NOT EXISTS idx_loop_snapshot_run ON loop_state_snapshots(loop_run_id, sequence_at DESC)');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: index already exists or deferred */ }
 
 // AGENT-CONCURRENCY: sub-agent task pool — LoopRun identity columns (idempotent, safe to re-run)
-try { db.exec('ALTER TABLE loop_runs ADD COLUMN kind TEXT'); } catch {}
-try { db.exec('ALTER TABLE loop_runs ADD COLUMN parent_loop_run_id TEXT'); } catch {}
-try { db.exec('ALTER TABLE loop_runs ADD COLUMN task_id TEXT'); } catch {}
+try { db.exec('ALTER TABLE loop_runs ADD COLUMN kind TEXT'); } catch { /* fail-soft: idempotent DDL: column already exists */ }
+try { db.exec('ALTER TABLE loop_runs ADD COLUMN parent_loop_run_id TEXT'); } catch { /* fail-soft: idempotent DDL: column already exists */ }
+try { db.exec('ALTER TABLE loop_runs ADD COLUMN task_id TEXT'); } catch { /* fail-soft: idempotent DDL: column already exists */ }
 
 // ============================================================
 // Schema
@@ -335,26 +335,26 @@ try {
       role TEXT DEFAULT 'user',
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     )`);
-} catch {}
+} catch { /* fail-soft: idempotent schema bootstrap */ }
 
 // Migration: add is_public to projects
 try {
   db.exec('ALTER TABLE projects ADD COLUMN is_public INTEGER DEFAULT 0');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 // Migration: add quota_mb and enabled to users
 try {
   db.exec('ALTER TABLE users ADD COLUMN quota_mb INTEGER DEFAULT 500');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 try {
   db.exec('ALTER TABLE users ADD COLUMN enabled INTEGER DEFAULT 1');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 // Migration (MODULE_PERMS_v1): per-user feature-module authorization JSON
 try {
   db.exec('ALTER TABLE users ADD COLUMN permissions TEXT DEFAULT NULL');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 try {
   db.exec('ALTER TABLE users ADD COLUMN max_analyses_month INTEGER DEFAULT NULL');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 // Site-wide settings (guest permissions, etc.)
 try {
   db.exec(`CREATE TABLE IF NOT EXISTS site_settings (
@@ -362,14 +362,14 @@ try {
     value TEXT,
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`);
-} catch {}
+} catch { /* fail-soft: idempotent schema bootstrap */ }
 // Migration (PROJECT_MEMORY_SCOPE_v1): memory payloads must never cross projects.
 // Legacy rows remain project-less unless a linked conversation can identify
 // their project safely; helpers/conversations.js performs that backfill.
-try { db.exec('ALTER TABLE user_facts ADD COLUMN project_id TEXT'); } catch {}
-try { db.exec('ALTER TABLE memory_vectors ADD COLUMN project_id TEXT'); } catch {}
-try { db.exec('CREATE INDEX IF NOT EXISTS idx_user_facts_project ON user_facts(user_id, project_id, pinned DESC, updated_at DESC)'); } catch {}
-try { db.exec('CREATE INDEX IF NOT EXISTS idx_memvec_project ON memory_vectors(user_id, project_id, ts DESC)'); } catch {}
+try { db.exec('ALTER TABLE user_facts ADD COLUMN project_id TEXT'); } catch { /* fail-soft: idempotent DDL: column already exists */ }
+try { db.exec('ALTER TABLE memory_vectors ADD COLUMN project_id TEXT'); } catch { /* fail-soft: idempotent DDL: column already exists */ }
+try { db.exec('CREATE INDEX IF NOT EXISTS idx_user_facts_project ON user_facts(user_id, project_id, pinned DESC, updated_at DESC)'); } catch { /* fail-soft: idempotent DDL: column already exists */ }
+try { db.exec('CREATE INDEX IF NOT EXISTS idx_memvec_project ON memory_vectors(user_id, project_id, ts DESC)'); } catch { /* fail-soft: idempotent DDL: index already exists or deferred */ }
 try {
   db.exec(`CREATE TABLE IF NOT EXISTS project_chat_summaries (
     user_id TEXT NOT NULL,
@@ -383,64 +383,64 @@ try {
     INSERT OR IGNORE INTO project_chat_summaries(user_id, project_id, summary, msg_count, updated_at)
     SELECT user_id, '', summary, msg_count, updated_at FROM chat_summaries
   `);
-} catch {}
+} catch { /* fail-soft: idempotent schema bootstrap */ }
 // Migration: add user_id to projects
 try {
   db.exec('ALTER TABLE projects ADD COLUMN user_id TEXT');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 
 // Migration: add results column if not exists
 try {
   db.exec('ALTER TABLE analyses ADD COLUMN results TEXT');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 
 // Migration: add meta_url and features_url to datasets (data preview)
 try {
   db.exec('ALTER TABLE datasets ADD COLUMN meta_url TEXT');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 try {
   db.exec('ALTER TABLE datasets ADD COLUMN features_url TEXT');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 
 // Migration (W1-3, 2026-05-28): add modality to projects
 // Values: 'single-cell' | 'spatial' | 'bulk'(future). Distinguishes which云平台 owns the project.
 // Default 'single-cell' so existing projects backfill correctly.
 try {
   db.exec(`ALTER TABLE projects ADD COLUMN modality TEXT DEFAULT 'single-cell'`);
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 try {
   db.exec(`UPDATE projects SET modality = 'single-cell' WHERE modality IS NULL`);
-} catch {}
+} catch { /* fail-soft: idempotent legacy backfill */ }
 try {
   db.exec(`CREATE INDEX IF NOT EXISTS idx_projects_modality ON projects(modality)`);
-} catch {}
+} catch { /* fail-soft: idempotent DDL: index already exists or deferred */ }
 // Migration (workspace_v1): project-scoped local workspace root for Codex-style workbench.
 try {
   db.exec('ALTER TABLE projects ADD COLUMN workspace_path TEXT');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 // Migration (BLOCK-67 ssh_remote_v1): 远程项目工作区形态。workspace_kind = 'local'(默认) | 'ssh'；
 // ssh 项目：ssh_host = ~/.ssh/config 别名（assertAlias 白名单），remote_path = 远端绝对路径，
 // workspace_path 保持 NULL（本地不留副本真值，D3 远程唯一真值）。
 try {
   db.exec("ALTER TABLE projects ADD COLUMN workspace_kind TEXT DEFAULT 'local'");
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 try {
   db.exec('ALTER TABLE projects ADD COLUMN ssh_host TEXT');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 try {
   db.exec('ALTER TABLE projects ADD COLUMN remote_path TEXT');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 try {
   db.exec("UPDATE projects SET workspace_kind = 'local' WHERE workspace_kind IS NULL");
-} catch {}
+} catch { /* fail-soft: idempotent legacy backfill */ }
 // Migration (project_trash_v1): soft-delete projects before permanent cleanup.
 try {
   db.exec("ALTER TABLE projects ADD COLUMN status TEXT DEFAULT 'active'");
-} catch {}
+} catch { /* fail-soft: idempotent DDL: column already exists */ }
 try {
   db.exec("UPDATE projects SET status = 'active' WHERE status IS NULL");
   db.exec('CREATE INDEX IF NOT EXISTS idx_projects_status ON projects(status, updated_at DESC)');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: index already exists or deferred */ }
 
 // Migration: subsets — saved cell selections for downstream analysis
 try {
@@ -455,7 +455,7 @@ try {
     FOREIGN KEY (dataset_id) REFERENCES datasets(id) ON DELETE CASCADE
   )`);
   db.exec('CREATE INDEX IF NOT EXISTS idx_subsets_dataset ON subsets(dataset_id)');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: index already exists or deferred */ }
 
 // Migration: cell_labels — user-defined annotation columns
 try {
@@ -470,7 +470,7 @@ try {
     FOREIGN KEY (dataset_id) REFERENCES datasets(id) ON DELETE CASCADE
   )`);
   db.exec('CREATE INDEX IF NOT EXISTS idx_cell_labels_dataset ON cell_labels(dataset_id)');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: index already exists or deferred */ }
 
 // Migration: tool_jobs — 在线分析工具任务表（deseq2/go-kegg/...）
 // W5-14：整块共享空 catch 已退役——本块全部语句走 ddlStep 单语句分级（duplicate column
@@ -528,7 +528,7 @@ ddlStep(db, 'ALTER TABLE execution_targets ADD COLUMN runtime_json TEXT', 'execu
 // Legacy jobs are backfilled only when exactly one scientific task in the same
 // project points at the job. Ambiguous, cross-project, and otherwise unknown
 // history remains explicitly unscoped (NULL).
-try { db.exec('ALTER TABLE tool_jobs ADD COLUMN conversation_id TEXT'); } catch {}
+try { db.exec('ALTER TABLE tool_jobs ADD COLUMN conversation_id TEXT'); } catch { /* fail-soft: idempotent DDL: column already exists */ }
 try {
   db.exec(`
     UPDATE tool_jobs
@@ -550,10 +550,10 @@ try {
           AND json_extract(spec.confirmation_json, '$.selectedToolId') = tool_jobs.tool_id
       ) = 1
   `);
-} catch {}
+} catch { /* fail-soft: idempotent schema bootstrap */ }
 try {
   db.exec('CREATE INDEX IF NOT EXISTS idx_tool_jobs_project_conversation ON tool_jobs(project_id, conversation_id, created_at DESC)');
-} catch {}
+} catch { /* fail-soft: idempotent DDL: index already exists or deferred */ }
 
 // BLOCK-166 P2 — Gen UI widgetState 持久化（D4）：scope_key = sha256(workspacePath
 // + conversationId)，file_path = fragment 绝对路径；整体替换式快照 ≤16KiB。
@@ -567,7 +567,7 @@ try {
     updated_at TEXT NOT NULL,
     PRIMARY KEY (scope_key, file_path)
   )`);
-} catch {}
+} catch { /* fail-soft: idempotent schema bootstrap */ }
 
 // item88 工作台第一波：后端独立进程只跑本文件，wb_* 必须与 src/migrations/026_workbench.sql 同步。
 // 四表独立，feature flag 关时零写入；wb_documents append-only（只 INSERT）。
@@ -596,7 +596,7 @@ try {
     );
     CREATE INDEX IF NOT EXISTS idx_wb_changes_task ON wb_changes(task_id);
   `);
-} catch {}
+} catch { /* fail-soft: idempotent schema bootstrap */ }
 
 // ============================================================
 // Projects

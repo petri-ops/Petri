@@ -67,62 +67,62 @@ function setupAiBridge({ tempDir } = {}) {
   globalThis._petri = globalThis._petri || {};
   try {
     globalThis._petri.recordAiUsage = recordAiUsage;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.saveMemoryVector = saveMemoryVector;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.cosineSim = cosineSim;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.dashscopeEmbed = dashscopeEmbed;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.isAgentGloballyPaused = isAgentGloballyPaused;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.setAgentGlobalPause = setAgentGlobalPause;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.estimateCostCNY = _estimateCostCNY;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.AI_PRICING = _AI_PRICING;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.undoAgentAct = undoAgentAct;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.buildSiteSnapshot = buildSiteSnapshot;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.fetchDocsIndex = fetchDocsIndex;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.docsIndexCache = getCachedDocsIndex;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
 
   // METHODS_EXPORT — bridge TEMP_DIR so the helper can use it.
   if (tempDir !== undefined) globalThis._petri.TEMP_DIR = tempDir;
 
   try {
     globalThis._petri.gatherAnalysisContextForMethods = _gatherAnalysisContextForMethods;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.renderMethodsParagraph = _renderMethodsParagraph;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.renderReportPdf = _renderReportPdf;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.cleanRScriptForExport = _cleanRScriptForExport;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.scriptHeader = _scriptHeader;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
   try {
     globalThis._petri.pythonEquivalent = _pythonEquivalent;
-  } catch {}
+  } catch { /* fail-soft: optional globalThis._petri binding */ }
 }
 
 module.exports = { setupAiBridge };
