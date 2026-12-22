@@ -10,8 +10,8 @@
 ## 1. 全量盘点（128 个 >500 行生产文件，不含 .d.ts）
 
 - 基线：**128** 个 >500 行文件（非 CSS 105 / CSS 23）。
-- 本轮拆分：**11** 个（全部降到 <700 行）；新增 **22** 个模块，最大 **521** 行，无新 >700 文件。
-- 待后续波次（wave-2，仍 >700 行）：**19** 个。
+- 本轮拆分：**13** 个（全部降到 <700 行）；新增 **24** 个模块，最大 **681** 行，无新 >700 文件。
+- 待后续波次（wave-2，仍 >700 行）：**17** 个。
 - CSS 保留不拆：**23** 个（级联/视觉风险 + 不减总行数；已有 `*.parts` 拆分先例）。
 - 观察（500–700 行）：**75** 个（未超阈值）。
 - 全量台账：`acceptance/large-file-opt-2026-12-22/LEDGER.md` + `LEDGER.json`（`scan.mjs` 可复跑）。
@@ -31,6 +31,8 @@
 | `server/agent-tools/tool-events.js` | 810 | 678 | `tool-events-verbs.js` (138) |
 | `frontend/src/components/icons/Icon.tsx` | 801 | 49 | `icon-types.ts` (93) · `icon-paths.tsx` (10) · `icon-paths-a.tsx` (340) · `icon-paths-b.tsx` (319) |
 | `frontend/src/components/annotations/AnnotationOverlay.tsx` | 786 | 697 | `annotationGeometry.tsx` (115) |
+| `server/packs/svg/svg-ops.js` | 800 | 461 | `svg-parse.js` (383) |
+| `server/helpers/methods-export.js` | 730 | 71 | `pack/methods-export-report.js` (681) |
 
 拆分方式：按顶层函数/子组件/数据表纯搬运抽取，原文件保留导出面（必要时 re-export）；行为零改动。
 
@@ -60,5 +62,5 @@
 
 ## 6. 剩余与下一波
 
-- wave-2 19 个 >700 行非 CSS 文件见 `LEDGER.md`（Top：`SvgEditorViewer.tsx` 1727、`learning.js` 1256、`RightFileTree.tsx` 1079、`src/main.js` 1037、`LeftPanel.tsx` 977、`agent-runner.js` 972、`loop-orchestrator.js` 959、`Model3DSurface.tsx` 922、`run-plugin-script.js` 912、`knowledge-space.js` 880、`svg-ops.js` 800 等）。
+- wave-2 余 **17** 个 >700 行非 CSS 文件见 `LEDGER.md`（Top：`SvgEditorViewer.tsx` 1727、`learning.js` 1256、`RightFileTree.tsx` 1079、`src/main.js` 1037、`LeftPanel.tsx` 977、`agent-runner.js` 972、`loop-orchestrator.js` 959、`Model3DSurface.tsx` 922、`run-plugin-script.js` 912、`knowledge-space.js` 880 等）。
 - 说明：本轮为 wave-1；如需继续清零剩余 19 个，按 `LEDGER.md` 建议缝隙逐批立包（单巨型函数/组件需先定阶段边界，风险高于本轮纯 helper 抽取）。

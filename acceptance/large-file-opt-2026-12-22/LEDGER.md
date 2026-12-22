@@ -6,12 +6,12 @@
 ## 总览
 
 - 基线 >500 行文件：**128**（非 CSS 105 / CSS 23）
-- 本轮已拆分：**11** 个（全部降到 <700 行；新增 22 个模块，最大 521 行，无新 >700 文件）
-- 待后续波次（wave-2，非 CSS 且仍 >700）：**19** 个
+- 本轮已拆分：**13** 个（全部降到 <700 行；新增 24 个模块，最大 681 行，无新 >700 文件）
+- 待后续波次（wave-2，非 CSS 且仍 >700）：**17** 个
 - 保留不拆（CSS，级联/视觉风险 + 不减行）：**23** 个
 - 观察（500–700 行，未超阈值）：**75** 个
 
-## 已拆分（11）
+## 已拆分（13）
 
 | 原文件 | 拆分前 | 拆分后 | 新增模块（行数） |
 | --- | ---: | ---: | --- |
@@ -26,6 +26,8 @@
 | `server/agent-tools/tool-events.js` | 810 | 678 | `tool-events-verbs.js` (138) |
 | `frontend/src/components/icons/Icon.tsx` | 801 | 49 | `icon-types.ts` (93) · `icon-paths.tsx` (10) · `icon-paths-a.tsx` (340) · `icon-paths-b.tsx` (319) |
 | `frontend/src/components/annotations/AnnotationOverlay.tsx` | 786 | 697 | `annotationGeometry.tsx` (115) |
+| `server/packs/svg/svg-ops.js` | 800 | 461 | `svg-parse.js` (383) |
+| `server/helpers/methods-export.js` | 730 | 71 | `pack/methods-export-report.js` (681) |
 
 ## Wave-2（19 个仍 >700 行，待后续包逐批拆分）
 
@@ -41,10 +43,8 @@
 | 922 | `frontend/src/components/work-surface/Model3DSurface.tsx` | storage helpers + 子组件 |
 | 912 | `server/mcp/registry/run-plugin-script.js` | 单函数，按步骤抽 helper |
 | 880 | `server/helpers/knowledge-space.js` | chunk/embed/search 段 |
-| 800 | `server/packs/svg/svg-ops.js` | parse/escape 与 ops 两段 |
 | 747 | `frontend/src/components/svg-editor/SvgEditorCanvas.tsx` | 渲染/事件 hook |
 | 742 | `server/packs/result/result-selection-tools.js` | selection 工具分组 |
-| 730 | `server/helpers/methods-export.js` | 导出 helper 分组 |
 | 727 | `frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx` | 预览子组件 |
 | 721 | `server/domain/result-contracts.js` | 契约常量与校验函数 |
 | 713 | `server/helpers/agent/agent-loop-control.js` | 控制 helper |

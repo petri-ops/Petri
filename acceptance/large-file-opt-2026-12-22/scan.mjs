@@ -22,6 +22,8 @@ const DONE = {
   'frontend/src/components/copilot/toolActivity.ts': ['frontend/src/components/copilot/toolActivityMaps.ts'],
   'frontend/src/components/icons/Icon.tsx': ['frontend/src/components/icons/icon-types.ts', 'frontend/src/components/icons/icon-paths.tsx', 'frontend/src/components/icons/icon-paths-a.tsx', 'frontend/src/components/icons/icon-paths-b.tsx'],
   'frontend/src/components/annotations/AnnotationOverlay.tsx': ['frontend/src/components/annotations/annotationGeometry.tsx'],
+  'server/packs/svg/svg-ops.js': ['server/packs/svg/svg-parse.js'],
+  'server/helpers/methods-export.js': ['server/helpers/pack/methods-export-report.js'],
 };
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -35,10 +37,11 @@ function walk(dir, out = []) {
 const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
 const linesOfText = (s) => { if (!s) return 0; const a = s.split('\n'); if (a[a.length - 1] === '') a.pop(); return a.length; };
 const linesOfFile = (p) => { try { return linesOfText(fs.readFileSync(p, 'utf8')); } catch { return 0; } };
-const headLines = (p) => { try { return linesOfText(execFileSync('git', ['show', `HEAD:${p}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })); } catch { return 0; } };
+const BASE_COMMIT = '12cf2ab39e19014dbb8a0796f1219da6747b2cb7';
+const headLines = (p) => { try { return linesOfText(execFileSync('git', ['show', `${BASE_COMMIT}:${p}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })); } catch { return 0; } };
 const prod = [...walk(path.join(ROOT, 'frontend/src')), ...walk(path.join(ROOT, 'server')), ...walk(path.join(ROOT, 'src')), ...walk(path.join(ROOT, 'libs'))]
   .map(rel).filter((p) => !/\.test\.(ts|tsx)$/.test(p) && !p.endsWith('.d.ts'));
-const headAll = execFileSync('git', ['ls-tree', '-r', '--name-only', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
+const headAll = execFileSync('git', ['ls-tree', '-r', '--name-only', BASE_COMMIT], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
 const headProd = headAll.filter((p) => /^(frontend\/src|server|src|libs)\//.test(p) && EXTS.some((x) => p.endsWith(x)) && !/\.test\.(ts|tsx)$/.test(p) && !p.endsWith('.d.ts'));
 const headSizes = headProd.map((p) => ({ path: p, before: headLines(p) })).filter((f) => f.before > 500).sort((a, b) => b.before - a.before);
 const currentMap = new Map(prod.map((p) => [p, linesOfFile(path.join(ROOT, p))]));

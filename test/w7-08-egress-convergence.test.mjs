@@ -21,7 +21,7 @@ test('W7-08 docs-index：不保留私网/本机候选 URL，网络出口走 guar
 });
 
 test('W7-08 methods-export：图片 fetch 前经出网策略校验，禁止裸 fetch', () => {
-  const src = read('server/helpers/methods-export.js');
+  const src = read('server/helpers/methods-export.js') + read('server/helpers/pack/methods-export-report.js');
   assert.match(src, /parseTargetUrl/);
   assert.match(src, /resolveHostAddresses/);
   assert.match(src, /isPublicAddress/);

@@ -330,14 +330,6 @@
       "sha256": "67c1dda3fa29e36b35d446982f6a7271819524f1f1985fe9a5f899d7b5864f62"
     },
     {
-      "path": "server/packs/svg/svg-ops.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 800,
-      "bytes": 34305,
-      "sha256": "56216492f9d75c56cd575d307aef2f285bd3ab1fc05a9c2aa5873c5ba2b1c995"
-    },
-    {
       "path": "frontend/src/components/svg-editor/SvgEditorCanvas.tsx",
       "wave": "L0",
       "module": "auto-discovered",
@@ -352,14 +344,6 @@
       "lines": 742,
       "bytes": 34381,
       "sha256": "5febdef6d0ef7ee8e994ef1627b2918aecd56b439ce2fad9dbcc407e9d3c5f9e"
-    },
-    {
-      "path": "server/helpers/methods-export.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 730,
-      "bytes": 27614,
-      "sha256": "a8344e362d3d5fd1cd2eaf6d63139c31fe86901ecb195d147cb2ca4b78c8472f"
     },
     {
       "path": "frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx",
@@ -402,7 +386,7 @@
       "sha256": "4dd46ec713f83be052bfbc71f300c2372bf6af25bf2b3d2164e1dae1d850b193"
     }
   ],
-  "total": 39147,
+  "total": 37617,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

@@ -27,6 +27,8 @@ const SPLIT = {
   'frontend/src/components/copilot/toolActivity.ts': ['frontend/src/components/copilot/toolActivityMaps.ts'],
   'frontend/src/components/icons/Icon.tsx': ['frontend/src/components/icons/icon-types.ts', 'frontend/src/components/icons/icon-paths.tsx', 'frontend/src/components/icons/icon-paths-a.tsx', 'frontend/src/components/icons/icon-paths-b.tsx'],
   'frontend/src/components/annotations/AnnotationOverlay.tsx': ['frontend/src/components/annotations/annotationGeometry.tsx'],
+  'server/packs/svg/svg-ops.js': ['server/packs/svg/svg-parse.js'],
+  'server/helpers/methods-export.js': ['server/helpers/pack/methods-export-report.js'],
 };
 
 test('11 个拆分原文件全部降到 700 行以内，新增模块均 <700 行', () => {
@@ -43,16 +45,16 @@ test('11 个拆分原文件全部降到 700 行以内，新增模块均 <700 行
 test('台账 LEDGER.json 计数一致且无新 >700 文件', () => {
   const ledger = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, `${PKG}/LEDGER.json.gz`))).toString('utf8'));
   assert.equal(ledger.baselineBigFiles, 128);
-  assert.equal(ledger.splitDone, 11);
-  assert.equal(ledger.remaining, 19);
+  assert.equal(ledger.splitDone, 13);
+  assert.equal(ledger.remaining, 17);
   assert.equal(ledger.cssKept, 23);
   assert.equal(ledger.observed, 75);
-  assert.equal(ledger.rows.filter((r) => r.status === 'split-done').length, 11);
+  assert.equal(ledger.rows.filter((r) => r.status === 'split-done').length, 13);
   for (const r of ledger.rows.filter((x) => x.status === 'split-done')) {
     assert.ok(r.after < 700, `${r.path} 台账 after=${r.after}`);
   }
   assert.ok(ledger.newModules.every((m) => m.lines < 700), '新模块应全部 <700');
-  assert.ok(ledger.newModules.length === 22, `新模块数应为 22，实际 ${ledger.newModules.length}`);
+  assert.ok(ledger.newModules.length === 24, `新模块数应为 24，实际 ${ledger.newModules.length}`);
 });
 
 test('后端拆分模块保持原导出面（源码契约）', () => {

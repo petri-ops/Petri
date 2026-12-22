@@ -14,3 +14,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-22T05:49:06.047Z -->
 最后更新：2026-12-21（✅ **PHASE1-LEDGER-HARDENING-2026-12-21 收口（Phase 1 · 台账与门禁硬化 · 轻量多切片包）**：用户「行 按照你的建议来 逐个推完」→ 1-1 audit:compact 自动分诊 15 行 + BLOCK-496 归位；1-2 backlog 5 行 stale 搬入「2026-12-21 队列归位」+ 2c/2d/W2/7+ 复核状态；1-3 5 条删除文档引用改归档注记（advisory 0）；1-5a~c 裁决登记（petri.db 维持不清理 / Windows CI 腿先不做 / 分支策略维持并注明）；1-5d K-26 上限 45→100（下限 40/阈值 40/45% 目标/真棘轮不变）；1-5e copilot-ui 声明 @types/react（3c9a464 + pin 更新，gate PASS；host root 三件复测仍红 → 维持保留）；HK-01 4/4 + closeout 全绿；证据 `acceptance/phase1-ledger-hardening-2026-12-21/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-22T05:54:28.177Z -->
+最后更新：2026-12-21（✅ **PHASE2-UI-DEBT 收口（Phase 2 · UI 债 6 条清零 · 轻量包）**：UI-521 判据审定（非可见 UI 面 drift 单测 6/6）；UI-723 首屏资源 heavy=[] 实机 PASS；UI-719 四档断点无溢出 PASS；UI-725 偏好预审闭环（水印三态+六图样+透明度，截图复核）翻 verified；UI-513 拦截 user/prefs 触发失败横幅 role=status + 恢复清条 PASS；UI-534 判据审定（McpPolicyEditor 已接线 + 实机空态，带 server 实机腿不可达如实登记）；flow `ui-debt-live` 11/11；`ui:audit:triage` verified 530/closed 19/**债 0**；证据 `acceptance/ui-debt-clearance-2026-12-21/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
