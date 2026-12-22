@@ -675,7 +675,9 @@ export function useChatStream({
   void input;
 
   // BLOCK-102 P2 — 回填最新 runInBackground（声明在其定义之后、return 之前）
-  runInBackgroundRef.current = runInBackground;
+  useEffect(() => {
+    runInBackgroundRef.current = runInBackground;
+  });
   return {
     send,
     stop,

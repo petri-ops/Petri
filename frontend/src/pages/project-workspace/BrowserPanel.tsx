@@ -62,9 +62,10 @@ export function BrowserPanel({
   const hostRef = useRef<HTMLDivElement | null>(null);
   const webviewRef = useRef<WebviewLike | null>(null);
   const [inputUrl, setInputUrl] = useState(() => normalizeBrowserUrl(initialUrl));
-  const [frameUrl, setFrameUrl] = useState(() =>
-    isPetriLocalBrowserUrl(startUrlRef.current) ? startUrlRef.current : ''
-  );
+  const [frameUrl, setFrameUrl] = useState(() => {
+    const normalized = normalizeBrowserUrl(initialUrl);
+    return isPetriLocalBrowserUrl(normalized) ? normalized : '';
+  });
   const [frameKey, setFrameKey] = useState(0);
   const [title, setTitle] = useState('浏览器');
   const [loading, setLoading] = useState(true);

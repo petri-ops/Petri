@@ -96,15 +96,17 @@ export function useWorkingTreeReview(options: UseWorkingTreeReviewOptions = {}):
   const [stashes, setStashes] = useState<StashEntry[] | null>(null);
   const [tags, setTags] = useState<TagEntry[] | null>(null);
   const stagedDiffRef = useRef<DiffResult | null>(null);
-  stagedDiffRef.current = stagedDiff;
   const remoteSyncRef = useRef<RemoteSyncStatus | null>(null);
-  remoteSyncRef.current = remoteSync;
   const taskIdRef = useRef<string | null>(null);
-  taskIdRef.current = taskId;
   const projectIdRef = useRef<string | null>(null);
-  projectIdRef.current = projectId;
   const selectedFilePathRef = useRef<string | null>(null);
-  selectedFilePathRef.current = selectedFilePath;
+  useEffect(() => {
+    stagedDiffRef.current = stagedDiff;
+    remoteSyncRef.current = remoteSync;
+    taskIdRef.current = taskId;
+    projectIdRef.current = projectId;
+    selectedFilePathRef.current = selectedFilePath;
+  });
 
   const setOpen = useCallback((next: boolean) => {
     setOpenState(next);
@@ -360,9 +362,11 @@ export function useWorkingTreeReview(options: UseWorkingTreeReviewOptions = {}):
   }, [options.isOpen, refresh]);
 
   const historyFileFilterRef = useRef<string | null>(null);
-  historyFileFilterRef.current = historyFileFilter;
   const activeBranchRef = useRef<string | null>(null);
-  activeBranchRef.current = activeBranch;
+  useEffect(() => {
+    historyFileFilterRef.current = historyFileFilter;
+    activeBranchRef.current = activeBranch;
+  });
 
   const loadBranches = useCallback(async () => {
     const bridge = getBridge('workingTreeReview');

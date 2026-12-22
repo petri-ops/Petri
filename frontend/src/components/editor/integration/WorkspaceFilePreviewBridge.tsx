@@ -196,8 +196,10 @@ function BridgeInner({
   // 保存业务侧传入的"基础" mode / diffRevision，用于 pending 处理完后恢复
   const baseModeRef = useRef<EditorMode>(mode);
   const baseDiffRevisionRef = useRef<DiffRevision | null>(diffRevision);
-  baseModeRef.current = mode;
-  baseDiffRevisionRef.current = diffRevision;
+  useEffect(() => {
+    baseModeRef.current = mode;
+    baseDiffRevisionRef.current = diffRevision;
+  }, [mode, diffRevision]);
 
   // callback ref：CodeMirrorEditor 暴露 api 时同步到本地 ref + 透传给 editorRef
   const handleEditorRef = useCallback(

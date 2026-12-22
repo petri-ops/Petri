@@ -48,17 +48,11 @@
     }
   },
   "frontend/src/components/copilot/SimpleChat/hooks/useChatStream.ts": {
-    "react-hooks/refs": {
-      "count": 1
-    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
   "frontend/src/components/copilot/SimpleChat/hooks/useConversationResume.ts": {
-    "react-hooks/refs": {
-      "count": 4
-    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
@@ -69,9 +63,6 @@
     }
   },
   "frontend/src/components/copilot/SimpleChat/hooks/useScrollGuard.ts": {
-    "react-hooks/refs": {
-      "count": 1
-    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
@@ -107,9 +98,6 @@
     }
   },
   "frontend/src/components/desktop/DesktopSettingsPanel/sections/MobileSync.tsx": {
-    "react-hooks/refs": {
-      "count": 1
-    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
@@ -170,21 +158,13 @@
     }
   },
   "frontend/src/components/desktop/WorkingTreeReview/useWorkingTreeReview.ts": {
-    "react-hooks/refs": {
-      "count": 7
-    },
     "react-hooks/set-state-in-effect": {
-      "count": 2
-    }
-  },
-  "frontend/src/components/editor/CodeMirror/useCodeMirrorEditor.ts": {
-    "react-hooks/refs": {
       "count": 2
     }
   },
   "frontend/src/components/editor/integration/WorkspaceFilePreviewBridge.tsx": {
     "react-hooks/refs": {
-      "count": 3
+      "count": 1
     }
   },
   "frontend/src/components/settings/ExperimentalFeaturesSection.tsx": {
@@ -285,11 +265,6 @@
       "count": 1
     }
   },
-  "frontend/src/hooks/useResizableColumns.ts": {
-    "react-hooks/refs": {
-      "count": 1
-    }
-  },
   "frontend/src/hooks/useRuntimeResourceSnapshot.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
@@ -312,11 +287,6 @@
   },
   "frontend/src/pages/project-workspace.tsx": {
     "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/pages/project-workspace/BrowserPanel.tsx": {
-    "react-hooks/refs": {
       "count": 1
     }
   },
@@ -371,9 +341,6 @@
     }
   },
   "frontend/src/pages/window/CommandCenterJobsWall.tsx": {
-    "react-hooks/refs": {
-      "count": 3
-    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }

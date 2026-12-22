@@ -106,13 +106,15 @@ export function useCodeMirrorEditor(
 
   // BLOCK-28 — diffOptions 镜像：所有 createUnifiedDiffExtension 调用统一走此 helper
   const diffOptionsRef = useRef<DiffViewOptions | undefined>(diffOptions);
-  diffOptionsRef.current = diffOptions;
   const buildDiffExt = (rev: DiffRevision): Extension[] =>
     createUnifiedDiffExtension(rev, diffOptionsRef.current);
 
   // BLOCK-42 — onChange 走 ref（updateListener 扩展不随 callback 引用变化 reconfigure）
   const onChangeRef = useRef<typeof onChange>(onChange);
-  onChangeRef.current = onChange;
+  useEffect(() => {
+    diffOptionsRef.current = diffOptions;
+    onChangeRef.current = onChange;
+  });
 
   useImperativeHandle(
     apiRef,

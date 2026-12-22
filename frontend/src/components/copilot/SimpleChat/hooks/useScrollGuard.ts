@@ -35,7 +35,9 @@ export function useScrollGuard({
   const prependAnchorRef = useRef<number | null>(null);
   // older 每次渲染都是新对象，onScroll 高频路径经 ref 读取。
   const olderRef = useRef(older);
-  olderRef.current = older;
+  useEffect(() => {
+    olderRef.current = older;
+  });
 
   const scrollToBottom = useCallback((smooth = false) => {
     const el = scrollRef.current;

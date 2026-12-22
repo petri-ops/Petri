@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { readBrandStorage, writeBrandStorage } from '@/lib/brand'; // W9-11 统一 localStorage 封装（key 语义不变）
 
 export interface ResizableColumnsState {
@@ -145,7 +145,9 @@ export function useResizableColumns(
   // Keep a mutable ref so drag handlers always see the latest values without
   // needing to recreate the closures on every render.
   const dims = useRef({ leftWidth, rightWidth, resultRightWidth, inputHeight, bottomTerminalHeight });
-  dims.current = { leftWidth, rightWidth, resultRightWidth, inputHeight, bottomTerminalHeight };
+  useEffect(() => {
+    dims.current = { leftWidth, rightWidth, resultRightWidth, inputHeight, bottomTerminalHeight };
+  }, [leftWidth, rightWidth, resultRightWidth, inputHeight, bottomTerminalHeight]);
   const dragState = useRef<{ active: boolean; cleanup: null | (() => void) }>({
     active: false,
     cleanup: null,

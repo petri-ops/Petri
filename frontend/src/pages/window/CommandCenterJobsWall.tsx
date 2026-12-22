@@ -70,10 +70,10 @@ export function CommandCenterJobsWall({
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [govNote, setGovNote] = useState<string | null>(null);
   const [storageText, setStorageText] = useState<string | null>(null);
-  const jobsRef = useRef<ToolJob[]>([]);
-  jobsRef.current = jobs;
   const logJobRef = useRef<string | null>(null);
-  logJobRef.current = logJobId;
+  useEffect(() => {
+    logJobRef.current = logJobId;
+  }, [logJobId]);
 
   const refresh = useCallback(async () => {
     try {
@@ -349,7 +349,9 @@ export function CommandCenterJobsWall({
 
   const stats = { active: activeCount, history: historyCount };
   const onStatsChangeRef = useRef(onStatsChange);
-  onStatsChangeRef.current = onStatsChange;
+  useEffect(() => {
+    onStatsChangeRef.current = onStatsChange;
+  });
   useEffect(() => {
     onStatsChangeRef.current?.(stats);
   }, [stats.active, stats.history]);

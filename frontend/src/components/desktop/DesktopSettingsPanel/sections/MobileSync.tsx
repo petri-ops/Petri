@@ -129,7 +129,9 @@ export function MobileSyncPanel(): React.ReactElement {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const statusRef = useRef<MobileStatus | null>(null);
-  statusRef.current = status;
+  useEffect(() => {
+    statusRef.current = status;
+  }, [status]);
 
   const refresh = useCallback(async () => {
     try {

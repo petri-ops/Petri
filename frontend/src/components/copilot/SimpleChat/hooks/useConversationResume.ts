@@ -93,9 +93,11 @@ export function useConversationResume({
   // 若 deps 含调用方 setter（可能为不稳定引用），effect 重跑 → setState → 重渲染
   // → effect 重跑……构成死循环。setter 经 ref 读取，语义仍是「会话切换时重载」。
   const setMessagesRef = useRef(setMessages);
-  setMessagesRef.current = setMessages;
   const setLoadingRef = useRef(setLoading);
-  setLoadingRef.current = setLoading;
+  useEffect(() => {
+    setMessagesRef.current = setMessages;
+    setLoadingRef.current = setLoading;
+  });
 
   useEffect(() => {
     setMessagesRef.current([]);
@@ -128,10 +130,12 @@ export function useConversationResume({
   // BLOCK-102 P2 — 竞态守卫：在途请求返回时若会话已切换，整页丢弃（旧会话的
   // 消息/游标不得写入新会话的 state）。
   const conversationIdRef = useRef(conversationId);
-  conversationIdRef.current = conversationId;
   // loadOlder 读最新游标而不重建回调引用（onScroll 高频路径用 ref，先于回调声明）。
   const olderMetaRef = useRef(olderMeta);
-  olderMetaRef.current = olderMeta;
+  useEffect(() => {
+    conversationIdRef.current = conversationId;
+    olderMetaRef.current = olderMeta;
+  });
   const loadOlder = useCallback(async (): Promise<boolean> => {
     if (!conversationId) return false;
     if (loadingMoreRef.current) return false;
