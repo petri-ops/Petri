@@ -83,6 +83,18 @@ export function useWorkingTreeReview(options: UseWorkingTreeReviewOptions = {}):
   // BLOCK-41 — staged diff（HEAD→index）与远程同步状态
   const [stagedDiff, setStagedDiff] = useState<DiffResult | null>(null);
   const [remoteSync, setRemoteSync] = useState<RemoteSyncStatus | null>(null);
+  // BLOCK-29 — 提交历史分区状态（先于 projectId 重置 effect 声明，避免先用后声明）
+  const [historyView, setHistoryView] = useState<'changes' | 'history'>('changes');
+  const [commits, setCommits] = useState<CommitInfo[] | null>(null);
+  const [commitsLoading, setCommitsLoading] = useState(false);
+  const [historyFileFilter, setHistoryFileFilter] = useState<string | null>(null);
+  const [hasMoreHistory, setHasMoreHistory] = useState(false);
+  // BLOCK-29.5 — 分支选择器（只读查看其他分支历史，不切换工作区分支）
+  const [branches, setBranches] = useState<BranchInfo[] | null>(null);
+  const [activeBranch, setActiveBranch] = useState<string | null>(null);
+  // BLOCK-29.5 — stash/标签只读列表（历史分区展示）
+  const [stashes, setStashes] = useState<StashEntry[] | null>(null);
+  const [tags, setTags] = useState<TagEntry[] | null>(null);
   const stagedDiffRef = useRef<DiffResult | null>(null);
   stagedDiffRef.current = stagedDiff;
   const remoteSyncRef = useRef<RemoteSyncStatus | null>(null);
@@ -347,17 +359,8 @@ export function useWorkingTreeReview(options: UseWorkingTreeReviewOptions = {}):
     }
   }, [options.isOpen, refresh]);
 
-  // BLOCK-29 — 提交历史分区状态
-  const [historyView, setHistoryView] = useState<'changes' | 'history'>('changes');
-  const [commits, setCommits] = useState<CommitInfo[] | null>(null);
-  const [commitsLoading, setCommitsLoading] = useState(false);
-  const [historyFileFilter, setHistoryFileFilter] = useState<string | null>(null);
-  const [hasMoreHistory, setHasMoreHistory] = useState(false);
   const historyFileFilterRef = useRef<string | null>(null);
   historyFileFilterRef.current = historyFileFilter;
-  // BLOCK-29.5 — 分支选择器（只读查看其他分支历史，不切换工作区分支）
-  const [branches, setBranches] = useState<BranchInfo[] | null>(null);
-  const [activeBranch, setActiveBranch] = useState<string | null>(null);
   const activeBranchRef = useRef<string | null>(null);
   activeBranchRef.current = activeBranch;
 
@@ -372,9 +375,6 @@ export function useWorkingTreeReview(options: UseWorkingTreeReviewOptions = {}):
     }
   }, []);
 
-  // BLOCK-29.5 — stash/标签只读列表（历史分区展示）
-  const [stashes, setStashes] = useState<StashEntry[] | null>(null);
-  const [tags, setTags] = useState<TagEntry[] | null>(null);
   const loadStashesAndTags = useCallback(async () => {
     const bridge = getBridge('workingTreeReview');
     if (!bridge) return;

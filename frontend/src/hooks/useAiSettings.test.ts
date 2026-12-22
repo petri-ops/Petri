@@ -14,7 +14,9 @@ function installBridge(opts: {
   listModels?: (profile: Record<string, unknown>, apiKey: string) => Promise<{ ok: boolean; models: string[]; message: string }>;
 } = {}) {
   const get = vi.fn().mockResolvedValue(opts.initial || null);
-  const save = opts.save || vi.fn().mockResolvedValue(undefined);
+  const save = vi.fn<(patch: Record<string, unknown>) => Promise<void>>(
+    opts.save ?? (() => Promise.resolve())
+  );
   const listModels = opts.listModels;
   (window as unknown as { petriDesktop: unknown }).petriDesktop = {
     aiSettings: { get, save, ...(listModels ? { listModels } : {}) },
@@ -221,13 +223,13 @@ describe('useAiSettings', () => {
     });
     expect(result.current.activePreset.model).toBe('deepseek-v4-pro');
     expect(result.current.presets.every((preset) => preset.lastSelectedModel === 'deepseek-v4-pro')).toBe(true);
-    expect(save).toHaveBeenCalledWith(expect.objectContaining({
-      active_chat_model_id: 'deepseek-chat',
-      model_role_bindings: expect.objectContaining({ chat: 'deepseek-chat' }),
-      model_profiles: [
-        expect.objectContaining({ id: 'deepseek-chat', model: 'deepseek-v4-pro' }),
-      ],
-    }));
+    expect(save).toHaveBeenCalledTimes(1);
+    const saved = save.mock.calls[0][0];
+    expect(saved.active_chat_model_id).toBe('deepseek-chat');
+    expect(saved.model_role_bindings).toMatchObject({ chat: 'deepseek-chat' });
+    expect(saved.model_profiles).toEqual([
+      expect.objectContaining({ id: 'deepseek-chat', model: 'deepseek-v4-pro' }),
+    ]);
   });
 
   it('falls back to defaults when bridge returns invalid data', async () => {
@@ -263,13 +265,11 @@ describe('useAiSettings', () => {
       await result.current.setActive('b');
     });
     expect(result.current.activeId).toBe('b');
-    expect(save).toHaveBeenCalledWith(
-      expect.objectContaining({
-        active_chat_model_id: 'b',
-        llm_provider: 'p',
-        model_role_bindings: expect.objectContaining({ chat: 'b' }),
-      })
-    );
+    expect(save).toHaveBeenCalledTimes(1);
+    const saved = save.mock.calls[0][0];
+    expect(saved.active_chat_model_id).toBe('b');
+    expect(saved.llm_provider).toBe('p');
+    expect(saved.model_role_bindings).toMatchObject({ chat: 'b' });
   });
 
   it('setActiveLocal updates the cache without touching the bridge', async () => {

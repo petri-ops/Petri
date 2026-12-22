@@ -16,8 +16,8 @@ const {
   emitInstallProgress: vi.fn(),
 }));
 
-const mockUsePluginStore = vi.hoisted(() => vi.fn());
-const mockGetBridge = vi.hoisted(() => vi.fn());
+const mockUsePluginStore = vi.hoisted(() => vi.fn<(args?: unknown) => typeof baseHook>());
+const mockGetBridge = vi.hoisted(() => vi.fn<(name: string) => typeof packBridge | null>());
 
 vi.mock('@/hooks/usePluginStore', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();

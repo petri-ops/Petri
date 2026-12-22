@@ -9,10 +9,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useKnowledgeConsole } from './useKnowledgeConsole';
 import { petriEvents } from '@/lib/events';
 
-const streamChatMock = vi.fn();
+const streamChatMock = vi.fn<(opts: Record<string, unknown>) => void>();
 
 vi.mock('@/components/copilot/copilotClient', () => ({
-  streamChat: (opts: unknown) => streamChatMock(opts),
+  streamChat: (opts: Record<string, unknown>) => streamChatMock(opts),
 }));
 
 vi.mock('@/components/copilot/copilotConversationsClient', () => ({

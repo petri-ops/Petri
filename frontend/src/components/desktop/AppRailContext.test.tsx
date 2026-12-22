@@ -10,7 +10,7 @@ import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const listProjectsMock = vi.fn();
+const listProjectsMock = vi.fn<(...args: unknown[]) => Promise<Array<{ id: string; name: string }>>>();
 
 vi.mock('@/lib/project-store', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),

@@ -14,7 +14,7 @@
  * - 通过 ref 拿到 EditorApi spy，断言 scrollToLine / setMode / setDiffRevision 调用
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { cleanup, render, act, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -82,15 +82,14 @@ interface PendingCapture {
 }
 
 function PendingConsumer({
-  capture,
+  onCapture,
 }: {
-  capture: PendingCapture | null;
+  onCapture: (ctx: ReturnType<typeof usePendingScroll>) => void;
 }): React.ReactElement | null {
   const ctx = usePendingScroll();
-  if (capture) {
-    capture.setPendingRequest = ctx.setPendingRequest;
-    capture.pendingRequest = ctx.pendingRequest;
-  }
+  useEffect(() => {
+    onCapture(ctx);
+  }, [onCapture, ctx]);
   return <span data-testid="pending-consumer" />;
 }
 
@@ -109,7 +108,7 @@ describe('WorkspaceFilePreviewBridge (P3 smoke)', () => {
     };
     render(
       <WorkspaceFilePreviewBridge filePath="/workspace/foo.py" value="abc">
-        <PendingConsumer capture={capture} />
+        <PendingConsumer onCapture={(ctx) => { capture.setPendingRequest = ctx.setPendingRequest; capture.pendingRequest = ctx.pendingRequest; }} />
       </WorkspaceFilePreviewBridge>,
     );
     expect(capture).not.toBeNull();
@@ -146,7 +145,7 @@ describe('WorkspaceFilePreviewBridge (P3 smoke)', () => {
         filePath="/workspace/match.py"
         value="abc"
       >
-        <PendingConsumer capture={capture} />
+        <PendingConsumer onCapture={(ctx) => { capture.setPendingRequest = ctx.setPendingRequest; capture.pendingRequest = ctx.pendingRequest; }} />
       </WorkspaceFilePreviewBridge>,
     );
 
@@ -187,7 +186,7 @@ describe('WorkspaceFilePreviewBridge (P3 smoke)', () => {
         filePath="/workspace/mine.py"
         value="abc"
       >
-        <PendingConsumer capture={capture} />
+        <PendingConsumer onCapture={(ctx) => { capture.setPendingRequest = ctx.setPendingRequest; capture.pendingRequest = ctx.pendingRequest; }} />
       </WorkspaceFilePreviewBridge>,
     );
 
@@ -227,7 +226,7 @@ describe('WorkspaceFilePreviewBridge (P3 smoke)', () => {
         filePath="/workspace/diff.py"
         value="b\n"
       >
-        <PendingConsumer capture={capture} />
+        <PendingConsumer onCapture={(ctx) => { capture.setPendingRequest = ctx.setPendingRequest; capture.pendingRequest = ctx.pendingRequest; }} />
       </WorkspaceFilePreviewBridge>,
     );
 
@@ -264,7 +263,7 @@ describe('WorkspaceFilePreviewBridge (P3 smoke)', () => {
         filePath="/workspace/clear.py"
         value="abc"
       >
-        <PendingConsumer capture={capture} />
+        <PendingConsumer onCapture={(ctx) => { capture.setPendingRequest = ctx.setPendingRequest; capture.pendingRequest = ctx.pendingRequest; }} />
       </WorkspaceFilePreviewBridge>,
     );
 
@@ -301,7 +300,7 @@ describe('WorkspaceFilePreviewBridge (P3 smoke)', () => {
         value="abc"
         mode="normal"
       >
-        <PendingConsumer capture={capture} />
+        <PendingConsumer onCapture={(ctx) => { capture.setPendingRequest = ctx.setPendingRequest; capture.pendingRequest = ctx.pendingRequest; }} />
       </WorkspaceFilePreviewBridge>,
     );
 

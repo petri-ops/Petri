@@ -129,6 +129,9 @@ export function useConversationResume({
   // 消息/游标不得写入新会话的 state）。
   const conversationIdRef = useRef(conversationId);
   conversationIdRef.current = conversationId;
+  // loadOlder 读最新游标而不重建回调引用（onScroll 高频路径用 ref，先于回调声明）。
+  const olderMetaRef = useRef(olderMeta);
+  olderMetaRef.current = olderMeta;
   const loadOlder = useCallback(async (): Promise<boolean> => {
     if (!conversationId) return false;
     if (loadingMoreRef.current) return false;
@@ -162,10 +165,6 @@ export function useConversationResume({
       setLoadingMore(false);
     }
   }, [conversationId]);
-
-  // loadOlder 读最新游标而不重建回调引用（onScroll 高频路径用 ref）。
-  const olderMetaRef = useRef(olderMeta);
-  olderMetaRef.current = olderMeta;
 
   // A completed run may have settled while this conversation was hidden or
   // while the whole chat surface was unmounted. Reconcile from SQLite when it

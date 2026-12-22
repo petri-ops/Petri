@@ -413,10 +413,11 @@ describe('UI-382/UI-384 — 持久化快照回程保留 agentRunId 与输出尾�
       actionDetail: 'datasets/raw/b.txt',
       output: { tail: '[读取 datasets/raw/b.txt · 第 1-1 行 / 共 1 行]\nblock89 move me', truncated: false },
     }];
-    expect(restoreToolActivities(persistedRead)).toEqual([expect.objectContaining({
-      name: 'workspace_read',
-      output: { tail: expect.stringContaining('block89 move me'), truncated: false },
-    })]);
+    const restoredRead = restoreToolActivities(persistedRead);
+    expect(restoredRead).toHaveLength(1);
+    expect(restoredRead[0]).toMatchObject({ name: 'workspace_read' });
+    expect(restoredRead[0].output?.tail).toContain('block89 move me');
+    expect(restoredRead[0].output?.truncated).toBe(false);
   });
 });
 

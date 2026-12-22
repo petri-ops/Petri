@@ -46,11 +46,15 @@ describe('CopilotMarkdown file references', () => {
     const link = await screen.findByRole('link', { name: 'report.html' });
     expect(link.className).toContain('cp-file-ref-code');
     fireEvent.click(link);
-    expect(onFileReferenceClick).toHaveBeenCalledWith(expect.objectContaining({
-      raw: 'report.html',
-      kind: 'artifact',
-      resolved: expect.objectContaining({ jobId: 'job-1', artifactName: 'report.html' }),
-    }));
+    expect(onFileReferenceClick).toHaveBeenCalledTimes(1);
+    const refArg = onFileReferenceClick.mock.calls[0]?.[0] as {
+      raw: string;
+      kind: string;
+      resolved: { jobId: string; artifactName: string };
+    };
+    expect(refArg.raw).toBe('report.html');
+    expect(refArg.kind).toBe('artifact');
+    expect(refArg.resolved).toMatchObject({ jobId: 'job-1', artifactName: 'report.html' });
   });
 
   it('auto-links a verified source filename in assistant prose', async () => {
@@ -83,11 +87,15 @@ describe('CopilotMarkdown file references', () => {
 
     const link = await screen.findByRole('link', { name: 'model-registry.ts' });
     fireEvent.click(link);
-    expect(onFileReferenceClick).toHaveBeenCalledWith(expect.objectContaining({
-      raw: 'model-registry.ts',
-      kind: 'workspace',
-      resolved: expect.objectContaining({ relativePath: 'frontend/src/model-registry.ts' }),
-    }));
+    expect(onFileReferenceClick).toHaveBeenCalledTimes(1);
+    const refArg = onFileReferenceClick.mock.calls[0]?.[0] as {
+      raw: string;
+      kind: string;
+      resolved: { relativePath: string };
+    };
+    expect(refArg.raw).toBe('model-registry.ts');
+    expect(refArg.kind).toBe('workspace');
+    expect(refArg.resolved).toMatchObject({ relativePath: 'frontend/src/model-registry.ts' });
   });
 
   it('auto-links a verified path with spaces in prose', async () => {
@@ -120,10 +128,13 @@ describe('CopilotMarkdown file references', () => {
 
     const link = await screen.findByRole('link', { name: 'results/final report.html' });
     fireEvent.click(link);
-    expect(onFileReferenceClick).toHaveBeenCalledWith(expect.objectContaining({
-      raw: 'results/final report.html',
-      resolved: expect.objectContaining({ relativePath: 'results/final report.html' }),
-    }));
+    expect(onFileReferenceClick).toHaveBeenCalledTimes(1);
+    const refArg = onFileReferenceClick.mock.calls[0]?.[0] as {
+      raw: string;
+      resolved: { relativePath: string };
+    };
+    expect(refArg.raw).toBe('results/final report.html');
+    expect(refArg.resolved).toMatchObject({ relativePath: 'results/final report.html' });
   });
 
   it('auto-links a verified binary data file inside a table cell', async () => {

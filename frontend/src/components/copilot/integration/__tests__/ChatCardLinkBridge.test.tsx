@@ -14,7 +14,7 @@
  * - 通过 usePendingScroll().setPendingRequest spy 验证 click 副作用
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { cleanup, render, fireEvent } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -34,10 +34,15 @@ interface Capture {
   pendingRequest: ReturnType<typeof usePendingScroll>['pendingRequest'] | null;
 }
 
-function CaptureConsumer({ capture }: { capture: Capture }): React.ReactElement {
+function CaptureConsumer({
+  onCapture,
+}: {
+  onCapture: (ctx: ReturnType<typeof usePendingScroll>) => void;
+}): React.ReactElement {
   const ctx = usePendingScroll();
-  capture.setPendingRequest = ctx.setPendingRequest;
-  capture.pendingRequest = ctx.pendingRequest;
+  useEffect(() => {
+    onCapture(ctx);
+  }, [onCapture, ctx]);
   return <span data-testid="capture-consumer" />;
 }
 
@@ -46,7 +51,7 @@ describe('ChatCardLinkBridge (P3 smoke)', () => {
     const capture: Capture = { setPendingRequest: null, pendingRequest: null };
     const { container } = render(
       <PendingScrollProvider>
-        <CaptureConsumer capture={capture} />
+        <CaptureConsumer onCapture={(ctx) => { capture.setPendingRequest = ctx.setPendingRequest; capture.pendingRequest = ctx.pendingRequest; }} />
         <ChatCardLinkBridge filePath="/workspace/foo.py" line={1}>
           Open
         </ChatCardLinkBridge>
@@ -59,7 +64,7 @@ describe('ChatCardLinkBridge (P3 smoke)', () => {
     const capture: Capture = { setPendingRequest: null, pendingRequest: null };
     const { container } = render(
       <PendingScrollProvider>
-        <CaptureConsumer capture={capture} />
+        <CaptureConsumer onCapture={(ctx) => { capture.setPendingRequest = ctx.setPendingRequest; capture.pendingRequest = ctx.pendingRequest; }} />
         <ChatCardLinkBridge
           filePath="/workspace/click.py"
           line={12}
@@ -96,7 +101,7 @@ describe('ChatCardLinkBridge (P3 smoke)', () => {
     const capture: Capture = { setPendingRequest: null, pendingRequest: null };
     const { container } = render(
       <PendingScrollProvider>
-        <CaptureConsumer capture={capture} />
+        <CaptureConsumer onCapture={(ctx) => { capture.setPendingRequest = ctx.setPendingRequest; capture.pendingRequest = ctx.pendingRequest; }} />
         <ChatCardLinkBridge
           filePath="/workspace/diff.py"
           line={3}
@@ -128,7 +133,7 @@ describe('ChatCardLinkBridge (P3 smoke)', () => {
     const capture: Capture = { setPendingRequest: null, pendingRequest: null };
     const { container } = render(
       <PendingScrollProvider>
-        <CaptureConsumer capture={capture} />
+        <CaptureConsumer onCapture={(ctx) => { capture.setPendingRequest = ctx.setPendingRequest; capture.pendingRequest = ctx.pendingRequest; }} />
         <ChatCardLinkBridge filePath="/x.py" line={1} variant="inline">
           inline
         </ChatCardLinkBridge>
@@ -144,7 +149,7 @@ describe('ChatCardLinkBridge (P3 smoke)', () => {
     const capture: Capture = { setPendingRequest: null, pendingRequest: null };
     const { container } = render(
       <PendingScrollProvider>
-        <CaptureConsumer capture={capture} />
+        <CaptureConsumer onCapture={(ctx) => { capture.setPendingRequest = ctx.setPendingRequest; capture.pendingRequest = ctx.pendingRequest; }} />
         <ChatCardLinkBridge filePath="/x.py" line={1} variant="floating">
           floating
         </ChatCardLinkBridge>
@@ -160,7 +165,7 @@ describe('ChatCardLinkBridge (P3 smoke)', () => {
     const capture: Capture = { setPendingRequest: null, pendingRequest: null };
     const { container } = render(
       <PendingScrollProvider>
-        <CaptureConsumer capture={capture} />
+        <CaptureConsumer onCapture={(ctx) => { capture.setPendingRequest = ctx.setPendingRequest; capture.pendingRequest = ctx.pendingRequest; }} />
         <ChatCardLinkBridge filePath="/workspace/lab.py" line={42}>
           label-test
         </ChatCardLinkBridge>
@@ -176,7 +181,7 @@ describe('ChatCardLinkBridge (P3 smoke)', () => {
     const capture: Capture = { setPendingRequest: null, pendingRequest: null };
     const { container } = render(
       <PendingScrollProvider>
-        <CaptureConsumer capture={capture} />
+        <CaptureConsumer onCapture={(ctx) => { capture.setPendingRequest = ctx.setPendingRequest; capture.pendingRequest = ctx.pendingRequest; }} />
         <ChatCardLinkBridge filePath="/workspace/lab.py" line={1} ariaLabel="自定义">
           custom-label
         </ChatCardLinkBridge>

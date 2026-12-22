@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { UpdateChecker } from './UpdateChecker';
 
-const useAutoUpdateMock = vi.fn();
+const useAutoUpdateMock = vi.fn<() => ReturnType<typeof autoUpdateState>>();
 
 vi.mock('@/hooks/useAutoUpdate', () => ({
   useAutoUpdate: () => useAutoUpdateMock(),

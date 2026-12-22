@@ -5,9 +5,13 @@ import type { ArtifactInteractionManifest, ArtifactSelection } from '@/lib/artif
 import type { ResultTableQuery } from '@/lib/result-studio-interaction-client';
 import { ScientificInteractionViewer } from './ScientificInteractionViewer';
 
-const queryResultStudioTable = vi.fn();
+type MockQueryInput = {
+  offset?: number;
+  filterExpression?: { clauses: Array<{ field: string; op: string; value: unknown }> };
+};
+const queryResultStudioTable = vi.fn<(input: MockQueryInput) => Promise<ResultTableQuery>>();
 vi.mock('@/lib/result-studio-interaction-client', () => ({
-  queryResultStudioTable: (...args: unknown[]) => queryResultStudioTable(...args),
+  queryResultStudioTable: (input: MockQueryInput) => queryResultStudioTable(input),
 }));
 afterEach(() => { cleanup(); queryResultStudioTable.mockReset(); });
 
@@ -424,8 +428,8 @@ describe('ScientificInteractionViewer', () => {
     fireEvent.change(screen.getByRole('combobox', { name: '筛选字段 2' }), { target: { value: 'gene' } });
     fireEvent.change(screen.getByRole('textbox', { name: '筛选条件 2' }), { target: { value: 'TP' } });
     await waitFor(() => {
-      const call = queryResultStudioTable.mock.calls.at(-1)![0] as { filterExpression: { clauses: Array<{ field: string; op: string; value: unknown }> } };
-      expect(call.filterExpression.clauses).toEqual([
+      const call = queryResultStudioTable.mock.calls.at(-1)![0];
+      expect(call.filterExpression?.clauses).toEqual([
         { field: 'padj', op: 'lt', value: 0.05 },
         { field: 'gene', op: 'contains', value: 'TP' },
       ]);

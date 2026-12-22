@@ -152,6 +152,20 @@ export function ReviewMode({ variant = 'mode', onClose }: ReviewModeProps) {
   // 切换文件重置 hunk 焦点
   useEffect(() => { setFocusedHunk(0); }, [review.selectedFilePath]);
 
+  // P2 — diff 文件索引 + 目录分组 + 已审进度
+  const diffByPath = useMemo(() => {
+    const map = new Map<string, DiffFile>();
+    for (const f of review.diff?.files ?? []) map.set(f.path, f);
+    return map;
+  }, [review.diff]);
+
+  // BLOCK-41 — staged diff 索引（HEAD→index）+ 暂存两栏分组（porcelain X：index 状态非空 → staged）
+  const stagedDiffByPath = useMemo(() => {
+    const map = new Map<string, DiffFile>();
+    for (const f of review.stagedDiff?.files ?? []) map.set(f.path, f);
+    return map;
+  }, [review.stagedDiff]);
+
   // 键盘流：A/Y accept · R reject · ↑↓(j/k) navigate（与旧抽屉一致）
   useEffect(() => {
     const path = review.selectedFilePath;
@@ -189,20 +203,6 @@ export function ReviewMode({ variant = 'mode', onClose }: ReviewModeProps) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [review, focusedHunk]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // P2 — diff 文件索引 + 目录分组 + 已审进度
-  const diffByPath = useMemo(() => {
-    const map = new Map<string, DiffFile>();
-    for (const f of review.diff?.files ?? []) map.set(f.path, f);
-    return map;
-  }, [review.diff]);
-
-  // BLOCK-41 — staged diff 索引（HEAD→index）+ 暂存两栏分组（porcelain X：index 状态非空 → staged）
-  const stagedDiffByPath = useMemo(() => {
-    const map = new Map<string, DiffFile>();
-    for (const f of review.stagedDiff?.files ?? []) map.set(f.path, f);
-    return map;
-  }, [review.stagedDiff]);
 
   const statusFiles = review.status?.files ?? [];
   const stagedFiles = statusFiles.filter((f) => f.staged);
