@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE = path.join(ROOT, 'test', 'console-baseline.json');
-const SCAN_ROOTS = ['vendor', 'src', 'libs'];
+const SCAN_ROOTS = ['vendor', 'src', 'server', 'libs'];
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', '.git']);
 const CONSOLE_RE = /console\.(?:log|error|warn|info|debug|trace|dir|table|time|timeEnd|timeLog|assert|group|groupCollapsed|groupEnd|count|countReset|clear|profile|profileEnd)/g;
 
@@ -81,7 +81,7 @@ function main() {
 
   if (args.has('--write')) {
     const baseline = {
-      _about: 'A2 console 债务按文件冻结的存量棘轮（只减不增）：新增 console 即红，治理收敛后 --write 下调基线。口径=host/+src/ 自有代码 console.<method> 调用字面量（含子进程源码字符串），排除 node_modules/dist/build/.git/frontend。',
+      _about: 'A2 console 债务按文件冻结的存量棘轮（只减不增）：新增 console 即红，治理收敛后 --write 下调基线。口径=vendor/+src/+server/+libs/ 自有代码 console.<method> 调用字面量（含子进程源码字符串与注释），排除 node_modules/dist/build/.git/frontend。',
       schemaVersion: 1,
       updatedAt: new Date().toISOString().slice(0, 10),
       total: sum,

@@ -1,12 +1,21 @@
 {
-  "_about": "A2 console 债务按文件冻结的存量棘轮（只减不增）：新增 console 即红，治理收敛后 --write 下调基线。口径=host/+src/ 自有代码 console.<method> 调用字面量（含子进程源码字符串），排除 node_modules/dist/build/.git/frontend。",
+  "_about": "A2 console 债务按文件冻结的存量棘轮（只减不增）：新增 console 即红，治理收敛后 --write 下调基线。口径=vendor/+src/+server/+libs/ 自有代码 console.<method> 调用字面量（含子进程源码字符串与注释），排除 node_modules/dist/build/.git/frontend。",
   "schemaVersion": 1,
   "updatedAt": "2026-12-22",
-  "total": 32,
+  "total": 62,
   "files": {
     "src/main.js": 17,
     "src/mcp-server.js": 1,
     "src/preload.js": 2,
+    "server/agent-runner.js": 15,
+    "server/helpers/runtime/early-loop-guard.js": 1,
+    "server/helpers/task/stale-running-reconciler.js": 1,
+    "server/helpers/task/tool-jobs-retention.js": 1,
+    "server/jobs/retention-sweeper.js": 5,
+    "server/loop-orchestrator.js": 3,
+    "server/mcp/registry-health.js": 1,
+    "server/routes/ai-agent/chat.js": 1,
+    "server/server-main.js": 2,
     "libs/libcore/error-log.js": 12
   }
 }
