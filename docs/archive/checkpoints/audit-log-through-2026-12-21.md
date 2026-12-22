@@ -17,3 +17,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-22T05:54:28.177Z -->
 最后更新：2026-12-21（✅ **PHASE2-UI-DEBT 收口（Phase 2 · UI 债 6 条清零 · 轻量包）**：UI-521 判据审定（非可见 UI 面 drift 单测 6/6）；UI-723 首屏资源 heavy=[] 实机 PASS；UI-719 四档断点无溢出 PASS；UI-725 偏好预审闭环（水印三态+六图样+透明度，截图复核）翻 verified；UI-513 拦截 user/prefs 触发失败横幅 role=status + 恢复清条 PASS；UI-534 判据审定（McpPolicyEditor 已接线 + 实机空态，带 server 实机腿不可达如实登记）；flow `ui-debt-live` 11/11；`ui:audit:triage` verified 530/closed 19/**债 0**；证据 `acceptance/ui-debt-clearance-2026-12-21/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-22T06:06:58.482Z -->
+最后更新：2026-12-21（✅ **PHASE3-A1-SILENT-CATCH 收口（Phase 3 · P3-1 A1 静默吞错扩面 · 轻量包）**：剩余 60 处裸 catch（18 文件：src/ipc、src/main、src/plugin、src/plugin-manager、src/preload、src/telemetry、libs/libcore/runtime-paths）逐处分级——A 类 fail-soft 补注释留因（零行为变化）；`test/silent-catch-baseline.json` 60→0；`gate:silent-catch` PASS（0 文件/0 处）；HK-01 `test/silent-catch-expansion.test.mjs` 3/3；证据 `acceptance/a1-silent-catch-expansion-2026-12-21/`。G0 永久 maintained · G1 进行中（六序按令推进）。）

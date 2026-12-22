@@ -1,3 +1,4 @@
+最后更新：2026-12-22（📌 **HANDOFF-2026-12-22 交接文档落档（active）**：面向下一 Agent 自包含交接 `docs/handoff-2026-12-22.md`（已登记 DOC-REGISTRY + docs/README 入口）——现状/最近提交/未完成 LARGE-FILE-OPT wave-2 剩余 17 文件（A 机械 11 / B 巨型组件 2 / C 单巨型函数 4）/收口流程/命令踩坑/最小提示词；无 active 工作包。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-22（✅ **LARGE-FILE-OPT W2A 续波（大文件拆分 wave-2a · 2 文件）**：`svg-ops.js` 800→461（+svg-parse 383）；`methods-export.js` 730→71（+pack/methods-export-report 681）；台账 128 基线 / 13 拆分 / 17 余 wave-2；HK-01 5/5 + 相关测试 47/47 + checkjs 1650/1663 + code-size 基线 48 文件 37,617 行 + closeout 全绿；证据 `acceptance/large-file-opt-2026-12-22/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-22（✅ **ROOT-LAYOUT-2026-12-22 收口（根目录架构归类 P0+P1 · 轻量包）**：P0 根 `model3d/` 2 样本 → `resources/model3d/samples/`；根 `data/decision-config.json` 归档至 `acceptance/root-layout-2026-12-22/archive/` 后移除，`decision-config.js` 默认落 `.petri-dev-user-data/data`；P1 `icons/` → `build/icons/`（打包目标仍 `Resources/icons/`）并同步 electron-builder/afterPack/desktop-shell/_window-create/测试/影响图（`icons/**`→`build/icons/**`）；`test/`/`evals/`/`sidecars/`/`resources/` 保留；HK-01 `test/root-layout.test.mjs` 4/4 + 回归 100/100 + closeout 全绿；证据 `acceptance/root-layout-2026-12-22/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-22（✅ **LARGE-FILE-OPT-2026-12-22 收口（大文件拆分 wave-1 · 11 文件拆到 <700 行 · 轻量包）**：owner「不仅仅做top3 应该全方位检查 都做优化」→ 全量盘点 128 个 >500 行文件（`acceptance/large-file-opt-2026-12-22/LEDGER.md/json`）；拆分 11 个 >700 行 JS/TS 文件（scene3d 1278→598 / agent-task-store 1271→682 / spawn-agent-tools 1086→669 / result-compare-service 1072→282 / WorkspaceSummaryCard 1033→663 / toolActivity 954→696 / scientific-replay-package 938→690 / result-workflow-graph 889→658 / tool-events 810→678 / Icon 801→49 / AnnotationOverlay 786→697），新增 22 模块全部 <700（最大 521），无新 >700 文件；剩余 19 个 wave-2 + 23 CSS 保留 + 75 观察；同步 9 处静态源码扫描测试；HK-01 `test/large-file-opt-2026-12-22.test.mjs` 5/5 + 前端 106/106 + 后端定向 + checkjs 1650/1663 PASS + lint ledger PASS + code-size 基线重打（50 文件 39,147 行）+ closeout 全绿；证据 `acceptance/large-file-opt-2026-12-22/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
@@ -5,7 +6,6 @@
 最后更新：2026-12-21（✅ **VENDOR-LAYOUT-2026-12-21 收口（外部 SDK 挂载点 host/packages → 根 vendor/ · 轻量包）**：owner 裁决「独立运行的包 暂时先按照 vendor处理；7 包真实依赖以后逐个核对再拆解」→ 19 包级符号链接直挂 `vendor/`（去 packages 层，深度 ../../../→../../）+ `vendor/README.md` + `vendor/VENDORED.lock.json`（7 仓 provenance/19 包/待核对拆解注记）；7 pin packagesDir→vendor；代码/配置/测试/CI/打包引用同步（~436 文件）；runtime-kit 独立仓 defaults 布局→vendor（ae7a5fc，pin+镜像 sha256 对账）；HK-01 `test/vendor-layout.test.mjs` 4/4（红→绿）+ closeout 全绿；证据 `acceptance/vendor-layout-2026-12-21/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-21（✅ **CLOSING-PLAN Phase 3 余项处置确认（owner 按建议）**：B2 间距 token 维持观察 / 视觉逐屏改版 先给方向再立项否则不做 / 设置 B1b 暂不立项维持登记 / BIO-7·PL-7 维持候选池等方向；Phase 3 全部处置完毕，无 active 待办；零代码改动。G0 永久 maintained · G1 进行中（六序按令推进）。）
 最后更新：2026-12-21（✅ **A5 外部监督器裁决落档（owner「选 C」· 轻量包）**：复核发现 C 形态已落主线（`server/helpers/runtime/external-supervisor.js`，队列4 `450483bc3`）+ A-会话级 L2 已落（2026-11-25 owner 裁决，`external-supervisor-controller.js` + `A-L2-EVIDENCE.md`）；L3 进程级 kill/restart 永久不做；U 材料翻 ruled；existing 监督器测试 15/15；零新代码（仅台账归位）。G0 永久 maintained · G1 进行中（六序按令推进）。）
-最后更新：2026-12-21（✅ **PHASE3-A1-SILENT-CATCH 收口（Phase 3 · P3-1 A1 静默吞错扩面 · 轻量包）**：剩余 60 处裸 catch（18 文件：src/ipc、src/main、src/plugin、src/plugin-manager、src/preload、src/telemetry、libs/libcore/runtime-paths）逐处分级——A 类 fail-soft 补注释留因（零行为变化）；`test/silent-catch-baseline.json` 60→0；`gate:silent-catch` PASS（0 文件/0 处）；HK-01 `test/silent-catch-expansion.test.mjs` 3/3；证据 `acceptance/a1-silent-catch-expansion-2026-12-21/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
 
 
 
@@ -78,6 +78,8 @@
 
 | 状态 | 日期 | 事项 | 处置边界 |
 | --- | --- | --- | --- | --- |
+
+| 📌 | 2026-12-22 | **HANDOFF-2026-12-22 交接文档落档**：`docs/handoff-2026-12-22.md`（registry active + README 入口）；覆盖现状、wave-2 剩余 17 文件分类、每批收口流程、命令/踩坑、最小启动提示词。 | plan=本条目 | HANDOFF-2026-12-22 / ACTIVE |
 
 | ✅ | 2026-12-22 | **LARGE-FILE-OPT W2A 续波（wave-2a · 2/19）**：`svg-ops.js` 800→461（+svg-parse 383）；`methods-export.js` 730→71（+pack/methods-export-report 681）；台账 13 拆分 / 17 余 wave-2；HK-01 5/5 + 定向 47/47 + closeout 全绿；证据 `acceptance/large-file-opt-2026-12-22/`。 | plan=本条目 | LARGE-FILE-OPT-W2A-2026-12-22 / COMPLETED |
 
