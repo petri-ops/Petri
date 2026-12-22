@@ -24,8 +24,8 @@ function _projectIdFromReq(req) {
 function ensureProjectColumn() {
   if (!_projectColumnReady) {
     _projectColumnReady = (async () => {
-      try { await adb.prepare('ALTER TABLE copilot_conversations ADD COLUMN project_id TEXT').run(); } catch {}
-      try { await adb.prepare('CREATE INDEX IF NOT EXISTS idx_conv_project ON copilot_conversations(user_id, project_id, status, updated_at DESC)').run(); } catch {}
+      try { await adb.prepare('ALTER TABLE copilot_conversations ADD COLUMN project_id TEXT').run(); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
+      try { await adb.prepare('CREATE INDEX IF NOT EXISTS idx_conv_project ON copilot_conversations(user_id, project_id, status, updated_at DESC)').run(); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     })();
   }
   return _projectColumnReady;
@@ -119,7 +119,7 @@ module.exports = function mountConversations(app) {
     try {
       const row = await adb.prepare('SELECT id FROM copilot_conversations WHERE id=? AND user_id=?').get(req.params.id, userId);
       if (!row) return res.status(404).json({status:'error', error:'not_found'});
-      try { await adb.prepare('DELETE FROM memory_vectors WHERE conversation_id=? AND user_id=?').run(req.params.id, userId); } catch {}
+      try { await adb.prepare('DELETE FROM memory_vectors WHERE conversation_id=? AND user_id=?').run(req.params.id, userId); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
       await adb.prepare('DELETE FROM copilot_messages WHERE conversation_id=?').run(req.params.id);
       await adb.prepare('DELETE FROM copilot_conversations WHERE id=? AND user_id=?').run(req.params.id, userId);
       res.json({status:'ok'});
@@ -174,7 +174,7 @@ module.exports = function mountConversations(app) {
             updatedAt: cRow.updated_at,
           };
         }
-      } catch {}
+      } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
       res.json({status:'ok', messages: items, hasMore, nextBefore, windowOffset, total: windowOffset + items.length, compaction});
     } catch (e) { res.status(500).json({status:'error', error: e.message}); }
   });

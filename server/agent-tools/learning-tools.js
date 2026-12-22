@@ -385,7 +385,7 @@ async function tool_suggest_review(args, ctx) {
       `
         )
         .all(userId);
-    } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     if (queueRows && queueRows.length > 0) {
       const docs = (ctx.docsIndex && ctx.docsIndex.docs) || [];
       const docByUrl = new Map(docs.map((d) => [d.url, d]));

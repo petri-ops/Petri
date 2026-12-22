@@ -450,7 +450,7 @@ function startWorkflowRun({ source, args, userId, deps, root, resumeFromRunId = 
       for (const agentId of state.activeAgentIds) {
         try {
           deps.requestCancellation(agentId);
-        } catch {}
+        } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
       }
     }, meta.budget.timeoutMs);
     if (typeof timeoutHandle.unref === 'function') timeoutHandle.unref();
@@ -508,7 +508,7 @@ function startWorkflowRun({ source, args, userId, deps, root, resumeFromRunId = 
         try {
           const requested = deps.requestCancellation(agentId);
           if (requested && typeof requested.then === 'function') await requested;
-        } catch {}
+        } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
       }
     },
   };

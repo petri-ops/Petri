@@ -43,7 +43,7 @@ function cancelAgentTaskCascade(taskId, { dbMod }) {
         }
       }
     }
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 
   return { cancelledTaskIds };
 }

@@ -177,8 +177,8 @@ function registerAiLoopRoutes(app) {
             publicConclusion: it.publicConclusion,
             createdAt: it.createdAt,
           }));
-        } catch {}
-        try { evidenceCount = (db.listLoopEvidence(loopRunId, { limit: 500 }) || []).length; } catch {}
+        } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
+        try { evidenceCount = (db.listLoopEvidence(loopRunId, { limit: 500 }) || []).length; } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
         const record = run.record && typeof run.record === 'object' ? run.record : {};
         compact.recoveryRequired = Boolean(record.recovery_required);
         compact.recoveryReason = record.recovery_reason || null;
@@ -373,7 +373,7 @@ function registerAiLoopRoutes(app) {
             publicConclusion: iters[0].publicConclusion,
           } : null;
         }
-      } catch {}
+      } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 
       const recovery = {
         loopRunId: run.loopRunId,

@@ -209,7 +209,7 @@ function spawnCommand(invocation, { cwd, timeout, maxBuffer, onOutput, env, sign
       stream.on('data', (chunk) => {
         const text = decoder.write(chunk);
         if (onOutput && text) {
-          try { onOutput({ stream: isStdout ? 'stdout' : 'stderr', text }); } catch {}
+          try { onOutput({ stream: isStdout ? 'stdout' : 'stderr', text }); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
         }
         if (!collect(chunk, isStdout)) killChild();
       });
@@ -349,7 +349,7 @@ function authorizeProject(project, userId, db) {
     let isAdmin = false;
     try {
       isAdmin = typeof db.getUserById === 'function' && db.getUserById(userId)?.role === 'admin';
-    } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     if (!isAdmin) {
       throw Object.assign(new Error('无权访问该项目工作区'), { code: 'permission_denied' });
     }

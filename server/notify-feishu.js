@@ -70,11 +70,11 @@ function _send(payload) {
         if (j.code && j.code !== 0) {
           logger.warn('[notify-feishu] webhook non-success', { code: j.code, msg: j.msg, title: payload.card?.header?.title?.content || '<no card>' });
         }
-      } catch {}
+      } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     });
   });
   req.on('error', (e) => { logger.warn('[notify-feishu] send error', { error: e.message }); });
-  req.on('timeout', () => { try { req.destroy(); } catch {} });
+  req.on('timeout', () => { try { req.destroy(); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ } });
   req.write(body);
   req.end();
 }

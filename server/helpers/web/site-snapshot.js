@@ -83,7 +83,7 @@ async function buildSiteSnapshotAsync(userId, opts) {
           Object.keys(sum).forEach(k => sum[k] === undefined && delete sum[k]);
           if (Object.keys(sum).length === 0) sum = null;
         }
-      } catch {}
+      } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
       return {
         id: a.id,
         datasetId: a.dataset_id,
@@ -252,7 +252,7 @@ function buildSiteSnapshot(userId, opts) {
           Object.keys(sum).forEach(k => sum[k] === undefined && delete sum[k]);
           if (Object.keys(sum).length === 0) sum = null;
         }
-      } catch {}
+      } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
       return {
         id: a.id,
         datasetId: a.dataset_id,

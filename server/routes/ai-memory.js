@@ -380,12 +380,12 @@ module.exports = function mountMemory(app) {
     const all = _allScopeRequested(req);
     const scope = _scope(projectId, all);
     let removed = 0;
-    try { removed += (await adb.prepare(`DELETE FROM user_facts WHERE user_id=? AND ${scope.clause}`).run(userId, ...scope.values)).changes; } catch {}
+    try { removed += (await adb.prepare(`DELETE FROM user_facts WHERE user_id=? AND ${scope.clause}`).run(userId, ...scope.values)).changes; } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     try {
       if (all) removed += (await adb.prepare('DELETE FROM project_chat_summaries WHERE user_id=?').run(userId)).changes;
       else removed += (await adb.prepare('DELETE FROM project_chat_summaries WHERE user_id=? AND project_id=?').run(userId, scope.key)).changes;
-    } catch {}
-    try { removed += (await adb.prepare(`DELETE FROM memory_vectors WHERE user_id=? AND ${scope.clause}`).run(userId, ...scope.values)).changes; } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
+    try { removed += (await adb.prepare(`DELETE FROM memory_vectors WHERE user_id=? AND ${scope.clause}`).run(userId, ...scope.values)).changes; } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     if (all) {
       try { removed += (await adb.prepare('DELETE FROM conversation_compaction WHERE user_id=?').run(userId)).changes; } catch { /* 表不存在时清空降级 */ }
     }

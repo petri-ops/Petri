@@ -49,7 +49,7 @@ const TERMINAL_TASK_STATUSES = new Set(['completed', 'failed', 'cancelled']);
 const childTerminalBus = new EventEmitter();
 childTerminalBus.setMaxListeners(0);
 function notifyChildTerminal(agentId) {
-  try { childTerminalBus.emit('terminal', String(agentId)); } catch {}
+  try { childTerminalBus.emit('terminal', String(agentId)); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   // BLOCK-249（Q4a）— 子代理终态追加运行级 journal 一行（best-effort，不阻塞收口）。
   try {
     const task = agentTaskStore.getAgentTask(agentId);
@@ -86,7 +86,7 @@ function resolvePresetByModel(modelName) {
   let presets = [];
   try {
     presets = (getAiSettings() && getAiSettings().chat_model_presets) || [];
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   return (
     presets.find((p) => String(p && p.model || '').toLowerCase() === target) ||
     presets.find((p) => String(p && p.id || '').toLowerCase() === target) ||

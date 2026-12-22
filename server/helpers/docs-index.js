@@ -44,7 +44,7 @@ function _readLocalIndex() {
           return data;
         }
       }
-    } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   }
   return null;
 }

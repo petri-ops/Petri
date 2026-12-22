@@ -155,7 +155,7 @@ async function tool_read_page(args, ctx) {
           const text = fs.readFileSync(p, 'utf-8');
           return { kind: 'docs', url, title: meta && meta.title, content: text.slice(0, 8000) };
         }
-      } catch {}
+      } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     }
     // Fallback: HTTP fetch from petri.com
     return await fetchPageHtml(url);
@@ -191,7 +191,7 @@ async function fetchPageHtml(url) {
     req.on('timeout', () => {
       try {
         req.destroy();
-      } catch {}
+      } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
       resolve({ error: 'fetch timeout' });
     });
   });

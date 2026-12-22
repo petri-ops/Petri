@@ -202,7 +202,7 @@ function installTarGzBundle(archivePath, installDir, expected = {}) {
   fs.mkdirSync(installDir, { recursive: true });
   return new Promise((resolve, reject) => {
     const rejectAndClean = (failure) => {
-      try { fs.rmSync(installDir, { recursive: true, force: true }); } catch {}
+      try { fs.rmSync(installDir, { recursive: true, force: true }); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
       reject(failure);
     };
     execFile(

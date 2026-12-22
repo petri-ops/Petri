@@ -55,7 +55,7 @@ async function runChitchatFastPath({ taskId, effectiveMessages, _activeConv }, d
     seq += 1;
     try {
       store.appendAgentTaskEvent(taskId, seq, obj.event || 'delta', obj);
-    } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   };
   emit({ event: 'run_started', taskId, kind: 'primary', at: new Date().toISOString() });
   emit({ choices: [{ delta: { content: text } }] });
@@ -63,12 +63,12 @@ async function runChitchatFastPath({ taskId, effectiveMessages, _activeConv }, d
   // 3) 终态 + 会话落库（best-effort）
   try {
     store.markAgentTaskDone(taskId, []);
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   try {
     if (_activeConv && _activeConv.id) {
       conv.appendMessageToConversation(_activeConv.id, 'assistant', text, { chitchatFastPath: true });
     }
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 
   return text;
 }

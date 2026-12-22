@@ -99,7 +99,7 @@ module.exports = function registerFeedback(app) {
       try {
         const u = _dbSync.prepare('SELECT username FROM users WHERE id=?').get(userId);
         username = u && u.username;
-      } catch {}
+      } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     }
 
     const userAgent = String(req.headers['user-agent'] || '').slice(0, 500);

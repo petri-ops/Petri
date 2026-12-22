@@ -55,7 +55,7 @@ class ComputerUseHost {
   /** BLOCK-229 — 只读状态面（不 spawn）：供设置页显示 sidecar 就绪度。 */
   status() {
     let built = false;
-    try { built = fs.existsSync(this.binaryPath); } catch {}
+    try { built = fs.existsSync(this.binaryPath); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     return {
       platform: process.platform,
       supported: process.platform === 'darwin' || process.platform === 'win32',
@@ -127,7 +127,7 @@ class ComputerUseHost {
         // 超时视为 sidecar 失康：终止进程，下次请求走重启恢复
         try {
           if (this.proc) this.proc.kill();
-        } catch {}
+        } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
         reject(new ComputerUseHostError('sidecar_timeout', `sidecar ${verb} 超时（${timeoutMs}ms）`));
       }, timeoutMs);
       this.pending.set(id, { resolve, reject, timer });
@@ -152,7 +152,7 @@ class ComputerUseHost {
     if (this.proc) {
       try {
         this.proc.kill();
-      } catch {}
+      } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
       this.proc = null;
     }
   }

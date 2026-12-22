@@ -395,7 +395,7 @@ class ToolPluginLoader {
     for (const key of this._fileStats.keys()) {
       try {
         fs.unwatchFile(key);
-      } catch {}
+      } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     }
     this._fileStats.clear();
   }

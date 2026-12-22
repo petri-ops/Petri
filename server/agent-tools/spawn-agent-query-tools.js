@@ -134,7 +134,7 @@ async function interrupt_agent(args, ctx) {
       child.taskId, 'interrupt_requested',
       { by: 'parent', parentTaskId, at: new Date().toISOString() },
     );
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   return {
     ok: true,
     agentId: child.taskId,

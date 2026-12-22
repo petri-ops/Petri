@@ -365,7 +365,7 @@ async function buildTurnInjection(systemPrompt, messages, { embed, conversationI
         citations = knowledgeTurn.hits || [];
       }
     }
-  } catch {}
+  } catch { /* fail-soft: optional knowledge cleanup/lookup */ }
   return { systemPrompt, knowledgeTokens, citations };
 }
 

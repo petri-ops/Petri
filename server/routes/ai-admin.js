@@ -125,7 +125,7 @@ module.exports = function mountAdmin(app) {
         : await adb.prepare('SELECT id, user_id, action, args, ts, undone, undone_at, undo_token FROM agent_audit ORDER BY ts DESC LIMIT ?').all(limit);
       const items = rows.map(r => {
         let argsParsed = null;
-        try { argsParsed = JSON.parse(r.args || '{}'); } catch {}
+        try { argsParsed = JSON.parse(r.args || '{}'); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
         return {
           id: r.id, user_id: r.user_id, action: r.action, ts: r.ts,
           undone: _boolFromDb(r.undone), undone_at: r.undone_at,

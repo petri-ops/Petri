@@ -134,10 +134,10 @@ function atomicWriteSelectionFile(workspaceRoot, selectionId, fileName, content)
     return canonical;
   } finally {
     if (fd !== null) {
-      try { fs.closeSync(fd); } catch {}
+      try { fs.closeSync(fd); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     }
     if (temporaryCreated) {
-      try { fs.unlinkSync(temporary); } catch {}
+      try { fs.unlinkSync(temporary); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     }
   }
 }

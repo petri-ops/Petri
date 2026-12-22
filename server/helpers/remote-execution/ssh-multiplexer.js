@@ -159,7 +159,7 @@ function muxError(message) {
 function killSession(session) {
   session.alive = false;
   if (sessions.get(session.key) === session) sessions.delete(session.key);
-  try { session.child.kill(); } catch {}
+  try { session.child.kill(); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 }
 
 /** 取（或建）alias 的会话。 */

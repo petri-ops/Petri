@@ -4,6 +4,7 @@
  *  verify_understanding, suggest_review, record_learning_signal)
  */
 const dbMod = require('../db');
+const logger = require('../logger');
 const { withSessionExecutionTarget } = require('../helpers/remote-execution/session-target');
 const { runTaskConfirmationHooks } = require('../domain/task-confirmation-hooks');
 const { createResultStudioRepository } = require('../domain/result-repository');
@@ -647,7 +648,7 @@ async function _executeRunTool(toolId, params, userId, ackToken, projectId, scie
     };
   } catch (e) {
     if (scientificJob?.id) {
-      try { dbMod.updateToolJob(scientificJob.id, { status: 'failed', error: e.message, completedAt: Date.now() }); } catch {}
+      try { dbMod.updateToolJob(scientificJob.id, { status: 'failed', error: e.message, completedAt: Date.now() }); } catch (markErr) { logger.error('[learning] updateToolJob failed status write failed', { jobId: scientificJob.id, error: markErr && markErr.message }); }
     }
     return { ok: false, error: 'run_exception', message: e.message, toolId };
   }

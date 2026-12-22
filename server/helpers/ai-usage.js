@@ -53,8 +53,8 @@ for (const statement of [
 ]) {
   try { sqlite.exec(statement); } catch { /* already migrated */ }
 }
-try { sqlite.exec('CREATE INDEX IF NOT EXISTS idx_ai_usage_provider_ts ON ai_usage(provider, ts DESC)'); } catch {}
-try { sqlite.exec('CREATE INDEX IF NOT EXISTS idx_ai_usage_conv ON ai_usage(conversation_id)'); } catch {}
+try { sqlite.exec('CREATE INDEX IF NOT EXISTS idx_ai_usage_provider_ts ON ai_usage(provider, ts DESC)'); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
+try { sqlite.exec('CREATE INDEX IF NOT EXISTS idx_ai_usage_conv ON ai_usage(conversation_id)'); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 
 function recordAiUsage({userId, taskId, kind, model, provider, promptTokens, completionTokens, cacheReadTokens, cacheCreationTokens, latencyMs, errorCode, conversationId, costCny, costStatus, attempt, retryable, contextExceeded, cancelledByUser}) {
   try {

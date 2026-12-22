@@ -120,7 +120,7 @@ const REALM_PRELUDE = `'use strict';
 (function () {
   var g = globalThis;
   // Date → 不可达（脚本要时间只能用宿主注入的 now()）
-  try { Object.defineProperty(g, 'Date', { value: undefined, configurable: false, writable: false }); } catch (e) {}
+  try { Object.defineProperty(g, 'Date', { value: undefined, configurable: false, writable: false }); } catch { /* fail-soft: best-effort sandbox hardening */ }
   // Math → 无 random 副本（其余方法保留）
   try {
     var safe = {};
@@ -129,7 +129,7 @@ const REALM_PRELUDE = `'use strict';
       if (names[i] !== 'random') safe[names[i]] = Math[names[i]];
     }
     Object.defineProperty(g, 'Math', { value: safe, configurable: false, writable: false });
-  } catch (e) {}
+  } catch { /* fail-soft: best-effort sandbox hardening */ }
 })();
 `;
 

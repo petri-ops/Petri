@@ -154,7 +154,7 @@ function createCredentialStore(options = {}) {
         execFileSync('/usr/bin/security', [
           'delete-generic-password', '-a', id, '-s', KEYCHAIN_SERVICE,
         ], { stdio: 'ignore' });
-      } catch {}
+      } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
       return;
     }
     const state = readStoreState();

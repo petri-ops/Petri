@@ -37,7 +37,7 @@ const STATIC_DEMO_ENABLED =
     fs.existsSync(TOOL_DEMO_RESULTS_DIR)
   );
 
-try { fs.mkdirSync(JOBS_DIR, {recursive: true}); } catch {}
+try { fs.mkdirSync(JOBS_DIR, {recursive: true}); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 // BLOCK-83 P4：legacy 脚本目录不再由核心创建（领域脚本随领域包交付）
 
 function userId(req) { return req.user && (req.user.id || req.user.userId) || null; }

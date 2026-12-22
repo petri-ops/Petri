@@ -73,7 +73,7 @@ function createWorkspaceTools(options = {}) {
             .prepare('SELECT * FROM project_g0_baselines WHERE project_id = ?')
             .get(projectId);
           if (baseline) project = { ...project, g0_baseline: baseline };
-        } catch {}
+        } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
       }
       assertProjectG0Compatible(project);
     }

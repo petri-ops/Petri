@@ -93,18 +93,18 @@ function parseJsonText(text) {
   if (!source) return null;
   try {
     return JSON.parse(source);
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   const objectMatch = source.match(/\{[\s\S]*\}/);
   if (objectMatch) {
     try {
       return JSON.parse(objectMatch[0]);
-    } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   }
   const arrayMatch = source.match(/\[[\s\S]*\]/);
   if (arrayMatch) {
     try {
       return JSON.parse(arrayMatch[0]);
-    } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   }
   return null;
 }

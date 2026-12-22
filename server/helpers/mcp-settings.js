@@ -91,7 +91,7 @@ function legacyErrorFor(diagnostics) {
 function _ensureDir() {
   try {
     fs.mkdirSync(SETTINGS_DIR, { recursive: true });
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 }
 
 /** 校验并规范化单条 server 配置；非法返回 { error }（形状真相在注册表，语义关系留在这里）。 */

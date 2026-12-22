@@ -20,7 +20,7 @@ function selectArtifactResultDir({ job, result, jobsDir = '' } = {}) {
     try {
       const persisted = path.resolve(persistedResultDir);
       if (fs.existsSync(persisted) && fs.statSync(persisted).isDirectory()) return persisted;
-    } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   }
   const bases = [
     result && result.resultDir,
@@ -73,7 +73,7 @@ async function reconcileToolJobArtifacts({ job, db, jobsDir = '' }) {
   try {
     const manifestPath = path.join(resultDir, 'manifest.json');
     if (fs.existsSync(manifestPath)) diskManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   const hydrated = diskManifest
     ? { ...diskManifest, ...stored, manifest: diskManifest }
     : stored;

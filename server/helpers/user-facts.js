@@ -44,8 +44,8 @@ async function _ensureTable() {
   } catch {
     /* ignore */
   }
-  try { await adb.prepare('ALTER TABLE user_facts ADD COLUMN project_id TEXT').run(); } catch {}
-  try { await adb.prepare('CREATE INDEX IF NOT EXISTS idx_user_facts_project ON user_facts(user_id, project_id, pinned DESC, updated_at DESC)').run(); } catch {}
+  try { await adb.prepare('ALTER TABLE user_facts ADD COLUMN project_id TEXT').run(); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
+  try { await adb.prepare('CREATE INDEX IF NOT EXISTS idx_user_facts_project ON user_facts(user_id, project_id, pinned DESC, updated_at DESC)').run(); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   // BLOCK-182 — 生命周期三列幂等升级（status/superseded_by/last_confirmed_at，try/catch 已存在静默）。
   try { lifecycleEnsure()(dbMod.getDatabase()); } catch { /* 升级失败不阻塞建表 */ }
 }
@@ -197,7 +197,7 @@ async function buildFactsBlockAsync(userId, maxChars = 1200, projectId = null) {
     let age = 999 * DAY;
     try {
       age = now - new Date(f.updated_at).getTime();
-    } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     if (age <= 30 * DAY) fresh.push(f);
     else if (age <= 90 * DAY) aging.push(f);
     else old.push(f);
@@ -259,7 +259,7 @@ function buildFactsBlock(userId, maxChars = 1200, projectId = null) {
     let age = 999 * DAY;
     try {
       age = now - new Date(f.updated_at).getTime();
-    } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     if (age <= 30 * DAY) fresh.push(f);
     else if (age <= 90 * DAY) aging.push(f);
   }

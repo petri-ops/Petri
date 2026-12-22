@@ -92,7 +92,7 @@ function listInFlightPrimaryTasks(userId, conversationId) {
   `).all(userId);
   const mapped = rows.map((row) => {
     let rowConversationId = null;
-    try { rowConversationId = (JSON.parse(row.params) || {}).conversationId || null; } catch {}
+    try { rowConversationId = (JSON.parse(row.params) || {}).conversationId || null; } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     return {
       taskId: row.taskId,
       status: row.status,
@@ -194,7 +194,7 @@ function countRunningAgentTasks(userId) {
     try {
       const params = JSON.parse(row.params || '{}');
       if (params && params.kind === 'subagent') kind = 'subagent';
-    } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     if (kind === 'subagent') subagent += 1;
     else primary += 1;
   }

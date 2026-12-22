@@ -90,7 +90,7 @@ function stagedInputMutationIssues(snapshots = []) {
         currentSize = stat.size;
         currentSha256 = sha256File(currentPath);
       }
-    } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     if (currentPath === snapshot.path
         && currentSize === snapshot.sizeBytes
         && currentSha256 === snapshot.sha256) return [];
@@ -345,7 +345,7 @@ function reconcileArtifactTruth({
       continue;
     }
     let stat = null;
-    try { stat = fs.statSync(filePath); } catch {}
+    try { stat = fs.statSync(filePath); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     if (!stat || !stat.isFile() || stat.size === 0) {
       issues.push({
         code: required ? 'required_artifact_empty' : 'artifact_empty',

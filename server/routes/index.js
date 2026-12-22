@@ -47,7 +47,7 @@ module.exports = async function registerRoutes(app) {
         let dbOk = false;
         try {
           dbOk = Boolean(db.prepare('SELECT 1').get());
-        } catch {}
+        } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
         const writeOk = writeProbeOk();
         const freeBytes = diskFreeBytes();
         const diskOk = freeBytes === null ? null : freeBytes > 200 * 1024 * 1024; // <200MB 判红

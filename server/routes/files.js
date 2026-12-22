@@ -43,7 +43,7 @@ function getProjectWorkspace(projectId) {
   if (!project || !project.workspace_path) return null;
   try {
     fs.mkdirSync(project.workspace_path, { recursive: true });
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   return project.workspace_path;
 }
 
@@ -138,7 +138,7 @@ function listRecursiveLocal(rootDir, startRel, showHiddenEntries) {
       const full = path.join(dir, entry.name);
       const relPath = rel ? `${rel}/${entry.name}` : entry.name;
       let stat = null;
-      try { stat = fs.statSync(full); } catch {}
+      try { stat = fs.statSync(full); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
       entries.push({
         name: entry.name,
         type: isDir ? 'dir' : 'file',

@@ -27,15 +27,15 @@ function _getSqlite() {
 // PLAN_STEP_LINK_v1 migration (idempotent)
 try {
   _getSqlite().exec('ALTER TABLE copilot_plan_steps ADD COLUMN analysis_id TEXT');
-} catch {}
+} catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 // PLAN_CONV_LINK_v1 migration
 try {
   _getSqlite().exec('ALTER TABLE copilot_plans ADD COLUMN conversation_id TEXT');
-} catch {}
+} catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 // PLAN_TOOL_JOB_LINK_v1 migration（方案 C：bulk 工具走 tool_jobs，平行 analysis_id）
 try {
   _getSqlite().exec('ALTER TABLE copilot_plan_steps ADD COLUMN tool_job_id TEXT');
-} catch {}
+} catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 
 function syncPlanStepStatusFromAnalysis(analysisId, newStatus, errorText) {
   if (!analysisId) return;

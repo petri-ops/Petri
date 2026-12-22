@@ -46,10 +46,10 @@ async function undoAgentAct(userId, undoToken) {
   let result = {};
   try {
     _args = JSON.parse(row.args || '{}');
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   try {
     result = JSON.parse(row.result || '{}');
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 
   let undoOk = false;
   let undoMsg = '';

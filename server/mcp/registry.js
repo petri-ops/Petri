@@ -323,7 +323,7 @@ async function runPluginToolRemote({ sessionExecutionTargetId, jobDir, plugin, l
     try {
       dbModule.getAsyncDatabase().prepare('UPDATE tool_jobs SET status=?, error=? WHERE id=?')
         .run('failed', '远程执行目标已退役（BLOCK-76）：远程算力请创建 SSH 项目', toolJobId);
-    } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     return failWith('远程执行目标已退役（BLOCK-76）：远程算力请创建 SSH 项目（执行面自动钉定节点）');
   } catch (error) {
     return failWith(`远程执行异常：${error.message}`);
@@ -364,7 +364,7 @@ async function runPluginToolSshDirect({ sshProjectRow, jobDir, plugin, language,
     let fullLog = '';
     try {
       fullLog = (await runner.pullLog({ jobId, offset: 0 })).chunk.toString('utf8');
-    } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 
     const executionTarget = {
       kind: 'ssh-native',
@@ -410,7 +410,7 @@ async function runPluginToolSshDirect({ sshProjectRow, jobDir, plugin, language,
       const gwRead = require('../helpers/workspace-gateway').resolveWorkspaceBackend(sshProjectRow).backend;
       const mb = await gwRead.read(`results/jobs/${jobId}/output/manifest.json`);
       manifest = JSON.parse(mb.toString('utf8'));
-    } catch {}
+    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     const directSummary = {
       workspaceKind: 'ssh',
       ssh: { alias: target.alias, path: sshProjectRow.remote_path },

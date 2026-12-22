@@ -197,7 +197,7 @@ function ensureWorkspaceDir(workspacePath) {
   if (!workspacePath) return;
   try {
     fs.mkdirSync(workspacePath, { recursive: true });
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 }
 
 function hydrateProjectWorkspace(project) {
@@ -211,7 +211,7 @@ function hydrateProjectWorkspace(project) {
   const workspacePath = defaultProjectWorkspacePath(project);
   try {
     stmts.setProjectWorkspacePath.run(workspacePath, now(), project.id);
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
   ensureWorkspaceDir(workspacePath);
   return { ...project, workspace_path: workspacePath };
 }

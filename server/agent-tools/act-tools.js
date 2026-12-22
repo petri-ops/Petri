@@ -26,7 +26,7 @@ const UI_ACTION_PAYLOAD_MAX_BYTES = 8 * 1024;
 function _log(line) {
   try {
     logger.info(`[act-tool] ${line}`);
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 }
 
 // ADMIN_AI_GOV_v1: also honor the global pause flag
@@ -113,7 +113,7 @@ async function tool_act(args, ctx) {
     if (recent && recent.n >= 5) {
       return { error: 'rate_limited', message: '1 分钟内已执行 5 次写操作，请稍候再试。' };
     }
-  } catch {}
+  } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
 
   const type = args.type;
   if (!CORE_ACT_TYPES.includes(type)) {
