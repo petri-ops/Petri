@@ -1,3 +1,5 @@
+const crypto = require('crypto');
+
 const DEFAULT_RENDERER_ORIGINS = [
   'http://localhost:3000',
   'http://127.0.0.1:3000',
@@ -59,6 +61,43 @@ function isTrustedDesktopOrigin(origin) {
 // 后端兼容，真实栈恒有 env；server boot 在 env 在场时把 token 落 0600 文件供流读取）。
 const TOKEN_MUTATING_METHODS = new Set(['POST', 'PUT', 'DELETE', 'PATCH']);
 
+function timingSafeTokenEqual(provided, expected) {
+  if (typeof provided !== 'string' || typeof expected !== 'string') return false;
+  if (!provided || !expected) return false;
+  const a = Buffer.from(provided, 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+function readLocalTokenHeader(req) {
+  const headers = req && req.headers ? req.headers : {};
+  const direct = headers['x-petri-local-request-token'];
+  if (typeof direct === 'string' && direct) return direct;
+  const auth = headers.authorization;
+  if (typeof auth === 'string' && auth.startsWith('Bearer ')) {
+    return auth.slice(7).trim();
+  }
+  return undefined;
+}
+
+/**
+ * P0-1 — 主进程控制面（/_internal/*）强制本机 token 鉴权（fail-closed）：
+ * 未配置 PETRI_LOCAL_REQUEST_TOKEN 或 token 不匹配（恒时比较）一律 403。
+ */
+function requireLocalRequestToken(req, res, next) {
+  const expected = process.env.PETRI_LOCAL_REQUEST_TOKEN;
+  const provided = readLocalTokenHeader(req);
+  if (!timingSafeTokenEqual(provided, expected)) {
+    return res.status(403).json({
+      status: 'error',
+      error: 'local_request_token_required',
+      message: '控制面接口必须携带正确的本机随机 token（x-petri-local-request-token）。',
+    });
+  }
+  return next();
+}
+
 function requireTrustedDesktopOrigin(req, res, next) {
   const origin = req && req.headers ? req.headers.origin : undefined;
   if (!isTrustedDesktopOrigin(origin)) {
@@ -73,7 +112,7 @@ function requireTrustedDesktopOrigin(req, res, next) {
     const expected = process.env.PETRI_LOCAL_REQUEST_TOKEN;
     if (expected) {
       const provided = req.headers ? req.headers['x-petri-local-request-token'] : undefined;
-      if (provided !== expected) {
+      if (!timingSafeTokenEqual(provided, expected)) {
         return res.status(403).json({
           status: 'error',
           error: 'local_request_token_required',
@@ -95,6 +134,8 @@ module.exports = {
   isLoopbackHttpOrigin,
   isTrustedDesktopOrigin,
   normalizeHttpOrigin,
+  timingSafeTokenEqual,
+  requireLocalRequestToken,
   requireTrustedDesktopOrigin,
   trustedDesktopOrigins,
   corsOrigin,

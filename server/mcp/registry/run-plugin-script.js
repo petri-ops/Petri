@@ -28,7 +28,7 @@ const {
   captureStagedInputSnapshots,
   reconcileArtifactTruth,
 } = require('../../helpers/artifact-truth');
-const { checkAllowedDownstream } = require('../../helpers/agent/security-boundaries');
+const { checkAllowedDownstream } = require('../../helpers/agent/security-boundaries'); const { childEnv } = require('../../../libs/libcore/child-env-sanitizer');
 const { createResultArchive } = require('../../packs/result/result-archive');
 const { validateDomainUploads } = require('../../helpers/approval/upload-domain-validation');
 
@@ -450,19 +450,19 @@ async function _runPluginScript(
       });
     }
     let runCmd;
-    let runEnv = undefined;
+    let runEnv = childEnv(); // P0-1：默认脱敏 env，防继承未脱敏 process.env
     if (plugin.language === 'r') {
       runCmd = [executor.binPath, runScript, jobDir];
       // 插件包注入 R_LIBS_USER（provisioned bundle → pluginDir/packages/r → R home）。
       // 三段式组装逻辑抽到 server/domain/r-libs-resolver.js（与 tools-executor.js 共用）。
       const resolvedEnv = resolveRLibsForPlugin(plugin);
-      if (resolvedEnv) runEnv = resolvedEnv;
+      if (resolvedEnv) runEnv = childEnv(resolvedEnv);
     } else {
       // Harness Python 插件与 R 插件统一使用第一个位置参数传 job_dir。
       // 旧的 --params 约定属于 FigCode/非插件执行，不得混入插件协议。
       runCmd = [executor.binPath, runScript, jobDir];
       const spawnCmd = executor.buildSpawnCommand(runScript, jobDir, args || {});
-      if (spawnCmd.env) runEnv = spawnCmd.env;
+      if (spawnCmd.env) runEnv = childEnv(spawnCmd.env);
     }
 
     // 4. 执行 — BLOCK-10 S-001: enforce plugin → downstream side-effect

@@ -26,6 +26,21 @@ const SESSION_TTL_MS = 5 * 60 * 1000;
 const MAX_BUFFER_BYTES = 64 * 1024;
 const MAX_READ_BYTES = 64 * 1024;
 const DEFAULT_SHELL = process.env.SHELL || '/bin/sh';
+const ALLOWED_SHELLS = new Set([
+  DEFAULT_SHELL,
+  '/bin/sh',
+  '/bin/bash',
+  '/bin/zsh',
+  '/usr/bin/sh',
+  '/usr/bin/bash',
+  '/usr/bin/zsh',
+  'sh',
+  'bash',
+  'zsh',
+  'cmd.exe',
+  'powershell.exe',
+  'pwsh.exe',
+]);
 
 /**
  * @typedef {object} Session
@@ -120,6 +135,9 @@ function terminalCreate({ name, cwd, shell } = {}) {
   const resolved = resolveAllowlisted(cwd || process.cwd());
   if (!resolved.ok) return { ok: false, error: `cwd: ${resolved.reason}` };
   const useShell = shell || DEFAULT_SHELL;
+  if (typeof useShell !== 'string' || !ALLOWED_SHELLS.has(useShell)) {
+    return { ok: false, error: `shell not allowed: ${String(useShell)}` };
+  }
   const id = genId();
   let ptyProcess;
   try {

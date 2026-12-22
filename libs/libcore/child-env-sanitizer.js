@@ -28,9 +28,9 @@ function sanitizeChildEnv(base = process.env) {
   return { env, stripped };
 }
 
-/** 仅取剥离后的环境（调用点薄接线用）。 */
+/** 仅取剥离后的环境（调用点薄接线用）。 @returns {NodeJS.ProcessEnv} */
 function childEnv(base = process.env) {
-  return sanitizeChildEnv(base).env;
+  return /** @type {NodeJS.ProcessEnv} */ (sanitizeChildEnv(base).env);
 }
 
 module.exports = { sanitizeChildEnv, childEnv, SENSITIVE_EXACT, SENSITIVE_PATTERN };

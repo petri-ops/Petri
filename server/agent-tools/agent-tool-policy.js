@@ -350,7 +350,7 @@ function decideAgentToolCall({ name, args = {}, ctx = {}, contract, preflight = 
     !explicitToolApproval
     && operation.mutating
     && ctx.mcpApproval
-    && ctx.mcpApproval.destructive === true
+    && ctx.mcpApproval.destructive !== false
     && ctx.mcpApproval.serverId
     && !autoAllowed
   ) {

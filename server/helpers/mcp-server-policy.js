@@ -50,11 +50,18 @@ function normalizePolicy(raw) {
   return { trust, allow: clean(raw.allow), block: clean(raw.block) };
 }
 
-/** 读全部策略；文件缺失/损坏/形状错 = 空表（fail-closed 到默认全允许）。 */
+/** 读全部策略；文件缺失 = 空表；文件损坏/不可解析 = corrupt 标记（P0-1 fail-closed）。 */
 function readStore() {
+  let rawText;
   try {
-    const raw = JSON.parse(fs.readFileSync(policyFilePath(), 'utf8'));
-    if (!isPlainObject(raw) || !isPlainObject(raw.servers)) return { version: VERSION, servers: {} };
+    rawText = fs.readFileSync(policyFilePath(), 'utf8');
+  } catch (error) {
+    if (error && error.code === 'ENOENT') return { version: VERSION, servers: {} };
+    return { version: VERSION, servers: {}, corrupt: true };
+  }
+  try {
+    const raw = JSON.parse(rawText);
+    if (!isPlainObject(raw) || !isPlainObject(raw.servers)) return { version: VERSION, servers: {}, corrupt: true };
     const serverEntries = [];
     for (const [id, entry] of Object.entries(raw.servers)) {
       if (!isPlainObject(entry)) continue;
@@ -62,7 +69,7 @@ function readStore() {
     }
     return { version: VERSION, servers: Object.fromEntries(serverEntries) };
   } catch {
-    return { version: VERSION, servers: {} };
+    return { version: VERSION, servers: {}, corrupt: true };
   }
 }
 
@@ -91,6 +98,9 @@ function policyForServer(serverId, store = readStore()) {
  */
 function evaluateTool(serverId, toolName, store = readStore()) {
   const policy = policyForServer(serverId, store);
+  if (store && store.corrupt) {
+    return { allowed: false, reason: 'policy_corrupt', policy };
+  }
   const name = String(toolName || '');
   if (policy.block.includes(name)) return { allowed: false, reason: 'blocked', policy };
   if (policy.allow.length > 0 && !policy.allow.includes(name)) {

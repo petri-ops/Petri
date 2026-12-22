@@ -10747,6 +10747,20 @@
       ],
       "tests": [],
       "commands": []
+    },
+    {
+      "id": "p0-1-security-hardening",
+      "classifiesScripts": false,
+      "note": "P0-1 本机控制面鉴权与 express.json 顺序、plugin 环境脱敏、祖先 realpath 校验、MCP 策略损坏 fail-closed/未标注 destructiveHint 审批门、IDE PTY shell 白名单回归。",
+      "patterns": [
+        "test/p0-1-security-hardening.test.mjs"
+      ],
+      "tests": [
+        "test/p0-1-security-hardening.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

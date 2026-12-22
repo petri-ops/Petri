@@ -11,7 +11,7 @@ const express = require('express');
 const logger = require('./logger');
 const { v4: uuidv4 } = require('uuid');
 const { LOCAL_USER, setupAuthRoutes } = require('./auth');
-const { corsOrigin, isTrustedDesktopOrigin } = require('./helpers/local-request-boundary');
+const { corsOrigin, isTrustedDesktopOrigin, timingSafeTokenEqual } = require('./helpers/local-request-boundary');
 
 function requestIdMiddleware(req, res, next) {
   const rid = req.headers['x-request-id'] || uuidv4().slice(0, 12);
@@ -58,7 +58,7 @@ function rejectUntrustedOrigin(req, res, next) {
     if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
       const expected = process.env.PETRI_LOCAL_REQUEST_TOKEN;
       const provided = req && req.headers ? req.headers['x-petri-local-request-token'] : undefined;
-      if (!expected || provided !== expected) {
+      if (!timingSafeTokenEqual(provided, expected)) {
         return res.status(403).json({
           status: 'error',
           error: 'local_request_token_required',
@@ -102,10 +102,10 @@ function requestTimingMiddleware(req, res, next) {
 
 function setupBootstrap(app, { db }) {
   app.use(cors({ origin: corsOrigin }));
-  app.use(express.json({ limit: '200mb' }));
   app.use(requestIdMiddleware);
-  // BLOCK-434 W2（M5 接线）：全局 Origin 门——必须在业务路由之前挂载。
+  // BLOCK-434 W2 / P0-1：全局 Origin 门必须在 express.json 解析 200MB 请求体之前拦截。
   app.use(rejectUntrustedOrigin);
+  app.use(express.json({ limit: '200mb' }));
   if (require('./helpers/devtools/perf-probe').envEnabled()) app.use(requestTimingMiddleware);
 
   setupAuthRoutes(app, db);

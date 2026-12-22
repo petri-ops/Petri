@@ -56,13 +56,8 @@ function getProjectRecord(projectId) {
 function resolveInside(root, relativePath) {
   const target = safeJoinUnder(root, String(relativePath || ''));
   if (!target) return null;
-  try {
-    const realRoot = fs.realpathSync(root);
-    const realTarget = fs.realpathSync(target);
-    if (realTarget !== realRoot && !realTarget.startsWith(realRoot + path.sep)) return null;
-  } catch (error) {
-    if (error.code !== 'ENOENT') return null;
-  }
+  const { isRealpathWithin } = require('../../libs/libcore/path-safe');
+  if (!isRealpathWithin(root, target).ok) return null;
   return target;
 }
 
@@ -298,9 +293,10 @@ module.exports = function registerFileRoutes(app) {
     // 带 Origin:null（实机抓真「拖到桌面不成功」根因：源白名单 403）。放行组合 =
     // Origin 可信 或 携带本机 query token（与前端 getToken() 同一常量；Host 白名单
     // 已限回环，与 Bearer 常量同权级，无新增攻击面）。仅此端点，其它端点不动。
+    const { timingSafeTokenEqual } = require('../../libs/libcore/local-request-boundary');
     const DRAG_OUT_TOKEN = process.env.PETRI_LOCAL_REQUEST_TOKEN || require("crypto").randomBytes(16).toString("hex"); // W7-10 每 boot 随机
     const fileDownloadGuard = (req, res, next) => {
-      if (req.query && req.query.token === DRAG_OUT_TOKEN) return next();
+      if (req.query && timingSafeTokenEqual(req.query.token, DRAG_OUT_TOKEN)) return next();
       return requireTrustedDesktopOrigin(req, res, next);
     };
     app.get('/api/workspaces/:projectId/file', fileDownloadGuard, async (req, res) => {

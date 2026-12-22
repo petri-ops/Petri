@@ -8,6 +8,8 @@
  * （/api/health 暴露 count+清单，readiness=false），主进程探活可据此判定真就绪。
  */
 const logger = require('../logger');
+const { requireLocalRequestToken } = require('../../libs/libcore/local-request-boundary');
+const { isRealpathWithin } = require('../../libs/libcore/path-safe');
 const routeLoadFailures = [];
 
 module.exports = async function registerRoutes(app) {
@@ -82,19 +84,35 @@ module.exports = async function registerRoutes(app) {
     // connection.js 退出收敛（checkpoint(TRUNCATE)+close）再 exit，Windows 上不再被
     // TerminateProcess 硬杀跳过收尾。响应先落、100ms 后自退（排在既有 will-quit 收敛链上）。
     ['Drain shutdown', () => {
-      app.post('/api/_internal/shutdown', (_req, res) => {
+      app.post('/api/_internal/shutdown', requireLocalRequestToken, (_req, res) => {
         res.json({ ok: true, draining: true });
         setTimeout(() => process.exit(0), 150);
       });
     }],
-    // RUNTIME-HOTSWAP P3/P4 — 主进程内部面（仅本机回环，与 shutdown 同层，只读/快照）：
+    // RUNTIME-HOTSWAP P3/P4 — 主进程内部面（强制本机 token 鉴权，P0-1）：
     //   GET  /api/_internal/activity → 全局在途工作计数（idle 边界切换判据）
-    //   POST /api/_internal/snapshot → SQLite 在线 backup 到指定绝对路径（切换前快照）
+    //   POST /api/_internal/snapshot → SQLite 在线 backup 到白名单目录（切换前快照）
     ['Runtime hotswap internals', () => {
       const pathMod = require('path');
       const fsMod = require('fs');
       const db = require('../db').getDatabase();
-      app.get('/api/_internal/activity', (_req, res) => {
+      const SNAPSHOT_EXTS = new Set(['.db', '.bak', '.sqlite']);
+      const allowedSnapshotRoots = () => {
+        const roots = [];
+        if (process.env.PETRI_RUNTIME_STORE_ROOT) {
+          roots.push(pathMod.join(process.env.PETRI_RUNTIME_STORE_ROOT, 'snapshots'));
+        }
+        if (process.env.PETRI_LOCAL_DATA_DIR) {
+          const dataDir = pathMod.resolve(process.env.PETRI_LOCAL_DATA_DIR);
+          roots.push(dataDir, pathMod.join(dataDir, 'snapshots'), pathMod.join(dataDir, 'backups'));
+          roots.push(pathMod.join(pathMod.dirname(dataDir), 'runtimes', 'snapshots'));
+        }
+        if (db && typeof db.name === 'string' && db.name && db.name !== ':memory:') {
+          roots.push(pathMod.dirname(pathMod.resolve(db.name)));
+        }
+        return [...new Set(roots)];
+      };
+      app.get('/api/_internal/activity', requireLocalRequestToken, (_req, res) => {
         try {
           const agentTasks = require('../agent-task-store');
           const approvalRequests = require('../helpers/approval-request-store');
@@ -117,15 +135,27 @@ module.exports = async function registerRoutes(app) {
           res.status(500).json({ ok: false, error: e && e.message });
         }
       });
-      app.post('/api/_internal/snapshot', async (req, res) => {
+      app.post('/api/_internal/snapshot', requireLocalRequestToken, async (req, res) => {
         try {
           const target = req.body && typeof req.body.targetPath === 'string' ? req.body.targetPath : '';
           if (!target || !pathMod.isAbsolute(target)) {
             return res.status(400).json({ ok: false, error: 'target_path_required' });
           }
-          fsMod.mkdirSync(pathMod.dirname(target), { recursive: true });
-          await db.backup(target);
-          return res.json({ ok: true, path: target, bytes: fsMod.statSync(target).size });
+          if (!SNAPSHOT_EXTS.has(pathMod.extname(target).toLowerCase())) {
+            return res.status(403).json({ ok: false, error: 'snapshot_target_not_allowed' });
+          }
+          const resolvedTarget = pathMod.resolve(target);
+          const permitted = allowedSnapshotRoots().some((root) => {
+            const insideLexical = resolvedTarget.startsWith(pathMod.resolve(root) + pathMod.sep);
+            if (!insideLexical) return false;
+            return isRealpathWithin(root, resolvedTarget).ok;
+          });
+          if (!permitted) {
+            return res.status(403).json({ ok: false, error: 'snapshot_target_not_allowed' });
+          }
+          fsMod.mkdirSync(pathMod.dirname(resolvedTarget), { recursive: true });
+          await db.backup(resolvedTarget);
+          return res.json({ ok: true, path: resolvedTarget, bytes: fsMod.statSync(resolvedTarget).size });
         } catch (e) {
           return res.status(500).json({ ok: false, error: e && e.message });
         }

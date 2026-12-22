@@ -107,7 +107,10 @@ function approvalFields(decision) {
 function resolveMcpApprovalContext(entry) {
   const meta = entry && entry.contract && entry.contract.mcpApproval;
   if (!meta || typeof meta !== 'object' || !meta.serverId) return null;
-  const base = { serverId: String(meta.serverId), destructive: meta.destructive === true };
+  const base = {
+    serverId: String(meta.serverId),
+    ...(typeof meta.destructive === 'boolean' ? { destructive: meta.destructive } : {}),
+  };
   try {
     const { policyForServer } = require('../helpers/mcp-server-policy');
     return { ...base, trust: policyForServer(base.serverId).trust };

@@ -53,6 +53,7 @@ function readMcpHints(tool) {
   return {
     readOnly: annotations.readOnlyHint === true,
     destructive: annotations.destructiveHint === true,
+    destructiveExplicit: typeof annotations.destructiveHint === 'boolean',
     openWorld: annotations.openWorldHint === true,
     idempotent: annotations.idempotentHint === true,
   };
@@ -457,7 +458,14 @@ function getMcpToolEntry(name) {
   const policy = row.policy || toolPolicy.policyFor(row.name);
   const hints = readMcpHints(row.tool);
   const contract = mcpToolContract(row.tool, policy.contractMode);
-  if (hints.destructive) contract.mcpApproval = { serverId: row.serverId, destructive: true };
+  // P0-1：写工具（非只读）一律挂 mcpApproval；未显式声明 destructiveHint 留 undefined（由 policy 按 ask 处理）
+  if (hints.destructive) {
+    contract.mcpApproval = { serverId: row.serverId, destructive: true };
+  } else if (contract.sideEffect !== 'none') {
+    contract.mcpApproval = hints.destructiveExplicit
+      ? { serverId: row.serverId, destructive: false }
+      : { serverId: row.serverId };
+  }
   return {
     definition: deepShape({
       type: 'function',
