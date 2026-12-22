@@ -10,13 +10,13 @@
 ## 1. 全量盘点（128 个 >500 行生产文件，不含 .d.ts）
 
 - 基线：**128** 个 >500 行文件（非 CSS 105 / CSS 23）。
-- 本轮拆分：**25** 个（全部降到 <700 行）；新增 **57** 个模块，最大 **681** 行，无新 >700 文件。
-- 待后续波次（wave-2，仍 >700 行）：**5** 个（B 类巨型组件 1 + C 类单巨型函数 4）。
+- 本轮拆分：**26** 个（全部降到 <700 行）；新增 **62** 个模块，最大 **681** 行，无新 >700 文件。
+- 待后续波次（wave-2，仍 >700 行）：**4** 个（C 类单巨型函数 4）。
 - CSS 保留不拆：**23** 个（级联/视觉风险 + 不减总行数；已有 `*.parts` 拆分先例）。
 - 观察（500–700 行）：**75** 个（未超阈值）。
 - 全量台账：`acceptance/large-file-opt-2026-12-22/LEDGER.md` + `LEDGER.json`（`scan.mjs` 可复跑）。
 
-## 2. 已拆分 25 文件
+## 2. 已拆分 26 文件
 
 | 原文件 | 拆分前 | 拆分后 | 新增模块（行数） |
 | --- | ---: | ---: | --- |
@@ -48,6 +48,7 @@
 拆分方式：按顶层函数/子组件/数据表纯搬运抽取，原文件保留导出面（必要时 re-export）；行为零改动。
 
 | `frontend/src/components/svg-editor/SvgEditorViewer.tsx` | 1727 | 642 | `svgEditorViewerHelpers.ts` (224) · `useSvgEditorDocument.ts` (220) · `useSvgEditorRevisions.ts` (69) · `useSvgEditorGradient.ts` (106) · `useSvgEditorExport.ts` (75) · `useSvgEditorSelectionActions.ts` (333) · `SvgEditorStageBars.tsx` (102) · `SvgEditorToolbar.tsx` (170) · `SvgEditorLayersPanel.tsx` (163) · `SvgEditorInspectorPanel.tsx` (389) |
+| `frontend/src/pages/project-workspace/RightFileTree.tsx` | 1079 | 444 | `useRightFileTreeData.ts` (247) · `useRightFileTreeOps.ts` (284) · `useRightFileTreeTabs.ts` (221) · `RightFileTreeToolbar.tsx` (162) · `RightFileTreeCloseDialog.tsx` (61) |
 ## 3. 契约测试同步（静态源码扫描面）
 
 拆分导致部分「读源码字符串」契约测试的扫描面变化，已同步为读取原文件 + 新模块（断言不弱化）：

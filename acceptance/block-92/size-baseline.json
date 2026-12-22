@@ -234,14 +234,6 @@
       "sha256": "d69a22db37b7923e9ecc6257173b5f198a71016da31d9ef1a11073beebd9b4ca"
     },
     {
-      "path": "frontend/src/pages/project-workspace/RightFileTree.tsx",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 1079,
-      "bytes": 49261,
-      "sha256": "fc05ccd5a7727248e9514bc7c9e85a685ff7922c118e405a4f16e886d84507dd"
-    },
-    {
       "path": "src/main.js",
       "wave": "L0",
       "module": "auto-discovered",
@@ -290,7 +282,7 @@
       "sha256": "0b65ee624488fefb039fd14eea3ffb2804c872a292eab5eb7f59c9e4b8f230fc"
     }
   ],
-  "total": 26801,
+  "total": 25722,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

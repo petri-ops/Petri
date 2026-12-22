@@ -473,7 +473,7 @@
   },
   "frontend/src/pages/project-workspace/RightFileTree.tsx": {
     "react-hooks/set-state-in-effect": {
-      "count": 3
+      "count": 1
     }
   },
   "frontend/src/pages/project-workspace/TerminalPanel.tsx": {
@@ -484,6 +484,11 @@
   "frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 2
+    }
+  },
+  "frontend/src/pages/project-workspace/useRightFileTreeData.ts": {
+    "react-hooks/set-state-in-effect": {
+      "count": 3
     }
   },
   "frontend/src/pages/project-workspace/useWorkspaceFileTabs.ts": {

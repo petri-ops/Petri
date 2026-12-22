@@ -1,7 +1,7 @@
 {
   "_about": "W8-12 前端绕过 desktopBridge 直读 window.petri* 的存量棘轮；quality:arch 的 import 图门禁看不到 contextBridge 全局，故单列文本门。新增即红，修复后 --write 下调（只减不增）。",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-22",
   "total": 46,
   "files": {
     "frontend/src/components/backend/BackendStatusProvider.tsx": 1,
@@ -26,8 +26,8 @@
     "frontend/src/lib/projectionTerminalBridge.ts": 1,
     "frontend/src/pages/home/useHomeCreateFlows.ts": 3,
     "frontend/src/pages/home.tsx": 2,
-    "frontend/src/pages/project-workspace/RightFileTree.tsx": 1,
     "frontend/src/pages/project-workspace/TerminalPanel.tsx": 3,
+    "frontend/src/pages/project-workspace/useRightFileTreeOps.ts": 1,
     "frontend/src/pages/welcome.tsx": 1
   }
 }

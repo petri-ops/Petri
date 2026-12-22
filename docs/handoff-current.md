@@ -1,9 +1,10 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改）；深度说明见 [`handoff-2026-12-22.md`](./handoff-2026-12-22.md)。
-> 生成时间：2026-12-22 · HEAD：`3e34244c2` · 分支：`main` · 工作树：有 44 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-22 · HEAD：`e5894f5a3` · 分支：`main` · 工作树：有 37 个未提交改动（closeout 后提交）
 
 ## 最近完成（来自 AUDIT-LOG）
+- **2026-12-22 · LARGE-FILE-OPT-W2C-2** — LARGE-FILE-OPT W2C-2（wave-2c · RightFileTree 1079→444）：三面 hooks（data 247 / ops 284 / tabs 221）+ 顶栏/关闭确认弹层 2 子组件；台账 26 拆分 / 4 余 wave-2（C 类 4）/ 62 新模块；HK-01 5/5 + vitest 150/150 + c…
 - **2026-12-22 · LARGE-FILE-OPT-W2C-1** — LARGE-FILE-OPT W2C-1（wave-2c · SvgEditorViewer 1727→642）：helpers/useSvgEditorDocument/useSvgEditorRevisions/useSvgEditorGradient/useSvgEditorExport/useSvgEditorSelectionActions + …
 - **2026-12-22 · LARGE-FILE-OPT-W2B-2026-12-22** — LARGE-FILE-OPT W2B 续波（大文件拆分 wave-2b · A 类 11 文件）：后端 7（artifact-profiles 701→441 / result-contracts 721→524 / result-selection-tools 742→617 / agent-loop-control 713→586 / registry…
 - **2026-12-22 · HANDOFF-AUTO-2026-12-22** — HANDOFF-AUTO-2026-12-22 收口（收口自动交接）：scripts/handoff-auto.mjs 挂 npm run closeout 末尾自动重写 docs/handoff-current.md（最近完成/活跃计划未完成项/最近提交；幂等）；skill/checklist 补 handoff:auto；HK-01 5/5 + clo…
@@ -11,7 +12,6 @@
 - **2026-12-22 · LARGE-FILE-OPT-W2A-2026-12-22** — LARGE-FILE-OPT W2A 续波（wave-2a · 2/19）：svg-ops.js 800→461（+svg-parse 383）；methods-export.js 730→71（+pack/methods-export-report 681）；台账 13 拆分 / 17 余 wave-2；HK-01 5/5 + 定向 47/47 + cl…
 - **2026-12-22 · ROOT-LAYOUT-2026-12-22** — ROOT-LAYOUT-2026-12-22 收口（根目录归类 P0+P1）：P0 根 model3d/→resources/model3d/samples/、根 data/decision-config.json 归档移除（dev 默认落 .petri-dev-user-data/data）；P1 icons/→build/icons/ 并同步全部引用；…
 - **2026-12-22 · LARGE-FILE-OPT-2026-12-22** — LARGE-FILE-OPT-2026-12-22 收口（大文件拆分 wave-1）：全量 128 个 >500 行盘点；11 个 >700 行文件拆到 <700（新增 22 模块最大 521）；19 wave-2 / 23 CSS 保留 / 75 观察；HK-01 5/5 + 前端 106/106 + checkjs 1650/1663 + code-s…
-- **2026-12-22 · CODE-VOLUME-PHASE2-2026-12-22** — CODE-VOLUME-PHASE2-2026-12-22 收口（历史资产清理 9 文件 · 轻量包）：owner 选 C → 先归档（tar.gz 41,008 B + manifest 9 条 sha256/git blob/恢复命令，基线 12cf2ab39）→ 删除 9 个非活跃文件（3,347 行）；impact-map 同步 3 规则 + 新增…
 
 ## 活跃计划与未完成项（来自 DOC-REGISTRY active 计划）
 ### [HANDOFF-2026-12-22](./handoff-2026-12-22.md)
@@ -56,7 +56,7 @@
 其他 active 文档（无自动提取项，按需阅读）：`docs/g0-living-foundation-plan.md`、`docs/next-steps-roadmap.md`
 
 ## 最近提交
+- e5894f5a3 REFACTOR: LARGE-FILE-OPT W2C-1 — 大文件拆分 wave-2c（SvgEditorViewer 1727→642）
 - 3e34244c2 REFACTOR: LARGE-FILE-OPT W2B — 大文件拆分 wave-2b（A 类 11 文件全部清零）
 - 6d9fd7a9c FEAT: HANDOFF-AUTO-2026-12-22 — 收口自动交接（closeout 末尾自动重写 handoff-current）
 - 02eb47cc1 DOC: HANDOFF-2026-12-22 — 交接文档落档（自包含续接 / wave-2 剩余 17 文件）
-- 5bdfda87a REFACTOR: LARGE-FILE-OPT W2A — 大文件拆分 wave-2a（svg-ops / methods-export 2/19）
