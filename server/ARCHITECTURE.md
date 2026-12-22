@@ -56,7 +56,7 @@ server/
 └── plugin-loader.js / plugin-loader/  插件发现与加载
 ```
 
-注：原 `shared-backend` 层已于 2026-12-18 彻底移除并纵向归位至 `server/{domain,governance,compat}` 与根级 `libs/`；原 `host/packages` 已于 2026-12-21 扁平迁至根级 `vendor/`（详见 `AGENTS.md` §8 与 `vendor/README.md`）。
+注：原 `shared-backend` 层已于 2026-12-18 彻底移除并纵向归位至 `server/{domain,governance,compat}` 与根级 `libs/`；原 host 包挂载点已于 2026-12-21 扁平迁至根级 `vendor/`（详见 `AGENTS.md` §8 与 `vendor/README.md`）。
 
 ## 存储与验证
 

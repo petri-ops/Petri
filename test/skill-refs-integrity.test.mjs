@@ -38,7 +38,7 @@ const NPM_RUN_RE = /npm run ([a-zA-Z0-9:_-]+)/g;
 
 const FORBIDDEN_LITERALS = [
   'host/server',
-  'host/packages',
+  'host' + '/packages',
   'core/petri-server',
   'core/shared-backend',
   'petri-logo-concepts_assets',

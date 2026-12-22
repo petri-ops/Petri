@@ -4,7 +4,7 @@
  *
  * 与 BLOCK-358 的差别：358 只回放 349 的两段独立观察（200→400 / 200→200）并列静态候选点，
  * 明确「未复现、未归因」。本模块对**真实源码语义**做确定性建模：
- *   - loadMoreRoot 以 rootMore.done 续拉并 append（RightFileTree.tsx:168-178）
+ *   - loadMoreRoot 以 rootMore.done 续拉并 append（useRightFileTreeData.ts）
  *   - 本地项目 2s 轮询 refreshFiles()（:268-270）
  *   - refreshFiles 以 fetchDirPage('', 0) 覆盖整树并把 rootMore.done 重置回第一页（:180-185）
  * 三处构成「加载第 2 页后 ≤2s 内被拉回第一页」的确定性因果链，可复算、可负测。
@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const SOURCE_FILE = 'frontend/src/pages/project-workspace/RightFileTree.tsx';
+const SOURCE_FILE = 'frontend/src/pages/project-workspace/useRightFileTreeData.ts'; // W2C-2 拆分后锚点归位
 
 /** 从源码机械提取因果模式；任一缺失即判缺失（fail-closed）。 */
 export function scanSourceAnchors(root) {

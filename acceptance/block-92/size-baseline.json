@@ -29,17 +29,17 @@
       "path": "frontend/src/components/copilot/SimpleChat/hooks/useThinkingLevel.ts",
       "wave": "A",
       "module": "W-03",
-      "lines": 30,
-      "bytes": 1652,
-      "sha256": "05ba5a33fd9268aa8e3b7269fa6e6d6b978a9ff97581ef4ead1058342d5d5deb"
+      "lines": 35,
+      "bytes": 1811,
+      "sha256": "13a8c153d93d0d7127f6a2e3ca6143760487c4f52d07029eec67c2043eea16c3"
     },
     {
       "path": "frontend/src/components/copilot/SimpleChat/hooks/useScrollGuard.ts",
       "wave": "A",
       "module": "W-03",
-      "lines": 87,
-      "bytes": 3669,
-      "sha256": "fa19737be32bafcfd7ca2b5e676f52699bf41627befbf71e4f0786671ae2b70a"
+      "lines": 89,
+      "bytes": 3697,
+      "sha256": "a5c9a71c37a9bb7963d13bb9d48fde82bd247caed77f540fb937ceafc9ec02c5"
     },
     {
       "path": "frontend/src/pages/project-workspace.tsx",
@@ -63,7 +63,7 @@
       "module": "W-04",
       "lines": 595,
       "bytes": 25657,
-      "sha256": "38a7f385be88973d73f2a4a5d88a267039598f461c997ce64d4e2a56611cfc99"
+      "sha256": "e55bfc796db7b455abadba187dbbc3115ecc17bd8c85f8146d002b99165d5629"
     },
     {
       "path": "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
@@ -77,9 +77,9 @@
       "path": "frontend/src/components/desktop/PluginStorePanel.tsx",
       "wave": "B",
       "module": "W-01",
-      "lines": 533,
-      "bytes": 28415,
-      "sha256": "ab8c0da6fae9886996b25412944dba5f5c0f5f515965e6bcfefbb42d59dc4a2c"
+      "lines": 535,
+      "bytes": 28498,
+      "sha256": "f20b59b9b897642ea37726920afd5c6a706e3c1716fcd9340e9fc5962f15ce62"
     },
     {
       "path": "frontend/src/pages/home.tsx",
@@ -93,9 +93,9 @@
       "path": "frontend/src/components/desktop/WorkingTreeReview/useWorkingTreeReview.ts",
       "wave": "B",
       "module": "W-04",
-      "lines": 661,
-      "bytes": 25724,
-      "sha256": "7353280e02a577cc05c96e636bd335b3ee5e605346d5868ba0ecda1ff5c1b69e"
+      "lines": 665,
+      "bytes": 25857,
+      "sha256": "6df57548c31e5a0cf8550de8d3998e0ec88ddb42416475b10d729db812297592"
     },
     {
       "path": "frontend/src/hooks/useSkillStore.ts",
@@ -134,8 +134,8 @@
       "wave": "C",
       "module": "P-01",
       "lines": 639,
-      "bytes": 23229,
-      "sha256": "4e453a0098e9ffb7349b2d0a4c39529812eecd2748d1804f219dc55b51a4912d"
+      "bytes": 23367,
+      "sha256": "b01987ddc3c581562fd687bbdb8fa7ee580d09e432d8e2a0bdbdb1fd2b7ff3e3"
     },
     {
       "path": "server/domain/result-repository.js",
@@ -149,17 +149,17 @@
       "path": "server/agent-tools/workspace-tools.js",
       "wave": "C",
       "module": "P-03",
-      "lines": 389,
-      "bytes": 16932,
-      "sha256": "67371ac7520d26683b09877d2d45382bcf04f7feb0a19acc525adf88edfedb09"
+      "lines": 390,
+      "bytes": 17015,
+      "sha256": "21d660bd3f2d6616a38ed4d79ba10c17cddf6fffdd3e4d56f6779d176251cc78"
     },
     {
       "path": "server/mcp/registry.js",
       "wave": "C",
       "module": "P-02",
       "lines": 595,
-      "bytes": 25832,
-      "sha256": "c036355d0bdfe9ecdcda907da4b1fba8959a2254e716bca7240cf3f30d336243"
+      "bytes": 26039,
+      "sha256": "69fe24f7fb8f22d552d72f7b466393d736777686a6f4e8a6e5d8c52abf33ae17"
     },
     {
       "path": "server/domain/result-lifecycle.js",
@@ -282,7 +282,7 @@
       "sha256": "0b65ee624488fefb039fd14eea3ffb2804c872a292eab5eb7f59c9e4b8f230fc"
     }
   ],
-  "total": 25722,
+  "total": 25736,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1460,6 +1460,71 @@
       "to": {
         "lines": 649,
         "bytes": 33513
+      }
+    },
+    {
+      "path": "frontend/src/components/copilot/SimpleChat/hooks/useThinkingLevel.ts",
+      "reason": "W2-A（2704a8897）react-hooks/set-state-in-effect 清偿：改渲染期派生重置（+5 行，零视觉/交互变化）",
+      "date": "2026-12-22",
+      "from": {
+        "lines": 30,
+        "bytes": 1652
+      },
+      "to": {
+        "lines": 35,
+        "bytes": 1811
+      }
+    },
+    {
+      "path": "frontend/src/components/copilot/SimpleChat/hooks/useScrollGuard.ts",
+      "reason": "ESLint 抑制清理批 3（e640627ad）react-hooks/refs 镜像迁入 effect（+2 行，零行为变化）",
+      "date": "2026-12-22",
+      "from": {
+        "lines": 87,
+        "bytes": 3669
+      },
+      "to": {
+        "lines": 89,
+        "bytes": 3697
+      }
+    },
+    {
+      "path": "frontend/src/components/desktop/PluginStorePanel.tsx",
+      "reason": "ESLint 抑制清理批 1（e43de2487）两处异步 onClick 包同步箭头 + void（+2 行，零行为变化）",
+      "date": "2026-12-22",
+      "from": {
+        "lines": 533,
+        "bytes": 28415
+      },
+      "to": {
+        "lines": 535,
+        "bytes": 28498
+      }
+    },
+    {
+      "path": "frontend/src/components/desktop/WorkingTreeReview/useWorkingTreeReview.ts",
+      "reason": "ESLint 抑制清理批 3（e640627ad）render 期 ref 镜像迁入 effect（+4 行，零行为变化）",
+      "date": "2026-12-22",
+      "from": {
+        "lines": 661,
+        "bytes": 25724
+      },
+      "to": {
+        "lines": 665,
+        "bytes": 25857
+      }
+    },
+    {
+      "path": "server/agent-tools/workspace-tools.js",
+      "reason": "W1-C（41a19f477）裸 catch 补 fail-soft 留因注释（+1 行，零行为变化）",
+      "date": "2026-12-22",
+      "from": {
+        "lines": 389,
+        "bytes": 16932
+      },
+      "to": {
+        "lines": 390,
+        "bytes": 17015
       }
     }
   ]

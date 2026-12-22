@@ -1,6 +1,5 @@
 'use strict';
 
-const logger = require('../../logger');
 
 /**
  * helpers/lesson-injection-guard.js — A3-D1 注入边界频率异常熔断（纯函数、零依赖）。
@@ -35,7 +34,6 @@ function guardLessonInjection(lessons = [], verifyFn = null) {
       // 冻结理由随 verdict 留痕：code / reason 原样带出，不改写判据本体
       const entry = { sourceFingerprint: fp, verdict };
       frozen.push(entry);
-      if (process.env.EVO_DEBUG) { try { logger.warn('[evo][guard] frozen at injection boundary', entry); } catch { /* debug 留痕失败可忽略，不影响冻结主链路 */ } }
       continue;
     }
     allowed.push(lesson);

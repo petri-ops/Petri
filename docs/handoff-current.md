@@ -1,9 +1,10 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改）；深度说明见 [`handoff-2026-12-22.md`](./handoff-2026-12-22.md)。
-> 生成时间：2026-12-22 · HEAD：`f2847ecc6` · 分支：`main` · 工作树：有 14 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-22 · HEAD：`3762f3e55` · 分支：`main` · 工作树：有 10 个未提交改动（closeout 后提交）
 
 ## 最近完成（来自 AUDIT-LOG）
+- **2026-12-22 · W4-W5-LINT-OI-CLOSEOUT-2026-12-22** — W4/W5 detect-object-injection 分诊 + closeout 总检：W4 22 文件 / 264 处改 Map/自有键守卫（production warnings 1293→1029，total 1580）；W5 closeout 37/37 门禁 + 7/7 报告 PASS；4 项既有红清零（A3-D1 guard 纯模块、BL…
 - **2026-12-22 · LARGE-FILE-OPT-W2-CLOSEOUT-2026-12-22** — LARGE-FILE-OPT W2 收尾止损（wave-2 收尾 · C 类 4 止损接受）：余 4 个 C 类单巨型函数（src/main.js 1037 / agent-runner.js 972 / loop-orchestrator.js 959 / run-plugin-script.js 912）止损接受不拆；台账 128 = 26 拆分 + …
 - **2026-12-22 · LARGE-FILE-OPT-W2C-2** — LARGE-FILE-OPT W2C-2（wave-2c · RightFileTree 1079→444）：三面 hooks（data 247 / ops 284 / tabs 221）+ 顶栏/关闭确认弹层 2 子组件；台账 26 拆分 / 4 余 wave-2（C 类 4）/ 62 新模块；HK-01 5/5 + vitest 150/150 + c…
 - **2026-12-22 · LARGE-FILE-OPT-W2C-1** — LARGE-FILE-OPT W2C-1（wave-2c · SvgEditorViewer 1727→642）：helpers/useSvgEditorDocument/useSvgEditorRevisions/useSvgEditorGradient/useSvgEditorExport/useSvgEditorSelectionActions + …
@@ -11,7 +12,6 @@
 - **2026-12-22 · HANDOFF-AUTO-2026-12-22** — HANDOFF-AUTO-2026-12-22 收口（收口自动交接）：scripts/handoff-auto.mjs 挂 npm run closeout 末尾自动重写 docs/handoff-current.md（最近完成/活跃计划未完成项/最近提交；幂等）；skill/checklist 补 handoff:auto；HK-01 5/5 + clo…
 - **2026-12-22 · HANDOFF-2026-12-22** — HANDOFF-2026-12-22 交接文档落档：docs/handoff-2026-12-22.md（registry active + README 入口）；覆盖现状、wave-2 剩余 17 文件分类、每批收口流程、命令/踩坑、最小启动提示词。
 - **2026-12-22 · LARGE-FILE-OPT-W2A-2026-12-22** — LARGE-FILE-OPT W2A 续波（wave-2a · 2/19）：svg-ops.js 800→461（+svg-parse 383）；methods-export.js 730→71（+pack/methods-export-report 681）；台账 13 拆分 / 17 余 wave-2；HK-01 5/5 + 定向 47/47 + cl…
-- **2026-12-22 · ROOT-LAYOUT-2026-12-22** — ROOT-LAYOUT-2026-12-22 收口（根目录归类 P0+P1）：P0 根 model3d/→resources/model3d/samples/、根 data/decision-config.json 归档移除（dev 默认落 .petri-dev-user-data/data）；P1 icons/→build/icons/ 并同步全部引用；…
 
 ## 活跃计划与未完成项（来自 DOC-REGISTRY active 计划）
 ### [REMAINING-WORK-PLAN-2026-11-23](./remaining-work-plan-2026-11-23.md)
@@ -31,7 +31,7 @@
 其他 active 文档（无自动提取项，按需阅读）：`docs/g0-living-foundation-plan.md`、`docs/next-steps-roadmap.md`
 
 ## 最近提交
-- f2847ecc6 DOC: HANDOFF-2026-12-22 — 补 wave-2 收尾止损提交号 b8b908601 并刷新 handoff-current
-- b8b908601 CHORE: LARGE-FILE-OPT W2 收尾止损 — wave-2 收尾（C 类 4 单巨型函数止损接受）
-- 5457eaf0e CHORE: .agents/skills 断链清理、Jev opt-in、治理分级与引用完整性守护
-- 76d517172 DOC: HANDOFF-2026-12-22 — 更新 wave-2c 进度（B 类 2/2 清零 · 余 C 类 4 单巨型函数）
+- 3762f3e55 CHORE: W4 detect-object-injection 分诊（22 文件 264 处 Map/自有键守卫，production 1293→1029）
+- 4fcb44350 CHORE: W3-C checkJs 基线收紧（1663→1650，锁定存量下降）
+- 84f5fc9f6 CHORE: W3-A impact-map 未映射测试清零（51→0，规则 514→528）
+- deab71a0d CHORE: W2-B ESLint set-state-in-effect 收敛批（7 文件 7 处，总抑制 88→81）
