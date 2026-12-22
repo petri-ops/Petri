@@ -20,6 +20,7 @@
  */
 
 const fs = require('fs');
+const logger = require('../logger');
 const os = require('os');
 const path = require('path');
 const dbMod = require('../db');
@@ -235,7 +236,7 @@ async function searchKnowledge({ query, topK = INJECT_TOPK, embed, docId, spaceI
         injectionSuspects: guarded.injectionSuspects,
       };
     } catch (e) {
-      console.warn('[knowledge-guard] failed → 透传原始命中:', e && e.message || e);
+      logger.warn('[knowledge-guard] failed → 透传原始命中', { error: (e && e.message) || String(e) });
       base.jevGuard = { enabled: true, error: String((e && e.message) || e) };
     }
   }
@@ -385,7 +386,7 @@ function deleteDocument(docId) {
     fs.rmSync(docDir(docId), { recursive: true, force: true });
   } catch (e) {
     // 索引已一致删除；原始文件移除失败如实留痕，不假删
-    console.log('[knowledge] raw file cleanup failed for', docId, e && e.message);
+    logger.warn('[knowledge] raw file cleanup failed', { docId, error: e && e.message });
   }
   return { deleted: docId, name: doc.name };
 }
@@ -406,7 +407,7 @@ function clearSpace(spaceId = SPACE_ID) {
     try {
       fs.rmSync(docDir(doc.id), { recursive: true, force: true });
     } catch (e) {
-      console.log('[knowledge] raw file cleanup failed for', doc.id, e && e.message);
+      logger.warn('[knowledge] raw file cleanup failed', { docId: doc.id, error: e && e.message });
     }
   }
   return { cleared: docs.length };
@@ -530,7 +531,7 @@ function deleteSpaceCascade(spaceId) {
     try {
       fs.rmSync(docDir(doc.id), { recursive: true, force: true });
     } catch (e) {
-      console.log('[knowledge] raw file cleanup failed for', doc.id, e && e.message);
+      logger.warn('[knowledge] raw file cleanup failed', { docId: doc.id, error: e && e.message });
     }
   }
   return { deleted: spaceId, name: space.name, documents: impact.documents, chunks: impact.chunks };

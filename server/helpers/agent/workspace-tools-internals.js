@@ -11,6 +11,7 @@ const { sanitizeChildEnv } = require('../../../libs/libcore/child-env-sanitizer'
 const { sha256 } = require('../runtime/sha256');
 const { spawn } = require('child_process');
 const { StringDecoder } = require('string_decoder');
+const logger = require('../../logger');
 
 const SENSITIVE_SEGMENTS = new Set([
   '.git',
@@ -67,7 +68,7 @@ function commandVerdict(command, { env = process.env } = {}) {
   if (env[EXEC_TOKEN_ENV] && !envTokenDeprecationWarned) {
     envTokenDeprecationWarned = true;
     try {
-      console.warn(`[workspace-exec] ${EXEC_TOKEN_ENV} 已停用并被忽略（进程级令牌会下沉子进程）；特权通道已删除（S2/§8.9），风险命令走默认放行+可见`);
+      logger.warn(`[workspace-exec] ${EXEC_TOKEN_ENV} 已停用并被忽略（进程级令牌会下沉子进程）；特权通道已删除（S2/§8.9），风险命令走默认放行+可见`);
     } catch { /* 日志失败不影响判定 */ }
   }
   const strictDenylist = env.PETRI_EXEC_STRICT_DENYLIST === '1';
@@ -76,7 +77,7 @@ function commandVerdict(command, { env = process.env } = {}) {
   if (hits.length > 0) {
     const warnings = hits.map((hit) => hit.reason);
     try {
-      console.warn(`[workspace-exec] 风险提示（已放行；${STRICT_MODE_HINT}）：${warnings.join(' / ')}`);
+      logger.warn(`[workspace-exec] 风险提示（已放行；${STRICT_MODE_HINT}）：${warnings.join(' / ')}`);
     } catch { /* 日志失败不影响执行 */ }
     return { ok: true, riskWarnings: warnings, strictModeHint: STRICT_MODE_HINT };
   }
@@ -404,7 +405,7 @@ function persistBackgroundRecords() {
     atomicWriteJson(BACKGROUND_PID_FILE, rows, { trailingNewline: true });
   } catch (e) {
     // 落盘失败不阻断进程管理（诚实边界：本次改动窗口内崩溃可能留孤儿）
-    console.warn('[workspace] background-process pid file write failed:', e && e.message);
+    logger.warn('[workspace] background-process pid file write failed', { error: e && e.message });
   }
 }
 
@@ -432,9 +433,9 @@ function loadPersistedBackgroundRecords() {
         orphanedFromPreviousRun: true,
       });
     }
-    console.warn(`[workspace] restored ${rows.length} background process record(s) from previous run (pid file)`);
+    logger.warn(`[workspace] restored ${rows.length} background process record(s) from previous run (pid file)`);
   } catch (e) {
-    console.warn('[workspace] background-process pid file load failed:', e && e.message);
+    logger.warn('[workspace] background-process pid file load failed', { error: e && e.message });
   }
 }
 

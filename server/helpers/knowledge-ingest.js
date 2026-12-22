@@ -20,6 +20,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { v4: uuidv4 } = require('uuid');
 const ks = require('./knowledge-space');
+const logger = require('../logger');
 const { parseDocument, checkSupported } = require('./knowledge/knowledge-parsers');
 // BLOCK-454 P3 — 扫描件（无文本层）PDF 的 OCR 补解析（云 adapter，默认关；见 ocr-config）。
 const ocrProvider = require('./media/ocr-provider');
@@ -42,7 +43,7 @@ function enqueueIngest(docId, { embed } = {}) {
   _queue = _queue
     .then(() => ingestDocument(docId, { embed }))
     .catch((e) => {
-      console.log('[knowledge-ingest] queue item failed:', docId, e && e.message);
+      logger.warn('[knowledge-ingest] queue item failed', { docId, error: e && e.message });
     })
     .finally(() => {
       _queueDepth = Math.max(0, _queueDepth - 1);
@@ -103,7 +104,7 @@ async function attemptOcrParse(buffer, filename, docId, { ocrFn, ocrConfig } = {
     };
     fs.writeFileSync(path.join(ks.docDir(docId), 'ocr.json'), JSON.stringify(artifact, null, 2));
   } catch (e) {
-    console.log('[knowledge-ingest] ocr artifact write failed (non-fatal):', docId, e && e.message);
+    logger.warn('[knowledge-ingest] ocr artifact write failed (non-fatal)', { docId, error: e && e.message });
   }
   return {
     attempted: true,
@@ -247,7 +248,7 @@ async function ingestDocument(docId, { embed, ocrFn, ocrConfig } = {}) {
     return ks.setDocumentStatus(docId, 'ready');
   } catch (e) {
     const message = e && e.message ? e.message : String(e);
-    console.log('[knowledge-ingest] failed:', docId, message);
+    logger.warn('[knowledge-ingest] failed', { docId, error: message });
     return ks.setDocumentStatus(docId, 'failed', { error: message });
   }
 }
@@ -340,7 +341,7 @@ function recoverInterruptedIngest({ embed } = {}) {
     .all();
   for (const row of rows) enqueueIngest(row.id, { embed });
   if (rows.length > 0) {
-    console.log(`[knowledge-ingest] boot recovery: requeued ${rows.length} interrupted document(s) across all spaces`);
+    logger.info(`[knowledge-ingest] boot recovery: requeued ${rows.length} interrupted document(s) across all spaces`);
   }
   return { requeued: rows.length, docIds: rows.map((r) => r.id), settled: _queue };
 }

@@ -20,6 +20,7 @@
 const { activeToolJobs, notifyScheduler } = require('../../../vendor/kernel/task/tool-job-lifecycle-registry.js');
 const { publishJobTerminalState } = require('../observability/job-events');
 const { hasActiveAgentTaskOwner } = require('../../../vendor/kernel/agent/agent-task-lifecycle.js');
+const logger = require('../../logger');
 
 const DEFAULT_STALE_AFTER_MS = 10 * 60 * 1000; // 心跳停更阈值：10min（30s 心跳间隔的 20 倍余量）
 const DEFAULT_INTERVAL_MS = 60 * 1000; // 对账周期 60s
@@ -118,16 +119,16 @@ function scheduleStaleRunningReconciler({
     try {
       const { reconciled } = reconcile({ db, onHeartbeatTimeout });
       if (reconciled.length > 0) {
-        console.warn(`[stale-running-reconciler] ${reconciled.length} job(s) reconciled to failed:`, reconciled.join(','));
+        logger.warn(`[stale-running-reconciler] ${reconciled.length} job(s) reconciled to failed`, { jobs: reconciled.join(',') });
       }
       // W5-02：tasks 段同轮对账（独立 try，tool_jobs 段故障不拖累）
       try {
         const { reconciled: taskReconciled } = reconcileStaleRunningAgentTasks({ db });
         if (taskReconciled.length > 0) {
-          console.warn(`[stale-running-reconciler] ${taskReconciled.length} stale agent task(s) reconciled to failed:`, taskReconciled.join(','));
+          logger.warn(`[stale-running-reconciler] ${taskReconciled.length} stale agent task(s) reconciled to failed`, { tasks: taskReconciled.join(',') });
         }
       } catch (taskError) {
-        console.warn('[stale-running-reconciler] tasks sweep failed:', taskError && taskError.message);
+        logger.warn('[stale-running-reconciler] tasks sweep failed', { error: taskError && taskError.message });
       }
     } catch (error) {
       // L3-5（蓝图 L-22）：连续失败计数——≥3 次升级 error + 发健康事件
@@ -135,10 +136,10 @@ function scheduleStaleRunningReconciler({
       consecutiveSweepFailures += 1;
       const message = error?.message || String(error);
       if (consecutiveSweepFailures >= 3) {
-        console.error('[stale-running-reconciler] sweep failed', consecutiveSweepFailures, 'consecutive times:', message);
+        logger.error('[stale-running-reconciler] sweep failed consecutively', { consecutiveSweepFailures, error: message });
         try { process.emit('reconciler_unhealthy', { consecutiveSweepFailures, message }); } catch { /* 事件面不可用不阻塞 */ }
       } else {
-        console.warn('[stale-running-reconciler] sweep failed:', message);
+        logger.warn('[stale-running-reconciler] sweep failed', { error: message });
       }
     }
   }, intervalMs);

@@ -10,6 +10,7 @@
  */
 
 const dbMod = require('../db');
+const logger = require('../logger');
 const sqlite = dbMod.getDatabase();
 
 // One-time table create (idempotent)
@@ -82,7 +83,7 @@ function recordAiUsage({userId, taskId, kind, model, provider, promptTokens, com
         cancelledByUser ? 1 : 0,
       );
   } catch (e) {
-    console.warn('[ai-usage] insert failed:', e && e.message);
+    logger.warn('[ai-usage] insert failed', { error: e && e.message });
   }
 }
 
@@ -149,7 +150,7 @@ function summarizeConversationUsage({ conversationId = null, userId = null } = {
       tokensPerSecond: latencyMs > 0 ? Math.round((outputTokens / (latencyMs / 1000)) * 10) / 10 : null,
     };
   } catch (e) {
-    console.warn('[ai-usage] summarizeConversationUsage failed:', e && e.message);
+    logger.warn('[ai-usage] summarizeConversationUsage failed', { error: e && e.message });
     return empty;
   }
 }
@@ -187,7 +188,7 @@ function summarizeProjectUsage({ projectId = null, userId = null } = {}) {
       costStatus: row.unknownCostCalls > 0 ? 'partial' : 'estimated',
     };
   } catch (e) {
-    console.warn('[ai-usage] summarizeProjectUsage failed:', e && e.message);
+    logger.warn('[ai-usage] summarizeProjectUsage failed', { error: e && e.message });
     return empty;
   }
 }
@@ -231,7 +232,7 @@ function summarizeProviderUsage({ userId = null, since = null, limit = 20 } = {}
       measurable: Number(r.measurableCalls) > 0,
     }));
   } catch (e) {
-    console.warn('[ai-usage] summarizeProviderUsage failed:', e && e.message);
+    logger.warn('[ai-usage] summarizeProviderUsage failed', { error: e && e.message });
     return [];
   }
 }

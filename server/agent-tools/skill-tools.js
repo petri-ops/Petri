@@ -18,6 +18,8 @@
  * MCP server 侧同一注册表；懒加载单例，加载失败如实降级不抛）。
  */
 
+const logger = require('../logger');
+
 const DISCOVER_HARD_LIMIT = 50;
 const DISCOVER_DESC_LIMIT = 160;
 const PROMPT_CHAR_BUDGET = 8000;
@@ -46,7 +48,7 @@ function getRegistry() {
     const { SkillRegistry } = require('../compat/skill-registry');
     _registry = new SkillRegistry();
   } catch (e) {
-    console.warn('[skill-tools] SkillRegistry require failed:', e && e.message);
+    logger.warn('[skill-tools] SkillRegistry require failed', { error: e && e.message });
     _registry = null;
   }
   return _registry;
@@ -129,7 +131,7 @@ async function tool_skill_discover(args = {}) {
         : `共 ${total} 个技能。任务匹配某技能时，用 skill_get <id> 读取完整手册后再按手册执行。`,
     };
   } catch (e) {
-    console.error('[skill-tools] discover error:', e);
+    logger.error('[skill-tools] discover error', { error: e && e.message ? e.message : String(e) });
     return { ok: false, error: 'skill_discover_failed', message: e && e.message ? e.message : 'unknown' };
   }
 }
@@ -164,7 +166,7 @@ async function tool_skill_get(args = {}) {
       message: '已加载完整手册；请把 prompts 内容作为该任务的执行指引（步骤/参数/恢复策略按手册走）。',
     };
   } catch (e) {
-    console.error('[skill-tools] get error:', e);
+    logger.error('[skill-tools] get error', { error: e && e.message ? e.message : String(e) });
     return { ok: false, error: 'skill_get_failed', message: e && e.message ? e.message : 'unknown' };
   }
 }
@@ -209,7 +211,7 @@ async function tool_skill_preflight(args = {}) {
         : `依赖缺口 ${actionable.length} 项（platform=${process.platform}）：缺二进制的技能，其 install 配方见 actionable；安装须经既有命令执行工具走审批确认（未批准不执行），装后重跑 skill_preflight 复核。`,
     };
   } catch (e) {
-    console.error('[skill-tools] preflight error:', e);
+    logger.error('[skill-tools] preflight error', { error: e && e.message ? e.message : String(e) });
     return { ok: false, error: 'skill_preflight_failed', message: e && e.message ? e.message : 'unknown' };
   }
 }
