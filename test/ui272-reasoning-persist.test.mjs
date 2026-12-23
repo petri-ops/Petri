@@ -77,15 +77,15 @@ describe('UI-272 static contract: reasoning reaches runLoop return and message p
 
   it('agent-runner destructures reasoningByIteration and forwards it to appendAssistantMessage', () => {
     const src = fssync.readFileSync(resolve('server/agent-runner.js'), 'utf8');
-    const destructureIdx = src.indexOf('await runLoop({');
-    const head = src.slice(0, destructureIdx);
+    const callIdx = src.indexOf('await runLoop({');
+    const destructureBlock = src.slice(callIdx);
     assert.ok(
-      /reasoningByIteration,/.test(head),
+      /reasoningByIteration,[\s\S]{0,400}=\s*_loopOut;/.test(destructureBlock)
+        || /reasoningByIteration,/.test(src.slice(0, callIdx)),
       'agent-runner must destructure reasoningByIteration from runLoop result',
     );
-    const tail = src.slice(destructureIdx);
     assert.ok(
-      tail.includes('reasoningByIteration: reasoningByIteration && Object.keys(reasoningByIteration).length'),
+      destructureBlock.includes('reasoningByIteration: reasoningByIteration && Object.keys(reasoningByIteration).length'),
       'agent-runner must forward reasoningByIteration to conversation persistence',
     );
   });

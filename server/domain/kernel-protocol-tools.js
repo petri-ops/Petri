@@ -34,12 +34,24 @@ const WORKSPACE_REPLACE_SCHEMA = Object.freeze({
   type: 'object',
   properties: {
     path: { type: 'string', description: '相对项目根目录的文件路径' },
-    oldText: { type: 'string', description: '必须在文件中唯一出现的原文本' },
-    newText: { type: 'string', description: '替换后的文本' },
+    oldText: { type: 'string', description: '单处替换时必填：必须在文件中唯一出现的原文本' },
+    newText: { type: 'string', description: '单处替换时必填：替换后的文本' },
+    edits: {
+      type: 'array',
+      description: '可选：原子多处替换列表（提供后忽略顶层 oldText/newText；全部校验通过才一次性写盘）',
+      items: {
+        type: 'object',
+        properties: {
+          oldText: { type: 'string', description: '唯一匹配的原文片段' },
+          newText: { type: 'string', description: '替换后的文本' },
+        },
+        required: ['oldText', 'newText'],
+      },
+    },
     expectedSha256: { type: 'string', description: '必填：修改前文件 sha256' },
     dryRun: { type: 'boolean', description: '为 true 时只校验并返回变更摘要，不修改文件' },
   },
-  required: ['path', 'oldText', 'newText'],
+  required: ['path', 'expectedSha256'],
 });
 
 const WORKSPACE_EXEC_SCHEMA = Object.freeze({
@@ -141,12 +153,15 @@ const PROTOCOL_TOOL_CATALOG = Object.freeze([
   },
   {
     name: 'workspace_search',
-    description: '在当前项目工作区的文本文件中搜索内容并返回文件、行号和匹配行。适合定位列名、函数、配置项和错误信息。',
+    description: '在当前项目工作区的文本文件中搜索内容并返回文件、行号和匹配行（支持字面量/正则、上下文行、.gitignore 过滤与 >2 MiB 大文件流式扫描）。',
     ...readOnlyMeta(),
     schema: Object.freeze({
       type: 'object',
       properties: {
-        query: { type: 'string', description: '要搜索的文本' },
+        query: { type: 'string', description: '要搜索的文本或正则表达式（当 regex=true 时）' },
+        regex: { type: 'boolean', description: '是否按正则表达式匹配，默认 false' },
+        contextLines: { type: 'integer', description: '每条匹配附带的前后上下文行数（0-5），默认 0' },
+        respectGitignore: { type: 'boolean', description: '是否按工作区 .gitignore 忽略文件，默认 true' },
         path: { type: 'string', description: '相对文件或目录，默认 "."' },
         filePattern: { type: 'string', description: '可选 glob，例如 "*.R"、"**/*.ts"' },
         caseSensitive: { type: 'boolean', description: '是否区分大小写，默认 false' },
@@ -158,7 +173,7 @@ const PROTOCOL_TOOL_CATALOG = Object.freeze([
   },
   {
     name: 'workspace_read',
-    description: '分段读取当前项目工作区内的文本文件，返回行号范围、总行数和 sha256。大文件应多次按 startLine/maxLines 分段读取。',
+    description: '分段读取当前项目工作区内的文本文件，返回行号范围、总行数和 sha256。大于 2 MiB 的文本文件自动走流式按行读取（sha256 为 null）。',
     ...readOnlyMeta(),
     schema: WORKSPACE_READ_SCHEMA,
   },
@@ -176,7 +191,7 @@ const PROTOCOL_TOOL_CATALOG = Object.freeze([
   },
   {
     name: 'workspace_replace',
-    description: '在当前项目工作区文本文件中做一次精确替换。oldText 必须唯一匹配，并且必须传 workspace_read 返回的 expectedSha256 防止覆盖并发修改。dryRun=true 时只校验并返回变更摘要，不写盘；真实替换在只读模式或只检查请求中禁止调用。',
+    description: '在当前项目工作区文本文件中做精确替换（支持单处 oldText/newText 或多处原子 edits 数组）。每处 oldText 必须唯一匹配，并且必须传 workspace_read 返回的 expectedSha256 防止覆盖并发修改；任一 hunk 失败则整批不落盘。dryRun=true 时只校验并返回变更摘要，不写盘；真实替换在只读模式或只检查请求中禁止调用。',
     capability: 'write',
     readOnly: false,
     destructive: false,
@@ -188,7 +203,7 @@ const PROTOCOL_TOOL_CATALOG = Object.freeze([
   },
   {
     name: 'workspace_exec',
-    description: '在当前项目工作区打开通用命令行。完全访问模式允许使用 shell 执行用户机器上可用的命令、脚本、管道和重定向；交互式提权、不可恢复删除、静默远端推送和远程脚本管道仍由安全边界拒绝。只读模式或用户明确要求仅检查/规划时禁止调用。科学分析正式结果仍应通过 run_tool 进入 tool_job 与 artifact truth。长命令建议传 yield_ms：等到产出或超时即交还控制权，未完成时自动转入后台进程表（返回 yielded:true + processId，用 process_status 轮询收尾），避免傻等阻塞。Shell 语义与平台：命令经系统 shell 执行（Windows 默认 cmd，可用 shell 参数选 powershell；macOS/Linux 为 $SHELL，通常 zsh/bash），平台相关命令（brew/apt/launchctl/reg 等）先用 system_info 确认平台再调用；多命令用 && 或换行分隔，注意 `set -e <命令>` 不会执行命令（set 把后续词当作位置参数），需要错误即停请单独一句 set -e。自建封装脚本（如 .petri-agent-tmp/ 下的 cdp 助手）崩溃时 stderr 会原样返回，建议先单独跑通脚本再串长链。',
+    description: '在当前项目工作区执行命令行命令。完全访问模式下允许使用 shell 执行命令、脚本、管道与重定向；危险命令默认受策略审批与只读模式约束，仅在显式开启严格黑名单模式（PETRI_EXEC_STRICT_DENYLIST=1）时按黑名单硬拒（不可绕过审批门或只读限制）。正式分析结果仍应通过 run_tool 进入 tool_job 与 artifact truth。长命令建议传 yield_ms：等到产出或超时即交还控制权，未完成时自动转入后台进程表（返回 yielded:true + processId，用 process_status 轮询收尾）。Shell 语义与平台：Windows 默认 cmd（可用 shell 参数选 powershell）；macOS/Linux 为 $SHELL（通常 zsh/bash），平台相关命令先用 system_info 确认平台；多命令用 && 或换行分隔，需要错误即停请单独一句 set -e。',
     ...EXEC_TOOL_META,
     idempotency: 'keyed',
     schema: WORKSPACE_EXEC_SCHEMA,

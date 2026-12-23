@@ -10748,126 +10748,126 @@
       "commands": []
     },
     {
-      "id": "p0-1-security-hardening",
+      "id": "security-hardening",
       "classifiesScripts": false,
       "note": "P0-1 本机控制面鉴权与 express.json 顺序、plugin 环境脱敏、祖先 realpath 校验、MCP 策略损坏 fail-closed/未标注 destructiveHint 审批门、IDE PTY shell 白名单回归。",
       "patterns": [
-        "test/p0-1-security-hardening.test.mjs"
+        "test/security-hardening.test.mjs"
       ],
       "tests": [
-        "test/p0-1-security-hardening.test.mjs"
+        "test/security-hardening.test.mjs"
       ],
       "commands": [
         "docs-check"
       ]
     },
     {
-      "id": "p0-2-loop-durability",
+      "id": "loop-durability",
       "classifiesScripts": false,
       "note": "P0-2 循环持久性（saveContextCheckpoint 三元组冲突更新、rowid DESC 决胜、loop-ledger 事务化）、subagent 禁污染主会话与记忆、压缩绕过 steering 与透传 profileId/baseUrl、run_terminal 先于 fallback 回归。",
       "patterns": [
-        "test/p0-2-loop-durability.test.mjs"
+        "test/loop-durability.test.mjs"
       ],
       "tests": [
-        "test/p0-2-loop-durability.test.mjs"
+        "test/loop-durability.test.mjs"
       ],
       "commands": [
         "docs-check"
       ]
     },
     {
-      "id": "p0-3-single-db-shutdown",
+      "id": "single-db-shutdown",
       "classifiesScripts": false,
       "note": "P0-3 agent-task-store 复用 connection.js 唯一 DB 句柄并消除 duplicate column 噪音、移除 connection.js 抢注 SIGINT/SIGTERM、exit-lifecycle 有序排水（http→onShutdown→checkpoint/close）并被 /api/_internal/shutdown 复用。",
       "patterns": [
-        "test/p0-3-single-db-shutdown.test.mjs"
+        "test/single-db-shutdown.test.mjs"
       ],
       "tests": [
-        "test/p0-3-single-db-shutdown.test.mjs"
+        "test/single-db-shutdown.test.mjs"
       ],
       "commands": [
         "docs-check"
       ]
     },
     {
-      "id": "p1-1-context-cache-retry",
+      "id": "context-cache-retry",
       "classifiesScripts": false,
       "note": "P1-1 CJK token 估算、tool_calls.arguments 与图片计入、heuristic 模式跳过 cl100k 0.65/0.70 种子并回喂 observeRatio、安全 system 块保护、staticPrompt 归位、microcompact 仅计工具结果、stall-resume 嵌套 id 与精确前缀校验、禁用内层 stall 重试叠加。",
       "patterns": [
-        "test/p1-1-context-cache-retry.test.mjs"
+        "test/context-cache-retry.test.mjs"
       ],
       "tests": [
-        "test/p1-1-context-cache-retry.test.mjs"
+        "test/context-cache-retry.test.mjs"
       ],
       "commands": [
         "docs-check"
       ]
     },
     {
-      "id": "p1-2-loop-provider-offline",
+      "id": "loop-provider-offline",
       "classifiesScripts": false,
       "note": "P1-2 只读死循环护栏与 A-B-A-B 振荡检测、跨轮 call_1 允许、continuationGuard 随 reqMaxTokens 缩放、Promise.allSettled 并发原子性、Anthropic/Responses/OpenAI 协议归一化与 timeout/EOF/signal、embedding-dim-guard 可配维度与 offline 知识检索模型参数。",
       "patterns": [
-        "test/p1-2-loop-provider-offline.test.mjs"
+        "test/loop-provider-offline.test.mjs"
       ],
       "tests": [
-        "test/p1-2-loop-provider-offline.test.mjs"
+        "test/loop-provider-offline.test.mjs"
       ],
       "commands": [
         "docs-check"
       ]
     },
     {
-      "id": "p1-3-tool-primitives-surface",
+      "id": "tool-primitives-surface",
       "classifiesScripts": false,
       "note": "P1-3 workspace_search regex/context/.gitignore/大文件流式、workspace_read 大文件流式、workspace_replace 原子多处 edits 与 expectedSha256 required、workspace_exec 诚实描述、slimSurface/accessMode schema 瘦身、tool-router 保留核心通用工具。",
       "patterns": [
-        "test/p1-3-tool-primitives-surface.test.mjs"
+        "test/tool-primitives-surface.test.mjs"
       ],
       "tests": [
-        "test/p1-3-tool-primitives-surface.test.mjs"
+        "test/tool-primitives-surface.test.mjs"
       ],
       "commands": [
         "docs-check"
       ]
     },
     {
-      "id": "p2-1-os-sandbox-env",
+      "id": "os-sandbox-env",
       "classifiesScripts": false,
       "note": "P2-1 OS 沙箱包装（macOS Seatbelt / Linux bwrap、PETRI_OS_SANDBOX=1 fail-closed）与 child-env-sanitizer 扩面剥离 _PAT/PGPASS/_DSN/COOKIE/AUTH/_PEM/BEARER。",
       "patterns": [
-        "test/p2-1-os-sandbox-env.test.mjs"
+        "test/os-sandbox-env.test.mjs"
       ],
       "tests": [
-        "test/p2-1-os-sandbox-env.test.mjs"
+        "test/os-sandbox-env.test.mjs"
       ],
       "commands": [
         "docs-check"
       ]
     },
     {
-      "id": "p2-2-decoupling",
+      "id": "backend-decoupling",
       "classifiesScripts": false,
       "note": "P2-2 删除零调用死文件 server/agent-tools/plugin-loader.js 并下沉 getBackendPort 到 libs/libcore/backend-ports.js 消除 server→src/main 反向依赖。",
       "patterns": [
-        "test/p2-2-decoupling.test.mjs"
+        "test/backend-decoupling.test.mjs"
       ],
       "tests": [
-        "test/p2-2-decoupling.test.mjs"
+        "test/backend-decoupling.test.mjs"
       ],
       "commands": [
         "docs-check"
       ]
     },
     {
-      "id": "p2-3-runtime-retention-sse",
+      "id": "runtime-retention-sse",
       "classifiesScripts": false,
       "note": "P2-3 tool_jobs 留存先删 FS 再删 DB 与项目级目录清理、files.js 流式 createReadStream、event-bus 广播与心跳自动剔除死连接。",
       "patterns": [
-        "test/p2-3-runtime-retention-sse.test.mjs"
+        "test/runtime-retention-sse.test.mjs"
       ],
       "tests": [
-        "test/p2-3-runtime-retention-sse.test.mjs"
+        "test/runtime-retention-sse.test.mjs"
       ],
       "commands": [
         "docs-check"

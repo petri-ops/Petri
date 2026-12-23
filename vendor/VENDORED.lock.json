@@ -9,7 +9,7 @@
       "name": "kernel",
       "pin": "kernel-repo.pin.json",
       "repo": "../petri-kernel",
-      "commit": "6cbe97512bc3f0c7854fb851ae6da5309f6ccf81",
+      "commit": "1a0a2cb914f1323e4166152e96f043e9c5244a84",
       "tag": null,
       "packages": {
         "@petri/kernel": "0.3.0",
@@ -24,7 +24,7 @@
       "name": "host-sdk",
       "pin": "host-sdk-repo.pin.json",
       "repo": "../petri-host-sdk",
-      "commit": "827edd9c83feab8448e588999595ca481324444d",
+      "commit": "d264481d032ffc902909302e41c4f1ee40eb5bbc",
       "tag": null,
       "packages": {
         "@petri/host-policy": "1.0.0",

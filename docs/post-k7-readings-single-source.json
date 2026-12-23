@@ -1,11 +1,11 @@
 {
   "_about": "第五轮 L0-8 数字口径单源（蓝图 L-45/L-76/L-81/L-84）：文档引用读数一律以本 JSON 为准；由 scripts/post-k7-readings-generate.mjs 当场实测生成，禁止手抄/手改。generatedAt / sourceCommit 记读数最后一次变化的时间与提交（读数未变不重写）。",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T10:54:02.551Z",
-  "sourceCommit": "4fcb443501f6917bc3d2517c968d8f4e83919e84",
+  "generatedAt": "2026-12-23T03:12:36.697Z",
+  "sourceCommit": "b8c732a85cebdc12a8f03509e0ed616fc846d67b",
   "generator": "node scripts/post-k7-readings-generate.mjs",
   "impactMap": {
-    "rules": 529,
+    "rules": 539,
     "unmappedTests": 0,
     "coverageBaselineUpdatedAt": "2026-12-22",
     "source": [
@@ -20,7 +20,7 @@
     "source": "docs/DOC-REGISTRY.json"
   },
   "tests": {
-    "nodePhysicalTestFiles": 523,
+    "nodePhysicalTestFiles": 533,
     "frontendTestFiles": 466,
     "unmappedTests": 0,
     "denominatorNote": "628 是三段分片清单读数（test:all:sharded 的清单长度口径），700 是物理 test/*.test.mjs 文件数——两个分母不得混用（L-84）。",
@@ -49,7 +49,7 @@
   },
   "perfBaseline": {
     "generatedAt": "2026-12-07T06:50:57.846Z",
-    "coreSha": "643af9259ba43c78",
+    "coreSha": "1bfcf74ed17e5fa3",
     "host": {
       "platform": "win32-x64",
       "cpus": 28,

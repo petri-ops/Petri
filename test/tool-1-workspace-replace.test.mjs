@@ -152,8 +152,9 @@ test('TOOL-1 目录与策略：workspace_replace 开放（write/R2/approval/keye
   assert.ok(def);
   assert.equal(entry.description, def.function.description);
   assert.deepEqual(entry.schema, def.function.parameters);
-  assert.deepEqual(entry.schema.required, ['path', 'oldText', 'newText']);
+  assert.deepEqual(entry.schema.required, ['path', 'expectedSha256']);
   assert.ok(entry.schema.properties.expectedSha256);
+  assert.ok(entry.schema.properties.edits);
   assert.ok(entry.description.includes('expectedSha256'));
   for (const closed of ['resident_task_create']) {
     assert.equal(catalog.getProtocolToolCatalogEntry(closed), null, `${closed} 仍不在 TOOL-1 目录`);

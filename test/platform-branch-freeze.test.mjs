@@ -191,7 +191,7 @@ const BASELINE = new Set([
   // P2-1（2026-12-23）登记：OS 级沙箱包装（macOS Seatbelt / Linux bwrap）按平台选内核隔离二进制；
   // 禁止 server/ 反向 require src/platform-compat.js（arch-bridge 棘轮），故登记留痕。
   'server/helpers/agent/os-sandbox.js',
-  'test/p2-1-os-sandbox-env.test.mjs',
+  'test/os-sandbox-env.test.mjs',
 ]);
 
 function scan() {

@@ -31,6 +31,9 @@ test('S2-§8.7 SIGTERM → checkpoint+close → exit 0（真实进程回归）',
     // .cjs 内 require 已内建——不得重复声明（ERR_REQUIRE_ESM 假象的实因）
     `require('better-sqlite3');`,
     `const conn = require(${JSON.stringify(path.join(ROOT, 'server/db/connection.js'))});`,
+    // P0-3：SIGTERM/SIGINT/SIGHUP 有序关停统一收归 boot/exit-lifecycle.js（connection.js 仅保留 exit 兜底）。
+    `const { installBackendExitLifecycle } = require(${JSON.stringify(path.join(ROOT, 'server/boot/exit-lifecycle.js'))});`,
+    `installBackendExitLifecycle({ db: conn.db, state: { installed: false } });`,
     `conn.db.prepare("CREATE TABLE IF NOT EXISTS probe(id INTEGER PRIMARY KEY, v TEXT)").run();`,
     `conn.db.prepare("INSERT INTO probe(v) VALUES ('wal-pending')").run();`,
     `console.log('READY');`,
