@@ -26,11 +26,31 @@ const {
   commandVerdict,
   withRiskVisibility,
 } = require('../../helpers/agent/workspace-tools-internals');
+const { consumeExecutionAdmission } = require('../../domain/execution-admission');
 
 function createProcessTools({ withWorkspace, platform, shellInvocation }) {
   // BLOCK-33 P4 — 后台启动长任务：黑名单/accessMode/沙箱与 workspace_exec 相同，
   // 输出重定向到工作区 .petri-agent-tmp/ 日志文件，立即返回 processId。
   async function execBackground(args = {}, ctx = {}, handlerOptions = {}) {
+    if (ctx.accessMode !== 'full') {
+      return errorResult('access_mode_read_only', '聊天当前处于只读模式，禁止启动后台进程');
+    }
+    const admission = consumeExecutionAdmission(handlerOptions);
+    if (!admission.ok) {
+      return errorResult(
+        'execution_admission_denied',
+        `执行准入拒绝：${admission.reason}（PETRI_EXEC_ADMISSION=0 可回退 observe）`,
+        { executionAdmission: { mode: admission.mode, reason: admission.reason } }
+      );
+    }
+    const result = await execBackgroundInner(args, ctx, handlerOptions);
+    if (result && typeof result === 'object') {
+      result.executionAdmission = { mode: admission.mode, reason: admission.reason };
+    }
+    return result;
+  }
+
+  async function execBackgroundInner(args = {}, ctx = {}, handlerOptions = {}) {
     if (ctx.accessMode !== 'full') {
       return errorResult('access_mode_read_only', '聊天当前处于只读模式，禁止启动后台进程');
     }
@@ -245,6 +265,7 @@ function createProcessTools({ withWorkspace, platform, shellInvocation }) {
 
   return {
     execBackground,
+    execBackgroundInner,
     processStatus,
     processStop,
   };

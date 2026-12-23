@@ -149,9 +149,9 @@
       "path": "server/agent-tools/workspace-tools.js",
       "wave": "C",
       "module": "P-03",
-      "lines": 390,
-      "bytes": 17015,
-      "sha256": "21d660bd3f2d6616a38ed4d79ba10c17cddf6fffdd3e4d56f6779d176251cc78"
+      "lines": 406,
+      "bytes": 17987,
+      "sha256": "3f6017edd25bfe711c0fee8d04fda7e7a84e976f0b2484e89e9c9dabccef0723"
     },
     {
       "path": "server/mcp/registry.js",
@@ -282,7 +282,7 @@
       "sha256": "019325fa0420bff7cf690c516b858e58b6350617ce7a5d50126344237d0f2922"
     }
   ],
-  "total": 25663,
+  "total": 25679,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1525,6 +1525,19 @@
       "to": {
         "lines": 390,
         "bytes": 17015
+      }
+    },
+    {
+      "path": "server/agent-tools/workspace-tools.js",
+      "reason": "P2 执行准入覆盖 createResidentTaskLocal（消费一次并透传 execBackgroundInner 防重放）",
+      "date": "2026-12-23",
+      "from": {
+        "lines": 390,
+        "bytes": 17015
+      },
+      "to": {
+        "lines": 406,
+        "bytes": 17987
       }
     }
   ]

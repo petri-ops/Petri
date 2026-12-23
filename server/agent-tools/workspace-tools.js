@@ -135,7 +135,7 @@ function createWorkspaceTools(options = {}) {
     replaceText,
   } = fileTools;
   const { executeCommand } = commandTools;
-  const { execBackground, processStatus, processStop } = processTools;
+  const { execBackground, execBackgroundInner, processStatus, processStop } = processTools;
 
   async function preflightTool(name, args = {}, ctx = {}) {
     // BLOCK-67：ssh 项目 preflight 走远程语义（本地 withWorkspace 会因
@@ -301,7 +301,19 @@ function createWorkspaceTools(options = {}) {
     });
   }
 
-  async function createResidentTaskLocal(args = {}, ctx = {}) {
+  async function createResidentTaskLocal(args = {}, ctx = {}, handlerOptions = {}) {
+    if (ctx.accessMode !== 'full') {
+      return errorResult('access_mode_read_only', '聊天当前处于只读模式，禁止启动后台进程');
+    }
+    const { consumeExecutionAdmission } = require('../domain/execution-admission');
+    const admission = consumeExecutionAdmission(handlerOptions);
+    if (!admission.ok) {
+      return errorResult(
+        'execution_admission_denied',
+        `执行准入拒绝：${admission.reason}（PETRI_EXEC_ADMISSION=0 可回退 observe）`,
+        { executionAdmission: { mode: admission.mode, reason: admission.reason } }
+      );
+    }
     return withWorkspace(ctx, async ({ root }) => {
       const taskId = 'res_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       const dir = path.join(root, '.petri', 'resident');
@@ -309,8 +321,12 @@ function createWorkspaceTools(options = {}) {
       // 命令包 .exit 标记（绝对路径正斜杠；回访循环读退出码），日志仍走后台日志目录
       const exitFile = path.join(dir, taskId + '.exit').replace(/\\/g, '/');
       const wrapped = '( ' + String(args.command || '') + ' ) ; echo $? > "' + exitFile + '"';
-      const bg = await execBackground({ ...args, command: wrapped }, ctx);
-      if (!bg || bg.ok !== true) return bg;
+      // 准入已在入口消耗一次，直接走 execBackgroundInner 避免二次消耗触发重放拒绝。
+      const bg = await execBackgroundInner({ ...args, command: wrapped }, ctx, handlerOptions);
+      if (!bg || bg.ok !== true) {
+        if (bg && typeof bg === 'object') bg.executionAdmission = { mode: admission.mode, reason: admission.reason };
+        return bg;
+      }
       const card = {
         taskId,
         intent: String(args.intent || ''),
@@ -326,7 +342,7 @@ function createWorkspaceTools(options = {}) {
         lastCheckNote: null,
       };
       fs.writeFileSync(path.join(dir, taskId + '.json'), JSON.stringify(card, null, 2), 'utf8');
-      return { ok: true, taskId, pid: bg.pid, logPath: bg.logFile || bg.logPath, cardPath: '.petri/resident/' + taskId + '.json', card };
+      return { ok: true, taskId, pid: bg.pid, logPath: bg.logFile || bg.logPath, cardPath: '.petri/resident/' + taskId + '.json', card, executionAdmission: { mode: admission.mode, reason: admission.reason } };
     });
   }
 

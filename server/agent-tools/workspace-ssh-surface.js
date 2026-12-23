@@ -16,6 +16,7 @@ const workspaceGateway = require('../helpers/workspace-gateway');
 // BLOCK-77 P1 — 驻留创建链传输重试（dell 嵌套 ProxyJump 半死隧道实测：mux 首写 30s
 // 超时 → killSession 重建 → 重试即通；与直跑 runner 的 withTransportRetry 同款纪律）
 const { withTransportRetry } = require('../helpers/remote-execution/ssh-direct-runner');
+const { consumeExecutionAdmission } = require('../domain/execution-admission');
 
 const sha256 = (value) => crypto.createHash('sha256').update(value).digest('hex');
 
@@ -344,11 +345,30 @@ function createSshWorkspaceSurface({
     }
   }
 
+  function admitExec(handlerOptions) {
+    const admission = consumeExecutionAdmission(handlerOptions);
+    if (admission.ok) return { ok: true, meta: { mode: admission.mode, reason: admission.reason } };
+    return {
+      ok: false,
+      response: errorResult('execution_admission_denied', `执行准入拒绝：${admission.reason}（PETRI_EXEC_ADMISSION=0 可回退 observe）`, {
+        executionAdmission: { mode: admission.mode, reason: admission.reason },
+      }),
+    };
+  }
+
   // ── workspace_exec（同步远程执行；v1 无流式 yield，返回体诚实标注） ──
-  async function executeCommand(args = {}, ctx = {}) {
+  async function executeCommand(args = {}, ctx = {}, handlerOptions = {}) {
     if (ctx.accessMode !== 'full' && ctx.accessMode !== 'workspace-write') {
       return errorResult('access_mode_read_only', '聊天当前处于只读模式，禁止执行命令');
     }
+    const gate = admitExec(handlerOptions);
+    if (!gate.ok) return gate.response;
+    const result = await executeCommandInner(args, ctx);
+    if (result && typeof result === 'object') result.executionAdmission = gate.meta;
+    return result;
+  }
+
+  async function executeCommandInner(args = {}, ctx = {}) {
     const command = String(args.command || '').trim();
     const verdict = commandVerdict(command);
     if (!verdict.ok) return errorResult('command_blocked', verdict.reason);
@@ -420,10 +440,18 @@ function createSshWorkspaceSurface({
     return { ok: true, count: processes.length, processes, source: 'ssh-registry' };
   }
 
-  async function execBackground(args = {}, ctx = {}) {
+  async function execBackground(args = {}, ctx = {}, handlerOptions = {}) {
     if (ctx.accessMode !== 'full' && ctx.accessMode !== 'workspace-write') {
       return errorResult('access_mode_read_only', '聊天当前处于只读模式，禁止执行命令');
     }
+    const gate = admitExec(handlerOptions);
+    if (!gate.ok) return gate.response;
+    const result = await execBackgroundInner(args, ctx);
+    if (result && typeof result === 'object') result.executionAdmission = gate.meta;
+    return result;
+  }
+
+  async function execBackgroundInner(args = {}, ctx = {}) {
     const command = String(args.command || '').trim();
     const verdict = commandVerdict(command);
     if (!verdict.ok) return errorResult('command_blocked', verdict.reason);
@@ -567,7 +595,7 @@ function createSshWorkspaceSurface({
 
   // ── BLOCK-77 P1 — 驻留任务（意图卡 .petri/resident/<taskId>.json，服务器真值）──
   // 卡片只描述「意图与归属」；执行真相仍在 exec_bg 进程 + ps_pid 实探（单一真值红线）。
-  async function createResidentTask(args = {}, ctx = {}) {
+  async function createResidentTask(args = {}, ctx = {}, handlerOptions = {}) {
     if (ctx.accessMode !== 'full') {
       return errorResult('access_mode_read_only', '驻留任务为长驻后台进程，需要完全访问模式');
     }
@@ -575,17 +603,22 @@ function createSshWorkspaceSurface({
     if (!intent) return errorResult('invalid_arguments', 'intent 不能为空（意图卡核心字段）');
     const command = String(args.command || '').trim();
     if (!command) return errorResult('invalid_arguments', 'command 不能为空');
+    const gate = admitExec(handlerOptions);
+    if (!gate.ok) return gate.response;
 
     const taskId = `res_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
     let ws;
     try { ws = await getRemoteWorkspace(ctx, { requireCompatible: true }); } catch (e) { return errorResult(e.code || 'workspace_unavailable', e.message); }
     const root = ws.root.replace(/\/+$/, '');
     
-    // ① 起进程：复用既有 exec_bg 通道（注册表/日志语义不变）；命令包 .exit
-    //    标记（回访循环读退出码），日志固定进 .petri/resident/<taskId>.log。
+    // ① 起进程：准入已在入口消耗一次，传输重试走 execBackgroundInner 避免二次消耗触发重放拒绝；
+    //    命令包 .exit 标记（回访循环读退出码），日志固定进 .petri/resident/<taskId>.log。
     const wrapped = `( ${command} ) ; echo $? > .petri/resident/${taskId}.exit`;
-    const bg = await withTransportRetry(() => execBackground({ command: wrapped, cwd: args.cwd, logFile: `.petri/resident/${taskId}.log` }, ctx));
-    if (!bg || bg.ok !== true) return bg;
+    const bg = await withTransportRetry(() => execBackgroundInner({ command: wrapped, cwd: args.cwd, logFile: `.petri/resident/${taskId}.log` }, ctx));
+    if (!bg || bg.ok !== true) {
+      if (bg && typeof bg === 'object') bg.executionAdmission = gate.meta;
+      return bg;
+    }
 
     // ② 意图卡一次成型（跨会话交接班凭据）
     const dirAbs = `${root}/.petri/resident`;
