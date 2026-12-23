@@ -10886,6 +10886,20 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "sqlite-foreign-keys-enforce",
+      "classifiesScripts": false,
+      "note": "2026-12-23 用户裁决：canonical SQLite 策略统一 foreign_keys = ON（本机库实测 0 违约），启动期只读 foreign_key_check 告警不删行。",
+      "patterns": [
+        "test/sqlite-foreign-keys-enforce.test.mjs"
+      ],
+      "tests": [
+        "test/sqlite-foreign-keys-enforce.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

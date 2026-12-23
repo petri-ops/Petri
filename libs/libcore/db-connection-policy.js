@@ -11,9 +11,9 @@
  * 路径：PETRI_DB_PATH > PETRI_LOCAL_DATA_DIR/petri.db > null（调用方自定兜底）。env-coordinator
  * 在桌面启动时把两者写成一致；两侧同读本函数后，即使 env 被单独覆写也不会各指一个库。
  *
- * W8-02（2026-12-08）foreign_keys = OFF 统一到本策略单源：此前桌面 ON / 后端 OFF /
- * migration 默认 OFF，同一库文件三进程策略相反。BLOCK-372 Batch-2 实测 ON 全量 179 fail，
- * 故统一到 OFF（既有裁决口径）；逐表清偿 + ON 切换属独立大包，不在本批。
+ * 2026-12-23 用户裁决（「行」）：本机库实测 PRAGMA foreign_key_check = 0 违约行后，
+ * 正式将 canonical 策略从 OFF 切为 ON（三处 opener 统一生效，ON DELETE CASCADE/SET NULL
+ * 真实执行；老库启动期仅做只读 foreign_key_check 告警，绝不自动删用户行）。
  */
 
 const path = require('path');
@@ -22,7 +22,7 @@ const DEFAULT_BUSY_TIMEOUT_MS = 10000;
 const MMAP_SIZE_BYTES = 64 * 1024 * 1024;
 
 const CANONICAL_PRAGMAS = Object.freeze([
-  'foreign_keys = OFF', // W8-02 — 统一策略（ON 曾致 179 fail，需独立清偿包）
+  'foreign_keys = ON', // 2026-12-23 用户裁决：三 opener 统一开启外键约束（本机实测 0 违约）
   'journal_mode = WAL',
   'busy_timeout = <busyTimeoutMs>',
   `mmap_size = ${MMAP_SIZE_BYTES}`,
@@ -45,7 +45,7 @@ function applyCanonicalPragmas(db, { busyTimeoutMs = DEFAULT_BUSY_TIMEOUT_MS } =
   const timeout = Number.isFinite(Number(busyTimeoutMs)) && Number(busyTimeoutMs) >= 0
     ? Math.floor(Number(busyTimeoutMs))
     : DEFAULT_BUSY_TIMEOUT_MS;
-  db.pragma('foreign_keys = OFF'); // W8-02 — 三 opener 统一，调用方不再各自声明
+  db.pragma('foreign_keys = ON'); // 2026-12-23 用户裁决：三 opener 统一开启，调用方不再各自声明
   db.pragma('journal_mode = WAL');
   db.pragma(`busy_timeout = ${timeout}`);
   db.pragma(`mmap_size = ${MMAP_SIZE_BYTES}`);

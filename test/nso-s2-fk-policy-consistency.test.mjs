@@ -20,13 +20,13 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-test('S2-G08/W8-02 策略单源 foreign_keys=OFF（BLOCK-372 → W8-02 统一，源码钉）', () => {
+test('S2-G08 策略单源 foreign_keys=ON（2026-12-23 用户裁决，源码钉）', () => {
   const src = fs.readFileSync(path.join(ROOT, 'libs/libcore/db-connection-policy.js'), 'utf8');
-  assert.match(src, /foreign_keys = OFF/, '策略模块必须统一 foreign_keys = OFF');
-  assert.doesNotMatch(src, /foreign_keys = ON/, '策略不得出现 ON pragma（ON 需独立清偿大包）');
+  assert.match(src, /foreign_keys = ON/, '策略模块必须统一 foreign_keys = ON');
+  assert.doesNotMatch(src, /foreign_keys = OFF/, '策略不得回退 OFF pragma');
 });
 
-test('S2-G08 运行时验证：后端连接实开 FK=OFF（临时库注入）', () => {
+test('S2-G08 运行时验证：后端连接实开 FK=ON（临时库注入）', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 's2-fk-'));
   process.env.PETRI_DB_PATH = path.join(tmp, 'fk.db');
   {
@@ -34,7 +34,7 @@ test('S2-G08 运行时验证：后端连接实开 FK=OFF（临时库注入）', 
     try {
       const dbMod = require(path.join(ROOT, 'server/db/connection.js'));
       const fk = dbMod.db.pragma('foreign_keys', { simple: true });
-      assert.equal(fk, 0, '后端单例运行时 FK 必须为 OFF');
+      assert.equal(fk, 1, '后端单例运行时 FK 必须为 ON');
     } catch (e) {
       // 模块已被其它测试加载且绑定其 PETRI_DB_PATH → 源码钉已覆盖契约，此处如实跳过
       if (/already|lock|SQLITE/.test(String(e.message))) {

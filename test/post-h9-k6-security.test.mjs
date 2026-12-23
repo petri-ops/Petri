@@ -22,12 +22,12 @@ const mustRed = (v, prefix) => {
   assert.ok(v.issues.some((i) => i.startsWith(prefix)), `应产生 ${prefix} 归因: ${v.issues.join(' / ')}`);
 };
 
-test('K6 三类结论在真实源码下成立，U 类边界保持未裁决', () => {
+test('K6 三类结论在真实源码下成立，K-29 两项裁决已落地', () => {
   const v = adjudicateSecurity(truth);
   assert.equal(v.ok, true, v.issues.join(' / '));
   assert.deepEqual(v.conclusions, {
     'K-27': 'pip-four-baselines-verified',
-    'K-29': 'pending_user_ruling',
+    'K-29': 'ruled-and-enforced',
     'K-28': 'boundaries-recorded-schema-deferred',
   });
 });
@@ -93,23 +93,23 @@ test('负测 K-27：PiP 从名单移除或计数断言退回 3 → 判红', () =
   mustRed(tamper({ windows: { ...truth.windows, pipPreloadSelfContained: false } }), 'K-27');
 });
 
-// ---- K-29 U 类：ADMISSION（2026-12-23 已裁默认 enforce） / FK（仍维持 OFF 待裁决） ----
-test('K-29/W8-02：ADMISSION 默认 enforce（已留用户裁决）、FK 三 opener 统一 OFF，决策材料在册', () => {
+// ---- K-29 U 类：ADMISSION 与 FK（2026-12-23 均已留用户裁决并生效） ----
+test('K-29：ADMISSION 默认 enforce、FK 三 opener 统一 ON，决策材料与裁决留痕在册', () => {
   assert.equal(truth.admission.defaultEnforce, true);
   assert.equal(truth.admission.admissionRulingRecorded, true);
-  assert.equal(truth.admission.backendForeignKeysOff, true);
-  assert.equal(truth.admission.desktopForeignKeysOn, false, 'W8-02: 桌面 ON 分歧已消除');
+  assert.equal(truth.admission.foreignKeysOn, true);
+  assert.equal(truth.admission.fkRulingRecorded, true);
   assert.equal(truth.admission.decisionMaterialExists, true);
   assert.equal(truth.admission.cascadeScanTracked, true);
 });
 
-test('负测 K-29：回退 ADMISSION 默认 enforce 或擅自切 FK → 判红', () => {
+test('负测 K-29：回退 ADMISSION 默认 enforce 或回退 FK=ON → 判红', () => {
   mustRed(tamper({ admission: { ...truth.admission, defaultEnforce: false } }), 'K-29');
-  mustRed(tamper({ admission: { ...truth.admission, backendForeignKeysOff: false } }), 'K-29');
+  mustRed(tamper({ admission: { ...truth.admission, foreignKeysOn: false } }), 'K-29');
 });
 
-test('负测 K-29：伪造 FK 用户裁决记录 → 判红（Agent 不代答）', () => {
-  mustRed(tamper({ admission: { ...truth.admission, fkRulingRecorded: true } }), 'K-29');
+test('负测 K-29：抹除 FK 用户裁决留痕 → 判红', () => {
+  mustRed(tamper({ admission: { ...truth.admission, fkRulingRecorded: false } }), 'K-29');
 });
 
 // ---- K-28 IPC 边界（L0-1：豁免口改读数型记录，删除不再判红） ----

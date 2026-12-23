@@ -13,10 +13,7 @@ const logger = require('../logger');
 // migration-runner 同一实现）：PETRI_DB_PATH > PETRI_LOCAL_DATA_DIR/petri.db > 包内旧默认。
 // 基础集合=WAL + busy_timeout 10s（"admin panel frozen" 根因：高频写占 WAL writer 时读立刻
 // SQLITE_BUSY）+ mmap 64MB（CK-05 实测大扫描 −8.5%/点查 −15%）+ wal_autocheckpoint 1000。
-// BLOCK-372 Batch-2 → BLOCK-377（S2 / G-08）FK 裁决落地：后端 foreign_keys=OFF。
-// 事实链：Batch-2 先开 ON 跑全量回归=179 fail（测试 setup 大量不满足 FK 约束，
-// 证据 wave-3b/fk-regression-*），按预案裁决回退 OFF——但该回退提交（b4edf467）
-// W8-02 — FK 策略统一到 db-connection-policy 单源（OFF）；本文件不再本地声明。
+// BLOCK-372 Batch-2 → W8-02 → 2026-12-23 用户裁决：FK 策略统一到 db-connection-policy 单源（ON）；本文件不再本地声明。
 const { resolveDbPath, openDatabase } = require('../../libs/libcore/db-connection-policy');
 const _resolvedDbPath = resolveDbPath(process.env);
 if (!_resolvedDbPath && /** @type {NodeJS.Process & { resourcesPath?: string }} */ (process).resourcesPath) {
@@ -25,6 +22,16 @@ if (!_resolvedDbPath && /** @type {NodeJS.Process & { resourcesPath?: string }} 
 const DB_PATH = _resolvedDbPath || path.join(__dirname, '..', 'petri.db');
 // BLOCK-379（S4 / G-17）——实例化单源：openDatabase 工厂（pragma 套装与实例化同源）
 const db = openDatabase(DB_PATH, { busyTimeoutMs: 10000, ctor: Database });
+// 只读存量外键体检：老库若有历史孤儿行仅打告警，不自动删除用户数据。
+try {
+  const fkViolations = db.pragma('foreign_key_check');
+  if (Array.isArray(fkViolations) && fkViolations.length > 0) {
+    const tables = [...new Set(fkViolations.map((v) => v && v.table).filter(Boolean))];
+    logger.warn(`[db] foreign_key_check 发现 ${fkViolations.length} 条存量违约（只告警不删行）`, { tables });
+  }
+} catch (e) {
+  logger.warn(`[db] foreign_key_check failed on startup: ${e && e.message ? e.message : e}`);
+}
 
 // BLOCK-520 P1 OB-003 — SQLite 写延迟观测：单点包装 prepare，仅对写语句的 run
 // 计时并交 metrics（纯内存、零依赖）。read 路径零改动，语句对象原样返回。
