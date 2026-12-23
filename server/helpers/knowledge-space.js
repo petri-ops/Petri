@@ -132,7 +132,8 @@ async function embedTexts(texts, telemetry) {
 
 // ---- 检索入口 ----
 
-async function searchKnowledge({ query, topK = INJECT_TOPK, embed, docId, spaceId = SPACE_ID } = {}) {
+/** @param {{ query?: string, topK?: number, embed?: Function, docId?: string, spaceId?: string, embeddingModel?: string }} [input] */
+async function searchKnowledge({ query, topK = INJECT_TOPK, embed, docId, spaceId = SPACE_ID, embeddingModel } = {}) {
   const q = String(query || '').trim();
   const space = getSpace(spaceId);
   const base = {
@@ -173,7 +174,10 @@ async function searchKnowledge({ query, topK = INJECT_TOPK, embed, docId, spaceI
     base.embeddingError = e && e.message ? e.message : String(e);
   }
 
-  // 向量通道：只扫 ready 文档、当前嵌入模型产出的 chunk（旧模型向量隔离，防跨模型错误相似度）
+  // 向量通道：只扫 ready 文档、当前生效嵌入模型产出的 chunk（支持本地 Ollama/bge 覆盖默认 model）
+  const activeEmbedModel = (typeof embeddingModel === 'string' && embeddingModel.trim())
+    ? embeddingModel.trim()
+    : EMBEDDING_MODEL;
   let vectorHits = [];
   if (queryVec) {
     const rows = sqlite
@@ -184,7 +188,7 @@ async function searchKnowledge({ query, topK = INJECT_TOPK, embed, docId, spaceI
          JOIN knowledge_documents d ON d.id = k.doc_id
          WHERE k.space_id = ? AND d.status = 'ready' AND k.embedding IS NOT NULL AND k.model = ?${docFilter}`
       )
-      .all(spaceId, EMBEDDING_MODEL, ...docParams);
+      .all(spaceId, activeEmbedModel, ...docParams);
     vectorHits = rows
       .map((row) => ({
         chunkId: row.chunkId,

@@ -235,7 +235,12 @@ function buildFinalizationRetryRequest(requestBody) {
 // 一旦命中上限，capHit() → true，配合 shouldFinalizeAgentIteration 触发收尾。
 function createContinuationGuard(options = {}) {
   const maxChains = Math.max(1, Number(options.maxChains) || MAX_CONTINUATION_CHAINS);
-  const maxTokens = Math.max(1, Number(options.maxTokens) || MAX_CONTINUATION_TOKENS);
+  const reqMax = Number(options.requestMaxTokens);
+  // P1-2: 续写预算随 reqMaxTokens 缩放，避免 65536 满额截断一次即耗尽 MAX_CONTINUATION_TOKENS。
+  const scaledDefault = Number.isFinite(reqMax) && reqMax > 0
+    ? Math.max(MAX_CONTINUATION_TOKENS, Math.floor(reqMax) * maxChains)
+    : MAX_CONTINUATION_TOKENS;
+  const maxTokens = Math.max(1, Number(options.maxTokens) || scaledDefault);
   let chains = 0;
   let totalTokens = 0;
   return {
@@ -284,14 +289,31 @@ function createAgentToolCallController(options = {}) {
     : Number.POSITIVE_INFINITY;
   // BLOCK-244 — 交互运行（存在审批资源 store）时同参重复交给 loop_guard 审批层。
   const canAskApproval = typeof options.canAskApproval === 'function' ? options.canAskApproval : () => false;
+  const READ_ONLY_LOOP_HARD_CAP = Math.max(6, Number(options.readOnlyLoopHardCap) || 6);
+  const LOOP_WINDOW_SIZE = 8;
   const seenProviderCallIds = new Set();
   const reservedProtocolCallIds = new Set();
+  const recentSemanticKeys = [];
   let lastSemanticCallKey = null;
   let consecutiveSemanticCallCount = 0;
   let totalToolCalls = 0;
   let generatedProtocolCallId = 0;
   let repeatedCallAnomaly = false;
   let anomaly = null;
+
+  function beginTurn() {
+    // P1-2: 本地模型跨轮常复用 call_1；provider call id 仅在单轮批次内查重，协议历史 id 仍全局唯一。
+    seenProviderCallIds.clear();
+  }
+
+  function hasAlternatingCycle(keys) {
+    if (keys.length < 6) return false;
+    const n = keys.length;
+    const a = keys[n - 2];
+    const b = keys[n - 1];
+    if (a === b) return false;
+    return keys[n - 4] === a && keys[n - 3] === b && keys[n - 6] === a && keys[n - 5] === b;
+  }
 
   function capHit() {
     return Number.isFinite(maxToolCalls) && totalToolCalls >= maxToolCalls;
@@ -389,23 +411,35 @@ function createAgentToolCallController(options = {}) {
       ? consecutiveSemanticCallCount + 1
       : 1;
     lastSemanticCallKey = semanticKey;
-    // BLOCK-244 Q1-REM（A5）实机抓真：交互运行有审批通道时，硬停会抢在 loop_guard
-    // 之前把同参重复变成无人可确认的静默拒绝。此时让位给审批层（用户继续/终止），
-    // 无审批通道（无人值守/批处理）保持原硬停语义。
-    if (consecutiveSemanticCallCount >= MAX_IDENTICAL_TOOL_CALLS && !canAskApproval()) {
+    recentSemanticKeys.push(semanticKey);
+    if (recentSemanticKeys.length > LOOP_WINDOW_SIZE) recentSemanticKeys.shift();
+    const alternatingLoop = hasAlternatingCycle(recentSemanticKeys);
+    const meta = getToolMetadata(name);
+    const isReadOnlyTool = Boolean(meta && meta.readOnly);
+    // P1-2: 解耦 canAskApproval() 与只读死循环护栏——交互态下只读工具连续重复 >=6 次
+    // 或出现 A→B→A→B→A→B 振荡仍硬停熔断；普通 3 次重复仍按既有逻辑让位审批层。
+    const hardStopReadOnly = isReadOnlyTool
+      && (consecutiveSemanticCallCount >= READ_ONLY_LOOP_HARD_CAP || alternatingLoop);
+    const hardStopStandard = (consecutiveSemanticCallCount >= MAX_IDENTICAL_TOOL_CALLS || alternatingLoop)
+      && !canAskApproval();
+    if (hardStopStandard || hardStopReadOnly) {
       repeatedCallAnomaly = true;
       anomaly = {
-        code: 'repeated_tool_call',
+        code: alternatingLoop ? 'alternating_tool_loop' : 'repeated_tool_call',
         tool: name || 'unknown_tool',
-        message: `检测到 ${name || '同一工具'} 使用相同参数连续调用 ${consecutiveSemanticCallCount} 次，系统已停止异常循环`,
+        message: alternatingLoop
+          ? `检测到工具在近期窗口内出现交替死循环（${name || 'unknown_tool'}），系统已停止异常循环`
+          : `检测到 ${name || '同一工具'} 使用相同参数连续调用 ${consecutiveSemanticCallCount} 次，系统已停止异常循环`,
       };
       return {
         ok: false,
         name,
         callId: providerCallId,
         args,
-        error: 'repeated_tool_call',
-        message: `检测到相同工具和参数已连续重复 ${consecutiveSemanticCallCount} 次；为避免异常循环，该调用未执行`,
+        error: alternatingLoop ? 'alternating_tool_loop' : 'repeated_tool_call',
+        message: alternatingLoop
+          ? '检测到近期工具调用出现交替重复循环；为避免异常循环，该调用未执行'
+          : `检测到相同工具和参数已连续重复 ${consecutiveSemanticCallCount} 次；为避免异常循环，该调用未执行`,
       };
     }
     return { ok: true, name, callId: providerCallId, args };
@@ -431,6 +465,7 @@ function createAgentToolCallController(options = {}) {
   return {
     capHit,
     anomalyHit,
+    beginTurn,
     get anomaly() {
       return anomaly ? { ...anomaly } : null;
     },
@@ -467,6 +502,7 @@ async function runAgentToolCallBatch(options = {}) {
   const createFallbackCallId = typeof options.createCallId === 'function'
     ? options.createCallId
     : () => `call_${Date.now()}`;
+  if (typeof controller.beginTurn === 'function') controller.beginTurn();
   const reservation = controller.reserve(options.toolCalls);
   const prepared = reservation.accepted.map((rawToolCall) => {
     const providerCallId = typeof rawToolCall?.id === 'string' && rawToolCall.id.trim()
@@ -535,14 +571,32 @@ async function runAgentToolCallBatch(options = {}) {
     return { toolCall, parsed, outcome };
   };
   if (parallelItems.length > 0) {
-    const parallelResults = await Promise.all(parallelItems.map(async ({ item }) => {
+    // P1-2: 使用 Promise.allSettled 确保任一并发只读工具抛异常时仍生成配对错误结果，不留悬空 tool_calls。
+    const settledResults = await Promise.allSettled(parallelItems.map(async ({ item }) => {
       const result = await runItem(item);
       if (typeof options.onResult === 'function') {
         await options.onResult(result);
       }
       return result;
     }));
-    parallelItems.forEach(({ index }, i) => { outcomeByIndex[index] = parallelResults[i]; });
+    for (const [i, { item, index }] of parallelItems.entries()) {
+      const settled = settledResults.at(i);
+      if (settled && settled.status === 'fulfilled') {
+        outcomeByIndex.splice(index, 1, settled.value);
+      } else {
+        const reason = settled && settled.reason;
+        const errMsg = reason && reason.message ? reason.message : String(reason || 'tool_error');
+        const fallbackParsed = { ...item.parsed, ok: false, error: 'tool_execution_error', message: errMsg };
+        const fallbackOutcome = typeof options.reject === 'function'
+          ? await options.reject(fallbackParsed, item.toolCall)
+          : { ok: false, error: 'tool_execution_error', message: errMsg };
+        const fallbackResult = { toolCall: item.toolCall, parsed: fallbackParsed, outcome: fallbackOutcome };
+        if (typeof options.onResult === 'function') {
+          await options.onResult(fallbackResult);
+        }
+        outcomeByIndex.splice(index, 1, fallbackResult);
+      }
+    }
   }
   for (const { item, index } of serialItems) {
     const result = await runItem(item);

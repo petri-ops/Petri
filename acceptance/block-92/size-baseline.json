@@ -253,9 +253,9 @@
       "path": "server/loop-orchestrator.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 955,
-      "bytes": 48683,
-      "sha256": "d224fd4c4f3e6d06f16c3faa446f77f03c4204ba7411ad7b58347e37b7568854"
+      "lines": 953,
+      "bytes": 48708,
+      "sha256": "598e5a632bdca386d07567841226ac6d70cdb78d6ad86b9ef435e671e6e2dd30"
     },
     {
       "path": "frontend/src/pages/extensions/styles.module.css",
@@ -282,7 +282,7 @@
       "sha256": "ef7fa600a28869d1aec91e43f641c375c166eca30bc1dcaf22be3e6ec9c04216"
     }
   ],
-  "total": 25665,
+  "total": 25663,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

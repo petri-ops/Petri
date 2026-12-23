@@ -10803,6 +10803,20 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "p1-2-loop-provider-offline",
+      "classifiesScripts": false,
+      "note": "P1-2 只读死循环护栏与 A-B-A-B 振荡检测、跨轮 call_1 允许、continuationGuard 随 reqMaxTokens 缩放、Promise.allSettled 并发原子性、Anthropic/Responses/OpenAI 协议归一化与 timeout/EOF/signal、embedding-dim-guard 可配维度与 offline 知识检索模型参数。",
+      "patterns": [
+        "test/p1-2-loop-provider-offline.test.mjs"
+      ],
+      "tests": [
+        "test/p1-2-loop-provider-offline.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

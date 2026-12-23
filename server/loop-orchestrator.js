@@ -65,7 +65,6 @@ const { recordIncident } = require('./helpers/observability/incident-log');
 const {
   MAX_AGENT_ITERS,
   MAX_CONTINUATION_CHAINS,
-  MAX_CONTINUATION_TOKENS,
   shouldFinalizeAgentIteration,
   assessFinalizationResult,
   CONTINUATION_PROMPT,
@@ -324,17 +323,13 @@ async function runLoop({
   const assistantToolActivities = require('./agent-tools').createToolActivityRecorder();
   // UI-272 — 按迭代聚合模型思考段（reasoning_content），随结果返回供落库
   const reasoningByIteration = Object.create(null);
-  const continuationGuard = createContinuationGuard({
-    maxChains: MAX_CONTINUATION_CHAINS,
-    maxTokens: MAX_CONTINUATION_TOKENS,
-  });
-
+  const reqMaxTokensInit = resolveOutputBudget(loopContextWindow, config.toolCtx && config.toolCtx.generationDefaults && config.toolCtx.generationDefaults.maxTokens);
+  const continuationGuard = createContinuationGuard({ maxChains: MAX_CONTINUATION_CHAINS, requestMaxTokens: reqMaxTokensInit });
   // ---------- Loop body ----------
   try {
-    // BLOCK-171 CP-1 — 每运行建工具取消注册表（task 锚定；单返回点 release）。
-    // run_tool 等异步 job 族不受此表管辖（job 级取消走既有 /api/tools/cancel 链）。
+    // BLOCK-171 CP-1: 每运行建工具取消注册表（task 锚定；run_tool 异步 job 走 /api/tools/cancel）。
     const toolCancellation = toolCtx.taskId ? createToolCancellation(toolCtx.taskId) : null;
-    // Harness v2（UPG-P1-01）— 主链建 LoopRun + 产物验证/幂等/检查点/验收投票（裸驱动与子 agent 零变化）。
+    // Harness v2（UPG-P1-01）— 主链建 LoopRun + 产物验证/幂等/检查点/验收投票。
     harnessState = initHarnessRun({
       toolCtx, kind, context,
       ensureLoop: () => _loopInit(toolCtx.projectId, toolCtx.conversationId),
@@ -844,7 +839,10 @@ async function runLoop({
     loopState = postTurn.loopState;
     loopPublicConclusion = postTurn.loopPublicConclusion;
     verifyRedStreak = postTurn.verifyRedStreak;
-    if (postTurn.verifyFeedback) messages.push({ role: 'system', content: `【Harness 验证未通过（自动重试）】${postTurn.verifyFeedback}。请修正未通过的验收项后重新交付；已完成的步骤不要重复。` });
+    // P1-2: 移除循环退出后的死 push（postTurn.verifyFeedback 在此处已无下一轮消费）。
+    if (postTurn.verifyFeedback) {
+      _emit({ event: 'agent_status', phase: 'verify_feedback_terminal', message: postTurn.verifyFeedback });
+    }
     if (!cancellationObserved && !loopAbortedByController && modelFinalized) {
       emitDone();
     }

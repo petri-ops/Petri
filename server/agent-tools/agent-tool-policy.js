@@ -415,11 +415,12 @@ function decideAgentToolCall({ name, args = {}, ctx = {}, contract, preflight = 
     }
   }
 
-  // BLOCK-244 Q1-REM — 同参连续循环防护（A5）：mutating 工具连续 N 次相同调用
-  // 触发确认；read-only/检索族不触发（轮询是合法行为）。ack/指纹语义同上。
-  if (operation.mutating) {
+  // BLOCK-244 Q1-REM + P1-2 — 同参连续循环防护：mutating 连续 N 次触发确认；
+  // 只读工具正常轮询放行，但超过更高软上限（>=6）同样触发确认避免死循环。
+  if (operation.mutating || operation.readOnly) {
     const loop = evaluateLoopGuard(name, args, ctx);
-    if (loop.flagged && !isGuardAcked(ctx, loop.guardKey)) {
+    const hitLimit = operation.mutating ? loop.flagged : loop.count >= 6;
+    if (hitLimit && !isGuardAcked(ctx, loop.guardKey)) {
       const fingerprint = callFingerprint(name, args);
       if (!isFingerprintApproved(ctx, fingerprint)) {
         return deny(
