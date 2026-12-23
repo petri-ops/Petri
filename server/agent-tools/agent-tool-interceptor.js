@@ -461,15 +461,16 @@ function createAgentToolInterceptor(options = {}) {
     const capabilityEvidence = decision.fingerprintConsumable
       ? { fingerprintConsumed: true, source: 'once_fingerprint', guardKey: decision.guardKey || null }
       : (handlerOptions && handlerOptions.capabilityEvidence) || undefined;
-    // BLOCK-377（S2 / G-06）——capabilityEvidence 升级为可校验凭据：策略放行点签发
-    // 一次性执行 token（taskId+fingerprint+ctxSnapshot+expiresAt），执行边界
-    // （tools-executor/ssh-direct-runner）校验并消耗。enforcement 由
-    // PETRI_EXEC_ADMISSION 控制（'1'=拒绝无凭据执行；缺省 observe=只审计不拒绝，
-    // 拨硬需先完成全调用面审计——S4 配套）。
+    // BLOCK-377（S2 / G-06；2026-12-23 用户裁决翻为默认 enforce，PETRI_EXEC_ADMISSION=0 可回退 observe）——
+    // 策略放行点签发一次性执行 token（task/会话/项目作用域 + 指纹 + ctxSnapshot + expiresAt），
+    // 执行边界校验并消耗。
     let executionAdmission = null;
+    const { issueExecutionToken, resolveExecutionAdmissionMode } = require('../domain/execution-admission');
+    const admissionMode = resolveExecutionAdmissionMode();
     try {
-      const { issueExecutionToken } = require('../domain/execution-admission');
-      const admissionTaskId = (ctx && ctx.taskId) || null;
+      const admissionTaskId = (ctx && ctx.taskId)
+        || (ctx && ctx.conversationId ? `conv:${ctx.conversationId}` : null)
+        || (ctx && ctx.projectId ? `proj:${ctx.projectId}` : 'intercepted:local');
       const admissionFingerprint = decision.guardKey || (name ? `tool:${name}` : 'tool:unknown');
       const admissionCtx = { tool: name || null, accessMode: (ctx && ctx.accessMode) || null };
       const issued = issueExecutionToken({
@@ -480,18 +481,13 @@ function createAgentToolInterceptor(options = {}) {
       });
       executionAdmission = {
         token: issued.token,
-        enforcement: (process.env.PETRI_EXEC_ADMISSION === '1') ? 'enforce' : 'observe',
-        // POST-S7 H1/B-04——签发点把「期望绑定」一并写进凭据包裹，执行边界据此对账
-        // （task / 指纹 / 上下文快照三者任一被改写都必须在消费处暴露）。
+        enforcement: admissionMode,
         expect: { taskId: admissionTaskId, fingerprint: admissionFingerprint, ctxSnapshot: admissionCtx },
       };
     } catch (error) {
-      // POST-S7 H1/B-04——签发失败不再静默：标成显式降级态，执行边界的消费结果会把
-      // reasonCode 透出到工具结果（executionAdmission.reason），审计面因此看得见「这次
-      // 执行没有凭据」而不是「看起来一切正常」。
       executionAdmission = {
         token: null,
-        enforcement: 'observe',
+        enforcement: admissionMode,
         issuanceFailed: true,
         reasonCode: 'execution_admission_issue_failed',
         detail: error && error.message ? String(error.message).slice(0, 200) : 'unknown',

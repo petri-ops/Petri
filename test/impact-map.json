@@ -10872,6 +10872,20 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "exec-admission-enforce",
+      "classifiesScripts": false,
+      "note": "2026-12-23 用户裁决：PETRI_EXEC_ADMISSION 默认翻硬 enforce（=0 可回退 observe），拦截器无 taskId 时按会话/项目作用域签发一次性凭据。",
+      "patterns": [
+        "test/exec-admission-enforce.test.mjs"
+      ],
+      "tests": [
+        "test/exec-admission-enforce.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

@@ -93,22 +93,23 @@ test('负测 K-27：PiP 从名单移除或计数断言退回 3 → 判红', () =
   mustRed(tamper({ windows: { ...truth.windows, pipPreloadSelfContained: false } }), 'K-27');
 });
 
-// ---- K-29 U 类：ADMISSION / FK ----
-test('K-29/W8-02：ADMISSION 默认 observe、FK 三 opener 统一 OFF，决策材料在册', () => {
-  assert.equal(truth.admission.defaultObserve, true);
+// ---- K-29 U 类：ADMISSION（2026-12-23 已裁默认 enforce） / FK（仍维持 OFF 待裁决） ----
+test('K-29/W8-02：ADMISSION 默认 enforce（已留用户裁决）、FK 三 opener 统一 OFF，决策材料在册', () => {
+  assert.equal(truth.admission.defaultEnforce, true);
+  assert.equal(truth.admission.admissionRulingRecorded, true);
   assert.equal(truth.admission.backendForeignKeysOff, true);
   assert.equal(truth.admission.desktopForeignKeysOn, false, 'W8-02: 桌面 ON 分歧已消除');
   assert.equal(truth.admission.decisionMaterialExists, true);
   assert.equal(truth.admission.cascadeScanTracked, true);
 });
 
-test('负测 K-29：擅自把 ADMISSION 拨硬或 FK 全量切换 → 判红', () => {
-  mustRed(tamper({ admission: { ...truth.admission, defaultObserve: false } }), 'K-29');
+test('负测 K-29：回退 ADMISSION 默认 enforce 或擅自切 FK → 判红', () => {
+  mustRed(tamper({ admission: { ...truth.admission, defaultEnforce: false } }), 'K-29');
   mustRed(tamper({ admission: { ...truth.admission, backendForeignKeysOff: false } }), 'K-29');
 });
 
-test('负测 K-29：伪造用户裁决记录 → 判红（Agent 不代答）', () => {
-  mustRed(tamper({ admission: { ...truth.admission, userRulingRecorded: true } }), 'K-29');
+test('负测 K-29：伪造 FK 用户裁决记录 → 判红（Agent 不代答）', () => {
+  mustRed(tamper({ admission: { ...truth.admission, fkRulingRecorded: true } }), 'K-29');
 });
 
 // ---- K-28 IPC 边界（L0-1：豁免口改读数型记录，删除不再判红） ----

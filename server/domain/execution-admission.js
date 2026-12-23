@@ -95,26 +95,38 @@ function verifyAndConsumeExecutionToken({ token, taskId, fingerprint, ctxSnapsho
 }
 
 /**
- * 执行边界消费入口（POST-S7 H1/B-04）。
+ * 解析执行准入强制档（2026-12-23 用户裁决「行」后默认 enforce）：
+ * - 显式 PETRI_EXEC_ADMISSION=0 / observe → 'observe'（回退/排障杀开关）
+ * - 其余（未设 / '1' / 'enforce'）→ 'enforce'
+ */
+function resolveExecutionAdmissionMode(env = process.env) {
+  const raw = env && typeof env.PETRI_EXEC_ADMISSION === 'string'
+    ? env.PETRI_EXEC_ADMISSION.trim().toLowerCase()
+    : '';
+  if (raw === '0' || raw === 'observe') return 'observe';
+  return 'enforce';
+}
+
+/**
+ * 执行边界消费入口（POST-S7 H1/B-04；2026-12-23 默认 enforce）。
  *
  * 把「策略判定点签发的凭据」与「真正执行」焊成一条可审计闭环：执行边界出示
  * handlerOptions.executionAdmission 并在此消耗。
  *
  * 三态：
- *   enforce + 凭据有效   → { ok: true, mode: 'enforce', reason: 'execution_admission_consumed' }
- *   enforce + 缺失/无效  → { ok: false, mode: 'enforce', reason }（调用方必须拒绝执行）
- *   observe（默认）      → 永远 ok，但把判定结果原样回传（consumed / missing / 各类拒绝），
- *                          由调用方落审计——observe 不等于「不看」，只等于「不拦」。
- *
- * 为什么 observe 也要消耗：单次语义只有真消耗才会暴露重放/参数改写，而且「消耗事实」
- * 本身是审计证据；不消耗的 observe 会把两类事实都变成看不见。
+ *   enforce（默认）+ 凭据有效 → { ok: true, mode: 'enforce', reason: 'execution_admission_consumed' }
+ *   enforce（默认）+ 缺失/无效 → { ok: false, mode: 'enforce', reason }（拒绝执行）
+ *   observe（PETRI_EXEC_ADMISSION=0）→ 放行但透出 verdict:false 与真实原因供审计。
  *
  * @param {object} handlerOptions 拦截器透传的选项（含 executionAdmission）
- * @returns {{ ok: boolean, mode: 'enforce'|'observe', reason: string, detail?: object, tokenHash?: string }}
+ * @param {NodeJS.ProcessEnv} [env] 环境变量注入（默认 process.env）
+ * @returns {{ ok: boolean, mode: 'enforce'|'observe', verdict: boolean, reason: string, detail?: object, tokenHash?: string }}
  */
-function consumeExecutionAdmission(handlerOptions) {
+function consumeExecutionAdmission(handlerOptions, env = process.env) {
   const admission = handlerOptions && handlerOptions.executionAdmission;
-  const mode = admission && admission.enforcement === 'enforce' ? 'enforce' : 'observe';
+  const mode = admission && (admission.enforcement === 'enforce' || admission.enforcement === 'observe')
+    ? admission.enforcement
+    : resolveExecutionAdmissionMode(env);
   // L3-6（蓝图 L-15）：ok 与 verdict 分离——ok=放行与否（observe 恒 true，兼容语义），
   // verdict=准入判定真实结论（observe 下重放/过期/缺凭据四类 ok:true 但 verdict:false，
   // 可审计）。缺 verdict 字段的旧消费方零影响（additive）。
@@ -163,6 +175,7 @@ module.exports = {
   verifyAndConsumeExecutionToken,
   inspectExecutionToken,
   consumeExecutionAdmission,
+  resolveExecutionAdmissionMode,
   TOKEN_VERSION,
   DEFAULT_TTL_MS,
   _resetConsumedNonces,

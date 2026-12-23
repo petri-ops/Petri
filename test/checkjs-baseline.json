@@ -3,7 +3,7 @@
   "schemaVersion": 2,
   "counting": "own-repo files in TARGETS import closure (vendor/ excluded)",
   "updatedAt": "2026-12-23",
-  "total": 1645,
+  "total": 1641,
   "targets": [
     "server/db.js",
     "server/agent-task-store.js",
@@ -60,7 +60,7 @@
     "server/domain/capability-bundles.js": 7,
     "server/domain/capability-provisioning.js": 6,
     "server/domain/delivery-manifest.js": 13,
-    "server/domain/execution-admission.js": 10,
+    "server/domain/execution-admission.js": 6,
     "server/domain/execution-context.js": 5,
     "server/domain/execution-provenance.js": 22,
     "server/domain/external-agent-import.js": 1,

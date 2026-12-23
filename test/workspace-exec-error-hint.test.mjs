@@ -35,6 +35,7 @@ const R_SERVER = resolve(__dirname, '..', 'server');
 }
 
 const { createWorkspaceTools } = require_('../server/agent-tools/workspace-tools.js');
+const { issueExecutionToken } = require_('../server/domain/execution-admission.js');
 
 function seedProject({ scripts = { test: 'node run-tests.js', lint: 'eslint .' }, extraTestFiles = 0 } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'g04-exec-hint-fx-'));
@@ -61,11 +62,20 @@ function makeTools(root) {
 
 const ctx = { projectId: 'p_g04', userId: 'u1', accessMode: 'full' };
 
+function issuedExecOpts(testCtx) {
+  const issued = issueExecutionToken({
+    taskId: `proj:${testCtx.projectId}`,
+    fingerprint: 'tool:workspace_exec',
+    ctxSnapshot: { tool: 'workspace_exec', accessMode: testCtx.accessMode },
+  });
+  return { executionAdmission: { token: issued.token, enforcement: 'enforce' } };
+}
+
 test('命令不存在（ENOENT）→ commandNotFoundHint 在场：query+scripts+测试文件+runner 候选+note 指路', async () => {
   const root = seedProject();
   try {
     const tools = makeTools(root);
-    const r = await tools.executeCommand({ command: 'definitely-missing-runner-xyz --check' }, ctx);
+    const r = await tools.executeCommand({ command: 'definitely-missing-runner-xyz --check' }, ctx, issuedExecOpts(ctx));
     assert.equal(r.ok, false);
     assert.ok(r.commandNotFoundHint, 'hint 字段在场');
     assert.equal(r.commandNotFoundHint.query, 'definitely-missing-runner-xyz');
@@ -84,7 +94,7 @@ test('真实失败（命令存在、非零退出）→ 不误挂提示，stderr 
   const root = seedProject();
   try {
     const tools = makeTools(root);
-    const r = await tools.executeCommand({ command: 'node definitely-missing-script.js' }, ctx);
+    const r = await tools.executeCommand({ command: 'node definitely-missing-script.js' }, ctx, issuedExecOpts(ctx));
     assert.equal(r.ok, false);
     assert.match(r.stderr || '', /Cannot find module|MODULE_NOT_FOUND/);
     assert.equal(r.commandNotFoundHint, undefined, 'node 在场只是模块缺失——不得挂 not-found 提示');
@@ -100,7 +110,7 @@ test('候选有界：scripts 截 10、测试文件合计截 8', async () => {
     writeFileSync(join(root, 'b.test.js'), 'x');
     writeFileSync(join(root, 'c.test.js'), 'x');
     const tools = makeTools(root);
-    const r = await tools.executeCommand({ command: 'no-such-binary-qq' }, ctx);
+    const r = await tools.executeCommand({ command: 'no-such-binary-qq' }, ctx, issuedExecOpts(ctx));
     assert.equal(r.ok, false);
     assert.ok(r.commandNotFoundHint, 'hint 在场');
     assert.ok(r.commandNotFoundHint.npmScripts.length <= 10, 'scripts ≤10');
@@ -114,7 +124,7 @@ test('yield 路径同享：yield_ms 中间档 not-found 同样附提示', async 
   const root = seedProject();
   try {
     const tools = makeTools(root);
-    const r = await tools.executeCommand({ command: 'no-such-binary-yq --run', yield_ms: 2000 }, ctx);
+    const r = await tools.executeCommand({ command: 'no-such-binary-yq --run', yield_ms: 2000 }, ctx, issuedExecOpts(ctx));
     assert.equal(r.ok, false);
     assert.ok(r.commandNotFoundHint, 'yield 路径 hint 在场');
     assert.equal(r.commandNotFoundHint.query, 'no-such-binary-yq');
@@ -133,7 +143,7 @@ test('探测命令 exit 1（stdout 有内容、stderr 空）→ probeExitHint �
   const root = seedProject();
   try {
     const tools = makeTools(root);
-    const r = await tools.executeCommand({ command: 'echo found; which definitely-not-a-real-binary-xyz' }, ctx);
+    const r = await tools.executeCommand({ command: 'echo found; which definitely-not-a-real-binary-xyz' }, ctx, issuedExecOpts(ctx));
     assert.equal(r.ok, false);
     assert.equal(r.exitCode, 1);
     assert.ok((r.stdout || '').includes('found'), '探测前半段产出保留');
