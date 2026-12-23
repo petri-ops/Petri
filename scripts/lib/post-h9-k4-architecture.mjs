@@ -115,7 +115,8 @@ export function collectArchitectureTruth(root = ROOT) {
     })(),
     knipFullEntryInWorkspace: /core\/\*\*\/\*\.js/.test(read('knip.json')),
     dynamicRequirePoints: [
-      /require\(handlerPath\)/.test(read('server/agent-tools/plugin-loader.js')),
+      // P2-2: 零调用死文件 server/agent-tools/plugin-loader.js 已删除；改为防复活守卫。
+      !fs.existsSync(path.join(root, 'server/agent-tools/plugin-loader.js')),
       /require\(registryPath\)/.test(read('server/agent-tools/learning.js')),
       /require\(path\.join\(R_SERVER/.test(registry),
     ],

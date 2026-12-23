@@ -512,8 +512,9 @@ function resolveBuiltInPluginsDir() {
   if (process.env.PETRI_BUILT_IN_PLUGINS_DIR) return process.env.PETRI_BUILT_IN_PLUGINS_DIR;
   const repoDir = path.resolve(__dirname, '..', '..', 'resources', 'built-in-plugins');
   if (fs.existsSync(repoDir)) return repoDir;
-  if (process.resourcesPath) {
-    const packagedDir = path.join(process.resourcesPath, 'built-in-plugins');
+  const resourcesPath = /** @type {NodeJS.Process & { resourcesPath?: string }} */ (process).resourcesPath;
+  if (resourcesPath) {
+    const packagedDir = path.join(resourcesPath, 'built-in-plugins');
     if (fs.existsSync(packagedDir)) return packagedDir;
   }
   return repoDir;

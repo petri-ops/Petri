@@ -65,7 +65,7 @@ try {
 // main process always overwrites R_SERVER_PORT before this module is
 // reached, so the canonical default (3001) is only consulted when petri-server
 // is launched as a standalone child process.
-const { getBackendPort } = require('../src/main/env-coordinator');
+const { getBackendPort } = require('../libs/libcore/backend-ports');
 
 // 桌面版：注册执行器 + 存储适配器（必须在路由之前）
 try {

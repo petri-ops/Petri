@@ -7,9 +7,8 @@
 
 const path = require('path');
 
-// A-009: pull the port from env-coordinator's single source of truth
-// instead of duplicating the petri-server default literal here.
-const { getBackendPort } = require('../src/main/env-coordinator');
+// P2-2: 从 libs/libcore/backend-ports 取单源端口，消除 server → src/main 反向依赖。
+const { getBackendPort } = require('../libs/libcore/backend-ports');
 
 // A-010: pull the 6 core desktop env keys (busyTimeout + rHome +
 // localResultsDir + localUploadsDir + tempDir + dbPath) through
@@ -26,7 +25,7 @@ const _coreEnv = getCoreEnv();
 // 到安装目录出厂库；dev（系统 Node，无 resourcesPath）保持既有 __dirname 回退契约。
 function _resolveDbPath() {
   if (_coreEnv.dbPath) return _coreEnv.dbPath;
-  if (process.resourcesPath) {
+  if (/** @type {NodeJS.Process & { resourcesPath?: string }} */ (process).resourcesPath) {
     throw new Error(
       '[config] PETRI_DB_PATH 未设置：打包态拒绝回退到安装目录内的出厂库（只读且卸载时整目录删除）。' +
       '请经 setupDesktopEnv 注入用户数据目录下的 petri.db 路径。',

@@ -13,7 +13,7 @@ function resolveRSserver() {
     return devPath;
   } catch {
     // 打包模式：petri-server 在 resources/petri-server 下
-    return path.join(process.resourcesPath || '', 'server');
+    return path.join(/** @type {NodeJS.Process & { resourcesPath?: string }} */ (process).resourcesPath || '', 'server');
   }
 }
 

@@ -28,7 +28,8 @@ function resolvePetriInstalledSkillsDir() {
 // 回退 <宿主根>/resources（宿主根 = PETRI_HOST_ROOT 或 cwd，开发态从 Petri 仓根运行）。
 function resolveBuiltInSkillsDir() {
   if (process.env.PETRI_RESOURCES_DIR) return path.join(process.env.PETRI_RESOURCES_DIR, 'skills');
-  if (process.resourcesPath) return path.join(process.resourcesPath, 'skills');
+  const resourcesPath = /** @type {NodeJS.Process & { resourcesPath?: string }} */ (process).resourcesPath;
+  if (resourcesPath) return path.join(resourcesPath, 'skills');
   return path.join(process.env.PETRI_HOST_ROOT || process.cwd(), 'resources', 'skills');
 }
 

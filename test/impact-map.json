@@ -1910,7 +1910,6 @@
         "server/helpers/artifact-truth.js",
         "server/agent-tools/registry.js",
         "server/agent-tools/tool-execution.js",
-        "server/agent-tools/plugin-loader.js",
         "src/database/branch-db.js",
         "libs/libcore/db-connection-policy.js"
       ],
@@ -10841,6 +10840,20 @@
       ],
       "tests": [
         "test/p2-1-os-sandbox-env.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
+      "id": "p2-2-decoupling",
+      "classifiesScripts": false,
+      "note": "P2-2 删除零调用死文件 server/agent-tools/plugin-loader.js 并下沉 getBackendPort 到 libs/libcore/backend-ports.js 消除 server→src/main 反向依赖。",
+      "patterns": [
+        "test/p2-2-decoupling.test.mjs"
+      ],
+      "tests": [
+        "test/p2-2-decoupling.test.mjs"
       ],
       "commands": [
         "docs-check"

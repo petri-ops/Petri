@@ -19,7 +19,7 @@ const logger = require('../logger');
 // W8-02 — FK 策略统一到 db-connection-policy 单源（OFF）；本文件不再本地声明。
 const { resolveDbPath, openDatabase } = require('../../libs/libcore/db-connection-policy');
 const _resolvedDbPath = resolveDbPath(process.env);
-if (!_resolvedDbPath && process.resourcesPath) {
+if (!_resolvedDbPath && /** @type {NodeJS.Process & { resourcesPath?: string }} */ (process).resourcesPath) {
   throw new Error('PETRI_DB_PATH or PETRI_LOCAL_DATA_DIR is required in packaged mode');
 }
 const DB_PATH = _resolvedDbPath || path.join(__dirname, '..', 'petri.db');

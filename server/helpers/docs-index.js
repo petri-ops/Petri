@@ -28,8 +28,9 @@ function _getLocalIndexPaths() {
   // 2. petri-server 同级 site 目录（Electron 打包时静态站在这里）
   paths.push(path.join(__dirname, '..', '..', 'site', 'copilot-index.json'));
   // 3. Electron resources 目录
-  if (process.resourcesPath) {
-    paths.push(path.join(process.resourcesPath, 'site', 'copilot-index.json'));
+  const resourcesPath = /** @type {NodeJS.Process & { resourcesPath?: string }} */ (process).resourcesPath;
+  if (resourcesPath) {
+    paths.push(path.join(resourcesPath, 'site', 'copilot-index.json'));
   }
   return paths;
 }

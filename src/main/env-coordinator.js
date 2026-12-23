@@ -229,19 +229,7 @@ function resolveRuntimeLocal(lang, userDataDir) {
 // is read-only and never mutates process.env. Callers that need the
 // resolved value should call getBackendPort() instead of reading
 // process.env directly. ============================================================
-function getBackendPort(role, fallback) {
-  if (role === 'r') {
-    if (process.env.R_SERVER_PORT) return parseInt(process.env.R_SERVER_PORT, 10);
-    return fallback != null ? fallback : 3001;
-  }
-  throw new Error(`getBackendPort: unknown role ${JSON.stringify(role)}`);
-}
-
-function getBackendPorts() {
-  return {
-    r: getBackendPort('r'),
-  };
-}
+const { getBackendPort, getBackendPorts } = _requireCore("libcore/backend-ports");
 
 /**
  * 计算注入给子进程（petri-server）的 PETRI_TRUSTED_DESKTOP_ORIGINS 白名单。

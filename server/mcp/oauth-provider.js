@@ -18,11 +18,7 @@ const store = require('../helpers/mcp-oauth-store');
 let _getBackendPort = null;
 function backendPort() {
   if (!_getBackendPort) {
-    try {
-      ({ getBackendPort: _getBackendPort } = require('../../src/main/env-coordinator'));
-    } catch {
-      _getBackendPort = () => Number(process.env.R_SERVER_PORT) || 3001;
-    }
+    ({ getBackendPort: _getBackendPort } = require('../../libs/libcore/backend-ports'));
   }
   return _getBackendPort('r');
 }
