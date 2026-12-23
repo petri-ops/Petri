@@ -652,6 +652,7 @@ async function runAgentLoop({
   const resilienceState = agentResilience.createResilienceState();
   const resilientCallChatProvider = async (providerName, apiKey, body, telemetry, onEvent, options) => {
     const callOnce = (reqBody) => baseCallChatProvider(providerName, apiKey, reqBody, telemetry, onEvent, options);
+    if (telemetry && telemetry.kind === 'agent_context_compaction') return callOnce(body); // P0-2：压缩摘要绕过 steering/microcompact，防吞插话
     const projected = agentResilience.maybeMicrocompactBody(body, { contextWindow: safeCtx });
     // BLOCK-98 M4 — 输入插队：每次模型请求边界排空队列，用户 steer 消息以
     // user 角色追加到请求尾部（下轮生效；事件流已发 input_queued 供前端可见）。
@@ -729,29 +730,7 @@ async function runAgentLoop({
     onEvent: _emit,
   });
 
-  const {
-    assistantText,
-    reportGuardMeta,
-    // BLOCK-34 P1 — 工具活动快照随消息落库（此前传 null 导致任务完成后
-    // 前端 re-conciliation 覆盖内存快照时工具记录消失）。
-    assistantToolActivities,
-    reasoningByIteration,
-    loopRunId,
-    loopState,
-    cancellationObserved,
-    // BLOCK-108 P1 — 阶段进度 recorder 随结果返回（同 assistantToolActivities
-    // 的 BLOCK-34 P1 先例）：落库 meta.progressUpdates，历史刷新后过渡叙述不丢。
-    assistantProgress,
-    // BLOCK-255 C4 — 本轮 usage 合计随助手消息落库（meta.usage）；零迁移。
-    usageTotals,
-    // BLOCK-88 P4R-3 源码契约：失败原因投影名须在 thin facade 显式出现
-    // （test/result-studio-agent-binding.test.mjs 断言）——保留绑定，抑制基线登记豁免。
-    providerFailureReason,
-    finalizationAttempts,
-    fatalAgentError,
-    pendingApprovalEmitted,
-    modelFallbackOccurred,
-  } = await _reportGuardApply(await runLoop({
+  let _loopOut; try { _loopOut = await _reportGuardApply(await runLoop({
     messages: fullMessages,
     toolCtx,
     shouldAbort,
@@ -775,10 +754,15 @@ async function runAgentLoop({
       conversationId,
       _activeConv,
     },
-  }));
+  })); } finally { try { agentResilience.drainUserInput(taskId); } catch { /* 清理失败不影响终态 */ } }
+  const {
+    assistantText, reportGuardMeta, assistantToolActivities, reasoningByIteration, loopRunId, loopState,
+    cancellationObserved, assistantProgress, usageTotals, providerFailureReason, finalizationAttempts, fatalAgentError,
+    pendingApprovalEmitted, modelFallbackOccurred,
+  } = _loopOut;
 
-  // ---------- Conversation persistence (via conversation-adapter) ----------
-  if (assistantText && assistantText.trim().length > 0 && userId && _activeConv) {
+  // P0-2：subagent 仅向父汇报，禁写用户可见 copilot_messages/记忆/摘要；终态顺带排空 pendingInputQueues
+  if (kind !== 'subagent' && assistantText && assistantText.trim().length > 0 && userId && _activeConv) {
     try {
       // Import fresh to get latest reference
       const conversationAdapter = require('./conversation-adapter');
@@ -871,32 +855,11 @@ async function runAgentLoop({
       agentTaskStore.markAgentTaskDone(taskId, taskFilesChanged);
     } else {
       agentTaskStore.markAgentTaskFailed(taskId, terminal.error, taskFilesChanged);
-      // BLOCK-56 P1 — 任务级模型降级：可降级错误 + 配置了备用 + 未发生过降级
-      // → 切备用 profile 自动续跑一次（单级不连环）。判定不通过时静默返回
-      // 现行为（诚实失败），零回归。
-      try {
-        const { maybeLaunchTaskLevelFallback } = require('./helpers/agent-fallback');
-        maybeLaunchTaskLevelFallback({
-          taskId,
-          error: terminal.error,
-          modelFallbackOccurred: modelFallbackOccurred === true,
-          previousProfileId: profileId || null,
-          kind,
-          _activeConv,
-          emit: (evt) => _emit(evt),
-        });
-      } catch { /* A1 A 类：任务级降级续跑是可选增强，判定/启动失败保持诚实失败终态 */ }
     }
-    // BLOCK-109-CORE-ARCH P1（附录 A E1 裁决）— 终态生命周期事件（completed/failed/cancelled
-    // + reason），与 run_started 配对成运行边界；先落库再扇出，与其余事件同通道。
-    _emit({
-      event: 'run_terminal',
-      taskId,
-      status: terminal.status,
-      error: terminal.error || null,
-      filesChangedCount: Array.isArray(taskFilesChanged) ? taskFilesChanged.length : 0,
-      at: new Date().toISOString(),
-    });
+    _emit({ event: 'run_terminal', taskId, status: terminal.status, error: terminal.error || null, filesChangedCount: Array.isArray(taskFilesChanged) ? taskFilesChanged.length : 0, at: new Date().toISOString() });
+    if (terminal.status !== 'cancelled' && terminal.status !== 'completed') {
+      try { const { maybeLaunchTaskLevelFallback } = require('./helpers/agent-fallback'); maybeLaunchTaskLevelFallback({ taskId, error: terminal.error, modelFallbackOccurred: modelFallbackOccurred === true, previousProfileId: profileId || null, kind, _activeConv, emit: (evt) => _emit(evt) }); } catch { /* A1 A 类：可选降级续跑失败保持诚实失败终态 */ }
+    }
     // 「终态对账」v1+BLOCK-120 v2（2026-09-21 用户裁决；v2=BK-03「继续冲」按队列推进）：
     // 主任务终态时核对——存在失败/取消子任务而清单最后状态全部 completed → 下发对账提示
     // （reconciliation_notice 事件 + agent_status 用户可见面；不改写清单、不阻断终态）。

@@ -250,20 +250,20 @@
       "sha256": "a26ce0c08b135e4497dc31586c7ce442bdacb25f360d290afcb94b74b4cc0a48"
     },
     {
-      "path": "server/agent-runner.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 972,
-      "bytes": 51283,
-      "sha256": "68f80a06dcca22a903187cfd2c61e0cb17556214a27d4679edf2617186163c8d"
-    },
-    {
       "path": "server/loop-orchestrator.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 959,
-      "bytes": 48630,
-      "sha256": "48e5dc666824e909aa9afb2b208263f3f5f983d75ce840c1f1a5d85b4bd37804"
+      "bytes": 48650,
+      "sha256": "b4cd9e4e3c349979d766e73e101589e3a7a739d74e50a0cf13383bb20790df94"
+    },
+    {
+      "path": "server/agent-runner.js",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 935,
+      "bytes": 50383,
+      "sha256": "331e8a531cafba05ec2e1045132e61706f6067576cc7f8f9ac1956e45cc8a75a"
     },
     {
       "path": "frontend/src/pages/extensions/styles.module.css",
@@ -282,7 +282,7 @@
       "sha256": "2323f4310b6b6351e651d74ee77fd52b55c51f853b201acdb04efe167ca83130"
     }
   ],
-  "total": 25736,
+  "total": 25699,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

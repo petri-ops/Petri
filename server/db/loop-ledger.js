@@ -7,24 +7,33 @@ function saveContextCheckpoint(checkpoint) {
   if (!checkpoint?.checkpointId || !checkpoint.projectId || !checkpoint.conversationId || !checkpoint.sourceDigest || !checkpoint.createdAt) {
     throw new Error('context_checkpoint_persistence_fields_required');
   }
-  const existing = getContextCheckpoint(checkpoint.checkpointId);
-  if (existing && existing.sourceDigest !== checkpoint.sourceDigest) throw new Error('context_checkpoint_immutable');
-  db.prepare(`
-    INSERT INTO context_checkpoints(
-      checkpoint_id, project_id, conversation_id, source_digest,
-      checkpoint_json, supersedes, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(checkpoint_id) DO NOTHING
-  `).run(
-    checkpoint.checkpointId,
-    checkpoint.projectId,
-    checkpoint.conversationId,
-    checkpoint.sourceDigest,
-    JSON.stringify(checkpoint),
-    checkpoint.supersedes || null,
-    checkpoint.createdAt
-  );
-  return getContextCheckpoint(checkpoint.checkpointId);
+  const tx = db.transaction(() => {
+    const existing = getContextCheckpoint(checkpoint.checkpointId);
+    if (existing && existing.sourceDigest !== checkpoint.sourceDigest) throw new Error('context_checkpoint_immutable');
+    db.prepare(`
+      INSERT INTO context_checkpoints(
+        checkpoint_id, project_id, conversation_id, source_digest,
+        checkpoint_json, supersedes, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(project_id, conversation_id, source_digest) DO UPDATE SET
+        checkpoint_json = excluded.checkpoint_json,
+        supersedes = excluded.supersedes,
+        created_at = excluded.created_at
+    `).run(
+      checkpoint.checkpointId,
+      checkpoint.projectId,
+      checkpoint.conversationId,
+      checkpoint.sourceDigest,
+      JSON.stringify(checkpoint),
+      checkpoint.supersedes || null,
+      checkpoint.createdAt
+    );
+    return parseContextCheckpointRow(db.prepare(`
+      SELECT * FROM context_checkpoints
+      WHERE project_id=? AND conversation_id=? AND source_digest=?
+    `).get(checkpoint.projectId, checkpoint.conversationId, checkpoint.sourceDigest));
+  });
+  return tx();
 }
 
 function parseContextCheckpointRow(row) {
@@ -40,7 +49,7 @@ function listContextCheckpoints(projectId, conversationId) {
   return db.prepare(`
     SELECT * FROM context_checkpoints
     WHERE project_id=? AND conversation_id=?
-    ORDER BY created_at DESC
+    ORDER BY created_at DESC, rowid DESC
   `).all(projectId, conversationId).map(parseContextCheckpointRow);
 }
 
@@ -48,7 +57,7 @@ function getLatestContextCheckpoint(projectId, conversationId) {
   return parseContextCheckpointRow(db.prepare(`
     SELECT * FROM context_checkpoints
     WHERE project_id=? AND conversation_id=?
-    ORDER BY created_at DESC LIMIT 1
+    ORDER BY created_at DESC, rowid DESC LIMIT 1
   `).get(projectId, conversationId));
 }
 
@@ -62,54 +71,60 @@ function persistLoopRun(loopRun) {
   if (!loopRun?.loopRunId || !loopRun?.projectId || !loopRun?.conversationId || !loopRun?.hash) {
     throw new Error('loop_run_persistence_fields_required');
   }
-  const existing = db.prepare('SELECT loop_status_hash AS hash FROM loop_runs WHERE loop_run_id=?').get(loopRun.loopRunId);
-  if (existing && existing.hash !== loopRun.hash) {
-    throw new Error('loop_run_immutable');
-  }
-  db.prepare(`
-    INSERT INTO loop_runs(
-      loop_run_id, project_id, conversation_id, task_spec_ref, automation_mode,
-      loop_status, loop_status_hash, loop_status_json,
-      is_partial, partial_reason, kind, parent_loop_run_id, task_id,
-      created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(loop_run_id) DO NOTHING
-  `).run(
-    loopRun.loopRunId,
-    loopRun.projectId,
-    loopRun.conversationId,
-    loopRun.taskSpecRef || null,
-    loopRun.automationMode || null,
-    loopRun.loopStatus,
-    loopRun.hash,
-    JSON.stringify(loopRun),
-    loopRun.isPartial ? 1 : 0,
-    loopRun.partialReason || null,
-    loopRun.kind || 'primary',
-    loopRun.parentLoopRunId || null,
-    loopRun.taskId || null,
-    loopRun.createdAt || new Date().toISOString(),
-    loopRun.updatedAt || loopRun.createdAt || new Date().toISOString(),
-  );
-  return getLoopRun(loopRun.loopRunId);
+  const tx = db.transaction(() => {
+    const existing = db.prepare('SELECT loop_status_hash AS hash FROM loop_runs WHERE loop_run_id=?').get(loopRun.loopRunId);
+    if (existing && existing.hash !== loopRun.hash) {
+      throw new Error('loop_run_immutable');
+    }
+    db.prepare(`
+      INSERT INTO loop_runs(
+        loop_run_id, project_id, conversation_id, task_spec_ref, automation_mode,
+        loop_status, loop_status_hash, loop_status_json,
+        is_partial, partial_reason, kind, parent_loop_run_id, task_id,
+        created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(loop_run_id) DO NOTHING
+    `).run(
+      loopRun.loopRunId,
+      loopRun.projectId,
+      loopRun.conversationId,
+      loopRun.taskSpecRef || null,
+      loopRun.automationMode || null,
+      loopRun.loopStatus,
+      loopRun.hash,
+      JSON.stringify(loopRun),
+      loopRun.isPartial ? 1 : 0,
+      loopRun.partialReason || null,
+      loopRun.kind || 'primary',
+      loopRun.parentLoopRunId || null,
+      loopRun.taskId || null,
+      loopRun.createdAt || new Date().toISOString(),
+      loopRun.updatedAt || loopRun.createdAt || new Date().toISOString(),
+    );
+    return getLoopRun(loopRun.loopRunId);
+  });
+  return tx();
 }
 
 function updateLoopRunStatus(loopRunId, { loopStatus, hash, json, updatedAt }) {
   if (!loopRunId || !loopStatus || !hash) {
     throw new Error('loop_run_status_fields_required');
   }
-  const existingRow = db.prepare('SELECT loop_status FROM loop_runs WHERE loop_run_id=?').get(loopRunId);
-  if (!existingRow) throw new Error('loop_run_not_found');
-  const transition = require('../../vendor/kernel/loop/loop-contract.js').checkLoopStatusTransition(
-    existingRow.loop_status,
-    loopStatus,
-  );
-  if (transition instanceof Error) throw transition;
-  db.prepare(`
-    UPDATE loop_runs SET loop_status=?, loop_status_hash=?, loop_status_json=?, updated_at=?
-    WHERE loop_run_id=?
-  `).run(loopStatus, hash, json || null, updatedAt || new Date().toISOString(), loopRunId);
-  return getLoopRun(loopRunId);
+  const tx = db.transaction(() => {
+    const existingRow = db.prepare('SELECT loop_status FROM loop_runs WHERE loop_run_id=?').get(loopRunId);
+    if (!existingRow) throw new Error('loop_run_not_found');
+    const transition = require('../../vendor/kernel/loop/loop-contract.js').checkLoopStatusTransition(
+      existingRow.loop_status,
+      loopStatus,
+    );
+    if (transition instanceof Error) throw transition;
+    db.prepare(`
+      UPDATE loop_runs SET loop_status=?, loop_status_hash=?, loop_status_json=?, updated_at=?
+      WHERE loop_run_id=?
+    `).run(loopStatus, hash, json || null, updatedAt || new Date().toISOString(), loopRunId);
+    return getLoopRun(loopRunId);
+  });
+  return tx();
 }
 
 function getLoopRun(loopRunId) {
@@ -237,11 +252,11 @@ function persistLoopIteration(iteration) {
   if (!Number.isInteger(iteration.sequence) || iteration.sequence < 1) {
     throw new Error('loop_iteration_sequence_invalid');
   }
-  const existing = db.prepare('SELECT hash FROM loop_iterations WHERE iteration_id=?').get(iteration.iterationId);
-  if (existing && existing.hash !== iteration.hash) {
-    throw new Error('loop_iteration_immutable');
-  }
   const tx = db.transaction(() => {
+    const existing = db.prepare('SELECT hash FROM loop_iterations WHERE iteration_id=?').get(iteration.iterationId);
+    if (existing && existing.hash !== iteration.hash) {
+      throw new Error('loop_iteration_immutable');
+    }
     db.prepare(`
       INSERT INTO loop_iterations(
         iteration_id, loop_run_id, sequence,

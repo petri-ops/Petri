@@ -19,6 +19,8 @@ async function runContextBudgetStep({
   reqMaxTokens,
   toolDefinitionsTokens = 0,
   modelName,
+  profileId = null,
+  baseUrl = null,
   contextBudgetTrims = 0,
   contextBudgetHysteresisUntil = 0,
   callChatProvider,
@@ -130,6 +132,11 @@ async function runContextBudgetStep({
                     max_tokens: 1200,
                   },
                   { userId, conversationId: activeConvId, kind: 'agent_context_compaction' },
+                  undefined,
+                  {
+                    ...(profileId ? { profileId } : {}),
+                    ...(baseUrl ? { baseUrl } : {}),
+                  },
                 )
               );
               const summaryChoice = summaryJson && summaryJson.choices && summaryJson.choices[0];

@@ -10761,6 +10761,20 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "p0-2-loop-durability",
+      "classifiesScripts": false,
+      "note": "P0-2 循环持久性（saveContextCheckpoint 三元组冲突更新、rowid DESC 决胜、loop-ledger 事务化）、subagent 禁污染主会话与记忆、压缩绕过 steering 与透传 profileId/baseUrl、run_terminal 先于 fallback 回归。",
+      "patterns": [
+        "test/p0-2-loop-durability.test.mjs"
+      ],
+      "tests": [
+        "test/p0-2-loop-durability.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

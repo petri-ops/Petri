@@ -447,7 +447,7 @@ async function runLoop({
       ({ contextBudgetTrims, contextBudgetHysteresisUntil } = await runContextBudgetStep({
         messages, loopContextWindow, reqMaxTokens, toolDefinitionsTokens, modelName,
         contextBudgetTrims, contextBudgetHysteresisUntil,
-        callChatProvider, callProviderWithNetworkRetry, providerName, apiKey, userId,
+        callChatProvider, callProviderWithNetworkRetry, providerName, apiKey, userId, profileId, baseUrl,
         activeConvId: _activeConv && _activeConv.id, iter, emit: _emit,
       }));
 
