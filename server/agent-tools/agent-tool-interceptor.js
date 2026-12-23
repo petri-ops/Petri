@@ -366,6 +366,21 @@ function createAgentToolInterceptor(options = {}) {
 
     const argumentErrors = validateToolArguments(args, entry.definition.function.parameters);
     if (argumentErrors.length) {
+      // P1-3/CI 修复：schema required 保留 expectedSha256，但缺失时维持更精确的策略错误码。
+      if (
+        name === 'workspace_replace'
+        && (!args || !args.expectedSha256)
+        && argumentErrors.every((err) => err && err.path === '$.expectedSha256' && err.code === 'required')
+      ) {
+        return {
+          ok: false,
+          error: 'expected_sha256_required',
+          reason: 'replace_requires_sha256',
+          message: '文本替换必须提供 workspace_read 返回的 expectedSha256。',
+          messageKey: 'agent_tool.expected_sha256_required',
+          details: argumentErrors,
+        };
+      }
       return {
         ok: false,
         error: 'invalid_arguments',
