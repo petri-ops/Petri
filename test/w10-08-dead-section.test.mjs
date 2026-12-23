@@ -40,14 +40,14 @@ test('W10-08 agent-runner 死段删除：标记行与死段内容不再存在', 
   assert.ok(!src.includes('renderPluginDemoPathsForPrompt'), '死段唯一消费的 demo 路径渲染已摘除');
   // 活内容保留：announce/strip/pack fragments 链不破坏
   assert.ok(src.includes('announceActiveConversation'), 'announce 链保留');
-  assert.ok(src.includes('appendDesktopAgentInstructions(systemPrompt)'), 'strip 接线保留');
+  assert.ok(src.includes('appendDesktopAgentInstructions(staticPrompt)'), 'strip 接线保留（P1-1 已归入静态前缀）');
   assert.ok(src.includes('renderPackPromptFragments()'), 'pack fragments 保留');
 });
 
 test('W10-08 agent-runner 在 strip 之后恢复 MEMORY.md 写入指引', () => {
   const src = read('server/agent-runner.js');
-  const stripIdx = src.indexOf('systemPrompt = appendDesktopAgentInstructions(systemPrompt)');
-  const memIdx = src.indexOf('appendMemoryWriteGuide(systemPrompt)');
+  const stripIdx = src.indexOf('staticPrompt = appendDesktopAgentInstructions(staticPrompt)');
+  const memIdx = src.indexOf('appendMemoryWriteGuide(staticPrompt)');
   assert.ok(stripIdx > 0, 'strip 接线在');
   assert.ok(memIdx > stripIdx, 'MEMORY.md 指引在 strip 之后（BLOCK-172 CP-6 原序恢复）');
 });

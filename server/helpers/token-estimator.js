@@ -6,51 +6,112 @@
  * 不得标榜「精确 token 计数」。
  */
 let _enc = null;
+let _tiktokenUnavailable = false;
+const CJK_RE = /[\u2E80-\u9FFF\uF900-\uFAFF\uAC00-\uD7AF\u3000-\u303F\uFF00-\uFFEF]/g;
+const IMAGE_PART_TOKENS = 850;
 
 function getEncoder() {
+  if (_tiktokenUnavailable) return null;
   if (!_enc) {
-    const { encoding_for_model: encForModel } = require('tiktoken');
-    // cl100k_base covers DeepSeek-V3 / GPT-4 / GPT-3.5-turbo tokenizers
-    _enc = encForModel('gpt-4');
+    try {
+      const { encoding_for_model: encForModel } = require('tiktoken');
+      // cl100k_base covers DeepSeek-V3 / GPT-4 / GPT-3.5-turbo tokenizers
+      _enc = encForModel('gpt-4');
+    } catch {
+      _tiktokenUnavailable = true;
+      return null;
+    }
   }
   return _enc;
 }
 
+/** Whether tiktoken exact encoder is actually loadable in this environment. */
+function isExactTokenizerAvailable() {
+  return Boolean(getEncoder());
+}
+
 /**
- * Count tokens in a single text string.
+ * Zero-dependency CJK-aware heuristic token estimate.
+ * CJK/fullwidth/kana/hangul chars ≈ 1.0 tok/char; remaining ASCII/code ≈ 0.25 tok/char.
  * @param {string} text
  * @returns {number}
  */
-function countTokens(text) {
+function estimateHeuristicTokens(text) {
   if (!text || typeof text !== 'string') return 0;
-  try {
-    return getEncoder().encode(text).length;
-  } catch {
-    // Fallback: rough estimate (chars / 4)
-    return Math.ceil(text.length / 4);
+  const cjkMatches = text.match(CJK_RE);
+  const cjkCount = cjkMatches ? cjkMatches.length : 0;
+  const restCount = Math.max(0, text.length - cjkCount);
+  return Math.ceil(cjkCount + restCount / 4);
+}
+
+/**
+ * Count tokens in a string or multimodal content-part array.
+ * @param {string|Array} content
+ * @returns {number}
+ */
+function countTokens(content) {
+  if (!content) return 0;
+  if (Array.isArray(content)) {
+    let total = 0;
+    for (const part of content) {
+      if (!part) continue;
+      if (typeof part === 'string') total += countTokens(part);
+      else if (part.type === 'text' && typeof part.text === 'string') total += countTokens(part.text);
+      else if (part.type === 'image_url' || part.type === 'image') total += IMAGE_PART_TOKENS;
+    }
+    return total;
   }
+  if (typeof content !== 'string') return 0;
+  const enc = getEncoder();
+  if (enc) {
+    try {
+      return enc.encode(content).length;
+    } catch {
+      return estimateHeuristicTokens(content);
+    }
+  }
+  return estimateHeuristicTokens(content);
+}
+
+/**
+ * Count tokens for a single message object including role, tool_calls payload, and multimodal parts.
+ * @param {{role?: string, content?: string|Array, name?: string, tool_calls?: Array}} m
+ * @returns {number}
+ */
+function countMessageTokens(m) {
+  if (!m || typeof m !== 'object') return 0;
+  let total = 4; // role/framing overhead
+  if (m.name) total += 4;
+  if (Array.isArray(m.tool_calls)) {
+    for (const tc of m.tool_calls) {
+      total += 8;
+      if (!tc || typeof tc !== 'object') continue;
+      const fn = tc.function;
+      if (fn && typeof fn === 'object') {
+        if (fn.name) total += countTokens(String(fn.name));
+        if (typeof fn.arguments === 'string') total += countTokens(fn.arguments);
+        else if (fn.arguments != null) total += countTokens(JSON.stringify(fn.arguments));
+      } else if (tc.name) {
+        total += countTokens(String(tc.name));
+        if (tc.arguments != null) {
+          total += countTokens(typeof tc.arguments === 'string' ? tc.arguments : JSON.stringify(tc.arguments));
+        }
+      }
+    }
+  }
+  total += countTokens(m.content || '');
+  return total;
 }
 
 /**
  * Count tokens across an array of message objects.
- * Adds role/content overhead per message.
- * @param {Array<{role?: string, content?: string, name?: string, tool_calls?: Array}>} messages
+ * @param {Array<{role?: string, content?: string|Array, name?: string, tool_calls?: Array}>} messages
  * @returns {number}
  */
 function countMessages(messages) {
   if (!Array.isArray(messages)) return 0;
   let total = 0;
-  for (const m of messages) {
-    // Role overhead (approx 4 tokens per message)
-    total += 4;
-    if (m.name) total += 4;
-    // Tool call overhead
-    if (Array.isArray(m.tool_calls)) {
-      total += m.tool_calls.length * 15;
-    }
-    // Content
-    total += countTokens(m.content || '');
-  }
+  for (const m of messages) total += countMessageTokens(m);
   return total;
 }
 
@@ -146,7 +207,10 @@ function computeContextBreakdown({
 
 module.exports = {
   countTokens,
+  countMessageTokens,
   countMessages,
+  estimateHeuristicTokens,
+  isExactTokenizerAvailable,
   estimateRequestTokens,
   computeContextBreakdown,
   getContextWindow,

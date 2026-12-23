@@ -9,7 +9,7 @@
  *
  * @returns {Promise<{ contextBudgetTrims: number, contextBudgetHysteresisUntil: number }>}
  */
-const { estimateRequestTokens, computeContextBreakdown } = require('../helpers/token-estimator');
+const { estimateRequestTokens, computeContextBreakdown, isExactTokenizerAvailable } = require('../helpers/token-estimator');
 const { trimMessagesToBudget } = require('../helpers/message-trimmer');
 const logger = require('../logger');
 
@@ -53,10 +53,11 @@ async function runContextBudgetStep({
         toolDefinitionsTokens,
         maxTokens: reqMaxTokens,
       });
-      // BLOCK-163 W3 P5（MDL-2）— 按模型校准系数修正估算（cl100k 对 CJK 重度
-      // 文本系统性高估；EWMA 自愈见 helpers/model/model-token-ratios.js）
+      // BLOCK-163 W3 P5（MDL-2）— 按模型校准系数修正估算；无 tiktoken 时传 heuristic 模式，
+      // 跳过 cl100k 专用 0.65/0.70 种子避免 CJK 严重低估。
       const { calibratedEstimate } = require('../../vendor/kernel/model/model-token-ratios.js');
-      const calibratedTotal = calibratedEstimate(breakdown.total, modelName);
+      const estimatorMode = isExactTokenizerAvailable() ? 'cl100k' : 'heuristic';
+      const calibratedTotal = calibratedEstimate(breakdown.total, modelName, { estimatorMode });
       est_last = { calibratedTotal };
       // BLOCK-172 CP-7 — 每轮发放 token_budget（trimmed=false）：预算环全程
       // 实数（原形态=仅 0.85 危机时发一次，UI 恒占位 `—`）。事件面 additive，
@@ -199,7 +200,7 @@ ${compactSummaryText}`,
             messagesDropped: result.stats.messagesDropped,
           });
           // W1-F02 — 滞回锚=修剪后校准总量：仅当再次增长越过它（仍高于触发线）才再修剪。
-          est_last = { calibratedTotal: calibratedEstimate(trimmedBreakdown.total, modelName) };
+          est_last = { calibratedTotal: calibratedEstimate(trimmedBreakdown.total, modelName, { estimatorMode }) };
           contextBudgetHysteresisUntil = est_last.calibratedTotal;
           emit({
             event: 'context_compacted',

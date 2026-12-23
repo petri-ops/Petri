@@ -10789,6 +10789,20 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "p1-1-context-cache-retry",
+      "classifiesScripts": false,
+      "note": "P1-1 CJK token 估算、tool_calls.arguments 与图片计入、heuristic 模式跳过 cl100k 0.65/0.70 种子并回喂 observeRatio、安全 system 块保护、staticPrompt 归位、microcompact 仅计工具结果、stall-resume 嵌套 id 与精确前缀校验、禁用内层 stall 重试叠加。",
+      "patterns": [
+        "test/p1-1-context-cache-retry.test.mjs"
+      ],
+      "tests": [
+        "test/p1-1-context-cache-retry.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

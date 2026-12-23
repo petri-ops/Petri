@@ -245,15 +245,14 @@ async function runAgentLoop({
   _emit({ event: 'run_started', taskId, kind: kind || null, at: new Date().toISOString() });
 
   // ---------- System prompt building (from ai-agent.js L142-319) ----------
+  // P1-1: 静态前缀收纳所有 run 内恒定指令与安全约束（保护 KV 前缀缓存且防裁剪），动态每轮上下文留尾部。
   const promptParts = buildSystemPromptParts(ctxForPrompt, {
     provider: providerName,
     providerLabel,
     model: modelName,
   });
-  let systemPrompt = promptParts.staticPrefix + promptParts.dynamicContext;
-  // BLOCK-212 — 静态前缀长度：后续追加（知识注入/桌面指令/驻留交接）都是**后缀**，
-  // 因此这里记下的长度在函数尾部仍然指向"静态头结束处"。
-  const staticPrefixChars = promptParts.staticPrefix.length;
+  let staticPrompt = promptParts.staticPrefix;
+  let systemPrompt = promptParts.dynamicContext;
 
   // BLOCK-166 P0 — Gen UI 可视化输出根（仅 workspace 绑定会话注入；未绑定=能力诚实缺席）
   try {
@@ -282,31 +281,20 @@ async function runAgentLoop({
     console.error('[agent-runner] gen-ui output root injection failed:', e && e.message ? e.message : e);
   }
 
-  // BLOCK-93 P1 / BLOCK-394 B-03 根修——角色专职约束是**子 agent 整个 run 内恒定**的结构性身份，
-  // 必须属于静态前缀（首条 system）。此前拼在 systemPrompt 尾部 → 被 slice 进 dynamicContext
-  // → assembleMessages 放到末尾 system → context-budget-step 的裁剪器只保护首条 system，
-  // 末尾动态块被当普通历史裁掉（block93-role-prompt 实机测试因此判红）。
-  // 注入点下移到 staticPrefix 组装处；此处保留说明避免有人再加回来。
-
-  // 「子智能体汇报收敛」汇报契约（呈现收敛的提示词面，2026-09-21 用户裁决
-  // 「每个子智能体只要核对自己的那个部分……总结后交给主智能体最后统一汇总」）：
-  // 子侧=只回传所辖部分核对要点，不做全面重整理；父侧=摘要供决策、不逐个转述，
-  // 全部相关子任务终态后一次统一汇总（终态明细唯一呈现面=「阶段汇总」结果组卡）。
+  // BLOCK-93 P1 / BLOCK-394 B-03 — 角色专职约束与 run 内恒定纪律统一进 staticPrompt（首条 system）。
   if (kind === 'subagent') {
-    systemPrompt += '\n\n=== 汇报契约 ===\n'
+    staticPrompt += '\n\n=== 汇报契约 ===\n'
       + '你的最终回复会由父智能体统一汇总，不直接面向最终用户。只回传你所辖部分的核对要点：'
       + '事实、数据、结论（要点式，尽量不超过 10 条，每条一句话）。不要复述任务全文、'
       + '不要做全局性整理或背景铺垫、不要寒暄；未覆盖到的部分如实说明「未核对」即可。';
   } else {
-    systemPrompt += '\n\n=== 子智能体结果汇报纪律 ===\n'
+    staticPrompt += '\n\n=== 子智能体结果汇报纪律 ===\n'
       + '子智能体的终态摘要会自动汇入「阶段汇总」结果卡，用户可直接展开查看。'
       + 'wait_agent 返回的摘要供你决策使用：不要在正文里逐个复述子智能体的结果，'
       + '等全部相关子任务到达终态后做一次统一汇总；个别子任务失败时如实说明并继续其余工作。';
   }
 
-  // BLOCK-97 P1 — 任务清单使用纪律（todo_write；additive 追加，BLOCK-93 同型。
-  // 工具全集对所有 agent 会话常开，故无条件注入；简单问答靠纪律文本自身豁免）
-  systemPrompt +=
+  staticPrompt +=
     '\n\n=== 任务清单使用纪律（todo_write） ===' +
     '\n- 接到多步任务（约 ≥3 步）时，先把工作拆成编号清单并用 todo_write 整单写入，再开始执行；简单问答不要使用清单。' +
     '\n- 开工某条前将其置 in_progress；完成立即置 completed（做完一条勾一条）。' +
@@ -314,22 +302,19 @@ async function runAgentLoop({
     '\n- 条目用一句话可验证的动词短语，不塞实现细节；清单是给用户看的进度承诺。';
 
   if (isGuest) {
-    systemPrompt += '\n\n=== 当前用户：未登录访客 ===';
-    systemPrompt +=
-      '\n- 当前没有可用的本地用户身份或项目范围；不要调用 query(projects/datasets/analyses/facts/memories)。';
-    systemPrompt += '\n- 可正常回答一般问题，但不要声称看到了账号、项目或历史分析。';
-    systemPrompt +=
-      '\n- 不可代替用户运行分析或执行写操作；需要项目能力时说明必须先进入有效的本地项目。';
-    systemPrompt += '\n- 回答务必有正文，不要只调工具不说话。';
+    staticPrompt += '\n\n=== 当前用户：未登录访客 ==='
+      + '\n- 当前没有可用的本地用户身份或项目范围；不要调用 query(projects/datasets/analyses/facts/memories)。'
+      + '\n- 可正常回答一般问题，但不要声称看到了账号、项目或历史分析。'
+      + '\n- 不可代替用户运行分析或执行写操作；需要项目能力时说明必须先进入有效的本地项目。'
+      + '\n- 回答务必有正文，不要只调工具不说话。';
   }
 
-  // BLOCK-157 W1 P2（KNW-2）— 技能索引常驻注入（渐进披露：描述常驻有界、正文经 skill_get 触发加载；
-  // 空清单零注入；装载失败 fail-soft 不破轮）
+  // BLOCK-157 W1 P2（KNW-2）— 技能索引常驻注入（run 内恒定，进静态前缀）。
   try {
     const skillsListing = await tool_skill_discover({});
     if (skillsListing && skillsListing.ok && Array.isArray(skillsListing.skills)) {
       const skillsBlock = buildSkillsIndexBlock(skillsListing.skills);
-      if (skillsBlock) systemPrompt += '\n\n' + skillsBlock;
+      if (skillsBlock) staticPrompt += '\n\n' + skillsBlock;
     }
   } catch (e) {
     console.warn('[agent-runner] skills index injection failed:', e && e.message ? e.message : e);
@@ -409,50 +394,38 @@ async function runAgentLoop({
     });
   }
 
-  // BLOCK-99 G4 — 管理会话台纪律段（toolSubset 命中才注入，加在工具指南之前）
+  // BLOCK-99 G4 — 管理会话台纪律段（run 内恒定，进静态前缀）
   if (context && context.toolSubset === 'knowledge-console') {
-    systemPrompt += KNOWLEDGE_CONSOLE_PROMPT_SECTION;
+    staticPrompt += KNOWLEDGE_CONSOLE_PROMPT_SECTION;
   }
 
   // Announce active conversation
   announceActiveConversation(_emit, _activeConv);
 
-  // Append desktop agent instructions
-  systemPrompt = appendDesktopAgentInstructions(systemPrompt);
-
-  // W10-08 — BLOCK-172 CP-6 回归修复：MEMORY.md 写入指引恢复到 strip 之后（原拼在已删死段里被切掉，模型从未看到）。
-  systemPrompt = appendMemoryWriteGuide(systemPrompt);
-
-  // BLOCK-215 — 领域包 prompt fragments：仅已安装/启用的 pack 注入；核心不硬编码领域指令
+  // Append desktop agent instructions + MEMORY.md guide + pack fragments into staticPrefix
+  staticPrompt = appendDesktopAgentInstructions(staticPrompt);
+  staticPrompt = appendMemoryWriteGuide(staticPrompt);
   const packPromptFragments = renderPackPromptFragments();
   if (packPromptFragments) {
-    systemPrompt += '\n\n=== 领域包能力（来自已安装领域包） ===\n' + packPromptFragments;
+    staticPrompt += '\n\n=== 领域包能力（来自已安装领域包） ===\n' + packPromptFragments;
   }
 
-  // Infer execution policy
-  // BLOCK-31 P4 fix: 必须传 context —— S-003 设计中 ctx.accessMode 是唯一判定源，
-  // 旧调用点漏传导致「完全访问」恒被降级 read、workspace_write 全部被拒。
+  // Infer execution policy (safety constraints locked in staticPrefix)
   const executionPolicy = inferExecutionPolicy(messages, context);
   if (!executionPolicy.allowExecution) {
-    systemPrompt +=
+    staticPrompt +=
       '\n\n=== 本轮只读约束 ===' +
       '\n用户明确要求只检查、识别、评估或规划。本轮禁止调用 run_tool(op="run")，禁止创建任务或请求执行确认。' +
       '\n优先直接依据上方 Harness 项目文件摘要回答候选文件、关键列、数据质量和后续分析；允许使用 run_tool 的 list/plan/status/next 等只读操作。' +
       '\n只陈述建议，不要用"要开干吗""是否立即开始"等措辞主动邀请执行。';
   }
 
-  // UI-303 — Spec 门计划模式注入（与 chat.js 同一共享常量）：accessMode='plan'
-  // 档位与显式 planMode 标志等效；agent 循环路径此前不透传 planMode，durable
-  // task / 子 agent 在计划档位下缺纪律约束与 policy 拦截，此处补齐对齐。
-  // 「自动计划意图恢复」（候选落地，2026-09-21 用户裁决）：未显式开启计划模式、
-  // 最近一条用户消息表达「先计划/先出方案/别急着执行」类意图时，本轮自动套用
-  // 计划模式纪律（BLOCK-60 加映三回到 task 链——P1.4 legacy 退役时确认死特性）。
   const planModeExplicit = (context && context.planMode === true) || (context && context.accessMode === 'plan');
   const planModeAuto = !planModeExplicit
     && detectAutoPlanIntent(latestUserText(messages));
   const planModeActive = planModeExplicit || planModeAuto;
   if (planModeActive) {
-    systemPrompt += PLAN_MODE_PROMPT_SECTION;
+    staticPrompt += PLAN_MODE_PROMPT_SECTION;
   }
 
   // BLOCK-20: emit token_budget event for ContextBudgetBar (UI-190)
@@ -463,7 +436,7 @@ async function runAgentLoop({
   let safeCtx = 64000;
   try {
     const { systemPromptTokens, messagesTokens, total } = estimateRequestTokens({
-      systemPrompt: systemPrompt || '',
+      systemPrompt: staticPrompt + systemPrompt,
       messages: Array.isArray(messages) ? messages : [],
       maxTokens: 8192,
     });
@@ -523,13 +496,10 @@ async function runAgentLoop({
   } catch (e) {
     console.warn('[agent-runner] resident handover inject failed:', e && e.message);
   }
-  // BLOCK-212 — **前缀稳定**：system 只放静态前缀；动态上下文（每轮可能变）挪到消息末尾。
-  // 这样历史保持 append-only 的干净前缀，下一轮可整段复用缓存；动态段不落历史，不会污染下一轮。
-  // BLOCK-394 B-03：角色块并进静态前缀（前缀仍恒定：同一子任务的 role 不变）。
-  // 首条 system 受 trimMessagesToBudget 保护，不再被上下文裁剪挤出。
+  // BLOCK-212 + P1-1 — 静态前缀锁入 run 内恒定指令与安全约束，动态上下文留末尾。
   const rolePrefix = roleDirective ? '\n\n=== 子智能体角色专职约束 ===\n' + roleDirective : '';
-  const staticPrefix = systemPrompt.slice(0, staticPrefixChars) + rolePrefix;
-  const dynamicContext = systemPrompt.slice(staticPrefixChars);
+  const staticPrefix = staticPrompt + rolePrefix;
+  const dynamicContext = systemPrompt;
   const fullMessages = require('./helpers/prompt-assembly').assembleMessages({
     staticPrefix,
     dynamicContext,

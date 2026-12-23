@@ -16,7 +16,15 @@
  *   - Messages: remaining tokens
  */
 
-const { countTokens } = require('./token-estimator');
+const { countTokens, countMessageTokens } = require('./token-estimator');
+
+const PROTECTED_SYSTEM_RE = /本轮只读约束|计划模式|PLAN_MODE|未登录访客|子智能体角色专职约束|自动压缩摘要|安全约束/;
+
+function isProtectedSystemMessage(msg) {
+  if (!msg || msg.role !== 'system') return false;
+  const text = typeof msg.content === 'string' ? msg.content : '';
+  return PROTECTED_SYSTEM_RE.test(text);
+}
 
 // Tier constants
 const TIER_TOOL_RESULT = 1;
@@ -51,18 +59,8 @@ function scoreMessages(msgs) {
 
 /**
  * Count tokens for a single message, including overhead.
+ * Re-exported from token-estimator.js (single source of truth).
  */
-function countMessageTokens(msg) {
-  let tokens = countTokens(msg.content || '');
-  // Role overhead
-  tokens += 4;
-  if (msg.name) tokens += 4;
-  // Tool call overhead
-  if (Array.isArray(msg.tool_calls)) {
-    tokens += msg.tool_calls.length * 15;
-  }
-  return tokens;
-}
 
 /**
  * BLOCK-355 C-45 — 把 tool 调用链作为**原子单元**参与裁剪。
@@ -221,7 +219,21 @@ function trimMessagesToBudget({ fullMessages, contextWindow = 64000, headroom = 
 
   // Score and greedily pick
   const scored = scoreMessages(msgs);
-  const { kept } = pickWithinBudget(scored, budget);
+  // P1-1: 保护安全/约束类 system 消息（本轮只读约束、计划模式、访客限制、角色约束、自动压缩摘要）
+  // 不被裁剪器静默挤出；按原顺序锁入保留集合并先扣除其预算。
+  const protectedScored = [];
+  const trimmableScored = [];
+  let protectedTokens = 0;
+  for (const s of scored) {
+    if (isProtectedSystemMessage(s.msg)) {
+      protectedScored.push(s);
+      protectedTokens += s.tokens;
+    } else {
+      trimmableScored.push(s);
+    }
+  }
+  const { kept: keptTrimmable } = pickWithinBudget(trimmableScored, Math.max(0, budget - protectedTokens));
+  const kept = [...protectedScored, ...keptTrimmable].sort((a, b) => a.idx - b.idx);
 
   // If nothing was actually trimmed, return as-is
   if (kept.length === msgs.length) {

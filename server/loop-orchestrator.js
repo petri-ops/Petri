@@ -229,29 +229,24 @@ async function runLoop({
     }
   };
 
-  // UI-523 — 单次调用用量外发（additive：旧客户端不认识 `usage` 事件，天然 no-op）。
-  // 数据源=provider 返回值里的 usage（与 ai_usage 落库同源），不是第二套计量。
-  // usage 缺失/全 0 时 buildRunUsageEvent 返回 null ⇒ 不发事件（前端显示 `—`）。
-  // BLOCK-255 C4 — 同时把本轮调用累加为 totals，随助手消息 meta 落库；不新增第二套账本。
+  // UI-523 / BLOCK-255 C4 — 单次调用用量外发与 totals 累加（additive）；P1-1: 回喂 EWMA token 校准。
   const runUsageTotals = createRunUsageTotals();
+  let lastToolDefinitionsTokens = 0;
   const _emitCallUsage = (upJson, meta) => {
     try {
       const payload = buildRunUsageEvent(upJson && upJson.usage, {
         conversationId: _activeConv && _activeConv.id,
-        iteration: meta && meta.iteration,
-        attempt: meta && meta.attempt,
-        model: modelName,
-        durationMs: meta && meta.durationMs,
+        iteration: meta && meta.iteration, attempt: meta && meta.attempt, model: modelName, durationMs: meta && meta.durationMs,
       });
       if (payload) {
         accumulateRunUsage(runUsageTotals, payload);
+        if (payload.promptTokens > 0 && modelName) {
+          const estPrompt = require('./helpers/token-estimator').countMessages(messages) + lastToolDefinitionsTokens;
+          require('../vendor/kernel/model/model-token-ratios.js').observeRatio(modelName, estPrompt, payload.promptTokens);
+        }
         _emit(payload);
-      } else {
-        runUsageTotals.unmeasuredCalls += 1;
-      }
-    } catch {
-      /* 观测面故障不阻塞主流程 */
-    }
+      } else { runUsageTotals.unmeasuredCalls += 1; }
+    } catch { /* 观测面故障不阻塞主流程 */ }
   };
 
   // ---------- Loop persistence wrappers (UPG-P0-04：闭包实现见 helpers/loop-orchestrator/run-persistence.js) ----------
@@ -386,6 +381,7 @@ async function runLoop({
           : 0;
       } catch { return 0; }
     })();
+    lastToolDefinitionsTokens = toolDefinitionsTokens;
 
     for (let iter = 0; iter < MAX_AGENT_ITERS && !aborted(); iter++) {
       // BLOCK-249（Q4a）— 暂停门：只在**迭代边界**生效（进行中的工具不冻结）。

@@ -115,14 +115,14 @@ async function runProviderTurn({
     let srAttempt = 0;
     for (;;) {
     if (srAttempt > 0) {
-      // 续跑前建立本次重放过滤器（按已发文本长度剥离前缀，工具 id 集合去重）
+      // 续跑前建立本次重放过滤器（优先精确前缀匹配，工具 id 集合去重）
       const cp508 = buildGenCheckpoint508({
         messages: requestMessages,
         emittedTextLength: srEmittedTextLength,
         emittedToolCallIds: srEmittedToolIds,
         attempt: srAttempt,
       });
-      srReplayFilter = createResumeFilter508(cp508);
+      srReplayFilter = createResumeFilter508(/** @type {any} */ ({ ...cp508, emittedText: streamedText }));
       const backoff = STALL_LIMITS_508.backoffMsByAttempt[Math.min(srAttempt, STALL_LIMITS_508.backoffMsByAttempt.length - 1)] || 0;
       if (backoff > 0) await new Promise((r) => setTimeout(r, backoff));
       _emit({
@@ -150,9 +150,7 @@ async function runProviderTurn({
           event = srReplayFilter(event);
           if (event && event.suppressed === true) return;
         }
-        // BLOCK-56 P1 — 请求级降级事件透传：gateway 内 primary→备用切换时
-        // 发出 model_fallback；此前该事件被吞掉用户不可见。_emit 落
-        // task_events + SSE，前端任务条显示「已降级到 X 模型」。
+        // BLOCK-56 P1 — 请求级降级事件透传（_emit 落 task_events + SSE）。
         if (event && event.type === 'model_fallback') {
           modelFallbackOccurred = true;
           applyState({ modelFallbackOccurred: true });
@@ -177,6 +175,10 @@ async function runProviderTurn({
             message: '模型首 token 长时间无响应，已自动重试本次调用',
           });
           return;
+        }
+        if (event.type === 'tool_call_delta') {
+          const tcId = typeof event.id === 'string' ? event.id : (event.delta && typeof event.delta.id === 'string' ? event.delta.id : null);
+          if (tcId && !srEmittedToolIds.includes(tcId)) srEmittedToolIds.push(tcId);
         }
         if (event.type === 'content_delta' && event.content && !aborted()) {
           streamedText += event.content;
@@ -210,11 +212,9 @@ async function runProviderTurn({
         ...(protocolRecoveryAttempt ? {
           fallbackWhen: (result) => finalizationFallbackReason(result, streamedText),
         } : {}),
-        // BLOCK-109-CORE-ARCH 增量（2026-09-21 用户裁决「按你的建议来」）— 流中断
-        // 以异常穿透到重试包装：此前流中死亡（ECONNRESET 等）在 provider 层被
-        // resolve-with-error 吞掉，网络重试零触发（run 80669989 三败 + 实测 2/4 轮
-        // 复现）；开开关后瞬断整轮重试，耗尽仍走既有 fatal 路径。
+        // BLOCK-109-CORE-ARCH 增量：流中断穿透到重试包装；P1-1: 禁叠内部重试避免 4x3=12 风暴。
         errorsAsRejections: true,
+        stallRetryDelaysMs: [],
       }
       ),
       {
@@ -222,14 +222,14 @@ async function runProviderTurn({
         baseDelayMs: 3000,
         log: (message) => _emit({ event: 'agent_status', phase: 'network_retry', message }),
         isAborted: aborted,
-        // BLOCK-511 S1.1 — 重发前若已有下发（文本或工具增量），装载 BLOCK-508
-        // 同款重放过滤器，按已发游标剥离前缀；无任何下发时不装载（行为不变）。
+        // BLOCK-511 S1.1 — 重发前若已有下发（文本或工具增量），装载 BLOCK-508 同款重放过滤器。
         onBeforeRetry: () => {
           if (srEmittedTextLength > 0 || srEmittedToolIds.length > 0) {
-            srReplayFilter = createResumeFilter508({
+            srReplayFilter = createResumeFilter508(/** @type {any} */ ({
+              emittedText: streamedText,
               emittedTextLength: srEmittedTextLength,
               emittedToolCallIds: srEmittedToolIds,
-            });
+            }));
           }
         },
       }
