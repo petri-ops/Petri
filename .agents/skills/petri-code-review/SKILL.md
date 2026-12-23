@@ -16,7 +16,7 @@ description: Use when reviewing code diffs/commits: contract drift, second truth
 3. **失败语义**——错误是否 fail-closed；静默吞错（空 catch）；async/sync 误用；资源清理（listener/socket/子进程）。**禁默认 fail-open**：安全/准入/env 脱敏/MCP 策略损坏/未标注写工具审批禁以 `observe` 或「配了 env 才生效」留缺口。SQLite 先查后写必包 `db.transaction`，改 `INSERT`/`ON CONFLICT` 必核对表上全部 `UNIQUE` 索引。
 4. **测试有效性**——断言走真实链路还是手工注入掩盖断链；测行为还是测实现。**禁新增纯源码正则测试**（纯结构/文档契约除外）：安全/状态机/DB/压缩/Provider 必真实 import 并注入故障；禁为旧扫描保留死参数；删旧测试前核对其守护的风险是否已有新行为测承接。
 5. **边界安全**——路径白名单（含新建文件向上回溯最近存在祖先 `realpathSync` 防 symlink 逃逸）、参数数组 spawn（无 shell 拼接）、子进程 `env` 默认脱敏（禁 `undefined` 裸继承 `process.env`）、控制面 token 用恒时比较且 Origin 门禁置于 `express.json` 之前、IPC sender 守卫、重操作两段式确认门。
-6. **死代码残留**——重构删干净没有、空壳预留、临时文件；**补丁堆积**触发「补丁 vs 重构」判断：给吸收进单一结构的 scoped 重构方案或登记重构候选，不批准无判断再垫一层。
+6. **死代码残留**——重构删干净没有、空壳预留、临时文件；定性「可删/死代码」前必过三查（全仓+7 独立仓引用含 cli/sdk/examples、canonical 规划意图、关联测试/门禁），禁仅凭单仓零命中或前文摘要定性；**补丁堆积**触发「补丁 vs 重构」判断：给吸收进单一结构的 scoped 重构方案或登记重构候选，不批准无判断再垫一层。
 7. **最小化（YAGNI 五问）**——不做行不行？既有实现/导出可复用吗？标准库或既有依赖可达吗？新依赖必要吗（走 `DEPENDENCY-CHANGE-CHECKLIST`，默认不增）？行数可更少吗？有问答「是」即按严重度给发现。
 
 内核/Host/独立仓改动加查：边界门禁、`gate:repo-isolation`、freeze SHA、对应 `*-repo.pin.json` 一致；依赖保持单向（宿主 → SDK，禁惰性闭包反绑宿主 DB/策略，禁零调用双轨长期并存）；通用核心（`server/db/`、`server/routes/index.js`、`server/agent-runner.js`、`server/agent-tools/tool-defs/`）禁入新领域字段或领域校验器，关注常驻工具 schema 预算。

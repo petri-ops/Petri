@@ -19,7 +19,7 @@ References（细节本文件夹）：`WORK-PACKAGE-LAUNCH-CHECKLIST.md`（立项
 
 **Start or change a work package** — 先按 `TASK-FORM-TAXONOMY.md` 定形态并登记；BLOCK 形态跑 `WORK-PACKAGE-LAUNCH-CHECKLIST.md`。范围是既有包增量 → 复用 Plan ID；独立责任与验收边界才建新 ID。新受治理 Markdown 在 `docs/DOC-REGISTRY.json` 登记并给可发现入口；canonical plan 写清范围、排除项、依赖、证据位置、验收门禁、完成语义。**通用性与收敛自检**：新增机制/表/工具必写明「一进一出」（替代哪套旧面与退场时机）；领域能力优先走领域包/deferred 加载，不污染通用核心；不得把「默认 `fail-open`/`observe` 开关」标为完成。只有优先级/可恢复状态真变化才更新 roadmap/handoff；同一 `truthDomain` 拒绝第二个 active canonical。
 
-**Judge patch vs. refactor** — 动手前判断：以下即重构——①同一处第二次以上叠层修（条件套条件/flag 套 flag）；②需要同一概念的第二变体（并行路径、近似重复 helper、按调用方绕行）；③必须绕过既有抽象或重复代码已拥有的知识；④出现零调用新内核或死 loader 等双轨实现（同批裁决切换或删除，禁止长期并存）。无信号 → 就地 patch 并在 plan 写明。重构需行为基线（拆前绿→拆后绿，BLOCK-92）；扩范围先取裁决；purity=更少结构。
+**Judge patch vs. refactor** — 动手前判断：以下即重构——①同一处第二次以上叠层修（条件套条件/flag 套 flag）；②需要同一概念的第二变体（并行路径、近似重复 helper、按调用方绕行）；③必须绕过既有抽象或重复代码已拥有的知识；④出现疑似零调用/双轨实现（定性「死代码/双脑/可删」前必查三处：全仓及 7 独立仓引用[含 cli/sdk/examples]、对应 canonical 规划意图、关联测试与门禁；缺项不定性，禁锚定前文摘要，核实无消费者才裁决切换或删除）。无信号 → 就地 patch 并在 plan 写明。重构需行为基线（拆前绿→拆后绿，BLOCK-92）；扩范围先取裁决；purity=更少结构。
 
 **Continue active work** — 先对照 Git / 运行时 / DB / Artifact / acceptance 证据再信文字状态；更新既有 canonical plan 不新建进度笔记；保留无关 WIP，有其他 active 包时不批量搬文档；验收证据与说明文档分离。
 
