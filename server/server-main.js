@@ -181,7 +181,15 @@ setupBootstrap(app, { db });
 // 调用位置保持原处（在 listen 之前注册信号/退出监听；httpServer 经 getter 延迟解析）。
 // ============================================================
 const { installBackendExitLifecycle } = require('./boot/exit-lifecycle');
-installBackendExitLifecycle({ db, getHttpServer: () => httpServer });
+const { shutdown: gracefulShutdown } = installBackendExitLifecycle({
+  db,
+  getHttpServer: () => httpServer,
+  onShutdown: async () => {
+    try { require('./helpers/agent/workspace-tools-internals').terminateAllBackgroundProcesses(); } catch { /* best-effort */ }
+    try { await require('./mcp/client-manager').closeAll(); } catch { /* best-effort */ }
+  },
+});
+app.locals.gracefulShutdown = gracefulShutdown;
 
 // ============================================================
 // Retention sweeper (PR-001 closeout). Same scheduling shape as

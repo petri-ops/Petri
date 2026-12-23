@@ -544,12 +544,22 @@ function countRunningBackgroundProcesses() {
   return running;
 }
 
+/** P0-3：有序关停期收敛全部仍在运行的后台子进程（best-effort）。 */
+function terminateAllBackgroundProcesses() {
+  for (const record of backgroundProcesses.values()) {
+    if (record && record.status === 'running') {
+      try { terminateBackgroundProcess(record); } catch { /* 关停期 best-effort 清理 */ }
+    }
+  }
+}
+
 module.exports = {
   childProcessEnv,
   commandVerdict,
   withRiskVisibility,
   backgroundProcesses,
   countRunningBackgroundProcesses,
+  terminateAllBackgroundProcesses,
   BACKGROUND_LOG_DIR,
   BACKGROUND_LOG_TAIL_DEFAULT,
   BACKGROUND_LOG_TAIL_MAX,

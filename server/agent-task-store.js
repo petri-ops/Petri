@@ -7,8 +7,6 @@
  */
 
 const eventBus = require('./helpers/event-bus');
-const Database = require('better-sqlite3');
-const config = require('./config');
 const logger = require('./logger');
 const { createAgentTaskMaintenance } = require('./agent-task-maintenance');
 const { createAgentTaskLifecycle } = require('./agent-task-lifecycle');
@@ -17,11 +15,6 @@ const { recordFunnelEvent } = require('./helpers/observability/funnel-log');
 // 本实例行由进程内循环负责终态。PETRI_INSTANCE_ID 缺席（测试/裸加载）时每进程随机，
 // 多进程互不误杀的判据依然成立。
 const INSTANCE_ID = process.env.PETRI_INSTANCE_ID || require('crypto').randomUUID();
-// BLOCK-10 PHASE 1.1 (E-019 full): busy_timeout is centralized in
-// server/libcore/config-helper so db.js + agent-task-store.js +
-// branch-db.js + result-db.js can never drift. Defaults to 10000ms;
-// server boot can override via setDbConfig({ busyTimeoutMs }).
-const { getBusyTimeout } = require('../libs/libcore/config-helper');
 const {
   RETRY_POLICY,
   detectErrorType,
@@ -35,14 +28,8 @@ const {
 } = require('./agent-task-retry');
 const { createAgentTaskReadModel } = require('./agent-task-read-model');
 
-// W5-15（repair-roadmap-2026-12-07）：第二条连接不再绕过连接策略单源——此前
-// 裸 new Database + 两条手写 pragma（缺 mmap_size/wal_autocheckpoint/synchronous），
-// 与 connection.js 主连接策略漂移。改走 db-connection-policy.openDatabase 单源工厂
-//（busy_timeout 注入保持 config-helper 读数），pragma 与主连接逐条一致。
-const db = (() => {
-  const { openDatabase } = require('../libs/libcore/db-connection-policy');
-  return openDatabase(config.dbPath, { ctor: Database, busyTimeoutMs: getBusyTimeout() });
-})();
+// P0-3：与主后端共享 db/connection.js 唯一 SQLite 句柄（消除同进程双写入句柄与打包态路径分歧）。
+const db = require('./db/connection').getDatabase();
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS tasks (
@@ -74,10 +61,10 @@ db.exec(`
   );
 `);
 
-// Existing databases may predate the Agent-loop columns and retry columns,
-// and predate the indexes that reference those columns. We must ALTER first
-// (so the columns exist) before any CREATE INDEX that touches them, and
-// tolerate each statement failing on already-present schema/columns.
+// P0-3：先查 PRAGMA table_info(tasks)，只执行缺失列的 ALTER TABLE，消除每次启动 9 条 duplicate column 假告警。
+const existingTaskColumns = new Set(
+  db.prepare('PRAGMA table_info(tasks)').all().map((row) => String(row && row.name || ''))
+);
 for (const statement of [
   'ALTER TABLE tasks ADD COLUMN user_id TEXT',
   'ALTER TABLE tasks ADD COLUMN agent_status TEXT',
@@ -102,13 +89,11 @@ for (const statement of [
   // 实测 35ms，成本随表线性增长）。与 idx_tasks_created 同一手法补齐。
   'CREATE INDEX IF NOT EXISTS idx_task_events_created ON task_events(created_at)',
 ]) {
+  const addMatch = /^ALTER TABLE tasks ADD COLUMN (\S+)/i.exec(statement);
+  if (addMatch && existingTaskColumns.has(addMatch[1])) continue;
   try {
     db.exec(statement);
   } catch (err) {
-    // Statement-level failure must not abort module load. A failing ALTER
-    // means the column already exists; a failing CREATE INDEX means the
-    // column it depends on is still missing. Log so the failure is visible
-    // instead of silently swallowed.
     logger.warn(`[agent-task-store] schema step skipped: ${statement} (${err && err.message})`);
   }
 }

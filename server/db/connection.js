@@ -18,7 +18,11 @@ const logger = require('../logger');
 // 证据 wave-3b/fk-regression-*），按预案裁决回退 OFF——但该回退提交（b4edf467）
 // W8-02 — FK 策略统一到 db-connection-policy 单源（OFF）；本文件不再本地声明。
 const { resolveDbPath, openDatabase } = require('../../libs/libcore/db-connection-policy');
-const DB_PATH = resolveDbPath(process.env) || path.join(__dirname, '..', 'petri.db');
+const _resolvedDbPath = resolveDbPath(process.env);
+if (!_resolvedDbPath && process.resourcesPath) {
+  throw new Error('PETRI_DB_PATH or PETRI_LOCAL_DATA_DIR is required in packaged mode');
+}
+const DB_PATH = _resolvedDbPath || path.join(__dirname, '..', 'petri.db');
 // BLOCK-379（S4 / G-17）——实例化单源：openDatabase 工厂（pragma 套装与实例化同源）
 const db = openDatabase(DB_PATH, { busyTimeoutMs: 10000, ctor: Database });
 
@@ -140,8 +144,7 @@ function installExitConvergence() {
     try { db.close(); } catch { /* already closed */ }
   };
   process.once('exit', converge);
-  process.once('SIGINT', () => { converge(); process.exit(0); });
-  process.once('SIGTERM', () => { converge(); process.exit(0); });
+  // P0-3：不再抢注 SIGINT/SIGTERM 直接 process.exit(0)——信号由 boot/exit-lifecycle.js 统一有序关停。
 }
 installExitConvergence();
 

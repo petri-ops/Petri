@@ -16,7 +16,7 @@ const { installBackendExitLifecycle } = require('../server/boot/exit-lifecycle.j
 const { runStartupRecovery } = require('../server/boot/startup-recovery.js');
 const { startEventLoopMonitor } = require('../server/boot/event-loop-monitor.js');
 
-test('exit-lifecycle：SIGTERM 关库→移除监听→关 httpServer→2000ms 兜底退出', () => {
+test('exit-lifecycle：SIGTERM 先关 httpServer→再关库（P0-3 有序排水）→2000ms 兜底退出', () => {
   const processRef = new EventEmitter();
   const events = [];
   const db = { closes: 0, close() { this.closes += 1; events.push('db.close'); } };
@@ -40,13 +40,13 @@ test('exit-lifecycle：SIGTERM 关库→移除监听→关 httpServer→2000ms �
   processRef.emit('SIGTERM');
   assert.equal(db.closes, 1);
   assert.equal(httpServer.closed, true);
-  assert.deepEqual(events, ['db.close', 'http.close']);
+  assert.deepEqual(events, ['http.close', 'db.close']);
   assert.deepEqual(exits, [0], 'httpServer.close callback 触发 exit(0)');
   assert.equal(processRef.listenerCount('SIGTERM'), 0, '一次性监听自移除');
   assert.equal(timeouts.length, 1);
   assert.equal(timeouts[0].ms, 2000);
   assert.equal(timeouts[0].unrefCalled, true);
-  // beforeExit / exit 兜底关库并自移除
+  // beforeExit / exit 兜底关库并自移除（SIGTERM 已跑 finish 1 次，此处 +1/+1）
   processRef.emit('beforeExit');
   assert.equal(db.closes, 2);
   assert.equal(processRef.listenerCount('beforeExit'), 0);

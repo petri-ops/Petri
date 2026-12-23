@@ -14,6 +14,7 @@ const defaultState = { installed: false };
 function installBackendExitLifecycle({
   db,
   getHttpServer = () => undefined,
+  onShutdown = null,
   log = logger.info,
   logWarn = logger.warn,
   processRef = process,
@@ -21,40 +22,74 @@ function installBackendExitLifecycle({
   scheduleTimeout = setTimeout,
   exit = (code) => process.exit(code),
 } = {}) {
-  if (state.installed) return;
+  if (state.installed && typeof state.shutdown === 'function') {
+    return { shutdown: state.shutdown };
+  }
   state.installed = true;
+
+  const closeDb = (reason) => {
+    if (!db) return;
+    if (typeof db.pragma === 'function') {
+      try { db.pragma('wal_checkpoint(TRUNCATE)'); } catch { /* checkpoint 失败不阻断退出 */ }
+    }
+    if (typeof db.close === 'function') {
+      try {
+        db.close();
+        log(`[lifecycle] db closed on ${reason}`);
+      } catch (e) {
+        logWarn(`[lifecycle] db.close failed on ${reason}: ${e && e.message ? e.message : e}`);
+      }
+    }
+  };
+
+  let shuttingDown = false;
+  // P0-3 有序关停：停接/排水 httpServer → onShutdown(杀后台进程 + MCP closeAll) → checkpoint & db.close → exit(0)
+  const shutdown = (reason = 'manual') => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      closeDb(reason);
+      exit(0);
+    };
+    const afterHttpClosed = () => {
+      if (typeof onShutdown !== 'function') {
+        finish();
+        return;
+      }
+      Promise.resolve()
+        .then(() => onShutdown(reason))
+        .catch((e) => logWarn(`[lifecycle] onShutdown failed on ${reason}: ${e && e.message ? e.message : e}`))
+        .finally(finish);
+    };
+    let httpClosing = false;
+    try {
+      const httpServer = getHttpServer();
+      if (typeof httpServer !== 'undefined' && httpServer && typeof httpServer.close === 'function') {
+        httpClosing = true;
+        httpServer.close(afterHttpClosed);
+        if (typeof httpServer.closeIdleConnections === 'function') {
+          try { httpServer.closeIdleConnections(); } catch { /* best-effort */ }
+        }
+      }
+    } catch (e) {
+      logWarn(`[lifecycle] server.close failed on ${reason}: ${e && e.message ? e.message : e}`);
+    }
+    if (!httpClosing) afterHttpClosed();
+    scheduleTimeout(finish, 2000).unref();
+  };
+  state.shutdown = shutdown;
 
   const teardown = (signal) => {
     const handler = () => {
       try {
-        if (db && typeof db.close === 'function') {
-          try {
-            db.close();
-            log(`[lifecycle] db closed on ${signal}`);
-          } catch (e) {
-            logWarn(`[lifecycle] db.close failed on ${signal}: ${e && e.message ? e.message : e}`);
-          }
-        }
-      } finally {
-        // Remove this very listener so a re-entrant signal does not loop.
-        try {
-          processRef.removeListener(signal, handler);
-        } catch (e) {
-          logWarn(`[lifecycle] removeListener failed on ${signal}: ${e && e.message ? e.message : e}`);
-        }
-        // BLOCK-326 — 关库之后必须真正退出：HTTP server 仍监听会让 owned-backend
-        // supervisor 的 SIGTERM 停不掉进程（2026-11-01 🟡 实机抓真：dev 栈残留孤儿持续
-        // 持有 DB/端口）。server.close 等在途请求排空，2000ms 超时兜底强退。
-        try {
-          const httpServer = getHttpServer();
-          if (typeof httpServer !== 'undefined' && httpServer && typeof httpServer.close === 'function') {
-            httpServer.close(() => exit(0));
-          }
-        } catch (e) {
-          logWarn(`[lifecycle] server.close failed on ${signal}: ${e && e.message ? e.message : e}`);
-        }
-        scheduleTimeout(() => exit(0), 2000).unref();
+        processRef.removeListener(signal, handler);
+      } catch (e) {
+        logWarn(`[lifecycle] removeListener failed on ${signal}: ${e && e.message ? e.message : e}`);
       }
+      shutdown(signal);
     };
     return handler;
   };
@@ -64,14 +99,10 @@ function installBackendExitLifecycle({
       const handler = teardown(signal);
       processRef.on(signal, handler);
     } catch (e) {
-      // Some signals are not listenable on every platform; ignore silently.
       logWarn(`[lifecycle] cannot install ${signal}: ${e && e.message ? e.message : e}`);
     }
   }
 
-  // beforeExit / exit run synchronously after Node decides to leave. close
-  // the db if it is still open. Note: 'exit' cannot await, so we only do
-  // the synchronous db.close().
   const beforeExitHandler = () => {
     try {
       if (db && typeof db.close === 'function') {
@@ -92,6 +123,7 @@ function installBackendExitLifecycle({
   };
   processRef.on('beforeExit', beforeExitHandler);
   processRef.on('exit', exitHandler);
+  return { shutdown };
 }
 
 module.exports = { installBackendExitLifecycle };

@@ -10775,6 +10775,20 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "p0-3-single-db-shutdown",
+      "classifiesScripts": false,
+      "note": "P0-3 agent-task-store 复用 connection.js 唯一 DB 句柄并消除 duplicate column 噪音、移除 connection.js 抢注 SIGINT/SIGTERM、exit-lifecycle 有序排水（http→onShutdown→checkpoint/close）并被 /api/_internal/shutdown 复用。",
+      "patterns": [
+        "test/p0-3-single-db-shutdown.test.mjs"
+      ],
+      "tests": [
+        "test/p0-3-single-db-shutdown.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

@@ -84,9 +84,14 @@ module.exports = async function registerRoutes(app) {
     // connection.js 退出收敛（checkpoint(TRUNCATE)+close）再 exit，Windows 上不再被
     // TerminateProcess 硬杀跳过收尾。响应先落、100ms 后自退（排在既有 will-quit 收敛链上）。
     ['Drain shutdown', () => {
-      app.post('/api/_internal/shutdown', requireLocalRequestToken, (_req, res) => {
+      app.post('/api/_internal/shutdown', requireLocalRequestToken, (req, res) => {
         res.json({ ok: true, draining: true });
-        setTimeout(() => process.exit(0), 150);
+        const graceful = req.app && req.app.locals && req.app.locals.gracefulShutdown;
+        if (typeof graceful === 'function') {
+          setImmediate(() => graceful('http_shutdown'));
+        } else {
+          setTimeout(() => process.exit(0), 150);
+        }
       });
     }],
     // RUNTIME-HOTSWAP P3/P4 — 主进程内部面（强制本机 token 鉴权，P0-1）：
