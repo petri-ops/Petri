@@ -33,6 +33,7 @@ const {
 } = require('../../helpers/agent/workspace-tools-internals');
 // POST-S7 H1/B-04——执行边界消费一次性准入凭据（纯决策，不做 IO）。
 const { consumeExecutionAdmission } = require('../../domain/execution-admission');
+const { wrapInvocationWithOsSandbox } = require('../../helpers/agent/os-sandbox');
 
 function createCommandTools({
   withWorkspace,
@@ -106,8 +107,15 @@ function createCommandTools({
           );
         }
       }
-      const invocation = shellInvocation(command, shellPreference);
-      if (invocation.error) return errorResult('invalid_arguments', invocation.error);
+      const rawInvocation = shellInvocation(command, shellPreference);
+      if (rawInvocation.error) return errorResult('invalid_arguments', rawInvocation.error);
+      const sandboxEnabled = process.env.PETRI_OS_SANDBOX === '1' || ctx.osSandbox === true;
+      const invocation = wrapInvocationWithOsSandbox(rawInvocation, {
+        enabled: sandboxEnabled,
+        workspaceRoot: root,
+        allowNetwork: process.env.PETRI_OS_SANDBOX_ALLOW_NETWORK === '1',
+      });
+      if (invocation.error) return errorResult(invocation.error, invocation.message || invocation.error);
       const startedAt = Date.now();
       const envWhitelist = ctx.execEnvWhitelist === true;
       const spawnResult = await spawnCommand(invocation, {
@@ -203,8 +211,15 @@ function createCommandTools({
           );
         }
       }
-      const invocation = shellInvocation(command, shellPreference);
-      if (invocation.error) return errorResult('invalid_arguments', invocation.error);
+      const rawInvocation = shellInvocation(command, shellPreference);
+      if (rawInvocation.error) return errorResult('invalid_arguments', rawInvocation.error);
+      const sandboxEnabled = process.env.PETRI_OS_SANDBOX === '1' || ctx.osSandbox === true;
+      const invocation = wrapInvocationWithOsSandbox(rawInvocation, {
+        enabled: sandboxEnabled,
+        workspaceRoot: root,
+        allowNetwork: process.env.PETRI_OS_SANDBOX_ALLOW_NETWORK === '1',
+      });
+      if (invocation.error) return errorResult(invocation.error, invocation.message || invocation.error);
 
       const sessionKey = backgroundSessionKey(ctx);
       let runningCount = 0;

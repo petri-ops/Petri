@@ -10831,6 +10831,20 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "p2-1-os-sandbox-env",
+      "classifiesScripts": false,
+      "note": "P2-1 OS 沙箱包装（macOS Seatbelt / Linux bwrap、PETRI_OS_SANDBOX=1 fail-closed）与 child-env-sanitizer 扩面剥离 _PAT/PGPASS/_DSN/COOKIE/AUTH/_PEM/BEARER。",
+      "patterns": [
+        "test/p2-1-os-sandbox-env.test.mjs"
+      ],
+      "tests": [
+        "test/p2-1-os-sandbox-env.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }
