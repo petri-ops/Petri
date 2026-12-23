@@ -13,3 +13,6 @@
 - [ ] `docs/DOC-REGISTRY.json`（kind/status/truthDomain/entrypoint）+ 链接；`planned → active`，`phase: P0-LAUNCH`
 - [ ] AUDIT-LOG 启动登记行（`AUDIT-LOG-ENTRY-TEMPLATE.md`）+ 头部摘要
 - [ ] 先声明验收清单+节奏（一次会话/分 P 阶段）
+- [ ] 一进一出：若新增机制/表/工具/扩展面，已写明替代哪套旧面与退场时机（禁双轨长期并存）
+- [ ] 通用性与安全默认：领域能力不进通用核心（优先领域包/deferred）；安全/策略/DB 默认 fail-closed，不留 `observe` 半成品完成态
+- [ ] 行为测试计划：安全/状态机/DB/压缩/Provider 改动计划运行时行为或故障注入测试（不以纯源码正则代替）；删旧测试前核对风险承接

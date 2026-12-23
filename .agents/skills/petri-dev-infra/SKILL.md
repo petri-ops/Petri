@@ -59,7 +59,8 @@ description: Use Petri dev infrastructure for session start/resume, work-package
 ## 调试与归因 · 红绿先行（HK-01）
 
 - 测试红/构建炸：按 `references/DEBUGGING-ATTRIBUTION-DISCIPLINE.md`；「回归→门禁」canonical 见 `petri-project-governance/SKILL.md`。
-- **先落失败测试再写实现**（红→绿证据随收口笔录留痕）；豁免四类：纯重构 / 纯类型与纯治理文档批 / 探索性 PoC / 无法单测的实机面；不加新机械门禁（评审中第二次缺失才评估机械化）。
+- **先落失败测试再写实现**（红→绿证据随收口笔录留痕）；安全/状态机/DB/压缩/Provider 改动须写运行时行为/故障注入用例（不以纯源码正则替代）；豁免四类：纯重构 / 纯类型与纯治理文档批 / 探索性 PoC / 无法单测的实机面；不加新机械门禁（评审中第二次缺失才评估机械化）。
+- **Provider 合规与运行日志反哺**：改动 LLM Provider 适配器时以 mock HTTP/SSE 流核验缓存读数、thinking、tool_call 重复 id/name、超时取消、错误转 rejection、`include_usage`；排障顺查运行错误日志与启动日志，把真实 `UNIQUE constraint` / `duplicate column` / `checkpoint_write_failed` 直接转为 HK-01 故障注入用例。
 
 ## 开发时决策建议（Jev/Laya · 按需可选）
 
