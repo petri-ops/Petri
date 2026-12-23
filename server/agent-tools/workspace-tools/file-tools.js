@@ -4,8 +4,10 @@
 // 自 workspace-tools.js 原样外迁，零行为变化。
 
 const crypto = require('crypto');
+const fs = require('fs');
 const fsp = require('fs/promises');
 const path = require('path');
+const readline = require('readline');
 const {
   DEFAULT_MAX_ENTRIES,
   DEFAULT_MAX_READ_LINES,
@@ -55,10 +57,52 @@ function createFileTools({ withWorkspace, withTargetLock }) {
     });
   }
 
+  async function loadGitignoreMatchers(root) {
+    try {
+      const raw = await fsp.readFile(path.join(root, '.gitignore'), 'utf8');
+      return raw
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line && !line.startsWith('#') && !line.startsWith('!'))
+        .map((pattern) => {
+          const dirOnly = pattern.endsWith('/');
+          const clean = pattern.replace(/^\//, '').replace(/\/$/, '');
+          if (!clean) return null;
+          const regex = globToRegExp(clean.includes('/') ? clean : `**/${clean}`);
+          const baseRegex = !clean.includes('/') ? globToRegExp(clean) : null;
+          return { dirOnly, regex, baseRegex };
+        })
+        .filter(Boolean);
+    } catch {
+      return [];
+    }
+  }
+
+  function isGitignored(matchers, relativePath, name, isDir) {
+    if (!matchers || matchers.length === 0) return false;
+    for (const m of matchers) {
+      if (m.dirOnly && !isDir) continue;
+      if (m.regex.test(relativePath) || (m.baseRegex && m.baseRegex.test(name))) return true;
+    }
+    return false;
+  }
+
+  async function hasBinaryHeader(filePath) {
+    const fh = await fsp.open(filePath, 'r');
+    try {
+      const probe = Buffer.alloc(8192);
+      const { bytesRead } = await fh.read(probe, 0, probe.length, 0);
+      return probe.subarray(0, bytesRead).includes(0);
+    } finally {
+      await fh.close();
+    }
+  }
+
   async function walkFiles(root, start, args, onFile) {
     const maxDepth = clampInteger(args.maxDepth, 8, 0, 20);
     const maxFiles = clampInteger(args.maxFiles, 5000, 1, 20_000);
     const includeHidden = args.includeHidden === true;
+    const ignoreMatchers = args.respectGitignore === false ? [] : await loadGitignoreMatchers(root);
     let visited = 0;
     let stopped = false;
 
@@ -77,6 +121,8 @@ function createFileTools({ withWorkspace, withTargetLock }) {
         if (entry.isSymbolicLink()) continue;
         if (entry.isDirectory() && SKIP_DIRECTORIES.has(entry.name)) continue;
         const fullPath = path.join(directory, entry.name);
+        const relPath = path.relative(root, fullPath).replace(/\\/g, '/');
+        if (isGitignored(ignoreMatchers, relPath, entry.name, entry.isDirectory())) continue;
         if (entry.isDirectory()) {
           await walk(fullPath, depth + 1);
           continue;
@@ -87,7 +133,7 @@ function createFileTools({ withWorkspace, withTargetLock }) {
           stopped = true;
           break;
         }
-        await onFile(fullPath, path.relative(root, fullPath).replace(/\\/g, '/'));
+        await onFile(fullPath, relPath);
       }
     }
 
@@ -134,18 +180,29 @@ function createFileTools({ withWorkspace, withTargetLock }) {
   async function searchText(args = {}, ctx = {}) {
     const query = String(args.query || '');
     if (!query) return errorResult('query_required', 'query 不能为空');
+    const caseSensitive = args.caseSensitive === true;
+    const useRegex = args.regex === true;
+    let patternRe = null;
+    if (useRegex) {
+      try {
+        // eslint-disable-next-line security/detect-non-literal-regexp
+        patternRe = new RegExp(query, caseSensitive ? '' : 'i');
+      } catch (err) {
+        return errorResult('invalid_regex', `无效的正则表达式: ${err && err.message ? err.message : String(err)}`);
+      }
+    }
+    const needle = caseSensitive ? query : query.toLowerCase();
+    const contextLines = clampInteger(args.contextLines, 0, 0, 5);
+    const matchLine = (line) => (patternRe ? patternRe.test(line) : (caseSensitive ? line : line.toLowerCase()).includes(needle));
     return withWorkspace(ctx, async ({ root }) => {
       const resolved = await resolveWorkspaceTarget(root, args.path || '.');
       const startStat = await fsp.stat(resolved.target);
-      const caseSensitive = args.caseSensitive === true;
-      const needle = caseSensitive ? query : query.toLowerCase();
       const limit = clampInteger(args.limit, 80, 1, 300);
       const fileMatcher = args.filePattern ? globToRegExp(args.filePattern) : null;
       const matches = [];
       let skippedBinaryOrLarge = 0;
 
       async function inspectFile(fullPath, relativePath) {
-        // BLOCK-171 CP-1 — 协作取消：每文件检查点（signal 由 loop 侧注册表注入）
         if (ctx && ctx.toolCancelSignal && ctx.toolCancelSignal.aborted) {
           const cancelError = new Error('tool_cancel_requested');
           cancelError.name = 'AbortError';
@@ -155,7 +212,30 @@ function createFileTools({ withWorkspace, withTargetLock }) {
         if (fileMatcher && !fileMatcher.test(relativePath) && !fileMatcher.test(path.basename(relativePath))) return;
         const stat = await fsp.stat(fullPath);
         if (stat.size > MAX_TEXT_FILE_BYTES) {
-          skippedBinaryOrLarge += 1;
+          if (await hasBinaryHeader(fullPath)) { skippedBinaryOrLarge += 1; return; }
+          const ring = [];
+          const rl = readline.createInterface({ input: fs.createReadStream(fullPath, { encoding: 'utf8' }), crlfDelay: Infinity });
+          let lineNo = 0;
+          try {
+            for await (const line of rl) {
+              lineNo += 1;
+              if (matchLine(line)) {
+                matches.push({
+                  path: relativePath,
+                  line: lineNo,
+                  text: line.slice(0, 500),
+                  ...(contextLines > 0 ? { before: ring.map((r) => r.slice(0, 500)) } : {}),
+                });
+                if (matches.length >= limit) break;
+              }
+              if (contextLines > 0) {
+                ring.push(line);
+                if (ring.length > contextLines) ring.shift();
+              }
+            }
+          } finally {
+            rl.close();
+          }
           return;
         }
         const buffer = await fsp.readFile(fullPath);
@@ -164,13 +244,19 @@ function createFileTools({ withWorkspace, withTargetLock }) {
           return;
         }
         const lines = buffer.toString('utf8').split(/\r?\n/);
-        for (let index = 0; index < lines.length && matches.length < limit; index += 1) {
-          const haystack = caseSensitive ? lines[index] : lines[index].toLowerCase();
-          if (haystack.includes(needle)) {
+        for (const [index, line] of lines.entries()) {
+          if (matches.length >= limit) break;
+          if (matchLine(line)) {
             matches.push({
               path: relativePath,
               line: index + 1,
-              text: lines[index].slice(0, 500),
+              text: line.slice(0, 500),
+              ...(contextLines > 0
+                ? {
+                    before: lines.slice(Math.max(0, index - contextLines), index).map((l) => l.slice(0, 500)),
+                    after: lines.slice(index + 1, index + 1 + contextLines).map((l) => l.slice(0, 500)),
+                  }
+                : {}),
             });
           }
         }
@@ -187,6 +273,7 @@ function createFileTools({ withWorkspace, withTargetLock }) {
       return {
         ok: true,
         query,
+        regex: useRegex,
         matches,
         filesScanned: walk.visited,
         skippedBinaryOrLarge,
@@ -201,9 +288,39 @@ function createFileTools({ withWorkspace, withTargetLock }) {
       const stat = await fsp.stat(resolved.target);
       if (!stat.isFile()) return errorResult('not_a_file', '目标不是文件');
       if (stat.size > MAX_TEXT_FILE_BYTES) {
-        return errorResult('file_too_large', `文本读取上限为 ${MAX_TEXT_FILE_BYTES} 字节`, {
+        if (await hasBinaryHeader(resolved.target)) return errorResult('binary_file', '二进制文件不能作为文本读取');
+        const startLine = clampInteger(args.startLine, 1, 1, 100_000_000);
+        const maxLines = clampInteger(args.maxLines, DEFAULT_MAX_READ_LINES, 1, MAX_READ_LINES);
+        const endTarget = startLine + maxLines - 1;
+        const selected = [];
+        let totalLines = 0;
+        let hasMore = false;
+        const rl = readline.createInterface({ input: fs.createReadStream(resolved.target, { encoding: 'utf8' }), crlfDelay: Infinity });
+        try {
+          for await (const line of rl) {
+            totalLines += 1;
+            if (totalLines >= startLine && totalLines <= endTarget) {
+              selected.push(line);
+            } else if (totalLines > endTarget) {
+              hasMore = true;
+              break;
+            }
+          }
+        } finally {
+          rl.close();
+        }
+        return {
+          ok: true,
+          path: resolved.relativePath,
+          content: selected.join('\n'),
+          startLine,
+          endLine: startLine + Math.max(0, selected.length - 1),
+          totalLines: hasMore ? null : totalLines,
           sizeBytes: stat.size,
-        });
+          sha256: null,
+          largeFileStreamed: true,
+          truncated: hasMore,
+        };
       }
       const buffer = await fsp.readFile(resolved.target);
       if (buffer.includes(0)) return errorResult('binary_file', '二进制文件不能作为文本读取');
@@ -318,11 +435,18 @@ function createFileTools({ withWorkspace, withTargetLock }) {
   }
 
   async function replaceText(args = {}, ctx = {}) {
-    const oldText = String(args.oldText == null ? '' : args.oldText);
-    const newText = String(args.newText == null ? '' : args.newText);
-    if (!oldText) return errorResult('old_text_required', 'oldText 不能为空');
+    const rawEdits = Array.isArray(args.edits) && args.edits.length > 0
+      ? args.edits
+      : [{ oldText: args.oldText, newText: args.newText }];
     if (!args.expectedSha256) {
       return errorResult('expected_sha256_required', '文本替换必须提供 expectedSha256');
+    }
+    const edits = rawEdits.map((e) => ({
+      oldText: String((e && e.oldText) == null ? '' : e.oldText),
+      newText: String((e && e.newText) == null ? '' : e.newText),
+    }));
+    for (const [editIndex, edit] of edits.entries()) {
+      if (!edit.oldText) return errorResult('old_text_required', `第 ${editIndex + 1} 条 edit 的 oldText 不能为空`, { editIndex });
     }
     return withWorkspace(ctx, async ({ root }) => {
       const resolved = await resolveWorkspaceTarget(root, args.path, {
@@ -336,17 +460,20 @@ function createFileTools({ withWorkspace, withTargetLock }) {
         if (sha256(before) !== String(args.expectedSha256)) {
           return errorResult('content_conflict', '文件已发生变化，expectedSha256 不匹配');
         }
-        let count = 0;
-        let position = before.indexOf(oldText);
-        while (position !== -1) {
-          count += 1;
-          position = before.indexOf(oldText, position + oldText.length);
+        let after = before;
+        for (const [editIndex, edit] of edits.entries()) {
+          let count = 0;
+          let position = after.indexOf(edit.oldText);
+          while (position !== -1) {
+            count += 1;
+            position = after.indexOf(edit.oldText, position + edit.oldText.length);
+          }
+          if (count === 0) return errorResult('text_not_found', `oldText 未找到（editIndex=${editIndex}）`, { editIndex });
+          if (count !== 1) {
+            return errorResult('text_not_unique', `oldText 匹配 ${count} 次；必须提供唯一片段（editIndex=${editIndex}）`, { editIndex });
+          }
+          after = after.replace(edit.oldText, edit.newText);
         }
-        if (count === 0) return errorResult('text_not_found', 'oldText 未找到');
-        if (count !== 1) {
-          return errorResult('text_not_unique', `oldText 匹配 ${count} 次；必须提供唯一片段`);
-        }
-        const after = before.replace(oldText, newText);
         if (Buffer.byteLength(after) > MAX_WRITE_BYTES) {
           return errorResult('content_too_large', `替换后的文件超过 ${MAX_WRITE_BYTES} 字节`);
         }
@@ -361,7 +488,7 @@ function createFileTools({ withWorkspace, withTargetLock }) {
         return {
           ok: true,
           path: resolved.relativePath,
-          replacements: 1,
+          replacements: edits.length,
           previousSha256: sha256(before),
           sha256: sha256(after),
           dryRun: args.dryRun === true,

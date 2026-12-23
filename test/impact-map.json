@@ -10817,6 +10817,20 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "p1-3-tool-primitives-surface",
+      "classifiesScripts": false,
+      "note": "P1-3 workspace_search regex/context/.gitignore/大文件流式、workspace_read 大文件流式、workspace_replace 原子多处 edits 与 expectedSha256 required、workspace_exec 诚实描述、slimSurface/accessMode schema 瘦身、tool-router 保留核心通用工具。",
+      "patterns": [
+        "test/p1-3-tool-primitives-surface.test.mjs"
+      ],
+      "tests": [
+        "test/p1-3-tool-primitives-surface.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

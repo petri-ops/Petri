@@ -342,19 +342,53 @@ const KNOWLEDGE_CONSOLE_TOOL_NAMES = new Set([
  */
 function resolveToolDefsForContext(context, allDefs) {
   let defs = allDefs;
-  if (context && context.toolSubset === 'knowledge-console') {
+  const fullOverride = process.env.PETRI_TOOL_DEFS_FULL === '1';
+  const isKnowledgeConsole = Boolean(context && context.toolSubset === 'knowledge-console');
+  if (isKnowledgeConsole) {
     defs = defs.filter((def) => def && def.function && KNOWLEDGE_CONSOLE_TOOL_NAMES.has(def.function.name));
+  }
+  // P1-3: 对话面默认瘦身（需调用方显式传 slimSurface=true，保持兼容测试零回归）：
+  // 隐藏 compat-legacy、非会话台的 12 个 knowledge 管理 CRUD、未绑定结果区的 result_*_in_context 重复工具。
+  if (!fullOverride && context && context.slimSurface === true && !isKnowledgeConsole) {
+    const { COMPAT_LEGACY_TOOLS } = require('./tool-surface-tiers');
+    const legacySet = new Set(COMPAT_LEGACY_TOOLS);
+    const hasResultContext = Boolean(context.resultContextBound || context.resultStudioContext || context.resultContext);
+    defs = defs.filter((def) => {
+      const name = def && def.function && def.function.name;
+      if (!name) return true;
+      if (context.includeLegacyTools !== true && legacySet.has(name)) return false;
+      if (/^knowledge_(space|doc)_/.test(name)) return false;
+      if (!hasResultContext && name.startsWith('result_') && name.endsWith('_in_context')) return false;
+      return true;
+    });
+  }
+  // P1-3: accessMode / planMode schema 裁剪：read 或 plan 模式下不再向模型下发写盘/执行工具定义。
+  const readOnlyMode = !fullOverride && Boolean(
+    context && (context.accessMode === 'read' || context.accessMode === 'plan' || context.planMode === true),
+  );
+  if (readOnlyMode) {
+    try {
+      const { getToolContract } = require('./registry');
+      defs = defs.filter((def) => {
+        const name = def && def.function && def.function.name;
+        if (!name) return true;
+        const contract = getToolContract(name);
+        if (!contract) return true;
+        if (contract.sideEffect === 'workspace-write' || contract.sideEffect === 'execution') return false;
+        if (contract.riskTier === 'R2' || contract.riskTier === 'R3') return false;
+        return true;
+      });
+    } catch { /* registry 不可用时保留当前 defs（policy 门仍全量生效） */ }
   }
   try {
     const { filterToolDefsByAvailability } = require('./domain-availability');
     const { defs: filtered, pruned } = filterToolDefsByAvailability(defs);
     if (pruned.length > 0) {
-      // W10-02 — 裁剪明细走 logger 单源（console 棘轮口径外，W8-10）
       require('../logger').info(`[tool-defs] pruned by domain availability: ${pruned.map((p) => `${p.tool}(${p.domain})`).join(', ')}`);
     }
     return filtered;
   } catch {
-    return defs; // 裁剪器不可用=全量（fail-open）
+    return defs;
   }
 }
 

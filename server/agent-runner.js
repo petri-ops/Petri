@@ -507,7 +507,7 @@ async function runAgentLoop({
   });
   // BLOCK-99 G4 — 会话台工具子集（context.toolSubset === 'knowledge-console' 时只下发
   // knowledge 白名单；其余值维持全量）。policy 层照常全量生效，此处是最外层收窄。
-  const baseTools = resolveToolDefsForContext(context, getToolDefs());
+  const baseTools = resolveToolDefsForContext({ ...(context || {}), slimSurface: true }, getToolDefs());
   // BLOCK-249（Q4a）— 子代理工具约束（只收紧）：deny 优先、allow 取交集；
   // 未配置 policy 时原样返回（零行为变化）。
   const tools = require('./helpers/tools/tool-filter').filterToolDefs(baseTools, context && context.toolPolicy);
