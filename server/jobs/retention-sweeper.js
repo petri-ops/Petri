@@ -219,11 +219,27 @@ function runRetentionSweep({ db, warn = console.warn, jobsDir: jobsDirParam } = 
       config.localResultsDir || pathMod.join(osMod.homedir(), 'Documents', 'Petri-Local', 'results'),
       'tool-jobs',
     );
+    const { resolveProjectRunLayout: resolveLayout } = require('../domain/project-run-layout');
     const result = retentionSweep({
       db,
       retentionDays: Number.isFinite(rawDays) ? rawDays : 0,
       jobsDir: retentionJobsDir,
       protectedJobIds: [...PUBLIC_DEMO_JOB_IDS],
+      resolveJobDir: (row) => {
+        if (!row || !row.project_id) return null;
+        try {
+          const layout = resolveLayout({
+            projectId: row.project_id,
+            toolJobId: row.id,
+            db,
+            skipPermissionCheck: true,
+            ensureDirs: false,
+          });
+          return layout && layout.jobRoot ? layout.jobRoot : null;
+        } catch {
+          return null;
+        }
+      },
     });
     if (result.reason !== 'disabled') {
       deleted.tool_jobs_retention = result.deleted;

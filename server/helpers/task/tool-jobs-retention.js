@@ -36,64 +36,76 @@ const SWEEP_BATCH_SIZE = 200;
  * @param {number} [input.retentionDays]  保留天数；<=0 / 非数值视为关闭
  * @param {string|null} [input.jobsDir]  全局 tool-jobs 目录；null=只删行不清目录
  * @param {string[]} [input.protectedJobIds]  保护清单（公开演示作业等）
- * @returns {{ deleted: number, ids: string[], reason: string }}
- *   reason: 'disabled'（retentionDays<=0，不查库）/ 'db_not_provided' / 'ok'
+ * @param {(row: {id: string, project_id?: string|null}) => string|null} [input.resolveJobDir]  可选：解析项目级作业目录
+ * @returns {{ deleted: number, ids: string[], dirFailures: number, reason: string }}
  */
-function retentionSweep({ db, now = Date.now(), retentionDays, jobsDir = null, protectedJobIds = [] } = {}) {
+function retentionSweep({ db, now = Date.now(), retentionDays, jobsDir = null, protectedJobIds = [], resolveJobDir = null } = {}) {
   const days = Number(retentionDays);
   if (!Number.isFinite(days) || days <= 0) {
-    return { deleted: 0, ids: [], reason: 'disabled' };
+    return { deleted: 0, ids: [], dirFailures: 0, reason: 'disabled' };
   }
   if (!db) {
-    return { deleted: 0, ids: [], reason: 'db_not_provided' };
+    return { deleted: 0, ids: [], dirFailures: 0, reason: 'db_not_provided' };
   }
 
   const protectedSet = new Set(protectedJobIds || []);
   const cutoffMs = now - days * DAY_MS;
   const deletedIds = [];
+  let dirFailures = 0;
   const deleteStmt = db.prepare('DELETE FROM tool_jobs WHERE id = ?');
 
-  // 分批循环：先 SELECT 收集一批候选 ids，再逐条 DELETE，直至无删减。
-  // 保护清单在 SQL 里排除（NOT IN）——若只在 JS 侧过滤，「一批全被保护」
-  // 会使下一批选中同样的行而空转死循环。
-  const protectedKeys = [...protectedSet];
-  const notInSql = protectedKeys.length
-    ? ` AND id NOT IN (${protectedKeys.map(() => '?').join(',')})`
-    : '';
-  const selectStmt = db.prepare(`
-    SELECT id FROM tool_jobs
-    WHERE status IN ('completed','failed','cancelled')
-      AND COALESCE(is_public, 0) = 0
-      AND created_at < ?${notInSql}
-    LIMIT ${SWEEP_BATCH_SIZE}
-  `);
+  const cols = new Set(db.prepare('PRAGMA table_info(tool_jobs)').all().map((c) => c && c.name));
+  const selectCols = cols.has('project_id') ? 'id, project_id' : 'id';
+
+  // P2-3: 保护清单与目录清理失败 ID 均进 SQL NOT IN，先删 FS 再删 DB——
+  // 目录删除失败时保留 DB 行等待下轮重试，避免产生不可见孤儿目录或死循环。
+  const skipKeys = [...protectedSet];
+  const fs = (jobsDir || resolveJobDir) ? require('node:fs') : null;
+  const path = jobsDir ? require('node:path') : null;
 
   for (;;) {
-    const batch = selectStmt.all(cutoffMs, ...protectedKeys);
+    const notInSql = skipKeys.length
+      ? ` AND id NOT IN (${skipKeys.map(() => '?').join(',')})`
+      : '';
+    const batch = db.prepare(`
+      SELECT ${selectCols} FROM tool_jobs
+      WHERE status IN ('completed','failed','cancelled')
+        AND COALESCE(is_public, 0) = 0
+        AND created_at < ?${notInSql}
+      LIMIT ${SWEEP_BATCH_SIZE}
+    `).all(cutoffMs, ...skipKeys);
     if (batch.length === 0) break;
+    let deletedInBatch = 0;
     for (const row of batch) {
+      let dirRemovedOrAbsent = true;
+      if (fs && (jobsDir || resolveJobDir)) {
+        let targetDir = null;
+        if (typeof resolveJobDir === 'function') {
+          try { targetDir = resolveJobDir(row) || null; } catch (e) {
+            logger.warn(`tool-jobs-retention: resolveJobDir failed id=${row.id}`, { error: e && e.message });
+          }
+        }
+        if (!targetDir && jobsDir && path) targetDir = path.join(jobsDir, row.id);
+        if (targetDir) {
+          try {
+            fs.rmSync(targetDir, { recursive: true, force: true });
+          } catch (e) {
+            dirRemovedOrAbsent = false;
+            dirFailures += 1;
+            skipKeys.push(row.id);
+            logger.warn(`tool-jobs-retention: dir cleanup failed id=${row.id} (keeping DB row for retry)`, { error: e && e.message });
+          }
+        }
+      }
+      if (!dirRemovedOrAbsent) continue;
       deleteStmt.run(row.id);
       deletedIds.push(row.id);
+      deletedInBatch += 1;
     }
-    if (batch.length < SWEEP_BATCH_SIZE) break; // 候选耗尽
+    if (batch.length < SWEEP_BATCH_SIZE || deletedInBatch === 0) break;
   }
 
-  if (jobsDir && deletedIds.length > 0) {
-    // 懒 require：目录清理仅在有实删时才需要（core 惰性加载惯例）
-    const fs = require('node:fs');
-    const path = require('node:path');
-    for (const id of deletedIds) {
-      try {
-        // 只清全局布局 <jobsDir>/<id>；项目布局目录绝不动（归项目 GC 域）。
-        // force:true 对不存在的目录静默跳过，无需先 existsSync。
-        fs.rmSync(path.join(jobsDir, id), { recursive: true, force: true });
-      } catch (e) {
-        logger.warn(`tool-jobs-retention: dir cleanup failed id=${id}`, { error: e && e.message });
-      }
-    }
-  }
-
-  return { deleted: deletedIds.length, ids: deletedIds, reason: 'ok' };
+  return { deleted: deletedIds.length, ids: deletedIds, dirFailures, reason: 'ok' };
 }
 
 module.exports = {

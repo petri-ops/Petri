@@ -10858,6 +10858,20 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "p2-3-runtime-retention-sse",
+      "classifiesScripts": false,
+      "note": "P2-3 tool_jobs 留存先删 FS 再删 DB 与项目级目录清理、files.js 流式 createReadStream、event-bus 广播与心跳自动剔除死连接。",
+      "patterns": [
+        "test/p2-3-runtime-retention-sse.test.mjs"
+      ],
+      "tests": [
+        "test/p2-3-runtime-retention-sse.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

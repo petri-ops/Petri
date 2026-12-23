@@ -16,10 +16,21 @@
 
 const clients = new Set();
 
+function isDeadResponse(res) {
+  return !res || res.destroyed === true || res.writableEnded === true;
+}
+
 function sseWrite(client, obj) {
+  if (isDeadResponse(client && client.res)) {
+    clients.delete(client);
+    return;
+  }
   try {
     client.res.write('data: ' + JSON.stringify(obj) + '\n\n');
-  } catch { /* 连接已断：由 heartbeat 清理 */ }
+  } catch {
+    // P2-3: write 抛错即移除死连接，防止 clients Set 无限泄漏。
+    clients.delete(client);
+  }
 }
 
 /** 注册一条 SSE 连接（res 已写完 SSE 头）。返回 unregister 函数。 */
@@ -51,8 +62,16 @@ function onInvalidation(listener) {
 /** 心跳：25s 一次 comment 帧（SSE 注释行，前端解析器忽略）。 */
 function startHeartbeat(intervalMs) {
   const timer = setInterval(() => {
-    for (const client of clients) {
-      try { client.res.write(': hb\n\n'); } catch { /* 忽略 */ }
+    for (const client of [...clients]) {
+      if (isDeadResponse(client && client.res)) {
+        clients.delete(client);
+        continue;
+      }
+      try {
+        client.res.write(': hb\n\n');
+      } catch {
+        clients.delete(client);
+      }
     }
   }, intervalMs || 25_000);
   if (timer.unref) timer.unref();

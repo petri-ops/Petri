@@ -337,7 +337,14 @@ module.exports = function registerFileRoutes(app) {
           return res.status(404).json({ status: 'error', error: '文件不存在' });
         }
         res.setHeader('Content-Type', contentTypeWithCharset(target));
-        res.send(fs.readFileSync(target));
+        // P2-3: 流式下发替代同步 readFileSync，避免大文件阻塞事件循环与 OOM。
+        const stream = fs.createReadStream(target);
+        stream.on('error', (streamErr) => {
+          if (!res.headersSent) res.status(500).json({ status: 'error', error: streamErr.message });
+          else res.destroy(streamErr);
+        });
+        req.on('close', () => { if (!stream.destroyed) stream.destroy(); });
+        stream.pipe(res);
       } catch (e) {
         res.status(500).json({ status: 'error', error: e.message });
       }
