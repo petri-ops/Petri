@@ -101,23 +101,14 @@
 
 | ✅ | 2026-12-22 | **CODE-VOLUME-PHASE2-2026-12-22 收口（历史资产清理 9 文件 · 轻量包）**：owner 选 C → 先归档（tar.gz 41,008 B + manifest 9 条 sha256/git blob/恢复命令，基线 12cf2ab39）→ 删除 9 个非活跃文件（3,347 行）；impact-map 同步 3 规则 + 新增本包规则（509 规则）；HK-01 5/5（红→绿）+ 定向 61 tests 60 pass/1 skip + closeout 全绿；历史台账行不改写；证据 `acceptance/code-volume-phase2-2026-12-22/`。 | plan=本条目 | CODE-VOLUME-PHASE2-2026-12-22 / COMPLETED |
 
-| ✅ | 2026-12-21 | **CLOSING-PLAN-2026-12-21 落档（剩余工作分阶段收尾计划 · advice-only · 不占串行槽位）**：用户发令「列个计划把所有未做的事情 系统性评估 分阶段整完」——全量盘点：Phase 0 止血（D-CLASS 收口 / CI gate:repo-isolation 修复 / 推送收尾）→ Phase 1 台账与门禁硬化（AUDIT-LOG 陈旧行 / backlog 11 行定性 / 5 条未登记文档 / verify:clean / 4 个裁决点 / root react 归属 / 交接文档收尾）→ Phase 2 UI 债 6 条 → Phase 3 产品候选（A1/B2/视觉逐屏改版/A5/设置 B-C/BIO-PL 池/旧裁决销号）→ Phase 4 按裁决不做与外部条件不排期；条目真源仍为 remaining-work-plan / backlog / UI 台账 / DOC-REGISTRY / FORMAT-RHYTHM §6.3；本文只做阶段编排与验收，不改判不翻状态；零产品代码。 | plan=docs/remaining-work-closing-plan-2026-12-21.md | CLOSING-PLAN-2026-12-21 / COMPLETED（DOC-REGISTRY 已标 completed） |
 
-| ✅ | 2026-12-21 | **VENDOR-LAYOUT-2026-12-21 收口（host/packages → vendor/）**：owner 2026-12-21 裁决按 vendor 处理（7 包真实依赖以后逐个核对再拆解）→ vendor/ 19 包级符号链接 + README + VENDORED.lock.json；7 pin packagesDir→vendor；436 文件引用同步；runtime-kit 默认布局 ae7a5fc + pin/镜像；HK-01 4/4 + closeout 全绿；证据 `acceptance/vendor-layout-2026-12-21/`。 | plan=本条目 | VENDOR-LAYOUT-2026-12-21 / COMPLETED |
 
-| ✅ | 2026-12-21 | **CLOSING-PLAN Phase 3 余项处置确认（owner 按建议）**：B2 维持观察 / 视觉逐屏改版 先给方向否则不做 / 设置 B1b 暂不立项 / BIO-7·PL-7 维持候选池；living plan 两行 + CLOSING-PLAN P3-2/3/5/6 状态归位；零代码改动。 | plan=CLOSING-PLAN §3 Phase 3 | CLOSING-PLAN-P3 / CLOSED |
 
-| ✅ | 2026-12-21 | **A5 外部监督器裁决落档（owner「选 C」）**：C 形态（只观测不动作）已落主线 + A-会话级 L2 已落（2026-11-25）；L3 永久不做；U 材料 pending_user_ruling → ruled；living plan / CLOSING-PLAN P3-4 / backlog 状态归位；测试 15/15；零新代码。 | plan=CLOSING-PLAN §3 Phase 3 P3-4 | A5-SUPERVISOR-RULING / COMPLETED |
 
-| ✅ | 2026-12-21 | **PHASE3-A1-SILENT-CATCH 收口（Phase 3 · P3-1 A1 静默吞错扩面）**：剩余 60 处/18 文件全量分级（A 类 fail-soft 注释留因，零行为变化）；基线 60→0；`gate:silent-catch` PASS；HK-01 `test/silent-catch-expansion.test.mjs` 3/3；closeout 全绿；证据 `acceptance/a1-silent-catch-expansion-2026-12-21/`。 | plan=CLOSING-PLAN §3 Phase 3 P3-1 | PHASE3-A1-SILENT-CATCH / COMPLETED |
 
-| ✅ | 2026-12-21 | **PHASE2-UI-DEBT 收口（Phase 2 · UI 债 6 条清零）**：UI-521/723/719/725/513/534 全 verified（实机 flow `ui-debt-live` 11/11 + 判据审定/偏好预审闭环）；triage 债 6→0（verified 530/closed 19）；证据 `acceptance/ui-debt-clearance-2026-12-21/`（REPORT / ui-debt-live-darwin.json / 4 webp 截图 / closeout）。 | plan=CLOSING-PLAN §3 Phase 2 | PHASE2-UI-DEBT / COMPLETED |
 
-| ✅ | 2026-12-21 | **PHASE1-LEDGER-HARDENING-2026-12-21 收口（Phase 1 · 台账与门禁硬化）**：用户「行 按照你的建议来 逐个推完」→ 1-1 audit:compact 分诊 15 行 + BLOCK-496 归位；1-2 backlog 5 行 stale 搬入 2026-12-21 队列归位 + 2c/2d/W2/7+ 状态格复核；1-3 5 条删除文档引用改归档注记；1-5a~c 裁决登记；1-5d K-26 上限 45→100；1-5e copilot-ui 补 @types/react + pin 更新（gate PASS；host root 三件维持保留）；HK-01 `test/ledger-hardening.test.mjs` 4/4 + K-26 23/23 + closeout 全绿；证据 `acceptance/phase1-ledger-hardening-2026-12-21/`。 | plan=CLOSING-PLAN §3 Phase 1 | PHASE1-LEDGER-HARDENING-2026-12-21 / COMPLETED |
 
-| ✅ | 2026-12-21 | **CI-FIX · gate:repo-isolation CI 供给态修复（轻量包 · Phase 0-B）**：origin/main CI run `50565086021` 红于 `host-sdk 快照缺失 docs/orch-2-swarm-adr-2026-12-15.md`（CI 只解压 packages/，docs/ 不在 tarball 内；门禁只给 kernel 侧写了不可比分支）。修复：host-sdk 侧缺失且 kernel 无 .git 且同路径不在场 → 计不可比；完整检出仍硬判缺失。HK-01 `test/repo-isolation-ci-provision.test.mjs` 2/2（红→绿）；`gate:repo-isolation` 本地 PASS；closeout 全绿；证据 `acceptance/ci-repo-isolation-fix-2026-12-21/`；零产品代码。 | plan=本条目 | CI-FIX-2026-12-21 / COMPLETED |
 
-| ✅ | 2026-12-21 | **D-CLASS-MECHANICAL-REALIGN-2026-12-20 收口（D 类机械归位 · 轻量包）**：用户发令「行 整完 下一步的内容」→ 承接 `docs/next-phase-e2e-prompt-2026-12-20.md` §2（收口后该提示词翻 completed）。只读对账 + 文档归位：backlog C-47 行改记「修复已由 BLOCK-502 交付（2026-11-19，方向 A），票关闭」；backlog C-56 行表头滞后词归位（真实用户稿件改写 completed）；living plan §D 四项（C-47/C-53/C-55/C-56）逐条标「已归位（2026-12-21 + 指针）」+ 执行建议第 1 条销号；§A2 / §B 滞后词只登记不改判（AGENT-KERNEL-SDK 已收口；C-50/D-04/C-26-C27 已由 DECISIONS-EXECUTION-2026-12-18 裁维持不做）。HK-01 `test/backlog-status-alignment.test.mjs` 5/5（红→绿）+ docs:check + docs:reconcile + test:changed + closeout 全绿；证据 `acceptance/d-class-mechanical-realign-2026-12-20/`；零产品代码、零新依赖、UI 台账零触碰；串行槽位空出。G0 永久 maintained · G1 进行中（六序按令推进）。 | plan=本条目 | D-CLASS-MECHANICAL-REALIGN-2026-12-20 / COMPLETED |
 
 
 

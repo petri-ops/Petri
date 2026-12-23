@@ -1,7 +1,7 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改）；深度说明见 [`handoff-2026-12-22.md`](./handoff-2026-12-22.md)。
-> 生成时间：2026-12-22 · HEAD：`295493b5f` · 分支：`main` · 工作树：clean
+> 生成时间：2026-12-23 · HEAD：`5156fafa3` · 分支：`main` · 工作树：有 2 个未提交改动（closeout 后提交）
 
 ## 最近完成（来自 AUDIT-LOG）
 - **2026-12-22 · W4-W5-LINT-OI-CLOSEOUT-2026-12-22** — W4/W5 detect-object-injection 分诊 + closeout 总检：W4 22 文件 / 264 处改 Map/自有键守卫（production warnings 1293→1029，total 1580）；W5 closeout 37/37 门禁 + 7/7 报告 PASS；4 项既有红清零（A3-D1 guard 纯模块、BL…
@@ -31,7 +31,7 @@
 其他 active 文档（无自动提取项，按需阅读）：`docs/g0-living-foundation-plan.md`、`docs/next-steps-roadmap.md`
 
 ## 最近提交
-- 295493b5f CHORE: W5 closeout 总检（37/37 门禁 + 7/7 报告 PASS；清 4 项既有红 + code-size/perf 基线重锚）
-- 3762f3e55 CHORE: W4 detect-object-injection 分诊（22 文件 264 处 Map/自有键守卫，production 1293→1029）
-- 4fcb44350 CHORE: W3-C checkJs 基线收紧（1663→1650，锁定存量下降）
-- 84f5fc9f6 CHORE: W3-A impact-map 未映射测试清零（51→0，规则 514→528）
+- 5156fafa3 FIX: P1-3 流式大文件读写、正则/上下文/.gitignore 搜索、原子多处替换与 schema 瘦身
+- 3b7482fe9 FIX: P1-2 只读死循环护栏、振荡检测、Provider 协议归一化与离线向量解耦
+- de10791d1 FIX: P1-1 CJK token 估算、安全块保护、静态前缀归位、工具结果微压缩与重试风暴收敛
+- d9a337c9e DOC: 将通用底座防复发硬判据沉淀入 .agents/skills（code-review / governance / dev-infra）
