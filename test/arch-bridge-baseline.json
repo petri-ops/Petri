@@ -1,8 +1,8 @@
 {
   "_about": "W8-03 架构动态桥接清单：dependency-cruiser 看不到 resolveCore/path.join 动态 require，按文件冻结存量，新增即红；core→src/main/env-coordinator 唯一登记桥也在此登记。",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18",
-  "total": 27,
+  "updatedAt": "2026-12-23",
+  "total": 23,
   "files": {
     "src/ipc/ai-settings.js": 5,
     "src/ipc/harness-capabilities.js": 1,
@@ -16,10 +16,6 @@
     "src/plugin/paths.js": 1,
     "src/plugin/uninstall.js": 1,
     "src/plugin-manager.js": 1,
-    "src/telemetry.js": 1,
-    "server/config.js": 1,
-    "server/mcp/oauth-provider.js": 1,
-    "server/server-main.js": 1,
-    "server/server.js": 1
+    "src/telemetry.js": 1
   }
 }

@@ -363,22 +363,22 @@ function resolveToolDefsForContext(context, allDefs) {
     });
   }
   // P1-3: accessMode / planMode schema 裁剪：read 或 plan 模式下不再向模型下发写盘/执行工具定义。
+  // P2-3: 改读纯叶模块 tool-metadata，消除 knowledge-console-tools -> registry 依赖环。
   const readOnlyMode = !fullOverride && Boolean(
     context && (context.accessMode === 'read' || context.accessMode === 'plan' || context.planMode === true),
   );
   if (readOnlyMode) {
     try {
-      const { getToolContract } = require('./registry');
+      const { getToolMetadata } = require('../helpers/agent/tool-metadata');
       defs = defs.filter((def) => {
         const name = def && def.function && def.function.name;
         if (!name) return true;
-        const contract = getToolContract(name);
-        if (!contract) return true;
-        if (contract.sideEffect === 'workspace-write' || contract.sideEffect === 'execution') return false;
-        if (contract.riskTier === 'R2' || contract.riskTier === 'R3') return false;
+        const meta = getToolMetadata(name);
+        if (!meta) return true;
+        if (meta.readOnly === false && (meta.riskLevel === 'medium' || meta.riskLevel === 'high' || meta.destructive === true)) return false;
         return true;
       });
-    } catch { /* registry 不可用时保留当前 defs（policy 门仍全量生效） */ }
+    } catch { /* metadata 不可用时保留当前 defs（policy 门仍全量生效） */ }
   }
   try {
     const { filterToolDefsByAvailability } = require('./domain-availability');
