@@ -33,7 +33,7 @@ const {
 } = require('../../helpers/agent/workspace-tools-internals');
 // POST-S7 H1/B-04——执行边界消费一次性准入凭据（纯决策，不做 IO）。
 const { consumeExecutionAdmission } = require('../../domain/execution-admission');
-const { wrapInvocationWithOsSandbox, resolveOsSandboxConfig } = require('../../helpers/agent/os-sandbox');
+const { wrapInvocationWithOsSandbox, resolveOsSandboxConfig, attachOsSandboxHint } = require('../../helpers/agent/os-sandbox');
 
 function createCommandTools({
   withWorkspace,
@@ -177,6 +177,7 @@ function createCommandTools({
       if (spawnResult.errorMessage) failed.errorMessage = spawnResult.errorMessage;
       failed = await attachCommandNotFoundHint(failed, `${spawnResult.errorMessage || ''}\n${spawnResult.stderr || ''}`, cwdRoot);
       attachShellSemanticsHint(failed);
+      attachOsSandboxHint(failed, invocation);
       return failed;
     }, { requireCompatible: true }), verdict);
   }
@@ -356,6 +357,7 @@ function createCommandTools({
         if (!result.ok) {
           await attachCommandNotFoundHint(result, `${outcome.spawnError || ''}\n${stderrRaw || ''}`, cwdRoot);
           attachShellSemanticsHint(result);
+          attachOsSandboxHint(result, invocation);
         }
         return result;
       }

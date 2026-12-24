@@ -10900,6 +10900,20 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "sandbox-hint-incident-distill",
+      "classifiesScripts": false,
+      "note": "2026-12-24 实测收尾：OS 沙箱拒绝提示、incident 保留底层真实错误码/摘要、lesson-distiller 规则精准化。",
+      "patterns": [
+        "test/sandbox-hint-incident-distill.test.mjs"
+      ],
+      "tests": [
+        "test/sandbox-hint-incident-distill.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

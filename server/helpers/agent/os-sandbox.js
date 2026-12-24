@@ -127,10 +127,32 @@ function wrapInvocationWithOsSandbox(invocation, opts = {}) {
   };
 }
 
+const OS_SANDBOX_DENY_RE = /operation not permitted|read-only file system|couldn'?t connect|network is unreachable|permission denied|\beperm\b|\benetunreach\b|\beacces\b/i;
+
+/**
+ * 沙箱下命令失败且输出命中权限/断网特征时，附加可操作提示（additive，不改 exitCode）。
+ * @param {object} result
+ * @param {{ sandbox?: string }} [invocation]
+ */
+function attachOsSandboxHint(result, invocation) {
+  if (!result || typeof result !== 'object' || result.ok === true) return result;
+  const kind = invocation && (invocation.sandbox === 'seatbelt' || invocation.sandbox === 'bwrap')
+    ? invocation.sandbox
+    : null;
+  if (!kind) return result;
+  const text = `${result.errorMessage || ''}\n${result.stderr || ''}\n${result.stdout || ''}`;
+  if (!OS_SANDBOX_DENY_RE.test(text)) return result;
+  const hint = `当前命令运行在默认 OS 沙箱（${kind}）内：工作区外写盘与联网默认受限。请改写工作区内路径；确需联网设 PETRI_OS_SANDBOX_ALLOW_NETWORK=1，确需关闭沙箱设 PETRI_OS_SANDBOX=0。`;
+  result.osSandboxHint = hint;
+  result.note = result.note ? `${result.note}；${hint}` : hint;
+  return result;
+}
+
 module.exports = {
   SEATBELT_BIN,
   detectOsSandbox,
   resolveOsSandboxConfig,
   buildSeatbeltProfile,
   wrapInvocationWithOsSandbox,
+  attachOsSandboxHint,
 };

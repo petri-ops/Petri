@@ -24,12 +24,29 @@ const LESSON_LIMITS = Object.freeze({
  * - draft（block）：只出草案，永不自动执行
  */
 const ERROR_SCOPE_RULES = Object.freeze([
+  [/requires_sha256|sha256_mismatch|expected_sha256_required/i, 'auto', 'stale_file_sha256'],
+  [/os_sandbox|sandbox_denied|operation_not_permitted/i, 'ack', 'os_sandbox_boundary'],
+  [/command_not_found|missing_binary/i, 'auto', 'missing_binary'],
+  [/timedout|timeout/i, 'auto', 'transient_timeout'],
   [/unknown_tool|invalid_arguments|invalid_enum|required/i, 'auto', 'invalid_arguments'],
-  [/stream_stalled|provider_retry|rate_limit|timeout|gateway/i, 'auto', 'transient_provider'],
+  [/stream_stalled|provider_retry|rate_limit|gateway/i, 'auto', 'transient_provider'],
   [/sse_|event_replay_failed|sse_task_read_failed|sse_poll_failed/i, 'auto', 'transient_runtime'],
   [/permission|denied|unauthorized|policy/i, 'ack', 'method_not_applicable'],
   [/external|upload|publish|paid/i, 'draft', 'external_side_effect'],
 ]);
+
+/** faultFamily → 精准行为修正动作（优先于笼统 source 兜底）。 */
+const FAMILY_ACTIONS = Object.freeze({
+  stale_file_sha256: '执行 workspace_write / workspace_replace 覆写前先调用 workspace_read 获取最新 expectedSha256',
+  os_sandbox_boundary: '默认 OS 沙箱限制工作区外写盘与联网：优先改用工作区内路径，确需放开经用户确认设 PETRI_OS_SANDBOX_ALLOW_NETWORK=1 或 PETRI_OS_SANDBOX=0',
+  missing_binary: '执行命令前确认可执行文件已安装，失败时优先使用 commandNotFoundHint 给出的候选脚本或路径',
+  transient_timeout: '命令或请求超时：缩短输入范围、传 yield_ms 转后台跟踪，或先排查慢步骤后再重试',
+  invalid_arguments: '调用工具前核对参数 schema（必填字段/枚举值/类型）；工具名不存在时读取 suggestions 改用确切名称',
+  transient_provider: '上游模型抖动/限流：按有界退避重试或切换备用 profile，避免无界整轮重跑',
+  transient_runtime: '运行时事件流异常：按 reasonCode 退避重连，终态错误明确回报用户',
+  method_not_applicable: '命中权限/策略门禁：核对 accessMode 与准入凭据，不要重复尝试同一受限调用',
+  external_side_effect: '涉及外部副作用：先生成草案并等待用户显式确认后再执行',
+});
 
 /** source → 行为修正动作候选（可执行、非事实篡改；照 loop-repair-strategy 的 ALLOW 边界）。 */
 const SOURCE_ACTIONS = Object.freeze({
@@ -124,7 +141,9 @@ function buildLesson(cluster = {}) {
   const autoEligible = occurrences >= LESSON_LIMITS.minOccurrencesForAuto
     && confidence >= LESSON_LIMITS.autoConfidenceThreshold
     && scope === 'auto';
-  const action = SOURCE_ACTIONS[cluster.source] || '复盘该类失败的最小行为修正，下次同类场景先规避';
+  const action = FAMILY_ACTIONS[faultFamily]
+    || SOURCE_ACTIONS[cluster.source]
+    || '复盘该类失败的最小行为修正，下次同类场景先规避';
   const evidence = (Array.isArray(cluster.samples) ? cluster.samples : [])
     .slice(0, LESSON_LIMITS.maxEvidencePerLesson)
     .map((s) => `fingerprint=${cluster.fingerprint}|at=${s.created_at || '?'}|conv=${s.conversation_id || '?'}|${(s.normalized || '').slice(0, 80)}`);
@@ -159,6 +178,7 @@ function distillLessons(incidents = []) {
 module.exports = {
   LESSON_LIMITS,
   ERROR_SCOPE_RULES,
+  FAMILY_ACTIONS,
   SOURCE_ACTIONS,
   clusterIncidents,
   buildLesson,

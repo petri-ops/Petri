@@ -1,7 +1,7 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改）；深度说明见 [`handoff-2026-12-22.md`](./handoff-2026-12-22.md)。
-> 生成时间：2026-12-24 · HEAD：`ceb04da08` · 分支：`main` · 工作树：有 12 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-24 · HEAD：`b6a7154f5` · 分支：`main` · 工作树：有 7 个未提交改动（closeout 后提交）
 
 ## 最近完成（来自 AUDIT-LOG）
 - （未解析到完成行）
@@ -24,7 +24,7 @@
 其他 active 文档（无自动提取项，按需阅读）：`docs/g0-living-foundation-plan.md`、`docs/next-steps-roadmap.md`
 
 ## 最近提交
+- b6a7154f5 CI: run desktop-ci stability job on ubuntu-latest to avoid macos-latest capacity cancels
+- 895545531 FEAT: enable OS sandbox by default on Seatbelt/bwrap and clear remaining 6 test:all reds
 - ceb04da08 DOC: require 3-check verification before labeling code dead or split-brain
 - a555e58d0 FIX: enforce execution admission on SSH exec, execBackground, and resident_task_create
-- e50dae128 FIX: enable canonical SQLite foreign_keys = ON with read-only startup check
-- 7891e3f3b FIX: sync protocol tool catalog, lifecycle/static tests, readings JSON, vendor lock, and rename p0-p2 tests

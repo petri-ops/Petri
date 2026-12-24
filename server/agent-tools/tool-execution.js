@@ -83,6 +83,28 @@ function normalizeProjectId(value) {
   return value == null || String(value).trim() === '' ? null : String(value);
 }
 
+function extractIncidentDetail(envelope, result) {
+  const rawReason = envelope && envelope.terminationReason ? String(envelope.terminationReason) : '';
+  const isGeneric = !rawReason || rawReason === 'handler_error' || rawReason === 'error' || rawReason === 'tool_error';
+  const obj = result && typeof result === 'object' ? result : null;
+  const specificCode = obj && (
+    (typeof obj.error === 'string' && obj.error && obj.error !== 'handler_error' ? obj.error : '')
+    || (typeof obj.code === 'string' && obj.code && obj.code !== 'handler_error' ? obj.code : '')
+    || (obj.osSandboxHint ? 'os_sandbox_denied' : '')
+    || (obj.commandNotFoundHint ? 'command_not_found' : '')
+    || (obj.timedOut === true ? 'timeout' : '')
+  );
+  const errorCode = isGeneric && specificCode ? specificCode : (rawReason || specificCode || (envelope && envelope.status) || 'unknown_error');
+  const snippet = obj && (
+    (typeof obj.message === 'string' && obj.message.trim())
+    || (typeof obj.errorMessage === 'string' && obj.errorMessage.trim())
+    || (typeof obj.stderr === 'string' && obj.stderr.trim())
+    || ''
+  );
+  const detail = snippet ? `${errorCode}: ${snippet.replace(/\s+/g, ' ').slice(0, 160)}` : errorCode;
+  return { errorCode, message: detail };
+}
+
 function appendTrace(envelope, args, result, ctx) {
   toolTraceStore.append({
     ...envelope,
@@ -91,15 +113,16 @@ function appendTrace(envelope, args, result, ctx) {
     result,
     contract: summarizeToolContract(envelope.tool),
   });
-  // EVO-1 Observe — 工具失败旁路（envelope.status=error|denied 即失败；ctx 可选上下文，
-  // message 取 terminationReason 交 incident-log 脱敏；fail-soft 不阻断工具结果回灌）。
+  // EVO-1 Observe — 工具失败旁路（保留底层真实 errorCode 与摘要，避免全压扁成 handler_error；
+  // message 交 incident-log 脱敏；fail-soft 不阻断工具结果回灌）。
   if (envelope && (envelope.status === 'error' || envelope.status === 'denied')) {
+    const incident = extractIncidentDetail(envelope, result);
     recordIncident({
       source: 'tool_failure',
-      errorCode: envelope.terminationReason || envelope.status,
+      errorCode: incident.errorCode,
       tool: envelope.tool,
       phase: `iteration:${ctx && ctx.iteration != null ? ctx.iteration : 'unknown'}`,
-      message: envelope.terminationReason || envelope.status,
+      message: incident.message,
       context: { conversationId: ctx && ctx.conversationId, taskId: ctx && ctx.taskId },
     });
   }
@@ -508,6 +531,7 @@ module.exports = {
   createModelResultState,
   createRejectedToolResult,
   executeToolCall,
+  extractIncidentDetail,
   replaceToolResultData,
   serializeToolResultForModel,
 };
