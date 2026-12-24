@@ -12,8 +12,9 @@ concurrency:
 
 jobs:
   stability:
-    # 主平台 macOS；Windows 包由 release-windows.yml 手动产出（未签名），Windows CI 腿待与 W3 假红治理同批补。
-    runs-on: macos-latest
+    # 2026-12-24 用户裁决：本 job 全为 Node 静态门禁 / 无窗单测 / build:spa，切 ubuntu-latest 避开 macOS ARM64 容量取消；
+    # macOS/Windows 打包仍分别由 release.yml / pkg-1-build-only.yml / release-windows.yml 覆盖。
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
