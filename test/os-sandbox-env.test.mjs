@@ -17,6 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const {
   detectOsSandbox,
+  resolveOsSandboxConfig,
   buildSeatbeltProfile,
   wrapInvocationWithOsSandbox,
 } = require(path.join(ROOT, 'server/helpers/agent/os-sandbox.js'));
@@ -42,9 +43,26 @@ test('P2-1① child-env-sanitizer 剥离 _PAT/PGPASS/_DSN/COOKIE/AUTH/_PEM/BEARE
   );
 });
 
-test('P2-1② detectOsSandbox / wrapInvocationWithOsSandbox 无二进制时 fail-closed', () => {
+test('P2-1② detectOsSandbox / resolveOsSandboxConfig / wrapInvocationWithOsSandbox 默认开、=0 回退、无二进制规则', () => {
   const none = detectOsSandbox({ platform: 'win32', existsSync: () => true });
   assert.equal(none.kind, 'none');
+
+  assert.deepEqual(
+    resolveOsSandboxConfig({}, {}, { platform: 'darwin', existsSync: (p) => p === '/usr/bin/sandbox-exec' }),
+    { enabled: true, mode: 'default', enforce: false },
+  );
+  assert.deepEqual(
+    resolveOsSandboxConfig({ PETRI_OS_SANDBOX: '0' }, {}, { platform: 'darwin', existsSync: () => true }),
+    { enabled: false, mode: 'off', enforce: false },
+  );
+  assert.deepEqual(
+    resolveOsSandboxConfig({}, {}, { platform: 'win32', existsSync: () => false }),
+    { enabled: false, mode: 'unavailable', enforce: false },
+  );
+  assert.deepEqual(
+    resolveOsSandboxConfig({ PETRI_OS_SANDBOX: '1' }, {}, { platform: 'win32', existsSync: () => false }),
+    { enabled: true, mode: 'enforce', enforce: true },
+  );
 
   const wrapped = wrapInvocationWithOsSandbox(
     { executable: 'sh', args: ['-c', 'echo hi'] },

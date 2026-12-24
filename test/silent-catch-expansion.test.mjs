@@ -44,8 +44,12 @@ test('A1 扩面：18 文件无裸 catch，A 类 fail-soft 注释留因在场', (
 });
 
 test('A1 扩面：台账回写 + 证据落盘', () => {
-  const audit = read('docs/AUDIT-LOG.md');
-  assert.match(audit, /\| ✅ \| 2026-12-21 \| \*\*PHASE3-A1-SILENT-CATCH/, 'AUDIT-LOG 收口行在场');
+  const archiveDir = path.join(ROOT, 'docs/archive/checkpoints');
+  const audit = [
+    read('docs/AUDIT-LOG.md'),
+    ...fs.readdirSync(archiveDir).filter((f) => f.endsWith('.md')).map((f) => read(`docs/archive/checkpoints/${f}`)),
+  ].join('\n');
+  assert.match(audit, /\| ✅ \| 2026-12-21 \| \*\*PHASE3-A1-SILENT-CATCH/, 'AUDIT-LOG（含压缩归档）收口行在场');
   for (const f of ['REPORT.md', 'silent-catch-gate.txt']) {
     assert.ok(exists(`acceptance/a1-silent-catch-expansion-2026-12-21/${f}`), `证据 ${f} 在场`);
   }

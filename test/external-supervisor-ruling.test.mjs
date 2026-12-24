@@ -44,5 +44,10 @@ test('A5 裁决：living plan / CLOSING-PLAN P3-4 / backlog 状态归位', () =>
   assert.equal(/P3-4 \| A5 外部监督器 U 类 \| 复核：[^\n]*pending_user_ruling（2026-11-25，未开工）/.test(closing), false, 'CLOSING-PLAN P3-4 不再标未开工');
   assert.match(closing, /P3-4 \| A5 外部监督器 U 类 \| 已收口（2026-12-21 owner「选 C」）/);
   assert.match(read('docs/pending-work-backlog.md'), /2026-12-21 owner「选 C」记录/);
-  assert.match(read('docs/AUDIT-LOG.md'), /\| ✅ \| 2026-12-21 \| \*\*A5 外部监督器裁决落档/);
+  const archiveDir = path.join(ROOT, 'docs/archive/checkpoints');
+  const audit = [
+    read('docs/AUDIT-LOG.md'),
+    ...fs.readdirSync(archiveDir).filter((f) => f.endsWith('.md')).map((f) => read(`docs/archive/checkpoints/${f}`)),
+  ].join('\n');
+  assert.match(audit, /\| ✅ \| 2026-12-21 \| \*\*A5 外部监督器裁决落档/);
 });

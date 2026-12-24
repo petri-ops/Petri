@@ -3,9 +3,10 @@
 /**
  * P2-1: OS-level subprocess sandbox wrapper (macOS Seatbelt / Linux bwrap).
  *
- * Opt-in via PETRI_OS_SANDBOX=1 so existing unrestricted user workflows and
- * prior rulings stay untouched; when enabled, fails closed if no OS sandbox
- * binary is present. Zero new dependencies.
+ * 2026-12-23 用户裁决（「行」）：macOS Seatbelt / Linux bwrap 默认开启；
+ * 显式设 PETRI_OS_SANDBOX=0/off/false 可回退关闭。Windows 或缺 bwrap 的
+ * Linux 在未显式开启时优雅降级不阻断；显式 PETRI_OS_SANDBOX=1 时 fail-closed。
+ * Zero new dependencies.
  */
 
 const fs = require('node:fs');
@@ -66,6 +67,24 @@ function buildSeatbeltProfile({ workspaceRoot, tempDir = os.tmpdir(), allowNetwo
   return rules.join('\n');
 }
 
+/** @param {NodeJS.ProcessEnv} [env] @param {{ osSandbox?: boolean }} [ctx] @param {{ platform?: NodeJS.Platform, existsSync?: typeof fs.existsSync }} [opts] */
+function resolveOsSandboxConfig(env = process.env, ctx = {}, opts = {}) {
+  const raw = env && typeof env.PETRI_OS_SANDBOX === 'string'
+    ? env.PETRI_OS_SANDBOX.trim().toLowerCase()
+    : '';
+  if (raw === '0' || raw === 'off' || raw === 'false') {
+    return { enabled: false, mode: 'off', enforce: false };
+  }
+  if (raw === '1' || raw === 'on' || raw === 'true' || raw === 'enforce' || (ctx && ctx.osSandbox === true)) {
+    return { enabled: true, mode: 'enforce', enforce: true };
+  }
+  const backend = detectOsSandbox(opts);
+  if (backend.kind !== 'none' && backend.binary) {
+    return { enabled: true, mode: 'default', enforce: false };
+  }
+  return { enabled: false, mode: 'unavailable', enforce: false };
+}
+
 function wrapInvocationWithOsSandbox(invocation, opts = {}) {
   if (!opts.enabled) return invocation;
   const backend = detectOsSandbox({ platform: opts.platform, existsSync: opts.existsSync });
@@ -111,6 +130,7 @@ function wrapInvocationWithOsSandbox(invocation, opts = {}) {
 module.exports = {
   SEATBELT_BIN,
   detectOsSandbox,
+  resolveOsSandboxConfig,
   buildSeatbeltProfile,
   wrapInvocationWithOsSandbox,
 };

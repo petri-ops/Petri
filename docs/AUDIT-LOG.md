@@ -79,27 +79,16 @@
 | 状态 | 日期 | 事项 | 处置边界 |
 | --- | --- | --- | --- | --- |
 
-| ✅ | 2026-12-22 | **W4/W5 detect-object-injection 分诊 + closeout 总检**：W4 22 文件 / 264 处改 Map/自有键守卫（production warnings 1293→1029，total 1580）；W5 closeout 37/37 门禁 + 7/7 报告 PASS；4 项既有红清零（A3-D1 guard 纯模块、BLOCK-477 锚点、KR-03 perf coreSha、vendor-layout 字面量）+ code-size 基线重锚；证据 `acceptance/lint-oi-triage-2026-12-22/`；待裁决：W4b 续否 / push 本地领先提交（现读 `git rev-list --count origin/main..HEAD`）。 | plan=本条目 | W4-W5-LINT-OI-CLOSEOUT-2026-12-22 / COMPLETED |
 
-| ✅ | 2026-12-22 | **LARGE-FILE-OPT W2 收尾止损（wave-2 收尾 · C 类 4 止损接受）**：余 4 个 C 类单巨型函数（`src/main.js` 1037 / `agent-runner.js` 972 / `loop-orchestrator.js` 959 / `run-plugin-script.js` 912）止损接受不拆；台账 128 = 26 拆分 + 4 止损 + 23 CSS + 75 观察 / 待续 0；`STOP-LOSS.md` 落档；HK-01 5/5 + docs:check/reconcile + ui:audit:check + hygiene:check + closeout 全绿；零产品代码、零新依赖；证据 `acceptance/large-file-opt-2026-12-22/`。 | plan=本条目 | LARGE-FILE-OPT-W2-CLOSEOUT-2026-12-22 / COMPLETED |
 
-| ✅ | 2026-12-22 | **LARGE-FILE-OPT W2C-2（wave-2c · RightFileTree 1079→444）**：三面 hooks（data 247 / ops 284 / tabs 221）+ 顶栏/关闭确认弹层 2 子组件；台账 26 拆分 / 4 余 wave-2（C 类 4）/ 62 新模块；HK-01 5/5 + vitest 150/150 + checkjs 1650/1663 + lint ledger + closeout 全绿；证据 `acceptance/large-file-opt-2026-12-22/`。 | plan=本条目 | LARGE-FILE-OPT-W2C-2 / COMPLETED |
 
-| ✅ | 2026-12-22 | **LARGE-FILE-OPT W2C-1（wave-2c · SvgEditorViewer 1727→642）**：helpers/useSvgEditorDocument/useSvgEditorRevisions/useSvgEditorGradient/useSvgEditorExport/useSvgEditorSelectionActions + SvgEditorStageBars/SvgEditorToolbar/SvgEditorLayersPanel/SvgEditorInspectorPanel 共 10 模块；台账 25 拆分 / 5 余 wave-2（B 类 1 + C 类 4）/ 57 新模块；HK-01 5/5 + vitest 93/93 + checkjs 1650/1663 + lint ledger + closeout 全绿；证据 `acceptance/large-file-opt-2026-12-22/`。 | plan=本条目 | LARGE-FILE-OPT-W2C-1 / COMPLETED |
 
-| ✅ | 2026-12-22 | **LARGE-FILE-OPT W2B 续波（大文件拆分 wave-2b · A 类 11 文件）**：后端 7（artifact-profiles 701→441 / result-contracts 721→524 / result-selection-tools 742→617 / agent-loop-control 713→586 / registry 703→583 / learning 1256→676 / knowledge-space 880→655）+ 前端 4（SvgEditorCanvas 747→649 / WorkspaceFilePreview 727→665 / LeftPanel 977→525 / Model3DSurface 922→676）；新增 23 模块（全部 <700，最大 603）；台账 24 拆分 / 6 余 wave-2（B 类 2 + C 类 4）；HK-01 5/5 + 定向测试 + checkjs 1650/1663 + lint ledger + knip + code-size 基线 37 文件 28,528 行 + closeout 全绿；证据 `acceptance/large-file-opt-2026-12-22/`。 | plan=本条目 | LARGE-FILE-OPT-W2B-2026-12-22 / COMPLETED |
 
-| ✅ | 2026-12-22 | **HANDOFF-AUTO-2026-12-22 收口（收口自动交接）**：`scripts/handoff-auto.mjs` 挂 `npm run closeout` 末尾自动重写 `docs/handoff-current.md`（最近完成/活跃计划未完成项/最近提交；幂等）；skill/checklist 补 `handoff:auto`；HK-01 5/5 + closeout 全绿；证据 `acceptance/handoff-auto-2026-12-22/`。 | plan=本条目 | HANDOFF-AUTO-2026-12-22 / COMPLETED |
 
-| ✅ | 2026-12-22 | **HANDOFF-2026-12-22 交接文档落档**：`docs/handoff-2026-12-22.md`（registry active + README 入口）；覆盖现状、wave-2 剩余 17 文件分类、每批收口流程、命令/踩坑、最小启动提示词。 | plan=本条目 | HANDOFF-2026-12-22 / COMPLETED（DOC-REGISTRY 已标 completed；由 handoff-current.md 自动交接） |
 
-| ✅ | 2026-12-22 | **LARGE-FILE-OPT W2A 续波（wave-2a · 2/19）**：`svg-ops.js` 800→461（+svg-parse 383）；`methods-export.js` 730→71（+pack/methods-export-report 681）；台账 13 拆分 / 17 余 wave-2；HK-01 5/5 + 定向 47/47 + closeout 全绿；证据 `acceptance/large-file-opt-2026-12-22/`。 | plan=本条目 | LARGE-FILE-OPT-W2A-2026-12-22 / COMPLETED |
 
-| ✅ | 2026-12-22 | **ROOT-LAYOUT-2026-12-22 收口（根目录归类 P0+P1）**：P0 根 `model3d/`→`resources/model3d/samples/`、根 `data/decision-config.json` 归档移除（dev 默认落 `.petri-dev-user-data/data`）；P1 `icons/`→`build/icons/` 并同步全部引用；`test/`/`evals/`/`sidecars/`/`resources/` 保留；HK-01 4/4 + 回归 100/100 + closeout 全绿；证据 `acceptance/root-layout-2026-12-22/`。 | plan=本条目 | ROOT-LAYOUT-2026-12-22 / COMPLETED |
 
-| ✅ | 2026-12-22 | **LARGE-FILE-OPT-2026-12-22 收口（大文件拆分 wave-1）**：全量 128 个 >500 行盘点；11 个 >700 行文件拆到 <700（新增 22 模块最大 521）；19 wave-2 / 23 CSS 保留 / 75 观察；HK-01 5/5 + 前端 106/106 + checkjs 1650/1663 + code-size 基线 61→50 文件 / 50,065→39,147 行 + closeout 全绿；证据 `acceptance/large-file-opt-2026-12-22/`。 | plan=本条目 | LARGE-FILE-OPT-2026-12-22 / COMPLETED |
 
-| ✅ | 2026-12-22 | **CODE-VOLUME-PHASE2-2026-12-22 收口（历史资产清理 9 文件 · 轻量包）**：owner 选 C → 先归档（tar.gz 41,008 B + manifest 9 条 sha256/git blob/恢复命令，基线 12cf2ab39）→ 删除 9 个非活跃文件（3,347 行）；impact-map 同步 3 规则 + 新增本包规则（509 规则）；HK-01 5/5（红→绿）+ 定向 61 tests 60 pass/1 skip + closeout 全绿；历史台账行不改写；证据 `acceptance/code-volume-phase2-2026-12-22/`。 | plan=本条目 | CODE-VOLUME-PHASE2-2026-12-22 / COMPLETED |
 
 
 

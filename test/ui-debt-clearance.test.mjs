@@ -51,8 +51,12 @@ test('PHASE2 实机证据：flow ui-debt-live 11/11 + 截图 + 证据在盘', ()
 });
 
 test('PHASE2 台账回写 + 证据落盘', () => {
-  const audit = read('docs/AUDIT-LOG.md');
-  assert.match(audit, /\| ✅ \| 2026-12-21 \| \*\*PHASE2-UI-DEBT/, 'AUDIT-LOG 收口行在场');
+  const archiveDir = path.join(ROOT, 'docs/archive/checkpoints');
+  const audit = [
+    read('docs/AUDIT-LOG.md'),
+    ...fs.readdirSync(archiveDir).filter((f) => f.endsWith('.md')).map((f) => read(`docs/archive/checkpoints/${f}`)),
+  ].join('\n');
+  assert.match(audit, /\| ✅ \| 2026-12-21 \| \*\*PHASE2-UI-DEBT/, 'AUDIT-LOG（含压缩归档）收口行在场');
   const plan = read('docs/remaining-work-closing-plan-2026-12-21.md');
   assert.match(plan, /Phase 2 · UI 债清零（已完成）|Phase 2 完成/, 'CLOSING-PLAN 记录 Phase 2 完成');
 });

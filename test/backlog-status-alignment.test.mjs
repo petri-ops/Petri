@@ -66,8 +66,12 @@ test('HK-01 执行建议第 1 条销号 + §A2/§B 滞后词只登记不改判',
 });
 
 test('HK-01 台账回写 + 证据落盘', () => {
-  const audit = read('docs/AUDIT-LOG.md');
-  assert.match(audit, /\| ✅ \| 2026-12-21 \| \*\*D-CLASS-MECHANICAL-REALIGN-2026-12-20 收口/, 'AUDIT-LOG 收口行在场');
+  const archiveDir = path.join(ROOT, 'docs/archive/checkpoints');
+  const audit = [
+    read('docs/AUDIT-LOG.md'),
+    ...fs.readdirSync(archiveDir).filter((f) => f.endsWith('.md')).map((f) => read(`docs/archive/checkpoints/${f}`)),
+  ].join('\n');
+  assert.match(audit, /\| ✅ \| 2026-12-21 \| \*\*D-CLASS-MECHANICAL-REALIGN-2026-12-20 收口/, 'AUDIT-LOG（含压缩归档）收口行在场');
   const registry = JSON.parse(read('docs/DOC-REGISTRY.json'));
   const handoff = registry.documents.find((d) => d.id === 'NEXT-PHASE-PROMPT-2026-12-20');
   assert.equal(handoff?.status, 'completed', 'next-phase-e2e-prompt-2026-12-20 已翻 completed');
