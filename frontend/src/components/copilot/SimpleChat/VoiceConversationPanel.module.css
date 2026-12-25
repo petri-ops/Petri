@@ -1,4 +1,4 @@
-/* UI-800 — 独立语音对话浮层面板：锚定 .sc-input-area 顶缘居中输入框正上方，不挡右侧工作栏 */
+/* UI-800 / UI-801 — 独立语音对话浮层面板：锚定 .sc-input-area 顶缘居中收窄，主次分明且不挡右栏 */
 
 .panel {
   position: absolute;
@@ -6,7 +6,7 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: var(--petri-z-dropdown);
-  width: min(100%, var(--sc-composer-width, 560px), 980px);
+  width: min(360px, 90%);
   max-height: var(--voice-panel-max-h, 46vh);
   display: flex;
   flex-direction: column;
@@ -21,7 +21,7 @@
 
 .panelCollapsed {
   width: auto;
-  max-width: min(100%, var(--sc-composer-width, 560px));
+  max-width: min(300px, 90%);
   border-radius: var(--petri-radius-pill);
 }
 

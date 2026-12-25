@@ -136,4 +136,42 @@ describe('useVoiceReplySpeaker（第 2A 步：按句朗读与开口停播）', (
     expect(spoken[2]).toContain('第三句');
     expect(spoken[3]).toContain('第四句');
   });
+
+  it('UI-801：出现 --- 分隔线时仅完整朗读总结段，跳过 --- 后的屏幕细节', async () => {
+    class FakeAudio {
+      currentTime = 0;
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      play = vi.fn(() => {
+        Promise.resolve().then(() => { this.onended?.(); }).catch(() => {});
+        return Promise.resolve();
+      });
+      pause = vi.fn();
+    }
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      blob: () => Promise.resolve(new Blob([new Uint8Array(128)], { type: 'audio/wav' })),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('Audio', FakeAudio);
+    vi.stubGlobal('URL', {
+      createObjectURL: vi.fn(() => 'blob:mock-tts'),
+      revokeObjectURL: vi.fn(),
+    });
+
+    renderHook(() => useVoiceReplySpeaker({
+      enabled: true,
+      runKey: 'c1:u5',
+      text: '总结一下，三个服务都正常。\n\n---\n- Vite 200\n- Backend ok\n- Electron online',
+      streaming: true,
+    }));
+
+    for (let i = 0; i < 10; i += 1) {
+      await act(async () => { await Promise.resolve(); });
+    }
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const body = (fetchMock.mock.calls[0]?.[1] as RequestInit).body;
+    const parsed = JSON.parse(typeof body === 'string' ? body : '{}') as { text?: string };
+    expect(parsed.text).toBe('总结一下，三个服务都正常。');
+  });
 });

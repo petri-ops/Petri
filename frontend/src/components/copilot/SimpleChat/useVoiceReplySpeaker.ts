@@ -13,6 +13,22 @@ import { extractSpeakableSentences } from './speechSentenceQueue';
 import { registerPlaybackStopper } from './voicePlaybackController';
 
 const MAX_TTS_CHUNK_CHARS = 500;
+const SPOKEN_SUMMARY_HR_RE = /\r?\n[ \t]*---+[ \t]*(?:\r?\n|$)/u;
+const PENDING_HR_TAIL_RE = /\r?\n[ \t]*-{1,2}$/u;
+
+function resolveSpokenSummary(raw: string, streaming: boolean): { source: string; isFinal: boolean } {
+  const hrMatch = SPOKEN_SUMMARY_HR_RE.exec(raw);
+  if (hrMatch) {
+    return { source: raw.slice(0, hrMatch.index), isFinal: true };
+  }
+  if (streaming) {
+    const pendingMatch = PENDING_HR_TAIL_RE.exec(raw);
+    if (pendingMatch) {
+      return { source: raw.slice(0, pendingMatch.index), isFinal: false };
+    }
+  }
+  return { source: raw, isFinal: !streaming };
+}
 
 function splitForTtsLimit(sentence: string): string[] {
   const trimmed = sentence.trim();
@@ -201,9 +217,11 @@ export function useVoiceReplySpeaker({
       if (!streaming) return;
     }
 
-    // UI-800：移除旧的 2 句 / 90 字硬截断，完整按句排队朗读；仅对超长无标点单句按
-    // ≤500 字切块对齐后端 local-tts.js 600 字单次上限。可随时点「停播」或开启下一轮中断。
-    const { sentences, nextOffset } = extractSpeakableSentences(text, offsetRef.current, !streaming);
+    // UI-800 / UI-801：单次生成双通道（`口语总结\n---\n屏幕细节`）——完整朗读 --- 之前的总结，
+    // 跳过 --- 之后的参考细节（零额外大模型总结延迟与 token）；无 --- 时整段按句播报，
+    // 超长无标点单句按 ≤500 字切块对齐后端 local-tts.js 600 字单次上限。
+    const { source: spokenSource, isFinal } = resolveSpokenSummary(text, streaming);
+    const { sentences, nextOffset } = extractSpeakableSentences(spokenSource, offsetRef.current, isFinal);
     offsetRef.current = nextOffset;
     const accepted: string[] = [];
     for (const sentence of sentences) {

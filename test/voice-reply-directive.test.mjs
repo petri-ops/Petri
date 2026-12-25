@@ -19,6 +19,7 @@ test('UI-797：非语音回合原样返回，语音回合追加短口语约束�
   const voiced = appendVoiceReplyDirective(base, { voiceReplyMode: true });
   assert.ok(voiced.startsWith(base));
   assert.match(voiced, /1 到 2 句短话/);
+  assert.match(voiced, /---/);
   assert.match(voiced, /保留完整项目上下文/);
   assert.match(voiced, /安全审批边界/);
 });
