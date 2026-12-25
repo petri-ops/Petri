@@ -11,3 +11,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-22T12:05:55.607Z -->
 最后更新：2026-12-22（✅ **ROOT-LAYOUT-2026-12-22 收口（根目录架构归类 P0+P1 · 轻量包）**：P0 根 `model3d/` 2 样本 → `resources/model3d/samples/`；根 `data/decision-config.json` 归档至 `acceptance/root-layout-2026-12-22/archive/` 后移除，`decision-config.js` 默认落 `.petri-dev-user-data/data`；P1 `icons/` → `build/icons/`（打包目标仍 `Resources/icons/`）并同步 electron-builder/afterPack/desktop-shell/_window-create/测试/影响图（`icons/**`→`build/icons/**`）；`test/`/`evals/`/`sidecars/`/`resources/` 保留；HK-01 `test/root-layout.test.mjs` 4/4 + 回归 100/100 + closeout 全绿；证据 `acceptance/root-layout-2026-12-22/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-25T00:47:49.503Z -->
+最后更新：2026-12-22（✅ **LARGE-FILE-OPT W2A 续波（大文件拆分 wave-2a · 2 文件）**：`svg-ops.js` 800→461（+svg-parse 383）；`methods-export.js` 730→71（+pack/methods-export-report 681）；台账 128 基线 / 13 拆分 / 17 余 wave-2；HK-01 5/5 + 相关测试 47/47 + checkjs 1650/1663 + code-size 基线 48 文件 37,617 行 + closeout 全绿；证据 `acceptance/large-file-opt-2026-12-22/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
