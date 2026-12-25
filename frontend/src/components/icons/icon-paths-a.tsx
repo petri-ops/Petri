@@ -12,6 +12,17 @@ export const ICON_PATHS_A: Partial<Record<IconName, React.ReactNode>> = {
       <line x1="8" y1="22" x2="16" y2="22" />
     </>
   ),
+  // Audio lines — 免按键语音模式开关（UI-793）
+  'audio-lines': (
+    <>
+      <path d="M2 10v3" />
+      <path d="M6 6v11" />
+      <path d="M10 3v18" />
+      <path d="M14 8v7" />
+      <path d="M18 5v13" />
+      <path d="M22 10v3" />
+    </>
+  ),
   // Search — magnifying glass
   search: (
     <>

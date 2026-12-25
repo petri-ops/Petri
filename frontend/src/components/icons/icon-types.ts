@@ -1,6 +1,7 @@
 // IconName — shared icon name union (extracted from Icon.tsx, 2026-12-22)
 export type IconName =
   | 'mic'
+  | 'audio-lines'
   | 'search'
   | 'user'
   | 'book'
