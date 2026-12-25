@@ -83,24 +83,34 @@ function normalizeProjectId(value) {
   return value == null || String(value).trim() === '' ? null : String(value);
 }
 
+function classifyExecFailure(obj, snippet) {
+  if (!Number.isInteger(obj.exitCode) || obj.exitCode === 0) return '';
+  if (/no such file or directory|\bENOENT\b/i.test(snippet)) return 'missing_file';
+  if (/Traceback \(most recent call last\)|SyntaxError:|TypeError:|ReferenceError:|ModuleNotFoundError:/i.test(snippet)) return 'script_error';
+  return `command_exit_${obj.exitCode}`;
+}
+
 function extractIncidentDetail(envelope, result) {
   const rawReason = envelope && envelope.terminationReason ? String(envelope.terminationReason) : '';
   const isGeneric = !rawReason || rawReason === 'handler_error' || rawReason === 'error' || rawReason === 'tool_error';
   const obj = result && typeof result === 'object' ? result : null;
+  const snippet = obj && (
+    (typeof obj.message === 'string' && obj.message.trim())
+    || (typeof obj.errorMessage === 'string' && obj.errorMessage.trim())
+    || (typeof obj.stderr === 'string' && obj.stderr.trim())
+    || (typeof obj.stdout === 'string' && obj.stdout.trim())
+    || ''
+  );
+  const isExecTool = Boolean(envelope && (envelope.tool === 'workspace_exec' || envelope.tool === 'workspace_exec_background'));
   const specificCode = obj && (
     (typeof obj.error === 'string' && obj.error && obj.error !== 'handler_error' ? obj.error : '')
     || (typeof obj.code === 'string' && obj.code && obj.code !== 'handler_error' ? obj.code : '')
     || (obj.osSandboxHint ? 'os_sandbox_denied' : '')
     || (obj.commandNotFoundHint ? 'command_not_found' : '')
     || (obj.timedOut === true ? 'timeout' : '')
+    || (isExecTool ? classifyExecFailure(obj, snippet) : '')
   );
   const errorCode = isGeneric && specificCode ? specificCode : (rawReason || specificCode || (envelope && envelope.status) || 'unknown_error');
-  const snippet = obj && (
-    (typeof obj.message === 'string' && obj.message.trim())
-    || (typeof obj.errorMessage === 'string' && obj.errorMessage.trim())
-    || (typeof obj.stderr === 'string' && obj.stderr.trim())
-    || ''
-  );
   const detail = snippet ? `${errorCode}: ${snippet.replace(/\s+/g, ' ').slice(0, 160)}` : errorCode;
   return { errorCode, message: detail };
 }
@@ -114,9 +124,10 @@ function appendTrace(envelope, args, result, ctx) {
     contract: summarizeToolContract(envelope.tool),
   });
   // EVO-1 Observe — 工具失败旁路（保留底层真实 errorCode 与摘要，避免全压扁成 handler_error；
-  // message 交 incident-log 脱敏；fail-soft 不阻断工具结果回灌）。
+  // 跳过用户主动取消 request_canceled/tool_cancelled；message 交 incident-log 脱敏；fail-soft 不阻断工具结果回灌）。
   if (envelope && (envelope.status === 'error' || envelope.status === 'denied')) {
     const incident = extractIncidentDetail(envelope, result);
+    if (/^(request_canceled|tool_cancelled)$/i.test(incident.errorCode)) return;
     recordIncident({
       source: 'tool_failure',
       errorCode: incident.errorCode,

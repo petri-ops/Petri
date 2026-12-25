@@ -74,7 +74,7 @@ function issuedExecOpts(testCtx) {
 
 function recordToolFailure(tool, rawResult, conversationId) {
   const reason = (rawResult && (rawResult.error || rawResult.code)) || 'handler_error';
-  const detail = extractIncidentDetail({ status: 'error', terminationReason: reason }, rawResult);
+  const detail = extractIncidentDetail({ status: 'error', tool, terminationReason: reason }, rawResult);
   recordIncident({
     source: 'tool_failure',
     errorCode: detail.errorCode,
@@ -232,4 +232,32 @@ test('file-tools 真实错误码 overwrite_required 与 content_conflict 均归�
   assert.equal(byFp.get('fp_cc').faultFamily, 'stale_file_sha256');
   assert.match(byFp.get('fp_ow').action, /expectedSha256/);
   assert.match(byFp.get('fp_cc').action, /expectedSha256/);
+});
+
+test('workspace_exec 非零退出保留分类与 stdout，ENOENT 归 missing_path，取消噪声不进 lesson，scheduleAutoDistill 节流生效', async () => {
+  const { distillLessons } = require_(path.join(ROOT, 'server/domain/lesson-distiller.js'));
+  const execMissing = recordToolFailure('workspace_exec', { ok: false, exitCode: 1, stderr: 'ls: foo: No such file or directory' }, 'c_mf');
+  assert.equal(execMissing.errorCode, 'missing_file');
+  const execPy = recordToolFailure('workspace_exec', { ok: false, exitCode: 1, stderr: 'Traceback (most recent call last): ModuleNotFoundError: No module named x' }, 'c_py');
+  assert.equal(execPy.errorCode, 'script_error');
+  const execStdout = recordToolFailure('workspace_exec', { ok: false, exitCode: 2, stderr: '', stdout: 'lint failed: 3 errors' }, 'c_out');
+  assert.equal(execStdout.errorCode, 'command_exit_2');
+  assert.match(execStdout.message, /lint failed/);
+
+  const lessons = distillLessons([
+    { fingerprint: 'fp_enoent', source: 'tool_failure', error_code: 'ENOENT', tool: 'workspace_read', normalized: 'ENOENT: no such file', conversation_id: 'c1', created_at: '2026-12-25T00:00:00Z' },
+    { fingerprint: 'fp_enoent', source: 'tool_failure', error_code: 'ENOENT', tool: 'workspace_read', normalized: 'ENOENT: no such file', conversation_id: 'c2', created_at: '2026-12-25T00:01:00Z' },
+    { fingerprint: 'fp_cancel', source: 'tool_failure', error_code: 'request_canceled', tool: 'workspace_search', normalized: 'request_canceled', conversation_id: 'c1', created_at: '2026-12-25T00:02:00Z' },
+    { fingerprint: 'fp_exec_old', source: 'tool_failure', error_code: 'handler_error', tool: 'workspace_exec', normalized: 'handler_error: Traceback (most recent call last): boom', conversation_id: 'c1', created_at: '2026-12-25T00:03:00Z' },
+  ]);
+  const byFp = new Map(lessons.map((l) => [l.sourceFingerprint, l]));
+  assert.equal(byFp.has('fp_cancel'), false, '取消噪声不得进 lesson');
+  assert.equal(byFp.get('fp_enoent').faultFamily, 'missing_path');
+  assert.match(byFp.get('fp_enoent').title, /workspace_read/);
+  assert.equal(byFp.get('fp_exec_old').faultFamily, 'command_failed');
+
+  assert.equal(loop.scheduleAutoDistill({ sqlite, dataDir, minIntervalMs: 60_000 }), true);
+  assert.equal(loop.scheduleAutoDistill({ sqlite, dataDir, minIntervalMs: 60_000 }), false, '并发/节流窗口内应跳过');
+  await new Promise((resolve) => setTimeout(resolve, 40));
+  assert.equal(loop.scheduleAutoDistill({ sqlite, dataDir, minIntervalMs: 60_000 }), false, '节流窗口内不重复触发');
 });

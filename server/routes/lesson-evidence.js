@@ -11,15 +11,17 @@ module.exports = function registerLessonEvidenceRoutes(app) {
   app.get('/api/harness/lesson-evidence', (_req, res) => {
     try {
       const lessons = db.prepare(
-        `SELECT id, source_fingerprint, title, scope, status, confidence,
-                occurrences_before, occurrences_after, created_at, last_seen_at
+        `SELECT id, source_fingerprint, title, action, scope, status, confidence,
+                evidence, occurrences_before, occurrences_after, created_at, last_seen_at
          FROM lessons ORDER BY last_seen_at DESC LIMIT 200`
       ).all();
+      const incidentRow = db.prepare('SELECT COUNT(*) AS count FROM incidents').get();
+      const incidentCount = incidentRow ? Number(incidentRow.count) || 0 : 0;
       const incidentTrend = db.prepare(
         `SELECT date(created_at) AS day, COUNT(*) AS count
          FROM incidents GROUP BY day ORDER BY day ASC`
       ).all();
-      res.json({ ok: true, lessons, incidentTrend });
+      res.json({ ok: true, lessons, incidentCount, incidentTrend });
     } catch (e) {
       res.status(500).json({ ok: false, error: e.message });
     }

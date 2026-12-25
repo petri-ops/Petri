@@ -29,21 +29,49 @@
   align-items: flex-end;
   gap: var(--petri-space-1);
   height: calc(var(--petri-space-8) * 2);
+  padding: var(--petri-space-2) var(--petri-space-2) 0;
+  border-bottom: 1px solid var(--petri-border-card);
 }
 
 .bar {
   flex: 1 1 0;
   min-width: var(--petri-space-1);
-  background: var(--petri-bg-hover);
-  border-radius: var(--petri-radius-sm);
+  min-height: 2px;
+  background: var(--petri-border-strong);
+  border-radius: var(--petri-radius-sm) var(--petri-radius-sm) 0 0;
+}
+
+.bar:hover {
+  background: var(--petri-text-secondary);
 }
 
 .row {
   display: flex;
   justify-content: space-between;
-  gap: var(--petri-space-2);
+  align-items: flex-start;
+  gap: var(--petri-space-3);
+  min-width: 0;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .title { color: var(--petri-text); }
 
-.status { color: var(--petri-text-muted); }
+.detail {
+  color: var(--petri-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  flex-shrink: 0;
+  color: var(--petri-text-muted);
+  white-space: nowrap;
+}

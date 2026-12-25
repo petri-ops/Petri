@@ -21,15 +21,19 @@ describe('LessonEvidencePanel', () => {
   it('只读渲染频率曲线与状态，不提供写操作', async () => {
     lessonEvidence.mockResolvedValue({
       ok: true,
+      incidentCount: 10,
       lessons: [{
         id: 1, source_fingerprint: 'fp', title: '工具名纠错', scope: 'auto',
         status: 'active', confidence: 0.8, occurrences_before: 1, occurrences_after: 5,
+        evidence: JSON.stringify(['fingerprint=fp|at=2026-01-01T00:00:00Z|conv=c1|ENOENT: file missing']),
         created_at: '2026-01-01', last_seen_at: '2026-01-02',
       }],
       incidentTrend: [{ day: '2026-01-01', count: 3 }, { day: '2026-01-02', count: 7 }],
     });
     render(<LessonEvidencePanel />);
     await waitFor(() => expect(screen.getByTestId('lesson-evidence-curve')).toBeTruthy());
+    expect(screen.getByTestId('lesson-evidence-panel').textContent).toContain('10 条异常 / 1 条经验（0 待人工审）');
+    expect(screen.getByTestId('lesson-evidence-panel').textContent).toContain('ENOENT: file missing');
     expect(screen.getByTestId('lesson-status-1').textContent).toContain('active');
     expect(screen.queryByRole('button')).toBeNull();
   });

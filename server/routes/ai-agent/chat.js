@@ -401,6 +401,18 @@ module.exports = {
               try { aiTaskConcurrencyRelease(userId, taskId); } catch { /* fail-soft: best-effort optional lookup/cleanup/log on chat path */ }
             }).finally(() => {
               try { agentTaskLifecycle.unregisterAgentTaskOwner(taskId); } catch { /* fail-soft: best-effort optional lookup/cleanup/log on chat path */ }
+              // 主任务终态节流异步蒸馏 incidents → lessons + pending_approval 候选（零自动发布）。
+              if (wantKind === 'primary') {
+                try {
+                  const dataDir = process.env.PETRI_LOCAL_DATA_DIR
+                    || process.env.LOCAL_DATA_DIR
+                    || require('path').join(require('os').homedir(), 'Documents', 'Petri-Local');
+                  require('../../helpers/learning/learning-loop').scheduleAutoDistill({
+                    sqlite: dbMod.getDatabase(),
+                    dataDir,
+                  });
+                } catch { /* fail-soft: 自动蒸馏不影响任务收尾 */ }
+              }
             });
             return loopPromise;
           })();

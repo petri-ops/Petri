@@ -23,11 +23,14 @@ const LESSON_LIMITS = Object.freeze({
  * - ack（require_user）：需用户裁决的改进卡
  * - draft（block）：只出草案，永不自动执行
  */
+/** @type {ReadonlyArray<readonly [RegExp, string, string]>} */
 const ERROR_SCOPE_RULES = Object.freeze([
   [/requires_sha256|sha256_mismatch|expected_sha256_required|overwrite_required|content_conflict/i, 'auto', 'stale_file_sha256'],
   [/os_sandbox|sandbox_denied|operation_not_permitted/i, 'ack', 'os_sandbox_boundary'],
   [/command_not_found|missing_binary/i, 'auto', 'missing_binary'],
+  [/enoent|file_not_found|missing_file|no such file/i, 'auto', 'missing_path'],
   [/timedout|timeout/i, 'auto', 'transient_timeout'],
+  [/command_exit_\d+|script_error|traceback \(most recent call last\)|modulenotfounderror/i, 'ack', 'command_failed'],
   [/unknown_tool|invalid_arguments|invalid_enum|required/i, 'auto', 'invalid_arguments'],
   [/stream_stalled|provider_retry|rate_limit|gateway/i, 'auto', 'transient_provider'],
   [/sse_|event_replay_failed|sse_task_read_failed|sse_poll_failed/i, 'auto', 'transient_runtime'],
@@ -40,7 +43,9 @@ const FAMILY_ACTIONS = Object.freeze({
   stale_file_sha256: '执行 workspace_write / workspace_replace 覆写前先调用 workspace_read 获取最新 expectedSha256',
   os_sandbox_boundary: '默认 OS 沙箱限制工作区外写盘与联网：优先改用工作区内路径，确需放开经用户确认设 PETRI_OS_SANDBOX_ALLOW_NETWORK=1 或 PETRI_OS_SANDBOX=0',
   missing_binary: '执行命令前确认可执行文件已安装，失败时优先使用 commandNotFoundHint 给出的候选脚本或路径',
+  missing_path: '访问文件前先用 workspace_list / workspace_find 确认路径存在，避免读取不存在或已清理的临时路径',
   transient_timeout: '命令或请求超时：缩短输入范围、传 yield_ms 转后台跟踪，或先排查慢步骤后再重试',
+  command_failed: '命令非零退出：先读取 stderr/stdout 诊断根因并修正参数或脚本，避免盲目重复同一命令',
   invalid_arguments: '调用工具前核对参数 schema（必填字段/枚举值/类型）；工具名不存在时读取 suggestions 改用确切名称',
   transient_provider: '上游模型抖动/限流：按有界退避重试或切换备用 profile，避免无界整轮重跑',
   transient_runtime: '运行时事件流异常：按 reasonCode 退避重连，终态错误明确回报用户',
@@ -66,12 +71,15 @@ function clusterIncidents(incidents = []) {
   const byFp = new Map();
   for (const row of Array.isArray(incidents) ? incidents : []) {
     if (!row || typeof row.fingerprint !== 'string' || !row.fingerprint) continue;
+    // 用户主动取消不属于故障，不聚类进自进化经验。
+    if (/^(request_canceled|tool_cancelled)$/i.test(String(row.error_code || ''))) continue;
     let c = byFp.get(row.fingerprint);
     if (!c) {
       c = {
         fingerprint: row.fingerprint,
         source: row.source || 'unknown',
         errorCode: row.error_code || null,
+        tool: row.tool || null,
         occurrences: 0,
         _convs: new Set(),
         _times: [],
@@ -79,6 +87,7 @@ function clusterIncidents(incidents = []) {
       };
       byFp.set(row.fingerprint, c);
     }
+    if (!c.tool && row.tool) c.tool = row.tool;
     c.occurrences += 1;
     if (row.conversation_id) c._convs.add(String(row.conversation_id));
     if (row.created_at) c._times.push(String(row.created_at));
@@ -105,6 +114,7 @@ function clusterIncidents(incidents = []) {
       fingerprint: c.fingerprint,
       source: c.source,
       errorCode: c.errorCode,
+      tool: c.tool,
       occurrences: c.occurrences,
       affectedConversations: c._convs.size,
       trend,
@@ -123,10 +133,13 @@ function clusterIncidents(incidents = []) {
  */
 function buildLesson(cluster = {}) {
   const code = cluster.errorCode || '';
+  const sampleText = Array.isArray(cluster.samples) && cluster.samples[0] && cluster.samples[0].normalized
+    ? String(cluster.samples[0].normalized)
+    : '';
   let scope = 'ack';
   let faultFamily = 'unknown_failure';
   for (const [re, sc, family] of ERROR_SCOPE_RULES) {
-    if (re.test(code) || re.test(cluster.source || '')) {
+    if (re.test(code) || re.test(cluster.source || '') || re.test(sampleText)) {
       scope = sc;
       faultFamily = family;
       break;
@@ -150,7 +163,7 @@ function buildLesson(cluster = {}) {
   return Object.freeze({
     id: `lesson_${cluster.fingerprint}`.slice(0, 64),
     sourceFingerprint: cluster.fingerprint,
-    title: `${faultFamily}：${cluster.source || 'failure'} 已出现 ${occurrences} 次`,
+    title: `${faultFamily}：${cluster.tool || cluster.source || 'failure'} 已出现 ${occurrences} 次`,
     action,
     scope,
     faultFamily,

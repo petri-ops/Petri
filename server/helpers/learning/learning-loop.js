@@ -412,6 +412,34 @@ function compareEvalReports(dataDir, versionA, versionB) {
   };
 }
 
+const AUTO_DISTILL_MIN_INTERVAL_MS = 30_000;
+let _lastAutoDistillAt = 0;
+let _autoDistillPending = false;
+
+/**
+ * 任务终态异步节流蒸馏（零自动发布：只更新 lessons 与 pending_approval 候选；fail-soft）。
+ * @param {{sqlite?: any, dataDir?: string, minIntervalMs?: number, limit?: number}} [options]
+ */
+function scheduleAutoDistill({ sqlite, dataDir, minIntervalMs = AUTO_DISTILL_MIN_INTERVAL_MS, limit = 500 } = {}) {
+  if (!sqlite || _autoDistillPending) return false;
+  const now = Date.now();
+  if (now - _lastAutoDistillAt < minIntervalMs) return false;
+  _autoDistillPending = true;
+  const timer = setTimeout(() => {
+    try {
+      _lastAutoDistillAt = Date.now();
+      const distilled = distillIncidentsToLessons({ sqlite, limit });
+      if (dataDir && Array.isArray(distilled.lessons) && distilled.lessons.length > 0) {
+        createImprovementCandidates({ dataDir, lessons: distilled.lessons });
+      }
+    } catch { /* fail-soft: 自动蒸馏失败不影响任务终态 */ } finally {
+      _autoDistillPending = false;
+    }
+  }, 0);
+  if (timer && typeof timer.unref === 'function') timer.unref();
+  return true;
+}
+
 module.exports = {
   LEARNING_LOOP_VERSION,
   DEFAULT_PRIVACY,
@@ -424,6 +452,7 @@ module.exports = {
   verifyPrivacyPromise,
   readIncidents,
   distillIncidentsToLessons,
+  scheduleAutoDistill,
   createImprovementCandidates,
   listCandidates,
   approveCandidate,

@@ -3,7 +3,7 @@
   "schemaVersion": 2,
   "counting": "own-repo files in TARGETS import closure (vendor/ excluded)",
   "updatedAt": "2026-12-25",
-  "total": 1639,
+  "total": 1635,
   "targets": [
     "server/db.js",
     "server/agent-task-store.js",
@@ -74,7 +74,6 @@
     "server/domain/git-repository-binding.js": 12,
     "server/domain/harness-redline.js": 1,
     "server/domain/incident-fingerprint.js": 2,
-    "server/domain/lesson-distiller.js": 4,
     "server/domain/mcp-agent-auth-request.js": 3,
     "server/domain/model3d-revision-bridge.js": 2,
     "server/domain/pack-annotation-bridge-contract.js": 1,
