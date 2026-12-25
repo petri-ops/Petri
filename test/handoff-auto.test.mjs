@@ -25,6 +25,23 @@ test('解析 AUDIT-LOG 最近完成行（✅/📌 → 日期/标题/工作包 ID
   assert.equal(rows[1].id, 'HANDOFF-2026-12-22');
 });
 
+test('解析 AUDIT-LOG 最近处理记录表 3 格 🏁 行（含正文竖线）', async () => {
+  const { parseCompletedRows } = await import('../scripts/handoff-auto.mjs');
+  const sample = [
+    '| 记录 | 日期 | 票号 |',
+    '| 🏁 **FORMAT-RHYTHM 收口**：门禁全绿 | 2026-12-20 | FORMAT-RHYTHM-2026-12-19 / COMPLETED |',
+    '| 🏁 **带竖线**：|x|≤1 | 2026-12-19 | PIPE-TEST-1 / COMPLETED |',
+  ].join('\n');
+  const rows = parseCompletedRows(sample, 5);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].date, '2026-12-20');
+  assert.equal(rows[0].id, 'FORMAT-RHYTHM-2026-12-19');
+  assert.match(rows[0].title, /^FORMAT-RHYTHM 收口/);
+  assert.equal(rows[1].date, '2026-12-19');
+  assert.equal(rows[1].id, 'PIPE-TEST-1');
+  assert.match(rows[1].title, /\|\s*x\s*\|\s*≤1/);
+});
+
 test('提取活跃计划未完成项（未完成段 + 未勾选 checkbox）', async () => {
   const { extractOpenItems } = await import('../scripts/handoff-auto.mjs');
   const md = [

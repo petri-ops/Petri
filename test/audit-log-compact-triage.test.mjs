@@ -82,3 +82,29 @@ test('分诊：正文含竖线或 plan= 位于事项格内时仍识别已终态 
   assert.deepEqual(r.pendingCutLines, [rows[0], rows[1]]);
   assert.ok(r.outLines.includes(rows[2]));
 });
+
+test('折叠连续空行：2+ 行连续空行压为 1 行，二次运行幂等且不改写非空行', () => {
+  const input = [
+    '最后更新：2026-11-21（x）',
+    '',
+    '',
+    '',
+    '## 当前待处理项',
+    '| 🔴 | 2026-11-21 | **阻塞行** | x |',
+    '',
+    '',
+    '## 最近处理记录',
+    '',
+    '## 广播规则',
+    '',
+    '> 规则正文',
+  ];
+  const r1 = compactLedgerLines(input, { today: '2026-11-21' });
+  assert.equal(r1.blankCollapsed, 3);
+  assert.ok(!/\n\n\n/.test(r1.outLines.join('\n')));
+  assert.ok(r1.outLines.includes('| 🔴 | 2026-11-21 | **阻塞行** | x |'));
+  assert.ok(r1.outLines.includes('> 规则正文'));
+  const r2 = compactLedgerLines(r1.outLines, { today: '2026-11-21' });
+  assert.equal(r2.blankCollapsed, 0);
+  assert.deepEqual(r2.outLines, r1.outLines);
+});

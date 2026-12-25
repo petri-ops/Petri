@@ -22,21 +22,26 @@ const DEFAULT_OUT = path.join(ROOT, 'docs', 'handoff-current.md');
 const stripMd = (s) => String(s || '').replace(/\*\*/g, '').replace(/`/g, '').replace(/\s+/g, ' ').trim();
 const clip = (s, n) => { const t = stripMd(s); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
 
-/** 解析 AUDIT-LOG 最近完成/落档行（✅/📌）。 */
+/** 解析 AUDIT-LOG 最近完成/落档行（兼容 4+ 格 ✅/📌 行与「最近处理记录」3 格 🏁/✅/📌 行）。 */
 export function parseCompletedRows(auditLogText, limit = 8) {
   const rows = [];
   for (const line of String(auditLogText || '').split(/\r?\n/)) {
     if (!line.startsWith('|')) continue;
     const cells = line.split('|').map((c) => c.trim());
-    if (cells.length < 7) continue;
-    const status = cells[1];
-    if (status !== '✅' && status !== '📌') continue;
-    const date = cells[2];
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
-    const title = clip(cells[3], 180);
-    const idCell = cells[cells.length - 2];
-    const id = idCell.split('/')[0].trim();
-    rows.push({ date, id, title });
+    if (cells.length >= 7 && (cells[1] === '✅' || cells[1] === '📌') && /^\d{4}-\d{2}-\d{2}$/.test(cells[2])) {
+      const date = cells[2];
+      const title = clip(cells[3], 180);
+      const id = cells[cells.length - 2].split('/')[0].trim();
+      rows.push({ date, id, title });
+    } else if (cells.length >= 5 && /^(?:🏁|✅|📌)\s+/.test(cells[1]) && /^\d{4}-\d{2}-\d{2}$/.test(cells[cells.length - 3])) {
+      const date = cells[cells.length - 3];
+      const body = cells.slice(1, -3).join(' | ').replace(/^(?:🏁|✅|📌)\s+/, '');
+      const title = clip(body, 180);
+      const id = cells[cells.length - 2].split('/')[0].trim();
+      rows.push({ date, id, title });
+    } else {
+      continue;
+    }
     if (rows.length >= limit) break;
   }
   return rows;

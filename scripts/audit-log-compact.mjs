@@ -153,7 +153,20 @@ export function compactLedgerLines(lines, { chainKeep = CHAIN_KEEP, rowsKeep = R
     }
   }
 
-  const outLines = lines.filter((_, i) => !chainCutIdx.has(i) && !rowsCutIdx.has(i) && !pendingCutIdx.has(i));
+  const rawOutLines = lines.filter((_, i) => !chainCutIdx.has(i) && !rowsCutIdx.has(i) && !pendingCutIdx.has(i));
+  // 折叠连续空行（>=2 行连续空行压为 1 行，保留全部非空行与段间单空行）。
+  const outLines = [];
+  let prevBlank = false;
+  let blankCollapsed = 0;
+  for (const line of rawOutLines) {
+    const isBlank = line.trim() === '';
+    if (isBlank && prevBlank) {
+      blankCollapsed += 1;
+      continue;
+    }
+    outLines.push(line);
+    prevBlank = isBlank;
+  }
  // eslint-disable-next-line security/detect-object-injection -- 键来自 DRIFT_KEYS 封闭词表/本地常量 Map，可信读数面；R2 清偿批清退票依 BLOCK-493 先例行级豁免
   const chainCutLines = [...chainCutIdx].map((i) => lines[i]);
  // eslint-disable-next-line security/detect-object-injection -- 键来自 DRIFT_KEYS 封闭词表/本地常量 Map，可信读数面；R2 清偿批清退票依 BLOCK-493 先例行级豁免
@@ -161,7 +174,7 @@ export function compactLedgerLines(lines, { chainKeep = CHAIN_KEEP, rowsKeep = R
  // eslint-disable-next-line security/detect-object-injection -- 键来自 DRIFT_KEYS 封闭词表/本地常量 Map，可信读数面；R2 清偿批清退票依 BLOCK-493 先例行级豁免
   const pendingCutLines = [...pendingCutIdx].map((i) => lines[i]);
   const dates = chainCutLines.map(entryDate).filter(Boolean).sort();
-  return { outLines, chainCutLines, rowsCutLines, pendingCutLines, pendingAdvisory, throughDate: dates[dates.length - 1] ?? null };
+  return { outLines, chainCutLines, rowsCutLines, pendingCutLines, pendingAdvisory, throughDate: dates[dates.length - 1] ?? null, blankCollapsed };
 }
 
 /**
@@ -212,16 +225,16 @@ function main() {
   const result = compactLedgerLines(lines, { pendingKeepDays, today: new Date().toISOString().slice(0, 10), registryStatus });
 
   if (process.argv.includes('--dry-run')) {
-    const total = result.chainCutLines.length + result.rowsCutLines.length + result.pendingCutLines.length;
+    const total = result.chainCutLines.length + result.rowsCutLines.length + result.pendingCutLines.length + result.blankCollapsed;
     console.log(
-      `[audit-compact] dry-run：链淘汰 ${result.chainCutLines.length} 行 + 记录表淘汰 ${result.rowsCutLines.length} 行 + 待处理项分诊 ${result.pendingCutLines.length} 行` +
+      `[audit-compact] dry-run：链淘汰 ${result.chainCutLines.length} 行 + 记录表淘汰 ${result.rowsCutLines.length} 行 + 待处理项分诊 ${result.pendingCutLines.length} 行 + 折叠空行 ${result.blankCollapsed} 行` +
         `（台账 ${fs.statSync(LEDGER).size} 字节）；登记滞后提示 ${result.pendingAdvisory.length} 条`
     );
     for (const a of result.pendingAdvisory.slice(0, 20)) console.log(`  - ${a.title}：${a.reason}`);
     process.exitCode = total > 0 ? 1 : 0;
     return;
   }
-  if (result.chainCutLines.length === 0 && result.rowsCutLines.length === 0 && result.pendingCutLines.length === 0) {
+  if (result.chainCutLines.length === 0 && result.rowsCutLines.length === 0 && result.pendingCutLines.length === 0 && result.blankCollapsed === 0) {
     console.log('[audit-compact] already compact——无淘汰行，文件未改动。');
     return;
   }
@@ -293,7 +306,7 @@ function main() {
 
   fs.writeFileSync(LEDGER, `${result.outLines.join('\n')}`, 'utf8');
   console.log(
-    `[audit-compact] 链淘汰 ${result.chainCutLines.length} 行 + 记录表淘汰 ${result.rowsCutLines.length} 行 + 待处理项终态分诊 ${result.pendingCutLines.length} 行 → ${path.relative(ROOT, ARCHIVE_DIR)}/`,
+    `[audit-compact] 链淘汰 ${result.chainCutLines.length} 行 + 记录表淘汰 ${result.rowsCutLines.length} 行 + 待处理项终态分诊 ${result.pendingCutLines.length} 行 + 折叠空行 ${result.blankCollapsed} 行 → ${path.relative(ROOT, ARCHIVE_DIR)}/`,
   );
   for (const a of result.pendingAdvisory.slice(0, 20)) console.log(`[audit-compact] 登记滞后提示：${a.title}——${a.reason}`);
   console.log(`[audit-compact] 活跃台现在 ${fs.statSync(LEDGER).size} 字节。请跑 npm run docs:check 验证直链完整性。`);
