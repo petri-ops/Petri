@@ -9,7 +9,7 @@ Petri Desktop（格物）= Electron + Vite SPA + MCP Server：跑在本机的通
 - **G0 永久 `maintained`**（Living Foundation：长期维护、回归最高阻断）+ **G1 进行中**（按 `acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md` 逐项发令；之后按「通用 agent 内核 + 领域包」方向）。
 - 收口笔录用语统一写 **「G0 永久 maintained · G1 进行中（六序按令推进）」**；不写旧句「G0 开发期常态 · 不外推 packaged/Provider/GA」（字面 `G0 开发期` 是 block491 机器锚点，不得删改），不列举未做项。
 - 常态事实（非待办缺口/缺陷）：`qualificationEligible:false` 是 G0 常态；诚实红不伪造不补拍；历史版本标签不是 GA；`Result Studio` 已退役（产物回 core 原生 viewer，旧标签作废）；历史证据不冒充 G1 资格证据；观感零代签；`dev Electron 边界内 verified` / `packaged 边界内 verified` 即当前阶段最高证据，不需补 G1+ 的 Provider/GA。
-- 六序内本地文档/证据按序推进，不重复申请口令；**对外动作**（真人样本投放/发布/远程分发）与**外部采购**（签名证书/公证）逐项等主人发令、不催不动；签名/公证是 G1 可选**非硬门**（到位前不翻 `supported`、不伪造签名证据、未签名限制写进发布说明）；EXECUTION-PLAN 逐包发令，Agent 不加速。
+- 六序内本地文档/证据按序推进，不重复申请口令；**对外动作**（真人样本投放/发布/远程分发）与**外部采购**（签名证书/公证）逐项等主人发令、不催不动；签名/公证是 G1 可选**非硬门**（到位前不翻 `supported`、不伪造签名证据、未签名限制写进发布说明）；EXECUTION-PLAN 逐包发令，Agent 不加速（2026-12-25 定位=个人研究/技术资产底座：序列 3/5/6 暂缓，重启须显式发令）。
 - 方向层变更（G1 后规划方向 / 推翻已裁事项 / 北极星与人设改字）须主人显式裁决。
 
 ## 产品个性（对标不改魂 · 2026-10-12 用户裁决）
