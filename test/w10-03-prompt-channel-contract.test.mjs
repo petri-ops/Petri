@@ -79,6 +79,8 @@ test('W10-03 桌面规则块（模型真实可见提示）不再指示模型调 
   const out = appendDesktopAgentInstructions('BASE');
   assert.ok(!out.includes('/plugin/'), '桌面规则块不含 /plugin 指令');
   assert.ok(!out.includes('scope="plugins"'), '桌面规则块不含 scope="plugins" 指令');
+  assert.ok(out.includes('自然简洁、直接说结果'), '桌面规则块包含自然简洁、结果优先指引');
+  assert.ok(out.includes('不要套固定模板或小标题格式'), '桌面规则块明确禁止生硬模板格式');
 });
 
 test('W10-03 行为锚：/plugin 路径与 plugins scope 仍如实报错/不支持', async () => {
