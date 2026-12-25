@@ -12,8 +12,25 @@ import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 import { extractSpeakableSentences } from './speechSentenceQueue';
 import { registerPlaybackStopper } from './voicePlaybackController';
 
-const MAX_SPOKEN_SENTENCES_PER_TURN = 2;
-const MAX_SPOKEN_CHARS_PER_TURN = 90;
+const MAX_TTS_CHUNK_CHARS = 500;
+
+function splitForTtsLimit(sentence: string): string[] {
+  const trimmed = sentence.trim();
+  if (!trimmed) return [];
+  if (trimmed.length <= MAX_TTS_CHUNK_CHARS) return [trimmed];
+  const chunks: string[] = [];
+  let rest = trimmed;
+  while (rest.length > MAX_TTS_CHUNK_CHARS) {
+    const windowSlice = rest.slice(0, MAX_TTS_CHUNK_CHARS);
+    const cutComma = Math.max(windowSlice.lastIndexOf('，'), windowSlice.lastIndexOf(','), windowSlice.lastIndexOf(' '));
+    const cutAt = cutComma >= Math.floor(MAX_TTS_CHUNK_CHARS * 0.5) ? cutComma + 1 : MAX_TTS_CHUNK_CHARS;
+    const head = rest.slice(0, cutAt).trim();
+    if (head) chunks.push(head);
+    rest = rest.slice(cutAt).trim();
+  }
+  if (rest) chunks.push(rest);
+  return chunks;
+}
 
 export interface UseVoiceReplySpeakerOptions {
   enabled: boolean;
@@ -36,8 +53,6 @@ export function useVoiceReplySpeaker({
   const mountedRef = useRef(true);
   const activeRunKeyRef = useRef('');
   const offsetRef = useRef(0);
-  const spokenSentencesRef = useRef(0);
-  const spokenCharsRef = useRef(0);
   const queueRef = useRef<string[]>([]);
   const playingRef = useRef(false);
   const abortedRef = useRef(false);
@@ -169,8 +184,6 @@ export function useVoiceReplySpeaker({
       stopAll.current();
       activeRunKeyRef.current = '';
       offsetRef.current = 0;
-      spokenSentencesRef.current = 0;
-      spokenCharsRef.current = 0;
     }
   }, [enabled]);
 
@@ -183,29 +196,18 @@ export function useVoiceReplySpeaker({
     if (activeRunKeyRef.current !== runKey) {
       stopAll.current();
       activeRunKeyRef.current = runKey;
-      spokenSentencesRef.current = 0;
-      spokenCharsRef.current = 0;
       // 如果刚开启模式时当前消息已经不是流式输出，跳过历史旧消息不突兀朗读。
       offsetRef.current = streaming ? 0 : text.length;
       if (!streaming) return;
     }
 
-    // UI-796：避免把长篇回复从头念到尾——每轮最多播报 2 句且 ≤90 字，全文留在屏幕阅读。
-    if (spokenSentencesRef.current >= MAX_SPOKEN_SENTENCES_PER_TURN || spokenCharsRef.current >= MAX_SPOKEN_CHARS_PER_TURN) {
-      return;
-    }
-
+    // UI-800：移除旧的 2 句 / 90 字硬截断，完整按句排队朗读；仅对超长无标点单句按
+    // ≤500 字切块对齐后端 local-tts.js 600 字单次上限。可随时点「停播」或开启下一轮中断。
     const { sentences, nextOffset } = extractSpeakableSentences(text, offsetRef.current, !streaming);
     offsetRef.current = nextOffset;
     const accepted: string[] = [];
     for (const sentence of sentences) {
-      if (spokenSentencesRef.current >= MAX_SPOKEN_SENTENCES_PER_TURN) break;
-      const remaining = MAX_SPOKEN_CHARS_PER_TURN - spokenCharsRef.current;
-      if (remaining <= 0) break;
-      const clip = sentence.length > remaining ? `${sentence.slice(0, remaining)}。` : sentence;
-      accepted.push(clip);
-      spokenSentencesRef.current += 1;
-      spokenCharsRef.current += clip.length;
+      accepted.push(...splitForTtsLimit(sentence));
     }
     if (accepted.length > 0) {
       queueRef.current.push(...accepted);

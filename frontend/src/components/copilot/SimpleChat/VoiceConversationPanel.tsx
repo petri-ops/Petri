@@ -1,12 +1,11 @@
 /**
- * VoiceConversationPanel — UI-798 独立语音对话浮层面板。
+ * VoiceConversationPanel — UI-798 / UI-800 独立语音对话浮层面板。
  *
- * 仅展示本次语音会话的短口语来回（独立视图，不混入主聊天历史滚屏），
- * 底层仍走当前活跃项目会话与 submitComposer(..., { voiceReplyMode: true })，
- * 零第二套状态/执行器，零新依赖。portal 挂载 document.body，避开祖先 transform 偏移。
+ * 锚定 .sc-input-area 顶缘（输入框正上方、同宽居中，绝不遮挡右侧工作栏）。
+ * 仅展示独立语音会话的问答（不混入主聊天历史滚屏与主输入框），底层经
+ * origin='voice-panel' 会话与单源 streamChat 关联当前项目。零新依赖。
  */
 import { useEffect, useRef, useState, type ReactElement } from 'react';
-import { createPortal } from 'react-dom';
 import { Icon } from '@/components/icons/Icon';
 import button from '@/components/ui/controls/button.module.css';
 import styles from './VoiceConversationPanel.module.css';
@@ -61,7 +60,7 @@ function resolvePhase({
 }
 
 export function VoiceConversationPanel(props: VoiceConversationPanelProps): ReactElement | null {
-  if (!props.open || typeof document === 'undefined') return null;
+  if (!props.open) return null;
   return <VoiceConversationPanelBody {...props} />;
 }
 
@@ -94,7 +93,7 @@ function VoiceConversationPanelBody({
   const phaseLabel = phaseLabelOf(phase);
   const waveActive = phase !== 'listening';
 
-  return createPortal(
+  return (
     <aside
       className={`${styles.panel}${collapsed ? ` ${styles.panelCollapsed}` : ''}`}
       data-testid="voice-conversation-panel"
@@ -243,7 +242,6 @@ function VoiceConversationPanelBody({
           </div>
         </>
       )}
-    </aside>,
-    document.body,
+    </aside>
   );
 }

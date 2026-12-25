@@ -1,12 +1,13 @@
-/* UI-798 — 独立语音对话浮层面板（CSS Module，零裸色值/零 --petri-accent 棘轮增长） */
+/* UI-800 — 独立语音对话浮层面板：锚定 .sc-input-area 顶缘居中输入框正上方，不挡右侧工作栏 */
 
 .panel {
-  position: fixed;
-  right: var(--petri-space-4);
-  bottom: var(--petri-space-4);
-  z-index: var(--petri-z-overlay);
-  width: min(360px, calc(100vw - 32px));
-  max-height: var(--voice-panel-max-h, 52vh);
+  position: absolute;
+  bottom: calc(100% + var(--petri-space-2));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--petri-z-dropdown);
+  width: min(100%, var(--sc-composer-width, 560px), 980px);
+  max-height: var(--voice-panel-max-h, 46vh);
   display: flex;
   flex-direction: column;
   border: 1px solid var(--petri-border-card);
@@ -20,7 +21,7 @@
 
 .panelCollapsed {
   width: auto;
-  max-width: min(320px, calc(100vw - 32px));
+  max-width: min(100%, var(--sc-composer-width, 560px));
   border-radius: var(--petri-radius-pill);
 }
 

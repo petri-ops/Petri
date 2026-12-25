@@ -28,13 +28,13 @@ function renderPanel(overrides: Partial<Parameters<typeof VoiceConversationPanel
 }
 
 describe('VoiceConversationPanel（UI-798 独立语音对话浮层）', () => {
-  it('关闭时不渲染任何节点；开启空态展示极简提示并挂 document.body portal', () => {
-    const { rerender, props } = renderPanel({ open: false });
+  it('关闭时不渲染任何节点；开启空态展示极简提示并锚定宿主输入区（不挂 body 避免冲突右栏）', () => {
+    const { rerender, props, container } = renderPanel({ open: false });
     expect(screen.queryByTestId('voice-conversation-panel')).toBeNull();
 
     rerender(<VoiceConversationPanel {...props} open />);
     const panel = screen.getByTestId('voice-conversation-panel');
-    expect(panel.parentElement).toBe(document.body);
+    expect(panel.parentElement).toBe(container);
     expect(screen.getByText('语音对话')).toBeTruthy();
     expect(screen.getByText('直接说话即可开始')).toBeTruthy();
     expect(screen.getByTestId('voice-panel-phase').textContent).toBe('待命');

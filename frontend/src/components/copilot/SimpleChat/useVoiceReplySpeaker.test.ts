@@ -80,7 +80,7 @@ describe('useVoiceReplySpeaker（第 2A 步：按句朗读与开口停播）', (
     await act(async () => { await Promise.resolve(); });
   });
 
-  it('UI-796：长篇回复每轮最多朗读 2 句且 ≤90 字，避免变成长段念稿', async () => {
+  it('UI-800：多句完整回复全部按句排队朗读不提前截断，非流式历史消息仍跳过', async () => {
     class FakeAudio {
       currentTime = 0;
       onended: (() => void) | null = null;
@@ -102,7 +102,7 @@ describe('useVoiceReplySpeaker（第 2A 步：按句朗读与开口停播）', (
       revokeObjectURL: vi.fn(),
     });
 
-    const longText = '第一句先说结论。第二句简短补充细节。第三句不应该再读出来了。第四句更不应该读出来。';
+    const longText = '第一句先说结论。第二句简短补充细节。第三句继续完整播报。第四句也必须读完。';
     renderHook(() => useVoiceReplySpeaker({
       enabled: true,
       runKey: 'c1:u3',
@@ -122,10 +122,10 @@ describe('useVoiceReplySpeaker（第 2A 步：按句朗读与开口停播）', (
       streaming: true,
     }));
 
-    for (let i = 0; i < 12; i += 1) {
+    for (let i = 0; i < 20; i += 1) {
       await act(async () => { await Promise.resolve(); });
     }
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
     const spoken = fetchMock.mock.calls.map((c) => {
       const body = (c[1] as RequestInit).body;
       const parsed = JSON.parse(typeof body === 'string' ? body : '{}') as { text?: string };
@@ -133,6 +133,7 @@ describe('useVoiceReplySpeaker（第 2A 步：按句朗读与开口停播）', (
     });
     expect(spoken[0]).toContain('第一句');
     expect(spoken[1]).toContain('第二句');
-    expect(spoken.join('')).not.toContain('第三句');
+    expect(spoken[2]).toContain('第三句');
+    expect(spoken[3]).toContain('第四句');
   });
 });

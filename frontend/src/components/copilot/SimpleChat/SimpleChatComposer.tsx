@@ -210,7 +210,7 @@ export function SimpleChatComposer({
     >
       {/* BLOCK-95 A3 — 回到底部浮标：锚定输入区顶缘（bottom:100%），用户上翻且
           距底 >600px 时出现，点击回底并恢复自动跟随 */}
-      {showJumpToBottom && !composerOnly && (
+      {showJumpToBottom && !composerOnly && !voice.enabled && (
         <button
           type="button"
           className="sc-jump-bottom"
