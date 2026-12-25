@@ -215,4 +215,24 @@ module.exports = function mountRuntimeConfig(app) {
       return res.status(500).json({ status: 'error', error: error.message });
     }
   });
+
+  // 实时语音第 2A 步 — 零下载本机离线朗读（macOS /usr/bin/say → 16kHz PCM WAV）。
+  // 返回 raw audio/wav 供前端 HTMLAudioElement 即时播放与 stopVoicePlayback() 瞬断。
+  app.post('/api/speech/speak-local', express.json({ limit: '16kb' }), async (req, res) => {
+    try {
+      const { synthesizeLocalSpeech } = require('../helpers/media/local-tts');
+      const result = await synthesizeLocalSpeech({
+        text: req.body && req.body.text,
+        voice: req.body && req.body.voice,
+      });
+      if (!result.ok) {
+        return res.status(400).json({ status: 'error', error: result.code, message: result.message });
+      }
+      res.setHeader('Content-Type', 'audio/wav');
+      res.setHeader('Cache-Control', 'no-store');
+      return res.send(result.audio);
+    } catch (error) {
+      return res.status(500).json({ status: 'error', error: error.message });
+    }
+  });
 };

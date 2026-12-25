@@ -35,6 +35,7 @@ import { ToolActivityDock } from '../ToolActivityDock';
 import { ApprovalSurfaces } from './ApprovalSurfaces';
 import { ComposerContextChips } from './ComposerContextChips';
 import { ComposerMicButton } from './ComposerMicButton';
+import { useVoiceReplySpeaker } from './useVoiceReplySpeaker';
 import { classifyVoiceUtterance } from './voiceIntentRouter';
 import { stopVoicePlayback } from './voicePlaybackController';
 import { ContextMentionMenu } from './ContextMentionMenu';
@@ -190,7 +191,16 @@ export function SimpleChatComposer({
   } = sendApi;
 
   const [micError, setMicError] = useState<string | null>(null);
+  const [voiceReplyEnabled, setVoiceReplyEnabled] = useState(false);
   const runUsage = useRunUsage(conversationId);
+  const replyRunKey = activeRun ? `${activeRun.conversationId}:${activeRun.userTs || activeRun.assistantTs}` : '';
+  useVoiceReplySpeaker({
+    enabled: voiceReplyEnabled,
+    runKey: replyRunKey,
+    text: activeRun?.assistantContent || '',
+    streaming,
+    assistantError: Boolean(activeRun?.assistantError),
+  });
   const conversationUsage = useConversationUsage(conversationId, activeRun?.status ?? null);
   const tokenBudgetState = useTokenBudgetState();
   const tokenBudget = tokenBudgetState.budget;
@@ -582,6 +592,7 @@ export function SimpleChatComposer({
             <ComposerMicButton
               onTranscript={(text) => handleInsertComposerText(input ? `${input}${text}` : text)}
               onHandsFreeTranscript={handleHandsFreeTranscript}
+              onHandsFreeChange={setVoiceReplyEnabled}
               onErrorChange={setMicError}
             />
             {/* BLOCK-171 CP-1 Stop 复出（级联取消）；BLOCK-178 运行中发送可点

@@ -13,6 +13,7 @@ import { useHandsFreeVoice } from './useHandsFreeVoice';
 export interface ComposerMicButtonProps {
   onTranscript: (text: string) => void;
   onHandsFreeTranscript?: (text: string) => void;
+  onHandsFreeChange?: (listening: boolean) => void;
   onErrorChange?: (error: string | null) => void;
   disabled?: boolean;
 }
@@ -20,6 +21,7 @@ export interface ComposerMicButtonProps {
 export function ComposerMicButton({
   onTranscript,
   onHandsFreeTranscript,
+  onHandsFreeChange,
   onErrorChange,
   disabled = false,
 }: ComposerMicButtonProps): React.ReactElement | null {
@@ -27,14 +29,22 @@ export function ComposerMicButton({
   const handsFree = useHandsFreeVoice({ onTranscript: onHandsFreeTranscript || onTranscript, disabled });
   const combinedError = mic.error || handsFree.error || null;
   const onErrorChangeRef = useRef(onErrorChange);
+  const onHandsFreeChangeRef = useRef(onHandsFreeChange);
   useEffect(() => {
     onErrorChangeRef.current = onErrorChange;
   }, [onErrorChange]);
+  useEffect(() => {
+    onHandsFreeChangeRef.current = onHandsFreeChange;
+  }, [onHandsFreeChange]);
+  useEffect(() => {
+    onHandsFreeChangeRef.current?.(handsFree.listening);
+  }, [handsFree.listening]);
   useEffect(() => {
     onErrorChangeRef.current?.(combinedError);
   }, [combinedError]);
   useEffect(() => () => {
     onErrorChangeRef.current?.(null);
+    onHandsFreeChangeRef.current?.(false);
   }, []);
 
   if (!mic.supported && !handsFree.supported) return null;

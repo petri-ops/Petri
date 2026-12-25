@@ -1,0 +1,82 @@
+import { act, renderHook } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { isVoicePlaybackActive, stopVoicePlayback } from './voicePlaybackController';
+import { useVoiceReplySpeaker } from './useVoiceReplySpeaker';
+
+afterEach(() => {
+  stopVoicePlayback();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+describe('useVoiceReplySpeaker（第 2A 步：按句朗读与开口停播）', () => {
+  it('未开启免按键模式时保持静音，不请求 speak-local', () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    renderHook(() => useVoiceReplySpeaker({
+      enabled: false,
+      runKey: 'c1:u1',
+      text: '你好，我在听。',
+      streaming: true,
+    }));
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(isVoicePlaybackActive()).toBe(false);
+  });
+
+  it('开启后遇到完整句立即请求朗读并注册停播钩子，stopVoicePlayback 可立刻切断', async () => {
+    const pause = vi.fn();
+    const audioInstances: Array<{ onended: (() => void) | null }> = [];
+    class FakeAudio {
+      currentTime = 0;
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      constructor() {
+        audioInstances.push(this);
+      }
+      play = vi.fn().mockResolvedValue(undefined);
+      pause = pause;
+    }
+
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      blob: () => Promise.resolve(new Blob([new Uint8Array(128)], { type: 'audio/wav' })),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('Audio', FakeAudio);
+    vi.stubGlobal('URL', {
+      createObjectURL: vi.fn(() => 'blob:mock-tts'),
+      revokeObjectURL: vi.fn(),
+    });
+
+    const { rerender } = renderHook(
+      ({ text, streaming }) => useVoiceReplySpeaker({
+        enabled: true,
+        runKey: 'c1:u2',
+        text,
+        streaming,
+      }),
+      { initialProps: { text: '你好！', streaming: true } },
+    );
+
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('/speech/speak-local');
+    expect(isVoicePlaybackActive()).toBe(true);
+
+    // 开口打断 → 立即暂停当前音频并注销停播钩子
+    act(() => { stopVoicePlayback(); });
+    expect(pause).toHaveBeenCalledTimes(1);
+    expect(isVoicePlaybackActive()).toBe(false);
+
+    // 若 audio.onended 事后触发也不能抛错
+    audioInstances[0]?.onended?.();
+
+    rerender({ text: '你好！第二句。', streaming: false });
+    await act(async () => { await Promise.resolve(); });
+  });
+});
