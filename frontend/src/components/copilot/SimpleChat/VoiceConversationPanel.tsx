@@ -1,0 +1,249 @@
+/**
+ * VoiceConversationPanel — UI-798 独立语音对话浮层面板。
+ *
+ * 仅展示本次语音会话的短口语来回（独立视图，不混入主聊天历史滚屏），
+ * 底层仍走当前活跃项目会话与 submitComposer(..., { voiceReplyMode: true })，
+ * 零第二套状态/执行器，零新依赖。portal 挂载 document.body，避开祖先 transform 偏移。
+ */
+import { useEffect, useRef, useState, type ReactElement } from 'react';
+import { createPortal } from 'react-dom';
+import { Icon } from '@/components/icons/Icon';
+import button from '@/components/ui/controls/button.module.css';
+import styles from './VoiceConversationPanel.module.css';
+
+export interface VoiceTurn {
+  id: string;
+  role: 'user' | 'assistant';
+  text: string;
+  error?: boolean;
+}
+
+export interface VoiceConversationPanelProps {
+  open: boolean;
+  turns: VoiceTurn[];
+  draftText: string;
+  pendingSend: boolean;
+  userSpeaking: boolean;
+  transcribing: boolean;
+  streaming: boolean;
+  replySpeaking: boolean;
+  error: string | null;
+  onStopPlayback: () => void;
+  onSendPending: () => void;
+  onCancelPending: () => void;
+  onClearTurns: () => void;
+  onClose: () => void;
+}
+
+type VoicePhase = 'replying' | 'busy' | 'thinking' | 'speaking' | 'listening';
+
+function phaseLabelOf(phase: VoicePhase): string {
+  switch (phase) {
+    case 'replying': return '播报中';
+    case 'busy': return '识别中';
+    case 'thinking': return '思考中';
+    case 'speaking': return '倾听中';
+    case 'listening': return '待命';
+  }
+}
+
+function resolvePhase({
+  replySpeaking,
+  transcribing,
+  streaming,
+  userSpeaking,
+}: Pick<VoiceConversationPanelProps, 'replySpeaking' | 'transcribing' | 'streaming' | 'userSpeaking'>): VoicePhase {
+  if (replySpeaking) return 'replying';
+  if (transcribing) return 'busy';
+  if (streaming) return 'thinking';
+  if (userSpeaking) return 'speaking';
+  return 'listening';
+}
+
+export function VoiceConversationPanel(props: VoiceConversationPanelProps): ReactElement | null {
+  if (!props.open || typeof document === 'undefined') return null;
+  return <VoiceConversationPanelBody {...props} />;
+}
+
+function VoiceConversationPanelBody({
+  turns,
+  draftText,
+  pendingSend,
+  userSpeaking,
+  transcribing,
+  streaming,
+  replySpeaking,
+  error,
+  onStopPlayback,
+  onSendPending,
+  onCancelPending,
+  onClearTurns,
+  onClose,
+}: VoiceConversationPanelProps): ReactElement {
+  const [collapsed, setCollapsed] = useState(false);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el && !collapsed) {
+      el.scrollTop = el.scrollHeight;
+    }
+  }, [collapsed, draftText, turns]);
+
+  const phase = resolvePhase({ replySpeaking, transcribing, streaming, userSpeaking });
+  const phaseLabel = phaseLabelOf(phase);
+  const waveActive = phase !== 'listening';
+
+  return createPortal(
+    <aside
+      className={`${styles.panel}${collapsed ? ` ${styles.panelCollapsed}` : ''}`}
+      data-testid="voice-conversation-panel"
+      data-phase={phase}
+      data-collapsed={collapsed ? 'true' : 'false'}
+      aria-label="语音对话"
+    >
+      <div className={styles.header}>
+        <span
+          className={`${styles.wave}${waveActive ? ` ${styles.waveActive}` : ''}`}
+          aria-hidden="true"
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+            <rect className={`${styles.bar} ${styles.bar1}`} x="1.5" y="4.5" width="1.8" height="5" rx="0.9" />
+            <rect className={`${styles.bar} ${styles.bar2}`} x="4.6" y="2.5" width="1.8" height="9" rx="0.9" />
+            <rect className={`${styles.bar} ${styles.bar3}`} x="7.7" y="4" width="1.8" height="6" rx="0.9" />
+            <rect className={`${styles.bar} ${styles.bar4}`} x="10.8" y="5" width="1.8" height="4" rx="0.9" />
+          </svg>
+        </span>
+        <div className={styles.titleGroup}>
+          <span className={styles.title}>语音对话</span>
+          <span
+            className={`${styles.status}${waveActive ? ` ${styles.statusActive}` : ''}`}
+            aria-live="polite"
+            data-testid="voice-panel-phase"
+          >
+            {phaseLabel}
+          </span>
+        </div>
+        <div className={styles.headerActions}>
+          {!collapsed && turns.length > 0 && (
+            <button
+              type="button"
+              className={`${button.iconBase} ${styles.headerControl}`}
+              onClick={onClearTurns}
+              title="清空记录"
+              aria-label="清空记录"
+              data-testid="voice-panel-clear"
+            >
+              <Icon name="trash" size={14} />
+            </button>
+          )}
+          <button
+            type="button"
+            className={`${button.iconBase} ${styles.headerControl}`}
+            onClick={() => setCollapsed((prev) => !prev)}
+            title={collapsed ? '展开面板' : '收起面板'}
+            aria-label={collapsed ? '展开面板' : '收起面板'}
+            data-testid="voice-panel-collapse"
+          >
+            <Icon name={collapsed ? 'chevron-up' : 'chevron-down'} size={14} />
+          </button>
+          <button
+            type="button"
+            className={`${button.iconBase} ${styles.headerControl}`}
+            onClick={onClose}
+            title="结束语音对话"
+            aria-label="结束语音对话"
+            data-testid="voice-panel-close"
+          >
+            <Icon name="x" size={14} />
+          </button>
+        </div>
+      </div>
+
+      {!collapsed && (
+        <>
+          {error && (
+            <div className={styles.errorBar} role="status" data-testid="voice-panel-error">
+              <Icon name="info" size={14} className={styles.errorIcon} />
+              <span className={styles.errorText}>{error}</span>
+            </div>
+          )}
+
+          <div className={styles.messages} ref={scrollRef} data-testid="voice-panel-messages">
+            {turns.length === 0 && !draftText ? (
+              <div className={styles.empty}>直接说话即可开始</div>
+            ) : (
+              <>
+                {turns.map((turn) => (
+                  <div
+                    key={turn.id}
+                    className={`${styles.turnRow} ${turn.role === 'user' ? styles.turnUser : styles.turnAssistant}`}
+                    data-testid={`voice-turn-${turn.role}`}
+                  >
+                    {turn.role === 'user' ? (
+                      <div className={styles.userBubble}>{turn.text}</div>
+                    ) : (
+                      <div className={`${styles.assistantText}${turn.error ? ` ${styles.assistantError}` : ''}`}>
+                        {turn.text}
+                      </div>
+                    )}
+                  </div>
+                ))}
+                {draftText && (
+                  <div className={styles.draftWrap} data-testid="voice-panel-draft">
+                    <div className={styles.draftBubble}>{draftText}</div>
+                    <div className={styles.draftMeta}>
+                      <span>{pendingSend ? '即将发送' : '暂存'}</span>
+                      <button
+                        type="button"
+                        className={`${button.ghost} ${styles.draftAction}`}
+                        onClick={onCancelPending}
+                        data-testid="voice-draft-cancel"
+                      >
+                        取消
+                      </button>
+                      <button
+                        type="button"
+                        className={`${button.ghost} ${styles.draftAction}`}
+                        onClick={onSendPending}
+                        data-testid="voice-draft-send"
+                      >
+                        发送
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          <div className={styles.footer}>
+            <span className={styles.footerHint}>关联当前会话</span>
+            <div className={styles.footerActions}>
+              {replySpeaking && (
+                <button
+                  type="button"
+                  className={`${button.ghostCard} ${styles.footerAction}`}
+                  onClick={onStopPlayback}
+                  data-testid="voice-panel-stop-playback"
+                >
+                  <Icon name="square" size={12} />
+                  <span>停播</span>
+                </button>
+              )}
+              <button
+                type="button"
+                className={`${button.ghostCard} ${styles.footerAction}`}
+                onClick={onClose}
+                data-testid="voice-panel-end"
+              >
+                <span>结束</span>
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+    </aside>,
+    document.body,
+  );
+}

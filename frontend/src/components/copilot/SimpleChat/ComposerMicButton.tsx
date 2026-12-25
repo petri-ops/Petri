@@ -5,15 +5,24 @@
  * 2. 免按键监听按钮（audio-lines，默认关闭）：开启后检测到说话自动停播并转写插入输入框。
  * 两者互斥（开启其一先关闭另一路），避免争抢麦克风；错误统一上报父级顶部提示条。
  */
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, type MutableRefObject } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { useComposerMic } from './useComposerMic';
 import { useHandsFreeVoice } from './useHandsFreeVoice';
+
+interface HandsFreeUiState {
+  listening: boolean;
+  speaking: boolean;
+  busy: boolean;
+  error: string | null;
+}
 
 export interface ComposerMicButtonProps {
   onTranscript: (text: string) => void;
   onHandsFreeTranscript?: (text: string) => void;
   onHandsFreeChange?: (listening: boolean) => void;
+  onHandsFreeStateChange?: (state: HandsFreeUiState) => void;
+  handsFreeControlRef?: MutableRefObject<{ stop: () => void } | null>;
   onErrorChange?: (error: string | null) => void;
   disabled?: boolean;
 }
@@ -22,6 +31,8 @@ export function ComposerMicButton({
   onTranscript,
   onHandsFreeTranscript,
   onHandsFreeChange,
+  onHandsFreeStateChange,
+  handsFreeControlRef,
   onErrorChange,
   disabled = false,
 }: ComposerMicButtonProps): React.ReactElement | null {
@@ -30,6 +41,7 @@ export function ComposerMicButton({
   const combinedError = mic.error || handsFree.error || null;
   const onErrorChangeRef = useRef(onErrorChange);
   const onHandsFreeChangeRef = useRef(onHandsFreeChange);
+  const onHandsFreeStateChangeRef = useRef(onHandsFreeStateChange);
   useEffect(() => {
     onErrorChangeRef.current = onErrorChange;
   }, [onErrorChange]);
@@ -37,14 +49,38 @@ export function ComposerMicButton({
     onHandsFreeChangeRef.current = onHandsFreeChange;
   }, [onHandsFreeChange]);
   useEffect(() => {
+    onHandsFreeStateChangeRef.current = onHandsFreeStateChange;
+  }, [onHandsFreeStateChange]);
+  useEffect(() => {
+    if (!handsFreeControlRef) return;
+    handsFreeControlRef.current = { stop: handsFree.stop };
+    return () => {
+      handsFreeControlRef.current = null;
+    };
+  }, [handsFree.stop, handsFreeControlRef]);
+  useEffect(() => {
     onHandsFreeChangeRef.current?.(handsFree.listening);
   }, [handsFree.listening]);
+  useEffect(() => {
+    onHandsFreeStateChangeRef.current?.({
+      listening: handsFree.listening,
+      speaking: handsFree.speaking,
+      busy: handsFree.busy,
+      error: handsFree.error || null,
+    });
+  }, [handsFree.busy, handsFree.error, handsFree.listening, handsFree.speaking]);
   useEffect(() => {
     onErrorChangeRef.current?.(combinedError);
   }, [combinedError]);
   useEffect(() => () => {
     onErrorChangeRef.current?.(null);
     onHandsFreeChangeRef.current?.(false);
+    onHandsFreeStateChangeRef.current?.({
+      listening: false,
+      speaking: false,
+      busy: false,
+      error: null,
+    });
   }, []);
 
   if (!mic.supported && !handsFree.supported) return null;

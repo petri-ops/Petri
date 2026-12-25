@@ -8,7 +8,7 @@
 // model+thinking 菜单 / ToolActivityDock / ScratchpadDock / ComposerMicButton /
 // stop+send / RunStatsBar）。状态/回调仍由宿主 hooks 持有；本组件仅消费与渲染。
 // ============================================================
-import { useEffect, useRef, useState, type ChangeEvent, type Dispatch, type KeyboardEvent, type ReactElement, type RefObject, type SetStateAction } from 'react';
+import { useState, type ChangeEvent, type Dispatch, type KeyboardEvent, type ReactElement, type RefObject, type SetStateAction } from 'react';
 import type { ChatModelPreset } from '@/hooks/useAiSettings';
 import type { useConversationRun } from '../conversationRunStore';
 import type { SimpleChatProps } from './types';
@@ -35,9 +35,8 @@ import { ToolActivityDock } from '../ToolActivityDock';
 import { ApprovalSurfaces } from './ApprovalSurfaces';
 import { ComposerContextChips } from './ComposerContextChips';
 import { ComposerMicButton } from './ComposerMicButton';
-import { useVoiceReplySpeaker } from './useVoiceReplySpeaker';
-import { classifyVoiceUtterance } from './voiceIntentRouter';
-import { stopVoicePlayback } from './voicePlaybackController';
+import { VoiceConversationPanel } from './VoiceConversationPanel';
+import { useComposerVoice } from './useComposerVoice';
 import { ContextMentionMenu } from './ContextMentionMenu';
 import { GuardAckCard } from './GuardAckCard';
 import { ModelChip } from './ModelChip';
@@ -191,68 +190,24 @@ export function SimpleChatComposer({
   } = sendApi;
 
   const [micError, setMicError] = useState<string | null>(null);
-  const [voiceReplyEnabled, setVoiceReplyEnabled] = useState(false);
-  const pendingVoiceSubmitRef = useRef<number | null>(null);
-  const clearPendingVoiceSubmit = (): void => {
-    if (pendingVoiceSubmitRef.current !== null) {
-      window.clearTimeout(pendingVoiceSubmitRef.current);
-      pendingVoiceSubmitRef.current = null;
-    }
-  };
-  useEffect(() => () => clearPendingVoiceSubmit(), []);
-  useEffect(() => {
-    if (!voiceReplyEnabled) clearPendingVoiceSubmit();
-  }, [voiceReplyEnabled]);
   const runUsage = useRunUsage(conversationId);
   const replyRunKey = activeRun ? `${activeRun.conversationId}:${activeRun.userTs || activeRun.assistantTs}` : '';
-  useVoiceReplySpeaker({
-    enabled: voiceReplyEnabled,
-    runKey: replyRunKey,
-    text: activeRun?.assistantContent || '',
+  const voice = useComposerVoice({
+    input,
+    replyRunKey,
+    assistantContent: activeRun?.assistantContent || '',
     streaming,
     assistantError: Boolean(activeRun?.assistantError),
+    handleInsertComposerText,
+    submitVoiceMessage: (text) => {
+      void submitComposer(text, { voiceReplyMode: true });
+    },
   });
   const conversationUsage = useConversationUsage(conversationId, activeRun?.status ?? null);
   const tokenBudgetState = useTokenBudgetState();
   const tokenBudget = tokenBudgetState.budget;
   const runSteps = activeRun ? activeRun.toolActivities.length : null;
   const runRounds = activeRun ? (activeRun.iteration ?? activeRun.loop?.iterations.length ?? null) : null;
-
-  const handleHandsFreeTranscript = (text: string): void => {
-    const action = classifyVoiceUtterance(text, input);
-    if (action.kind === 'ignore') return;
-    if (action.kind === 'stop_playback') {
-      clearPendingVoiceSubmit();
-      stopVoicePlayback();
-      return;
-    }
-    if (action.kind === 'clear_draft') {
-      clearPendingVoiceSubmit();
-      handleInsertComposerText('');
-      return;
-    }
-    if (action.kind === 'buffer') {
-      clearPendingVoiceSubmit();
-      handleInsertComposerText(action.text);
-      return;
-    }
-    if (action.kind === 'send_draft') {
-      clearPendingVoiceSubmit();
-      handleInsertComposerText('');
-      void submitComposer(action.text, { voiceReplyMode: true });
-      return;
-    }
-    // UI-796 — 完整句不再同一毫秒抢发：先放进输入框留 1.5s 续说/修改窗口，
-    // 期间若继续说话、清空或关闭监听则自动取消并继续累计；保留全部审批安全门。
-    clearPendingVoiceSubmit();
-    handleInsertComposerText(action.text);
-    const pendingText = action.text;
-    pendingVoiceSubmitRef.current = window.setTimeout(() => {
-      pendingVoiceSubmitRef.current = null;
-      handleInsertComposerText('');
-      void submitComposer(pendingText, { voiceReplyMode: true });
-    }, 1500);
-  };
 
   return (
     <div
@@ -441,11 +396,13 @@ export function SimpleChatComposer({
             value={input}
             placeholder={composerPlaceholder(compact)}
             onChange={(event) => {
-              clearPendingVoiceSubmit();
+              voice.clearPendingOnManualAction();
               onInputChange(event);
             }}
             onKeyDown={(event) => {
-              if (event.key === 'Enter' && !event.shiftKey) clearPendingVoiceSubmit();
+              if (event.key === 'Enter' && !event.shiftKey) {
+                voice.clearPendingOnManualAction();
+              }
               onKeyDown(event);
             }}
           />
@@ -624,8 +581,10 @@ export function SimpleChatComposer({
             {/* BLOCK-519 阶段二 + 试用反馈⑨（msg_91d38f2e2664）— mic 与速记板位置对换；转写追加输入框不自动发送 */}
             <ComposerMicButton
               onTranscript={(text) => handleInsertComposerText(input ? `${input}${text}` : text)}
-              onHandsFreeTranscript={handleHandsFreeTranscript}
-              onHandsFreeChange={setVoiceReplyEnabled}
+              onHandsFreeTranscript={voice.handleHandsFreeTranscript}
+              onHandsFreeChange={voice.handleHandsFreeChange}
+              onHandsFreeStateChange={voice.setHandsFreeUi}
+              handsFreeControlRef={voice.handsFreeControlRef}
               onErrorChange={setMicError}
             />
             {/* BLOCK-171 CP-1 Stop 复出（级联取消）；BLOCK-178 运行中发送可点
@@ -646,7 +605,7 @@ export function SimpleChatComposer({
                 <button
                   className="sc-send-cta sc-send-cta-send"
                   onClick={(e) => {
-                    clearPendingVoiceSubmit();
+                    voice.clearPendingOnManualAction();
                     void submitComposer(input, { steer: e.ctrlKey || e.altKey });
                   }}
                   disabled={!input.trim()}
@@ -678,6 +637,22 @@ export function SimpleChatComposer({
           conversationId={conversationId}
         />
       )}
+      <VoiceConversationPanel
+        open={voice.enabled}
+        turns={voice.turns}
+        draftText={voice.draftText}
+        pendingSend={voice.pendingSend}
+        userSpeaking={voice.handsFreeUi.speaking}
+        transcribing={voice.handsFreeUi.busy}
+        streaming={streaming}
+        replySpeaking={voice.replySpeaking}
+        error={voice.handsFreeUi.error || micError}
+        onStopPlayback={voice.stopPlayback}
+        onSendPending={voice.handleSendPending}
+        onCancelPending={voice.handleCancelPending}
+        onClearTurns={voice.handleClearTurns}
+        onClose={voice.handleClosePanel}
+      />
     </div>
   );
 }

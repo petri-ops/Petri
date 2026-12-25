@@ -7,7 +7,7 @@
  * 说「停/别说了」、切会话或关闭监听，立即（<5ms）暂停播放、释放 blob URL、abort 请求并清空队列。
  * 零新依赖。
  */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 import { extractSpeakableSentences } from './speechSentenceQueue';
 import { registerPlaybackStopper } from './voicePlaybackController';
@@ -31,7 +31,9 @@ export function useVoiceReplySpeaker({
   streaming,
   assistantError = false,
   voice = 'Tingting',
-}: UseVoiceReplySpeakerOptions): void {
+}: UseVoiceReplySpeakerOptions): { speaking: boolean } {
+  const [speaking, setSpeaking] = useState(false);
+  const mountedRef = useRef(true);
   const activeRunKeyRef = useRef('');
   const offsetRef = useRef(0);
   const spokenSentencesRef = useRef(0);
@@ -44,6 +46,10 @@ export function useVoiceReplySpeaker({
   const blobUrlRef = useRef<string | null>(null);
   const unregisterStopperRef = useRef<(() => void) | null>(null);
   const failedTurnRef = useRef('');
+
+  const setSpeakingSafe = useRef((next: boolean) => {
+    if (mountedRef.current) setSpeaking(next);
+  });
 
   const stopAll = useRef(() => {
     abortedRef.current = true;
@@ -68,6 +74,7 @@ export function useVoiceReplySpeaker({
       unregisterStopperRef.current = null;
     }
     playingRef.current = false;
+    setSpeakingSafe.current(false);
   });
 
   const pumpNext = useRef(async (targetVoice: string, currentRunKey: string): Promise<void> => {
@@ -76,6 +83,7 @@ export function useVoiceReplySpeaker({
 
     playingRef.current = true;
     abortedRef.current = false;
+    setSpeakingSafe.current(true);
     if (!unregisterStopperRef.current) {
       unregisterStopperRef.current = registerPlaybackStopper(() => {
         stopAll.current();
@@ -142,10 +150,20 @@ export function useVoiceReplySpeaker({
         unregisterStopperRef.current = null;
       }
       playingRef.current = false;
+      setSpeakingSafe.current(false);
     }
   });
 
   // 关闭免按键或卸载时立即停播并清状态。
+  useEffect(() => {
+    mountedRef.current = true;
+    const stopFn = stopAll.current;
+    return () => {
+      mountedRef.current = false;
+      stopFn();
+    };
+  }, []);
+
   useEffect(() => {
     if (!enabled) {
       stopAll.current();
@@ -155,8 +173,6 @@ export function useVoiceReplySpeaker({
       spokenCharsRef.current = 0;
     }
   }, [enabled]);
-
-  useEffect(() => () => { stopAll.current(); }, []);
 
   // 监听当前回复流，按句切分入队播放（只对开启免按键后新产生的回复出声）。
   useEffect(() => {
@@ -196,4 +212,6 @@ export function useVoiceReplySpeaker({
       void pumpNext.current(voice, runKey);
     }
   }, [assistantError, enabled, runKey, streaming, text, voice]);
+
+  return { speaking };
 }

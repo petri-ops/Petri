@@ -1,0 +1,85 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { VoiceConversationPanel, type VoiceTurn } from './VoiceConversationPanel';
+
+afterEach(() => {
+  cleanup();
+});
+
+function renderPanel(overrides: Partial<Parameters<typeof VoiceConversationPanel>[0]> = {}) {
+  const props = {
+    open: true,
+    turns: [] as VoiceTurn[],
+    draftText: '',
+    pendingSend: false,
+    userSpeaking: false,
+    transcribing: false,
+    streaming: false,
+    replySpeaking: false,
+    error: null,
+    onStopPlayback: vi.fn(),
+    onSendPending: vi.fn(),
+    onCancelPending: vi.fn(),
+    onClearTurns: vi.fn(),
+    onClose: vi.fn(),
+    ...overrides,
+  };
+  return { ...render(<VoiceConversationPanel {...props} />), props };
+}
+
+describe('VoiceConversationPanel（UI-798 独立语音对话浮层）', () => {
+  it('关闭时不渲染任何节点；开启空态展示极简提示并挂 document.body portal', () => {
+    const { rerender, props } = renderPanel({ open: false });
+    expect(screen.queryByTestId('voice-conversation-panel')).toBeNull();
+
+    rerender(<VoiceConversationPanel {...props} open />);
+    const panel = screen.getByTestId('voice-conversation-panel');
+    expect(panel.parentElement).toBe(document.body);
+    expect(screen.getByText('语音对话')).toBeTruthy();
+    expect(screen.getByText('直接说话即可开始')).toBeTruthy();
+    expect(screen.getByTestId('voice-panel-phase').textContent).toBe('待命');
+    expect(screen.queryByTestId('voice-panel-clear')).toBeNull();
+    expect(screen.queryByTestId('voice-panel-stop-playback')).toBeNull();
+  });
+
+  it('展示独立会话回合、待发草稿操作、播报中停播按钮及收起/关闭动作', () => {
+    const { props } = renderPanel({
+      turns: [
+        { id: 'u1', role: 'user', text: '现在进度如何' },
+        { id: 'a1', role: 'assistant', text: '刚推完上一步，现在准备建面板。' },
+      ],
+      draftText: '顺便把按钮放右边',
+      pendingSend: true,
+      replySpeaking: true,
+    });
+
+    expect(screen.getByTestId('voice-panel-phase').textContent).toBe('播报中');
+    expect(screen.getByTestId('voice-turn-user').textContent).toContain('现在进度如何');
+    expect(screen.getByTestId('voice-turn-assistant').textContent).toContain('刚推完上一步');
+    expect(screen.getByTestId('voice-panel-draft').textContent).toContain('即将发送');
+
+    fireEvent.click(screen.getByTestId('voice-draft-send'));
+    expect(props.onSendPending).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByTestId('voice-draft-cancel'));
+    expect(props.onCancelPending).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByTestId('voice-panel-stop-playback'));
+    expect(props.onStopPlayback).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByTestId('voice-panel-clear'));
+    expect(props.onClearTurns).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByTestId('voice-panel-collapse'));
+    expect(screen.getByTestId('voice-conversation-panel').getAttribute('data-collapsed')).toBe('true');
+    expect(screen.queryByTestId('voice-panel-messages')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('voice-panel-close'));
+    expect(props.onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('错误提示如实呈现在浮层内，不静默吞掉', () => {
+    renderPanel({ error: '音频输入设备已断开' });
+    expect(screen.getByTestId('voice-panel-error').textContent).toContain('音频输入设备已断开');
+  });
+});
