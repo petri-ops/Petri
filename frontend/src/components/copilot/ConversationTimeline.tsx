@@ -7,9 +7,9 @@
 //
 // UI-437 v4 — 运行级折叠（ZCode 模型，用户裁决「多轮属于一个任务，增加
 // 一层折叠；点开才是每轮思考和执行的细节」）：一次任务的多轮收敛为
-// **一行运行摘要**（✓ 执行工具 N 次 · X 轮 · 耗时），完成后默认折叠；
-// 点击展开后才渲染 过渡叙述 + 各轮思考/执行明细（内层簇由 forceOpen
-// 托管为无簇头常驻行）。运行中不折叠（实时流式，最新事件可见）。
+// **一行运行摘要**（运行中=spinner + 执行中 · N 次 · X 轮，完成后=
+// ✓ 执行工具 N 次 · X 轮 · 耗时）。2026-12-25 用户进一步裁决：运行中默认
+// 也保持收起，仅在用户主动点击后才展开实时明细（内层簇由 forceOpen 托管）。
 // ============================================================
 
 import { useState } from 'react';
@@ -123,11 +123,10 @@ export interface ConversationTimelineProps {
   segments: ConversationSegment[];
   projectId?: string | null;
   /**
-   * BLOCK-154 UI-473 — run 仍在进行（宿主传消息 pending 态）。运行中工具与工具
-   * 之间存在「无 running 活动」的间隙（模型推理中），仅靠 runRunning 判据会在
-   * 间隙期翻转 false → 整段时间线收成运行摘要、下个工具启动又展开（每工具一次
-   * 折叠闪烁）。runActive=true 时压住运行级折叠；run 结束（pending=false）仍按
-   * UI-437 v4 设计折叠为运行摘要。缺省 false（历史完成消息语义不变）。
+   * BLOCK-154 UI-473 — run 仍在进行（宿主传消息 pending 态）。2026-12-25 用户
+   * 裁决后运行中默认同样收起为一行摘要，runActive 仅用于保持「执行中」实时
+   * 指示不回落为 ✓，并在用户主动展开期间压住内层簇落定换装（消除间隙闪烁）。
+   * 缺省 false（历史完成消息语义不变）。
    */
   runActive?: boolean;
   /**
@@ -163,10 +162,11 @@ export function ConversationTimeline({
   const runRunning = toolsSegments.some(
     (segment) => segment.state === 'running' || (segment.runningCount ?? 0) > 0
   );
+  const isRunning = runRunning || runActive;
   const [runExpanded, setRunExpanded] = useState(false);
-  // 运行中（实时流式）或本段无工具时不折叠；完成后默认收起为运行摘要行。
-  // BLOCK-154 UI-473 — runActive（消息 pending）穿过工具间隙，修复每工具折叠闪烁。
-  const runOpen = !hasTools || runRunning || runExpanded || runActive;
+  // 2026-12-25 用户裁决：执行/工作中默认也保持收缩，仅在用户主动点击后展开。
+  // 无工具段时保留原生节点（如纯思考行本身已默认折叠）。
+  const runOpen = !hasTools || runExpanded;
 
   const totalCalls = toolsSegments.reduce((n, s) => n + (s.totalCount ?? s.activities?.length ?? 0), 0);
   const totalFailed = toolsSegments.reduce((n, s) => n + (s.failedCount ?? 0), 0);
@@ -212,10 +212,9 @@ export function ConversationTimeline({
           key={`tools:${segment.iteration}`}
           projectId={projectId}
           segment={segment}
-          // BLOCK-150 加映 — runActive 也传 forceOpen：run 进行中簇内禁落定折叠
-          // （落定簇换装成摘要按钮=每工具一次「卡片→摘要行→新卡片」闪烁残根，
-          // 换装与 run 级折叠是两层）。run 结束后仍按设计折叠为运行摘要行。
-          forceOpen={runExpanded || runRunning || runActive}
+          // BLOCK-150 加映 — 运行级展开后由外层托管（forceOpen=true），簇内无簇头、
+          // 行常驻，消除工具间「卡片→摘要行→新卡片」换装闪烁。
+          forceOpen={runExpanded}
           onCancelTools={onCancelTools}
         />
       );
@@ -245,29 +244,41 @@ export function ConversationTimeline({
   }
   if (nodes.length === 0) return null;
 
-  // UI-437 v4 — 完成后的折叠态：整段任务只剩一行运行摘要（点开才是细节）。
+  const renderFoldLine = (open: boolean): React.ReactElement => (
+    <button
+      type="button"
+      className="sc-tool-row-head sc-tool-qoder-head sc-run-fold-line"
+      aria-expanded={open}
+      aria-label={open ? '收起执行过程' : '展开执行过程'}
+      title={open ? '收起执行过程' : '展开执行过程'}
+      onClick={() => setRunExpanded(!open)}
+    >
+      {isRunning ? (
+        <span className="sc-tool-term-spinner" aria-hidden="true" />
+      ) : (
+        <span className="sc-tool-qoder-glyph sc-tool-qoder-glyph-success" aria-hidden="true">✓</span>
+      )}
+      <span className="sc-tool-qoder-label">
+        {isRunning
+          ? `执行中 · ${totalCalls} 次 · ${toolsSegments.length} 轮`
+          : `执行工具 ${totalCalls} 次 · ${toolsSegments.length} 轮`}
+      </span>
+      {totalFailed > 0 && (
+        <span className="sc-tool-qoder-diffstat-del">{`${totalFailed} 项需注意`}</span>
+      )}
+      {totalDuration && <span className="sc-tool-activity-duration">{totalDuration}</span>}
+      <span className="sc-tool-row-chevron" aria-hidden="true">
+        <Icon name={open ? 'chevron-down' : 'chevron-right'} size={12} />
+      </span>
+    </button>
+  );
+
+  // UI-437 v4 + 2026-12-25 裁决 — 折叠态（运行中与完成后均默认）：整段任务只剩一行运行摘要（点开才是细节）。
   if (hasTools && !runOpen) {
     return (
       <div className={className ? `sc-conversation-timeline ${className}` : 'sc-conversation-timeline'}>
         <div className="sc-tool-activity sc-tool-qoder-row sc-run-fold">
-          <button
-            type="button"
-            className="sc-tool-row-head sc-tool-qoder-head sc-run-fold-line"
-            aria-expanded={false}
-            aria-label="展开执行过程"
-            title="展开执行过程"
-            onClick={() => setRunExpanded(true)}
-          >
-            <span className="sc-tool-qoder-glyph sc-tool-qoder-glyph-success" aria-hidden="true">✓</span>
-            <span className="sc-tool-qoder-label">{`执行工具 ${totalCalls} 次 · ${toolsSegments.length} 轮`}</span>
-            {totalFailed > 0 && (
-              <span className="sc-tool-qoder-diffstat-del">{`${totalFailed} 项需注意`}</span>
-            )}
-            {totalDuration && <span className="sc-tool-activity-duration">{totalDuration}</span>}
-            <span className="sc-tool-row-chevron" aria-hidden="true">
-              <Icon name="chevron-right" size={12} />
-            </span>
-          </button>
+          {renderFoldLine(false)}
         </div>
         {artifactJobs.map((job) => (
           <ChatArtifactCard key={job.toolJobId} toolJobId={job.toolJobId} expanded projectId={projectId} lightweight durationMs={job.durationMs} />
@@ -279,26 +290,7 @@ export function ConversationTimeline({
 
   return (
     <div className={className ? `sc-conversation-timeline ${className}` : 'sc-conversation-timeline'}>
-      {runExpanded && hasTools && (
-        <button
-          type="button"
-          className="sc-tool-row-head sc-tool-qoder-head sc-run-fold-line"
-          aria-expanded={true}
-          aria-label="收起执行过程"
-          title="收起执行过程"
-          onClick={() => setRunExpanded(false)}
-        >
-          <span className="sc-tool-qoder-glyph sc-tool-qoder-glyph-success" aria-hidden="true">✓</span>
-          <span className="sc-tool-qoder-label">{`执行工具 ${totalCalls} 次 · ${toolsSegments.length} 轮`}</span>
-          {totalFailed > 0 && (
-            <span className="sc-tool-qoder-diffstat-del">{`${totalFailed} 项需注意`}</span>
-          )}
-          {totalDuration && <span className="sc-tool-activity-duration">{totalDuration}</span>}
-          <span className="sc-tool-row-chevron" aria-hidden="true">
-            <Icon name="chevron-down" size={12} />
-          </span>
-        </button>
-      )}
+      {runExpanded && hasTools && renderFoldLine(true)}
       {nodes}
     </div>
   );

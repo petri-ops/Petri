@@ -169,7 +169,10 @@ describe('BLOCK-107 会话时间线渲染（P1b）', () => {
         reasoningSegment, toolsSegment, thirdReasoning, secondTools,
       ]} />
     );
-    // 含运行中簇 → 不折叠（实时流式）；节点顺序：思考2 → 簇2 → 思考3 → 簇3
+    // 含运行中簇 → 默认折叠为「执行中」摘要；点击展开后按时间轴顺序渲染
+    expect(container.querySelector('.sc-run-fold-line')?.textContent).toContain('执行中 · 2 次 · 2 轮');
+    expect(container.querySelector('.sc-timeline-reasoning')).toBeNull();
+    fireEvent.click(within(container).getByRole('button', { name: '展开执行过程' }));
     const nodes = Array.from(
       container.querySelectorAll('.sc-timeline-reasoning, .sc-timeline-cluster')
     );
@@ -177,7 +180,7 @@ describe('BLOCK-107 会话时间线渲染（P1b）', () => {
     expect(container.querySelectorAll('.sc-timeline-cluster')).toHaveLength(2);
   });
 
-  it('UI-437 v4：运行簇存在时不折叠（实时流式，最新事件可见）；折叠摘要行不再渲染', () => {
+  it('2026-12-25 裁决：运行簇默认同样收起为「执行中」摘要，主动点击才展开/收起明细', () => {
     const settledExec: ConversationSegment = {
       ...toolsSegment,
       activities: [{
@@ -191,8 +194,7 @@ describe('BLOCK-107 会话时间线渲染（P1b）', () => {
       totalCount: 1,
     };
     const settled = render(<ConversationTimeline segments={[settledExec]} />);
-    // 完成 → 一行运行摘要，明细收起
-    expect(settled.container.querySelector('.sc-run-fold-line')).toBeTruthy();
+    expect(settled.container.querySelector('.sc-run-fold-line')?.textContent).toContain('执行工具 1 次 · 1 轮');
     expect(settled.container.querySelector('.sc-tool-activity-inline')).toBeNull();
 
     const running: ConversationSegment = {
@@ -209,20 +211,27 @@ describe('BLOCK-107 会话时间线渲染（P1b）', () => {
       state: 'running',
     };
     const live = render(<ConversationTimeline segments={[running]} />);
-    // 运行中 → 不折叠，实时流式（簇体在、最新事件单行）
+    expect(live.container.querySelector('.sc-run-fold-line')?.textContent).toContain('执行中 · 1 次 · 1 轮');
+    expect(live.container.querySelector('.sc-tool-term-spinner')).toBeTruthy();
+    expect(live.container.querySelector('.sc-tool-activity-inline')).toBeNull();
+
+    fireEvent.click(within(live.container).getByRole('button', { name: '展开执行过程' }));
     expect(live.container.querySelector('.sc-tool-activity-inline')).toBeTruthy();
     expect(live.container.querySelectorAll('.sc-tool-qoder-row').length).toBe(1);
+
+    fireEvent.click(within(live.container).getByRole('button', { name: '收起执行过程' }));
+    expect(live.container.querySelector('.sc-tool-activity-inline')).toBeNull();
   });
 
-  it('BLOCK-154 UI-473：流式运行的工具间隙不折叠（runActive 穿过无运行工具的间隙，修复每工具折叠闪烁）', () => {
-    // 间隙态：全部簇 settled（无 running 工具）但 run 未结束（消息 pending=true）
-    // —— UI-437 v4 的 runRunning 判据在间隙期翻转 false → 整段时间线收成运行摘要，
-    // 下个工具启动又展开 = 每工具一次折叠闪烁。runActive 让「run 仍在进行」压住折叠。
+  it('BLOCK-154 UI-473 + 2026-12-25 裁决：流式间隙保持「执行中」折叠态，不回落 ✓ 也不自动展开', () => {
     const { container } = render(
       <ConversationTimeline segments={[reasoningSegment, toolsSegment, progressSegment]} runActive />
     );
-    expect(container.querySelector('.sc-timeline-reasoning')).toBeTruthy();
-    expect(container.querySelector('.sc-timeline-cluster')).toBeTruthy();
+    const summary = container.querySelector('.sc-run-fold-line');
+    expect(summary?.textContent).toContain('执行中 · 1 次 · 1 轮');
+    expect(container.querySelector('.sc-tool-term-spinner')).toBeTruthy();
+    expect(container.querySelector('.sc-timeline-reasoning')).toBeNull();
+    expect(container.querySelector('.sc-timeline-cluster')).toBeNull();
     expect(container.textContent).not.toContain('执行工具 1 次 · 1 轮');
   });
 
@@ -236,13 +245,12 @@ describe('BLOCK-107 会话时间线渲染（P1b）', () => {
 });
 
 describe('BLOCK-150 加映：runActive 期间簇内禁换装（运行中行只增不换）', () => {
-  it('runActive 期间落定簇保持卡片形态——不换成摘要按钮（簇级换装=间隙闪烁残根）', () => {
-    // 间隙态：簇已 settled 但 run 未结束。UI-473 修了 run 级折叠，但簇级
-    // collapseWhenSettled 仍把活动卡片换成 .sc-tool-activity-summary 摘要按钮
-    // —— 每工具一次「卡片→摘要行→新卡片」换装。runActive 下应保持卡片。
+  it('runActive 期间主动展开后，落定簇保持卡片形态——不换成摘要按钮（消除间隙闪烁）', () => {
     const { container } = render(
       <ConversationTimeline segments={[reasoningSegment, toolsSegment, progressSegment]} runActive />
     );
+    expect(container.querySelector('.sc-timeline-cluster')).toBeNull();
+    fireEvent.click(within(container).getByRole('button', { name: '展开执行过程' }));
     expect(container.querySelector('.sc-tool-activity-summary')).toBeNull();
     expect(container.querySelector('.sc-timeline-cluster .sc-tool-activity-inline')).toBeTruthy();
   });

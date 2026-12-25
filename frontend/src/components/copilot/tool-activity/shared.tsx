@@ -54,7 +54,7 @@ const QODER_STATUS_WORD: Record<ToolActivityItem['status'], string> = {
   running: '运行中',
   awaiting_confirmation: '等待确认',
   success: '已运行',
-  error: '失败',
+  error: '未果',
   denied: '已拒绝',
 };
 

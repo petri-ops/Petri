@@ -7,18 +7,16 @@
 // ============================================================
 
 import { uploadBytesToWorkspace, uploadFileToWorkspace } from '@/lib/workspaceFileUpload';
-import { validateAttachmentSize, type AttachmentFile } from './attachments';
+import {
+  validateAttachmentSize,
+  type AttachmentFile,
+  type UploadedAttachmentRef,
+} from './attachments';
+
+export type { UploadedAttachmentRef };
 
 /** 附件落盘目录（工作区相对路径）。 */
 const ATTACHMENT_DIR = '.chat-attachments';
-
-export interface UploadedAttachmentRef {
-  name: string;
-  /** 工作区相对路径（.chat-attachments/…）。 */
-  path: string;
-  size: number;
-  type: string;
-}
 
 /** base64 → 二进制（渲染层无 node Buffer，用 Uint8Array 承载）。 */
 function base64ToBytes(dataB64: string): Uint8Array {

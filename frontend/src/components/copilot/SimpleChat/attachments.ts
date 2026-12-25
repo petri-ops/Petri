@@ -15,7 +15,14 @@
 import type * as React from 'react';
 import { attachmentCountNotice, attachmentTooLargeNotice } from './contextLimits';
 import { CONVERSATION_DRAG_MIME } from './dragTypes';
-import type { UploadedAttachmentRef } from './attachmentUpload';
+
+export interface UploadedAttachmentRef {
+  name: string;
+  /** 工作区相对路径（.chat-attachments/…）。 */
+  path: string;
+  size: number;
+  type: string;
+}
 
 export interface AttachmentFile {
   id: string;

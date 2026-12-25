@@ -50,4 +50,20 @@ describe('QoderRow 失败与拦截呈现收敛', () => {
     expect(document.body.textContent).not.toContain('原因：policy_denied');
     expect(document.body.textContent).toContain('symlink_escape');
   });
+
+  it('终端命令非 0 退出显示「终端命令 未果」并保留真实错误输出', () => {
+    render(<QoderRow activity={item({
+      name: 'workspace_exec',
+      actionLabel: '已运行',
+      command: 'sqlite3 db "select source_fingerprint from incidents"',
+      message: 'no such column: source_fingerprint',
+      output: { tail: 'Parse error: no such column: source_fingerprint', truncated: false },
+    })} />);
+    const head = screen.getByTestId('qoder-row-head');
+    expect(head.textContent).toContain('终端命令 未果');
+    expect(head.textContent).not.toContain('终端命令 失败');
+    fireEvent.click(head);
+    expect(screen.getByTestId('tool-failure-reason').textContent).toBe('失败原因：no such column: source_fingerprint');
+    expect(document.body.textContent).toContain('Parse error: no such column: source_fingerprint');
+  });
 });
