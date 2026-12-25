@@ -11,6 +11,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 import { PcmRingBuffer } from './pcmRingBuffer';
+import { stopVoicePlayback } from './voicePlaybackController';
 import { encodePcm16Wav } from './wavEncode';
 
 export const VOICE_AUDIO_CONSTRAINTS: MediaTrackConstraints = {
@@ -221,6 +222,8 @@ export function useComposerMic({ onTranscript, disabled = false }: UseComposerMi
     if (disabled || busy || !supported) return;
     const AudioCtx = resolveAudioContextCtor();
     if (!AudioCtx) return;
+    // UI-792 — 开口/点按开始录音即刻切断当前前台语音播报（不影响任何后台任务）。
+    stopVoicePlayback();
     setError(null);
     let ctx: AudioContext | null = null;
     let silentGain: GainNode | null = null;
