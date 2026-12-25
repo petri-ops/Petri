@@ -103,7 +103,6 @@ async function listRegisteredWorkspaceRootsAsync({
 
 module.exports = {
   isRegisteredWorkspaceRoot,
-  listRegisteredWorkspaceRoots,
   listRegisteredWorkspaceRootsAsync,
   resolveOpenShellTarget,
 };
