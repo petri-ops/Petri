@@ -116,10 +116,13 @@ export function ProjectWorkspace(): React.ReactElement {
     error: conversationJobsError,
     refresh: refreshConversationJobs,
   } = useConversationJobs(projectId, activeConvId);
-  useEffect(() => {
-    if (!conversationJobsError) return;
-    setWorkspaceNotice('当前会话的结果列表暂时无法刷新，已保留上一次可用结果。');
-  }, [conversationJobsError]);
+  const [prevJobsError, setPrevJobsError] = useState(conversationJobsError);
+  if (prevJobsError !== conversationJobsError) {
+    setPrevJobsError(conversationJobsError);
+    if (conversationJobsError) {
+      setWorkspaceNotice('当前会话的结果列表暂时无法刷新，已保留上一次可用结果。');
+    }
+  }
   useEffect(() => {
     if (!workspaceNotice) return undefined;
     const timer = window.setTimeout(() => setWorkspaceNotice(''), 4_500);

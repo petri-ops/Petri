@@ -142,22 +142,40 @@ export function WorkspaceFilePreview({
 
   // BLOCK-52 P2 头部「引用到对话」按钮已随 BLOCK-74 用户裁决退役（图片引用行删除）。
 
-  useEffect(() => {
-    let cancelled = false;
+  // 文件/预览键切换时在渲染期重置异步预览态与视图状态（替代 effect 内同步 setState，消级联渲染）。
+  const isAsyncOffice = Boolean(file && officeKind);
+  const isDirectReady = Boolean(file && (isImage || isPdf || isHtml || isSpreadsheet || isModel3dFile));
+  const isTextReadable = Boolean(file && (isSvgEditor || isText || isCsv || isJson || isMarkdown));
+  const syncStatus: 'idle' | 'ready' | 'unsupported' | null = !file
+    ? 'idle'
+    : isDirectReady
+      ? 'ready'
+      : (!officeKind && !isTextReadable)
+        ? 'unsupported'
+        : null;
+  const loadKey = `${file?.path ?? ''}|${file?.name ?? ''}|${previewUrl}|${officeKind ?? ''}|${syncStatus ?? 'async'}`;
+  const [prevLoadKey, setPrevLoadKey] = useState<string | null>(null);
+  if (prevLoadKey !== loadKey) {
+    setPrevLoadKey(loadKey);
     setText('');
     setPreviewData(null);
     setOfficePreview(null);
-    setOfficeStatus('idle');
-    if (!file) {
-      setStatus('idle');
-      return () => { cancelled = true; };
-    }
-    if (isImage || isPdf || isHtml || isSpreadsheet) {
-      setStatus('ready');
-      return () => { cancelled = true; };
-    }
+    setOfficeStatus(isAsyncOffice ? 'loading' : 'idle');
+    setStatus(syncStatus ?? 'loading');
+  }
+  const [prevFilePath, setPrevFilePath] = useState(file?.path);
+  if (prevFilePath !== file?.path) {
+    setPrevFilePath(file?.path);
+    setTextSaved('');
+    setSpreadsheetReady(false);
+    setMdView('preview');
+    setMdTocOpen(true);
+  }
+
+  useEffect(() => {
+    if (!file || syncStatus !== null) return undefined;
+    let cancelled = false;
     if (officeKind) {
-      setOfficeStatus('loading');
       loadOfficePreview({
         url: previewUrl,
         name: file.name,
@@ -177,18 +195,6 @@ export function WorkspaceFilePreview({
         });
       return () => { cancelled = true; revokeOfficePreviewBlobs(); };
     }
-    // BLOCK-342 W1 实机抓真：编辑器的输入是 SVG 文本，必须在文本加载白名单内，
-    // 否则 status 落 'unsupported' → 编辑器分支被二进制卡顶掉（实机复现）。
-    if (isModel3dFile) {
-      // 3D 走二进制流由 Model3DScene 自载，不读成文本（否则会落二进制兜底）。
-      setStatus('ready');
-      return () => { cancelled = true; };
-    }
-    if (!isSvgEditor && !isText && !isCsv && !isJson && !isMarkdown) {
-      setStatus('unsupported');
-      return () => { cancelled = true; };
-    }
-    setStatus('loading');
     fetch(previewUrl, { cache: 'no-store' })
       .then((resp) => {
         if (!resp.ok) throw new Error('preview failed');
@@ -216,15 +222,11 @@ export function WorkspaceFilePreview({
         if (!cancelled) setStatus('error');
       });
     return () => { cancelled = true; };
-  }, [file, isCsv, isHtml, isImage, isJson, isMarkdown, isModel3dFile, isPdf, isSpreadsheet, isSvgEditor, isText, officeKind, previewUrl]);
+  }, [file, isCsv, officeKind, previewUrl, syncStatus]);
 
-  // BLOCK-20 — 文件切换时重置保存基准线和 Markdown 视图
+  // BLOCK-20 — 文件切换时重置保存基准 ref
   useEffect(() => {
-    setTextSaved('');
-    setSpreadsheetReady(false);
-    setMdView('preview');
     savedMtimeRef.current = null;
-    setMdTocOpen(true);
   }, [file?.path, savedMtimeRef]);
 
   // UI-400-6 补——目录条目仍由源码解析（上）；跳转改经 mdPreviewRef 直接查 h1-h3。

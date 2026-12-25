@@ -276,23 +276,11 @@ export function SimpleChat({
   // to surface a clickable artifact on half-rendered text. We snapshot the
   // latest Copilot context once per settled message and let CopilotMarkdown
   // drive the resolution effect.
-  const [settledContext, setSettledContext] = useState<ExtractContext | null>(null);
+  const settledContext = useMemo<ExtractContext | null>(
+    () => (loading ? null : { projectId }),
+    [loading, projectId],
+  );
   const [resolveNonce, setResolveNonce] = useState(0);
-  const settledConvRef = useRef<string | null>(conversationId);
-  useEffect(() => {
-    // Conv switch: clear until the new history finishes loading.
-    if (settledConvRef.current !== conversationId) {
-      settledConvRef.current = conversationId;
-      setSettledContext(null);
-    }
-  }, [conversationId]);
-  useEffect(() => {
-    if (loading) return;
-    // A page-level active job can belong to another conversation. Settled
-    // history therefore resolves only against this project's workspace;
-    // explicit petri artifact URIs still carry and verify their own job ID.
-    setSettledContext({ projectId });
-  }, [loading, projectId]);
 
   // UI-305 P0.4 — 会话恢复/对账簇（原 609-668 三个 effect：消息重载、
   // 隐藏期完结对账、T82 resumable 重连）整簇抽入 useConversationResume，
@@ -339,9 +327,11 @@ export function SimpleChat({
   // BLOCK-95 A4 — 话题转移小节分隔：持久真值=DB last_topic_shift_at（会话列表行），
   // 运行中 SSE onTopicShift 经事件总线即时补充并触发 refreshConversations 固化。
   const [liveTopicShift, setLiveTopicShift] = useState<{ at: string; reason: string } | null>(null);
-  useEffect(() => {
+  const [liveTopicShiftConvId, setLiveTopicShiftConvId] = useState(conversationId);
+  if (liveTopicShiftConvId !== conversationId) {
+    setLiveTopicShiftConvId(conversationId);
     setLiveTopicShift(null);
-  }, [conversationId]);
+  }
   useEffect(() => {
     return subscribePetriEvent(petriEvents.conversationTopicShift, (detail) => {
       if (detail.conversationId !== conversationId) return;

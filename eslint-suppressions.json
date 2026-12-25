@@ -19,11 +19,6 @@
       "count": 1
     }
   },
-  "frontend/src/components/copilot/SimpleChat.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 2
-    }
-  },
   "frontend/src/components/copilot/SimpleChat/hooks/useApprovalFlow.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 2
@@ -144,11 +139,6 @@
       "count": 1
     }
   },
-  "frontend/src/components/workspace-panels/LeftPanel.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "frontend/src/components/workspace-panels/ResultArtifactShell/useResultReportActions.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 2
@@ -209,11 +199,6 @@
       "count": 1
     }
   },
-  "frontend/src/pages/project-workspace.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "frontend/src/pages/project-workspace/FileTreeItem.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
@@ -232,11 +217,6 @@
   "frontend/src/pages/project-workspace/TerminalPanel.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
-    }
-  },
-  "frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 2
     }
   },
   "frontend/src/pages/project-workspace/useRightFileTreeData.ts": {

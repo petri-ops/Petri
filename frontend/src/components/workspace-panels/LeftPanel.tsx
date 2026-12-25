@@ -362,7 +362,11 @@ function ProjectNode({
   const [showFedConvs, setShowFedConvs] = React.useState(false);
   const [fedConvs, setFedConvs] = React.useState<ConversationSummary[]>([]);
 
-  React.useEffect(() => setProjectName(p.name), [p.name]);
+  const [prevProjectName, setPrevProjectName] = React.useState(p.name);
+  if (prevProjectName !== p.name) {
+    setPrevProjectName(p.name);
+    setProjectName(p.name);
+  }
 
   React.useEffect(() => {
     if (!showFedConvs || !isExpanded) return;
