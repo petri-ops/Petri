@@ -112,13 +112,19 @@ export async function listConversationsStrict(
 export async function createConversation(
   title?: string,
   lastPage?: string,
-  projectId?: string | null
+  projectId?: string | null,
+  origin?: 'voice-panel',
 ): Promise<ConversationSummary | null> {
   try {
     const resp = await fetchWithTimeout(getApiPrefix() + '/ai/conversations', { timeoutMs: 15_000, 
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
-      body: JSON.stringify({ title: title || '新对话', lastPage: lastPage || null, project_id: projectId || null }),
+      body: JSON.stringify({
+        title: title || '新对话',
+        lastPage: lastPage || null,
+        project_id: projectId || null,
+        ...(origin === 'voice-panel' ? { origin } : {}),
+      }),
     });
     if (!resp.ok) return null;
     const data = (await resp.json()) as ConversationsEnvelope;

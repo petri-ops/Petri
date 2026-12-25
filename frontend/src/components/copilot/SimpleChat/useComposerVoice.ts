@@ -1,12 +1,16 @@
 /**
- * useComposerVoice — UI-796/797/798 composer 语音会话编排 hook。
+ * useComposerVoice — UI-799 独立语音会话编排 hook。
  *
- * 将免按键意图分派、1.5s 续说防抖、按句播报与独立语音面板会话投影收拢于单一 hook，
- * 保持 SimpleChatComposer.tsx 低于 700 行预算；底层仍走 submitComposer(..., { voiceReplyMode: true })，
- * 零第二套执行器或消息真源。
+ * 彻底解耦主聊天输入框与主会话上下文：
+ * - 语音草稿仅保存在本 hook（绝不写入主 composer input）；
+ * - 语音对话懒创建同 projectId 下 origin='voice-panel' 的独立会话，直接经单源
+ *   streamChat（POST /api/ai/agent）收发（绝不向主 conversationId 或主消息流写记录）；
+ * - 仍关联当前项目上下文、沿用同一后端执行器与审批边界，零第二套运行时、零新依赖。
  */
-import { useEffect, useRef, useState, type MutableRefObject } from 'react';
-import { useVoiceConversationTurns } from './useVoiceConversationTurns';
+import { useCallback, useEffect, useRef, useState, type MutableRefObject } from 'react';
+import { streamChat, type ChatMessage } from '../copilotClient';
+import { createConversation } from '../copilotConversationsClient';
+import type { ThinkingLevel } from '../thinkingLevel';
 import { useVoiceReplySpeaker } from './useVoiceReplySpeaker';
 import { classifyVoiceUtterance } from './voiceIntentRouter';
 import { stopVoicePlayback } from './voicePlaybackController';
@@ -20,28 +24,24 @@ interface HandsFreeUiState {
 }
 
 interface UseComposerVoiceOptions {
-  input: string;
-  replyRunKey: string;
-  assistantContent: string;
-  streaming: boolean;
-  assistantError: boolean;
-  handleInsertComposerText: (text: string) => void;
-  submitVoiceMessage: (text: string) => void;
+  projectId: string;
+  modelPresetId?: string;
+  modelName?: string;
+  thinkingLevel?: ThinkingLevel;
 }
 
 export function useComposerVoice({
-  input,
-  replyRunKey,
-  assistantContent,
-  streaming,
-  assistantError,
-  handleInsertComposerText,
-  submitVoiceMessage,
+  projectId,
+  modelPresetId,
+  modelName,
+  thinkingLevel,
 }: UseComposerVoiceOptions): {
   enabled: boolean;
   turns: VoiceTurn[];
   draftText: string;
   pendingSend: boolean;
+  streaming: boolean;
+  error: string | null;
   handsFreeUi: HandsFreeUiState;
   replySpeaking: boolean;
   handsFreeControlRef: MutableRefObject<{ stop: () => void } | null>;
@@ -52,36 +52,91 @@ export function useComposerVoice({
   handleCancelPending: () => void;
   handleClearTurns: () => void;
   handleClosePanel: () => void;
-  clearPendingOnManualAction: () => void;
   stopPlayback: () => void;
 } {
   const [enabled, setEnabled] = useState(false);
+  const [turns, setTurns] = useState<VoiceTurn[]>([]);
+  const [draftText, setDraftText] = useState('');
+  const [pendingSend, setPendingSend] = useState(false);
+  const [streaming, setStreaming] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [replyRunKey, setReplyRunKey] = useState('');
+  const [assistantContent, setAssistantContent] = useState('');
+  const [assistantError, setAssistantError] = useState(false);
   const [handsFreeUi, setHandsFreeUi] = useState<HandsFreeUiState>({
     listening: false,
     speaking: false,
     busy: false,
     error: null,
   });
-  const [draftText, setDraftText] = useState('');
-  const [pendingSend, setPendingSend] = useState(false);
+
   const handsFreeControlRef = useRef<{ stop: () => void } | null>(null);
+  const draftRef = useRef('');
   const pendingTextRef = useRef('');
   const pendingTimerRef = useRef<number | null>(null);
+  const voiceConvIdRef = useRef<string | null>(null);
+  const voiceConvProjectRef = useRef(projectId);
+  const turnsRef = useRef<VoiceTurn[]>([]);
+  const abortCtrlRef = useRef<AbortController | null>(null);
+  const seqRef = useRef(0);
+  const activeProjectRef = useRef(projectId);
 
-  const cancelTimer = (): void => {
+  useEffect(() => {
+    draftRef.current = draftText;
+  }, [draftText]);
+
+  useEffect(() => {
+    turnsRef.current = turns;
+  }, [turns]);
+
+  useEffect(() => {
+    activeProjectRef.current = projectId;
+    if (voiceConvProjectRef.current !== projectId) {
+      voiceConvProjectRef.current = projectId;
+      voiceConvIdRef.current = null;
+    }
+  }, [projectId]);
+
+  const cancelTimer = useCallback((): void => {
     if (pendingTimerRef.current !== null) {
       window.clearTimeout(pendingTimerRef.current);
       pendingTimerRef.current = null;
     }
     pendingTextRef.current = '';
-  };
+  }, []);
 
-  const clearPendingSubmit = (): void => {
+  const clearPendingSubmit = useCallback((): void => {
     cancelTimer();
     setPendingSend(false);
-  };
+  }, [cancelTimer]);
 
-  useEffect(() => () => cancelTimer(), []);
+  const abortActiveStream = useCallback((): void => {
+    if (abortCtrlRef.current) {
+      try { abortCtrlRef.current.abort(); } catch { /* ignore */ }
+      abortCtrlRef.current = null;
+    }
+  }, []);
+
+  const resetVoiceSession = useCallback((): void => {
+    clearPendingSubmit();
+    abortActiveStream();
+    stopVoicePlayback();
+    draftRef.current = '';
+    setDraftText('');
+    setError(null);
+    setStreaming(false);
+    setReplyRunKey('');
+    setAssistantContent('');
+    setAssistantError(false);
+    turnsRef.current = [];
+    setTurns([]);
+    voiceConvIdRef.current = null;
+  }, [abortActiveStream, clearPendingSubmit]);
+
+  useEffect(() => () => {
+    cancelTimer();
+    abortActiveStream();
+  }, [abortActiveStream, cancelTimer]);
 
   const { speaking: replySpeaking } = useVoiceReplySpeaker({
     enabled,
@@ -91,44 +146,128 @@ export function useComposerVoice({
     assistantError,
   });
 
-  const voiceSession = useVoiceConversationTurns({
-    enabled,
-    replyRunKey,
-    assistantContent,
-    streaming,
-    assistantError,
-  });
-
-  const dispatchVoicePrompt = (text: string): void => {
-    const trimmed = text.trim();
+  const dispatchVoicePrompt = useCallback(async (rawText: string): Promise<void> => {
+    const trimmed = rawText.trim();
     clearPendingSubmit();
+    draftRef.current = '';
     setDraftText('');
-    handleInsertComposerText('');
     if (!trimmed) return;
-    voiceSession.recordUserTurn(trimmed);
-    submitVoiceMessage(trimmed);
-  };
 
-  const handleHandsFreeChange = (listening: boolean): void => {
+    abortActiveStream();
+    stopVoicePlayback();
+    setError(null);
+
+    seqRef.current += 1;
+    const turnSeq = seqRef.current;
+    const userTurn: VoiceTurn = { id: `voice-u-${turnSeq}`, role: 'user', text: trimmed };
+    const assistantId = `voice-a-${turnSeq}`;
+    const history: ChatMessage[] = [
+      ...turnsRef.current
+        .filter((item) => !item.error && item.text.trim().length > 0)
+        .map((item) => ({ role: item.role, content: item.text })),
+      { role: 'user', content: trimmed },
+    ];
+
+    turnsRef.current = [...turnsRef.current, userTurn];
+    setTurns(turnsRef.current);
+    setStreaming(true);
+    setAssistantError(false);
+    setAssistantContent('');
+    const currentRunKey = `voice:${turnSeq}`;
+    setReplyRunKey(currentRunKey);
+
+    const ctrl = new AbortController();
+    abortCtrlRef.current = ctrl;
+    const targetProjectId = activeProjectRef.current;
+    const page = targetProjectId ? 'desktop-project' : 'desktop-home';
+
+    try {
+      let voiceConvId = voiceConvProjectRef.current === targetProjectId ? voiceConvIdRef.current : null;
+      if (!voiceConvId) {
+        const created = await createConversation('语音对话', page, targetProjectId || null, 'voice-panel');
+        if (ctrl.signal.aborted) return;
+        if (!created?.id) {
+          throw new Error('创建独立语音会话失败，未写入主对话框');
+        }
+        voiceConvId = created.id;
+        voiceConvIdRef.current = voiceConvId;
+        voiceConvProjectRef.current = targetProjectId;
+      }
+
+      let accumulated = '';
+      const upsertAssistant = (text: string, isError = false): void => {
+        if (ctrl.signal.aborted) return;
+        const nextTurns = turnsRef.current.some((item) => item.id === assistantId)
+          ? turnsRef.current.map((item) => (
+            item.id === assistantId ? { id: assistantId, role: 'assistant' as const, text, error: isError } : item
+          ))
+          : [...turnsRef.current, { id: assistantId, role: 'assistant' as const, text, error: isError }];
+        turnsRef.current = nextTurns;
+        setTurns(nextTurns);
+      };
+
+      await streamChat({
+        messages: history,
+        conversationId: voiceConvId,
+        context: {
+          page,
+          projectId: targetProjectId || undefined,
+          accessMode: 'read',
+          voiceReplyMode: true,
+        },
+        modelPresetId,
+        modelName,
+        thinkingLevel: thinkingLevel && thinkingLevel !== 'standard' ? thinkingLevel : undefined,
+        signal: ctrl.signal,
+        onDelta: (delta) => {
+          if (ctrl.signal.aborted || !delta) return;
+          accumulated += delta;
+          setAssistantContent(accumulated);
+          upsertAssistant(accumulated, false);
+        },
+        onDone: () => {
+          if (ctrl.signal.aborted) return;
+          setStreaming(false);
+          if (abortCtrlRef.current === ctrl) abortCtrlRef.current = null;
+        },
+        onError: (err) => {
+          if (ctrl.signal.aborted) return;
+          const message = err?.message || '语音回复失败';
+          setAssistantError(true);
+          setError(message);
+          setStreaming(false);
+          upsertAssistant(accumulated || message, true);
+          if (abortCtrlRef.current === ctrl) abortCtrlRef.current = null;
+        },
+      });
+    } catch (err) {
+      if (ctrl.signal.aborted) return;
+      const message = err instanceof Error ? err.message : String(err);
+      setAssistantError(true);
+      setError(message);
+      setStreaming(false);
+      const nextTurns = [...turnsRef.current, { id: assistantId, role: 'assistant' as const, text: message, error: true }];
+      turnsRef.current = nextTurns;
+      setTurns(nextTurns);
+      if (abortCtrlRef.current === ctrl) abortCtrlRef.current = null;
+    }
+  }, [abortActiveStream, clearPendingSubmit, modelName, modelPresetId, thinkingLevel]);
+
+  const handleHandsFreeChange = useCallback((listening: boolean): void => {
     setEnabled(listening);
     if (!listening) {
-      clearPendingSubmit();
-      setDraftText('');
-      voiceSession.clearTurns();
+      resetVoiceSession();
     }
-  };
+  }, [resetVoiceSession]);
 
-  const handleClosePanel = (): void => {
-    clearPendingSubmit();
-    setDraftText('');
-    voiceSession.clearTurns();
-    stopVoicePlayback();
+  const handleClosePanel = useCallback((): void => {
+    resetVoiceSession();
     handsFreeControlRef.current?.stop();
     setEnabled(false);
-  };
+  }, [resetVoiceSession]);
 
-  const handleHandsFreeTranscript = (text: string): void => {
-    const action = classifyVoiceUtterance(text, input);
+  const handleHandsFreeTranscript = useCallback((text: string): void => {
+    const action = classifyVoiceUtterance(text, draftRef.current);
     if (action.kind === 'ignore') return;
     if (action.kind === 'stop_playback') {
       clearPendingSubmit();
@@ -137,54 +276,54 @@ export function useComposerVoice({
     }
     if (action.kind === 'clear_draft') {
       clearPendingSubmit();
+      draftRef.current = '';
       setDraftText('');
-      handleInsertComposerText('');
       return;
     }
     if (action.kind === 'buffer') {
       clearPendingSubmit();
+      draftRef.current = action.text;
       setDraftText(action.text);
-      handleInsertComposerText(action.text);
       return;
     }
     if (action.kind === 'send_draft') {
-      dispatchVoicePrompt(action.text);
+      void dispatchVoicePrompt(action.text);
       return;
     }
     clearPendingSubmit();
-    handleInsertComposerText(action.text);
     const pendingText = action.text;
+    draftRef.current = pendingText;
     pendingTextRef.current = pendingText;
     setDraftText(pendingText);
     setPendingSend(true);
     pendingTimerRef.current = window.setTimeout(() => {
-      dispatchVoicePrompt(pendingText);
+      void dispatchVoicePrompt(pendingText);
     }, 1500);
-  };
+  }, [clearPendingSubmit, dispatchVoicePrompt]);
 
   return {
     enabled,
-    turns: voiceSession.turns,
+    turns,
     draftText,
     pendingSend,
+    streaming,
+    error,
     handsFreeUi,
     replySpeaking,
     handsFreeControlRef,
     setHandsFreeUi,
     handleHandsFreeChange,
     handleHandsFreeTranscript,
-    handleSendPending: () => dispatchVoicePrompt(pendingTextRef.current || draftText),
+    handleSendPending: () => {
+      void dispatchVoicePrompt(pendingTextRef.current || draftRef.current);
+    },
     handleCancelPending: () => {
       clearPendingSubmit();
+      draftRef.current = '';
       setDraftText('');
-      handleInsertComposerText('');
     },
-    handleClearTurns: voiceSession.clearTurns,
+    handleClearTurns: resetVoiceSession,
     handleClosePanel,
-    clearPendingOnManualAction: () => {
-      clearPendingSubmit();
-      setDraftText('');
-    },
     stopPlayback: stopVoicePlayback,
   };
 }

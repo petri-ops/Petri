@@ -191,17 +191,11 @@ export function SimpleChatComposer({
 
   const [micError, setMicError] = useState<string | null>(null);
   const runUsage = useRunUsage(conversationId);
-  const replyRunKey = activeRun ? `${activeRun.conversationId}:${activeRun.userTs || activeRun.assistantTs}` : '';
   const voice = useComposerVoice({
-    input,
-    replyRunKey,
-    assistantContent: activeRun?.assistantContent || '',
-    streaming,
-    assistantError: Boolean(activeRun?.assistantError),
-    handleInsertComposerText,
-    submitVoiceMessage: (text) => {
-      void submitComposer(text, { voiceReplyMode: true });
-    },
+    projectId,
+    modelPresetId: activeModelId || undefined,
+    modelName: activeModel?.model || undefined,
+    thinkingLevel: effectiveThinkingLevel !== 'standard' ? effectiveThinkingLevel : undefined,
   });
   const conversationUsage = useConversationUsage(conversationId, activeRun?.status ?? null);
   const tokenBudgetState = useTokenBudgetState();
@@ -396,13 +390,9 @@ export function SimpleChatComposer({
             value={input}
             placeholder={composerPlaceholder(compact)}
             onChange={(event) => {
-              voice.clearPendingOnManualAction();
               onInputChange(event);
             }}
             onKeyDown={(event) => {
-              if (event.key === 'Enter' && !event.shiftKey) {
-                voice.clearPendingOnManualAction();
-              }
               onKeyDown(event);
             }}
           />
@@ -605,7 +595,6 @@ export function SimpleChatComposer({
                 <button
                   className="sc-send-cta sc-send-cta-send"
                   onClick={(e) => {
-                    voice.clearPendingOnManualAction();
                     void submitComposer(input, { steer: e.ctrlKey || e.altKey });
                   }}
                   disabled={!input.trim()}
@@ -644,9 +633,9 @@ export function SimpleChatComposer({
         pendingSend={voice.pendingSend}
         userSpeaking={voice.handsFreeUi.speaking}
         transcribing={voice.handsFreeUi.busy}
-        streaming={streaming}
+        streaming={voice.streaming}
         replySpeaking={voice.replySpeaking}
-        error={voice.handsFreeUi.error || micError}
+        error={voice.error || voice.handsFreeUi.error}
         onStopPlayback={voice.stopPlayback}
         onSendPending={voice.handleSendPending}
         onCancelPending={voice.handleCancelPending}

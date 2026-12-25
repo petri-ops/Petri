@@ -113,19 +113,23 @@ function _newConvId() { return 'conv_' + uuidv4().slice(0, 12); }
 function _newMsgId() { return 'msg_' + uuidv4().slice(0, 12); }
 
 function getOrCreateActiveConversation(userId, hint) {
-  // BLOCK-88 P2（D3）— 复用路径恒排除联邦委托会话（origin 标记）：否则宿主的
-  // 下一条本地消息会落进「来自工程师 X 的委托」会话（隔离的反向污染）。
+  // BLOCK-88 P2（D3）— 复用路径恒排除联邦委托会话（origin 标记）；
+  // UI-799 — 同时排除语音独立面板会话（origin='voice-panel'），仅当调用方显式传
+  // conversationId 且 allowVoicePanel=true 时才允许定位到该语音会话，杜绝主↔语音互窜。
   const notFed = "(origin IS NULL OR origin != 'federation-delegation')";
+  const notIsolated = "(origin IS NULL OR origin NOT IN ('federation-delegation', 'voice-panel'))";
+  const allowVoicePanel = Boolean(hint && hint.allowVoicePanel === true);
   const projectId = hint && hint.projectId ? String(hint.projectId) : null;
   if (hint && hint.conversationId) {
+    const explicitFilter = allowVoicePanel ? notFed : notIsolated;
     const row = projectId
-      ? sqlite.prepare("SELECT * FROM copilot_conversations WHERE id=? AND user_id=? AND status='active' AND project_id=? AND " + notFed).get(hint.conversationId, userId, projectId)
-      : sqlite.prepare("SELECT * FROM copilot_conversations WHERE id=? AND user_id=? AND status='active' AND COALESCE(project_id, '')='' AND " + notFed).get(hint.conversationId, userId);
+      ? sqlite.prepare("SELECT * FROM copilot_conversations WHERE id=? AND user_id=? AND status='active' AND project_id=? AND " + explicitFilter).get(hint.conversationId, userId, projectId)
+      : sqlite.prepare("SELECT * FROM copilot_conversations WHERE id=? AND user_id=? AND status='active' AND COALESCE(project_id, '')='' AND " + explicitFilter).get(hint.conversationId, userId);
     if (row) return row;
   }
   const recent = projectId
-    ? sqlite.prepare("SELECT * FROM copilot_conversations WHERE user_id=? AND status='active' AND project_id=? AND " + notFed + " ORDER BY updated_at DESC LIMIT 1").get(userId, projectId)
-    : sqlite.prepare("SELECT * FROM copilot_conversations WHERE user_id=? AND status='active' AND COALESCE(project_id, '')='' AND " + notFed + " ORDER BY updated_at DESC LIMIT 1").get(userId);
+    ? sqlite.prepare("SELECT * FROM copilot_conversations WHERE user_id=? AND status='active' AND project_id=? AND " + notIsolated + " ORDER BY updated_at DESC LIMIT 1").get(userId, projectId)
+    : sqlite.prepare("SELECT * FROM copilot_conversations WHERE user_id=? AND status='active' AND COALESCE(project_id, '')='' AND " + notIsolated + " ORDER BY updated_at DESC LIMIT 1").get(userId);
   if (recent) return recent;
 
   const id = _newConvId();

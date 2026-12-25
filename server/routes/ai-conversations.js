@@ -25,6 +25,7 @@ function ensureProjectColumn() {
   if (!_projectColumnReady) {
     _projectColumnReady = (async () => {
       try { await adb.prepare('ALTER TABLE copilot_conversations ADD COLUMN project_id TEXT').run(); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
+      try { await adb.prepare('ALTER TABLE copilot_conversations ADD COLUMN origin TEXT').run(); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
       try { await adb.prepare('CREATE INDEX IF NOT EXISTS idx_conv_project ON copilot_conversations(user_id, project_id, status, updated_at DESC)').run(); } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     })();
   }
@@ -67,7 +68,7 @@ module.exports = function mountConversations(app) {
       // BLOCK-88 P3：includeFederated=1 且未指定项目时跨项目列出（含已绑定项目的
       // 联邦委托会话——它们 project_id 非空，会被下方空项目子句挡掉）。
       else if (!includeFederated) where.push("COALESCE(project_id, '')=''");
-      if (!includeFederated) where.push("(origin IS NULL OR origin != 'federation-delegation')");
+      if (!includeFederated) where.push("(origin IS NULL OR origin NOT IN ('federation-delegation', 'voice-panel'))");
       // post-H9 K2 / K-01/K-11：additive hasMore/nextCursor 信封。默认仍取前 100 条，
       // 多查 1 条用于判断是否存在下一页（不额外 COUNT(*)，避免每页全表计数）。
       // `conversations` 数组形状与顺序不变，前端既有消费方忽略新增字段（向后兼容）。
@@ -91,9 +92,11 @@ module.exports = function mountConversations(app) {
       const title = String((req.body && req.body.title) || '新对话').slice(0, 100);
       const lastPage = (req.body && req.body.lastPage) || null;
       const projectId = _projectIdFromReq(req);
-      await adb.prepare('INSERT INTO copilot_conversations(id, user_id, title, status, last_page, project_id, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?)')
-        .run(id, userId, title, 'active', lastPage, projectId, now, now);
-      res.json({status:'ok', conversation: {id, title, status:'active', last_page: lastPage, project_id: projectId, message_count: 0, created_at: now, updated_at: now}});
+      // UI-799 — 仅白名单允许创建独立语音对话线程（隔离主会话列表与主对话上下文）。
+      const origin = (req.body && req.body.origin === 'voice-panel') ? 'voice-panel' : null;
+      await adb.prepare('INSERT INTO copilot_conversations(id, user_id, title, status, last_page, project_id, origin, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?)')
+        .run(id, userId, title, 'active', lastPage, projectId, origin, now, now);
+      res.json({status:'ok', conversation: {id, title, status:'active', last_page: lastPage, project_id: projectId, origin, message_count: 0, created_at: now, updated_at: now}});
     } catch (e) { res.status(500).json({status:'error', error: e.message}); }
   });
 

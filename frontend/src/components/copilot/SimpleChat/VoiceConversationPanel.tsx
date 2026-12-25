@@ -218,7 +218,7 @@ function VoiceConversationPanelBody({
           </div>
 
           <div className={styles.footer}>
-            <span className={styles.footerHint}>关联当前会话</span>
+            <span className={styles.footerHint}>关联当前项目</span>
             <div className={styles.footerActions}>
               {replySpeaking && (
                 <button

@@ -195,6 +195,7 @@ module.exports = {
               conversationId: explicitConvId,
               page: context && context.page,
               projectId: context && context.projectId,
+              allowVoicePanel: Boolean(context && context.voiceReplyMode === true),
               titleHint:
                 messages[0] && messages[0].content
                   ? String(messages[0].content).slice(0, 40)
