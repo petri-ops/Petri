@@ -609,3 +609,52 @@
   color: var(--petri-text-tertiary);
   font-variant-numeric: tabular-nums;
 }
+
+/* UI-780 — 编辑历史消息时的快照回退轻条（输入框上方内联，取代突兀的遮罩红钮弹层） */
+.sc-checkpoint-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-2) var(--petri-space-3);
+  margin: 0 0 var(--petri-space-2);
+  padding: var(--petri-space-2) var(--petri-space-3);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-secondary);
+  min-width: 0;
+}
+
+.sc-checkpoint-bar__main {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.sc-checkpoint-bar__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--petri-text-tertiary);
+}
+
+.sc-checkpoint-bar__text {
+  min-width: 0;
+  color: var(--petri-text-secondary);
+  line-height: 1.45;
+}
+
+.sc-checkpoint-bar__err {
+  flex: 1 0 100%;
+  margin: 0;
+  color: var(--petri-danger);
+}
+
+.sc-checkpoint-bar__actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--petri-space-2);
+}

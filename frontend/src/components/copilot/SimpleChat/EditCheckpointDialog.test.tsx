@@ -10,9 +10,10 @@ describe('EditCheckpointDialog（BLOCK-244 C5）', () => {
     const onRollback = vi.fn();
     const onResend = vi.fn();
     const onCancel = vi.fn();
-    const { rerender } = render(
+    const { container, rerender } = render(
       <EditCheckpointDialog open at={Date.now()} onRollback={onRollback} onResend={onResend} onCancel={onCancel} />,
     );
+    expect(container.querySelector('.sc-full-access-overlay')).toBeNull();
     expect(screen.getByTestId('edit-checkpoint-warning').textContent).toContain('部分未记录');
     fireEvent.click(screen.getByTestId('edit-checkpoint-rollback'));
     expect(onRollback).toHaveBeenCalledTimes(1);
