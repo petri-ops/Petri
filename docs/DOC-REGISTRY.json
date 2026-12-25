@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 296,
+    "documentCount": 297,
     "lastUpdated": "2026-12-25",
-    "managedMarkdown": 268
+    "managedMarkdown": 269
   },
   "documents": [
     {
@@ -6425,6 +6425,24 @@
         "test/impact-map.json"
       ],
       "notes": "2026-12-25 立项（用户发令「可以的 先立包 排其它工作后面」）：修复侧边聊天报 UNIQUE constraint failed: loop_iterations.loop_run_id, loop_iterations.sequence——persistLoopIteration 只对 iteration_id 做 ON CONFLICT，对 (loop_run_id, sequence) 无兜底；非终态 run 复用/同会话双写入方会让 sequence 重号。status=planned，排在 GENUI-CROSS-SESSION-PATH-2026-12-25 与其它已排期工作之后，不占 active 槽位，开工前过启动检查单。"
+    },
+    {
+      "id": "VOICE-DUPLEX-STEP1-DESIGN-2026-12-25",
+      "path": "docs/voice-duplex-step1-design-2026-12-25.md",
+      "kind": "reference",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "voice-duplex-step1-design-2026-12-25",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-25",
+      "tags": [
+        "design",
+        "voice",
+        "g1-plus",
+        "draft"
+      ],
+      "notes": "实时语音第 1 步设计草案（免按键 + 回声消除 + 开口即停播）：记录本机实测 SenseVoice worker 耗时（753ms/626ms）、sherpa-onnx-node 2.0.3 内置 Vad/CircularBuffer/Denoiser/OfflineTts 盘点、两层上下文+前缀缓存省 Token 方案与蓝牙/回声/降级边界；零产品代码变更，未做物理外放/蓝牙延迟实测，等 owner 发令后开代码包 A。"
     }
   ],
   "lastUpdated": "2026-12-25"
