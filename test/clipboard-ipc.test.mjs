@@ -12,7 +12,6 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const channels = read('src/ipc/channels.js');
 const preload = read('src/preload.js');
-const ipcApp = fs.existsSync(path.join(ROOT, 'src/ipc/app.js')) ? read('src/ipc/app.js') : '';
 const helper = read('frontend/src/lib/conversationActions.ts');
 
 test('HK-01-1：剪贴板写通道在唯一注册表登记', () => {

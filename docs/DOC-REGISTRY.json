@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 294,
-    "lastUpdated": "2026-12-22",
-    "managedMarkdown": 266
+    "documentCount": 296,
+    "lastUpdated": "2026-12-25",
+    "managedMarkdown": 268
   },
   "documents": [
     {
@@ -6366,7 +6366,66 @@
       ],
       "notes": "收口自动交接（HANDOFF-AUTO-2026-12-22）：由 scripts/handoff-auto.mjs 在 npm run closeout 末尾自动重写（勿手改）；聚合 AUDIT-LOG 最近完成 + DOC-REGISTRY active 计划未完成项 + 最近提交/HEAD/工作树；幂等。深度说明仍见 docs/handoff-2026-12-22.md。",
       "phase": "ACTIVE"
+    },
+    {
+      "id": "GENUI-CROSS-SESSION-PATH-2026-12-25",
+      "capability": "genui-cross-session-path",
+      "path": "docs/genui-cross-session-path-plan-2026-12-25.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "genui-cross-session-path",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-25",
+      "tags": [
+        "work-package",
+        "G0",
+        "gen-ui"
+      ],
+      "touchSurface": [
+        "src/main/gen-ui/paths.js",
+        "src/ipc/gen-ui.js",
+        "test/genui-cross-session-scope.test.mjs",
+        "test/impact-map.json",
+        "evals/suites/smoke/genui-fragment-path.json",
+        "docs/post-k7-readings-single-source.json",
+        "test/clipboard-ipc.test.mjs",
+        "docs/genui-cross-session-path-plan-2026-12-25.md"
+      ],
+      "sharedBaselines": [
+        "test/impact-map.json"
+      ],
+      "notes": "2026-12-25 立项（用户发令「我觉得 要修理 你可以立包准备开始了」）：修复 Gen UI 跨会话路径解析 renameSync 他会话目录导致带会话状态时历史内嵌图消失；改只读共享解析 + gen-ui 根包含校验。 | 2026-12-25 收口：回归 7/7；负测旧实现实跑搬空源目录；test:changed 108/106 pass 0 fail；docs:check PASS(296)；顺带修上一包两处欠账（clipboard-w3c-write 挂 impact-map、clipboard-ipc 删未用变量）。"
+    },
+    {
+      "id": "LOOP-ITERATION-SEQUENCE-UNIQUE-2026-12-25",
+      "capability": "loop-iteration-sequence-unique",
+      "path": "docs/loop-iteration-sequence-unique-plan-2026-12-25.md",
+      "kind": "work-package",
+      "status": "planned",
+      "canonical": true,
+      "truthDomain": "loop-iteration-sequence-unique",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-25",
+      "tags": [
+        "work-package",
+        "harness",
+        "sqlite"
+      ],
+      "touchSurface": [
+        "server/db/loop-ledger.js",
+        "server/routes/harness/loop.js",
+        "test/loop-iteration-sequence-unique.test.mjs",
+        "test/impact-map.json",
+        "docs/loop-iteration-sequence-unique-plan-2026-12-25.md"
+      ],
+      "sharedBaselines": [
+        "test/impact-map.json"
+      ],
+      "notes": "2026-12-25 立项（用户发令「可以的 先立包 排其它工作后面」）：修复侧边聊天报 UNIQUE constraint failed: loop_iterations.loop_run_id, loop_iterations.sequence——persistLoopIteration 只对 iteration_id 做 ON CONFLICT，对 (loop_run_id, sequence) 无兜底；非终态 run 复用/同会话双写入方会让 sequence 重号。status=planned，排在 GENUI-CROSS-SESSION-PATH-2026-12-25 与其它已排期工作之后，不占 active 槽位，开工前过启动检查单。"
     }
   ],
-  "lastUpdated": "2026-12-22"
+  "lastUpdated": "2026-12-25"
 }

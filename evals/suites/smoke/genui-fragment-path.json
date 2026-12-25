@@ -1,6 +1,6 @@
 {
   "id": "smoke-genui-fragment-path",
-  "title": "GenUI 卡路径自愈：模型写截断会话目录 fragment→resolveFragmentPath basename 回退+自愈改名可解析（UI-502 缺陷回归）",
+  "title": "GenUI 卡路径解析：模型写截断会话目录 fragment→resolveFragmentPath 只读回退命中（不再 rename 他会话目录）（UI-502 缺陷回归 · GENUI-CROSS-SESSION-PATH-2026-12-25）",
   "category": "gen-ui",
   "accessMode": "full",
   "prompt": "请生成一个销售数据柱状图可视化页面，文件名 chart.html。本条请求标记 GENUI3W。",
@@ -20,6 +20,6 @@
     { "kind": "task_completed" },
     { "kind": "tool_used", "name": "workspace_write" },
     { "kind": "file_contains", "path": ".petri/gen-ui/conv_3c15-3c1/chart.html", "value": "销售柱状图" },
-    { "kind": "genui_fragment_resolves", "conversationId": "conv_7f268d84-full-sim", "basename": "chart.html", "expectRepaired": true, "contains": "销售柱状图" }
+    { "kind": "genui_fragment_resolves", "conversationId": "conv_7f268d84-full-sim", "basename": "chart.html", "expectRepaired": false, "contains": "销售柱状图" }
   ]
 }

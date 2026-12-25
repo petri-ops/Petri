@@ -661,7 +661,7 @@ export function evaluateCriterion(criterion, ctx) {
     }
     case 'genui_fragment_resolves': {
       // UI-502 缺陷回归（批次B）：直调生产 resolveFragmentPath（src/main/gen-ui/paths.js）
-      // 断言卡片路径解析可自愈回退（截断会话目录 → basename 命中 + repaired 改名）。
+      // 断言卡片路径解析可只读回退（截断会话目录 → basename 命中，不再 rename 他会话目录）。
       if (!ctx.workspacePath) return result(false, 'workspacePath 未解析');
       let outcome = null;
       try {

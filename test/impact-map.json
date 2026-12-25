@@ -866,6 +866,7 @@
         "src/main.js",
         "src/main/_window-create.js",
         "src/ipc/desktop-shell.js",
+        "src/ipc/clipboard-write.js",
         "src/ipc/channels.js",
         "src/ipc/terminal.js",
         "src/preload.js",
@@ -883,6 +884,7 @@
       ],
       "tests": [
         "test/block201-settings-baseline.test.mjs",
+        "test/clipboard-w3c-write.test.mjs",
         "frontend/src/components/shell/QuitSummaryDialog.test.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/DesktopBehaviorPanel.test.tsx"
       ],
@@ -942,7 +944,9 @@
         "scripts/block176-w7-live.mjs",
         "scripts/block178-live.mjs"
       ],
-      "tests": [],
+      "tests": [
+        "test/genui-cross-session-scope.test.mjs"
+      ],
       "commands": [
         "docs-check"
       ],
