@@ -9,7 +9,7 @@
       "name": "kernel",
       "pin": "kernel-repo.pin.json",
       "repo": "../petri-kernel",
-      "commit": "1a0a2cb914f1323e4166152e96f043e9c5244a84",
+      "commit": "80695c4475c56d3a7414d52632453eb490c09292",
       "tag": null,
       "packages": {
         "@petri/kernel": "0.3.0",
