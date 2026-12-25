@@ -64,25 +64,7 @@ export function DataManagement(): React.ReactElement | null {
       {info?.dataDir && (
         <div className="petri-data-dir-path" title={info.dataDir}>
           {info.dataDir}
-        </div>
-      )}
-      {sortedEntries.length > 0 && (
-        <div className="petri-data-breakdown">
-          {sortedEntries.map(([name, size]) => {
-            // BLOCK-150 ⑨：展示中文名（源侧 labels），原始目录/文件名留在 title 里
-            // 供与磁盘数据目录对照；未知键回退原名不硬编码。
-            const label = info?.labels?.[name];
-            return (
-              <div key={name} className="petri-data-breakdown-row">
-                <span className="petri-data-breakdown-name" title={name}>{label ?? name}</span>
-                <span className="petri-data-breakdown-size">{formatSize(size)}</span>
-              </div>
-            );
-          })}
-          <div className="petri-data-breakdown-row petri-data-breakdown-row--total">
-            <span>合计</span>
-            <span>{formatSize(info?.total)}</span>
-          </div>
+          {info.total != null ? ` · 合计 ${formatSize(info.total)}` : ''}
         </div>
       )}
       <button
@@ -93,6 +75,28 @@ export function DataManagement(): React.ReactElement | null {
       >
         {opening ? '打开中…' : '在文件管理器中打开'}
       </button>
+      {sortedEntries.length > 0 && (
+        <details className="petri-settings-advanced-details">
+          <summary>占用明细（{sortedEntries.length} 项）</summary>
+          <div className="petri-data-breakdown">
+            {sortedEntries.map(([name, size]) => {
+              // BLOCK-150 ⑨：展示中文名（源侧 labels），原始目录/文件名留在 title 里
+              // 供与磁盘数据目录对照；未知键回退原名不硬编码。
+              const label = info?.labels?.[name];
+              return (
+                <div key={name} className="petri-data-breakdown-row">
+                  <span className="petri-data-breakdown-name" title={name}>{label ?? name}</span>
+                  <span className="petri-data-breakdown-size">{formatSize(size)}</span>
+                </div>
+              );
+            })}
+            <div className="petri-data-breakdown-row petri-data-breakdown-row--total">
+              <span>合计</span>
+              <span>{formatSize(info?.total)}</span>
+            </div>
+          </div>
+        </details>
+      )}
     </div>
   );
 }

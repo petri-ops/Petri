@@ -10,10 +10,13 @@ import styles from '../project-workspace.module.css';
 export function TerminalPanel({
   project,
   backendStatus,
+  active = true,
 }: {
   /** BLOCK-72：全局 /backend 页无项目上下文——project 仅影响 workspacePath 展示与 openShell cwd */
   project?: Project;
   backendStatus: BackendStatus;
+  /** UI-774：嵌入折叠容器时仅在展开态按需拉取一次快照，不再后台每 5 秒轮询日志尾。 */
+  active?: boolean;
 }): React.ReactElement {
   const [snapshot, setSnapshot] = useState<{
     ok: boolean;
@@ -29,7 +32,7 @@ export function TerminalPanel({
       output: string;
     }>;
   } | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -44,10 +47,9 @@ export function TerminalPanel({
   }, []);
 
   useEffect(() => {
+    if (!active) return;
     void refresh();
-    const timer = window.setInterval(() => void refresh(), 5000);
-    return () => window.clearInterval(timer);
-  }, [refresh]);
+  }, [active, refresh]);
 
   const visibleProcesses = useMemo(() => snapshot?.processes || [], [snapshot]);
 
@@ -55,11 +57,12 @@ export function TerminalPanel({
     <div className={styles.terminalPanel}>
       <div className={styles.terminalPanelHead}>
           <div className={styles.terminalPanelTitleWrap}>
-            {/* UI-366 — 「后端」词汇退休：本地单进程 + 内嵌运行时架构下，
-                面向用户说「本地服务 / 运行时」，不再说后端 */}
+            {/* UI-366 / UI-774 — 通用桌面宿主只展示本地服务状态；R/Python 就绪态不再硬编码到全局诊断头 */}
             <div className={styles.terminalPanelTitle}>本地服务</div>
           <div className={styles.terminalPanelMeta}>
-            {project?.workspacePath || '全局 · 数据根目录'} · R {backendStatus.rRuntime ? '已就绪' : '未安装'} · Python {backendStatus.pyRuntime ? '已就绪' : '未安装'}
+            {project?.workspacePath
+              ? `${project.workspacePath} · R ${backendStatus.rRuntime ? '已就绪' : '未安装'} · Python ${backendStatus.pyRuntime ? '已就绪' : '未安装'}`
+              : '全局 · 按需读取本地服务状态与日志'}
           </div>
         </div>
         <div className={styles.terminalPanelActions}>
@@ -73,13 +76,15 @@ export function TerminalPanel({
           >
             打开日志
           </button>
-          <button
-            type="button"
-            className={styles.terminalPanelActionBtn}
-            onClick={() => void window.petriDesktop?.terminal?.openShell?.(project?.workspacePath)}
-          >
-            系统终端
-          </button>
+          {project && (
+            <button
+              type="button"
+              className={styles.terminalPanelActionBtn}
+              onClick={() => void window.petriDesktop?.terminal?.openShell?.(project.workspacePath)}
+            >
+              系统终端
+            </button>
+          )}
         </div>
       </div>
 
@@ -88,7 +93,7 @@ export function TerminalPanel({
       )}
 
       <div className={styles.terminalPanelList}>
-        {loading && !snapshot && <div className={styles.panelEmpty}>加载后端状态…</div>}
+        {loading && !snapshot && <div className={styles.panelEmpty}>读取本地服务状态…</div>}
         {visibleProcesses.map((proc) => (
           <details key={proc.id} className={styles.terminalProcessCard} open>
             <summary className={styles.terminalProcessSummary}>
@@ -103,12 +108,12 @@ export function TerminalPanel({
             </summary>
             <div className={styles.terminalProcessCommand}>{proc.command}</div>
             <pre className={styles.terminalProcessOutput}>
-              {loading && !snapshot ? '加载后端状态…' : proc.output || '暂无日志输出'}
+              {loading && !snapshot ? '读取本地服务状态…' : proc.output || '暂无日志输出'}
             </pre>
           </details>
         ))}
         {!loading && snapshot && visibleProcesses.length === 0 && (
-          <div className={styles.panelEmpty}>没有可显示的后端状态</div>
+          <div className={styles.panelEmpty}>暂无服务状态</div>
         )}
       </div>
     </div>

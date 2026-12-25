@@ -50,6 +50,7 @@ import { MemoryPanel } from './DesktopSettingsPanel/sections/MemoryPanel';
 import { AuditTabs } from './DesktopSettingsPanel/sections/AuditTabs';
 // UI-704 加映五 — 诊断面板归位维护页折叠块
 import { DiagnosticsFold } from './DesktopSettingsPanel/sections/DiagnosticsFold';
+import { LessonEvidencePanel } from './DesktopSettingsPanel/sections/LessonEvidencePanel';
 // BLOCK-160 W2 P2（ORC-1）— Agent 用户规则面板（rules.json CRUD 读面）
 import { AgentRulesPanel } from './DesktopSettingsPanel/sections/AgentRulesPanel';
 import { ToolApprovalPanel } from './DesktopSettingsPanel/sections/ToolApprovalPanel';
@@ -96,6 +97,7 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
     resetActiveSection,
   } = useSettingsTransferState({ activeSection, activeLabel: activeSectionMeta.label });
   const backendStatus = useBackendStatus();
+  const [diagnosticsOpen, setDiagnosticsOpen] = useState(initialDiagnosticsOpen);
   // BLOCK-455 D6 — 渠道行详情展开态（能力位/选择器控件在详情里）
   const [expandedEndpoints, setExpandedEndpoints] = useState<Record<string, boolean>>({});
   // BLOCK-92 Wave B-4 — API Endpoint 编辑器状态簇外迁
@@ -564,43 +566,39 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
               onToggleTelemetry={(next) => void handleToggleTelemetry(next)}
               onConfigChanged={bumpVersion}
             />
-            {/* UI-708 — 数据目录 / 运行环境 / 回收站从「远程与计算」归位到这里（功能零删） */}
             <section className="petri-settings-section">
-              <div className="petri-settings-section__heading">
-                <h3>本地数据与回收站</h3>
-                <p>查看数据占用与已安装运行时；恢复或永久清理项目与会话记录。</p>
-              </div>
               <DataManagement />
-              <hr className="petri-section-divider" />
-              <HarnessEnvironment />
-              <hr className="petri-section-divider" />
-              <TrashManagement />
             </section>
-            {/* UI-704 加映五 — 原独立「运行时与诊断」归位到这里（功能零删，默认折叠） */}
             <section className="petri-settings-section">
-              <DiagnosticsFold open={initialDiagnosticsOpen}>
-                <TerminalPanel backendStatus={backendStatus} />
+              <details className="petri-settings-advanced-details">
+                <summary>实验特性</summary>
+                <ExperimentalFeaturesSection
+                  key={`experimental-${settingsVersion}`}
+                  bridge={window.petriAgentFlags?.agentWorkbenchFlags}
+                  showHeading={false}
+                />
+              </details>
+              <details className="petri-settings-advanced-details">
+                <summary>回收站</summary>
+                <TrashManagement />
+              </details>
+              <details className="petri-settings-advanced-details">
+                <summary>配置迁移（从其他 Agent 导入）</summary>
+                <ExternalImportPanel />
+              </details>
+              <details className="petri-settings-advanced-details">
+                <summary>运行环境包</summary>
+                <HarnessEnvironment />
+              </details>
+              <DiagnosticsFold open={diagnosticsOpen} onToggle={setDiagnosticsOpen}>
+                <TerminalPanel backendStatus={backendStatus} active={diagnosticsOpen} />
               </DiagnosticsFold>
-            </section>
-            {/* UI-704 — 原 general「配置迁移」并入数据与维护（深链 ?section=general 归一到这里） */}
-            <section className="petri-settings-section">
-              <div className="petri-settings-section__heading">
-                <h3>配置迁移</h3>
-                <p>从其他 Agent 工具导入配置：只读预览 → 勾选确认 → 应用（可回滚），凭据永不导入。</p>
-              </div>
-              <ExternalImportPanel />
+              <details className="petri-settings-advanced-details">
+                <summary>Harness 自进化证据（只读）</summary>
+                <LessonEvidencePanel />
+              </details>
             </section>
           </>
-        )}
-
-        {activeSection === 'maintenance' && (
-          <section className="petri-settings-section">
-            <div className="petri-settings-section__heading">
-              <h3>实验特性</h3>
-              <p>长会话与长任务开关已实机验证并默认开启（2026-09-18 裁决）；其余实验开关默认关闭，打开前请确认你的使用场景（原「实验特性」分区并入数据与维护）。</p>
-            </div>
-            <ExperimentalFeaturesSection key={`experimental-${settingsVersion}`} bridge={window.petriAgentFlags?.agentWorkbenchFlags} />
-          </section>
         )}
         </div>
       </div>

@@ -119,7 +119,7 @@ function setupTerminalIpc({ mainWindow, getProcs, getLogDir, readLogTail } = {})
       const processes = [
         {
           id: "petri-server",
-          label: "R 后端",
+          label: "本地服务",
           command: `node ${resolveCore("server", "server.js")}`,
           status: rServerProc && !rServerProc.killed ? "running" : "stopped",
           pid: rServerProc?.pid || null,

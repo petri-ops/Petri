@@ -1,14 +1,10 @@
 import { SettingsField } from './SettingsField';
 import { ExportDiagnostic } from './sections/ExportDiagnostic';
 import { ConfigTransferPanel } from './sections/ConfigTransferPanel';
-import { LessonEvidencePanel } from './sections/LessonEvidencePanel';
 
 /**
- * MaintenanceSection — 「隐私与维护」分区（BLOCK-201 W2 从 696→750 行面板抽出）。
- *
- * 抽出的唯一触发是 code-size 门禁（面板基线 696 / 预算 700）：本包新增搜索与备份面后
- * 顶爆预算，按「已超健康体量的文件先拆再加」纪律把这一整节（反馈/更新/诊断/配置备份）
- * 搬成独立组件，而不是申请例外或抬基线。
+ * MaintenanceSection — 「数据与维护」主屏分区（BLOCK-201 W2；UI-774 精简收敛）。
+ * 主屏仅保留配置备份、诊断日志导出与错误反馈；低频/研究观测面收敛至折叠区。
  */
 interface Props {
   telemetryEnabled: boolean;
@@ -22,8 +18,16 @@ export function MaintenanceSection({ telemetryEnabled, onToggleTelemetry, onConf
     <section className="petri-settings-section">
       <div className="petri-settings-section__heading">
         <h3>数据与维护</h3>
-        <p>数据目录、备份、诊断与反馈；更新会在界面上主动提示，不用进这里找。</p>
+        {/* L6-6（蓝图 L-72/BLOCK-410）：本地主权说明合并入副标题（UI-774 去冗余段落） */}
+        <p role="note" data-testid="local-sovereignty-note">
+          本机优先：数据、模型凭据与产物均保存在本机，核心链路本地运行、全程可审计。
+        </p>
       </div>
+      {/* BLOCK-201 W2 — 设置全景导出/导入（注册表 6 族；凭据与未注册落点显式排除） */}
+      <ConfigTransferPanel onChanged={onConfigChanged} />
+      <SettingsField icon="download" label="诊断日志" trailing hint="导出本地诊断信息用于排查问题">
+        <ExportDiagnostic />
+      </SettingsField>
       {/* M2-3：可选错误遥测开关（默认关闭，用户主动开启） */}
       <SettingsField
         icon="shield"
@@ -41,21 +45,6 @@ export function MaintenanceSection({ telemetryEnabled, onToggleTelemetry, onConf
           onChange={(event) => onToggleTelemetry(event.target.checked)}
         />
       </SettingsField>
-      {/* L6-6（蓝图 L-72/BLOCK-410）：本地主权说明——产品人设「跑在你机器上」的设置面可见形态 */}
-      <p className="petri-field__hint" role="note" data-testid="local-sovereignty-note">
-        本机优先：数据、模型凭据与产物均保存在本机，核心链路本地运行、全程可审计。
-      </p>
-      <SettingsField icon="download" label="诊断日志" trailing hint="导出本地诊断信息用于排查问题">
-        <ExportDiagnostic />
-      </SettingsField>
-      {/* EVO-4 UI-716 — harness 自进化证据（只读快照，零写入控件）。
-          偏好预审「文字少」：说明收敛到面板内一行，字段不再重复 hint；
-          不用 trailing：panel 内容宽度可变，trailing 会把 label 列挤成竖排。 */}
-      <SettingsField icon="bar-chart" label="Harness 自进化证据">
-        <LessonEvidencePanel />
-      </SettingsField>
-      {/* BLOCK-201 W2 — 设置全景导出/导入（注册表 6 族；凭据与未注册落点显式排除） */}
-      <ConfigTransferPanel onChanged={onConfigChanged} />
     </section>
   );
 }
