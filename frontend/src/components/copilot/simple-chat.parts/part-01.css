@@ -81,7 +81,7 @@
 }
 
 .sc-model-name-btn {
-  border-radius: 999px;
+  border-radius: var(--petri-radius-pill);
 }
 
 .sc-model-btn {

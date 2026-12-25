@@ -353,7 +353,7 @@
 }
 
 .rvw-inline-edit-btn:hover:not(:disabled) {
-  background: var(--petri-bg-hover);
+  background: var(--petri-hover);
   border-color: var(--petri-border-strong);
 }
 

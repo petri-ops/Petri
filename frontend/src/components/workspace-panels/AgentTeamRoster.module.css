@@ -34,7 +34,7 @@
 .badgeWarn {
   padding: 0 6px;
   border: 1px solid var(--petri-border-card);
-  border-radius: 999px;
+  border-radius: var(--petri-radius-pill);
   color: var(--petri-text-secondary);
   white-space: nowrap;
 }

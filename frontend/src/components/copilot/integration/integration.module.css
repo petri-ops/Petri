@@ -54,7 +54,7 @@
 }
 
 .chatCardLinkFloating:hover {
-  background-color: var(--petri-bg-hover, rgba(0, 0, 0, 0.04));
+  background-color: var(--petri-hover, rgba(0, 0, 0, 0.04));
 }
 
 .chatCardLinkFloating:focus {

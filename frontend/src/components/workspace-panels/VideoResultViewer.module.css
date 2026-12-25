@@ -13,7 +13,7 @@
   width: 100%;
   object-fit: contain;
   border: 1px solid var(--petri-border-card);
-  border-radius: 8px;
+  border-radius: var(--petri-radius-lg);
   background: var(--petri-bg-elevated);
 }
 
@@ -33,7 +33,7 @@
   font-size: var(--petri-font-size-body);
   color: var(--petri-text-secondary);
   border: 1px solid var(--petri-border-card);
-  border-radius: 8px;
+  border-radius: var(--petri-radius-lg);
 }
 
 .metaRow {

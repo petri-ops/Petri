@@ -150,10 +150,6 @@
      取值优先复用既有语义令牌（surface 类用 var() 引用，明暗双主题自动适配），
      颜色类对齐组件原 fallback，保证零视觉回归。 */
   --petri-info: #1565c0;
-  --petri-bg-hover: var(--petri-hover);
-  --petri-surface-raised: var(--petri-bg-elevated);
-  --petri-bg-surface-raised: var(--petri-bg-elevated);
-  --petri-surface-strong: var(--petri-bg-surface);
   --petri-shadow-sm: 0 1px 2px color-mix(in srgb, var(--petri-text) 8%, transparent);
   /* ===== UI-155 / 关闭合并后暴露的 theme-token-contract 缺口 =====
      --petri-surface-2 与 --petri-status-idle 此前被 simple-chat.css
@@ -167,12 +163,6 @@
      fallback），project-workspace.module.css / useCodeMirrorEditor.ts 引用
      裸 --petri-status-success。取值优先 var() 引用既有语义令牌（明暗自动
      适配），颜色类对齐组件原 fallback，保证零视觉回归。 */
-  --petri-fg: var(--petri-text);
-  --petri-fg-muted: var(--petri-text-muted);
-  --petri-bg-elev: var(--petri-bg-elevated);
-  --petri-bg-button: var(--petri-bg-surface);
-  --petri-bg-button-hover: var(--petri-bg-hover);
-  --petri-mono: var(--petri-font-mono);
   --petri-status-success: #22c55e;
 
   /* ===== BLOCK-161 W2 — 档位体系（plan §3-W2）=====

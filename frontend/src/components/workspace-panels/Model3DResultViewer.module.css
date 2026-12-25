@@ -13,7 +13,7 @@
   flex: 1;
   min-height: 160px;
   border: 1px solid var(--petri-border-card);
-  border-radius: 8px;
+  border-radius: var(--petri-radius-lg);
   overflow: hidden;
   cursor: pointer;
 }
@@ -94,7 +94,7 @@
    theme token 阶梯口径，禁零定义字面量）。 */
 .sceneSpecPanel {
   border: 1px solid var(--petri-border-card);
-  border-radius: 8px;
+  border-radius: var(--petri-radius-lg);
   padding: 6px 10px;
   font-size: var(--petri-font-size-sm, 12px);
   color: var(--petri-text-muted);

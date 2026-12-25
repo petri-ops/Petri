@@ -14,7 +14,7 @@
   gap: var(--petri-space-1);
   padding: 3px 10px;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--petri-radius-pill);
   background: var(--petri-accent);
   color: #ffffff;
   font-size: var(--petri-font-size-sm);

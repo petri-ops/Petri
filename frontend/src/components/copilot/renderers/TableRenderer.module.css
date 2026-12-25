@@ -82,7 +82,7 @@
 }
 
 .bodyRow:hover {
-  background: var(--petri-bg-hover, color-mix(in srgb, var(--petri-text) 6%, transparent));
+  background: var(--petri-hover, color-mix(in srgb, var(--petri-text) 6%, transparent));
 }
 
 .cell {
@@ -168,7 +168,7 @@
 }
 
 .downloadButton:active {
-  background: var(--petri-bg-hover, color-mix(in srgb, var(--petri-text) 8%, transparent));
+  background: var(--petri-hover, color-mix(in srgb, var(--petri-text) 8%, transparent));
 }
 
 .downloadButton:focus-visible {

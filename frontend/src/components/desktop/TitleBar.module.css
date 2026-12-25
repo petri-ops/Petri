@@ -526,7 +526,7 @@
 
 .noticeUnread {
   padding: 0 6px;
-  border-radius: 999px;
+  border-radius: var(--petri-radius-pill);
   background: var(--petri-accent-bg);
   color: var(--petri-text);
 }
@@ -635,7 +635,7 @@
 .noticeKind {
   margin-top: 1px;
   padding: 0 6px;
-  border-radius: 999px;
+  border-radius: var(--petri-radius-pill);
   background: var(--petri-bg-subtle);
   color: var(--petri-text-secondary);
   white-space: nowrap;

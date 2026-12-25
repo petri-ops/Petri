@@ -19,7 +19,7 @@
   padding: var(--petri-space-6);
   border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-lg);
-  background: var(--petri-surface-raised);
+  background: var(--petri-bg-elevated);
   box-shadow: 0 22px 60px color-mix(in srgb, var(--petri-bg-canvas) 60%, transparent);
 }
 

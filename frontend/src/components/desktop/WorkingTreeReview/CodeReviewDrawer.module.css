@@ -28,7 +28,7 @@
   max-width: 90vw;
   height: 100%;
   background: var(--petri-surface-dim, #1e1e1e);
-  color: var(--petri-fg, #e0e0e0);
+  color: var(--petri-text, #e0e0e0);
   border-left: 1px solid var(--petri-divider);
   box-shadow: var(--petri-shadow-menu);
   display: flex;
@@ -49,7 +49,7 @@
   justify-content: space-between;
   padding: var(--petri-space-4) var(--petri-space-5);
   border-bottom: 1px solid var(--petri-divider);
-  background: var(--petri-bg-elev, #2a2a2a);
+  background: var(--petri-bg-elevated, #2a2a2a);
   flex-shrink: 0;
   gap: var(--petri-space-4);
   min-height: 52px;
@@ -73,7 +73,7 @@
 
 .drawerFilePath {
   font-family: var(--petri-font-mono);
-  color: var(--petri-fg-muted, #888);
+  color: var(--petri-text-muted, #888);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -119,7 +119,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--petri-fg-muted, #888);
+  color: var(--petri-text-muted, #888);
   font-size: var(--petri-font-size-body);
 }
 
@@ -132,7 +132,7 @@
 }
 
 .binaryMarker {
-  color: var(--petri-fg-muted, #888);
+  color: var(--petri-text-muted, #888);
   font-style: italic;
   font-size: var(--petri-font-size-body);
   text-align: center;
@@ -163,14 +163,14 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--petri-space-2) var(--petri-space-4);
-  background: var(--petri-bg-elev, #2a2a2a);
+  background: var(--petri-bg-elevated, #2a2a2a);
   border-bottom: 1px solid var(--petri-divider);
   flex-shrink: 0;
 }
 
 .diffPaneLabel {
   font-family: var(--petri-font-mono);
-  color: var(--petri-fg-muted, #888);
+  color: var(--petri-text-muted, #888);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-weight: 600;
@@ -187,7 +187,7 @@
   flex: 1;
   width: 100%;
   background: var(--petri-bg, #1e1e1e);
-  color: var(--petri-fg, #e0e0e0);
+  color: var(--petri-text, #e0e0e0);
   border: none;
   padding: 10px var(--petri-space-4);
   font-family: var(--petri-font-mono);
@@ -216,7 +216,7 @@
   justify-content: space-between;
   padding: 10px var(--petri-space-5);
   border-top: 1px solid var(--petri-divider);
-  background: var(--petri-bg-elev, #2a2a2a);
+  background: var(--petri-bg-elevated, #2a2a2a);
   flex-shrink: 0;
   gap: var(--petri-space-4);
   min-height: 48px;
@@ -225,7 +225,7 @@
 
 .drawerHint {
   font-size: var(--petri-font-size-sm);
-  color: var(--petri-fg-muted, #888);
+  color: var(--petri-text-muted, #888);
   flex: 1;
   min-width: 0;
 }
@@ -242,7 +242,7 @@
   padding: var(--petri-space-2) 14px;
   border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-sm);
-  background: var(--petri-bg-button, #3a3a3a);
+  background: var(--petri-bg-surface, #3a3a3a);
   color: inherit;
   cursor: pointer;
   transition: background var(--petri-duration-fast) ease;
@@ -251,7 +251,7 @@
 }
 
 .drawerBtn:hover:not(:disabled) {
-  background: var(--petri-bg-button-hover, #4a4a4a);
+  background: var(--petri-hover, #4a4a4a);
 }
 
 .drawerBtn:disabled {

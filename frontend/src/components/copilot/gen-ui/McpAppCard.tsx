@@ -177,7 +177,7 @@ export const McpAppCard = React.memo(function McpAppCard({
   return (
     <div
       data-testid="mcp-app-card"
-      style={{ border: '1px solid var(--border-color, currentColor)', borderRadius: 8, overflow: 'hidden', marginTop: 8 }}
+      style={{ border: '1px solid var(--border-color, currentColor)', borderRadius: 'var(--petri-radius-lg)', overflow: 'hidden', marginTop: 8 }}
     >
       <div style={{ padding: '4px 10px', fontSize: 'var(--petri-font-size-xs)', opacity: 0.72 }}>{title}</div>
       <iframe

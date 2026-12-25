@@ -124,7 +124,7 @@
 }
 .resultsLibraryBadge[data-status='pending'] {
   color: var(--petri-text-secondary, #5a5a5a);
-  background: var(--petri-surface-strong, #f0f0f0);
+  background: var(--petri-bg-surface, #f0f0f0);
 }
 .resultsLibraryBadge[data-status='failed'] {
   color: var(--petri-danger, #c62828);
@@ -232,7 +232,7 @@
   cursor: pointer;
 }
 .analysisLaunchRun:disabled {
-  background: var(--petri-surface-strong, #f0f0f0);
+  background: var(--petri-bg-surface, #f0f0f0);
   color: var(--petri-text-tertiary, #8a8a8a);
   cursor: not-allowed;
 }

@@ -8,12 +8,12 @@
 .actions details { position: relative; }
 .actions summary { list-style: none; border: 1px solid var(--petri-border-card); border-radius: var(--petri-radius-md); padding: 5px 9px; cursor: pointer; }
 .status { display: flex; gap: var(--petri-space-3); align-items: center; color: var(--petri-text-secondary); font-size: var(--petri-font-size-sm); }
-.replayConfirm { display: grid; gap: var(--petri-space-3); padding: var(--petri-space-4); border: 1px solid var(--petri-border-card); border-radius: var(--petri-radius-lg); background: var(--petri-surface-raised); }
+.replayConfirm { display: grid; gap: var(--petri-space-3); padding: var(--petri-space-4); border: 1px solid var(--petri-border-card); border-radius: var(--petri-radius-lg); background: var(--petri-bg-elevated); }
 .replayConfirm ul { margin: 0; padding-left: 20px; color: var(--petri-text-secondary); font-size: var(--petri-font-size-sm); line-height: 1.55; }
 .technical { color: var(--petri-text-secondary); font-size: var(--petri-font-size-sm); }
 .technical dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--petri-space-1) 10px; }
 .technical dd { margin: 0; overflow-wrap: anywhere; font-family: var(--petri-font-mono); }
-.code { margin: 0; padding: 14px; overflow: auto; border: 1px solid var(--petri-border-card); border-radius: var(--petri-radius-lg); background: var(--petri-surface-raised); max-height: 68vh; }
+.code { margin: 0; padding: 14px; overflow: auto; border: 1px solid var(--petri-border-card); border-radius: var(--petri-radius-lg); background: var(--petri-bg-elevated); max-height: 68vh; }
 .code code { white-space: pre; font: var(--petri-font-size-body) / 1.55 var(--petri-font-mono); }
 
 .surface button:focus-visible,

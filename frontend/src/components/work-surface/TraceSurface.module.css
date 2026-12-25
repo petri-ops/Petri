@@ -90,7 +90,7 @@
 
 .chip {
   border: 1px solid var(--petri-border-card);
-  border-radius: 999px;
+  border-radius: var(--petri-radius-pill);
   background: transparent;
   color: var(--petri-text-secondary);
   padding: 1px var(--petri-space-2);
@@ -152,7 +152,7 @@
 .badge {
   flex: 0 0 auto;
   padding: 0 6px;
-  border-radius: 999px;
+  border-radius: var(--petri-radius-pill);
   background: var(--petri-bg-subtle);
   color: var(--petri-text-secondary);
   white-space: nowrap;

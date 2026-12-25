@@ -58,7 +58,7 @@
   align-items: center;
   gap: var(--petri-space-1);
   padding: var(--petri-space-1) 10px;
-  border-radius: 20px;
+  border-radius: var(--petri-radius-pill);
   background: var(--petri-bg-subtle);
   border: 1px solid var(--petri-border-card);
 }
