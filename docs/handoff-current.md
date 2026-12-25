@@ -1,15 +1,15 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改），仅保留最新工作交接状态。
-> 生成时间：2026-12-25 · HEAD：`6d3913736` · 分支：`main` · 工作树：有 6 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-25 · HEAD：`3aa15509a` · 分支：`main` · 工作树：有 4 个未提交改动（closeout 后提交）
 
 ## 最近提交
+- 3aa15509a DOC: archive 12 static 2026-11-19/20 material rows from AUDIT-LOG with index link
+- e439b2acb FIX: collapse consecutive blank lines in audit-compact and parse 3-col record rows in handoff-auto
 - 6d3913736 DOC: roll up 2026-12-23..25 changes into AUDIT-LOG and compact chain
 - ad8e5b964 DOC: add Sequence 3 local SUS rollout plan (no outreach)
 - 1cd75d761 DOC: close Sequence 2 non-goals and purify handoff-auto to latest state only
 - 3f7bb9b31 FIX: add OS sandbox denial hints, preserve real incident error codes, and specialize lesson-distiller rules
-- b6a7154f5 CI: run desktop-ci stability job on ubuntu-latest to avoid macos-latest capacity cancels
-- 895545531 FEAT: enable OS sandbox by default on Seatbelt/bwrap and clear remaining 6 test:all reds
 
 ## 最近完成（来自 AUDIT-LOG）
 - **2026-12-20 · FORMAT-RHYTHM-REMEDIATION-2026-12-19** — FORMAT-RHYTHM-REMEDIATION-2026-12-19 收口：用户发令「行 你设计一下 直接把所有待做的任务一次性推完 中间不要暂停」→ 十切片串行全收口：S-01 取消跟踪 server/petri.db + AGENTS.md 目录图/pin 流程归位（d87565a81）→ S-02 gate:tracked-consistency…
