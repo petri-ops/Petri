@@ -500,6 +500,31 @@
   background: var(--petri-accent-surface); color: var(--petri-text);
 }
 
+/* UI-793 — 免按键语音模式三态视觉反馈：使用状态语义令牌区分 hover 与监听/说话/转写中 */
+.sc-handsfree-on,
+.sc-handsfree-on:hover:not(:disabled) {
+  background: var(--petri-status-success-bg);
+  color: var(--petri-status-success-fg);
+  box-shadow: 0 0 0 1px var(--petri-status-success-fg);
+}
+
+.sc-handsfree-speaking,
+.sc-handsfree-speaking:hover:not(:disabled) {
+  background: var(--petri-status-success-fg);
+  color: var(--petri-on-solid);
+  box-shadow: 0 0 0 2px var(--petri-status-success-bg);
+  animation: sc-handsfree-pulse 1.1s ease-in-out infinite;
+}
+
+.sc-handsfree-busy {
+  opacity: 0.72;
+}
+
+@keyframes sc-handsfree-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--petri-status-success-bg); }
+  50% { box-shadow: 0 0 0 4px var(--petri-status-success-bg); }
+}
+
 .sc-access-overlay {
   position: fixed;
   inset: 0;

@@ -64,6 +64,9 @@ describe('ComposerMicButton（麦克风 + UI-793 免按键语音开关）', () =
     const hfBtn = screen.getByTestId('composer-handsfree-toggle');
     expect(hfBtn.getAttribute('aria-pressed')).toBe('true');
     expect(hfBtn.getAttribute('data-speaking')).toBe('true');
+    expect(hfBtn.getAttribute('data-state')).toBe('speaking');
+    expect(hfBtn.className).toContain('sc-handsfree-on');
+    expect(hfBtn.className).toContain('sc-handsfree-speaking');
     expect(hfBtn.getAttribute('title')).toContain('检测到说话');
     fireEvent.click(screen.getByTestId('composer-mic-toggle'));
     expect(handsFreeState.stop).toHaveBeenCalledTimes(1);

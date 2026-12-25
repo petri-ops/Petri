@@ -230,6 +230,9 @@ export function useComposerMic({ onTranscript, disabled = false }: UseComposerMi
     let graph: CaptureGraph | null = null;
     try {
       ctx = new AudioCtx();
+      if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+        await ctx.resume().catch(() => {});
+      }
       silentGain = ctx.createGain();
       silentGain.gain.value = 0;
       silentGain.connect(ctx.destination);

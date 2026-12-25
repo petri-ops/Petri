@@ -63,12 +63,20 @@ export function ComposerMicButton({
     handsFree.toggle();
   };
 
+  const handsFreeState = handsFree.speaking
+    ? 'speaking'
+    : handsFree.busy
+      ? 'busy'
+      : handsFree.listening
+        ? 'listening'
+        : 'idle';
+
   return (
     <>
       {handsFree.supported && (
         <button
           type="button"
-          className={`sc-knowledge-toggle${handsFree.listening ? ' sc-knowledge-toggle-on' : ''}`}
+          className={`sc-knowledge-toggle${handsFree.listening ? ' sc-knowledge-toggle-on sc-handsfree-on' : ''}${handsFree.speaking ? ' sc-handsfree-speaking' : ''}${handsFree.busy ? ' sc-handsfree-busy' : ''}`}
           data-testid="composer-handsfree-toggle"
           onClick={handleHandsFreeToggle}
           disabled={disabled || mic.busy}
@@ -76,6 +84,7 @@ export function ComposerMicButton({
           aria-label="免按键语音模式"
           aria-pressed={handsFree.listening}
           data-speaking={handsFree.speaking ? 'true' : 'false'}
+          data-state={handsFreeState}
         >
           <Icon name="audio-lines" size={14} />
         </button>

@@ -187,6 +187,9 @@ export function useHandsFreeVoice({ onTranscript, disabled = false }: UseHandsFr
     let graph: CaptureGraph | null = null;
     try {
       ctx = new AudioCtx();
+      if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+        await ctx.resume().catch(() => {});
+      }
       silentGain = ctx.createGain();
       silentGain.gain.value = 0;
       silentGain.connect(ctx.destination);
@@ -196,7 +199,7 @@ export function useHandsFreeVoice({ onTranscript, disabled = false }: UseHandsFr
         silentGain,
         graph: null as unknown as CaptureGraph,
         sampleRate,
-        vad: new LocalVadGate(),
+        vad: new LocalVadGate({ minThreshold: 0.008, noiseMultiplier: 2.6 }),
         preRoll: new PcmRingBuffer(sampleRate, 300),
         utterance: [],
         uploadQueue: Promise.resolve(),

@@ -21,13 +21,16 @@ function installMockAudio() {
       workletPort = this.port;
     }
   }
+  const resume = vi.fn().mockResolvedValue(undefined);
   class FakeAudioContext {
+    state: 'suspended' | 'running' = 'suspended';
     sampleRate = 16000;
     destination = {};
     audioWorklet = { addModule };
     createGain = () => ({ gain: { value: 0 }, connect: vi.fn(), disconnect: vi.fn() });
     createMediaStreamSource = () => ({ connect: vi.fn(), disconnect: vi.fn() });
     createScriptProcessor = vi.fn();
+    resume = resume;
     close = vi.fn().mockResolvedValue(undefined);
   }
 
@@ -46,6 +49,7 @@ function installMockAudio() {
 
   return {
     tracks,
+    resume,
     getUserMedia,
     pushFrame: (amp: number, samples = 640) => {
       workletPort?.onmessage?.({
@@ -84,6 +88,7 @@ describe('useHandsFreeVoice（包 D：免按键监听 + 开口停播 + 自动转
       result.current.toggle();
       await Promise.resolve();
     });
+    expect(mocks.resume).toHaveBeenCalledTimes(1);
     expect(mocks.getUserMedia).toHaveBeenCalledWith({ audio: VOICE_AUDIO_CONSTRAINTS });
     expect(result.current.listening).toBe(true);
 
