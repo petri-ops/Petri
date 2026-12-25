@@ -33,7 +33,7 @@ export interface ComposerSendApi {
   handleMoveQueued: (id: string, dir: -1 | 1) => void;
   handleSteerQueued: (id: string) => Promise<void>;
   handleGenUiFollowUp: (request: GenUiFollowUpRequest) => Promise<GenUiFollowUpResult>;
-  submitComposer: (rawText: string, opts?: { steer?: boolean }) => Promise<void>;
+  submitComposer: (rawText: string, opts?: { steer?: boolean; voiceReplyMode?: boolean }) => Promise<void>;
   loadPromptHistory: () => string[];
 }
 
@@ -105,7 +105,7 @@ export function useComposerSend({
     } catch { return []; }
   }, [projectId]);
 
-  const sendWithRefs = useCallback(async (text: string): Promise<boolean> => {
+  const sendWithRefs = useCallback(async (text: string, opts?: { voiceReplyMode?: boolean }): Promise<boolean> => {
     // BLOCK-91 — 附件真实接入：发送前上传到工作区 .chat-attachments/，
     // 引用行由上下文单列表尾追（模型按路径读取）。无项目（欢迎页）
     // 诚实报错——不再静默丢弃附件。
@@ -115,7 +115,7 @@ export function useComposerSend({
     // A3 — 用户主动发送 = 回到底部意图，恢复自动跟随。
     atBottomRef.current = true;
     setShowJumpToBottom(false);
-    const ok = await send(composed);
+    const ok = await send(composed, opts?.voiceReplyMode ? { voiceReplyMode: true } : undefined);
     if (ok) {
       appendPromptHistory(composed);
       composerContext.clearAll();
@@ -164,11 +164,11 @@ export function useComposerSend({
   // UI-620 — 统一提交路由：空闲直发；运行中默认进消息排队（Qoder chatQueue 形态），
   // Ctrl/Alt+Enter（或发送键带修饰键）= 直接插话：task/:id/steer 在下一个安全边界注入。
   // 插话被拒（非运行/网络）时回退为普通排队并诚实提示；入队前上传附件随队保存，避免图留输入框。
-  const submitComposer = useCallback(async (rawText: string, opts?: { steer?: boolean }) => {
+  const submitComposer = useCallback(async (rawText: string, opts?: { steer?: boolean; voiceReplyMode?: boolean }) => {
     const trimmed = rawText.trim();
     if (!trimmed) return;
     if (!streaming) {
-      await sendWithRefs(trimmed);
+      await sendWithRefs(trimmed, opts?.voiceReplyMode ? { voiceReplyMode: true } : undefined);
       return;
     }
     if (!opts?.steer && queuedPrompts.length >= QUEUE_CAP) {

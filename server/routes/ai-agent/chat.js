@@ -341,7 +341,7 @@ module.exports = {
           const userMessageText = lastUserMessage ? String(lastUserMessage.content || '') : '';
           (async () => {
             try {
-              if (wantKind === 'primary' && userMessageText) {
+              if (wantKind === 'primary' && userMessageText && !(context && context.voiceReplyMode === true)) {
                 const { shouldUseChitchatFastPath } = require('../../helpers/decision/intent-router');
                 const decision = await shouldUseChitchatFastPath(userMessageText);
                 if (decision.fastPath) {

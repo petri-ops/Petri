@@ -496,10 +496,10 @@ async function runAgentLoop({
   } catch (e) {
     console.warn('[agent-runner] resident handover inject failed:', e && e.message);
   }
-  // BLOCK-212 + P1-1 — 静态前缀锁入 run 内恒定指令与安全约束，动态上下文留末尾。
+  // BLOCK-212 + P1-1 — 静态前缀锁入 run 内恒定指令与安全约束，动态上下文留末尾（UI-797 语音约束仅追加此处）。
   const rolePrefix = roleDirective ? '\n\n=== 子智能体角色专职约束 ===\n' + roleDirective : '';
   const staticPrefix = staticPrompt + rolePrefix;
-  const dynamicContext = systemPrompt;
+  const dynamicContext = require('./helpers/agent/voice-reply-directive').appendVoiceReplyDirective(systemPrompt, context);
   const fullMessages = require('./helpers/prompt-assembly').assembleMessages({
     staticPrefix,
     dynamicContext,

@@ -239,7 +239,7 @@ export function SimpleChatComposer({
     if (action.kind === 'send_draft') {
       clearPendingVoiceSubmit();
       handleInsertComposerText('');
-      void submitComposer(action.text);
+      void submitComposer(action.text, { voiceReplyMode: true });
       return;
     }
     // UI-796 — 完整句不再同一毫秒抢发：先放进输入框留 1.5s 续说/修改窗口，
@@ -250,7 +250,7 @@ export function SimpleChatComposer({
     pendingVoiceSubmitRef.current = window.setTimeout(() => {
       pendingVoiceSubmitRef.current = null;
       handleInsertComposerText('');
-      void submitComposer(pendingText);
+      void submitComposer(pendingText, { voiceReplyMode: true });
     }, 1500);
   };
 

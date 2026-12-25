@@ -84,6 +84,8 @@ export interface CopilotContext {
   approvedPlanId?: string;
   /** BLOCK-55 P1 — 批准并清上下文执行：本 turn 消息数组仅含 spec 自包含首条。 */
   approvedPlanFresh?: boolean;
+  /** UI-797 — 本回合来自免按键实时语音对话：保留完整项目上下文，仅要求模型用 1–2 句短口语回复。 */
+  voiceReplyMode?: boolean;
   /** Project modality: single-cell / spatial / genome / etc. */
   projectModality?: string;
   /** Dataset summaries in current project (id + name + type + rows) */
