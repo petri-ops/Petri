@@ -1,15 +1,15 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改），仅保留最新工作交接状态。
-> 生成时间：2026-12-25 · HEAD：`3aa15509a` · 分支：`main` · 工作树：有 4 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-25 · HEAD：`032a2de79` · 分支：`main` · 工作树：有 3 个未提交改动（closeout 后提交）
 
 ## 最近提交
-- 3aa15509a DOC: archive 12 static 2026-11-19/20 material rows from AUDIT-LOG with index link
-- e439b2acb FIX: collapse consecutive blank lines in audit-compact and parse 3-col record rows in handoff-auto
-- 6d3913736 DOC: roll up 2026-12-23..25 changes into AUDIT-LOG and compact chain
-- ad8e5b964 DOC: add Sequence 3 local SUS rollout plan (no outreach)
-- 1cd75d761 DOC: close Sequence 2 non-goals and purify handoff-auto to latest state only
-- 3f7bb9b31 FIX: add OS sandbox denial hints, preserve real incident error codes, and specialize lesson-distiller rules
+- 032a2de79 REFACTOR: eliminate 6 set-state-in-effect suppressions in top-churn frontend files
+- 1190d0b99 REFACTOR: eliminate all 7 react-hooks suppressions in ScientificInteractionViewer
+- 89042be35 CHORE: tighten checkJs baseline (1641->1639) and lint warnings baseline (1580->1577)
+- cd8d16819 TEST: add 5-fault end-to-end distill regression and match overwrite_required/content_conflict
+- 57eb33ca3 FEAT: wire learning-loop distill/reject routes, pass explicit DB handle, and preserve rollback lessons
+- c4cf65156 DOC: note deferred Sequences 3/5/6 under personal research positioning in AGENTS.md
 
 ## 最近完成（来自 AUDIT-LOG）
 - **2026-12-20 · FORMAT-RHYTHM-REMEDIATION-2026-12-19** — FORMAT-RHYTHM-REMEDIATION-2026-12-19 收口：用户发令「行 你设计一下 直接把所有待做的任务一次性推完 中间不要暂停」→ 十切片串行全收口：S-01 取消跟踪 server/petri.db + AGENTS.md 目录图/pin 流程归位（d87565a81）→ S-02 gate:tracked-consistency…

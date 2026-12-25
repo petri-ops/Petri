@@ -17,3 +17,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-25T00:59:01.360Z -->
 最后更新：2026-12-22（📌 **HANDOFF-2026-12-22 交接文档落档（active）**：面向下一 Agent 自包含交接 `docs/handoff-2026-12-22.md`（已登记 DOC-REGISTRY + docs/README 入口）——现状/最近提交/未完成 LARGE-FILE-OPT wave-2 剩余 17 文件（A 机械 11 / B 巨型组件 2 / C 单巨型函数 4）/收口流程/命令踩坑/最小提示词；无 active 工作包。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-25T02:32:18.343Z -->
+最后更新：2026-12-22（✅ **HANDOFF-AUTO-2026-12-22 收口（收口自动交接 · 轻量包）**：`scripts/handoff-auto.mjs` 挂 `npm run closeout` 末尾自动重写 `docs/handoff-current.md`（AUDIT-LOG 最近完成 + DOC-REGISTRY active 计划未完成项 + 最近提交/HEAD/工作树；幂等）；skill/checklist 补自动交接约定；HK-01 `test/handoff-auto.test.mjs` 5/5 + docs:check/closeout 全绿；证据 `acceptance/handoff-auto-2026-12-22/`。G0 永久 maintained · G1 进行中（六序按令推进）。）

@@ -21,9 +21,9 @@
       "path": "frontend/src/components/copilot/SimpleChat.tsx",
       "wave": "A",
       "module": "W-03",
-      "lines": 666,
-      "bytes": 32783,
-      "sha256": "c56364a45fe51bdc169f0e73a04b99b5e0a51278d98b19585457db67ca3bc54c"
+      "lines": 656,
+      "bytes": 32321,
+      "sha256": "7adbba24a05e02829a5c04c6575c3b570a5ac3215769717edcd7c6af675f1198"
     },
     {
       "path": "frontend/src/components/copilot/SimpleChat/hooks/useThinkingLevel.ts",
@@ -45,9 +45,9 @@
       "path": "frontend/src/pages/project-workspace.tsx",
       "wave": "B",
       "module": "W-02",
-      "lines": 612,
-      "bytes": 29637,
-      "sha256": "ce180f95dec8b245f53758fbd2489d97b9cad418d3a41421e655a26f613848ff"
+      "lines": 615,
+      "bytes": 29762,
+      "sha256": "8520f450fec2e0c2ebcacb8f118e487671283a215887eb20fb0080d9bc16c138"
     },
     {
       "path": "frontend/src/components/workspace-panels/ResultArtifactShell.tsx",
@@ -282,7 +282,7 @@
       "sha256": "019325fa0420bff7cf690c516b858e58b6350617ce7a5d50126344237d0f2922"
     }
   ],
-  "total": 25679,
+  "total": 25672,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1538,6 +1538,19 @@
       "to": {
         "lines": 406,
         "bytes": 17987
+      }
+    },
+    {
+      "path": "frontend/src/pages/project-workspace.tsx",
+      "reason": "batch7 eliminate react-hooks/set-state-in-effect suppression via render-time prevJobsError alignment",
+      "date": "2026-12-25",
+      "from": {
+        "lines": 612,
+        "bytes": 29637
+      },
+      "to": {
+        "lines": 615,
+        "bytes": 29762
       }
     }
   ]
