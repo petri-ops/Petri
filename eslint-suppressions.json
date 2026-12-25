@@ -51,7 +51,7 @@
   },
   "frontend/src/components/desktop/AppRailContext.tsx": {
     "react-hooks/set-state-in-effect": {
-      "count": 2
+      "count": 1
     }
   },
   "frontend/src/components/desktop/DesktopSettingsPanel/sections/DataManagement.tsx": {
