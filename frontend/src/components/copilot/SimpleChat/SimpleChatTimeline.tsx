@@ -26,6 +26,7 @@ import { LoopStatusPanel } from './LoopStatusPanel';
 import { SimpleChatMessageRow } from './SimpleChatMessageRow';
 import { TurnBoundary } from '../TimelineBoundaries';
 import { Icon } from '@/components/icons/Icon';
+import petriLogo from '@/assets/petri-logo.png';
 
 // BLOCK-154 波次 3 — 无 timeline 分段消息的共享空数组（行 memo 的 segments prop
 // 需要稳定引用；`?? []` 每次新建会击穿 memo）。
@@ -186,7 +187,7 @@ export function SimpleChatTimeline({
       {standaloneDurableLoop && (
         <div className="sc-msg sc-msg-assistant" aria-label="历史任务循环">
           <div className="sc-msg-avatar">
-            <Icon name="cpu" size={16} />
+            <img className="sc-msg-avatar-logo" src={petriLogo} alt="Petri" width={20} height={20} />
           </div>
           <div className="sc-msg-body">
             <LoopStatusPanel loop={standaloneDurableLoop} pending={false} />

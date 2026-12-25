@@ -38,6 +38,7 @@ import type { FormattedError } from '../useErrorFormatter';
 import { parseInlineAttachments, workspaceFileUrl, type InlineAttachmentImage } from './attachmentInline';
 import { ImagePreviewModal } from './ImagePreviewModal';
 import { MessageStatsPanel } from './MessageStatsPanel';
+import petriLogo from '@/assets/petri-logo.png';
 // BLOCK-246 C4 — 动作注册表（复制/重新生成/分支/加入上下文/评价）
 import { buildMessageActions, polishPrompt, selectFollowupPrompts, type MessageActionId, type MessageRatingValue } from './messageActions';
 
@@ -223,7 +224,7 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
           {m.role === 'user' ? (
             <Icon name="user" size={16} />
           ) : (
-            <Icon name="petri" size={16} />
+            <img className="sc-msg-avatar-logo" src={petriLogo} alt="Petri" width={20} height={20} />
           )}
         </div>
         {m.role === 'user' ? (

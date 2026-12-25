@@ -43,6 +43,19 @@
   margin-top: 2px;
 }
 
+/* 品牌 PNG 头像自带米白圆角底，去掉容器底色避免深色主题下透出双色边 */
+.sc-msg-assistant .sc-msg-avatar:has(.sc-msg-avatar-logo) {
+  background: transparent;
+}
+
+.sc-msg-avatar-logo {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  border-radius: var(--petri-radius-md);
+}
+
 .sc-msg-body {
   flex: 0 1 auto;
   min-width: 0;
