@@ -59,5 +59,5 @@ flowchart LR
 
 1. **包 A（前端采集迁移）**：`AudioWorkletNode` 替代 `ScriptProcessorNode` + `echoCancellation` + 300ms 环形预缓冲 + `devicechange` 重连；保留现有「点按模式」兼容。
 2. **包 B（本地检测 + 停播钩子）**：自适应能量门限（可选升级 `sherpa-onnx` `Vad` + ~2MB Silero 权重）+ 本地 `stopPlayback()` 瞬断。
-3. **包 C（常驻 ASR worker）**：给 `local-asr.js` 加可回收单实例 worker 模式，实机对比冷/热耗时并补回归测。
+3. **包 C（常驻 ASR worker · 已于 2026-12-25 落地实测）**：`local-asr.js` + `local-asr-worker.js --serve` 单实例常驻复用 `OfflineRecognizer`（闲置 5 分钟自动回收、崩溃重试 1 次）。本机 2s 16kHz 静音 WAV 实测对比：冷启动 `wallMs=698ms (asrMs=572ms)` → 常驻热请求 **`wallMs=47ms (asrMs=47ms)`**（提速约 15 倍；物理麦/外放/蓝牙仍待人工实机验收）。
 4. **实机验收（必须人工在真麦 + 外放 + 蓝牙耳机下跑）**：① 外放播报不自激；② 说话时停播主观无明显迟滞；③ 蓝牙切入/切出不失声；④ 断网下全流程仍可用；⑤ 打断不杀后台任务。
