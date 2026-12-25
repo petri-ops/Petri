@@ -6,7 +6,7 @@ import { resolveAgentCategory } from '@/lib/agentCategories';
 import { EXEC_TOOL_NAMES, formatToolDuration, formatToolSideEffects, TOOL_ACTIVITY_ICONS, type ToolActivityItem } from '../toolActivity';
 import { projectExecutionAxis } from '@/lib/statusProjection';
 import { parseAnsiToSpans } from '../ansi';
-import { ANSI_CSI_RE, ACTIVITY_AGENT_TOOLS, QODER_WRITE_TOOLS, RowCopyButton, previewSourceOf, useSubAgentElapsed } from './shared';
+import { ANSI_CSI_RE, ACTIVITY_AGENT_TOOLS, QODER_WRITE_TOOLS, useSubAgentElapsed } from './shared';
 
 const CodeMirrorDiffView = lazy(() =>
   import('@/components/desktop/WorkingTreeReview/CodeMirrorDiffView').then((m) => ({ default: m.CodeMirrorDiffView }))
@@ -47,7 +47,6 @@ export function ReasoningRow({ text, label, preview }: {
           <Icon name={open ? 'chevron-down' : 'chevron-right'} size={12} />
         </span>
       </button>
-      {!open && <RowCopyButton text={text} />}
       {open && <p className="sc-tool-reasoning-text">{text}</p>}
     </div>
   );
@@ -501,12 +500,6 @@ export function QoderRow({ activity }: { activity: ToolActivityItem }) {
       : () => () => {},
     () => (activity.agentRunId ? getSubAgentTaskSnapshot(activity.agentRunId) : null)
   );
-  // UI-437 v5.8 — 行级复制：折叠态悬停即现，复制该行可见内容（不触发行展开）
-  const rowCopyText = (() => {
-    const parts = [activity.actionDetail, activity.summary && activity.summary !== 'ok' ? activity.summary : '']
-      .filter(Boolean);
-    return parts.length ? parts.join(' → ') : previewSourceOf(activity);
-  })();
   const spawnElapsedMs = useSubAgentElapsed(subSnap?.startedAt, subSnap?.status === 'running');
   // UI-437 — ZCode 形态：写入/编辑行带 +N -N 差异角标（changeDiff 为预计算聚合值）。
   const isWrite = QODER_WRITE_TOOLS.has(activity.name);
@@ -598,10 +591,6 @@ export function QoderRow({ activity }: { activity: ToolActivityItem }) {
           <Icon name={open ? 'chevron-down' : 'chevron-right'} size={12} />
         </span>
       </button>
-      {/* UI-437 v5.8/v5.11 — 行级复制钮只服务折叠态（悬停显现）；展开态隐藏：
-          展开体的复制 affordance 归属内容本体（JSON 框内右上角钮/终端块钮），
-          行级钮在展开后会成为掉行首的游离图标（用户实测反馈） */}
-      {!open && <RowCopyButton text={rowCopyText} />}
       {open && (isExec
         ? <TerminalBody activity={activity} />
         : <ActivityBody activity={activity} subSnap={subSnap} />)}

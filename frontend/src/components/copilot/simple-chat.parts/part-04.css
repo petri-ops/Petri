@@ -136,7 +136,6 @@
   min-width: 0;
   padding: 2px 2px;
   border: 0;
-  border-top: 1px solid var(--petri-divider);
   border-radius: 0;
   background: transparent;
   color: var(--petri-text-secondary);

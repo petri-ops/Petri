@@ -22,7 +22,7 @@ import type { ConversationSegment, ReasoningSegment, ToolsSegment } from './conv
 import { ChatArtifactCard } from './ChatArtifactCard';
 import { ChatArtifactGridCard } from './ChatArtifactGridCard';
 import { groupGeneratedActivities } from '@/lib/generatedArtifactGroups';
-import { RowCopyButton, ToolActivityList } from './ToolActivityList';
+import { ToolActivityList } from './ToolActivityList';
 
 /**
  * 思考节点（UI-437 v4 加映 — 与工具行同款骨架：brain 图标 + 标签 + 箭头，
@@ -54,7 +54,6 @@ function ReasoningSegmentRow({ segment }: { segment: ReasoningSegment }): React.
           <Icon name={open ? 'chevron-down' : 'chevron-right'} size={12} />
         </span>
       </button>
-      {!open && <RowCopyButton text={segment.text} />}
       {open && <p className="sc-tool-reasoning-text">{segment.text}</p>}
     </div>
   );

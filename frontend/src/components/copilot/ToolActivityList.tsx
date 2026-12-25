@@ -9,7 +9,6 @@ import { ToolRowBoundary } from './TimelineBoundaries';
 import { McpAppCard } from './gen-ui/McpAppCard';
 import { ActivityRow, QoderRow, ReasoningRow, TerminalRow } from './tool-activity/rows';
 import { RUNNING_STATUSES, useRunningElapsed } from './tool-activity/shared';
-export { RowCopyButton } from './tool-activity/shared';
 
 export function ToolActivityList({
   activities,

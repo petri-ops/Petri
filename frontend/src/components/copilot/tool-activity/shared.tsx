@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Icon } from '@/components/icons/Icon';
-import { EXEC_TOOL_NAMES, type ToolActivityItem } from '../toolActivity';
+import { type ToolActivityItem } from '../toolActivity';
 
 // ANSI CSI 序列（ESC=0x1b 开头）——预编译供输出尾逐行剥离
 const ANSI_CSI_RE = new RegExp(String.fromCharCode(27) + '\\[[0-9;]*[A-Za-z]', 'g');
@@ -21,33 +20,6 @@ const RUNNING_STATUSES: ReadonlySet<ToolActivityItem['status']> = new Set([
   'awaiting_confirmation',
 ]);
 
-/** UI-437 v5.16 — 行级复制钮（共享组件）：工具行/簇内思考行/独立思考节点同款。
- *  行尾右侧、悬停显现（is-copied 常显 1.5s）、stopPropagation 不触发行展开；
- *  剪贴板不可用静默失败（内容仍可见可手动选择）。v5.13 布局语义：行头
- *  flex-basis 0 让本钮恒落行尾（不掉行首）。 */
-export function RowCopyButton({ text, ariaLabel }: { text: string; ariaLabel?: string }) {
-  const [copied, setCopied] = useState(false);
-  const label = ariaLabel || '复制该行内容';
-  return (
-    <button
-      type="button"
-      className={`sc-tool-row-copy${copied ? ' is-copied' : ''}`}
-      title={label}
-      aria-label={label}
-      onClick={(e) => {
-        e.stopPropagation();
-        if (!text) return;
-        navigator.clipboard.writeText(text).then(() => {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 1500);
-        }).catch(() => { /* 静默 */ });
-      }}
-    >
-      <Icon name={copied ? 'check' : 'copy'} size={11} />
-    </button>
-  );
-}
-
 /** BLOCK-108 P3 — Qoder 行形态的类别图标与状态词。 */
 const QODER_WRITE_TOOLS: ReadonlySet<string> = new Set(['workspace_write', 'workspace_replace']);
 
@@ -63,15 +35,6 @@ function useSubAgentElapsed(startedAt: number | undefined, active: boolean): num
     };
   }, [startedAt, active]);
   return elapsedMs;
-}
-
-/**
- * BLOCK-108 P3 — Qoder 统一单行行式（时间线模式专属）预览源派发。
- */
-function previewSourceOf(activity: ToolActivityItem): string {
-  const isExec = EXEC_TOOL_NAMES.has(activity.name);
-  if (isExec) return (activity.command || activity.actionDetail || '').split('\n')[0] || '';
-  return activity.actionDetail || activity.summary || '';
 }
 
 /**
@@ -93,4 +56,4 @@ function useRunningElapsed(active: boolean): number | null {
   return elapsedMs;
 }
 
-export { ANSI_CSI_RE, ACTIVITY_AGENT_TOOLS, RUNNING_STATUSES, QODER_WRITE_TOOLS, previewSourceOf, useSubAgentElapsed, useRunningElapsed };
+export { ANSI_CSI_RE, ACTIVITY_AGENT_TOOLS, RUNNING_STATUSES, QODER_WRITE_TOOLS, useSubAgentElapsed, useRunningElapsed };

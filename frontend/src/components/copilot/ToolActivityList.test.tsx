@@ -281,7 +281,7 @@ describe('BLOCK-108 P3 Qoder 行形态（时间线模式 collapseWhenSettled）'
     expect(screen.queryByTestId('tool-term-output')).toBeNull();
   });
 
-  it('Q5 思考入簇：「已思考」单行置顶，折叠预览 + 点击展开全文', async () => {
+  it('Q5 思考入簇：「思考」单行置顶，折叠预览 + 点击展开全文', () => {
     render(
       <ToolActivityList
         activities={[execActivity()]}
@@ -294,13 +294,9 @@ describe('BLOCK-108 P3 Qoder 行形态（时间线模式 collapseWhenSettled）'
     expect(screen.getByRole('button', { name: '展开 思考' })).toBeTruthy();
     expect(screen.getByText(/先确认登记行再改文档/)).toBeTruthy();
     expect(screen.queryByText(/第二行细节/)).toBeNull();
-    // UI-437 v5.16 — 思考行行级复制钮与工具行同款：复制全文（非预览截断）
-    const writeText = vi.fn((_text: string) => Promise.resolve());
-    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
+    // UI-779 — 折叠态行尾不渲染外置复制钮，点击展开全文
     const reasoningRow = screen.getByRole('button', { name: '展开 思考' }).closest('.sc-tool-qoder-row') as HTMLElement;
-    fireEvent.click(reasoningRow.querySelector('button[aria-label="复制该行内容"]') as HTMLElement);
-    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
-    expect(writeText.mock.calls[0][0]).toBe('先确认登记行再改文档\n第二行细节');
+    expect(reasoningRow.querySelector('button[aria-label="复制该行内容"]')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: '展开 思考' }));
     expect(screen.getByText(/第二行细节/)).toBeTruthy();
   });
@@ -432,7 +428,7 @@ describe('BLOCK-108 P3 Qoder 行形态（时间线模式 collapseWhenSettled）'
     expect(summarizeToolCall('mcp__ext__run', { q: 'x' }).actionLabel).toBe('已调用');
   });
 
-  it('UI-437 v5.8 行级复制：点击复制钮写入该行可见内容', async () => {
+  it('UI-779 折叠态不渲染外置行级复制钮（避免占坑导致右箭头不齐与 hover 溢出）', () => {
     render(
       <ToolActivityList
         activities={[{
@@ -443,15 +439,8 @@ describe('BLOCK-108 P3 Qoder 行形态（时间线模式 collapseWhenSettled）'
         collapseWhenSettled
       />
     );
-    const writeText = vi.fn((_text: string) => Promise.resolve());
-    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
-    // v3 语义：完成簇默认折叠，先点运行摘要行展开，行级复制钮才渲染
     fireEvent.click(screen.getByText(/执行工具 1 次/));
-    const btns = screen.getAllByRole('button', { name: '复制该行内容' });
-    expect(btns.length).toBeGreaterThanOrEqual(1);
-    fireEvent.click(btns[0]);
-    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
-    expect(writeText.mock.calls[0][0]).toBe('knowledge_search（spaceEnabled=false） → spaceEnabled false · hits 0 条');
+    expect(screen.queryByRole('button', { name: '复制该行内容' })).toBeNull();
   });
 
   it('UI-437 v5.14 行级耗时只显示慢调用（≥1s）：毫秒级读数是噪声', () => {
@@ -503,8 +492,7 @@ describe('BLOCK-108 P3 Qoder 行形态（时间线模式 collapseWhenSettled）'
       />
     );
     fireEvent.click(screen.getByText(/执行工具 1 次/));
-    // 展开前行级复制钮在（悬停显现）；点行头展开后隐藏（复制 affordance 归 JSON 框内钮）
-    expect(screen.getAllByRole('button', { name: '复制该行内容' }).length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByRole('button', { name: '复制该行内容' })).toBeNull();
     fireEvent.click(screen.getByTestId('qoder-row-head'));
     // v5.11 — 无「返回」标题、无工具名行：展开体首个内容直接就是 JSON 本体
     expect(screen.queryByText('返回')).toBeNull();

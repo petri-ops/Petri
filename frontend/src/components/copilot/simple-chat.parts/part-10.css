@@ -545,10 +545,19 @@
   background: transparent;
 }
 
-/* UI-437 v4 — 运行级折叠行：整段任务（多轮）收成一行运行摘要，
-   点开才是每轮思考和执行的细节。复用 qoder 行骨架，识别度靠 ✓ + 轮次计数。 */
+/* UI-437 v4 — 运行级折叠行：整段任务（多轮）收成一行紧贴左侧文字宽度的运行摘要，
+   点开才是每轮思考和执行的细节。 */
+.sc-run-fold > .sc-run-fold-line {
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 100%;
+}
+
 .sc-run-fold-line {
+  width: fit-content;
+  max-width: 100%;
   padding: 5px var(--petri-space-2);
+  border-radius: var(--petri-radius-md);
 }
 
 .sc-run-fold .sc-tool-qoder-label {
