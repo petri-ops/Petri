@@ -245,6 +245,13 @@ function listLoopActions(loopRunId, { limit = 200 } = {}) {
   `).all(loopRunId, limit).map(parseLoopActionRow);
 }
 
+function isLoopIterationSequenceConflict(err) {
+  const msg = String(err && err.message || '');
+  return msg.includes('UNIQUE constraint failed')
+    && msg.includes('loop_iterations')
+    && msg.includes('sequence');
+}
+
 function persistLoopIteration(iteration) {
   if (!iteration?.iterationId || !iteration?.loopRunId || !iteration?.hash) {
     throw new Error('loop_iteration_persistence_fields_required');
@@ -253,9 +260,22 @@ function persistLoopIteration(iteration) {
     throw new Error('loop_iteration_sequence_invalid');
   }
   const tx = db.transaction(() => {
-    const existing = db.prepare('SELECT hash FROM loop_iterations WHERE iteration_id=?').get(iteration.iterationId);
-    if (existing && existing.hash !== iteration.hash) {
-      throw new Error('loop_iteration_immutable');
+    const existing = db.prepare('SELECT hash, sequence FROM loop_iterations WHERE iteration_id=?').get(iteration.iterationId);
+    if (existing) {
+      if (existing.hash !== iteration.hash) {
+        throw new Error('loop_iteration_immutable');
+      }
+      return existing.sequence;
+    }
+    let effectiveSequence = iteration.sequence;
+    const seqOwner = db.prepare(
+      'SELECT iteration_id FROM loop_iterations WHERE loop_run_id=? AND sequence=?'
+    ).get(iteration.loopRunId, effectiveSequence);
+    if (seqOwner && seqOwner.iteration_id !== iteration.iterationId) {
+      const nextRow = db.prepare(
+        'SELECT COALESCE(MAX(sequence), 0) + 1 AS next_seq FROM loop_iterations WHERE loop_run_id=?'
+      ).get(iteration.loopRunId);
+      effectiveSequence = nextRow.next_seq;
     }
     db.prepare(`
       INSERT INTO loop_iterations(
@@ -268,7 +288,7 @@ function persistLoopIteration(iteration) {
     `).run(
       iteration.iterationId,
       iteration.loopRunId,
-      iteration.sequence,
+      effectiveSequence,
       iteration.observedStateDigest || null,
       JSON.stringify(iteration.goalGapIds || []),
       iteration.decision,
@@ -285,7 +305,7 @@ function persistLoopIteration(iteration) {
       persistLoopAction({
         ...iteration.proposedAction,
         loopRunId: iteration.loopRunId,
-        sequence: iteration.sequence,
+        sequence: effectiveSequence,
         iterationId: iteration.iterationId,
       });
     }
@@ -306,8 +326,18 @@ function persistLoopIteration(iteration) {
         hash: decisionHash,
       });
     }
+    return effectiveSequence;
   });
-  tx();
+  // 跨进程 WAL 并发兜底（与 BLOCK-450 task_events 同形）：最多重试 3 次
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      tx();
+      break;
+    } catch (err) {
+      if (isLoopIterationSequenceConflict(err) && attempt < 2) continue;
+      throw err;
+    }
+  }
   return getLoopIteration(iteration.iterationId);
 }
 

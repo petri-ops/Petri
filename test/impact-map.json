@@ -10780,6 +10780,26 @@
       ]
     },
     {
+      "id": "loop-iteration-sequence-unique",
+      "classifiesScripts": false,
+      "note": "LOOP-ITERATION-SEQUENCE-UNIQUE-2026-12-25：loop_iterations (loop_run_id, sequence) 原子重分配兜底、复用 run 接续、双写入方并发及 /api/loop/iterate 事务化校验回归。",
+      "patterns": [
+        "server/db/loop-ledger.js",
+        "server/routes/harness/loop.js",
+        "test/loop-iteration-sequence-unique.test.mjs"
+      ],
+      "tests": [
+        "test/loop-iteration-sequence-unique.test.mjs",
+        "test/loop-durability.test.mjs",
+        "test/loop-api.test.mjs",
+        "test/loop-agent-integration.test.mjs",
+        "test/loop-controller-integration.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
       "id": "single-db-shutdown",
       "classifiesScripts": false,
       "note": "P0-3 agent-task-store 复用 connection.js 唯一 DB 句柄并消除 duplicate column 噪音、移除 connection.js 抢注 SIGINT/SIGTERM、exit-lifecycle 有序排水（http→onShutdown→checkpoint/close）并被 /api/_internal/shutdown 复用。",

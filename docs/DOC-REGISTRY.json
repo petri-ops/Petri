@@ -6403,7 +6403,7 @@
       "capability": "loop-iteration-sequence-unique",
       "path": "docs/loop-iteration-sequence-unique-plan-2026-12-25.md",
       "kind": "work-package",
-      "status": "planned",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "loop-iteration-sequence-unique",
       "entrypoint": "docs/README.md",

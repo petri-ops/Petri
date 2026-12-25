@@ -44,56 +44,58 @@ module.exports = {
         if (!loopRunInput.loopRunId || !loopRunInput.loopStatus) {
           return res.status(400).json({ ok: false, error: 'loop_run_required' });
         }
-        const existing = db.getLoopRun(loopRunInput.loopRunId);
-        if (existing && existing.projectId !== body.projectId) {
-          return res.status(403).json({ ok: false, error: 'cross_project_isolation' });
+        const iterationInput = body.iteration;
+        if (!iterationInput || typeof iterationInput !== 'object') {
+          return res.status(400).json({ ok: false, error: 'iteration_required' });
         }
-        if (existing) {
-          const transition = loopContract.checkLoopStatusTransition(
-            existing.loopStatus,
-            loopRunInput.loopStatus,
-          );
-          if (transition instanceof Error) {
-            return res.status(422).json({ ok: false, error: transition.message });
-          }
-        }
-
         const builtRun = loopContract.buildLoopRun({
           ...loopRunInput,
           projectId: body.projectId,
           conversationId: body.conversationId,
         });
 
-        const iterationInput = body.iteration;
-        if (!iterationInput || typeof iterationInput !== 'object') {
-          return res.status(400).json({ ok: false, error: 'iteration_required' });
-        }
-        if (existing && existing.loopStatus !== 'planned') {
-          if (
-            !Number.isInteger(iterationInput.sequence) ||
-            iterationInput.sequence <= 0
-          ) {
-            return res.status(400).json({ ok: false, error: 'iteration_sequence_invalid' });
-          }
-          const lastSeq = db.listLoopIterations(existing.loopRunId || builtRun.loopRunId, { limit: 1 })[0];
-          const targetSeq = lastSeq ? lastSeq.sequence + 1 : 1;
-          if (iterationInput.sequence !== targetSeq) {
-            return res.status(409).json({
-              ok: false,
-              error: 'iteration_sequence_out_of_order',
-              expected: targetSeq,
-              received: iterationInput.sequence,
-            });
-          }
-        }
-        const builtIteration = loopContract.buildIteration({
-          ...iterationInput,
-          loopRunId: builtRun.loopRunId,
-        });
-
+        // 将 run 校验 + targetSeq 顺序校验 + 写入收敛到同一事务，消除先查后写竞窗。
         const txResult = db.transaction(() => {
+          const current = db.getLoopRun(loopRunInput.loopRunId);
+          if (current && current.projectId !== body.projectId) {
+            return { status: 403, body: { ok: false, error: 'cross_project_isolation' } };
+          }
+          if (current) {
+            const transition = loopContract.checkLoopStatusTransition(
+              current.loopStatus,
+              loopRunInput.loopStatus,
+            );
+            if (transition instanceof Error) {
+              return { status: 422, body: { ok: false, error: transition.message } };
+            }
+            if (current.loopStatus !== 'planned') {
+              if (
+                !Number.isInteger(iterationInput.sequence) ||
+                iterationInput.sequence <= 0
+              ) {
+                return { status: 400, body: { ok: false, error: 'iteration_sequence_invalid' } };
+              }
+              const lastSeq = db.listLoopIterations(current.loopRunId || builtRun.loopRunId, { limit: 1 })[0];
+              const targetSeq = lastSeq ? lastSeq.sequence + 1 : 1;
+              if (iterationInput.sequence !== targetSeq) {
+                return {
+                  status: 409,
+                  body: {
+                    ok: false,
+                    error: 'iteration_sequence_out_of_order',
+                    expected: targetSeq,
+                    received: iterationInput.sequence,
+                  },
+                };
+              }
+            }
+          }
+          const builtIteration = loopContract.buildIteration({
+            ...iterationInput,
+            loopRunId: builtRun.loopRunId,
+          });
           const persistedRun = db.persistLoopRun(builtRun);
-          if (existing) {
+          if (current) {
             db.updateLoopRunStatus(builtRun.loopRunId, {
               loopStatus: builtRun.loopStatus,
               hash: builtRun.hash,
@@ -108,7 +110,7 @@ module.exports = {
               persistedAction = db.persistLoopAction({
                 ...builtIteration.proposedAction,
                 loopRunId: builtRun.loopRunId,
-                sequence: builtIteration.sequence,
+                sequence: persistedIteration.sequence,
                 iterationId: builtIteration.iterationId,
               });
             } catch (e) {
@@ -121,6 +123,10 @@ module.exports = {
           }
           return { persistedRun, persistedIteration, persistedAction, deduped: false };
         })();
+
+        if (txResult && txResult.status) {
+          return res.status(txResult.status).json(txResult.body);
+        }
 
         res.json({
           ok: true,
