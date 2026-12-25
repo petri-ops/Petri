@@ -170,12 +170,11 @@ function TerminalBody({ activity }: { activity: ToolActivityItem }) {
           )}
         </div>
       )}
-      {activity.status === 'error' && activity.terminationReason && (
-        <div className="sc-tool-term-err">原因：{activity.terminationReason}</div>
-      )}
-      {activity.status === 'error' && activity.message && (
+      {activity.status === 'error' && activity.message ? (
         <div className="sc-tool-term-err" data-testid="tool-failure-reason" title={activity.message}>失败原因：{activity.message}</div>
-      )}
+      ) : activity.status === 'error' && activity.terminationReason ? (
+        <div className="sc-tool-term-err">原因：{activity.terminationReason}</div>
+      ) : null}
     </div>
   );
 }
@@ -366,12 +365,13 @@ function ActivityBody({ activity, subSnap }: {
       ) : (
         sideEffects && <span>影响：{sideEffects}</span>
       )}
-      {showReason && activity.terminationReason && (
+      {showReason && activity.message ? (
+        <span className="sc-tool-activity-reason" data-testid="tool-failure-reason" title={activity.message}>
+          {activity.status === 'denied' ? '已按安全边界拦截：' : '失败原因：'}{activity.message}
+        </span>
+      ) : showReason && activity.terminationReason ? (
         <span className="sc-tool-activity-reason">原因：{activity.terminationReason}</span>
-      )}
-      {showReason && activity.message && (
-        <span className="sc-tool-activity-reason" data-testid="tool-failure-reason" title={activity.message}>失败原因：{activity.message}</span>
-      )}
+      ) : null}
       {activity.output?.tail && (
         <pre
           className={`sc-tool-activity-output${activity.output.truncated ? ' sc-tool-activity-output-truncated' : ''}`}
@@ -526,7 +526,13 @@ export function QoderRow({ activity }: { activity: ToolActivityItem }) {
       : isWrite
         ? 'pencil'
         : (TOOL_ACTIVITY_ICONS[activity.name] || 'file');
-  const label = isExec ? `终端命令 ${QODER_STATUS_WORD[activity.status]}` : activity.actionLabel;
+  const label = isExec
+    ? `终端命令 ${QODER_STATUS_WORD[activity.status]}`
+    : activity.status === 'denied'
+      ? `${activity.actionLabel.replace(/^已/, '')}已拦截`
+      : activity.status === 'error'
+        ? `${activity.actionLabel.replace(/^已/, '')}未果`
+        : activity.actionLabel;
   return (
     <div className={`sc-tool-activity sc-tool-qoder-row sc-tool-qoder-row-${activity.status}`} data-status={activity.status}>
       <button
@@ -543,7 +549,7 @@ export function QoderRow({ activity }: { activity: ToolActivityItem }) {
           <span className="sc-tool-term-spinner" aria-hidden="true" />
         ) : (
           <span className={`sc-tool-qoder-glyph sc-tool-qoder-glyph-${activity.status}`} aria-hidden="true">
-            {activity.status === 'success' ? '✓' : activity.status === 'error' || activity.status === 'denied' ? '✕' : '···'}
+            {activity.status === 'success' ? '✓' : activity.status === 'denied' ? <Icon name="shield" size={11} /> : activity.status === 'error' ? '✕' : '···'}
           </span>
         )}
         <span className="sc-tool-qoder-kind" aria-hidden="true">
