@@ -11,22 +11,24 @@
 const CHANNELS = require('./channels');
 const { resolveCore } = require('../main/core-utils');
 const { resolveGeneratedArtifactPath } = require(resolveCore('server/domain/generated-artifact-path'));
+const { writeClipboardText, writeClipboardImage } = require('./clipboard-write');
 
 function setupDesktopShellIpc({ desktopShell, isTestInstance = false }) {
-  const { ipcMain, clipboard, nativeImage } = require('electron');
+  const { ipcMain, nativeImage } = require('electron');
   const testOnly = (fn) => () => {
     if (!isTestInstance) return { ok: false, reason: 'test_instance_only' };
     return fn();
   };
 
-  // 试用反馈⑫续：主进程剪贴板写——Electron 主进程无渲染进程权限限制，返回布尔供 UI 真反馈
-  ipcMain.handle(CHANNELS.app.writeClipboard, (_event, text) => {
+  // 试用反馈⑫续：主进程剪贴板写——Electron 主进程无渲染进程权限限制，返回布尔供 UI 真反馈。
+  // Electron 44 writeText 返回 Promise：必须 await，否则写入失败也返回 true（假成功）。
+  ipcMain.handle(CHANNELS.app.writeClipboard, async (_event, text) => {
     if (typeof text !== 'string' || !text) return false;
-    try { clipboard.writeText(text); return true; } catch { return false; }
+    try { await writeClipboardText(text); return true; } catch { return false; }
   });
   // item 83 打磨批：产物图复制——只收 {kind,filename}，主进程用 shared-backend 单源
   // fail-closed 校验路径后读图写剪贴板，绝不信任渲染层裸绝对路径。
-  ipcMain.handle(CHANNELS.app.copyImage, (_event, payload) => {
+  ipcMain.handle(CHANNELS.app.copyImage, async (_event, payload) => {
     try {
       const kind = payload && payload.kind;
       const filename = payload && payload.filename;
@@ -38,7 +40,7 @@ function setupDesktopShellIpc({ desktopShell, isTestInstance = false }) {
       if (image.isEmpty()) {
         return { ok: false, code: 'generated_image_unreadable', message: '产物图片内容不可读' };
       }
-      clipboard.writeImage(image);
+      await writeClipboardImage(image);
       return { ok: true };
     } catch {
       return { ok: false, code: 'copy_image_failed', message: '复制图片失败' };

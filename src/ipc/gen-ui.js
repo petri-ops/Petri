@@ -16,6 +16,7 @@
  */
 
 const CHANNELS = require('./channels');
+const { writeClipboardImage } = require('./clipboard-write');
 const fsSync = require('node:fs');
 const path = require('node:path');
 const { createGenUiSession, getGenUiSession, HTML_MAX_BYTES, SCHEME } = require('../main/gen-ui/scheme');
@@ -271,8 +272,7 @@ async function copyGenUiImage(event, payload) {
     if (image.isEmpty()) {
       return { ok: false, code: 'capture-empty', message: 'captured image is empty (window occluded or minimized?)' };
     }
-    const { clipboard } = require('electron');
-    clipboard.writeImage(image);
+    await writeClipboardImage(image);
     return { ok: true };
   } catch (error) {
     return { ok: false, code: 'failed', message: error.message || String(error) };
