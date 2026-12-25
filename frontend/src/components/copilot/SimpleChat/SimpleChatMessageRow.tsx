@@ -226,6 +226,57 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
             <Icon name="petri" size={16} />
           )}
         </div>
+        {m.role === 'user' ? (
+          <div className="sc-msg-user-col">
+            <div className="sc-msg-body">
+              <CopilotMarkdown
+                text={inlineImages.images.length > 0
+                  ? (inlineImages.text || m.statusMessage || (m.pending ? '…' : ''))
+                  : (m.content || m.statusMessage || (m.pending ? '…' : ''))}
+                onFileReferenceClick={onFileReferenceClick}
+                resolveContext={m.pending ? null : settledContext}
+                resolveNonce={resolveNonce}
+                highlightCode={undefined}
+              />
+              {inlineImages.images.length > 0 && (
+                <div className="sc-msg-inline-images">
+                  {inlineImages.images.map((img) => (
+                    <button
+                      key={img.path}
+                      type="button"
+                      className="sc-msg-inline-image-btn"
+                      onClick={() => setZoomedImage(img)}
+                      aria-label={`放大查看 ${img.name}`}
+                      title="点击放大"
+                    >
+                      <img
+                        className="sc-msg-inline-image"
+                        src={workspaceFileUrl(projectId, img.path)}
+                        alt={img.name}
+                        loading="lazy"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+              {zoomedImage && createPortal(
+                <ImagePreviewModal
+                  attachment={{
+                    id: `inline-${zoomedImage.path}`,
+                    name: zoomedImage.name,
+                    type: 'image/png',
+                    size: 0,
+                    dataUrl: workspaceFileUrl(projectId, zoomedImage.path),
+                    previewUrl: workspaceFileUrl(projectId, zoomedImage.path),
+                  }}
+                  onClose={() => setZoomedImage(null)}
+                />,
+                document.body,
+              )}
+            </div>
+            {actionBar}
+          </div>
+        ) : (
         <div className="sc-msg-body">
           {/* BLOCK-107 P1c — 时间线化（D1=c）：思考节点与工具簇按 iteration
               交错排列，取代「一个摘要条收编全部工具、思考内嵌其中」。narrative
@@ -301,55 +352,16 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
             />
           ) : (
           <CopilotMarkdown
-            text={m.role === 'user' && inlineImages.images.length > 0
-              ? (inlineImages.text || m.statusMessage || (m.pending ? '…' : ''))
-              : (m.content || m.statusMessage || (m.pending ? '…' : ''))}
+            text={m.content || m.statusMessage || (m.pending ? '…' : '')}
             onFileReferenceClick={onFileReferenceClick}
-            resolveContext={m.pending || (m.role === 'assistant' && streaming) ? null : settledContext}
+            resolveContext={m.pending || streaming ? null : settledContext}
             resolveNonce={resolveNonce}
-            highlightCode={m.role === 'assistant' ? ((code, language) => (
+            highlightCode={(code, language) => (
               <HighlightedCode code={code} language={language} />
-            )) : undefined}
+            )}
           />
           )}
-          {m.role === 'user' && inlineImages.images.length > 0 && (
-            <div className="sc-msg-inline-images">
-              {inlineImages.images.map((img) => (
-                <button
-                  key={img.path}
-                  type="button"
-                  className="sc-msg-inline-image-btn"
-                  onClick={() => setZoomedImage(img)}
-                  aria-label={`放大查看 ${img.name}`}
-                  title="点击放大"
-                >
-                  <img
-                    className="sc-msg-inline-image"
-                    src={workspaceFileUrl(projectId, img.path)}
-                    alt={img.name}
-                    loading="lazy"
-                  />
-                </button>
-              ))}
-            </div>
-          )}
-          {m.role === 'user' && actionBar}
-
-          {zoomedImage && createPortal(
-            <ImagePreviewModal
-              attachment={{
-                id: `inline-${zoomedImage.path}`,
-                name: zoomedImage.name,
-                type: 'image/png',
-                size: 0,
-                dataUrl: workspaceFileUrl(projectId, zoomedImage.path),
-                previewUrl: workspaceFileUrl(projectId, zoomedImage.path),
-              }}
-              onClose={() => setZoomedImage(null)}
-            />,
-            document.body,
-          )}
-          {m.error && m.role === 'assistant' && (() => {
+          {m.error && (() => {
             // UI-AGENTWB-### / chat-error-rendering: prefer the
             // raw stack captured by conversationRunStore.finish;
             // fall back to m.content (legacy: Error instance
@@ -441,6 +453,7 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
             />
           )}
         </div>
+        )}
       </div>
     </>
   );

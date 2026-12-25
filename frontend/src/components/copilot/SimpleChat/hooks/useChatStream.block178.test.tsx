@@ -48,6 +48,7 @@ import { INITIAL_NAV_STATE } from '@/components/copilot/chatHistoryNav';
 
 import {
   useChatStream,
+  composeQueuedPromptText,
   enqueueQueuedPrompt,
   QUEUE_CAP,
   type QueuedPrompt,
@@ -133,6 +134,15 @@ describe('BLOCK-178 enqueueQueuedPrompt 纯函数', () => {
     expect(r.overflow).toBe(false);
     expect(r.next).toHaveLength(0);
   });
+
+  it('附件随排队项保存并在 composeQueuedPromptText 中拼装引用行', () => {
+    const att = { name: 'shot.png', path: '.chat-attachments/1-shot.png', size: 2048, type: 'image/png' };
+    const r = enqueueQueuedPrompt([], '解读内容', 'conv_a', [att]);
+    expect(r.ok).toBe(true);
+    expect(r.next[0].text).toBe('解读内容');
+    expect(r.next[0].attachments).toEqual([att]);
+    expect(composeQueuedPromptText(r.next[0])).toContain('[附件: .chat-attachments/1-shot.png');
+  });
 });
 
 describe('BLOCK-178 队列管理操作（hook 层）', () => {
@@ -154,17 +164,19 @@ describe('BLOCK-178 队列管理操作（hook 层）', () => {
     expect(next.map((q) => q.id)).toEqual(['q1', 'x1', 'q3', 'q2']);
   });
 
-  it('withdrawQueued 出队并交还原文', () => {
-    const queued = [makeQueued('q1', '待编辑文本'), makeQueued('q2', '另一条')];
+  it('withdrawQueued 出队并交还原文与附件引用', () => {
+    const att = { name: 'shot.png', path: '.chat-attachments/1-shot.png', size: 1024, type: 'image/png' };
+    const queued = [{ ...makeQueued('q1', '待编辑文本'), attachments: [att] }, makeQueued('q2', '另一条')];
     const setQueued = vi.fn();
     const { result } = renderHook((props: UseChatStreamArgs) => useChatStream(props), {
       // autoDrain=false 防排水效果在本用例先行触发（单一变量原则）
       initialProps: makeArgs({ queuedPrompts: queued, setQueuedPrompts: setQueued, autoDrain: false }),
     });
-    let withdrawn: { ok: boolean; text?: string } = { ok: false };
+    let withdrawn: { ok: boolean; text?: string; attachments?: Array<typeof att> } = { ok: false };
     act(() => { withdrawn = result.current.withdrawQueued('q1'); });
     expect(withdrawn.ok).toBe(true);
     expect(withdrawn.text).toBe('待编辑文本');
+    expect(withdrawn.attachments).toEqual([att]);
     const calls = (setQueued.mock.calls as Array<[updater: (c: QueuedPrompt[]) => QueuedPrompt[]]>)
       .map(([updater]) => updater);
     expect(calls.length).toBeGreaterThan(0);
@@ -265,11 +277,15 @@ describe('BLOCK-178 SimpleChatMessageRow 用户消息编辑钮', () => {
     return render(<SimpleChatMessageRow {...rowBase} {...props} />);
   }
 
-  it('提供 onEditUserMessage 时渲染「编辑」钮，点击回调原消息', () => {
+  it('提供 onEditUserMessage 时渲染「编辑」钮，点击回调原消息，且操作栏位于气泡外', () => {
     const onEdit = vi.fn();
-    renderRow({ onEditUserMessage: onEdit });
+    const { container } = renderRow({ onEditUserMessage: onEdit });
     const btn = screen.getByTestId('msg-edit-user');
     expect(btn).toBeTruthy();
+    const bubble = container.querySelector('.sc-msg-user .sc-msg-body');
+    expect(bubble).not.toBeNull();
+    expect(bubble?.contains(btn)).toBe(false);
+    expect(container.querySelector('.sc-msg-user-col .sc-msg-actions')?.contains(btn)).toBe(true);
     fireEvent.click(btn);
     expect(onEdit).toHaveBeenCalledWith(userMsg);
   });

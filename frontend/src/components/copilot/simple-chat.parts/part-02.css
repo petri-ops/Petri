@@ -55,6 +55,14 @@
   word-break: break-word;
 }
 
+.sc-msg-user-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+  max-width: 100%;
+}
+
 .sc-msg-user .sc-msg-body {
   padding: var(--petri-space-3) var(--petri-space-4);
   border: 1px solid var(--petri-border-card);
@@ -92,8 +100,15 @@
 }
 
 .sc-msg-assistant:hover .sc-msg-actions,
-.sc-msg-assistant:focus-within .sc-msg-actions {
+.sc-msg-assistant:focus-within .sc-msg-actions,
+.sc-msg-user:hover .sc-msg-actions,
+.sc-msg-user:focus-within .sc-msg-actions {
   opacity: 1;
+}
+
+.sc-msg-user .sc-msg-actions {
+  margin-top: var(--petri-space-1);
+  justify-content: flex-end;
 }
 
 /* UI-271 增补 — 操作行内的回复时间（「创建分支」右侧，随操作行 hover 显现） */
