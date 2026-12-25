@@ -959,7 +959,7 @@ html[data-theme='dark'],
   border-radius: var(--petri-radius-lg);
   text-decoration: none !important;
   color: inherit !important;
-  transition: all var(--petri-duration-fast);
+  transition: border-color var(--petri-duration-fast) ease, transform var(--petri-duration-fast) ease;
 }
 
 .try-online-card:hover {

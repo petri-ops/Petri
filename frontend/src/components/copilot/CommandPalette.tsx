@@ -3,6 +3,7 @@
 // ============================================================
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/Icon';
 import { formatRelativeTime } from '@/lib/format';
@@ -255,7 +256,7 @@ export function CommandPalette({
   const activeItem = displayItems[selectedIndex];
   const activeOptionId = activeItem && activeItem.type !== 'header' ? `cp-opt-${activeItem.id}` : null;
 
-  return (
+  return createPortal(
     <div className="cp-overlay" data-petri-layer="modal" onClick={onClose} role="dialog" aria-modal="true" aria-label="命令面板">
       <div
         className="cp-panel"
@@ -369,7 +370,8 @@ export function CommandPalette({
           </span>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

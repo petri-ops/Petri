@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { Icon } from '@/components/icons/Icon';
 
 /**
@@ -21,7 +22,7 @@ const CAPABILITIES = [
 
 export function FullAccessConfirmDialog({ open, onConfirm, onCancel }: FullAccessConfirmDialogProps): React.ReactElement | null {
   if (!open) return null;
-  return (
+  return createPortal(
     <div className="sc-full-access-overlay" data-testid="full-access-confirm">
       <div className="sc-full-access-dialog" role="alertdialog" aria-label="完全访问确认">
         <div className="sc-full-access-dialog__head">
@@ -56,6 +57,7 @@ export function FullAccessConfirmDialog({ open, onConfirm, onCancel }: FullAcces
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

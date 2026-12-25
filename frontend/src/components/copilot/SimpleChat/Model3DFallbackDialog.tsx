@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 
 /**
  * item84：3D 供应商不可用/未配置时的独立三选一弹窗。
@@ -32,7 +33,7 @@ export function Model3DFallbackDialog({
   onCancel,
 }: Model3DFallbackDialogProps): React.ReactElement | null {
   if (!open) return null;
-  return (
+  return createPortal(
     <div className="sc-full-access-overlay" data-testid="model3d-fallback-dialog">
       <div className="sc-full-access-dialog" role="alertdialog" aria-label="3D 降级选择">
         <div className="sc-full-access-dialog__head">
@@ -57,6 +58,7 @@ export function Model3DFallbackDialog({
           取消操作
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

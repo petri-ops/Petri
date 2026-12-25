@@ -95,7 +95,8 @@
 }
 
 .workspacePreviewError {
-  padding: var(--petri-space-2) var(--petri-space-4);
+  /* 左右预留 48px（--petri-space-8），避让预览区左上角目录钮与右上角编辑/预览钮 */
+  padding: var(--petri-space-2) var(--petri-space-8);
   border-bottom: 1px solid var(--petri-divider);
   background: color-mix(in srgb, var(--petri-danger) 7%, transparent);
   color: var(--petri-danger);

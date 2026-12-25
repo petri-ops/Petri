@@ -42,6 +42,13 @@ async function isGitWorkspace(workspaceRoot) {
   return probe.ok && probe.stdout.trim() === 'true';
 }
 
+async function resolveCommitSha(workspaceRoot, spec) {
+  const probe = await runGit(workspaceRoot, ['rev-parse', '--verify', spec]);
+  if (!probe.ok) return null;
+  const sha = probe.stdout.trim();
+  return sha || null;
+}
+
 /**
  * 创建 checkpoint：plumbing 三步（临时索引 write-tree + commit-tree）——
  * 全程**无副作用**（不动真实索引/工作树/HEAD），且捕获未跟踪文件。
@@ -58,7 +65,8 @@ async function createCheckpoint(workspaceRoot, { force = false } = {}) {
     return runGitEnv(workspaceRoot, { GIT_INDEX_FILE: tmpIndex }, args, merged);
   };
   try {
-    const headExists = (await runGit(workspaceRoot, ['rev-parse', '--verify', 'HEAD'])).ok;
+    const headSha = await resolveCommitSha(workspaceRoot, 'HEAD');
+    const headExists = Boolean(headSha);
     if (headExists) {
       await withTmpIndex(['read-tree', 'HEAD']);
     }
@@ -83,17 +91,17 @@ async function createCheckpoint(workspaceRoot, { force = false } = {}) {
     const ref = commit.stdout.trim();
     if (!ref) return { ok: false, code: 'checkpoint_failed', message: 'commit-tree 无输出' };
     const list = checkpoints.get(workspaceRoot) || [];
-    list.unshift({ ref, createdAt: new Date().toISOString(), rolledBack: false });
+    list.unshift({ ref, head: headSha, createdAt: new Date().toISOString(), rolledBack: false });
     while (list.length > MAX_CHECKPOINTS_PER_WORKSPACE) list.pop();
     checkpoints.set(workspaceRoot, list);
-    return { ok: true, created: true, ref };
+    return { ok: true, created: true, ref, head: headSha };
   } finally {
     try { fs.unlinkSync(tmpIndex); } catch { /* 临时索引已自清理 */ }
   }
 }
 
 /** 回滚到指定（或最新）checkpoint：checkout 快照树 + 清理快照后新增的未跟踪文件。 */
-async function rollbackToCheckpoint(workspaceRoot, ref) {
+async function rollbackToCheckpoint(workspaceRoot, ref, { force = false } = {}) {
   const list = checkpoints.get(workspaceRoot);
   // BLOCK-335 P1 — 显式 ref 分支同样跳过已回滚条目（fail-closed：对已回滚 checkpoint
   // 的二次回滚会把工作树拉回更旧状态、卷走其间的合法改动；登记只增不删，回滚一次性）
@@ -101,6 +109,20 @@ async function rollbackToCheckpoint(workspaceRoot, ref) {
     ? (list || []).find((entry) => entry.ref === ref && !entry.rolledBack)
     : (list || []).find((entry) => !entry.rolledBack);
   if (!target) return { ok: false, code: 'checkpoint_not_found', message: 'checkpoint 不存在或已回滚' };
+  // 快照之后若 HEAD 已前进（产生新提交），fail-closed 中止回滚，防止静默覆盖后续提交。
+  if (!force) {
+    const checkpointHead = target.head !== undefined ? target.head : await resolveCommitSha(workspaceRoot, `${target.ref}^`);
+    const currentHead = await resolveCommitSha(workspaceRoot, 'HEAD');
+    if (checkpointHead && currentHead && checkpointHead !== currentHead) {
+      return {
+        ok: false,
+        code: 'head_moved_since_checkpoint',
+        message: '工作区在该快照之后已有新提交，已中止回滚以避免覆盖新代码',
+        checkpointHead,
+        currentHead,
+      };
+    }
+  }
   // 恢复跟踪文件到快照树
   const checkout = await runGit(workspaceRoot, ['checkout', target.ref, '--', '.']);
   if (!checkout.ok) return { ok: false, code: 'rollback_failed', message: checkout.stderr };

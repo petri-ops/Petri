@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from '@/components/icons/Icon';
 import { createSchedule, fetchAutomation, fetchAutoToolNames } from '@/lib/automationClient';
 import styles from './ScheduleDialog.module.css';
@@ -95,7 +96,7 @@ export function ScheduleDialog({ open, projectId, prompt, onClose, onCreated }: 
     }
   };
 
-  return (
+  return createPortal(
     <div className={styles.overlay} role="presentation">
       <form className={styles.dialog} role="dialog" aria-modal="true" aria-label="创建定时任务" data-testid="schedule-dialog" onSubmit={(event) => void submit(event)}>
         <div className={styles.head}>
@@ -176,6 +177,7 @@ export function ScheduleDialog({ open, projectId, prompt, onClose, onCreated }: 
           <button type="button" className={button.ghost} onClick={onClose} disabled={busy}>取消</button>
         </div>
       </form>
-    </div>
+    </div>,
+    document.body
   );
 }

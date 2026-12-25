@@ -230,6 +230,27 @@ test('BLOCK-335 P1 checkpoint 宿主：create→ref；改动后 rollback→逐�
   assert.equal((await checkpoint({})).error, 'project_required');
 });
 
+test('P1 checkpoint 回滚保护：快照后 HEAD 若有新提交则 fail-closed 中止回滚', async () => {
+  const repo = tempGitRepo();
+  const { createCheckpoint, rollbackToCheckpoint } = require(
+    path.join(ROOT, 'server/domain/workspace-checkpoint.js')
+  );
+  fs.writeFileSync(path.join(repo.dir, 'README.md'), 'snapshotted edit\n');
+  const snap = await createCheckpoint(repo.dir);
+  assert.equal(snap.ok, true);
+  assert.ok(snap.ref);
+
+  // 快照后提交新改动，推进 HEAD
+  fs.writeFileSync(path.join(repo.dir, 'README.md'), 'newer committed change\n');
+  repo.git(['add', 'README.md']);
+  repo.git(['commit', '-q', '-m', 'newer commit']);
+
+  const blocked = await rollbackToCheckpoint(repo.dir, snap.ref);
+  assert.equal(blocked.ok, false);
+  assert.equal(blocked.code, 'head_moved_since_checkpoint');
+  assert.equal(fs.readFileSync(path.join(repo.dir, 'README.md'), 'utf8'), 'newer committed change\n');
+});
+
 // ── P2 真闭环脚本（沙箱装载 + 红/绿两路） ────────────────────
 
 const SELF_OPTIMIZE_SRC = fs.readFileSync(path.join(ROOT, 'resources', 'workflows', 'self-optimize.mjs'), 'utf8');

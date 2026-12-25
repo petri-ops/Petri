@@ -108,8 +108,8 @@
   left: 0;
   right: 0;
   z-index: var(--petri-z-base);
-  /* 右侧 48px 让位右上角 mdViewToggle 悬浮钮（目录开关已按用户裁决移回左上角） */
-  padding: var(--petri-space-2) var(--petri-space-8) var(--petri-space-2) var(--petri-space-4);
+  /* 左右预留 48px（--petri-space-8），避让左上角目录开关与右上角 mdViewToggle 悬浮钮 */
+  padding: var(--petri-space-2) var(--petri-space-8);
   background: color-mix(in srgb, var(--petri-danger) 9%, transparent);
   color: var(--petri-danger);
 }

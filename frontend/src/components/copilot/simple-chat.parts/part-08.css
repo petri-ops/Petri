@@ -280,7 +280,7 @@
   font-size: var(--petri-font-size-body);
   font-weight: 500;
   cursor: pointer;
-  transition: all var(--petri-duration-fast) ease;
+  transition: background-color var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease, border-color var(--petri-duration-fast) ease;
 }
 
 .sc-fork-btn:hover:not(:disabled) {

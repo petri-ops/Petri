@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 // BLOCK-173 CP-9 — 编排 DAG 可视化（spawn 树只读投影；数据源=既有 run 快照）
 import { useSubAgentTasksForConversation } from './conversationRunStore/subAgentTasks';
 import { getConversationRunSnapshot } from './conversationRunStore';
@@ -206,7 +207,7 @@ export function ToolActivityDock({ conversationId, projectId }: ToolActivityDock
     );
   }
 
-  return (
+  return createPortal(
     <div className={styles.dock} data-testid="tool-activity-dock">
       <div className={styles.header}>
         <span
@@ -303,7 +304,8 @@ export function ToolActivityDock({ conversationId, projectId }: ToolActivityDock
           )}
         </>
       )}
-    </div>
+    </div>,
+    document.body
   );
 }
 

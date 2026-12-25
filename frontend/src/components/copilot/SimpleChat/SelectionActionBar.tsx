@@ -5,6 +5,7 @@
 // 靠右缘时向左展开，靠底部时向上翻，避免动作条被窗口切掉。
 // 禁用项不隐藏（批注的"为什么不可用"必须看得见）。
 // ============================================================
+import { createPortal } from 'react-dom';
 import type { SelectionActionSpec, SelectionActionId } from './selectionActions';
 
 export interface SelectionActionBarProps {
@@ -24,7 +25,7 @@ export function SelectionActionBar({ actions, x, y, onPick }: SelectionActionBar
   const left = Math.max(8, Math.min(x, viewportWidth - BAR_WIDTH - 8));
   const top = y + BAR_HEIGHT + 12 > viewportHeight ? Math.max(8, y - BAR_HEIGHT - 8) : y + 8;
 
-  return (
+  return createPortal(
     <div
       className="sc-selection-bar"
       style={{ left, top, width: BAR_WIDTH }}
@@ -49,6 +50,7 @@ export function SelectionActionBar({ actions, x, y, onPick }: SelectionActionBar
           {action.label}
         </button>
       ))}
-    </div>
+    </div>,
+    document.body
   );
 }
