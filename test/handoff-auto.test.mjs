@@ -56,16 +56,34 @@ test('提取活跃计划未完成项跳过已处置/维持/不做/已完成终�
     '| P3-6 | BIO-7 候选池 | 维持候选池，等方向 |',
     '| P9-1 | 真正未做的事项 | 待开工 |',
     '- C-50 跨机调度 · 不做（维持候选登记）',
-    '- D-04 i18n · 维持 deferred',
+    '- Qoder 全量语法 · 已关闭（不再复提）',
+    '- D-04 i18n · 暂不做',
+    '- D-01 Result Studio requalification',
     '- C-26 judge 预算 · 不批（维持 deferred）',
+    '- 跨设备同步 · G1+ 出籍',
     '- 真未决 · 等待实现',
   ].join('\n');
   const items = extractOpenItems(md, 12);
   assert.ok(items.some((x) => x.includes('P9-1')), '真未做表行应保留');
   assert.ok(items.some((x) => x.includes('真未决')), '真未决列表行应保留');
-  for (const dropped of ['P1-5a', 'P1-5b', 'P3-5', 'P3-6', 'C-50', 'D-04', 'C-26']) {
-    assert.ok(!items.some((x) => x.includes(dropped)), `已处置/维持/不做项不应进入未完成列表: ${dropped}`);
+  for (const dropped of ['P1-5a', 'P1-5b', 'P3-5', 'P3-6', 'C-50', 'Qoder', 'D-04', 'D-01', 'C-26', '跨设备']) {
+    assert.ok(!items.some((x) => x.includes(dropped)), `已处置/维持/不做/关闭项不应进入未完成列表: ${dropped}`);
   }
+});
+
+test('渲染交接文档纯净：无完成行/无未完成项时不渲染占位噪声', async () => {
+  const { renderHandoff } = await import('../scripts/handoff-auto.mjs');
+  const empty = renderHandoff({
+    generatedAt: '2026-12-25',
+    head: 'abc1234',
+    branch: 'main',
+    dirtyCount: 0,
+    commits: ['abc1234 FIX: X'],
+    completed: [],
+    activePlans: [],
+  });
+  assert.doesNotMatch(empty, /未解析到完成行|其他 active 文档|handoff-2026-12-22/);
+  assert.match(empty, /abc1234 FIX: X/);
 });
 
 test('渲染交接文档包含最近完成/活跃计划/剩余项/最近提交', async () => {
