@@ -1,4 +1,4 @@
-import { modelCapabilityOverride, resolveModelCapabilities } from '@/lib/model-capabilities';
+import { resolveModelCapabilities } from '@/lib/model-capabilities';
 
 export const USER_MODEL_PROVIDER_OPTIONS = [
   { value: 'openai-compatible', label: 'OpenAI' },
@@ -118,20 +118,16 @@ export interface UserModelProfileLike {
 }
 
 /**
- * item106 — 聊天可选性判定单源（BLOCK-455 语义 + BLOCK-518 声明面退役）。
+ * item106 / BLOCK-518 — 聊天可选性判定单源。
  *
- * legacy 档案：完全未声明能力=可选；显式声明须含 'chat'（旧语义零变化）。
- * 预设档案（带 presetId）：模板只声明真硬门 tools/embedding，'chat' 已退役为
- * 非声明位——不得据此把整条渠道踢出选择器；仅 embedding 单占仍排除，
- * 模型级 embedding 覆写同理排除。
+ * vendor/kernel/model/model-profile.js 在 BLOCK-518 已将能力位收窄为 tools/embedding，
+ * 'chat' 不再是声明位（旧数据归一化后也会被剥离）。因此对所有档案统一按以下口径判定：
+ * 显式含 'chat' 放行；仅「含 embedding 且不含 tools/chat」的纯向量模型或渠道排除。
  */
 export function allowsChatModel(profile: UserModelProfileLike, model: string): boolean {
-  const channelCaps = Array.isArray(profile.capabilities) ? profile.capabilities : [];
-  const declaredByChannel = profile.presetId
-    ? (channelCaps.includes('embedding') && !channelCaps.includes('chat'))
-    : channelCaps.length > 0;
-  const declared = declaredByChannel || modelCapabilityOverride(profile, model) !== undefined;
-  return !declared || resolveModelCapabilities(profile, model).includes('chat');
+  const caps = resolveModelCapabilities(profile, model);
+  if (caps.includes('chat')) return true;
+  return !(caps.includes('embedding') && !caps.includes('tools'));
 }
 
 export function isChatSelectableProfile(profile: UserModelProfileLike): boolean {

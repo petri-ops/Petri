@@ -12,7 +12,7 @@
  */
 
 import React, { useCallback, useEffect, useState } from 'react';
-import type { ChatModelPreset } from '@/hooks/useAiSettings';
+import { revalidateAiSettings, type ChatModelPreset } from '@/hooks/useAiSettings';
 import { Icon } from '@/components/icons/Icon';
 import { ContextWindowScale, ThinkingEffortSlider } from './ModelPreferenceControls';
 import { THINKING_LEVEL_LABELS, THINKING_LEVELS } from '@/components/copilot/thinkingLevel';
@@ -268,6 +268,10 @@ export function ModelMenu({
 }: ModelMenuProps): React.ReactElement {
   const pricing = useModelPricing();
   const access = useModelAccess();
+  // 打开模型菜单即静默重拉，避免外部直改 ai-settings.json 后停留在启动旧缓存。
+  useEffect(() => {
+    void revalidateAiSettings();
+  }, []);
   // item105 — 单面板两态：null=供应商列表页；否则=该 key 供应商的模型页。
   const [drilledSupplierKey, setDrilledSupplierKey] = useState<string | null>(null);
   // item105 — 行内配置一次只展开一个模型行，点击齿轮切换（非 hover）。

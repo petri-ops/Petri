@@ -65,3 +65,39 @@ test('HK-01-6：dev 数据 Ark 凭据可用 file 后端解密并反映到 getAiS
   assert.equal(s.credential_status.ark, true, 'Ark 凭据须已配置（file 后端解密成功）');
   assert.equal(s.credential_status.deepseek, true, 'DeepSeek 同为 file 后端');
 });
+
+test('HK-01-7：外部只写 model_profiles 未写 chat_model_presets 时，getChatModelPreset 不静默回落 deepseek-chat', async () => {
+  const os = await import('node:os');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ai-sync-'));
+  const prevDir = process.env.PETRI_LOCAL_DATA_DIR;
+  try {
+    fs.writeFileSync(path.join(tmpDir, 'ai-settings.json'), JSON.stringify({
+      active_chat_model_id: 'magpie',
+      chat_model_presets: [
+        { id: 'deepseek-chat', label: 'DeepSeek', provider: 'openai-compatible', model: 'deepseek-flash', baseUrl: 'https://api.deepseek.com' },
+      ],
+      model_profiles: [
+        { id: 'deepseek-chat', label: 'DeepSeek', provider: 'openai-compatible', model: 'deepseek-flash', baseUrl: 'https://api.deepseek.com', capabilities: ['tools'] },
+        { id: 'magpie', label: 'Magpie', provider: 'openai-compatible', model: 'workbuddy-ai/hy4.1-flash', baseUrl: 'http://127.0.0.1:3425/v1', capabilities: ['tools'] },
+      ],
+      model_role_bindings: { chat: 'magpie' },
+    }), 'utf8');
+    process.env.PETRI_LOCAL_DATA_DIR = tmpDir;
+    const { createRequire } = await import('node:module');
+    const cjsReq = createRequire(import.meta.url);
+    const absPath = cjsReq.resolve('../server/helpers/ai-settings.js');
+    Reflect.deleteProperty(cjsReq.cache, absPath);
+    const ai = cjsReq(absPath);
+    const s = ai.getAiSettings();
+    assert.ok(s.chat_model_presets.some((p) => p.id === 'magpie'), 'missing profile should be projected into chat_model_presets');
+    assert.equal(ai.getChatModelPreset('magpie').id, 'magpie');
+    assert.equal(ai.getChatModelPreset('magpie').baseUrl, 'http://127.0.0.1:3425/v1');
+    assert.equal(ai.getChatModelPreset('magpie').model, 'workbuddy-ai/hy4.1-flash');
+    assert.equal(ai.getChatProviderName(), 'openai-compatible');
+    Reflect.deleteProperty(cjsReq.cache, absPath);
+  } finally {
+    if (prevDir === undefined) delete process.env.PETRI_LOCAL_DATA_DIR;
+    else process.env.PETRI_LOCAL_DATA_DIR = prevDir;
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

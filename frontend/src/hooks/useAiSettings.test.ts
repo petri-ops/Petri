@@ -384,6 +384,48 @@ describe('useAiSettings', () => {
     expect(result.current.presets).toHaveLength(2);
     expect(result.current.activeId).toBe('x');
   });
+
+  it('keeps non-presetId BLOCK-518 profiles with tools capability selectable and revalidates silently on window focus', async () => {
+    const { get } = installBridge({
+      initial: {
+        model_profiles: [{
+          id: 'deepseek-chat', label: 'DeepSeek', provider: 'openai-compatible',
+          model: 'deepseek-flash', baseUrl: 'https://api.deepseek.com', capabilities: ['tools'],
+        }],
+        model_role_bindings: { chat: 'deepseek-chat' },
+        chat_model_presets: [{
+          id: 'deepseek-chat', label: 'DeepSeek', provider: 'openai-compatible', model: 'deepseek-flash',
+        }],
+      },
+    });
+    const { result } = renderHook(() => useAiSettings());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.presets.map((p) => p.id)).toEqual(['deepseek-chat']);
+
+    get.mockResolvedValueOnce({
+      model_profiles: [
+        {
+          id: 'deepseek-chat', label: 'DeepSeek', provider: 'openai-compatible',
+          model: 'deepseek-flash', baseUrl: 'https://api.deepseek.com', capabilities: ['tools'],
+        },
+        {
+          id: 'magpie', label: 'Magpie', provider: 'openai-compatible',
+          model: 'workbuddy-ai/hy4.1-flash', baseUrl: 'http://127.0.0.1:3425/v1', capabilities: ['tools'],
+        },
+      ],
+      model_role_bindings: { chat: 'magpie' },
+      active_chat_model_id: 'magpie',
+      chat_model_presets: [{
+        id: 'deepseek-chat', label: 'DeepSeek', provider: 'openai-compatible', model: 'deepseek-flash',
+      }],
+    });
+    act(() => {
+      window.dispatchEvent(new Event('focus'));
+    });
+    await waitFor(() => expect(result.current.activeId).toBe('magpie'));
+    expect(result.current.loading).toBe(false);
+    expect(result.current.presets.map((p) => p.id)).toEqual(['deepseek-chat', 'magpie']);
+  });
 });
 
 describe('BLOCK-455 模型级能力展开', () => {

@@ -120,6 +120,23 @@ describe('user-facing model provider options', () => {
         capabilities: ['chat'],
       })
     ).toBe(true);
+    // BLOCK-518：归一化后所有档案（含无 presetId 的外部/自定义档案）只剩 tools/embedding。
+    expect(
+      isChatSelectableProfile({
+        id: 'magpie',
+        provider: 'openai-compatible',
+        model: 'workbuddy-ai/hy4.1-flash',
+        capabilities: ['tools'],
+      })
+    ).toBe(true);
+    expect(
+      isChatSelectableProfile({
+        id: 'deepseek-chat',
+        provider: 'openai-compatible',
+        model: 'deepseek-flash',
+        capabilities: ['tools', 'embedding'],
+      })
+    ).toBe(true);
   });
 
   it('rejects incomplete custom endpoints instead of silently dropping them', () => {

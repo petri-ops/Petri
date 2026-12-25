@@ -270,6 +270,11 @@ export interface UseAiSettingsResult {
   removePreset: (id: string) => void;
 }
 
+export function revalidateAiSettings(): Promise<AiSettingsSnapshot> {
+  if (inflight) return inflight;
+  return refreshFromBridge();
+}
+
 export function useAiSettings(): UseAiSettingsResult {
   // Seed from cache so the first render shows the last-known
   // state synchronously (no flash of "deepseek-chat" before
@@ -282,7 +287,11 @@ export function useAiSettings(): UseAiSettingsResult {
     const onChange = () => {
       if (!cancelled) setSnapshot(presetsCache);
     };
+    const onFocus = () => {
+      if (loaded) void revalidateAiSettings();
+    };
     subscribers.add(onChange);
+    window.addEventListener('focus', onFocus);
     if (!loaded) {
       setLoading(true);
       void refreshFromBridge().then((next) => {
@@ -296,11 +305,12 @@ export function useAiSettings(): UseAiSettingsResult {
     return () => {
       cancelled = true;
       subscribers.delete(onChange);
+      window.removeEventListener('focus', onFocus);
     };
   }, []);
 
   const refresh = useCallback(async () => {
-    setLoading(true);
+    if (!loaded) setLoading(true);
     inflight = null;
     const next = await refreshFromBridge();
     setSnapshot(next);

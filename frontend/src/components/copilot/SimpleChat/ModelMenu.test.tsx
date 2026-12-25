@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ModelMenu } from './ModelMenu';
 import { buildModelGroups, EMPTY_MODEL_CATALOG } from '@/lib/model-catalog';
-import type { ChatModelPreset } from '@/hooks/useAiSettings';
+import { __resetAiSettingsCacheForTests, type ChatModelPreset } from '@/hooks/useAiSettings';
 
 beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(
@@ -288,5 +288,35 @@ describe('ModelMenu · item105 单面板下钻（无双卡 portal）', () => {
     fireEvent.click(screen.getByTestId('model-config-toggle-a1'));
     expect(screen.queryByTestId('model-row-config-a1')).toBeNull();
     expect(screen.getByTestId('model-menu-quick-notice').textContent).toContain('已保存');
+  });
+
+  it('挂载即触发静默重拉，外部直改 ai-settings.json 后无需进设置页也能同步', async () => {
+    __resetAiSettingsCacheForTests();
+    const get = vi.fn().mockResolvedValue({
+      model_profiles: [{
+        id: 'magpie', label: 'Magpie', provider: 'openai-compatible',
+        model: 'workbuddy-ai/hy4.1-flash', baseUrl: 'http://127.0.0.1:3425/v1', capabilities: ['tools'],
+      }],
+      model_role_bindings: { chat: 'magpie' },
+    });
+    (window as unknown as { petriDesktop?: unknown }).petriDesktop = { aiSettings: { get } };
+    try {
+      render(
+        <ModelMenu
+          mode="model"
+          groups={groups}
+          selectedGroup={groups[0]}
+          activeModelId="a1"
+          summary={{ level: 'ok', text: '' }}
+          onClose={() => {}}
+          onPickSupplier={() => {}}
+          onPickModel={() => {}}
+        />,
+      );
+      await waitFor(() => expect(get).toHaveBeenCalledTimes(1));
+    } finally {
+      delete (window as unknown as { petriDesktop?: unknown }).petriDesktop;
+      __resetAiSettingsCacheForTests();
+    }
   });
 });

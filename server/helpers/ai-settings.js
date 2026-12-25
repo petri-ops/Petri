@@ -136,6 +136,7 @@ function normalizeAiSettings(settings) {
     next.active_chat_model_id = next.chat_model_presets[0].id;
   }
   next.llm_provider = next.llm_provider || next.chat_provider || next.chat_model_presets[0].provider || 'deepseek';
+  const hasExplicitProfiles = Array.isArray(settings && settings.model_profiles);
   const modelConfig = normalizeModelConfig(next);
   next.model_profile_schema_version = modelConfig.schemaVersion;
   next.model_profiles = modelConfig.profiles;
@@ -143,6 +144,30 @@ function normalizeAiSettings(settings) {
   next.model_fallback_enabled = modelConfig.fallbackEnabled;
   next.model_fallback_bindings = modelConfig.fallbackBindings;
   next.model_config_diagnostics = modelConfig.diagnostics;
+  // Keep chat_model_presets aligned with explicit model_profiles so external writers
+  // that only append model_profiles never leave getChatModelPreset() falling back to presets[0].
+  if (hasExplicitProfiles) {
+    const existingPresetIds = new Set(next.chat_model_presets.map((preset) => preset.id));
+    const missingPresets = modelConfig.profiles
+      .filter((profile) => profile && profile.id && profile.provider && profile.model && !existingPresetIds.has(profile.id))
+      .map((profile) => ({
+        id: String(profile.id).trim(),
+        label: String(profile.label || profile.model || profile.id).trim(),
+        provider: String(profile.provider).trim(),
+        model: String(profile.model).trim(),
+        baseUrl: profile.baseUrl ? String(profile.baseUrl).trim() : undefined,
+        contextWindow: typeof profile.contextWindow === 'number' && profile.contextWindow > 0
+          ? Math.round(profile.contextWindow)
+          : undefined,
+      }));
+    if (missingPresets.length > 0) {
+      next.chat_model_presets = [...next.chat_model_presets, ...missingPresets];
+    }
+    if (!settings.llm_provider && !settings.chat_provider) {
+      const activePreset = next.chat_model_presets.find((preset) => preset.id === next.active_chat_model_id);
+      if (activePreset && activePreset.provider) next.llm_provider = activePreset.provider;
+    }
+  }
   const providers = [...new Set(modelConfig.profiles.map((profile) => {
     const ref = String(profile.credentialRef || '');
     const separator = ref.indexOf(':');
