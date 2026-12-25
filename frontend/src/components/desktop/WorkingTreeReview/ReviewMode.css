@@ -299,7 +299,7 @@
 }
 
 .rvw-group-name {
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -362,18 +362,18 @@
   align-items: center;
   gap: var(--petri-space-1);
   flex-shrink: 0;
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   font-size: var(--petri-font-size-xs);
 }
 
 .rvw-stat-add {
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-status-success-fg);
   font-weight: 600;
 }
 
 .rvw-stat-del {
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-status-error-fg);
   font-weight: 600;
 }
@@ -480,7 +480,7 @@
 
 .wt-hunk-control-state {
   font-size: var(--petri-font-size-xs);
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-text-muted);
 }
 
@@ -643,7 +643,7 @@
 }
 
 .rvw-history-sha {
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-text-muted);
   flex-shrink: 0;
 }
@@ -1268,7 +1268,7 @@
 }
 
 .rvw-checkout-conflict-path {
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
 }
 
 /* ahead/behind 徽标 + push/pull 按钮组（summary 行内） */

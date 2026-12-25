@@ -243,7 +243,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 630;
+  font-weight: 600;
   line-height: 16px;
 }
 
@@ -290,7 +290,7 @@
   min-width: 0;
   max-width: 100%;
   padding: 0 7px;
-  font-weight: 620;
+  font-weight: 600;
   line-height: 16px;
   white-space: nowrap;
 }
@@ -847,7 +847,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--petri-font-size-sm);
-  font-weight: 580;
+  font-weight: 600;
   line-height: 16px;
 }
 

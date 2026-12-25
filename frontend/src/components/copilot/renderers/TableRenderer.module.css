@@ -119,7 +119,7 @@
   border-radius: var(--petri-radius-md);
   background: var(--petri-bg-subtle);
   color: var(--petri-text-secondary);
-  font-family: var(--petri-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--petri-font-mono);
   line-height: 1.45;
   overflow-x: auto;
   white-space: pre;
@@ -128,7 +128,7 @@
 .fallbackNote {
   margin: 0 0 var(--petri-space-2);
   color: var(--petri-text-tertiary);
-  font-family: var(--petri-font-sans, inherit);
+  font-family: var(--petri-font-sans);
   font-style: normal;
 }
 
@@ -152,7 +152,7 @@
   border-radius: var(--petri-radius-pill);
   background: var(--petri-bg-surface);
   color: var(--petri-text-secondary);
-  font-family: var(--petri-font-sans, inherit);
+  font-family: var(--petri-font-sans);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: 0.02em;

@@ -33,7 +33,7 @@
 }
 
 .sc-msg-body code {
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   font-size: var(--petri-font-size-body);
 }
 
@@ -156,14 +156,14 @@
   border-radius: var(--petri-radius-sm);
   background: transparent;
   padding: 1px var(--petri-space-1);
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   font-size: 0.9em;
 }
 
 .cp-file-ref-code {
   border-bottom-color: var(--petri-border);
   background: transparent;
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   font-size: 0.9em;
 }
 
@@ -203,7 +203,7 @@
 
 .cp-code-lang {
   color: var(--petri-text-tertiary);
-  font-weight: 650;
+  font-weight: 600;
   text-transform: lowercase;
 }
 
@@ -291,7 +291,7 @@
 }
 
 .cp-code-pre code {
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
 }
 
 .cp-table-figure {
@@ -362,7 +362,7 @@
   background-image: none;
   border-bottom: 0.5px solid color-mix(in srgb, var(--petri-border) 22%, transparent 78%);
   color: var(--petri-text-secondary);
-  font-weight: 650;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -402,7 +402,7 @@
   margin-right: 0.18em;
   border-radius: 50%;
   font-size: 0.82em;
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1;
   vertical-align: -0.04em;
 }

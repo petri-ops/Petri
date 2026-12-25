@@ -40,7 +40,7 @@
   border-radius: var(--petri-radius-lg);
   background: var(--petri-bg-surface);
   color: var(--petri-text);
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--petri-font-mono);
 }
 
 .addInput::placeholder {

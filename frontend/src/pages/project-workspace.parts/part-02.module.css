@@ -124,7 +124,7 @@
   flex: 1;
   min-width: 0;
   line-height: 20px;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--petri-text);
   white-space: nowrap;
   overflow: hidden;

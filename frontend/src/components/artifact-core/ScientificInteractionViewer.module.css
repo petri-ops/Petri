@@ -17,7 +17,7 @@
 .columnPicker span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tableHeader, .virtualRow { display: grid; min-width: max-content; align-items: center; }
 .tableHeader { overflow: hidden; border-bottom: 1px solid var(--petri-divider); background: var(--petri-bg-surface); }
-.tableHeader button { height: 31px; padding: 0 var(--petri-space-3); border: 0; background: transparent; color: var(--petri-text-secondary); cursor: pointer; text-align: left; font: inherit; font-size: var(--petri-font-size-xs); font-weight: 650; }
+.tableHeader button { height: 31px; padding: 0 var(--petri-space-3); border: 0; background: transparent; color: var(--petri-text-secondary); cursor: pointer; text-align: left; font: inherit; font-size: var(--petri-font-size-xs); font-weight: 600; }
 .virtualViewport { position: relative; min-width: 0; min-height: 280px; flex: 1; overflow: auto; contain: strict; }
 .virtualSpacer { position: relative; min-width: max-content; }
 .virtualRow { position: absolute; right: 0; left: 0; height: 32px; border-bottom: 1px solid var(--petri-divider); font-size: var(--petri-font-size-xs); }

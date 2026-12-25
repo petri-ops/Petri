@@ -229,7 +229,7 @@
   margin: 0;
   padding: var(--petri-space-3) 10px;
   border-top: 1px solid var(--petri-border-card);
-  font-family: var(--petri-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--petri-font-mono);
   line-height: 1.55;
   color: var(--petri-text-terminal);
   white-space: pre-wrap;

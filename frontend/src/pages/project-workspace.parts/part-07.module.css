@@ -294,7 +294,7 @@
   overflow: auto;
   background: var(--petri-bg-terminal);
   color: var(--petri-text-terminal-strong);
-  font: var(--petri-font-size-sm)/1.4 var(--petri-font-mono, monospace);
+  font: var(--petri-font-size-sm)/1.4 var(--petri-font-mono);
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -308,7 +308,7 @@
   border-top: 1px solid var(--petri-divider);
   background: var(--petri-bg-terminal);
   color: var(--petri-text-terminal-prompt);
-  font: var(--petri-font-size-sm) var(--petri-font-mono, monospace);
+  font: var(--petri-font-size-sm) var(--petri-font-mono);
 }
 
 .embeddedTerminalInputRow input {

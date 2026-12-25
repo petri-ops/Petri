@@ -39,7 +39,7 @@
   border-color: var(--petri-accent);
   background: color-mix(in srgb, var(--petri-accent) 12%, transparent);
   color: var(--petri-text);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .node:focus-visible {

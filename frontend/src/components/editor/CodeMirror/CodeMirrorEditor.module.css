@@ -17,7 +17,7 @@
 .cmEditor :global(.cm-scroller) {
   /* FONT-FAMILY-UNIFICATION UI-242 — 原 var(--font-family-mono) 为幽灵变量（恒回退
      generic monospace），统一走 canonical mono token。 */
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   /* TYPOGRAPHY-HIERARCHY UI-239 — CM 全链原本无字号（继承到 body 16px），
      与同屏 chrome 12~13px 断层；统一代码表面基准 13px。 */
   font-size: var(--petri-font-size-body);

@@ -72,7 +72,7 @@
 }
 
 .drawerFilePath {
-  font-family: var(--petri-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-fg-muted, #888);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -169,7 +169,7 @@
 }
 
 .diffPaneLabel {
-  font-family: var(--petri-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-fg-muted, #888);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -178,7 +178,7 @@
 
 .editedMarker {
   color: #e0a040;
-  font-family: var(--petri-mono, monospace);
+  font-family: var(--petri-font-mono);
 }
 
 /* Textareas */
@@ -190,7 +190,7 @@
   color: var(--petri-fg, #e0e0e0);
   border: none;
   padding: 10px var(--petri-space-4);
-  font-family: var(--petri-mono, monospace);
+  font-family: var(--petri-font-mono);
   line-height: 1.6;
   resize: none;
   overflow: auto;

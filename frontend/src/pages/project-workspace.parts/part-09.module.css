@@ -209,7 +209,7 @@
   flex-basis: 100%;
   overflow-wrap: anywhere;
   color: var(--text-tertiary);
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--petri-font-mono);
   margin: 0;
   padding: 2px 0 var(--petri-space-2);
 }
@@ -409,7 +409,7 @@
 }
 
 .resultFocusLabel {
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--petri-text-tertiary);

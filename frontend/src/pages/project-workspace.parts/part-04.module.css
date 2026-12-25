@@ -356,7 +356,7 @@
 
 .workspacePinnedSummaryEyebrow {
   font-size: var(--petri-font-size-xs);
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--petri-text-tertiary);
@@ -375,7 +375,7 @@
   flex: 1;
   font-size: var(--petri-font-size-lg);
   line-height: 1.2;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--petri-text);
   white-space: nowrap;
   overflow: hidden;
@@ -510,7 +510,7 @@ button.workspacePinnedSummaryMetricCard:hover {
 .workspacePinnedSummaryMetricCard > strong {
   margin-left: auto;
   color: var(--petri-text);
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1;
 }
 

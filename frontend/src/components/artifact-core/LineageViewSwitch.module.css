@@ -36,7 +36,7 @@
   border-color: var(--petri-text);
   background: var(--petri-accent-bg);
   color: var(--petri-text);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 /* BLOCK-169 A4-2 — 空态/失败提示（次级文字；token 化） */

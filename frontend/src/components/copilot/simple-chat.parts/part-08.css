@@ -210,7 +210,7 @@
   font-size: var(--petri-font-size-sm);
   font-weight: 600;
   color: var(--petri-text-tertiary);
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
 }
 
 /* Empty state */
@@ -252,7 +252,7 @@
   background: var(--petri-bg-surface);
   font-size: var(--petri-font-size-xs);
   font-weight: 600;
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-text-secondary);
 }
 

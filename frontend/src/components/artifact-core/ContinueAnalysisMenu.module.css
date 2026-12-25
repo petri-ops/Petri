@@ -45,7 +45,7 @@
   padding: 2px var(--petri-space-2) var(--petri-space-2);
   border-bottom: 1px solid var(--petri-border-card);
   color: var(--petri-text-tertiary);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .items {

@@ -14,7 +14,7 @@
   /* infima 默认 background-color: transparent（靠 body），桌面版给实色 */
   --ifm-background-color: #ffffff;
   /* 桌面版内容区更紧凑的阅读宽度 */
-  --ifm-font-size-base: calc(15.5px * var(--petri-font-scale, 1));
+  --ifm-font-size-base: calc(15px * var(--petri-font-scale, 1));
   --ifm-line-height-base: 1.65;
 
   /* 桌面版字号 token — Infima 无 heading 字号 token，统一在此定义供 module 引用。
@@ -169,7 +169,7 @@ textarea {
 code {
   border: none;
   background-color: var(--petri-bg-subtle);
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
 }
 /* pre 代码块：去掉 infima 默认背景，让应用页自己的代码块样式生效；
    docs/blog 的 .petri-docs-content pre 会重新给深色背景；
@@ -179,7 +179,7 @@ pre {
   background-color: transparent;
   padding: 0;
   margin: 0;
-  font: var(--petri-font-size-body) / 1.5 var(--petri-font-mono, monospace);
+  font: var(--petri-font-size-body) / 1.5 var(--petri-font-mono);
 }
 pre code {
   background-color: transparent;

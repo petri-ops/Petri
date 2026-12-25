@@ -17,7 +17,7 @@
 }
 
 .wt-task-id {
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-text-tertiary);
 }
 
@@ -179,7 +179,7 @@
 }
 
 .wt-file-status {
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   font-size: var(--petri-font-size-xs);
   width: 16px;
   text-align: center;
@@ -195,7 +195,7 @@
 .wt-file-status-\? { color: var(--petri-text-muted); }
 
 .wt-file-list-path {
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -247,13 +247,13 @@
 }
 
 .wt-file-path {
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   font-weight: 600;
   color: var(--petri-text);
 }
 
 .wt-file-old-path {
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-text-tertiary);
 }
 
@@ -277,7 +277,7 @@
 }
 
 .wt-commit-hash {
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-status-success-fg);
 }
 

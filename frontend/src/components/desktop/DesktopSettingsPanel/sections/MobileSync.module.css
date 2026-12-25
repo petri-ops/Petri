@@ -84,7 +84,7 @@
 .linkHost {
   flex: 1 1 auto;
   min-width: 0;
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-text-secondary);
   background: var(--petri-bg-elevated, var(--petri-bg-surface));
   border: 1px solid var(--petri-border-card);

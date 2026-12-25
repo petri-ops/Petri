@@ -78,7 +78,7 @@
   border-radius: var(--petri-radius-sm);
   background: var(--petri-bg-base);
   color: var(--petri-text);
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   font-size: var(--petri-font-size-body);
   text-align: center;
 }

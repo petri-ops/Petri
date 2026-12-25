@@ -146,7 +146,7 @@
 .sc-model-section-label {
   padding: 4px 10px 2px;
   color: var(--petri-text-tertiary);
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 .sc-model-models-head {
@@ -224,7 +224,7 @@
 .sc-model-group-title {
   padding: var(--petri-space-1) 10px 3px;
   color: var(--petri-text-tertiary);
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 

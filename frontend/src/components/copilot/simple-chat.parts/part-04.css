@@ -203,7 +203,7 @@
   color: var(--petri-text-secondary);
   cursor: pointer;
   text-align: left;
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
 }
 
 .sc-tool-changediff-file:hover {
@@ -250,7 +250,7 @@
 
 .sc-tool-activity-name {
   color: var(--petri-text);
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   font-weight: 700;
   overflow-wrap: anywhere;
 }
@@ -264,7 +264,7 @@
   max-width: min(720px, 70vw);
   overflow: hidden;
   color: var(--petri-text);
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -291,7 +291,7 @@
 
 .sc-tool-activity-status {
   font-size: inherit; /* BLOCK-178 存量棘轮清偿：正文/标题性小字归位 14px */
-  font-weight: 650;
+  font-weight: 600;
 }
 
 /* BLOCK-248（Q3）— 写工具无 diff 记录时的诚实态（不伪造行数、不留空白） */
@@ -323,7 +323,7 @@
   background: transparent;
   border: 1px solid var(--petri-border-card);
   color: var(--petri-text-secondary);
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   line-height: 1.45;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -380,7 +380,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-text);
 }
 
@@ -420,7 +420,7 @@
 
 .sc-tool-term-command-full {
   margin: 0;
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   line-height: 1.5;
   color: var(--petri-text-secondary);
   white-space: pre-wrap;
@@ -450,7 +450,7 @@
   overflow: auto;
   border-radius: var(--petri-radius-md);
   background: var(--petri-bg-canvas);
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   line-height: 1.5;
   color: var(--petri-text);
   white-space: pre-wrap;

@@ -39,7 +39,7 @@
   border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-md);
   background: var(--petri-bg-canvas);
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   line-height: 1.5;
   color: var(--petri-text-tertiary);
   white-space: pre-wrap;

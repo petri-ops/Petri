@@ -150,7 +150,7 @@
   padding: var(--petri-space-4) 0;
   background: var(--petri-bg-surface);
   color: var(--petri-text);
-  font: var(--petri-font-size-sm)/1.55 var(--petri-font-mono, monospace);
+  font: var(--petri-font-size-sm)/1.55 var(--petri-font-mono);
   tab-size: 2;
   overflow: auto;
 }
@@ -240,7 +240,7 @@
   resize: none;
   background: var(--petri-bg-surface);
   color: var(--petri-text);
-  font: var(--petri-font-size-body)/1.6 var(--petri-font-mono, monospace);
+  font: var(--petri-font-size-body)/1.6 var(--petri-font-mono);
   tab-size: 2;
 }
 

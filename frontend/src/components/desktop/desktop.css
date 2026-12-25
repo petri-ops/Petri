@@ -321,7 +321,7 @@
 
 .petri-settings-nav__item strong {
   font-size: var(--petri-font-size-body);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .petri-settings-nav__item small {
@@ -374,7 +374,7 @@
   margin: 0;
   color: var(--petri-text);
   font-size: var(--petri-font-size-lg);
-  font-weight: 680;
+  font-weight: 700;
 }
 
 .petri-settings-section__heading p {
@@ -511,7 +511,7 @@
   gap: 10px;
   color: var(--petri-text);
   font-size: var(--petri-font-size-body);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .petri-model-preset__header > div {
@@ -618,7 +618,7 @@
 
 .petri-endpoint-detail__models-header {
   color: var(--petri-text-tertiary);
-  font-weight: 620;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -694,7 +694,7 @@
 .petri-endpoint-list-header {
   padding: 0 0 var(--petri-space-2);
   color: var(--petri-text-tertiary);
-  font-weight: 620;
+  font-weight: 600;
   text-transform: none;
   letter-spacing: 0.02em;
   /* UI-699 — 列名不换行（「上下文」等短标签在窄列内保持单行；截图此前 4 字换行成两行） */
@@ -1295,7 +1295,7 @@
   background: var(--petri-bg-surface);
 }
 .petri-data-dir-path {
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-text-secondary);
   padding: var(--petri-space-2) var(--petri-space-3);
   border-radius: var(--petri-radius-md);

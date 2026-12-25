@@ -444,7 +444,7 @@
 .docMeta {
   flex-shrink: 0;
   font-size: var(--petri-font-size-xs);
-  font-family: var(--petri-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-text-tertiary);
 }
 
@@ -633,7 +633,7 @@
 
 .hitScore {
   flex-shrink: 0;
-  font-family: var(--petri-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-text-tertiary);
 }
 

@@ -162,14 +162,14 @@ export const McpAppCard = React.memo(function McpAppCard({
 
   if (!result) {
     return (
-      <div data-testid="mcp-app-loading" style={{ padding: 12, fontSize: 12, opacity: 0.72 }}>
+      <div data-testid="mcp-app-loading" style={{ padding: 12, fontSize: 'var(--petri-font-size-sm)', opacity: 0.72 }}>
         正在准备 MCP App 页面…
       </div>
     );
   }
   if (!result.ok) {
     return (
-      <div data-testid="mcp-app-error" role="alert" style={{ padding: 12, fontSize: 12 }}>
+      <div data-testid="mcp-app-error" role="alert" style={{ padding: 12, fontSize: 'var(--petri-font-size-sm)' }}>
         MCP App 页面不可用：{result.message}（{result.code}）
       </div>
     );
@@ -179,7 +179,7 @@ export const McpAppCard = React.memo(function McpAppCard({
       data-testid="mcp-app-card"
       style={{ border: '1px solid var(--border-color, currentColor)', borderRadius: 8, overflow: 'hidden', marginTop: 8 }}
     >
-      <div style={{ padding: '4px 10px', fontSize: 11, opacity: 0.72 }}>{title}</div>
+      <div style={{ padding: '4px 10px', fontSize: 'var(--petri-font-size-xs)', opacity: 0.72 }}>{title}</div>
       <iframe
         ref={frameRef}
         data-testid="mcp-app-frame"

@@ -173,7 +173,7 @@
   background: var(--petri-bg-subtle);
   border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-md);
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   line-height: 1.55;
   color: var(--petri-text);
 }
@@ -244,7 +244,7 @@
   background: var(--petri-bg-subtle);
   border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-md);
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   list-style-type: square;
 }
 
@@ -310,7 +310,7 @@
   overflow: auto;
   background: var(--petri-bg-surface);
   color: var(--petri-text);
-  font: var(--petri-font-size-sm)/1.55 var(--petri-font-mono, monospace);
+  font: var(--petri-font-size-sm)/1.55 var(--petri-font-mono);
   tab-size: 2;
   white-space: pre;
 }

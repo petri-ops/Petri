@@ -132,7 +132,7 @@
 
 .sc-selection-ref-loc {
   flex-shrink: 0;
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-text-secondary);
 }
 
@@ -211,7 +211,7 @@
 .sc-image-ref-source {
   flex: 1;
   min-width: 0;
-  font-family: var(--petri-font-mono, monospace);
+  font-family: var(--petri-font-mono);
   color: var(--petri-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
