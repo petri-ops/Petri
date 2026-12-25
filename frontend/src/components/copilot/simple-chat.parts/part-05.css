@@ -239,6 +239,55 @@
   transition: width var(--petri-duration-fast) ease, border-color var(--petri-duration-fast) ease, background var(--petri-duration-fast) ease;
 }
 
+/* UI-789 — 语音输入提示条：独立位于输入框顶部，不挤占底部工具栏图标 */
+.sc-mic-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--petri-space-2);
+  margin: var(--petri-space-3) var(--petri-space-3) 0;
+  padding: var(--petri-space-2) var(--petri-space-3);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-secondary);
+  font-size: var(--petri-font-size-body);
+  line-height: 1.45;
+  min-width: 0;
+}
+
+.sc-mic-notice__icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--petri-warning-text);
+}
+
+.sc-mic-notice__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sc-mic-notice__close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-tertiary);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease;
+}
+
+.sc-mic-notice__close:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
 .sc-composer-body {
   display: flex;
   min-height: 0;

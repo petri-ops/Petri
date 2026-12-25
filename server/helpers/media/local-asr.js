@@ -99,7 +99,7 @@ async function transcribeWithLocalAsr(input = {}) {
     return {
       ok: false,
       code: 'local_asr_unavailable',
-      message: '本地模型未落盘（请在 设置 → 能力渠道 → 语音 下载 SenseVoice-small 后再用本地转写）。',
+      message: '本地模型未落盘（请在 设置 → 能力 → 语音 下载 SenseVoice-small 后再用本地转写）。',
       provider: 'local',
     };
   }

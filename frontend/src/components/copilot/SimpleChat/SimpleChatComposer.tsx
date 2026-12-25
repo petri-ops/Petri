@@ -8,7 +8,7 @@
 // model+thinking 菜单 / ToolActivityDock / ScratchpadDock / ComposerMicButton /
 // stop+send / RunStatsBar）。状态/回调仍由宿主 hooks 持有；本组件仅消费与渲染。
 // ============================================================
-import type { ChangeEvent, Dispatch, KeyboardEvent, ReactElement, RefObject, SetStateAction } from 'react';
+import { useState, type ChangeEvent, type Dispatch, type KeyboardEvent, type ReactElement, type RefObject, type SetStateAction } from 'react';
 import type { ChatModelPreset } from '@/hooks/useAiSettings';
 import type { useConversationRun } from '../conversationRunStore';
 import type { SimpleChatProps } from './types';
@@ -187,6 +187,7 @@ export function SimpleChatComposer({
     submitComposer,
   } = sendApi;
 
+  const [micError, setMicError] = useState<string | null>(null);
   const runUsage = useRunUsage(conversationId);
   const conversationUsage = useConversationUsage(conversationId, activeRun?.status ?? null);
   const tokenBudgetState = useTokenBudgetState();
@@ -242,6 +243,22 @@ export function SimpleChatComposer({
         )}
         {steerNotice && (
           <div className="sc-attachment-notice" role="status">{steerNotice}</div>
+        )}
+        {/* UI-789 — 语音提示独立置于输入区顶部，避免在工具栏内挤占/遮挡模型与图标 */}
+        {micError && (
+          <div className="sc-mic-notice" role="status" data-testid="composer-mic-error">
+            <Icon name="info" size={14} className="sc-mic-notice__icon" />
+            <span className="sc-mic-notice__text">{micError}</span>
+            <button
+              type="button"
+              className="sc-mic-notice__close"
+              onClick={() => setMicError(null)}
+              title="关闭提示"
+              aria-label="关闭语音提示"
+            >
+              <Icon name="x" size={12} />
+            </button>
+          </div>
         )}
         {/* BLOCK-244 — 完全访问确认 / checkpoint 回退 / 结构化提问卡 */}
         <ApprovalSurfaces state={approvalSurfaces} />
@@ -542,6 +559,7 @@ export function SimpleChatComposer({
             {/* BLOCK-519 阶段二 + 试用反馈⑨（msg_91d38f2e2664）— mic 与速记板位置对换；转写追加输入框不自动发送 */}
             <ComposerMicButton
               onTranscript={(text) => handleInsertComposerText(input ? `${input}${text}` : text)}
+              onErrorChange={setMicError}
             />
             {/* BLOCK-171 CP-1 Stop 复出（级联取消）；BLOCK-178 运行中发送可点
                 （转向/排队路由）；UI-628 单钮态机：流式无新输入=停止，有新输入=发送。 */}

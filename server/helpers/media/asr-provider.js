@@ -64,7 +64,7 @@ async function invokeLocal(input) {
         ok: false,
         provider: 'local',
         code: 'local_asr_unavailable',
-        message: '本地 ASR 模型未落盘：请先在 设置 → 能力渠道 → 语音 下载 SenseVoice-small。',
+        message: '本地 ASR 模型未落盘：请先在 设置 → 能力 → 语音 下载 SenseVoice-small。',
       };
     }
     const { transcribeWithLocalAsr } = require('./local-asr');

@@ -4,17 +4,33 @@
  * 点击开始录音，再点停止 → 转写文本经 onTranscript 插入输入框（不自动发送）。
  * 不支持/禁用/失败均有可见状态（aria-label/title 承载语义，图标承载形态）。
  */
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import { useComposerMic } from './useComposerMic';
 
 export interface ComposerMicButtonProps {
   onTranscript: (text: string) => void;
+  onErrorChange?: (error: string | null) => void;
   disabled?: boolean;
 }
 
-export function ComposerMicButton({ onTranscript, disabled = false }: ComposerMicButtonProps): React.ReactElement | null {
+export function ComposerMicButton({
+  onTranscript,
+  onErrorChange,
+  disabled = false,
+}: ComposerMicButtonProps): React.ReactElement | null {
   const mic = useComposerMic({ onTranscript, disabled });
+  const onErrorChangeRef = useRef(onErrorChange);
+  useEffect(() => {
+    onErrorChangeRef.current = onErrorChange;
+  }, [onErrorChange]);
+  useEffect(() => {
+    onErrorChangeRef.current?.(mic.error);
+  }, [mic.error]);
+  useEffect(() => () => {
+    onErrorChangeRef.current?.(null);
+  }, []);
+
   if (!mic.supported) return null;
 
   const label = mic.recording
@@ -39,7 +55,7 @@ export function ComposerMicButton({ onTranscript, disabled = false }: ComposerMi
       >
         <Icon name={mic.recording ? 'square' : 'mic'} size={14} />
       </button>
-      {mic.error && (
+      {!onErrorChange && mic.error && (
         <span className="sc-mic-error" role="status" data-testid="composer-mic-error">{mic.error}</span>
       )}
     </>

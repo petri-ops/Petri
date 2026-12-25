@@ -25,4 +25,20 @@ describe('ComposerMicButton（试用反馈⑨图标修正）', () => {
     expect(screen.getByTestId('composer-mic-toggle').getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('button', { name: '麦克风输入' }).getAttribute('title')).toContain('停止录音');
   });
+
+  it('UI-789：传入 onErrorChange 时错误上报父级提示条且不在工具栏内联渲染', () => {
+    micState.error = '本地 ASR 模型未落盘';
+    const onErrorChange = vi.fn();
+    const { unmount } = render(<ComposerMicButton onTranscript={() => {}} onErrorChange={onErrorChange} />);
+    expect(onErrorChange).toHaveBeenCalledWith('本地 ASR 模型未落盘');
+    expect(screen.queryByTestId('composer-mic-error')).toBeNull();
+    unmount();
+    expect(onErrorChange).toHaveBeenLastCalledWith(null);
+  });
+
+  it('UI-789：未传 onErrorChange 时独立渲染保留 composer-mic-error', () => {
+    micState.error = '麦克风不可用';
+    render(<ComposerMicButton onTranscript={() => {}} />);
+    expect(screen.getByTestId('composer-mic-error').textContent).toBe('麦克风不可用');
+  });
 });

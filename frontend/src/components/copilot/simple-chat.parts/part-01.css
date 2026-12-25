@@ -91,7 +91,8 @@
   max-width: 300px;
   height: 34px;
   padding: 0 var(--petri-space-2);
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
   border: 1px solid transparent;
   border-radius: var(--petri-radius-pill);
   background: transparent;
@@ -106,6 +107,10 @@
      --petri-user-bubble-bg（用户气泡底，暗色 0.06）与其余元件 hover 档
      （--petri-hover，暗色 0.07）差 1pp——乙7 H-03 读数留因就此闭环。 */
   background: var(--petri-hover);
+}
+
+.sc-model-btn > svg {
+  flex: 0 0 auto;
 }
 
 .sc-model-btn span {
