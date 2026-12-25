@@ -108,6 +108,12 @@
   font-size: var(--petri-font-size-body);
 }
 
+.mappingTableWrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .mappingTable {
   width: 100%;
   border-collapse: collapse;

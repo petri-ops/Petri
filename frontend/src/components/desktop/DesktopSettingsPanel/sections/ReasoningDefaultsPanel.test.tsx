@@ -45,9 +45,11 @@ function mount(onPut?: (body: unknown) => unknown): void {
 }
 
 describe('ReasoningDefaultsPanel（UI-515）', () => {
-  it('显示生效值与出厂值，未改动时保存按钮不可用（不产生空写入）', async () => {
+  it('默认折叠进高级区且未改动时保存按钮不可用（不产生空写入）', async () => {
     mount();
     await waitFor(() => expect(document.querySelector('[data-testid="reasoning-mapping-table"]')).toBeTruthy());
+    const fold = screen.getByTestId<HTMLDetailsElement>('reasoning-advanced-fold');
+    expect(fold.open).toBe(false);
     const select = document.querySelector<HTMLSelectElement>('[data-testid="reasoning-default-level"]');
     expect(select?.value).toBe('standard');
     expect(document.querySelector<HTMLInputElement>('[data-testid="reasoning-anthropic-budget"]')?.value).toBe('16000');

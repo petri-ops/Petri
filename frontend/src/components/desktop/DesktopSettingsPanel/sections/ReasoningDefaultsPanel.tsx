@@ -98,7 +98,14 @@ export function ReasoningDefaultsPanel(): React.ReactElement {
   }, [applySnapshot, budget, defaultLevel, mapping, snapshot]);
 
   if (!snapshot) {
-    return <div className={styles.panel} data-testid="reasoning-defaults">{notice || '加载中…'}</div>;
+    return (
+      <section className="petri-settings-section" data-testid="reasoning-section">
+        <details className="petri-settings-advanced-details" data-testid="reasoning-advanced-fold">
+          <summary>高级：推理档位与协议映射（默认由模型自行决定，通常无需配置）</summary>
+          <div className={styles.panel} data-testid="reasoning-defaults">{notice || '加载中…'}</div>
+        </details>
+      </section>
+    );
   }
 
   const changed = (defaultLevel !== snapshot.effective.defaultLevel)
@@ -107,15 +114,11 @@ export function ReasoningDefaultsPanel(): React.ReactElement {
 
   return (
     <section className="petri-settings-section" data-testid="reasoning-section">
-      <div className="petri-settings-section__heading">
-        <h3>推理档位</h3>
-        <p>思考档位的默认值、Anthropic 高档预算与逐协议参数映射；出厂值与生效值并列显示，非法写回被注册表拒。</p>
-      </div>
+      <details className="petri-settings-advanced-details" data-testid="reasoning-advanced-fold">
+        <summary>高级：推理档位与协议映射（默认由模型自行决定，通常无需配置）</summary>
     <div className={styles.panel} data-testid="reasoning-defaults">
       <p className={styles.hint}>
-        思考档位（关闭 / 标准 / 高）如何翻译成上游参数。默认档=请求未显式选档时使用哪一档；
-        标准档=不发任何思考参数（与不配时行为完全一致）。逐协议映射只列出该协议真正支持的参数，
-        跨协议写法会被写侧拒绝。
+        出厂默认为标准档（不发送思考参数，按模型自身特点决定）。仅在特殊中转端或需要手动覆盖 Anthropic 高档预算、逐协议映射时调整；跨协议写法会被写侧拒绝。
       </p>
 
       <div className={styles.field}>
@@ -148,6 +151,7 @@ export function ReasoningDefaultsPanel(): React.ReactElement {
         <span className={styles.hint}>出厂：{snapshot.factory.anthropicHighBudgetTokens}（Anthropic 要求 ≥1024）</span>
       </div>
 
+      <div className={styles.mappingTableWrap}>
       <table className={styles.mappingTable} data-testid="reasoning-mapping-table">
         <thead>
           <tr><th>协议</th>{snapshot.levels.map((level) => <th key={level}>{level}</th>)}</tr>
@@ -182,6 +186,7 @@ export function ReasoningDefaultsPanel(): React.ReactElement {
           ))}
         </tbody>
       </table>
+      </div>
 
       <div className={styles.actions}>
         <button type="button" onClick={() => { void save(); }} disabled={busy || !changed} data-testid="reasoning-save">
@@ -196,6 +201,7 @@ export function ReasoningDefaultsPanel(): React.ReactElement {
         </div>
       )}
     </div>
+      </details>
     </section>
   );
 }
