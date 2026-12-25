@@ -52,6 +52,8 @@ mac:
   notarize: false
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    NSMicrophoneUsageDescription: Petri 需要访问麦克风以将你的语音转写为输入框文字（不会在未确认时自动发送）。
 
 # Windows 特定
 win:

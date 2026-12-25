@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "kind": "shell-kit-repo-pin",
   "repo": "../petri-shell-kit",
-  "commit": "fbfd9797a89caf3b0cec2b4a5d82ea62653478d7",
+  "commit": "fd6e64b05e10bc072307ff0e18dcd8ce1c0a3fb3",
   "tag": "v0.1.0",
   "packagesDir": "vendor",
   "packages": {
     "@petri/electron-backend": "0.1.0",
     "@petri/electron-security": "0.1.0"
   },
-  "shellKitFreezeSha256": "9575f096443adbf7bce504abdebaba3df79dff85a3f79f15517977e689c50db4",
+  "shellKitFreezeSha256": "0f1c980727862f1b7f3ba7397c56161588cfb52abeaf89e2f3b9c7c3662836c1",
   "tags": [
     "v0.1.0",
     "shell-kit@0.1.0"

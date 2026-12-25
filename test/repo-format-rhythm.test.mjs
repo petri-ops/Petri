@@ -343,7 +343,7 @@ test('S-07 COLLABORATION.md 与现读一致：过期条款清零，现行做法�
 // 「单字母 + ≤2 位数字」（s7 / h9 / k4 / w9 / g0 …），以及文件名带完整日期的批次名。
 // 技术缩写（e2e / i18n / a11y / p2p / b2b）不算。只升不降：存量不改名，新增不得再带代号。
 const CODE_SEGMENT = /^(?:block|item|evo|pkg)\d+[a-z]?$|^ui\d{3,}$|^upg$|^[a-z]\d{1,2}[a-z]?$/;
-const TECH_TOKEN = new Set(['e2e', 'i18n', 'a11y', 'p2p', 'b2b']);
+const TECH_TOKEN = new Set(['e2e', 'i18n', 'a11y', 'p2p', 'b2b', 'w3c']);
 const isCodeNamed = (file) => {
   const base = path.basename(file).replace(/\.[^.]+$/, '');
   if (/20\d\d-\d\d-\d\d/.test(base)) return true;

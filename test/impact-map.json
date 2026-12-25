@@ -7761,13 +7761,15 @@
       "patterns": [
         "server/helpers/media/composer-mic-transcribe.js",
         "server/routes/runtime-config.js",
+        "frontend/src/components/copilot/SimpleChat/wavEncode.ts",
         "frontend/src/components/copilot/SimpleChat/useComposerMic.ts",
         "frontend/src/components/copilot/SimpleChat/ComposerMicButton.tsx",
         "frontend/src/components/copilot/SimpleChat.tsx",
         "frontend/src/components/copilot/SimpleChat/**"
       ],
       "tests": [
-        "test/block519-stage2-composer-mic.test.mjs"
+        "test/block519-stage2-composer-mic.test.mjs",
+        "frontend/src/components/copilot/SimpleChat/wavEncode.test.ts"
       ]
     },
     {
