@@ -59,12 +59,12 @@ test('1-3 5 条删除文档引用改归档注记（登记滞后提示归零）',
   ]) {
     assert.equal(audit.includes(doc), false, `AUDIT-LOG 仍引用已删除文档 ${doc}`);
   }
-  assert.match(audit, /原 docs 文档已于 01d4d0327 清理删除/);
   const archiveDir = path.join(ROOT, 'docs', 'archive', 'checkpoints');
   const corpus = [
     audit,
     ...fs.readdirSync(archiveDir).filter((f) => f.endsWith('.md')).map((f) => fs.readFileSync(path.join(archiveDir, f), 'utf8')),
   ].join('\n');
+  assert.match(corpus, /原 docs 文档已于 01d4d0327 清理删除/, '清理删除注记在场（活跃台或归档台）');
   assert.match(corpus, /BLOCK-496 \/ COMPLETED/, 'BLOCK-496 状态归位（活跃台或归档台）');
   const r = spawnSync(process.execPath, ['scripts/audit-log-compact.mjs', '--dry-run'], { cwd: ROOT, encoding: 'utf8' });
   assert.equal(r.status, 0, `${r.stdout}\n${r.stderr}`);
