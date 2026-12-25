@@ -103,3 +103,40 @@ describe('SimpleChatMessageRow memo 契约', () => {
     expect(mockedCopilotMarkdown).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('SimpleChatMessageRow 运行中不提前吐阶段性正文与动作栏', () => {
+  it('loop 运行中且 activeRun 为真时隐藏中间正文与动作栏，完成后一次呈现', () => {
+    const runningMsg = {
+      role: 'assistant' as const,
+      content: '我先按治理把 UI-775 翻 verified，再继续提交。',
+      pending: false,
+      loop: {
+        loopRunId: 'loop-1',
+        phase: 'started',
+        recoveryRequired: false,
+        iterations: [],
+        latestConclusion: '核对工作区状态',
+      },
+    };
+    const { container, rerender } = renderRow(baseProps({
+      m: runningMsg,
+      streaming: true,
+      activeRun: true,
+    }));
+    expect(container.querySelector('[data-testid="md-probe"]')).toBeNull();
+    expect(container.querySelector('.sc-msg-actions')).toBeNull();
+    expect(container.querySelector('[data-testid="loop-running-spinner"]')).toBeTruthy();
+
+    rerender(<SimpleChatMessageRow {...baseProps({
+      m: {
+        ...runningMsg,
+        content: '已完成全部改动。',
+        loop: { ...runningMsg.loop, phase: 'completed', lastDecision: 'complete' },
+      },
+      streaming: false,
+      activeRun: false,
+    })} />);
+    expect(container.querySelector('[data-testid="md-probe"]')?.textContent).toBe('已完成全部改动。');
+    expect(container.querySelector('.sc-msg-actions')).toBeTruthy();
+  });
+});

@@ -232,11 +232,13 @@ describe('BLOCK-108 P3 Qoder 行形态（时间线模式 collapseWhenSettled）'
         collapseWhenSettled
       />
     );
-    expect(screen.getByText(/执行工具 2 次 · 1 项需注意/)).toBeTruthy();
+    expect(screen.getByText(/执行工具 2 次/)).toBeTruthy();
+    expect(screen.queryByText(/项需注意/)).toBeNull();
 
-    // 点簇头展开明细 → error 行可见（行级 ✕ 红字形）
-    fireEvent.click(screen.getByText(/执行工具 2 次 · 1 项需注意/));
+    // 点簇头展开明细 → error 行可见且仅单业务图标（无额外 ✓/✕ 列）
+    fireEvent.click(screen.getByText(/执行工具 2 次/));
     expect(document.querySelectorAll('.sc-tool-qoder-row[data-status="error"]').length).toBe(1);
+    expect(document.querySelector('.sc-tool-qoder-glyph')).toBeNull();
 
     rerender(<ToolActivityList activities={[activity('running', { key: 'r' })]} collapseWhenSettled showRunningStopwatch />);
     // 运行态 = ZCode「工作中 · 已运行 Ns」头部 + 单行最新事件
@@ -259,8 +261,8 @@ describe('BLOCK-108 P3 Qoder 行形态（时间线模式 collapseWhenSettled）'
     );
     // v3 — 完成簇默认折叠，点簇头展开为单行流
     fireEvent.click(screen.getByText(/执行工具 4 次/));
-    // exec 也只是单行：命令预览在，输出块不在
-    expect(screen.getByText('终端命令 已运行')).toBeTruthy();
+    // exec 也只是单行：命令预览在（不冗余重复「终端命令 已运行」），输出块不在
+    expect(screen.queryByText('终端命令 已运行')).toBeNull();
     expect(screen.getAllByText('npm run docs:reconcile 2>&1 | tail -60').length).toBeGreaterThanOrEqual(1);
     expect(screen.queryByTestId('tool-term-output')).toBeNull();
     // 无 routine 二级折叠：3 条读取逐条单行
@@ -289,17 +291,17 @@ describe('BLOCK-108 P3 Qoder 行形态（时间线模式 collapseWhenSettled）'
     );
     // UI-437 v5.6 — 思考行带短预览（64 字截断，单行省略），点击展开全文
     fireEvent.click(screen.getByText(/执行工具 1 次/));
-    expect(screen.getByText('已思考')).toBeTruthy();
+    expect(screen.getByText('思考')).toBeTruthy();
     expect(screen.getByText(/先确认登记行再改文档/)).toBeTruthy();
     expect(screen.queryByText(/第二行细节/)).toBeNull();
     // UI-437 v5.16 — 思考行行级复制钮与工具行同款：复制全文（非预览截断）
     const writeText = vi.fn((_text: string) => Promise.resolve());
     vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
-    const reasoningRow = screen.getByText('已思考').closest('.sc-tool-qoder-row') as HTMLElement;
+    const reasoningRow = screen.getByText('思考').closest('.sc-tool-qoder-row') as HTMLElement;
     fireEvent.click(reasoningRow.querySelector('button[aria-label="复制该行内容"]') as HTMLElement);
     await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
     expect(writeText.mock.calls[0][0]).toBe('先确认登记行再改文档\n第二行细节');
-    fireEvent.click(screen.getByRole('button', { name: '展开 已思考' }));
+    fireEvent.click(screen.getByRole('button', { name: '展开 思考' }));
     expect(screen.getByText(/第二行细节/)).toBeTruthy();
   });
 
@@ -333,10 +335,10 @@ describe('BLOCK-108 P3 Qoder 行形态（时间线模式 collapseWhenSettled）'
         collapseWhenSettled
       />
     );
-    // UI-437 — 运行态最新事件单行自动可见
-    expect(screen.getByText('已派发')).toBeTruthy();
+    // UI-437 — 运行态最新事件单行自动可见（已去「已」字前缀）
+    expect(screen.getByText('派发')).toBeTruthy();
     // 无快照推送时不显示计时后缀
-    expect(screen.getByText('已派发').textContent).toBe('已派发');
+    expect(screen.getByText('派发').textContent).toBe('派发');
   });
 
   it('UI-437 v3 完成簇自动折叠为一行摘要；点簇头展开明细、再点收起', () => {
@@ -391,7 +393,7 @@ describe('BLOCK-108 P3 Qoder 行形态（时间线模式 collapseWhenSettled）'
     );
     // v3 — 完成簇默认折叠，点簇头展开；完成态思考行只留标签（预览不渲染）
     fireEvent.click(screen.getByText(/执行工具 2 次/));
-    const thinkHeads = screen.getAllByRole('button', { name: '展开 已思考' });
+    const thinkHeads = screen.getAllByRole('button', { name: '展开 思考' });
     expect(thinkHeads.length).toBe(2);
     // 点开两行思考后，交错顺序仍为：思考(1) → 命令(1) → 思考(2) → 文件(2)
     thinkHeads.forEach((button) => fireEvent.click(button));
@@ -532,9 +534,9 @@ describe('BLOCK-108 P3 Qoder 行形态（时间线模式 collapseWhenSettled）'
       />
     );
     fireEvent.click(screen.getByText(/执行工具 1 次/));
-    // 簇头单工具摘要与行预览都携带参数摘要（≥2 处）；结果摘要以 → 连接出现在行上
+    // 簇头单工具摘要与行预览都携带参数摘要（≥2 处）；有 actionDetail 时行上不再重复拼 → summary
     expect(screen.getAllByText(/query（datasets=项目文档）/).length).toBeGreaterThanOrEqual(2);
-    expect(screen.getByText(/→ datasets 0 条 · analyses 0 条/)).toBeTruthy();
+    expect(screen.queryByText(/→ datasets 0 条 · analyses 0 条/)).toBeNull();
 
     // summary='ok' 样板被过滤，不显示 → ok
     rerender(

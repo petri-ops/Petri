@@ -51,7 +51,7 @@ describe('QoderRow 失败与拦截呈现收敛', () => {
     expect(document.body.textContent).toContain('symlink_escape');
   });
 
-  it('终端命令非 0 退出显示「终端命令 未果」并保留真实错误输出', () => {
+  it('终端命令非 0 退出显示「未果」（去冗余「终端命令」前缀）并保留真实错误输出', () => {
     render(<QoderRow activity={item({
       name: 'workspace_exec',
       actionLabel: '已运行',
@@ -60,8 +60,9 @@ describe('QoderRow 失败与拦截呈现收敛', () => {
       output: { tail: 'Parse error: no such column: source_fingerprint', truncated: false },
     })} />);
     const head = screen.getByTestId('qoder-row-head');
-    expect(head.textContent).toContain('终端命令 未果');
-    expect(head.textContent).not.toContain('终端命令 失败');
+    expect(head.textContent).toContain('未果');
+    expect(head.textContent).not.toContain('终端命令');
+    expect(head.textContent).not.toContain('失败');
     fireEvent.click(head);
     expect(screen.getByTestId('tool-failure-reason').textContent).toBe('失败原因：no such column: source_fingerprint');
     expect(document.body.textContent).toContain('Parse error: no such column: source_fingerprint');

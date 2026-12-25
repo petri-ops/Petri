@@ -66,9 +66,6 @@ export function ToolActivityList({
     <ChatArtifactGridCard groups={groupGeneratedActivities(activities)} projectId={projectId} />
   );
   const awaiting = activities.filter((activity) => activity.status === 'awaiting_confirmation').length;
-  const attention = activities.filter(
-    (activity) => activity.status === 'error' || activity.status === 'denied'
-  ).length;
   const totalDurationMs = activities.reduce(
     (total, activity) => total + (typeof activity.durationMs === 'number' ? activity.durationMs : 0),
     0
@@ -88,7 +85,7 @@ export function ToolActivityList({
       runningElapsedMs !== null ? ` · 已运行 ${formatToolDuration(runningElapsedMs)}` : ''}`
     : awaiting > 0
       ? `等待确认 ${awaiting} 项`
-      : `已完成 ${activities.length} 项${attention ? ` · ${attention} 项需注意` : ''}${actionSummary ? ` · ${actionSummary}` : ''}${totalDuration ? ` · 耗时 ${totalDuration}` : ''}`;
+      : `已完成 ${activities.length} 项${actionSummary ? ` · ${actionSummary}` : ''}${totalDuration ? ` · 耗时 ${totalDuration}` : ''}`;
 
   // UI-430 — 簇内按迭代交错：每轮「已思考行 → 该轮工具行」（ZCode 参考形态）。
   const groupOrder: number[] = [];
@@ -109,7 +106,7 @@ export function ToolActivityList({
       key={`qoder-reasoning-${entry.iteration}`}
       iteration={entry.iteration}
       text={entry.text}
-      label="已思考"
+      label="思考"
       preview={reasoningPreview(entry.text)}
     />
   ));
@@ -130,7 +127,7 @@ export function ToolActivityList({
                 <ReasoningRow
                   iteration={iterationKey}
                   text={reasoningMap[iterationKey]}
-                  label="已思考"
+                  label="思考"
                   preview={reasoningPreview(reasoningMap[iterationKey])}
                 />
               ) : null}
@@ -157,13 +154,10 @@ export function ToolActivityList({
     const singlePreview = activities.length === 1 && activities[0]
       ? `${activities[0].actionLabel}${activities[0].actionDetail ? ` ${activities[0].actionDetail}` : ''}`.slice(0, 64)
       : '';
-    const attentionCount = activities.filter(
-      (activity) => activity.status === 'error' || activity.status === 'denied'
-    ).length;
     const settledDuration = (processingDurationMs ?? totalDurationMs) > 0 ? totalDuration : null;
     const headText = anyRunning
       ? `工作中 · 已运行 ${runningElapsedMs !== null ? formatToolDuration(runningElapsedMs) : '0 s'}`
-      : `执行工具 ${activities.length} 次${attentionCount ? ` · ${attentionCount} 项需注意` : ''}${singlePreview ? ` · ${singlePreview}` : ''}${settledDuration ? ` · 耗时 ${settledDuration}` : ''}`;
+      : `执行工具 ${activities.length} 次${singlePreview ? ` · ${singlePreview}` : ''}${settledDuration ? ` · 耗时 ${settledDuration}` : ''}`;
     return (
       <div className="sc-tool-activity-list" aria-label="工具活动">
         <button
@@ -193,7 +187,7 @@ export function ToolActivityList({
                   <ReasoningRow
                     iteration={iterationKey}
                     text={reasoningMap[iterationKey]}
-                    label="已思考"
+                    label="思考"
                   />
                 ) : null}
                 {(byIteration.get(iterationKey) || []).map((activity) => (

@@ -23,6 +23,7 @@ import { CompactionNotice } from './CompactionNotice';
 import { ApprovalCard } from './ApprovalCard';
 import { ChatWorkingStatus } from './ChatWorkingStatus';
 import { LoopStatusPanel } from './LoopStatusPanel';
+import { deriveLoopDisplay } from '@/lib/loop-client';
 import { SimpleChatMessageRow } from './SimpleChatMessageRow';
 import { TurnBoundary } from '../TimelineBoundaries';
 import { Icon } from '@/components/icons/Icon';
@@ -181,9 +182,16 @@ export function SimpleChatTimeline({
           </TurnBoundary>
         );
       })}
-      {/* UI-712 — ZCode 形态底部运行反馈：运行期常驻「工作中 · 已运行 N 秒」，
-          正文与过程折叠仍由既有行组件负责，卸载即停表。 */}
-      <ChatWorkingStatus running={streaming} startedAt={activeRun?.startedAt} />
+      {/* UI-712 — 已有运行中 LoopStatusPanel spinner 时隐藏底部「工作中 · 已运行 N 秒」，避免双重状态与读秒噪声。 */}
+      {!streaming || !displayMessages.some((msg, idx) => (
+        activeRunStartIndex >= 0
+        && idx > activeRunStartIndex
+        && msg.role === 'assistant'
+        && Boolean(msg.loop?.loopRunId)
+        && ['running', 'retrying'].includes(deriveLoopDisplay(msg.loop, Boolean(msg.pending)).status)
+      )) ? (
+        <ChatWorkingStatus running={streaming} startedAt={activeRun?.startedAt} />
+      ) : null}
       {standaloneDurableLoop && (
         <div className="sc-msg sc-msg-assistant" aria-label="历史任务循环">
           <div className="sc-msg-avatar">

@@ -24,6 +24,7 @@ import { ConversationTimeline } from '../ConversationTimeline';
 import type { ConversationSegment } from '../conversationSegments';
 import { MessageMeta, MessageTime } from './helpers';
 import { LoopStatusPanel } from './LoopStatusPanel';
+import { deriveLoopDisplay } from '@/lib/loop-client';
 import { AgentProgressPendingRow } from './AgentProgress';
 import { ErrorBanner } from './ErrorBanner';
 import { ResumePrompt } from './ResumePrompt';
@@ -156,11 +157,21 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
   const [followupsOpen, setFollowupsOpen] = useState(false);
   const followupPrompts = selectFollowupPrompts(m.content);
   const statsPanelId = React.useId();
+  const loopStatus = m.role === 'assistant' && m.loop?.loopRunId
+    ? deriveLoopDisplay(m.loop, Boolean(m.pending)).status
+    : null;
+  const loopInFlight = loopStatus === 'running' || loopStatus === 'retrying';
+  // 未完成前不吐阶段性正文与动作栏（否则工具间隙正文闪现又被下一轮收起，出现「跳出又折叠」）。
+  const hideInterimBody = m.role === 'assistant' && !m.error && (
+    (loopInFlight && (Boolean(m.pending) || activeRun))
+    || (Boolean(m.pending) && !m.content && !m.statusMessage
+      && (segments.some((s) => s.kind === 'tools' || s.kind === 'reasoning') || Boolean(m.loop?.loopRunId)))
+  );
   // BLOCK-246 C4 — 动作来自注册表；宿主没给回调的动作不渲染（不留死按钮）。
   const actions = buildMessageActions({
     role: m.role === 'user' ? 'user' : 'assistant',
     hasContent: Boolean(m.content),
-    pending: Boolean(m.pending),
+    pending: Boolean(m.pending) || (activeRun && loopInFlight),
     streaming,
     forking: forkingAtIndex === forkAbsoluteIndex,
     copied: copiedMessageKey === messageKey,
@@ -325,7 +336,7 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
               等价原 CopilotMarkdown，零行为变化）；BLOCK-466（W11 P3）：流式 assistant
               且含 ::compose 时走流式投影（spec 完整前稳定占位、不泄漏原始 JSON）；
               其余（user/普通流式/pending）原样。 */}
-          {m.role === 'assistant' && !m.pending && !streaming && m.content ? (
+          {hideInterimBody ? null : m.role === 'assistant' && !m.pending && !streaming && m.content ? (
             <GenUiMessageContent
               content={m.content}
               projectId={projectId}
@@ -351,8 +362,7 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
               highlightCode={undefined}
               streaming
             />
-          ) : (m.pending && !m.content && !m.statusMessage
-            && (segments.some((s) => s.kind === 'tools' || s.kind === 'reasoning') || Boolean(m.loop?.loopRunId))) ? null : (
+          ) : (
           <CopilotMarkdown
             text={m.content || m.statusMessage || (m.pending ? '…' : '')}
             onFileReferenceClick={onFileReferenceClick}

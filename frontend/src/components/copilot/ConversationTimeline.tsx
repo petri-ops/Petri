@@ -43,7 +43,6 @@ function ReasoningSegmentRow({ segment }: { segment: ReasoningSegment }): React.
         title={open ? '收起思考' : '展开思考'}
         onClick={() => setOpen((value) => !value)}
       >
-        <span className="sc-tool-qoder-glyph sc-tool-qoder-glyph-success" aria-hidden="true">✓</span>
         <span className="sc-tool-qoder-kind" aria-hidden="true">
           <Icon name="brain" size={12} />
         </span>
@@ -170,7 +169,6 @@ export function ConversationTimeline({
   const runOpen = !hasTools || runExpanded;
 
   const totalCalls = toolsSegments.reduce((n, s) => n + (s.totalCount ?? s.activities?.length ?? 0), 0);
-  const totalFailed = toolsSegments.reduce((n, s) => n + (s.failedCount ?? 0), 0);
   const totalDurationMs = toolsSegments.reduce((n, s) => n + (s.durationMs ?? 0), 0);
   const totalDuration = totalDurationMs > 0 ? formatToolDuration(totalDurationMs) : null;
 
@@ -266,9 +264,6 @@ export function ConversationTimeline({
       <span className="sc-tool-qoder-label">
         {`执行工具 ${totalCalls} 次 · ${toolsSegments.length} 轮`}
       </span>
-      {totalFailed > 0 && (
-        <span className="sc-tool-qoder-diffstat-del">{`${totalFailed} 项需注意`}</span>
-      )}
       {totalDuration && <span className="sc-tool-activity-duration">{totalDuration}</span>}
       <span className="sc-tool-row-chevron" aria-hidden="true">
         <Icon name={open ? 'chevron-down' : 'chevron-right'} size={12} />

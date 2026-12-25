@@ -52,12 +52,15 @@ describe('BLOCK-107 会话时间线渲染（P1b）', () => {
     expect(container.textContent).not.toContain('最终正文');
   });
 
-  it('运行摘要行携带聚合信息：调用次数 / 轮次 / 耗时', () => {
-    const { container } = render(<ConversationTimeline segments={[toolsSegment]} />);
+  it('运行摘要行携带聚合信息：调用次数 / 轮次 / 耗时（不展示「项需注意」，错误由自进化与展开明细留存）', () => {
+    const { container } = render(
+      <ConversationTimeline segments={[{ ...toolsSegment, failedCount: 2 }]} />
+    );
     const line = within(container).getByRole('button', { name: '展开执行过程' }).textContent || '';
     expect(line).toContain('执行工具 1 次');
     expect(line).toContain('1 轮');
     expect(line).toContain('12 ms');
+    expect(line).not.toContain('项需注意');
   });
 
   it('展开后内层簇由 forceOpen 托管：无簇头摘要、行常驻（UI-430 单工具信息在行上）', () => {

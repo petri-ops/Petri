@@ -366,6 +366,11 @@
   color: var(--petri-text-tertiary);
 }
 
+.sc-tool-qoder-kind-error,
+.sc-tool-qoder-kind-denied {
+  color: var(--petri-text-secondary);
+}
+
 .sc-tool-qoder-label {
   flex: 0 0 auto;
   color: var(--petri-text-secondary);

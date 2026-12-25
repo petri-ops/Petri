@@ -6,7 +6,7 @@ import { resolveAgentCategory } from '@/lib/agentCategories';
 import { EXEC_TOOL_NAMES, formatToolDuration, formatToolSideEffects, TOOL_ACTIVITY_ICONS, type ToolActivityItem } from '../toolActivity';
 import { projectExecutionAxis } from '@/lib/statusProjection';
 import { parseAnsiToSpans } from '../ansi';
-import { ANSI_CSI_RE, ACTIVITY_AGENT_TOOLS, QODER_WRITE_TOOLS, QODER_STATUS_WORD, RowCopyButton, previewSourceOf, useSubAgentElapsed } from './shared';
+import { ANSI_CSI_RE, ACTIVITY_AGENT_TOOLS, QODER_WRITE_TOOLS, RowCopyButton, previewSourceOf, useSubAgentElapsed } from './shared';
 
 const CodeMirrorDiffView = lazy(() =>
   import('@/components/desktop/WorkingTreeReview/CodeMirrorDiffView').then((m) => ({ default: m.CodeMirrorDiffView }))
@@ -38,7 +38,6 @@ export function ReasoningRow({ text, label, preview }: {
         title={open ? '收起思考' : '展开思考'}
         onClick={() => setOpen((v) => !v)}
       >
-        <span className="sc-tool-qoder-glyph sc-tool-qoder-glyph-success" aria-hidden="true">✓</span>
         <span className="sc-tool-qoder-kind" aria-hidden="true">
           <Icon name="brain" size={12} />
         </span>
@@ -491,14 +490,11 @@ export function QoderRow({ activity }: { activity: ToolActivityItem }) {
     }
     return '';
   })();
-  // UI-437 v5.5 — 预览组合：参数摘要 → 结果摘要（后端 digest）；'ok' 样板过滤
+  // 预览：图标已表类型，有 actionDetail 时不再重复拼 → summary（点开照样看完整返回）
   const summaryText = activity.summary && activity.summary !== 'ok' ? activity.summary : '';
   const previewSource = isExec
     ? (command.split('\n')[0] || '').slice(0, 120)
-    : [
-        activity.actionDetail || summaryText || outputPreview,
-        summaryText && summaryText !== (activity.actionDetail || '') ? `→ ${summaryText}` : '',
-      ].filter(Boolean).join(' ');
+    : activity.actionDetail || summaryText || outputPreview;
   const subSnap = useSyncExternalStore(
     activity.agentRunId
       ? (cb) => subscribeSubAgentTask(activity.agentRunId, cb)
@@ -526,13 +522,19 @@ export function QoderRow({ activity }: { activity: ToolActivityItem }) {
       : isWrite
         ? 'pencil'
         : (TOOL_ACTIVITY_ICONS[activity.name] || 'file');
+  const baseAction = activity.actionLabel.replace(/^已/, '');
   const label = isExec
-    ? `终端命令 ${QODER_STATUS_WORD[activity.status]}`
+    ? (activity.status === 'error'
+        ? '未果'
+        : activity.status === 'denied'
+          ? '已拦截'
+          : '')
     : activity.status === 'denied'
-      ? `${activity.actionLabel.replace(/^已/, '')}已拦截`
+      ? `${baseAction}已拦截`
       : activity.status === 'error'
-        ? `${activity.actionLabel.replace(/^已/, '')}未果`
-        : activity.actionLabel;
+        ? `${baseAction}未果`
+        : baseAction;
+  const ariaLabelWord = label || '命令';
   return (
     <div className={`sc-tool-activity sc-tool-qoder-row sc-tool-qoder-row-${activity.status}`} data-status={activity.status}>
       <button
@@ -541,21 +543,25 @@ export function QoderRow({ activity }: { activity: ToolActivityItem }) {
         data-expanded={open || undefined}
         data-testid="qoder-row-head"
         aria-expanded={open}
-        aria-label={open ? `收起 ${label}` : `展开 ${label}`}
+        aria-label={open ? `收起 ${ariaLabelWord}` : `展开 ${ariaLabelWord}`}
         title={open ? '收起' : '展开'}
         onClick={() => setOpen((v) => !v)}
       >
         {running ? (
           <span className="sc-tool-term-spinner" aria-hidden="true" />
         ) : (
-          <span className={`sc-tool-qoder-glyph sc-tool-qoder-glyph-${activity.status}`} aria-hidden="true">
-            {activity.status === 'success' ? '✓' : activity.status === 'denied' ? <Icon name="shield" size={11} /> : activity.status === 'error' ? '✕' : '···'}
+          <span
+            className={activity.status === 'denied'
+              ? 'sc-tool-qoder-kind sc-tool-qoder-kind-denied'
+              : activity.status === 'error'
+                ? 'sc-tool-qoder-kind sc-tool-qoder-kind-error'
+                : 'sc-tool-qoder-kind'}
+            aria-hidden="true"
+          >
+            <Icon name={activity.status === 'denied' ? 'shield' : kindIcon} size={12} />
           </span>
         )}
-        <span className="sc-tool-qoder-kind" aria-hidden="true">
-          <Icon name={kindIcon} size={12} />
-        </span>
-        <span className="sc-tool-qoder-label">{label}</span>
+        {label && <span className="sc-tool-qoder-label">{label}</span>}
         {previewSource && (
           <span className="sc-tool-qoder-preview" title={previewSource}>{previewSource}</span>
         )}
