@@ -443,8 +443,7 @@ describe('BLOCK-108 P3 Qoder 行形态（时间线模式 collapseWhenSettled）'
     expect(screen.queryByRole('button', { name: '复制该行内容' })).toBeNull();
   });
 
-  it('UI-437 v5.14 行级耗时只显示慢调用（≥1s）：毫秒级读数是噪声', () => {
-    // 两行：快调用 76ms（隐藏）与慢调用 4.3s（保留诊断价值）
+  it('UI-781 行级耗时已移除：快调用与慢调用均不在过程行尾显示时长（总耗时只在顶层摘要）', () => {
     render(
       <ToolActivityList
         activities={[
@@ -454,11 +453,10 @@ describe('BLOCK-108 P3 Qoder 行形态（时间线模式 collapseWhenSettled）'
         collapseWhenSettled
       />
     );
-    // v3 语义：完成簇默认折叠，先点运行摘要行展开行级明细
     fireEvent.click(screen.getByText(/执行工具 2 次/));
     const heads = screen.getAllByTestId('qoder-row-head').map((n) => n.textContent || '');
     expect(heads.some((t) => t.includes('76 ms'))).toBe(false);
-    expect(heads.some((t) => t.includes('4.3 s'))).toBe(true);
+    expect(heads.some((t) => t.includes('4.3 s'))).toBe(false);
   });
 
   it('UI-437 v5.6 合并方向：result 合并必须携带 resultData（running 项已存在时也不例外）', () => {

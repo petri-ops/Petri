@@ -420,25 +420,27 @@
 }
 
 .sc-loop-iteration {
-  display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr);
-  gap: var(--petri-space-3);
-  align-items: start;
+  display: flex;
+  align-items: baseline;
+  gap: var(--petri-space-2);
   min-width: 0;
   color: var(--petri-text-secondary);
 }
 
 .sc-loop-iteration-seq {
+  flex: 0 0 auto;
   color: var(--petri-text-tertiary);
   font-variant-numeric: tabular-nums;
 }
 
 .sc-loop-iteration-decision {
+  flex: 0 0 auto;
   font-weight: 600;
   color: var(--petri-text);
 }
 
 .sc-loop-iteration-conclusion {
+  flex: 1 1 auto;
   min-width: 0;
   overflow-wrap: anywhere;
 }

@@ -95,6 +95,8 @@ describe('LoopStatusPanel（UI-437 v5.17）', () => {
     expect(container.textContent).not.toContain('本阶段已完成 3 项操作');
     fireEvent.click(within(container).getByRole('button', { name: '展开循环详情' }));
     expect(container.querySelectorAll('.sc-loop-iteration')).toHaveLength(1);
+    expect(container.querySelector('.sc-loop-iteration-decision')).toBeNull();
+    expect(container.textContent).not.toContain('继续');
   });
 
   it('全为模板套话时不展示废话也不暴露无意义的展开态', () => {

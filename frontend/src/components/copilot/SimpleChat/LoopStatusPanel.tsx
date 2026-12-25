@@ -97,7 +97,9 @@ export function LoopStatusPanel({
               className={`sc-loop-iteration sc-loop-iteration-${it.status}`}
             >
               <span className="sc-loop-iteration-seq" aria-hidden="true">#{it.sequence}</span>
-              <span className="sc-loop-iteration-decision">{loopDecisionLabel(it.decision)}</span>
+              {it.decision !== 'continue' && loopDecisionLabel(it.decision) && (
+                <span className="sc-loop-iteration-decision">{loopDecisionLabel(it.decision)}</span>
+              )}
               <span className="sc-loop-iteration-conclusion">
                 {compactStageConclusion(it.publicConclusion, 200)}
               </span>
