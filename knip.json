@@ -28,7 +28,8 @@
     "frontend": {
       "entry": [
         "src/App.tsx",
-        "src/**/*.test.{ts,tsx}"
+        "src/**/*.test.{ts,tsx}",
+        "public/audio/pcm-capture-processor.js"
       ]
     }
   }
