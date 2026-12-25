@@ -100,6 +100,119 @@ describe('失败 → lesson → 候选 → 人工批准 → 发布', () => {
     assert.equal(republish.ok, true, '已发布候选可幂等再发布（仍须已批准状态）');
     assert.equal(loop.approveCandidate(dataDir, 'cand_missing0000', {}).error, 'candidate_not_found');
     assert.equal(loop.approveCandidate(dataDir, '../bad', {}).error, 'invalid_candidate_id');
+    assert.equal(loop.rejectCandidate(dataDir, candidate.id, { reason: 'late' }).error, 'candidate_already_published');
+  });
+
+  it('显式 db 隔离、rollback 状态保护、storeErrors 可见与 reject 拒发', async () => {
+    const isoDbPath = path.join(tmp, 'iso.db');
+    await runMigrations(isoDbPath, path.join(ROOT, 'src', 'migrations'));
+    const Database = require('better-sqlite3');
+    const isoDb = new Database(isoDbPath);
+    try {
+      isoDb.prepare(
+        `INSERT INTO incidents (fingerprint, source, error_code, tool, phase, normalized, conversation_id, created_at)
+         VALUES (?, 'tool_failure', 'requires_sha256', 'workspace_write', 'iso', 'sha missing', 'c1', '2026-12-25T00:00:00Z'),
+                (?, 'tool_failure', 'requires_sha256', 'workspace_write', 'iso', 'sha missing', 'c2', '2026-12-25T00:01:00Z')`
+      ).run('fp_iso_rollback_01', 'fp_iso_rollback_01');
+
+      const d1 = loop.distillIncidentsToLessons({ sqlite: isoDb });
+      assert.equal(d1.ok, true);
+      assert.equal(d1.stored, 1);
+      assert.equal(d1.storeErrors, 0);
+      assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM lessons WHERE source_fingerprint = ?').get('fp_iso_rollback_01').n, 0, '显式 db 隔离不污染全局库');
+
+      isoDb.prepare("UPDATE lessons SET status = 'rollback' WHERE source_fingerprint = ?").run('fp_iso_rollback_01');
+      const d2 = loop.distillIncidentsToLessons({ sqlite: isoDb });
+      assert.equal(d2.ok, true);
+      assert.equal(isoDb.prepare('SELECT status FROM lessons WHERE source_fingerprint = ?').get('fp_iso_rollback_01').status, 'rollback', '重蒸馏不得覆盖 rollback');
+
+      const cands = loop.createImprovementCandidates({ dataDir, lessons: d2.lessons }).candidates;
+      const cand = cands[0];
+      const rej = loop.rejectCandidate(dataDir, cand.id, { rejectedBy: 'owner-test', reason: 'bad api_key=rej-secret-123' });
+      assert.equal(rej.ok, true);
+      assert.equal(rej.candidate.status, 'rejected');
+      assert.equal(rej.candidate.rejectReason.includes('rej-secret-123'), false, '驳回原因须脱敏');
+      assert.equal(loop.publishCandidate(dataDir, cand.id, { content: 'x' }).error, 'human_approval_required');
+      assert.equal(loop.approveCandidate(dataDir, cand.id, { approvedBy: 'owner-test' }).error, 'candidate_not_pending');
+      assert.equal(loop.createImprovementCandidates({ dataDir, lessons: d2.lessons }).candidates[0].status, 'rejected', '幂等更新保留 rejected 状态');
+
+      // 写入失败必须如实返回 ok:false 与 storeErrors>0
+      const brokenDb = {
+        prepare(sql) {
+          if (/FROM incidents/i.test(sql)) {
+            return {
+              all: () => [{
+                fingerprint: 'fp_broken_store_01', source: 'tool_failure', error_code: 'handler_error',
+                tool: 'workspace_exec', phase: 'broken', normalized: 'boom', conversation_id: 'cb', created_at: '2026-12-25T00:00:00Z',
+              }],
+            };
+          }
+          throw new Error('simulated_db_readonly');
+        },
+      };
+      const bad = loop.distillIncidentsToLessons({ sqlite: brokenDb });
+      assert.equal(bad.ok, false);
+      assert.equal(bad.stored, 0);
+      assert.equal(bad.storeErrors, 1);
+      assert.match(bad.storeErrorSamples[0], /simulated_db_readonly/);
+    } finally {
+      isoDb.close();
+    }
+  });
+
+  it('HTTP 路由：distill → reject 拒发(409) / approve → publish(200)', async () => {
+    const express = require('express');
+    const http = require('node:http');
+    const registerLearningLoopRoutes = require(path.join(ROOT, 'server/routes/learning-loop.js'));
+    const app = express();
+    registerLearningLoopRoutes(app);
+    const server = http.createServer(app);
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const port = server.address().port;
+    const base = `http://127.0.0.1:${port}/api/harness/learning-loop`;
+    try {
+      recordIncident({ source: 'tool_failure', errorCode: 'command_not_found', tool: 'workspace_exec', phase: 'http-test', message: 'missing jq', context: { conversationId: 'conv-http' } });
+      const distillRes = await fetch(`${base}/distill`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ limit: 50 }),
+      });
+      assert.equal(distillRes.status, 200);
+      const distilled = await distillRes.json();
+      assert.equal(distilled.ok, true);
+      assert.ok(distilled.stored >= 1);
+      const target = distilled.candidates.find((c) => c.faultFamily === 'missing_binary');
+      assert.ok(target, '应产出 missing_binary 候选');
+      assert.equal(target.status, 'pending_approval');
+
+      const pubDenied = await fetch(`${base}/candidates/${target.id}/publish`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+      assert.equal(pubDenied.status, 409);
+
+      const rejRes = await fetch(`${base}/candidates/${target.id}/reject`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ reason: 'not needed yet' }),
+      });
+      assert.equal(rejRes.status, 200);
+      assert.equal((await rejRes.json()).candidate.status, 'rejected');
+
+      const pubAfterRej = await fetch(`${base}/candidates/${target.id}/publish`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+      assert.equal(pubAfterRej.status, 409);
+
+      recordIncident({ source: 'tool_failure', errorCode: 'timeout', tool: 'workspace_exec', phase: 'http-test', message: 'timed out', context: { conversationId: 'conv-http-2' } });
+      const distill2 = await (await fetch(`${base}/distill`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ limit: 50 }),
+      })).json();
+      const approveTarget = distill2.candidates.find((c) => c.faultFamily === 'transient_timeout');
+      assert.ok(approveTarget, '应产出 transient_timeout 候选');
+      const appRes = await fetch(`${base}/candidates/${approveTarget.id}/approve`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ approvedBy: 'owner-http' }),
+      });
+      assert.equal(appRes.status, 200);
+      const pubRes = await fetch(`${base}/candidates/${approveTarget.id}/publish`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}',
+      });
+      assert.equal(pubRes.status, 200);
+      assert.equal((await pubRes.json()).candidate.status, 'published');
+    } finally {
+      await new Promise((resolve) => server.close(resolve));
+    }
   });
 });
 

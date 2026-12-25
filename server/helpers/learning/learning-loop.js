@@ -152,21 +152,41 @@ function readIncidents(sqlite, limit = 500) {
   }
 }
 
-/** incidents → lessons（distill 纯函数 + lesson-store 落库）。 */
+/**
+ * incidents → lessons（distill 纯函数 + lesson-store 落库；显式传递 sqlite 句柄，落库失败如实上报）。
+ * @param {{sqlite?: any, limit?: number}} [options]
+ */
 function distillIncidentsToLessons({ sqlite, limit = 500 } = {}) {
-  if (!sqlite) return { ok: false, error: 'sqlite_required', lessons: [] };
+  if (!sqlite) return { ok: false, error: 'sqlite_required', incidents: 0, lessons: [], stored: 0, storeErrors: 0 };
   const incidents = readIncidents(sqlite, limit);
   const distiller = require('../../domain/lesson-distiller');
   const lessons = distiller.distillLessons(incidents);
   let stored = 0;
+  let storeErrors = 0;
+  const storeErrorSamples = [];
   try {
     const store = require('./lesson-store');
     for (const lesson of lessons) {
-      const r = store.upsertLesson(lesson);
-      if (r && r.ok) stored += 1;
+      const r = store.upsertLesson(lesson, { db: sqlite });
+      if (r && r.ok) {
+        stored += 1;
+      } else {
+        storeErrors += 1;
+        if (storeErrorSamples.length < 3 && r && r.error) storeErrorSamples.push(String(r.error).slice(0, 120));
+      }
     }
-  } catch { /* 落库失败不伪造 stored */ }
-  return { ok: true, incidents: incidents.length, lessons, stored };
+  } catch (err) {
+    storeErrors += Math.max(1, lessons.length - stored);
+    if (storeErrorSamples.length < 3) storeErrorSamples.push(String((err && err.message) || err).slice(0, 120));
+  }
+  return {
+    ok: storeErrors === 0,
+    incidents: incidents.length,
+    lessons,
+    stored,
+    storeErrors,
+    ...(storeErrorSamples.length ? { storeErrorSamples } : {}),
+  };
 }
 
 function candidateKindFor(lesson) {
@@ -187,6 +207,7 @@ function writeCandidates(dataDir, candidates) {
 
 /**
  * 从 lessons 生成改进候选（人工批准前不可发布；同 fingerprint 幂等更新保留审批/发布状态）。
+ * @param {{dataDir?: string, lessons?: Array<any>}} [options]
  */
 function createImprovementCandidates({ dataDir, lessons = [] } = {}) {
   const existing = readCandidates(dataDir);
@@ -260,6 +281,26 @@ function approveCandidate(dataDir, candidateId, { approvedBy = 'owner' } = {}) {
   };
   writeCandidates(dataDir, candidates.map((c) => (c.id === candidateId ? approved : c)));
   return { ok: true, candidate: approved };
+}
+
+/** 人工驳回：已发布候选不可追溯驳回；驳回原因脱敏留痕，驳回后禁止直接发布或重新自动激活。 */
+function rejectCandidate(dataDir, candidateId, { rejectedBy = 'owner', reason = '' } = {}) {
+  if (!CANDIDATE_ID_RE.test(String(candidateId || ''))) return { ok: false, error: 'invalid_candidate_id' };
+  const candidates = readCandidates(dataDir);
+  const current = candidates.find((c) => c.id === candidateId);
+  if (!current) return { ok: false, error: 'candidate_not_found' };
+  if (current.status === 'published') return { ok: false, error: 'candidate_already_published' };
+  const safeReason = reason ? String(redactSensitiveValue(String(reason))).slice(0, 300) : '';
+  const rejected = {
+    ...current,
+    status: 'rejected',
+    rejectedBy: String(rejectedBy || 'owner').slice(0, 120),
+    rejectedAt: new Date().toISOString(),
+    rejectReason: safeReason,
+    updatedAt: new Date().toISOString(),
+  };
+  writeCandidates(dataDir, candidates.map((c) => (c.id === candidateId ? rejected : c)));
+  return { ok: true, candidate: rejected };
 }
 
 /**
@@ -386,6 +427,7 @@ module.exports = {
   createImprovementCandidates,
   listCandidates,
   approveCandidate,
+  rejectCandidate,
   publishCandidate,
   recordEvalReport,
   listEvalReports,

@@ -67,14 +67,15 @@ function applyLessonDecision(lesson = {}, target = '') {
 }
 
 /**
- * upsert 一条 lesson 到结构化真源（best-effort；同 fingerprint 更新而非重复插）。
+ * upsert 一条 lesson 到结构化真源（best-effort；同 fingerprint 更新而非重复插；已 rollback 状态不被重蒸馏覆盖）。
  * @param {object} lesson - buildLesson 产物
- * @returns {{ok: boolean, id?: number}}
+ * @param {{db?: any}} [options] - 可选显式 SQLite 句柄（隔离调用/测试不污染全局句柄）
+ * @returns {{ok: boolean, id?: number, error?: string}}
  */
-function upsertLesson(lesson = {}) {
+function upsertLesson(lesson = {}, options = {}) {
   try {
-    if (!lesson || typeof lesson.sourceFingerprint !== 'string' || !lesson.sourceFingerprint) return { ok: false };
-    const db = getDb();
+    if (!lesson || typeof lesson.sourceFingerprint !== 'string' || !lesson.sourceFingerprint) return { ok: false, error: 'invalid_lesson_fingerprint' };
+    const db = (options && options.db) || getDb();
     const now = new Date().toISOString();
     db.prepare(
       `INSERT INTO lessons (source_fingerprint, title, action, scope, confidence, evidence, status,
@@ -86,7 +87,7 @@ function upsertLesson(lesson = {}) {
          scope = excluded.scope,
          confidence = excluded.confidence,
          evidence = excluded.evidence,
-         status = excluded.status,
+         status = CASE WHEN lessons.status = 'rollback' THEN lessons.status ELSE excluded.status END,
          last_seen_at = excluded.last_seen_at,
          occurrences_before = excluded.occurrences_before`
     ).run(
@@ -105,10 +106,11 @@ function upsertLesson(lesson = {}) {
     return { ok: true, id: row && row.id };
   } catch (err) {
     _writeFailures += 1;
+    const msg = err && err.message ? String(err.message).slice(0, 160) : 'upsert_failed';
     if (process.env.EVO_DEBUG) {
-      try { logger.error('[evo] upsertLesson failed', { error: err && err.message }); } catch { /* 二次抛错豁免 */ }
+      try { logger.error('[evo] upsertLesson failed', { error: msg }); } catch { /* 二次抛错豁免 */ }
     }
-    return { ok: false };
+    return { ok: false, error: msg };
   }
 }
 
