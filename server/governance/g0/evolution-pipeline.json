@@ -40,7 +40,7 @@
     ]
   },
   "requalificationGate": {
-    "triggerSource": "host/shared-backend/g0/qualification-manifest.json#freshnessPolicy.requalificationTriggers",
+    "triggerSource": "server/governance/g0/qualification-manifest.json#freshnessPolicy.requalificationTriggers",
     "requiredDecisionState": "qualified",
     "requiredEvidenceDigest": true,
     "failClosed": true

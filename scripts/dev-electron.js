@@ -486,7 +486,11 @@ async function main() {
       openArgs.push('--env', `ELECTRON_DISABLE_SANDBOX=${process.env.ELECTRON_DISABLE_SANDBOX}`);
     }
     openArgs.push('--args', projectRoot, '--dev', `--petri-dev-launch-token=${launchToken}`, ...extraElectronArgs);
-    spawnChild('/usr/bin/open', openArgs);
+    // Strip ELECTRON_RUN_AS_NODE before invoking `open`, otherwise LaunchServices
+    // forwards it and Electron degenerates into plain Node (app === undefined).
+    const openEnv = { ...process.env };
+    delete openEnv.ELECTRON_RUN_AS_NODE;
+    spawnChild('/usr/bin/open', openArgs, { env: openEnv });
     await waitForWorkspaceElectron();
     console.log(`[dev] Electron started via LaunchServices; main log: ${electronLogPath}`);
     console.log(`[dev] Electron stderr: ${electronErrorLogPath}`);
