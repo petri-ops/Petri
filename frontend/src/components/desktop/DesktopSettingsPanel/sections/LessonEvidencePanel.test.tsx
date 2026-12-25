@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LessonEvidencePanel } from './LessonEvidencePanel';
 
@@ -35,7 +35,23 @@ describe('LessonEvidencePanel', () => {
     expect(screen.getByTestId('lesson-evidence-panel').textContent).toContain('10 条异常 / 1 条经验（0 待人工审）');
     expect(screen.getByTestId('lesson-evidence-panel').textContent).toContain('ENOENT: file missing');
     expect(screen.getByTestId('lesson-status-1').textContent).toContain('active');
-    expect(screen.queryByRole('button')).toBeNull();
+    const buttons = screen.queryAllByRole('button');
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0].getAttribute('aria-label')).toBe('刷新证据快照');
+  });
+
+  it('窗口聚焦与点击刷新按钮均重新拉取只读快照', async () => {
+    lessonEvidence
+      .mockResolvedValueOnce({ ok: true, incidentCount: 90, lessons: [], incidentTrend: [] })
+      .mockResolvedValueOnce({ ok: true, incidentCount: 91, lessons: [], incidentTrend: [] })
+      .mockResolvedValueOnce({ ok: true, incidentCount: 92, lessons: [], incidentTrend: [] });
+    render(<LessonEvidencePanel />);
+    await waitFor(() => expect(screen.getByTestId('lesson-evidence-panel').textContent).toContain('90 条异常'));
+    fireEvent.focus(window);
+    await waitFor(() => expect(screen.getByTestId('lesson-evidence-panel').textContent).toContain('91 条异常'));
+    fireEvent.click(screen.getByRole('button', { name: '刷新证据快照' }));
+    await waitFor(() => expect(screen.getByTestId('lesson-evidence-panel').textContent).toContain('92 条异常'));
+    expect(lessonEvidence).toHaveBeenCalledTimes(3);
   });
 
   it('失败不伪造曲线', async () => {

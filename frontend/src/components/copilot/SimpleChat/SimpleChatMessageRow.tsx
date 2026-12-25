@@ -350,7 +350,8 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
               highlightCode={undefined}
               streaming
             />
-          ) : (
+          ) : (m.pending && !m.content && !m.statusMessage
+            && (segments.some((s) => s.kind === 'tools' || s.kind === 'reasoning') || Boolean(m.loop?.loopRunId))) ? null : (
           <CopilotMarkdown
             text={m.content || m.statusMessage || (m.pending ? '…' : '')}
             onFileReferenceClick={onFileReferenceClick}

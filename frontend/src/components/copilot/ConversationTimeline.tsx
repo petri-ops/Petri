@@ -7,9 +7,10 @@
 //
 // UI-437 v4 — 运行级折叠（ZCode 模型，用户裁决「多轮属于一个任务，增加
 // 一层折叠；点开才是每轮思考和执行的细节」）：一次任务的多轮收敛为
-// **一行运行摘要**（运行中=spinner + 执行中 · N 次 · X 轮，完成后=
-// ✓ 执行工具 N 次 · X 轮 · 耗时）。2026-12-25 用户进一步裁决：运行中默认
-// 也保持收起，仅在用户主动点击后才展开实时明细（内层簇由 forceOpen 托管）。
+// **一行运行摘要**（执行工具 N 次 · X 轮 · 耗时）。2026-12-25 用户裁决：
+// ① 运行中默认也保持收起，仅主动点击后展开明细（内层簇由 forceOpen 托管）；
+// ② 运行中不再重复展示「执行中」与 spinner（状态与计时交由 LoopStatusPanel /
+// ChatWorkingStatus 唯一承载，本行仅作静默过程记录折叠口）。
 // ============================================================
 
 import { useState } from 'react';
@@ -124,8 +125,8 @@ export interface ConversationTimelineProps {
   projectId?: string | null;
   /**
    * BLOCK-154 UI-473 — run 仍在进行（宿主传消息 pending 态）。2026-12-25 用户
-   * 裁决后运行中默认同样收起为一行摘要，runActive 仅用于保持「执行中」实时
-   * 指示不回落为 ✓，并在用户主动展开期间压住内层簇落定换装（消除间隙闪烁）。
+   * 裁决后运行中默认同样收起为一行摘要，runActive 仅用于保持未落定静态图标
+   * 不提前回落为 ✓，并在用户主动展开期间压住内层簇落定换装（消除间隙闪烁）。
    * 缺省 false（历史完成消息语义不变）。
    */
   runActive?: boolean;
@@ -248,20 +249,21 @@ export function ConversationTimeline({
     <button
       type="button"
       className="sc-tool-row-head sc-tool-qoder-head sc-run-fold-line"
+      data-running={isRunning || undefined}
       aria-expanded={open}
       aria-label={open ? '收起执行过程' : '展开执行过程'}
       title={open ? '收起执行过程' : '展开执行过程'}
       onClick={() => setRunExpanded(!open)}
     >
       {isRunning ? (
-        <span className="sc-tool-term-spinner" aria-hidden="true" />
+        <span className="sc-tool-qoder-kind" aria-hidden="true">
+          <Icon name="wrench" size={12} />
+        </span>
       ) : (
         <span className="sc-tool-qoder-glyph sc-tool-qoder-glyph-success" aria-hidden="true">✓</span>
       )}
       <span className="sc-tool-qoder-label">
-        {isRunning
-          ? `执行中 · ${totalCalls} 次 · ${toolsSegments.length} 轮`
-          : `执行工具 ${totalCalls} 次 · ${toolsSegments.length} 轮`}
+        {`执行工具 ${totalCalls} 次 · ${toolsSegments.length} 轮`}
       </span>
       {totalFailed > 0 && (
         <span className="sc-tool-qoder-diffstat-del">{`${totalFailed} 项需注意`}</span>

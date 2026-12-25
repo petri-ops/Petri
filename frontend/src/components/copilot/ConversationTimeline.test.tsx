@@ -169,8 +169,12 @@ describe('BLOCK-107 会话时间线渲染（P1b）', () => {
         reasoningSegment, toolsSegment, thirdReasoning, secondTools,
       ]} />
     );
-    // 含运行中簇 → 默认折叠为「执行中」摘要；点击展开后按时间轴顺序渲染
-    expect(container.querySelector('.sc-run-fold-line')?.textContent).toContain('执行中 · 2 次 · 2 轮');
+    // 含运行中簇 → 默认折叠为静默过程记录摘要（无重复「执行中」/ spinner）；点击展开后按时间轴顺序渲染
+    const summary = container.querySelector('.sc-run-fold-line');
+    expect(summary?.textContent).toContain('执行工具 2 次 · 2 轮');
+    expect(summary?.textContent).not.toContain('执行中');
+    expect(container.querySelector('.sc-tool-term-spinner')).toBeNull();
+    expect(summary?.getAttribute('data-running')).toBe('true');
     expect(container.querySelector('.sc-timeline-reasoning')).toBeNull();
     fireEvent.click(within(container).getByRole('button', { name: '展开执行过程' }));
     const nodes = Array.from(
@@ -180,7 +184,7 @@ describe('BLOCK-107 会话时间线渲染（P1b）', () => {
     expect(container.querySelectorAll('.sc-timeline-cluster')).toHaveLength(2);
   });
 
-  it('2026-12-25 裁决：运行簇默认同样收起为「执行中」摘要，主动点击才展开/收起明细', () => {
+  it('2026-12-25 裁决：运行簇默认同样收起且不重复展示「执行中」/ spinner，主动点击才展开/收起明细', () => {
     const settledExec: ConversationSegment = {
       ...toolsSegment,
       activities: [{
@@ -195,6 +199,7 @@ describe('BLOCK-107 会话时间线渲染（P1b）', () => {
     };
     const settled = render(<ConversationTimeline segments={[settledExec]} />);
     expect(settled.container.querySelector('.sc-run-fold-line')?.textContent).toContain('执行工具 1 次 · 1 轮');
+    expect(settled.container.querySelector('.sc-run-fold-line')?.getAttribute('data-running')).toBeNull();
     expect(settled.container.querySelector('.sc-tool-activity-inline')).toBeNull();
 
     const running: ConversationSegment = {
@@ -211,8 +216,11 @@ describe('BLOCK-107 会话时间线渲染（P1b）', () => {
       state: 'running',
     };
     const live = render(<ConversationTimeline segments={[running]} />);
-    expect(live.container.querySelector('.sc-run-fold-line')?.textContent).toContain('执行中 · 1 次 · 1 轮');
-    expect(live.container.querySelector('.sc-tool-term-spinner')).toBeTruthy();
+    const liveLine = live.container.querySelector('.sc-run-fold-line');
+    expect(liveLine?.textContent).toContain('执行工具 1 次 · 1 轮');
+    expect(liveLine?.textContent).not.toContain('执行中');
+    expect(liveLine?.getAttribute('data-running')).toBe('true');
+    expect(live.container.querySelector('.sc-tool-term-spinner')).toBeNull();
     expect(live.container.querySelector('.sc-tool-activity-inline')).toBeNull();
 
     fireEvent.click(within(live.container).getByRole('button', { name: '展开执行过程' }));
@@ -223,16 +231,18 @@ describe('BLOCK-107 会话时间线渲染（P1b）', () => {
     expect(live.container.querySelector('.sc-tool-activity-inline')).toBeNull();
   });
 
-  it('BLOCK-154 UI-473 + 2026-12-25 裁决：流式间隙保持「执行中」折叠态，不回落 ✓ 也不自动展开', () => {
+  it('BLOCK-154 UI-473 + 2026-12-25 裁决：流式间隙保持折叠且不提前回落 ✓，不重复展示「执行中」', () => {
     const { container } = render(
       <ConversationTimeline segments={[reasoningSegment, toolsSegment, progressSegment]} runActive />
     );
     const summary = container.querySelector('.sc-run-fold-line');
-    expect(summary?.textContent).toContain('执行中 · 1 次 · 1 轮');
-    expect(container.querySelector('.sc-tool-term-spinner')).toBeTruthy();
+    expect(summary?.textContent).toContain('执行工具 1 次 · 1 轮');
+    expect(summary?.textContent).not.toContain('执行中');
+    expect(summary?.textContent).not.toContain('✓');
+    expect(summary?.getAttribute('data-running')).toBe('true');
+    expect(container.querySelector('.sc-tool-term-spinner')).toBeNull();
     expect(container.querySelector('.sc-timeline-reasoning')).toBeNull();
     expect(container.querySelector('.sc-timeline-cluster')).toBeNull();
-    expect(container.textContent).not.toContain('执行工具 1 次 · 1 轮');
   });
 
   it('BLOCK-154 UI-473 回归护栏：runActive 缺省（历史完成消息）仍默认折叠为运行摘要', () => {

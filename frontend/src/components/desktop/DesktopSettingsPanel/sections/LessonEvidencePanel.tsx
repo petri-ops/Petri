@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import styles from './LessonEvidencePanel.module.css';
 
 type Lesson = {
@@ -43,19 +43,36 @@ function firstEvidenceSnippet(raw: string | undefined): string {
 /** 只读证据快照：本机 lessons/incidents 汇总，无写入、无外发、无观感代签徽标。 */
 export function LessonEvidencePanel(): React.ReactElement | null {
   const [data, setData] = useState<Payload | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const mountedRef = useRef(true);
+  const inFlightRef = useRef(false);
+
+  const loadEvidence = useCallback((): Promise<void> | undefined => {
+    const read = window.petriDesktop?.data?.lessonEvidence;
+    if (!read || inFlightRef.current) return undefined;
+    inFlightRef.current = true;
+    return read().then(
+      (result) => {
+        if (mountedRef.current && result && typeof result === 'object') setData(result);
+      },
+      (err) => {
+        if (mountedRef.current) setData({ ok: false, error: String(err) });
+      }
+    ).finally(() => {
+      inFlightRef.current = false;
+    });
+  }, []);
 
   useEffect(() => {
-    // setState 发生在异步回调（外部 IPC 读取完成）而非 effect 体内同步调用——
-    // 符合 react-hooks/set-state-in-effect 对「订阅外部系统、回调里更新」的允许形态。
-    let active = true;
-    const read = window.petriDesktop?.data?.lessonEvidence;
-    if (!read) return;
-    read().then(
-      (result) => { if (active && result && typeof result === 'object') setData(result); },
-      (err) => { if (active) setData({ ok: false, error: String(err) }); }
-    );
-    return () => { active = false; };
-  }, []);
+    mountedRef.current = true;
+    void loadEvidence();
+    const onFocus = () => { void loadEvidence(); };
+    window.addEventListener('focus', onFocus);
+    return () => {
+      mountedRef.current = false;
+      window.removeEventListener('focus', onFocus);
+    };
+  }, [loadEvidence]);
 
   if (!window.petriDesktop?.data?.lessonEvidence) return null;
 
@@ -69,10 +86,26 @@ export function LessonEvidencePanel(): React.ReactElement | null {
 
   return (
     <div className={styles.panel} data-testid="lesson-evidence-panel" role="note">
-      <p className={styles.hint}>
-        本机 lesson 证据快照 · 只读无外发
-        {data?.ok && !data.reason && ` · ${incidentTotal} 条异常 / ${lessons.length} 条经验（${needsHumanCount} 待人工审）`}
-      </p>
+      <div className={styles.header}>
+        <p className={styles.hint}>
+          本机 lesson 证据快照 · 只读无外发
+          {data?.ok && !data.reason && ` · ${incidentTotal} 条异常 / ${lessons.length} 条经验（${needsHumanCount} 待人工审）`}
+        </p>
+        <button
+          type="button"
+          className="petri-btn petri-btn--ghost petri-btn--sm"
+          aria-label="刷新证据快照"
+          disabled={refreshing}
+          onClick={() => {
+            const pending = loadEvidence();
+            if (!pending) return;
+            setRefreshing(true);
+            void pending.finally(() => { if (mountedRef.current) setRefreshing(false); });
+          }}
+        >
+          刷新
+        </button>
+      </div>
 
       {!data && <p className={styles.hint}>读取中…</p>}
       {data && !data.ok && <p className={styles.error}>读取失败：{data.error ?? '未知错误'}</p>}
