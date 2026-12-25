@@ -35,6 +35,8 @@ import { ToolActivityDock } from '../ToolActivityDock';
 import { ApprovalSurfaces } from './ApprovalSurfaces';
 import { ComposerContextChips } from './ComposerContextChips';
 import { ComposerMicButton } from './ComposerMicButton';
+import { classifyVoiceUtterance } from './voiceIntentRouter';
+import { stopVoicePlayback } from './voicePlaybackController';
 import { ContextMentionMenu } from './ContextMentionMenu';
 import { GuardAckCard } from './GuardAckCard';
 import { ModelChip } from './ModelChip';
@@ -194,6 +196,26 @@ export function SimpleChatComposer({
   const tokenBudget = tokenBudgetState.budget;
   const runSteps = activeRun ? activeRun.toolActivities.length : null;
   const runRounds = activeRun ? (activeRun.iteration ?? activeRun.loop?.iterations.length ?? null) : null;
+
+  const handleHandsFreeTranscript = (text: string): void => {
+    const action = classifyVoiceUtterance(text, input);
+    if (action.kind === 'ignore') return;
+    if (action.kind === 'stop_playback') {
+      stopVoicePlayback();
+      return;
+    }
+    if (action.kind === 'clear_draft') {
+      handleInsertComposerText('');
+      return;
+    }
+    if (action.kind === 'buffer') {
+      handleInsertComposerText(action.text);
+      return;
+    }
+    // submit / send_draft：保留现有审批安全门与排队机制
+    handleInsertComposerText('');
+    void submitComposer(action.text);
+  };
 
   return (
     <div
@@ -559,6 +581,7 @@ export function SimpleChatComposer({
             {/* BLOCK-519 阶段二 + 试用反馈⑨（msg_91d38f2e2664）— mic 与速记板位置对换；转写追加输入框不自动发送 */}
             <ComposerMicButton
               onTranscript={(text) => handleInsertComposerText(input ? `${input}${text}` : text)}
+              onHandsFreeTranscript={handleHandsFreeTranscript}
               onErrorChange={setMicError}
             />
             {/* BLOCK-171 CP-1 Stop 复出（级联取消）；BLOCK-178 运行中发送可点

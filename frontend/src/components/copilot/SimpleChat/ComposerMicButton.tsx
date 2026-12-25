@@ -12,17 +12,19 @@ import { useHandsFreeVoice } from './useHandsFreeVoice';
 
 export interface ComposerMicButtonProps {
   onTranscript: (text: string) => void;
+  onHandsFreeTranscript?: (text: string) => void;
   onErrorChange?: (error: string | null) => void;
   disabled?: boolean;
 }
 
 export function ComposerMicButton({
   onTranscript,
+  onHandsFreeTranscript,
   onErrorChange,
   disabled = false,
 }: ComposerMicButtonProps): React.ReactElement | null {
   const mic = useComposerMic({ onTranscript, disabled });
-  const handsFree = useHandsFreeVoice({ onTranscript, disabled });
+  const handsFree = useHandsFreeVoice({ onTranscript: onHandsFreeTranscript || onTranscript, disabled });
   const combinedError = mic.error || handsFree.error || null;
   const onErrorChangeRef = useRef(onErrorChange);
   useEffect(() => {
@@ -51,7 +53,7 @@ export function ComposerMicButton({
       : '免按键监听中 · 点击关闭'
     : handsFree.busy
       ? '免按键语音转写中'
-      : '开启免按键语音模式（默认关，检测到说话自动停播并转写，不自动发送）';
+      : '开启免按键语音模式（默认关，按意图停播/暂存/直接提交）';
 
   const handleMicToggle = (): void => {
     if (handsFree.listening) handsFree.stop();
