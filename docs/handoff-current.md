@@ -1,15 +1,15 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改），仅保留最新工作交接状态。
-> 生成时间：2026-12-25 · HEAD：`993f04509` · 分支：`main` · 工作树：有 1 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-25 · HEAD：`927f05852` · 分支：`main` · 工作树：有 1 个未提交改动（closeout 后提交）
 
 ## 最近提交
-- 993f04509 UI-778: pure icon process rows and drop dead QODER_STATUS_WORD export (in_progress)
-- 21c26352a UI-777: quiet running loop, single-icon rows, drop attention badge and redundant labels (in_progress)
-- 965e297cb UI-776: hide running timeline summary, add loop spinner, and unblock cluster cancel button
-- f4e979adc UI-775: use brand PNG logo for assistant avatar (in_progress)
-- 4a741f99e FIX: deduplicate running status, drop boilerplate loop filler, and refresh LessonEvidencePanel
-- 946160ab7 FIX: collapse running timeline by default, soften terminal error verb, and fix code-size/cycle gates
+- 927f05852 CHORE: prune cleared set-state-in-effect suppression in AppRailContext.tsx (68->67)
+- 1cad1f6a0 UI-782: split edit vs rollback-edit actions, fix + new-chat switching, and remove 3 seal dots (in_progress)
+- 61a494b33 UI-781: remove per-row durations and hide routine 继续 decision label (in_progress)
+- b5221d374 UI-780: replace edit checkpoint modal with inline strip above composer (in_progress)
+- 918392a6a UI-779: remove collapsed row copy slot, drop top hairline, and fit-content fold line (in_progress)
+- ac30308de FIX: guide desktop agent toward natural, concise, result-first final replies
 
 ## 最近完成（来自 AUDIT-LOG）
 - **2026-12-20 · FORMAT-RHYTHM-REMEDIATION-2026-12-19** — FORMAT-RHYTHM-REMEDIATION-2026-12-19 收口：用户发令「行 你设计一下 直接把所有待做的任务一次性推完 中间不要暂停」→ 十切片串行全收口：S-01 取消跟踪 server/petri.db + AGENTS.md 目录图/pin 流程归位（d87565a81）→ S-02 gate:tracked-consistency…
