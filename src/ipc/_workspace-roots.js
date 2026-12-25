@@ -10,6 +10,7 @@
  */
 
 const fs = require('fs');
+const { getBackendPort } = require('../main/env-coordinator');
 
 function realpathOrNull(value) {
   try {
@@ -70,8 +71,39 @@ function resolveOpenShellTarget(targetPath, { listRoots, fallbacks = [] } = {}) 
   return { ok: false, error: 'workspace_not_registered' };
 }
 
+/**
+ * 异步版登记根查询：先直读本地 SQLite（packaged / Node ABI 匹配时最快）；
+ * dev Electron 主进程若遇 better-sqlite3 NODE_MODULE_VERSION 不匹配，回落到后端
+ * `/api/data/projects`（同库同进程，ABI 正确）。两路均失败则抛错（调用方 fail-closed）。
+ */
+async function listRegisteredWorkspaceRootsAsync({
+  readLocal = listRegisteredWorkspaceRoots,
+  fetchImpl = globalThis.fetch,
+} = {}) {
+  try {
+    return readLocal();
+  } catch (localErr) {
+    if (typeof fetchImpl !== 'function') throw localErr;
+    const port = getBackendPort('r', 3001);
+    const resp = await fetchImpl(`http://127.0.0.1:${port}/api/data/projects`, {
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!resp.ok) throw new Error(`backend status ${resp.status}`);
+    const body = await resp.json();
+    const projects = Array.isArray(body?.projects) ? body.projects : null;
+    if (!projects) throw new Error('invalid backend projects payload');
+    const roots = new Set();
+    for (const row of projects) {
+      const real = realpathOrNull(row?.workspace_path);
+      if (real) roots.add(real);
+    }
+    return [...roots];
+  }
+}
+
 module.exports = {
   isRegisteredWorkspaceRoot,
   listRegisteredWorkspaceRoots,
+  listRegisteredWorkspaceRootsAsync,
   resolveOpenShellTarget,
 };

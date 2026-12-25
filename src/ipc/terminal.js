@@ -28,7 +28,7 @@ const fs = require("fs");
 const path = require("path");
 const { ipcMain, app, shell } = require("electron");
 // L1-1（蓝图 L-50）：open-shell 目标真白名单（登记工作区根 realpath 精确相等）
-const { resolveOpenShellTarget, listRegisteredWorkspaceRoots } = require("./_workspace-roots");
+const { resolveOpenShellTarget, listRegisteredWorkspaceRootsAsync } = require("./_workspace-roots");
 const { getOpenShellPlan, getSessionShellSpec } =
   require("../platform-compat");
 // BLOCK-59 P2 — 终端独立窗（升格 Tab）：mainWindow 广播之外，把
@@ -153,8 +153,14 @@ function setupTerminalIpc({ mainWindow, getProcs, getLogDir, readLogTail } = {})
     try {
       // L1-1（蓝图 L-50）：目标必须 realpath 命中登记工作区根（或 env 兜底根）——
       // 未登记/列举失败一律拒绝（fail-closed），注入 payload 不再有任何执行面。
+      let registeredRoots;
+      try {
+        registeredRoots = await listRegisteredWorkspaceRootsAsync();
+      } catch {
+        return { ok: false, error: 'workspace_roots_unavailable' };
+      }
       const resolved = resolveOpenShellTarget(targetPath, {
-        listRoots: listRegisteredWorkspaceRoots,
+        listRoots: () => registeredRoots,
         fallbacks: [process.env.PETRI_LOCAL_DATA_DIR, process.env.PETRI_PROJECT_ROOT],
       });
       if (!resolved.ok) return { ok: false, error: resolved.error };

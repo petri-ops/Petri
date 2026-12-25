@@ -18,7 +18,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { app, ipcMain, dialog, net, shell, nativeImage } = require("electron");
-const { isRegisteredWorkspaceRoot, listRegisteredWorkspaceRoots } = require("./_workspace-roots");
+const { isRegisteredWorkspaceRoot, listRegisteredWorkspaceRootsAsync } = require("./_workspace-roots");
 const logger = require("../main/shell-logger");
 
 /**
@@ -64,8 +64,8 @@ function isAllowedOpenExtension(ext) {
 }
 
 // BLOCK-360（NSO-W2-1）：workspace 根由主进程反查 projects 表登记根（不信任渲染层 root）。
-// listWorkspaceRoots 可注入（测试）；默认读 _db-singleton 同一连接。
-function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWorkspaceRoots } = {}) {
+// listWorkspaceRoots 可注入（测试）；默认读 _db-singleton，ABI 不匹配时回落后端 REST。
+function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWorkspaceRootsAsync } = {}) {
   ipcMain.handle(CHANNELS.file.saveDialog, async (event, defaultName) => {
     if (!mainWindow) return null;
     try {
@@ -395,7 +395,7 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
     }
   });
 
-  function resolveWorkspaceFile(workspacePath, relativePath) {
+  async function resolveWorkspaceFile(workspacePath, relativePath) {
     if (
       typeof workspacePath !== "string" ||
       typeof relativePath !== "string" ||
@@ -408,7 +408,7 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
     const realRoot = fs.realpathSync(workspacePath);
     let registeredRoots;
     try {
-      registeredRoots = listWorkspaceRoots();
+      registeredRoots = await listWorkspaceRoots();
     } catch (e) {
       return { ok: false, error: `workspace_roots_unavailable: ${e.message}` };
     }
@@ -427,7 +427,7 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
 
   ipcMain.handle(CHANNELS.file.openWorkspaceFile, async (_event, workspacePath, relativePath) => {
     try {
-      const resolved = resolveWorkspaceFile(workspacePath, relativePath);
+      const resolved = await resolveWorkspaceFile(workspacePath, relativePath);
       if (!resolved.ok) return resolved;
       const error = await shell.openPath(resolved.realTarget);
       return error ? { ok: false, error } : { ok: true };
@@ -441,7 +441,7 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
   // 共用同一 realpath + workspace 边界；不传路径给 shell 之外的任何面）。
   ipcMain.handle(CHANNELS.file.showInFolder, async (_event, workspacePath, relativePath) => {
     try {
-      const resolved = resolveWorkspaceFile(workspacePath, relativePath);
+      const resolved = await resolveWorkspaceFile(workspacePath, relativePath);
       if (!resolved.ok) return resolved;
       // BLOCK-253 E4 — 测试实例干跑：自动化不弹用户桌面的文件管理器（与测试实例
       // 跳过 OS 协议注册同向），返回可核对的真实目标路径供实机断言。
@@ -482,7 +482,7 @@ function setupFileDialogIpc({ mainWindow, listWorkspaceRoots = listRegisteredWor
         return { ok: false, error: "invalid args" };
       }
       // 与 open/showInFolder 共用同一解析边界（登记根 + realpath 不越界 + 必须已存在的文件）
-      const resolved = resolveWorkspaceFile(workspacePath, relativePath);
+      const resolved = await resolveWorkspaceFile(workspacePath, relativePath);
       if (!resolved.ok) return resolved;
       fs.writeFileSync(resolved.realTarget, content, "utf-8");
       return { ok: true, data: { savedAt: new Date().toISOString() } };
