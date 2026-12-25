@@ -5,6 +5,7 @@ describe('voiceIntentRouter（UI-794：免按键语音本地意图路由）', ()
   it('纯语气词与噪声碎片直接忽略，不污染输入框', () => {
     expect(classifyVoiceUtterance('嗯')).toEqual({ kind: 'ignore' });
     expect(classifyVoiceUtterance('  啊，哦… ')).toEqual({ kind: 'ignore' });
+    expect(classifyVoiceUtterance('he.Yeah.Yeah.')).toEqual({ kind: 'ignore' });
     expect(classifyVoiceUtterance('   ')).toEqual({ kind: 'ignore' });
   });
 

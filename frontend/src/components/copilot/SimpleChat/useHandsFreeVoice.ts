@@ -16,6 +16,11 @@ import { encodePcm16Wav } from './wavEncode';
 
 const WORKLET_MODULE_URL = '/audio/pcm-capture-processor.js';
 const WORKLET_PROCESSOR_NAME = 'petri-pcm-capture';
+/** 播报结束后额外丢弃 350ms 尾音回声，防止扬声器混响再次触发识别。 */
+const PLAYBACK_COOLDOWN_MS = 350;
+/** 自然说话停顿 1.2s 才截句，避免刚换气就抢发。 */
+const HANDSFREE_END_SILENCE_MS = 1200;
+const HANDSFREE_MIN_THRESHOLD = 0.012;
 
 export interface UseHandsFreeVoiceOptions {
   onTranscript: (text: string) => void;
@@ -48,6 +53,8 @@ interface HandsFreeSession {
   preRoll: PcmRingBuffer;
   utterance: Float32Array[];
   uploadQueue: Promise<void>;
+  wasPlaybackActive: boolean;
+  cooldownUntilMs: number;
   reconnecting: boolean;
   deviceChangeHandler: (() => void) | null;
 }
@@ -199,18 +206,50 @@ export function useHandsFreeVoice({ onTranscript, disabled = false }: UseHandsFr
         silentGain,
         graph: null as unknown as CaptureGraph,
         sampleRate,
-        vad: new LocalVadGate({ minThreshold: 0.008, noiseMultiplier: 2.6 }),
+        vad: new LocalVadGate({
+          minThreshold: HANDSFREE_MIN_THRESHOLD,
+          noiseMultiplier: 2.6,
+          endSilenceMs: HANDSFREE_END_SILENCE_MS,
+        }),
         preRoll: new PcmRingBuffer(sampleRate, 300),
         utterance: [],
         uploadQueue: Promise.resolve(),
+        wasPlaybackActive: false,
+        cooldownUntilMs: 0,
         reconnecting: false,
         deviceChangeHandler: null,
       };
 
       const onChunk = (samples: Float32Array): void => {
         if (sessionRef.current !== session) return;
+        const now = Date.now();
+        const playbackActive = isVoicePlaybackActive();
+        // UI-796 半双工防回声门控：播报期间及结束后 350ms 冷却期内硬屏蔽收音，
+        // 彻底避免扬声器播报声被 SenseVoice 再次转写（自言自语 / "he.Yeah.Yeah."）。
+        if (playbackActive) {
+          if (!session.wasPlaybackActive) {
+            session.vad.reset();
+            session.preRoll.clear();
+            session.utterance.length = 0;
+            setSpeaking(false);
+          }
+          session.wasPlaybackActive = true;
+          return;
+        }
+        if (session.wasPlaybackActive) {
+          session.wasPlaybackActive = false;
+          session.cooldownUntilMs = now + PLAYBACK_COOLDOWN_MS;
+          session.vad.reset();
+          session.preRoll.clear();
+          session.utterance.length = 0;
+          return;
+        }
+        if (now < session.cooldownUntilMs) {
+          return;
+        }
+
         const durationMs = (samples.length / session.sampleRate) * 1000;
-        const step = session.vad.processFrame(samples, durationMs, isVoicePlaybackActive());
+        const step = session.vad.processFrame(samples, durationMs, false);
         const started = step.events.includes('speech_start');
         const ended = step.events.includes('speech_end');
 

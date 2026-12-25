@@ -12,6 +12,9 @@ import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 import { extractSpeakableSentences } from './speechSentenceQueue';
 import { registerPlaybackStopper } from './voicePlaybackController';
 
+const MAX_SPOKEN_SENTENCES_PER_TURN = 2;
+const MAX_SPOKEN_CHARS_PER_TURN = 90;
+
 export interface UseVoiceReplySpeakerOptions {
   enabled: boolean;
   runKey: string;
@@ -31,6 +34,8 @@ export function useVoiceReplySpeaker({
 }: UseVoiceReplySpeakerOptions): void {
   const activeRunKeyRef = useRef('');
   const offsetRef = useRef(0);
+  const spokenSentencesRef = useRef(0);
+  const spokenCharsRef = useRef(0);
   const queueRef = useRef<string[]>([]);
   const playingRef = useRef(false);
   const abortedRef = useRef(false);
@@ -146,6 +151,8 @@ export function useVoiceReplySpeaker({
       stopAll.current();
       activeRunKeyRef.current = '';
       offsetRef.current = 0;
+      spokenSentencesRef.current = 0;
+      spokenCharsRef.current = 0;
     }
   }, [enabled]);
 
@@ -160,15 +167,32 @@ export function useVoiceReplySpeaker({
     if (activeRunKeyRef.current !== runKey) {
       stopAll.current();
       activeRunKeyRef.current = runKey;
+      spokenSentencesRef.current = 0;
+      spokenCharsRef.current = 0;
       // 如果刚开启模式时当前消息已经不是流式输出，跳过历史旧消息不突兀朗读。
       offsetRef.current = streaming ? 0 : text.length;
       if (!streaming) return;
     }
 
+    // UI-796：避免把长篇回复从头念到尾——每轮最多播报 2 句且 ≤90 字，全文留在屏幕阅读。
+    if (spokenSentencesRef.current >= MAX_SPOKEN_SENTENCES_PER_TURN || spokenCharsRef.current >= MAX_SPOKEN_CHARS_PER_TURN) {
+      return;
+    }
+
     const { sentences, nextOffset } = extractSpeakableSentences(text, offsetRef.current, !streaming);
     offsetRef.current = nextOffset;
-    if (sentences.length > 0) {
-      queueRef.current.push(...sentences);
+    const accepted: string[] = [];
+    for (const sentence of sentences) {
+      if (spokenSentencesRef.current >= MAX_SPOKEN_SENTENCES_PER_TURN) break;
+      const remaining = MAX_SPOKEN_CHARS_PER_TURN - spokenCharsRef.current;
+      if (remaining <= 0) break;
+      const clip = sentence.length > remaining ? `${sentence.slice(0, remaining)}。` : sentence;
+      accepted.push(clip);
+      spokenSentencesRef.current += 1;
+      spokenCharsRef.current += clip.length;
+    }
+    if (accepted.length > 0) {
+      queueRef.current.push(...accepted);
       void pumpNext.current(voice, runKey);
     }
   }, [assistantError, enabled, runKey, streaming, text, voice]);

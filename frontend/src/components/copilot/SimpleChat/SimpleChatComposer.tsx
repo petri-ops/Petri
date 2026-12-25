@@ -8,7 +8,7 @@
 // model+thinking 菜单 / ToolActivityDock / ScratchpadDock / ComposerMicButton /
 // stop+send / RunStatsBar）。状态/回调仍由宿主 hooks 持有；本组件仅消费与渲染。
 // ============================================================
-import { useState, type ChangeEvent, type Dispatch, type KeyboardEvent, type ReactElement, type RefObject, type SetStateAction } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type Dispatch, type KeyboardEvent, type ReactElement, type RefObject, type SetStateAction } from 'react';
 import type { ChatModelPreset } from '@/hooks/useAiSettings';
 import type { useConversationRun } from '../conversationRunStore';
 import type { SimpleChatProps } from './types';
@@ -192,6 +192,17 @@ export function SimpleChatComposer({
 
   const [micError, setMicError] = useState<string | null>(null);
   const [voiceReplyEnabled, setVoiceReplyEnabled] = useState(false);
+  const pendingVoiceSubmitRef = useRef<number | null>(null);
+  const clearPendingVoiceSubmit = (): void => {
+    if (pendingVoiceSubmitRef.current !== null) {
+      window.clearTimeout(pendingVoiceSubmitRef.current);
+      pendingVoiceSubmitRef.current = null;
+    }
+  };
+  useEffect(() => () => clearPendingVoiceSubmit(), []);
+  useEffect(() => {
+    if (!voiceReplyEnabled) clearPendingVoiceSubmit();
+  }, [voiceReplyEnabled]);
   const runUsage = useRunUsage(conversationId);
   const replyRunKey = activeRun ? `${activeRun.conversationId}:${activeRun.userTs || activeRun.assistantTs}` : '';
   useVoiceReplySpeaker({
@@ -211,20 +222,36 @@ export function SimpleChatComposer({
     const action = classifyVoiceUtterance(text, input);
     if (action.kind === 'ignore') return;
     if (action.kind === 'stop_playback') {
+      clearPendingVoiceSubmit();
       stopVoicePlayback();
       return;
     }
     if (action.kind === 'clear_draft') {
+      clearPendingVoiceSubmit();
       handleInsertComposerText('');
       return;
     }
     if (action.kind === 'buffer') {
+      clearPendingVoiceSubmit();
       handleInsertComposerText(action.text);
       return;
     }
-    // submit / send_draft：保留现有审批安全门与排队机制
-    handleInsertComposerText('');
-    void submitComposer(action.text);
+    if (action.kind === 'send_draft') {
+      clearPendingVoiceSubmit();
+      handleInsertComposerText('');
+      void submitComposer(action.text);
+      return;
+    }
+    // UI-796 — 完整句不再同一毫秒抢发：先放进输入框留 1.5s 续说/修改窗口，
+    // 期间若继续说话、清空或关闭监听则自动取消并继续累计；保留全部审批安全门。
+    clearPendingVoiceSubmit();
+    handleInsertComposerText(action.text);
+    const pendingText = action.text;
+    pendingVoiceSubmitRef.current = window.setTimeout(() => {
+      pendingVoiceSubmitRef.current = null;
+      handleInsertComposerText('');
+      void submitComposer(pendingText);
+    }, 1500);
   };
 
   return (
@@ -413,8 +440,14 @@ export function SimpleChatComposer({
             rows={1}
             value={input}
             placeholder={composerPlaceholder(compact)}
-            onChange={onInputChange}
-            onKeyDown={onKeyDown}
+            onChange={(event) => {
+              clearPendingVoiceSubmit();
+              onInputChange(event);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' && !event.shiftKey) clearPendingVoiceSubmit();
+              onKeyDown(event);
+            }}
           />
           {!slimComposer && <PromptEnhanceControls prompt={input} hasProject={Boolean(projectId)} contextItems={composerContext.items} onApplyText={handleInsertComposerText} />}
         </div>
@@ -612,7 +645,10 @@ export function SimpleChatComposer({
               ) : (
                 <button
                   className="sc-send-cta sc-send-cta-send"
-                  onClick={(e) => void submitComposer(input, { steer: e.ctrlKey || e.altKey })}
+                  onClick={(e) => {
+                    clearPendingVoiceSubmit();
+                    void submitComposer(input, { steer: e.ctrlKey || e.altKey });
+                  }}
                   disabled={!input.trim()}
                   title={streaming
                     ? '发送 · 加入消息排队（Ctrl+Enter 或 Ctrl+点击 直接插话）'

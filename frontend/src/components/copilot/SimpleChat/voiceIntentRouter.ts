@@ -21,6 +21,7 @@ export type VoiceIntentAction =
   | { kind: 'submit'; text: string };
 
 const NOISE_ONLY_RE = /^[\s.,。，、！？!?;；:：~…\-—嗯啊哦呃唔额哼呀哇哈嘿哎噢]+$/u;
+const ENGLISH_HALLUCINATION_RE = /^(?:[\s.,!?'"-]*(?:he|yeah|uh|um|ah|oh|hmm|huh|okay|ok|the|a|i|you))+[\s.,!?'"-]*$/iu;
 const STOP_PLAYBACK_RE = /^(停|停一下|先停一下|别说了|闭嘴|暂停播报|停止播报)[。！!，,\s]*$/u;
 const CLEAR_DRAFT_RE = /^(清空|清空输入框|清掉|重写|算了重写|删掉草稿)[。！!，,\s]*$/u;
 const SEND_DRAFT_RE = /^(发送|发出去|就这个|发吧|提交)[。！!，,\s]*$/u;
@@ -49,7 +50,7 @@ export function classifyVoiceUtterance(rawText: string, existingDraft = ''): Voi
   if (!text) return { kind: 'ignore' };
 
   const compact = stripTrailingPunctuation(text);
-  if (!compact || NOISE_ONLY_RE.test(text)) {
+  if (!compact || NOISE_ONLY_RE.test(text) || ENGLISH_HALLUCINATION_RE.test(text)) {
     return { kind: 'ignore' };
   }
 

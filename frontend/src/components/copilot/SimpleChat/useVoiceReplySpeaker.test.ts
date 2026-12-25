@@ -79,4 +79,60 @@ describe('useVoiceReplySpeaker（第 2A 步：按句朗读与开口停播）', (
     rerender({ text: '你好！第二句。', streaming: false });
     await act(async () => { await Promise.resolve(); });
   });
+
+  it('UI-796：长篇回复每轮最多朗读 2 句且 ≤90 字，避免变成长段念稿', async () => {
+    class FakeAudio {
+      currentTime = 0;
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      play = vi.fn(() => {
+        Promise.resolve().then(() => { this.onended?.(); }).catch(() => {});
+        return Promise.resolve();
+      });
+      pause = vi.fn();
+    }
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      blob: () => Promise.resolve(new Blob([new Uint8Array(128)], { type: 'audio/wav' })),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('Audio', FakeAudio);
+    vi.stubGlobal('URL', {
+      createObjectURL: vi.fn(() => 'blob:mock-tts'),
+      revokeObjectURL: vi.fn(),
+    });
+
+    const longText = '第一句先说结论。第二句简短补充细节。第三句不应该再读出来了。第四句更不应该读出来。';
+    renderHook(() => useVoiceReplySpeaker({
+      enabled: true,
+      runKey: 'c1:u3',
+      text: longText,
+      streaming: false,
+    }));
+
+    for (let i = 0; i < 8; i += 1) {
+      await act(async () => { await Promise.resolve(); });
+    }
+    expect(fetchMock).toHaveBeenCalledTimes(0); // 非流式历史消息跳过朗读
+
+    renderHook(() => useVoiceReplySpeaker({
+      enabled: true,
+      runKey: 'c1:u4',
+      text: longText,
+      streaming: true,
+    }));
+
+    for (let i = 0; i < 12; i += 1) {
+      await act(async () => { await Promise.resolve(); });
+    }
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const spoken = fetchMock.mock.calls.map((c) => {
+      const body = (c[1] as RequestInit).body;
+      const parsed = JSON.parse(typeof body === 'string' ? body : '{}') as { text?: string };
+      return parsed.text ?? '';
+    });
+    expect(spoken[0]).toContain('第一句');
+    expect(spoken[1]).toContain('第二句');
+    expect(spoken.join('')).not.toContain('第三句');
+  });
 });

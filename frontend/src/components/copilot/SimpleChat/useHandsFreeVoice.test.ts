@@ -72,57 +72,73 @@ describe('useHandsFreeVoice（包 D：免按键监听 + 开口停播 + 自动转
     expect(mocks.getUserMedia).not.toHaveBeenCalled();
   });
 
-  it('开启后检测到开口立即停播，静音收尾后自动转写插入输入框（不自动发送）', async () => {
-    const mocks = installMockAudio();
-    const stopSpy = vi.fn();
-    const unreg = registerPlaybackStopper(stopSpy);
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({ status: 'ok', text: '免按键你好' }),
-    });
-    vi.stubGlobal('fetch', fetchMock);
-    const onTranscript = vi.fn();
+  it('播报期间及 350ms 冷却期内硬屏蔽收音防回声自转写，冷却后正常听写', async () => {
+    vi.useFakeTimers();
+    try {
+      const mocks = installMockAudio();
+      const stopSpy = vi.fn();
+      const unreg = registerPlaybackStopper(stopSpy);
+      const fetchMock = vi.fn().mockResolvedValue({
+        ok: true,
+        json: () => Promise.resolve({ status: 'ok', text: '真人说话' }),
+      });
+      vi.stubGlobal('fetch', fetchMock);
+      const onTranscript = vi.fn();
 
-    const { result } = renderHook(() => useHandsFreeVoice({ onTranscript }));
-    await act(async () => {
-      result.current.toggle();
-      await Promise.resolve();
-    });
-    expect(mocks.resume).toHaveBeenCalledTimes(1);
-    expect(mocks.getUserMedia).toHaveBeenCalledWith({ audio: VOICE_AUDIO_CONSTRAINTS });
-    expect(result.current.listening).toBe(true);
+      const { result } = renderHook(() => useHandsFreeVoice({ onTranscript }));
+      await act(async () => {
+        result.current.toggle();
+        await Promise.resolve();
+      });
+      expect(mocks.resume).toHaveBeenCalledTimes(1);
+      expect(mocks.getUserMedia).toHaveBeenCalledWith({ audio: VOICE_AUDIO_CONSTRAINTS });
+      expect(result.current.listening).toBe(true);
 
-    // 2 帧安静入 preRoll
-    act(() => {
-      mocks.pushFrame(0.002, 640); // 40ms
-      mocks.pushFrame(0.002, 640); // 40ms
-    });
-    expect(stopSpy).not.toHaveBeenCalled();
+      // 播报期间即使大声外放也硬屏蔽，不触发停播、不录音、不转写
+      act(() => {
+        mocks.pushFrame(0.2, 640);
+        mocks.pushFrame(0.2, 640);
+        mocks.pushFrame(0.2, 640);
+      });
+      expect(stopSpy).not.toHaveBeenCalled();
+      expect(result.current.speaking).toBe(false);
+      expect(fetchMock).not.toHaveBeenCalled();
 
-    // 播放期间阈值抬高（0.015 * 2.2 = 0.033），用 0.08 持续 80ms 触发开口停播
-    act(() => {
-      mocks.pushFrame(0.08, 640); // 40ms
-      mocks.pushFrame(0.08, 640); // 80ms -> speech_start
-    });
-    expect(stopSpy).toHaveBeenCalledTimes(1);
-    expect(result.current.speaking).toBe(true);
+      // 播报结束，立即进 350ms 尾音冷却期
+      act(() => { unreg(); });
+      act(() => {
+        mocks.pushFrame(0.2, 640); // 记录冷却起点
+        vi.advanceTimersByTime(100);
+        mocks.pushFrame(0.2, 640); // 冷却期内仍屏蔽
+        mocks.pushFrame(0.2, 640);
+      });
+      expect(result.current.speaking).toBe(false);
 
-    // 持续静音 640ms (>= 600ms) -> speech_end 触发转写
-    await act(async () => {
-      for (let i = 0; i < 16; i += 1) {
-        mocks.pushFrame(0.002, 640);
-      }
-      await Promise.resolve();
-      await Promise.resolve();
-    });
+      // 冷却期结束，真人说话 >= 80ms 触发 speaking，再静音 >= 1200ms 触发转写
+      act(() => {
+        vi.advanceTimersByTime(300);
+        mocks.pushFrame(0.08, 640); // 40ms
+        mocks.pushFrame(0.08, 640); // 80ms -> speech_start
+      });
+      expect(result.current.speaking).toBe(true);
 
-    expect(result.current.speaking).toBe(false);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(onTranscript).toHaveBeenCalledWith('免按键你好');
+      await act(async () => {
+        for (let i = 0; i < 31; i += 1) {
+          mocks.pushFrame(0.002, 640); // 31 * 40ms = 1240ms >= 1200ms
+        }
+        await Promise.resolve();
+        await Promise.resolve();
+      });
 
-    act(() => { result.current.stop(); });
-    expect(result.current.listening).toBe(false);
-    expect(mocks.tracks[0]?.stop).toHaveBeenCalled();
-    unreg();
+      expect(result.current.speaking).toBe(false);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(onTranscript).toHaveBeenCalledWith('真人说话');
+
+      act(() => { result.current.stop(); });
+      expect(result.current.listening).toBe(false);
+      expect(mocks.tracks[0]?.stop).toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
