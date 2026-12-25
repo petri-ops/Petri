@@ -202,6 +202,7 @@ module.exports = {
   LOCAL_ASR_MODELS,
   descriptorFor,
   resolveModelsDir,
+  resolveFinalUrl,
   listLocalAsrModels,
   resolveLocalAsrModel,
   downloadLocalAsrModel,

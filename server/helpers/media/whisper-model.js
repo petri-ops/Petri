@@ -13,6 +13,7 @@ const {
   defaultDownload,
   streamingSha256,
 } = require('../../domain/capability-provisioning.js');
+const { resolveFinalUrl } = require('./local-asr-model');
 
 const HF_BASE = 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main';
 
@@ -102,10 +103,12 @@ async function downloadWhisperModel(id, options = {}) {
   const tmpDir = path.join(modelsDir, '.tmp');
   fs.mkdirSync(tmpDir, { recursive: true });
   const tmpFile = path.join(tmpDir, `${descriptor.id}-${process.pid}.bin`);
-  const download = typeof options.download === 'function' ? options.download : defaultDownload;
+  const usingDefaultDownload = typeof options.download !== 'function';
+  const download = usingDefaultDownload ? defaultDownload : options.download;
   const hash = typeof options.hash === 'function' ? options.hash : streamingSha256;
   try {
-    await download(descriptor.url, tmpFile, options.onProgress);
+    const sourceUrl = usingDefaultDownload ? await resolveFinalUrl(descriptor.url) : descriptor.url;
+    await download(sourceUrl, tmpFile, options.onProgress);
     const sha256 = await hash(tmpFile);
     if (String(descriptor.sha256).toLowerCase() !== String(sha256).toLowerCase()) {
       const error = new Error('sha256_mismatch');

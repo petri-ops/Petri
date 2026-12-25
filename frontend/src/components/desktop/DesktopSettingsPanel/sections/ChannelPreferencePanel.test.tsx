@@ -116,4 +116,35 @@ describe('item 40 语音独立分区四块（v2 视觉稿；无外层折叠）',
       expect(del).toBeTruthy();
     });
   });
+
+  it('下载失败时透出具体报错原因，而不是吞成通用文案', async () => {
+    vi.stubGlobal('fetch', vi.fn((url: string, init?: RequestInit) => {
+      if (url.includes('/speech/local-models') && init?.method === 'POST') {
+        return Promise.reject(new Error('network timeout'));
+      }
+      if (url.includes('/speech/local-models')) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: () => Promise.resolve({ status: 'ok', models: [{ id: MODEL, label: 'SenseVoice-small', installed: false, language: 'auto' }] }),
+        } as Response);
+      }
+      if (url.includes('/speech-access')) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: () => Promise.resolve({ status: 'ok', speechAccess: { effective: {
+            enabled: true, provider: 'local', provider_chain: ['local', 'deepseek'],
+            local_model: { modelId: MODEL, language: 'auto' },
+            ttsVoice: 'stella', ttsFormat: 'wav', filterMarkdown: true, timeoutMs: 60000,
+          } } }),
+        } as Response);
+      }
+      return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ status: 'ok', models: [] }) } as Response);
+    }));
+    render(<ChannelPreferencePanel />);
+    await waitFor(() => expect(screen.getByTestId(`local-model-download-${MODEL}`)).toBeTruthy());
+    fireEvent.click(screen.getByTestId(`local-model-download-${MODEL}`));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('network timeout'));
+  });
 });

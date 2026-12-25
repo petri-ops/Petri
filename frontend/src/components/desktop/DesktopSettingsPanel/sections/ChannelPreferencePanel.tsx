@@ -42,6 +42,7 @@ interface WhisperAsrModel {
 }
 
 const LOCAL_MODEL_ID = 'sensevoice-small-int8-2024-07-17';
+const MODEL_DOWNLOAD_TIMEOUT_MS = 10 * 60 * 1000;
 const LOCAL_LANGUAGES = [
   { value: 'auto', label: '自动检测（SenseVoice 原生多语）' },
   { value: 'zh', label: '中文' },
@@ -158,7 +159,8 @@ export function ChannelPreferencePanel(): React.ReactElement {
     setBusyModel(id);
     setNotice(null);
     try {
-      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/speech/whisper-models/${encodeURIComponent(id)}${method === 'POST' ? '/download' : ''}`, { timeoutMs: 15_000,
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/speech/whisper-models/${encodeURIComponent(id)}${method === 'POST' ? '/download' : ''}`, {
+        timeoutMs: method === 'POST' ? MODEL_DOWNLOAD_TIMEOUT_MS : 15_000,
         method,
         headers: authHeader(),
       });
@@ -169,8 +171,9 @@ export function ChannelPreferencePanel(): React.ReactElement {
         setNotice(method === 'POST' ? '下载完成（以落盘状态为准）' : '已删除 whisper 模型');
         await loadModels();
       }
-    } catch {
-      setNotice('whisper 模型操作失败');
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : '';
+      setNotice(detail ? `whisper 模型操作失败：${detail}` : 'whisper 模型操作失败');
     } finally {
       setBusyModel(null);
     }
@@ -180,7 +183,8 @@ export function ChannelPreferencePanel(): React.ReactElement {
     setBusyModel(id);
     setNotice(null);
     try {
-      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/speech/local-models/${encodeURIComponent(id)}${method === 'POST' ? '/download' : ''}`, { timeoutMs: 15_000,
+      const response = await fetchWithTimeout(`${getPlatformApiPrefix()}/speech/local-models/${encodeURIComponent(id)}${method === 'POST' ? '/download' : ''}`, {
+        timeoutMs: method === 'POST' ? MODEL_DOWNLOAD_TIMEOUT_MS : 15_000,
         method,
         headers: authHeader(),
       });
@@ -191,8 +195,9 @@ export function ChannelPreferencePanel(): React.ReactElement {
         setNotice(method === 'POST' ? '下载完成（以落盘状态为准）' : '已删除本地模型');
         await loadModels();
       }
-    } catch {
-      setNotice('本地模型操作失败');
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : '';
+      setNotice(detail ? `本地模型操作失败：${detail}` : '本地模型操作失败');
     } finally {
       setBusyModel(null);
     }
