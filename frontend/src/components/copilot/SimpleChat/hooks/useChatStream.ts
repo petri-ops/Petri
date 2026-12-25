@@ -59,6 +59,8 @@ import { getApiPrefix, getToken } from '@/lib/authClient';
 import { resolveAutoPreset } from '@/lib/auto-model';
 import { createTurnCheckpoint } from '@/lib/turn-checkpoints';
 import { type SimpleMessage } from '../types';
+import type { UploadedAttachmentRef } from '../attachmentUpload';
+import { attachmentContextItems, composeContextMessage } from '../contextItems';
 
 /** BLOCK-102 P2 — 排队追问带会话归属：drain 只消费当前会话的条目，
  *  修复「流式期间切会话后 A 的追问注入 B 会话」竞态。 */
@@ -68,6 +70,15 @@ export interface QueuedPrompt {
   conversationId: string | null;
   text: string;
   createdAt: number;
+  /** 已上传到工作区 .chat-attachments/ 的附件引用（队列展示与发送拼装单源）。 */
+  attachments?: UploadedAttachmentRef[];
+}
+
+export function composeQueuedPromptText(
+  prompt: Pick<QueuedPrompt, 'text' | 'attachments'>,
+): string {
+  if (!prompt.attachments || prompt.attachments.length === 0) return prompt.text;
+  return composeContextMessage(prompt.text, attachmentContextItems(prompt.attachments));
 }
 
 /** BLOCK-178 P1 — 队列上限（超限诚实提示，不再静默丢最旧）。 */
@@ -80,6 +91,7 @@ export function enqueueQueuedPrompt(
   current: QueuedPrompt[],
   text: string,
   conversationId: string | null,
+  attachments?: UploadedAttachmentRef[],
 ): { next: QueuedPrompt[]; ok: boolean; overflow: boolean } {
   const trimmed = text.trim();
   if (!trimmed) return { next: current, ok: false, overflow: false };
@@ -92,6 +104,7 @@ export function enqueueQueuedPrompt(
     conversationId,
     text: trimmed,
     createdAt: Date.now(),
+    ...(attachments && attachments.length > 0 ? { attachments } : {}),
   };
   return { next: [...current, entry], ok: true, overflow: false };
 }
@@ -176,8 +189,8 @@ export interface UseChatStreamReturn {
   streaming: boolean;
   /** BLOCK-178 P1 — 删除队列项。 */
   removeQueuedById: (id: string) => void;
-  /** BLOCK-178 P1 — 撤回队列项（出队并交还文本供编辑重发）。 */
-  withdrawQueued: (id: string) => { ok: boolean; text?: string };
+  /** BLOCK-178 P1 — 撤回队列项（出队并交还文本与附件引用供编辑重发）。 */
+  withdrawQueued: (id: string) => { ok: boolean; text?: string; attachments?: UploadedAttachmentRef[] };
   /** BLOCK-178 P1 — 上移/下移（同名会话子序列内换位）。 */
   moveQueued: (id: string, dir: -1 | 1) => void;
   /** BLOCK-178 P1 — 立即发送：挪到会话子序列首位并停当前轮，排水优先消费。 */
@@ -564,12 +577,12 @@ export function useChatStream({
     setQueuedPrompts((current) => current.filter((q) => q.id !== id));
   }, [setQueuedPrompts]);
 
-  /** 撤回队列项：出队并把文本交还调用方回填输入框（编辑后重发）。 */
-  const withdrawQueued = useCallback((id: string): { ok: boolean; text?: string } => {
+  /** 撤回队列项：出队并把文本与附件引用交还调用方回填输入框（编辑后重发）。 */
+  const withdrawQueued = useCallback((id: string): { ok: boolean; text?: string; attachments?: UploadedAttachmentRef[] } => {
     const target = queuedPrompts.find((q) => q.id === id);
     if (!target) return { ok: false };
     setQueuedPrompts((current) => current.filter((q) => q.id !== id));
-    return { ok: true, text: target.text };
+    return { ok: true, text: target.text, ...(target.attachments ? { attachments: target.attachments } : {}) };
   }, [queuedPrompts, setQueuedPrompts]);
 
   /** 上移/下移：仅在同名会话子序列内换位（跨会话归属语义不动）。 */
@@ -642,7 +655,7 @@ export function useChatStream({
     const target = queuedPrompts.find((q) => q.id === id);
     if (!target) return { ok: false, error: '该排队消息已不存在' };
     if (!streaming) return { ok: false, error: '当前没有运行中的任务' };
-    const result = await steerText(target.text);
+    const result = await steerText(composeQueuedPromptText(target));
     if (result.ok) setQueuedPrompts((current) => current.filter((q) => q.id !== id));
     return result;
   }, [queuedPrompts, setQueuedPrompts, steerText, streaming]);
@@ -662,7 +675,7 @@ export function useChatStream({
     if (idx === -1) return;
     const next = queuedPrompts[idx];
     setQueuedPrompts(queuedPrompts.filter((_, i) => i !== idx));
-    void send(next.text);
+    void send(composeQueuedPromptText(next));
   }, [autoDrain, activeRun, conversationId, messages, queuedPrompts, send, streaming]);
 
   // `input` is read by the public API surface (the parent passes

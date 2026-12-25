@@ -1,6 +1,6 @@
 // UI-620 — 消息排队面板：每条消息自带插话/编辑/移除 + 更多菜单。
 import React from 'react';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, createEvent, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { QueuedMessagesPanel } from './QueuedMessagesPanel';
 import type { QueuedPrompt } from './hooks/useChatStream';
@@ -111,5 +111,90 @@ describe('QueuedMessagesPanel', () => {
     expect(container.firstChild).toBeNull();
     rerender(<QueuedMessagesPanel {...props({ prompts: [], autoDrain: false })} />);
     expect(screen.getByTestId('queue-panel')).toBeTruthy();
+  });
+
+  it('带附件的排队项展示图片缩略图（无 projectId 时退回图标徽标）', () => {
+    const att = { name: 'shot.png', path: '.chat-attachments/1-shot.png', size: 2048, type: 'image/png' };
+    const { rerender } = render(
+      <QueuedMessagesPanel
+        {...props({ prompts: [{ ...prompt('q1', '解读内容'), attachments: [att] }] })}
+        projectId="p_test"
+      />,
+    );
+    const img = screen.getByAltText('shot.png');
+    expect(img.tagName).toBe('IMG');
+    expect(img.getAttribute('src')).toContain('p_test');
+
+    rerender(
+      <QueuedMessagesPanel
+        {...props({ prompts: [{ ...prompt('q1', '解读内容'), attachments: [att] }] })}
+      />,
+    );
+    expect(screen.getByTestId('queue-row-attachments')).toBeTruthy();
+    expect(screen.queryByAltText('shot.png')).toBeNull();
+  });
+
+  it('支持拖拽排序：跨行落点调用 onMove，单条禁用拖拽，无效落点不触发', () => {
+    const onMove = vi.fn();
+    const { rerender } = render(
+      <QueuedMessagesPanel
+        {...props({
+          prompts: [prompt('q1', '第一'), prompt('q2', '第二'), prompt('q3', '第三')],
+          onMove,
+        })}
+      />,
+    );
+    const row1 = screen.getByTestId('queue-row-q1');
+    const row2 = screen.getByTestId('queue-row-q2');
+    const row3 = screen.getByTestId('queue-row-q3');
+    expect(row1.getAttribute('draggable')).toBe('true');
+
+    vi.spyOn(row2, 'getBoundingClientRect').mockReturnValue({
+      top: 0, bottom: 40, height: 40, left: 0, right: 200, width: 200, x: 0, y: 0, toJSON: () => ({}),
+    });
+    vi.spyOn(row1, 'getBoundingClientRect').mockReturnValue({
+      top: 0, bottom: 40, height: 40, left: 0, right: 200, width: 200, x: 0, y: 0, toJSON: () => ({}),
+    });
+
+    const dispatchDrag = (el: HTMLElement, type: 'dragStart' | 'dragOver' | 'drop', opts: { clientY?: number; dataTransfer: Record<string, unknown> }) => {
+      const ev = type === 'dragStart'
+        ? createEvent.dragStart(el)
+        : type === 'dragOver'
+          ? createEvent.dragOver(el)
+          : createEvent.drop(el);
+      if (opts.clientY !== undefined) Object.defineProperty(ev, 'clientY', { value: opts.clientY });
+      Object.defineProperty(ev, 'dataTransfer', { value: opts.dataTransfer });
+      fireEvent(el, ev);
+    };
+
+    // q1 拖到 q2 上半区（before）= 原位无操作
+    dispatchDrag(row1, 'dragStart', { dataTransfer: { effectAllowed: '', setData: vi.fn() } });
+    expect(row1.getAttribute('data-dragging')).toBe('true');
+    dispatchDrag(row2, 'dragOver', { clientY: 5, dataTransfer: { dropEffect: '' } });
+    expect(row2.getAttribute('data-drop-place')).toBe('before');
+    dispatchDrag(row2, 'drop', { clientY: 5, dataTransfer: { getData: () => 'q1' } });
+    expect(onMove).not.toHaveBeenCalled();
+
+    // q1 拖到 q2 下半区（after）→ 下移 1 步
+    dispatchDrag(row1, 'dragStart', { dataTransfer: { effectAllowed: '', setData: vi.fn() } });
+    dispatchDrag(row2, 'dragOver', { clientY: 35, dataTransfer: { dropEffect: '' } });
+    expect(row2.getAttribute('data-drop-place')).toBe('after');
+    dispatchDrag(row2, 'drop', { clientY: 35, dataTransfer: { getData: () => 'q1' } });
+    expect(onMove).toHaveBeenCalledTimes(1);
+    expect(onMove).toHaveBeenCalledWith('q1', 1);
+
+    // q3 拖到 q1 上半区（before）→ 上移 2 步
+    onMove.mockClear();
+    dispatchDrag(row3, 'dragStart', { dataTransfer: { effectAllowed: '', setData: vi.fn() } });
+    dispatchDrag(row1, 'dragOver', { clientY: 5, dataTransfer: { dropEffect: '' } });
+    dispatchDrag(row1, 'drop', { clientY: 5, dataTransfer: { getData: () => 'q3' } });
+    expect(onMove).toHaveBeenCalledTimes(2);
+    expect(onMove).toHaveBeenNthCalledWith(1, 'q3', -1);
+    expect(onMove).toHaveBeenNthCalledWith(2, 'q3', -1);
+    expect(row3.getAttribute('data-dragging')).toBeNull();
+
+    // 单条禁用拖拽
+    rerender(<QueuedMessagesPanel {...props({ prompts: [prompt('q1', '唯一')] })} />);
+    expect(screen.getByTestId('queue-row-q1').getAttribute('draggable')).toBe('false');
   });
 });

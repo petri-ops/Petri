@@ -23,6 +23,7 @@ import {
   type AttachmentFile,
 } from '../attachments';
 import { uploadAttachment, type UploadedAttachmentRef } from '../attachmentUpload';
+import { workspaceFileUrl } from '../attachmentInline';
 import { useComposerDrop, type ComposerDropHandlers } from './useComposerDrop';
 import { petriEvents, subscribePetriEvent } from '@/lib/events';
 import type { ComposerContextApi } from './useComposerContext';
@@ -41,6 +42,7 @@ export interface ComposerAttachmentsApi {
   openPreview: (attachment: AttachmentFile) => void;
   closePreview: () => void;
   uploadForSend: () => Promise<{ ok: boolean; refs: UploadedAttachmentRef[] }>;
+  restoreUploaded: (refs: UploadedAttachmentRef[]) => void;
   clearAfterSend: () => void;
 }
 
@@ -99,15 +101,19 @@ export function useComposerAttachments({
   }, []);
 
   // BLOCK-91 — 发送前上传到工作区 .chat-attachments/；无项目（欢迎页）诚实报错。
+  // 已带 uploadedRef 的附件（如排队撤回编辑）直接复用，免重复上传。
   const uploadForSend = useCallback(async (): Promise<{ ok: boolean; refs: UploadedAttachmentRef[] }> => {
     const refs: UploadedAttachmentRef[] = [];
     if (attachments.length > 0) {
-      if (!projectId) {
+      const needsUpload = attachments.some((att) => !att.uploadedRef);
+      if (needsUpload && !projectId) {
         setAttachmentNotice('附件需在项目工作区中使用；请先选择项目再发送附件');
         return { ok: false, refs };
       }
       try {
-        for (const att of attachments) refs.push(await uploadAttachment(projectId, att));
+        for (const att of attachments) {
+          refs.push(att.uploadedRef ? att.uploadedRef : await uploadAttachment(projectId, att));
+        }
       } catch (error) {
         setAttachmentNotice((error as Error).message || '附件上传失败');
         return { ok: false, refs };
@@ -116,10 +122,30 @@ export function useComposerAttachments({
     return { ok: true, refs };
   }, [attachments, projectId]);
 
+  const restoreUploaded = useCallback((refs: UploadedAttachmentRef[]) => {
+    if (!refs || refs.length === 0) return;
+    setAttachments((prev) => {
+      const existingPaths = new Set(prev.map((att) => att.uploadedRef?.path).filter(Boolean));
+      const restored: AttachmentFile[] = refs
+        .filter((ref) => ref && ref.path && !existingPaths.has(ref.path))
+        .map((ref, index) => ({
+          id: `att-restored-${Date.now()}-${index}`,
+          name: ref.name,
+          type: ref.type,
+          size: ref.size,
+          previewUrl: ref.type.startsWith('image/') && projectId
+            ? workspaceFileUrl(projectId, ref.path)
+            : undefined,
+          uploadedRef: ref,
+        }));
+      return restored.length > 0 ? [...prev, ...restored] : prev;
+    });
+  }, [projectId]);
+
   const clearAfterSend = useCallback(() => {
     if (attachments.length > 0) {
       for (const att of attachments) {
-        if (att.previewUrl && !att.dataUrl) URL.revokeObjectURL(att.previewUrl);
+        if (att.previewUrl && !att.dataUrl && !att.uploadedRef) URL.revokeObjectURL(att.previewUrl);
       }
       setAttachments([]);
       setAttachmentNotice(null);
@@ -140,6 +166,7 @@ export function useComposerAttachments({
     openPreview,
     closePreview,
     uploadForSend,
+    restoreUploaded,
     clearAfterSend,
   };
 }

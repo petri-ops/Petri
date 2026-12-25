@@ -15,6 +15,7 @@
 import type * as React from 'react';
 import { attachmentCountNotice, attachmentTooLargeNotice } from './contextLimits';
 import { CONVERSATION_DRAG_MIME } from './dragTypes';
+import type { UploadedAttachmentRef } from './attachmentUpload';
 
 export interface AttachmentFile {
   id: string;
@@ -25,6 +26,8 @@ export interface AttachmentFile {
   previewUrl?: string;
   /** BLOCK-91 — 拖入文件的原始句柄（发送前由 uploadAttachment 读取内容）。 */
   file?: File;
+  /** 已上传到工作区 .chat-attachments/ 的引用（排队消息编辑撤回时免重传）。 */
+  uploadedRef?: UploadedAttachmentRef;
 }
 
 /** 单附件大小上限（10MB）——超限诚实拒收（BLOCK-91，与 attachmentUpload 上传校验同源）。 */

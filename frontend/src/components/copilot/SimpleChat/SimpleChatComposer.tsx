@@ -284,6 +284,7 @@ export function SimpleChatComposer({
         {/* UI-620 — 消息排队面板（Qoder chatQueue 形态）：每条排队消息自带
             插话/编辑/移除；立即执行与排序收进行内「更多」。 */}
         <QueuedMessagesPanel
+          projectId={projectId}
           prompts={visibleQueuedPrompts}
           autoDrain={autoDrain}
           overflow={queueOverflow}

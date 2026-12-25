@@ -17,8 +17,9 @@ import {
   type SetStateAction,
 } from 'react';
 import { INITIAL_NAV_STATE, type HistoryNavState } from '../../chatHistoryNav';
-import { clearConversationDraft } from '../../conversationDraft';
-import { enqueueQueuedPrompt, type QueuedPrompt } from './useChatStream';
+import { clearConversationDraft, saveConversationDraft } from '../../conversationDraft';
+import { composeQueuedPromptText, enqueueQueuedPrompt, QUEUE_CAP, type QueuedPrompt } from './useChatStream';
+import type { UploadedAttachmentRef } from '../attachmentUpload';
 import { resolveGenUiFollowUp, type GenUiFollowUpRequest, type GenUiFollowUpResult } from '../../gen-ui/followUp';
 import type { ComposerAttachmentsApi } from './useComposerAttachments';
 import type { ComposerContextApi } from './useComposerContext';
@@ -72,12 +73,12 @@ export function useComposerSend({
   atBottomRef: MutableRefObject<boolean>;
   setShowJumpToBottom: Dispatch<SetStateAction<boolean>>;
   setSteerNotice: Dispatch<SetStateAction<string | null>>;
-  withdrawQueued: (id: string) => { ok: boolean; text?: string };
+  withdrawQueued: (id: string) => { ok: boolean; text?: string; attachments?: UploadedAttachmentRef[] };
   sendNowQueued: (id: string) => boolean;
   moveQueued: (id: string, dir: -1 | 1) => void;
   steerQueuedPrompt: (id: string) => Promise<{ ok: boolean; error?: string; depth?: number }>;
 }): ComposerSendApi {
-  const { uploadForSend, clearAfterSend } = attachments;
+  const { uploadForSend, restoreUploaded, clearAfterSend } = attachments;
   const [queueOverflow, setQueueOverflow] = useState(false);
   const queueOverflowTimerRef = useRef<number | null>(null);
   const showQueueOverflow = useCallback(() => {
@@ -138,24 +139,31 @@ export function useComposerSend({
     const confirmed = window.confirm(`${verdict.title}\n\n${prompt.length > 500 ? `${prompt.slice(0, 500)}…` : prompt}`);
     if (!confirmed) return Promise.resolve({ ok: false, reason: '已取消' });
     if (streaming) {
-      const queuedWithRefs = composerContext.composeSelectionsOnly(prompt);
-      const enqueued = enqueueQueuedPrompt(queuedPrompts, queuedWithRefs, conversationId ?? '');
-      if (!enqueued.ok) { showQueueOverflow(); return Promise.resolve({ ok: false, reason: '队列已满（上限 20）' }); }
-      setQueuedPrompts(enqueued.next);
-      setInput('');
-      historyNavRef.current = INITIAL_NAV_STATE;
-      clearConversationDraft(projectId, conversationId);
-      if (taRef.current) taRef.current.style.height = 'auto';
-      composerContext.clearSelections();
+      if (queuedPrompts.length >= QUEUE_CAP) { showQueueOverflow(); return Promise.resolve({ ok: false, reason: '队列已满（上限 20）' }); }
+      return (async () => {
+        const uploaded = await uploadForSend();
+        if (!uploaded.ok) return { ok: false, reason: '附件上传失败' };
+        const queuedWithRefs = composerContext.composeSelectionsOnly(prompt);
+        const enqueued = enqueueQueuedPrompt(queuedPrompts, queuedWithRefs, conversationId ?? '', uploaded.refs);
+        if (!enqueued.ok) { showQueueOverflow(); return { ok: false, reason: '队列已满（上限 20）' }; }
+        setQueuedPrompts(enqueued.next);
+        setInput('');
+        historyNavRef.current = INITIAL_NAV_STATE;
+        clearConversationDraft(projectId, conversationId);
+        if (taRef.current) taRef.current.style.height = 'auto';
+        composerContext.clearSelections();
+        clearAfterSend();
+        return { ok: true };
+      })();
     } else {
       void sendWithRefs(prompt);
     }
     return Promise.resolve({ ok: true });
-  }, [conversationId, projectId, streaming, sendWithRefs, composerContext.composeSelectionsOnly, composerContext.clearSelections, historyNavRef, setInput, taRef]);
+  }, [conversationId, projectId, queuedPrompts, streaming, sendWithRefs, uploadForSend, clearAfterSend, showQueueOverflow, composerContext.composeSelectionsOnly, composerContext.clearSelections, historyNavRef, setInput, setQueuedPrompts, taRef]);
 
   // UI-620 — 统一提交路由：空闲直发；运行中默认进消息排队（Qoder chatQueue 形态），
   // Ctrl/Alt+Enter（或发送键带修饰键）= 直接插话：task/:id/steer 在下一个安全边界注入。
-  // 插话被拒（非运行/网络）时回退为普通排队并诚实提示；入队即不可撤语义不变。
+  // 插话被拒（非运行/网络）时回退为普通排队并诚实提示；入队前上传附件随队保存，避免图留输入框。
   const submitComposer = useCallback(async (rawText: string, opts?: { steer?: boolean }) => {
     const trimmed = rawText.trim();
     if (!trimmed) return;
@@ -163,20 +171,28 @@ export function useComposerSend({
       await sendWithRefs(trimmed);
       return;
     }
+    if (!opts?.steer && queuedPrompts.length >= QUEUE_CAP) {
+      showQueueOverflow();
+      return;
+    }
+    const uploaded = await uploadForSend();
+    if (!uploaded.ok) return;
     const composed = composerContext.composeSelectionsOnly(trimmed);
     if (opts?.steer) {
-      const result = await steerText(composed);
+      const steered = composeQueuedPromptText({ text: composed, attachments: uploaded.refs });
+      const result = await steerText(steered);
       if (result.ok) {
         setInput('');
         historyNavRef.current = INITIAL_NAV_STATE;
         clearConversationDraft(projectId, conversationId);
         if (taRef.current) taRef.current.style.height = 'auto';
         composerContext.clearSelections();
+        clearAfterSend();
         return;
       }
       setSteerNotice('插话未受理，已转入消息排队（收尾后自动发送）');
     }
-    const enqueued = enqueueQueuedPrompt(queuedPrompts, composed, conversationId);
+    const enqueued = enqueueQueuedPrompt(queuedPrompts, composed, conversationId, uploaded.refs);
     if (!enqueued.ok) { showQueueOverflow(); return; }
     setQueuedPrompts(enqueued.next);
     setInput('');
@@ -184,12 +200,15 @@ export function useComposerSend({
     clearConversationDraft(projectId, conversationId);
     if (taRef.current) taRef.current.style.height = 'auto';
     composerContext.clearSelections();
+    clearAfterSend();
   }, [
     conversationId,
     projectId,
     queuedPrompts,
     steerText,
     sendWithRefs,
+    uploadForSend,
+    clearAfterSend,
     showQueueOverflow,
     streaming,
     composerContext.composeSelectionsOnly,
@@ -202,19 +221,25 @@ export function useComposerSend({
   ]);
 
   // BLOCK-171 CP-4 — 排队追问可见可撤（当前会话的 queued 条目，带位次）。
-  // BLOCK-178 P1 — 管理操作锚点改稳定 id；撤回=回填输入框编辑重发。
+  // BLOCK-178 P1 — 管理操作锚点改稳定 id；撤回=合并回填输入框 + 持久化草稿 + 恢复附件引用。
   const visibleQueuedPrompts = queuedPrompts.filter((q) => q.conversationId === conversationId);
   const handleWithdrawQueued = useCallback((id: string) => {
     const result = withdrawQueued(id);
-    if (result.ok && result.text) {
-      setInput(result.text);
-      if (taRef.current) {
-        taRef.current.focus();
-        const len = result.text.length;
-        taRef.current.setSelectionRange(len, len);
-      }
+    if (!result.ok || result.text === undefined) return;
+    const existing = taRef.current?.value ?? '';
+    const nextInput = existing.trim() ? `${existing}\n${result.text}` : result.text;
+    setInput(nextInput);
+    saveConversationDraft(projectId, conversationId, nextInput);
+    if (result.attachments && result.attachments.length > 0) {
+      restoreUploaded(result.attachments);
     }
-  }, [withdrawQueued, setInput, taRef]);
+    requestAnimationFrame(() => {
+      if (!taRef.current) return;
+      taRef.current.focus();
+      const len = nextInput.length;
+      taRef.current.setSelectionRange(len, len);
+    });
+  }, [withdrawQueued, setInput, taRef, projectId, conversationId, restoreUploaded]);
   const handleSendNowQueued = useCallback((id: string) => {
     sendNowQueued(id);
   }, [sendNowQueued]);
