@@ -47,6 +47,8 @@ export function LoopStatusPanel({
     ? loop.latestConclusion
     : conclusions[conclusions.length - 1]?.publicConclusion || null;
 
+  const isRunning = display.status === 'running';
+
   return (
     <div className={`sc-loop-panel sc-loop-tone-${display.tone}`} aria-label="任务循环状态">
       <button
@@ -57,14 +59,32 @@ export function LoopStatusPanel({
         aria-label={conclusions.length === 0 ? display.label : expanded ? '收起循环详情' : '展开循环详情'}
         onClick={conclusions.length > 0 ? () => setExpanded((current) => !current) : undefined}
       >
-        <span className="sc-loop-status-dot" aria-hidden="true" />
-        <span className="sc-loop-status-label">{display.label}</span>
-        {display.status !== 'running' && display.attempts > 0 && (
+        {isRunning ? (
+          <svg
+            className="sc-loop-spinner"
+            data-testid="loop-running-spinner"
+            viewBox="0 0 16 16"
+            width="14"
+            height="14"
+            fill="none"
+            role="img"
+            aria-label={display.label}
+          >
+            <circle cx="8" cy="8" r="6" stroke="currentColor" strokeOpacity="0.22" strokeWidth="1.75" />
+            <path d="M8 2a6 6 0 0 1 6 6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+          </svg>
+        ) : (
+          <span className="sc-loop-status-dot" aria-hidden="true" />
+        )}
+        {(!isRunning || !latestText) && (
+          <span className="sc-loop-status-label">{isRunning ? '处理中' : display.label}</span>
+        )}
+        {!isRunning && display.attempts > 0 && (
           <span className="sc-loop-attempts">· {display.attempts} 轮</span>
         )}
         {latestText && (
           <span className="sc-loop-latest">
-            · {compactStageConclusion(latestText, 80)}
+            {isRunning ? compactStageConclusion(latestText, 80) : `· ${compactStageConclusion(latestText, 80)}`}
           </span>
         )}
         {conclusions.length > 0 && <Icon name={expanded ? 'chevron-down' : 'chevron-right'} size={13} />}

@@ -189,9 +189,10 @@ export function ConversationTimeline({
     }
     return jobs;
   })();
+  const generatedGroups = groupGeneratedActivities(toolsSegments.flatMap((segment) => segment.activities));
   const generatedCards = (
     <ChatArtifactGridCard
-      groups={groupGeneratedActivities(toolsSegments.flatMap((segment) => segment.activities))}
+      groups={generatedGroups}
       projectId={projectId}
     />
   );
@@ -275,8 +276,22 @@ export function ConversationTimeline({
     </button>
   );
 
-  // UI-437 v4 + 2026-12-25 裁决 — 折叠态（运行中与完成后均默认）：整段任务只剩一行运行摘要（点开才是细节）。
+  // UI-437 v4 + 2026-12-25 裁决 — 运行中隐藏顶层工具计数摘要行（只留无框 LoopStatusPanel
+  // 与底部计时器，产物卡照常渲染）；完成后才浮现安静的 ✓ 摘要行供审计展开。
   if (hasTools && !runOpen) {
+    if (isRunning) {
+      if (artifactJobs.length === 0 && generatedGroups.length === 0) {
+        return null;
+      }
+      return (
+        <div className={className ? `sc-conversation-timeline ${className}` : 'sc-conversation-timeline'}>
+          {artifactJobs.map((job) => (
+            <ChatArtifactCard key={job.toolJobId} toolJobId={job.toolJobId} expanded projectId={projectId} lightweight durationMs={job.durationMs} />
+          ))}
+          {generatedCards}
+        </div>
+      );
+    }
     return (
       <div className={className ? `sc-conversation-timeline ${className}` : 'sc-conversation-timeline'}>
         <div className="sc-tool-activity sc-tool-qoder-row sc-run-fold">

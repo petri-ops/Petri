@@ -329,11 +329,10 @@
    false-success loop uses the warning tone and must never look like a green
    success. */
 .sc-loop-panel {
-  margin: 0 0 9px;
-  border: 1px solid var(--petri-border-card);
-  border-radius: var(--petri-radius-lg);
-  background: var(--petri-bg-surface);
-  overflow: hidden;
+  margin: 0 0 var(--petri-space-2);
+  border: 0;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
 }
 
 .sc-loop-summary {
@@ -341,16 +340,35 @@
   align-items: center;
   gap: var(--petri-space-2);
   width: 100%;
-  padding: 7px 11px;
+  min-width: 0;
+  padding: var(--petri-space-1) var(--petri-space-2);
   border: 0;
+  border-radius: var(--petri-radius-md);
   background: transparent;
   color: var(--petri-text-secondary);
   text-align: left;
   cursor: pointer;
+  transition: background var(--petri-duration-fast) ease;
 }
 
 .sc-loop-summary:hover {
   background: var(--petri-user-bubble-bg);
+}
+
+.sc-loop-spinner {
+  flex: 0 0 auto;
+  color: var(--petri-status-info);
+  animation: sc-loop-spin 0.9s linear infinite;
+}
+
+@keyframes sc-loop-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-loop-spinner {
+    animation: none;
+  }
 }
 
 .sc-loop-status-dot {
@@ -362,11 +380,15 @@
 }
 
 .sc-loop-status-label {
+  flex: 0 0 auto;
+  white-space: nowrap;
   font-weight: 600;
   color: var(--petri-text);
 }
 
 .sc-loop-attempts {
+  flex: 0 0 auto;
+  white-space: nowrap;
   color: var(--petri-text-tertiary);
 }
 
@@ -379,7 +401,7 @@
   color: var(--petri-text-secondary);
 }
 
-.sc-loop-panel .sc-loop-summary :last-child {
+.sc-loop-panel .sc-loop-summary > svg:last-child {
   margin-left: auto;
   flex: 0 0 auto;
 }
@@ -394,8 +416,7 @@
 .sc-loop-iterations {
   display: grid;
   gap: var(--petri-space-2);
-  padding: var(--petri-space-1) 11px 10px;
-  border-top: 1px solid var(--petri-divider);
+  padding: var(--petri-space-1) var(--petri-space-2) var(--petri-space-2) calc(14px + var(--petri-space-4));
 }
 
 .sc-loop-iteration {

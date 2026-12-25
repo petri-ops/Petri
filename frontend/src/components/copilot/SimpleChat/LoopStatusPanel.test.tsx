@@ -34,7 +34,7 @@ describe('LoopStatusPanel（UI-437 v5.17）', () => {
     expect(screen.queryByText('已完成')).toBeNull();
   });
 
-  it('running 态保留「执行中」与最新结论，省略重复轮次', () => {
+  it('running 态使用动态 SVG 图标直显最新结论，省略重复「执行中」与轮次', () => {
     const { container } = render(
       <LoopStatusPanel
         loop={mkLoop({
@@ -49,9 +49,10 @@ describe('LoopStatusPanel（UI-437 v5.17）', () => {
         pending={false}
       />
     );
-    expect(screen.getByText('执行中')).toBeTruthy();
-    expect(screen.getByLabelText('任务循环状态')).toBeTruthy();
+    expect(screen.getByTestId('loop-running-spinner').getAttribute('aria-label')).toBe('执行中');
+    expect(container.querySelector('.sc-loop-status-label')).toBeNull();
     expect(container.querySelector('.sc-loop-attempts')).toBeNull();
+    expect(container.querySelector('.sc-loop-latest')?.textContent).toBe('工具执行中（1 个运行中）。');
   });
 
   it('blocked 态保留：失败可见（已阻断 + 轮次 + 结论）', () => {
@@ -111,6 +112,8 @@ describe('LoopStatusPanel（UI-437 v5.17）', () => {
       />
     );
     expect(container.querySelector('.sc-loop-latest')).toBeNull();
+    expect(container.querySelector('.sc-loop-status-label')?.textContent).toBe('处理中');
+    expect(screen.getByTestId('loop-running-spinner')).toBeTruthy();
     expect(container.querySelector('.sc-loop-summary')?.getAttribute('aria-expanded')).toBeNull();
   });
 });
