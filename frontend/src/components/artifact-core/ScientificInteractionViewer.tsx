@@ -163,28 +163,33 @@ function VirtualScientificTable({
   manifest: ArtifactInteractionManifest; selection: ArtifactSelection | null;
   onSelectionChange: (selection: ArtifactSelection | null) => void;
 }): React.ReactElement {
-  const [query, setQuery] = React.useState<ResultTableQuery | null>(null);
+  const [fetchState, setFetchState] = React.useState<{ key: string; query: ResultTableQuery | null; error: string }>({
+    key: '',
+    query: null,
+    error: '',
+  });
   const [offset, setOffset] = React.useState(0);
   const [viewportStart, setViewportStart] = React.useState(0);
   const [filterClauses, setFilterClauses] = React.useState<Array<{ field: string; op: SelectionFilterClause['op']; value: string }>>([{ field: '', op: 'contains', value: '' }]);
   const [sort, setSort] = React.useState<SelectionSortSpec[]>([]);
-  const [loading, setLoading] = React.useState(true);
-  const [error, setError] = React.useState('');
-  const selectedRows = React.useRef(new Map<string, Record<string, unknown>>());
+  const [prevSelection, setPrevSelection] = React.useState<ArtifactSelection | null>(selection);
+  const [selectedRows, setSelectedRows] = React.useState<Map<string, Record<string, unknown>>>(() => (
+    selection?.origin === 'row_select' && manifest.idField
+      ? new Map(selection.entityIds.map((entityId) => [entityId, { [manifest.idField!]: entityId }]))
+      : new Map()
+  ));
   const viewportRef = React.useRef<HTMLDivElement | null>(null);
-  // 选择真相 → 行勾选回显的同步在渲染期进行（BLOCK-139 P0-3 平迁）：总线模式下
-  // 「清除选择」只有一次重渲染，若留在 effect 里清 ref，本次提交的 checkbox 仍按
-  // 旧 ref 渲染且清 ref 不触发重渲染，回显会滞留。渲染期同步使同一帧内 ref 与
-  // selection 一致；行勾选累积/恢复语义与既有回调面完全相同。
-  const hydratedSelectionRef = React.useRef<ArtifactSelection | null | undefined>(undefined);
-  if (hydratedSelectionRef.current !== selection) {
-    hydratedSelectionRef.current = selection;
+  // 选择真相 → 行勾选回显在渲染期通过 React state 对齐（替代 ref 读写）：
+  // 总线模式下「清除选择」只触发一次重渲染，同帧内保持 checkbox 与 selection 一致；
+  // 回调模式下若父级保持同一 selection 引用，则保留本地行勾选累积。
+  if (prevSelection !== selection) {
+    setPrevSelection(selection);
     if (!selection) {
-      selectedRows.current.clear();
+      setSelectedRows(new Map());
     } else if (selection.origin === 'row_select' && manifest.idField) {
-      selectedRows.current = new Map(
+      setSelectedRows(new Map(
         selection.entityIds.map((entityId) => [entityId, { [manifest.idField!]: entityId }]),
-      );
+      ));
     }
   }
   const filterExpression = React.useMemo<SelectionFilterExpression>(() => ({
@@ -198,6 +203,13 @@ function VirtualScientificTable({
       return [{ field: clause.field, op: clause.op, value: numericValue }];
     }),
   }), [filterClauses]);
+  const requestKey = React.useMemo(
+    () => JSON.stringify({ artifactName, filterExpression, jobId, language, offset, sort }),
+    [artifactName, filterExpression, jobId, language, offset, sort],
+  );
+  const query = fetchState.query;
+  const loading = fetchState.key !== requestKey;
+  const error = fetchState.key === requestKey ? fetchState.error : '';
 
   const updateClause = (index: number, patch: Partial<{ field: string; op: SelectionFilterClause['op']; value: string }>) => {
     setFilterClauses((current) => current.map((clause, i) => (i === index ? { ...clause, ...patch } : clause)));
@@ -206,8 +218,6 @@ function VirtualScientificTable({
   React.useEffect(() => {
     let cancelled = false;
     const controller = new AbortController();
-    setLoading(true);
-    setError('');
     queryResultStudioTable({
       language,
       jobId,
@@ -218,13 +228,14 @@ function VirtualScientificTable({
       limit: PAGE_SIZE,
       signal: controller.signal,
     })
-      .then((data) => { if (!cancelled) setQuery(data); })
+      .then((data) => { if (!cancelled) setFetchState({ key: requestKey, query: data, error: '' }); })
       .catch((reason: Error) => {
-        if (!cancelled && reason.name !== 'AbortError') setError(reason.message || '表格查询失败');
-      })
-      .finally(() => { if (!cancelled) setLoading(false); });
+        if (!cancelled && reason.name !== 'AbortError') {
+          setFetchState((prev) => ({ key: requestKey, query: prev.query, error: reason.message || '表格查询失败' }));
+        }
+      });
     return () => { cancelled = true; controller.abort(); };
-  }, [artifactName, filterExpression, jobId, language, offset, sort]);
+  }, [artifactName, filterExpression, jobId, language, offset, requestKey, sort]);
 
   const effectiveManifest = query ? withQueryColumns(manifest, query) : manifest;
   const columns = query?.columns || [];
@@ -242,9 +253,11 @@ function VirtualScientificTable({
   const toggleRow = (row: Record<string, unknown>) => {
     const id = readEntityId(effectiveManifest, row);
     if (!id) return;
-    if (selectedRows.current.has(id)) selectedRows.current.delete(id);
-    else selectedRows.current.set(id, row);
-    const next = buildRowSelection(effectiveManifest, [...selectedRows.current.values()]).selection;
+    const nextRows = new Map(selectedRows);
+    if (nextRows.has(id)) nextRows.delete(id);
+    else nextRows.set(id, row);
+    setSelectedRows(nextRows);
+    const next = buildRowSelection(effectiveManifest, [...nextRows.values()]).selection;
     onSelectionChange(next.entityIdCount ? next : null);
   };
 
@@ -299,7 +312,7 @@ function VirtualScientificTable({
         <button className="petri-btn petri-btn--ghost petri-btn--sm" type="button" disabled={!query?.selectionEvidence.entityIdsHash} onClick={selectAllFiltered}>选择全部筛选结果</button>
         <span>{query ? `${query.matchedCount.toLocaleString()} / ${query.totalRows.toLocaleString()} 行` : '读取中'}</span>
       </div>
-      <SelectionBar selection={selection} onClear={() => { selectedRows.current.clear(); onSelectionChange(null); }} />
+      <SelectionBar selection={selection} onClear={() => { setSelectedRows(new Map()); onSelectionChange(null); }} />
       <details className={styles.columnPicker}>
         <summary>选择结果列{selectedFields.length > 0 ? ` · ${selectedFields.length}` : ''}</summary>
         <div role="group" aria-label="选择结果列">
@@ -339,7 +352,7 @@ function VirtualScientificTable({
         <div className={styles.virtualSpacer} style={{ height: Math.max(1, query?.matchedCount || 0) * ROW_HEIGHT }}>
           {visibleRows.map((row, index) => {
             const id = readEntityId(effectiveManifest, row);
-            const checked = !!id && selectedRows.current.has(id);
+            const checked = !!id && selectedRows.has(id);
             return (
               <div
                 key={id || `${queryOffset}-${index}`}
