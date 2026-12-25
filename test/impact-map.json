@@ -10914,6 +10914,20 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "fault-distill-e2e",
+      "classifiesScripts": false,
+      "note": "2026-12-25 个人研究/技术资产底座：5 类真实高频故障端到端自检回归（触发→提示→incident 保留真实错误码→distill→pending_approval 候选）。",
+      "patterns": [
+        "test/fault-distill-e2e.test.mjs"
+      ],
+      "tests": [
+        "test/fault-distill-e2e.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
     }
   ]
 }

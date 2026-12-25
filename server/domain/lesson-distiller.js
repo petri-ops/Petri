@@ -24,7 +24,7 @@ const LESSON_LIMITS = Object.freeze({
  * - draft（block）：只出草案，永不自动执行
  */
 const ERROR_SCOPE_RULES = Object.freeze([
-  [/requires_sha256|sha256_mismatch|expected_sha256_required/i, 'auto', 'stale_file_sha256'],
+  [/requires_sha256|sha256_mismatch|expected_sha256_required|overwrite_required|content_conflict/i, 'auto', 'stale_file_sha256'],
   [/os_sandbox|sandbox_denied|operation_not_permitted/i, 'ack', 'os_sandbox_boundary'],
   [/command_not_found|missing_binary/i, 'auto', 'missing_binary'],
   [/timedout|timeout/i, 'auto', 'transient_timeout'],
