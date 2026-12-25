@@ -50,13 +50,6 @@ export function RowCopyButton({ text, ariaLabel }: { text: string; ariaLabel?: s
 
 /** BLOCK-108 P3 — Qoder 行形态的类别图标与状态词。 */
 const QODER_WRITE_TOOLS: ReadonlySet<string> = new Set(['workspace_write', 'workspace_replace']);
-const QODER_STATUS_WORD: Record<ToolActivityItem['status'], string> = {
-  running: '运行中',
-  awaiting_confirmation: '等待确认',
-  success: '已运行',
-  error: '未果',
-  denied: '已拒绝',
-};
 
 /** UI-431 P2 — 派发行运行计时：running 时每秒步进（impure Date.now 收进 effect）。 */
 function useSubAgentElapsed(startedAt: number | undefined, active: boolean): number | null {
@@ -100,4 +93,4 @@ function useRunningElapsed(active: boolean): number | null {
   return elapsedMs;
 }
 
-export { ANSI_CSI_RE, ACTIVITY_AGENT_TOOLS, RUNNING_STATUSES, QODER_WRITE_TOOLS, QODER_STATUS_WORD, previewSourceOf, useSubAgentElapsed, useRunningElapsed };
+export { ANSI_CSI_RE, ACTIVITY_AGENT_TOOLS, RUNNING_STATUSES, QODER_WRITE_TOOLS, previewSourceOf, useSubAgentElapsed, useRunningElapsed };

@@ -45,9 +45,10 @@ describe('BLOCK-107 会话时间线渲染（P1b）', () => {
     expect(container.querySelector('.sc-timeline-reasoning')).toBeNull();
     expect(container.textContent).not.toContain('先确认一下这个函数在哪被调用');
 
-    // 点运行摘要 → 展开：思考节点 + 簇明细（forceOpen 行常驻，无内层簇头）
+    // 点运行摘要 → 展开：思考节点（纯图标 + 预览）+ 簇明细（forceOpen 行常驻，无内层簇头）
     fireEvent.click(within(container).getByRole('button', { name: '展开执行过程' }));
-    expect(within(container).getByText('思考')).toBeTruthy();
+    expect(within(container).getByRole('button', { name: '展开思考' })).toBeTruthy();
+    expect(container.querySelector('.sc-timeline-reasoning-preview')?.textContent).toBe('先确认一下这个函数在哪被调用');
     expect(container.querySelectorAll('.sc-tool-qoder-row').length).toBeGreaterThanOrEqual(1);
     expect(container.textContent).not.toContain('最终正文');
   });

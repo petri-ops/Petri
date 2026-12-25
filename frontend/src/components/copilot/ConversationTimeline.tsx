@@ -46,7 +46,7 @@ function ReasoningSegmentRow({ segment }: { segment: ReasoningSegment }): React.
         <span className="sc-tool-qoder-kind" aria-hidden="true">
           <Icon name="brain" size={12} />
         </span>
-        <span className="sc-tool-qoder-label">思考</span>
+        {(open || !segment.preview) && <span className="sc-tool-qoder-label">思考</span>}
         {!open && segment.preview && (
           <span className="sc-timeline-reasoning-preview">{segment.preview}</span>
         )}

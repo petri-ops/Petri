@@ -41,7 +41,7 @@ export function ReasoningRow({ text, label, preview }: {
         <span className="sc-tool-qoder-kind" aria-hidden="true">
           <Icon name="brain" size={12} />
         </span>
-        <span className="sc-tool-qoder-label">{resolvedLabel}</span>
+        {(open || !preview) && <span className="sc-tool-qoder-label">{resolvedLabel}</span>}
         {!open && preview && <span className="sc-timeline-reasoning-preview">{preview}</span>}
         <span className="sc-tool-row-chevron" aria-hidden="true">
           <Icon name={open ? 'chevron-down' : 'chevron-right'} size={12} />
@@ -544,7 +544,7 @@ export function QoderRow({ activity }: { activity: ToolActivityItem }) {
         data-testid="qoder-row-head"
         aria-expanded={open}
         aria-label={open ? `收起 ${ariaLabelWord}` : `展开 ${ariaLabelWord}`}
-        title={open ? '收起' : '展开'}
+        title={open ? `收起 ${ariaLabelWord}` : `展开 ${ariaLabelWord}`}
         onClick={() => setOpen((v) => !v)}
       >
         {running ? (
@@ -561,7 +561,7 @@ export function QoderRow({ activity }: { activity: ToolActivityItem }) {
             <Icon name={activity.status === 'denied' ? 'shield' : kindIcon} size={12} />
           </span>
         )}
-        {label && <span className="sc-tool-qoder-label">{label}</span>}
+        {!previewSource && label && <span className="sc-tool-qoder-label">{label}</span>}
         {previewSource && (
           <span className="sc-tool-qoder-preview" title={previewSource}>{previewSource}</span>
         )}
