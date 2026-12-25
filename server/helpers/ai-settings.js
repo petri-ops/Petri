@@ -18,7 +18,7 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const { normalizeModelConfig } = require('../../vendor/kernel/model/model-profile.js');
+const { normalizeModelConfig, resolveModelContextWindow } = require('../../vendor/kernel/model/model-profile.js');
 // BLOCK-454 P1 — 迁移判据复用 model-gateway 的 OPENAI_FAMILY 归一（image_url 转换
 // 同款白名单），不新造第二份 provider 家族清单。
 const { OPENAI_FAMILY_PROVIDERS } = require('../../vendor/kernel-adapters/providers/model-gateway.js');
@@ -150,16 +150,7 @@ function normalizeAiSettings(settings) {
     const existingPresetIds = new Set(next.chat_model_presets.map((preset) => preset.id));
     const missingPresets = modelConfig.profiles
       .filter((profile) => profile && profile.id && profile.provider && profile.model && !existingPresetIds.has(profile.id))
-      .map((profile) => ({
-        id: String(profile.id).trim(),
-        label: String(profile.label || profile.model || profile.id).trim(),
-        provider: String(profile.provider).trim(),
-        model: String(profile.model).trim(),
-        baseUrl: profile.baseUrl ? String(profile.baseUrl).trim() : undefined,
-        contextWindow: typeof profile.contextWindow === 'number' && profile.contextWindow > 0
-          ? Math.round(profile.contextWindow)
-          : undefined,
-      }));
+      .map(profileToPresetSnapshot);
     if (missingPresets.length > 0) {
       next.chat_model_presets = [...next.chat_model_presets, ...missingPresets];
     }
@@ -258,8 +249,28 @@ function _extractCredentialUpdates(input) {
   return { settings, credentials };
 }
 
+function profileToPresetSnapshot(profile) {
+  const model = String(profile.model || '').trim();
+  const resolvedWindow = resolveModelContextWindow(profile, model);
+  const baseUrl = profile.baseUrl ? String(profile.baseUrl).trim() : undefined;
+  return {
+    id: String(profile.id).trim(),
+    label: String(profile.label || model || profile.id).trim(),
+    provider: String(profile.provider || 'deepseek').trim(),
+    model,
+    ...(baseUrl ? { baseUrl } : {}),
+    ...(typeof resolvedWindow === 'number' && resolvedWindow > 0 ? { contextWindow: Math.round(resolvedWindow) } : {}),
+  };
+}
+
 function getChatModelPreset(id) {
   const settings = getAiSettings();
+  const profiles = Array.isArray(settings.model_profiles) ? settings.model_profiles : [];
+  const profileHit = (id && profiles.find((p) => p && p.id === id))
+    || profiles.find((p) => p && p.id === settings.active_chat_model_id);
+  if (profileHit && profileHit.id && profileHit.provider && profileHit.model) {
+    return profileToPresetSnapshot(profileHit);
+  }
   const presets = settings.chat_model_presets || DEFAULT_CHAT_MODEL_PRESETS;
   return presets.find((p) => p.id === id) || presets.find((p) => p.id === settings.active_chat_model_id) || presets[0];
 }

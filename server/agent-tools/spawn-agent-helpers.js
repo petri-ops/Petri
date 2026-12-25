@@ -83,13 +83,17 @@ function truncateToTokenBudget(text, budgetTokens = SUMMARY_TOKEN_BUDGET) {
 function resolvePresetByModel(modelName) {
   const target = String(modelName || '').trim().toLowerCase();
   if (!target) return null;
+  let profiles = [];
   let presets = [];
   try {
-    presets = (getAiSettings() && getAiSettings().chat_model_presets) || [];
+    const settings = getAiSettings() || {};
+    profiles = Array.isArray(settings.model_profiles) ? settings.model_profiles : [];
+    presets = Array.isArray(settings.chat_model_presets) ? settings.chat_model_presets : [];
   } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
+  const pool = profiles.length > 0 ? profiles : presets;
   return (
-    presets.find((p) => String(p && p.model || '').toLowerCase() === target) ||
-    presets.find((p) => String(p && p.id || '').toLowerCase() === target) ||
+    pool.find((p) => String(p && p.model || '').toLowerCase() === target) ||
+    pool.find((p) => String(p && p.id || '').toLowerCase() === target) ||
     null
   );
 }

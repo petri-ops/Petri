@@ -101,3 +101,72 @@ test('HK-01-7：外部只写 model_profiles 未写 chat_model_presets 时，getC
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('HK-01-8：getChatModelPreset 优先读 model_profiles（含 modelPreferences），model_profile_patch 同步更新双面', async () => {
+  const os = await import('node:os');
+  const http = await import('node:http');
+  const { createRequire } = await import('node:module');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ai-profile-'));
+  const prevDir = process.env.PETRI_LOCAL_DATA_DIR;
+  const cjsReq = createRequire(import.meta.url);
+  const aiAbs = cjsReq.resolve('../server/helpers/ai-settings.js');
+  const apiAbs = cjsReq.resolve('../server/routes/ai-settings-api.js');
+  let server;
+  try {
+    fs.writeFileSync(path.join(tmpDir, 'ai-settings.json'), JSON.stringify({
+      active_chat_model_id: 'magpie',
+      chat_model_presets: [
+        { id: 'magpie', label: 'Magpie Old', provider: 'openai-compatible', model: 'stale-model', baseUrl: 'http://127.0.0.1:9999/v1' },
+      ],
+      model_profiles: [
+        {
+          id: 'magpie', label: 'Magpie', provider: 'openai-compatible',
+          model: 'workbuddy-ai/deepseek-v4.1-flash', baseUrl: 'http://127.0.0.1:3425/v1',
+          capabilities: ['tools'],
+        },
+      ],
+      model_role_bindings: { chat: 'magpie' },
+    }), 'utf8');
+    process.env.PETRI_LOCAL_DATA_DIR = tmpDir;
+    Reflect.deleteProperty(cjsReq.cache, aiAbs);
+    Reflect.deleteProperty(cjsReq.cache, apiAbs);
+    const express = cjsReq(path.join(ROOT, 'server/node_modules/express'));
+    const { registerAiSettingsRoutes } = cjsReq(apiAbs);
+    const ai = cjsReq(aiAbs);
+    const app = express();
+    registerAiSettingsRoutes(app);
+    server = http.createServer(app);
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const { port } = server.address();
+
+    assert.equal(ai.getChatModelPreset('magpie').model, 'workbuddy-ai/deepseek-v4.1-flash');
+    assert.equal(ai.getChatModelPreset('magpie').baseUrl, 'http://127.0.0.1:3425/v1');
+
+    const res = await fetch(`http://127.0.0.1:${port}/api/ai/settings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model_profile_patch: {
+          profileId: 'magpie',
+          model: 'workbuddy-ai/deepseek-v4.1-flash',
+          contextWindow: 1000000,
+        },
+      }),
+    });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.diagnostics, undefined);
+    const after = ai.getAiSettings();
+    const profile = after.model_profiles.find((p) => p.id === 'magpie');
+    assert.equal(profile.modelPreferences['workbuddy-ai/deepseek-v4.1-flash'].contextWindow, 1000000);
+    assert.equal(after.chat_model_presets.find((p) => p.id === 'magpie').contextWindow, 1000000);
+    assert.equal(ai.getChatModelPreset('magpie').contextWindow, 1000000);
+  } finally {
+    if (server) await new Promise((resolve) => server.close(resolve));
+    Reflect.deleteProperty(cjsReq.cache, aiAbs);
+    Reflect.deleteProperty(cjsReq.cache, apiAbs);
+    if (prevDir === undefined) delete process.env.PETRI_LOCAL_DATA_DIR;
+    else process.env.PETRI_LOCAL_DATA_DIR = prevDir;
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

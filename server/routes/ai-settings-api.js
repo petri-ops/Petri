@@ -19,22 +19,11 @@ const { getAiSettings, saveAiSettings, testApiKey, getChatProviderName, getEmbed
  * 与当前解析值相同的写入是 no-op：不物化 fallback 为显式覆写（否则渠道级
  * 后续调整被旧值钉死），也避免全量 presets POST 把每个模型的兜底值批量落盘。
  */
-function syncPresetContextWindow(current, incoming) {
+function applyModelProfilePreferenceWrites(current, incoming, writes) {
   const patch = { ...incoming };
-  if (!Array.isArray(incoming.chat_model_presets) || Array.isArray(incoming.model_profiles)) return patch;
   const {
-    parseModelBinding, resolveModelContextWindow, resolveModelThinkingDefault, THINKING_LEVELS,
+    resolveModelContextWindow, resolveModelThinkingDefault,
   } = require('../../vendor/kernel/model/model-profile.js');
-  const writes = incoming.chat_model_presets
-    .filter((preset) => preset && typeof preset === 'object' && preset.id)
-    .map((preset) => ({
-      rawId: String(preset.id),
-      binding: parseModelBinding(String(preset.id)),
-      window: typeof preset.contextWindow === 'number' && preset.contextWindow > 0
-        ? Math.round(preset.contextWindow) : undefined,
-      thinking: THINKING_LEVELS.includes(preset.defaultThinkingLevel) ? preset.defaultThinkingLevel : undefined,
-    }))
-    .filter((write) => write.window !== undefined || write.thinking !== undefined);
   patch.model_profiles = (current.model_profiles || []).map((profile) => {
     let next = profile;
     for (const write of writes) {
@@ -65,8 +54,15 @@ function syncPresetContextWindow(current, incoming) {
     }
     return next;
   });
+  const profileById = new Map(patch.model_profiles.map((profile) => [profile.id, profile]));
   patch.chat_model_presets = (current.chat_model_presets || []).map((preset) => {
-    const write = writes.find((entry) => entry.rawId === String(preset.id));
+    const profile = profileById.get(String(preset.id));
+    // Match by profileId (not rawId='profileId::model'), only syncing when the write targets
+    // the channel fallback or the preset's active model.
+    const write = writes.find((entry) => (
+      entry.binding.profileId === String(preset.id)
+      && (!entry.binding.model || entry.binding.model === (profile?.model || preset.model))
+    ));
     if (!write) return preset;
     return {
       ...preset,
@@ -75,6 +71,38 @@ function syncPresetContextWindow(current, incoming) {
     };
   });
   return patch;
+}
+
+function syncPresetContextWindow(current, incoming) {
+  const { parseModelBinding, THINKING_LEVELS } = require('../../vendor/kernel/model/model-profile.js');
+  if (incoming.model_profile_patch && typeof incoming.model_profile_patch === 'object' && !Array.isArray(incoming.model_profile_patch)) {
+    const raw = incoming.model_profile_patch;
+    const profileId = String(raw.profileId || '').trim();
+    const model = typeof raw.model === 'string' && raw.model.trim() ? raw.model.trim() : undefined;
+    const windowVal = typeof raw.contextWindow === 'number' && raw.contextWindow > 0 ? Math.round(raw.contextWindow) : undefined;
+    const thinking = THINKING_LEVELS.includes(raw.defaultThinkingLevel) ? raw.defaultThinkingLevel : undefined;
+    const { model_profile_patch: _ignored, ...rest } = incoming;
+    if (!profileId || (windowVal === undefined && thinking === undefined)) return rest;
+    return applyModelProfilePreferenceWrites(current, rest, [{
+      rawId: profileId,
+      binding: { profileId, model },
+      window: windowVal,
+      thinking,
+    }]);
+  }
+  const patch = { ...incoming };
+  if (!Array.isArray(incoming.chat_model_presets) || Array.isArray(incoming.model_profiles)) return patch;
+  const writes = incoming.chat_model_presets
+    .filter((preset) => preset && typeof preset === 'object' && preset.id)
+    .map((preset) => ({
+      rawId: String(preset.id),
+      binding: parseModelBinding(String(preset.id)),
+      window: typeof preset.contextWindow === 'number' && preset.contextWindow > 0
+        ? Math.round(preset.contextWindow) : undefined,
+      thinking: THINKING_LEVELS.includes(preset.defaultThinkingLevel) ? preset.defaultThinkingLevel : undefined,
+    }))
+    .filter((write) => write.window !== undefined || write.thinking !== undefined);
+  return applyModelProfilePreferenceWrites(current, patch, writes);
 }
 
 /**

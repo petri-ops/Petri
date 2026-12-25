@@ -29,7 +29,7 @@ function readOnboardingStatus() {
   const db = require('../db').getDatabase();
   const settings = aiSettingsMod.getAiSettings() || {};
   const preset = settings.active_chat_model_id
-    ? (Array.isArray(settings.chat_model_presets) ? settings.chat_model_presets : []).find((p) => p && p.id === settings.active_chat_model_id)
+    ? aiSettingsMod.getChatModelPreset(settings.active_chat_model_id)
     : null;
   let modelConfigured = false;
   if (preset) {

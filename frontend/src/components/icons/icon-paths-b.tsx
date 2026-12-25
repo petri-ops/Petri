@@ -246,6 +246,13 @@ export const ICON_PATHS_B: Partial<Record<IconName, React.ReactNode>> = {
       <polygon points="5 3 19 12 5 21 5 3" />
     </>
   ),
+  // Pause — suspend auto-send / active queue action
+  pause: (
+    <>
+      <rect x="6" y="4" width="4" height="16" rx="1" />
+      <rect x="14" y="4" width="4" height="16" rx="1" />
+    </>
+  ),
   // Info — information icon
   info: (
     <>

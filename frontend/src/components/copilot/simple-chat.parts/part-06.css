@@ -15,7 +15,11 @@
 .sc-attachment-remove:focus-visible,
 .sc-attachment-preview-btn:focus-visible,
 .sc-plan-approval-btn:focus-visible,
-.sc-context-budget-btn:focus-visible {
+.sc-context-budget-btn:focus-visible,
+.sc-queue-panel__headbtn:focus-visible,
+.sc-queue-row__steer:focus-visible,
+.sc-queue-row__btn:focus-visible,
+.sc-queue-row__menu button:focus-visible {
   outline: 2px solid var(--petri-focus-ring);
   outline-offset: 2px;
 }
@@ -45,38 +49,49 @@
   background: color-mix(in srgb, var(--petri-danger) 85%, var(--petri-text));
 }
 
-/* BLOCK-178 加映 — 排队面板（ZCode ConversationQueuePanel 形态：竖排全宽行） */
+/* BLOCK-178 / UI-620 — 贴合 composer 圆角顶部的轻托盘（无双层外框、图标与字号统一收敛） */
 .sc-queue-panel {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin: 0 var(--petri-space-2) var(--petri-space-2);
-  padding: var(--petri-space-1);
-  border: 1px solid var(--petri-border-card);
-  border-radius: var(--petri-radius-md);
-  background: var(--petri-bg-subtle);
+  min-width: 0;
+  padding: var(--petri-space-2) var(--petri-space-3) var(--petri-space-1);
+  border-bottom: 1px solid color-mix(in srgb, var(--petri-border-card) 75%, transparent);
+  border-radius: 23px 23px 0 0;
+  background: color-mix(in srgb, var(--petri-bg-subtle) 65%, transparent);
+  font-size: var(--petri-font-size-sm);
 }
 
 .sc-queue-panel__head {
   display: flex;
   align-items: center;
   gap: var(--petri-space-2);
-  padding: 2px var(--petri-space-1) var(--petri-space-1);
+  min-width: 0;
+  padding: 0 var(--petri-space-1);
 }
 
 .sc-queue-panel__title {
   margin-right: auto;
-  color: var(--petri-text-muted);
-  font-size: var(--petri-font-size-sm);
+  color: var(--petri-text-tertiary);
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .sc-queue-panel__headbtn {
-  padding: 1px var(--petri-space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  height: 22px;
+  padding: 0 var(--petri-space-2);
   border: none;
-  border-radius: var(--petri-radius-pill);
+  border-radius: var(--petri-radius-sm);
   background: transparent;
-  color: var(--petri-text-muted);
+  color: var(--petri-text-tertiary);
+  font-size: inherit;
+  line-height: 1;
   cursor: pointer;
+  transition: background var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease;
 }
 
 .sc-queue-panel__headbtn:hover {
@@ -87,6 +102,26 @@
 .sc-queue-panel__notice {
   padding: 2px var(--petri-space-1);
   color: var(--petri-warning-text); /* BLOCK-178 — 既有状态语义 token（custom.css 定义） */
+  font-size: inherit;
+}
+
+.sc-queue-panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  min-height: 0;
+  max-height: min(168px, 28vh);
+  overflow-y: auto;
+}
+
+.sc-queue-panel__list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sc-queue-panel__list::-webkit-scrollbar-thumb {
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-border-strong);
 }
 
 .sc-queue-row {
@@ -94,18 +129,25 @@
   display: flex;
   align-items: center;
   gap: var(--petri-space-2);
-  padding: 3px var(--petri-space-1);
-  border-radius: var(--petri-radius-sm);
+  min-width: 0;
+  min-height: 28px;
+  padding: var(--petri-space-1) var(--petri-space-1) var(--petri-space-1) var(--petri-space-2);
+  border-radius: var(--petri-radius-md);
+  font-size: inherit;
+  transition: background var(--petri-duration-fast) ease;
 }
 
-.sc-queue-row:hover {
+.sc-queue-row:hover,
+.sc-queue-row:focus-within {
   background: var(--petri-hover);
 }
 
 .sc-queue-row__pos {
   flex-shrink: 0;
-  min-width: 22px;
-  color: var(--petri-text-muted);
+  min-width: 14px;
+  color: var(--petri-text-tertiary);
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
 }
 
 .sc-queue-row__text {
@@ -115,6 +157,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  line-height: 1.4;
 }
 
 .sc-queue-row__actions {
@@ -128,48 +172,60 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   padding: 0;
   border: none;
   border-radius: var(--petri-radius-sm);
   background: transparent;
-  color: var(--petri-text-muted);
+  color: var(--petri-text-tertiary);
+  opacity: 0.72;
   cursor: pointer;
+  transition: background var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease, opacity var(--petri-duration-fast) ease;
+}
+
+.sc-queue-row:hover .sc-queue-row__btn,
+.sc-queue-row:focus-within .sc-queue-row__btn,
+.sc-queue-row__btn:hover {
+  opacity: 1;
 }
 
 .sc-queue-row__btn:hover {
-  background: var(--petri-hover);
+  background: var(--petri-bg-elevated);
   color: var(--petri-text);
 }
 
 .sc-queue-row__btn--danger:hover {
+  background: color-mix(in srgb, var(--petri-danger) 12%, transparent);
   color: var(--petri-danger);
 }
 
-/* UI-620 — 逐条「插话」：Qoder chatQueue 形态（下一个安全边界交给 Agent）。 */
+/* UI-620 — 逐条「插话」：去掉硬边框药丸噪点，保持轻质可达主动作。 */
 .sc-queue-row__steer {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  height: 20px;
-  padding: 0 7px;
-  border: 1px solid var(--petri-border-card);
-  border-radius: var(--petri-radius-pill);
+  height: 22px;
+  padding: 0 var(--petri-space-2);
+  border: none;
+  border-radius: var(--petri-radius-sm);
   background: transparent;
   color: var(--petri-text-secondary);
-  font: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1;
   cursor: pointer;
   white-space: nowrap;
+  transition: background var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease;
 }
 
 .sc-queue-row__steer:hover:not(:disabled) {
-  background: var(--petri-hover);
-  color: var(--petri-text);
+  background: var(--petri-accent-bg);
+  color: var(--petri-accent);
 }
 
 .sc-queue-row__steer:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
@@ -185,12 +241,12 @@
 
 .sc-queue-row__menu {
   position: absolute;
-  right: 4px;
+  right: var(--petri-space-1);
   bottom: calc(100% + 4px);
   z-index: var(--petri-z-dropdown);
   display: flex;
   flex-direction: column;
-  min-width: 172px;
+  min-width: 176px;
   padding: var(--petri-space-1);
   border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-md);
@@ -199,18 +255,24 @@
 }
 
 .sc-queue-row__menu button {
-  padding: 6px 9px;
+  padding: 6px var(--petri-space-2);
   border: none;
   border-radius: var(--petri-radius-sm);
   background: transparent;
   color: var(--petri-text);
   text-align: left;
-  font: inherit;
+  font-size: inherit;
+  line-height: 1.4;
   cursor: pointer;
 }
 
-.sc-queue-row__menu button:hover {
+.sc-queue-row__menu button:hover:not(:disabled) {
   background: var(--petri-hover);
+}
+
+.sc-queue-row__menu button:disabled {
+  color: var(--petri-text-muted);
+  cursor: not-allowed;
 }
 
 /* HLE-C4R: durable loop status panel. Shows the backend loop phase, attempt

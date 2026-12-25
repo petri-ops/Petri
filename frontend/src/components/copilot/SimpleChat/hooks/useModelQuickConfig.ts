@@ -1,16 +1,16 @@
 /**
  * useModelQuickConfig — BLOCK-456（承接 UI-MODELCFG-1 / UI-696）：模型菜单行内
- * 就地修改该模型的上下文窗口 / 默认思考档，写模型级 modelPreferences。
+ * 就地修改该模型的上下文窗口 / 默认思考档，直接写权威 model_profiles.modelPreferences。
  *
- * 保存语义：`POST /api/ai/settings` 部分更新，只送被改的那一条
- * `chat_model_presets: [{ id: '<profileId>::<model>', ...patch }]`；
- * 服务端 sync 桥按解析值判等跳过 no-op，把真实变更同步进权威的
- * `model_profiles.modelPreferences`（渠道 fallback 不被污染）。
+ * 保存语义：`POST /api/ai/settings` 部分更新，发送 `model_profile_patch`
+ * `{ profileId, model?, ...patch }`（不再借道 legacy chat_model_presets）；
+ * 服务端原子合并进 model_profiles 并同步兼容快照。
  * 写回结果必须可见：成功提示「下一轮生效」，失败提示并回落到服务端值。
  */
 
 import { useCallback, useState } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
+import { parseModelBinding } from '@/lib/model-capabilities';
 import { THINKING_LEVELS } from '@/components/copilot/thinkingLevel';
 
 export type QuickSaveNotice = { text: string; tone: 'ok' | 'error' } | null;
@@ -37,13 +37,21 @@ export function useModelQuickConfig({
       clean.defaultThinkingLevel = patch.defaultThinkingLevel;
     }
     if (clean.contextWindow === undefined && clean.defaultThinkingLevel === undefined) return;
+    const binding = parseModelBinding(presetId);
+    if (!binding.profileId) return;
     void (async () => {
       try {
         const token = getToken();
         const response = await fetch(`${getPlatformApiPrefix()}/ai/settings`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-          body: JSON.stringify({ chat_model_presets: [{ id: presetId, ...clean }] }),
+          body: JSON.stringify({
+            model_profile_patch: {
+              profileId: binding.profileId,
+              ...(binding.model ? { model: binding.model } : {}),
+              ...clean,
+            },
+          }),
         });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         setNotice(null);

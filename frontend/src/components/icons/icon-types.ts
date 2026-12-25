@@ -81,6 +81,7 @@ export type IconName =
   | 'command'
   | 'layers'
   | 'play'
+  | 'pause'
   | 'info'
   | 'table'
   | 'home'
