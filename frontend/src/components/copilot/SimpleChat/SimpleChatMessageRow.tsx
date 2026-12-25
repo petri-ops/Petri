@@ -90,8 +90,11 @@ export interface SimpleChatMessageRowProps {
   onGenUiFollowUp?: (request: GenUiFollowUpRequest) => Promise<GenUiFollowUpResult>;
   onCopyMessage: (messageKey: string, content: string) => void | Promise<void>;
   onRegenerate: () => void | Promise<void>;
-  /** BLOCK-178 P0 — 用户消息编辑重发（仅历史消息由父层给值；run 投影件/流式期=undefined）。 */
+  /** BLOCK-178 P0 — 用户消息编辑重发（仅历史消息由父层给值；默认不回退文件）。 */
   onEditUserMessage?: (m: SimpleMessage) => void;
+  /** UI-782 — 有快照的历史用户消息专用「回退并编辑」回调（无快照不显示该图标）。 */
+  onRollbackEditUserMessage?: (m: SimpleMessage) => void;
+  hasCheckpoint?: boolean;
   onForkAt: (absoluteIndex: number) => void | Promise<void>;
   onRetrySummary: (toolJobId: string) => void | Promise<void>;
   /** BLOCK-246 C4 — 把这条回复作为上下文引用进 composer（不传 = 不显示该动作）。 */
@@ -134,6 +137,8 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
   onCopyMessage,
   onRegenerate,
   onEditUserMessage,
+  onRollbackEditUserMessage,
+  hasCheckpoint = false,
   onForkAt,
   onRetrySummary,
   onQuoteToContext,
@@ -177,8 +182,10 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
     copied: copiedMessageKey === messageKey,
     rating: messageRating,
     statsOpen,
+    hasCheckpoint: Boolean(hasCheckpoint && onRollbackEditUserMessage),
   }).filter((action) => {
     if (action.id === 'edit') return Boolean(onEditUserMessage);
+    if (action.id === 'rollback-edit') return Boolean(hasCheckpoint && onRollbackEditUserMessage);
     if (action.id === 'quote-context') return Boolean(onQuoteToContext);
     if (action.id === 'rate-up' || action.id === 'rate-down') return Boolean(onRateMessage);
     if (action.id === 'polish' || action.id === 'suggest-followups') return Boolean(onInsertComposerText);
@@ -186,6 +193,7 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
   });
   const runAction = (id: MessageActionId) => {
     if (id === 'edit') onEditUserMessage?.(m);
+    else if (id === 'rollback-edit') onRollbackEditUserMessage?.(m);
     else if (id === 'copy') void onCopyMessage(messageKey, m.content);
     else if (id === 'regenerate') void onRegenerate();
     else if (id === 'fork') void onForkAt(forkAbsoluteIndex);
@@ -210,7 +218,7 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
             aria-pressed={action.pressed}
             aria-expanded={action.id === 'stats' ? statsOpen : action.id === 'suggest-followups' ? followupsOpen : undefined}
             aria-controls={action.id === 'stats' && statsOpen ? statsPanelId : undefined}
-            data-testid={action.id === 'edit' ? 'msg-edit-user' : `msg-action-${action.id}`}
+            data-testid={action.id === 'edit' ? 'msg-edit-user' : action.id === 'rollback-edit' ? 'msg-rollback-edit-user' : `msg-action-${action.id}`}
           >
             {/* BLOCK-266 用户裁决——动作条纯图标：文字说明收 title/aria-label（悬浮可见），
                 复制成功态由图标变化（copy→check）+ title 表达 */}

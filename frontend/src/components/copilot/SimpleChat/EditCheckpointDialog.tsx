@@ -12,7 +12,6 @@ export interface EditCheckpointDialogProps {
   busy?: boolean;
   error?: string | null;
   onRollback: () => void;
-  onResend: () => void;
   onCancel: () => void;
 }
 
@@ -31,7 +30,6 @@ export function EditCheckpointDialog({
   busy = false,
   error = null,
   onRollback,
-  onResend,
   onCancel,
 }: EditCheckpointDialogProps): React.ReactElement | null {
   if (!open) return null;
@@ -39,13 +37,13 @@ export function EditCheckpointDialog({
     <div
       className="sc-checkpoint-bar"
       role="region"
-      aria-label="编辑重发与文件回退"
+      aria-label="回退文件快照并编辑"
       data-testid="edit-checkpoint-dialog"
     >
       <div className="sc-checkpoint-bar__main">
         <span className="sc-checkpoint-bar__icon" aria-hidden="true"><Icon name="restore" size={14} /></span>
         <span className="sc-checkpoint-bar__text" data-testid="edit-checkpoint-warning">
-          {`检测到 ${formatAt(at)} 快照，编辑前是否同时回退本轮文件？（部分未记录或外部修改可能无法恢复）`}
+          {`回退至 ${formatAt(at)} 快照并编辑？（部分未记录或外部修改可能无法恢复）`}
         </span>
       </div>
       {error ? (
@@ -55,15 +53,6 @@ export function EditCheckpointDialog({
         <button
           type="button"
           className="petri-btn petri-btn--primary petri-btn--sm"
-          disabled={busy}
-          data-testid="edit-checkpoint-resend"
-          onClick={onResend}
-        >
-          仅编辑
-        </button>
-        <button
-          type="button"
-          className="petri-btn petri-btn--sm"
           disabled={busy}
           data-testid="edit-checkpoint-rollback"
           onClick={onRollback}

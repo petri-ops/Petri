@@ -235,11 +235,21 @@ export function AppRailProvider({ children }: { children: React.ReactNode }): Re
   const conversationsApi = useConversations(currentProjectId);
   const { list: conversations, refresh: refreshConversations } = conversationsApi;
   const [activeConvId, setActiveConvId] = useState<string | null>(null);
+  // 刚点击「+」新建但刷新尚未落进 conversations 列表的会话 ID，避免自动选中 effect 把选中态弹回旧会话。
+  const pendingCreatedConvIdRef = useRef<string | null>(null);
 
   // 自动选中最新的会话 + 切项目时清空（原工作区内的两处 effect 上提到此，
   // 使壳层与工作区读同一份 activeConvId）
   useEffect(() => {
     if (!conversations.length) return;
+    if (pendingCreatedConvIdRef.current) {
+      if (conversations.some((c) => c.id === pendingCreatedConvIdRef.current)) {
+        const createdId = pendingCreatedConvIdRef.current;
+        pendingCreatedConvIdRef.current = null;
+        if (createdId !== activeConvId) setActiveConvId(createdId);
+      }
+      return;
+    }
     // item89 attempt2：左栏跨项目点击的 preselect 必须优先于 conversations[0]。
     const preselected = consumeConversationPreselect();
     const resolved = resolveActiveConversationId({
@@ -254,6 +264,7 @@ export function AppRailProvider({ children }: { children: React.ReactNode }): Re
   }, [conversations, activeConvId, currentProjectId]);
 
   useEffect(() => {
+    pendingCreatedConvIdRef.current = null;
     setActiveConvId(null);
   }, [currentProjectId]);
 
@@ -343,16 +354,22 @@ export function AppRailProvider({ children }: { children: React.ReactNode }): Re
       const conv = await createConversationREST('新对话', undefined, pid);
       if (!conv) return;
       if (pid === currentProjectId) {
+        pendingCreatedConvIdRef.current = conv.id;
+        adapterRef.current?.clearConversationContext();
+        adapterRef.current?.updateWorkspaceMode('chat');
         setActiveConvId(conv.id);
         await refreshConversations();
       } else {
-        // 跨项目创建：切过去（缓存由 useOtherConversations 按展开态拉取）
-        void navigate(`/project/${pid}`);
+        // 跨项目创建：先写 preselect 再导航到 chat（与 switchConversationInProject 同构）
+        writeConversationPreselect(conv.id);
+        setActiveConvId(null);
+        void refreshOtherConversations();
+        void navigate(`/project/${pid}/chat`);
       }
     } finally {
       setCreatingConversation(false);
     }
-  }, [creatingConversation, currentProjectId, expandProject, navigate, refreshConversations]);
+  }, [creatingConversation, currentProjectId, expandProject, navigate, refreshConversations, refreshOtherConversations]);
 
   const createProjectFromPath = useCallback(async (selected: string) => {
     setCreateError('');

@@ -24,6 +24,7 @@ import { ApprovalCard } from './ApprovalCard';
 import { ChatWorkingStatus } from './ChatWorkingStatus';
 import { LoopStatusPanel } from './LoopStatusPanel';
 import { deriveLoopDisplay } from '@/lib/loop-client';
+import { findTurnCheckpoint } from '@/lib/turn-checkpoints';
 import { SimpleChatMessageRow } from './SimpleChatMessageRow';
 import { TurnBoundary } from '../TimelineBoundaries';
 import { Icon } from '@/components/icons/Icon';
@@ -143,6 +144,8 @@ export function SimpleChatTimeline({
           实际变化的行；topicShift 分隔与行 DOM 结构逐行保留在行组件内。 */}
       {displayMessages.map((m, i) => {
         const key = m.ts ? `${m.role}-${m.ts}-${i}` : `${m.role}-${i}`;
+        const canEditUser = m.role === 'user' && !m.pending && i < messages.length && !streaming;
+        const hasCheckpoint = canEditUser && Boolean(conversationId && findTurnCheckpoint(conversationId, m.content ?? ''));
         return (
           <TurnBoundary key={key} resetKey={key}>
             <SimpleChatMessageRow
@@ -174,7 +177,9 @@ export function SimpleChatTimeline({
               onFileReferenceClick={handleFileReferenceClick}
               onCopyMessage={copyMessage}
               onRegenerate={regenerate}
-              onEditUserMessage={m.role === 'user' && !m.pending && i < messages.length && !streaming ? approvalSurfaces.handleEditUserMessage : undefined}
+              onEditUserMessage={canEditUser ? approvalSurfaces.handleEditUserMessage : undefined}
+              hasCheckpoint={hasCheckpoint}
+              onRollbackEditUserMessage={hasCheckpoint ? approvalSurfaces.handleRollbackEditUserMessage : undefined}
               onForkAt={handleForkAt}
               onRetrySummary={summaryRetry.retrySummary}
               onGenUiFollowUp={handleGenUiFollowUp}

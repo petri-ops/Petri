@@ -19,7 +19,6 @@ export function ApprovalSurfaces({ state }: { state: ApprovalSurfacesState }) {
     checkpointEditBusy,
     checkpointEditError,
     handleCheckpointRollback,
-    handleCheckpointResend,
     handleCheckpointCancel,
   } = state;
   return (
@@ -35,7 +34,6 @@ export function ApprovalSurfaces({ state }: { state: ApprovalSurfacesState }) {
         busy={checkpointEditBusy}
         error={checkpointEditError}
         onRollback={handleCheckpointRollback}
-        onResend={handleCheckpointResend}
         onCancel={handleCheckpointCancel}
       />
       {userQuestionNotice && (

@@ -74,11 +74,19 @@ describe('buildAssistantMessageActions', () => {
 });
 
 describe('buildUserMessageActions', () => {
-  it('keeps the single edit action with its divider', () => {
+  it('默认只有编辑动作（不回退文件）', () => {
     const specs = buildUserMessageActions(input({ role: 'user' }));
     expect(specs.map((spec) => spec.id)).toEqual(['edit']);
     expect(specs[0].dividerAfter).toBe(true);
-    expect(specs[0].title).toContain('回退');
+    expect(specs[0].title).toContain('不回退文件');
+  });
+
+  it('有工作树快照时在编辑旁追加独立的「回退并编辑」图标', () => {
+    const specs = buildUserMessageActions(input({ role: 'user', hasCheckpoint: true }));
+    expect(specs.map((spec) => spec.id)).toEqual(['edit', 'rollback-edit']);
+    expect(specs[0].dividerAfter).toBe(false);
+    expect(specs[1].icon).toBe('restore');
+    expect(specs[1].dividerAfter).toBe(true);
   });
 
   it('hides for pending user messages (run projection)', () => {

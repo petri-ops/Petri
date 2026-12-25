@@ -43,17 +43,15 @@ describe('A3 editorial rhythm (欢迎页 + 设置页)', () => {
     expect(title).toMatch(/font-weight:\s*600/);
     const ls = Number(title.match(/letter-spacing:\s*([\d.]+)em/)?.[1] ?? 0);
     expect(ls, 'visible heading tracking must widen (was 0.01em)').toBeGreaterThanOrEqual(0.03);
-    // 落印位挂在真实可见的分区标题上（A4 轮1抓真）。
-    expect(css, 'neutral seal on visible heading').toMatch(
-      /\.petri-settings-section__heading::after\s*\{[\s\S]{0,200}(--petri-text-tertiary|--petri-border)/,
-    );
+    // 2026-12-25 用户裁决：移除设置页标题下方装饰性落印小方点。
+    expect(css, 'decorative seal dot removed from visible heading').not.toContain('.petri-settings-section__heading::after');
+    expect(css, 'decorative seal dot removed from hidden panel title').not.toContain('.petri-settings-seal::after');
   });
 
-  it('seal mark introduces no accent token (ratchet only-tighten)', () => {
+  it('settings headings introduce no accent token (ratchet only-tighten)', () => {
     const css = read(SETTINGS_CSS);
-    const seal = css.match(/^\[role='dialog'\]\[aria-label='设置'\] \.petri-settings-section__heading::after\s*\{([^}]*)\}/m)?.[1] ?? '';
-    expect(seal, 'seal block must exist').not.toBe('');
-    expect(seal).not.toMatch(/--petri-accent/);
+    const title = css.match(/^\[role='dialog'\]\[aria-label='设置'\] \.petri-settings-section__heading h3\s*\{([^}]*)\}/m)?.[1] ?? '';
+    expect(title).not.toMatch(/--petri-accent/);
   });
 
   it('no new bare-color literals in the touched CSS blocks', () => {

@@ -66,11 +66,11 @@ export interface ApprovalSurfacesState {
   userQuestionNotice: string | null;
   handleAnswerQuestion: (answer: { selected: string[]; text: string }) => void;
   handleEditUserMessage: (message: SimpleMessage) => void;
+  handleRollbackEditUserMessage: (message: SimpleMessage) => void;
   pendingCheckpointEdit: PendingCheckpointEdit | null;
   checkpointEditBusy: boolean;
   checkpointEditError: string | null;
   handleCheckpointRollback: () => void;
-  handleCheckpointResend: () => void;
   handleCheckpointCancel: () => void;
 }
 
@@ -202,15 +202,17 @@ export function useApprovalSurfaces(options: UseApprovalSurfacesOptions): Approv
 
   const handleEditUserMessage = useCallback((message: SimpleMessage) => {
     if (streaming) return;
+    applyUserMessageEdit(message);
+  }, [applyUserMessageEdit, streaming]);
+
+  const handleRollbackEditUserMessage = useCallback((message: SimpleMessage) => {
+    if (streaming) return;
     if (messages.indexOf(message) < 0) return;
     const checkpoint = conversationId ? findTurnCheckpoint(conversationId, message.content ?? '') : null;
-    if (checkpoint) {
-      setCheckpointEditError(null);
-      setPendingCheckpointEdit({ message, checkpoint });
-      return;
-    }
-    applyUserMessageEdit(message);
-  }, [applyUserMessageEdit, conversationId, messages, streaming]);
+    if (!checkpoint) return;
+    setCheckpointEditError(null);
+    setPendingCheckpointEdit({ message, checkpoint });
+  }, [conversationId, messages, streaming]);
 
   const handleCheckpointRollback = useCallback(() => {
     if (!pendingCheckpointEdit) return;
@@ -236,12 +238,6 @@ export function useApprovalSurfaces(options: UseApprovalSurfacesOptions): Approv
     }).finally(() => setCheckpointEditBusy(false));
   }, [applyUserMessageEdit, pendingCheckpointEdit, projectId]);
 
-  const handleCheckpointResend = useCallback(() => {
-    if (!pendingCheckpointEdit) return;
-    applyUserMessageEdit(pendingCheckpointEdit.message);
-    setPendingCheckpointEdit(null);
-  }, [applyUserMessageEdit, pendingCheckpointEdit]);
-
   const handleCheckpointCancel = useCallback(() => {
     if (checkpointEditBusy) return;
     setPendingCheckpointEdit(null);
@@ -258,11 +254,11 @@ export function useApprovalSurfaces(options: UseApprovalSurfacesOptions): Approv
     userQuestionNotice,
     handleAnswerQuestion,
     handleEditUserMessage,
+    handleRollbackEditUserMessage,
     pendingCheckpointEdit,
     checkpointEditBusy,
     checkpointEditError,
     handleCheckpointRollback,
-    handleCheckpointResend,
     handleCheckpointCancel,
   };
 }

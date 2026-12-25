@@ -1,15 +1,15 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改），仅保留最新工作交接状态。
-> 生成时间：2026-12-25 · HEAD：`032a2de79` · 分支：`main` · 工作树：有 3 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-25 · HEAD：`993f04509` · 分支：`main` · 工作树：有 1 个未提交改动（closeout 后提交）
 
 ## 最近提交
-- 032a2de79 REFACTOR: eliminate 6 set-state-in-effect suppressions in top-churn frontend files
-- 1190d0b99 REFACTOR: eliminate all 7 react-hooks suppressions in ScientificInteractionViewer
-- 89042be35 CHORE: tighten checkJs baseline (1641->1639) and lint warnings baseline (1580->1577)
-- cd8d16819 TEST: add 5-fault end-to-end distill regression and match overwrite_required/content_conflict
-- 57eb33ca3 FEAT: wire learning-loop distill/reject routes, pass explicit DB handle, and preserve rollback lessons
-- c4cf65156 DOC: note deferred Sequences 3/5/6 under personal research positioning in AGENTS.md
+- 993f04509 UI-778: pure icon process rows and drop dead QODER_STATUS_WORD export (in_progress)
+- 21c26352a UI-777: quiet running loop, single-icon rows, drop attention badge and redundant labels (in_progress)
+- 965e297cb UI-776: hide running timeline summary, add loop spinner, and unblock cluster cancel button
+- f4e979adc UI-775: use brand PNG logo for assistant avatar (in_progress)
+- 4a741f99e FIX: deduplicate running status, drop boilerplate loop filler, and refresh LessonEvidencePanel
+- 946160ab7 FIX: collapse running timeline by default, soften terminal error verb, and fix code-size/cycle gates
 
 ## 最近完成（来自 AUDIT-LOG）
 - **2026-12-20 · FORMAT-RHYTHM-REMEDIATION-2026-12-19** — FORMAT-RHYTHM-REMEDIATION-2026-12-19 收口：用户发令「行 你设计一下 直接把所有待做的任务一次性推完 中间不要暂停」→ 十切片串行全收口：S-01 取消跟踪 server/petri.db + AGENTS.md 目录图/pin 流程归位（d87565a81）→ S-02 gate:tracked-consistency…

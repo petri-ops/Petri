@@ -69,10 +69,9 @@ describe('默认身份面（A0 裁决落地 · S5/P1-3）', () => {
     expect(marked[0].id).toBe('celadon-ink');
   });
 
-  it('身份 token 组件面真实消费 > 0（welcome 问候区：墨字 + 朱砂落印）', () => {
+  it('身份 token 组件面真实消费 > 0（welcome 问候区：宣纸墨字；2026-12-25 裁决移除装饰圆点）', () => {
     const css = readFileSync(WELCOME_CSS, 'utf8');
     expect(css, '问候字应消费骨架墨 token（宣纸墨字）').toContain('var(--petri-ink-base)');
-    expect(css, '落印点应消费朱砂点睛 token（品牌落印 <5%）').toContain('var(--petri-accent-vermilion)');
-    expect(css, '落印点应消费方印圆角 token（seal 语义）').toContain('var(--petri-radius-seal)');
+    expect(css, '装饰性落印圆点已按用户裁决移除').not.toContain('.greeting::after');
   });
 });

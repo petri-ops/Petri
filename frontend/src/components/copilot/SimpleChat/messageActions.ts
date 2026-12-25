@@ -15,6 +15,7 @@ import type { IconName } from '@/components/icons/Icon';
 
 export type MessageActionId =
   | 'edit'
+  | 'rollback-edit'
   | 'copy'
   | 'regenerate'
   | 'fork'
@@ -37,6 +38,8 @@ export interface MessageActionInput {
   rating: MessageRatingValue | null;
   /** BLOCK-255 C4 — 统计面板是否展开（按钮文案/按下态）。 */
   statsOpen?: boolean;
+  /** UI-782 — 该历史用户消息是否关联工作树快照（有则显示独立的「回退并编辑」图标）。 */
+  hasCheckpoint?: boolean;
 }
 
 export interface MessageActionSpec {
@@ -95,19 +98,30 @@ export function polishPrompt(content: string): string {
   return `请润色上一条助手回复，保持事实、数字与结论不变，只改进结构与表达：\n\n${bounded}${suffix}`;
 }
 
-/** 用户消息的动作：编辑并重发（保持 BLOCK-244 的语义与提示文案）。 */
+/** 用户消息的动作：默认编辑（不回退文件）+ 有快照时显示独立的「回退并编辑」图标。 */
 export function buildUserMessageActions(input: MessageActionInput): MessageActionSpec[] {
   if (!input.hasContent || input.pending) return EMPTY;
-  return [
+  const actions: MessageActionSpec[] = [
     {
       id: 'edit',
       label: '编辑',
-      title: '编辑并重发：回退到这条消息之前，文本回填输入框',
+      title: '编辑并重发：回退到这条消息之前（不回退文件）',
       icon: 'pencil',
       disabled: false,
-      dividerAfter: true,
+      dividerAfter: !input.hasCheckpoint,
     },
   ];
+  if (input.hasCheckpoint) {
+    actions.push({
+      id: 'rollback-edit',
+      label: '回退并编辑',
+      title: '回退本轮文件修改并编辑重发',
+      icon: 'restore',
+      disabled: false,
+      dividerAfter: true,
+    });
+  }
+  return actions;
 }
 
 /** 助手回复的动作：复制 / 重新生成 / 创建分支 / 加入上下文 / 统计 / 评价。 */
