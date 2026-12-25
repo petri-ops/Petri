@@ -96,54 +96,8 @@ export function isSelectableRow(row: ModelCatalogRow): boolean {
   return row.availability !== 'missing_credential';
 }
 
-/**
- * item105 — 厂商 inferred from the model name, not from the endpoint profile.
- * 多厂商模型挂同一中转端点时，label/provider 都是端点级属性，无法区分厂商；
- * 模型名前缀才是稳定的厂商信号（doubao-* 不再混进 DeepSeek 组）。
- */
-interface ModelVendorDef {
-  id: string;
-  name: string;
-  prefixes: string[];
-}
-
-const MODEL_VENDOR_DEFS: readonly ModelVendorDef[] = [
-  { id: 'doubao', name: '豆包', prefixes: ['doubao', 'seedance', 'seedream'] },
-  { id: 'deepseek', name: 'DeepSeek', prefixes: ['deepseek'] },
-  { id: 'openai', name: 'OpenAI', prefixes: ['gpt', 'o1', 'o3', 'o4'] },
-  { id: 'anthropic', name: 'Anthropic', prefixes: ['claude'] },
-  { id: 'zhipu', name: '智谱', prefixes: ['glm'] },
-  { id: 'qwen', name: '通义千问', prefixes: ['qwen', 'qwq'] },
-  { id: 'moonshot', name: '月之暗面', prefixes: ['kimi', 'moonshot'] },
-  { id: 'google', name: 'Google', prefixes: ['gemini'] },
-  { id: 'baidu', name: '文心一言', prefixes: ['ernie'] },
-  { id: 'meta', name: 'Meta', prefixes: ['llama'] },
-  { id: 'mistral', name: 'Mistral', prefixes: ['mistral'] },
-];
-
-/** 已知厂商返回展示名；未知模型返回 null，交由调用方用端点 label 兜底。 */
-function modelVendorName(model: string): string | null {
-  const name = (model || '').trim().toLowerCase();
-  if (!name) return null;
-  for (const def of MODEL_VENDOR_DEFS) {
-    for (const prefix of def.prefixes) {
-      if (
-        name === prefix ||
-        name.startsWith(`${prefix}-`) ||
-        name.startsWith(`${prefix}_`) ||
-        name.startsWith(`${prefix}/`)
-      ) return def.name;
-    }
-  }
-  return null;
-}
-
-/** 稳定的分组 key：与端点 id 解耦，同一厂商跨端点得到同一个 key。 */
+/** 稳定的分组 key 兜底：仅在缺少 endpointProfileId 时按展示名派生。 */
 function modelSupplierKey(supplier: string): string {
-  const known = MODEL_VENDOR_DEFS.find(
-    (def) => def.name === supplier || def.id.toLowerCase() === supplier.toLowerCase(),
-  );
-  if (known) return known.id;
   const ascii = supplier.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   if (ascii) return ascii;
   // 非拉丁展示名（自定义供应商）：按字符稳定散列，避免空 key 把不同供应商合并。
@@ -152,9 +106,14 @@ function modelSupplierKey(supplier: string): string {
   return `s${hash.toString(36)}`;
 }
 
+/**
+ * UI-783 — 严格按已登记的 API Endpoint 分组（与设置页渠道列表 1:1 一致），
+ * 不再按模型名前缀拆出设置页不存在的伪供应商分组。
+ */
 function resolveSupplier(preset: ChatModelPreset): { supplier: string; key: string } {
-  const supplier = modelVendorName(preset.model) || preset.label || preset.provider || '自定义';
-  return { supplier, key: modelSupplierKey(supplier) };
+  const supplier = preset.label?.trim() || preset.provider || '自定义';
+  const key = (preset.endpointProfileId || '').trim() || modelSupplierKey(supplier);
+  return { supplier, key };
 }
 
 /** 去重打分：保留信息最全的 preset；activeModelId 命中优先，不丢当前选择。 */
@@ -175,7 +134,7 @@ function rowCompleteness(row: ModelCatalogRow, activeModelId: string | undefined
 }
 
 /**
- * 隐藏模型被过滤；按厂商分组（同厂商多端点合并），组内按 model 去重。
+ * 隐藏模型被过滤；严格按已登记端点（endpointProfileId）分组，组内按 model 去重。
  * activeModelId 仅用于去重时保留当前选择，不改变选择/持久化语义。
  */
 export function buildModelGroups(

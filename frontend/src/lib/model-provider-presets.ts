@@ -12,7 +12,7 @@
  * 允许的两个值（否则 profile 不会出现在聊天选择器）。zcode 的 openai-responses /
  * openai-chat-completions 统一归到 openai-compatible，anthropic-messages 归到 anthropic。
  */
-import { modelProviderCredentialRef } from '@/lib/model-provider-options';
+import { modelProviderCredentialRef, modelSupplierName } from '@/lib/model-provider-options';
 
 type PresetAuthType = 'api-key' | 'coding-plan' | 'none';
 type PresetProtocol = 'openai-compatible' | 'anthropic-messages' | 'dashscope-native' | 'ollama';
@@ -295,6 +295,32 @@ export const PROVIDER_PRESETS: ProviderPresetLibrary = {
 
 export function findProviderPreset(presetId: string): ModelProviderPreset | undefined {
   return PROVIDER_PRESETS.presets.find((preset) => preset.id === presetId);
+}
+
+function normalizeBaseUrlForMatch(baseUrl?: string): string {
+  return (baseUrl || '').trim().replace(/\/+$/, '').toLowerCase();
+}
+
+/** 按 Base URL 精确匹配内置预设 id（仅用于对齐未显式写 presetId 的旧档案展示）。 */
+export function inferProviderPresetIdByBaseUrl(baseUrl?: string): string | undefined {
+  const normalized = normalizeBaseUrlForMatch(baseUrl);
+  if (!normalized) return undefined;
+  return PROVIDER_PRESETS.presets.find(
+    (preset) => normalizeBaseUrlForMatch(preset.baseUrl) === normalized
+  )?.id;
+}
+
+/** 渠道展示名单一真源：预设命中时取预设名（与设置页下拉一致），否则回落渠道 label/host。 */
+export function resolveEndpointSupplierLabel(profile: {
+  provider: string;
+  presetId?: string;
+  label?: string;
+  baseUrl?: string;
+}): string {
+  const presetId = profile.presetId || inferProviderPresetIdByBaseUrl(profile.baseUrl);
+  const preset = presetId ? findProviderPreset(presetId) : undefined;
+  if (preset) return preset.name;
+  return modelSupplierName(profile);
 }
 
 /** 设置页「从预设添加」的确认入参：用户只需选模板 + 填 key，其余可选。 */

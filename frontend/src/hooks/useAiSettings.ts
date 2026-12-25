@@ -32,7 +32,6 @@ import {
   allowsChatModel,
   isChatSelectableProfile,
   modelChoiceId,
-  modelSupplierName,
   normalizeLegacyUserModelProfile,
 } from '@/lib/model-provider-options';
 import { EMPTY_MODEL_CATALOG, type ModelCatalogState, type ChatModelPreset } from '@/lib/model-catalog';
@@ -41,7 +40,7 @@ import {
   resolveModelCapabilities,
 } from '@/lib/model-capabilities';
 import { resolveModelContextWindow, resolveModelThinkingDefault } from '@/lib/model-preferences';
-import { resolvePresetProfile } from '@/lib/model-provider-presets';
+import { resolveEndpointSupplierLabel, resolvePresetProfile } from '@/lib/model-provider-presets';
 
 // ChatModelPreset 类型已外迁 lib/model-catalog.ts（纯类型/纯决策层，打破
 // model-catalog ↔ useAiSettings 环）；此处 re-export 保持既有导入路径兼容。
@@ -162,7 +161,7 @@ function refreshFromBridge(): Promise<AiSettingsSnapshot> {
               ...profile,
               id: modelChoiceId(profile.id, model),
               endpointProfileId: profile.id,
-              label: modelSupplierName(profile),
+              label: resolveEndpointSupplierLabel(profile),
               model,
               // BLOCK-455 — choice 携带模型级能力（覆写优先，渠道兜底）。
               capabilities: resolveModelCapabilities(capabilityProfile, model),
@@ -182,7 +181,7 @@ function refreshFromBridge(): Promise<AiSettingsSnapshot> {
               ...profile,
               id: modelChoiceId(profile.id, profile.model),
               endpointProfileId: profile.id,
-              label: modelSupplierName(profile),
+              label: resolveEndpointSupplierLabel(profile),
               capabilities: resolveModelCapabilities(capabilityProfile, profile.model),
               contextWindow: resolveModelContextWindow(profile, profile.model),
               defaultThinkingLevel: resolveModelThinkingDefault(profile, profile.model),

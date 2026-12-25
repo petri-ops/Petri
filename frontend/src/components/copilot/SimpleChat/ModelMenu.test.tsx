@@ -209,12 +209,12 @@ describe('ModelMenu · item105 单面板下钻（无双卡 portal）', () => {
     );
     // 供应商页：供应商行可见，模型行与 portal 卡都不在场
     expect(screen.getByTestId('model-menu-suppliers')).toBeTruthy();
-    expect(screen.getByTestId('model-menu-supplier-deepseek')).toBeTruthy();
-    expect(screen.getByTestId('model-menu-supplier-other')).toBeTruthy();
+    expect(screen.getByTestId('model-menu-supplier-a')).toBeTruthy();
+    expect(screen.getByTestId('model-menu-supplier-b')).toBeTruthy();
     expect(screen.queryByTestId('model-menu-models-panel')).toBeNull();
     expect(screen.queryByText('model-a')).toBeNull();
     // 点供应商：整页切到模型列表，供应商页撤下
-    fireEvent.click(screen.getByTestId('model-menu-supplier-deepseek'));
+    fireEvent.click(screen.getByTestId('model-menu-supplier-a'));
     expect(screen.queryByTestId('model-menu-suppliers')).toBeNull();
     expect(screen.getByTestId('model-menu-drill-back')).toBeTruthy();
     expect(screen.getByTestId('model-menu-models-head').textContent).toContain('DeepSeek');
@@ -225,7 +225,7 @@ describe('ModelMenu · item105 单面板下钻（无双卡 portal）', () => {
     expect(screen.getByTestId('model-menu-suppliers')).toBeTruthy();
     expect(screen.queryByText('model-a')).toBeNull();
     // 再下钻点模型 = onPickModel（selectModel 连带切渠道默认）
-    fireEvent.click(screen.getByTestId('model-menu-supplier-deepseek'));
+    fireEvent.click(screen.getByTestId('model-menu-supplier-a'));
     fireEvent.click(screen.getByText('model-b'));
     expect(onPickModel).toHaveBeenCalledWith(twoGroups[0].rows[1].preset);
     expect(onPickSupplier).not.toHaveBeenCalled();
@@ -248,9 +248,9 @@ describe('ModelMenu · item105 单面板下钻（无双卡 portal）', () => {
         onPickModel={() => {}}
       />,
     );
-    expect(screen.getByTestId('model-menu-supplier-deepseek')).toBeTruthy();
-    expect(screen.getByTestId('model-menu-supplier-other')).toBeTruthy();
-    fireEvent.click(screen.getByTestId('model-menu-supplier-deepseek'));
+    expect(screen.getByTestId('model-menu-supplier-a')).toBeTruthy();
+    expect(screen.getByTestId('model-menu-supplier-b')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('model-menu-supplier-a'));
     const row = screen.getByText('model-a').closest('button') as HTMLButtonElement;
     expect(row.disabled).toBe(true);
     expect(screen.getAllByText('未配置密钥').length).toBeGreaterThanOrEqual(2);

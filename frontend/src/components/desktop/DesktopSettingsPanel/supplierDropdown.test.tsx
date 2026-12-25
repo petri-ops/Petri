@@ -4,7 +4,12 @@
  * 选预设由 buildProfileFromPreset 自动填充（协议/baseUrl/模型），字段可覆写。
  */
 import { describe, expect, it } from 'vitest';
-import { PROVIDER_PRESETS, buildProfileFromPreset } from '@/lib/model-provider-presets';
+import {
+  PROVIDER_PRESETS,
+  buildProfileFromPreset,
+  inferProviderPresetIdByBaseUrl,
+  resolveEndpointSupplierLabel,
+} from '@/lib/model-provider-presets';
 
 describe('item107 供应商下拉集成预设', () => {
   it('预设库提供全部厂商下拉选项（自定义哨兵由 UI 层追加）', () => {
@@ -32,5 +37,21 @@ describe('item107 供应商下拉集成预设', () => {
 
   it('自定义哨兵不套预设：buildProfileFromPreset 对未知 id 返回 null', () => {
     expect(buildProfileFromPreset('__custom__')).toBeNull();
+  });
+
+  it('旧档案无 presetId 时按 Base URL 匹配预设，保证设置页与聊天选择器展示一致', () => {
+    expect(inferProviderPresetIdByBaseUrl('https://api.deepseek.com/')).toBe('deepseek');
+    expect(inferProviderPresetIdByBaseUrl('https://ark.cn-beijing.volces.com/api/v3')).toBe('volcengine-ark');
+    expect(inferProviderPresetIdByBaseUrl('http://127.0.0.1:3425/v1')).toBeUndefined();
+    expect(resolveEndpointSupplierLabel({
+      provider: 'openai-compatible',
+      label: 'Ark（创作生成：图/视频/3D）',
+      baseUrl: 'https://ark.cn-beijing.volces.com/api/v3',
+    })).toBe('火山方舟（豆包）');
+    expect(resolveEndpointSupplierLabel({
+      provider: 'openai-compatible',
+      label: 'Magpie',
+      baseUrl: 'http://127.0.0.1:3425/v1',
+    })).toBe('Magpie');
   });
 });

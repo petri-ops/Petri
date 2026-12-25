@@ -16,7 +16,7 @@ import { ExternalImportPanel } from '@/components/settings/ExternalImportPanel';
 // BLOCK-455 D6 — 能力位/选择器控件移入行详情（主表 8 列）
 import { EndpointRowDetail } from './DesktopSettingsPanel/EndpointRowDetail';
 // item107 — 供应商下拉集成预设（预设库提供下拉选项，不要再开独立面板）
-import { PROVIDER_PRESETS } from '@/lib/model-provider-presets';
+import { inferProviderPresetIdByBaseUrl, PROVIDER_PRESETS } from '@/lib/model-provider-presets';
 import { resolveModelCapabilities } from '@/lib/model-capabilities';
 // BLOCK-247（Q2b）— 联网检索与抓取的授权面（默认关；即时生效）
 import { RuntimePolicyPanel } from './DesktopSettingsPanel/sections/RuntimePolicyPanel';
@@ -319,7 +319,7 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
                     <select
                       className="petri-select"
                       data-testid={`supplier-select-${profile.id}`}
-                      value={profile.presetId || '__custom__'}
+                      value={profile.presetId || inferProviderPresetIdByBaseUrl(endpointBaseUrl(profile)) || '__custom__'}
                       onChange={(event) => {
                         const next = event.target.value;
                         if (next === '__custom__') return; // 自定义：保留当前字段，行内逐项改
