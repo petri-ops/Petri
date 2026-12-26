@@ -18,8 +18,8 @@ const WORKLET_MODULE_URL = '/audio/pcm-capture-processor.js';
 const WORKLET_PROCESSOR_NAME = 'petri-pcm-capture';
 /** 播报结束后额外丢弃 350ms 尾音回声，防止扬声器混响再次触发识别。 */
 const PLAYBACK_COOLDOWN_MS = 350;
-/** 自然说话停顿 1.2s 才截句，避免刚换气就抢发。 */
-const HANDSFREE_END_SILENCE_MS = 1200;
+/** 自然说话停顿 750ms 即收句（UI-807 降低首字等待；半句停顿由意图路由器 buffer 兜底）。 */
+const HANDSFREE_END_SILENCE_MS = 750;
 const HANDSFREE_MIN_THRESHOLD = 0.012;
 
 export interface UseHandsFreeVoiceOptions {

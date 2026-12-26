@@ -9,6 +9,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
+import { encodePcm16MonoToWavBlob, playPcm16StreamLive, readAllPcmChunks } from './pcmStreamPlayer';
 import { extractSpeakableSentences } from './speechSentenceQueue';
 import { registerPlaybackStopper } from './voicePlaybackController';
 
@@ -57,8 +58,12 @@ export interface UseVoiceReplySpeakerOptions {
   voice?: string;
 }
 
+type FetchedSpeech =
+  | { kind: 'wav'; blob: Blob; playbackRate: number }
+  | { kind: 'pcm-stream'; reader: ReadableStreamDefaultReader<Uint8Array>; sampleRate: number; speed: number };
+
 interface PrefetchedItem {
-  promise: Promise<{ blob: Blob; playbackRate: number } | null>;
+  promise: Promise<FetchedSpeech | null>;
   ctrl: AbortController;
 }
 
@@ -79,10 +84,12 @@ export function useVoiceReplySpeaker({
   const playingRef = useRef(false);
   const abortedRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const pcmStopRef = useRef<(() => void) | null>(null);
   const abortCtrlsRef = useRef<Set<AbortController>>(new Set());
   const blobUrlRef = useRef<string | null>(null);
   const unregisterStopperRef = useRef<(() => void) | null>(null);
   const failedTurnRef = useRef('');
+  const firstClauseEmittedRef = useRef(false);
   const activeVoiceRef = useRef<string | undefined>(voice);
 
   useEffect(() => {
@@ -101,6 +108,10 @@ export function useVoiceReplySpeaker({
       try { ctrl.abort(); } catch { /* ignore */ }
     }
     abortCtrlsRef.current.clear();
+    if (pcmStopRef.current) {
+      try { pcmStopRef.current(); } catch { /* ignore */ }
+      pcmStopRef.current = null;
+    }
     if (audioRef.current) {
       try {
         audioRef.current.pause();
@@ -124,7 +135,7 @@ export function useVoiceReplySpeaker({
     const ctrl = new AbortController();
     abortCtrlsRef.current.add(ctrl);
     const token = getToken();
-    const promise = fetch(`${getPlatformApiPrefix()}/speech/speak-local`, {
+    const promise: Promise<FetchedSpeech | null> = fetch(`${getPlatformApiPrefix()}/speech/speak-stream`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -133,21 +144,26 @@ export function useVoiceReplySpeaker({
       body: JSON.stringify(targetVoice ? { text: sentence, voice: targetVoice } : { text: sentence }),
       signal: ctrl.signal,
     })
-      .then(async (res) => {
+      .then(async (res): Promise<FetchedSpeech | null> => {
         if (ctrl.signal.aborted || abortedRef.current) return null;
         if (!res.ok) {
           failedTurnRef.current = currentRunKey;
           return null;
         }
-        const blob = await res.blob();
-        if (ctrl.signal.aborted || abortedRef.current || blob.size <= 44) return null;
-        // DeepSeek REST 接口无服务端语速参数；仅云端返回时按 X-Petri-Tts-Speed 本机保音高变速。
+        const contentType = res.headers?.get?.('Content-Type') || '';
         const provider = res.headers?.get?.('X-Petri-Tts-Provider');
         const rawSpeed = Number(res.headers?.get?.('X-Petri-Tts-Speed'));
         const playbackRate = provider === 'deepseek' && Number.isFinite(rawSpeed)
           ? Math.min(1.5, Math.max(0.7, rawSpeed))
           : 1;
-        return { blob, playbackRate };
+        if (contentType.startsWith('audio/pcm') && res.body && typeof res.body.getReader === 'function') {
+          const rawRate = Number(res.headers?.get?.('X-Petri-Tts-Sample-Rate'));
+          const sampleRate = Number.isFinite(rawRate) && rawRate >= 8000 ? rawRate : 24000;
+          return { kind: 'pcm-stream', reader: res.body.getReader(), sampleRate, speed: playbackRate };
+        }
+        const blob = await res.blob();
+        if (ctrl.signal.aborted || abortedRef.current || blob.size <= 44) return null;
+        return { kind: 'wav', blob, playbackRate };
       })
       .catch(() => null)
       .finally(() => {
@@ -186,17 +202,40 @@ export function useVoiceReplySpeaker({
         if (!item) break;
         const result = await item.promise;
         if (abortedRef.current || item.ctrl.signal.aborted) break;
-        if (!result || result.blob.size <= 44) continue;
+        if (!result) continue;
 
         // 本句开始播放前再补一次预取，让下一句在本句播放期间并行合成完成。
         fillPrefetch.current(activeVoiceRef.current, currentRunKey);
 
-        const url = URL.createObjectURL(result.blob);
+        let wavBlob: Blob | null = null;
+        let wavRate = 1;
+        if (result.kind === 'pcm-stream') {
+          if (Math.abs(result.speed - 1) <= 0.02) {
+            await playPcm16StreamLive(
+              result.reader,
+              result.sampleRate,
+              () => abortedRef.current || item.ctrl.signal.aborted,
+              (stopFn) => { pcmStopRef.current = stopFn; },
+            );
+            pcmStopRef.current = null;
+            continue;
+          }
+          const chunks = await readAllPcmChunks(result.reader, () => abortedRef.current || item.ctrl.signal.aborted);
+          if (abortedRef.current || item.ctrl.signal.aborted || chunks.length === 0) continue;
+          wavBlob = encodePcm16MonoToWavBlob(chunks, result.sampleRate);
+          wavRate = result.speed;
+        } else {
+          if (result.blob.size <= 44) continue;
+          wavBlob = result.blob;
+          wavRate = result.playbackRate;
+        }
+
+        const url = URL.createObjectURL(wavBlob);
         blobUrlRef.current = url;
         const audio = new Audio(url);
-        if (result.playbackRate !== 1) {
+        if (wavRate !== 1) {
           audio.preservesPitch = true;
-          audio.playbackRate = result.playbackRate;
+          audio.playbackRate = wavRate;
         }
         audioRef.current = audio;
 
@@ -259,22 +298,28 @@ export function useVoiceReplySpeaker({
     if (activeRunKeyRef.current !== runKey) {
       stopAll.current();
       activeRunKeyRef.current = runKey;
+      firstClauseEmittedRef.current = false;
       // 如果刚开启模式时当前消息已经不是流式输出，跳过历史旧消息不突兀朗读。
       offsetRef.current = streaming ? 0 : text.length;
       if (!streaming) return;
     }
 
-    // UI-800 / UI-801：单次生成双通道（`口语总结\n---\n屏幕细节`）——完整朗读 --- 之前的总结，
-    // 跳过 --- 之后的参考细节（零额外大模型总结延迟与 token）；无 --- 时整段按句播报，
-    // 超长无标点单句按 ≤500 字切块对齐后端 local-tts.js 600 字单次上限。
+    // UI-800 / UI-801 / UI-807：单次生成双通道（`口语总结\n---\n屏幕细节`）——完整朗读 --- 之前的总结；
+    // 首句在 >=10 字逗号处提前切出以压低首字延迟，后续仍按完整句尾标点切分。
     const { source: spokenSource, isFinal } = resolveSpokenSummary(text, streaming);
-    const { sentences, nextOffset } = extractSpeakableSentences(spokenSource, offsetRef.current, isFinal);
+    const { sentences, nextOffset } = extractSpeakableSentences(
+      spokenSource,
+      offsetRef.current,
+      isFinal,
+      { earlyFirstClause: !firstClauseEmittedRef.current },
+    );
     offsetRef.current = nextOffset;
     const accepted: string[] = [];
     for (const sentence of sentences) {
       accepted.push(...splitForTtsLimit(sentence));
     }
     if (accepted.length > 0) {
+      firstClauseEmittedRef.current = true;
       queueRef.current.push(...accepted);
       void pumpNext.current(voice, runKey);
     }

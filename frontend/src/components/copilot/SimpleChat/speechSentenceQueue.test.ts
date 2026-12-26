@@ -41,4 +41,17 @@ describe('speechSentenceQueue（第 2A 步：口语化清洗与按句切分）',
     const s3 = extractSpeakableSentences('你好！我在听', s2.nextOffset, true);
     expect(s3.sentences).toEqual([]);
   });
+
+  it('UI-807：earlyFirstClause=true 时首句达到 >=10 字在逗号处提前切出，默认模式保持整句切分', () => {
+    const partial = '目前三个服务都已经正常启动，后面你可以继续测试语音效果';
+    const def = extractSpeakableSentences(partial, 0, false);
+    expect(def.sentences).toEqual([]);
+
+    const early = extractSpeakableSentences(partial, 0, false, { earlyFirstClause: true });
+    expect(early.sentences).toEqual(['目前三个服务都已经正常启动，']);
+
+    // 后续分句关闭 earlyFirstClause，等完整句尾再出声
+    const next = extractSpeakableSentences(partial, early.nextOffset, false, { earlyFirstClause: false });
+    expect(next.sentences).toEqual([]);
+  });
 });

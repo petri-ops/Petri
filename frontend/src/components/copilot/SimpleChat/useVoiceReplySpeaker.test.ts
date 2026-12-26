@@ -65,7 +65,7 @@ describe('useVoiceReplySpeaker（第 2A 步：按句朗读与开口停播）', (
     });
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('/speech/speak-local');
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('/speech/speak-stream');
     expect(isVoicePlaybackActive()).toBe(true);
 
     // 开口打断 → 立即暂停当前音频并注销停播钩子
@@ -255,6 +255,38 @@ describe('useVoiceReplySpeaker（第 2A 步：按句朗读与开口停播）', (
     expect(audioInstances).toHaveLength(1);
     expect(audioInstances[0]?.preservesPitch).toBe(true);
     expect(audioInstances[0]?.playbackRate).toBe(1.3);
+    act(() => { stopVoicePlayback(); });
+  });
+
+  it('UI-807：首句在 >=10 字逗号处提前发起流式合成请求', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      blob: () => Promise.resolve(new Blob([new Uint8Array(128)], { type: 'audio/wav' })),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('Audio', class {
+      currentTime = 0;
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      play = vi.fn().mockResolvedValue(undefined);
+      pause = vi.fn();
+    });
+    vi.stubGlobal('URL', { createObjectURL: vi.fn(() => 'blob:mock'), revokeObjectURL: vi.fn() });
+
+    renderHook(() => useVoiceReplySpeaker({
+      enabled: true,
+      runKey: 'c1:u8',
+      text: '目前三个服务都已经正常启动，接下来可以继续',
+      streaming: true,
+    }));
+
+    for (let i = 0; i < 6; i += 1) {
+      await act(async () => { await Promise.resolve(); });
+    }
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('/speech/speak-stream');
+    const body = (fetchMock.mock.calls[0]?.[1] as RequestInit).body;
+    expect(JSON.parse(typeof body === 'string' ? body : '{}')).toEqual({ text: '目前三个服务都已经正常启动，' });
     act(() => { stopVoicePlayback(); });
   });
 });

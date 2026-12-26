@@ -6,6 +6,8 @@
  */
 
 const SENTENCE_END_RE = /[。！？；\n]|[.!?](?:\s+|$)/gu;
+const EARLY_CLAUSE_END_RE = /[，、：,]/gu;
+const EARLY_FIRST_CLAUSE_MIN_CHARS = 10;
 const FENCED_CODE_RE = /```[\s\S]*?```/gu;
 const TABLE_LINE_RE = /^\s*\|.*\|\s*$/gmu;
 const URL_RE = /https?:\/\/\S+/gu;
@@ -30,14 +32,21 @@ export interface ExtractSentencesResult {
   nextOffset: number;
 }
 
+export interface ExtractSentencesOptions {
+  earlyFirstClause?: boolean;
+}
+
 /**
  * 从流式原文 rawText 中取出 [alreadyOffset, 完整句尾] 范围内可朗读的新句子。
  * 若末尾出现未闭合的 ``` 代码围栏，则停在围栏起点等待闭合，绝不把半截代码念出来。
+ * UI-807：options.earlyFirstClause=true 时，首句尚无句末标点但已有 >=10 字逗号分句，
+ * 立即切出首分句送往 TTS，压缩首字等待。
  */
 export function extractSpeakableSentences(
   rawText: string,
   alreadyOffset: number,
   isFinal: boolean,
+  options?: ExtractSentencesOptions,
 ): ExtractSentencesResult {
   const src = String(rawText || '');
   const start = Math.max(0, Math.min(alreadyOffset, src.length));
@@ -72,6 +81,21 @@ export function extractSpeakableSentences(
     }
     consumed = endIdx;
     match = SENTENCE_END_RE.exec(masked);
+  }
+
+  if (sentences.length === 0 && !isFinal && options?.earlyFirstClause) {
+    EARLY_CLAUSE_END_RE.lastIndex = 0;
+    let clauseMatch = EARLY_CLAUSE_END_RE.exec(masked);
+    while (clauseMatch !== null) {
+      const endIdx = clauseMatch.index + clauseMatch[0].length;
+      const cleaned = cleanTextForSpeech(slice.slice(0, endIdx));
+      if (cleaned.length >= EARLY_FIRST_CLAUSE_MIN_CHARS) {
+        sentences.push(cleaned);
+        consumed = endIdx;
+        break;
+      }
+      clauseMatch = EARLY_CLAUSE_END_RE.exec(masked);
+    }
   }
 
   if (isFinal && consumed < slice.length) {

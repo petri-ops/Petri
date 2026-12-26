@@ -114,7 +114,7 @@ describe('useHandsFreeVoice（包 D：免按键监听 + 开口停播 + 自动转
       });
       expect(result.current.speaking).toBe(false);
 
-      // 冷却期结束，真人说话 >= 80ms 触发 speaking，再静音 >= 1200ms 触发转写
+      // 冷却期结束，真人说话 >= 80ms 触发 speaking，再静音 >= 750ms 触发转写（UI-807）
       act(() => {
         vi.advanceTimersByTime(300);
         mocks.pushFrame(0.08, 640); // 40ms
@@ -123,8 +123,8 @@ describe('useHandsFreeVoice（包 D：免按键监听 + 开口停播 + 自动转
       expect(result.current.speaking).toBe(true);
 
       await act(async () => {
-        for (let i = 0; i < 31; i += 1) {
-          mocks.pushFrame(0.002, 640); // 31 * 40ms = 1240ms >= 1200ms
+        for (let i = 0; i < 20; i += 1) {
+          mocks.pushFrame(0.002, 640); // 20 * 40ms = 800ms >= 750ms
         }
         await Promise.resolve();
         await Promise.resolve();

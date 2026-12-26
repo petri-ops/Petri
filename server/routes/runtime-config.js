@@ -293,4 +293,80 @@ module.exports = function mountRuntimeConfig(app) {
       return res.status(500).json({ status: 'error', error: error.message });
     }
   });
+
+  // UI-807：流式语音输出——DeepSeek 走 wss://.../v1/tools/tts 边收 PCM 边回传，
+  // 本地引擎（Kokoro / macOS say）仍走 synthesizeSpeechAuto 回传 WAV。
+  app.post('/api/speech/speak-stream', express.json({ limit: '16kb' }), async (req, res) => {
+    try {
+      const ttsCfg = require('../helpers/media/local-tts-config');
+      const cfg = ttsCfg.readLocalTtsConfig();
+      const speed = req.body && req.body.speed !== undefined ? ttsCfg.clampSpeed(req.body.speed) : cfg.speed;
+      if (cfg.engine !== 'deepseek') {
+        const { synthesizeSpeechAuto } = require('../helpers/media/local-tts');
+        const result = await synthesizeSpeechAuto({
+          text: req.body && req.body.text,
+          voice: req.body && req.body.voice,
+          sid: req.body && req.body.sid,
+          speed,
+        });
+        if (!result.ok) {
+          return res.status(400).json({ status: 'error', error: result.code, message: result.message });
+        }
+        res.setHeader('Content-Type', 'audio/wav');
+        res.setHeader('X-Petri-Tts-Provider', result.provider);
+        res.setHeader('Cache-Control', 'no-store');
+        return res.send(result.audio);
+      }
+
+      const { synthesizeSpeechStream, TTS_WS_SAMPLE_RATE } = require('../helpers/media/tts-provider');
+      const deepseekVoice = req.body && (req.body.deepseekVoice === 'tide' || req.body.deepseekVoice === 'stella')
+        ? req.body.deepseekVoice
+        : (cfg.deepseekVoice || 'stella');
+      const abortCtrl = new AbortController();
+      const onClose = () => {
+        if (!res.writableEnded) abortCtrl.abort();
+      };
+      res.on('close', onClose);
+      let headersSent = false;
+      const result = await synthesizeSpeechStream({
+        text: req.body && req.body.text,
+        voiceId: deepseekVoice,
+        config: {
+          enabled: true,
+          provider: 'deepseek',
+          ttsVoice: deepseekVoice,
+          filterMarkdown: true,
+          timeoutMs: 25_000,
+        },
+        signal: abortCtrl.signal,
+        onChunk: (chunk) => {
+          if (abortCtrl.signal.aborted || res.writableEnded) return;
+          if (!headersSent) {
+            headersSent = true;
+            res.setHeader('Content-Type', 'audio/pcm');
+            res.setHeader('X-Petri-Tts-Provider', 'deepseek');
+            res.setHeader('X-Petri-Tts-Sample-Rate', String(TTS_WS_SAMPLE_RATE));
+            res.setHeader('X-Petri-Tts-Speed', String(speed));
+            res.setHeader('Cache-Control', 'no-store');
+            if (typeof res.flushHeaders === 'function') res.flushHeaders();
+          }
+          res.write(Buffer.from(chunk.buffer, chunk.byteOffset, chunk.byteLength));
+        },
+      });
+      res.removeListener('close', onClose);
+      if (abortCtrl.signal.aborted || res.writableEnded) return undefined;
+      if (!result.ok) {
+        if (!headersSent) {
+          return res.status(400).json({ status: 'error', error: result.code, message: result.message });
+        }
+        return res.end();
+      }
+      return res.end();
+    } catch (error) {
+      if (!res.headersSent) {
+        return res.status(500).json({ status: 'error', error: error.message });
+      }
+      return res.end();
+    }
+  });
 };
