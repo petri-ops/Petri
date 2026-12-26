@@ -529,263 +529,46 @@ async function runLoop({
         break;
       }
 
-      // BLOCK-179 — 正文工具块修复提升（此处恒非 finalizing——finalizing 已 break）。
-      // 模型退化把工具调用写成正文时，扫描并提升为真实调用，任务不再静默死亡；
-      // 退化原文诚实保留在 assistant 历史（可审计），修复决策经 agent_status 透明外发；
-      // keep 决策（未知名/超上限/零候选）零行为变化，reasons 落 console 供开发观测。
-      let effectiveToolCalls = toolCalls;
-      let assistantContentForHistory = msg.content || '';
-      if (toolCalls.length === 0) {
-        const repairScan = scanPlainTextToolCalls(streamedText || msg.content || '', {
-          availableToolNames: config.toolSurface ? config.toolSurface.getActiveToolNames() : block179AvailableToolNames,
-        });
-        if (repairScan.decision === 'repair' && repairScan.calls.length > 0) {
-          _emit({
-            event: 'agent_status',
-            phase: 'tool_call_repair',
-            repaired: repairScan.calls.length,
-            tools: repairScan.calls.map((call) => call.name),
-            message: `检测到模型以文本形式输出工具调用（${repairScan.calls.length} 处），已自动修复为真实调用继续执行`,
-          });
-          effectiveToolCalls = repairScan.calls.map((call) => ({
-            id: createCallId(),
-            type: 'function',
-            function: { name: call.name, arguments: call.arguments },
-          }));
-          assistantContentForHistory = streamedText || msg.content || '';
-        } else if (repairScan.reasons.length > 0) {
-          try { console.log(`[block179] tool-call repair keep: ${JSON.stringify(repairScan.reasons)}`); } catch {}
-        }
-      }
+      // BLOCK-179 / 续写 / Harness 验证门 / 编辑完成守卫（见 helpers/loop-orchestrator/no-tool-turn.js）
+      const { repairPlainTextToolCalls, handleNoToolTurn } = require('./helpers/loop-orchestrator/no-tool-turn');
+      const { effectiveToolCalls, assistantContentForHistory } = repairPlainTextToolCalls({
+        toolCalls, streamedText, msg, config, block179AvailableToolNames,
+        scanPlainTextToolCalls, createCallId, emit: _emit,
+      });
 
       if (effectiveToolCalls.length === 0) {
-        let assessment = assessFinalizationResult(upJson, streamedText);
-        
-        // 方案 B complete：截断自动续写时受 continuationGuard 硬保护。
-        // 任务完整性仍由模型自描述（finish_reason）决定；但若同一任务内
-        // 连续截断到上限，主动收尾 + 提示用户继续，避免无限续写。
-        if (assessment.usable && assessment.truncated && !finalizing) {
-          continuationGuard.recordTruncation(resolveTruncationTokens(upJson, reqBody && reqBody.max_tokens));
-          if (continuationGuard.capHit()) {
-            _emit({
-              event: 'agent_status',
-              phase: 'continuation_cap_hit',
-              reason: 'continuation_cap',
-              snapshot: continuationGuard.snapshot(),
-              message: '检测到连续多次回答被截断，已自动收尾当前任务。请基于以上内容继续追问，或在模型设置中调整单次输出上限。',
-            });
-            assistantAcc = assessment.content;
-            modelFinalized = true;
-            break;
-          }
-          messages.push({ role: 'assistant', content: assessment.content });
-          continuationParts.push(assessment.content);
-          messages.push({ role: 'user', content: CONTINUATION_PROMPT });
-          _emit({
-            event: 'agent_status',
-            phase: 'continuation',
-            reason: 'truncated_at_limit',
-            message: '检测到回答被截断，正在自动续写…',
-          });
-          continue;
-        }
-        if (assessment.usable && !assessment.truncated) continuationGuard.recordStop();
-        if (harnessState && assessment.usable && !assessment.truncated) {
-          const gate = await checkHarnessVerifyGate({
-            harnessState, streak: verifyRedStreak, messages, content: assessment.content || msg.content || '',
-          });
-          if (gate.retry) {
-            verifyRedStreak = gate.streak;
-            for (const evt of gate.events || []) _emit(evt);
-            continue;
-          }
-        }
-        
-        // 上游本次没有可用正文时不得让结果工具守卫改写真因（空答复/预算耗尽/上游错误
-        // 都必须原样透出），只在校验通过的回答上判定「伪成功结论」（2026-11-05 排查）。
-        const editCompletion = assessment.usable
-          ? resultEditCompletionGuard.assessTerminal()
-          : { action: 'none' };
-        if (editCompletion.action === 'retry') {
-          messages.push({ role: 'assistant', content: assessment.content || msg.content || '' });
-          messages.push({ role: 'system', content: editCompletion.prompt });
-          _emit({
-            event: 'agent_status',
-            phase: 'result_edit_completion_retry',
-            attempt: 1,
-            maxAttempts: 1,
-            reason: editCompletion.reason,
-            message: editCompletion.message,
-          });
-          continue;
-        }
-        if (editCompletion.action === 'fail') {
-          assistantAcc = editCompletion.message;
-          _emit({ choices: [{ delta: { content: assistantAcc } }] });
-          emitDone();
-          modelFinalized = true;
-          break;
-        }
-        finalizationAttempts = 1;
-        finalizationFailureReason = assessment.usable ? null : assessment.reason;
-        assistantAcc = mergeContinuationText(continuationParts, assessment.content);
-        modelFinalized = assessment.usable;
+        const noToolOutcome = await handleNoToolTurn({
+          upJson, streamedText, msg, finalizing, reqBody, messages,
+          continuationParts, continuationGuard, resolveTruncationTokens, CONTINUATION_PROMPT,
+          harnessState, verifyRedStreak, checkHarnessVerifyGate,
+          resultEditCompletionGuard, assessFinalizationResult, mergeContinuationText,
+          emit: _emit, emitDone,
+        });
+        verifyRedStreak = noToolOutcome.verifyRedStreak;
+        if (noToolOutcome.action === 'continue') continue;
+        if ('finalizationAttempts' in noToolOutcome) finalizationAttempts = noToolOutcome.finalizationAttempts;
+        if ('finalizationFailureReason' in noToolOutcome) finalizationFailureReason = noToolOutcome.finalizationFailureReason;
+        assistantAcc = noToolOutcome.assistantAcc;
+        modelFinalized = noToolOutcome.modelFinalized;
         break;
       }
 
       const progress = assistantProgress.record(streamedText || msg.content, iter + 1);
       if (progress) _emit({ event: 'agent_progress', ...progress });
 
-      await runAgentToolCallBatch({
-        controller: toolCallController,
-        toolCalls: effectiveToolCalls,
-        createCallId,
-        shouldAbort: aborted,
-        onReserved: (accepted) => {
-          messages.push({
-            role: 'assistant',
-            content: assistantContentForHistory,
-            tool_calls: accepted,
-          });
-        },
-        execute: async ({ name, args, callId }) => {
-          if (config.toolSurface) config.toolSurface.noteToolCalled(name);
-          if (name === 'run_tool' && executionPolicy.allowExecution) {
-            _loopInit(toolCtx.projectId, toolCtx.conversationId);
-          }
-          assistantToolActivities.recordCall({ name, args, traceId, callId, iteration: iter + 1 });
-          _emit(buildToolCallEvent({ name, args, traceId, callId, iteration: iter + 1 }));
-          // BLOCK-33 P3 — workspace_exec 流式输出：增量经 tool_output 事件实时下发
-          // UI-315 — emit 侧镜像进活动快照（输出尾部随 meta 落库，历史终端块可回放）
-          const outputStream = createToolOutputStream({
-            name, callId, traceId, iteration: iter + 1,
-            emit: (evt) => {
-              _emit(evt);
-              if (evt && evt.event === 'tool_output') {
-                assistantToolActivities.recordOutput({
-                  name, callId, traceId,
-                  text: evt.text,
-                  truncated: evt.truncated === true,
-                });
-              }
-            },
-          });
-          // Harness v2 — 恢复幂等重放 + 变更前快照（回滚依据）；验证/重试/回滚经 helper 收口。
-          const harnessExec = await executeToolWithHarness({
-            harnessState, name, args, callId, traceId, iteration: iter + 1, toolCtx,
-            outputOptions: name === 'workspace_exec' ? { onOutput: outputStream.onOutput } : null,
-            registerCancel: toolCancellation ? (id, n) => toolCancellation.register(id, n) : null,
-            releaseCancel: toolCancellation ? (id) => toolCancellation.release(id) : null,
-            executeToolCall, emit: _emit,
-          });
-          let envelope = harnessExec.envelope;
-          outputStream.flush();
-          let result = localizeToolResult(envelope.data);
-          // BLOCK-56 P3 — workspace_read 附内容短指纹 + unchanged/changedSinceLastRead
-          // 三态标记（内存 map 判定；不自动重读，重读与否由模型裁决）。
-          if (name === 'workspace_read') {
-            result = applyFreshnessMark(result, freshnessTracker, iter + 1);
-          }
-          if (harnessState && !harnessExec.replayEntry) {
-            const guarded = await applyHarnessToolGuards({
-              harnessState, name, args, callId, iteration: iter + 1, envelope,
-              preImage: harnessExec.preImage, toolCtx, retryExecute: harnessExec.executeOnce,
-              emit: _emit, noteSilentCatch, localize: localizeToolResult,
-            });
-            envelope = guarded.envelope;
-            if (guarded.patch) result = guarded.patch;
-          }
-          resultEditCompletionGuard.recordToolResult(name, result);
-          envelope = replaceToolResultData(envelope, result);
-
-          // UI-384 — 只读结果内容镜像：read/list/find/search 结果格式化为有界
-          // 文本尾部，走 exec 同款 tool_output 事件 + recordOutput 快照镜像
-          // （前端行详情输出块点亮；随 meta 落库，历史会话可回放）。内部 fail-safe。
-          emitReadOnlyResultOutput({
-            name, result, callId, traceId, iteration: iter + 1,
-            emit: _emit,
-            recordOutput: assistantToolActivities.recordOutput,
-          });
-
-          let ackInfo = null;
-          if (result && result.ackToken && result._ackPromise) {
-            ackInfo = result._ackPromise;
-            delete result._ackPromise;
-          }
-          // BLOCK-244 — 结构化提问：先发问题事件让前端渲染，再 await 用户回答。
-          let questionInfo = null;
-          if (result && result.needQuestion && result._questionPromise) {
-            questionInfo = result._questionPromise;
-            delete result._questionPromise;
-          }
-          if (name === 'run_tool' && result && typeof result === 'object') {
-            if (result.needApproval) pendingApprovalEmitted = true;
-            if (result.toolJobId && !result.needApproval) {
-              pushUniqueResultCard(assistantResultCards, buildResultCardFromRunTool(result, context));
-            }
-          }
-          const toolResultEvent = buildToolResultEvent(envelope, args, { iteration: iter + 1 });
-          assistantToolActivities.recordResult(toolResultEvent);
-          _emit(toolResultEvent);
-          if (callId) toolResultEventsByCallId[callId] = toolResultEvent;
-
-          if (ackInfo) {
-            const ackResult = await ackInfo;
-            if (ackResult && ackResult.timedOut) {
-              result.unhandled = true;
-              result.message = (result.message || '操作已记录') + '（⚠ 前端没有响应——可能当前页面没监听这个事件）';
-              const ackEvent = buildToolResultEvent({ ...envelope, data: result }, args, { iteration: iter + 1 });
-              ackEvent.summary = 'unhandled';
-              assistantToolActivities.recordResult(ackEvent);
-              _emit(ackEvent);
-            } else if (ackResult && ackResult.info && ackResult.info.error) {
-              result.unhandled = true;
-              result.message = (result.message || '操作已记录') + '（前端报错：' + ackResult.info.error + '）';
-            }
-          }
-          if (questionInfo) {
-            const answered = await questionInfo;
-            if (answered && answered.answered) {
-              result.needQuestion = false;
-              result.answered = true;
-              result.answer = answered.answer;
-            } else {
-              result.needQuestion = false;
-              result.timedOut = true;
-              result.message = (result.message || '等待用户回答') + '（用户未在时限内回答，已跳过）';
-            }
-            const answerEvent = buildToolResultEvent({ ...envelope, data: result }, args, { iteration: iter + 1 });
-            assistantToolActivities.recordResult(answerEvent);
-            _emit(answerEvent);
-            if (callId) toolResultEventsByCallId[callId] = answerEvent;
-          }
-          envelope = replaceToolResultData(envelope, result);
-          return { envelope, result, args, name, callId };
-        },
-        reject: async ({ name, args, callId, error, message }) => {
-          if (name === 'run_tool' && executionPolicy.allowExecution) {
-            _loopInit(toolCtx.projectId, toolCtx.conversationId);
-          }
-          assistantToolActivities.recordCall({ name, args, traceId, callId, iteration: iter + 1 });
-          _emit(buildToolCallEvent({ name, args, traceId, callId, iteration: iter + 1 }));
-          let envelope = createRejectedToolResult(name, error, message, toolCtx, { traceId, callId });
-          const result = localizeToolResult(envelope.data);
-          envelope = replaceToolResultData(envelope, result);
-          const toolResultEvent = buildToolResultEvent(envelope, args, { iteration: iter + 1 });
-          assistantToolActivities.recordResult(toolResultEvent);
-          _emit(toolResultEvent);
-          return { envelope, result, args, name, callId };
-        },
-        onResult: ({ outcome }) => {
-          messages.push({
-            role: 'tool',
-            tool_call_id: outcome.callId,
-            name: outcome.name,
-            content: serializeToolResultForModel(outcome.envelope, undefined, {
-              state: modelResultState,
-            }),
-          });
-        },
+      // 工具批次执行（见 helpers/loop-orchestrator/tool-batch-exec.js）
+      const { executeAgentToolBatch } = require('./helpers/loop-orchestrator/tool-batch-exec');
+      await executeAgentToolBatch({
+        runAgentToolCallBatch, toolCallController, effectiveToolCalls, createCallId, aborted,
+        messages, assistantContentForHistory, config, executionPolicy, toolCtx, context, iter,
+        traceId, harnessState, toolCancellation, assistantToolActivities, assistantResultCards,
+        toolResultEventsByCallId, freshnessTracker, resultEditCompletionGuard, modelResultState,
+        loopInit: _loopInit, noteSilentCatch, emit: _emit, buildToolCallEvent, buildToolResultEvent,
+        createToolOutputStream, executeToolWithHarness, applyHarnessToolGuards, executeToolCall,
+        localizeToolResult, applyFreshnessMark, replaceToolResultData, emitReadOnlyResultOutput,
+        pushUniqueResultCard, buildResultCardFromRunTool, createRejectedToolResult,
+        serializeToolResultForModel,
+        onPendingApproval: () => { pendingApprovalEmitted = true; },
       });
 
       _loopPersistProgressIteration(iter + 1, assistantToolActivities, toolResultEventsByCallId);

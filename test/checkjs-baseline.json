@@ -3,7 +3,7 @@
   "schemaVersion": 2,
   "counting": "own-repo files in TARGETS import closure (vendor/ excluded)",
   "updatedAt": "2026-12-26",
-  "total": 1613,
+  "total": 1609,
   "targets": [
     "server/db.js",
     "server/agent-task-store.js",
@@ -246,7 +246,7 @@
     "server/kernel-protocol/host-policy.js": 1,
     "server/kernel-protocol/host-tools.js": 25,
     "server/kernel-protocol/service.js": 6,
-    "server/loop-orchestrator.js": 13,
+    "server/loop-orchestrator.js": 9,
     "server/mcp/client-manager.js": 7,
     "server/mcp/ide-tools/diff.js": 7,
     "server/mcp/ide-tools/file.js": 9,

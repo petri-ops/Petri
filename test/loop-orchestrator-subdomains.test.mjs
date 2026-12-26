@@ -185,7 +185,8 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
       // S-07（2026-12-19）重锚 962→959（−3）：harness-integration 的 agent-tools 依赖（registry /
       // agent-tool-policy）改由本文件经 createHarnessIntegrationWithAgentTools 注入，require 解构并一行
       //（薄接线仍在，行数只减不增继续生效）；同步 post-s7-big-file-ratchet --write 锚 959。
-      { file: 'server/loop-orchestrator.js', anchor: 959 },
+      // 2026-12-26 拆分收紧 959→728（−231）：无工具轮处理与工具批次执行抽至 no-tool-turn.js / tool-batch-exec.js。
+      { file: 'server/loop-orchestrator.js', anchor: 728 },
       { file: 'server/helpers/loop-orchestrator/vision-cache.js', anchor: 43 },
       // UPG-P1-01 重锚 352→391（+39）：新增 checkpoint 透传字段 + 从 loop-orchestrator 迁入
       // _loopPersistPhase 实现（原 963 行巨型文件净零保持；纯搬运行为不变）。
