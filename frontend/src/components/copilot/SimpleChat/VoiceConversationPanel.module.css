@@ -1,8 +1,9 @@
-/* UI-800 / UI-801 — 独立语音对话浮层面板：锚定 .sc-input-area 顶缘居中收窄，主次分明且不挡右栏 */
+/* UI-800 / UI-801 / UI-802 — 独立语音对话浮层面板：
+   锚定 .sc-input-area 顶缘居中收窄，半透明毛玻璃 + 克制微光边框（主输入框保持纯净极简）。 */
 
 .panel {
   position: absolute;
-  bottom: calc(100% + var(--petri-space-2));
+  bottom: calc(100% + var(--petri-space-3));
   left: 50%;
   transform: translateX(-50%);
   z-index: var(--petri-z-dropdown);
@@ -12,11 +13,64 @@
   flex-direction: column;
   border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-card);
-  background: var(--petri-bg-elevated);
+  background: color-mix(in srgb, var(--petri-bg-elevated) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
   color: var(--petri-text);
-  box-shadow: var(--petri-shadow-float);
+  box-shadow:
+    var(--petri-shadow-float),
+    0 0 0 1px color-mix(in srgb, var(--petri-status-success-fg) 14%, transparent),
+    0 0 24px color-mix(in srgb, var(--petri-status-success-fg) 10%, transparent);
   overflow: hidden;
-  transition: width var(--petri-duration-fast) ease, box-shadow var(--petri-duration-fast) ease, border-color var(--petri-duration-fast) ease;
+  transition:
+    width var(--petri-duration-fast) ease,
+    box-shadow var(--petri-duration-fast) ease,
+    border-color var(--petri-duration-fast) ease;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--petri-status-success-fg) 48%, transparent),
+    transparent
+  );
+  opacity: 0.7;
+  transition: opacity var(--petri-duration-fast) ease;
+}
+
+.panelActive {
+  box-shadow:
+    var(--petri-shadow-float),
+    0 0 0 1px color-mix(in srgb, var(--petri-status-success-fg) 32%, transparent),
+    0 0 32px color-mix(in srgb, var(--petri-status-success-fg) 20%, transparent);
+  animation: voicePanelGlow 2.4s ease-in-out infinite;
+}
+
+.panelActive::before {
+  opacity: 1;
+}
+
+@keyframes voicePanelGlow {
+  0%, 100% {
+    box-shadow:
+      var(--petri-shadow-float),
+      0 0 0 1px color-mix(in srgb, var(--petri-status-success-fg) 26%, transparent),
+      0 0 24px color-mix(in srgb, var(--petri-status-success-fg) 14%, transparent);
+  }
+  50% {
+    box-shadow:
+      var(--petri-shadow-float),
+      0 0 0 1px color-mix(in srgb, var(--petri-status-success-fg) 42%, transparent),
+      0 0 36px color-mix(in srgb, var(--petri-status-success-fg) 24%, transparent);
+  }
 }
 
 .panelCollapsed {
@@ -30,8 +84,8 @@
   align-items: center;
   gap: var(--petri-space-2);
   padding: var(--petri-space-2) var(--petri-space-3);
-  border-bottom: 1px solid var(--petri-divider);
-  background: var(--petri-bg-surface);
+  border-bottom: 1px solid color-mix(in srgb, var(--petri-divider) 65%, transparent);
+  background: color-mix(in srgb, var(--petri-bg-surface) 58%, transparent);
   min-width: 0;
   flex-shrink: 0;
 }
@@ -295,8 +349,8 @@
   justify-content: space-between;
   gap: var(--petri-space-2);
   padding: var(--petri-space-2) var(--petri-space-3);
-  border-top: 1px solid var(--petri-divider);
-  background: var(--petri-bg-surface);
+  border-top: 1px solid color-mix(in srgb, var(--petri-divider) 65%, transparent);
+  background: color-mix(in srgb, var(--petri-bg-surface) 58%, transparent);
   min-width: 0;
   flex-shrink: 0;
 }
@@ -334,6 +388,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .panelActive,
   .waveActive .bar1,
   .waveActive .bar2,
   .waveActive .bar3,

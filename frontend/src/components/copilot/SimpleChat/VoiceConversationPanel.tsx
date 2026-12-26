@@ -79,7 +79,7 @@ function VoiceConversationPanelBody({
   onClearTurns,
   onClose,
 }: VoiceConversationPanelProps): ReactElement {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -95,7 +95,7 @@ function VoiceConversationPanelBody({
 
   return (
     <aside
-      className={`${styles.panel}${collapsed ? ` ${styles.panelCollapsed}` : ''}`}
+      className={`${styles.panel}${waveActive ? ` ${styles.panelActive}` : ''}${collapsed ? ` ${styles.panelCollapsed}` : ''}`}
       data-testid="voice-conversation-panel"
       data-phase={phase}
       data-collapsed={collapsed ? 'true' : 'false'}

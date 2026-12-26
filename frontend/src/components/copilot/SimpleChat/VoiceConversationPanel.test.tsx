@@ -27,22 +27,27 @@ function renderPanel(overrides: Partial<Parameters<typeof VoiceConversationPanel
   return { ...render(<VoiceConversationPanel {...props} />), props };
 }
 
-describe('VoiceConversationPanel（UI-798 独立语音对话浮层）', () => {
-  it('关闭时不渲染任何节点；开启空态展示极简提示并锚定宿主输入区（不挂 body 避免冲突右栏）', () => {
+describe('VoiceConversationPanel（UI-798 / UI-802 独立语音对话浮层）', () => {
+  it('关闭时不渲染任何节点；开启默认收起为胶囊，展开后展示极简空态并锚定宿主输入区', () => {
     const { rerender, props, container } = renderPanel({ open: false });
     expect(screen.queryByTestId('voice-conversation-panel')).toBeNull();
 
     rerender(<VoiceConversationPanel {...props} open />);
     const panel = screen.getByTestId('voice-conversation-panel');
     expect(panel.parentElement).toBe(container);
+    expect(panel.getAttribute('data-collapsed')).toBe('true');
     expect(screen.getByText('语音对话')).toBeTruthy();
-    expect(screen.getByText('直接说话即可开始')).toBeTruthy();
     expect(screen.getByTestId('voice-panel-phase').textContent).toBe('待命');
+    expect(screen.queryByTestId('voice-panel-messages')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('voice-panel-collapse'));
+    expect(panel.getAttribute('data-collapsed')).toBe('false');
+    expect(screen.getByText('直接说话即可开始')).toBeTruthy();
     expect(screen.queryByTestId('voice-panel-clear')).toBeNull();
     expect(screen.queryByTestId('voice-panel-stop-playback')).toBeNull();
   });
 
-  it('展示独立会话回合、待发草稿操作、播报中停播按钮及收起/关闭动作', () => {
+  it('展开后展示独立会话回合、待发草稿操作、播报中停播按钮及收起/关闭动作', () => {
     const { props } = renderPanel({
       turns: [
         { id: 'u1', role: 'user', text: '现在进度如何' },
@@ -53,6 +58,7 @@ describe('VoiceConversationPanel（UI-798 独立语音对话浮层）', () => {
       replySpeaking: true,
     });
 
+    fireEvent.click(screen.getByTestId('voice-panel-collapse'));
     expect(screen.getByTestId('voice-panel-phase').textContent).toBe('播报中');
     expect(screen.getByTestId('voice-turn-user').textContent).toContain('现在进度如何');
     expect(screen.getByTestId('voice-turn-assistant').textContent).toContain('刚推完上一步');
@@ -78,8 +84,9 @@ describe('VoiceConversationPanel（UI-798 独立语音对话浮层）', () => {
     expect(props.onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('错误提示如实呈现在浮层内，不静默吞掉', () => {
+  it('展开后错误提示如实呈现在浮层内，不静默吞掉', () => {
     renderPanel({ error: '音频输入设备已断开' });
+    fireEvent.click(screen.getByTestId('voice-panel-collapse'));
     expect(screen.getByTestId('voice-panel-error').textContent).toContain('音频输入设备已断开');
   });
 });
