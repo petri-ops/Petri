@@ -23,6 +23,8 @@ const BARGE_IN_CONFIRM_MS = 200;
 /** UI-812：自然说话默认停顿 1.0s 收句（可在浮窗快捷设置 0.75s / 1.0s / 1.4s 实时调整）。 */
 const HANDSFREE_END_SILENCE_MS = 1000;
 const HANDSFREE_MIN_THRESHOLD = 0.012;
+/** Freefall-style local speculative early ASR pause threshold (ms). */
+const EARLY_PAUSE_MS = 300;
 
 export interface UseHandsFreeVoiceOptions {
   onTranscript: (text: string) => void;
@@ -47,6 +49,12 @@ interface CaptureGraph {
   isWorklet: boolean;
 }
 
+interface EarlySpeculation {
+  controller: AbortController;
+  promise: Promise<string | null>;
+  valid: boolean;
+}
+
 interface HandsFreeSession {
   ctx: AudioContext;
   silentGain: GainNode;
@@ -60,6 +68,43 @@ interface HandsFreeSession {
   cooldownUntilMs: number;
   reconnecting: boolean;
   deviceChangeHandler: (() => void) | null;
+  earlySpeculation: EarlySpeculation | null;
+}
+
+function cancelEarlySpeculation(session: HandsFreeSession): void {
+  const spec = session.earlySpeculation;
+  if (!spec) return;
+  spec.valid = false;
+  session.earlySpeculation = null;
+  try { spec.controller.abort(); } catch { /* ignore */ }
+}
+
+async function transcribeEarlyLocal(
+  chunks: Float32Array[],
+  sampleRate: number,
+  signal: AbortSignal,
+): Promise<string | null> {
+  const blob = encodePcm16Wav(chunks, sampleRate);
+  if (blob.size <= 44) return null;
+  try {
+    const token = getToken();
+    const res = await fetch(`${getPlatformApiPrefix()}/speech/transcribe?filename=handsfree-early.wav&localOnly=1`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'audio/wav',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: blob,
+      signal,
+    });
+    const data = await res.json().catch(() => ({})) as { status?: string; text?: string };
+    if (res.ok && data?.status === 'ok' && typeof data.text === 'string' && data.text.trim().length > 0) {
+      return data.text.trim();
+    }
+    return null;
+  } catch {
+    return null;
+  }
 }
 
 function resolveAudioContextCtor(): (new () => AudioContext) | null {
@@ -84,6 +129,7 @@ function disconnectGraph(graph: CaptureGraph | null): void {
 }
 
 function releaseSession(session: HandsFreeSession): void {
+  cancelEarlySpeculation(session);
   if (session.deviceChangeHandler && typeof navigator !== 'undefined' && navigator.mediaDevices?.removeEventListener) {
     try { navigator.mediaDevices.removeEventListener('devicechange', session.deviceChangeHandler); } catch { /* ignore */ }
   }
@@ -224,6 +270,7 @@ export function useHandsFreeVoice({
           playbackMultiplier: 3.0,
           playbackStartConfirmMs: BARGE_IN_CONFIRM_MS,
           endSilenceMs: endSilenceMsRef.current,
+          earlyPauseMs: EARLY_PAUSE_MS,
         }),
         preRoll: new PcmRingBuffer(sampleRate, 300),
         utterance: [],
@@ -232,6 +279,7 @@ export function useHandsFreeVoice({
         cooldownUntilMs: 0,
         reconnecting: false,
         deviceChangeHandler: null,
+        earlySpeculation: null,
       };
 
       const onChunk = (samples: Float32Array): void => {
@@ -241,6 +289,7 @@ export function useHandsFreeVoice({
         // UI-808：播报期间不再硬屏蔽全帧（否则正常说话无法打断）；
         // 依靠系统 AEC + 3.0× 抬高阈值 + 200ms 持续确认，滤掉回声的同时支持任意自然话语即时停播。
         if (!playbackActive && session.wasPlaybackActive) {
+          cancelEarlySpeculation(session);
           session.wasPlaybackActive = false;
           session.cooldownUntilMs = now + PLAYBACK_COOLDOWN_MS;
           session.vad.reset();
@@ -258,8 +307,14 @@ export function useHandsFreeVoice({
         const step = session.vad.processFrame(samples, durationMs, playbackActive);
         const started = step.events.includes('speech_start');
         const ended = step.events.includes('speech_end');
+        const earlyPaused = step.events.includes('early_pause');
+        const earlyCancelled = step.events.includes('early_cancel');
 
+        if (earlyCancelled) {
+          cancelEarlySpeculation(session);
+        }
         if (started) {
+          cancelEarlySpeculation(session);
           if (playbackActive) {
             session.wasPlaybackActive = false;
             session.cooldownUntilMs = 0;
@@ -273,11 +328,32 @@ export function useHandsFreeVoice({
         } else {
           session.preRoll.push(samples);
         }
+        if (earlyPaused && !ended) {
+          cancelEarlySpeculation(session);
+          const controller = new AbortController();
+          const snapshot = session.utterance.slice();
+          session.earlySpeculation = {
+            controller,
+            valid: true,
+            promise: transcribeEarlyLocal(snapshot, session.sampleRate, controller.signal),
+          };
+        }
         if (ended) {
+          const spec = session.earlySpeculation;
+          session.earlySpeculation = null;
           const captured = session.utterance.splice(0);
           setSpeaking(false);
           session.uploadQueue = session.uploadQueue
-            .then(() => uploadUtterance(captured, session.sampleRate))
+            .then(async () => {
+              if (spec && spec.valid) {
+                const earlyText = await spec.promise;
+                if (earlyText) {
+                  onTranscriptRef.current(earlyText);
+                  return;
+                }
+              }
+              await uploadUtterance(captured, session.sampleRate);
+            })
             .catch(() => {});
         }
       };

@@ -10,22 +10,28 @@
  */
 const { transcribeAudio } = require('./asr-provider');
 
-async function transcribeMicAudio(input = {}) {
+/**
+ * @param {{buffer: Buffer, filename?: string, config?: object, localOnly?: boolean, localFn?: Function, fetchImpl?: Function, getApiKeyFn?: Function}} [input]
+ * @returns {Promise<{ok: true, text: string, provider: any, durationMs: any, cost?: any, fallbacks?: any} | {ok: false, code: string, message: string, attempts?: any}>}
+ */
+async function transcribeMicAudio(input = /** @type {any} */ ({})) {
   const config = input.config && typeof input.config === 'object' ? input.config : { enabled: false, provider: 'none' };
   const result = await transcribeAudio({
     buffer: input.buffer,
     filename: String(input.filename || 'mic.wav'),
-    config,
+    config: /** @type {any} */ (config),
+    ...(input.localOnly === true ? { localOnly: true } : {}),
     ...(input.localFn ? { localFn: input.localFn } : {}),
     ...(input.fetchImpl ? { fetchImpl: input.fetchImpl } : {}),
     ...(input.getApiKeyFn ? { getApiKeyFn: input.getApiKeyFn } : {}),
   });
-  if (!result || !result.ok) {
+  if (!result || result.ok !== true) {
+    const failed = /** @type {{ code?: string, message?: string, attempts?: any } | null} */ (result);
     return {
       ok: false,
-      code: result && result.code ? result.code : 'mic_transcribe_failed',
-      message: result && result.message ? result.message : '麦克风转写失败',
-      ...(result && result.attempts ? { attempts: result.attempts } : {}),
+      code: failed && failed.code ? failed.code : 'mic_transcribe_failed',
+      message: failed && failed.message ? failed.message : '麦克风转写失败',
+      ...(failed && failed.attempts ? { attempts: failed.attempts } : {}),
     };
   }
   return {

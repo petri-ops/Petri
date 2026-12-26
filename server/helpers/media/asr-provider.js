@@ -172,7 +172,7 @@ async function transcribeWithDeepseek(input) {
 
 /**
  * 语音转写（ASR）。
- * @param {{buffer:Buffer, filename:string, config:{enabled:boolean, provider:string, provider_chain?:string[], local_model?:object, timeoutMs?:number}, fetchImpl?:Function, getApiKeyFn?:Function, localFn?:Function, maxUploadBytes?:number}} input
+ * @param {{buffer:Buffer, filename:string, config:{enabled:boolean, provider:string, provider_chain?:string[], local_model?:object, timeoutMs?:number}, localOnly?:boolean, fetchImpl?:Function, getApiKeyFn?:Function, localFn?:Function, maxUploadBytes?:number}} input
  * @returns {Promise<{ok:true, provider, text, durationMs, cost, fallbacks?}|{ok:false, code, message, attempts?}>}
  */
 async function transcribeAudio(input = {}) {
@@ -188,14 +188,22 @@ async function transcribeAudio(input = {}) {
       message: '语音转写未开启（默认关，云调用=付费副作用）。请在 speech-config（speech-config.json）置 enabled=true 并选择 provider 后再试。',
     };
   }
-  const chain = resolveProviderChain(config);
-  if (chain.length === 0) {
+  const resolvedChain = resolveProviderChain(config);
+  if (resolvedChain.length === 0) {
     return {
       ok: false,
       code: 'asr_not_configured',
       message: '未选择语音转写渠道（provider=none）。可选：local（本地 SenseVoice，需先下载模型）/ deepseek（云渠道，key 与对话共用）/ chain（本地优先，失败回退云）。',
     };
   }
+  if (input.localOnly === true && !resolvedChain.includes('local')) {
+    return {
+      ok: false,
+      code: 'local_asr_only_skipped',
+      message: '抢跑转写仅在本地 ASR 渠道可用时执行（不触发云端计费）。',
+    };
+  }
+  const chain = input.localOnly === true ? ['local'] : resolvedChain;
 
   const fallbacks = [];
   const attempts = [];

@@ -202,12 +202,22 @@ module.exports = function mountRuntimeConfig(app) {
         return res.status(400).json({ status: 'error', error: 'mic_audio_empty', message: '麦克风音频为空' });
       }
       const { transcribeMicAudio } = require('../helpers/media/composer-mic-transcribe');
+      const localOnly = req.query.localOnly === '1' || req.query.localOnly === 'true';
       const result = await transcribeMicAudio({
         buffer,
         filename: String(req.query.filename || 'mic.wav'),
         config: speechConfig.getEffectiveConfig(),
+        ...(localOnly ? { localOnly: true } : {}),
       });
       if (!result.ok) {
+        if (localOnly && (
+          result.code === 'local_asr_only_skipped'
+          || result.code === 'local_asr_unavailable'
+          || result.code === 'asr_access_disabled'
+          || result.code === 'asr_not_configured'
+        )) {
+          return res.status(200).json({ status: 'skipped', reason: result.code });
+        }
         return res.status(400).json({ status: 'error', error: result.code, message: result.message });
       }
       return res.json({ status: 'ok', ...result });

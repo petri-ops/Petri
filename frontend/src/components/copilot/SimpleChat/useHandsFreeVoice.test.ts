@@ -134,4 +134,123 @@ describe('useHandsFreeVoice（包 D：免按键监听 + 开口停播 + 自动转
       vi.useRealTimers();
     }
   });
+
+  it('抢跑转写返回 skipped 时，speech_end 静默回退完整 handsfree.wav 上传', async () => {
+    const mocks = installMockAudio();
+    const calls: string[] = [];
+    const fetchMock = vi.fn().mockImplementation((url: string) => {
+      calls.push(url);
+      if (url.includes('localOnly=1')) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ status: 'skipped', reason: 'local_asr_only_skipped' }),
+        });
+      }
+      return Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve({ status: 'ok', text: '回退完整转写' }),
+      });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const onTranscript = vi.fn();
+
+    const { result } = renderHook(() => useHandsFreeVoice({ onTranscript }));
+    await act(async () => {
+      result.current.toggle();
+      await Promise.resolve();
+    });
+
+    // 开口 120ms（3 * 40ms）
+    act(() => {
+      for (let i = 0; i < 3; i += 1) mocks.pushFrame(0.08, 640);
+    });
+    expect(result.current.speaking).toBe(true);
+
+    // 静音 1040ms（26 * 40ms）：触发 early_pause → skipped，再触发 speech_end → handsfree.wav
+    await act(async () => {
+      for (let i = 0; i < 26; i += 1) mocks.pushFrame(0.002, 640);
+      await Promise.resolve();
+      await Promise.resolve();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(calls.length).toBe(2);
+    expect(calls[0]).toContain('localOnly=1');
+    expect(calls[1]).toContain('filename=handsfree.wav');
+    expect(calls[1]).not.toContain('localOnly=1');
+    expect(onTranscript).toHaveBeenCalledWith('回退完整转写');
+    expect(result.current.error).toBeNull();
+    act(() => { result.current.stop(); });
+  });
+
+  it('early_pause 后出现轻声尾词会 abort 抢跑请求，并在 speech_end 上传完整音频', async () => {
+    const mocks = installMockAudio();
+    let earlySignal: AbortSignal | undefined;
+    const calls: string[] = [];
+    const fetchMock = vi.fn().mockImplementation((url: string, init?: RequestInit) => {
+      calls.push(url);
+      if (url.includes('localOnly=1')) {
+        earlySignal = init?.signal ?? undefined;
+        return new Promise(() => { /* keep pending to verify abort */ });
+      }
+      return Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve({ status: 'ok', text: '完整句子' }),
+      });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const onTranscript = vi.fn();
+
+    const { result } = renderHook(() => useHandsFreeVoice({ onTranscript }));
+    await act(async () => {
+      result.current.toggle();
+      await Promise.resolve();
+    });
+
+    // 开口 120ms
+    act(() => {
+      for (let i = 0; i < 3; i += 1) mocks.pushFrame(0.08, 640);
+    });
+    // 静音 320ms（8 * 40ms）→ 触发 early_pause
+    act(() => {
+      for (let i = 0; i < 8; i += 1) mocks.pushFrame(0.002, 640);
+    });
+    expect(earlySignal).toBeDefined();
+    expect(earlySignal?.aborted).toBe(false);
+
+    // 轻声尾词 0.01（低于语音门限 0.012，高于 afterThreshold 0.0066）→ 触发 early_cancel 并 abort
+    act(() => {
+      mocks.pushFrame(0.01, 640);
+    });
+    expect(earlySignal?.aborted).toBe(true);
+
+    // 随后静音 1040ms → 新一次 early_pause（我们忽略其 pending），再 speech_end → 上传完整音频
+    // 为了验证完整上传能直接拿到结果，把后续 localOnly 请求返回 skipped。
+    fetchMock.mockImplementation((url: string) => {
+      calls.push(url);
+      if (url.includes('localOnly=1')) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ status: 'skipped', reason: 'local_asr_only_skipped' }),
+        });
+      }
+      return Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve({ status: 'ok', text: '完整句子' }),
+      });
+    });
+
+    await act(async () => {
+      for (let i = 0; i < 26; i += 1) mocks.pushFrame(0.002, 640);
+      await Promise.resolve();
+      await Promise.resolve();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(calls.some((u) => u.includes('filename=handsfree.wav') && !u.includes('localOnly=1'))).toBe(true);
+    expect(onTranscript).toHaveBeenCalledWith('完整句子');
+    act(() => { result.current.stop(); });
+  });
 });

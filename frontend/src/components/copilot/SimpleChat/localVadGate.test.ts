@@ -80,6 +80,64 @@ describe('LocalVadGate（包 B：自适应能量门限 VAD）', () => {
     expect(cutOff).toBe(true);
     expect(vad.isSpeaking).toBe(false);
   });
+
+  it('noise_escape：稳态底噪持续 750ms 强制收句并抬升底噪基线', () => {
+    const vad = new LocalVadGate({
+      minThreshold: 0.015,
+      startConfirmMs: 40,
+      endSilenceMs: 1000,
+      noiseEscapeMs: 750,
+    });
+    // 强语音开口，记录峰值 0.12
+    expect(vad.processFrame(frame(0.12), 20, false).events).toEqual([]);
+    expect(vad.processFrame(frame(0.12), 20, false).events).toEqual(['speech_start']);
+
+    // 之后持续风扇稳态底噪 0.025（高于阈值 0.015，但 <= 0.12 * 0.32 = 0.0384）
+    const events: string[] = [];
+    let lastNoiseFloor = 0;
+    for (let i = 0; i < 40; i += 1) {
+      const step = vad.processFrame(frame(0.025), 20, false);
+      events.push(...step.events);
+      lastNoiseFloor = step.noiseFloor;
+      if (step.events.includes('speech_end')) break;
+    }
+    expect(events).toEqual(['speech_end']);
+    expect(vad.isSpeaking).toBe(false);
+    expect(lastNoiseFloor).toBeGreaterThanOrEqual(0.025);
+  });
+
+  it('early_pause 与 early_cancel：停顿 300ms 抢跑，轻声尾词取消，再次静音收句', () => {
+    const vad = new LocalVadGate({
+      minThreshold: 0.015,
+      startConfirmMs: 40,
+      endSilenceMs: 1000,
+      earlyPauseMs: 300,
+      initialNoiseFloor: 0.003,
+    });
+    expect(vad.processFrame(frame(0.08), 20, false).events).toEqual([]);
+    expect(vad.processFrame(frame(0.08), 20, false).events).toEqual(['speech_start']);
+
+    // 静音 300ms（15 * 20ms）触发 early_pause
+    const firstPause: string[] = [];
+    for (let i = 0; i < 15; i += 1) {
+      firstPause.push(...vad.processFrame(frame(0.002), 20, false).events);
+    }
+    expect(firstPause).toEqual(['early_pause']);
+    expect(vad.isSpeaking).toBe(true);
+
+    // 轻声尾词 0.01（低于语音门限 0.015，但高于 afterThreshold 0.00825）→ 触发 early_cancel
+    const cancelRes = vad.processFrame(frame(0.01), 20, false);
+    expect(cancelRes.events).toEqual(['early_cancel']);
+    expect(vad.isSpeaking).toBe(true);
+
+    // 随后完全静音 1000ms：先发 early_pause，最后发 speech_end
+    const tailEvents: string[] = [];
+    for (let i = 0; i < 50; i += 1) {
+      tailEvents.push(...vad.processFrame(frame(0.002), 20, false).events);
+    }
+    expect(tailEvents).toEqual(['early_pause', 'speech_end']);
+    expect(vad.isSpeaking).toBe(false);
+  });
 });
 
 describe('voicePlaybackController（包 B：本地停播钩子与异常隔离）', () => {
