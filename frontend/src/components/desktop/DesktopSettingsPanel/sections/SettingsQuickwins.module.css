@@ -234,3 +234,29 @@
   border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-lg);
 }
+
+/* UI-806 — 语音设置页行内控件收敛（复用 .rows/.row，全 token，零裸色值） */
+.speechRowSide {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--petri-space-2);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.speechSelect {
+  min-width: 170px;
+  max-width: 240px;
+}
+
+.speechSpeed {
+  width: 132px;
+}
+
+.speechFoldBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-2);
+  margin-top: var(--petri-space-2);
+}

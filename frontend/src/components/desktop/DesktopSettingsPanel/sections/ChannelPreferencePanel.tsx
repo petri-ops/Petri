@@ -217,32 +217,42 @@ export function ChannelPreferencePanel(): React.ReactElement {
 
   return (
     <div className={`${styles.section ?? ''} petri-settings-section--soft`} data-testid="channel-panel">
-      <div className={styles.body}>
-          <label className={styles.field}>
-            <span>语音模式（二选一：本地离线 / 云端 DeepSeek；同时控制对话朗读与工具）</span>
+      <div className={styles.rows}>
+        <div className={styles.row}>
+          <div className={styles.rowMain}>
+            <span className={styles.rowLabel}>语音模式</span>
+            <span className={styles.rowDesc}>同步用于对话朗读与语音工具</span>
+          </div>
+          <div className={styles.speechRowSide}>
             <select
-              className="petri-select"
+              className={`petri-select ${styles.speechSelect ?? ''}`}
               data-testid="channel-speech-provider"
               value={speech.enabled ? speech.provider : 'none'}
               onChange={(e) => void handleSpeechProvider(e.target.value)}
               aria-label="语音渠道"
             >
-              <option value="local">本地离线（SenseVoice + 本地朗读）</option>
-              <option value="deepseek">云端 DeepSeek（复用对话 API Key，按量计费）</option>
+              <option value="local">本地离线</option>
+              <option value="deepseek">云端 DeepSeek</option>
               <option value="chain">本地优先 → 云端回退</option>
               <option value="none">未开启</option>
             </select>
-          </label>
-          <LocalTtsPreferenceBlock
-            mode={speech.enabled ? speech.provider : 'none'}
-            onSyncDeepseekVoice={(voice) => void handleSpeechVoice(voice)}
-          />
-          {speech.enabled && speech.provider !== 'deepseek' && (
-            <>
-              <label className={styles.field}>
-                <span>ASR 语言</span>
+          </div>
+        </div>
+
+        <LocalTtsPreferenceBlock
+          mode={speech.enabled ? speech.provider : 'none'}
+          onSyncDeepseekVoice={(voice) => void handleSpeechVoice(voice)}
+        />
+
+        {speech.enabled && speech.provider !== 'deepseek' && (
+          <>
+            <div className={styles.row}>
+              <div className={styles.rowMain}>
+                <span className={styles.rowLabel}>ASR 语言</span>
+              </div>
+              <div className={styles.speechRowSide}>
                 <select
-                  className="petri-select"
+                  className={`petri-select ${styles.speechSelect ?? ''}`}
                   data-testid="channel-speech-language"
                   value={speech.local_model?.language || 'auto'}
                   onChange={(e) => void handleLanguage(e.target.value)}
@@ -252,84 +262,111 @@ export function ChannelPreferencePanel(): React.ReactElement {
                     <option key={lang.value} value={lang.value}>{lang.label}</option>
                   ))}
                 </select>
-              </label>
-              <div className={styles.field} data-testid="channel-local-models">
-                <span>本地模型（下载 / 使用中 / 删除）</span>
-                {localModels.length === 0 && <p className="petri-field__hint">暂无可管理的本地模型。</p>}
-                {localModels.map((model) => (
-                  <div key={model.id} className={styles.field} data-testid={`local-model-row-${model.id}`}>
-                    <span>{model.label} · {model.installed ? '已下载（真实落盘）' : '未下载'}</span>
-                    {model.installed ? (
-                      <>
-                        <button
-                          type="button"
-                          className="petri-btn petri-btn--ghost petri-btn--sm"
-                          data-testid={`local-model-use-${model.id}`}
-                          disabled={speech.local_model?.modelId === model.id || busyModel === model.id}
-                          onClick={() => void handleModelUse(model.id)}
-                        >
-                          {speech.local_model?.modelId === model.id ? '使用中' : '设为使用中'}
-                        </button>
-                        <button
-                          type="button"
-                          className="petri-btn petri-btn--ghost petri-btn--sm"
-                          data-testid={`local-model-delete-${model.id}`}
-                          disabled={busyModel === model.id}
-                          onClick={() => void handleModelAction(model.id, 'DELETE')}
-                        >
-                          删除
-                        </button>
-                      </>
-                    ) : (
-                      <button
-                        type="button"
-                        className="petri-btn petri-btn--ghost petri-btn--sm"
-                        data-testid={`local-model-download-${model.id}`}
-                        disabled={busyModel === model.id}
-                        onClick={() => void handleModelAction(model.id, 'POST')}
-                      >
-                        {busyModel === model.id ? '下载中…' : '下载'}
-                      </button>
-                    )}
-                  </div>
-                ))}
               </div>
-              <div className={styles.field} data-testid="channel-whisper-models">
-                <span>Whisper 并列模型（可选，与 SenseVoice 二选一）</span>
-                {whisperModels.length === 0 && <p className="petri-field__hint">暂无可下载的 whisper 模型。</p>}
-                {whisperModels.map((model) => (
-                  <div key={model.id} className={styles.field} data-testid={`whisper-model-row-${model.id}`}>
-                    <span>{model.label} · {model.installed ? '已下载（真实落盘）' : '未下载'}</span>
-                    {model.installed ? (
-                      <>
-                        <button type="button" className="petri-btn petri-btn--ghost petri-btn--sm"
-                          data-testid={`whisper-model-use-${model.id}`}
-                          disabled={speech.local_model?.modelId === model.id || busyModel === model.id}
-                          onClick={() => void handleModelUse(model.id)}>
-                          {speech.local_model?.modelId === model.id ? '使用中' : '设为使用中'}
-                        </button>
-                        <button type="button" className="petri-btn petri-btn--ghost petri-btn--sm"
-                          data-testid={`whisper-model-delete-${model.id}`}
-                          disabled={busyModel === model.id}
-                          onClick={() => void handleWhisperAction(model.id, 'DELETE')}>删除</button>
-                      </>
-                    ) : (
-                      <button type="button" className="petri-btn petri-btn--ghost petri-btn--sm"
-                        data-testid={`whisper-model-download-${model.id}`}
-                        disabled={busyModel === model.id}
-                        onClick={() => void handleWhisperAction(model.id, 'POST')}>
-                        {busyModel === model.id ? '下载中…' : '下载'}
-                      </button>
-                    )}
-                  </div>
-                ))}
+            </div>
+
+            <details className="petri-settings-advanced-details" data-testid="speech-asr-models-fold">
+              <summary>本地模型（SenseVoice · Whisper）</summary>
+              <div className={styles.speechFoldBody}>
+                <div className={styles.rows} data-testid="channel-local-models">
+                  {localModels.length === 0 && <p className="petri-field__hint">暂无可管理的本地模型。</p>}
+                  {localModels.map((model) => (
+                    <div key={model.id} className={styles.row} data-testid={`local-model-row-${model.id}`}>
+                      <div className={styles.rowMain}>
+                        <span className={styles.rowLabel}>{model.label}</span>
+                        <span className={styles.rowDesc}>{model.installed ? (speech.local_model?.modelId === model.id ? '使用中' : '已下载') : '未下载'}</span>
+                      </div>
+                      <div className={styles.speechRowSide}>
+                        {model.installed ? (
+                          <>
+                            <button
+                              type="button"
+                              className="petri-btn petri-btn--ghost petri-btn--sm"
+                              data-testid={`local-model-use-${model.id}`}
+                              disabled={speech.local_model?.modelId === model.id || busyModel === model.id}
+                              onClick={() => void handleModelUse(model.id)}
+                            >
+                              {speech.local_model?.modelId === model.id ? '使用中' : '设为使用中'}
+                            </button>
+                            <button
+                              type="button"
+                              className="petri-btn petri-btn--ghost petri-btn--sm"
+                              data-testid={`local-model-delete-${model.id}`}
+                              disabled={busyModel === model.id}
+                              onClick={() => void handleModelAction(model.id, 'DELETE')}
+                            >
+                              删除
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            className="petri-btn petri-btn--ghost petri-btn--sm"
+                            data-testid={`local-model-download-${model.id}`}
+                            disabled={busyModel === model.id}
+                            onClick={() => void handleModelAction(model.id, 'POST')}
+                          >
+                            {busyModel === model.id ? '下载中…' : '下载'}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className={styles.rows} data-testid="channel-whisper-models">
+                  {whisperModels.length === 0 && <p className="petri-field__hint">暂无可下载的 Whisper 模型。</p>}
+                  {whisperModels.map((model) => (
+                    <div key={model.id} className={styles.row} data-testid={`whisper-model-row-${model.id}`}>
+                      <div className={styles.rowMain}>
+                        <span className={styles.rowLabel}>{model.label}</span>
+                        <span className={styles.rowDesc}>{model.installed ? (speech.local_model?.modelId === model.id ? '使用中' : '已下载') : '未下载'}</span>
+                      </div>
+                      <div className={styles.speechRowSide}>
+                        {model.installed ? (
+                          <>
+                            <button
+                              type="button"
+                              className="petri-btn petri-btn--ghost petri-btn--sm"
+                              data-testid={`whisper-model-use-${model.id}`}
+                              disabled={speech.local_model?.modelId === model.id || busyModel === model.id}
+                              onClick={() => void handleModelUse(model.id)}
+                            >
+                              {speech.local_model?.modelId === model.id ? '使用中' : '设为使用中'}
+                            </button>
+                            <button
+                              type="button"
+                              className="petri-btn petri-btn--ghost petri-btn--sm"
+                              data-testid={`whisper-model-delete-${model.id}`}
+                              disabled={busyModel === model.id}
+                              onClick={() => void handleWhisperAction(model.id, 'DELETE')}
+                            >
+                              删除
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            className="petri-btn petri-btn--ghost petri-btn--sm"
+                            data-testid={`whisper-model-download-${model.id}`}
+                            disabled={busyModel === model.id}
+                            onClick={() => void handleWhisperAction(model.id, 'POST')}
+                          >
+                            {busyModel === model.id ? '下载中…' : '下载'}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="petri-field__hint">
+                  与 SenseVoice 同为本地识别引擎，按需二选一下载；未下载前不会标为使用中。
+                </p>
               </div>
-              <p className="petri-field__hint">
-                模型未落盘前不会标记为「使用中」；auto = 原生多语自动识别（配置透传，不写 native 参数）。whisper 与 SenseVoice 同为本地引擎，二选一下载。
-              </p>
-            </>
-          )}
-          {notice && <p className="petri-field__hint" role="alert">{notice}</p>}
+            </details>
+          </>
+        )}
+
+        {notice && <p className="petri-field__hint" role="alert">{notice}</p>}
       </div>
     </div>
   );

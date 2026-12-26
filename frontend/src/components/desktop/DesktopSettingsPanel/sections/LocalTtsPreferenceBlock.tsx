@@ -214,13 +214,16 @@ export function LocalTtsPreferenceBlock({
       : config.engine;
 
   return (
-    <div className={styles.field} data-testid="local-tts-section">
+    <div className={styles.rows} data-testid="local-tts-section">
       {effectiveEngine === 'deepseek' ? (
-        <>
-          <label className={styles.field}>
-            <span>TTS 声音（stella / tide，同步用于对话朗读与 speak_text 工具）</span>
+        <div className={styles.row}>
+          <div className={styles.rowMain}>
+            <span className={styles.rowLabel}>TTS 声音</span>
+            <span className={styles.rowDesc}>复用 DeepSeek API Key，按字计费</span>
+          </div>
+          <div className={styles.speechRowSide}>
             <select
-              className="petri-select"
+              className={`petri-select ${styles.speechSelect ?? ''}`}
               data-testid="channel-speech-voice"
               value={config.deepseekVoice || 'stella'}
               onChange={(e) => {
@@ -234,56 +237,36 @@ export function LocalTtsPreferenceBlock({
                 <option key={item.id} value={String(item.id)}>{item.label}</option>
               ))}
             </select>
-          </label>
-          <p className="petri-field__hint">
-            复用 设置 → AI 设置 中的 DeepSeek API Key，按字计费；语速由本机播放变速调节（保留音高）。
-          </p>
-        </>
+          </div>
+        </div>
       ) : (
         <>
-          <label className={styles.field}>
-            <span>本地朗读引擎（TTS 声音）</span>
-            <select
-              className="petri-select"
-              data-testid="local-tts-engine"
-              value={effectiveEngine}
-              onChange={(e) => {
-                const val = e.target.value;
-                const engine = val === 'kokoro' ? 'kokoro' : 'system';
-                void savePatch({ engine });
-              }}
-              aria-label="本地朗读引擎"
-            >
-              <option value="kokoro">Kokoro v1.1 自然人声（离线，24kHz{kokoroReady ? '，已下载' : '，需下载'}）</option>
-              <option value="system">macOS 系统朗读（零下载，响应最快）</option>
-            </select>
-          </label>
-
-          {kokoroModel && (
-            <div className={styles.field} data-testid={`local-tts-model-${kokoroModel.id}`}>
-              <span>{kokoroModel.label} · {kokoroModel.installed ? '已下载（真实落盘）' : '未下载'}</span>
-              {kokoroModel.installed ? (
-                <>
-                  <button
-                    type="button"
-                    className="petri-btn petri-btn--ghost petri-btn--sm"
-                    data-testid="local-tts-use-kokoro"
-                    disabled={effectiveEngine === 'kokoro' || busyModel === kokoroModel.id}
-                    onClick={() => void savePatch({ engine: 'kokoro', modelId: kokoroModel.id })}
-                  >
-                    {effectiveEngine === 'kokoro' ? '使用中' : '设为使用中'}
-                  </button>
-                  <button
-                    type="button"
-                    className="petri-btn petri-btn--ghost petri-btn--sm"
-                    data-testid="local-tts-delete-kokoro"
-                    disabled={busyModel === kokoroModel.id}
-                    onClick={() => void handleModelAction(kokoroModel.id, 'DELETE')}
-                  >
-                    删除
-                  </button>
-                </>
-              ) : (
+          <div className={styles.row}>
+            <div className={styles.rowMain}>
+              <span className={styles.rowLabel}>朗读引擎</span>
+              <span className={styles.rowDesc}>
+                {kokoroReady ? 'TTS 声音 · 离线即时切换' : 'TTS 声音 · Kokoro 需先下载'}
+              </span>
+            </div>
+            <div className={styles.speechRowSide}>
+              <select
+                className={`petri-select ${styles.speechSelect ?? ''}`}
+                data-testid="local-tts-engine"
+                value={effectiveEngine}
+                onChange={(e) => {
+                  const engine = e.target.value === 'kokoro' ? 'kokoro' : 'system';
+                  if (engine === 'kokoro' && !kokoroReady) {
+                    setNotice('请先点击右侧「下载」获取 Kokoro 模型');
+                    return;
+                  }
+                  void savePatch({ engine });
+                }}
+                aria-label="本地朗读引擎"
+              >
+                <option value="kokoro">Kokoro v1.1{kokoroReady ? '' : '（未下载）'}</option>
+                <option value="system">macOS 系统朗读</option>
+              </select>
+              {kokoroModel && !kokoroModel.installed && (
                 <button
                   type="button"
                   className="petri-btn petri-btn--ghost petri-btn--sm"
@@ -295,68 +278,107 @@ export function LocalTtsPreferenceBlock({
                 </button>
               )}
             </div>
-          )}
+          </div>
 
-          {effectiveEngine === 'kokoro' ? (
-            <label className={styles.field}>
-              <span>Kokoro 音色</span>
-              <select
-                className="petri-select"
-                data-testid="local-tts-speaker"
-                value={String(config.speakerId)}
-                onChange={(e) => void savePatch({ speakerId: Number(e.target.value) })}
-                aria-label="Kokoro 音色"
-              >
-                {kokoroSpeakers.map((spk) => (
-                  <option key={spk.id} value={String(spk.id)}>{spk.label}</option>
-                ))}
-              </select>
-            </label>
-          ) : (
-            <label className={styles.field}>
-              <span>系统音色</span>
-              <select
-                className="petri-select"
-                data-testid="local-tts-system-voice"
-                value={config.systemVoice}
-                onChange={(e) => void savePatch({ systemVoice: e.target.value })}
-                aria-label="系统音色"
-              >
-                {systemVoices.map((item) => (
-                  <option key={item.id} value={String(item.id)}>{item.label}</option>
-                ))}
-              </select>
-            </label>
-          )}
-
+          <div className={styles.row}>
+            <div className={styles.rowMain}>
+              <span className={styles.rowLabel}>{effectiveEngine === 'kokoro' ? 'Kokoro 音色' : '系统音色'}</span>
+            </div>
+            <div className={styles.speechRowSide}>
+              {effectiveEngine === 'kokoro' ? (
+                <select
+                  className={`petri-select ${styles.speechSelect ?? ''}`}
+                  data-testid="local-tts-speaker"
+                  value={String(config.speakerId)}
+                  onChange={(e) => void savePatch({ speakerId: Number(e.target.value) })}
+                  aria-label="Kokoro 音色"
+                >
+                  {kokoroSpeakers.map((spk) => (
+                    <option key={spk.id} value={String(spk.id)}>{spk.label}</option>
+                  ))}
+                </select>
+              ) : (
+                <select
+                  className={`petri-select ${styles.speechSelect ?? ''}`}
+                  data-testid="local-tts-system-voice"
+                  value={config.systemVoice}
+                  onChange={(e) => void savePatch({ systemVoice: e.target.value })}
+                  aria-label="系统音色"
+                >
+                  {systemVoices.map((item) => (
+                    <option key={item.id} value={String(item.id)}>{item.label}</option>
+                  ))}
+                </select>
+              )}
+            </div>
+          </div>
         </>
       )}
 
-      <label className={styles.field}>
-        <span>朗读语速（{config.speed.toFixed(2)}×）</span>
-        <input
-          type="range"
-          min={0.7}
-          max={1.5}
-          step={0.05}
-          value={config.speed}
-          data-testid="local-tts-speed"
-          aria-label="朗读语速"
-          onChange={(e) => void savePatch({ speed: Number(e.target.value) })}
-        />
-      </label>
-
-      <div className={styles.field}>
-        <button
-          type="button"
-          className="petri-btn petri-btn--ghost petri-btn--sm"
-          data-testid="local-tts-preview"
-          disabled={previewBusy}
-          onClick={() => void handlePreview()}
-        >
-          {previewBusy ? '生成中…' : '试听'}
-        </button>
+      <div className={styles.row}>
+        <div className={styles.rowMain}>
+          <span className={styles.rowLabel}>朗读语速（{config.speed.toFixed(2)}×）</span>
+          {effectiveEngine === 'deepseek' && (
+            <span className={styles.rowDesc}>本机保音高变速</span>
+          )}
+        </div>
+        <div className={styles.speechRowSide}>
+          <input
+            type="range"
+            className={styles.speechSpeed}
+            min={0.7}
+            max={1.5}
+            step={0.05}
+            value={config.speed}
+            data-testid="local-tts-speed"
+            aria-label="朗读语速"
+            onChange={(e) => void savePatch({ speed: Number(e.target.value) })}
+          />
+          <button
+            type="button"
+            className="petri-btn petri-btn--ghost petri-btn--sm"
+            data-testid="local-tts-preview"
+            disabled={previewBusy}
+            onClick={() => void handlePreview()}
+          >
+            {previewBusy ? '生成中…' : '试听'}
+          </button>
+        </div>
       </div>
+
+      {effectiveEngine !== 'deepseek' && kokoroModel?.installed && (
+        <details className="petri-settings-advanced-details" data-testid="local-tts-model-fold">
+          <summary>朗读模型管理（Kokoro v1.1 · 已下载）</summary>
+          <div className={styles.speechFoldBody}>
+            <div className={styles.row} data-testid={`local-tts-model-${kokoroModel.id}`}>
+              <div className={styles.rowMain}>
+                <span className={styles.rowLabel}>{kokoroModel.label}</span>
+                <span className={styles.rowDesc}>{effectiveEngine === 'kokoro' ? '使用中' : '已下载'}</span>
+              </div>
+              <div className={styles.speechRowSide}>
+                <button
+                  type="button"
+                  className="petri-btn petri-btn--ghost petri-btn--sm"
+                  data-testid="local-tts-use-kokoro"
+                  disabled={effectiveEngine === 'kokoro' || busyModel === kokoroModel.id}
+                  onClick={() => void savePatch({ engine: 'kokoro', modelId: kokoroModel.id })}
+                >
+                  {effectiveEngine === 'kokoro' ? '使用中' : '设为使用中'}
+                </button>
+                <button
+                  type="button"
+                  className="petri-btn petri-btn--ghost petri-btn--sm"
+                  data-testid="local-tts-delete-kokoro"
+                  disabled={busyModel === kokoroModel.id}
+                  onClick={() => void handleModelAction(kokoroModel.id, 'DELETE')}
+                >
+                  删除
+                </button>
+              </div>
+            </div>
+          </div>
+        </details>
+      )}
 
       {notice && <p className="petri-field__hint" role="alert">{notice}</p>}
     </div>
