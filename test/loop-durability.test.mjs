@@ -169,3 +169,106 @@ test('P0-2 context-budget-step：摘要调用透传 profileId 与 baseUrl', asyn
   });
   assert.deepEqual(capturedOptions, { profileId: 'prof_local_1', baseUrl: 'http://127.0.0.1:11434/v1' });
 });
+
+test('Step 2 saveContextCheckpoint 跨项目复用 checkpointId 与 loop-ledger 事务/幂等防御', () => {
+  const { db, ledger, cleanup } = makeTempLedgerDb();
+  try {
+    db.exec(`CREATE TABLE IF NOT EXISTS loop_actions (
+      action_id TEXT PRIMARY KEY,
+      action_key TEXT NOT NULL UNIQUE,
+      iteration_id TEXT,
+      loop_run_id TEXT NOT NULL,
+      sequence INTEGER NOT NULL,
+      action_type TEXT NOT NULL,
+      tool_id TEXT,
+      inputs_json TEXT,
+      params_json TEXT,
+      expected_artifact_kinds_json TEXT,
+      attempt INTEGER NOT NULL DEFAULT 1,
+      hash TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    )`);
+    db.exec(`CREATE TABLE IF NOT EXISTS loop_decisions (
+      decision_id TEXT PRIMARY KEY,
+      iteration_id TEXT NOT NULL,
+      loop_run_id TEXT NOT NULL,
+      decision TEXT NOT NULL,
+      decision_reason_code TEXT NOT NULL,
+      confidence REAL,
+      notes TEXT,
+      hash TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    )`);
+
+    // 1. Cross-project checkpointId reuse must throw semantic context_checkpoint_immutable instead of raw SQLite UNIQUE
+    ledger.saveContextCheckpoint({
+      checkpointId: 'cp_cross',
+      projectId: 'proj_1',
+      conversationId: 'conv_1',
+      sourceDigest: 'digest_same',
+      createdAt: '2026-12-26T00:00:00.000Z',
+    });
+    assert.throws(() => ledger.saveContextCheckpoint({
+      checkpointId: 'cp_cross',
+      projectId: 'proj_2',
+      conversationId: 'conv_1',
+      sourceDigest: 'digest_same',
+      createdAt: '2026-12-26T00:00:01.000Z',
+    }), /context_checkpoint_immutable/);
+
+    // 2. persistLoopAction duplicate actionKey & tampered hash immutability + transactional wrapper
+    const act1 = ledger.persistLoopAction({
+      actionId: 'act_1',
+      actionKey: 'key_1',
+      iterationId: 'iter_1',
+      loopRunId: 'run_1',
+      sequence: 1,
+      actionType: 'tool_call',
+      toolId: 'workspace_read',
+      hash: 'h1',
+    });
+    assert.equal(act1.actionId, 'act_1');
+    assert.throws(() => ledger.persistLoopAction({
+      actionId: 'act_2',
+      actionKey: 'key_1',
+      iterationId: 'iter_1',
+      loopRunId: 'run_1',
+      sequence: 1,
+      actionType: 'tool_call',
+      hash: 'h2',
+    }), /loop_action_duplicate_action_key/);
+    assert.throws(() => ledger.persistLoopAction({
+      actionId: 'act_1',
+      actionKey: 'key_1',
+      iterationId: 'iter_1',
+      loopRunId: 'run_1',
+      sequence: 1,
+      actionType: 'tool_call',
+      hash: 'tampered',
+    }), /loop_action_immutable/);
+
+    // 3. persistLoopDecision without explicit hash generates stable non-null hash
+    const dec = ledger.persistLoopDecision({
+      iterationId: 'iter_1',
+      loopRunId: 'run_1',
+      decision: 'continue',
+      decisionReasonCode: 'progress_ok',
+    });
+    assert.ok(dec && typeof dec.hash === 'string' && dec.hash.length > 0);
+
+    const src = fs.readFileSync(path.join(ROOT, 'server/db/loop-ledger.js'), 'utf8');
+    assert.match(src, /function persistLoopAction[\s\S]{0,400}db\.transaction/);
+    assert.match(src, /function persistLoopEvidence[\s\S]{0,400}db\.transaction/);
+    assert.match(src, /function persistLoopDecision[\s\S]{0,700}db\.transaction/);
+    assert.match(src, /function persistLoopSnapshot[\s\S]{0,400}db\.transaction/);
+  } finally {
+    cleanup();
+  }
+});
+
+test('Step 2 ai-chat 路由接入 buildSystemPromptParts + assembleMessages 保静态前缀缓存', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'server/routes/ai-chat.js'), 'utf8');
+  assert.match(src, /buildSystemPromptParts/);
+  assert.match(src, /assembleMessages\(/);
+  assert.doesNotMatch(src, /const fullMessages\s*=\s*\[\{\s*role:\s*'system',\s*content:\s*systemPrompt\s*\}/);
+});

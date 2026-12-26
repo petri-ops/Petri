@@ -9,7 +9,15 @@ function saveContextCheckpoint(checkpoint) {
   }
   const tx = db.transaction(() => {
     const existing = getContextCheckpoint(checkpoint.checkpointId);
-    if (existing && existing.sourceDigest !== checkpoint.sourceDigest) throw new Error('context_checkpoint_immutable');
+    if (
+      existing && (
+        existing.sourceDigest !== checkpoint.sourceDigest
+        || existing.projectId !== checkpoint.projectId
+        || existing.conversationId !== checkpoint.conversationId
+      )
+    ) {
+      throw new Error('context_checkpoint_immutable');
+    }
     db.prepare(`
       INSERT INTO context_checkpoints(
         checkpoint_id, project_id, conversation_id, source_digest,
@@ -33,7 +41,7 @@ function saveContextCheckpoint(checkpoint) {
       WHERE project_id=? AND conversation_id=? AND source_digest=?
     `).get(checkpoint.projectId, checkpoint.conversationId, checkpoint.sourceDigest));
   });
-  return tx();
+  return tx.immediate();
 }
 
 function parseContextCheckpointRow(row) {
@@ -403,33 +411,40 @@ function persistLoopAction(action) {
   if (!action?.actionId || !action?.actionKey || !action?.hash) {
     throw new Error('loop_action_persistence_fields_required');
   }
-  const existing = db.prepare('SELECT action_id FROM loop_actions WHERE action_key=?').get(action.actionKey);
-  if (existing && existing.action_id !== action.actionId) {
-    throw new Error('loop_action_duplicate_action_key');
-  }
-  db.prepare(`
-    INSERT INTO loop_actions(
-      action_id, action_key, iteration_id, loop_run_id, sequence,
-      action_type, tool_id, inputs_json, params_json,
-      expected_artifact_kinds_json, attempt, hash, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(action_id) DO NOTHING
-  `).run(
-    action.actionId,
-    action.actionKey,
-    action.iterationId || null,
-    action.loopRunId,
-    action.sequence,
-    action.actionType,
-    action.toolId || null,
-    JSON.stringify(action.inputs || null),
-    JSON.stringify(action.params || null),
-    JSON.stringify(action.expectedArtifactKinds || []),
-    action.attempt || 1,
-    action.hash,
-    action.createdAt || new Date().toISOString(),
-  );
-  return getLoopAction(action.actionId);
+  const tx = db.transaction(() => {
+    const existing = db.prepare('SELECT action_id FROM loop_actions WHERE action_key=?').get(action.actionKey);
+    if (existing && existing.action_id !== action.actionId) {
+      throw new Error('loop_action_duplicate_action_key');
+    }
+    const existingById = db.prepare('SELECT action_key, hash FROM loop_actions WHERE action_id=?').get(action.actionId);
+    if (existingById && (existingById.action_key !== action.actionKey || existingById.hash !== action.hash)) {
+      throw new Error('loop_action_immutable');
+    }
+    db.prepare(`
+      INSERT INTO loop_actions(
+        action_id, action_key, iteration_id, loop_run_id, sequence,
+        action_type, tool_id, inputs_json, params_json,
+        expected_artifact_kinds_json, attempt, hash, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(action_id) DO NOTHING
+    `).run(
+      action.actionId,
+      action.actionKey,
+      action.iterationId || null,
+      action.loopRunId,
+      action.sequence,
+      action.actionType,
+      action.toolId || null,
+      JSON.stringify(action.inputs || null),
+      JSON.stringify(action.params || null),
+      JSON.stringify(action.expectedArtifactKinds || []),
+      action.attempt || 1,
+      action.hash,
+      action.createdAt || new Date().toISOString(),
+    );
+    return getLoopAction(action.actionId);
+  });
+  return tx.immediate();
 }
 
 function getLoopAction(actionId) {
@@ -468,24 +483,27 @@ function persistLoopEvidence(evidence) {
   if (!evidence?.evidenceId || !evidence?.hash || !evidence?.loopRunId) {
     throw new Error('loop_evidence_persistence_fields_required');
   }
-  db.prepare(`
-    INSERT INTO loop_evidence(
-      evidence_id, loop_run_id, iteration_id, kind, ref,
-      summary_digest, parent_evidence_hash, hash, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(evidence_id) DO NOTHING
-  `).run(
-    evidence.evidenceId,
-    evidence.loopRunId,
-    evidence.iterationId || null,
-    evidence.kind,
-    evidence.ref,
-    evidence.summaryDigest || null,
-    evidence.parentEvidenceHash || null,
-    evidence.hash,
-    evidence.createdAt || new Date().toISOString(),
-  );
-  return getLoopEvidence(evidence.evidenceId);
+  const tx = db.transaction(() => {
+    db.prepare(`
+      INSERT INTO loop_evidence(
+        evidence_id, loop_run_id, iteration_id, kind, ref,
+        summary_digest, parent_evidence_hash, hash, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(evidence_id) DO NOTHING
+    `).run(
+      evidence.evidenceId,
+      evidence.loopRunId,
+      evidence.iterationId || null,
+      evidence.kind,
+      evidence.ref,
+      evidence.summaryDigest || null,
+      evidence.parentEvidenceHash || null,
+      evidence.hash,
+      evidence.createdAt || new Date().toISOString(),
+    );
+    return getLoopEvidence(evidence.evidenceId);
+  });
+  return tx.immediate();
 }
 
 function getLoopEvidence(evidenceId) {
@@ -524,28 +542,37 @@ function listLoopEvidence(loopRunId, { limit = 100 } = {}) {
 }
 
 function persistLoopDecision(decision) {
-  if (!decision?.iterationId || !decision?.decision || !decision?.decisionReasonCode) {
+  if (!decision?.iterationId || !decision?.loopRunId || !decision?.decision || !decision?.decisionReasonCode) {
     throw new Error('loop_decision_persistence_fields_required');
   }
   const decisionId = decision.decisionId || `dec_${decision.iterationId}`;
-  db.prepare(`
-    INSERT INTO loop_decisions(
-      decision_id, iteration_id, loop_run_id, decision,
-      decision_reason_code, confidence, notes, hash, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(decision_id) DO NOTHING
-  `).run(
-    decisionId,
-    decision.iterationId,
-    decision.loopRunId,
-    decision.decision,
-    decision.decisionReasonCode,
-    decision.confidence ?? null,
-    decision.notes || null,
-    decision.hash || null,
-    decision.createdAt || new Date().toISOString(),
-  );
-  return getLoopDecision(decisionId);
+  const decisionHash = decision.hash || require('../../vendor/kernel/loop/loop-contract.js').stableHash({
+    decision: decision.decision,
+    decisionReasonCode: decision.decisionReasonCode,
+    confidence: decision.confidence ?? null,
+    notes: decision.notes || null,
+  });
+  const tx = db.transaction(() => {
+    db.prepare(`
+      INSERT INTO loop_decisions(
+        decision_id, iteration_id, loop_run_id, decision,
+        decision_reason_code, confidence, notes, hash, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(decision_id) DO NOTHING
+    `).run(
+      decisionId,
+      decision.iterationId,
+      decision.loopRunId,
+      decision.decision,
+      decision.decisionReasonCode,
+      decision.confidence ?? null,
+      decision.notes || null,
+      decisionHash,
+      decision.createdAt || new Date().toISOString(),
+    );
+    return getLoopDecision(decisionId);
+  });
+  return tx.immediate();
 }
 
 function getLoopDecision(decisionId) {
@@ -569,20 +596,23 @@ function persistLoopSnapshot(snapshot) {
   if (!snapshot?.snapshotId || !snapshot?.loopRunId || !snapshot?.sourceHash) {
     throw new Error('loop_snapshot_persistence_fields_required');
   }
-  db.prepare(`
-    INSERT INTO loop_state_snapshots(
-      snapshot_id, loop_run_id, sequence_at, snapshot_json, source_hash, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?)
-    ON CONFLICT(snapshot_id) DO NOTHING
-  `).run(
-    snapshot.snapshotId,
-    snapshot.loopRunId,
-    snapshot.sequenceAt,
-    JSON.stringify(snapshot.payload || {}),
-    snapshot.sourceHash,
-    snapshot.createdAt || new Date().toISOString(),
-  );
-  return getLoopSnapshot(snapshot.snapshotId);
+  const tx = db.transaction(() => {
+    db.prepare(`
+      INSERT INTO loop_state_snapshots(
+        snapshot_id, loop_run_id, sequence_at, snapshot_json, source_hash, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?)
+      ON CONFLICT(snapshot_id) DO NOTHING
+    `).run(
+      snapshot.snapshotId,
+      snapshot.loopRunId,
+      snapshot.sequenceAt,
+      JSON.stringify(snapshot.payload || {}),
+      snapshot.sourceHash,
+      snapshot.createdAt || new Date().toISOString(),
+    );
+    return getLoopSnapshot(snapshot.snapshotId);
+  });
+  return tx.immediate();
 }
 
 function getLoopSnapshot(snapshotId) {

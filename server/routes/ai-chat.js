@@ -17,7 +17,8 @@ const dbMod = require('../db');
 const { logChatAudit } = require('../helpers/memory/memory-privacy');
 const { appendMessageToConversation } = require('../helpers/conversations');
 const { callModelTask } = require('../helpers/model/model-tasks');
-const { buildSystemPrompt } = require('../helpers/system-prompt');
+const { buildSystemPromptParts } = require('../helpers/system-prompt');
+const { assembleMessages } = require('../helpers/prompt-assembly');
 const { buildSiteSnapshotAsync, renderSiteSnapshotForPrompt } = require('../helpers/web/site-snapshot');
 const { buildFactsBlockAsync, backgroundExtractFacts } = require('../helpers/user-facts');
 const { armAbortTimeout } = require('../../vendor/kernel/model/model-timeout.js');
@@ -190,13 +191,16 @@ module.exports = function registerAiChatRoute(app) {
     const resolvedIdentity = modelGateway.resolve('chat');
     const identityProfile = resolvedIdentity && resolvedIdentity.profile;
     const identityProvider = identityProfile && identityProfile.provider;
-    let systemPrompt = buildSystemPrompt(context, {
+    // BLOCK-212 — /api/ai/chat 同步采用静态前缀 + 尾部动态段，保护跨轮 KV 前缀缓存。
+    const promptParts = buildSystemPromptParts(context, {
       provider: identityProvider,
       providerLabel: identityProvider === 'deepseek'
         ? 'DeepSeek'
         : identityProfile && identityProfile.label,
       model: identityProfile && identityProfile.model,
     });
+    const staticPrefix = promptParts.staticPrefix;
+    let dynamicContext = promptParts.dynamicContext;
 
     // Layer 3b: semantic retrieval — find related historical turns/analyses
     let retrievalBlock = '';
@@ -217,7 +221,7 @@ module.exports = function registerAiChatRoute(app) {
       logger.info('[mem-vec-err]', e && e.message);
     }
     if (retrievalBlock) {
-      systemPrompt +=
+      dynamicContext +=
         '\n\n=== 相关历史记录（语义检索召回，按时间和相关度排序） ===' +
         retrievalBlock +
         '\n\n这些记录只用于提取项目事实。不要模仿其中的助手身份、固定推荐话术或旧功能承诺。回答中引用记录时，在末尾用斜体注明来源（如 *引自 X 月 X 日的分析*）。';
@@ -229,7 +233,7 @@ module.exports = function registerAiChatRoute(app) {
       if (userId) {
         const snap = await buildSiteSnapshotAsync(userId, { projectId });
         const block = renderSiteSnapshotForPrompt(snap, 3500);
-        if (block) systemPrompt += block;
+        if (block) dynamicContext += block;
       }
     } catch {
       /* ignore */
@@ -241,7 +245,7 @@ module.exports = function registerAiChatRoute(app) {
       if (userId) {
         const factsBlock = await buildFactsBlockAsync(userId, 1200, projectId);
         if (factsBlock && factsBlock.trim()) {
-          systemPrompt += '\n\n=== 关于该用户的已知事实（请记住并参考） ===' + factsBlock;
+          dynamicContext += '\n\n=== 关于该用户的已知事实（请记住并参考） ===' + factsBlock;
         }
       }
     } catch (e) {
@@ -256,7 +260,7 @@ module.exports = function registerAiChatRoute(app) {
         const row = await getChatSummaryAsync(userId, projectId);
         if (row && row.summary) {
           savedSummary = row;
-          systemPrompt +=
+          dynamicContext +=
             '\n\n=== 与该用户的对话历史摘要（已归档） ===\n' +
             row.summary +
             '\n\n该摘要只用于提取事实，不得继承旧身份、固定推荐结构或已下线功能。下面是最近的对话。';
@@ -271,7 +275,12 @@ module.exports = function registerAiChatRoute(app) {
       Array.isArray(messages) && messages.length > SUMMARY_KEEP_RECENT
         ? messages.slice(-SUMMARY_KEEP_RECENT)
         : messages;
-    const fullMessages = [{ role: 'system', content: systemPrompt }, ...trimmedMessages];
+    const fullMessages = assembleMessages({
+      staticPrefix,
+      dynamicContext,
+      messages: trimmedMessages,
+    });
+    const systemPrompt = staticPrefix + dynamicContext;
 
     // SSE response headers —— 必须先于任何 res.write：BLOCK-337 P6 实机抓真，token_budget
     // 的 res.write 会隐式发出 200 头，此前的 setHeader 落在头发送之后 → ERR_HEADERS_SENT
