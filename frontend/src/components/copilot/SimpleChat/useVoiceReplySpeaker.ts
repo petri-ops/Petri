@@ -58,7 +58,7 @@ export interface UseVoiceReplySpeakerOptions {
 }
 
 interface PrefetchedItem {
-  promise: Promise<Blob | null>;
+  promise: Promise<{ blob: Blob; playbackRate: number } | null>;
   ctrl: AbortController;
 }
 
@@ -141,7 +141,13 @@ export function useVoiceReplySpeaker({
         }
         const blob = await res.blob();
         if (ctrl.signal.aborted || abortedRef.current || blob.size <= 44) return null;
-        return blob;
+        // DeepSeek REST 接口无服务端语速参数；仅云端返回时按 X-Petri-Tts-Speed 本机保音高变速。
+        const provider = res.headers?.get?.('X-Petri-Tts-Provider');
+        const rawSpeed = Number(res.headers?.get?.('X-Petri-Tts-Speed'));
+        const playbackRate = provider === 'deepseek' && Number.isFinite(rawSpeed)
+          ? Math.min(1.5, Math.max(0.7, rawSpeed))
+          : 1;
+        return { blob, playbackRate };
       })
       .catch(() => null)
       .finally(() => {
@@ -178,16 +184,20 @@ export function useVoiceReplySpeaker({
         fillPrefetch.current(activeVoiceRef.current, currentRunKey);
         const item = prefetchedRef.current.shift();
         if (!item) break;
-        const blob = await item.promise;
+        const result = await item.promise;
         if (abortedRef.current || item.ctrl.signal.aborted) break;
-        if (!blob || blob.size <= 44) continue;
+        if (!result || result.blob.size <= 44) continue;
 
         // 本句开始播放前再补一次预取，让下一句在本句播放期间并行合成完成。
         fillPrefetch.current(activeVoiceRef.current, currentRunKey);
 
-        const url = URL.createObjectURL(blob);
+        const url = URL.createObjectURL(result.blob);
         blobUrlRef.current = url;
         const audio = new Audio(url);
+        if (result.playbackRate !== 1) {
+          audio.preservesPitch = true;
+          audio.playbackRate = result.playbackRate;
+        }
         audioRef.current = audio;
 
         await new Promise<void>((resolve) => {

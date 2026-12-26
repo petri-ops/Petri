@@ -52,4 +52,42 @@ describe('LocalTtsPreferenceBlock（UI-803 本地自然人声与语速设置）'
       expect(typeof lastBody === 'string' ? lastBody : '').toContain('1.25');
     });
   });
+
+  it('UI-805：云端 DeepSeek 模式下同样展示朗读语速滑块并实时保存', async () => {
+    const fetchMock = vi.fn().mockImplementation((url: string, init?: RequestInit) => {
+      if (url.includes('/speech/local-tts-config') && init?.method === 'PUT') {
+        const body = JSON.parse(typeof init.body === 'string' ? init.body : '{}') as Record<string, unknown>;
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({
+            status: 'ok',
+            config: { engine: 'deepseek', modelId: 'kokoro-int8-multi-lang-v1_1', speakerId: 3, speed: 1.05, systemVoice: 'Tingting', deepseekVoice: 'stella', ...body },
+          }),
+        });
+      }
+      return Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve({
+          status: 'ok',
+          config: { engine: 'deepseek', modelId: 'kokoro-int8-multi-lang-v1_1', speakerId: 3, speed: 1.05, systemVoice: 'Tingting', deepseekVoice: 'stella' },
+          models: [{ id: 'kokoro-int8-multi-lang-v1_1', label: 'Kokoro v1.1', installed: true }],
+          deepseekVoices: [{ id: 'stella', label: 'stella（女声）' }, { id: 'tide', label: 'tide（男声）' }],
+        }),
+      });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<LocalTtsPreferenceBlock mode="deepseek" />);
+    await waitFor(() => {
+      expect(screen.getByTestId('channel-speech-voice')).toBeTruthy();
+      expect(screen.getByTestId('local-tts-speed')).toBeTruthy();
+    });
+
+    fireEvent.change(screen.getByTestId('local-tts-speed'), { target: { value: '1.3' } });
+    await waitFor(() => {
+      const putCalls = fetchMock.mock.calls.filter(([, init]) => (init as RequestInit | undefined)?.method === 'PUT');
+      const lastBody = (putCalls.at(-1)?.[1] as RequestInit | undefined)?.body;
+      expect(typeof lastBody === 'string' ? lastBody : '').toContain('1.3');
+    });
+  });
 });

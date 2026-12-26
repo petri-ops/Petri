@@ -307,7 +307,7 @@ async function synthesizeSpeechAuto(input = {}) {
     const synthFn = typeof input.synthesizeSpeechFn === 'function'
       ? input.synthesizeSpeechFn
       : require('./tts-provider').synthesizeSpeech;
-    return synthFn({
+    const result = await synthFn({
       text: input.text,
       voiceId: deepseekVoice,
       format: 'wav',
@@ -320,6 +320,7 @@ async function synthesizeSpeechAuto(input = {}) {
         timeoutMs: 25_000,
       },
     });
+    return result && result.ok ? { ...result, speed } : result;
   }
   if (cfg.engine === 'kokoro') {
     const resolved = resolveLocalTtsModel(cfg.modelId);

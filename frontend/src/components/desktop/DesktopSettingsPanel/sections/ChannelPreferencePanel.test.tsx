@@ -53,7 +53,7 @@ describe('item 40 语音独立分区四块（v2 视觉稿；无外层折叠）',
     render(<ChannelPreferencePanel />);
     await waitFor(() => expect(screen.getByTestId('channel-speech-language')).toBeTruthy());
     const panel = screen.getByTestId('channel-panel');
-    for (const text of ['语音渠道', 'ASR 语言', '本地模型', 'Whisper', 'TTS 声音']) {
+    for (const text of ['语音模式', 'ASR 语言', '本地模型', 'Whisper', 'TTS 声音']) {
       expect(panel.textContent).toContain(text);
     }
     expect(screen.queryByTestId('channel-search-provider')).toBeNull();

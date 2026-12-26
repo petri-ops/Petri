@@ -284,6 +284,9 @@ module.exports = function mountRuntimeConfig(app) {
       }
       res.setHeader('Content-Type', 'audio/wav');
       res.setHeader('X-Petri-Tts-Provider', result.provider);
+      if (result.speed != null && Number.isFinite(Number(result.speed))) {
+        res.setHeader('X-Petri-Tts-Speed', String(result.speed));
+      }
       res.setHeader('Cache-Control', 'no-store');
       return res.send(result.audio);
     } catch (error) {

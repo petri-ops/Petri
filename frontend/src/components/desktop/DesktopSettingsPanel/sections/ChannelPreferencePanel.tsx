@@ -136,7 +136,18 @@ export function ChannelPreferencePanel(): React.ReactElement {
     const enabled = next !== 'none';
     setSpeech({ ...speech, enabled, provider: next });
     const ok = await put('/speech-access', enabled ? { enabled: true, provider: next } : { enabled: false });
-    if (!ok) setSpeech(prev);
+    if (!ok) {
+      setSpeech(prev);
+      return;
+    }
+    if (next === 'deepseek' || next === 'local' || next === 'chain') {
+      void fetchWithTimeout(`${getPlatformApiPrefix()}/speech/local-tts-config`, {
+        timeoutMs: 15_000,
+        method: 'PUT',
+        headers: { 'content-type': 'application/json', ...authHeader() },
+        body: JSON.stringify({ engine: next === 'deepseek' ? 'deepseek' : 'kokoro' }),
+      }).catch(() => {});
+    }
   }
 
   async function handleLanguage(next: string) {
@@ -208,7 +219,7 @@ export function ChannelPreferencePanel(): React.ReactElement {
     <div className={`${styles.section ?? ''} petri-settings-section--soft`} data-testid="channel-panel">
       <div className={styles.body}>
           <label className={styles.field}>
-            <span>语音渠道（ASR 转写 / TTS 朗读）</span>
+            <span>语音模式（二选一：本地离线 / 云端 DeepSeek；同时控制对话朗读与工具）</span>
             <select
               className="petri-select"
               data-testid="channel-speech-provider"
@@ -216,12 +227,16 @@ export function ChannelPreferencePanel(): React.ReactElement {
               onChange={(e) => void handleSpeechProvider(e.target.value)}
               aria-label="语音渠道"
             >
-              <option value="none">未开启（默认）</option>
-              <option value="local">本地 SenseVoice（离线，需先下载模型）</option>
-              <option value="deepseek">DeepSeek 语音（云渠道，Key 与对话共用）</option>
+              <option value="local">本地离线（SenseVoice + 本地朗读）</option>
+              <option value="deepseek">云端 DeepSeek（复用对话 API Key，按量计费）</option>
               <option value="chain">本地优先 → 云端回退</option>
+              <option value="none">未开启</option>
             </select>
           </label>
+          <LocalTtsPreferenceBlock
+            mode={speech.enabled ? speech.provider : 'none'}
+            onSyncDeepseekVoice={(voice) => void handleSpeechVoice(voice)}
+          />
           {speech.enabled && speech.provider !== 'deepseek' && (
             <>
               <label className={styles.field}>
@@ -314,25 +329,6 @@ export function ChannelPreferencePanel(): React.ReactElement {
               </p>
             </>
           )}
-          {speech.enabled && (
-            <label className={styles.field}>
-              <span>TTS 声音（Agent 工具 speak_text 用；对话朗读请在下方切换并试听）</span>
-              <select
-                className="petri-select"
-                data-testid="channel-speech-voice"
-                value={speech.ttsVoice}
-                onChange={(e) => void handleSpeechVoice(e.target.value)}
-                aria-label="TTS 声音"
-              >
-                <option value="stella">stella（女声）</option>
-                <option value="tide">tide（男声）</option>
-              </select>
-            </label>
-          )}
-          <p className="petri-field__hint">
-            开启后 agent 可用 transcribe_audio（工作区音频转写）与 speak_text（文本朗读，产物落 .petri/audio/）。
-          </p>
-          <LocalTtsPreferenceBlock />
           {notice && <p className="petri-field__hint" role="alert">{notice}</p>}
       </div>
     </div>

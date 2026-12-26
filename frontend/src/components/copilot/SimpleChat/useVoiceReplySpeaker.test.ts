@@ -212,4 +212,49 @@ describe('useVoiceReplySpeaker（第 2A 步：按句朗读与开口停播）', (
     expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(2);
     act(() => { stopVoicePlayback(); });
   });
+
+  it('UI-805：云端 DeepSeek 返回时按 X-Petri-Tts-Speed 启用保音高 playbackRate 变速', async () => {
+    const audioInstances: Array<{ playbackRate: number; preservesPitch: boolean; onended: (() => void) | null }> = [];
+    class FakeAudio {
+      currentTime = 0;
+      playbackRate = 1;
+      preservesPitch = false;
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      constructor() {
+        audioInstances.push(this);
+      }
+      play = vi.fn().mockResolvedValue(undefined);
+      pause = vi.fn();
+    }
+    const headers = new Headers({
+      'X-Petri-Tts-Provider': 'deepseek',
+      'X-Petri-Tts-Speed': '1.3',
+    });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      headers,
+      blob: () => Promise.resolve(new Blob([new Uint8Array(128)], { type: 'audio/wav' })),
+    }));
+    vi.stubGlobal('Audio', FakeAudio);
+    vi.stubGlobal('URL', {
+      createObjectURL: vi.fn(() => 'blob:mock-tts'),
+      revokeObjectURL: vi.fn(),
+    });
+
+    renderHook(() => useVoiceReplySpeaker({
+      enabled: true,
+      runKey: 'c1:u7',
+      text: '云端语速测试。',
+      streaming: true,
+    }));
+
+    for (let i = 0; i < 6; i += 1) {
+      await act(async () => { await Promise.resolve(); });
+    }
+    expect(audioInstances).toHaveLength(1);
+    expect(audioInstances[0]?.preservesPitch).toBe(true);
+    expect(audioInstances[0]?.playbackRate).toBe(1.3);
+    act(() => { stopVoicePlayback(); });
+  });
 });

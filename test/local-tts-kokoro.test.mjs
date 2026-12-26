@@ -79,7 +79,7 @@ test('UI-803: real Kokoro v1.1 int8 resident worker synthesizes 24kHz WAV cold t
 
 test('UI-804: deepseek engine routes to tts-provider with stella/tide and never fakes fallback on failure', async () => {
   const { synthesizeSpeechAuto } = require('../server/helpers/media/local-tts');
-  ttsCfg.saveLocalTtsConfig({ engine: 'deepseek', deepseekVoice: 'tide' });
+  ttsCfg.saveLocalTtsConfig({ engine: 'deepseek', deepseekVoice: 'tide', speed: 1.3 });
   let captured = null;
   const okRes = await synthesizeSpeechAuto({
     text: '测试云端朗读。',
@@ -90,6 +90,7 @@ test('UI-804: deepseek engine routes to tts-provider with stella/tide and never 
   });
   assert.equal(okRes.ok, true);
   assert.equal(okRes.provider, 'deepseek');
+  assert.equal(okRes.speed, 1.3);
   assert.equal(captured.voiceId, 'tide');
   assert.equal(captured.config.provider, 'deepseek');
 
