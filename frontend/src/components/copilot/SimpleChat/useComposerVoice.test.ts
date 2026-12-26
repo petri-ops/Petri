@@ -4,6 +4,7 @@ import type { StreamChatOptions } from '../copilotClient';
 
 const createConversationMock = vi.fn();
 const streamChatMock = vi.fn();
+const cancelAgentTaskMock = vi.fn().mockResolvedValue(undefined);
 
 vi.mock('../copilotConversationsClient', () => ({
   createConversation: (...args: unknown[]) => createConversationMock(...args) as Promise<unknown>,
@@ -11,6 +12,7 @@ vi.mock('../copilotConversationsClient', () => ({
 
 vi.mock('../copilotClient', () => ({
   streamChat: (opts: StreamChatOptions) => streamChatMock(opts) as Promise<void>,
+  cancelAgentTask: (taskId: string) => cancelAgentTaskMock(taskId) as Promise<void>,
 }));
 
 import { useComposerVoice } from './useComposerVoice';
@@ -19,6 +21,7 @@ afterEach(() => {
   vi.useRealTimers();
   createConversationMock.mockReset();
   streamChatMock.mockReset();
+  cancelAgentTaskMock.mockReset().mockResolvedValue(undefined);
 });
 
 describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () => {
@@ -151,6 +154,12 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
+    // UI-809：1.8s 尚不触发（避开 ~2s 正常回复撞车），满 3.0s 才播报等待提示
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1200);
+    });
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(String(fetchMock.mock.calls[0]?.[0])).toContain('/speech/speak-local');
     const rawBody = (fetchMock.mock.calls[0]?.[1] as RequestInit | undefined)?.body;
@@ -164,5 +173,57 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
     });
     expect(pause).toHaveBeenCalledTimes(1);
     vi.unstubAllGlobals();
+  });
+
+  it('UI-809：追问打断时调用 cancelAgentTask 取消旧后台任务，且多轮历史只带口语总结段', async () => {
+    vi.useFakeTimers();
+    const firstOptsRef: { current: StreamChatOptions | null } = { current: null };
+    createConversationMock.mockResolvedValue({ id: 'conv_voice_dedup' });
+    streamChatMock
+      .mockImplementationOnce((opts: StreamChatOptions) => {
+        firstOptsRef.current = opts;
+        opts.onTaskStarted?.('task_old_1');
+        return new Promise<void>(() => {});
+      })
+      .mockImplementationOnce(async (opts: StreamChatOptions) => {
+        opts.onDelta('我在，聊什么都行。\n\n---\n这里是冗余屏幕细节。');
+        opts.onDone?.();
+        await Promise.resolve();
+      })
+      .mockImplementationOnce(async (opts: StreamChatOptions) => {
+        opts.onDelta('好的。');
+        opts.onDone?.();
+        await Promise.resolve();
+      });
+
+    const { result } = renderHook(() => useComposerVoice({ projectId: 'proj_123' }));
+    act(() => {
+      result.current.handleHandsFreeChange(true);
+      result.current.handleHandsFreeTranscript('进度怎么样？');
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(150);
+    });
+    expect(firstOptsRef.current).toBeTruthy();
+
+    // 用户追问打断 → 取消 task_old_1
+    act(() => {
+      result.current.handleHandsFreeTranscript('我们今天先随便聊聊吧。');
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(150);
+    });
+    expect(cancelAgentTaskMock).toHaveBeenCalledWith('task_old_1');
+
+    // 第三轮历史只携带 --- 之前的口语总结
+    act(() => {
+      result.current.handleHandsFreeTranscript('继续。');
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(150);
+    });
+    const thirdCall = streamChatMock.mock.calls[2]?.[0] as StreamChatOptions;
+    const assistantMsg = thirdCall.messages.find((m) => m.role === 'assistant');
+    expect(assistantMsg?.content).toBe('我在，聊什么都行。');
   });
 });

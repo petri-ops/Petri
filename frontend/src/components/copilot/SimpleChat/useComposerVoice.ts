@@ -9,15 +9,15 @@
  */
 import { useCallback, useEffect, useRef, useState, type MutableRefObject } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
-import { streamChat, type ChatMessage } from '../copilotClient';
+import { cancelAgentTask, streamChat, type ChatMessage } from '../copilotClient';
 import { createConversation } from '../copilotConversationsClient';
 import type { ThinkingLevel } from '../thinkingLevel';
-import { useVoiceReplySpeaker } from './useVoiceReplySpeaker';
+import { resolveSpokenBubbleText, useVoiceReplySpeaker } from './useVoiceReplySpeaker';
 import { classifyVoiceUtterance } from './voiceIntentRouter';
 import { registerPlaybackStopper, stopVoicePlayback } from './voicePlaybackController';
 import type { VoiceTurn } from './VoiceConversationPanel';
 
-const WAIT_FILLER_DELAY_MS = 1800;
+const WAIT_FILLER_DELAY_MS = 3000;
 const WAIT_FILLER_TEXT = '稍等，我查一下。';
 
 interface HandsFreeUiState {
@@ -82,6 +82,7 @@ export function useComposerVoice({
   const voiceConvProjectRef = useRef(projectId);
   const turnsRef = useRef<VoiceTurn[]>([]);
   const abortCtrlRef = useRef<AbortController | null>(null);
+  const activeTaskIdRef = useRef<string | null>(null);
   const waitFillerTimerRef = useRef<number | null>(null);
   const fillerStopRef = useRef<(() => void) | null>(null);
   const seqRef = useRef(0);
@@ -130,6 +131,12 @@ export function useComposerVoice({
 
   const abortActiveStream = useCallback((): void => {
     stopWaitFiller();
+    const taskId = activeTaskIdRef.current;
+    activeTaskIdRef.current = null;
+    if (taskId) {
+      // UI-809：追问/打断时同步取消后端未完成任务，避免旧回复继续落库导致重复答复。
+      void cancelAgentTask(taskId).catch(() => {});
+    }
     if (abortCtrlRef.current) {
       try { abortCtrlRef.current.abort(); } catch { /* ignore */ }
       abortCtrlRef.current = null;
@@ -183,7 +190,12 @@ export function useComposerVoice({
     const history: ChatMessage[] = [
       ...turnsRef.current
         .filter((item) => !item.error && item.text.trim().length > 0)
-        .map((item) => ({ role: item.role, content: item.text })),
+        .map((item) => {
+          const content = item.role === 'assistant'
+            ? (resolveSpokenBubbleText(item.text, false) || item.text)
+            : item.text;
+          return { role: item.role, content };
+        }),
       { role: 'user', content: trimmed },
     ];
 
@@ -290,6 +302,13 @@ export function useComposerVoice({
         modelName,
         thinkingLevel: thinkingLevel && thinkingLevel !== 'standard' ? thinkingLevel : undefined,
         signal: ctrl.signal,
+        onTaskStarted: (taskId) => {
+          if (abortCtrlRef.current === ctrl) {
+            activeTaskIdRef.current = taskId;
+          } else if (taskId) {
+            void cancelAgentTask(taskId).catch(() => {});
+          }
+        },
         onDelta: (delta) => {
           if (ctrl.signal.aborted || !delta) return;
           if (!gotFirstDelta) {
@@ -304,7 +323,10 @@ export function useComposerVoice({
           if (ctrl.signal.aborted) return;
           stopWaitFiller();
           setStreaming(false);
-          if (abortCtrlRef.current === ctrl) abortCtrlRef.current = null;
+          if (abortCtrlRef.current === ctrl) {
+            abortCtrlRef.current = null;
+            activeTaskIdRef.current = null;
+          }
         },
         onError: (err) => {
           if (ctrl.signal.aborted) return;
@@ -314,7 +336,10 @@ export function useComposerVoice({
           setError(message);
           setStreaming(false);
           upsertAssistant(accumulated || message, true);
-          if (abortCtrlRef.current === ctrl) abortCtrlRef.current = null;
+          if (abortCtrlRef.current === ctrl) {
+            abortCtrlRef.current = null;
+            activeTaskIdRef.current = null;
+          }
         },
       });
     } catch (err) {
@@ -327,7 +352,10 @@ export function useComposerVoice({
       const nextTurns = [...turnsRef.current, { id: assistantId, role: 'assistant' as const, text: message, error: true }];
       turnsRef.current = nextTurns;
       setTurns(nextTurns);
-      if (abortCtrlRef.current === ctrl) abortCtrlRef.current = null;
+      if (abortCtrlRef.current === ctrl) {
+        abortCtrlRef.current = null;
+        activeTaskIdRef.current = null;
+      }
     }
   }, [abortActiveStream, clearPendingSubmit, modelName, modelPresetId, stopWaitFiller, thinkingLevel]);
 
