@@ -16,6 +16,7 @@ import { formatPreviewText, extractProjectIdFromWorkspaceFileUrl } from '@/lib/p
 // BLOCK-334 P2 Slice A — 类型分派唯一源=viewerRegistry；Markdown/表格/HTML 渲染收敛到共享 viewer
 import { resolveResultViewer } from '@/components/artifact-core/viewerRegistry';
 import { MarkdownViewer } from '@/components/viewers/MarkdownViewer';
+import mdStyles from '@/components/viewers/MarkdownViewer.module.css';
 import { createMarkdownHostComponents } from '@/components/viewers/markdownComponents';
 import { TableViewer } from '@/components/viewers/TableViewer';
 import { HtmlViewer } from '@/components/viewers/HtmlViewer';
@@ -569,12 +570,11 @@ export function WorkspaceFilePreview({
           />
         )}
         {status === 'ready' && fallbackKind === 'markdown' && mdView === 'preview' && (
-          /* BLOCK-334 P2 — MarkdownViewer（text 源直渲染）；TOC gutter 与相对链接宿主化经 className/components/bodyRef 注入 */
           <MarkdownViewer
             source={{ kind: 'text', text }}
             name={file.name}
             bodyRef={mdPreviewRef}
-            className={`${styles.workspaceMarkdownPreview}${mdTocOpen && mdTocItems.length > 0 ? ` ${styles.workspaceMarkdownPreviewTocGutter}` : ''}`}
+            className={`${mdStyles.markdownBody} ${styles.workspaceMarkdownPreview}${mdTocOpen && mdTocItems.length > 0 ? ` ${styles.workspaceMarkdownPreviewTocGutter}` : ''}`}
             components={createMarkdownHostComponents({
               currentFilePath: file.path,
               projectId: projectId || extractProjectIdFromWorkspaceFileUrl(file.url),

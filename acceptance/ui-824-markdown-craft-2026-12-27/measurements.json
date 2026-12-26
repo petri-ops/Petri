@@ -1,0 +1,66 @@
+{
+  "checks": {
+    "narrowLight": {
+      "paneWidth": 440,
+      "mdOverflow": 0,
+      "h1BorderBottom": "0.625px",
+      "h1BelowControls": true,
+      "theadTopBorder": "0px",
+      "preCodeBg": "rgba(0, 0, 0, 0)",
+      "preCodeTransparent": true,
+      "tableContained": true,
+      "blockquoteHasBg": true,
+      "buttonsAlignedSize": true,
+      "syntaxTokens": 6
+    },
+    "wideLight": {
+      "paneWidth": 760,
+      "mdOverflow": 0,
+      "h1BorderBottom": "0.625px",
+      "h1BelowControls": true,
+      "theadTopBorder": "0px",
+      "preCodeBg": "rgba(0, 0, 0, 0)",
+      "preCodeTransparent": true,
+      "tableContained": true,
+      "blockquoteHasBg": true,
+      "buttonsAlignedSize": true,
+      "syntaxTokens": 6
+    },
+    "narrowDark": {
+      "paneWidth": 440,
+      "mdOverflow": 0,
+      "h1BorderBottom": "0.625px",
+      "h1BelowControls": true,
+      "theadTopBorder": "0px",
+      "preCodeBg": "rgba(0, 0, 0, 0)",
+      "preCodeTransparent": true,
+      "tableContained": true,
+      "blockquoteHasBg": true,
+      "buttonsAlignedSize": true,
+      "syntaxTokens": 6
+    },
+    "wideDark": {
+      "paneWidth": 760,
+      "mdOverflow": 0,
+      "h1BorderBottom": "0.625px",
+      "h1BelowControls": true,
+      "theadTopBorder": "0px",
+      "preCodeBg": "rgba(0, 0, 0, 0)",
+      "preCodeTransparent": true,
+      "tableContained": true,
+      "blockquoteHasBg": true,
+      "buttonsAlignedSize": true,
+      "syntaxTokens": 6
+    }
+  },
+  "assertions": {
+    "noHorizontalOverflow": true,
+    "h1DividerAndClearOfButtons": true,
+    "theadZeroTopBorderBleed": true,
+    "preCodeZeroDarkStripe": true,
+    "blockquoteTintedSurface": true,
+    "floatingButtonsCohesive": true,
+    "syntaxHighlighted": true
+  },
+  "allPass": true
+}

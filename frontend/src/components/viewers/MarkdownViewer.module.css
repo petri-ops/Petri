@@ -1,13 +1,15 @@
-/* BLOCK-142 切片 E — Markdown 产物 viewer。
-   主题纪律（petri-css-theme）：颜色一律 var(--petri-*)，无裸色值/无 slate/无遗留 token；
+/* BLOCK-142 切片 E + UI-824 — Markdown 预览唯一视觉真源（文件预览 + 产物预览共用）。
+   主题纪律（petri-css-theme）：全量 var(--petri-*) 语义 token，无裸色值/无 slate/无遗留 token；
    global.css 的 code/pre/a/table 元素级规则会溅射进本组件（skill 铁律 5），
-   以下对 markdown 语义元素全部显式 scoped 定样式完成中性化。 */
+   以下全部显式 scoped 中性化并建立出版级排版层级、留白与光影质感。 */
 
 .markdownBody {
   color: var(--petri-text);
   font-size: var(--petri-font-size-body);
-  line-height: 1.65;
+  line-height: 1.78;
+  letter-spacing: 0.008em;
   overflow-wrap: anywhere;
+  text-rendering: optimizeLegibility;
 }
 
 .markdownBody > :first-child {
@@ -18,7 +20,7 @@
   margin-bottom: 0;
 }
 
-/* 标题阶梯（相对正文缩放，不引入新 token） */
+/* 标题阶梯：清晰字重与字距、一级/二级配轻盈发丝底线建立章节节奏 */
 .markdownBody h1,
 .markdownBody h2,
 .markdownBody h3,
@@ -26,122 +28,250 @@
 .markdownBody h5,
 .markdownBody h6 {
   color: var(--petri-text);
-  line-height: 1.35;
-  margin: 1.2em 0 0.5em;
   font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  scroll-margin-top: var(--petri-space-8);
 }
 
 .markdownBody h1 {
-  font-size: 1.35em;
+  font-size: 1.52em;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  margin: 1.5em 0 0.8em;
+  padding-bottom: 0.38em;
+  border-bottom: 1px solid var(--petri-divider);
 }
 
 .markdownBody h2 {
-  font-size: 1.2em;
+  font-size: 1.22em;
+  margin: 1.65em 0 0.65em;
+  padding-bottom: 0.28em;
+  border-bottom: 1px solid color-mix(in srgb, var(--petri-divider) 70%, transparent);
 }
 
 .markdownBody h3 {
-  font-size: 1.08em;
+  font-size: 1.07em;
+  margin: 1.35em 0 0.45em;
+}
+
+.markdownBody h4,
+.markdownBody h5,
+.markdownBody h6 {
+  font-size: 0.96em;
+  color: var(--petri-text-secondary);
+  margin: 1.15em 0 0.4em;
 }
 
 .markdownBody p {
-  margin: 0 0 0.75em;
+  margin: 0 0 0.92em;
 }
 
-
-.markdownBody a {
-  color: var(--petri-code-function);
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-}
-
-.markdownBody a:hover { background: var(--petri-hover);
-    color: var(--petri-text);
-  opacity: 0.85;
-}
-
-/* GFM 表格：显式 token 化（中性化全局 table 溅射）；宽表横向滚动且滚动条可见 */
-.markdownBody table {
-  border-collapse: collapse;
-  margin: 0 0 0.9em;
-  max-width: 100%;
-  display: block;
-  overflow-x: auto;
-  background: var(--petri-bg-surface);
-}
-
-.markdownBody th,
-.markdownBody td {
-  border: 1px solid var(--petri-border-card);
-  padding: 5px 10px;
-  text-align: left;
-  font-size: var(--petri-font-size-body);
+.markdownBody strong {
+  font-weight: 600;
   color: var(--petri-text);
 }
 
-.markdownBody th {
-  background: var(--petri-bg-subtle);
-  font-weight: 600;
-}
-
-/* 代码：行内=容器内 inset（subtle）；代码块=canvas inset + 边框 */
-.markdownBody code {
-  font-family: var(--petri-font-mono);
-  font-size: var(--petri-font-size-body);
-  background: var(--petri-bg-subtle);
-  border: none;
+/* 链接：柔和细下划线 + 悬停淡色铺底，克制不刺眼 */
+.markdownBody a {
+  color: var(--petri-code-function);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--petri-code-function) 36%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
   border-radius: var(--petri-radius-sm);
-  padding: 1px 5px;
+  transition:
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    text-decoration-color var(--petri-duration-fast) var(--petri-ease-standard),
+    background-color var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
-.markdownBody pre {
-  background: var(--petri-bg-canvas);
-  border: 1px solid var(--petri-border-card);
-  border-radius: var(--petri-radius-lg);
-  padding: 10px var(--petri-space-4);
-  margin: 0 0 0.9em;
-  overflow-x: auto;
+.markdownBody a:hover {
+  color: var(--petri-code-function);
+  text-decoration-color: var(--petri-code-function);
+  background: color-mix(in srgb, var(--petri-code-function) 9%, transparent);
 }
 
-.markdownBody pre code {
-  background: transparent;
-  padding: 0;
-  font-size: var(--petri-font-size-body);
-  line-height: 1.65;
-}
-
-/* 引用块 */
-.markdownBody blockquote {
-  margin: 0 0 0.9em;
-  padding: 2px 0 2px var(--petri-space-4);
-  border-left: 3px solid var(--petri-border-strong);
-  color: var(--petri-text-secondary);
-}
-
-/* 分隔线 / 列表 / 任务列表 */
-.markdownBody hr {
-  border: none;
-  border-top: 1px solid var(--petri-divider);
-  margin: 1.1em 0;
-}
-
+/* 列表：弱化标号/圆点权重，突出加粗导语与层次节奏 */
 .markdownBody ul,
 .markdownBody ol {
-  margin: 0 0 0.75em;
-  padding-left: 1.4em;
+  margin: 0 0 0.95em;
+  padding-left: 1.45em;
 }
 
 .markdownBody li {
-  margin: 0.15em 0;
+  margin: 0.34em 0;
+  line-height: 1.72;
+}
+
+.markdownBody li::marker {
+  color: var(--petri-text-tertiary);
+}
+
+.markdownBody li > ul,
+.markdownBody li > ol {
+  margin: 0.25em 0;
 }
 
 .markdownBody li input[type='checkbox'] {
   margin-right: var(--petri-space-2);
+  vertical-align: -0.1em;
+}
+
+/* 行内代码：微缩等宽胶囊 + 发丝描边 + 跨行不断裂 */
+.markdownBody code {
+  font-family: var(--petri-font-mono);
+  font-size: 0.87em;
+  line-height: 1.45;
+  padding: 0.1em 0.42em;
+  border: 1px solid var(--petri-divider);
+  border-radius: var(--petri-radius-sm);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 82%, transparent);
+  color: var(--petri-text);
+  overflow-wrap: break-word;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+:global(html[data-theme='dark']) .markdownBody code,
+:global([data-theme='dark']) .markdownBody code {
+  background: color-mix(in srgb, var(--petri-bg-subtle) 64%, transparent);
+  border-color: var(--petri-divider);
+}
+
+/* 代码块：微阴影柔底卡 + 暗色内凹层次；显式中性化 pre code 杜绝暗色条纹 */
+.markdownBody pre {
+  margin: 1.05em 0 1.15em;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 64%, var(--petri-bg-canvas));
+  box-shadow: var(--petri-shadow-sm);
+}
+
+:global(html[data-theme='dark']) .markdownBody pre,
+:global([data-theme='dark']) .markdownBody pre {
+  background: color-mix(in srgb, var(--petri-bg-canvas) 82%, var(--petri-bg-subtle));
+  border-color: var(--petri-border-card);
+}
+
+.markdownBody pre code {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.9em;
+  line-height: 1.65;
+  overflow-wrap: normal;
+}
+
+:global(html[data-theme='dark']) .markdownBody pre code,
+:global([data-theme='dark']) .markdownBody pre code {
+  background: transparent;
+  border: 0;
+}
+
+/* GFM 表格：去生硬四边线框，改用横线层次 + 柔和表头 + 悬停微亮 */
+.markdownBody table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 1.05em 0 1.15em;
+  background: transparent;
+  line-height: 1.5;
+}
+
+.markdownBody tr {
+  border: 0;
+}
+
+.markdownBody thead tr {
+  border: 0;
+  background: color-mix(in srgb, var(--petri-bg-subtle) 68%, transparent);
+}
+
+.markdownBody th:first-child {
+  border-top-left-radius: var(--petri-radius-sm);
+}
+
+.markdownBody th:last-child {
+  border-top-right-radius: var(--petri-radius-sm);
+}
+
+.markdownBody th,
+.markdownBody td {
+  border: 0;
+  border-bottom: 1px solid var(--petri-divider);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+  font-size: var(--petri-font-size-body);
+  color: var(--petri-text);
+  overflow-wrap: break-word;
+}
+
+.markdownBody th {
+  font-weight: 600;
+  color: var(--petri-text-secondary);
+  border-bottom: 1px solid var(--petri-border-card);
+  white-space: nowrap;
+}
+
+.markdownBody tbody tr {
+  background: transparent;
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.markdownBody tbody tr:hover {
+  background: color-mix(in srgb, var(--petri-hover) 58%, transparent);
+}
+
+.markdownBody tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* 引用块：柔底微圆角卡片 + 左缘强调竖线 */
+.markdownBody blockquote {
+  margin: 1.05em 0;
+  padding: 10px 16px;
+  border-left: 3px solid var(--petri-border-strong);
+  border-radius: 0 var(--petri-radius-md) var(--petri-radius-md) 0;
+  background: color-mix(in srgb, var(--petri-bg-subtle) 56%, transparent);
+  color: var(--petri-text-secondary);
+}
+
+.markdownBody blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* 分隔线与内嵌图片 */
+.markdownBody hr {
+  border: 0;
+  height: 1px;
+  background: var(--petri-divider);
+  margin: 1.6em 0;
+}
+
+.markdownBody img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1em 0;
+  border-radius: var(--petri-radius-lg);
+  border: 1px solid var(--petri-divider);
+  box-shadow: var(--petri-shadow-sm);
 }
 
 /* 长内容滚动条显式可见（覆盖式滚动条环境下不渲染则形似截断） */
 .markdownBody ::-webkit-scrollbar {
-  height: 8px;
-  width: 8px;
+  height: 6px;
+  width: 6px;
+}
+
+.markdownBody ::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .markdownBody ::-webkit-scrollbar-thumb {

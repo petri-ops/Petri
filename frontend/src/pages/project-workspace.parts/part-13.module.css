@@ -7,84 +7,7 @@
   padding-left: min(252px, calc(56% + 12px));
 }
 
-.workspaceMarkdownPreview h1,
-.workspaceMarkdownPreview h2,
-.workspaceMarkdownPreview h3 {
-  margin: 1.1em 0 0.55em;
-  color: var(--petri-text);
-  line-height: 1.25;
-  /* 目录跳转落点 = 右上角悬浮钮带（~36px）下方，满宽标题行着陆也不垫在按钮下 */
-  scroll-margin-top: var(--petri-space-8);
-}
-
-.workspaceMarkdownPreview h1 {
-  font-size: 1.45em;
-}
-
-.workspaceMarkdownPreview h2 {
-  font-size: var(--petri-font-size-lg);
-}
-
-.workspaceMarkdownPreview h3 {
-  font-size: 1.08em;
-}
-
-.workspaceMarkdownPreview p,
-.workspaceMarkdownPreview ul,
-.workspaceMarkdownPreview ol {
-  margin: 0.65em 0;
-}
-
-.workspaceMarkdownPreview a {
-  color: var(--petri-code-function);
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-}
-
-.workspaceMarkdownPreview code {
-  font-size: var(--petri-font-size-body);
-  line-height: 1.65;
-  border-radius: var(--petri-radius-sm);
-  padding: 1px var(--petri-space-1);
-  background: var(--petri-hover);
-}
-
-.workspaceMarkdownPreview pre {
-  margin: var(--petri-space-4) 0;
-  padding: var(--petri-space-3);
-  overflow: auto;
-  border: 1px solid var(--petri-border-card);
-  border-radius: var(--petri-radius-md);
-  background: var(--petri-bg-subtle);
-}
-
-.workspaceMarkdownPreview pre code {
-  padding: 0;
-  background: transparent;
-}
-
-.workspaceMarkdownPreview table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: var(--petri-space-4) 0;
-}
-
-.workspaceMarkdownPreview th,
-.workspaceMarkdownPreview td {
-  border: 1px solid var(--petri-border-card);
-  padding: var(--petri-space-2) var(--petri-space-3);
-  text-align: left;
-}
-
-.workspaceMarkdownPreview blockquote {
-  margin: var(--petri-space-4) 0;
-  padding-left: var(--petri-space-4);
-  border-left: 3px solid var(--petri-border);
-  color: var(--petri-text-secondary);
-}
-
-/* BLOCK-18 — markdown diff toggle + diff 视图 */
-/* UI-323 加映（用户裁决 2026-09-10）— md 编辑/预览悬浮切换：不占行，铅笔=去编辑，眼睛=回渲染 */
+/* BLOCK-18 / UI-323 / UI-824 — 悬浮编辑切换钮：轻磨砂质感 + 微阴影 */
 .workspaceMdViewToggle {
   position: absolute;
   top: 10px;
@@ -93,19 +16,26 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   padding: 0;
-  border: 1px solid var(--petri-border-card);
+  border: 1px solid var(--petri-divider);
   border-radius: var(--petri-radius-md);
-  background: color-mix(in srgb, var(--petri-surface) 88%, transparent);
+  background: color-mix(in srgb, var(--petri-bg-surface) 84%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--petri-shadow-sm);
   color: var(--petri-text-secondary);
   cursor: pointer;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    box-shadow var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .workspaceMdViewToggle:hover {
-  border-color: var(--petri-border-strong);
-  background: var(--petri-surface);
+  border-color: var(--petri-border-card);
+  background: var(--petri-bg-surface);
   color: var(--petri-text);
 }
 

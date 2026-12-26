@@ -325,16 +325,10 @@
   flex: 1;
   height: 100%;
   min-height: 0;
-  /* 顶部 46px = 右上角悬浮钮簇（md 目录开关 + 编辑/预览切换）的安全带：
-     任何栏宽下长标题首行都不伸进按钮区（沿用 UI-323 悬浮设计，不设常驻工具条行） */
-  padding: 46px 18px 18px;
-  /* UI-400-6 补——目录展开/收起时左侧预留空间平滑过渡 */
-  transition: padding-left var(--petri-duration-base) ease;
+  /* 顶部 48px = 悬浮钮簇安全带；左右 26px 留出舒展阅读呼吸感 */
+  padding: 48px 26px 36px;
+  transition: padding-left var(--petri-duration-base) var(--petri-ease-standard);
   background: var(--petri-bg-surface);
-  color: var(--petri-text);
-  font-size: var(--petri-font-size-body);
-  line-height: 1.75;
-  overflow-wrap: anywhere;
   overflow-y: auto;
   box-sizing: border-box;
 }

@@ -10,25 +10,29 @@
 /* UI-400-6 — Markdown 预览目录（TOC）：左上角悬浮开关 + 左侧悬浮面板 */
 .workspaceMdTocToggle {
   position: absolute;
-  /* 用户裁决：贴左上角与所控目录面板同列（left 与面板 left:10 对齐成一条竖线）；
-     正文顶部 46px 安全带保证钮带下无内容，不再复现早前左上角压 h1 首字的问题 */
   top: 10px;
   left: 10px;
   z-index: var(--petri-z-base);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--petri-radius-lg);
-  border: 1px solid var(--petri-border-card);
-  background: var(--petri-bg-subtle);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--petri-radius-md);
+  border: 1px solid var(--petri-divider);
+  background: color-mix(in srgb, var(--petri-bg-surface) 84%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--petri-shadow-sm);
   color: var(--petri-text-secondary);
   cursor: pointer;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard);
 }
 .workspaceMdTocToggle:hover {
-  border-color: var(--petri-border-strong);
-  background: var(--petri-hover);
+  border-color: var(--petri-border-card);
+  background: var(--petri-bg-surface);
   color: var(--petri-text);
 }
 .workspaceMdTocToggle[aria-pressed='true'] {
@@ -37,13 +41,9 @@
 }
 .workspaceMdTocPanel {
   position: absolute;
-  top: 42px;
+  top: 44px;
   left: 10px;
   bottom: 14px;
-  /* UI-751（用户口径「位置字体状态不变，可以上下滑动展示」）：宽度固定 220px 不随
-     宿主栏缩水（原 min(220px,56%) 在窄右栏把面板压成 ~150px，CJK 条目省略号到不可
-     读）；max-width 兜底超窄宿主不越界；长目录经 overflow:auto 上下滚动，滚动条显
-     式样式化（覆盖式滚动条环境不可见=看似截断，css-theme 视觉验收红线 3）。 */
   width: 220px;
   max-width: calc(100% - 24px);
   z-index: var(--petri-z-dropdown);
@@ -51,11 +51,12 @@
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
   padding: var(--petri-space-3) var(--petri-space-2);
-  border: 1px solid var(--petri-border-card);
+  border: 1px solid var(--petri-divider);
   border-radius: var(--petri-radius-lg);
-  background: var(--petri-bg-subtle);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 88%, var(--petri-bg-surface));
+  backdrop-filter: blur(10px);
   box-shadow: var(--petri-shadow-menu);
 }
 .workspaceMdTocPanel::-webkit-scrollbar {

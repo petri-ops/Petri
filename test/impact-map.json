@@ -3440,6 +3440,8 @@
         "frontend/src/components/viewers/MarkdownViewer.module.css",
         "frontend/src/components/viewers/MarkdownViewer.test.tsx",
         "frontend/src/components/viewers/MarkdownViewer.tsx",
+        "frontend/src/components/viewers/markdownComponents.tsx",
+        "acceptance/ui-824-markdown-craft-2026-12-27/**",
         "frontend/src/components/workspace-panels/PdfResultViewer.test.tsx",
         "frontend/src/components/workspace-panels/PdfResultViewer.tsx",
         "frontend/src/components/workspace-panels/ResultArtifactShell.tsx",
