@@ -23,6 +23,15 @@ afterEach(() => {
 });
 
 describe('MarkdownViewer（BLOCK-334 P2 唯一 Markdown viewer，承接 BLOCK-142 切片 E 契约）', () => {
+  it('保留围栏代码的语法分类，行内代码保持原文', () => {
+    const text = ['# 配置', '使用 `mode`', '', '```json', '{"mode":"fast","limit":3}', '```'].join('\n');
+    const { container } = render(<MarkdownViewer source={{ kind: 'text', text }} name="config.md" />);
+    expect(container.querySelector('pre .hljs-attr')?.textContent).toBe('"mode"');
+    expect(container.querySelector('pre .hljs-string')?.textContent).toBe('"fast"');
+    expect(container.querySelector('pre .hljs-number')?.textContent).toBe('3');
+    expect(container.querySelector('p code')?.textContent).toBe('mode');
+  });
+
   it('fetch 产物文本并渲染 GFM 表格（remark-gfm 生效）', async () => {
     vi.stubGlobal('fetch', mockFetchText([
       '| 基因 | log2FC |',

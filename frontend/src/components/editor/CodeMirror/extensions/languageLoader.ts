@@ -59,7 +59,7 @@ const JSX_SPEC = () => cm(JS(), 'javascript', { jsx: true });
 const JS_SPEC = () => cm(JS(), 'javascript');
 
 /** 扩展名 → 语言包 spec。 */
-const EXTENSION_SPECS: Record<string, () => LanguageSpec> = {
+const EXTENSION_SPECS = new Map(Object.entries<() => LanguageSpec>({
   // 已装官方包（BLOCK-22 起既有）
   py: () => cm(PY(), 'python'),
   js: JS_SPEC,
@@ -122,10 +122,10 @@ const EXTENSION_SPECS: Record<string, () => LanguageSpec> = {
   scala: () => legacy(import('@codemirror/legacy-modes/mode/clike'), 'scala'),
   kotlin: () => legacy(import('@codemirror/legacy-modes/mode/clike'), 'kotlin'),
   kt: () => legacy(import('@codemirror/legacy-modes/mode/clike'), 'kotlin'),
-};
+}));
 
 /** 语言标识 → 语言包 spec（扩展名未命中时查此表）。 */
-const LANGUAGE_SPECS: Record<string, () => LanguageSpec> = {
+const LANGUAGE_SPECS = new Map(Object.entries<() => LanguageSpec>({
   python: () => cm(PY(), 'python'),
   javascript: JS_SPEC,
   typescript: TS_SPEC,
@@ -154,7 +154,7 @@ const LANGUAGE_SPECS: Record<string, () => LanguageSpec> = {
   julia: () => legacy(import('@codemirror/legacy-modes/mode/julia'), 'julia'),
   swift: () => legacy(import('@codemirror/legacy-modes/mode/swift'), 'swift'),
   csharp: () => legacy(import('@codemirror/legacy-modes/mode/clike'), 'csharp'),
-};
+}));
 
 const cache = new Map<string, Promise<Extension | null>>();
 
@@ -200,7 +200,7 @@ export async function loadLanguage(input: string): Promise<Extension | null> {
   const cached = cache.get(key);
   if (cached) return cached;
 
-  const make = EXTENSION_SPECS[fileExtensionLower(key)] ?? LANGUAGE_SPECS[key.toLowerCase()];
+  const make = EXTENSION_SPECS.get(fileExtensionLower(key)) ?? LANGUAGE_SPECS.get(key.toLowerCase());
   if (!make) {
     cache.set(key, Promise.resolve(null));
     return null;

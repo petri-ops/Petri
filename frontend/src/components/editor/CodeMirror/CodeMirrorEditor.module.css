@@ -21,6 +21,7 @@
   /* TYPOGRAPHY-HIERARCHY UI-239 — CM 全链原本无字号（继承到 body 16px），
      与同屏 chrome 12~13px 断层；统一代码表面基准 13px。 */
   font-size: var(--petri-font-size-body);
+  line-height: 1.65;
   overflow: auto;
 }
 
@@ -28,6 +29,7 @@
   /* UI-395 — 行号栏与主内容同一平面：transparent 直接吃父面底色（曾用 --petri-bg-elevated
      浮层色，暗色下比内容区浅一档＝「不是海军蓝」根因）；分隔线按用户裁决移除（行号与内容直接相连）。 */
   background-color: transparent;
+  color: var(--petri-text-muted);
   border-right: none;
 }
 

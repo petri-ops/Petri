@@ -18,7 +18,7 @@
 }
 
 .workspaceMarkdownPreview h1 {
-  font-size: var(--petri-font-size-2xl);
+  font-size: 1.45em;
 }
 
 .workspaceMarkdownPreview h2 {
@@ -26,7 +26,7 @@
 }
 
 .workspaceMarkdownPreview h3 {
-  font-size: var(--petri-font-size-lg);
+  font-size: 1.08em;
 }
 
 .workspaceMarkdownPreview p,
@@ -35,7 +35,15 @@
   margin: 0.65em 0;
 }
 
+.workspaceMarkdownPreview a {
+  color: var(--petri-code-function);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
 .workspaceMarkdownPreview code {
+  font-size: var(--petri-font-size-body);
+  line-height: 1.65;
   border-radius: var(--petri-radius-sm);
   padding: 1px var(--petri-space-1);
   background: var(--petri-hover);
@@ -43,7 +51,7 @@
 
 .workspaceMarkdownPreview pre {
   margin: var(--petri-space-4) 0;
-  padding: var(--petri-space-4);
+  padding: var(--petri-space-3);
   overflow: auto;
   border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-md);

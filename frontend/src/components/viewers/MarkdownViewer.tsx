@@ -3,6 +3,7 @@ import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
+import '../ui/code-highlight.css';
 import styles from './MarkdownViewer.module.css';
 
 // BLOCK-334 P2 Slice A — Markdown 唯一 viewer：合并 MarkdownResultViewer（产物 URL 取数）
@@ -19,9 +20,8 @@ const sanitizeSchema = {
   },
   attributes: {
     ...defaultSchema.attributes,
-    code: [...(defaultSchema.attributes?.code || []), ['className']],
-    span: [...(defaultSchema.attributes?.code || []), ['className']],
-    div: [...(defaultSchema.attributes?.div || []), ['className']],
+    code: [['className', 'hljs', /^language-[\w.+#-]+$/]],
+    span: [['className', /^hljs-[\w-]+$/, 'function_', 'class_', 'escape_']],
   },
 };
 

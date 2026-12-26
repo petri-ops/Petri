@@ -82,7 +82,7 @@ const fallbackStream = StreamLanguage.define({
       stream.eatWhile(/[\w$]/);
       const word = stream.current();
       if (COMMON_KEYWORDS.has(word)) return 'keyword';
-      if (stream.peek() === '(') return 'variableName'; // 函数调用名
+      if (stream.peek() === '(') return 'function(variableName)'; // 函数调用名
       if (/^[A-Z]/.test(word)) return 'typeName';
       return null;
     }

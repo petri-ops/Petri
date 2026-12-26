@@ -83,7 +83,9 @@ export function WorkspaceFilePreview({
   // BLOCK-21 — Markdown view toggle: 'edit' | 'preview'; resets on file switch
   const [mdView, setMdView] = useState<'edit' | 'preview'>('preview');
   // UI-400-6 — MD 预览左侧悬浮目录开关（默认展开，点击隐藏/再展开）
-  const [mdTocOpen, setMdTocOpen] = useState(true);
+  const [tocOverride, setTocOverride] = useState<boolean | null>(null);
+  const [narrowPreview, setNarrowPreview] = useState(false);
+  const mdTocOpen = tocOverride ?? !narrowPreview;
   // BLOCK-42 — pending-scroll 消费侧挂载（跳转/pulse 联动）
   const editorApiRef = useRef<EditorApi | null>(null);
   const previewBodyRef = useRef<HTMLDivElement | null>(null);
@@ -119,6 +121,16 @@ export function WorkspaceFilePreview({
   const officeKind = isSpreadsheet ? null : detectOfficeKind(file?.name);
   const [spreadsheetReady, setSpreadsheetReady] = useState(false);
   const codeLanguage = codeLanguageForFile(file?.name);
+  // 窄栏优先留给正文，用户手动切换后以其选择为准。
+  useEffect(() => {
+    const body = previewBodyRef.current;
+    if (!isMarkdown || !body || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry && entry.contentRect.width > 0) setNarrowPreview(entry.contentRect.width < 520);
+    });
+    observer.observe(body);
+    return () => observer.disconnect();
+  }, [isMarkdown]);
   const previewUrl = useMemo(() => {
     if (!file?.url) return '';
     const separator = file.url.includes('?') ? '&' : '?';
@@ -169,7 +181,7 @@ export function WorkspaceFilePreview({
     setTextSaved('');
     setSpreadsheetReady(false);
     setMdView('preview');
-    setMdTocOpen(true);
+    setTocOverride(null);
   }
 
   useEffect(() => {
@@ -602,7 +614,7 @@ export function WorkspaceFilePreview({
           <TextViewer
             filePath={file.path}
             value={text}
-            language={codeLanguage || undefined}
+            language={file.name}
             readonly={false}
             className={styles.workspaceCodeEditor}
             onChange={setText}
@@ -648,7 +660,7 @@ export function WorkspaceFilePreview({
         <WorkspaceMarkdownToc
           open={mdTocOpen}
           items={mdTocItems}
-          onToggle={() => setMdTocOpen((v) => !v)}
+          onToggle={() => setTocOverride(!mdTocOpen)}
           onJump={jumpToMdHeading}
         />
       )}

@@ -31,6 +31,12 @@
 
   /* Petri brand palette — extracted from index.module.css for site-wide reuse */
   --petri-teal: #0f766e;
+  /* 源码、文档代码块与审阅共用语法色。 */
+  --petri-code-keyword: #7540a1;
+  --petri-code-string: #9a451f;
+  --petri-code-function: #075eae;
+  --petri-code-number: #006b76;
+  --petri-code-property: #345d8b;
   --petri-teal-dark: #13523f;
   --petri-teal-bright: #43d1ae;
   --petri-teal-button: #38b27e;
@@ -322,6 +328,12 @@ html[data-theme='dark'],
 
   /* ===== BLOCK-161 W3-2 — 明暗未配对清零（审计 2.3）：品牌辅助色家族暗色版 ===== */
   --petri-teal: #14b8a6;
+  /* 源码、文档代码块与审阅共用语法色。 */
+  --petri-code-keyword: #d5a6ff;
+  --petri-code-string: #f4b48a;
+  --petri-code-function: #8bc5ff;
+  --petri-code-number: #7cdbdb;
+  --petri-code-property: #a7c8ed;
   --petri-teal-bright: #43d1ae;
   --petri-teal-button: #4cd49a;
   --petri-teal-dark: #1a6b52;

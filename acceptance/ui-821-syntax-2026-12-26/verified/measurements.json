@@ -1,0 +1,128 @@
+[
+  {
+    "name": "eslint.config.mjs",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "color(srgb 0.349412 0.398039 0.460392)": 24,
+      "rgb(117, 64, 161)": 12,
+      "rgb(154, 69, 31)": 33,
+      "rgb(7, 94, 174)": 1,
+      "rgb(52, 93, 139)": 11
+    },
+    "visible": true,
+    "lines": 61,
+    "theme": "light"
+  },
+  {
+    "name": "eslint.config.mjs",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "color(srgb 0.690353 0.719216 0.753569)": 24,
+      "rgb(213, 166, 255)": 12,
+      "rgb(244, 180, 138)": 33,
+      "rgb(139, 197, 255)": 1,
+      "rgb(167, 200, 237)": 11
+    },
+    "visible": true,
+    "lines": 61,
+    "theme": "dark"
+  },
+  {
+    "name": "package.json",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "rgb(52, 93, 139)": 42,
+      "rgb(154, 69, 31)": 39,
+      "rgb(0, 107, 118)": 1
+    },
+    "visible": true,
+    "lines": 61,
+    "theme": "light"
+  },
+  {
+    "name": "package.json",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "rgb(167, 200, 237)": 59,
+      "rgb(244, 180, 138)": 56,
+      "rgb(124, 219, 219)": 1
+    },
+    "visible": true,
+    "lines": 61,
+    "theme": "dark"
+  },
+  {
+    "name": "electron-builder.yml",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "color(srgb 0.349412 0.398039 0.460392)": 19,
+      "rgb(52, 93, 139)": 26,
+      "rgb(154, 69, 31)": 6
+    },
+    "visible": true,
+    "lines": 61,
+    "theme": "light"
+  },
+  {
+    "name": "electron-builder.yml",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "color(srgb 0.690353 0.719216 0.753569)": 19,
+      "rgb(167, 200, 237)": 26,
+      "rgb(244, 180, 138)": 6
+    },
+    "visible": true,
+    "lines": 61,
+    "theme": "dark"
+  },
+  {
+    "name": "README.md",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "rgb(27, 43, 64)": 26,
+      "rgb(89, 158, 224)": 5,
+      "rgb(7, 94, 174)": 3,
+      "color(srgb 0.349412 0.398039 0.460392)": 4
+    },
+    "visible": true,
+    "lines": 0,
+    "theme": "light"
+  },
+  {
+    "name": "README.md",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "rgb(234, 238, 242)": 26,
+      "rgb(34, 115, 191)": 5,
+      "rgb(139, 197, 255)": 3,
+      "color(srgb 0.690353 0.719216 0.753569)": 4
+    },
+    "visible": true,
+    "lines": 0,
+    "theme": "dark"
+  }
+]

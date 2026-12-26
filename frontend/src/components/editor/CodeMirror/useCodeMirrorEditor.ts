@@ -27,7 +27,6 @@ import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import {
   HighlightStyle,
   syntaxHighlighting,
-  defaultHighlightStyle,
   indentOnInput,
   bracketMatching,
 } from '@codemirror/language';
@@ -66,12 +65,17 @@ export interface UseCodeMirrorEditorOptions {
 }
 
 const petriHighlightStyle = HighlightStyle.define([
-  { tag: t.keyword, color: 'var(--petri-status-warning, #c586c0)' },
-  { tag: [t.string, t.special(t.string)], color: 'var(--petri-status-success, #ce9178)' },
-  { tag: t.number, color: 'var(--petri-accent, #b5cea8)' },
-  { tag: t.comment, color: 'var(--petri-text-muted, #6a9955)', fontStyle: 'italic' },
-  { tag: t.variableName, color: 'var(--petri-text, #9cdcfe)' },
-  { tag: t.typeName, color: 'var(--petri-accent, #4ec9b0)' },
+  { tag: [t.keyword, t.modifier, t.operatorKeyword, t.moduleKeyword], color: 'var(--petri-code-keyword)' },
+  { tag: [t.string, t.character, t.regexp, t.url], color: 'var(--petri-code-string)' },
+  { tag: [t.number, t.bool, t.null, t.atom, t.escape], color: 'var(--petri-code-number)' },
+  { tag: [t.typeName, t.className, t.namespace, t.tagName, t.heading], color: 'var(--petri-code-function)' },
+  { tag: [t.propertyName, t.attributeName, t.labelName], color: 'var(--petri-code-property)' },
+  { tag: [t.function(t.variableName), t.function(t.propertyName), t.macroName, t.link], color: 'var(--petri-code-function)' },
+  { tag: [t.comment, t.meta, t.processingInstruction], color: 'var(--petri-text-muted)' },
+  { tag: t.strong, fontWeight: '600' },
+  { tag: t.emphasis, fontStyle: 'italic' },
+  { tag: t.strikethrough, textDecoration: 'line-through' },
+  { tag: t.invalid, textDecoration: 'underline wavy var(--petri-status-error-fg)' },
 ]);
 
 /**
@@ -242,10 +246,8 @@ export function useCodeMirrorEditor(
       bracketMatching(),
       keymap.of([...defaultKeymap, ...historyKeymap]),
       syntaxHighlighting(petriHighlightStyle),
-      syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
       EditorView.theme({
         '&': { height: '100%' },
-        '.cm-scroller': { fontFamily: 'var(--font-family-mono, monospace)' },
       }),
       readonlyCompartment.of(EditorState.readOnly.of(readonly)),
       langCompartment.of([]),
@@ -268,22 +270,7 @@ export function useCodeMirrorEditor(
     const view = new EditorView({ state, parent });
     viewRef.current = view;
 
-    // 异步加载语言 extension；挂上 Compartment.reconfigure
-    let cancelled = false;
-    if (language) {
-      void loadLanguage(language).then((langExt) => {
-        if (cancelled) return;
-        const compartment = langCompartmentRef.current;
-        if (!compartment || !viewRef.current) return;
-        // UI-395 — 未识别格式走通用保底高亮（用户裁决：常见格式都要有，保底通用）
-        viewRef.current.dispatch({
-          effects: compartment.reconfigure(langExt ? [langExt] : [createFallbackLanguage()]),
-        });
-      });
-    }
-
     return () => {
-      cancelled = true;
       if (viewRef.current) {
         viewRef.current.destroy();
         viewRef.current = null;
@@ -308,7 +295,7 @@ export function useCodeMirrorEditor(
     const compartment = langCompartmentRef.current;
     if (!view || !compartment) return;
     let cancelled = false;
-    if (!language) {
+    if (!language || /\.(?:txt|log|text)$/i.test(language)) {
       view.dispatch({ effects: compartment.reconfigure([]) });
       return;
     }

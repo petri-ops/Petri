@@ -270,7 +270,6 @@ describe('theme token contract', () => {
       'components/desktop/WorkingTreeReview/CodeReviewDrawer.module.css': 14,
       'components/artifact-core/ResultStudioChangeSetPanel.module.css': 1,
       'components/settings/ExperimentalFeaturesSection.module.css': 6,
-      'components/ui/code-highlight.css': 6,
       'components/window/window-shell.module.css': 15,
       'components/workspace-panels/SshStatusDot.module.css': 3,
       'pages/home.module.css': 1,

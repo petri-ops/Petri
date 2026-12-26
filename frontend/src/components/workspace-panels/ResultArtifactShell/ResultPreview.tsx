@@ -14,7 +14,6 @@ import { MarkdownViewer } from '@/components/viewers/MarkdownViewer';
 import { TableViewer } from '@/components/viewers/TableViewer';
 import { HtmlViewer } from '@/components/viewers/HtmlViewer';
 import { TextViewer } from '@/components/viewers/TextViewer';
-import { codeLanguageForFile } from '@/components/ui/CodeHighlight';
 import { SpreadsheetViewer } from '@/components/viewers/SpreadsheetViewer';
 import { Model3DResultViewer } from '../Model3DResultViewer';
 import { VideoResultViewer } from '../VideoResultViewer';
@@ -232,7 +231,7 @@ export function ResultPreview({
     return (
       <TextViewer
         value={previewText}
-        language={viewerAdapter === 'json' ? 'json' : (codeLanguageForFile(selectedArtifactName) || undefined)}
+        language={viewerAdapter === 'json' ? 'json' : selectedArtifactName}
         readonly
         filePath={selectedArtifactName}
         className={styles.workspaceCodeEditor}

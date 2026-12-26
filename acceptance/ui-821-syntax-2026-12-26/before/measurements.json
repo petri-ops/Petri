@@ -1,0 +1,114 @@
+[
+  {
+    "name": "eslint.config.mjs",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "color(srgb 0.349412 0.398039 0.460392)": 26,
+      "rgb(249, 115, 22)": 12,
+      "rgb(27, 43, 64)": 9,
+      "rgb(34, 197, 94)": 41
+    },
+    "visible": true,
+    "lines": 72,
+    "theme": "light"
+  },
+  {
+    "name": "eslint.config.mjs",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "color(srgb 0.690353 0.719216 0.753569)": 26,
+      "rgb(251, 146, 60)": 12,
+      "rgb(234, 238, 242)": 9,
+      "rgb(74, 222, 128)": 41
+    },
+    "visible": true,
+    "lines": 72,
+    "theme": "dark"
+  },
+  {
+    "name": "package.json",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "rgb(34, 197, 94)": 39
+    },
+    "visible": true,
+    "lines": 74,
+    "theme": "light"
+  },
+  {
+    "name": "package.json",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "rgb(74, 222, 128)": 69
+    },
+    "visible": true,
+    "lines": 74,
+    "theme": "dark"
+  },
+  {
+    "name": "electron-builder.yml",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "color(srgb 0.349412 0.398039 0.460392)": 20,
+      "rgb(34, 197, 94)": 6
+    },
+    "visible": true,
+    "lines": 74,
+    "theme": "light"
+  },
+  {
+    "name": "electron-builder.yml",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "color(srgb 0.690353 0.719216 0.753569)": 20,
+      "rgb(74, 222, 128)": 6
+    },
+    "visible": true,
+    "lines": 74,
+    "theme": "dark"
+  },
+  {
+    "name": "README.md",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "rgb(27, 43, 64)": 26
+    },
+    "visible": true,
+    "lines": 0,
+    "theme": "light"
+  },
+  {
+    "name": "README.md",
+    "x": 1260,
+    "y": 112.138671875,
+    "width": 340,
+    "height": 640,
+    "colors": {
+      "rgb(234, 238, 242)": 26
+    },
+    "visible": true,
+    "lines": 0,
+    "theme": "dark"
+  }
+]

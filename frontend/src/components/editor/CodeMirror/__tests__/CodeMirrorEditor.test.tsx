@@ -70,6 +70,21 @@ afterEach(() => {
   cleanup();
 });
 
+describe('文件语法高亮', () => {
+  it('按扩展名区分 JSON 键、字符串、数值和普通文本', async () => {
+    const value = '{"title":"demo","count":42}';
+    const { container, rerender } = render(<CodeMirrorEditor value={value} language="data.json" readonly />);
+    await waitFor(() => {
+      const tokens = [...container.querySelectorAll('.cm-line span')];
+      const classes = ['"title"', '"demo"', '42'].map((text) => tokens.find((el) => el.textContent === text)?.className);
+      expect(classes.every(Boolean)).toBe(true);
+      expect(new Set(classes).size).toBe(3);
+    });
+    rerender(<CodeMirrorEditor value={value} language="notes.txt" readonly />);
+    await waitFor(() => expect(container.querySelector('.cm-line span:not(.cm-matchingBracket)')).toBeNull());
+  });
+});
+
 describe('CodeMirrorEditor (P0 smoke)', () => {
   it('mounts without throwing', () => {
     const { container } = render(<CodeMirrorEditor value="hello world" readonly />);

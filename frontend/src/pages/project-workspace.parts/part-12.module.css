@@ -333,7 +333,8 @@
   background: var(--petri-bg-surface);
   color: var(--petri-text);
   font-size: var(--petri-font-size-body);
-  line-height: 1.65;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
   overflow-y: auto;
   box-sizing: border-box;
 }

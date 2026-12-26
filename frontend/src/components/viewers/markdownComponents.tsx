@@ -167,7 +167,7 @@ export function createMarkdownHostComponents({
             e.preventDefault();
             onOpenWorkspaceFile({ path: resolved.path, name: resolved.name, url });
           }}
-          style={{ color: 'var(--petri-accent)', textDecoration: 'underline', cursor: 'pointer' }}
+          style={{ color: 'var(--petri-code-function)', textDecoration: 'underline', cursor: 'pointer' }}
         >
           {children}
         </a>

@@ -1,54 +1,49 @@
 .hljs {
-  color: var(--petri-code-text, var(--petri-text));
+  color: var(--petri-text);
   background: transparent;
 }
 
 .hljs-comment,
-.hljs-quote {
-  color: var(--petri-code-comment, #6a737d);
-  font-style: italic;
+.hljs-quote,
+.hljs-meta {
+  color: var(--petri-text-muted);
 }
 
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-literal,
-.hljs-section,
-.hljs-link {
-  color: var(--petri-code-keyword, #9c36b5);
+.hljs-template-tag {
+  color: var(--petri-code-keyword);
 }
 
 .hljs-string,
-.hljs-title,
-.hljs-name,
-.hljs-type,
-.hljs-attribute,
-.hljs-symbol,
-.hljs-bullet,
-.hljs-addition,
-.hljs-variable,
-.hljs-template-tag,
-.hljs-template-variable {
-  color: var(--petri-code-string, #176b3a);
+.hljs-regexp,
+.hljs-symbol {
+  color: var(--petri-code-string);
 }
 
 .hljs-number,
-.hljs-meta,
-.hljs-built_in,
-.hljs-builtin-name,
-.hljs-params {
-  color: var(--petri-code-number, #945500);
+.hljs-bullet,
+.hljs-char.escape_ {
+  color: var(--petri-code-number);
 }
 
-.hljs-function .hljs-title,
-.hljs-title.function_ {
-  color: var(--petri-code-function, #075985);
+.hljs-title,
+.hljs-section,
+.hljs-link,
+.hljs-type,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-name {
+  color: var(--petri-code-function);
 }
 
 .hljs-attr,
+.hljs-attribute,
 .hljs-property,
 .hljs-selector-id,
 .hljs-selector-class {
-  color: var(--petri-code-property, #9a3412);
+  color: var(--petri-code-property);
 }
 
 .hljs-deletion {
@@ -66,14 +61,4 @@
 
 .hljs-strong {
   font-weight: 700;
-}
-
-[data-theme='dark'] .hljs {
-  --petri-code-text: #d6deeb;
-  --petri-code-comment: #718096;
-  --petri-code-keyword: #c792ea;
-  --petri-code-string: #addb67;
-  --petri-code-number: #f78c6c;
-  --petri-code-function: #82aaff;
-  --petri-code-property: #ffcb6b;
 }
