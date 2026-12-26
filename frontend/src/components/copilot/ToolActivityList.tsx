@@ -6,7 +6,7 @@ import { ChatArtifactCard } from './ChatArtifactCard';
 import { ChatArtifactGridCard } from './ChatArtifactGridCard';
 import { groupGeneratedActivities } from '@/lib/generatedArtifactGroups';
 import { ToolRowBoundary } from './TimelineBoundaries';
-import { McpAppCard } from './gen-ui/McpAppCard';
+import { TimelineRows } from './tool-activity/TimelineRows';
 import { ActivityRow, QoderRow, ReasoningRow, TerminalRow } from './tool-activity/rows';
 import { RUNNING_STATUSES, useRunningElapsed } from './tool-activity/shared';
 
@@ -130,14 +130,7 @@ export function ToolActivityList({
                   preview={reasoningPreview(reasoningMap[iterationKey])}
                 />
               ) : null}
-              {(byIteration.get(iterationKey) || []).map((activity) => (
-                <ToolRowBoundary key={activity.key} resetKey={activity.key}>
-                  <QoderRow activity={activity} />
-                  {activity.mcpApp ? (
-                    <McpAppCard app={activity.mcpApp} title={`${activity.name} · MCP App`} />
-                  ) : null}
-                </ToolRowBoundary>
-              ))}
+              <TimelineRows items={byIteration.get(iterationKey) || []} projectId={projectId} />
             </div>
           ))}
         </div>

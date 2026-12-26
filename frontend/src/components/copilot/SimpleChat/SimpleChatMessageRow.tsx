@@ -16,7 +16,6 @@
 // 流式 tick 恒定（现有 hooks 均满足；新增调用方若传入不稳定回调，memo 退化为
 // 现状行为，无正确性风险）。
 import React, { useState } from 'react';
-import { createPortal } from 'react-dom';
 import { Icon } from '@/components/icons/Icon';
 import { HighlightedCode } from '@/components/ui/CodeHighlight';
 import { CopilotMarkdown } from '../copilotMarkdown';
@@ -36,8 +35,8 @@ import { resumeInterruptedConversation } from '../conversationRunStore';
 import type { SimpleMessage } from './types';
 import type { ExtractContext, FileReferenceClickDetail } from '@/lib/chat-file-references';
 import type { FormattedError } from '../useErrorFormatter';
-import { parseInlineAttachments, workspaceFileUrl, type InlineAttachmentImage } from './attachmentInline';
-import { ImagePreviewModal } from './ImagePreviewModal';
+import { parseInlineAttachments } from './attachmentInline';
+import { WorkspaceImageStrip } from './WorkspaceImageStrip';
 import { MessageStatsPanel } from './MessageStatsPanel';
 import petriLogo from '@/assets/petri-logo.png';
 // BLOCK-246 C4 — 动作注册表（复制/重新生成/分支/加入上下文/评价）
@@ -154,8 +153,6 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
   // 纯字符串预筛仅决定是否进入投影；投影本身负责围栏豁免/防注入，误入也零行为变化。
   const streamingCompose = m.role === 'assistant' && (streaming || Boolean(m.pending))
     && Boolean(m.content) && m.content.includes('::compose');
-  // UI-477 加映 — 点击放大（复用 ImagePreviewModal）；悬挂式小图不占正文主区。
-  const [zoomedImage, setZoomedImage] = useState<InlineAttachmentImage | null>(null);
   // BLOCK-255 C4 — 本条统计面板开合（行内状态；不污染父级 memo props）。
   const [statsOpen, setStatsOpen] = useState(false);
   // BLOCK-259 C14 — 常用追问 chips 开合（本地固定模板，不触发模型调用）。
@@ -259,39 +256,7 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
                 highlightCode={undefined}
               />
               {inlineImages.images.length > 0 && (
-                <div className="sc-msg-inline-images">
-                  {inlineImages.images.map((img) => (
-                    <button
-                      key={img.path}
-                      type="button"
-                      className="sc-msg-inline-image-btn"
-                      onClick={() => setZoomedImage(img)}
-                      aria-label={`放大查看 ${img.name}`}
-                      title="点击放大"
-                    >
-                      <img
-                        className="sc-msg-inline-image"
-                        src={workspaceFileUrl(projectId, img.path)}
-                        alt={img.name}
-                        loading="lazy"
-                      />
-                    </button>
-                  ))}
-                </div>
-              )}
-              {zoomedImage && createPortal(
-                <ImagePreviewModal
-                  attachment={{
-                    id: `inline-${zoomedImage.path}`,
-                    name: zoomedImage.name,
-                    type: 'image/png',
-                    size: 0,
-                    dataUrl: workspaceFileUrl(projectId, zoomedImage.path),
-                    previewUrl: workspaceFileUrl(projectId, zoomedImage.path),
-                  }}
-                  onClose={() => setZoomedImage(null)}
-                />,
-                document.body,
+                <WorkspaceImageStrip images={inlineImages.images} projectId={projectId} alignEnd />
               )}
             </div>
             {actionBar}

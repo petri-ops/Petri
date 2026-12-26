@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import styles from './TimelineRows.module.css';
 import { Icon } from '@/components/icons/Icon';
 import { petriEvents, dispatchPetriEvent } from '@/lib/events';
 import { getSubAgentTaskSnapshot, stopSubAgentTask, subscribeSubAgentTask } from '@/components/copilot/conversationRunStore';
@@ -491,7 +492,7 @@ export function QoderRow({ activity }: { activity: ToolActivityItem }) {
   // 预览：图标已表类型，有 actionDetail 时不再重复拼 → summary（点开照样看完整返回）
   const summaryText = activity.summary && activity.summary !== 'ok' ? activity.summary : '';
   const previewSource = isExec
-    ? (command.split('\n')[0] || '').slice(0, 120)
+    ? command.split('\n')[0] || ''
     : activity.actionDetail || summaryText || outputPreview;
   const subSnap = useSyncExternalStore(
     activity.agentRunId
@@ -526,6 +527,8 @@ export function QoderRow({ activity }: { activity: ToolActivityItem }) {
       : activity.status === 'error'
         ? `${baseAction}未果`
         : baseAction;
+  const pathEnd = !open && (isWrite || activity.name === 'workspace_read' || activity.name === 'read_image')
+    ? Math.max(previewSource.lastIndexOf('/'), previewSource.lastIndexOf('\\')) + 1 : 0;
   const ariaLabelWord = label || '命令';
   return (
     <div className={`sc-tool-activity sc-tool-qoder-row sc-tool-qoder-row-${activity.status}`} data-status={activity.status}>
@@ -534,6 +537,7 @@ export function QoderRow({ activity }: { activity: ToolActivityItem }) {
         className="sc-tool-row-head sc-tool-qoder-head"
         data-expanded={open || undefined}
         data-testid="qoder-row-head"
+        aria-description={previewSource || undefined}
         aria-expanded={open}
         aria-label={open ? `收起 ${ariaLabelWord}` : `展开 ${ariaLabelWord}`}
         title={open ? `收起 ${ariaLabelWord}` : `展开 ${ariaLabelWord}`}
@@ -550,12 +554,19 @@ export function QoderRow({ activity }: { activity: ToolActivityItem }) {
                 : 'sc-tool-qoder-kind'}
             aria-hidden="true"
           >
-            <Icon name={activity.status === 'denied' ? 'shield' : kindIcon} size={12} />
+            <Icon name={activity.status === 'denied' ? 'shield' : activity.status === 'error' ? 'alert-circle' : kindIcon} size={15} />
           </span>
         )}
         {!previewSource && label && <span className="sc-tool-qoder-label">{label}</span>}
         {previewSource && (
-          <span className="sc-tool-qoder-preview" title={previewSource}>{previewSource}</span>
+          <span className={`sc-tool-qoder-preview ${pathEnd ? styles.path : isExec ? styles.command : ''}`} title={previewSource}>
+            {pathEnd ? (
+              <>
+                <span>{previewSource.slice(0, pathEnd)}</span>
+                <span>{previewSource.slice(pathEnd)}</span>
+              </>
+            ) : previewSource}
+          </span>
         )}
         {/* BLOCK-247（Q2b）— 联网来源标签：时间线单行也带出来源主机名，
             「这段结论从哪来」不用先展开详情 */}

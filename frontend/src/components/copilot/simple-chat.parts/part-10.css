@@ -600,38 +600,6 @@
   border-color: var(--petri-status-success);
 }
 
-/* BLOCK-150 加映（UI-477）— 用户消息图片附件内联渲染：悬挂式小图不占正文主区 */
-.sc-msg-inline-images {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--petri-space-2);
-  margin-top: var(--petri-space-2);
-}
-
-.sc-msg-inline-image-btn {
-  padding: 0;
-  border: 1px solid var(--petri-border-card);
-  border-radius: var(--petri-radius-lg);
-  background: var(--petri-surface, transparent);
-  box-shadow: var(--petri-shadow-float, 0 4px 12px rgb(0 0 0 / 12%));
-  cursor: zoom-in;
-  overflow: hidden;
-  transition: transform var(--petri-duration-fast) ease, box-shadow var(--petri-duration-fast) ease;
-}
-
-.sc-msg-inline-image-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--petri-shadow-float, 0 6px 16px rgb(0 0 0 / 18%));
-}
-
-.sc-msg-inline-image {
-  display: block;
-  width: 96px;
-  height: 96px;
-  object-fit: cover;
-}
-
 /* UI-477 加映 — 图片附件芯片：无文件名形态（缩略图+悬浮移除），紧凑圆角 */
 .sc-attachment:has(.sc-attachment-preview-btn) {
   padding: 2px;

@@ -14,6 +14,7 @@
 // ============================================================
 
 import { useState } from 'react';
+import styles from './tool-activity/TimelineRows.module.css';
 
 import { Icon } from '@/components/icons/Icon';
 
@@ -167,6 +168,8 @@ export function ConversationTimeline({
   // 无工具段时保留原生节点（如纯思考行本身已默认折叠）。
   const runOpen = !hasTools || runExpanded;
 
+  const hasIssue = toolsSegments.some(segment => segment.failedCount > 0
+    || segment.activities.some(item => item.status === 'denied' || item.status === 'error'));
   const totalCalls = toolsSegments.reduce((n, s) => n + (s.totalCount ?? s.activities?.length ?? 0), 0);
   const totalDurationMs = toolsSegments.reduce((n, s) => n + (s.durationMs ?? 0), 0);
   const totalDuration = totalDurationMs > 0 ? formatToolDuration(totalDurationMs) : null;
@@ -243,12 +246,14 @@ export function ConversationTimeline({
   }
   if (nodes.length === 0) return null;
 
+  const timelineClass = ['sc-conversation-timeline', styles.timeline, className].filter(Boolean).join(' ');
   const renderFoldLine = (open: boolean): React.ReactElement => (
     <button
       type="button"
       className="sc-tool-row-head sc-tool-qoder-head sc-run-fold-line"
       data-running={isRunning || undefined}
       aria-expanded={open}
+      aria-description={hasIssue ? '部分操作未完成' : undefined}
       aria-label={open ? '收起执行过程' : '展开执行过程'}
       title={open ? '收起执行过程' : '展开执行过程'}
       onClick={() => setRunExpanded(!open)}
@@ -258,12 +263,14 @@ export function ConversationTimeline({
           <Icon name="wrench" size={12} />
         </span>
       ) : (
-        <span className="sc-tool-qoder-glyph sc-tool-qoder-glyph-success" aria-hidden="true">✓</span>
+        <span className="sc-tool-qoder-kind" title={hasIssue ? '部分操作未完成' : undefined}>
+          <Icon name={hasIssue ? 'alert-circle' : 'clock'} size={15} label={hasIssue ? '部分操作未完成' : undefined} />
+        </span>
       )}
       <span className="sc-tool-qoder-label">
         {`执行工具 ${totalCalls} 次 · ${toolsSegments.length} 轮`}
       </span>
-      {totalDuration && <span className="sc-tool-activity-duration">{totalDuration}</span>}
+      {totalDuration && <span className="sc-tool-activity-duration">· {totalDuration}</span>}
       <span className="sc-tool-row-chevron" aria-hidden="true">
         <Icon name={open ? 'chevron-down' : 'chevron-right'} size={12} />
       </span>
@@ -278,7 +285,7 @@ export function ConversationTimeline({
         return null;
       }
       return (
-        <div className={className ? `sc-conversation-timeline ${className}` : 'sc-conversation-timeline'}>
+        <div className={timelineClass}>
           {artifactJobs.map((job) => (
             <ChatArtifactCard key={job.toolJobId} toolJobId={job.toolJobId} expanded projectId={projectId} lightweight durationMs={job.durationMs} />
           ))}
@@ -287,7 +294,7 @@ export function ConversationTimeline({
       );
     }
     return (
-      <div className={className ? `sc-conversation-timeline ${className}` : 'sc-conversation-timeline'}>
+      <div className={timelineClass}>
         <div className="sc-tool-activity sc-tool-qoder-row sc-run-fold">
           {renderFoldLine(false)}
         </div>
@@ -300,7 +307,7 @@ export function ConversationTimeline({
   }
 
   return (
-    <div className={className ? `sc-conversation-timeline ${className}` : 'sc-conversation-timeline'}>
+    <div className={timelineClass}>
       {runExpanded && hasTools && renderFoldLine(true)}
       {nodes}
     </div>

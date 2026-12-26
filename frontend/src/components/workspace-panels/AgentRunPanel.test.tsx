@@ -130,10 +130,12 @@ describe('UI-404 AgentRunPanel 分区折叠', () => {
     expect(screen.getAllByText(/先列出目录结构/).length).toBeGreaterThanOrEqual(1);
     fireEvent.click(screen.getByText(/执行工具 1 次/));
     expect(screen.getByTestId('qoder-cluster-body')).toBeTruthy();
-    expect(screen.getByText('已思考')).toBeTruthy();
-    // UI-437 v5.6 — 思考行带短预览（单行省略），点行展开全文
-    expect(screen.getByText(/先看一眼目录/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: '展开 已思考' }));
-    expect(screen.getByText(/先看一眼目录/)).toBeTruthy();
+    // 收起时预览占据标签位，展开后显示标签和全文。
+    const preview = screen.getByRole('button', { name: '展开 思考' });
+    expect(preview.textContent).toContain('先看一眼目录');
+    expect(preview.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(preview);
+    expect(screen.getByRole('button', { name: '收起 思考' }).getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByText('先看一眼目录').tagName).toBe('P');
   });
 });

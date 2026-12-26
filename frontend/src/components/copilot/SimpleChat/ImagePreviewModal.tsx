@@ -58,6 +58,15 @@ export function ImagePreviewModal({
   const anchorIndex = Math.max(0, gallery.findIndex((item) => item.id === attachment.id));
   const [view, setView] = useState({ anchor: anchorIndex, index: anchorIndex, zoom: 1 });
   const imageRef = useRef<HTMLImageElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const previous = document.activeElement;
+    const dialog = dialogRef.current;
+    dialog?.focus({ preventScroll: true });
+    return () => {
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true });
+    };
+  }, []);
 
   // 宿主换图（点另一张缩略图）时跟上：**渲染期对齐**而不是 effect 里 setState
   // （反应式同步属于"props → state"派生，放 effect 会多跑一帧且触发级联渲染告警）。
@@ -82,6 +91,16 @@ export function ImagePreviewModal({
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Tab' && dialogRef.current) {
+        const controls = dialogRef.current.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]');
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (first && (document.activeElement === dialogRef.current || document.activeElement === (e.shiftKey ? first : last))) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
+        return;
+      }
       if (e.key === 'Escape') {
         onClose();
         return;
@@ -118,6 +137,8 @@ export function ImagePreviewModal({
       className="sc-preview-overlay"
       onClick={onClose}
       role="dialog"
+      ref={dialogRef}
+      tabIndex={-1}
       aria-modal="true"
       aria-label="图片预览"
     >
@@ -130,7 +151,7 @@ export function ImagePreviewModal({
           <span className="sc-preview-filename" title={current.name}>
             {current.name}
             {hasGallery && (
-              <span className="sc-preview-counter" data-testid="sc-preview-counter">
+              <span className="sc-preview-counter" aria-live="polite" data-testid="sc-preview-counter">
                 {' '}
                 {index + 1}/{gallery.length}
               </span>
@@ -243,7 +264,7 @@ export function ImagePreviewModal({
         {/* Footer */}
         <div className="sc-preview-footer">
           <span className="sc-preview-info">
-            {formatFileSize(current.size)} · {current.type || '未知类型'}
+            {current.size > 0 && `${formatFileSize(current.size)} · `}{current.type || '未知类型'}
           </span>
           <span className="sc-preview-hint">
             {hasGallery ? '← → 切换图片 · ' : ''}
