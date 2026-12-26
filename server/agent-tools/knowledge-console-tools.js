@@ -334,6 +334,33 @@ const KNOWLEDGE_CONSOLE_TOOL_NAMES = new Set([
   'knowledge_doc_reindex',
 ]);
 
+// P1（2026-12-26）：workspace-write 档 schema 裁剪白名单（与 agent-tool-policy.js:253-264 严格同源，
+// 仅保留 sideEffect='workspace-write' 的 15 个工具 + workspace_exec；纯叶集合防 registry 环）。
+const WORKSPACE_WRITE_MUTATING_ALLOWLIST = new Set([
+  'workspace_write',
+  'workspace_replace',
+  'workspace_exec',
+  'workspace_worktree_create',
+  'workspace_worktree_remove',
+  'notebook_edit',
+  'computer_screenshot',
+  'model3d_apply',
+  'model3d_asset',
+  'model3d_share',
+  'speak_text',
+  'compose_video',
+  'godot_run',
+  'godot_scene_apply',
+  'model3d_blend_ops',
+  'svg_edit',
+]);
+// read/plan 档仍被 policy 拒绝的 low-risk 非只读写操作（保留 plan/todo_write/create_goal/update_goal/ask_user_question 等会话规划原语）。
+const READ_MODE_EXTRA_PRUNE = new Set([
+  'generate.html',
+  'speak_text',
+  'workspace_worktree_merge_request',
+]);
+
 /**
  * D3 — 会话台工具子集：context.toolSubset === 'knowledge-console' 时只下发白名单
  * 工具；其他值维持全量（现状行为，additive）。policy 层不因此绕过。
@@ -362,20 +389,31 @@ function resolveToolDefsForContext(context, allDefs) {
       return true;
     });
   }
-  // P1-3: accessMode / planMode schema 裁剪：read 或 plan 模式下不再向模型下发写盘/执行工具定义。
+  // P1-3 + P1(2026-12-26): accessMode / planMode schema 裁剪。
+  // read/plan 模式不向模型下发写盘/执行/合并工具；workspace-write 仅保留只读 + 白名单写工具与 workspace_exec。
   // P2-3: 改读纯叶模块 tool-metadata，消除 knowledge-console-tools -> registry 依赖环。
+  const accessMode = context && context.accessMode;
   const readOnlyMode = !fullOverride && Boolean(
-    context && (context.accessMode === 'read' || context.accessMode === 'plan' || context.planMode === true),
+    context && (accessMode === 'read' || accessMode === 'plan' || context.planMode === true),
   );
-  if (readOnlyMode) {
+  const workspaceWriteMode = !fullOverride && !readOnlyMode && accessMode === 'workspace-write';
+  if (readOnlyMode || workspaceWriteMode) {
     try {
       const { getToolMetadata } = require('../helpers/agent/tool-metadata');
       defs = defs.filter((def) => {
         const name = def && def.function && def.function.name;
         if (!name) return true;
+        if (readOnlyMode && READ_MODE_EXTRA_PRUNE.has(name)) return false;
         const meta = getToolMetadata(name);
         if (!meta) return true;
-        if (meta.readOnly === false && (meta.riskLevel === 'medium' || meta.riskLevel === 'high' || meta.destructive === true)) return false;
+        if (readOnlyMode) {
+          if (meta.readOnly === false && (meta.riskLevel === 'medium' || meta.riskLevel === 'high' || meta.destructive === true)) return false;
+          return true;
+        }
+        // workspace-write：保留只读工具、白名单写工具，以及 plan（读 op）/ ask_user_question（none）。
+        if (meta.readOnly === false && !WORKSPACE_WRITE_MUTATING_ALLOWLIST.has(name) && name !== 'plan' && name !== 'ask_user_question') {
+          return false;
+        }
         return true;
       });
     } catch { /* metadata 不可用时保留当前 defs（policy 门仍全量生效） */ }

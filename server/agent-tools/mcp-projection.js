@@ -26,6 +26,9 @@
 const manager = require('../mcp/client-manager');
 const toolPolicy = require('../helpers/mcp-tool-policy');
 const serverPolicy = require('../helpers/mcp-server-policy');
+const logger = require('../logger');
+
+let _lastTruncWarnKey = '';
 
 /**
  * BLOCK-204（W5）— 投影上限现为**可配**（`mcp-tool-policy` 族的 `projectionLimit`）。
@@ -186,7 +189,9 @@ function _buildProjection() {
   const limit = toolPolicy.projectionLimit(store);
   const threshold = catalogThreshold();
 
-  for (const statusRow of manager.getStatuses()) {
+  const statuses = manager.getStatuses();
+  for (let idx = 0; idx < statuses.length; idx += 1) {
+    const statusRow = statuses[idx];
     if (statusRow.status !== 'connected') continue;
     const allowed = _allowedToolsForServer(statusRow.id, store, serverStore);
     if (allowed.length === 0) continue;
@@ -216,7 +221,17 @@ function _buildProjection() {
         });
       }
     }
-    if (rows.length >= limit) return rows.slice(0, limit);
+    if (rows.length >= limit) {
+      const hasOverflow = rows.length > limit || statuses.slice(idx + 1).some((s) => s.status === 'connected');
+      if (hasOverflow) {
+        const key = `${limit}:${rows.length}:${statusRow.id}:${idx}`;
+        if (key !== _lastTruncWarnKey) {
+          _lastTruncWarnKey = key;
+          logger.warn(`[mcp-projection] projected tool list truncated at limit=${limit} (collected=${rows.length}, server=${statusRow.id})`);
+        }
+      }
+      return rows.slice(0, limit);
+    }
   }
   return rows;
 }

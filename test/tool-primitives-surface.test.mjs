@@ -162,7 +162,29 @@ test('P1-3⑤ slimSurface 与 accessMode 真实瘦身 schema；tool-router 永�
     assert.ok(!readNames.has('workspace_write'));
     assert.ok(!readNames.has('workspace_replace'));
     assert.ok(!readNames.has('workspace_exec'));
+    assert.ok(!readNames.has('generate.html'));
+    assert.ok(!readNames.has('speak_text'));
+    assert.ok(!readNames.has('workspace_worktree_merge_request'));
     assert.ok(readNames.has('workspace_read'));
+
+    // P1（2026-12-26）：workspace-write 模式同步裁剪非白名单 mutating schema，且白名单与 registry.js 同源。
+    const wsSlim = resolveToolDefsForContext({ slimSurface: true, accessMode: 'workspace-write' }, TOOL_DEFS);
+    const wsNames = new Set(wsSlim.map((t) => t.function.name));
+    assert.ok(wsNames.has('workspace_read'));
+    assert.ok(wsNames.has('workspace_write'));
+    assert.ok(wsNames.has('workspace_replace'));
+    assert.ok(wsNames.has('workspace_exec'));
+    assert.ok(wsNames.has('plan'));
+    assert.ok(wsNames.has('ask_user_question'));
+    assert.ok(!wsNames.has('spawn_agent'));
+    assert.ok(!wsNames.has('workspace_exec_background'));
+    assert.ok(!wsNames.has('generate.html'));
+    assert.ok(JSON.stringify(wsSlim).length < JSON.stringify(slim).length - 12000);
+    const regSrc = fs.readFileSync(path.join(ROOT, 'server/agent-tools/registry.js'), 'utf8');
+    const regWsWrites = [...regSrc.matchAll(/^\s*['"]?([\w.]+)['"]?\s*:\s*contract\([^)]*'workspace-write'/gm)].map((m) => m[1]);
+    for (const toolName of regWsWrites) {
+      assert.ok(wsNames.has(toolName) || !slimNames.has(toolName), `workspace-write schema 不得遗漏 registry 登记工具 ${toolName}`);
+    }
   } finally {
     if (prevDb === undefined) delete process.env.PETRI_DB_PATH;
     else process.env.PETRI_DB_PATH = prevDb;
