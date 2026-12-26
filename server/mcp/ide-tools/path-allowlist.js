@@ -64,10 +64,11 @@ function resolveAllowlisted(inputPath) {
   for (const root of candidates) {
     const joined = safeJoinUnder(root, inputPath);
     if (joined) {
-      // 二次验证：拒绝名单
-      const segments = joined.split(path.sep);
+      // 二次验证：拒绝名单（相对 root 且大小写不敏感，防止 macOS APFS 下 .GIT/.SSH 大小写绕过）
+      const rel = path.relative(root, joined);
+      const segments = rel ? rel.split(path.sep) : [];
       for (const seg of segments) {
-        if (DENY_SEGMENTS.has(seg)) {
+        if (DENY_SEGMENTS.has(seg.toLowerCase())) {
           return { ok: false, reason: `path segment "${seg}" is deny-listed` };
         }
       }

@@ -303,19 +303,74 @@ function _callContract(mcpApproval = null) {
   };
 }
 
+function _base64ByteLength(value) {
+  const s = String(value || '').replace(/\s+/g, '');
+  if (!s) return 0;
+  const padding = s.endsWith('==') ? 2 : s.endsWith('=') ? 1 : 0;
+  return Math.max(0, Math.floor((s.length * 3) / 4) - padding);
+}
+
+function _extractMcpContent(content) {
+  const blocks = Array.isArray(content) ? content : [];
+  const textParts = [];
+  const mediaBlocks = [];
+  for (const block of blocks) {
+    if (!block || typeof block !== 'object') continue;
+    if (block.type === 'text' && typeof block.text === 'string') {
+      textParts.push(block.text);
+      continue;
+    }
+    if (block.type === 'image' && typeof block.data === 'string' && typeof block.mimeType === 'string') {
+      const byteLen = _base64ByteLength(block.data);
+      if (byteLen <= 5 * 1024 * 1024) {
+        mediaBlocks.push({ type: 'image', mimeType: block.mimeType, data: block.data });
+      } else {
+        textParts.push(`[图片过大已跳过: ${block.mimeType} (${(byteLen / 1024 / 1024).toFixed(1)}MB)]`);
+      }
+      continue;
+    }
+    if (block.type === 'audio' && typeof block.data === 'string' && typeof block.mimeType === 'string') {
+      const byteLen = _base64ByteLength(block.data);
+      if (byteLen <= 10 * 1024 * 1024) {
+        mediaBlocks.push({ type: 'audio', mimeType: block.mimeType, data: block.data });
+      } else {
+        textParts.push(`[音频过大已跳过: ${block.mimeType} (${(byteLen / 1024 / 1024).toFixed(1)}MB)]`);
+      }
+      continue;
+    }
+    if (block.type === 'resource' && block.resource && typeof block.resource === 'object') {
+      const res = block.resource;
+      if (typeof res.text === 'string') {
+        textParts.push(res.uri ? `[resource:${res.uri}]\n${res.text}` : res.text);
+      } else if (res.uri) {
+        mediaBlocks.push({
+          type: 'resource',
+          uri: String(res.uri),
+          ...(typeof res.mimeType === 'string' ? { mimeType: res.mimeType } : {}),
+          ...(typeof res.blob === 'string' ? { blobSize: _base64ByteLength(res.blob) } : {}),
+        });
+      }
+      continue;
+    }
+    if (block.type === 'resource_link' && typeof block.uri === 'string') {
+      mediaBlocks.push({
+        type: 'resource_link',
+        uri: block.uri,
+        ...(typeof block.name === 'string' ? { name: block.name } : {}),
+        ...(typeof block.mimeType === 'string' ? { mimeType: block.mimeType } : {}),
+      });
+    }
+  }
+  return { text: textParts.join('\n'), mediaBlocks };
+}
+
 /** 真实 MCP 调用 → 统一结果（direct 与 catalog call 共用）。 */
 async function _callServerToolResult(serverId, toolName, args, timeoutMs) {
   const called = await manager.callServerTool(serverId, toolName, args ?? {}, { timeoutMs });
   if (!called.ok) {
     return { ok: false, error: 'mcp_call_failed', message: called.error || 'unknown' };
   }
-  const content = called.result && Array.isArray(called.result.content)
-    ? called.result.content
-    : [];
-  const text = content
-    .filter((block) => block && block.type === 'text' && typeof block.text === 'string')
-    .map((block) => block.text)
-    .join('\n');
+  const { text, mediaBlocks } = _extractMcpContent(called.result && called.result.content);
   const isError = !!(called.result && called.result.isError);
   // BLOCK-447 — MCP App 页面：工具结果里的 _meta.ui.resourceUri 此前被丢弃（只取 content 文本），
   // 前端因此无法自动渲染交互页面。这里把 ui 描述保真透传到工具结果，供渲染层自动挂卡片。
@@ -324,8 +379,15 @@ async function _callServerToolResult(serverId, toolName, args, timeoutMs) {
     ? { serverId, uri: metaUi.resourceUri }
     : undefined;
   return isError
-    ? { ok: false, error: 'mcp_tool_error', message: text || 'MCP server returned isError' }
-    : { ok: true, server: serverId, tool: toolName, text, ...(ui ? { ui } : {}) };
+    ? { ok: false, error: 'mcp_tool_error', message: text || 'MCP server returned isError', ...(mediaBlocks.length ? { content: mediaBlocks } : {}) }
+    : {
+      ok: true,
+      server: serverId,
+      tool: toolName,
+      text,
+      ...(mediaBlocks.length ? { content: mediaBlocks } : {}),
+      ...(ui ? { ui } : {}),
+    };
 }
 
 /** catalog：只读 list/describe；每次调用重新读策略，不泄露 blocked/disabled。 */
@@ -523,4 +585,5 @@ module.exports = {
   projectedCountByServer,
   catalogModeByServer,
   mcpToolContract,
+  _extractMcpContent,
 };

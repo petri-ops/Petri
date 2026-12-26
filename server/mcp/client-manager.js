@@ -44,9 +44,9 @@ async function _listAllTools(client) {
 }
 
 /** @type {Map<string, {
- *   status: 'connecting'|'connected'|'disconnected'|'error',
+ *   status: 'connecting'|'connected'|'disconnected'|'error'|'auth_required'|'authorizing',
  *   tools: Array<object>, error: string|null, client: object|null, connectedAt: number|null,
- *   transport: 'stdio'|'http', lastErrorAt: number|null
+ *   transport: 'stdio'|'http'|'sse', lastErrorAt: number|null, authStartedAt: number|null
  * }>} */
 const _sessions = new Map();
 
@@ -410,7 +410,11 @@ async function readResource(id, uri) {
   }
 }
 
-/** 列出已连接 server 的资源清单（MCP resources/list）。 */
+/**
+ * 列出已连接 server 的资源清单（MCP resources/list）。
+ * @param {string} id
+ * @param {{ cursor?: string }} [options]
+ */
 async function listResources(id, { cursor } = {}) {
   const sess = _sessions.get(id);
   if (!sess || sess.status !== 'connected' || !sess.client) {
@@ -432,7 +436,11 @@ async function listResources(id, { cursor } = {}) {
   }
 }
 
-/** 列出已连接 server 的提示词模板（MCP prompts/list）。 */
+/**
+ * 列出已连接 server 的提示词模板（MCP prompts/list）。
+ * @param {string} id
+ * @param {{ cursor?: string }} [options]
+ */
 async function listPrompts(id, { cursor } = {}) {
   const sess = _sessions.get(id);
   if (!sess || sess.status !== 'connected' || !sess.client) {
@@ -553,6 +561,7 @@ function _resetForTests() {
  *   ① 注入硬化（恒生效）：command/args 不得含 shell 元字符；
  *   ② 命令白名单（显式生效）：allowlistEnv 设置时按该清单 fail-closed；未设置时保持既有语义
  *      （默认拒绝会改变产品能力面，属 U 类待裁决项，不在本包静默收窄）。
+ * @param {{ command?: string, args?: string[], allowlistEnv?: string }} [input]
  */
 function adjudicateStdioConfig({ command, args, allowlistEnv } = {}) {
   const { adjudicateMcpCommand } = require('../helpers/agent/security-boundaries');

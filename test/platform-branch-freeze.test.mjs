@@ -173,16 +173,6 @@ const BASELINE = new Set([
   'test/block511-open-path-exec-guard.test.mjs',
   'test/nso-s2-handle-convergence.test.mjs',
   'test/workspace-exec-error-hint.test.mjs',
-  // W5-03（2026-12-07）/ UPG-P0-04 D1：atomic-file 登记表原子写——chmod 仅在 POSIX 生效
-  // （win32 stat 无 POSIX 位，W7-12 已登记该保护强度限额；writeFileSync mode 传参在
-  // win32 同为最佳努力）。D1 收编后 canonical 在 vendor/std/atomic-file.js；
-  // 旧路径 host/shared-backend/atomic-file.js 薄 shim 已于 HOST-REFACTOR-BF 退场。
-  'vendor/std/atomic-file.js',
-  // HOST-SDK H2 登记：host-tools 的 Node fs/process 适配器（纯包边界）用 process.platform
-  // 做 POSIX/Windows 进程终止与 platform 字段；不得依赖宿主 src/platform-compat.js，登记留痕。
-  'vendor/host-tools/lib/node-adapters.js',
-  // HOST-SDK H4 登记：第二宿主示例 server.js 仅把 process.platform 写入 host 元数据字段，无分支逻辑。
-  'vendor/host-sdk/examples/web-host/server.js',
   // PKG-1（2026-12-15）补登：packaged runtime smoke 仅把 process.platform 写入 build-subject 元数据字段；
   // win-installer smoke 用 process.platform 做 Windows 执行平台门（非 Windows 直接报错退出）。
   // 均为打包 smoke 脚本，OS 语义本身，收敛到 platform-compat 无收益，登记留痕。

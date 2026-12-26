@@ -113,3 +113,27 @@ test('Step 3 MCP client-manager 补全 resources/prompts/分页与 stdio 空命�
   assert.match(routeSrc, /\/api\/mcp\/servers\/:id\/resources/);
   assert.match(routeSrc, /\/api\/mcp\/servers\/:id\/prompts\/get/);
 });
+
+test('Batch 1 mcp-projection 保留 image/audio/resource/resource_link 富媒体块且 path-allowlist 大小写不敏感拦截', () => {
+  const { _extractMcpContent } = require(path.join(ROOT, 'server/agent-tools/mcp-projection.js'));
+  const parsed = _extractMcpContent([
+    { type: 'text', text: 'hello' },
+    { type: 'image', mimeType: 'image/png', data: 'aGVsbG8=' },
+    { type: 'audio', mimeType: 'audio/wav', data: 'UklGRg==' },
+    { type: 'resource', resource: { uri: 'file:///a.txt', text: 'inline-text' } },
+    { type: 'resource', resource: { uri: 'file:///b.bin', mimeType: 'application/octet-stream', blob: 'YWJjZA==' } },
+    { type: 'resource_link', uri: 'https://example.com/x', name: 'doc', mimeType: 'text/html' },
+  ]);
+  assert.equal(parsed.text, 'hello\n[resource:file:///a.txt]\ninline-text');
+  assert.equal(parsed.mediaBlocks.length, 4);
+  assert.equal(parsed.mediaBlocks[0].type, 'image');
+  assert.equal(parsed.mediaBlocks[1].type, 'audio');
+  assert.equal(parsed.mediaBlocks[2].type, 'resource');
+  assert.equal(parsed.mediaBlocks[2].blobSize, 4);
+  assert.equal(parsed.mediaBlocks[3].type, 'resource_link');
+
+  const { resolveAllowlisted } = require(path.join(ROOT, 'server/mcp/ide-tools/path-allowlist.js'));
+  assert.equal(resolveAllowlisted('.GIT/config').ok, false);
+  assert.equal(resolveAllowlisted('.SSH/id_rsa').ok, false);
+  assert.equal(resolveAllowlisted('NODE_MODULES/pkg/index.js').ok, false);
+});
