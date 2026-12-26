@@ -70,4 +70,16 @@ describe('useWorkspaceSurfaceEvents (HOST-REFACTOR-F2)', () => {
     setup({ rightTab: 'review', activeConvId: 'c1' });
     expect(acknowledgeConversationChanges).toHaveBeenCalledWith('c1');
   });
+
+  it('UI-825: browserOpen 合法 http(s) 切内置浏览器并写 URL，非法协议忽略', () => {
+    const setBrowserUrl = vi.fn();
+    const { openRightPanel } = setup({ setBrowserUrl });
+    dispatch(petriEvents.browserOpen, { url: 'javascript:alert(1)' });
+    expect(setBrowserUrl).not.toHaveBeenCalled();
+    expect(openRightPanel).not.toHaveBeenCalled();
+
+    dispatch(petriEvents.browserOpen, { url: 'https://github.com/petri-ops/petri' });
+    expect(setBrowserUrl).toHaveBeenCalledWith('https://github.com/petri-ops/petri');
+    expect(openRightPanel).toHaveBeenCalledWith('browser');
+  });
 });

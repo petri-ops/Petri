@@ -12,23 +12,34 @@
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-literal,
-.hljs-template-tag {
+.hljs-template-tag,
+.hljs-doctag,
+.hljs-tag,
+.hljs-meta .hljs-keyword {
   color: var(--petri-code-keyword);
 }
 
 .hljs-string,
 .hljs-regexp,
-.hljs-symbol {
+.hljs-symbol,
+.hljs-template-variable,
+.hljs-subst,
+.hljs-meta .hljs-string {
   color: var(--petri-code-string);
 }
 
 .hljs-number,
 .hljs-bullet,
-.hljs-char.escape_ {
+.hljs-char.escape_,
+.hljs-variable.constant_,
+.hljs-selector-attr,
+.hljs-selector-pseudo {
   color: var(--petri-code-number);
 }
 
 .hljs-title,
+.hljs-title.function_,
+.hljs-title.class_,
 .hljs-section,
 .hljs-link,
 .hljs-type,
@@ -42,8 +53,15 @@
 .hljs-attribute,
 .hljs-property,
 .hljs-selector-id,
-.hljs-selector-class {
+.hljs-selector-class,
+.hljs-variable,
+.hljs-params {
   color: var(--petri-code-property);
+}
+
+.hljs-operator,
+.hljs-punctuation {
+  color: var(--petri-text-secondary);
 }
 
 .hljs-deletion {

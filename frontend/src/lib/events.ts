@@ -84,6 +84,8 @@ export const petriEvents = {
   /** Fired by the shared TitleBar; listened by BrowserPanel */
   browserBack: 'petri:browser-back',
   browserForward: 'petri:browser-forward',
+  /** UI-825 — 在工作区右栏内嵌浏览器打开外部 http(s) 网页链接。 */
+  browserOpen: 'petri:browser-open',
 
   /**
    * Fired by SimpleChat when a conversation is forked (via "创建分支" button).
@@ -396,6 +398,7 @@ export type PetriEventMap = {
   [petriEvents.uiActionRequest]: UiActionRequestDetail;
   [petriEvents.browserBack]: undefined;
   [petriEvents.browserForward]: undefined;
+  [petriEvents.browserOpen]: { url: string };
   [petriEvents.conversationForked]: ConversationForkedDetail;
   [petriEvents.agentTaskDone]: AgentTaskDoneDetail;
   [petriEvents.tokenBudget]: TokenBudgetDetail;

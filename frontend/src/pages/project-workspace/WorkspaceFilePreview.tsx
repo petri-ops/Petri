@@ -581,6 +581,9 @@ export function WorkspaceFilePreview({
               onOpenWorkspaceFile: onOpenFile
                 ? (linked) => onOpenFile(linked)
                 : undefined,
+              onOpenExternalUrl: projectId
+                ? (url) => dispatchPetriEvent(petriEvents.browserOpen, { url })
+                : undefined,
               onOpenImage: setLightboxSrc,
             })}
           />

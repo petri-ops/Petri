@@ -1,0 +1,48 @@
+{
+  "checks": {
+    "light": {
+      "mdOverflow": 0,
+      "codeCardCount": 2,
+      "firstLang": "bash",
+      "hasCopyBtn": true,
+      "bashTokenCount": 14,
+      "hasTableCard": true,
+      "tableFillsCard": true,
+      "extIcons": 2,
+      "ghIcons": 1,
+      "fileIcons": 3,
+      "linkNoDefaultUnderline": true,
+      "preCodeTransparent": true,
+      "mdZIndex": "10"
+    },
+    "dark": {
+      "mdOverflow": 0,
+      "codeCardCount": 2,
+      "firstLang": "bash",
+      "hasCopyBtn": true,
+      "bashTokenCount": 14,
+      "hasTableCard": true,
+      "tableFillsCard": true,
+      "extIcons": 2,
+      "ghIcons": 1,
+      "fileIcons": 3,
+      "linkNoDefaultUnderline": true,
+      "preCodeTransparent": true,
+      "mdZIndex": "10"
+    }
+  },
+  "externalIntercepted": [
+    "https://github.com/petri-ops/Petri/releases"
+  ],
+  "assertions": {
+    "noHorizontalOverflow": true,
+    "codeHeaderAndCopyPresent": true,
+    "bashSyntaxRichlyHighlighted": true,
+    "preCodeZeroDarkStripe": true,
+    "tableCardPresent": true,
+    "linkIconsAndNoDefaultUnderline": true,
+    "externalClickOpensInternalBrowser": true,
+    "watermarkShielded": true
+  },
+  "allPass": true
+}

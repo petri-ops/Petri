@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import '../ui/code-highlight.css';
+import { MarkdownCodeBlock, MarkdownTableCard } from './MarkdownBlocks';
+import { rehypeEnhanceShellHighlight } from './markdownBashHighlight';
 import styles from './MarkdownViewer.module.css';
 
 // BLOCK-334 P2 Slice A — Markdown 唯一 viewer：合并 MarkdownResultViewer（产物 URL 取数）
@@ -79,6 +81,12 @@ export function MarkdownViewer({
     };
   }, [source]);
 
+  const mergedComponents = useMemo<React.ComponentProps<typeof ReactMarkdown>['components']>(() => ({
+    pre: MarkdownCodeBlock,
+    table: MarkdownTableCard,
+    ...components,
+  }), [components]);
+
   if (current?.error) {
     return (
       <div className={styles.markdownError} data-testid="markdown-error" role="alert">
@@ -99,9 +107,9 @@ export function MarkdownViewer({
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeHighlight, [rehypeSanitize, sanitizeSchema]]}
+        rehypePlugins={[rehypeHighlight, rehypeEnhanceShellHighlight, [rehypeSanitize, sanitizeSchema]]}
         urlTransform={markdownUrlTransform}
-        components={components}
+        components={mergedComponents}
       >
         {current.text}
       </ReactMarkdown>

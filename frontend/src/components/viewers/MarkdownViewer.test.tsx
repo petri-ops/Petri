@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MarkdownViewer } from './MarkdownViewer';
-import { createResultMarkdownComponents } from './markdownComponents';
+import { createMarkdownHostComponents, createResultMarkdownComponents } from './markdownComponents';
 
 /**
  * BLOCK-142（成果面切片 E·renderer 补课）契约由 MarkdownViewer 承接；P2 增加 text 源与宿主注入用例。
@@ -164,5 +164,97 @@ describe('MarkdownViewer（BLOCK-334 P2 唯一 Markdown viewer，承接 BLOCK-14
     fireEvent.click(pcaImg);
     expect(onOpenImage).toHaveBeenCalledWith('http://localhost:3001/api/tools/file/job_1/pca.png');
     expect(screen.getByTestId('md-image-blocked')).toBeTruthy();
+  });
+
+  it('UI-825: 代码块带语言顶栏与一键复制，且 bash 命令/参数/操作符完整着色', async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+    const text = [
+      '```bash',
+      'npm install',
+      'cd frontend && npm run dev # 启动',
+      '```',
+    ].join('\n');
+    const { container } = render(<MarkdownViewer source={{ kind: 'text', text }} name="README.md" />);
+    expect(screen.getByTestId('md-code-lang').textContent).toBe('bash');
+    const copyBtn = screen.getByTestId('md-code-copy');
+    fireEvent.click(copyBtn);
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('npm install\ncd frontend && npm run dev # 启动'));
+    // bash 命令词、操作符与注释均被着色（不再只有 cd 变色、npm/&& 全黑）
+    const tokens = Array.from(container.querySelectorAll('pre [class*="hljs-"]')).map((el) => ({
+      cls: el.className,
+      text: el.textContent,
+    }));
+    expect(tokens.some((t) => t.text === 'npm')).toBe(true);
+    expect(tokens.some((t) => t.text === '&&')).toBe(true);
+    expect(tokens.some((t) => t.cls.includes('hljs-comment'))).toBe(true);
+  });
+
+  it('UI-825: 表格带卡片容器、复制为 Markdown 与宽窄模式切换', async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+    const text = [
+      '| 层 | 技术 | 入口 |',
+      '| --- | --- | --- |',
+      '| 桌面壳 | Electron | `src/main.js` |',
+      '| 前端 | React 18 | `frontend/src/` |',
+    ].join('\n');
+    render(<MarkdownViewer source={{ kind: 'text', text }} name="README.md" />);
+    const card = screen.getByTestId('md-table-card');
+    expect(card.getAttribute('data-width-mode')).toBe('full');
+
+    fireEvent.click(screen.getByTestId('md-table-more'));
+    fireEvent.click(screen.getByTestId('md-table-copy'));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith([
+      '| 层 | 技术 | 入口 |',
+      '| --- | --- | --- |',
+      '| 桌面壳 | Electron | src/main.js |',
+      '| 前端 | React 18 | frontend/src/ |',
+    ].join('\n')));
+
+    fireEvent.click(screen.getByTestId('md-table-more'));
+    fireEvent.click(screen.getByTestId('md-table-toggle-width'));
+    expect(card.getAttribute('data-width-mode')).toBe('compact');
+  });
+
+  it('UI-825: 外链带图标并默认走内置浏览器（Cmd/Ctrl 走系统），工作区文件链带文件图标', () => {
+    const onOpenExternalUrl = vi.fn();
+    const onOpenWorkspaceFile = vi.fn();
+    render(
+      <MarkdownViewer
+        source={{
+          kind: 'text',
+          text: '[GitHub Releases](https://github.com/petri-ops/petri/releases) · [AGENTS.md](./AGENTS.md) · [MIT](./LICENSE)',
+        }}
+        name="README.md"
+        components={createMarkdownHostComponents({
+          currentFilePath: 'README.md',
+          projectId: 'p1',
+          onOpenExternalUrl,
+          onOpenWorkspaceFile,
+        })}
+      />,
+    );
+    const ghLink = screen.getByRole('link', { name: /GitHub Releases/ });
+    expect(screen.getByTestId('md-link-site-github')).toBeTruthy();
+    expect(screen.getByTestId('md-link-external-icon')).toBeTruthy();
+
+    fireEvent.click(ghLink);
+    expect(onOpenExternalUrl).toHaveBeenCalledTimes(1);
+    expect(onOpenExternalUrl).toHaveBeenCalledWith('https://github.com/petri-ops/petri/releases');
+
+    fireEvent.click(ghLink, { metaKey: true });
+    expect(onOpenExternalUrl).toHaveBeenCalledTimes(1);
+
+    const agentsLink = screen.getByRole('link', { name: /AGENTS\.md/ });
+    expect(agentsLink.querySelector('[data-testid="md-link-file-icon"]')).toBeTruthy();
+    fireEvent.click(agentsLink);
+    expect(onOpenWorkspaceFile).toHaveBeenCalledWith(expect.objectContaining({ path: 'AGENTS.md' }));
   });
 });

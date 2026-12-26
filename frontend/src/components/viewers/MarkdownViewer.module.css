@@ -1,7 +1,7 @@
-/* BLOCK-142 切片 E + UI-824 — Markdown 预览唯一视觉真源（文件预览 + 产物预览共用）。
+/* BLOCK-142 切片 E + UI-824 + UI-825 — Markdown 预览唯一视觉真源（文件预览 + 产物预览共用）。
    主题纪律（petri-css-theme）：全量 var(--petri-*) 语义 token，无裸色值/无 slate/无遗留 token；
    global.css 的 code/pre/a/table 元素级规则会溅射进本组件（skill 铁律 5），
-   以下全部显式 scoped 中性化并建立出版级排版层级、留白与光影质感。 */
+   以下全部显式 scoped 中性化并建立出版级排版层级、代码卡顶栏、交互表格卡与图标链接质感。 */
 
 .markdownBody {
   color: var(--petri-text);
@@ -72,24 +72,63 @@
   color: var(--petri-text);
 }
 
-/* 链接：柔和细下划线 + 悬停淡色铺底，克制不刺眼 */
+/* 链接（UI-825）：去常驻笨重下划线，悬停给轻盈柔底与细提示；外链/工作区文件各自带细节图标 */
 .markdownBody a {
   color: var(--petri-code-function);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--petri-code-function) 36%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
+  text-decoration: none;
   border-radius: var(--petri-radius-sm);
+  padding: 0 2px;
+  margin: 0 -2px;
   transition:
     color var(--petri-duration-fast) var(--petri-ease-standard),
-    text-decoration-color var(--petri-duration-fast) var(--petri-ease-standard),
     background-color var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .markdownBody a:hover {
   color: var(--petri-code-function);
-  text-decoration-color: var(--petri-code-function);
-  background: color-mix(in srgb, var(--petri-code-function) 9%, transparent);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--petri-code-function) 10%, transparent);
+}
+
+.mdLinkExternal,
+.mdLinkWorkspace {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+
+.mdLinkSiteIcon {
+  flex: 0 0 auto;
+  color: var(--petri-text);
+  opacity: 0.85;
+  transform: translateY(-0.5px);
+}
+
+.mdLinkExternalIcon {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: var(--petri-code-function);
+  opacity: 0.65;
+  transition:
+    opacity var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.mdLinkExternal:hover .mdLinkExternalIcon {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
+.mdLinkFileIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: var(--petri-code-function);
+  transform: translateY(-0.5px);
 }
 
 /* 列表：弱化标号/圆点权重，突出加粗导语与层次节奏 */
@@ -139,8 +178,82 @@
   border-color: var(--petri-divider);
 }
 
-/* 代码块：微阴影柔底卡 + 暗色内凹层次；显式中性化 pre code 杜绝暗色条纹 */
-.markdownBody pre {
+/* 代码块卡片（UI-825）：顶部语言栏 + 一键复制 + 柔和主区；显式中性化 pre code 杜绝暗色条纹 */
+.codeCard {
+  margin: 1.05em 0 1.2em;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 50%, var(--petri-bg-surface));
+  box-shadow: var(--petri-shadow-sm);
+  overflow: hidden;
+}
+
+:global(html[data-theme='dark']) .codeCard,
+:global([data-theme='dark']) .codeCard {
+  background: color-mix(in srgb, var(--petri-bg-canvas) 84%, var(--petri-bg-subtle));
+  border-color: var(--petri-border-card);
+}
+
+.codeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-2);
+  padding: 6px 10px 6px 14px;
+  border-bottom: 1px solid var(--petri-divider);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 88%, var(--petri-bg-surface));
+}
+
+:global(html[data-theme='dark']) .codeHeader,
+:global([data-theme='dark']) .codeHeader {
+  background: color-mix(in srgb, var(--petri-bg-subtle) 52%, var(--petri-bg-canvas));
+}
+
+.codeLang {
+  font-family: var(--petri-font-mono);
+  font-size: 0.85em;
+  font-weight: 500;
+  color: var(--petri-text-secondary);
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.codeCopyAction {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-tertiary);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.codeCopyAction:hover {
+  color: var(--petri-text);
+  background: var(--petri-hover);
+  border-color: var(--petri-divider);
+}
+
+.markdownBody pre.codePre {
+  margin: 0;
+  padding: 13px 16px;
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 兼容宿主绕过 MarkdownCodeBlock 直接渲染裸 pre 时的兜底 */
+.markdownBody > pre {
   margin: 1.05em 0 1.15em;
   padding: 14px 16px;
   overflow-x: auto;
@@ -148,12 +261,6 @@
   border-radius: var(--petri-radius-lg);
   background: color-mix(in srgb, var(--petri-bg-subtle) 64%, var(--petri-bg-canvas));
   box-shadow: var(--petri-shadow-sm);
-}
-
-:global(html[data-theme='dark']) .markdownBody pre,
-:global([data-theme='dark']) .markdownBody pre {
-  background: color-mix(in srgb, var(--petri-bg-canvas) 82%, var(--petri-bg-subtle));
-  border-color: var(--petri-border-card);
 }
 
 .markdownBody pre code {
@@ -173,14 +280,126 @@
   border: 0;
 }
 
-/* GFM 表格：去生硬四边线框，改用横线层次 + 柔和表头 + 悬停微亮 */
+/* GFM 表格卡片（UI-825）：圆角外框 + 柔底表头 + 细列/行分隔 + 悬停展开/复制菜单 */
+.tableCard {
+  position: relative;
+  margin: 1.05em 0 1.2em;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-surface);
+  box-shadow: var(--petri-shadow-sm);
+  width: 100%;
+  max-width: 100%;
+  transition: width var(--petri-duration-base) var(--petri-ease-standard);
+}
+
+.tableCardCompact {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.tableScroll {
+  overflow-x: auto;
+  border-radius: var(--petri-radius-lg);
+}
+
+.tableActions {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: var(--petri-z-raised);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.tableCard:hover .tableActions,
+.tableCard:focus-within .tableActions,
+.tableActionsVisible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tableControl {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-pill);
+  background: color-mix(in srgb, var(--petri-bg-elevated) 92%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--petri-text-secondary);
+  box-shadow: var(--petri-shadow-sm);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.tableControl:hover {
+  color: var(--petri-text);
+  background: var(--petri-bg-elevated);
+  border-color: var(--petri-border-strong);
+}
+
+.tableMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: var(--petri-z-dropdown);
+  min-width: 168px;
+  padding: var(--petri-space-1);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-elevated);
+  box-shadow: var(--petri-shadow-menu);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tableMenuItem {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.tableMenuItem:hover {
+  background: var(--petri-hover);
+}
+
 .markdownBody table {
+  display: table;
   width: 100%;
   max-width: 100%;
   border-collapse: collapse;
-  margin: 1.05em 0 1.15em;
+  margin: 0;
   background: transparent;
   line-height: 1.5;
+}
+
+.tableCardCompact table {
+  display: table;
+  width: auto;
 }
 
 .markdownBody tr {
@@ -189,32 +408,30 @@
 
 .markdownBody thead tr {
   border: 0;
-  background: color-mix(in srgb, var(--petri-bg-subtle) 68%, transparent);
-}
-
-.markdownBody th:first-child {
-  border-top-left-radius: var(--petri-radius-sm);
-}
-
-.markdownBody th:last-child {
-  border-top-right-radius: var(--petri-radius-sm);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 82%, transparent);
 }
 
 .markdownBody th,
 .markdownBody td {
   border: 0;
   border-bottom: 1px solid var(--petri-divider);
-  padding: 8px 12px;
+  border-right: 1px solid color-mix(in srgb, var(--petri-divider) 65%, transparent);
+  padding: 9px 14px;
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
   font-size: var(--petri-font-size-body);
   color: var(--petri-text);
   overflow-wrap: break-word;
 }
 
+.markdownBody th:last-child,
+.markdownBody td:last-child {
+  border-right: 0;
+}
+
 .markdownBody th {
   font-weight: 600;
-  color: var(--petri-text-secondary);
+  color: var(--petri-text);
   border-bottom: 1px solid var(--petri-border-card);
   white-space: nowrap;
 }
@@ -225,7 +442,7 @@
 }
 
 .markdownBody tbody tr:hover {
-  background: color-mix(in srgb, var(--petri-hover) 58%, transparent);
+  background: color-mix(in srgb, var(--petri-hover) 55%, transparent);
 }
 
 .markdownBody tbody tr:last-child td {

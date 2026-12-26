@@ -15,12 +15,14 @@ export function useWorkspaceSurfaceEvents({
   activeConvId,
   openRightPanel,
   setRightToolMenuOpen,
+  setBrowserUrl,
 }: {
   rightOpen: boolean;
   rightTab: string;
   activeConvId: string | null;
   openRightPanel: (tab: string) => void;
   setRightToolMenuOpen: (open: boolean) => void;
+  setBrowserUrl?: (url: string) => void;
 }): {
   model3dOpenRequest: (Model3DOpenDetail & { nonce: number }) | null;
   agentTabRunId: string | null;
@@ -59,6 +61,16 @@ export function useWorkspaceSurfaceEvents({
       openRightPanel('agent');
     });
   }, [openRightPanel]);
+
+  // UI-825 — 工作区内 Markdown/产物点击 http(s) 外链：默认切右栏内嵌浏览器打开。
+  useEffect(() => {
+    return subscribePetriEvent(petriEvents.browserOpen, (detail) => {
+      const url = typeof detail?.url === 'string' ? detail.url.trim() : '';
+      if (!/^https?:\/\//i.test(url)) return;
+      setBrowserUrl?.(url);
+      openRightPanel('browser');
+    });
+  }, [openRightPanel, setBrowserUrl]);
 
   return { model3dOpenRequest, agentTabRunId, setAgentTabRunId };
 }

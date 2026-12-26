@@ -235,7 +235,7 @@ export function ProjectWorkspace(): React.ReactElement {
     rightTab,
     activeConvId,
     openRightPanel,
-    setRightToolMenuOpen,
+    setRightToolMenuOpen, setBrowserUrl,
   });
   // HOST-REFACTOR-F2 — 当前结果选择/统计/空选自动绑定簇外迁
   // （./project-workspace/useWorkspaceJobSelection.ts）。

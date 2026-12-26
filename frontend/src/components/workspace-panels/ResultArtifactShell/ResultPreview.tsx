@@ -2,6 +2,7 @@
 // JSX/文案/DOM/交互/状态全部沿用调用方传入值；组件边界不改变渲染结果。
 import React from 'react';
 import { Icon } from '@/components/icons/Icon';
+import { dispatchPetriEvent, petriEvents } from '@/lib/events';
 import styles from '@/pages/project-workspace.module.css';
 import type { ResultArtifactRecord } from '@/lib/result-manifest';
 import type { ArtifactRevision } from '@/components/artifact-core/resultStudioClient';
@@ -165,7 +166,11 @@ export function ResultPreview({
           components={createResultMarkdownComponents({
             selectedArtifactName, selectedArtifactUrl, viewedOutputPath: viewedRevision?.outputPath,
             projectId, artifacts, hasJob, buildUrl,
-            resolveArtifactUrl: resolveResultArtifactUrl, onOpenImage,
+            resolveArtifactUrl: resolveResultArtifactUrl,
+            onOpenExternalUrl: projectId
+              ? (url) => dispatchPetriEvent(petriEvents.browserOpen, { url })
+              : undefined,
+            onOpenImage,
           })}
         />
       </>
