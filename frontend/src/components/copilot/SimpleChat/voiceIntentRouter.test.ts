@@ -13,6 +13,9 @@ describe('voiceIntentRouter（UI-794：免按键语音本地意图路由）', ()
     expect(classifyVoiceUtterance('别说了')).toEqual({ kind: 'stop_playback' });
     expect(classifyVoiceUtterance('停一下。')).toEqual({ kind: 'stop_playback' });
     expect(classifyVoiceUtterance('清空输入框')).toEqual({ kind: 'clear_draft' });
+    expect(classifyVoiceUtterance('清空会话')).toEqual({ kind: 'clear_session' });
+    expect(classifyVoiceUtterance('重新开始。')).toEqual({ kind: 'clear_session' });
+    expect(classifyVoiceUtterance('新开对话')).toEqual({ kind: 'clear_session' });
     expect(classifyVoiceUtterance('发送', '帮我看一下日志')).toEqual({
       kind: 'send_draft',
       text: '帮我看一下日志',

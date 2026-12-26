@@ -73,12 +73,14 @@ export interface ConversationMessage {
 async function fetchConversationsOrThrow(
   status: ConversationStatus | 'all',
   projectId?: string,
-  opts?: { includeFederated?: boolean }
+  opts?: { includeFederated?: boolean; origin?: 'voice-panel' }
 ): Promise<ConversationSummary[]> {
   let url = getApiPrefix() + '/ai/conversations?status=' + status;
   if (projectId) url += '&project_id=' + encodeURIComponent(projectId);
   // BLOCK-88 P2（D3）：显式查看联邦委托会话（服务端默认视图隔离）
   if (opts && opts.includeFederated) url += '&includeFederated=1';
+  // UI-813：显式读取当前作用域的独立语音会话
+  if (opts && opts.origin === 'voice-panel') url += '&origin=voice-panel';
   const resp = await fetchWithTimeout(url, { timeoutMs: 15_000, 
     headers: getAuthHeader(),
   });
@@ -91,7 +93,7 @@ async function fetchConversationsOrThrow(
 export async function listConversations(
   status: ConversationStatus | 'all' = 'active',
   projectId?: string,
-  opts?: { includeFederated?: boolean }
+  opts?: { includeFederated?: boolean; origin?: 'voice-panel' }
 ): Promise<ConversationSummary[]> {
   try {
     return await fetchConversationsOrThrow(status, projectId, opts);
@@ -104,7 +106,7 @@ export async function listConversations(
 export async function listConversationsStrict(
   status: ConversationStatus | 'all' = 'active',
   projectId?: string,
-  opts?: { includeFederated?: boolean }
+  opts?: { includeFederated?: boolean; origin?: 'voice-panel' }
 ): Promise<ConversationSummary[]> {
   return fetchConversationsOrThrow(status, projectId, opts);
 }

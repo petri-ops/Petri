@@ -3,11 +3,15 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { StreamChatOptions } from '../copilotClient';
 
 const createConversationMock = vi.fn();
+const listConversationsMock = vi.fn().mockResolvedValue([]);
+const getConversationMessagesMock = vi.fn().mockResolvedValue([]);
 const streamChatMock = vi.fn();
 const cancelAgentTaskMock = vi.fn().mockResolvedValue(undefined);
 
 vi.mock('../copilotConversationsClient', () => ({
   createConversation: (...args: unknown[]) => createConversationMock(...args) as Promise<unknown>,
+  listConversations: (...args: unknown[]) => listConversationsMock(...args) as Promise<unknown>,
+  getConversationMessages: (...args: unknown[]) => getConversationMessagesMock(...args) as Promise<unknown>,
 }));
 
 vi.mock('../copilotClient', () => ({
@@ -20,6 +24,8 @@ import { useComposerVoice } from './useComposerVoice';
 afterEach(() => {
   vi.useRealTimers();
   createConversationMock.mockReset();
+  listConversationsMock.mockReset().mockResolvedValue([]);
+  getConversationMessagesMock.mockReset().mockResolvedValue([]);
   streamChatMock.mockReset();
   cancelAgentTaskMock.mockReset().mockResolvedValue(undefined);
 });
@@ -63,7 +69,7 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
     expect(call.context).toMatchObject({
       page: 'desktop-project',
       projectId: 'proj_123',
-      accessMode: 'read',
+      accessMode: 'full',
       voiceReplyMode: true,
     });
     expect(result.current.draftText).toBe('');
@@ -264,8 +270,13 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
     expect(result.current.turns.filter((t) => t.role === 'user')).toHaveLength(1);
   });
 
-  it('UI-811：项目内支持在只读与项目可写间切换，无项目全局视角锁定只读', async () => {
+  it('UI-813：默认完全访问，项目内三档切换、全局两档切换；支持自动回载历史与语音清空会话', async () => {
     vi.useFakeTimers();
+    listConversationsMock.mockResolvedValue([{ id: 'conv_prev_voice', origin: 'voice-panel' }]);
+    getConversationMessagesMock.mockResolvedValue([
+      { id: 'm1', role: 'user', content: '上一句问题', ts: '2026-12-26T00:00:00Z' },
+      { id: 'm2', role: 'assistant', content: '上一句答复', ts: '2026-12-26T00:00:01Z' },
+    ]);
     createConversationMock.mockResolvedValue({ id: 'conv_voice_perm' });
     streamChatMock.mockImplementation(async (opts: StreamChatOptions) => {
       opts.onDelta('好。');
@@ -277,11 +288,27 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
       ({ pid }) => useComposerVoice({ projectId: pid }),
       { initialProps: { pid: 'proj_123' } },
     );
-    expect(result.current.accessMode).toBe('read');
+    expect(result.current.accessMode).toBe('full');
     expect(result.current.canToggleWrite).toBe(true);
 
-    act(() => {
+    await act(async () => {
       result.current.handleHandsFreeChange(true);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(listConversationsMock).toHaveBeenCalledWith('active', 'proj_123', { origin: 'voice-panel' });
+    expect(result.current.turns).toEqual([
+      { id: 'm1', role: 'user', text: '上一句问题' },
+      { id: 'm2', role: 'assistant', text: '上一句答复' },
+    ]);
+
+    // 语音指令「清空会话」直接重置，无需手动点垃圾桶
+    act(() => {
+      result.current.handleHandsFreeTranscript('清空会话');
+    });
+    expect(result.current.turns).toEqual([]);
+
+    act(() => {
       result.current.toggleAccessMode();
     });
     expect(result.current.accessMode).toBe('workspace-write');
@@ -295,13 +322,59 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
     const writeCall = streamChatMock.mock.calls[0]?.[0] as StreamChatOptions;
     expect(writeCall.context?.accessMode).toBe('workspace-write');
 
-    // 切到无项目全局页 → 自动回锁 read 且禁止切写
-    rerender({ pid: '' });
-    expect(result.current.canToggleWrite).toBe(false);
-    expect(result.current.accessMode).toBe('read');
     act(() => {
       result.current.toggleAccessMode();
     });
     expect(result.current.accessMode).toBe('read');
+
+    act(() => {
+      result.current.toggleAccessMode();
+    });
+    expect(result.current.accessMode).toBe('full');
+
+    // 切到无项目全局页 → 保留 full 并支持 full <-> read 两档
+    rerender({ pid: '' });
+    expect(result.current.accessMode).toBe('full');
+    act(() => {
+      result.current.toggleAccessMode();
+    });
+    expect(result.current.accessMode).toBe('read');
+  });
+
+  it('UI-813：full 模式下命中 require-ack 动态防护时透出 pendingGuardAck（不静默绕过）', async () => {
+    vi.useFakeTimers();
+    createConversationMock.mockResolvedValue({ id: 'conv_voice_guard' });
+    streamChatMock.mockImplementation(async (opts: StreamChatOptions) => {
+      opts.onTaskStarted?.('task_guard_1');
+      opts.onToolResult?.({
+        name: 'workspace_exec',
+        summary: '被动态防护拦截',
+        toolResult: {
+          contractVersion: '1',
+          traceId: 't1',
+          callId: 'c1',
+          tool: 'workspace_exec',
+          status: 'denied',
+          terminationReason: 'approval_required',
+          durationMs: 10,
+          truncated: false,
+          sideEffects: { type: 'execution', riskTier: 'R2', resources: ['local.process'] },
+          data: { error: 'dynamic_guard_triggered', guardKey: 'exec:rm', message: '检测到高危删除命令' },
+        },
+      });
+      opts.onDone?.();
+      await Promise.resolve();
+    });
+
+    const { result } = renderHook(() => useComposerVoice({ projectId: 'proj_123' }));
+    act(() => {
+      result.current.handleHandsFreeChange(true);
+      result.current.handleHandsFreeTranscript('帮我清理临时目录。');
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(result.current.pendingGuardAck?.guardKey).toBe('exec:rm');
+    expect(result.current.pendingGuardAck?.toolName).toBe('workspace_exec');
   });
 });

@@ -61,10 +61,12 @@ test('UI-799: voice-panel conversation is isolated from main lookup/fallback unl
   assert.equal(allowedVoice.origin, 'voice-panel');
 });
 
-test('UI-799: ai-conversations route allowlists origin=voice-panel and excludes it from default GET list', () => {
+test('UI-799 / UI-813: ai-conversations route allowlists origin=voice-panel, isolates default GET list, and supports explicit ?origin=voice-panel reload', () => {
   const src = fs.readFileSync(path.resolve('server/routes/ai-conversations.js'), 'utf8');
   assert.match(src, /NOT IN \('federation-delegation', 'voice-panel'\)/);
   assert.match(src, /req\.body\.origin === 'voice-panel'/);
+  assert.match(src, /req\.query\.origin === 'voice-panel'/);
+  assert.match(src, /if \(voiceOnly\) where\.push\("origin='voice-panel'"\)/);
   const chatSrc = fs.readFileSync(path.resolve('server/routes/ai-agent/chat.js'), 'utf8');
   assert.match(chatSrc, /allowVoicePanel:\s*Boolean\(context && context\.voiceReplyMode === true\)/);
 });

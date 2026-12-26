@@ -16,6 +16,7 @@ export type VoiceIntentAction =
   | { kind: 'ignore' }
   | { kind: 'stop_playback' }
   | { kind: 'clear_draft' }
+  | { kind: 'clear_session' }
   | { kind: 'send_draft'; text: string }
   | { kind: 'buffer'; text: string }
   | { kind: 'submit'; text: string };
@@ -24,6 +25,7 @@ const NOISE_ONLY_RE = /^[\s.,。，、！？!?;；:：~…\-—嗯啊哦呃唔�
 const ENGLISH_HALLUCINATION_RE = /^(?:[\s.,!?'"-]*(?:he|yeah|uh|um|ah|oh|hmm|huh|okay|ok|the|a|i|you))+[\s.,!?'"-]*$/iu;
 const STOP_PLAYBACK_RE = /^(停|停一下|先停一下|别说了|闭嘴|暂停播报|停止播报)[。！!，,\s]*$/u;
 const CLEAR_DRAFT_RE = /^(清空|清空输入框|清掉|重写|算了重写|删掉草稿)[。！!，,\s]*$/u;
+const CLEAR_SESSION_RE = /^(清空会话|清空对话|清空记录|清除记录|清除会话|清除对话|重新开始|新开对话|开启新对话|换个新对话|重置会话|重置对话)[。！!，,\s]*$/u;
 const SEND_DRAFT_RE = /^(发送|发出去|就这个|发吧|提交)[。！!，,\s]*$/u;
 
 const TRAILING_CONNECTOR_RE = /(?:[，、,;；:：…]|\.{2,}|但是|不过|而且|然后|就是|因为|所以|如果|假如|虽然|比如|例如|我觉得|我想问|我想|还有|那个|这个|意思是|也就是说)\s*$/u;
@@ -60,6 +62,10 @@ export function classifyVoiceUtterance(rawText: string, existingDraft = ''): Voi
 
   if (CLEAR_DRAFT_RE.test(text)) {
     return { kind: 'clear_draft' };
+  }
+
+  if (CLEAR_SESSION_RE.test(text)) {
+    return { kind: 'clear_session' };
   }
 
   if (SEND_DRAFT_RE.test(text)) {

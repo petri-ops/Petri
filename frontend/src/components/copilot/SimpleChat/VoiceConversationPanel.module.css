@@ -396,6 +396,11 @@
   outline-offset: 1px;
 }
 
+.guardWrap {
+  padding: var(--petri-space-2) var(--petri-space-3) 0;
+  flex-shrink: 0;
+}
+
 .footer {
   display: flex;
   align-items: center;

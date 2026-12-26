@@ -4,7 +4,7 @@
  * 挂在 AppShell 顶层（TitleBar 与 Routes 外层）：
  * - 单例持有 useComposerVoice + useHandsFreeVoice + VoiceConversationPanel（portal 挂 body）；
  * - 切换项目或进入 /settings 均不卸载、不断麦、不中断当前对话；
- * - 始终走独立 origin='voice-panel' 会话（accessMode: 'read'），绝不污染各项目的多个手动会话；
+ * - 始终走独立 origin='voice-panel' 会话（默认 full，与主聊天 runtime-policy 同源，可切换档位），绝不污染各项目的多个手动会话；
  * - 进入 /settings 时保留上一项目上下文（方便边聊边调语速/音色），回到主页/项目列表/知识库切为全局视角（desktop-home）。
  * 零新依赖。
  */
@@ -117,8 +117,12 @@ export function GlobalVoiceProvider({ children }: { children: ReactNode }): Reac
   }), [busy, handsFreeError, listening, speaking, stop, supported, toggle]);
 
   const scopeLabel = focusProjectId
-    ? (voice.accessMode === 'workspace-write' ? '当前项目 · 可写' : '当前项目 · 只读')
-    : '全局只读 · 独立语音';
+    ? (voice.accessMode === 'full'
+      ? '当前项目 · 完全访问'
+      : voice.accessMode === 'workspace-write'
+        ? '当前项目 · 可写'
+        : '当前项目 · 只读')
+    : (voice.accessMode === 'full' ? '全局 · 完全访问' : '全局只读 · 独立语音');
 
   return (
     <GlobalVoiceContext.Provider value={api}>
@@ -130,6 +134,12 @@ export function GlobalVoiceProvider({ children }: { children: ReactNode }): Reac
         accessMode={voice.accessMode}
         canToggleWrite={voice.canToggleWrite}
         onToggleAccessMode={voice.toggleAccessMode}
+        pendingGuardAck={voice.pendingGuardAck}
+        guardAckBusy={voice.guardAckBusy}
+        guardAckNotice={voice.guardAckNotice}
+        ackedGuardKeys={voice.ackedGuardKeys}
+        onGuardAck={voice.handleGuardAck}
+        onGuardDismiss={voice.handleGuardDismiss}
         ttsSpeed={ttsSpeed}
         onTtsSpeedChange={handleTtsSpeedChange}
         endSilenceMs={endSilenceMs}

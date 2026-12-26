@@ -7,15 +7,16 @@
  *   streamChat（POST /api/ai/agent）收发（绝不向主 conversationId 或主消息流写记录）；
  * - 仍关联当前项目上下文、沿用同一后端执行器与审批边界，零第二套运行时、零新依赖。
  */
-import { useCallback, useEffect, useRef, useState, type MutableRefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 import { cancelAgentTask, streamChat, type ChatMessage } from '../copilotClient';
-import { createConversation } from '../copilotConversationsClient';
+import { createConversation, getConversationMessages, listConversations } from '../copilotConversationsClient';
 import type { ThinkingLevel } from '../thinkingLevel';
+import { findPendingGuardAck, type GuardAckActivity, type PendingGuardAck } from './hooks/useGuardAck';
 import { resolveSpokenBubbleText, useVoiceReplySpeaker } from './useVoiceReplySpeaker';
 import { classifyVoiceUtterance } from './voiceIntentRouter';
 import { registerPlaybackStopper, stopVoicePlayback } from './voicePlaybackController';
-import type { VoiceTurn } from './VoiceConversationPanel';
+import type { VoiceAccessMode, VoiceTurn } from './VoiceConversationPanel';
 
 const WAIT_FILLER_DELAY_MS = 3000;
 const WAIT_FILLER_TEXT = '稍等，我查一下。';
@@ -48,13 +49,19 @@ export function useComposerVoice({
   pendingSend: boolean;
   streaming: boolean;
   error: string | null;
-  accessMode: 'read' | 'workspace-write';
+  accessMode: VoiceAccessMode;
   canToggleWrite: boolean;
+  pendingGuardAck: PendingGuardAck | null;
+  guardAckBusy: boolean;
+  guardAckNotice: string | null;
+  ackedGuardKeys: string[];
   handsFreeUi: HandsFreeUiState;
   replySpeaking: boolean;
   handsFreeControlRef: MutableRefObject<{ stop: () => void } | null>;
   setHandsFreeUi: (state: HandsFreeUiState) => void;
   toggleAccessMode: () => void;
+  handleGuardAck: (mode: 'once' | 'task' | 'always', updatedInput?: unknown) => void;
+  handleGuardDismiss: () => void;
   handleHandsFreeChange: (listening: boolean) => void;
   handleHandsFreeTranscript: (text: string) => void;
   handleSendPending: () => void;
@@ -72,8 +79,13 @@ export function useComposerVoice({
   const [replyRunKey, setReplyRunKey] = useState('');
   const [assistantContent, setAssistantContent] = useState('');
   const [assistantError, setAssistantError] = useState(false);
-  const [accessMode, setAccessMode] = useState<'read' | 'workspace-write'>('read');
-  const [prevProjectId, setPrevProjectId] = useState(projectId);
+  // UI-813：按 owner 裁决默认完全访问（与 Petri 主聊天 runtime-policy approvalDefaultMode='full' 同源）；
+  // 后端 R3 / 用户规则 / 动态防护 / 信任天花板仍原样生效，require-ack 经 GuardAckCard 在浮窗内显式确认。
+  const [accessMode, setAccessMode] = useState<VoiceAccessMode>('full');
+  const [guardActivities, setGuardActivities] = useState<GuardAckActivity[]>([]);
+  const [ackedGuardKeys, setAckedGuardKeys] = useState<string[]>([]);
+  const [guardAckBusy, setGuardAckBusy] = useState(false);
+  const [guardAckNotice, setGuardAckNotice] = useState<string | null>(null);
   const [handsFreeUi, setHandsFreeUi] = useState<HandsFreeUiState>({
     listening: false,
     speaking: false,
@@ -81,13 +93,7 @@ export function useComposerVoice({
     error: null,
   });
 
-  // UI-811：切到新项目时回归只读默认（最小权限，不把 A 项目写权限带入 B 项目）。
-  if (projectId !== prevProjectId) {
-    setPrevProjectId(projectId);
-    if (accessMode !== 'read') setAccessMode('read');
-  }
-
-  const effectiveAccessMode: 'read' | 'workspace-write' = projectId ? accessMode : 'read';
+  const effectiveAccessMode: VoiceAccessMode = !projectId && accessMode === 'workspace-write' ? 'full' : accessMode;
   const handsFreeControlRef = useRef<{ stop: () => void } | null>(null);
   const draftRef = useRef('');
   const pendingTextRef = useRef('');
@@ -97,12 +103,17 @@ export function useComposerVoice({
   const turnsRef = useRef<VoiceTurn[]>([]);
   const abortCtrlRef = useRef<AbortController | null>(null);
   const activeTaskIdRef = useRef<string | null>(null);
+  const lastTaskIdRef = useRef<string | null>(null);
   const inFlightUserRef = useRef<{ text: string; turnId: string; gotFirstDelta: boolean } | null>(null);
   const waitFillerTimerRef = useRef<number | null>(null);
   const fillerStopRef = useRef<(() => void) | null>(null);
   const seqRef = useRef(0);
   const activeProjectRef = useRef(projectId);
-  const accessModeRef = useRef<'read' | 'workspace-write'>(effectiveAccessMode);
+  const enabledRef = useRef(false);
+  const streamingRef = useRef(false);
+  const historyLoadSeqRef = useRef(0);
+  const loadedScopeRef = useRef<string | null>(null);
+  const accessModeRef = useRef<VoiceAccessMode>(effectiveAccessMode);
   const submitDebounceMsRef = useRef(submitDebounceMs);
 
   useEffect(() => {
@@ -122,12 +133,32 @@ export function useComposerVoice({
   }, [submitDebounceMs]);
 
   useEffect(() => {
+    enabledRef.current = enabled;
+  }, [enabled]);
+
+  useEffect(() => {
+    streamingRef.current = streaming;
+  }, [streaming]);
+
+  useEffect(() => {
+    if (!guardAckNotice) return undefined;
+    const timer = window.setTimeout(() => setGuardAckNotice(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [guardAckNotice]);
+
+  useEffect(() => {
     activeProjectRef.current = projectId;
     if (voiceConvProjectRef.current !== projectId) {
       voiceConvProjectRef.current = projectId;
       voiceConvIdRef.current = null;
+      loadedScopeRef.current = null;
     }
   }, [projectId]);
+
+  const pendingGuardAck = useMemo(
+    () => findPendingGuardAck(guardActivities, ackedGuardKeys),
+    [guardActivities, ackedGuardKeys],
+  );
 
   const cancelTimer = useCallback((): void => {
     if (pendingTimerRef.current !== null) {
@@ -183,7 +214,48 @@ export function useComposerVoice({
     setTurns([]);
     inFlightUserRef.current = null;
     voiceConvIdRef.current = null;
+    lastTaskIdRef.current = null;
+    historyLoadSeqRef.current += 1;
+    setGuardActivities([]);
+    setAckedGuardKeys([]);
+    setGuardAckNotice(null);
   }, [abortActiveStream, clearPendingSubmit]);
+
+  const loadLatestVoiceHistory = useCallback(async (targetProjectId: string): Promise<void> => {
+    const reqSeq = historyLoadSeqRef.current + 1;
+    historyLoadSeqRef.current = reqSeq;
+    loadedScopeRef.current = targetProjectId;
+    try {
+      const convs = await listConversations('active', targetProjectId || undefined, { origin: 'voice-panel' });
+      if (historyLoadSeqRef.current !== reqSeq || !enabledRef.current || streamingRef.current || turnsRef.current.length > 0) return;
+      const latest = convs[0];
+      if (!latest?.id) return;
+      const msgs = await getConversationMessages(latest.id, 40);
+      if (historyLoadSeqRef.current !== reqSeq || !enabledRef.current || streamingRef.current || turnsRef.current.length > 0) return;
+      const restored: VoiceTurn[] = msgs
+        .filter((m) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim().length > 0)
+        .map((m) => ({
+          id: m.id,
+          role: m.role === 'user' ? 'user' as const : 'assistant' as const,
+          text: m.content,
+        }));
+      voiceConvIdRef.current = latest.id;
+      voiceConvProjectRef.current = targetProjectId;
+      if (restored.length > 0) {
+        turnsRef.current = restored;
+        setTurns(restored);
+      }
+    } catch {
+      /* 历史加载失败保持空白可新聊，不阻断语音主链 */
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
+    if (loadedScopeRef.current === projectId) return;
+    if (streamingRef.current) return;
+    void loadLatestVoiceHistory(projectId);
+  }, [enabled, loadLatestVoiceHistory, projectId]);
 
   useEffect(() => () => {
     cancelTimer();
@@ -215,6 +287,10 @@ export function useComposerVoice({
     abortActiveStream();
     stopVoicePlayback();
     setError(null);
+    setGuardActivities([]);
+    setAckedGuardKeys([]);
+    setGuardAckNotice(null);
+    historyLoadSeqRef.current += 1;
 
     seqRef.current += 1;
     const turnSeq = seqRef.current;
@@ -334,7 +410,7 @@ export function useComposerVoice({
         context: {
           page,
           projectId: targetProjectId || undefined,
-          accessMode: targetProjectId ? accessModeRef.current : 'read',
+          accessMode: accessModeRef.current,
           voiceReplyMode: true,
         },
         modelPresetId,
@@ -344,9 +420,23 @@ export function useComposerVoice({
         onTaskStarted: (taskId) => {
           if (abortCtrlRef.current === ctrl) {
             activeTaskIdRef.current = taskId;
+            lastTaskIdRef.current = taskId;
           } else if (taskId) {
             void cancelAgentTask(taskId).catch(() => {});
           }
+        },
+        onToolResult: (event) => {
+          if (ctrl.signal.aborted) return;
+          const tr = event.toolResult;
+          if (!tr || (tr.status !== 'denied' && tr.status !== 'error')) return;
+          const dataObj = tr.data && typeof tr.data === 'object' ? (tr.data as GuardAckActivity['resultData']) : undefined;
+          const activity: GuardAckActivity = {
+            status: tr.status,
+            name: event.name || tr.tool,
+            resultData: dataObj,
+            approval: tr.approval,
+          };
+          setGuardActivities((prev) => [...prev, activity]);
         },
         onDelta: (delta) => {
           if (ctrl.signal.aborted || !delta) return;
@@ -402,25 +492,91 @@ export function useComposerVoice({
     }
   }, [abortActiveStream, clearPendingSubmit, modelName, modelPresetId, stopWaitFiller, thinkingLevel]);
 
+  const handleGuardAck = useCallback((mode: 'once' | 'task' | 'always', updatedInput?: unknown): void => {
+    const taskId = activeTaskIdRef.current || lastTaskIdRef.current;
+    if (!pendingGuardAck || !taskId) return;
+    setGuardAckBusy(true);
+    const token = getToken();
+    void fetch(`${getPlatformApiPrefix()}/ai/agent/task/${encodeURIComponent(taskId)}/guard-ack`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({
+        guardKey: pendingGuardAck.guardKey,
+        scope: mode,
+        ...(pendingGuardAck.requestId ? { requestId: pendingGuardAck.requestId, decision: 'approve' } : {}),
+        ...(updatedInput !== undefined ? { updatedInput } : {}),
+      }),
+    })
+      .then(async (response) => {
+        const data = (await response.json().catch(() => ({}))) as { ok?: unknown; message?: unknown; error?: unknown };
+        if (data && data.ok) {
+          setAckedGuardKeys((current) => [...current, pendingGuardAck.guardKey]);
+          if (updatedInput !== undefined) {
+            setGuardAckNotice('已按你编辑的参数批准；模型重试该调用时将执行生效参数。');
+          } else if (mode === 'always') {
+            setGuardAckNotice('已将该 MCP 服务的信任位改为 allow。');
+          }
+          return;
+        }
+        const reason = typeof data.message === 'string' && data.message
+          ? data.message
+          : typeof data.error === 'string' && data.error ? data.error : `HTTP ${response.status}`;
+        setGuardAckNotice(`审批未生效：${reason}`);
+      })
+      .catch(() => {
+        setGuardAckNotice('审批未生效：网络错误，请重试。');
+      })
+      .finally(() => setGuardAckBusy(false));
+  }, [pendingGuardAck]);
+
+  const handleGuardDismiss = useCallback((): void => {
+    if (!pendingGuardAck) return;
+    const taskId = activeTaskIdRef.current || lastTaskIdRef.current;
+    setAckedGuardKeys((current) => [...current, pendingGuardAck.guardKey]);
+    if (!pendingGuardAck.requestId || !taskId) return;
+    const token = getToken();
+    void fetch(`${getPlatformApiPrefix()}/ai/agent/task/${encodeURIComponent(taskId)}/guard-ack`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({ requestId: pendingGuardAck.requestId, guardKey: pendingGuardAck.guardKey, decision: 'deny', scope: 'once' }),
+    }).catch(() => {});
+  }, [pendingGuardAck]);
+
   const handleHandsFreeChange = useCallback((listening: boolean): void => {
+    enabledRef.current = listening;
     setEnabled(listening);
-    if (!listening) {
-      setAccessMode('read');
-      accessModeRef.current = 'read';
+    if (listening) {
+      loadedScopeRef.current = null;
+      void loadLatestVoiceHistory(activeProjectRef.current);
+    } else {
+      loadedScopeRef.current = null;
       resetVoiceSession();
     }
-  }, [resetVoiceSession]);
+  }, [loadLatestVoiceHistory, resetVoiceSession]);
 
   const toggleAccessMode = useCallback((): void => {
-    if (!activeProjectRef.current) return;
+    const hasProject = Boolean(activeProjectRef.current);
     setAccessMode((prev) => {
-      const next = prev === 'workspace-write' ? 'read' : 'workspace-write';
+      let next: VoiceAccessMode;
+      if (hasProject) {
+        next = prev === 'full' ? 'workspace-write' : prev === 'workspace-write' ? 'read' : 'full';
+      } else {
+        next = prev === 'full' ? 'read' : 'full';
+      }
       accessModeRef.current = next;
       return next;
     });
   }, []);
 
   const handleClosePanel = useCallback((): void => {
+    enabledRef.current = false;
+    loadedScopeRef.current = null;
     resetVoiceSession();
     handsFreeControlRef.current?.stop();
     setEnabled(false);
@@ -438,6 +594,10 @@ export function useComposerVoice({
       clearPendingSubmit();
       draftRef.current = '';
       setDraftText('');
+      return;
+    }
+    if (action.kind === 'clear_session') {
+      resetVoiceSession();
       return;
     }
     if (action.kind === 'buffer') {
@@ -460,7 +620,7 @@ export function useComposerVoice({
     pendingTimerRef.current = window.setTimeout(() => {
       void dispatchVoicePrompt(pendingText);
     }, submitDebounceMsRef.current);
-  }, [clearPendingSubmit, dispatchVoicePrompt]);
+  }, [clearPendingSubmit, dispatchVoicePrompt, resetVoiceSession]);
 
   return {
     enabled,
@@ -470,12 +630,18 @@ export function useComposerVoice({
     streaming,
     error,
     accessMode: effectiveAccessMode,
-    canToggleWrite: Boolean(projectId),
+    canToggleWrite: true,
+    pendingGuardAck,
+    guardAckBusy,
+    guardAckNotice,
+    ackedGuardKeys,
     handsFreeUi,
     replySpeaking,
     handsFreeControlRef,
     setHandsFreeUi,
     toggleAccessMode,
+    handleGuardAck,
+    handleGuardDismiss,
     handleHandsFreeChange,
     handleHandsFreeTranscript,
     handleSendPending: () => {

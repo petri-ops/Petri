@@ -90,7 +90,7 @@ describe('VoiceConversationPanel（UI-798 / UI-802 独立语音对话浮层）',
     expect(screen.getByTestId('voice-panel-error').textContent).toContain('音频输入设备已断开');
   });
 
-  it('UI-811：仅在 canToggleWrite=true 时显示只读/项目可写切换钮并触发回调', () => {
+  it('UI-811 / UI-813：仅在 canToggleWrite=true 时显示访问档位切换钮并支持完全访问', () => {
     const onToggleAccessMode = vi.fn();
     const { rerender, props } = renderPanel({ canToggleWrite: false, accessMode: 'read', onToggleAccessMode });
     fireEvent.click(screen.getByTestId('voice-panel-collapse'));
@@ -102,6 +102,35 @@ describe('VoiceConversationPanel（UI-798 / UI-802 独立语音对话浮层）',
     expect(toggle.getAttribute('aria-pressed')).toBe('true');
     fireEvent.click(toggle);
     expect(onToggleAccessMode).toHaveBeenCalledTimes(1);
+
+    rerender(<VoiceConversationPanel {...props} canToggleWrite accessMode="full" onToggleAccessMode={onToggleAccessMode} />);
+    expect(screen.getByTestId('voice-access-toggle').textContent).toBe('完全访问');
+  });
+
+  it('UI-813：出现 pendingGuardAck 时自动展开浮窗并渲染确认卡', () => {
+    const onGuardAck = vi.fn();
+    const onGuardDismiss = vi.fn();
+    renderPanel({
+      pendingGuardAck: {
+        guardKey: 'exec:rm',
+        toolName: 'workspace_exec',
+        message: '高危删除需确认',
+        command: 'rm -rf tmp',
+        spans: null,
+        variant: 'danger',
+        intent: null,
+        argsPreview: null,
+        inputEditable: false,
+        pendingRequestCount: 1,
+        duplicatePending: false,
+        mcpServerId: null,
+        canAlways: false,
+      },
+      onGuardAck,
+      onGuardDismiss,
+    });
+    expect(screen.getByTestId('voice-conversation-panel').getAttribute('data-collapsed')).toBe('false');
+    expect(screen.getByTestId('voice-panel-guard-ack')).toBeTruthy();
   });
 
   it('UI-812：点击齿轮展开浮窗快捷设置，可直接调语速、收句停顿与提交缓冲', () => {

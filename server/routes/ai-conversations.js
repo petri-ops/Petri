@@ -59,7 +59,9 @@ module.exports = function mountConversations(app) {
       const projectId = _projectIdFromReq(req);
       // BLOCK-88 P2（D3）— 默认视图隔离：联邦委托会话（origin='federation-delegation'）
       // 不混入宿主默认会话列表；?includeFederated=1 显式查看（独立可见可清理）。
+      // UI-813 — ?origin=voice-panel 显式读取当前作用域的独立语音会话（默认列表仍严格排除）。
       const includeFederated = req.query.includeFederated === '1';
+      const voiceOnly = req.query.origin === 'voice-panel';
       const cols = 'id, title, status, last_page, project_id, message_count, created_at, updated_at, last_topic_shift_at, last_topic_shift_reason, parent_id, origin';
       const where = ['user_id=?'];
       const values = [userId];
@@ -68,7 +70,8 @@ module.exports = function mountConversations(app) {
       // BLOCK-88 P3：includeFederated=1 且未指定项目时跨项目列出（含已绑定项目的
       // 联邦委托会话——它们 project_id 非空，会被下方空项目子句挡掉）。
       else if (!includeFederated) where.push("COALESCE(project_id, '')=''");
-      if (!includeFederated) where.push("(origin IS NULL OR origin NOT IN ('federation-delegation', 'voice-panel'))");
+      if (voiceOnly) where.push("origin='voice-panel'");
+      else if (!includeFederated) where.push("(origin IS NULL OR origin NOT IN ('federation-delegation', 'voice-panel'))");
       // post-H9 K2 / K-01/K-11：additive hasMore/nextCursor 信封。默认仍取前 100 条，
       // 多查 1 条用于判断是否存在下一页（不额外 COUNT(*)，避免每页全表计数）。
       // `conversations` 数组形状与顺序不变，前端既有消费方忽略新增字段（向后兼容）。

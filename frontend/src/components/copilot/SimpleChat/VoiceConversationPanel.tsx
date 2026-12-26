@@ -9,8 +9,12 @@ import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { createPortal } from 'react-dom';
 import { Icon } from '@/components/icons/Icon';
 import button from '@/components/ui/controls/button.module.css';
+import { GuardAckCard } from './GuardAckCard';
+import type { PendingGuardAck } from './hooks/useGuardAck';
 import { resolveSpokenBubbleText } from './useVoiceReplySpeaker';
 import styles from './VoiceConversationPanel.module.css';
+
+export type VoiceAccessMode = 'read' | 'workspace-write' | 'full';
 
 export interface VoiceTurn {
   id: string;
@@ -23,9 +27,15 @@ export interface VoiceConversationPanelProps {
   open: boolean;
   placement?: 'composer' | 'global';
   scopeLabel?: string;
-  accessMode?: 'read' | 'workspace-write';
+  accessMode?: VoiceAccessMode;
   canToggleWrite?: boolean;
   onToggleAccessMode?: () => void;
+  pendingGuardAck?: PendingGuardAck | null;
+  guardAckBusy?: boolean;
+  guardAckNotice?: string | null;
+  ackedGuardKeys?: string[];
+  onGuardAck?: (mode: 'once' | 'task' | 'always', updatedInput?: unknown) => void;
+  onGuardDismiss?: () => void;
   ttsSpeed?: number;
   onTtsSpeedChange?: (speed: number) => void;
   endSilenceMs?: number;
@@ -84,9 +94,15 @@ export function VoiceConversationPanel(props: VoiceConversationPanelProps): Reac
 function VoiceConversationPanelBody({
   placement = 'composer',
   scopeLabel = '关联当前项目',
-  accessMode = 'read',
+  accessMode = 'full',
   canToggleWrite = false,
   onToggleAccessMode,
+  pendingGuardAck = null,
+  guardAckBusy = false,
+  guardAckNotice = null,
+  ackedGuardKeys = [],
+  onGuardAck,
+  onGuardDismiss,
   ttsSpeed,
   onTtsSpeedChange,
   endSilenceMs = 1000,
@@ -110,8 +126,17 @@ function VoiceConversationPanelBody({
 }: VoiceConversationPanelProps): ReactElement {
   const [collapsed, setCollapsed] = useState(true);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [prevGuardKey, setPrevGuardKey] = useState('');
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const hasQuickSettings = Boolean(onTtsSpeedChange || onEndSilenceMsChange || onSubmitDebounceMsChange);
+
+  const guardKeyNow = pendingGuardAck ? `${pendingGuardAck.requestId || ''}:${pendingGuardAck.guardKey}` : '';
+  if (guardKeyNow !== prevGuardKey) {
+    setPrevGuardKey(guardKeyNow);
+    if (guardKeyNow && collapsed) {
+      setCollapsed(false);
+    }
+  }
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -282,6 +307,39 @@ function VoiceConversationPanelBody({
               <span className={styles.errorText}>{error}</span>
             </div>
           )}
+          {guardAckNotice && (
+            <div className={styles.errorBar} role="status" data-testid="voice-guard-ack-notice">
+              <Icon name="info" size={14} className={styles.errorIcon} />
+              <span className={styles.errorText}>{guardAckNotice}</span>
+            </div>
+          )}
+          {pendingGuardAck && onGuardAck && onGuardDismiss && (
+            <div className={styles.guardWrap} data-testid="voice-panel-guard-ack">
+              <GuardAckCard
+                key={pendingGuardAck.requestId || pendingGuardAck.guardKey}
+                toolName={pendingGuardAck.toolName}
+                guardKey={pendingGuardAck.guardKey}
+                message={pendingGuardAck.message}
+                busy={guardAckBusy}
+                requestId={pendingGuardAck.requestId}
+                command={pendingGuardAck.command}
+                spans={pendingGuardAck.spans}
+                armedGuardKeys={ackedGuardKeys}
+                variant={pendingGuardAck.variant}
+                explanation={pendingGuardAck.explanation}
+                intent={pendingGuardAck.intent}
+                source={pendingGuardAck.source}
+                argsPreview={pendingGuardAck.argsPreview}
+                inputEditable={pendingGuardAck.inputEditable}
+                pendingRequestCount={pendingGuardAck.pendingRequestCount}
+                duplicatePending={pendingGuardAck.duplicatePending}
+                mcpServerId={pendingGuardAck.mcpServerId}
+                canAlways={pendingGuardAck.canAlways}
+                onAck={onGuardAck}
+                onDismiss={onGuardDismiss}
+              />
+            </div>
+          )}
 
           <div className={styles.messages} ref={scrollRef} data-testid="voice-panel-messages">
             {turns.length === 0 && !draftText ? (
@@ -339,13 +397,15 @@ function VoiceConversationPanelBody({
                   type="button"
                   className={`${button.ghostCard} ${styles.footerAction}`}
                   onClick={onToggleAccessMode}
-                  aria-pressed={accessMode === 'workspace-write'}
-                  title={accessMode === 'workspace-write'
-                    ? '当前可在项目内改文件与运行前台命令；点击切回只读'
-                    : '当前仅只读查阅；点击切换为项目可写（不放行高危/越界操作）'}
+                  aria-pressed={accessMode !== 'read'}
+                  title={accessMode === 'full'
+                    ? '当前完全访问（可执行子 Agent 与系统写操作，高危动作仍走确认卡）；点击切换档位'
+                    : accessMode === 'workspace-write'
+                      ? '当前可在项目内改文件与运行前台命令；点击切回只读'
+                      : '当前仅只读查阅；点击切换档位'}
                   data-testid="voice-access-toggle"
                 >
-                  <span>{accessMode === 'workspace-write' ? '项目可写' : '只读'}</span>
+                  <span>{accessMode === 'full' ? '完全访问' : accessMode === 'workspace-write' ? '项目可写' : '只读'}</span>
                 </button>
               )}
               {replySpeaking && (

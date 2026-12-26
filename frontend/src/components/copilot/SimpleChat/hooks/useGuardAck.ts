@@ -14,7 +14,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 import { getConversationRunSnapshot, type ConversationRunSnapshot } from '@/components/copilot/conversationRunStore';
 
-interface GuardAckActivity {
+export interface GuardAckActivity {
   status?: string;
   name?: string;
   resultData?: {
@@ -60,7 +60,7 @@ export interface PendingGuardAck {
 }
 
 /** L-31 同族纯函数：从 run 快照工具活动派生最新待确认拒绝卡（W5b 第一刀抽取，逻辑逐行平移）。 */
-function findPendingGuardAck(
+export function findPendingGuardAck(
   activities: GuardAckActivity[],
   ackedGuardKeys: string[],
   nowMs: number = Date.now(),
