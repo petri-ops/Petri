@@ -254,34 +254,14 @@ async function runAgentLoop({
   let staticPrompt = promptParts.staticPrefix;
   let systemPrompt = promptParts.dynamicContext;
 
-  // BLOCK-166 P0 — Gen UI 可视化输出根（仅 workspace 绑定会话注入；未绑定=能力诚实缺席）
-  try {
-    const genUiBlock = require('./helpers/ui/gen-ui-prompt').buildGenUiOutputRootBlock({
-      projectId: context && context.projectId,
-      conversationId: (_activeConv && _activeConv.id) || conversationId || null,
-    });
-    if (genUiBlock) systemPrompt += '\n\n' + genUiBlock;
-    // BLOCK-174 CP-11 — 数据面绑定：列出本会话已完成且带结果的 tool_jobs（≤5，
-    // 最近优先），模型可在 Gen UI 片段里经 petri.getData(jobId) 只读引用真实数据。
-    try {
-      const adbGen = require('./db').getAsyncDatabase();
-      const dataJobs = await adbGen.prepare(
-        `SELECT id, tool_id, name FROM tool_jobs
-         WHERE conversation_id = ? AND status = 'done' AND result_json IS NOT NULL
-         ORDER BY created_at DESC LIMIT 5`
-      ).all(conversationId);
-      if (dataJobs.length > 0) {
-        const lines = dataJobs.map((job) => `- jobId=${job.id}（${job.tool_id}${job.name ? ' · ' + job.name : ''}）`);
-        systemPrompt += '\n\n=== Gen UI 可用数据源（petri.getData(jobId) 只读；片段中绑定真实数据） ===\n' + lines.join('\n');
-      }
-    } catch (e) {
-      console.warn('[agent-runner] gen-ui data sources injection failed:', e && e.message ? e.message : e);
-    }
-  } catch (e) {
-    console.error('[agent-runner] gen-ui output root injection failed:', e && e.message ? e.message : e);
-  }
-
-  // BLOCK-93 P1 / BLOCK-394 B-03 — 角色专职约束与 run 内恒定纪律统一进 staticPrompt（首条 system）。
+  // BLOCK-166/172/174/157/69/94/99 — 上下文富集（Gen UI/技能索引/快照/记忆/摘要/计划/知识召回）
+  const {
+    enrichAgentPromptContext,
+    injectResidentHandover,
+    emitPostTerminalSideEffects,
+    resolveAgentToolSurface,
+    createSubagentReportGuardApplier,
+  } = require('./helpers/agent/agent-run-context');
   if (kind === 'subagent') {
     staticPrompt += '\n\n=== 汇报契约 ===\n'
       + '你的最终回复会由父智能体统一汇总，不直接面向最终用户。只回传你所辖部分的核对要点：'
@@ -293,106 +273,25 @@ async function runAgentLoop({
       + 'wait_agent 返回的摘要供你决策使用：不要在正文里逐个复述子智能体的结果，'
       + '等全部相关子任务到达终态后做一次统一汇总；个别子任务失败时如实说明并继续其余工作。';
   }
-
   staticPrompt +=
     '\n\n=== 任务清单使用纪律（todo_write） ===' +
     '\n- 接到多步任务（约 ≥3 步）时，先把工作拆成编号清单并用 todo_write 整单写入，再开始执行；简单问答不要使用清单。' +
     '\n- 开工某条前将其置 in_progress；完成立即置 completed（做完一条勾一条）。' +
     '\n- 计划变化时整单重发（增删改条目），保持清单与实际进度一致。' +
     '\n- 条目用一句话可验证的动词短语，不塞实现细节；清单是给用户看的进度承诺。';
-
   if (isGuest) {
-    staticPrompt += '\n\n=== 当前用户：未登录访客 ==='
-      + '\n- 当前没有可用的本地用户身份或项目范围；不要调用 query(projects/datasets/analyses/facts/memories)。'
-      + '\n- 可正常回答一般问题，但不要声称看到了账号、项目或历史分析。'
-      + '\n- 不可代替用户运行分析或执行写操作；需要项目能力时说明必须先进入有效的本地项目。'
-      + '\n- 回答务必有正文，不要只调工具不说话。';
+    staticPrompt += '\n\n=== 当前用户：未登录访客 ===' +
+      '\n- 当前没有可用的本地用户身份或项目范围；不要调用 query(projects/datasets/analyses/facts/memories)。' +
+      '\n- 可正常回答一般问题，但不要声称看到了账号、项目或历史分析。' +
+      '\n- 不可代替用户运行分析或执行写操作；需要项目能力时说明必须先进入有效的本地项目。' +
+      '\n- 回答务必有正文，不要只调工具不说话。';
   }
-
-  // BLOCK-157 W1 P2（KNW-2）— 技能索引常驻注入（run 内恒定，进静态前缀）。
-  try {
-    const skillsListing = await tool_skill_discover({});
-    if (skillsListing && skillsListing.ok && Array.isArray(skillsListing.skills)) {
-      const skillsBlock = buildSkillsIndexBlock(skillsListing.skills);
-      if (skillsBlock) staticPrompt += '\n\n' + skillsBlock;
-    }
-  } catch (e) {
-    console.warn('[agent-runner] skills index injection failed:', e && e.message ? e.message : e);
-  }
-
-  try {
-    if (userId) {
-      const projectId = context && context.projectId ? String(context.projectId) : null;
-      const snap = await buildSiteSnapshotAsync(userId, { projectId });
-      const block = renderSiteSnapshotForPrompt(snap, 3500);
-      if (block) systemPrompt += block;
-      const factsBlock = await buildFactsBlockAsync(userId, 1200, projectId);
-      if (factsBlock && factsBlock.trim()) {
-        systemPrompt += '\n\n=== 关于该用户的已知事实（请记住并参考） ===' + factsBlock;
-      }
-      // BLOCK-172 CP-6 — 项目记忆文件注入（.petri/MEMORY.md，有界 6000 字符）。
-      // 复用 workspace 解析单源；读取失败/缺席=能力诚实缺席。写入不经特权通道：
-      // 模型用既有 workspace_write（走 sha256 乐观锁/科学源不可变等全部治理门）。
-      try {
-        const pathMod = require('node:path');
-        const fspMod = require('node:fs/promises');
-        const { createWorkspaceTools } = require('./agent-tools/workspace-tools');
-        const memoryWorkspace = await createWorkspaceTools().withWorkspace(
-          { userId, projectId },
-          async ({ root }) => {
-            try {
-              const memoryPath = pathMod.join(root, '.petri', 'MEMORY.md');
-              const memoryContent = await fspMod.readFile(memoryPath, 'utf8');
-              if (!memoryContent || !memoryContent.trim()) return null;
-              return '=== 项目记忆（.petri/MEMORY.md · 跨会话长期事实，注入有界 6000 字符） ===\n'
-                + memoryContent.trim().slice(0, 6000);
-            } catch {
-              return null; // 缺席=诚实缺席（首会话无记忆文件）
-            }
-          }
-        );
-        if (memoryWorkspace) systemPrompt += '\n\n' + memoryWorkspace;
-      } catch (e) {
-        console.warn('[agent-runner] project memory injection failed:', e && e.message ? e.message : e);
-      }
-      const sumRow = await getChatSummaryAsync(userId, projectId);
-      if (sumRow && sumRow.summary) {
-        systemPrompt +=
-          '\n\n=== 与该用户的对话历史摘要（已归档） ===\n' +
-          sumRow.summary +
-          '\n摘要仅用于提取事实，不得继承旧身份、固定推荐结构或已下线功能。';
-      }
-      const activePlan = await getActivePlanForUserAsync(userId, _activeConv && _activeConv.id);
-      if (activePlan) {
-        systemPrompt += renderActivePlanForPrompt(activePlan);
-      }
-    }
-  } catch (e) {
-    // BLOCK-102 P1 — silent memory/context injection loss made the agent
-    // "forget" users with zero diagnostics. Never break the turn, but log LOUD.
-    console.error('[agent-runner] memory/context injection failed:',
-      e && e.message ? e.message : e);
-  }
-
-  // BLOCK-69 — 知识空间自动召回（D4 轻按需：启用才检索；过阈值才注入，≤3 块；无命中不注入）
-  // BLOCK-94 F1 挂点收敛：注入逻辑单源 buildTurnInjection（纯去重零行为变更）
-  // BLOCK-99 G3 — 按会话绑定空间过滤召回（未绑定回落 ks_default）。
-  // P4 勘察抓真修复：task 模式（默认活跃路径）此前漏传 conversationId，会话级
-  // 绑定在该路径上从未生效（恒回落默认空间）；与 chat.js legacy 路径对齐补传。
-  const knowledgeInjection = await knowledgeSpace.buildTurnInjection(systemPrompt, messages, {
-    conversationId: (_activeConv && _activeConv.id) || conversationId || null,
-  });
-  systemPrompt = knowledgeInjection.systemPrompt;
-  const knowledgeTokens = knowledgeInjection.knowledgeTokens;
-  // BLOCK-94 F5 — 引用溯源：注入了哪些知识块即发射专用事件（经 _emit 持久化 task_events，
-  // 重载后全量重放可重建；前端在助手回答上方渲染「知识溯源」条）
-  if (Array.isArray(knowledgeInjection.citations) && knowledgeInjection.citations.length > 0) {
-    _emit({
-      event: 'knowledge_citations',
-      taskId,
-      citations: knowledgeInjection.citations,
-    });
-  }
+  let knowledgeTokens = 0;
+  ({ staticPrompt, systemPrompt, knowledgeTokens } = await enrichAgentPromptContext({
+    staticPrompt, systemPrompt, context, userId, conversationId, _activeConv, messages, taskId, emit: _emit,
+    tool_skill_discover, buildSkillsIndexBlock, buildSiteSnapshotAsync, renderSiteSnapshotForPrompt,
+    buildFactsBlockAsync, getChatSummaryAsync, getActivePlanForUserAsync, renderActivePlanForPrompt, knowledgeSpace,
+  }));
 
   // BLOCK-99 G4 — 管理会话台纪律段（run 内恒定，进静态前缀）
   if (context && context.toolSubset === 'knowledge-console') {
@@ -480,22 +379,8 @@ async function runAgentLoop({
     console.log('[token-budget-estimation-error]', e && e.message);
   }
 
-  // BLOCK-77 P2 — 驻留任务交接班（双通道 B：agent 会话注入）。
-  // 项目存在 running 驻留任务时，把意图卡摘要追加进 system prompt（零轮询依赖——
-  // 读取走回访循环同款 Gateway 通道；无卡/读失败 = 零注入，不污染 prompt）。
-  try {
-    const b77ProjectId = context && context.projectId ? String(context.projectId) : '';
-    if (b77ProjectId) {
-      const { residentHandoverDigestByProjectId } = require('./helpers/remote-execution/resident-revisit');
-      const digest = await residentHandoverDigestByProjectId({ getAsyncDatabase: () => require('./db').getAsyncDatabase() }, b77ProjectId);
-      if (digest) {
-        systemPrompt += '\n\n=== 驻留任务交接班 ===\n' + digest;
-        systemPrompt += '\n请主动向用户简报以上驻留任务的进度与下一步建议（完成/失败已在通知面提示过的不必重复）。';
-      }
-    }
-  } catch (e) {
-    console.warn('[agent-runner] resident handover inject failed:', e && e.message);
-  }
+  // BLOCK-77 P2 — 驻留任务交接班（实现见 helpers/agent/agent-run-context.js）
+  systemPrompt = await injectResidentHandover({ systemPrompt, context });
   // BLOCK-212 + P1-1 — 静态前缀锁入 run 内恒定指令与安全约束，动态上下文留末尾（UI-797 语音约束仅追加此处）。
   const rolePrefix = roleDirective ? '\n\n=== 子智能体角色专职约束 ===\n' + roleDirective : '';
   const staticPrefix = staticPrompt + rolePrefix;
@@ -505,40 +390,10 @@ async function runAgentLoop({
     dynamicContext,
     messages,
   });
-  // BLOCK-99 G4 — 会话台工具子集（context.toolSubset === 'knowledge-console' 时只下发
-  // knowledge 白名单；其余值维持全量）。policy 层照常全量生效，此处是最外层收窄。
-  const baseTools = resolveToolDefsForContext({ ...(context || {}), slimSurface: true }, getToolDefs());
-  // BLOCK-249（Q4a）— 子代理工具约束（只收紧）：deny 优先、allow 取交集；
-  // 未配置 policy 时原样返回（零行为变化）。
-  const tools = require('./helpers/tools/tool-filter').filterToolDefs(baseTools, context && context.toolPolicy);
-  // BLOCK-113 W1-3 — 工具两跳预路由（默认关 PETRI_JEV_TOOL_ROUTE=1）；policy 层零变化。
-  let effectiveTools = tools;
-  let routedByBlock113 = false;
-  if (kind === 'primary' && !(context && context.toolSubset)) {
-    const _lastUserMsg = [...messages].reverse().find((m) => m && m.role === 'user');
-    if (_lastUserMsg && String(_lastUserMsg.content || '').trim()) {
-      try {
-        const { resolveToolRoute, narrowToolDefsByFamily } = require('./helpers/tools/tool-router');
-        const route = await resolveToolRoute(String(_lastUserMsg.content));
-        if (route.route) {
-          effectiveTools = narrowToolDefsByFamily(tools, route.family, DOMAIN_TOOL_DEFS);
-          routedByBlock113 = true;
-          try { _emit({ event: 'tool_route', family: route.family, confidence: route.confidence, defs: `${effectiveTools.length}/${tools.length}` }); } catch { /* 观测失败不阻断路由 */ }
-          try { console.log(`[block113] tool route adopted: family=${route.family} confidence=${route.confidence} defs=${effectiveTools.length}/${tools.length}`); } catch { /* 日志自身失败不阻断 */ }
-        }
-      } catch (e) {
-        try { console.warn('[block113] tool route failed, falling back to full defs:', e && e.message); } catch { /* warn 自身失败可忽略 */ }
-      }
-    }
-  }
-  // BLOCK-202 W3 — 工具曝光黑名单（runtime.toolDeny）+ 领域工具按需展开（核心常驻，专业域延迟加载）。
-  try { effectiveTools = require('./helpers/runtime-policy').filterToolDefs(effectiveTools); } catch (e) {
-    try { console.warn('[block202] tool deny filter skipped:', e && e.message); } catch { /* warn 自身失败可忽略 */ }
-  }
-  const toolSurface = require('./agent-tools/domain-tool-loader').createDeferredToolSurface(effectiveTools, {
-    context, userText: latestUserText(messages), enabled: !(context && context.toolSubset) && !routedByBlock113,
+  // 工具子集过滤 + BLOCK-113 路由 + BLOCK-202 黑名单 + 领域工具按需展开（见 agent-run-context.js）
+  const { effectiveTools, toolSurface } = await resolveAgentToolSurface({
+    context, kind, messages, getToolDefs, resolveToolDefsForContext, DOMAIN_TOOL_DEFS, emit: _emit,
   });
-  effectiveTools = toolSurface.getActiveTools();
 
   // Build tool context
   const toolCtx = {
@@ -672,29 +527,10 @@ async function runAgentLoop({
     }
   };
 
-  // BLOCK-119 P2 — 子智能体汇报门（默认关 PETRI_JEV_REPORT_GUARD=1；fail-open + RETRY×1）：
-  // runLoop 终态后、落库/child_finished 投递前，对子侧汇报过 output-judge 三态门。
-  // 关闭=零出站零行为变化（isReportGuardEnabled 短路）；详见 helpers/agent/report-guard.js 契约头。
-  // 加映 3（2026-09-23）— goals 随 spawn 声明（params.goals）逐目标完备性门控；
-  // steeringLines=运行中注入的显式指令行（【父智能体消息】/【用户留言】/[用户插入] 前缀，
-  // 由 M4 注入同步进 fullMessages），重写时逐字保留（修🟡重写丢指令行缺口）。
-  const steeringLines = (Array.isArray(fullMessages) ? fullMessages : [])
-    .filter((m) => m && m.role === 'user' && typeof m.content === 'string'
-      && (m.content.startsWith('【父智能体消息】') || m.content.startsWith('【用户留言】') || m.content.startsWith('[用户插入]')))
-    .map((m) => m.content);
-  let spawnGoals = [];
-  try {
-    const taskRow = agentTaskStore.getAgentTask(taskId);
-    spawnGoals = Array.isArray(taskRow && taskRow.params && taskRow.params.goals) ? taskRow.params.goals : [];
-  } catch { /* 读取失败=无目标，门按无 goals 语义走 */ }
-  const _reportGuardApply = (loopResult) => require('./helpers/agent/report-guard').applyToLoopResult(loopResult, {
-    enabled: kind === 'subagent',
-    request: String(((Array.isArray(messages) ? messages : []).find((m) => m && m.role === 'user') || {}).content || '').slice(0, 800),
-    goals: spawnGoals,
-    steeringLines,
-    callProvider: (body) => baseCallChatProvider(providerName, apiKey, body, null, null, { profileId, baseUrl }),
-    modelName,
-    onEvent: _emit,
+  // BLOCK-119 P2 — 子智能体汇报门（见 agent-run-context.js）
+  const _reportGuardApply = createSubagentReportGuardApplier({
+    kind, fullMessages, messages, taskId, agentTaskStore,
+    baseCallChatProvider, providerName, apiKey, profileId, baseUrl, modelName, emit: _emit,
   });
 
   let _loopOut; try { _loopOut = await _reportGuardApply(await runLoop({
@@ -827,59 +663,10 @@ async function runAgentLoop({
     if (terminal.status !== 'cancelled' && terminal.status !== 'completed') {
       try { const { maybeLaunchTaskLevelFallback } = require('./helpers/agent-fallback'); maybeLaunchTaskLevelFallback({ taskId, error: terminal.error, modelFallbackOccurred: modelFallbackOccurred === true, previousProfileId: profileId || null, kind, _activeConv, emit: (evt) => _emit(evt) }); } catch { /* A1 A 类：可选降级续跑失败保持诚实失败终态 */ }
     }
-    // 「终态对账」v1+BLOCK-120 v2（2026-09-21 用户裁决；v2=BK-03「继续冲」按队列推进）：
-    // 主任务终态时核对——存在失败/取消子任务而清单最后状态全部 completed → 下发对账提示
-    // （reconciliation_notice 事件 + agent_status 用户可见面；不改写清单、不阻断终态）。
-    // v2 条目级归属：子任务 params.todoRefs（spawn_agent/followup_task 声明制）反查清单，
-    // 已 completed 条目出条目级失真明细（kind=item_level_mismatch）；无 linkage=回退 v1
-    // 粗粒度 kind（向后兼容）。口径见 helpers/agent/agent-reconciliation.js 头注。
-    if (kind !== 'subagent') {
-      try {
-        const allEvents = agentTaskStore.getAgentTaskEventsSince(taskId, 0, AGENT_TASK_EVENTS_ALL_LIMIT);
-        const lastTodo = [...allEvents].reverse()
-          .find((e) => e.eventType === 'tool_call' && e.payload && e.payload.name === 'todo_write');
-        const todoItems = lastTodo && lastTodo.payload && lastTodo.payload.args
-          && Array.isArray(lastTodo.payload.args.items) ? lastTodo.payload.args.items : [];
-        const notice = computeReconciliationNotice(
-          todoItems,
-          agentTaskStore.listChildAgentTasks(taskId)
-        );
-        if (notice) {
-          _emit({ event: 'reconciliation_notice', taskId, ...notice, at: new Date().toISOString() });
-          _emit({ event: 'agent_status', phase: 'reconciliation', message: notice.message });
-        }
-      } catch { /* 对账失败不阻塞终态 */ }
-    }
-    // BLOCK-49 二期 proactive —— 子 agent 终态主动投递到父任务事件流：
-    // 用户在父任务 SSE 上无需 wait_agent 即可见（协议面 additive，前端
-    // 消费为候选）；父模型上下文不注入（诚实边界）。
-    if (kind === 'subagent') {
-      try {
-        const selfTask = agentTaskStore.getAgentTask(taskId);
-        const parentTaskId = selfTask && selfTask.params && selfTask.params.parentTaskId;
-        if (parentTaskId) {
-          // W5-01（2026-12-07）：seq 分配收归 store 单点——此前用子任务流末 seq 写父任务流，
-          // 父流水位被子 seq 抬高 → 订阅者增量与终态查不出、审批挂起（审查实测）。
-          agentTaskStore.appendAgentTaskEventAuto(parentTaskId, 'child_finished', {
-            // UI-382 — 前端 task 模式拍平 {seq, eventType, payload} 后按 payload.event
-            // 分发（copilotClient `_dispatchSseEvent`），payload 必须自带 event 字段，
-            // 否则 onChildFinished 永不触发、子智能体聚合条停在「运行中」。
-            event: 'child_finished',
-            childTaskId: taskId,
-            status: terminal.status,
-            summaryHead: String(assistantText || terminal.error || '').slice(0, 200),
-            // BLOCK-119 P2 — 汇报门标注（additive；默认关时为 null，前端按未知字段忽略）
-            reportGuard: reportGuardMeta || null,
-            at: new Date().toISOString(),
-          });
-        }
-      } catch { /* proactive 投递失败不影响终态落库 */ }
-    }
-    // BLOCK-109-CORE-ARCH P1（附录 A E3 裁决）— 终态 delta 合并（透明快照行，回放文本
-    // 恒等；详见 agent-task-store.coalesceTaskDeltas 头注）。合并失败不阻塞终态。
-    try {
-      agentTaskStore.coalesceTaskDeltas(taskId);
-    } catch { /* A1 A 类：终态 delta 合并失败不阻塞已落定的终态 */ }
+    emitPostTerminalSideEffects({
+      kind, taskId, terminal, assistantText, reportGuardMeta,
+      agentTaskStore, AGENT_TASK_EVENTS_ALL_LIMIT, computeReconciliationNotice, emit: _emit,
+    });
   } catch { /* A1 A 类：终态对账/投递增强失败不影响主终态与并发释放 */ }
 
   try {

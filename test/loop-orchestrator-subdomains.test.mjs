@@ -158,7 +158,8 @@ describe('loop-orchestrator-subdomains.test.mjs', () => {
       // BLOCK-172 CP-6 MEMORY.md 写入指引恢复为 strip 后注入（+2 行接线，见 W10-08 契约）。
       // P0-2 收紧 973→935（−38）：精简压缩/subagent 守卫与终态事件重排注释，只减不增。
       // P1-1 收紧 935→905（−30）：run 内恒定指令与安全约束统一归入 staticPrompt，精简冗余注释。
-      { file: 'server/agent-runner.js', anchor: 905 },
+      // 2026-12-26 拆分收紧 905→690（−215）：上下文富集/工具面解析/汇报门/终态附带通知抽至 helpers/agent/agent-run-context.js。
+      { file: 'server/agent-runner.js', anchor: 690 },
       // BLOCK-508 重锚 1579→1647（+68）：循环层 stall-resume 接线（import/重放过滤入口/
       // 有界续跑 for(;;)/stall 决策与去重），修复「已出字后停摆→break→手动重试」痛点。
       // 纯逻辑在独立模块 loop-stall-resume.js（本文件只薄接线）；按本测试纪律显式重锚留因，

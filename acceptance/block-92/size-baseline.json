@@ -264,17 +264,9 @@
       "lines": 917,
       "bytes": 19976,
       "sha256": "6d123d210bf738fef0bd2645bda0a36b01f36c85eeed68efe62a71adc7a266fa"
-    },
-    {
-      "path": "server/agent-runner.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 902,
-      "bytes": 47305,
-      "sha256": "b57658a79bf954b65304b5b5d0f2d90e4dfa615b06c6014e4f0322d9607e1c31"
     }
   ],
-  "total": 24734,
+  "total": 23832,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
