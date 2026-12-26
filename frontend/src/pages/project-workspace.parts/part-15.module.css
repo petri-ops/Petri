@@ -234,7 +234,7 @@
   align-items: center;
   flex-shrink: 0;
   gap: var(--petri-space-2);
-  max-width: 180px;
+  max-width: min(180px, 100%);
   min-height: 26px;
   padding: 3px var(--petri-space-2) 3px var(--petri-space-3);
   border: 1px solid transparent;

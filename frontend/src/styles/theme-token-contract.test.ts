@@ -392,7 +392,6 @@ describe('theme token contract', () => {
       'components/artifact-core/ResultStudioChangeSetPanel.module.css': 13,
       'pages/extensions/styles.module.css': 12,
       'components/desktop/WorkingTreeReview/ReviewMode.css': 11,
-      'components/workspace-panels/WorkspaceFileIcon.module.css': 9,
       'components/desktop/DesktopSettingsPanel/sections/MobileSync.module.css': 6,
       'components/workspace-panels/KnowledgeSpacePanel.module.css': 5,
       'pages/home.module.css': 5,

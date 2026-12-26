@@ -33,6 +33,21 @@ export const ICON_PATHS_B: Partial<Record<IconName, React.ReactNode>> = {
       <polyline points="14 2 14 8 20 8" />
     </>
   ),
+  'file-text': (
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6v6h6M8 12h8m-8 4h6" />
+  ),
+  'file-pdf': (
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6v6h6M9 17c3-4 4-10 2-10s1 9 5 9c3 0 0-4-7 0-3 2-1 3 0 1Z" />
+  ),
+  markdown: (
+    <>
+      <rect x="1.5" y="4.5" width="21" height="15" rx="2" />
+      <path d="M5 15.5v-7l3.5 4 3.5-4v7m5-7v7m-2.5-3 2.5 3 2.5-3" />
+    </>
+  ),
+  code: <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />,
+  braces: <path d="M9 3Q6 3 6 6v3q0 3-3 3 3 0 3 3v3q0 3 3 3m6-18q3 0 3 3v3q0 3 3 3-3 0-3 3v3q0 3-3 3" />,
+  hash: <path d="M4 8h17M3 16h17M10 3 7 21M17 3l-3 18" />,
   // SVG — vector file / chart artifact
   svg: (
     <>

@@ -343,14 +343,16 @@ export function RightFileTree({
         {treeOpen && (
           <aside
             className={styles.workspaceFileTreePaneWrap}
-            style={{ width: treeWidth, maxWidth: '65%' }}
+            style={openFiles.length === 0 ? { width: '100%', maxWidth: '100%' } : { width: treeWidth, maxWidth: '65%' }}
           >
-            <div
-              className={styles.workspaceFileTreeResize}
-              onMouseDown={startTreeResize}
-              onPointerMove={trackResizeGlow}
-              title="拖拽调整文件树宽度"
-            />
+            {openFiles.length > 0 && (
+              <div
+                className={styles.workspaceFileTreeResize}
+                onMouseDown={startTreeResize}
+                onPointerMove={trackResizeGlow}
+                title="拖拽调整文件树宽度"
+              />
+            )}
             <div
               className={`${styles.workspaceFileTreePane} ${rootDropActive ? styles.workspaceFileTreeRootDropActive : ''}`}
               onDragEnter={handleRootDragEnter}

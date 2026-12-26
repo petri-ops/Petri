@@ -61,7 +61,8 @@ afterEach(() => {
 describe('WorkspaceFileTabStrip 渲染与切换', () => {
   it('每个文件一个 tab，激活 tab 挂 aria-selected', () => {
     renderStrip();
-    expect(screen.getAllByRole('tab')).toHaveLength(3);
+    expect(screen.getAllByRole('tab').map((tab) => tab.querySelector('[data-kind]')?.getAttribute('data-kind')))
+      .toEqual(['document', 'markdown', 'config']);
     expect(screen.getByRole('tab', { name: /b\.md/ }).getAttribute('aria-selected')).toBe('true');
     expect(screen.getByRole('tab', { name: /a\.txt/ }).getAttribute('aria-selected')).toBe('false');
   });

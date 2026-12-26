@@ -7,6 +7,7 @@
 // ============================================================
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Icon, type IconName } from '@/components/icons/Icon';
+import { WorkspaceFileIcon } from '@/components/workspace-panels/WorkspaceFileIcon';
 import styles from '../project-workspace.module.css';
 import type { ActiveWorkspaceFile } from './types';
 import { fileTabPanelId } from './workspaceFileTabOps';
@@ -197,7 +198,7 @@ export function WorkspaceFileTabStrip({
                 setMenu({ x: event.clientX, y: event.clientY, path: file.path });
               }}
             >
-              <Icon name="file" size={12} />
+              <WorkspaceFileIcon name={file.name} type="file" />
               <span className={styles.workspaceFileTabName}>{file.name}</span>
               {(nameCounts.get(file.name) || 0) > 1 && (
                 <span className={styles.workspaceFileTabDir} title={file.path}>

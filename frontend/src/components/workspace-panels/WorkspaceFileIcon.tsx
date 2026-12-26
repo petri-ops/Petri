@@ -27,7 +27,7 @@ export interface WorkspaceFilePresentation {
   icon?: IconName;
 }
 
-const EXTENSION_PRESENTATIONS: Record<string, WorkspaceFilePresentation> = {
+const EXTENSION_PRESENTATIONS = new Map(Object.entries<WorkspaceFilePresentation>({
   r: { kind: 'r', label: 'R' },
   rmd: { kind: 'r', label: 'R' },
   qmd: { kind: 'r', label: 'R' },
@@ -40,10 +40,10 @@ const EXTENSION_PRESENTATIONS: Record<string, WorkspaceFilePresentation> = {
   jsx: { kind: 'javascript', label: 'JS' },
   mjs: { kind: 'javascript', label: 'JS' },
   cjs: { kind: 'javascript', label: 'JS' },
-  csv: { kind: 'data', label: 'CSV' },
-  tsv: { kind: 'data', label: 'TSV' },
-  xls: { kind: 'data', label: 'XLS' },
-  xlsx: { kind: 'data', label: 'XLS' },
+  csv: { kind: 'data', label: 'CSV', icon: 'table' },
+  tsv: { kind: 'data', label: 'TSV', icon: 'table' },
+  xls: { kind: 'data', label: 'XLS', icon: 'table' },
+  xlsx: { kind: 'data', label: 'XLS', icon: 'table' },
   parquet: { kind: 'data', label: 'PQ' },
   feather: { kind: 'data', label: 'FTR' },
   rds: { kind: 'data', label: 'RDS' },
@@ -87,7 +87,7 @@ const EXTENSION_PRESENTATIONS: Record<string, WorkspaceFilePresentation> = {
   tgz: { kind: 'archive', label: 'GZ' },
   bz2: { kind: 'archive', label: 'BZ' },
   xz: { kind: 'archive', label: 'XZ' },
-};
+}));
 
 export function getWorkspaceFilePresentation(
   name: string,
@@ -97,8 +97,29 @@ export function getWorkspaceFilePresentation(
   const normalized = name.trim().toLowerCase();
   const extension = normalized.includes('.') ? normalized.split('.').pop() || '' : '';
   if (extension.startsWith('h5') || extension === 'hdf5') return { kind: 'data', label: 'H5' };
-  return EXTENSION_PRESENTATIONS[extension] || { kind: 'generic', icon: 'file' };
+  return EXTENSION_PRESENTATIONS.get(extension) ?? { kind: 'generic', icon: 'file' };
 }
+
+// Prefer a format-specific glyph (e.g. SVG and spreadsheets) over the family default.
+const KIND_ICONS: Record<WorkspaceFileKind, IconName> = {
+  folder: 'folder',
+  r: 'code',
+  python: 'code',
+  notebook: 'book',
+  typescript: 'code',
+  javascript: 'code',
+  data: 'database',
+  config: 'braces',
+  markdown: 'markdown',
+  document: 'file-text',
+  pdf: 'file-pdf',
+  image: 'image',
+  web: 'globe',
+  style: 'hash',
+  shell: 'terminal',
+  archive: 'archive',
+  generic: 'file',
+};
 
 export function WorkspaceFileIcon({
   name,
@@ -108,19 +129,10 @@ export function WorkspaceFileIcon({
   type: 'file' | 'dir';
 }): React.ReactElement {
   const presentation = getWorkspaceFilePresentation(name, type);
-  const modeClass = presentation.icon ? styles.glyph : styles.badge;
 
   return (
-    <span
-      className={`${styles.fileIcon} ${modeClass}`}
-      data-kind={presentation.kind}
-      aria-hidden="true"
-    >
-      {presentation.icon ? (
-        <Icon name={presentation.icon} size={15} />
-      ) : (
-        presentation.label
-      )}
+    <span className={styles.fileIcon} data-kind={presentation.kind} aria-hidden="true">
+      <Icon name={presentation.icon ?? KIND_ICONS[presentation.kind]} size={16} strokeWidth={1.9} />
     </span>
   );
 }

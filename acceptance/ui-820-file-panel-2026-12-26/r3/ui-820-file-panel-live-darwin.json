@@ -1,0 +1,59 @@
+{
+  "name": "ui-820-file-panel",
+  "platform": "darwin",
+  "startedAt": "2026-12-26T15:34:45.376Z",
+  "finishedAt": "2026-12-26T15:34:46.225Z",
+  "assertions": [
+    {
+      "name": "icons-light_layout",
+      "pass": true,
+      "detail": "{\"host\":340,\"width\":340,\"preview\":0,\"fits\":true,\"resizer\":false,\"distinct\":true,\"rows\":34,\"icons\":34,\"visible\":true,\"clip\":{\"x\":1008.0000150203705,\"y\":62.898438437259756,\"width\":272.00000405311584,\"height\":737.1015734836692,\"scale\":1}}"
+    },
+    {
+      "name": "icons-light_icons",
+      "pass": true,
+      "detail": "{\"host\":340,\"width\":340,\"preview\":0,\"fits\":true,\"resizer\":false,\"distinct\":true,\"rows\":34,\"icons\":34,\"visible\":true,\"clip\":{\"x\":1008.0000150203705,\"y\":62.898438437259756,\"width\":272.00000405311584,\"height\":737.1015734836692,\"scale\":1}}"
+    },
+    {
+      "name": "icons-dark_layout",
+      "pass": true,
+      "detail": "{\"host\":340,\"width\":340,\"preview\":0,\"fits\":true,\"resizer\":false,\"distinct\":true,\"rows\":34,\"icons\":34,\"visible\":true,\"clip\":{\"x\":1008.0000150203705,\"y\":62.898438437259756,\"width\":272.00000405311584,\"height\":737.1015734836692,\"scale\":1}}"
+    },
+    {
+      "name": "icons-dark_icons",
+      "pass": true,
+      "detail": "{\"host\":340,\"width\":340,\"preview\":0,\"fits\":true,\"resizer\":false,\"distinct\":true,\"rows\":34,\"icons\":34,\"visible\":true,\"clip\":{\"x\":1008.0000150203705,\"y\":62.898438437259756,\"width\":272.00000405311584,\"height\":737.1015734836692,\"scale\":1}}"
+    },
+    {
+      "name": "tab_matches_tree",
+      "pass": true,
+      "detail": "标签图标与文件树一致，关闭按钮在分栏内"
+    },
+    {
+      "name": "icons-preview_layout",
+      "pass": true,
+      "detail": "{\"host\":340,\"width\":220,\"preview\":120,\"fits\":true,\"resizer\":true,\"distinct\":true,\"rows\":34,\"icons\":34,\"visible\":true,\"clip\":{\"x\":1008.0000150203705,\"y\":62.898438437259756,\"width\":272.00000405311584,\"height\":737.1015734836692,\"scale\":1}}"
+    },
+    {
+      "name": "icons-preview_icons",
+      "pass": true,
+      "detail": "{\"host\":340,\"width\":220,\"preview\":120,\"fits\":true,\"resizer\":true,\"distinct\":true,\"rows\":34,\"icons\":34,\"visible\":true,\"clip\":{\"x\":1008.0000150203705,\"y\":62.898438437259756,\"width\":272.00000405311584,\"height\":737.1015734836692,\"scale\":1}}"
+    },
+    {
+      "name": "full_width_restored",
+      "pass": true,
+      "detail": "关闭 README 后预览宽度归零"
+    },
+    {
+      "name": "icons-narrow_layout",
+      "pass": true,
+      "detail": "{\"host\":340,\"width\":340,\"preview\":0,\"fits\":true,\"resizer\":false,\"distinct\":true,\"rows\":34,\"icons\":34,\"visible\":true,\"clip\":{\"x\":448.0000066757202,\"y\":62.898438437259756,\"width\":272.00000405311584,\"height\":457.10156931134406,\"scale\":1}}"
+    },
+    {
+      "name": "icons-narrow_icons",
+      "pass": true,
+      "detail": "{\"host\":340,\"width\":340,\"preview\":0,\"fits\":true,\"resizer\":false,\"distinct\":true,\"rows\":34,\"icons\":34,\"visible\":true,\"clip\":{\"x\":448.0000066757202,\"y\":62.898438437259756,\"width\":272.00000405311584,\"height\":457.10156931134406,\"scale\":1}}"
+    }
+  ],
+  "allPass": true
+}

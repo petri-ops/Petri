@@ -543,11 +543,11 @@
   align-items: center;
   width: 100%;
   min-width: 0;
-  gap: 5px;
-  min-height: 27px;
-  padding-top: 3px;
+  gap: 6px;
+  min-height: 26px;
+  padding-top: 2px;
   padding-right: var(--petri-space-2);
-  padding-bottom: 3px;
+  padding-bottom: 2px;
   border: 0;
   color: var(--petri-text);
   background: transparent;
@@ -569,8 +569,12 @@
 }
 
 .fileTreeRowActive {
-  background: var(--petri-accent-bg);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--petri-text) 46%, transparent);
+  background: var(--petri-hover);
+  box-shadow: none;
+}
+
+.fileTreeRowActive .fileTreeLink {
+  font-weight: 600;
 }
 
 .fileTreeChevron {
@@ -603,6 +607,11 @@
   color: var(--petri-text-tertiary);
   flex-shrink: 0;
   margin-left: auto;
+  /* 隐藏的大小不挤占文件名，仍保留在行的可访问名称里。 */
+  position: absolute;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
   opacity: 0;
   font-variant-numeric: tabular-nums;
   transition: opacity var(--petri-duration-fast) ease;
@@ -611,6 +620,8 @@
 .fileTreeRow:hover .fileTreeSize,
 .fileTreeRow:focus-visible .fileTreeSize,
 .fileTreeRowActive .fileTreeSize {
+  position: static;
+  width: auto;
   opacity: 0.72;
 }
 

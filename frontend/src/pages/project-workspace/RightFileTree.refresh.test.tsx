@@ -78,6 +78,21 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+describe('RightFileTree 文件栏布局 (UI-820)', () => {
+  it('未打开文件时文件树占满面板，打开后恢复可调整分栏', async () => {
+    const empty = renderTree(null);
+    await empty.findByText('tree-rows');
+    expect(empty.getByRole('complementary').style.width).toBe('100%');
+    expect(empty.queryByTitle('拖拽调整文件树宽度')).toBeNull();
+    empty.unmount();
+
+    const split = renderTree(makeFile('demo.md'));
+    await split.findByText('tree-rows');
+    expect(split.getByRole('complementary').style.width).not.toBe('100%');
+    expect(split.getByTitle('拖拽调整文件树宽度')).toBeTruthy();
+  });
+});
+
 describe('RightFileTree 刷新触发面 (UI-399)', () => {
   it('切换活动文件不触发树请求；projectWorkspaceChanged 才触发', async () => {
     // 挂载即两次根拉取（初始加载 effect + 面板激活 effect，既有行为，幂等无害）
