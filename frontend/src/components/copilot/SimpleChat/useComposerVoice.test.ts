@@ -113,4 +113,56 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
     expect(result.current.streaming).toBe(false);
     expect(result.current.turns.at(-1)?.error).toBe(true);
   });
+
+  it('UI-808：后台检索超过 1.8s 无首字时播报轻量提示且不污染 turns 记录，收到首块即取消', async () => {
+    vi.useFakeTimers();
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      headers: new Headers({ 'X-Petri-Tts-Provider': 'kokoro' }),
+      blob: () => Promise.resolve(new Blob([new Uint8Array(128)], { type: 'audio/wav' })),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const pause = vi.fn();
+    vi.stubGlobal('Audio', class {
+      currentTime = 0;
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      play = vi.fn().mockResolvedValue(undefined);
+      pause = pause;
+    });
+    vi.stubGlobal('URL', { createObjectURL: vi.fn(() => 'blob:filler'), revokeObjectURL: vi.fn() });
+
+    let capturedOpts: StreamChatOptions | null = null;
+    createConversationMock.mockResolvedValue({ id: 'conv_voice_slow' });
+    streamChatMock.mockImplementation((opts: StreamChatOptions) => new Promise<void>(() => {
+      capturedOpts = opts;
+    }));
+
+    const { result } = renderHook(() => useComposerVoice({ projectId: 'proj_123' }));
+    act(() => {
+      result.current.handleHandsFreeChange(true);
+      result.current.handleHandsFreeTranscript('帮我了解这个项目。');
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(150);
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1800);
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('/speech/speak-local');
+    const rawBody = (fetchMock.mock.calls[0]?.[1] as RequestInit | undefined)?.body;
+    expect(JSON.parse(typeof rawBody === 'string' ? rawBody : '{}')).toEqual({ text: '稍等，我查一下。' });
+    // 不污染可见对话 turns
+    expect(result.current.turns).toEqual([{ id: 'voice-u-1', role: 'user', text: '帮我了解这个项目。' }]);
+
+    // 真实首字到达 → 立刻停播提示音
+    act(() => {
+      capturedOpts?.onDelta('这个项目是格物桌面版。');
+    });
+    expect(pause).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
+  });
 });

@@ -16,8 +16,10 @@ import { encodePcm16Wav } from './wavEncode';
 
 const WORKLET_MODULE_URL = '/audio/pcm-capture-processor.js';
 const WORKLET_PROCESSOR_NAME = 'petri-pcm-capture';
-/** 播报结束后额外丢弃 350ms 尾音回声，防止扬声器混响再次触发识别。 */
-const PLAYBACK_COOLDOWN_MS = 350;
+/** 播报自然结束后额外丢弃 180ms 尾音回声；播报期间改由 AEC + 高阈值持续 200ms 支持正常开口打断（UI-808）。 */
+const PLAYBACK_COOLDOWN_MS = 180;
+/** 播报期间人声打断确认时长（ms）：过滤扬声器瞬态回声，正常说一句话约 200ms 即刻停播。 */
+const BARGE_IN_CONFIRM_MS = 200;
 /** 自然说话停顿 750ms 即收句（UI-807 降低首字等待；半句停顿由意图路由器 buffer 兜底）。 */
 const HANDSFREE_END_SILENCE_MS = 750;
 const HANDSFREE_MIN_THRESHOLD = 0.012;
@@ -209,6 +211,8 @@ export function useHandsFreeVoice({ onTranscript, disabled = false }: UseHandsFr
         vad: new LocalVadGate({
           minThreshold: HANDSFREE_MIN_THRESHOLD,
           noiseMultiplier: 2.6,
+          playbackMultiplier: 3.0,
+          playbackStartConfirmMs: BARGE_IN_CONFIRM_MS,
           endSilenceMs: HANDSFREE_END_SILENCE_MS,
         }),
         preRoll: new PcmRingBuffer(sampleRate, 300),
@@ -224,19 +228,9 @@ export function useHandsFreeVoice({ onTranscript, disabled = false }: UseHandsFr
         if (sessionRef.current !== session) return;
         const now = Date.now();
         const playbackActive = isVoicePlaybackActive();
-        // UI-796 半双工防回声门控：播报期间及结束后 350ms 冷却期内硬屏蔽收音，
-        // 彻底避免扬声器播报声被 SenseVoice 再次转写（自言自语 / "he.Yeah.Yeah."）。
-        if (playbackActive) {
-          if (!session.wasPlaybackActive) {
-            session.vad.reset();
-            session.preRoll.clear();
-            session.utterance.length = 0;
-            setSpeaking(false);
-          }
-          session.wasPlaybackActive = true;
-          return;
-        }
-        if (session.wasPlaybackActive) {
+        // UI-808：播报期间不再硬屏蔽全帧（否则正常说话无法打断）；
+        // 依靠系统 AEC + 3.0× 抬高阈值 + 200ms 持续确认，滤掉回声的同时支持任意自然话语即时停播。
+        if (!playbackActive && session.wasPlaybackActive) {
           session.wasPlaybackActive = false;
           session.cooldownUntilMs = now + PLAYBACK_COOLDOWN_MS;
           session.vad.reset();
@@ -244,16 +238,22 @@ export function useHandsFreeVoice({ onTranscript, disabled = false }: UseHandsFr
           session.utterance.length = 0;
           return;
         }
-        if (now < session.cooldownUntilMs) {
+        if (playbackActive) {
+          session.wasPlaybackActive = true;
+        } else if (now < session.cooldownUntilMs) {
           return;
         }
 
         const durationMs = (samples.length / session.sampleRate) * 1000;
-        const step = session.vad.processFrame(samples, durationMs, false);
+        const step = session.vad.processFrame(samples, durationMs, playbackActive);
         const started = step.events.includes('speech_start');
         const ended = step.events.includes('speech_end');
 
         if (started) {
+          if (playbackActive) {
+            session.wasPlaybackActive = false;
+            session.cooldownUntilMs = 0;
+          }
           stopVoicePlayback();
           session.utterance.push(...session.preRoll.drain());
           setSpeaking(true);

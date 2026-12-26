@@ -72,15 +72,16 @@ describe('useHandsFreeVoice（包 D：免按键监听 + 开口停播 + 自动转
     expect(mocks.getUserMedia).not.toHaveBeenCalled();
   });
 
-  it('播报期间及 350ms 冷却期内硬屏蔽收音防回声自转写，冷却后正常听写', async () => {
+  it('UI-808：播报期间过滤短促回声与低能量残余，但正常持续说话（>=200ms）可即时打断停播并转写', async () => {
     vi.useFakeTimers();
     try {
       const mocks = installMockAudio();
-      const stopSpy = vi.fn();
+      let active = true;
+      const stopSpy = vi.fn(() => { active = false; });
       const unreg = registerPlaybackStopper(stopSpy);
       const fetchMock = vi.fn().mockResolvedValue({
         ok: true,
-        json: () => Promise.resolve({ status: 'ok', text: '真人说话' }),
+        json: () => Promise.resolve({ status: 'ok', text: '打断后提问' }),
       });
       vi.stubGlobal('fetch', fetchMock);
       const onTranscript = vi.fn();
@@ -94,34 +95,25 @@ describe('useHandsFreeVoice（包 D：免按键监听 + 开口停播 + 自动转
       expect(mocks.getUserMedia).toHaveBeenCalledWith({ audio: VOICE_AUDIO_CONSTRAINTS });
       expect(result.current.listening).toBe(true);
 
-      // 播报期间即使大声外放也硬屏蔽，不触发停播、不录音、不转写
+      // 低能量回声残余（0.02 < 0.012*3.0=0.036）与短促爆音（<200ms）均不误打断
       act(() => {
-        mocks.pushFrame(0.2, 640);
+        for (let i = 0; i < 6; i += 1) mocks.pushFrame(0.02, 640);
         mocks.pushFrame(0.2, 640);
         mocks.pushFrame(0.2, 640);
       });
       expect(stopSpy).not.toHaveBeenCalled();
       expect(result.current.speaking).toBe(false);
-      expect(fetchMock).not.toHaveBeenCalled();
+      expect(active).toBe(true);
 
-      // 播报结束，立即进 350ms 尾音冷却期
-      act(() => { unreg(); });
+      // 正常人声持续 >= 200ms（5 * 40ms）且 >= 0.036 → 即时停播并开始收音
       act(() => {
-        mocks.pushFrame(0.2, 640); // 记录冷却起点
-        vi.advanceTimersByTime(100);
-        mocks.pushFrame(0.2, 640); // 冷却期内仍屏蔽
-        mocks.pushFrame(0.2, 640);
+        for (let i = 0; i < 5; i += 1) mocks.pushFrame(0.08, 640);
       });
-      expect(result.current.speaking).toBe(false);
-
-      // 冷却期结束，真人说话 >= 80ms 触发 speaking，再静音 >= 750ms 触发转写（UI-807）
-      act(() => {
-        vi.advanceTimersByTime(300);
-        mocks.pushFrame(0.08, 640); // 40ms
-        mocks.pushFrame(0.08, 640); // 80ms -> speech_start
-      });
+      expect(stopSpy).toHaveBeenCalledTimes(1);
+      expect(active).toBe(false);
       expect(result.current.speaking).toBe(true);
 
+      // 静音 >= 750ms 后自动收句并转写打断内容
       await act(async () => {
         for (let i = 0; i < 20; i += 1) {
           mocks.pushFrame(0.002, 640); // 20 * 40ms = 800ms >= 750ms
@@ -132,7 +124,8 @@ describe('useHandsFreeVoice（包 D：免按键监听 + 开口停播 + 自动转
 
       expect(result.current.speaking).toBe(false);
       expect(fetchMock).toHaveBeenCalledTimes(1);
-      expect(onTranscript).toHaveBeenCalledWith('真人说话');
+      expect(onTranscript).toHaveBeenCalledWith('打断后提问');
+      unreg();
 
       act(() => { result.current.stop(); });
       expect(result.current.listening).toBe(false);

@@ -23,6 +23,8 @@ export interface LocalVadConfig {
   playbackMultiplier?: number;
   /** 连续高于阈值多久确认开口（ms）。 */
   startConfirmMs?: number;
+  /** 外放播报期间确认打断所需时长（ms），默认同 startConfirmMs。 */
+  playbackStartConfirmMs?: number;
   /** 连续低于阈值多久确认说完（ms）。 */
   endSilenceMs?: number;
   /** 单句最大时长（ms），超限强制截断。 */
@@ -54,6 +56,7 @@ export class LocalVadGate {
   private readonly noiseMultiplier: number;
   private readonly playbackMultiplier: number;
   private readonly startConfirmMs: number;
+  private readonly playbackStartConfirmMs: number;
   private readonly endSilenceMs: number;
   private readonly maxUtteranceMs: number;
 
@@ -68,6 +71,7 @@ export class LocalVadGate {
     this.noiseMultiplier = config.noiseMultiplier ?? 3.0;
     this.playbackMultiplier = config.playbackMultiplier ?? 2.2;
     this.startConfirmMs = config.startConfirmMs ?? 80;
+    this.playbackStartConfirmMs = config.playbackStartConfirmMs ?? this.startConfirmMs;
     this.endSilenceMs = config.endSilenceMs ?? 600;
     this.maxUtteranceMs = config.maxUtteranceMs ?? 30_000;
     this.noiseFloor = Math.max(0.0005, config.initialNoiseFloor ?? 0.003);
@@ -89,7 +93,8 @@ export class LocalVadGate {
       if (voiced) {
         this.activeMs += dt;
         this.silenceMs = 0;
-        if (this.activeMs >= this.startConfirmMs) {
+        const confirmMs = playbackActive ? this.playbackStartConfirmMs : this.startConfirmMs;
+        if (this.activeMs >= confirmMs) {
           this.speaking = true;
           this.utteranceMs = this.activeMs;
           this.activeMs = 0;

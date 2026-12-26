@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { isVoicePlaybackActive, stopVoicePlayback } from './voicePlaybackController';
-import { useVoiceReplySpeaker } from './useVoiceReplySpeaker';
+import { resolveSpokenBubbleText, useVoiceReplySpeaker } from './useVoiceReplySpeaker';
 
 afterEach(() => {
   stopVoicePlayback();
@@ -288,5 +288,10 @@ describe('useVoiceReplySpeaker（第 2A 步：按句朗读与开口停播）', (
     const body = (fetchMock.mock.calls[0]?.[1] as RequestInit).body;
     expect(JSON.parse(typeof body === 'string' ? body : '{}')).toEqual({ text: '目前三个服务都已经正常启动，' });
     act(() => { stopVoicePlayback(); });
+  });
+
+  it('UI-808：resolveSpokenBubbleText 过滤 --- 后屏幕细节与未闭合代码围栏，只保留实际播报文本', () => {
+    expect(resolveSpokenBubbleText('三个服务正常。\n\n---\n- Vite 200\n- Backend ok', false)).toBe('三个服务正常。');
+    expect(resolveSpokenBubbleText('先看结论。```ts\nconst x = 1;', true)).toBe('先看结论。');
   });
 });

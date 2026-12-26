@@ -10,7 +10,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 import { encodePcm16MonoToWavBlob, playPcm16StreamLive, readAllPcmChunks } from './pcmStreamPlayer';
-import { extractSpeakableSentences } from './speechSentenceQueue';
+import { cleanTextForSpeech, extractSpeakableSentences } from './speechSentenceQueue';
 import { registerPlaybackStopper } from './voicePlaybackController';
 
 const MAX_TTS_CHUNK_CHARS = 500;
@@ -29,6 +29,15 @@ function resolveSpokenSummary(raw: string, streaming: boolean): { source: string
     }
   }
   return { source: raw, isFinal: !streaming };
+}
+
+/** UI-808：语音浮层仅展示实际播报的口语总结，过滤 --- 后屏幕细节与未闭合代码块。 */
+export function resolveSpokenBubbleText(raw: string, streaming: boolean): string {
+  const { source } = resolveSpokenSummary(raw, streaming);
+  const withoutUnclosedFence = streaming && (source.match(/```/gu)?.length ?? 0) % 2 === 1
+    ? source.slice(0, source.lastIndexOf('```'))
+    : source;
+  return cleanTextForSpeech(withoutUnclosedFence);
 }
 
 function splitForTtsLimit(sentence: string): string[] {

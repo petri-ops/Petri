@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { Icon } from '@/components/icons/Icon';
 import button from '@/components/ui/controls/button.module.css';
+import { resolveSpokenBubbleText } from './useVoiceReplySpeaker';
 import styles from './VoiceConversationPanel.module.css';
 
 export interface VoiceTurn {
@@ -34,12 +35,13 @@ export interface VoiceConversationPanelProps {
   onClose: () => void;
 }
 
-type VoicePhase = 'replying' | 'busy' | 'thinking' | 'speaking' | 'listening';
+type VoicePhase = 'replying' | 'busy' | 'checking' | 'thinking' | 'speaking' | 'listening';
 
 function phaseLabelOf(phase: VoicePhase): string {
   switch (phase) {
     case 'replying': return '播报中';
     case 'busy': return '识别中';
+    case 'checking': return '查阅中';
     case 'thinking': return '思考中';
     case 'speaking': return '倾听中';
     case 'listening': return '待命';
@@ -51,9 +53,11 @@ function resolvePhase({
   transcribing,
   streaming,
   userSpeaking,
-}: Pick<VoiceConversationPanelProps, 'replySpeaking' | 'transcribing' | 'streaming' | 'userSpeaking'>): VoicePhase {
+  waitingFirstWord,
+}: Pick<VoiceConversationPanelProps, 'replySpeaking' | 'transcribing' | 'streaming' | 'userSpeaking'> & { waitingFirstWord: boolean }): VoicePhase {
   if (replySpeaking) return 'replying';
   if (transcribing) return 'busy';
+  if (streaming && waitingFirstWord) return 'checking';
   if (streaming) return 'thinking';
   if (userSpeaking) return 'speaking';
   return 'listening';
@@ -89,7 +93,14 @@ function VoiceConversationPanelBody({
     }
   }, [collapsed, draftText, turns]);
 
-  const phase = resolvePhase({ replySpeaking, transcribing, streaming, userSpeaking });
+  const displayTurns = turns.flatMap((turn, index) => {
+    if (turn.role !== 'assistant' || turn.error) return [turn];
+    const spoken = resolveSpokenBubbleText(turn.text, streaming && index === turns.length - 1);
+    return spoken ? [{ ...turn, text: spoken }] : [];
+  });
+  const lastDisplay = displayTurns.at(-1);
+  const waitingFirstWord = streaming && (!lastDisplay || lastDisplay.role !== 'assistant');
+  const phase = resolvePhase({ replySpeaking, transcribing, streaming, userSpeaking, waitingFirstWord });
   const phaseLabel = phaseLabelOf(phase);
   const waveActive = phase !== 'listening';
 
@@ -173,7 +184,7 @@ function VoiceConversationPanelBody({
               <div className={styles.empty}>直接说话即可开始</div>
             ) : (
               <>
-                {turns.map((turn) => (
+                {displayTurns.map((turn) => (
                   <div
                     key={turn.id}
                     className={`${styles.turnRow} ${turn.role === 'user' ? styles.turnUser : styles.turnAssistant}`}

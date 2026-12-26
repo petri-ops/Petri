@@ -8,13 +8,17 @@
  * - 仍关联当前项目上下文、沿用同一后端执行器与审批边界，零第二套运行时、零新依赖。
  */
 import { useCallback, useEffect, useRef, useState, type MutableRefObject } from 'react';
+import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 import { streamChat, type ChatMessage } from '../copilotClient';
 import { createConversation } from '../copilotConversationsClient';
 import type { ThinkingLevel } from '../thinkingLevel';
 import { useVoiceReplySpeaker } from './useVoiceReplySpeaker';
 import { classifyVoiceUtterance } from './voiceIntentRouter';
-import { stopVoicePlayback } from './voicePlaybackController';
+import { registerPlaybackStopper, stopVoicePlayback } from './voicePlaybackController';
 import type { VoiceTurn } from './VoiceConversationPanel';
+
+const WAIT_FILLER_DELAY_MS = 1800;
+const WAIT_FILLER_TEXT = '稍等，我查一下。';
 
 interface HandsFreeUiState {
   listening: boolean;
@@ -78,6 +82,8 @@ export function useComposerVoice({
   const voiceConvProjectRef = useRef(projectId);
   const turnsRef = useRef<VoiceTurn[]>([]);
   const abortCtrlRef = useRef<AbortController | null>(null);
+  const waitFillerTimerRef = useRef<number | null>(null);
+  const fillerStopRef = useRef<(() => void) | null>(null);
   const seqRef = useRef(0);
   const activeProjectRef = useRef(projectId);
 
@@ -110,12 +116,25 @@ export function useComposerVoice({
     setPendingSend(false);
   }, [cancelTimer]);
 
+  const stopWaitFiller = useCallback((): void => {
+    if (waitFillerTimerRef.current !== null) {
+      window.clearTimeout(waitFillerTimerRef.current);
+      waitFillerTimerRef.current = null;
+    }
+    if (fillerStopRef.current) {
+      const fn = fillerStopRef.current;
+      fillerStopRef.current = null;
+      fn();
+    }
+  }, []);
+
   const abortActiveStream = useCallback((): void => {
+    stopWaitFiller();
     if (abortCtrlRef.current) {
       try { abortCtrlRef.current.abort(); } catch { /* ignore */ }
       abortCtrlRef.current = null;
     }
-  }, []);
+  }, [stopWaitFiller]);
 
   const resetVoiceSession = useCallback((): void => {
     clearPendingSubmit();
@@ -195,6 +214,58 @@ export function useComposerVoice({
       }
 
       let accumulated = '';
+      let gotFirstDelta = false;
+      waitFillerTimerRef.current = window.setTimeout(() => {
+        waitFillerTimerRef.current = null;
+        if (gotFirstDelta || ctrl.signal.aborted) return;
+        const fillerCtrl = new AbortController();
+        let audio: HTMLAudioElement | null = null;
+        let url: string | null = null;
+        let unregister: (() => void) | null = null;
+        const cleanup = (): void => {
+          try { fillerCtrl.abort(); } catch { /* ignore */ }
+          if (audio) {
+            try { audio.pause(); audio.currentTime = 0; } catch { /* ignore */ }
+            audio = null;
+          }
+          if (url) {
+            try { URL.revokeObjectURL(url); } catch { /* ignore */ }
+            url = null;
+          }
+          if (unregister) {
+            unregister();
+            unregister = null;
+          }
+          if (fillerStopRef.current === cleanup) fillerStopRef.current = null;
+        };
+        fillerStopRef.current = cleanup;
+        unregister = registerPlaybackStopper(cleanup);
+        const token = getToken();
+        void fetch(`${getPlatformApiPrefix()}/speech/speak-local`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+          body: JSON.stringify({ text: WAIT_FILLER_TEXT }),
+          signal: fillerCtrl.signal,
+        })
+          .then(async (res) => {
+            if (fillerCtrl.signal.aborted || gotFirstDelta || !res.ok) return;
+            const blob = await res.blob();
+            if (fillerCtrl.signal.aborted || gotFirstDelta || blob.size <= 44) return;
+            url = URL.createObjectURL(blob);
+            audio = new Audio(url);
+            if (res.headers?.get?.('X-Petri-Tts-Provider') === 'deepseek') {
+              const rawSpeed = Number(res.headers?.get?.('X-Petri-Tts-Speed'));
+              if (Number.isFinite(rawSpeed)) {
+                audio.preservesPitch = true;
+                audio.playbackRate = Math.min(1.5, Math.max(0.7, rawSpeed));
+              }
+            }
+            audio.onended = cleanup;
+            audio.onerror = cleanup;
+            await audio.play().catch(cleanup);
+          })
+          .catch(cleanup);
+      }, WAIT_FILLER_DELAY_MS);
       const upsertAssistant = (text: string, isError = false): void => {
         if (ctrl.signal.aborted) return;
         const nextTurns = turnsRef.current.some((item) => item.id === assistantId)
@@ -221,17 +292,23 @@ export function useComposerVoice({
         signal: ctrl.signal,
         onDelta: (delta) => {
           if (ctrl.signal.aborted || !delta) return;
+          if (!gotFirstDelta) {
+            gotFirstDelta = true;
+            stopWaitFiller();
+          }
           accumulated += delta;
           setAssistantContent(accumulated);
           upsertAssistant(accumulated, false);
         },
         onDone: () => {
           if (ctrl.signal.aborted) return;
+          stopWaitFiller();
           setStreaming(false);
           if (abortCtrlRef.current === ctrl) abortCtrlRef.current = null;
         },
         onError: (err) => {
           if (ctrl.signal.aborted) return;
+          stopWaitFiller();
           const message = err?.message || '语音回复失败';
           setAssistantError(true);
           setError(message);
@@ -242,6 +319,7 @@ export function useComposerVoice({
       });
     } catch (err) {
       if (ctrl.signal.aborted) return;
+      stopWaitFiller();
       const message = err instanceof Error ? err.message : String(err);
       setAssistantError(true);
       setError(message);
@@ -251,7 +329,7 @@ export function useComposerVoice({
       setTurns(nextTurns);
       if (abortCtrlRef.current === ctrl) abortCtrlRef.current = null;
     }
-  }, [abortActiveStream, clearPendingSubmit, modelName, modelPresetId, thinkingLevel]);
+  }, [abortActiveStream, clearPendingSubmit, modelName, modelPresetId, stopWaitFiller, thinkingLevel]);
 
   const handleHandsFreeChange = useCallback((listening: boolean): void => {
     setEnabled(listening);
