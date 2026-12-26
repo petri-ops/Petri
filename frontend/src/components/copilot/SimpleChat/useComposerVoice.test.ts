@@ -48,9 +48,9 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
     expect(result.current.draftText).toBe('你好，现在项目怎么样？');
     expect(result.current.pendingSend).toBe(true);
 
-    // UI-807：750ms VAD 停顿后仅留 150ms 轻防抖即发送
+    // UI-812：1.0s VAD 停顿后默认留 400ms 提交缓冲
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(150);
+      await vi.advanceTimersByTimeAsync(400);
     });
 
     expect(createConversationMock).toHaveBeenCalledTimes(1);
@@ -77,7 +77,7 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
     // 同一语音会话内第二轮复用 conv_voice_1，仅携带语音自身历史
     await act(async () => {
       result.current.handleHandsFreeTranscript('那下一步呢？');
-      await vi.advanceTimersByTimeAsync(150);
+      await vi.advanceTimersByTimeAsync(400);
     });
     expect(createConversationMock).toHaveBeenCalledTimes(1);
     const secondCall = streamChatMock.mock.calls[1]?.[0] as StreamChatOptions;
@@ -94,7 +94,7 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
     expect(result.current.turns).toEqual([]);
     await act(async () => {
       result.current.handleHandsFreeTranscript('重新开始聊吧。');
-      await vi.advanceTimersByTimeAsync(150);
+      await vi.advanceTimersByTimeAsync(400);
     });
     expect(createConversationMock).toHaveBeenCalledTimes(2);
   });
@@ -147,7 +147,7 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
       result.current.handleHandsFreeTranscript('帮我了解这个项目。');
     });
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(150);
+      await vi.advanceTimersByTimeAsync(400);
     });
     expect(fetchMock).not.toHaveBeenCalled();
 
@@ -202,7 +202,7 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
       result.current.handleHandsFreeTranscript('进度怎么样？');
     });
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(150);
+      await vi.advanceTimersByTimeAsync(400);
     });
     expect(firstOptsRef.current).toBeTruthy();
 
@@ -211,7 +211,7 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
       result.current.handleHandsFreeTranscript('我们今天先随便聊聊吧。');
     });
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(150);
+      await vi.advanceTimersByTimeAsync(400);
     });
     expect(cancelAgentTaskMock).toHaveBeenCalledWith('task_old_1');
 
@@ -220,11 +220,48 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
       result.current.handleHandsFreeTranscript('继续。');
     });
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(150);
+      await vi.advanceTimersByTimeAsync(400);
     });
     const thirdCall = streamChatMock.mock.calls[2]?.[0] as StreamChatOptions;
     const assistantMsg = thirdCall.messages.find((m) => m.role === 'assistant');
     expect(assistantMsg?.content).toBe('我在，聊什么都行。');
+  });
+
+  it('UI-812：上一句刚提交尚未出首字时紧接着补说会自动合并为一整句，不遗忘前半句', async () => {
+    vi.useFakeTimers();
+    createConversationMock.mockResolvedValue({ id: 'conv_voice_merge' });
+    streamChatMock
+      .mockImplementationOnce((opts: StreamChatOptions) => {
+        opts.onTaskStarted?.('task_half_1');
+        return new Promise<void>(() => {});
+      })
+      .mockImplementationOnce(async (opts: StreamChatOptions) => {
+        opts.onDelta('收到完整问题。');
+        opts.onDone?.();
+        await Promise.resolve();
+      });
+
+    const { result } = renderHook(() => useComposerVoice({ projectId: 'proj_123' }));
+    act(() => {
+      result.current.handleHandsFreeChange(true);
+      result.current.handleHandsFreeTranscript('帮我检查一下登录模块，');
+    });
+    act(() => {
+      result.current.handleSendPending();
+    });
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+
+    // 未出首字时补说下半句 → 合并发送且取消上一半残请求
+    act(() => {
+      result.current.handleHandsFreeTranscript('顺便看看报错日志。');
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(cancelAgentTaskMock).toHaveBeenCalledWith('task_half_1');
+    const mergedCall = streamChatMock.mock.calls[1]?.[0] as StreamChatOptions;
+    expect(mergedCall.messages.at(-1)?.content).toBe('帮我检查一下登录模块，顺便看看报错日志。');
+    expect(result.current.turns.filter((t) => t.role === 'user')).toHaveLength(1);
   });
 
   it('UI-811：项目内支持在只读与项目可写间切换，无项目全局视角锁定只读', async () => {
@@ -253,7 +290,7 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
       result.current.handleHandsFreeTranscript('帮我看看状态。');
     });
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(150);
+      await vi.advanceTimersByTimeAsync(400);
     });
     const writeCall = streamChatMock.mock.calls[0]?.[0] as StreamChatOptions;
     expect(writeCall.context?.accessMode).toBe('workspace-write');

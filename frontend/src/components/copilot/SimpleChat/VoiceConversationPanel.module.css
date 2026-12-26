@@ -233,6 +233,48 @@
   overflow-wrap: anywhere;
 }
 
+/* UI-812 — 浮窗内快捷设置条（默认折叠，复用 token 与现有按钮类，零新色彩家族） */
+.quickSettings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-2) var(--petri-space-3);
+  border-bottom: 1px solid color-mix(in srgb, var(--petri-divider) 65%, transparent);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 72%, transparent);
+  flex-shrink: 0;
+}
+
+.quickRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-2);
+  min-width: 0;
+}
+
+.quickLabel {
+  font-size: var(--petri-font-size-body);
+  color: var(--petri-text-secondary);
+  white-space: nowrap;
+}
+
+.quickControls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  flex-shrink: 0;
+}
+
+.quickSlider {
+  width: 112px;
+}
+
+.quickChipActive {
+  color: var(--petri-status-success-fg);
+  border-color: color-mix(in srgb, var(--petri-status-success-fg) 42%, transparent);
+  background: var(--petri-status-success-bg);
+}
+
 .messages {
   flex: 1 1 auto;
   min-height: 120px;

@@ -13,6 +13,13 @@ import { useLocation } from 'react-router-dom';
 import { useComposerVoice } from '@/components/copilot/SimpleChat/useComposerVoice';
 import { useHandsFreeVoice } from '@/components/copilot/SimpleChat/useHandsFreeVoice';
 import { VoiceConversationPanel } from '@/components/copilot/SimpleChat/VoiceConversationPanel';
+import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+
+function authHeader(): Record<string, string> {
+  const token = getToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
 
 function parseRouteProjectId(pathname: string): string {
   const match = /^\/project\/([^/]+)(?:\/|$)/.exec(pathname);
@@ -39,14 +46,42 @@ export function GlobalVoiceProvider({ children }: { children: ReactNode }): Reac
   const location = useLocation();
   const routeProjectId = parseRouteProjectId(location.pathname);
   const [focusProjectId, setFocusProjectId] = useState(routeProjectId);
+  const [ttsSpeed, setTtsSpeed] = useState(1.05);
+  const [endSilenceMs, setEndSilenceMs] = useState(1000);
+  const [submitDebounceMs, setSubmitDebounceMs] = useState(400);
 
   // 渲染期按路由同步：进 /settings 保留原项目上下文（便于边聊边调音色/语速），离开回主页则切回全局视角。
   if (location.pathname !== '/settings' && routeProjectId !== focusProjectId) {
     setFocusProjectId(routeProjectId);
   }
 
-  const voice = useComposerVoice({ projectId: focusProjectId });
-  const handsFree = useHandsFreeVoice({ onTranscript: voice.handleHandsFreeTranscript });
+  const refreshTtsSpeed = useCallback((): void => {
+    void fetchWithTimeout(`${getPlatformApiPrefix()}/speech/local-tts-config`, {
+      timeoutMs: 10_000,
+      headers: authHeader(),
+    })
+      .then((res) => res.json())
+      .then((data: { status?: string; config?: { speed?: number } }) => {
+        if (data?.status === 'ok' && typeof data.config?.speed === 'number' && Number.isFinite(data.config.speed)) {
+          setTtsSpeed(data.config.speed);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleTtsSpeedChange = useCallback((nextSpeed: number): void => {
+    const clamped = Math.round(Math.min(1.5, Math.max(0.7, nextSpeed)) * 100) / 100;
+    setTtsSpeed(clamped);
+    void fetchWithTimeout(`${getPlatformApiPrefix()}/speech/local-tts-config`, {
+      timeoutMs: 10_000,
+      method: 'PUT',
+      headers: { 'content-type': 'application/json', ...authHeader() },
+      body: JSON.stringify({ speed: clamped }),
+    }).catch(() => {});
+  }, []);
+
+  const voice = useComposerVoice({ projectId: focusProjectId, submitDebounceMs });
+  const handsFree = useHandsFreeVoice({ onTranscript: voice.handleHandsFreeTranscript, endSilenceMs });
 
   const { handleHandsFreeChange, handleClosePanel } = voice;
   const { listening, speaking, busy, error: handsFreeError, supported, toggle: toggleMic, stop: stopMic } = handsFree;
@@ -95,6 +130,13 @@ export function GlobalVoiceProvider({ children }: { children: ReactNode }): Reac
         accessMode={voice.accessMode}
         canToggleWrite={voice.canToggleWrite}
         onToggleAccessMode={voice.toggleAccessMode}
+        ttsSpeed={ttsSpeed}
+        onTtsSpeedChange={handleTtsSpeedChange}
+        endSilenceMs={endSilenceMs}
+        onEndSilenceMsChange={setEndSilenceMs}
+        submitDebounceMs={submitDebounceMs}
+        onSubmitDebounceMsChange={setSubmitDebounceMs}
+        onOpenQuickSettings={refreshTtsSpeed}
         turns={voice.turns}
         draftText={voice.draftText}
         pendingSend={voice.pendingSend}

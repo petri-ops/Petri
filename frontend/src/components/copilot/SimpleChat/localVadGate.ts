@@ -57,7 +57,7 @@ export class LocalVadGate {
   private readonly playbackMultiplier: number;
   private readonly startConfirmMs: number;
   private readonly playbackStartConfirmMs: number;
-  private readonly endSilenceMs: number;
+  private endSilenceMs: number;
   private readonly maxUtteranceMs: number;
 
   private noiseFloor: number;
@@ -137,5 +137,11 @@ export class LocalVadGate {
     this.activeMs = 0;
     this.silenceMs = 0;
     this.utteranceMs = 0;
+  }
+
+  /** UI-812：允许在监听不断麦的情况下实时调整收句停顿窗口（600–2000ms）。 */
+  setEndSilenceMs(ms: number): void {
+    if (!Number.isFinite(ms)) return;
+    this.endSilenceMs = Math.min(2000, Math.max(600, ms));
   }
 }

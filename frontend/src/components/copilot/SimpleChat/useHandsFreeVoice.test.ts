@@ -113,10 +113,10 @@ describe('useHandsFreeVoice（包 D：免按键监听 + 开口停播 + 自动转
       expect(active).toBe(false);
       expect(result.current.speaking).toBe(true);
 
-      // 静音 >= 750ms 后自动收句并转写打断内容
+      // 静音 >= 1000ms（UI-812 默认防截断）后自动收句并转写打断内容
       await act(async () => {
-        for (let i = 0; i < 20; i += 1) {
-          mocks.pushFrame(0.002, 640); // 20 * 40ms = 800ms >= 750ms
+        for (let i = 0; i < 26; i += 1) {
+          mocks.pushFrame(0.002, 640); // 26 * 40ms = 1040ms >= 1000ms
         }
         await Promise.resolve();
         await Promise.resolve();

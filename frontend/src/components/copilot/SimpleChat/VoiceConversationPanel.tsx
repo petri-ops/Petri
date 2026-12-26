@@ -26,6 +26,13 @@ export interface VoiceConversationPanelProps {
   accessMode?: 'read' | 'workspace-write';
   canToggleWrite?: boolean;
   onToggleAccessMode?: () => void;
+  ttsSpeed?: number;
+  onTtsSpeedChange?: (speed: number) => void;
+  endSilenceMs?: number;
+  onEndSilenceMsChange?: (ms: number) => void;
+  submitDebounceMs?: number;
+  onSubmitDebounceMsChange?: (ms: number) => void;
+  onOpenQuickSettings?: () => void;
   turns: VoiceTurn[];
   draftText: string;
   pendingSend: boolean;
@@ -80,6 +87,13 @@ function VoiceConversationPanelBody({
   accessMode = 'read',
   canToggleWrite = false,
   onToggleAccessMode,
+  ttsSpeed,
+  onTtsSpeedChange,
+  endSilenceMs = 1000,
+  onEndSilenceMsChange,
+  submitDebounceMs = 400,
+  onSubmitDebounceMsChange,
+  onOpenQuickSettings,
   turns,
   draftText,
   pendingSend,
@@ -95,7 +109,9 @@ function VoiceConversationPanelBody({
   onClose,
 }: VoiceConversationPanelProps): ReactElement {
   const [collapsed, setCollapsed] = useState(true);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const hasQuickSettings = Boolean(onTtsSpeedChange || onEndSilenceMsChange || onSubmitDebounceMsChange);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -147,6 +163,24 @@ function VoiceConversationPanelBody({
           </span>
         </div>
         <div className={styles.headerActions}>
+          {hasQuickSettings && (
+            <button
+              type="button"
+              className={`${button.iconBase} ${styles.headerControl}`}
+              onClick={() => {
+                const next = !settingsOpen;
+                if (next && collapsed) setCollapsed(false);
+                if (next) onOpenQuickSettings?.();
+                setSettingsOpen(next);
+              }}
+              title="语音快捷设置"
+              aria-label="语音快捷设置"
+              aria-expanded={settingsOpen}
+              data-testid="voice-panel-settings-toggle"
+            >
+              <Icon name="settings" size={14} />
+            </button>
+          )}
           {!collapsed && turns.length > 0 && (
             <button
               type="button"
@@ -184,6 +218,64 @@ function VoiceConversationPanelBody({
 
       {!collapsed && (
         <>
+          {settingsOpen && hasQuickSettings && (
+            <div className={styles.quickSettings} data-testid="voice-panel-quick-settings">
+              {onTtsSpeedChange && typeof ttsSpeed === 'number' && (
+                <div className={styles.quickRow}>
+                  <span className={styles.quickLabel}>语速 {ttsSpeed.toFixed(2)}×</span>
+                  <input
+                    type="range"
+                    className={styles.quickSlider}
+                    min={0.7}
+                    max={1.5}
+                    step={0.05}
+                    value={ttsSpeed}
+                    aria-label="朗读语速"
+                    data-testid="voice-quick-speed"
+                    onChange={(e) => onTtsSpeedChange(Number(e.target.value))}
+                  />
+                </div>
+              )}
+              {onEndSilenceMsChange && (
+                <div className={styles.quickRow}>
+                  <span className={styles.quickLabel}>收句停顿</span>
+                  <div className={styles.quickControls}>
+                    {[750, 1000, 1400].map((ms) => (
+                      <button
+                        key={ms}
+                        type="button"
+                        className={`${button.ghostCard} ${styles.draftAction}${endSilenceMs === ms ? ` ${styles.quickChipActive}` : ''}`}
+                        aria-pressed={endSilenceMs === ms}
+                        data-testid={`voice-quick-silence-${ms}`}
+                        onClick={() => onEndSilenceMsChange(ms)}
+                      >
+                        {(ms / 1000).toFixed(ms === 750 ? 2 : 1)}s
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {onSubmitDebounceMsChange && (
+                <div className={styles.quickRow}>
+                  <span className={styles.quickLabel}>提交缓冲</span>
+                  <div className={styles.quickControls}>
+                    {[400, 800].map((ms) => (
+                      <button
+                        key={ms}
+                        type="button"
+                        className={`${button.ghostCard} ${styles.draftAction}${submitDebounceMs === ms ? ` ${styles.quickChipActive}` : ''}`}
+                        aria-pressed={submitDebounceMs === ms}
+                        data-testid={`voice-quick-debounce-${ms}`}
+                        onClick={() => onSubmitDebounceMsChange(ms)}
+                      >
+                        {(ms / 1000).toFixed(1)}s
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
           {error && (
             <div className={styles.errorBar} role="status" data-testid="voice-panel-error">
               <Icon name="info" size={14} className={styles.errorIcon} />

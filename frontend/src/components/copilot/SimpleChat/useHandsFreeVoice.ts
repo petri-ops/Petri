@@ -20,13 +20,14 @@ const WORKLET_PROCESSOR_NAME = 'petri-pcm-capture';
 const PLAYBACK_COOLDOWN_MS = 180;
 /** 播报期间人声打断确认时长（ms）：过滤扬声器瞬态回声，正常说一句话约 200ms 即刻停播。 */
 const BARGE_IN_CONFIRM_MS = 200;
-/** 自然说话停顿 750ms 即收句（UI-807 降低首字等待；半句停顿由意图路由器 buffer 兜底）。 */
-const HANDSFREE_END_SILENCE_MS = 750;
+/** UI-812：自然说话默认停顿 1.0s 收句（可在浮窗快捷设置 0.75s / 1.0s / 1.4s 实时调整）。 */
+const HANDSFREE_END_SILENCE_MS = 1000;
 const HANDSFREE_MIN_THRESHOLD = 0.012;
 
 export interface UseHandsFreeVoiceOptions {
   onTranscript: (text: string) => void;
   disabled?: boolean;
+  endSilenceMs?: number;
 }
 
 export interface HandsFreeVoiceState {
@@ -133,15 +134,24 @@ async function buildGraph(
   return { stream, source, node: processor, isWorklet: false };
 }
 
-export function useHandsFreeVoice({ onTranscript, disabled = false }: UseHandsFreeVoiceOptions): HandsFreeVoiceState {
+export function useHandsFreeVoice({
+  onTranscript,
+  disabled = false,
+  endSilenceMs = HANDSFREE_END_SILENCE_MS,
+}: UseHandsFreeVoiceOptions): HandsFreeVoiceState {
   const [listening, setListening] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const sessionRef = useRef<HandsFreeSession | null>(null);
   const onTranscriptRef = useRef(onTranscript);
+  const endSilenceMsRef = useRef(endSilenceMs);
   const inFlightRef = useRef(0);
   useEffect(() => { onTranscriptRef.current = onTranscript; }, [onTranscript]);
+  useEffect(() => {
+    endSilenceMsRef.current = endSilenceMs;
+    sessionRef.current?.vad.setEndSilenceMs(endSilenceMs);
+  }, [endSilenceMs]);
 
   const supported = typeof navigator !== 'undefined'
     && typeof navigator.mediaDevices?.getUserMedia === 'function'
@@ -213,7 +223,7 @@ export function useHandsFreeVoice({ onTranscript, disabled = false }: UseHandsFr
           noiseMultiplier: 2.6,
           playbackMultiplier: 3.0,
           playbackStartConfirmMs: BARGE_IN_CONFIRM_MS,
-          endSilenceMs: HANDSFREE_END_SILENCE_MS,
+          endSilenceMs: endSilenceMsRef.current,
         }),
         preRoll: new PcmRingBuffer(sampleRate, 300),
         utterance: [],

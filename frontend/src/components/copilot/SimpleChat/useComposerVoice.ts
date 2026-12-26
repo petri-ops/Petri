@@ -32,6 +32,7 @@ interface UseComposerVoiceOptions {
   modelPresetId?: string;
   modelName?: string;
   thinkingLevel?: ThinkingLevel;
+  submitDebounceMs?: number;
 }
 
 export function useComposerVoice({
@@ -39,6 +40,7 @@ export function useComposerVoice({
   modelPresetId,
   modelName,
   thinkingLevel,
+  submitDebounceMs = 400,
 }: UseComposerVoiceOptions): {
   enabled: boolean;
   turns: VoiceTurn[];
@@ -95,11 +97,13 @@ export function useComposerVoice({
   const turnsRef = useRef<VoiceTurn[]>([]);
   const abortCtrlRef = useRef<AbortController | null>(null);
   const activeTaskIdRef = useRef<string | null>(null);
+  const inFlightUserRef = useRef<{ text: string; turnId: string; gotFirstDelta: boolean } | null>(null);
   const waitFillerTimerRef = useRef<number | null>(null);
   const fillerStopRef = useRef<(() => void) | null>(null);
   const seqRef = useRef(0);
   const activeProjectRef = useRef(projectId);
   const accessModeRef = useRef<'read' | 'workspace-write'>(effectiveAccessMode);
+  const submitDebounceMsRef = useRef(submitDebounceMs);
 
   useEffect(() => {
     draftRef.current = draftText;
@@ -112,6 +116,10 @@ export function useComposerVoice({
   useEffect(() => {
     accessModeRef.current = effectiveAccessMode;
   }, [effectiveAccessMode]);
+
+  useEffect(() => {
+    submitDebounceMsRef.current = submitDebounceMs;
+  }, [submitDebounceMs]);
 
   useEffect(() => {
     activeProjectRef.current = projectId;
@@ -173,6 +181,7 @@ export function useComposerVoice({
     setAssistantError(false);
     turnsRef.current = [];
     setTurns([]);
+    inFlightUserRef.current = null;
     voiceConvIdRef.current = null;
   }, [abortActiveStream, clearPendingSubmit]);
 
@@ -196,16 +205,27 @@ export function useComposerVoice({
     setDraftText('');
     if (!trimmed) return;
 
+    // UI-812：上一句刚提交且尚未开始吐出回复时，把用户紧接着补说的下半句自动合并，避免打断后忘事。
+    const prevPending = inFlightUserRef.current;
+    const shouldMerge = Boolean(prevPending && !prevPending.gotFirstDelta);
+    const mergedText = shouldMerge && prevPending ? `${prevPending.text}${trimmed}` : trimmed;
+    const replacedTurnId = shouldMerge && prevPending ? prevPending.turnId : null;
+    inFlightUserRef.current = null;
+
     abortActiveStream();
     stopVoicePlayback();
     setError(null);
 
     seqRef.current += 1;
     const turnSeq = seqRef.current;
-    const userTurn: VoiceTurn = { id: `voice-u-${turnSeq}`, role: 'user', text: trimmed };
+    const userTurnId = `voice-u-${turnSeq}`;
+    const userTurn: VoiceTurn = { id: userTurnId, role: 'user', text: mergedText };
     const assistantId = `voice-a-${turnSeq}`;
+    const baseTurns = replacedTurnId
+      ? turnsRef.current.filter((item) => item.id !== replacedTurnId)
+      : turnsRef.current;
     const history: ChatMessage[] = [
-      ...turnsRef.current
+      ...baseTurns
         .filter((item) => !item.error && item.text.trim().length > 0)
         .map((item) => {
           const content = item.role === 'assistant'
@@ -213,10 +233,10 @@ export function useComposerVoice({
             : item.text;
           return { role: item.role, content };
         }),
-      { role: 'user', content: trimmed },
+      { role: 'user', content: mergedText },
     ];
 
-    turnsRef.current = [...turnsRef.current, userTurn];
+    turnsRef.current = [...baseTurns, userTurn];
     setTurns(turnsRef.current);
     setStreaming(true);
     setAssistantError(false);
@@ -226,6 +246,8 @@ export function useComposerVoice({
 
     const ctrl = new AbortController();
     abortCtrlRef.current = ctrl;
+    const currentInFlight = { text: mergedText, turnId: userTurnId, gotFirstDelta: false };
+    inFlightUserRef.current = currentInFlight;
     const targetProjectId = activeProjectRef.current;
     const page = targetProjectId ? 'desktop-project' : 'desktop-home';
 
@@ -330,6 +352,7 @@ export function useComposerVoice({
           if (ctrl.signal.aborted || !delta) return;
           if (!gotFirstDelta) {
             gotFirstDelta = true;
+            currentInFlight.gotFirstDelta = true;
             stopWaitFiller();
           }
           accumulated += delta;
@@ -344,6 +367,7 @@ export function useComposerVoice({
             abortCtrlRef.current = null;
             activeTaskIdRef.current = null;
           }
+          if (inFlightUserRef.current === currentInFlight) inFlightUserRef.current = null;
         },
         onError: (err) => {
           if (ctrl.signal.aborted) return;
@@ -357,6 +381,7 @@ export function useComposerVoice({
             abortCtrlRef.current = null;
             activeTaskIdRef.current = null;
           }
+          if (inFlightUserRef.current === currentInFlight) inFlightUserRef.current = null;
         },
       });
     } catch (err) {
@@ -373,6 +398,7 @@ export function useComposerVoice({
         abortCtrlRef.current = null;
         activeTaskIdRef.current = null;
       }
+      if (inFlightUserRef.current === currentInFlight) inFlightUserRef.current = null;
     }
   }, [abortActiveStream, clearPendingSubmit, modelName, modelPresetId, stopWaitFiller, thinkingLevel]);
 
@@ -430,10 +456,10 @@ export function useComposerVoice({
     pendingTextRef.current = pendingText;
     setDraftText(pendingText);
     setPendingSend(true);
-    // UI-807：LocalVadGate 停顿收句 750ms，此处仅留 150ms 轻防抖（合计 900ms，再省 700ms）。
+    // UI-812：按浮窗快捷设置提交缓冲延迟发出（默认 400ms，与 1.0s VAD 停顿合计 1.4s）。
     pendingTimerRef.current = window.setTimeout(() => {
       void dispatchVoicePrompt(pendingText);
-    }, 150);
+    }, submitDebounceMsRef.current);
   }, [clearPendingSubmit, dispatchVoicePrompt]);
 
   return {

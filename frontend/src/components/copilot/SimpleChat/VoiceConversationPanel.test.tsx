@@ -103,4 +103,31 @@ describe('VoiceConversationPanel（UI-798 / UI-802 独立语音对话浮层）',
     fireEvent.click(toggle);
     expect(onToggleAccessMode).toHaveBeenCalledTimes(1);
   });
+
+  it('UI-812：点击齿轮展开浮窗快捷设置，可直接调语速、收句停顿与提交缓冲', () => {
+    const onTtsSpeedChange = vi.fn();
+    const onEndSilenceMsChange = vi.fn();
+    const onSubmitDebounceMsChange = vi.fn();
+    const onOpenQuickSettings = vi.fn();
+    renderPanel({
+      ttsSpeed: 1.05,
+      onTtsSpeedChange,
+      endSilenceMs: 1000,
+      onEndSilenceMsChange,
+      submitDebounceMs: 400,
+      onSubmitDebounceMsChange,
+      onOpenQuickSettings,
+    });
+    expect(screen.queryByTestId('voice-panel-quick-settings')).toBeNull();
+    fireEvent.click(screen.getByTestId('voice-panel-settings-toggle'));
+    expect(onOpenQuickSettings).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('voice-panel-quick-settings')).toBeTruthy();
+
+    fireEvent.change(screen.getByTestId('voice-quick-speed'), { target: { value: '1.2' } });
+    expect(onTtsSpeedChange).toHaveBeenCalledWith(1.2);
+    fireEvent.click(screen.getByTestId('voice-quick-silence-1400'));
+    expect(onEndSilenceMsChange).toHaveBeenCalledWith(1400);
+    fireEvent.click(screen.getByTestId('voice-quick-debounce-800'));
+    expect(onSubmitDebounceMsChange).toHaveBeenCalledWith(800);
+  });
 });
