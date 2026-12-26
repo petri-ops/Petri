@@ -269,3 +269,40 @@ test('resolveToolJobsRetentionDays 契约：未设=30、数值透传、0/负数=
   assert.equal(resolveToolJobsRetentionDays(''), 0, '空串 fail-closed=0（与旧行为一致）');
   assert.equal(resolveToolJobsRetentionDays('12.5'), 12.5, '数值透传不取整（窗口语义交纯函数）');
 });
+
+test('P3 runRetentionSweep 使用 datetime() 归一比较 ISO T 与空格格式时间戳，避免同日边界漂移', () => {
+  const db = new Database(':memory:');
+  try {
+    db.exec(`
+      CREATE TABLE copilot_conversations (id TEXT PRIMARY KEY, status TEXT NOT NULL);
+      CREATE TABLE copilot_messages (id TEXT PRIMARY KEY, conversation_id TEXT NOT NULL, ts TEXT NOT NULL);
+      CREATE TABLE loop_runs (loop_run_id TEXT PRIMARY KEY, loop_status TEXT NOT NULL, updated_at TEXT NOT NULL);
+      CREATE TABLE loop_iterations (id TEXT PRIMARY KEY, loop_run_id TEXT NOT NULL, created_at TEXT NOT NULL);
+      CREATE TABLE loop_actions (id TEXT PRIMARY KEY, loop_run_id TEXT NOT NULL, created_at TEXT NOT NULL);
+      CREATE TABLE loop_evidence (id TEXT PRIMARY KEY, loop_run_id TEXT NOT NULL, created_at TEXT NOT NULL);
+      CREATE TABLE loop_decisions (id TEXT PRIMARY KEY, loop_run_id TEXT NOT NULL, created_at TEXT NOT NULL);
+      CREATE TABLE loop_state_snapshots (id TEXT PRIMARY KEY, loop_run_id TEXT NOT NULL, created_at TEXT NOT NULL);
+    `);
+    db.prepare("INSERT INTO copilot_conversations VALUES ('c_arch', 'archived')").run();
+    db.prepare("INSERT INTO copilot_conversations VALUES ('c_act', 'active')").run();
+    const expiredIso = new Date(Date.now() - 90 * DAY - 3600 * 1000).toISOString();
+    const expiredSpace = expiredIso.slice(0, 19).replace('T', ' ');
+    const freshIso = new Date(Date.now() - 90 * DAY + 3600 * 1000).toISOString();
+    db.prepare('INSERT INTO copilot_messages VALUES (?, ?, ?)').run('m_old_iso', 'c_arch', expiredIso);
+    db.prepare('INSERT INTO copilot_messages VALUES (?, ?, ?)').run('m_old_space', 'c_arch', expiredSpace);
+    db.prepare('INSERT INTO copilot_messages VALUES (?, ?, ?)').run('m_fresh_iso', 'c_arch', freshIso);
+    db.prepare('INSERT INTO copilot_messages VALUES (?, ?, ?)').run('m_active_old', 'c_act', expiredIso);
+
+    const oldLoopIso = new Date(Date.now() - 31 * DAY).toISOString();
+    db.prepare('INSERT INTO loop_runs VALUES (?, ?, ?)').run('lr1', 'completed', oldLoopIso);
+    db.prepare('INSERT INTO loop_iterations VALUES (?, ?, ?)').run('li1', 'lr1', oldLoopIso);
+
+    const report = runRetentionSweep({ db });
+    assert.equal(report.deleted.copilot_messages, 2, JSON.stringify(report));
+    assert.equal(report.deleted.loop_iterations, 1, JSON.stringify(report));
+    const leftMsgs = db.prepare('SELECT id FROM copilot_messages ORDER BY id').all().map((r) => r.id);
+    assert.deepEqual(leftMsgs, ['m_active_old', 'm_fresh_iso']);
+  } finally {
+    db.close();
+  }
+});

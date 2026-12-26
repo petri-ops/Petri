@@ -105,7 +105,7 @@ function runRetentionSweep({ db, warn = console.warn, jobsDir: jobsDirParam } = 
     const cutoff = isoDaysAgo(RETENTION_DAYS.copilotMessages);
     const res = db.prepare(`
       DELETE FROM copilot_messages
-      WHERE ts < ${cutoff}
+      WHERE datetime(ts) < ${cutoff}
         AND conversation_id NOT IN (
           SELECT id FROM copilot_conversations WHERE status = 'active'
         )
@@ -259,7 +259,7 @@ function runRetentionSweep({ db, warn = console.warn, jobsDir: jobsDirParam } = 
     loop_run_id IN (
       SELECT loop_run_id FROM loop_runs
       WHERE loop_status IN ('completed','failed','cancelled')
-        AND updated_at < ${isoDaysAgo(RETENTION_DAYS.loopIterations)}
+        AND datetime(updated_at) < ${isoDaysAgo(RETENTION_DAYS.loopIterations)}
     )
   `;
 
@@ -277,7 +277,7 @@ function runRetentionSweep({ db, warn = console.warn, jobsDir: jobsDirParam } = 
       const cutoff = isoDaysAgo(RETENTION_DAYS.loopIterations);
       const res = db.prepare(`
         DELETE FROM ${table}
-        WHERE ${tsColumn} < ${cutoff}
+        WHERE datetime(${tsColumn}) < ${cutoff}
           AND ${terminalLoopRunWhere}
       `).run();
       deleted[table] = res.changes || 0;

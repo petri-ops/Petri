@@ -32,6 +32,16 @@ try {
 } catch (e) {
   logger.warn(`[db] foreign_key_check failed on startup: ${e && e.message ? e.message : e}`);
 }
+// P3（2026-12-26）— 启动期轻量完整性自检（只告警不阻断不删数据；健康时零输出）。
+try {
+  const qc = db.pragma('quick_check(1)');
+  const status = Array.isArray(qc) && qc[0] ? qc[0].quick_check : null;
+  if (status !== 'ok') {
+    logger.warn('[db] quick_check 未通过，请检查数据库文件与 backups/ 自动备份', { status });
+  }
+} catch (e) {
+  logger.warn(`[db] quick_check failed on startup: ${e && e.message ? e.message : e}`);
+}
 
 // BLOCK-520 P1 OB-003 — SQLite 写延迟观测：单点包装 prepare，仅对写语句的 run
 // 计时并交 metrics（纯内存、零依赖）。read 路径零改动，语句对象原样返回。
