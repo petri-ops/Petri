@@ -33,6 +33,7 @@ import { DesktopShellProvider } from '@/components/shell/DesktopShellProvider';
 import { InstallDeepLinkDialog } from '@/components/desktop/InstallDeepLinkDialog';
 // BLOCK-42 — pending-scroll 全局 Provider（见 AppShell 内注释）
 import { PendingScrollProvider } from '@/lib/pendingScrollContext';
+import { GlobalVoiceProvider } from '@/components/desktop/GlobalVoiceContext';
 // BLOCK-106 P1 — 路由级代码分割：首屏路由 `/`（欢迎页）保持直包，其余页面切
 // chunk。此前 App.tsx 十个路由页全静态引入 → 主 chunk 3,061,221 B，Electron 启动
 // 需解析全部页面代码（实测 dataReady 基线见 docs/block-106-*.md §0）。
@@ -158,7 +159,7 @@ function AppShell(): React.ReactElement {
   }, [projectionMobile, setLeftOpen, location.pathname]);
 
   return (
-    <>
+    <GlobalVoiceProvider>
       {/* BLOCK-62 P1b — 列体化路由的顶栏归 ProjectWorkspace 自持（regular=列内
           ColumnHeader，loading/error/compact=fixed 条），AppShell 不再渲染全局条，
           避免与列内 header 双份。其余路由照旧。 */}
@@ -257,7 +258,7 @@ function AppShell(): React.ReactElement {
         </Suspense>
         </PendingScrollProvider>
       </CopilotContextProvider>
-    </>
+    </GlobalVoiceProvider>
   );
 }
 

@@ -35,8 +35,6 @@ import { ToolActivityDock } from '../ToolActivityDock';
 import { ApprovalSurfaces } from './ApprovalSurfaces';
 import { ComposerContextChips } from './ComposerContextChips';
 import { ComposerMicButton } from './ComposerMicButton';
-import { VoiceConversationPanel } from './VoiceConversationPanel';
-import { useComposerVoice } from './useComposerVoice';
 import { ContextMentionMenu } from './ContextMentionMenu';
 import { GuardAckCard } from './GuardAckCard';
 import { ModelChip } from './ModelChip';
@@ -191,12 +189,6 @@ export function SimpleChatComposer({
 
   const [micError, setMicError] = useState<string | null>(null);
   const runUsage = useRunUsage(conversationId);
-  const voice = useComposerVoice({
-    projectId,
-    modelPresetId: activeModelId || undefined,
-    modelName: activeModel?.model || undefined,
-    thinkingLevel: effectiveThinkingLevel !== 'standard' ? effectiveThinkingLevel : undefined,
-  });
   const conversationUsage = useConversationUsage(conversationId, activeRun?.status ?? null);
   const tokenBudgetState = useTokenBudgetState();
   const tokenBudget = tokenBudgetState.budget;
@@ -210,7 +202,7 @@ export function SimpleChatComposer({
     >
       {/* BLOCK-95 A3 — 回到底部浮标：锚定输入区顶缘（bottom:100%），用户上翻且
           距底 >600px 时出现，点击回底并恢复自动跟随 */}
-      {showJumpToBottom && !composerOnly && !voice.enabled && (
+      {showJumpToBottom && !composerOnly && (
         <button
           type="button"
           className="sc-jump-bottom"
@@ -571,11 +563,8 @@ export function SimpleChatComposer({
             {/* BLOCK-519 阶段二 + 试用反馈⑨（msg_91d38f2e2664）— mic 与速记板位置对换；转写追加输入框不自动发送 */}
             <ComposerMicButton
               onTranscript={(text) => handleInsertComposerText(input ? `${input}${text}` : text)}
-              onHandsFreeTranscript={voice.handleHandsFreeTranscript}
-              onHandsFreeChange={voice.handleHandsFreeChange}
-              onHandsFreeStateChange={voice.setHandsFreeUi}
-              handsFreeControlRef={voice.handsFreeControlRef}
               onErrorChange={setMicError}
+              hideHandsFree
             />
             {/* BLOCK-171 CP-1 Stop 复出（级联取消）；BLOCK-178 运行中发送可点
                 （转向/排队路由）；UI-628 单钮态机：流式无新输入=停止，有新输入=发送。 */}
@@ -626,22 +615,6 @@ export function SimpleChatComposer({
           conversationId={conversationId}
         />
       )}
-      <VoiceConversationPanel
-        open={voice.enabled}
-        turns={voice.turns}
-        draftText={voice.draftText}
-        pendingSend={voice.pendingSend}
-        userSpeaking={voice.handsFreeUi.speaking}
-        transcribing={voice.handsFreeUi.busy}
-        streaming={voice.streaming}
-        replySpeaking={voice.replySpeaking}
-        error={voice.error || voice.handsFreeUi.error}
-        onStopPlayback={voice.stopPlayback}
-        onSendPending={voice.handleSendPending}
-        onCancelPending={voice.handleCancelPending}
-        onClearTurns={voice.handleClearTurns}
-        onClose={voice.handleClosePanel}
-      />
     </div>
   );
 }

@@ -6,6 +6,7 @@
  * origin='voice-panel' 会话与单源 streamChat 关联当前项目。零新依赖。
  */
 import { useEffect, useRef, useState, type ReactElement } from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from '@/components/icons/Icon';
 import button from '@/components/ui/controls/button.module.css';
 import { resolveSpokenBubbleText } from './useVoiceReplySpeaker';
@@ -20,6 +21,8 @@ export interface VoiceTurn {
 
 export interface VoiceConversationPanelProps {
   open: boolean;
+  placement?: 'composer' | 'global';
+  scopeLabel?: string;
   turns: VoiceTurn[];
   draftText: string;
   pendingSend: boolean;
@@ -69,6 +72,8 @@ export function VoiceConversationPanel(props: VoiceConversationPanelProps): Reac
 }
 
 function VoiceConversationPanelBody({
+  placement = 'composer',
+  scopeLabel = '关联当前项目',
   turns,
   draftText,
   pendingSend,
@@ -104,10 +109,11 @@ function VoiceConversationPanelBody({
   const phaseLabel = phaseLabelOf(phase);
   const waveActive = phase !== 'listening';
 
-  return (
+  const node = (
     <aside
-      className={`${styles.panel}${waveActive ? ` ${styles.panelActive}` : ''}${collapsed ? ` ${styles.panelCollapsed}` : ''}`}
+      className={`${styles.panel}${placement === 'global' ? ` ${styles.panelGlobal}` : ''}${waveActive ? ` ${styles.panelActive}` : ''}${collapsed ? ` ${styles.panelCollapsed}` : ''}`}
       data-testid="voice-conversation-panel"
+      data-placement={placement}
       data-phase={phase}
       data-collapsed={collapsed ? 'true' : 'false'}
       aria-label="语音对话"
@@ -228,7 +234,7 @@ function VoiceConversationPanelBody({
           </div>
 
           <div className={styles.footer}>
-            <span className={styles.footerHint}>关联当前项目</span>
+            <span className={styles.footerHint} data-testid="voice-panel-scope">{scopeLabel}</span>
             <div className={styles.footerActions}>
               {replySpeaking && (
                 <button
@@ -255,4 +261,5 @@ function VoiceConversationPanelBody({
       )}
     </aside>
   );
+  return placement === 'global' ? createPortal(node, document.body) : node;
 }

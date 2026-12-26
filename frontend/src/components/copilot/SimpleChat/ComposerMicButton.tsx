@@ -24,6 +24,7 @@ export interface ComposerMicButtonProps {
   onHandsFreeStateChange?: (state: HandsFreeUiState) => void;
   handsFreeControlRef?: MutableRefObject<{ stop: () => void } | null>;
   onErrorChange?: (error: string | null) => void;
+  hideHandsFree?: boolean;
   disabled?: boolean;
 }
 
@@ -34,6 +35,7 @@ export function ComposerMicButton({
   onHandsFreeStateChange,
   handsFreeControlRef,
   onErrorChange,
+  hideHandsFree = false,
   disabled = false,
 }: ComposerMicButtonProps): React.ReactElement | null {
   const mic = useComposerMic({ onTranscript, disabled });
@@ -121,7 +123,7 @@ export function ComposerMicButton({
 
   return (
     <>
-      {handsFree.supported && (
+      {!hideHandsFree && handsFree.supported && (
         <button
           type="button"
           className={`sc-knowledge-toggle${handsFree.listening ? ' sc-knowledge-toggle-on sc-handsfree-on' : ''}${handsFree.speaking ? ' sc-handsfree-speaking' : ''}${handsFree.busy ? ' sc-handsfree-busy' : ''}`}

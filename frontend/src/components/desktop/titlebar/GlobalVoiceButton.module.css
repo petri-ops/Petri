@@ -1,0 +1,10 @@
+/* UI-810 — 顶栏全局语音按钮运行态（独立小样式，避免触碰 TitleBar.module.css 基线；全语义色 token） */
+
+.listening {
+  color: var(--petri-status-success-fg);
+  background: var(--petri-status-success-bg);
+}
+
+.speaking {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--petri-status-success-fg) 42%, transparent);
+}

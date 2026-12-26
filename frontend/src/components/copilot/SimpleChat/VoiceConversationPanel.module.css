@@ -79,6 +79,17 @@
   border-radius: var(--petri-radius-pill);
 }
 
+/* UI-810 — 全局壳层浮层模式：固定于顶栏右区开关正下方，跨项目与设置页常驻不遮输入框 */
+.panelGlobal {
+  position: fixed;
+  top: calc(var(--petri-titlebar-height) + var(--petri-space-2));
+  right: var(--petri-space-4);
+  bottom: auto;
+  left: auto;
+  transform: none;
+  z-index: var(--petri-z-dropdown);
+}
+
 .header {
   display: flex;
   align-items: center;
