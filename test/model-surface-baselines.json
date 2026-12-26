@@ -1,8 +1,8 @@
 {
   "updatedAt": "2026-12-07T11:47:50.809Z",
   "systemPromptChars": 1416,
-  "toolDefsCount": 124,
-  "toolDefsChars": 69842,
+  "toolDefsCount": 122,
+  "toolDefsChars": 68452,
   "perToolChars": {
     "interrupt_agent": 319,
     "send_message": 381,
@@ -76,7 +76,6 @@
     "resident_task_create": 774,
     "resident_task_list": 208,
     "resident_task_read": 277,
-    "generate_methods": 677,
     "result_edit_plan": 1102,
     "result_changeset_create": 746,
     "result_changeset_status": 279,
@@ -99,7 +98,6 @@
     "system_info": 257,
     "plan": 2583,
     "todo_write": 720,
-    "verify_state": 713,
     "decision_summary": 277,
     "decision_recent": 397,
     "run_tool": 2403,

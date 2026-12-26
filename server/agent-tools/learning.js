@@ -11,7 +11,6 @@ const { createResultStudioRepository } = require('../domain/result-repository');
 const { ensureChainRevisions } = require('../domain/result-changeset-service');
 const { loadScientificProfiles } = require('../domain/pack-scientific-profiles');
 const {
-  tool_generate_methods,
   tool_suggest_next_steps,
   tool_verify_understanding,
   tool_suggest_review,
@@ -662,7 +661,6 @@ async function _executeRunTool(toolId, params, userId, ackToken, projectId, scie
 module.exports = {
   tool_run_tool,
   shouldAutoExecuteLocalAnalysis,
-  tool_generate_methods,
   tool_suggest_next_steps,
   tool_verify_understanding,
   tool_suggest_review,

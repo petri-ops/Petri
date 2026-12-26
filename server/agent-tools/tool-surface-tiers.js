@@ -59,7 +59,8 @@ const GOLDEN_CORE_TOOLS = Object.freeze([
   ...new Set([...PROMPT_NAMED, ...DEV_CALLED, ...EVAL_USED, ...CORE_EXTRA]),
 ]);
 
-const COMPAT_LEGACY_TOOLS = Object.freeze(['generate_methods', 'verify_state']);
+// 2026-12-26 owner 裁决后已物理移除 compat-legacy 工具 generate_methods 与 verify_state。
+const COMPAT_LEGACY_TOOLS = Object.freeze([]);
 
 // 物理 pack 归属（按 tool-defs 域模块；非 pack 域落 core）。generate 域物理在 packs/media。
 const PACK_BY_DOMAIN = Object.freeze({
@@ -78,27 +79,10 @@ const HANDLER_PACK_OVERRIDES = Object.freeze({
 });
 
 /**
- * 删除候选（仅证据；本包不删，等 owner 裁决）。
- * 每条含：tool、证据、风险、建议 / ownerDecision 状态。
+ * 删除候选（2026-12-26：原 2 项 generate_methods / verify_state 已获 owner 裁决并移除；
+ * 历史证据保留在 acceptance/upgrade-2026-12-14/UPG-P0-04-TOOL-TRIAGE.json，不改写）。
  */
-const DELETION_CANDIDATES = Object.freeze([
-  Object.freeze({
-    tool: 'generate_methods',
-    tier: TIERS.COMPAT_LEGACY,
-    evidence: 'dev 窗 0/1887 调用；无 handler/工具层测试；eval/flow/验收 0 调用；当前 prompt 0 提及；仅依赖 legacy analyses（dev DB 0 行）与无包提供的 provides.methods',
-    risk: '中：历史 analysis 用户/result-studio 域 18→17；基线/标签/fixture/文档连带',
-    recommendation: '第一删除候选；先标 compat-legacy，待 W8-20/W10-06 方向裁决',
-    ownerDecision: 'pending',
-  }),
-  Object.freeze({
-    tool: 'verify_state',
-    tier: TIERS.COMPAT_LEGACY,
-    evidence: 'dev 窗 0 调用；测试 0；eval/flow/验收 0 调用；当前 prompt 0 提及（W10-08 已删其指令）；handler 仍查 legacy analyses/datasets/copilot_plans',
-    risk: '中：旧会话/自定义 prompt 可能调用；session 域 14→13；涉及 5 种 kind 的 legacy schema 语义',
-    recommendation: '第二删除候选；先标 compat-legacy，确认无外部依赖后再删',
-    ownerDecision: 'pending',
-  }),
-]);
+const DELETION_CANDIDATES = Object.freeze([]);
 
 function tierOf(name) {
   if (COMPAT_LEGACY_TOOLS.includes(name)) return TIERS.COMPAT_LEGACY;

@@ -33,7 +33,6 @@ const TOOL_ACTIVITY_VERBS = Object.freeze({
   "delegate_to_petri_node": "已委派",
   "federation_list_peers": "已查询协作节点",
   "followup_task": "已派发",
-  "generate_methods": "已生成",
   "generate.image": "已生成图",
   "generate.video": "已生成视频",
   "generate.model3d": "已生成模型",
@@ -112,7 +111,6 @@ const TOOL_ACTIVITY_VERBS = Object.freeze({
   "spawn_agent": "已派发",
   "system_info": "已查询",
   "todo_write": "已记录",
-  "verify_state": "已校验",
   "wait_agent": "已等待",
   "web_fetch": "已抓取",
   // BLOCK-264（C-40）浏览器连接器

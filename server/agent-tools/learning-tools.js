@@ -8,42 +8,6 @@ const dbMod = require('../db');
 const sqlite = dbMod.getDatabase();
 // SUGGEST_NEXT_STEPS_BRIDGE_v1 marker
 
-// GENERATE_METHODS_v1 — academic Methods paragraph generator
-async function tool_generate_methods(args, ctx) {
-  const userId = ctx && ctx.userId;
-  if (!userId) throw new Error('未授权');
-  const gather = ctx && ctx.gatherAnalysisContextForMethods;
-  const render = ctx && ctx.renderMethodsParagraph;
-  if (!gather || !render)
-    return { error: 'helpers_missing', message: 'GENERATE_METHODS_v1 helpers not wired' };
-  if (!args.analysisId && !args.planId && !args.datasetId) {
-    return { error: 'missing_target', message: '需要 analysisId / planId / datasetId 之一' };
-  }
-  const data = gather(userId, {
-    analysisId: args.analysisId,
-    planId: args.planId,
-    datasetId: args.datasetId,
-  });
-  if (!data) return { error: 'not_found', message: '未找到对应数据或无权访问' };
-  if (!data.analyses || data.analyses.length === 0) {
-    return { error: 'no_analyses', message: '目标范围内没有 done 状态的分析，无法生成 Methods' };
-  }
-  data._userId = userId;
-  data._conversationId = ctx && ctx.conversationId;
-  const r = await render(data, { language: args.language || 'zh' });
-  if (r.error) return r;
-  return {
-    ok: true,
-    methods: r.methods,
-    language: r.language,
-    sources: {
-      analyses: data.analyses.length,
-      datasets: data.datasets.length,
-      plans: data.plans.length,
-    },
-  };
-}
-
 // SUGGEST_NEXT_STEPS_v1 — recommend 3-5 next-step resources for user
 async function tool_suggest_next_steps(args, ctx) {
   const userId = ctx && ctx.userId;
@@ -595,7 +559,6 @@ async function tool_record_learning_signal(args, ctx) {
 }
 
 module.exports = {
-  tool_generate_methods,
   tool_suggest_next_steps,
   tool_verify_understanding,
   tool_suggest_review,

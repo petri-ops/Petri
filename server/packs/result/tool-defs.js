@@ -8,39 +8,6 @@ module.exports = [
   {
     "type": "function",
     "function": {
-      "name": "generate_methods",
-      "description": "基于用户在 Petri 上执行过的分析自动生成论文 Methods 段落（学术风格，引用实际使用的关键包及版本，报告 QC 阈值、分辨率等关键参数）。\n输入三选一：\n - analysisId：基于该分析及其父分析链生成；\n - planId：基于整个 plan 的所有步骤；\n - datasetId：基于该数据集的所有 done 分析。\n可选 language：zh / en / both（默认 zh）。\n用户说\"帮我写 Methods\" / \"导出方法部分\" / \"整理出方法学描述\"时使用。",
-      "parameters": {
-        "type": "object",
-        "properties": {
-          "analysisId": {
-            "type": "string",
-            "description": "可选：起点 analysis id（会沿父链向上拉取）"
-          },
-          "planId": {
-            "type": "string",
-            "description": "可选：plan id（取所有 step 关联分析）"
-          },
-          "datasetId": {
-            "type": "string",
-            "description": "可选：dataset id（取所有完成的分析）"
-          },
-          "language": {
-            "type": "string",
-            "enum": [
-              "zh",
-              "en",
-              "both"
-            ],
-            "description": "语言，默认 zh"
-          }
-        }
-      }
-    }
-  },
-  {
-    "type": "function",
-    "function": {
       "name": "result_edit_plan",
       "description": "RESULT_EDIT_INTENT_v1 — 对已有科学结果的修改请求做只读规划：精确定位来源 Job/Artifact/脚本/输入，区分查看、重绘、转换、重算或工作流重规划，并计算受影响 DAG。此工具不修改文件、不创建 Job 或 ChangeSet；缺少真实来源或 DAG 时会明确阻断。",
       "parameters": {

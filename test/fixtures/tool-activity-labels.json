@@ -79,10 +79,6 @@
     "label": "已派发",
     "icon": "bot"
   },
-  "generate_methods": {
-    "label": "已生成",
-    "icon": "table"
-  },
   "generate.image": {
     "label": "已生成图",
     "icon": "image"
@@ -360,10 +356,6 @@
   "todo_write": {
     "label": "已记录",
     "icon": "list-details"
-  },
-  "verify_state": {
-    "label": "已校验",
-    "icon": "shield"
   },
   "wait_agent": {
     "label": "已等待",

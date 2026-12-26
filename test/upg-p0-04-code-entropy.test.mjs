@@ -23,17 +23,17 @@ const readJson = (rel) => JSON.parse(read(rel));
 const countLines = (rel) => { const a = read(rel).split('\n'); if (a.length && a[a.length - 1] === '') a.pop(); return a.length; };
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 
-test('工具契约：124 工具逐条分层/pack 标注，删除候选仅证据未代删', () => {
+test('工具契约：122 在册工具全覆盖分层/pack 标注；历史 124 快照证据保持不变（2026-12-26 owner 裁决移除 2 项 compat-legacy）', () => {
   const { TOOL_DEFS } = require(path.join(ROOT, 'server/agent-tools/tool-defs.js'));
   const tiers = require(path.join(ROOT, 'server/agent-tools/tool-surface-tiers.js'));
-  assert.equal(TOOL_DEFS.length, 124, '本包不删工具，124 契约数保持');
+  assert.equal(TOOL_DEFS.length, 122, '2026-12-26 owner 裁决移除 generate_methods/verify_state 后为 122');
   const names = TOOL_DEFS.map((t) => t.function.name);
-  assert.equal(new Set(names).size, 124);
+  assert.equal(new Set(names).size, 122);
   const countMap = new Map();
   for (const n of names) { const t = tiers.tierOf(n); countMap.set(t, (countMap.get(t) || 0) + 1); }
   const counts = Object.fromEntries(countMap);
-  assert.deepEqual(counts, { 'golden-core': 53, 'domain-pack': 69, 'compat-legacy': 2 });
-  assert.deepEqual([...tiers.COMPAT_LEGACY_TOOLS].sort(), ['generate_methods', 'verify_state']);
+  assert.deepEqual(counts, { 'golden-core': 53, 'domain-pack': 69 });
+  assert.deepEqual([...tiers.COMPAT_LEGACY_TOOLS], []);
   const evidence = readJson('acceptance/upgrade-2026-12-14/UPG-P0-04-TOOL-TRIAGE.json');
   assert.equal(evidence.kind, 'upg-p0-04-tool-contract-triage');
   assert.equal(evidence.tools.length, 124);
@@ -41,9 +41,9 @@ test('工具契约：124 工具逐条分层/pack 标注，删除候选仅证据�
   assert.equal(evidence.counts.byTier['golden-core'], 53);
   assert.equal(evidence.counts.byPack.core + evidence.counts.byPack['result-studio'] + evidence.counts.byPack.model3d + evidence.counts.byPack.computer + evidence.counts.byPack.media + evidence.counts.byPack.svg + evidence.counts.byPack.godot, 124);
   assert.ok(evidence.deletionCandidates.length >= 2);
-  for (const d of evidence.deletionCandidates) assert.equal(d.ownerDecision, 'pending', '删减须 owner 裁决，不得代签');
+  for (const d of evidence.deletionCandidates) assert.equal(d.ownerDecision, 'pending', '历史快照证据不得改写');
   const baseline = readJson('test/model-surface-baselines.json');
-  assert.equal(baseline.toolDefsCount, 124, '模型可见工具面未增删');
+  assert.equal(baseline.toolDefsCount, 122, '模型可见工具面基线同步 122');
   const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/tool-contract-triage.mjs'), '--check'], { cwd: ROOT, encoding: 'utf8' });
   assert.equal(r.status, 0, `${r.stdout}\n${r.stderr}`);
 });

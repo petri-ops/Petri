@@ -30,9 +30,7 @@ const { tool_skill_discover, tool_skill_get, tool_skill_preflight } = require('.
 const { tool_codegraph_who_imports, tool_codegraph_classify_edges } = require('./codegraph-tools');
 const {
   tool_run_tool,
-  tool_generate_methods,
 } = require('./learning');
-const { tool_verify_state } = require('./verify-dispatch');
 const { tool_read_image, tool_read_video } = require('./vision-tools');
 // BLOCK-454 P6 — 语音窄口消费面（ASR 转写 / TTS 朗读，用户裁决 2026-11-17 启动）
 const { tool_transcribe_audio, tool_speak_text } = require('../packs/media/speech-tools');
@@ -243,8 +241,6 @@ const HANDLERS = {
   // BLOCK-342 W1 — SVG 编辑桥（propose/apply + before-hash 冲突检测；真值=工作区文件）
   svg_inspect: tool_svg_inspect,
   svg_edit: tool_svg_edit,
-  generate_methods: tool_generate_methods,
-  verify_state: tool_verify_state,
   result_edit_plan: tool_result_edit_plan,
   result_changeset_create: tool_result_changeset_create,
   result_changeset_status: tool_result_changeset_status,
@@ -427,9 +423,6 @@ const CONTRACTS = {
   // BLOCK-342 W1 — SVG：inspect 纯读；edit 写工作区文件（propose 阶段无写面，apply 才落盘）
   svg_inspect: contract('workspace', 'none', 'R0', ['project.files'], 2000),
   svg_edit: contract('workspace', 'workspace-write', 'R2', ['project.files'], 5000),
-  // BLOCK-346 T5 — 归类纠正：写 project.database（方法/引文库），不是只读出网。
-  generate_methods: contract('reporting', 'state-write', 'R1', ['project.database', 'llm.provider'], 30000),
-  verify_state: contract('verification', 'none', 'R0', ['project.database', 'ui.session'], 500),
   result_edit_plan: contract('result', 'none', 'R0', ['tool_jobs', 'artifacts', 'project.database'], 500),
   result_changeset_create: contract('result', 'execution', 'R2', ['tool_jobs', 'artifacts', 'project.database', 'project.files', 'local.process'], 300000),
   result_changeset_status: contract('result', 'none', 'R0', ['tool_jobs', 'artifacts', 'project.database'], 500),

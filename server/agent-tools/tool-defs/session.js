@@ -226,49 +226,6 @@ module.exports = [
   {
     "type": "function",
     "function": {
-      "name": "verify_state",
-      "description": "VERIFY_STATE_v1 — 确认某个实体的当前状态符合预期。在执行写操作后调用此工具核实，避免在没有真实反馈时声称\"已完成\"。例如：act(rename_project) 后 verify_state(kind=\"project\", id=<id>, expect={name:<新名>})。",
-      "parameters": {
-        "type": "object",
-        "properties": {
-          "kind": {
-            "type": "string",
-            "enum": [
-              "analysis",
-              "project",
-              "dataset",
-              "plan",
-              "plan_step",
-              "context"
-            ],
-            "description": "实体类型"
-          },
-          "id": {
-            "type": "string",
-            "description": "kind 为 analysis/project/dataset/plan 时的 id"
-          },
-          "planId": {
-            "type": "string",
-            "description": "kind=plan_step 时的 plan id"
-          },
-          "stepN": {
-            "type": "integer",
-            "description": "kind=plan_step 时的步骤序号"
-          },
-          "expect": {
-            "type": "object",
-            "description": "预期字段值，例如 {status:\"running\"} 或 {name:\"foo\"}。"
-          }
-        },
-        "required": [
-          "kind"
-        ]
-      }
-    }
-  },
-  {
-    "type": "function",
-    "function": {
       "name": "decision_summary",
       "description": "查看决策系统的按接点聚合统计（最近 N 天：调用量/平均延迟/降级率/最近判定时间）。只读观测面：用于了解各决策接点（意图路由/工具预路由/汇报门等）的运行情况。不提供任何修改配置的能力。",
       "parameters": {

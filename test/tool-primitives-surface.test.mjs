@@ -155,7 +155,7 @@ test('P1-3⑤ slimSurface 与 accessMode 真实瘦身 schema；tool-router 永�
     assert.ok(!slimNames.has('knowledge_space_delete'));
     assert.ok(!slimNames.has('result_edit_plan_in_context'));
     assert.ok(slimNames.has('knowledge_search'));
-    assert.ok(JSON.stringify(slim).length < JSON.stringify(TOOL_DEFS).length - 7000);
+    assert.ok(JSON.stringify(slim).length < JSON.stringify(TOOL_DEFS).length - 6500);
 
     const readSlim = resolveToolDefsForContext({ slimSurface: true, accessMode: 'read' }, TOOL_DEFS);
     const readNames = new Set(readSlim.map((t) => t.function.name));
