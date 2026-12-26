@@ -189,19 +189,24 @@ function registerMcpClientRoutes(app) {
   });
 
   // BLOCK-447 — MCP App 页面内工具调用（双向 RPC 落点）：session 归属校验在主进程侧，
-  // 这里只做同进程 MCP 客户端调用；逐工具策略仍由 mcp-projection 的既有判据约束。
+  // 这里只做同进程 MCP 客户端调用；同时强制执行服务级 policy + 逐工具 policy。
   app.post('/api/mcp/servers/:id/tools/call', requireTrustedDesktopOrigin, express.json({ limit: '64kb' }), async (req, res) => {
     const id = String(req.params.id || '');
     const toolName = String((req.body && req.body.toolName) || '');
-    const args = req.body && req.body.args && typeof req.body.args === 'object' ? req.body.args : {};
+    if (req.body && req.body.args !== undefined && (req.body.args === null || typeof req.body.args !== 'object' || Array.isArray(req.body.args))) {
+      return res.status(400).json({ status: 'error', error: 'arguments_invalid' });
+    }
+    const args = req.body && req.body.args ? req.body.args : {};
     if (!toolName) return res.status(400).json({ status: 'error', error: 'tool_name_required' });
-    // W7-14 — MCP App 页面内工具调用此前绕过逐工具策略（策略只在 mcp-projection 生效）：
-    // 被显式禁用的工具仍可经此路由调用。这里补同一策略门；未配置工具默认 enabled，
-    // 零行为变化（BLOCK-204 DEFAULTS 语义）。
     const { policyFor } = require('../helpers/mcp-tool-policy');
-    const policy = policyFor(toolName);
-    if (policy.enabled === false) {
+    const projectedName = projection.projectedToolName(id, toolName);
+    const projectedPolicy = policyFor(projectedName);
+    const rawPolicy = policyFor(toolName);
+    if (projectedPolicy.enabled === false || rawPolicy.enabled === false) {
       return res.status(403).json({ status: 'error', error: 'tool_policy_disabled', toolName });
+    }
+    if (!serverPolicy.evaluateTool(id, toolName).allowed) {
+      return res.status(403).json({ status: 'error', error: 'tool_not_allowed', toolName });
     }
     const result = await manager.callServerTool(id, toolName, args);
     if (!result.ok) {
@@ -305,6 +310,43 @@ function registerMcpClientRoutes(app) {
     }
     res.json({ status: 'ok', tools });
   });
+
+  app.get('/api/mcp/servers/:id/resources', asyncHandler(async (req, res) => {
+    const id = String(req.params.id || '');
+    const cursor = typeof req.query.cursor === 'string' ? req.query.cursor : undefined;
+    const result = await manager.listResources(id, { cursor });
+    if (!result.ok) {
+      res.status(result.error === 'server_not_connected' ? 409 : 502).json({ status: 'error', error: result.error });
+      return;
+    }
+    res.json({ status: 'ok', resources: result.resources, nextCursor: result.nextCursor });
+  }));
+
+  app.get('/api/mcp/servers/:id/prompts', asyncHandler(async (req, res) => {
+    const id = String(req.params.id || '');
+    const cursor = typeof req.query.cursor === 'string' ? req.query.cursor : undefined;
+    const result = await manager.listPrompts(id, { cursor });
+    if (!result.ok) {
+      res.status(result.error === 'server_not_connected' ? 409 : 502).json({ status: 'error', error: result.error });
+      return;
+    }
+    res.json({ status: 'ok', prompts: result.prompts, nextCursor: result.nextCursor });
+  }));
+
+  app.post('/api/mcp/servers/:id/prompts/get', requireTrustedDesktopOrigin, express.json({ limit: '16kb' }), asyncHandler(async (req, res) => {
+    const id = String(req.params.id || '');
+    const name = String((req.body && req.body.name) || '');
+    const args = req.body && req.body.arguments;
+    const result = await manager.getPrompt(id, name, args);
+    if (!result.ok) {
+      const status = result.error === 'server_not_connected' ? 409
+        : (result.error === 'prompt_name_required' || result.error === 'prompt_arguments_invalid') ? 400
+          : 502;
+      res.status(status).json({ status: 'error', error: result.error });
+      return;
+    }
+    res.json({ status: 'ok', description: result.description, messages: result.messages });
+  }));
 }
 
 module.exports = { registerMcpClientRoutes };

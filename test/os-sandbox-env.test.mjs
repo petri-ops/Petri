@@ -112,3 +112,20 @@ test('P2-1③ macOS Seatbelt 实机校验：工作区内可写、工作区外被
     fs.rmSync(base, { recursive: true, force: true });
   }
 });
+
+test('Step 3 os-sandbox 拒绝空 workspaceRoot 或根目录挂载可写权限', () => {
+  const emptyWs = wrapInvocationWithOsSandbox(
+    { executable: '/bin/sh', args: ['-c', 'echo hi'] },
+    { enabled: true, workspaceRoot: '', platform: 'darwin', existsSync: () => true },
+  );
+  assert.equal(emptyWs.error, 'os_sandbox_invalid_workspace');
+
+  const rootWs = wrapInvocationWithOsSandbox(
+    { executable: '/bin/sh', args: ['-c', 'echo hi'] },
+    { enabled: true, workspaceRoot: '/', platform: 'darwin', existsSync: () => true },
+  );
+  assert.equal(rootWs.error, 'os_sandbox_invalid_workspace');
+
+  const rootProfile = buildSeatbeltProfile({ workspaceRoot: '/', allowNetwork: false });
+  assert.doesNotMatch(rootProfile, /\(subpath "\/"\)/);
+});

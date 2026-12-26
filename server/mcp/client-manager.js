@@ -25,6 +25,23 @@ const oauthStore = require('../helpers/mcp-oauth-store');
 const CONNECT_TIMEOUT_MS = 20_000;
 const LIST_TOOLS_TIMEOUT_MS = 10_000;
 const CALL_TOOL_TIMEOUT_MS = 60_000;
+const MAX_LIST_PAGES = 20;
+
+async function _listAllTools(client) {
+  const collected = [];
+  const seenCursors = new Set();
+  let cursor;
+  for (let page = 0; page < MAX_LIST_PAGES; page += 1) {
+    const params = cursor ? { cursor } : undefined;
+    const res = await _withTimeout(client.listTools(params), LIST_TOOLS_TIMEOUT_MS, 'list_tools');
+    if (Array.isArray(res && res.tools)) collected.push(...res.tools);
+    const next = res && typeof res.nextCursor === 'string' && res.nextCursor ? res.nextCursor : null;
+    if (!next || seenCursors.has(next)) break;
+    seenCursors.add(next);
+    cursor = next;
+  }
+  return collected;
+}
 
 /** @type {Map<string, {
  *   status: 'connecting'|'connected'|'disconnected'|'error',
@@ -145,13 +162,11 @@ async function connectServer(id) {
     sess.transport = cfg.transport === 'http' ? 'http' : cfg.transport === 'sse' ? 'sse' : 'stdio';
     sess.status = 'connected';
     sess.connectedAt = Date.now();
-    // 连接即拉一次工具清单（货架预览 + P3 投影数据源）
-    const listResult = await _withTimeout(client.listTools(), LIST_TOOLS_TIMEOUT_MS, 'list_tools')
-      .catch((e) => {
-        sess.error = `list_tools_failed: ${e.message}`;
-        return null;
-      });
-    sess.tools = Array.isArray(listResult && listResult.tools) ? listResult.tools : [];
+    // 连接即拉一次工具清单（货架预览 + P3 投影数据源；支持 nextCursor 分页）
+    sess.tools = await _listAllTools(client).catch((e) => {
+      sess.error = `list_tools_failed: ${e.message}`;
+      return [];
+    });
     return { ok: true, toolCount: sess.tools.length };
   } catch (e) {
     const authRequired = isAuthRequired(e, UnauthorizedError);
@@ -233,12 +248,10 @@ async function beginAuthorization(id, options = {}) {
     sess.status = 'connected';
     sess.connectedAt = Date.now();
     sess.authStartedAt = null;
-    const listResult = await _withTimeout(client.listTools(), LIST_TOOLS_TIMEOUT_MS, 'list_tools')
-      .catch((e) => {
-        sess.error = `list_tools_failed: ${e.message}`;
-        return null;
-      });
-    sess.tools = Array.isArray(listResult && listResult.tools) ? listResult.tools : [];
+    sess.tools = await _listAllTools(client).catch((e) => {
+      sess.error = `list_tools_failed: ${e.message}`;
+      return [];
+    });
     return { ok: true, status: 'connected', toolCount: sess.tools.length };
   } catch (e) {
     const authRequired = isAuthRequired(e, UnauthorizedError);
@@ -397,6 +410,77 @@ async function readResource(id, uri) {
   }
 }
 
+/** 列出已连接 server 的资源清单（MCP resources/list）。 */
+async function listResources(id, { cursor } = {}) {
+  const sess = _sessions.get(id);
+  if (!sess || sess.status !== 'connected' || !sess.client) {
+    return { ok: false, error: 'server_not_connected', resources: [] };
+  }
+  try {
+    const res = await _withTimeout(
+      sess.client.listResources(cursor ? { cursor: String(cursor) } : undefined),
+      LIST_TOOLS_TIMEOUT_MS,
+      'list_resources',
+    );
+    return {
+      ok: true,
+      resources: Array.isArray(res && res.resources) ? res.resources : [],
+      nextCursor: (res && res.nextCursor) || null,
+    };
+  } catch (e) {
+    return { ok: false, error: e && e.message ? String(e.message) : String(e), resources: [] };
+  }
+}
+
+/** 列出已连接 server 的提示词模板（MCP prompts/list）。 */
+async function listPrompts(id, { cursor } = {}) {
+  const sess = _sessions.get(id);
+  if (!sess || sess.status !== 'connected' || !sess.client) {
+    return { ok: false, error: 'server_not_connected', prompts: [] };
+  }
+  try {
+    const res = await _withTimeout(
+      sess.client.listPrompts(cursor ? { cursor: String(cursor) } : undefined),
+      LIST_TOOLS_TIMEOUT_MS,
+      'list_prompts',
+    );
+    return {
+      ok: true,
+      prompts: Array.isArray(res && res.prompts) ? res.prompts : [],
+      nextCursor: (res && res.nextCursor) || null,
+    };
+  } catch (e) {
+    return { ok: false, error: e && e.message ? String(e.message) : String(e), prompts: [] };
+  }
+}
+
+/** 获取已连接 server 的指定提示词模板（MCP prompts/get）。 */
+async function getPrompt(id, name, args = {}) {
+  const sess = _sessions.get(id);
+  if (!sess || sess.status !== 'connected' || !sess.client) {
+    return { ok: false, error: 'server_not_connected' };
+  }
+  const promptName = String(name || '').trim();
+  if (!promptName) return { ok: false, error: 'prompt_name_required' };
+  if (args !== undefined && (args === null || typeof args !== 'object' || Array.isArray(args))) {
+    return { ok: false, error: 'prompt_arguments_invalid' };
+  }
+  try {
+    const res = await _withTimeout(
+      sess.client.getPrompt({ name: promptName, arguments: args || {} }),
+      LIST_TOOLS_TIMEOUT_MS,
+      'get_prompt',
+    );
+    return {
+      ok: true,
+      description: (res && res.description) || null,
+      messages: Array.isArray(res && res.messages) ? res.messages : [],
+    };
+  } catch (e) {
+    return { ok: false, error: e && e.message ? String(e.message) : String(e) };
+  }
+}
+
 /** 已连接 server 的工具清单。 */
 function listServerTools(id) {
   const sess = _sessions.get(id);
@@ -472,8 +556,14 @@ function _resetForTests() {
  */
 function adjudicateStdioConfig({ command, args, allowlistEnv } = {}) {
   const { adjudicateMcpCommand } = require('../helpers/agent/security-boundaries');
+  const commandText = String(command || '').trim();
+  if (!commandText) {
+    return { ok: false, reasonCode: 'MCP_COMMAND_EMPTY', status: 400 };
+  }
+  if (/[;&|`$\r\n]/.test(commandText)) {
+    return { ok: false, reasonCode: 'MCP_COMMAND_SHELL_METACHAR', status: 400 };
+  }
   const explicit = String(allowlistEnv || '').split(',').map((s) => s.trim()).filter(Boolean);
-  const commandText = String(command || '');
   const allowlisted = explicit.length > 0
     ? explicit
     : [commandText.split(/[\\/]/).pop()];
@@ -489,6 +579,9 @@ module.exports = {
   disconnectServer,
   callServerTool,
   readResource,
+  listResources,
+  listPrompts,
+  getPrompt,
   listServerTools,
   getStatuses,
   autoConnectConfigured,

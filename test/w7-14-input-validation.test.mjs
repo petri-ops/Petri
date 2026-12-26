@@ -89,3 +89,27 @@ test('W7-14-4 REST mutating：无 confirm/错 token 拒绝，agent 签发 token 
     if (savedTools) require.cache[toolsPath] = savedTools; else delete require.cache[toolsPath];
   }
 });
+
+test('Step 3 MCP client-manager 补全 resources/prompts/分页与 stdio 空命令/元字符拦截，路由复核 projectedToolName + serverPolicy', async () => {
+  const mgr = require(path.join(ROOT, 'server/mcp/client-manager.js'));
+  assert.equal(mgr.adjudicateStdioConfig({ command: '', args: [] }).reasonCode, 'MCP_COMMAND_EMPTY');
+  assert.equal(mgr.adjudicateStdioConfig({ command: 'node; id', args: [] }).reasonCode, 'MCP_COMMAND_SHELL_METACHAR');
+
+  const resNotConn = await mgr.listResources('missing-server');
+  assert.equal(resNotConn.ok, false);
+  assert.equal(resNotConn.error, 'server_not_connected');
+
+  const promptsNotConn = await mgr.listPrompts('missing-server');
+  assert.equal(promptsNotConn.ok, false);
+  assert.equal(promptsNotConn.error, 'server_not_connected');
+
+  const getPromptNotConn = await mgr.getPrompt('missing-server', 'summarize');
+  assert.equal(getPromptNotConn.ok, false);
+  assert.equal(getPromptNotConn.error, 'server_not_connected');
+
+  const routeSrc = read('server/routes/mcp-client.js');
+  assert.match(routeSrc, /projectedToolName\(id,\s*toolName\)/);
+  assert.match(routeSrc, /serverPolicy\.evaluateTool\(id,\s*toolName\)/);
+  assert.match(routeSrc, /\/api\/mcp\/servers\/:id\/resources/);
+  assert.match(routeSrc, /\/api\/mcp\/servers\/:id\/prompts\/get/);
+});

@@ -40,10 +40,18 @@ function detectOsSandbox({ platform = process.platform, existsSync = fs.existsSy
   return { kind: 'none', binary: null };
 }
 
+function isUnsafeFilesystemRoot(target) {
+  const s = String(target || '').trim();
+  if (!s || s === '/' || s === '\\') return true;
+  if (/^[A-Za-z]:[\\/]?$/.test(s)) return true;
+  return false;
+}
+
 /** @param {{ workspaceRoot?: string, tempDir?: string, allowNetwork?: boolean }} [opts] */
 function buildSeatbeltProfile({ workspaceRoot, tempDir = os.tmpdir(), allowNetwork = false } = {}) {
+  const resolvedWs = workspaceRoot ? realpathSafe(workspaceRoot) : '';
   const roots = new Set([
-    realpathSafe(workspaceRoot),
+    ...(!isUnsafeFilesystemRoot(resolvedWs) ? [resolvedWs] : []),
     realpathSafe(tempDir),
     realpathSafe('/tmp'),
     '/private/tmp',
@@ -91,7 +99,11 @@ function wrapInvocationWithOsSandbox(invocation, opts = {}) {
   if (backend.kind === 'none' || !backend.binary) {
     return { error: 'os_sandbox_unavailable', message: 'PETRI_OS_SANDBOX=1 但当前平台无可用 OS 沙箱二进制（sandbox-exec/bwrap）' };
   }
-  const workspaceRoot = realpathSafe(opts.workspaceRoot);
+  const rawWs = typeof opts.workspaceRoot === 'string' ? opts.workspaceRoot.trim() : '';
+  const workspaceRoot = rawWs ? realpathSafe(rawWs) : '';
+  if (isUnsafeFilesystemRoot(workspaceRoot)) {
+    return { error: 'os_sandbox_invalid_workspace', message: 'OS 沙箱拒绝在空路径或文件系统根目录挂载可写权限' };
+  }
   const tempDir = realpathSafe(opts.tempDir || os.tmpdir());
   if (backend.kind === 'seatbelt') {
     const profile = buildSeatbeltProfile({
