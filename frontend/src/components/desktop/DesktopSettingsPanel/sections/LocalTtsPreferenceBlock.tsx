@@ -10,11 +10,12 @@ import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 import styles from './SettingsQuickwins.module.css';
 
 interface LocalTtsConfig {
-  engine: 'system' | 'kokoro';
+  engine: 'system' | 'kokoro' | 'deepseek';
   modelId: string;
   speakerId: number;
   speed: number;
   systemVoice: string;
+  deepseekVoice?: 'stella' | 'tide';
 }
 
 interface LocalTtsModel {
@@ -36,6 +37,7 @@ const DEFAULT_CFG: LocalTtsConfig = {
   speakerId: 3,
   speed: 1.05,
   systemVoice: 'Tingting',
+  deepseekVoice: 'stella',
 };
 
 const MODEL_DOWNLOAD_TIMEOUT_MS = 10 * 60 * 1000;
@@ -49,6 +51,10 @@ export function LocalTtsPreferenceBlock(): React.ReactElement {
   const [config, setConfig] = useState<LocalTtsConfig>({ ...DEFAULT_CFG });
   const [models, setModels] = useState<LocalTtsModel[]>([]);
   const [systemVoices, setSystemVoices] = useState<VoiceOption[]>([{ id: 'Tingting', label: 'Tingting（中文普通话）' }]);
+  const [deepseekVoices, setDeepseekVoices] = useState<VoiceOption[]>([
+    { id: 'stella', label: 'stella（女声）' },
+    { id: 'tide', label: 'tide（男声）' },
+  ]);
   const [kokoroSpeakers, setKokoroSpeakers] = useState<VoiceOption[]>([{ id: 3, label: '中文女声 · zf_001（默认）' }]);
   const [busyModel, setBusyModel] = useState<string | null>(null);
   const [previewBusy, setPreviewBusy] = useState(false);
@@ -67,12 +73,14 @@ export function LocalTtsPreferenceBlock(): React.ReactElement {
         config?: LocalTtsConfig;
         models?: LocalTtsModel[];
         systemVoices?: VoiceOption[];
+        deepseekVoices?: VoiceOption[];
         kokoroSpeakers?: VoiceOption[];
       };
       if (!res.ok || data.status !== 'ok') return;
       if (data.config) setConfig({ ...DEFAULT_CFG, ...data.config });
       if (Array.isArray(data.models)) setModels(data.models);
       if (Array.isArray(data.systemVoices) && data.systemVoices.length > 0) setSystemVoices(data.systemVoices);
+      if (Array.isArray(data.deepseekVoices) && data.deepseekVoices.length > 0) setDeepseekVoices(data.deepseekVoices);
       if (Array.isArray(data.kokoroSpeakers) && data.kokoroSpeakers.length > 0) setKokoroSpeakers(data.kokoroSpeakers);
     } catch {
       setNotice('读取本地朗读配置失败');
@@ -163,6 +171,7 @@ export function LocalTtsPreferenceBlock(): React.ReactElement {
           sid: config.speakerId,
           speed: config.speed,
           voice: config.systemVoice,
+          deepseekVoice: config.deepseekVoice || 'stella',
         }),
       });
       if (!res.ok) {
@@ -189,16 +198,21 @@ export function LocalTtsPreferenceBlock(): React.ReactElement {
   return (
     <div className={styles.field} data-testid="local-tts-section">
       <label className={styles.field}>
-        <span>本地朗读引擎（即时生效，语音对话用）</span>
+        <span>语音对话朗读引擎（即时生效，下方点「试听」）</span>
         <select
           className="petri-select"
           data-testid="local-tts-engine"
           value={config.engine}
-          onChange={(e) => void savePatch({ engine: e.target.value === 'kokoro' ? 'kokoro' : 'system' })}
+          onChange={(e) => {
+            const val = e.target.value;
+            const engine = val === 'kokoro' || val === 'deepseek' ? val : 'system';
+            void savePatch({ engine });
+          }}
           aria-label="本地朗读引擎"
         >
           <option value="system">macOS 系统朗读（零下载，响应最快）</option>
           <option value="kokoro">Kokoro v1.1 自然人声（离线，24kHz{kokoroReady ? '，已下载' : '，需下载'}）</option>
+          <option value="deepseek">DeepSeek 云端语音（复用对话 API Key，按量计费）</option>
         </select>
       </label>
 
@@ -240,7 +254,27 @@ export function LocalTtsPreferenceBlock(): React.ReactElement {
         </div>
       )}
 
-      {config.engine === 'kokoro' ? (
+      {config.engine === 'deepseek' ? (
+        <>
+          <label className={styles.field}>
+            <span>DeepSeek 音色</span>
+            <select
+              className="petri-select"
+              data-testid="local-tts-deepseek-voice"
+              value={config.deepseekVoice || 'stella'}
+              onChange={(e) => void savePatch({ deepseekVoice: e.target.value === 'tide' ? 'tide' : 'stella' })}
+              aria-label="DeepSeek 音色"
+            >
+              {deepseekVoices.map((item) => (
+                <option key={item.id} value={String(item.id)}>{item.label}</option>
+              ))}
+            </select>
+          </label>
+          <p className="petri-field__hint">
+            直接复用 设置 → AI 设置 中的 DeepSeek API Key；云端合成按字计费，不经本机离线模型，语速由云端控制。
+          </p>
+        </>
+      ) : config.engine === 'kokoro' ? (
         <label className={styles.field}>
           <span>Kokoro 音色</span>
           <select
@@ -294,7 +328,7 @@ export function LocalTtsPreferenceBlock(): React.ReactElement {
           disabled={previewBusy}
           onClick={() => void handlePreview()}
         >
-          {previewBusy ? '生成中…' : '试听'}
+          {previewBusy ? '生成中…' : '试听当前引擎'}
         </button>
       </div>
 

@@ -16,12 +16,17 @@ const STORE_FILENAME = 'local-tts-config.json';
 const DEFAULT_SYSTEM_VOICE = 'Tingting';
 const DEFAULT_KOKORO_MODEL_ID = 'kokoro-int8-multi-lang-v1_1';
 const VOICE_NAME_RE = /^[A-Za-z0-9 ()_\-.]{1,64}$/;
-const ENGINES = Object.freeze(['system', 'kokoro']);
+const ENGINES = Object.freeze(['system', 'kokoro', 'deepseek']);
 
 const SYSTEM_VOICES = Object.freeze([
   Object.freeze({ id: 'Tingting', label: 'Tingting（中文普通话）' }),
   Object.freeze({ id: 'Meijia', label: 'Meijia（中文台湾）' }),
   Object.freeze({ id: 'Sinji', label: 'Sinji（粤语）' }),
+]);
+
+const DEEPSEEK_VOICES = Object.freeze([
+  Object.freeze({ id: 'stella', label: 'stella（女声）' }),
+  Object.freeze({ id: 'tide', label: 'tide（男声）' }),
 ]);
 
 // kokoro-int8-multi-lang-v1_1：sid 3..57 为中文女声（zf_*），58..102 为中文男声（zm_*）
@@ -40,6 +45,7 @@ const DEFAULTS = Object.freeze({
   speakerId: 3,
   speed: 1.05,
   systemVoice: DEFAULT_SYSTEM_VOICE,
+  deepseekVoice: 'stella',
 });
 
 function storePath() {
@@ -64,6 +70,10 @@ function cleanSystemVoice(value) {
   return VOICE_NAME_RE.test(str) ? str : DEFAULTS.systemVoice;
 }
 
+function cleanDeepseekVoice(value) {
+  return value === 'tide' ? 'tide' : 'stella';
+}
+
 function readLocalTtsConfig() {
   try {
     const parsed = JSON.parse(fs.readFileSync(storePath(), 'utf8'));
@@ -74,6 +84,7 @@ function readLocalTtsConfig() {
       speakerId: clampSpeakerId(parsed.speakerId),
       speed: clampSpeed(parsed.speed),
       systemVoice: cleanSystemVoice(parsed.systemVoice),
+      deepseekVoice: cleanDeepseekVoice(parsed.deepseekVoice),
     };
   } catch {
     return { ...DEFAULTS };
@@ -89,6 +100,7 @@ function saveLocalTtsConfig(patch) {
     speakerId: src.speakerId !== undefined ? clampSpeakerId(src.speakerId) : current.speakerId,
     speed: src.speed !== undefined ? clampSpeed(src.speed) : current.speed,
     systemVoice: src.systemVoice !== undefined ? cleanSystemVoice(src.systemVoice) : current.systemVoice,
+    deepseekVoice: src.deepseekVoice !== undefined ? cleanDeepseekVoice(src.deepseekVoice) : current.deepseekVoice,
   };
   const dir = path.dirname(storePath());
   fs.mkdirSync(dir, { recursive: true });
@@ -105,6 +117,7 @@ module.exports = {
   DEFAULT_KOKORO_MODEL_ID,
   DEFAULT_SYSTEM_VOICE,
   SYSTEM_VOICES,
+  DEEPSEEK_VOICES,
   KOKORO_SPEAKERS,
   clampSpeed,
   readLocalTtsConfig,

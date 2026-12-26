@@ -57,6 +57,11 @@ export interface UseVoiceReplySpeakerOptions {
   voice?: string;
 }
 
+interface PrefetchedItem {
+  promise: Promise<Blob | null>;
+  ctrl: AbortController;
+}
+
 export function useVoiceReplySpeaker({
   enabled,
   runKey,
@@ -70,13 +75,19 @@ export function useVoiceReplySpeaker({
   const activeRunKeyRef = useRef('');
   const offsetRef = useRef(0);
   const queueRef = useRef<string[]>([]);
+  const prefetchedRef = useRef<PrefetchedItem[]>([]);
   const playingRef = useRef(false);
   const abortedRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const abortCtrlRef = useRef<AbortController | null>(null);
+  const abortCtrlsRef = useRef<Set<AbortController>>(new Set());
   const blobUrlRef = useRef<string | null>(null);
   const unregisterStopperRef = useRef<(() => void) | null>(null);
   const failedTurnRef = useRef('');
+  const activeVoiceRef = useRef<string | undefined>(voice);
+
+  useEffect(() => {
+    activeVoiceRef.current = voice;
+  }, [voice]);
 
   const setSpeakingSafe = useRef((next: boolean) => {
     if (mountedRef.current) setSpeaking(next);
@@ -85,10 +96,11 @@ export function useVoiceReplySpeaker({
   const stopAll = useRef(() => {
     abortedRef.current = true;
     queueRef.current.length = 0;
-    if (abortCtrlRef.current) {
-      try { abortCtrlRef.current.abort(); } catch { /* ignore */ }
-      abortCtrlRef.current = null;
+    prefetchedRef.current.length = 0;
+    for (const ctrl of abortCtrlsRef.current) {
+      try { ctrl.abort(); } catch { /* ignore */ }
     }
+    abortCtrlsRef.current.clear();
     if (audioRef.current) {
       try {
         audioRef.current.pause();
@@ -108,12 +120,52 @@ export function useVoiceReplySpeaker({
     setSpeakingSafe.current(false);
   });
 
+  const startSynthFetch = useRef((sentence: string, targetVoice: string | undefined, currentRunKey: string): PrefetchedItem => {
+    const ctrl = new AbortController();
+    abortCtrlsRef.current.add(ctrl);
+    const token = getToken();
+    const promise = fetch(`${getPlatformApiPrefix()}/speech/speak-local`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify(targetVoice ? { text: sentence, voice: targetVoice } : { text: sentence }),
+      signal: ctrl.signal,
+    })
+      .then(async (res) => {
+        if (ctrl.signal.aborted || abortedRef.current) return null;
+        if (!res.ok) {
+          failedTurnRef.current = currentRunKey;
+          return null;
+        }
+        const blob = await res.blob();
+        if (ctrl.signal.aborted || abortedRef.current || blob.size <= 44) return null;
+        return blob;
+      })
+      .catch(() => null)
+      .finally(() => {
+        abortCtrlsRef.current.delete(ctrl);
+      });
+    return { promise, ctrl };
+  });
+
+  // UI-804：流水线预取——播放第 N 句时同步向后端预取第 N+1 句，消除句间 1.8s 静音断层。
+  const fillPrefetch = useRef((targetVoice: string | undefined, currentRunKey: string): void => {
+    while (!abortedRef.current && failedTurnRef.current !== currentRunKey && queueRef.current.length > 0 && prefetchedRef.current.length < 2) {
+      const sentence = queueRef.current.shift();
+      if (!sentence) continue;
+      prefetchedRef.current.push(startSynthFetch.current(sentence, targetVoice, currentRunKey));
+    }
+  });
+
   const pumpNext = useRef(async (targetVoice: string | undefined, currentRunKey: string): Promise<void> => {
+    abortedRef.current = false;
+    fillPrefetch.current(targetVoice, currentRunKey);
     if (playingRef.current) return;
-    if (queueRef.current.length === 0) return;
+    if (prefetchedRef.current.length === 0) return;
 
     playingRef.current = true;
-    abortedRef.current = false;
     setSpeakingSafe.current(true);
     if (!unregisterStopperRef.current) {
       unregisterStopperRef.current = registerPlaybackStopper(() => {
@@ -122,30 +174,16 @@ export function useVoiceReplySpeaker({
     }
 
     try {
-      while (!abortedRef.current && queueRef.current.length > 0) {
-        const sentence = queueRef.current.shift();
-        if (!sentence) continue;
+      while (!abortedRef.current) {
+        fillPrefetch.current(activeVoiceRef.current, currentRunKey);
+        const item = prefetchedRef.current.shift();
+        if (!item) break;
+        const blob = await item.promise;
+        if (abortedRef.current || item.ctrl.signal.aborted) break;
+        if (!blob || blob.size <= 44) continue;
 
-        const ctrl = new AbortController();
-        abortCtrlRef.current = ctrl;
-        const token = getToken();
-        const res = await fetch(`${getPlatformApiPrefix()}/speech/speak-local`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          },
-          body: JSON.stringify(targetVoice ? { text: sentence, voice: targetVoice } : { text: sentence }),
-          signal: ctrl.signal,
-        });
-        if (abortedRef.current || ctrl.signal.aborted) break;
-        if (!res.ok) {
-          // 诚实静默停本轮朗读（如非 macOS 或旧后端未重启），绝不刷屏报错或伪造播报。
-          failedTurnRef.current = currentRunKey;
-          break;
-        }
-        const blob = await res.blob();
-        if (abortedRef.current || ctrl.signal.aborted || blob.size <= 44) continue;
+        // 本句开始播放前再补一次预取，让下一句在本句播放期间并行合成完成。
+        fillPrefetch.current(activeVoiceRef.current, currentRunKey);
 
         const url = URL.createObjectURL(blob);
         blobUrlRef.current = url;
@@ -175,7 +213,6 @@ export function useVoiceReplySpeaker({
     } catch {
       // abort 或网络中断直接收尾，不抛未捕获 promise。
     } finally {
-      abortCtrlRef.current = null;
       if (unregisterStopperRef.current) {
         unregisterStopperRef.current();
         unregisterStopperRef.current = null;

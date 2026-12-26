@@ -227,6 +227,7 @@ module.exports = function mountRuntimeConfig(app) {
         config: ttsCfg.readLocalTtsConfig(),
         models: ttsModel.listLocalTtsModels(),
         systemVoices: ttsCfg.SYSTEM_VOICES,
+        deepseekVoices: ttsCfg.DEEPSEEK_VOICES,
         kokoroSpeakers: ttsCfg.KOKORO_SPEAKERS,
       });
     } catch (error) {
@@ -276,6 +277,7 @@ module.exports = function mountRuntimeConfig(app) {
         voice: req.body && req.body.voice,
         sid: req.body && req.body.sid,
         speed: req.body && req.body.speed,
+        deepseekVoice: req.body && req.body.deepseekVoice,
       });
       if (!result.ok) {
         return res.status(400).json({ status: 'error', error: result.code, message: result.message });

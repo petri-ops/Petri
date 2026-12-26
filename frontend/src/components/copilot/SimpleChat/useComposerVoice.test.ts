@@ -45,9 +45,9 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
     expect(result.current.draftText).toBe('你好，现在项目怎么样？');
     expect(result.current.pendingSend).toBe(true);
 
-    // 1.5s 防抖窗口到期后发送
+    // 1.2s VAD 停顿后仅再留 400ms 防抖即发送（UI-804 砍掉多余 1.1s 空等）
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(1500);
+      await vi.advanceTimersByTimeAsync(400);
     });
 
     expect(createConversationMock).toHaveBeenCalledTimes(1);
@@ -74,7 +74,7 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
     // 同一语音会话内第二轮复用 conv_voice_1，仅携带语音自身历史
     await act(async () => {
       result.current.handleHandsFreeTranscript('那下一步呢？');
-      await vi.advanceTimersByTimeAsync(1500);
+      await vi.advanceTimersByTimeAsync(400);
     });
     expect(createConversationMock).toHaveBeenCalledTimes(1);
     const secondCall = streamChatMock.mock.calls[1]?.[0] as StreamChatOptions;
@@ -91,7 +91,7 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
     expect(result.current.turns).toEqual([]);
     await act(async () => {
       result.current.handleHandsFreeTranscript('重新开始聊吧。');
-      await vi.advanceTimersByTimeAsync(1500);
+      await vi.advanceTimersByTimeAsync(400);
     });
     expect(createConversationMock).toHaveBeenCalledTimes(2);
   });

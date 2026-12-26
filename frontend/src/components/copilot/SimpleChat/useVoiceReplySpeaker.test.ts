@@ -174,4 +174,42 @@ describe('useVoiceReplySpeaker（第 2A 步：按句朗读与开口停播）', (
     const parsed = JSON.parse(typeof body === 'string' ? body : '{}') as { text?: string };
     expect(parsed.text).toBe('总结一下，三个服务都正常。');
   });
+
+  it('UI-804：第 1 句仍在播报时并行预取第 2 句，消除句间静音断层', async () => {
+    const audioInstances: Array<{ onended: (() => void) | null }> = [];
+    class FakeAudio {
+      currentTime = 0;
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      constructor() {
+        audioInstances.push(this);
+      }
+      play = vi.fn().mockResolvedValue(undefined);
+      pause = vi.fn();
+    }
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      blob: () => Promise.resolve(new Blob([new Uint8Array(128)], { type: 'audio/wav' })),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('Audio', FakeAudio);
+    vi.stubGlobal('URL', {
+      createObjectURL: vi.fn(() => 'blob:mock-tts'),
+      revokeObjectURL: vi.fn(),
+    });
+
+    renderHook(() => useVoiceReplySpeaker({
+      enabled: true,
+      runKey: 'c1:u6',
+      text: '第一句正在播放。第二句需要提前预取。第三句随后排队。',
+      streaming: true,
+    }));
+
+    for (let i = 0; i < 8; i += 1) {
+      await act(async () => { await Promise.resolve(); });
+    }
+    expect(audioInstances).toHaveLength(1);
+    expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(2);
+    act(() => { stopVoicePlayback(); });
+  });
 });

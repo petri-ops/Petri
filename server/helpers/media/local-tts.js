@@ -290,14 +290,37 @@ async function synthesizeKokoroSpeech(input) {
 }
 
 /**
- * 统一入口：按 local-tts-config.json 分派 Kokoro 或系统朗读（缺模型诚实回落系统朗读）。
- * @param {{text?:string, voice?:string, sid?:number, speed?:number}} [input]
+ * 统一入口：按 local-tts-config.json 分派 DeepSeek 云端 / Kokoro / 系统朗读。
+ * - DeepSeek 显式失败时诚实返回错误（不静默冒充）；
+ * - Kokoro 缺模型时诚实回落系统朗读（标 fallback: true）。
+ * @param {{text?:string, voice?:string, sid?:number, speed?:number, deepseekVoice?:string, synthesizeSpeechFn?:Function}} [input]
  */
 async function synthesizeSpeechAuto(input = {}) {
   const cfg = readLocalTtsConfig();
   const speed = input.speed !== undefined ? clampSpeed(input.speed) : cfg.speed;
   const sid = input.sid !== undefined ? Number(input.sid) : cfg.speakerId;
   const systemVoice = input.voice || cfg.systemVoice;
+  const deepseekVoice = input.deepseekVoice === 'tide' || input.deepseekVoice === 'stella'
+    ? input.deepseekVoice
+    : (cfg.deepseekVoice || 'stella');
+  if (cfg.engine === 'deepseek') {
+    const synthFn = typeof input.synthesizeSpeechFn === 'function'
+      ? input.synthesizeSpeechFn
+      : require('./tts-provider').synthesizeSpeech;
+    return synthFn({
+      text: input.text,
+      voiceId: deepseekVoice,
+      format: 'wav',
+      config: {
+        enabled: true,
+        provider: 'deepseek',
+        ttsVoice: deepseekVoice,
+        ttsFormat: 'wav',
+        filterMarkdown: true,
+        timeoutMs: 25_000,
+      },
+    });
+  }
   if (cfg.engine === 'kokoro') {
     const resolved = resolveLocalTtsModel(cfg.modelId);
     if (resolved) {

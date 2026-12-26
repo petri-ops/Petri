@@ -296,9 +296,10 @@ export function useComposerVoice({
     pendingTextRef.current = pendingText;
     setDraftText(pendingText);
     setPendingSend(true);
+    // UI-804：LocalVadGate 已等待 1.2s 停顿收句，此处仅留 400ms 轻防抖（合计 1.6s），砍掉 1.1s 多余空等。
     pendingTimerRef.current = window.setTimeout(() => {
       void dispatchVoicePrompt(pendingText);
-    }, 1500);
+    }, 400);
   }, [clearPendingSubmit, dispatchVoicePrompt]);
 
   return {

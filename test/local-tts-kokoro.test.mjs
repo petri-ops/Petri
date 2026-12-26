@@ -76,3 +76,27 @@ test('UI-803: real Kokoro v1.1 int8 resident worker synthesizes 24kHz WAV cold t
   assert.equal(warm.warm, true);
   assert.ok(warm.audio.length > 4000);
 });
+
+test('UI-804: deepseek engine routes to tts-provider with stella/tide and never fakes fallback on failure', async () => {
+  const { synthesizeSpeechAuto } = require('../server/helpers/media/local-tts');
+  ttsCfg.saveLocalTtsConfig({ engine: 'deepseek', deepseekVoice: 'tide' });
+  let captured = null;
+  const okRes = await synthesizeSpeechAuto({
+    text: '测试云端朗读。',
+    synthesizeSpeechFn: async (args) => {
+      captured = args;
+      return { ok: true, provider: 'deepseek', audio: Buffer.alloc(128), format: 'wav', voiceId: args.voiceId };
+    },
+  });
+  assert.equal(okRes.ok, true);
+  assert.equal(okRes.provider, 'deepseek');
+  assert.equal(captured.voiceId, 'tide');
+  assert.equal(captured.config.provider, 'deepseek');
+
+  const failRes = await synthesizeSpeechAuto({
+    text: '失败不冒充。',
+    synthesizeSpeechFn: async () => ({ ok: false, code: 'tts_not_configured', message: '未配置 Key' }),
+  });
+  assert.equal(failRes.ok, false);
+  assert.equal(failRes.code, 'tts_not_configured');
+});

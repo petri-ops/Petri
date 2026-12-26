@@ -316,7 +316,7 @@ export function ChannelPreferencePanel(): React.ReactElement {
           )}
           {speech.enabled && (
             <label className={styles.field}>
-              <span>TTS 声音</span>
+              <span>TTS 声音（Agent 工具 speak_text 用；对话朗读请在下方切换并试听）</span>
               <select
                 className="petri-select"
                 data-testid="channel-speech-voice"
