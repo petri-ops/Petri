@@ -226,4 +226,45 @@ describe('useComposerVoice（UI-799 独立语音会话与草稿隔离）', () =>
     const assistantMsg = thirdCall.messages.find((m) => m.role === 'assistant');
     expect(assistantMsg?.content).toBe('我在，聊什么都行。');
   });
+
+  it('UI-811：项目内支持在只读与项目可写间切换，无项目全局视角锁定只读', async () => {
+    vi.useFakeTimers();
+    createConversationMock.mockResolvedValue({ id: 'conv_voice_perm' });
+    streamChatMock.mockImplementation(async (opts: StreamChatOptions) => {
+      opts.onDelta('好。');
+      opts.onDone?.();
+      await Promise.resolve();
+    });
+
+    const { result, rerender } = renderHook(
+      ({ pid }) => useComposerVoice({ projectId: pid }),
+      { initialProps: { pid: 'proj_123' } },
+    );
+    expect(result.current.accessMode).toBe('read');
+    expect(result.current.canToggleWrite).toBe(true);
+
+    act(() => {
+      result.current.handleHandsFreeChange(true);
+      result.current.toggleAccessMode();
+    });
+    expect(result.current.accessMode).toBe('workspace-write');
+
+    act(() => {
+      result.current.handleHandsFreeTranscript('帮我看看状态。');
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(150);
+    });
+    const writeCall = streamChatMock.mock.calls[0]?.[0] as StreamChatOptions;
+    expect(writeCall.context?.accessMode).toBe('workspace-write');
+
+    // 切到无项目全局页 → 自动回锁 read 且禁止切写
+    rerender({ pid: '' });
+    expect(result.current.canToggleWrite).toBe(false);
+    expect(result.current.accessMode).toBe('read');
+    act(() => {
+      result.current.toggleAccessMode();
+    });
+    expect(result.current.accessMode).toBe('read');
+  });
 });

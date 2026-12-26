@@ -81,7 +81,9 @@ export function GlobalVoiceProvider({ children }: { children: ReactNode }): Reac
     stop,
   }), [busy, handsFreeError, listening, speaking, stop, supported, toggle]);
 
-  const scopeLabel = focusProjectId ? '当前项目 · 独立语音' : '全局视角 · 独立语音';
+  const scopeLabel = focusProjectId
+    ? (voice.accessMode === 'workspace-write' ? '当前项目 · 可写' : '当前项目 · 只读')
+    : '全局只读 · 独立语音';
 
   return (
     <GlobalVoiceContext.Provider value={api}>
@@ -90,6 +92,9 @@ export function GlobalVoiceProvider({ children }: { children: ReactNode }): Reac
         open={voice.enabled}
         placement="global"
         scopeLabel={scopeLabel}
+        accessMode={voice.accessMode}
+        canToggleWrite={voice.canToggleWrite}
+        onToggleAccessMode={voice.toggleAccessMode}
         turns={voice.turns}
         draftText={voice.draftText}
         pendingSend={voice.pendingSend}

@@ -23,6 +23,9 @@ export interface VoiceConversationPanelProps {
   open: boolean;
   placement?: 'composer' | 'global';
   scopeLabel?: string;
+  accessMode?: 'read' | 'workspace-write';
+  canToggleWrite?: boolean;
+  onToggleAccessMode?: () => void;
   turns: VoiceTurn[];
   draftText: string;
   pendingSend: boolean;
@@ -74,6 +77,9 @@ export function VoiceConversationPanel(props: VoiceConversationPanelProps): Reac
 function VoiceConversationPanelBody({
   placement = 'composer',
   scopeLabel = '关联当前项目',
+  accessMode = 'read',
+  canToggleWrite = false,
+  onToggleAccessMode,
   turns,
   draftText,
   pendingSend,
@@ -236,6 +242,20 @@ function VoiceConversationPanelBody({
           <div className={styles.footer}>
             <span className={styles.footerHint} data-testid="voice-panel-scope">{scopeLabel}</span>
             <div className={styles.footerActions}>
+              {canToggleWrite && onToggleAccessMode && (
+                <button
+                  type="button"
+                  className={`${button.ghostCard} ${styles.footerAction}`}
+                  onClick={onToggleAccessMode}
+                  aria-pressed={accessMode === 'workspace-write'}
+                  title={accessMode === 'workspace-write'
+                    ? '当前可在项目内改文件与运行前台命令；点击切回只读'
+                    : '当前仅只读查阅；点击切换为项目可写（不放行高危/越界操作）'}
+                  data-testid="voice-access-toggle"
+                >
+                  <span>{accessMode === 'workspace-write' ? '项目可写' : '只读'}</span>
+                </button>
+              )}
               {replySpeaking && (
                 <button
                   type="button"

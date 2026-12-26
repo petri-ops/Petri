@@ -61,21 +61,21 @@ describe('GlobalVoiceProvider（UI-810 顶栏常驻与跨路由不中断）', ()
 
     // 展开面板以查看底部作用域文案
     fireEvent.click(screen.getByTestId('voice-panel-collapse'));
-    expect(screen.getByTestId('voice-panel-scope').textContent).toBe('当前项目 · 独立语音');
+    expect(screen.getByTestId('voice-panel-scope').textContent).toBe('当前项目 · 只读');
 
     // 跳设置页 → 面板不断、仍保留 p1 项目上下文
     fireEvent.click(screen.getByText('settings'));
     expect(screen.getByTestId('voice-conversation-panel')).toBeTruthy();
-    expect(screen.getByTestId('voice-panel-scope').textContent).toBe('当前项目 · 独立语音');
+    expect(screen.getByTestId('voice-panel-scope').textContent).toBe('当前项目 · 只读');
 
     // 回到主页 → 面板不断、切为全局视角
     fireEvent.click(screen.getByText('home'));
     expect(screen.getByTestId('voice-conversation-panel')).toBeTruthy();
-    expect(screen.getByTestId('voice-panel-scope').textContent).toBe('全局视角 · 独立语音');
+    expect(screen.getByTestId('voice-panel-scope').textContent).toBe('全局只读 · 独立语音');
 
     // 切项目 p2 → 面板不断、切回当前项目
     fireEvent.click(screen.getByText('p2'));
     expect(screen.getByTestId('voice-conversation-panel')).toBeTruthy();
-    expect(screen.getByTestId('voice-panel-scope').textContent).toBe('当前项目 · 独立语音');
+    expect(screen.getByTestId('voice-panel-scope').textContent).toBe('当前项目 · 只读');
   });
 });

@@ -46,10 +46,13 @@ export function useComposerVoice({
   pendingSend: boolean;
   streaming: boolean;
   error: string | null;
+  accessMode: 'read' | 'workspace-write';
+  canToggleWrite: boolean;
   handsFreeUi: HandsFreeUiState;
   replySpeaking: boolean;
   handsFreeControlRef: MutableRefObject<{ stop: () => void } | null>;
   setHandsFreeUi: (state: HandsFreeUiState) => void;
+  toggleAccessMode: () => void;
   handleHandsFreeChange: (listening: boolean) => void;
   handleHandsFreeTranscript: (text: string) => void;
   handleSendPending: () => void;
@@ -67,6 +70,8 @@ export function useComposerVoice({
   const [replyRunKey, setReplyRunKey] = useState('');
   const [assistantContent, setAssistantContent] = useState('');
   const [assistantError, setAssistantError] = useState(false);
+  const [accessMode, setAccessMode] = useState<'read' | 'workspace-write'>('read');
+  const [prevProjectId, setPrevProjectId] = useState(projectId);
   const [handsFreeUi, setHandsFreeUi] = useState<HandsFreeUiState>({
     listening: false,
     speaking: false,
@@ -74,6 +79,13 @@ export function useComposerVoice({
     error: null,
   });
 
+  // UI-811：切到新项目时回归只读默认（最小权限，不把 A 项目写权限带入 B 项目）。
+  if (projectId !== prevProjectId) {
+    setPrevProjectId(projectId);
+    if (accessMode !== 'read') setAccessMode('read');
+  }
+
+  const effectiveAccessMode: 'read' | 'workspace-write' = projectId ? accessMode : 'read';
   const handsFreeControlRef = useRef<{ stop: () => void } | null>(null);
   const draftRef = useRef('');
   const pendingTextRef = useRef('');
@@ -87,6 +99,7 @@ export function useComposerVoice({
   const fillerStopRef = useRef<(() => void) | null>(null);
   const seqRef = useRef(0);
   const activeProjectRef = useRef(projectId);
+  const accessModeRef = useRef<'read' | 'workspace-write'>(effectiveAccessMode);
 
   useEffect(() => {
     draftRef.current = draftText;
@@ -95,6 +108,10 @@ export function useComposerVoice({
   useEffect(() => {
     turnsRef.current = turns;
   }, [turns]);
+
+  useEffect(() => {
+    accessModeRef.current = effectiveAccessMode;
+  }, [effectiveAccessMode]);
 
   useEffect(() => {
     activeProjectRef.current = projectId;
@@ -295,7 +312,7 @@ export function useComposerVoice({
         context: {
           page,
           projectId: targetProjectId || undefined,
-          accessMode: 'read',
+          accessMode: targetProjectId ? accessModeRef.current : 'read',
           voiceReplyMode: true,
         },
         modelPresetId,
@@ -362,9 +379,20 @@ export function useComposerVoice({
   const handleHandsFreeChange = useCallback((listening: boolean): void => {
     setEnabled(listening);
     if (!listening) {
+      setAccessMode('read');
+      accessModeRef.current = 'read';
       resetVoiceSession();
     }
   }, [resetVoiceSession]);
+
+  const toggleAccessMode = useCallback((): void => {
+    if (!activeProjectRef.current) return;
+    setAccessMode((prev) => {
+      const next = prev === 'workspace-write' ? 'read' : 'workspace-write';
+      accessModeRef.current = next;
+      return next;
+    });
+  }, []);
 
   const handleClosePanel = useCallback((): void => {
     resetVoiceSession();
@@ -415,10 +443,13 @@ export function useComposerVoice({
     pendingSend,
     streaming,
     error,
+    accessMode: effectiveAccessMode,
+    canToggleWrite: Boolean(projectId),
     handsFreeUi,
     replySpeaking,
     handsFreeControlRef,
     setHandsFreeUi,
+    toggleAccessMode,
     handleHandsFreeChange,
     handleHandsFreeTranscript,
     handleSendPending: () => {

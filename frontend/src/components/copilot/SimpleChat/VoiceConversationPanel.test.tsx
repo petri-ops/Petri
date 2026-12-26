@@ -89,4 +89,18 @@ describe('VoiceConversationPanel（UI-798 / UI-802 独立语音对话浮层）',
     fireEvent.click(screen.getByTestId('voice-panel-collapse'));
     expect(screen.getByTestId('voice-panel-error').textContent).toContain('音频输入设备已断开');
   });
+
+  it('UI-811：仅在 canToggleWrite=true 时显示只读/项目可写切换钮并触发回调', () => {
+    const onToggleAccessMode = vi.fn();
+    const { rerender, props } = renderPanel({ canToggleWrite: false, accessMode: 'read', onToggleAccessMode });
+    fireEvent.click(screen.getByTestId('voice-panel-collapse'));
+    expect(screen.queryByTestId('voice-access-toggle')).toBeNull();
+
+    rerender(<VoiceConversationPanel {...props} canToggleWrite accessMode="workspace-write" onToggleAccessMode={onToggleAccessMode} />);
+    const toggle = screen.getByTestId('voice-access-toggle');
+    expect(toggle.textContent).toBe('项目可写');
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(toggle);
+    expect(onToggleAccessMode).toHaveBeenCalledTimes(1);
+  });
 });
