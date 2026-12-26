@@ -191,3 +191,41 @@ test('P1-3⑤ slimSurface 与 accessMode 真实瘦身 schema；tool-router 永�
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('P2 workspace_search 优先走 rg 快路径，支持敏感路径屏蔽、回溯正则自动回落 JS、禁用开关回落 JS', async () => {
+  const { dir, tools, cleanup } = makeTempFileTools();
+  const prevDisable = process.env.PETRI_SEARCH_DISABLE_RG;
+  try {
+    fs.mkdirSync(path.join(dir, '.ssh'));
+    fs.writeFileSync(path.join(dir, '.ssh', 'id_rsa'), 'TARGET_TOKEN\n');
+    fs.writeFileSync(path.join(dir, 'sample.txt'), 'before\nTARGET_TOKEN\nafter\n');
+    delete process.env.PETRI_SEARCH_DISABLE_RG;
+
+    // 1. rg 快路径命中且不泄漏 .ssh/id_rsa
+    const rgRes = await tools.searchText({ query: 'TARGET_TOKEN', contextLines: 1 });
+    assert.equal(rgRes.ok, true);
+    assert.equal(rgRes.engine, 'rg');
+    assert.equal(rgRes.matches.length, 1);
+    assert.equal(rgRes.matches[0].path, 'sample.txt');
+    assert.deepEqual(rgRes.matches[0].before, ['before']);
+    assert.deepEqual(rgRes.matches[0].after, ['after']);
+
+    // 2. Rust regex 不支持的 lookahead 自动回落 JS 遍历
+    const laRes = await tools.searchText({ query: 'TARGET_(?=TOKEN)', regex: true });
+    assert.equal(laRes.ok, true);
+    assert.equal(laRes.matches.length, 1);
+    assert.equal(laRes.matches[0].path, 'sample.txt');
+
+    // 3. PETRI_SEARCH_DISABLE_RG=1 走 JS 回落结果一致
+    process.env.PETRI_SEARCH_DISABLE_RG = '1';
+    const jsRes = await tools.searchText({ query: 'TARGET_TOKEN', contextLines: 1 });
+    assert.equal(jsRes.ok, true);
+    assert.equal(jsRes.engine, undefined);
+    assert.equal(jsRes.matches.length, 1);
+    assert.equal(jsRes.matches[0].path, 'sample.txt');
+  } finally {
+    if (prevDisable === undefined) delete process.env.PETRI_SEARCH_DISABLE_RG;
+    else process.env.PETRI_SEARCH_DISABLE_RG = prevDisable;
+    cleanup();
+  }
+});

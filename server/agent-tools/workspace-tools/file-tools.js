@@ -19,6 +19,7 @@ const {
 } = require('./constants');
 const { clampInteger, errorResult, resolveWorkspaceTarget, sha256 } = require('../../helpers/agent/workspace-tools-internals');
 const { buildChangeSummary, buildChangeDiff } = require('./change-diff');
+const { tryRipgrepSearch } = require('./ripgrep-search');
 
 function createFileTools({ withWorkspace, withTargetLock }) {
   async function listDirectory(args = {}, ctx = {}) {
@@ -260,6 +261,25 @@ function createFileTools({ withWorkspace, withTargetLock }) {
             });
           }
         }
+      }
+
+      if (startStat.isDirectory()) {
+        const maxDepth = clampInteger(args.maxDepth, 8, 0, 20);
+        const rgResult = await tryRipgrepSearch({
+          root,
+          target: resolved.target,
+          query,
+          caseSensitive,
+          useRegex,
+          contextLines,
+          respectGitignore: args.respectGitignore !== false,
+          includeHidden: args.includeHidden === true,
+          maxDepth,
+          filePattern: args.filePattern || '',
+          limit,
+          signal: ctx && ctx.toolCancelSignal,
+        });
+        if (rgResult) return rgResult;
       }
 
       let walk = { visited: 1, stopped: false };
