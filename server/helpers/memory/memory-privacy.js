@@ -109,6 +109,13 @@ function wipeAllMemory(userId) {
       logger.warn('[memory-privacy] wipe memory_vectors failed', { userId, error: e && e.message });
     }
   }
+  try {
+    removed += sqlite.prepare('DELETE FROM conversation_compaction WHERE user_id = ?').run(userId).changes;
+  } catch (e) {
+    if (!/no such table/i.test(e && e.message ? e.message : '')) {
+      logger.warn('[memory-privacy] wipe conversation_compaction failed', { userId, error: e && e.message });
+    }
+  }
   return removed;
 }
 

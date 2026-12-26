@@ -92,7 +92,7 @@ async function getUserFactAsync(id, userId) {
     .get(id, userId);
 }
 
-async function upsertUserFactAsync({ id, userId, projectId = null, category, content, pinned = 0, source = 'auto' }) {
+async function upsertUserFactAsync({ id = null, userId, projectId = null, category, content, pinned = 0, source = 'auto' }) {
   if (!userId || !content || !category) return null;
   await _ensureTable();
   const adb = dbMod.getAsyncDatabase();
@@ -172,15 +172,7 @@ function _normFact(s) {
   return (s || '').trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
-/** Build a compact text block of top facts for system prompt injection.
- *  FACTS_TTL_v1 — age-aware filter so old auto-extracted facts don't pollute current convo.
- *  BLOCK-182 — 注入仅取 status='active'（superseded/decayed 不进 prompt）+ 惰性衰减顺带触发。 */
-async function buildFactsBlockAsync(userId, maxChars = 1200, projectId = null) {
-  // BLOCK-182 — 惰性衰减顺带触发（与 sync 版同款，读路径顺手扫）。
-  try {
-    require('./memory/memory-lifecycle').lazyDecayFacts(dbMod.getDatabase(), userId);
-  } catch { /* 衰减失败不阻塞注入 */ }
-  const facts = await listUserFactsAsync(userId, 80, projectId);
+function _formatFactsBlock(facts, maxChars = 1200) {
   if (!facts || facts.length === 0) return '';
   const active = facts.filter((f) => !f.status || f.status === 'active');
   if (active.length === 0) return '';
@@ -188,19 +180,18 @@ async function buildFactsBlockAsync(userId, maxChars = 1200, projectId = null) {
   const DAY = 86400_000;
   const fresh = [];
   const aging = [];
-  const old = [];
   for (const f of active) {
     if (f.pinned) {
       fresh.push(f);
       continue;
     }
-    let age = 999 * DAY;
-    try {
-      age = now - new Date(f.updated_at).getTime();
-    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
+    const anchor = Math.max(
+      Date.parse(f.updated_at || '') || 0,
+      Date.parse(f.last_confirmed_at || '') || 0,
+    );
+    const age = anchor > 0 ? now - anchor : 999 * DAY;
     if (age <= 30 * DAY) fresh.push(f);
     else if (age <= 90 * DAY) aging.push(f);
-    else old.push(f);
   }
   const filtered = [...fresh, ...aging];
   const byCat = {};
@@ -228,9 +219,20 @@ async function buildFactsBlockAsync(userId, maxChars = 1200, projectId = null) {
   return out;
 }
 
+/** Build a compact text block of top facts for system prompt injection.
+ *  FACTS_TTL_v1 — age-aware filter so old auto-extracted facts don't pollute current convo.
+ *  BLOCK-182 — 注入仅取 status='active'（superseded/decayed 不进 prompt）+ 惰性衰减顺带触发。 */
+async function buildFactsBlockAsync(userId, maxChars = 1200, projectId = null) {
+  // BLOCK-182 — 惰性衰减顺带触发（与 sync 版同款，读路径顺手扫）。
+  try {
+    require('./memory/memory-lifecycle').lazyDecayFacts(dbMod.getDatabase(), userId);
+  } catch { /* 衰减失败不阻塞注入 */ }
+  const facts = await listUserFactsAsync(userId, 80, projectId);
+  return _formatFactsBlock(facts, maxChars);
+}
+
 // Sync wrapper for in-process callers.
 function buildFactsBlock(userId, maxChars = 1200, projectId = null) {
-  const _adb = dbMod.getAsyncDatabase();
   const sqlite = dbMod.getDatabase();
   // BLOCK-182 — 惰性衰减顺带触发（读路径顺手扫，同 BLOCK-180 TTL 模式）。
   try {
@@ -244,49 +246,7 @@ function buildFactsBlock(userId, maxChars = 1200, projectId = null) {
   } catch {
     return '';
   }
-  if (!rows || rows.length === 0) return '';
-  rows = rows.filter((f) => !f.status || f.status === 'active');
-  if (rows.length === 0) return '';
-  const now = Date.now();
-  const DAY = 86400_000;
-  const fresh = [],
-    aging = [];
-  for (const f of rows) {
-    if (f.pinned) {
-      fresh.push(f);
-      continue;
-    }
-    let age = 999 * DAY;
-    try {
-      age = now - new Date(f.updated_at).getTime();
-    } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
-    if (age <= 30 * DAY) fresh.push(f);
-    else if (age <= 90 * DAY) aging.push(f);
-  }
-  const filtered = [...fresh, ...aging];
-  const byCat = {};
-  for (const f of filtered) {
-    if (!byCat[f.category]) byCat[f.category] = [];
-    byCat[f.category].push(f);
-  }
-  let out = '';
-  let used = 0;
-  for (const cat of FACT_CATEGORIES) {
-    const arr = byCat[cat];
-    if (!arr || arr.length === 0) continue;
-    const header = '\n【' + (FACT_CAT_LABEL[cat] || cat) + '】\n';
-    let block = header;
-    for (const f of arr) {
-      const line = '- ' + (f.pinned ? '📌 ' : '') + f.content + '\n';
-      if (used + block.length + line.length > maxChars) break;
-      block += line;
-    }
-    if (block !== header) {
-      out += block;
-      used += block.length;
-    }
-  }
-  return out;
+  return _formatFactsBlock(rows, maxChars);
 }
 
 /** Extract structured facts from recent messages using the summary role.
@@ -334,7 +294,7 @@ async function extractFactsFromMessages(messages, existingFacts) {
   const outboundCount = messages.length;
   let result;
   try {
-    result = await callModelTask({
+    result = await /** @type {any} */ (callModelTask)({
       role: 'summary',
       messages: [
         { role: 'system', content: sysPrompt },

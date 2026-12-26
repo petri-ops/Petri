@@ -133,3 +133,25 @@ test('policy 全链：MEMORY.md 写入 deny 信封 require-ack→ack 放行', ()
   });
   assert.notEqual(allowed.decision, 'deny', '维度级 ack 放行');
 });
+
+test('TTL 与注入年龄尊重 last_confirmed_at：近期重确认不衰减且保留注入，过期重确认仍衰减', () => {
+  const oldTs = new Date(Date.now() - 120 * 86400_000).toISOString();
+  const recentTs = new Date(Date.now() - 2 * 86400_000).toISOString();
+  sqlite.prepare(
+    `INSERT INTO user_facts(id, user_id, category, content, pinned, source, project_id, status, last_confirmed_at, created_at, updated_at)
+     VALUES (?, ?, 'preference', ?, 0, 'auto', NULL, 'active', ?, ?, ?)`
+  ).run('f_reconfirmed', USER, '用户重确认偏好本地向量检索', recentTs, oldTs, oldTs);
+  sqlite.prepare(
+    `INSERT INTO user_facts(id, user_id, category, content, pinned, source, project_id, status, last_confirmed_at, created_at, updated_at)
+     VALUES (?, ?, 'preference', ?, 0, 'auto', NULL, 'active', ?, ?, ?)`
+  ).run('f_stale_confirmed', USER, '用户过期确认的旧偏好内容', oldTs, oldTs, oldTs);
+
+  lifecycle.lazyDecayFacts(sqlite, USER);
+  const statusOf = (id) => sqlite.prepare('SELECT status FROM user_facts WHERE id=?').get(id).status;
+  assert.equal(statusOf('f_reconfirmed'), 'active', 'last_confirmed_at 在 TTL 内不得被衰减');
+  assert.equal(statusOf('f_stale_confirmed'), 'decayed', 'last_confirmed_at 超 TTL 应被衰减');
+
+  const block = userFacts.buildFactsBlock(USER, 2000);
+  assert.match(block, /本地向量检索/, '近期重确认事实应继续进入 prompt');
+  assert.doesNotMatch(block, /过期确认的旧偏好/, '过期事实不得进入 prompt');
+});

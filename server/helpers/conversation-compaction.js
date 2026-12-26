@@ -3,12 +3,12 @@
 // KERNEL-SDK-S9：实现已迁入 vendor/kernel-adapters/agent/conversation-compaction.js（注入 memory-policy/feature-flags/token-estimator/resilience/model-tasks/outbound/ai-settings/task-store）。
 const { createConversationCompaction } = require('../../vendor/kernel-adapters/agent/conversation-compaction.js');
 
-module.exports = createConversationCompaction({
+module.exports = /** @type {any} */ (createConversationCompaction)({
   memoryPolicy: require('./config/memory-policy'),
   resolveFlag: (key, env) => require('./feature-flags').resolveFlag(key, env),
   tokenEstimator: {
-    countMessages: (...args) => require('./token-estimator').countMessages(...args),
-    countTokens: (...args) => require('./token-estimator').countTokens(...args),
+    countMessages: (...args) => require('./token-estimator').countMessages(.../** @type {[any, any?]} */ (args)),
+    countTokens: (...args) => require('./token-estimator').countTokens(.../** @type {[any]} */ (args)),
   },
   agentResilience: require('./agent-resilience'),
   getCallModelTask: () => require('./model/model-tasks').callModelTask,

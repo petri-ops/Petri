@@ -347,6 +347,30 @@ function registerMcpClientRoutes(app) {
     }
     res.json({ status: 'ok', description: result.description, messages: result.messages });
   }));
+
+  app.get('/api/mcp/roots', (_req, res) => {
+    res.json({ status: 'ok', roots: manager.resolveWorkspaceRoots() });
+  });
+
+  app.post('/api/mcp/roots/notify', requireTrustedDesktopOrigin, asyncHandler(async (_req, res) => {
+    const result = await manager.notifyRootsChanged();
+    res.json({ status: 'ok', ...result });
+  }));
+
+  app.get('/api/mcp/elicitations', (_req, res) => {
+    res.json({ status: 'ok', pending: manager.listPendingElicitations() });
+  });
+
+  app.post('/api/mcp/elicitations/:requestId/respond', requireTrustedDesktopOrigin, express.json({ limit: '16kb' }), (req, res) => {
+    const requestId = String(req.params.requestId || '');
+    const result = manager.resolvePendingElicitation(requestId, req.body || {});
+    if (!result.ok) {
+      const status = result.error === 'not_found' ? 404 : 400;
+      res.status(status).json({ status: 'error', error: result.error });
+      return;
+    }
+    res.json({ status: 'ok' });
+  });
 }
 
 module.exports = { registerMcpClientRoutes };

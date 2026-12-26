@@ -27,7 +27,7 @@ function nowIso() { return new Date().toISOString(); }
 function newFactId() { return `fact_${crypto.randomBytes(9).toString('hex')}`; }
 
 function normalizeFactContent(value) {
-  return String(value || '').toLowerCase().replaceAll(/\s+/g, ' ').trim();
+  return String(value || '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
 /**
@@ -87,18 +87,23 @@ function listAudit(sqlite, userId, limit = 100) {
  */
 function lazyDecayFacts(sqlite, userId, { now = Date.now() } = {}) {
   ensureLifecycleColumns(sqlite);
+  const { autoFactTtlMs, decayBatchLimit } = memoryPolicy.lifecycleSettings();
+  const cutoffIso = new Date(now - autoFactTtlMs).toISOString();
   const rows = sqlite.prepare(
-    `SELECT id, updated_at FROM user_facts
+    `SELECT id, updated_at, last_confirmed_at FROM user_facts
      WHERE user_id = ? AND status = 'active' AND pinned = 0 AND source = 'auto'
        AND (last_confirmed_at IS NULL OR last_confirmed_at < ?)
      ORDER BY updated_at ASC LIMIT ?`
-  ).all(String(userId || ''), nowIso(), memoryPolicy.lifecycleSettings().decayBatchLimit);
+  ).all(String(userId || ''), cutoffIso, decayBatchLimit);
   let decayed = 0;
   for (const row of rows) {
-    const anchor = Date.parse(row.updated_at || '') || 0;
-    if (now - anchor < memoryPolicy.lifecycleSettings().autoFactTtlMs) continue; // 未到 TTL（updated_at 为锚，last_confirmed 存在时上面 WHERE 已筛）
+    const anchor = Math.max(
+      Date.parse(row.updated_at || '') || 0,
+      Date.parse(row.last_confirmed_at || '') || 0,
+    );
+    if (now - anchor < autoFactTtlMs) continue; // 未到 TTL（取 updated_at 与 last_confirmed_at 较新者）
     sqlite.prepare("UPDATE user_facts SET status = 'decayed' WHERE id = ? AND status = 'active'").run(row.id);
-    appendAudit(sqlite, { userId, actor: 'system', action: 'decay', factId: row.id, detail: { updatedAt: row.updated_at } });
+    appendAudit(sqlite, { userId, actor: 'system', action: 'decay', factId: row.id, detail: { updatedAt: row.updated_at, lastConfirmedAt: row.last_confirmed_at || null } });
     decayed += 1;
   }
   return decayed;

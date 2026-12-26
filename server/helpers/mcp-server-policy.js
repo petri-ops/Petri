@@ -9,7 +9,7 @@ const { isPlainObject } = require('../../vendor/std/is-plain-object');
  * 「这台 server 我信多少」「这台只让我用其中 3 个工具」。本模块给每个已配置的
  * server 一层**可写、可解释、有界**的策略：
  *
- *   { trust: 'ask' | 'allow', allow: string[], block: string[] }
+ *   { trust: 'ask' | 'allow', allow: string[], block: string[], allowSampling?: boolean }
  *
  * 语义（求值顺序固定，便于解释与测试）：
  *   1. `block` 命中 → 不投影（永远优先，误配 also 安全侧）；
@@ -32,14 +32,14 @@ const MAX_LIST = 200;
 const MAX_TOOL_NAME = 128;
 const TOOL_NAME_RE = /^[A-Za-z0-9_.:-]{1,128}$/;
 const TRUST_VALUES = new Set(['ask', 'allow']);
-const EMPTY_POLICY = Object.freeze({ trust: 'ask', allow: [], block: [] });
+const EMPTY_POLICY = Object.freeze({ trust: 'ask', allow: [], block: [], allowSampling: false });
 
 function policyFilePath() {
   return path.join(dataPaths.resolveDataDir(), FILENAME);
 }
 
 function normalizePolicy(raw) {
-  if (!isPlainObject(raw)) return { trust: EMPTY_POLICY.trust, allow: [], block: [] };
+  if (!isPlainObject(raw)) return { trust: EMPTY_POLICY.trust, allow: [], block: [], allowSampling: false };
   const trust = TRUST_VALUES.has(raw.trust) ? raw.trust : EMPTY_POLICY.trust;
   const clean = (list) =>
     Array.isArray(list)
@@ -47,7 +47,8 @@ function normalizePolicy(raw) {
           .filter((name) => typeof name === 'string' && TOOL_NAME_RE.test(name))
           .slice(0, MAX_LIST)
       : [];
-  return { trust, allow: clean(raw.allow), block: clean(raw.block) };
+  const allowSampling = raw.allowSampling === true;
+  return { trust, allow: clean(raw.allow), block: clean(raw.block), allowSampling };
 }
 
 /** 读全部策略；文件缺失 = 空表；文件损坏/不可解析 = corrupt 标记（P0-1 fail-closed）。 */
@@ -113,7 +114,7 @@ function evaluateTool(serverId, toolName, store = readStore()) {
  * 校验写请求（PUT /api/mcp/servers/:id/policy）。
  * @param {string} serverId
  * @param {object} patch { trust?, allow?, block? }
- * @param {{ knownServerIds: Set<string>, connectedTools?: string[]|null }} ctx
+ * @param {{ knownServerIds?: Set<string>, connectedTools?: string[]|null }} [ctx]
  */
 function validatePatch(serverId, patch, ctx = {}) {
   const diagnostics = [];
@@ -170,7 +171,16 @@ function validatePatch(serverId, patch, ctx = {}) {
     next.set(field, list);
   }
 
-  if (diagnostics.some((d) => /_not_array|_too_many|_invalid_name|trust_invalid|body_not_object/.test(d.code))) {
+  if (patchByKey.has('allowSampling')) {
+    const allowSampling = patchByKey.get('allowSampling');
+    if (typeof allowSampling !== 'boolean') {
+      diagnostics.push({ code: 'allow_sampling_invalid', value: String(allowSampling) });
+    } else {
+      next.set('allowSampling', allowSampling);
+    }
+  }
+
+  if (diagnostics.some((d) => /_not_array|_too_many|_invalid_name|trust_invalid|allow_sampling_invalid|body_not_object/.test(d.code))) {
     return { ok: false, error: 'policy_rejected', diagnostics };
   }
   const nextPolicy = Object.fromEntries(next);
@@ -189,6 +199,7 @@ function summaryFor(serverId, store = readStore()) {
     blockCount: policy.block.length,
     allow: [...policy.allow],
     block: [...policy.block],
+    allowSampling: policy.allowSampling === true,
   };
 }
 

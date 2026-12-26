@@ -19,7 +19,10 @@ const MAX_DRAG_BYTES = 20 * 1024 * 1024;
 const PAGE_LIMIT_MAX = 1000;
 const DEPRECATED_BEARERS = Object.freeze(['desktop-local', 'Bearer desktop-local']);
 
-/** per-boot 随机 token：每次启动都不同，废弃常量 Bearer 不再可信。 */
+/**
+ * per-boot 随机 token：每次启动都不同，废弃常量 Bearer 不再可信。
+ * @param {{ seed?: string|number }} [input]
+ */
 function createBootToken({ seed } = {}) {
   if (seed !== undefined) return crypto.createHash('sha256').update(`m5-boot-${seed}`).digest('hex');
   return crypto.randomBytes(24).toString('hex');
@@ -97,7 +100,10 @@ function cleanupPlan({ destDir = '', failed = false } = {}) {
     : { remove: null, reason: null };
 }
 
-/** M5-6 假成功治理：统一 IPC 失败信封 + DDL 静默不得判成功。 */
+/**
+ * M5-6 假成功治理：统一 IPC 失败信封 + DDL 静默不得判成功。
+ * @param {{ error?: any, operation?: string }} [input]
+ */
 function failureEnvelope({ error, operation = 'unknown' } = {}) {
   return Object.freeze({
     ok: false,
@@ -114,7 +120,10 @@ function ddlOutcome({ succeeded = false, suppressed = false } = {}) {
   return { ok: true, code: 'DDL_OK' };
 }
 
-/** M5-7 git grep 只有 exit 1 = 无命中；其它错误（含 ENOENT/128/-1）一律 fail-closed。 */
+/**
+ * M5-7 git grep 只有 exit 1 = 无命中；其它错误（含 ENOENT/128/-1）一律 fail-closed。
+ * @param {{ exitCode?: number, stderr?: string }} [input]
+ */
 function adjudicateGitGrepResult({ exitCode, stderr = '' } = {}) {
   if (exitCode === 0) return { status: 'matched' };
   if (exitCode === 1 && !String(stderr).trim()) return { status: 'no-match' };
@@ -182,7 +191,10 @@ function adjudicateDragSource({ localPath = '', realpath = '', allowedRoots = []
   return { ok: true, reasonCode: 'OK', resolved };
 }
 
-/** M5-8 limit/offset 断言 + 原子写 tmp+rename 计划。 */
+/**
+ * M5-8 limit/offset 断言 + 原子写 tmp+rename 计划。
+ * @param {{ limit?: number, offset?: number }} [input]
+ */
 function adjudicatePaging({ limit, offset = 0 } = {}) {
   const l = Number(limit);
   const o = Number(offset);

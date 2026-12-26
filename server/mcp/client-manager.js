@@ -21,6 +21,7 @@ const logger = require('../logger');
 const settings = require('../helpers/mcp-settings');
 const oauthProvider = require('./oauth-provider');
 const oauthStore = require('../helpers/mcp-oauth-store');
+const clientCapabilities = require('./client-capabilities');
 
 const CONNECT_TIMEOUT_MS = 20_000;
 const LIST_TOOLS_TIMEOUT_MS = 10_000;
@@ -75,7 +76,23 @@ async function _loadSdk() {
       try {
         ({ UnauthorizedError } = await import('@modelcontextprotocol/sdk/client/auth.js'));
       } catch { /* 旧 SDK 无 auth 模块 */ }
-      return { Client, StdioClientTransport, StreamableHTTPClientTransport, SSEClientTransport, UnauthorizedError };
+      // 双向能力请求 Schema（roots / sampling / elicitation；缺失时诚实跳过）
+      let ListRootsRequestSchema = null;
+      let CreateMessageRequestSchema = null;
+      let ElicitRequestSchema = null;
+      try {
+        ({ ListRootsRequestSchema, CreateMessageRequestSchema, ElicitRequestSchema } = await import('@modelcontextprotocol/sdk/types.js'));
+      } catch { /* 旧 SDK 无对应 schema */ }
+      return {
+        Client,
+        StdioClientTransport,
+        StreamableHTTPClientTransport,
+        SSEClientTransport,
+        UnauthorizedError,
+        ListRootsRequestSchema,
+        CreateMessageRequestSchema,
+        ElicitRequestSchema,
+      };
     })().catch((e) => {
       _sdkPromise = null; // 失败不缓存——下次重试
       throw e;
@@ -120,8 +137,9 @@ async function connectServer(id) {
     UnauthorizedError = sdk.UnauthorizedError;
     const { Client, StdioClientTransport } = sdk;
     const client = new Client({ name: 'petri-desktop', version: '0.1.0' }, {
-      capabilities: {},
+      capabilities: clientCapabilities.buildClientCapabilities(),
     });
+    clientCapabilities.attachClientCapabilities(client, id, sdk);
     // BLOCK-163/258 — 三传输：stdio 子进程；http=StreamableHTTP；sse=旧版 SSE（均支持自定义 headers）。
     let transport;
     if (isRemoteConfig(cfg)) {
@@ -142,9 +160,10 @@ async function connectServer(id) {
         allowlistEnv: process.env.PETRI_MCP_COMMAND_ALLOWLIST,
       });
       if (!verdict.ok) {
-        const error = new Error(`mcp_command_rejected: ${verdict.reasonCode}`);
-        error.reasonCode = verdict.reasonCode;
-        error.status = verdict.status;
+        const error = Object.assign(new Error(`mcp_command_rejected: ${verdict.reasonCode}`), {
+          reasonCode: verdict.reasonCode,
+          status: verdict.status,
+        });
         throw error;
       }
       // BLOCK-511 S3.1c — stdio 子进程环境过共用凭据剥离（服务器自身 env 合并后同剥）；
@@ -240,7 +259,10 @@ async function beginAuthorization(id, options = {}) {
     UnauthorizedError = sdk.UnauthorizedError;
     const { Client } = sdk;
     const provider = oauthProvider.createOAuthProvider(id, { redirectBase: options.redirectBase });
-    client = new Client({ name: 'petri-desktop', version: '0.1.0' }, { capabilities: {} });
+    client = new Client({ name: 'petri-desktop', version: '0.1.0' }, {
+      capabilities: clientCapabilities.buildClientCapabilities(),
+    });
+    clientCapabilities.attachClientCapabilities(client, id, sdk);
     const transport = createRemoteTransport(sdk, cfg, id, provider);
     await _withTimeout(client.connect(transport), CONNECT_TIMEOUT_MS, 'connect');
     sess.client = client;
@@ -542,6 +564,24 @@ async function autoConnectConfigured() {
   }
 }
 
+/** 通知所有已连接 server：客户端 roots 清单已变化（best-effort）。 */
+async function notifyRootsChanged() {
+  let notified = 0;
+  let failed = 0;
+  for (const sess of _sessions.values()) {
+    if (!sess || sess.status !== 'connected' || !sess.client) continue;
+    const client = /** @type {any} */ (sess.client);
+    if (typeof client.sendRootsListChanged !== 'function') continue;
+    try {
+      await client.sendRootsListChanged();
+      notified += 1;
+    } catch {
+      failed += 1;
+    }
+  }
+  return { notified, failed };
+}
+
 /** 进程退出前收尾（best-effort）。 */
 async function closeAll() {
   for (const id of Array.from(_sessions.keys())) {
@@ -594,6 +634,10 @@ module.exports = {
   listServerTools,
   getStatuses,
   autoConnectConfigured,
+  notifyRootsChanged,
+  resolveWorkspaceRoots: clientCapabilities.resolveWorkspaceRoots,
+  listPendingElicitations: clientCapabilities.listPendingElicitations,
+  resolvePendingElicitation: clientCapabilities.resolvePendingElicitation,
   closeAll,
   _resetForTests,
 };

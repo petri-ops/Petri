@@ -90,7 +90,9 @@ function effective() {
  */
 function effectiveSnapshot() {
   const { values } = readStored();
-  const sources = Object.fromEntries(KEYS.map((key) => [key, Object.prototype.hasOwnProperty.call(values, key) ? 'file' : 'default']));
+  const sources = /** @type {Record<string,'file'|'default'>} */ (
+    Object.fromEntries(KEYS.map((key) => [key, Object.prototype.hasOwnProperty.call(values, key) ? 'file' : 'default']))
+  );
   return { values: { ...DEFAULTS, ...values }, sources, path: policyFilePath() };
 }
 

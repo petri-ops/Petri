@@ -301,10 +301,13 @@ module.exports = function mountMemory(app) {
       let localHits = [];
       try {
         const local = localRetrieval.searchLocalMemories(sqlite, { userId, query: q, projectId, all, limit: 30 });
-        localHits = local.map((h) => ({
-          id: h.id, kind: h.kind, page: h.page, page_title: h.page_title, content: h.content,
-          ts: h.ts, ref_id: h.projectId || null, sim: Math.min(0.99, (h.score || 0) / 10), source: `local:${h.source}`,
-        }));
+        localHits = local.map((h) => {
+          const hit = /** @type {any} */ (h);
+          return {
+            id: hit.id, kind: hit.kind, page: hit.page, page_title: hit.page_title, content: hit.content,
+            ts: hit.ts, ref_id: hit.projectId || null, sim: Math.min(0.99, (hit.score || 0) / 10), source: `local:${hit.source}`,
+          };
+        });
       } catch { localHits = []; }
       const merged = [];
       const seen = new Set();
@@ -386,9 +389,16 @@ module.exports = function mountMemory(app) {
       else removed += (await adb.prepare('DELETE FROM project_chat_summaries WHERE user_id=? AND project_id=?').run(userId, scope.key)).changes;
     } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
     try { removed += (await adb.prepare(`DELETE FROM memory_vectors WHERE user_id=? AND ${scope.clause}`).run(userId, ...scope.values)).changes; } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }
-    if (all) {
-      try { removed += (await adb.prepare('DELETE FROM conversation_compaction WHERE user_id=?').run(userId)).changes; } catch { /* 表不存在时清空降级 */ }
-    }
+    try {
+      if (all) {
+        removed += (await adb.prepare('DELETE FROM conversation_compaction WHERE user_id=?').run(userId)).changes;
+      } else {
+        const compSql = projectId
+          ? 'DELETE FROM conversation_compaction WHERE user_id=? AND conversation_id IN (SELECT id FROM copilot_conversations WHERE project_id=?)'
+          : "DELETE FROM conversation_compaction WHERE user_id=? AND conversation_id IN (SELECT id FROM copilot_conversations WHERE COALESCE(project_id,'')='')";
+        removed += (await adb.prepare(compSql).run(userId, ...(projectId ? [projectId] : []))).changes;
+      }
+    } catch { /* 表不存在时清空降级 */ }
     res.json({status:'ok', removed});
   });
 

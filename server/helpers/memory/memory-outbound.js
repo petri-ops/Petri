@@ -42,14 +42,14 @@ function getSqlite(explicit) {
 /**
  * 记录一次记忆出网调用（best-effort，失败不阻断记忆主流程）。
  * @param {object|null} explicitSqlite
- * @param {{userId:string,purpose:string,provider?:string,model?:string,chars?:number,count?:number,status?:string,detail?:object|string|null}} entry
+ * @param {{userId?:string,purpose:string,provider?:string,model?:string|null,chars?:number,count?:number,status?:string,detail?:object|string|null}} entry
  */
 function logMemoryOutbound(explicitSqlite, entry) {
   const sqlite = getSqlite(explicitSqlite);
   if (!sqlite) return;
   try {
     ensureOutboundTable(sqlite);
-    const e = entry || {};
+    const e = /** @type {Record<string, any>} */ (entry || {});
     const detail = e.detail == null
       ? null
       : (typeof e.detail === 'string' ? e.detail : JSON.stringify(e.detail)).slice(0, 1000);
